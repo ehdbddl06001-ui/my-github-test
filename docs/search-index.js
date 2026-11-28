@@ -5,10 +5,10 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4395,
+  "total": 4404,
   "byType": {
    "paper": 997,
-   "imaging": 820,
+   "imaging": 829,
    "concept": 257,
    "kmle": 2016,
    "usmle": 288,
@@ -37,17 +37,17 @@ window.MEDKOS_INDEX = {
    "Surgery": 129,
    "Hematology": 127,
    "Laboratory Medicine": 104,
-   "산부인과": 98,
-   "호흡기": 51,
-   "소화기": 48,
-   "소아과": 42,
+   "산부인과": 99,
+   "호흡기": 52,
+   "소화기": 49,
+   "소아과": 43,
    "Physiology": 38,
    "응급·중환자": 38,
-   "감염": 36,
-   "혈액·종양": 36,
-   "내분비": 35,
+   "감염": 37,
+   "혈액·종양": 37,
+   "내분비": 36,
+   "신장·비뇨기": 36,
    "신경": 35,
-   "신장·비뇨기": 35,
    "병리·조직학": 33,
    "외과": 31,
    "피부과": 29,
@@ -60,7 +60,7 @@ window.MEDKOS_INDEX = {
    "약리": 21,
    "정신과": 20,
    "Internal Medicine": 19,
-   "안과": 14,
+   "안과": 15,
    "이비인후과": 14,
    "영상의학": 13,
    "Emergency Medicine": 9,
@@ -81,7 +81,7 @@ window.MEDKOS_INDEX = {
   },
   "byConfidence": {
    "medium": 1282,
-   "high": 3109,
+   "high": 3118,
    "low": 4
   },
   "tagCount": 5091
@@ -137,6 +137,163 @@ window.MEDKOS_INDEX = {
    "path": "content/papers/2026/2026-11-28_paper-2026-0995_externally_validated_explainable_machine_learning_for_identi.md",
    "snippet": "Title Externally Validated Explainable Machine Learning for Identifying High Death Anxiety in Chronic Heart Failure: Multicentre Cross Sectional Study Authors Ma Yifan, Zhang Xuanbo, Shi Jing, Wan ZhiTong, Li Xinxin, Guo Chao, Zhang Longge,",
    "text": "Cardiology scraped pubmed PubMed / Journal of advanced nursing Title Externally Validated Explainable Machine Learning for Identifying High Death Anxiety in Chronic Heart Failure: Multicentre Cross Sectional Study Authors Ma Yifan, Zhang Xuanbo, Shi Jing, Wan ZhiTong, Li Xinxin, Guo Chao, Zhang Longge, Tian Chengguang, et al. Journal / DOI Journal of advanced nursing · DOI: 10.1111/jan.70843 · PMID: 43102904 https://pubmed.ncbi.nlm.nih.gov/43102904/ Abstract AIM: To develop and externally validate explainable machine learning models for identifying high death anxiety among patients with chronic heart failure. DESIGN: A multicentre cross sectional study with external validation. METHODS: Hospitalised patients with chronic heart failure were recruited from four hospitals in China. The development cohort included 450 inpatients from three hospitals in Henan, Jilin, and Beijing, and the independent external validation cohort included 200 inpatients from a different tertiary hospital in Henan. Twenty seven predictors were used to develop three machine learning models. Discrimination, calibration, exploratory net benefit, and model explanations were assessed. RESULTS: The primary extreme gradient boosting model showed strong external discrimination but imperfect calibration. Random forest had higher discrimination, and machine learning showed no clear discrimination advantage over logistic regression. Model explanations identified fear of disease progression, activities of daily living, hope, sleep duration, and self esteem as the most influential predictors. CONCLUSION: Explainable machine learning models may support the identification of patients with chronic heart failure who have high death anxiety and may assist targeted psychological assessment. IMPLICATIONS FOR THE PROFESSION AND/OR PATIENT CARE: Prospective evaluation should compare model assisted assessment with direct measurement of death anxiety. IMPACT: This study shows that multidomain information collected during patient assessment can be integrated using explainable machine learning to identify concurrent high Death Anxiety Scale scores. Such an approach may have clinical value when relevant information is already available, but it requires prospective comparison with direct Death Anxiety Scale assessment. REPORTING METHOD: Reporting followed the Transparent Reporting of a multivariable prediction model for Individual Prognosis Or Diagnosis plus Artificial Intelligence guideline. PATIENT OR PUBLIC CONTRIBUTION: This study did not include patient or public involvement in its design, conduct, analysis, interpretation, or reporting. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "imaging-2026-0830",
+   "type": "imaging",
+   "unit": "",
+   "topic": "내분비",
+   "subtopic": "내분비·대사 — 체중 감량 약을 먹는 여성의 두근거림과 체중 감소",
+   "tags": [
+    "opendata",
+    "kmle_style"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+   "confidence": "high",
+   "date": "2026-11-28",
+   "path": "content/imaging/2026/imaging-2026-0830.md",
+   "snippet": "34세 여자가 두 달 전부터 두근거림, 더위를 못 참음, 체중 감소 5 kg 으로 왔다. 석 달 전부터 체중 감량 클리닉에서 받은 약을 먹고 있으나 성분은 모른다. 최근 1년 안에 출산이나 조영제 검사는 없었다. 혈압 132/70 mmHg, 맥박 108회/분이다. 갑상선은 만져지지 않고 압통이 없으며 안구돌출은 없다. 유리 T4 3.1 ng/dL(참고치 0.8~1.8), 갑상선자극호르몬 0.01 μIU/mL 미만이다. 적혈구침",
+   "text": "내분비 내분비·대사 — 체중 감량 약을 먹는 여성의 두근거림과 체중 감소 opendata kmle_style 의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815 34세 여자가 두 달 전부터 두근거림, 더위를 못 참음, 체중 감소 5 kg 으로 왔다. 석 달 전부터 체중 감량 클리닉에서 받은 약을 먹고 있으나 성분은 모른다. 최근 1년 안에 출산이나 조영제 검사는 없었다. 혈압 132/70 mmHg, 맥박 108회/분이다. 갑상선은 만져지지 않고 압통이 없으며 안구돌출은 없다. 유리 T4 3.1 ng/dL(참고치 0.8~1.8), 갑상선자극호르몬 0.01 μIU/mL 미만이다. 적혈구침강속도 8 mm/h 이다. 갑상선 방사성 요오드 섭취율은 24시간에 1 % 이다. 혈청 티로글로불린은 측정 하한 미만이다. 진단으로 가장 적절한 것은? A. 외인성 갑상선호르몬 섭취 B. 무통성 갑상선염 C. 아급성 갑상선염 D. 그레이브스병 E. 요오드 유발 갑상선중독증"
+  },
+  {
+   "id": "imaging-2026-0829",
+   "type": "imaging",
+   "unit": "",
+   "topic": "소아과",
+   "subtopic": "소아청소년 — 담즙성 구토를 하는 생후 3주 남아",
+   "tags": [
+    "opendata",
+    "usmle_style"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+   "confidence": "high",
+   "date": "2026-11-28",
+   "path": "content/imaging/2026/imaging-2026-0829.md",
+   "snippet": "A 3 week old boy is brought to the emergency department because of 6 hours of repeated green vomiting. He was born at term after an uncomplicated pregnancy and had been feeding well and passing normal stools. He is irritable but consolable.",
+   "text": "소아과 소아청소년 — 담즙성 구토를 하는 생후 3주 남아 opendata usmle_style 의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815 A 3 week old boy is brought to the emergency department because of 6 hours of repeated green vomiting. He was born at term after an uncomplicated pregnancy and had been feeding well and passing normal stools. He is irritable but consolable. His temperature is 37.0°C, pulse is 168/min, and capillary refill time is 2 seconds. The abdomen is soft and not distended, and no mass is palpable. There is no blood in the diaper. An abdominal x ray shows a nonspecific bowel gas pattern without free air. Which of the following is the most appropriate next step in diagnosis? A. Contrast enema B. Trial of thickened feeds C. Abdominal CT with intravenous contrast D. Upper gastrointestinal contrast series E. Ultrasonography of the pylorus"
+  },
+  {
+   "id": "imaging-2026-0828",
+   "type": "imaging",
+   "unit": "",
+   "topic": "신장·비뇨기",
+   "subtopic": "신장·비뇨 — 고강도 운동 다음 날 허벅지 통증과 진한 소변",
+   "tags": [
+    "opendata",
+    "kmle_style"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+   "confidence": "high",
+   "date": "2026-11-28",
+   "path": "content/imaging/2026/imaging-2026-0828.md",
+   "snippet": "24세 남자가 어제 처음으로 고강도 반복 운동을 2시간 한 뒤 허벅지 근육이 심하게 아프고 소변이 콜라색이라 왔다. 복용하는 약은 없다. 혈압 128/76 mmHg, 맥박 88회/분이다. 양쪽 넙다리 근육에 압통과 부종이 있다. 혈청 크레아틴키나아제 48,000 U/L, 크레아티닌 1.4 mg/dL, 칼륨 5.0 mEq/L, 칼슘 8.6 mg/dL, 탄산수소 22 mEq/L 이다. 소변 시험지봉 검사에서 잠혈 3+ 이나 소변 ",
+   "text": "신장·비뇨기 신장·비뇨 — 고강도 운동 다음 날 허벅지 통증과 진한 소변 opendata kmle_style 의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815 24세 남자가 어제 처음으로 고강도 반복 운동을 2시간 한 뒤 허벅지 근육이 심하게 아프고 소변이 콜라색이라 왔다. 복용하는 약은 없다. 혈압 128/76 mmHg, 맥박 88회/분이다. 양쪽 넙다리 근육에 압통과 부종이 있다. 혈청 크레아틴키나아제 48,000 U/L, 크레아티닌 1.4 mg/dL, 칼륨 5.0 mEq/L, 칼슘 8.6 mg/dL, 탄산수소 22 mEq/L 이다. 소변 시험지봉 검사에서 잠혈 3+ 이나 소변 현미경검사에서 적혈구는 고배율 시야당 0~2개이다. 가장 적절한 처치는? A. 칼슘 글루콘산 정맥 주사 B. 신장 생검 C. 생리식염수 대량 정맥 주입 D. 응급 혈액투석 E. 푸로세마이드 정맥 주사"
+  },
+  {
+   "id": "imaging-2026-0827",
+   "type": "imaging",
+   "unit": "",
+   "topic": "감염",
+   "subtopic": "감염 — 침을 흘리며 목소리가 먹먹해진 여성의 후두내시경",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "endoscopy"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+   "confidence": "high",
+   "date": "2026-11-28",
+   "path": "content/imaging/2026/imaging-2026-0827.md",
+   "snippet": "A 64 year old woman comes to the emergency department because of 1 day of a sensation of something stuck in her throat, severe pain on swallowing, and a muffled voice. She is sitting upright, leaning forward, and drooling. Her temperature i",
+   "text": "감염 감염 — 침을 흘리며 목소리가 먹먹해진 여성의 후두내시경 opendata usmle_style endoscopy 의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815 A 64 year old woman comes to the emergency department because of 1 day of a sensation of something stuck in her throat, severe pain on swallowing, and a muffled voice. She is sitting upright, leaning forward, and drooling. Her temperature is 38.6°C, pulse is 112/min, respirations are 24/min, and oxygen saturation is 94% on room air. Soft inspiratory stridor is heard over the neck. Examination of the oropharynx shows only mild erythema. Bedside flexible laryngoscopy performed by an otolaryngologist shows the findings in the image. Intravenous access has been obtained. Which of the following is the most appropriate next step in management? A. Needle aspiration of the swelling at the bedside B. Intubation in the operating room with a team prepared for surgical airway C. Admission to a general ward for intravenous antibiotics D. Lateral neck radiography E. Rapid sequence intubation with direct laryngoscopy in the emergency department"
+  },
+  {
+   "id": "imaging-2026-0826",
+   "type": "imaging",
+   "unit": "",
+   "topic": "혈액·종양",
+   "subtopic": "혈액·종양 — 검진에서 림프구가 늘어난 무증상 고령 남성",
+   "tags": [
+    "opendata",
+    "kmle_style"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+   "confidence": "high",
+   "date": "2026-11-28",
+   "path": "content/imaging/2026/imaging-2026-0826.md",
+   "snippet": "68세 남자가 건강검진 혈액검사에서 백혈구가 높다는 말을 듣고 왔다. 증상은 없고 발열, 야간 발한, 체중 감소는 없다. 혈압 134/80 mmHg 이다. 진찰에서 림프절, 간, 비장은 만져지지 않는다. 백혈구 32,000/μL(림프구 85 %), 혈색소 14.1 g/dL, 혈소판 210,000/μL 이다. 말초혈액도말에서 작고 성숙한 모양의 림프구가 많고 깨진 세포(smudge cell)가 흔하다. 유세포분석에서 이 림프구는",
+   "text": "혈액·종양 혈액·종양 — 검진에서 림프구가 늘어난 무증상 고령 남성 opendata kmle_style 의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815 68세 남자가 건강검진 혈액검사에서 백혈구가 높다는 말을 듣고 왔다. 증상은 없고 발열, 야간 발한, 체중 감소는 없다. 혈압 134/80 mmHg 이다. 진찰에서 림프절, 간, 비장은 만져지지 않는다. 백혈구 32,000/μL(림프구 85 %), 혈색소 14.1 g/dL, 혈소판 210,000/μL 이다. 말초혈액도말에서 작고 성숙한 모양의 림프구가 많고 깨진 세포(smudge cell)가 흔하다. 유세포분석에서 이 림프구는 CD19, CD5, CD23 양성이고 표면 면역글로불린 카파 경쇄만 약하게 발현한다. 가장 적절한 처치는? A. 치료 없이 정기적인 혈액검사로 경과 관찰 B. 이브루티닙 투여 C. 리툭시맙과 벤다무스틴 병합 항암치료 D. 동종 조혈모세포이식 E. 프레드니솔론 투여"
+  },
+  {
+   "id": "imaging-2026-0825",
+   "type": "imaging",
+   "unit": "",
+   "topic": "소화기",
+   "subtopic": "소화기 — 철결핍빈혈과 묽은 변이 있는 젊은 여성의 첫 검사",
+   "tags": [
+    "opendata",
+    "usmle_style"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+   "confidence": "high",
+   "date": "2026-11-28",
+   "path": "content/imaging/2026/imaging-2026-0825.md",
+   "snippet": "A 27 year old woman comes to the physician because of 6 months of bloating, loose bulky stools, and fatigue. She has lost 4 kg during this period. She has Hashimoto thyroiditis treated with levothyroxine. She eats a regular diet that includ",
+   "text": "소화기 소화기 — 철결핍빈혈과 묽은 변이 있는 젊은 여성의 첫 검사 opendata usmle_style 의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815 A 27 year old woman comes to the physician because of 6 months of bloating, loose bulky stools, and fatigue. She has lost 4 kg during this period. She has Hashimoto thyroiditis treated with levothyroxine. She eats a regular diet that includes bread and pasta. Her blood pressure is 112/70 mm Hg and pulse is 78/min. Abdominal examination shows mild distention without tenderness. Hemoglobin is 10.1 g/dL, mean corpuscular volume is 74 fL, and serum ferritin is 6 ng/mL. A test of the stool for occult blood is negative. Which of the following is the most appropriate initial diagnostic test? A. Upper endoscopy with duodenal biopsy B. Colonoscopy with random biopsies C. Lactose hydrogen breath test D. Fecal elastase measurement E. Serum IgA anti tissue transglutaminase antibody with total IgA level"
+  },
+  {
+   "id": "imaging-2026-0824",
+   "type": "imaging",
+   "unit": "",
+   "topic": "산부인과",
+   "subtopic": "산과 — 임신 중기 정밀 초음파의 태아 계측",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ultrasound"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+   "confidence": "high",
+   "date": "2026-11-28",
+   "path": "content/imaging/2026/imaging-2026-0824.md",
+   "snippet": "임신 22주 정밀 초음파 검사를 받은 임신부가 결과를 듣기 위해 왔다. 어린이집 교사로 일한다. 임신 초기에 2주 동안 미열과 피로, 목의 림프절 부종이 있었으나 저절로 나았다. 혈압 116/72 mmHg 이다. 태아 복부둘레와 대퇴골 길이는 임신 주수의 50 백분위이고 양수량은 정상이다. 그림과 같은 단면에서 측정한 값은 3 백분위 미만이다. 원인으로 가장 가능성이 높은 것은? A. 태아 골격이형성증 B. 산모 갑상선기능저하",
+   "text": "산부인과 산과 — 임신 중기 정밀 초음파의 태아 계측 opendata kmle_style ultrasound 의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815 임신 22주 정밀 초음파 검사를 받은 임신부가 결과를 듣기 위해 왔다. 어린이집 교사로 일한다. 임신 초기에 2주 동안 미열과 피로, 목의 림프절 부종이 있었으나 저절로 나았다. 혈압 116/72 mmHg 이다. 태아 복부둘레와 대퇴골 길이는 임신 주수의 50 백분위이고 양수량은 정상이다. 그림과 같은 단면에서 측정한 값은 3 백분위 미만이다. 원인으로 가장 가능성이 높은 것은? A. 태아 골격이형성증 B. 산모 갑상선기능저하증 C. 선천 거대세포바이러스 감염 D. 자궁태반 기능부전 E. 임신성 당뇨병"
+  },
+  {
+   "id": "imaging-2026-0823",
+   "type": "imaging",
+   "unit": "",
+   "topic": "호흡기",
+   "subtopic": "호흡기 — 코로나19 폐렴으로 숨이 찬 젊은 남성의 저산소혈증",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "dx"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+   "confidence": "high",
+   "date": "2026-11-28",
+   "path": "content/imaging/2026/imaging-2026-0823.md",
+   "snippet": "A 36 year old man comes to the emergency department because of 5 days of fever, dry cough, and muscle aches followed by 2 days of worsening shortness of breath. A nasopharyngeal swab is positive for SARS CoV 2 by PCR. His temperature is 38.",
+   "text": "호흡기 호흡기 — 코로나19 폐렴으로 숨이 찬 젊은 남성의 저산소혈증 opendata usmle_style dx 의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815 A 36 year old man comes to the emergency department because of 5 days of fever, dry cough, and muscle aches followed by 2 days of worsening shortness of breath. A nasopharyngeal swab is positive for SARS CoV 2 by PCR. His temperature is 38.4°C, pulse is 104/min, respirations are 26/min, and blood pressure is 124/76 mm Hg. Arterial blood gas analysis while breathing room air shows a PaO2 of 58 mm Hg and a PaCO2 of 31 mm Hg. After 4 L/min of oxygen by nasal cannula, the PaO2 rises to 86 mm Hg. Hemoglobin is 14.2 g/dL. A chest x ray is shown. Which of the following is the most likely primary mechanism of this patient's hypoxemia? A. Alveolar hypoventilation B. Diffusion limitation at rest C. Low inspired oxygen tension D. Ventilation perfusion mismatch E. Intrapulmonary right to left shunt"
+  },
+  {
+   "id": "imaging-2026-0822",
+   "type": "imaging",
+   "unit": "",
+   "topic": "안과",
+   "subtopic": "안과 — 시력 저하 없는 당뇨병 환자의 정기 안저 검사",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "fundus"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+   "confidence": "high",
+   "date": "2026-11-28",
+   "path": "content/imaging/2026/imaging-2026-0822.md",
+   "snippet": "제2형 당뇨병으로 8년째 메트포르민을 먹고 있는 환자가 정기 안과 검진을 위해 왔다. 시력 저하나 비문증은 없다. 교정시력은 양안 1.0 이다. 당화혈색소 7.4 %, 혈압 132/80 mmHg 이다. 빛간섭단층촬영에서 황반 두께는 정상이고 황반부종은 없다. 안저 사진은 그림과 같다. 가장 적절한 처치는? A. 1주 뒤 형광안저혈관조영술 B. 혈당·혈압 조절과 1년 뒤 안저 재검 C. 범망막광응고술 D. 유리체강내 항VEGF ",
+   "text": "안과 안과 — 시력 저하 없는 당뇨병 환자의 정기 안저 검사 opendata kmle_style fundus 의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815 제2형 당뇨병으로 8년째 메트포르민을 먹고 있는 환자가 정기 안과 검진을 위해 왔다. 시력 저하나 비문증은 없다. 교정시력은 양안 1.0 이다. 당화혈색소 7.4 %, 혈압 132/80 mmHg 이다. 빛간섭단층촬영에서 황반 두께는 정상이고 황반부종은 없다. 안저 사진은 그림과 같다. 가장 적절한 처치는? A. 1주 뒤 형광안저혈관조영술 B. 혈당·혈압 조절과 1년 뒤 안저 재검 C. 범망막광응고술 D. 유리체강내 항VEGF 주사 E. 유리체절제술"
   },
   {
    "id": "imaging-2026-0821",

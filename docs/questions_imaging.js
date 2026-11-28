@@ -2,6 +2,513 @@
 // 원본: content/imaging/**/*.md  →  `python pipelines/export_imaging_web.py`로 재생성
 window.IMAGING_QUESTIONS = [
  {
+  "id": "imaging-2026-0827",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "감염",
+  "subject_file": "감염",
+  "setSubject": "통합(KMLE·USMLE 과목 배분 — 안과·호흡기·산과·소화기·혈액·감염·신장비뇨·소아·내분비)",
+  "subtopic": "감염 — 침을 흘리며 목소리가 먹먹해진 여성의 후두내시경",
+  "type": "감염 — 침을 흘리며 목소리가 먹먹해진 여성의 후두내시경",
+  "modality": "ENDOSCOPY",
+  "step": "Step 2",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-11-28",
+  "vignette": "A 64-year-old woman comes to the emergency department because of 1 day of a sensation of something stuck in her throat, severe pain on swallowing, and a muffled voice. She is sitting upright, leaning forward, and drooling. Her temperature is 38.6°C, pulse is 112/min, respirations are 24/min, and oxygen saturation is 94% on room air. Soft inspiratory stridor is heard over the neck. Examination of the oropharynx shows only mild erythema. Bedside flexible laryngoscopy performed by an otolaryngologist shows the findings in the image. Intravenous access has been obtained.",
+  "question": "Which of the following is the most appropriate next step in management?",
+  "options": [
+   "Needle aspiration of the swelling at the bedside",
+   "Intubation in the operating room with a team prepared for surgical airway",
+   "Admission to a general ward for intravenous antibiotics",
+   "Lateral neck radiography",
+   "Rapid sequence intubation with direct laryngoscopy in the emergency department"
+  ],
+  "answer": 2,
+  "explanationText": "- 정답 핵심: The laryngoscopic image shows a <b>markedly swollen, red, rounded epiglottis</b> covering most of the laryngeal inlet, with whitish exudate — <b>acute epiglottitis</b>. She already has <b>drooling, a tripod-like posture, a muffled voice, and inspiratory stridor</b>: signs of impending airway obstruction. The airway must be secured <b>in a controlled setting (operating room)</b>, typically by awake fiberoptic intubation, with a team <b>ready for an emergency surgical airway</b>. Antibiotics follow but do not replace airway control.\n- 원리: <b>Why the epiglottis is dangerous</b>: The supraglottic tissues are loose areolar tissue that swells rapidly with infection. A swollen epiglottis sits directly over the laryngeal inlet, so a small further increase in edema, a pool of secretions, or a change in posture can close the airway completely. Drooling means the patient cannot swallow saliva past the swelling; stridor means airflow is already turbulent through a narrowed lumen.<br> <b>Why not paralyze in the emergency department</b>: Upright posture and spontaneous breathing hold the airway open. Neuromuscular blockade removes muscle tone, the swollen tissue collapses inward, and direct laryngoscopy may show no recognizable glottis — creating a \"cannot intubate, cannot oxygenate\" situation. That is why intubation is done awake or with the patient breathing spontaneously, in the operating room, with a surgeon ready for cricothyrotomy or tracheostomy.<br> <b>Adults today</b>: Since Hib vaccination, epiglottitis is mostly a disease of adults, caused by streptococci, <i>S. aureus</i>, and <i>H. influenzae</i>. Treatment after airway control is IV ceftriaxone (plus coverage for MRSA if risk) and close monitoring.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">OR intubation with surgical backup (answer)</th><th>RSI in the ED (closest distractor)</th></tr></thead><tbody> <tr><td>Muscle tone</td><td><b>Preserved — spontaneous breathing</b></td><td>Abolished by paralytic</td></tr> <tr><td>Failure rescue</td><td>Surgeon ready for cricothyrotomy/tracheostomy</td><td>Improvised, often too late</td></tr> <tr><td>Fits</td><td><b>Supraglottic swelling with stridor/drooling</b></td><td>Normal airway anatomy needing intubation</td></tr> </tbody></table> Both secure the airway; what separates them is whether the anatomy can collapse when the patient is paralyzed. A swollen epiglottis can, so avoid paralysis and prepare a surgical rescue.\n- 오답 이유:\n  - (A) Needle aspiration is used for a peritonsillar abscess with a fluctuant bulge; a swollen epiglottis has no drainable collection.\n  - (C) Ward admission with IV antibiotics fits epiglottitis without stridor, drooling, or respiratory distress, with ICU-level airway monitoring.\n  - (D) Lateral neck radiography (thumb sign) helps only when the diagnosis is uncertain and the airway is stable; here it delays airway control.\n  - (E) Rapid sequence intubation in the ED suits patients with normal airway anatomy; paralysis here can cause complete supraglottic obstruction.\n- 함정: Choosing antibiotics or imaging first because the oxygen saturation is still 94% — stridor and drooling mean the airway can close suddenly.\n- 학습목표: Recognize a swollen, erythematous epiglottis on laryngoscopy as acute epiglottitis and, in a patient with stridor and drooling, secure the airway in a controlled setting with surgical airway backup before other steps\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 37: Upper Respiratory Symptoms, Including Earache, Sinus Symptoms, and Sore Throat · Acute epiglottitis in an older patient: a case report and review of the literature. J Med Case Rep (PMC12557858)\n\n## 출처\n- Acute epiglottitis in an older patient: a case report and review of the literature. J Med Case Rep. 2025 Oct 27;19:539. doi: 10.1186/s13256-025-05363-3 (CC BY) — Fig. 1 · CC BY · https://creativecommons.org/licenses/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "The laryngoscopic image shows a <b>markedly swollen, red, rounded epiglottis</b> covering most of the laryngeal inlet, with whitish exudate — <b>acute epiglottitis</b>. She already has <b>drooling, a tripod-like posture, a muffled voice, and inspiratory stridor</b>: signs of impending airway obstruction. The airway must be secured <b>in a controlled setting (operating room)</b>, typically by awake fiberoptic intubation, with a team <b>ready for an emergency surgical airway</b>. Antibiotics follow but do not replace airway control."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Why the epiglottis is dangerous</b>: The supraglottic tissues are loose areolar tissue that swells rapidly with infection. A swollen epiglottis sits directly over the laryngeal inlet, so a small further increase in edema, a pool of secretions, or a change in posture can close the airway completely. Drooling means the patient cannot swallow saliva past the swelling; stridor means airflow is already turbulent through a narrowed lumen.<br> <b>Why not paralyze in the emergency department</b>: Upright posture and spontaneous breathing hold the airway open. Neuromuscular blockade removes muscle tone, the swollen tissue collapses inward, and direct laryngoscopy may show no recognizable glottis — creating a \"cannot intubate, cannot oxygenate\" situation. That is why intubation is done awake or with the patient breathing spontaneously, in the operating room, with a surgeon ready for cricothyrotomy or tracheostomy.<br> <b>Adults today</b>: Since Hib vaccination, epiglottitis is mostly a disease of adults, caused by streptococci, <i>S. aureus</i>, and <i>H. influenzae</i>. Treatment after airway control is IV ceftriaxone (plus coverage for MRSA if risk) and close monitoring."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">OR intubation with surgical backup (answer)</th><th>RSI in the ED (closest distractor)</th></tr></thead><tbody> <tr><td>Muscle tone</td><td><b>Preserved — spontaneous breathing</b></td><td>Abolished by paralytic</td></tr> <tr><td>Failure rescue</td><td>Surgeon ready for cricothyrotomy/tracheostomy</td><td>Improvised, often too late</td></tr> <tr><td>Fits</td><td><b>Supraglottic swelling with stridor/drooling</b></td><td>Normal airway anatomy needing intubation</td></tr> </tbody></table> Both secure the airway; what separates them is whether the anatomy can collapse when the patient is paralyzed. A swollen epiglottis can, so avoid paralysis and prepare a surgical rescue."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(A) Needle aspiration is used for a peritonsillar abscess with a fluctuant bulge; a swollen epiglottis has no drainable collection.\n(C) Ward admission with IV antibiotics fits epiglottitis without stridor, drooling, or respiratory distress, with ICU-level airway monitoring.\n(D) Lateral neck radiography (thumb sign) helps only when the diagnosis is uncertain and the airway is stable; here it delays airway control.\n(E) Rapid sequence intubation in the ED suits patients with normal airway anatomy; paralysis here can cause complete supraglottic obstruction."
+   },
+   {
+    "k": "함정",
+    "v": "Choosing antibiotics or imaging first because the oxygen saturation is still 94% — stridor and drooling mean the airway can close suddenly."
+   },
+   {
+    "k": "학습목표",
+    "v": "Recognize a swollen, erythematous epiglottis on laryngoscopy as acute epiglottitis and, in a patient with stridor and drooling, secure the airway in a controlled setting with surgical airway backup before other steps"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 37: Upper Respiratory Symptoms, Including Earache, Sinus Symptoms, and Sore Throat · Acute epiglottitis in an older patient: a case report and review of the literature. J Med Case Rep (PMC12557858) ## 출처 Acute epiglottitis in an older patient: a case report and review of the literature. J Med Case Rep. 2025 Oct 27;19:539. doi: 10.1186/s13256-025-05363-3 (CC BY) — Fig. 1 · CC BY · https://creativecommons.org/licenses/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "다음 처치",
+   "decision": "후두개가 크게 부은 급성 후두개염에 침 흘림·천명이 있으면 수술실에서 외과적 기도 확보를 준비한 채 기관 삽관한다",
+   "rival": [
+    "E"
+   ],
+   "discriminator": "천명과 침 흘림 — 근이완제로 근긴장이 사라지면 부은 후두개가 기도를 완전히 막을 수 있다",
+   "steps": 3,
+   "chain": [
+    "영상: 붉고 둥글게 크게 부은 후두개가 후두 입구를 대부분 가림 → 급성 후두개염",
+    "침 흘림 + 먹먹한 목소리 + 흡기 천명 → 임박한 기도 폐쇄",
+    "근이완 시 붕괴 위험 → 수술실에서 외과적 기도 대비 하에 삽관"
+   ],
+   "key": [
+    {
+     "item": "영상: 붉고 둥글게 크게 부은 후두개가 후두 입구를 대부분 가리고 흰 분비물",
+     "why": "급성 후두개염",
+     "also": []
+    },
+    {
+     "item": "Soft inspiratory stridor is heard over the neck",
+     "why": "기도가 이미 좁아짐",
+     "also": []
+    },
+    {
+     "item": "drooling",
+     "why": "침도 넘기지 못할 만큼 부음",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "Examination of the oropharynx shows only mild erythema",
+     "why": "편도주위농양 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "oxygen saturation is 94% on room air",
+     "why": "산소포화도는 폐쇄 직전까지 유지될 수 있어 안심 근거가 아니다",
+     "also": []
+    }
+   ],
+   "summary": "후두개가 크게 부은 급성 후두개염에 침 흘림·천명이 있어 기도 폐쇄가 임박했다. 근이완을 피하고 수술실에서 외과적 기도 확보를 준비한 채 삽관한다.",
+   "switch": {
+    "choice": "C",
+    "condition": "천명·침 흘림·호흡곤란이 없고 목소리만 약간 변했다면 집중 관찰 하 정맥 항생제"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0827.png",
+   "caption": "Flexible laryngoscopic still image — one panel of a published figure, panel letter cropped, no other change (PMC Open Access, CC BY)",
+   "alt": "ENDOSCOPY 영상"
+  },
+  "attribution": {
+   "dataset": "PMC Open Access (PMC Article Datasets)",
+   "license": "CC BY",
+   "license_url": "https://creativecommons.org/licenses/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12557858/",
+   "asset_id": "PMC-PMC12557858_Fig1_day1",
+   "text": "Acute epiglottitis in an older patient: a case report and review of the literature. J Med Case Rep. 2025 Oct 27;19:539. doi: 10.1186/s13256-025-05363-3 (CC BY) — Fig. 1"
+  },
+  "run_id": "20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+  "qid": "Q0006"
+ },
+ {
+  "id": "imaging-2026-0824",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "산부인과",
+  "subject_file": "산부인과",
+  "setSubject": "통합(KMLE·USMLE 과목 배분 — 안과·호흡기·산과·소화기·혈액·감염·신장비뇨·소아·내분비)",
+  "subtopic": "산과 — 임신 중기 정밀 초음파의 태아 계측",
+  "type": "산과 — 임신 중기 정밀 초음파의 태아 계측",
+  "modality": "ULTRASOUND",
+  "step": "",
+  "difficulty": 3,
+  "difficultyLabel": "중",
+  "created": "2026-11-28",
+  "vignette": "임신 22주 정밀 초음파 검사를 받은 임신부가 결과를 듣기 위해 왔다. 어린이집 교사로 일한다. 임신 초기에 2주 동안 미열과 피로, 목의 림프절 부종이 있었으나 저절로 나았다. 혈압 116/72 mmHg 이다. 태아 복부둘레와 대퇴골 길이는 임신 주수의 50 백분위이고 양수량은 정상이다. 그림과 같은 단면에서 측정한 값은 3 백분위 미만이다.",
+  "question": "원인으로 가장 가능성이 높은 것은?",
+  "options": [
+   "태아 골격이형성증",
+   "산모 갑상선기능저하증",
+   "선천 거대세포바이러스 감염",
+   "자궁태반 기능부전",
+   "임신성 당뇨병"
+  ],
+  "answer": 3,
+  "explanationText": "- 정답 핵심: 그림은 <b>타원형 두개골 테두리와 정중선 반향</b>이 보이는 <b>태아 머리 축상 단면</b> — 양두정경·머리둘레를 재는 단면이다. 복부둘레·대퇴골은 50 백분위인데 <b>머리 계측만 3 백분위 미만</b>이면 몸은 정상이고 머리만 작은 <b>소두증</b>이다. 어린아이와 자주 접촉하는 임신부가 임신 초기에 <b>미열·피로·림프절 부종</b>을 앓았다는 병력은 일차 거대세포바이러스 감염과 맞고, 이는 <b>선천 감염에 의한 소두증</b>의 가장 흔한 원인이다.\n- 원리: <b>태아가 작을 때 「어디가 작은가」가 원인을 가른다</b>: 자궁태반 기능부전에서는 태아가 혈류를 뇌로 몰아(뇌 보존 효과) 머리는 지키고 간·피하지방이 줄어 <b>복부둘레가 먼저 작아진다</b>(비대칭 발육제한). 반대로 <b>머리만 작고 몸이 정상</b>이면 영양 부족이 아니라 뇌 자체의 성장이 멈춘 것 — 감염·유전·기형이 원인이다.<br> <b>거대세포바이러스가 뇌를 다치게 하는 방식</b>: 이 바이러스는 태반을 건너 뇌실 주위의 신경 전구세포를 감염시켜 세포 증식을 막고 염증·괴사를 일으킨다. 그래서 소두증·뇌실주위 석회화·뇌실 확장이 생기고, 출생 후 감각신경성 난청이 흔하다. 임신 초기의 일차 감염이 가장 위험하며, 어린아이의 침·소변이 주된 감염원이라 어린이집 종사자가 고위험군이다.<br> <b>골격이형성증과의 차이</b>: 골격이형성증은 대퇴골 같은 긴뼈가 먼저 짧아진다 — 이 태아는 대퇴골이 정상이다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">선천 거대세포바이러스 감염 — 정답</th><th>자궁태반 기능부전 — 가장 가까운 오답</th></tr></thead><tbody> <tr><td>작은 부위</td><td><b>머리(소두증)</b></td><td><b>복부둘레</b> — 머리는 보존</td></tr> <tr><td>양수량</td><td>대개 정상</td><td>흔히 감소(태아 신장 관류 감소)</td></tr> <tr><td>동반 소견</td><td>뇌실주위 석회화, 뇌실 확장</td><td>제대동맥 도플러 저항 증가</td></tr> </tbody></table> 태아가 작다는 사실보다 「머리와 배 중 어느 쪽이 작은가」를 먼저 본다. 배가 작으면 태반, 머리만 작으면 뇌 자체의 문제다.\n- 오답 이유:\n  - ① 태아 골격이형성증은 대퇴골 같은 긴뼈가 주수보다 뚜렷이 짧게 측정되었다면 정답이 된다.\n  - ② 산모 갑상선기능저하증은 신경 발달에 영향을 줄 수 있으나 초음파상 고립 소두증의 원인으로는 근거가 약하다.\n  - ④ 자궁태반 기능부전은 머리는 정상이고 복부둘레가 먼저 작아지며 양수가 줄고 제대동맥 저항이 높았다면 정답이 된다.\n  - ⑤ 임신성 당뇨병은 머리와 대퇴골은 정상인데 복부둘레가 97 백분위를 넘는 거대아 양상이라면 원인으로 고른다.\n- 함정: 태아가 작다는 말만 보고 자궁태반 기능부전을 고르는 것 — 이 태아는 배와 다리가 정상이고 머리만 작다.\n- 제작 가정: FETAL_PLANES_DB 는 표준 단면 분류만 있고 산모 나이·임신 주수·병력·계측값이 없다 — 임신 중기 정밀 초음파에서 머리 계측만 작은 상황과 임신 초기 열성 질환 병력을 가정했다 (가정한 정보: 임신 22주 정밀 초음파 검사를 받은 임신부 · 임신 초기에 2주 동안 미열과 피로, 목의 림프절 부종이 있었으나 저절로 나았다 · 어린이집 교사로 일한다)\n- 학습목표: 태아 머리 축상 단면을 머리 계측 단면으로 알아보고, 복부·대퇴골은 정상인데 머리만 작은 소두증을 비대칭 태아발육제한(머리 보존)과 구별해 선천 거대세포바이러스 감염과 연결한다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 200: Cytomegalovirus and Human Herpesvirus Types 6, 7, and 8 · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 491: Medical Disorders During Pregnancy · Burgos-Artizzu XP, Coronado-Gutiérrez D, Valenzuela-Alcaraz B, et al. Evaluation of deep convolutional neural networks for automatic classification of common maternal fetal ultrasound planes. Sci Rep. 2020;10:10200\n\n## 출처\n- FETAL_PLANES_DB (Zenodo 3904280, CC BY 4.0) · Patient01384_Plane3_3_of_3 · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "그림은 <b>타원형 두개골 테두리와 정중선 반향</b>이 보이는 <b>태아 머리 축상 단면</b> — 양두정경·머리둘레를 재는 단면이다. 복부둘레·대퇴골은 50 백분위인데 <b>머리 계측만 3 백분위 미만</b>이면 몸은 정상이고 머리만 작은 <b>소두증</b>이다. 어린아이와 자주 접촉하는 임신부가 임신 초기에 <b>미열·피로·림프절 부종</b>을 앓았다는 병력은 일차 거대세포바이러스 감염과 맞고, 이는 <b>선천 감염에 의한 소두증</b>의 가장 흔한 원인이다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>태아가 작을 때 「어디가 작은가」가 원인을 가른다</b>: 자궁태반 기능부전에서는 태아가 혈류를 뇌로 몰아(뇌 보존 효과) 머리는 지키고 간·피하지방이 줄어 <b>복부둘레가 먼저 작아진다</b>(비대칭 발육제한). 반대로 <b>머리만 작고 몸이 정상</b>이면 영양 부족이 아니라 뇌 자체의 성장이 멈춘 것 — 감염·유전·기형이 원인이다.<br> <b>거대세포바이러스가 뇌를 다치게 하는 방식</b>: 이 바이러스는 태반을 건너 뇌실 주위의 신경 전구세포를 감염시켜 세포 증식을 막고 염증·괴사를 일으킨다. 그래서 소두증·뇌실주위 석회화·뇌실 확장이 생기고, 출생 후 감각신경성 난청이 흔하다. 임신 초기의 일차 감염이 가장 위험하며, 어린아이의 침·소변이 주된 감염원이라 어린이집 종사자가 고위험군이다.<br> <b>골격이형성증과의 차이</b>: 골격이형성증은 대퇴골 같은 긴뼈가 먼저 짧아진다 — 이 태아는 대퇴골이 정상이다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">선천 거대세포바이러스 감염 — 정답</th><th>자궁태반 기능부전 — 가장 가까운 오답</th></tr></thead><tbody> <tr><td>작은 부위</td><td><b>머리(소두증)</b></td><td><b>복부둘레</b> — 머리는 보존</td></tr> <tr><td>양수량</td><td>대개 정상</td><td>흔히 감소(태아 신장 관류 감소)</td></tr> <tr><td>동반 소견</td><td>뇌실주위 석회화, 뇌실 확장</td><td>제대동맥 도플러 저항 증가</td></tr> </tbody></table> 태아가 작다는 사실보다 「머리와 배 중 어느 쪽이 작은가」를 먼저 본다. 배가 작으면 태반, 머리만 작으면 뇌 자체의 문제다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "① 태아 골격이형성증은 대퇴골 같은 긴뼈가 주수보다 뚜렷이 짧게 측정되었다면 정답이 된다.\n② 산모 갑상선기능저하증은 신경 발달에 영향을 줄 수 있으나 초음파상 고립 소두증의 원인으로는 근거가 약하다.\n④ 자궁태반 기능부전은 머리는 정상이고 복부둘레가 먼저 작아지며 양수가 줄고 제대동맥 저항이 높았다면 정답이 된다.\n⑤ 임신성 당뇨병은 머리와 대퇴골은 정상인데 복부둘레가 97 백분위를 넘는 거대아 양상이라면 원인으로 고른다."
+   },
+   {
+    "k": "함정",
+    "v": "태아가 작다는 말만 보고 자궁태반 기능부전을 고르는 것 — 이 태아는 배와 다리가 정상이고 머리만 작다."
+   },
+   {
+    "k": "제작 가정",
+    "v": "FETAL_PLANES_DB 는 표준 단면 분류만 있고 산모 나이·임신 주수·병력·계측값이 없다 — 임신 중기 정밀 초음파에서 머리 계측만 작은 상황과 임신 초기 열성 질환 병력을 가정했다 (가정한 정보: 임신 22주 정밀 초음파 검사를 받은 임신부 · 임신 초기에 2주 동안 미열과 피로, 목의 림프절 부종이 있었으나 저절로 나았다 · 어린이집 교사로 일한다)"
+   },
+   {
+    "k": "학습목표",
+    "v": "태아 머리 축상 단면을 머리 계측 단면으로 알아보고, 복부·대퇴골은 정상인데 머리만 작은 소두증을 비대칭 태아발육제한(머리 보존)과 구별해 선천 거대세포바이러스 감염과 연결한다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 200: Cytomegalovirus and Human Herpesvirus Types 6, 7, and 8 · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 491: Medical Disorders During Pregnancy · Burgos-Artizzu XP, Coronado-Gutiérrez D, Valenzuela-Alcaraz B, et al. Evaluation of deep convolutional neural networks for automatic classification of common maternal fetal ultrasound planes. Sci Rep. 2020;10:10200 ## 출처 FETAL_PLANES_DB (Zenodo 3904280, CC BY 4.0) · Patient01384_Plane3_3_of_3 · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "감별",
+   "decision": "머리 축상 단면 계측만 3 백분위 미만이고 복부·대퇴골이 정상이면 소두증 — 임신 초기 열성 질환이 있으면 선천 거대세포바이러스 감염을 먼저 생각한다",
+   "rival": [
+    "D"
+   ],
+   "discriminator": "복부둘레가 정상이다 — 자궁태반 기능부전은 머리를 보존하고 배가 먼저 작아진다",
+   "steps": 2,
+   "chain": [
+    "영상: 두개골 타원과 정중선 반향 → 머리 계측 단면, 그 값만 3 백분위 미만 → 소두증",
+    "복부·대퇴골 정상 + 임신 초기 미열·림프절 부종 → 선천 거대세포바이러스 감염"
+   ],
+   "key": [
+    {
+     "item": "영상: 타원형 두개골 테두리와 정중선 반향이 보이는 태아 머리 축상 단면",
+     "why": "머리 계측 단면",
+     "also": []
+    },
+    {
+     "item": "그림과 같은 단면에서 측정한 값은 3 백분위 미만",
+     "why": "머리만 작다 — 소두증",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "태아 복부둘레와 대퇴골 길이는 임신 주수의 50 백분위",
+     "why": "자궁태반 기능부전·골격이형성증 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "양수량은 정상",
+     "why": "태반 기능부전 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "혈압 116/72 mmHg",
+     "why": "전자간증 맥락이 없음 — 결정적이지 않다",
+     "also": []
+    }
+   ],
+   "summary": "머리 계측 단면의 값만 3 백분위 미만이고 배와 대퇴골은 정상이라 소두증이다. 임신 초기 열성 질환 병력이 있어 선천 거대세포바이러스 감염이 가장 가능성이 높다.",
+   "switch": {
+    "choice": "D",
+    "condition": "머리는 정상이고 복부둘레가 3 백분위 미만이며 양수가 줄었다면 자궁태반 기능부전"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0824.png",
+   "caption": "태아 초음파 정지 영상, 오른쪽 위 글자는 기기 설정 — 크기 조정만 (FETAL_PLANES_DB, Zenodo, CC BY 4.0) ※ 발문의 임상 상황은 문항 구성을 위한 가정이다 — 원 데이터에는 나이·병력이 없다",
+   "alt": "ULTRASOUND 영상"
+  },
+  "attribution": {
+   "dataset": "FETAL_PLANES_DB: Common maternal-fetal ultrasound images",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://zenodo.org/records/3904280",
+   "asset_id": "FETALPLANES-Patient01384_Plane3_3_of_3",
+   "text": "FETAL_PLANES_DB (Zenodo 3904280, CC BY 4.0) · Patient01384_Plane3_3_of_3"
+  },
+  "run_id": "20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+  "qid": "Q0003"
+ },
+ {
+  "id": "imaging-2026-0823",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "호흡기",
+  "subject_file": "호흡기",
+  "setSubject": "통합(KMLE·USMLE 과목 배분 — 안과·호흡기·산과·소화기·혈액·감염·신장비뇨·소아·내분비)",
+  "subtopic": "호흡기 — 코로나19 폐렴으로 숨이 찬 젊은 남성의 저산소혈증",
+  "type": "호흡기 — 코로나19 폐렴으로 숨이 찬 젊은 남성의 저산소혈증",
+  "modality": "DX",
+  "step": "Step 2",
+  "difficulty": 3,
+  "difficultyLabel": "중",
+  "created": "2026-11-28",
+  "vignette": "A 36-year-old man comes to the emergency department because of 5 days of fever, dry cough, and muscle aches followed by 2 days of worsening shortness of breath. A nasopharyngeal swab is positive for SARS-CoV-2 by PCR. His temperature is 38.4°C, pulse is 104/min, respirations are 26/min, and blood pressure is 124/76 mm Hg. Arterial blood gas analysis while breathing room air shows a PaO2 of 58 mm Hg and a PaCO2 of 31 mm Hg. After 4 L/min of oxygen by nasal cannula, the PaO2 rises to 86 mm Hg. Hemoglobin is 14.2 g/dL. A chest x-ray is shown.",
+  "question": "Which of the following is the most likely primary mechanism of this patient's hypoxemia?",
+  "options": [
+   "Alveolar hypoventilation",
+   "Diffusion limitation at rest",
+   "Low inspired oxygen tension",
+   "Ventilation-perfusion mismatch",
+   "Intrapulmonary right-to-left shunt"
+  ],
+  "answer": 4,
+  "explanationText": "- 정답 핵심: The radiograph shows <b>patchy reticulonodular opacities in both mid and lower zones and around the hila</b>, without lobar consolidation or effusion — scattered alveolar and interstitial involvement. At sea level his A–a gradient is about 150 − 31/0.8 − 58 ≈ <b>53 mm Hg (increased)</b>, so hypoventilation and low inspired O2 are excluded. His PaO2 <b>rises briskly with only 4 L/min of oxygen</b>, which is typical of <b>V/Q mismatch</b>: poorly ventilated (but still ventilated) units receive more oxygen and correct.\n- 원리: <b>Five causes of hypoxemia, sorted by two bedside tests</b>: First, the A–a gradient. If PaCO2 is high and the gradient is normal, the lung is fine and ventilation is the problem (hypoventilation); a normal gradient with normal PaCO2 points to low inspired O2 (altitude). An increased gradient means the lung itself is abnormal — V/Q mismatch, shunt, or diffusion limitation.<br> <b>Second, the response to oxygen</b>: In V/Q mismatch, low-V/Q units still receive some gas, so raising FiO2 raises their alveolar PO2 and the PaO2 climbs readily. In a true shunt, blood passes through units that receive no ventilation at all; extra oxygen never reaches that blood, so PaO2 barely moves even at high FiO2 (as in ARDS or lobar collapse).<br> <b>Why PaCO2 is low</b>: Hypoxemia and lung receptors drive tachypnea; CO2 is easily eliminated by the well-ventilated units, so PaCO2 falls while PaO2 stays low.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">V/Q mismatch (answer)</th><th>Intrapulmonary shunt (closest distractor)</th></tr></thead><tbody> <tr><td>A–a gradient</td><td>Increased</td><td>Increased</td></tr> <tr><td>Response to low-flow O2</td><td><b>PaO2 rises substantially</b></td><td>Little rise even on high FiO2</td></tr> <tr><td>Typical setting</td><td>Patchy pneumonia, COPD, PE</td><td>ARDS, lobar consolidation, atelectasis</td></tr> </tbody></table> Both raise the A–a gradient; the oxygen challenge separates them. A brisk rise on 4 L/min favors V/Q mismatch; refractory hypoxemia on high FiO2 favors shunt.\n- 오답 이유:\n  - (A) Hypoventilation would be correct if PaCO2 were elevated with a normal A–a gradient, as after opioid overdose or with neuromuscular weakness.\n  - (B) Diffusion limitation causes hypoxemia mainly during exercise in interstitial fibrosis; at rest it rarely explains this degree of hypoxemia.\n  - (C) Low inspired oxygen tension applies at high altitude and would leave the A–a gradient normal, unlike this patient.\n  - (E) Shunt would be primary if his PaO2 stayed near 60 mm Hg despite a high FiO2, as in ARDS or complete lobar consolidation.\n- 함정: Labeling all COVID-19 hypoxemia as shunt — the brisk response to low-flow oxygen points to V/Q mismatch at this stage.\n- 학습목표: Attribute hypoxemia with an increased A–a gradient that corrects with modest supplemental oxygen to ventilation–perfusion mismatch in patchy viral pneumonia, and distinguish it from shunt and hypoventilation\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 296: Disturbances of Respiratory Function · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 42: Hypoxia and Cyanosis · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 205: SARS-CoV-2 and COVID-19\n\n## 출처\n- COVID-19-AR, The Cancer Imaging Archive (CC BY 4.0) · series …38073466 · Creative Commons Attribution 4.0 International · https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "The radiograph shows <b>patchy reticulonodular opacities in both mid and lower zones and around the hila</b>, without lobar consolidation or effusion — scattered alveolar and interstitial involvement. At sea level his A–a gradient is about 150 − 31/0.8 − 58 ≈ <b>53 mm Hg (increased)</b>, so hypoventilation and low inspired O2 are excluded. His PaO2 <b>rises briskly with only 4 L/min of oxygen</b>, which is typical of <b>V/Q mismatch</b>: poorly ventilated (but still ventilated) units receive more oxygen and correct."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Five causes of hypoxemia, sorted by two bedside tests</b>: First, the A–a gradient. If PaCO2 is high and the gradient is normal, the lung is fine and ventilation is the problem (hypoventilation); a normal gradient with normal PaCO2 points to low inspired O2 (altitude). An increased gradient means the lung itself is abnormal — V/Q mismatch, shunt, or diffusion limitation.<br> <b>Second, the response to oxygen</b>: In V/Q mismatch, low-V/Q units still receive some gas, so raising FiO2 raises their alveolar PO2 and the PaO2 climbs readily. In a true shunt, blood passes through units that receive no ventilation at all; extra oxygen never reaches that blood, so PaO2 barely moves even at high FiO2 (as in ARDS or lobar collapse).<br> <b>Why PaCO2 is low</b>: Hypoxemia and lung receptors drive tachypnea; CO2 is easily eliminated by the well-ventilated units, so PaCO2 falls while PaO2 stays low."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">V/Q mismatch (answer)</th><th>Intrapulmonary shunt (closest distractor)</th></tr></thead><tbody> <tr><td>A–a gradient</td><td>Increased</td><td>Increased</td></tr> <tr><td>Response to low-flow O2</td><td><b>PaO2 rises substantially</b></td><td>Little rise even on high FiO2</td></tr> <tr><td>Typical setting</td><td>Patchy pneumonia, COPD, PE</td><td>ARDS, lobar consolidation, atelectasis</td></tr> </tbody></table> Both raise the A–a gradient; the oxygen challenge separates them. A brisk rise on 4 L/min favors V/Q mismatch; refractory hypoxemia on high FiO2 favors shunt."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(A) Hypoventilation would be correct if PaCO2 were elevated with a normal A–a gradient, as after opioid overdose or with neuromuscular weakness.\n(B) Diffusion limitation causes hypoxemia mainly during exercise in interstitial fibrosis; at rest it rarely explains this degree of hypoxemia.\n(C) Low inspired oxygen tension applies at high altitude and would leave the A–a gradient normal, unlike this patient.\n(E) Shunt would be primary if his PaO2 stayed near 60 mm Hg despite a high FiO2, as in ARDS or complete lobar consolidation."
+   },
+   {
+    "k": "함정",
+    "v": "Labeling all COVID-19 hypoxemia as shunt — the brisk response to low-flow oxygen points to V/Q mismatch at this stage."
+   },
+   {
+    "k": "학습목표",
+    "v": "Attribute hypoxemia with an increased A–a gradient that corrects with modest supplemental oxygen to ventilation–perfusion mismatch in patchy viral pneumonia, and distinguish it from shunt and hypoventilation"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 296: Disturbances of Respiratory Function · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 42: Hypoxia and Cyanosis · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 205: SARS-CoV-2 and COVID-19 ## 출처 COVID-19-AR, The Cancer Imaging Archive (CC BY 4.0) · series …38073466 · Creative Commons Attribution 4.0 International · https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "기전",
+   "decision": "A–a 경사가 커져 있고 저유량 산소로 PaO2 가 크게 오르는 반점상 폐렴의 저산소혈증은 환기-관류 불균형이다",
+   "rival": [
+    "E"
+   ],
+   "discriminator": "4 L/min 산소에 PaO2 가 58 에서 86 으로 오른다 — 단락이라면 거의 오르지 않는다",
+   "steps": 2,
+   "chain": [
+    "PaCO2 31 + A–a 경사 약 53 → 폐 자체의 문제(환기저하·낮은 흡입 산소 배제)",
+    "영상: 양쪽 반점상 음영 + 저유량 산소에 PaO2 가 잘 오름 → 환기-관류 불균형"
+   ],
+   "key": [
+    {
+     "item": "영상: 양쪽 중·하폐야와 폐문 주위의 반점상·그물결절 음영, 대엽성 경화 없음",
+     "why": "흩어진 폐포·간질 침범",
+     "also": []
+    },
+    {
+     "item": "the PaO2 rises to 86 mm Hg",
+     "why": "산소에 잘 반응 — 단락이 아니다",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "a PaCO2 of 31 mm Hg",
+     "why": "환기저하 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "Hemoglobin is 14.2 g/dL",
+     "why": "산소 운반 능력 정상 — 기전 판단과 무관",
+     "also": []
+    }
+   ],
+   "summary": "A–a 경사가 커져 있어 폐 자체의 문제이고, 저유량 산소로 PaO2 가 크게 올라 단락이 아니다. 반점상 바이러스 폐렴의 저산소혈증은 환기-관류 불균형이다.",
+   "switch": {
+    "choice": "E",
+    "condition": "고농도 산소에도 PaO2 가 60 mmHg 근처에 머물렀다면 폐내 단락(급성호흡곤란증후군)"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0823.png",
+   "caption": "Frontal chest radiograph, resized only — no crop, windowing, or annotation (The Cancer Imaging Archive, CC BY 4.0)",
+   "alt": "DX 영상"
+  },
+  "attribution": {
+   "dataset": "TCIA COVID-19-AR",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/",
+   "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.14519.5.2.1.9999.103.1366955345279221160064538073466",
+   "asset_id": "TCIA-COVID19_AR-04780640604588",
+   "text": "COVID-19-AR, The Cancer Imaging Archive (CC BY 4.0) · series …38073466"
+  },
+  "run_id": "20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+  "qid": "Q0002"
+ },
+ {
+  "id": "imaging-2026-0822",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "안과",
+  "subject_file": "안과",
+  "setSubject": "통합(KMLE·USMLE 과목 배분 — 안과·호흡기·산과·소화기·혈액·감염·신장비뇨·소아·내분비)",
+  "subtopic": "안과 — 시력 저하 없는 당뇨병 환자의 정기 안저 검사",
+  "type": "안과 — 시력 저하 없는 당뇨병 환자의 정기 안저 검사",
+  "modality": "FUNDUS",
+  "step": "",
+  "difficulty": 3,
+  "difficultyLabel": "중",
+  "created": "2026-11-28",
+  "vignette": "제2형 당뇨병으로 8년째 메트포르민을 먹고 있는 환자가 정기 안과 검진을 위해 왔다. 시력 저하나 비문증은 없다. 교정시력은 양안 1.0 이다. 당화혈색소 7.4 %, 혈압 132/80 mmHg 이다. 빛간섭단층촬영에서 황반 두께는 정상이고 황반부종은 없다. 안저 사진은 그림과 같다.",
+  "question": "가장 적절한 처치는?",
+  "options": [
+   "1주 뒤 형광안저혈관조영술",
+   "혈당·혈압 조절과 1년 뒤 안저 재검",
+   "범망막광응고술",
+   "유리체강내 항VEGF 주사",
+   "유리체절제술"
+  ],
+  "answer": 2,
+  "explanationText": "- 정답 핵심: 안저에는 <b>시신경유두 위쪽의 작은 출혈 한 점과 황반 주위의 작은 붉은 점(미세동맥류) 몇 개</b>만 있고, <b>경성삼출물·면화반·정맥 염주화·신생혈관이 없다</b> — <b>경증 비증식 당뇨망막병증</b>이다. 빛간섭단층촬영에서 <b>황반부종도 없다</b>. 시력을 위협하는 소견(증식성 변화·중심부 황반부종)이 없으므로 안과 시술은 필요 없고, <b>혈당·혈압·지질 조절</b>을 이어 가며 <b>12개월 뒤 다시 안저 검사</b>를 한다.\n- 원리: <b>당뇨망막병증은 모세혈관 손상의 단계로 나뉜다</b>: 고혈당이 혈관 주위세포(pericyte)를 잃게 하면 모세혈관 벽이 약해져 주머니처럼 부푼다 — 이것이 <b>미세동맥류</b>이고 가장 먼저 보이는 소견이다. 더 진행하면 혈관이 새어 출혈·경성삼출물이 생기고, 모세혈관이 막혀 허혈이 되면 면화반·정맥 염주화·망막내 미세혈관 이상이 나타난다(중등도~중증 비증식).<br> <b>허혈이 신생혈관을 부른다</b>: 넓은 망막 허혈은 VEGF 를 분비시키고, 그 결과 생긴 약한 신생혈관이 유리체 출혈·견인 망막박리를 일으킨다(증식성). 범망막광응고술은 허혈 망막을 태워 VEGF 원천을 줄이는 치료라 <b>증식성(또는 고위험 중증 비증식)</b>에서만 쓴다.<br> <b>시력은 황반이 정한다</b>: 비증식 단계라도 중심부 황반부종이 있으면 시력이 떨어지며 이때 항VEGF 주사를 쓴다. 이 환자는 둘 다 없으므로 전신 조절과 정기 검진이 처치의 전부다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">경증 비증식 — 정답</th><th>증식성 당뇨망막병증 — 범망막광응고술 대상</th></tr></thead><tbody> <tr><td>안저 소견</td><td><b>미세동맥류·점상출혈 몇 개뿐</b></td><td>시신경유두·망막의 신생혈관, 유리체 출혈</td></tr> <tr><td>병태</td><td>모세혈관 벽 약화</td><td>넓은 허혈 → VEGF</td></tr> <tr><td>처치</td><td>전신 조절 + 12개월 뒤 재검</td><td>범망막광응고술 ± 항VEGF</td></tr> </tbody></table> 같은 당뇨망막병증이라도 「신생혈관이 있는가」와 「중심부 황반부종이 있는가」 두 질문이 시술 여부를 정한다. 둘 다 아니면 시술하지 않는다.\n- 오답 이유:\n  - ① 형광안저혈관조영술은 무관류 영역이나 숨은 신생혈관을 찾아야 하는 중증 비증식 단계라면 고려할 수 있다.\n  - ③ 범망막광응고술은 시신경유두나 망막에 신생혈관이 있거나 유리체 출혈이 생긴 증식성 망막병증이라면 정답이 된다.\n  - ④ 유리체강내 항VEGF 주사는 빛간섭단층촬영에서 중심부를 침범한 황반부종이 있고 시력이 떨어졌다면 정답이 된다.\n  - ⑤ 유리체절제술은 흡수되지 않는 유리체 출혈이나 황반을 끌어당기는 견인 망막박리가 있을 때 정답이 된다.\n- 함정: 출혈이 보인다는 사실만으로 레이저나 주사를 고르는 것 — 처치는 신생혈관과 황반부종 유무로 정한다.\n- 제작 가정: IDRiD 는 안저 사진과 망막병증 등급·황반부종 위험도만 있고 나이·성별·병력이 없다 — 시력 저하 없는 제2형 당뇨병 환자의 정기 검진 상황과 혈액검사 수치를 가정했다(황반부종 없음은 원 라벨과 같다) (가정한 정보: 제2형 당뇨병으로 8년째 메트포르민을 먹고 있는 환자 · 시력 저하나 비문증은 없다 · 당화혈색소 7.4 %)\n- 학습목표: 안저의 소수 미세동맥류·점상출혈만 있고 황반부종이 없는 경증 비증식 당뇨망막병증을 판독하고, 레이저·항VEGF 대상이 아니라 전신 조절과 1년 뒤 재검이 처치임을 안다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 417: Diabetes Mellitus: Complications · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 34: Disorders of the Eye · Porwal P, Pachade S, Kamble R, et al. Indian Diabetic Retinopathy Image Dataset (IDRiD): a database for diabetic retinopathy screening research. Data. 2018;3(3):25\n\n## 출처\n- IDRiD (IEEE DataPort, CC BY 4.0) · IDRiD_304 · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "안저에는 <b>시신경유두 위쪽의 작은 출혈 한 점과 황반 주위의 작은 붉은 점(미세동맥류) 몇 개</b>만 있고, <b>경성삼출물·면화반·정맥 염주화·신생혈관이 없다</b> — <b>경증 비증식 당뇨망막병증</b>이다. 빛간섭단층촬영에서 <b>황반부종도 없다</b>. 시력을 위협하는 소견(증식성 변화·중심부 황반부종)이 없으므로 안과 시술은 필요 없고, <b>혈당·혈압·지질 조절</b>을 이어 가며 <b>12개월 뒤 다시 안저 검사</b>를 한다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>당뇨망막병증은 모세혈관 손상의 단계로 나뉜다</b>: 고혈당이 혈관 주위세포(pericyte)를 잃게 하면 모세혈관 벽이 약해져 주머니처럼 부푼다 — 이것이 <b>미세동맥류</b>이고 가장 먼저 보이는 소견이다. 더 진행하면 혈관이 새어 출혈·경성삼출물이 생기고, 모세혈관이 막혀 허혈이 되면 면화반·정맥 염주화·망막내 미세혈관 이상이 나타난다(중등도~중증 비증식).<br> <b>허혈이 신생혈관을 부른다</b>: 넓은 망막 허혈은 VEGF 를 분비시키고, 그 결과 생긴 약한 신생혈관이 유리체 출혈·견인 망막박리를 일으킨다(증식성). 범망막광응고술은 허혈 망막을 태워 VEGF 원천을 줄이는 치료라 <b>증식성(또는 고위험 중증 비증식)</b>에서만 쓴다.<br> <b>시력은 황반이 정한다</b>: 비증식 단계라도 중심부 황반부종이 있으면 시력이 떨어지며 이때 항VEGF 주사를 쓴다. 이 환자는 둘 다 없으므로 전신 조절과 정기 검진이 처치의 전부다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">경증 비증식 — 정답</th><th>증식성 당뇨망막병증 — 범망막광응고술 대상</th></tr></thead><tbody> <tr><td>안저 소견</td><td><b>미세동맥류·점상출혈 몇 개뿐</b></td><td>시신경유두·망막의 신생혈관, 유리체 출혈</td></tr> <tr><td>병태</td><td>모세혈관 벽 약화</td><td>넓은 허혈 → VEGF</td></tr> <tr><td>처치</td><td>전신 조절 + 12개월 뒤 재검</td><td>범망막광응고술 ± 항VEGF</td></tr> </tbody></table> 같은 당뇨망막병증이라도 「신생혈관이 있는가」와 「중심부 황반부종이 있는가」 두 질문이 시술 여부를 정한다. 둘 다 아니면 시술하지 않는다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "① 형광안저혈관조영술은 무관류 영역이나 숨은 신생혈관을 찾아야 하는 중증 비증식 단계라면 고려할 수 있다.\n③ 범망막광응고술은 시신경유두나 망막에 신생혈관이 있거나 유리체 출혈이 생긴 증식성 망막병증이라면 정답이 된다.\n④ 유리체강내 항VEGF 주사는 빛간섭단층촬영에서 중심부를 침범한 황반부종이 있고 시력이 떨어졌다면 정답이 된다.\n⑤ 유리체절제술은 흡수되지 않는 유리체 출혈이나 황반을 끌어당기는 견인 망막박리가 있을 때 정답이 된다."
+   },
+   {
+    "k": "함정",
+    "v": "출혈이 보인다는 사실만으로 레이저나 주사를 고르는 것 — 처치는 신생혈관과 황반부종 유무로 정한다."
+   },
+   {
+    "k": "제작 가정",
+    "v": "IDRiD 는 안저 사진과 망막병증 등급·황반부종 위험도만 있고 나이·성별·병력이 없다 — 시력 저하 없는 제2형 당뇨병 환자의 정기 검진 상황과 혈액검사 수치를 가정했다(황반부종 없음은 원 라벨과 같다) (가정한 정보: 제2형 당뇨병으로 8년째 메트포르민을 먹고 있는 환자 · 시력 저하나 비문증은 없다 · 당화혈색소 7.4 %)"
+   },
+   {
+    "k": "학습목표",
+    "v": "안저의 소수 미세동맥류·점상출혈만 있고 황반부종이 없는 경증 비증식 당뇨망막병증을 판독하고, 레이저·항VEGF 대상이 아니라 전신 조절과 1년 뒤 재검이 처치임을 안다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 417: Diabetes Mellitus: Complications · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 34: Disorders of the Eye · Porwal P, Pachade S, Kamble R, et al. Indian Diabetic Retinopathy Image Dataset (IDRiD): a database for diabetic retinopathy screening research. Data. 2018;3(3):25 ## 출처 IDRiD (IEEE DataPort, CC BY 4.0) · IDRiD_304 · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "다음 처치",
+   "decision": "미세동맥류·점상출혈 몇 개뿐이고 신생혈관과 황반부종이 없으면 경증 비증식 당뇨망막병증 — 시술 없이 전신 조절과 1년 뒤 재검",
+   "rival": [
+    "C"
+   ],
+   "discriminator": "신생혈관·유리체 출혈이 없다 — 범망막광응고술의 대상이 아니다",
+   "steps": 2,
+   "chain": [
+    "영상: 미세동맥류·점상출혈 몇 개, 경성삼출물·면화반·신생혈관 없음 → 경증 비증식 당뇨망막병증",
+    "황반부종 없음 + 시력 정상 → 시술 없이 전신 조절과 12개월 뒤 재검"
+   ],
+   "key": [
+    {
+     "item": "영상: 황반 주위의 작은 미세동맥류와 점상출혈 몇 개, 신생혈관 없음",
+     "why": "경증 비증식 단계",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "황반부종은 없다",
+     "why": "항VEGF 주사의 필요성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "교정시력은 양안 1.0",
+     "why": "시력을 위협하는 황반 병변 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "당화혈색소 7.4 %",
+     "why": "전신 조절을 이어 갈 근거 — 진단을 정하지 않는다",
+     "also": []
+    }
+   ],
+   "background": [],
+   "summary": "안저에 미세동맥류·점상출혈만 있고 신생혈관·황반부종이 없어 경증 비증식 당뇨망막병증이다. 시술 없이 혈당·혈압 조절과 1년 뒤 재검을 한다.",
+   "switch": {
+    "choice": "D",
+    "condition": "빛간섭단층촬영에서 중심부를 침범한 황반부종이 있고 시력이 떨어졌다면 항VEGF 주사"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0822.jpg",
+   "caption": "안저 사진, 원본 그대로 축소만 (IEEE DataPort, CC BY 4.0) ※ 발문의 임상 상황은 문항 구성을 위한 가정이다 — 원 데이터에는 나이·병력이 없다",
+   "alt": "FUNDUS 영상"
+  },
+  "attribution": {
+   "dataset": "Indian Diabetic Retinopathy Image Dataset (IDRiD)",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://idrid.grand-challenge.org/Data/",
+   "asset_id": "IDRID-IDRiD_304",
+   "text": "IDRiD (IEEE DataPort, CC BY 4.0) · IDRiD_304"
+  },
+  "run_id": "20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+  "qid": "Q0001"
+ },
+ {
   "id": "imaging-2026-0821",
   "exam": "imaging",
   "style": "usmle_style",
@@ -256,6 +763,641 @@ window.IMAGING_QUESTIONS = [
   },
   "run_id": "20261128T202043Z_일일심전도_2026-11-29_2units_2q_17475e40",
   "qid": "Q0001"
+ },
+ {
+  "id": "imaging-2026-0830",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "내분비",
+  "subject_file": "내분비",
+  "setSubject": "통합(KMLE·USMLE 과목 배분 — 안과·호흡기·산과·소화기·혈액·감염·신장비뇨·소아·내분비)",
+  "subtopic": "내분비·대사 — 체중 감량 약을 먹는 여성의 두근거림과 체중 감소",
+  "type": "내분비·대사 — 체중 감량 약을 먹는 여성의 두근거림과 체중 감소",
+  "modality": "",
+  "step": "",
+  "difficulty": 5,
+  "difficultyLabel": "최상",
+  "created": "2026-11-28",
+  "vignette": "34세 여자가 두 달 전부터 두근거림, 더위를 못 참음, 체중 감소 5 kg 으로 왔다. 석 달 전부터 체중 감량 클리닉에서 받은 약을 먹고 있으나 성분은 모른다. 최근 1년 안에 출산이나 조영제 검사는 없었다. 혈압 132/70 mmHg, 맥박 108회/분이다. 갑상선은 만져지지 않고 압통이 없으며 안구돌출은 없다. 유리 T4 3.1 ng/dL(참고치 0.8~1.8), 갑상선자극호르몬 0.01 μIU/mL 미만이다. 적혈구침강속도 8 mm/h 이다. 갑상선 방사성 요오드 섭취율은 24시간에 1 % 이다. 혈청 티로글로불린은 측정 하한 미만이다.",
+  "question": "진단으로 가장 적절한 것은?",
+  "options": [
+   "외인성 갑상선호르몬 섭취",
+   "무통성 갑상선염",
+   "아급성 갑상선염",
+   "그레이브스병",
+   "요오드 유발 갑상선중독증"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답 핵심: 유리 T4 가 높고 TSH 가 억제된 <b>갑상선중독증</b>인데 <b>방사성 요오드 섭취율이 1 %</b>로 낮다 — 갑상선이 호르몬을 만들지 않는 상태다(파괴성 갑상선염 또는 외부 호르몬). 둘을 가르는 것은 <b>티로글로불린</b>이다. 갑상선염은 여포가 파괴되며 티로글로불린이 새어 나와 <b>높은데</b>, 이 환자는 <b>측정 하한 미만</b>이다. 외부 호르몬이 TSH 를 억제해 갑상선이 쉬면서 티로글로불린도 줄어든 것 — 성분을 모르는 체중 감량 약에 섞인 <b>외인성 갑상선호르몬</b>이다.\n- 원리: <b>섭취율이 먼저 묻는 것 — 「갑상선이 호르몬을 만들고 있는가」</b>: 그레이브스병·독성 결절은 갑상선이 과도하게 합성하므로 요오드를 많이 끌어들여 섭취율이 높다. 반대로 섭취율이 낮으면 혈중 호르몬이 다른 곳에서 왔다: ① 염증으로 저장된 호르몬이 쏟아진 파괴성 갑상선염(무통성·산후·아급성), ② 외부에서 먹은 호르몬, ③ 요오드 과다로 섭취 측정이 희석된 경우.<br> <b>티로글로불린이 두 번째 질문에 답한다</b>: 티로글로불린은 갑상선 여포 안에서 호르몬을 저장하는 단백으로 갑상선 밖에서는 만들어지지 않는다. 여포가 파괴되면(갑상선염) 혈중으로 새어 나와 오른다. 외부 호르몬을 먹으면 TSH 가 억제되어 갑상선이 위축되고 티로글로불린 분비가 줄어 낮다. 요오드 유발 갑상선중독증도 갑상선이 직접 호르몬을 만들므로 티로글로불린은 정상~높다.<br> <b>주의</b>: 티로글로불린 자가항체가 있으면 측정값이 거짓으로 낮을 수 있어 항체를 함께 확인한다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">외인성 갑상선호르몬 — 정답</th><th>무통성 갑상선염 — 가장 가까운 오답</th></tr></thead><tbody> <tr><td>방사성 요오드 섭취율</td><td>낮음</td><td>낮음</td></tr> <tr><td>혈청 티로글로불린</td><td><b>낮음(갑상선 위축)</b></td><td><b>높음(여포 파괴로 유출)</b></td></tr> <tr><td>갑상선 크기</td><td>작거나 만져지지 않음</td><td>정상~약간 커짐</td></tr> <tr><td>경과</td><td>약을 끊으면 회복</td><td>갑상선중독기 → 기능저하기 → 회복</td></tr> </tbody></table> 섭취율이 낮은 갑상선중독증에서 티로글로불린이 낮으면 외부 호르몬, 높으면 갑상선염이다. 압통·적혈구침강속도 상승이 있으면 갑상선염 중 아급성이다.\n- 오답 이유:\n  - ② 무통성 갑상선염은 섭취율이 낮은 것은 같지만 혈청 티로글로불린이 높았다면 정답이 된다.\n  - ③ 아급성 갑상선염은 바이러스 감염 뒤 갑상선 압통과 높은 적혈구침강속도가 있었다면 정답이 된다.\n  - ④ 그레이브스병은 방사성 요오드 섭취율이 미만성으로 높고 안구돌출이나 TSH 수용체 항체가 있었다면 정답이 된다.\n  - ⑤ 요오드 유발 갑상선중독증은 최근 조영제·아미오다론 노출이 있고 티로글로불린이 높았다면 정답이 된다.\n- 함정: 섭취율이 낮다는 것만 보고 무통성 갑상선염을 고르는 것 — 티로글로불린이 낮다는 마지막 소견이 갑상선염을 뒤집는다.\n- 학습목표: 방사성 요오드 섭취율이 낮은 갑상선중독증에서 혈청 티로글로불린으로 외인성 갑상선호르몬 섭취와 무통성 갑상선염을 가른다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 396: Hyperthyroidism and Other Causes of Thyrotoxicosis · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 394: Thyroid Gland Physiology and Testing · Ross DS, Burch HB, Cooper DS, et al. 2016 American Thyroid Association Guidelines for Diagnosis and Management of Hyperthyroidism and Other Causes of Thyrotoxicosis. Thyroid. 2016;26(10):1343-1421",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "유리 T4 가 높고 TSH 가 억제된 <b>갑상선중독증</b>인데 <b>방사성 요오드 섭취율이 1 %</b>로 낮다 — 갑상선이 호르몬을 만들지 않는 상태다(파괴성 갑상선염 또는 외부 호르몬). 둘을 가르는 것은 <b>티로글로불린</b>이다. 갑상선염은 여포가 파괴되며 티로글로불린이 새어 나와 <b>높은데</b>, 이 환자는 <b>측정 하한 미만</b>이다. 외부 호르몬이 TSH 를 억제해 갑상선이 쉬면서 티로글로불린도 줄어든 것 — 성분을 모르는 체중 감량 약에 섞인 <b>외인성 갑상선호르몬</b>이다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>섭취율이 먼저 묻는 것 — 「갑상선이 호르몬을 만들고 있는가」</b>: 그레이브스병·독성 결절은 갑상선이 과도하게 합성하므로 요오드를 많이 끌어들여 섭취율이 높다. 반대로 섭취율이 낮으면 혈중 호르몬이 다른 곳에서 왔다: ① 염증으로 저장된 호르몬이 쏟아진 파괴성 갑상선염(무통성·산후·아급성), ② 외부에서 먹은 호르몬, ③ 요오드 과다로 섭취 측정이 희석된 경우.<br> <b>티로글로불린이 두 번째 질문에 답한다</b>: 티로글로불린은 갑상선 여포 안에서 호르몬을 저장하는 단백으로 갑상선 밖에서는 만들어지지 않는다. 여포가 파괴되면(갑상선염) 혈중으로 새어 나와 오른다. 외부 호르몬을 먹으면 TSH 가 억제되어 갑상선이 위축되고 티로글로불린 분비가 줄어 낮다. 요오드 유발 갑상선중독증도 갑상선이 직접 호르몬을 만들므로 티로글로불린은 정상~높다.<br> <b>주의</b>: 티로글로불린 자가항체가 있으면 측정값이 거짓으로 낮을 수 있어 항체를 함께 확인한다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">외인성 갑상선호르몬 — 정답</th><th>무통성 갑상선염 — 가장 가까운 오답</th></tr></thead><tbody> <tr><td>방사성 요오드 섭취율</td><td>낮음</td><td>낮음</td></tr> <tr><td>혈청 티로글로불린</td><td><b>낮음(갑상선 위축)</b></td><td><b>높음(여포 파괴로 유출)</b></td></tr> <tr><td>갑상선 크기</td><td>작거나 만져지지 않음</td><td>정상~약간 커짐</td></tr> <tr><td>경과</td><td>약을 끊으면 회복</td><td>갑상선중독기 → 기능저하기 → 회복</td></tr> </tbody></table> 섭취율이 낮은 갑상선중독증에서 티로글로불린이 낮으면 외부 호르몬, 높으면 갑상선염이다. 압통·적혈구침강속도 상승이 있으면 갑상선염 중 아급성이다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "② 무통성 갑상선염은 섭취율이 낮은 것은 같지만 혈청 티로글로불린이 높았다면 정답이 된다.\n③ 아급성 갑상선염은 바이러스 감염 뒤 갑상선 압통과 높은 적혈구침강속도가 있었다면 정답이 된다.\n④ 그레이브스병은 방사성 요오드 섭취율이 미만성으로 높고 안구돌출이나 TSH 수용체 항체가 있었다면 정답이 된다.\n⑤ 요오드 유발 갑상선중독증은 최근 조영제·아미오다론 노출이 있고 티로글로불린이 높았다면 정답이 된다."
+   },
+   {
+    "k": "함정",
+    "v": "섭취율이 낮다는 것만 보고 무통성 갑상선염을 고르는 것 — 티로글로불린이 낮다는 마지막 소견이 갑상선염을 뒤집는다."
+   },
+   {
+    "k": "학습목표",
+    "v": "방사성 요오드 섭취율이 낮은 갑상선중독증에서 혈청 티로글로불린으로 외인성 갑상선호르몬 섭취와 무통성 갑상선염을 가른다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 396: Hyperthyroidism and Other Causes of Thyrotoxicosis · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 394: Thyroid Gland Physiology and Testing · Ross DS, Burch HB, Cooper DS, et al. 2016 American Thyroid Association Guidelines for Diagnosis and Management of Hyperthyroidism and Other Causes of Thyrotoxicosis. Thyroid. 2016;26(10):1343-1421"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "감별",
+   "decision": "방사성 요오드 섭취율이 낮은 갑상선중독증에서 티로글로불린이 측정 하한 미만이면 외인성 갑상선호르몬 섭취다",
+   "rival": [
+    "B"
+   ],
+   "discriminator": "티로글로불린이 낮다 — 갑상선염이라면 여포 파괴로 높다",
+   "steps": 3,
+   "chain": [
+    "유리 T4 상승 + TSH 억제 → 갑상선중독증",
+    "방사성 요오드 섭취율 1 % → 갑상선이 합성하지 않음(갑상선염·외부 호르몬·요오드)",
+    "티로글로불린 측정 하한 미만 + 압통·적혈구침강속도 상승 없음 → 외인성 갑상선호르몬"
+   ],
+   "key": [
+    {
+     "item": "갑상선 방사성 요오드 섭취율은 24시간에 1 %",
+     "why": "합성이 없는 갑상선중독증",
+     "also": []
+    },
+    {
+     "item": "혈청 티로글로불린은 측정 하한 미만",
+     "why": "갑상선염과 가르는 결정적 소견",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "압통이 없으며",
+     "why": "아급성 갑상선염 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "적혈구침강속도 8 mm/h",
+     "why": "아급성 갑상선염 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "최근 1년 안에 출산이나 조영제 검사는 없었다",
+     "why": "산후 갑상선염·요오드 유발 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "체중 감량 클리닉에서 받은 약",
+     "why": "노출 단서 — 성분을 몰라 단독으로는 결정적이지 않다",
+     "also": []
+    }
+   ],
+   "summary": "섭취율이 낮은 갑상선중독증이라 갑상선이 합성하지 않는 상태다. 티로글로불린이 측정 하한 미만이어서 갑상선염이 아니라 외인성 갑상선호르몬 섭취다.",
+   "switch": {
+    "choice": "B",
+    "condition": "같은 상황에서 티로글로불린이 크게 높았다면 무통성 갑상선염"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": null,
+  "attribution": {
+   "dataset": "",
+   "license": "",
+   "license_url": "",
+   "url": "",
+   "asset_id": "",
+   "text": ""
+  },
+  "run_id": "20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+  "qid": "Q0009"
+ },
+ {
+  "id": "imaging-2026-0829",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "소아과",
+  "subject_file": "소아과",
+  "setSubject": "통합(KMLE·USMLE 과목 배분 — 안과·호흡기·산과·소화기·혈액·감염·신장비뇨·소아·내분비)",
+  "subtopic": "소아청소년 — 담즙성 구토를 하는 생후 3주 남아",
+  "type": "소아청소년 — 담즙성 구토를 하는 생후 3주 남아",
+  "modality": "",
+  "step": "Step 2",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-11-28",
+  "vignette": "A 3-week-old boy is brought to the emergency department because of 6 hours of repeated green vomiting. He was born at term after an uncomplicated pregnancy and had been feeding well and passing normal stools. He is irritable but consolable. His temperature is 37.0°C, pulse is 168/min, and capillary refill time is 2 seconds. The abdomen is soft and not distended, and no mass is palpable. There is no blood in the diaper. An abdominal x-ray shows a nonspecific bowel gas pattern without free air.",
+  "question": "Which of the following is the most appropriate next step in diagnosis?",
+  "options": [
+   "Contrast enema",
+   "Trial of thickened feeds",
+   "Abdominal CT with intravenous contrast",
+   "Upper gastrointestinal contrast series",
+   "Ultrasonography of the pylorus"
+  ],
+  "answer": 4,
+  "explanationText": "- 정답 핵심: <b>Bilious (green) vomiting in a neonate</b> means obstruction distal to the ampulla of Vater and is <b>malrotation with midgut volvulus until proven otherwise</b>, even when the abdomen is soft and the x-ray is nonspecific. He is <b>hemodynamically stable without peritonitis</b>, so there is time for the confirming test: an <b>upper GI contrast series</b>, which shows the duodenojejunal junction lying right of the midline or a corkscrew duodenum. Unstable infants go straight to surgery.\n- 원리: <b>Why bile matters</b>: Bile enters the duodenum at the ampulla. Vomit is green only if the obstruction lies beyond that point. Pyloric stenosis is proximal to the ampulla, so its vomit is non-bilious milk. Green vomit therefore points the search to the duodenum and beyond.<br> <b>Why malrotation is the emergency</b>: When the midgut fails to complete its 270° counterclockwise rotation, the small bowel mesentery has a narrow base. The bowel can twist around the superior mesenteric artery (volvulus), cutting off blood to the entire midgut within hours. Early on, the abdomen can look benign; by the time it is distended and bloody, much of the bowel may be lost.<br> <b>Why the upper GI series</b>: It shows where the duodenojejunal junction (ligament of Treitz) lies. Normally it is left of the spine at the level of the pylorus; in malrotation it is low and to the right, and in volvulus the duodenum tapers in a corkscrew or beak. It remains the reference test in stable infants.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Malrotation/volvulus → upper GI series (answer)</th><th>Pyloric stenosis → pyloric ultrasonography (closest distractor)</th></tr></thead><tbody> <tr><td>Vomitus</td><td><b>Bilious (green)</b></td><td>Non-bilious, projectile</td></tr> <tr><td>Level</td><td>Distal to the ampulla</td><td>Gastric outlet</td></tr> <tr><td>Exam/labs</td><td>Can be benign early</td><td>Olive-shaped mass, hypochloremic alkalosis</td></tr> </tbody></table> Both present at 2–6 weeks with vomiting. The color of the vomit sorts them: green goes to an upper GI series (or surgery if unstable); milky, projectile vomiting goes to pyloric ultrasonography.\n- 오답 이유:\n  - (A) A contrast enema is used for distal obstruction such as Hirschsprung disease or meconium ileus, with distention and delayed stool passage.\n  - (B) Thickened feeds suit physiologic reflux with effortless non-bilious spit-ups in a thriving infant; bilious vomiting is never managed that way.\n  - (C) Abdominal CT is not the standard test for malrotation in a neonate; it adds radiation and delay in a stable infant.\n  - (E) Pyloric ultrasonography would be next if the vomiting were non-bilious and projectile, with an olive-shaped mass or hypochloremic alkalosis.\n- 함정: Being reassured by a soft abdomen and normal x-ray — volvulus can look benign until the bowel is already ischemic.\n- 학습목표: Treat bilious vomiting in a neonate as malrotation with midgut volvulus until proven otherwise and obtain an upper GI contrast series in a stable infant, distinguishing it from pyloric stenosis\n- 근거·출처: Kliegman RM, St Geme JW, Blum NJ, et al. Nelson Textbook of Pediatrics, 22nd ed. Elsevier; 2024. Malrotation · Applegate KE. Evidence-based diagnosis of malrotation and volvulus. Pediatr Radiol. 2009;39 Suppl 2:S161-S163",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "<b>Bilious (green) vomiting in a neonate</b> means obstruction distal to the ampulla of Vater and is <b>malrotation with midgut volvulus until proven otherwise</b>, even when the abdomen is soft and the x-ray is nonspecific. He is <b>hemodynamically stable without peritonitis</b>, so there is time for the confirming test: an <b>upper GI contrast series</b>, which shows the duodenojejunal junction lying right of the midline or a corkscrew duodenum. Unstable infants go straight to surgery."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Why bile matters</b>: Bile enters the duodenum at the ampulla. Vomit is green only if the obstruction lies beyond that point. Pyloric stenosis is proximal to the ampulla, so its vomit is non-bilious milk. Green vomit therefore points the search to the duodenum and beyond.<br> <b>Why malrotation is the emergency</b>: When the midgut fails to complete its 270° counterclockwise rotation, the small bowel mesentery has a narrow base. The bowel can twist around the superior mesenteric artery (volvulus), cutting off blood to the entire midgut within hours. Early on, the abdomen can look benign; by the time it is distended and bloody, much of the bowel may be lost.<br> <b>Why the upper GI series</b>: It shows where the duodenojejunal junction (ligament of Treitz) lies. Normally it is left of the spine at the level of the pylorus; in malrotation it is low and to the right, and in volvulus the duodenum tapers in a corkscrew or beak. It remains the reference test in stable infants."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Malrotation/volvulus → upper GI series (answer)</th><th>Pyloric stenosis → pyloric ultrasonography (closest distractor)</th></tr></thead><tbody> <tr><td>Vomitus</td><td><b>Bilious (green)</b></td><td>Non-bilious, projectile</td></tr> <tr><td>Level</td><td>Distal to the ampulla</td><td>Gastric outlet</td></tr> <tr><td>Exam/labs</td><td>Can be benign early</td><td>Olive-shaped mass, hypochloremic alkalosis</td></tr> </tbody></table> Both present at 2–6 weeks with vomiting. The color of the vomit sorts them: green goes to an upper GI series (or surgery if unstable); milky, projectile vomiting goes to pyloric ultrasonography."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(A) A contrast enema is used for distal obstruction such as Hirschsprung disease or meconium ileus, with distention and delayed stool passage.\n(B) Thickened feeds suit physiologic reflux with effortless non-bilious spit-ups in a thriving infant; bilious vomiting is never managed that way.\n(C) Abdominal CT is not the standard test for malrotation in a neonate; it adds radiation and delay in a stable infant.\n(E) Pyloric ultrasonography would be next if the vomiting were non-bilious and projectile, with an olive-shaped mass or hypochloremic alkalosis."
+   },
+   {
+    "k": "함정",
+    "v": "Being reassured by a soft abdomen and normal x-ray — volvulus can look benign until the bowel is already ischemic."
+   },
+   {
+    "k": "학습목표",
+    "v": "Treat bilious vomiting in a neonate as malrotation with midgut volvulus until proven otherwise and obtain an upper GI contrast series in a stable infant, distinguishing it from pyloric stenosis"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Kliegman RM, St Geme JW, Blum NJ, et al. Nelson Textbook of Pediatrics, 22nd ed. Elsevier; 2024. Malrotation · Applegate KE. Evidence-based diagnosis of malrotation and volvulus. Pediatr Radiol. 2009;39 Suppl 2:S161-S163"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "검사 선택",
+   "decision": "신생아의 담즙성 구토는 중장 꼬임을 동반한 장회전이상으로 보고, 혈역학이 안정되어 있으면 상부위장관 조영술로 확인한다",
+   "rival": [
+    "E"
+   ],
+   "discriminator": "구토가 초록색(담즙성)이다 — 유문협착은 팽대부보다 위라 담즙이 섞이지 않는다",
+   "steps": 2,
+   "chain": [
+    "생후 3주의 초록색 구토 → 팽대부 아래 폐쇄 → 장회전이상·중장 꼬임 의심",
+    "혈역학 안정 + 복막염 없음 → 상부위장관 조영술(불안정하면 바로 수술)"
+   ],
+   "key": [
+    {
+     "item": "repeated green vomiting",
+     "why": "담즙성 구토 — 팽대부 아래 폐쇄",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "no mass is palpable",
+     "why": "유문협착(올리브 모양 덩이) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "had been feeding well and passing normal stools",
+     "why": "히르슈스프룽병 같은 원위 폐쇄 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "capillary refill time is 2 seconds",
+     "why": "안정 — 영상 확인 시간이 있다",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "The abdomen is soft and not distended",
+     "why": "초기 꼬임은 배가 부드러울 수 있어 안심 근거가 아니다",
+     "also": []
+    }
+   ],
+   "summary": "신생아의 담즙성 구토는 장회전이상과 중장 꼬임으로 보고 다룬다. 혈역학이 안정되어 있어 상부위장관 조영술로 확인한다.",
+   "switch": {
+    "choice": "E",
+    "condition": "구토가 담즙 없는 분출성이고 저염소성 알칼리증이 있었다면 유문 초음파"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": null,
+  "attribution": {
+   "dataset": "",
+   "license": "",
+   "license_url": "",
+   "url": "",
+   "asset_id": "",
+   "text": ""
+  },
+  "run_id": "20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+  "qid": "Q0008"
+ },
+ {
+  "id": "imaging-2026-0828",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "신장·비뇨기",
+  "subject_file": "신장·비뇨기",
+  "setSubject": "통합(KMLE·USMLE 과목 배분 — 안과·호흡기·산과·소화기·혈액·감염·신장비뇨·소아·내분비)",
+  "subtopic": "신장·비뇨 — 고강도 운동 다음 날 허벅지 통증과 진한 소변",
+  "type": "신장·비뇨 — 고강도 운동 다음 날 허벅지 통증과 진한 소변",
+  "modality": "",
+  "step": "",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-11-28",
+  "vignette": "24세 남자가 어제 처음으로 고강도 반복 운동을 2시간 한 뒤 허벅지 근육이 심하게 아프고 소변이 콜라색이라 왔다. 복용하는 약은 없다. 혈압 128/76 mmHg, 맥박 88회/분이다. 양쪽 넙다리 근육에 압통과 부종이 있다. 혈청 크레아틴키나아제 48,000 U/L, 크레아티닌 1.4 mg/dL, 칼륨 5.0 mEq/L, 칼슘 8.6 mg/dL, 탄산수소 22 mEq/L 이다. 소변 시험지봉 검사에서 잠혈 3+ 이나 소변 현미경검사에서 적혈구는 고배율 시야당 0~2개이다.",
+  "question": "가장 적절한 처치는?",
+  "options": [
+   "칼슘 글루콘산 정맥 주사",
+   "신장 생검",
+   "생리식염수 대량 정맥 주입",
+   "응급 혈액투석",
+   "푸로세마이드 정맥 주사"
+  ],
+  "answer": 3,
+  "explanationText": "- 정답 핵심: 고강도 운동 뒤 <b>근육통·근육 부종·콜라색 소변</b>, <b>크레아틴키나아제 48,000 U/L</b>, 그리고 <b>시험지봉 잠혈 3+ 인데 적혈구가 거의 없는</b> 소견은 소변의 헴 색소가 <b>미오글로빈</b>이라는 뜻 — <b>횡문근융해</b>다. 크레아티닌이 오르기 시작해 색소 신병증이 진행 중이므로, 첫 처치는 <b>생리식염수 같은 등장성 수액을 대량으로</b> 주어 소변량을 시간당 200~300 mL 로 유지하는 것이다.\n- 원리: <b>미오글로빈이 콩팥을 다치게 하는 세 경로</b>: ① 손상된 근육으로 수분이 빠져나가 혈관 내 용적이 줄고 콩팥 혈류가 감소한다. ② 사구체에서 걸러진 미오글로빈이 산성 소변에서 Tamm-Horsfall 단백과 엉겨 세관을 막는다. ③ 헴의 철이 산화 스트레스를 일으켜 세관 상피를 직접 손상한다.<br> <b>그래서 수액이 핵심이다</b>: 대량 수액은 혈관 내 용적을 회복하고, 세관을 흐르는 소변량을 늘려 미오글로빈을 희석·세척해 원주 형성을 막는다. 일찍 시작할수록 효과가 크다.<br> <b>시험지봉의 함정</b>: 시험지봉의 잠혈 반응은 헴의 과산화효소 활성을 보는 것이라 적혈구·헤모글로빈·미오글로빈을 구별하지 못한다. 잠혈 양성인데 현미경에서 적혈구가 없으면 헤모글로빈뇨나 미오글로빈뇨이고, 크레아틴키나아제가 크게 오르면 미오글로빈뇨다.<br> <b>칼슘은 왜 낮은가</b>: 손상된 근육에 칼슘이 침착되어 초기에 저칼슘혈증이 온다. 증상이 없으면 보충하지 않는다 — 회복기에 고칼슘혈증으로 되튈 수 있다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">대량 등장성 수액 — 정답</th><th>응급 혈액투석 — 가장 가까운 오답</th></tr></thead><tbody> <tr><td>대상</td><td><b>콩팥 기능이 남아 있는 초기 색소 신병증</b></td><td>투석 적응증이 생긴 급성 콩팥손상</td></tr> <tr><td>칼륨·산증</td><td><b>칼륨 5.0, 탄산수소 22 — 조절 가능</b></td><td>치료 불응 고칼륨혈증·중증 산증</td></tr> <tr><td>체액</td><td>부족</td><td>과부하·무뇨</td></tr> </tbody></table> 투석은 미오글로빈을 거의 제거하지 못하므로 예방 목적으로 하지 않는다. 고칼륨혈증·산증·체액과다·요독 같은 일반 투석 적응증이 생길 때만 한다.\n- 오답 이유:\n  - ① 칼슘 글루콘산은 고칼륨혈증으로 심전도 변화가 있거나 저칼슘혈증으로 테타니·경련이 생겼다면 정답이 된다.\n  - ② 신장 생검은 원인이 뚜렷하지 않은 급속진행 사구체신염처럼 단백뇨·적혈구 원주가 있을 때 고려한다.\n  - ④ 응급 혈액투석은 치료에 반응하지 않는 고칼륨혈증·중증 대사산증·체액과다나 무뇨가 생겼다면 정답이 된다.\n  - ⑤ 푸로세마이드는 충분히 수액을 준 뒤 체액과다가 생긴 경우에만 쓰며, 탈수 상태에서는 소변을 산성화하고 신장 손상을 악화시킨다.\n- 함정: 잠혈 3+ 를 보고 사구체 출혈이나 신장 질환을 의심하는 것 — 현미경에서 적혈구가 없으면 미오글로빈뇨다.\n- 학습목표: 고강도 운동 뒤 근육통·콜라색 소변·크레아틴키나아제 상승과 「잠혈 양성·적혈구 없음」으로 횡문근융해를 진단하고 첫 처치로 대량 등장성 수액을 준다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 321: Acute Kidney Injury · Bosch X, Poch E, Grau JM. Rhabdomyolysis and acute kidney injury. N Engl J Med. 2009;361(1):62-72",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "고강도 운동 뒤 <b>근육통·근육 부종·콜라색 소변</b>, <b>크레아틴키나아제 48,000 U/L</b>, 그리고 <b>시험지봉 잠혈 3+ 인데 적혈구가 거의 없는</b> 소견은 소변의 헴 색소가 <b>미오글로빈</b>이라는 뜻 — <b>횡문근융해</b>다. 크레아티닌이 오르기 시작해 색소 신병증이 진행 중이므로, 첫 처치는 <b>생리식염수 같은 등장성 수액을 대량으로</b> 주어 소변량을 시간당 200~300 mL 로 유지하는 것이다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>미오글로빈이 콩팥을 다치게 하는 세 경로</b>: ① 손상된 근육으로 수분이 빠져나가 혈관 내 용적이 줄고 콩팥 혈류가 감소한다. ② 사구체에서 걸러진 미오글로빈이 산성 소변에서 Tamm-Horsfall 단백과 엉겨 세관을 막는다. ③ 헴의 철이 산화 스트레스를 일으켜 세관 상피를 직접 손상한다.<br> <b>그래서 수액이 핵심이다</b>: 대량 수액은 혈관 내 용적을 회복하고, 세관을 흐르는 소변량을 늘려 미오글로빈을 희석·세척해 원주 형성을 막는다. 일찍 시작할수록 효과가 크다.<br> <b>시험지봉의 함정</b>: 시험지봉의 잠혈 반응은 헴의 과산화효소 활성을 보는 것이라 적혈구·헤모글로빈·미오글로빈을 구별하지 못한다. 잠혈 양성인데 현미경에서 적혈구가 없으면 헤모글로빈뇨나 미오글로빈뇨이고, 크레아틴키나아제가 크게 오르면 미오글로빈뇨다.<br> <b>칼슘은 왜 낮은가</b>: 손상된 근육에 칼슘이 침착되어 초기에 저칼슘혈증이 온다. 증상이 없으면 보충하지 않는다 — 회복기에 고칼슘혈증으로 되튈 수 있다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">대량 등장성 수액 — 정답</th><th>응급 혈액투석 — 가장 가까운 오답</th></tr></thead><tbody> <tr><td>대상</td><td><b>콩팥 기능이 남아 있는 초기 색소 신병증</b></td><td>투석 적응증이 생긴 급성 콩팥손상</td></tr> <tr><td>칼륨·산증</td><td><b>칼륨 5.0, 탄산수소 22 — 조절 가능</b></td><td>치료 불응 고칼륨혈증·중증 산증</td></tr> <tr><td>체액</td><td>부족</td><td>과부하·무뇨</td></tr> </tbody></table> 투석은 미오글로빈을 거의 제거하지 못하므로 예방 목적으로 하지 않는다. 고칼륨혈증·산증·체액과다·요독 같은 일반 투석 적응증이 생길 때만 한다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "① 칼슘 글루콘산은 고칼륨혈증으로 심전도 변화가 있거나 저칼슘혈증으로 테타니·경련이 생겼다면 정답이 된다.\n② 신장 생검은 원인이 뚜렷하지 않은 급속진행 사구체신염처럼 단백뇨·적혈구 원주가 있을 때 고려한다.\n④ 응급 혈액투석은 치료에 반응하지 않는 고칼륨혈증·중증 대사산증·체액과다나 무뇨가 생겼다면 정답이 된다.\n⑤ 푸로세마이드는 충분히 수액을 준 뒤 체액과다가 생긴 경우에만 쓰며, 탈수 상태에서는 소변을 산성화하고 신장 손상을 악화시킨다."
+   },
+   {
+    "k": "함정",
+    "v": "잠혈 3+ 를 보고 사구체 출혈이나 신장 질환을 의심하는 것 — 현미경에서 적혈구가 없으면 미오글로빈뇨다."
+   },
+   {
+    "k": "학습목표",
+    "v": "고강도 운동 뒤 근육통·콜라색 소변·크레아틴키나아제 상승과 「잠혈 양성·적혈구 없음」으로 횡문근융해를 진단하고 첫 처치로 대량 등장성 수액을 준다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 321: Acute Kidney Injury · Bosch X, Poch E, Grau JM. Rhabdomyolysis and acute kidney injury. N Engl J Med. 2009;361(1):62-72"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "운동 뒤 근육통·콜라색 소변·크레아틴키나아제 상승과 잠혈 양성·적혈구 없음은 횡문근융해 — 투석 적응증이 없으면 대량 등장성 수액이 첫 처치다",
+   "rival": [
+    "D"
+   ],
+   "discriminator": "칼륨 5.0·탄산수소 22 로 투석 적응증(불응 고칼륨혈증·중증 산증·체액과다)이 없다",
+   "steps": 3,
+   "chain": [
+    "고강도 운동 뒤 근육통·부종 + 크레아틴키나아제 48,000 → 횡문근융해",
+    "잠혈 3+ 인데 적혈구 0~2개 + 크레아티닌 상승 → 미오글로빈뇨에 의한 색소 신병증",
+    "투석 적응증 없음 → 대량 등장성 수액"
+   ],
+   "key": [
+    {
+     "item": "혈청 크레아틴키나아제 48,000 U/L",
+     "why": "근육 파괴",
+     "also": []
+    },
+    {
+     "item": "잠혈 3+ 이나 소변 현미경검사에서 적혈구는 고배율 시야당 0~2개",
+     "why": "미오글로빈뇨",
+     "also": []
+    },
+    {
+     "item": "크레아티닌 1.4 mg/dL",
+     "why": "색소 신병증 시작",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "복용하는 약은 없다",
+     "why": "스타틴 등 약물 유발 근병증 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "칼륨 5.0 mEq/L",
+     "why": "투석 적응증이 아니다",
+     "also": []
+    },
+    {
+     "item": "칼슘 8.6 mg/dL",
+     "why": "무증상 저칼슘혈증 — 보충하지 않는다",
+     "also": []
+    }
+   ],
+   "background": [],
+   "summary": "운동 뒤 근육통·콜라색 소변과 크레아틴키나아제 48,000, 잠혈 양성인데 적혈구 없음은 횡문근융해다. 투석 적응증이 없으므로 대량 등장성 수액으로 색소 신병증을 막는다.",
+   "switch": {
+    "choice": "D",
+    "condition": "칼륨이 7.2 로 수액·약물에 반응하지 않고 무뇨가 되었다면 응급 혈액투석"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": null,
+  "attribution": {
+   "dataset": "",
+   "license": "",
+   "license_url": "",
+   "url": "",
+   "asset_id": "",
+   "text": ""
+  },
+  "run_id": "20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+  "qid": "Q0007"
+ },
+ {
+  "id": "imaging-2026-0826",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "혈액·종양",
+  "subject_file": "혈액·종양",
+  "setSubject": "통합(KMLE·USMLE 과목 배분 — 안과·호흡기·산과·소화기·혈액·감염·신장비뇨·소아·내분비)",
+  "subtopic": "혈액·종양 — 검진에서 림프구가 늘어난 무증상 고령 남성",
+  "type": "혈액·종양 — 검진에서 림프구가 늘어난 무증상 고령 남성",
+  "modality": "",
+  "step": "",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-11-28",
+  "vignette": "68세 남자가 건강검진 혈액검사에서 백혈구가 높다는 말을 듣고 왔다. 증상은 없고 발열, 야간 발한, 체중 감소는 없다. 혈압 134/80 mmHg 이다. 진찰에서 림프절, 간, 비장은 만져지지 않는다. 백혈구 32,000/μL(림프구 85 %), 혈색소 14.1 g/dL, 혈소판 210,000/μL 이다. 말초혈액도말에서 작고 성숙한 모양의 림프구가 많고 깨진 세포(smudge cell)가 흔하다. 유세포분석에서 이 림프구는 CD19, CD5, CD23 양성이고 표면 면역글로불린 카파 경쇄만 약하게 발현한다.",
+  "question": "가장 적절한 처치는?",
+  "options": [
+   "치료 없이 정기적인 혈액검사로 경과 관찰",
+   "이브루티닙 투여",
+   "리툭시맙과 벤다무스틴 병합 항암치료",
+   "동종 조혈모세포이식",
+   "프레드니솔론 투여"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답 핵심: 말초혈액에 <b>CD5·CD19·CD23 양성</b>이며 <b>한 가지 경쇄(카파)만 약하게</b> 발현하는 작은 성숙 B 림프구가 늘고 <b>깨진 세포</b>가 흔하다 — <b>만성 림프구백혈병</b>이다. 림프절·간비장 비대가 없고 <b>혈색소·혈소판이 정상</b>이라 <b>Rai 0 기</b>이며, <b>B 증상도 없다</b>. 초기 무증상 만성 림프구백혈병은 일찍 치료해도 생존이 늘지 않으므로 <b>치료 적응증이 생길 때까지 경과 관찰</b>한다.\n- 원리: <b>진단의 뼈대</b>: 만성 림프구백혈병은 성숙 B 세포의 단클론 증식이다. 단클론성은 한 가지 경쇄(카파 또는 람다)만 발현하는 것으로 보이고, B 세포 표지(CD19·CD20)와 함께 T 세포 표지인 <b>CD5</b>, 그리고 <b>CD23</b>이 함께 양성인 것이 특징이다. 단클론 B 림프구가 5,000/μL 이상이면 진단한다. 깨진 세포는 취약한 백혈병 세포가 도말 중 부서진 것이다.<br> <b>왜 바로 치료하지 않는가</b>: 초기 환자의 상당수는 수년~수십 년 진행하지 않는다. 무증상 초기 환자에게 항암치료를 일찍 시작한 연구에서 전체 생존 이득이 없었고, 독성과 내성 클론 선택만 늘었다. 그래서 iwCLL 기준의 <b>활동성 질환</b> — 진행성 골수 기능 저하(빈혈·혈소판 감소), 거대하거나 증상이 있는 비장·림프절 비대, 림프구가 두 달 안에 두 배 이상, 심한 B 증상, 자가면역 혈구감소의 치료 불응 — 이 생길 때 치료한다.<br> <b>림프구 수 자체는 기준이 아니다</b>: 백혈구가 높다는 사실만으로는 치료하지 않는다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">경과 관찰 — 정답</th><th>이브루티닙 — 가장 가까운 오답</th></tr></thead><tbody> <tr><td>병기</td><td><b>Rai 0 — 림프구 증가뿐</b></td><td>진행성 빈혈·혈소판 감소(Rai III~IV) 등 활동성</td></tr> <tr><td>증상</td><td>없음</td><td>B 증상, 거대 비장·림프절</td></tr> <tr><td>근거</td><td>조기 치료의 생존 이득 없음</td><td>활동성 질환에서 무진행 생존 개선</td></tr> </tbody></table> 같은 진단이라도 치료 여부는 「활동성 기준이 있는가」가 정한다. 혈구감소·증상·거대 비장이 생기면 그때 BTK 억제제 등으로 치료한다.\n- 오답 이유:\n  - ② 이브루티닙은 혈색소 10 g/dL 미만이나 혈소판 10만 미만으로 진행했거나 증상 있는 거대 비장이 생겼다면 정답이 된다.\n  - ③ 리툭시맙·벤다무스틴은 치료 적응증이 생긴 젊은 환자에서 표적치료를 쓸 수 없을 때 선택지가 될 수 있다.\n  - ④ 동종 조혈모세포이식은 여러 표적치료에 내성인 고위험 재발 환자에서 젊고 전신 상태가 좋을 때 고려한다.\n  - ⑤ 프레드니솔론은 만성 림프구백혈병에 동반한 자가면역 용혈빈혈이나 면역혈소판감소증이 있을 때 정답이 된다.\n- 함정: 백혈구 32,000 이라는 숫자에 끌려 치료를 고르는 것 — 치료는 림프구 수가 아니라 혈구감소·증상·장기 비대로 정한다.\n- 학습목표: 무증상 초기(Rai 0) 만성 림프구백혈병을 유세포분석으로 진단하고, 치료 적응증(진행성 혈구감소·증상·거대 림프절/비장)이 없으면 경과 관찰함을 안다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 112: Chronic Lymphocytic Leukemia · Hallek M, Cheson BD, Catovsky D, et al. iwCLL guidelines for diagnosis, indications for treatment, response assessment, and supportive management of CLL. Blood. 2018;131(25):2745-2760",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "말초혈액에 <b>CD5·CD19·CD23 양성</b>이며 <b>한 가지 경쇄(카파)만 약하게</b> 발현하는 작은 성숙 B 림프구가 늘고 <b>깨진 세포</b>가 흔하다 — <b>만성 림프구백혈병</b>이다. 림프절·간비장 비대가 없고 <b>혈색소·혈소판이 정상</b>이라 <b>Rai 0 기</b>이며, <b>B 증상도 없다</b>. 초기 무증상 만성 림프구백혈병은 일찍 치료해도 생존이 늘지 않으므로 <b>치료 적응증이 생길 때까지 경과 관찰</b>한다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>진단의 뼈대</b>: 만성 림프구백혈병은 성숙 B 세포의 단클론 증식이다. 단클론성은 한 가지 경쇄(카파 또는 람다)만 발현하는 것으로 보이고, B 세포 표지(CD19·CD20)와 함께 T 세포 표지인 <b>CD5</b>, 그리고 <b>CD23</b>이 함께 양성인 것이 특징이다. 단클론 B 림프구가 5,000/μL 이상이면 진단한다. 깨진 세포는 취약한 백혈병 세포가 도말 중 부서진 것이다.<br> <b>왜 바로 치료하지 않는가</b>: 초기 환자의 상당수는 수년~수십 년 진행하지 않는다. 무증상 초기 환자에게 항암치료를 일찍 시작한 연구에서 전체 생존 이득이 없었고, 독성과 내성 클론 선택만 늘었다. 그래서 iwCLL 기준의 <b>활동성 질환</b> — 진행성 골수 기능 저하(빈혈·혈소판 감소), 거대하거나 증상이 있는 비장·림프절 비대, 림프구가 두 달 안에 두 배 이상, 심한 B 증상, 자가면역 혈구감소의 치료 불응 — 이 생길 때 치료한다.<br> <b>림프구 수 자체는 기준이 아니다</b>: 백혈구가 높다는 사실만으로는 치료하지 않는다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">경과 관찰 — 정답</th><th>이브루티닙 — 가장 가까운 오답</th></tr></thead><tbody> <tr><td>병기</td><td><b>Rai 0 — 림프구 증가뿐</b></td><td>진행성 빈혈·혈소판 감소(Rai III~IV) 등 활동성</td></tr> <tr><td>증상</td><td>없음</td><td>B 증상, 거대 비장·림프절</td></tr> <tr><td>근거</td><td>조기 치료의 생존 이득 없음</td><td>활동성 질환에서 무진행 생존 개선</td></tr> </tbody></table> 같은 진단이라도 치료 여부는 「활동성 기준이 있는가」가 정한다. 혈구감소·증상·거대 비장이 생기면 그때 BTK 억제제 등으로 치료한다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "② 이브루티닙은 혈색소 10 g/dL 미만이나 혈소판 10만 미만으로 진행했거나 증상 있는 거대 비장이 생겼다면 정답이 된다.\n③ 리툭시맙·벤다무스틴은 치료 적응증이 생긴 젊은 환자에서 표적치료를 쓸 수 없을 때 선택지가 될 수 있다.\n④ 동종 조혈모세포이식은 여러 표적치료에 내성인 고위험 재발 환자에서 젊고 전신 상태가 좋을 때 고려한다.\n⑤ 프레드니솔론은 만성 림프구백혈병에 동반한 자가면역 용혈빈혈이나 면역혈소판감소증이 있을 때 정답이 된다."
+   },
+   {
+    "k": "함정",
+    "v": "백혈구 32,000 이라는 숫자에 끌려 치료를 고르는 것 — 치료는 림프구 수가 아니라 혈구감소·증상·장기 비대로 정한다."
+   },
+   {
+    "k": "학습목표",
+    "v": "무증상 초기(Rai 0) 만성 림프구백혈병을 유세포분석으로 진단하고, 치료 적응증(진행성 혈구감소·증상·거대 림프절/비장)이 없으면 경과 관찰함을 안다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 112: Chronic Lymphocytic Leukemia · Hallek M, Cheson BD, Catovsky D, et al. iwCLL guidelines for diagnosis, indications for treatment, response assessment, and supportive management of CLL. Blood. 2018;131(25):2745-2760"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "CD5·CD23 양성 단클론 소림프구가 늘었지만 혈구감소·증상·장기 비대가 없는 Rai 0 만성 림프구백혈병은 치료하지 않고 경과 관찰한다",
+   "rival": [
+    "B"
+   ],
+   "discriminator": "혈색소·혈소판이 정상이고 B 증상과 림프절·비장 비대가 없다 — 치료 적응증이 없다",
+   "steps": 3,
+   "chain": [
+    "CD19·CD5·CD23 양성 + 한 가지 경쇄 + 깨진 세포 → 만성 림프구백혈병",
+    "림프절·간비장 비대 없음 + 혈색소·혈소판 정상 → Rai 0 기",
+    "증상·혈구감소 없음 → 치료 적응증 없음 → 경과 관찰"
+   ],
+   "key": [
+    {
+     "item": "CD19, CD5, CD23 양성이고 표면 면역글로불린 카파 경쇄만 약하게 발현",
+     "why": "만성 림프구백혈병의 면역표현형·단클론성",
+     "also": []
+    },
+    {
+     "item": "깨진 세포(smudge cell)가 흔하다",
+     "why": "만성 림프구백혈병의 도말 소견",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "발열, 야간 발한, 체중 감소는 없다",
+     "why": "B 증상에 의한 치료 적응증 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "혈색소 14.1 g/dL, 혈소판 210,000/μL",
+     "why": "골수 기능 보존 — 치료 적응증 없음",
+     "also": []
+    },
+    {
+     "item": "림프절, 간, 비장은 만져지지 않는다",
+     "why": "Rai 0 기",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "백혈구 32,000/μL",
+     "why": "림프구 수 자체는 치료 기준이 아니다",
+     "also": []
+    }
+   ],
+   "summary": "CD5·CD23 양성 단클론 소림프구 증가는 만성 림프구백혈병이고, 혈구감소·증상·장기 비대가 없어 Rai 0 이다. 치료 적응증이 없으므로 경과 관찰한다.",
+   "switch": {
+    "choice": "B",
+    "condition": "혈색소가 9 g/dL 로 떨어지고 비장이 크게 커졌다면 이브루티닙 같은 BTK 억제제 치료"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": null,
+  "attribution": {
+   "dataset": "",
+   "license": "",
+   "license_url": "",
+   "url": "",
+   "asset_id": "",
+   "text": ""
+  },
+  "run_id": "20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+  "qid": "Q0005"
+ },
+ {
+  "id": "imaging-2026-0825",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "소화기",
+  "subject_file": "소화기",
+  "setSubject": "통합(KMLE·USMLE 과목 배분 — 안과·호흡기·산과·소화기·혈액·감염·신장비뇨·소아·내분비)",
+  "subtopic": "소화기 — 철결핍빈혈과 묽은 변이 있는 젊은 여성의 첫 검사",
+  "type": "소화기 — 철결핍빈혈과 묽은 변이 있는 젊은 여성의 첫 검사",
+  "modality": "",
+  "step": "Step 2",
+  "difficulty": 3,
+  "difficultyLabel": "중",
+  "created": "2026-11-28",
+  "vignette": "A 27-year-old woman comes to the physician because of 6 months of bloating, loose bulky stools, and fatigue. She has lost 4 kg during this period. She has Hashimoto thyroiditis treated with levothyroxine. She eats a regular diet that includes bread and pasta. Her blood pressure is 112/70 mm Hg and pulse is 78/min. Abdominal examination shows mild distention without tenderness. Hemoglobin is 10.1 g/dL, mean corpuscular volume is 74 fL, and serum ferritin is 6 ng/mL. A test of the stool for occult blood is negative.",
+  "question": "Which of the following is the most appropriate initial diagnostic test?",
+  "options": [
+   "Upper endoscopy with duodenal biopsy",
+   "Colonoscopy with random biopsies",
+   "Lactose hydrogen breath test",
+   "Fecal elastase measurement",
+   "Serum IgA anti-tissue transglutaminase antibody with total IgA level"
+  ],
+  "answer": 5,
+  "explanationText": "- 정답 핵심: Chronic <b>bloating and bulky stools with weight loss</b>, <b>iron deficiency anemia without occult bleeding</b>, and another <b>autoimmune disease (Hashimoto thyroiditis)</b> point to <b>celiac disease</b>. While she is still eating gluten, the first test is <b>IgA anti-tissue transglutaminase (tTG)</b>, measured together with <b>total IgA</b> because IgA deficiency (more common in celiac disease) causes a false-negative tTG. A positive test is then confirmed by duodenal biopsy.\n- 원리: <b>Why iron deficiency is a clue</b>: Iron is absorbed in the duodenum and proximal jejunum — exactly the segment most damaged by gluten-driven villous atrophy. Iron deficiency anemia that is unexplained by bleeding or menstruation, or that does not respond to oral iron, is a classic presentation of celiac disease.<br> <b>Why serology first</b>: tTG is the autoantigen that deamidates gliadin peptides, making them bind HLA-DQ2/DQ8 more strongly and activate gluten-specific T cells. IgA antibodies against tTG are highly sensitive and specific while gluten is still being eaten. They are inexpensive and noninvasive, so they triage who needs endoscopy.<br> <b>Why total IgA is checked</b>: Selective IgA deficiency is 10–15 times more common in celiac disease. If total IgA is low, an IgA-based test is falsely negative, and IgG-based tests (deamidated gliadin peptide IgG) are used instead.<br> <b>Why the patient must keep eating gluten</b>: Antibodies and villous atrophy regress on a gluten-free diet, so testing after stopping gluten gives false negatives.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">IgA tTG + total IgA (answer)</th><th>Duodenal biopsy (closest distractor)</th></tr></thead><tbody> <tr><td>Role</td><td><b>Initial screening test</b></td><td>Confirmation after positive serology</td></tr> <tr><td>Invasiveness</td><td>Blood test</td><td>Endoscopy with sedation</td></tr> <tr><td>Go directly to it when</td><td>Most patients with suspicion</td><td>Alarm features or strong suspicion despite negative serology</td></tr> </tbody></table> Serology first, biopsy to confirm. Skip straight to endoscopy only when there are alarm features or the serology is negative despite high suspicion.\n- 오답 이유:\n  - (A) Endoscopy with duodenal biopsy would come first if she had alarm features such as dysphagia or GI bleeding, or to confirm a positive tTG.\n  - (B) Colonoscopy with random biopsies suits chronic watery diarrhea in an older patient suspected of microscopic colitis, not this malabsorptive picture.\n  - (C) A lactose breath test fits bloating only after dairy intake; it does not explain iron deficiency or weight loss.\n  - (D) Fecal elastase suits suspected pancreatic insufficiency, such as steatorrhea after chronic pancreatitis, with intact iron absorption.\n- 함정: Going straight to endoscopy because anemia is present — without bleeding or alarm features, serology comes first and must include total IgA.\n- 학습목표: Order IgA anti-tissue transglutaminase with total IgA as the first test for suspected celiac disease while the patient still eats gluten, before duodenal biopsy\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 336: Disorders of Absorption · Rubio-Tapia A, Hill ID, Semrad C, et al. American College of Gastroenterology Guidelines Update: Diagnosis and Management of Celiac Disease. Am J Gastroenterol. 2023;118(1):59-76",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "Chronic <b>bloating and bulky stools with weight loss</b>, <b>iron deficiency anemia without occult bleeding</b>, and another <b>autoimmune disease (Hashimoto thyroiditis)</b> point to <b>celiac disease</b>. While she is still eating gluten, the first test is <b>IgA anti-tissue transglutaminase (tTG)</b>, measured together with <b>total IgA</b> because IgA deficiency (more common in celiac disease) causes a false-negative tTG. A positive test is then confirmed by duodenal biopsy."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Why iron deficiency is a clue</b>: Iron is absorbed in the duodenum and proximal jejunum — exactly the segment most damaged by gluten-driven villous atrophy. Iron deficiency anemia that is unexplained by bleeding or menstruation, or that does not respond to oral iron, is a classic presentation of celiac disease.<br> <b>Why serology first</b>: tTG is the autoantigen that deamidates gliadin peptides, making them bind HLA-DQ2/DQ8 more strongly and activate gluten-specific T cells. IgA antibodies against tTG are highly sensitive and specific while gluten is still being eaten. They are inexpensive and noninvasive, so they triage who needs endoscopy.<br> <b>Why total IgA is checked</b>: Selective IgA deficiency is 10–15 times more common in celiac disease. If total IgA is low, an IgA-based test is falsely negative, and IgG-based tests (deamidated gliadin peptide IgG) are used instead.<br> <b>Why the patient must keep eating gluten</b>: Antibodies and villous atrophy regress on a gluten-free diet, so testing after stopping gluten gives false negatives."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">IgA tTG + total IgA (answer)</th><th>Duodenal biopsy (closest distractor)</th></tr></thead><tbody> <tr><td>Role</td><td><b>Initial screening test</b></td><td>Confirmation after positive serology</td></tr> <tr><td>Invasiveness</td><td>Blood test</td><td>Endoscopy with sedation</td></tr> <tr><td>Go directly to it when</td><td>Most patients with suspicion</td><td>Alarm features or strong suspicion despite negative serology</td></tr> </tbody></table> Serology first, biopsy to confirm. Skip straight to endoscopy only when there are alarm features or the serology is negative despite high suspicion."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(A) Endoscopy with duodenal biopsy would come first if she had alarm features such as dysphagia or GI bleeding, or to confirm a positive tTG.\n(B) Colonoscopy with random biopsies suits chronic watery diarrhea in an older patient suspected of microscopic colitis, not this malabsorptive picture.\n(C) A lactose breath test fits bloating only after dairy intake; it does not explain iron deficiency or weight loss.\n(D) Fecal elastase suits suspected pancreatic insufficiency, such as steatorrhea after chronic pancreatitis, with intact iron absorption."
+   },
+   {
+    "k": "함정",
+    "v": "Going straight to endoscopy because anemia is present — without bleeding or alarm features, serology comes first and must include total IgA."
+   },
+   {
+    "k": "학습목표",
+    "v": "Order IgA anti-tissue transglutaminase with total IgA as the first test for suspected celiac disease while the patient still eats gluten, before duodenal biopsy"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 336: Disorders of Absorption · Rubio-Tapia A, Hill ID, Semrad C, et al. American College of Gastroenterology Guidelines Update: Diagnosis and Management of Celiac Disease. Am J Gastroenterol. 2023;118(1):59-76"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "검사 선택",
+   "decision": "흡수장애 증상·출혈 없는 철결핍빈혈·자가면역질환이 있으면 셀리악병을 의심하고 글루텐을 먹는 동안 IgA tTG 와 총 IgA 를 먼저 잰다",
+   "rival": [
+    "A"
+   ],
+   "discriminator": "경고 증상(삼킴곤란·출혈)이 없다 — 내시경 생검은 혈청검사 양성 뒤 확진에 쓴다",
+   "steps": 2,
+   "chain": [
+    "부피 큰 묽은 변·체중 감소 + 출혈 없는 철결핍 + 하시모토 갑상선염 → 셀리악병 의심",
+    "글루텐 섭취 중 + 경고 증상 없음 → IgA tTG 와 총 IgA"
+   ],
+   "key": [
+    {
+     "item": "loose bulky stools",
+     "why": "흡수장애형 설사",
+     "also": []
+    },
+    {
+     "item": "serum ferritin is 6 ng/mL",
+     "why": "십이지장 흡수 장애로 인한 철결핍",
+     "also": []
+    },
+    {
+     "item": "She has Hashimoto thyroiditis",
+     "why": "셀리악병과 동반하는 자가면역질환",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "A test of the stool for occult blood is negative",
+     "why": "위장관 출혈에 의한 철결핍 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "She eats a regular diet that includes bread and pasta",
+     "why": "글루텐 섭취 중이라 혈청검사가 유효하다",
+     "also": []
+    }
+   ],
+   "background": [],
+   "summary": "흡수장애형 설사, 출혈 없는 철결핍빈혈, 자가면역 갑상선염은 셀리악병을 시사한다. 글루텐을 먹는 동안 IgA tTG 와 총 IgA 를 먼저 잰다.",
+   "switch": {
+    "choice": "A",
+    "condition": "삼킴곤란이나 위장관 출혈 같은 경고 증상이 있었다면 상부내시경 생검을 바로"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": null,
+  "attribution": {
+   "dataset": "",
+   "license": "",
+   "license_url": "",
+   "url": "",
+   "asset_id": "",
+   "text": ""
+  },
+  "run_id": "20261128T202227Z_일일영상_2026-11-29_9units_9q_3394e815",
+  "qid": "Q0004"
  },
  {
   "id": "imaging-2026-0819",
