@@ -5,12 +5,12 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4393,
+  "total": 4395,
   "byType": {
    "paper": 997,
+   "imaging": 820,
    "concept": 257,
    "kmle": 2016,
-   "imaging": 818,
    "usmle": 288,
    "ailab": 14,
    "basic": 3
@@ -25,8 +25,8 @@ window.MEDKOS_INDEX = {
    "Neurology": 153,
    "Psychiatry": 153,
    "Pathology": 151,
+   "순환기": 142,
    "Orthopedics": 140,
-   "순환기": 140,
    "Hematology-Oncology": 137,
    "Endocrinology": 136,
    "General Surgery": 134,
@@ -81,7 +81,7 @@ window.MEDKOS_INDEX = {
   },
   "byConfidence": {
    "medium": 1282,
-   "high": 3107,
+   "high": 3109,
    "low": 4
   },
   "tagCount": 5091
@@ -137,6 +137,44 @@ window.MEDKOS_INDEX = {
    "path": "content/papers/2026/2026-11-28_paper-2026-0995_externally_validated_explainable_machine_learning_for_identi.md",
    "snippet": "Title Externally Validated Explainable Machine Learning for Identifying High Death Anxiety in Chronic Heart Failure: Multicentre Cross Sectional Study Authors Ma Yifan, Zhang Xuanbo, Shi Jing, Wan ZhiTong, Li Xinxin, Guo Chao, Zhang Longge,",
    "text": "Cardiology scraped pubmed PubMed / Journal of advanced nursing Title Externally Validated Explainable Machine Learning for Identifying High Death Anxiety in Chronic Heart Failure: Multicentre Cross Sectional Study Authors Ma Yifan, Zhang Xuanbo, Shi Jing, Wan ZhiTong, Li Xinxin, Guo Chao, Zhang Longge, Tian Chengguang, et al. Journal / DOI Journal of advanced nursing · DOI: 10.1111/jan.70843 · PMID: 43102904 https://pubmed.ncbi.nlm.nih.gov/43102904/ Abstract AIM: To develop and externally validate explainable machine learning models for identifying high death anxiety among patients with chronic heart failure. DESIGN: A multicentre cross sectional study with external validation. METHODS: Hospitalised patients with chronic heart failure were recruited from four hospitals in China. The development cohort included 450 inpatients from three hospitals in Henan, Jilin, and Beijing, and the independent external validation cohort included 200 inpatients from a different tertiary hospital in Henan. Twenty seven predictors were used to develop three machine learning models. Discrimination, calibration, exploratory net benefit, and model explanations were assessed. RESULTS: The primary extreme gradient boosting model showed strong external discrimination but imperfect calibration. Random forest had higher discrimination, and machine learning showed no clear discrimination advantage over logistic regression. Model explanations identified fear of disease progression, activities of daily living, hope, sleep duration, and self esteem as the most influential predictors. CONCLUSION: Explainable machine learning models may support the identification of patients with chronic heart failure who have high death anxiety and may assist targeted psychological assessment. IMPLICATIONS FOR THE PROFESSION AND/OR PATIENT CARE: Prospective evaluation should compare model assisted assessment with direct measurement of death anxiety. IMPACT: This study shows that multidomain information collected during patient assessment can be integrated using explainable machine learning to identify concurrent high Death Anxiety Scale scores. Such an approach may have clinical value when relevant information is already available, but it requires prospective comparison with direct Death Anxiety Scale assessment. REPORTING METHOD: Reporting followed the Transparent Reporting of a multivariable prediction model for Individual Prognosis Or Diagnosis plus Artificial Intelligence guideline. PATIENT OR PUBLIC CONTRIBUTION: This study did not include patient or public involvement in its design, conduct, analysis, interpretation, or reporting. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "imaging-2026-0821",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 판독 — 야간 근무 뒤 맥이 빠지는 느낌의 여성",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202043Z_일일심전도_2026-11-29_2units_2q_17475e40",
+   "confidence": "high",
+   "date": "2026-11-28",
+   "path": "content/imaging/2026/imaging-2026-0821.md",
+   "snippet": "A 40 year old woman comes to the office because of 2 months of an occasional sensation that her heart 'skips a beat,' followed by a strong thump. The episodes are more frequent after night shifts and several cups of coffee. She has no chest",
+   "text": "순환기 심전도 판독 — 야간 근무 뒤 맥이 빠지는 느낌의 여성 opendata usmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202043Z_일일심전도_2026-11-29_2units_2q_17475e40 A 40 year old woman comes to the office because of 2 months of an occasional sensation that her heart 'skips a beat,' followed by a strong thump. The episodes are more frequent after night shifts and several cups of coffee. She has no chest pain, dyspnea, light headedness, or syncope. She takes no medications. Her blood pressure is 116/72 mm Hg and pulse is 70/min. Cardiac examination shows no murmurs. Serum potassium is 4.2 mEq/L, magnesium is 2.0 mg/dL, and TSH is within the reference range. A 12 lead ECG is shown. Which of the following is the most likely cause of her symptom? A. Premature ventricular contraction B. Premature atrial contraction C. Second degree atrioventricular block, Mobitz type I D. Paroxysmal atrial fibrillation E. Sinus arrhythmia"
+  },
+  {
+   "id": "imaging-2026-0820",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 처치 — 월경과다가 있는 여성의 두근거림과 빠른 맥",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202043Z_일일심전도_2026-11-29_2units_2q_17475e40",
+   "confidence": "high",
+   "date": "2026-11-28",
+   "path": "content/imaging/2026/imaging-2026-0820.md",
+   "snippet": "46세 여자가 석 달 전부터 계단을 오르면 두근거리고 쉽게 숨이 차서 왔다. 1년 전부터 월경량이 많아 생리대를 한 시간마다 바꾸는 날이 있다. 가슴 통증이나 실신은 없다. 혈압 118/72 mmHg, 맥박 110회/분, 체온 36.7 ℃ 이다. 결막이 창백하다. 혈색소 8.4 g/dL, 평균적혈구용적 68 fL, 혈청 페리틴 4 ng/mL 이다. 갑상선자극호르몬은 정상이다. 12유도 심전도는 그림과 같다. 가장 적절한 처치는",
+   "text": "순환기 심전도 처치 — 월경과다가 있는 여성의 두근거림과 빠른 맥 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202043Z_일일심전도_2026-11-29_2units_2q_17475e40 46세 여자가 석 달 전부터 계단을 오르면 두근거리고 쉽게 숨이 차서 왔다. 1년 전부터 월경량이 많아 생리대를 한 시간마다 바꾸는 날이 있다. 가슴 통증이나 실신은 없다. 혈압 118/72 mmHg, 맥박 110회/분, 체온 36.7 ℃ 이다. 결막이 창백하다. 혈색소 8.4 g/dL, 평균적혈구용적 68 fL, 혈청 페리틴 4 ng/mL 이다. 갑상선자극호르몬은 정상이다. 12유도 심전도는 그림과 같다. 가장 적절한 처치는? A. 딜티아젬 정맥 주사 B. 철분 보충과 월경과다의 원인 평가 C. 메토프롤롤 경구 투여 D. 아데노신 정맥 주사 E. 동기화 심율동전환"
   },
   {
    "id": "cn.physio.thermoregulation.fever-vs-hyperthermia",

@@ -2,6 +2,262 @@
 // 원본: content/imaging/**/*.md  →  `python pipelines/export_imaging_web.py`로 재생성
 window.IMAGING_QUESTIONS = [
  {
+  "id": "imaging-2026-0821",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "순환기",
+  "subject_file": "순환기",
+  "setSubject": "순환기 — 12유도 심전도 판독",
+  "subtopic": "심전도 판독 — 야간 근무 뒤 맥이 빠지는 느낌의 여성",
+  "type": "심전도 판독 — 야간 근무 뒤 맥이 빠지는 느낌의 여성",
+  "modality": "ECG",
+  "step": "Step 2",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-11-28",
+  "vignette": "A 40-year-old woman comes to the office because of 2 months of an occasional sensation that her heart 'skips a beat,' followed by a strong thump. The episodes are more frequent after night shifts and several cups of coffee. She has no chest pain, dyspnea, light-headedness, or syncope. She takes no medications. Her blood pressure is 116/72 mm Hg and pulse is 70/min. Cardiac examination shows no murmurs. Serum potassium is 4.2 mEq/L, magnesium is 2.0 mg/dL, and TSH is within the reference range. A 12-lead ECG is shown.",
+  "question": "Which of the following is the most likely cause of her symptom?",
+  "options": [
+   "Premature ventricular contraction",
+   "Premature atrial contraction",
+   "Second-degree atrioventricular block, Mobitz type I",
+   "Paroxysmal atrial fibrillation",
+   "Sinus arrhythmia"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답 핵심: The underlying rhythm is <b>sinus at about 70/min</b>. In the lead II rhythm strip (and the V4 panel), one beat comes <b>early</b> with a <b>wide, bizarre QRS</b>, <b>no preceding P wave</b>, and a <b>T wave pointing opposite to the QRS</b>. The interval surrounding it equals two normal cycles — a <b>full compensatory pause</b>, because the sinus node was not reset. This is a <b>premature ventricular contraction</b>. The 'skip' is the weak early beat, and the 'thump' is the strong beat after the pause (greater filling).\n- 원리: <b>Why a ventricular beat looks wide and bizarre</b>: A normal QRS is narrow because the impulse spreads through the fast His–Purkinje system. A PVC starts in ventricular muscle and spreads cell to cell, slowly and in an abnormal order, so the QRS is wide (≥ 120 ms) and its repolarization runs in the opposite direction — hence the discordant T wave.<br> <b>Why the pause is fully compensatory</b>: The PVC usually does not conduct backward into the atria, so the sinus node keeps firing on schedule. The next sinus P wave arrives while the ventricle is refractory and is blocked; the following one conducts normally. The two intervals around the PVC therefore add up to exactly two sinus cycles. A PAC, by contrast, enters and resets the sinus node, so its pause is usually less than compensatory.<br> <b>Why the patient feels a thump</b>: The longer pause lets the ventricle fill more, and the post-extrasystolic beat is stronger (Frank–Starling plus post-extrasystolic potentiation). Caffeine and sleep deprivation raise catecholamines, which increase ectopic automaticity.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">PVC (answer)</th><th>PAC (closest distractor)</th></tr></thead><tbody> <tr><td>QRS</td><td><b>Wide, bizarre</b></td><td>Narrow, same as sinus beats</td></tr> <tr><td>Preceding P wave</td><td><b>None</b></td><td>Early P wave of different shape</td></tr> <tr><td>T wave</td><td>Opposite to QRS</td><td>Normal</td></tr> <tr><td>Pause</td><td>Full compensatory</td><td>Usually less than compensatory (sinus reset)</td></tr> </tbody></table> Both are early beats that patients feel as a skip. Look at the QRS width and for an early P wave: wide without a P wave is ventricular; narrow with an early abnormal P wave is atrial.\n- 오답 이유:\n  - (B) A premature atrial contraction would be the answer if the early beat had a narrow QRS preceded by an early, differently shaped P wave.\n  - (C) Mobitz I block would be the answer if the PR interval lengthened progressively until a P wave was not followed by a QRS.\n  - (D) Paroxysmal atrial fibrillation would be the answer if the rhythm became irregularly irregular without discrete P waves.\n  - (E) Sinus arrhythmia would be the answer if the RR intervals varied gradually with respiration while every QRS stayed narrow with its P wave.\n- 함정: Calling every early beat a PAC — check the QRS width and look for a P wave before the early beat.\n- 학습목표: Identify an early, wide, bizarre QRS without a preceding P wave, with a T wave opposite to the QRS and a full compensatory pause, as a premature ventricular contraction and distinguish it from a premature atrial contraction\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 260: Premature Ventricular Contractions, Nonsustained Ventricular Tachycardia, and Accelerated Idioventricular Rhythm · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154\n\n## 출처\n- PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 4090 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "The underlying rhythm is <b>sinus at about 70/min</b>. In the lead II rhythm strip (and the V4 panel), one beat comes <b>early</b> with a <b>wide, bizarre QRS</b>, <b>no preceding P wave</b>, and a <b>T wave pointing opposite to the QRS</b>. The interval surrounding it equals two normal cycles — a <b>full compensatory pause</b>, because the sinus node was not reset. This is a <b>premature ventricular contraction</b>. The 'skip' is the weak early beat, and the 'thump' is the strong beat after the pause (greater filling)."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Why a ventricular beat looks wide and bizarre</b>: A normal QRS is narrow because the impulse spreads through the fast His–Purkinje system. A PVC starts in ventricular muscle and spreads cell to cell, slowly and in an abnormal order, so the QRS is wide (≥ 120 ms) and its repolarization runs in the opposite direction — hence the discordant T wave.<br> <b>Why the pause is fully compensatory</b>: The PVC usually does not conduct backward into the atria, so the sinus node keeps firing on schedule. The next sinus P wave arrives while the ventricle is refractory and is blocked; the following one conducts normally. The two intervals around the PVC therefore add up to exactly two sinus cycles. A PAC, by contrast, enters and resets the sinus node, so its pause is usually less than compensatory.<br> <b>Why the patient feels a thump</b>: The longer pause lets the ventricle fill more, and the post-extrasystolic beat is stronger (Frank–Starling plus post-extrasystolic potentiation). Caffeine and sleep deprivation raise catecholamines, which increase ectopic automaticity."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">PVC (answer)</th><th>PAC (closest distractor)</th></tr></thead><tbody> <tr><td>QRS</td><td><b>Wide, bizarre</b></td><td>Narrow, same as sinus beats</td></tr> <tr><td>Preceding P wave</td><td><b>None</b></td><td>Early P wave of different shape</td></tr> <tr><td>T wave</td><td>Opposite to QRS</td><td>Normal</td></tr> <tr><td>Pause</td><td>Full compensatory</td><td>Usually less than compensatory (sinus reset)</td></tr> </tbody></table> Both are early beats that patients feel as a skip. Look at the QRS width and for an early P wave: wide without a P wave is ventricular; narrow with an early abnormal P wave is atrial."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(B) A premature atrial contraction would be the answer if the early beat had a narrow QRS preceded by an early, differently shaped P wave.\n(C) Mobitz I block would be the answer if the PR interval lengthened progressively until a P wave was not followed by a QRS.\n(D) Paroxysmal atrial fibrillation would be the answer if the rhythm became irregularly irregular without discrete P waves.\n(E) Sinus arrhythmia would be the answer if the RR intervals varied gradually with respiration while every QRS stayed narrow with its P wave."
+   },
+   {
+    "k": "함정",
+    "v": "Calling every early beat a PAC — check the QRS width and look for a P wave before the early beat."
+   },
+   {
+    "k": "학습목표",
+    "v": "Identify an early, wide, bizarre QRS without a preceding P wave, with a T wave opposite to the QRS and a full compensatory pause, as a premature ventricular contraction and distinguish it from a premature atrial contraction"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 260: Premature Ventricular Contractions, Nonsustained Ventricular Tachycardia, and Accelerated Idioventricular Rhythm · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154 ## 출처 PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 4090 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202043Z_일일심전도_2026-11-29_2units_2q_17475e40",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "동리듬 중 일찍 온 넓고 기괴한 QRS 에 앞선 P 가 없고 T 가 반대 방향이며 완전 보상 휴지가 따르면 심실 기외수축이다",
+   "rival": [
+    "B"
+   ],
+   "discriminator": "QRS 가 넓고 앞에 P 가 없다 — 심방 기외수축은 좁은 QRS 앞에 일찍 온 다른 모양의 P 가 있다",
+   "steps": 2,
+   "chain": [
+    "영상: 동리듬 약 70회/분 중 일찍 온 넓고 기괴한 QRS 하나, 앞선 P 없음, T 반대 방향",
+    "영상: 그 앞뒤 RR 합이 정상 RR 의 두 배(완전 보상 휴지) → 심실 기외수축"
+   ],
+   "key": [
+    {
+     "item": "영상: 리듬 스트립의 일찍 온 넓고 기괴한 QRS, 앞선 P 없음, 반대 방향 T",
+     "why": "심실 기원",
+     "also": []
+    },
+    {
+     "item": "영상: 기외수축 앞뒤 RR 합이 정상 RR 의 두 배",
+     "why": "완전 보상 휴지 — 동결절이 재설정되지 않음",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "Serum potassium is 4.2 mEq/L, magnesium is 2.0 mg/dL",
+     "why": "전해질 이상 유발 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "She has no chest pain, dyspnea, light-headedness, or syncope",
+     "why": "위험 신호가 없다",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "more frequent after night shifts and several cups of coffee",
+     "why": "카테콜아민 유발 요인 — 진단을 정하지 않는다",
+     "also": []
+    }
+   ],
+   "summary": "동리듬 중 일찍 온 넓고 기괴한 QRS 에 P 가 없고 T 가 반대이며 완전 보상 휴지가 따른다. 심실 기외수축이 「건너뛰는」 느낌의 원인이다.",
+   "switch": {
+    "choice": "B",
+    "condition": "일찍 온 박동의 QRS 가 좁고 그 앞에 모양이 다른 P 가 일찍 있었다면 심방 기외수축"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0821.png",
+   "caption": "12-lead ECG, 25 mm/s, 10 mm/mV, 3×4 + lead II rhythm strip (PTB-XL, PhysioNet, CC BY 4.0; raw signal, no filtering)",
+   "alt": "ECG 영상"
+  },
+  "attribution": {
+   "dataset": "PTB-XL, a large publicly available electrocardiography dataset",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+   "url": "https://physionet.org/content/ptb-xl/1.0.3/records500/04000/#files-panel",
+   "asset_id": "PTBXL-04090",
+   "text": "PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 4090"
+  },
+  "run_id": "20261128T202043Z_일일심전도_2026-11-29_2units_2q_17475e40",
+  "qid": "Q0002"
+ },
+ {
+  "id": "imaging-2026-0820",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "순환기",
+  "subject_file": "순환기",
+  "setSubject": "순환기 — 12유도 심전도 판독",
+  "subtopic": "심전도 처치 — 월경과다가 있는 여성의 두근거림과 빠른 맥",
+  "type": "심전도 처치 — 월경과다가 있는 여성의 두근거림과 빠른 맥",
+  "modality": "ECG",
+  "step": "",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-11-28",
+  "vignette": "46세 여자가 석 달 전부터 계단을 오르면 두근거리고 쉽게 숨이 차서 왔다. 1년 전부터 월경량이 많아 생리대를 한 시간마다 바꾸는 날이 있다. 가슴 통증이나 실신은 없다. 혈압 118/72 mmHg, 맥박 110회/분, 체온 36.7 ℃ 이다. 결막이 창백하다. 혈색소 8.4 g/dL, 평균적혈구용적 68 fL, 혈청 페리틴 4 ng/mL 이다. 갑상선자극호르몬은 정상이다. 12유도 심전도는 그림과 같다.",
+  "question": "가장 적절한 처치는?",
+  "options": [
+   "딜티아젬 정맥 주사",
+   "철분 보충과 월경과다의 원인 평가",
+   "메토프롤롤 경구 투여",
+   "아데노신 정맥 주사",
+   "동기화 심율동전환"
+  ],
+  "answer": 2,
+  "explanationText": "- 정답 핵심: 리듬은 <b>규칙적이고 약 110회/분</b>이며 <b>II 유도에서 매 QRS 앞에 같은 모양의 양성 P파</b>가 있고 PR·QRS 가 정상이다 — <b>동빈맥</b>이다. 동빈맥은 그 자체가 병이 아니라 몸의 요구에 대한 반응이므로 <b>원인을 찾아 고치는 것</b>이 처치다. 월경과다와 <b>혈색소 8.4·MCV 68·페리틴 4</b>는 <b>철결핍빈혈</b>이고, 산소 운반이 줄어 심박출을 늘리려고 맥이 빨라진 것이다. 그러므로 <b>철분 보충과 월경과다의 원인 평가</b>를 한다.\n- 원리: <b>동빈맥은 「보상」이다</b>: 심박출량 = 심박수 × 박출량. 빈혈로 혈액 단위 부피당 산소량이 줄면, 조직에 가는 산소를 유지하려고 교감신경이 심박수와 박출량을 올린다. 이때 동결절이 빨리 뛰는 것은 정상 반응이므로, 맥박수만 낮추면 보상 기전을 빼앗아 오히려 산소 공급이 더 떨어진다.<br> <b>동빈맥을 다른 좁은 QRS 빈맥과 가르는 법</b>: ① P파가 II·III·aVF 에서 양성이고 매 QRS 앞에 하나씩 있다 ② 박동수가 서서히 오르내리고(갑자기 시작·멈추지 않음) 대개 150회/분 아래다 ③ 원인(발열·빈혈·통증·탈수·갑상선중독·폐색전)이 있다. 발작성 상심실빈맥은 갑자기 시작하고 P파가 QRS 뒤에 숨거나 거꾸로 보인다.<br> <b>원인 치료</b>: 철결핍은 경구 철분이 기본이며, 월경과다라면 자궁근종·선근증·응고장애 같은 원인을 함께 평가한다. 폐경 전이라도 원인 평가를 빼지 않는다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">동빈맥(빈혈 보상) — 정답 처치는 원인 교정</th><th>베타차단제 — 가장 가까운 오답</th></tr></thead><tbody> <tr><td>빈맥의 의미</td><td><b>산소 운반 감소에 대한 보상</b></td><td>지나친 교감 항진이 문제인 경우</td></tr> <tr><td>대상</td><td>빈혈·발열·탈수·통증</td><td>갑상선중독증의 증상 조절, 부적절 동빈맥</td></tr> <tr><td>맥박만 낮추면</td><td>보상을 막아 증상 악화</td><td>증상 완화</td></tr> </tbody></table> 같은 동빈맥이라도 「몸이 필요해서 빠른가」를 먼저 묻는다. 필요해서라면 원인을, 갑상선중독증처럼 지나친 자극이라면 베타차단제를 쓴다.\n- 오답 이유:\n  - ① 딜티아젬 정맥 주사는 빠른 심실 반응을 보이는 심방세동·조동에서 맥박수를 조절해야 할 때 정답이 된다.\n  - ③ 메토프롤롤은 갑상선중독증의 두근거림을 조절하거나 원인이 없는 부적절 동빈맥이라면 정답이 될 수 있다.\n  - ④ 아데노신은 P파가 보이지 않고 갑자기 시작한 규칙적인 좁은 QRS 빈맥(발작성 상심실빈맥)이라면 정답이 된다.\n  - ⑤ 동기화 심율동전환은 저혈압·쇼크·의식 저하를 동반한 불안정한 빈맥성 부정맥이라면 정답이 된다.\n- 함정: 빈맥을 보고 맥박수 조절약부터 고르는 것 — 매 QRS 앞에 정상 P 가 있는 동빈맥은 원인을 고치는 것이 처치다.\n- 학습목표: 매 QRS 앞에 같은 양성 P 가 있는 규칙적인 약 110회/분 리듬을 동빈맥으로 판독하고, 원인(철결핍빈혈)을 교정하는 것이 처치이며 맥박수 조절약이나 아데노신이 아님을 안다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 254: Physiologic and Nonphysiologic Sinus Rhythm · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 102: Iron Deficiency and Other Acquired Anemias Due to Decreased Erythrocyte Production · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154\n\n## 출처\n- PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 4353 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "리듬은 <b>규칙적이고 약 110회/분</b>이며 <b>II 유도에서 매 QRS 앞에 같은 모양의 양성 P파</b>가 있고 PR·QRS 가 정상이다 — <b>동빈맥</b>이다. 동빈맥은 그 자체가 병이 아니라 몸의 요구에 대한 반응이므로 <b>원인을 찾아 고치는 것</b>이 처치다. 월경과다와 <b>혈색소 8.4·MCV 68·페리틴 4</b>는 <b>철결핍빈혈</b>이고, 산소 운반이 줄어 심박출을 늘리려고 맥이 빨라진 것이다. 그러므로 <b>철분 보충과 월경과다의 원인 평가</b>를 한다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>동빈맥은 「보상」이다</b>: 심박출량 = 심박수 × 박출량. 빈혈로 혈액 단위 부피당 산소량이 줄면, 조직에 가는 산소를 유지하려고 교감신경이 심박수와 박출량을 올린다. 이때 동결절이 빨리 뛰는 것은 정상 반응이므로, 맥박수만 낮추면 보상 기전을 빼앗아 오히려 산소 공급이 더 떨어진다.<br> <b>동빈맥을 다른 좁은 QRS 빈맥과 가르는 법</b>: ① P파가 II·III·aVF 에서 양성이고 매 QRS 앞에 하나씩 있다 ② 박동수가 서서히 오르내리고(갑자기 시작·멈추지 않음) 대개 150회/분 아래다 ③ 원인(발열·빈혈·통증·탈수·갑상선중독·폐색전)이 있다. 발작성 상심실빈맥은 갑자기 시작하고 P파가 QRS 뒤에 숨거나 거꾸로 보인다.<br> <b>원인 치료</b>: 철결핍은 경구 철분이 기본이며, 월경과다라면 자궁근종·선근증·응고장애 같은 원인을 함께 평가한다. 폐경 전이라도 원인 평가를 빼지 않는다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">동빈맥(빈혈 보상) — 정답 처치는 원인 교정</th><th>베타차단제 — 가장 가까운 오답</th></tr></thead><tbody> <tr><td>빈맥의 의미</td><td><b>산소 운반 감소에 대한 보상</b></td><td>지나친 교감 항진이 문제인 경우</td></tr> <tr><td>대상</td><td>빈혈·발열·탈수·통증</td><td>갑상선중독증의 증상 조절, 부적절 동빈맥</td></tr> <tr><td>맥박만 낮추면</td><td>보상을 막아 증상 악화</td><td>증상 완화</td></tr> </tbody></table> 같은 동빈맥이라도 「몸이 필요해서 빠른가」를 먼저 묻는다. 필요해서라면 원인을, 갑상선중독증처럼 지나친 자극이라면 베타차단제를 쓴다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "① 딜티아젬 정맥 주사는 빠른 심실 반응을 보이는 심방세동·조동에서 맥박수를 조절해야 할 때 정답이 된다.\n③ 메토프롤롤은 갑상선중독증의 두근거림을 조절하거나 원인이 없는 부적절 동빈맥이라면 정답이 될 수 있다.\n④ 아데노신은 P파가 보이지 않고 갑자기 시작한 규칙적인 좁은 QRS 빈맥(발작성 상심실빈맥)이라면 정답이 된다.\n⑤ 동기화 심율동전환은 저혈압·쇼크·의식 저하를 동반한 불안정한 빈맥성 부정맥이라면 정답이 된다."
+   },
+   {
+    "k": "함정",
+    "v": "빈맥을 보고 맥박수 조절약부터 고르는 것 — 매 QRS 앞에 정상 P 가 있는 동빈맥은 원인을 고치는 것이 처치다."
+   },
+   {
+    "k": "학습목표",
+    "v": "매 QRS 앞에 같은 양성 P 가 있는 규칙적인 약 110회/분 리듬을 동빈맥으로 판독하고, 원인(철결핍빈혈)을 교정하는 것이 처치이며 맥박수 조절약이나 아데노신이 아님을 안다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 254: Physiologic and Nonphysiologic Sinus Rhythm · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 102: Iron Deficiency and Other Acquired Anemias Due to Decreased Erythrocyte Production · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154 ## 출처 PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 4353 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261128T202043Z_일일심전도_2026-11-29_2units_2q_17475e40",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "다음 처치",
+   "decision": "매 QRS 앞에 양성 P 가 있는 규칙적인 약 110회/분 리듬은 동빈맥이고, 철결핍빈혈에 대한 보상이므로 원인(철결핍·월경과다)을 교정한다",
+   "rival": [
+    "C"
+   ],
+   "discriminator": "빈맥은 빈혈에 대한 보상이다 — 맥박수만 낮추면 산소 공급이 더 줄어든다",
+   "steps": 3,
+   "chain": [
+    "영상: 규칙적 약 110회/분 + II 에서 매 QRS 앞 양성 P + PR·QRS 정상 → 동빈맥",
+    "월경과다 + 혈색소 8.4·MCV 68·페리틴 4 → 철결핍빈혈이 원인",
+    "보상성 동빈맥 → 맥박수 조절이 아니라 철분 보충과 출혈 원인 평가"
+   ],
+   "key": [
+    {
+     "item": "영상: II 유도에서 매 QRS 앞의 같은 양성 P파, 규칙적 약 110회/분",
+     "why": "동빈맥",
+     "also": []
+    },
+    {
+     "item": "혈색소 8.4 g/dL, 평균적혈구용적 68 fL, 혈청 페리틴 4 ng/mL",
+     "why": "철결핍빈혈 — 빈맥의 원인",
+     "also": []
+    },
+    {
+     "item": "월경량이 많아",
+     "why": "철 손실 원인",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "갑상선자극호르몬은 정상",
+     "why": "갑상선중독증에 의한 빈맥 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "혈압 118/72 mmHg",
+     "why": "안정 — 심율동전환 대상이 아니다",
+     "also": []
+    }
+   ],
+   "background": [],
+   "summary": "매 QRS 앞에 양성 P 가 있는 규칙적인 약 110회/분 리듬은 동빈맥이다. 월경과다로 인한 철결핍빈혈에 대한 보상이므로 철분 보충과 출혈 원인 평가를 한다.",
+   "switch": {
+    "choice": "C",
+    "condition": "혈색소가 정상이고 TSH 가 억제된 갑상선중독증이었다면 베타차단제로 증상 조절"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0820.png",
+   "caption": "12유도 심전도, 25 mm/s · 10 mm/mV, 3×4 + II 리듬 스트립 (PTB-XL ECG dataset, PhysioNet, CC BY 4.0 — 원신호 그대로 작도)",
+   "alt": "ECG 영상"
+  },
+  "attribution": {
+   "dataset": "PTB-XL, a large publicly available electrocardiography dataset",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+   "url": "https://physionet.org/content/ptb-xl/1.0.3/records500/04000/#files-panel",
+   "asset_id": "PTBXL-04353",
+   "text": "PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 4353"
+  },
+  "run_id": "20261128T202043Z_일일심전도_2026-11-29_2units_2q_17475e40",
+  "qid": "Q0001"
+ },
+ {
   "id": "imaging-2026-0819",
   "exam": "imaging",
   "style": "kmle_style",
