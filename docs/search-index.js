@@ -5,11 +5,11 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4404,
+  "total": 4406,
   "byType": {
+   "concept": 259,
    "paper": 997,
    "imaging": 829,
-   "concept": 257,
    "kmle": 2016,
    "usmle": 288,
    "ailab": 14,
@@ -24,7 +24,7 @@ window.MEDKOS_INDEX = {
    "Rheumatology": 155,
    "Neurology": 153,
    "Psychiatry": 153,
-   "Pathology": 151,
+   "Pathology": 152,
    "순환기": 142,
    "Orthopedics": 140,
    "Hematology-Oncology": 137,
@@ -53,8 +53,8 @@ window.MEDKOS_INDEX = {
    "피부과": 29,
    "Pharmacology": 28,
    "예방의학·역학": 28,
+   "Biochemistry": 24,
    "Microbiology": 24,
-   "Biochemistry": 23,
    "Immunology": 23,
    "근골격·류마티스": 21,
    "약리": 21,
@@ -80,13 +80,41 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "medium": 1282,
+   "medium": 1284,
    "high": 3118,
    "low": 4
   },
   "tagCount": 5091
  },
  "docs": [
+  {
+   "id": "cn.path.osteosarcoma.osteoid-forming-metaphyseal-sarcoma",
+   "type": "concept",
+   "unit": "",
+   "topic": "Pathology",
+   "subtopic": "",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-11-29",
+   "path": "content/concepts/pathology/cn.path.osteosarcoma.osteoid-forming-metaphyseal-sarcoma.md",
+   "snippet": "정상 — 뼈를 만드는 간엽 세포 육종은 뼈와 연부조직에서 생기는 간엽 종양으로 대개 중배엽 기원이며, 정상 조직 어느 쪽으로 분화하는지에 따라 나눈다 [[harrison 22: 96장 p.727]]. 골육종은 그 가운데 뼈 쪽으로 분화한 종양 — 유골(석회화되지 않은 뼈)이나 뼈를 만드는 방추세포 종양이고, 골 육종의 약 45 % 다 [[harrison 22: 96장 p.729]]. 고장 — 누가, 어디서 약 60 % 가 10",
+   "text": "Pathology 정상 — 뼈를 만드는 간엽 세포 육종은 뼈와 연부조직에서 생기는 간엽 종양으로 대개 중배엽 기원이며, 정상 조직 어느 쪽으로 분화하는지에 따라 나눈다 [[harrison 22: 96장 p.727]]. 골육종은 그 가운데 뼈 쪽으로 분화한 종양 — 유골(석회화되지 않은 뼈)이나 뼈를 만드는 방추세포 종양이고, 골 육종의 약 45 % 다 [[harrison 22: 96장 p.729]]. 고장 — 누가, 어디서 약 60 % 가 10대에 생기고 남자가 1.5~2배다. 긴뼈 골간단, 특히 대퇴골 원위 · 경골 근위 · 상완골 근위에 잘 생긴다 [[harrison 22: 96장 p.730]]. 소인 — 생식세포 p53 이상(Li Fraumeni 증후군), 유전 망막모세포종(RB1, 13q14) 생존자 [[harrison 22: 96장 p.727]]. 50~60대 골육종은 방사선 치료 뒤나 파제트병 같은 기존 양성 병변에서 생긴 이차성이 흔하다 [[harrison 22: 96장 p.729]] [[harrison 22: 96장 p.730]]. 대부분 고등급이고 방사선에 저항한다 [[harrison 22: 96장 p.730]]. 소견으로 — 뼈를 만드는 종양이 남기는 흔적 X선: 좀먹은 듯한 골 파괴, 가시 모양 골막 반응(햇살 모양, sunburst), 연부조직 종괴 가장자리의 골막 신생골(코드만 삼각, Codman's triangle) [[harrison 22: 96장 p.730]]. 골 형성이 활발한 병변은 혈청 알칼리인산분해효소가 높고, 새 골 형성에 민감한 뼈 스캔에 잘 잡힌다 [[harrison 22: 96장 p.730]]. 골육종은 거의 모두 혈관이 많아 PET 에도 잘 잡힌다 [[harrison 22: 96장 p.730]]. 감별 — 유잉 육종은 뼈를 만들지 않는 작고 둥근 푸른 세포가 판처럼 있고, 골간 · 납작뼈에 양파 껍질 골막 반응과 큰 연부조직 종괴를 보인다 [[harrison 22: 96장 p.730]]. 임상 판단으로 — 이 기전이 가르는 선택 확진은 조직이다 — 장차 사지 보존 절제를 해치지 않게 자리 잡은 중심 바늘 생검이나 절개 생검 [[harrison 22: 96장 p.730]]. 진단 · 감별의 판단 흐름은 임상 정리본(골육종 — 청소년 골간단의 햇살 모양 골막 반응)에 둔다. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 22판 96장 p.727~730)"
+  },
+  {
+   "id": "cn.biochem.catecholamine-tumor.metanephrine-leak",
+   "type": "concept",
+   "unit": "",
+   "topic": "Biochemistry",
+   "subtopic": "",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-11-29",
+   "path": "content/concepts/biochemistry/cn.biochem.catecholamine-tumor.metanephrine-leak.md",
+   "snippet": "정상 — 크롬친화 세포가 카테콜아민을 만들어 저장한다 부신 수질과 교감 · 부교감 신경계의 부신경절 세포는 카테콜아민(노르에피네프린 · 에피네프린 · 도파민)을 만들어 저장한다 [[harrison 22: 399장 p.3073]] [[harrison 22: 399장 p.3074]]. 메타네프린은 카테콜아민이 메틸화된 대사물(O methylated metabolites)이다 [[harrison 22: 399장 p.3074]]. 갈",
+   "text": "Biochemistry 정상 — 크롬친화 세포가 카테콜아민을 만들어 저장한다 부신 수질과 교감 · 부교감 신경계의 부신경절 세포는 카테콜아민(노르에피네프린 · 에피네프린 · 도파민)을 만들어 저장한다 [[harrison 22: 399장 p.3073]] [[harrison 22: 399장 p.3074]]. 메타네프린은 카테콜아민이 메틸화된 대사물(O methylated metabolites)이다 [[harrison 22: 399장 p.3074]]. 갈색세포종(pheochromocytoma)이라는 이름은 카테콜아민의 크롬친화 산화로 조직이 검게 염색되던 데서 왔다 [[harrison 22: 399장 p.3073]]. 고장 — 종양은 저장했다가 발작적으로 내보낸다 갈색세포종 · 부신경절종(PPGL)은 카테콜아민을 합성 · 저장하고, 호르몬 활동이 들쭉날쭉하다 [[harrison 22: 399장 p.3074]]. 분비 발작은 대개 1시간이 안 되고 수술 · 자세 변화 · 운동 · 임신 · 배뇨 · 약(삼환계 항우울제 · 아편유사제 · 메토클로프라미드)이 불러올 수 있다. 발작 사이의 간격은 크게 다르다 [[harrison 22: 399장 p.3074]]. 그러나 대부분의 종양은 메틸화 대사물을 꾸준히 새어 낸다 [[harrison 22: 399장 p.3074]]. 소견으로 — 무엇을 재면 꾸준히 보이나 연속 측정한 카테콜아민은 종양 활동의 요동 때문에 크게 흔들린다 — 발작 사이에는 정상일 수 있다. 메타네프린은 꾸준히 나와 가장 민감하다 [[harrison 22: 399장 p.3074]]. 혈장 메타네프린이 가장 민감하고, 채혈 같은 스트레스에 의한 거짓 양성이 적다 [[harrison 22: 399장 p.3074]]. 상한의 3배 이상이면 측정법과 무관하게 진단 가능성이 높다. 경계 상승은 생리적 스트레스 · 약 때문일 수 있어 원인을 빼고 다시 잰다 [[harrison 22: 399장 p.3074]]. 조직은 주세포 둥지(Zellballen)와 둘레의 지지세포 — 주세포는 chromogranin · synaptophysin, 지지세포는 S 100 양성 [[harrison 22: 399장 p.3074]]. 임상 판단으로 — 이 기전이 가르는 선택 진단은 생화학(과잉 증명)과 영상(위치) 두 가지이고, 메타네프린 측정이 전통적으로 첫 단계다 [[harrison 22: 399장 p.3074]] — 검사 순서는 임상 정리본. 수술 전 혈압은 알파 차단제로 조절하고, 베타 차단제는 고혈압을 악화시킬 위험이 있어 첫 치료로 쓰지 않는다 [[harrison 22: 399장 p.3075]]. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 22판 399장 p.3073~3075)"
+  },
   {
    "id": "paper-2026-0997",
    "type": "paper",

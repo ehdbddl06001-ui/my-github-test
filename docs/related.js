@@ -10,6 +10,18 @@ window.MEDKOS_RELATED = {
     "term": "anaphylaxis"
    }
   ],
+  "cn.biochem.catecholamine-tumor.metanephrine-leak": [
+   {
+    "id": "paper-2026-0930",
+    "how": "t",
+    "term": "paraganglioma"
+   },
+   {
+    "id": "paper-2026-0400",
+    "how": "t",
+    "term": "pheochromocytoma"
+   }
+  ],
   "cn.cardio.aortic-dissection.impulse-control-first": [
    {
     "id": "paper-2026-0732",
@@ -1333,6 +1345,7 @@ window.MEDKOS_RELATED = {
    "j": "The Journal of clinical endocrinology and metabolism",
    "d": "2014-06",
    "c": [
+    "cn.biochem.catecholamine-tumor.metanephrine-leak",
     "cn.endo.pheochromocytoma.biochemical-diagnosis",
     "cn.endo.pheochromocytoma.preoperative-alpha-blockade"
    ]
@@ -1891,6 +1904,7 @@ window.MEDKOS_RELATED = {
    "j": "The American surgeon",
    "d": "2026-11-12",
    "c": [
+    "cn.biochem.catecholamine-tumor.metanephrine-leak",
     "cn.prev.provider-payment.incentive-comparison"
    ]
   },
@@ -2010,6 +2024,7 @@ window.MEDKOS_RELATED = {
  },
  "titles": {
   "cn.allergy.anaphylaxis.im-epinephrine-first": "아나필락시스 — 첫 약은 근육주사 에피네프린",
+  "cn.biochem.catecholamine-tumor.metanephrine-leak": "카테콜아민 종양 — 호르몬은 들쭉날쭉, 대사물은 꾸준히",
   "cn.cardio.aortic-dissection.impulse-control-first": "급성 대동맥박리 — 혈압보다 심박수·수축력을 먼저",
   "cn.cardio.aortic-stenosis.valve-replacement-timing": "대동맥판 협착 — 증상과 박출률이 교체 시점을 정한다",
   "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation": "심방세동 — 뇌졸중 예방은 점수로 항응고제",

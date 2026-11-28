@@ -4,9 +4,10 @@ type: concept
 topic: Orthopedics
 see_also: [Hematology-Oncology]
 date: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 version: 1
 outline: ortho.infection-tumor
+roots: [cn.path.osteosarcoma.osteoid-forming-metaphyseal-sarcoma]
 confidence: medium
 review_status: unreviewed
 note_form: 2

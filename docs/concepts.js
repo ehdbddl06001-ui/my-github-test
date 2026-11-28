@@ -2092,6 +2092,240 @@ window.MEDKOS_CONCEPTS = {
   "questions": [],
   "hasErrors": false
  },
+ "cn.biochem.catecholamine-tumor.metanephrine-leak": {
+  "id": "cn.biochem.catecholamine-tumor.metanephrine-leak",
+  "title": "카테콜아민 종양 — 호르몬은 들쭉날쭉, 대사물은 꾸준히",
+  "objective": "크롬친화 종양이 카테콜아민을 저장했다가 발작적으로 내보내지만 메틸화 대사물(메타네프린)은 꾸준히 새어 나오는 것을 설명하고, 그래서 카테콜아민보다 메타네프린 측정이 민감한 이유와 거짓 양성의 원인을 가른다",
+  "objectiveKind": "기전",
+  "condition": "갈색세포종 · 부신경절종(pheochromocytoma, paraganglioma)의 카테콜아민 대사",
+  "topic": "Biochemistry",
+  "seeAlso": [
+   "Endocrinology",
+   "Pathology"
+  ],
+  "version": 1,
+  "updated": "2026-11-29",
+  "reviewStatus": "unreviewed",
+  "hash": "dd4914cbb725b423",
+  "summary": [
+   "결론: 종양은 카테콜아민을 들쭉날쭉 내보내지만 메틸화 대사물 메타네프린은 꾸준히 새어 나와 진단에 가장 민감하다.",
+   "시험 단서: 1시간 안쪽의 두근거림 · 두통 · 땀 발작, 발작 사이엔 정상일 수 있는 혈압 — plasma free metanephrines.",
+   "왜: 연속 측정한 카테콜아민은 종양 활동의 요동에 따라 크게 흔들리고, 메타네프린은 발작과 무관하게 나온다.",
+   "경계 상승은 대개 거짓 양성 — 레보도파 중단 · 교감신경 흥분제 · 이뇨제 · 삼환계 항우울제 · 알파 · 베타 차단제를 빼고 다시 잰다."
+  ],
+  "slots": [
+   {
+    "kind": "conclusion",
+    "label": "핵심 결론",
+    "text": "종양은 카테콜아민을 들쭉날쭉 내보내지만 메틸화 대사물 메타네프린은 꾸준히 새어 나와 진단에 가장 민감하다.",
+    "raw": "결론:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "종양은 카테콜아민을 들쭉날쭉 내보내지만 메틸화 대사물 메타네프린은 꾸준히 새어 나와 진단에 가장 민감하다."
+      ]
+     }
+    ],
+    "html": "종양은 카테콜아민을 들쭉날쭉 내보내지만 메틸화 대사물 메타네프린은 꾸준히 새어 나와 진단에 가장 민감하다."
+   },
+   {
+    "kind": "cue",
+    "label": "발문 단서",
+    "text": "1시간 안쪽의 두근거림 · 두통 · 땀 발작, 발작 사이엔 정상일 수 있는 혈압 — plasma free metanephrines.",
+    "raw": "시험 단서:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "1시간 안쪽의 두근거림 · 두통 · 땀 발작",
+       "발작 사이엔 정상일 수 있는 혈압 — plasma free metanephrines."
+      ]
+     }
+    ],
+    "html": "1시간 안쪽의 두근거림 · 두통 · 땀 발작, 발작 사이엔 정상일 수 있는 혈압 — plasma free metanephrines."
+   },
+   {
+    "kind": "why",
+    "label": "왜 이 판단인가",
+    "text": "연속 측정한 카테콜아민은 종양 활동의 요동에 따라 크게 흔들리고, 메타네프린은 발작과 무관하게 나온다.",
+    "raw": "왜:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "연속 측정한 카테콜아민은 종양 활동의 요동에 따라 크게 흔들리고, 메타네프린은 발작과 무관하게 나온다."
+      ]
+     }
+    ],
+    "html": "연속 측정한 카테콜아민은 종양 활동의 요동에 따라 크게 흔들리고, 메타네프린은 발작과 무관하게 나온다."
+   },
+   {
+    "kind": "more",
+    "label": "",
+    "text": "경계 상승은 대개 거짓 양성 — 레보도파 중단 · 교감신경 흥분제 · 이뇨제 · 삼환계 항우울제 · 알파 · 베타 차단제를 빼고 다시 잰다.",
+    "raw": "",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "경계 상승은 대개 거짓 양성 — 레보도파 중단 · 교감신경 흥분제 · 이뇨제 · 삼환계 항우울제 · 알파 · 베타 차단제를 빼고 다시 잰다."
+      ]
+     }
+    ],
+    "html": "경계 상승은 대개 거짓 양성 — 레보도파 중단 · 교감신경 흥분제 · 이뇨제 · 삼환계 항우울제 · 알파 · 베타 차단제를 빼고 다시 잰다."
+   }
+  ],
+  "issues": {
+   "none": true,
+   "ref": "대조: 해리슨 22판 399장 p.3073~3075",
+   "items": []
+  },
+  "layer": "basic",
+  "discipline": "biochemistry",
+  "roots": [],
+  "rootsNone": "",
+  "rootSupports": [
+   "cn.endo.pheochromocytoma.biochemical-diagnosis"
+  ],
+  "outline": "biochem.amino-acid",
+  "order": 3,
+  "series": [],
+  "examPoints": {},
+  "checklists": [],
+  "sections": [
+   {
+    "title": "정상 — 크롬친화 세포가 카테콜아민을 만들어 저장한다",
+    "deep": false,
+    "html": "<p>부신 수질과 교감 · 부교감 신경계의 부신경절 세포는 카테콜아민(노르에피네프린 · 에피네프린 · 도파민)을 만들어 저장한다 <sup>[1 399장 p.3073]</sup> <sup>[1 399장 p.3074]</sup>. 메타네프린은 카테콜아민이 메틸화된 대사물(O-methylated metabolites)이다 <sup>[1 399장 p.3074]</sup>. 갈색세포종(pheochromocytoma)이라는 이름은 카테콜아민의 크롬친화 산화로 조직이 검게 염색되던 데서 왔다 <sup>[1 399장 p.3073]</sup>.</p>",
+    "issue": false
+   },
+   {
+    "title": "고장 — 종양은 저장했다가 발작적으로 내보낸다",
+    "deep": false,
+    "html": "<ul>\n<li>갈색세포종 · 부신경절종(PPGL)은 카테콜아민을 합성 · 저장하고, 호르몬 활동이 들쭉날쭉하다 <sup>[1 399장 p.3074]</sup>.</li>\n<li>분비 발작은 대개 1시간이 안 되고 수술 · 자세 변화 · 운동 · 임신 · 배뇨 · 약(삼환계 항우울제 · 아편유사제 · 메토클로프라미드)이 불러올 수 있다. 발작 사이의 간격은 크게 다르다 <sup>[1 399장 p.3074]</sup>.</li>\n<li>그러나 대부분의 종양은 메틸화 대사물을 <strong>꾸준히</strong> 새어 낸다 <sup>[1 399장 p.3074]</sup>.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "소견으로 — 무엇을 재면 꾸준히 보이나",
+    "deep": false,
+    "html": "<ul>\n<li>연속 측정한 카테콜아민은 종양 활동의 요동 때문에 크게 흔들린다 — 발작 사이에는 정상일 수 있다. 메타네프린은 꾸준히 나와 가장 민감하다 <sup>[1 399장 p.3074]</sup>.</li>\n<li>혈장 메타네프린이 가장 민감하고, 채혈 같은 스트레스에 의한 거짓 양성이 적다 <sup>[1 399장 p.3074]</sup>.</li>\n<li>상한의 3배 이상이면 측정법과 무관하게 진단 가능성이 높다. 경계 상승은 생리적 스트레스 · 약 때문일 수 있어 원인을 빼고 다시 잰다 <sup>[1 399장 p.3074]</sup>.</li>\n<li>조직은 주세포 둥지(Zellballen)와 둘레의 지지세포 — 주세포는 chromogranin · synaptophysin, 지지세포는 S-100 양성 <sup>[1 399장 p.3074]</sup>.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "임상 판단으로 — 이 기전이 가르는 선택",
+    "deep": false,
+    "html": "<ul>\n<li>진단은 생화학(과잉 증명)과 영상(위치) 두 가지이고, 메타네프린 측정이 전통적으로 첫 단계다 <sup>[1 399장 p.3074]</sup> — 검사 순서는 임상 정리본.</li>\n<li>수술 전 혈압은 알파 차단제로 조절하고, 베타 차단제는 고혈압을 악화시킬 위험이 있어 첫 치료로 쓰지 않는다 <sup>[1 399장 p.3075]</sup>.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "시험 쟁점 — 충돌·맥락·새 근거",
+    "deep": false,
+    "html": "<ul>\n<li>해당 없음(대조: 해리슨 22판 399장 p.3073~3075)</li>\n</ul>",
+    "issue": true
+   }
+  ],
+  "tables": [
+   {
+    "title": "생화학 검사 — 민감도와 특이도",
+    "columns": [
+     "검사",
+     "민감도",
+     "특이도"
+    ],
+    "rows": [
+     [
+      "혈장 유리 메타네프린",
+      "&gt; 95 %",
+      "85~95 %"
+     ],
+     [
+      "24시간 소변 분획 메타네프린",
+      "&gt; 95 %",
+      "&lt; 85 %"
+     ],
+     [
+      "24시간 소변 총 메타네프린",
+      "85~95 %",
+      "&gt; 95 %"
+     ],
+     [
+      "혈장 카테콜아민",
+      "85~95 %",
+      "&lt; 85 %"
+     ]
+    ],
+    "note": "해리슨 표 399-2 의 등급(++ &lt; 85 %, +++ 85~95 %, ++++ &gt; 95 %)을 옮긴 것이다 <sup>[1 399장 p.3074]</sup>."
+   }
+  ],
+  "pitfalls": [
+   {
+    "contrast": "발작이 없을 때 잰 카테콜아민이 정상이면 배제?",
+    "point": "종양의 호르몬 분비는 들쭉날쭉해 연속 측정한 카테콜아민 값이 크게 흔들린다. 메타네프린은 대부분의 종양에서 꾸준히 새어 나오므로 발작 사이에도 높다 <sup>[1 399장 p.3074]</sup>.",
+    "exception": "",
+    "cites": ""
+   },
+   {
+    "contrast": "메타네프린이 조금 높으면 갈색세포종?",
+    "point": "종양이 드물어 경계 상승은 거짓 양성일 가능성이 크다. 상한의 3배 이상이면 측정법과 무관하게 진단 가능성이 높다 <sup>[1 399장 p.3074]</sup>.",
+    "exception": "",
+    "cites": ""
+   }
+  ],
+  "diagramNotes": [],
+  "criteria": [],
+  "sources": [
+   {
+    "id": "harrison-22",
+    "org": "McGraw Hill",
+    "title": "Harrison's Principles of Internal Medicine, 22nd ed.",
+    "kind": "textbook",
+    "citation": "Loscalzo J, Fauci AS, Kasper DL, et al (eds). Harrison's Principles of Internal Medicine, 22e. 399장 Pheochromocytoma(Castinetti F, Neumann HPH) p.3073–3077",
+    "checked": "본문 대조(드라이브 문서 H22_399) — p.3073 갈색세포종 · 부신경절종은 교감 · 부교감 신경계 부신경절(부신 수질 · 교감신경줄기 · 경동맥 소체 등)에서 생기는 카테콜아민 생산 종양, 이름은 카테콜아민의 크롬친화 산화로 검게 염색되던 데서; p.3074 종양은 노르에피네프린 · 에피네프린 · 도파민을 합성 · 저장, 호르몬 활동의 요동으로 연속 측정한 카테콜아민이 크게 흔들리나 대부분의 종양이 O-메틸화 대사물을 꾸준히 새어 내 메타네프린으로 검출; 상한 3배 이상이면 측정법과 무관하게 가능성 높음; 혈장 메타네프린이 가장 민감하고 채혈 등 스트레스에 의한 거짓 양성이 적음; 경계 상승은 거짓 양성일 가능성 — 레보도파 중단 · 교감신경 흥분제 · 이뇨제 · 삼환계 항우울제 · 알파 · 베타 차단제를 빼고 재검; 발작은 대개 1시간 미만, 수술 · 자세 변화 · 운동 · 임신 · 배뇨 · 약(삼환계 · 아편유사제 · 메토클로프라미드)이 유발; 표 399-2 민감도 · 특이도; 병리 Zellballen(주세포 둥지 + 지지세포), 주세포 chromogranin · synaptophysin, 지지세포 S-100; p.3075 수술 전 알파 차단제로 혈압 조절, 베타 차단제는 고혈압 악화 위험으로 첫 치료로 쓰지 않음",
+    "doi": "",
+    "pmid": "",
+    "verified": "text",
+    "year": "2025",
+    "checkedAt": "2026-11-29",
+    "url": ""
+   }
+  ],
+  "checks": [
+   {
+    "q": "발작 사이에 잰 혈장 카테콜아민은 정상인데 혈장 유리 메타네프린이 상한의 4배다. 어떻게 해석하나?",
+    "a": "갈색세포종 가능성이 높다. 카테콜아민 분비는 발작적이라 사이에는 정상일 수 있지만 메틸화 대사물은 꾸준히 새어 나온다. 상한 3배 이상이면 측정법과 무관하게 진단 가능성이 높다."
+   },
+   {
+    "q": "혈장 메타네프린 경계 상승이면 먼저 무엇을 하나?",
+    "a": "약 · 음식 원인(레보도파 중단 · 교감신경 흥분제 · 이뇨제 · 삼환계 항우울제 · 알파 · 베타 차단제)을 빼고 다시 잰다 — 드문 종양이라 경계 상승은 대개 거짓 양성이다."
+   }
+  ],
+  "variants": [
+   {
+    "id": "cn.biochem.catecholamine-tumor.metanephrine-leak#v1",
+    "context": "발작성 두근거림 · 두통 환자의 검사 해석",
+    "stem": "A 36-year-old woman has had episodes of pounding headache, palpitations, and drenching sweats lasting 20 to 40 minutes, several times a month, for 6 months. Between episodes her blood pressure is 128/82 mm Hg. A plasma catecholamine level drawn between episodes is within the reference range, whereas her plasma free metanephrine level is four times the upper limit of normal. She takes no medications. Which of the following best explains the discordance between these two results?",
+    "options": [
+     "Catecholamine release is episodic, whereas O-methylated metabolites leak from the tumor continuously",
+     "Metanephrines are produced only by the adrenal cortex",
+     "Venipuncture stress falsely raises plasma metanephrines but not catecholamines",
+     "Metanephrines are stored in vesicles and released only during attacks",
+     "The tumor secretes metanephrines instead of synthesizing catecholamines"
+    ],
+    "answer": 1,
+    "explanation": "Pheochromocytomas synthesize and store catecholamines, and their hormonal activity fluctuates, so serial catecholamine levels vary widely and can be normal between attacks. Most tumors continuously leak O-methylated metabolites, which is why metanephrines are the most sensitive test; a value three times the upper limit is highly suggestive. Plasma metanephrines are less, not more, susceptible to venipuncture stress than catecholamines (C), and metanephrines are metabolites of catecholamines made by the tumor, not the adrenal cortex (B, E).",
+    "of": "",
+    "changed": "핵심 변형 — 발작 사이 카테콜아민 정상 · 메타네프린 상승의 기전을 묻는다",
+    "flip": false
+   }
+  ],
+  "figures": [],
+  "diagramTitle": "",
+  "geo": null,
+  "steps": [],
+  "questions": [],
+  "hasErrors": false
+ },
  "cn.biochem.mcad-deficiency.hypoketotic-hypoglycemia": {
   "id": "cn.biochem.mcad-deficiency.hypoketotic-hypoglycemia",
   "title": "MCAD 결핍 — 케톤 없는 공복 저혈당, C8 이 가른다",
@@ -58719,9 +58953,9 @@ window.MEDKOS_CONCEPTS = {
   "topic": "Endocrinology",
   "seeAlso": [],
   "version": 1,
-  "updated": "2026-11-26",
+  "updated": "2026-11-29",
   "reviewStatus": "unreviewed",
-  "hash": "02e63e37ff27f470",
+  "hash": "b413b31dfc301667",
   "summary": [
    "결론: 두통 · 두근거림 · 땀 발작과 고혈압이면 갈색세포종 — 혈장 유리 메타네프린으로 카테콜아민 과잉부터 증명한다.",
    "시험 단서: 1시간 안쪽의 발작, 발작 때 혈압 200 대, 체중 감소 · 공복 혈당 상승 — episodic headache, sweating, palpitations.",
@@ -58801,7 +59035,9 @@ window.MEDKOS_CONCEPTS = {
   },
   "layer": "clinical",
   "discipline": "",
-  "roots": [],
+  "roots": [
+   "cn.biochem.catecholamine-tumor.metanephrine-leak"
+  ],
   "rootsNone": "",
   "rootSupports": [],
   "outline": "h387",
@@ -115175,9 +115411,9 @@ window.MEDKOS_CONCEPTS = {
   "topic": "Obstetrics & Gynecology",
   "seeAlso": [],
   "version": 3,
-  "updated": "2026-10-03",
+  "updated": "2026-11-29",
   "reviewStatus": "unreviewed",
-  "hash": "aa6f1291592f80ae",
+  "hash": "cb777887086fd4a2",
   "summary": [
    "결론: 범주 I 은 네 조건 모두, III 은 특정 조합, 나머지는 모두 II — 대응은 I 감시 · II 소생술 · III 분만 준비.",
    "시험 단서: 분만 중 전자태아감시(electronic fetal monitoring) 기록 + NICHD 범주·조치 — 기저선을 눈금에 먼저 댄다.",
@@ -115267,7 +115503,7 @@ window.MEDKOS_CONCEPTS = {
   "layer": "clinical",
   "discipline": "",
   "roots": [],
-  "rootsNone": "",
+  "rootsNone": "NICHD 3단계 범주 분류 — 기준선 · 변이도 · 가속 · 감속 네 요소의 정의 수치를 조합하는 분류 기준과 범주별 대응이 목표다",
   "rootSupports": [],
   "outline": "ob.labor",
   "order": 11,
@@ -141175,9 +141411,9 @@ window.MEDKOS_CONCEPTS = {
    "Hematology-Oncology"
   ],
   "version": 1,
-  "updated": "2026-11-26",
+  "updated": "2026-11-29",
   "reviewStatus": "unreviewed",
-  "hash": "68be9218817b1424",
+  "hash": "41ff89377ba0bbcc",
   "summary": [
    "결론: 10대의 대퇴골 원위 · 경골 근위 골간단에 골 파괴와 골 형성이 섞이고 햇살 모양 골막 반응 · 코드만 삼각이 보이면 골육종이다.",
    "시험 단서: 밤에도 깨는 통증 · 부기, 단단한 종괴, 알칼리인산분해효소 상승, 열 · 염증 수치 정상 — sunburst, Codman triangle.",
@@ -141257,12 +141493,25 @@ window.MEDKOS_CONCEPTS = {
   },
   "layer": "clinical",
   "discipline": "",
-  "roots": [],
+  "roots": [
+   "cn.path.osteosarcoma.osteoid-forming-metaphyseal-sarcoma"
+  ],
   "rootsNone": "",
   "rootSupports": [],
   "outline": "ortho.infection-tumor",
   "order": 6,
-  "series": [],
+  "series": [
+   {
+    "id": "cn.path.osteosarcoma.osteoid-forming-metaphyseal-sarcoma",
+    "title": "골육종 — 유골을 만드는 방추세포 육종",
+    "kind": "기전"
+   },
+   {
+    "id": "cn.ortho.osteosarcoma.radiographic-diagnosis",
+    "title": "골육종 — 청소년 골간단의 햇살 모양 골막 반응",
+    "kind": "진단"
+   }
+  ],
   "examPoints": {},
   "checklists": [],
   "sections": [
@@ -154740,6 +154989,246 @@ window.MEDKOS_CONCEPTS = {
   "questions": [
    "imaging-2026-0102"
   ],
+  "hasErrors": false
+ },
+ "cn.path.osteosarcoma.osteoid-forming-metaphyseal-sarcoma": {
+  "id": "cn.path.osteosarcoma.osteoid-forming-metaphyseal-sarcoma",
+  "title": "골육종 — 유골을 만드는 방추세포 육종",
+  "objective": "골육종이 유골(골)을 만드는 간엽성 방추세포 종양이라 골 파괴와 골 형성이 섞이고 골막 반응 · 알칼리인산분해효소 상승이 생기는 이유를 설명하고, 작고 둥근 세포의 유잉 육종 · 기원 불명의 골거대세포종과 조직으로 가른다",
+  "objectiveKind": "기전",
+  "condition": "골육종(osteosarcoma)의 병리 — 조직 기원 · 호발 부위 · 소인",
+  "topic": "Pathology",
+  "seeAlso": [
+   "Orthopedics",
+   "Hematology-Oncology"
+  ],
+  "version": 1,
+  "updated": "2026-11-29",
+  "reviewStatus": "unreviewed",
+  "hash": "d365d9a35b928d28",
+  "summary": [
+   "결론: 골육종은 유골(석회화되지 않은 뼈)이나 뼈를 직접 만드는 방추세포 육종이다 — 그래서 X선에 파괴와 골 형성이 함께 보인다.",
+   "시험 단서: 10대 · 긴뼈 골간단(대퇴골 원위 · 경골 근위 · 상완골 근위), 햇살 모양 골막 반응 · 코드만 삼각 — osteoid-producing spindle cells.",
+   "왜: 종양 세포가 골모세포처럼 뼈 바탕질을 만들어, 골 형성이 활발한 병변처럼 ALP 가 오르고 뼈 스캔 · PET 에 잘 잡힌다.",
+   "유잉 육종은 골간의 작고 둥근 푸른 세포 · t(11;22), 골거대세포종은 기원 불명의 양성 종양이다."
+  ],
+  "slots": [
+   {
+    "kind": "conclusion",
+    "label": "핵심 결론",
+    "text": "골육종은 유골(석회화되지 않은 뼈)이나 뼈를 직접 만드는 방추세포 육종이다 — 그래서 X선에 파괴와 골 형성이 함께 보인다.",
+    "raw": "결론:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "골육종은 유골(석회화되지 않은 뼈)이나 뼈를 직접 만드는 방추세포 육종이다 — 그래서 X선에 파괴와 골 형성이 함께 보인다."
+      ]
+     }
+    ],
+    "html": "골육종은 유골(석회화되지 않은 뼈)이나 뼈를 직접 만드는 방추세포 육종이다 — 그래서 X선에 파괴와 골 형성이 함께 보인다."
+   },
+   {
+    "kind": "cue",
+    "label": "발문 단서",
+    "text": "10대 · 긴뼈 골간단(대퇴골 원위 · 경골 근위 · 상완골 근위), 햇살 모양 골막 반응 · 코드만 삼각 — osteoid-producing spindle cells.",
+    "raw": "시험 단서:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "10대 · 긴뼈 골간단(대퇴골 원위 · 경골 근위 · 상완골 근위)",
+       "햇살 모양 골막 반응 · 코드만 삼각 — osteoid-producing spindle cells."
+      ]
+     }
+    ],
+    "html": "10대 · 긴뼈 골간단(대퇴골 원위 · 경골 근위 · 상완골 근위), 햇살 모양 골막 반응 · 코드만 삼각 — osteoid-producing spindle cells."
+   },
+   {
+    "kind": "why",
+    "label": "왜 이 판단인가",
+    "text": "종양 세포가 골모세포처럼 뼈 바탕질을 만들어, 골 형성이 활발한 병변처럼 ALP 가 오르고 뼈 스캔 · PET 에 잘 잡힌다.",
+    "raw": "왜:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "종양 세포가 골모세포처럼 뼈 바탕질을 만들어, 골 형성이 활발한 병변처럼 ALP 가 오르고 뼈 스캔 · PET 에 잘 잡힌다."
+      ]
+     }
+    ],
+    "html": "종양 세포가 골모세포처럼 뼈 바탕질을 만들어, 골 형성이 활발한 병변처럼 ALP 가 오르고 뼈 스캔 · PET 에 잘 잡힌다."
+   },
+   {
+    "kind": "more",
+    "label": "",
+    "text": "유잉 육종은 골간의 작고 둥근 푸른 세포 · t(11;22), 골거대세포종은 기원 불명의 양성 종양이다.",
+    "raw": "",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "유잉 육종은 골간의 작고 둥근 푸른 세포 · t(11;22), 골거대세포종은 기원 불명의 양성 종양이다."
+      ]
+     }
+    ],
+    "html": "유잉 육종은 골간의 작고 둥근 푸른 세포 · t(11;22), 골거대세포종은 기원 불명의 양성 종양이다."
+   }
+  ],
+  "issues": {
+   "none": true,
+   "ref": "대조: 해리슨 22판 96장 p.727~730",
+   "items": []
+  },
+  "layer": "basic",
+  "discipline": "pathology",
+  "roots": [],
+  "rootsNone": "",
+  "rootSupports": [
+   "cn.ortho.osteosarcoma.radiographic-diagnosis"
+  ],
+  "outline": "path.neoplasia",
+  "order": 3,
+  "series": [
+   {
+    "id": "cn.path.osteosarcoma.osteoid-forming-metaphyseal-sarcoma",
+    "title": "골육종 — 유골을 만드는 방추세포 육종",
+    "kind": "기전"
+   },
+   {
+    "id": "cn.ortho.osteosarcoma.radiographic-diagnosis",
+    "title": "골육종 — 청소년 골간단의 햇살 모양 골막 반응",
+    "kind": "진단"
+   }
+  ],
+  "examPoints": {},
+  "checklists": [],
+  "sections": [
+   {
+    "title": "정상 — 뼈를 만드는 간엽 세포",
+    "deep": false,
+    "html": "<p>육종은 뼈와 연부조직에서 생기는 간엽 종양으로 대개 중배엽 기원이며, 정상 조직 어느 쪽으로 분화하는지에 따라 나눈다 <sup>[1 96장 p.727]</sup>. 골육종은 그 가운데 <strong>뼈 쪽으로 분화한</strong> 종양 — 유골(석회화되지 않은 뼈)이나 뼈를 만드는 방추세포 종양이고, 골 육종의 약 45 % 다 <sup>[1 96장 p.729]</sup>.</p>",
+    "issue": false
+   },
+   {
+    "title": "고장 — 누가, 어디서",
+    "deep": false,
+    "html": "<ul>\n<li>약 60 % 가 10대에 생기고 남자가 1.5~2배다. 긴뼈 골간단, 특히 대퇴골 원위 · 경골 근위 · 상완골 근위에 잘 생긴다 <sup>[1 96장 p.730]</sup>.</li>\n<li>소인 — 생식세포 p53 이상(Li-Fraumeni 증후군), 유전 망막모세포종(RB1, 13q14) 생존자 <sup>[1 96장 p.727]</sup>. 50~60대 골육종은 방사선 치료 뒤나 파제트병 같은 기존 양성 병변에서 생긴 이차성이 흔하다 <sup>[1 96장 p.729]</sup> <sup>[1 96장 p.730]</sup>.</li>\n<li>대부분 고등급이고 방사선에 저항한다 <sup>[1 96장 p.730]</sup>.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "소견으로 — 뼈를 만드는 종양이 남기는 흔적",
+    "deep": false,
+    "html": "<ul>\n<li>X선: 좀먹은 듯한 골 파괴, 가시 모양 골막 반응(햇살 모양, sunburst), 연부조직 종괴 가장자리의 골막 신생골(코드만 삼각, Codman's triangle) <sup>[1 96장 p.730]</sup>.</li>\n<li>골 형성이 활발한 병변은 혈청 알칼리인산분해효소가 높고, 새 골 형성에 민감한 뼈 스캔에 잘 잡힌다 <sup>[1 96장 p.730]</sup>. 골육종은 거의 모두 혈관이 많아 PET 에도 잘 잡힌다 <sup>[1 96장 p.730]</sup>.</li>\n<li>감별 — 유잉 육종은 뼈를 만들지 않는 작고 둥근 푸른 세포가 판처럼 있고, 골간 · 납작뼈에 양파 껍질 골막 반응과 큰 연부조직 종괴를 보인다 <sup>[1 96장 p.730]</sup>.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "임상 판단으로 — 이 기전이 가르는 선택",
+    "deep": false,
+    "html": "<ul>\n<li>확진은 조직이다 — 장차 사지 보존 절제를 해치지 않게 자리 잡은 중심 바늘 생검이나 절개 생검 <sup>[1 96장 p.730]</sup>.</li>\n<li>진단 · 감별의 판단 흐름은 임상 정리본(골육종 — 청소년 골간단의 햇살 모양 골막 반응)에 둔다.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "시험 쟁점 — 충돌·맥락·새 근거",
+    "deep": false,
+    "html": "<ul>\n<li>해당 없음(대조: 해리슨 22판 96장 p.727~730)</li>\n</ul>",
+    "issue": true
+   }
+  ],
+  "tables": [
+   {
+    "title": "10대 골 종양 — 조직 · 자리 · 표지",
+    "columns": [
+     "종양",
+     "조직",
+     "자리 · X선"
+    ],
+    "rows": [
+     [
+      "골육종",
+      "유골 · 뼈를 만드는 방추세포 <sup>[1 96장 p.729]</sup>",
+      "긴뼈 골간단 · 햇살 모양 · 코드만 삼각 <sup>[1 96장 p.730]</sup>"
+     ],
+     [
+      "유잉 육종",
+      "작고 둥근 푸른 세포 · p30/32 · t(11;22) <sup>[1 96장 p.730]</sup>",
+      "골간 · 납작뼈 · 양파 껍질 <sup>[1 96장 p.730]</sup>"
+     ],
+     [
+      "골거대세포종",
+      "기원 불명 · 양성 <sup>[1 96장 p.729]</sup>",
+      "임상 정리본 참고"
+     ]
+    ],
+    "note": ""
+   }
+  ],
+  "pitfalls": [
+   {
+    "contrast": "골 형성이 있으면 양성?",
+    "point": "골육종은 악성인데도 종양 세포가 직접 유골 · 뼈를 만든다 — 골 형성은 양성의 표지가 아니다. 대부분 고등급이다 <sup>[1 96장 p.729]</sup> <sup>[1 96장 p.730]</sup>.",
+    "exception": "",
+    "cites": ""
+   },
+   {
+    "contrast": "10대 골 육종 = 모두 같은 조직?",
+    "point": "유잉 육종은 뼈를 만들지 않는 작고 둥근 푸른 세포가 판처럼 있고 MIC2 산물(p30/32)과 t(11;22)(EWS-FLI1)가 표지다. 골거대세포종은 기원이 불분명한 양성 종양으로 분류된다 <sup>[1 96장 p.729]</sup> <sup>[1 96장 p.730]</sup>.",
+    "exception": "",
+    "cites": ""
+   }
+  ],
+  "diagramNotes": [],
+  "criteria": [],
+  "sources": [
+   {
+    "id": "harrison-22",
+    "org": "McGraw Hill",
+    "title": "Harrison's Principles of Internal Medicine, 22nd ed.",
+    "kind": "textbook",
+    "citation": "Loscalzo J, Fauci AS, Kasper DL, et al (eds). Harrison's Principles of Internal Medicine, 22e. 96장 Soft Tissue and Bone Sarcomas and Bone Metastases(Patel SR) p.727–730",
+    "checked": "본문 대조(드라이브 문서 H22_096) — p.727 육종은 뼈 · 연부조직의 간엽 종양, 대개 중배엽 기원; Li-Fraumeni(p53 생식세포 이상)에서 골육종 증가; 유전 망막모세포종(RB1, 13q14) 생존자에서 골육종; 분류는 정상 조직으로의 분화 양상; p.729 파제트병 · 섬유이형성증 · 골경색이 UPS 나 골육종으로 변할 수 있음; 골거대세포종은 기원 불명의 양성 골 종양; 골육종은 골 육종의 약 45 %, 유골(석회화 안 된 뼈)이나 뼈를 만드는 방추세포 종양; p.730 약 60 % 가 10대, 50~60대는 방사선 · 파제트병 등 이차성이 흔함, 남자 1.5~2배; 긴뼈 골간단 — 대퇴골 원위 · 경골 근위 · 상완골 근위; X선은 좀먹은 파괴 · 가시 모양 골막 반응(햇살) · 연부조직 종괴 가장자리의 골막 신생골(코드만 삼각); 거의 모두 혈관이 많고 PET 에 잘 잡힘; 대부분 고등급; 방사선 저항; 유잉 육종은 골간 · 납작뼈, 양파 껍질 골막 반응, 작고 둥근 푸른 세포, mic-2 산물 p30/32, t(11;22) fli-1 · ews; 골 형성 병변은 ALP 상승, 뼈 스캔은 새 골 형성에 민감",
+    "doi": "",
+    "pmid": "",
+    "verified": "text",
+    "year": "2025",
+    "checkedAt": "2026-11-29",
+    "url": ""
+   }
+  ],
+  "checks": [
+   {
+    "q": "골육종에서 알칼리인산분해효소가 오르고 뼈 스캔에 잘 잡히는 이유는?",
+    "a": "종양 세포가 유골 · 뼈를 만드는 골 형성 병변이라서다 — 골 형성이 활발한 병변은 ALP 가 높고 뼈 스캔(새 골 형성에 민감)에 잡힌다."
+   },
+   {
+    "q": "50~60대 골육종이면 무엇을 먼저 생각하나?",
+    "a": "이차성 — 방사선 치료 뒤나 파제트병 같은 기존 양성 병변의 변화."
+   }
+  ],
+  "variants": [
+   {
+    "id": "cn.path.osteosarcoma.osteoid-forming-metaphyseal-sarcoma#v1",
+    "context": "청소년 무릎 주위 종괴의 생검 소견",
+    "stem": "15세 남자가 3개월 전부터 오른쪽 무릎 위가 아프고 부어서 왔다. 밤에도 통증으로 깬다. 열은 없다. 대퇴골 원위 골간단에 단단한 종괴가 만져진다. 혈청 알칼리인산분해효소가 올라 있고 백혈구 수와 C 반응 단백은 정상이다. 단순 X선에서 골 파괴와 함께 바늘 모양의 골막 반응과 코드만 삼각이 보인다. 생검 조직에서 예상되는 소견은?",
+    "options": [
+     "유골을 직접 만드는 이형성 방추세포",
+     "판 모양으로 늘어선 작고 둥근 푸른 세포",
+     "단핵 기질세포 사이에 흩어진 많은 파골세포형 거대세포",
+     "분엽 모양의 연골 바탕질과 연골세포",
+     "호중구 침윤과 괴사된 골편(부골)"
+    ],
+    "answer": 1,
+    "explanation": "10대 대퇴골 원위 골간단, ALP 상승, 햇살 모양 골막 반응 · 코드만 삼각은 골육종이고, 골육종은 유골(석회화되지 않은 뼈)이나 뼈를 만드는 방추세포 종양이다. 작고 둥근 푸른 세포(B)는 골간 · 양파 껍질의 유잉 육종, 연골 바탕질(D)은 성인 납작뼈의 연골육종, 호중구 · 부골(E)은 염증 수치가 오르는 골수염이다. 거대세포(C)는 이름 그대로의 골거대세포종 쪽 소견이다.",
+    "of": "",
+    "changed": "핵심 변형 — 골육종의 조직 소견(유골을 만드는 방추세포)을 묻는다",
+    "flip": false
+   }
+  ],
+  "figures": [],
+  "diagramTitle": "",
+  "geo": null,
+  "steps": [],
+  "questions": [],
   "hasErrors": false
  },
  "cn.path.ovarian-mature-cystic-teratoma.malignant-transformation-type": {

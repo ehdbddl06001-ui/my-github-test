@@ -3,9 +3,10 @@ id: cn.endo.pheochromocytoma.biochemical-diagnosis
 type: concept
 topic: Endocrinology
 date: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 version: 1
 outline: h387
+roots: [cn.biochem.catecholamine-tumor.metanephrine-leak]
 confidence: medium
 review_status: unreviewed
 note_form: 2

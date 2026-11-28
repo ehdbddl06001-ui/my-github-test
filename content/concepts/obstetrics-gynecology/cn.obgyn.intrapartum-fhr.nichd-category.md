@@ -3,9 +3,10 @@ id: cn.obgyn.intrapartum-fhr.nichd-category
 type: concept
 topic: Obstetrics & Gynecology
 date: 2026-09-23
-updated: 2026-10-03
+updated: 2026-11-29
 version: 3
 outline: ob.labor            # 산부인과 손 슬롯 「정상 분만과 진통의 이상」(해리슨 대조 대상 아님 — outline.py --harrison)
+roots_none: "NICHD 3단계 범주 분류 — 기준선 · 변이도 · 가속 · 감속 네 요소의 정의 수치를 조합하는 분류 기준과 범주별 대응이 목표다"
 confidence: medium
 review_status: unreviewed
 note_form: 2            # 판형 2(2026-09-25) — 결론·시험 단서·왜 → 혼동 → 표·도식 → 목표에 맞춘 본문
