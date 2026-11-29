@@ -709,9 +709,9 @@
    "changes": []
   },
   "정형외과": {
-   "hash": "5fa23751f8ec7f0d908e",
-   "version": 26,
-   "date": "2026-11-28",
+   "hash": "e7046632b3a5d87e01ad",
+   "version": 27,
+   "date": "2026-11-29",
    "file": "MedKOS_학습서_정형외과.pdf",
    "pages": 29,
    "template_version": 13,
@@ -803,15 +803,15 @@
     "cn.ortho.osteosarcoma.radiographic-diagnosis": {
      "title": "골육종 — 청소년 골간단의 햇살 모양 골막 반응",
      "page": 28,
-     "concept_hash": "389e0f9a9d95a82c",
+     "concept_hash": "41ff89377ba0bbcc",
      "concept_version": 1
     }
    },
    "drive": {
     "id": "12qBQstdqUqgLRlJBJ2XqW8W79x6Vbyth",
-    "md5": "74130e8e2df0fb0b40b307e264e9c1d5",
-    "version": 26,
-    "uploaded": "2026-11-28T12:33:30+09:00"
+    "md5": "7849711a767994175cd3abdb3e8c76f5",
+    "version": 27,
+    "uploaded": "2026-11-29T11:34:27+09:00"
    },
    "archive": [
     "MedKOS_학습서_정형외과_v1_2026-09-23.pdf",
@@ -839,7 +839,8 @@
     "MedKOS_학습서_정형외과_v23_2026-11-25.pdf",
     "MedKOS_학습서_정형외과_v24_2026-11-26.pdf",
     "MedKOS_학습서_정형외과_v25_2026-11-27.pdf",
-    "MedKOS_학습서_정형외과_v26_2026-11-28.pdf"
+    "MedKOS_학습서_정형외과_v26_2026-11-28.pdf",
+    "MedKOS_학습서_정형외과_v27_2026-11-29.pdf"
    ],
    "changes": [
     "내용 수정: 골육종 — 청소년 골간단의 햇살 모양 골막 반응"
@@ -893,9 +894,9 @@
    ]
   },
   "산부인과": {
-   "hash": "b549e08031609674c37c",
-   "version": 24,
-   "date": "2026-11-28",
+   "hash": "36bdac25ce312611657b",
+   "version": 25,
+   "date": "2026-11-29",
    "file": "MedKOS_학습서_산부인과.pdf",
    "pages": 55,
    "template_version": 13,
@@ -993,7 +994,7 @@
     "cn.obgyn.intrapartum-fhr.nichd-category": {
      "title": "분만 중 태아심박동 — 네 요소로 범주, 범주로 대응",
      "page": 30,
-     "concept_hash": "aa6f1291592f80ae",
+     "concept_hash": "cb777887086fd4a2",
      "concept_version": 3
     },
     "cn.obgyn.shoulder-dystocia.maneuver-sequence": {
@@ -1065,9 +1066,9 @@
    },
    "drive": {
     "id": "1ZcYVITkpTWEk8WTWSawn_IS-QxbuiTfL",
-    "md5": "a047b9d72a066a8754f63a52b47a270d",
-    "version": 24,
-    "uploaded": "2026-11-28T12:33:30+09:00"
+    "md5": "078e7caea2c6c5838bd3590fa93bae86",
+    "version": 25,
+    "uploaded": "2026-11-29T11:34:27+09:00"
    },
    "archive": [
     "MedKOS_학습서_산부인과_v1_2026-09-23.pdf",
@@ -1093,14 +1094,17 @@
     "MedKOS_학습서_산부인과_v21_2026-11-21.pdf",
     "MedKOS_학습서_산부인과_v22_2026-11-24.pdf",
     "MedKOS_학습서_산부인과_v23_2026-11-26.pdf",
-    "MedKOS_학습서_산부인과_v24_2026-11-28.pdf"
+    "MedKOS_학습서_산부인과_v24_2026-11-28.pdf",
+    "MedKOS_학습서_산부인과_v25_2026-11-29.pdf"
    ],
-   "changes": []
+   "changes": [
+    "내용 수정: 분만 중 태아심박동 — 네 요소로 범주, 범주로 대응"
+   ]
   },
   "정신건강의학과": {
-   "hash": "61119843a7605179a8ba",
-   "version": 11,
-   "date": "2026-11-25",
+   "hash": "3defff1c901c66b5be25",
+   "version": 12,
+   "date": "2026-11-29",
    "file": "MedKOS_학습서_정신건강의학과.pdf",
    "pages": 13,
    "template_version": 13,
@@ -1120,7 +1124,7 @@
     "cn.psy.nms.serotonin-syndrome-differential": {
      "title": "신경이완제 악성 증후군 — 강직과 노출 약으로 가른다",
      "page": 7,
-     "concept_hash": "e3f19ae889cd96bf",
+     "concept_hash": "411af3b944fcae95",
      "concept_version": 1
     },
     "cn.psy.ptsd.duration-vs-acute-stress": {
@@ -1138,9 +1142,9 @@
    },
    "drive": {
     "id": "1ZQToBsTHL2kPkoAh0qBCglJGTuVQnQ5o",
-    "md5": "b9cba9e012da9c4d0c8935bef237e774",
-    "version": 11,
-    "uploaded": "2026-11-25T13:32:18+09:00"
+    "md5": "774fff154352c8a04c007d9b11dd3343",
+    "version": 12,
+    "uploaded": "2026-11-29T11:34:27+09:00"
    },
    "archive": [
     "MedKOS_학습서_정신건강의학과_v1_2026-09-23.pdf",
@@ -1153,10 +1157,11 @@
     "MedKOS_학습서_정신건강의학과_v8_2026-10-13.pdf",
     "MedKOS_학습서_정신건강의학과_v9_2026-11-20.pdf",
     "MedKOS_학습서_정신건강의학과_v10_2026-11-24.pdf",
-    "MedKOS_학습서_정신건강의학과_v11_2026-11-25.pdf"
+    "MedKOS_학습서_정신건강의학과_v11_2026-11-25.pdf",
+    "MedKOS_학습서_정신건강의학과_v12_2026-11-29.pdf"
    ],
    "changes": [
-    "내용 갱신: 신경이완제 악성 증후군 — 강직과 노출 약으로 가른다 (정리본 vNone → v1)"
+    "내용 수정: 신경이완제 악성 증후군 — 강직과 노출 약으로 가른다"
    ]
   },
   "류마티스내과": {
@@ -1580,9 +1585,9 @@
    ]
   },
   "내분비내과": {
-   "hash": "6ff9aba15da868353108",
-   "version": 15,
-   "date": "2026-11-27",
+   "hash": "f4da64bbdf82e5001d2b",
+   "version": 16,
+   "date": "2026-11-29",
    "file": "MedKOS_학습서_내분비내과.pdf",
    "pages": 18,
    "template_version": 13,
@@ -1614,7 +1619,7 @@
     "cn.endo.pheochromocytoma.biochemical-diagnosis": {
      "title": "갈색세포종 — 영상보다 메타네프린이 먼저",
      "page": 9,
-     "concept_hash": "02e63e37ff27f470",
+     "concept_hash": "b413b31dfc301667",
      "concept_version": 1
     },
     "cn.endo.pheochromocytoma.preoperative-alpha-blockade": {
@@ -1644,9 +1649,9 @@
    },
    "drive": {
     "id": "1U11Wq5DUj1tmgEpmmngQzH4YpOQ99JjM",
-    "md5": "6593bc810bf071e5803b30b04b51e3a0",
-    "version": 15,
-    "uploaded": "2026-11-27T12:57:29+09:00"
+    "md5": "f5806e2bb1ed9e6e5665d6c345bcc572",
+    "version": 16,
+    "uploaded": "2026-11-29T11:34:27+09:00"
    },
    "archive": [
     "MedKOS_학습서_내분비내과_v1_2026-09-25.pdf",
@@ -1663,12 +1668,11 @@
     "MedKOS_학습서_내분비내과_v12_2026-11-24.pdf",
     "MedKOS_학습서_내분비내과_v13_2026-11-25.pdf",
     "MedKOS_학습서_내분비내과_v14_2026-11-26.pdf",
-    "MedKOS_학습서_내분비내과_v15_2026-11-27.pdf"
+    "MedKOS_학습서_내분비내과_v15_2026-11-27.pdf",
+    "MedKOS_학습서_내분비내과_v16_2026-11-29.pdf"
    ],
    "changes": [
-    "내용 수정: 갑상샘 IHC — 콜로이드를 채우면 타이로글로불린",
-    "내용 수정: 갑상선 결절 — TSH 가 낮으면 스캔이 먼저",
-    "내용 갱신: 갈색세포종 — 영상보다 메타네프린이 먼저 (정리본 vNone → v1)"
+    "내용 수정: 갈색세포종 — 영상보다 메타네프린이 먼저"
    ]
   },
   "혈액종양내과": {
@@ -2009,9 +2013,9 @@
    ]
   },
   "신경과": {
-   "hash": "e5c08f9ffd3b8675a78a",
-   "version": 11,
-   "date": "2026-11-27",
+   "hash": "c836702f16805615474e",
+   "version": 12,
+   "date": "2026-11-29",
    "file": "MedKOS_학습서_신경과.pdf",
    "pages": 11,
    "template_version": 13,
@@ -2025,7 +2029,7 @@
     "cn.neuro.status-epilepticus.second-line-asm": {
      "title": "뇌전증 지속상태 — 벤조디아제핀 두 번 뒤엔 2차 항경련제",
      "page": 3,
-     "concept_hash": "2a3e0602366b57d1",
+     "concept_hash": "50cbd46340f88b73",
      "concept_version": 1
     },
     "cn.neuro.sah.ct-negative-lumbar-puncture": {
@@ -2049,9 +2053,9 @@
    },
    "drive": {
     "id": "13qO71iHo3gubZIEyycClaE5S3p_P4IKM",
-    "md5": "6d64aef1e432583880c510f312b14725",
-    "version": 11,
-    "uploaded": "2026-11-27T12:57:29+09:00"
+    "md5": "f156a4c70a871dfd0659f5c6008184c5",
+    "version": 12,
+    "uploaded": "2026-11-29T11:34:27+09:00"
    },
    "archive": [
     "MedKOS_학습서_신경과_v1_2026-09-25.pdf",
@@ -2064,10 +2068,11 @@
     "MedKOS_학습서_신경과_v8_2026-11-24.pdf",
     "MedKOS_학습서_신경과_v9_2026-11-25.pdf",
     "MedKOS_학습서_신경과_v10_2026-11-26.pdf",
-    "MedKOS_학습서_신경과_v11_2026-11-27.pdf"
+    "MedKOS_학습서_신경과_v11_2026-11-27.pdf",
+    "MedKOS_학습서_신경과_v12_2026-11-29.pdf"
    ],
    "changes": [
-    "내용 갱신: 뇌전증 지속상태 — 벤조디아제핀 두 번 뒤엔 2차 항경련제 (정리본 vNone → v1)"
+    "내용 수정: 뇌전증 지속상태 — 벤조디아제핀 두 번 뒤엔 2차 항경련제"
    ]
   },
   "비뇨의학과": {
@@ -2618,9 +2623,9 @@
    "retired": "2026-11-25"
   },
   "생리학": {
-   "hash": "5748cb18fc4d7db21322",
-   "version": 4,
-   "date": "2026-11-27",
+   "hash": "2277d0a9e23ce714bc50",
+   "version": 5,
+   "date": "2026-11-29",
    "file": "MedKOS_학습서_생리학.pdf",
    "pages": 8,
    "template_version": 13,
@@ -2672,23 +2677,29 @@
      "page": 7,
      "concept_hash": "577623f93c574d37",
      "concept_version": 1
+    },
+    "cn.physio.thermoregulation.fever-vs-hyperthermia": {
+     "title": "체온 조절 — 발열은 설정점, 고체온은 열 균형",
+     "page": 8,
+     "concept_hash": "1fc8f195ec3d79b9",
+     "concept_version": 1
     }
    },
    "drive": {
     "id": "1Wcq74rVUr__S67NRSD1KABELuwUPWJ_S",
-    "md5": "e32a0c119cdeea76bb1137ddedea7b8f",
-    "version": 4,
-    "uploaded": "2026-11-27T12:57:29+09:00"
+    "md5": "ba96f2494181814d8a31d986600ae211",
+    "version": 5,
+    "uploaded": "2026-11-29T11:34:27+09:00"
    },
    "archive": [
     "MedKOS_학습서_생리학_v1_2026-11-24.pdf",
     "MedKOS_학습서_생리학_v2_2026-11-25.pdf",
     "MedKOS_학습서_생리학_v3_2026-11-26.pdf",
-    "MedKOS_학습서_생리학_v4_2026-11-27.pdf"
+    "MedKOS_학습서_생리학_v4_2026-11-27.pdf",
+    "MedKOS_학습서_생리학_v5_2026-11-29.pdf"
    ],
    "changes": [
-    "새 단원: 심실 전부하 — 이완기말 길이가 박출량을 정한다",
-    "새 단원: 갑상샘 호르몬 합성 — TSH 가 여포의 요오드 공정을 돌린다"
+    "새 단원: 체온 조절 — 발열은 설정점, 고체온은 열 균형"
    ]
   },
   "미생물학": {
@@ -2728,9 +2739,9 @@
    ]
   },
   "생화학·유전": {
-   "hash": "2d82d301c62020d74df4",
-   "version": 1,
-   "date": "2026-11-24",
+   "hash": "470985637de9f020795e",
+   "version": 2,
+   "date": "2026-11-29",
    "file": "MedKOS_학습서_생화학_유전.pdf",
    "pages": 4,
    "template_version": 13,
@@ -2740,18 +2751,27 @@
      "page": 2,
      "concept_hash": "186e535469694e7c",
      "concept_version": 2
+    },
+    "cn.biochem.catecholamine-tumor.metanephrine-leak": {
+     "title": "카테콜아민 종양 — 호르몬은 들쭉날쭉, 대사물은 꾸준히",
+     "page": 4,
+     "concept_hash": "dd4914cbb725b423",
+     "concept_version": 1
     }
    },
    "drive": {
     "id": "1dxGLHQJXX0EUgh3WMrFmEVBdvcpN8MaM",
-    "md5": "f8def13d3c5e44d3af09e567d822a3b0",
-    "version": 1,
-    "uploaded": "2026-11-24T14:41:22+09:00"
+    "md5": "3fa3a6724b2f0da0f6832942386dde58",
+    "version": 2,
+    "uploaded": "2026-11-29T11:34:27+09:00"
    },
    "archive": [
-    "MedKOS_학습서_생화학_유전_v1_2026-11-24.pdf"
+    "MedKOS_학습서_생화학_유전_v1_2026-11-24.pdf",
+    "MedKOS_학습서_생화학_유전_v2_2026-11-29.pdf"
    ],
-   "changes": []
+   "changes": [
+    "새 단원: 카테콜아민 종양 — 호르몬은 들쭉날쭉, 대사물은 꾸준히"
+   ]
   },
   "면역학": {
    "hash": "602d3a13476cc0666d6d",
@@ -2829,9 +2849,9 @@
    "changes": []
   },
   "약리학": {
-   "hash": "35c9393df74888dde1ea",
-   "version": 2,
-   "date": "2026-11-26",
+   "hash": "26deb18806c1201dcac4",
+   "version": 3,
+   "date": "2026-11-29",
    "file": "MedKOS_학습서_약리학.pdf",
    "pages": 4,
    "template_version": 13,
@@ -2848,31 +2868,38 @@
      "concept_hash": "d3a12dcaa26a7e43",
      "concept_version": 1
     },
+    "cn.pharm.antiseizure-drugs.excitation-inhibition-targets": {
+     "title": "항경련제 기전 — 흥분을 막거나 억제를 키운다",
+     "page": 3,
+     "concept_hash": "911609ecce7d415e",
+     "concept_version": 1
+    },
     "cn.pharm.lithium.renal-handling-dialyzability": {
      "title": "lithium(리튬) 약동학 — 콩팥이 내보내고 투석이 잘 뺀다",
-     "page": 3,
+     "page": 4,
      "concept_hash": "7c43935423b89e8e",
      "concept_version": 1
     }
    },
    "drive": {
     "id": "1008BrKTmm_gZRRBxNP7FHHlrhUNSmMDL",
-    "md5": "03f39f46205e09a9af95ba03a80e26a0",
-    "version": 2,
-    "uploaded": "2026-11-26T12:52:25+09:00"
+    "md5": "01af6437fbdbf315294eee851541c893",
+    "version": 3,
+    "uploaded": "2026-11-29T11:34:27+09:00"
    },
    "archive": [
     "MedKOS_학습서_약리학_v1_2026-11-25.pdf",
-    "MedKOS_학습서_약리학_v2_2026-11-26.pdf"
+    "MedKOS_학습서_약리학_v2_2026-11-26.pdf",
+    "MedKOS_학습서_약리학_v3_2026-11-29.pdf"
    ],
    "changes": [
-    "새 단원: verapamil(베라파밀) · diltiazem(딜티아젬) — 방실결절과 수축을 함께 늦춘다"
+    "새 단원: 항경련제 기전 — 흥분을 막거나 억제를 키운다"
    ]
   },
   "병리학": {
-   "hash": "95733e3fe71fa6ceb061",
-   "version": 2,
-   "date": "2026-11-28",
+   "hash": "553792a28ea247794cce",
+   "version": 3,
+   "date": "2026-11-29",
    "file": "MedKOS_학습서_병리학.pdf",
    "pages": 3,
    "template_version": 13,
@@ -2888,32 +2915,39 @@
      "page": 2,
      "concept_hash": "13f1c0d905f15805",
      "concept_version": 1
+    },
+    "cn.path.osteosarcoma.osteoid-forming-metaphyseal-sarcoma": {
+     "title": "골육종 — 유골을 만드는 방추세포 육종",
+     "page": 3,
+     "concept_hash": "d365d9a35b928d28",
+     "concept_version": 1
     }
    },
    "drive": {
     "id": "1Nl1prhVBdjs4_Ndo5M-3yj2b8nUUCjts",
-    "md5": "3a3a282e32829c496c278278bf006108",
-    "version": 2,
-    "uploaded": "2026-11-28T12:33:30+09:00"
+    "md5": "ba13a1cfb6b35b37ef821a82b54fb91d",
+    "version": 3,
+    "uploaded": "2026-11-29T11:34:27+09:00"
    },
    "archive": [
     "MedKOS_학습서_병리학_v1_2026-11-26.pdf",
-    "MedKOS_학습서_병리학_v2_2026-11-28.pdf"
+    "MedKOS_학습서_병리학_v2_2026-11-28.pdf",
+    "MedKOS_학습서_병리학_v3_2026-11-29.pdf"
    ],
    "changes": [
-    "새 단원: 정맥 혈전의 세 갈래 — 신증후군은 과응고 쪽이다"
+    "새 단원: 골육종 — 유골을 만드는 방추세포 육종"
    ]
   }
  },
  "index": {
   "file": "MedKOS_학습서_전체목차.pdf",
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "89a4b98bdebea72c718e754930c3deab",
+   "md5": "f65ce68c9600e861b57068d16354c398",
    "version": null,
-   "uploaded": "2026-11-28T12:33:30+09:00"
+   "uploaded": "2026-11-29T11:34:27+09:00"
   }
  },
- "updated": "2026-11-28"
+ "updated": "2026-11-29"
 }
