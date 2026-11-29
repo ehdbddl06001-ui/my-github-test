@@ -1952,8 +1952,29 @@
    "date": "2026-11-30",
    "device": "pc-haprn5",
    "note": ""
+  },
+  "kmle-2026-2063": {
+   "id": "kmle-2026-2063",
+   "exam": "kmle",
+   "subject": "Neurology",
+   "step": "",
+   "type": "Three Months of Morning Headaches and a Whooshing Sound in the Ears with Swollen Optic Discs in a Woman Who Gained Weight This Year",
+   "style": "",
+   "modality": "",
+   "question": "가장 적절한 치료는?",
+   "chosen": 2,
+   "chosenText": "프레드니솔론",
+   "answer": 0,
+   "answerText": "아세타졸아마이드",
+   "coreNote": "",
+   "differ": "",
+   "decision": "비만한 젊은 여자의 두개내압 상승 증상과 양쪽 시신경유두 부종, 정상 영상, 성분이 정상인 뇌척수액에 개방압 34 cmH2O로 특발두개내압상승이다. 시력이 보존되어 체중 감량과 아세타졸아마이드로 치료한다.",
+   "source": "KMLE 2026 / Claude",
+   "date": "2026-11-30",
+   "device": "pc-haprn5",
+   "note": ""
   }
  },
  "removed": {},
- "updated": "2026-11-29T23:01:23.232Z"
+ "updated": "2026-11-29T23:13:45.737Z"
 }
