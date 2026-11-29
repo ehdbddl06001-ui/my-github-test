@@ -36,6 +36,7 @@ from frontmatter import load, Doc, QUESTION_TYPES
 from question_design import format_findings, review_flags
 from concepts import OBJECTIVE_REQUIRED_FROM, load_concepts, question_learning_errors
 from traps import question_findings as trap_findings
+from weak_track import question_findings as weak_question_findings
 from harrison_cite import HARRISON22_FROM, check_text as harrison_findings
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -237,6 +238,9 @@ def lint_doc(d: Doc) -> list[Finding]:
     if str(m.get("date", "") or "") >= HARRISON22_FROM:
         for level, code, msg in harrison_findings(d.body + "\n" + str(m.get("source", "") or "")):
             findings.append(Finding(level, code, msg))
+    # 9-d) 약점 칸 꼬리표(track · weak_point) — 2026-11-29 두 칸 학습(weak_track.py)
+    for level, code, msg in weak_question_findings(m):
+        findings.append(Finding(level, code, msg))
     # 10) 내용 검토 신호 — 실패로 치지 않는다
     for code, msg in review_flags(m):
         findings.append(Finding("REVIEW", code, msg))
@@ -317,6 +321,10 @@ def main(argv: list[str]) -> int:
     for w in mix_warns:
         n_warn += 1
         print(f"  [WARN] mix: {w}")
+    from weak_track import set_findings as weak_set_findings      # 두 칸 글 세트 구성(진단형 몫 · 정답 자리 · 검사값 몫)
+    for w in weak_set_findings(metas):
+        n_warn += 1
+        print(f"  [WARN] two-track-set: {w}")
     print(f"린트 완료: 문항 {n_docs}건에서 ERROR {n_err} · WARN {n_warn} · 내용 검토 신호 {n_rev}")
     if n_rev:
         print("  (REVIEW 는 판정이 아니다 — `python pipelines/review_questions.py <파일>` 로 검토지를 만들어 확인한다)")

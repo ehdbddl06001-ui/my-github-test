@@ -1,0 +1,983 @@
+# 약점 판단 지점 — 외부 시험에서 틀린 문항의 「갈린 판단」을 표준 의학 문장으로 다시 쓴 것(원문 · 번호 없음).
+# 루틴이 🎯 약점 칸 문항을 쓸 때 여기서 고르고, 문항 frontmatter 에 weak_point: <id> 를 적는다(weak_track.py plan).
+# 초안: 글자만 보고 쓴 판단(사진 · 동영상 못 봄) — 문항을 쓰기 전에 해리슨 · 지침으로 확인한다(check: draft).
+# image: true = 영상(사진 · CT · 심전도 · 내시경)을 읽어야 갈리는 지점 → 글 칸이 아니라 영상 반쪽(exam-builder)이 맡는다
+#   (`weak_track.py points --image` 로 넘긴다, 2026-11-29). 맞는 영상이 풀에 없으면 쓰지 않고 남겨 둔다.
+# doubt: true = 그 시험의 정답 자체가 다툼 있음 → 문항으로 쓰지 않거나, 쓰면 갈리는 조건을 문항에 명시한다.
+source: imjp-2026-2
+points:
+  - id: wp.imjp26b.001
+    topic: "Medical Law"
+    target: ""
+    concept: "예방접종 실시 기록·보고 대상"
+    decision: "위탁 접종 의료기관은 실시 기록·보고를 관할 시장·군수·구청장에게 제출."
+    trap: "보건소장이 실무창구로 보여 끌리나 법상 보고 상대는 시장·군수·구청장."
+    check: draft
+  - id: wp.imjp26b.002
+    topic: "Medical Law"
+    target: ""
+    concept: "건강보험 임신·출산 진료비 지원"
+    decision: "임신·출산 진료비는 부가급여(대통령령)로 지원."
+    trap: "산전검진을 요양급여 현물로 보기 쉬우나 임신·출산 진료비는 부가급여."
+    check: draft
+  - id: wp.imjp26b.003
+    topic: "Medical Law"
+    target: ""
+    concept: "지역보건법 신고의무 위반 제재"
+    decision: "미신고 건강검진 시행은 지역보건법상 과태료 부과."
+    trap: "의사면허·업무 제재로 연결하기 쉬우나 행정질서벌인 과태료 대상."
+    check: draft
+  - id: wp.imjp26b.004
+    topic: "Medical Law"
+    target: ""
+    concept: "특수의료장비 CT 설치 절차"
+    decision: "CT는 특수의료장비로 관할 시장·군수·구청장에게 등록."
+    trap: "허가 신청으로 착각하기 쉬우나 설치는 등록 사항."
+    check: draft
+  - id: wp.imjp26b.005
+    topic: "Medical Law"
+    target: ""
+    concept: "HIV 검진결과 통보 대상"
+    decision: "군인 감염인은 본인과 소속 부대장에게 통보."
+    trap: "일반인처럼 보건소장 통보를 고르기 쉬우나 군 소속은 부대장 통보."
+    check: draft
+  - id: wp.imjp26b.006
+    topic: "Medical Law"
+    target: ""
+    concept: "의료기관 변경허가 사전심의 신청처"
+    decision: "개설허가 변경 사전심의는 관할 시·도지사에게 신청."
+    trap: "복지부장관 소관으로 오인하기 쉬우나 지자체장(시·도지사) 소관."
+    check: draft
+  - id: wp.imjp26b.007
+    topic: "Medical Law"
+    target: ""
+    concept: "부적격혈액 수혈자 통보 주체"
+    decision: "혈액관리법상 혈액원이 의료기관 정보로 수혈자에게 통보."
+    trap: "의사·병원장이 알릴 것 같으나 법상 통보 주체는 혈액원."
+    check: draft
+  - id: wp.imjp26b.008
+    topic: "Medical Law"
+    target: ""
+    concept: "응급환자 진료기록 사본 송부"
+    decision: "응급환자로 보호자 연락 불가 시 동의 없이 사본 송부 가능."
+    trap: "보호자 동의·법원명령 필요로 오인하기 쉬우나 응급 예외 규정이 있음."
+    check: draft
+  - id: wp.imjp26b.009
+    topic: "Medical Law"
+    target: ""
+    concept: "설명의무와 환자 권리"
+    decision: "수술 부작용 미설명은 자기결정권(설명과 동의) 침해."
+    trap: "알 권리도 비슷해 보이나 수술 동의 맥락은 자기결정권."
+    check: draft
+  - id: wp.imjp26b.010
+    topic: "Medical Law"
+    target: ""
+    concept: "연명의료결정 선행 확인사항"
+    decision: "우선 임종과정 여부의 의학적 판단(담당의+전문의)을 확인."
+    trap: "가족 진술 효력·합의 쪽이 끌리나 임종과정 판단이 선행 요건."
+    check: draft
+  - id: wp.imjp26b.011
+    topic: "Medical Law"
+    target: ""
+    concept: "검역감염병 환자 조치"
+    decision: "콜레라 환자는 감염력 소실시까지 격리."
+    trap: "기간 고정 격리(3일·14일)를 떠올리기 쉬우나 감염력 소실까지가 기준."
+    check: draft
+  - id: wp.imjp26b.012
+    topic: "Other"
+    target: ""
+    concept: "윤리원칙 충돌: 자율성 vs 선행"
+    decision: "치료 거부(자율)와 환자에게 이로운 치료(선행)의 충돌."
+    trap: "수술 위험을 보아 해악금지를 고르기 쉬우나 이득을 주려는 선행과 충돌."
+    check: draft
+  - id: wp.imjp26b.013
+    topic: "Cardiology"
+    target: "진단"
+    concept: "가면고혈압"
+    decision: "진료실 혈압 정상, 가정혈압 높음 → 가면고혈압."
+    trap: "크롬친화세포종 쪽 접근; 진료실 정상+가정 상승이 핵심이라 가면고혈압."
+    check: draft
+  - id: wp.imjp26b.014
+    topic: "Pulmonology"
+    target: "검사 선택"
+    concept: "지속 폐렴 흡연자 기관지내시경"
+    decision: "50갑년 흡연자 지속 폐렴·쌕쌕거림 → 기관지내시경으로 폐쇄병변 확인."
+    trap: "경피바늘생검과 혼동; 중심성·폐쇄성 병변은 기관지내시경 우선(영상 의존)."
+    check: draft
+  - id: wp.imjp26b.015
+    topic: "Pediatrics"
+    target: "치료"
+    concept: "태변흡인증후군 처치"
+    decision: "태변착색 양수·호흡곤란·X선 → 태변흡인에서 폐표면활성제 투여."
+    trap: "카페인(미숙아 무호흡) 연상; 만삭 MAS는 표면활성제(영상 의존)."
+    check: draft
+    image: true
+  - id: wp.imjp26b.016
+    topic: "Gastroenterology"
+    target: "다음 처치"
+    concept: "비활동성 HBV 보균 임신부"
+    decision: "HBeAg-, DNA<2000, ALT 정상 근처 → 추적관찰."
+    trap: "항바이러스제 시작 쪽으로 기울기 쉬우나 비활동기라 추적."
+    check: draft
+  - id: wp.imjp26b.017
+    topic: "Pulmonology"
+    target: "검사 선택"
+    concept: "폐색전증 확진 검사"
+    decision: "저산소·빈맥·종아리 부종 술후 PE 의심, 확진은 폐동맥 CT."
+    trap: "하지정맥초음파가 DVT 근거로 가능해 애매하나 폐 평가·확진은 CTPA."
+    check: draft
+  - id: wp.imjp26b.018
+    topic: "General Surgery"
+    target: "검사 선택"
+    concept: "담낭절제 후 담관염 의심"
+    decision: "Charcot 삼징 담도염 의심 → MRCP로 진단 후 ERCP."
+    trap: "ERCP는 치료 단계; 진단 목적 다음 검사는 MRCP."
+    check: draft
+  - id: wp.imjp26b.019
+    topic: "Gastroenterology"
+    target: "치료"
+    concept: "중증 알코올성 간염 스테로이드"
+    decision: "Maddrey DF>32 중증 알코올성 간염 → 프레드니솔론."
+    trap: "UDCA는 담즙정체 완화제일 뿐 생존 이득 없음. 황달+PT 연장 → Maddrey DF(≈47)>32 계산이 갈림점 → 프레드니솔론."
+    check: draft
+  - id: wp.imjp26b.020
+    topic: "Pediatrics"
+    target: "검사 선택"
+    concept: "선천성 갑상샘저하증"
+    decision: "거설·황달 지속·변비·발달지연 → 갑상샘기능검사."
+    trap: "간접 빌리루빈 상승으로 쿰즈검사를 고르기 쉬우나 임상은 갑상샘저하."
+    check: draft
+  - id: wp.imjp26b.021
+    topic: "Rheumatology"
+    target: "진단"
+    concept: "류마티스관절염 진단"
+    decision: "조조강직·MCP/손목·항CCP 양성 → RA."
+    trap: "건선관절염 선택; 건선·DIP·부착부염 근거 없음, 항CCP 양성."
+    check: draft
+  - id: wp.imjp26b.022
+    topic: "Rheumatology"
+    target: "치료"
+    concept: "척추관절염 말초관절염 DMARD"
+    decision: "NSAID 후 말초관절염 지속 → 설파살라진."
+    trap: "TNF 억제제 계열 대신 보험·단계 순서상 설파살라진이 우선."
+    check: draft
+  - id: wp.imjp26b.023
+    topic: "Obstetrics & Gynecology"
+    target: "치료"
+    concept: "수유 중 과다월경·빈혈 피임"
+    decision: "과다월경·빈혈·3년 후 임신 계획 → 레보놀게스트렐 IUS."
+    trap: "복합경구피임제는 수유 중 에스트로젠 문제로 부적절."
+    check: draft
+  - id: wp.imjp26b.024
+    topic: "Nephrology"
+    target: "진단"
+    concept: "막성신증(PLA2R 양성)"
+    decision: "대량 단백뇨·저알부민·항PLA2R 양성 → 막사구체신염."
+    trap: "항PLA2R 양성이 핵심 단서인데 미세변화로 오인하기 쉬움."
+    check: draft
+  - id: wp.imjp26b.025
+    topic: "General Surgery"
+    target: "치료"
+    concept: "직장암 선행 항암방사선"
+    decision: "항문연 4cm 직장암 → 국소진행 시 선행 CRT 후 수술."
+    trap: "저위전방절제·복회음절제 우선 가능성; 병기 영상에 의존."
+    check: draft
+  - id: wp.imjp26b.026
+    topic: "Pulmonology"
+    target: "진단"
+    concept: "급성호흡곤란증후군"
+    decision: "폐렴 후 양측 침윤, 심박출 정상 → ARDS."
+    trap: "심인성 폐부종 선택; EF 정상·감염 선행이라 ARDS."
+    check: draft
+  - id: wp.imjp26b.027
+    topic: "Nephrology"
+    target: "기전"
+    concept: "고칼륨혈증 원인 약제"
+    decision: "CKD 고칼륨 → 비스테로이드 MRA 피네레논."
+    trap: "메트포민·SGLT2와 혼동; K 올리는 것은 피네레논."
+    check: draft
+  - id: wp.imjp26b.028
+    topic: "Neurology"
+    target: "치료"
+    concept: "군발두통 급성기 치료"
+    decision: "편측 안와주위 통증·자율신경 증상 → 고유량 산소."
+    trap: "인도메타신은 지속편두통 감별; 급성기는 산소·트립탄."
+    check: draft
+  - id: wp.imjp26b.029
+    topic: "Endocrinology"
+    target: "치료"
+    concept: "고위험 골다공증 치료"
+    decision: "T-3.6+척추골절, 심근경색 병력 → 로모소주맙 피하고 테리파라타이드."
+    trap: "로모소주맙은 심근경색 병력 금기; 비스포스포네이트는 고위험 골절엔 약함."
+    check: draft
+  - id: wp.imjp26b.030
+    topic: "Endocrinology"
+    target: "다음 처치"
+    concept: "Bethesda III 갑상샘 결절"
+    decision: "AUS는 3개월 후 FNA 반복이 표준."
+    trap: "수술이나 추적초음파는 과하거나 부족; 재FNA."
+    check: draft
+  - id: wp.imjp26b.031
+    topic: "Infectious Disease"
+    target: "진단"
+    concept: "폐결핵 진단"
+    decision: "항산균 양성, MTB 검출, 리팜핀 감수성 → 폐결핵."
+    trap: "비결핵항산균 감별; Xpert MTB 검출로 결핵균 확정."
+    check: draft
+  - id: wp.imjp26b.032
+    topic: "Pediatrics"
+    target: "진단"
+    concept: "Still 심잡음(양성)"
+    decision: "무증상, 앙와위에서 커지고 서면 감소 → Still 잡음."
+    trap: "정맥 잡음은 서면 증가·누우면 감소로 반대 양상."
+    check: draft
+  - id: wp.imjp26b.033
+    topic: "Allergy"
+    target: "치료"
+    concept: "옥살리플라틴 과민반응 탈감작"
+    decision: "백금 중등도 이상 반응 후 유지 필요 시 탈감작 후 재투여."
+    trap: "전처치만으로 충분해 보이나 아나필락시스 병력이면 탈감작."
+    check: draft
+  - id: wp.imjp26b.034
+    topic: "Psychiatry"
+    target: "진단"
+    concept: "광장공포증"
+    decision: "여러 상황 회피, 탈출 곤란 공포 → 광장공포증."
+    trap: "공황발작 증상만 보면 공황장애; 회피 상황 다수라 광장공포증."
+    check: draft
+  - id: wp.imjp26b.035
+    topic: "Preventive Medicine"
+    target: ""
+    concept: "건강 개념 분류"
+    decision: "잘 균형 잡힌 생활 = 생활수단 건강개념."
+    trap: "생활 개념과 혼동; 잠재력과 위해 균형을 쓰는 건 생활수단 개념."
+    check: draft
+  - id: wp.imjp26b.036
+    topic: "Preventive Medicine"
+    target: ""
+    concept: "시간 변동 노출 생존분석"
+    decision: "추적기간 중 노출 변화·검열 → 콕스비례위험모형."
+    trap: "로지스틱은 시간·검열 처리 못함."
+    check: draft
+  - id: wp.imjp26b.037
+    topic: "Preventive Medicine"
+    target: ""
+    concept: "선별검사 과다진단"
+    decision: "선별군에서 발생률 상승은 과다진단 바이어스."
+    trap: "조기발견·기간차 바이어스는 생존기간 영향이며 발생률 상승 설명 못함."
+    check: draft
+  - id: wp.imjp26b.038
+    topic: "Preventive Medicine"
+    target: ""
+    concept: "보건의료체계 하부구조"
+    decision: "교육 프로그램 기획·운영은 관리 구성요소로 분류."
+    trap: "교육 인력 모집이라 의료자원으로 보기 쉬움."
+    check: draft
+    doubt: true
+  - id: wp.imjp26b.039
+    topic: "Preventive Medicine"
+    target: ""
+    concept: "위해성평가 용량-반응"
+    decision: "RfD 설정은 용량-반응 평가 단계."
+    trap: "위험성 확인과 혼동; RfD 유도는 용량-반응."
+    check: draft
+  - id: wp.imjp26b.040
+    topic: "Preventive Medicine"
+    target: ""
+    concept: "포괄수가(묶음지불)"
+    decision: "질병군별 미리 정해진 금액 → 묶음지불제(DRG)."
+    trap: "일당진료비제와 헷갈림; 질환군 정액은 묶음지불."
+    check: draft
+  - id: wp.imjp26b.041
+    topic: "Preventive Medicine"
+    target: "기전"
+    concept: "망간 중독"
+    decision: "분쇄작업, 진전·자세불안(파킨슨양) → 망간."
+    trap: "수은의 진전과 혼동; 파킨슨양·분쇄 노출은 망간."
+    check: draft
+  - id: wp.imjp26b.042
+    topic: "Cardiology"
+    target: "검사 선택"
+    concept: "급성 폐부종 원인 평가"
+    decision: "BNP 상승·폐부종·트로포닌 정상 → 심부전 평가 첫 검사는 심초음파"
+    trap: "관상동맥조영술이 끌리나 트로포닌 정상·ACS 근거 없음; 먼저 LVEF·판막 평가"
+    check: draft
+  - id: wp.imjp26b.043
+    topic: "Infectious Disease"
+    target: "치료"
+    concept: "세균성 수막염 치료"
+    decision: "CSF 다핵구 우세·당 저하·ADA 정상·IGRA 음성 → 세균성, 항생제"
+    trap: "저당 때문에 결핵성이 끌리나 다핵구 우세·ADA<10·IGRA 음성으로 배제"
+    check: draft
+  - id: wp.imjp26b.044
+    topic: "Urology"
+    target: "다음 처치"
+    concept: "폐쇄성 신우신염 감염 배액"
+    decision: "요로결석+패혈증 징후 → 감염된 폐쇄 신장은 우선 경피신장창냄술로 감압"
+    trap: "결석제거가 근치적이라 끌리나 감염·저혈압 상태의 수술은 금기; 먼저 배액"
+    check: draft
+  - id: wp.imjp26b.045
+    topic: "General Surgery"
+    target: "진단"
+    concept: "Billroth II 후 십이지장 단단 누출"
+    decision: "위절제 후 6일, 간 아래·십이지장 단단 주변 액체저류+공기 → 십이지장 절단부 누출"
+    trap: "문합부 누출과 혼동; CT 위치(간 아래·십이지장 단단 주변)가 구분 지점"
+    check: draft
+    image: true
+  - id: wp.imjp26b.046
+    topic: "Gastroenterology"
+    target: "다음 처치"
+    concept: "췌두부암 폐쇄황달 배액"
+    decision: "췌두부암+직접빌리루빈 10.7·소양증 → 수술 전 ERCP 담관스텐트 배액"
+    trap: "빌리루빈 13 정도에서 즉시 수술 vs 선행 배액 해석 갈림; 보통 >14 또는 수술 지연 시 배액"
+    check: draft
+    doubt: true
+  - id: wp.imjp26b.047
+    topic: "Obstetrics & Gynecology"
+    target: "치료"
+    concept: "임신 중 만성고혈압 약제"
+    decision: "임신 중 ARB 금기, 칼슘차단제 나이페디핀은 안전한 선택"
+    trap: "독사조신은 알파차단제로 임신 1차 약제 아님; 로살탄(ARB)은 기형 유발"
+    check: draft
+  - id: wp.imjp26b.048
+    topic: "General Surgery"
+    target: "치료"
+    concept: "내시경 절제 후 대장암 추가수술"
+    decision: "절제연 양성·점막하 2/3 침범 → 대장절제술"
+    trap: "LVI 음성이라 경과관찰이 끌리나 절제연 양성·깊은 점막하 침범이 수술 근거"
+    check: draft
+  - id: wp.imjp26b.049
+    topic: "Cardiology"
+    target: "검사 선택"
+    concept: "만성 안정형 협심증 부하검사"
+    decision: "Cr 2.0이라 조영제 CT 부적절, COPD라 아데노신 부적절, 척추관협착증으로 운동 곤란 → 약물부하심초음파"
+    trap: "관상동맥 CT가 끌리나 신기능 저하(조영제); 아데노신은 COPD 기관지수축 위험"
+    check: draft
+  - id: wp.imjp26b.050
+    topic: "Hematology"
+    target: "검사 선택"
+    concept: "악성빈혈 확진"
+    decision: "MCV 112·B12 저하·엽산 정상 → 악성빈혈, 항내인자 항체로 확진"
+    trap: "범혈구감소로 골수생검이 끌리나 B12 결핍 원인(내인자 항체) 확인이 확진 단계"
+    check: draft
+  - id: wp.imjp26b.051
+    topic: "Nephrology"
+    target: "검사 선택"
+    concept: "만성콩팥병 초기 영상 평가"
+    decision: "IgA신병증 후 Cr 3.2·비중 1.010 → 신크기·피질 확인 신장 초음파(조영제 회피)"
+    trap: "MRI·조영 CT는 신기능 저하에서 불리; 첫 검사는 초음파"
+    check: draft
+  - id: wp.imjp26b.052
+    topic: "Psychiatry"
+    target: "치료"
+    concept: "과호흡 발작 초기 처치"
+    decision: "불안성 과호흡·호흡성 알칼리증·손발 저림 → 안심시키고 느린 호흡 유도"
+    trap: "종이봉투 재호흡은 저산소 위험으로 비권장"
+    check: draft
+  - id: wp.imjp26b.053
+    topic: "Psychiatry"
+    target: "진단"
+    concept: "적응장애"
+    decision: "스트레스원 후 1주 우울·불안, 외상 기준(죽음 위협) 미충족 → 적응장애"
+    trap: "급성스트레스장애는 외상 사건 노출 기준 필요; 업무 조사는 해당 안 됨"
+    check: draft
+  - id: wp.imjp26b.054
+    topic: "Nephrology"
+    target: "치료"
+    concept: "말기콩팥병 신대체요법"
+    decision: "eGFR 5·요독 증상·고칼륨·고인 → 혈액투석"
+    trap: "K 5.8로 칼슘 정주가 끌리나 심전도 변화 없고 요독 증상이 투석 적응증"
+    check: draft
+  - id: wp.imjp26b.055
+    topic: "Nephrology"
+    target: "진단"
+    concept: "IgA신병증"
+    decision: "상기도감염 직후(1-2일) 반복 육안혈뇨·C3 정상 → IgA신병증"
+    trap: "사슬알균감염후사구체신염은 잠복 1-3주·C3 저하가 특징이라 반복·정상 C3와 맞지 않음"
+    check: draft
+  - id: wp.imjp26b.056
+    topic: "Endocrinology"
+    target: "진단"
+    concept: "대사증후군 진단기준"
+    decision: "TG≥150 해당; 총콜레스테롤은 기준 항목 아님"
+    trap: "총콜레스테롤은 기준 아님; 기준은 TG·HDL·혈압·혈당·허리둘레"
+    check: draft
+  - id: wp.imjp26b.057
+    topic: "Infectious Disease"
+    target: "치료"
+    concept: "당뇨발 골수염 항생제"
+    decision: "당뇨발 뼈 노출·감염 → 암피실린-술박탐"
+    trap: "피페라실린 단독은 베타락탐분해효소 억제제 없음; 광범위라서 끌림"
+    check: draft
+  - id: wp.imjp26b.058
+    topic: "Psychiatry"
+    target: "진단"
+    concept: "급성 좌불안석증"
+    decision: "리스페리돈 3일째 안절부절 → 좌불안석증(akathisia)"
+    trap: "지연성이상운동은 수개월 후 구강 운동이 특징"
+    check: draft
+  - id: wp.imjp26b.059
+    topic: "Emergency Medicine"
+    target: "치료"
+    concept: "패혈성 쇼크 초기 치료"
+    decision: "저혈압·젖산 3.5·폐렴 → 먼저 결정질 수액 소생"
+    trap: "혈소판 3.8만이나 출혈 없음으로 수혈 불필요; 우선은 수액"
+    check: draft
+  - id: wp.imjp26b.060
+    topic: "Preventive Medicine"
+    target: ""
+    concept: "여행자 예방접종"
+    decision: "인도 여행 → A형간염(미접종) 권고"
+    trap: "황열은 인도가 유행지 아님; 뎅기·폐렴알균·인플루엔자는 우선순위 아님"
+    check: draft
+  - id: wp.imjp26b.061
+    topic: "Pediatrics"
+    target: "치료"
+    concept: "항문직장기형 초기 수술"
+    decision: "소변에 태변 혼입=직장요도누공 → 신생아 S결장창냄술"
+    trap: "항문직장근절개는 Hirschsprung 개념; 항문폐쇄는 먼저 대장루"
+    check: draft
+  - id: wp.imjp26b.062
+    topic: "Psychiatry"
+    target: "치료"
+    concept: "강박증 노출 치료"
+    decision: "오염 강박과 씻기 → 노출 및 반응방지; 보기 중 노출 기법은 상상적노출"
+    trap: "환경치료는 입원 병동 치료 개념으로 강박증 핵심 치료 아님"
+    check: draft
+  - id: wp.imjp26b.063
+    topic: "Endocrinology"
+    target: "치료"
+    concept: "그레이브스병 치료"
+    decision: "TSH 억제·TRAb 양성·갑상샘 중독 → 메티마졸 항갑상샘제"
+    trap: "PTU는 임신 초기·갑상샘 폭풍에 한정; 비임신은 메티마졸 1차"
+    check: draft
+  - id: wp.imjp26b.064
+    topic: "Infectious Disease"
+    target: "다음 처치"
+    concept: "잠복결핵 치료"
+    decision: "접촉자, IGRA 양성, 도말·핵산증폭 음성 → 잠복결핵 치료(INH+RFP 3개월)"
+    trap: "흉부사진 정상이 전제; 이상 소견이면 활동성 평가 필요"
+    check: draft
+    doubt: true
+  - id: wp.imjp26b.065
+    topic: "Psychiatry"
+    target: "진단"
+    concept: "제I형 양극성장애 주요우울삽화"
+    decision: "과거 입원 필요 조증 → I형; 현재 우울 삽화"
+    trap: "입원 필요한 조증은 I형이며 II형은 경조증만 해당"
+    check: draft
+  - id: wp.imjp26b.066
+    topic: "Endocrinology"
+    target: "치료"
+    concept: "당뇨병 이상지질혈증 약제"
+    decision: "당뇨+심혈관 위험인자 → 스타틴이 1차"
+    trap: "TG 250이라 피브레이트가 끌리나 스타틴이 사건 감소 근거 우선; 에제티미브는 이차"
+    check: draft
+  - id: wp.imjp26b.067
+    topic: "Pediatrics"
+    target: "진단"
+    concept: "포진치은구내염"
+    decision: "22개월·고열·침 흘림·입 점막 출혈성 궤양 → 헤르페스 구내염"
+    trap: "사슬알균인두염은 입 주위 발진·점막 병변을 설명 못함; 수족구는 손발 병변 동반"
+    check: draft
+  - id: wp.imjp26b.068
+    topic: "Cardiology"
+    target: "치료"
+    concept: "베타차단제 중단 후 반동성 빈맥"
+    decision: "프로프라놀롤 중단·TSH 정상 → 반동성 동성빈맥 경과관찰(ECG 의존)"
+    trap: "딜티아젬 속도 조절이 끌리나 동성빈맥이면 원인(반동) 소실 대기"
+    check: draft
+    image: true
+  - id: wp.imjp26b.069
+    topic: "Obstetrics & Gynecology"
+    target: "치료"
+    concept: "비정형 샘세포 처치"
+    decision: "AGC·HPV 18 양성 → 자궁경관긁어냄(+자궁내막 평가)"
+    trap: "원뿔절제는 조직 소견 후 단계; AGC에서는 경관·내막 평가 먼저"
+    check: draft
+  - id: wp.imjp26b.070
+    topic: "Ophthalmology"
+    target: "다음 처치"
+    concept: "급성 폐쇄각녹내장"
+    decision: "안압 64·각막부종·무지개 달무리 → 먼저 안압 하강(20% 만니톨 정주)"
+    trap: "유리체 주사는 부적절; 급성 안압 상승 응급 하강이 우선"
+    check: draft
+  - id: wp.imjp26b.071
+    topic: "General Surgery"
+    target: "진단"
+    concept: "Roux-en-Y 후 내탈장 장폐색"
+    decision: "위절제·RY 후 장간막 소용돌이와 소장 뭉침 → 내탈장성 장폐색"
+    trap: "장중첩증 선택: 영상의 swirl은 장염전과 혼동되나 RY 후 내탈장이 가장 흔함"
+    check: draft
+    image: true
+  - id: wp.imjp26b.072
+    topic: "Obstetrics & Gynecology"
+    target: "다음 처치"
+    concept: "태반조기박리 처치"
+    decision: "32주 복통·단단한 자궁·암적색 출혈, 섬유소원 저하, CTG 이상 → 제왕절개"
+    trap: "경과관찰 선택: 박리에서 태아 안정성·혈액응고 확인 후 분만 결정"
+    check: draft
+  - id: wp.imjp26b.073
+    topic: "Cardiology"
+    target: "진단"
+    concept: "안정협심증 운동부하"
+    decision: "등산 시 흉통, 효소 정상, 운동 시 ST 변화(영상 의존) → 안정(노작성) 협심증"
+    trap: "NSTEMI 선택: 효소 정상이고 운동 시에만 ST 변화 → 안정협심증"
+    check: draft
+    image: true
+  - id: wp.imjp26b.074
+    topic: "Infectious Disease"
+    target: "치료"
+    concept: "임신 중 쓰쓰가무시 치료"
+    decision: "성묘 후 가피·발진 → 임신 시 독시사이클린 대신 아지트로마이신"
+    trap: "독시사이클린 선택: 임신 시 상대 금기라 아지트로마이신 사용"
+    check: draft
+  - id: wp.imjp26b.075
+    topic: "Psychiatry"
+    target: "치료"
+    concept: "범불안장애 정신치료 유형"
+    decision: "무의식 갈등 탐색, 자아 기능 확인 → 통찰지향 정신치료"
+    trap: "지지치료 선택: 지지는 증상 완화, 무의식 갈등 탐색은 통찰지향 치료"
+    check: draft
+  - id: wp.imjp26b.076
+    topic: "Gastroenterology"
+    target: "진단"
+    concept: "단일직장궤양"
+    decision: "만성 변비·힘주기, 선홍색 출혈 → 단일직장궤양(영상 의존)"
+    trap: "궤양결장염 선택: 만성 변비·힘주기·직장 궤양 → 단일직장궤양"
+    check: draft
+    image: true
+  - id: wp.imjp26b.077
+    topic: "Gastroenterology"
+    target: "진단"
+    concept: "자가면역췌장염"
+    decision: "IgG4 878 급상승, 영상 소견 → 1형 자가면역췌장염"
+    trap: "만성췌장염 선택: IgG4 상승·종대 → 자가면역췌장염"
+    check: draft
+    image: true
+  - id: wp.imjp26b.078
+    topic: "Psychiatry"
+    target: "치료"
+    concept: "월경전불쾌장애 치료"
+    decision: "PMDD → SSRI(플루오세틴) 1차"
+    trap: "애매: 보기에서 PMDD 1차는 SSRI(플루오세틴), 선택 미상"
+    check: draft
+  - id: wp.imjp26b.079
+    topic: "Pediatrics"
+    target: "다음 처치"
+    concept: "만삭아 모유 황달"
+    decision: "생후 9일 간접빌리루빈 11, 건강 → 광선요법 기준 미만, 경과관찰"
+    trap: "모유중단/광선 선택: 만삭·건강하면 11 mg/dL은 광선 기준 미만, 경과관찰"
+    check: draft
+  - id: wp.imjp26b.080
+    topic: "Pulmonology"
+    target: "검사 선택"
+    concept: "소아 기도 이물"
+    decision: "젤리 흡인 후 증상 호전, 영상 정상 → 기관지내시경으로 확인/제거"
+    trap: "CT 선택: 진단·치료 겸한 기관지내시경이 우선"
+    check: draft
+  - id: wp.imjp26b.081
+    topic: "Pediatrics"
+    target: "진단"
+    concept: "뇌성마비 (미숙아)"
+    decision: "29주 미숙아, 하지 경직·첨족, CK 정상, 뇌 MRI → 경직성 뇌성마비"
+    trap: "말초신경병증 선택: 반사 항진·경직은 상위운동신경원 → 뇌성마비"
+    check: draft
+    image: true
+  - id: wp.imjp26b.082
+    topic: "Emergency Medicine"
+    target: "다음 처치"
+    concept: "외상성 혈흉"
+    decision: "늑골골절, 선홍색 가슴막액 → 가슴관삽입"
+    trap: "경과관찰 선택: 선홍색 혈액 가슴막액 = 혈흉, 배액 필요"
+    check: draft
+  - id: wp.imjp26b.083
+    topic: "Pulmonology"
+    target: "치료"
+    concept: "폐색전증 + 뇌출혈 직후"
+    decision: "CT상 PE, 14일 전 뇌출혈 → 항응고·혈전용해 금기, IVC 필터"
+    trap: "항응고 선택: 14일 전 뇌출혈은 항응고·혈전용해 금기 → IVC 필터"
+    check: draft
+  - id: wp.imjp26b.084
+    topic: "Emergency Medicine"
+    target: "다음 처치"
+    concept: "독사 교상 초기 처치"
+    decision: "응고 정상, 국소 증상 → 우선 상처세척 및 보존 처치"
+    trap: "항생제 선택: 응고 정상 시 항독소 불필요, 초기엔 세척·부동·거상"
+    check: draft
+  - id: wp.imjp26b.085
+    topic: "Infectious Disease"
+    target: "검사 선택"
+    concept: "급성 HIV 감염"
+    decision: "항체 음성이어도 급성 단핵증양 증후군, 고위험 성접촉 → HIV RNA"
+    trap: "매독 재검 선택: 고위험 성관계 후 급성 HIV는 항체 음성 창기 → RNA"
+    check: draft
+  - id: wp.imjp26b.086
+    topic: "Pulmonology"
+    target: "치료"
+    concept: "기흉 치료"
+    decision: "젊은 흡연 남성, 편측 호흡음 감소, 빈맥·빈호흡 → 큰 기흉 가슴관삽입"
+    trap: "산소만 선택: 증상·빈맥 있는 큰 기흉은 배액 필요"
+    check: draft
+  - id: wp.imjp26b.087
+    topic: "Pulmonology"
+    target: "진단"
+    concept: "기관지확장증"
+    decision: "어릴 적 폐질환, 만성 가래·반복 객혈, 하엽 거품소리"
+    trap: "ILD 선택: 어릴 적 폐감염, 객혈 반복·거품소리 → 기관지확장증"
+    check: draft
+  - id: wp.imjp26b.088
+    topic: "Urology"
+    target: "치료"
+    concept: "패혈성 쇼크 신우신염"
+    decision: "패혈성 쇼크, CT 소견(영상 의존) → 광범위 항생제 카바페넴"
+    trap: "3세대 세팔로스포린 경구 선택: 쇼크 동반 패혈증은 정맥 광범위 항생제"
+    check: draft
+    image: true
+  - id: wp.imjp26b.089
+    topic: "Neurology"
+    target: "진단"
+    concept: "기면증"
+    decision: "수면발작, 입면환각, 평균 수면잠복기 5.5분, SOREMP 2회"
+    trap: "수면무호흡 선택: AHI 4.3 정상, SOREMP 2회 → 기면증"
+    check: draft
+  - id: wp.imjp26b.090
+    topic: "General Surgery"
+    target: "다음 처치"
+    concept: "폐쇄황달 담도배액"
+    decision: "체중 감소, 황달, CA19-9 상승, 영상 소견 → 담도 배액을 우선 고려"
+    trap: "항암 선택: 폐쇄황달은 감압/담도 배액 먼저 고려"
+    check: draft
+    image: true
+  - id: wp.imjp26b.091
+    topic: "Gastroenterology"
+    target: "진단"
+    concept: "질베르증후군"
+    decision: "스트레스 시 간헐 황달, 간접빌리루빈 상승, 간효소 정상"
+    trap: "로터 선택: 로터는 직접 빌리루빈 증가, 본 증례는 간접만 상승"
+    check: draft
+  - id: wp.imjp26b.092
+    topic: "Infectious Disease"
+    target: "치료"
+    concept: "독감 항바이러스제"
+    decision: "인플루엔자 양성, 고위험군, 발병 1일 → 발록사비르(보기 중 적합)"
+    trap: "리토나비르 선택: 독감 양성 확인, 코로나 아님 → 발록사비르"
+    check: draft
+  - id: wp.imjp26b.093
+    topic: "Allergy"
+    target: "치료"
+    concept: "만성 자발두드러기 3차"
+    decision: "2세대 항히스타민 증량 불응 → 오말리주맙"
+    trap: "듀필루맙 선택: 만성 두드러기 3차 치료는 오말리주맙"
+    check: draft
+  - id: wp.imjp26b.094
+    topic: "Neurology"
+    target: "진단"
+    concept: "뇌진탕"
+    decision: "외상 후 일시 기억소실, 신경학적 정상, CT 정상 → 뇌진탕"
+    trap: "급성 경막하 선택: CT 정상 + 기억소실 → 뇌진탕"
+    check: draft
+  - id: wp.imjp26b.095
+    topic: "Cardiology"
+    target: "치료"
+    concept: "확장성 심근병증 HFrEF"
+    decision: "젊은 남성, EF 28%, LVEDD 75 mm → 사쿠비트릴/발사르탄"
+    trap: "딜티아젬 선택: HFrEF에 비디히드로피리딘 외 CCB 금기"
+    check: draft
+  - id: wp.imjp26b.096
+    topic: "General Surgery"
+    target: "치료"
+    concept: "유착성 소장폐색 보존요법"
+    decision: "복부수술 이력, 활력 안정 → 비위관 삽입 및 수액"
+    trap: "응급개복 선택: 완전 폐색·복막염 징후 없으면 보존요법"
+    check: draft
+  - id: wp.imjp26b.097
+    topic: "Obstetrics & Gynecology"
+    target: "다음 처치"
+    concept: "태아성장제한 만삭"
+    decision: "39주 EFW 3백분위 미만 → 분만 유도"
+    trap: "경과관찰 선택: 3백분위 미만 FGR 만삭이면 분만 유도"
+    check: draft
+  - id: wp.imjp26b.098
+    topic: "Pediatrics"
+    target: "다음 처치"
+    concept: "신생아 저산소허혈뇌병증"
+    decision: "Apgar 낮음, 산증 pH 7.15, 근긴장 저하 → 치료적 저체온"
+    trap: "0.9% 식염수 선택: HIE 신생아 → 저체온 치료 대상"
+    check: draft
+  - id: wp.imjp26b.099
+    topic: "Nephrology"
+    target: "검사 선택"
+    concept: "고칼륨혈증 AKI"
+    decision: "K 6.6 → 심전도 먼저 확인"
+    trap: "혈청 삼투질 선택: K 6.6은 심전도 우선"
+    check: draft
+  - id: wp.imjp26b.100
+    topic: "Obstetrics & Gynecology"
+    target: "치료"
+    concept: "난소암 의심 처치"
+    decision: "복부 덩이, CA125 550, 초음파 → 탐색개복(병기결정수술)"
+    trap: "자궁절제 선택: 난소암 가능성 → 탐색개복·병기결정"
+    check: draft
+  - id: wp.imjp26b.101
+    topic: "Gastroenterology"
+    target: "진단"
+    concept: "위 혈관형성이상"
+    decision: "흑색변, 항혈소판제 복용, 내시경(영상 의존) → 혈관형성이상"
+    trap: "듈라포이 선택: 소화기 출혈 영상은 혈관형성이상 소견 우선"
+    check: draft
+    image: true
+  - id: wp.imjp26b.102
+    topic: "Emergency Medicine"
+    target: "치료"
+    concept: "동상 급속 재가온"
+    decision: "젖은 장갑 냉동 작업, 물집 → 37~39도 온수 급속 재가온"
+    trap: "마사지/물집제거 선택: 동상은 따뜻한 물 재가온이 우선"
+    check: draft
+  - id: wp.imjp26b.103
+    topic: "Pediatrics"
+    target: "진단"
+    concept: "영아 세기관지염"
+    decision: "8개월, 감기 뒤 날숨 쌕쌕거림·함몰, 림프구 우세 → 세기관지염"
+    trap: "크룹은 흡기 stridor·개짖는 기침; 여기는 날숨 쌕쌕거림"
+    check: draft
+  - id: wp.imjp26b.104
+    topic: "Cardiology"
+    target: "치료"
+    concept: "급성 심장막염 치료"
+    decision: "앉아 숙이면 커지는 마찰음 → 급성 심장막염, 아스피린/NSAID"
+    trap: "심장막천자는 압전·대량 삼출일 때만"
+    check: draft
+  - id: wp.imjp26b.105
+    topic: "Infectious Disease"
+    target: "치료"
+    concept: "레지오넬라 폐렴 치료"
+    decision: "설사·저나트륨·간효소 상승·고열 → 레지오넬라, 레보플록사신"
+    trap: "세프트라이악손은 비정형균 미포함; 시프로플록사신은 폐렴 표준 아님"
+    check: draft
+  - id: wp.imjp26b.106
+    topic: "Obstetrics & Gynecology"
+    target: "다음 처치"
+    concept: "임신당뇨 인슐린 증량"
+    decision: "식후 2시간 150~160 > 목표(120 미만) → 인슐린 증량"
+    trap: "경과관찰은 식후 혈당 초과를 놓침; 태아 SGA 아님"
+    check: draft
+  - id: wp.imjp26b.107
+    topic: "Nephrology"
+    target: "치료"
+    concept: "패혈증 AKI 지속신대체요법"
+    decision: "승압제 중 저혈압, 고칼륨·산증·과용량 → CRRT"
+    trap: "혈압 불안정 환자에서 일반 혈액투석은 저혈압 악화"
+    check: draft
+  - id: wp.imjp26b.108
+    topic: "Pediatrics"
+    target: "진단"
+    concept: "헤노흐-쇤라인자반병"
+    decision: "눌러도 안 사라지는 하지 자반+관절통+복통+혈뇨 → HSP"
+    trap: "혈소판·응고 정상이라 ITP·TTP 배제"
+    check: draft
+  - id: wp.imjp26b.109
+    topic: "Cardiology"
+    target: "치료"
+    concept: "변이형(혈관연축) 협심증 치료"
+    decision: "니트로글리세린에 호전, 효소 정상 → 칼슘통로차단제"
+    trap: "베타차단제는 연축을 악화시킬 수 있음"
+    check: draft
+  - id: wp.imjp26b.110
+    topic: "Pulmonology"
+    target: "진단"
+    concept: "상대정맥증후군"
+    decision: "폐암 소견+두통·안면부종 → 상대정맥증후군"
+    trap: "판코스트는 폐첨부 종양에 어깨통·호너; 안면부종이 SVC 단서"
+    check: draft
+  - id: wp.imjp26b.111
+    topic: "General Surgery"
+    target: "치료"
+    concept: "위 GIST 쐐기절제"
+    decision: "점막하 4.5 cm 종양(GIST 추정) → 림프절 절제 없는 쐐기절제"
+    trap: "종양적출은 불완전 절제 위험; 전절제는 과도"
+    check: draft
+  - id: wp.imjp26b.112
+    topic: "Psychiatry"
+    target: "치료"
+    concept: "사회불안장애 인지적 재구성"
+    decision: "발표 상황 불안 → 사회불안장애, 인지행동치료"
+    trap: "사회기술훈련은 조현병 등 기술결핍; 여기는 왜곡된 인지가 표적"
+    check: draft
+  - id: wp.imjp26b.113
+    topic: "Nephrology"
+    target: "치료"
+    concept: "단백뇨 신증 SGLT2억제제"
+    decision: "ACEi 중에도 UPCR 2.1 g/g → SGLT2 억제제 추가"
+    trap: "ARB 추가는 ACEi와 이중차단이라 비권장"
+    check: draft
+  - id: wp.imjp26b.114
+    topic: "Gastroenterology"
+    target: "치료"
+    concept: "고위험 급성담낭염 담낭배액"
+    decision: "고령·COPD·산소의존 → 수술 위험, 경피간경유담낭배액"
+    trap: "담낭절제는 수술 위험; 담관 폐쇄 없어 담즙배액·ERCP 아님"
+    check: draft
+  - id: wp.imjp26b.115
+    topic: "Pulmonology"
+    target: "치료"
+    concept: "특발폐섬유증 항섬유화제"
+    decision: "마른기침·기저부 거품소리·흡연자·자가항체 음성 → IPF, 닌테다닙/피르페니돈"
+    trap: "면역억제제·스테로이드는 IPF에서 해로움/비권장"
+    check: draft
+  - id: wp.imjp26b.116
+    topic: "Gastroenterology"
+    target: "치료"
+    concept: "궤양대장염 경증 5-ASA"
+    decision: "젊은 여성 혈변, 염증 지표 경미 → 경증 UC, 5-ASA"
+    trap: "인플릭시맙은 중등도 이상·불응 때"
+    check: draft
+  - id: wp.imjp26b.117
+    topic: "Psychiatry"
+    target: "치료"
+    concept: "조증 기분조절제"
+    decision: "조증 삽화(과대·수면감소) → 발프로산"
+    trap: "라모트리진은 우울 예방용; 급성 조증 아님"
+    check: draft
+  - id: wp.imjp26b.118
+    topic: "Endocrinology"
+    target: "검사 선택"
+    concept: "원발갑상샘저하증 원인 확인"
+    decision: "TSH 상승·FT4 저하 → 하시모토 확인, 항TPO항체"
+    trap: "초음파·스캔·섭취율은 원인 확인에 우선 아님"
+    check: draft
+  - id: wp.imjp26b.119
+    topic: "Cardiology"
+    target: "치료"
+    concept: "빈맥성 부정맥 항응고"
+    decision: "심전도 사진 의존; 심방세동/조동 → 항응고(아픽사반)"
+    trap: "아스피린은 AF 뇌졸중 예방에 열위"
+    check: draft
+    image: true
+  - id: wp.imjp26b.120
+    topic: "Orthopedics"
+    target: "진단"
+    concept: "척추관협착증"
+    decision: "보행 후 신경인성 파행, 숙이면 호전, SLR 음성 → 협착증"
+    trap: "추간판탈출은 SLR 양성; 말초동맥은 맥박 정상이라 배제"
+    check: draft
+  - id: wp.imjp26b.121
+    topic: "Pulmonology"
+    target: "검사 선택"
+    concept: "폐농양 비호전 시 흉부 CT"
+    decision: "항생제 비호전·객혈 지속 → CT로 원인·합병증 평가"
+    trap: "객담 소견 보고 항생제 변경하려 하나 먼저 영상 평가"
+    check: draft
+  - id: wp.imjp26b.122
+    topic: "Infectious Disease"
+    target: "치료"
+    concept: "봉와직염 항생제"
+    decision: "열·발적·압통 → 연쇄구균/포도알균 봉와직염, 세파졸린"
+    trap: "페니실린은 포도알균 미포함"
+    check: draft
+  - id: wp.imjp26b.123
+    topic: "Pulmonology"
+    target: "치료"
+    concept: "경증 천식 ICS-포르모테롤"
+    decision: "경증 천식, 가역성 → 필요시 저용량 ICS-포르모테롤"
+    trap: "SABA 단독은 GINA에서 비권장"
+    check: draft
+  - id: wp.imjp26b.124
+    topic: "General Surgery"
+    target: "치료"
+    concept: "3도 치핵 치핵절제술"
+    decision: "수동 환납 필요 → 3도 치핵, 수술 고려 정답"
+    trap: "고무밴드는 주로 1·2도"
+    check: draft
+    doubt: true
+  - id: wp.imjp26b.125
+    topic: "Cardiology"
+    target: "진단"
+    concept: "대동맥축착"
+    decision: "상하지 혈압차, 하지 피로, 흉골 좌연 잡음 → 대동맥축착"
+    trap: "빗장밑동맥협착은 양팔 혈압 차이; 하지 저혈압은 축착"
+    check: draft
+  - id: wp.imjp26b.126
+    topic: "Nephrology"
+    target: "검사 선택"
+    concept: "AKI 폐쇄성 요로병증 초음파"
+    decision: "소변량 감소, 크레아티닌 4.2, 척추각 압통 → 신장초음파"
+    trap: "MRI는 비용·시간 문제; 1차 검사는 초음파"
+    check: draft
+  - id: wp.imjp26b.127
+    topic: "Cardiology"
+    target: "치료"
+    concept: "HFrEF 급성 폐울혈 이뇨제"
+    decision: "누운 기침·거품소리, EF 38% → 퓨로세마이드"
+    trap: "카베딜롤은 급성 울혈엔 시작 안 함; 안정 후 시작"
+    check: draft
+  - id: wp.imjp26b.128
+    topic: "Allergy"
+    target: ""
+    concept: "벌독 면역요법"
+    decision: "벌독 특이 IgE 양성·전신반응 → 벌독 알레르겐면역요법"
+    trap: "에피네프린은 응급 치료이지 예방 아님"
+    check: draft
+  - id: wp.imjp26b.129
+    topic: "Emergency Medicine"
+    target: "다음 처치"
+    concept: "일산화탄소중독 고압산소"
+    decision: "샤워 중 실신+가스온수기, 두통·젖산 상승 → 고압산소치료"
+    trap: "PaO2 높고 SaO2 100%여도 CO중독 배제 못함"
+    check: draft
+  - id: wp.imjp26b.130
+    topic: "Infectious Disease"
+    target: "치료"
+    concept: "라미부딘 내성 B형간염"
+    decision: "L180M/M204V 내성 → 테노포버(TAF)"
+    trap: "아데포버는 신독성·구식; 엔테카버는 교차내성"
+    check: draft
+  - id: wp.imjp26b.131
+    topic: "Pediatrics"
+    target: "치료"
+    concept: "식도폐쇄·기관식도루 수술"
+    decision: "침 흘림·튜브 걸림 → 식도폐쇄, 기관식도루 결찰 후 문합"
+    trap: "위루관은 임시 방편; 근치는 루 결찰 후 문합"
+    check: draft
+  - id: wp.imjp26b.132
+    topic: "Cardiology"
+    target: "치료"
+    concept: "고혈압+미세알부민뇨 ARB"
+    decision: "고혈압+알부민뇨 → ARB(발살탄)"
+    trap: "스피로놀락톤은 저항성 고혈압 약제"
+    check: draft
+  - id: wp.imjp26b.133
+    topic: "Obstetrics & Gynecology"
+    target: "다음 처치"
+    concept: "질삽입물 과자극 시 제거"
+    decision: "삽입 후 빈수축·심한 통증 → 질삽입물 제거"
+    trap: "옥시토신·제왕절개는 제거 후 평가"
+    check: draft
+  - id: wp.imjp26b.134
+    topic: "Gastroenterology"
+    target: "치료"
+    concept: "식도정맥류 출혈 후 2차 예방"
+    decision: "3~4일 뒤 비선택 베타차단제 시작 → 카르베딜롤"
+    trap: "내시경결찰은 급성기; 문항은 3~4일 후 시작할 처치"
+    check: draft
+  - id: wp.imjp26b.135
+    topic: "General Surgery"
+    target: "다음 처치"
+    concept: "췌십이지장절제 후 담즙누출"
+    decision: "배액관 빌리루빈 높음 → 누출, CT로 국소 병변 확인"
+    trap: "경피배액은 영상 확인 후; 먼저 CT"
+    check: draft
+  - id: wp.imjp26b.136
+    topic: "Pediatrics"
+    target: "치료"
+    concept: "세균성 수막염 경험적 치료"
+    decision: "포도당 10, PCT 98, CRP 250 → 세균성, 반코마이신+세프트리악손"
+    trap: "림프구 우세로 바이러스 오인 가능; 포도당 저하가 세균성"
+    check: draft
+  - id: wp.imjp26b.137
+    topic: "Endocrinology"
+    target: "치료"
+    concept: "아급성갑상샘염 NSAID"
+    decision: "경부 압통, ESR 80, 섭취율 3% → 아급성갑상샘염, NSAID"
+    trap: "메티마졸은 섭취율 낮은 파괴성 갑상샘염에 무효"
+    check: draft

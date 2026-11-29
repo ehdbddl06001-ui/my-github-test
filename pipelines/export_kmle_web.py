@@ -64,6 +64,7 @@ def build_record(path: Path) -> dict | None:
         "appendix": m.get("appendix") or None,
         "design": design_record(m),
         "reviewStatus": review_status(m),
+        "track": str(m.get("track") or ""),           # 하루 세트에서 어느 칸으로 만들었나(weak|base, 2026-11-29~)
         **learning_fields(m),                 # 오답 뒤 학습 흐름(objective·distractors·casePath)
         "figureSvg": render_figure(m.get("figure"), path.name),
     }

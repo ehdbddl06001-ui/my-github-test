@@ -8,7 +8,8 @@ CLAUDE.md 와 .claude/skills/ 가 자동 로드되므로 그걸 따르게만 한
 
 - 세부 규칙(과목 수, 문항 수, frontmatter, 중복 방지, ID 규칙, 저장 경로,
   검증, 색인, 커밋)은 전부 CLAUDE.md 와 .claude/skills/daily-run 을 따른다.
-- 오늘 목표: KMLE 16과목 × 2문항 = 32문항.
+- 오늘 목표: KMLE 글 16문항 — 칸 배분은 `python pipelines/weak_track.py plan --total 16` 대로(⚖️ 기본 10 · 🎯 약점 6).
+  하루 32문항의 나머지 영상 16은 exam-builder 영상 루틴이 같은 시각에 낸다(2026-11-29~, 여기서 쓰지 않는다).
 - 완료 후 `python pipelines/publish.py -m "KMLE <날짜>: …"` 로 검증·번들·main 푸시를 한 번에 한다.
 --------------------------------------------------------------------
 

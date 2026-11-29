@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 대화형 퀴즈 (KMLE · USMLE · 영상)</title>
-<script src="theme.js?v=48"></script>
-<link rel="stylesheet" href="style.css?v=48" />
+<script src="theme.js?v=49"></script>
+<link rel="stylesheet" href="style.css?v=49" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#f3f6fa" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -57,6 +57,8 @@
       <optgroup label="새로 풀기">
         <option value="latest" selected>최신 세트 (가장 최근에 만든 문항)</option>
         <option value="unsolved">안 푼 문항 (누적 중 아직 안 푼 것)</option>
+        <option value="mix">🎯⚖️ 두 칸 섞어 풀기 (약점 4 : 기본 6 — 안 푼 문항)</option>
+        <option value="weak">🎯 약점 칸만 (임의총 결과로 가중 — 안 푼 문항)</option>
       </optgroup>
       <optgroup label="다시 풀기">
         <option value="due">오늘 다시 풀 것 (복습 예정일이 된 것 — 틀린 다음 날 · 7일 뒤)</option>
@@ -107,6 +109,7 @@
     <button id="reviewOpenBtn">개념 복습</button>
   </div>
   <p id="modeHint" class="muted"></p>
+  <p id="trackStats" class="muted hidden"></p>
   <p id="solvedBasis" class="muted small hidden">「푼 것」은 채점 기록(2026-09-18~, 다른 기기와 동기화된 것 포함)과 오답노트로 셉니다 — 그 전에 맞히기만 한 문항은 기록이 없어 「안 푼 문항」에 남습니다.</p>
   <details id="qlist" class="qlistbox">
     <summary id="qlistSum" class="muted">문항 목록 보기</summary>
@@ -208,12 +211,13 @@
 <script src="questions_imaging.js"></script>
 <script src="concepts.js"></script>
 <script src="related.js"></script>
+<script src="weights.js"></script>
 <!-- 앱 코드는 ?v=<sw.js VERSION 번호> 로 부른다(2026-11-02) — GitHub Pages 는 파일마다 10분(max-age=600) 따로 캐시해서
      배포 직후 새 index.html 이 옛 app.js 와 만나 첫 화면이 멈췄다. app.js·learn.js·style.css 등을 고치면 sw.js VERSION 과 함께 올린다. -->
-<script src="synckey.js?v=48"></script>
-<script src="learn.js?v=48"></script>
-<script src="app.js?v=48"></script>
-<script src="ink.js?v=48"></script>
-<script src="pwa.js?v=48"></script>
+<script src="synckey.js?v=49"></script>
+<script src="learn.js?v=49"></script>
+<script src="app.js?v=49"></script>
+<script src="ink.js?v=49"></script>
+<script src="pwa.js?v=49"></script>
 </body>
 </html>
