@@ -318,6 +318,11 @@ Markdown 이 아니라서 색인·검색 번들에는 들어가지 않는다. �
 그린다. 없으면 있는 것만 보여 준다(옛 문항은 그대로 동작). 형식은 `pipelines/concepts.py`(린터가 호출)가 본다.
 
 ```yaml
+track: weak                                  # 하루 세트의 칸(weak 🎯 약점 · base ⚖️ 기본, 2026-11-29~ — weak_track.py plan)
+weak_point: wp.imjp26b.019                   # 약점 칸이 맡은 판단 지점(content/weak_points/) — track: weak 일 때만
+# 영상 카드(type: imaging, exam-builder 가 만든다)도 2026-11-30~ 같은 두 필드 + kmle_topic 을 가질 수 있다:
+#   kmle_topic: Cardiology   # 국시형 영상 카드의 KMLE 과목 이름(가중치 · 두 칸 덱이 글 문항과 같은 이름으로 센다).
+#                            # 없으면 weak_weights.yaml imaging_topics 가 한국어 topic 을 옮긴다.
 objective: cn.peds.febrile-seizure.workup   # 개념 정리본 id(학습 목표 단위 — 질환명으로 합치지 않는다)
 version: 1                                   # 문항을 고치면 올린다(학습 기록이 어느 판을 풀었는지 남긴다)
 distractors:                                 # 정답이 아닌 보기별 비교. 학습자가 「모른다」고 단정하지 않는다

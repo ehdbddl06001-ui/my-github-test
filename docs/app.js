@@ -471,7 +471,7 @@ function modeListOf(list, mode, ctx) {
   if (mode === "range") return list.filter((q) => inRange(q, ctx.lo, ctx.hi));
   if (mode === "review") return list.filter((q) => ctx.wrong.has(q.id));
   if (mode === "solved") return list.filter((q) => ctx.solved.has(q.id));
-  if (mode === "unsolved") return list.filter((q) => !ctx.solved.has(q.id));
+  if (mode === "unsolved" || TRACK_MODES.includes(mode)) return list.filter((q) => !ctx.solved.has(q.id));
   return list;
 }
 function modeCtx(mode) {
@@ -536,10 +536,163 @@ function balanceBySubject(list, counts, day) {
 }
 /* </subject-balance> */
 
+/* <weak-track> 두 칸 학습(2026-11-29 사용자 결정). 이 덩이도 DOM 을 쓰지 않는다 — test_weak_track 이 subject-balance 덩이와
+   함께 떼어 node 로 돌린다(seedHash · balanceBySubject 를 쓴다).
+   왜: 임상의학종합평가 결과(과목 · 묻는 것별 오답률 → docs/weights.js)로 약한 곳에 문항을 더 주되, 가중만 하면 약한 과로
+   쏠려 다른 과를 잊는다. 그래서 🎯 약점 칸(가중 무작위 순서)과 ⚖️ 기본 칸(과목 돌림 · 가중 없음)을 4 : 6 으로 섞고,
+   푼 기록에 어느 칸에서 나왔는지(track)를 남겨 두 칸 정답률을 나란히 본다 — 기본 칸이 대조군이다.
+   약점 칸 점수 = 과목 가중치 × 묻는 것(design.target) 가중치(없으면 1) × (약점 판단 지점에서 만든 문항이면 1.3).
+   순서는 가중 무작위(Efraimidis–Spirakis: −ln u / 점수, u = 날짜 · id 씨앗) — 같은 날엔 같은 순서, 점수가 낮아도 언젠가 나온다. */
+const TRACK_PATTERN = ["weak", "base", "base", "weak", "base", "weak", "base", "base", "weak", "base"];   // 10문항에 약점 4 · 기본 6
+function weakScore(q, W) {
+  const tw = (W && W.topics) || {}, gw = (W && W.targets) || {};
+  const g = q.design && q.design.target ? gw[q.design.target] : undefined;
+  return (tw[q.kmleTopic || q.subject] || 1) * (g || 1) * (q.track === "weak" ? 1.3 : 1);   // 영상 카드는 KMLE 과목 이름(kmleTopic)으로
+}
+function weakOrder(list, W, day) {
+  return list
+    .map((q) => [-Math.log((seedHash(day + "|" + q.id) + 1) / 4294967298) / weakScore(q, W), q.id, q])
+    .sort((a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0))
+    .map((x) => x[2]);
+}
+// 두 목록을 TRACK_PATTERN 대로 엮는다 — 같은 문항은 한 번만, 한쪽이 바닥나면 다른 쪽으로 채운다. [{q, track}]
+// k0: 무늬를 어디서부터 이어 갈지(풀던 덱의 뒷부분만 다시 엮을 때 그 자리)
+function mixTracks(weak, base, k0) {
+  const out = [], seen = new Set();
+  let i = 0, j = 0, k = k0 || 0;
+  for (;;) {
+    while (i < weak.length && seen.has(weak[i].id)) i++;
+    while (j < base.length && seen.has(base[j].id)) j++;
+    if (i >= weak.length && j >= base.length) break;
+    let t = TRACK_PATTERN[k++ % TRACK_PATTERN.length];
+    if (t === "weak" && i >= weak.length) t = "base";
+    if (t === "base" && j >= base.length) t = "weak";
+    const q = t === "weak" ? weak[i++] : base[j++];
+    seen.add(q.id);
+    out.push({ q, track: t });
+  }
+  return out;
+}
+// 문항마다 처음 푼 채점 기록만(시간순) — weak_track.py first_attempts 와 같다
+function firstAttempts(events) {
+  const seen = new Set();
+  return events.filter((e) => e && e.kind === "answer" && e.qid)
+    .sort((a, b) => (a.t || "") < (b.t || "") ? -1 : (a.t || "") > (b.t || "") ? 1 : 0)
+    .filter((e) => (seen.has(e.qid) ? false : (seen.add(e.qid), true)));
+}
+// 칸별 첫 풀이 정답 — 다시 풀기는 학습 효과가 섞여 세지 않는다. weak_track.py track_stats 와 같은 규칙.
+function trackStats(events) {
+  const out = { weak: { n: 0, ok: 0 }, base: { n: 0, ok: 0 } };
+  firstAttempts(events).forEach((e) => { if (out[e.track]) { out[e.track].n++; if (e.ok) out[e.track].ok++; } });
+  return out;
+}
+/* 문항을 풀 때마다 가중치 다시 계산(2026-11-29 사용자 요청) — weak_track.py live_weights 와 같은 규칙(test_weak_track 이 맞춰 본다).
+   시험 집계(W.exam: [문항, 오답]) + 이 기기의 첫 풀이(KMLE 만)를 근거마다 나이만큼 덜 세어(반감기 W.halfLife 일) 합치고,
+   (오답 + m·평균)/(문항 + m) ÷ 평균 을 clip 으로 자른다. qmeta: 문항 id → [과목, design.target] */
+function liveWeights(W, events, qmeta, today) {
+  if (!W || !W.exam) return W;
+  const hl = W.halfLife || 60, m = W.m || 10, lo = (W.clip || [0.5, 2])[0], hi = (W.clip || [0.5, 2])[1];
+  const age = (d) => { const a = Math.round((Date.parse(today) - Date.parse(String(d || "").slice(0, 10))) / 864e5); return a > 0 ? a : 0; };
+  const f = Math.pow(0.5, age(W.exam.date || today) / hl);
+  const dims = { topics: {}, targets: {} };
+  ["topics", "targets"].forEach((sec) => Object.keys(W.exam[sec] || {}).forEach((k) => {
+    const c = W.exam[sec][k]; dims[sec][k] = [f * c[0], f * c[1]];
+  }));
+  firstAttempts(events).forEach((e) => {
+    const qm = qmeta[e.qid];
+    if (!qm) return;
+    const g = Math.pow(0.5, age(e.day || e.t) / hl), bad = e.ok ? 0 : 1;
+    [["topics", qm[0]], ["targets", qm[1]]].forEach((p) => {
+      if (!p[1]) return;
+      const c = dims[p[0]][p[1]] || (dims[p[0]][p[1]] = [0, 0]);
+      c[0] += g; c[1] += g * bad;
+    });
+  });
+  const out = Object.assign({}, W);
+  ["topics", "targets"].forEach((sec) => {
+    let tn = 0, tw = 0;
+    Object.values(dims[sec]).forEach((c) => { tn += c[0]; tw += c[1]; });
+    const o = {};
+    Object.keys(dims[sec]).forEach((k) => {
+      const n = dims[sec][k][0], w = dims[sec][k][1], pbar = tw / tn;
+      o[k] = tn > 0 && tw > 0 ? Math.round(100 * Math.max(lo, Math.min(hi, ((w + m * pbar) / (n + m)) / pbar))) / 100 : 1;
+    });
+    out[sec] = o;
+  });
+  return out;
+}
+/* </weak-track> */
+
+const TRACK_MODES = ["mix", "weak"];
+let deckTrack = {};                     // 지금 덱의 문항 id → 나온 칸(weak|base). 기록(track)과 이어 풀기에 쓴다
+let KMLE_META = null;                  // KMLE 덱 문항 id → [과목, design.target] — liveWeights 가 첫 풀이를 과목 · 단계로 나눌 때
+// 영상 카드 중 국시형도 KMLE 덱에서 풀리므로 함께 센다(과목 = kmleTopic) — weak_track.py question_meta 와 같은 규칙
+function kmleMeta() {
+  if (!KMLE_META) {
+    KMLE_META = {};
+    KMLE.forEach((q) => {
+      if (q && q.exam === "kmle") KMLE_META[q.id] = [q.subject || "", (q.design && q.design.target) || ""];
+      else if (q && q.exam === "imaging" && q.style === "kmle_style" && q.kmleTopic)
+        KMLE_META[q.id] = [q.kmleTopic, (q.design && q.design.target) || ""];
+    });
+  }
+  return KMLE_META;
+}
+// 지금 가중치 — 시험 집계 + (서버에 모인 첫 풀이 ∪ 이 기기 기록)으로 바로 다시 계산. 같은 문항은 firstAttempts 가 한 번만 센다 —
+// 동기화 안 된 기기에서도 서버 기록을 잃지 않고, 방금 푼 문항은 서버를 기다리지 않고 바로 반영된다.
+function serverAnswers(W) {
+  return (W.medkos || []).map((a) => ({ kind: "answer", qid: a[0], ok: !!a[1], day: a[2], t: a[3] }));
+}
+function currentWeights() {
+  const W = window.MEDKOS_WEIGHTS || null;
+  if (!W) return W;
+  const local = typeof LEARN === "object" && LEARN.load ? LEARN.load() : [];
+  return liveWeights(W, serverAnswers(W).concat(local), kmleMeta(), todayStr());
+}
+// 두 칸 엮기 — 🎯 약점 칸 순서와 ⚖️ 기본 칸(과목 돌림) 순서. k0 = 무늬를 이어 갈 자리
+function trackLists(list, solved, k0) {
+  const day = todayStr();
+  const weak = weakOrder(list, currentWeights(), day);
+  if ($("mode").value === "weak") return weak.map((q) => ({ q, track: "weak" }));
+  const all = [].concat(KMLE, USMLE, IMAGING, VARIANT);
+  return mixTracks(weak, balanceBySubject(list, solvedBySubject(all, solved || solvedIds()), day), k0);
+}
+// 두 칸 덱 — 안 푼 문항에서
+function trackedDeck(solved) { return trackLists(currentList(), solved, 0); }
+// 한 문항을 채점할 때마다 — 가중치가 방금 바뀌었으니 아직 안 푼 뒷부분을 다시 엮는다(이미 답한 문항 · 지금 문항은 그대로)
+function reorderRest() {
+  if (!TRACK_MODES.includes($("mode").value)) return;
+  let from = pos + 1;
+  answers.forEach((a, i) => { if (a != null && i + 1 > from) from = i + 1; });
+  if (from >= deck.length - 1) return;
+  const tl = trackLists(deck.slice(from), null, from);
+  deck = deck.slice(0, from).concat(tl.map((x) => x.q));
+  tl.forEach((x) => { deckTrack[x.q.id] = x.track; });
+}
+// 이 문항이 어느 칸에서 나왔나 — 두 칸 덱은 엮을 때 정한 칸, 최신 세트 · 안 푼 문항(과목 돌림 · 가중 없음)은 기본 칸,
+// 다시 풀기 · 골라 풀기는 칸 없음(첫 풀이 비교에 섞지 않는다)
+function trackOf(q) {
+  if (deckTrack[q.id]) return deckTrack[q.id];
+  return BALANCED_MODES.includes($("mode").value) ? "base" : null;
+}
+function trackStatsText() {
+  if (typeof LEARN !== "object" || !LEARN.load) return "";
+  const st = trackStats(LEARN.load());
+  const f = (t) => `${st[t].ok}/${st[t].n}` + (st[t].n ? ` (${Math.round(100 * st[t].ok / st[t].n)}%)` : "");
+  const enough = st.weak.n >= 20 && st.base.n >= 20;
+  const Wl = currentWeights();
+  const top = Wl && Wl.topics ? Object.entries(Wl.topics).filter((x) => x[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 3)
+    .map((x) => `${x[0]} ×${x[1]}`).join(" · ") : "";
+  return `첫 풀이 정답 — 🎯 약점 칸 ${f("weak")} · ⚖️ 기본 칸 ${f("base")}`
+    + (enough ? "" : " · 두 칸 모두 20문항 이상 쌓이면 비교합니다.")
+    + (top ? ` 지금 가장 약한 곳(풀 때마다 갱신): ${top}.` : "");
+}
+
 // 과목 돌림을 거는 학습 구역. 「오늘 다시 풀 것」(오래 밀린 순) · 오답노트 · 푼 문항 · 기간 · 전체는 순서를 바꾸지 않는다.
 const BALANCED_MODES = ["latest", "unsolved"];
 // 섞기를 켜지 않았을 때 실제로 푸는 순서(문항 목록도 이 순서로 보인다)
 function orderedList(solved) {
+  if (TRACK_MODES.includes($("mode").value)) return trackedDeck(solved).map((x) => x.q);
   const list = currentList();
   if (!BALANCED_MODES.includes($("mode").value)) return list;
   const all = [].concat(KMLE, USMLE, IMAGING, VARIANT);
@@ -547,6 +700,12 @@ function orderedList(solved) {
 }
 
 function buildDeck() {
+  deckTrack = {};
+  if (TRACK_MODES.includes($("mode").value)) {      // 두 칸 덱은 순서 자체가 설계라 섞기를 따르지 않는다
+    const tl = trackedDeck();
+    tl.forEach((x) => { deckTrack[x.q.id] = x.track; });
+    return tl.map((x) => x.q);
+  }
   if (!$("shuffle").checked) return orderedList();
   const list = currentList();
   for (let i = list.length - 1; i > 0; i--) {
@@ -670,8 +829,9 @@ function grade(chosenIdx, btn) {
   }
   if (typeof LEARN === "object") {                  // 덧붙이기만 하는 학습 기록
     if (q.isVariant) LEARN.onVariantAnswer(q, chosenIdx, ok);
-    else LEARN.onAnswer(q, chosenIdx, ok);
+    else LEARN.onAnswer(q, chosenIdx, ok, trackOf(q));
   }
+  reorderRest();                                    // 두 칸 덱: 방금 기록으로 가중치가 바뀌면 남은 순서도 바뀐다
   updateReviewBadge();
   showGraded(chosenIdx);
   $("typeTag").textContent = tagText(q, true);
@@ -1089,7 +1249,7 @@ function saveProgress() {
   try {
     localStorage.setItem(PROG_KEY, JSON.stringify({
       exam: exam(), decks: SEL.slice(), mode: $("mode").value, subject: $("subject").value,
-      step: $("step").value, style: $("style").value, ids: deck.map((q) => q.id), answers, pos,
+      step: $("step").value, style: $("style").value, ids: deck.map((q) => q.id), tracks: deck.map((q) => deckTrack[q.id] || ""), answers, pos,
     }));
   } catch (e) { /* 저장 실패는 무시 */ }
 }
@@ -1127,6 +1287,8 @@ function resumeQuiz() {
   }
   const byId = {};
   DECK_ORDER.forEach((d) => DECKS[d].forEach((q) => { if (!byId[q.id]) byId[q.id] = q; }));
+  deckTrack = {};
+  (p.ids || []).forEach((id, i) => { const t = (p.tracks || [])[i]; if (t) deckTrack[id] = t; });
   deck = p.ids.map((id) => byId[id]).filter(Boolean);
   if (!deck.length) { clearProgress(); return; }
   answers = (p.answers || []).slice(0, deck.length);
@@ -1394,6 +1556,13 @@ function onModeChange() {
     hint = `${names} 누적 ${base.length}개 중 아직 안 푼 ${n}개를 풉니다. 칩의 숫자는 종목별 안 푼 수입니다.`;
   } else if (mode === "solved") {
     hint = `${names}에서 이미 푼 ${n}개(맞힌 것 포함)를 다시 풉니다.`;
+  } else if (TRACK_MODES.includes(mode)) {
+    const W = window.MEDKOS_WEIGHTS;
+    hint = (mode === "mix"
+      ? `${names} 안 푼 ${n}개를 🎯 약점 칸 4 : ⚖️ 기본 칸 6 으로 섞어 풉니다. 약점 칸은 약한 과목 · 판단 단계(치료 · 다음 처치)를 더 자주, 기본 칸은 과목을 고르게 냅니다.`
+      : `${names} 안 푼 ${n}개를 약한 과목 · 판단 단계부터(가중 무작위) 풉니다.`)
+      + (W && W.source ? ` 가중치 근거: ${W.source}.` : " 가중치 파일이 없어 고르게 냅니다.")
+      + " 순서가 설계라 「문항 순서 섞기」는 적용하지 않습니다.";
   }
   // 영상 세트 문항은 그 형식(국시형·USMLE형)의 KMLE·USMLE 덱에도 들어 있어 칩 숫자의 합이 총수보다 클 수 있다
   if (SEL.length > 1 && mode !== "due") {
@@ -1401,6 +1570,12 @@ function onModeChange() {
     if (sum > n) hint += " (영상 세트 문항은 KMLE·USMLE 칩에도 함께 세어지지만, 풀 때는 한 번만 나옵니다.)";
   }
   $("modeHint").textContent = hint;
+  const ts = $("trackStats");
+  if (ts) {
+    const txt = trackStatsText();
+    ts.textContent = txt;
+    ts.classList.toggle("hidden", !(txt && (TRACK_MODES.includes(mode) || BALANCED_MODES.includes(mode))));
+  }
   const basis = $("solvedBasis");
   if (basis) basis.classList.toggle("hidden", !(mode === "unsolved" || mode === "solved" || mode === "latest"));
   updateQList();

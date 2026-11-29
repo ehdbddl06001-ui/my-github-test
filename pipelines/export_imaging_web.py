@@ -34,6 +34,7 @@ from export_usmle_web import (
 )
 from question_design import design_record, review_status
 from concepts import learning_fields
+from weak_track import imaging_topic
 
 ROOT = Path(__file__).resolve().parent.parent
 IMAGING_DIR = ROOT / "content" / "imaging"
@@ -76,6 +77,10 @@ def build_record(path: Path) -> dict | None:
         "style": style,
         "styleLabel": STYLE_LABEL.get(style, style),
         "subject": m.get("topic", ""),                 # 과목(파트) — KMLE/USMLE 덱과 같은 과목 필터 축
+        # KMLE 과목 이름(가중치 · 두 칸 덱이 KMLE 글 문항과 같은 이름으로 센다) — 카드의 kmle_topic, 없으면 한국어 과목을 옮긴다
+        "kmleTopic": str(m.get("kmle_topic") or (imaging_topic(str(m.get("topic", ""))) if style == "kmle_style" else "")),
+        "track": str(m.get("track") or ""),           # 하루 세트에서 어느 칸으로 만들었나(weak|base, 2026-11-30~ 영상 반쪽)
+        "weakPoint": str(m.get("weak_point") or ""),
         "subject_file": m.get("topic", ""),
         "setSubject": m.get("set_subject", ""),        # 세트가 속한 통합 과목(참고 표시)
         "subtopic": m.get("subtopic", ""),

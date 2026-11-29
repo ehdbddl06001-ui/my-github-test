@@ -10,13 +10,14 @@
 | 하려는 일 | 규칙 | 핵심 명령 · 파일 |
 |---|---|---|
 | KMLE·USMLE 문항 만들기 | `/gen-kmle`(품질 규칙·2026-09-25 감사 규칙), `/daily-run` | `lint_questions.py <파일들>` (ERROR 0 · 세트 mix WARN 해소) |
+| 🎯 약점 칸 · ⚖️ 기본 칸(두 칸 학습) | 아래 「두 칸 학습」 — 외부 시험 집계만, 원문 금지 | `weak_track.py plan/stats/check` · `pipelines/weak_weights.yaml` · `content/weak_points/` |
 | 함정 계열(보기를 가르는 함정) 등록·조회 | `/gen-kmle` 「함정 계열」 — 파악되면 등록하고 루틴이 두 쪽(trap·mirror) 문항을 채운다 | `traps.py similar/list/queue/check`, 등록부 `content/traps/`, 문항 `design.trap` |
 | 오답 정리본 쓰기·손질·판형 2로 옮기기 | `/gen-concept`(판형 2 · 본보기 `cn.derm.pityriasis-versicolor.treatment`) | `concept_queue.py --limit N` → `concepts.py`(오류 0) |
 | 기초의학 정리본 · 기초 뿌리 잇기 | `/gen-concept` 「[root]」 — 기전 단위 · 학문별 책 · 앞으로 틀리는 것부터 | `concepts.py --basic`(있는 기초 정리본) · 큐 `[root]` · `books_config.yaml` `disciplines`·`textbooks` |
 | 과별 PDF 학습서 | 아래 「오답 뒤 학습 흐름」 | `.github/workflows/books.yml`, `build_books.py --only <과> --out <임시>` |
 | 판단 도식 | `decision_diagram.py`(배치는 코드가 정한다) | 노드 글 판단 ≤ 30자 — 안 들어가면 `concepts.py` ERROR |
 | 정리본 그림(심전도·조직·영상) | `/gen-concept` 「[figure]」 — **확실한 라벨만**(전문가 데이터셋 라벨·논문 그림 설명) | `concept_figures.py find/add/want/none/reject/status` · 수확은 exam-builder `opendata demand` |
-| 오픈데이터 영상 문항 | **여기서 만들지 않는다** — 빌더(`exam-builder`)의 `opendata medkos-export` | `content/imaging/`, `export_imaging_web.py` |
+| 오픈데이터 영상 문항 | **여기서 만들지 않는다** — 빌더(`exam-builder`)의 `opendata medkos-export`. 하루 세트의 영상 반쪽이라 국시형은 KMLE 덱 · USMLE형은 USMLE 덱에 섞여 나온다(카드 `kmle_topic` · `track` · `weak_point`) | `content/imaging/`, `export_imaging_web.py`, `weak_track.py points --image` |
 | 매일 심전도(🫀 덱) | 여기서 만들지 않는다 — 빌더의 매일 심전도 트랙(`ecg_daily.yaml` · `opendata ecg-plan`, run `일일심전도_<날짜>`). 덱 = 영상 카드 중 `modality: ECG`, 오답은 `wrong_imaging` 공유 | `docs/app.js` `ECG` · `deckWrong()` |
 | AI·코딩 학습 | `/gen-ailab` `/ai-weekly` `/deepen-week` `/gen-quest` `/ai-mentor` `/ai-debug` | 아래 「실행 로그 루프」 |
 | 커밋 | `python pipelines/publish.py -m "…"` (콘텐츠 = main, 코드 = `--branch claude/…` + PR) | 아래 「커밋 전 필수 순서」 |
@@ -24,10 +25,10 @@
 ### 루틴(Claude Routine, 클라우드) — 무엇이 언제 도나
 | 루틴 | 시각(KST) | 하는 일 | 프롬프트 |
 |---|---|---|---|
-| 매일 하루 KMLE 문항 제작 | 월·수·금 05:00 | 16과목 × 2문항 + 정리본 큐 조금 | `prompts/routine_kmle.md`(얇음 → `/daily-run`) |
+| 매일 하루 KMLE 문항 제작 | 월·수·금 05:00 | **글 16**(`weak_track.py plan --total 16` — 기본 10 · 약점 6) + 정리본 큐 조금. 하루 32의 **영상 16**은 아래 영상 루틴 | `prompts/routine_kmle.md`(얇음 → `/daily-run`) |
 | USMLE 콘텐츠 생성 | 화·목 05:00 | Step 1·2 각 6문항(과목마다 1개, 2026-11-03~) | `prompts/routine_usmle.md` |
 | 오답 정리본 06:00·18:00 | 매일 | 정리본 큐 전부(50분 예산, `[root]` 새 기초 정리본은 실행당 2개) → `[figure]` → `[restyle]` → `[gap]` | `prompts/routine_concepts.md` |
-| 오픈데이터 영상 세트 | 매일 05:00 | exam-builder → MedKOS 내보내기 | exam-builder 저장소 |
+| 오픈데이터 영상 반쪽 | 매일 05:00 | 월·수·금 국시형 영상 16 · 화·목 USMLE형 영상 6(따로 된 「영상 세트」 없음, 2026-11-29~) · 매일 심전도 3(🫀, 주말 포함) — exam-builder → MedKOS 내보내기 | exam-builder 저장소 |
 
 GitHub Actions: `books.yml`(학습서, cron 06:30 이지만 **실제 발화는 2시간 넘게 늦다** — 09-23·24 모두 08:50 무렵),
 `wrong-sync.yml`(오답 동기화), `drive-sync.yml`, `scrape-papers.yml`·`landmark-papers.yml`, `pages.yml`.
@@ -211,6 +212,37 @@ merge=medkos-state`) + `pipelines/merge_state.py`(union/최댓값)가 자동 병
   (`one` · `PAN_SLOP` 6px 넘게 움직여야 시작), 펜을 대는 순간 손으로 하던 넘기기 · 확대를 버리고 그 전 자리로 되돌린다(`UI.dropGesture` — 그 손은 얹은
   손바닥이었다 · 직전에 끝난 작은 넘김 `PAN_UNDO` 도). 접촉 반지름은 쓰지 않는다. **기기에서 확인하지 못한 판별을 기본 동작을 막는 데 쓰지 않는다.**
   회귀: `python pipelines/test_ink.py`.
+
+## 두 칸 학습 — 🎯 약점 칸 · ⚖️ 기본 칸 (2026-11-29 사용자 결정)
+- 외부 시험(임상의학종합평가) 결과로 약한 과목 · 판단 단계(`design.target`)에 문항을 더 준다. 가중만 하면 한 과로 쏠리므로
+  **약점 40 : 기본 60** 으로 나누고(`weak_weights.yaml` `track_ratio`), 기본 칸은 가중치를 보지 않는다(대조군).
+- **이 저장소는 공개다 — 시험 원문 · 문항 번호 · 문항별 정답은 넣지 않는다.** 넣는 것은 집계(`pipelines/weak_weights.yaml`)와
+  틀린 판단을 표준 의학 문장으로 다시 쓴 판단 지점(`content/weak_points/<시험>.yaml`, `check: draft` = 글자만 보고 쓴 초안)뿐.
+  원본 문항표는 드라이브 `의대_정리본_제작/work/_1129_IMJP/`(비공개).
+- **하루 32 = 글 16 + 영상 16**(2026-11-29 사용자 결정 「절반을 영상으로, 영상 세트를 따로 만들 필요는 없다」). 글은 이 저장소 KMLE
+  루틴, 영상은 exam-builder 영상 루틴(풀 · 라이선스 · 누설 검사가 거기 있다 — 같은 시각에 돈다). 영상 카드도 KMLE 덱에서 풀리고
+  가중치 · 두 칸 덱이 `kmle_topic` 으로 같이 센다(옛 카드는 `weak_weights.yaml` `imaging_topics` 로 옮김). 영상을 읽어야 갈리는 판단
+  지점(`image: true`)은 글 칸에 주지 않고 `weak_track.py points --image` 로 영상 루틴에 넘긴다. 심전도 🫀 트랙은 따로 매일(사용자 결정).
+- 과목: 하루 세트에 **보건의료법규 · 예방의학** 추가(2026-11-29, 임의총의 12 %). 글 쪽 기본 칸 과목 몫 `text_weight` — 영상 반쪽이 채우는
+  피부 · 안과 · 정형은 덜, 영상이 거의 없는 정신 · 법규 · 예방은 더(성적 가중치가 아니라 구성 조정).
+- **글 문항 쓰기 규칙(2026-11-29 임의총 320 · MedKOS 2,016 형식 비교 → 사용자 「다 개선」, 2026-11-30~ track 문항에 린트 WARN)**:
+  ① 갈린 조건에서 묻는다(약점 칸 `design.switch` 필수) ② 활력징후는 증례면 늘(실제 75 %), 검사값은 판단에 쓰일 때만(실제 54 % ·
+  MedKOS 93 %) — 넣으면 `design.findings` 에 역할, 발문은 정상 소견 · 배경까지 180자↑(실제 중앙값 246 · MedKOS 157)
+  ③ 보기는 이름만(한정어 ✗, 25자↓ — 실제 평균 7자 · MedKOS 12자) ④ 진단형 30 %(MedKOS 14 %) ⑤ 정답 자리 고르게(MedKOS A 23 % → E 18 %).
+  ④ · ⑤ 는 plan 이 칸마다 묻는 것 · 정답 자리를 정해 주고, 세트 구성은 `lint_questions.py` 의 `two-track-set` 이 본다.
+- 루틴: `weak_track.py plan --total 16` 이 칸마다 과목 · 기본/약점 · 판단 지점 · 묻는 것 · 정답 자리를 낸다(날짜 씨앗 — 같은 날 같은 결과).
+  약점 칸 문항은 frontmatter `track: weak` + `weak_point: <id>`(판단 지점이 바닥나면 `weak_point` 없이 그 과의 치료 · 다음 처치),
+  기본 칸은 `track: base`. 판단 지점의 정답 판단은 쓰기 전에 해리슨 · 지침으로 확인하고, `doubt: true` 지점은 plan 이 내지 않는다.
+  `lint_questions.py` 가 형식을 본다(track 값 · weak_point 존재 · weak_point ↔ track: weak).
+- 앱: 「🎯⚖️ 두 칸 섞어 풀기」(안 푼 문항, 10문항에 약점 4 · 기본 6) · 「🎯 약점 칸만」. 약점 칸 순서 = 과목 × 묻는 것 가중치(약점
+  판단 지점 문항 ×1.3)의 가중 무작위, 기본 칸 = 과목 돌림. 채점 기록에 `track` 이 붙고(최신 세트 · 안 푼 문항 = base, 다시 풀기 = 없음)
+  첫 풀이 정답률을 칸별로 보인다 — **두 칸 모두 20문항 이상일 때만 비교**(`weak_track.py stats` 와 앱 `trackStats` 는 같은 규칙).
+- 가중치 = (오답 + 10·평균)/(문항 + 10) ÷ 평균, 0.5~2.0. 근거 = 시험 집계 + **내 MedKOS 첫 풀이(KMLE)** — 근거마다 나이만큼
+  덜 센다(반감기 60일, `HALF_LIFE_DAYS`). 다시 풀기는 세지 않는다. **풀 때마다 갱신**(2026-11-29 사용자 요청): 앱 `liveWeights` 가
+  채점마다 (서버 첫 풀이 ∪ 이 기기 기록)으로 다시 계산해 두 칸 덱의 남은 순서를 다시 엮고(`reorderRest`), Python `live_weights` 가
+  같은 규칙으로 `docs/weights.js`(`weak-weights.yml` — 학습 기록 커밋 때 · 매일 04:40 KST)와 루틴 배분(`plan`)을 만든다.
+  둘은 `test_weak_track.py` 가 같은 입력으로 맞춰 본다. 새 시험 결과가 오면 `sources` · 집계를 그 시험 기준으로 다시 쓴다.
+  하루 세트 16과목 밖(보건의료법규 · 예방의학 · 응급 · 비뇨 · 이비인후 · 알레르기)은 가중치만 기록 — 넣을지는 사용자 결정(`daily_subjects`).
 
 ## 오답 뒤 학습 흐름 · 과별 PDF 학습서 (2026-09-18~)
 - 앱: `docs/learn.js` 가 채점 뒤에만 오답 확인·보기 비교·정리본·판단 도식(createElementNS — innerHTML 없음)·

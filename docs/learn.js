@@ -230,11 +230,12 @@ const LEARN = (() => {
   }
 
   /* ---------- 채점 훅 ---------- */
-  function onAnswer(q, chosenIdx, ok) {
+  // track: 그 문항이 나온 칸(weak 🎯 약점 · base ⚖️ 기본, 2026-11-29 두 칸 학습) — 다시 풀기 등 칸이 없으면 남기지 않는다
+  function onAnswer(q, chosenIdx, ok, track) {
     const ci = q.answer - 1;
-    add({ kind: "answer", qid: q.id, qver: q.qversion || 1, exam: q.exam || q.src || (typeof exam === "function" ? exam() : ""),
+    add(Object.assign({ kind: "answer", qid: q.id, qver: q.qversion || 1, exam: q.exam || q.src || (typeof exam === "function" ? exam() : ""),
       objective: q.objective || null, chosen: letterOf(chosenIdx), correct: letterOf(ci), ok,
-      chosenText: q.options[chosenIdx] || "", answerText: q.options[ci] || "", mode: "deck" });
+      chosenText: q.options[chosenIdx] || "", answerText: q.options[ci] || "", mode: "deck" }, track ? { track } : {}));
     add({ kind: "view", what: "explanation", qid: q.id, objective: q.objective || null });
   }
 

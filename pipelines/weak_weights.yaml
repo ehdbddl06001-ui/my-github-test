@@ -1,0 +1,87 @@
+# 약점 가중치 — 외부 시험 결과의 「집계」만 둔다(문항 원문 · 문항별 정답은 넣지 않는다, 2026-11-29 사용자 결정).
+# 만든 곳: 드라이브 의대_정리본_제작/work/_1129_IMJP (원본 문항표는 비공개 드라이브에만).
+# 가중치 = (오답 + m·평균오답률) / (문항 + m) ÷ 평균오답률 를 [clip] 로 자른 값. 문항 적은 과목은 평균 쪽으로 당겨진다.
+# 읽는 곳: pipelines/weak_track.py(루틴 배분 · 기록 통계) → docs/weights.js(앱 「🎯 약점 칸」).
+track_ratio: {weak: 0.4, base: 0.6}      # 사용자 결정 2026-11-29 — 약점 4 : 기본 6
+# 하루 세트(월·수·금) = 글 16(이 저장소 KMLE 루틴, 아래 배분) + 영상 16(exam-builder 영상 루틴 — 2026-11-29 사용자 결정:
+#   「32문항의 절반을 영상으로, 영상 세트를 따로 두지 않는다」). 영상 쪽 과목은 그 루틴이 풀 재고 · 배분표로 정한다.
+# 과목 — 2026-11-29 사용자 결정으로 보건의료법규 · 예방의학 추가(임의총 320 중 각 19문항).
+daily_subjects: [Cardiology, Pulmonology, Gastroenterology, Nephrology, Endocrinology, Hematology,
+  Infectious Disease, Rheumatology, Neurology, Psychiatry, Pediatrics, Obstetrics & Gynecology,
+  General Surgery, Orthopedics, Dermatology, Ophthalmology, Medical Law, Preventive Medicine]
+# 글 16의 ⚖️ 기본 칸 과목 몫 — 영상 반쪽이 영상 많은 과목(피부 · 안과 · 정형 · 순환기 …)을 이미 채우므로
+#   글 쪽은 영상이 거의 없는 과목(정신 · 법규 · 예방)과 문항이 많은 과목(산부인과 · 소아)에 더 준다. 없는 과목 = 1.
+text_weight:
+  Psychiatry: 2.0
+  Medical Law: 2.0
+  Preventive Medicine: 2.0
+  Obstetrics & Gynecology: 1.5
+  Pediatrics: 1.5
+  Dermatology: 0.5
+  Ophthalmology: 0.5
+  Orthopedics: 0.5
+# 묻는 것 배분(글 쪽 · 판단 지점이 없는 칸) — 임의총은 진단 30 · 치료 34 · 다음 처치 11 · 검사 11 %, MedKOS 는 진단이 14 %뿐이었다.
+#   약점 판단 지점이 있는 칸은 그 지점의 target 을 쓴다. 법규 · 예방 과목은 이 배분 대신 그 과목의 묻는 방식(법규 · 연구 설계 · 선별 …).
+target_mix: {진단: 0.30, 치료: 0.30, 다음 처치: 0.15, 검사 선택: 0.15, 감별: 0.05, 기전: 0.05}
+# 영상 카드(content/imaging, exam-builder 가 만든다)의 한국어 과목 → KMLE 과목 — 앱 KMLE 덱 · 가중치가 같은 이름으로 센다.
+#   새 카드는 frontmatter kmle_topic 을 직접 갖고, 이 표는 그 전에 만든 카드용이다. 없는 과목 = Other(가중치 1).
+imaging_topics:
+  순환기: Cardiology
+  호흡기: Pulmonology
+  소화기: Gastroenterology
+  신장·비뇨기: Nephrology
+  내분비: Endocrinology
+  혈액·종양: Hematology
+  감염: Infectious Disease
+  근골격·류마티스: Orthopedics
+  신경: Neurology
+  정신과: Psychiatry
+  소아과: Pediatrics
+  산부인과: Obstetrics & Gynecology
+  외과: General Surgery
+  피부과: Dermatology
+  안과: Ophthalmology
+  이비인후과: Otorhinolaryngology
+  응급·중환자: Emergency Medicine
+  예방의학·역학: Preventive Medicine
+shrink_m: 10
+clip: [0.5, 2.0]
+sources:
+  - id: imjp-2026-2
+    name: "2026 2차 임상의학종합평가"
+    date: 2026-11-27
+    n: 320
+    correct: 179
+    mean_wrong: 0.441
+# 과목(MedKOS topic) — n · wrong 은 그 시험의 문항 수 · 틀린 수. 하루 세트 16과목 밖의 과목도 기록은 남긴다.
+topics:
+  "Infectious Disease": {weight: 1.36, n: 14, wrong: 10}
+  "Cardiology": {weight: 1.24, n: 20, wrong: 12}
+  "Medical Law": {weight: 1.21, n: 19, wrong: 11}
+  "Allergy": {weight: 1.2, n: 4, wrong: 3}
+  "Nephrology": {weight: 1.17, n: 16, wrong: 9}
+  "Urology": {weight: 1.12, n: 3, wrong: 2}
+  "Gastroenterology": {weight: 1.1, n: 24, wrong: 12}
+  "Emergency Medicine": {weight: 1.07, n: 10, wrong: 5}
+  "Pulmonology": {weight: 1.03, n: 24, wrong: 11}
+  "Other": {weight: 1.02, n: 2, wrong: 1}
+  "Ophthalmology": {weight: 1.02, n: 2, wrong: 1}
+  "Orthopedics": {weight: 1.02, n: 2, wrong: 1}
+  "General Surgery": {weight: 1.0, n: 25, wrong: 11}
+  "Neurology": {weight: 0.99, n: 7, wrong: 3}
+  "Rheumatology": {weight: 0.97, n: 5, wrong: 2}
+  "Preventive Medicine": {weight: 0.97, n: 19, wrong: 8}
+  "Pediatrics": {weight: 0.96, n: 31, wrong: 13}
+  "Psychiatry": {weight: 0.93, n: 25, wrong: 10}
+  "Endocrinology": {weight: 0.86, n: 20, wrong: 7}
+  "Dermatology": {weight: 0.83, n: 2, wrong: 0}
+  "Otorhinolaryngology": {weight: 0.83, n: 2, wrong: 0}
+  "Hematology": {weight: 0.65, n: 9, wrong: 1}
+  "Obstetrics & Gynecology": {weight: 0.63, n: 35, wrong: 8}
+# 묻는 것(design.target) — 진단은 맞히는데 치료 · 다음 처치에서 갈렸다.
+targets:
+  "치료": {weight: 1.16, n: 108, wrong: 56}
+  "다음 처치": {weight: 1.13, n: 35, wrong: 18}
+  "검사 선택": {weight: 0.98, n: 35, wrong: 15}
+  "기전": {weight: 0.91, n: 6, wrong: 2}
+  "진단": {weight: 0.74, n: 95, wrong: 30}
