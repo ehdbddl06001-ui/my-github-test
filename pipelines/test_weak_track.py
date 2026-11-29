@@ -290,7 +290,8 @@ class WebBundle(unittest.TestCase):
                   "const w1=weakOrder(qs,W,'2026-12-01').map(q=>q.id),w2=weakOrder(qs,W,'2026-12-01').map(q=>q.id);"
                   "const base=balanceBySubject(qs,{},'2026-12-01');"
                   "const mx=mixTracks(weakOrder(qs,W,'2026-12-01'),base);"
-                  "const short=mixTracks([qs[0]],base.slice(0,5));"
+                  "const b5=base.slice(0,5),wq=qs.find(q=>!b5.includes(q));"   # 기본 칸에 없는 문항 하나 — 겹치면 한 번만 나와 5가 된다(CI 실측)
+                  "const short=mixTracks([wq],b5);"
                   "const lw=liveWeights(" + json.dumps(LW_JS, ensure_ascii=False) + "," + json.dumps(LW_EV) + ","
                   + json.dumps(LiveWeights.QM, ensure_ascii=False) + ",'2026-12-20');"
                   "console.log(JSON.stringify({w1,w2,mx:mx.map(x=>[x.q.id,x.track]),short:short.map(x=>x.track),"
