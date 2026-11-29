@@ -5,12 +5,12 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4429,
+  "total": 4445,
   "byType": {
    "kmle": 2032,
    "paper": 1002,
+   "imaging": 845,
    "concept": 261,
-   "imaging": 829,
    "usmle": 288,
    "ailab": 14,
    "basic": 3
@@ -25,7 +25,7 @@ window.MEDKOS_INDEX = {
    "Neurology": 154,
    "Psychiatry": 154,
    "Pathology": 153,
-   "순환기": 142,
+   "순환기": 143,
    "Orthopedics": 141,
    "Endocrinology": 138,
    "Hematology-Oncology": 137,
@@ -37,30 +37,30 @@ window.MEDKOS_INDEX = {
    "Surgery": 130,
    "Hematology": 127,
    "Laboratory Medicine": 105,
-   "산부인과": 99,
-   "호흡기": 52,
-   "소화기": 49,
-   "소아과": 43,
+   "산부인과": 101,
+   "호흡기": 53,
+   "소화기": 50,
+   "소아과": 44,
+   "응급·중환자": 39,
    "Physiology": 38,
-   "응급·중환자": 38,
-   "감염": 37,
-   "혈액·종양": 37,
-   "내분비": 36,
-   "신장·비뇨기": 36,
-   "신경": 35,
+   "감염": 38,
+   "혈액·종양": 38,
+   "내분비": 37,
+   "신장·비뇨기": 37,
+   "신경": 36,
    "병리·조직학": 33,
-   "외과": 31,
-   "피부과": 29,
+   "외과": 32,
+   "피부과": 30,
    "Pharmacology": 28,
    "예방의학·역학": 28,
    "Biochemistry": 24,
    "Microbiology": 24,
    "Immunology": 23,
-   "근골격·류마티스": 21,
+   "근골격·류마티스": 22,
    "약리": 21,
    "정신과": 20,
    "Internal Medicine": 19,
-   "안과": 15,
+   "안과": 16,
    "이비인후과": 14,
    "영상의학": 13,
    "Emergency Medicine": 9,
@@ -82,11 +82,11 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3133,
+   "high": 3149,
    "medium": 1292,
    "low": 4
   },
-  "tagCount": 5113
+  "tagCount": 5115
  },
  "docs": [
   {
@@ -462,6 +462,306 @@ window.MEDKOS_INDEX = {
    "path": "content/papers/2026/2026-11-29_paper-2026-0998_anesthetic_management_for_elective_cesarean_section_in_a_pre.md",
    "snippet": "Title Anesthetic Management for Elective Cesarean Section in a Pregnant Woman With Hypertrophic Obstructive Cardiomyopathy and a Marked Family History: A Case Report Focusing on Efficient Hemostasis Using Fibrinogen Concentrate Authors Hibi",
    "text": "Cardiology scraped pubmed PubMed / Cureus Title Anesthetic Management for Elective Cesarean Section in a Pregnant Woman With Hypertrophic Obstructive Cardiomyopathy and a Marked Family History: A Case Report Focusing on Efficient Hemostasis Using Fibrinogen Concentrate Authors Hibino Tokimitsu, Ikebata Maiko, Saito Hideki, Okui Yusuke, Murakoshi Takeshi, Toba Yoshie Journal / DOI Cureus · DOI: 10.7759/cureus.118735 · PMID: 43105928 https://pubmed.ncbi.nlm.nih.gov/43105928/ Abstract Anesthetic management for cesarean section (CS) in patients with hypertrophic obstructive cardiomyopathy (HOCM) requires strict hemodynamic control. A 32 year old pregnant woman with HOCM, whose mother had died of HOCM and postpartum hemorrhage following CS, was scheduled for an elective CS. Combined spinal epidural anesthesia was performed with a continuous norepinephrine infusion. Pre induction echocardiography confirmed the improvement of left ventricular outflow tract (LVOT) obstruction following volume loading. During intraoperative skin to skin contact, an infusion failure caused transient hypotension, which was promptly detected via continuous arterial pressure monitoring and corrected. Postoperatively, the patient developed postpartum hemorrhage with pre disseminated intravascular coagulation (pre DIC). To rapidly correct severe hypofibrinogenemia and break the bleeding cycle, fibrinogen concentrate was prioritized, while fresh frozen plasma (FFP) was combined for comprehensive coagulation factor replenishment and hypovolemia management. Postoperative atrial fibrillation (AF) was resolved with intravenous amiodarone, and she was discharged on postoperative day (POD) 16. In high risk patients with HOCM, dynamic strategies integrating real time cardiac assessment, targeted coagulation factor replacement, and continuous arterial pressure monitoring may contribute to successful anesthetic management. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "imaging-2026-0846",
+   "type": "imaging",
+   "unit": "",
+   "topic": "산부인과",
+   "subtopic": "부인과 — 무월경 7주 질 출혈과 골반 통증",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+   "confidence": "high",
+   "date": "2026-11-29",
+   "path": "content/imaging/2026/imaging-2026-0846.md",
+   "snippet": "29세 여자가 마지막 월경 후 7주째에 이틀 전부터 생긴 소량의 질 출혈과 왼쪽 아랫배 통증으로 왔다. 이전 임신은 없다. 혈압 122/74 mmHg, 맥박 82회/분, 체온 36.7 ℃ 이다. 왼쪽 아랫배에 가벼운 압통이 있고 반발통은 없다. 혈청 β hCG 는 2,400 mIU/mL 이고 48시간 전 2,250 mIU/mL 이었다. 혈색소 13.0 g/dL, AST·ALT·크레아티닌은 정상이다. 질식 초음파에서 자궁 안에 ",
+   "text": "산부인과 부인과 — 무월경 7주 질 출혈과 골반 통증 opendata kmle_style image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d 29세 여자가 마지막 월경 후 7주째에 이틀 전부터 생긴 소량의 질 출혈과 왼쪽 아랫배 통증으로 왔다. 이전 임신은 없다. 혈압 122/74 mmHg, 맥박 82회/분, 체온 36.7 ℃ 이다. 왼쪽 아랫배에 가벼운 압통이 있고 반발통은 없다. 혈청 β hCG 는 2,400 mIU/mL 이고 48시간 전 2,250 mIU/mL 이었다. 혈색소 13.0 g/dL, AST·ALT·크레아티닌은 정상이다. 질식 초음파에서 자궁 안에 임신낭이 없고, 왼쪽 부속기에 2.6 cm 크기의 고리 모양 종괴가 있으며 태아 심박동은 없다. 더글라스와에 액체는 소량이다. 환자는 이후 외래 추적을 잘 받을 수 있다. 가장 적절한 치료는? A. 미페프리스톤 경구 투여 B. 메토트렉세이트 근육 주사 C. 응급 복강경 난관절제술 D. 자궁내막 소파술 E. 48시간 뒤 β hCG 재검"
+  },
+  {
+   "id": "imaging-2026-0845",
+   "type": "imaging",
+   "unit": "",
+   "topic": "외과",
+   "subtopic": "외과 — 복통 6일째 오른쪽 아랫배 덩이",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+   "confidence": "high",
+   "date": "2026-11-29",
+   "path": "content/imaging/2026/imaging-2026-0845.md",
+   "snippet": "28세 남자가 6일 전 명치 통증으로 시작해 오른쪽 아랫배로 옮겨 간 복통이 계속되어 왔다. 집에서 진통제만 먹었다. 혈압 124/76 mmHg, 맥박 96회/분, 체온 38.2 ℃ 이다. 오른쪽 아랫배에 압통이 있는 단단한 덩이가 만져지고, 복부 전체의 반발통이나 근육 강직은 없다. 백혈구 14,600/mm³, C 반응단백 12.8 mg/dL 이다. 복부 조영증강 CT 에서 충수 주위에 벽이 조영되는 5 cm 크기의 액체 저",
+   "text": "외과 외과 — 복통 6일째 오른쪽 아랫배 덩이 opendata kmle_style image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d 28세 남자가 6일 전 명치 통증으로 시작해 오른쪽 아랫배로 옮겨 간 복통이 계속되어 왔다. 집에서 진통제만 먹었다. 혈압 124/76 mmHg, 맥박 96회/분, 체온 38.2 ℃ 이다. 오른쪽 아랫배에 압통이 있는 단단한 덩이가 만져지고, 복부 전체의 반발통이나 근육 강직은 없다. 백혈구 14,600/mm³, C 반응단백 12.8 mg/dL 이다. 복부 조영증강 CT 에서 충수 주위에 벽이 조영되는 5 cm 크기의 액체 저류가 있고 복강 내 자유 공기와 복수는 없다. 정맥 항생제를 시작했다. 다음으로 가장 적절한 처치는? A. 대장내시경 B. 경구 항생제로 바꾸어 퇴원 C. CT 유도 경피 배액 D. 응급 개복 충수절제술 E. 응급 복강경 충수절제술"
+  },
+  {
+   "id": "imaging-2026-0844",
+   "type": "imaging",
+   "unit": "",
+   "topic": "소화기",
+   "subtopic": "소화기 — 발열·황달·우상복부 통증의 고령 여성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+   "confidence": "high",
+   "date": "2026-11-29",
+   "path": "content/imaging/2026/imaging-2026-0844.md",
+   "snippet": "76세 여자가 어제부터 오한을 동반한 열과 오른쪽 윗배 통증으로 왔다. 눈이 노랗다. 5년 전 담낭결석을 진단받았지만 수술하지 않았다. 혈압 108/66 mmHg, 맥박 108회/분, 체온 39.0 ℃ 이다. 의식은 명료하다. 오른쪽 윗배에 압통이 있다. 백혈구 16,800/mm³, 총빌리루빈 4.6 mg/dL, 알칼리성 인산분해효소 410 U/L, AST 186 U/L, ALT 214 U/L, 리파아제 정상, 크레아티닌 1.",
+   "text": "소화기 소화기 — 발열·황달·우상복부 통증의 고령 여성 opendata kmle_style image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d 76세 여자가 어제부터 오한을 동반한 열과 오른쪽 윗배 통증으로 왔다. 눈이 노랗다. 5년 전 담낭결석을 진단받았지만 수술하지 않았다. 혈압 108/66 mmHg, 맥박 108회/분, 체온 39.0 ℃ 이다. 의식은 명료하다. 오른쪽 윗배에 압통이 있다. 백혈구 16,800/mm³, 총빌리루빈 4.6 mg/dL, 알칼리성 인산분해효소 410 U/L, AST 186 U/L, ALT 214 U/L, 리파아제 정상, 크레아티닌 1.0 mg/dL, 혈소판 210,000/mm³ 이다. 복부 초음파에서 총담관 지름이 11 mm 로 늘어나 있고 원위부에 음영을 동반한 결석이 있다. 혈액 배양을 하고 정맥 항생제를 시작했다. 다음으로 가장 적절한 처치는? A. 24~48시간 안의 내시경 역행 담췌관조영술 B. 응급 복강경 담낭절제술 C. 항생제만 2주 투여 후 외래 추적 D. 체외충격파 쇄석술 E. 자기공명 담췌관조영술"
+  },
+  {
+   "id": "imaging-2026-0843",
+   "type": "imaging",
+   "unit": "",
+   "topic": "산부인과",
+   "subtopic": "산과 — 임신 35주 두통과 고혈압",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+   "confidence": "high",
+   "date": "2026-11-29",
+   "path": "content/imaging/2026/imaging-2026-0843.md",
+   "snippet": "35세 초산부가 임신 35주에 이틀 전부터 생긴 이마 쪽 두통과 눈앞이 번쩍이는 증상으로 왔다. 임신 전 혈압은 정상이었다. 혈압 166/112 mmHg(15분 뒤 다시 재어도 164/110 mmHg), 맥박 88회/분, 체온 36.8 ℃ 이다. 오른쪽 윗배 압통은 없다. 소변 단백은 3+ 이다. 혈색소 12.1 g/dL, 혈소판 88,000/mm³, AST 42 U/L, ALT 38 U/L, 크레아티닌 0.8 mg/dL 이다",
+   "text": "산부인과 산과 — 임신 35주 두통과 고혈압 opendata kmle_style image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d 35세 초산부가 임신 35주에 이틀 전부터 생긴 이마 쪽 두통과 눈앞이 번쩍이는 증상으로 왔다. 임신 전 혈압은 정상이었다. 혈압 166/112 mmHg(15분 뒤 다시 재어도 164/110 mmHg), 맥박 88회/분, 체온 36.8 ℃ 이다. 오른쪽 윗배 압통은 없다. 소변 단백은 3+ 이다. 혈색소 12.1 g/dL, 혈소판 88,000/mm³, AST 42 U/L, ALT 38 U/L, 크레아티닌 0.8 mg/dL 이다. 태아심박동 감시는 기저선 140회/분, 변이성 정상, 감속 없음이다. 정맥 라베탈롤을 투여했다. 다음으로 가장 적절한 처치는? A. 푸로세미드 정맥 주사 B. 황산마그네슘 투여 후 분만 C. 임신 37주까지 입원 관찰 D. 베타메타손 투여 후 48시간 뒤 분만 E. 니페디핀 경구 투여 후 외래 추적"
+  },
+  {
+   "id": "imaging-2026-0842",
+   "type": "imaging",
+   "unit": "",
+   "topic": "내분비",
+   "subtopic": "내분비·대사 — 뒷목에 생긴 커다란 화농 병변",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "clinical_photo",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+   "confidence": "high",
+   "date": "2026-11-29",
+   "path": "content/imaging/2026/imaging-2026-0842.md",
+   "snippet": "56세 남자가 열흘 전부터 뒷목에 생긴 덩이가 점점 커지고 아프며 고름이 나와서 왔다. 작년에도 엉덩이에 종기가 두 번 생겼다. 건강검진을 받은 적이 없다. 스테로이드나 면역억제제를 먹은 적은 없다. 혈압 136/84 mmHg, 맥박 98회/분, 체온 38.3 ℃ 이다. 뒷목 피부 사진은 그림과 같다. 절개 배농과 항생제 치료를 계획했다. 함께 시행해야 할 검사로 가장 적절한 것은? A. 24시간 소변 유리 코르티솔 B. 갑상",
+   "text": "내분비 내분비·대사 — 뒷목에 생긴 커다란 화농 병변 opendata kmle_style clinical_photo image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d 56세 남자가 열흘 전부터 뒷목에 생긴 덩이가 점점 커지고 아프며 고름이 나와서 왔다. 작년에도 엉덩이에 종기가 두 번 생겼다. 건강검진을 받은 적이 없다. 스테로이드나 면역억제제를 먹은 적은 없다. 혈압 136/84 mmHg, 맥박 98회/분, 체온 38.3 ℃ 이다. 뒷목 피부 사진은 그림과 같다. 절개 배농과 항생제 치료를 계획했다. 함께 시행해야 할 검사로 가장 적절한 것은? A. 24시간 소변 유리 코르티솔 B. 갑상선자극호르몬 C. 혈청 프로락틴 D. 당화혈색소 E. 혈청 면역글로불린 E"
+  },
+  {
+   "id": "imaging-2026-0841",
+   "type": "imaging",
+   "unit": "",
+   "topic": "소아과",
+   "subtopic": "소아청소년 — 손을 짚고 넘어진 뒤 팔꿈치가 부은 아이",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "xr_msk",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+   "confidence": "high",
+   "date": "2026-11-29",
+   "path": "content/imaging/2026/imaging-2026-0841.md",
+   "snippet": "9세 남아가 3시간 전 정글짐에서 떨어지며 팔을 편 채 손을 짚은 뒤 왼쪽 팔꿈치가 붓고 움직이지 못해 왔다. 다른 손상은 없다. 환자의 왼쪽 팔꿈치가 심하게 부어 있고 피부 상처는 없다. 왼쪽 요골동맥 맥박이 만져지지 않지만 손은 따뜻하고 분홍빛이며 모세혈관 재충전 시간은 2초이다. 엄지와 검지 끝을 맞대어 동그라미를 만들지 못한다. 전완을 수동적으로 움직여도 통증이 심해지지 않는다. 왼쪽 팔 단순 X선 측면 사진은 그림과 ",
+   "text": "소아과 소아청소년 — 손을 짚고 넘어진 뒤 팔꿈치가 부은 아이 opendata kmle_style xr_msk image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d 9세 남아가 3시간 전 정글짐에서 떨어지며 팔을 편 채 손을 짚은 뒤 왼쪽 팔꿈치가 붓고 움직이지 못해 왔다. 다른 손상은 없다. 환자의 왼쪽 팔꿈치가 심하게 부어 있고 피부 상처는 없다. 왼쪽 요골동맥 맥박이 만져지지 않지만 손은 따뜻하고 분홍빛이며 모세혈관 재충전 시간은 2초이다. 엄지와 검지 끝을 맞대어 동그라미를 만들지 못한다. 전완을 수동적으로 움직여도 통증이 심해지지 않는다. 왼쪽 팔 단순 X선 측면 사진은 그림과 같다. 가장 적절한 처치는? A. 상완동맥 혈관조영술 후 수술 결정 B. 장상지 석고 고정 후 다음 날 재평가 C. 응급 상완동맥 탐색술 D. 부목 고정 후 신경전도검사 E. 응급 도수 정복과 경피 핀 고정"
+  },
+  {
+   "id": "imaging-2026-0840",
+   "type": "imaging",
+   "unit": "",
+   "topic": "신장·비뇨기",
+   "subtopic": "신장·비뇨 — 육안적 혈뇨와 옆구리 통증",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ct",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+   "confidence": "high",
+   "date": "2026-11-29",
+   "path": "content/imaging/2026/imaging-2026-0840.md",
+   "snippet": "62세 여자가 2주 전부터 소변이 붉고 왼쪽 옆구리가 묵직하다고 왔다. 체중이 석 달 사이 3 kg 줄었다. 흡연력은 20갑년이다. 혈압 142/86 mmHg, 체온 36.8 ℃ 이다. 혈색소 12.8 g/dL, 크레아티닌 0.9 mg/dL, 칼슘 9.4 mg/dL, 알칼리성 인산분해효소는 정상이다. 소변 배양은 음성이다. 복부 조영증강 CT 사진은 그림과 같다. 종괴는 장경 9 cm 이고 신정맥과 하대정맥에 혈전은 없으며 복",
+   "text": "신장·비뇨기 신장·비뇨 — 육안적 혈뇨와 옆구리 통증 opendata kmle_style ct image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d 62세 여자가 2주 전부터 소변이 붉고 왼쪽 옆구리가 묵직하다고 왔다. 체중이 석 달 사이 3 kg 줄었다. 흡연력은 20갑년이다. 혈압 142/86 mmHg, 체온 36.8 ℃ 이다. 혈색소 12.8 g/dL, 크레아티닌 0.9 mg/dL, 칼슘 9.4 mg/dL, 알칼리성 인산분해효소는 정상이다. 소변 배양은 음성이다. 복부 조영증강 CT 사진은 그림과 같다. 종괴는 장경 9 cm 이고 신정맥과 하대정맥에 혈전은 없으며 복부 림프절 비대도 없다. 흉부 CT 에서 결절은 없다. 가장 적절한 치료는? A. 근치적 신절제술 B. 초음파 유도 경피 생검 C. 부분 신절제술 D. 수니티닙 투여 E. 6개월 뒤 CT 추적"
+  },
+  {
+   "id": "imaging-2026-0839",
+   "type": "imaging",
+   "unit": "",
+   "topic": "감염",
+   "subtopic": "감염 — 당뇨병이 있는 성인의 전신 수포",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "clinical_photo",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+   "confidence": "high",
+   "date": "2026-11-29",
+   "path": "content/imaging/2026/imaging-2026-0839.md",
+   "snippet": "44세 남자가 이틀 전부터 열이 나고 몸통에서 시작해 얼굴과 팔다리로 퍼지는 가려운 발진으로 왔다. 제2형 당뇨병으로 메트포르민을 먹고 있고 당화혈색소는 7.2 % 이다. 어릴 때 수두를 앓았는지 모른다. 2주 전 조카가 비슷한 발진을 앓았다. 혈압 124/78 mmHg, 맥박 92회/분, 호흡 16회/분, 체온 38.2 ℃, 산소포화도 98 % 이다. 기침과 숨참은 없고 흉부 X선은 정상이다. 의식은 명료하다. 몸통 피부 사",
+   "text": "감염 감염 — 당뇨병이 있는 성인의 전신 수포 opendata kmle_style clinical_photo image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d 44세 남자가 이틀 전부터 열이 나고 몸통에서 시작해 얼굴과 팔다리로 퍼지는 가려운 발진으로 왔다. 제2형 당뇨병으로 메트포르민을 먹고 있고 당화혈색소는 7.2 % 이다. 어릴 때 수두를 앓았는지 모른다. 2주 전 조카가 비슷한 발진을 앓았다. 혈압 124/78 mmHg, 맥박 92회/분, 호흡 16회/분, 체온 38.2 ℃, 산소포화도 98 % 이다. 기침과 숨참은 없고 흉부 X선은 정상이다. 의식은 명료하다. 몸통 피부 사진은 그림과 같다. 가장 적절한 치료는? A. 발라시클로비르 경구 투여 B. 아시클로비르 정맥 투여 C. 세팔렉신 경구 투여 D. 프레드니솔론 경구 투여 E. 수두 생백신 접종"
+  },
+  {
+   "id": "imaging-2026-0838",
+   "type": "imaging",
+   "unit": "",
+   "topic": "혈액·종양",
+   "subtopic": "혈액·종양 — 발열·의식 혼란과 혈소판감소",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "blood_smear",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+   "confidence": "high",
+   "date": "2026-11-29",
+   "path": "content/imaging/2026/imaging-2026-0838.md",
+   "snippet": "38세 여자가 사흘 전부터 열이 나고 오늘 아침부터 말이 어눌하고 엉뚱한 말을 해서 왔다. 다리에 붉은 점이 생겼다. 최근 설사는 없었다. 혈압 132/80 mmHg, 맥박 104회/분, 체온 38.0 ℃ 이다. 혈색소 8.2 g/dL, 혈소판 14,000/mm³, 망상적혈구 6 %, 젖산탈수소효소 1,240 U/L, 합토글로빈 측정 하한 미만, 간접 빌리루빈 2.6 mg/dL, 크레아티닌 1.3 mg/dL 이다. 프로트롬빈 ",
+   "text": "혈액·종양 혈액·종양 — 발열·의식 혼란과 혈소판감소 opendata kmle_style blood_smear image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d 38세 여자가 사흘 전부터 열이 나고 오늘 아침부터 말이 어눌하고 엉뚱한 말을 해서 왔다. 다리에 붉은 점이 생겼다. 최근 설사는 없었다. 혈압 132/80 mmHg, 맥박 104회/분, 체온 38.0 ℃ 이다. 혈색소 8.2 g/dL, 혈소판 14,000/mm³, 망상적혈구 6 %, 젖산탈수소효소 1,240 U/L, 합토글로빈 측정 하한 미만, 간접 빌리루빈 2.6 mg/dL, 크레아티닌 1.3 mg/dL 이다. 프로트롬빈 시간과 활성화부분트롬보플라스틴 시간은 정상이다. 직접 항글로불린 검사는 음성이다. ADAMTS13 활성도 검사를 보냈다. 말초혈액도말 사진은 그림과 같다. 가장 적절한 치료는? A. 정맥 면역글로불린 B. 혈액투석 C. 헤파린 정맥 주사 D. 혈장교환 E. 혈소판 수혈"
+  },
+  {
+   "id": "imaging-2026-0837",
+   "type": "imaging",
+   "unit": "",
+   "topic": "근골격·류마티스",
+   "subtopic": "류마티스·근골격 — 놀이터에서 넘어진 아이의 전완 변형",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "xr_msk",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+   "confidence": "high",
+   "date": "2026-11-29",
+   "path": "content/imaging/2026/imaging-2026-0837.md",
+   "snippet": "7세 남아가 2시간 전 놀이터 미끄럼틀에서 떨어지며 오른손을 짚은 뒤 전완이 아프고 휘어 보여 왔다. 다른 병력은 없다. 환자의 오른쪽 전완 중간이 붓고 약간 각이 져 있다. 피부 상처는 없다. 요골동맥 맥박이 잘 만져지고 손가락 감각과 움직임은 정상이다. 수동적으로 손가락을 펴도 통증이 심해지지 않는다. 오른쪽 전완 단순 X선 전후면 사진은 그림과 같다. 가장 적절한 치료는? A. 응급 근막절개술 B. 금속판을 이용한 관혈적",
+   "text": "근골격·류마티스 류마티스·근골격 — 놀이터에서 넘어진 아이의 전완 변형 opendata kmle_style xr_msk image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d 7세 남아가 2시간 전 놀이터 미끄럼틀에서 떨어지며 오른손을 짚은 뒤 전완이 아프고 휘어 보여 왔다. 다른 병력은 없다. 환자의 오른쪽 전완 중간이 붓고 약간 각이 져 있다. 피부 상처는 없다. 요골동맥 맥박이 잘 만져지고 손가락 감각과 움직임은 정상이다. 수동적으로 손가락을 펴도 통증이 심해지지 않는다. 오른쪽 전완 단순 X선 전후면 사진은 그림과 같다. 가장 적절한 치료는? A. 응급 근막절개술 B. 금속판을 이용한 관혈적 정복 내고정 C. 단상지 부목 후 1주 뒤 재평가 D. 외고정 장치 적용 E. 진정 하 도수 정복 후 장상지 석고 고정"
+  },
+  {
+   "id": "imaging-2026-0836",
+   "type": "imaging",
+   "unit": "",
+   "topic": "신경",
+   "subtopic": "신경 — 3주 동안 진행한 왼쪽 위약과 무관심",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "mr",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+   "confidence": "high",
+   "date": "2026-11-29",
+   "path": "content/imaging/2026/imaging-2026-0836.md",
+   "snippet": "73세 남자가 3주 전부터 왼쪽 손으로 물건을 자주 떨어뜨리고 말수가 줄며 일에 무관심해졌다고 가족과 함께 왔다. 열은 없었다. 혈압 138/82 mmHg, 체온 36.7 ℃ 이다. 왼쪽 팔의 근력이 4등급이고 왼쪽 시야 일부를 놓친다. 백혈구 7,200/mm³, C 반응단백 0.3 mg/dL 이다. 흉부·복부 CT 에서 종괴는 없다. 뇌 MRI 조영 전 T1 강조 영상은 그림과 같다. 조영증강 영상에서 같은 부위에 두께가 고",
+   "text": "신경 신경 — 3주 동안 진행한 왼쪽 위약과 무관심 opendata kmle_style mr image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d 73세 남자가 3주 전부터 왼쪽 손으로 물건을 자주 떨어뜨리고 말수가 줄며 일에 무관심해졌다고 가족과 함께 왔다. 열은 없었다. 혈압 138/82 mmHg, 체온 36.7 ℃ 이다. 왼쪽 팔의 근력이 4등급이고 왼쪽 시야 일부를 놓친다. 백혈구 7,200/mm³, C 반응단백 0.3 mg/dL 이다. 흉부·복부 CT 에서 종괴는 없다. 뇌 MRI 조영 전 T1 강조 영상은 그림과 같다. 조영증강 영상에서 같은 부위에 두께가 고르지 않은 고리 모양 조영증강과 가운데 괴사가 있고, 확산강조영상에서 가운데 부분의 확산 제한은 없다. 가장 가능성이 높은 진단은? A. 아급성 뇌경색 B. 전이성 뇌종양 C. 원발성 중추신경계 림프종 D. 교모세포종 E. 뇌농양"
+  },
+  {
+   "id": "imaging-2026-0835",
+   "type": "imaging",
+   "unit": "",
+   "topic": "응급·중환자",
+   "subtopic": "응급 — 빈 약통 옆에서 의식 저하로 발견된 여성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+   "confidence": "high",
+   "date": "2026-11-29",
+   "path": "content/imaging/2026/imaging-2026-0835.md",
+   "snippet": "우울증으로 치료받던 34세 여자가 집에서 의식이 흐린 채 발견되어 119 로 왔다. 옆에 성분을 알 수 없는 빈 약통 여러 개가 있었다. 혈압 84/52 mmHg, 맥박 136회/분, 호흡 14회/분, 체온 37.8 ℃ 이다. 글래스고 혼수 척도는 9점이다. 동공이 커져 있고 피부가 건조하며 장음이 감소해 있다. 동맥혈 pH 7.31, 혈청 칼륨 4.1 mEq/L 이다. 12유도 심전도는 그림과 같다. 기도를 확보하고 수액을 ",
+   "text": "응급·중환자 응급 — 빈 약통 옆에서 의식 저하로 발견된 여성 opendata kmle_style ecg image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d 우울증으로 치료받던 34세 여자가 집에서 의식이 흐린 채 발견되어 119 로 왔다. 옆에 성분을 알 수 없는 빈 약통 여러 개가 있었다. 혈압 84/52 mmHg, 맥박 136회/분, 호흡 14회/분, 체온 37.8 ℃ 이다. 글래스고 혼수 척도는 9점이다. 동공이 커져 있고 피부가 건조하며 장음이 감소해 있다. 동맥혈 pH 7.31, 혈청 칼륨 4.1 mEq/L 이다. 12유도 심전도는 그림과 같다. 기도를 확보하고 수액을 주기 시작했다. 다음으로 가장 적절한 처치는? A. 아미오다론 정맥 주사 B. 동기화 심율동전환 C. 플루마제닐 정맥 주사 D. 피소스티그민 정맥 주사 E. 탄산수소나트륨 정맥 주사"
+  },
+  {
+   "id": "imaging-2026-0834",
+   "type": "imaging",
+   "unit": "",
+   "topic": "호흡기",
+   "subtopic": "호흡기 — 코로나19 7일째 숨이 찬 남성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "dx",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+   "confidence": "high",
+   "date": "2026-11-29",
+   "path": "content/imaging/2026/imaging-2026-0834.md",
+   "snippet": "58세 남자가 7일 전부터 열과 기침이 있고 이틀 전부터 숨이 차서 왔다. 5일 전 코로나19 신속항원검사에서 양성이었다. 고혈압으로 약을 먹고 있다. 혈압 132/78 mmHg, 맥박 102회/분, 호흡 26회/분, 체온 38.1 ℃, 실내 공기에서 산소포화도 90 % 이다. 백혈구 6,800/mm³, 림프구 820/mm³, C 반응단백 9.6 mg/dL, 프로칼시토닌 0.08 ng/mL 이다. 흉부 X선 사진은 그림과 같다",
+   "text": "호흡기 호흡기 — 코로나19 7일째 숨이 찬 남성 opendata kmle_style dx image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d 58세 남자가 7일 전부터 열과 기침이 있고 이틀 전부터 숨이 차서 왔다. 5일 전 코로나19 신속항원검사에서 양성이었다. 고혈압으로 약을 먹고 있다. 혈압 132/78 mmHg, 맥박 102회/분, 호흡 26회/분, 체온 38.1 ℃, 실내 공기에서 산소포화도 90 % 이다. 백혈구 6,800/mm³, 림프구 820/mm³, C 반응단백 9.6 mg/dL, 프로칼시토닌 0.08 ng/mL 이다. 흉부 X선 사진은 그림과 같다. 비강 캐뉼라로 산소를 주기 시작했다. 함께 시행할 치료로 가장 적절한 것은? A. 메틸프레드니솔론 펄스 요법 B. 덱사메타손 C. 니르마트렐비르·리토나비르 D. 세프트리악손과 아지트로마이신 E. 히드록시클로로퀸"
+  },
+  {
+   "id": "imaging-2026-0833",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "순환기 — 입원 중 갑자기 쓰러진 남성의 감시 심전도",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+   "confidence": "high",
+   "date": "2026-11-29",
+   "path": "content/imaging/2026/imaging-2026-0833.md",
+   "snippet": "56세 남자가 밤에 쉴 때 생기는 가슴 압박감으로 입원해 심전도 감시를 받던 중 갑자기 의식을 잃고 쓰러졌다. 경동맥 맥박이 만져지지 않고 숨을 헐떡이듯 쉬고 있다. 간호사가 바로 가슴압박을 시작했다. 제세동기가 도착했고 그때의 감시 심전도는 그림과 같다. 가장 먼저 시행할 처치는? A. 에피네프린 정맥 주사 B. 경피 심박조율 C. 비동기 제세동 D. 동기화 심율동전환 E. 아미오다론 정맥 주사",
+   "text": "순환기 순환기 — 입원 중 갑자기 쓰러진 남성의 감시 심전도 opendata kmle_style ecg image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d 56세 남자가 밤에 쉴 때 생기는 가슴 압박감으로 입원해 심전도 감시를 받던 중 갑자기 의식을 잃고 쓰러졌다. 경동맥 맥박이 만져지지 않고 숨을 헐떡이듯 쉬고 있다. 간호사가 바로 가슴압박을 시작했다. 제세동기가 도착했고 그때의 감시 심전도는 그림과 같다. 가장 먼저 시행할 처치는? A. 에피네프린 정맥 주사 B. 경피 심박조율 C. 비동기 제세동 D. 동기화 심율동전환 E. 아미오다론 정맥 주사"
+  },
+  {
+   "id": "imaging-2026-0832",
+   "type": "imaging",
+   "unit": "",
+   "topic": "안과",
+   "subtopic": "안과 — 두통과 일시적 시야 흐림이 있는 젊은 여성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "fundus",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+   "confidence": "high",
+   "date": "2026-11-29",
+   "path": "content/imaging/2026/imaging-2026-0832.md",
+   "snippet": "25세 여자가 두 달 전부터 매일 아침에 심해지는 두통과 일어설 때 몇 초씩 눈앞이 캄캄해지는 증상으로 왔다. 귀에서 맥박 소리가 들린다. 체질량지수 34 kg/m² 이다. 혈압 118/76 mmHg, 체온 36.6 ℃ 이다. 교정시력은 양안 1.0 이고 시야검사에서 맹점이 커져 있다. 신경학적 진찰에서 외전신경 마비 외에 국소 신경학적 결손은 없다. 조영증강 뇌 MRI 와 MR 정맥조영술은 정상이다. 요추천자 개방압은 34 ",
+   "text": "안과 안과 — 두통과 일시적 시야 흐림이 있는 젊은 여성 opendata kmle_style fundus image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d 25세 여자가 두 달 전부터 매일 아침에 심해지는 두통과 일어설 때 몇 초씩 눈앞이 캄캄해지는 증상으로 왔다. 귀에서 맥박 소리가 들린다. 체질량지수 34 kg/m² 이다. 혈압 118/76 mmHg, 체온 36.6 ℃ 이다. 교정시력은 양안 1.0 이고 시야검사에서 맹점이 커져 있다. 신경학적 진찰에서 외전신경 마비 외에 국소 신경학적 결손은 없다. 조영증강 뇌 MRI 와 MR 정맥조영술은 정상이다. 요추천자 개방압은 34 cmH2O 이고 뇌척수액 세포 수·단백·당은 정상이다. 안저 사진은 그림과 같다. 가장 적절한 치료는? A. 아세타졸아마이드 투여와 체중 감량 B. 고용량 메틸프레드니솔론 정맥 투여 C. 시신경초 개창술 D. 뇌실복강단락술 E. 저분자량 헤파린 투여"
+  },
+  {
+   "id": "imaging-2026-0831",
+   "type": "imaging",
+   "unit": "",
+   "topic": "피부과",
+   "subtopic": "피부 — 커지는 등의 갈색 반점",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "dermoscopy",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+   "confidence": "high",
+   "date": "2026-11-29",
+   "path": "content/imaging/2026/imaging-2026-0831.md",
+   "snippet": "52세 여자가 등에 있는 갈색 반점이 1년 사이에 커지고 색이 짙어졌다고 왔다. 가렵거나 피가 난 적은 없다. 다른 병력은 없다. 병변은 지름 11 mm 이고 경계가 고르지 않으며 만지면 약간 튀어나와 있다. 겨드랑이와 목의 림프절은 만져지지 않는다. 더모스코피 사진은 그림과 같다. 가장 적절한 처치는? A. 표면 면도 생검 후 경과 관찰 B. 이미퀴모드 연고 도포 C. 1~3 mm 경계를 둔 전층 절제 생검 D. 3개월 뒤 ",
+   "text": "피부과 피부 — 커지는 등의 갈색 반점 opendata kmle_style dermoscopy image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d 52세 여자가 등에 있는 갈색 반점이 1년 사이에 커지고 색이 짙어졌다고 왔다. 가렵거나 피가 난 적은 없다. 다른 병력은 없다. 병변은 지름 11 mm 이고 경계가 고르지 않으며 만지면 약간 튀어나와 있다. 겨드랑이와 목의 림프절은 만져지지 않는다. 더모스코피 사진은 그림과 같다. 가장 적절한 처치는? A. 표면 면도 생검 후 경과 관찰 B. 이미퀴모드 연고 도포 C. 1~3 mm 경계를 둔 전층 절제 생검 D. 3개월 뒤 더모스코피 추적 E. 냉동치료"
   },
   {
    "id": "cn.path.osteosarcoma.osteoid-forming-metaphyseal-sarcoma",

@@ -2,6 +2,2176 @@
 // 원본: content/imaging/**/*.md  →  `python pipelines/export_imaging_web.py`로 재생성
 window.IMAGING_QUESTIONS = [
  {
+  "id": "imaging-2026-0842",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "내분비",
+  "kmleTopic": "Endocrinology",
+  "track": "base",
+  "weakPoint": "",
+  "subject_file": "내분비",
+  "setSubject": "통합(KMLE 과목 배분 — 하루 세트의 영상 반쪽 16칸)",
+  "subtopic": "내분비·대사 — 뒷목에 생긴 커다란 화농 병변",
+  "type": "내분비·대사 — 뒷목에 생긴 커다란 화농 병변",
+  "modality": "CLINICAL_PHOTO",
+  "step": "",
+  "difficulty": 3,
+  "difficultyLabel": "중",
+  "created": "2026-11-29",
+  "vignette": "56세 남자가 열흘 전부터 뒷목에 생긴 덩이가 점점 커지고 아프며 고름이 나와서 왔다. 작년에도 엉덩이에 종기가 두 번 생겼다. 건강검진을 받은 적이 없다. 스테로이드나 면역억제제를 먹은 적은 없다. 혈압 136/84 mmHg, 맥박 98회/분, 체온 38.3 ℃ 이다. 뒷목 피부 사진은 그림과 같다. 절개 배농과 항생제 치료를 계획했다.",
+  "question": "함께 시행해야 할 검사로 가장 적절한 것은?",
+  "options": [
+   "24시간 소변 유리 코르티솔",
+   "갑상선자극호르몬",
+   "혈청 프로락틴",
+   "당화혈색소",
+   "혈청 면역글로불린 E"
+  ],
+  "answer": 4,
+  "explanationText": "- 정답 핵심: 뒷목에 <b>넓고 단단한 자홍색 판 위로 고름이 나오는 구멍이 여러 개 있고 딱지가 덮여 있다</b> — 여러 모낭의 종기가 피하에서 이어진 <b>옹(carbuncle)</b>이다. 옹은 대부분 황색포도알균 감염이며, 진단되지 않은 <b>당뇨병</b>이 대표적 소인이다. 이 환자는 <b>종기가 반복</b>되고 <b>건강검진을 받은 적이 없어</b> 숨은 당뇨병을 먼저 찾아야 하므로 배농·항생제와 함께 <b>혈당과 당화혈색소</b>를 확인한다. 고혈당을 조절하지 않으면 감염이 낫지 않고 괴사성 근막염 같은 심부 감염으로 진행할 수 있다.\n- 원리: <b>고혈당이 피부 감염을 키우는 이유</b>: 혈당이 높으면 호중구의 화학주성·탐식·살균 기능이 떨어지고, 미세혈관 병변으로 조직 산소와 항생제 전달이 줄어든다. 그 결과 모낭에 들어온 황색포도알균이 국소에 머물지 못하고 피하로 번져 여러 종기가 이어진 옹을 만든다. 목 뒤·등처럼 피부가 두껍고 모낭이 많은 곳이 잘 생기는 자리다.<br> <b>왜 당뇨병이 먼저인가</b>: 성인에서 반복되는 포도알균 피부 감염의 소인 가운데 가장 흔하고, 증상 없이 숨어 있는 경우가 많으며, 혈당·당화혈색소 한 번으로 확인할 수 있다. 감염이라는 스트레스가 고혈당을 더 악화시키는 악순환도 생기므로 감염 치료와 동시에 확인한다.<br> <b>그래서 옹은 「치료하고 끝」이 아니다</b>: 재발하거나 큰 옹, 특히 전신 증상이 있으면 숨은 당뇨병을 찾아 조절해야 감염이 낫는다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">당뇨병 — 정답</th><th>쿠싱증후군</th></tr></thead><tbody> <tr><td>피부 감염 소인</td><td>있음(호중구 기능 저하)</td><td>있음(면역 억제)</td></tr> <tr><td>빈도·단서</td><td><b>가장 흔한 소인</b>, 증상 없이 숨어 있음</td><td>드묾 — 중심성 비만, 보라색 선조, 근위부 근력 약화가 함께 보임</td></tr> <tr><td>첫 검사</td><td>혈당·당화혈색소</td><td>24시간 소변 유리 코르티솔, 저용량 덱사메타손 억제검사</td></tr> </tbody></table> 둘 다 감염과 고혈당을 일으킬 수 있지만, 쿠싱증후군은 눈에 띄는 신체 징후가 있을 때 검사한다. 징후 없이 반복되는 종기라면 먼저 혈당이다.\n- 오답 이유:\n  - ① 24시간 소변 유리 코르티솔은 체중 증가·중심성 비만·보라색 선조와 함께 피부 감염이 반복된다면 정답이 된다.\n  - ② 갑상선자극호르몬은 체중 감소와 함께 더위를 못 참고 손떨림·빈맥이 두드러진다면 먼저 볼 검사가 되지만 피부 감염 소인은 아니다.\n  - ③ 혈청 프로락틴은 유즙 분비·성욕 감퇴·시야 장애 같은 뇌하수체 종양 증상이 있다면 정답이 된다.\n  - ⑤ 혈청 IgE 는 어릴 때부터 습진과 반복되는 「차가운」 포도알균 농양·폐렴이 있는 고IgE 증후군이 의심된다면 정답이 된다.\n- 함정: 옹을 단순한 피부 감염으로만 보고 배농만 하는 것 — 성인의 크거나 반복되는 옹은 숨은 당뇨병을 확인해야 낫는다.\n- 제작 가정: 원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). 원 그림 대장에 나이·성별이 없다 — 뒷목 옹이 흔한 중년 남성과 반복된 종기 병력을 가정했다. 답은 영상(옹) 소견으로 가린다 (가정한 정보: 56세 남자 · 작년에도 엉덩이에 종기가 두 번 생겼다)\n- 학습목표: 여러 배농구가 있는 넓은 화농성 경결을 옹으로 판독하고, 성인의 크거나 반복되는 옹은 배농·항생제와 함께 숨은 당뇨병을 확인하는 검사가 필요함을 안다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 134: Infections of the Skin, Muscles, and Soft Tissues · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 152: Staphylococcal Infections · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 415: Diabetes Mellitus: Diagnosis, Classification, and Pathophysiology\n\n## 출처\n- Posterior cervical necrotising fasciitis: a multidisciplinary endeavour in surgery. J Surg Case Rep. 2023 Mar 23;2023(3):rjad127. doi: 10.1093/jscr/rjad127 (CC BY) — Figure 1 · CC BY · https://creativecommons.org/licenses/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "뒷목에 <b>넓고 단단한 자홍색 판 위로 고름이 나오는 구멍이 여러 개 있고 딱지가 덮여 있다</b> — 여러 모낭의 종기가 피하에서 이어진 <b>옹(carbuncle)</b>이다. 옹은 대부분 황색포도알균 감염이며, 진단되지 않은 <b>당뇨병</b>이 대표적 소인이다. 이 환자는 <b>종기가 반복</b>되고 <b>건강검진을 받은 적이 없어</b> 숨은 당뇨병을 먼저 찾아야 하므로 배농·항생제와 함께 <b>혈당과 당화혈색소</b>를 확인한다. 고혈당을 조절하지 않으면 감염이 낫지 않고 괴사성 근막염 같은 심부 감염으로 진행할 수 있다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>고혈당이 피부 감염을 키우는 이유</b>: 혈당이 높으면 호중구의 화학주성·탐식·살균 기능이 떨어지고, 미세혈관 병변으로 조직 산소와 항생제 전달이 줄어든다. 그 결과 모낭에 들어온 황색포도알균이 국소에 머물지 못하고 피하로 번져 여러 종기가 이어진 옹을 만든다. 목 뒤·등처럼 피부가 두껍고 모낭이 많은 곳이 잘 생기는 자리다.<br> <b>왜 당뇨병이 먼저인가</b>: 성인에서 반복되는 포도알균 피부 감염의 소인 가운데 가장 흔하고, 증상 없이 숨어 있는 경우가 많으며, 혈당·당화혈색소 한 번으로 확인할 수 있다. 감염이라는 스트레스가 고혈당을 더 악화시키는 악순환도 생기므로 감염 치료와 동시에 확인한다.<br> <b>그래서 옹은 「치료하고 끝」이 아니다</b>: 재발하거나 큰 옹, 특히 전신 증상이 있으면 숨은 당뇨병을 찾아 조절해야 감염이 낫는다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">당뇨병 — 정답</th><th>쿠싱증후군</th></tr></thead><tbody> <tr><td>피부 감염 소인</td><td>있음(호중구 기능 저하)</td><td>있음(면역 억제)</td></tr> <tr><td>빈도·단서</td><td><b>가장 흔한 소인</b>, 증상 없이 숨어 있음</td><td>드묾 — 중심성 비만, 보라색 선조, 근위부 근력 약화가 함께 보임</td></tr> <tr><td>첫 검사</td><td>혈당·당화혈색소</td><td>24시간 소변 유리 코르티솔, 저용량 덱사메타손 억제검사</td></tr> </tbody></table> 둘 다 감염과 고혈당을 일으킬 수 있지만, 쿠싱증후군은 눈에 띄는 신체 징후가 있을 때 검사한다. 징후 없이 반복되는 종기라면 먼저 혈당이다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "① 24시간 소변 유리 코르티솔은 체중 증가·중심성 비만·보라색 선조와 함께 피부 감염이 반복된다면 정답이 된다.\n② 갑상선자극호르몬은 체중 감소와 함께 더위를 못 참고 손떨림·빈맥이 두드러진다면 먼저 볼 검사가 되지만 피부 감염 소인은 아니다.\n③ 혈청 프로락틴은 유즙 분비·성욕 감퇴·시야 장애 같은 뇌하수체 종양 증상이 있다면 정답이 된다.\n⑤ 혈청 IgE 는 어릴 때부터 습진과 반복되는 「차가운」 포도알균 농양·폐렴이 있는 고IgE 증후군이 의심된다면 정답이 된다."
+   },
+   {
+    "k": "함정",
+    "v": "옹을 단순한 피부 감염으로만 보고 배농만 하는 것 — 성인의 크거나 반복되는 옹은 숨은 당뇨병을 확인해야 낫는다."
+   },
+   {
+    "k": "제작 가정",
+    "v": "원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). 원 그림 대장에 나이·성별이 없다 — 뒷목 옹이 흔한 중년 남성과 반복된 종기 병력을 가정했다. 답은 영상(옹) 소견으로 가린다 (가정한 정보: 56세 남자 · 작년에도 엉덩이에 종기가 두 번 생겼다)"
+   },
+   {
+    "k": "학습목표",
+    "v": "여러 배농구가 있는 넓은 화농성 경결을 옹으로 판독하고, 성인의 크거나 반복되는 옹은 배농·항생제와 함께 숨은 당뇨병을 확인하는 검사가 필요함을 안다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 134: Infections of the Skin, Muscles, and Soft Tissues · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 152: Staphylococcal Infections · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 415: Diabetes Mellitus: Diagnosis, Classification, and Pathophysiology ## 출처 Posterior cervical necrotising fasciitis: a multidisciplinary endeavour in surgery. J Surg Case Rep. 2023 Mar 23;2023(3):rjad127. doi: 10.1093/jscr/rjad127 (CC BY) — Figure 1 · CC BY · https://creativecommons.org/licenses/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "검사 선택",
+   "decision": "성인의 크거나 반복되는 옹은 숨은 당뇨병의 신호 — 배농·항생제와 함께 혈당·당화혈색소를 확인",
+   "rival": [
+    "A"
+   ],
+   "discriminator": "중심성 비만·보라색 선조 같은 쿠싱 징후가 없다 — 가장 흔한 소인인 당뇨병을 먼저 확인한다",
+   "steps": 2,
+   "chain": [
+    "영상: 넓은 자홍색 경결 위 여러 배농구와 고름 → 옹",
+    "성인의 큰 옹 + 스테로이드 노출 없음 → 가장 흔한 소인인 숨은 당뇨병 → 당화혈색소"
+   ],
+   "key": [
+    {
+     "item": "영상: 넓은 자홍색 경결과 여러 배농구, 고름",
+     "why": "옹 — 당뇨병이 대표적 소인",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "스테로이드나 면역억제제를 먹은 적은 없다",
+     "why": "약물에 의한 면역억제·고혈당 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "체온 38.3 ℃",
+     "why": "전신 증상 — 배농과 함께 항생제가 필요하다",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "작년에도 엉덩이에 종기가 두 번 생겼다",
+     "why": "가정한 배경 — 반복 감염은 소인을 찾을 이유를 더하지만 답은 옹 소견으로 정한다",
+     "also": []
+    },
+    {
+     "item": "건강검진을 받은 적이 없다",
+     "why": "진단되지 않은 질환이 있을 수 있다는 배경",
+     "also": []
+    }
+   ],
+   "summary": "뒷목의 여러 배농구를 가진 경결은 옹이다. 성인의 큰 옹은 숨은 당뇨병의 대표적 신호이므로 배농·항생제와 함께 당화혈색소를 확인한다.",
+   "switch": {
+    "choice": "A",
+    "condition": "혈당이 정상이고 중심성 비만과 보라색 선조가 있었다면 24시간 소변 유리 코르티솔"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0842.png",
+   "caption": "임상 사진, 뒤통수 아래 목 부위 — 출판된 증례 그림에서 한 부위만 잘라냄 (PMC Open Access Subset, CC BY — 보정 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
+   "alt": "CLINICAL_PHOTO 영상"
+  },
+  "attribution": {
+   "dataset": "PMC Open Access (PMC Article Datasets)",
+   "license": "CC BY",
+   "license_url": "https://creativecommons.org/licenses/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10036165/",
+   "asset_id": "PMC-PMC10036165_Figure1_neck",
+   "text": "Posterior cervical necrotising fasciitis: a multidisciplinary endeavour in surgery. J Surg Case Rep. 2023 Mar 23;2023(3):rjad127. doi: 10.1093/jscr/rjad127 (CC BY) — Figure 1"
+  },
+  "run_id": "20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "qid": "Q0012"
+ },
+ {
+  "id": "imaging-2026-0841",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "소아과",
+  "kmleTopic": "Pediatrics",
+  "track": "base",
+  "weakPoint": "",
+  "subject_file": "소아과",
+  "setSubject": "통합(KMLE 과목 배분 — 하루 세트의 영상 반쪽 16칸)",
+  "subtopic": "소아청소년 — 손을 짚고 넘어진 뒤 팔꿈치가 부은 아이",
+  "type": "소아청소년 — 손을 짚고 넘어진 뒤 팔꿈치가 부은 아이",
+  "modality": "XR_MSK",
+  "step": "",
+  "difficulty": 5,
+  "difficultyLabel": "최상",
+  "created": "2026-11-29",
+  "vignette": "9세 남아가 3시간 전 정글짐에서 떨어지며 팔을 편 채 손을 짚은 뒤 왼쪽 팔꿈치가 붓고 움직이지 못해 왔다. 다른 손상은 없다. 환자의 왼쪽 팔꿈치가 심하게 부어 있고 피부 상처는 없다. 왼쪽 요골동맥 맥박이 만져지지 않지만 손은 따뜻하고 분홍빛이며 모세혈관 재충전 시간은 2초이다. 엄지와 검지 끝을 맞대어 동그라미를 만들지 못한다. 전완을 수동적으로 움직여도 통증이 심해지지 않는다. 왼쪽 팔 단순 X선 측면 사진은 그림과 같다.",
+  "question": "가장 적절한 처치는?",
+  "options": [
+   "상완동맥 혈관조영술 후 수술 결정",
+   "장상지 석고 고정 후 다음 날 재평가",
+   "응급 상완동맥 탐색술",
+   "부목 고정 후 신경전도검사",
+   "응급 도수 정복과 경피 핀 고정"
+  ],
+  "answer": 5,
+  "explanationText": "- 정답 핵심: X선에서 <b>상완골 원위 과상부에 골절선과 골편</b>이 있고 원위 골편이 변위되어 있으며 팔꿈치 성장판이 열려 있다 — 소아의 <b>변위된 상완골 과상부 골절</b>이다. 요골맥박이 없지만 <b>손이 따뜻하고 분홍빛이며 모세혈관 재충전이 정상</b>(관류되는 맥박 없는 손)이고, 엄지·검지로 동그라미를 못 만드는 것은 <b>전골간신경 손상</b>이다. 맥박 소실은 대개 변위된 골편이 상완동맥을 누르거나 꺾어서 생기므로 <b>지체 없이 도수 정복과 경피 핀 고정</b>을 먼저 하고, 정복 뒤 관류를 다시 평가한다.\n- 원리: <b>과상부는 소아 팔꿈치에서 가장 약한 곳이다</b>: 팔을 편 채 넘어지면 팔꿈치가 과신전되며 얇은 과상부가 부러지고, 원위 골편이 뒤로 밀리면서 근위 골편 끝이 앞쪽의 상완동맥과 정중신경(전골간신경)을 찌르거나 꺾는다.<br> <b>「관류되는 맥박 없는 손」을 따로 보는 이유</b>: 팔꿈치 주위에는 곁순환이 풍부해, 상완동맥이 눌려 맥박이 없어도 손이 따뜻하고 분홍빛일 수 있다. 원인은 대개 골편에 의한 압박·연축이므로 혈관조영으로 시간을 쓰기보다 뼈를 제자리로 돌리는 것이 혈관을 푸는 가장 빠른 방법이다. 정복 뒤에도 손이 차고 창백하면(관류 없음) 그때 상완동맥을 탐색한다.<br> <b>석고만으로 두지 않는 이유</b>: 변위된 과상부 골절을 팔꿈치를 굽혀 석고로 유지하려면 많이 굽혀야 하는데, 부은 팔꿈치를 깊이 굽히면 혈류가 더 줄고 구획증후군 위험이 커진다. 핀으로 고정하면 덜 굽힌 자세로 둘 수 있다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">관류되는 맥박 없는 손 — 정답</th><th>관류 없는 손</th></tr></thead><tbody> <tr><td>손 상태</td><td><b>따뜻하고 분홍빛</b>, 재충전 정상</td><td>차갑고 창백, 재충전 지연</td></tr> <tr><td>의미</td><td>곁순환으로 관류 유지</td><td>사지 허혈</td></tr> <tr><td>처치</td><td>응급 <b>도수 정복·핀 고정</b> 뒤 재평가</td><td>응급 정복 + 관류가 안 돌아오면 즉시 상완동맥 탐색</td></tr> </tbody></table> 두 경우 모두 첫 단계는 정복이다. 혈관조영은 수술을 늦출 뿐이어서 처음부터 하지 않는다.\n- 오답 이유:\n  - ① 혈관조영술은 정복이 늦어질 뿐이며, 정복 뒤에도 관류가 애매하고 손상 위치를 확인해야 할 때라면 고려할 수 있다.\n  - ② 장상지 석고만은 변위가 없는 과상부 골절(제1형)이라면 정답이 되지만, 변위 골절을 깊이 굽혀 두면 혈류가 더 줄어든다.\n  - ③ 응급 상완동맥 탐색술은 정복·고정 뒤에도 손이 차고 창백해 관류가 돌아오지 않는다면 정답이 된다.\n  - ④ 신경전도검사는 정복 뒤 수개월이 지나도 전골간신경 마비가 회복되지 않는다면 그때 평가 방법이 된다.\n- 함정: 맥박이 없다는 것만 보고 혈관조영이나 혈관 탐색을 먼저 고르는 것 — 손이 따뜻하고 분홍빛이면 뼈를 먼저 맞추는 것이 혈관을 푸는 길이다.\n- 제작 가정: 원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). 데이터셋에 나이·성별이 없다 — 영상에서 팔꿈치 성장판이 열려 있고, 상완골 과상부 골절이 가장 흔한 학령기(5~10세) 남아를 가정했다. 답은 영상 소견과 신경혈관 진찰로 가린다 (가정한 정보: 9세 남아)\n- 학습목표: 소아 상완골 원위 과상부의 변위 골절을 판독하고, 손이 따뜻하고 분홍빛이면 요골맥박이 없어도 혈관조영보다 응급 도수 정복·경피 핀 고정이 먼저임을 안다\n- 근거·출처: Waters PM, Skaggs DL, Flynn JM, eds. Rockwood and Wilkins' Fractures in Children, 9th ed. Wolters Kluwer; 2020 · American Academy of Orthopaedic Surgeons. The treatment of pediatric supracondylar humerus fractures: evidence-based guideline and evidence report. 2011 · FracAtlas musculoskeletal radiograph dataset (figshare, CC BY 4.0). doi:10.6084/m9.figshare.22363012\n\n## 출처\n- FracAtlas (figshare, CC BY 4.0) · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "X선에서 <b>상완골 원위 과상부에 골절선과 골편</b>이 있고 원위 골편이 변위되어 있으며 팔꿈치 성장판이 열려 있다 — 소아의 <b>변위된 상완골 과상부 골절</b>이다. 요골맥박이 없지만 <b>손이 따뜻하고 분홍빛이며 모세혈관 재충전이 정상</b>(관류되는 맥박 없는 손)이고, 엄지·검지로 동그라미를 못 만드는 것은 <b>전골간신경 손상</b>이다. 맥박 소실은 대개 변위된 골편이 상완동맥을 누르거나 꺾어서 생기므로 <b>지체 없이 도수 정복과 경피 핀 고정</b>을 먼저 하고, 정복 뒤 관류를 다시 평가한다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>과상부는 소아 팔꿈치에서 가장 약한 곳이다</b>: 팔을 편 채 넘어지면 팔꿈치가 과신전되며 얇은 과상부가 부러지고, 원위 골편이 뒤로 밀리면서 근위 골편 끝이 앞쪽의 상완동맥과 정중신경(전골간신경)을 찌르거나 꺾는다.<br> <b>「관류되는 맥박 없는 손」을 따로 보는 이유</b>: 팔꿈치 주위에는 곁순환이 풍부해, 상완동맥이 눌려 맥박이 없어도 손이 따뜻하고 분홍빛일 수 있다. 원인은 대개 골편에 의한 압박·연축이므로 혈관조영으로 시간을 쓰기보다 뼈를 제자리로 돌리는 것이 혈관을 푸는 가장 빠른 방법이다. 정복 뒤에도 손이 차고 창백하면(관류 없음) 그때 상완동맥을 탐색한다.<br> <b>석고만으로 두지 않는 이유</b>: 변위된 과상부 골절을 팔꿈치를 굽혀 석고로 유지하려면 많이 굽혀야 하는데, 부은 팔꿈치를 깊이 굽히면 혈류가 더 줄고 구획증후군 위험이 커진다. 핀으로 고정하면 덜 굽힌 자세로 둘 수 있다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">관류되는 맥박 없는 손 — 정답</th><th>관류 없는 손</th></tr></thead><tbody> <tr><td>손 상태</td><td><b>따뜻하고 분홍빛</b>, 재충전 정상</td><td>차갑고 창백, 재충전 지연</td></tr> <tr><td>의미</td><td>곁순환으로 관류 유지</td><td>사지 허혈</td></tr> <tr><td>처치</td><td>응급 <b>도수 정복·핀 고정</b> 뒤 재평가</td><td>응급 정복 + 관류가 안 돌아오면 즉시 상완동맥 탐색</td></tr> </tbody></table> 두 경우 모두 첫 단계는 정복이다. 혈관조영은 수술을 늦출 뿐이어서 처음부터 하지 않는다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "① 혈관조영술은 정복이 늦어질 뿐이며, 정복 뒤에도 관류가 애매하고 손상 위치를 확인해야 할 때라면 고려할 수 있다.\n② 장상지 석고만은 변위가 없는 과상부 골절(제1형)이라면 정답이 되지만, 변위 골절을 깊이 굽혀 두면 혈류가 더 줄어든다.\n③ 응급 상완동맥 탐색술은 정복·고정 뒤에도 손이 차고 창백해 관류가 돌아오지 않는다면 정답이 된다.\n④ 신경전도검사는 정복 뒤 수개월이 지나도 전골간신경 마비가 회복되지 않는다면 그때 평가 방법이 된다."
+   },
+   {
+    "k": "함정",
+    "v": "맥박이 없다는 것만 보고 혈관조영이나 혈관 탐색을 먼저 고르는 것 — 손이 따뜻하고 분홍빛이면 뼈를 먼저 맞추는 것이 혈관을 푸는 길이다."
+   },
+   {
+    "k": "제작 가정",
+    "v": "원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). 데이터셋에 나이·성별이 없다 — 영상에서 팔꿈치 성장판이 열려 있고, 상완골 과상부 골절이 가장 흔한 학령기(5~10세) 남아를 가정했다. 답은 영상 소견과 신경혈관 진찰로 가린다 (가정한 정보: 9세 남아)"
+   },
+   {
+    "k": "학습목표",
+    "v": "소아 상완골 원위 과상부의 변위 골절을 판독하고, 손이 따뜻하고 분홍빛이면 요골맥박이 없어도 혈관조영보다 응급 도수 정복·경피 핀 고정이 먼저임을 안다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Waters PM, Skaggs DL, Flynn JM, eds. Rockwood and Wilkins' Fractures in Children, 9th ed. Wolters Kluwer; 2020 · American Academy of Orthopaedic Surgeons. The treatment of pediatric supracondylar humerus fractures: evidence-based guideline and evidence report. 2011 · FracAtlas musculoskeletal radiograph dataset (figshare, CC BY 4.0). doi:10.6084/m9.figshare.22363012 ## 출처 FracAtlas (figshare, CC BY 4.0) · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "다음 처치",
+   "decision": "변위된 소아 과상부 골절에서 맥박이 없어도 손이 따뜻하고 분홍빛이면 혈관 검사보다 응급 도수 정복·경피 핀 고정이 먼저",
+   "rival": [
+    "A"
+   ],
+   "discriminator": "손이 따뜻하고 분홍빛이며 재충전 2초 — 관류가 있어 혈관 평가로 정복을 늦출 이유가 없다",
+   "steps": 3,
+   "chain": [
+    "영상: 성장판 열린 팔꿈치의 상완골 원위 과상부 골절과 변위 → 변위된 과상부 골절",
+    "요골맥박 소실 + 손 따뜻·분홍·재충전 정상 → 관류되는 맥박 없는 손, 동그라미 못 만듦 → 전골간신경 손상",
+    "골편이 혈관을 누르는 것이 원인 → 응급 도수 정복·경피 핀 고정 후 관류 재평가"
+   ],
+   "key": [
+    {
+     "item": "영상: 상완골 원위 과상부의 골절선과 변위된 골편, 성장판 열림",
+     "why": "변위된 소아 과상부 골절",
+     "also": []
+    },
+    {
+     "item": "손은 따뜻하고 분홍빛이며 모세혈관 재충전 시간은 2초",
+     "why": "관류 유지 — 혈관 탐색·조영보다 정복이 먼저",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "전완을 수동적으로 움직여도 통증이 심해지지 않는다",
+     "why": "구획증후군 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "왼쪽 요골동맥 맥박이 만져지지 않지만",
+     "why": "응급 정복이 필요한 이유 — 골편의 압박",
+     "also": []
+    },
+    {
+     "item": "엄지와 검지 끝을 맞대어 동그라미를 만들지 못한다",
+     "why": "전골간신경 손상 — 대부분 정복 후 회복된다",
+     "also": []
+    }
+   ],
+   "background": [],
+   "summary": "변위된 소아 상완골 과상부 골절로 요골맥박이 없지만 손은 관류된다. 골편의 혈관 압박이 원인이므로 혈관 검사 없이 응급 도수 정복·경피 핀 고정을 먼저 한다.",
+   "switch": {
+    "choice": "C",
+    "condition": "정복·핀 고정 뒤에도 손이 차갑고 창백하며 재충전이 지연되면 즉시 상완동맥 탐색술"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0841.png",
+   "caption": "팔꿈치를 포함한 상지 측면 단순 X선, 원본 그대로 크기 조정만 (figshare, CC BY 4.0 — 크롭·보정 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
+   "alt": "XR_MSK 영상"
+  },
+  "attribution": {
+   "dataset": "FracAtlas: A Dataset for Fracture Classification, Localization and Segmentation",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://figshare.com/articles/dataset/The_dataset/22363012",
+   "asset_id": "FRACATLAS-IMG0002332",
+   "text": "FracAtlas (figshare, CC BY 4.0)"
+  },
+  "run_id": "20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "qid": "Q0011"
+ },
+ {
+  "id": "imaging-2026-0840",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "신장·비뇨기",
+  "kmleTopic": "Nephrology",
+  "track": "weak",
+  "weakPoint": "",
+  "subject_file": "신장·비뇨기",
+  "setSubject": "통합(KMLE 과목 배분 — 하루 세트의 영상 반쪽 16칸)",
+  "subtopic": "신장·비뇨 — 육안적 혈뇨와 옆구리 통증",
+  "type": "신장·비뇨 — 육안적 혈뇨와 옆구리 통증",
+  "modality": "CT",
+  "step": "",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-11-29",
+  "vignette": "62세 여자가 2주 전부터 소변이 붉고 왼쪽 옆구리가 묵직하다고 왔다. 체중이 석 달 사이 3 kg 줄었다. 흡연력은 20갑년이다. 혈압 142/86 mmHg, 체온 36.8 ℃ 이다. 혈색소 12.8 g/dL, 크레아티닌 0.9 mg/dL, 칼슘 9.4 mg/dL, 알칼리성 인산분해효소는 정상이다. 소변 배양은 음성이다. 복부 조영증강 CT 사진은 그림과 같다. 종괴는 장경 9 cm 이고 신정맥과 하대정맥에 혈전은 없으며 복부 림프절 비대도 없다. 흉부 CT 에서 결절은 없다.",
+  "question": "가장 적절한 치료는?",
+  "options": [
+   "근치적 신절제술",
+   "초음파 유도 경피 생검",
+   "부분 신절제술",
+   "수니티닙 투여",
+   "6개월 뒤 CT 추적"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답 핵심: CT 에서 <b>왼쪽 신장에서 바깥으로 자라는 크고(9 cm) 불균일하게 조영되는 고형 종괴</b>가 있고 내부에 조영되지 않는 괴사 부위가 있으며 지방은 보이지 않는다. 조영되는 고형 신장 종괴는 대부분 <b>신세포암</b>이다. 정맥 혈전·림프절·폐 전이가 없어 <b>국한된 T2 병기</b>다. 영상이 전형적인 큰 고형 종괴는 생검 결과와 관계없이 절제해야 하므로 생검이 치료를 바꾸지 않는다 — <b>근치적 신절제술</b>이 치료다. 반대쪽 신장과 신기능이 정상이라 한쪽 신장을 모두 떼어도 된다.\n- 원리: <b>신세포암은 영상으로 진단하고 수술로 치료하는 드문 암이다</b>: 조영증강 CT 에서 15~20 HU 이상 조영되는 고형 종괴는 지방이 없으면(혈관근지방종 제외) 대부분 악성이라, 다른 암처럼 조직 진단을 먼저 하지 않는다. 생검은 림프종·전이암·감염이 의심되거나, 수술하지 않고 감시·국소 소작을 하려 할 때 쓴다.<br> <b>부분 절제와 근치 절제의 경계</b>: 남은 신기능을 보존하는 것이 장기 생존에 유리하므로 작은 종괴(T1a, 4 cm 이하)는 부분 신절제가 표준이다. 종괴가 크고 신장 중심부까지 차지하면 부분 절제가 기술적으로 어렵고 재발 위험이 커서 근치적 신절제를 한다.<br> <b>전신 치료의 자리</b>: 신세포암은 기존 항암화학요법에 잘 듣지 않아 전이가 있을 때 면역관문억제제·VEGF 표적치료제를 쓴다. 국한된 병에서는 수술이 완치 기회다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">근치적 신절제술 — 정답</th><th>부분 신절제술</th></tr></thead><tbody> <tr><td>크기·위치</td><td><b>7 cm 초과</b>, 중심부 침범</td><td><b>4 cm 이하</b>(T1a), 바깥쪽</td></tr> <tr><td>반대쪽 신장</td><td>정상</td><td>단일 신장·만성콩팥병이면 더 큰 종괴도 시도</td></tr> <tr><td>목표</td><td>종양 완전 제거</td><td>종양 제거 + 신기능 보존</td></tr> </tbody></table> 크기와 반대쪽 신기능이 절제 범위를 정한다. 작으면 부분, 크고 반대쪽이 건강하면 근치다.\n- 오답 이유:\n  - ② 경피 생검은 림프종·전이암이 의심되거나 고령·동반질환으로 수술 대신 감시나 소작을 고려하는 작은 종괴라면 정답이 된다.\n  - ③ 부분 신절제술은 종괴가 4 cm 이하로 작거나 단일 신장·만성콩팥병이라 신기능 보존이 중요하다면 정답이 된다.\n  - ④ 수니티닙 같은 표적치료제는 폐·뼈 등 원격 전이가 있는 진행성 신세포암이라면 전신 치료로 선택된다.\n  - ⑤ CT 추적은 2 cm 미만의 작은 종괴를 가진 고령·고위험 환자처럼 수술 위험이 이득보다 크다면 정답이 된다.\n- 함정: 암이니 조직 확인이 먼저라며 생검을 고르는 것 — 전형적인 큰 고형 신장 종괴는 생검이 치료를 바꾸지 않아 바로 절제한다.\n- 학습목표: 조영증강 CT 의 불균일하게 조영되는 큰 고형 신장 종괴를 신세포암으로 판단하고, 전이 없는 큰(T2) 종괴는 생검 없이 근치적 신절제술로 치료함을 안다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 90: Renal Cell Carcinoma · Campbell SC, Clark PE, Chang SS, et al. Renal mass and localized renal cancer: evaluation, management, and follow-up: AUA guideline: part I. J Urol. 2021;206(2):199-208\n\n## 출처\n- The Cancer Imaging Archive (CC BY 3.0) · KiTS-00012 · Creative Commons Attribution 3.0 Unported · https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "CT 에서 <b>왼쪽 신장에서 바깥으로 자라는 크고(9 cm) 불균일하게 조영되는 고형 종괴</b>가 있고 내부에 조영되지 않는 괴사 부위가 있으며 지방은 보이지 않는다. 조영되는 고형 신장 종괴는 대부분 <b>신세포암</b>이다. 정맥 혈전·림프절·폐 전이가 없어 <b>국한된 T2 병기</b>다. 영상이 전형적인 큰 고형 종괴는 생검 결과와 관계없이 절제해야 하므로 생검이 치료를 바꾸지 않는다 — <b>근치적 신절제술</b>이 치료다. 반대쪽 신장과 신기능이 정상이라 한쪽 신장을 모두 떼어도 된다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>신세포암은 영상으로 진단하고 수술로 치료하는 드문 암이다</b>: 조영증강 CT 에서 15~20 HU 이상 조영되는 고형 종괴는 지방이 없으면(혈관근지방종 제외) 대부분 악성이라, 다른 암처럼 조직 진단을 먼저 하지 않는다. 생검은 림프종·전이암·감염이 의심되거나, 수술하지 않고 감시·국소 소작을 하려 할 때 쓴다.<br> <b>부분 절제와 근치 절제의 경계</b>: 남은 신기능을 보존하는 것이 장기 생존에 유리하므로 작은 종괴(T1a, 4 cm 이하)는 부분 신절제가 표준이다. 종괴가 크고 신장 중심부까지 차지하면 부분 절제가 기술적으로 어렵고 재발 위험이 커서 근치적 신절제를 한다.<br> <b>전신 치료의 자리</b>: 신세포암은 기존 항암화학요법에 잘 듣지 않아 전이가 있을 때 면역관문억제제·VEGF 표적치료제를 쓴다. 국한된 병에서는 수술이 완치 기회다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">근치적 신절제술 — 정답</th><th>부분 신절제술</th></tr></thead><tbody> <tr><td>크기·위치</td><td><b>7 cm 초과</b>, 중심부 침범</td><td><b>4 cm 이하</b>(T1a), 바깥쪽</td></tr> <tr><td>반대쪽 신장</td><td>정상</td><td>단일 신장·만성콩팥병이면 더 큰 종괴도 시도</td></tr> <tr><td>목표</td><td>종양 완전 제거</td><td>종양 제거 + 신기능 보존</td></tr> </tbody></table> 크기와 반대쪽 신기능이 절제 범위를 정한다. 작으면 부분, 크고 반대쪽이 건강하면 근치다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "② 경피 생검은 림프종·전이암이 의심되거나 고령·동반질환으로 수술 대신 감시나 소작을 고려하는 작은 종괴라면 정답이 된다.\n③ 부분 신절제술은 종괴가 4 cm 이하로 작거나 단일 신장·만성콩팥병이라 신기능 보존이 중요하다면 정답이 된다.\n④ 수니티닙 같은 표적치료제는 폐·뼈 등 원격 전이가 있는 진행성 신세포암이라면 전신 치료로 선택된다.\n⑤ CT 추적은 2 cm 미만의 작은 종괴를 가진 고령·고위험 환자처럼 수술 위험이 이득보다 크다면 정답이 된다."
+   },
+   {
+    "k": "함정",
+    "v": "암이니 조직 확인이 먼저라며 생검을 고르는 것 — 전형적인 큰 고형 신장 종괴는 생검이 치료를 바꾸지 않아 바로 절제한다."
+   },
+   {
+    "k": "학습목표",
+    "v": "조영증강 CT 의 불균일하게 조영되는 큰 고형 신장 종괴를 신세포암으로 판단하고, 전이 없는 큰(T2) 종괴는 생검 없이 근치적 신절제술로 치료함을 안다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 90: Renal Cell Carcinoma · Campbell SC, Clark PE, Chang SS, et al. Renal mass and localized renal cancer: evaluation, management, and follow-up: AUA guideline: part I. J Urol. 2021;206(2):199-208 ## 출처 The Cancer Imaging Archive (CC BY 3.0) · KiTS-00012 · Creative Commons Attribution 3.0 Unported · https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "조영되는 9 cm 고형 신장 종괴에 전이·정맥 혈전이 없고 반대쪽 신장이 정상이면 국한된 신세포암 — 생검 없이 근치적 신절제술",
+   "rival": [
+    "B"
+   ],
+   "discriminator": "영상이 전형적이고 어차피 절제할 종괴다 — 생검 결과가 치료를 바꾸지 않는다",
+   "steps": 3,
+   "chain": [
+    "영상: 왼쪽 신장의 큰 불균일 조영 고형 종괴(괴사, 지방 없음) → 신세포암",
+    "정맥 혈전·림프절·폐 결절 없음 → 국한된 T2 병기",
+    "7 cm 초과 + 반대쪽 신장·신기능 정상 → 근치적 신절제술"
+   ],
+   "key": [
+    {
+     "item": "영상: 왼쪽 신장의 큰 불균일 조영 고형 종괴, 내부 괴사",
+     "why": "신세포암의 CT 소견",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "흉부 CT 에서 결절은 없다",
+     "why": "원격 전이 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "소변 배양은 음성",
+     "why": "신장 농양·감염 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "장경 9 cm",
+     "why": "부분 절제가 아니라 근치 절제의 크기",
+     "also": []
+    },
+    {
+     "item": "신정맥과 하대정맥에 혈전은 없으며 복부 림프절 비대도 없다",
+     "why": "국한된 병기 — 수술로 완치를 노린다",
+     "also": []
+    },
+    {
+     "item": "크레아티닌 0.9 mg/dL",
+     "why": "신기능 정상 — 한쪽 신장을 모두 떼어도 된다",
+     "also": []
+    }
+   ],
+   "background": [],
+   "summary": "조영되는 9 cm 고형 신장 종괴는 신세포암이고 전이·정맥 혈전이 없다. 크기가 크고 반대쪽 신기능이 정상이라 생검 없이 근치적 신절제술을 한다.",
+   "switch": {
+    "choice": "C",
+    "condition": "같은 종괴가 3 cm 로 신장 바깥쪽에 있었다면 부분 신절제술"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0840.png",
+   "caption": "조영증강 복부 CT 동맥기 축상면 1장, 연부조직 창, 표준 표시 방향 (TCIA, CC BY 3.0 — 크롭·보정·분할 표시 없음)",
+   "alt": "CT 영상"
+  },
+  "attribution": {
+   "dataset": "TCIA C4KC-KiTS (KiTS19 신장 종양 — 수술 전 조영 CT + 신장·종양 분할 + 수술 병리)",
+   "license": "Creative Commons Attribution 3.0 Unported",
+   "license_url": "https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/",
+   "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.14519.5.2.1.6919.4624.187059680546581923288391608524",
+   "asset_id": "TCIA-KITS-00012_56813447",
+   "text": "The Cancer Imaging Archive (CC BY 3.0) · KiTS-00012"
+  },
+  "run_id": "20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "qid": "Q0010"
+ },
+ {
+  "id": "imaging-2026-0839",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "감염",
+  "kmleTopic": "Infectious Disease",
+  "track": "weak",
+  "weakPoint": "",
+  "subject_file": "감염",
+  "setSubject": "통합(KMLE 과목 배분 — 하루 세트의 영상 반쪽 16칸)",
+  "subtopic": "감염 — 당뇨병이 있는 성인의 전신 수포",
+  "type": "감염 — 당뇨병이 있는 성인의 전신 수포",
+  "modality": "CLINICAL_PHOTO",
+  "step": "",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-11-29",
+  "vignette": "44세 남자가 이틀 전부터 열이 나고 몸통에서 시작해 얼굴과 팔다리로 퍼지는 가려운 발진으로 왔다. 제2형 당뇨병으로 메트포르민을 먹고 있고 당화혈색소는 7.2 % 이다. 어릴 때 수두를 앓았는지 모른다. 2주 전 조카가 비슷한 발진을 앓았다. 혈압 124/78 mmHg, 맥박 92회/분, 호흡 16회/분, 체온 38.2 ℃, 산소포화도 98 % 이다. 기침과 숨참은 없고 흉부 X선은 정상이다. 의식은 명료하다. 몸통 피부 사진은 그림과 같다.",
+  "question": "가장 적절한 치료는?",
+  "options": [
+   "발라시클로비르 경구 투여",
+   "아시클로비르 정맥 투여",
+   "세팔렉신 경구 투여",
+   "프레드니솔론 경구 투여",
+   "수두 생백신 접종"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답 핵심: 몸통에 <b>붉은 구진, 가운데가 오목한(배꼽 모양) 수포, 농포, 딱지가 서로 다른 시기로 한꺼번에</b> 있다 — 여러 시기의 병변이 섞여 있는 것은 <b>수두</b>의 특징이다. 2주 전 조카의 발진(잠복기 10~21일), 몸통에서 시작해 퍼지는 분포도 맞다. 성인 수두는 소아보다 폐렴 등 합병증이 많아 <b>발진 24~72시간 안에 항바이러스제</b>를 준다. 이 환자는 <b>산소포화도 98 %·흉부 X선 정상·의식 명료</b>로 합병증이 없고 면역저하가 아니므로 <b>경구 발라시클로비르</b>(또는 아시클로비르)로 충분하다.\n- 원리: <b>수두 발진은 바이러스혈증이 파도처럼 반복되며 생긴다</b>: 호흡기로 들어온 바이러스가 림프조직에서 늘어 두 차례 바이러스혈증을 일으키고, 그때마다 피부에 새 병변이 생긴다. 그래서 같은 부위에 구진 → 수포 → 농포 → 딱지가 다른 시기로 공존한다. 천연두는 모든 병변이 같은 시기라는 점이 정반대다.<br> <b>성인에서 치료하는 이유</b>: 성인은 세포성 면역 반응이 강해 폐렴(수두 폐렴)·간염·뇌염 같은 합병증이 소아보다 훨씬 흔하다. 아시클로비르는 바이러스 DNA 중합효소를 막아 새 병변 생성과 합병증을 줄이며, 바이러스가 증식하는 초기(발진 24~72시간)에 줄수록 효과가 크다.<br> <b>경구와 정맥의 경계</b>: 폐렴·뇌염 같은 내장 침범이나 면역저하(항암·장기이식·고용량 스테로이드)가 있으면 정맥 아시클로비르, 그렇지 않으면 생체이용률이 좋은 경구 발라시클로비르로 충분하다. 조절되는 당뇨병만으로 면역저하로 분류하지 않는다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">경구 발라시클로비르 — 정답</th><th>정맥 아시클로비르</th></tr></thead><tbody> <tr><td>대상</td><td>합병증 없는 성인·청소년 수두</td><td><b>수두 폐렴·뇌염</b>, 면역저하, 임신 중 중증</td></tr> <tr><td>이 환자</td><td>산소포화도 98 %, X선 정상, 의식 명료</td><td>해당 없음</td></tr> <tr><td>목표</td><td>병변 기간·합병증 감소</td><td>내장 침범 치료</td></tr> </tbody></table> 기침·저산소·흉부 음영이 생기면 같은 환자라도 즉시 입원해 정맥 아시클로비르로 바꾼다.\n- 오답 이유:\n  - ② 정맥 아시클로비르는 기침·저산소혈증과 흉부 X선 결절 음영이 있는 수두 폐렴이거나 면역저하 환자라면 정답이 된다.\n  - ③ 세팔렉신은 병변 주위가 넓게 붉고 아픈 이차 세균성 피부 감염(농가진·봉와직염)이 동반되었다면 추가할 약이다.\n  - ④ 프레드니솔론은 수두를 퍼뜨리고 중증화시킬 수 있어, 수두가 아닌 접촉피부염처럼 염증성 발진이라면 쓸 수 있다.\n  - ⑤ 수두 생백신은 노출 후 3~5일 안에 아직 발병하지 않은 면역 없는 사람이라면 노출 후 예방으로 정답이 된다.\n- 함정: 당뇨병을 면역저하로 보고 정맥 치료를 고르는 것 — 합병증이 없고 조절되는 당뇨병이면 경구 항바이러스제로 충분하다.\n- 학습목표: 여러 시기의 구진·배꼽 모양 수포·농포·딱지가 함께 있는 발진을 수두로 판독하고, 합병증 없는 성인 수두는 발진 24~72시간 안에 경구 항바이러스제로 치료함을 안다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 198: Varicella-Zoster Virus Infections · Centers for Disease Control and Prevention. Clinical overview of chickenpox (varicella). 2024\n\n## 출처\n- Primary Varicella in an Adult Patient With Diabetes. Cureus. 2025 Sep 26;17(9):e93301. doi: 10.7759/cureus.93301 (CC BY) — Figure 4 · CC BY · https://creativecommons.org/licenses/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "몸통에 <b>붉은 구진, 가운데가 오목한(배꼽 모양) 수포, 농포, 딱지가 서로 다른 시기로 한꺼번에</b> 있다 — 여러 시기의 병변이 섞여 있는 것은 <b>수두</b>의 특징이다. 2주 전 조카의 발진(잠복기 10~21일), 몸통에서 시작해 퍼지는 분포도 맞다. 성인 수두는 소아보다 폐렴 등 합병증이 많아 <b>발진 24~72시간 안에 항바이러스제</b>를 준다. 이 환자는 <b>산소포화도 98 %·흉부 X선 정상·의식 명료</b>로 합병증이 없고 면역저하가 아니므로 <b>경구 발라시클로비르</b>(또는 아시클로비르)로 충분하다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>수두 발진은 바이러스혈증이 파도처럼 반복되며 생긴다</b>: 호흡기로 들어온 바이러스가 림프조직에서 늘어 두 차례 바이러스혈증을 일으키고, 그때마다 피부에 새 병변이 생긴다. 그래서 같은 부위에 구진 → 수포 → 농포 → 딱지가 다른 시기로 공존한다. 천연두는 모든 병변이 같은 시기라는 점이 정반대다.<br> <b>성인에서 치료하는 이유</b>: 성인은 세포성 면역 반응이 강해 폐렴(수두 폐렴)·간염·뇌염 같은 합병증이 소아보다 훨씬 흔하다. 아시클로비르는 바이러스 DNA 중합효소를 막아 새 병변 생성과 합병증을 줄이며, 바이러스가 증식하는 초기(발진 24~72시간)에 줄수록 효과가 크다.<br> <b>경구와 정맥의 경계</b>: 폐렴·뇌염 같은 내장 침범이나 면역저하(항암·장기이식·고용량 스테로이드)가 있으면 정맥 아시클로비르, 그렇지 않으면 생체이용률이 좋은 경구 발라시클로비르로 충분하다. 조절되는 당뇨병만으로 면역저하로 분류하지 않는다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">경구 발라시클로비르 — 정답</th><th>정맥 아시클로비르</th></tr></thead><tbody> <tr><td>대상</td><td>합병증 없는 성인·청소년 수두</td><td><b>수두 폐렴·뇌염</b>, 면역저하, 임신 중 중증</td></tr> <tr><td>이 환자</td><td>산소포화도 98 %, X선 정상, 의식 명료</td><td>해당 없음</td></tr> <tr><td>목표</td><td>병변 기간·합병증 감소</td><td>내장 침범 치료</td></tr> </tbody></table> 기침·저산소·흉부 음영이 생기면 같은 환자라도 즉시 입원해 정맥 아시클로비르로 바꾼다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "② 정맥 아시클로비르는 기침·저산소혈증과 흉부 X선 결절 음영이 있는 수두 폐렴이거나 면역저하 환자라면 정답이 된다.\n③ 세팔렉신은 병변 주위가 넓게 붉고 아픈 이차 세균성 피부 감염(농가진·봉와직염)이 동반되었다면 추가할 약이다.\n④ 프레드니솔론은 수두를 퍼뜨리고 중증화시킬 수 있어, 수두가 아닌 접촉피부염처럼 염증성 발진이라면 쓸 수 있다.\n⑤ 수두 생백신은 노출 후 3~5일 안에 아직 발병하지 않은 면역 없는 사람이라면 노출 후 예방으로 정답이 된다."
+   },
+   {
+    "k": "함정",
+    "v": "당뇨병을 면역저하로 보고 정맥 치료를 고르는 것 — 합병증이 없고 조절되는 당뇨병이면 경구 항바이러스제로 충분하다."
+   },
+   {
+    "k": "학습목표",
+    "v": "여러 시기의 구진·배꼽 모양 수포·농포·딱지가 함께 있는 발진을 수두로 판독하고, 합병증 없는 성인 수두는 발진 24~72시간 안에 경구 항바이러스제로 치료함을 안다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 198: Varicella-Zoster Virus Infections · Centers for Disease Control and Prevention. Clinical overview of chickenpox (varicella). 2024 ## 출처 Primary Varicella in an Adult Patient With Diabetes. Cureus. 2025 Sep 26;17(9):e93301. doi: 10.7759/cureus.93301 (CC BY) — Figure 4 · CC BY · https://creativecommons.org/licenses/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "여러 시기 병변이 공존하는 성인 수두는 합병증·면역저하가 없으면 발진 24~72시간 안에 경구 항바이러스제",
+   "rival": [
+    "B"
+   ],
+   "discriminator": "산소포화도 98 %·흉부 X선 정상·의식 명료 — 내장 침범이 없어 정맥 치료가 필요 없다",
+   "steps": 3,
+   "chain": [
+    "영상: 구진·배꼽 모양 수포·농포·딱지가 다른 시기로 공존 → 수두",
+    "성인 + 발진 이틀째 → 항바이러스제 대상",
+    "폐렴·뇌염 없음 + 면역저하 아님 → 경구 발라시클로비르"
+   ],
+   "key": [
+    {
+     "item": "영상: 구진·배꼽 모양 수포·농포·딱지가 서로 다른 시기로 공존",
+     "why": "수두의 특징",
+     "also": []
+    },
+    {
+     "item": "2주 전 조카가 비슷한 발진을 앓았다",
+     "why": "잠복기(10~21일)에 맞는 노출",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "산소포화도 98 %",
+     "why": "수두 폐렴 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "흉부 X선은 정상",
+     "why": "수두 폐렴 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "이틀 전부터",
+     "why": "발진 72시간 안 — 항바이러스제 효과가 있는 시기",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "당화혈색소는 7.2 %",
+     "why": "조절되는 당뇨병 — 면역저하로 분류하지 않는다",
+     "also": []
+    }
+   ],
+   "summary": "여러 시기 병변이 공존하는 발진과 노출력은 수두다. 성인이라 발진 72시간 안에 항바이러스제를 주며, 폐렴·뇌염·면역저하가 없으므로 경구 발라시클로비르로 충분하다.",
+   "switch": {
+    "choice": "B",
+    "condition": "발진 사흘째 기침과 산소포화도 90 %, 흉부 X선에 양측 결절 음영이 생기면 입원해 정맥 아시클로비르"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0839.jpg",
+   "caption": "임상 사진 — 출판된 증례 그림 한 컷 그대로 (PMC Open Access Subset, CC BY — 크롭·보정 없음)",
+   "alt": "CLINICAL_PHOTO 영상"
+  },
+  "attribution": {
+   "dataset": "PMC Open Access (PMC Article Datasets)",
+   "license": "CC BY",
+   "license_url": "https://creativecommons.org/licenses/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12554347/",
+   "asset_id": "PMC-PMC12554347_Figure4",
+   "text": "Primary Varicella in an Adult Patient With Diabetes. Cureus. 2025 Sep 26;17(9):e93301. doi: 10.7759/cureus.93301 (CC BY) — Figure 4"
+  },
+  "run_id": "20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "qid": "Q0009"
+ },
+ {
+  "id": "imaging-2026-0838",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "혈액·종양",
+  "kmleTopic": "Hematology",
+  "track": "base",
+  "weakPoint": "",
+  "subject_file": "혈액·종양",
+  "setSubject": "통합(KMLE 과목 배분 — 하루 세트의 영상 반쪽 16칸)",
+  "subtopic": "혈액·종양 — 발열·의식 혼란과 혈소판감소",
+  "type": "혈액·종양 — 발열·의식 혼란과 혈소판감소",
+  "modality": "BLOOD_SMEAR",
+  "step": "",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-11-29",
+  "vignette": "38세 여자가 사흘 전부터 열이 나고 오늘 아침부터 말이 어눌하고 엉뚱한 말을 해서 왔다. 다리에 붉은 점이 생겼다. 최근 설사는 없었다. 혈압 132/80 mmHg, 맥박 104회/분, 체온 38.0 ℃ 이다. 혈색소 8.2 g/dL, 혈소판 14,000/mm³, 망상적혈구 6 %, 젖산탈수소효소 1,240 U/L, 합토글로빈 측정 하한 미만, 간접 빌리루빈 2.6 mg/dL, 크레아티닌 1.3 mg/dL 이다. 프로트롬빈 시간과 활성화부분트롬보플라스틴 시간은 정상이다. 직접 항글로불린 검사는 음성이다. ADAMTS13 활성도 검사를 보냈다. 말초혈액도말 사진은 그림과 같다.",
+  "question": "가장 적절한 치료는?",
+  "options": [
+   "정맥 면역글로불린",
+   "혈액투석",
+   "헤파린 정맥 주사",
+   "혈장교환",
+   "혈소판 수혈"
+  ],
+  "answer": 4,
+  "explanationText": "- 정답 핵심: 말초혈액도말에서 <b>투구 모양·조각난 적혈구(분열적혈구)</b>가 여러 개 보이고 혈소판이 거의 없다 — <b>미세혈관병성 용혈</b>이다. 망상적혈구 증가·LDH 상승·합토글로빈 소실·간접 빌리루빈 상승은 용혈, <b>직접 항글로불린 음성</b>은 자가면역 용혈이 아님을, <b>PT·aPTT 정상</b>은 파종혈관내응고가 아님을 보여 준다. 혈소판감소 + 미세혈관병성 용혈 + <b>신경 증상·발열</b>은 <b>혈전성 혈소판감소자색반병</b>이고, 치료하지 않으면 사망률이 90 %에 이르므로 <b>ADAMTS13 결과를 기다리지 않고 즉시 혈장교환</b>(+ 글루코코르티코이드)을 시작한다.\n- 원리: <b>ADAMTS13 이 없으면 혈소판이 엉긴다</b>: 혈관내피에서 나오는 폰빌레브란트인자는 매우 큰 다량체로 분비되고, ADAMTS13 이 이를 잘라 작게 만든다. 자가항체로 ADAMTS13 이 막히면 초거대 다량체가 남아 미세혈관에서 혈소판을 붙잡아 혈전을 만든다 — 혈소판이 소모되어 줄고, 좁아진 혈관을 지나던 적혈구가 찢겨 분열적혈구가 된다.<br> <b>혈장교환이 듣는 이유</b>: 환자 혈장을 빼면서 자가항체와 초거대 다량체를 제거하고, 공여 혈장으로 정상 ADAMTS13 을 채워 준다. 글루코코르티코이드·리툭시맙·카플라시주맙은 항체 생성과 혈소판 결합을 더 줄인다.<br> <b>혈소판 수혈을 피하는 이유</b>: 혈소판이 낮은 원인은 생성 부족이 아니라 소모다. 수혈한 혈소판은 미세혈전의 재료가 되어 신경·심장 허혈을 악화시킬 수 있어 생명을 위협하는 출혈이 없으면 주지 않는다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">혈전성 혈소판감소자색반병 — 정답</th><th>파종혈관내응고</th></tr></thead><tbody> <tr><td>분열적혈구</td><td>있음</td><td>있을 수 있음</td></tr> <tr><td>PT·aPTT·피브리노겐</td><td><b>정상</b></td><td>연장, 피브리노겐 감소</td></tr> <tr><td>기전</td><td>ADAMTS13 결핍 → 혈소판 혈전</td><td>응고계 전신 활성화(패혈증·외상·산과)</td></tr> <tr><td>치료</td><td>즉시 혈장교환</td><td>원인 치료, 필요 시 혈액 성분 보충</td></tr> </tbody></table> 분열적혈구와 혈소판감소가 같아도 응고 검사가 정상이면 혈소판 혈전 질환이고, 응고 검사가 비정상이면 파종혈관내응고다.\n- 오답 이유:\n  - ① 정맥 면역글로불린은 도말에 분열적혈구가 없고 혈소판만 줄어든 면역혈소판감소증에서 출혈이 심하다면 정답이 된다.\n  - ② 혈액투석은 설사 뒤 신부전이 주된 소견인 용혈요독증후군에서 요독증·고칼륨혈증·무뇨가 있다면 필요하다.\n  - ③ 헤파린은 응고 검사가 연장되고 혈전이 주된 문제인 일부 파종혈관내응고라면 고려하지만, 혈소판 혈전 질환의 치료가 아니다.\n  - ⑤ 혈소판 수혈은 생성 부족으로 인한 혈소판감소에서 출혈이 있거나 시술이 필요하다면 정답이 되지만, 여기서는 혈전을 악화시킨다.\n- 함정: 혈소판이 1만대라 혈소판 수혈을 고르는 것 — 소모성 혈소판감소에서 수혈은 혈전의 재료가 된다. ADAMTS13 결과를 기다리지도 않는다.\n- 제작 가정: 원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). 이 그림은 비정형 용혈요독증후군 증례에서 왔지만 영상 자체는 분열적혈구 소견만 보여 준다 — 같은 소견이 가장 흔히 문제 되는 혈전성 혈소판감소자색반병의 호발군(젊은 성인 여성)과 임상 자료를 가정했다. 답은 분열적혈구와 검사 조합으로 가린다 (가정한 정보: 38세 여자)\n- 학습목표: 말초혈액도말의 분열적혈구를 미세혈관병성 용혈로 판독하고, 혈소판감소·신경 증상이 동반되면 혈전성 혈소판감소자색반병을 의심해 결과를 기다리지 않고 혈장교환을 시작함을 안다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 120: Disorders of Platelets and Vessel Wall · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 105: Hemolytic Anemias · Zheng XL, Vesely SK, Cataland SR, et al. ISTH guidelines for treatment of thrombotic thrombocytopenic purpura. J Thromb Haemost. 2020;18(10):2496-2502\n\n## 출처\n- Atypical Hemolytic Uremic Syndrome With Hypocellular Bone Marrow: A Report of a Rare Case. Cureus. 2026 Jun 29;18(6):e111698. doi: 10.7759/cureus.111698 (CC BY) — Figure 1 · CC BY · https://creativecommons.org/licenses/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "말초혈액도말에서 <b>투구 모양·조각난 적혈구(분열적혈구)</b>가 여러 개 보이고 혈소판이 거의 없다 — <b>미세혈관병성 용혈</b>이다. 망상적혈구 증가·LDH 상승·합토글로빈 소실·간접 빌리루빈 상승은 용혈, <b>직접 항글로불린 음성</b>은 자가면역 용혈이 아님을, <b>PT·aPTT 정상</b>은 파종혈관내응고가 아님을 보여 준다. 혈소판감소 + 미세혈관병성 용혈 + <b>신경 증상·발열</b>은 <b>혈전성 혈소판감소자색반병</b>이고, 치료하지 않으면 사망률이 90 %에 이르므로 <b>ADAMTS13 결과를 기다리지 않고 즉시 혈장교환</b>(+ 글루코코르티코이드)을 시작한다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>ADAMTS13 이 없으면 혈소판이 엉긴다</b>: 혈관내피에서 나오는 폰빌레브란트인자는 매우 큰 다량체로 분비되고, ADAMTS13 이 이를 잘라 작게 만든다. 자가항체로 ADAMTS13 이 막히면 초거대 다량체가 남아 미세혈관에서 혈소판을 붙잡아 혈전을 만든다 — 혈소판이 소모되어 줄고, 좁아진 혈관을 지나던 적혈구가 찢겨 분열적혈구가 된다.<br> <b>혈장교환이 듣는 이유</b>: 환자 혈장을 빼면서 자가항체와 초거대 다량체를 제거하고, 공여 혈장으로 정상 ADAMTS13 을 채워 준다. 글루코코르티코이드·리툭시맙·카플라시주맙은 항체 생성과 혈소판 결합을 더 줄인다.<br> <b>혈소판 수혈을 피하는 이유</b>: 혈소판이 낮은 원인은 생성 부족이 아니라 소모다. 수혈한 혈소판은 미세혈전의 재료가 되어 신경·심장 허혈을 악화시킬 수 있어 생명을 위협하는 출혈이 없으면 주지 않는다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">혈전성 혈소판감소자색반병 — 정답</th><th>파종혈관내응고</th></tr></thead><tbody> <tr><td>분열적혈구</td><td>있음</td><td>있을 수 있음</td></tr> <tr><td>PT·aPTT·피브리노겐</td><td><b>정상</b></td><td>연장, 피브리노겐 감소</td></tr> <tr><td>기전</td><td>ADAMTS13 결핍 → 혈소판 혈전</td><td>응고계 전신 활성화(패혈증·외상·산과)</td></tr> <tr><td>치료</td><td>즉시 혈장교환</td><td>원인 치료, 필요 시 혈액 성분 보충</td></tr> </tbody></table> 분열적혈구와 혈소판감소가 같아도 응고 검사가 정상이면 혈소판 혈전 질환이고, 응고 검사가 비정상이면 파종혈관내응고다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "① 정맥 면역글로불린은 도말에 분열적혈구가 없고 혈소판만 줄어든 면역혈소판감소증에서 출혈이 심하다면 정답이 된다.\n② 혈액투석은 설사 뒤 신부전이 주된 소견인 용혈요독증후군에서 요독증·고칼륨혈증·무뇨가 있다면 필요하다.\n③ 헤파린은 응고 검사가 연장되고 혈전이 주된 문제인 일부 파종혈관내응고라면 고려하지만, 혈소판 혈전 질환의 치료가 아니다.\n⑤ 혈소판 수혈은 생성 부족으로 인한 혈소판감소에서 출혈이 있거나 시술이 필요하다면 정답이 되지만, 여기서는 혈전을 악화시킨다."
+   },
+   {
+    "k": "함정",
+    "v": "혈소판이 1만대라 혈소판 수혈을 고르는 것 — 소모성 혈소판감소에서 수혈은 혈전의 재료가 된다. ADAMTS13 결과를 기다리지도 않는다."
+   },
+   {
+    "k": "제작 가정",
+    "v": "원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). 이 그림은 비정형 용혈요독증후군 증례에서 왔지만 영상 자체는 분열적혈구 소견만 보여 준다 — 같은 소견이 가장 흔히 문제 되는 혈전성 혈소판감소자색반병의 호발군(젊은 성인 여성)과 임상 자료를 가정했다. 답은 분열적혈구와 검사 조합으로 가린다 (가정한 정보: 38세 여자)"
+   },
+   {
+    "k": "학습목표",
+    "v": "말초혈액도말의 분열적혈구를 미세혈관병성 용혈로 판독하고, 혈소판감소·신경 증상이 동반되면 혈전성 혈소판감소자색반병을 의심해 결과를 기다리지 않고 혈장교환을 시작함을 안다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 120: Disorders of Platelets and Vessel Wall · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 105: Hemolytic Anemias · Zheng XL, Vesely SK, Cataland SR, et al. ISTH guidelines for treatment of thrombotic thrombocytopenic purpura. J Thromb Haemost. 2020;18(10):2496-2502 ## 출처 Atypical Hemolytic Uremic Syndrome With Hypocellular Bone Marrow: A Report of a Rare Case. Cureus. 2026 Jun 29;18(6):e111698. doi: 10.7759/cureus.111698 (CC BY) — Figure 1 · CC BY · https://creativecommons.org/licenses/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "분열적혈구가 있는 미세혈관병성 용혈과 혈소판감소, 신경 증상, 정상 응고 검사는 혈전성 혈소판감소자색반병 — ADAMTS13 결과 전에 즉시 혈장교환",
+   "rival": [
+    "E"
+   ],
+   "discriminator": "혈소판감소의 원인이 소모(미세혈전)다 — 수혈은 혈전을 악화시킨다",
+   "steps": 3,
+   "chain": [
+    "영상: 투구 모양·조각난 적혈구 + 혈소판 거의 없음 → 미세혈관병성 용혈",
+    "직접 항글로불린 음성 + PT·aPTT 정상 + 신경 증상·발열 → 혈전성 혈소판감소자색반병",
+    "치명적 경과 → ADAMTS13 결과 전에 혈장교환"
+   ],
+   "key": [
+    {
+     "item": "영상: 분열적혈구 여러 개, 혈소판 거의 없음",
+     "why": "미세혈관병성 용혈",
+     "also": []
+    },
+    {
+     "item": "혈소판 14,000/mm³",
+     "why": "소모성 혈소판감소",
+     "also": []
+    },
+    {
+     "item": "말이 어눌하고 엉뚱한 말을 해서",
+     "why": "신경 증상 — 혈전성 혈소판감소자색반병의 특징",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "직접 항글로불린 검사는 음성",
+     "why": "자가면역 용혈 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "프로트롬빈 시간과 활성화부분트롬보플라스틴 시간은 정상",
+     "why": "파종혈관내응고 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "최근 설사는 없었다",
+     "why": "장출혈성 대장균 용혈요독증후군 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "크레아티닌 1.3 mg/dL",
+     "why": "경한 신기능 저하 — 투석이 필요한 정도는 아니다",
+     "also": []
+    }
+   ],
+   "summary": "분열적혈구가 있는 미세혈관병성 용혈, 혈소판감소, 신경 증상과 발열, 정상 응고 검사가 혈전성 혈소판감소자색반병을 가리킨다. ADAMTS13 결과를 기다리지 않고 혈장교환을 시작한다.",
+   "switch": {
+    "choice": "B",
+    "condition": "며칠 전 혈성 설사 뒤 무뇨와 고칼륨혈증이 생긴 소아라면 지지 치료와 혈액투석"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0838.jpg",
+   "caption": "말초혈액도말 김자 염색 ×400, 파란 화살표는 원 그림의 것 — 출판된 증례 그림 한 컷 그대로 (PMC Open Access Subset, CC BY — 크롭·보정 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
+   "alt": "BLOOD_SMEAR 영상"
+  },
+  "attribution": {
+   "dataset": "PMC Open Access (PMC Article Datasets)",
+   "license": "CC BY",
+   "license_url": "https://creativecommons.org/licenses/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13416571/",
+   "asset_id": "PMC-PMC13416571_Figure1",
+   "text": "Atypical Hemolytic Uremic Syndrome With Hypocellular Bone Marrow: A Report of a Rare Case. Cureus. 2026 Jun 29;18(6):e111698. doi: 10.7759/cureus.111698 (CC BY) — Figure 1"
+  },
+  "run_id": "20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "qid": "Q0008"
+ },
+ {
+  "id": "imaging-2026-0837",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "근골격·류마티스",
+  "kmleTopic": "Orthopedics",
+  "track": "weak",
+  "weakPoint": "",
+  "subject_file": "근골격·류마티스",
+  "setSubject": "통합(KMLE 과목 배분 — 하루 세트의 영상 반쪽 16칸)",
+  "subtopic": "류마티스·근골격 — 놀이터에서 넘어진 아이의 전완 변형",
+  "type": "류마티스·근골격 — 놀이터에서 넘어진 아이의 전완 변형",
+  "modality": "XR_MSK",
+  "step": "",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-11-29",
+  "vignette": "7세 남아가 2시간 전 놀이터 미끄럼틀에서 떨어지며 오른손을 짚은 뒤 전완이 아프고 휘어 보여 왔다. 다른 병력은 없다. 환자의 오른쪽 전완 중간이 붓고 약간 각이 져 있다. 피부 상처는 없다. 요골동맥 맥박이 잘 만져지고 손가락 감각과 움직임은 정상이다. 수동적으로 손가락을 펴도 통증이 심해지지 않는다. 오른쪽 전완 단순 X선 전후면 사진은 그림과 같다.",
+  "question": "가장 적절한 치료는?",
+  "options": [
+   "응급 근막절개술",
+   "금속판을 이용한 관혈적 정복 내고정",
+   "단상지 부목 후 1주 뒤 재평가",
+   "외고정 장치 적용",
+   "진정 하 도수 정복 후 장상지 석고 고정"
+  ],
+  "answer": 5,
+  "explanationText": "- 정답 핵심: X선에서 <b>요골과 척골 골간(중하 1/3)에 각각 가로 방향 피질 단절</b>이 있고 <b>원위 성장판이 열려 있다</b> — 소아의 <b>전완 양골 간부 골절</b>이다. 피부 상처가 없고(폐쇄성) <b>맥박·감각·운동이 정상</b>이며 수동 신전 시 통증 악화가 없어 구획증후군 소견도 없다. 소아는 골막이 두껍고 <b>재형성(remodeling) 능력이 커서</b> 각 변형이 어느 정도 남아도 자라며 교정되므로, 대부분 <b>진정 하 도수 정복 후 팔꿈치까지 포함한 장상지 석고 고정</b>으로 치료한다.\n- 원리: <b>소아 뼈가 성인과 다른 점</b>: 소아 골막은 두껍고 혈류가 풍부해 골절이 빨리 붙고, 성장판이 남아 있어 붙은 뒤에도 남은 각 변형이 성장하며 저절로 펴진다(재형성). 그래서 성인이라면 수술해야 할 정도의 변위도 소아에서는 비수술 치료로 충분한 경우가 많다.<br> <b>왜 장상지(팔꿈치 위까지) 고정인가</b>: 전완의 회내·회외 운동은 팔꿈치 관절에서도 일어나므로 팔꿈치를 고정하지 않으면 골절 부위가 계속 돌아간다. 장상지 석고로 팔꿈치를 90도로 묶어 회전력을 막는다.<br> <b>성인과의 차이</b>: 성인의 전완 양골 골절은 재형성이 거의 없어 작은 회전 변형도 회내·회외 운동 제한으로 남으므로 금속판 내고정이 원칙이다. 소아에서도 나이가 많거나(10세 이상) 정복이 유지되지 않으면 수술한다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">소아 — 정답</th><th>성인 — 관혈적 정복 내고정</th></tr></thead><tbody> <tr><td>재형성</td><td><b>크다</b>(성장판 열림)</td><td>거의 없다</td></tr> <tr><td>허용 변위</td><td>10세 미만 각 변형 약 15° 까지</td><td>해부학적 정복 필요</td></tr> <tr><td>치료</td><td>도수 정복 + <b>장상지 석고</b></td><td>금속판 내고정</td></tr> </tbody></table> 같은 양골 골절이라도 성장판이 열린 어린 소아는 석고, 성인·청소년 후기나 정복이 유지되지 않는 소아는 수술이다.\n- 오답 이유:\n  - ① 응급 근막절개술은 수동 신전 시 극심한 통증과 단단한 전완 등 구획증후군 소견이 있었다면 정답이 된다.\n  - ② 금속판 내고정은 성인이거나 사춘기 후기 소아, 또는 도수 정복이 유지되지 않는 불안정 골절이라면 정답이 된다.\n  - ③ 단상지 부목은 팔꿈치를 묶지 못해 회전이 남으므로, 변위 없는 원위 요골 융기 골절이라면 맞는 선택이 된다.\n  - ④ 외고정 장치는 연부조직 손상이 심한 개방성 골절이나 다발성 외상에서 임시 고정이 필요하다면 정답이 된다.\n- 함정: 성인 기준으로 양골 골절을 금속판 고정하는 것 — 성장판이 열린 어린 소아는 재형성 능력이 커서 정복 후 장상지 석고가 원칙이다.\n- 제작 가정: 원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). 데이터셋에 나이·성별이 없다 — 영상에서 성장판이 열려 있어 소아이고, 전완 양골 골절이 흔한 학령기 남아를 가정했다. 답은 영상 소견(성장판·골절 양상)으로 가린다 (가정한 정보: 7세 남아)\n- 학습목표: 성장판이 열린 소아의 요골·척골 간부 양골 골절을 판독하고, 소아는 재형성 능력이 커 대부분 도수 정복과 장상지 석고 고정으로 치료함을 안다\n- 근거·출처: Waters PM, Skaggs DL, Flynn JM, eds. Rockwood and Wilkins' Fractures in Children, 9th ed. Wolters Kluwer; 2020 · FracAtlas musculoskeletal radiograph dataset (figshare, CC BY 4.0). doi:10.6084/m9.figshare.22363012\n\n## 출처\n- FracAtlas (figshare, CC BY 4.0) · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "X선에서 <b>요골과 척골 골간(중하 1/3)에 각각 가로 방향 피질 단절</b>이 있고 <b>원위 성장판이 열려 있다</b> — 소아의 <b>전완 양골 간부 골절</b>이다. 피부 상처가 없고(폐쇄성) <b>맥박·감각·운동이 정상</b>이며 수동 신전 시 통증 악화가 없어 구획증후군 소견도 없다. 소아는 골막이 두껍고 <b>재형성(remodeling) 능력이 커서</b> 각 변형이 어느 정도 남아도 자라며 교정되므로, 대부분 <b>진정 하 도수 정복 후 팔꿈치까지 포함한 장상지 석고 고정</b>으로 치료한다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>소아 뼈가 성인과 다른 점</b>: 소아 골막은 두껍고 혈류가 풍부해 골절이 빨리 붙고, 성장판이 남아 있어 붙은 뒤에도 남은 각 변형이 성장하며 저절로 펴진다(재형성). 그래서 성인이라면 수술해야 할 정도의 변위도 소아에서는 비수술 치료로 충분한 경우가 많다.<br> <b>왜 장상지(팔꿈치 위까지) 고정인가</b>: 전완의 회내·회외 운동은 팔꿈치 관절에서도 일어나므로 팔꿈치를 고정하지 않으면 골절 부위가 계속 돌아간다. 장상지 석고로 팔꿈치를 90도로 묶어 회전력을 막는다.<br> <b>성인과의 차이</b>: 성인의 전완 양골 골절은 재형성이 거의 없어 작은 회전 변형도 회내·회외 운동 제한으로 남으므로 금속판 내고정이 원칙이다. 소아에서도 나이가 많거나(10세 이상) 정복이 유지되지 않으면 수술한다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">소아 — 정답</th><th>성인 — 관혈적 정복 내고정</th></tr></thead><tbody> <tr><td>재형성</td><td><b>크다</b>(성장판 열림)</td><td>거의 없다</td></tr> <tr><td>허용 변위</td><td>10세 미만 각 변형 약 15° 까지</td><td>해부학적 정복 필요</td></tr> <tr><td>치료</td><td>도수 정복 + <b>장상지 석고</b></td><td>금속판 내고정</td></tr> </tbody></table> 같은 양골 골절이라도 성장판이 열린 어린 소아는 석고, 성인·청소년 후기나 정복이 유지되지 않는 소아는 수술이다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "① 응급 근막절개술은 수동 신전 시 극심한 통증과 단단한 전완 등 구획증후군 소견이 있었다면 정답이 된다.\n② 금속판 내고정은 성인이거나 사춘기 후기 소아, 또는 도수 정복이 유지되지 않는 불안정 골절이라면 정답이 된다.\n③ 단상지 부목은 팔꿈치를 묶지 못해 회전이 남으므로, 변위 없는 원위 요골 융기 골절이라면 맞는 선택이 된다.\n④ 외고정 장치는 연부조직 손상이 심한 개방성 골절이나 다발성 외상에서 임시 고정이 필요하다면 정답이 된다."
+   },
+   {
+    "k": "함정",
+    "v": "성인 기준으로 양골 골절을 금속판 고정하는 것 — 성장판이 열린 어린 소아는 재형성 능력이 커서 정복 후 장상지 석고가 원칙이다."
+   },
+   {
+    "k": "제작 가정",
+    "v": "원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). 데이터셋에 나이·성별이 없다 — 영상에서 성장판이 열려 있어 소아이고, 전완 양골 골절이 흔한 학령기 남아를 가정했다. 답은 영상 소견(성장판·골절 양상)으로 가린다 (가정한 정보: 7세 남아)"
+   },
+   {
+    "k": "학습목표",
+    "v": "성장판이 열린 소아의 요골·척골 간부 양골 골절을 판독하고, 소아는 재형성 능력이 커 대부분 도수 정복과 장상지 석고 고정으로 치료함을 안다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Waters PM, Skaggs DL, Flynn JM, eds. Rockwood and Wilkins' Fractures in Children, 9th ed. Wolters Kluwer; 2020 · FracAtlas musculoskeletal radiograph dataset (figshare, CC BY 4.0). doi:10.6084/m9.figshare.22363012 ## 출처 FracAtlas (figshare, CC BY 4.0) · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "성장판이 열린 소아의 폐쇄성 전완 양골 간부 골절은 신경혈관이 정상이면 진정 하 도수 정복 후 장상지 석고 고정",
+   "rival": [
+    "B"
+   ],
+   "discriminator": "성장판이 열린 7세 — 재형성 능력이 커 성인처럼 금속판 고정할 필요가 없다",
+   "steps": 3,
+   "chain": [
+    "영상: 요골·척골 간부 가로 골절 + 성장판 열림 → 소아 전완 양골 간부 골절",
+    "피부 상처 없음·맥박·감각 정상·수동 신전 통증 없음 → 폐쇄성, 구획증후군 없음",
+    "재형성 능력 큼 → 도수 정복 후 장상지 석고"
+   ],
+   "key": [
+    {
+     "item": "영상: 요골·척골 간부의 가로 골절, 성장판 열림",
+     "why": "소아 양골 간부 골절",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "요골동맥 맥박이 잘 만져지고 손가락 감각과 움직임은 정상",
+     "why": "신경혈관 손상 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "수동적으로 손가락을 펴도 통증이 심해지지 않는다",
+     "why": "구획증후군 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "피부 상처는 없다",
+     "why": "폐쇄성 — 응급 수술 대상이 아니다",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "미끄럼틀에서 떨어지며 오른손을 짚은",
+     "why": "흔한 손상 기전 — 치료 선택을 바꾸지 않는다",
+     "also": []
+    }
+   ],
+   "summary": "성장판이 열린 소아의 폐쇄성 전완 양골 간부 골절이고 신경혈관·구획 소견이 정상이다. 재형성 능력이 커서 도수 정복 후 장상지 석고 고정이 치료다.",
+   "switch": {
+    "choice": "B",
+    "condition": "같은 골절이 15세 청소년이거나 석고 고정 중 정복이 다시 어긋나면 금속판 내고정"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0837.png",
+   "caption": "단순 X선, 왼쪽 위 기관 로고와 좌우·촬영 표지는 원본의 것 — 크기 조정만 (figshare, CC BY 4.0 — 크롭·보정 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
+   "alt": "XR_MSK 영상"
+  },
+  "attribution": {
+   "dataset": "FracAtlas: A Dataset for Fracture Classification, Localization and Segmentation",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://figshare.com/articles/dataset/The_dataset/22363012",
+   "asset_id": "FRACATLAS-IMG0002327",
+   "text": "FracAtlas (figshare, CC BY 4.0)"
+  },
+  "run_id": "20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "qid": "Q0007"
+ },
+ {
+  "id": "imaging-2026-0836",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "신경",
+  "kmleTopic": "Neurology",
+  "track": "base",
+  "weakPoint": "",
+  "subject_file": "신경",
+  "setSubject": "통합(KMLE 과목 배분 — 하루 세트의 영상 반쪽 16칸)",
+  "subtopic": "신경 — 3주 동안 진행한 왼쪽 위약과 무관심",
+  "type": "신경 — 3주 동안 진행한 왼쪽 위약과 무관심",
+  "modality": "MR",
+  "step": "",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-11-29",
+  "vignette": "73세 남자가 3주 전부터 왼쪽 손으로 물건을 자주 떨어뜨리고 말수가 줄며 일에 무관심해졌다고 가족과 함께 왔다. 열은 없었다. 혈압 138/82 mmHg, 체온 36.7 ℃ 이다. 왼쪽 팔의 근력이 4등급이고 왼쪽 시야 일부를 놓친다. 백혈구 7,200/mm³, C-반응단백 0.3 mg/dL 이다. 흉부·복부 CT 에서 종괴는 없다. 뇌 MRI 조영 전 T1 강조 영상은 그림과 같다. 조영증강 영상에서 같은 부위에 두께가 고르지 않은 고리 모양 조영증강과 가운데 괴사가 있고, 확산강조영상에서 가운데 부분의 확산 제한은 없다.",
+  "question": "가장 가능성이 높은 진단은?",
+  "options": [
+   "아급성 뇌경색",
+   "전이성 뇌종양",
+   "원발성 중추신경계 림프종",
+   "교모세포종",
+   "뇌농양"
+  ],
+  "answer": 4,
+  "explanationText": "- 정답 핵심: 조영 전 T1 에서 <b>오른쪽 전두-섬엽에 경계가 불분명한 저신호 부위가 넓게 퍼져 있고</b> 고랑이 지워지며 <b>같은 쪽 측뇌실이 눌려 있다</b>(종괴효과) — 침윤성 종괴다. 조영증강에서 <b>두께가 고르지 않은 고리 조영증강과 중심 괴사</b>, 고령, <b>3주에 걸친 진행</b>, 다른 장기의 원발 종양 없음이 <b>교모세포종</b>을 가리킨다. 중심부에 <b>확산 제한이 없는 것</b>은 고름이 아닌 괴사이므로 뇌농양 가능성을 낮춘다.\n- 원리: <b>교모세포종의 영상은 병리를 그대로 비춘다</b>: 종양세포가 백질을 따라 경계 없이 스며들기 때문에 테두리가 불분명하고(침윤), 증식이 혈관 공급을 앞질러 가운데가 괴사한다. 종양이 만든 비정상 신생혈관은 혈액뇌장벽이 새어 조영제가 고르지 않은 두꺼운 고리로 들어간다.<br> <b>확산강조영상이 농양과 가르는 원리</b>: 농양 속 고름은 세균·백혈구·단백질이 빽빽해 물 분자가 잘 움직이지 못해 확산이 제한된다(밝게 보임). 종양의 괴사 부위는 세포가 죽어 물이 자유롭게 움직이므로 확산 제한이 없다.<br> <b>경색과 다른 점</b>: 경색은 갑자기 생기고 혈관 영역을 따르며 급성기에 확산 제한이 뚜렷하고, 고리 조영증강·중심 괴사를 만들지 않는다. 수 주에 걸친 진행은 종괴의 시간 경과다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">교모세포종 — 정답</th><th>뇌농양</th></tr></thead><tbody> <tr><td>고리 조영증강</td><td><b>두껍고 불규칙</b>, 결절</td><td>얇고 매끈, 뇌실 쪽이 더 얇음</td></tr> <tr><td>중심부 확산</td><td>제한 <b>없음</b>(괴사)</td><td>뚜렷한 <b>제한</b>(고름)</td></tr> <tr><td>임상</td><td>고령, 수 주 진행, 염증 지표 정상</td><td>발열·감염원(치아·중이·심내막염)</td></tr> </tbody></table> 고리 조영증강만으로는 둘을 가를 수 없다. 벽의 모양과 중심부 확산 제한이 결정적이다.\n- 오답 이유:\n  - ① 아급성 뇌경색은 갑자기 시작된 결손이 혈관 영역을 따르고 급성기 확산 제한이 있었다면 정답이 된다.\n  - ② 전이성 뇌종양은 회백질 경계에 둥근 병변이 여러 개이거나 폐·유방 등에 원발 종양이 있다면 정답이 된다.\n  - ③ 원발성 중추신경계 림프종은 뇌실 주위에 고르게 조영되는 병변과 확산 제한이 있고 괴사가 드물다면 정답이 된다.\n  - ⑤ 뇌농양은 고리가 얇고 매끈하며 중심부에 뚜렷한 확산 제한이 있고 발열·감염원이 있다면 정답이 된다.\n- 함정: 고리 조영증강을 보고 뇌농양을 고르는 것 — 벽이 두껍고 불규칙하며 중심부 확산 제한이 없으면 괴사성 종양이다.\n- 학습목표: 고령에서 수 주에 걸쳐 진행한 국소 결손과 종괴효과를 동반한 침윤성 병변, 불규칙한 두꺼운 고리 조영증강과 중심 괴사를 교모세포종으로 진단한다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 95: Primary and Metastatic Tumors of the Nervous System · The University of Pennsylvania glioblastoma (UPenn-GBM) cohort, The Cancer Imaging Archive (CC BY 4.0). doi:10.7937/TCIA.709X-DN49\n\n## 출처\n- The Cancer Imaging Archive (CC BY 4.0) · series …98465845 · Creative Commons Attribution 4.0 International · https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "조영 전 T1 에서 <b>오른쪽 전두-섬엽에 경계가 불분명한 저신호 부위가 넓게 퍼져 있고</b> 고랑이 지워지며 <b>같은 쪽 측뇌실이 눌려 있다</b>(종괴효과) — 침윤성 종괴다. 조영증강에서 <b>두께가 고르지 않은 고리 조영증강과 중심 괴사</b>, 고령, <b>3주에 걸친 진행</b>, 다른 장기의 원발 종양 없음이 <b>교모세포종</b>을 가리킨다. 중심부에 <b>확산 제한이 없는 것</b>은 고름이 아닌 괴사이므로 뇌농양 가능성을 낮춘다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>교모세포종의 영상은 병리를 그대로 비춘다</b>: 종양세포가 백질을 따라 경계 없이 스며들기 때문에 테두리가 불분명하고(침윤), 증식이 혈관 공급을 앞질러 가운데가 괴사한다. 종양이 만든 비정상 신생혈관은 혈액뇌장벽이 새어 조영제가 고르지 않은 두꺼운 고리로 들어간다.<br> <b>확산강조영상이 농양과 가르는 원리</b>: 농양 속 고름은 세균·백혈구·단백질이 빽빽해 물 분자가 잘 움직이지 못해 확산이 제한된다(밝게 보임). 종양의 괴사 부위는 세포가 죽어 물이 자유롭게 움직이므로 확산 제한이 없다.<br> <b>경색과 다른 점</b>: 경색은 갑자기 생기고 혈관 영역을 따르며 급성기에 확산 제한이 뚜렷하고, 고리 조영증강·중심 괴사를 만들지 않는다. 수 주에 걸친 진행은 종괴의 시간 경과다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">교모세포종 — 정답</th><th>뇌농양</th></tr></thead><tbody> <tr><td>고리 조영증강</td><td><b>두껍고 불규칙</b>, 결절</td><td>얇고 매끈, 뇌실 쪽이 더 얇음</td></tr> <tr><td>중심부 확산</td><td>제한 <b>없음</b>(괴사)</td><td>뚜렷한 <b>제한</b>(고름)</td></tr> <tr><td>임상</td><td>고령, 수 주 진행, 염증 지표 정상</td><td>발열·감염원(치아·중이·심내막염)</td></tr> </tbody></table> 고리 조영증강만으로는 둘을 가를 수 없다. 벽의 모양과 중심부 확산 제한이 결정적이다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "① 아급성 뇌경색은 갑자기 시작된 결손이 혈관 영역을 따르고 급성기 확산 제한이 있었다면 정답이 된다.\n② 전이성 뇌종양은 회백질 경계에 둥근 병변이 여러 개이거나 폐·유방 등에 원발 종양이 있다면 정답이 된다.\n③ 원발성 중추신경계 림프종은 뇌실 주위에 고르게 조영되는 병변과 확산 제한이 있고 괴사가 드물다면 정답이 된다.\n⑤ 뇌농양은 고리가 얇고 매끈하며 중심부에 뚜렷한 확산 제한이 있고 발열·감염원이 있다면 정답이 된다."
+   },
+   {
+    "k": "함정",
+    "v": "고리 조영증강을 보고 뇌농양을 고르는 것 — 벽이 두껍고 불규칙하며 중심부 확산 제한이 없으면 괴사성 종양이다."
+   },
+   {
+    "k": "학습목표",
+    "v": "고령에서 수 주에 걸쳐 진행한 국소 결손과 종괴효과를 동반한 침윤성 병변, 불규칙한 두꺼운 고리 조영증강과 중심 괴사를 교모세포종으로 진단한다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 95: Primary and Metastatic Tumors of the Nervous System · The University of Pennsylvania glioblastoma (UPenn-GBM) cohort, The Cancer Imaging Archive (CC BY 4.0). doi:10.7937/TCIA.709X-DN49 ## 출처 The Cancer Imaging Archive (CC BY 4.0) · series …98465845 · Creative Commons Attribution 4.0 International · https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "고령에서 수 주 진행한 국소 결손, 종괴효과를 동반한 침윤성 병변, 두껍고 불규칙한 고리 조영증강과 확산 제한 없는 중심 괴사는 교모세포종",
+   "rival": [
+    "E"
+   ],
+   "discriminator": "중심부 확산 제한이 없고 열·염증 지표가 정상 — 고름이 아니라 괴사다",
+   "steps": 3,
+   "chain": [
+    "영상: 경계 불분명한 저신호 침윤 + 측뇌실 압박 → 종괴효과를 가진 침윤성 병변",
+    "두꺼운 불규칙 고리 조영증강 + 중심 괴사 → 괴사성 종양 또는 농양",
+    "중심 확산 제한 없음 + 원발 종양 없음 + 고령 → 교모세포종"
+   ],
+   "key": [
+    {
+     "item": "영상: 오른쪽 전두-섬엽의 경계 불분명한 저신호와 측뇌실 압박",
+     "why": "침윤성 종괴",
+     "also": []
+    },
+    {
+     "item": "두께가 고르지 않은 고리 모양 조영증강과 가운데 괴사",
+     "why": "교모세포종의 전형",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "가운데 부분의 확산 제한은 없다",
+     "why": "뇌농양 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "흉부·복부 CT 에서 종괴는 없다",
+     "why": "전이성 종양 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "3주 전부터",
+     "why": "수 주 진행 — 갑자기 생기는 경색과 다르다",
+     "also": []
+    },
+    {
+     "item": "C-반응단백 0.3 mg/dL",
+     "why": "감염 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [],
+   "summary": "종괴효과를 동반한 침윤성 병변에 두껍고 불규칙한 고리 조영증강과 확산 제한 없는 중심 괴사가 있다. 원발 종양과 감염 소견이 없는 고령 환자이므로 교모세포종이다.",
+   "switch": {
+    "choice": "E",
+    "condition": "고리가 얇고 매끈하며 중심부 확산 제한이 뚜렷하고 발열이 있었다면 뇌농양"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0836.png",
+   "caption": "뇌 MRI 조영 전 T1 강조 축상면 1장, 표준 표시 방향 (TCIA, CC BY 4.0 — 크롭·보정 없음)",
+   "alt": "MR 영상"
+  },
+  "attribution": {
+   "dataset": "TCIA UPENN-GBM (University of Pennsylvania glioblastoma, multiparametric MRI)",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/",
+   "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.14519.5.2.1.149661151351296133163682154226898465845",
+   "asset_id": "TCIA-UPENN_GBM-05886673502903",
+   "text": "The Cancer Imaging Archive (CC BY 4.0) · series …98465845"
+  },
+  "run_id": "20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "qid": "Q0006"
+ },
+ {
+  "id": "imaging-2026-0835",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "응급·중환자",
+  "kmleTopic": "Emergency Medicine",
+  "track": "weak",
+  "weakPoint": "",
+  "subject_file": "응급·중환자",
+  "setSubject": "통합(KMLE 과목 배분 — 하루 세트의 영상 반쪽 16칸)",
+  "subtopic": "응급 — 빈 약통 옆에서 의식 저하로 발견된 여성",
+  "type": "응급 — 빈 약통 옆에서 의식 저하로 발견된 여성",
+  "modality": "ECG",
+  "step": "",
+  "difficulty": 3,
+  "difficultyLabel": "중",
+  "created": "2026-11-29",
+  "vignette": "우울증으로 치료받던 34세 여자가 집에서 의식이 흐린 채 발견되어 119 로 왔다. 옆에 성분을 알 수 없는 빈 약통 여러 개가 있었다. 혈압 84/52 mmHg, 맥박 136회/분, 호흡 14회/분, 체온 37.8 ℃ 이다. 글래스고 혼수 척도는 9점이다. 동공이 커져 있고 피부가 건조하며 장음이 감소해 있다. 동맥혈 pH 7.31, 혈청 칼륨 4.1 mEq/L 이다. 12유도 심전도는 그림과 같다. 기도를 확보하고 수액을 주기 시작했다.",
+  "question": "다음으로 가장 적절한 처치는?",
+  "options": [
+   "아미오다론 정맥 주사",
+   "동기화 심율동전환",
+   "플루마제닐 정맥 주사",
+   "피소스티그민 정맥 주사",
+   "탄산수소나트륨 정맥 주사"
+  ],
+  "answer": 5,
+  "explanationText": "- 정답 핵심: 심전도에서 <b>QRS 가 매우 넓은(0.16초 이상) 규칙적 빈맥</b>이고 <b>aVR 에서 QRS 끝부분이 위로 향한다(말단 R)</b> — <b>심근 나트륨통로 차단</b>의 모양이다. 동공 산대·피부 건조·장음 감소(<b>항콜린 증상</b>), 의식 저하, 저혈압과 함께 보면 <b>삼환계 항우울제 중독</b>이다. QRS 가 0.10초를 넘으면 경련·심실부정맥 위험이 크므로 <b>탄산수소나트륨 1~2 mEq/kg 정주</b>로 혈중 나트륨과 pH 를 올려 QRS 를 좁힌다.\n- 원리: <b>삼환계 항우울제는 심근의 빠른 나트륨통로를 막는다</b>: 0기 탈분극이 느려져 심실 안 전도가 늦어지므로 QRS 가 넓어지고, 오른쪽 다발이 특히 영향을 받아 aVR 에서 늦은 양성파(말단 R)가 나타난다. 같은 약이 무스카린 수용체(항콜린 증상), 알파1 수용체(혈관 확장·저혈압)도 막는다.<br> <b>탄산수소나트륨이 듣는 두 가지 이유</b>: ① 나트륨 농도를 높여 막힌 통로 사이로 들어갈 나트륨 기울기를 키우고, ② 혈액을 알칼리화해 약물이 이온화되지 않은 형태로 바뀌어 통로 결합에서 떨어지게 한다. 그래서 QRS 가 좁아지고 저혈압이 좋아진다.<br> <b>항부정맥제를 피하는 이유</b>: 아미오다론·프로카인아마이드 같은 Ia·Ic·III 군 약은 나트륨·칼륨 통로를 더 막아 QRS 와 QT 를 더 늘려 악화시킨다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">나트륨통로 차단 중독 — 정답</th><th>구조적 심장질환의 심실빈맥 — 아미오다론</th></tr></thead><tbody> <tr><td>임상 맥락</td><td>약물 과량, <b>항콜린 증상</b>, 의식 저하</td><td>심근경색 병력·심부전</td></tr> <tr><td>심전도</td><td>넓은 QRS + <b>aVR 말단 R</b></td><td>방실해리, 융합파·포획파</td></tr> <tr><td>치료</td><td>탄산수소나트륨</td><td>아미오다론, 불안정하면 동기화 전환</td></tr> </tbody></table> 넓은 QRS 빈맥을 보면 먼저 「약물·전해질 때문인가」를 묻는다. 항콜린 증상과 aVR 말단 R 이 있으면 항부정맥제가 아니라 탄산수소나트륨이다.\n- 오답 이유:\n  - ① 아미오다론은 심근경색 병력이 있는 환자의 맥박 있는 안정 단형 심실빈맥이라면 고려할 수 있지만 이 중독에서는 전도를 더 늦춘다.\n  - ② 동기화 심율동전환은 약물 중독이 아닌 재진입성 심실빈맥으로 혈역학이 불안정하다면 정답이 된다.\n  - ③ 플루마제닐은 벤조디아제핀 단독 중독이 확실할 때만 쓰며, 삼환계 동반 중독에서는 경련을 일으킬 수 있어 금기다.\n  - ④ 피소스티그민은 심전도가 정상인 순수 항콜린 중독의 섬망이라면 쓸 수 있으나 QRS 가 넓으면 서맥·무수축 위험으로 금기다.\n- 함정: 넓은 QRS 빈맥이라 심실빈맥 치료(아미오다론·전환)를 고르는 것 — 항콜린 증상과 aVR 말단 R 은 나트륨통로 차단 중독이다.\n- 제작 가정: 원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). 원 그림 대장에 나이·성별이 없다 — 삼환계 항우울제 과량 복용으로 응급실에 오는 흔한 경우인 젊은 성인 여성을 가정했다. 답은 심전도 소견으로 가린다 (가정한 정보: 34세 여자 · 우울증으로 치료받던)\n- 학습목표: QRS 가 매우 넓은 빈맥과 aVR 끝부분 양성파를 나트륨통로 차단 약물 중독으로 판독하고, 탄산수소나트륨 정주가 첫 해독 치료임을 안다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 470: Poisoning and Drug Overdose · Liebelt EL, Francis PD, Woolf AD. ECG lead aVR versus QRS interval in predicting seizures and arrhythmias in acute tricyclic antidepressant toxicity. Ann Emerg Med. 1995;26(2):195-201\n\n## 출처\n- Survival after multiple in-hospital cardiac arrests due to severe amitriptyline poisoning– a case report. Int J Emerg Med. 2026 Jan 3;19:4. doi: 10.1186/s12245-025-01109-6 (CC BY) — Fig. 1 · CC BY · https://creativecommons.org/licenses/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "심전도에서 <b>QRS 가 매우 넓은(0.16초 이상) 규칙적 빈맥</b>이고 <b>aVR 에서 QRS 끝부분이 위로 향한다(말단 R)</b> — <b>심근 나트륨통로 차단</b>의 모양이다. 동공 산대·피부 건조·장음 감소(<b>항콜린 증상</b>), 의식 저하, 저혈압과 함께 보면 <b>삼환계 항우울제 중독</b>이다. QRS 가 0.10초를 넘으면 경련·심실부정맥 위험이 크므로 <b>탄산수소나트륨 1~2 mEq/kg 정주</b>로 혈중 나트륨과 pH 를 올려 QRS 를 좁힌다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>삼환계 항우울제는 심근의 빠른 나트륨통로를 막는다</b>: 0기 탈분극이 느려져 심실 안 전도가 늦어지므로 QRS 가 넓어지고, 오른쪽 다발이 특히 영향을 받아 aVR 에서 늦은 양성파(말단 R)가 나타난다. 같은 약이 무스카린 수용체(항콜린 증상), 알파1 수용체(혈관 확장·저혈압)도 막는다.<br> <b>탄산수소나트륨이 듣는 두 가지 이유</b>: ① 나트륨 농도를 높여 막힌 통로 사이로 들어갈 나트륨 기울기를 키우고, ② 혈액을 알칼리화해 약물이 이온화되지 않은 형태로 바뀌어 통로 결합에서 떨어지게 한다. 그래서 QRS 가 좁아지고 저혈압이 좋아진다.<br> <b>항부정맥제를 피하는 이유</b>: 아미오다론·프로카인아마이드 같은 Ia·Ic·III 군 약은 나트륨·칼륨 통로를 더 막아 QRS 와 QT 를 더 늘려 악화시킨다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">나트륨통로 차단 중독 — 정답</th><th>구조적 심장질환의 심실빈맥 — 아미오다론</th></tr></thead><tbody> <tr><td>임상 맥락</td><td>약물 과량, <b>항콜린 증상</b>, 의식 저하</td><td>심근경색 병력·심부전</td></tr> <tr><td>심전도</td><td>넓은 QRS + <b>aVR 말단 R</b></td><td>방실해리, 융합파·포획파</td></tr> <tr><td>치료</td><td>탄산수소나트륨</td><td>아미오다론, 불안정하면 동기화 전환</td></tr> </tbody></table> 넓은 QRS 빈맥을 보면 먼저 「약물·전해질 때문인가」를 묻는다. 항콜린 증상과 aVR 말단 R 이 있으면 항부정맥제가 아니라 탄산수소나트륨이다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "① 아미오다론은 심근경색 병력이 있는 환자의 맥박 있는 안정 단형 심실빈맥이라면 고려할 수 있지만 이 중독에서는 전도를 더 늦춘다.\n② 동기화 심율동전환은 약물 중독이 아닌 재진입성 심실빈맥으로 혈역학이 불안정하다면 정답이 된다.\n③ 플루마제닐은 벤조디아제핀 단독 중독이 확실할 때만 쓰며, 삼환계 동반 중독에서는 경련을 일으킬 수 있어 금기다.\n④ 피소스티그민은 심전도가 정상인 순수 항콜린 중독의 섬망이라면 쓸 수 있으나 QRS 가 넓으면 서맥·무수축 위험으로 금기다."
+   },
+   {
+    "k": "함정",
+    "v": "넓은 QRS 빈맥이라 심실빈맥 치료(아미오다론·전환)를 고르는 것 — 항콜린 증상과 aVR 말단 R 은 나트륨통로 차단 중독이다."
+   },
+   {
+    "k": "제작 가정",
+    "v": "원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). 원 그림 대장에 나이·성별이 없다 — 삼환계 항우울제 과량 복용으로 응급실에 오는 흔한 경우인 젊은 성인 여성을 가정했다. 답은 심전도 소견으로 가린다 (가정한 정보: 34세 여자 · 우울증으로 치료받던)"
+   },
+   {
+    "k": "학습목표",
+    "v": "QRS 가 매우 넓은 빈맥과 aVR 끝부분 양성파를 나트륨통로 차단 약물 중독으로 판독하고, 탄산수소나트륨 정주가 첫 해독 치료임을 안다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 470: Poisoning and Drug Overdose · Liebelt EL, Francis PD, Woolf AD. ECG lead aVR versus QRS interval in predicting seizures and arrhythmias in acute tricyclic antidepressant toxicity. Ann Emerg Med. 1995;26(2):195-201 ## 출처 Survival after multiple in-hospital cardiac arrests due to severe amitriptyline poisoning– a case report. Int J Emerg Med. 2026 Jan 3;19:4. doi: 10.1186/s12245-025-01109-6 (CC BY) — Fig. 1 · CC BY · https://creativecommons.org/licenses/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "넓은 QRS 빈맥 + aVR 말단 R + 항콜린 증상은 삼환계 항우울제(나트륨통로 차단) 중독 — 탄산수소나트륨 정주",
+   "rival": [
+    "A"
+   ],
+   "discriminator": "동공 산대·피부 건조·장음 감소와 aVR 말단 R — 약물 독성이므로 항부정맥제는 악화시킨다",
+   "steps": 3,
+   "chain": [
+    "영상: QRS 0.16초 이상의 넓은 빈맥 + aVR 끝부분 양성 → 나트륨통로 차단",
+    "동공 산대·피부 건조·장음 감소 + 의식 저하 + 빈 약통 → 삼환계 항우울제 중독",
+    "넓은 QRS + 저혈압 → 탄산수소나트륨 정주"
+   ],
+   "key": [
+    {
+     "item": "영상: QRS 가 매우 넓은 빈맥, aVR 끝부분 양성파",
+     "why": "나트륨통로 차단의 심전도",
+     "also": []
+    },
+    {
+     "item": "동공이 커져 있고 피부가 건조하며 장음이 감소해 있다",
+     "why": "항콜린 증상 — 삼환계의 단서",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "혈청 칼륨 4.1 mEq/L",
+     "why": "고칼륨혈증으로 인한 넓은 QRS 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "혈압 84/52 mmHg",
+     "why": "탄산수소나트륨이 저혈압도 개선한다",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "성분을 알 수 없는 빈 약통",
+     "why": "과량 복용 단서 — 성분을 모르므로 심전도와 증상으로 판단한다",
+     "also": []
+    }
+   ],
+   "summary": "넓은 QRS 빈맥과 aVR 말단 R, 항콜린 증상이 삼환계 항우울제 중독을 가리킨다. 나트륨통로 차단을 되돌리는 탄산수소나트륨 정주가 다음 처치다.",
+   "switch": {
+    "choice": "C",
+    "condition": "삼환계 동반 없이 벤조디아제핀만 먹은 것이 확실하고 호흡 억제가 주 문제라면 플루마제닐을 고려"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0835.jpg",
+   "caption": "12유도 심전도 종이 기록을 찍은 사진 — 출판된 증례 그림 한 컷 그대로 (PMC Open Access Subset, CC BY — 크롭·보정 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
+   "alt": "ECG 영상"
+  },
+  "attribution": {
+   "dataset": "PMC Open Access (PMC Article Datasets)",
+   "license": "CC BY",
+   "license_url": "https://creativecommons.org/licenses/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12776981/",
+   "asset_id": "PMC-PMC12776981_Fig1",
+   "text": "Survival after multiple in-hospital cardiac arrests due to severe amitriptyline poisoning– a case report. Int J Emerg Med. 2026 Jan 3;19:4. doi: 10.1186/s12245-025-01109-6 (CC BY) — Fig. 1"
+  },
+  "run_id": "20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "qid": "Q0005"
+ },
+ {
+  "id": "imaging-2026-0834",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "호흡기",
+  "kmleTopic": "Pulmonology",
+  "track": "base",
+  "weakPoint": "",
+  "subject_file": "호흡기",
+  "setSubject": "통합(KMLE 과목 배분 — 하루 세트의 영상 반쪽 16칸)",
+  "subtopic": "호흡기 — 코로나19 7일째 숨이 찬 남성",
+  "type": "호흡기 — 코로나19 7일째 숨이 찬 남성",
+  "modality": "DX",
+  "step": "",
+  "difficulty": 3,
+  "difficultyLabel": "중",
+  "created": "2026-11-29",
+  "vignette": "58세 남자가 7일 전부터 열과 기침이 있고 이틀 전부터 숨이 차서 왔다. 5일 전 코로나19 신속항원검사에서 양성이었다. 고혈압으로 약을 먹고 있다. 혈압 132/78 mmHg, 맥박 102회/분, 호흡 26회/분, 체온 38.1 ℃, 실내 공기에서 산소포화도 90 % 이다. 백혈구 6,800/mm³, 림프구 820/mm³, C-반응단백 9.6 mg/dL, 프로칼시토닌 0.08 ng/mL 이다. 흉부 X선 사진은 그림과 같다. 비강 캐뉼라로 산소를 주기 시작했다.",
+  "question": "함께 시행할 치료로 가장 적절한 것은?",
+  "options": [
+   "메틸프레드니솔론 펄스 요법",
+   "덱사메타손",
+   "니르마트렐비르·리토나비르",
+   "세프트리악손과 아지트로마이신",
+   "히드록시클로로퀸"
+  ],
+  "answer": 2,
+  "explanationText": "- 정답 핵심: 흉부 X선에서 <b>양쪽 중·하폐야 주변부 위주의 반점상 간유리·경화 음영</b>이 있고 흉수는 없다 — 코로나19 폐렴의 전형적 분포다. <b>실내 공기 산소포화도 90 %</b>로 산소가 필요하므로 <b>중증</b>이다. 이 시기(증상 7일째)의 폐 손상은 바이러스 증식보다 <b>숙주의 과도한 염증 반응</b>이 주도하므로, 산소가 필요한 환자에서는 <b>덱사메타손 6 mg 하루 1회(최대 10일)</b>가 사망률을 낮춘다. <b>프로칼시토닌 0.08</b>은 세균 동반감염 가능성을 낮춘다.\n- 원리: <b>코로나19는 두 시기로 나뉜다</b>: 증상 첫 며칠은 바이러스 증식기라 항바이러스제가 효과적이고, 1주 무렵부터는 바이러스 양이 줄면서 사이토카인·면역세포가 폐포를 손상시키는 염증기가 된다. 저산소혈증이 나타나는 때가 바로 이 염증기다.<br> <b>덱사메타손이 듣는 이유와 한계</b>: 글루코코르티코이드는 염증 유전자 전사를 억제해 폐포 손상을 줄인다. RECOVERY 연구에서 산소·기계환기가 필요한 환자의 사망률이 줄었지만, 산소가 필요 없는 환자에서는 이득이 없고 해로울 수 있었다 — 그래서 「산소가 필요한가」가 투여 기준이다.<br> <b>항바이러스제의 자리</b>: 니르마트렐비르·리토나비르는 산소가 필요 없는 고위험 경증 외래 환자에서 증상 5일 안에 시작할 때 입원·사망을 줄인다. 이미 산소가 필요한 7일째 환자는 그 대상이 아니다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">덱사메타손 — 정답</th><th>니르마트렐비르·리토나비르</th></tr></thead><tbody> <tr><td>대상</td><td><b>산소가 필요한</b> 입원 환자</td><td>산소가 필요 없는 <b>고위험 경증</b> 외래 환자</td></tr> <tr><td>시기</td><td>염증기(대개 1주 이후)</td><td>증상 <b>5일 이내</b> 시작</td></tr> <tr><td>작용</td><td>과도한 염증 억제</td><td>바이러스 단백분해효소 억제</td></tr> </tbody></table> 같은 코로나19라도 「산소가 필요한가·증상 며칠째인가」로 약이 갈린다. 산소가 필요하면 덱사메타손, 경증 초기면 항바이러스제다.\n- 오답 이유:\n  - ① 메틸프레드니솔론 펄스는 저용량 덱사메타손보다 이득이 입증되지 않았고, 코로나19 표준 치료가 아니어서 정답이 되기 어렵다.\n  - ③ 니르마트렐비르·리토나비르는 산소가 필요 없는 고위험 환자가 증상 5일 안에 왔다면 정답이 된다.\n  - ④ 세프트리악손과 아지트로마이신은 프로칼시토닌이 높고 화농성 객담·엽성 경화가 있는 세균성 폐렴이라면 정답이 된다.\n  - ⑤ 히드록시클로로퀸은 무작위 연구에서 코로나19 입원 환자의 사망률을 줄이지 못해 어떤 상황에서도 권고되지 않는다.\n- 함정: 흉부 음영과 발열을 세균성 폐렴으로 보고 항생제를 고르는 것 — 낮은 프로칼시토닌과 양측 주변부 분포는 바이러스 폐렴의 염증기다.\n- 제작 가정: 원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). 자산에는 성별(남)만 있고 나이가 없다 — 산소가 필요한 코로나19 폐렴이 흔한 50대 후반을 가정했다. 답은 흉부 X선 소견과 산소포화도로 가린다 (가정한 정보: 58세 남자)\n- 학습목표: 코로나19 환자의 양측 주변부 간유리·경화 음영과 산소가 필요한 저산소혈증을 중증 폐렴으로 판단하고, 덱사메타손이 사망률을 낮추는 치료임을 안다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 205: SARS-CoV-2 and COVID-19 · RECOVERY Collaborative Group, Horby P, Lim WS, et al. Dexamethasone in hospitalized patients with Covid-19. N Engl J Med. 2021;384(8):693-704\n\n## 출처\n- COVID-19-AR, The Cancer Imaging Archive (CC BY 4.0) · series …32962869 · Creative Commons Attribution 4.0 International · https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "흉부 X선에서 <b>양쪽 중·하폐야 주변부 위주의 반점상 간유리·경화 음영</b>이 있고 흉수는 없다 — 코로나19 폐렴의 전형적 분포다. <b>실내 공기 산소포화도 90 %</b>로 산소가 필요하므로 <b>중증</b>이다. 이 시기(증상 7일째)의 폐 손상은 바이러스 증식보다 <b>숙주의 과도한 염증 반응</b>이 주도하므로, 산소가 필요한 환자에서는 <b>덱사메타손 6 mg 하루 1회(최대 10일)</b>가 사망률을 낮춘다. <b>프로칼시토닌 0.08</b>은 세균 동반감염 가능성을 낮춘다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>코로나19는 두 시기로 나뉜다</b>: 증상 첫 며칠은 바이러스 증식기라 항바이러스제가 효과적이고, 1주 무렵부터는 바이러스 양이 줄면서 사이토카인·면역세포가 폐포를 손상시키는 염증기가 된다. 저산소혈증이 나타나는 때가 바로 이 염증기다.<br> <b>덱사메타손이 듣는 이유와 한계</b>: 글루코코르티코이드는 염증 유전자 전사를 억제해 폐포 손상을 줄인다. RECOVERY 연구에서 산소·기계환기가 필요한 환자의 사망률이 줄었지만, 산소가 필요 없는 환자에서는 이득이 없고 해로울 수 있었다 — 그래서 「산소가 필요한가」가 투여 기준이다.<br> <b>항바이러스제의 자리</b>: 니르마트렐비르·리토나비르는 산소가 필요 없는 고위험 경증 외래 환자에서 증상 5일 안에 시작할 때 입원·사망을 줄인다. 이미 산소가 필요한 7일째 환자는 그 대상이 아니다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">덱사메타손 — 정답</th><th>니르마트렐비르·리토나비르</th></tr></thead><tbody> <tr><td>대상</td><td><b>산소가 필요한</b> 입원 환자</td><td>산소가 필요 없는 <b>고위험 경증</b> 외래 환자</td></tr> <tr><td>시기</td><td>염증기(대개 1주 이후)</td><td>증상 <b>5일 이내</b> 시작</td></tr> <tr><td>작용</td><td>과도한 염증 억제</td><td>바이러스 단백분해효소 억제</td></tr> </tbody></table> 같은 코로나19라도 「산소가 필요한가·증상 며칠째인가」로 약이 갈린다. 산소가 필요하면 덱사메타손, 경증 초기면 항바이러스제다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "① 메틸프레드니솔론 펄스는 저용량 덱사메타손보다 이득이 입증되지 않았고, 코로나19 표준 치료가 아니어서 정답이 되기 어렵다.\n③ 니르마트렐비르·리토나비르는 산소가 필요 없는 고위험 환자가 증상 5일 안에 왔다면 정답이 된다.\n④ 세프트리악손과 아지트로마이신은 프로칼시토닌이 높고 화농성 객담·엽성 경화가 있는 세균성 폐렴이라면 정답이 된다.\n⑤ 히드록시클로로퀸은 무작위 연구에서 코로나19 입원 환자의 사망률을 줄이지 못해 어떤 상황에서도 권고되지 않는다."
+   },
+   {
+    "k": "함정",
+    "v": "흉부 음영과 발열을 세균성 폐렴으로 보고 항생제를 고르는 것 — 낮은 프로칼시토닌과 양측 주변부 분포는 바이러스 폐렴의 염증기다."
+   },
+   {
+    "k": "제작 가정",
+    "v": "원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). 자산에는 성별(남)만 있고 나이가 없다 — 산소가 필요한 코로나19 폐렴이 흔한 50대 후반을 가정했다. 답은 흉부 X선 소견과 산소포화도로 가린다 (가정한 정보: 58세 남자)"
+   },
+   {
+    "k": "학습목표",
+    "v": "코로나19 환자의 양측 주변부 간유리·경화 음영과 산소가 필요한 저산소혈증을 중증 폐렴으로 판단하고, 덱사메타손이 사망률을 낮추는 치료임을 안다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 205: SARS-CoV-2 and COVID-19 · RECOVERY Collaborative Group, Horby P, Lim WS, et al. Dexamethasone in hospitalized patients with Covid-19. N Engl J Med. 2021;384(8):693-704 ## 출처 COVID-19-AR, The Cancer Imaging Archive (CC BY 4.0) · series …32962869 · Creative Commons Attribution 4.0 International · https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "산소가 필요한 코로나19 폐렴(염증기)에는 덱사메타손 — 항바이러스제는 산소가 필요 없는 초기 고위험 환자용",
+   "rival": [
+    "C"
+   ],
+   "discriminator": "실내 공기 산소포화도 90 %로 산소가 필요하고 증상 7일째다 — 외래 항바이러스제의 대상이 아니다",
+   "steps": 2,
+   "chain": [
+    "영상: 양측 주변부 반점상 간유리·경화 + 산소포화도 90 % → 산소가 필요한 코로나19 폐렴",
+    "증상 7일째 염증기 + 산소 필요 → 덱사메타손"
+   ],
+   "key": [
+    {
+     "item": "영상: 양쪽 중·하폐야 주변부 위주의 반점상 간유리·경화 음영",
+     "why": "코로나19 폐렴의 분포",
+     "also": []
+    },
+    {
+     "item": "실내 공기에서 산소포화도 90 %",
+     "why": "산소 필요 = 덱사메타손 기준",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "프로칼시토닌 0.08 ng/mL",
+     "why": "세균 동반감염 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "7일 전부터",
+     "why": "염증기 — 항바이러스제 시작 시점(5일)을 지났다",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "림프구 820/mm³",
+     "why": "코로나19에서 흔한 림프구감소 — 치료 선택을 바꾸지 않는다",
+     "also": []
+    }
+   ],
+   "summary": "양측 주변부 음영과 산소포화도 90 %는 산소가 필요한 코로나19 폐렴이다. 증상 7일째 염증기이므로 덱사메타손이 사망률을 낮춘다.",
+   "switch": {
+    "choice": "C",
+    "condition": "산소포화도가 정상인 고위험 환자가 증상 3일째 외래로 왔다면 니르마트렐비르·리토나비르"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0834.png",
+   "caption": "정면 흉부 X선, 원본 그대로 크기 조정만 (The Cancer Imaging Archive, CC BY 4.0 — 크롭·창 조정 없음, 심전도 전극이 보임) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
+   "alt": "DX 영상"
+  },
+  "attribution": {
+   "dataset": "TCIA COVID-19-AR",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/",
+   "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.14519.5.2.1.9999.103.1743654491268398418032432962869",
+   "asset_id": "TCIA-COVID19_AR-80882742596292",
+   "text": "COVID-19-AR, The Cancer Imaging Archive (CC BY 4.0) · series …32962869"
+  },
+  "run_id": "20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "qid": "Q0004"
+ },
+ {
+  "id": "imaging-2026-0833",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "순환기",
+  "kmleTopic": "Cardiology",
+  "track": "weak",
+  "weakPoint": "",
+  "subject_file": "순환기",
+  "setSubject": "통합(KMLE 과목 배분 — 하루 세트의 영상 반쪽 16칸)",
+  "subtopic": "순환기 — 입원 중 갑자기 쓰러진 남성의 감시 심전도",
+  "type": "순환기 — 입원 중 갑자기 쓰러진 남성의 감시 심전도",
+  "modality": "ECG",
+  "step": "",
+  "difficulty": 3,
+  "difficultyLabel": "중",
+  "created": "2026-11-29",
+  "vignette": "56세 남자가 밤에 쉴 때 생기는 가슴 압박감으로 입원해 심전도 감시를 받던 중 갑자기 의식을 잃고 쓰러졌다. 경동맥 맥박이 만져지지 않고 숨을 헐떡이듯 쉬고 있다. 간호사가 바로 가슴압박을 시작했다. 제세동기가 도착했고 그때의 감시 심전도는 그림과 같다.",
+  "question": "가장 먼저 시행할 처치는?",
+  "options": [
+   "에피네프린 정맥 주사",
+   "경피 심박조율",
+   "비동기 제세동",
+   "동기화 심율동전환",
+   "아미오다론 정맥 주사"
+  ],
+  "answer": 3,
+  "explanationText": "- 정답 핵심: 심전도에서 <b>P파·QRS·T파를 구분할 수 없고 크기와 모양이 제멋대로인 굵은 파형이 쉬지 않고 이어진다</b> — <b>심실세동</b>이다. 맥박이 없고 헐떡임 호흡(심정지 호흡)이 있으므로 심정지다. 심실세동은 <b>제세동이 가능한 리듬</b>이고 제세동이 1분 늦어질 때마다 생존율이 떨어지므로, 가슴압박을 이어 가다가 제세동기가 준비되는 대로 <b>즉시 비동기 제세동</b>을 한다.\n- 원리: <b>심실세동은 심실 전체가 따로따로 떨리는 상태다</b>: 여러 재진입 회로가 쉼 없이 생기고 사라지며 심실근이 조화롭게 수축하지 못해 심박출이 0이 된다. 심전도에는 일정한 QRS 대신 진폭과 주기가 계속 바뀌는 파형만 남는다.<br> <b>제세동이 효과적인 이유</b>: 큰 전류를 한꺼번에 흘려 심실근 대부분을 동시에 탈분극시키면 진행 중인 재진입 회로가 모두 끊기고, 동방결절이 다시 리듬을 잡을 기회가 생긴다. 이 효과는 심근에 에너지가 남아 있을 때 크므로 시간이 지나면 굵은 세동이 가는 세동·무수축으로 바뀌며 성공률이 떨어진다.<br> <b>왜 「비동기」인가</b>: 동기화는 R파에 맞춰 충격을 주는 방식인데 심실세동에는 잡을 R파가 없어 기계가 충격을 내지 못한다. 약물(에피네프린·아미오다론)은 제세동을 한 뒤에도 리듬이 돌아오지 않을 때 쓰는 보조다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">비동기 제세동 — 정답</th><th>동기화 심율동전환</th></tr></thead><tbody> <tr><td>대상 리듬</td><td><b>심실세동</b>, 무맥성 심실빈맥</td><td>맥박이 있는 불안정 빈맥(심방세동·조동·단형 심실빈맥)</td></tr> <tr><td>R파</td><td>없음 → 동기화 불가</td><td>있음 → R파에 맞춰 충격(T파 위 충격 방지)</td></tr> <tr><td>환자 상태</td><td>맥박 없음(심정지)</td><td>맥박 있음, 저혈압·의식 변화</td></tr> </tbody></table> 「맥박이 있는가」가 먼저다. 맥박이 없고 제세동 가능 리듬이면 비동기, 맥박이 있는 불안정 빈맥이면 동기화다.\n- 오답 이유:\n  - ① 에피네프린은 무수축·무맥성 전기활동처럼 제세동이 불가능한 리듬이라면 가장 먼저 투여할 약이 된다.\n  - ② 경피 심박조율은 맥박이 있으면서 아트로핀에 반응하지 않는 증상성 서맥이라면 정답이 된다.\n  - ④ 동기화 심율동전환은 맥박이 있으면서 저혈압이 동반된 단형 심실빈맥처럼 R파가 분명한 불안정 빈맥이라면 정답이 된다.\n  - ⑤ 아미오다론은 제세동을 두세 번 해도 심실세동이 계속되는 난치성 심실세동이라면 그때 투여한다.\n- 함정: 빠르고 넓은 리듬이라 약물(아미오다론)이나 동기화 전환을 먼저 고르는 것 — 맥박 없는 심실세동은 즉시 비동기 제세동이다.\n- 제작 가정: 원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). 원 그림 대장에 나이·성별이 없다 — 관상동맥 연축으로 심실세동이 생기는 흔한 연령대의 중년 남성을 가정했다. 답은 심전도 리듬으로 가린다 (가정한 정보: 56세 남자)\n- 학습목표: 크기와 모양이 불규칙하고 QRS 를 구분할 수 없는 파형을 심실세동으로 판독하고, 맥박이 없으면 즉시 비동기 제세동이 첫 처치임을 안다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 317: Cardiovascular Collapse, Cardiac Arrest, and Sudden Cardiac Death · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 262: Polymorphic Ventricular Tachycardia and Ventricular Fibrillation · Panchal AR, Bartos JA, Cabañas JG, et al. Part 3: Adult Basic and Advanced Life Support: 2020 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care. Circulation. 2020;142(16 Suppl 2):S366-S468\n\n## 출처\n- Case Report: Recurrent ventricular fibrillation induced by multivessel coronary artery spasm: a case supporting ICD for secondary prevention. Front Physiol. 2026 Jun 12;17:1808973. doi: 10.3389/fphys.2026.1808973 (CC BY) — Figure 3 · CC BY · https://creativecommons.org/licenses/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "심전도에서 <b>P파·QRS·T파를 구분할 수 없고 크기와 모양이 제멋대로인 굵은 파형이 쉬지 않고 이어진다</b> — <b>심실세동</b>이다. 맥박이 없고 헐떡임 호흡(심정지 호흡)이 있으므로 심정지다. 심실세동은 <b>제세동이 가능한 리듬</b>이고 제세동이 1분 늦어질 때마다 생존율이 떨어지므로, 가슴압박을 이어 가다가 제세동기가 준비되는 대로 <b>즉시 비동기 제세동</b>을 한다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>심실세동은 심실 전체가 따로따로 떨리는 상태다</b>: 여러 재진입 회로가 쉼 없이 생기고 사라지며 심실근이 조화롭게 수축하지 못해 심박출이 0이 된다. 심전도에는 일정한 QRS 대신 진폭과 주기가 계속 바뀌는 파형만 남는다.<br> <b>제세동이 효과적인 이유</b>: 큰 전류를 한꺼번에 흘려 심실근 대부분을 동시에 탈분극시키면 진행 중인 재진입 회로가 모두 끊기고, 동방결절이 다시 리듬을 잡을 기회가 생긴다. 이 효과는 심근에 에너지가 남아 있을 때 크므로 시간이 지나면 굵은 세동이 가는 세동·무수축으로 바뀌며 성공률이 떨어진다.<br> <b>왜 「비동기」인가</b>: 동기화는 R파에 맞춰 충격을 주는 방식인데 심실세동에는 잡을 R파가 없어 기계가 충격을 내지 못한다. 약물(에피네프린·아미오다론)은 제세동을 한 뒤에도 리듬이 돌아오지 않을 때 쓰는 보조다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">비동기 제세동 — 정답</th><th>동기화 심율동전환</th></tr></thead><tbody> <tr><td>대상 리듬</td><td><b>심실세동</b>, 무맥성 심실빈맥</td><td>맥박이 있는 불안정 빈맥(심방세동·조동·단형 심실빈맥)</td></tr> <tr><td>R파</td><td>없음 → 동기화 불가</td><td>있음 → R파에 맞춰 충격(T파 위 충격 방지)</td></tr> <tr><td>환자 상태</td><td>맥박 없음(심정지)</td><td>맥박 있음, 저혈압·의식 변화</td></tr> </tbody></table> 「맥박이 있는가」가 먼저다. 맥박이 없고 제세동 가능 리듬이면 비동기, 맥박이 있는 불안정 빈맥이면 동기화다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "① 에피네프린은 무수축·무맥성 전기활동처럼 제세동이 불가능한 리듬이라면 가장 먼저 투여할 약이 된다.\n② 경피 심박조율은 맥박이 있으면서 아트로핀에 반응하지 않는 증상성 서맥이라면 정답이 된다.\n④ 동기화 심율동전환은 맥박이 있으면서 저혈압이 동반된 단형 심실빈맥처럼 R파가 분명한 불안정 빈맥이라면 정답이 된다.\n⑤ 아미오다론은 제세동을 두세 번 해도 심실세동이 계속되는 난치성 심실세동이라면 그때 투여한다."
+   },
+   {
+    "k": "함정",
+    "v": "빠르고 넓은 리듬이라 약물(아미오다론)이나 동기화 전환을 먼저 고르는 것 — 맥박 없는 심실세동은 즉시 비동기 제세동이다."
+   },
+   {
+    "k": "제작 가정",
+    "v": "원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). 원 그림 대장에 나이·성별이 없다 — 관상동맥 연축으로 심실세동이 생기는 흔한 연령대의 중년 남성을 가정했다. 답은 심전도 리듬으로 가린다 (가정한 정보: 56세 남자)"
+   },
+   {
+    "k": "학습목표",
+    "v": "크기와 모양이 불규칙하고 QRS 를 구분할 수 없는 파형을 심실세동으로 판독하고, 맥박이 없으면 즉시 비동기 제세동이 첫 처치임을 안다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 317: Cardiovascular Collapse, Cardiac Arrest, and Sudden Cardiac Death · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 262: Polymorphic Ventricular Tachycardia and Ventricular Fibrillation · Panchal AR, Bartos JA, Cabañas JG, et al. Part 3: Adult Basic and Advanced Life Support: 2020 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care. Circulation. 2020;142(16 Suppl 2):S366-S468 ## 출처 Case Report: Recurrent ventricular fibrillation induced by multivessel coronary artery spasm: a case supporting ICD for secondary prevention. Front Physiol. 2026 Jun 12;17:1808973. doi: 10.3389/fphys.2026.1808973 (CC BY) — Figure 3 · CC BY · https://creativecommons.org/licenses/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "QRS 를 구분할 수 없는 불규칙한 파형에 맥박이 없으면 심실세동 심정지 — 즉시 비동기 제세동",
+   "rival": [
+    "D"
+   ],
+   "discriminator": "맥박이 없고 R파가 없다 — 동기화할 대상이 없다",
+   "steps": 2,
+   "chain": [
+    "영상: P·QRS·T 구분 없는 불규칙한 굵은 파형 → 심실세동",
+    "경동맥 맥박 없음 → 제세동 가능 심정지 → 즉시 비동기 제세동"
+   ],
+   "key": [
+    {
+     "item": "영상: QRS 를 구분할 수 없는 불규칙한 굵은 파형",
+     "why": "심실세동",
+     "also": []
+    },
+    {
+     "item": "경동맥 맥박이 만져지지 않고",
+     "why": "심정지 — 동기화 전환 대상이 아님",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "숨을 헐떡이듯 쉬고 있다",
+     "why": "헐떡임은 정상 호흡이 아니라 심정지 호흡이다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "밤에 쉴 때 생기는 가슴 압박감",
+     "why": "관상동맥 연축을 시사하는 원인 단서 — 지금의 처치에는 영향이 없다",
+     "also": []
+    }
+   ],
+   "summary": "QRS 가 없는 불규칙한 파형은 심실세동이고 맥박이 없으므로 심정지다. 제세동 가능 리듬이므로 즉시 비동기 제세동을 한다.",
+   "switch": {
+    "choice": "A",
+    "condition": "같은 상황에서 감시 리듬이 평탄한 무수축이라면 제세동이 아니라 가슴압박과 에피네프린"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0833.png",
+   "caption": "사지유도 심전도 기록(50 mm/s · 10 mm/mV), 패널 글자는 원 그림의 것 — 출판된 그림에서 심전도 패널만 잘라냄 (PMC Open Access Subset, CC BY — 보정 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
+   "alt": "ECG 영상"
+  },
+  "attribution": {
+   "dataset": "PMC Open Access (PMC Article Datasets)",
+   "license": "CC BY",
+   "license_url": "https://creativecommons.org/licenses/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13303025/",
+   "asset_id": "PMC-PMC13303025_Figure3_A2",
+   "text": "Case Report: Recurrent ventricular fibrillation induced by multivessel coronary artery spasm: a case supporting ICD for secondary prevention. Front Physiol. 2026 Jun 12;17:1808973. doi: 10.3389/fphys.2026.1808973 (CC BY) — Figure 3"
+  },
+  "run_id": "20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "qid": "Q0003"
+ },
+ {
+  "id": "imaging-2026-0832",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "안과",
+  "kmleTopic": "Ophthalmology",
+  "track": "weak",
+  "weakPoint": "",
+  "subject_file": "안과",
+  "setSubject": "통합(KMLE 과목 배분 — 하루 세트의 영상 반쪽 16칸)",
+  "subtopic": "안과 — 두통과 일시적 시야 흐림이 있는 젊은 여성",
+  "type": "안과 — 두통과 일시적 시야 흐림이 있는 젊은 여성",
+  "modality": "FUNDUS",
+  "step": "",
+  "difficulty": 3,
+  "difficultyLabel": "중",
+  "created": "2026-11-29",
+  "vignette": "25세 여자가 두 달 전부터 매일 아침에 심해지는 두통과 일어설 때 몇 초씩 눈앞이 캄캄해지는 증상으로 왔다. 귀에서 맥박 소리가 들린다. 체질량지수 34 kg/m² 이다. 혈압 118/76 mmHg, 체온 36.6 ℃ 이다. 교정시력은 양안 1.0 이고 시야검사에서 맹점이 커져 있다. 신경학적 진찰에서 외전신경 마비 외에 국소 신경학적 결손은 없다. 조영증강 뇌 MRI 와 MR 정맥조영술은 정상이다. 요추천자 개방압은 34 cmH2O 이고 뇌척수액 세포 수·단백·당은 정상이다. 안저 사진은 그림과 같다.",
+  "question": "가장 적절한 치료는?",
+  "options": [
+   "아세타졸아마이드 투여와 체중 감량",
+   "고용량 메틸프레드니솔론 정맥 투여",
+   "시신경초 개창술",
+   "뇌실복강단락술",
+   "저분자량 헤파린 투여"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답 핵심: 안저에서 <b>양쪽 시신경유두가 크게 부어 경계가 지워지고 유두 주위 혈관이 가려진다</b> — <b>양측 유두부종</b>이다. 비만한 젊은 여성에서 <b>뇌 MRI·MR 정맥조영술이 정상</b>이고 <b>요추천자 개방압 34 cmH2O</b>로 높지만 <b>뇌척수액 성분은 정상</b>이므로 <b>특발두개내고혈압</b>이다. 시력이 보존되어 있으므로 일차 치료는 <b>아세타졸아마이드(탄산탈수효소 억제제)와 체중 감량</b>이다.\n- 원리: <b>유두부종은 두개내압이 시신경으로 전달된 결과다</b>: 시신경은 뇌척수액이 차 있는 시신경초에 싸여 있어 두개내압이 오르면 시신경 축삭의 축형질 흐름이 유두에서 막히고, 축삭이 부풀어 유두 경계가 흐려지며 유두 위를 지나는 혈관이 가려진다. 그래서 유두부종은 원칙적으로 <b>양측</b>이고 초기에는 시력이 보존된다(맹점 확대만).<br> <b>진단은 「다른 원인이 없음」으로 한다</b>: 종괴·수두증·정맥동 혈전을 MRI·MRV 로 배제하고, 뇌척수액 성분이 정상이며 압력만 높아야(성인 >25 cmH2O) 특발두개내고혈압이다.<br> <b>치료의 목표는 시력 보존</b>: 아세타졸아마이드는 맥락얼기의 탄산탈수효소를 막아 뇌척수액 생성을 줄이고, 체중 감량은 원인 자체를 줄인다. 시력이 빠르게 떨어지면 그때 시신경초 개창술이나 단락술을 한다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">특발두개내고혈압 — 정답</th><th>시신경염 — 스테로이드</th></tr></thead><tbody> <tr><td>침범</td><td><b>양측</b> 유두부종</td><td>대개 한쪽</td></tr> <tr><td>시력</td><td>초기 <b>보존</b>, 맹점 확대</td><td>급격한 저하, 색각 이상, 안구운동 통증</td></tr> <tr><td>뇌척수액</td><td>압력만 상승, 성분 정상</td><td>압력 정상</td></tr> <tr><td>치료</td><td>아세타졸아마이드 + 체중 감량</td><td>고용량 메틸프레드니솔론</td></tr> </tbody></table> 두 질환 모두 유두가 부어 보일 수 있지만, 「양측인가·시력이 보존되는가·뇌척수액 압력이 높은가」 세 질문이 둘을 가른다.\n- 오답 이유:\n  - ② 고용량 메틸프레드니솔론은 한쪽 눈의 급격한 시력 저하와 안구운동 통증이 있는 시신경염이라면 정답이 된다.\n  - ③ 시신경초 개창술은 약물 치료에도 시력·시야가 빠르게 나빠지는 특발두개내고혈압이라면 고려하는 수술이다.\n  - ④ 뇌실복강단락술은 약물로 조절되지 않는 두통과 시력 저하가 함께 진행하는 경우라면 선택할 수 있는 수술이다.\n  - ⑤ 헤파린은 MR 정맥조영술에서 정맥동 혈전이 보여 두개내압 상승의 원인이 된 경우라면 정답이 된다.\n- 함정: 유두가 부었다는 것만 보고 시신경염 치료(스테로이드)를 고르는 것 — 양측이고 시력이 보존되며 개방압이 높으면 두개내압 상승이다.\n- 학습목표: 양측 유두부종을 판독하고, 뇌 영상이 정상이며 뇌척수액 압력만 높고 성분이 정상이면 특발두개내고혈압으로 진단해 아세타졸아마이드와 체중 감량으로 치료함을 안다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 34: Disorders of the Eye · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 17: Headache · Friedman DI, Liu GT, Digre KB. Revised diagnostic criteria for the pseudotumor cerebri syndrome in adults and children. Neurology. 2013;81(13):1159-1165\n\n## 출처\n- Severe bilateral papilledema after sigmoid sinus constriction surgery: a case report. BMC Ophthalmol. 2023 Dec 8;23:500. doi: 10.1186/s12886-023-03252-1 (CC BY) — Fig. 1 · CC BY · https://creativecommons.org/licenses/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "안저에서 <b>양쪽 시신경유두가 크게 부어 경계가 지워지고 유두 주위 혈관이 가려진다</b> — <b>양측 유두부종</b>이다. 비만한 젊은 여성에서 <b>뇌 MRI·MR 정맥조영술이 정상</b>이고 <b>요추천자 개방압 34 cmH2O</b>로 높지만 <b>뇌척수액 성분은 정상</b>이므로 <b>특발두개내고혈압</b>이다. 시력이 보존되어 있으므로 일차 치료는 <b>아세타졸아마이드(탄산탈수효소 억제제)와 체중 감량</b>이다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>유두부종은 두개내압이 시신경으로 전달된 결과다</b>: 시신경은 뇌척수액이 차 있는 시신경초에 싸여 있어 두개내압이 오르면 시신경 축삭의 축형질 흐름이 유두에서 막히고, 축삭이 부풀어 유두 경계가 흐려지며 유두 위를 지나는 혈관이 가려진다. 그래서 유두부종은 원칙적으로 <b>양측</b>이고 초기에는 시력이 보존된다(맹점 확대만).<br> <b>진단은 「다른 원인이 없음」으로 한다</b>: 종괴·수두증·정맥동 혈전을 MRI·MRV 로 배제하고, 뇌척수액 성분이 정상이며 압력만 높아야(성인 >25 cmH2O) 특발두개내고혈압이다.<br> <b>치료의 목표는 시력 보존</b>: 아세타졸아마이드는 맥락얼기의 탄산탈수효소를 막아 뇌척수액 생성을 줄이고, 체중 감량은 원인 자체를 줄인다. 시력이 빠르게 떨어지면 그때 시신경초 개창술이나 단락술을 한다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">특발두개내고혈압 — 정답</th><th>시신경염 — 스테로이드</th></tr></thead><tbody> <tr><td>침범</td><td><b>양측</b> 유두부종</td><td>대개 한쪽</td></tr> <tr><td>시력</td><td>초기 <b>보존</b>, 맹점 확대</td><td>급격한 저하, 색각 이상, 안구운동 통증</td></tr> <tr><td>뇌척수액</td><td>압력만 상승, 성분 정상</td><td>압력 정상</td></tr> <tr><td>치료</td><td>아세타졸아마이드 + 체중 감량</td><td>고용량 메틸프레드니솔론</td></tr> </tbody></table> 두 질환 모두 유두가 부어 보일 수 있지만, 「양측인가·시력이 보존되는가·뇌척수액 압력이 높은가」 세 질문이 둘을 가른다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "② 고용량 메틸프레드니솔론은 한쪽 눈의 급격한 시력 저하와 안구운동 통증이 있는 시신경염이라면 정답이 된다.\n③ 시신경초 개창술은 약물 치료에도 시력·시야가 빠르게 나빠지는 특발두개내고혈압이라면 고려하는 수술이다.\n④ 뇌실복강단락술은 약물로 조절되지 않는 두통과 시력 저하가 함께 진행하는 경우라면 선택할 수 있는 수술이다.\n⑤ 헤파린은 MR 정맥조영술에서 정맥동 혈전이 보여 두개내압 상승의 원인이 된 경우라면 정답이 된다."
+   },
+   {
+    "k": "함정",
+    "v": "유두가 부었다는 것만 보고 시신경염 치료(스테로이드)를 고르는 것 — 양측이고 시력이 보존되며 개방압이 높으면 두개내압 상승이다."
+   },
+   {
+    "k": "학습목표",
+    "v": "양측 유두부종을 판독하고, 뇌 영상이 정상이며 뇌척수액 압력만 높고 성분이 정상이면 특발두개내고혈압으로 진단해 아세타졸아마이드와 체중 감량으로 치료함을 안다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 34: Disorders of the Eye · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 17: Headache · Friedman DI, Liu GT, Digre KB. Revised diagnostic criteria for the pseudotumor cerebri syndrome in adults and children. Neurology. 2013;81(13):1159-1165 ## 출처 Severe bilateral papilledema after sigmoid sinus constriction surgery: a case report. BMC Ophthalmol. 2023 Dec 8;23:500. doi: 10.1186/s12886-023-03252-1 (CC BY) — Fig. 1 · CC BY · https://creativecommons.org/licenses/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "양측 유두부종에 영상이 정상이고 개방압만 높으며 뇌척수액이 정상이면 특발두개내고혈압 — 시력이 보존되면 아세타졸아마이드와 체중 감량",
+   "rival": [
+    "B"
+   ],
+   "discriminator": "양측 유두부종·시력 보존·개방압 상승 — 시신경염의 한쪽 시력 저하와 다르다",
+   "steps": 3,
+   "chain": [
+    "영상: 양측 시신경유두 부종, 경계 소실 → 두개내압 상승",
+    "MRI·MRV 정상 + 개방압 34 cmH2O + 뇌척수액 성분 정상 → 특발두개내고혈압",
+    "교정시력 1.0 으로 보존 → 수술이 아니라 아세타졸아마이드와 체중 감량"
+   ],
+   "key": [
+    {
+     "item": "영상: 양측 시신경유두가 부어 경계가 지워짐",
+     "why": "두개내압 상승의 직접 소견",
+     "also": []
+    },
+    {
+     "item": "요추천자 개방압은 34 cmH2O",
+     "why": "두개내압 상승 확인",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "조영증강 뇌 MRI 와 MR 정맥조영술은 정상",
+     "why": "종괴·정맥동 혈전 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "뇌척수액 세포 수·단백·당은 정상",
+     "why": "수막염·염증성 원인 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "교정시력은 양안 1.0",
+     "why": "시력이 보존되어 수술 대상이 아니다",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "체질량지수 34 kg/m²",
+     "why": "위험인자 — 진단은 압력과 배제로 한다",
+     "also": []
+    }
+   ],
+   "summary": "양측 유두부종, 정상 MRI·MRV, 성분 정상인 뇌척수액에 압력만 높아 특발두개내고혈압이다. 시력이 보존되어 아세타졸아마이드와 체중 감량이 치료다.",
+   "switch": {
+    "choice": "C",
+    "condition": "약물 치료 중 시야가 빠르게 좁아지고 시력이 떨어지면 시신경초 개창술(또는 단락술)"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0832.jpg",
+   "caption": "양안 컬러 안저 사진, OD·OS 표지는 원 그림의 것 — 출판된 증례 그림 한 컷 그대로 (PMC Open Access Subset, CC BY — 크롭·보정 없음)",
+   "alt": "FUNDUS 영상"
+  },
+  "attribution": {
+   "dataset": "PMC Open Access (PMC Article Datasets)",
+   "license": "CC BY",
+   "license_url": "https://creativecommons.org/licenses/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10704719/",
+   "asset_id": "PMC-PMC10704719_Fig1",
+   "text": "Severe bilateral papilledema after sigmoid sinus constriction surgery: a case report. BMC Ophthalmol. 2023 Dec 8;23:500. doi: 10.1186/s12886-023-03252-1 (CC BY) — Fig. 1"
+  },
+  "run_id": "20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "qid": "Q0002"
+ },
+ {
+  "id": "imaging-2026-0831",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "피부과",
+  "kmleTopic": "Dermatology",
+  "track": "base",
+  "weakPoint": "",
+  "subject_file": "피부과",
+  "setSubject": "통합(KMLE 과목 배분 — 하루 세트의 영상 반쪽 16칸)",
+  "subtopic": "피부 — 커지는 등의 갈색 반점",
+  "type": "피부 — 커지는 등의 갈색 반점",
+  "modality": "DERMOSCOPY",
+  "step": "",
+  "difficulty": 3,
+  "difficultyLabel": "중",
+  "created": "2026-11-29",
+  "vignette": "52세 여자가 등에 있는 갈색 반점이 1년 사이에 커지고 색이 짙어졌다고 왔다. 가렵거나 피가 난 적은 없다. 다른 병력은 없다. 병변은 지름 11 mm 이고 경계가 고르지 않으며 만지면 약간 튀어나와 있다. 겨드랑이와 목의 림프절은 만져지지 않는다. 더모스코피 사진은 그림과 같다.",
+  "question": "가장 적절한 처치는?",
+  "options": [
+   "표면 면도 생검 후 경과 관찰",
+   "이미퀴모드 연고 도포",
+   "1~3 mm 경계를 둔 전층 절제 생검",
+   "3개월 뒤 더모스코피 추적",
+   "냉동치료"
+  ],
+  "answer": 3,
+  "explanationText": "- 정답 핵심: 더모스코피에서 병변이 <b>비대칭</b>이고 <b>여러 색(연갈색·진갈색·중심의 검은 덩이)</b>이 섞여 있으며, 가장자리에 <b>불규칙한 갈색 점·덩이와 줄무늬 돌출</b>, 가운데 <b>퇴행처럼 보이는 흰 부위</b>가 있다 — 흑색종을 강하게 의심하는 구조다. 임상적으로도 1년 사이 커지고 색이 짙어졌다(변화). 흑색종 의심 병변은 진단과 <b>두께(Breslow) 측정</b>을 위해 병변 전체를 <b>1~3 mm 경계로 피하지방까지 전층 절제 생검</b>한다.\n- 원리: <b>흑색종 치료의 모든 결정은 두께에서 나온다</b>: 수술 절제연(1 cm 또는 2 cm), 감시림프절 생검 여부, 병기는 모두 병리에서 잰 Breslow 두께와 궤양 유무로 정한다. 그래서 첫 생검은 <b>병변 전체를 깊이까지</b> 얻어야 한다 — 일부만 깎으면 가장 깊은 부분이 잘려 두께를 실제보다 얇게 잰다.<br> <b>왜 처음부터 넓게 자르지 않는가</b>: 진단 전에 넓게 절제하면 림프 흐름이 바뀌어 나중의 감시림프절 생검이 부정확해진다. 그래서 1~3 mm 경계의 절제 생검 → 두께 확인 → 그에 맞는 광범위 절제의 순서를 밟는다.<br> <b>더모스코피의 경고 구조</b>: 비대칭, 둘 이상의 색, 가장자리의 불규칙한 점·덩이, 줄무늬(streaks), 퇴행 구조, 청백색 막은 멜라닌세포가 무질서하게 증식하며 퍼지는 모습을 반영한다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">흑색종 의심 — 정답</th><th>양성 모반 — 추적 관찰</th></tr></thead><tbody> <tr><td>대칭</td><td><b>비대칭</b>(색·구조 모두)</td><td>대칭</td></tr> <tr><td>색</td><td><b>세 가지 이상</b>, 검은 덩이</td><td>한두 가지 갈색</td></tr> <tr><td>가장자리</td><td>불규칙한 점·덩이, <b>줄무늬 돌출</b></td><td>고르게 옅어지는 그물</td></tr> <tr><td>처치</td><td>1~3 mm 경계 전층 절제 생검</td><td>사진 기록 후 추적</td></tr> </tbody></table> 추적 관찰은 경고 구조가 없고 변화가 확실하지 않은 병변에 쓴다. 이미 커지고 색이 변한 병변에 경고 구조까지 있으면 기다리지 않는다.\n- 오답 이유:\n  - ① 표면 면도 생검은 깊이를 잘라 두께를 낮게 잴 수 있어, 기저세포암처럼 표피 가까운 병변을 확인할 때라면 맞는 선택이다.\n  - ② 이미퀴모드는 표재 기저세포암이나 광선각화증의 국소 치료이고, 침윤 가능성이 있는 흑색종의 일차 치료가 될 수 없다.\n  - ④ 3개월 뒤 추적은 경고 구조가 없고 경계가 애매한 비전형 모반에서 변화를 보려 할 때라면 정답이 된다.\n  - ⑤ 냉동치료는 지루각화증·광선각화증처럼 양성이 확실한 표재 병변일 때 쓰며, 조직을 남기지 않아 흑색종 의심에는 쓰지 않는다.\n- 함정: 흑색종을 의심하면서 일부만 깎거나 바로 넓게 절제하는 것 — 첫 단계는 두께를 잴 수 있는 좁은 경계의 전층 절제 생검이다.\n- 제작 가정: 원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). ISIC 기록에 나이·성별·부위가 없다 — 표재확산흑색종이 가장 흔한 중년 성인과 등(체간)을 가정했다. 답은 더모스코피 소견으로 가린다 (가정한 정보: 52세 여자 · 등에 있는 갈색 반점)\n- 학습목표: 비대칭·여러 색·불규칙한 가장자리 점과 줄무늬 돌출을 보이는 색소 병변을 흑색종 의심으로 판독하고, 다음 처치가 좁은 경계의 전층 절제 생검임을 안다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 81: Cancer of the Skin · Swetter SM, Tsao H, Bichakjian CK, et al. Guidelines of care for the management of primary cutaneous melanoma. J Am Acad Dermatol. 2019;80(1):208-250\n\n## 출처\n- ISIC Archive ISIC_0046344 (CC-BY) · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "더모스코피에서 병변이 <b>비대칭</b>이고 <b>여러 색(연갈색·진갈색·중심의 검은 덩이)</b>이 섞여 있으며, 가장자리에 <b>불규칙한 갈색 점·덩이와 줄무늬 돌출</b>, 가운데 <b>퇴행처럼 보이는 흰 부위</b>가 있다 — 흑색종을 강하게 의심하는 구조다. 임상적으로도 1년 사이 커지고 색이 짙어졌다(변화). 흑색종 의심 병변은 진단과 <b>두께(Breslow) 측정</b>을 위해 병변 전체를 <b>1~3 mm 경계로 피하지방까지 전층 절제 생검</b>한다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>흑색종 치료의 모든 결정은 두께에서 나온다</b>: 수술 절제연(1 cm 또는 2 cm), 감시림프절 생검 여부, 병기는 모두 병리에서 잰 Breslow 두께와 궤양 유무로 정한다. 그래서 첫 생검은 <b>병변 전체를 깊이까지</b> 얻어야 한다 — 일부만 깎으면 가장 깊은 부분이 잘려 두께를 실제보다 얇게 잰다.<br> <b>왜 처음부터 넓게 자르지 않는가</b>: 진단 전에 넓게 절제하면 림프 흐름이 바뀌어 나중의 감시림프절 생검이 부정확해진다. 그래서 1~3 mm 경계의 절제 생검 → 두께 확인 → 그에 맞는 광범위 절제의 순서를 밟는다.<br> <b>더모스코피의 경고 구조</b>: 비대칭, 둘 이상의 색, 가장자리의 불규칙한 점·덩이, 줄무늬(streaks), 퇴행 구조, 청백색 막은 멜라닌세포가 무질서하게 증식하며 퍼지는 모습을 반영한다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">흑색종 의심 — 정답</th><th>양성 모반 — 추적 관찰</th></tr></thead><tbody> <tr><td>대칭</td><td><b>비대칭</b>(색·구조 모두)</td><td>대칭</td></tr> <tr><td>색</td><td><b>세 가지 이상</b>, 검은 덩이</td><td>한두 가지 갈색</td></tr> <tr><td>가장자리</td><td>불규칙한 점·덩이, <b>줄무늬 돌출</b></td><td>고르게 옅어지는 그물</td></tr> <tr><td>처치</td><td>1~3 mm 경계 전층 절제 생검</td><td>사진 기록 후 추적</td></tr> </tbody></table> 추적 관찰은 경고 구조가 없고 변화가 확실하지 않은 병변에 쓴다. 이미 커지고 색이 변한 병변에 경고 구조까지 있으면 기다리지 않는다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "① 표면 면도 생검은 깊이를 잘라 두께를 낮게 잴 수 있어, 기저세포암처럼 표피 가까운 병변을 확인할 때라면 맞는 선택이다.\n② 이미퀴모드는 표재 기저세포암이나 광선각화증의 국소 치료이고, 침윤 가능성이 있는 흑색종의 일차 치료가 될 수 없다.\n④ 3개월 뒤 추적은 경고 구조가 없고 경계가 애매한 비전형 모반에서 변화를 보려 할 때라면 정답이 된다.\n⑤ 냉동치료는 지루각화증·광선각화증처럼 양성이 확실한 표재 병변일 때 쓰며, 조직을 남기지 않아 흑색종 의심에는 쓰지 않는다."
+   },
+   {
+    "k": "함정",
+    "v": "흑색종을 의심하면서 일부만 깎거나 바로 넓게 절제하는 것 — 첫 단계는 두께를 잴 수 있는 좁은 경계의 전층 절제 생검이다."
+   },
+   {
+    "k": "제작 가정",
+    "v": "원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). ISIC 기록에 나이·성별·부위가 없다 — 표재확산흑색종이 가장 흔한 중년 성인과 등(체간)을 가정했다. 답은 더모스코피 소견으로 가린다 (가정한 정보: 52세 여자 · 등에 있는 갈색 반점)"
+   },
+   {
+    "k": "학습목표",
+    "v": "비대칭·여러 색·불규칙한 가장자리 점과 줄무늬 돌출을 보이는 색소 병변을 흑색종 의심으로 판독하고, 다음 처치가 좁은 경계의 전층 절제 생검임을 안다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 81: Cancer of the Skin · Swetter SM, Tsao H, Bichakjian CK, et al. Guidelines of care for the management of primary cutaneous melanoma. J Am Acad Dermatol. 2019;80(1):208-250 ## 출처 ISIC Archive ISIC_0046344 (CC-BY) · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "다음 처치",
+   "decision": "경고 구조가 여럿인 색소 병변은 흑색종 의심 — 두께를 재기 위해 1~3 mm 경계의 전층 절제 생검을 먼저 한다",
+   "rival": [
+    "A"
+   ],
+   "discriminator": "면도 생검은 깊이를 잘라 Breslow 두께를 잴 수 없다 — 전체 두께가 필요하다",
+   "steps": 2,
+   "chain": [
+    "영상: 비대칭·여러 색·가장자리 불규칙한 점과 줄무늬 돌출 → 흑색종 의심",
+    "치료 범위를 두께가 정함 → 병변 전체를 깊이까지 얻는 좁은 경계 전층 절제 생검"
+   ],
+   "key": [
+    {
+     "item": "영상: 비대칭, 세 가지 이상의 색, 가장자리의 줄무늬 돌출",
+     "why": "흑색종의 더모스코피 경고 구조",
+     "also": []
+    },
+    {
+     "item": "1년 사이에 커지고 색이 짙어졌다",
+     "why": "변화(Evolving)는 흑색종의 중요한 임상 단서",
+     "also": []
+    },
+    {
+     "item": "지름 11 mm",
+     "why": "6 mm 초과",
+     "also": []
+    }
+   ],
+   "ruleOut": [],
+   "management": [
+    {
+     "item": "겨드랑이와 목의 림프절은 만져지지 않는다",
+     "why": "임상적 전이 소견이 없어 생검부터 시작한다",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "가렵거나 피가 난 적은 없다",
+     "why": "증상이 없다고 흑색종 가능성이 낮아지지는 않는다",
+     "also": []
+    }
+   ],
+   "summary": "비대칭·여러 색·줄무늬 돌출의 경고 구조와 최근 변화가 흑색종을 의심하게 한다. 치료 범위를 두께가 정하므로 1~3 mm 경계 전층 절제 생검이 다음 처치다.",
+   "switch": {
+    "choice": "D",
+    "condition": "대칭이고 색이 한 가지이며 변화가 불확실한 비전형 모반이라면 사진 기록 후 3개월 추적"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0831.jpg",
+   "caption": "더모스코피 사진, 원본 그대로 크기 조정만 (ISIC Archive, CC BY 4.0 — 크롭·색보정 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
+   "alt": "DERMOSCOPY 영상"
+  },
+  "attribution": {
+   "dataset": "ISIC Archive",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://www.isic-archive.com/collections?imageId=ISIC_0046344",
+   "asset_id": "ISIC-ISIC_0046344",
+   "text": "ISIC Archive ISIC_0046344 (CC-BY)"
+  },
+  "run_id": "20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "qid": "Q0001"
+ },
+ {
+  "id": "imaging-2026-0846",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "산부인과",
+  "kmleTopic": "Obstetrics & Gynecology",
+  "track": "base",
+  "weakPoint": "",
+  "subject_file": "산부인과",
+  "setSubject": "통합(KMLE 과목 배분 — 하루 세트의 영상 반쪽 16칸)",
+  "subtopic": "부인과 — 무월경 7주 질 출혈과 골반 통증",
+  "type": "부인과 — 무월경 7주 질 출혈과 골반 통증",
+  "modality": "",
+  "step": "",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-11-29",
+  "vignette": "29세 여자가 마지막 월경 후 7주째에 이틀 전부터 생긴 소량의 질 출혈과 왼쪽 아랫배 통증으로 왔다. 이전 임신은 없다. 혈압 122/74 mmHg, 맥박 82회/분, 체온 36.7 ℃ 이다. 왼쪽 아랫배에 가벼운 압통이 있고 반발통은 없다. 혈청 β-hCG 는 2,400 mIU/mL 이고 48시간 전 2,250 mIU/mL 이었다. 혈색소 13.0 g/dL, AST·ALT·크레아티닌은 정상이다. 질식 초음파에서 자궁 안에 임신낭이 없고, 왼쪽 부속기에 2.6 cm 크기의 고리 모양 종괴가 있으며 태아 심박동은 없다. 더글라스와에 액체는 소량이다. 환자는 이후 외래 추적을 잘 받을 수 있다.",
+  "question": "가장 적절한 치료는?",
+  "options": [
+   "미페프리스톤 경구 투여",
+   "메토트렉세이트 근육 주사",
+   "응급 복강경 난관절제술",
+   "자궁내막 소파술",
+   "48시간 뒤 β-hCG 재검"
+  ],
+  "answer": 2,
+  "explanationText": "- 정답 핵심: 자궁 안 임신낭이 없는데 β-hCG 가 <b>판별 기준(약 1,500~3,500)을 넘고</b> 48시간 동안 거의 오르지 않았으며(2,250 → 2,400), <b>왼쪽 부속기에 고리 모양 종괴</b>가 있다 — <b>난관 이소성 임신</b>이다. <b>혈역학적으로 안정</b>되어 있고 파열 소견이 없으며, <b>β-hCG 5,000 미만·종괴 3.5 cm 미만·태아 심박동 없음</b>, 간·신기능 정상, 추적 가능하므로 <b>메토트렉세이트 단독 근육 주사</b>의 조건을 모두 만족한다. 이후 4·7일째 β-hCG 를 재어 15 % 이상 줄어드는지 확인한다.\n- 원리: <b>메토트렉세이트가 듣는 이유</b>: 엽산 길항제로 DNA 합성에 필요한 테트라히드로엽산 생성을 막아, 빠르게 분열하는 영양막세포를 멈추게 한다. 영양막이 작고 활동성이 낮을수록 약만으로 흡수된다.<br> <b>조건이 붙는 이유</b>: β-hCG 가 높거나, 종괴가 크거나, 태아 심박동이 있으면 영양막 양이 많아 실패와 치료 중 난관 파열 위험이 커진다. 파열은 복강 내 대량 출혈로 이어지므로, 이미 파열이 의심되거나(저혈압·복막 자극·다량 복강 내 액체) 추적이 불가능한 환자는 수술한다. 간·신장으로 배설되고 골수를 억제하므로 간·신기능·혈구가 정상이어야 한다.<br> <b>기다리기만 하는 경우와의 차이</b>: β-hCG 가 낮고(대개 200~1,000 미만) 스스로 떨어지고 있으면 기대 요법도 가능하지만, 이 환자는 2,400 이고 줄지 않아 치료가 필요하다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">메토트렉세이트 — 정답</th><th>복강경 난관절제술</th></tr></thead><tbody> <tr><td>혈역학</td><td><b>안정</b>, 파열 소견 없음</td><td>불안정·<b>파열 의심</b>(다량 복강 내 액체)</td></tr> <tr><td>β-hCG</td><td>대개 <b>5,000 미만</b></td><td>높음(5,000 이상)</td></tr> <tr><td>종괴·심박동</td><td>3.5 cm 미만, 심박동 없음</td><td>크거나 심박동 있음</td></tr> <tr><td>그 밖의 조건</td><td>간·신기능 정상, 추적 가능</td><td>약물 금기·추적 불가</td></tr> </tbody></table> 조건 하나라도 벗어나면 수술 쪽으로 기운다. 이 환자는 모든 조건이 약물 쪽이다.\n- 오답 이유:\n  - ① 미페프리스톤은 자궁 안 임신낭이 확인된 초기 유산의 약물 배출에 쓰며, 이소성 임신의 치료제가 아니다.\n  - ③ 응급 난관절제술은 혈압이 떨어지고 복막 자극 징후와 다량의 복강 내 액체가 있는 파열 이소성 임신이라면 정답이 된다.\n  - ④ 자궁내막 소파술은 위치 불명 임신에서 자궁 내 유산을 구별하려고 융모 조직을 확인하려 할 때라면 쓸 수 있다.\n  - ⑤ 48시간 뒤 재검은 β-hCG 가 판별 기준 아래이고 초음파에서 위치가 확인되지 않는 위치 불명 임신이라면 정답이 된다.\n- 함정: 출혈과 통증만 보고 바로 수술하거나 시간을 더 끄는 것 — 안정된 비파열 이소성 임신은 조건을 확인해 메토트렉세이트로 치료한다.\n- 학습목표: 자궁 안 임신낭이 없고 부속기 종괴가 있는 혈역학적으로 안정된 이소성 임신에서 메토트렉세이트 단독 치료의 조건(hCG·종괴 크기·심박동·파열 없음)을 적용한다\n- 근거·출처: American College of Obstetricians and Gynecologists. Tubal ectopic pregnancy: ACOG Practice Bulletin No. 193. Obstet Gynecol. 2018;131(3):e91-e103 · Barnhart KT. Clinical practice. Ectopic pregnancy. N Engl J Med. 2009;361(4):379-387",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "자궁 안 임신낭이 없는데 β-hCG 가 <b>판별 기준(약 1,500~3,500)을 넘고</b> 48시간 동안 거의 오르지 않았으며(2,250 → 2,400), <b>왼쪽 부속기에 고리 모양 종괴</b>가 있다 — <b>난관 이소성 임신</b>이다. <b>혈역학적으로 안정</b>되어 있고 파열 소견이 없으며, <b>β-hCG 5,000 미만·종괴 3.5 cm 미만·태아 심박동 없음</b>, 간·신기능 정상, 추적 가능하므로 <b>메토트렉세이트 단독 근육 주사</b>의 조건을 모두 만족한다. 이후 4·7일째 β-hCG 를 재어 15 % 이상 줄어드는지 확인한다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>메토트렉세이트가 듣는 이유</b>: 엽산 길항제로 DNA 합성에 필요한 테트라히드로엽산 생성을 막아, 빠르게 분열하는 영양막세포를 멈추게 한다. 영양막이 작고 활동성이 낮을수록 약만으로 흡수된다.<br> <b>조건이 붙는 이유</b>: β-hCG 가 높거나, 종괴가 크거나, 태아 심박동이 있으면 영양막 양이 많아 실패와 치료 중 난관 파열 위험이 커진다. 파열은 복강 내 대량 출혈로 이어지므로, 이미 파열이 의심되거나(저혈압·복막 자극·다량 복강 내 액체) 추적이 불가능한 환자는 수술한다. 간·신장으로 배설되고 골수를 억제하므로 간·신기능·혈구가 정상이어야 한다.<br> <b>기다리기만 하는 경우와의 차이</b>: β-hCG 가 낮고(대개 200~1,000 미만) 스스로 떨어지고 있으면 기대 요법도 가능하지만, 이 환자는 2,400 이고 줄지 않아 치료가 필요하다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">메토트렉세이트 — 정답</th><th>복강경 난관절제술</th></tr></thead><tbody> <tr><td>혈역학</td><td><b>안정</b>, 파열 소견 없음</td><td>불안정·<b>파열 의심</b>(다량 복강 내 액체)</td></tr> <tr><td>β-hCG</td><td>대개 <b>5,000 미만</b></td><td>높음(5,000 이상)</td></tr> <tr><td>종괴·심박동</td><td>3.5 cm 미만, 심박동 없음</td><td>크거나 심박동 있음</td></tr> <tr><td>그 밖의 조건</td><td>간·신기능 정상, 추적 가능</td><td>약물 금기·추적 불가</td></tr> </tbody></table> 조건 하나라도 벗어나면 수술 쪽으로 기운다. 이 환자는 모든 조건이 약물 쪽이다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "① 미페프리스톤은 자궁 안 임신낭이 확인된 초기 유산의 약물 배출에 쓰며, 이소성 임신의 치료제가 아니다.\n③ 응급 난관절제술은 혈압이 떨어지고 복막 자극 징후와 다량의 복강 내 액체가 있는 파열 이소성 임신이라면 정답이 된다.\n④ 자궁내막 소파술은 위치 불명 임신에서 자궁 내 유산을 구별하려고 융모 조직을 확인하려 할 때라면 쓸 수 있다.\n⑤ 48시간 뒤 재검은 β-hCG 가 판별 기준 아래이고 초음파에서 위치가 확인되지 않는 위치 불명 임신이라면 정답이 된다."
+   },
+   {
+    "k": "함정",
+    "v": "출혈과 통증만 보고 바로 수술하거나 시간을 더 끄는 것 — 안정된 비파열 이소성 임신은 조건을 확인해 메토트렉세이트로 치료한다."
+   },
+   {
+    "k": "학습목표",
+    "v": "자궁 안 임신낭이 없고 부속기 종괴가 있는 혈역학적으로 안정된 이소성 임신에서 메토트렉세이트 단독 치료의 조건(hCG·종괴 크기·심박동·파열 없음)을 적용한다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "American College of Obstetricians and Gynecologists. Tubal ectopic pregnancy: ACOG Practice Bulletin No. 193. Obstet Gynecol. 2018;131(3):e91-e103 · Barnhart KT. Clinical practice. Ectopic pregnancy. N Engl J Med. 2009;361(4):379-387"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "안정된 비파열 난관 이소성 임신에서 β-hCG 5,000 미만·종괴 3.5 cm 미만·심박동 없음·추적 가능이면 메토트렉세이트 근육 주사",
+   "rival": [
+    "C"
+   ],
+   "discriminator": "혈압·맥박이 안정적이고 반발통·다량 복강 내 액체가 없다 — 파열 소견이 없다",
+   "steps": 3,
+   "chain": [
+    "자궁 내 임신낭 없음 + β-hCG 2,400(판별 기준 이상, 정체) + 부속기 고리 종괴 → 난관 이소성 임신",
+    "혈역학 안정 + 반발통 없음 + 액체 소량 → 비파열",
+    "β-hCG <5,000 · 2.6 cm · 심박동 없음 · 간·신기능 정상 · 추적 가능 → 메토트렉세이트"
+   ],
+   "key": [
+    {
+     "item": "자궁 안에 임신낭이 없고",
+     "why": "판별 기준 이상의 hCG 에서 자궁 내 임신 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "왼쪽 부속기에 2.6 cm 크기의 고리 모양 종괴",
+     "why": "난관 이소성 임신 — 3.5 cm 미만",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "혈압 122/74 mmHg, 맥박 82회/분",
+     "why": "파열·대량 출혈 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "혈청 β-hCG 는 2,400 mIU/mL",
+     "why": "5,000 미만 — 약물 치료 성공률이 높다",
+     "also": []
+    },
+    {
+     "item": "태아 심박동은 없다",
+     "why": "약물 치료 조건",
+     "also": []
+    },
+    {
+     "item": "AST·ALT·크레아티닌은 정상",
+     "why": "메토트렉세이트 금기가 없다",
+     "also": []
+    },
+    {
+     "item": "외래 추적을 잘 받을 수 있다",
+     "why": "약물 치료의 조건",
+     "also": []
+    }
+   ],
+   "background": [],
+   "summary": "자궁 내 임신낭 없이 정체된 β-hCG 와 부속기 고리 종괴가 있어 난관 이소성 임신이다. 파열 소견이 없고 약물 치료 조건을 모두 만족하므로 메토트렉세이트 근육 주사를 한다.",
+   "switch": {
+    "choice": "C",
+    "condition": "혈압이 떨어지고 반발통과 다량의 복강 내 액체가 보이면 응급 복강경 난관절제술"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": null,
+  "attribution": {
+   "dataset": "",
+   "license": "",
+   "license_url": "",
+   "url": "",
+   "asset_id": "",
+   "text": ""
+  },
+  "run_id": "20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "qid": "Q0016"
+ },
+ {
+  "id": "imaging-2026-0845",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "외과",
+  "kmleTopic": "General Surgery",
+  "track": "base",
+  "weakPoint": "",
+  "subject_file": "외과",
+  "setSubject": "통합(KMLE 과목 배분 — 하루 세트의 영상 반쪽 16칸)",
+  "subtopic": "외과 — 복통 6일째 오른쪽 아랫배 덩이",
+  "type": "외과 — 복통 6일째 오른쪽 아랫배 덩이",
+  "modality": "",
+  "step": "",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-11-29",
+  "vignette": "28세 남자가 6일 전 명치 통증으로 시작해 오른쪽 아랫배로 옮겨 간 복통이 계속되어 왔다. 집에서 진통제만 먹었다. 혈압 124/76 mmHg, 맥박 96회/분, 체온 38.2 ℃ 이다. 오른쪽 아랫배에 압통이 있는 단단한 덩이가 만져지고, 복부 전체의 반발통이나 근육 강직은 없다. 백혈구 14,600/mm³, C-반응단백 12.8 mg/dL 이다. 복부 조영증강 CT 에서 충수 주위에 벽이 조영되는 5 cm 크기의 액체 저류가 있고 복강 내 자유 공기와 복수는 없다. 정맥 항생제를 시작했다.",
+  "question": "다음으로 가장 적절한 처치는?",
+  "options": [
+   "대장내시경",
+   "경구 항생제로 바꾸어 퇴원",
+   "CT 유도 경피 배액",
+   "응급 개복 충수절제술",
+   "응급 복강경 충수절제술"
+  ],
+  "answer": 3,
+  "explanationText": "- 정답 핵심: 6일에 걸친 전형적인 이동성 통증 뒤 <b>오른쪽 아랫배에 단단한 덩이</b>가 만져지고, CT 에서 <b>충수 주위에 벽이 조영되는 5 cm 액체 저류</b>가 있다 — <b>천공된 충수염이 국한된 충수 주위 농양</b>이다. <b>범발성 복막염 소견(전체 반발통·강직·자유 공기)이 없고 혈역학이 안정적</b>이므로, 염증이 심한 조직을 응급 수술하기보다 <b>항생제와 CT 유도 경피 배액</b>을 한다. 3 cm 이상의 농양은 항생제만으로 잘 낫지 않아 배액이 필요하다.\n- 원리: <b>몸이 이미 감염을 가둬 둔 상태다</b>: 충수가 천공된 뒤 그물막과 주변 장이 달라붙어 고름을 벽으로 둘러싸면 국한된 농양이 된다. 이때 응급 수술을 하면 부어서 쉽게 찢어지는 조직을 박리해야 해 장 손상·누공·확대 절제(회맹부 절제) 위험이 커지고, 가둬 둔 감염이 복강 전체로 퍼질 수 있다.<br> <b>배액이 필요한 이유</b>: 농양 안은 혈류가 없어 항생제가 잘 들어가지 못한다. 작은 농양(약 3 cm 미만)은 항생제만으로도 흡수되지만, 큰 농양은 고름을 직접 빼야 열과 염증이 가라앉는다.<br> <b>그 다음</b>: 염증이 가라앉으면 지연 충수절제술은 선택이며, 성인에서는 충수 종양(특히 40세 이상)을 놓치지 않도록 회복 뒤 대장내시경·CT 추적을 한다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">국한된 충수 주위 농양 — 정답</th><th>범발성 복막염을 동반한 천공</th></tr></thead><tbody> <tr><td>진찰</td><td>국소 압통·<b>덩이</b></td><td><b>복부 전체 반발통·강직</b></td></tr> <tr><td>CT</td><td>벽이 있는 국한된 액체 저류</td><td>복강 내 자유 공기·광범위 복수</td></tr> <tr><td>처치</td><td>항생제 + 경피 배액</td><td>응급 수술(세척과 충수절제)</td></tr> </tbody></table> 같은 천공이라도 감염이 갇혀 있는가 퍼졌는가가 수술 시기를 정한다.\n- 오답 이유:\n  - ① 대장내시경은 염증이 가라앉은 뒤 40세 이상에서 충수·맹장 종양을 확인하려 할 때라면 정답이 된다.\n  - ② 경구 항생제 퇴원은 배액 뒤 열이 떨어지고 백혈구가 정상화되어 경과가 좋다면 그때 택할 수 있다.\n  - ④ 응급 개복 충수절제술은 복부 전체에 반발통과 강직이 있고 자유 공기가 보이는 범발성 복막염이라면 정답이 된다.\n  - ⑤ 응급 복강경 충수절제술은 증상 1~2일 안의 천공되지 않은 급성 충수염이라면 표준 치료가 된다.\n- 함정: 충수염이니 바로 수술한다는 생각 — 며칠 지나 국한된 농양이 생겼으면 배액 후 염증이 가라앉기를 기다린다.\n- 학습목표: 증상 수일 뒤 만져지는 덩이와 CT 의 국한된 충수 주위 농양을 구별하고, 전신 상태가 안정적이면 응급 수술 대신 항생제와 경피 배액을 하는 것이 적절함을 안다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 342: Acute Appendicitis and Peritonitis · Di Saverio S, Podda M, De Simone B, et al. Diagnosis and treatment of acute appendicitis: 2020 update of the WSES Jerusalem guidelines. World J Emerg Surg. 2020;15(1):27",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "6일에 걸친 전형적인 이동성 통증 뒤 <b>오른쪽 아랫배에 단단한 덩이</b>가 만져지고, CT 에서 <b>충수 주위에 벽이 조영되는 5 cm 액체 저류</b>가 있다 — <b>천공된 충수염이 국한된 충수 주위 농양</b>이다. <b>범발성 복막염 소견(전체 반발통·강직·자유 공기)이 없고 혈역학이 안정적</b>이므로, 염증이 심한 조직을 응급 수술하기보다 <b>항생제와 CT 유도 경피 배액</b>을 한다. 3 cm 이상의 농양은 항생제만으로 잘 낫지 않아 배액이 필요하다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>몸이 이미 감염을 가둬 둔 상태다</b>: 충수가 천공된 뒤 그물막과 주변 장이 달라붙어 고름을 벽으로 둘러싸면 국한된 농양이 된다. 이때 응급 수술을 하면 부어서 쉽게 찢어지는 조직을 박리해야 해 장 손상·누공·확대 절제(회맹부 절제) 위험이 커지고, 가둬 둔 감염이 복강 전체로 퍼질 수 있다.<br> <b>배액이 필요한 이유</b>: 농양 안은 혈류가 없어 항생제가 잘 들어가지 못한다. 작은 농양(약 3 cm 미만)은 항생제만으로도 흡수되지만, 큰 농양은 고름을 직접 빼야 열과 염증이 가라앉는다.<br> <b>그 다음</b>: 염증이 가라앉으면 지연 충수절제술은 선택이며, 성인에서는 충수 종양(특히 40세 이상)을 놓치지 않도록 회복 뒤 대장내시경·CT 추적을 한다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">국한된 충수 주위 농양 — 정답</th><th>범발성 복막염을 동반한 천공</th></tr></thead><tbody> <tr><td>진찰</td><td>국소 압통·<b>덩이</b></td><td><b>복부 전체 반발통·강직</b></td></tr> <tr><td>CT</td><td>벽이 있는 국한된 액체 저류</td><td>복강 내 자유 공기·광범위 복수</td></tr> <tr><td>처치</td><td>항생제 + 경피 배액</td><td>응급 수술(세척과 충수절제)</td></tr> </tbody></table> 같은 천공이라도 감염이 갇혀 있는가 퍼졌는가가 수술 시기를 정한다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "① 대장내시경은 염증이 가라앉은 뒤 40세 이상에서 충수·맹장 종양을 확인하려 할 때라면 정답이 된다.\n② 경구 항생제 퇴원은 배액 뒤 열이 떨어지고 백혈구가 정상화되어 경과가 좋다면 그때 택할 수 있다.\n④ 응급 개복 충수절제술은 복부 전체에 반발통과 강직이 있고 자유 공기가 보이는 범발성 복막염이라면 정답이 된다.\n⑤ 응급 복강경 충수절제술은 증상 1~2일 안의 천공되지 않은 급성 충수염이라면 표준 치료가 된다."
+   },
+   {
+    "k": "함정",
+    "v": "충수염이니 바로 수술한다는 생각 — 며칠 지나 국한된 농양이 생겼으면 배액 후 염증이 가라앉기를 기다린다."
+   },
+   {
+    "k": "학습목표",
+    "v": "증상 수일 뒤 만져지는 덩이와 CT 의 국한된 충수 주위 농양을 구별하고, 전신 상태가 안정적이면 응급 수술 대신 항생제와 경피 배액을 하는 것이 적절함을 안다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 342: Acute Appendicitis and Peritonitis · Di Saverio S, Podda M, De Simone B, et al. Diagnosis and treatment of acute appendicitis: 2020 update of the WSES Jerusalem guidelines. World J Emerg Surg. 2020;15(1):27"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "다음 처치",
+   "decision": "증상 수일 뒤 생긴 국한된 3 cm 이상 충수 주위 농양은 범발성 복막염이 없고 안정적이면 항생제와 경피 배액",
+   "rival": [
+    "E"
+   ],
+   "discriminator": "6일째 국한된 덩이와 벽이 있는 농양 — 증상 초기의 천공되지 않은 충수염과 다르다",
+   "steps": 3,
+   "chain": [
+    "이동성 복통 6일 + 오른쪽 아랫배 덩이 → 천공 후 국한된 충수염",
+    "벽이 조영되는 5 cm 액체 저류 + 자유 공기·전체 반발통 없음 → 국한된 충수 주위 농양",
+    "혈역학 안정 + 3 cm 이상 → 항생제 + CT 유도 경피 배액"
+   ],
+   "key": [
+    {
+     "item": "6일 전",
+     "why": "수일 경과 — 국한된 농양이 생길 시간",
+     "also": []
+    },
+    {
+     "item": "오른쪽 아랫배에 압통이 있는 단단한 덩이",
+     "why": "국한된 염증 덩이·농양",
+     "also": []
+    },
+    {
+     "item": "벽이 조영되는 5 cm 크기의 액체 저류",
+     "why": "배액이 필요한 크기의 농양",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "복부 전체의 반발통이나 근육 강직은 없다",
+     "why": "범발성 복막염 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "복강 내 자유 공기와 복수는 없다",
+     "why": "범발성 복막염 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "혈압 124/76 mmHg",
+     "why": "혈역학 안정 — 비수술 치료 가능",
+     "also": []
+    }
+   ],
+   "background": [],
+   "summary": "며칠에 걸친 충수염 뒤 오른쪽 아랫배 덩이와 벽이 있는 5 cm 농양이 생겼다. 범발성 복막염이 없고 안정적이므로 항생제와 CT 유도 경피 배액을 한다.",
+   "switch": {
+    "choice": "D",
+    "condition": "복부 전체 반발통·강직이 생기고 CT 에 자유 공기와 광범위 복수가 보이면 응급 수술"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": null,
+  "attribution": {
+   "dataset": "",
+   "license": "",
+   "license_url": "",
+   "url": "",
+   "asset_id": "",
+   "text": ""
+  },
+  "run_id": "20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "qid": "Q0015"
+ },
+ {
+  "id": "imaging-2026-0844",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "소화기",
+  "kmleTopic": "Gastroenterology",
+  "track": "base",
+  "weakPoint": "",
+  "subject_file": "소화기",
+  "setSubject": "통합(KMLE 과목 배분 — 하루 세트의 영상 반쪽 16칸)",
+  "subtopic": "소화기 — 발열·황달·우상복부 통증의 고령 여성",
+  "type": "소화기 — 발열·황달·우상복부 통증의 고령 여성",
+  "modality": "",
+  "step": "",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-11-29",
+  "vignette": "76세 여자가 어제부터 오한을 동반한 열과 오른쪽 윗배 통증으로 왔다. 눈이 노랗다. 5년 전 담낭결석을 진단받았지만 수술하지 않았다. 혈압 108/66 mmHg, 맥박 108회/분, 체온 39.0 ℃ 이다. 의식은 명료하다. 오른쪽 윗배에 압통이 있다. 백혈구 16,800/mm³, 총빌리루빈 4.6 mg/dL, 알칼리성 인산분해효소 410 U/L, AST 186 U/L, ALT 214 U/L, 리파아제 정상, 크레아티닌 1.0 mg/dL, 혈소판 210,000/mm³ 이다. 복부 초음파에서 총담관 지름이 11 mm 로 늘어나 있고 원위부에 음영을 동반한 결석이 있다. 혈액 배양을 하고 정맥 항생제를 시작했다.",
+  "question": "다음으로 가장 적절한 처치는?",
+  "options": [
+   "24~48시간 안의 내시경 역행 담췌관조영술",
+   "응급 복강경 담낭절제술",
+   "항생제만 2주 투여 후 외래 추적",
+   "체외충격파 쇄석술",
+   "자기공명 담췌관조영술"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답 핵심: <b>발열·황달·우상복부 통증</b>(샤르코 삼징)에 <b>담즙 정체형 간기능 이상</b>, 초음파에서 <b>총담관 확장(11 mm)과 원위부 결석</b>이 보여 <b>총담관결석에 의한 급성 담관염</b>이다. 의식이 명료하고 혈압·신기능·혈소판이 유지되어 장기 부전은 없으며(중등도), 이미 결석이 확인되었으므로 진단 검사를 더 할 필요가 없다. 항생제와 함께 <b>24~48시간 안에 내시경 역행 담췌관조영술(ERCP)</b>로 결석을 빼고 담즙을 배출시킨다.\n- 원리: <b>담관염은 「막힌 관 + 감염」이라 배액이 치료의 중심이다</b>: 결석이 총담관을 막으면 담즙이 고이고 장내 세균이 거슬러 올라와 증식한다. 담관 압력이 높아지면 세균과 내독소가 간의 정맥·림프로 넘어가 균혈증·패혈증이 된다. 항생제만으로는 압력이 높은 고인 담즙 안에 충분히 도달하지 못해, 막힌 곳을 풀어 압력을 낮춰야 감염이 잡힌다.<br> <b>시기는 중증도가 정한다</b>: 저혈압·의식 저하·신부전·혈소판감소 같은 장기 부전이 있는 중증은 소생과 함께 가능한 한 빨리(24시간 안) 배액하고, 중등도는 24~48시간 안, 경증은 항생제에 반응을 보며 배액한다.<br> <b>ERCP 를 쓰는 이유</b>: 같은 시술에서 괄약근 절개·결석 제거·스텐트 삽입이 모두 가능해 진단과 치료를 한 번에 한다. 담낭절제는 담관염이 가라앉은 뒤 같은 입원 중에 해 재발을 막는다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">급성 담관염 — 정답(ERCP)</th><th>급성 담낭염 — 담낭절제</th></tr></thead><tbody> <tr><td>막힌 곳</td><td><b>총담관</b></td><td>담낭관</td></tr> <tr><td>황달·빌리루빈</td><td><b>뚜렷이 상승</b>, 담관 확장</td><td>대개 정상, 담관 확장 없음</td></tr> <tr><td>영상</td><td>총담관 확장·결석</td><td>담낭벽 비후·주위 액체·머피 징후</td></tr> <tr><td>근본 치료</td><td>ERCP 로 담관 배액</td><td>조기 복강경 담낭절제</td></tr> </tbody></table> 같은 담석 질환이라도 황달과 총담관 확장이 있으면 막힌 곳이 담관이고, 배액이 먼저다.\n- 오답 이유:\n  - ② 응급 담낭절제술은 황달·담관 확장 없이 담낭벽 비후와 머피 징후가 있는 급성 담낭염이라면 정답이 된다.\n  - ③ 항생제만 쓰는 방법은 담관이 막혀 있지 않고 열이 바로 떨어지는 경증 담관염이라면 일시적으로 택할 수 있다.\n  - ④ 체외충격파 쇄석술은 ERCP 로 빼지 못한 크고 단단한 총담관결석이 남았을 때 보조적으로 쓰는 방법이 된다.\n  - ⑤ 자기공명 담췌관조영술은 초음파에서 결석이 보이지 않아 총담관결석 가능성이 중간일 때 정답이 된다.\n- 함정: 담석 병력만 보고 담낭절제를 먼저 고르는 것 — 황달과 총담관 확장·결석은 담관을 먼저 풀어야 하는 담관염이다.\n- 학습목표: 발열·황달·우상복부 통증과 담관 확장·총담관결석을 급성 담관염으로 진단하고, 항생제와 함께 내시경 역행 담췌관조영술로 담즙을 빼는 것이 근본 치료임을 안다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 357: Diseases of the Gallbladder and Bile Ducts · Kiriyama S, Kozaka K, Takada T, et al. Tokyo Guidelines 2018: diagnostic criteria and severity grading of acute cholangitis. J Hepatobiliary Pancreat Sci. 2018;25(1):17-30",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "<b>발열·황달·우상복부 통증</b>(샤르코 삼징)에 <b>담즙 정체형 간기능 이상</b>, 초음파에서 <b>총담관 확장(11 mm)과 원위부 결석</b>이 보여 <b>총담관결석에 의한 급성 담관염</b>이다. 의식이 명료하고 혈압·신기능·혈소판이 유지되어 장기 부전은 없으며(중등도), 이미 결석이 확인되었으므로 진단 검사를 더 할 필요가 없다. 항생제와 함께 <b>24~48시간 안에 내시경 역행 담췌관조영술(ERCP)</b>로 결석을 빼고 담즙을 배출시킨다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>담관염은 「막힌 관 + 감염」이라 배액이 치료의 중심이다</b>: 결석이 총담관을 막으면 담즙이 고이고 장내 세균이 거슬러 올라와 증식한다. 담관 압력이 높아지면 세균과 내독소가 간의 정맥·림프로 넘어가 균혈증·패혈증이 된다. 항생제만으로는 압력이 높은 고인 담즙 안에 충분히 도달하지 못해, 막힌 곳을 풀어 압력을 낮춰야 감염이 잡힌다.<br> <b>시기는 중증도가 정한다</b>: 저혈압·의식 저하·신부전·혈소판감소 같은 장기 부전이 있는 중증은 소생과 함께 가능한 한 빨리(24시간 안) 배액하고, 중등도는 24~48시간 안, 경증은 항생제에 반응을 보며 배액한다.<br> <b>ERCP 를 쓰는 이유</b>: 같은 시술에서 괄약근 절개·결석 제거·스텐트 삽입이 모두 가능해 진단과 치료를 한 번에 한다. 담낭절제는 담관염이 가라앉은 뒤 같은 입원 중에 해 재발을 막는다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">급성 담관염 — 정답(ERCP)</th><th>급성 담낭염 — 담낭절제</th></tr></thead><tbody> <tr><td>막힌 곳</td><td><b>총담관</b></td><td>담낭관</td></tr> <tr><td>황달·빌리루빈</td><td><b>뚜렷이 상승</b>, 담관 확장</td><td>대개 정상, 담관 확장 없음</td></tr> <tr><td>영상</td><td>총담관 확장·결석</td><td>담낭벽 비후·주위 액체·머피 징후</td></tr> <tr><td>근본 치료</td><td>ERCP 로 담관 배액</td><td>조기 복강경 담낭절제</td></tr> </tbody></table> 같은 담석 질환이라도 황달과 총담관 확장이 있으면 막힌 곳이 담관이고, 배액이 먼저다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "② 응급 담낭절제술은 황달·담관 확장 없이 담낭벽 비후와 머피 징후가 있는 급성 담낭염이라면 정답이 된다.\n③ 항생제만 쓰는 방법은 담관이 막혀 있지 않고 열이 바로 떨어지는 경증 담관염이라면 일시적으로 택할 수 있다.\n④ 체외충격파 쇄석술은 ERCP 로 빼지 못한 크고 단단한 총담관결석이 남았을 때 보조적으로 쓰는 방법이 된다.\n⑤ 자기공명 담췌관조영술은 초음파에서 결석이 보이지 않아 총담관결석 가능성이 중간일 때 정답이 된다."
+   },
+   {
+    "k": "함정",
+    "v": "담석 병력만 보고 담낭절제를 먼저 고르는 것 — 황달과 총담관 확장·결석은 담관을 먼저 풀어야 하는 담관염이다."
+   },
+   {
+    "k": "학습목표",
+    "v": "발열·황달·우상복부 통증과 담관 확장·총담관결석을 급성 담관염으로 진단하고, 항생제와 함께 내시경 역행 담췌관조영술로 담즙을 빼는 것이 근본 치료임을 안다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 357: Diseases of the Gallbladder and Bile Ducts · Kiriyama S, Kozaka K, Takada T, et al. Tokyo Guidelines 2018: diagnostic criteria and severity grading of acute cholangitis. J Hepatobiliary Pancreat Sci. 2018;25(1):17-30"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "다음 처치",
+   "decision": "발열·황달·우상복부 통증과 총담관 확장·결석은 급성 담관염 — 항생제와 함께 24~48시간 안 ERCP 배액",
+   "rival": [
+    "B"
+   ],
+   "discriminator": "총빌리루빈 상승과 총담관 확장·원위부 결석 — 막힌 곳이 담낭관이 아니라 총담관이다",
+   "steps": 3,
+   "chain": [
+    "발열·황달·우상복부 통증 + 담즙 정체형 간기능 이상 → 급성 담관염 의심",
+    "총담관 11 mm 확장 + 원위부 결석 → 총담관결석에 의한 담관염 확진",
+    "장기 부전 없음(중등도) → 항생제 + 24~48시간 안 ERCP"
+   ],
+   "key": [
+    {
+     "item": "오한을 동반한 열과 오른쪽 윗배 통증",
+     "why": "샤르코 삼징의 일부",
+     "also": []
+    },
+    {
+     "item": "눈이 노랗다",
+     "why": "황달 — 담관 폐쇄",
+     "also": []
+    },
+    {
+     "item": "총담관 지름이 11 mm 로 늘어나 있고 원위부에 음영을 동반한 결석",
+     "why": "원인 확인 — 추가 진단 검사 불필요",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "리파아제 정상",
+     "why": "담석 췌장염 동반 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "의식은 명료하다",
+     "why": "장기 부전 없음 — 중등도",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "5년 전 담낭결석을 진단받았지만 수술하지 않았다",
+     "why": "소인 — 담관염 후 담낭절제가 필요하다는 근거",
+     "also": []
+    }
+   ],
+   "summary": "샤르코 삼징과 담즙 정체형 간기능 이상, 총담관 확장과 결석이 총담관결석 담관염을 가리킨다. 장기 부전이 없는 중등도이므로 항생제와 함께 24~48시간 안에 ERCP 로 배액한다.",
+   "switch": {
+    "choice": "E",
+    "condition": "초음파에서 총담관이 확장되었지만 결석이 보이지 않고 열이 없는 담즙 정체라면 자기공명 담췌관조영술로 원인 확인"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": null,
+  "attribution": {
+   "dataset": "",
+   "license": "",
+   "license_url": "",
+   "url": "",
+   "asset_id": "",
+   "text": ""
+  },
+  "run_id": "20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "qid": "Q0014"
+ },
+ {
+  "id": "imaging-2026-0843",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "산부인과",
+  "kmleTopic": "Obstetrics & Gynecology",
+  "track": "base",
+  "weakPoint": "",
+  "subject_file": "산부인과",
+  "setSubject": "통합(KMLE 과목 배분 — 하루 세트의 영상 반쪽 16칸)",
+  "subtopic": "산과 — 임신 35주 두통과 고혈압",
+  "type": "산과 — 임신 35주 두통과 고혈압",
+  "modality": "",
+  "step": "",
+  "difficulty": 3,
+  "difficultyLabel": "중",
+  "created": "2026-11-29",
+  "vignette": "35세 초산부가 임신 35주에 이틀 전부터 생긴 이마 쪽 두통과 눈앞이 번쩍이는 증상으로 왔다. 임신 전 혈압은 정상이었다. 혈압 166/112 mmHg(15분 뒤 다시 재어도 164/110 mmHg), 맥박 88회/분, 체온 36.8 ℃ 이다. 오른쪽 윗배 압통은 없다. 소변 단백은 3+ 이다. 혈색소 12.1 g/dL, 혈소판 88,000/mm³, AST 42 U/L, ALT 38 U/L, 크레아티닌 0.8 mg/dL 이다. 태아심박동 감시는 기저선 140회/분, 변이성 정상, 감속 없음이다. 정맥 라베탈롤을 투여했다.",
+  "question": "다음으로 가장 적절한 처치는?",
+  "options": [
+   "푸로세미드 정맥 주사",
+   "황산마그네슘 투여 후 분만",
+   "임신 37주까지 입원 관찰",
+   "베타메타손 투여 후 48시간 뒤 분만",
+   "니페디핀 경구 투여 후 외래 추적"
+  ],
+  "answer": 2,
+  "explanationText": "- 정답 핵심: 임신 20주 이후 처음 생긴 고혈압에 <b>단백뇨</b>가 있어 자간전증이고, <b>수축기 160 이상·이완기 110 이상이 15분 간격으로 반복</b>, <b>두통·시각 증상</b>, <b>혈소판 88,000</b>(10만 미만)이 있어 <b>중증 양상</b>이다. 중증 자간전증은 <b>임신 34주 이후면 분만</b>이 치료이고, 분만 전후로 <b>황산마그네슘</b>을 주어 자간증(경련)을 예방한다. 혈압은 라베탈롤처럼 빨리 듣는 강압제로 낮춘다.\n- 원리: <b>자간전증의 뿌리는 태반이다</b>: 나선동맥 재형성이 실패한 태반이 허혈 상태가 되면 sFlt-1 같은 항혈관신생 인자가 모체 혈액으로 나와 전신 혈관내피를 손상시킨다. 그 결과 혈관이 수축해 고혈압이 되고, 사구체 내피 손상으로 단백뇨, 뇌혈관 자가조절 실패로 두통·시각 증상·경련, 미세혈관 손상으로 혈소판감소·간효소 상승이 나타난다.<br> <b>그래서 근본 치료는 분만</b>: 원인인 태반을 내보내야 병이 멈춘다. 34주 이후에는 태아의 미숙 위험이 작아 기다릴 이득보다 모체 합병증(자간증·뇌출혈·태반조기박리·HELLP) 위험이 커서 분만한다.<br> <b>황산마그네슘의 역할</b>: 마그네슘은 NMDA 수용체와 칼슘 통로를 막아 뇌의 흥분성을 낮추고 혈관 연축을 줄여 경련을 예방한다. 혈압을 낮추는 약이 아니므로 강압제와 따로 준다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">중증 자간전증 34주 이후 — 정답</th><th>중증 양상 없는 자간전증</th></tr></thead><tbody> <tr><td>혈압</td><td><b>160/110 이상</b> 반복</td><td>140/90 ~ 160/110 미만</td></tr> <tr><td>장기 침범</td><td>두통·시각 증상·<b>혈소판 &lt;10만</b>·간효소 2배·폐부종</td><td>없음</td></tr> <tr><td>처치</td><td>황산마그네슘 + 강압 + <b>분만</b></td><td>37주까지 관찰 후 분만</td></tr> </tbody></table> 중증 양상이 하나라도 있으면 34주 이후는 기다리지 않는다. 34주 이전이면 모체가 안정적일 때 스테로이드를 주며 잠시 기다릴 수 있다.\n- 오답 이유:\n  - ① 푸로세미드는 자간전증 환자에게 폐부종이 생겨 산소포화도가 떨어지고 숨이 차다면 그때 쓰는 약이다.\n  - ③ 37주까지 관찰은 혈압이 160/110 미만이고 두통·혈소판감소 같은 중증 양상이 없는 자간전증이라면 정답이 된다.\n  - ④ 베타메타손 후 48시간 대기는 임신 34주 미만이고 모체·태아가 안정적인 중증 자간전증이라면 고려하는 선택이다.\n  - ⑤ 니페디핀 외래 추적은 단백뇨·장기 침범이 없는 임신성 고혈압으로 혈압만 경도로 높을 때라면 맞는 선택이다.\n- 함정: 임신 35주라 만삭까지 기다리거나 스테로이드를 먼저 주는 것 — 34주 이후 중증 자간전증은 분만이 치료다.\n- 학습목표: 임신 34주 이후 중증 자간전증(심한 고혈압·두통·혈소판감소)은 황산마그네슘으로 경련을 예방하고 혈압을 낮춘 뒤 분만하는 것이 치료임을 안다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 491: Medical Disorders During Pregnancy · American College of Obstetricians and Gynecologists. Gestational hypertension and preeclampsia: ACOG Practice Bulletin No. 222. Obstet Gynecol. 2020;135(6):e237-e260",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "임신 20주 이후 처음 생긴 고혈압에 <b>단백뇨</b>가 있어 자간전증이고, <b>수축기 160 이상·이완기 110 이상이 15분 간격으로 반복</b>, <b>두통·시각 증상</b>, <b>혈소판 88,000</b>(10만 미만)이 있어 <b>중증 양상</b>이다. 중증 자간전증은 <b>임신 34주 이후면 분만</b>이 치료이고, 분만 전후로 <b>황산마그네슘</b>을 주어 자간증(경련)을 예방한다. 혈압은 라베탈롤처럼 빨리 듣는 강압제로 낮춘다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>자간전증의 뿌리는 태반이다</b>: 나선동맥 재형성이 실패한 태반이 허혈 상태가 되면 sFlt-1 같은 항혈관신생 인자가 모체 혈액으로 나와 전신 혈관내피를 손상시킨다. 그 결과 혈관이 수축해 고혈압이 되고, 사구체 내피 손상으로 단백뇨, 뇌혈관 자가조절 실패로 두통·시각 증상·경련, 미세혈관 손상으로 혈소판감소·간효소 상승이 나타난다.<br> <b>그래서 근본 치료는 분만</b>: 원인인 태반을 내보내야 병이 멈춘다. 34주 이후에는 태아의 미숙 위험이 작아 기다릴 이득보다 모체 합병증(자간증·뇌출혈·태반조기박리·HELLP) 위험이 커서 분만한다.<br> <b>황산마그네슘의 역할</b>: 마그네슘은 NMDA 수용체와 칼슘 통로를 막아 뇌의 흥분성을 낮추고 혈관 연축을 줄여 경련을 예방한다. 혈압을 낮추는 약이 아니므로 강압제와 따로 준다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">중증 자간전증 34주 이후 — 정답</th><th>중증 양상 없는 자간전증</th></tr></thead><tbody> <tr><td>혈압</td><td><b>160/110 이상</b> 반복</td><td>140/90 ~ 160/110 미만</td></tr> <tr><td>장기 침범</td><td>두통·시각 증상·<b>혈소판 &lt;10만</b>·간효소 2배·폐부종</td><td>없음</td></tr> <tr><td>처치</td><td>황산마그네슘 + 강압 + <b>분만</b></td><td>37주까지 관찰 후 분만</td></tr> </tbody></table> 중증 양상이 하나라도 있으면 34주 이후는 기다리지 않는다. 34주 이전이면 모체가 안정적일 때 스테로이드를 주며 잠시 기다릴 수 있다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "① 푸로세미드는 자간전증 환자에게 폐부종이 생겨 산소포화도가 떨어지고 숨이 차다면 그때 쓰는 약이다.\n③ 37주까지 관찰은 혈압이 160/110 미만이고 두통·혈소판감소 같은 중증 양상이 없는 자간전증이라면 정답이 된다.\n④ 베타메타손 후 48시간 대기는 임신 34주 미만이고 모체·태아가 안정적인 중증 자간전증이라면 고려하는 선택이다.\n⑤ 니페디핀 외래 추적은 단백뇨·장기 침범이 없는 임신성 고혈압으로 혈압만 경도로 높을 때라면 맞는 선택이다."
+   },
+   {
+    "k": "함정",
+    "v": "임신 35주라 만삭까지 기다리거나 스테로이드를 먼저 주는 것 — 34주 이후 중증 자간전증은 분만이 치료다."
+   },
+   {
+    "k": "학습목표",
+    "v": "임신 34주 이후 중증 자간전증(심한 고혈압·두통·혈소판감소)은 황산마그네슘으로 경련을 예방하고 혈압을 낮춘 뒤 분만하는 것이 치료임을 안다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 491: Medical Disorders During Pregnancy · American College of Obstetricians and Gynecologists. Gestational hypertension and preeclampsia: ACOG Practice Bulletin No. 222. Obstet Gynecol. 2020;135(6):e237-e260"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "다음 처치",
+   "decision": "임신 34주 이후 중증 자간전증(160/110 이상 반복·두통·혈소판 10만 미만)은 황산마그네슘으로 경련을 예방하고 분만",
+   "rival": [
+    "D"
+   ],
+   "discriminator": "임신 35주 — 34주 이후라 스테로이드를 위해 분만을 미룰 이유가 없다",
+   "steps": 3,
+   "chain": [
+    "새로 생긴 고혈압 + 단백뇨 3+ → 자간전증",
+    "166/112·164/110 반복 + 두통·시각 증상 + 혈소판 88,000 → 중증 양상",
+    "임신 35주 → 황산마그네슘 + 분만"
+   ],
+   "key": [
+    {
+     "item": "혈압 166/112 mmHg(15분 뒤 다시 재어도 164/110 mmHg)",
+     "why": "중증 범위 혈압 반복",
+     "also": []
+    },
+    {
+     "item": "혈소판 88,000/mm³",
+     "why": "중증 양상(10만 미만)",
+     "also": []
+    },
+    {
+     "item": "이마 쪽 두통과 눈앞이 번쩍이는 증상",
+     "why": "뇌 증상 — 자간증 위험",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "오른쪽 윗배 압통은 없다",
+     "why": "간 피막 신장·간혈종 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "AST 42 U/L, ALT 38 U/L",
+     "why": "정상 상한의 2배 미만 — HELLP 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "임신 35주",
+     "why": "34주 이후 — 분만",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "변이성 정상, 감속 없음",
+     "why": "태아가 안정적 — 응급 제왕절개가 꼭 필요하지는 않다",
+     "also": []
+    }
+   ],
+   "summary": "중증 범위 혈압이 반복되고 두통·시각 증상과 혈소판감소가 있어 중증 자간전증이다. 임신 34주 이후이므로 황산마그네슘으로 경련을 예방하고 분만한다.",
+   "switch": {
+    "choice": "D",
+    "condition": "같은 소견이 임신 31주이고 모체·태아가 안정적이면 베타메타손 후 48시간 안 분만"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": null,
+  "attribution": {
+   "dataset": "",
+   "license": "",
+   "license_url": "",
+   "url": "",
+   "asset_id": "",
+   "text": ""
+  },
+  "run_id": "20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+  "qid": "Q0013"
+ },
+ {
   "id": "imaging-2026-0827",
   "exam": "imaging",
   "style": "usmle_style",
