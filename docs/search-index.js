@@ -5,11 +5,11 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4445,
+  "total": 4448,
   "byType": {
    "kmle": 2032,
    "paper": 1002,
-   "imaging": 845,
+   "imaging": 848,
    "concept": 261,
    "usmle": 288,
    "ailab": 14,
@@ -25,7 +25,7 @@ window.MEDKOS_INDEX = {
    "Neurology": 154,
    "Psychiatry": 154,
    "Pathology": 153,
-   "순환기": 143,
+   "순환기": 146,
    "Orthopedics": 141,
    "Endocrinology": 138,
    "Hematology-Oncology": 137,
@@ -82,7 +82,7 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3149,
+   "high": 3152,
    "medium": 1292,
    "low": 4
   },
@@ -462,6 +462,63 @@ window.MEDKOS_INDEX = {
    "path": "content/papers/2026/2026-11-29_paper-2026-0998_anesthetic_management_for_elective_cesarean_section_in_a_pre.md",
    "snippet": "Title Anesthetic Management for Elective Cesarean Section in a Pregnant Woman With Hypertrophic Obstructive Cardiomyopathy and a Marked Family History: A Case Report Focusing on Efficient Hemostasis Using Fibrinogen Concentrate Authors Hibi",
    "text": "Cardiology scraped pubmed PubMed / Cureus Title Anesthetic Management for Elective Cesarean Section in a Pregnant Woman With Hypertrophic Obstructive Cardiomyopathy and a Marked Family History: A Case Report Focusing on Efficient Hemostasis Using Fibrinogen Concentrate Authors Hibino Tokimitsu, Ikebata Maiko, Saito Hideki, Okui Yusuke, Murakoshi Takeshi, Toba Yoshie Journal / DOI Cureus · DOI: 10.7759/cureus.118735 · PMID: 43105928 https://pubmed.ncbi.nlm.nih.gov/43105928/ Abstract Anesthetic management for cesarean section (CS) in patients with hypertrophic obstructive cardiomyopathy (HOCM) requires strict hemodynamic control. A 32 year old pregnant woman with HOCM, whose mother had died of HOCM and postpartum hemorrhage following CS, was scheduled for an elective CS. Combined spinal epidural anesthesia was performed with a continuous norepinephrine infusion. Pre induction echocardiography confirmed the improvement of left ventricular outflow tract (LVOT) obstruction following volume loading. During intraoperative skin to skin contact, an infusion failure caused transient hypotension, which was promptly detected via continuous arterial pressure monitoring and corrected. Postoperatively, the patient developed postpartum hemorrhage with pre disseminated intravascular coagulation (pre DIC). To rapidly correct severe hypofibrinogenemia and break the bleeding cycle, fibrinogen concentrate was prioritized, while fresh frozen plasma (FFP) was combined for comprehensive coagulation factor replenishment and hypovolemia management. Postoperative atrial fibrillation (AF) was resolved with intravenous amiodarone, and she was discharged on postoperative day (POD) 16. In high risk patients with HOCM, dynamic strategies integrating real time cardiac assessment, targeted coagulation factor replacement, and continuous arterial pressure monitoring may contribute to successful anesthetic management. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "imaging-2026-0849",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 판독 — 맥이 고르지 않다는 말을 들은 젊은 여성",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203255Z_일일심전도_2026-11-30_3units_3q_c1cf5526",
+   "confidence": "high",
+   "date": "2026-11-29",
+   "path": "content/imaging/2026/imaging-2026-0849.md",
+   "snippet": "An 18 year old woman comes to the office because a school nurse told her that her pulse felt irregular during a sports physical examination. She has no palpitations, chest pain, dizziness, or syncope. She takes no medications and does not u",
+   "text": "순환기 심전도 판독 — 맥이 고르지 않다는 말을 들은 젊은 여성 opendata usmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203255Z_일일심전도_2026-11-30_3units_3q_c1cf5526 An 18 year old woman comes to the office because a school nurse told her that her pulse felt irregular during a sports physical examination. She has no palpitations, chest pain, dizziness, or syncope. She takes no medications and does not use caffeine supplements. Her pulse is 74/min, and blood pressure is 108/66 mm Hg. Cardiac examination shows no murmurs. Serum TSH and electrolyte levels are within normal limits. A 12 lead ECG is shown. Which of the following is the most likely diagnosis? A. Sinus arrhythmia B. Atrial fibrillation C. Multifocal atrial tachycardia D. Second degree atrioventricular block, Mobitz type I E. Frequent premature atrial contractions"
+  },
+  {
+   "id": "imaging-2026-0848",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 처치 — 수술 전 검사에서 이상이 나온 고령 여성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203255Z_일일심전도_2026-11-30_3units_3q_c1cf5526",
+   "confidence": "high",
+   "date": "2026-11-29",
+   "path": "content/imaging/2026/imaging-2026-0848.md",
+   "snippet": "70세 여자가 무릎 인공관절 수술 전 검사에서 심전도 이상이 나와 의뢰되었다. 3년 전 명치가 30분 넘게 아프고 식은땀이 났지만 병원에 가지 않았다고 한다. 최근 평지를 걸을 때 약간 숨이 차다. 지금 가슴 통증은 없다. 당뇨병과 고혈압으로 약을 먹고 있다. 혈압 132/78 mmHg, 맥박 70회/분, 산소포화도 97 % 이다. 청진에서 심잡음은 없다. 고감도 트로포닌 I 는 정상이다. 12유도 심전도는 그림과 같다. 다음",
+   "text": "순환기 심전도 처치 — 수술 전 검사에서 이상이 나온 고령 여성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203255Z_일일심전도_2026-11-30_3units_3q_c1cf5526 70세 여자가 무릎 인공관절 수술 전 검사에서 심전도 이상이 나와 의뢰되었다. 3년 전 명치가 30분 넘게 아프고 식은땀이 났지만 병원에 가지 않았다고 한다. 최근 평지를 걸을 때 약간 숨이 차다. 지금 가슴 통증은 없다. 당뇨병과 고혈압으로 약을 먹고 있다. 혈압 132/78 mmHg, 맥박 70회/분, 산소포화도 97 % 이다. 청진에서 심잡음은 없다. 고감도 트로포닌 I 는 정상이다. 12유도 심전도는 그림과 같다. 다음으로 가장 적절한 검사는? A. 흉부 CT 혈관조영술 B. 6시간 뒤 트로포닌 재검 C. 경흉부 심초음파 D. 응급 관상동맥조영술 E. 24시간 활동 심전도"
+  },
+  {
+   "id": "imaging-2026-0847",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 판독 — 운동할 때 숨이 차는 고혈압 여성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203255Z_일일심전도_2026-11-30_3units_3q_c1cf5526",
+   "confidence": "high",
+   "date": "2026-11-29",
+   "path": "content/imaging/2026/imaging-2026-0847.md",
+   "snippet": "67세 여자가 두 달 전부터 계단을 오를 때 숨이 차서 왔다. 10년 전부터 고혈압으로 약을 먹고 있다. 가슴 통증은 없다. 혈압 148/86 mmHg, 체온 36.6 ℃, 산소포화도 97 % 이다. 양쪽 발목에 가벼운 오목부종이 있다. 고감도 트로포닌 I 는 정상이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 좌심실비대 B. 완전 좌각차단 C. 완전 우각차단 D. 좌전섬유속차단 E. 급성 전벽",
+   "text": "순환기 심전도 판독 — 운동할 때 숨이 차는 고혈압 여성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203255Z_일일심전도_2026-11-30_3units_3q_c1cf5526 67세 여자가 두 달 전부터 계단을 오를 때 숨이 차서 왔다. 10년 전부터 고혈압으로 약을 먹고 있다. 가슴 통증은 없다. 혈압 148/86 mmHg, 체온 36.6 ℃, 산소포화도 97 % 이다. 양쪽 발목에 가벼운 오목부종이 있다. 고감도 트로포닌 I 는 정상이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 좌심실비대 B. 완전 좌각차단 C. 완전 우각차단 D. 좌전섬유속차단 E. 급성 전벽 ST 분절 상승 심근경색"
   },
   {
    "id": "imaging-2026-0846",

@@ -2,6 +2,403 @@
 // 원본: content/imaging/**/*.md  →  `python pipelines/export_imaging_web.py`로 재생성
 window.IMAGING_QUESTIONS = [
  {
+  "id": "imaging-2026-0849",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "순환기",
+  "kmleTopic": "",
+  "track": "",
+  "weakPoint": "",
+  "subject_file": "순환기",
+  "setSubject": "순환기 — 12유도 심전도 판독",
+  "subtopic": "심전도 판독 — 맥이 고르지 않다는 말을 들은 젊은 여성",
+  "type": "심전도 판독 — 맥이 고르지 않다는 말을 들은 젊은 여성",
+  "modality": "ECG",
+  "step": "Step 2",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-11-29",
+  "vignette": "An 18-year-old woman comes to the office because a school nurse told her that her pulse felt irregular during a sports physical examination. She has no palpitations, chest pain, dizziness, or syncope. She takes no medications and does not use caffeine supplements. Her pulse is 74/min, and blood pressure is 108/66 mm Hg. Cardiac examination shows no murmurs. Serum TSH and electrolyte levels are within normal limits. A 12-lead ECG is shown.",
+  "question": "Which of the following is the most likely diagnosis?",
+  "options": [
+   "Sinus arrhythmia",
+   "Atrial fibrillation",
+   "Multifocal atrial tachycardia",
+   "Second-degree atrioventricular block, Mobitz type I",
+   "Frequent premature atrial contractions"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답 핵심: 리듬 스트립(II)에서 <b>모든 QRS 앞에 모양이 같은 양성 P파</b>가 있고 <b>PR 간격이 일정</b>하며, 빠진 박동이나 일찍 온 박동이 없다. 다만 <b>RR 간격이 약 0.66~0.95초 사이에서 서서히 늘었다가 줄었다를 반복</b>한다 — <b>동부정맥(호흡성 동부정맥)</b>이다. 젊은 사람에서 흔한 정상 변이로, 숨을 들이쉴 때 맥이 빨라지고 내쉴 때 느려진다. 증상이 없고 갑상선·전해질이 정상이므로 안심시키면 된다.\n- 원리: <b>호흡이 미주신경 긴장도를 바꾼다</b>: 숨을 들이쉬면 흉강 내압이 낮아져 정맥 환류가 늘고, 폐 신장 수용체와 뇌간의 호흡 중추가 심장 미주신경 출력을 줄인다 — 동방결절이 빨라진다. 내쉴 때는 반대로 미주신경 긴장이 돌아와 느려진다. 그래서 박동은 모두 동방결절에서 나오지만(같은 P, 같은 PR) 간격만 호흡 주기에 맞춰 부드럽게 출렁인다.<br> <b>젊을수록 뚜렷한 이유</b>: 심박 변이는 건강한 자율신경 반응의 표지로, 젊고 운동하는 사람에서 크고 나이·당뇨병성 자율신경병증·심부전에서 줄어든다.<br> <b>다른 불규칙 리듬과 가르는 법</b>: P파가 모두 같고 PR 이 일정하며 간격 변화가 점진적이면 동부정맥이다. P파가 없거나(심방세동), 모양이 셋 이상이거나(다소성 심방빈맥), 일찍 온 다른 모양의 P 가 있거나(심방 기외수축), PR 이 늘다가 QRS 가 빠지면(Mobitz I) 다른 진단이다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">동부정맥 — 정답</th><th>심방 기외수축</th></tr></thead><tbody> <tr><td>P파 모양</td><td><b>모두 같음</b></td><td>일찍 온 박동의 P 가 <b>다른 모양</b></td></tr> <tr><td>간격 변화</td><td><b>점진적</b>, 호흡 주기와 함께</td><td>한 박동만 <b>갑자기</b> 일찍, 뒤에 휴지</td></tr> <tr><td>임상</td><td>젊은 사람의 정상 변이</td><td>카페인·스트레스·구조적 심장병</td></tr> </tbody></table> 간격이 부드럽게 출렁이면 동부정맥, 한 박동만 툭 튀어나오면 기외수축이다.\n- 오답 이유:\n  - (B) Atrial fibrillation would be correct if there were no discrete P waves, a fibrillatory baseline, and an irregularly irregular RR pattern.\n  - (C) Multifocal atrial tachycardia would be correct if at least three different P-wave morphologies appeared at a rate above 100/min, typically in severe lung disease.\n  - (D) Mobitz type I block would be correct if the PR interval progressively lengthened until a P wave was not followed by a QRS complex.\n  - (E) Premature atrial contractions would be correct if single early beats with a differently shaped P wave interrupted an otherwise regular rhythm.\n- 함정: RR 간격이 다르다는 것만 보고 심방세동을 고르는 것 — 모든 QRS 앞에 같은 P 가 있고 간격 변화가 점진적이면 동부정맥이다.\n- 학습목표: 매 QRS 앞에 같은 P파와 일정한 PR 이 있고 RR 간격만 점차 늘었다 줄었다 하는 리듬을 동부정맥으로 판독하고, 호흡에 따른 정상 변이임을 안다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154\n\n## 출처\n- PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 3911 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "리듬 스트립(II)에서 <b>모든 QRS 앞에 모양이 같은 양성 P파</b>가 있고 <b>PR 간격이 일정</b>하며, 빠진 박동이나 일찍 온 박동이 없다. 다만 <b>RR 간격이 약 0.66~0.95초 사이에서 서서히 늘었다가 줄었다를 반복</b>한다 — <b>동부정맥(호흡성 동부정맥)</b>이다. 젊은 사람에서 흔한 정상 변이로, 숨을 들이쉴 때 맥이 빨라지고 내쉴 때 느려진다. 증상이 없고 갑상선·전해질이 정상이므로 안심시키면 된다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>호흡이 미주신경 긴장도를 바꾼다</b>: 숨을 들이쉬면 흉강 내압이 낮아져 정맥 환류가 늘고, 폐 신장 수용체와 뇌간의 호흡 중추가 심장 미주신경 출력을 줄인다 — 동방결절이 빨라진다. 내쉴 때는 반대로 미주신경 긴장이 돌아와 느려진다. 그래서 박동은 모두 동방결절에서 나오지만(같은 P, 같은 PR) 간격만 호흡 주기에 맞춰 부드럽게 출렁인다.<br> <b>젊을수록 뚜렷한 이유</b>: 심박 변이는 건강한 자율신경 반응의 표지로, 젊고 운동하는 사람에서 크고 나이·당뇨병성 자율신경병증·심부전에서 줄어든다.<br> <b>다른 불규칙 리듬과 가르는 법</b>: P파가 모두 같고 PR 이 일정하며 간격 변화가 점진적이면 동부정맥이다. P파가 없거나(심방세동), 모양이 셋 이상이거나(다소성 심방빈맥), 일찍 온 다른 모양의 P 가 있거나(심방 기외수축), PR 이 늘다가 QRS 가 빠지면(Mobitz I) 다른 진단이다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">동부정맥 — 정답</th><th>심방 기외수축</th></tr></thead><tbody> <tr><td>P파 모양</td><td><b>모두 같음</b></td><td>일찍 온 박동의 P 가 <b>다른 모양</b></td></tr> <tr><td>간격 변화</td><td><b>점진적</b>, 호흡 주기와 함께</td><td>한 박동만 <b>갑자기</b> 일찍, 뒤에 휴지</td></tr> <tr><td>임상</td><td>젊은 사람의 정상 변이</td><td>카페인·스트레스·구조적 심장병</td></tr> </tbody></table> 간격이 부드럽게 출렁이면 동부정맥, 한 박동만 툭 튀어나오면 기외수축이다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(B) Atrial fibrillation would be correct if there were no discrete P waves, a fibrillatory baseline, and an irregularly irregular RR pattern.\n(C) Multifocal atrial tachycardia would be correct if at least three different P-wave morphologies appeared at a rate above 100/min, typically in severe lung disease.\n(D) Mobitz type I block would be correct if the PR interval progressively lengthened until a P wave was not followed by a QRS complex.\n(E) Premature atrial contractions would be correct if single early beats with a differently shaped P wave interrupted an otherwise regular rhythm."
+   },
+   {
+    "k": "함정",
+    "v": "RR 간격이 다르다는 것만 보고 심방세동을 고르는 것 — 모든 QRS 앞에 같은 P 가 있고 간격 변화가 점진적이면 동부정맥이다."
+   },
+   {
+    "k": "학습목표",
+    "v": "매 QRS 앞에 같은 P파와 일정한 PR 이 있고 RR 간격만 점차 늘었다 줄었다 하는 리듬을 동부정맥으로 판독하고, 호흡에 따른 정상 변이임을 안다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154 ## 출처 PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 3911 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203255Z_일일심전도_2026-11-30_3units_3q_c1cf5526",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "같은 P파·일정한 PR 에 RR 간격만 점진적으로 출렁이면 동부정맥 — 젊은 사람의 호흡성 정상 변이",
+   "rival": [
+    "E"
+   ],
+   "discriminator": "일찍 온 다른 모양의 P 가 없고 간격 변화가 점진적이다 — 기외수축이 아니다",
+   "steps": 2,
+   "chain": [
+    "영상: 매 QRS 앞에 같은 P + PR 일정 → 동방결절 기원의 리듬",
+    "영상: RR 이 0.66~0.95초 사이에서 점진적으로 늘었다 줄었다 → 동부정맥"
+   ],
+   "key": [
+    {
+     "item": "영상: 리듬 스트립에서 매 QRS 앞에 같은 모양의 P, 일정한 PR",
+     "why": "동방결절 기원 — 심방세동·다소성 빈맥과 다르다",
+     "also": []
+    },
+    {
+     "item": "영상: RR 간격이 점진적으로 늘었다 줄었다 반복",
+     "why": "호흡에 따른 동방결절 속도 변화",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "Serum TSH and electrolyte levels are within normal limits",
+     "why": "갑상선기능항진·전해질 이상에 의한 부정맥 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "does not use caffeine supplements",
+     "why": "기외수축의 흔한 유발 요인을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "no palpitations, chest pain, dizziness, or syncope",
+     "why": "증상이 없어 치료가 필요 없다",
+     "also": []
+    }
+   ],
+   "background": [],
+   "summary": "모든 QRS 앞에 같은 P파와 일정한 PR 이 있고 RR 간격만 점진적으로 출렁인다. 젊은 사람의 호흡성 동부정맥으로 정상 변이다.",
+   "switch": {
+    "choice": "E",
+    "condition": "규칙적인 리듬 사이에 다른 모양의 P 를 가진 이른 박동이 하나씩 끼어들면 심방 기외수축"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0849.png",
+   "caption": "12-lead ECG, 25 mm/s, 10 mm/mV, 3×4 + lead II rhythm strip (PTB-XL, PhysioNet, CC BY 4.0; raw signal, no filtering)",
+   "alt": "ECG 영상"
+  },
+  "attribution": {
+   "dataset": "PTB-XL, a large publicly available electrocardiography dataset",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+   "url": "https://physionet.org/content/ptb-xl/1.0.3/records500/03000/#files-panel",
+   "asset_id": "PTBXL-03911",
+   "text": "PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 3911"
+  },
+  "run_id": "20261129T203255Z_일일심전도_2026-11-30_3units_3q_c1cf5526",
+  "qid": "Q0003"
+ },
+ {
+  "id": "imaging-2026-0848",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "순환기",
+  "kmleTopic": "Cardiology",
+  "track": "",
+  "weakPoint": "",
+  "subject_file": "순환기",
+  "setSubject": "순환기 — 12유도 심전도 판독",
+  "subtopic": "심전도 처치 — 수술 전 검사에서 이상이 나온 고령 여성",
+  "type": "심전도 처치 — 수술 전 검사에서 이상이 나온 고령 여성",
+  "modality": "ECG",
+  "step": "",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-11-29",
+  "vignette": "70세 여자가 무릎 인공관절 수술 전 검사에서 심전도 이상이 나와 의뢰되었다. 3년 전 명치가 30분 넘게 아프고 식은땀이 났지만 병원에 가지 않았다고 한다. 최근 평지를 걸을 때 약간 숨이 차다. 지금 가슴 통증은 없다. 당뇨병과 고혈압으로 약을 먹고 있다. 혈압 132/78 mmHg, 맥박 70회/분, 산소포화도 97 % 이다. 청진에서 심잡음은 없다. 고감도 트로포닌 I 는 정상이다. 12유도 심전도는 그림과 같다.",
+  "question": "다음으로 가장 적절한 검사는?",
+  "options": [
+   "흉부 CT 혈관조영술",
+   "6시간 뒤 트로포닌 재검",
+   "경흉부 심초음파",
+   "응급 관상동맥조영술",
+   "24시간 활동 심전도"
+  ],
+  "answer": 3,
+  "explanationText": "- 정답 핵심: 심전도는 <b>동리듬 약 70회/분</b>이고 <b>PR 이 약 0.22초로 조금 길며</b> 사지유도 전압이 낮다. 가장 중요한 소견은 <b>V1~V3 에서 R파가 거의 없이 QS 또는 아주 작은 r 만 있는 것</b>이고, <b>ST 상승은 없다</b>. 3년 전 30분 넘게 지속된 명치 통증과 식은땀(진찰받지 않은 심근경색 의심), 당뇨병, 현재 경미한 숨참과 함께 보면 <b>오래된 전중격 심근경색</b>을 시사한다. 지금 급성 소견(통증·ST 상승·트로포닌 상승)이 없으므로 응급 시술이 아니라 <b>경흉부 심초음파로 전중격의 국소 벽운동 이상과 좌심실 박출률</b>을 확인하는 것이 다음 단계다.\n- 원리: <b>Q파(QS)는 「전기적으로 죽은 창」이다</b>: 전중격 심근이 괴사해 흉터가 되면 그 부위는 탈분극하지 않는다. V1~V3 전극은 그 흉터를 통해 반대쪽(뒤쪽) 심근이 멀어지는 탈분극만 보게 되므로 위로 향하는 R 이 사라지고 아래로 향하는 QS 가 된다. 급성기의 ST 상승은 몇 주 안에 내려가지만 Q파는 대개 남는다.<br> <b>당뇨병 환자에서 「조용한」 경색이 흔한 이유</b>: 자율신경병증으로 통증 전달이 무뎌져 전형적인 흉통 없이 명치 불편감·식은땀·숨참만으로 지나가는 경우가 많다.<br> <b>왜 심초음파인가</b>: V1~V3 의 R 감소는 오래된 경색 외에도 전극 위치 오류·좌심실비대·좌각차단에서 나타날 수 있다. 심초음파는 해당 벽이 얇고 움직이지 않는지(경색 흉터)를 직접 보여 주고, 박출률로 예후와 치료(β차단제·RAS 억제제·SGLT2 억제제, 박출률이 35 % 이하면 제세동기 고려)를 정한다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">오래된 전중격 경색 — 심초음파</th><th>급성 전벽 경색 — 응급 관상동맥조영술</th></tr></thead><tbody> <tr><td>증상</td><td>지금 흉통 없음, 과거 의심 사건</td><td><b>진행 중인 흉통</b></td></tr> <tr><td>심전도</td><td>V1~V3 <b>QS, ST 상승 없음</b></td><td>V1~V4 <b>ST 상승</b>(± Q파)</td></tr> <tr><td>트로포닌</td><td>정상</td><td>상승</td></tr> <tr><td>목표</td><td>흉터·좌심실 기능 평가</td><td>막힌 혈관 즉시 재관류</td></tr> </tbody></table> Q파가 있다는 사실만으로 응급이 아니다. 지금 ST 가 올라가 있고 아픈가가 응급 재관류를 정한다.\n- 오답 이유:\n  - ① 흉부 CT 혈관조영술은 갑작스러운 흉통·저산소혈증으로 폐색전증이나 대동맥박리가 의심된다면 정답이 된다.\n  - ② 6시간 뒤 트로포닌 재검은 최근 몇 시간 안에 흉통이 있었고 첫 트로포닌이 정상인 급성 관상동맥증후군 의심이라면 정답이 된다.\n  - ④ 응급 관상동맥조영술은 지금 흉통이 계속되면서 V1~V4 에 ST 상승이 있거나 트로포닌이 오르는 급성 관상동맥증후군이라면 정답이 된다.\n  - ⑤ 24시간 활동 심전도는 두근거림·실신처럼 간헐적인 부정맥이 의심되는 증상이 있다면 정답이 된다.\n- 함정: Q파를 보고 응급 관상동맥조영술을 고르는 것 — ST 상승·흉통·트로포닌 상승이 없으면 지금 진행 중인 경색이 아니라 과거의 흉터다.\n- 학습목표: V1~V3 에서 R 이 거의 없는 QS 양상이 있고 ST 상승·증상·트로포닌 상승이 없으면 오래된 전중격 경색을 의심하고, 다음 검사로 심초음파로 국소 벽운동과 좌심실 기능을 평가함을 안다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154 · Thygesen K, Alpert JS, Jaffe AS, et al. Fourth universal definition of myocardial infarction (2018). Circulation. 2018;138(20):e618-e651\n\n## 출처\n- PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 3992 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "심전도는 <b>동리듬 약 70회/분</b>이고 <b>PR 이 약 0.22초로 조금 길며</b> 사지유도 전압이 낮다. 가장 중요한 소견은 <b>V1~V3 에서 R파가 거의 없이 QS 또는 아주 작은 r 만 있는 것</b>이고, <b>ST 상승은 없다</b>. 3년 전 30분 넘게 지속된 명치 통증과 식은땀(진찰받지 않은 심근경색 의심), 당뇨병, 현재 경미한 숨참과 함께 보면 <b>오래된 전중격 심근경색</b>을 시사한다. 지금 급성 소견(통증·ST 상승·트로포닌 상승)이 없으므로 응급 시술이 아니라 <b>경흉부 심초음파로 전중격의 국소 벽운동 이상과 좌심실 박출률</b>을 확인하는 것이 다음 단계다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Q파(QS)는 「전기적으로 죽은 창」이다</b>: 전중격 심근이 괴사해 흉터가 되면 그 부위는 탈분극하지 않는다. V1~V3 전극은 그 흉터를 통해 반대쪽(뒤쪽) 심근이 멀어지는 탈분극만 보게 되므로 위로 향하는 R 이 사라지고 아래로 향하는 QS 가 된다. 급성기의 ST 상승은 몇 주 안에 내려가지만 Q파는 대개 남는다.<br> <b>당뇨병 환자에서 「조용한」 경색이 흔한 이유</b>: 자율신경병증으로 통증 전달이 무뎌져 전형적인 흉통 없이 명치 불편감·식은땀·숨참만으로 지나가는 경우가 많다.<br> <b>왜 심초음파인가</b>: V1~V3 의 R 감소는 오래된 경색 외에도 전극 위치 오류·좌심실비대·좌각차단에서 나타날 수 있다. 심초음파는 해당 벽이 얇고 움직이지 않는지(경색 흉터)를 직접 보여 주고, 박출률로 예후와 치료(β차단제·RAS 억제제·SGLT2 억제제, 박출률이 35 % 이하면 제세동기 고려)를 정한다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">오래된 전중격 경색 — 심초음파</th><th>급성 전벽 경색 — 응급 관상동맥조영술</th></tr></thead><tbody> <tr><td>증상</td><td>지금 흉통 없음, 과거 의심 사건</td><td><b>진행 중인 흉통</b></td></tr> <tr><td>심전도</td><td>V1~V3 <b>QS, ST 상승 없음</b></td><td>V1~V4 <b>ST 상승</b>(± Q파)</td></tr> <tr><td>트로포닌</td><td>정상</td><td>상승</td></tr> <tr><td>목표</td><td>흉터·좌심실 기능 평가</td><td>막힌 혈관 즉시 재관류</td></tr> </tbody></table> Q파가 있다는 사실만으로 응급이 아니다. 지금 ST 가 올라가 있고 아픈가가 응급 재관류를 정한다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "① 흉부 CT 혈관조영술은 갑작스러운 흉통·저산소혈증으로 폐색전증이나 대동맥박리가 의심된다면 정답이 된다.\n② 6시간 뒤 트로포닌 재검은 최근 몇 시간 안에 흉통이 있었고 첫 트로포닌이 정상인 급성 관상동맥증후군 의심이라면 정답이 된다.\n④ 응급 관상동맥조영술은 지금 흉통이 계속되면서 V1~V4 에 ST 상승이 있거나 트로포닌이 오르는 급성 관상동맥증후군이라면 정답이 된다.\n⑤ 24시간 활동 심전도는 두근거림·실신처럼 간헐적인 부정맥이 의심되는 증상이 있다면 정답이 된다."
+   },
+   {
+    "k": "함정",
+    "v": "Q파를 보고 응급 관상동맥조영술을 고르는 것 — ST 상승·흉통·트로포닌 상승이 없으면 지금 진행 중인 경색이 아니라 과거의 흉터다."
+   },
+   {
+    "k": "학습목표",
+    "v": "V1~V3 에서 R 이 거의 없는 QS 양상이 있고 ST 상승·증상·트로포닌 상승이 없으면 오래된 전중격 경색을 의심하고, 다음 검사로 심초음파로 국소 벽운동과 좌심실 기능을 평가함을 안다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154 · Thygesen K, Alpert JS, Jaffe AS, et al. Fourth universal definition of myocardial infarction (2018). Circulation. 2018;138(20):e618-e651 ## 출처 PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 3992 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203255Z_일일심전도_2026-11-30_3units_3q_c1cf5526",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "검사 선택",
+   "decision": "V1~V3 의 QS(R 소실)에 ST 상승·흉통·트로포닌 상승이 없으면 오래된 전중격 경색 의심 — 심초음파로 국소 벽운동과 박출률 평가",
+   "rival": [
+    "D"
+   ],
+   "discriminator": "ST 상승이 없고 지금 흉통이 없으며 트로포닌이 정상 — 급성 경색이 아니다",
+   "steps": 3,
+   "chain": [
+    "영상: V1~V3 에서 R 이 거의 없는 QS + ST 상승 없음 → 오래된 전중격 경색 양상",
+    "3년 전 지속된 명치 통증·식은땀 + 당뇨병 → 진찰받지 않은 경색이 남긴 흉터 가능성",
+    "흉통 없음 + 트로포닌 정상 → 응급 재관류 대상 아님 → 경흉부 심초음파로 벽운동·박출률 평가"
+   ],
+   "key": [
+    {
+     "item": "영상: V1~V3 에서 R 이 거의 없는 QS, ST 상승 없음",
+     "why": "오래된 전중격 경색의 흔적",
+     "also": []
+    },
+    {
+     "item": "3년 전 명치가 30분 넘게 아프고 식은땀이 났지만 병원에 가지 않았다",
+     "why": "진찰받지 않은 심근경색 의심 사건",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "지금 가슴 통증은 없다",
+     "why": "급성 관상동맥증후군 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "고감도 트로포닌 I 는 정상",
+     "why": "급성 심근 손상 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "최근 평지를 걸을 때 약간 숨이 차다",
+     "why": "좌심실 기능 저하 가능성 — 심초음파가 필요한 이유",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "당뇨병과 고혈압",
+     "why": "무통성 경색의 위험인자 — 판독 자체를 정하지 않는다",
+     "also": []
+    }
+   ],
+   "summary": "V1~V3 에서 R 이 거의 없는 QS 양상이 있지만 ST 상승·흉통·트로포닌 상승이 없어 오래된 전중격 경색을 의심한다. 응급 시술이 아니라 심초음파로 국소 벽운동과 박출률을 평가한다.",
+   "switch": {
+    "choice": "D",
+    "condition": "지금 흉통이 계속되고 V1~V4 에 ST 상승이 새로 보이면 응급 관상동맥조영술"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0848.png",
+   "caption": "12유도 심전도, 25 mm/s · 10 mm/mV, 3×4 + II 리듬 스트립 (PTB-XL ECG dataset, PhysioNet, CC BY 4.0 — 원신호 그대로 작도)",
+   "alt": "ECG 영상"
+  },
+  "attribution": {
+   "dataset": "PTB-XL, a large publicly available electrocardiography dataset",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+   "url": "https://physionet.org/content/ptb-xl/1.0.3/records500/03000/#files-panel",
+   "asset_id": "PTBXL-03992",
+   "text": "PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 3992"
+  },
+  "run_id": "20261129T203255Z_일일심전도_2026-11-30_3units_3q_c1cf5526",
+  "qid": "Q0002"
+ },
+ {
+  "id": "imaging-2026-0847",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "순환기",
+  "kmleTopic": "Cardiology",
+  "track": "",
+  "weakPoint": "",
+  "subject_file": "순환기",
+  "setSubject": "순환기 — 12유도 심전도 판독",
+  "subtopic": "심전도 판독 — 운동할 때 숨이 차는 고혈압 여성",
+  "type": "심전도 판독 — 운동할 때 숨이 차는 고혈압 여성",
+  "modality": "ECG",
+  "step": "",
+  "difficulty": 3,
+  "difficultyLabel": "중",
+  "created": "2026-11-29",
+  "vignette": "67세 여자가 두 달 전부터 계단을 오를 때 숨이 차서 왔다. 10년 전부터 고혈압으로 약을 먹고 있다. 가슴 통증은 없다. 혈압 148/86 mmHg, 체온 36.6 ℃, 산소포화도 97 % 이다. 양쪽 발목에 가벼운 오목부종이 있다. 고감도 트로포닌 I 는 정상이다. 12유도 심전도는 그림과 같다.",
+  "question": "심전도 판독으로 가장 적절한 것은?",
+  "options": [
+   "좌심실비대",
+   "완전 좌각차단",
+   "완전 우각차단",
+   "좌전섬유속차단",
+   "급성 전벽 ST 분절 상승 심근경색"
+  ],
+  "answer": 2,
+  "explanationText": "- 정답 핵심: <b>QRS 폭이 0.12초(대격자 3/5칸) 이상</b>으로 넓다. <b>I·aVL 에서 넓고 끝이 갈라진(노치) R파</b>가 있고 그 앞에 중격 q파가 없으며, <b>V1~V3 에서 넓고 깊은 QS(또는 아주 작은 r 와 깊은 S)</b>가 보인다. <b>ST-T 는 QRS 주 방향과 반대</b>여서 V1~V3 에서 ST 가 올라가 있다(이차성 변화). 이것이 <b>완전 좌각차단</b>이다. 트로포닌이 정상이고 가슴 통증이 없어 V1~V3 의 ST 상승은 경색이 아니라 좌각차단에 따른 변화다.\n- 원리: <b>좌각이 막히면 심실이 오른쪽에서 왼쪽으로 늦게 탈분극한다</b>: 정상에서는 좌각이 먼저 중격을 왼쪽→오른쪽으로 탈분극시켜 I·V6 에 작은 q, V1 에 작은 r 이 생긴다. 좌각차단에서는 오른쪽에서 시작한 탈분극이 심근을 따라 천천히 왼쪽으로 퍼진다 — 그래서 중격 q 가 사라지고, 왼쪽을 보는 I·aVL·V6 에는 넓고 갈라진 R, 오른쪽 앞을 보는 V1~V3 에는 넓고 깊은 QS 가 생긴다. 전도가 근육을 통해 가므로 QRS 가 0.12초 이상 넓어진다.<br> <b>ST-T 가 반대 방향인 이유</b>: 탈분극 순서가 바뀌면 재분극 순서도 바뀌어, ST-T 가 QRS 의 주 방향과 반대(부조화)로 기운다. 이것은 허혈이 아니라 전도 이상의 결과이므로 「이차성 ST-T 변화」라 부른다.<br> <b>임상 의미</b>: 새로 생긴 좌각차단은 고혈압성 심장병·확장성 심근병증·허혈성 심질환 같은 구조적 심장병의 신호라 심초음파로 좌심실 기능을 본다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">완전 좌각차단 — 정답</th><th>완전 우각차단</th></tr></thead><tbody> <tr><td>QRS 폭</td><td>0.12초 이상</td><td>0.12초 이상</td></tr> <tr><td>V1</td><td><b>넓고 깊은 QS/rS</b></td><td><b>rsR′(토끼 귀)</b></td></tr> <tr><td>I·aVL·V6</td><td>넓고 <b>갈라진 R</b>, 중격 q 없음</td><td>넓고 늦은 <b>S</b></td></tr> <tr><td>ST-T</td><td>QRS 와 반대(V1~V3 ST 상승)</td><td>V1~V3 T 역위</td></tr> </tbody></table> 두 차단 모두 QRS 가 넓다. V1 이 위로 갈라지면(rsR′) 우각, 아래로 깊으면(QS) 좌각이다.\n- 오답 이유:\n  - ① 좌심실비대는 QRS 폭이 정상이면서 SV1 + RV5(또는 V6) 가 35 mm 를 넘고 좌측 유도에 긴장형 ST-T 변화가 있다면 정답이 된다.\n  - ③ 완전 우각차단은 V1 에서 rsR′(토끼 귀) 모양, I·V6 에서 넓고 늦은 S파가 보였다면 정답이 된다.\n  - ④ 좌전섬유속차단은 QRS 폭이 정상(0.12초 미만)이면서 축이 −45° 보다 왼쪽으로 치우치고 II·III·aVF 에 rS 가 있다면 정답이 된다.\n  - ⑤ 급성 전벽 경색은 QRS 가 좁은데 V1~V4 에서 ST 가 올라가고 트로포닌이 오르며 가슴 통증이 있다면 정답이 된다.\n- 함정: V1~V3 의 ST 상승을 보고 급성 경색을 고르는 것 — QRS 가 넓고 ST 가 QRS 와 반대 방향이면 좌각차단의 이차성 변화다.\n- 학습목표: QRS 가 0.12초 이상으로 넓고 I·aVL 에 넓고 갈라진 R, V1~V3 에 넓고 깊은 QS 가 있으며 ST-T 가 QRS 와 반대 방향이면 완전 좌각차단으로 판독한다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154\n\n## 출처\n- PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 16501 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "<b>QRS 폭이 0.12초(대격자 3/5칸) 이상</b>으로 넓다. <b>I·aVL 에서 넓고 끝이 갈라진(노치) R파</b>가 있고 그 앞에 중격 q파가 없으며, <b>V1~V3 에서 넓고 깊은 QS(또는 아주 작은 r 와 깊은 S)</b>가 보인다. <b>ST-T 는 QRS 주 방향과 반대</b>여서 V1~V3 에서 ST 가 올라가 있다(이차성 변화). 이것이 <b>완전 좌각차단</b>이다. 트로포닌이 정상이고 가슴 통증이 없어 V1~V3 의 ST 상승은 경색이 아니라 좌각차단에 따른 변화다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>좌각이 막히면 심실이 오른쪽에서 왼쪽으로 늦게 탈분극한다</b>: 정상에서는 좌각이 먼저 중격을 왼쪽→오른쪽으로 탈분극시켜 I·V6 에 작은 q, V1 에 작은 r 이 생긴다. 좌각차단에서는 오른쪽에서 시작한 탈분극이 심근을 따라 천천히 왼쪽으로 퍼진다 — 그래서 중격 q 가 사라지고, 왼쪽을 보는 I·aVL·V6 에는 넓고 갈라진 R, 오른쪽 앞을 보는 V1~V3 에는 넓고 깊은 QS 가 생긴다. 전도가 근육을 통해 가므로 QRS 가 0.12초 이상 넓어진다.<br> <b>ST-T 가 반대 방향인 이유</b>: 탈분극 순서가 바뀌면 재분극 순서도 바뀌어, ST-T 가 QRS 의 주 방향과 반대(부조화)로 기운다. 이것은 허혈이 아니라 전도 이상의 결과이므로 「이차성 ST-T 변화」라 부른다.<br> <b>임상 의미</b>: 새로 생긴 좌각차단은 고혈압성 심장병·확장성 심근병증·허혈성 심질환 같은 구조적 심장병의 신호라 심초음파로 좌심실 기능을 본다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">완전 좌각차단 — 정답</th><th>완전 우각차단</th></tr></thead><tbody> <tr><td>QRS 폭</td><td>0.12초 이상</td><td>0.12초 이상</td></tr> <tr><td>V1</td><td><b>넓고 깊은 QS/rS</b></td><td><b>rsR′(토끼 귀)</b></td></tr> <tr><td>I·aVL·V6</td><td>넓고 <b>갈라진 R</b>, 중격 q 없음</td><td>넓고 늦은 <b>S</b></td></tr> <tr><td>ST-T</td><td>QRS 와 반대(V1~V3 ST 상승)</td><td>V1~V3 T 역위</td></tr> </tbody></table> 두 차단 모두 QRS 가 넓다. V1 이 위로 갈라지면(rsR′) 우각, 아래로 깊으면(QS) 좌각이다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "① 좌심실비대는 QRS 폭이 정상이면서 SV1 + RV5(또는 V6) 가 35 mm 를 넘고 좌측 유도에 긴장형 ST-T 변화가 있다면 정답이 된다.\n③ 완전 우각차단은 V1 에서 rsR′(토끼 귀) 모양, I·V6 에서 넓고 늦은 S파가 보였다면 정답이 된다.\n④ 좌전섬유속차단은 QRS 폭이 정상(0.12초 미만)이면서 축이 −45° 보다 왼쪽으로 치우치고 II·III·aVF 에 rS 가 있다면 정답이 된다.\n⑤ 급성 전벽 경색은 QRS 가 좁은데 V1~V4 에서 ST 가 올라가고 트로포닌이 오르며 가슴 통증이 있다면 정답이 된다."
+   },
+   {
+    "k": "함정",
+    "v": "V1~V3 의 ST 상승을 보고 급성 경색을 고르는 것 — QRS 가 넓고 ST 가 QRS 와 반대 방향이면 좌각차단의 이차성 변화다."
+   },
+   {
+    "k": "학습목표",
+    "v": "QRS 가 0.12초 이상으로 넓고 I·aVL 에 넓고 갈라진 R, V1~V3 에 넓고 깊은 QS 가 있으며 ST-T 가 QRS 와 반대 방향이면 완전 좌각차단으로 판독한다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154 ## 출처 PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 16501 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203255Z_일일심전도_2026-11-30_3units_3q_c1cf5526",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "QRS 0.12초 이상, I·aVL 의 넓고 갈라진 R, V1~V3 의 넓고 깊은 QS, 부조화 ST-T 는 완전 좌각차단",
+   "rival": [
+    "E"
+   ],
+   "discriminator": "QRS 가 넓고 ST 상승이 QRS 와 반대 방향이며 트로포닌 정상 — 허혈이 아니라 전도 이상의 이차성 변화",
+   "steps": 2,
+   "chain": [
+    "영상: QRS 0.12초 이상 → 각차단 또는 심실 내 전도 지연",
+    "영상: I·aVL 넓고 갈라진 R + V1~V3 넓고 깊은 QS + 부조화 ST-T → 완전 좌각차단"
+   ],
+   "key": [
+    {
+     "item": "영상: QRS 폭 0.12초 이상, I·aVL 에서 넓고 갈라진 R",
+     "why": "좌각차단의 왼쪽 유도 모양",
+     "also": []
+    },
+    {
+     "item": "영상: V1~V3 에서 넓고 깊은 QS 와 반대 방향의 ST 상승",
+     "why": "좌각차단의 오른쪽 앞 유도 모양 — 이차성 ST 변화",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "고감도 트로포닌 I 는 정상",
+     "why": "급성 심근경색 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "가슴 통증은 없다",
+     "why": "급성 관상동맥증후군 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "10년 전부터 고혈압",
+     "why": "좌각차단의 흔한 배경 질환 — 판독 자체를 정하지 않는다",
+     "also": []
+    }
+   ],
+   "summary": "QRS 가 0.12초 이상으로 넓고 I·aVL 에 넓고 갈라진 R, V1~V3 에 넓고 깊은 QS 가 있다. ST-T 가 QRS 와 반대 방향인 이차성 변화이고 트로포닌이 정상이어서 완전 좌각차단이다.",
+   "switch": {
+    "choice": "E",
+    "condition": "QRS 가 좁고 V1~V4 에서 ST 가 올라가며 가슴 통증과 트로포닌 상승이 있으면 급성 전벽 ST 분절 상승 심근경색"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0847.png",
+   "caption": "12유도 심전도, 25 mm/s · 10 mm/mV, 3×4 + II 리듬 스트립 (PTB-XL ECG dataset, PhysioNet, CC BY 4.0 — 원신호 그대로 작도)",
+   "alt": "ECG 영상"
+  },
+  "attribution": {
+   "dataset": "PTB-XL, a large publicly available electrocardiography dataset",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+   "url": "https://physionet.org/content/ptb-xl/1.0.3/records500/16000/#files-panel",
+   "asset_id": "PTBXL-16501",
+   "text": "PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 16501"
+  },
+  "run_id": "20261129T203255Z_일일심전도_2026-11-30_3units_3q_c1cf5526",
+  "qid": "Q0001"
+ },
+ {
   "id": "imaging-2026-0842",
   "exam": "imaging",
   "style": "kmle_style",
