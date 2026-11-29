@@ -20,6 +20,7 @@ export_imaging_web.py — content/imaging/**/*.md(오픈데이터 실제 영상 
 from __future__ import annotations
 
 import json
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -61,6 +62,17 @@ def figure_record(fig: dict | None, fname: str = "") -> dict | None:
     }
 
 
+_SET_DAY_RE = re.compile(r"_(\d{4}-\d{2}-\d{2})_\d+units")
+
+
+def set_day(m: dict) -> str:
+    """문항이 속한 하루 세트의 날짜(한국 날짜). 카드의 `date` 는 세트를 만든 UTC 날짜라 새벽(05:30 KST = 전날 20:30 UTC) 세트가
+    하루 앞당겨 찍힌다 — 그러면 KMLE 덱 기본 칸(최신 날짜부터)에서 그날 글 문항 뒤로 밀린다(2026-11-30 사용자 지적).
+    run_id 의 세트 이름(`일일영상_2026-11-30_16units`)에 든 날짜를 먼저 쓰고, 없으면 `date`."""
+    hit = _SET_DAY_RE.search(str(m.get("run_id", "") or ""))
+    return hit.group(1) if hit else str(m.get("date", "") or "")
+
+
 def build_record(path: Path) -> dict | None:
     d = load(path)
     if d.errors:
@@ -90,7 +102,7 @@ def build_record(path: Path) -> dict | None:
         "step": "Step 2" if style == "usmle_style" else "",
         "difficulty": m.get("difficulty"),
         "difficultyLabel": m.get("difficulty_label", ""),
-        "created": str(m.get("date", "") or ""),
+        "created": set_day(m),
         "vignette": vignette,
         "question": question,
         "options": [clean_option(o) for o in m.get("choices", [])],
@@ -226,6 +238,10 @@ def selftest() -> int:
         (base / "imaging-2026-0002.md").write_text(bad, encoding="utf-8")
         d = load(base / "imaging-2026-0002.md")
         assert any("style" in e for e in d.errors), d.errors
+    # 새벽 세트는 UTC 로 전날 — 세트 이름의 한국 날짜를 쓴다
+    assert set_day({"date": "2026-11-29", "run_id": "20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d"}) == "2026-11-30"
+    assert set_day({"date": "2026-11-29", "run_id": "20261129T203255Z_일일심전도_2026-11-30_3units_3q_c1cf5526"}) == "2026-11-30"
+    assert set_day({"date": "2026-09-13", "run_id": ""}) == "2026-09-13"
     print("[ OK ] export_imaging_web selftest")
     return 0
 

@@ -30,6 +30,19 @@ def _cfg(**over):
     return cfg
 
 
+class ImagingSetDay(unittest.TestCase):
+    """영상 반쪽 문항의 created = 세트의 한국 날짜(2026-11-30) — 새벽 세트가 UTC 전날로 찍혀 기본 칸에서 그날 글 문항 뒤로 밀렸다."""
+
+    def test_created_is_set_day_not_utc_date(self):
+        import export_imaging_web as I
+        self.assertEqual(I.set_day({"date": "2026-11-29",
+                                    "run_id": "20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d"}), "2026-11-30")
+        self.assertEqual(I.set_day({"date": "2026-09-13"}), "2026-09-13")
+        recs = I.load_records()
+        if any(r["run_id"].startswith("20261129T203052Z_") for r in recs):
+            self.assertEqual({r["created"] for r in recs if r["run_id"].startswith("20261129T203052Z_")}, {"2026-11-30"})
+
+
 def _pts(spec):
     return [{"id": f"wp.t.{s}{i}", "topic": s, "target": t, "concept": "c", "decision": "d"}
             for s, n, t in spec for i in range(n)]
