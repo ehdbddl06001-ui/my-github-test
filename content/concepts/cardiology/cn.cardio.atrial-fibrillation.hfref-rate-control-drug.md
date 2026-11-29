@@ -3,8 +3,8 @@ id: cn.cardio.atrial-fibrillation.hfref-rate-control-drug
 type: concept
 topic: Cardiology
 date: 2026-11-25
-updated: 2026-11-26
-version: 1
+updated: 2026-11-30
+version: 2
 outline: h251            # 해리슨 21판 251장 Atrial Fibrillation → 22판 258장
 roots: [cn.pharm.nondihydropyridine-ccb.av-node-negative-inotropy]
 confidence: medium
@@ -42,7 +42,7 @@ tables:
       - ["베타차단제", "사용(울혈 없을 때)", "급성 비대상 심부전·저혈압이면 미룸", "[[harrison-22: 258장 p.1949]]"]
       - ["디곡신", "사용(음성 변력 없음)", "저칼륨·신부전·독성, 장기 사용 사망률 우려", "[[harrison-22: 258장 p.1949]]"]
       - ["아미오다론", "사용(다른 약으로 안 될 때)", "갑상선·폐·간 독성, 동율동 전환 시 혈전색전", "[[harrison-22: 258장 p.1952]]"]
-      - ["딜티아젬·베라파밀", "금기", "음성 변력 — 박출률 보존이면 1차 약", "[[harrison-22: 258장 p.1949]] [[?esc-af-2024]]"]
+      - ["딜티아젬·베라파밀", "금기", "음성 변력 — 박출률 보존이면 1차 약", "[[harrison-22: 258장 p.1949]] [[khrs-af-2024: PART 1 p.42–47]]"]
 diagram:
   title: "빠른 심방세동 — 박출률로 심박수 조절 약을 고른다"
   nodes:
@@ -117,6 +117,18 @@ sources:
     checked_at: 2026-11-25
     checked: "서지만 — 루틴 컨테이너가 PubMed·저널 사이트를 막아 원문 미대조. 박출률 ≤ 40 % 에서 비디하이드로피리딘 칼슘통로차단제를 피한다는 권고는 기억에 근거하며 사람 대조가 필요하다. 서지·DOI 도 기억이다(학습서 워크플로가 DOI 로 PMID 를 찾는다)"
     verified: citation
+  - id: khrs-af-2024
+    org: "대한부정맥학회"
+    title: "2024 대한부정맥학회 심방세동 진료지침 PART 1 (일반)"
+    kind: guideline
+    year: 2024
+    citation: "2024 대한부정맥학회 심방세동 진료지침 (일반·시술·NOAC) — 학회 단행본 3권(PART 1 일반 · 2 시술 · 3 NOAC) · 학술지 게재본 없음"
+    url: "https://k-hrs.org"
+    checked_at: 2026-11-30
+    checked: "kr_vs_harrison diff.cardio.atrial-fibrillation.rate-control-target-drugs 의 원문 대조(PART 1 p.42 · p.45 · p.47)에서 옮김 — 초기 안정 시 110회/분 이하 관대한 조절(IIa, B, p.47), LVEF ≥ 40 % 는 베타차단제·디곡신·베라파밀·딜티아젬 1차(I, B), < 40 % 는 베타차단제 그리고/또는 디곡신(I, B), 급성기에는 베타차단제·딜티아젬/베라파밀을 디곡신보다 우선(p.45). 이 정리본을 쓰면서 PDF 를 직접 읽지는 않았다"
+    verified: citation
+kr_diffs: [diff.cardio.atrial-fibrillation.rate-control-target-drugs]
+kr_diffs_skip: [diff.cardio.atrial-fibrillation.anticoag-start-threshold, diff.cardio.atrial-fibrillation.asian-age-cutoff, diff.cardio.atrial-fibrillation.noac-dose-reduction-dabigatran-edoxaban, diff.cardio.atrial-fibrillation.low-body-weight-noac, diff.cardio.atrial-fibrillation.esrd-dialysis-anticoag, diff.cardio.atrial-fibrillation.ablation-first-line, diff.cardio.atrial-fibrillation.early-rhythm-control, diff.cardio.atrial-fibrillation.cardioversion-time-window, diff.cardio.atrial-fibrillation.laa-occlusion]
 ---
 
 ## 판단 — 왜 딜티아젬이 「쓰면 안 되는 약」인가
@@ -131,7 +143,7 @@ sources:
 ## 선택 — 박출률이 심박수 조절 약을 가른다
 - 박출률이 보존되면 베타차단제와 딜티아젬·베라파밀이 모두 1차다 [[harrison-22: 258장 p.1949]].
 - 박출률이 줄었으면 베타차단제·디곡신으로 조절하고, 안 되면 아미오다론을 더하거나 리듬 조절(도자 절제 포함)을 검토한다 [[harrison-22: 258장 p.1951]].
-- 장기적으로는 휴식 심박수 < 110회/분의 느슨한 조절이 엄격한 조절만큼 효과적이다 [[harrison-22: 258장 p.1950]].
+- 국내 지침은 박출률 < 40 % 에서 베타차단제 그리고/또는 디곡신을 1차로 두고(비디하이드로피리딘 칼슘통로차단제는 빠진다), 초기 목표를 안정 시 110회/분 이하의 관대한 조절로 둔다 [[khrs-af-2024: PART 1 p.42–47]]. 해리슨도 영구 심방세동에서 < 110회/분의 느슨한 조절이 엄격한 조절만큼 효과적이라고 쓴다 [[harrison-22: 258장 p.1950]].
 
 ## 권고와 예외
 - 디곡신은 저칼륨혈증·신기능 저하가 있으면 독성이 커져 피한다.
@@ -139,4 +151,4 @@ sources:
 - 드로네다론은 심부전에서 사망을 늘린다 [[harrison-22: 258장 p.1952]].
 
 ## 시험 쟁점 — 충돌·맥락·새 근거
-- 해당 없음(대조: 해리슨 22판 258장 p.1949~1952 — 어긋난 서술 없음. 박출률 감소에서 칼슘통로차단제 금기를 명시한 문장은 이 장에 없어 ESC 지침 서지만, 원문 미대조)
+- **Z1 맥락 · 심박수 조절 목표와 약** — 시험 기준: 초기 목표는 안정 시 110회/분 이하(관대한 조절, IIa, B), 박출률 ≥ 40 % 는 베타차단제 · 디곡신 · 베라파밀 · 딜티아젬, < 40 % 는 베타차단제 ± 디곡신(비디하이드로피리딘 칼슘통로차단제 제외) [[khrs-af-2024: PART 1 p.42–47]] / 다른 기준: 해리슨은 적절한 조절을 안정 시 < 80 · 가벼운 운동 시 < 100회/분으로 두고, 증상이 없고 심실 기능이 정상이면 < 110 을 허용한다 — 급성 조절은 베타차단제 · 베라파밀 · 딜티아젬, 디곡신은 만성 사용의 사망 증가 근거로 덜 쓴다 [[harrison-22: 258장 p.1949]] [[harrison-22: 258장 p.1950]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 초기 < 110 · 박출률 < 40 % 면 베타차단제 ± 디곡신 · USMLE < 80(운동 < 100, 무증상 · 정상 좌심실이면 < 110 허용)과 베타차단제 · 비디하이드로피리딘 칼슘통로차단제 우선(디곡신은 저혈압 · 심부전의 보조).

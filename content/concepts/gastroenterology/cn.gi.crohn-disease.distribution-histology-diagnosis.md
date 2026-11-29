@@ -4,8 +4,8 @@ type: concept
 topic: Gastroenterology
 see_also: [Infectious Disease, Pathology]
 date: 2026-09-23
-updated: 2026-10-17
-version: 3
+updated: 2026-11-30
+version: 4
 outline: h326           # 기본틀 슬롯(content/outline/subjects.yaml)
 confidence: medium
 review_status: unreviewed
@@ -128,6 +128,28 @@ sources:
     checked_at: 2026-09-23
     checked: "본문 대조(드라이브 326장 문서) — p.2474 궤양성대장염은 직장을 침범하고 근위로 확장하는 점막 질환, 치료 뒤 겉보기 건너뜀이 있어 정상 점막도 생검 · 소장 침범의 90% 에서 말단회장, 크론병은 직장 흔히 보존·건너뛰는 분절 병변, 항문 주위 병변 1/3, 경벽성 과정 · p.2475 조약돌 모양은 크론병의 특징, 장벽 전층의 비건락성 육아종은 특징적이나 점막 생검보다 절제 표본에서 흔함, 궤양성대장염의 주 증상은 설사·직장 출혈·뒤무직·점액 · p.2476 회결장염은 우하복부 통증·설사, 체중감소 흔함 · p.2477 내시경 소견 직장 보존·아프타 궤양·누공·건너뛰는 병변 · p.2479 표 326-6 IBD 모방 감염에 결핵·아메바·예르시니아 · p.2487 항TNF 전 결핵 검사. 장결핵의 건락성 육아종 서술은 이 장에서 찾지 못했다"
     verified: text
+  - id: harrison-22
+    org: "McGraw Hill"
+    title: "Harrison's Principles of Internal Medicine, 22nd ed. — Chapter 337: Inflammatory Bowel Disease"
+    kind: textbook
+    year: 2025
+    citation: "Harrison's Principles of Internal Medicine, 22e. 337장 p.2560, 2566, 2568"
+    checked_at: 2026-11-30
+    checked: "kr_vs_harrison diff.gi.ibd.itb-vs-cd-empiric-antitb(p.2560 표 337-6 IBD 모방 감염에 결핵 · M. avium 나열, 감별 절차 서술 없음) · tb-screening-before-advanced-therapy(p.2566 항TNF 전 PPD 또는 QuantiFERON) · hbv-hcv-hiv-screening(p.2568 표 337-9 HBsAb · HBsAg · HBcAb) 의 22판 대조에서 옮김 — 이 정리본을 쓰면서 22판 문서를 직접 읽지는 않았다"
+    verified: citation
+  - id: kasid-ibd-2026
+    org: "대한장연구학회 (KASID)"
+    title: "2026 대한장연구학회 염증성 장질환 진단·모니터링 및 크론병·궤양성대장염 치료 가이드라인"
+    kind: guideline
+    year: 2026
+    citation: "Korean J Gastroenterol 2026;86(4):267-312 (진단·모니터링)"
+    doi: "10.4166/kjg.2026.093"
+    pmid: "42928004"
+    checked_at: 2026-11-30
+    checked: "kr_vs_harrison diff.gi.ibd.itb-vs-cd-empiric-antitb(p.275 권고문 1.2 · 내시경 감별 소견 · 시험적 항결핵 치료 2–3개월) · tb-screening-before-advanced-therapy(p.282–283 권고문 1.10.2 · 표 6) · hbv-hcv-hiv-screening(p.283 표 6) 의 원문 대조(쪽)에서 옮김 — 이 지침은 권고 강도 없이 델파이 동의율만 적는다"
+    verified: citation
+kr_diffs: [diff.gi.ibd.itb-vs-cd-empiric-antitb, diff.gi.ibd.tb-screening-before-advanced-therapy, diff.gi.ibd.hbv-hcv-hiv-screening]
+kr_diffs_skip: [diff.gi.ibd.asuc-definition, diff.gi.ibd.asuc-iv-steroid-dose, diff.gi.ibd.asuc-rescue, diff.gi.ibd.asuc-intensified-infliximab, diff.gi.ibd.cd-early-advanced-therapy, diff.gi.ibd.cd-biologic-immunomodulator-combination, diff.gi.ibd.crc-surveillance-start, diff.gi.ibd.crc-surveillance-interval, diff.gi.ibd.dysplasia-detection-technique]
 figures_rejected:
 - asset: PMC-PMC13197015_Figure2
   reason: 입술 피부 생검(장 밖 크론병)이고 육아종 패널이 약 200 픽셀로 작다
@@ -185,7 +207,9 @@ figures:
 - 이 정리본의 목표는 진단이다. 치료는 범위·중증도·양상(염증·협착·누공)에 따라 정해지고, 면역억제제·항TNF 제를 시작하기 전 결핵·B형간염 검사를 한다 [[harrison-21: 326장 p.2487]].
 
 ## 시험 쟁점 — 충돌·맥락·새 근거
-- 해당 없음(대조: 해리슨 326장 p.2473–2487)
+- **Z1 맥락 · 장결핵과 크론병 — 감별이 안 되면** — 시험 기준: 크론병 감별에서 장결핵을 반드시 고려한다 — 4개 미만 대장 분절 침범 · 열린 회맹판 · 가로 궤양(횡행 궤양) · 가성 용종은 장결핵 쪽, 확진은 항산균 도말 · 결핵균 배양 · 건락성 육아종(결핵균 PCR · IGRA 는 보조)이고, 그래도 가르지 못하면 시험적 항결핵 치료 2~3개월 뒤 증상과 추적 대장내시경으로 반응을 본다 [[kasid-ibd-2026: p.275]] / 다른 기준: 해리슨은 결핵을 IBD 를 흉내 내는 감염으로 나열할 뿐 내시경 감별 소견이나 시험적 치료 절차를 쓰지 않는다 [[harrison-22: 337장 p.2560]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 회맹부 궤양이면 장결핵부터 감별하고, 모호하면 시험적 항결핵 치료 후 추적 내시경 · USMLE 결핵은 IBD 모방 감염의 하나로만(시험적 치료 알고리즘은 출제 근거가 아니다).
+- **Z2 맥락 · 면역억제 전 결핵 선별** — 시험 기준: 면역조절제 · 생물학제제 · 소분자 약제를 고려하면 결핵 병력 · 노출력 + 투베르쿨린 피부반응검사 그리고/또는 IGRA + 흉부 X선으로 선별하고, 활동성 · 잠복 결핵은 치료한 뒤 시작한다 [[kasid-ibd-2026: p.282–283]] / 다른 기준: 해리슨은 항TNF 시작 전 PPD 또는 QuantiFERON 검사를 적는다 [[harrison-22: 337장 p.2566]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 병력 · 노출력 + TST/IGRA + 흉부 X선, 대상 약은 면역조절제까지 · USMLE 항TNF 전 PPD 또는 IGRA.
+- **Z3 맥락 · 면역억제 전 바이러스 선별** — 시험 기준: HBsAg · anti-HBs · anti-HBc(HBsAg 또는 anti-HBc 양성이면 HBV DNA), HCV · HIV 도 선별하고, HBsAg 양성이면 면역억제 전 항바이러스 예방을 한다(anti-HBc 단독 양성은 개별 관리) [[kasid-ibd-2026: p.283]] / 다른 기준: 해리슨은 생물학제제마다 HBsAb · HBsAg · HBcAb 검사와 면역이 없으면 B형간염 백신을 적고, HCV · HIV 선별이나 예방 항바이러스제는 쓰지 않는다 [[harrison-22: 337장 p.2568]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE HBV 3종(+ HBV DNA) · HCV · HIV, HBsAg 양성이면 예방 항바이러스제 · USMLE HBV 3종과 면역 없으면 백신.
 
 ## (심화) 보기에 염증성 장질환 두 개가 남을 때
 병변의 **자리**부터 본다. 말단회장·건너뜀·직장 보존·항문 병변은 크론병, 직장부터 연속은 궤양성대장염이다. 그다음 **깊이**(조약돌·누공 = 경벽성)와 **조직**(육아종)이 확인해 준다.

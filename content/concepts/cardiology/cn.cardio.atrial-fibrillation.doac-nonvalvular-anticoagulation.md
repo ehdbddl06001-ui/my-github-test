@@ -4,8 +4,8 @@ type: concept
 topic: Cardiology
 see_also: [cn.cardio.palpitations.arrhythmia-evaluation]
 date: 2026-11-11
-updated: 2026-11-11
-version: 2
+updated: 2026-11-30
+version: 3
 outline: h251
 confidence: medium
 review_status: unreviewed
@@ -49,7 +49,7 @@ criteria:
     name: CHA₂DS₂-VASc 점수
     kind: 위험 점수
     population: "비판막성 심방세동"
-    statement: "심부전 1 · 고혈압 1 · 75세 이상 2 · 당뇨 1 · 뇌졸중/일과성 허혈발작 2 · 혈관질환 1 · 65~74세 1 · 여성 1. 미국·유럽은 여성 단독이 아닌 1점 이상에서 항응고를 권한다 [[harrison-22: 258장 p.1950]]"
+    statement: "심부전 1 · 고혈압 1 · 75세 이상 2 · 당뇨 1 · 뇌졸중/일과성 허혈발작 2 · 혈관질환 1 · 65~74세 1 · 여성 1 [[harrison-22: 258장 p.1950]]. 국내: 남 ≥ 2점·여 ≥ 3점 항응고 추천(I, A), 남 1점·여 2점 고려(IIa, B), 남 0점·여 1점 항혈전제 투여하지 않음(I, A) [[khrs-af-2024: PART 1 p.40]]. 해리슨은 미국·유럽이 여성 단독이 아닌 1점 이상에서 항응고를 권한다고 쓴다 [[harrison-22: 258장 p.1950]]"
     exceptions: "비대심근병증·승모판 협착·뇌졸중 병력은 점수와 무관하게 고위험이라 금기가 없으면 항응고 [[harrison-22: 258장 p.1950]]"
     source: harrison-22
     basis: current
@@ -82,8 +82,23 @@ sources:
     citation: "2024 대한부정맥학회 심방세동 진료지침 PART 1 — 학회 단행본(학술지 게재본 없음)"
     url: "https://www.k-hrs.org"
     checked_at: 2026-11-25
-    checked: "원문 PDF(드라이브 _가이드라인) 대조 — p.40 뇌졸중 예방 권고(남 0·여 1점 항혈전제 투여하지 않음 I A, 남 ≥2·여 ≥3점 항응고 추천 I A, 남 1·여 2점 고려 IIa B) · p.49 그림 10(항응고 없이 조기 율동전환 최적 후보 = 색전 병력 없는 12시간 이내 또는 24시간 이내·CHA2DS2-VASc 남 ≤1·여 ≤2, 48시간 이후는 3주 항응고 또는 TEE)"
+    checked: "p.29 표 8(65~74세 1점 · 아시아인 조정 점수 사용 가능 서술)은 kr_vs_harrison diff.cardio.atrial-fibrillation.asian-age-cutoff 의 원문 대조(쪽)에서 옮김(2026-11-30) · 원문 PDF(드라이브 _가이드라인) 대조 — p.40 뇌졸중 예방 권고(남 0·여 1점 항혈전제 투여하지 않음 I A, 남 ≥2·여 ≥3점 항응고 추천 I A, 남 1·여 2점 고려 IIa B) · p.49 그림 10(항응고 없이 조기 율동전환 최적 후보 = 색전 병력 없는 12시간 이내 또는 24시간 이내·CHA2DS2-VASc 남 ≤1·여 ≤2, 48시간 이후는 3주 항응고 또는 TEE)"
     verified: text
+  - id: khrs-af-2024-noac
+    org: "대한부정맥학회"
+    title: "2024 대한부정맥학회 심방세동 진료지침 PART 3 (NOAC)"
+    kind: guideline
+    year: 2024
+    citation: "2024 대한부정맥학회 심방세동 진료지침 (일반·시술·NOAC) — 학회 단행본 3권(PART 1 일반 · 2 시술 · 3 NOAC) · 학술지 게재본 없음"
+    url: "https://k-hrs.org"
+    checked_at: 2026-11-30
+    checked: "kr_vs_harrison diff.cardio.atrial-fibrillation.noac-dose-reduction-dabigatran-edoxaban(PART 3 p.319 표 4) · low-body-weight-noac(p.319 · p.377) · esrd-dialysis-anticoag(p.373–374) · asian-age-cutoff(p.379) 의 원문 대조(쪽)에서 옮김 — 이 정리본을 쓰면서 PDF 를 직접 읽지는 않았다"
+    verified: citation
+kr_diffs: [diff.cardio.atrial-fibrillation.anticoag-start-threshold, diff.cardio.atrial-fibrillation.asian-age-cutoff, diff.cardio.atrial-fibrillation.noac-dose-reduction-dabigatran-edoxaban, diff.cardio.atrial-fibrillation.low-body-weight-noac, diff.cardio.atrial-fibrillation.esrd-dialysis-anticoag, diff.cardio.atrial-fibrillation.cardioversion-time-window]
+kr_diffs_skip: [diff.cardio.atrial-fibrillation.rate-control-target-drugs, diff.cardio.atrial-fibrillation.ablation-first-line, diff.cardio.atrial-fibrillation.early-rhythm-control, diff.cardio.atrial-fibrillation.laa-occlusion]
+exam_points:
+  kmle: "60 kg 이하 저체중 · 고령 AF 의 직접 경구 항응고제는 아픽사반 · 에독사반이 선호 약제다(국내 표 4 주석 — 권고 등급 없음) [[khrs-af-2024-noac: PART 3 p.319]]."
+  usmle: "체중은 약 선택이 아니라 apixaban(2-of-3) · edoxaban(≤ 60 kg 단독) 감량 기준으로만 묻는다 [[harrison-22: 258장 p.1951]]."
 diagram:
   title: "심방세동 — 뇌졸중 예방 판단"
   nodes:
@@ -93,7 +108,7 @@ diagram:
     - {id: valve, kind: decision, text: "승모판 협착·기계판막인가?"}
     - {id: echo, kind: info, text: "심초음파로 판막 확인"}
     - {id: warfarin, kind: end, text: "와파린"}
-    - {id: score, kind: decision, text: "성별 외 위험인자가 있나?"}
+    - {id: score, kind: decision, text: "CHA₂DS₂-VASc 가 항응고 점수인가?"}
     - {id: doac, kind: end, text: "직접 경구 항응고제"}
     - {id: observe, kind: end, text: "항응고 없이 위험인자 재평가"}
   edges:
@@ -105,12 +120,13 @@ diagram:
     - {from: valve, to: echo, label: "모름"}
     - {from: echo, to: warfarin, label: "있음"}
     - {from: echo, to: score, label: "없음"}
-    - {from: score, to: doac, label: "1점 이상"}
-    - {from: score, to: observe, label: "0점"}
+    - {from: score, to: doac, label: "남≥2 · 여≥3"}
+    - {from: score, to: observe, label: "남0 · 여1"}
 diagram_notes:
   - "점수: 심부전·고혈압·당뇨·혈관질환·65~74세·여성 각 1, 75세 이상·뇌졸중/TIA 각 2 [[harrison-22: 258장 p.1950]]."
   - "비대심근병증·뇌졸중 병력은 점수와 무관하게 항응고 대상 [[harrison-22: 258장 p.1950]]."
-  - "직접 경구 항응고제는 신기능에 따라 용량을 조절한다 [[harrison-22: 258장 p.1951]]."
+  - "남 1점·여 2점은 항응고를 고려(IIa) — 득실과 환자 선호로 개별화한다 [[khrs-af-2024: PART 1 p.40]]."
+  - "직접 경구 항응고제는 신기능에 따라 용량을 조절한다 [[harrison-22: 258장 p.1951]] — 감량 기준은 시험 쟁점 절."
 checks:
   - q: "73세 남자, 고혈압만 있는 비판막성 심방세동. 점수와 처치는?"
     a: "65~74세 1 + 고혈압 1 = 2점. 직접 경구 항응고제."
@@ -177,4 +193,8 @@ figures:
 - 리듬 조절로 동리듬이 유지되는 것처럼 보여도 무증상 발작이 흔해 항응고는 점수대로 유지한다 [[harrison-22: 258장 p.1951]].
 
 ## 시험 쟁점 — 충돌·맥락·새 근거
-- **Z1 맥락 · 남자 1점에서 항응고** — 시험 기준: 남자 2점 이상(여자 3점 이상)이면 항응고를 권한다(I, A), 남 1점·여 2점은 고려(IIa, B) [[khrs-af-2024: PART 1 p.40]] / 다른 기준: 해리슨은 미국·유럽이 여성 단독이 아닌 1점 이상에서 항응고를 권한다고 쓴다 [[harrison-22: 258장 p.1950]] / 왜 다른가: 1점은 이득과 출혈이 비슷한 구간이라 지침이 권고 강도를 낮춰 두는 자리 — 2023 미국 지침의 등급은 원문 미대조 [[?acc-aha-2023]] / 시험에서는: KMLE · USMLE 모두 2점 이상(남자)이면 항응고가 정답, 1점 남자는 「고려」 수준으로 묻는 문항이 나오면 보기의 표현을 본다.
+- **Z1 맥락 · 항응고를 시작하는 점수** — 시험 기준: 남 ≥ 2점·여 ≥ 3점 항응고 추천(I, A), 남 1점·여 2점 고려(IIa, B, 득실 · 선호로 개별화), 남 0점·여 1점 항혈전제 투여하지 않음(I, A) [[khrs-af-2024: PART 1 p.40]] / 다른 기준: 미국 · 유럽은 여성 단독이 아닌 1점 이상이면 항응고를 권하고 1점과 2점의 권고 강도를 나누지 않는다 [[harrison-22: 258장 p.1950]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 남 ≥ 2·여 ≥ 3 추천 · 남 1·여 2 고려 · 남 0·여 1 투여하지 않음의 세 단계 · USMLE 여성 단독이 아닌 1점 이상이면 항응고.
+- **Z2 맥락 · 아시아인 연령 점수** — 시험 기준: 표준 점수(75세 이상 2점, 65~74세 1점)로 계산하고, 아시아인 연령 조정 점수(50~55세부터 위험 증가)는 「사용 가능」한 보조 정보일 뿐이다 [[khrs-af-2024: PART 1 p.29]] [[khrs-af-2024-noac: PART 3 p.379]] / 다른 기준: 해리슨의 점수표는 65세 1점 · 75세 2점이고 인종별 보정이 없다 [[harrison-22: 258장 p.1950]] / 왜 다른가: 아시아 연구에서 50~55세 이상부터 뇌졸중 위험이 늘었다(권고 등급 없는 서술) [[khrs-af-2024-noac: PART 3 p.379]] / 시험에서는: KMLE 표준 점수로 계산(조정 점수를 정답 근거로 쓰지 않음) · USMLE 65세 1점 · 75세 2점.
+- **Z3 맥락 · 직접 경구 항응고제 감량 기준** — 시험 기준: 다비가트란 110 mg 하루 2회 — CrCl 30~50 mL/min · 나이 ≥ 75세(두 조건의 결합 방식은 원문 표에서 분명치 않다) · 베라파밀 · 출혈 위험, 에독사반 30 mg — CrCl 15~50 · 몸무게 ≤ 60 kg · 드로네다론 · 사이클로스포린 · 에리스로마이신 · 케토코나졸 중 하나, 아픽사반 2.5 mg — 나이 ≥ 80 · 몸무게 ≤ 60 kg · 크레아티닌 ≥ 1.5 mg/dL 중 2개 [[khrs-af-2024-noac: PART 3 p.319]] / 다른 기준: 해리슨 표 258-2 는 다비가트란 감량을 나이 ≥ 80 · 베라파밀 · 출혈 위험, 에독사반 감량 CrCl 을 30~50 으로 적는다(아픽사반 2-of-3 은 같다) [[harrison-22: 258장 p.1951]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 국내 표 4(다비가트란 ≥ 75세 · CrCl 30~50, 에독사반 CrCl 하한 15) · USMLE 해리슨 표(다비가트란 ≥ 80, 에독사반 CrCl 30~50)와 아픽사반 2-of-3.
+- **Z4 맥락 · 투석 환자의 항응고** — 시험 기준: 말기 신질환(CrCl < 15 mL/min 또는 투석)은 와파린 · 직접 경구 항응고제 모두 이득 근거가 부족해 일률적으로 권하지 않고 상의해 개별 결정한다 — CrCl 15~29 는 Xa 억제제를 조심스럽게 쓸 수 있다 [[khrs-af-2024-noac: PART 3 p.373–374]] / 다른 기준: 해리슨은 만성 혈액투석에서 아픽사반 · 리바록사반의 제한된 경험이 안전성과 효과를 보였다고 쓴다 [[harrison-22: 258장 p.1951]] / 왜 다른가: 국내 지침은 투석 환자에서 출혈만 늘린다는 연구가 있어 근거 부족으로 본다 [[khrs-af-2024-noac: PART 3 p.374]] / 시험에서는: KMLE 「근거 부족 · 개별 결정」 · USMLE 아픽사반(또는 와파린) 사용 가능, 신배설이 큰 다비가트란은 피한다.
+- **Z5 맥락 · 항응고 없이 율동전환해도 되는 시간** — 시험 기준: 바로 전환해도 되는 조건은 「색전 병력이 없고 발생 12시간 이내」 또는 「24시간 이내 + 남 ≤ 1점·여 ≤ 2점」, 48시간 이후는 3주 이상 항응고(또는 경식도 심초음파로 혈전 배제) [[khrs-af-2024: PART 1 p.49]] / 다른 기준: 48시간 이내 저위험이면 영상 없이 전환, 48시간 초과 · 모름은 3주 항응고 또는 경식도 심초음파 뒤 전환하고 전환 뒤 최소 4주 항응고 [[harrison-22: 258장 p.1949]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 12시간 · 24시간 조건 · USMLE 48시간 기준.

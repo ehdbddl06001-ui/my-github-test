@@ -4,12 +4,13 @@ type: concept
 topic: Orthopedics
 see_also: [Emergency Medicine, Radiology]
 date: 2026-11-02
-updated: 2026-11-02
+updated: 2026-11-30
 version: 2
 outline: ortho.spine      # 정형외과 손 슬롯 「척추 — 추간판 탈출·협착·척추 골절」(해리슨 대조 대상 아님 — 경추 외상의 고정·영상 선택만 해리슨 22판 19장으로 확인)
 confidence: low
 review_status: unreviewed
 note_form: 2            # 판형 2(2026-09-25)
+roots_none: "목표 자체가 고리뼈의 해부·하중 기전(앞·뒤고리 · 가쪽덩이 · 가로인대)이라 이 정리본이 기초 층을 겸한다 — 더 내려갈 생리·병리 기전이 없고, 해리슨 22판에 대조할 고리뼈 해부 서술이 없어 기초 정리본을 따로 세울 확인된 근거가 없다"
 title: "고리뼈 파열 — 앞·뒤고리가 다 끊기면 축성 압박"
 objective: "고리뼈(C1) 축상 CT 에서 앞고리·뒤고리 골절 위치를 읽어 축성 압박(고리 파열, Jefferson 골절)과 과신전(뒤고리 단독 골절) 기전을 구별한다"
 objective_kind: 기전
