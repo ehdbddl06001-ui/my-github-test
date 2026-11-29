@@ -5,35 +5,35 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4413,
+  "total": 4429,
   "byType": {
+   "kmle": 2032,
    "paper": 1002,
    "concept": 261,
    "imaging": 829,
-   "kmle": 2016,
    "usmle": 288,
    "ailab": 14,
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 372,
-   "Nephrology": 281,
-   "Infectious Disease": 252,
+   "Cardiology": 374,
+   "Nephrology": 282,
+   "Infectious Disease": 255,
    "Pediatrics": 241,
    "Obstetrics & Gynecology": 182,
    "Rheumatology": 155,
-   "Neurology": 153,
+   "Neurology": 154,
+   "Psychiatry": 154,
    "Pathology": 153,
-   "Psychiatry": 153,
    "순환기": 142,
-   "Orthopedics": 140,
+   "Orthopedics": 141,
+   "Endocrinology": 138,
    "Hematology-Oncology": 137,
-   "Endocrinology": 136,
-   "General Surgery": 134,
+   "General Surgery": 135,
+   "Pulmonology": 133,
    "Gastroenterology": 132,
    "Dermatology": 131,
    "Ophthalmology": 131,
-   "Pulmonology": 131,
    "Surgery": 130,
    "Hematology": 127,
    "Laboratory Medicine": 105,
@@ -64,7 +64,7 @@ window.MEDKOS_INDEX = {
    "이비인후과": 14,
    "영상의학": 13,
    "Emergency Medicine": 9,
-   "Preventive Medicine": 8,
+   "Preventive Medicine": 9,
    "Obstetrics and Gynecology": 6,
    "Allergy": 4,
    "Medical AI Lab": 4,
@@ -78,16 +78,306 @@ window.MEDKOS_INDEX = {
    "ML Debugging": 1,
    "ML Engineering": 1,
    "Medical AI Curriculum": 1,
+   "Medical Law": 1,
    "Urology": 1
   },
   "byConfidence": {
-   "medium": 1291,
-   "high": 3118,
+   "high": 3133,
+   "medium": 1292,
    "low": 4
   },
-  "tagCount": 5091
+  "tagCount": 5113
  },
  "docs": [
+  {
+   "id": "kmle-2026-2068",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Preventive Medicine",
+   "subtopic": "Longer Survival after Diagnosis but the Same Number of Deaths in a Randomized Trial of Yearly Chest CT in Smokers",
+   "tags": [
+    "screening",
+    "bias",
+    "survival-statistics"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-11-30",
+   "path": "content/kmle/2026/kmle-2026-2068.md",
+   "snippet": "어느 나라에서 50~74세 흡연자 4만 명을 무작위로 두 군으로 나누어 한 군은 해마다 저선량 흉부 CT로 폐암 검진을 하고 다른 군은 검진하지 않았다. 10년 동안 두 군에서 진단된 폐암 환자 수는 비슷했고, 폐암으로 사망한 사람 수도 차이가 없었다. 그러나 검진군의 폐암은 대조군보다 평균 2년 일찍 진단되었고, 진단 뒤 5년 생존율은 검진군 68 %, 대조군 42 %였다. 검진군 안에서 검진으로 발견된 폐암과 검진 사이에 ",
+   "text": "Preventive Medicine Longer Survival after Diagnosis but the Same Number of Deaths in a Randomized Trial of Yearly Chest CT in Smokers screening bias survival-statistics KMLE 2026 / Claude 어느 나라에서 50~74세 흡연자 4만 명을 무작위로 두 군으로 나누어 한 군은 해마다 저선량 흉부 CT로 폐암 검진을 하고 다른 군은 검진하지 않았다. 10년 동안 두 군에서 진단된 폐암 환자 수는 비슷했고, 폐암으로 사망한 사람 수도 차이가 없었다. 그러나 검진군의 폐암은 대조군보다 평균 2년 일찍 진단되었고, 진단 뒤 5년 생존율은 검진군 68 %, 대조군 42 %였다. 검진군 안에서 검진으로 발견된 폐암과 검진 사이에 증상으로 발견된 폐암의 조직형과 종양 배가 시간은 비슷했다. 검진군의 5년 생존율이 높게 나온 이유로 가장 적절한 것은? A. 선행시간 비뚤림 B. 기간 비뚤림 C. 과잉진단 비뚤림 D. 건강 지원자 비뚤림 E. 회상 비뚤림 무작위 배정이라 지원자 비뚤림이 적고, 두 군의 폐암 발생 수가 같아 과잉진단 가능성이 낮으며, 검진 발견 암과 중간 암의 진행 속도가 비슷해 기간 비뚤림 가능성도 낮다. 사망 수는 같은데 진단만 2년 앞당겨져 진단 뒤 생존 기간이 길어 보이는 선행시간 비뚤림이다."
+  },
+  {
+   "id": "kmle-2026-2067",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Medical Law",
+   "subtopic": "A Spouse Asking for Copies of the Medical Record without the Patient for an Insurance Claim",
+   "tags": [
+    "medical-records",
+    "confidentiality",
+    "medical-service-act"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-11-30",
+   "path": "content/kmle/2026/kmle-2026-2067.md",
+   "snippet": "52세 남자가 위암 수술 뒤 외래에서 항암치료를 받고 있다. 의식은 명료하고 스스로 진료를 받으러 다닌다. 오늘 환자의 배우자가 혼자 병원에 와서, 보험금을 청구해야 한다며 환자의 진료기록 사본을 달라고 했다. 배우자는 가족관계증명서와 자신의 신분증을 가져왔지만 환자 본인이 쓴 동의서는 없다. 환자는 오늘 병원에 오지 않았다. 의료법상 담당 의사의 대응으로 옳은 것은? A. 가족관계증명서 확인 뒤 사본 제공 B. 요청인 신분증",
+   "text": "Medical Law A Spouse Asking for Copies of the Medical Record without the Patient for an Insurance Claim medical-records confidentiality medical-service-act KMLE 2026 / Claude 52세 남자가 위암 수술 뒤 외래에서 항암치료를 받고 있다. 의식은 명료하고 스스로 진료를 받으러 다닌다. 오늘 환자의 배우자가 혼자 병원에 와서, 보험금을 청구해야 한다며 환자의 진료기록 사본을 달라고 했다. 배우자는 가족관계증명서와 자신의 신분증을 가져왔지만 환자 본인이 쓴 동의서는 없다. 환자는 오늘 병원에 오지 않았다. 의료법상 담당 의사의 대응으로 옳은 것은? A. 가족관계증명서 확인 뒤 사본 제공 B. 요청인 신분증 확인 뒤 사본 제공 C. 환자 본인 동의서를 갖추게 안내 D. 진료 내용을 구두로 설명 E. 사본 대신 진단서 발급 의료법은 환자가 아닌 다른 사람에게 진료기록을 열람하게 하거나 사본을 내주는 것을 금지하고, 배우자 등 친족은 환자 본인의 동의서와 친족관계 증명 서류를 함께 갖추었을 때만 받을 수 있다. 환자가 의식이 명료해 동의할 수 있으므로 본인 동의서를 받아 오도록 안내한다."
+  },
+  {
+   "id": "kmle-2026-2066",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Orthopedics",
+   "subtopic": "Two Years of Leg Heaviness on Walking That Eases on Sitting or Pushing a Shopping Cart in a Man in His Late Sixties",
+   "tags": [
+    "low-back-pain",
+    "claudication",
+    "degenerative-spine"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-11-30",
+   "path": "content/kmle/2026/kmle-2026-2066.md",
+   "snippet": "69세 남자가 2년 전부터 걸으면 양쪽 엉덩이와 다리가 저리고 무거워져 300 m쯤 가면 쉬어야 한다며 왔다. 오래 서 있기만 해도 저림이 생기고, 의자에 앉거나 허리를 앞으로 숙이면 몇 분 뒤 나아진다. 자전거는 오래 타도 괜찮고, 장을 볼 때 카트를 밀면 더 오래 걷는다. 허리 통증은 오래되었으나 심하지 않다. 고혈압·이상지질혈증으로 약을 먹고 있고 20년 전 담배를 끊었다. 대소변 장애·체중 감소·밤에 심해지는 통증은 없",
+   "text": "Orthopedics Two Years of Leg Heaviness on Walking That Eases on Sitting or Pushing a Shopping Cart in a Man in His Late Sixties low-back-pain claudication degenerative-spine KMLE 2026 / Claude 69세 남자가 2년 전부터 걸으면 양쪽 엉덩이와 다리가 저리고 무거워져 300 m쯤 가면 쉬어야 한다며 왔다. 오래 서 있기만 해도 저림이 생기고, 의자에 앉거나 허리를 앞으로 숙이면 몇 분 뒤 나아진다. 자전거는 오래 타도 괜찮고, 장을 볼 때 카트를 밀면 더 오래 걷는다. 허리 통증은 오래되었으나 심하지 않다. 고혈압·이상지질혈증으로 약을 먹고 있고 20년 전 담배를 끊었다. 대소변 장애·체중 감소·밤에 심해지는 통증은 없다. 진찰에서 허리를 뒤로 젖히면 다리 저림이 재현되고, 하지 직거상 검사는 양쪽 모두 음성이다. 다리 근력·감각·무릎과 발목 반사는 정상이다. 양쪽 발등동맥과 뒤정강동맥이 잘 만져지고 발목상완지수는 양쪽 1.08이다. 고관절을 안팎으로 돌려도 아프지 않다. 가장 가능성이 높은 진단은? A. 요추 추간판탈출증 B. 말초동맥질환 C. 요추관협착증 D. 강직척추염 E. 고관절 골관절염 걸을 때와 오래 서 있을 때 생기고 앉거나 허리를 숙이면 몇 분 뒤 나아지는 양쪽 다리 저림(신경성 파행), 자전거·카트를 밀 때 덜함, 허리 뒤로 젖힐 때 재현은 요추관협착증이다. 발 맥박이 잘 만져지고 발목상완지수가 정상이라 혈관성 파행의 가능성은 낮다."
+  },
+  {
+   "id": "kmle-2026-2065",
+   "type": "kmle",
+   "unit": "",
+   "topic": "General Surgery",
+   "subtopic": "Forty Hours of Constant Right Upper Belly Pain and Fever with a Tender Mass under the Ribs in a Healthy Woman in Her Mid-forties",
+   "tags": [
+    "biliary",
+    "gallstones",
+    "right-upper-quadrant-pain"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-11-30",
+   "path": "content/kmle/2026/kmle-2026-2065.md",
+   "snippet": "46세 여자가 이틀 전 저녁 기름진 음식을 먹은 뒤부터 오른쪽 윗배가 계속 아프고 열이 난다며 왔다. 1년 전부터 식후에 가끔 오른쪽 윗배가 아프다가 몇 시간 만에 가라앉곤 했다. 통증이 시작된 지 40시간이 되었고 황달이나 소변 색 변화는 없다. 고혈압 외에 다른 병은 없고 일상생활에 제한이 없다. 진찰에서 오른쪽 갈비 아래를 누른 채 숨을 들이쉬게 하면 아파서 숨을 멈추고, 그 자리에 누르면 아픈 덩이가 만져진다. 복부 초",
+   "text": "General Surgery Forty Hours of Constant Right Upper Belly Pain and Fever with a Tender Mass under the Ribs in a Healthy Woman in Her Mid-forties biliary gallstones right-upper-quadrant-pain KMLE 2026 / Claude 46세 여자가 이틀 전 저녁 기름진 음식을 먹은 뒤부터 오른쪽 윗배가 계속 아프고 열이 난다며 왔다. 1년 전부터 식후에 가끔 오른쪽 윗배가 아프다가 몇 시간 만에 가라앉곤 했다. 통증이 시작된 지 40시간이 되었고 황달이나 소변 색 변화는 없다. 고혈압 외에 다른 병은 없고 일상생활에 제한이 없다. 진찰에서 오른쪽 갈비 아래를 누른 채 숨을 들이쉬게 하면 아파서 숨을 멈추고, 그 자리에 누르면 아픈 덩이가 만져진다. 복부 초음파에서 담낭벽이 6 mm로 두꺼워져 있고 담낭 목에 박힌 돌과 담낭 주위 액체가 있으며, 총담관 지름은 5 mm이고 담관 안에 돌은 보이지 않는다. 검사 결과는 자료와 같다. 가장 적절한 치료는? A. 지연 담낭절제술 B. 조기 복강경 담낭절제술 C. 경피 담낭배액술 D. 내시경역행담췌관조영술 E. 우르소데옥시콜산 급성 결석 담낭염이고 백혈구 18,000/μL 초과와 만져지는 압통 덩이로 중등증(Grade II)이며 장기 기능 장애는 없다. 수술 위험이 낮은 건강한 환자이고 72시간 이내이므로 항생제와 함께 조기 복강경 담낭절제술을 한다."
+  },
+  {
+   "id": "kmle-2026-2064",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Psychiatry",
+   "subtopic": "A Year of Pains in Many Places with Normal Tests at Several Clinics and Hours Spent Each Day Recording Symptoms in a Woman in Her Mid-forties",
+   "tags": [
+    "somatic-symptoms",
+    "health-anxiety",
+    "medically-unexplained"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-11-30",
+   "path": "content/kmle/2026/kmle-2026-2064.md",
+   "snippet": "44세 여자가 1년 전부터 가슴·배·허리 여기저기가 아프고 속이 더부룩하며 자주 어지럽다며 내과에서 의뢰되었다. 그동안 내과·신경과·정형외과를 돌며 위내시경·대장내시경·복부 CT·뇌 MRI·심장초음파를 받았고 모두 정상이었다. 하루 대부분을 증상을 검색하고 일기에 기록하며 보내고, 정상이라는 말을 들어도 큰 병을 놓친 것 같아 불안해 다른 병원을 찾는다. 증상 때문에 석 달째 직장을 쉬고 있다. 증상을 일부러 만들거나 부풀린 ",
+   "text": "Psychiatry A Year of Pains in Many Places with Normal Tests at Several Clinics and Hours Spent Each Day Recording Symptoms in a Woman in Her Mid-forties somatic-symptoms health-anxiety medically-unexplained KMLE 2026 / Claude 44세 여자가 1년 전부터 가슴·배·허리 여기저기가 아프고 속이 더부룩하며 자주 어지럽다며 내과에서 의뢰되었다. 그동안 내과·신경과·정형외과를 돌며 위내시경·대장내시경·복부 CT·뇌 MRI·심장초음파를 받았고 모두 정상이었다. 하루 대부분을 증상을 검색하고 일기에 기록하며 보내고, 정상이라는 말을 들어도 큰 병을 놓친 것 같아 불안해 다른 병원을 찾는다. 증상 때문에 석 달째 직장을 쉬고 있다. 증상을 일부러 만들거나 부풀린 흔적은 없고, 보험금이나 소송 같은 일과도 관계가 없다. 마비·감각 소실·발작·실신 같은 신경학적 증상은 없다. 기분이 가끔 가라앉지만 흥미 저하·수면·식욕 변화는 뚜렷하지 않다. 신체 진찰과 기본 혈액검사는 정상이다. 가장 가능성이 높은 진단은? A. 질병불안장애 B. 전환장애 C. 신체증상장애 D. 인위성장애 E. 주요우울장애 하나 이상의 괴로운 신체 증상이 6개월 넘게 이어지고, 증상에 대한 지나친 생각·불안과 시간·에너지 소모로 일상이 무너졌다. 신체 증상이 뚜렷하므로 질병불안장애가 아니라 신체증상장애다."
+  },
+  {
+   "id": "kmle-2026-2063",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Neurology",
+   "subtopic": "Three Months of Morning Headaches and a Whooshing Sound in the Ears with Swollen Optic Discs in a Woman Who Gained Weight This Year",
+   "tags": [
+    "headache",
+    "papilledema",
+    "raised-intracranial-pressure"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-11-30",
+   "path": "content/kmle/2026/kmle-2026-2063.md",
+   "snippet": "27세 여자가 석 달 전부터 아침에 심해지는 머리 전체의 두통과 귀에서 맥박에 맞춰 쉭쉭 소리가 난다며 왔다. 최근 한 해 동안 체중이 12 kg 늘어 체질량지수가 34 kg/m²이다. 몸을 숙였다 일어설 때 몇 초씩 눈앞이 캄캄해진다. 테트라사이클린계 항생제·비타민 A 보충제·스테로이드는 먹지 않았다. 진찰에서 의식은 명료하고 팔다리 근력·감각·반사는 정상이다. 오른쪽 눈이 바깥쪽으로 약간 덜 움직인다. 안저검사에서 양쪽 시",
+   "text": "Neurology Three Months of Morning Headaches and a Whooshing Sound in the Ears with Swollen Optic Discs in a Woman Who Gained Weight This Year headache papilledema raised-intracranial-pressure KMLE 2026 / Claude 27세 여자가 석 달 전부터 아침에 심해지는 머리 전체의 두통과 귀에서 맥박에 맞춰 쉭쉭 소리가 난다며 왔다. 최근 한 해 동안 체중이 12 kg 늘어 체질량지수가 34 kg/m²이다. 몸을 숙였다 일어설 때 몇 초씩 눈앞이 캄캄해진다. 테트라사이클린계 항생제·비타민 A 보충제·스테로이드는 먹지 않았다. 진찰에서 의식은 명료하고 팔다리 근력·감각·반사는 정상이다. 오른쪽 눈이 바깥쪽으로 약간 덜 움직인다. 안저검사에서 양쪽 시신경유두 부종이 있고, 교정시력은 양쪽 1.0이며 시야검사에서 맹점이 약간 커진 것 외에 결손은 없다. 뇌 MRI와 MR 정맥조영은 정상이다. 요추천자 결과는 자료와 같다. 가장 적절한 치료는? A. 아세타졸아마이드 B. 수마트립탄 C. 프레드니솔론 D. 시신경초 개창술 E. 만니톨 비만한 젊은 여자의 아침 두통·박동성 이명·일과성 시력 흐림, 양쪽 시신경유두 부종, 정상 MRI·MR 정맥조영, 뇌척수액 성분 정상인데 개방압 34 cmH2O는 특발두개내압상승이다. 시력이 보존되어 체중 감량과 아세타졸아마이드로 치료한다."
+  },
+  {
+   "id": "kmle-2026-2062",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Infectious Disease",
+   "subtopic": "Sudden High Fever, Back Pain, a Flushed Face and Less Urine after Two Weeks of Field Training in a Young Soldier",
+   "tags": [
+    "fever",
+    "acute-kidney-injury",
+    "thrombocytopenia",
+    "rodent-borne"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-11-30",
+   "path": "content/kmle/2026/kmle-2026-2062.md",
+   "snippet": "24세 남자 군인이 나흘 전부터 갑자기 39 ℃가 넘는 열과 심한 두통, 허리 통증이 있다며 왔다. 10월 말부터 2주 동안 경기 북부 들판에서 야외 훈련을 했고 풀밭에서 잠을 잤다. 해외여행은 없었다. 오늘부터 소변량이 줄었다. 기침·설사는 없다. 진찰에서 얼굴과 목이 붉게 달아올라 있고 양쪽 결막이 충혈되어 있으며 연구개와 겨드랑이에 작은 점상출혈이 있다. 온몸을 살폈을 때 검은 딱지나 궤양은 없고 발진도 없다. 종아리 압",
+   "text": "Infectious Disease Sudden High Fever, Back Pain, a Flushed Face and Less Urine after Two Weeks of Field Training in a Young Soldier fever acute-kidney-injury thrombocytopenia rodent-borne KMLE 2026 / Claude 24세 남자 군인이 나흘 전부터 갑자기 39 ℃가 넘는 열과 심한 두통, 허리 통증이 있다며 왔다. 10월 말부터 2주 동안 경기 북부 들판에서 야외 훈련을 했고 풀밭에서 잠을 잤다. 해외여행은 없었다. 오늘부터 소변량이 줄었다. 기침·설사는 없다. 진찰에서 얼굴과 목이 붉게 달아올라 있고 양쪽 결막이 충혈되어 있으며 연구개와 겨드랑이에 작은 점상출혈이 있다. 온몸을 살폈을 때 검은 딱지나 궤양은 없고 발진도 없다. 종아리 압통과 황달은 없으며 양쪽 갈비척추각에 두드림 통증이 있다. 검사 결과는 자료와 같다. 가장 가능성이 높은 진단은? A. 쯔쯔가무시증 B. 렙토스피라증 C. 중증열성혈소판감소증후군 D. 뎅기열 E. 신증후군출혈열 늦가을 야외 훈련 뒤 갑작스러운 고열·두통·허리 통증, 얼굴 홍조와 점상출혈, 소변량 감소·단백뇨·급성 신손상, 백혈구 증가와 비정형 림프구·혈액 농축·혈소판 감소는 신증후군출혈열(한탄바이러스)이다."
+  },
+  {
+   "id": "kmle-2026-2061",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Infectious Disease",
+   "subtopic": "Rising Liver Enzymes and Virus Levels after Years of Good Control on an Old Hepatitis B Pill in a Man in His Early Fifties",
+   "tags": [
+    "hepatitis-b",
+    "antiviral-resistance",
+    "virologic-breakthrough"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-11-30",
+   "path": "content/kmle/2026/kmle-2026-2061.md",
+   "snippet": "52세 남자가 정기 검사에서 간 수치가 다시 올랐다는 말을 듣고 왔다. 12년 전 HBeAg 양성 만성 B형간염으로 라미부딘을 시작했고, 그 뒤 HBV DNA가 검출되지 않다가 1년 전부터 다시 검출되며 점점 늘었다. 약은 거르지 않았다고 하며 약국 기록도 같다. 술은 마시지 않고 다른 약은 먹지 않는다. 황달·복수·의식 변화는 없다. 진찰에서 간·비장은 만져지지 않고 거미혈관종은 없다. 간 탄성도는 9.8 kPa이고 복부 초",
+   "text": "Infectious Disease Rising Liver Enzymes and Virus Levels after Years of Good Control on an Old Hepatitis B Pill in a Man in His Early Fifties hepatitis-b antiviral-resistance virologic-breakthrough KMLE 2026 / Claude 52세 남자가 정기 검사에서 간 수치가 다시 올랐다는 말을 듣고 왔다. 12년 전 HBeAg 양성 만성 B형간염으로 라미부딘을 시작했고, 그 뒤 HBV DNA가 검출되지 않다가 1년 전부터 다시 검출되며 점점 늘었다. 약은 거르지 않았다고 하며 약국 기록도 같다. 술은 마시지 않고 다른 약은 먹지 않는다. 황달·복수·의식 변화는 없다. 진찰에서 간·비장은 만져지지 않고 거미혈관종은 없다. 간 탄성도는 9.8 kPa이고 복부 초음파에서 간 표면이 약간 거칠지만 결절이나 복수는 없다. 내성 검사에서 rtL180M과 rtM204V 변이가 확인되었다. 검사 결과는 자료와 같다. 가장 적절한 치료는? A. 엔테카비르 B. 테노포비르 C. 아데포비르 D. 텔비부딘 E. 페그인터페론 알파 라미부딘을 잘 먹는데도 HBV DNA가 다시 늘고 rtL180M·rtM204V 변이가 확인되어 라미부딘 내성이다. 이 변이는 엔테카비르·텔비부딘과 교차 내성이 있으므로 테노포비르(TDF 또는 TAF)로 바꾼다."
+  },
+  {
+   "id": "kmle-2026-2060",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Infectious Disease",
+   "subtopic": "Five Days of Fever and a Spreading Rash after Cabbage Harvesting in a Woman Twenty-four Weeks Pregnant",
+   "tags": [
+    "rickettsial",
+    "fever-and-rash",
+    "pregnancy"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-11-30",
+   "path": "content/kmle/2026/kmle-2026-2060.md",
+   "snippet": "31세 임신 24주 여자가 닷새 전부터 열과 두통, 온몸 근육통이 있다며 왔다. 열흘 전 시댁 밭에서 김장용 배추를 거두며 풀밭에 앉아 쉬었다. 사흘 전부터 몸통에 붉은 반점이 생겨 팔로 번졌다. 기침·설사·소변 이상은 없고, 지금까지 임신 경과는 정상이었으며 약물 알레르기는 없다. 진찰에서 오른쪽 겨드랑이에 지름 7 mm의 검은 딱지가 덮인 궤양이 있고 그 주위 림프절이 만져진다. 몸통과 팔에 누르면 사라지는 반점구진이 퍼져",
+   "text": "Infectious Disease Five Days of Fever and a Spreading Rash after Cabbage Harvesting in a Woman Twenty-four Weeks Pregnant rickettsial fever-and-rash pregnancy KMLE 2026 / Claude 31세 임신 24주 여자가 닷새 전부터 열과 두통, 온몸 근육통이 있다며 왔다. 열흘 전 시댁 밭에서 김장용 배추를 거두며 풀밭에 앉아 쉬었다. 사흘 전부터 몸통에 붉은 반점이 생겨 팔로 번졌다. 기침·설사·소변 이상은 없고, 지금까지 임신 경과는 정상이었으며 약물 알레르기는 없다. 진찰에서 오른쪽 겨드랑이에 지름 7 mm의 검은 딱지가 덮인 궤양이 있고 그 주위 림프절이 만져진다. 몸통과 팔에 누르면 사라지는 반점구진이 퍼져 있다. 결막 충혈과 종아리 압통은 없다. 태아 심박동은 분당 148회로 정상이다. 검사 결과는 자료와 같다. 가장 적절한 치료는? A. 독시사이클린 B. 아지트로마이신 C. 세프트리악손 D. 레보플록사신 E. 클로람페니콜 늦가을 밭일 뒤의 열·두통·반점구진 발진과 겨드랑이의 검은 딱지(가피)는 쯔쯔가무시증이다. 표준 치료는 독시사이클린이지만 임신 중에는 피하고 아지트로마이신을 쓴다."
+  },
+  {
+   "id": "kmle-2026-2059",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Endocrinology",
+   "subtopic": "Nausea, Belly Pain and Deep Fast Breathing after Two Days of Fasting for a Colon Procedure in a Man Taking Two Diabetes Pills",
+   "tags": [
+    "diabetes",
+    "ketoacidosis",
+    "perioperative-fasting"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-11-30",
+   "path": "content/kmle/2026/kmle-2026-2059.md",
+   "snippet": "61세 남자가 대장 용종 절제를 위해 이틀 동안 금식하고 장 정결을 한 뒤 오늘 아침부터 메스껍고 배가 아프며 숨이 가쁘다며 응급실에 왔다. 9년 전 제2형 당뇨병을 진단받아 메트포르민과 엠파글리플로진을 먹어 왔고, 금식 중에도 두 약을 계속 먹었다. 인슐린은 쓰지 않는다. 술은 마시지 않고 최근 열이나 기침, 소변 증상은 없다. 진찰에서 의식은 명료하고 입안 점막이 말라 있으며 깊고 빠르게 숨을 쉰다. 배는 부드럽고 반발통은",
+   "text": "Endocrinology Nausea, Belly Pain and Deep Fast Breathing after Two Days of Fasting for a Colon Procedure in a Man Taking Two Diabetes Pills diabetes ketoacidosis perioperative-fasting KMLE 2026 / Claude 61세 남자가 대장 용종 절제를 위해 이틀 동안 금식하고 장 정결을 한 뒤 오늘 아침부터 메스껍고 배가 아프며 숨이 가쁘다며 응급실에 왔다. 9년 전 제2형 당뇨병을 진단받아 메트포르민과 엠파글리플로진을 먹어 왔고, 금식 중에도 두 약을 계속 먹었다. 인슐린은 쓰지 않는다. 술은 마시지 않고 최근 열이나 기침, 소변 증상은 없다. 진찰에서 의식은 명료하고 입안 점막이 말라 있으며 깊고 빠르게 숨을 쉰다. 배는 부드럽고 반발통은 없다. 검사 결과는 자료와 같다. 이 환자에서 산증이 생긴 기전으로 가장 적절한 것은? A. 간의 젖산 제거 감소 B. 장관 중탄산 소실 C. 신세관 수소이온 분비 장애 D. 인슐린 감소·글루카곤 증가 E. 간의 포도당신생 억제 음이온차 증가 대사산증에 β 하이드록시뷰티르산이 높고 젖산은 정상이며 혈당은 186 mg/dL이다. SGLT2 억제제를 금식 중에도 먹어 포도당이 소변으로 빠지면서 혈당이 낮게 유지되어 인슐린 분비가 줄고 글루카곤이 늘어 지방 분해와 케톤 생성이 일어난 정상혈당 당뇨병케톤산증이다."
+  },
+  {
+   "id": "kmle-2026-2058",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Endocrinology",
+   "subtopic": "Six Months of Tiredness, Feeling Cold and Weight Gain with a Firm Evenly Enlarged Neck Gland in a Woman in Her Late Thirties",
+   "tags": [
+    "thyroid",
+    "hypothyroidism",
+    "goiter"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-11-30",
+   "path": "content/kmle/2026/kmle-2026-2058.md",
+   "snippet": "38세 여자가 6개월 전부터 쉽게 피곤하고 추위를 많이 타며 체중이 4 kg 늘었다며 왔다. 변비가 생겼고 월경량이 늘었다. 갑상샘 수술·방사성요오드 치료·목 방사선 치료를 받은 적이 없고, 리튬이나 아미오다론은 먹지 않는다. 최근 미역·다시마를 더 많이 먹지는 않았다. 막내는 3년 전에 낳았다. 어머니가 갑상샘약을 먹는다. 진찰에서 피부가 건조하고 발목 반사의 이완이 느리다. 갑상샘은 양쪽이 고르게 약간 커져 있고 단단하며,",
+   "text": "Endocrinology Six Months of Tiredness, Feeling Cold and Weight Gain with a Firm Evenly Enlarged Neck Gland in a Woman in Her Late Thirties thyroid hypothyroidism goiter KMLE 2026 / Claude 38세 여자가 6개월 전부터 쉽게 피곤하고 추위를 많이 타며 체중이 4 kg 늘었다며 왔다. 변비가 생겼고 월경량이 늘었다. 갑상샘 수술·방사성요오드 치료·목 방사선 치료를 받은 적이 없고, 리튬이나 아미오다론은 먹지 않는다. 최근 미역·다시마를 더 많이 먹지는 않았다. 막내는 3년 전에 낳았다. 어머니가 갑상샘약을 먹는다. 진찰에서 피부가 건조하고 발목 반사의 이완이 느리다. 갑상샘은 양쪽이 고르게 약간 커져 있고 단단하며, 결절은 만져지지 않고 누를 때 아프지 않다. 검사 결과는 자료와 같다. 원인을 확인하기 위해 가장 적절한 검사는? A. 갑상샘 초음파 B. 갑상샘 스캔 C. 방사성요오드 섭취율 D. 항TPO항체 E. TSH 수용체 항체 TSH 상승·유리 T4 저하로 일차 갑상샘기능저하증이고, 수술·방사성요오드·약물 원인이 없으며 고르게 커진 단단한 갑상샘이라 하시모토 갑상샘염이 의심된다. 원인 확인에는 항TPO항체가 가장 적절하다."
+  },
+  {
+   "id": "kmle-2026-2057",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Nephrology",
+   "subtopic": "Cola-colored Urine and Swollen Aching Thighs the Morning after a First Personal Training Session in a Man in His Mid-thirties",
+   "tags": [
+    "pigment-nephropathy",
+    "dark-urine",
+    "exertional"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-11-30",
+   "path": "content/kmle/2026/kmle-2026-2057.md",
+   "snippet": "34세 남자가 오늘 아침부터 소변이 콜라색이고 양쪽 허벅지가 붓고 아프다며 왔다. 어제 처음으로 헬스장 개인 강습을 받아 스쿼트와 런지를 수백 번 했고, 그 뒤 물은 거의 마시지 않았다. 열·옆구리 통증·배뇨 통증은 없고, 최근 인후염이나 피부 감염은 없었다. 먹는 약이나 보충제는 없고 술은 어제 마시지 않았다. 진찰에서 양쪽 넙다리 앞쪽이 단단하게 붓고 눌러 아프며, 발등동맥은 잘 만져지고 감각은 정상이다. 눈꺼풀·다리 부종",
+   "text": "Nephrology Cola-colored Urine and Swollen Aching Thighs the Morning after a First Personal Training Session in a Man in His Mid-thirties pigment-nephropathy dark-urine exertional KMLE 2026 / Claude 34세 남자가 오늘 아침부터 소변이 콜라색이고 양쪽 허벅지가 붓고 아프다며 왔다. 어제 처음으로 헬스장 개인 강습을 받아 스쿼트와 런지를 수백 번 했고, 그 뒤 물은 거의 마시지 않았다. 열·옆구리 통증·배뇨 통증은 없고, 최근 인후염이나 피부 감염은 없었다. 먹는 약이나 보충제는 없고 술은 어제 마시지 않았다. 진찰에서 양쪽 넙다리 앞쪽이 단단하게 붓고 눌러 아프며, 발등동맥은 잘 만져지고 감각은 정상이다. 눈꺼풀·다리 부종과 피부 발진은 없다. 소변 검사와 혈액 검사 결과는 자료와 같다. 원인을 확인하기 위해 가장 먼저 해야 할 검사는? A. 혈청 CK B. 신장 생검 C. 소변 호산구 D. 혈청 보체 E. 항사구체기저막항체 소변 시험지 잠혈이 3+인데 현미경에서 적혈구가 거의 없으면 미오글로빈(또는 혈색소)뇨다. 심한 운동 뒤 근육이 붓고 아파 횡문근융해가 의심되므로 혈청 CK로 확인한다."
+  },
+  {
+   "id": "kmle-2026-2056",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Pulmonology",
+   "subtopic": "Fever That Persists after Four Days of Antibiotics with Fluid at the Right Lung Base in a Man with Diabetes",
+   "tags": [
+    "pneumonia",
+    "pleural-effusion",
+    "pleural-fluid-analysis"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-11-30",
+   "path": "content/kmle/2026/kmle-2026-2056.md",
+   "snippet": "67세 남자가 1주 전부터 열과 기침, 누런 가래가 있어 동네 의원에서 폐렴으로 진단받고 경구 항생제를 먹었으나 나흘째 열이 떨어지지 않고 오른쪽 가슴이 숨쉴 때 아프다며 왔다. 당뇨병으로 메트포르민을 먹고 있고 흡연력은 30갑년이다. 진찰에서 오른쪽 아래 가슴의 두드림이 둔하고 호흡음이 줄어 있다. 흉부 X선에서 오른쪽 아래엽 경화와 오른쪽 가로막 각을 지우는 중등량 흉수가 있고, 초음파에서 흉수는 자유롭게 움직이며 격막은 ",
+   "text": "Pulmonology Fever That Persists after Four Days of Antibiotics with Fluid at the Right Lung Base in a Man with Diabetes pneumonia pleural-effusion pleural-fluid-analysis KMLE 2026 / Claude 67세 남자가 1주 전부터 열과 기침, 누런 가래가 있어 동네 의원에서 폐렴으로 진단받고 경구 항생제를 먹었으나 나흘째 열이 떨어지지 않고 오른쪽 가슴이 숨쉴 때 아프다며 왔다. 당뇨병으로 메트포르민을 먹고 있고 흡연력은 30갑년이다. 진찰에서 오른쪽 아래 가슴의 두드림이 둔하고 호흡음이 줄어 있다. 흉부 X선에서 오른쪽 아래엽 경화와 오른쪽 가로막 각을 지우는 중등량 흉수가 있고, 초음파에서 흉수는 자유롭게 움직이며 격막은 보이지 않는다. 정맥 항생제(세프트리악손·아지트로마이신)를 시작하고 흉수천자를 했다. 흉수는 탁한 노란색이고 냄새는 없으며 그람염색에서 균은 보이지 않았다. 흉수 검사 결과는 자료와 같다. 다음 처치로 가장 적절한 것은? A. 항생제 유지·경과 관찰 B. 반복 흉수천자 C. 퓨로세마이드 D. 흉강경 박리술 E. 흉관 배액 폐렴에 동반된 삼출성 흉수이고 pH 7.02·포도당 32 mg/dL로 복잡 폐렴옆 흉수다. 항생제만으로는 낫지 않아 배액이 필요하며, 격막 없이 자유롭게 움직이는 중등량 흉수이므로 흉관 배액을 먼저 한다."
+  },
+  {
+   "id": "kmle-2026-2055",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Pulmonology",
+   "subtopic": "Sudden Breathlessness and a Swollen Calf Ten Days after a Brain Bleed in a Bedridden Woman in Her Late Fifties",
+   "tags": [
+    "venous-thromboembolism",
+    "anticoagulation-contraindication",
+    "intracerebral-hemorrhage"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "medium",
+   "date": "2026-11-30",
+   "path": "content/kmle/2026/kmle-2026-2055.md",
+   "snippet": "58세 여자가 오늘 아침 갑자기 숨이 차고 오른쪽 가슴이 숨쉴 때 아프다며 입원 병동에서 의뢰되었다. 10일 전 고혈압성 뇌내출혈(왼쪽 기저핵, 약 15 mL)로 입원해 보존적 치료를 받았고, 오른쪽 팔다리 근력 저하가 남아 대부분 침대에서 지냈다. 사흘 전부터 왼쪽 종아리가 붓기 시작했다. 기침에 피가 섞이지는 않는다. 진찰에서 의식은 명료하고 오른쪽 팔다리 근력은 3/5이다. 목정맥 확장은 없고 폐 소리는 깨끗하다. 왼쪽 ",
+   "text": "Pulmonology Sudden Breathlessness and a Swollen Calf Ten Days after a Brain Bleed in a Bedridden Woman in Her Late Fifties venous-thromboembolism anticoagulation-contraindication intracerebral-hemorrhage KMLE 2026 / Claude 58세 여자가 오늘 아침 갑자기 숨이 차고 오른쪽 가슴이 숨쉴 때 아프다며 입원 병동에서 의뢰되었다. 10일 전 고혈압성 뇌내출혈(왼쪽 기저핵, 약 15 mL)로 입원해 보존적 치료를 받았고, 오른쪽 팔다리 근력 저하가 남아 대부분 침대에서 지냈다. 사흘 전부터 왼쪽 종아리가 붓기 시작했다. 기침에 피가 섞이지는 않는다. 진찰에서 의식은 명료하고 오른쪽 팔다리 근력은 3/5이다. 목정맥 확장은 없고 폐 소리는 깨끗하다. 왼쪽 종아리가 오른쪽보다 3 cm 굵고 눌러 아프다. 흉부 CT 혈관조영에서 오른쪽 아래엽 구역 폐동맥에 충만 결손이 있고 우심실/좌심실 지름비는 0.8이다. 하지 정맥 초음파에서 왼쪽 오금정맥에 혈전이 있다. 오늘 머리 CT에서 출혈은 흡수되는 중이다. 가장 적절한 치료는? A. 헤파린 정맥주사 B. 알테플레이스 C. 리바록사반 D. 하대정맥 필터 E. 수술적 색전제거술 혈역학적으로 안정한 폐색전증과 몸쪽 깊은정맥혈전증이지만 10일 전 뇌내출혈이 있어 항응고와 혈전용해가 금기다. 항응고를 할 수 없는 급성 몸쪽 정맥혈전색전증이므로 하대정맥 필터를 넣고, 출혈 위험이 줄면 항응고를 시작한 뒤 필터를 뺀다."
+  },
+  {
+   "id": "kmle-2026-2054",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "Two Days of Sharp Central Chest Pain That Eases on Leaning Forward Ten Days after a Cold in a Man in His Late Twenties",
+   "tags": [
+    "pericardial-disease",
+    "chest-pain",
+    "post-viral"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-11-30",
+   "path": "content/kmle/2026/kmle-2026-2054.md",
+   "snippet": "29세 남자가 이틀 전부터 가슴 한가운데가 찌르듯 아프다며 왔다. 통증은 숨을 깊이 들이쉬거나 누우면 심해지고, 앉아서 몸을 앞으로 숙이면 덜하다. 열흘 전 콧물과 인후통이 있었고 저절로 나았다. 흡연·약물 사용은 없고 가족 중 젊은 나이에 심장병을 앓은 사람은 없다. 앉아서 몸을 앞으로 숙인 자세에서 왼쪽 아래 복장뼈 경계에 긁는 듯한 소리가 심장 박동에 맞춰 들린다. 목정맥 확장은 없고 폐 소리는 깨끗하다. 심전도에서 대부",
+   "text": "Cardiology Two Days of Sharp Central Chest Pain That Eases on Leaning Forward Ten Days after a Cold in a Man in His Late Twenties pericardial-disease chest-pain post-viral KMLE 2026 / Claude 29세 남자가 이틀 전부터 가슴 한가운데가 찌르듯 아프다며 왔다. 통증은 숨을 깊이 들이쉬거나 누우면 심해지고, 앉아서 몸을 앞으로 숙이면 덜하다. 열흘 전 콧물과 인후통이 있었고 저절로 나았다. 흡연·약물 사용은 없고 가족 중 젊은 나이에 심장병을 앓은 사람은 없다. 앉아서 몸을 앞으로 숙인 자세에서 왼쪽 아래 복장뼈 경계에 긁는 듯한 소리가 심장 박동에 맞춰 들린다. 목정맥 확장은 없고 폐 소리는 깨끗하다. 심전도에서 대부분의 유도에 위로 오목한 ST 분절 올라감과 PR 분절 내려감이 있다. 심장초음파에서 좌심실 벽운동은 정상이고 심장 둘레에 소량의 액체가 있으나 우심방·우심실의 허탈은 없으며, 들숨 때 수축기 혈압은 6 mmHg 떨어진다. 검사 결과는 자료와 같다. 가장 적절한 치료는? A. 프레드니솔론·콜히친 B. 심장막천자 C. 헤파린·아스피린 D. 관상동맥중재술 E. 이부프로펜·콜히친 숙이면 덜한 흉막성 가슴 통증, 심장막 마찰음, 광범위 ST 올라감·PR 내려감은 급성 심장막염이다. 트로포닌·벽운동이 정상이고 심장눌림증이 없어 비스테로이드소염제와 콜히친으로 치료한다."
+  },
+  {
+   "id": "kmle-2026-2053",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "Three Nights of Sleeping on Three Pillows with Crackles and Warm Hands in a Man Who Stopped One Heart Pill after a Heart Attack",
+   "tags": [
+    "heart-failure",
+    "acute-decompensation",
+    "reduced-ejection-fraction"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-11-30",
+   "path": "content/kmle/2026/kmle-2026-2053.md",
+   "snippet": "64세 남자가 사흘 전부터 숨이 차고 밤에 누우면 기침이 나서 베개 세 개를 받치고 잔다며 왔다. 1년 전 심근경색으로 관상동맥 스텐트를 넣었고, 그 뒤 심장초음파에서 좌심실 박출률이 38 %라고 들었다. 아스피린·아토르바스타틴·라미프릴을 먹고 있으며, 함께 처방받은 베타차단제는 피곤하다며 석 달 전 스스로 끊었다. 지난주 집안 행사로 짠 음식을 많이 먹었다. 가슴 통증은 없다. 앉은 자세에서도 숨이 가쁘고, 목정맥이 턱 밑까",
+   "text": "Cardiology Three Nights of Sleeping on Three Pillows with Crackles and Warm Hands in a Man Who Stopped One Heart Pill after a Heart Attack heart-failure acute-decompensation reduced-ejection-fraction KMLE 2026 / Claude 64세 남자가 사흘 전부터 숨이 차고 밤에 누우면 기침이 나서 베개 세 개를 받치고 잔다며 왔다. 1년 전 심근경색으로 관상동맥 스텐트를 넣었고, 그 뒤 심장초음파에서 좌심실 박출률이 38 %라고 들었다. 아스피린·아토르바스타틴·라미프릴을 먹고 있으며, 함께 처방받은 베타차단제는 피곤하다며 석 달 전 스스로 끊었다. 지난주 집안 행사로 짠 음식을 많이 먹었다. 가슴 통증은 없다. 앉은 자세에서도 숨이 가쁘고, 목정맥이 턱 밑까지 부풀어 있으며, 양쪽 폐 아래 2/3에서 거품소리가 들린다. 새로운 심잡음은 없다. 양쪽 정강이에 오목부종이 있고 손발은 따뜻하며 모세혈관 재충혈 시간은 2초 이내이다. 흉부 X선에서 양쪽 폐문 주위 음영과 소량의 양쪽 흉수가 보인다. 심전도는 그림과 같고 트로포닌은 기준치 이내로 변화가 없다. 가장 적절한 치료는? A. 퓨로세마이드 정맥주사 B. 카베딜롤 경구 투여 C. 디곡신 경구 투여 D. 도부타민 정맥주사 E. 스피로노락톤 경구 투여 박출률 감소 심부전 환자의 급성 울혈(누운 기침·목정맥 확장·양쪽 거품소리·부종)이고 손발이 따뜻하고 혈압이 유지되어 있어 고리이뇨제 정맥주사로 울혈을 먼저 푼다. 끊은 베타차단제는 울혈이 풀리고 안정된 뒤 다시 시작한다."
+  },
   {
    "id": "paper-2026-1002",
    "type": "paper",
