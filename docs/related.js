@@ -1,7 +1,7 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/concepts · content/papers  →  `python pipelines/export_related_web.py`로 재생성
 window.MEDKOS_RELATED = {
- "generated": "2026-11-28",
+ "generated": "2026-11-29",
  "concepts": {
   "cn.allergy.anaphylaxis.im-epinephrine-first": [
    {
@@ -384,6 +384,11 @@ window.MEDKOS_RELATED = {
     "term": "cardiogenic"
    },
    {
+    "id": "paper-2026-0998",
+    "how": "t",
+    "term": "obstructive"
+   },
+   {
     "id": "paper-2026-0425",
     "how": "t",
     "term": "obstructive"
@@ -587,6 +592,11 @@ window.MEDKOS_RELATED = {
    }
   ],
   "cn.obgyn.postpartum-hemorrhage.cause-directed-first-step": [
+   {
+    "id": "paper-2026-0998",
+    "how": "a",
+    "term": "postpartum hemorrhage"
+   },
    {
     "id": "paper-2026-0536",
     "how": "a",
@@ -2019,6 +2029,15 @@ window.MEDKOS_RELATED = {
    "d": "2026-11-27",
    "c": [
     "cn.prev.diagnostic-test.predictive-value-prevalence-cutoff"
+   ]
+  },
+  "paper-2026-0998": {
+   "t": "Anesthetic Management for Elective Cesarean Section in a Pregnant Woman With Hypertrophic Obstructive Cardiomyopathy and a Marked Family History: A Case Report Focusing on Efficient Hemostasis Using Fibrinogen Concentrate",
+   "j": "Cureus",
+   "d": "2026-10",
+   "c": [
+    "cn.em.shock.type-differentiation-first-step",
+    "cn.obgyn.postpartum-hemorrhage.cause-directed-first-step"
    ]
   }
  },

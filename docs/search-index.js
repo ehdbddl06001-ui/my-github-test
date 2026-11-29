@@ -1,14 +1,14 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-11-28",
+ "generated": "2026-11-29",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4406,
+  "total": 4413,
   "byType": {
-   "concept": 259,
-   "paper": 997,
+   "paper": 1002,
+   "concept": 261,
    "imaging": 829,
    "kmle": 2016,
    "usmle": 288,
@@ -16,15 +16,15 @@ window.MEDKOS_INDEX = {
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 371,
-   "Nephrology": 280,
+   "Cardiology": 372,
+   "Nephrology": 281,
    "Infectious Disease": 252,
    "Pediatrics": 241,
    "Obstetrics & Gynecology": 182,
    "Rheumatology": 155,
    "Neurology": 153,
+   "Pathology": 153,
    "Psychiatry": 153,
-   "Pathology": 152,
    "순환기": 142,
    "Orthopedics": 140,
    "Hematology-Oncology": 137,
@@ -34,9 +34,9 @@ window.MEDKOS_INDEX = {
    "Dermatology": 131,
    "Ophthalmology": 131,
    "Pulmonology": 131,
-   "Surgery": 129,
+   "Surgery": 130,
    "Hematology": 127,
-   "Laboratory Medicine": 104,
+   "Laboratory Medicine": 105,
    "산부인과": 99,
    "호흡기": 52,
    "소화기": 49,
@@ -71,22 +71,108 @@ window.MEDKOS_INDEX = {
    "Medical Signal AI": 4,
    "Otorhinolaryngology": 4,
    "Oncology": 3,
+   "Anatomy": 2,
    "Medical Imaging AI": 2,
    "AI Mentorship": 1,
-   "Anatomy": 1,
+   "Embryology": 1,
    "ML Debugging": 1,
    "ML Engineering": 1,
    "Medical AI Curriculum": 1,
    "Urology": 1
   },
   "byConfidence": {
-   "medium": 1284,
+   "medium": 1291,
    "high": 3118,
    "low": 4
   },
   "tagCount": 5091
  },
  "docs": [
+  {
+   "id": "paper-2026-1002",
+   "type": "paper",
+   "unit": "",
+   "topic": "Surgery",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Foot & ankle international",
+   "confidence": "medium",
+   "date": "2026-11-29",
+   "path": "content/papers/2026/2026-11-29_paper-2026-1002_mini_open_achilles_tendon_repair_with_or_without_suture_anch.md",
+   "snippet": "Title Mini open Achilles Tendon Repair With or Without Suture Anchors: A Biomechanical and Ultrasonographic Comparative Study Authors Wagner Emilio, Whipple Gustavo, Molina Matias, Muñoz Patricio, Poblete Eduardo, Escudero Mario I, Guzmán V",
+   "text": "Surgery scraped pubmed PubMed / Foot & ankle international Title Mini open Achilles Tendon Repair With or Without Suture Anchors: A Biomechanical and Ultrasonographic Comparative Study Authors Wagner Emilio, Whipple Gustavo, Molina Matias, Muñoz Patricio, Poblete Eduardo, Escudero Mario I, Guzmán Venegas Rodrigo, Wagner Pablo Journal / DOI Foot & ankle international · DOI: 10.1177/10711007261504444 · PMID: 43106150 https://pubmed.ncbi.nlm.nih.gov/43106150/ Abstract BACKGROUND: Long term deficits have been detected in patients after surgically treated acute Achilles ruptures. We compared clinical, biomechanical, functional, and ultrasonographic characteristics of patients with acute Achilles tendon rupture who were operated on with or without suture anchors. We hypothesized that anchor use would improve maximum isometric plantar flexion torque and torque/weight index and secondarily, functional scores. METHODS: Retrospective cohort with a single prospectively planned cross sectional outcome assessment. Twenty four patients were evaluated at a mean follow up of 30 months. A mini open modified Dresden procedure was performed, using suture to reattach the distal end in 11 patients (non anchor group) and suture anchors in 13 patients (anchor group). Every patient served as his own control and followed an identical postoperative protocol. We compared the differences between the operated and healthy leg between both groups, using maximum isometric plantar flexion torque and torque/weight index as primary endpoints. We also compared Achilles Tendon Total Rupture Scale (ATRS), Lower Extremity Functional Scale (LEFS), and Victorian Institute of Sport Assessment Achilles (VISA Ach) scores as well as the clinical and ultrasonographic characteristics. Stata version 19.0 was used. RESULTS: The operated leg showed increased tendon length and resting muscle fascicle pennation angle, and decreased leg perimeter, muscle fascicle length, Achilles tendon resting angle, heel rise test, and isometric plantar flexion torque. Comparing the differences between the operated and healthy legs of the anchor vs the non anchor group, the maximum isometric plantar flexion torque and torque/weight index showed a clear trend favoring the non anchor group. With the numbers available, no significant difference could be detected in the ATRS (P = .89), LEFS (P = .65), or VISA Ach (P = .29) scores. CONCLUSION: Plantar flexion torque variables showed smaller operated side deficits in the group without anchors than in the group with anchors. We recommend caution when using metallic suture anchors with a mini open modified Dresden repair to treat physically active non athletic patients with acute Achilles tendon rupture. Larger studies using different fixation methods are needed to recommend against or in favor of a specific approach. LEVEL OF EVIDENCE: Level III, therapeutic study, retrospective cohort. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1001",
+   "type": "paper",
+   "unit": "",
+   "topic": "Laboratory Medicine",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Cureus",
+   "confidence": "medium",
+   "date": "2026-11-29",
+   "path": "content/papers/2026/2026-11-29_paper-2026-1001_clinical_breast_examination_training_with_virtual_reality_a_.md",
+   "snippet": "Title Clinical Breast Examination Training With Virtual Reality: A Prospective Pilot Study of Knowledge, Practical Performance and Acceptability Authors Sarkar Diptendra K, Basu Srija, Banerjee Rudradeep, Das Amit K, Das Sukanya Journal / D",
+   "text": "Laboratory Medicine scraped pubmed PubMed / Cureus Title Clinical Breast Examination Training With Virtual Reality: A Prospective Pilot Study of Knowledge, Practical Performance and Acceptability Authors Sarkar Diptendra K, Basu Srija, Banerjee Rudradeep, Das Amit K, Das Sukanya Journal / DOI Cureus · DOI: 10.7759/cureus.118734 · PMID: 43105952 https://pubmed.ncbi.nlm.nih.gov/43105952/ Abstract Background Clinical breast examination (CBE) is an important component of breast cancer screening in low and middle income countries, including India's National Programme for Prevention and Control of Non Communicable Diseases. However, the accuracy of CBE is dependent on the examiner's technique, and opportunities for standardised, supervised and repeatable training remain limited. Virtual reality (VR) may provide an immersive and competency based method of improving CBE training. Methods This prospective, single centre, single arm pre test post test pilot study was conducted at the Institute of Post Graduate Medical Education and Research (IPGMER), Kolkata. Forty three participants, comprising 22 doctors and medical students and 21 nurses, were enrolled. Baseline knowledge and practical CBE performance were assessed using a structured questionnaire and examination on a silicone breast model. Participants subsequently completed an interactive VR module in which each examination step had to be performed correctly before progression. Knowledge and practical skills were reassessed following training, and participants provided feedback regarding usability and acceptability. Results Knowledge and practical performance scores improved significantly following the VR intervention. Correct responses regarding breast palpation technique increased from 55.8% to 79.1%, assessment of the nipple and nipple discharge increased from 79.1% to 100%, use of the leaning forward manoeuvre increased from 51.2% to 83.7%, and examination of all relevant lymph node regions increased from 58.1% to 93.0%. The module demonstrated high acceptability: 97.7% of the participants considered VR more engaging and would recommend it, 95.3% reported that they perceived the VR format as helping them retain information, 90.7% found the module comprehensive, and 83.7% reported increased confidence in performing CBE. Conclusion Competency gated VR training was feasible, well accepted and associated with immediate improvements in CBE knowledge and practical skills among healthcare professionals and medical students. VR may serve as a standardised and repeatable adjunct to conventional CBE training, particularly in resource constrained screening programmes. Larger controlled studies should evaluate long term skill retention, diagnostic accuracy, cost effectiveness and real world implementation. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1000",
+   "type": "paper",
+   "unit": "",
+   "topic": "Pathology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Natural product research",
+   "confidence": "medium",
+   "date": "2026-11-29",
+   "path": "content/papers/2026/2026-11-29_paper-2026-1000_akba_phytosomes_a_novel_lipid_based_nanoformulation_for_anti.md",
+   "snippet": "Title AKBA phytosomes: a novel lipid based nanoformulation for anti tubercular drug induced hepatotoxicity Authors Himaja Boreddy, Raghavendra Mitta, Grandhi Srikar, Maddula Venkata Ramana Journal / DOI Natural product research · DOI: 10.10",
+   "text": "Pathology scraped pubmed PubMed / Natural product research Title AKBA phytosomes: a novel lipid based nanoformulation for anti tubercular drug induced hepatotoxicity Authors Himaja Boreddy, Raghavendra Mitta, Grandhi Srikar, Maddula Venkata Ramana Journal / DOI Natural product research · DOI: 10.1080/14786419.2026.2765752 · PMID: 43106171 https://pubmed.ncbi.nlm.nih.gov/43106171/ Abstract Isoniazid and Rifampicin, first line antitubercular drugs, are associated with hepatotoxicity, including liver necrosis, cirrhosis, and hepatitis. Isoniazid and Rifampicin limit clinical use due to these adverse effects. Boswellia serrata contains 3 acetyl 11 keto β boswellic acid (AKBA), which possesses anti inflammatory and antioxidant activities but shows poor bioavailability. This study developed AKBA phytosomes using the thin film hydration method and evaluated their hepatoprotective activity against drug induced hepatotoxicity. Phytosomes were characterised by Scanning Electron Microscopy (SEM), Transmission Electron Microscopy (TEM), Particle size, Zeta potential, Fourier transform infrared spectroscopy (FTIR), and in vitro dissolution studies. In the treatment schedule, male Wistar rats were divided into six groups, including normal, disease control, standard silymarin, AKBA free form, and AKBA phytosome treated groups. Body weight, serum biomarkers, oxidative stress markers, and histopathology were assessed. AKBA phytosomes significantly improved biochemical and oxidative stress parameters and restored hepatic architecture, corroborated with disease control and AKBA free form. Enhanced hepatoprotection was attributed to improved dissolution rate of otherwise poorly soluble AKBA, confirming phytosomes as a promising strategy against antitubercular drug induced hepatotoxicity. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-0999",
+   "type": "paper",
+   "unit": "",
+   "topic": "Nephrology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Journal of education and health promotion",
+   "confidence": "medium",
+   "date": "2026-11-29",
+   "path": "content/papers/2026/2026-11-29_paper-2026-0999_impact_of_the_teach_back_method_strategy_on_hemodialysis_rel.md",
+   "snippet": "Title Impact of the teach back method strategy on hemodialysis related knowledge, self efficacy, and self management among patients receiving maintenance hemodialysis: A pre experimental study Authors Warghane Rupali A, Ankar Ruchira, Morey",
+   "text": "Nephrology scraped pubmed PubMed / Journal of education and health promotion Title Impact of the teach back method strategy on hemodialysis related knowledge, self efficacy, and self management among patients receiving maintenance hemodialysis: A pre experimental study Authors Warghane Rupali A, Ankar Ruchira, Morey Swapna, Raut Arti, Sakharkar Sheetal, Gujar Samruddhi Journal / DOI Journal of education and health promotion · DOI: 10.4103/jehp.jehp 479 26 · PMID: 43105917 https://pubmed.ncbi.nlm.nih.gov/43105917/ Abstract BACKGROUND: Patients with end stage renal disease (ESRD) undergoing maintenance hemodialysis face multiple challenges related to complex treatment regimens. The teach back method is an educational strategy that improves patient understanding and encourages active participation in self care. To assess the impact of the teach back method strategy on hemodialysis related knowledge, self efficacy, and self management among patients receiving maintenance hemodialysis. MATERIALS AND METHODS: The research has adopted an interventional research approach, specifically a pre experimental one group pre and post test design without a control group. The research was conducted at the hemodialysis unit of the AVBR Hospital, where participants were patients undergoing maintenance hemodialysis. Seventy six participants were selected using a purposive sampling method. The data were collected using the knowledge questionnaire, along with standardized Likert scales to measure participants' self efficacy and self management. The educational intervention, i.e., the teach back method, was delivered to participants individually, and the evaluation was conducted 7 days later. The data were analyzed by using both descriptive and inferential statistics, i.e., the t test and Chi square tests. RESULTS: There was a significant improvement after the intervention. Knowledge scores increased from 6.12 ± 1.86 to 14.04 ± 1.86, self efficacy from 5.21 ± 1.20 to 9.14 ± 0.33, and self management from 45.92 ± 7.58 to 62.34 ± 6.87 (P < 0.001). Educational level was significantly associated with post test scores (P < 0.05). CONCLUSION: The teach back method effectively improves hemodialysis related knowledge, self efficacy, and self management. Integrating this approach into nursing practice may enhance patient engagement and treatment adherence. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-0998",
+   "type": "paper",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Cureus",
+   "confidence": "medium",
+   "date": "2026-11-29",
+   "path": "content/papers/2026/2026-11-29_paper-2026-0998_anesthetic_management_for_elective_cesarean_section_in_a_pre.md",
+   "snippet": "Title Anesthetic Management for Elective Cesarean Section in a Pregnant Woman With Hypertrophic Obstructive Cardiomyopathy and a Marked Family History: A Case Report Focusing on Efficient Hemostasis Using Fibrinogen Concentrate Authors Hibi",
+   "text": "Cardiology scraped pubmed PubMed / Cureus Title Anesthetic Management for Elective Cesarean Section in a Pregnant Woman With Hypertrophic Obstructive Cardiomyopathy and a Marked Family History: A Case Report Focusing on Efficient Hemostasis Using Fibrinogen Concentrate Authors Hibino Tokimitsu, Ikebata Maiko, Saito Hideki, Okui Yusuke, Murakoshi Takeshi, Toba Yoshie Journal / DOI Cureus · DOI: 10.7759/cureus.118735 · PMID: 43105928 https://pubmed.ncbi.nlm.nih.gov/43105928/ Abstract Anesthetic management for cesarean section (CS) in patients with hypertrophic obstructive cardiomyopathy (HOCM) requires strict hemodynamic control. A 32 year old pregnant woman with HOCM, whose mother had died of HOCM and postpartum hemorrhage following CS, was scheduled for an elective CS. Combined spinal epidural anesthesia was performed with a continuous norepinephrine infusion. Pre induction echocardiography confirmed the improvement of left ventricular outflow tract (LVOT) obstruction following volume loading. During intraoperative skin to skin contact, an infusion failure caused transient hypotension, which was promptly detected via continuous arterial pressure monitoring and corrected. Postoperatively, the patient developed postpartum hemorrhage with pre disseminated intravascular coagulation (pre DIC). To rapidly correct severe hypofibrinogenemia and break the bleeding cycle, fibrinogen concentrate was prioritized, while fresh frozen plasma (FFP) was combined for comprehensive coagulation factor replenishment and hypovolemia management. Postoperative atrial fibrillation (AF) was resolved with intravenous amiodarone, and she was discharged on postoperative day (POD) 16. In high risk patients with HOCM, dynamic strategies integrating real time cardiac assessment, targeted coagulation factor replacement, and continuous arterial pressure monitoring may contribute to successful anesthetic management. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
   {
    "id": "cn.path.osteosarcoma.osteoid-forming-metaphyseal-sarcoma",
    "type": "concept",
@@ -102,6 +188,20 @@ window.MEDKOS_INDEX = {
    "text": "Pathology 정상 — 뼈를 만드는 간엽 세포 육종은 뼈와 연부조직에서 생기는 간엽 종양으로 대개 중배엽 기원이며, 정상 조직 어느 쪽으로 분화하는지에 따라 나눈다 [[harrison 22: 96장 p.727]]. 골육종은 그 가운데 뼈 쪽으로 분화한 종양 — 유골(석회화되지 않은 뼈)이나 뼈를 만드는 방추세포 종양이고, 골 육종의 약 45 % 다 [[harrison 22: 96장 p.729]]. 고장 — 누가, 어디서 약 60 % 가 10대에 생기고 남자가 1.5~2배다. 긴뼈 골간단, 특히 대퇴골 원위 · 경골 근위 · 상완골 근위에 잘 생긴다 [[harrison 22: 96장 p.730]]. 소인 — 생식세포 p53 이상(Li Fraumeni 증후군), 유전 망막모세포종(RB1, 13q14) 생존자 [[harrison 22: 96장 p.727]]. 50~60대 골육종은 방사선 치료 뒤나 파제트병 같은 기존 양성 병변에서 생긴 이차성이 흔하다 [[harrison 22: 96장 p.729]] [[harrison 22: 96장 p.730]]. 대부분 고등급이고 방사선에 저항한다 [[harrison 22: 96장 p.730]]. 소견으로 — 뼈를 만드는 종양이 남기는 흔적 X선: 좀먹은 듯한 골 파괴, 가시 모양 골막 반응(햇살 모양, sunburst), 연부조직 종괴 가장자리의 골막 신생골(코드만 삼각, Codman's triangle) [[harrison 22: 96장 p.730]]. 골 형성이 활발한 병변은 혈청 알칼리인산분해효소가 높고, 새 골 형성에 민감한 뼈 스캔에 잘 잡힌다 [[harrison 22: 96장 p.730]]. 골육종은 거의 모두 혈관이 많아 PET 에도 잘 잡힌다 [[harrison 22: 96장 p.730]]. 감별 — 유잉 육종은 뼈를 만들지 않는 작고 둥근 푸른 세포가 판처럼 있고, 골간 · 납작뼈에 양파 껍질 골막 반응과 큰 연부조직 종괴를 보인다 [[harrison 22: 96장 p.730]]. 임상 판단으로 — 이 기전이 가르는 선택 확진은 조직이다 — 장차 사지 보존 절제를 해치지 않게 자리 잡은 중심 바늘 생검이나 절개 생검 [[harrison 22: 96장 p.730]]. 진단 · 감별의 판단 흐름은 임상 정리본(골육종 — 청소년 골간단의 햇살 모양 골막 반응)에 둔다. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 22판 96장 p.727~730)"
   },
   {
+   "id": "cn.embryo.vitelline-duct.meckel-heterotopic-mucosa",
+   "type": "concept",
+   "unit": "",
+   "topic": "Embryology",
+   "subtopic": "",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-11-29",
+   "path": "content/concepts/embryology/cn.embryo.vitelline-duct.meckel-heterotopic-mucosa.md",
+   "snippet": "정상 — 중장과 난황주머니를 잇는 관 배아의 중장은 배꼽창자관(난황관, vitelline 또는 omphalomesenteric duct)으로 난황주머니와 이어져 있다. 이 관은 중장 고리의 꼭대기, 곧 뒷날 회장이 될 자리에 붙고 임신 초기에 좁아져 닫힌 뒤 사라진다. 배꼽에는 이 관과 함께 방광 쪽에서 오는 요막(allantois)과 탯줄 혈관이 지나가며, 요막은 닫혀 정중 배꼽인대가 된다. 고장 — 관이 닫히지 않은 정도 ",
+   "text": "Embryology 정상 — 중장과 난황주머니를 잇는 관 배아의 중장은 배꼽창자관(난황관, vitelline 또는 omphalomesenteric duct)으로 난황주머니와 이어져 있다. 이 관은 중장 고리의 꼭대기, 곧 뒷날 회장이 될 자리에 붙고 임신 초기에 좁아져 닫힌 뒤 사라진다. 배꼽에는 이 관과 함께 방광 쪽에서 오는 요막(allantois)과 탯줄 혈관이 지나가며, 요막은 닫혀 정중 배꼽인대가 된다. 고장 — 관이 닫히지 않은 정도 회장 쪽 끝만 남으면 메켈 게실이다. 원래 있던 관이므로 장벽의 모든 층을 갖춘 참게실이고, 회장의 장간막 반대쪽에 붙는다. 관의 안쪽을 덮던 세포는 여러 방향으로 분화할 수 있어 게실 벽에 위점막(가장 흔함)이나 췌장 조직이 이소성으로 자리 잡는다. 관 전체가 열려 있으면 배꼽창자 누공, 관은 막히고 끈만 남으면 회장과 배꼽을 잇는 섬유띠가 된다 — 표의 모양들은 같은 관이 닫힌 정도만 다르다. 소견으로 — 산 · 끈 · 위점막 이소성 위점막의 벽세포가 산을 내면 산을 견디지 못하는 옆 회장 점막이 헐어 궤양이 생긴다. 통증 없이 갑자기 많은 피가 나오는 이유다. 어린아이에서 의미 있는 소장 출혈의 가장 흔한 원인이 메켈 게실이고 나이가 들수록 드물어진다 [[harrison 22: 51장 p.318]]. 과테크네튬산염은 위점막의 점액 분비 세포가 받아들인다. 그래서 위 바깥(대개 오른쪽 아랫배)의 섭취가 이소성 위점막을 드러내고, 위점막이 없는 게실은 보이지 않는다. 섬유띠는 장이 그것을 축으로 꼬이거나 걸려 폐색을 만들고, 게실은 장겹침의 선두점이 되기도 한다 — 이때는 통증 · 구토가 앞선다. 임상 판단으로 — 이 기전이 가르는 선택 통증 없는 다량 혈변의 어린아이에서는 99mTc 과테크네튬산염 스캔으로 위점막을 찾는다(특히 젊은 환자) [[harrison 22: 51장 p.320]] — 대장내시경 · 상부 내시경은 회장의 게실에 닿지 못한다(→ 메켈 게실 정리본). 배꼽에서 무엇이 새는지(장 내용물 vs 소변)로 난황관과 요막관 잔류를 가른다. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 22판 51장 p.318 · p.320 — 메켈 게실 출혈의 빈도와 과테크네튬산염 스캔만 대조했고, 배꼽창자관의 발생은 해리슨이 다루지 않는다)"
+  },
+  {
    "id": "cn.biochem.catecholamine-tumor.metanephrine-leak",
    "type": "concept",
    "unit": "",
@@ -114,6 +214,20 @@ window.MEDKOS_INDEX = {
    "path": "content/concepts/biochemistry/cn.biochem.catecholamine-tumor.metanephrine-leak.md",
    "snippet": "정상 — 크롬친화 세포가 카테콜아민을 만들어 저장한다 부신 수질과 교감 · 부교감 신경계의 부신경절 세포는 카테콜아민(노르에피네프린 · 에피네프린 · 도파민)을 만들어 저장한다 [[harrison 22: 399장 p.3073]] [[harrison 22: 399장 p.3074]]. 메타네프린은 카테콜아민이 메틸화된 대사물(O methylated metabolites)이다 [[harrison 22: 399장 p.3074]]. 갈",
    "text": "Biochemistry 정상 — 크롬친화 세포가 카테콜아민을 만들어 저장한다 부신 수질과 교감 · 부교감 신경계의 부신경절 세포는 카테콜아민(노르에피네프린 · 에피네프린 · 도파민)을 만들어 저장한다 [[harrison 22: 399장 p.3073]] [[harrison 22: 399장 p.3074]]. 메타네프린은 카테콜아민이 메틸화된 대사물(O methylated metabolites)이다 [[harrison 22: 399장 p.3074]]. 갈색세포종(pheochromocytoma)이라는 이름은 카테콜아민의 크롬친화 산화로 조직이 검게 염색되던 데서 왔다 [[harrison 22: 399장 p.3073]]. 고장 — 종양은 저장했다가 발작적으로 내보낸다 갈색세포종 · 부신경절종(PPGL)은 카테콜아민을 합성 · 저장하고, 호르몬 활동이 들쭉날쭉하다 [[harrison 22: 399장 p.3074]]. 분비 발작은 대개 1시간이 안 되고 수술 · 자세 변화 · 운동 · 임신 · 배뇨 · 약(삼환계 항우울제 · 아편유사제 · 메토클로프라미드)이 불러올 수 있다. 발작 사이의 간격은 크게 다르다 [[harrison 22: 399장 p.3074]]. 그러나 대부분의 종양은 메틸화 대사물을 꾸준히 새어 낸다 [[harrison 22: 399장 p.3074]]. 소견으로 — 무엇을 재면 꾸준히 보이나 연속 측정한 카테콜아민은 종양 활동의 요동 때문에 크게 흔들린다 — 발작 사이에는 정상일 수 있다. 메타네프린은 꾸준히 나와 가장 민감하다 [[harrison 22: 399장 p.3074]]. 혈장 메타네프린이 가장 민감하고, 채혈 같은 스트레스에 의한 거짓 양성이 적다 [[harrison 22: 399장 p.3074]]. 상한의 3배 이상이면 측정법과 무관하게 진단 가능성이 높다. 경계 상승은 생리적 스트레스 · 약 때문일 수 있어 원인을 빼고 다시 잰다 [[harrison 22: 399장 p.3074]]. 조직은 주세포 둥지(Zellballen)와 둘레의 지지세포 — 주세포는 chromogranin · synaptophysin, 지지세포는 S 100 양성 [[harrison 22: 399장 p.3074]]. 임상 판단으로 — 이 기전이 가르는 선택 진단은 생화학(과잉 증명)과 영상(위치) 두 가지이고, 메타네프린 측정이 전통적으로 첫 단계다 [[harrison 22: 399장 p.3074]] — 검사 순서는 임상 정리본. 수술 전 혈압은 알파 차단제로 조절하고, 베타 차단제는 고혈압을 악화시킬 위험이 있어 첫 치료로 쓰지 않는다 [[harrison 22: 399장 p.3075]]. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 22판 399장 p.3073~3075)"
+  },
+  {
+   "id": "cn.anat.pediatric-bone.periosteum-physis-fracture-pattern",
+   "type": "concept",
+   "unit": "",
+   "topic": "Anatomy",
+   "subtopic": "",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-11-29",
+   "path": "content/concepts/anatomy/cn.anat.pediatric-bone.periosteum-physis-fracture-pattern.md",
+   "snippet": "정상 — 탄성 큰 피질 · 두꺼운 골막 · 연골 성장판 긴뼈는 피질골이 원통 모양 껍질을 이루고 해면골이 안을 받친다 [[harrison 22: 421장 p.3259]]. 골간에서 두꺼운 피질은 골간단으로 가며 얇아지고 해면골이 넓어져, 골간단이 압박에 약한 자리가 된다. 길이는 성장판(골단판, physis)의 연골세포 증식과 연골내 골화로, 굵기는 골막 쪽의 뼈 형성과 골내막 쪽의 흡수로 자란다 [[harrison 22: 4",
+   "text": "Anatomy 정상 — 탄성 큰 피질 · 두꺼운 골막 · 연골 성장판 긴뼈는 피질골이 원통 모양 껍질을 이루고 해면골이 안을 받친다 [[harrison 22: 421장 p.3259]]. 골간에서 두꺼운 피질은 골간단으로 가며 얇아지고 해면골이 넓어져, 골간단이 압박에 약한 자리가 된다. 길이는 성장판(골단판, physis)의 연골세포 증식과 연골내 골화로, 굵기는 골막 쪽의 뼈 형성과 골내막 쪽의 흡수로 자란다 [[harrison 22: 421장 p.3261]]. 조골세포 전구가 골막에서도 오므로 [[harrison 22: 421장 p.3259]] 아이의 골막은 두껍고 뼈를 활발히 만든다. 새로 만든 뼈는 세포가 많고 콜라겐 다발이 엉킨 엮은뼈로 시작한다 [[harrison 22: 421장 p.3261]]. 소아 피질은 성인보다 구멍이 많고 무기질이 적어 단단함보다 탄성이 크다. 고장 — 힘이 커질수록 남는 피질이 줄어든다 뼈는 압박에 강하고 장력에 약하다. 성인 피질은 단단하지만 잘 부서져 한계를 넘으면 장력 쪽 균열이 반대편까지 한 번에 지나간다. 아이의 피질은 한계 전에 휘어 힘을 흡수한다. 힘이 작으면 휜 채 남고(소성 변형), 축 방향 압박이면 골간단의 얇은 피질이 접히며(융기), 굽히는 힘이 더 크면 장력 쪽만 끊기고(생나무), 그 이상이면 양쪽이 끊긴다(표). 두꺼운 골막은 한쪽이 찢겨도 반대쪽이 남아 골편을 붙잡는 경첩이 된다. 남은 피질 · 골막이 골편을 맞물려 두는 정도가 곧 안정성이다. 연골인 성장판은 둘레 인대 · 관절주머니보다 약하다. 성인이라면 인대가 늘어날 힘에 아이는 성장판이 벌어지거나 골절선이 성장판을 지난다(Salter Harris 골절). 소견으로 — 남은 피질이 X선에 보인다 융기 골절은 한쪽 피질의 국소 융기 · 꺾임만 보이고 반대쪽 피질이 이어져 있다. 생나무 골절은 한쪽 피질이 끊기고 반대쪽이 휜다. 성장판이 벌어지지 않은 Salter Harris I 형은 X선이 정상일 수 있다 — 성장판 위의 국소 압통이 단서다. 활발한 골막이 빨리 가골을 만들어 아이의 골절은 성인보다 빨리 붙고, 성장판에 가까운 각형성은 자라며 고쳐진다. 회전 변형과 성장판을 가로지른 손상은 저절로 고쳐지지 않는다. 임상 판단으로 — 이 기전이 가르는 선택 장력 쪽 피질 · 골막이 온전한 융기 골절은 맞물린 안정 골절이라 정복 없이 짧은 부목으로 고정한다(→ 소아 융기 골절 정리본). 피질이 끊겨 각형성이 있는 생나무 · 완전 골절은 각과 나이 · 성장판까지의 거리로 정복 여부를 정한다. X선이 정상이어도 성장판 위 압통이 뚜렷하면 성장판 손상으로 보고 고정한 뒤 재평가한다. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 22판 421장 p.3259~3261 — 뼈의 구조 · 성장 · 엮은뼈만 대조했고, 소아 골절 역학과 성장판의 상대적 약함은 해리슨이 다루지 않는다)"
   },
   {
    "id": "paper-2026-0997",

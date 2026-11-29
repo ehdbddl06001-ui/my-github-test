@@ -2092,6 +2092,272 @@ window.MEDKOS_CONCEPTS = {
   "questions": [],
   "hasErrors": false
  },
+ "cn.anat.pediatric-bone.periosteum-physis-fracture-pattern": {
+  "id": "cn.anat.pediatric-bone.periosteum-physis-fracture-pattern",
+  "title": "소아 뼈 — 휘고 접히며 성장판이 먼저 끊긴다",
+  "objective": "탄성이 큰 피질 · 두껍고 활발한 골막 · 인대보다 약한 성장판이라는 소아 긴뼈의 구조 때문에 같은 힘이 소성 변형 · 융기 · 생나무 골절과 성장판 손상을 만들고, 어느 피질과 골막이 남았는지가 안정성을 정하는 이유를 설명한다",
+  "objectiveKind": "기전",
+  "condition": "소아 긴뼈의 구조와 골절 양상(융기 · 생나무 · 성장판 골절)",
+  "topic": "Anatomy",
+  "seeAlso": [
+   "Orthopedics",
+   "Pediatrics",
+   "Emergency Medicine"
+  ],
+  "version": 1,
+  "updated": "2026-11-29",
+  "reviewStatus": "unreviewed",
+  "hash": "f67891d3228f88d5",
+  "summary": [
+   "결론: 소아 뼈는 부러지기 전에 휘고 접히므로, 어느 쪽 피질과 골막이 남았는지가 골절의 안정성을 정한다.",
+   "시험 단서: 손 짚고 넘어진 아이의 피질 융기(torus) · 한쪽 피질만 끊긴 굽음(greenstick), X선 정상 + 성장판 압통.",
+   "왜: 소아 피질은 탄성이 크고 두꺼운 골막이 겉을 붙잡아, 압박 쪽은 접히고 장력 쪽은 끊기지 않거나 한쪽만 끊긴다.",
+   "성장판(physis)은 연골이라 둘레 인대보다 약하다 — 아이의 「손목 염좌」는 성장판 손상부터 생각한다.",
+   "활발한 골막과 성장판 덕에 빨리 붙고 각형성도 자라며 고쳐진다 — 성장판 가까이, 관절 움직임 방향일수록 잘 고쳐진다."
+  ],
+  "slots": [
+   {
+    "kind": "conclusion",
+    "label": "핵심 결론",
+    "text": "소아 뼈는 부러지기 전에 휘고 접히므로, 어느 쪽 피질과 골막이 남았는지가 골절의 안정성을 정한다.",
+    "raw": "결론:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "소아 뼈는 부러지기 전에 휘고 접히므로, 어느 쪽 피질과 골막이 남았는지가 골절의 안정성을 정한다."
+      ]
+     }
+    ],
+    "html": "소아 뼈는 부러지기 전에 휘고 접히므로, 어느 쪽 피질과 골막이 남았는지가 골절의 안정성을 정한다."
+   },
+   {
+    "kind": "cue",
+    "label": "발문 단서",
+    "text": "손 짚고 넘어진 아이의 피질 융기(torus) · 한쪽 피질만 끊긴 굽음(greenstick), X선 정상 + 성장판 압통.",
+    "raw": "시험 단서:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "손 짚고 넘어진 아이의 피질 융기(torus) · 한쪽 피질만 끊긴 굽음(greenstick)",
+       "X선 정상 + 성장판 압통."
+      ]
+     }
+    ],
+    "html": "손 짚고 넘어진 아이의 피질 융기(torus) · 한쪽 피질만 끊긴 굽음(greenstick), X선 정상 + 성장판 압통."
+   },
+   {
+    "kind": "why",
+    "label": "왜 이 판단인가",
+    "text": "소아 피질은 탄성이 크고 두꺼운 골막이 겉을 붙잡아, 압박 쪽은 접히고 장력 쪽은 끊기지 않거나 한쪽만 끊긴다.",
+    "raw": "왜:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "소아 피질은 탄성이 크고 두꺼운 골막이 겉을 붙잡아, 압박 쪽은 접히고 장력 쪽은 끊기지 않거나 한쪽만 끊긴다."
+      ]
+     }
+    ],
+    "html": "소아 피질은 탄성이 크고 두꺼운 골막이 겉을 붙잡아, 압박 쪽은 접히고 장력 쪽은 끊기지 않거나 한쪽만 끊긴다."
+   },
+   {
+    "kind": "more",
+    "label": "",
+    "text": "성장판(physis)은 연골이라 둘레 인대보다 약하다 — 아이의 「손목 염좌」는 성장판 손상부터 생각한다.",
+    "raw": "",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "성장판(physis)은 연골이라 둘레 인대보다 약하다 — 아이의 「손목 염좌」는 성장판 손상부터 생각한다."
+      ]
+     }
+    ],
+    "html": "성장판(physis)은 연골이라 둘레 인대보다 약하다 — 아이의 「손목 염좌」는 성장판 손상부터 생각한다."
+   },
+   {
+    "kind": "more",
+    "label": "",
+    "text": "활발한 골막과 성장판 덕에 빨리 붙고 각형성도 자라며 고쳐진다 — 성장판 가까이, 관절 움직임 방향일수록 잘 고쳐진다.",
+    "raw": "",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "활발한 골막과 성장판 덕에 빨리 붙고 각형성도 자라며 고쳐진다 — 성장판 가까이, 관절 움직임 방향일수록 잘 고쳐진다."
+      ]
+     }
+    ],
+    "html": "활발한 골막과 성장판 덕에 빨리 붙고 각형성도 자라며 고쳐진다 — 성장판 가까이, 관절 움직임 방향일수록 잘 고쳐진다."
+   }
+  ],
+  "issues": {
+   "none": true,
+   "ref": "대조: 해리슨 22판 421장 p.3259~3261 — 뼈의 구조 · 성장 · 엮은뼈만 대조했고, 소아 골절 역학과 성장판의 상대적 약함은 해리슨이 다루지 않는다",
+   "items": []
+  },
+  "layer": "basic",
+  "discipline": "anatomy",
+  "roots": [],
+  "rootsNone": "",
+  "rootSupports": [
+   "cn.ortho.torus-fracture.splint-no-reduction"
+  ],
+  "outline": "anat.limbs",
+  "order": 3,
+  "series": [],
+  "examPoints": {},
+  "checklists": [],
+  "sections": [
+   {
+    "title": "정상 — 탄성 큰 피질 · 두꺼운 골막 · 연골 성장판",
+    "deep": false,
+    "html": "<ul>\n<li>긴뼈는 피질골이 원통 모양 껍질을 이루고 해면골이 안을 받친다 <sup>[1 421장 p.3259]</sup>. 골간에서 두꺼운 피질은 골간단으로 가며 얇아지고 해면골이 넓어져, 골간단이 압박에 약한 자리가 된다.</li>\n<li>길이는 성장판(골단판, physis)의 연골세포 증식과 연골내 골화로, 굵기는 골막 쪽의 뼈 형성과 골내막 쪽의 흡수로 자란다 <sup>[1 421장 p.3261]</sup>. 조골세포 전구가 골막에서도 오므로 <sup>[1 421장 p.3259]</sup> 아이의 골막은 두껍고 뼈를 활발히 만든다.</li>\n<li>새로 만든 뼈는 세포가 많고 콜라겐 다발이 엉킨 엮은뼈로 시작한다 <sup>[1 421장 p.3261]</sup>. 소아 피질은 성인보다 구멍이 많고 무기질이 적어 단단함보다 탄성이 크다.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "고장 — 힘이 커질수록 남는 피질이 줄어든다",
+    "deep": false,
+    "html": "<ul>\n<li>뼈는 압박에 강하고 장력에 약하다. 성인 피질은 단단하지만 잘 부서져 한계를 넘으면 장력 쪽 균열이 반대편까지 한 번에 지나간다.</li>\n<li>아이의 피질은 한계 전에 휘어 힘을 흡수한다. 힘이 작으면 휜 채 남고(소성 변형), 축 방향 압박이면 골간단의 얇은 피질이 접히며(융기), 굽히는 힘이 더 크면 장력 쪽만 끊기고(생나무), 그 이상이면 양쪽이 끊긴다(표).</li>\n<li>두꺼운 골막은 한쪽이 찢겨도 반대쪽이 남아 골편을 붙잡는 경첩이 된다. 남은 피질 · 골막이 골편을 맞물려 두는 정도가 곧 안정성이다.</li>\n<li>연골인 성장판은 둘레 인대 · 관절주머니보다 약하다. 성인이라면 인대가 늘어날 힘에 아이는 성장판이 벌어지거나 골절선이 성장판을 지난다(Salter-Harris 골절).</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "소견으로 — 남은 피질이 X선에 보인다",
+    "deep": false,
+    "html": "<ul>\n<li>융기 골절은 한쪽 피질의 국소 융기 · 꺾임만 보이고 반대쪽 피질이 이어져 있다. 생나무 골절은 한쪽 피질이 끊기고 반대쪽이 휜다.</li>\n<li>성장판이 벌어지지 않은 Salter-Harris I 형은 X선이 정상일 수 있다 — 성장판 위의 국소 압통이 단서다.</li>\n<li>활발한 골막이 빨리 가골을 만들어 아이의 골절은 성인보다 빨리 붙고, 성장판에 가까운 각형성은 자라며 고쳐진다. 회전 변형과 성장판을 가로지른 손상은 저절로 고쳐지지 않는다.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "임상 판단으로 — 이 기전이 가르는 선택",
+    "deep": false,
+    "html": "<ul>\n<li>장력 쪽 피질 · 골막이 온전한 융기 골절은 맞물린 안정 골절이라 정복 없이 짧은 부목으로 고정한다(→ 소아 융기 골절 정리본).</li>\n<li>피질이 끊겨 각형성이 있는 생나무 · 완전 골절은 각과 나이 · 성장판까지의 거리로 정복 여부를 정한다.</li>\n<li>X선이 정상이어도 성장판 위 압통이 뚜렷하면 성장판 손상으로 보고 고정한 뒤 재평가한다.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "시험 쟁점 — 충돌·맥락·새 근거",
+    "deep": false,
+    "html": "<ul>\n<li>해당 없음(대조: 해리슨 22판 421장 p.3259~3261 — 뼈의 구조 · 성장 · 엮은뼈만 대조했고, 소아 골절 역학과 성장판의 상대적 약함은 해리슨이 다루지 않는다)</li>\n</ul>",
+    "issue": true
+   }
+  ],
+  "tables": [
+   {
+    "title": "같은 압박이 커질 때 소아 뼈의 손상",
+    "columns": [
+     "모양",
+     "끊긴 피질",
+     "안정성"
+    ],
+    "rows": [
+     [
+      "소성 변형(plastic deformation)",
+      "없음 — 휜 채 남음",
+      "골절선 없음 · 휜 각이 남는다"
+     ],
+     [
+      "융기(torus · buckle)",
+      "없음 — 압박 쪽이 접힘",
+      "안정 — 맞물려 있다"
+     ],
+     [
+      "생나무(greenstick)",
+      "장력 쪽 하나",
+      "각형성이 남거나 진행할 수 있다"
+     ],
+     [
+      "완전 골절",
+      "양쪽",
+      "전위 가능 — 골막이 경첩이 되기도 한다"
+     ],
+     [
+      "성장판 골절(Salter-Harris)",
+      "골절선이 성장판을 지남",
+      "성장 장애 위험 — 따로 판단"
+     ]
+    ],
+    "note": "표준 해부학 · 정형외과 서술 — 전공 교과서 미대조(textbook_check: unavailable)."
+   }
+  ],
+  "pitfalls": [
+   {
+    "contrast": "융기 vs 생나무 — 둘 다 「불완전 골절」이면 같은 처치?",
+    "point": "융기 골절은 압박 쪽 피질만 접히고 장력 쪽 피질 · 골막이 온전해 맞물린 안정 골절이다. 생나무 골절은 장력 쪽 피질이 끊기고 압박 쪽이 휘어, 휜 각이 남거나 진행할 수 있다 — 끊긴 피질이 있느냐가 안정성을 가른다.",
+    "exception": "",
+    "cites": ""
+   },
+   {
+    "contrast": "아이의 손목 염좌?",
+    "point": "성인은 같은 힘에 인대가 늘어나지만, 아이는 연골인 성장판이 둘레 인대 · 관절주머니보다 약해 성장판이 먼저 벌어진다. X선이 정상이어도 성장판 위 압통이 뚜렷하면 Salter-Harris I 형을 먼저 생각한다.",
+    "exception": "",
+    "cites": ""
+   },
+   {
+    "contrast": "소아 골절의 각형성은 모두 바로잡아야 한다?",
+    "point": "아이의 뼈는 골막에서 새 뼈를 만들고 성장판에서 길이를 늘리며 모양을 고친다. 성장판에 가깝고 관절이 움직이는 방향의 각형성은 자라며 상당히 고쳐지지만, 회전 변형과 성장판을 가로지른 손상은 저절로 고쳐지지 않는다.",
+    "exception": "",
+    "cites": ""
+   }
+  ],
+  "diagramNotes": [],
+  "criteria": [],
+  "sources": [
+   {
+    "id": "harrison-22",
+    "org": "McGraw Hill",
+    "title": "Harrison's Principles of Internal Medicine, 22nd ed. — Chapter 421: Bone and Mineral Metabolism in Health and Disease",
+    "kind": "textbook",
+    "citation": "Loscalzo J, Fauci AS, Kasper DL, et al (eds). Harrison's Principles of Internal Medicine, 22e. 421장 p.3259–3271",
+    "checked": "본문 대조(드라이브 문서 H22_421) — p.3259 피질골이 긴뼈의 원통 껍질, 해면골이 안을 받침, 조골세포 전구는 골막 · 골수 · 성장판 끝의 비대 연골세포에서 옴; p.3260 성장기 뼈는 석회화 연골을 바꾸는 연골내 골화로 자람; p.3261 길이 성장은 성장판의 연골세포 증식 · 연골내 골화, 굵기 성장은 골막 쪽 형성과 골내막 쪽 흡수, 영아기와 성인 수복기의 새 뼈는 세포가 많고 콜라겐 다발이 엉킨 엮은뼈(woven bone). 소아 골절의 역학(소성 변형 · 융기 · 생나무)과 성장판의 상대적 약함은 해리슨이 다루지 않아 대조하지 못했다",
+    "doi": "",
+    "pmid": "",
+    "verified": "text",
+    "year": "2025",
+    "checkedAt": "2026-11-29",
+    "url": ""
+   }
+  ],
+  "checks": [
+   {
+    "q": "같은 손 짚음 손상이 성인에서는 완전 골절, 아이에서는 융기 골절이 되는 구조적 이유는?",
+    "a": "소아 피질은 탄성이 크고 두꺼운 골막이 겉을 붙잡아, 골간단의 얇은 피질이 끊기지 않고 접히며 힘을 흡수한다."
+   },
+   {
+    "q": "아이가 손목을 다쳤는데 X선이 정상이고 성장판 위 압통이 있다. 무엇을 먼저 생각하고 왜인가?",
+    "a": "Salter-Harris I 형 — 연골인 성장판이 둘레 인대보다 약해 인대가 늘어나기 전에 성장판이 벌어지고, 벌어짐이 없으면 X선에 보이지 않는다."
+   },
+   {
+    "q": "융기 골절과 생나무 골절의 안정성을 가르는 것은?",
+    "a": "장력 쪽 피질이 끊겼는가 — 융기는 온전해 맞물려 있고, 생나무는 끊겨 각형성이 남거나 진행할 수 있다."
+   }
+  ],
+  "variants": [
+   {
+    "id": "cn.anat.pediatric-bone.periosteum-physis-fracture-pattern#v1",
+    "context": "같은 기전, 다른 겉모습 — X선이 정상인 아이의 손목 손상",
+    "stem": "10세 남자아이가 축구를 하다 오른손을 짚고 넘어져 손목이 아프다고 2시간 뒤 왔다. 손목이 약간 부어 있고 원위 요골 성장판 바로 위를 누르면 아파하며, 해부학적 코담배갑 압통은 없다. 손목 앞뒤 · 옆 X선은 정상이고 성장판 넓이도 반대쪽과 같다. 가장 가능성 높은 손상은?",
+    "options": [
+     "손목 인대 염좌",
+     "원위 요골 융기 골절",
+     "원위 요골 생나무 골절",
+     "Salter-Harris I 형 원위 요골 골절",
+     "주상골 허리 골절"
+    ],
+    "answer": 4,
+    "explanation": "아이의 성장판은 연골이라 둘레 인대 · 관절주머니보다 약해, 같은 힘에 인대가 늘어나기 전에 성장판이 벌어진다. 벌어짐이 크지 않으면 X선이 정상이므로 성장판 위의 국소 압통이 Salter-Harris I 형의 단서다. 융기 · 생나무 골절은 X선에 피질 융기 · 단절이 보여야 하고, 코담배갑 압통이 없어 주상골 골절 가능성은 낮다. 인대 염좌는 아이에서 성장판 손상을 배제한 뒤에 붙이는 진단이다.",
+    "of": "",
+    "changed": "",
+    "flip": false
+   }
+  ],
+  "figures": [],
+  "diagramTitle": "",
+  "geo": null,
+  "steps": [],
+  "questions": [],
+  "hasErrors": false
+ },
  "cn.biochem.catecholamine-tumor.metanephrine-leak": {
   "id": "cn.biochem.catecholamine-tumor.metanephrine-leak",
   "title": "카테콜아민 종양 — 호르몬은 들쭉날쭉, 대사물은 꾸준히",
@@ -47751,6 +48017,274 @@ window.MEDKOS_CONCEPTS = {
   "questions": [
    "kmle-2026-1762"
   ],
+  "hasErrors": false
+ },
+ "cn.embryo.vitelline-duct.meckel-heterotopic-mucosa": {
+  "id": "cn.embryo.vitelline-duct.meckel-heterotopic-mucosa",
+  "title": "난황관 잔류 — 남은 위점막이 회장을 헐게 한다",
+  "objective": "배꼽창자관(난황관)이 닫히지 않고 남는 정도에 따라 메켈 게실 · 배꼽창자 누공 · 섬유띠가 생기는 발생 기전과, 게실 안 이소성 위점막이 통증 없는 출혈과 과테크네튬산염 섭취를 만드는 이유를 설명한다",
+  "objectiveKind": "기전",
+  "condition": "배꼽창자관(난황관) 잔류 — 메켈 게실(Meckel diverticulum)의 발생",
+  "topic": "Embryology",
+  "seeAlso": [
+   "Pediatrics",
+   "General Surgery",
+   "Gastroenterology"
+  ],
+  "version": 1,
+  "updated": "2026-11-29",
+  "reviewStatus": "unreviewed",
+  "hash": "b2755e0aabb83c1f",
+  "summary": [
+   "결론: 메켈 게실은 닫히지 않은 배꼽창자관(난황관)의 회장 쪽 끝이 남은 참게실이고, 그 안의 위점막이 출혈을 만든다.",
+   "시험 단서: 2세 안팎의 통증 없는 다량 혈변, 배꼽의 장 내용물 누출, 원인 모를 소장 폐색 — vitelline duct remnant.",
+   "왜: 게실 벽의 이소성 위점막이 산을 내 옆 회장 점막에 궤양을 만들고, 이 위점막이 과테크네튬산염을 모은다.",
+   "관이 다 열려 있으면 배꼽창자 누공, 섬유띠만 남으면 장 꼬임 · 폐색 — 같은 관이 닫힌 정도만 다르다.",
+   "배꼽에서 소변이 나오면 난황관이 아니라 요막관(urachus) 잔류다."
+  ],
+  "slots": [
+   {
+    "kind": "conclusion",
+    "label": "핵심 결론",
+    "text": "메켈 게실은 닫히지 않은 배꼽창자관(난황관)의 회장 쪽 끝이 남은 참게실이고, 그 안의 위점막이 출혈을 만든다.",
+    "raw": "결론:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "메켈 게실은 닫히지 않은 배꼽창자관(난황관)의 회장 쪽 끝이 남은 참게실이고, 그 안의 위점막이 출혈을 만든다."
+      ]
+     }
+    ],
+    "html": "메켈 게실은 닫히지 않은 배꼽창자관(난황관)의 회장 쪽 끝이 남은 참게실이고, 그 안의 위점막이 출혈을 만든다."
+   },
+   {
+    "kind": "cue",
+    "label": "발문 단서",
+    "text": "2세 안팎의 통증 없는 다량 혈변, 배꼽의 장 내용물 누출, 원인 모를 소장 폐색 — vitelline duct remnant.",
+    "raw": "시험 단서:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "2세 안팎의 통증 없는 다량 혈변",
+       "배꼽의 장 내용물 누출",
+       "원인 모를 소장 폐색 — vitelline duct remnant."
+      ]
+     }
+    ],
+    "html": "2세 안팎의 통증 없는 다량 혈변, 배꼽의 장 내용물 누출, 원인 모를 소장 폐색 — vitelline duct remnant."
+   },
+   {
+    "kind": "why",
+    "label": "왜 이 판단인가",
+    "text": "게실 벽의 이소성 위점막이 산을 내 옆 회장 점막에 궤양을 만들고, 이 위점막이 과테크네튬산염을 모은다.",
+    "raw": "왜:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "게실 벽의 이소성 위점막이 산을 내 옆 회장 점막에 궤양을 만들고, 이 위점막이 과테크네튬산염을 모은다."
+      ]
+     }
+    ],
+    "html": "게실 벽의 이소성 위점막이 산을 내 옆 회장 점막에 궤양을 만들고, 이 위점막이 과테크네튬산염을 모은다."
+   },
+   {
+    "kind": "more",
+    "label": "",
+    "text": "관이 다 열려 있으면 배꼽창자 누공, 섬유띠만 남으면 장 꼬임 · 폐색 — 같은 관이 닫힌 정도만 다르다.",
+    "raw": "",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "관이 다 열려 있으면 배꼽창자 누공, 섬유띠만 남으면 장 꼬임 · 폐색 — 같은 관이 닫힌 정도만 다르다."
+      ]
+     }
+    ],
+    "html": "관이 다 열려 있으면 배꼽창자 누공, 섬유띠만 남으면 장 꼬임 · 폐색 — 같은 관이 닫힌 정도만 다르다."
+   },
+   {
+    "kind": "more",
+    "label": "",
+    "text": "배꼽에서 소변이 나오면 난황관이 아니라 요막관(urachus) 잔류다.",
+    "raw": "",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "배꼽에서 소변이 나오면 난황관이 아니라 요막관(urachus) 잔류다."
+      ]
+     }
+    ],
+    "html": "배꼽에서 소변이 나오면 난황관이 아니라 요막관(urachus) 잔류다."
+   }
+  ],
+  "issues": {
+   "none": true,
+   "ref": "대조: 해리슨 22판 51장 p.318 · p.320 — 메켈 게실 출혈의 빈도와 과테크네튬산염 스캔만 대조했고, 배꼽창자관의 발생은 해리슨이 다루지 않는다",
+   "items": []
+  },
+  "layer": "basic",
+  "discipline": "embryology",
+  "roots": [],
+  "rootsNone": "",
+  "rootSupports": [
+   "cn.peds.meckel-diverticulum.pertechnetate-scan"
+  ],
+  "outline": "embryo.systems",
+  "order": 7,
+  "series": [],
+  "examPoints": {},
+  "checklists": [],
+  "sections": [
+   {
+    "title": "정상 — 중장과 난황주머니를 잇는 관",
+    "deep": false,
+    "html": "<p>배아의 중장은 배꼽창자관(난황관, vitelline 또는 omphalomesenteric duct)으로 난황주머니와 이어져 있다. 이 관은 중장 고리의 꼭대기, 곧 뒷날 회장이 될 자리에 붙고 임신 초기에 좁아져 닫힌 뒤 사라진다. 배꼽에는 이 관과 함께 방광 쪽에서 오는 요막(allantois)과 탯줄 혈관이 지나가며, 요막은 닫혀 정중 배꼽인대가 된다.</p>",
+    "issue": false
+   },
+   {
+    "title": "고장 — 관이 닫히지 않은 정도",
+    "deep": false,
+    "html": "<ul>\n<li>회장 쪽 끝만 남으면 메켈 게실이다. 원래 있던 관이므로 장벽의 모든 층을 갖춘 참게실이고, 회장의 장간막 반대쪽에 붙는다.</li>\n<li>관의 안쪽을 덮던 세포는 여러 방향으로 분화할 수 있어 게실 벽에 위점막(가장 흔함)이나 췌장 조직이 이소성으로 자리 잡는다.</li>\n<li>관 전체가 열려 있으면 배꼽창자 누공, 관은 막히고 끈만 남으면 회장과 배꼽을 잇는 섬유띠가 된다 — 표의 모양들은 같은 관이 닫힌 정도만 다르다.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "소견으로 — 산 · 끈 · 위점막",
+    "deep": false,
+    "html": "<ul>\n<li>이소성 위점막의 벽세포가 산을 내면 산을 견디지 못하는 옆 회장 점막이 헐어 궤양이 생긴다. 통증 없이 갑자기 많은 피가 나오는 이유다. 어린아이에서 의미 있는 소장 출혈의 가장 흔한 원인이 메켈 게실이고 나이가 들수록 드물어진다 <sup>[1 51장 p.318]</sup>.</li>\n<li>과테크네튬산염은 위점막의 점액 분비 세포가 받아들인다. 그래서 위 바깥(대개 오른쪽 아랫배)의 섭취가 이소성 위점막을 드러내고, 위점막이 없는 게실은 보이지 않는다.</li>\n<li>섬유띠는 장이 그것을 축으로 꼬이거나 걸려 폐색을 만들고, 게실은 장겹침의 선두점이 되기도 한다 — 이때는 통증 · 구토가 앞선다.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "임상 판단으로 — 이 기전이 가르는 선택",
+    "deep": false,
+    "html": "<ul>\n<li>통증 없는 다량 혈변의 어린아이에서는 99mTc-과테크네튬산염 스캔으로 위점막을 찾는다(특히 젊은 환자) <sup>[1 51장 p.320]</sup> — 대장내시경 · 상부 내시경은 회장의 게실에 닿지 못한다(→ 메켈 게실 정리본).</li>\n<li>배꼽에서 무엇이 새는지(장 내용물 vs 소변)로 난황관과 요막관 잔류를 가른다.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "시험 쟁점 — 충돌·맥락·새 근거",
+    "deep": false,
+    "html": "<ul>\n<li>해당 없음(대조: 해리슨 22판 51장 p.318 · p.320 — 메켈 게실 출혈의 빈도와 과테크네튬산염 스캔만 대조했고, 배꼽창자관의 발생은 해리슨이 다루지 않는다)</li>\n</ul>",
+    "issue": true
+   }
+  ],
+  "tables": [
+   {
+    "title": "배꼽창자관(난황관)이 남는 모양",
+    "columns": [
+     "남은 모양",
+     "어디가 남았나",
+     "드러나는 모습"
+    ],
+    "rows": [
+     [
+      "메켈 게실(Meckel diverticulum)",
+      "회장 쪽 끝만",
+      "통증 없는 출혈 · 게실염 · 장겹침 선두점"
+     ],
+     [
+      "배꼽창자 누공(vitelline fistula)",
+      "회장에서 배꼽까지 전체",
+      "배꼽의 장 내용물 누출"
+     ],
+     [
+      "섬유띠(vitelline ligament)",
+      "관은 막히고 끈만",
+      "띠를 축으로 장 꼬임 · 폐색"
+     ],
+     [
+      "배꼽 낭 · 용종",
+      "배꼽 쪽 일부",
+      "배꼽의 붉은 점막 덩이 · 분비물"
+     ]
+    ],
+    "note": "표준 발생학 서술 — 전공 발생학 교과서 미대조(textbook_check: unavailable)."
+   }
+  ],
+  "pitfalls": [
+   {
+    "contrast": "참게실 vs 가성게실 — 「게실은 점막만 빠져나온 것」?",
+    "point": "대장 게실증은 근육층의 약한 틈으로 점막 · 점막하층만 빠져나온 가성게실이다. 메켈 게실은 원래 있던 관이 남은 것이라 점막 · 근육층 · 장막을 모두 갖춘 참게실이고, 회장의 장간막 반대쪽에 붙는다.",
+    "exception": "",
+    "cites": ""
+   },
+   {
+    "contrast": "출혈하는 자리 = 게실 안?",
+    "point": "산을 내는 것은 게실 안 위점막이지만, 산을 견디지 못해 헐어 피가 나는 것은 그 경계의 회장 점막이다. 그래서 출혈은 통증 없이 갑자기 많다 — 소화성 궤양과 같은 산 손상이 회장에서 일어난다.",
+    "exception": "",
+    "cites": ""
+   },
+   {
+    "contrast": "과테크네튬산염 스캔 음성 = 메켈 게실 없음?",
+    "point": "스캔이 찾는 것은 게실이 아니라 위점막이다. 위점막이 없는 게실(췌장 조직만 있거나 이소성 조직이 없는 것)은 스캔에 보이지 않는다 — 의심이 남으면 직접 본다.",
+    "exception": "출혈하는 메켈 게실은 대개 위점막을 갖고 있어 출혈 환자에서는 스캔이 쓸모 있다.",
+    "cites": ""
+   },
+   {
+    "contrast": "배꼽 누출 — 난황관 vs 요막관",
+    "point": "난황관은 중장과 이어져 배꼽에서 장 내용물(대변 · 점액)이 나오고, 요막관(allantois 의 잔류)은 방광과 이어져 소변이 나온다. 무엇이 나오는지가 어느 관인지를 가른다.",
+    "exception": "",
+    "cites": ""
+   }
+  ],
+  "diagramNotes": [],
+  "criteria": [],
+  "sources": [
+   {
+    "id": "harrison-22",
+    "org": "McGraw Hill",
+    "title": "Harrison's Principles of Internal Medicine, 22nd ed. — Chapter 51: Gastrointestinal Bleeding",
+    "kind": "textbook",
+    "citation": "Loscalzo J, Fauci AS, Kasper DL, et al (eds). Harrison's Principles of Internal Medicine, 22e. 51장(Laine L) p.316–320",
+    "checked": "본문 대조(드라이브 문서 H22_051) — p.318 메켈 게실은 소아에서 의미 있는 소장 출혈의 가장 흔한 원인이고 나이가 들수록 줄어듦; p.320 99mTc-과테크네튬산염 스캔은 메켈 게실(특히 젊은 환자)을 찾는 검사. 배꼽창자관의 발생 · 잔류 모양 · 이소성 점막은 해리슨이 다루지 않아 대조하지 못했다",
+    "doi": "",
+    "pmid": "",
+    "verified": "text",
+    "year": "2025",
+    "checkedAt": "2026-11-29",
+    "url": ""
+   }
+  ],
+  "checks": [
+   {
+    "q": "메켈 게실은 어느 태아 구조가 남은 것이고, 왜 참게실인가?",
+    "a": "중장과 난황주머니를 잇던 배꼽창자관(난황관)의 회장 쪽 끝이다. 원래 있던 관이라 점막 · 근육층 · 장막을 모두 갖춘다."
+   },
+   {
+    "q": "메켈 게실 출혈이 통증 없이 많고, 과테크네튬산염 스캔이 그것을 찾는 이유는?",
+    "a": "게실 안 이소성 위점막이 낸 산이 옆 회장 점막을 헐게 해 궤양 출혈이 나고, 과테크네튬산염은 위점막에 모여 위 바깥의 섭취로 드러난다."
+   },
+   {
+    "q": "배꼽에서 소변이 새면 어느 관의 잔류인가?",
+    "a": "요막관(urachus) — 방광과 이어져 있다. 장 내용물이면 난황관이다."
+   }
+  ],
+  "variants": [
+   {
+    "id": "cn.embryo.vitelline-duct.meckel-heterotopic-mucosa#v1",
+    "context": "같은 기전, 다른 증상 — 배꼽에서 새는 장 내용물",
+    "stem": "A 3-week-old boy is brought to the physician because of a persistent moist discharge from the umbilicus since the umbilical cord separated. The discharge is yellow-brown and has a fecal odor. He is feeding well and gaining weight. Examination shows a small red granular lesion at the umbilicus with a tiny central opening from which the discharge can be expressed. Failure of obliteration of which of the following embryologic structures most likely explains these findings?",
+    "options": [
+     "Allantois",
+     "Ductus venosus",
+     "Left umbilical vein",
+     "Umbilical arteries",
+     "Vitelline duct"
+    ],
+    "answer": 5,
+    "explanation": "The vitelline (omphalomesenteric) duct connects the midgut with the yolk sac and normally obliterates early in gestation. If the whole duct stays patent, the ileum opens onto the umbilicus as a vitelline fistula and fecal material drains from it; if only the ileal end persists, the result is a Meckel diverticulum. A patent allantois (urachus) connects the bladder to the umbilicus and drains urine, not stool. The ductus venosus, umbilical vein, and umbilical arteries are vascular remnants and do not drain intestinal content.",
+    "of": "",
+    "changed": "",
+    "flip": false
+   }
+  ],
+  "figures": [],
+  "diagramTitle": "",
+  "geo": null,
+  "steps": [],
+  "questions": [],
   "hasErrors": false
  },
  "cn.em.ards.lung-protective-ventilation": {
@@ -141413,7 +141947,7 @@ window.MEDKOS_CONCEPTS = {
   "version": 1,
   "updated": "2026-11-29",
   "reviewStatus": "unreviewed",
-  "hash": "41ff89377ba0bbcc",
+  "hash": "29d8fa26c71abd8e",
   "summary": [
    "결론: 10대의 대퇴골 원위 · 경골 근위 골간단에 골 파괴와 골 형성이 섞이고 햇살 모양 골막 반응 · 코드만 삼각이 보이면 골육종이다.",
    "시험 단서: 밤에도 깨는 통증 · 부기, 단단한 종괴, 알칼리인산분해효소 상승, 열 · 염증 수치 정상 — sunburst, Codman triangle.",
@@ -146948,9 +147482,9 @@ window.MEDKOS_CONCEPTS = {
    "Emergency Medicine"
   ],
   "version": 3,
-  "updated": "2026-10-08",
+  "updated": "2026-11-29",
   "reviewStatus": "unreviewed",
-  "hash": "9b5d855ad7a5d677",
+  "hash": "146c50f03f1a4e92",
   "summary": [
    "결론: 전위·각형성·성장판 침범 없는 소아 원위 요골 융기 골절은 정복 없이 제거 가능한 부목 약 3주.",
    "시험 단서: 손 짚고 넘어진(FOOSH) 소아 + 한쪽 피질 융기·골간단 경화선, 반대쪽 피질 연속(torus/buckle fracture).",
@@ -147039,7 +147573,9 @@ window.MEDKOS_CONCEPTS = {
   "issues": null,
   "layer": "clinical",
   "discipline": "",
-  "roots": [],
+  "roots": [
+   "cn.anat.pediatric-bone.periosteum-physis-fracture-pattern"
+  ],
   "rootsNone": "",
   "rootSupports": [],
   "outline": "ortho.pediatric",
@@ -162712,9 +163248,9 @@ window.MEDKOS_CONCEPTS = {
    "Gastroenterology"
   ],
   "version": 1,
-  "updated": "2026-11-26",
+  "updated": "2026-11-29",
   "reviewStatus": "unreviewed",
-  "hash": "ea4fa481e9e7b242",
+  "hash": "e87dc46d8330a0b4",
   "summary": [
    "결론: 2세 안팎 아이의 통증 없는 다량 검붉은 혈변 + 빈혈이면 메켈 게실 — 99mTc-과테크네튬산염 스캔(Meckel scan)으로 찾는다.",
    "시험 단서: 배가 부드럽고 덩이·구토·발작적 울음이 없음, 토혈 없음·BUN 정상, 초음파에 장겹침 없음 — painless hematochezia in a toddler.",
@@ -162792,7 +163328,9 @@ window.MEDKOS_CONCEPTS = {
   },
   "layer": "clinical",
   "discipline": "",
-  "roots": [],
+  "roots": [
+   "cn.embryo.vitelline-duct.meckel-heterotopic-mucosa"
+  ],
   "rootsNone": "",
   "rootSupports": [],
   "outline": "peds.gi",

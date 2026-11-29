@@ -4,9 +4,10 @@ type: concept
 topic: Pediatrics
 see_also: [General Surgery, Gastroenterology]
 date: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 version: 1
 outline: peds.gi          # 기본틀 슬롯 — 소아 소화기(해리슨이 다루지 않는 손 슬롯 · 해리슨 22판 51장으로 성인 위장관 출혈 서술을 함께 대조)
+roots: [cn.embryo.vitelline-duct.meckel-heterotopic-mucosa]
 confidence: medium
 review_status: unreviewed
 note_form: 2
