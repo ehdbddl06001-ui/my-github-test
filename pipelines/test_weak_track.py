@@ -221,6 +221,17 @@ class StatsAndLint(unittest.TestCase):
     def test_repo_config_valid(self):
         self.assertEqual(W.check(), [])
 
+    def test_two_exams_combined_and_newest_counts_more(self):
+        cfg = W.load_weights()
+        ids = [s["id"] for s in cfg["sources"]]
+        self.assertEqual(ids[-1], "imjp-2026-2")                                  # 최신 시험이 마지막(날짜 기준)
+        sw = {s["id"]: s["weight"] for s in cfg["sources"]}
+        self.assertGreater(sw["imjp-2026-2"], sw["imjp-2026-1"])                   # 사용자: 최신에 더
+        bad = dict(cfg, topics=dict(cfg["topics"]))
+        k = next(iter(bad["topics"]))
+        bad["topics"][k] = dict(bad["topics"][k], n=float(bad["topics"][k]["n"]) + 5)
+        self.assertTrue(any("Σ 시험 weight" in e for e in W.combined_findings(bad)))
+
     def test_question_findings(self):
         ok_id = sorted(W.known_point_ids())[0]
         self.assertEqual(W.question_findings({"track": "weak", "weak_point": ok_id}), [])

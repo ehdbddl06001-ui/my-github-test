@@ -5,29 +5,29 @@ window.MEDKOS_WEIGHTS = {
   "base": 0.6
  },
  "topics": {
-  "Infectious Disease": 1.31,
-  "Cardiology": 1.26,
-  "Medical Law": 1.15,
-  "Allergy": 1.17,
-  "Nephrology": 1.15,
+  "Infectious Disease": 1.24,
+  "Allergy": 1.14,
+  "Cardiology": 1.2,
+  "Medical Law": 1.1,
+  "Nephrology": 1.11,
   "Urology": 1.09,
-  "Gastroenterology": 1.02,
+  "General Surgery": 1.02,
+  "Gastroenterology": 1.0,
   "Emergency Medicine": 1.07,
-  "Pulmonology": 1.0,
   "Other": 1.1,
   "Ophthalmology": 1.06,
-  "Orthopedics": 1.24,
-  "General Surgery": 0.92,
-  "Neurology": 1.0,
-  "Rheumatology": 1.06,
-  "Preventive Medicine": 0.93,
-  "Pediatrics": 0.9,
-  "Psychiatry": 0.86,
+  "Orthopedics": 1.23,
+  "Pediatrics": 0.96,
+  "Pulmonology": 0.99,
+  "Neurology": 1.01,
+  "Psychiatry": 0.93,
+  "Rheumatology": 1.04,
   "Endocrinology": 0.99,
-  "Dermatology": 0.74,
-  "Otorhinolaryngology": 0.84,
-  "Hematology": 0.84,
-  "Obstetrics & Gynecology": 0.7
+  "Preventive Medicine": 0.85,
+  "Dermatology": 0.76,
+  "Otorhinolaryngology": 0.85,
+  "Hematology": 0.86,
+  "Obstetrics & Gynecology": 0.74
  },
  "targets": {
   "치료": 1.11,
@@ -50,96 +50,96 @@ window.MEDKOS_WEIGHTS = {
   "date": "2026-11-27",
   "topics": {
    "Infectious Disease": [
-    14,
-    10
-   ],
-   "Cardiology": [
-    20,
-    12
-   ],
-   "Medical Law": [
-    19,
-    11
+    20.75,
+    13.19
    ],
    "Allergy": [
-    4,
-    3
+    5.92,
+    3.91
+   ],
+   "Cardiology": [
+    29.63,
+    16.55
+   ],
+   "Medical Law": [
+    29,
+    15.64
    ],
    "Nephrology": [
-    16,
-    9
+    23.7,
+    12.64
    ],
    "Urology": [
-    3,
-    2
-   ],
-   "Gastroenterology": [
-    24,
-    12
-   ],
-   "Emergency Medicine": [
-    10,
-    5
-   ],
-   "Pulmonology": [
-    24,
-    11
-   ],
-   "Other": [
-    2,
-    1
-   ],
-   "Ophthalmology": [
-    2,
-    1
-   ],
-   "Orthopedics": [
-    2,
-    1
+    4.15,
+    2.62
    ],
    "General Surgery": [
-    25,
-    11
+    41,
+    21.02
    ],
-   "Neurology": [
-    7,
-    3
+   "Gastroenterology": [
+    35.56,
+    17.46
    ],
-   "Rheumatology": [
-    5,
-    2
+   "Emergency Medicine": [
+    13.84,
+    7.04
    ],
-   "Preventive Medicine": [
-    19,
-    8
+   "Other": [
+    2.77,
+    1.41
+   ],
+   "Ophthalmology": [
+    2.77,
+    1.41
+   ],
+   "Orthopedics": [
+    2.77,
+    1.41
    ],
    "Pediatrics": [
-    31,
-    13
+    48.5,
+    22.84
+   ],
+   "Pulmonology": [
+    35.56,
+    16.46
+   ],
+   "Neurology": [
+    9.69,
+    4.43
    ],
    "Psychiatry": [
-    25,
-    10
+    37.5,
+    17.23
+   ],
+   "Rheumatology": [
+    7.41,
+    3.14
    ],
    "Endocrinology": [
-    20,
-    7
+    29.63,
+    11.55
+   ],
+   "Preventive Medicine": [
+    29,
+    11.02
    ],
    "Dermatology": [
-    2,
-    0
+    2.77,
+    0.41
    ],
    "Otorhinolaryngology": [
-    2,
-    0
+    2.77,
+    0.41
    ],
    "Hematology": [
-    9,
-    1
+    13.34,
+    3.05
    ],
    "Obstetrics & Gynecology": [
-    35,
-    8
+    52,
+    15.16
    ]
   },
   "targets": {

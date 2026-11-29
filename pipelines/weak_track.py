@@ -437,6 +437,7 @@ def check() -> list[str]:
         for k, v in (cfg.get(sec) or {}).items():
             if not lo <= float(v["weight"]) <= hi:
                 errs.append(f"{sec}.{k} 가중치 {v['weight']} 가 clip 밖")
+    errs += combined_findings(cfg)
     ids = Counter(p["id"] for p in load_points())
     errs += [f"판단 지점 id 중복: {i}" for i, n in ids.items() if n > 1]
     for p in load_points():
@@ -446,6 +447,28 @@ def check() -> list[str]:
     for i in used_points():
         if i not in ids:
             errs.append(f"문항의 weak_point {i} 가 판단 지점 목록에 없다")
+    return errs
+
+
+def combined_findings(cfg: dict) -> list[str]:
+    """시험이 여럿일 때(2026-11-29 1학기 추가) — topics 의 n · wrong 이 Σ 시험 weight × 몫(s1 · s2 …)과 같고,
+    weight 가 그 합으로 낸 값(_shrunk)과 같은지. 몫이 없는 과목만 있으면(시험 하나) 건너뛴다."""
+    errs: list[str] = []
+    sw = {str(s.get("id", "")): float(s.get("weight", 1.0)) for s in cfg.get("sources") or []}
+    keys = {"s1": sw.get("imjp-2026-1"), "s2": sw.get("imjp-2026-2")}
+    topics = cfg.get("topics") or {}
+    if not any(k in v for v in topics.values() for k in keys):
+        return errs
+    for k, v in topics.items():
+        for i, f in enumerate(("n", "wrong")):
+            want = sum((keys[s] or 0.0) * float(v[s][i]) for s in keys if s in v)
+            if abs(want - float(v[f])) > 0.02:
+                errs.append(f"topics.{k}.{f} {v[f]} ≠ Σ 시험 weight × 몫 {want:.2f}")
+    lo, hi = cfg.get("clip") or (0.5, 2.0)
+    redo = _shrunk({k: [float(v["n"]), float(v["wrong"])] for k, v in topics.items()}, float(cfg.get("shrink_m", 10)), lo, hi)
+    for k, v in topics.items():
+        if abs(redo[k] - float(v["weight"])) > 0.011:
+            errs.append(f"topics.{k}.weight {v['weight']} ≠ 합친 숫자로 낸 값 {redo[k]}")
     return errs
 
 
