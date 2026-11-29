@@ -620,6 +620,11 @@ class Fixes1123(unittest.TestCase):
         learn, ink = self.learn, self.ink
         self.assertIn("function quizOptions(c, i)", learn)
         self.assertIn("if (f2 && c.checks.length >= 2) return quizHtml(c);", learn)
+        qz = learn[learn.index("function quizOptions"):learn.index("function checksHtml")]
+        # 2026-11-30 — 같은 정리본의 다른 답은 보기로 쓰지 않는다(질문마다 보기 묶음이 같아 지우기로 풀렸다). 함정 보기 d 가 먼저
+        self.assertIn("c.checks.forEach((k) => { seen[String(k.a)] = 1; });", qz)
+        self.assertNotIn("own.push", qz)
+        self.assertLess(qz.index("c.checks[i].d"), qz.index("Object.keys(CONCEPTS)"))
         self.assertNotIn("Math.random", learn[learn.index("function quizOptions"):learn.index("function checksHtml")])   # 보기 순서는 정해져 있다
         self.assertIn('const CHECKS_KEY = "30초 구술 체크 — 소리 내어 답해 보고 ";', learn)       # 옛 절 이름 — 전에 쓴 필기가 남는다
         self.assertIn('const bk = el.getAttribute("data-bk");', ink)

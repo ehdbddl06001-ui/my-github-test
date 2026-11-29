@@ -149,7 +149,9 @@ def build() -> tuple[dict, list[str]]:
             "criteria": [{k: (str(v) if not isinstance(v, list) else [str(x) for x in v]) for k, v in cr.items()}
                          for cr in c.get("criteria") or [] if isinstance(cr, dict)],
             "sources": [_source(s) for s in c.get("sources") or [] if isinstance(s, dict)],
-            "checks": [{"q": str(k.get("q", "")), "a": str(k.get("a", ""))} for k in c.get("checks") or [] if isinstance(k, dict)],
+            "checks": [dict({"q": str(k.get("q", "")), "a": str(k.get("a", ""))},
+                            **({"d": [str(x) for x in k["d"]]} if isinstance(k.get("d"), list) and k["d"] else {}))
+                       for k in c.get("checks") or [] if isinstance(k, dict)],
             "variants": [_variant(cid, v) for v in c.get("variants") or [] if isinstance(v, dict)],
             "figures": [_figure(f) for f in c.get("figures") or [] if isinstance(f, dict) and _figure(f)],
             "diagramTitle": str((spec or {}).get("title", "")),

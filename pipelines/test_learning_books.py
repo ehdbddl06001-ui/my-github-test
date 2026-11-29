@@ -354,6 +354,16 @@ class ConceptContract(unittest.TestCase):
         c["tables"] = []
         c["pitfalls"] = [{"contrast": "a", "point": "학습자가 기준을 몰라서 골랐다"}]
         self.assertTrue(any("추측" in e for e in C.validate_concept(c)))
+        # 30초 퀴즈 함정 보기 d(2026-11-30) — 1~3개, 서로 다르고, 이 정리본의 다른 답과 겹치지 않는다
+        c["pitfalls"] = []
+        c["checks"] = [{"q": "가?", "a": "나", "d": ["다", "라", "마"]}, {"q": "바?", "a": "사"}]
+        self.assertFalse([e for e in C.validate_concept(c) if "checks[" in e])
+        c["checks"][0]["d"] = ["다", "사"]
+        self.assertTrue(any("checks[1].d 에 겹치는" in e for e in C.validate_concept(c)))
+        c["checks"][0]["d"] = ["다", "다"]
+        self.assertTrue(any("checks[1].d 에 겹치는" in e for e in C.validate_concept(c)))
+        c["checks"][0]["d"] = list("다라마바")
+        self.assertTrue(any("checks[1].d 는 글자 1~3개" in e for e in C.validate_concept(c)))
 
     def test_citation_dagger_marks_unverified(self):
         meta = {"sources": [{"id": "a", "verified": "text"}, {"id": "b", "verified": "abstract"}]}
@@ -1620,7 +1630,10 @@ class QueueWeightsBackfillVerify(unittest.TestCase):
         self.assertEqual(kinds(dict(dup, summary=["결론: 혈관확장제는 베타차단제 뒤에만 더한다."])), [])
         self.assertEqual(kinds(dict(dup, summary=["결론: 짧은 말."], _body="## 판단 — 왜\n- 짧은 말.\n")), [])   # 짧은 구절은 견주지 않는다
         # 넷 모두 [WARN] — 게시 · 시험 관문이 쓰는 기준(blocking)을 통과한다
-        allw = W(dict(dup, _body=dup["_body"] + "가" * 3300, diagram_notes=list("12345"), variants=[]))
+        self.assertEqual(kinds(dict(ok, checks=[{"q": "가", "a": "나"}, {"q": "다", "a": "라", "d": ["마"]}])), ["함정 보기 없음"])
+        self.assertEqual(kinds(dict(ok, checks=[{"q": "가", "a": "나"}])), [])           # 질문 하나면 퀴즈가 아니다
+        allw = W(dict(dup, _body=dup["_body"] + "가" * 3300, diagram_notes=list("12345"), variants=[],
+                      checks=[{"q": "가", "a": "나"}, {"q": "다", "a": "라"}]))
         self.assertEqual(sorted(C.polish_kind(x) for x in allw), sorted(C.POLISH_KINDS))
         self.assertTrue(all(x.startswith("[WARN] ") for x in allw))
         self.assertEqual(ex.blocking([f"a.md: {x}" for x in allw]), [])

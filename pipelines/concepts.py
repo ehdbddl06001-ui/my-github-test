@@ -411,6 +411,15 @@ def validate_concept(meta: dict[str, Any], path: Path | None = None) -> list[str
     for i, ck in enumerate(meta.get("checks") or [], 1):
         if not isinstance(ck, dict) or not str(ck.get("q", "")).strip() or not str(ck.get("a", "")).strip():
             errs.append(f"checks[{i}] 는 {{q, a}}")
+            continue
+        # d = 30초 퀴즈의 함정 보기(2026-11-30) — 그 질문에 그럴듯하지만 틀린 답. 다른 질문의 답을 옮겨 적지 않는다(지우기로 맞힌다)
+        if "d" in ck:
+            ds = ck.get("d")
+            sib = {str(k.get("a", "")).strip() for k in meta.get("checks") or [] if isinstance(k, dict)}
+            if not isinstance(ds, list) or not 1 <= len(ds) <= 3 or not all(isinstance(x, str) and x.strip() for x in ds):
+                errs.append(f"checks[{i}].d 는 글자 1~3개 목록(함정 보기)")
+            elif len({x.strip() for x in ds}) != len(ds) or sib & {x.strip() for x in ds}:
+                errs.append(f"checks[{i}].d 에 겹치는 보기가 있다 — 서로 다르고, 이 정리본 어느 질문의 답(a)과도 달라야 한다")
     vids = set()
     for i, v in enumerate(meta.get("variants") or [], 1):
         if not isinstance(v, dict):
@@ -489,7 +498,7 @@ POLISH_BODY = 3200      # 본문 글자 수 상한. 「본문」 = frontmatter �
 POLISH_NOTES = 4        # diagram_notes 항목 수 상한
 POLISH_DUP = 0.7        # summary 한 문장의 글자 2개 묶음 가운데 이 비율 이상이 `## 판단` 절의 한 문장에 그대로 있으면 되풀이
 POLISH_DUP_MIN = 15     # 다듬은 길이가 이보다 짧은 문장은 견주지 않는다(짧은 구절의 우연한 겹침)
-POLISH_KINDS = ("분량", "도식 설명", "중복", "변형 없음")
+POLISH_KINDS = ("분량", "도식 설명", "중복", "변형 없음", "함정 보기 없음")
 _ANY_CITE_RE = re.compile(r"\[\[[^\]]*\]\]")
 _SUMMARY_LEAD_RE = re.compile(r"^(?:결론|시험 단서|왜)\s*:\s*")
 
@@ -561,6 +570,11 @@ def polish_warnings(meta: dict[str, Any]) -> list[str]:
     if not [v for v in meta.get("variants") or [] if isinstance(v, dict)]:
         w.append("[WARN] 변형 없음: variants 가 하나도 없다 — 다시 풀어 볼 핵심 변형 문항을 1개 이상 둔다"
                  "(오답에서 나온 정리본은 틀린 문항마다 2개)")
+    cks = [k for k in meta.get("checks") or [] if isinstance(k, dict)]
+    bare = [i for i, k in enumerate(cks, 1) if not k.get("d")]
+    if len(cks) >= 2 and bare:
+        w.append(f"[WARN] 함정 보기 없음: checks {', '.join(map(str, bare))}번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 "
+                 f"보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다")
     return w
 
 
