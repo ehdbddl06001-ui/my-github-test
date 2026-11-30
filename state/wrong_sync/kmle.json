@@ -2036,8 +2036,29 @@
    "date": "2026-11-30",
    "device": "pc-haprn5",
    "note": ""
+  },
+  "kmle-2026-2064": {
+   "id": "kmle-2026-2064",
+   "exam": "kmle",
+   "subject": "Psychiatry",
+   "step": "",
+   "type": "A Year of Pains in Many Places with Normal Tests at Several Clinics and Hours Spent Each Day Recording Symptoms in a Woman in Her Mid-forties",
+   "style": "",
+   "modality": "",
+   "question": "가장 가능성이 높은 진단은?",
+   "chosen": 0,
+   "chosenText": "질병불안장애",
+   "answer": 2,
+   "answerText": "신체증상장애",
+   "coreNote": "",
+   "differ": "",
+   "decision": "1년 넘게 여러 부위의 괴로운 신체 증상이 있고, 검사가 정상이어도 증상에 대한 과도한 생각·불안·시간 소모로 일을 쉬고 있다. 신체 증상이 중심이라 질병불안장애가 아니라 신체증상장애다.",
+   "source": "KMLE 2026 / Claude",
+   "date": "2026-11-30",
+   "device": "pc-haprn5",
+   "note": ""
   }
  },
  "removed": {},
- "updated": "2026-11-30T00:23:44.741Z"
+ "updated": "2026-11-30T01:40:13.430Z"
 }
