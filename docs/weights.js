@@ -5,7 +5,7 @@ window.MEDKOS_WEIGHTS = {
   "base": 0.6
  },
  "topics": {
-  "Infectious Disease": 1.2,
+  "Infectious Disease": 1.19,
   "Allergy": 1.14,
   "Cardiology": 1.21,
   "Medical Law": 1.06,
@@ -22,19 +22,19 @@ window.MEDKOS_WEIGHTS = {
   "Neurology": 1.05,
   "Psychiatry": 0.95,
   "Rheumatology": 1.04,
-  "Endocrinology": 1.01,
+  "Endocrinology": 1.0,
   "Preventive Medicine": 0.88,
-  "Dermatology": 0.76,
+  "Dermatology": 0.75,
   "Otorhinolaryngology": 0.85,
-  "Hematology": 0.86,
+  "Hematology": 0.9,
   "Obstetrics & Gynecology": 0.74
  },
  "targets": {
   "치료": 1.13,
   "다음 처치": 1.02,
-  "검사 선택": 1.04,
-  "기전": 0.89,
-  "진단": 0.81,
+  "검사 선택": 1.03,
+  "기전": 0.88,
+  "진단": 0.8,
   "예후": 0.93,
   "감별": 1.26,
   "금기": 1.01
@@ -43,8 +43,8 @@ window.MEDKOS_WEIGHTS = {
  "live": {
   "asof": "2026-11-30",
   "exam_factor": 0.966,
-  "medkos_first_attempts": 146,
-  "medkos_wrong": 85
+  "medkos_first_attempts": 147,
+  "medkos_wrong": 86
  },
  "exam": {
   "date": "2026-11-27",
@@ -1047,6 +1047,12 @@ window.MEDKOS_WEIGHTS = {
    0,
    "2026-11-30",
    "2026-11-30T08:35:00.338Z"
+  ],
+  [
+   "imaging-2026-0838",
+   0,
+   "2026-11-30",
+   "2026-11-30T08:35:35.482Z"
   ]
  ]
 };
