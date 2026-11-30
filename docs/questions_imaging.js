@@ -1070,6 +1070,7 @@ window.IMAGING_QUESTIONS = [
    }
   },
   "reviewStatus": "unreviewed",
+  "objective": "cn.heme.ttp.immediate-plasma-exchange",
   "figureImg": {
    "src": "assets/imaging/imaging-2026-0838.jpg",
    "caption": "말초혈액도말 김자 염색 ×400, 파란 화살표는 원 그림의 것 — 출판된 증례 그림 한 컷 그대로 (PMC Open Access Subset, CC BY — 크롭·보정 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
@@ -1477,6 +1478,7 @@ window.IMAGING_QUESTIONS = [
    }
   },
   "reviewStatus": "unreviewed",
+  "objective": "cn.em.tca-overdose.sodium-bicarbonate",
   "figureImg": {
    "src": "assets/imaging/imaging-2026-0835.jpg",
    "caption": "12유도 심전도 종이 기록을 찍은 사진 — 출판된 증례 그림 한 컷 그대로 (PMC Open Access Subset, CC BY — 크롭·보정 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",

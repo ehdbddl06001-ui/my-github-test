@@ -4,8 +4,8 @@ type: concept
 topic: Cardiology
 see_also: [Pulmonology, Emergency Medicine]
 date: 2026-09-23
-updated: 2026-10-13
-version: 2
+updated: 2026-11-30
+version: 3
 outline: h279            # 기본틀 슬롯(content/outline/subjects.yaml) — 해리슨 21판 279장 Deep-Venous Thrombosis and Pulmonary Thromboembolism(순환기내과 책)
 confidence: medium
 review_status: unreviewed
@@ -235,14 +235,6 @@ variants:
     answer: "B"
     explanation: "나이·성별·유발 경위·검사 이름이 달라도 결정적 단서는 같다 — 혈압이 유지되고 젖산이 정상이라 고위험이 아니고, 우심실 기능장애 + 트로포닌 상승이라 중간-고위험이다. 첫 처치는 치료 용량 항응고(콩팥 기능이 정상이라 저분자량 헤파린)와 감시이며, 붕괴하면 구제 혈전용해로 넘어간다. 와파린은 효과가 나기까지 5일 이상 걸리고 초기 응고 경향이 있어 단독으로 시작하지 않는다. 필터는 항응고 금기·재발일 때, 수술적 색전제거는 쇼크에서 혈전용해 금기·실패일 때다."
     kind: application
-figures_wanted:
-- source: PMC_OA
-  shows: 폐색전 CT — 우심실 확장(RV/LV 비)
-  query: '"pulmonary embolism" AND "right ventricular" AND "computed tomography" AND "case report"'
-  caption_terms:
-  - pulmonary embol
-  - right ventric
-  modality: CT
 figures_rejected:
 - asset: PMC-PMC13531219_VisualSummar
   reason: 그림 요약(도식) — CT 사진이 아니다
@@ -250,6 +242,25 @@ figures_rejected:
   reason: 패널이 혈전·폐동맥간 확장만 보여 준다 — 요청 소견인 우심실 확장(RV/LV 비) 단면이 없고 설명에도 RV/LV 계측이 없음
 - asset: PMC-PMC13711138_Figure1
   reason: 연구 흐름도(도식) — CT 사진이 아니고 우심실 확장 단면이 없다
+figures:
+- id: f1
+  file: docs/assets/figures/pmc-pmc13809852_figure3.jpg
+  kind: ct
+  at: 기전에서 소견으로
+  shows: 폐색전증 CT 폐동맥조영 — 좌심실보다 크게 늘어난 우심실(RV/LV 지름 비 > 1.0)
+  look_for:
+  - 노란 측정선 — 우심실 지름 56 mm
+  - 눌려 작아진 좌심실 지름 16 mm
+  label: '「Axial contrast‐enhanced computed tomography pulmonary angiography demonstrating marked right ventricular dilation relative to the left ventricle (RV diameter approximately 56 mm; LV diameter approximately 16 mm), with an increased RV/LV diameter ratio greater than 1.0, consistent with acute right ventricular pressure overload in the setting of pulmonary embolism.」 — Complete Atrioventricular Block: A Rare Presentation of Acute Submassive Pulmonary Embolism'
+  label_basis: published_figure
+  reference: 동료 심사 논문의 그림 설명(저자가 그 소견이라고 쓴 그림)
+  paper: 'Complete Atrioventricular Block: A Rare Presentation of Acute Submassive Pulmonary Embolism. Clinical Case Reports'
+  doi: 10.1002/ccr3.73845
+  credit: 'Complete Atrioventricular Block: A Rare Presentation of Acute Submassive Pulmonary Embolism. Clin Case Rep. 2026 Nov 25;14(11):e73845. doi: 10.1002/ccr3.73845 (CC BY) — FIGURE 3'
+  license: CC BY
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13809852/
+  asset: PMC-PMC13809852_FIGURE3
+  privacy_check: 단일 축상 CT 한 장 — 측정선 숫자 외 환자 이름·등록번호·병원명·얼굴 없음
 ---
 
 ## 판단 — 왜 항응고 + 감시가 먼저인가

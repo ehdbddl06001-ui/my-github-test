@@ -530,6 +530,7 @@ window.KMLE_CONTENT_QUESTIONS = [
   "reviewStatus": "unreviewed",
   "track": "base",
   "objective": "cn.gs.acute-cholecystitis.grade2-early-lc",
+  "qversion": 2,
   "distractors": {
    "C": {
     "tempting": "염증이 심한 중등증이라 먼저 배액해 가라앉힌 뒤 수술하는 편이 안전해 보인다.",
@@ -543,6 +544,13 @@ window.KMLE_CONTENT_QUESTIONS = [
     "answer_first": "지연 수술은 기다리는 동안 재발·합병증이 많고 입원이 길어진다. 72시간 이내·수술 위험이 낮으면 조기 수술이 낫다.",
     "discriminator": "증상 시작부터의 시간과 수술 위험.",
     "when_right": "조기 수술을 할 수 없는 환경이거나 진단이 늦어 염증이 심할 때.",
+    "split": ""
+   },
+   "D": {
+    "tempting": "담석 환자이니 담관에도 돌이 있을 수 있어, 수술 전에 담관을 조영해 확인하고 정리하는 것이 안전해 보인다.",
+    "answer_first": "내시경역행담췌관조영술은 총담관결석 · 담관염 소견이 있을 때 담관을 정리하는 처치다. 이 환자는 담관 확장 · 빌리루빈 상승이 없어 정리할 담관 돌의 근거가 없고, 감염원인 담낭은 조기 담낭절제술로 없앤다.",
+    "discriminator": "총담관 지름 5 mm · 담관 안 돌 없음 · 총빌리루빈 1.0 · ALP 정상.",
+    "when_right": "황달 · 빌리루빈 · ALP 상승과 총담관 확장 또는 담관 안 돌이 보이면 담관을 먼저 정리한 뒤 담낭절제술로 간다.",
     "split": ""
    }
   },

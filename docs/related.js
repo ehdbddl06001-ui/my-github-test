@@ -1,7 +1,7 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/concepts · content/papers  →  `python pipelines/export_related_web.py`로 재생성
 window.MEDKOS_RELATED = {
- "generated": "2026-11-29",
+ "generated": "2026-11-30",
  "concepts": {
   "cn.allergy.anaphylaxis.im-epinephrine-first": [
    {
@@ -22,6 +22,13 @@ window.MEDKOS_RELATED = {
     "term": "pheochromocytoma"
    }
   ],
+  "cn.biochem.ketogenesis.insulin-glucagon-ratio": [
+   {
+    "id": "paper-2026-0710",
+    "how": "t",
+    "term": "ketogenesis"
+   }
+  ],
   "cn.cardio.aortic-dissection.impulse-control-first": [
    {
     "id": "paper-2026-0732",
@@ -38,6 +45,11 @@ window.MEDKOS_RELATED = {
   ],
   "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation": [
    {
+    "id": "paper-2026-1003",
+    "how": "t",
+    "term": "atrial fibrillation"
+   },
+   {
     "id": "paper-2026-0903",
     "how": "t",
     "term": "atrial fibrillation"
@@ -69,17 +81,17 @@ window.MEDKOS_RELATED = {
    },
    {
     "id": "paper-2026-0633",
-    "how": "t",
-    "term": "atrial fibrillation"
-   },
-   {
-    "id": "paper-2026-0608",
     "how": "t",
     "term": "atrial fibrillation"
    }
   ],
   "cn.cardio.atrial-fibrillation.hfref-rate-control-drug": [
    {
+    "id": "paper-2026-1003",
+    "how": "t",
+    "term": "atrial fibrillation"
+   },
+   {
     "id": "paper-2026-0903",
     "how": "t",
     "term": "atrial fibrillation"
@@ -111,11 +123,6 @@ window.MEDKOS_RELATED = {
    },
    {
     "id": "paper-2026-0633",
-    "how": "t",
-    "term": "atrial fibrillation"
-   },
-   {
-    "id": "paper-2026-0608",
     "how": "t",
     "term": "atrial fibrillation"
    }
@@ -420,6 +427,48 @@ window.MEDKOS_RELATED = {
     "term": "pheochromocytoma"
    }
   ],
+  "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism": [
+   {
+    "id": "paper-2026-0964",
+    "how": "t",
+    "term": "sglt2 inhibitor"
+   },
+   {
+    "id": "paper-2026-1005",
+    "how": "t",
+    "term": "sglt2 inhibitor"
+   },
+   {
+    "id": "paper-2026-0845",
+    "how": "t",
+    "term": "sglt2 inhibitor"
+   },
+   {
+    "id": "paper-2026-0799",
+    "how": "t",
+    "term": "sglt2 inhibitor"
+   },
+   {
+    "id": "paper-2026-0710",
+    "how": "t",
+    "term": "sglt2 inhibitor"
+   },
+   {
+    "id": "paper-2026-0595",
+    "how": "t",
+    "term": "sglt2 inhibitor"
+   },
+   {
+    "id": "paper-2026-0214",
+    "how": "t",
+    "term": "sglt2 inhibitor"
+   },
+   {
+    "id": "paper-2026-0198",
+    "how": "t",
+    "term": "sglt2 inhibitor"
+   }
+  ],
   "cn.endo.thyroid-nodule.low-tsh-scan-first": [
    {
     "id": "paper-2026-0521",
@@ -435,6 +484,16 @@ window.MEDKOS_RELATED = {
    }
   ],
   "cn.ent.hearing-loss.conductive-vs-sensorineural": [
+   {
+    "id": "paper-2026-1008",
+    "how": "t",
+    "term": "mixed"
+   },
+   {
+    "id": "paper-2026-1003",
+    "how": "t",
+    "term": "mixed"
+   },
    {
     "id": "paper-2026-0814",
     "how": "t",
@@ -464,16 +523,6 @@ window.MEDKOS_RELATED = {
     "id": "paper-2026-0065",
     "how": "t",
     "term": "mixed"
-   },
-   {
-    "id": "paper-2026-0635",
-    "how": "a",
-    "term": "mixed"
-   },
-   {
-    "id": "paper-2026-0588",
-    "how": "a",
-    "term": "hearing loss"
    }
   ],
   "cn.gi.crohn-disease.distribution-histology-diagnosis": [
@@ -1124,6 +1173,14 @@ window.MEDKOS_RELATED = {
     "cn.rheum.osteoarthritis.exercise-weight-loss-first"
    ]
   },
+  "paper-2026-0198": {
+   "t": "Immunometabolic Effects of SGLT2 Inhibitors on the Th17/Treg Axis: Mechanisms, Evidence, and Implications for Therapeutic Repurposing",
+   "j": "Molecular biology reports",
+   "d": "2026-08-13",
+   "c": [
+    "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism"
+   ]
+  },
   "paper-2026-0203": {
    "t": "Outcomes after initial nonoperative management of undisplaced intracapsular femoral neck fractures: a five-year single-center cohort study with structured literature review",
    "j": "European geriatric medicine",
@@ -1146,6 +1203,14 @@ window.MEDKOS_RELATED = {
    "d": "2026-08-14",
    "c": [
     "cn.ent.adult-neck-mass.malignancy-workup"
+   ]
+  },
+  "paper-2026-0214": {
+   "t": "Discordance between symptomatic, echocardiographic and renal trajectories after SGLT2 inhibitor initiation in heart failure: a landmark analysis of the prospective CaRD registry",
+   "j": "Acta clinica Belgica",
+   "d": "2026-08-15",
+   "c": [
+    "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism"
    ]
   },
   "paper-2026-0222": {
@@ -1536,21 +1601,12 @@ window.MEDKOS_RELATED = {
     "cn.ent.hearing-loss.conductive-vs-sensorineural"
    ]
   },
-  "paper-2026-0588": {
-   "t": "Audiological Profile of Adult Patients Awaiting Kidney and Liver Transplantation",
-   "j": "The journal of international advanced otology",
-   "d": "2026-08-10",
+  "paper-2026-0595": {
+   "t": "SGLT2 Inhibitor Empagliflozin Reduces Circulating Monocyte-Platelet Aggregates: A Pilot Study",
+   "j": "Circulation",
+   "d": "2026-09-15",
    "c": [
-    "cn.ent.hearing-loss.conductive-vs-sensorineural"
-   ]
-  },
-  "paper-2026-0608": {
-   "t": "Left Atrial Appendage Closure or Anticoagulation for Atrial Fibrillation. Reply",
-   "j": "The New England journal of medicine",
-   "d": "2026-09-17",
-   "c": [
-    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
-    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
+    "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism"
    ]
   },
   "paper-2026-0612": {
@@ -1586,14 +1642,6 @@ window.MEDKOS_RELATED = {
     "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
    ]
   },
-  "paper-2026-0635": {
-   "t": "Facilitators and Barriers to Digital Health Technologies for Self-Management in Patients With Chronic Kidney Disease: Systematic Review Based on the Updated CFIR 2.0 Framework",
-   "j": "Journal of medical Internet research",
-   "d": "2026-09-21",
-   "c": [
-    "cn.ent.hearing-loss.conductive-vs-sensorineural"
-   ]
-  },
   "paper-2026-0639": {
    "t": "Comparison of topical 5% permethrin and oral ivermectin for treatment of childhood scabies: a randomized controlled trial",
    "j": "Journal of tropical pediatrics",
@@ -1625,6 +1673,15 @@ window.MEDKOS_RELATED = {
    "d": "2026-09-28",
    "c": [
     "cn.obgyn.gestational-diabetes.insulin-indication"
+   ]
+  },
+  "paper-2026-0710": {
+   "t": "Beyond glucose lowering and ketogenesis: unveiling new cardioprotective mechanisms of SGLT2 inhibitors",
+   "j": "Nature reviews. Cardiology",
+   "d": "2026-10-02",
+   "c": [
+    "cn.biochem.ketogenesis.insulin-glucagon-ratio",
+    "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism"
    ]
   },
   "paper-2026-0714": {
@@ -1725,6 +1782,14 @@ window.MEDKOS_RELATED = {
     "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
    ]
   },
+  "paper-2026-0799": {
+   "t": "Key safety outcomes of SGLT2 inhibitors versus DPP-4 inhibitors in general and vulnerable participants with T2DM: A target trial emulation study",
+   "j": "Diabetic medicine : a journal of the British Diabetic Association",
+   "d": "2026-10-19",
+   "c": [
+    "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism"
+   ]
+  },
   "paper-2026-0814": {
    "t": "Mixed Presentation of Hyperglycemic Hyperosmolar State and Diabetic Ketoacidosis in a Pediatric Patient: a Case Report and Literature Review",
    "j": "Journal of clinical research in pediatric endocrinology",
@@ -1779,6 +1844,14 @@ window.MEDKOS_RELATED = {
    "d": "2026",
    "c": [
     "cn.rheum.osteoarthritis.exercise-weight-loss-first"
+   ]
+  },
+  "paper-2026-0845": {
+   "t": "Using rare coding variants in SLC5A2 to explore the impact of SGLT2 inhibitors on cardiorenal outcomes",
+   "j": "European journal of preventive cardiology",
+   "d": "2026-10-26",
+   "c": [
+    "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism"
    ]
   },
   "paper-2026-0847": {
@@ -1974,7 +2047,8 @@ window.MEDKOS_RELATED = {
    "d": "2026-12-01",
    "c": [
     "cn.cardio.heart-failure.hfref-gdmt-selection",
-    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"
+    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis",
+    "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism"
    ]
   },
   "paper-2026-0977": {
@@ -2039,11 +2113,38 @@ window.MEDKOS_RELATED = {
     "cn.em.shock.type-differentiation-first-step",
     "cn.obgyn.postpartum-hemorrhage.cause-directed-first-step"
    ]
+  },
+  "paper-2026-1003": {
+   "t": "Shared Decision-making in Atrial Fibrillation Anticoagulation Therapy: A Mixed-methods Analysis of Patient Knowledge, Risk Perception, and Treatment Preferences",
+   "j": "Annals of African medicine",
+   "d": "2026-11-30",
+   "c": [
+    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
+    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug",
+    "cn.ent.hearing-loss.conductive-vs-sensorineural"
+   ]
+  },
+  "paper-2026-1005": {
+   "t": "Integrative Ligand-based drug design of SGLT2 inhibitors: exploring chemical space network, scaffold diversity, and predictive modelling using ML-based read-across approach",
+   "j": "Molecular diversity",
+   "d": "2026-11-29",
+   "c": [
+    "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism"
+   ]
+  },
+  "paper-2026-1008": {
+   "t": "Patient Perceptions and Clinical Outcomes of Teledermatology Services: A Mixed Methods Assessment of Satisfaction, Diagnostic Accuracy, and Access Barriers in Rural Communities",
+   "j": "Annals of African medicine",
+   "d": "2026-11-30",
+   "c": [
+    "cn.ent.hearing-loss.conductive-vs-sensorineural"
+   ]
   }
  },
  "titles": {
   "cn.allergy.anaphylaxis.im-epinephrine-first": "아나필락시스 — 첫 약은 근육주사 에피네프린",
   "cn.biochem.catecholamine-tumor.metanephrine-leak": "카테콜아민 종양 — 호르몬은 들쭉날쭉, 대사물은 꾸준히",
+  "cn.biochem.ketogenesis.insulin-glucagon-ratio": "케톤 생성 — 인슐린/글루카곤 비가 스위치다",
   "cn.cardio.aortic-dissection.impulse-control-first": "급성 대동맥박리 — 혈압보다 심박수·수축력을 먼저",
   "cn.cardio.aortic-stenosis.valve-replacement-timing": "대동맥판 협착 — 증상과 박출률이 교체 시점을 정한다",
   "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation": "심방세동 — 뇌졸중 예방은 점수로 항응고제",
@@ -2063,6 +2164,7 @@ window.MEDKOS_RELATED = {
   "cn.endo.hypoglycemia.c-peptide-differential": "고인슐린 저혈당 — C 펩티드가 내인성과 외인성을 가른다",
   "cn.endo.pheochromocytoma.biochemical-diagnosis": "갈색세포종 — 영상보다 메타네프린이 먼저",
   "cn.endo.pheochromocytoma.preoperative-alpha-blockade": "갈색세포종 수술 전 — 알파차단 먼저, 베타는 나중",
+  "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism": "SGLT2 억제제 — 혈당이 낮아도 케톤산증이 온다",
   "cn.endo.thyroid-nodule.low-tsh-scan-first": "갑상선 결절 — TSH 가 낮으면 스캔이 먼저",
   "cn.ent.adult-neck-mass.malignancy-workup": "성인 목덩이 — 악성 위험이면 영상·세침흡인 먼저",
   "cn.ent.hearing-loss.conductive-vs-sensorineural": "난청 — 음차·청력검사로 전음성과 감각신경성 가르기",
