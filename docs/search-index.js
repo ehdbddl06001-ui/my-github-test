@@ -5,13 +5,13 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4476,
+  "total": 4482,
   "byType": {
    "usmle": 300,
    "paper": 1010,
    "kmle": 2032,
+   "imaging": 854,
    "concept": 269,
-   "imaging": 848,
    "ailab": 14,
    "basic": 3
   },
@@ -46,21 +46,21 @@ window.MEDKOS_INDEX = {
    "감염": 38,
    "혈액·종양": 38,
    "내분비": 37,
+   "신경": 37,
    "신장·비뇨기": 37,
-   "신경": 36,
-   "병리·조직학": 33,
-   "외과": 32,
+   "병리·조직학": 34,
+   "외과": 33,
+   "피부과": 31,
    "Pharmacology": 30,
-   "피부과": 30,
    "예방의학·역학": 28,
    "Biochemistry": 26,
    "Microbiology": 25,
    "Immunology": 24,
-   "근골격·류마티스": 22,
+   "근골격·류마티스": 23,
    "약리": 21,
    "Internal Medicine": 20,
    "정신과": 20,
-   "안과": 16,
+   "안과": 17,
    "이비인후과": 14,
    "영상의학": 13,
    "Emergency Medicine": 10,
@@ -82,11 +82,11 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3164,
+   "high": 3170,
    "medium": 1308,
    "low": 4
   },
-  "tagCount": 5139
+  "tagCount": 5141
  },
  "docs": [
   {
@@ -742,6 +742,120 @@ window.MEDKOS_INDEX = {
    "path": "content/kmle/2026/kmle-2026-2053.md",
    "snippet": "64세 남자가 사흘 전부터 숨이 차고 밤에 누우면 기침이 나서 베개 세 개를 받치고 잔다며 왔다. 1년 전 심근경색으로 관상동맥 스텐트를 넣었고, 그 뒤 심장초음파에서 좌심실 박출률이 38 %라고 들었다. 아스피린·아토르바스타틴·라미프릴을 먹고 있으며, 함께 처방받은 베타차단제는 피곤하다며 석 달 전 스스로 끊었다. 지난주 집안 행사로 짠 음식을 많이 먹었다. 가슴 통증은 없다. 앉은 자세에서도 숨이 가쁘고, 목정맥이 턱 밑까",
    "text": "Cardiology Three Nights of Sleeping on Three Pillows with Crackles and Warm Hands in a Man Who Stopped One Heart Pill after a Heart Attack heart-failure acute-decompensation reduced-ejection-fraction KMLE 2026 / Claude 64세 남자가 사흘 전부터 숨이 차고 밤에 누우면 기침이 나서 베개 세 개를 받치고 잔다며 왔다. 1년 전 심근경색으로 관상동맥 스텐트를 넣었고, 그 뒤 심장초음파에서 좌심실 박출률이 38 %라고 들었다. 아스피린·아토르바스타틴·라미프릴을 먹고 있으며, 함께 처방받은 베타차단제는 피곤하다며 석 달 전 스스로 끊었다. 지난주 집안 행사로 짠 음식을 많이 먹었다. 가슴 통증은 없다. 앉은 자세에서도 숨이 가쁘고, 목정맥이 턱 밑까지 부풀어 있으며, 양쪽 폐 아래 2/3에서 거품소리가 들린다. 새로운 심잡음은 없다. 양쪽 정강이에 오목부종이 있고 손발은 따뜻하며 모세혈관 재충혈 시간은 2초 이내이다. 흉부 X선에서 양쪽 폐문 주위 음영과 소량의 양쪽 흉수가 보인다. 심전도는 그림과 같고 트로포닌은 기준치 이내로 변화가 없다. 가장 적절한 치료는? A. 퓨로세마이드 정맥주사 B. 카베딜롤 경구 투여 C. 디곡신 경구 투여 D. 도부타민 정맥주사 E. 스피로노락톤 경구 투여 박출률 감소 심부전 환자의 급성 울혈(누운 기침·목정맥 확장·양쪽 거품소리·부종)이고 손발이 따뜻하고 혈압이 유지되어 있어 고리이뇨제 정맥주사로 울혈을 먼저 푼다. 끊은 베타차단제는 울혈이 풀리고 안정된 뒤 다시 시작한다."
+  },
+  {
+   "id": "imaging-2026-0855",
+   "type": "imaging",
+   "unit": "",
+   "topic": "병리·조직학",
+   "subtopic": "Pathology/basic — zonal distribution of a hepatic drug-metabolizing enzyme",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "histology_ihc",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202340Z_일일영상_2026-12-01_6units_6q_79628464",
+   "confidence": "high",
+   "date": "2026-11-30",
+   "path": "content/imaging/2026/imaging-2026-0855.md",
+   "snippet": "A 63 year old woman undergoes partial hepatectomy for a solitary colorectal cancer metastasis. She has no history of liver disease and drinks no alcohol. Preoperative liver enzyme levels and bilirubin are within normal limits. A section of ",
+   "text": "병리·조직학 Pathology/basic — zonal distribution of a hepatic drug-metabolizing enzyme opendata usmle_style histology_ihc image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202340Z_일일영상_2026-12-01_6units_6q_79628464 A 63 year old woman undergoes partial hepatectomy for a solitary colorectal cancer metastasis. She has no history of liver disease and drinks no alcohol. Preoperative liver enzyme levels and bilirubin are within normal limits. A section of the non tumorous liver is stained by immunohistochemistry with an antibody against a cytochrome P450 enzyme that oxidizes many drugs; brown indicates the enzyme. A photomicrograph is shown. The distribution of staining best explains the location of hepatocyte necrosis after which of the following exposures? A. Acetaminophen overdose B. Yellow fever virus infection C. White phosphorus ingestion D. Acute hepatitis A infection E. Severe preeclampsia with HELLP"
+  },
+  {
+   "id": "imaging-2026-0854",
+   "type": "imaging",
+   "unit": "",
+   "topic": "안과",
+   "subtopic": "Ophthalmology — gradual difficulty reading in an older smoker",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "oct",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202340Z_일일영상_2026-12-01_6units_6q_79628464",
+   "confidence": "high",
+   "date": "2026-11-30",
+   "path": "content/imaging/2026/imaging-2026-0854.md",
+   "snippet": "A 72 year old woman comes to the ophthalmologist because of 1 year of difficulty reading small print and needing brighter light to read. She has no eye pain or sudden loss of vision. She has smoked one pack of cigarettes daily for 40 years.",
+   "text": "안과 Ophthalmology — gradual difficulty reading in an older smoker opendata usmle_style oct image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202340Z_일일영상_2026-12-01_6units_6q_79628464 A 72 year old woman comes to the ophthalmologist because of 1 year of difficulty reading small print and needing brighter light to read. She has no eye pain or sudden loss of vision. She has smoked one pack of cigarettes daily for 40 years. She does not have diabetes mellitus. Best corrected visual acuity is 20/30 in both eyes. Amsler grid testing shows no distortion. Intraocular pressure is normal. Optical coherence tomography of the macula of the right eye is shown. Which of the following is the most likely diagnosis? A. Neovascular age related macular degeneration B. Central serous chorioretinopathy C. Diabetic macular edema D. Full thickness macular hole E. Nonexudative age related macular degeneration"
+  },
+  {
+   "id": "imaging-2026-0853",
+   "type": "imaging",
+   "unit": "",
+   "topic": "피부과",
+   "subtopic": "Dermatology — enlarging dark spot on the upper back",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "clinical_photo",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202340Z_일일영상_2026-12-01_6units_6q_79628464",
+   "confidence": "high",
+   "date": "2026-11-30",
+   "path": "content/imaging/2026/imaging-2026-0853.md",
+   "snippet": "A 50 year old man comes to the physician because his wife noticed a dark spot on his upper back that has enlarged over the past 6 months. He works as a roofer. He has no personal or family history of skin cancer. The lesion is not itchy and",
+   "text": "피부과 Dermatology — enlarging dark spot on the upper back opendata usmle_style clinical_photo image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202340Z_일일영상_2026-12-01_6units_6q_79628464 A 50 year old man comes to the physician because his wife noticed a dark spot on his upper back that has enlarged over the past 6 months. He works as a roofer. He has no personal or family history of skin cancer. The lesion is not itchy and has never bled. It measures 2.1 x 1.4 cm. There is no regional lymphadenopathy. A photograph of the lesion is shown. An excisional biopsy is performed. Which of the following features of the biopsy specimen is the most important predictor of this patient's prognosis? A. Number of different colors within the lesion B. Density of tumor infiltrating lymphocytes C. Presence of an associated preexisting nevus D. Depth of invasion measured from the granular layer E. Largest horizontal diameter of the lesion"
+  },
+  {
+   "id": "imaging-2026-0852",
+   "type": "imaging",
+   "unit": "",
+   "topic": "외과",
+   "subtopic": "Surgery — diagnostic mammogram workup",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "mg",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202340Z_일일영상_2026-12-01_6units_6q_79628464",
+   "confidence": "high",
+   "date": "2026-11-30",
+   "path": "content/imaging/2026/imaging-2026-0852.md",
+   "snippet": "A 58 year old woman is referred for further evaluation after her routine screening mammogram was reported as abnormal. She has no breast pain, nipple discharge, or palpable lump. Her mother had colon cancer at 70 years of age. She has never",
+   "text": "외과 Surgery — diagnostic mammogram workup opendata usmle_style mg image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202340Z_일일영상_2026-12-01_6units_6q_79628464 A 58 year old woman is referred for further evaluation after her routine screening mammogram was reported as abnormal. She has no breast pain, nipple discharge, or palpable lump. Her mother had colon cancer at 70 years of age. She has never taken hormone therapy. Breast examination shows no masses, skin changes, or axillary lymphadenopathy. Diagnostic mammography is performed, and the craniocaudal view of the right breast is shown. Which of the following is the most appropriate next step in management? A. Image guided core needle biopsy B. Repeat mammography in 6 months C. Contrast enhanced breast MRI D. Lumpectomy with sentinel node biopsy E. Tamoxifen therapy for 5 years"
+  },
+  {
+   "id": "imaging-2026-0851",
+   "type": "imaging",
+   "unit": "",
+   "topic": "신경",
+   "subtopic": "Neurology — sudden inability to stand from a chair",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "mr",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202340Z_일일영상_2026-12-01_6units_6q_79628464",
+   "confidence": "high",
+   "date": "2026-11-30",
+   "path": "content/imaging/2026/imaging-2026-0851.md",
+   "snippet": "A 68 year old man is brought to the emergency department 2 hours after his wife found that he could not stand up from his chair after lunch. He has hypertension and type 2 diabetes mellitus. He is alert and follows commands. Pulse is 84/min",
+   "text": "신경 Neurology — sudden inability to stand from a chair opendata usmle_style mr image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202340Z_일일영상_2026-12-01_6units_6q_79628464 A 68 year old man is brought to the emergency department 2 hours after his wife found that he could not stand up from his chair after lunch. He has hypertension and type 2 diabetes mellitus. He is alert and follows commands. Pulse is 84/min and regular, and blood pressure is 176/94 mm Hg. Fingerstick glucose is 132 mg/dL. Noncontrast CT of the head shows no hemorrhage. MRI of the brain is shown. Which of the following findings is most likely on neurologic examination? A. Loss of pain sensation over the left face and right body B. Weakness of the right face, arm, and leg to a similar degree C. Weakness of the left face, arm, and leg to a similar degree D. Weakness of the right leg greater than the right arm E. Right homonymous hemianopia without weakness"
+  },
+  {
+   "id": "imaging-2026-0850",
+   "type": "imaging",
+   "unit": "",
+   "topic": "근골격·류마티스",
+   "subtopic": "Orthopedics — older man unable to bear weight after a fall",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "xr_msk",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202340Z_일일영상_2026-12-01_6units_6q_79628464",
+   "confidence": "high",
+   "date": "2026-11-30",
+   "path": "content/imaging/2026/imaging-2026-0850.md",
+   "snippet": "A 79 year old man is brought to the emergency department 3 hours after he slipped on a wet bathroom floor and fell onto his right side. He cannot bear weight because of right groin pain. He lives alone and walked without assistance before t",
+   "text": "근골격·류마티스 Orthopedics — older man unable to bear weight after a fall opendata usmle_style xr_msk image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202340Z_일일영상_2026-12-01_6units_6q_79628464 A 79 year old man is brought to the emergency department 3 hours after he slipped on a wet bathroom floor and fell onto his right side. He cannot bear weight because of right groin pain. He lives alone and walked without assistance before the fall. He has hypertension treated with lisinopril. Pulse is 92/min and blood pressure is 148/86 mm Hg. The right lower extremity is shortened and externally rotated. Distal pulses and sensation are intact. Hemoglobin is 13.4 g/dL and serum creatinine is 0.9 mg/dL. An anteroposterior radiograph of the pelvis is shown. Which of the following is the most appropriate definitive treatment? A. Skeletal traction for 8 weeks B. Protected weight bearing only C. Hip arthroplasty D. Cannulated screw fixation E. Intramedullary nail fixation"
   },
   {
    "id": "cn.psy.somatic-symptom-disorder.vs-illness-anxiety",

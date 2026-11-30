@@ -2,6 +2,790 @@
 // 원본: content/imaging/**/*.md  →  `python pipelines/export_imaging_web.py`로 재생성
 window.IMAGING_QUESTIONS = [
  {
+  "id": "imaging-2026-0855",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "병리·조직학",
+  "kmleTopic": "",
+  "track": "base",
+  "weakPoint": "",
+  "subject_file": "병리·조직학",
+  "setSubject": "통합(USMLE 과목 배분 — 하루 세트의 영상 반쪽 6칸)",
+  "subtopic": "Pathology/basic — zonal distribution of a hepatic drug-metabolizing enzyme",
+  "type": "Pathology/basic — zonal distribution of a hepatic drug-metabolizing enzyme",
+  "modality": "HISTOLOGY_IHC",
+  "step": "Step 2",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-12-01",
+  "vignette": "A 63-year-old woman undergoes partial hepatectomy for a solitary colorectal cancer metastasis. She has no history of liver disease and drinks no alcohol. Preoperative liver enzyme levels and bilirubin are within normal limits. A section of the non-tumorous liver is stained by immunohistochemistry with an antibody against a cytochrome P450 enzyme that oxidizes many drugs; brown indicates the enzyme. A photomicrograph is shown.",
+  "question": "The distribution of staining best explains the location of hepatocyte necrosis after which of the following exposures?",
+  "options": [
+   "Acetaminophen overdose",
+   "Yellow fever virus infection",
+   "White phosphorus ingestion",
+   "Acute hepatitis A infection",
+   "Severe preeclampsia with HELLP"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답 핵심: The brown staining is <b>strongest around a thin-walled round vein that sits directly among hepatocytes</b> (a central vein) and <b>fades outward</b>, while the hepatocytes next to the <b>portal tracts</b> (small fibrous areas with ductules) are <b>unstained</b>. This is a <b>pericentral (zone 3)</b> pattern — the drug-oxidizing cytochrome P450 enzymes are concentrated in zone 3. Acetaminophen is converted by CYP2E1, CYP1A2 and CYP3A4 to the toxic metabolite <b>NAPQI</b>; when glutathione is exhausted, NAPQI binds cell proteins and kills the hepatocytes where it is made, producing <b>centrilobular (zone 3) necrosis</b>.\n- 원리: <b>The liver acinus is a gradient</b>: Blood enters at the portal tract (zone 1) rich in oxygen and nutrients and flows through the sinusoids to the central vein (zone 3), losing oxygen on the way. Hepatocytes adapt to their position: zone 1 does oxidative work (gluconeogenesis, beta-oxidation, urea synthesis), while zone 3 does glycolysis, lipogenesis and most cytochrome P450 drug oxidation.<br> <b>Why toxins hit where they are activated</b>: Many hepatotoxins are harmless until a P450 enzyme turns them into a reactive metabolite. The reactive product is short-lived and damages the cell that made it, so injury lands in zone 3, where the enzymes are densest. Zone 3 also has the least oxygen and the smallest glutathione reserve, so it fails first in shock and right heart failure too.<br> <b>Direct toxins are the opposite</b>: A substance that is toxic without activation (white phosphorus, iron) injures the first cells it meets, in zone 1 around the portal tract.\n- 비교: <table><thead><tr><th style=\"width:24%\">Zone</th><th style=\"width:38%\">Zone 3, pericentral (answer)</th><th>Zone 1, periportal (closest distractor)</th></tr></thead><tbody> <tr><td>Position</td><td>Around the <b>central vein</b></td><td>Around the <b>portal triad</b></td></tr> <tr><td>Oxygen</td><td>Lowest</td><td>Highest</td></tr> <tr><td>Main work</td><td><b>Cytochrome P450</b> oxidation, glycolysis</td><td>Gluconeogenesis, urea cycle, beta-oxidation</td></tr> <tr><td>Typical injury</td><td>Acetaminophen, carbon tetrachloride, ischemia, congestion</td><td>White phosphorus, iron, eclampsia</td></tr> </tbody></table> Ask whether the toxin needs P450 activation: if yes, look for zone 3 necrosis; if it is directly toxic on arrival, look for zone 1. Yellow fever sits in between (zone 2).\n- 오답 이유:\n  - (B) Yellow fever would be correct if the injury were midzonal (zone 2), with Councilman bodies between the portal and central regions.\n  - (C) White phosphorus would be the answer if staining and necrosis were periportal (zone 1), since it is toxic directly on arrival.\n  - (D) Hepatitis A causes panlobular hepatocyte injury with portal and interface inflammation rather than a pericentral, enzyme-defined zone.\n  - (E) HELLP and eclampsia cause periportal (zone 1) hemorrhage and fibrin deposition, which would match staining around the portal tracts.\n- 함정: Mistaking the stained vessel for a portal tract — a central vein has no bile duct or artery beside it, so this is zone 3, not zone 1.\n- 학습목표: Read a pericentral (zone 3) staining gradient on liver immunohistochemistry and explain why cytochrome P450-dependent toxins such as acetaminophen cause centrilobular necrosis\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 351: Toxic and Drug-Induced Hepatitis · Uhlén M, Fagerberg L, Hallström BM, et al. Tissue-based map of the human proteome. Science. 2015;347(6220):1260419\n\n## 출처\n- Human Protein Atlas, CYP3A4 / Liver (CC BY 4.0), https://images.proteinatlas.org/33671/76592_A_9_4.jpg · Creative Commons Attribution 4.0 International · https://www.proteinatlas.org/about/licence",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "The brown staining is <b>strongest around a thin-walled round vein that sits directly among hepatocytes</b> (a central vein) and <b>fades outward</b>, while the hepatocytes next to the <b>portal tracts</b> (small fibrous areas with ductules) are <b>unstained</b>. This is a <b>pericentral (zone 3)</b> pattern — the drug-oxidizing cytochrome P450 enzymes are concentrated in zone 3. Acetaminophen is converted by CYP2E1, CYP1A2 and CYP3A4 to the toxic metabolite <b>NAPQI</b>; when glutathione is exhausted, NAPQI binds cell proteins and kills the hepatocytes where it is made, producing <b>centrilobular (zone 3) necrosis</b>."
+   },
+   {
+    "k": "원리",
+    "v": "<b>The liver acinus is a gradient</b>: Blood enters at the portal tract (zone 1) rich in oxygen and nutrients and flows through the sinusoids to the central vein (zone 3), losing oxygen on the way. Hepatocytes adapt to their position: zone 1 does oxidative work (gluconeogenesis, beta-oxidation, urea synthesis), while zone 3 does glycolysis, lipogenesis and most cytochrome P450 drug oxidation.<br> <b>Why toxins hit where they are activated</b>: Many hepatotoxins are harmless until a P450 enzyme turns them into a reactive metabolite. The reactive product is short-lived and damages the cell that made it, so injury lands in zone 3, where the enzymes are densest. Zone 3 also has the least oxygen and the smallest glutathione reserve, so it fails first in shock and right heart failure too.<br> <b>Direct toxins are the opposite</b>: A substance that is toxic without activation (white phosphorus, iron) injures the first cells it meets, in zone 1 around the portal tract."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Zone</th><th style=\"width:38%\">Zone 3, pericentral (answer)</th><th>Zone 1, periportal (closest distractor)</th></tr></thead><tbody> <tr><td>Position</td><td>Around the <b>central vein</b></td><td>Around the <b>portal triad</b></td></tr> <tr><td>Oxygen</td><td>Lowest</td><td>Highest</td></tr> <tr><td>Main work</td><td><b>Cytochrome P450</b> oxidation, glycolysis</td><td>Gluconeogenesis, urea cycle, beta-oxidation</td></tr> <tr><td>Typical injury</td><td>Acetaminophen, carbon tetrachloride, ischemia, congestion</td><td>White phosphorus, iron, eclampsia</td></tr> </tbody></table> Ask whether the toxin needs P450 activation: if yes, look for zone 3 necrosis; if it is directly toxic on arrival, look for zone 1. Yellow fever sits in between (zone 2)."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(B) Yellow fever would be correct if the injury were midzonal (zone 2), with Councilman bodies between the portal and central regions.\n(C) White phosphorus would be the answer if staining and necrosis were periportal (zone 1), since it is toxic directly on arrival.\n(D) Hepatitis A causes panlobular hepatocyte injury with portal and interface inflammation rather than a pericentral, enzyme-defined zone.\n(E) HELLP and eclampsia cause periportal (zone 1) hemorrhage and fibrin deposition, which would match staining around the portal tracts."
+   },
+   {
+    "k": "함정",
+    "v": "Mistaking the stained vessel for a portal tract — a central vein has no bile duct or artery beside it, so this is zone 3, not zone 1."
+   },
+   {
+    "k": "학습목표",
+    "v": "Read a pericentral (zone 3) staining gradient on liver immunohistochemistry and explain why cytochrome P450-dependent toxins such as acetaminophen cause centrilobular necrosis"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 351: Toxic and Drug-Induced Hepatitis · Uhlén M, Fagerberg L, Hallström BM, et al. Tissue-based map of the human proteome. Science. 2015;347(6220):1260419 ## 출처 Human Protein Atlas, CYP3A4 / Liver (CC BY 4.0), https://images.proteinatlas.org/33671/76592_A_9_4.jpg · Creative Commons Attribution 4.0 International · https://www.proteinatlas.org/about/licence"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202340Z_일일영상_2026-12-01_6units_6q_79628464",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "기전",
+   "decision": "약물 산화 사이토크롬 P450 은 중심정맥 둘레(3구역)에 몰려 있다 — 대사로 독성이 생기는 아세트아미노펜은 3구역 괴사를 일으킨다",
+   "rival": [
+    "C"
+   ],
+   "discriminator": "강염색 둘레 혈관 옆에 담관·동맥이 없다 — 문맥역(1구역)이 아니라 중심정맥(3구역)이다",
+   "steps": 2,
+   "chain": [
+    "영상: 얇은 벽 중심정맥 둘레 강양성, 문맥역 쪽 음성 → 3구역(소엽 중심) 분포",
+    "P450 이 독성 대사물을 만드는 자리에서 괴사 → 아세트아미노펜(NAPQI) 3구역 괴사"
+   ],
+   "key": [
+    {
+     "item": "영상: 중심정맥 둘레 간세포 진한 갈색, 바깥으로 옅어지고 문맥역 둘레는 음성",
+     "why": "3구역 우세 분포",
+     "also": []
+    },
+    {
+     "item": "a cytochrome P450 enzyme that oxidizes many drugs",
+     "why": "대사 활성화로 독성이 생기는 물질과 연결",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "She has no history of liver disease and drinks no alcohol",
+     "why": "알코올 유도에 의한 효소 분포 변화 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "Preoperative liver enzyme levels and bilirubin are within normal limits",
+     "why": "정상 간 조직이라는 배경 — 판단에 결정적이지 않다",
+     "also": []
+    }
+   ],
+   "summary": "간 IHC 에서 약물 산화 P450 효소가 중심정맥 둘레(3구역)에 몰려 있다. 대사 활성화로 NAPQI 를 만드는 아세트아미노펜은 같은 3구역에 괴사를 일으킨다.",
+   "switch": {
+    "choice": "C",
+    "condition": "염색과 괴사가 문맥역 둘레(1구역)에 있었다면 직접 독성인 백린 섭취"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0855.jpg",
+   "caption": "Immunohistochemistry of a tissue microarray core (DAB brown, hematoxylin counterstain) — resized only, no crop or color correction (Human Protein Atlas, CC BY 4.0)",
+   "alt": "HISTOLOGY_IHC 영상"
+  },
+  "attribution": {
+   "dataset": "Human Protein Atlas (tissue IHC)",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://www.proteinatlas.org/about/licence",
+   "url": "https://www.proteinatlas.org/ENSG00000160868-CYP3A4/tissue/Liver",
+   "asset_id": "HPA-CYP3A4_76592_A_9_4",
+   "text": "Human Protein Atlas, CYP3A4 / Liver (CC BY 4.0), https://images.proteinatlas.org/33671/76592_A_9_4.jpg"
+  },
+  "run_id": "20261130T202340Z_일일영상_2026-12-01_6units_6q_79628464",
+  "qid": "Q0006"
+ },
+ {
+  "id": "imaging-2026-0854",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "안과",
+  "kmleTopic": "",
+  "track": "base",
+  "weakPoint": "",
+  "subject_file": "안과",
+  "setSubject": "통합(USMLE 과목 배분 — 하루 세트의 영상 반쪽 6칸)",
+  "subtopic": "Ophthalmology — gradual difficulty reading in an older smoker",
+  "type": "Ophthalmology — gradual difficulty reading in an older smoker",
+  "modality": "OCT",
+  "step": "Step 2",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-12-01",
+  "vignette": "A 72-year-old woman comes to the ophthalmologist because of 1 year of difficulty reading small print and needing brighter light to read. She has no eye pain or sudden loss of vision. She has smoked one pack of cigarettes daily for 40 years. She does not have diabetes mellitus. Best-corrected visual acuity is 20/30 in both eyes. Amsler grid testing shows no distortion. Intraocular pressure is normal. Optical coherence tomography of the macula of the right eye is shown.",
+  "question": "Which of the following is the most likely diagnosis?",
+  "options": [
+   "Neovascular age-related macular degeneration",
+   "Central serous chorioretinopathy",
+   "Diabetic macular edema",
+   "Full-thickness macular hole",
+   "Nonexudative age-related macular degeneration"
+  ],
+  "answer": 5,
+  "explanationText": "- 정답 핵심: The OCT B-scan through the fovea shows a <b>preserved foveal depression</b> and, beneath it, <b>several small dome-shaped elevations of the retinal pigment epithelium (RPE) band</b> — <b>drusen</b>. There is <b>no intraretinal or subretinal fluid</b> and no hemorrhage. Drusen without fluid in an older smoker with gradual, mild loss of reading vision and no metamorphopsia is <b>nonexudative (dry) age-related macular degeneration</b>.\n- 원리: <b>What drusen are</b>: Drusen are extracellular deposits of lipid, protein, and complement products that build up between the RPE and Bruch membrane. They thicken this barrier, impairing transport of oxygen and nutrients from the choroid to the photoreceptors and of waste in the other direction. On OCT they lift the RPE into small domes.<br> <b>Why vision falls slowly</b>: In the dry form, photoreceptors and RPE degenerate gradually (eventually as geographic atrophy), so patients notice slowly worsening reading and a need for brighter light. In the neovascular form, new choroidal vessels break through Bruch membrane and leak fluid or blood under or into the retina, causing rapid distortion (metamorphopsia) and central loss — and OCT shows fluid.<br> <b>Why smoking matters</b>: Smoking is the strongest modifiable risk factor, through oxidative stress and complement activation, and quitting is advised at every stage.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Nonexudative AMD (answer)</th><th>Neovascular AMD (closest distractor)</th></tr></thead><tbody> <tr><td>OCT</td><td><b>RPE domes (drusen), no fluid</b></td><td>Subretinal or intraretinal fluid, RPE detachment</td></tr> <tr><td>Symptoms</td><td>Gradual reading difficulty</td><td><b>Sudden distortion</b>, central scotoma</td></tr> <tr><td>Amsler grid</td><td>Usually normal early</td><td>Wavy lines</td></tr> <tr><td>Treatment</td><td>Smoking cessation, monitoring, AREDS2 supplement if intermediate or advanced</td><td>Intravitreal anti-VEGF injections</td></tr> </tbody></table> Drusen are present in both; the presence of fluid on OCT and new distortion turns dry into wet AMD and calls for anti-VEGF therapy.\n- 오답 이유:\n  - (A) Neovascular AMD would be correct if OCT showed subretinal or intraretinal fluid and she reported sudden distortion of straight lines.\n  - (B) Central serous chorioretinopathy fits a younger, stressed man or a steroid user with a dome of clear subretinal fluid under the fovea.\n  - (C) Diabetic macular edema requires diabetes and shows thickened retina with intraretinal cystoid fluid spaces, both absent here.\n  - (D) A full-thickness macular hole would show a break through all retinal layers at the fovea with a central gap, not an intact foveal contour.\n- 함정: Calling any drusen-bearing macula 'wet' — without fluid on OCT and without new distortion, this is the dry form.\n- 제작 가정: 원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). Kermany 황반 OCT 는 진단 분류만 공개하고 나이·성별·병력이 없다 — 드루젠이 흔한 70대 여성과 흡연력을 가정했다. 답은 OCT 의 망막색소상피 아래 둔덕과 액체 없음으로 가린다 (가정한 정보: 72-year-old woman · 1 year of difficulty reading small print · She has smoked one pack of cigarettes daily for 40 years)\n- 학습목표: Identify drusen as dome-shaped elevations of the retinal pigment epithelium without intraretinal or subretinal fluid on macular OCT and diagnose nonexudative age-related macular degeneration\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 34: Disorders of the Eye · Kermany DS, Goldbaum M, Cai W, et al. Identifying medical diagnoses and treatable diseases by image-based deep learning. Cell. 2018;172(5):1122-1131.e9\n\n## 출처\n- Kermany et al., Mendeley Data v2 (CC BY 4.0) — JPEG 재저장 · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "The OCT B-scan through the fovea shows a <b>preserved foveal depression</b> and, beneath it, <b>several small dome-shaped elevations of the retinal pigment epithelium (RPE) band</b> — <b>drusen</b>. There is <b>no intraretinal or subretinal fluid</b> and no hemorrhage. Drusen without fluid in an older smoker with gradual, mild loss of reading vision and no metamorphopsia is <b>nonexudative (dry) age-related macular degeneration</b>."
+   },
+   {
+    "k": "원리",
+    "v": "<b>What drusen are</b>: Drusen are extracellular deposits of lipid, protein, and complement products that build up between the RPE and Bruch membrane. They thicken this barrier, impairing transport of oxygen and nutrients from the choroid to the photoreceptors and of waste in the other direction. On OCT they lift the RPE into small domes.<br> <b>Why vision falls slowly</b>: In the dry form, photoreceptors and RPE degenerate gradually (eventually as geographic atrophy), so patients notice slowly worsening reading and a need for brighter light. In the neovascular form, new choroidal vessels break through Bruch membrane and leak fluid or blood under or into the retina, causing rapid distortion (metamorphopsia) and central loss — and OCT shows fluid.<br> <b>Why smoking matters</b>: Smoking is the strongest modifiable risk factor, through oxidative stress and complement activation, and quitting is advised at every stage."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Nonexudative AMD (answer)</th><th>Neovascular AMD (closest distractor)</th></tr></thead><tbody> <tr><td>OCT</td><td><b>RPE domes (drusen), no fluid</b></td><td>Subretinal or intraretinal fluid, RPE detachment</td></tr> <tr><td>Symptoms</td><td>Gradual reading difficulty</td><td><b>Sudden distortion</b>, central scotoma</td></tr> <tr><td>Amsler grid</td><td>Usually normal early</td><td>Wavy lines</td></tr> <tr><td>Treatment</td><td>Smoking cessation, monitoring, AREDS2 supplement if intermediate or advanced</td><td>Intravitreal anti-VEGF injections</td></tr> </tbody></table> Drusen are present in both; the presence of fluid on OCT and new distortion turns dry into wet AMD and calls for anti-VEGF therapy."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(A) Neovascular AMD would be correct if OCT showed subretinal or intraretinal fluid and she reported sudden distortion of straight lines.\n(B) Central serous chorioretinopathy fits a younger, stressed man or a steroid user with a dome of clear subretinal fluid under the fovea.\n(C) Diabetic macular edema requires diabetes and shows thickened retina with intraretinal cystoid fluid spaces, both absent here.\n(D) A full-thickness macular hole would show a break through all retinal layers at the fovea with a central gap, not an intact foveal contour."
+   },
+   {
+    "k": "함정",
+    "v": "Calling any drusen-bearing macula 'wet' — without fluid on OCT and without new distortion, this is the dry form."
+   },
+   {
+    "k": "제작 가정",
+    "v": "원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). Kermany 황반 OCT 는 진단 분류만 공개하고 나이·성별·병력이 없다 — 드루젠이 흔한 70대 여성과 흡연력을 가정했다. 답은 OCT 의 망막색소상피 아래 둔덕과 액체 없음으로 가린다 (가정한 정보: 72-year-old woman · 1 year of difficulty reading small print · She has smoked one pack of cigarettes daily for 40 years)"
+   },
+   {
+    "k": "학습목표",
+    "v": "Identify drusen as dome-shaped elevations of the retinal pigment epithelium without intraretinal or subretinal fluid on macular OCT and diagnose nonexudative age-related macular degeneration"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 34: Disorders of the Eye · Kermany DS, Goldbaum M, Cai W, et al. Identifying medical diagnoses and treatable diseases by image-based deep learning. Cell. 2018;172(5):1122-1131.e9 ## 출처 Kermany et al., Mendeley Data v2 (CC BY 4.0) — JPEG 재저장 · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202340Z_일일영상_2026-12-01_6units_6q_79628464",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "망막색소상피 아래 둔덕(드루젠)이 있고 액체가 없으면 비삼출성 나이관련황반변성이다",
+   "rival": [
+    "A"
+   ],
+   "discriminator": "망막하·망막내 액체가 없고 변시증이 없다 — 신생혈관(삼출성)형이 아니다",
+   "steps": 2,
+   "chain": [
+    "영상: 중심와 아래 RPE 의 작은 둔덕 여러 개 → 드루젠",
+    "액체·출혈 없음 + 서서히 진행 + Amsler 정상 → 비삼출성 나이관련황반변성"
+   ],
+   "key": [
+    {
+     "item": "영상: 중심와 아래 망막색소상피 띠의 작은 둔덕 여러 개, 망막내·망막하 액체 없음",
+     "why": "드루젠, 삼출 없음",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "Amsler grid testing shows no distortion",
+     "why": "신생혈관형의 변시증 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "She does not have diabetes mellitus",
+     "why": "당뇨황반부종 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "She has smoked one pack of cigarettes daily for 40 years",
+     "why": "가정한 정보 — 가장 중요한 교정 가능 위험 인자이나 답은 OCT 로 정한다",
+     "also": []
+    },
+    {
+     "item": "Intraocular pressure is normal",
+     "why": "녹내장 감별용 일상 검사 — 판단에 영향이 적다",
+     "also": []
+    }
+   ],
+   "summary": "OCT 에서 망막색소상피 아래 드루젠이 보이고 액체가 없으며 변시증이 없다. 서서히 진행하는 고령 흡연자의 시력 저하는 비삼출성 나이관련황반변성이다.",
+   "switch": {
+    "choice": "A",
+    "condition": "OCT 에 망막하액이 보이고 갑자기 직선이 휘어 보였다면 신생혈관(삼출성) 나이관련황반변성"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0854.jpg",
+   "caption": "Spectral-domain macular OCT, one horizontal B-scan through the fovea — resized only (Mendeley Data, CC BY 4.0) ※ The source dataset does not disclose age, sex, or history — the age, sex, and clinical scenario in the stem were assigned for this item; the image findings are unchanged",
+   "alt": "OCT 영상"
+  },
+  "attribution": {
+   "dataset": "Retinal OCT — Kermany et al., Cell 2018 (Mendeley rscbjbr9sj v2)",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://data.mendeley.com/public-files/datasets/rscbjbr9sj/files/5699a1d8-d1b6-45db-bb92-b61051445347/file_downloaded",
+   "asset_id": "KOCT-DRUSEN-8261063-5",
+   "text": "Kermany et al., Mendeley Data v2 (CC BY 4.0) — JPEG 재저장"
+  },
+  "run_id": "20261130T202340Z_일일영상_2026-12-01_6units_6q_79628464",
+  "qid": "Q0005"
+ },
+ {
+  "id": "imaging-2026-0853",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "피부과",
+  "kmleTopic": "",
+  "track": "base",
+  "weakPoint": "",
+  "subject_file": "피부과",
+  "setSubject": "통합(USMLE 과목 배분 — 하루 세트의 영상 반쪽 6칸)",
+  "subtopic": "Dermatology — enlarging dark spot on the upper back",
+  "type": "Dermatology — enlarging dark spot on the upper back",
+  "modality": "CLINICAL_PHOTO",
+  "step": "Step 2",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-12-01",
+  "vignette": "A 50-year-old man comes to the physician because his wife noticed a dark spot on his upper back that has enlarged over the past 6 months. He works as a roofer. He has no personal or family history of skin cancer. The lesion is not itchy and has never bled. It measures 2.1 x 1.4 cm. There is no regional lymphadenopathy. A photograph of the lesion is shown. An excisional biopsy is performed.",
+  "question": "Which of the following features of the biopsy specimen is the most important predictor of this patient's prognosis?",
+  "options": [
+   "Number of different colors within the lesion",
+   "Density of tumor-infiltrating lymphocytes",
+   "Presence of an associated preexisting nevus",
+   "Depth of invasion measured from the granular layer",
+   "Largest horizontal diameter of the lesion"
+  ],
+  "answer": 4,
+  "explanationText": "- 정답 핵심: The lesion is <b>asymmetric</b>, with an <b>irregular notched border</b>, <b>several shades</b> (tan, dark brown, and a blue-gray center with a pale area suggesting regression), a <b>diameter over 6 mm</b>, and it has <b>enlarged</b> — all ABCDE features of <b>melanoma</b> on sun-exposed skin of an outdoor worker. For a localized primary melanoma, the single most important prognostic factor is <b>Breslow thickness</b>: the vertical depth from the top of the granular layer of the epidermis to the deepest tumor cell. It sets the T stage, the surgical margin, and whether sentinel node biopsy is needed.\n- 원리: <b>Melanoma grows in two phases</b>: In the radial growth phase the cells spread sideways within the epidermis and superficial dermis; they lack the ability to metastasize, so a lesion can be wide yet low-risk. In the vertical growth phase a clone invades downward into the dermis, where lymphatics and blood vessels are — and metastatic potential appears. Depth therefore measures how far the dangerous phase has gone, while width mostly measures the harmless phase.<br> <b>Why measure from the granular layer</b>: Starting from a fixed anatomic landmark makes the number reproducible regardless of skin thickness at different body sites (Clark levels, which depend on anatomic layers, were dropped from staging for this reason).<br> <b>What else modifies the T stage</b>: Ulceration upgrades each thickness category, and mitotic rate adds information, but thickness remains the anchor of the AJCC T category.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Breslow thickness (answer)</th><th>Horizontal diameter (closest distractor)</th></tr></thead><tbody> <tr><td>Biology measured</td><td><b>Vertical growth</b> into vessel-bearing dermis</td><td>Radial growth, mostly intraepidermal</td></tr> <tr><td>Role</td><td><b>Defines AJCC T stage</b>, margin (1 vs 2 cm), need for sentinel node biopsy</td><td>Clinical red flag (&gt; 6 mm) for suspicion only</td></tr> <tr><td>Example</td><td>0.8 mm vs 4 mm: very different survival</td><td>A 3-cm in situ lesion can be cured by excision</td></tr> </tbody></table> Diameter helps you decide to biopsy; thickness tells you what the biopsy means for the patient.\n- 오답 이유:\n  - (A) The number of colors is a diagnostic ABCDE clue that raises suspicion before biopsy; it does not stage a proven melanoma.\n  - (B) Brisk tumor-infiltrating lymphocytes are linked to a slightly better outcome, but their effect is minor compared with tumor thickness.\n  - (C) An associated nevus shows where the tumor arose; it would matter only for classification, not as the main determinant of survival.\n  - (E) Horizontal diameter over 6 mm is a clinical clue to suspect melanoma, but a wide lesion confined to the epidermis has an excellent prognosis.\n- 함정: Equating a large lesion with a bad prognosis — width reflects radial growth; depth (Breslow) reflects the invasive, metastasizing phase.\n- 학습목표: Recognize the ABCDE features of cutaneous melanoma on a clinical photograph and identify Breslow thickness (depth of invasion) as the most important prognostic feature of the primary tumor\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 81: Cancer of the Skin · Gershenwald JE, Scolyer RA, Hess KR, et al. Melanoma staging: evidence-based changes in the American Joint Committee on Cancer eighth edition cancer staging manual. CA Cancer J Clin. 2017;67(6):472-492\n\n## 출처\n- ISIC Archive ISIC_7713933 (CC-BY) — Federal University of Espírito Santo (UFES) · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "The lesion is <b>asymmetric</b>, with an <b>irregular notched border</b>, <b>several shades</b> (tan, dark brown, and a blue-gray center with a pale area suggesting regression), a <b>diameter over 6 mm</b>, and it has <b>enlarged</b> — all ABCDE features of <b>melanoma</b> on sun-exposed skin of an outdoor worker. For a localized primary melanoma, the single most important prognostic factor is <b>Breslow thickness</b>: the vertical depth from the top of the granular layer of the epidermis to the deepest tumor cell. It sets the T stage, the surgical margin, and whether sentinel node biopsy is needed."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Melanoma grows in two phases</b>: In the radial growth phase the cells spread sideways within the epidermis and superficial dermis; they lack the ability to metastasize, so a lesion can be wide yet low-risk. In the vertical growth phase a clone invades downward into the dermis, where lymphatics and blood vessels are — and metastatic potential appears. Depth therefore measures how far the dangerous phase has gone, while width mostly measures the harmless phase.<br> <b>Why measure from the granular layer</b>: Starting from a fixed anatomic landmark makes the number reproducible regardless of skin thickness at different body sites (Clark levels, which depend on anatomic layers, were dropped from staging for this reason).<br> <b>What else modifies the T stage</b>: Ulceration upgrades each thickness category, and mitotic rate adds information, but thickness remains the anchor of the AJCC T category."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Breslow thickness (answer)</th><th>Horizontal diameter (closest distractor)</th></tr></thead><tbody> <tr><td>Biology measured</td><td><b>Vertical growth</b> into vessel-bearing dermis</td><td>Radial growth, mostly intraepidermal</td></tr> <tr><td>Role</td><td><b>Defines AJCC T stage</b>, margin (1 vs 2 cm), need for sentinel node biopsy</td><td>Clinical red flag (&gt; 6 mm) for suspicion only</td></tr> <tr><td>Example</td><td>0.8 mm vs 4 mm: very different survival</td><td>A 3-cm in situ lesion can be cured by excision</td></tr> </tbody></table> Diameter helps you decide to biopsy; thickness tells you what the biopsy means for the patient."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(A) The number of colors is a diagnostic ABCDE clue that raises suspicion before biopsy; it does not stage a proven melanoma.\n(B) Brisk tumor-infiltrating lymphocytes are linked to a slightly better outcome, but their effect is minor compared with tumor thickness.\n(C) An associated nevus shows where the tumor arose; it would matter only for classification, not as the main determinant of survival.\n(E) Horizontal diameter over 6 mm is a clinical clue to suspect melanoma, but a wide lesion confined to the epidermis has an excellent prognosis."
+   },
+   {
+    "k": "함정",
+    "v": "Equating a large lesion with a bad prognosis — width reflects radial growth; depth (Breslow) reflects the invasive, metastasizing phase."
+   },
+   {
+    "k": "학습목표",
+    "v": "Recognize the ABCDE features of cutaneous melanoma on a clinical photograph and identify Breslow thickness (depth of invasion) as the most important prognostic feature of the primary tumor"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 81: Cancer of the Skin · Gershenwald JE, Scolyer RA, Hess KR, et al. Melanoma staging: evidence-based changes in the American Joint Committee on Cancer eighth edition cancer staging manual. CA Cancer J Clin. 2017;67(6):472-492 ## 출처 ISIC Archive ISIC_7713933 (CC-BY) — Federal University of Espírito Santo (UFES) · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202340Z_일일영상_2026-12-01_6units_6q_79628464",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "예후",
+   "decision": "ABCDE 특징을 보이는 색소 병변은 흑색종 — 원발 종양의 예후를 가장 크게 정하는 것은 Breslow 두께다",
+   "rival": [
+    "E"
+   ],
+   "discriminator": "크기(지름)는 수평 성장을 반영할 뿐이고, 전이 능력은 진피로 내려간 수직 성장(두께)이 반영한다",
+   "steps": 2,
+   "chain": [
+    "영상: 비대칭·패인 경계·여러 색조·6 mm 초과 + 최근 커짐 → 흑색종",
+    "전이 위험은 수직 성장 → 과립층에서 잰 침윤 깊이(Breslow 두께)가 가장 중요한 예후 인자"
+   ],
+   "key": [
+    {
+     "item": "영상: 비대칭, 불규칙하게 패인 경계, 연갈색·진갈색·청회색 여러 색조",
+     "why": "흑색종의 ABCDE 특징",
+     "also": []
+    },
+    {
+     "item": "has enlarged over the past 6 months",
+     "why": "변화(Evolving)",
+     "also": []
+    },
+    {
+     "item": "It measures 2.1 x 1.4 cm",
+     "why": "6 mm 초과 — 그러나 예후는 지름이 아니라 깊이가 정한다",
+     "also": []
+    }
+   ],
+   "ruleOut": [],
+   "management": [
+    {
+     "item": "There is no regional lymphadenopathy",
+     "why": "임상적 림프절 전이가 없어 원발 종양의 두께가 병기를 정한다",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "He works as a roofer",
+     "why": "자외선 노출 배경 — 진단·예후 판단에 결정적이지 않다",
+     "also": []
+    }
+   ],
+   "summary": "비대칭·불규칙 경계·여러 색조·커지는 색소 병변은 흑색종이다. 원발 흑색종의 예후는 과립층에서 잰 침윤 깊이(Breslow 두께)가 가장 크게 정한다.",
+   "switch": null
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0853.jpg",
+   "caption": "Clinical close-up photograph of the skin lesion, resized only — no crop or color correction (ISIC Archive, CC BY 4.0)",
+   "alt": "CLINICAL_PHOTO 영상"
+  },
+  "attribution": {
+   "dataset": "ISIC Archive",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://www.isic-archive.com/collections?imageId=ISIC_7713933",
+   "asset_id": "ISIC-ISIC_7713933",
+   "text": "ISIC Archive ISIC_7713933 (CC-BY) — Federal University of Espírito Santo (UFES)"
+  },
+  "run_id": "20261130T202340Z_일일영상_2026-12-01_6units_6q_79628464",
+  "qid": "Q0004"
+ },
+ {
+  "id": "imaging-2026-0852",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "외과",
+  "kmleTopic": "",
+  "track": "weak",
+  "weakPoint": "",
+  "subject_file": "외과",
+  "setSubject": "통합(USMLE 과목 배분 — 하루 세트의 영상 반쪽 6칸)",
+  "subtopic": "Surgery — diagnostic mammogram workup",
+  "type": "Surgery — diagnostic mammogram workup",
+  "modality": "MG",
+  "step": "Step 2",
+  "difficulty": 3,
+  "difficultyLabel": "중",
+  "created": "2026-12-01",
+  "vignette": "A 58-year-old woman is referred for further evaluation after her routine screening mammogram was reported as abnormal. She has no breast pain, nipple discharge, or palpable lump. Her mother had colon cancer at 70 years of age. She has never taken hormone therapy. Breast examination shows no masses, skin changes, or axillary lymphadenopathy. Diagnostic mammography is performed, and the craniocaudal view of the right breast is shown.",
+  "question": "Which of the following is the most appropriate next step in management?",
+  "options": [
+   "Image-guided core needle biopsy",
+   "Repeat mammography in 6 months",
+   "Contrast-enhanced breast MRI",
+   "Lumpectomy with sentinel node biopsy",
+   "Tamoxifen therapy for 5 years"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답 핵심: In a fatty breast there is a <b>small, dense mass with an irregular shape and fine lines radiating from its margin (spiculation)</b>. An irregular spiculated mass is the mammographic feature most predictive of invasive carcinoma — the spicules are tumor infiltrating fat and the surrounding desmoplastic reaction. Such a lesion is <b>BI-RADS 5 (highly suggestive of malignancy)</b>, and the next step is a <b>tissue diagnosis by image-guided core needle biopsy</b>, even when the breast examination is normal.\n- 원리: <b>Why spiculation means cancer</b>: Benign masses (cysts, fibroadenomas) push surrounding tissue away and keep a smooth, circumscribed edge. Invasive carcinoma infiltrates along fat and stroma and provokes a fibrotic (desmoplastic) response that pulls in Cooper ligaments; on film this appears as fine lines radiating from the mass. That is why an irregular spiculated mass carries a probability of malignancy above 95 %.<br> <b>Why core biopsy, and why first</b>: A core needle sample gives histology — invasive versus in situ, grade, and estrogen/progesterone receptor and HER2 status — which decides whether surgery or neoadjuvant therapy comes first. Going straight to surgery without a diagnosis risks an inadequate operation and skips the planning that receptor status allows.<br> <b>A normal examination does not lower the category</b>: A 1-cm lesion deep in the breast is usually not palpable; the imaging, not palpation, sets the risk.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">BI-RADS 5 (answer — biopsy)</th><th>BI-RADS 3 (short-interval follow-up)</th></tr></thead><tbody> <tr><td>Shape and margin</td><td><b>Irregular, spiculated</b></td><td>Oval, circumscribed</td></tr> <tr><td>Probability of malignancy</td><td>≥ 95 %</td><td>≤ 2 %</td></tr> <tr><td>Next step</td><td>Image-guided core needle biopsy</td><td>Mammography in 6 months</td></tr> </tbody></table> The margin of the mass decides the category: a smooth edge allows waiting, a spiculated edge demands tissue now.\n- 오답 이유:\n  - (B) Repeat mammography in 6 months is correct for a BI-RADS 3 finding, such as a circumscribed oval mass with ≤ 2 % malignancy risk.\n  - (C) Breast MRI is used to stage a proven cancer or screen very high-risk women; it does not replace a biopsy of a suspicious mass.\n  - (D) Lumpectomy with sentinel node biopsy is appropriate after core biopsy has confirmed invasive cancer and receptor status is known.\n  - (E) Tamoxifen is endocrine therapy for a confirmed estrogen receptor-positive cancer or for risk reduction, not before any tissue diagnosis.\n- 함정: Choosing 6-month follow-up because she has no symptoms or palpable mass — a spiculated mass is BI-RADS 5 and needs tissue now.\n- 제작 가정: 원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). CBIS-DDSM 기록에 나이가 없다(성별은 여성) — 유방암 검진 대상의 흔한 나이인 50대 후반과 가족력·호르몬 병력을 가정했다. 답은 유방촬영의 불규칙 침상 종괴로 가린다 (가정한 정보: 58-year-old woman · Her mother had colon cancer at 70 years of age · She has never taken hormone therapy)\n- 학습목표: Recognize an irregular spiculated mass on mammography as highly suggestive of malignancy (BI-RADS 5) and proceed directly to image-guided core needle biopsy\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 84: Breast Cancer · Lee RS, Gimenez F, Hoogi A, et al. A curated mammography data set for use in computer-aided detection and diagnosis research. Sci Data. 2017;4:170177\n\n## 출처\n- CBIS-DDSM, The Cancer Imaging Archive (CC BY 3.0) · P_00118 RIGHT CC · Creative Commons Attribution 3.0 Unported · https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "In a fatty breast there is a <b>small, dense mass with an irregular shape and fine lines radiating from its margin (spiculation)</b>. An irregular spiculated mass is the mammographic feature most predictive of invasive carcinoma — the spicules are tumor infiltrating fat and the surrounding desmoplastic reaction. Such a lesion is <b>BI-RADS 5 (highly suggestive of malignancy)</b>, and the next step is a <b>tissue diagnosis by image-guided core needle biopsy</b>, even when the breast examination is normal."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Why spiculation means cancer</b>: Benign masses (cysts, fibroadenomas) push surrounding tissue away and keep a smooth, circumscribed edge. Invasive carcinoma infiltrates along fat and stroma and provokes a fibrotic (desmoplastic) response that pulls in Cooper ligaments; on film this appears as fine lines radiating from the mass. That is why an irregular spiculated mass carries a probability of malignancy above 95 %.<br> <b>Why core biopsy, and why first</b>: A core needle sample gives histology — invasive versus in situ, grade, and estrogen/progesterone receptor and HER2 status — which decides whether surgery or neoadjuvant therapy comes first. Going straight to surgery without a diagnosis risks an inadequate operation and skips the planning that receptor status allows.<br> <b>A normal examination does not lower the category</b>: A 1-cm lesion deep in the breast is usually not palpable; the imaging, not palpation, sets the risk."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">BI-RADS 5 (answer — biopsy)</th><th>BI-RADS 3 (short-interval follow-up)</th></tr></thead><tbody> <tr><td>Shape and margin</td><td><b>Irregular, spiculated</b></td><td>Oval, circumscribed</td></tr> <tr><td>Probability of malignancy</td><td>≥ 95 %</td><td>≤ 2 %</td></tr> <tr><td>Next step</td><td>Image-guided core needle biopsy</td><td>Mammography in 6 months</td></tr> </tbody></table> The margin of the mass decides the category: a smooth edge allows waiting, a spiculated edge demands tissue now."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(B) Repeat mammography in 6 months is correct for a BI-RADS 3 finding, such as a circumscribed oval mass with ≤ 2 % malignancy risk.\n(C) Breast MRI is used to stage a proven cancer or screen very high-risk women; it does not replace a biopsy of a suspicious mass.\n(D) Lumpectomy with sentinel node biopsy is appropriate after core biopsy has confirmed invasive cancer and receptor status is known.\n(E) Tamoxifen is endocrine therapy for a confirmed estrogen receptor-positive cancer or for risk reduction, not before any tissue diagnosis."
+   },
+   {
+    "k": "함정",
+    "v": "Choosing 6-month follow-up because she has no symptoms or palpable mass — a spiculated mass is BI-RADS 5 and needs tissue now."
+   },
+   {
+    "k": "제작 가정",
+    "v": "원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). CBIS-DDSM 기록에 나이가 없다(성별은 여성) — 유방암 검진 대상의 흔한 나이인 50대 후반과 가족력·호르몬 병력을 가정했다. 답은 유방촬영의 불규칙 침상 종괴로 가린다 (가정한 정보: 58-year-old woman · Her mother had colon cancer at 70 years of age · She has never taken hormone therapy)"
+   },
+   {
+    "k": "학습목표",
+    "v": "Recognize an irregular spiculated mass on mammography as highly suggestive of malignancy (BI-RADS 5) and proceed directly to image-guided core needle biopsy"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 84: Breast Cancer · Lee RS, Gimenez F, Hoogi A, et al. A curated mammography data set for use in computer-aided detection and diagnosis research. Sci Data. 2017;4:170177 ## 출처 CBIS-DDSM, The Cancer Imaging Archive (CC BY 3.0) · P_00118 RIGHT CC · Creative Commons Attribution 3.0 Unported · https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202340Z_일일영상_2026-12-01_6units_6q_79628464",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "다음 처치",
+   "decision": "불규칙하고 침상 경계인 유방 종괴는 BI-RADS 5 — 영상 유도 중심부 바늘 생검으로 조직 진단을 먼저 한다",
+   "rival": [
+    "B"
+   ],
+   "discriminator": "경계가 매끈하지 않고 침상이다 — 추적 관찰은 경계 명확한 타원형(BI-RADS 3)일 때다",
+   "steps": 2,
+   "chain": [
+    "영상: 지방형 유방의 작은 불규칙 고밀도 종괴, 가장자리에서 가는 선이 방사상으로 뻗음 → BI-RADS 5",
+    "악성 가능성 95 % 이상 → 수술 전에 영상 유도 중심부 바늘 생검으로 조직·수용체 확인"
+   ],
+   "key": [
+    {
+     "item": "영상: 불규칙한 모양과 침상 경계의 고밀도 종괴",
+     "why": "침윤성 유방암을 가장 강하게 시사하는 유방촬영 소견",
+     "also": []
+    }
+   ],
+   "ruleOut": [],
+   "management": [],
+   "background": [
+    {
+     "item": "Breast examination shows no masses, skin changes, or axillary lymphadenopathy",
+     "why": "작은 깊은 종괴는 만져지지 않는다 — 범주를 낮추지 않는다",
+     "also": []
+    },
+    {
+     "item": "Her mother had colon cancer at 70 years of age",
+     "why": "가정한 정보 — 유방암 가족력이 아니어서 판단에 영향이 적다",
+     "also": []
+    },
+    {
+     "item": "She has never taken hormone therapy",
+     "why": "가정한 정보 — 위험 인자 배경일 뿐 처치를 바꾸지 않는다",
+     "also": []
+    }
+   ],
+   "summary": "불규칙 침상 종괴는 BI-RADS 5 로 악성 가능성이 매우 높다. 만져지지 않아도 수술 전에 영상 유도 중심부 바늘 생검으로 조직 진단과 수용체 상태를 확인한다.",
+   "switch": {
+    "choice": "B",
+    "condition": "경계가 명확한 타원형 종괴(BI-RADS 3)였다면 6개월 뒤 유방촬영 추적"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0852.png",
+   "caption": "Mammogram, right breast craniocaudal view; the letter at the bottom is the original film marker — resized only (The Cancer Imaging Archive, CC BY 3.0) ※ The source dataset does not disclose age, sex, or history — the age, sex, and clinical scenario in the stem were assigned for this item; the image findings are unchanged",
+   "alt": "MG 영상"
+  },
+  "attribution": {
+   "dataset": "TCIA CBIS-DDSM (Curated Breast Imaging Subset of DDSM — 스캔 필름 유방촬영)",
+   "license": "Creative Commons Attribution 3.0 Unported",
+   "license_url": "https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/",
+   "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.9590.100.1.2.145324071712988313837851767370236088245",
+   "asset_id": "TCIA-CBIS-DDSM-P_00118_RIGHT_CC",
+   "text": "CBIS-DDSM, The Cancer Imaging Archive (CC BY 3.0) · P_00118 RIGHT CC"
+  },
+  "run_id": "20261130T202340Z_일일영상_2026-12-01_6units_6q_79628464",
+  "qid": "Q0003"
+ },
+ {
+  "id": "imaging-2026-0851",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "신경",
+  "kmleTopic": "",
+  "track": "base",
+  "weakPoint": "",
+  "subject_file": "신경",
+  "setSubject": "통합(USMLE 과목 배분 — 하루 세트의 영상 반쪽 6칸)",
+  "subtopic": "Neurology — sudden inability to stand from a chair",
+  "type": "Neurology — sudden inability to stand from a chair",
+  "modality": "MR",
+  "step": "Step 2",
+  "difficulty": 5,
+  "difficultyLabel": "최상",
+  "created": "2026-12-01",
+  "vignette": "A 68-year-old man is brought to the emergency department 2 hours after his wife found that he could not stand up from his chair after lunch. He has hypertension and type 2 diabetes mellitus. He is alert and follows commands. Pulse is 84/min and regular, and blood pressure is 176/94 mm Hg. Fingerstick glucose is 132 mg/dL. Noncontrast CT of the head shows no hemorrhage. MRI of the brain is shown.",
+  "question": "Which of the following findings is most likely on neurologic examination?",
+  "options": [
+   "Loss of pain sensation over the left face and right body",
+   "Weakness of the right face, arm, and leg to a similar degree",
+   "Weakness of the left face, arm, and leg to a similar degree",
+   "Weakness of the right leg greater than the right arm",
+   "Right homonymous hemianopia without weakness"
+  ],
+  "answer": 2,
+  "explanationText": "- 정답 핵심: On the DWI image (left panel) a <b>bright lesion</b> lies in the <b>posterior lentiform nucleus and posterior limb of the internal capsule on the screen's right</b>; the ADC map (right panel) is <b>dark at the same spot</b> — restricted diffusion, an <b>acute infarct</b>. MRI is displayed in radiological convention (the patient's left is on the screen's right), so this is the <b>left</b> striatocapsular region, supplied by the lenticulostriate branches of the MCA. The posterior limb carries the corticospinal and corticobulbar fibers packed closely together, so the deficit is <b>contralateral (right) weakness of face, arm, and leg to a similar degree</b>.\n- 원리: <b>Why DWI bright and ADC dark means \"acute\"</b>: Within minutes of ischemia, Na⁺/K⁺-ATPase fails, water moves into cells (cytotoxic edema), and its random motion is restricted. DWI shows this as high signal; the ADC map, which measures the diffusion itself, shows low values. A lesion bright on DWI only because of T2 \"shine-through\" would not be dark on ADC.<br> <b>Why the capsule gives an equal face–arm–leg deficit</b>: In the cortex, the motor homunculus is spread over a wide strip, so a cortical infarct affects some parts more than others (MCA: face and arm > leg; ACA: leg > arm). In the posterior limb of the internal capsule the same fibers are compressed into a few millimeters, so one small lesion weakens the whole contralateral side evenly.<br> <b>Reading sides</b>: CT and MRI are viewed as if facing the patient from the feet — the patient's left is on the viewer's right. Fibers cross in the medullary pyramids, so a left capsular lesion weakens the right body.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Left capsular infarct (answer)</th><th>Right capsular infarct (side error)</th></tr></thead><tbody> <tr><td>Lesion on the screen</td><td><b>Viewer's right</b> = patient's left</td><td>Viewer's left = patient's right</td></tr> <tr><td>Weak side</td><td><b>Right</b> face, arm, leg</td><td>Left face, arm, leg</td></tr> <tr><td>Pattern</td><td>Equal face–arm–leg (packed fibers)</td><td>Same pattern, opposite side</td></tr> </tbody></table> The anatomy is identical; only the reading convention decides. Ask first \"which side is the patient's left on this screen?\", then cross once at the pyramids.\n- 오답 이유:\n  - (A) Crossed facial and body sensory loss localizes to the lateral medulla (Wallenberg syndrome), a brainstem lesion not shown on this slice.\n  - (C) Left-sided weakness would be correct if the bright DWI lesion were on the viewer's left, i.e., in the patient's right internal capsule.\n  - (D) Leg-predominant weakness is the pattern of an anterior cerebral artery infarct of the medial frontal cortex, not of the compact internal capsule.\n  - (E) A homonymous hemianopia without weakness fits a posterior cerebral artery infarct of the occipital lobe, which is not where this lesion is.\n- 함정: Reading the screen's right as the patient's right — imaging uses radiological convention, so the lesion is on the left and the weakness is on the right.\n- 제작 가정: 원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). ISLES 2022 는 영상과 경색 분할만 공개하고 나이·성별·병력이 없다 — 깊은 관통동맥 경색이 흔한 고혈압·당뇨가 있는 60대 남성을 가정했다. 답은 영상의 병변 위치(왼쪽 선조체-속섬유막)로 가린다 (가정한 정보: 68-year-old man · could not stand up from his chair after lunch · He has hypertension and type 2 diabetes mellitus)\n- 학습목표: Localize an acute left striatocapsular infarct on DWI/ADC (radiological convention) and predict contralateral face–arm–leg motor weakness\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 438: Ischemic Stroke · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 437: Introduction to Cerebrovascular Diseases · Hernandez Petzsche MR, de la Rosa E, Hanning U, et al. ISLES 2022: A multi-center magnetic resonance imaging stroke lesion segmentation dataset. Sci Data. 2022;9:762\n\n## 출처\n- ISLES 2022 (Zenodo, CC BY 4.0) · strokecase0245 · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "On the DWI image (left panel) a <b>bright lesion</b> lies in the <b>posterior lentiform nucleus and posterior limb of the internal capsule on the screen's right</b>; the ADC map (right panel) is <b>dark at the same spot</b> — restricted diffusion, an <b>acute infarct</b>. MRI is displayed in radiological convention (the patient's left is on the screen's right), so this is the <b>left</b> striatocapsular region, supplied by the lenticulostriate branches of the MCA. The posterior limb carries the corticospinal and corticobulbar fibers packed closely together, so the deficit is <b>contralateral (right) weakness of face, arm, and leg to a similar degree</b>."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Why DWI bright and ADC dark means \"acute\"</b>: Within minutes of ischemia, Na⁺/K⁺-ATPase fails, water moves into cells (cytotoxic edema), and its random motion is restricted. DWI shows this as high signal; the ADC map, which measures the diffusion itself, shows low values. A lesion bright on DWI only because of T2 \"shine-through\" would not be dark on ADC.<br> <b>Why the capsule gives an equal face–arm–leg deficit</b>: In the cortex, the motor homunculus is spread over a wide strip, so a cortical infarct affects some parts more than others (MCA: face and arm > leg; ACA: leg > arm). In the posterior limb of the internal capsule the same fibers are compressed into a few millimeters, so one small lesion weakens the whole contralateral side evenly.<br> <b>Reading sides</b>: CT and MRI are viewed as if facing the patient from the feet — the patient's left is on the viewer's right. Fibers cross in the medullary pyramids, so a left capsular lesion weakens the right body."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Left capsular infarct (answer)</th><th>Right capsular infarct (side error)</th></tr></thead><tbody> <tr><td>Lesion on the screen</td><td><b>Viewer's right</b> = patient's left</td><td>Viewer's left = patient's right</td></tr> <tr><td>Weak side</td><td><b>Right</b> face, arm, leg</td><td>Left face, arm, leg</td></tr> <tr><td>Pattern</td><td>Equal face–arm–leg (packed fibers)</td><td>Same pattern, opposite side</td></tr> </tbody></table> The anatomy is identical; only the reading convention decides. Ask first \"which side is the patient's left on this screen?\", then cross once at the pyramids."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(A) Crossed facial and body sensory loss localizes to the lateral medulla (Wallenberg syndrome), a brainstem lesion not shown on this slice.\n(C) Left-sided weakness would be correct if the bright DWI lesion were on the viewer's left, i.e., in the patient's right internal capsule.\n(D) Leg-predominant weakness is the pattern of an anterior cerebral artery infarct of the medial frontal cortex, not of the compact internal capsule.\n(E) A homonymous hemianopia without weakness fits a posterior cerebral artery infarct of the occipital lobe, which is not where this lesion is."
+   },
+   {
+    "k": "함정",
+    "v": "Reading the screen's right as the patient's right — imaging uses radiological convention, so the lesion is on the left and the weakness is on the right."
+   },
+   {
+    "k": "제작 가정",
+    "v": "원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). ISLES 2022 는 영상과 경색 분할만 공개하고 나이·성별·병력이 없다 — 깊은 관통동맥 경색이 흔한 고혈압·당뇨가 있는 60대 남성을 가정했다. 답은 영상의 병변 위치(왼쪽 선조체-속섬유막)로 가린다 (가정한 정보: 68-year-old man · could not stand up from his chair after lunch · He has hypertension and type 2 diabetes mellitus)"
+   },
+   {
+    "k": "학습목표",
+    "v": "Localize an acute left striatocapsular infarct on DWI/ADC (radiological convention) and predict contralateral face–arm–leg motor weakness"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 438: Ischemic Stroke · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 437: Introduction to Cerebrovascular Diseases · Hernandez Petzsche MR, de la Rosa E, Hanning U, et al. ISLES 2022: A multi-center magnetic resonance imaging stroke lesion segmentation dataset. Sci Data. 2022;9:762 ## 출처 ISLES 2022 (Zenodo, CC BY 4.0) · strokecase0245 · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202340Z_일일영상_2026-12-01_6units_6q_79628464",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "DWI 고신호·ADC 저신호인 왼쪽 속섬유막 뒷다리 경색은 오른쪽 얼굴·팔·다리를 고르게 약하게 한다",
+   "rival": [
+    "C"
+   ],
+   "discriminator": "병변이 화면 오른쪽 = 환자 왼쪽(방사선학 관례) — 마비는 반대쪽인 오른쪽",
+   "steps": 3,
+   "chain": [
+    "영상: DWI 고신호 + 같은 자리 ADC 저신호 → 급성 경색",
+    "화면 오른쪽 = 환자 왼쪽 → 왼쪽 렌즈핵 뒤쪽·속섬유막 뒷다리",
+    "피질척수·피질연수 섬유가 모인 자리 + 추체 교차 → 오른쪽 얼굴·팔·다리 고른 위약"
+   ],
+   "key": [
+    {
+     "item": "영상: 화면 오른쪽 렌즈핵 뒤쪽·속섬유막 뒷다리의 DWI 고신호, 같은 자리 ADC 저신호",
+     "why": "급성 경색의 위치와 시기",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "Noncontrast CT of the head shows no hemorrhage",
+     "why": "출혈 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "Fingerstick glucose is 132 mg/dL",
+     "why": "저혈당에 의한 국소 신경 증상 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "He is alert and follows commands",
+     "why": "피질 증상(실어증·무시)이 두드러지지 않는 깊은 경색과 어울리지만 결정적이지 않다",
+     "also": []
+    },
+    {
+     "item": "He has hypertension and type 2 diabetes mellitus",
+     "why": "가정한 정보 — 관통동맥 질환의 위험 인자이나 답은 병변 위치로 정한다",
+     "also": []
+    }
+   ],
+   "summary": "DWI 고신호·ADC 저신호는 급성 경색이고, 방사선학 관례로 화면 오른쪽은 환자 왼쪽이다. 왼쪽 속섬유막 뒷다리 경색은 오른쪽 얼굴·팔·다리를 고르게 약하게 한다.",
+   "switch": {
+    "choice": "D",
+    "condition": "병변이 대뇌 반구 안쪽 이마엽 피질(전대뇌동맥 영역)에 있었다면 다리가 팔보다 약한 마비"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0851.png",
+   "caption": "Brain MRI, axial diffusion-weighted image (left) and ADC map (right) at the same level, radiological convention — no crop or adjustment (public challenge dataset on Zenodo, CC BY 4.0) ※ The source dataset does not disclose age, sex, or history — the age, sex, and clinical scenario in the stem were assigned for this item; the image findings are unchanged",
+   "alt": "MR 영상"
+  },
+  "attribution": {
+   "dataset": "ISLES 2022 (급성~아급성 허혈성 뇌졸중 MRI — DWI · ADC · FLAIR + 경색 분할)",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://zenodo.org/records/7153326",
+   "asset_id": "ISLES-strokecase0245",
+   "text": "ISLES 2022 (Zenodo, CC BY 4.0) · strokecase0245"
+  },
+  "run_id": "20261130T202340Z_일일영상_2026-12-01_6units_6q_79628464",
+  "qid": "Q0002"
+ },
+ {
+  "id": "imaging-2026-0850",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "근골격·류마티스",
+  "kmleTopic": "",
+  "track": "weak",
+  "weakPoint": "",
+  "subject_file": "근골격·류마티스",
+  "setSubject": "통합(USMLE 과목 배분 — 하루 세트의 영상 반쪽 6칸)",
+  "subtopic": "Orthopedics — older man unable to bear weight after a fall",
+  "type": "Orthopedics — older man unable to bear weight after a fall",
+  "modality": "XR_MSK",
+  "step": "Step 2",
+  "difficulty": 3,
+  "difficultyLabel": "중",
+  "created": "2026-12-01",
+  "vignette": "A 79-year-old man is brought to the emergency department 3 hours after he slipped on a wet bathroom floor and fell onto his right side. He cannot bear weight because of right groin pain. He lives alone and walked without assistance before the fall. He has hypertension treated with lisinopril. Pulse is 92/min and blood pressure is 148/86 mm Hg. The right lower extremity is shortened and externally rotated. Distal pulses and sensation are intact. Hemoglobin is 13.4 g/dL and serum creatinine is 0.9 mg/dL. An anteroposterior radiograph of the pelvis is shown.",
+  "question": "Which of the following is the most appropriate definitive treatment?",
+  "options": [
+   "Skeletal traction for 8 weeks",
+   "Protected weight bearing only",
+   "Hip arthroplasty",
+   "Cannulated screw fixation",
+   "Intramedullary nail fixation"
+  ],
+  "answer": 3,
+  "explanationText": "- 정답 핵심: On the patient's right (the viewer's left) the femoral head still sits in the acetabulum, but the <b>femoral neck is broken through</b> and the <b>shaft with the greater trochanter has ridden upward and outward</b>, losing all contact with the head — a <b>completely displaced intracapsular femoral neck fracture</b> (Garden IV). The left hip is normal. This explains the shortened, externally rotated leg. In a displaced neck fracture the retinacular branches of the <b>medial femoral circumflex artery</b> that run along the neck are torn, so fixing the head back often ends in <b>avascular necrosis or nonunion</b>. In an older patient the standard treatment is therefore <b>arthroplasty</b> (hemiarthroplasty, or total hip arthroplasty in an active patient), done early to allow walking.\n- 원리: <b>The femoral head is fed from below, along the neck</b>: In adults most of the blood to the head comes from retinacular branches of the medial femoral circumflex artery, which run up the neck inside the capsule; the artery of the ligamentum teres adds little. A fracture through the neck, especially a displaced one, tears these vessels and leaves the head without supply.<br> <b>Why that changes the operation</b>: Screws can hold a displaced head in place but cannot restore its blood flow, so in older adults the rates of avascular necrosis and nonunion are high and reoperation is common. Replacing the head removes that problem and lets the patient bear weight at once — important because bed rest in older adults brings pneumonia, venous thromboembolism, pressure ulcers and loss of independence.<br> <b>Fractures outside the capsule are different</b>: Intertrochanteric fractures lie below the capsule in well-perfused bone; the head's blood supply is spared, so they heal well and are fixed with a nail or sliding hip screw.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Displaced neck fracture, older adult (answer)</th><th>Nondisplaced neck fracture or young adult (screws)</th></tr></thead><tbody> <tr><td>Fragment contact</td><td><b>None</b> — shaft ridden up and out</td><td>Preserved or reducible</td></tr> <tr><td>Retinacular vessels</td><td>Torn</td><td>Often intact</td></tr> <tr><td>Risk of avascular necrosis/nonunion with fixation</td><td>High</td><td>Low enough to keep the native head</td></tr> <tr><td>Treatment</td><td><b>Arthroplasty</b></td><td>Cannulated screw fixation</td></tr> </tbody></table> The decision turns on two things: displacement (is the head's blood supply likely lost?) and the patient's age (is saving the native head worth the risk of a second operation?).\n- 오답 이유:\n  - (A) Prolonged skeletal traction is reserved for patients too ill for surgery; in older adults it brings pneumonia, clots and pressure ulcers.\n  - (B) Protected weight bearing alone suits only a stable, impacted fracture in a patient who cannot have surgery; this fracture is fully displaced.\n  - (D) Cannulated screws are chosen for a nondisplaced (impacted) neck fracture, or a displaced one in a young adult whose native head is worth saving.\n  - (E) An intramedullary nail or sliding hip screw is the treatment for an extracapsular intertrochanteric fracture, where the head's blood supply is spared.\n- 함정: Fixing a displaced femoral neck fracture with screws in an older adult — the torn retinacular vessels make avascular necrosis and nonunion likely.\n- 제작 가정: 원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). FracAtlas 는 골절 유무·주석 상자만 공개하고 나이·성별·병력이 없다 — 대퇴골 경부 골절이 가장 흔한 고령자(사진에 남성 외부 생식기가 보여 남성)와 넘어짐을 가정했다. 답은 영상의 전위된 경부 골절로 가린다 (가정한 정보: 79-year-old man · slipped on a wet bathroom floor · He lives alone and walked without assistance before the fall)\n- 학습목표: Recognize a completely displaced femoral neck fracture on a pelvic radiograph in an older adult and choose arthroplasty rather than internal fixation because the retrograde blood supply to the femoral head is disrupted\n- 근거·출처: Bhandari M, Swiontkowski M. Management of acute hip fracture. N Engl J Med. 2017;377(21):2053-2062 · Abedi MM, Lim C, Mazumdar M, et al. FracAtlas: a dataset for fracture classification, localization and segmentation of musculoskeletal radiographs. Sci Data. 2023;10:521\n\n## 출처\n- FracAtlas (figshare, CC BY 4.0) · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "On the patient's right (the viewer's left) the femoral head still sits in the acetabulum, but the <b>femoral neck is broken through</b> and the <b>shaft with the greater trochanter has ridden upward and outward</b>, losing all contact with the head — a <b>completely displaced intracapsular femoral neck fracture</b> (Garden IV). The left hip is normal. This explains the shortened, externally rotated leg. In a displaced neck fracture the retinacular branches of the <b>medial femoral circumflex artery</b> that run along the neck are torn, so fixing the head back often ends in <b>avascular necrosis or nonunion</b>. In an older patient the standard treatment is therefore <b>arthroplasty</b> (hemiarthroplasty, or total hip arthroplasty in an active patient), done early to allow walking."
+   },
+   {
+    "k": "원리",
+    "v": "<b>The femoral head is fed from below, along the neck</b>: In adults most of the blood to the head comes from retinacular branches of the medial femoral circumflex artery, which run up the neck inside the capsule; the artery of the ligamentum teres adds little. A fracture through the neck, especially a displaced one, tears these vessels and leaves the head without supply.<br> <b>Why that changes the operation</b>: Screws can hold a displaced head in place but cannot restore its blood flow, so in older adults the rates of avascular necrosis and nonunion are high and reoperation is common. Replacing the head removes that problem and lets the patient bear weight at once — important because bed rest in older adults brings pneumonia, venous thromboembolism, pressure ulcers and loss of independence.<br> <b>Fractures outside the capsule are different</b>: Intertrochanteric fractures lie below the capsule in well-perfused bone; the head's blood supply is spared, so they heal well and are fixed with a nail or sliding hip screw."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Displaced neck fracture, older adult (answer)</th><th>Nondisplaced neck fracture or young adult (screws)</th></tr></thead><tbody> <tr><td>Fragment contact</td><td><b>None</b> — shaft ridden up and out</td><td>Preserved or reducible</td></tr> <tr><td>Retinacular vessels</td><td>Torn</td><td>Often intact</td></tr> <tr><td>Risk of avascular necrosis/nonunion with fixation</td><td>High</td><td>Low enough to keep the native head</td></tr> <tr><td>Treatment</td><td><b>Arthroplasty</b></td><td>Cannulated screw fixation</td></tr> </tbody></table> The decision turns on two things: displacement (is the head's blood supply likely lost?) and the patient's age (is saving the native head worth the risk of a second operation?)."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(A) Prolonged skeletal traction is reserved for patients too ill for surgery; in older adults it brings pneumonia, clots and pressure ulcers.\n(B) Protected weight bearing alone suits only a stable, impacted fracture in a patient who cannot have surgery; this fracture is fully displaced.\n(D) Cannulated screws are chosen for a nondisplaced (impacted) neck fracture, or a displaced one in a young adult whose native head is worth saving.\n(E) An intramedullary nail or sliding hip screw is the treatment for an extracapsular intertrochanteric fracture, where the head's blood supply is spared."
+   },
+   {
+    "k": "함정",
+    "v": "Fixing a displaced femoral neck fracture with screws in an older adult — the torn retinacular vessels make avascular necrosis and nonunion likely."
+   },
+   {
+    "k": "제작 가정",
+    "v": "원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). FracAtlas 는 골절 유무·주석 상자만 공개하고 나이·성별·병력이 없다 — 대퇴골 경부 골절이 가장 흔한 고령자(사진에 남성 외부 생식기가 보여 남성)와 넘어짐을 가정했다. 답은 영상의 전위된 경부 골절로 가린다 (가정한 정보: 79-year-old man · slipped on a wet bathroom floor · He lives alone and walked without assistance before the fall)"
+   },
+   {
+    "k": "학습목표",
+    "v": "Recognize a completely displaced femoral neck fracture on a pelvic radiograph in an older adult and choose arthroplasty rather than internal fixation because the retrograde blood supply to the femoral head is disrupted"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Bhandari M, Swiontkowski M. Management of acute hip fracture. N Engl J Med. 2017;377(21):2053-2062 · Abedi MM, Lim C, Mazumdar M, et al. FracAtlas: a dataset for fracture classification, localization and segmentation of musculoskeletal radiographs. Sci Data. 2023;10:521 ## 출처 FracAtlas (figshare, CC BY 4.0) · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202340Z_일일영상_2026-12-01_6units_6q_79628464",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "고령자의 완전 전위 대퇴골 경부(관절낭 내) 골절은 대퇴골두 혈류가 끊겨 고정 후 무혈성 괴사·불유합 위험이 높다 — 인공관절치환술이 표준이다",
+   "rival": [
+    "D"
+   ],
+   "discriminator": "골편 접촉이 전혀 없는 전위 골절이고 고령이다 — 나사 고정은 비전위 골절이나 젊은 환자일 때다",
+   "steps": 2,
+   "chain": [
+    "영상: 오른쪽 대퇴골두는 비구에 남고 경부가 끊겨 간부·대전자가 위·바깥으로 전위 → 완전 전위 관절낭 내 경부 골절",
+    "망막 혈관(내측 대퇴회선동맥 분지) 손상 + 고령 → 고정 대신 인공관절치환술"
+   ],
+   "key": [
+    {
+     "item": "영상: 오른쪽 대퇴골 경부가 끊겨 간부와 대전자가 위·바깥으로 올라가 골두와 접촉이 없음",
+     "why": "완전 전위 관절낭 내 골절",
+     "also": []
+    },
+    {
+     "item": "The right lower extremity is shortened and externally rotated",
+     "why": "전위된 고관절 골절의 전형적 자세",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "Distal pulses and sensation are intact",
+     "why": "동반 혈관·신경 손상 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "79-year-old man",
+     "why": "가정한 정보 — 나이가 고정 대신 치환술을 고르는 근거를 더하지만 전위 여부는 영상으로 정한다",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "He lives alone and walked without assistance before the fall",
+     "why": "가정한 정보 — 활동적인 환자는 전치환술을 고려하는 배경",
+     "also": []
+    }
+   ],
+   "summary": "골두가 비구에 남고 경부가 끊겨 간부가 위로 올라간 완전 전위 경부 골절이다. 골두로 가는 혈관이 찢겨 고령자에서는 나사 고정 대신 인공관절치환술을 한다.",
+   "switch": {
+    "choice": "D",
+    "condition": "골절이 감입된 비전위 경부 골절이거나 환자가 40세였다면 유관 나사 고정"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0850.png",
+   "caption": "Anteroposterior radiograph of the pelvis and proximal femurs — resized only, no crop or adjustment (figshare, CC BY 4.0) ※ The source dataset does not disclose age, sex, or history — the age, sex, and clinical scenario in the stem were assigned for this item; the image findings are unchanged",
+   "alt": "XR_MSK 영상"
+  },
+  "attribution": {
+   "dataset": "FracAtlas: A Dataset for Fracture Classification, Localization and Segmentation",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://figshare.com/articles/dataset/The_dataset/22363012",
+   "asset_id": "FRACATLAS-IMG0002337",
+   "text": "FracAtlas (figshare, CC BY 4.0)"
+  },
+  "run_id": "20261130T202340Z_일일영상_2026-12-01_6units_6q_79628464",
+  "qid": "Q0001"
+ },
+ {
   "id": "imaging-2026-0849",
   "exam": "imaging",
   "style": "usmle_style",
