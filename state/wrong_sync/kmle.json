@@ -2015,8 +2015,29 @@
    "date": "2026-11-30",
    "device": "pc-haprn5",
    "note": ""
+  },
+  "kmle-2026-2065": {
+   "id": "kmle-2026-2065",
+   "exam": "kmle",
+   "subject": "General Surgery",
+   "step": "",
+   "type": "Forty Hours of Constant Right Upper Belly Pain and Fever with a Tender Mass under the Ribs in a Healthy Woman in Her Mid-forties",
+   "style": "",
+   "modality": "",
+   "question": "가장 적절한 치료는?",
+   "chosen": 3,
+   "chosenText": "내시경역행담췌관조영술",
+   "answer": 1,
+   "answerText": "조기 복강경 담낭절제술",
+   "coreNote": "",
+   "differ": "",
+   "decision": "급성 결석 담낭염이고 백혈구 18,000 초과·만져지는 압통 덩이로 중등증이지만 장기 기능 장애가 없다. 건강하고 72시간 이내이므로 조기 복강경 담낭절제술을 하고, 총담관 돌 소견이 없어 담관 처치는 필요 없다.",
+   "source": "KMLE 2026 / Claude",
+   "date": "2026-11-30",
+   "device": "pc-haprn5",
+   "note": ""
   }
  },
  "removed": {},
- "updated": "2026-11-30T00:21:42.445Z"
+ "updated": "2026-11-30T00:23:44.741Z"
 }
