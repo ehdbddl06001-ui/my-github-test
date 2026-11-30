@@ -1204,6 +1204,30 @@ class OutlineFrame(unittest.TestCase):
         self.assertGreater(len(set(out["days"])), 1)                             # 푼 수가 같으면 날마다 시작 과목이 다르다
         self.assertEqual(out["cnt"], {"Cardiology": 2})                          # 겹친 문항은 한 번만
 
+    def test_quiz_deck_spreads_image_questions(self):
+        # 2026-11-30 사용자 「앞의 10문항이 다 글이었다」 — 날짜 묶음 안에서 사진 문항을 비율대로 고르게, 영상 카드 과목은 kmleTopic 으로
+        app = (ROOT / "docs" / "app.js").read_text(encoding="utf-8")
+        a, b = app.index("/* <subject-balance>"), app.index("/* </subject-balance> */")
+        block = app[a:b]
+        self.assertIn("spreadFigures(weakOrder(", app)                          # 약점 칸도 흩는다
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node 없음")
+        txt = [{"id": f"t{i}", "subject": s, "created": "2026-11-30"} for i, s in enumerate(["Cardiology", "Neurology", "Pulmonology", "Rheumatology"] * 2)]
+        img = [{"id": f"i{i}", "subject": "순환기", "kmleTopic": "Cardiology", "created": "2026-11-30", "figureImg": {"src": "x.png"}} for i in range(4)]
+        script = (block + ";const qs=" + json.dumps(txt + img) + ";"
+                  "const L=balanceBySubject(qs,{},'2026-12-01');"
+                  "console.log(JSON.stringify({pat:L.map(q=>hasFigure(q)?'I':'T').join(''),keys:L.map(subjKey),"
+                  "same:spreadFigures(qs.slice(0,8)).map(q=>q.id).join(',')===qs.slice(0,8).map(q=>q.id).join(',')}));")
+        r = subprocess.run([node, "-e", script], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        out = json.loads(r.stdout)
+        self.assertEqual(len(out["pat"]), 12)
+        self.assertNotIn("TTT", out["pat"])                                     # 글 8 · 사진 4 → 글이 셋 넘게 붙지 않는다
+        self.assertIn("I", out["pat"][:3])                                     # 앞에서부터 사진이 나온다
+        self.assertEqual(set(out["keys"]), {"Cardiology", "Neurology", "Pulmonology", "Rheumatology"})   # 영상 카드도 영어 과목 열쇠
+        self.assertTrue(out["same"])                                            # 사진이 없으면 순서 그대로
+
 
 class ConceptFigures(unittest.TestCase):
     """정리본 그림(2026-09-27) — 확실한 라벨만 · 라벨은 풀 기록에서 · 공개 저장소에 실을 수 있는 라이선스."""
