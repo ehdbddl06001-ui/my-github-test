@@ -626,9 +626,10 @@ const LEARN = (() => {
 
   /* ---------- 인출 확인 · 변형 문제 · 자기 표시 ---------- */
   // 판형 12 — 단원 끝의 「30초 구술 체크」. 종이(필기장) 안에서는 단추가 숨으므로 답을 가림막(.tape) 아래에 두고 톡 쳐서 연다.
-  /* 30초 퀴즈(2026-11-23 사용자 「말로 확인하는 것보다 간단한 퀴즈로」) — 구술 체크의 질문마다 보기 넷을 만든다. 정답은 그 질문의 답,
-     오답은 같은 정리본의 다른 질문의 답이고, 셋이 안 되면(질문이 서넛뿐인 정리본이 많다) 같은 과의 다른 정리본 답에서 길이가 비슷한 것으로
-     채운다. 새 콘텐츠를 쓰지 않는다 — 그래서 보기가 어색한 문항이 섞일 수 있다(사용자가 알고 고른 방식).
+  /* 30초 퀴즈(2026-11-23 사용자 「말로 확인하는 것보다 간단한 퀴즈로」) — 구술 체크의 질문마다 보기 넷을 만든다. 정답은 그 질문의 답.
+     오답 보기(2026-11-30 고침): ① 그 질문의 함정 보기 `d`(정리본 frontmatter `checks[].d`, 그 질문에 그럴듯하지만 틀린 답) →
+     ② 모자라면 다른 정리본의 답(같은 과 먼저, 길이가 비슷한 것 먼저). **같은 정리본의 다른 질문의 답은 보기로 쓰지 않는다** —
+     예전엔 그것으로 채워서 질문마다 보기 묶음이 같았고, 위 문항의 답을 지우면 아래 문항이 저절로 풀렸다(사용자 지적).
      보기와 그 순서는 정리본 id · 질문 번호 · 글자로 **정해진다**(무작위가 아니다) — 종이 위에 써 둔 필기가 보기 자리와 어긋나지 않게. */
   function qzHash(s) {
     let h = 2166136261;
@@ -636,19 +637,22 @@ const LEARN = (() => {
     return h >>> 0;
   }
   function quizOptions(c, i) {
-    const ans = String(c.checks[i].a), key = String(c.id) + "#" + i, own = [], seen = {};
+    const ans = String(c.checks[i].a), key = String(c.id) + "#" + i, seen = {};
     seen[ans] = 1;
-    c.checks.forEach((k, j) => { const t = String(k.a); if (j !== i && !seen[t]) { seen[t] = 1; own.push({ t, s: qzHash(key + t) }); } });
-    let pool = own.sort((a, b) => a.s - b.s).slice(0, 3);
+    c.checks.forEach((k) => { seen[String(k.a)] = 1; });          // 같은 정리본의 다른 답은 쓰지 않는다(지우기로 풀린다)
+    let pool = [];
+    (c.checks[i].d || []).forEach((x) => { const t = String(x); if (t && !seen[t]) { seen[t] = 1; pool.push({ t }); } });
+    pool = pool.slice(0, 3);
     if (pool.length < 3) {
       const far = (t) => (Math.abs(t.length - ans.length) > Math.max(12, ans.length * 0.6) ? 1 : 0);      // 길이로 답이 드러나지 않게 비슷한 길이 먼저
       const ext = [];
       Object.keys(CONCEPTS).forEach((id) => {
         const o = CONCEPTS[id];
-        if (id === c.id || !c.topic || o.topic !== c.topic) return;
-        (o.checks || []).forEach((k) => { const t = String(k.a); if (!seen[t]) { seen[t] = 1; ext.push({ t, far: far(t), s: qzHash(key + t) }); } });
+        if (id === c.id) return;
+        const other = c.topic && o.topic === c.topic ? 0 : 1;                                     // 같은 과 먼저
+        (o.checks || []).forEach((k) => { const t = String(k.a); if (!seen[t]) { seen[t] = 1; ext.push({ t, other, far: far(t), s: qzHash(key + t) }); } });
       });
-      ext.sort((a, b) => a.far - b.far || a.s - b.s);
+      ext.sort((a, b) => a.other - b.other || a.far - b.far || a.s - b.s);
       pool = pool.concat(ext.slice(0, 3 - pool.length));
     }
     const opts = pool.map((x) => ({ t: x.t, ok: false }));
