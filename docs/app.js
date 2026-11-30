@@ -505,13 +505,34 @@ function seedHash(s) {
   for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
   return h >>> 0;
 }
+// 과목 열쇠 — 영상 카드는 subject 가 한글(「순환기」)이고 글 문항은 영어(「Cardiology」)라, 영상 카드는 KMLE 과목 이름(kmleTopic)으로
+// 맞춘다(2026-11-30). 안 맞추면 같은 과의 글 · 영상 문항이 다른 과로 세져 나란히 붙을 수 있었다.
+function subjKey(q) { return (q && (q.kmleTopic || q.subject)) || ""; }
+// 사진(영상 자료)이 붙은 문항 — 영상 세트 안에서도 사진 없이 글로 바뀐 칸은 글 문항으로 센다
+function hasFigure(q) { return !!(q && q.figureImg && q.figureImg.src); }
+/* 사진 문항 고르게 흩기(2026-11-30 사용자 요청 「앞의 10문항이 다 글이었다 — 영상 있는 것과 없는 것이 섞여 나오게」).
+   목록 안 사진 문항의 비율대로 자리를 고르게 나눈다(사진 k · 전체 N 이면 p 번째 자리까지 사진 ≈ p·k/N 개). 사진끼리 · 글끼리의
+   원래 순서는 그대로 — 과목 돌림 · 가중 순서를 깨지 않는다. 하루 세트(글 16 · 영상 16)면 거의 번갈아 나온다. */
+function spreadFigures(list) {
+  const img = [], txt = [];
+  list.forEach((q) => (hasFigure(q) ? img : txt).push(q));
+  if (!img.length || !txt.length) return list;
+  const N = list.length, out = [];
+  let i = 0, j = 0;
+  for (let p = 0; p < N; p++) {
+    const want = Math.floor((p + 1) * img.length / N + 0.5);
+    if ((i < want && i < img.length) || j >= txt.length) out.push(img[i++]);
+    else out.push(txt[j++]);
+  }
+  return out;
+}
 // {과목: 푼 문항 수} — 같은 문항이 여러 덱에 있어도 한 번만 센다.
 function solvedBySubject(questions, solved) {
   const cnt = {}, seen = new Set();
   questions.forEach((q) => {
     if (!q || !q.id || seen.has(q.id) || !solved.has(q.id)) return;
     seen.add(q.id);
-    const s = q.subject || "";
+    const s = subjKey(q);
     cnt[s] = (cnt[s] || 0) + 1;
   });
   return cnt;
@@ -524,13 +545,14 @@ function balanceBySubject(list, counts, day) {
   list.forEach((q) => { const k = q.created || ""; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(q); });
   const out = [];
   [...groups.keys()].sort().reverse().forEach((k) => {          // 최신 날짜부터 · 날짜 없는 문항은 맨 뒤
-    const by = new Map();
-    groups.get(k).forEach((q) => { const s = q.subject || ""; if (!by.has(s)) by.set(s, []); by.get(s).push(q); });
+    const by = new Map(), g = [];
+    groups.get(k).forEach((q) => { const s = subjKey(q); if (!by.has(s)) by.set(s, []); by.get(s).push(q); });
     const subs = [...by.keys()].sort(cmp);
     for (let i = 0, took = true; took; i++) {
       took = false;
-      subs.forEach((s) => { const a = by.get(s); if (i < a.length) { out.push(a[i]); took = true; } });
+      subs.forEach((s) => { const a = by.get(s); if (i < a.length) { g.push(a[i]); took = true; } });
     }
+    spreadFigures(g).forEach((q) => out.push(q));                 // 날짜 묶음 안에서 사진 문항을 고르게
   });
   return out;
 }
@@ -652,7 +674,7 @@ function currentWeights() {
 // 두 칸 엮기 — 🎯 약점 칸 순서와 ⚖️ 기본 칸(과목 돌림) 순서. k0 = 무늬를 이어 갈 자리
 function trackLists(list, solved, k0) {
   const day = todayStr();
-  const weak = weakOrder(list, currentWeights(), day);
+  const weak = spreadFigures(weakOrder(list, currentWeights(), day));     // 약점 칸도 사진 문항을 고르게(2026-11-30)
   if ($("mode").value === "weak") return weak.map((q) => ({ q, track: "weak" }));
   const all = [].concat(KMLE, USMLE, IMAGING, VARIANT);
   return mixTracks(weak, balanceBySubject(list, solvedBySubject(all, solved || solvedIds()), day), k0);
