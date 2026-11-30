@@ -874,8 +874,29 @@
    "date": "2026-11-26",
    "device": "pc-6cgqx4",
    "note": ""
+  },
+  "imaging-2026-0835": {
+   "id": "imaging-2026-0835",
+   "exam": "imaging",
+   "subject": "응급·중환자",
+   "step": "",
+   "type": "응급 — 빈 약통 옆에서 의식 저하로 발견된 여성",
+   "style": "kmle_style",
+   "modality": "ECG",
+   "question": "다음으로 가장 적절한 처치는?",
+   "chosen": 2,
+   "chosenText": "플루마제닐 정맥 주사",
+   "answer": 4,
+   "answerText": "탄산수소나트륨 정맥 주사",
+   "coreNote": "",
+   "differ": "",
+   "decision": "넓은 QRS 빈맥과 aVR 말단 R, 항콜린 증상이 삼환계 항우울제 중독을 가리킨다. 나트륨통로 차단을 되돌리는 탄산수소나트륨 정주가 다음 처치다.",
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261129T203052Z_일일영상_2026-11-30_16units_16q_ca2b603d",
+   "date": "2026-11-30",
+   "device": "pc-haprn5",
+   "note": ""
   }
  },
  "removed": {},
- "updated": "2026-11-27T05:07:01.733Z"
+ "updated": "2026-11-30T08:35:06.095Z"
 }
