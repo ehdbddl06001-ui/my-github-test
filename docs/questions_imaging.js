@@ -2,6 +2,393 @@
 // 원본: content/imaging/**/*.md  →  `python pipelines/export_imaging_web.py`로 재생성
 window.IMAGING_QUESTIONS = [
  {
+  "id": "imaging-2026-0858",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "순환기",
+  "kmleTopic": "",
+  "track": "",
+  "weakPoint": "",
+  "subject_file": "순환기",
+  "setSubject": "순환기 — 12유도 심전도 판독",
+  "subtopic": "ECG interpretation — slow pulse on a routine visit",
+  "type": "ECG interpretation — slow pulse on a routine visit",
+  "modality": "ECG",
+  "step": "Step 2",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-12-01",
+  "vignette": "A 66-year-old man comes to the physician for a routine follow-up visit. Four weeks ago, metoprolol was started for exertional angina, and since then he has had no chest pain. He feels well and has had no dizziness or syncope. He takes no other medications. His pulse is 50/min and regular, and blood pressure is 128/76 mm Hg. Serum potassium and thyroid-stimulating hormone levels are within normal limits. A 12-lead ECG is shown.",
+  "question": "Which of the following best describes this rhythm?",
+  "options": [
+   "Sinus bradycardia",
+   "First-degree AV block",
+   "Second-degree AV block, Mobitz type I",
+   "Accelerated junctional rhythm",
+   "2:1 second-degree AV block"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답 핵심: Every QRS is preceded by <b>one identical upright P wave in lead II</b>, the <b>PR interval is constant at about 0.15 s</b> (under one large box), and the <b>RR interval is regular at about 1.2 s (≈ 49/min)</b>. There are no nonconducted P waves and the QRS is narrow. That is <b>sinus bradycardia</b> — here an expected effect of the newly started beta-blocker, needing no treatment while he is asymptomatic. (The tall chest-lead voltages are an incidental finding.)\n- 원리: <b>Four questions sort any slow rhythm</b>: Is there a P before every QRS? Is every P followed by a QRS? Is the PR constant, and is it normal (0.12–0.20 s)? Is the P upright in II (coming from the sinus node)? If all four are \"yes\", the conduction system is intact and only the sinus node is firing slowly.<br> <b>Why beta-blockers do this</b>: Sympathetic stimulation through β1 receptors raises the slope of phase-4 depolarization in sinus node cells (via cAMP and the funny current). Blocking it flattens that slope, so the cell takes longer to reach threshold and the rate falls. The same block lengthens AV-node conduction, so high doses can also prolong the PR — but here the PR is normal.<br> <b>When it matters</b>: Sinus bradycardia without symptoms is benign and often the therapeutic goal in angina. It needs action only with dizziness, syncope, hypotension, or pauses.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Sinus bradycardia (answer)</th><th>First-degree AV block (closest distractor)</th></tr></thead><tbody> <tr><td>P to QRS</td><td>1:1</td><td>1:1</td></tr> <tr><td>PR interval</td><td><b>Normal (≈ 0.15 s)</b></td><td><b>&gt; 0.20 s</b>, constant</td></tr> <tr><td>Rate</td><td>&lt; 50–60/min</td><td>Any rate</td></tr> <tr><td>Site of the change</td><td>Sinus node automaticity</td><td>AV node conduction delay</td></tr> </tbody></table> Both show a P before every QRS; measure the PR. Rate tells you about the sinus node, PR tells you about the AV node, and a beta-blocker can affect either.\n- 오답 이유:\n  - (B) First-degree AV block would be correct if every P conducted but the PR interval were longer than 0.20 s (more than one large box).\n  - (C) Mobitz type I would be correct if the PR lengthened progressively until one P wave failed to conduct, giving grouped beats.\n  - (D) Accelerated junctional rhythm would show absent or inverted P waves near the QRS at a rate of about 60–100/min, not upright P waves before each beat.\n  - (E) 2:1 AV block would show an extra nonconducted P wave between beats, so the atrial rate would be about twice the ventricular rate.\n- 함정: Calling any slow rhythm on a beta-blocker 'AV block' — with a normal constant PR and one P per QRS, it is simply sinus bradycardia.\n- 학습목표: Identify sinus bradycardia (a normal upright P before every QRS with a constant normal PR at a rate below 50/min) and separate it from AV block and junctional rhythm\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 251: The Bradyarrhythmias: Disorders of the Sinoatrial Node · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154\n\n## 출처\n- PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 12707 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "Every QRS is preceded by <b>one identical upright P wave in lead II</b>, the <b>PR interval is constant at about 0.15 s</b> (under one large box), and the <b>RR interval is regular at about 1.2 s (≈ 49/min)</b>. There are no nonconducted P waves and the QRS is narrow. That is <b>sinus bradycardia</b> — here an expected effect of the newly started beta-blocker, needing no treatment while he is asymptomatic. (The tall chest-lead voltages are an incidental finding.)"
+   },
+   {
+    "k": "원리",
+    "v": "<b>Four questions sort any slow rhythm</b>: Is there a P before every QRS? Is every P followed by a QRS? Is the PR constant, and is it normal (0.12–0.20 s)? Is the P upright in II (coming from the sinus node)? If all four are \"yes\", the conduction system is intact and only the sinus node is firing slowly.<br> <b>Why beta-blockers do this</b>: Sympathetic stimulation through β1 receptors raises the slope of phase-4 depolarization in sinus node cells (via cAMP and the funny current). Blocking it flattens that slope, so the cell takes longer to reach threshold and the rate falls. The same block lengthens AV-node conduction, so high doses can also prolong the PR — but here the PR is normal.<br> <b>When it matters</b>: Sinus bradycardia without symptoms is benign and often the therapeutic goal in angina. It needs action only with dizziness, syncope, hypotension, or pauses."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Sinus bradycardia (answer)</th><th>First-degree AV block (closest distractor)</th></tr></thead><tbody> <tr><td>P to QRS</td><td>1:1</td><td>1:1</td></tr> <tr><td>PR interval</td><td><b>Normal (≈ 0.15 s)</b></td><td><b>&gt; 0.20 s</b>, constant</td></tr> <tr><td>Rate</td><td>&lt; 50–60/min</td><td>Any rate</td></tr> <tr><td>Site of the change</td><td>Sinus node automaticity</td><td>AV node conduction delay</td></tr> </tbody></table> Both show a P before every QRS; measure the PR. Rate tells you about the sinus node, PR tells you about the AV node, and a beta-blocker can affect either."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(B) First-degree AV block would be correct if every P conducted but the PR interval were longer than 0.20 s (more than one large box).\n(C) Mobitz type I would be correct if the PR lengthened progressively until one P wave failed to conduct, giving grouped beats.\n(D) Accelerated junctional rhythm would show absent or inverted P waves near the QRS at a rate of about 60–100/min, not upright P waves before each beat.\n(E) 2:1 AV block would show an extra nonconducted P wave between beats, so the atrial rate would be about twice the ventricular rate."
+   },
+   {
+    "k": "함정",
+    "v": "Calling any slow rhythm on a beta-blocker 'AV block' — with a normal constant PR and one P per QRS, it is simply sinus bradycardia."
+   },
+   {
+    "k": "학습목표",
+    "v": "Identify sinus bradycardia (a normal upright P before every QRS with a constant normal PR at a rate below 50/min) and separate it from AV block and junctional rhythm"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 251: The Bradyarrhythmias: Disorders of the Sinoatrial Node · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154 ## 출처 PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 12707 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202630Z_일일심전도_2026-12-01_3units_3q_2d9c647f",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "매 QRS 앞에 같은 모양의 양성 P 가 있고 PR 이 0.15초로 일정하며 박동수가 약 49회/분이면 동서맥이다",
+   "rival": [
+    "B"
+   ],
+   "discriminator": "PR 이 약 0.15초로 정상 — 0.20초를 넘지 않아 1도 방실차단이 아니다",
+   "steps": 2,
+   "chain": [
+    "영상: 매 QRS 앞 양성 P, 전도 안 된 P 없음, RR 약 1.2초 → 1:1 전도의 느린 동리듬",
+    "영상: PR 약 0.15초 일정 → 방실 전도 정상 = 동서맥(베타차단제 효과)"
+   ],
+   "key": [
+    {
+     "item": "영상: II 에서 매 QRS 앞 같은 모양 양성 P, PR 약 0.15초 일정, RR 약 1.2초",
+     "why": "동결절 기원 1:1 전도의 서맥",
+     "also": []
+    },
+    {
+     "item": "metoprolol was started for exertional angina",
+     "why": "동결절 자동능을 낮추는 원인",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "Serum potassium and thyroid-stimulating hormone levels are within normal limits",
+     "why": "고칼륨혈증·갑상선기능저하증에 의한 서맥 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "has had no dizziness or syncope",
+     "why": "증상이 없어 치료가 필요 없다",
+     "also": []
+    }
+   ],
+   "background": [],
+   "summary": "매 QRS 앞에 양성 P 가 있고 PR 이 0.15초로 일정하며 박동수가 약 49회/분이다. 베타차단제를 시작한 뒤의 동서맥이다.",
+   "switch": {
+    "choice": "B",
+    "condition": "P 마다 QRS 가 따르지만 PR 이 0.28초로 길었다면 1도 방실차단"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0858.png",
+   "caption": "12-lead ECG, 25 mm/s, 10 mm/mV, 3×4 + lead II rhythm strip (PTB-XL, PhysioNet, CC BY 4.0; raw signal, no filtering)",
+   "alt": "ECG 영상"
+  },
+  "attribution": {
+   "dataset": "PTB-XL, a large publicly available electrocardiography dataset",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+   "url": "https://physionet.org/content/ptb-xl/1.0.3/records500/12000/#files-panel",
+   "asset_id": "PTBXL-12707",
+   "text": "PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 12707"
+  },
+  "run_id": "20261130T202630Z_일일심전도_2026-12-01_3units_3q_2d9c647f",
+  "qid": "Q0003"
+ },
+ {
+  "id": "imaging-2026-0857",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "순환기",
+  "kmleTopic": "Cardiology",
+  "track": "",
+  "weakPoint": "",
+  "subject_file": "순환기",
+  "setSubject": "순환기 — 12유도 심전도 판독",
+  "subtopic": "심전도 처치 — 약을 먹어도 숨이 찬 심부전 남성",
+  "type": "심전도 처치 — 약을 먹어도 숨이 찬 심부전 남성",
+  "modality": "ECG",
+  "step": "",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-12-01",
+  "vignette": "70세 남자가 6개월 전부터 평지를 100 m 걸으면 숨이 차서 왔다. 2년 전 비허혈성 확장심근병증으로 진단받았고, 지난 4개월 동안 사쿠비트릴-발사르탄, 비소프롤롤, 스피로노락톤, 다파글리플로진을 최대 내약 용량으로 먹고 있다. 혈압 108/66 mmHg, 맥박 84회/분, 산소포화도 96 % 이다. 양쪽 발목에 가벼운 오목부종이 있다. 혈청 칼륨 4.6 mEq/L, 크레아티닌 1.1 mg/dL 이다. 심장초음파에서 좌심실 박출률은 28 % 이고 좌심실이 커져 있다. 12유도 심전도는 그림과 같다.",
+  "question": "다음으로 가장 적절한 치료는?",
+  "options": [
+   "디곡신 추가",
+   "이바브라딘 추가",
+   "제세동 기능을 포함한 심장재동기화치료",
+   "이식형 제세동기 단독 삽입",
+   "단일 심실 조율 심박동기 삽입"
+  ],
+  "answer": 3,
+  "explanationText": "- 정답 핵심: 심전도는 <b>동리듬</b>이고 <b>QRS 폭이 약 0.16초</b>로 넓으며, <b>I·aVL·V5·V6 에 넓고 끝이 갈라진 R(중격 q 없음)</b>, <b>V1~V3 에 넓고 깊은 QS</b>, QRS 와 반대 방향의 ST-T 가 있어 <b>완전 좌각차단</b>이다. 4개월 이상 <b>최적 약물치료에도 증상(NYHA III)</b>이 있고 <b>박출률 28 %(35 % 이하)</b>인 심부전에서 <b>QRS ≥ 0.15초의 좌각차단</b>은 심장재동기화치료의 가장 강한 적응증이다. 박출률이 35 % 이하라 돌연사 예방도 필요하므로 <b>제세동 기능을 포함한 심장재동기화치료(CRT-D)</b>가 가장 적절하다.\n- 원리: <b>좌각차단은 좌심실을 엇박자로 수축시킨다</b>: 좌각이 막히면 전기 신호가 오른쪽에서 근육을 타고 천천히 왼쪽으로 퍼진다. 그래서 중격이 먼저, 좌심실 옆벽은 한참 뒤에 수축하고, 그 사이 중격이 엉뚱하게 움직여 한 번의 수축으로 짜낼 피가 줄며 승모판 역류도 늘어난다. 이미 약해진 심장에서 이 엇박자는 박출을 더 떨어뜨린다.<br> <b>재동기화가 하는 일</b>: 우심실과 좌심실 옆벽(관상정맥동을 통한 전극)을 동시에 조율해 두 벽이 함께 수축하게 한다. 그 결과 박출률과 증상이 좋아지고 입원과 사망이 줄며, 시간이 지나면 좌심실이 다시 작아진다(역리모델링). 효과는 QRS 가 넓을수록, 특히 좌각차단 모양일수록 크다.<br> <b>왜 제세동 기능을 함께 넣는가</b>: 박출률 35 % 이하의 심부전은 심실빈맥·세동에 의한 돌연사 위험이 높아 일차 예방 제세동기 적응증도 있다 — 한 장치로 둘을 함께 해결한다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">CRT-D — 정답</th><th>이식형 제세동기 단독 — 가장 가까운 오답</th></tr></thead><tbody> <tr><td>QRS</td><td><b>≥ 0.15초 좌각차단</b></td><td>좁은 QRS(&lt; 0.13초)</td></tr> <tr><td>박출률</td><td>≤ 35 %</td><td>≤ 35 %</td></tr> <tr><td>얻는 것</td><td>돌연사 예방 + <b>증상·입원·사망 감소, 역리모델링</b></td><td>돌연사 예방만</td></tr> </tbody></table> 두 환자 모두 제세동기 적응증이 있다. QRS 가 넓은 좌각차단이면 거기에 재동기화를 더해야 심부전 자체가 좋아진다.\n- 오답 이유:\n  - ① 디곡신은 최적 치료에도 증상이 남고 특히 빠른 심방세동이 동반되어 박동수 조절이 필요할 때 더해 볼 수 있는 약이다.\n  - ② 이바브라딘은 동리듬이고 베타차단제 최대 용량에도 안정 시 심박수가 70회/분 이상일 때 추가하나, QRS 엇박자는 해결하지 못한다.\n  - ④ 이식형 제세동기 단독은 박출률 35 % 이하지만 QRS 가 좁아(0.13초 미만) 재동기화로 얻을 것이 없을 때라면 정답이 된다.\n  - ⑤ 단일 심실 조율 심박동기는 완전 방실차단처럼 서맥이 문제일 때 쓰며, 우심실만 조율하면 좌각차단 같은 엇박자를 오히려 만든다.\n- 함정: 박출률 35 % 이하만 보고 제세동기 단독을 고르는 것 — QRS 0.15초 이상의 좌각차단이면 재동기화를 함께 한다.\n- 학습목표: 최적 약물치료에도 증상이 있는 박출률 35 % 이하 심부전에서 QRS 0.15초 이상의 좌각차단이면 심장재동기화치료(제세동 기능 포함)를 한다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 265: Heart Failure: Management · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 252: The Bradyarrhythmias: Disorders of the Atrioventricular Node · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154\n\n## 출처\n- PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 4331 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "심전도는 <b>동리듬</b>이고 <b>QRS 폭이 약 0.16초</b>로 넓으며, <b>I·aVL·V5·V6 에 넓고 끝이 갈라진 R(중격 q 없음)</b>, <b>V1~V3 에 넓고 깊은 QS</b>, QRS 와 반대 방향의 ST-T 가 있어 <b>완전 좌각차단</b>이다. 4개월 이상 <b>최적 약물치료에도 증상(NYHA III)</b>이 있고 <b>박출률 28 %(35 % 이하)</b>인 심부전에서 <b>QRS ≥ 0.15초의 좌각차단</b>은 심장재동기화치료의 가장 강한 적응증이다. 박출률이 35 % 이하라 돌연사 예방도 필요하므로 <b>제세동 기능을 포함한 심장재동기화치료(CRT-D)</b>가 가장 적절하다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>좌각차단은 좌심실을 엇박자로 수축시킨다</b>: 좌각이 막히면 전기 신호가 오른쪽에서 근육을 타고 천천히 왼쪽으로 퍼진다. 그래서 중격이 먼저, 좌심실 옆벽은 한참 뒤에 수축하고, 그 사이 중격이 엉뚱하게 움직여 한 번의 수축으로 짜낼 피가 줄며 승모판 역류도 늘어난다. 이미 약해진 심장에서 이 엇박자는 박출을 더 떨어뜨린다.<br> <b>재동기화가 하는 일</b>: 우심실과 좌심실 옆벽(관상정맥동을 통한 전극)을 동시에 조율해 두 벽이 함께 수축하게 한다. 그 결과 박출률과 증상이 좋아지고 입원과 사망이 줄며, 시간이 지나면 좌심실이 다시 작아진다(역리모델링). 효과는 QRS 가 넓을수록, 특히 좌각차단 모양일수록 크다.<br> <b>왜 제세동 기능을 함께 넣는가</b>: 박출률 35 % 이하의 심부전은 심실빈맥·세동에 의한 돌연사 위험이 높아 일차 예방 제세동기 적응증도 있다 — 한 장치로 둘을 함께 해결한다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">CRT-D — 정답</th><th>이식형 제세동기 단독 — 가장 가까운 오답</th></tr></thead><tbody> <tr><td>QRS</td><td><b>≥ 0.15초 좌각차단</b></td><td>좁은 QRS(&lt; 0.13초)</td></tr> <tr><td>박출률</td><td>≤ 35 %</td><td>≤ 35 %</td></tr> <tr><td>얻는 것</td><td>돌연사 예방 + <b>증상·입원·사망 감소, 역리모델링</b></td><td>돌연사 예방만</td></tr> </tbody></table> 두 환자 모두 제세동기 적응증이 있다. QRS 가 넓은 좌각차단이면 거기에 재동기화를 더해야 심부전 자체가 좋아진다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "① 디곡신은 최적 치료에도 증상이 남고 특히 빠른 심방세동이 동반되어 박동수 조절이 필요할 때 더해 볼 수 있는 약이다.\n② 이바브라딘은 동리듬이고 베타차단제 최대 용량에도 안정 시 심박수가 70회/분 이상일 때 추가하나, QRS 엇박자는 해결하지 못한다.\n④ 이식형 제세동기 단독은 박출률 35 % 이하지만 QRS 가 좁아(0.13초 미만) 재동기화로 얻을 것이 없을 때라면 정답이 된다.\n⑤ 단일 심실 조율 심박동기는 완전 방실차단처럼 서맥이 문제일 때 쓰며, 우심실만 조율하면 좌각차단 같은 엇박자를 오히려 만든다."
+   },
+   {
+    "k": "함정",
+    "v": "박출률 35 % 이하만 보고 제세동기 단독을 고르는 것 — QRS 0.15초 이상의 좌각차단이면 재동기화를 함께 한다."
+   },
+   {
+    "k": "학습목표",
+    "v": "최적 약물치료에도 증상이 있는 박출률 35 % 이하 심부전에서 QRS 0.15초 이상의 좌각차단이면 심장재동기화치료(제세동 기능 포함)를 한다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 265: Heart Failure: Management · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 252: The Bradyarrhythmias: Disorders of the Atrioventricular Node · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154 ## 출처 PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 4331 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202630Z_일일심전도_2026-12-01_3units_3q_2d9c647f",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "최적 약물치료에도 증상이 있는 박출률 35 % 이하 심부전 + QRS 0.15초 이상 좌각차단 → 제세동 기능 포함 심장재동기화치료",
+   "rival": [
+    "D"
+   ],
+   "discriminator": "QRS 가 약 0.16초로 넓은 좌각차단이다 — 제세동기 단독은 QRS 가 좁을 때다",
+   "steps": 3,
+   "chain": [
+    "영상: QRS 약 0.16초, I·aVL·V5·V6 넓고 갈라진 R, V1~V3 넓고 깊은 QS → 완전 좌각차단",
+    "4개월 최적 약물치료 + NYHA III + 박출률 28 % → 기기 치료 대상",
+    "좌각차단 ≥ 0.15초 + 박출률 ≤ 35 % → 재동기화와 돌연사 예방을 함께 = CRT-D"
+   ],
+   "key": [
+    {
+     "item": "영상: QRS 약 0.16초, I·aVL·V5·V6 의 넓고 갈라진 R, V1~V3 의 넓고 깊은 QS",
+     "why": "완전 좌각차단, QRS ≥ 0.15초",
+     "also": []
+    },
+    {
+     "item": "좌심실 박출률은 28 %",
+     "why": "35 % 이하 — 재동기화·제세동기 적응증",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "맥박 84회/분",
+     "why": "동리듬이고 서맥이 아니어서 단순 심박동기 적응증이 없다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "최대 내약 용량으로 먹고 있다",
+     "why": "최적 약물치료 뒤에야 기기 치료를 판단한다",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "혈청 칼륨 4.6 mEq/L",
+     "why": "스피로노락톤 사용 중 감시 값 — 치료 선택을 바꾸지 않는다",
+     "also": []
+    }
+   ],
+   "summary": "QRS 약 0.16초의 완전 좌각차단이다. 최적 약물치료에도 NYHA III, 박출률 28 % 인 심부전이므로 제세동 기능을 포함한 심장재동기화치료를 한다.",
+   "switch": {
+    "choice": "D",
+    "condition": "QRS 가 0.10초로 좁았다면 재동기화 이득이 없어 이식형 제세동기 단독"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0857.png",
+   "caption": "12유도 심전도, 25 mm/s · 10 mm/mV, 3×4 + II 리듬 스트립 (PTB-XL ECG dataset, PhysioNet, CC BY 4.0 — 원신호 그대로 작도)",
+   "alt": "ECG 영상"
+  },
+  "attribution": {
+   "dataset": "PTB-XL, a large publicly available electrocardiography dataset",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+   "url": "https://physionet.org/content/ptb-xl/1.0.3/records500/04000/#files-panel",
+   "asset_id": "PTBXL-04331",
+   "text": "PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 4331"
+  },
+  "run_id": "20261130T202630Z_일일심전도_2026-12-01_3units_3q_2d9c647f",
+  "qid": "Q0002"
+ },
+ {
+  "id": "imaging-2026-0856",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "순환기",
+  "kmleTopic": "Cardiology",
+  "track": "",
+  "weakPoint": "",
+  "subject_file": "순환기",
+  "setSubject": "순환기 — 12유도 심전도 판독",
+  "subtopic": "심전도 판독 — 사흘째 두근거림이 있는 남성",
+  "type": "심전도 판독 — 사흘째 두근거림이 있는 남성",
+  "modality": "ECG",
+  "step": "",
+  "difficulty": 3,
+  "difficultyLabel": "중",
+  "created": "2026-12-01",
+  "vignette": "60세 남자가 사흘 전부터 계속되는 두근거림과 계단을 오를 때 숨이 차는 증상으로 왔다. 가슴 통증은 없다. 10년 전부터 고혈압으로 약을 먹고 있고 술을 하루 소주 한 병씩 마신다. 혈압 132/84 mmHg, 맥박 150회/분으로 규칙적이고, 체온 36.7 ℃, 산소포화도 96 % 이다. 갑상선자극호르몬과 혈청 칼륨은 정상이다. 12유도 심전도는 그림과 같다.",
+  "question": "심전도 판독으로 가장 적절한 것은?",
+  "options": [
+   "다소성 심방빈맥",
+   "2:1 전도 심방조동",
+   "동빈맥",
+   "방실결절 회귀빈맥",
+   "심방세동"
+  ],
+  "answer": 2,
+  "explanationText": "- 정답 핵심: RR 간격이 대격자 2칸(0.40초)으로 <b>규칙적이고 심박수가 약 150회/분</b>, QRS 는 좁다. 하벽 유도(II·III·aVF)에서 <b>QRS 사이 기저선이 평탄하게 돌아오지 않고 계속 물결치며</b>, V1 에서는 <b>QRS 사이에 심방파가 두 개씩</b> 보인다 — 심방이 약 300회/분으로 뛰고 그중 하나씩만 심실로 전도되는 <b>2:1 전도 심방조동</b>이다. 심박수가 150 근처로 고정된 규칙적인 좁은 QRS 빈맥이면 먼저 심방조동을 의심하고 숨은 조동파를 찾는다.\n- 원리: <b>심방조동은 오른심방 안을 도는 하나의 큰 회귀 회로다</b>: 전형적 조동은 삼첨판륜 둘레를 시계 반대 방향으로 돌며, 한 바퀴가 약 0.2초라 심방이 약 300회/분으로 규칙적으로 탈분극한다. 이 회로는 쉬지 않고 돌기 때문에 심방 전기 활동 사이에 등전위선이 없고, 하벽 유도에서 톱니 모양(조동파)으로 그려진다.<br> <b>왜 150회/분인가</b>: 방실결절은 300회/분을 모두 통과시키지 못해 대개 두 번에 한 번(2:1)만 전도한다 — 그래서 심실 박동수가 150 근처로 고정된다. 이때 조동파 하나는 QRS·T 에 묻혀 동빈맥이나 다른 상심실빈맥처럼 보인다.<br> <b>그래서 진단 요령</b>: 심박수가 150 근처로 일정하면 V1·II 에서 RR 사이에 심방파가 두 개인지 본다. 방실 전도를 늦추는(아데노신·미주신경 자극) 순간 조동파가 드러난다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">2:1 심방조동 — 정답</th><th>동빈맥 — 가장 가까운 오답</th></tr></thead><tbody> <tr><td>심박수</td><td><b>약 150 고정</b>(운동·안정에 따라 거의 변하지 않음)</td><td>원인에 따라 서서히 오르내림</td></tr> <tr><td>심방파</td><td>RR 사이 <b>두 개</b>, 등전위선 없음</td><td>QRS 앞에 P 하나, II 양성</td></tr> <tr><td>아데노신·미주신경 자극</td><td>전도가 늦어지며 조동파가 드러남</td><td>박동이 잠깐 느려졌다 돌아옴</td></tr> </tbody></table> 열·탈수·출혈 같은 원인이 없는데 150회/분이 그대로 고정되어 있으면 동빈맥보다 2:1 조동을 먼저 생각한다.\n- 오답 이유:\n  - ① 다소성 심방빈맥은 모양이 다른 P 가 세 가지 이상이고 PR·RR 이 불규칙하며 중증 폐질환이 있을 때라면 정답이 된다.\n  - ③ 동빈맥은 열·탈수·빈혈 같은 원인이 있고 II 에서 QRS 앞마다 양성 P 가 하나씩 보이며 박동수가 서서히 변한다면 정답이 된다.\n  - ④ 방실결절 회귀빈맥은 갑자기 시작·멈추고 P 가 QRS 에 묻히거나 바로 뒤에 붙어 RR 사이에 심방파가 없다면 정답이 된다.\n  - ⑤ 심방세동은 RR 간격이 완전히 불규칙하고 기저선이 불규칙한 잔물결(f파)이라면 정답이 된다.\n- 함정: 150회/분 규칙 빈맥을 동빈맥으로 읽는 것 — 조동파 하나가 QRS·T 에 묻혀 P 처럼 보인다.\n- 학습목표: 심박수가 150회/분 근처로 고정된 규칙적인 좁은 QRS 빈맥에서 등전위선이 없는 심방파를 찾아 2:1 전도 심방조동으로 판독한다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 257: Common Atrial Flutter and Macroreentrant and Multifocal Atrial Tachycardias · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154\n\n## 출처\n- PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 12986 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "RR 간격이 대격자 2칸(0.40초)으로 <b>규칙적이고 심박수가 약 150회/분</b>, QRS 는 좁다. 하벽 유도(II·III·aVF)에서 <b>QRS 사이 기저선이 평탄하게 돌아오지 않고 계속 물결치며</b>, V1 에서는 <b>QRS 사이에 심방파가 두 개씩</b> 보인다 — 심방이 약 300회/분으로 뛰고 그중 하나씩만 심실로 전도되는 <b>2:1 전도 심방조동</b>이다. 심박수가 150 근처로 고정된 규칙적인 좁은 QRS 빈맥이면 먼저 심방조동을 의심하고 숨은 조동파를 찾는다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>심방조동은 오른심방 안을 도는 하나의 큰 회귀 회로다</b>: 전형적 조동은 삼첨판륜 둘레를 시계 반대 방향으로 돌며, 한 바퀴가 약 0.2초라 심방이 약 300회/분으로 규칙적으로 탈분극한다. 이 회로는 쉬지 않고 돌기 때문에 심방 전기 활동 사이에 등전위선이 없고, 하벽 유도에서 톱니 모양(조동파)으로 그려진다.<br> <b>왜 150회/분인가</b>: 방실결절은 300회/분을 모두 통과시키지 못해 대개 두 번에 한 번(2:1)만 전도한다 — 그래서 심실 박동수가 150 근처로 고정된다. 이때 조동파 하나는 QRS·T 에 묻혀 동빈맥이나 다른 상심실빈맥처럼 보인다.<br> <b>그래서 진단 요령</b>: 심박수가 150 근처로 일정하면 V1·II 에서 RR 사이에 심방파가 두 개인지 본다. 방실 전도를 늦추는(아데노신·미주신경 자극) 순간 조동파가 드러난다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">2:1 심방조동 — 정답</th><th>동빈맥 — 가장 가까운 오답</th></tr></thead><tbody> <tr><td>심박수</td><td><b>약 150 고정</b>(운동·안정에 따라 거의 변하지 않음)</td><td>원인에 따라 서서히 오르내림</td></tr> <tr><td>심방파</td><td>RR 사이 <b>두 개</b>, 등전위선 없음</td><td>QRS 앞에 P 하나, II 양성</td></tr> <tr><td>아데노신·미주신경 자극</td><td>전도가 늦어지며 조동파가 드러남</td><td>박동이 잠깐 느려졌다 돌아옴</td></tr> </tbody></table> 열·탈수·출혈 같은 원인이 없는데 150회/분이 그대로 고정되어 있으면 동빈맥보다 2:1 조동을 먼저 생각한다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "① 다소성 심방빈맥은 모양이 다른 P 가 세 가지 이상이고 PR·RR 이 불규칙하며 중증 폐질환이 있을 때라면 정답이 된다.\n③ 동빈맥은 열·탈수·빈혈 같은 원인이 있고 II 에서 QRS 앞마다 양성 P 가 하나씩 보이며 박동수가 서서히 변한다면 정답이 된다.\n④ 방실결절 회귀빈맥은 갑자기 시작·멈추고 P 가 QRS 에 묻히거나 바로 뒤에 붙어 RR 사이에 심방파가 없다면 정답이 된다.\n⑤ 심방세동은 RR 간격이 완전히 불규칙하고 기저선이 불규칙한 잔물결(f파)이라면 정답이 된다."
+   },
+   {
+    "k": "함정",
+    "v": "150회/분 규칙 빈맥을 동빈맥으로 읽는 것 — 조동파 하나가 QRS·T 에 묻혀 P 처럼 보인다."
+   },
+   {
+    "k": "학습목표",
+    "v": "심박수가 150회/분 근처로 고정된 규칙적인 좁은 QRS 빈맥에서 등전위선이 없는 심방파를 찾아 2:1 전도 심방조동으로 판독한다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 257: Common Atrial Flutter and Macroreentrant and Multifocal Atrial Tachycardias · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154 ## 출처 PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 12986 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202630Z_일일심전도_2026-12-01_3units_3q_2d9c647f",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "150회/분 근처로 고정된 규칙적인 좁은 QRS 빈맥에서 RR 사이 심방파가 두 개이고 등전위선이 없으면 2:1 심방조동이다",
+   "rival": [
+    "C"
+   ],
+   "discriminator": "QRS 앞 P 하나가 아니라 RR 사이 심방파 두 개, 기저선이 평탄하게 돌아오지 않는다",
+   "steps": 2,
+   "chain": [
+    "영상: 규칙적 좁은 QRS, RR 0.40초(약 150회/분) → 상심실성 규칙 빈맥",
+    "영상: 하벽 기저선 물결 + V1 RR 사이 심방파 2개 → 2:1 전도 심방조동"
+   ],
+   "key": [
+    {
+     "item": "영상: 규칙적인 좁은 QRS, RR 대격자 2칸(약 150회/분)",
+     "why": "2:1 조동의 전형적 심실 박동수",
+     "also": []
+    },
+    {
+     "item": "영상: 하벽 유도 기저선이 계속 물결, V1 에서 RR 사이 심방파 두 개",
+     "why": "조동파",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "갑상선자극호르몬과 혈청 칼륨은 정상이다",
+     "why": "갑상선중독·전해질 이상에 의한 빈맥 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "술을 하루 소주 한 병씩 마신다",
+     "why": "심방성 부정맥의 위험 인자지만 판독을 정하지 않는다",
+     "also": []
+    },
+    {
+     "item": "가슴 통증은 없다",
+     "why": "허혈 동반 가능성이 낮다는 배경",
+     "also": []
+    }
+   ],
+   "summary": "약 150회/분으로 고정된 규칙적인 좁은 QRS 빈맥이고 하벽 기저선이 물결치며 V1 에 RR 사이 심방파가 두 개다. 2:1 전도 심방조동이다.",
+   "switch": {
+    "choice": "E",
+    "condition": "RR 간격이 완전히 불규칙하고 기저선이 불규칙한 잔물결이었다면 심방세동"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0856.png",
+   "caption": "12유도 심전도, 25 mm/s · 10 mm/mV, 3×4 + II 리듬 스트립 (PTB-XL ECG dataset, PhysioNet, CC BY 4.0 — 원신호 그대로 작도)",
+   "alt": "ECG 영상"
+  },
+  "attribution": {
+   "dataset": "PTB-XL, a large publicly available electrocardiography dataset",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+   "url": "https://physionet.org/content/ptb-xl/1.0.3/records500/12000/#files-panel",
+   "asset_id": "PTBXL-12986",
+   "text": "PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 12986"
+  },
+  "run_id": "20261130T202630Z_일일심전도_2026-12-01_3units_3q_2d9c647f",
+  "qid": "Q0001"
+ },
+ {
   "id": "imaging-2026-0855",
   "exam": "imaging",
   "style": "usmle_style",

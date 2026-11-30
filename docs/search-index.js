@@ -5,12 +5,12 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4482,
+  "total": 4485,
   "byType": {
    "usmle": 300,
    "paper": 1010,
    "kmle": 2032,
-   "imaging": 854,
+   "imaging": 857,
    "concept": 269,
    "ailab": 14,
    "basic": 3
@@ -25,7 +25,7 @@ window.MEDKOS_INDEX = {
    "Neurology": 155,
    "Pathology": 155,
    "Rheumatology": 155,
-   "순환기": 146,
+   "순환기": 149,
    "Orthopedics": 141,
    "Endocrinology": 139,
    "Hematology-Oncology": 138,
@@ -82,7 +82,7 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3170,
+   "high": 3173,
    "medium": 1308,
    "low": 4
   },
@@ -742,6 +742,63 @@ window.MEDKOS_INDEX = {
    "path": "content/kmle/2026/kmle-2026-2053.md",
    "snippet": "64세 남자가 사흘 전부터 숨이 차고 밤에 누우면 기침이 나서 베개 세 개를 받치고 잔다며 왔다. 1년 전 심근경색으로 관상동맥 스텐트를 넣었고, 그 뒤 심장초음파에서 좌심실 박출률이 38 %라고 들었다. 아스피린·아토르바스타틴·라미프릴을 먹고 있으며, 함께 처방받은 베타차단제는 피곤하다며 석 달 전 스스로 끊었다. 지난주 집안 행사로 짠 음식을 많이 먹었다. 가슴 통증은 없다. 앉은 자세에서도 숨이 가쁘고, 목정맥이 턱 밑까",
    "text": "Cardiology Three Nights of Sleeping on Three Pillows with Crackles and Warm Hands in a Man Who Stopped One Heart Pill after a Heart Attack heart-failure acute-decompensation reduced-ejection-fraction KMLE 2026 / Claude 64세 남자가 사흘 전부터 숨이 차고 밤에 누우면 기침이 나서 베개 세 개를 받치고 잔다며 왔다. 1년 전 심근경색으로 관상동맥 스텐트를 넣었고, 그 뒤 심장초음파에서 좌심실 박출률이 38 %라고 들었다. 아스피린·아토르바스타틴·라미프릴을 먹고 있으며, 함께 처방받은 베타차단제는 피곤하다며 석 달 전 스스로 끊었다. 지난주 집안 행사로 짠 음식을 많이 먹었다. 가슴 통증은 없다. 앉은 자세에서도 숨이 가쁘고, 목정맥이 턱 밑까지 부풀어 있으며, 양쪽 폐 아래 2/3에서 거품소리가 들린다. 새로운 심잡음은 없다. 양쪽 정강이에 오목부종이 있고 손발은 따뜻하며 모세혈관 재충혈 시간은 2초 이내이다. 흉부 X선에서 양쪽 폐문 주위 음영과 소량의 양쪽 흉수가 보인다. 심전도는 그림과 같고 트로포닌은 기준치 이내로 변화가 없다. 가장 적절한 치료는? A. 퓨로세마이드 정맥주사 B. 카베딜롤 경구 투여 C. 디곡신 경구 투여 D. 도부타민 정맥주사 E. 스피로노락톤 경구 투여 박출률 감소 심부전 환자의 급성 울혈(누운 기침·목정맥 확장·양쪽 거품소리·부종)이고 손발이 따뜻하고 혈압이 유지되어 있어 고리이뇨제 정맥주사로 울혈을 먼저 푼다. 끊은 베타차단제는 울혈이 풀리고 안정된 뒤 다시 시작한다."
+  },
+  {
+   "id": "imaging-2026-0858",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "ECG interpretation — slow pulse on a routine visit",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202630Z_일일심전도_2026-12-01_3units_3q_2d9c647f",
+   "confidence": "high",
+   "date": "2026-11-30",
+   "path": "content/imaging/2026/imaging-2026-0858.md",
+   "snippet": "A 66 year old man comes to the physician for a routine follow up visit. Four weeks ago, metoprolol was started for exertional angina, and since then he has had no chest pain. He feels well and has had no dizziness or syncope. He takes no ot",
+   "text": "순환기 ECG interpretation — slow pulse on a routine visit opendata usmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202630Z_일일심전도_2026-12-01_3units_3q_2d9c647f A 66 year old man comes to the physician for a routine follow up visit. Four weeks ago, metoprolol was started for exertional angina, and since then he has had no chest pain. He feels well and has had no dizziness or syncope. He takes no other medications. His pulse is 50/min and regular, and blood pressure is 128/76 mm Hg. Serum potassium and thyroid stimulating hormone levels are within normal limits. A 12 lead ECG is shown. Which of the following best describes this rhythm? A. Sinus bradycardia B. First degree AV block C. Second degree AV block, Mobitz type I D. Accelerated junctional rhythm E. 2:1 second degree AV block"
+  },
+  {
+   "id": "imaging-2026-0857",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 처치 — 약을 먹어도 숨이 찬 심부전 남성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202630Z_일일심전도_2026-12-01_3units_3q_2d9c647f",
+   "confidence": "high",
+   "date": "2026-11-30",
+   "path": "content/imaging/2026/imaging-2026-0857.md",
+   "snippet": "70세 남자가 6개월 전부터 평지를 100 m 걸으면 숨이 차서 왔다. 2년 전 비허혈성 확장심근병증으로 진단받았고, 지난 4개월 동안 사쿠비트릴 발사르탄, 비소프롤롤, 스피로노락톤, 다파글리플로진을 최대 내약 용량으로 먹고 있다. 혈압 108/66 mmHg, 맥박 84회/분, 산소포화도 96 % 이다. 양쪽 발목에 가벼운 오목부종이 있다. 혈청 칼륨 4.6 mEq/L, 크레아티닌 1.1 mg/dL 이다. 심장초음파에서 좌심실",
+   "text": "순환기 심전도 처치 — 약을 먹어도 숨이 찬 심부전 남성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202630Z_일일심전도_2026-12-01_3units_3q_2d9c647f 70세 남자가 6개월 전부터 평지를 100 m 걸으면 숨이 차서 왔다. 2년 전 비허혈성 확장심근병증으로 진단받았고, 지난 4개월 동안 사쿠비트릴 발사르탄, 비소프롤롤, 스피로노락톤, 다파글리플로진을 최대 내약 용량으로 먹고 있다. 혈압 108/66 mmHg, 맥박 84회/분, 산소포화도 96 % 이다. 양쪽 발목에 가벼운 오목부종이 있다. 혈청 칼륨 4.6 mEq/L, 크레아티닌 1.1 mg/dL 이다. 심장초음파에서 좌심실 박출률은 28 % 이고 좌심실이 커져 있다. 12유도 심전도는 그림과 같다. 다음으로 가장 적절한 치료는? A. 디곡신 추가 B. 이바브라딘 추가 C. 제세동 기능을 포함한 심장재동기화치료 D. 이식형 제세동기 단독 삽입 E. 단일 심실 조율 심박동기 삽입"
+  },
+  {
+   "id": "imaging-2026-0856",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 판독 — 사흘째 두근거림이 있는 남성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202630Z_일일심전도_2026-12-01_3units_3q_2d9c647f",
+   "confidence": "high",
+   "date": "2026-11-30",
+   "path": "content/imaging/2026/imaging-2026-0856.md",
+   "snippet": "60세 남자가 사흘 전부터 계속되는 두근거림과 계단을 오를 때 숨이 차는 증상으로 왔다. 가슴 통증은 없다. 10년 전부터 고혈압으로 약을 먹고 있고 술을 하루 소주 한 병씩 마신다. 혈압 132/84 mmHg, 맥박 150회/분으로 규칙적이고, 체온 36.7 ℃, 산소포화도 96 % 이다. 갑상선자극호르몬과 혈청 칼륨은 정상이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 다소성 심방빈맥 B. ",
+   "text": "순환기 심전도 판독 — 사흘째 두근거림이 있는 남성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261130T202630Z_일일심전도_2026-12-01_3units_3q_2d9c647f 60세 남자가 사흘 전부터 계속되는 두근거림과 계단을 오를 때 숨이 차는 증상으로 왔다. 가슴 통증은 없다. 10년 전부터 고혈압으로 약을 먹고 있고 술을 하루 소주 한 병씩 마신다. 혈압 132/84 mmHg, 맥박 150회/분으로 규칙적이고, 체온 36.7 ℃, 산소포화도 96 % 이다. 갑상선자극호르몬과 혈청 칼륨은 정상이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 다소성 심방빈맥 B. 2:1 전도 심방조동 C. 동빈맥 D. 방실결절 회귀빈맥 E. 심방세동"
   },
   {
    "id": "imaging-2026-0855",
