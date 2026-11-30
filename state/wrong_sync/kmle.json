@@ -1994,8 +1994,29 @@
    "date": "2026-11-30",
    "device": "pc-haprn5",
    "note": ""
+  },
+  "kmle-2026-2054": {
+   "id": "kmle-2026-2054",
+   "exam": "kmle",
+   "subject": "Cardiology",
+   "step": "",
+   "type": "Two Days of Sharp Central Chest Pain That Eases on Leaning Forward Ten Days after a Cold in a Man in His Late Twenties",
+   "style": "",
+   "modality": "",
+   "question": "가장 적절한 치료는?",
+   "chosen": 1,
+   "chosenText": "심장막천자",
+   "answer": 4,
+   "answerText": "이부프로펜·콜히친",
+   "coreNote": "",
+   "differ": "",
+   "decision": "자세에 따라 변하는 흉막성 통증, 마찰음, 광범위 ST 올라감·PR 내려감은 급성 심장막염이다. 트로포닌과 벽운동이 정상이고 심장눌림증 소견이 없어 소염제와 콜히친으로 외래 치료한다.",
+   "source": "KMLE 2026 / Claude",
+   "date": "2026-11-30",
+   "device": "pc-haprn5",
+   "note": ""
   }
  },
  "removed": {},
- "updated": "2026-11-29T23:19:45.339Z"
+ "updated": "2026-11-30T00:21:42.445Z"
 }
