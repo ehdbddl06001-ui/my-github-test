@@ -4,12 +4,13 @@ type: concept
 topic: Ophthalmology
 see_also: [Neurology, Neurosurgery]
 date: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-01
 version: 2
 outline: h32             # 기본틀 슬롯 — 해리슨 21판 32장(22판 34장) Disorders of the Eye — 유두부종 · 특발두개내압상승은 해리슨이 이 장에서 다룬다
 confidence: medium
 review_status: unreviewed
 note_form: 2
+roots: [cn.physio.csf-dynamics.production-and-intracranial-pressure]          # 기초 뿌리 — 기전은 기초 정리본에 둔다
 title: "특발두개내압상승 — 시력이 남으면 아세타졸아마이드"
 objective: "영상 · 뇌척수액 성분이 정상이고 개방압만 높은 특발두개내압상승에서 시력이 보존되어 있으면 체중 감량과 아세타졸아마이드로 치료하고, 수술은 시력 손실이 심하거나 진행할 때만 고르는 이유를 설명한다"
 objective_kind: 치료

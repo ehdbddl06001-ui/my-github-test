@@ -4,12 +4,13 @@ type: concept
 topic: Hematology
 see_also: [Emergency Medicine, Nephrology, Neurology]
 date: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-01
 version: 2
 outline: h115            # 기본틀 슬롯 — 해리슨 21판 115장 Disorders of Platelets and Vessel Wall(22판 120장)
 confidence: medium
 review_status: unreviewed
 note_form: 2
+roots: [cn.physio.vwf-multimer-processing.adamts13-cleavage]          # 기초 뿌리 — 기전은 기초 정리본에 둔다
 title: "혈전성 혈소판감소자색반병 — 결과 전에 혈장교환"
 objective: "분열적혈구 · 혈소판감소 · 정상 응고 검사로 혈전성 혈소판감소자색반병을 알아보고, ADAMTS13 결과를 기다리지 않고 혈장교환을 고른다"
 objective_kind: 치료

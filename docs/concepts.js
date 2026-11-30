@@ -77868,9 +77868,9 @@ window.MEDKOS_CONCEPTS = {
    "Neurology"
   ],
   "version": 2,
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "reviewStatus": "unreviewed",
-  "hash": "3368896a9cf186c7",
+  "hash": "9553292e474a279e",
   "summary": [
    "결론: 미세혈관병성 용혈 + 혈소판감소 + 정상 PT · aPTT → TTP 로 보고 즉시 혈장교환(+ 글루코코르티코이드).",
    "시험 단서: 도말의 분열적혈구(schistocytes) · LDH 상승 · 합토글로빈 소실 · 직접 항글로불린 음성 + 신경 증상 · 발열.",
@@ -77959,7 +77959,9 @@ window.MEDKOS_CONCEPTS = {
   },
   "layer": "clinical",
   "discipline": "",
-  "roots": [],
+  "roots": [
+   "cn.physio.vwf-multimer-processing.adamts13-cleavage"
+  ],
   "rootsNone": "",
   "rootSupports": [],
   "outline": "h115",
@@ -106606,9 +106608,9 @@ window.MEDKOS_CONCEPTS = {
    "Neurosurgery"
   ],
   "version": 2,
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "reviewStatus": "unreviewed",
-  "hash": "b32e5294f463e3f3",
+  "hash": "918e3e67cd4657c7",
   "summary": [
    "결론: 시력이 보존된 특발두개내압상승은 체중 감량 + 아세타졸아마이드로 치료하고 시야를 추적한다.",
    "시험 단서: 비만한 젊은 여자의 아침 두통 · 박동성 이명 · 자세 바꿀 때 몇 초 시력 흐림(visual obscuration), 양쪽 유두부종(papilledema).",
@@ -106696,7 +106698,9 @@ window.MEDKOS_CONCEPTS = {
   },
   "layer": "clinical",
   "discipline": "",
-  "roots": [],
+  "roots": [
+   "cn.physio.csf-dynamics.production-and-intracranial-pressure"
+  ],
   "rootsNone": "",
   "rootSupports": [],
   "outline": "h32",
@@ -176442,6 +176446,241 @@ window.MEDKOS_CONCEPTS = {
   ],
   "hasErrors": false
  },
+ "cn.physio.csf-dynamics.production-and-intracranial-pressure": {
+  "id": "cn.physio.csf-dynamics.production-and-intracranial-pressure",
+  "title": "뇌척수액 균형 — 만드는 양이 두개내압을 정한다",
+  "objective": "뇌척수액의 생성과 흡수가 두개내압을 정하는 과정, 압력이 오르면 시신경에서 유두부종과 일시적 시야 흐림이 생기는 이유, 탄산탈수소효소를 막으면 압력이 내려가는 이유를 설명한다",
+  "objectiveKind": "기전",
+  "condition": "뇌척수액 역학(cerebrospinal fluid dynamics)과 두개내압",
+  "topic": "Physiology",
+  "seeAlso": [
+   "Neurology",
+   "Ophthalmology"
+  ],
+  "version": 1,
+  "updated": "2026-12-01",
+  "reviewStatus": "unreviewed",
+  "hash": "eaee5f4c5bdf5356",
+  "summary": [
+   "결론: 두개내압은 뇌척수액의 생성과 흡수의 균형에서 나오고, 생성을 줄이면 압력이 내려간다.",
+   "시험 단서: 양쪽 유두부종(papilledema) + 자세를 바꿀 때 몇 초 시력 흐림 + 맹점 확대 — 뇌척수액 성분은 정상.",
+   "왜: 맥락얼기의 탄산탈수소효소가 뇌척수액 분비의 속도를 쥐고 있어, 그 효소를 막으면 생성이 줄어든다.",
+   "압력이 올라도 시력(시력표)은 오래 유지된다 — 압력 전달이 축삭 겉에서 시작해 안쪽으로 가기 때문이다."
+  ],
+  "slots": [
+   {
+    "kind": "conclusion",
+    "label": "핵심 결론",
+    "text": "두개내압은 뇌척수액의 생성과 흡수의 균형에서 나오고, 생성을 줄이면 압력이 내려간다.",
+    "raw": "결론:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "두개내압은 뇌척수액의 생성과 흡수의 균형에서 나오고, 생성을 줄이면 압력이 내려간다."
+      ]
+     }
+    ],
+    "html": "두개내압은 뇌척수액의 생성과 흡수의 균형에서 나오고, 생성을 줄이면 압력이 내려간다."
+   },
+   {
+    "kind": "cue",
+    "label": "발문 단서",
+    "text": "양쪽 유두부종(papilledema) + 자세를 바꿀 때 몇 초 시력 흐림 + 맹점 확대 — 뇌척수액 성분은 정상.",
+    "raw": "시험 단서:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "양쪽 유두부종(papilledema) + 자세를 바꿀 때 몇 초 시력 흐림 + 맹점 확대 — 뇌척수액 성분은 정상."
+      ]
+     }
+    ],
+    "html": "양쪽 유두부종(papilledema) + 자세를 바꿀 때 몇 초 시력 흐림 + 맹점 확대 — 뇌척수액 성분은 정상."
+   },
+   {
+    "kind": "why",
+    "label": "왜 이 판단인가",
+    "text": "맥락얼기의 탄산탈수소효소가 뇌척수액 분비의 속도를 쥐고 있어, 그 효소를 막으면 생성이 줄어든다.",
+    "raw": "왜:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "맥락얼기의 탄산탈수소효소가 뇌척수액 분비의 속도를 쥐고 있어, 그 효소를 막으면 생성이 줄어든다."
+      ]
+     }
+    ],
+    "html": "맥락얼기의 탄산탈수소효소가 뇌척수액 분비의 속도를 쥐고 있어, 그 효소를 막으면 생성이 줄어든다."
+   },
+   {
+    "kind": "more",
+    "label": "",
+    "text": "압력이 올라도 시력(시력표)은 오래 유지된다 — 압력 전달이 축삭 겉에서 시작해 안쪽으로 가기 때문이다.",
+    "raw": "",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "압력이 올라도 시력(시력표)은 오래 유지된다 — 압력 전달이 축삭 겉에서 시작해 안쪽으로 가기 때문이다."
+      ]
+     }
+    ],
+    "html": "압력이 올라도 시력(시력표)은 오래 유지된다 — 압력 전달이 축삭 겉에서 시작해 안쪽으로 가기 때문이다."
+   }
+  ],
+  "issues": {
+   "none": true,
+   "ref": "대조: 해리슨 22판 34장 p.228~229",
+   "items": []
+  },
+  "layer": "basic",
+  "discipline": "physiology",
+  "roots": [],
+  "rootsNone": "",
+  "rootSupports": [
+   "cn.neuro.idiopathic-intracranial-hypertension.acetazolamide"
+  ],
+  "outline": "physio.neuro",
+  "order": 10,
+  "series": [],
+  "examPoints": {},
+  "checklists": [],
+  "sections": [
+   {
+    "title": "정상 — 만들고 흐르고 흡수하는 한 바퀴",
+    "deep": false,
+    "html": "<p>뇌척수액은 맥락얼기에서 분비되어 뇌실 → 거미막밑 공간을 지나 거미막 과립 등으로 흡수된다. 분비는 상피세포의 이온 수송에 딸린 과정이고, 그 수송에는 탄산탈수소효소가 만드는 중탄산이 쓰인다(전공 교과서 미대조). 두개골은 늘어나지 않으므로 두개내압은 뇌 · 피 · 뇌척수액이 차지한 부피의 합으로 정해지고, 생성과 흡수가 맞아떨어지는 동안 압력은 일정하게 유지된다.</p>",
+    "issue": false
+   },
+   {
+    "title": "고장 — 균형이 어긋나는 세 갈래",
+    "deep": false,
+    "html": "<p>생성이 많아지거나 흡수 · 유출이 느려지면 같은 결과(압력 상승)가 된다. 그래서 유두부종을 보면 ① 공간을 차지하는 병변 ② 경막정맥굴 혈전 · 동정맥 단락 ③ 그 둘이 없는 경우로 갈라 본다 <sup>[1 34장 p.229]</sup>. 세 번째가 특발두개내압상승이고, 영상이 정상이면서 <strong>개방압만 높고 뇌척수액 성분은 정상</strong>이라는 배제로 진단한다 <sup>[1 34장 p.229]</sup>.</p>",
+    "issue": false
+   },
+   {
+    "title": "소견으로 — 압력이 시신경에서 보이는 이유",
+    "deep": false,
+    "html": "<ul>\n<li>거미막밑 공간은 시신경을 감싸고 눈까지 이어진다. 압력이 오르면 축삭 수송이 막혀 시신경판이 부어오르고, 양쪽이 함께 부은 이 모습을 유두부종이라고 부른다 <sup>[1 34장 p.228]</sup>.</li>\n<li>자세를 급히 바꿀 때 시신경머리의 관류가 잠깐 떨어져 몇 초간 시야가 흐려진다 — 길어지거나 저절로 생기면 더 위험하다 <sup>[1 34장 p.229]</sup>.</li>\n<li>부은 시신경판은 생리적 맹점을 넓히므로 시야에서 맹점 확대 · 주변 좁아짐이 먼저 나타나고, 가운데 시력은 늦게까지 남는다 <sup>[1 34장 p.229]</sup>.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "임상 판단으로 — 이 기전이 가르는 선택",
+    "deep": false,
+    "html": "<ul>\n<li>압력을 내리는 길이 「생성 줄이기」이므로 탄산탈수소효소억제제가 약물 치료의 자리에 온다 — 압력이 내려가면 시야가 좋아진다 <sup>[1 34장 p.229]</sup>.</li>\n<li>시력이 아니라 <strong>시야</strong>가 추적 지표다. 시력 손실이 심하거나 진행하면 약을 기다리지 않고 단락술로 넘어간다 <sup>[1 34장 p.229]</sup>.</li>\n<li>체중 감량은 원인 쪽을 줄이는 치료라 함께 간다 <sup>[1 34장 p.229]</sup>.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "시험 쟁점 — 충돌·맥락·새 근거",
+    "deep": false,
+    "html": "<ul>\n<li>해당 없음(대조: 해리슨 22판 34장 p.228~229)</li>\n</ul>",
+    "issue": true
+   }
+  ],
+  "tables": [
+   {
+    "title": "두개내압이 오르는 길",
+    "columns": [
+     "어긋나는 자리",
+     "결과"
+    ],
+    "rows": [
+     [
+      "생성이 많다 · 흡수가 느리다(성분은 정상)",
+      "개방압만 오른다 → 배제로 특발두개내압상승 <sup>[1 34장 p.229]</sup>"
+     ],
+     [
+      "유출 길이 막힌다(경막정맥굴 혈전 · 동정맥 단락)",
+      "같은 압력 상승 — 영상 · MR 정맥조영으로 가른다 <sup>[1 34장 p.229]</sup>"
+     ],
+     [
+      "공간을 차지하는 병변이 늘었다",
+      "압력 상승 + 국소 신경 징후 — 영상으로 배제한다 <sup>[1 34장 p.229]</sup>"
+     ]
+    ],
+    "note": ""
+   }
+  ],
+  "pitfalls": [
+   {
+    "contrast": "유두부종 vs 다른 시신경 부종 — 「시신경이 부었으면 같은 것」",
+    "point": "유두부종은 두개내압 상승으로 생긴 <b>양쪽</b> 시신경판 부종만 가리키고, 시신경염 · 허혈성 시신경병증의 부종은 「시신경판 부종」으로 따로 부른다 <sup>[1 34장 p.228]</sup>. 한쪽만 부었으면 압력 문제보다 그 신경 자체의 문제를 먼저 본다.",
+    "exception": "",
+    "cites": ""
+   },
+   {
+    "contrast": "부종이 줄었으니 좋아졌다?",
+    "point": "압력이 계속 높은 상태에서 시신경판 부종이 줄어드는 것은 좋아진 신호가 아니라 신경이 위축되어 가는 불길한 신호다 <sup>[1 34장 p.229]</sup>.",
+    "exception": "",
+    "cites": ""
+   },
+   {
+    "contrast": "시력이 정상이니 압력은 높지 않다?",
+    "point": "유두부종에서 시력은 심하거나 오래되거나 망막중심부 부종 · 출혈이 겹칠 때만 떨어진다 <sup>[1 34장 p.229]</sup>. 먼저 망가지는 것은 시야(맹점 확대 · 주변 좁아짐)다.",
+    "exception": "",
+    "cites": ""
+   }
+  ],
+  "diagramNotes": [],
+  "criteria": [
+   {
+    "id": "opening",
+    "name": "개방압 측정 조건",
+    "kind": "검사 기준",
+    "population": "유두부종 환자에서 영상이 정상일 때",
+    "statement": "옆으로 누운 자세(lateral decubitus)에서 허리천자로 거미막밑 개방압을 잰다 — 자세가 틀리면 값이 틀린다 [[harrison-22: 34장 p.229]]",
+    "source": "harrison-22",
+    "basis": "current",
+    "exams": [
+     "usmle",
+     "kmle"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "harrison-22",
+    "org": "McGraw Hill",
+    "title": "Harrison's Principles of Internal Medicine, 22nd ed.",
+    "kind": "textbook",
+    "citation": "Loscalzo J, Fauci AS, Kasper DL, et al (eds). Harrison's Principles of Internal Medicine, 22e. 34장 Disorders of the Eye p.220–237",
+    "checked": "본문 대조(드라이브 22판 장별 문서 H22_034) — p.228: 유두부종은 두개내압 상승으로 생긴 양쪽 시신경판 부종만 가리키고 다른 원인의 부종은 「시신경판 부종」으로 부른다, 두통은 흔하지만 필수는 아니다. p.229: 일시적 시야 흐림은 자세를 급히 바꿀 때 몇 초간 생기며 길거나 저절로 생기면 더 위험, 시력은 심하거나 오래되거나 망막중심부 부종 · 출혈이 있을 때만 떨어진다, 시야에서 맹점 확대 · 주변 좁아짐, 압력이 계속 높은 채 부종이 줄면 신경 위축의 불길한 신호; 평가는 영상으로 병변 배제 → MR 정맥조영으로 경막정맥굴 혈전 · 동정맥 단락 확인 → 옆으로 누운 자세의 허리천자 개방압(값이 틀리기 쉬운 함정), 압력은 높고 뇌척수액이 정상이면 배제로 특발두개내압상승; 탄산탈수소효소억제제(아세타졸아마이드)가 뇌척수액 생성을 줄여 두개내압을 낮추고 시야를 좋게 한다, 체중 감량이 중요하며 식사로 못 줄이면 GLP-1 수용체 작용제 권고, 시력 손실이 심하거나 진행하면 지체 없이 단락술(허리-복강)",
+    "doi": "",
+    "pmid": "",
+    "verified": "text",
+    "year": "2025",
+    "checkedAt": "2026-12-01",
+    "url": ""
+   }
+  ],
+  "checks": [],
+  "variants": [
+   {
+    "id": "cn.physio.csf-dynamics.production-and-intracranial-pressure#v1",
+    "context": "같은 기전을 약의 작용점으로 묻는다",
+    "stem": "26세 여자가 두 달 전부터 아침에 심한 두통이 있고 귀에서 박동성 소리가 들린다고 해서 왔다. 체질량지수 34 kg/m² 이다. 교정시력은 양쪽 1.0 이고 안저에서 양쪽 시신경판이 부어 있다. 뇌 MRI 와 MR 정맥조영은 정상이고, 옆으로 누운 자세의 허리천자에서 개방압이 320 mmH2O 로 높으며 뇌척수액 세포 · 단백 · 포도당은 정상이다. 이 환자에게 투여할 약이 두개내압을 낮추는 기전은?",
+    "options": [
+     "탄산탈수소효소를 막아 뇌척수액 생성을 줄인다",
+     "거미막 과립의 뇌척수액 흡수를 늘린다",
+     "뇌혈관을 수축시켜 뇌혈류량을 줄인다",
+     "혈액뇌장벽의 투과성을 낮춰 뇌부종을 줄인다",
+     "삼투압을 올려 뇌 조직에서 물을 끌어낸다"
+    ],
+    "answer": 1,
+    "explanation": "영상이 정상이고 뇌척수액 성분이 정상인데 개방압만 높으면 배제로 특발두개내압상승이다. 치료로 쓰는 탄산탈수소효소억제제(아세타졸아마이드)는 맥락얼기의 효소를 막아 뇌척수액 **생성**을 줄여 압력을 낮추고 시야를 좋게 한다 [[harrison-22: 34장 p.229]]. 흡수를 늘리거나(B) 삼투로 물을 빼는(E) 약이 아니고, 혈류 · 장벽에 작용하는 것(C · D)도 이 약의 기전이 아니다.",
+    "of": "",
+    "changed": "",
+    "flip": false
+   }
+  ],
+  "figures": [],
+  "diagramTitle": "",
+  "geo": null,
+  "steps": [],
+  "questions": [],
+  "hasErrors": false
+ },
  "cn.physio.distal-rta.alpha-intercalated-h-secretion": {
   "id": "cn.physio.distal-rta.alpha-intercalated-h-secretion",
   "title": "원위 신세관산증 — 산혈증에도 소변 pH 가 5.5 를 넘는다",
@@ -179571,6 +179810,245 @@ window.MEDKOS_CONCEPTS = {
     "explanation": "A normal head impulse test means the peripheral limb of the vestibulo-ocular reflex (labyrinth and vestibular nerve) is working on both sides; a unilateral or bilateral nerve loss would produce catch-up saccades. Together with direction-changing gaze-evoked nystagmus and inability to sit, this points to a cerebellar or brainstem lesion. BPPV and Ménière's disease cause episodic, not constant, vertigo.",
     "of": "",
     "changed": "핵심 변형 — 지속성 어지럼에서 정상 머리 충동 검사가 뜻하는 반사 고리의 자리를 묻는다",
+    "flip": false
+   }
+  ],
+  "figures": [],
+  "diagramTitle": "",
+  "geo": null,
+  "steps": [],
+  "questions": [],
+  "hasErrors": false
+ },
+ "cn.physio.vwf-multimer-processing.adamts13-cleavage": {
+  "id": "cn.physio.vwf-multimer-processing.adamts13-cleavage",
+  "title": "폰빌레브란트인자 가공 — 자르는 효소가 멈추면 혈소판이 붙는다",
+  "objective": "내피세포가 내보낸 초거대 폰빌레브란트인자 다량체를 ADAMTS13 이 자르는 정상 과정과, 그 효소가 막혔을 때 혈소판 부착·응집·분열적혈구·정상 응고 검사가 함께 나오는 이유를 설명한다",
+  "objectiveKind": "기전",
+  "condition": "폰빌레브란트인자(von Willebrand factor, VWF) 다량체 가공과 ADAMTS13",
+  "topic": "Physiology",
+  "seeAlso": [
+   "Hematology",
+   "Emergency Medicine"
+  ],
+  "version": 1,
+  "updated": "2026-12-01",
+  "reviewStatus": "unreviewed",
+  "hash": "2c0a7ab97bb068d2",
+  "summary": [
+   "결론: 지혈의 세기는 VWF 다량체의 크기로 조절되고, 그 크기를 ADAMTS13 이 잘라 정한다.",
+   "시험 단서: 분열적혈구(schistocytes) + 혈소판감소 + 정상 PT · aPTT — ADAMTS13 활성 < 10 %.",
+   "왜: 잘리지 않은 초거대 다량체가 흐르는 피 속에서 혈소판을 붙잡아 미세혈관 혈전을 만든다.",
+   "응고인자는 소모되지 않아 PT · aPTT 가 정상이다 — 소모성 응고장애와 갈리는 자리."
+  ],
+  "slots": [
+   {
+    "kind": "conclusion",
+    "label": "핵심 결론",
+    "text": "지혈의 세기는 VWF 다량체의 크기로 조절되고, 그 크기를 ADAMTS13 이 잘라 정한다.",
+    "raw": "결론:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "지혈의 세기는 VWF 다량체의 크기로 조절되고, 그 크기를 ADAMTS13 이 잘라 정한다."
+      ]
+     }
+    ],
+    "html": "지혈의 세기는 VWF 다량체의 크기로 조절되고, 그 크기를 ADAMTS13 이 잘라 정한다."
+   },
+   {
+    "kind": "cue",
+    "label": "발문 단서",
+    "text": "분열적혈구(schistocytes) + 혈소판감소 + 정상 PT · aPTT — ADAMTS13 활성 < 10 %.",
+    "raw": "시험 단서:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "분열적혈구(schistocytes) + 혈소판감소 + 정상 PT · aPTT — ADAMTS13 활성 &lt; 10 %."
+      ]
+     }
+    ],
+    "html": "분열적혈구(schistocytes) + 혈소판감소 + 정상 PT · aPTT — ADAMTS13 활성 &lt; 10 %."
+   },
+   {
+    "kind": "why",
+    "label": "왜 이 판단인가",
+    "text": "잘리지 않은 초거대 다량체가 흐르는 피 속에서 혈소판을 붙잡아 미세혈관 혈전을 만든다.",
+    "raw": "왜:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "잘리지 않은 초거대 다량체가 흐르는 피 속에서 혈소판을 붙잡아 미세혈관 혈전을 만든다."
+      ]
+     }
+    ],
+    "html": "잘리지 않은 초거대 다량체가 흐르는 피 속에서 혈소판을 붙잡아 미세혈관 혈전을 만든다."
+   },
+   {
+    "kind": "more",
+    "label": "",
+    "text": "응고인자는 소모되지 않아 PT · aPTT 가 정상이다 — 소모성 응고장애와 갈리는 자리.",
+    "raw": "",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "응고인자는 소모되지 않아 PT · aPTT 가 정상이다 — 소모성 응고장애와 갈리는 자리."
+      ]
+     }
+    ],
+    "html": "응고인자는 소모되지 않아 PT · aPTT 가 정상이다 — 소모성 응고장애와 갈리는 자리."
+   }
+  ],
+  "issues": {
+   "none": true,
+   "ref": "대조: 해리슨 22판 120장 p.924~925",
+   "items": []
+  },
+  "layer": "basic",
+  "discipline": "physiology",
+  "roots": [],
+  "rootsNone": "",
+  "rootSupports": [
+   "cn.heme.ttp.immediate-plasma-exchange"
+  ],
+  "outline": "physio.blood",
+  "order": 5,
+  "series": [],
+  "examPoints": {},
+  "checklists": [],
+  "sections": [
+   {
+    "title": "정상 — 큰 다량체를 잘라 지혈의 세기를 맞춘다",
+    "deep": false,
+    "html": "<p>내피세포는 폰빌레브란트인자를 초고분자량 다량체로 분비한다. 다량체가 클수록 손상된 혈관벽에서 혈소판을 잘 붙잡으므로, 그대로 두면 지혈이 과해진다. 혈장 금속단백분해효소 ADAMTS13 이 이 다량체를 작은 다량체로 잘라 정상 범위로 맞춘다 <sup>[1 120장 p.925]</sup>. 흐르는 피의 전단력이 다량체를 펼쳐 자를 자리를 내놓기 때문에, 가공은 혈류가 빠른 미세혈관에서 특히 중요하다(전공 교과서 미대조).</p>",
+    "issue": false
+   },
+   {
+    "title": "고장 — 가위가 멈추면",
+    "deep": false,
+    "html": "<p>ADAMTS13 에 대한 자가항체(또는 선천 결핍)로 효소가 일하지 못하면 초고분자량 다량체가 혈장에 남는다 <sup>[1 120장 p.925]</sup>. 남은 다량체는 손상이 없는 혈관에서도 혈소판을 붙잡아 응집시키고, 그 결과가 미세혈관의 혈소판 혈전이다. 효소가 아예 없는 사람도 증상은 발작적으로만 생기므로, 효소 결핍은 필요 조건이고 발병에는 내피 자극 같은 두 번째 요인이 더 있어야 한다 <sup>[1 120장 p.925]</sup>.</p>",
+    "issue": false
+   },
+   {
+    "title": "소견으로 — 세 가지가 함께 오는 이유",
+    "deep": false,
+    "html": "<ul>\n<li><strong>혈소판감소</strong> — 혈소판이 미세혈전에 쓰여 줄어든다(생성 저하가 아니다).</li>\n<li><strong>분열적혈구와 용혈</strong> — 혈전으로 좁아진 혈관을 지나던 적혈구가 찢긴다. LDH · 비포합 빌리루빈이 오르고 합토글로빈이 줄며, 자가면역 용혈이 아니므로 직접 항글로불린검사는 음성이다 <sup>[1 120장 p.924]</sup>.</li>\n<li><strong>정상 PT · aPTT</strong> — 소모되는 것은 혈소판이고 응고인자 · 피브리노겐은 아니다. 응고인자가 소모되는 파종혈관내응고에서는 PT(흔히 aPTT)가 늘어난다 <sup>[1 120장 p.924]</sup>.</li>\n<li><strong>장기 증상</strong> — 뇌 · 신장 · 심장의 미세혈관이 막혀 신경 증상 · 신기능 저하가 온다.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "임상 판단으로 — 이 기전이 가르는 선택",
+    "deep": false,
+    "html": "<ul>\n<li>원인이 「효소를 막는 항체 + 남은 다량체」라 혈장교환이 항체를 빼고 효소를 채우는 두 일을 한꺼번에 한다 <sup>[1 120장 p.925]</sup>.</li>\n<li>혈소판은 소모되고 있으므로, 생명을 위협하는 출혈이 없으면 수혈로 채우지 않는다.</li>\n<li>ADAMTS13 활성 &lt; 10 % 가 진단적이지만, 결과를 기다리는 동안 혈전은 계속 생긴다 — 치료 시작은 검사 결과보다 앞선다 <sup>[1 120장 p.925]</sup>.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "시험 쟁점 — 충돌·맥락·새 근거",
+    "deep": false,
+    "html": "<ul>\n<li>해당 없음(대조: 해리슨 22판 120장 p.924~925)</li>\n</ul>",
+    "issue": true
+   }
+  ],
+  "tables": [
+   {
+    "title": "ADAMTS13 이 막히면 무엇이 어떻게 되나",
+    "columns": [
+     "단계",
+     "결과"
+    ],
+    "rows": [
+     [
+      "초거대 다량체가 남는다",
+      "혈소판 부착·응집 → 미세혈관 혈전 <sup>[1 120장 p.925]</sup>"
+     ],
+     [
+      "혈소판이 혈전에 쓰인다",
+      "혈소판감소(소모성)"
+     ],
+     [
+      "적혈구가 좁아진 혈관을 지난다",
+      "분열적혈구 · LDH·비포합 빌리루빈 상승 · 합토글로빈 감소 <sup>[1 120장 p.924]</sup>"
+     ],
+     [
+      "응고인자·피브리노겐은 그대로",
+      "PT · aPTT 정상 <sup>[1 120장 p.924]</sup>"
+     ]
+    ],
+    "note": ""
+   }
+  ],
+  "pitfalls": [
+   {
+    "contrast": "다량체가 크면 지혈에 좋다?",
+    "point": "VWF 는 클수록 혈소판을 잘 붙인다. 그래서 정상에서도 초거대 다량체는 분비된 뒤 바로 잘려 나간다 — 남으면 지혈이 아니라 혈전이 된다 <sup>[1 120장 p.925]</sup>.",
+    "exception": "",
+    "cites": ""
+   },
+   {
+    "contrast": "효소가 없으면 늘 발병한다?",
+    "point": "ADAMTS13 이 선천적으로 없는 사람도 발작적으로만 증상이 생긴다(첫 임신 등) — 효소 결핍 하나로는 부족하고 내피 자극 같은 두 번째 요인이 필요하다 <sup>[1 120장 p.925]</sup>.",
+    "exception": "",
+    "cites": ""
+   },
+   {
+    "contrast": "혈소판이 줄었으니 만들지 못한 것?",
+    "point": "여기서 혈소판은 미세혈전에 쓰여 줄어든 것이다(소모). 그래서 수혈한 혈소판도 같은 혈전의 재료가 된다.",
+    "exception": "",
+    "cites": ""
+   }
+  ],
+  "diagramNotes": [],
+  "criteria": [
+   {
+    "id": "adamts13",
+    "name": "ADAMTS13 활성 기준",
+    "kind": "진단 기준",
+    "population": "미세혈관병성 용혈빈혈 환자",
+    "statement": "ADAMTS13 활성 < 10 % [[harrison-22: 120장 p.925]]",
+    "source": "harrison-22",
+    "basis": "current",
+    "exams": [
+     "usmle",
+     "kmle"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "harrison-22",
+    "org": "McGraw Hill",
+    "title": "Harrison's Principles of Internal Medicine, 22nd ed.",
+    "kind": "textbook",
+    "citation": "Loscalzo J, Fauci AS, Kasper DL, et al (eds). Harrison's Principles of Internal Medicine, 22e. 120장 Disorders of Platelets and Vessel Wall p.921–928",
+    "checked": "본문 대조(드라이브 22판 장별 문서 H22_120) — p.924: 혈전성 미세혈관병증의 정의(혈소판감소 + 도말의 분열적혈구 + 용혈 증거: LDH·비포합 빌리루빈 상승, 합토글로빈 감소 + 미세혈관 혈전), 파종혈관내응고에서는 응고인자·피브리노겐 소모로 PT(흔히 aPTT) 연장, PT·aPTT 는 TTP·HUS 에서 특징적으로 정상. p.925 Fig.120-4 와 본문: 내피세포가 만든 초고분자량 VWF 다량체를 혈장 금속단백분해효소 ADAMTS13 이 작은 다량체로 가공하고, 효소가 억제되면 초고분자량 다량체가 혈소판 응집·혈전을 일으킨다; 선천 결핍자도 첫 임신 등 발작적으로만 발병해 효소 결핍만으로는 충분하지 않다; ADAMTS13 활성 < 10 % 는 진단적",
+    "doi": "",
+    "pmid": "",
+    "verified": "text",
+    "year": "2025",
+    "checkedAt": "2026-12-01",
+    "url": ""
+   }
+  ],
+  "checks": [],
+  "variants": [
+   {
+    "id": "cn.physio.vwf-multimer-processing.adamts13-cleavage#v1",
+    "context": "같은 기전을 검사 소견으로 묻는다",
+    "stem": "38세 여자가 3일 전부터 열이 나고 말이 어눌해져 왔다. 혈압 128/76 mmHg, 체온 38.1 ℃ 이다. 혈색소 8.4 g/dL, 혈소판 18,000/μL, LDH 980 U/L, 합토글로빈 감소, 직접 항글로불린검사 음성이고 말초혈액도말에 분열적혈구가 보인다. 프로트롬빈시간과 활성화부분트롬보플라스틴시간은 정상이다. 이 환자에서 혈소판이 줄어든 기전은?",
+    "options": [
+     "초거대 폰빌레브란트인자 다량체에 의한 혈소판 응집과 소모",
+     "골수 거핵세포 생성 저하",
+     "항혈소판 자가항체에 의한 비장 내 파괴",
+     "응고인자와 피브리노겐의 전신 소모",
+     "비장 울혈에 의한 혈소판 격리"
+    ],
+    "answer": 1,
+    "explanation": "분열적혈구 · 용혈 소견 · 혈소판감소에 PT · aPTT 가 정상이면 응고인자 소모(D)가 아니라 혈소판 혈전이 주인공인 혈전성 미세혈관병증이다. ADAMTS13 이 막혀 잘리지 않은 초거대 VWF 다량체가 혈소판을 붙잡아 응집시키고, 그 혈전에 혈소판이 쓰여 줄어든다 [[harrison-22: 120장 p.925]]. 생성 저하(B)나 자가항체(C)는 분열적혈구를 만들지 않고 직접 항글로불린검사도 음성이다.",
+    "of": "",
+    "changed": "",
     "flip": false
    }
   ],

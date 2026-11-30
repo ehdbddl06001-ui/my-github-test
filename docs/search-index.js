@@ -5,13 +5,13 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4485,
+  "total": 4487,
   "byType": {
    "usmle": 300,
+   "concept": 271,
    "paper": 1010,
    "kmle": 2032,
    "imaging": 857,
-   "concept": 269,
    "ailab": 14,
    "basic": 3
   },
@@ -41,7 +41,7 @@ window.MEDKOS_INDEX = {
    "호흡기": 53,
    "소화기": 50,
    "소아과": 44,
-   "Physiology": 39,
+   "Physiology": 41,
    "응급·중환자": 39,
    "감염": 38,
    "혈액·종양": 38,
@@ -83,7 +83,7 @@ window.MEDKOS_INDEX = {
   },
   "byConfidence": {
    "high": 3173,
-   "medium": 1308,
+   "medium": 1310,
    "low": 4
   },
   "tagCount": 5141
@@ -317,6 +317,34 @@ window.MEDKOS_INDEX = {
    "path": "content/usmle/usmle-2026-0302.md",
    "snippet": "A 74 year old man is brought to the emergency department by his daughter because of confusion and sweating that began 2 hours ago. He has type 2 diabetes mellitus and chronic kidney disease. His medications are glyburide, 10 mg twice daily,",
    "text": "Pharmacology Confusion and Drenching Sweats Returning Three Hours After a Dextrose Bolus in a 74-Year-Old Man With Diabetes and Kidney Disease sulfonylurea hypoglycemia octreotide chronic-kidney-disease USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 418장 Hypoglycemia) A 74 year old man is brought to the emergency department by his daughter because of confusion and sweating that began 2 hours ago. He has type 2 diabetes mellitus and chronic kidney disease. His medications are glyburide, 10 mg twice daily, and lisinopril; neither dose has changed in the past year, and he took his usual morning dose of glyburide. He has eaten little for 3 days because of a cold. He has never taken glucocorticoids. On arrival, his vital signs are shown; he is diaphoretic and oriented only to person. There is no skin hyperpigmentation. After intravenous administration of 50 mL of 50% dextrose, he becomes fully alert, and an infusion of 10% dextrose is started. Three hours later, he again becomes sweaty and confused. Laboratory results are shown. Which of the following is the most appropriate next step in management to prevent further episodes? A. Glucagon B. Hydrocortisone C. Activated charcoal D. Octreotide E. Hemodialysis glyburide 를 먹는 신기능 저하 환자의 저혈당이 포도당 볼루스와 10% 포도당 주입 중에도 3시간 만에 재발했다. 포도당은 설포닐우레아가 K ATP 통로를 닫아 둔 β세포에서 인슐린 분비를 다시 자극해 저혈당이 되풀이된다. octreotide 는 β세포의 소마토스타틴 수용체를 통해 인슐린 분비(세포 내 칼슘 유입 · 엑소사이토시스)를 억제해 재발을 막는다. 글루카곤은 일시적이고 인슐린 분비를 더 자극하며, glyburide 는 단백 결합이 높아 투석으로 빠지지 않는다."
+  },
+  {
+   "id": "cn.physio.vwf-multimer-processing.adamts13-cleavage",
+   "type": "concept",
+   "unit": "",
+   "topic": "Physiology",
+   "subtopic": "",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-12-01",
+   "path": "content/concepts/physiology/cn.physio.vwf-multimer-processing.adamts13-cleavage.md",
+   "snippet": "정상 — 큰 다량체를 잘라 지혈의 세기를 맞춘다 내피세포는 폰빌레브란트인자를 초고분자량 다량체로 분비한다. 다량체가 클수록 손상된 혈관벽에서 혈소판을 잘 붙잡으므로, 그대로 두면 지혈이 과해진다. 혈장 금속단백분해효소 ADAMTS13 이 이 다량체를 작은 다량체로 잘라 정상 범위로 맞춘다 [[harrison 22: 120장 p.925]]. 흐르는 피의 전단력이 다량체를 펼쳐 자를 자리를 내놓기 때문에, 가공은 혈류가 빠른 미세",
+   "text": "Physiology 정상 — 큰 다량체를 잘라 지혈의 세기를 맞춘다 내피세포는 폰빌레브란트인자를 초고분자량 다량체로 분비한다. 다량체가 클수록 손상된 혈관벽에서 혈소판을 잘 붙잡으므로, 그대로 두면 지혈이 과해진다. 혈장 금속단백분해효소 ADAMTS13 이 이 다량체를 작은 다량체로 잘라 정상 범위로 맞춘다 [[harrison 22: 120장 p.925]]. 흐르는 피의 전단력이 다량체를 펼쳐 자를 자리를 내놓기 때문에, 가공은 혈류가 빠른 미세혈관에서 특히 중요하다(전공 교과서 미대조). 고장 — 가위가 멈추면 ADAMTS13 에 대한 자가항체(또는 선천 결핍)로 효소가 일하지 못하면 초고분자량 다량체가 혈장에 남는다 [[harrison 22: 120장 p.925]]. 남은 다량체는 손상이 없는 혈관에서도 혈소판을 붙잡아 응집시키고, 그 결과가 미세혈관의 혈소판 혈전이다. 효소가 아예 없는 사람도 증상은 발작적으로만 생기므로, 효소 결핍은 필요 조건이고 발병에는 내피 자극 같은 두 번째 요인이 더 있어야 한다 [[harrison 22: 120장 p.925]]. 소견으로 — 세 가지가 함께 오는 이유 혈소판감소 — 혈소판이 미세혈전에 쓰여 줄어든다(생성 저하가 아니다). 분열적혈구와 용혈 — 혈전으로 좁아진 혈관을 지나던 적혈구가 찢긴다. LDH · 비포합 빌리루빈이 오르고 합토글로빈이 줄며, 자가면역 용혈이 아니므로 직접 항글로불린검사는 음성이다 [[harrison 22: 120장 p.924]]. 정상 PT · aPTT — 소모되는 것은 혈소판이고 응고인자 · 피브리노겐은 아니다. 응고인자가 소모되는 파종혈관내응고에서는 PT(흔히 aPTT)가 늘어난다 [[harrison 22: 120장 p.924]]. 장기 증상 — 뇌 · 신장 · 심장의 미세혈관이 막혀 신경 증상 · 신기능 저하가 온다. 임상 판단으로 — 이 기전이 가르는 선택 원인이 「효소를 막는 항체 + 남은 다량체」라 혈장교환이 항체를 빼고 효소를 채우는 두 일을 한꺼번에 한다 [[harrison 22: 120장 p.925]]. 혈소판은 소모되고 있으므로, 생명을 위협하는 출혈이 없으면 수혈로 채우지 않는다. ADAMTS13 활성 < 10 % 가 진단적이지만, 결과를 기다리는 동안 혈전은 계속 생긴다 — 치료 시작은 검사 결과보다 앞선다 [[harrison 22: 120장 p.925]]. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 22판 120장 p.924~925)"
+  },
+  {
+   "id": "cn.physio.csf-dynamics.production-and-intracranial-pressure",
+   "type": "concept",
+   "unit": "",
+   "topic": "Physiology",
+   "subtopic": "",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-12-01",
+   "path": "content/concepts/physiology/cn.physio.csf-dynamics.production-and-intracranial-pressure.md",
+   "snippet": "정상 — 만들고 흐르고 흡수하는 한 바퀴 뇌척수액은 맥락얼기에서 분비되어 뇌실 → 거미막밑 공간을 지나 거미막 과립 등으로 흡수된다. 분비는 상피세포의 이온 수송에 딸린 과정이고, 그 수송에는 탄산탈수소효소가 만드는 중탄산이 쓰인다(전공 교과서 미대조). 두개골은 늘어나지 않으므로 두개내압은 뇌 · 피 · 뇌척수액이 차지한 부피의 합으로 정해지고, 생성과 흡수가 맞아떨어지는 동안 압력은 일정하게 유지된다. 고장 — 균형이 어긋",
+   "text": "Physiology 정상 — 만들고 흐르고 흡수하는 한 바퀴 뇌척수액은 맥락얼기에서 분비되어 뇌실 → 거미막밑 공간을 지나 거미막 과립 등으로 흡수된다. 분비는 상피세포의 이온 수송에 딸린 과정이고, 그 수송에는 탄산탈수소효소가 만드는 중탄산이 쓰인다(전공 교과서 미대조). 두개골은 늘어나지 않으므로 두개내압은 뇌 · 피 · 뇌척수액이 차지한 부피의 합으로 정해지고, 생성과 흡수가 맞아떨어지는 동안 압력은 일정하게 유지된다. 고장 — 균형이 어긋나는 세 갈래 생성이 많아지거나 흡수 · 유출이 느려지면 같은 결과(압력 상승)가 된다. 그래서 유두부종을 보면 ① 공간을 차지하는 병변 ② 경막정맥굴 혈전 · 동정맥 단락 ③ 그 둘이 없는 경우로 갈라 본다 [[harrison 22: 34장 p.229]]. 세 번째가 특발두개내압상승이고, 영상이 정상이면서 개방압만 높고 뇌척수액 성분은 정상 이라는 배제로 진단한다 [[harrison 22: 34장 p.229]]. 소견으로 — 압력이 시신경에서 보이는 이유 거미막밑 공간은 시신경을 감싸고 눈까지 이어진다. 압력이 오르면 축삭 수송이 막혀 시신경판이 부어오르고, 양쪽이 함께 부은 이 모습을 유두부종이라고 부른다 [[harrison 22: 34장 p.228]]. 자세를 급히 바꿀 때 시신경머리의 관류가 잠깐 떨어져 몇 초간 시야가 흐려진다 — 길어지거나 저절로 생기면 더 위험하다 [[harrison 22: 34장 p.229]]. 부은 시신경판은 생리적 맹점을 넓히므로 시야에서 맹점 확대 · 주변 좁아짐이 먼저 나타나고, 가운데 시력은 늦게까지 남는다 [[harrison 22: 34장 p.229]]. 임상 판단으로 — 이 기전이 가르는 선택 압력을 내리는 길이 「생성 줄이기」이므로 탄산탈수소효소억제제가 약물 치료의 자리에 온다 — 압력이 내려가면 시야가 좋아진다 [[harrison 22: 34장 p.229]]. 시력이 아니라 시야 가 추적 지표다. 시력 손실이 심하거나 진행하면 약을 기다리지 않고 단락술로 넘어간다 [[harrison 22: 34장 p.229]]. 체중 감량은 원인 쪽을 줄이는 치료라 함께 간다 [[harrison 22: 34장 p.229]]. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 22판 34장 p.228~229)"
   },
   {
    "id": "paper-2026-1010",
