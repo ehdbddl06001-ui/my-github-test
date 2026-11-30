@@ -640,3 +640,16 @@
 - 생화학·유전 판 2 (4쪽, 판형 13): 새 단원: 카테콜아민 종양 — 호르몬은 들쭉날쭉, 대사물은 꾸준히
 - 병리학 판 3 (3쪽, 판형 13): 새 단원: 골육종 — 유골을 만드는 방추세포 육종
 - 약리학 판 3 (4쪽, 판형 13): 새 단원: 항경련제 기전 — 흥분을 막거나 억제를 키운다
+
+## 2026-11-30T11:57:29+09:00
+
+- 정형외과 판 28 (29쪽, 판형 13): 내용 수정: 고리뼈 파열 — 앞·뒤고리가 다 끊기면 축성 압박; 내용 수정: 소아 융기 골절 — 안정 골절이라 정복 없이 부목; 내용 수정: 골육종 — 청소년 골간단의 햇살 모양 골막 반응
+- 순환기내과 1권 판 5 (75쪽, 판형 13): 내용 갱신: 심방세동 + 박출률 감소 — diltiazem(딜티아젬)·verapamil(베라파밀)은 금기 (정리본 v1 → v2); 내용 갱신: 심방세동 — 뇌졸중 예방은 점수로 anticoagulant(항응고제) (정리본 v2 → v3)
+- 순환기내과 2권 판 5 (12쪽, 판형 13): 새 단원: Two Days of Sharp Central Chest Pain That Eases on Leaning Forward Ten Days after a Cold in a Man in His Late Twenties
+- 내분비내과 판 17 (18쪽, 판형 13): 새 단원: Nausea, Belly Pain and Deep Fast Breathing after Two Days of Fasting for a Colon Procedure in a Man Taking Two Diabetes Pills
+- 소아청소년과 판 20 (20쪽, 판형 13): 내용 수정: 메켈 게실 — 통증 없는 다량 혈변이면 과테크네튬산염 스캔
+- 정신건강의학과 판 13 (13쪽, 판형 13): 새 단원: A Year of Pains in Many Places with Normal Tests at Several Clinics and Hours Spent Each Day Recording Symptoms in a Woman in Her Mid-forties
+- 소화기내과 판 19 (13쪽, 판형 13): 내용 갱신: 크론병 — 분포·깊이·육아종으로 궤양성대장염과 가르기 (정리본 v3 → v4)
+- 신경과 판 13 (11쪽, 판형 13): 새 단원: Three Months of Morning Headaches and a Whooshing Sound in the Ears with Swollen Optic Discs in a Woman Who Gained Weight This Year
+- 예방의학 판 3 (18쪽, 판형 13): 내용 변경 없음
+- 해부·조직·발생 판 2 (4쪽, 판형 13): 새 단원: 소아 뼈 — 휘고 접히며 성장판이 먼저 끊긴다; 새 단원: 난황관 잔류 — 남은 위점막이 회장을 헐게 한다

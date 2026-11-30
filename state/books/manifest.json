@@ -527,11 +527,11 @@
    ]
   },
   "소아청소년과": {
-   "hash": "f26cce5a4ec2878f6777",
-   "version": 19,
-   "date": "2026-11-26",
+   "hash": "dd5117474125b0d0b6a6",
+   "version": 20,
+   "date": "2026-11-30",
    "file": "MedKOS_학습서_소아청소년과.pdf",
-   "pages": 21,
+   "pages": 20,
    "template_version": 13,
    "units": {
     "cn.peds.biliary-atresia.cholestasis-workup": {
@@ -560,46 +560,46 @@
     },
     "cn.peds.rheumatic-fever.acute-eradication": {
      "title": "급성 류마티스열 — 확진되면 모두 페니실린 제균",
-     "page": 10,
+     "page": 9,
      "concept_hash": "83a7936adf3c2783",
      "concept_version": 2
     },
     "cn.peds.meckel-diverticulum.pertechnetate-scan": {
      "title": "메켈 게실 — 통증 없는 다량 혈변이면 과테크네튬산염 스캔",
-     "page": 12,
-     "concept_hash": "ea4fa481e9e7b242",
+     "page": 11,
+     "concept_hash": "e87dc46d8330a0b4",
      "concept_version": 1
     },
     "cn.peds.pyloric-stenosis.preop-resuscitation": {
      "title": "비대유문협착증 — 수술보다 수액·전해질 교정이 먼저",
-     "page": 13,
+     "page": 12,
      "concept_hash": "a0799e91e4f8b1bf",
      "concept_version": 3
     },
     "cn.peds.stec-hus.supportive-no-antibiotics": {
      "title": "STEC 용혈요독증후군 — 지지치료, 항생제·혈장교환은 안 한다",
-     "page": 15,
+     "page": 14,
      "concept_hash": "919c1b19a1963a52",
      "concept_version": 3
     },
     "cn.peds.febrile-uti.imaging-workup": {
      "title": "영아 첫 열성 요로감염 — 영상은 초음파부터, VCUG 는 조건부",
-     "page": 18,
+     "page": 17,
      "concept_hash": "e128a950c3d54d9f",
      "concept_version": 3
     },
     "cn.peds.febrile-seizure.workup": {
      "title": "열성경련 — 단순형이면 추가 검사 없이 귀가",
-     "page": 20,
+     "page": 19,
      "concept_hash": "695da3294d55bcd1",
      "concept_version": 2
     }
    },
    "drive": {
     "id": "1LS7tpD1YghoS8oXL3bHjGwtp0umENFev",
-    "md5": "b81c9c41399191a294ec4944afedf41a",
-    "version": 19,
-    "uploaded": "2026-11-26T12:52:25+09:00"
+    "md5": "038c2c5494ca21a724597a5851231765",
+    "version": 20,
+    "uploaded": "2026-11-30T12:02:14+09:00"
    },
    "archive": [
     "MedKOS_학습서_소아청소년과_v1_2026-09-22.pdf",
@@ -620,10 +620,11 @@
     "MedKOS_학습서_소아청소년과_v16_2026-10-17.pdf",
     "MedKOS_학습서_소아청소년과_v17_2026-11-20.pdf",
     "MedKOS_학습서_소아청소년과_v18_2026-11-24.pdf",
-    "MedKOS_학습서_소아청소년과_v19_2026-11-26.pdf"
+    "MedKOS_학습서_소아청소년과_v19_2026-11-26.pdf",
+    "MedKOS_학습서_소아청소년과_v20_2026-11-30.pdf"
    ],
    "changes": [
-    "새 단원: 메켈 게실 — 통증 없는 다량 혈변이면 과테크네튬산염 스캔"
+    "내용 수정: 메켈 게실 — 통증 없는 다량 혈변이면 과테크네튬산염 스캔"
    ]
   },
   "안과": {
@@ -709,9 +710,9 @@
    "changes": []
   },
   "정형외과": {
-   "hash": "e7046632b3a5d87e01ad",
-   "version": 27,
-   "date": "2026-11-29",
+   "hash": "fd3b978543adddbb3363",
+   "version": 28,
+   "date": "2026-11-30",
    "file": "MedKOS_학습서_정형외과.pdf",
    "pages": 29,
    "template_version": 13,
@@ -743,7 +744,7 @@
     "cn.ortho.atlas-burst-fracture.mechanism": {
      "title": "고리뼈 파열 — 앞·뒤고리가 다 끊기면 축성 압박",
      "page": 10,
-     "concept_hash": "90d718277d9a5f80",
+     "concept_hash": "322ff989bc9c0423",
      "concept_version": 2
     },
     "cn.ortho.craniocervical-dislocation.no-traction-fusion": {
@@ -797,21 +798,21 @@
     "cn.ortho.torus-fracture.splint-no-reduction": {
      "title": "소아 융기 골절 — 안정 골절이라 정복 없이 부목",
      "page": 26,
-     "concept_hash": "9b5d855ad7a5d677",
+     "concept_hash": "146c50f03f1a4e92",
      "concept_version": 3
     },
     "cn.ortho.osteosarcoma.radiographic-diagnosis": {
      "title": "골육종 — 청소년 골간단의 햇살 모양 골막 반응",
      "page": 28,
-     "concept_hash": "41ff89377ba0bbcc",
+     "concept_hash": "29d8fa26c71abd8e",
      "concept_version": 1
     }
    },
    "drive": {
     "id": "12qBQstdqUqgLRlJBJ2XqW8W79x6Vbyth",
-    "md5": "7849711a767994175cd3abdb3e8c76f5",
-    "version": 27,
-    "uploaded": "2026-11-29T11:34:27+09:00"
+    "md5": "09e6ad5236617f8faddc381e951af793",
+    "version": 28,
+    "uploaded": "2026-11-30T12:02:14+09:00"
    },
    "archive": [
     "MedKOS_학습서_정형외과_v1_2026-09-23.pdf",
@@ -840,9 +841,12 @@
     "MedKOS_학습서_정형외과_v24_2026-11-26.pdf",
     "MedKOS_학습서_정형외과_v25_2026-11-27.pdf",
     "MedKOS_학습서_정형외과_v26_2026-11-28.pdf",
-    "MedKOS_학습서_정형외과_v27_2026-11-29.pdf"
+    "MedKOS_학습서_정형외과_v27_2026-11-29.pdf",
+    "MedKOS_학습서_정형외과_v28_2026-11-30.pdf"
    ],
    "changes": [
+    "내용 수정: 고리뼈 파열 — 앞·뒤고리가 다 끊기면 축성 압박",
+    "내용 수정: 소아 융기 골절 — 안정 골절이라 정복 없이 부목",
     "내용 수정: 골육종 — 청소년 골간단의 햇살 모양 골막 반응"
    ]
   },
@@ -1102,9 +1106,9 @@
    ]
   },
   "정신건강의학과": {
-   "hash": "3defff1c901c66b5be25",
-   "version": 12,
-   "date": "2026-11-29",
+   "hash": "18420a34c21a48cb530a",
+   "version": 13,
+   "date": "2026-11-30",
    "file": "MedKOS_학습서_정신건강의학과.pdf",
    "pages": 13,
    "template_version": 13,
@@ -1138,13 +1142,19 @@
      "page": 11,
      "concept_hash": "5c621a47c975afbd",
      "concept_version": 2
+    },
+    "cn.psy.somatic-symptom-disorder.vs-illness-anxiety": {
+     "title": "A Year of Pains in Many Places with Normal Tests at Several Clinics and Hours Spent Each Day Recording Symptoms in a Woman in Her Mid-forties",
+     "page": 13,
+     "concept_hash": null,
+     "concept_version": null
     }
    },
    "drive": {
     "id": "1ZQToBsTHL2kPkoAh0qBCglJGTuVQnQ5o",
-    "md5": "774fff154352c8a04c007d9b11dd3343",
-    "version": 12,
-    "uploaded": "2026-11-29T11:34:27+09:00"
+    "md5": "4f0e700b93c9b5740e5bb0d8ff606400",
+    "version": 13,
+    "uploaded": "2026-11-30T12:02:14+09:00"
    },
    "archive": [
     "MedKOS_학습서_정신건강의학과_v1_2026-09-23.pdf",
@@ -1158,10 +1168,11 @@
     "MedKOS_학습서_정신건강의학과_v9_2026-11-20.pdf",
     "MedKOS_학습서_정신건강의학과_v10_2026-11-24.pdf",
     "MedKOS_학습서_정신건강의학과_v11_2026-11-25.pdf",
-    "MedKOS_학습서_정신건강의학과_v12_2026-11-29.pdf"
+    "MedKOS_학습서_정신건강의학과_v12_2026-11-29.pdf",
+    "MedKOS_학습서_정신건강의학과_v13_2026-11-30.pdf"
    ],
    "changes": [
-    "내용 수정: 신경이완제 악성 증후군 — 강직과 노출 약으로 가른다"
+    "새 단원: A Year of Pains in Many Places with Normal Tests at Several Clinics and Hours Spent Each Day Recording Symptoms in a Woman in Her Mid-forties"
    ]
   },
   "류마티스내과": {
@@ -1585,9 +1596,9 @@
    ]
   },
   "내분비내과": {
-   "hash": "f4da64bbdf82e5001d2b",
-   "version": 16,
-   "date": "2026-11-29",
+   "hash": "993c10a169de1a5ee616",
+   "version": 17,
+   "date": "2026-11-30",
    "file": "MedKOS_학습서_내분비내과.pdf",
    "pages": 18,
    "template_version": 13,
@@ -1645,13 +1656,19 @@
      "page": 16,
      "concept_hash": "85b4d5ceb16f1190",
      "concept_version": 1
+    },
+    "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism": {
+     "title": "Nausea, Belly Pain and Deep Fast Breathing after Two Days of Fasting for a Colon Procedure in a Man Taking Two Diabetes Pills",
+     "page": 18,
+     "concept_hash": null,
+     "concept_version": null
     }
    },
    "drive": {
     "id": "1U11Wq5DUj1tmgEpmmngQzH4YpOQ99JjM",
-    "md5": "f5806e2bb1ed9e6e5665d6c345bcc572",
-    "version": 16,
-    "uploaded": "2026-11-29T11:34:27+09:00"
+    "md5": "e305b7a63bb8e5710f22fe0f42cb862d",
+    "version": 17,
+    "uploaded": "2026-11-30T12:02:14+09:00"
    },
    "archive": [
     "MedKOS_학습서_내분비내과_v1_2026-09-25.pdf",
@@ -1669,10 +1686,11 @@
     "MedKOS_학습서_내분비내과_v13_2026-11-25.pdf",
     "MedKOS_학습서_내분비내과_v14_2026-11-26.pdf",
     "MedKOS_학습서_내분비내과_v15_2026-11-27.pdf",
-    "MedKOS_학습서_내분비내과_v16_2026-11-29.pdf"
+    "MedKOS_학습서_내분비내과_v16_2026-11-29.pdf",
+    "MedKOS_학습서_내분비내과_v17_2026-11-30.pdf"
    ],
    "changes": [
-    "내용 수정: 갈색세포종 — 영상보다 메타네프린이 먼저"
+    "새 단원: Nausea, Belly Pain and Deep Fast Breathing after Two Days of Fasting for a Colon Procedure in a Man Taking Two Diabetes Pills"
    ]
   },
   "혈액종양내과": {
@@ -1932,9 +1950,9 @@
    ]
   },
   "소화기내과": {
-   "hash": "4c77e39a911d84b3a997",
-   "version": 18,
-   "date": "2026-11-25",
+   "hash": "93d546b6361b97b3f45b",
+   "version": 19,
+   "date": "2026-11-30",
    "file": "MedKOS_학습서_소화기내과.pdf",
    "pages": 13,
    "template_version": 13,
@@ -1948,12 +1966,12 @@
     "cn.gi.crohn-disease.distribution-histology-diagnosis": {
      "title": "크론병 — 분포·깊이·육아종으로 궤양성대장염과 가르기",
      "page": 3,
-     "concept_hash": "a67f4264279f99dd",
-     "concept_version": 3
+     "concept_hash": "30745f0fd1c75272",
+     "concept_version": 4
     },
     "cn.gs.diverticular-abscess.percutaneous-drainage": {
      "title": "게실 농양 — 큰 농양·안정이면 경피 배농",
-     "page": 4,
+     "page": 5,
      "concept_hash": "dd08285d0193dc56",
      "concept_version": 2
     },
@@ -1984,9 +2002,9 @@
    },
    "drive": {
     "id": "1SqztTnF-UsEVLXq8-YDs1IDw3swDVXIW",
-    "md5": "e3a3969b733af6a422b3e09a070baf9a",
-    "version": 18,
-    "uploaded": "2026-11-25T13:32:18+09:00"
+    "md5": "a05ead1d6708857a88fe9e68d4dc9dbd",
+    "version": 19,
+    "uploaded": "2026-11-30T12:02:14+09:00"
    },
    "archive": [
     "MedKOS_학습서_소화기내과_v1_2026-09-25.pdf",
@@ -2006,16 +2024,17 @@
     "MedKOS_학습서_소화기내과_v15_2026-11-07.pdf",
     "MedKOS_학습서_소화기내과_v16_2026-11-20.pdf",
     "MedKOS_학습서_소화기내과_v17_2026-11-24.pdf",
-    "MedKOS_학습서_소화기내과_v18_2026-11-25.pdf"
+    "MedKOS_학습서_소화기내과_v18_2026-11-25.pdf",
+    "MedKOS_학습서_소화기내과_v19_2026-11-30.pdf"
    ],
    "changes": [
-    "내용 갱신: 간경변 복막염 — 복수가 이차성을 말하면 바로 CT (정리본 vNone → v1)"
+    "내용 갱신: 크론병 — 분포·깊이·육아종으로 궤양성대장염과 가르기 (정리본 v3 → v4)"
    ]
   },
   "신경과": {
-   "hash": "c836702f16805615474e",
-   "version": 12,
-   "date": "2026-11-29",
+   "hash": "78d9382f892dcd3accd4",
+   "version": 13,
+   "date": "2026-11-30",
    "file": "MedKOS_학습서_신경과.pdf",
    "pages": 11,
    "template_version": 13,
@@ -2049,13 +2068,19 @@
      "page": 9,
      "concept_hash": "f9d7da4d85c132ba",
      "concept_version": 2
+    },
+    "cn.neuro.idiopathic-intracranial-hypertension.acetazolamide": {
+     "title": "Three Months of Morning Headaches and a Whooshing Sound in the Ears with Swollen Optic Discs in a Woman Who Gained Weight This Year",
+     "page": 11,
+     "concept_hash": null,
+     "concept_version": null
     }
    },
    "drive": {
     "id": "13qO71iHo3gubZIEyycClaE5S3p_P4IKM",
-    "md5": "f156a4c70a871dfd0659f5c6008184c5",
-    "version": 12,
-    "uploaded": "2026-11-29T11:34:27+09:00"
+    "md5": "7d26177a5a6461819ebcd627103b9b64",
+    "version": 13,
+    "uploaded": "2026-11-30T12:02:14+09:00"
    },
    "archive": [
     "MedKOS_학습서_신경과_v1_2026-09-25.pdf",
@@ -2069,10 +2094,11 @@
     "MedKOS_학습서_신경과_v9_2026-11-25.pdf",
     "MedKOS_학습서_신경과_v10_2026-11-26.pdf",
     "MedKOS_학습서_신경과_v11_2026-11-27.pdf",
-    "MedKOS_학습서_신경과_v12_2026-11-29.pdf"
+    "MedKOS_학습서_신경과_v12_2026-11-29.pdf",
+    "MedKOS_학습서_신경과_v13_2026-11-30.pdf"
    ],
    "changes": [
-    "내용 수정: 뇌전증 지속상태 — 벤조디아제핀 두 번 뒤엔 2차 항경련제"
+    "새 단원: Three Months of Morning Headaches and a Whooshing Sound in the Ears with Swollen Optic Discs in a Woman Who Gained Weight This Year"
    ]
   },
   "비뇨의학과": {
@@ -2210,9 +2236,9 @@
    "changes": []
   },
   "예방의학": {
-   "hash": "e94642a10d7c6a53bc90",
-   "version": 2,
-   "date": "2026-11-24",
+   "hash": "4ca391664a3b421cba9c",
+   "version": 3,
+   "date": "2026-11-30",
    "file": "MedKOS_학습서_예방의학.pdf",
    "pages": 18,
    "template_version": 13,
@@ -2268,20 +2294,21 @@
    },
    "drive": {
     "id": "1CRSMdEBHbezBMvnFHhLM3hSu-BtqAt58",
-    "md5": "d07f407061207c0cf7d7a856f4f8f21b",
-    "version": 2,
-    "uploaded": "2026-11-24T14:41:22+09:00"
+    "md5": "c8abc0a3faac3290f82865814bacf786",
+    "version": 3,
+    "uploaded": "2026-11-30T12:02:14+09:00"
    },
    "archive": [
     "MedKOS_학습서_예방의학_v1_2026-11-20.pdf",
-    "MedKOS_학습서_예방의학_v2_2026-11-24.pdf"
+    "MedKOS_학습서_예방의학_v2_2026-11-24.pdf",
+    "MedKOS_학습서_예방의학_v3_2026-11-30.pdf"
    ],
    "changes": []
   },
   "순환기내과 1권": {
-   "hash": "f85ad718e268ad09a4a0",
-   "version": 4,
-   "date": "2026-11-27",
+   "hash": "33432f621fc921c744f8",
+   "version": 5,
+   "date": "2026-11-30",
    "file": "MedKOS_학습서_순환기내과_1권.pdf",
    "pages": 75,
    "template_version": 13,
@@ -2439,14 +2466,14 @@
     "cn.cardio.atrial-fibrillation.hfref-rate-control-drug": {
      "title": "심방세동 + 박출률 감소 — diltiazem(딜티아젬)·verapamil(베라파밀)은 금기",
      "page": 46,
-     "concept_hash": "c0f3991ed9068815",
-     "concept_version": 1
+     "concept_hash": "a1f6e44cc93da728",
+     "concept_version": 2
     },
     "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation": {
      "title": "심방세동 — 뇌졸중 예방은 점수로 anticoagulant(항응고제)",
-     "page": 48,
-     "concept_hash": "6ac9c2b2c9630884",
-     "concept_version": 2
+     "page": 47,
+     "concept_hash": "63ac0150ba1498ea",
+     "concept_version": 3
     },
     "cn.cardio.premature-ventricular-complex.ecg-recognition": {
      "title": "심실 기외수축 — 조기·P파 없음·넓은 QRS",
@@ -2529,26 +2556,26 @@
    },
    "drive": {
     "id": "1-IBpnsVO5zKQ0mRKWPlbVZE2u2aK_BVT",
-    "md5": "d1b9e916c887f2149225b29bf22dbb9b",
-    "version": 4,
-    "uploaded": "2026-11-27T12:57:29+09:00"
+    "md5": "3f52196c148b25cb2e08f960beaa66f9",
+    "version": 5,
+    "uploaded": "2026-11-30T12:02:14+09:00"
    },
    "archive": [
     "MedKOS_학습서_순환기내과_1권_v1_2026-11-24.pdf",
     "MedKOS_학습서_순환기내과_1권_v2_2026-11-25.pdf",
     "MedKOS_학습서_순환기내과_1권_v3_2026-11-26.pdf",
-    "MedKOS_학습서_순환기내과_1권_v4_2026-11-27.pdf"
+    "MedKOS_학습서_순환기내과_1권_v4_2026-11-27.pdf",
+    "MedKOS_학습서_순환기내과_1권_v5_2026-11-30.pdf"
    ],
    "changes": [
-    "내용 갱신: 평균 QRS 전기축 — I·aVF 극성으로 사분면을 정한다 (정리본 v3 → v5)",
-    "새 단원: 우심실 경색 — 전부하에 기대니 질산염을 피한다",
-    "빠진 단원(다른 권으로 이동 등): 고위험 폐색전증 — 쇼크면 금기 확인 뒤 전신 혈전용해"
+    "내용 갱신: 심방세동 + 박출률 감소 — diltiazem(딜티아젬)·verapamil(베라파밀)은 금기 (정리본 v1 → v2)",
+    "내용 갱신: 심방세동 — 뇌졸중 예방은 점수로 anticoagulant(항응고제) (정리본 v2 → v3)"
    ]
   },
   "순환기내과 2권": {
-   "hash": "6fe958fab464fe478328",
-   "version": 4,
-   "date": "2026-11-27",
+   "hash": "90a1a09ade9f1d6959ca",
+   "version": 5,
+   "date": "2026-11-30",
    "file": "MedKOS_학습서_순환기내과_2권.pdf",
    "pages": 12,
    "template_version": 13,
@@ -2576,23 +2603,29 @@
      "page": 10,
      "concept_hash": "9b72a39bd6fda6ef",
      "concept_version": 2
+    },
+    "cn.cardio.acute-pericarditis.nsaid-colchicine": {
+     "title": "Two Days of Sharp Central Chest Pain That Eases on Leaning Forward Ten Days after a Cold in a Man in His Late Twenties",
+     "page": 12,
+     "concept_hash": null,
+     "concept_version": null
     }
    },
    "drive": {
     "id": "1aDYsZNEVp6f-PXTJzQK4tjPPpgeHk2zJ",
-    "md5": "8db35d49ca242fada250ff0e2bf2597e",
-    "version": 4,
-    "uploaded": "2026-11-27T12:57:29+09:00"
+    "md5": "4e1fe66e8a7658edb34587f7481d1544",
+    "version": 5,
+    "uploaded": "2026-11-30T12:02:14+09:00"
    },
    "archive": [
     "MedKOS_학습서_순환기내과_2권_v1_2026-11-24.pdf",
     "MedKOS_학습서_순환기내과_2권_v2_2026-11-25.pdf",
     "MedKOS_학습서_순환기내과_2권_v3_2026-11-26.pdf",
-    "MedKOS_학습서_순환기내과_2권_v4_2026-11-27.pdf"
+    "MedKOS_학습서_순환기내과_2권_v4_2026-11-27.pdf",
+    "MedKOS_학습서_순환기내과_2권_v5_2026-11-30.pdf"
    ],
    "changes": [
-    "새 단원: 고위험 폐색전증 — 쇼크면 금기 확인 뒤 전신 혈전용해",
-    "빠진 단원(다른 권으로 이동 등): Chest Pressure, Low Blood Pressure and Distended Neck Veins with Clear Lungs in a Man in His Late Sixties"
+    "새 단원: Two Days of Sharp Central Chest Pain That Eases on Leaning Forward Ten Days after a Cold in a Man in His Late Twenties"
    ]
   },
   "내과 총론": {
@@ -2823,11 +2856,11 @@
    ]
   },
   "해부·조직·발생": {
-   "hash": "f7b96ec2d925597309f1",
-   "version": 1,
-   "date": "2026-11-25",
+   "hash": "069721b44578f82cc7af",
+   "version": 2,
+   "date": "2026-11-30",
    "file": "MedKOS_학습서_해부_조직_발생.pdf",
-   "pages": 2,
+   "pages": 4,
    "template_version": 13,
    "units": {
     "cn.anat.bone-blood-supply.retrograde-avn": {
@@ -2835,18 +2868,34 @@
      "page": 2,
      "concept_hash": "ba20ecd7f2a62296",
      "concept_version": 1
+    },
+    "cn.anat.pediatric-bone.periosteum-physis-fracture-pattern": {
+     "title": "소아 뼈 — 휘고 접히며 성장판이 먼저 끊긴다",
+     "page": 2,
+     "concept_hash": "f67891d3228f88d5",
+     "concept_version": 1
+    },
+    "cn.embryo.vitelline-duct.meckel-heterotopic-mucosa": {
+     "title": "난황관 잔류 — 남은 위점막이 회장을 헐게 한다",
+     "page": 3,
+     "concept_hash": "b2755e0aabb83c1f",
+     "concept_version": 1
     }
    },
    "drive": {
     "id": "1QxrKKGvngsOWjSXA1F3R6l5xQqRK7RS7",
-    "md5": "60255c18fa88e735559adce8384707cc",
-    "version": 1,
-    "uploaded": "2026-11-25T13:32:18+09:00"
+    "md5": "158d2e31a0f8ef6d04c6c73eee2ae539",
+    "version": 2,
+    "uploaded": "2026-11-30T12:02:14+09:00"
    },
    "archive": [
-    "MedKOS_학습서_해부_조직_발생_v1_2026-11-25.pdf"
+    "MedKOS_학습서_해부_조직_발생_v1_2026-11-25.pdf",
+    "MedKOS_학습서_해부_조직_발생_v2_2026-11-30.pdf"
    ],
-   "changes": []
+   "changes": [
+    "새 단원: 소아 뼈 — 휘고 접히며 성장판이 먼저 끊긴다",
+    "새 단원: 난황관 잔류 — 남은 위점막이 회장을 헐게 한다"
+   ]
   },
   "약리학": {
    "hash": "26deb18806c1201dcac4",
@@ -2941,13 +2990,13 @@
  },
  "index": {
   "file": "MedKOS_학습서_전체목차.pdf",
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "f65ce68c9600e861b57068d16354c398",
+   "md5": "028cbe1c89712e0574a699c3fe5ff484",
    "version": null,
-   "uploaded": "2026-11-29T11:34:27+09:00"
+   "uploaded": "2026-11-30T12:02:14+09:00"
   }
  },
- "updated": "2026-11-29"
+ "updated": "2026-11-30"
 }
