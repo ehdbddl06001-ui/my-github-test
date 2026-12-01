@@ -4,8 +4,8 @@ type: concept
 topic: Cardiology
 see_also: [Pulmonology, Emergency Medicine]
 date: 2026-09-23
-updated: 2026-10-13
-version: 3
+updated: 2026-12-02
+version: 4
 outline: h279            # 해리슨 21판 279장 Deep-Venous Thrombosis and Pulmonary Thromboembolism(순환기내과 책)
 confidence: medium
 review_status: unreviewed
@@ -63,6 +63,27 @@ sources:
     checked_at: 2026-09-23
     checked: "서지만 — 루틴 컨테이너가 PubMed·doi 접근을 막아 권고 본문·쪽수를 대조하지 못했다. 고위험 정의(15분 이상 지속 저혈압)·심정지 임박 시 가속 투여 방식은 기억에 근거하며 사람 대조 필요"
     verified: citation
+  - id: ksh-vte-2021
+    org: "대한혈액학회"
+    title: "Updated recommendations for the treatment of venous thromboembolism"
+    kind: guideline
+    year: 2021
+    citation: "Blood Res 2021;56(1):6-16"
+    doi: "10.5045/br.2021.2020083"
+    pmid: "33627521"
+    url: "https://doi.org/10.5045/br.2021.2020083"
+    checked_at: 2026-12-02
+    checked: "kr_vs_harrison diff.cardio.vte.ivc-filter 의 원문 대조(p.8 필터는 항응고 금기일 때 고려 · 일반적 사용과 영구 삽입물은 피함, p.12 항응고 중 재발은 저분자량 헤파린 전환 또는 25–33 % 증량)에서 옮김"
+    verified: citation
+  - id: harrison-22
+    org: "McGraw Hill"
+    title: "Harrison's Principles of Internal Medicine, 22nd ed. — Chapter 290: Venous Thromboembolism"
+    kind: textbook
+    year: 2025
+    citation: "Harrison's Principles of Internal Medicine, 22e. 290장 p.2163"
+    checked_at: 2026-12-02
+    checked: "kr_vs_harrison diff.cardio.vte.ivc-filter 의 해리슨 22판 원문 인용(290장 p.2163)에서 옮김 — 이 정리본을 쓰며 장 문서를 다시 읽지는 않았다"
+    verified: citation
 tables:
   - id: tx-high-risk
     section: "선택 — 재관류 수단과 금기"
@@ -75,7 +96,7 @@ tables:
       - ["미분획 헤파린 정주", "새 혈전 생성·전파 차단, 시간 단위로 조절·중단", "혈전용해와 함께 쓰는 바탕 — 단독으로는 재관류가 안 된다", "재관류가 곧 필요할 수 있는 모든 환자, 콩팥 기능 저하", "[[harrison-21: 279장 p.2098]]"]
       - ["저분자량 헤파린 피하(에녹사파린)", "새 혈전 차단", "쇼크를 되돌리지 못한다", "혈역학이 안정된 폐색전증의 첫 항응고", "[[harrison-21: 279장 p.2098]] [[harrison-21: 279장 p.2099]]"]
       - ["경구 항응고제(리바록사반 등)", "새 혈전 차단", "쇼크를 되돌리지 못한다", "안정된 저·중간-저위험의 시작·유지", "[[harrison-21: 279장 p.2099]]"]
-      - ["하대정맥 필터", "다리 혈전이 폐로 가는 길을 막는다", "이미 폐동맥을 막은 혈전에는 효과 없음", "항응고를 못 할 활동성 출혈, 충분한 항응고 중 재발", "[[harrison-21: 279장 p.2099]]"]
+      - ["하대정맥 필터", "다리 혈전이 폐로 가는 길을 막는다", "이미 폐동맥을 막은 혈전에는 효과 없음", "항응고를 못 할 활동성 출혈 — 해리슨은 충분한 항응고 중 재발도(국내는 저분자량 헤파린 전환 · 증량 먼저)", "[[harrison-21: 279장 p.2099]]"]
       - ["카테터 치료·수술적 색전제거", "혈전을 기계적으로(또는 국소 저용량으로) 제거", "혈전용해 금기·실패 때", "혈전용해가 막힌 고위험", "[[harrison-21: 279장 p.2100]]"]
     note: "치료의 바탕은 모든 위험군에서 항응고다 [[harrison-21: 279장 p.2098]]. 혈전용해·시술·수술은 항응고에 더하는 재관류다."
 pitfalls:
@@ -88,8 +109,10 @@ pitfalls:
     point: "헤파린은 즉시 시작하지만 재관류 수단이 아니다. 고위험에서 정답 구조는 헤파린 + 혈전용해다."
     cites: ["harrison-21"]
   - contrast: "큰 혈전이니 하대정맥 필터?"
-    point: "필터는 앞으로 올 색전을 막을 뿐 이미 박힌 혈전과 쇼크에는 효과가 없다. 적응은 항응고 불가 출혈·항응고 중 재발 두 가지다."
+    point: "필터는 앞으로 올 색전을 막을 뿐 이미 박힌 혈전과 쇼크에는 효과가 없다. 주 적응은 항응고를 못 할 활동성 출혈이다 — 항응고 중 재발은 해리슨은 필터 적응으로, 국내 권고는 저분자량 헤파린 전환·증량을 먼저로 둔다(시험 쟁점 Z3)."
     cites: ["harrison-21"]
+kr_diffs: [diff.cardio.vte.ivc-filter]
+kr_diffs_skip: [diff.cardio.vte.postop-prophylaxis-risk-tiers, diff.cardio.vte.korean-lower-incidence-major-ortho, diff.cardio.vte.major-ortho-prophylaxis-options, diff.cardio.vte.medical-inpatient-prophylaxis, diff.cardio.vte.provoked-terminology, diff.cardio.vte.duration-minor-transient, diff.cardio.vte.cancer-associated-agent, diff.cardio.vte.isolated-distal-dvt, diff.cardio.vte.pregnancy-pe-diagnosis]
 diagram:
   title: "확진된 폐색전증 — 혈압이 먼저, 쇼크면 금기를 보고 재관류 수단을 고른다"
   nodes:
@@ -197,11 +220,12 @@ figures:
 
 ## 권고와 예외
 - 금기: 두개내 질환·최근 수술·외상(해리슨), 주요 출혈 약 10 %·두개내출혈 2–3 % [[harrison-21: 279장 p.2100]]. 금기 목록의 세부 기간(예: 3주 내 수술)은 지침마다 다르다 [[?esc-pe-2019]].
-- 하대정맥 필터(IVC filter)는 항응고를 못 할 활동성 출혈 또는 충분한 항응고 중 재발일 때만 [[harrison-21: 279장 p.2099]].
+- 하대정맥 필터(IVC filter)는 항응고 금기(활동성 출혈 등)일 때 쓴다 [[ksh-vte-2021: p.8]]. 해리슨은 충분한 항응고 중 재발도 적응으로 둔다 [[harrison-21: 279장 p.2099]] — 국내 기준과의 차이는 시험 쟁점 Z3.
 
 ## 시험 쟁점 — 충돌·맥락·새 근거
 - **Z1 맥락 · 알테플라제 용량** — 시험 기준: 100 mg 2시간 정주(허가 용법) [[harrison-21: 279장 p.2100]] / 다른 기준: 해리슨은 허가 외 50 mg 2시간(출혈이 적을 수 있음)을 함께 적고, 원 문항 부록은 심정지 임박 시 50 mg 볼루스를 적었다(가속 투여 — 원문 미대조) [[?esc-pe-2019]] / 왜 다른가: 허가 용법·저용량 연구·소생 상황의 가속 투여가 섞여 있다 / 시험에서는: KMLE · USMLE 모두 「100 mg 2시간」을 표준으로 고른다.
 - **Z2 새 근거 · 카테터 치료** — 시험 기준: 전신 혈전용해가 1차, 금기·실패면 카테터·수술 [[harrison-21: 279장 p.2100]] / 다른 기준: 초음파 보조 카테터 혈전용해(총 24 mg 12시간)는 우심실 확장·혈전 부담을 줄이고 두개내출혈을 최소화했다 [[harrison-21: 279장 p.2100]] / 왜 다른가: 사망 감소 근거가 아직 부족하다 / 시험에서는: 금기가 없는 쇼크 폐색전증의 정답은 전신 혈전용해다.
 
+- **Z3 맥락 · 하대정맥 필터 적응** — 시험 기준: 항응고 금기(출혈 등)일 때 고려하고, 일반적 사용 · 영구 삽입물은 피한다 [[ksh-vte-2021: p.8]]. 항응고 중 재발은 필터가 아니라 저분자량 헤파린 전환 또는 용량 25–33 % 증량으로 처리한다 [[ksh-vte-2021: p.12]] / 다른 기준: 주 적응은 ① 항응고를 막는 활동성 출혈 ② 강화 항응고에도 재발한 정맥혈전 두 가지이고, 항응고 후보가 아닌 환자의 폐색전 예방은 「더 약한」 적응이며 대개 회수형을 쓴다 [[harrison-22: 290장 p.2163]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 필터는 항응고 금기에만 · 항응고 중 재발은 저분자량 헤파린 전환 · 증량 · USMLE 활동성 출혈과 강화 항응고 중 재발 두 가지, 회수형 필터.
 ## (심화) 혈전용해 금기와 기관 역량
 금기가 있는 쇼크 환자는 기관이 가진 수단(흉부외과 수술, 중재 시술, ECMO)에 따라 길이 달라진다. 해리슨은 전신 혈전용해의 출혈 위험 때문에 수술적 색전제거가 다시 관심을 받고 있으며, 다장기부전이 오기 전에 빨리 의뢰할수록 생존율이 높다고 적는다 [[harrison-21: 279장 p.2100]].

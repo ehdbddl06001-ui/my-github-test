@@ -4,8 +4,8 @@ type: concept
 topic: Cardiology
 see_also: [Pulmonology, Emergency Medicine]
 date: 2026-09-23
-updated: 2026-11-30
-version: 3
+updated: 2026-12-02
+version: 4
 outline: h279            # 기본틀 슬롯(content/outline/subjects.yaml) — 해리슨 21판 279장 Deep-Venous Thrombosis and Pulmonary Thromboembolism(순환기내과 책)
 confidence: medium
 review_status: unreviewed
@@ -117,6 +117,15 @@ sources:
     checked_at: 2026-11-25
     checked: "원문 PDF(드라이브 _가이드라인 KSH_VTE-treatment_2021.pdf) 대조 — p.8 하대정맥 필터는 항응고 금기(출혈 등)일 때 고려, 일반적 사용·영구 삽입물은 피한다 · p.12 항응고 중 재발은 저분자량 헤파린 전환 또는 용량 25–33 % 증량"
     verified: text
+  - id: harrison-22
+    org: "McGraw Hill"
+    title: "Harrison's Principles of Internal Medicine, 22nd ed. — Chapter 290: Venous Thromboembolism"
+    kind: textbook
+    year: 2025
+    citation: "Harrison's Principles of Internal Medicine, 22e. 290장 p.2163"
+    checked_at: 2026-12-02
+    checked: "kr_vs_harrison diff.cardio.vte.ivc-filter · duration-minor-transient · provoked-terminology 의 해리슨 22판 원문 인용(290장 p.2163)에서 옮김 — 이 정리본을 쓰며 장 문서를 다시 읽지는 않았다"
+    verified: citation
 tables:
   - id: risk-tiers
     section: "가르는 소견 — 같은 폐색전증, 다른 위험군"
@@ -174,6 +183,8 @@ pitfalls:
     point: "아스피린은 혈소판을 막을 뿐 정맥 혈전의 주성분인 섬유소 형성을 막지 못한다. 급성 폐색전증의 치료 항응고를 대신하지 않는다."
     cites: ["?chest-vte-2021"]
     covers: ["kmle-2026-1128:E"]
+kr_diffs: [diff.cardio.vte.provoked-terminology, diff.cardio.vte.duration-minor-transient, diff.cardio.vte.ivc-filter]
+kr_diffs_skip: [diff.cardio.vte.postop-prophylaxis-risk-tiers, diff.cardio.vte.korean-lower-incidence-major-ortho, diff.cardio.vte.major-ortho-prophylaxis-options, diff.cardio.vte.medical-inpatient-prophylaxis, diff.cardio.vte.cancer-associated-agent, diff.cardio.vte.isolated-distal-dvt, diff.cardio.vte.pregnancy-pe-diagnosis]
 diagram:
   title: "확진된 급성 폐색전증 — 혈압으로 먼저 가르고, 안정하면 우심실·트로포닌으로 감시 강도를 정한다"
   nodes:
@@ -309,9 +320,10 @@ figures:
 
 ## 시험 쟁점 — 충돌·맥락·새 근거
 - **Z1 맥락 · 혈압 유지 + 우심실 기능장애의 첫 처치** — 시험 기준: 치료 용량 항응고 + 감시, 붕괴 시 구제 혈전용해 [[?esc-pe-2019]] [[?peitho-2014]] / 다른 기준: 해리슨은 정상 혈압 + 우심실 운동 저하를 「개별화」로 두고 이 군의 혈전용해를 「여전히 논란」으로 적으며, 진행 치료를 고려할 조건(AHA 2019 성명)을 든다 [[harrison-21: 279장 p.2098]] [[harrison-21: 279장 p.2100]] / 왜 다른가: 교과서는 개별 판단의 여지를 열어 두고, 지침은 중간-고위험을 따로 정의해 「일차 혈전용해는 일상적으로 하지 않는다」로 정리했다 / 시험에서는: KMLE · USMLE 모두 혈압이 유지되고 붕괴 징후가 없으면 항응고(± 감시실 입원)를 고른다. 혈전용해는 저혈압·쇼크가 문항에 있을 때만.
-- **Z2 충돌 · 장거리 비행 뒤 폐색전증의 치료 기간** — 시험 기준: 확인 필요 — 원 문항 부록은 「일시적 유발 요인(비행·수술)은 3개월」로 적었다 [[?chest-vte-2021]] / 다른 기준: 해리슨이 인용한 ESC 2019 는 「유발·비유발」 용어를 더는 쓰지 않고 재발 위험으로 나누며, 장거리 비행을 재발 **중간 위험(연 3–8 %)** 으로, 큰 수술·외상을 저위험(연 < 3 %)으로 분류하고, 경미한 일시적 위험 요인만 있던 첫 폐색전증에도 기간 무제한 연장 항응고를 「고려」하라고 적는다 [[harrison-21: 279장 p.2099]] / 왜 다른가: 경미한 유발 요인 뒤 폐색전증의 재발 위험이 비유발과 비슷하다는 관찰·무작위 자료가 쌓여 지침이 바뀌었다 [[harrison-21: 279장 p.2099]] / 시험에서는: KMLE 는 큰 수술·외상 같은 뚜렷한 일시적 요인이면 3개월이 안전한 답. 비행 같은 경미한 요인은 판마다 답이 갈릴 수 있어 출제 판을 확인한다. USMLE 는 3개월 후 재평가(연장 고려)가 흐름이다.
+- **Z2 맥락 · 폐색전증 치료 기간과 「유발 · 비유발」** — 시험 기준: 국내 권고는 유발 · 비유발 구분을 그대로 쓴다 — 수술 뒤 정맥혈전색전증은 재발 위험이 낮아 3개월, 비유발은 6개월로 늘리고 [[ksh-vte-2021: p.7]], 폐색전증은 보통 6개월이되 일시적 위험 요인이면 3개월, 지속하는 큰 위험 요인(암 · 재발한 비유발 폐색전증)이면 무기한이다 [[ksh-vte-2021: p.9]] / 다른 기준: 해리슨 22판(ESC 2019)은 많은 유발 정맥혈전색전증의 재발률이 비유발과 비슷해 이 구분을 더는 쓰지 말자고 하고, 재발 위험을 저(연 < 3 % — 큰 수술 · 외상) · 중(3–8 % — 작은 수술 · 내과 입원 · 장거리 비행 · 위험 요인 없음) · 고(> 8 % — 활동성 암 · 항인지질항체증후군)로 나눈다. 첫 폐색전증이라도 위험 요인이 없거나, 지속하거나, 경미한 일시적 요인이면 종료일 없는 연장 항응고를 고려한다 [[harrison-22: 290장 p.2163]] / 왜 다른가: 경미한 유발 요인 뒤 폐색전증의 재발 위험이 비유발과 비슷하다는 자료가 쌓여 ESC 2019 가 분류를 바꿨고 [[harrison-21: 279장 p.2099]], 국내 2021 권고는 옛 구분을 유지했다 / 시험에서는: KMLE 수술 · 외상 같은 일시적 요인 3개월 · 폐색전증 보통 6개월 · 암 등 지속 요인 무기한(장거리 비행 같은 경미한 요인은 출제 판을 확인) · USMLE 재발 위험 범주로 판단하고 경미한 일시적 요인 · 위험 요인 없음이면 연장 항응고 고려.
 - **Z3 새 근거 · 카테터 치료** — 시험 기준: 붕괴 시 전신 혈전용해, 금기·실패면 카테터·수술 [[harrison-21: 279장 p.2100]] / 다른 기준: 초음파 보조 카테터 혈전용해(알테플라제 총 24 mg, 12시간)는 우심실 확장·폐고혈압·혈전 부담을 줄이고 두개내출혈을 최소화했으며, 더 낮은 용량·짧은 시간이 연구 중이다 [[harrison-21: 279장 p.2100]] / 왜 다른가: 우심실 지표 개선은 입증됐지만 사망·장기 결과를 줄인다는 근거는 아직 없다 / 시험에서는: 「다음 처치」의 정답으로 나오는 일은 드물다 — 혈전용해 금기인 고위험 환자의 대안으로만 고른다.
 
+- **Z4 맥락 · 하대정맥 필터 적응** — 시험 기준: 항응고 금기(출혈 등)일 때 고려하고, 일반적 사용 · 영구 삽입물은 피한다 [[ksh-vte-2021: p.8]]. 항응고 중 재발은 필터가 아니라 저분자량 헤파린 전환 또는 용량 25–33 % 증량으로 처리한다 [[ksh-vte-2021: p.12]] / 다른 기준: 주 적응은 ① 항응고를 막는 활동성 출혈 ② 강화 항응고에도 재발한 정맥혈전 두 가지이고, 항응고 후보가 아닌 환자의 폐색전 예방은 「더 약한」 적응이며 대개 회수형을 쓴다 [[harrison-22: 290장 p.2163]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 필터는 항응고 금기에만 · 항응고 중 재발은 저분자량 헤파린 전환 · 증량 · USMLE 활동성 출혈과 강화 항응고 중 재발 두 가지, 회수형 필터.
 ## (심화) 우심실–좌심실 상호작용과 「수액을 아끼는」 이유
 - 우심실과 좌심실은 중격과 심막을 함께 쓴다. 우심실이 갑자기 늘어나면 중격이 좌심실 쪽으로 밀리고(심초음파의 D자 모양 좌심실), 심막 안 공간이 한정돼 좌심실 이완기 용적이 줄어든다. 그래서 폐색전증 쇼크는 「좌심실 충만 부족」의 쇼크다 [[harrison-21: 279장 p.2094]].
 - 이때 수액을 많이 주면 우심실만 더 늘어나 벽 긴장·허혈이 커지고 중격이 더 밀려 좌심실 충만이 오히려 줄어든다. 노르에피네프린은 체혈압을 올려 우관상동맥 관류압을 되살리고 우심실 수축력을 높인다 [[harrison-21: 279장 p.2099]] [[harrison-21: 279장 p.2100]].

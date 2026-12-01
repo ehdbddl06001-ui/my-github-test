@@ -3,9 +3,9 @@ id: cn.prev.screening.criteria-and-lead-length-bias
 type: concept
 topic: Preventive Medicine
 date: 2026-11-20
-updated: 2026-11-30
+updated: 2026-12-02
 roots_none: "선별 연구의 결과 지표 · 비뚤림을 해석하는 역학 판단이다 — 생리 · 병리 기전으로 내려가도 지표 선택이 바뀌지 않는다"
-version: 2
+version: 3
 outline: prev.screening   # 기본틀 슬롯(content/outline/subjects.yaml) — 예방의학 손 슬롯 「선별검사와 국가 건강검진」
 confidence: medium
 review_status: unreviewed
@@ -51,18 +51,18 @@ tables:
     note: "세 현상 모두 harrison-22 6장 「Methods of Measuring Health Benefits」·「Assessing the Harms」 절."
   - id: kr-us
     section: "권고와 예외"
-    title: "대상·주기 — 한국 국가암검진 vs USPSTF(해리슨 표 6-4)"
+    title: "대상·주기 — 한국 국가암검진 사업 · 한국 검진 권고안 vs USPSTF(해리슨 표 6-4)"
     role: comparison
     span: column
-    columns: ["암", "한국 국가암검진", "USPSTF(평균 위험 성인)"]
+    columns: ["암", "한국 국가암검진 사업", "한국 검진 권고안(국립암센터 외)", "USPSTF(평균 위험 성인)"]
     rows:
-      - ["위암", "40세 이상 남녀 · 2년 · 위내시경 [[kr-ncc-screening: 대상자 연령기준·검진주기]]", "표에 없음 [[harrison-22: 6장 p.39 표 6-4]]"]
-      - ["간암", "40세 이상 고위험군(간경변증 · B형 간염항원 양성 · C형 간염항체 양성 · B·C형 바이러스 만성 간질환) · 6개월 · 간초음파 + 알파태아단백 [[kr-ncc-screening: 대상자 연령기준·검진주기]]", "표에 없음 [[harrison-22: 6장 p.39 표 6-4]]"]
-      - ["폐암", "54~74세 고위험군(30갑년 이상 흡연력 등) · 2년 · 저선량 흉부 CT [[kr-ncc-screening: 대상자 연령기준·검진주기]]", "50~80세 · 20갑년 · 현재 흡연 또는 끊은 지 15년 이내 · 매년 · 저선량 CT [[harrison-22: 6장 p.39 표 6-4]]"]
-      - ["대장암", "50세 이상 남녀 · 1년 · 분변잠혈검사(양성이면 결과에 따라 대장내시경) [[kr-ncc-screening: 대상자 연령기준·검진주기]]", "45~75세 · 분변잠혈 매년 / 구불창자경 5년 / 대장내시경 10년 등 [[harrison-22: 6장 p.39 표 6-4]]"]
-      - ["유방암", "40세 이상 여성 · 2년 · 유방촬영 [[kr-ncc-screening: 대상자 연령기준·검진주기]]", "여성 (40?) 50~75세 · 2년 · 유방촬영 [[harrison-22: 6장 p.39 표 6-4]]"]
-      - ["자궁경부암", "20세 이상 여성 · 2년 · 자궁경부세포검사 [[kr-ncc-screening: 대상자 연령기준·검진주기]]", "21~65세 3년 Pap / 30~65세 HPV 음성이면 5년 [[harrison-22: 6장 p.39 표 6-4]]"]
-    note: "한국 값은 국가암정보센터 「국가암검진 사업」 쪽(최종수정 2026-08-03). USPSTF 값은 해리슨 22판 표 6-4 가 옮긴 것 — USPSTF 원문은 대조하지 않았다."
+      - ["위암", "40세 이상 남녀 · 2년 · 위내시경 [[kr-ncc-screening: 대상자 연령기준·검진주기]]", "평균 위험 40~74세 · 2년 · 위내시경(강하게 권고) — 위장조영은 내시경이 어려울 때만(조건부 권고하지 않음) [[kr-ncc-cancer-screening-2025: 위암 2026 p.8]]", "표에 없음 [[harrison-22: 6장 p.39 표 6-4]]"]
+      - ["간암", "40세 이상 고위험군(간경변증 · B형 간염항원 양성 · C형 간염항체 양성 · B·C형 바이러스 만성 간질환) · 6개월 · 간초음파 + 알파태아단백 [[kr-ncc-screening: 대상자 연령기준·검진주기]]", "간경변증 또는 40세 이상 만성 B·C형 간염 · 6개월 · 간초음파 + 혈청 AFP(조건부 권고) [[kr-ncc-cancer-screening-2025: 간암 2026 p.9]]", "표에 간암 항목 없음 — 18~79세 C형 간염 항체 1회 선별만 [[harrison-22: 6장 p.39 표 6-4]]"]
+      - ["폐암", "54~74세 고위험군(30갑년 이상 흡연력 등) · 2년 · 저선량 흉부 CT [[kr-ncc-screening: 대상자 연령기준·검진주기]]", "55~74세 · 30갑년 이상(금연 후 15년 지난 과거 흡연자 제외) · 매년 · 저선량 흉부 CT(B) [[kr-ncc-cancer-screening-2025: 폐암 2015 p.4]]", "50~80세 · 20갑년 · 현재 흡연 또는 끊은 지 15년 이내 · 매년 · 저선량 CT [[harrison-22: 6장 p.39 표 6-4]]"]
+      - ["대장암", "50세 이상 남녀 · 1년 · 분변잠혈검사(양성이면 결과에 따라 대장내시경) [[kr-ncc-screening: 대상자 연령기준·검진주기]]", "45~74세 · 면역화학적 대변잠혈검사(FIT) 1~2년 또는 대장내시경 10년(조건부 권고) — 분변 DNA 검사 · CT 대장조영술은 권고 보류 [[kr-ncc-cancer-screening-2025: 대장암 2025 p.10]]", "45~75세 · 분변잠혈 매년 / FIT-DNA 1~3년 / 구불창자경 5년 / 대장내시경 10년 [[harrison-22: 6장 p.39 표 6-4]]"]
+      - ["유방암", "40세 이상 여성 · 2년 · 유방촬영 [[kr-ncc-screening: 대상자 연령기준·검진주기]]", "40~69세 여성 · 2년 · 유방촬영(B), 70세 이상 선택(C) — 초음파 · 임상유방진찰은 근거 불충분(I) [[kr-ncc-cancer-screening-2025: 유방암 2015 p.3]]", "여성 (40?) 50~75세 · 2년 · 유방촬영 [[harrison-22: 6장 p.39 표 6-4]]"]
+      - ["자궁경부암", "20세 이상 여성 · 2년 · 자궁경부세포검사 [[kr-ncc-screening: 대상자 연령기준·검진주기]]", "만 20세 이상 여성 · 3년 · 세포검사(A), 최근 10년 3회 연속 음성이면 75세 이상 중단(D) — HPV 병행 선택(C) · 단독 I [[kr-ncc-cancer-screening-2025: 자궁경부암 2015 p.5]]", "21~65세 3년 Pap / 30~65세 HPV 음성이면 5년 [[harrison-22: 6장 p.39 표 6-4]]"]
+    note: "사업 값은 국가암정보센터 「국가암검진 사업」 쪽(최종수정 2026-08-03), 권고안 값은 국립암센터 외 암종별 검진 권고안(위 · 간 2026, 대장 2025, 유방 · 자궁경부 · 폐 2015) — 사업과 권고안은 다르다. USPSTF 값은 해리슨 22판 표 6-4 가 옮긴 것 — USPSTF 원문은 대조하지 않았다."
 criteria:
   - id: wilson-jungner
     name: 선별 원칙(WHO 1968, Wilson–Jungner)
@@ -79,9 +79,9 @@ sources:
     title: "Harrison's Principles of Internal Medicine, 22nd ed. — Chapter 6 Screening and Prevention of Disease"
     kind: textbook
     year: 2025
-    citation: "Harrison's Principles of Internal Medicine, 22nd ed., 6장 p.37–41"
+    citation: "Harrison's Principles of Internal Medicine, 22nd ed., 6장 p.37–41; 83장 p.617–618"
     checked_at: 2026-11-20
-    checked: "드라이브 22판 장별 문서 H22_006(인쇄쪽 37–41) 전체를 읽음 — p.37 표 6-1(WHO 1968 선별 원칙 9항목)·흔하고 부담 큰 병·알츠하이머 예; p.38 잠복기와 검사 해상도(흉부 X선 → 저선량 CT, 30갑년 이상 폐암 사망 20 % 감소)·전립선암 자연사 불확실·RCT 사망률이 기준 표준·발생률/사망률을 1차 결과로·lead time·length time 정의·절대/상대 효과(유방촬영 1.2/1,000 vs FOBT 약 3/1,000, 상대 30 % vs 14–32 %)·NNS(DEXA 731)·위양성과 과잉진단; p.39 과잉진단 추정(유방 15–40 %, PSA 15–37 %)·불안·방사선·비용효과·표 6-4 USPSTF 선별 표; p.40 공유 의사결정(전립선·대장)·75세 이후 자료 부족·이득은 5–10년 뒤"
+    checked: "드라이브 22판 장별 문서 H22_006(인쇄쪽 37–41) 전체를 읽음 — p.37 표 6-1(WHO 1968 선별 원칙 9항목)·흔하고 부담 큰 병·알츠하이머 예; p.38 잠복기와 검사 해상도(흉부 X선 → 저선량 CT, 30갑년 이상 폐암 사망 20 % 감소)·전립선암 자연사 불확실·RCT 사망률이 기준 표준·발생률/사망률을 1차 결과로·lead time·length time 정의·절대/상대 효과(유방촬영 1.2/1,000 vs FOBT 약 3/1,000, 상대 30 % vs 14–32 %)·NNS(DEXA 731)·위양성과 과잉진단; p.39 과잉진단 추정(유방 15–40 %, PSA 15–37 %)·불안·방사선·비용효과·표 6-4 USPSTF 선별 표; p.40 공유 의사결정(전립선·대장)·75세 이후 자료 부족·이득은 5–10년 뒤. 83장 p.617–618(흉부 X선 선별 RCT 사망률 효과 없음 · NLST 대상 55–74세 30갑년 · USPSTF 2021 50–80세 20갑년 15년 이내 매년 LDCT)은 kr_vs_harrison 대조 파일의 원문 인용에서 옮김"
     verified: text
   - id: kr-ncc-screening
     org: "국립암센터 국가암정보센터"
@@ -94,6 +94,21 @@ sources:
     verified: text
     watch:
       pattern: "최종수정일"
+  - id: kr-ncc-cancer-screening-2025
+    org: "보건복지부 · 국립암센터 · 국민건강보험공단"
+    title: "국가암검진 6대암 검진 권고안 (2025~2026 기준)"
+    kind: guideline
+    year: 2025
+    citation: "국립암센터 암종별 검진 권고안 — 위·대장·간은 2025~2026 개정, 유방·자궁경부·폐는 2015판이 현행(한 권짜리 6대암 문서는 없다) · 갑상선암 2015(참고)"
+    url: "https://www.ncc.re.kr"
+    checked_at: 2026-12-02
+    checked: "kr_vs_harrison diff.prev.screening.* 항목(gastric-egd-40-74 · gastric-ugi-not-recommended · colorectal-fit-and-stool-dna · liver-surveillance-target · breast-age-range · breast-ultrasound-cbe · cervical-start-stop · cervical-hpv-testing · lung-ldct-eligibility · thyroid-ultrasound)의 원문 대조(위암 2026 p.8 · 대장암 2025 p.10 · 간암 2026 p.9 · 유방암 2015 p.3 · 자궁경부암 2015 p.5 · 폐암 2015 p.4 · 갑상선암 2015 p.3)에서 옮김"
+    verified: citation
+kr_diffs: [diff.prev.screening.gastric-egd-40-74, diff.prev.screening.gastric-ugi-not-recommended, diff.prev.screening.colorectal-fit-and-stool-dna, diff.prev.screening.liver-surveillance-target, diff.prev.screening.breast-age-range, diff.prev.screening.breast-ultrasound-cbe, diff.prev.screening.cervical-start-stop, diff.prev.screening.cervical-hpv-testing, diff.prev.screening.lung-ldct-eligibility, diff.prev.screening.thyroid-ultrasound]
+kr_diffs_skip: [diff.prev.screening.liver-ct-mri-inconclusive]
+exam_points:
+  kmle: "무증상 성인의 갑상선 초음파 검진은 권고등급 I — 일상적 선별로 권하지 않지만, 원하면 이득 · 위해를 설명한 뒤 할 수 있다(「하지 말 것」 D 가 아니다) [[kr-ncc-cancer-screening-2025: 갑상선암 2015 p.3]]."
+  usmle: "무증상 성인의 갑상선암 선별검사는 USPSTF 평균 위험 성인 권고 표에 없다 [[harrison-22: 6장 p.39 표 6-4]]."
 diagram:
   title: "선별검사 — 도입할 것인가, 효과가 있는가"
   nodes:
@@ -172,15 +187,18 @@ figures_none: "판정·수치·결과 지표 해석 목표 — 영상 소견이 
 - 그 밖의 해: 불안(장기 영향 자료는 적다) · 방사선 누적 · 검사 중 불편 · 후속 검사 비용 [[harrison-22: 6장 p.39]].
 
 ## 권고와 예외
-- 표가 한국 국가암검진과 해리슨 22판이 옮긴 USPSTF 선별 권고를 나란히 놓는다. 나라마다 질병 부담·자원이 달라 대상·주기가 다르다.
+- 표가 한국 국가암검진 사업 · 한국 암종별 검진 권고안 · 해리슨 22판이 옮긴 USPSTF 선별 권고를 나란히 놓는다. 나라마다 질병 부담·자원이 달라 대상·주기가 다르고, 한국 안에서도 사업(무엇을 제공하나)과 권고안(무엇을 권하나)이 다르다.
 - 이득-해 균형이 불확실한 선별(전립선암 PSA, 대장암 검사 방법 선택)은 개인별 공유 의사결정으로 정한다 [[harrison-22: 6장 p.40]].
 - 비용효과는 질 보정 생존년(QALY)당 비용으로 보며, 미국에서는 대개 50,000–100,000 달러를 비용효과적이라 본다 [[harrison-22: 6장 p.39]].
 - 한국 국가건강검진(일반 검진) 항목과 국내 예방의학 교과서 서술은 대조하지 않았다(검토 항목).
 
 ## 시험 쟁점 — 충돌·맥락·새 근거
-- **Z1 맥락 · 폐암 선별 대상** — 시험 기준: 한국 국가암검진은 54~74세 · 30갑년 이상 흡연력 등 고위험군 · 2년마다 저선량 흉부 CT [[kr-ncc-screening: 대상자 연령기준·검진주기]] / 다른 기준: 해리슨이 옮긴 USPSTF 는 50~80세 · 20갑년 · 현재 흡연 또는 끊은 지 15년 이내 · 매년 [[harrison-22: 6장 p.39 표 6-4]] / 왜 다른가: 나라별 사업이 서로 다른 시점·근거로 대상을 정했다(사망률 20 % 감소 근거는 30갑년 이상 흡연자 시험 [[harrison-22: 6장 p.38]]) / 시험에서는: KMLE 는 한국 국가암검진 기준 · USMLE 는 USPSTF 기준으로 답한다.
-- **Z2 맥락 · 대장암·자궁경부암 시작 나이와 주기** — 시험 기준: 한국은 대장암 50세 이상 분변잠혈 1년, 자궁경부암 20세 이상 2년 세포검사 [[kr-ncc-screening: 대상자 연령기준·검진주기]] / 다른 기준: USPSTF 는 대장암 45~75세, 자궁경부암 21~65세 3년 Pap · 30~65세 HPV 음성이면 5년 [[harrison-22: 6장 p.39 표 6-4]] / 왜 다른가: 사업 주체·개정 시점이 다르다 / 시험에서는: KMLE 는 한국 사업 · USMLE 는 USPSTF.
-- **Z3 새 근거 · 유방촬영 시작 나이(USPSTF)** — 시험 기준: 해리슨 22판 표 6-4 는 「(40?) 50~75세 · 2년」으로 물음표를 달았다 [[harrison-22: 6장 p.39 표 6-4]] / 다른 기준: 같은 장 표 6-7 은 40세에 개별화 선별을 고려하고 50세까지는 시작하라고 쓴다 [[harrison-22: 6장 p.41 표 6-7]]. 한국은 40세 이상 2년 [[kr-ncc-screening: 대상자 연령기준·검진주기]] / 왜 다른가: 해리슨이 USPSTF 개정 논쟁(참고문헌의 2023 반대 의견)을 반영해 확정하지 않았다 — USPSTF 최신 원문은 대조하지 않았다(검토 항목) / 시험에서는: KMLE 는 40세 2년 · USMLE 는 최신 USPSTF 원문을 확인한 뒤 정한다.
+- **Z1 맥락 · 폐암 저선량 CT 대상** — 시험 기준: 한국 폐암 검진 권고안은 55~74세 · 30갑년 이상(금연 후 15년 지난 과거 흡연자 제외) 고위험군에게 매년 저선량 흉부 CT(권고등급 B) [[kr-ncc-cancer-screening-2025: 폐암 2015 p.4]]. 국가암검진 사업은 54~74세 고위험군 · 2년마다다 [[kr-ncc-screening: 대상자 연령기준·검진주기]] / 다른 기준: USPSTF 2021 은 50~80세 · 20갑년 이상 · 현재 흡연 또는 끊은 지 15년 이내 · 매년 [[harrison-22: 83장 p.618]] [[harrison-22: 6장 p.39 표 6-4]] / 왜 다른가: 한국 권고안(2015)의 대상은 NLST 대상(55~74세 · 30갑년 이상)과 같고, USPSTF 는 2021년에 나이 · 갑년을 넓혔다 [[harrison-22: 83장 p.618]] / 시험에서는: KMLE 55~74세 · 30갑년 · 매년(사업을 물으면 54~74세 · 2년) · USMLE 50~80세 · 20갑년 · 15년 이내 · 매년.
+- **Z2 맥락 · 대장암 검진 나이와 대변검사** — 시험 기준: 45~74세 무증상 성인에게 FIT 1~2년(조건부 권고) 또는 대장내시경 10년, 분변 DNA 검사 · CT 대장조영술은 권고 보류 [[kr-ncc-cancer-screening-2025: 대장암 2025 p.10]]. 국가암검진 사업은 50세 이상 분변잠혈검사 1년 [[kr-ncc-screening: 대상자 연령기준·검진주기]] / 다른 기준: USPSTF 는 45~75세에 분변잠혈 매년 · FIT-DNA 1~3년 · 구불창자경 5년 · 대장내시경 10년을 모두 선택지로 둔다 [[harrison-22: 6장 p.39 표 6-4]] — 준비가 쉬워 분변 DNA 검사를 고르는 환자도 있다 [[harrison-22: 6장 p.40]] / 왜 다른가: 한국 권고안은 분변 DNA 검사의 이득 · 위해를 비교할 근거가 불충분하다고 봤다(근거수준 매우 낮음) [[kr-ncc-cancer-screening-2025: 대장암 2025 p.10]] / 시험에서는: KMLE FIT 1~2년 · 분변 DNA 는 권고 보류 · USMLE 다섯 가지를 모두 인정.
+- **Z3 맥락 · 자궁경부암 시작 · 끝 · HPV** — 시험 기준: 만 20세 이상 여성 3년마다 세포검사(A), 최근 10년 3회 연속 음성이면 75세 이상 중단(D), HPV 병행은 선택(C) · 단독은 근거 불충분(I) [[kr-ncc-cancer-screening-2025: 자궁경부암 2015 p.5]]. 국가암검진 사업은 20세 이상 2년 [[kr-ncc-screening: 대상자 연령기준·검진주기]] / 다른 기준: 21~65세 3년 Pap, 30~65세 Pap 및/또는 HPV 검사로 HPV 음성이면 5년 [[harrison-22: 6장 p.39 표 6-4]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 20세 시작 · 3년 · 75세 중단 · HPV 음성이라고 간격을 늘리지 않음 · USMLE 21~65세 3년, 30~65세 HPV 음성이면 5년.
+- **Z4 맥락 · 유방암 검진 나이와 검사** — 시험 기준: 40~69세 여성 2년마다 유방촬영(B), 70세 이상은 선택(C), 유방 초음파 · 임상유방진찰은 근거 불충분(I) [[kr-ncc-cancer-screening-2025: 유방암 2015 p.3]] / 다른 기준: 해리슨 표 6-4 는 「(40?) 50~75세 · 2년」으로 물음표를 달았고 [[harrison-22: 6장 p.39 표 6-4]], 표 6-7 은 40세에 개별화 선별을 고려하고 50세까지는 시작하라고 쓴다 [[harrison-22: 6장 p.41 표 6-7]]. 유방 MRI 는 BRCA 변이 여성 몫이고 평균 위험 여성에겐 해가 크다 [[harrison-22: 6장 p.37]] / 왜 다른가: 해리슨이 USPSTF 개정 논쟁(참고문헌의 2023 반대 의견)을 반영해 시작 나이를 확정하지 않았다 — USPSTF 최신 원문은 대조하지 않았다(검토 항목) / 시험에서는: KMLE 40~69세 · 2년 · 초음파 검진은 I · USMLE (40)50~75세 · 2년 mammography.
+- **Z5 맥락 · 위암 검진** — 시험 기준: 평균 위험 40~74세 무증상 성인에게 2년마다 위내시경(강하게 권고). 위장조영은 일반적으로 권하지 않고 내시경이 어려울 때만 쓴다(조건부 권고하지 않음) [[kr-ncc-cancer-screening-2025: 위암 2026 p.8]] / 다른 기준: USPSTF 평균 위험 성인 표에 위암 검진 항목이 없다 [[harrison-22: 6장 p.39 표 6-4]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 40~74세 · 2년 · 위내시경 · USMLE 평균 위험 성인의 위암 선별은 권고 항목이 아니다.
+- **Z6 맥락 · 간암 감시 대상** — 시험 기준: 간경변증 또는 40세 이상 만성 B · C형 간염 환자에게 6개월마다 간초음파 + 혈청 AFP(조건부 권고), 섬유화가 진행되지 않은 만성 C형 간염은 제외할 수 있다 [[kr-ncc-cancer-screening-2025: 간암 2026 p.9]] / 다른 기준: USPSTF 평균 위험 성인 표에는 간암 항목 없이 18~79세 C형 간염 항체 1회 선별만 있다 [[harrison-22: 6장 p.39 표 6-4]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 — 간암 감시는 평균 위험 선별이 아니라 고위험군 감시다 / 시험에서는: KMLE 고위험군 · 6개월 · 초음파 + AFP · USMLE 고위험군 감시로 다루고, 6장 표에서는 C형 간염 항체 1회 선별만.
 
 ## (심화) 선별과 인구 기대여명
 - 인구 평균 기대여명 증가는 평균일 뿐이다 — 대부분은 이득이 없고 소수가 크게 얻는다. 자궁경부암에 걸리지 않을 98 %는 Pap 의 이득이 없지만, 걸렸을 2 %는 최대 25년을 얻을 수 있다 [[harrison-22: 6장 p.38]].
