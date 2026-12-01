@@ -4,8 +4,9 @@ type: concept
 topic: Emergency Medicine
 see_also: [Pharmacology, Psychiatry, Cardiology]
 date: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-01
 version: 2
+roots: [cn.pharm.sodium-channel-blockade.qrs-widening]
 outline: h459            # 기본틀 슬롯 — 해리슨 21판 459장 Poisoning and Drug Overdose(22판 470장)
 confidence: medium
 review_status: unreviewed

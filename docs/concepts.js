@@ -3833,10 +3833,10 @@ window.MEDKOS_CONCEPTS = {
   "condition": "급성 심장막염(acute pericarditis) — 바이러스성 · 특발성",
   "topic": "Cardiology",
   "seeAlso": [],
-  "version": 1,
-  "updated": "2026-11-30",
+  "version": 2,
+  "updated": "2026-12-01",
   "reviewStatus": "unreviewed",
-  "hash": "972e24c1bff64057",
+  "hash": "512bd12b04b31b64",
   "summary": [
    "결론: 심장눌림증이 없는 급성 심장막염은 비스테로이드소염제(또는 고용량 아스피린)에 콜히친 3개월을 더해 외래에서 치료한다.",
    "시험 단서: 감기 1~2주 뒤 숙이면 덜한 흉막성 가슴 통증, 마찰음(friction rub), 광범위 오목 ST 올라감 + PR 내려감.",
@@ -4113,7 +4113,30 @@ window.MEDKOS_CONCEPTS = {
     "flip": false
    }
   ],
-  "figures": [],
+  "figures": [
+   {
+    "id": "f1",
+    "src": "assets/figures/pmc-pmc13797562_figure1.png",
+    "kind": "ecg",
+    "at": "기전 — 심장막 염증이 통증 · 소리 · 심전도를 만든다",
+    "shows": "급성 심장막염의 12유도 심전도 — 광범위한 오목 ST 올라감과 PR 내려감, aVR 의 반대 방향 PR 올라감 · ST 내려감",
+    "look": [
+     "II · aVF · V5~V6 의 오목한 ST 올라감",
+     "같은 유도의 PR 내려감",
+     "aVR 의 PR 올라감 · ST 내려감"
+    ],
+    "label": "「ECG on initial presentation showing widespread concave ST segment elevation and PR depression in precordial (V5–V6) and limb leads (II and aVF) along with reciprocal PR elevation and ST depression in aVR.」 — Acute Pericarditis and Tamponade from Low Intensity Hypomethylation Therapy with Azacitidine in Acute Myeloid Leukemia: A Case Report and Comprehensive Literature Review",
+    "basis": "published_figure",
+    "reference": "동료 심사 논문의 그림 설명(저자가 그 소견이라고 쓴 그림)",
+    "paper": "Acute Pericarditis and Tamponade from Low Intensity Hypomethylation Therapy with Azacitidine in Acute Myeloid Leukemia: A Case Report and Comprehensive Literature Review. Reports - Clinical Practice and Surgical Cases",
+    "doiUrl": "https://doi.org/10.3390/reports9040371",
+    "citedBy": null,
+    "credit": "Acute Pericarditis and Tamponade from Low Intensity Hypomethylation Therapy with Azacitidine in Acute Myeloid Leukemia: A Case Report and Comprehensive Literature Review. Reports (MDPI). 2026 Oct 27;9(4):371. doi: 10.3390/reports9040371 (CC BY) — Figure 1",
+    "license": "CC BY",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13797562/",
+    "marked": ""
+   }
+  ],
   "diagramTitle": "급성 심장막염 — 첫 치료 고르기",
   "geo": {
    "title": "급성 심장막염 — 첫 치료 고르기",
@@ -55675,9 +55698,9 @@ window.MEDKOS_CONCEPTS = {
    "Cardiology"
   ],
   "version": 2,
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "reviewStatus": "unreviewed",
-  "hash": "b075259dc39480a0",
+  "hash": "8d04b5de227270ba",
   "summary": [
    "결론: 약물 과량 + QRS 가 넓어진 빈맥(± 저혈압) → 고장성 탄산수소나트륨 정주가 첫 해독 치료다.",
    "시험 단서: 우울증 환자의 의식 저하 · 동공 산대 · 피부 건조 · 장음 감소 + 넓은 QRS · aVR 말단 R(terminal R in aVR).",
@@ -55757,7 +55780,9 @@ window.MEDKOS_CONCEPTS = {
   },
   "layer": "clinical",
   "discipline": "",
-  "roots": [],
+  "roots": [
+   "cn.pharm.sodium-channel-blockade.qrs-widening"
+  ],
   "rootsNone": "",
   "rootSupports": [],
   "outline": "h459",
@@ -146486,7 +146511,7 @@ window.MEDKOS_CONCEPTS = {
   "version": 1,
   "updated": "2026-11-29",
   "reviewStatus": "unreviewed",
-  "hash": "bb425fc63da6ddab",
+  "hash": "3caeda8a04d48ec4",
   "summary": [
    "결론: 10대의 대퇴골 원위 · 경골 근위 골간단에 골 파괴와 골 형성이 섞이고 햇살 모양 골막 반응 · 코드만 삼각이 보이면 골육종이다.",
    "시험 단서: 밤에도 깨는 통증 · 부기, 단단한 종괴, 알칼리인산분해효소 상승, 열 · 염증 수치 정상 — sunburst, Codman triangle.",
@@ -175471,6 +175496,261 @@ window.MEDKOS_CONCEPTS = {
     ],
     "answer": 1,
     "explanation": "In sinoatrial and atrioventricular nodal cells the action potential upstroke is carried by calcium rather than sodium current. Diltiazem, a cardioselective (class IV) calcium channel blocker, slows this upstroke and therefore atrioventricular conduction, lowering the ventricular rate in atrial fibrillation. The same L-type calcium current supports the ventricular plateau, so the drug also lowers contractility — tolerated here because the ejection fraction is preserved. Fast sodium current drives the upstroke of atrial and ventricular myocytes, not nodal cells; Na+/K+-ATPase is the target of digoxin.",
+    "of": "",
+    "changed": "",
+    "flip": false
+   }
+  ],
+  "figures": [],
+  "diagramTitle": "",
+  "geo": null,
+  "steps": [],
+  "questions": [],
+  "hasErrors": false
+ },
+ "cn.pharm.sodium-channel-blockade.qrs-widening": {
+  "id": "cn.pharm.sodium-channel-blockade.qrs-widening",
+  "title": "빠른 나트륨통로 차단 — 0기가 늦어 QRS 가 넓어진다",
+  "objective": "약물이 심근의 빠른 나트륨통로를 막으면 활동전위 0기가 길어져 QRS 가 넓어지고 단형 심실빈맥이 생기는 과정을 설명하고, 칼륨통로 차단(JT·QT 연장)과 갈라 본다",
+  "objectiveKind": "기전",
+  "condition": "막 활성 약물(membrane-active agent)의 나트륨통로 차단",
+  "topic": "Pharmacology",
+  "seeAlso": [
+   "Emergency Medicine",
+   "Cardiology",
+   "Psychiatry"
+  ],
+  "version": 1,
+  "updated": "2026-12-01",
+  "reviewStatus": "unreviewed",
+  "hash": "b3b56c723c8e57ff",
+  "summary": [
+   "결론: 빠른 나트륨통로가 막히면 0기 탈분극이 느려져 QRS 가 넓어지고 재진입 단형 심실빈맥이 생긴다.",
+   "시험 단서: 약물 과량 + 넓은 QRS + 저혈압 · 경련 — membrane-active agent, sodium channel blockade.",
+   "왜: 0기 상승의 속도는 들어오는 나트륨 전류가 정하므로, 통로가 막히면 심실 안 전도가 그만큼 늦어진다.",
+   "같은 약이 칼륨통로(2·3기)도 막으면 JT 가 함께 길어지고 다형(torsades) 심실빈맥 쪽이 된다."
+  ],
+  "slots": [
+   {
+    "kind": "conclusion",
+    "label": "핵심 결론",
+    "text": "빠른 나트륨통로가 막히면 0기 탈분극이 느려져 QRS 가 넓어지고 재진입 단형 심실빈맥이 생긴다.",
+    "raw": "결론:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "빠른 나트륨통로가 막히면 0기 탈분극이 느려져 QRS 가 넓어지고 재진입 단형 심실빈맥이 생긴다."
+      ]
+     }
+    ],
+    "html": "빠른 나트륨통로가 막히면 0기 탈분극이 느려져 QRS 가 넓어지고 재진입 단형 심실빈맥이 생긴다."
+   },
+   {
+    "kind": "cue",
+    "label": "발문 단서",
+    "text": "약물 과량 + 넓은 QRS + 저혈압 · 경련 — membrane-active agent, sodium channel blockade.",
+    "raw": "시험 단서:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "약물 과량 + 넓은 QRS + 저혈압 · 경련 — membrane-active agent",
+       "sodium channel blockade."
+      ]
+     }
+    ],
+    "html": "약물 과량 + 넓은 QRS + 저혈압 · 경련 — membrane-active agent, sodium channel blockade."
+   },
+   {
+    "kind": "why",
+    "label": "왜 이 판단인가",
+    "text": "0기 상승의 속도는 들어오는 나트륨 전류가 정하므로, 통로가 막히면 심실 안 전도가 그만큼 늦어진다.",
+    "raw": "왜:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "0기 상승의 속도는 들어오는 나트륨 전류가 정하므로, 통로가 막히면 심실 안 전도가 그만큼 늦어진다."
+      ]
+     }
+    ],
+    "html": "0기 상승의 속도는 들어오는 나트륨 전류가 정하므로, 통로가 막히면 심실 안 전도가 그만큼 늦어진다."
+   },
+   {
+    "kind": "more",
+    "label": "",
+    "text": "같은 약이 칼륨통로(2·3기)도 막으면 JT 가 함께 길어지고 다형(torsades) 심실빈맥 쪽이 된다.",
+    "raw": "",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "같은 약이 칼륨통로(2·3기)도 막으면 JT 가 함께 길어지고 다형(torsades) 심실빈맥 쪽이 된다."
+      ]
+     }
+    ],
+    "html": "같은 약이 칼륨통로(2·3기)도 막으면 JT 가 함께 길어지고 다형(torsades) 심실빈맥 쪽이 된다."
+   }
+  ],
+  "issues": {
+   "none": true,
+   "ref": "대조: 해리슨 22판 470장 p.3708 · p.3715",
+   "items": []
+  },
+  "layer": "basic",
+  "discipline": "pharmacology",
+  "roots": [],
+  "rootsNone": "",
+  "rootSupports": [
+   "cn.em.tca-overdose.sodium-bicarbonate"
+  ],
+  "outline": "pharm.toxicology",
+  "order": 8,
+  "series": [],
+  "examPoints": {},
+  "checklists": [],
+  "sections": [
+   {
+    "title": "정상 — 0기 상승은 나트륨 전류가 만든다",
+    "deep": false,
+    "html": "<p>심근세포가 흥분하면 빠른 나트륨통로가 열려 나트륨이 몰려 들어오고, 이 전류가 활동전위 0기(탈분극)의 빠른 상승을 만든다. 0기의 상승 속도가 빠를수록 흥분이 이웃 세포로 빨리 번지므로, 심실 안 전도 속도 — 즉 심전도의 QRS 폭 — 는 이 전류의 크기에 달려 있다. 이어지는 2 · 3기(재분극)는 주로 칼륨이 나가면서 이루어지고, 그 길이가 JT · QT 로 보인다(전공 교과서 미대조).</p>",
+    "issue": false
+   },
+   {
+    "title": "고장 — 어느 기가 늦어지나",
+    "deep": false,
+    "html": "<p>약물이 빠른 나트륨 막통로를 막으면 0기가 길어져 QRS 가 넓어지고, 전도가 느린 심실에서 재진입 회로가 생겨 단형 심실빈맥으로 간다 <sup>[1 470장 p.3715]</sup>. 같은 약이 재분극의 칼륨통로까지 막으면 JT 가 길어지고 조기후탈분극으로 다형(torsades des pointes) 심실빈맥이 된다 — Ia · Ic · III 군 항부정맥제가 그렇다 <sup>[1 470장 p.3715]</sup>. 신경세포 막의 같은 통로에도 작용하므로 중추신경 기능 장애가 함께 온다 <sup>[1 470장 p.3715]</sup>.</p>",
+    "issue": false
+   },
+   {
+    "title": "소견으로 — 넓은 QRS · 저혈압 · 경련이 함께 오는 이유",
+    "deep": false,
+    "html": "<ul>\n<li><strong>넓은 QRS 와 단형 심실빈맥</strong> — 0기 연장과 느린 전도가 만든 재진입이다 <sup>[1 470장 p.3715]</sup>.</li>\n<li><strong>저혈압</strong> — 전도 지연과 수축 저하에 더해 많은 약이 α 수용체까지 막는다 <sup>[1 470장 p.3715]</sup>.</li>\n<li><strong>중추신경 억제 · 경련</strong> — 신경세포 막통로 차단의 결과다 <sup>[1 470장 p.3715]</sup>.</li>\n<li>항콜린 · 오피오이드 증상이 섞이는 것은 그 약이 가진 다른 수용체 작용 때문이고, 통로 차단 자체의 소견이 아니다 <sup>[1 470장 p.3715]</sup>.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "임상 판단으로 — 이 기전이 가르는 선택",
+    "deep": false,
+    "html": "<ul>\n<li>전도 지연과 단형 심실빈맥에는 고장성 탄산수소나트륨(또는 고장성 식염수)을 쓴다 — 나트륨을 더 주어 막힌 통로를 지나는 전류를 키운다 <sup>[1 470장 p.3715]</sup>, <sup>[1 470장 p.3708]</sup>.</li>\n<li>Ia · Ic · III 군 항부정맥제는 같은 전기생리 작용이라 금기다 <sup>[1 470장 p.3708]</sup>.</li>\n<li>다형 심실빈맥이면 기전이 재분극 쪽이므로 마그네슘 · 이소프로테레놀 · 과구동 조율로 간다 <sup>[1 470장 p.3715]</sup> — 심전도에서 QRS 와 JT 를 따로 읽어야 치료가 갈린다.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "시험 쟁점 — 충돌·맥락·새 근거",
+    "deep": false,
+    "html": "<ul>\n<li>해당 없음(대조: 해리슨 22판 470장 p.3708 · p.3715)</li>\n</ul>",
+    "issue": true
+   }
+  ],
+  "tables": [
+   {
+    "title": "막히는 통로와 심전도 · 부정맥",
+    "columns": [
+     "막히는 통로",
+     "활동전위",
+     "심전도 · 부정맥"
+    ],
+    "rows": [
+     [
+      "빠른 나트륨통로",
+      "0기(탈분극) 연장 <sup>[1 470장 p.3715]</sup>",
+      "QRS 연장 → 재진입 단형 심실빈맥 <sup>[1 470장 p.3715]</sup>"
+     ],
+     [
+      "칼륨통로(2 · 3기)",
+      "재분극 지연 <sup>[1 470장 p.3715]</sup>",
+      "JT · QT 연장 → 조기후탈분극 · 다형 심실빈맥 <sup>[1 470장 p.3715]</sup>"
+     ],
+     [
+      "신경세포 막 통로",
+      "같은 작용 <sup>[1 470장 p.3715]</sup>",
+      "중추신경 기능 장애 · 경련 <sup>[1 470장 p.3715]</sup>"
+     ]
+    ],
+    "note": "한 약이 둘을 함께 막을 수 있다(Ia · Ic · III 군) — 심전도에서 QRS 와 JT 를 따로 읽는다."
+   }
+  ],
+  "pitfalls": [
+   {
+    "contrast": "넓은 QRS vs 긴 QT — 어느 통로가 막혔나?",
+    "point": "QRS 는 탈분극(0기)이라 나트륨통로 차단으로 넓어지고, JT · QT 는 재분극(2·3기)이라 칼륨통로 차단으로 길어진다. Ia · Ic · III 군 항부정맥제는 두 통로를 함께 막아 QRS 와 JT 가 같이 늘어난다 <sup>[1 470장 p.3715]</sup>.",
+    "exception": "넓은 QRS 는 단형(monomorphic) 재진입 빈맥, 긴 JT 는 조기후탈분극으로 다형(polymorphic) 빈맥으로 간다 <sup>[1 470장 p.3715]</sup> — 그래서 치료가 갈린다.",
+    "cites": ""
+   },
+   {
+    "contrast": "나트륨통로를 막는 약은 항우울제뿐?",
+    "point": "같은 작용을 하는 약이 여러 군이다 — I · III 군 항부정맥제, 일부 베타차단제, 항정신병약, 항히스타민제(특히 디펜히드라민), 카르바마제핀, 국소마취제(코카인 포함), 메페리딘 · 프로폭시펜, 오르페나드린, 퀴놀린 항말라리아제, 삼환계 항우울제 <sup>[1 470장 p.3715]</sup>.",
+    "exception": "",
+    "cites": ""
+   },
+   {
+    "contrast": "증상은 심장만?",
+    "point": "신경세포 막의 같은 통로에도 작용해 중추신경 억제와 경련이 함께 온다 <sup>[1 470장 p.3715]</sup>. 넓은 QRS 와 경련이 같이 보이면 막 활성 약물을 먼저 생각한다.",
+    "exception": "",
+    "cites": ""
+   }
+  ],
+  "diagramNotes": [],
+  "criteria": [],
+  "sources": [
+   {
+    "id": "harrison-22",
+    "org": "McGraw Hill",
+    "title": "Harrison's Principles of Internal Medicine, 22nd ed. — Chapter 470: Poisoning and Drug Overdose",
+    "kind": "textbook",
+    "citation": "Loscalzo J, Fauci AS, Kasper DL, et al (eds). Harrison's Principles of Internal Medicine, 22e. 470장 p.3703–3716",
+    "checked": "본문 대조(드라이브 문서 H22_470) — p.3715 표 470-4 membrane-active agent 행: 빠른 나트륨 막통로 차단이 심장 활동전위 0기(탈분극)를 늘려 QRS 를 연장하고 재진입(단형) 심실빈맥을 일으킨다 · Ia · Ic · III 군 항부정맥제는 2 · 3기(재분극)의 칼륨통로도 막아 JT 를 늘리고 조기후탈분극 · 다형(torsades des pointes) 심실빈맥을 일으킨다 · 신경세포 막통로의 같은 작용이 중추신경 기능 장애를 부른다 · 원인 약 목록(아만타딘 · I · III 군 항부정맥제 · 일부 베타차단제 · 항정신병약 · 항히스타민제 특히 디펜히드라민 · 카르바마제핀 · 국소마취제(코카인) · 메페리딘 · 프로폭시펜 · 오르페나드린 · 퀴놀린 항말라리아제 · 삼환계 항우울제) · 임상 소견(QRS · JT 연장과 저혈압 · 심실빈맥 · 중추신경 억제 · 경련) · 치료(전도 지연과 단형 심실빈맥에 고장성 탄산수소나트륨 또는 고장성 식염수, Ib 군 외 단형 빈맥에 리도카인, 다형 빈맥에 마그네슘 · 이소프로테레놀 · 과구동 조율). p.3708: 삼환계 등 막 활성 약물의 심실빈맥에 탄산수소나트륨 적응, Ia · Ic · III 군 금기",
+    "doi": "",
+    "pmid": "",
+    "verified": "text",
+    "year": "2025",
+    "checkedAt": "2026-12-01",
+    "url": ""
+   }
+  ],
+  "checks": [
+   {
+    "q": "나트륨통로 차단이 QRS 를 넓히는 이유는?",
+    "a": "0기 탈분극이 느려져 심실 안 전도가 늦어진다.",
+    "d": [
+     "재분극이 늦어져 심실 회복이 길어진다",
+     "방실결절 전도가 늦어져 PR 이 길어진다",
+     "굴심방결절 자동능이 떨어져 맥이 느려진다"
+    ]
+   },
+   {
+    "q": "나트륨통로 차단이 일으키는 심실빈맥의 모양은?",
+    "a": "재진입 기전의 단형 심실빈맥.",
+    "d": [
+     "다형 심실빈맥(torsades des pointes)",
+     "심방되돌림 빈맥",
+     "가속 접합부 리듬"
+    ]
+   },
+   {
+    "q": "같은 약이 칼륨통로까지 막으면 심전도에서 더 보이는 것은?",
+    "a": "JT · QT 간격 연장.",
+    "d": [
+     "PR 간격 단축",
+     "델타파",
+     "전흉부 유도의 뾰족한 T 파"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": "cn.pharm.sodium-channel-blockade.qrs-widening#v1",
+    "context": "같은 기전, 다른 약 — 디펜히드라민 과량의 넓은 QRS",
+    "stem": "19세 남자가 수면을 돕는 약을 한꺼번에 많이 먹고 3시간 뒤 왔다. 기면 상태이고 피부가 건조하며 장음이 줄어 있다. 혈압 94/58 mmHg, 맥박 124회/분이다. 혈청 칼륨 4.1 mEq/L 이고 12유도 심전도에서 QRS 0.15초의 규칙적 단형 빈맥이 보인다. 이 심전도 변화가 생긴 기전은?",
+    "options": [
+     "심근 빠른 나트륨통로 차단으로 활동전위 0기 연장",
+     "심근 칼륨통로 차단으로 재분극 지연",
+     "L형 칼슘통로 차단으로 방실결절 전도 지연",
+     "베타수용체 차단으로 굴심방결절 자동능 감소",
+     "세포 바깥 칼륨 상승으로 안정막전위 상승"
+    ],
+    "answer": 1,
+    "explanation": "디펜히드라민은 항콜린 작용과 함께 막 활성 약물로 빠른 나트륨통로를 막는다 [[harrison-22: 470장 p.3715]]. 0기 탈분극이 길어지면 QRS 가 넓어지고 재진입 단형 심실빈맥으로 간다 [[harrison-22: 470장 p.3715]]. 칼륨통로 차단이면 JT · QT 가 길어지며 다형 빈맥 쪽이고, 칼륨이 정상이라 고칼륨혈증(E)도 아니다.",
     "of": "",
     "changed": "",
     "flip": false

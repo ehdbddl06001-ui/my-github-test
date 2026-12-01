@@ -3,8 +3,8 @@ id: cn.cardio.acute-pericarditis.nsaid-colchicine
 type: concept
 topic: Cardiology
 date: 2026-11-30
-updated: 2026-11-30
-version: 1
+updated: 2026-12-01
+version: 2
 outline: h270            # 기본틀 슬롯 「Pericardial Disease」(해리슨 22판 281장)
 confidence: medium
 review_status: unreviewed
@@ -77,12 +77,6 @@ checks:
   - q: "급성 심장막염에서 글루코코르티코이드를 처음부터 쓰지 않는 이유는?"
     a: "재발 위험을 높이기 때문이다."
     d: ["심장막 안 출혈을 일으키기 때문이다", "위장관 부작용이 소염제보다 많기 때문이다", "콜히친과 함께 쓸 수 없기 때문이다"]
-figures_wanted:
-  - source: PMC_OA
-    query: '"acute pericarditis" AND "PR depression" AND "case report"'
-    caption_terms: "pericarditis"
-    modality: ECG
-    shows: "급성 심장막염 심전도 — 광범위 오목 ST 올라감과 PR 내려감"
 sources:
   - id: harrison-22
     org: "McGraw Hill"
@@ -114,6 +108,26 @@ variants:
     answer: "A"
     explanation: "앞선 감염 · 나이 · 성별 · 통증 묘사가 달라도 숙이면 덜한 흉막성 통증, 마찰음, 광범위 오목 ST 올라감과 PR 내려감, 정상 트로포닌 · 벽운동이 급성 심장막염을 가리키고 눌림 소견이 없다. 고용량 아스피린(또는 다른 비스테로이드소염제)에 콜히친을 더한다. 스테로이드는 재발을 늘려 2차이고, 항응고 · 중재술은 관상동맥 질환 치료이며 심장막 출혈 위험이 있다."
     kind: application
+figures:
+- id: f1
+  file: docs/assets/figures/pmc-pmc13797562_figure1.png
+  kind: ecg
+  at: 기전 — 심장막 염증이 통증 · 소리 · 심전도를 만든다
+  shows: 급성 심장막염의 12유도 심전도 — 광범위한 오목 ST 올라감과 PR 내려감, aVR 의 반대 방향 PR 올라감 · ST 내려감
+  look_for:
+  - II · aVF · V5~V6 의 오목한 ST 올라감
+  - 같은 유도의 PR 내려감
+  - aVR 의 PR 올라감 · ST 내려감
+  label: '「ECG on initial presentation showing widespread concave ST segment elevation and PR depression in precordial (V5–V6) and limb leads (II and aVF) along with reciprocal PR elevation and ST depression in aVR.」 — Acute Pericarditis and Tamponade from Low Intensity Hypomethylation Therapy with Azacitidine in Acute Myeloid Leukemia: A Case Report and Comprehensive Literature Review'
+  label_basis: published_figure
+  reference: 동료 심사 논문의 그림 설명(저자가 그 소견이라고 쓴 그림)
+  paper: 'Acute Pericarditis and Tamponade from Low Intensity Hypomethylation Therapy with Azacitidine in Acute Myeloid Leukemia: A Case Report and Comprehensive Literature Review. Reports - Clinical Practice and Surgical Cases'
+  doi: 10.3390/reports9040371
+  credit: 'Acute Pericarditis and Tamponade from Low Intensity Hypomethylation Therapy with Azacitidine in Acute Myeloid Leukemia: A Case Report and Comprehensive Literature Review. Reports (MDPI). 2026 Oct 27;9(4):371. doi: 10.3390/reports9040371 (CC BY) — Figure 1'
+  license: CC BY
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13797562/
+  asset: PMC-PMC13797562_Figure1
+  privacy_check: 심전도 기록지만 보이고 얼굴 · 문신 · 이름 · 병원 표지 · 기록번호 없음(붉은 화살표는 저자 주석)
 ---
 
 ## 판단 — 왜 소염제 + 콜히친이 먼저인가
