@@ -136,7 +136,7 @@ class Core(unittest.TestCase):
         ink = (ROOT / "docs" / "ink.js").read_text(encoding="utf-8")
         self.assertIn("if (UI.undo.length === 1) paintBar(); else barSoon();", ink)      # 획마다 도구줄을 통째로 다시 그리지 않는다
         self.assertIn('if (!(e.pointerType === "pen" && Date.now() - UI.lastPen < RC_KEEP)) UI.rc = null;', ink)
-        self.assertIn("if (hk) { staleOf(a); a.pts = a.pts.slice(hk[0] * 3, (hk[1] + 1) * 3); return commitStroke(a, true); }", ink)
+        self.assertIn("if (hk) { if (!eng2()) staleOf(a); a.pts = a.pts.slice(hk[0] * 3, (hk[1] + 1) * 3); return commitStroke(a, true); }", ink)
 
     def test_undo_and_redo_hand_the_inverse_step_to_each_other(self):
         out = run_node(CORE % (
@@ -443,7 +443,8 @@ class Wiring(unittest.TestCase):
         self.assertIn("ctx.quadraticCurveTo(cx, cy, bx, by); ctx.stroke();", piece)
         self.assertIn("else if (shapes) fillShapes(ctx, shapes);", piece)
         self.assertIn("if (st.even) { ctx.lineWidth = ws[0]; hlPath(ctx, p, dx, dy); }", ink)
-        self.assertIn("else fillShapes(ctx, ribbon(strokeSamples(p, ws, ribbonStep(), dx, dy)));", ink)
+        self.assertIn("if (!st._sh || st._shStep !== step) { st._sh = ribbon(strokeSamples(p, ws, step, 0, 0)); st._shStep = step; }", ink)
+        self.assertIn("ctx.save(); ctx.translate(dx, dy); fillShapes(ctx, st._sh); ctx.restore();", ink)
         self.assertEqual(body("fillShapes").count("ctx.fill()"), 1)
         # 떨림 보정 · 예측 점 · 뗀 자리로 끝 맞추기
         self.assertIn("const EURO = [4, 0.06, 10];", ink)
@@ -692,6 +693,136 @@ class Fixes1123(unittest.TestCase):
         self.assertIn("commitStroke(a, !!a.tp);", ink)                                                # 꼬리는 펜을 뗀 뒤 다시 그려 가늘어진다
         self.assertIn('data-a="taper"', ink)
         self.assertIn("taper: t.taper !== false,", ink)
+
+
+@unittest.skipUnless(NODE, "node 없음")
+class GoodNotesCore(unittest.TestCase):
+    """필기 v52(2026-12-01 굿노트급 업그레이드) — 순수 함수 검증."""
+
+    def test_pen_pressure_ergonomic_curve_and_velocity_thinning(self):
+        out = run_node(CORE % (
+            "out.light=I.penPressure(0.08,null,0,true);"
+            "out.heavy=I.penPressure(0.62,null,0,true);"
+            "out.slow=I.penPressure(0.31,null,0,true);"
+            "out.fast=I.penPressure(0.31,null,2.0,true);"
+            "out.smooth=I.penPressure(0.62,0.2,0,false)"))
+        self.assertTrue(0.12 < out["light"] < 0.32)
+        self.assertGreater(out["heavy"], 0.9)
+        self.assertLess(out["fast"], out["slow"])
+        self.assertAlmostEqual(out["smooth"], 0.2 * 0.35 + 0.96 * 0.65, places=2)
+
+    def test_split_stroke_by_circle_slices_lines_and_curves_cleanly(self):
+        out = run_node(CORE % (
+            "out.miss=I.splitStrokeByCircle([0,0,.5, 100,0,.5],50,50,10);"
+            "out.cut=I.splitStrokeByCircle([0,0,.5, 100,0,.5],50,0,10);"
+            "out.all=I.splitStrokeByCircle([0,0,.5, 10,0,.5],5,0,20);"
+            "out.dotHit=I.splitStrokeByCircle([5,5,.5],6,5,5);"
+            "out.dotMiss=I.splitStrokeByCircle([5,5,.5],50,50,5)"))
+        self.assertIsNone(out["miss"])
+        self.assertEqual(out["cut"], [[0, 0, 0.5, 40, 0, 0.5], [60, 0, 0.5, 100, 0, 0.5]])
+        self.assertEqual(out["all"], [])
+        self.assertEqual(out["dotHit"], [])
+        self.assertIsNone(out["dotMiss"])
+
+    def test_lasso_selects_enclosed_strokes_and_transforms_coords(self):
+        out = run_node(CORE % (
+            "const poly=[0,0, 100,0, 100,100, 0,100];"
+            "const items=["
+            "  {id:'a',pts:[20,20,.5, 80,80,.5],ox:0,oy:0,x0:20,y0:20,x1:80,y1:80},"
+            "  {id:'b',pts:[120,20,.5, 150,80,.5],ox:0,oy:0,x0:120,y0:20,x1:150,y1:80},"
+            "  {id:'c',pts:[0,0,.5, 10,10,.5],ox:50,oy:50,x0:0,y0:0,x1:10,y1:10}];"
+            "out.hits=I.strokesInLasso(items,poly);"
+            "out.xf=I.transformPts([10,10,.5, 20,30,.7],5,-2,2,2,10,10)"))
+        self.assertEqual(out["hits"], ["a", "c"])
+        self.assertEqual(out["xf"], [15, 8, 0.5, 35, 48, 0.7])
+
+    def test_scribble_detects_back_and_forth_only_not_letters_or_lines(self):
+        out = run_node(CORE % (
+            "const mk=(arr)=>{const p=[];let tr=0;for(let i=0;i<arr.length;i++){"
+            "if(i){const ax=arr[i-1][0],ay=arr[i-1][1],bx=arr[i][0],by=arr[i][1];"
+            "for(let s=1;s<=5;s++){const x=ax+(bx-ax)*s/5,y=ay+(by-ay)*s/5;"
+            "tr+=Math.hypot(x-p[p.length-3],y-p[p.length-2]);p.push(x,y,.5);}}else p.push(arr[0][0],arr[0][1],.5);}return [p,tr];};"
+            "const sc=mk([[10,10],[55,12],[12,16],[56,19],[10,23],[54,25]]);"
+            "const ln=mk([[0,0],[100,0]]);"
+            "const rr=mk([[0,0],[30,0],[30,12],[0,12],[0,24],[30,24]]);"
+            "const sq=mk([[0,0],[40,0],[40,40],[0,40],[0,0]]);"
+            "const cir=[];let ctr=0;for(let i=0;i<=24;i++){const a=i/24*2*Math.PI,x=50+20*Math.cos(a),y=50+20*Math.sin(a);"
+            "if(i)ctr+=Math.hypot(x-cir[cir.length-3],y-cir[cir.length-2]);cir.push(x,y,.5);}"
+            "out.scribble=I.isScribble(sc[0],sc[1]);"
+            "out.line=I.isScribble(ln[0],ln[1]);"
+            "out.rieul=I.isScribble(rr[0],rr[1]);"
+            "out.square=I.isScribble(sq[0],sq[1]);"
+            "out.circle=I.isScribble(cir,ctr)"))
+        self.assertTrue(out["scribble"])
+        self.assertFalse(out["line"])
+        self.assertFalse(out["rieul"])
+        self.assertFalse(out["square"])
+        self.assertFalse(out["circle"])
+
+    def test_detect_shape_recognizes_circle_rect_triangle_and_arrow(self):
+        out = run_node(CORE % (
+            "const poly=(vs)=>{const p=[];let tr=0;for(let i=0;i<vs.length;i++){"
+            "if(i){const ax=vs[i-1][0],ay=vs[i-1][1],bx=vs[i][0],by=vs[i][1];"
+            "for(let s=1;s<=8;s++){const x=ax+(bx-ax)*s/8,y=ay+(by-ay)*s/8;"
+            "tr+=Math.hypot(x-p[p.length-3],y-p[p.length-2]);p.push(x,y,.5);}}else p.push(vs[0][0],vs[0][1],.5);}return [p,tr];};"
+            "const sq=poly([[10,10],[70,10],[70,50],[10,50],[10,10]]);"
+            "const sqMid=poly([[40,10],[70,10],[70,50],[10,50],[10,10],[40,10]]);"
+            "const tri=poly([[50,10],[90,70],[10,70],[50,10]]);"
+            "const arr=poly([[10,50],[90,50],[76,38]]);"
+            "const rr=poly([[0,0],[30,0],[30,12],[0,12],[0,24],[30,24]]);"
+            "out.rect=I.detectShape(sq[0],sq[1]);"
+            "out.rectMid=I.detectShape(sqMid[0],sqMid[1]);"
+            "out.tri=I.detectShape(tri[0],tri[1]);"
+            "out.arrow=I.detectShape(arr[0],arr[1]);"
+            "out.rieul=I.detectShape(rr[0],rr[1])"))
+        self.assertEqual(out["rect"]["kind"], "rect")
+        self.assertEqual(len(out["rect"]["pts"]), 15)
+        self.assertEqual(out["rectMid"]["kind"], "rect")
+        self.assertEqual(out["tri"]["kind"], "tri")
+        self.assertEqual(len(out["tri"]["pts"]), 12)
+        self.assertEqual(out["arrow"]["kind"], "arrow")
+        self.assertEqual(len(out["arrow"]["pts"]), 15)
+        self.assertIsNone(out["rieul"])
+
+    def test_batch_undo_and_redo_are_atomic_and_sync_safe(self):
+        out = run_node(CORE % (
+            "const doc={s:{s2:{d:[1]},s3:{d:[2]}},g:{s1:'T0'}};let n=0;const id=()=>'n'+(++n);"
+            "const undoOp={batch:[{put:{d:[0]},was:'s1'},{add:'s2'},{add:'s3'}]};"
+            "const redoOp=I.histApply(doc,undoOp,id,'T1');"
+            "out.afterUndo={s:Object.keys(doc.s).sort(),g:Object.keys(doc.g).sort()};"
+            "const undoOp2=I.histApply(doc,redoOp,id,'T2');"
+            "out.afterRedo={s:Object.keys(doc.s).sort(),g:Object.keys(doc.g).sort(),len:undoOp2.batch.length}"))
+        self.assertEqual(out["afterUndo"], {"s": ["n1"], "g": ["s1", "s2", "s3"]})
+        self.assertEqual(out["afterRedo"], {"s": ["n2", "n3"], "g": ["n1", "s1", "s2", "s3"], "len": 3})
+
+
+class GoodNotesV52(unittest.TestCase):
+    """필기 v52(2026-12-01) — 활성 층 · O(1) 찍기 · 올가미 · 읽기 모드 · 부분 지우개 · 종이 템플릿 연결."""
+
+    def setUp(self):
+        self.ink = (DOCS / "ink.js").read_text(encoding="utf-8")
+        self.css = (DOCS / "style.css").read_text(encoding="utf-8")
+
+    def test_active_layer_stamps_strokes_without_repainting_tiles(self):
+        ink, css = self.ink, self.css
+        body = lambda name: ink[ink.index(f"  function {name}("):ink.index("\n  }\n", ink.index(f"  function {name}("))]
+        self.assertIn('<canvas class="ink-active"></canvas>', ink)
+        self.assertIn(".ink-active, .ink-live{", css)
+        self.assertNotIn("getBoundingClientRect", body("activeCtx"))
+        self.assertIn("const ctx = activeCtx();", body("inkPiece"))
+        self.assertIn("else if (eng2()) stampStroke(rt);", body("commitStroke"))
+        self.assertIn("lastPan = null; UI.rc = null;\n    };", ink)
+
+    def test_goodnotes_tools_paper_templates_and_shortcuts_wired(self):
+        ink, css = self.ink, self.css
+        for attr in ('data-k="lasso"', 'data-k="hand"', 'data-a="emode"', 'data-a="scribble"', 'data-a="paper"', 'data-a="zreset"'):
+            self.assertIn(attr, ink, attr)
+        self.assertIn('class="ink-selbar"', ink)
+        self.assertIn('eraseMode: t.eraseMode === "stroke" ? "stroke" : "part"', ink)
+        self.assertIn("scribble: t.scribble !== false,", ink)
+        self.assertIn('paper: ["ruled", "grid", "dot", "blank"].indexOf(t.paper) >= 0 ? t.paper : "ruled"', ink)
+        for cls in (".ink-content.paper-grid", ".ink-content.paper-dot", ".ink-content.paper-blank", ".ink-selbar"):
+            self.assertIn(cls, css, cls)
 
 
 if __name__ == "__main__":
