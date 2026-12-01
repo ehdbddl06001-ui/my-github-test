@@ -5,12 +5,12 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4521,
+  "total": 4522,
   "byType": {
    "kmle": 2048,
    "usmle": 300,
    "paper": 1011,
-   "imaging": 873,
+   "imaging": 874,
    "concept": 272,
    "ailab": 14,
    "basic": 3
@@ -25,7 +25,7 @@ window.MEDKOS_INDEX = {
    "Neurology": 156,
    "Pathology": 155,
    "Rheumatology": 155,
-   "순환기": 151,
+   "순환기": 152,
    "Orthopedics": 142,
    "Endocrinology": 141,
    "Hematology-Oncology": 138,
@@ -82,7 +82,7 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3204,
+   "high": 3205,
    "medium": 1313,
    "low": 4
   },
@@ -612,6 +612,25 @@ window.MEDKOS_INDEX = {
    "path": "content/papers/2026/2026-12-01_paper-2026-1011_relationship_of_desmoglein_2_variants_and_clinical_phenotype.md",
    "snippet": "Title Relationship of desmoglein 2 variants and clinical phenotypes in arrhythmogenic cardiomyopathy Authors Wu Wenxiao, Chen Zhongli, Shi Anteng, Hu Yuxiao, Saguner Ardan M, Pinci Serena, Celeghin Rudy, Bauce Barbara, et al. Journal / DOI ",
    "text": "Cardiology scraped pubmed PubMed / Europace : European pacing, arrhythmias, and cardiac electrophysiology : journal of the working groups on cardiac pacing, arrhythmias, and cardiac cellular electrophysiology of the European Society of Cardiology Title Relationship of desmoglein 2 variants and clinical phenotypes in arrhythmogenic cardiomyopathy Authors Wu Wenxiao, Chen Zhongli, Shi Anteng, Hu Yuxiao, Saguner Ardan M, Pinci Serena, Celeghin Rudy, Bauce Barbara, et al. Journal / DOI Europace : European pacing, arrhythmias, and cardiac electrophysiology : journal of the working groups on cardiac pacing, arrhythmias, and cardiac cellular electrophysiology of the European Society of Cardiology · DOI: 10.1093/europace/euag339 · PMID: 43113543 https://pubmed.ncbi.nlm.nih.gov/43113543/ Abstract BACKGROUND: Desmoglein 2 (DSG2) related arrhythmogenic cardiomyopathy (DSG2 ACM) has a unique phenotypic profile, but variant specific genotype phenotype associations remain unclear. We aimed to explore phenotype associations across DSG2 variants. METHODS: This multicenter cohort included individuals with DSG2 ACM from China and Europe. Clinical, genetic, and outcome data were retrospectively collected and compared across variant groups. RESULTS: Of 208 participants, 157 carried missense and 51 truncating variants. Missense variants clustered in the extracellular domain, with cleavage site hotspots, whereas truncating variants were more evenly distributed. Clinical features were comparable, although truncating variant carriers exhibited worse right ventricular (RV) function at enrollment. Among single missense variant carriers, extracellular anchor (EA) domain variants were associated with milder RV structural involvement. Cleavage site variants were associated with higher malignant ventricular arrhythmia (MVA) risk than EA domain variants (HR, 3.61; 95% CI, 1.36 9.61; P=0.010). Propeptide region variants were associated with earlier MVA and end stage heart failure (ESHF) than extracellular domain variants (log rank P=0.001 and 0.028, respectively). Neither nonsense mediated decay nor splice site involvement was associated with outcomes among truncating variant carriers. Multiple truncating variants were associated with earlier diagnosis than multiple missense variants (HR, 3.85; 95% CI, 1.44 10.29; P=0.007). CONCLUSIONS: Overall outcomes were comparable between missense and truncating variant carriers. In single variant carriers, EA domain missense variants were associated with milder RV remodeling, whereas cleavage site and propeptide region missense variants were associated with higher MVA risk. Propeptide region missense variants were also associated with poorer ESHF free survival. In multiple variant carriers, truncating variants were associated with earlier diagnosis. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "imaging-2026-0875",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 판독 — 폐렴 항생제를 먹던 중 어지러워 주저앉은 남성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261201T203205Z_일일심전도_2026-12-02_1units_1q_991c64f8",
+   "confidence": "high",
+   "date": "2026-12-01",
+   "path": "content/imaging/2026/imaging-2026-0875.md",
+   "snippet": "54세 남자가 오늘 두 번 갑자기 어지러워 주저앉았다고 왔다. 의식을 잃지는 않았고 가슴 통증은 없다. 나흘 전 지역사회획득 폐렴으로 레보플록사신을 처방받아 먹고 있다. 다른 약은 먹지 않는다. 혈압 132/84 mmHg, 맥박 64회/분, 체온 37.2 ℃ 이다. 체질량지수 37 kg/m² 이다. 혈청 칼륨 3.8 mEq/L, 마그네슘 2.1 mg/dL, 칼슘 9.2 mg/dL 이고 고감도 트로포닌 I 는 정상이다. 12유도",
+   "text": "순환기 심전도 판독 — 폐렴 항생제를 먹던 중 어지러워 주저앉은 남성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261201T203205Z_일일심전도_2026-12-02_1units_1q_991c64f8 54세 남자가 오늘 두 번 갑자기 어지러워 주저앉았다고 왔다. 의식을 잃지는 않았고 가슴 통증은 없다. 나흘 전 지역사회획득 폐렴으로 레보플록사신을 처방받아 먹고 있다. 다른 약은 먹지 않는다. 혈압 132/84 mmHg, 맥박 64회/분, 체온 37.2 ℃ 이다. 체질량지수 37 kg/m² 이다. 혈청 칼륨 3.8 mEq/L, 마그네슘 2.1 mg/dL, 칼슘 9.2 mg/dL 이고 고감도 트로포닌 I 는 정상이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. QT 간격 연장 B. 1도 방실차단 C. 급성 하벽 심근경색 D. 완전 좌각차단 E. 고칼륨혈증"
   },
   {
    "id": "imaging-2026-0874",

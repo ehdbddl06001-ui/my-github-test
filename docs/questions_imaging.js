@@ -2,6 +2,147 @@
 // 원본: content/imaging/**/*.md  →  `python pipelines/export_imaging_web.py`로 재생성
 window.IMAGING_QUESTIONS = [
  {
+  "id": "imaging-2026-0875",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "순환기",
+  "kmleTopic": "Cardiology",
+  "track": "",
+  "weakPoint": "",
+  "subject_file": "순환기",
+  "setSubject": "순환기 — 12유도 심전도 판독",
+  "subtopic": "심전도 판독 — 폐렴 항생제를 먹던 중 어지러워 주저앉은 남성",
+  "type": "심전도 판독 — 폐렴 항생제를 먹던 중 어지러워 주저앉은 남성",
+  "modality": "ECG",
+  "step": "",
+  "difficulty": 3,
+  "difficultyLabel": "중",
+  "created": "2026-12-02",
+  "vignette": "54세 남자가 오늘 두 번 갑자기 어지러워 주저앉았다고 왔다. 의식을 잃지는 않았고 가슴 통증은 없다. 나흘 전 지역사회획득 폐렴으로 레보플록사신을 처방받아 먹고 있다. 다른 약은 먹지 않는다. 혈압 132/84 mmHg, 맥박 64회/분, 체온 37.2 ℃ 이다. 체질량지수 37 kg/m² 이다. 혈청 칼륨 3.8 mEq/L, 마그네슘 2.1 mg/dL, 칼슘 9.2 mg/dL 이고 고감도 트로포닌 I 는 정상이다. 12유도 심전도는 그림과 같다.",
+  "question": "심전도 판독으로 가장 적절한 것은?",
+  "options": [
+   "QT 간격 연장",
+   "1도 방실차단",
+   "급성 하벽 심근경색",
+   "완전 좌각차단",
+   "고칼륨혈증"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답 핵심: II 리듬 스트립에서 박동 간격(RR)은 약 0.94초(약 64회/분)이고 <b>QRS 시작부터 T파 끝까지가 약 0.56초</b>다 — RR 의 절반을 넘으며, Bazett 보정 <b>QTc 약 0.57초</b>로 남성 기준(0.45초)을 크게 넘는 <b>QT 간격 연장</b>이다. V2 에서도 QRS 시작~T 끝이 0.6초 안팎이다. <b>I·aVL 의 T 역위와 V5·V6 의 T 평탄</b>이 함께 있다. PR 은 정상이고 QRS 폭은 좁으며 ST 상승은 없다. 나흘 전 시작한 <b>레보플록사신(플루오로퀴놀론)</b>이 QT 를 늘리는 약이고, 어지러움은 비지속성 다형성 심실빈맥(torsades de pointes)의 신호일 수 있다.\n- 원리: <b>QT 는 심실의 탈분극과 재분극 전체 시간이다</b>: 재분극은 주로 지연정류 칼륨 전류(I<sub>Kr</sub>, hERG 통로)가 칼륨을 내보내며 끝낸다. 플루오로퀴놀론·마크로라이드·항정신병약·메타돈·Ⅲ군 항부정맥제처럼 hERG 통로를 막는 약은 칼륨이 늦게 빠져나가게 해 활동전위 2·3기를 늘린다 → 심전도의 QT 연장. 저칼륨·저마그네슘·서맥·여성·구조적 심질환이 위험을 더한다.<br> <b>왜 위험한가</b>: 재분극이 길어지면 그 사이에 L형 칼슘 통로가 다시 열려 조기 후탈분극(EAD)이 생기고, 심실 부위마다 재분극 시간이 달라(분산) 회귀가 일어나 <b>torsades de pointes</b>(QRS 축이 꼬이는 다형성 심실빈맥)가 된다. 짧게 끝나면 어지러움·실신, 길어지면 심실세동으로 간다.<br> <b>재는 법</b>: II 또는 V5 에서 QRS 시작부터 T 가 기저선으로 돌아오는 끝까지 잰다. 심박수 60~100회/분에서는 「QT 가 RR 의 절반을 넘으면 길다」로 빨리 가늠할 수 있다. QTc 500 ms 이상이면 원인 약을 끊고 전해질을 교정한다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">QT 연장 — 정답</th><th>1도 방실차단</th></tr></thead><tbody> <tr><td>늘어난 구간</td><td><b>QRS 시작~T 끝</b>(심실 재분극)</td><td>P 시작~QRS 시작(방실 전도)</td></tr> <tr><td>이 심전도</td><td>약 0.56초, RR 의 절반을 넘음</td><td>PR 정상(0.2초 미만)</td></tr> <tr><td>위험</td><td>torsades de pointes</td><td>대개 무증상, 경과 관찰</td></tr> <tr><td>흔한 약</td><td>플루오로퀴놀론·마크로라이드·항정신병약</td><td>베타차단제·비디히드로피리딘 칼슘통로차단제·디곡신</td></tr> </tbody></table> 두 판독 모두 「간격이 길다」이지만 어느 간격인지가 다르다. 약물 부작용이 같은 질문이라도 재는 자리를 먼저 정한다.\n- 오답 이유:\n  - ② 1도 방실차단은 P 시작부터 QRS 시작까지가 0.2초를 넘는 경우이며, 이 심전도의 PR 은 정상이라 그런 기록이라면 정답이 된다.\n  - ③ 급성 하벽 심근경색은 II·III·aVF 에 ST 상승과 I·aVL 의 거울상 하강이 있고 트로포닌이 오른다면 정답이 된다.\n  - ④ 완전 좌각차단은 QRS 가 0.12초 이상으로 넓고 I·V6 에 넓게 갈라진 R 파가 있다면 정답이 된다.\n  - ⑤ 고칼륨혈증은 좁고 뾰족한 T 파가 보이고 혈청 칼륨이 6 mEq/L 이상이라면 정답이 되며, 이 환자의 칼륨은 정상이다.\n- 함정: T 파가 낮아 끝을 일찍 잡는 것 — T 가 기저선으로 완전히 돌아오는 지점까지 잰다.\n- 학습목표: QRS 시작에서 T 끝까지를 재고 RR 로 보정해 QT 연장을 판독하고, QT 를 늘리는 약물(플루오로퀴놀론 등)과 연결한다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 259: Approach to Ventricular Arrhythmias · Drew BJ, Ackerman MJ, Funk M, et al. Prevention of torsade de pointes in hospital settings: a scientific statement from the AHA and ACCF. Circulation. 2010;121(8):1047-1060 · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154\n\n## 출처\n- PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 6310 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "II 리듬 스트립에서 박동 간격(RR)은 약 0.94초(약 64회/분)이고 <b>QRS 시작부터 T파 끝까지가 약 0.56초</b>다 — RR 의 절반을 넘으며, Bazett 보정 <b>QTc 약 0.57초</b>로 남성 기준(0.45초)을 크게 넘는 <b>QT 간격 연장</b>이다. V2 에서도 QRS 시작~T 끝이 0.6초 안팎이다. <b>I·aVL 의 T 역위와 V5·V6 의 T 평탄</b>이 함께 있다. PR 은 정상이고 QRS 폭은 좁으며 ST 상승은 없다. 나흘 전 시작한 <b>레보플록사신(플루오로퀴놀론)</b>이 QT 를 늘리는 약이고, 어지러움은 비지속성 다형성 심실빈맥(torsades de pointes)의 신호일 수 있다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>QT 는 심실의 탈분극과 재분극 전체 시간이다</b>: 재분극은 주로 지연정류 칼륨 전류(I<sub>Kr</sub>, hERG 통로)가 칼륨을 내보내며 끝낸다. 플루오로퀴놀론·마크로라이드·항정신병약·메타돈·Ⅲ군 항부정맥제처럼 hERG 통로를 막는 약은 칼륨이 늦게 빠져나가게 해 활동전위 2·3기를 늘린다 → 심전도의 QT 연장. 저칼륨·저마그네슘·서맥·여성·구조적 심질환이 위험을 더한다.<br> <b>왜 위험한가</b>: 재분극이 길어지면 그 사이에 L형 칼슘 통로가 다시 열려 조기 후탈분극(EAD)이 생기고, 심실 부위마다 재분극 시간이 달라(분산) 회귀가 일어나 <b>torsades de pointes</b>(QRS 축이 꼬이는 다형성 심실빈맥)가 된다. 짧게 끝나면 어지러움·실신, 길어지면 심실세동으로 간다.<br> <b>재는 법</b>: II 또는 V5 에서 QRS 시작부터 T 가 기저선으로 돌아오는 끝까지 잰다. 심박수 60~100회/분에서는 「QT 가 RR 의 절반을 넘으면 길다」로 빨리 가늠할 수 있다. QTc 500 ms 이상이면 원인 약을 끊고 전해질을 교정한다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">QT 연장 — 정답</th><th>1도 방실차단</th></tr></thead><tbody> <tr><td>늘어난 구간</td><td><b>QRS 시작~T 끝</b>(심실 재분극)</td><td>P 시작~QRS 시작(방실 전도)</td></tr> <tr><td>이 심전도</td><td>약 0.56초, RR 의 절반을 넘음</td><td>PR 정상(0.2초 미만)</td></tr> <tr><td>위험</td><td>torsades de pointes</td><td>대개 무증상, 경과 관찰</td></tr> <tr><td>흔한 약</td><td>플루오로퀴놀론·마크로라이드·항정신병약</td><td>베타차단제·비디히드로피리딘 칼슘통로차단제·디곡신</td></tr> </tbody></table> 두 판독 모두 「간격이 길다」이지만 어느 간격인지가 다르다. 약물 부작용이 같은 질문이라도 재는 자리를 먼저 정한다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "② 1도 방실차단은 P 시작부터 QRS 시작까지가 0.2초를 넘는 경우이며, 이 심전도의 PR 은 정상이라 그런 기록이라면 정답이 된다.\n③ 급성 하벽 심근경색은 II·III·aVF 에 ST 상승과 I·aVL 의 거울상 하강이 있고 트로포닌이 오른다면 정답이 된다.\n④ 완전 좌각차단은 QRS 가 0.12초 이상으로 넓고 I·V6 에 넓게 갈라진 R 파가 있다면 정답이 된다.\n⑤ 고칼륨혈증은 좁고 뾰족한 T 파가 보이고 혈청 칼륨이 6 mEq/L 이상이라면 정답이 되며, 이 환자의 칼륨은 정상이다."
+   },
+   {
+    "k": "함정",
+    "v": "T 파가 낮아 끝을 일찍 잡는 것 — T 가 기저선으로 완전히 돌아오는 지점까지 잰다."
+   },
+   {
+    "k": "학습목표",
+    "v": "QRS 시작에서 T 끝까지를 재고 RR 로 보정해 QT 연장을 판독하고, QT 를 늘리는 약물(플루오로퀴놀론 등)과 연결한다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 259: Approach to Ventricular Arrhythmias · Drew BJ, Ackerman MJ, Funk M, et al. Prevention of torsade de pointes in hospital settings: a scientific statement from the AHA and ACCF. Circulation. 2010;121(8):1047-1060 · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154 ## 출처 PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 6310 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261201T203205Z_일일심전도_2026-12-02_1units_1q_991c64f8",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "QRS 시작~T 끝이 RR 의 절반을 넘고 QTc 가 0.5초를 넘으면 QT 간격 연장 — QT 를 늘리는 약과 연결",
+   "rival": [
+    "B"
+   ],
+   "discriminator": "늘어난 것은 PR 이 아니라 QRS 시작~T 끝 구간이다",
+   "steps": 2,
+   "chain": [
+    "영상: II 리듬 스트립 RR 약 0.94초, QRS 시작~T 끝 약 0.56초 → QTc 약 0.57초",
+    "PR·QRS 폭 정상, ST 상승 없음 + 레보플록사신 복용 → 약물 관련 QT 간격 연장"
+   ],
+   "key": [
+    {
+     "item": "영상: QRS 시작~T 끝 약 0.56초, RR 의 절반을 넘음",
+     "why": "QT 연장",
+     "also": []
+    },
+    {
+     "item": "나흘 전 지역사회획득 폐렴으로 레보플록사신을 처방받아",
+     "why": "QT 를 늘리는 약",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "혈청 칼륨 3.8 mEq/L, 마그네슘 2.1 mg/dL",
+     "why": "전해질 이상으로 생긴 QT 연장·고칼륨혈증 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "고감도 트로포닌 I 는 정상",
+     "why": "급성 심근경색 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "오늘 두 번 갑자기 어지러워 주저앉았다",
+     "why": "torsades de pointes 가능성 — 감시가 필요하다",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "영상: I·aVL T 역위, V5·V6 T 평탄",
+     "why": "동반한 재분극 이상 — 판독의 핵심은 QT 길이다",
+     "also": []
+    },
+    {
+     "item": "체질량지수 37 kg/m²",
+     "why": "원 기록의 체격 — 판독에 영향이 적다",
+     "also": []
+    }
+   ],
+   "summary": "QRS 시작부터 T 끝까지가 RR 의 절반을 넘어 QTc 가 약 0.57초로 길다. 레보플록사신을 먹는 중 생긴 어지러움이라 약물 관련 QT 간격 연장으로 판독한다.",
+   "switch": {
+    "choice": "E",
+    "condition": "T 파가 좁고 뾰족하며 혈청 칼륨이 6.8 mEq/L 였다면 고칼륨혈증"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0875.png",
+   "caption": "12유도 심전도, 25 mm/s · 10 mm/mV, 3×4 + II 리듬 스트립 (PTB-XL ECG dataset, PhysioNet, CC BY 4.0 — 원신호 그대로 작도)",
+   "alt": "ECG 영상"
+  },
+  "attribution": {
+   "dataset": "PTB-XL, a large publicly available electrocardiography dataset",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+   "url": "https://physionet.org/content/ptb-xl/1.0.3/records500/06000/#files-panel",
+   "asset_id": "PTBXL-06310",
+   "text": "PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 6310"
+  },
+  "run_id": "20261201T203205Z_일일심전도_2026-12-02_1units_1q_991c64f8",
+  "qid": "Q0001"
+ },
+ {
   "id": "imaging-2026-0870",
   "exam": "imaging",
   "style": "kmle_style",
