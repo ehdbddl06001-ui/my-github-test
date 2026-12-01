@@ -795,6 +795,49 @@ class GoodNotesCore(unittest.TestCase):
         self.assertEqual(out["afterUndo"], {"s": ["n1"], "g": ["s1", "s2", "s3"]})
         self.assertEqual(out["afterRedo"], {"s": ["n2", "n3"], "g": ["n1", "s1", "s2", "s3"], "len": 3})
 
+    def test_pen_filter_low_lag_on_korean_corner_and_safe_timestamps(self):
+        out = run_node(CORE % (
+            "const E=I.EURO_PEN,dt=1000/240;let f=I.euroNew(E[0],E[1],E[2]),t=0,maxLag=0,miss=1e9;"
+            "I.euroStep(f,0,0,0);"
+            "for(let i=1;i<=22;i++){t+=dt;const x=i<=11?14*i/11:14,y=i<=11?0:14*(i-11)/11;"
+            "const p=I.euroStep(f,x,y,t);maxLag=Math.max(maxLag,Math.hypot(x-p[0],y-p[1]));miss=Math.min(miss,Math.hypot(p[0]-14,p[1]));}"
+            "out.maxLag=maxLag;out.miss=miss;"
+            "f=I.euroNew(E[0],E[1],E[2]);I.euroStep(f,10,10,1000);"
+            "const badT=I.euroStep(f,20,10,0);const nextT=I.euroStep(f,25,10,1004);"
+            "out.badT=badT;out.nextT=nextT;out.afterT=f.t"))
+        self.assertLess(out["maxLag"], 0.7)
+        self.assertLess(out["miss"], 0.5)
+        self.assertGreater(out["badT"][0], 12)
+        self.assertGreater(out["nextT"][0], out["badT"][0])
+        self.assertEqual(out["afterT"], 1004)
+
+    def test_prediction_and_snap_end_prevent_pulling_and_smudging(self):
+        out = run_node(CORE % (
+            "const pts=[0,0,.5, 10,0,.5];"
+            "out.aligned=I.pickPrediction(pts,[12,0],[20,0],0,0,3.5);"
+            "out.bent=I.pickPrediction(pts,[12,0],[12,10],0,0,3.5);"
+            "out.snapOk=I.shouldSnapEnd(pts,[0.4,0.42],12.5,0.2,3.5,0.5);"
+            "out.snapFar=I.shouldSnapEnd(pts,[0.4,0.42],18,0,3.5,0.5);"
+            "out.snapLowP=I.shouldSnapEnd(pts,[0.4,0.05],12.5,0,3.5,0.5);"
+            "out.snapTurn=I.shouldSnapEnd(pts,[0.4,0.42],10,2.5,3.5,0.5)"))
+        self.assertEqual([round(v, 2) for v in out["aligned"]], [15.5, 0.0])
+        self.assertIsNone(out["bent"])
+        self.assertTrue(out["snapOk"])
+        self.assertFalse(out["snapFar"])
+        self.assertFalse(out["snapLowP"])
+        self.assertFalse(out["snapTurn"])
+
+    def test_split_stroke_by_capsule_cuts_fast_drag_without_per_step_gaps(self):
+        out = run_node(CORE % (
+            "out.hit=I.splitStrokeByCapsule([50,0,.5, 50,100,.5],0,40,100,60,8);"
+            "out.miss=I.splitStrokeByCapsule([50,0,.5, 50,100,.5],0,-20,100,-20,8);"
+            "out.tap=I.splitStrokeByCapsule([0,0,.5, 100,0,.5],50,0,50,0,10)"))
+        self.assertEqual(len(out["hit"]), 2)
+        self.assertLess(out["hit"][0][-2], 46)
+        self.assertGreater(out["hit"][1][1], 54)
+        self.assertIsNone(out["miss"])
+        self.assertEqual(out["tap"], [[0, 0, 0.5, 40, 0, 0.5], [60, 0, 0.5, 100, 0, 0.5]])
+
 
 class GoodNotesV52(unittest.TestCase):
     """필기 v52(2026-12-01) — 활성 층 · O(1) 찍기 · 올가미 · 읽기 모드 · 부분 지우개 · 종이 템플릿 연결."""
@@ -823,6 +866,26 @@ class GoodNotesV52(unittest.TestCase):
         self.assertIn('paper: ["ruled", "grid", "dot", "blank"].indexOf(t.paper) >= 0 ? t.paper : "ruled"', ink)
         for cls in (".ink-content.paper-grid", ".ink-content.paper-dot", ".ink-content.paper-blank", ".ink-selbar"):
             self.assertIn(cls, css, cls)
+
+
+class GoodNotesV53(unittest.TestCase):
+    """필기 v53(2026-12-01) — 애플 펜슬 저지연 필터 · 끝점 스냅 가드 · 무지연 캡슐 지우개 연결."""
+
+    def setUp(self):
+        self.ink = (DOCS / "ink.js").read_text(encoding="utf-8")
+
+    def test_v53_pen_responsiveness_and_zero_reflow_eraser_wired(self):
+        ink = self.ink
+        body = lambda name: ink[ink.index(f"  function {name}("):ink.index("\n  }\n", ink.index(f"  function {name}("))]
+        for fn in ("EURO_PEN", "pickPrediction", "shouldSnapEnd", "splitStrokeByCapsule", "scheduleErasePaint"):
+            self.assertIn(fn, ink, fn)
+        erase_b = body("eraseAt")
+        paint_b = body("paintStaleTiles")
+        self.assertIn("splitStrokeByCapsule(", erase_b)
+        self.assertIn("scheduleErasePaint()", erase_b)
+        self.assertNotIn("ensureTiles", erase_b)
+        self.assertNotIn("getBoundingClientRect", erase_b)
+        self.assertNotIn("getBoundingClientRect", paint_b)
 
 
 if __name__ == "__main__":

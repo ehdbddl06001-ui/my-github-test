@@ -216,6 +216,9 @@ merge=medkos-state`) + `pipelines/merge_state.py`(union/최댓값)가 자동 병
   다점 예측(`TIP_AHEAD_MAX` 상한) · 저필압 끝점 튐 억제 ③ **부분 지우개** 기본(`splitStrokeByCircle` · 획 지우개 전환) + **쓱쓱 문질러 지우기**(`isScribble`, 기존 획 위에서만)
   ④ **올가미**(`lasso` · 선택 · 이동 · 크기 조절 · 색 변경 · 복제 · 삭제, 모두 단일 원자적 `histApply` `batch` 되돌리기) ⑤ 스마트 도형 확장(`detectShape` — 원/타원 · 사각형 ·
   삼각형 · 화살표 · 45° 직선) ⑥ **읽기 모드**(`hand`) · **종이 배경**(줄노트/모눈/점모눈/무지) · 확대율 배지(`zreset`) · 도구줄 아이콘(좁은 화면 1줄) · 키보드 단축키. 저장 형식(`doc.s`) 그대로.
+  **펜촉 추종 · 지우개 무지연(같은 날 · v53)** — ① 애플 펜슬 전용 저지연 필터(`EURO_PEN = [18, 0.35, 30]`)와 `euroStep` 역전/0 타임스탬프 방어 ② 예측 점 방향 정합 +
+  단일 점 3.5px 상한(`pickPrediction`) 및 `pointerup` 끝점 스냅 가드(`shouldSnapEnd`)로 끝점 당겨져 뭉개짐 제거 ③ 지우개 경로 단일 캡슐 분할(`splitStrokeByCapsule`) +
+  rAF 단위 더러운 타일만 재그리기(`scheduleErasePaint`, 드래그 중 DOM 측정 · `ensureTiles` 금지).
   회귀: `python pipelines/test_ink.py`.
 
 ## 두 칸 학습 — 🎯 약점 칸 · ⚖️ 기본 칸 (2026-11-29 사용자 결정)
