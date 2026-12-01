@@ -57,17 +57,17 @@ var MEDKOS_INK = (function () {
      넘긴다**. 그 손이 얹은 손바닥이었으면 펜을 대는 순간 넘긴 것을 되돌린다(UI.dropGesture). PAN_SLOP 넘게 움직여야 넘기기가 시작되고,
      PAN_UNDO = 펜을 대기 직전에 끝난 작은 넘김도 되돌리는 범위 [px, ms]. */
   const PAIR_MS = 350, PALM_AFTER_PEN = 900, PALM_JUMP = 1.35, PALM_HOP = 90, ZOOM_DEAD = 0.12, PAN_SLOP = 6, PAN_UNDO = [120, 700];
-  /* 필기감(2026-11-23 · v53 굿노트급 펜촉 추종 · 끝점 뭉개짐 해소)
-     PT_GAP     받는 점 사이의 최소 간격을 **화면 px** 로 — 배율과 무관하게 같은 촘촘함
-     TIP_*, PRED_* 예측 점은 진행 방향이 맞을 때만 최대 PRED_MAX(3.5 px)까지 한 점만 그려 꺾임/끝점 튐을 막는다
-     TAPER_*    획의 들머리 · 꼬리를 가늘게(닿고 떨어지는 모양) — 「색 · 굵기 ▸ 획 끝 가늘게」로 끈다 */
-  const PT_GAP = 0.9, TIP_AHEAD_MS = 6, TIP_AHEAD_MAX = 7, PRED_MAX = 3.5, TAPER_MIN = 0.55;
+  /* 필기감(2026-11-23 · v54 초저지연 펜 엔진 · 배치 1회 드로잉 · 곡선형 하드웨어 예측)
+     PT_GAP          받는 점 사이의 최소 간격을 **화면 px** 로 — 배율과 무관하게 같은 촘촘함
+     PRED_*          방향 정합성을 만족하는 하드웨어 예측 점을 최대 PRED_CHAIN_MAX(16 px)까지 곡선으로 잇는다
+     TAPER_*         획의 들머리 · 꼬리를 가늘게(닿고 떨어지는 모양) — 「색 · 굵기 ▸ 획 끝 가늘게」로 끈다 */
+  const PT_GAP = 0.9, TIP_AHEAD_MS = 14, TIP_AHEAD_MAX = 7, PRED_MAX = 3.5, PRED_CHAIN_MAX = 16, TAPER_MIN = 0.55;
   // 끌린 꼬리 다듬기(2026-11-24) — 압력이 획 중앙값의 HOOK_PR 배 아래인 양 끝 구간을 화면 HOOK_MAX px 까지 잘라 낸다. BAR_LAZY ms = 도구줄 갱신 미루기
   const HOOK_PR = 0.3, HOOK_MAX = 14, HOOK_MIN = 2, BAR_LAZY = 250, RC_KEEP = 1500;
   const MARGIN_W = 352;                                         // 코넬 여백(정리본 오른쪽 줄노트) — 종이 820 + 352 ≈ 전체의 30 %
   const LASER_MS = 2500;                                        // 레이저 포인터가 사라지는 시간
   const EURO = [4, 0.06, 10];                                   // 기본 1-Euro 파라미터(기존 시험 호환)
-  const EURO_PEN = [18, 0.35, 30];                              // 애플 펜슬 전용 저지연 1-Euro — 작은 한글 획 · 빠른 회전에서 펜촉 따라붙기 개선
+  const EURO_PEN = [30, 0.8, 45];                               // 애플 펜슬 초저지연 1-Euro(v54: <0.25 px 지연 · 미세 떨림만 감쇠)
 
   /* ───────── 순수 함수: 획 압축 · 병합 ───────── */
   // pts = [x, y, p, x, y, p, …] (논리 px · 압력 0~1) → 정수 차분 배열(좌표 ×10 · 압력 ×31)
@@ -631,6 +631,39 @@ var MEDKOS_INK = (function () {
     }
     return dist > maxDist ? [tip[0] + dx * maxDist / dist, tip[1] + dy * maxDist / dist] : [cand[0], cand[1]];
   }
+  // 곡선형 하드웨어 예측 체인(v54) — Apple Pencil getPredictedEvents() 최대 3점을 누적 길이(maxTotal)와
+  // 방향 정합성 안에서 이어 펜촉 추종 지연을 상쇄한다. 저필압 리프트오프(lastPress < minPress)에서는 즉시 끈다.
+  function pickPredictedChain(pts, tip, cands, ox, oy, maxTotal, minPress, lastPress) {
+    if (!tip || !Array.isArray(cands) || !cands.length || !(maxTotal > 0)) return [];
+    if (lastPress != null && lastPress >= 0 && lastPress < (minPress || 0)) return [];
+    let vx = 0, vy = 0, hasDir = false;
+    const n = pts ? pts.length : 0;
+    if (n >= 3) {
+      const k = n >= 6 ? n - 6 : 0;
+      vx = tip[0] - (pts[k] + (ox || 0)); vy = tip[1] - (pts[k + 1] + (oy || 0));
+      const L = Math.hypot(vx, vy);
+      if (L > 0.4) { vx /= L; vy /= L; hasDir = true; }
+    }
+    const out = [];
+    let px = tip[0], py = tip[1], used = 0;
+    for (let i = 0; i < cands.length && out.length < 3; i++) {
+      const c = cands[i];
+      if (!c) continue;
+      const dx = c[0] - px, dy = c[1] - py, dist = Math.hypot(dx, dy);
+      if (!(dist > 0.3)) continue;
+      const ux = dx / dist, uy = dy / dist;
+      if (hasDir && vx * ux + vy * uy < (out.length ? 0.75 : 0.72)) break;
+      const rem = maxTotal - used;
+      if (rem <= 0.25) break;
+      if (dist >= rem) {
+        out.push([px + ux * rem, py + uy * rem]);
+        break;
+      }
+      out.push([c[0], c[1]]);
+      px = c[0]; py = c[1]; vx = ux; vy = uy; hasDir = true; used += dist;
+    }
+    return out;
+  }
   // pointerup 끝점 스냅 가드 — 저필압 리프트오프 · 급꺾임 · 과대 점프(당겨져 뭉개짐)를 차단한다.
   function shouldSnapEnd(pts, rp, nx, ny, maxSnap, minDist) {
     const n = (pts || []).length / 3;
@@ -743,8 +776,8 @@ var MEDKOS_INK = (function () {
 
   const core = { W, pack, unpack, mergeDocs, sameDoc, emptyDoc, normDoc, countStrokes, seal, unseal, loginKey, snapOf, snapStale, changedParts, sigOf,
                  euroNew, euroStep, curveSamples, strokeSamples, ribbon, polyTurn, evenStroke, straightenH, hookTrim, loopShape, taperWs, histApply,
-                 penPressure, rdp, detectShape, splitStrokeByCircle, splitStrokeByCapsule, segsNear, pickPrediction, shouldSnapEnd,
-                 pointInPoly, strokesInLasso, transformPts, isScribble, COLORS, HLS, EURO, EURO_PEN, PRED_MAX };
+                 penPressure, rdp, detectShape, splitStrokeByCircle, splitStrokeByCapsule, segsNear, pickPrediction, pickPredictedChain, shouldSnapEnd,
+                 pointInPoly, strokesInLasso, transformPts, isScribble, COLORS, HLS, EURO, EURO_PEN, PRED_MAX, PRED_CHAIN_MAX };
   if (typeof document === "undefined") return core;          // node 시험 — 아래는 화면이 있을 때만
 
   /* ───────── 기기 저장소(IndexedDB · 없으면 메모리) ───────── */
@@ -890,7 +923,7 @@ var MEDKOS_INK = (function () {
     htiles: new Map(),          // 형광펜 조각(펜 조각 아래 · 곱하기 섞기) — 엔진 2 에서만
     rc: null,                   // 쓰는 동안 쓰는 자리 값(필기 층 · 화면의 위치와 배율) — 한 번 재서 스크롤 · 배치가 바뀔 때까지 쓴다
     tip: null,                  // 덧층에 그려 둔 잠깐 것(펜 끝 · 지우개 원 · 직선 미리보기)의 자리 — 다음에 그 네모만 지운다
-    active: null, actBox: null, // 쓰는 중 현재 획 전용 덧층 — 기존 타일을 다시 그리지 않게 분리
+    active: null, actBox: null, actCtx: null, liveCtx2d: null, // 쓰는 중 현재 획 전용 덧층 — 기존 타일을 다시 그리지 않게 분리
     sel: null, selHide: null, selBar: null,
     eraseOrig: {}, eraseAdded: new Set(), eraseRaf: 0,
     laser: [], laserRaf: 0, hasHl: false, hasM: false,
@@ -1210,6 +1243,8 @@ var MEDKOS_INK = (function () {
     UI.scroll = el.querySelector(".ink-scroll"); UI.fit = el.querySelector(".ink-fit"); UI.sheet = el.querySelector(".ink-sheet");
     UI.content = el.querySelector(".ink-content"); UI.layer = el.querySelector(".ink-layer");
     UI.active = el.querySelector(".ink-active"); UI.live = el.querySelector(".ink-live"); UI.selBar = el.querySelector(".ink-selbar");
+    const get2d = (c) => (c && (c.getContext("2d", { desynchronized: true }) || c.getContext("2d"))) || null;
+    UI.actCtx = get2d(UI.active); UI.liveCtx2d = get2d(UI.live);
     UI.pal = el.querySelector('[data-pop="pal"]'); UI.menu = el.querySelector('[data-pop="menu"]');
     // 형광펜 조각은 펜 조각 아래의 따로 된 층에 두고 곱하기로 섞는다(CSS mix-blend-mode) — 진하게 덧칠해도 아래 검은 글자가 그대로 보인다
     UI.hlLayer = document.createElement("div");
@@ -1847,11 +1882,9 @@ var MEDKOS_INK = (function () {
     return UI.rc;
   }
   function activeCtx() {
-    const c = UI.active, ctx = c.getContext("2d"), m = measure();
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.save();
-    ctx.beginPath(); ctx.rect(m.cx, m.cy, m.cw, m.ch); ctx.clip();
+    const ctx = UI.actCtx || UI.active.getContext("2d"), m = measure();
     ctx.setTransform(m.d * m.s, 0, 0, m.d * m.s, m.d * m.ox, m.d * m.oy);
+    ctx.globalAlpha = 1;
     return ctx;
   }
   function actRect(x0, y0, x1, y1, pad) {
@@ -1864,7 +1897,7 @@ var MEDKOS_INK = (function () {
   function clearActive() {
     const c = UI.active;
     if (!c) return;
-    const ctx = c.getContext("2d");
+    const ctx = UI.actCtx || c.getContext("2d");
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     if (UI.actBox) ctx.clearRect(UI.actBox[0], UI.actBox[1], UI.actBox[2] - UI.actBox[0], UI.actBox[3] - UI.actBox[1]);
     else ctx.clearRect(0, 0, c.width, c.height);
@@ -1872,14 +1905,13 @@ var MEDKOS_INK = (function () {
   }
   // 덧층 그리기 판. 엔진 2 는 화면 한 장을 통째로 지우지 않고 **앞에 그린 네모(UI.tip)만** 지운다.
   function liveCtx() {
-    const c = UI.live, ctx = c.getContext("2d"), m = measure();
+    const c = UI.live, ctx = UI.liveCtx2d || c.getContext("2d"), m = measure();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     if (eng2() && UI.tip) ctx.clearRect(UI.tip[0], UI.tip[1], UI.tip[2] - UI.tip[0], UI.tip[3] - UI.tip[1]);
     else ctx.clearRect(0, 0, c.width, c.height);
     UI.tip = null;
-    ctx.save();
-    ctx.beginPath(); ctx.rect(m.cx, m.cy, m.cw, m.ch); ctx.clip();   // 도구 막대 위로 번지지 않게
     ctx.setTransform(m.d * m.s, 0, 0, m.d * m.s, m.d * m.ox, m.d * m.oy);
+    ctx.globalAlpha = 1;
     return ctx;
   }
   // 덧층에 방금 그린 것의 자리(종이 좌표 네모 + 여유)를 적어 둔다 — 다음 liveCtx 가 이 네모만 지운다
@@ -1891,7 +1923,7 @@ var MEDKOS_INK = (function () {
     UI.tip = u ? [Math.min(u[0], r[0]), Math.min(u[1], r[1]), Math.max(u[2], r[2]), Math.max(u[3], r[3])] : r;
   }
   function clearLive() {
-    const c = UI.live, ctx = c.getContext("2d");
+    const c = UI.live, ctx = UI.liveCtx2d || c.getContext("2d");
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, c.width, c.height);
     UI.tip = null;
     c.classList.remove("mul");
@@ -2028,6 +2060,7 @@ var MEDKOS_INK = (function () {
       const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
       const evList = evs.length ? evs : [e];
       const erMin = a.erase ? eraseR() * 0.35 : 0;
+      const batch = eng2() && !a.st.t && !a.erase && !a.lasso && !a.laser && !a.line && !a.shape ? [] : null;
       evList.forEach((ev, idx) => {
         if (a.lasso) {
           const q = pt(ev), n = a.pts.length;
@@ -2055,7 +2088,8 @@ var MEDKOS_INK = (function () {
         const k = a.pts.length / 3;
         if (!a.st.t && k >= 3) {                                   // 가운데 → 가운데, 앞 점이 당김점
           const mx = (lx + x) / 2 + a.ox, my = (ly + y) / 2 + a.oy, mw = liveW(a, (a.ws[k - 2] + a.ws[k - 1]) / 2, (a.tl[k - 2] + a.tl[k - 1]) / 2);
-          inkPiece(a.st, a.mx, a.my, lx + a.ox, ly + a.oy, mx, my, a.mw, mw);
+          if (batch) batch.push([a.mx, a.my, lx + a.ox, ly + a.oy, mx, my, a.mw, mw]);
+          else inkPiece(a.st, a.mx, a.my, lx + a.ox, ly + a.oy, mx, my, a.mw, mw);
           a.mx = mx; a.my = my; a.mw = mw;
         }
         // 멈춰 있으면 직선 · 도형으로 — 2.5 넘게 움직일 때마다 시계를 다시 건다
@@ -2064,21 +2098,25 @@ var MEDKOS_INK = (function () {
           clearTimeout(a.hold); a.hold = setTimeout(() => holdToLine(a), 480);
         }
       });
+      if (batch && batch.length) drawActiveBatch(a.st, batch);
       if (a.lasso) { drawLasso(a.pts); return; }
       if (a.laser) return;                                         // 레이저는 제 그리기 고리(laserLoop)가 그린다
-      // 예측 점(iPadOS Safari 등 지원하는 곳) — 펜 끝을 조금 앞서 그려 화면이 펜을 따라오는 것처럼 보이게 한다. 다음 입력 때 지워진다.
-      // 「펜을 늦게 따라온다」(2026-11-23) — 조각에 굳히는 선은 떨림 보정을 거쳐 펜보다 조금 뒤에 있다. 덧층의 펜 끝은 **거르지 않은 지금 자리**(a.tip)
-      // 까지 잇고, 그 앞은 예측 점으로 — 예측 점을 주지 않는 기기에서는 빠르기 × 10 ms 만큼만 앞을 그린다. 덧층은 다음 입력 때 지워지므로 떨림이 남지 않는다.
+      // 예측 점(iPadOS Safari 등 지원하는 곳) — 커밋 점(a.pts)은 건드리지 않고, 덧층(UI.live)에만 곡선형 하드웨어 예측을 최대 16px 그려 체감 지연을 상쇄
       a.pred = null; a.preds = null;
       a.tip = a.f && !a.erase && !a.line && !a.shape ? pt(e) : null;
-      if (a.tip && typeof e.getPredictedEvents === "function") {
-        const pv = e.getPredictedEvents();
-        if (pv && pv.length) a.pred = pickPrediction(a.pts, a.tip, pt(pv[0]), a.ox, a.oy, PRED_MAX / measure().s);
-      }
-      if (a.tip && !a.pred) {
-        const v = Math.hypot(a.f.vx, a.f.vy), ahead = Math.min(PRED_MAX, v * TIP_AHEAD_MS / 1000), s = measure().s;
-        if (v > 120 && ahead > 0.5) {
-          a.pred = pickPrediction(a.pts, a.tip, [a.tip[0] + a.f.vx / v * ahead / s, a.tip[1] + a.f.vy / v * ahead / s], a.ox, a.oy, PRED_MAX / s);
+      if (a.tip) {
+        const v = Math.hypot(a.f.vx, a.f.vy), s = measure().s, lastP = a.rp.length ? a.rp[a.rp.length - 1] : -1;
+        const predLim = Math.min(PRED_CHAIN_MAX, Math.max(4.5, v * 0.022)) / s;
+        if (typeof e.getPredictedEvents === "function") {
+          const pv = e.getPredictedEvents();
+          if (pv && pv.length) {
+            const chain = pickPredictedChain(a.pts, a.tip, pv.slice(0, 3).map(pt), a.ox, a.oy, predLim, 0.12, lastP);
+            if (chain.length) { a.preds = chain; a.pred = chain[chain.length - 1]; }
+          }
+        }
+        if (!a.pred && v > 100 && !(lastP >= 0 && lastP < 0.12)) {
+          const ahead = Math.min(PRED_CHAIN_MAX * 0.5, v * TIP_AHEAD_MS / 1000);
+          a.pred = pickPrediction(a.pts, a.tip, [a.tip[0] + a.f.vx / v * ahead / s, a.tip[1] + a.f.vy / v * ahead / s], a.ox, a.oy, predLim);
         }
       }
       if (a.erase) drawEraser(pt(e)); else drawLive(a);
@@ -2177,7 +2215,6 @@ var MEDKOS_INK = (function () {
       ctx.globalAlpha = 1; ctx.strokeStyle = ctx.fillStyle = st.c; ctx.lineCap = "round"; ctx.lineJoin = "round";
       if (flat) { ctx.lineWidth = wa; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.quadraticCurveTo(cx, cy, bx, by); ctx.stroke(); }
       else if (shapes) fillShapes(ctx, shapes);
-      ctx.restore();
       actRect(x0, y0, x1, y1, 2);
       return;
     }
@@ -2189,6 +2226,36 @@ var MEDKOS_INK = (function () {
       else if (shapes) fillShapes(ctx, shapes);
       else piece(ctx, ax, ay, cx, cy, bx, by, wa, wb);
     });
+  }
+  // 프레임 내 coalesced 조각들을 단 한 번의 stroke/fill 호출로 활성 층에 그린다(v54)
+  function drawActiveBatch(st, batch) {
+    if (!batch || !batch.length) return;
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, maxW = 0, flat = true;
+    const w0 = batch[0][6];
+    for (let i = 0; i < batch.length; i++) {
+      const s = batch[i];
+      if (s[6] !== w0 || s[7] !== w0) flat = false;
+      x0 = Math.min(x0, s[0], s[2], s[4]); y0 = Math.min(y0, s[1], s[3], s[5]);
+      x1 = Math.max(x1, s[0], s[2], s[4]); y1 = Math.max(y1, s[1], s[3], s[5]);
+      if (s[6] > maxW) maxW = s[6];
+      if (s[7] > maxW) maxW = s[7];
+    }
+    const ctx = activeCtx();
+    ctx.strokeStyle = ctx.fillStyle = st.c; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    if (flat) {
+      ctx.lineWidth = w0;
+      ctx.beginPath(); ctx.moveTo(batch[0][0], batch[0][1]);
+      for (let i = 0; i < batch.length; i++) ctx.quadraticCurveTo(batch[i][2], batch[i][3], batch[i][4], batch[i][5]);
+      ctx.stroke();
+    } else {
+      const smp = [batch[0][0], batch[0][1], batch[0][6]], step = ribbonStep();
+      for (let i = 0; i < batch.length; i++) {
+        const s = batch[i];
+        curveSamples(smp, s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7], step);
+      }
+      fillShapes(ctx, ribbon(smp));
+    }
+    actRect(x0, y0, x1, y1, maxW + 3);
   }
   /* 두 손가락 확대 · 축소(2026-11-15 「축소 · 확대를 하면 좋겠다」). 오므리고 벌리는 동안은 종이를 통째로 늘여 보이고(빠르다),
      손을 떼면 그 배율로 다시 배치해 글자와 필기를 선명하게 그린다. 두 손가락을 같이 끌면 넘기기도 된다. 펜을 쓰는 중 · 쓴 직후에는
@@ -2466,7 +2533,7 @@ var MEDKOS_INK = (function () {
       ctx.stroke();
       tipRect(x0, y0, x1, y1, st.w);
     } else if (a.line) {
-      if (a.ex == null) { ctx.restore(); return; }
+      if (a.ex == null) return;
       const z = snapLine(a);
       ctx.globalAlpha = st.t ? 0.32 : 1; ctx.lineCap = st.t ? "butt" : "round"; ctx.lineWidth = st.t ? st.w : penW(st.w, 0.5);
       ctx.beginPath(); ctx.moveTo(a.pts[0] + a.ox, a.pts[1] + a.oy); ctx.lineTo(z[0] + a.ox, z[1] + a.oy); ctx.stroke();
@@ -2485,7 +2552,17 @@ var MEDKOS_INK = (function () {
       ctx.globalAlpha = 1; ctx.lineCap = "round"; ctx.lineWidth = w;
       ctx.beginPath(); ctx.moveTo(a.mx, a.my); ctx.lineTo(tx, ty);
       if (a.tip) ctx.lineTo(a.tip[0], a.tip[1]);                 // 거르지 않은 지금 펜 자리까지 — 선이 펜 끝에 붙어 보인다
-      if (a.preds && a.preds.length) a.preds.forEach((q) => ctx.lineTo(q[0], q[1]));
+      if (a.preds && a.preds.length) {
+        if (a.preds.length === 1) ctx.lineTo(a.preds[0][0], a.preds[0][1]);
+        else {
+          for (let i = 0; i < a.preds.length - 1; i++) {
+            const p0 = a.preds[i], p1 = a.preds[i + 1];
+            ctx.quadraticCurveTo(p0[0], p0[1], (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2);
+          }
+          const last = a.preds[a.preds.length - 1];
+          ctx.lineTo(last[0], last[1]);
+        }
+      }
       else if (a.pred) ctx.lineTo(a.pred[0], a.pred[1]);         // 예측 점까지 미리 — 다음 입력 때 이 네모만 지우고 진짜 점으로 다시 그린다
       ctx.stroke();
       tipRect(Math.min(a.mx, tx), Math.min(a.my, ty), Math.max(a.mx, tx), Math.max(a.my, ty), w);
@@ -2495,7 +2572,6 @@ var MEDKOS_INK = (function () {
         a.preds.forEach((q) => { tipRect(px, py, q[0], q[1], w); px = q[0]; py = q[1]; });
       } else if (a.pred) tipRect(a.tip ? a.tip[0] : tx, a.tip ? a.tip[1] : ty, a.pred[0], a.pred[1], w);
     }
-    ctx.restore();
   }
   /* 레이저 포인터 — 저장하지 않는다. 긋는 동안 붉은 자취가 보이고, 떼면 2.5초에 걸쳐 사라진다(설명하며 짚을 때 · 화면을 같이 볼 때). */
   function drawLaser() {
@@ -2512,7 +2588,6 @@ var MEDKOS_INK = (function () {
       ctx.globalAlpha = 0.95 * fade; ctx.strokeStyle = "#ff3b30"; ctx.lineWidth = 3; ctx.stroke();       // 심
       tipRect(x0, y0, x1, y1, 10);
     });
-    ctx.restore();
     return UI.laser.length;
   }
   function laserLoop() {
@@ -2611,7 +2686,6 @@ var MEDKOS_INK = (function () {
     ctx.fillStyle = UI.tool.hlOnly ? "rgba(245,197,24,.22)" : "rgba(120,130,145,.18)"; ctx.fill();      // 형광펜만 지우는 중이면 노란 기
     ctx.lineWidth = 1 / (UI.s || 1); ctx.strokeStyle = "rgba(60,70,85,.8)"; ctx.stroke();
     tipRect(p[0] - R, p[1] - R, p[0] + R, p[1] + R, 1);
-    ctx.restore();
   }
   function paintStaleTiles() {
     UI.eraseRaf = 0;
@@ -2620,6 +2694,24 @@ var MEDKOS_INK = (function () {
   }
   function scheduleErasePaint() {
     if (!UI.eraseRaf) UI.eraseRaf = requestAnimationFrame(paintStaleTiles);
+  }
+  // 드래그 중에는 타일 전체를 다시 그리지 않고 destination-out 으로 지우개 경로만 O(1) 천공 — 떼는 순간(flushErase) 벡터로 깨끗이 재그린다.
+  function punchErase(ax, ay, bx, by, R, hlOnly) {
+    const TL = UI.TL, pad = R + 3;
+    const x0 = Math.min(ax, bx) - pad, x1 = Math.max(ax, bx) + pad, y0 = Math.min(ay, by) - pad, y1 = Math.max(ay, by) + pad;
+    const tx = bx === ax && by === ay ? bx + 0.01 : bx;
+    const punchMap = (map) => map.forEach((t) => {
+      if (t.ix * TL > x1 || (t.ix + 1) * TL < x0 || t.iy * TL > y1 || (t.iy + 1) * TL < y0) return;
+      const ctx = tileCtx(t);
+      ctx.save();
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.globalAlpha = 1; ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.lineWidth = R * 2;
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(tx, by); ctx.stroke();
+      ctx.restore();
+    });
+    if (useHl()) punchMap(UI.htiles);
+    if (!hlOnly) punchMap(UI.tiles);
   }
   function eraseAt(p) {
     const R = eraseR(), hlOnly = UI.tool.hlOnly, from = UI.erasePrev || p;
@@ -2665,12 +2757,16 @@ var MEDKOS_INK = (function () {
         }
       }
     });
-    if (hit) scheduleErasePaint();
+    if (hit) {
+      if (part && (!hlOnly || useHl())) punchErase(from[0], from[1], p[0], p[1], R, hlOnly);
+      else scheduleErasePaint();
+    }
   }
   function flushErase() {
     UI.erasePrev = null;
-    if (UI.eraseRaf) { cancelAnimationFrame(UI.eraseRaf); paintStaleTiles(); }
+    if (UI.eraseRaf) { cancelAnimationFrame(UI.eraseRaf); UI.eraseRaf = 0; }
     if (!UI.erased) { UI.eraseOrig = {}; UI.eraseAdded = new Set(); return; }
+    paintStaleTiles();
     UI.erased = false;
     const ops = [];
     Object.keys(UI.eraseOrig).forEach((sid) => ops.push({ put: UI.eraseOrig[sid], was: sid }));
@@ -2707,7 +2803,6 @@ var MEDKOS_INK = (function () {
     ctx.globalAlpha = 0.08; ctx.closePath(); ctx.fill();
     ctx.setLineDash([]);
     tipRect(x0, y0, x1, y1, 4);
-    ctx.restore();
   }
   function drawSelection() {
     if (!UI.sel || !UI.sel.ids.length) return;
@@ -2718,7 +2813,6 @@ var MEDKOS_INK = (function () {
     ctx.setLineDash([]);
     ctx.beginPath(); ctx.arc(b[2] + pad, b[3] + pad, 6 / (UI.s || 1), 0, 6.3); ctx.fill();
     tipRect(b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad, 10);
-    ctx.restore();
   }
   function drawSelectionPreview(a) {
     const b0 = a.box0, cx = b0[0], cy = b0[1], dx = a.dx, dy = a.dy, sx = a.sx, sy = a.sy;
@@ -2737,7 +2831,6 @@ var MEDKOS_INK = (function () {
         const fake = { c: st.c, w: st.t ? st.w : clampW(st.w * sx), t: st.t, pts: pts2, ws: st.ws ? st.ws.map((w) => w * sx) : null, even: st.even };
         drawStroke(actx, fake, 0, 0);
       });
-      actx.restore();
       if (ax0 < 1e8) actRect(ax0, ay0, ax1, ay1, 28);
     }
     const nx0 = cx + dx, ny0 = cy + dy, nx1 = cx + (b0[2] - cx) * sx + dx, ny1 = cy + (b0[3] - cy) * sy + dy;
@@ -2747,7 +2840,6 @@ var MEDKOS_INK = (function () {
     ctx.strokeRect(nx0 - pad, ny0 - pad, nx1 - nx0 + pad * 2, ny1 - ny0 + pad * 2);
     ctx.setLineDash([]);
     tipRect(nx0 - pad, ny0 - pad, nx1 + pad, ny1 + pad, 10);
-    ctx.restore();
   }
   function showSelBar() {
     if (!UI.selBar || !UI.sel || !UI.sel.ids.length) return;

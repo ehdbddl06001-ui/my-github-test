@@ -838,6 +838,29 @@ class GoodNotesCore(unittest.TestCase):
         self.assertIsNone(out["miss"])
         self.assertEqual(out["tap"], [[0, 0, 0.5, 40, 0, 0.5], [60, 0, 0.5, 100, 0, 0.5]])
 
+    def test_v54_euro_pen_subquarter_pixel_lag(self):
+        out = run_node(CORE % (
+            "const E=I.EURO_PEN,dt=1000/240;let f=I.euroNew(E[0],E[1],E[2]),t=0,maxLag=0,miss=1e9;"
+            "I.euroStep(f,0,0,0);"
+            "for(let i=1;i<=22;i++){t+=dt;const x=i<=11?14*i/11:14,y=i<=11?0:14*(i-11)/11;"
+            "const p=I.euroStep(f,x,y,t);maxLag=Math.max(maxLag,Math.hypot(x-p[0],y-p[1]));miss=Math.min(miss,Math.hypot(p[0]-14,p[1]));}"
+            "out.maxLag=maxLag;out.miss=miss"))
+        self.assertLess(out["maxLag"], 0.35)
+        self.assertLess(out["miss"], 0.25)
+
+    def test_predicted_chain_curves_and_stops_on_corners_or_liftoff(self):
+        out = run_node(CORE % (
+            "const pts=[0,0,.5, 10,0,.5];"
+            "out.arc=I.pickPredictedChain(pts,[15,0],[[20,1],[25,3.5],[30,7]],0,0,16,0.12,0.4);"
+            "out.clamped=I.pickPredictedChain(pts,[15,0],[[25,0],[35,0],[45,0]],0,0,12,0.12,0.4);"
+            "out.corner=I.pickPredictedChain(pts,[15,0],[[20,0],[20,10]],0,0,16,0.12,0.4);"
+            "out.liftoff=I.pickPredictedChain(pts,[15,0],[[20,0],[25,0]],0,0,16,0.12,0.08)"))
+        self.assertEqual(len(out["arc"]), 3)
+        self.assertEqual(len(out["clamped"]), 2)
+        self.assertEqual([round(v, 2) for v in out["clamped"][-1]], [27.0, 0.0])
+        self.assertEqual(out["corner"], [[20, 0]])
+        self.assertEqual(out["liftoff"], [])
+
 
 class GoodNotesV52(unittest.TestCase):
     """필기 v52(2026-12-01) — 활성 층 · O(1) 찍기 · 올가미 · 읽기 모드 · 부분 지우개 · 종이 템플릿 연결."""
@@ -886,6 +909,22 @@ class GoodNotesV53(unittest.TestCase):
         self.assertNotIn("ensureTiles", erase_b)
         self.assertNotIn("getBoundingClientRect", erase_b)
         self.assertNotIn("getBoundingClientRect", paint_b)
+
+
+class GoodNotesV54(unittest.TestCase):
+    """필기 v54(2026-12-01) — 배치 1회 드로잉 · clip 제거 · 곡선 하드웨어 예측 · destination-out 즉시 지우개."""
+
+    def setUp(self):
+        self.ink = (DOCS / "ink.js").read_text(encoding="utf-8")
+
+    def test_v54_batched_active_draw_no_clip_and_punch_erase(self):
+        ink = self.ink
+        body = lambda name: ink[ink.index(f"  function {name}("):ink.index("\n  }\n", ink.index(f"  function {name}("))]
+        for fn in ("drawActiveBatch", "pickPredictedChain", "punchErase"):
+            self.assertIn(fn, ink, fn)
+        self.assertNotIn("ctx.clip(", body("activeCtx"))
+        self.assertNotIn("ctx.clip(", body("liveCtx"))
+        self.assertIn('"destination-out"', body("punchErase"))
 
 
 if __name__ == "__main__":

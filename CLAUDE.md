@@ -219,6 +219,8 @@ merge=medkos-state`) + `pipelines/merge_state.py`(union/최댓값)가 자동 병
   **펜촉 추종 · 지우개 무지연(같은 날 · v53)** — ① 애플 펜슬 전용 저지연 필터(`EURO_PEN = [18, 0.35, 30]`)와 `euroStep` 역전/0 타임스탬프 방어 ② 예측 점 방향 정합 +
   단일 점 3.5px 상한(`pickPrediction`) 및 `pointerup` 끝점 스냅 가드(`shouldSnapEnd`)로 끝점 당겨져 뭉개짐 제거 ③ 지우개 경로 단일 캡슐 분할(`splitStrokeByCapsule`) +
   rAF 단위 더러운 타일만 재그리기(`scheduleErasePaint`, 드래그 중 DOM 측정 · `ensureTiles` 금지).
+  **초저지연 배치 엔진 · 즉시 지우개(같은 날 · v54)** — ① coalesced 포인트를 프레임당 1회 `drawActiveBatch`(볼펜 단일 `stroke` · 만년필 단일 `ribbon fill`)로 통합하고
+  `activeCtx`/`liveCtx`의 2D 컨텍스트 캐시(`desynchronized`) 및 매 프레임 `ctx.clip()` 제거 ② `EURO_PEN = [30, 0.8, 45]`(<0.25 px 지연) + 방향 정합 곡선형 다점 예측(`pickPredictedChain`, 최대 16 px · 저필압 자동 해제) ③ 드래그 중 `punchErase`(`destination-out` O(1) 즉시 천공) + `flushErase`에서 1회 벡터 확정.
   회귀: `python pipelines/test_ink.py`.
 
 ## 두 칸 학습 — 🎯 약점 칸 · ⚖️ 기본 칸 (2026-11-29 사용자 결정)
