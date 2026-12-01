@@ -5,13 +5,13 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4505,
+  "total": 4521,
   "byType": {
    "kmle": 2048,
    "usmle": 300,
    "paper": 1011,
+   "imaging": 873,
    "concept": 272,
-   "imaging": 857,
    "ailab": 14,
    "basic": 3
   },
@@ -25,7 +25,7 @@ window.MEDKOS_INDEX = {
    "Neurology": 156,
    "Pathology": 155,
    "Rheumatology": 155,
-   "순환기": 149,
+   "순환기": 151,
    "Orthopedics": 142,
    "Endocrinology": 141,
    "Hematology-Oncology": 138,
@@ -37,21 +37,21 @@ window.MEDKOS_INDEX = {
    "Surgery": 132,
    "Hematology": 129,
    "Laboratory Medicine": 106,
-   "산부인과": 101,
-   "호흡기": 53,
-   "소화기": 50,
-   "소아과": 44,
+   "산부인과": 103,
+   "호흡기": 55,
+   "소화기": 52,
+   "소아과": 45,
    "Physiology": 41,
+   "감염": 39,
    "응급·중환자": 39,
-   "감염": 38,
-   "혈액·종양": 38,
-   "내분비": 37,
+   "혈액·종양": 39,
+   "내분비": 38,
+   "신장·비뇨기": 38,
    "신경": 37,
-   "신장·비뇨기": 37,
    "병리·조직학": 34,
-   "외과": 33,
+   "외과": 34,
+   "피부과": 32,
    "Pharmacology": 31,
-   "피부과": 31,
    "예방의학·역학": 28,
    "Biochemistry": 26,
    "Microbiology": 25,
@@ -61,7 +61,7 @@ window.MEDKOS_INDEX = {
    "Internal Medicine": 20,
    "정신과": 20,
    "안과": 17,
-   "이비인후과": 14,
+   "이비인후과": 15,
    "영상의학": 13,
    "Emergency Medicine": 10,
    "Preventive Medicine": 10,
@@ -82,11 +82,11 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3188,
+   "high": 3204,
    "medium": 1313,
    "low": 4
   },
-  "tagCount": 5156
+  "tagCount": 5157
  },
  "docs": [
   {
@@ -612,6 +612,306 @@ window.MEDKOS_INDEX = {
    "path": "content/papers/2026/2026-12-01_paper-2026-1011_relationship_of_desmoglein_2_variants_and_clinical_phenotype.md",
    "snippet": "Title Relationship of desmoglein 2 variants and clinical phenotypes in arrhythmogenic cardiomyopathy Authors Wu Wenxiao, Chen Zhongli, Shi Anteng, Hu Yuxiao, Saguner Ardan M, Pinci Serena, Celeghin Rudy, Bauce Barbara, et al. Journal / DOI ",
    "text": "Cardiology scraped pubmed PubMed / Europace : European pacing, arrhythmias, and cardiac electrophysiology : journal of the working groups on cardiac pacing, arrhythmias, and cardiac cellular electrophysiology of the European Society of Cardiology Title Relationship of desmoglein 2 variants and clinical phenotypes in arrhythmogenic cardiomyopathy Authors Wu Wenxiao, Chen Zhongli, Shi Anteng, Hu Yuxiao, Saguner Ardan M, Pinci Serena, Celeghin Rudy, Bauce Barbara, et al. Journal / DOI Europace : European pacing, arrhythmias, and cardiac electrophysiology : journal of the working groups on cardiac pacing, arrhythmias, and cardiac cellular electrophysiology of the European Society of Cardiology · DOI: 10.1093/europace/euag339 · PMID: 43113543 https://pubmed.ncbi.nlm.nih.gov/43113543/ Abstract BACKGROUND: Desmoglein 2 (DSG2) related arrhythmogenic cardiomyopathy (DSG2 ACM) has a unique phenotypic profile, but variant specific genotype phenotype associations remain unclear. We aimed to explore phenotype associations across DSG2 variants. METHODS: This multicenter cohort included individuals with DSG2 ACM from China and Europe. Clinical, genetic, and outcome data were retrospectively collected and compared across variant groups. RESULTS: Of 208 participants, 157 carried missense and 51 truncating variants. Missense variants clustered in the extracellular domain, with cleavage site hotspots, whereas truncating variants were more evenly distributed. Clinical features were comparable, although truncating variant carriers exhibited worse right ventricular (RV) function at enrollment. Among single missense variant carriers, extracellular anchor (EA) domain variants were associated with milder RV structural involvement. Cleavage site variants were associated with higher malignant ventricular arrhythmia (MVA) risk than EA domain variants (HR, 3.61; 95% CI, 1.36 9.61; P=0.010). Propeptide region variants were associated with earlier MVA and end stage heart failure (ESHF) than extracellular domain variants (log rank P=0.001 and 0.028, respectively). Neither nonsense mediated decay nor splice site involvement was associated with outcomes among truncating variant carriers. Multiple truncating variants were associated with earlier diagnosis than multiple missense variants (HR, 3.85; 95% CI, 1.44 10.29; P=0.007). CONCLUSIONS: Overall outcomes were comparable between missense and truncating variant carriers. In single variant carriers, EA domain missense variants were associated with milder RV remodeling, whereas cleavage site and propeptide region missense variants were associated with higher MVA risk. Propeptide region missense variants were also associated with poorer ESHF free survival. In multiple variant carriers, truncating variants were associated with earlier diagnosis. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "imaging-2026-0874",
+   "type": "imaging",
+   "unit": "",
+   "topic": "내분비",
+   "subtopic": "내분비 — 세 가지 약에도 조절되지 않는 고혈압과 저칼륨혈증",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df",
+   "confidence": "high",
+   "date": "2026-12-01",
+   "path": "content/imaging/2026/imaging-2026-0874.md",
+   "snippet": "45세 남자가 혈압이 조절되지 않아 왔다. 5년 전부터 암로디핀, 올메사르탄, 히드로클로로티아지드를 최대 용량으로 꼬박꼬박 먹는다. 가끔 다리에 쥐가 나고 기운이 없다. 진통제나 감초를 먹지 않는다. 혈압 168/102 mmHg, 맥박 72회/분, 체질량지수 24 kg/m² 이다. 혈청 나트륨 143 mEq/L, 칼륨 2.9 mEq/L, 중탄산 30 mEq/L, 크레아티닌 0.9 mg/dL 이다. 소변 칼륨은 하루 48 mEq",
+   "text": "내분비 내분비 — 세 가지 약에도 조절되지 않는 고혈압과 저칼륨혈증 opendata kmle_style image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df 45세 남자가 혈압이 조절되지 않아 왔다. 5년 전부터 암로디핀, 올메사르탄, 히드로클로로티아지드를 최대 용량으로 꼬박꼬박 먹는다. 가끔 다리에 쥐가 나고 기운이 없다. 진통제나 감초를 먹지 않는다. 혈압 168/102 mmHg, 맥박 72회/분, 체질량지수 24 kg/m² 이다. 혈청 나트륨 143 mEq/L, 칼륨 2.9 mEq/L, 중탄산 30 mEq/L, 크레아티닌 0.9 mg/dL 이다. 소변 칼륨은 하루 48 mEq 이다. 공복혈당은 정상이고 신장 동맥 잡음은 들리지 않는다. 다음으로 시행할 검사로 가장 적절한 것은? A. 신장 동맥 도플러 초음파 B. 혈장 알도스테론/레닌 비 C. 부신 CT D. 24시간 소변 메타네프린 E. 1 mg 덱사메타손 억제 검사"
+  },
+  {
+   "id": "imaging-2026-0873",
+   "type": "imaging",
+   "unit": "",
+   "topic": "산부인과",
+   "subtopic": "부인과 — 월경이 드물고 털이 많아진 젊은 여성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df",
+   "confidence": "high",
+   "date": "2026-12-01",
+   "path": "content/imaging/2026/imaging-2026-0873.md",
+   "snippet": "23세 여자가 2년 전부터 월경이 두세 달에 한 번 있고 턱과 배꼽 아래에 굵은 털이 늘었다고 왔다. 얼굴에 여드름이 있다. 지금은 임신 계획이 없고 성관계는 한다. 체질량지수 27 kg/m², 혈압 118/74 mmHg 이다. 소변 임신검사는 음성이다. 혈청 총테스토스테론은 약간 높고 프로락틴·갑상샘자극호르몬·17 수산화프로게스테론은 정상이다. 공복혈당 94 mg/dL 이다. 질식 초음파에서 양쪽 난소에 2~9 mm 크기의 ",
+   "text": "산부인과 부인과 — 월경이 드물고 털이 많아진 젊은 여성 opendata kmle_style image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df 23세 여자가 2년 전부터 월경이 두세 달에 한 번 있고 턱과 배꼽 아래에 굵은 털이 늘었다고 왔다. 얼굴에 여드름이 있다. 지금은 임신 계획이 없고 성관계는 한다. 체질량지수 27 kg/m², 혈압 118/74 mmHg 이다. 소변 임신검사는 음성이다. 혈청 총테스토스테론은 약간 높고 프로락틴·갑상샘자극호르몬·17 수산화프로게스테론은 정상이다. 공복혈당 94 mg/dL 이다. 질식 초음파에서 양쪽 난소에 2~9 mm 크기의 난포가 각각 20개 넘게 보인다. 가장 적절한 치료는? A. 복강경 난소 천공술 B. 고용량 프로게스테론 지속 투여 C. 복합 경구피임약 투여 D. 클로미펜 투여 E. 레트로졸 투여"
+  },
+  {
+   "id": "imaging-2026-0872",
+   "type": "imaging",
+   "unit": "",
+   "topic": "산부인과",
+   "subtopic": "산과 — 분만 직후 질 출혈이 멈추지 않는 경산부",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df",
+   "confidence": "high",
+   "date": "2026-12-01",
+   "path": "content/imaging/2026/imaging-2026-0872.md",
+   "snippet": "34세 경산부가 임신 40주에 3.9 kg 의 아기를 질식분만했다. 진통은 14시간 걸렸고 옥시토신으로 유도했다. 태반은 분만 8분 뒤 완전한 모양으로 나왔다. 그 뒤 15분 동안 질에서 피가 계속 흘러 약 900 mL 가 나왔다. 혈압 104/66 mmHg, 맥박 112회/분이다. 배꼽 위로 만져지는 자궁은 물렁하고 크다. 질과 자궁경부에 찢어진 곳은 없다. 분만 전 혈색소 12.4 g/dL, 혈소판 210,000/mm³ 이",
+   "text": "산부인과 산과 — 분만 직후 질 출혈이 멈추지 않는 경산부 opendata kmle_style image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df 34세 경산부가 임신 40주에 3.9 kg 의 아기를 질식분만했다. 진통은 14시간 걸렸고 옥시토신으로 유도했다. 태반은 분만 8분 뒤 완전한 모양으로 나왔다. 그 뒤 15분 동안 질에서 피가 계속 흘러 약 900 mL 가 나왔다. 혈압 104/66 mmHg, 맥박 112회/분이다. 배꼽 위로 만져지는 자궁은 물렁하고 크다. 질과 자궁경부에 찢어진 곳은 없다. 분만 전 혈색소 12.4 g/dL, 혈소판 210,000/mm³ 이었다. 정맥로는 확보되어 있다. 가장 먼저 할 처치는? A. 신선동결혈장 수혈 B. 양손 자궁 마사지와 옥시토신 정맥 투여 C. 자궁동맥 색전술 D. 응급 자궁절제술 E. 자궁 내 풍선 압박"
+  },
+  {
+   "id": "imaging-2026-0871",
+   "type": "imaging",
+   "unit": "",
+   "topic": "호흡기",
+   "subtopic": "호흡기 — 해마다 두 번 이상 악화로 입원하는 COPD 환자의 흡입제",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df",
+   "confidence": "high",
+   "date": "2026-12-01",
+   "path": "content/imaging/2026/imaging-2026-0871.md",
+   "snippet": "69세 남자가 숨찬 증상으로 정기 진료를 받으러 왔다. 7년 전 만성폐쇄성폐질환을 진단받았고 1년 전부터 장기지속 베타2 작용제와 장기지속 무스카린 길항제 복합 흡입제를 매일 쓴다. 흡입 방법은 올바르고 약을 빠뜨리지 않는다. 지난 1년 동안 악화로 두 번 입원했다. 담배는 3년 전에 끊었다(40갑년). 혈압 132/78 mmHg, 맥박 84회/분, 실내 공기에서 산소포화도 93% 이다. 양쪽 폐에서 호흡음이 감소했고 쌕쌕거림",
+   "text": "호흡기 호흡기 — 해마다 두 번 이상 악화로 입원하는 COPD 환자의 흡입제 opendata kmle_style image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df 69세 남자가 숨찬 증상으로 정기 진료를 받으러 왔다. 7년 전 만성폐쇄성폐질환을 진단받았고 1년 전부터 장기지속 베타2 작용제와 장기지속 무스카린 길항제 복합 흡입제를 매일 쓴다. 흡입 방법은 올바르고 약을 빠뜨리지 않는다. 지난 1년 동안 악화로 두 번 입원했다. 담배는 3년 전에 끊었다(40갑년). 혈압 132/78 mmHg, 맥박 84회/분, 실내 공기에서 산소포화도 93% 이다. 양쪽 폐에서 호흡음이 감소했고 쌕쌕거림은 없다. 폐기능검사에서 기관지확장제 투여 후 FEV1/FVC 0.52, FEV1 은 예측치의 46% 이다. 혈중 호산구는 420/μL 이다. 흉부 X선에서 폐 과팽창 외에 이상은 없다. 가장 적절한 약물 조정은? A. 흡입 스테로이드 추가 B. 경구 프레드니솔론 매일 투여 C. 로플루밀라스트로 교체 D. 아지트로마이신 매일 투여 E. 흡입 스테로이드와 LABA 복합제로 교체"
+  },
+  {
+   "id": "imaging-2026-0870",
+   "type": "imaging",
+   "unit": "",
+   "topic": "신장·비뇨기",
+   "subtopic": "신장·비뇨 — 옆구리 덩이와 육안적 혈뇨",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ct",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df",
+   "confidence": "high",
+   "date": "2026-12-01",
+   "path": "content/imaging/2026/imaging-2026-0870.md",
+   "snippet": "49세 여자가 두 달 전부터 왼쪽 옆구리가 묵직하고 한 번 붉은 소변을 보았다고 왔다. 담배를 하루 한 갑씩 25년 피웠다. 혈압 138/86 mmHg, 체온 36.8 ℃ 이다. 왼쪽 옆구리에 단단한 덩이가 만져진다. 혈색소 11.2 g/dL, 크레아티닌 0.8 mg/dL, 혈청 칼슘 10.0 mg/dL 이다. 소변검사에서 적혈구가 고배율 시야당 20~30개이고 단백뇨는 없다. 소변 세포검사는 음성이다. 조영증강 복부 CT 동",
+   "text": "신장·비뇨기 신장·비뇨 — 옆구리 덩이와 육안적 혈뇨 opendata kmle_style ct image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df 49세 여자가 두 달 전부터 왼쪽 옆구리가 묵직하고 한 번 붉은 소변을 보았다고 왔다. 담배를 하루 한 갑씩 25년 피웠다. 혈압 138/86 mmHg, 체온 36.8 ℃ 이다. 왼쪽 옆구리에 단단한 덩이가 만져진다. 혈색소 11.2 g/dL, 크레아티닌 0.8 mg/dL, 혈청 칼슘 10.0 mg/dL 이다. 소변검사에서 적혈구가 고배율 시야당 20~30개이고 단백뇨는 없다. 소변 세포검사는 음성이다. 조영증강 복부 CT 동맥기의 한 단면은 그림과 같다. 가장 가능성이 높은 진단은? A. 복합 신장 낭종 B. 신우 요로상피암 C. 황색육아종성 신우신염 D. 신세포암 E. 혈관근지방종"
+  },
+  {
+   "id": "imaging-2026-0869",
+   "type": "imaging",
+   "unit": "",
+   "topic": "혈액·종양",
+   "subtopic": "혈액·종양 — 잇몸 출혈과 범혈구감소의 말초혈액도말",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "blood_smear",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df",
+   "confidence": "high",
+   "date": "2026-12-01",
+   "path": "content/imaging/2026/imaging-2026-0869.md",
+   "snippet": "52세 여자가 3주 전부터 쉽게 지치고 이를 닦을 때 잇몸에서 피가 나며 다리에 붉은 점이 생겼다고 왔다. 체온 38.1 ℃, 혈압 118/72 mmHg, 맥박 104회/분이다. 결막이 창백하고 양쪽 정강이에 점상출혈이 있다. 간과 비장은 만져지지 않는다. 혈색소 7.8 g/dL, 백혈구 3,100/mm³, 혈소판 18,000/mm³ 이다. 프로트롬빈 시간과 피브리노겐은 정상이다. 말초혈액도말에서 같은 모양의 세포가 백혈구의 ",
+   "text": "혈액·종양 혈액·종양 — 잇몸 출혈과 범혈구감소의 말초혈액도말 opendata kmle_style blood_smear image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df 52세 여자가 3주 전부터 쉽게 지치고 이를 닦을 때 잇몸에서 피가 나며 다리에 붉은 점이 생겼다고 왔다. 체온 38.1 ℃, 혈압 118/72 mmHg, 맥박 104회/분이다. 결막이 창백하고 양쪽 정강이에 점상출혈이 있다. 간과 비장은 만져지지 않는다. 혈색소 7.8 g/dL, 백혈구 3,100/mm³, 혈소판 18,000/mm³ 이다. 프로트롬빈 시간과 피브리노겐은 정상이다. 말초혈액도말에서 같은 모양의 세포가 백혈구의 32% 를 차지하며 그중 하나는 그림과 같다. 진단을 위해 다음으로 시행할 검사로 가장 적절한 것은? A. 골수 흡인·생검과 유세포분석 B. 혈청 비타민 B12 와 엽산 측정 C. 직접 항글로불린 검사 D. 복부 CT E. 엡스타인 바 바이러스 항체 검사"
+  },
+  {
+   "id": "imaging-2026-0868",
+   "type": "imaging",
+   "unit": "",
+   "topic": "감염",
+   "subtopic": "감염 — 열과 빠른 숨을 쉬는 세 살 아이",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "dx",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df",
+   "confidence": "high",
+   "date": "2026-12-01",
+   "path": "content/imaging/2026/imaging-2026-0868.md",
+   "snippet": "3세 남자아이가 사흘 전부터 열이 나고 기침을 하며 숨을 빨리 쉰다고 엄마와 함께 왔다. 잘 먹지는 못하지만 물은 마시고 소변도 본다. 예방접종은 나이에 맞게 모두 했다. 체온 38.9 ℃, 맥박 132회/분, 호흡 36회/분, 실내 공기에서 산소포화도 95% 이다. 가벼운 늑골하 함몰이 있고 오른쪽 아래 가슴에서 수포음이 들린다. 의식은 또렷하고 놀이에 반응한다. 백혈구 16,800/mm³(호중구 78%), C 반응단백 6.",
+   "text": "감염 감염 — 열과 빠른 숨을 쉬는 세 살 아이 opendata kmle_style dx image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df 3세 남자아이가 사흘 전부터 열이 나고 기침을 하며 숨을 빨리 쉰다고 엄마와 함께 왔다. 잘 먹지는 못하지만 물은 마시고 소변도 본다. 예방접종은 나이에 맞게 모두 했다. 체온 38.9 ℃, 맥박 132회/분, 호흡 36회/분, 실내 공기에서 산소포화도 95% 이다. 가벼운 늑골하 함몰이 있고 오른쪽 아래 가슴에서 수포음이 들린다. 의식은 또렷하고 놀이에 반응한다. 백혈구 16,800/mm³(호중구 78%), C 반응단백 6.4 mg/dL 이다. 흉부 X선은 그림과 같다. 가장 적절한 치료는? A. 오셀타미비르 경구 투여 B. 대증 치료 후 경과 관찰 C. 고용량 아목시실린 경구 투여 D. 아지트로마이신 경구 투여 E. 세프트리악손과 반코마이신 정맥 투여"
+  },
+  {
+   "id": "imaging-2026-0867",
+   "type": "imaging",
+   "unit": "",
+   "topic": "소아과",
+   "subtopic": "소아청소년 — 넘어지고 열흘 뒤에도 손목이 아픈 아이",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "xr_msk",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df",
+   "confidence": "high",
+   "date": "2026-12-01",
+   "path": "content/imaging/2026/imaging-2026-0867.md",
+   "snippet": "6세 남자아이가 열흘 전 놀이터에서 손을 짚고 넘어진 뒤 오른쪽 손목이 계속 아프다고 엄마와 함께 왔다. 넘어진 날은 붓기가 심하지 않아 병원에 가지 않았다. 다른 병력은 없고 다친 일이 반복된 적도 없다. 오른쪽 손목의 원위 요골 부위에 압통과 가벼운 부기가 있고 변형은 뚜렷하지 않다. 손가락의 감각과 혈액순환은 정상이다. 오른쪽 손목 전후면 X선은 그림과 같다. 가장 적절한 치료는? A. 단상지 석고 고정 B. 관혈적 정복",
+   "text": "소아과 소아청소년 — 넘어지고 열흘 뒤에도 손목이 아픈 아이 opendata kmle_style xr_msk image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df 6세 남자아이가 열흘 전 놀이터에서 손을 짚고 넘어진 뒤 오른쪽 손목이 계속 아프다고 엄마와 함께 왔다. 넘어진 날은 붓기가 심하지 않아 병원에 가지 않았다. 다른 병력은 없고 다친 일이 반복된 적도 없다. 오른쪽 손목의 원위 요골 부위에 압통과 가벼운 부기가 있고 변형은 뚜렷하지 않다. 손가락의 감각과 혈액순환은 정상이다. 오른쪽 손목 전후면 X선은 그림과 같다. 가장 적절한 치료는? A. 단상지 석고 고정 B. 관혈적 정복과 내고정 C. 도수 정복 후 경피적 핀 고정 D. 압박 붕대 후 즉시 운동 E. 아동학대 신고 후 전신 골격 촬영"
+  },
+  {
+   "id": "imaging-2026-0866",
+   "type": "imaging",
+   "unit": "",
+   "topic": "이비인후과",
+   "subtopic": "이비인후과 — 샤워 뒤 한쪽 귀가 먹먹해진 남성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "otoscopy",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df",
+   "confidence": "high",
+   "date": "2026-12-01",
+   "path": "content/imaging/2026/imaging-2026-0866.md",
+   "snippet": "68세 남자가 사흘 전 샤워를 한 뒤 오른쪽 귀가 먹먹하고 잘 안 들린다고 왔다. 귀가 아프거나 고름이 나온 적은 없고 어지럼과 이명도 없다. 평소 면봉으로 귀를 판다. 귀 수술이나 고막 천공을 앓은 적은 없다. 체온 36.7 ℃ 이다. 웨버 검사에서 소리가 오른쪽으로 치우치고 오른쪽 린네 검사는 골전도가 공기전도보다 크다. 오른쪽 귀의 이경 사진은 그림과 같다. 가장 적절한 처치는? A. 경구 아목시실린 투여 B. 고막 절개",
+   "text": "이비인후과 이비인후과 — 샤워 뒤 한쪽 귀가 먹먹해진 남성 opendata kmle_style otoscopy image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df 68세 남자가 사흘 전 샤워를 한 뒤 오른쪽 귀가 먹먹하고 잘 안 들린다고 왔다. 귀가 아프거나 고름이 나온 적은 없고 어지럼과 이명도 없다. 평소 면봉으로 귀를 판다. 귀 수술이나 고막 천공을 앓은 적은 없다. 체온 36.7 ℃ 이다. 웨버 검사에서 소리가 오른쪽으로 치우치고 오른쪽 린네 검사는 골전도가 공기전도보다 크다. 오른쪽 귀의 이경 사진은 그림과 같다. 가장 적절한 처치는? A. 경구 아목시실린 투여 B. 고막 절개와 환기관 삽입 C. 경구 스테로이드 고용량 투여 D. 순음청력검사 후 보청기 처방 E. 외이도 귀지 제거"
+  },
+  {
+   "id": "imaging-2026-0865",
+   "type": "imaging",
+   "unit": "",
+   "topic": "소화기",
+   "subtopic": "소화기 — 반복되는 가슴쓰림과 신물",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "endoscopy",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df",
+   "confidence": "high",
+   "date": "2026-12-01",
+   "path": "content/imaging/2026/imaging-2026-0865.md",
+   "snippet": "47세 남자가 1년 전부터 일주일에 서너 번 식후에 가슴이 타는 듯하고 신물이 올라온다고 왔다. 밤에 누우면 심해진다. 삼키기 어렵거나 체중이 준 적은 없고 토혈·흑색변도 없다. 체질량지수 29 kg/m² 이다. 혈색소 14.6 g/dL 이다. 위내시경에서 위와 십이지장에는 이상이 없다. 위식도 접합부 부위의 내시경 사진은 그림과 같다. 가장 적절한 치료는? A. 복강경 바닥주름술 B. 내시경 확장술 C. 위장관운동촉진제 단독",
+   "text": "소화기 소화기 — 반복되는 가슴쓰림과 신물 opendata kmle_style endoscopy image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df 47세 남자가 1년 전부터 일주일에 서너 번 식후에 가슴이 타는 듯하고 신물이 올라온다고 왔다. 밤에 누우면 심해진다. 삼키기 어렵거나 체중이 준 적은 없고 토혈·흑색변도 없다. 체질량지수 29 kg/m² 이다. 혈색소 14.6 g/dL 이다. 위내시경에서 위와 십이지장에는 이상이 없다. 위식도 접합부 부위의 내시경 사진은 그림과 같다. 가장 적절한 치료는? A. 복강경 바닥주름술 B. 내시경 확장술 C. 위장관운동촉진제 단독 투여 D. 양성자펌프억제제 8주 투여 E. 헬리코박터 제균 치료"
+  },
+  {
+   "id": "imaging-2026-0864",
+   "type": "imaging",
+   "unit": "",
+   "topic": "소화기",
+   "subtopic": "소화기 — C형 간경변 환자의 알파태아단백 상승",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ct",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df",
+   "confidence": "high",
+   "date": "2026-12-01",
+   "path": "content/imaging/2026/imaging-2026-0864.md",
+   "snippet": "54세 남자가 오른쪽 윗배가 묵직하고 두 달 동안 체중이 5 kg 줄어 왔다. 20년 전부터 C형 간염을 앓았고 간경변을 진단받았다. 일상생활은 혼자 할 수 있다. 혈압 126/78 mmHg, 맥박 82회/분이다. 복수와 간성뇌증은 없다. 총빌리루빈 1.1 mg/dL, 알부민 3.6 g/dL, 프로트롬빈 시간 INR 1.1, 혈소판 112,000/mm³ 이다. 알파태아단백은 6,211 ng/mL 이다. 역동적 CT 에서 종괴는",
+   "text": "소화기 소화기 — C형 간경변 환자의 알파태아단백 상승 opendata kmle_style ct image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df 54세 남자가 오른쪽 윗배가 묵직하고 두 달 동안 체중이 5 kg 줄어 왔다. 20년 전부터 C형 간염을 앓았고 간경변을 진단받았다. 일상생활은 혼자 할 수 있다. 혈압 126/78 mmHg, 맥박 82회/분이다. 복수와 간성뇌증은 없다. 총빌리루빈 1.1 mg/dL, 알부민 3.6 g/dL, 프로트롬빈 시간 INR 1.1, 혈소판 112,000/mm³ 이다. 알파태아단백은 6,211 ng/mL 이다. 역동적 CT 에서 종괴는 동맥기에 조영되고 지연기에 씻겨 나갔으며 문맥 오른쪽 가지에 종양 혈전이 있다. 다른 장기의 전이는 없다. 조영증강 복부 CT 의 한 단면은 그림과 같다. 가장 적절한 치료는? A. 뇌사자 간이식 B. 고주파 열치료 C. 증상 조절만 시행 D. 아테졸리주맙과 베바시주맙 E. 간 부분절제술"
+  },
+  {
+   "id": "imaging-2026-0863",
+   "type": "imaging",
+   "unit": "",
+   "topic": "외과",
+   "subtopic": "외과계 — 검진 유방촬영에서 발견된 종괴",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "mg",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df",
+   "confidence": "high",
+   "date": "2026-12-01",
+   "path": "content/imaging/2026/imaging-2026-0863.md",
+   "snippet": "56세 여자가 국가 건강검진 유방촬영에서 이상 소견이 있다는 연락을 받고 왔다. 증상은 없다. 어머니가 유방암 치료를 받았다. 오른쪽 유방 위쪽 바깥에 2 cm 크기의 단단한 덩이가 만져지고 잘 움직이지 않는다. 피부 변화와 유두 분비물은 없다. 겨드랑이 림프절은 만져지지 않는다. 오른쪽 유방촬영 두미 방향 영상의 병변 부위 확대 사진은 그림과 같다. 다음으로 가장 적절한 것은? A. 혈청 CA 15 3 측정 B. 가슴 자기공",
+   "text": "외과 외과계 — 검진 유방촬영에서 발견된 종괴 opendata kmle_style mg image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df 56세 여자가 국가 건강검진 유방촬영에서 이상 소견이 있다는 연락을 받고 왔다. 증상은 없다. 어머니가 유방암 치료를 받았다. 오른쪽 유방 위쪽 바깥에 2 cm 크기의 단단한 덩이가 만져지고 잘 움직이지 않는다. 피부 변화와 유두 분비물은 없다. 겨드랑이 림프절은 만져지지 않는다. 오른쪽 유방촬영 두미 방향 영상의 병변 부위 확대 사진은 그림과 같다. 다음으로 가장 적절한 것은? A. 혈청 CA 15 3 측정 B. 가슴 자기공명영상 후 추적 관찰 C. 초음파 유도 중심부 바늘생검 D. 6개월 뒤 추적 유방촬영 E. 변형 근치 유방절제술"
+  },
+  {
+   "id": "imaging-2026-0862",
+   "type": "imaging",
+   "unit": "",
+   "topic": "피부과",
+   "subtopic": "피부 — 등에 생긴 반짝이는 분홍색 결절",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "clinical_photo",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df",
+   "confidence": "high",
+   "date": "2026-12-01",
+   "path": "content/imaging/2026/imaging-2026-0862.md",
+   "snippet": "75세 남자가 등에 있는 작은 혹이 1년 동안 천천히 커졌다고 왔다. 아프거나 가렵지 않고 가끔 씻을 때 피가 묻는다. 젊어서 30년 동안 밭일을 했다. 다른 병력은 없다. 병변은 지름 약 1 cm 이고 단단하며 주변 림프절은 만져지지 않는다. 병변의 근접 사진은 그림과 같다. 가장 적절한 치료는? A. 3개월 뒤 다시 관찰 B. 4 mm 경계를 둔 수술적 절제 C. 감시림프절 생검을 포함한 광범위 절제 D. 냉동치료 E. 국",
+   "text": "피부과 피부 — 등에 생긴 반짝이는 분홍색 결절 opendata kmle_style clinical_photo image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df 75세 남자가 등에 있는 작은 혹이 1년 동안 천천히 커졌다고 왔다. 아프거나 가렵지 않고 가끔 씻을 때 피가 묻는다. 젊어서 30년 동안 밭일을 했다. 다른 병력은 없다. 병변은 지름 약 1 cm 이고 단단하며 주변 림프절은 만져지지 않는다. 병변의 근접 사진은 그림과 같다. 가장 적절한 치료는? A. 3개월 뒤 다시 관찰 B. 4 mm 경계를 둔 수술적 절제 C. 감시림프절 생검을 포함한 광범위 절제 D. 냉동치료 E. 국소 스테로이드 도포"
+  },
+  {
+   "id": "imaging-2026-0861",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "순환기 — 숨이 차고 다리가 붓는 고령 여성의 흉부 X선",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "dx",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df",
+   "confidence": "high",
+   "date": "2026-12-01",
+   "path": "content/imaging/2026/imaging-2026-0861.md",
+   "snippet": "65세 여자가 석 달 전부터 계단을 한 층 오르면 숨이 차고 저녁이면 발목이 붓는다고 왔다. 밤에 베개를 두 개 베어야 편하다. 고혈압으로 약을 먹은 지 15년 되었다. 혈압 152/88 mmHg, 맥박 88회/분으로 규칙적, 호흡 18회/분, 산소포화도 96% 이다. 경정맥이 약간 부풀어 있고 양쪽 발목에 오목부종이 있다. 폐 바닥에서 수포음은 들리지 않는다. 혈청 NT proBNP 는 1,850 pg/mL 이다. 12유도 ",
+   "text": "순환기 순환기 — 숨이 차고 다리가 붓는 고령 여성의 흉부 X선 opendata kmle_style dx image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df 65세 여자가 석 달 전부터 계단을 한 층 오르면 숨이 차고 저녁이면 발목이 붓는다고 왔다. 밤에 베개를 두 개 베어야 편하다. 고혈압으로 약을 먹은 지 15년 되었다. 혈압 152/88 mmHg, 맥박 88회/분으로 규칙적, 호흡 18회/분, 산소포화도 96% 이다. 경정맥이 약간 부풀어 있고 양쪽 발목에 오목부종이 있다. 폐 바닥에서 수포음은 들리지 않는다. 혈청 NT proBNP 는 1,850 pg/mL 이다. 12유도 심전도는 동리듬이다. 흉부 X선은 그림과 같다. 다음으로 시행할 검사로 가장 적절한 것은? A. 경흉부 심초음파 B. 관상동맥 CT 조영술 C. 심장 자기공명영상 D. 24시간 활동 심전도 E. 폐기능검사"
+  },
+  {
+   "id": "imaging-2026-0860",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "순환기 — 기침 뒤 숨을 들이쉴 때 심해지는 가슴 통증",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df",
+   "confidence": "high",
+   "date": "2026-12-01",
+   "path": "content/imaging/2026/imaging-2026-0860.md",
+   "snippet": "34세 남자가 이틀 전부터 생긴 가슴 가운데 통증으로 왔다. 통증은 숨을 들이쉬거나 누우면 심해지고 앉아서 몸을 앞으로 숙이면 줄어든다. 열흘 전 감기를 앓았다. 혈압 128/80 mmHg, 맥박 92회/분, 체온 37.6 ℃ 이다. 흉골 왼쪽 아래에서 긁는 듯한 마찰음이 들린다. 고감도 트로포닌 I 는 정상이고 C 반응단백은 3.2 mg/dL 이다. 심초음파에서 심낭삼출은 소량이고 좌심실 벽운동은 정상이다. 12유도 심전도는",
+   "text": "순환기 순환기 — 기침 뒤 숨을 들이쉴 때 심해지는 가슴 통증 opendata kmle_style ecg image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df 34세 남자가 이틀 전부터 생긴 가슴 가운데 통증으로 왔다. 통증은 숨을 들이쉬거나 누우면 심해지고 앉아서 몸을 앞으로 숙이면 줄어든다. 열흘 전 감기를 앓았다. 혈압 128/80 mmHg, 맥박 92회/분, 체온 37.6 ℃ 이다. 흉골 왼쪽 아래에서 긁는 듯한 마찰음이 들린다. 고감도 트로포닌 I 는 정상이고 C 반응단백은 3.2 mg/dL 이다. 심초음파에서 심낭삼출은 소량이고 좌심실 벽운동은 정상이다. 12유도 심전도는 그림과 같다. 가장 적절한 치료는? A. 응급 관상동맥조영술 B. 프레드니솔론 고용량 투여 C. 심낭천자 D. 헤파린 정맥 투여 E. 이부프로펜과 콜히친 투여"
+  },
+  {
+   "id": "imaging-2026-0859",
+   "type": "imaging",
+   "unit": "",
+   "topic": "호흡기",
+   "subtopic": "호흡기 — 갑자기 쓰러졌다가 깬 중년 남성의 CT 폐동맥조영",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ct",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df",
+   "confidence": "high",
+   "date": "2026-12-01",
+   "path": "content/imaging/2026/imaging-2026-0859.md",
+   "snippet": "58세 남자가 화장실에서 일어나다가 잠깐 의식을 잃고 쓰러졌다가 1분 안에 깨어나 응급실에 왔다. 3일 전 12시간 동안 비행기를 타고 귀국했다. 그 뒤 계단을 오를 때 숨이 찼다. 혈압 124/78 mmHg, 맥박 108회/분, 호흡 22회/분, 체온 36.9 ℃, 실내 공기에서 산소포화도 93% 이다. 왼쪽 종아리가 오른쪽보다 2 cm 굵다. 고감도 트로포닌 I 는 약간 높고 BNP 는 420 pg/mL 이다. 심초음파에서",
+   "text": "호흡기 호흡기 — 갑자기 쓰러졌다가 깬 중년 남성의 CT 폐동맥조영 opendata kmle_style ct image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df 58세 남자가 화장실에서 일어나다가 잠깐 의식을 잃고 쓰러졌다가 1분 안에 깨어나 응급실에 왔다. 3일 전 12시간 동안 비행기를 타고 귀국했다. 그 뒤 계단을 오를 때 숨이 찼다. 혈압 124/78 mmHg, 맥박 108회/분, 호흡 22회/분, 체온 36.9 ℃, 실내 공기에서 산소포화도 93% 이다. 왼쪽 종아리가 오른쪽보다 2 cm 굵다. 고감도 트로포닌 I 는 약간 높고 BNP 는 420 pg/mL 이다. 심초음파에서 우심실이 커져 있다. 크레아티닌은 0.9 mg/dL 이고 출혈 병력은 없다. CT 폐동맥조영은 그림과 같다. 가장 적절한 치료는? A. 알테플라제 전신 투여 B. 수술적 폐색전 제거술 C. 하대정맥 필터 삽입 D. 아스피린 투여 후 외래 추적 E. 저분자량 헤파린 투여와 집중 감시"
   },
   {
    "id": "cn.physio.vwf-multimer-processing.adamts13-cleavage",
