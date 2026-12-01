@@ -628,11 +628,11 @@
    ]
   },
   "안과": {
-   "hash": "f99a73806b3ee5df21e4",
-   "version": 21,
-   "date": "2026-11-24",
+   "hash": "a18738ca228452300a67",
+   "version": 22,
+   "date": "2026-12-01",
    "file": "MedKOS_학습서_안과.pdf",
-   "pages": 16,
+   "pages": 17,
    "template_version": 13,
    "units": {
     "cn.ophth.postop-endophthalmitis.tap-inject-vs-vitrectomy": {
@@ -665,24 +665,30 @@
      "concept_hash": "9b74781b3d476ea0",
      "concept_version": 2
     },
+    "cn.neuro.idiopathic-intracranial-hypertension.acetazolamide": {
+     "title": "특발두개내압상승 — 시력이 남으면 acetazolamide(아세타졸아마이드)",
+     "page": 12,
+     "concept_hash": "918e3e67cd4657c7",
+     "concept_version": 2
+    },
     "cn.ophth.normal-tension-glaucoma.visual-field": {
      "title": "정상안압 녹내장 — 시신경 모양이 보이면 시야로 확인",
-     "page": 12,
+     "page": 14,
      "concept_hash": "1bc16a20f5b28885",
      "concept_version": 1
     },
     "cn.ophth.crvo.neovascular-glaucoma-risk": {
      "title": "중심망막정맥폐쇄 — 허혈형 뒤엔 신생혈관녹내장을 본다",
-     "page": 14,
+     "page": 15,
      "concept_hash": "bedc5753c750574e",
      "concept_version": 3
     }
    },
    "drive": {
     "id": "1HMJrh-xHhGTmpwSB3quvZA7vY-KBH8Fm",
-    "md5": "f87d3e5fd8fbae37382b7135b3aad2b1",
-    "version": 21,
-    "uploaded": "2026-11-24T14:41:22+09:00"
+    "md5": "652619055058562fcc9f19997119e5ab",
+    "version": 22,
+    "uploaded": "2026-12-01T19:10:59+09:00"
    },
    "archive": [
     "MedKOS_학습서_안과_v1_2026-09-23.pdf",
@@ -705,14 +711,17 @@
     "MedKOS_학습서_안과_v18_2026-11-15.pdf",
     "MedKOS_학습서_안과_v19_2026-11-16.pdf",
     "MedKOS_학습서_안과_v20_2026-11-20.pdf",
-    "MedKOS_학습서_안과_v21_2026-11-24.pdf"
+    "MedKOS_학습서_안과_v21_2026-11-24.pdf",
+    "MedKOS_학습서_안과_v22_2026-12-01.pdf"
    ],
-   "changes": []
+   "changes": [
+    "새 단원: 특발두개내압상승 — 시력이 남으면 acetazolamide(아세타졸아마이드)"
+   ]
   },
   "정형외과": {
-   "hash": "fd3b978543adddbb3363",
-   "version": 28,
-   "date": "2026-11-30",
+   "hash": "4a37203f41a167a8a819",
+   "version": 29,
+   "date": "2026-12-01",
    "file": "MedKOS_학습서_정형외과.pdf",
    "pages": 29,
    "template_version": 13,
@@ -804,15 +813,15 @@
     "cn.ortho.osteosarcoma.radiographic-diagnosis": {
      "title": "골육종 — 청소년 골간단의 햇살 모양 골막 반응",
      "page": 28,
-     "concept_hash": "29d8fa26c71abd8e",
+     "concept_hash": "3caeda8a04d48ec4",
      "concept_version": 1
     }
    },
    "drive": {
     "id": "12qBQstdqUqgLRlJBJ2XqW8W79x6Vbyth",
-    "md5": "09e6ad5236617f8faddc381e951af793",
-    "version": 28,
-    "uploaded": "2026-11-30T12:02:14+09:00"
+    "md5": "dc60b3d931390668d7da24170c8ecc11",
+    "version": 29,
+    "uploaded": "2026-12-01T19:10:59+09:00"
    },
    "archive": [
     "MedKOS_학습서_정형외과_v1_2026-09-23.pdf",
@@ -842,18 +851,17 @@
     "MedKOS_학습서_정형외과_v25_2026-11-27.pdf",
     "MedKOS_학습서_정형외과_v26_2026-11-28.pdf",
     "MedKOS_학습서_정형외과_v27_2026-11-29.pdf",
-    "MedKOS_학습서_정형외과_v28_2026-11-30.pdf"
+    "MedKOS_학습서_정형외과_v28_2026-11-30.pdf",
+    "MedKOS_학습서_정형외과_v29_2026-12-01.pdf"
    ],
    "changes": [
-    "내용 수정: 고리뼈 파열 — 앞·뒤고리가 다 끊기면 축성 압박",
-    "내용 수정: 소아 융기 골절 — 안정 골절이라 정복 없이 부목",
     "내용 수정: 골육종 — 청소년 골간단의 햇살 모양 골막 반응"
    ]
   },
   "외과": {
-   "hash": "39c979f23a9d40d6f5dc",
-   "version": 14,
-   "date": "2026-11-27",
+   "hash": "406b494ae17d60f55d3f",
+   "version": 15,
+   "date": "2026-12-01",
    "file": "MedKOS_학습서_외과.pdf",
    "pages": 8,
    "template_version": 13,
@@ -861,8 +869,8 @@
     "cn.gs.acute-cholecystitis.grade2-early-lc": {
      "title": "급성 담석 담낭염 — 등급과 수술 위험이 처치를 정한다",
      "page": 2,
-     "concept_hash": "b48bee08375f83f7",
-     "concept_version": 4
+     "concept_hash": "92c7bb892cdd9a38",
+     "concept_version": 5
     },
     "cn.gs.papillary-thyroid-carcinoma.surgical-extent-n1a": {
      "title": "유두갑상선암 — 림프절 전이 구역이 수술 범위를 정한다",
@@ -873,9 +881,9 @@
    },
    "drive": {
     "id": "1335KMhzaApEdEoziUFPsZh6DBWmEodmN",
-    "md5": "8323aff01864acfb9ad99ea108e45ed0",
-    "version": 14,
-    "uploaded": "2026-11-27T12:57:29+09:00"
+    "md5": "14d51b55d89e1c3bfbc0ebc6cf7910ff",
+    "version": 15,
+    "uploaded": "2026-12-01T19:10:59+09:00"
    },
    "archive": [
     "MedKOS_학습서_외과_v1_2026-09-23.pdf",
@@ -891,10 +899,11 @@
     "MedKOS_학습서_외과_v11_2026-11-24.pdf",
     "MedKOS_학습서_외과_v12_2026-11-25.pdf",
     "MedKOS_학습서_외과_v13_2026-11-26.pdf",
-    "MedKOS_학습서_외과_v14_2026-11-27.pdf"
+    "MedKOS_학습서_외과_v14_2026-11-27.pdf",
+    "MedKOS_학습서_외과_v15_2026-12-01.pdf"
    ],
    "changes": [
-    "내용 수정: 급성 담석 담낭염 — 등급과 수술 위험이 처치를 정한다"
+    "내용 갱신: 급성 담석 담낭염 — 등급과 수술 위험이 처치를 정한다 (정리본 v4 → v5)"
    ]
   },
   "산부인과": {
@@ -1106,11 +1115,11 @@
    ]
   },
   "정신건강의학과": {
-   "hash": "18420a34c21a48cb530a",
-   "version": 13,
-   "date": "2026-11-30",
+   "hash": "b3a30939a2d6c300f8e0",
+   "version": 14,
+   "date": "2026-12-01",
    "file": "MedKOS_학습서_정신건강의학과.pdf",
-   "pages": 13,
+   "pages": 14,
    "template_version": 13,
    "units": {
     "cn.psy.ocd.ssri-trial-optimization": {
@@ -1131,30 +1140,30 @@
      "concept_hash": "411af3b944fcae95",
      "concept_version": 1
     },
+    "cn.psy.somatic-symptom-disorder.vs-illness-anxiety": {
+     "title": "신체증상장애 — 괴로운 증상이 있으면 질병불안이 아니다",
+     "page": 8,
+     "concept_hash": "1140dcfc35e0e7f6",
+     "concept_version": 1
+    },
     "cn.psy.ptsd.duration-vs-acute-stress": {
      "title": "외상후스트레스장애 — 같은 증상군을 「한 달」로 가른다",
-     "page": 8,
+     "page": 10,
      "concept_hash": "d3c0ca50a67b195d",
      "concept_version": 2
     },
     "cn.psy.smoking-cessation.varenicline-seizure": {
      "title": "금연 약물 — 경련 병력이면 부프로피온 대신 바레니클린",
-     "page": 11,
+     "page": 12,
      "concept_hash": "5c621a47c975afbd",
      "concept_version": 2
-    },
-    "cn.psy.somatic-symptom-disorder.vs-illness-anxiety": {
-     "title": "A Year of Pains in Many Places with Normal Tests at Several Clinics and Hours Spent Each Day Recording Symptoms in a Woman in Her Mid-forties",
-     "page": 13,
-     "concept_hash": null,
-     "concept_version": null
     }
    },
    "drive": {
     "id": "1ZQToBsTHL2kPkoAh0qBCglJGTuVQnQ5o",
-    "md5": "4f0e700b93c9b5740e5bb0d8ff606400",
-    "version": 13,
-    "uploaded": "2026-11-30T12:02:14+09:00"
+    "md5": "d2ea4cf39a19e0d5e5ed34175ed538f8",
+    "version": 14,
+    "uploaded": "2026-12-01T19:10:59+09:00"
    },
    "archive": [
     "MedKOS_학습서_정신건강의학과_v1_2026-09-23.pdf",
@@ -1169,10 +1178,11 @@
     "MedKOS_학습서_정신건강의학과_v10_2026-11-24.pdf",
     "MedKOS_학습서_정신건강의학과_v11_2026-11-25.pdf",
     "MedKOS_학습서_정신건강의학과_v12_2026-11-29.pdf",
-    "MedKOS_학습서_정신건강의학과_v13_2026-11-30.pdf"
+    "MedKOS_학습서_정신건강의학과_v13_2026-11-30.pdf",
+    "MedKOS_학습서_정신건강의학과_v14_2026-12-01.pdf"
    ],
    "changes": [
-    "새 단원: A Year of Pains in Many Places with Normal Tests at Several Clinics and Hours Spent Each Day Recording Symptoms in a Woman in Her Mid-forties"
+    "내용 갱신: 신체증상장애 — 괴로운 증상이 있으면 질병불안이 아니다 (정리본 vNone → v1)"
    ]
   },
   "류마티스내과": {
@@ -1508,11 +1518,11 @@
    ]
   },
   "응급의학과": {
-   "hash": "15999be1ddba5e5d59c9",
-   "version": 13,
-   "date": "2026-11-25",
+   "hash": "859dbf6be73e7de670d2",
+   "version": 14,
+   "date": "2026-12-01",
    "file": "MedKOS_학습서_응급의학과.pdf",
-   "pages": 23,
+   "pages": 25,
    "template_version": 13,
    "units": {
     "cn.em.ards.lung-protective-ventilation": {
@@ -1557,24 +1567,30 @@
      "concept_hash": "275a56269847e79d",
      "concept_version": 2
     },
+    "cn.em.tca-overdose.sodium-bicarbonate": {
+     "title": "삼환계 항우울제 중독 — 넓은 QRS 는 sodium bicarbonate(탄산수소나트륨)",
+     "page": 19,
+     "concept_hash": "8d04b5de227270ba",
+     "concept_version": 2
+    },
     "cn.em.trauma-primary-survey.next-priority-intervention": {
      "title": "다발 외상 — 막힌 칸부터, 대량 외출혈은 먼저",
-     "page": 19,
+     "page": 20,
      "concept_hash": "a9efa895dc65f484",
      "concept_version": 1
     },
     "cn.em.burn.fluid-resuscitation-and-airway": {
      "title": "화상 — 2도 이상만 세어 수액, 소변으로 조절",
-     "page": 21,
+     "page": 23,
      "concept_hash": "0f6a0aa467dba743",
      "concept_version": 1
     }
    },
    "drive": {
     "id": "1S7N9djypAYSmyZfPYF_aLoSKUw8qRa87",
-    "md5": "cf419e0ae41db0fdad280df25bbe1b60",
-    "version": 13,
-    "uploaded": "2026-11-25T13:32:18+09:00"
+    "md5": "3f4f763bc9e95d1aa19a17cbd98aed6d",
+    "version": 14,
+    "uploaded": "2026-12-01T19:10:59+09:00"
    },
    "archive": [
     "MedKOS_학습서_응급의학과_v1_2026-09-25.pdf",
@@ -1589,18 +1605,19 @@
     "MedKOS_학습서_응급의학과_v10_2026-11-11.pdf",
     "MedKOS_학습서_응급의학과_v11_2026-11-20.pdf",
     "MedKOS_학습서_응급의학과_v12_2026-11-24.pdf",
-    "MedKOS_학습서_응급의학과_v13_2026-11-25.pdf"
+    "MedKOS_학습서_응급의학과_v13_2026-11-25.pdf",
+    "MedKOS_학습서_응급의학과_v14_2026-12-01.pdf"
    ],
    "changes": [
-    "내용 수정: lithium(리튬) 중독 — 만성 축적의 중증 신경독성은 투석을 부른다"
+    "새 단원: 삼환계 항우울제 중독 — 넓은 QRS 는 sodium bicarbonate(탄산수소나트륨)"
    ]
   },
   "내분비내과": {
-   "hash": "993c10a169de1a5ee616",
-   "version": 17,
-   "date": "2026-11-30",
+   "hash": "1c509f96a6ba12c80c20",
+   "version": 18,
+   "date": "2026-12-01",
    "file": "MedKOS_학습서_내분비내과.pdf",
-   "pages": 18,
+   "pages": 19,
    "template_version": 13,
    "units": {
     "cn.endo.thyroid-hormone-synthesis.thyroglobulin-colloid-localization": {
@@ -1645,30 +1662,30 @@
      "concept_hash": "d67c6e924d21865e",
      "concept_version": 2
     },
+    "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism": {
+     "title": "SGLT2 inhibitor(SGLT2 억제제) — 혈당이 낮아도 케톤산증이 온다",
+     "page": 14,
+     "concept_hash": "7b9e89d80e52bb2d",
+     "concept_version": 1
+    },
     "cn.endo.hypoglycemia.c-peptide-differential": {
      "title": "고인슐린 저혈당 — C 펩티드가 내인성과 외인성을 가른다",
-     "page": 15,
+     "page": 16,
      "concept_hash": "54ad079bb8551aac",
      "concept_version": 1
     },
     "cn.endo.primary-hyperparathyroidism.surgery-indication": {
      "title": "무증상 원발성 부갑상샘기능항진증 — 기준 하나면 수술",
-     "page": 16,
+     "page": 17,
      "concept_hash": "85b4d5ceb16f1190",
      "concept_version": 1
-    },
-    "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism": {
-     "title": "Nausea, Belly Pain and Deep Fast Breathing after Two Days of Fasting for a Colon Procedure in a Man Taking Two Diabetes Pills",
-     "page": 18,
-     "concept_hash": null,
-     "concept_version": null
     }
    },
    "drive": {
     "id": "1U11Wq5DUj1tmgEpmmngQzH4YpOQ99JjM",
-    "md5": "e305b7a63bb8e5710f22fe0f42cb862d",
-    "version": 17,
-    "uploaded": "2026-11-30T12:02:14+09:00"
+    "md5": "70db5c3db787e1eddd4ff39e76415fe2",
+    "version": 18,
+    "uploaded": "2026-12-01T19:10:59+09:00"
    },
    "archive": [
     "MedKOS_학습서_내분비내과_v1_2026-09-25.pdf",
@@ -1687,18 +1704,19 @@
     "MedKOS_학습서_내분비내과_v14_2026-11-26.pdf",
     "MedKOS_학습서_내분비내과_v15_2026-11-27.pdf",
     "MedKOS_학습서_내분비내과_v16_2026-11-29.pdf",
-    "MedKOS_학습서_내분비내과_v17_2026-11-30.pdf"
+    "MedKOS_학습서_내분비내과_v17_2026-11-30.pdf",
+    "MedKOS_학습서_내분비내과_v18_2026-12-01.pdf"
    ],
    "changes": [
-    "새 단원: Nausea, Belly Pain and Deep Fast Breathing after Two Days of Fasting for a Colon Procedure in a Man Taking Two Diabetes Pills"
+    "내용 갱신: SGLT2 inhibitor(SGLT2 억제제) — 혈당이 낮아도 케톤산증이 온다 (정리본 vNone → v1)"
    ]
   },
   "혈액종양내과": {
-   "hash": "d7f849e00e9d44673047",
-   "version": 13,
-   "date": "2026-11-27",
+   "hash": "4fcc22956db25a866dc5",
+   "version": 14,
+   "date": "2026-12-01",
    "file": "MedKOS_학습서_혈액종양내과.pdf",
-   "pages": 15,
+   "pages": 17,
    "template_version": 13,
    "units": {
     "cn.onc.her2-breast-cancer.trastuzumab-baseline-echo": {
@@ -1748,13 +1766,19 @@
      "page": 14,
      "concept_hash": "d7fea5d683791f1f",
      "concept_version": 2
+    },
+    "cn.heme.ttp.immediate-plasma-exchange": {
+     "title": "혈전성 혈소판감소자색반병 — 결과 전에 혈장교환",
+     "page": 15,
+     "concept_hash": "9553292e474a279e",
+     "concept_version": 2
     }
    },
    "drive": {
     "id": "1deFd_j5r6G_Z3gOUIDyMxTTPxDRastUS",
-    "md5": "b7eb82d60fd486fe656e0463251a5b04",
-    "version": 13,
-    "uploaded": "2026-11-27T12:57:29+09:00"
+    "md5": "c505575ef4aad3bb4445f56247628797",
+    "version": 14,
+    "uploaded": "2026-12-01T19:10:59+09:00"
    },
    "archive": [
     "MedKOS_학습서_혈액종양내과_v1_2026-09-25.pdf",
@@ -1769,10 +1793,11 @@
     "MedKOS_학습서_혈액종양내과_v10_2026-11-24.pdf",
     "MedKOS_학습서_혈액종양내과_v11_2026-11-25.pdf",
     "MedKOS_학습서_혈액종양내과_v12_2026-11-26.pdf",
-    "MedKOS_학습서_혈액종양내과_v13_2026-11-27.pdf"
+    "MedKOS_학습서_혈액종양내과_v13_2026-11-27.pdf",
+    "MedKOS_학습서_혈액종양내과_v14_2026-12-01.pdf"
    ],
    "changes": [
-    "내용 갱신: PNH — 용혈 · 혈구감소 · 혈전이면 유세포분석 (정리본 vNone → v1)"
+    "새 단원: 혈전성 혈소판감소자색반병 — 결과 전에 혈장교환"
    ]
   },
   "알레르기내과": {
@@ -2032,9 +2057,9 @@
    ]
   },
   "신경과": {
-   "hash": "78d9382f892dcd3accd4",
-   "version": 13,
-   "date": "2026-11-30",
+   "hash": "c836702f16805615474e",
+   "version": 14,
+   "date": "2026-12-01",
    "file": "MedKOS_학습서_신경과.pdf",
    "pages": 11,
    "template_version": 13,
@@ -2068,19 +2093,13 @@
      "page": 9,
      "concept_hash": "f9d7da4d85c132ba",
      "concept_version": 2
-    },
-    "cn.neuro.idiopathic-intracranial-hypertension.acetazolamide": {
-     "title": "Three Months of Morning Headaches and a Whooshing Sound in the Ears with Swollen Optic Discs in a Woman Who Gained Weight This Year",
-     "page": 11,
-     "concept_hash": null,
-     "concept_version": null
     }
    },
    "drive": {
     "id": "13qO71iHo3gubZIEyycClaE5S3p_P4IKM",
-    "md5": "7d26177a5a6461819ebcd627103b9b64",
-    "version": 13,
-    "uploaded": "2026-11-30T12:02:14+09:00"
+    "md5": "309b01c0c666092c45460894d2435521",
+    "version": 14,
+    "uploaded": "2026-12-01T19:10:59+09:00"
    },
    "archive": [
     "MedKOS_학습서_신경과_v1_2026-09-25.pdf",
@@ -2095,10 +2114,11 @@
     "MedKOS_학습서_신경과_v10_2026-11-26.pdf",
     "MedKOS_학습서_신경과_v11_2026-11-27.pdf",
     "MedKOS_학습서_신경과_v12_2026-11-29.pdf",
-    "MedKOS_학습서_신경과_v13_2026-11-30.pdf"
+    "MedKOS_학습서_신경과_v13_2026-11-30.pdf",
+    "MedKOS_학습서_신경과_v14_2026-12-01.pdf"
    ],
    "changes": [
-    "새 단원: Three Months of Morning Headaches and a Whooshing Sound in the Ears with Swollen Optic Discs in a Woman Who Gained Weight This Year"
+    "빠진 단원(다른 권으로 이동 등): Three Months of Morning Headaches and a Whooshing Sound in the Ears with Swollen Optic Discs in a Woman Who Gained Weight This Year"
    ]
   },
   "비뇨의학과": {
@@ -2236,9 +2256,9 @@
    "changes": []
   },
   "예방의학": {
-   "hash": "4ca391664a3b421cba9c",
-   "version": 3,
-   "date": "2026-11-30",
+   "hash": "ad4c6f019edf8f3e8da2",
+   "version": 4,
+   "date": "2026-12-01",
    "file": "MedKOS_학습서_예방의학.pdf",
    "pages": 18,
    "template_version": 13,
@@ -2270,8 +2290,8 @@
     "cn.prev.screening.criteria-and-lead-length-bias": {
      "title": "선별검사 — 생존율이 아니라 사망률로 판단한다",
      "page": 9,
-     "concept_hash": "5ffc089d806bf250",
-     "concept_version": 1
+     "concept_hash": "22ea5489f273ed2d",
+     "concept_version": 2
     },
     "cn.prev.outbreak-investigation.epidemic-curve-and-steps": {
      "title": "집단 발병 — 유행 곡선으로 전파 양식을 읽는다",
@@ -2294,21 +2314,24 @@
    },
    "drive": {
     "id": "1CRSMdEBHbezBMvnFHhLM3hSu-BtqAt58",
-    "md5": "c8abc0a3faac3290f82865814bacf786",
-    "version": 3,
-    "uploaded": "2026-11-30T12:02:14+09:00"
+    "md5": "177dec53679ba787fe7b2a9d0d71dec0",
+    "version": 4,
+    "uploaded": "2026-12-01T19:10:59+09:00"
    },
    "archive": [
     "MedKOS_학습서_예방의학_v1_2026-11-20.pdf",
     "MedKOS_학습서_예방의학_v2_2026-11-24.pdf",
-    "MedKOS_학습서_예방의학_v3_2026-11-30.pdf"
+    "MedKOS_학습서_예방의학_v3_2026-11-30.pdf",
+    "MedKOS_학습서_예방의학_v4_2026-12-01.pdf"
    ],
-   "changes": []
+   "changes": [
+    "내용 갱신: 선별검사 — 생존율이 아니라 사망률로 판단한다 (정리본 v1 → v2)"
+   ]
   },
   "순환기내과 1권": {
-   "hash": "33432f621fc921c744f8",
-   "version": 5,
-   "date": "2026-11-30",
+   "hash": "271544c3b0b2e4d27a38",
+   "version": 6,
+   "date": "2026-12-01",
    "file": "MedKOS_학습서_순환기내과_1권.pdf",
    "pages": 75,
    "template_version": 13,
@@ -2547,85 +2570,89 @@
      "concept_hash": "e28fb0ec5bb74b38",
      "concept_version": 1
     },
-    "cn.cardio.rv-infarction.avoid-preload-reduction": {
-     "title": "우심실 경색 — 전부하에 기대니 질산염을 피한다",
+    "cn.cardio.acute-pericarditis.nsaid-colchicine": {
+     "title": "급성 심장막염 — 눌림이 없으면 소염제 + colchicine(콜히친)",
      "page": 74,
-     "concept_hash": "45f2f9cf3377b944",
-     "concept_version": 1
+     "concept_hash": "512bd12b04b31b64",
+     "concept_version": 2
     }
    },
    "drive": {
     "id": "1-IBpnsVO5zKQ0mRKWPlbVZE2u2aK_BVT",
-    "md5": "3f52196c148b25cb2e08f960beaa66f9",
-    "version": 5,
-    "uploaded": "2026-11-30T12:02:14+09:00"
+    "md5": "63a5c3164e13e4c3a187ef21bb718029",
+    "version": 6,
+    "uploaded": "2026-12-01T19:10:59+09:00"
    },
    "archive": [
     "MedKOS_학습서_순환기내과_1권_v1_2026-11-24.pdf",
     "MedKOS_학습서_순환기내과_1권_v2_2026-11-25.pdf",
     "MedKOS_학습서_순환기내과_1권_v3_2026-11-26.pdf",
     "MedKOS_학습서_순환기내과_1권_v4_2026-11-27.pdf",
-    "MedKOS_학습서_순환기내과_1권_v5_2026-11-30.pdf"
+    "MedKOS_학습서_순환기내과_1권_v5_2026-11-30.pdf",
+    "MedKOS_학습서_순환기내과_1권_v6_2026-12-01.pdf"
    ],
    "changes": [
-    "내용 갱신: 심방세동 + 박출률 감소 — diltiazem(딜티아젬)·verapamil(베라파밀)은 금기 (정리본 v1 → v2)",
-    "내용 갱신: 심방세동 — 뇌졸중 예방은 점수로 anticoagulant(항응고제) (정리본 v2 → v3)"
+    "새 단원: 급성 심장막염 — 눌림이 없으면 소염제 + colchicine(콜히친)",
+    "빠진 단원(다른 권으로 이동 등): 우심실 경색 — 전부하에 기대니 질산염을 피한다"
    ]
   },
   "순환기내과 2권": {
-   "hash": "90a1a09ade9f1d6959ca",
-   "version": 5,
-   "date": "2026-11-30",
+   "hash": "886429e66837e2e82896",
+   "version": 6,
+   "date": "2026-12-01",
    "file": "MedKOS_학습서_순환기내과_2권.pdf",
-   "pages": 12,
+   "pages": 14,
    "template_version": 13,
    "units": {
+    "cn.cardio.rv-infarction.avoid-preload-reduction": {
+     "title": "우심실 경색 — 전부하에 기대니 질산염을 피한다",
+     "page": 2,
+     "concept_hash": "45f2f9cf3377b944",
+     "concept_version": 1
+    },
     "cn.pulm.pulmonary-embolism.high-risk-reperfusion": {
      "title": "고위험 폐색전증 — 쇼크면 금기 확인 뒤 전신 혈전용해",
-     "page": 2,
+     "page": 3,
      "concept_hash": "86dbd2fd99302a03",
      "concept_version": 3
     },
     "cn.pulm.pulmonary-embolism.intermediate-high-risk-management": {
      "title": "중간-고위험 폐색전증 — 항응고·감시가 먼저, 혈전용해는 붕괴 때",
-     "page": 4,
-     "concept_hash": "e6056866b78ca1b9",
-     "concept_version": 2
+     "page": 6,
+     "concept_hash": "9c80f01a4f7f8edb",
+     "concept_version": 3
     },
     "cn.cardio.aortic-dissection.impulse-control-first": {
      "title": "급성 대동맥박리 — 혈압보다 심박수·수축력을 먼저",
-     "page": 7,
+     "page": 9,
      "concept_hash": "10f6a275caef5764",
      "concept_version": 3
     },
     "cn.pulm.pulmonary-arterial-hypertension.rhc-confirmation": {
      "title": "폐동맥고혈압 — 확진은 우심도자술, 심초음파는 선별",
-     "page": 10,
+     "page": 12,
      "concept_hash": "9b72a39bd6fda6ef",
      "concept_version": 2
-    },
-    "cn.cardio.acute-pericarditis.nsaid-colchicine": {
-     "title": "Two Days of Sharp Central Chest Pain That Eases on Leaning Forward Ten Days after a Cold in a Man in His Late Twenties",
-     "page": 12,
-     "concept_hash": null,
-     "concept_version": null
     }
    },
    "drive": {
     "id": "1aDYsZNEVp6f-PXTJzQK4tjPPpgeHk2zJ",
-    "md5": "4e1fe66e8a7658edb34587f7481d1544",
-    "version": 5,
-    "uploaded": "2026-11-30T12:02:14+09:00"
+    "md5": "ed8b4412a84aa0a898602a471024b4ca",
+    "version": 6,
+    "uploaded": "2026-12-01T19:10:59+09:00"
    },
    "archive": [
     "MedKOS_학습서_순환기내과_2권_v1_2026-11-24.pdf",
     "MedKOS_학습서_순환기내과_2권_v2_2026-11-25.pdf",
     "MedKOS_학습서_순환기내과_2권_v3_2026-11-26.pdf",
     "MedKOS_학습서_순환기내과_2권_v4_2026-11-27.pdf",
-    "MedKOS_학습서_순환기내과_2권_v5_2026-11-30.pdf"
+    "MedKOS_학습서_순환기내과_2권_v5_2026-11-30.pdf",
+    "MedKOS_학습서_순환기내과_2권_v6_2026-12-01.pdf"
    ],
    "changes": [
-    "새 단원: Two Days of Sharp Central Chest Pain That Eases on Leaning Forward Ten Days after a Cold in a Man in His Late Twenties"
+    "새 단원: 우심실 경색 — 전부하에 기대니 질산염을 피한다",
+    "내용 갱신: 중간-고위험 폐색전증 — 항응고·감시가 먼저, 혈전용해는 붕괴 때 (정리본 v2 → v3)",
+    "빠진 단원(다른 권으로 이동 등): Two Days of Sharp Central Chest Pain That Eases on Leaning Forward Ten Days after a Cold in a Man in His Late Twenties"
    ]
   },
   "내과 총론": {
@@ -2656,11 +2683,11 @@
    "retired": "2026-11-25"
   },
   "생리학": {
-   "hash": "2277d0a9e23ce714bc50",
-   "version": 5,
-   "date": "2026-11-29",
+   "hash": "a25cfb699416418d964d",
+   "version": 6,
+   "date": "2026-12-01",
    "file": "MedKOS_학습서_생리학.pdf",
-   "pages": 8,
+   "pages": 10,
    "template_version": 13,
    "units": {
     "cn.physio.ventricular-repolarization.long-qt": {
@@ -2687,6 +2714,12 @@
      "concept_hash": "83d8364dd76e10e4",
      "concept_version": 2
     },
+    "cn.physio.vwf-multimer-processing.adamts13-cleavage": {
+     "title": "폰빌레브란트인자 가공 — 자르는 효소가 멈추면 혈소판이 붙는다",
+     "page": 5,
+     "concept_hash": "2c0a7ab97bb068d2",
+     "concept_version": 1
+    },
     "cn.physio.hypoxemia.shunt-oxygen-unresponsive": {
      "title": "저산소혈증 기전 — 산소에 안 오르면 션트",
      "page": 5,
@@ -2701,38 +2734,46 @@
     },
     "cn.physio.insulin-secretion.c-peptide-cosecretion": {
      "title": "인슐린 분비 — 프로인슐린이 잘려 C 펩티드와 함께 나온다",
-     "page": 6,
+     "page": 7,
      "concept_hash": "8fd45f60f4bde08a",
+     "concept_version": 1
+    },
+    "cn.physio.csf-dynamics.production-and-intracranial-pressure": {
+     "title": "뇌척수액 균형 — 만드는 양이 두개내압을 정한다",
+     "page": 8,
+     "concept_hash": "eaee5f4c5bdf5356",
      "concept_version": 1
     },
     "cn.physio.vestibulo-ocular-reflex.head-impulse": {
      "title": "전정안반사 — 한쪽이 꺼지면 머리 충동에 눈이 따라간다",
-     "page": 7,
+     "page": 8,
      "concept_hash": "577623f93c574d37",
      "concept_version": 1
     },
     "cn.physio.thermoregulation.fever-vs-hyperthermia": {
      "title": "체온 조절 — 발열은 설정점, 고체온은 열 균형",
-     "page": 8,
+     "page": 9,
      "concept_hash": "1fc8f195ec3d79b9",
      "concept_version": 1
     }
    },
    "drive": {
     "id": "1Wcq74rVUr__S67NRSD1KABELuwUPWJ_S",
-    "md5": "ba96f2494181814d8a31d986600ae211",
-    "version": 5,
-    "uploaded": "2026-11-29T11:34:27+09:00"
+    "md5": "7711db9dadc56a3567b176b12125f67a",
+    "version": 6,
+    "uploaded": "2026-12-01T19:10:59+09:00"
    },
    "archive": [
     "MedKOS_학습서_생리학_v1_2026-11-24.pdf",
     "MedKOS_학습서_생리학_v2_2026-11-25.pdf",
     "MedKOS_학습서_생리학_v3_2026-11-26.pdf",
     "MedKOS_학습서_생리학_v4_2026-11-27.pdf",
-    "MedKOS_학습서_생리학_v5_2026-11-29.pdf"
+    "MedKOS_학습서_생리학_v5_2026-11-29.pdf",
+    "MedKOS_학습서_생리학_v6_2026-12-01.pdf"
    ],
    "changes": [
-    "새 단원: 체온 조절 — 발열은 설정점, 고체온은 열 균형"
+    "새 단원: 폰빌레브란트인자 가공 — 자르는 효소가 멈추면 혈소판이 붙는다",
+    "새 단원: 뇌척수액 균형 — 만드는 양이 두개내압을 정한다"
    ]
   },
   "미생물학": {
@@ -2772,11 +2813,11 @@
    ]
   },
   "생화학·유전": {
-   "hash": "470985637de9f020795e",
-   "version": 2,
-   "date": "2026-11-29",
+   "hash": "d417a7fd4972783c2d99",
+   "version": 3,
+   "date": "2026-12-01",
    "file": "MedKOS_학습서_생화학_유전.pdf",
-   "pages": 4,
+   "pages": 5,
    "template_version": 13,
    "units": {
     "cn.biochem.mcad-deficiency.hypoketotic-hypoglycemia": {
@@ -2784,6 +2825,12 @@
      "page": 2,
      "concept_hash": "186e535469694e7c",
      "concept_version": 2
+    },
+    "cn.biochem.ketogenesis.insulin-glucagon-ratio": {
+     "title": "케톤 생성 — 인슐린/글루카곤 비가 스위치다",
+     "page": 4,
+     "concept_hash": "b0492439661c1927",
+     "concept_version": 1
     },
     "cn.biochem.catecholamine-tumor.metanephrine-leak": {
      "title": "카테콜아민 종양 — 호르몬은 들쭉날쭉, 대사물은 꾸준히",
@@ -2794,16 +2841,17 @@
    },
    "drive": {
     "id": "1dxGLHQJXX0EUgh3WMrFmEVBdvcpN8MaM",
-    "md5": "3fa3a6724b2f0da0f6832942386dde58",
-    "version": 2,
-    "uploaded": "2026-11-29T11:34:27+09:00"
+    "md5": "45410585652c7434b24ef029a0502c09",
+    "version": 3,
+    "uploaded": "2026-12-01T19:10:59+09:00"
    },
    "archive": [
     "MedKOS_학습서_생화학_유전_v1_2026-11-24.pdf",
-    "MedKOS_학습서_생화학_유전_v2_2026-11-29.pdf"
+    "MedKOS_학습서_생화학_유전_v2_2026-11-29.pdf",
+    "MedKOS_학습서_생화학_유전_v3_2026-12-01.pdf"
    ],
    "changes": [
-    "새 단원: 카테콜아민 종양 — 호르몬은 들쭉날쭉, 대사물은 꾸준히"
+    "새 단원: 케톤 생성 — 인슐린/글루카곤 비가 스위치다"
    ]
   },
   "면역학": {
@@ -2898,11 +2946,11 @@
    ]
   },
   "약리학": {
-   "hash": "26deb18806c1201dcac4",
-   "version": 3,
-   "date": "2026-11-29",
+   "hash": "31eb5c78499d7a518879",
+   "version": 4,
+   "date": "2026-12-01",
    "file": "MedKOS_학습서_약리학.pdf",
-   "pages": 4,
+   "pages": 6,
    "template_version": 13,
    "units": {
     "cn.pharm.digoxin.na-k-atpase-inhibition": {
@@ -2923,26 +2971,40 @@
      "concept_hash": "911609ecce7d415e",
      "concept_version": 1
     },
+    "cn.pharm.colchicine.microtubule-neutrophil": {
+     "title": "colchicine(콜히친) — 호중구가 염증 자리로 못 가게 한다",
+     "page": 3,
+     "concept_hash": "f967955465501b0c",
+     "concept_version": 1
+    },
     "cn.pharm.lithium.renal-handling-dialyzability": {
      "title": "lithium(리튬) 약동학 — 콩팥이 내보내고 투석이 잘 뺀다",
      "page": 4,
      "concept_hash": "7c43935423b89e8e",
      "concept_version": 1
+    },
+    "cn.pharm.sodium-channel-blockade.qrs-widening": {
+     "title": "빠른 나트륨통로 차단 — 0기가 늦어 QRS 가 넓어진다",
+     "page": 5,
+     "concept_hash": "b3b56c723c8e57ff",
+     "concept_version": 1
     }
    },
    "drive": {
     "id": "1008BrKTmm_gZRRBxNP7FHHlrhUNSmMDL",
-    "md5": "01af6437fbdbf315294eee851541c893",
-    "version": 3,
-    "uploaded": "2026-11-29T11:34:27+09:00"
+    "md5": "d45e1acb700b0fcfcef7d1d1c0d61fe0",
+    "version": 4,
+    "uploaded": "2026-12-01T19:10:59+09:00"
    },
    "archive": [
     "MedKOS_학습서_약리학_v1_2026-11-25.pdf",
     "MedKOS_학습서_약리학_v2_2026-11-26.pdf",
-    "MedKOS_학습서_약리학_v3_2026-11-29.pdf"
+    "MedKOS_학습서_약리학_v3_2026-11-29.pdf",
+    "MedKOS_학습서_약리학_v4_2026-12-01.pdf"
    ],
    "changes": [
-    "새 단원: 항경련제 기전 — 흥분을 막거나 억제를 키운다"
+    "새 단원: colchicine(콜히친) — 호중구가 염증 자리로 못 가게 한다",
+    "새 단원: 빠른 나트륨통로 차단 — 0기가 늦어 QRS 가 넓어진다"
    ]
   },
   "병리학": {
@@ -2990,13 +3052,13 @@
  },
  "index": {
   "file": "MedKOS_학습서_전체목차.pdf",
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "028cbe1c89712e0574a699c3fe5ff484",
+   "md5": "ebcfa4cf187173c7757fba9d3417e939",
    "version": null,
-   "uploaded": "2026-11-30T12:02:14+09:00"
+   "uploaded": "2026-12-01T19:10:59+09:00"
   }
  },
- "updated": "2026-11-30"
+ "updated": "2026-12-01"
 }
