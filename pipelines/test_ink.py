@@ -759,6 +759,43 @@ class GoodNotesCore(unittest.TestCase):
         self.assertFalse(out["square"])
         self.assertFalse(out["circle"])
 
+    def test_v57_scribble_rejects_korean_cursive_rieul_and_short_zigzags(self):
+        out = run_node(CORE % (
+            "const mk=(arr)=>{const p=[];let tr=0;for(let i=0;i<arr.length;i++){"
+            "if(i){const ax=arr[i-1][0],ay=arr[i-1][1],bx=arr[i][0],by=arr[i][1];"
+            "for(let s=1;s<=5;s++){const x=ax+(bx-ax)*s/5,y=ay+(by-ay)*s/5;"
+            "tr+=Math.hypot(x-p[p.length-3],y-p[p.length-2]);p.push(x,y,.5);}}else p.push(arr[0][0],arr[0][1],.5);}return [p,tr];};"
+            "const cr=mk([[0,0],[20,1],[3,7],[21,8],[2,14],[20,15]]);"
+            "const bcr=mk([[0,0],[40,2],[6,14],[42,16],[4,28],[40,30]]);"
+            "const z3=mk([[10,10],[55,12],[12,16],[56,19],[10,23]]);"
+            "const ok=mk([[10,10],[55,12],[12,16],[56,19],[10,23],[54,25]]);"
+            "out.cr=I.isScribble(cr[0],cr[1]);out.bcr=I.isScribble(bcr[0],bcr[1]);"
+            "out.z3=I.isScribble(z3[0],z3[1]);out.ok=I.isScribble(ok[0],ok[1])"))
+        self.assertFalse(out["cr"])
+        self.assertFalse(out["bcr"])
+        self.assertFalse(out["z3"])
+        self.assertTrue(out["ok"])
+
+    def test_v57_smooth_stroke_preserves_endpoints_and_corners_while_removing_jitter(self):
+        out = run_node(CORE % (
+            "const bar=[];for(let i=0;i<=16;i++) bar.push(i*2, i===0||i===16?0:(i%2?1.2:-1.2), 0.6);"
+            "const s0=I.smoothStroke(bar,0),s1=I.smoothStroke(bar,1),s2=I.smoothStroke(bar,2);"
+            "const peak=(p)=>{let m=0;for(let i=1;i<p.length/3-1;i++)m=Math.max(m,Math.abs(p[i*3+1]));return m;};"
+            "const cnr=[0,0,.5, 4,0,.5, 8,0,.5, 12,0,.5, 16,0,.5, 16,4,.5, 16,8,.5, 16,12,.5, 16,16,.5];"
+            "const c1=I.smoothStroke(cnr,1),c2=I.smoothStroke(cnr,2);"
+            "out.s0Same=JSON.stringify(s0)===JSON.stringify(bar);"
+            "out.end1=[s1[0],s1[1],s1[s1.length-3],s1[s1.length-2]];"
+            "out.end2=[s2[0],s2[1],s2[s2.length-3],s2[s2.length-2]];"
+            "out.p0=peak(bar);out.p1=peak(s1);out.p2=peak(s2);"
+            "out.corner1=[c1[12],c1[13]];out.corner2=[c2[12],c2[13]]"))
+        self.assertTrue(out["s0Same"])
+        self.assertEqual(out["end1"], [0, 0, 32, 0])
+        self.assertEqual(out["end2"], [0, 0, 32, 0])
+        self.assertLess(out["p1"], out["p0"] * 0.2)
+        self.assertLess(out["p2"], out["p0"] * 0.2)
+        self.assertLess(abs(out["corner1"][0] - 16) + abs(out["corner1"][1] - 0), 0.1)
+        self.assertLess(abs(out["corner2"][0] - 16) + abs(out["corner2"][1] - 0), 0.1)
+
     def test_detect_shape_recognizes_circle_rect_triangle_and_arrow(self):
         out = run_node(CORE % (
             "const poly=(vs)=>{const p=[];let tr=0;for(let i=0;i<vs.length;i++){"
@@ -982,6 +1019,26 @@ class GoodNotesV56(unittest.TestCase):
         self.assertNotIn("Math.max(5.5,", ink)
         self.assertIn("position:absolute; right:10px; top:calc(100% + 4px)", css)
         self.assertIn(".ink-st:empty{display:none}", css)
+
+
+class GoodNotesV57(unittest.TestCase):
+    """필기 v57(2026-12-01) — 쓱쓱 지우기 한글 오작동 차단 · 선 매끄럽게(원본/보통/부드럽게) · 균일 굵기 선택."""
+
+    def setUp(self):
+        self.ink = (DOCS / "ink.js").read_text(encoding="utf-8")
+
+    def test_v57_scribble_hardening_smoothing_and_width_controls_wired(self):
+        ink = self.ink
+        for token in (
+            "smoothStroke(",
+            "smooth: t.smooth === 0 || t.smooth === 2 ? t.smooth : 1,",
+            'data-a="smooth"',
+            'data-a="taper" data-v="0"',
+            'data-a="taper" data-v="1"',
+            "return rev >= 4;",
+            "hitLegs.size >= 2",
+        ):
+            self.assertIn(token, ink, token)
 
 
 if __name__ == "__main__":
