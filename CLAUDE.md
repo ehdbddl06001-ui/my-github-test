@@ -223,6 +223,7 @@ merge=medkos-state`) + `pipelines/merge_state.py`(union/최댓값)가 자동 병
   `activeCtx`/`liveCtx`의 2D 컨텍스트 캐시(`desynchronized`) 및 매 프레임 `ctx.clip()` 제거 ② `EURO_PEN = [30, 0.8, 45]`(<0.25 px 지연) + 방향 정합 곡선형 다점 예측(`pickPredictedChain`, 최대 16 px · 저필압 자동 해제) ③ 드래그 중 `punchErase`(`destination-out` O(1) 즉시 천공) + `flushErase`에서 1회 벡터 확정.
   **애플 펜슬 원좌표 직결 · 0프레임 점 출력(같은 날 · v55)** — ① 기본 켬 `rawPen`(애플 펜슬 필터 생략 · 받은 raw 점 끝까지 즉시 잇기) + 프레임 0 `drawActiveDot` ② `PT_GAP = 0.55` · `PRED_CHAIN_MAX = 26` · `TIP_AHEAD_MS = 22` · 최대 4점 곡선 예측 · `minPress = 0.04` · wall-clock `(rvx, rvy)` 속도 추적 ③ 서브픽셀 실측 비율 `dx`/`dy` · `.ink-bar` `ResizeObserver` ④ opt-in `지연 진단(perf)` HUD.
   **자음·모음 시작/끝 위치 밀림 제거(같은 날 · v56)** — ① `a.raw` 모드에서 `hookTrim`·`pointerup` 끝점 스냅 비활성화로 닿고 뗀 원좌표 끝점을 그대로 보존 ② `v > 180 && a.travel > 4 / s` + `0.14` 필압 하한으로 느리거나 짧은 획의 예측 오버슈트·되튕김 차단 ③ `.ink-st`를 `.ink-bar` 우측 아래 `position:absolute; pointer-events:none` 배지로 분리해 상태 문구 변화에 따른 도구줄 리플로 제거.
+  **쓱쓱 지우기 완화 · 선 매끄럽게 · 균일 굵기 선택(같은 날 · v57)** — ① `isScribble`(`travel >= 120`, `diag * 3.9`, `dot < -0.72`, `rev >= 4`) 및 `findScribbleHits`(`tol + 2`, 2구간 이상 교차) 강화로 한글 오지움 방지 ② 시작·끝점과 급한 꺾임은 고정하고 중간 잔떨림만 정리하는 `smoothStroke` + `색 · 굵기` 내 `선 매끄럽게(원본/보통/부드럽게)` · `균일 굵기`/`끝 가늘게` 선택 UI.
   회귀: `python pipelines/test_ink.py`.
 
 ## 두 칸 학습 — 🎯 약점 칸 · ⚖️ 기본 칸 (2026-11-29 사용자 결정)

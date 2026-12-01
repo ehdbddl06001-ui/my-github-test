@@ -719,10 +719,10 @@ var MEDKOS_INK = (function () {
     }
     return out;
   }
-  // 쓱쓱 문질러 지우기 감지 — 같은 자리를 조밀하게 4번 이상(급반전 ≥ 3회) 왕복했는지 판정. 글자(ㄹ·ㅁ) · 원 · 직선은 제외.
+  // 쓱쓱 문질러 지우기 감지(v57) — 5획(급반전 ≥ 4회) 이상 조밀하게 왕복 문질렀을 때만 지운다. 흘려 쓴 한글(ㄹ·ㅁ·ㅂ) · 원 · 직선은 제외.
   function isScribble(pts, travel) {
     const n = (pts || []).length / 3;
-    if (n < 8 || !travel || travel < 48) return false;
+    if (n < 10 || !travel || travel < 120) return false;
     let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     const sm = [pts[0], pts[1]];
     for (let i = 0; i < n; i++) {
@@ -731,20 +731,51 @@ var MEDKOS_INK = (function () {
       if (Math.hypot(x - sm[sm.length - 2], y - sm[sm.length - 1]) >= 5) sm.push(x, y);
     }
     const w = x1 - x0, h = y1 - y0, big = Math.max(w, h), diag = Math.hypot(w, h);
-    if (big < 12 || travel < Math.max(48, diag * 2.6)) return false;
+    if (big < 20 || travel < Math.max(120, diag * 3.9)) return false;
     let pvx = 0, pvy = 0, hasPrev = false, rev = 0, leg = 0;
     for (let i = 2; i < sm.length; i += 2) {
       const dx = sm[i] - sm[i - 2], dy = sm[i + 1] - sm[i - 1], L = Math.hypot(dx, dy);
       if (L < 1) continue;
       leg += L;
       const ux = dx / L, uy = dy / L;
-      if (hasPrev && ux * pvx + uy * pvy < -0.55) {
-        if (leg >= 5 && leg <= 160) rev++;
+      if (hasPrev && ux * pvx + uy * pvy < -0.72) {
+        if (leg >= 10 && leg <= 180) rev++;
         leg = 0;
       }
       pvx = ux; pvy = uy; hasPrev = true;
     }
-    return rev >= 3;
+    return rev >= 4;
+  }
+  // 획 매끄럽게(v57) — 시작·끝점과 급한 꺾임(자음·모음 각진 모서리)은 고정한 채 중간 미세 떨림(울퉁불퉁)만 다듬는다.
+  function smoothStroke(pts, level) {
+    const passes = level === 2 ? 5 : (level === 1 ? 2 : 0), n = (pts || []).length / 3;
+    if (!passes || n < 4) return pts;
+    const arc = new Array(n);
+    arc[0] = 0;
+    for (let i = 1; i < n; i++) arc[i] = arc[i - 1] + Math.hypot(pts[i * 3] - pts[i * 3 - 3], pts[i * 3 + 1] - pts[i * 3 - 2]);
+    const total = arc[n - 1];
+    if (!(total > 2)) return pts;
+    const win = Math.max(3.5, Math.min(8, total * 0.12)), cosLim = level === 2 ? 0.25 : 0.42;
+    const pin = new Uint8Array(n);
+    pin[0] = 1; pin[n - 1] = 1;
+    for (let i = 1; i < n - 1; i++) {
+      let a = i - 1, b = i + 1;
+      while (a > 0 && arc[i] - arc[a] < win) a--;
+      while (b < n - 1 && arc[b] - arc[i] < win) b++;
+      const vx1 = pts[i * 3] - pts[a * 3], vy1 = pts[i * 3 + 1] - pts[a * 3 + 1], L1 = Math.hypot(vx1, vy1);
+      const vx2 = pts[b * 3] - pts[i * 3], vy2 = pts[b * 3 + 1] - pts[i * 3 + 1], L2 = Math.hypot(vx2, vy2);
+      if (L1 > 0.5 && L2 > 0.5 && (vx1 * vx2 + vy1 * vy2) / (L1 * L2) < cosLim) pin[i] = 1;
+    }
+    let cur = pts.slice(), nxt = pts.slice();
+    for (let p = 0; p < passes; p++) {
+      for (let i = 1; i < n - 1; i++) {
+        if (pin[i]) continue;
+        nxt[i * 3] = cur[i * 3 - 3] * 0.25 + cur[i * 3] * 0.5 + cur[i * 3 + 3] * 0.25;
+        nxt[i * 3 + 1] = cur[i * 3 - 2] * 0.25 + cur[i * 3 + 1] * 0.5 + cur[i * 3 + 4] * 0.25;
+      }
+      const tmp = cur; cur = nxt; nxt = tmp;
+    }
+    return cur;
   }
   // 되돌리기 · 다시실행의 한 걸음 — doc 을 고치고 **그 반대 걸음**을 돌려준다(되돌리기 더미 ↔ 다시실행 더미가 서로 주고받는다).
   //   { add: sid } = 그 획을 뺀다(묘비를 남긴다) → { put: 획 }      { put: 획 } = 그 획을 새 id 로 넣는다 → { add: 새 sid }
@@ -777,7 +808,7 @@ var MEDKOS_INK = (function () {
   const core = { W, pack, unpack, mergeDocs, sameDoc, emptyDoc, normDoc, countStrokes, seal, unseal, loginKey, snapOf, snapStale, changedParts, sigOf,
                  euroNew, euroStep, curveSamples, strokeSamples, ribbon, polyTurn, evenStroke, straightenH, hookTrim, loopShape, taperWs, histApply,
                  penPressure, rdp, detectShape, splitStrokeByCircle, splitStrokeByCapsule, segsNear, pickPrediction, pickPredictedChain, shouldSnapEnd,
-                 pointInPoly, strokesInLasso, transformPts, isScribble, COLORS, HLS, EURO, EURO_PEN, PT_GAP, TIP_AHEAD_MS, PRED_MAX, PRED_CHAIN_MAX };
+                 pointInPoly, strokesInLasso, transformPts, isScribble, smoothStroke, COLORS, HLS, EURO, EURO_PEN, PT_GAP, TIP_AHEAD_MS, PRED_MAX, PRED_CHAIN_MAX };
   if (typeof document === "undefined") return core;          // node 시험 — 아래는 화면이 있을 때만
 
   /* ───────── 기기 저장소(IndexedDB · 없으면 메모리) ───────── */
@@ -953,6 +984,7 @@ var MEDKOS_INK = (function () {
              rawPen: t.rawPen !== false,         // 펜슬 원좌표 직결(v55) — 필터 보정 없이 펜촉 좌표 그대로 바로 그린다(기본 켬)
              perf: !!t.perf,                     // 지연 진단 HUD — 상태 줄에 입력 Hz · coalesced · 예측 길이 · 프레임 시간 표시
              taper: t.taper !== false,           // 획의 들머리 · 꼬리를 가늘게
+             smooth: t.smooth === 0 || t.smooth === 2 ? t.smooth : 1, // 선 매끄럽게 — 0=원본 · 1=보통(기본) · 2=부드럽게
              engine: t.engine === 1 ? 1 : 2 };   // 2 = 새 필기 엔진(기본) · 1 = 이전 엔진(기기에서 문제가 보이면 되돌리는 스위치)
   }
   const eng2 = () => UI.tool.engine !== 1;
@@ -1196,8 +1228,13 @@ var MEDKOS_INK = (function () {
           <div class="ink-pal-h">굵기 — 막대의 세 칸 가운데 고른 칸을 조절한다</div>
           <div class="ink-pal-r">${WIDTHS.map((w) => `<button data-a="w" data-w="${w}" class="ink-wd" aria-label="굵기"><i style="height:${Math.max(1.5, w * 1.6)}px"></i></button>`).join("")}</div>
           <div class="ink-pal-r"><input type="range" data-in="width" min="${W_MIN}" max="${W_MAX}" step="0.1" aria-label="굵기 미세 조절" /><span class="ink-val" data-val="width"></span></div>
-          <div class="ink-pal-r"><button data-a="taper" title="획의 들머리와 꼬리를 가늘게 — 펜이 닿고 떨어지는 모양. 끄면 처음부터 끝까지 같은 굵기">획 끝 가늘게</button>
-            <button data-a="scribble" title="펜으로 같은 곳을 쓱쓱 문지르면 밑에 있는 획을 바로 지운다">쓱쓱 문질러 지우기</button></div>
+          <div class="ink-pal-r"><button data-a="taper" data-v="0" title="처음부터 끝까지 같은 굵기 — 완전 균일 볼펜 선">균일 굵기</button>
+            <button data-a="taper" data-v="1" title="획의 들머리와 꼬리를 자연스럽게 가늘게">끝 가늘게</button>
+            <button data-a="scribble" title="펜으로 같은 곳을 5번 이상 빠르게 왕복 문지르면 밑에 있는 획을 지운다">쓱쓱 지우기</button></div>
+          <div class="ink-pal-h">선 매끄럽게 — 시작 · 끝점과 꺾임은 고정하고 울퉁불퉁한 떨림만 다듬는다</div>
+          <div class="ink-pal-r"><button data-a="smooth" data-v="0" title="손 움직임 원좌표 그대로(보정 없음)">원본</button>
+            <button data-a="smooth" data-v="1" title="자음 · 모음 꺾임은 살리고 잔떨림만 정리(기본)">보통</button>
+            <button data-a="smooth" data-v="2" title="곡선과 직선을 더 매끄럽게 다듬는다">부드럽게</button></div>
           <div class="ink-pal-h">형광펜 색</div>
           <div class="ink-pal-r ink-grid">${HLS.map((c) => `<button data-a="hlc" data-c="${c}" class="ink-dot" style="--c:${c}" aria-label="형광펜 색"></button>`).join("")}</div>
           <div class="ink-pal-h">형광펜 굵기 — 막대의 세 칸 가운데 고른 칸을 조절한다</div>
@@ -1411,7 +1448,9 @@ var MEDKOS_INK = (function () {
     UI.el.classList.toggle("eng1", !eng2());                        // 이전 엔진 — 형광펜 층을 쓰지 않는다
     // 펜 모드에서는 브라우저가 한 손가락 · 손바닥으로 화면을 넘기지 못하게 한다(넘기기는 bindZoom 의 두 손가락 제스처가 한다)
     UI.layer.style.touchAction = t.finger || penMode() ? "none" : "pan-x pan-y";
-    on("[data-a=palm]", t.palm); on("[data-a=taper]", t.taper); on("[data-a=rawpen]", t.rawPen); on("[data-a=perf]", t.perf);
+    on("[data-a=palm]", t.palm); on("[data-a=rawpen]", t.rawPen); on("[data-a=perf]", t.perf);
+    UI.pal.querySelectorAll("[data-a=taper]").forEach((b) => b.classList.toggle("on", (b.getAttribute("data-v") === "1") === !!t.taper));
+    UI.pal.querySelectorAll("[data-a=smooth]").forEach((b) => b.classList.toggle("on", Number(b.getAttribute("data-v")) === t.smooth));
     const st = UI.st || {}, L = g("LEARN"), fb = UI.el.querySelector("[data-a=flag]"), nb = UI.el.querySelector("[data-a=next]");
     const canFlag = st.kind === "q" && !st.solve && st.q && !st.q.isVariant && L && typeof L.setFlag === "function";
     fb.hidden = !canFlag; nb.hidden = !(st.quiz && !st.solve);
@@ -1433,7 +1472,7 @@ var MEDKOS_INK = (function () {
       other.hidden = true; me.hidden = !me.hidden;
       return;
     }
-    const keepOpen = ["color", "w", "hlc", "hlstraight", "hlonly", "esize", "emode", "scribble", "paper", "zin", "zout"].indexOf(a) >= 0;
+    const keepOpen = ["color", "w", "hlc", "hlstraight", "hlonly", "esize", "emode", "scribble", "smooth", "paper", "zin", "zout"].indexOf(a) >= 0;
     if (a === "color") pickColor(b.getAttribute("data-c"));
     else if (a === "tool") {                                       // 볼펜 · 만년필 · 올가미 · 레이저 · 읽기
       const k = b.getAttribute("data-k");
@@ -1451,6 +1490,7 @@ var MEDKOS_INK = (function () {
     else if (a === "esize") t.eraseD = Number(b.getAttribute("data-d"));
     else if (a === "emode") t.eraseMode = b.getAttribute("data-m") === "stroke" ? "stroke" : "part";
     else if (a === "scribble") t.scribble = !t.scribble;
+    else if (a === "smooth") { const v = Number(b.getAttribute("data-v")); t.smooth = v === 0 || v === 2 ? v : 1; }
     else if (a === "paper") { const p = b.getAttribute("data-p"); if (["ruled", "grid", "dot", "blank"].indexOf(p) >= 0) t.paper = p; }
     else if (a === "hlonly") t.hlOnly = !t.hlOnly;
     else if (a === "engine") {                                     // 엔진을 바꾸면 조각을 전부 다시 그린다(형광펜 층을 쓰는지가 달라진다)
@@ -1465,7 +1505,7 @@ var MEDKOS_INK = (function () {
     else if (a === "rawpen") { t.rawPen = !t.rawPen; status(t.rawPen ? "펜슬 원좌표 직결 — 필터 지연 없이 펜촉 위치 그대로 그립니다" : "펜슬 떨림 보정 켬"); }
     else if (a === "perf") { t.perf = !t.perf; status(t.perf ? "지연 진단 켬 — 한 획 쓰면 Hz · 예측 · ms가 보입니다" : ""); }
     else if (a === "taper") {                                      // 획의 모양이 바뀐다 — 있는 획을 전부 다시 그린다
-      t.taper = !t.taper;
+      t.taper = b.hasAttribute("data-v") ? b.getAttribute("data-v") === "1" : !t.taper;
       saveTool(); paintBar();
       if (UI.rec) { rebuildRuntime(); layout(true); }
       return;
@@ -2231,6 +2271,7 @@ var MEDKOS_INK = (function () {
       const k = a.pts.length / 3;
       if (a.st.t) return commitStroke(a, true);                   // 형광펜은 덧층에만 그렸다 → 조각에 옮겨 그린다
       if (k === 1) return commitStroke(a, true);
+      if (!a.st.t && eng2() && UI.tool.smooth > 0 && k >= 4) a.pts = smoothStroke(a.pts, UI.tool.smooth);
       const lx = a.pts[(k - 1) * 3] + a.ox, ly = a.pts[(k - 1) * 3 + 1] + a.oy;
       if (!a.raw) inkPiece(a.st, a.mx, a.my, (a.mx + lx) / 2, (a.my + ly) / 2, lx, ly, a.mw, liveW(a, k === 2 ? a.ws[1] : a.ws[k - 1], a.travel));
       // 고른 굵기로 쓴 획은 쓰는 동안 그린 것이 곧 마지막 모양이라 다시 그리지 않는다. 「획 끝 가늘게」는 꼬리가 펜을 뗀 뒤에야 정해지므로 그 획만 다시 그린다.
@@ -2710,21 +2751,35 @@ var MEDKOS_INK = (function () {
       sx0 = Math.min(sx0, x); sx1 = Math.max(sx1, x); sy0 = Math.min(sy0, y); sy1 = Math.max(sy1, y);
       if (Math.hypot(x - sm[sm.length - 2], y - sm[sm.length - 1]) >= 4 || i === n - 1) sm.push(x, y);
     }
+    const mSeg = Math.max(0, sm.length / 2 - 1), segLeg = new Array(mSeg);
+    let pvx = 0, pvy = 0, hasPrev = false, legId = 0;
+    for (let i = 0; i < mSeg; i++) {
+      const dx = sm[i * 2 + 2] - sm[i * 2], dy = sm[i * 2 + 3] - sm[i * 2 + 1], L = Math.hypot(dx, dy);
+      if (L >= 1) {
+        const ux = dx / L, uy = dy / L;
+        if (hasPrev && ux * pvx + uy * pvy < -0.5) legId++;
+        pvx = ux; pvy = uy; hasPrev = true;
+      }
+      segLeg[i] = legId;
+    }
     const hits = [];
     Object.keys(UI.rt).forEach((sid) => {
       const st = UI.rt[sid];
       if (hiddenBlock(st.b) || veiled(sid)) return;
-      const o = org(st.b), tol = st.w / 2 + 4;
+      const o = org(st.b), tol = st.w / 2 + 2;
       if (o.x + st.x1 + tol < sx0 || o.x + st.x0 - tol > sx1 || o.y + st.y1 + tol < sy0 || o.y + st.y0 - tol > sy1) return;
-      const q = st.pts, m = q.length / 3;
-      let hit = false;
-      for (let i = 0; i < sm.length - 2 && !hit; i += 2) {
-        for (let j = 0; j < m && !hit; j++) {
+      const q = st.pts, m = q.length / 3, hitLegs = new Set();
+      for (let i = 0; i < mSeg && hitLegs.size < 2; i++) {
+        const lid = segLeg[i];
+        if (hitLegs.has(lid)) continue;
+        for (let j = 0; j < m; j++) {
           const j2 = j + 1 < m ? j + 1 : j;
-          if (segsNear(sm[i], sm[i + 1], sm[i + 2], sm[i + 3], q[j * 3] + o.x, q[j * 3 + 1] + o.y, q[j2 * 3] + o.x, q[j2 * 3 + 1] + o.y, tol)) hit = true;
+          if (segsNear(sm[i * 2], sm[i * 2 + 1], sm[i * 2 + 2], sm[i * 2 + 3], q[j * 3] + o.x, q[j * 3 + 1] + o.y, q[j2 * 3] + o.x, q[j2 * 3 + 1] + o.y, tol)) {
+            hitLegs.add(lid); break;
+          }
         }
       }
-      if (hit) hits.push(sid);
+      if (hitLegs.size >= 2) hits.push(sid);
     });
     return hits;
   }
