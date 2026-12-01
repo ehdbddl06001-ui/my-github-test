@@ -59,7 +59,7 @@ var MEDKOS_INK = (function () {
   const PAIR_MS = 350, PALM_AFTER_PEN = 900, PALM_JUMP = 1.35, PALM_HOP = 90, ZOOM_DEAD = 0.12, PAN_SLOP = 6, PAN_UNDO = [120, 700];
   /* 필기감(2026-11-23 · v53 굿노트급 펜촉 추종 · 끝점 뭉개짐 해소)
      PT_GAP     받는 점 사이의 최소 간격을 **화면 px** 로 — 배율과 무관하게 같은 촘촘함
-     TIP_*/PRED 예측 점은 진행 방향이 맞을 때만 최대 PRED_MAX(3.5 px)까지 한 점만 그려 꺾임/끝점 튐을 막는다
+     TIP_*, PRED_* 예측 점은 진행 방향이 맞을 때만 최대 PRED_MAX(3.5 px)까지 한 점만 그려 꺾임/끝점 튐을 막는다
      TAPER_*    획의 들머리 · 꼬리를 가늘게(닿고 떨어지는 모양) — 「색 · 굵기 ▸ 획 끝 가늘게」로 끈다 */
   const PT_GAP = 0.9, TIP_AHEAD_MS = 6, TIP_AHEAD_MAX = 7, PRED_MAX = 3.5, TAPER_MIN = 0.55;
   // 끌린 꼬리 다듬기(2026-11-24) — 압력이 획 중앙값의 HOOK_PR 배 아래인 양 끝 구간을 화면 HOOK_MAX px 까지 잘라 낸다. BAR_LAZY ms = 도구줄 갱신 미루기
