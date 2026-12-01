@@ -221,6 +221,7 @@ merge=medkos-state`) + `pipelines/merge_state.py`(union/최댓값)가 자동 병
   rAF 단위 더러운 타일만 재그리기(`scheduleErasePaint`, 드래그 중 DOM 측정 · `ensureTiles` 금지).
   **초저지연 배치 엔진 · 즉시 지우개(같은 날 · v54)** — ① coalesced 포인트를 프레임당 1회 `drawActiveBatch`(볼펜 단일 `stroke` · 만년필 단일 `ribbon fill`)로 통합하고
   `activeCtx`/`liveCtx`의 2D 컨텍스트 캐시(`desynchronized`) 및 매 프레임 `ctx.clip()` 제거 ② `EURO_PEN = [30, 0.8, 45]`(<0.25 px 지연) + 방향 정합 곡선형 다점 예측(`pickPredictedChain`, 최대 16 px · 저필압 자동 해제) ③ 드래그 중 `punchErase`(`destination-out` O(1) 즉시 천공) + `flushErase`에서 1회 벡터 확정.
+  **애플 펜슬 원좌표 직결 · 0프레임 점 출력(같은 날 · v55)** — ① 기본 켬 `rawPen`(애플 펜슬 필터 생략 · 받은 raw 점 끝까지 즉시 잇기) + 프레임 0 `drawActiveDot` ② `PT_GAP = 0.55` · `PRED_CHAIN_MAX = 26` · `TIP_AHEAD_MS = 22` · 최대 4점 곡선 예측 · `minPress = 0.04` · wall-clock `(rvx, rvy)` 속도 추적 ③ 서브픽셀 실측 비율 `dx`/`dy` · `.ink-bar` `ResizeObserver` ④ opt-in `지연 진단(perf)` HUD.
   회귀: `python pipelines/test_ink.py`.
 
 ## 두 칸 학습 — 🎯 약점 칸 · ⚖️ 기본 칸 (2026-11-29 사용자 결정)
