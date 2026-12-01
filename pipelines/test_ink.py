@@ -830,7 +830,7 @@ class GoodNotesCore(unittest.TestCase):
     def test_split_stroke_by_capsule_cuts_fast_drag_without_per_step_gaps(self):
         out = run_node(CORE % (
             "out.hit=I.splitStrokeByCapsule([50,0,.5, 50,100,.5],0,40,100,60,8);"
-            "out.miss=I.splitStrokeByCapsule([50,0,.5, 50,100,.5],0,0,100,0,8);"
+            "out.miss=I.splitStrokeByCapsule([50,0,.5, 50,100,.5],0,-20,100,-20,8);"
             "out.tap=I.splitStrokeByCapsule([0,0,.5, 100,0,.5],50,0,50,0,10)"))
         self.assertEqual(len(out["hit"]), 2)
         self.assertLess(out["hit"][0][-2], 46)
