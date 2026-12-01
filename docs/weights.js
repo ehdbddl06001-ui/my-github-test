@@ -6,7 +6,7 @@ window.MEDKOS_WEIGHTS = {
  },
  "topics": {
   "Infectious Disease": 1.19,
-  "Allergy": 1.14,
+  "Allergy": 1.13,
   "Cardiology": 1.21,
   "Medical Law": 1.06,
   "Nephrology": 1.07,
@@ -35,14 +35,14 @@ window.MEDKOS_WEIGHTS = {
   "검사 선택": 1.04,
   "기전": 0.89,
   "진단": 0.81,
-  "예후": 0.93,
+  "예후": 0.94,
   "감별": 1.26,
   "금기": 1.01
  },
  "source": "2026 2차 임상의학종합평가 (2026-11-27)",
  "live": {
-  "asof": "2026-12-01",
-  "exam_factor": 0.955,
+  "asof": "2026-12-02",
+  "exam_factor": 0.944,
   "medkos_first_attempts": 148,
   "medkos_wrong": 86
  },
