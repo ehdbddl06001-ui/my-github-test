@@ -861,6 +861,15 @@ class GoodNotesCore(unittest.TestCase):
         self.assertEqual(out["corner"], [[20, 0]])
         self.assertEqual(out["liftoff"], [])
 
+    def test_v55_predicted_chain_supports_4_points_26px_and_low_minpress(self):
+        out = run_node(CORE % (
+            "const pts=[0,0,.5, 10,0,.5];"
+            "out.four=I.pickPredictedChain(pts,[15,0],[[20,0],[26,1],[32,3],[38,6]],0,0,I.PRED_CHAIN_MAX,0.04,0.06);"
+            "out.lift=I.pickPredictedChain(pts,[15,0],[[20,0],[26,1]],0,0,I.PRED_CHAIN_MAX,0.04,0.02)"))
+        self.assertEqual(len(out["four"]), 4)
+        self.assertGreater(out["four"][-1][0], 35)
+        self.assertEqual(out["lift"], [])
+
 
 class GoodNotesV52(unittest.TestCase):
     """필기 v52(2026-12-01) — 활성 층 · O(1) 찍기 · 올가미 · 읽기 모드 · 부분 지우개 · 종이 템플릿 연결."""
@@ -925,6 +934,33 @@ class GoodNotesV54(unittest.TestCase):
         self.assertNotIn("ctx.clip(", body("activeCtx"))
         self.assertNotIn("ctx.clip(", body("liveCtx"))
         self.assertIn('"destination-out"', body("punchErase"))
+
+
+class GoodNotesV55(unittest.TestCase):
+    """필기 v55(2026-12-01) — 원좌표 직결 · 프레임 0 점 출력 · 서브픽셀 보정 · 26px 4점 예측 · 지연 진단 HUD."""
+
+    def setUp(self):
+        self.ink = (DOCS / "ink.js").read_text(encoding="utf-8")
+
+    def test_v55_raw_direct_dot_subpixel_and_perf_hud_wired(self):
+        ink = self.ink
+        body = lambda name: ink[ink.index(f"  function {name}("):ink.index("\n  }\n", ink.index(f"  function {name}("))]
+        for token in (
+            "const PT_GAP = 0.55, TIP_AHEAD_MS = 22, TIP_AHEAD_MAX = 7, PRED_MAX = 3.5, PRED_CHAIN_MAX = 26,",
+            "rawPen: t.rawPen !== false,",
+            "perf: !!t.perf,",
+            'data-a="rawpen"',
+            'data-a="perf"',
+            "a.raw || !a.f || a.line ? pt(ev)",
+            "drawActiveDot(",
+            "out.length < 4",
+        ):
+            self.assertIn(token, ink, token)
+        self.assertGreaterEqual(ink.count("drawActiveDot("), 2)
+        for fn in ("activeCtx", "liveCtx"):
+            self.assertIn("m.dx * m.s", body(fn))
+            self.assertIn("m.dy * m.s", body(fn))
+        self.assertIn('el.querySelector(".ink-bar")', ink)
 
 
 if __name__ == "__main__":
