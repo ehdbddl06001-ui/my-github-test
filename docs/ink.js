@@ -2147,16 +2147,18 @@ var MEDKOS_INK = (function () {
       if (a.tip) {
         const vx = a.raw ? a.rvx : (a.f.vx || a.rvx), vy = a.raw ? a.rvy : (a.f.vy || a.rvy);
         const v = Math.hypot(vx, vy), s = measure().s, lastP = a.rp.length ? a.rp[a.rp.length - 1] : -1;
-        const predLim = Math.min(PRED_CHAIN_MAX, Math.max(5.5, v * 0.028)) / s;
+        const predLim = v > 180 && a.travel > 4 / s ? Math.min(PRED_CHAIN_MAX, (v - 160) * 0.016) / s : 0;
         if (typeof e.getPredictedEvents === "function") {
           const pv = e.getPredictedEvents();
           if (pv && pv.length) {
             if (perfOn) a.perfHwPredMax = Math.max(a.perfHwPredMax, pv.length);
-            const chain = pickPredictedChain(a.pts, a.tip, pv.slice(0, 4).map(pt), a.ox, a.oy, predLim, 0.04, lastP);
-            if (chain.length) { a.preds = chain; a.pred = chain[chain.length - 1]; }
+            if (predLim > 0) {
+              const chain = pickPredictedChain(a.pts, a.tip, pv.slice(0, 4).map(pt), a.ox, a.oy, predLim, 0.14, lastP);
+              if (chain.length) { a.preds = chain; a.pred = chain[chain.length - 1]; }
+            }
           }
         }
-        if (!a.pred && v > 80 && !(lastP >= 0 && lastP < 0.04)) {
+        if (!a.pred && predLim > 0 && v > 180 && !(lastP >= 0 && lastP < 0.14)) {
           const ahead = Math.min(PRED_CHAIN_MAX * 0.65, v * TIP_AHEAD_MS / 1000);
           a.pred = pickPrediction(a.pts, a.tip, [a.tip[0] + vx / v * ahead / s, a.tip[1] + vy / v * ahead / s], a.ox, a.oy, predLim);
         }
@@ -2197,7 +2199,7 @@ var MEDKOS_INK = (function () {
         a.pts = [a.pts[0], a.pts[1], 0.5, z[0], z[1], 0.5];
         return commitStroke(a, true);
       }
-      if (a.f && e.type === "pointerup") {                        // 떨림 보정 끝점 보정 — 짧은 정합 연장만 허용하고, 저필압 튐/급꺾임/긴 점프(뭉개짐)는 차단
+      if (a.f && e.type === "pointerup") { if (!a.raw) {            // 떨림 보정 끝점 보정 — 원좌표 직결(a.raw)에서는 리프트오프 튐 방지를 위해 생략
         const q = pt(e), n = a.pts.length, x = q[0] - a.ox, y = q[1] - a.oy, lx = a.pts[n - 3], ly = a.pts[n - 2];
         const maxSnap = (a.type === "pen" ? PRED_MAX : 8) / measure().s;
         if (shouldSnapEnd(a.pts, a.rp, x, y, maxSnap, a.gap * 0.5)) {
@@ -2207,14 +2209,13 @@ var MEDKOS_INK = (function () {
           a.tl.push(a.travel);
           a.ws.push(a.ws[a.ws.length - 1]);
           const kk = a.pts.length / 3;
-          if (!a.st.t && kk >= (a.raw ? 2 : 3)) {
-            const mx = a.raw ? x + a.ox : (lx + x) / 2 + a.ox, my = a.raw ? y + a.oy : (ly + y) / 2 + a.oy;
-            const mw = liveW(a, a.raw ? a.ws[kk - 1] : (a.ws[kk - 2] + a.ws[kk - 1]) / 2, a.raw ? a.travel : (a.tl[kk - 2] + a.tl[kk - 1]) / 2);
-            inkPiece(a.st, a.mx, a.my, a.raw ? (a.mx + mx) / 2 : lx + a.ox, a.raw ? (a.my + my) / 2 : ly + a.oy, mx, my, a.mw, mw);
+          if (!a.st.t && kk >= 3) {
+            const mx = (lx + x) / 2 + a.ox, my = (ly + y) / 2 + a.oy, mw = liveW(a, (a.ws[kk - 2] + a.ws[kk - 1]) / 2, (a.tl[kk - 2] + a.tl[kk - 1]) / 2);
+            inkPiece(a.st, a.mx, a.my, lx + a.ox, ly + a.oy, mx, my, a.mw, mw);
             a.mx = mx; a.my = my; a.mw = mw;
           }
         }
-      }
+      } }
       if (a.st.t && UI.tool.hlStraight && eng2()) {               // 형광펜 자동 수평 직선 — 거의 가로로 그었으면 반듯하게 편다
         const z = straightenH(a.pts);
         if (z) a.pts = z;
@@ -2224,8 +2225,8 @@ var MEDKOS_INK = (function () {
         const hits = findScribbleHits(a);
         if (hits.length) { clearActive(); eraseBatch(hits, "쓱쓱 지우기"); return; }
       }
-      // 고른 굵기 — 펜을 대고 떼며 끌린 구간(압력이 아주 낮다)을 잘라 낸다. 이전 엔진에서만 타일을 다시 그린다
-      const hk = UI.tool.even && !a.st.t && eng2() ? hookTrim(a.pts, a.rp, HOOK_MAX / measure().s, HOOK_MIN / measure().s) : null;
+      // 고른 굵기 — 필터 모드(!a.raw)에서만 끌린 끝 구간을 다듬는다(원좌표 직결에서는 자음·모음 시작/끝점이 잘려 어긋나지 않게 보존)
+      const hk = UI.tool.even && !a.raw && !a.st.t && eng2() ? hookTrim(a.pts, a.rp, HOOK_MAX / measure().s, HOOK_MIN / measure().s) : null;
       if (hk) { if (!eng2()) staleOf(a); a.pts = a.pts.slice(hk[0] * 3, (hk[1] + 1) * 3); return commitStroke(a, true); }
       const k = a.pts.length / 3;
       if (a.st.t) return commitStroke(a, true);                   // 형광펜은 덧층에만 그렸다 → 조각에 옮겨 그린다

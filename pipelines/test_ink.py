@@ -963,5 +963,26 @@ class GoodNotesV55(unittest.TestCase):
         self.assertIn('el.querySelector(".ink-bar")', ink)
 
 
+class GoodNotesV56(unittest.TestCase):
+    """필기 v56(2026-12-01) — 원좌표 직결 끝점 보존(hookTrim · pointerup 스냅 제외) · 저속 예측 차단 · 상태 줄 무리플로 배지."""
+
+    def setUp(self):
+        self.ink = (DOCS / "ink.js").read_text(encoding="utf-8")
+        self.css = (DOCS / "style.css").read_text(encoding="utf-8")
+
+    def test_v56_exact_endpoints_gated_prediction_and_floating_status(self):
+        ink, css = self.ink, self.css
+        for token in (
+            "UI.tool.even && !a.raw && !a.st.t && eng2() ? hookTrim(",
+            'if (a.f && e.type === "pointerup") { if (!a.raw) {',
+            "v > 180 && a.travel > 4 / s ? Math.min(PRED_CHAIN_MAX, (v - 160) * 0.016) / s : 0",
+            "predLim, 0.14, lastP",
+        ):
+            self.assertIn(token, ink, token)
+        self.assertNotIn("Math.max(5.5,", ink)
+        self.assertIn("position:absolute; right:10px; top:calc(100% + 4px)", css)
+        self.assertIn(".ink-st:empty{display:none}", css)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

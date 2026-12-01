@@ -670,7 +670,10 @@ body.ink-open{overflow:hidden}
 .ink-tools{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
 .ink-dot{width:30px; height:30px; padding:0 !important; border-radius:50%; background:var(--c) !important; border:2px solid var(--line) !important}
 .ink-dot.on{box-shadow:0 0 0 2px var(--card), 0 0 0 4px var(--ink)}
-.ink-st{margin-left:auto; font-size:.8rem; color:var(--muted)}
+.ink-st{position:absolute; right:10px; top:calc(100% + 4px); z-index:4; pointer-events:none; font-size:.75rem; line-height:1.35; font-variant-numeric:tabular-nums;
+  color:var(--muted); background:var(--card); border:1px solid var(--line); border-radius:999px; padding:2px 9px;
+  max-width:calc(100vw - 24px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ink-st:empty{display:none}
 .ink-st.ok{color:var(--ok)} .ink-st.bad{color:var(--bad-ink)}
 /* 펜 모드 안내(2026-11-23) — 펜슬을 처음 쓴 기기에 한 번: 넘기기 · 확대는 두 손가락으로 */
 .ink-hint{flex-basis:100%; font-size:.82rem; line-height:1.45; color:var(--ink); background:var(--accent-soft-2); border:1px solid var(--accent); border-radius:8px; padding:5px 10px}
