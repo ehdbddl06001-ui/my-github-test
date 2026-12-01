@@ -2,6 +2,2478 @@
 // 원본: content/kmle/**/*.md  →  `python pipelines/export_kmle_web.py`로 재생성
 window.KMLE_CONTENT_QUESTIONS = [
  {
+  "id": "kmle-2026-2084",
+  "exam": "kmle",
+  "subject": "Preventive Medicine",
+  "subject_file": "Preventive Medicine",
+  "subtopic": "Strokes Prevented and Bleeds Caused by a New Drug over Three Years in a Randomized Trial of Older Adults with an Irregular Heart Rhythm",
+  "type": "Strokes Prevented and Bleeds Caused by a New Drug over Three Years in a Randomized Trial of Older Adults with an Irregular Heart Rhythm",
+  "difficulty": 2,
+  "created": "2026-12-02",
+  "vignette": "65세 이상 심방세동 환자 6,000명을 무작위로 두 군으로 나누어 3,000명에게는 새 항혈전제를, 3,000명에게는 위약을 3년 동안 주었다. 두 군의 나이·성별·고혈압·당뇨병 비율은 비슷했고 추적 탈락은 두 군 모두 2 % 미만이었다. 3년 동안 뇌졸중은 위약군에서 300명(10 %), 새 약군에서 150명(5 %)에게 생겼다. 같은 기간 수혈이 필요한 큰 출혈은 위약군에서 60명(2 %), 새 약군에서 90명(3 %)에게 생겼다. 연구자는 이 약이 뇌졸중 위험을 50 % 줄였다고 발표했다.",
+  "question": "이 결과에서 3년 동안 뇌졸중 1건을 막기 위해 새 약으로 치료해야 하는 환자 수는?",
+  "options": [
+   "2명",
+   "5명",
+   "10명",
+   "50명",
+   "20명"
+  ],
+  "answer": 5,
+  "explanationText": "- 정답근거: ① 절대위험감소 = 위약군 발생률 10 % − 새 약군 발생률 5 % = 5 %(0.05). ② 치료필요수 = 1 / 절대위험감소 = 1 / 0.05 = 20명 — 3년 동안 20명을 치료하면 뇌졸중 1건을 막는다. 발표된 50 %는 상대위험감소(5 % / 10 %)라 기저 위험을 반영하지 않는다. 참고로 큰 출혈은 1 / (3 % − 2 %) = 100명을 치료할 때 1건 더 생긴다(위해필요수).\n- 오답감별:\n  - (A) 상대위험감소(0.5)의 역수다.\n  - (B) 절대위험감소 5 %를 역수로 바꾸지 않고 숫자 그대로 쓴 값이다.\n  - (C) 위약군 발생률(10 %)의 역수다.\n  - (D) 상대위험감소 50 %를 그대로 쓴 값이다.\n- 임상핵심: 치료필요수 = 1 / 절대위험감소 — 상대위험감소는 기저 위험을 반영하지 않는다.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 4장 Decision-Making in Clinical Medicine",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "① 절대위험감소 = 위약군 발생률 10 % − 새 약군 발생률 5 % = 5 %(0.05). ② 치료필요수 = 1 / 절대위험감소 = 1 / 0.05 = 20명 — 3년 동안 20명을 치료하면 뇌졸중 1건을 막는다. 발표된 50 %는 상대위험감소(5 % / 10 %)라 기저 위험을 반영하지 않는다. 참고로 큰 출혈은 1 / (3 % − 2 %) = 100명을 치료할 때 1건 더 생긴다(위해필요수)."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) 상대위험감소(0.5)의 역수다.\n(B) 절대위험감소 5 %를 역수로 바꾸지 않고 숫자 그대로 쓴 값이다.\n(C) 위약군 발생률(10 %)의 역수다.\n(D) 상대위험감소 50 %를 그대로 쓴 값이다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "치료필요수 = 1 / 절대위험감소 — 상대위험감소는 기저 위험을 반영하지 않는다."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 4장 Decision-Making in Clinical Medicine"
+   }
+  ],
+  "source": "KMLE 2026 / Claude",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "예후",
+   "decision": "치료필요수는 절대위험감소의 역수다 — 상대위험감소(50 %)로 계산하지 않는다.",
+   "rival": [
+    "A",
+    "D"
+   ],
+   "discriminator": "50 %는 상대위험감소이고, 1 / 0.5 = 2나 50을 고르면 상대 지표로 계산한 것이다. 절대위험감소는 10 % − 5 % = 5 %다.",
+   "steps": 2,
+   "chain": [
+    "위약군 10 % · 새 약군 5 % → 절대위험감소 5 %(상대위험감소 50 %와 구분)",
+    "치료필요수 = 1 / 0.05 → 20명"
+   ],
+   "key": [
+    {
+     "item": "위약군에서 300명(10 %), 새 약군에서 150명(5 %)",
+     "why": "두 군의 사건 발생률 — 절대위험감소 5 %",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "뇌졸중 위험을 50 % 줄였다고 발표했다",
+     "why": "상대위험감소 — 치료필요수 계산에 쓰지 않는다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "위약군에서 60명(2 %), 새 약군에서 90명(3 %)",
+     "why": "큰 출혈의 위해필요수(100명) — 묻는 값이 아니다",
+     "also": []
+    },
+    {
+     "item": "무작위로 두 군으로 나누어",
+     "why": "두 군 비교가 타당하다",
+     "also": []
+    }
+   ],
+   "summary": "뇌졸중 발생이 10 %에서 5 %로 줄어 절대위험감소는 5 %이고, 치료필요수는 그 역수인 20명이다. 발표된 50 %는 상대위험감소라 치료필요수 계산에 쓰지 않는다.",
+   "switch": null
+  },
+  "reviewStatus": "unreviewed",
+  "track": "base",
+  "objective": "cn.prev.effect-measures.nnt-from-absolute-risk",
+  "distractors": {
+   "A": {
+    "tempting": "50 % 줄였다는 발표 수치의 역수가 바로 떠오른다.",
+    "answer_first": "1 / 0.5 = 2는 상대위험감소의 역수다. 치료필요수는 절대위험감소(10 % − 5 % = 5 %)의 역수로 20명이다.",
+    "discriminator": "절대 지표인가 상대 지표인가.",
+    "when_right": "",
+    "split": ""
+   },
+   "D": {
+    "tempting": "발표된 50 %라는 숫자가 그대로 눈에 띈다.",
+    "answer_first": "50은 상대위험감소(%)다. 치료필요수는 절대위험감소의 역수다.",
+    "discriminator": "숫자가 어떤 지표인가.",
+    "when_right": "",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "kmle-2026-2083",
+  "exam": "kmle",
+  "subject": "Dermatology",
+  "subject_file": "Dermatology",
+  "subtopic": "Four Months of Growing White Patches on the Backs of the Hands and around the Mouth in a Woman in Her Mid-twenties Taking Thyroid Hormone",
+  "type": "Four Months of Growing White Patches on the Backs of the Hands and around the Mouth in a Woman in Her Mid-twenties Taking Thyroid Hormone",
+  "difficulty": 2,
+  "created": "2026-12-02",
+  "vignette": "26세 여자가 넉 달 전부터 손등과 입 둘레에 하얀 반점이 생겨 점점 커진다며 왔다. 가렵거나 아프지 않고, 반점이 생기기 전에 그 자리가 붉어지거나 각질이 일어나거나 다친 적은 없다. 2년 전부터 갑상샘기능저하증으로 레보티록신을 먹고 있다. 여름에 햇볕을 쬐면 반점 둘레만 더 까맣게 탄다고 한다. 진찰에서 양쪽 손등과 입 둘레에 경계가 뚜렷한 지름 2~4 cm의 젖빛 흰 반이 대칭으로 있고, 비늘은 없으며 반 안의 털 일부가 하얗다. 반 안의 감각은 정상이다. 우드등을 비추면 반이 푸르스름한 흰빛으로 더 뚜렷해진다. 검사 결과는 자료와 같다.",
+  "question": "가장 가능성이 높은 진단은?",
+  "options": [
+   "어루러기",
+   "백반증",
+   "백색 비강진",
+   "탈색소 모반",
+   "염증후 저색소침착"
+  ],
+  "answer": 2,
+  "explanationText": "- 정답근거: ① 비늘이 없고 KOH 음성 → 어루러기 가능성 낮음. 앞선 붉어짐·각질·상처가 없음 → 염증후 저색소침착·백색 비강진 가능성 낮음. 넉 달 전 새로 생겨 커짐 → 탈색소 모반 가능성 낮음. ② 손등·입 둘레의 대칭 젖빛 흰 반, 하얗게 센 털, 우드등에서 푸르스름한 흰빛으로 뚜렷해짐, 자가면역 갑상샘질환 동반 → 백반증.\n- 오답감별:\n  - (A) 비늘이 없고 KOH 음성이며 손등·입 둘레다.\n  - (C) 백색 비강진은 아이 얼굴의 경계가 흐린 고운 비늘 반이다.\n  - (D) 탈색소 모반은 태어날 때부터 있거나 일찍 생겨 크기가 변하지 않는다.\n  - (E) 앞선 염증·상처가 없고 털이 하얗게 센다.\n- 임상핵심: 경계 뚜렷한 젖빛 흰 반 + 우드등 강조 + 흰 털 + 자가면역질환 = 백반증.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 61장 Skin Manifestations of Internal Disease",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "① 비늘이 없고 KOH 음성 → 어루러기 가능성 낮음. 앞선 붉어짐·각질·상처가 없음 → 염증후 저색소침착·백색 비강진 가능성 낮음. 넉 달 전 새로 생겨 커짐 → 탈색소 모반 가능성 낮음. ② 손등·입 둘레의 대칭 젖빛 흰 반, 하얗게 센 털, 우드등에서 푸르스름한 흰빛으로 뚜렷해짐, 자가면역 갑상샘질환 동반 → 백반증."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) 비늘이 없고 KOH 음성이며 손등·입 둘레다.\n(C) 백색 비강진은 아이 얼굴의 경계가 흐린 고운 비늘 반이다.\n(D) 탈색소 모반은 태어날 때부터 있거나 일찍 생겨 크기가 변하지 않는다.\n(E) 앞선 염증·상처가 없고 털이 하얗게 센다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "경계 뚜렷한 젖빛 흰 반 + 우드등 강조 + 흰 털 + 자가면역질환 = 백반증."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 61장 Skin Manifestations of Internal Disease"
+   }
+  ],
+  "source": "KMLE 2026 / Claude",
+  "vitals": [
+   {
+    "name": "혈압",
+    "value": "112/70 mmHg"
+   },
+   {
+    "name": "맥박",
+    "value": "70회/분"
+   },
+   {
+    "name": "호흡",
+    "value": "14회/분"
+   },
+   {
+    "name": "체온",
+    "value": "36.5 ℃"
+   }
+  ],
+  "labs": [
+   {
+    "name": "KOH 도말(반 가장자리)",
+    "value": "음성",
+    "ref": "음성"
+   }
+  ],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "경계 뚜렷한 젖빛 흰 반이 손등·입 둘레에 대칭으로 커지고 털이 하얗게 세며 우드등에서 뚜렷해지면 멜라닌세포가 없어진 백반증이다.",
+   "rival": [
+    "A",
+    "E"
+   ],
+   "discriminator": "어루러기는 몸통·목의 고운 비늘 반이고 KOH 양성이다 — 비늘이 없고 KOH 음성이다. 염증후 저색소침착은 앞선 염증·상처가 있다 — 없다.",
+   "steps": 2,
+   "chain": [
+    "비늘 없음 · KOH 음성 · 앞선 붉어짐·각질·상처 없음 → 어루러기·백색 비강진·염증후 저색소침착 가능성 낮음",
+    "넉 달 동안 커지는 대칭 젖빛 흰 반 · 털이 하얗게 셈 · 우드등에서 뚜렷 · 자가면역 갑상샘질환 → 백반증"
+   ],
+   "key": [
+    {
+     "item": "우드등을 비추면 반이 푸르스름한 흰빛으로 더 뚜렷해진다",
+     "why": "멜라닌이 완전히 없는 탈색소",
+     "also": []
+    },
+    {
+     "item": "반 안의 털 일부가 하얗다",
+     "why": "모낭 멜라닌세포 소실",
+     "also": []
+    },
+    {
+     "item": "갑상샘기능저하증으로 레보티록신을 먹고 있다",
+     "why": "자가면역 갑상샘질환 동반",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "비늘은 없으며",
+     "why": "어루러기·백색 비강진 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "KOH 도말(반 가장자리)",
+     "why": "어루러기 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "붉어지거나 각질이 일어나거나 다친 적은 없다",
+     "why": "염증후 저색소침착 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "넉 달 전부터",
+     "why": "새로 생겨 커진다 — 태어날 때부터 있는 탈색소 모반 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "반 안의 감각은 정상이다",
+     "why": "한센병 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [],
+   "summary": "비늘이 없고 KOH 음성이며 앞선 염증이 없어 어루러기·백색 비강진·염증후 저색소침착 가능성이 낮다. 손등·입 둘레에 대칭으로 커지는 젖빛 흰 반, 하얗게 센 털, 우드등에서 뚜렷해짐, 자가면역 갑상샘질환으로 백반증이다.",
+   "switch": null
+  },
+  "reviewStatus": "unreviewed",
+  "track": "base",
+  "objective": "cn.derm.vitiligo.diagnosis",
+  "distractors": {
+   "A": {
+    "tempting": "젊은 성인의 흔한 흰 반이고 햇볕을 쬐면 둘레만 탄다.",
+    "answer_first": "어루러기는 몸통·목·어깨의 고운 비늘이 있는 반이고 KOH에서 균사·포자가 보인다. 비늘이 없고 KOH 음성이며 털이 하얗다.",
+    "discriminator": "비늘·KOH.",
+    "when_right": "몸통의 고운 비늘 반에서 KOH 양성일 때.",
+    "split": ""
+   },
+   "E": {
+    "tempting": "흰 반의 흔한 원인이다.",
+    "answer_first": "염증후 저색소침착은 습진·상처 등 앞선 염증 자리에 생기고 털은 하얗지 않으며 우드등에서 덜 뚜렷하다. 앞선 염증이 없다.",
+    "discriminator": "앞선 염증·상처 여부.",
+    "when_right": "습진·화상 등이 나은 자리에 생긴 흰 반.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "kmle-2026-2082",
+  "exam": "kmle",
+  "subject": "Orthopedics",
+  "subject_file": "Orthopedics",
+  "subtopic": "A Swollen Elbow after Falling from a Climbing Frame onto an Outstretched Hand in a Six-year-old Girl with a Warm Pink Hand",
+  "type": "A Swollen Elbow after Falling from a Climbing Frame onto an Outstretched Hand in a Six-year-old Girl with a Warm Pink Hand",
+  "difficulty": 3,
+  "created": "2026-12-02",
+  "vignette": "6세 여아가 3시간 전 놀이터 정글짐에서 떨어지며 오른손을 뻗어 짚은 뒤 팔꿈치가 붓고 아파 움직이지 못한다며 왔다. 다른 곳을 다치지 않았고 머리를 부딪치지 않았다. 오른쪽 팔꿈치 주위가 심하게 부어 있고 뒤쪽으로 튀어나와 보이며 피부 상처는 없다. 손은 따뜻하고 분홍빛이며 노동맥 맥박이 잘 만져지고 모세혈관 재충혈 시간은 2초 이내이다. 엄지와 검지 끝마디를 굽힐 수 있고, 손가락을 벌리고 모을 수 있으며 손목과 손가락을 펼 수 있다. 손의 감각은 정상이다. 손가락을 수동으로 펴도 아래팔 통증이 심해지지 않고 아래팔은 말랑하다. 단순 X선에서 위팔뼈 원위부 과상부 골절이 있고 먼 쪽 골편이 뒤쪽으로 완전히 밀려 앞뒤 피질의 접촉이 없다.",
+  "question": "가장 적절한 치료는?",
+  "options": [
+   "도수 정복과 경피적 핀 고정",
+   "긴 팔 석고 고정",
+   "관혈적 정복과 혈관 탐색",
+   "피부 견인",
+   "팔걸이 고정"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답근거: ① 손을 뻗어 짚고 넘어진 뒤 팔꿈치 부종, X선 과상부 골절 → 소아 위팔뼈 과상부 골절. ② 먼 쪽 골편이 뒤로 완전히 밀려 앞뒤 피질 접촉이 없다 → 완전 전위(가틀랜드 III형), 석고로는 정복 유지가 안 된다. ③ 손이 따뜻하고 맥박·재충혈이 정상, 신경 기능 정상, 구획증후군 소견 없음 → 혈관 탐색 없이 마취 아래 도수 정복과 경피적 핀 고정.\n- 오답감별:\n  - (B) 완전 전위 골절은 석고로 정복을 유지할 수 없다 — 전위가 없는 골절에 쓴다.\n  - (C) 손의 혈류가 정상이라 혈관 탐색이 필요 없다.\n  - (D) 피부 견인은 소아 과상부 골절의 표준 치료가 아니다 — 수술이 어려운 예외 상황에만 쓴다.\n  - (E) 팔걸이 고정은 전위가 없는 골절이나 잠재 골절에 쓴다.\n- 임상핵심: 소아 과상부 골절 = 전위 없음 → 석고, 완전 전위 → 도수 정복 + 경피적 핀 고정, 정복 뒤에도 창백한 손 → 혈관 탐색.\n- 출처: American Academy of Orthopaedic Surgeons. Management of Pediatric Supracondylar Humerus Fractures — Clinical Practice Guideline · Rockwood and Wilkins' Fractures in Children",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "① 손을 뻗어 짚고 넘어진 뒤 팔꿈치 부종, X선 과상부 골절 → 소아 위팔뼈 과상부 골절. ② 먼 쪽 골편이 뒤로 완전히 밀려 앞뒤 피질 접촉이 없다 → 완전 전위(가틀랜드 III형), 석고로는 정복 유지가 안 된다. ③ 손이 따뜻하고 맥박·재충혈이 정상, 신경 기능 정상, 구획증후군 소견 없음 → 혈관 탐색 없이 마취 아래 도수 정복과 경피적 핀 고정."
+   },
+   {
+    "k": "오답감별",
+    "v": "(B) 완전 전위 골절은 석고로 정복을 유지할 수 없다 — 전위가 없는 골절에 쓴다.\n(C) 손의 혈류가 정상이라 혈관 탐색이 필요 없다.\n(D) 피부 견인은 소아 과상부 골절의 표준 치료가 아니다 — 수술이 어려운 예외 상황에만 쓴다.\n(E) 팔걸이 고정은 전위가 없는 골절이나 잠재 골절에 쓴다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "소아 과상부 골절 = 전위 없음 → 석고, 완전 전위 → 도수 정복 + 경피적 핀 고정, 정복 뒤에도 창백한 손 → 혈관 탐색."
+   },
+   {
+    "k": "출처",
+    "v": "American Academy of Orthopaedic Surgeons. Management of Pediatric Supracondylar Humerus Fractures — Clinical Practice Guideline · Rockwood and Wilkins' Fractures in Children"
+   }
+  ],
+  "source": "KMLE 2026 / Claude",
+  "vitals": [
+   {
+    "name": "혈압",
+    "value": "102/64 mmHg"
+   },
+   {
+    "name": "맥박",
+    "value": "112회/분"
+   },
+   {
+    "name": "호흡",
+    "value": "22회/분"
+   },
+   {
+    "name": "체온",
+    "value": "36.8 ℃"
+   }
+  ],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "피질 접촉 없이 완전히 전위된 소아 과상부 골절은 석고만으로는 정복을 유지할 수 없어 도수 정복과 경피적 핀 고정을 하고, 손의 혈류가 좋으면 혈관 탐색은 하지 않는다.",
+   "rival": [
+    "B",
+    "C"
+   ],
+   "discriminator": "긴 팔 석고 고정은 전위가 없는 골절(I형)에 쓴다 — 여기는 완전 전위다. 관혈적 정복·혈관 탐색은 정복 뒤에도 손이 창백하고 차가운 경우 — 여기는 손이 따뜻하고 맥박이 잘 만져진다.",
+   "steps": 3,
+   "chain": [
+    "손을 뻗어 짚고 넘어짐 · 팔꿈치 부종 · X선 과상부 골절 → 소아 위팔뼈 과상부 골절",
+    "먼 쪽 골편 완전 후방 전위 · 앞뒤 피질 접촉 없음 → 완전 전위(가틀랜드 III형) — 석고로는 유지 불가",
+    "손 따뜻·분홍 · 노동맥 맥박 · 신경 정상 · 구획증후군 소견 없음 → 혈관 탐색 없이 도수 정복과 경피적 핀 고정"
+   ],
+   "key": [
+    {
+     "item": "앞뒤 피질의 접촉이 없다",
+     "why": "완전 전위 — 수술적 고정이 필요",
+     "also": []
+    },
+    {
+     "item": "먼 쪽 골편이 뒤쪽으로 완전히 밀려",
+     "why": "신전형 완전 전위",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "손가락을 수동으로 펴도 아래팔 통증이 심해지지 않고 아래팔은 말랑하다",
+     "why": "구획증후군 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "피부 상처는 없다",
+     "why": "개방 골절이 아니다 — 응급 세척이 필요 없다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "손은 따뜻하고 분홍빛이며 노동맥 맥박이 잘 만져지고",
+     "why": "혈관 탐색이 필요 없다",
+     "also": []
+    },
+    {
+     "item": "엄지와 검지 끝마디를 굽힐 수 있고",
+     "why": "앞뼈사이신경 기능 정상",
+     "also": []
+    }
+   ],
+   "background": [],
+   "summary": "손을 뻗어 짚고 넘어진 6세 아이의 완전 전위 과상부 골절(피질 접촉 없음)이다. 손의 혈류·신경이 정상이고 구획증후군 소견이 없으므로 혈관 탐색 없이 도수 정복과 경피적 핀 고정을 한다.",
+   "switch": null
+  },
+  "reviewStatus": "unreviewed",
+  "track": "base",
+  "objective": "cn.ortho.supracondylar-humerus-fracture.displaced-crpp",
+  "distractors": {
+   "B": {
+    "tempting": "소아 골절은 대부분 석고로 치료한다.",
+    "answer_first": "완전 전위 과상부 골절은 석고로 정복을 유지할 수 없고, 정복 위치를 유지하려고 팔꿈치를 깊이 굽히면 혈류가 막힌다. 핀 고정이 필요하다.",
+    "discriminator": "전위 정도(피질 접촉 여부).",
+    "when_right": "전위가 없는 골절(가틀랜드 I형).",
+    "split": ""
+   },
+   "C": {
+    "tempting": "팔꿈치 골절에서 혈관 손상이 무섭다.",
+    "answer_first": "손이 따뜻하고 분홍빛이며 맥박이 잘 만져진다. 혈관 탐색은 정복 뒤에도 손이 창백하고 차가울 때 한다.",
+    "discriminator": "손의 혈류(색·온도·재충혈).",
+    "when_right": "정복 뒤에도 손이 창백하고 차가운 경우.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "kmle-2026-2081",
+  "exam": "kmle",
+  "subject": "Pediatrics",
+  "subject_file": "Pediatrics",
+  "subtopic": "Two Days of Watery Diarrhea and Vomiting with Fewer Wet Diapers in a Two-year-old from a Daycare with the Same Illness",
+  "type": "Two Days of Watery Diarrhea and Vomiting with Fewer Wet Diapers in a Two-year-old from a Daycare with the Same Illness",
+  "difficulty": 3,
+  "created": "2026-12-02",
+  "vignette": "2세 남아가 이틀 전부터 하루 6~7번 물 같은 설사를 하고 하루 두세 번 토한다며 왔다. 다니는 어린이집에 같은 증상을 앓는 아이들이 있다. 기저귀가 젖는 횟수가 평소의 절반으로 줄었다. 변에 피나 점액은 없고, 지난 6시간 동안은 물을 조금씩 먹이면 토하지 않았다. 일주일 전 몸무게는 12.0 kg이었고 오늘은 11.4 kg이다. 진찰에서 보채지만 엄마가 안아 주면 달래지고, 입술과 혀가 말라 있으며 눈이 조금 꺼지고 울 때 눈물이 적다. 피부를 집었다 놓으면 천천히 펴지지만 2초 안에 돌아오고, 모세혈관 재충혈 시간은 2초이며 손발은 따뜻하고 노동맥 맥박이 잘 만져진다. 배는 부드럽고 장음이 늘어 있으며 압통은 없다. 목은 뻣뻣하지 않다.",
+  "question": "가장 적절한 처치는?",
+  "options": [
+   "생리식염수 정맥 일시 주입",
+   "로페라미드",
+   "경구 아지트로마이신",
+   "금식과 정맥 수액",
+   "경구수액요법"
+  ],
+  "answer": 5,
+  "explanationText": "- 정답근거: ① 어린이집 유행 물 설사·구토, 혈변 없음 → 급성 바이러스 위장관염. ② 몸무게 5 % 감소, 입·혀 건조, 눈 꺼짐, 눈물 감소, 소변 감소지만 달래지고 재충혈 2초·따뜻한 손발·잘 만져지는 맥 → 쇼크 없는 중등도 탈수. ③ 6시간 동안 조금씩 마시면 토하지 않는다 → 저삼투압 경구수액으로 3~4시간에 걸쳐 결핍량을 보충하고, 보충 뒤 평소 식사를 다시 시작한다.\n- 오답감별:\n  - (A) 쇼크가 아닌 중등도 탈수 — 정맥 일시 주입보다 경구수액요법이 1차다.\n  - (B) 로페라미드는 어린아이에서 장마비·의식 저하 위험이 있어 쓰지 않는다.\n  - (C) 혈변·고열이 없는 바이러스 위장관염에는 항생제 적응이 없다.\n  - (D) 조금씩 마시면 토하지 않는다 — 금식할 이유가 없다.\n- 임상핵심: 쇼크 없는 탈수 = 경구수액요법, 정맥 수액은 쇼크 · 경구 실패 때.\n- 출처: Nelson Textbook of Pediatrics, 22e. Acute Gastroenteritis in Children · Guarino A, et al. ESPGHAN/ESPID evidence-based guidelines for the management of acute gastroenteritis in children in Europe(2014)",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "① 어린이집 유행 물 설사·구토, 혈변 없음 → 급성 바이러스 위장관염. ② 몸무게 5 % 감소, 입·혀 건조, 눈 꺼짐, 눈물 감소, 소변 감소지만 달래지고 재충혈 2초·따뜻한 손발·잘 만져지는 맥 → 쇼크 없는 중등도 탈수. ③ 6시간 동안 조금씩 마시면 토하지 않는다 → 저삼투압 경구수액으로 3~4시간에 걸쳐 결핍량을 보충하고, 보충 뒤 평소 식사를 다시 시작한다."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) 쇼크가 아닌 중등도 탈수 — 정맥 일시 주입보다 경구수액요법이 1차다.\n(B) 로페라미드는 어린아이에서 장마비·의식 저하 위험이 있어 쓰지 않는다.\n(C) 혈변·고열이 없는 바이러스 위장관염에는 항생제 적응이 없다.\n(D) 조금씩 마시면 토하지 않는다 — 금식할 이유가 없다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "쇼크 없는 탈수 = 경구수액요법, 정맥 수액은 쇼크 · 경구 실패 때."
+   },
+   {
+    "k": "출처",
+    "v": "Nelson Textbook of Pediatrics, 22e. Acute Gastroenteritis in Children · Guarino A, et al. ESPGHAN/ESPID evidence-based guidelines for the management of acute gastroenteritis in children in Europe(2014)"
+   }
+  ],
+  "source": "KMLE 2026 / Claude",
+  "vitals": [
+   {
+    "name": "혈압",
+    "value": "92/56 mmHg"
+   },
+   {
+    "name": "맥박",
+    "value": "132회/분"
+   },
+   {
+    "name": "호흡",
+    "value": "28회/분"
+   },
+   {
+    "name": "체온",
+    "value": "37.8 ℃"
+   }
+  ],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "다음 처치",
+   "decision": "급성 위장관염의 중등도 탈수에서 의식·순환이 유지되고 조금씩 마실 수 있으면 정맥 수액이 아니라 경구수액요법으로 보충한다.",
+   "rival": [
+    "A",
+    "D"
+   ],
+   "discriminator": "정맥 일시 주입은 쇼크(처짐·재충혈 3초 이상·약한 맥)나 경구 실패 때 쓴다 — 달래지고 재충혈 2초·맥박이 잘 만져지며 조금씩 마시면 토하지 않는다.",
+   "steps": 3,
+   "chain": [
+    "어린이집 유행 · 물 설사 · 구토 · 혈변 없음 → 급성 바이러스 위장관염",
+    "몸무게 12.0 → 11.4 kg(5 %) · 입·혀 건조 · 눈 꺼짐 · 눈물 감소 · 달래짐 · 재충혈 2초 → 중등도 탈수(쇼크 없음)",
+    "6시간 동안 조금씩 마시면 토하지 않음 → 경구수액요법"
+   ],
+   "key": [
+    {
+     "item": "일주일 전 몸무게는 12.0 kg이었고 오늘은 11.4 kg이다",
+     "why": "5 % 감소 — 중등도 탈수",
+     "also": []
+    },
+    {
+     "item": "입술과 혀가 말라 있으며 눈이 조금 꺼지고 울 때 눈물이 적다",
+     "why": "중등도 탈수 소견",
+     "also": []
+    },
+    {
+     "item": "어린이집에 같은 증상을 앓는 아이들이 있다",
+     "why": "바이러스 위장관염 유행",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "엄마가 안아 주면 달래지고",
+     "why": "의식 저하 없음 — 중증 탈수 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "모세혈관 재충혈 시간은 2초이며 손발은 따뜻하고 노동맥 맥박이 잘 만져진다",
+     "why": "쇼크 가능성을 낮춘다 — 정맥 일시 주입이 필요 없다",
+     "also": []
+    },
+    {
+     "item": "변에 피나 점액은 없고",
+     "why": "세균성 이질 가능성을 낮춘다 — 항생제 적응이 없다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "물을 조금씩 먹이면 토하지 않았다",
+     "why": "경구 보충이 가능하다",
+     "also": []
+    }
+   ],
+   "background": [],
+   "summary": "어린이집 유행 물 설사·구토의 급성 위장관염으로 몸무게 5 % 감소와 입·눈의 건조가 있지만 의식·순환이 유지되는 중등도 탈수다. 조금씩 마시면 토하지 않으므로 경구수액요법으로 보충한다.",
+   "switch": {
+    "choice": "A",
+    "condition": "처지거나 의식이 흐리고 모세혈관 재충혈이 3초를 넘으며 맥이 약한 중증 탈수·쇼크이거나 경구 보충에 계속 실패하면 정맥 수액을 준다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "track": "base",
+  "objective": "cn.peds.acute-gastroenteritis.moderate-dehydration-ors",
+  "distractors": {
+   "A": {
+    "tempting": "탈수가 있고 맥박이 빨라 수액을 빨리 넣고 싶다.",
+    "answer_first": "의식·순환이 유지되는 중등도 탈수는 경구수액요법이 정맥 수액만큼 효과적이고 안전하다. 정맥 일시 주입은 쇼크에 쓴다.",
+    "discriminator": "쇼크 징후(의식·재충혈·맥박).",
+    "when_right": "처짐·재충혈 3초 이상·약한 맥 등 중증 탈수·쇼크.",
+    "split": ""
+   },
+   "D": {
+    "tempting": "토하니 장을 쉬게 하고 정맥으로 보충하는 것이 안전해 보인다.",
+    "answer_first": "조금씩 마시면 토하지 않으므로 금식할 이유가 없고, 일찍 먹여야 회복이 빠르다.",
+    "discriminator": "경구 섭취 가능 여부.",
+    "when_right": "경구 보충에 계속 실패하는 지속 구토.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "kmle-2026-2080",
+  "exam": "kmle",
+  "subject": "Pediatrics",
+  "subject_file": "Pediatrics",
+  "subtopic": "A Heart Murmur Heard at a Kindergarten Entry Checkup in a Healthy Four-year-old Boy",
+  "type": "A Heart Murmur Heard at a Kindergarten Entry Checkup in a Healthy Four-year-old Boy",
+  "difficulty": 3,
+  "created": "2026-12-02",
+  "vignette": "4세 남아가 유치원 입학 검진에서 심잡음이 들린다는 말을 듣고 어머니와 함께 왔다. 잘 뛰어놀고 친구들만큼 달리며, 숨이 차거나 입술이 파래지거나 쓰러진 적이 없다. 키와 몸무게는 50 백분위수이고, 가족 가운데 어린 나이에 갑자기 숨진 사람은 없다. 진찰에서 누운 자세로 들으면 왼쪽 복장뼈 아래쪽 가장자리와 심첨 사이에서 2/6 등급의 수축중기 잡음이 들리는데, 낮고 진동하는 음색이며 떨림은 만져지지 않는다. 아이를 일으켜 세우면 잡음이 작아진다. 목의 정맥을 손가락으로 눌러도 잡음은 변하지 않고 쇄골 아래에서는 잡음이 들리지 않는다. 제2심음은 숨을 들이쉴 때 갈라지고 내쉴 때 합쳐진다. 확장기 잡음은 없고 넙다리동맥 맥박은 양쪽이 잘 만져진다.",
+  "question": "가장 가능성이 높은 진단은?",
+  "options": [
+   "스틸 잡음",
+   "정맥 잡음",
+   "심실중격결손",
+   "심방중격결손",
+   "비후성 심근병증"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답근거: ① 증상이 없고 성장이 정상이며 잡음이 2/6 등급, 떨림·확장기 잡음 없음, 제2심음 생리적 분열, 넙다리동맥 맥박 정상 → 무해 잡음 가능성이 높다. ② 누우면 크고 서면 작아진다 → 서면 커지는 비후성 심근병증 잡음과 반대. ③ 수축기에만 들리고 낮고 진동하는 음색이며 목정맥 압박에 변하지 않고 쇄골 아래에서 들리지 않는다 → 정맥 잡음이 아니라 스틸 잡음.\n- 오답감별:\n  - (B) 정맥 잡음은 서면 커지고 눕거나 목정맥을 누르면 사라지는 연속 잡음이다 — 반대 양상이다.\n  - (C) 심실중격결손은 거친 전수축기 잡음에 떨림이 흔하다 — 낮고 진동하는 수축중기 잡음, 떨림 없음.\n  - (D) 심방중격결손은 제2심음 고정 분열이 특징이다 — 생리적 분열이다.\n  - (E) 비후성 심근병증 잡음은 서면 커진다 — 이 잡음은 작아진다.\n- 임상핵심: 스틸 잡음 = 누우면 크고 서면 작은 진동성 수축중기 잡음, 정맥 잡음 = 서면 크고 누우면 사라지는 연속 잡음.\n- 출처: Nelson Textbook of Pediatrics, 22e. Evaluation of the Cardiovascular System(무해 잡음)",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "① 증상이 없고 성장이 정상이며 잡음이 2/6 등급, 떨림·확장기 잡음 없음, 제2심음 생리적 분열, 넙다리동맥 맥박 정상 → 무해 잡음 가능성이 높다. ② 누우면 크고 서면 작아진다 → 서면 커지는 비후성 심근병증 잡음과 반대. ③ 수축기에만 들리고 낮고 진동하는 음색이며 목정맥 압박에 변하지 않고 쇄골 아래에서 들리지 않는다 → 정맥 잡음이 아니라 스틸 잡음."
+   },
+   {
+    "k": "오답감별",
+    "v": "(B) 정맥 잡음은 서면 커지고 눕거나 목정맥을 누르면 사라지는 연속 잡음이다 — 반대 양상이다.\n(C) 심실중격결손은 거친 전수축기 잡음에 떨림이 흔하다 — 낮고 진동하는 수축중기 잡음, 떨림 없음.\n(D) 심방중격결손은 제2심음 고정 분열이 특징이다 — 생리적 분열이다.\n(E) 비후성 심근병증 잡음은 서면 커진다 — 이 잡음은 작아진다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "스틸 잡음 = 누우면 크고 서면 작은 진동성 수축중기 잡음, 정맥 잡음 = 서면 크고 누우면 사라지는 연속 잡음."
+   },
+   {
+    "k": "출처",
+    "v": "Nelson Textbook of Pediatrics, 22e. Evaluation of the Cardiovascular System(무해 잡음)"
+   }
+  ],
+  "source": "KMLE 2026 / Claude",
+  "vitals": [
+   {
+    "name": "혈압",
+    "value": "96/58 mmHg"
+   },
+   {
+    "name": "맥박",
+    "value": "98회/분"
+   },
+   {
+    "name": "호흡",
+    "value": "22회/분"
+   },
+   {
+    "name": "체온",
+    "value": "36.7 ℃"
+   }
+  ],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "증상 없는 아이의 낮고 진동하는 2/6 수축중기 잡음이 누우면 크고 서면 작아지며 병적 소견이 없으면 스틸 잡음이고, 서면 커지고 누우면 사라지는 연속 잡음(정맥 잡음)과는 반대 양상이다.",
+   "rival": [
+    "B",
+    "E"
+   ],
+   "discriminator": "정맥 잡음은 쇄골 아래의 연속 잡음으로 서면 커지고 눕거나 목정맥을 누르면 사라진다 — 여기는 수축기에만, 누우면 크고 목정맥 압박에 변하지 않는다. 비후성 심근병증 잡음은 서면 커진다.",
+   "steps": 3,
+   "chain": [
+    "증상 없음 · 성장 정상 · 2/6 등급 · 떨림 없음 · 확장기 잡음 없음 · 제2심음 생리적 분열 → 무해 잡음 가능성 높음",
+    "누우면 크고 서면 작아짐 → 비후성 심근병증(서면 커짐) 가능성 낮음",
+    "수축기에만 · 목정맥 압박에 변화 없음 · 쇄골 아래 무음 · 낮고 진동하는 음색 → 정맥 잡음이 아니라 스틸 잡음"
+   ],
+   "key": [
+    {
+     "item": "낮고 진동하는 음색",
+     "why": "스틸 잡음의 특징적 음색",
+     "also": []
+    },
+    {
+     "item": "아이를 일으켜 세우면 잡음이 작아진다",
+     "why": "자세 변화 — 누우면 크고 서면 작다",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "목의 정맥을 손가락으로 눌러도 잡음은 변하지 않고",
+     "why": "정맥 잡음 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "쇄골 아래에서는 잡음이 들리지 않는다",
+     "why": "정맥 잡음 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "제2심음은 숨을 들이쉴 때 갈라지고 내쉴 때 합쳐진다",
+     "why": "고정 분열이 아니다 — 심방중격결손 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "떨림은 만져지지 않는다",
+     "why": "심실중격결손 같은 병적 잡음 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "넙다리동맥 맥박은 양쪽이 잘 만져진다",
+     "why": "대동맥축착 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [],
+   "summary": "증상 없는 4세 아이의 낮고 진동하는 2/6 수축중기 잡음이 누우면 크고 서면 작아지며 떨림·확장기 잡음·고정 분열이 없다. 목정맥 압박에 변하지 않고 쇄골 아래에서 들리지 않아 정맥 잡음이 아니라 스틸 잡음이다.",
+   "switch": {
+    "choice": "B",
+    "condition": "앉거나 선 자세에서 쇄골 아래로 연속 잡음이 들리고 눕거나 목정맥을 누르면 사라지면 정맥 잡음이다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "track": "weak",
+  "objective": "cn.peds.innocent-murmur.still-vs-venous-hum",
+  "distractors": {
+   "B": {
+    "tempting": "학령 전 아이의 흔한 무해 잡음이다.",
+    "answer_first": "정맥 잡음은 쇄골 아래의 연속 잡음이고 서면 커지며 눕거나 목정맥을 누르면 사라진다. 여기는 수축기 잡음이고 누우면 커지며 목정맥 압박에 변하지 않는다.",
+    "discriminator": "잡음 시기(수축기/연속)·자세·목정맥 압박.",
+    "when_right": "앉거나 선 자세의 쇄골 아래 연속 잡음이 목정맥 압박·누운 자세에서 사라질 때.",
+    "split": ""
+   },
+   "E": {
+    "tempting": "자세에 따라 크기가 변하는 수축기 잡음이다.",
+    "answer_first": "비후성 심근병증 잡음은 서거나 발살바를 하면 커지고 쪼그려 앉으면 작아진다. 이 잡음은 서면 작아진다.",
+    "discriminator": "선 자세에서 커지는가 작아지는가.",
+    "when_right": "서거나 발살바 때 커지고 가족 급사 병력이 있을 때.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "kmle-2026-2079",
+  "exam": "kmle",
+  "subject": "Psychiatry",
+  "subject_file": "Psychiatry",
+  "subtopic": "Eight Months of Constant Worry, Tight Shoulders and Poor Sleep in a Working Mother in Her Mid-thirties Who Stopped Drinking Three Years Ago",
+  "type": "Eight Months of Constant Worry, Tight Shoulders and Poor Sleep in a Working Mother in Her Mid-thirties Who Stopped Drinking Three Years Ago",
+  "difficulty": 3,
+  "created": "2026-12-02",
+  "vignette": "36세 여자가 여덟 달 전부터 거의 매일 회사 일과 아이 건강, 집안 돈 문제를 걱정하느라 잠들기 어렵다며 왔다. 걱정을 멈추려 해도 잘 안 되고, 어깨가 늘 뭉쳐 있으며 쉽게 피곤하고 일에 집중이 안 된다. 갑자기 숨이 막히고 죽을 것 같은 발작은 없었다. 기분이 가라앉을 때가 있지만 좋아하던 일에 대한 흥미는 그대로이고 자살 생각은 없다. 커피는 하루 한 잔 마신다. 3년 전 알코올 사용장애로 입원 치료를 받았고 그 뒤로 술을 끊고 지낸다. 다른 약은 먹지 않으며 임신 계획은 없다. 진찰에서 손떨림·안구돌출·갑상샘 비대는 없다. 상담 치료는 시간이 맞지 않아 어렵다며 약을 원한다. 검사 결과는 자료와 같다.",
+  "question": "가장 적절한 약물 치료는?",
+  "options": [
+   "알프라졸람",
+   "프로프라놀롤",
+   "에스시탈로프람",
+   "쿠에티아핀",
+   "졸피뎀"
+  ],
+  "answer": 3,
+  "explanationText": "- 정답근거: ① 여덟 달 동안 여러 일에 대한 통제하기 어려운 걱정과 근육 긴장·피로·집중 저하·수면 장애 → 범불안장애. ② 공황 발작이 없고 흥미가 유지되며 TSH가 정상이다 → 공황장애·주요우울장애·갑상샘중독증 가능성이 낮다. ③ 약물 1차는 SSRI(에스시탈로프람·세르트랄린) 또는 SNRI이고, 알코올 사용장애 병력이 있어 벤조디아제핀은 피한다. 인지행동치료도 1차지만 환자가 약을 원한다.\n- 오답감별:\n  - (A) 벤조디아제핀은 의존 위험이 있고 알코올 사용장애 병력이 있다.\n  - (B) 프로프라놀롤은 발표 불안 같은 수행 불안의 신체 증상에 쓰고 범불안장애의 걱정에는 효과가 없다.\n  - (D) 쿠에티아핀은 대사 부작용·근거 부족으로 1차가 아니다.\n  - (E) 졸피뎀은 불면만 다루고 범불안장애 자체를 치료하지 못한다.\n- 임상핵심: 범불안장애 1차 약 = SSRI·SNRI, 벤조디아제핀은 짧은 보조로만(물질 사용 병력이면 피한다).\n- 출처: Harrison's Principles of Internal Medicine, 22e. 463장 Psychiatric Disorders",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "① 여덟 달 동안 여러 일에 대한 통제하기 어려운 걱정과 근육 긴장·피로·집중 저하·수면 장애 → 범불안장애. ② 공황 발작이 없고 흥미가 유지되며 TSH가 정상이다 → 공황장애·주요우울장애·갑상샘중독증 가능성이 낮다. ③ 약물 1차는 SSRI(에스시탈로프람·세르트랄린) 또는 SNRI이고, 알코올 사용장애 병력이 있어 벤조디아제핀은 피한다. 인지행동치료도 1차지만 환자가 약을 원한다."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) 벤조디아제핀은 의존 위험이 있고 알코올 사용장애 병력이 있다.\n(B) 프로프라놀롤은 발표 불안 같은 수행 불안의 신체 증상에 쓰고 범불안장애의 걱정에는 효과가 없다.\n(D) 쿠에티아핀은 대사 부작용·근거 부족으로 1차가 아니다.\n(E) 졸피뎀은 불면만 다루고 범불안장애 자체를 치료하지 못한다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "범불안장애 1차 약 = SSRI·SNRI, 벤조디아제핀은 짧은 보조로만(물질 사용 병력이면 피한다)."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 463장 Psychiatric Disorders"
+   }
+  ],
+  "source": "KMLE 2026 / Claude",
+  "vitals": [
+   {
+    "name": "혈압",
+    "value": "122/78 mmHg"
+   },
+   {
+    "name": "맥박",
+    "value": "84회/분"
+   },
+   {
+    "name": "호흡",
+    "value": "16회/분"
+   },
+   {
+    "name": "체온",
+    "value": "36.6 ℃"
+   }
+  ],
+  "labs": [
+   {
+    "name": "TSH",
+    "value": "2.1 mIU/L",
+    "ref": "0.4–4.5"
+   }
+  ],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "여섯 달 넘는 여러 일에 대한 통제 어려운 걱정과 신체 증상은 범불안장애이고, 약물 1차는 SSRI·SNRI이며 물질 사용 병력이 있으면 벤조디아제핀을 피한다.",
+   "rival": [
+    "A",
+    "E"
+   ],
+   "discriminator": "알프라졸람은 빨리 듣지만 의존·남용 위험이 있고 알코올 사용장애 병력이 있다. 졸피뎀은 불면만 다루고 걱정 자체를 치료하지 못한다.",
+   "steps": 3,
+   "chain": [
+    "여덟 달 · 여러 일에 대한 통제 어려운 걱정 · 근육 긴장·피로·집중 저하·불면 → 범불안장애",
+    "공황 발작 없음 · 흥미 유지 · TSH 정상 → 공황장애·주요우울장애·갑상샘중독증 가능성 낮음",
+    "알코올 사용장애 병력 → 벤조디아제핀 피함, 1차 약 SSRI"
+   ],
+   "key": [
+    {
+     "item": "여덟 달 전부터 거의 매일",
+     "why": "6개월 이상 지속",
+     "also": []
+    },
+    {
+     "item": "걱정을 멈추려 해도 잘 안 되고",
+     "why": "통제하기 어려운 걱정",
+     "also": []
+    },
+    {
+     "item": "어깨가 늘 뭉쳐 있으며 쉽게 피곤하고 일에 집중이 안 된다",
+     "why": "범불안장애의 신체·인지 증상",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "갑자기 숨이 막히고 죽을 것 같은 발작은 없었다",
+     "why": "공황장애 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "좋아하던 일에 대한 흥미는 그대로이고",
+     "why": "주요우울장애 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "TSH",
+     "why": "갑상샘중독증 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "3년 전 알코올 사용장애로 입원 치료를 받았고",
+     "why": "벤조디아제핀 의존·남용 위험",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "커피는 하루 한 잔 마신다",
+     "why": "카페인 유발 불안으로 보기 어렵다",
+     "also": []
+    }
+   ],
+   "summary": "여덟 달 동안 여러 일에 대한 통제하기 어려운 걱정과 근육 긴장·피로·집중 저하·불면이 있어 범불안장애다. 약물 1차는 SSRI이고, 알코올 사용장애 병력이 있어 벤조디아제핀은 피한다.",
+   "switch": null
+  },
+  "reviewStatus": "unreviewed",
+  "track": "base",
+  "objective": "cn.psy.generalized-anxiety-disorder.ssri-first-line",
+  "distractors": {
+   "A": {
+    "tempting": "불안을 가장 빨리 가라앉히는 약이다.",
+    "answer_first": "벤조디아제핀은 내성·의존 위험이 있어 범불안장애의 장기 치료 약이 아니고, 알코올 사용장애 병력에서는 특히 피한다.",
+    "discriminator": "물질 사용 병력·장기 치료 여부.",
+    "when_right": "SSRI 효과가 나오기 전 짧은 기간의 보조(물질 사용 병력이 없을 때).",
+    "split": ""
+   },
+   "E": {
+    "tempting": "가장 괴로운 증상이 잠들기 어려운 것이다.",
+    "answer_first": "졸피뎀은 불면만 다루고 걱정·긴장을 치료하지 못하며 의존 위험이 있다. 불면은 범불안장애를 치료하면 함께 좋아진다.",
+    "discriminator": "주 진단이 무엇인가.",
+    "when_right": "",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "kmle-2026-2078",
+  "exam": "kmle",
+  "subject": "Psychiatry",
+  "subject_file": "Psychiatry",
+  "subtopic": "A Year of Irritability and Tearfulness Each Week before Her Period in an Office Worker in Her Late Twenties with Migraine",
+  "type": "A Year of Irritability and Tearfulness Each Week before Her Period in an Office Worker in Her Late Twenties with Migraine",
+  "difficulty": 3,
+  "created": "2026-12-02",
+  "vignette": "29세 여자가 1년 전부터 월경 전마다 짜증과 우울이 심해 직장 동료와 자주 다툰다며 왔다. 월경 7~10일 전부터 기분이 가라앉고 눈물이 나며 사소한 일에 화가 치밀고, 집중이 안 되고 단 음식을 찾으며 유방이 붓고 아프다. 증상은 월경 시작 2~3일 안에 사라지고, 월경이 끝난 뒤 일주일은 기분이 평소와 같다. 두 달 동안 매일 쓴 증상 일지도 같은 양상이었다. 이 때문에 지난 석 달 동안 두 번 결근했다. 전에 우울증이나 기분이 들뜬 시기는 없었고 자살 생각은 없다. 술은 거의 마시지 않는다. 조짐을 동반한 편두통으로 신경과 진료를 받고 있다. 남편이 정관수술을 받아 피임은 필요 없다. 신체 진찰은 정상이다. 검사 결과는 자료와 같다.",
+  "question": "가장 적절한 치료는?",
+  "options": [
+   "플루옥세틴",
+   "알프라졸람",
+   "복합 경구피임약",
+   "류프롤라이드",
+   "탄산리튬"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답근거: ① 월경 7~10일 전에 시작해 월경 2~3일 안에 사라지는 우울·짜증·분노·집중 저하·식욕 변화·유방 통증이 두 달 일지로 확인되고 결근이 있다 → 월경전불쾌장애. ② 월경 뒤에는 정상이고 우울증·들뜬 시기가 없다 → 주요우울장애의 월경 전 악화·양극성장애 가능성이 낮다. ③ 1차 치료는 SSRI(플루옥세틴·세르트랄린 — 황체기만 또는 매일). 조짐 편두통은 에스트로겐 금기이고 피임도 필요 없어 복합 경구피임약은 고르지 않는다.\n- 오답감별:\n  - (B) 알프라졸람은 의존 위험이 있고 효과 근거가 약해 1차가 아니다.\n  - (C) 조짐 편두통은 에스트로겐 금기이고 피임도 필요 없다.\n  - (D) 류프롤라이드(GnRH 작용제)는 SSRI·호르몬 치료에 반응하지 않는 중증에 쓰는 마지막 단계다.\n  - (E) 양극성장애의 근거가 없고 월경전불쾌장애 치료 약이 아니다.\n- 임상핵심: 월경전불쾌장애 1차 = SSRI, 복합 경구피임약은 피임이 필요하고 에스트로겐 금기가 없을 때.\n- 출처: American College of Obstetricians and Gynecologists. Clinical Practice Guideline No. 7: Management of Premenstrual Disorders(2023) · DSM-5-TR",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "① 월경 7~10일 전에 시작해 월경 2~3일 안에 사라지는 우울·짜증·분노·집중 저하·식욕 변화·유방 통증이 두 달 일지로 확인되고 결근이 있다 → 월경전불쾌장애. ② 월경 뒤에는 정상이고 우울증·들뜬 시기가 없다 → 주요우울장애의 월경 전 악화·양극성장애 가능성이 낮다. ③ 1차 치료는 SSRI(플루옥세틴·세르트랄린 — 황체기만 또는 매일). 조짐 편두통은 에스트로겐 금기이고 피임도 필요 없어 복합 경구피임약은 고르지 않는다."
+   },
+   {
+    "k": "오답감별",
+    "v": "(B) 알프라졸람은 의존 위험이 있고 효과 근거가 약해 1차가 아니다.\n(C) 조짐 편두통은 에스트로겐 금기이고 피임도 필요 없다.\n(D) 류프롤라이드(GnRH 작용제)는 SSRI·호르몬 치료에 반응하지 않는 중증에 쓰는 마지막 단계다.\n(E) 양극성장애의 근거가 없고 월경전불쾌장애 치료 약이 아니다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "월경전불쾌장애 1차 = SSRI, 복합 경구피임약은 피임이 필요하고 에스트로겐 금기가 없을 때."
+   },
+   {
+    "k": "출처",
+    "v": "American College of Obstetricians and Gynecologists. Clinical Practice Guideline No. 7: Management of Premenstrual Disorders(2023) · DSM-5-TR"
+   }
+  ],
+  "source": "KMLE 2026 / Claude",
+  "vitals": [
+   {
+    "name": "혈압",
+    "value": "114/70 mmHg"
+   },
+   {
+    "name": "맥박",
+    "value": "72회/분"
+   },
+   {
+    "name": "호흡",
+    "value": "14회/분"
+   },
+   {
+    "name": "체온",
+    "value": "36.5 ℃"
+   }
+  ],
+  "labs": [
+   {
+    "name": "TSH",
+    "value": "1.8 mIU/L",
+    "ref": "0.4–4.5"
+   },
+   {
+    "name": "혈색소",
+    "value": "12.8 g/dL",
+    "ref": "12–16"
+   }
+  ],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "황체기에만 생기고 월경 직후 사라지는 기분·신체 증상이 일지로 확인되고 기능 장애가 있으면 월경전불쾌장애이며, 1차 치료는 SSRI다.",
+   "rival": [
+    "C",
+    "B"
+   ],
+   "discriminator": "드로스피레논 복합 경구피임약도 효과가 있지만 조짐 편두통은 에스트로겐 금기이고 피임이 필요 없다. 알프라졸람은 의존 위험으로 1차가 아니다.",
+   "steps": 3,
+   "chain": [
+    "월경 7~10일 전 시작 · 월경 2~3일 안에 소실 · 두 달 일지 확인 · 결근 → 월경전불쾌장애",
+    "전에 우울증·들뜬 시기 없음 · 월경 뒤 일주일 정상 → 주요우울장애·양극성장애 가능성 낮음",
+    "조짐 편두통(에스트로겐 금기) · 피임 불필요 → 복합 경구피임약이 아니라 SSRI"
+   ],
+   "key": [
+    {
+     "item": "월경 시작 2~3일 안에 사라지고",
+     "why": "황체기에 국한된 증상",
+     "also": []
+    },
+    {
+     "item": "두 달 동안 매일 쓴 증상 일지도 같은 양상이었다",
+     "why": "전향적 기록으로 확인",
+     "also": []
+    },
+    {
+     "item": "두 번 결근했다",
+     "why": "기능 장애 — 치료 적응",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "월경이 끝난 뒤 일주일은 기분이 평소와 같다",
+     "why": "주요우울장애의 월경 전 악화 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "기분이 들뜬 시기는 없었고",
+     "why": "양극성장애 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "TSH",
+     "why": "갑상샘 기능 이상 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "조짐을 동반한 편두통",
+     "why": "에스트로겐 함유 피임약 금기",
+     "also": []
+    },
+    {
+     "item": "피임은 필요 없다",
+     "why": "피임약을 고를 이유가 없다",
+     "also": []
+    }
+   ],
+   "background": [],
+   "summary": "황체기에만 나타나 월경 직후 사라지는 우울·짜증·신체 증상이 두 달 일지로 확인되고 결근할 만큼 기능 장애가 있어 월경전불쾌장애다. 조짐 편두통으로 에스트로겐 피임약을 쓸 수 없고 피임도 필요 없어 1차 약인 SSRI를 쓴다.",
+   "switch": {
+    "choice": "C",
+    "condition": "피임이 필요하고 에스트로겐 금기(조짐 편두통·혈전 병력·35세 이상 흡연)가 없으면 드로스피레논 복합 경구피임약도 1차로 고를 수 있다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "track": "weak",
+  "objective": "cn.psy.pmdd.ssri-first-line",
+  "distractors": {
+   "C": {
+    "tempting": "월경과 연관된 증상이라 호르몬으로 배란을 억제하는 약이 떠오른다.",
+    "answer_first": "드로스피레논 복합 경구피임약은 에스트로겐이 들어 있어 조짐 편두통 환자의 뇌졸중 위험을 높인다. 피임도 필요 없다.",
+    "discriminator": "에스트로겐 금기·피임 필요 여부.",
+    "when_right": "피임이 필요하고 에스트로겐 금기가 없을 때.",
+    "split": ""
+   },
+   "B": {
+    "tempting": "짜증·불안을 빨리 가라앉히는 약이다.",
+    "answer_first": "벤조디아제핀은 의존·남용 위험이 있고 효과 근거도 약해 1차가 아니다.",
+    "discriminator": "1차 약의 근거·의존 위험.",
+    "when_right": "",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "kmle-2026-2077",
+  "exam": "kmle",
+  "subject": "Neurology",
+  "subject_file": "Neurology",
+  "subtopic": "A Year and a Half of Falling Backward and Slurred Speech That Did Not Improve on a Parkinson Medicine in a Man in His Late Sixties",
+  "type": "A Year and a Half of Falling Backward and Slurred Speech That Did Not Improve on a Parkinson Medicine in a Man in His Late Sixties",
+  "difficulty": 3,
+  "created": "2026-12-02",
+  "vignette": "69세 남자가 1년 반 전부터 자주 넘어진다며 아내와 함께 왔다. 주로 뒤로 넘어지며, 여섯 달 전에는 뒤로 넘어져 손목이 부러졌다. 계단을 내려갈 때 발밑을 보기가 어렵다고 한다. 말이 느리고 웅얼거리며 식사 중에 자주 사레가 든다. 다른 병원에서 받은 레보도파를 하루 600 mg까지 올려 넉 달 먹었지만 나아지지 않았다. 헛것이 보이거나 하루하루 정신이 오락가락한 적은 없고, 소변 실수나 발기부전은 없다. 진찰에서 눈으로 아래를 따라보는 움직임이 느리고 범위가 줄었지만 머리를 위로 젖혀 주면 눈이 끝까지 내려간다. 목과 몸통이 뻣뻣하고 팔다리 강직은 가벼우며 안정 시 떨림은 없다. 뒤에서 어깨를 당기면 받쳐 주지 않으면 넘어진다. 손가락-코 검사는 정상이다. 활력징후는 자료와 같다.",
+  "question": "가장 가능성이 높은 진단은?",
+  "options": [
+   "파킨슨병",
+   "다계통위축",
+   "진행핵상마비",
+   "루이소체치매",
+   "정상압수두증"
+  ],
+  "answer": 3,
+  "explanationText": "- 정답근거: ① 1년 반 동안 일찍부터 뒤로 넘어지고, 레보도파 600 mg에도 반응이 없으며 안정 시 떨림이 없다 → 비정형 파킨슨증. ② 아래쪽 수직 주시가 느리고 줄었지만 머리를 움직이면(눈머리반사) 끝까지 내려간다 → 핵상 주시마비. 목·몸통 강직, 구음·삼킴 장애가 더해져 진행핵상마비다. 기립저혈압·배뇨 장애(다계통위축), 환시·인지 기복(루이소체치매)은 없다.\n- 오답감별:\n  - (A) 레보도파 무반응·초기 넘어짐·수직 주시마비 — 파킨슨병 가능성이 낮다.\n  - (B) 기립저혈압·배뇨 장애·소뇌 징후가 없다.\n  - (D) 환시·인지 기복이 없다.\n  - (E) 정상압수두증은 보행 장애·요실금·인지 저하가 함께 오고 수직 주시마비는 없다.\n- 임상핵심: 일찍 뒤로 넘어짐 + 아래쪽 수직 핵상 주시마비 + 레보도파 무반응 = 진행핵상마비.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 446장 Parkinson’s Disease · Höglinger GU, et al. Clinical diagnosis of progressive supranuclear palsy: the MDS criteria. Mov Disord 2017",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "① 1년 반 동안 일찍부터 뒤로 넘어지고, 레보도파 600 mg에도 반응이 없으며 안정 시 떨림이 없다 → 비정형 파킨슨증. ② 아래쪽 수직 주시가 느리고 줄었지만 머리를 움직이면(눈머리반사) 끝까지 내려간다 → 핵상 주시마비. 목·몸통 강직, 구음·삼킴 장애가 더해져 진행핵상마비다. 기립저혈압·배뇨 장애(다계통위축), 환시·인지 기복(루이소체치매)은 없다."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) 레보도파 무반응·초기 넘어짐·수직 주시마비 — 파킨슨병 가능성이 낮다.\n(B) 기립저혈압·배뇨 장애·소뇌 징후가 없다.\n(D) 환시·인지 기복이 없다.\n(E) 정상압수두증은 보행 장애·요실금·인지 저하가 함께 오고 수직 주시마비는 없다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "일찍 뒤로 넘어짐 + 아래쪽 수직 핵상 주시마비 + 레보도파 무반응 = 진행핵상마비."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 446장 Parkinson’s Disease · Höglinger GU, et al. Clinical diagnosis of progressive supranuclear palsy: the MDS criteria. Mov Disord 2017"
+   }
+  ],
+  "source": "KMLE 2026 / Claude",
+  "vitals": [
+   {
+    "name": "혈압",
+    "value": "누운 자세 134/80 mmHg · 선 자세(3분) 128/78 mmHg"
+   },
+   {
+    "name": "맥박",
+    "value": "72회/분(선 자세 78회/분)"
+   },
+   {
+    "name": "호흡",
+    "value": "16회/분"
+   },
+   {
+    "name": "체온",
+    "value": "36.4 ℃"
+   }
+  ],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "일찍 시작한 뒤로 넘어짐 + 아래쪽 수직 핵상 주시마비 + 몸통 위주 강직 + 레보도파 무반응은 진행핵상마비다.",
+   "rival": [
+    "A",
+    "B"
+   ],
+   "discriminator": "파킨슨병은 한쪽에서 시작하는 안정 시 떨림과 레보도파 반응이 있고 넘어짐은 늦게 온다. 다계통위축은 기립저혈압·배뇨 장애·소뇌 징후가 동반된다 — 모두 없다.",
+   "steps": 2,
+   "chain": [
+    "일찍부터 뒤로 넘어짐 · 레보도파 600 mg 무반응 · 안정 시 떨림 없음 → 비정형 파킨슨증",
+    "아래쪽 수직 주시 제한이 머리를 움직이면 풀림 · 몸통 강직 · 기립저혈압·배뇨 장애·환시 없음 → 진행핵상마비"
+   ],
+   "key": [
+    {
+     "item": "주로 뒤로 넘어지며",
+     "why": "초기부터의 뒤로 넘어짐",
+     "also": []
+    },
+    {
+     "item": "머리를 위로 젖혀 주면 눈이 끝까지 내려간다",
+     "why": "핵상 수직 주시마비",
+     "also": []
+    },
+    {
+     "item": "레보도파를 하루 600 mg까지 올려 넉 달 먹었지만 나아지지 않았다",
+     "why": "레보도파 무반응 — 파킨슨병 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "안정 시 떨림은 없다",
+     "why": "파킨슨병 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "소변 실수나 발기부전은 없다",
+     "why": "다계통위축 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "누운 자세 134/80 mmHg · 선 자세(3분) 128/78 mmHg",
+     "why": "기립저혈압 없음 — 다계통위축 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "헛것이 보이거나 하루하루 정신이 오락가락한 적은 없고",
+     "why": "루이소체치매 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "손가락-코 검사는 정상이다",
+     "why": "소뇌형 다계통위축 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [],
+   "summary": "일찍부터 뒤로 넘어지고 레보도파에 반응하지 않는 비정형 파킨슨증이다. 머리를 움직이면 풀리는 아래쪽 수직 주시 제한과 몸통 강직이 있고 기립저혈압·배뇨 장애·환시가 없어 진행핵상마비다.",
+   "switch": null
+  },
+  "reviewStatus": "unreviewed",
+  "track": "base",
+  "objective": "cn.neuro.progressive-supranuclear-palsy.diagnosis",
+  "distractors": {
+   "A": {
+    "tempting": "느린 움직임·강직·넘어짐은 파킨슨증의 대표 증상이다.",
+    "answer_first": "파킨슨병은 한쪽 안정 시 떨림으로 시작하고 레보도파에 뚜렷이 반응하며 넘어짐은 늦게 온다. 레보도파 600 mg에 반응이 없고 수직 주시마비가 있다.",
+    "discriminator": "레보도파 반응·수직 주시마비.",
+    "when_right": "레보도파에 뚜렷이 좋아지는 비대칭 떨림형 파킨슨증.",
+    "split": ""
+   },
+   "B": {
+    "tempting": "레보도파에 반응하지 않는 비정형 파킨슨증이다.",
+    "answer_first": "다계통위축은 기립저혈압·배뇨 장애·발기부전·소뇌 징후가 함께 온다. 모두 없고 수직 주시마비가 있다.",
+    "discriminator": "자율신경 증상·소뇌 징후·수직 주시.",
+    "when_right": "기립저혈압·요실금이나 소뇌 실조가 동반될 때.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "kmle-2026-2076",
+  "exam": "kmle",
+  "subject": "Infectious Disease",
+  "subject_file": "Infectious Disease",
+  "subtopic": "Two Days of Burning Urination and Frequency Two Months after a Similar Episode in a Woman in Her Late Twenties Who Once Broke Out in Hives after a Sulfa Drug",
+  "type": "Two Days of Burning Urination and Frequency Two Months after a Similar Episode in a Woman in Her Late Twenties Who Once Broke Out in Hives after a Sulfa Drug",
+  "difficulty": 3,
+  "created": "2026-12-02",
+  "vignette": "27세 여자가 이틀 전부터 소변을 자주 보고 볼 때마다 따가우며 아랫배가 묵직하다며 왔다. 열·오한·옆구리 통증은 없고 질 분비물이나 가려움도 없다. 두 달 전에도 같은 증상이 있어 근처 의원에서 시프로플록사신을 사흘 먹고 나았다. 몇 년 전 코트리목사졸을 먹고 온몸에 두드러기가 난 적이 있다. 당뇨병이나 요로 이상을 진단받은 적이 없고, 마지막 월경은 2주 전이었다. 진찰에서 치골 위 가벼운 압통이 있고 늑골척추각 압통은 없다. 소변 배양 검체를 보냈다. 검사 결과는 자료와 같다.",
+  "question": "경험적 치료로 가장 적절한 것은?",
+  "options": [
+   "시프로플록사신",
+   "트리메토프림-설파메톡사졸",
+   "세프트리악손 정주",
+   "아목시실린",
+   "포스포마이신"
+  ],
+  "answer": 5,
+  "explanationText": "- 정답근거: ① 빈뇨·배뇨통·치골 위 압통에 열·옆구리 통증·늑골척추각 압통이 없고 임신이 아니다 → 단순 방광염(경구 치료). ② 코트리목사졸 두드러기 → 트리메토프림-설파메톡사졸 제외. ③ 두 달 전 시프로플록사신 사용 + 한국 대장균의 높은 플루오로퀴놀론 내성 → 포스포마이신 3 g 1회. 최근 재발이라 배양을 보내 결과로 확인한다.\n- 오답감별:\n  - (A) 두 달 전 사용과 높은 내성률 — 단순 방광염에는 아껴 둔다.\n  - (B) 코트리목사졸(같은 약)로 두드러기가 났다.\n  - (C) 열·옆구리 통증 없는 단순 방광염에 정주 치료는 필요 없다.\n  - (D) 아목시실린은 대장균 내성률이 높아 경험적 치료로 쓰지 않는다.\n- 임상핵심: 단순 방광염 = 알레르기 · 최근 항생제 · 지역 내성으로 고른다 — 플루오로퀴놀론은 아껴 둔다.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 140장 Urinary Tract Infections: Cystitis, Prostatitis, and Pyelonephritis · 대한감염학회 외. 요로감염 진료지침(2018)",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "① 빈뇨·배뇨통·치골 위 압통에 열·옆구리 통증·늑골척추각 압통이 없고 임신이 아니다 → 단순 방광염(경구 치료). ② 코트리목사졸 두드러기 → 트리메토프림-설파메톡사졸 제외. ③ 두 달 전 시프로플록사신 사용 + 한국 대장균의 높은 플루오로퀴놀론 내성 → 포스포마이신 3 g 1회. 최근 재발이라 배양을 보내 결과로 확인한다."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) 두 달 전 사용과 높은 내성률 — 단순 방광염에는 아껴 둔다.\n(B) 코트리목사졸(같은 약)로 두드러기가 났다.\n(C) 열·옆구리 통증 없는 단순 방광염에 정주 치료는 필요 없다.\n(D) 아목시실린은 대장균 내성률이 높아 경험적 치료로 쓰지 않는다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "단순 방광염 = 알레르기 · 최근 항생제 · 지역 내성으로 고른다 — 플루오로퀴놀론은 아껴 둔다."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 140장 Urinary Tract Infections: Cystitis, Prostatitis, and Pyelonephritis · 대한감염학회 외. 요로감염 진료지침(2018)"
+   }
+  ],
+  "source": "KMLE 2026 / Claude",
+  "vitals": [
+   {
+    "name": "혈압",
+    "value": "118/72 mmHg"
+   },
+   {
+    "name": "맥박",
+    "value": "78회/분"
+   },
+   {
+    "name": "호흡",
+    "value": "16회/분"
+   },
+   {
+    "name": "체온",
+    "value": "36.9 ℃"
+   }
+  ],
+  "labs": [
+   {
+    "name": "소변 백혈구 에스테라제",
+    "value": "양성",
+    "ref": "음성"
+   },
+   {
+    "name": "소변 아질산염",
+    "value": "양성",
+    "ref": "음성"
+   },
+   {
+    "name": "소변 백혈구",
+    "value": "30–50/HPF",
+    "ref": "0–5"
+   },
+   {
+    "name": "소변 hCG",
+    "value": "음성",
+    "ref": "음성"
+   }
+  ],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "단순 방광염의 경험적 치료는 내성·알레르기·최근 항생제 사용을 보고 고르고, 설파제 알레르기와 최근 플루오로퀴놀론 사용이 있으면 포스포마이신을 쓴다.",
+   "rival": [
+    "A",
+    "B"
+   ],
+   "discriminator": "시프로플록사신은 두 달 전에 썼고 한국 대장균의 내성률이 높으며 신우신염용으로 아껴 둔다. 트리메토프림-설파메톡사졸은 두드러기 병력으로 쓸 수 없다.",
+   "steps": 3,
+   "chain": [
+    "빈뇨·배뇨통·치골 위 압통 · 열·옆구리 통증·늑골척추각 압통 없음 · 임신 아님 → 단순 방광염(정주 치료 불필요)",
+    "코트리목사졸 두드러기 → 트리메토프림-설파메톡사졸 제외",
+    "두 달 전 시프로플록사신 · 높은 플루오로퀴놀론 내성 → 포스포마이신"
+   ],
+   "key": [
+    {
+     "item": "소변 아질산염",
+     "why": "장내세균 요로감염",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "열·오한·옆구리 통증은 없고",
+     "why": "신우신염 가능성을 낮춘다 — 정주 치료가 필요 없다",
+     "also": []
+    },
+    {
+     "item": "늑골척추각 압통은 없다",
+     "why": "신우신염 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "질 분비물이나 가려움도 없다",
+     "why": "질염 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "코트리목사졸을 먹고 온몸에 두드러기가 난 적",
+     "why": "트리메토프림-설파메톡사졸을 쓸 수 없다",
+     "also": []
+    },
+    {
+     "item": "두 달 전에도 같은 증상이 있어 근처 의원에서 시프로플록사신을 사흘 먹고",
+     "why": "최근 플루오로퀴놀론 사용 — 내성 위험, 배양을 보낸다",
+     "also": []
+    },
+    {
+     "item": "소변 hCG",
+     "why": "임신이 아니다 — 약 선택에 제한이 없다",
+     "also": []
+    }
+   ],
+   "background": [],
+   "summary": "열·옆구리 통증이 없는 비임신 여성의 단순 방광염이다. 설파제 두드러기 병력으로 트리메토프림-설파메톡사졸을, 최근 사용과 높은 내성률로 플루오로퀴놀론을 피하고 포스포마이신을 쓴다.",
+   "switch": {
+    "choice": "C",
+    "condition": "열·옆구리 통증·늑골척추각 압통이 있고 구토로 먹지 못하는 신우신염이면 세프트리악손 정주로 시작한다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "track": "base",
+  "objective": "cn.id.acute-cystitis.empiric-antibiotic-choice",
+  "distractors": {
+   "A": {
+    "tempting": "두 달 전 같은 증상에 듣던 약이다.",
+    "answer_first": "최근 3개월 안에 플루오로퀴놀론을 쓰면 내성균 위험이 높고, 한국 대장균의 플루오로퀴놀론 내성률이 높아 단순 방광염에는 아껴 둔다.",
+    "discriminator": "최근 플루오로퀴놀론 사용·지역 내성률.",
+    "when_right": "배양에서 감수성이 확인된 신우신염의 경구 치료.",
+    "split": ""
+   },
+   "B": {
+    "tempting": "단순 방광염의 고전적인 1차 약이다.",
+    "answer_first": "코트리목사졸로 두드러기가 난 적이 있어 쓸 수 없고, 한국은 내성률도 높다.",
+    "discriminator": "설파제 알레르기·지역 내성률.",
+    "when_right": "알레르기가 없고 감수성이 확인되었을 때.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "kmle-2026-2075",
+  "exam": "kmle",
+  "subject": "Hematology",
+  "subject_file": "Hematology",
+  "subtopic": "Oozing at a Central Line Site and Blood in the Urine in the Third Week of Hospital Antibiotics in a Man in His Early Sixties Who Barely Ate after Surgery",
+  "type": "Oozing at a Central Line Site and Blood in the Urine in the Third Week of Hospital Antibiotics in a Man in His Early Sixties Who Barely Ate after Surgery",
+  "difficulty": 4,
+  "created": "2026-12-02",
+  "vignette": "63세 남자가 복강 내 농양 배액술 뒤 3주째 입원 중이다. 수술 뒤 메스꺼움으로 거의 먹지 못해 포도당 수액만 맞았고, 2주 넘게 정맥 광범위 항생제를 맞고 있다. 오늘 아침 목의 중심정맥관 자리에서 피가 계속 배어 나오고 소변이 붉게 변했다. 간질환이나 출혈 질환을 앓은 적이 없고, 술을 마시지 않으며, 와파린 같은 항응고제는 쓰지 않는다. 피부에 점상 출혈은 없고 황달·복수·거미혈관종도 없다. 열은 내렸고 배액관으로 나오는 양도 줄었다. 검사 결과는 자료와 같다.",
+  "question": "이 환자 응고 이상의 기전으로 가장 적절한 것은?",
+  "options": [
+   "간의 응고인자 합성 감소",
+   "응고인자의 감마-카르복실화 장애",
+   "응고인자의 소모",
+   "응고인자에 대한 억제 항체",
+   "섬유소 용해 항진"
+  ],
+  "answer": 2,
+  "explanationText": "- 정답근거: ① PT(INR) 3.1이 aPTT보다 훨씬 늘고 혼합검사에서 교정 → 응고인자 결핍(억제 항체 아님). ② 섬유소원·혈소판 정상 → 소모·섬유소 용해 가능성 낮음. ③ 제VII인자 11 %·제V인자 96 % → 간 합성 장애가 아니라 비타민 K 의존 인자만 낮다. 금식(섭취 없음)과 광범위 항생제(장내 세균의 비타민 K2 생성 감소)로 생긴 비타민 K 결핍이다 — 비타민 K가 없으면 응고인자 II·VII·IX·X의 글루탐산이 감마-카르복실화되지 않아 칼슘·인지질에 붙지 못한다.\n- 오답감별:\n  - (A) 간 합성 장애면 제V인자도 낮아진다 — 제V인자 96 %로 정상이다.\n  - (C) 소모(파종혈관내응고)면 섬유소원·혈소판이 떨어진다 — 둘 다 정상이다.\n  - (D) 억제 항체라면 혼합검사에서 교정되지 않는다 — 교정되었다.\n  - (E) 섬유소 용해 항진이면 섬유소원이 낮고 PT 연장이 이처럼 제VII인자에 국한되지 않는다.\n- 임상핵심: PT 연장 + 혼합 교정 → 제V인자 정상·제VII인자 저하 = 비타민 K 결핍, 둘 다 저하 = 간 합성 장애.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 121장 Coagulation Disorders · Harrison's Principles of Internal Medicine, 22e. 344장 Vitamin and Trace Mineral Deficiency and Excess",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "① PT(INR) 3.1이 aPTT보다 훨씬 늘고 혼합검사에서 교정 → 응고인자 결핍(억제 항체 아님). ② 섬유소원·혈소판 정상 → 소모·섬유소 용해 가능성 낮음. ③ 제VII인자 11 %·제V인자 96 % → 간 합성 장애가 아니라 비타민 K 의존 인자만 낮다. 금식(섭취 없음)과 광범위 항생제(장내 세균의 비타민 K2 생성 감소)로 생긴 비타민 K 결핍이다 — 비타민 K가 없으면 응고인자 II·VII·IX·X의 글루탐산이 감마-카르복실화되지 않아 칼슘·인지질에 붙지 못한다."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) 간 합성 장애면 제V인자도 낮아진다 — 제V인자 96 %로 정상이다.\n(C) 소모(파종혈관내응고)면 섬유소원·혈소판이 떨어진다 — 둘 다 정상이다.\n(D) 억제 항체라면 혼합검사에서 교정되지 않는다 — 교정되었다.\n(E) 섬유소 용해 항진이면 섬유소원이 낮고 PT 연장이 이처럼 제VII인자에 국한되지 않는다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "PT 연장 + 혼합 교정 → 제V인자 정상·제VII인자 저하 = 비타민 K 결핍, 둘 다 저하 = 간 합성 장애."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 121장 Coagulation Disorders · Harrison's Principles of Internal Medicine, 22e. 344장 Vitamin and Trace Mineral Deficiency and Excess"
+   }
+  ],
+  "source": "KMLE 2026 / Claude",
+  "vitals": [
+   {
+    "name": "혈압",
+    "value": "126/74 mmHg"
+   },
+   {
+    "name": "맥박",
+    "value": "88회/분"
+   },
+   {
+    "name": "호흡",
+    "value": "18회/분"
+   },
+   {
+    "name": "체온",
+    "value": "37.2 ℃"
+   }
+  ],
+  "labs": [
+   {
+    "name": "PT(INR)",
+    "value": "3.1",
+    "ref": "0.9–1.1"
+   },
+   {
+    "name": "aPTT",
+    "value": "44 초",
+    "ref": "25–35"
+   },
+   {
+    "name": "PT 혼합검사(정상 혈장과 1:1)",
+    "value": "INR 1.1",
+    "ref": "교정 여부"
+   },
+   {
+    "name": "섬유소원",
+    "value": "320 mg/dL",
+    "ref": "200–400"
+   },
+   {
+    "name": "혈소판",
+    "value": "245,000/μL",
+    "ref": "150,000–400,000"
+   },
+   {
+    "name": "제V인자",
+    "value": "96 %",
+    "ref": "50–150"
+   },
+   {
+    "name": "제VII인자",
+    "value": "11 %",
+    "ref": "50–150"
+   },
+   {
+    "name": "알부민",
+    "value": "3.2 g/dL",
+    "ref": "3.5–5.0"
+   },
+   {
+    "name": "총빌리루빈",
+    "value": "0.8 mg/dL",
+    "ref": "0.2–1.2"
+   }
+  ],
+  "appendix": null,
+  "design": {
+   "target": "기전",
+   "decision": "혼합검사에서 교정되는 PT 연장은 인자 결핍이고, 제VII인자만 낮고 제V인자가 정상이면 간 합성 장애가 아니라 비타민 K 의존 감마-카르복실화 장애다.",
+   "rival": [
+    "A",
+    "C"
+   ],
+   "discriminator": "제V인자는 비타민 K와 무관하게 간에서 만들어진다 — 간 합성 장애면 함께 떨어지는데 정상이다. 소모(DIC)면 섬유소원·혈소판이 떨어지는데 정상이다.",
+   "steps": 3,
+   "chain": [
+    "PT(INR) 3.1 ≫ aPTT · 혼합검사에서 교정 → 억제 항체가 아닌 응고인자 결핍",
+    "섬유소원·혈소판 정상 → 소모(파종혈관내응고) 가능성 낮음",
+    "제VII인자 11 % · 제V인자 96 % · 금식 + 광범위 항생제 → 비타민 K 결핍(감마-카르복실화 장애)"
+   ],
+   "key": [
+    {
+     "item": "PT 혼합검사(정상 혈장과 1:1)",
+     "why": "교정 — 인자 결핍, 억제 항체 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "제VII인자",
+     "why": "비타민 K 의존 인자 중 반감기가 가장 짧아 먼저 떨어진다",
+     "also": []
+    },
+    {
+     "item": "포도당 수액만 맞았고",
+     "why": "비타민 K 섭취 없음",
+     "also": []
+    },
+    {
+     "item": "2주 넘게 정맥 광범위 항생제를 맞고 있다",
+     "why": "장내 세균의 비타민 K2 생성 감소",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "제V인자",
+     "why": "정상 — 간 합성 장애 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "섬유소원",
+     "why": "정상 — 소모·섬유소 용해 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "혈소판",
+     "why": "정상 — 파종혈관내응고 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "알부민",
+     "why": "입원·영양 부족으로 가볍게 낮다 — 간부전 근거로 보기 어렵다",
+     "also": []
+    }
+   ],
+   "summary": "PT가 크게 늘고 혼합검사에서 교정되며 섬유소원·혈소판이 정상이라 소모나 억제 항체가 아닌 인자 결핍이다. 제V인자는 정상이고 제VII인자만 낮아 간 합성 장애가 아니라 금식·광범위 항생제에 의한 비타민 K 결핍 — 응고인자의 감마-카르복실화 장애다.",
+   "switch": null
+  },
+  "reviewStatus": "unreviewed",
+  "track": "base",
+  "objective": "cn.hem.vitamin-k-deficiency.factor-v-vs-vii",
+  "distractors": {
+   "A": {
+    "tempting": "PT가 늘고 알부민이 낮아 간 합성 장애가 떠오른다.",
+    "answer_first": "간 합성 장애면 비타민 K와 무관한 제V인자도 함께 떨어진다. 제V인자가 정상이고 황달·복수가 없다.",
+    "discriminator": "제V인자 수치.",
+    "when_right": "간부전 — 제V·VII인자가 함께 떨어지고 비타민 K에 반응하지 않을 때.",
+    "split": ""
+   },
+   "C": {
+    "tempting": "패혈증·수술 뒤 환자의 출혈이라 파종혈관내응고가 떠오른다.",
+    "answer_first": "소모라면 섬유소원과 혈소판이 떨어진다. 둘 다 정상이다.",
+    "discriminator": "섬유소원·혈소판.",
+    "when_right": "패혈증에서 혈소판·섬유소원이 떨어지고 D-이합체가 오를 때.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "kmle-2026-2074",
+  "exam": "kmle",
+  "subject": "Endocrinology",
+  "subject_file": "Endocrinology",
+  "subtopic": "Three Months of Weight Loss and an Irregular Racing Pulse in a Woman in Her Mid-seventies with a Lumpy Neck Known for Twenty Years",
+  "type": "Three Months of Weight Loss and an Irregular Racing Pulse in a Woman in Her Mid-seventies with a Lumpy Neck Known for Twenty Years",
+  "difficulty": 3,
+  "created": "2026-12-02",
+  "vignette": "74세 여자가 석 달 동안 몸무게가 5 kg 줄고 가슴이 자주 두근거린다며 왔다. 식욕은 오히려 늘었고 손이 떨린다고 한다. 20년 전부터 목에 혹이 여러 개 있다는 말을 들었고 해마다 초음파로 지켜보았다. 최근 감기를 앓거나 목이 아픈 적은 없고, 조영제를 쓴 검사나 요오드가 든 약을 먹은 적도 없다. 눈이 튀어나오거나 눈꺼풀이 당겨 올라가지 않았고 정강이 부종도 없다. 진찰에서 갑상샘이 좌우 비대칭으로 커져 있고 크고 작은 결절이 여러 개 만져지며 누르는 통증은 없다. 손을 뻗으면 가는 떨림이 있다. 심전도는 그림과 같다. 검사 결과는 자료와 같다.",
+  "question": "가장 가능성이 높은 진단은?",
+  "options": [
+   "그레이브스병",
+   "아급성 갑상샘염",
+   "무통성 갑상샘염",
+   "독성 다결절성 갑상샘종",
+   "독성 선종"
+  ],
+  "answer": 4,
+  "explanationText": "- 정답근거: ① TSH 억제·유리 T4 상승과 체중 감소·손떨림 → 갑상샘중독증, 심전도는 동반된 빠른 심방세동. ② 24시간 섭취율 38 %로 높고 목 통증·적혈구침강속도 상승이 없다 → 파괴성 갑상샘염(아급성·무통성) 가능성이 낮다. ③ TSH 수용체 항체 음성·눈병증 없음, 20년 된 여러 결절 → 독성 다결절성 갑상샘종. 확인은 갑상샘 스캔(여러 곳에 몰린 섭취)으로 한다.\n- 오답감별:\n  - (A) TSH 수용체 항체 음성·눈병증 없음·여러 결절 — 그레이브스병 가능성이 낮다.\n  - (B) 아급성 갑상샘염은 목 통증·적혈구침강속도 상승·섭취율 저하가 특징이다.\n  - (C) 무통성 갑상샘염은 파괴성이라 섭취율이 낮다 — 이 환자는 38 %로 높다.\n  - (E) 독성 선종은 자율 결절이 하나다 — 여기는 결절이 여럿이다.\n- 임상핵심: 갑상샘중독증 원인 = 섭취율(높음/낮음) → 항체 · 결절 수로 그레이브스/다결절/선종을 가른다.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 396장 Hyperthyroidism and Other Causes of Thyrotoxicosis · 2016 ATA Guidelines for Diagnosis and Management of Hyperthyroidism and Other Causes of Thyrotoxicosis",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "① TSH 억제·유리 T4 상승과 체중 감소·손떨림 → 갑상샘중독증, 심전도는 동반된 빠른 심방세동. ② 24시간 섭취율 38 %로 높고 목 통증·적혈구침강속도 상승이 없다 → 파괴성 갑상샘염(아급성·무통성) 가능성이 낮다. ③ TSH 수용체 항체 음성·눈병증 없음, 20년 된 여러 결절 → 독성 다결절성 갑상샘종. 확인은 갑상샘 스캔(여러 곳에 몰린 섭취)으로 한다."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) TSH 수용체 항체 음성·눈병증 없음·여러 결절 — 그레이브스병 가능성이 낮다.\n(B) 아급성 갑상샘염은 목 통증·적혈구침강속도 상승·섭취율 저하가 특징이다.\n(C) 무통성 갑상샘염은 파괴성이라 섭취율이 낮다 — 이 환자는 38 %로 높다.\n(E) 독성 선종은 자율 결절이 하나다 — 여기는 결절이 여럿이다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "갑상샘중독증 원인 = 섭취율(높음/낮음) → 항체 · 결절 수로 그레이브스/다결절/선종을 가른다."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 396장 Hyperthyroidism and Other Causes of Thyrotoxicosis · 2016 ATA Guidelines for Diagnosis and Management of Hyperthyroidism and Other Causes of Thyrotoxicosis"
+   }
+  ],
+  "source": "KMLE 2026 / Claude",
+  "vitals": [
+   {
+    "name": "혈압",
+    "value": "142/70 mmHg"
+   },
+   {
+    "name": "맥박",
+    "value": "116회/분(불규칙)"
+   },
+   {
+    "name": "호흡",
+    "value": "18회/분"
+   },
+   {
+    "name": "체온",
+    "value": "36.8 ℃"
+   }
+  ],
+  "labs": [
+   {
+    "name": "TSH",
+    "value": "< 0.01 mIU/L",
+    "ref": "0.4–4.5"
+   },
+   {
+    "name": "유리 T4",
+    "value": "2.3 ng/dL",
+    "ref": "0.8–1.8"
+   },
+   {
+    "name": "TSH 수용체 항체",
+    "value": "0.6 IU/L",
+    "ref": "< 1.75"
+   },
+   {
+    "name": "적혈구침강속도",
+    "value": "14 mm/h",
+    "ref": "< 20"
+   },
+   {
+    "name": "24시간 방사성요오드 섭취율",
+    "value": "38 %",
+    "ref": "10–30"
+   }
+  ],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "갑상샘중독증에서 섭취율이 높으면 갑상샘염이 아니고, TSH 수용체 항체 음성·눈병증 없음에 결절이 여럿인 오래된 갑상샘종이면 독성 다결절성 갑상샘종이다.",
+   "rival": [
+    "A",
+    "E"
+   ],
+   "discriminator": "그레이브스병은 미만성 비대·TSH 수용체 항체 양성·눈병증이 단서다 — 여기는 항체 음성·여러 결절이다. 독성 선종은 결절 하나다.",
+   "steps": 3,
+   "chain": [
+    "TSH 억제 · 유리 T4 상승 · 체중 감소 · 손떨림 → 갑상샘중독증(심전도: 빠른 심방세동 동반)",
+    "24시간 섭취율 38 % (높음) · 목 통증 없음 · 적혈구침강속도 정상 → 갑상샘염(파괴성) 가능성 낮음",
+    "TSH 수용체 항체 음성 · 눈병증 없음 · 20년 된 여러 결절 → 독성 다결절성 갑상샘종"
+   ],
+   "key": [
+    {
+     "item": "TSH",
+     "why": "억제 — 원발성 갑상샘중독증",
+     "also": []
+    },
+    {
+     "item": "24시간 방사성요오드 섭취율",
+     "why": "높다 — 합성 증가, 갑상샘염 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "크고 작은 결절이 여러 개 만져지며",
+     "why": "다결절 — 독성 선종(단일 결절)과 구분",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "TSH 수용체 항체",
+     "why": "음성 — 그레이브스병 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "눈이 튀어나오거나 눈꺼풀이 당겨 올라가지 않았고",
+     "why": "그레이브스 눈병증 없음",
+     "also": []
+    },
+    {
+     "item": "누르는 통증은 없다",
+     "why": "아급성 갑상샘염 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "조영제를 쓴 검사나 요오드가 든 약을 먹은 적도 없다",
+     "why": "요오드 유발 갑상샘중독증(섭취율 낮음)을 생각할 근거가 없다",
+     "also": []
+    },
+    {
+     "item": "심전도: 불규칙하게 불규칙한 빠른 리듬, 뚜렷한 P파 없음",
+     "why": "갑상샘중독증의 합병증 — 진단을 가르지는 않는다",
+     "also": []
+    }
+   ],
+   "summary": "오래된 다결절성 갑상샘종이 있는 고령 여자의 갑상샘중독증(심방세동 동반)이다. 섭취율이 높아 갑상샘염이 아니고, TSH 수용체 항체 음성·눈병증 없음·여러 결절이라 독성 다결절성 갑상샘종이다.",
+   "switch": null
+  },
+  "reviewStatus": "unreviewed",
+  "track": "base",
+  "objective": "cn.endo.toxic-multinodular-goiter.diagnosis",
+  "distractors": {
+   "A": {
+    "tempting": "갑상샘중독증의 가장 흔한 원인이고 섭취율도 높다.",
+    "answer_first": "그레이브스병은 TSH 수용체 항체 양성·미만성 비대·눈병증이 단서다. 항체 음성이고 결절이 여럿인 오래된 갑상샘종이다.",
+    "discriminator": "TSH 수용체 항체 · 갑상샘 모양.",
+    "when_right": "TSH 수용체 항체 양성이거나 눈병증·미만성 비대가 있을 때.",
+    "split": ""
+   },
+   "E": {
+    "tempting": "결절이 스스로 호르몬을 만드는 자율 결절이다.",
+    "answer_first": "독성 선종은 자율 결절이 하나이고 나머지 갑상샘은 억제된다. 여기는 결절이 여럿이다.",
+    "discriminator": "결절 수(스캔에서 섭취가 몰린 곳의 수).",
+    "when_right": "결절 하나에만 섭취가 몰리고 나머지는 억제될 때.",
+    "split": ""
+   }
+  },
+  "figureSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 198\" width=\"900\" height=\"198\" role=\"img\" aria-label=\"ECG afib · 116 bpm · 25 mm/s, 10 mm/mV\"><style>.bg{fill:#fff}.gmin{stroke:#f4c9c9;stroke-width:0.5}.gmaj{stroke:#e59a9a;stroke-width:1}.trace{fill:none;stroke:#111;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}.cap{font:11px -apple-system,Segoe UI,sans-serif;fill:#555}</style><rect class=\"bg\" x=\"0\" y=\"0\" width=\"900\" height=\"180\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"180\" class=\"gmaj\"/><line x1=\"6\" y1=\"0\" x2=\"6\" y2=\"180\" class=\"gmin\"/><line x1=\"12\" y1=\"0\" x2=\"12\" y2=\"180\" class=\"gmin\"/><line x1=\"18\" y1=\"0\" x2=\"18\" y2=\"180\" class=\"gmin\"/><line x1=\"24\" y1=\"0\" x2=\"24\" y2=\"180\" class=\"gmin\"/><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"180\" class=\"gmaj\"/><line x1=\"36\" y1=\"0\" x2=\"36\" y2=\"180\" class=\"gmin\"/><line x1=\"42\" y1=\"0\" x2=\"42\" y2=\"180\" class=\"gmin\"/><line x1=\"48\" y1=\"0\" x2=\"48\" y2=\"180\" class=\"gmin\"/><line x1=\"54\" y1=\"0\" x2=\"54\" y2=\"180\" class=\"gmin\"/><line x1=\"60\" y1=\"0\" x2=\"60\" y2=\"180\" class=\"gmaj\"/><line x1=\"66\" y1=\"0\" x2=\"66\" y2=\"180\" class=\"gmin\"/><line x1=\"72\" y1=\"0\" x2=\"72\" y2=\"180\" class=\"gmin\"/><line x1=\"78\" y1=\"0\" x2=\"78\" y2=\"180\" class=\"gmin\"/><line x1=\"84\" y1=\"0\" x2=\"84\" y2=\"180\" class=\"gmin\"/><line x1=\"90\" y1=\"0\" x2=\"90\" y2=\"180\" class=\"gmaj\"/><line x1=\"96\" y1=\"0\" x2=\"96\" y2=\"180\" class=\"gmin\"/><line x1=\"102\" y1=\"0\" x2=\"102\" y2=\"180\" class=\"gmin\"/><line x1=\"108\" y1=\"0\" x2=\"108\" y2=\"180\" class=\"gmin\"/><line x1=\"114\" y1=\"0\" x2=\"114\" y2=\"180\" class=\"gmin\"/><line x1=\"120\" y1=\"0\" x2=\"120\" y2=\"180\" class=\"gmaj\"/><line x1=\"126\" y1=\"0\" x2=\"126\" y2=\"180\" class=\"gmin\"/><line x1=\"132\" y1=\"0\" x2=\"132\" y2=\"180\" class=\"gmin\"/><line x1=\"138\" y1=\"0\" x2=\"138\" y2=\"180\" class=\"gmin\"/><line x1=\"144\" y1=\"0\" x2=\"144\" y2=\"180\" class=\"gmin\"/><line x1=\"150\" y1=\"0\" x2=\"150\" y2=\"180\" class=\"gmaj\"/><line x1=\"156\" y1=\"0\" x2=\"156\" y2=\"180\" class=\"gmin\"/><line x1=\"162\" y1=\"0\" x2=\"162\" y2=\"180\" class=\"gmin\"/><line x1=\"168\" y1=\"0\" x2=\"168\" y2=\"180\" class=\"gmin\"/><line x1=\"174\" y1=\"0\" x2=\"174\" y2=\"180\" class=\"gmin\"/><line x1=\"180\" y1=\"0\" x2=\"180\" y2=\"180\" class=\"gmaj\"/><line x1=\"186\" y1=\"0\" x2=\"186\" y2=\"180\" class=\"gmin\"/><line x1=\"192\" y1=\"0\" x2=\"192\" y2=\"180\" class=\"gmin\"/><line x1=\"198\" y1=\"0\" x2=\"198\" y2=\"180\" class=\"gmin\"/><line x1=\"204\" y1=\"0\" x2=\"204\" y2=\"180\" class=\"gmin\"/><line x1=\"210\" y1=\"0\" x2=\"210\" y2=\"180\" class=\"gmaj\"/><line x1=\"216\" y1=\"0\" x2=\"216\" y2=\"180\" class=\"gmin\"/><line x1=\"222\" y1=\"0\" x2=\"222\" y2=\"180\" class=\"gmin\"/><line x1=\"228\" y1=\"0\" x2=\"228\" y2=\"180\" class=\"gmin\"/><line x1=\"234\" y1=\"0\" x2=\"234\" y2=\"180\" class=\"gmin\"/><line x1=\"240\" y1=\"0\" x2=\"240\" y2=\"180\" class=\"gmaj\"/><line x1=\"246\" y1=\"0\" x2=\"246\" y2=\"180\" class=\"gmin\"/><line x1=\"252\" y1=\"0\" x2=\"252\" y2=\"180\" class=\"gmin\"/><line x1=\"258\" y1=\"0\" x2=\"258\" y2=\"180\" class=\"gmin\"/><line x1=\"264\" y1=\"0\" x2=\"264\" y2=\"180\" class=\"gmin\"/><line x1=\"270\" y1=\"0\" x2=\"270\" y2=\"180\" class=\"gmaj\"/><line x1=\"276\" y1=\"0\" x2=\"276\" y2=\"180\" class=\"gmin\"/><line x1=\"282\" y1=\"0\" x2=\"282\" y2=\"180\" class=\"gmin\"/><line x1=\"288\" y1=\"0\" x2=\"288\" y2=\"180\" class=\"gmin\"/><line x1=\"294\" y1=\"0\" x2=\"294\" y2=\"180\" class=\"gmin\"/><line x1=\"300\" y1=\"0\" x2=\"300\" y2=\"180\" class=\"gmaj\"/><line x1=\"306\" y1=\"0\" x2=\"306\" y2=\"180\" class=\"gmin\"/><line x1=\"312\" y1=\"0\" x2=\"312\" y2=\"180\" class=\"gmin\"/><line x1=\"318\" y1=\"0\" x2=\"318\" y2=\"180\" class=\"gmin\"/><line x1=\"324\" y1=\"0\" x2=\"324\" y2=\"180\" class=\"gmin\"/><line x1=\"330\" y1=\"0\" x2=\"330\" y2=\"180\" class=\"gmaj\"/><line x1=\"336\" y1=\"0\" x2=\"336\" y2=\"180\" class=\"gmin\"/><line x1=\"342\" y1=\"0\" x2=\"342\" y2=\"180\" class=\"gmin\"/><line x1=\"348\" y1=\"0\" x2=\"348\" y2=\"180\" class=\"gmin\"/><line x1=\"354\" y1=\"0\" x2=\"354\" y2=\"180\" class=\"gmin\"/><line x1=\"360\" y1=\"0\" x2=\"360\" y2=\"180\" class=\"gmaj\"/><line x1=\"366\" y1=\"0\" x2=\"366\" y2=\"180\" class=\"gmin\"/><line x1=\"372\" y1=\"0\" x2=\"372\" y2=\"180\" class=\"gmin\"/><line x1=\"378\" y1=\"0\" x2=\"378\" y2=\"180\" class=\"gmin\"/><line x1=\"384\" y1=\"0\" x2=\"384\" y2=\"180\" class=\"gmin\"/><line x1=\"390\" y1=\"0\" x2=\"390\" y2=\"180\" class=\"gmaj\"/><line x1=\"396\" y1=\"0\" x2=\"396\" y2=\"180\" class=\"gmin\"/><line x1=\"402\" y1=\"0\" x2=\"402\" y2=\"180\" class=\"gmin\"/><line x1=\"408\" y1=\"0\" x2=\"408\" y2=\"180\" class=\"gmin\"/><line x1=\"414\" y1=\"0\" x2=\"414\" y2=\"180\" class=\"gmin\"/><line x1=\"420\" y1=\"0\" x2=\"420\" y2=\"180\" class=\"gmaj\"/><line x1=\"426\" y1=\"0\" x2=\"426\" y2=\"180\" class=\"gmin\"/><line x1=\"432\" y1=\"0\" x2=\"432\" y2=\"180\" class=\"gmin\"/><line x1=\"438\" y1=\"0\" x2=\"438\" y2=\"180\" class=\"gmin\"/><line x1=\"444\" y1=\"0\" x2=\"444\" y2=\"180\" class=\"gmin\"/><line x1=\"450\" y1=\"0\" x2=\"450\" y2=\"180\" class=\"gmaj\"/><line x1=\"456\" y1=\"0\" x2=\"456\" y2=\"180\" class=\"gmin\"/><line x1=\"462\" y1=\"0\" x2=\"462\" y2=\"180\" class=\"gmin\"/><line x1=\"468\" y1=\"0\" x2=\"468\" y2=\"180\" class=\"gmin\"/><line x1=\"474\" y1=\"0\" x2=\"474\" y2=\"180\" class=\"gmin\"/><line x1=\"480\" y1=\"0\" x2=\"480\" y2=\"180\" class=\"gmaj\"/><line x1=\"486\" y1=\"0\" x2=\"486\" y2=\"180\" class=\"gmin\"/><line x1=\"492\" y1=\"0\" x2=\"492\" y2=\"180\" class=\"gmin\"/><line x1=\"498\" y1=\"0\" x2=\"498\" y2=\"180\" class=\"gmin\"/><line x1=\"504\" y1=\"0\" x2=\"504\" y2=\"180\" class=\"gmin\"/><line x1=\"510\" y1=\"0\" x2=\"510\" y2=\"180\" class=\"gmaj\"/><line x1=\"516\" y1=\"0\" x2=\"516\" y2=\"180\" class=\"gmin\"/><line x1=\"522\" y1=\"0\" x2=\"522\" y2=\"180\" class=\"gmin\"/><line x1=\"528\" y1=\"0\" x2=\"528\" y2=\"180\" class=\"gmin\"/><line x1=\"534\" y1=\"0\" x2=\"534\" y2=\"180\" class=\"gmin\"/><line x1=\"540\" y1=\"0\" x2=\"540\" y2=\"180\" class=\"gmaj\"/><line x1=\"546\" y1=\"0\" x2=\"546\" y2=\"180\" class=\"gmin\"/><line x1=\"552\" y1=\"0\" x2=\"552\" y2=\"180\" class=\"gmin\"/><line x1=\"558\" y1=\"0\" x2=\"558\" y2=\"180\" class=\"gmin\"/><line x1=\"564\" y1=\"0\" x2=\"564\" y2=\"180\" class=\"gmin\"/><line x1=\"570\" y1=\"0\" x2=\"570\" y2=\"180\" class=\"gmaj\"/><line x1=\"576\" y1=\"0\" x2=\"576\" y2=\"180\" class=\"gmin\"/><line x1=\"582\" y1=\"0\" x2=\"582\" y2=\"180\" class=\"gmin\"/><line x1=\"588\" y1=\"0\" x2=\"588\" y2=\"180\" class=\"gmin\"/><line x1=\"594\" y1=\"0\" x2=\"594\" y2=\"180\" class=\"gmin\"/><line x1=\"600\" y1=\"0\" x2=\"600\" y2=\"180\" class=\"gmaj\"/><line x1=\"606\" y1=\"0\" x2=\"606\" y2=\"180\" class=\"gmin\"/><line x1=\"612\" y1=\"0\" x2=\"612\" y2=\"180\" class=\"gmin\"/><line x1=\"618\" y1=\"0\" x2=\"618\" y2=\"180\" class=\"gmin\"/><line x1=\"624\" y1=\"0\" x2=\"624\" y2=\"180\" class=\"gmin\"/><line x1=\"630\" y1=\"0\" x2=\"630\" y2=\"180\" class=\"gmaj\"/><line x1=\"636\" y1=\"0\" x2=\"636\" y2=\"180\" class=\"gmin\"/><line x1=\"642\" y1=\"0\" x2=\"642\" y2=\"180\" class=\"gmin\"/><line x1=\"648\" y1=\"0\" x2=\"648\" y2=\"180\" class=\"gmin\"/><line x1=\"654\" y1=\"0\" x2=\"654\" y2=\"180\" class=\"gmin\"/><line x1=\"660\" y1=\"0\" x2=\"660\" y2=\"180\" class=\"gmaj\"/><line x1=\"666\" y1=\"0\" x2=\"666\" y2=\"180\" class=\"gmin\"/><line x1=\"672\" y1=\"0\" x2=\"672\" y2=\"180\" class=\"gmin\"/><line x1=\"678\" y1=\"0\" x2=\"678\" y2=\"180\" class=\"gmin\"/><line x1=\"684\" y1=\"0\" x2=\"684\" y2=\"180\" class=\"gmin\"/><line x1=\"690\" y1=\"0\" x2=\"690\" y2=\"180\" class=\"gmaj\"/><line x1=\"696\" y1=\"0\" x2=\"696\" y2=\"180\" class=\"gmin\"/><line x1=\"702\" y1=\"0\" x2=\"702\" y2=\"180\" class=\"gmin\"/><line x1=\"708\" y1=\"0\" x2=\"708\" y2=\"180\" class=\"gmin\"/><line x1=\"714\" y1=\"0\" x2=\"714\" y2=\"180\" class=\"gmin\"/><line x1=\"720\" y1=\"0\" x2=\"720\" y2=\"180\" class=\"gmaj\"/><line x1=\"726\" y1=\"0\" x2=\"726\" y2=\"180\" class=\"gmin\"/><line x1=\"732\" y1=\"0\" x2=\"732\" y2=\"180\" class=\"gmin\"/><line x1=\"738\" y1=\"0\" x2=\"738\" y2=\"180\" class=\"gmin\"/><line x1=\"744\" y1=\"0\" x2=\"744\" y2=\"180\" class=\"gmin\"/><line x1=\"750\" y1=\"0\" x2=\"750\" y2=\"180\" class=\"gmaj\"/><line x1=\"756\" y1=\"0\" x2=\"756\" y2=\"180\" class=\"gmin\"/><line x1=\"762\" y1=\"0\" x2=\"762\" y2=\"180\" class=\"gmin\"/><line x1=\"768\" y1=\"0\" x2=\"768\" y2=\"180\" class=\"gmin\"/><line x1=\"774\" y1=\"0\" x2=\"774\" y2=\"180\" class=\"gmin\"/><line x1=\"780\" y1=\"0\" x2=\"780\" y2=\"180\" class=\"gmaj\"/><line x1=\"786\" y1=\"0\" x2=\"786\" y2=\"180\" class=\"gmin\"/><line x1=\"792\" y1=\"0\" x2=\"792\" y2=\"180\" class=\"gmin\"/><line x1=\"798\" y1=\"0\" x2=\"798\" y2=\"180\" class=\"gmin\"/><line x1=\"804\" y1=\"0\" x2=\"804\" y2=\"180\" class=\"gmin\"/><line x1=\"810\" y1=\"0\" x2=\"810\" y2=\"180\" class=\"gmaj\"/><line x1=\"816\" y1=\"0\" x2=\"816\" y2=\"180\" class=\"gmin\"/><line x1=\"822\" y1=\"0\" x2=\"822\" y2=\"180\" class=\"gmin\"/><line x1=\"828\" y1=\"0\" x2=\"828\" y2=\"180\" class=\"gmin\"/><line x1=\"834\" y1=\"0\" x2=\"834\" y2=\"180\" class=\"gmin\"/><line x1=\"840\" y1=\"0\" x2=\"840\" y2=\"180\" class=\"gmaj\"/><line x1=\"846\" y1=\"0\" x2=\"846\" y2=\"180\" class=\"gmin\"/><line x1=\"852\" y1=\"0\" x2=\"852\" y2=\"180\" class=\"gmin\"/><line x1=\"858\" y1=\"0\" x2=\"858\" y2=\"180\" class=\"gmin\"/><line x1=\"864\" y1=\"0\" x2=\"864\" y2=\"180\" class=\"gmin\"/><line x1=\"870\" y1=\"0\" x2=\"870\" y2=\"180\" class=\"gmaj\"/><line x1=\"876\" y1=\"0\" x2=\"876\" y2=\"180\" class=\"gmin\"/><line x1=\"882\" y1=\"0\" x2=\"882\" y2=\"180\" class=\"gmin\"/><line x1=\"888\" y1=\"0\" x2=\"888\" y2=\"180\" class=\"gmin\"/><line x1=\"894\" y1=\"0\" x2=\"894\" y2=\"180\" class=\"gmin\"/><line x1=\"900\" y1=\"0\" x2=\"900\" y2=\"180\" class=\"gmaj\"/><line x1=\"0\" y1=\"0\" x2=\"900\" y2=\"0\" class=\"gmaj\"/><line x1=\"0\" y1=\"6\" x2=\"900\" y2=\"6\" class=\"gmin\"/><line x1=\"0\" y1=\"12\" x2=\"900\" y2=\"12\" class=\"gmin\"/><line x1=\"0\" y1=\"18\" x2=\"900\" y2=\"18\" class=\"gmin\"/><line x1=\"0\" y1=\"24\" x2=\"900\" y2=\"24\" class=\"gmin\"/><line x1=\"0\" y1=\"30\" x2=\"900\" y2=\"30\" class=\"gmaj\"/><line x1=\"0\" y1=\"36\" x2=\"900\" y2=\"36\" class=\"gmin\"/><line x1=\"0\" y1=\"42\" x2=\"900\" y2=\"42\" class=\"gmin\"/><line x1=\"0\" y1=\"48\" x2=\"900\" y2=\"48\" class=\"gmin\"/><line x1=\"0\" y1=\"54\" x2=\"900\" y2=\"54\" class=\"gmin\"/><line x1=\"0\" y1=\"60\" x2=\"900\" y2=\"60\" class=\"gmaj\"/><line x1=\"0\" y1=\"66\" x2=\"900\" y2=\"66\" class=\"gmin\"/><line x1=\"0\" y1=\"72\" x2=\"900\" y2=\"72\" class=\"gmin\"/><line x1=\"0\" y1=\"78\" x2=\"900\" y2=\"78\" class=\"gmin\"/><line x1=\"0\" y1=\"84\" x2=\"900\" y2=\"84\" class=\"gmin\"/><line x1=\"0\" y1=\"90\" x2=\"900\" y2=\"90\" class=\"gmaj\"/><line x1=\"0\" y1=\"96\" x2=\"900\" y2=\"96\" class=\"gmin\"/><line x1=\"0\" y1=\"102\" x2=\"900\" y2=\"102\" class=\"gmin\"/><line x1=\"0\" y1=\"108\" x2=\"900\" y2=\"108\" class=\"gmin\"/><line x1=\"0\" y1=\"114\" x2=\"900\" y2=\"114\" class=\"gmin\"/><line x1=\"0\" y1=\"120\" x2=\"900\" y2=\"120\" class=\"gmaj\"/><line x1=\"0\" y1=\"126\" x2=\"900\" y2=\"126\" class=\"gmin\"/><line x1=\"0\" y1=\"132\" x2=\"900\" y2=\"132\" class=\"gmin\"/><line x1=\"0\" y1=\"138\" x2=\"900\" y2=\"138\" class=\"gmin\"/><line x1=\"0\" y1=\"144\" x2=\"900\" y2=\"144\" class=\"gmin\"/><line x1=\"0\" y1=\"150\" x2=\"900\" y2=\"150\" class=\"gmaj\"/><line x1=\"0\" y1=\"156\" x2=\"900\" y2=\"156\" class=\"gmin\"/><line x1=\"0\" y1=\"162\" x2=\"900\" y2=\"162\" class=\"gmin\"/><line x1=\"0\" y1=\"168\" x2=\"900\" y2=\"168\" class=\"gmin\"/><line x1=\"0\" y1=\"174\" x2=\"900\" y2=\"174\" class=\"gmin\"/><line x1=\"0\" y1=\"180\" x2=\"900\" y2=\"180\" class=\"gmaj\"/><polyline class=\"trace\" points=\"0.0,88.8 0.6,88.5 1.2,88.2 1.8,88.0 2.4,88.0 3.0,88.1 3.6,88.2 4.2,88.4 4.8,88.7 5.4,89.0 6.0,89.2 6.6,89.5 7.2,89.7 7.8,89.9 8.4,90.1 9.0,90.2 9.6,90.2 10.2,90.2 10.8,90.2 11.4,90.2 12.0,90.2 12.6,90.3 13.2,90.3 13.8,90.4 14.4,90.5 15.0,90.7 15.6,90.9 16.2,91.1 16.8,91.3 17.4,91.4 18.0,91.6 18.6,91.6 19.2,91.6 19.8,91.5 20.4,91.3 21.0,90.9 21.6,90.6 22.2,90.1 22.8,89.6 23.4,89.1 24.0,88.6 24.6,88.1 25.2,87.7 25.8,87.4 26.4,87.2 27.0,87.2 27.6,87.3 28.2,87.6 28.8,87.9 29.4,88.4 30.0,89.0 30.6,89.7 31.2,90.3 31.8,91.0 32.4,91.6 33.0,92.1 33.6,92.5 34.2,92.7 34.8,92.9 35.4,92.8 36.0,92.7 36.6,92.4 37.2,92.0 37.8,91.5 38.4,91.0 39.0,90.4 39.6,90.0 40.2,89.8 40.8,90.0 41.4,90.5 42.0,90.4 42.6,88.2 43.2,82.8 43.8,74.0 44.4,62.0 45.0,48.3 45.6,35.6 46.2,27.6 46.8,27.4 47.4,35.2 48.0,48.7 48.6,64.2 49.2,78.2 49.8,88.9 50.4,95.8 51.0,99.1 51.6,99.6 52.2,98.2 52.8,96.1 53.4,94.0 54.0,92.3 54.6,91.4 55.2,91.0 55.8,90.9 56.4,91.0 57.0,91.3 57.6,91.5 58.2,91.7 58.8,91.8 59.4,91.9 60.0,91.8 60.6,91.7 61.2,91.4 61.8,91.1 62.4,90.7 63.0,90.2 63.6,89.6 64.2,89.0 64.8,88.5 65.4,88.0 66.0,87.6 66.6,87.3 67.2,87.1 67.8,87.1 68.4,87.2 69.0,87.4 69.6,87.8 70.2,88.3 70.8,88.8 71.4,89.4 72.0,90.1 72.6,90.6 73.2,91.1 73.8,91.5 74.4,91.7 75.0,91.8 75.6,91.7 76.2,91.5 76.8,91.0 77.4,90.4 78.0,89.6 78.6,88.8 79.2,87.8 79.8,86.7 80.4,85.6 81.0,84.5 81.6,83.5 82.2,82.4 82.8,81.4 83.4,80.4 84.0,79.5 84.6,78.7 85.2,77.9 85.8,77.1 86.4,76.4 87.0,75.8 87.6,75.2 88.2,74.6 88.8,74.1 89.4,73.7 90.0,73.3 90.6,73.0 91.2,72.9 91.8,72.8 92.4,73.0 93.0,73.2 93.6,73.7 94.2,74.3 94.8,75.0 95.4,75.9 96.0,77.0 96.6,78.1 97.2,79.2 97.8,80.4 98.4,81.6 99.0,82.7 99.6,83.8 100.2,84.7 100.8,85.5 101.4,86.1 102.0,86.5 102.6,86.8 103.2,87.0 103.8,87.0 104.4,86.9 105.0,86.7 105.6,86.5 106.2,86.4 106.8,86.2 107.4,86.2 108.0,86.2 108.6,86.4 109.2,86.6 109.8,87.0 110.4,87.5 111.0,88.1 111.6,88.8 112.2,89.5 112.8,90.2 113.4,90.8 114.0,91.4 114.6,91.9 115.2,92.3 115.8,92.5 116.4,92.6 117.0,92.6 117.6,92.4 118.2,92.1 118.8,91.8 119.4,91.4 120.0,90.9 120.6,90.4 121.2,90.0 121.8,89.6 122.4,89.3 123.0,89.0 123.6,88.9 124.2,88.8 124.8,88.8 125.4,88.8 126.0,88.9 126.6,89.0 127.2,89.1 127.8,89.3 128.4,89.4 129.0,89.4 129.6,89.5 130.2,89.5 130.8,89.4 131.4,89.4 132.0,89.4 132.6,89.3 133.2,89.3 133.8,89.4 134.4,89.5 135.0,89.6 135.6,89.9 136.2,90.1 136.8,90.5 137.4,90.8 138.0,91.2 138.6,91.5 139.2,91.8 139.8,92.1 140.4,92.2 141.0,92.3 141.6,92.2 142.2,92.1 142.8,91.7 143.4,91.3 144.0,90.8 144.6,90.2 145.2,89.6 145.8,89.1 146.4,88.6 147.0,88.6 147.6,88.9 148.2,89.3 148.8,88.5 149.4,85.1 150.0,78.3 150.6,68.2 151.2,55.5 151.8,42.1 152.4,31.4 153.0,26.9 153.6,30.8 154.2,41.9 154.8,57.2 155.4,72.7 156.0,85.7 156.6,94.9 157.2,100.1 157.8,102.1 158.4,101.5 159.0,99.4 159.6,96.8 160.2,94.4 160.8,92.5 161.4,91.2 162.0,90.4 162.6,89.8 163.2,89.5 163.8,89.3 164.4,89.1 165.0,89.1 165.6,89.1 166.2,89.1 166.8,89.2 167.4,89.2 168.0,89.3 168.6,89.4 169.2,89.4 169.8,89.4 170.4,89.4 171.0,89.3 171.6,89.2 172.2,89.1 172.8,89.1 173.4,89.0 174.0,89.0 174.6,89.1 175.2,89.2 175.8,89.4 176.4,89.6 177.0,89.9 177.6,90.3 178.2,90.6 178.8,91.0 179.4,91.3 180.0,91.5 180.6,91.7 181.2,91.7 181.8,91.6 182.4,91.3 183.0,90.8 183.6,90.2 184.2,89.4 184.8,88.5 185.4,87.4 186.0,86.3 186.6,85.1 187.2,83.8 187.8,82.6 188.4,81.5 189.0,80.4 189.6,79.4 190.2,78.5 190.8,77.8 191.4,77.2 192.0,76.7 192.6,76.3 193.2,76.1 193.8,75.9 194.4,75.8 195.0,75.7 195.6,75.6 196.2,75.6 196.8,75.5 197.4,75.5 198.0,75.5 198.6,75.5 199.2,75.5 199.8,75.6 200.4,75.7 201.0,75.9 201.6,76.1 202.2,76.5 202.8,77.0 203.4,77.5 204.0,78.2 204.6,78.9 205.2,79.8 205.8,80.6 206.4,81.5 207.0,82.3 207.6,83.2 208.2,84.0 208.8,84.7 209.4,85.3 210.0,85.9 210.6,86.3 211.2,86.7 211.8,87.0 212.4,87.2 213.0,87.4 213.6,87.6 214.2,87.8 214.8,88.0 215.4,88.2 216.0,88.5 216.6,88.9 217.2,89.3 217.8,89.7 218.4,90.2 219.0,90.7 219.6,91.3 220.2,91.8 220.8,92.7 221.4,93.7 222.0,94.7 222.6,94.4 223.2,91.4 223.8,85.0 224.4,74.8 225.0,61.6 225.6,47.0 226.2,34.3 226.8,27.3 227.4,28.3 228.0,37.2 228.6,50.9 229.2,65.7 229.8,78.7 230.4,88.2 231.0,94.1 231.6,96.7 232.2,97.0 232.8,95.7 233.4,94.0 234.0,92.4 234.6,91.4 235.2,91.1 235.8,91.1 236.4,91.3 237.0,91.6 237.6,91.9 238.2,92.0 238.8,92.1 239.4,92.0 240.0,91.9 240.6,91.7 241.2,91.4 241.8,91.1 242.4,90.8 243.0,90.5 243.6,90.2 244.2,90.0 244.8,89.8 245.4,89.7 246.0,89.7 246.6,89.6 247.2,89.6 247.8,89.6 248.4,89.6 249.0,89.6 249.6,89.6 250.2,89.5 250.8,89.3 251.4,89.2 252.0,88.9 252.6,88.7 253.2,88.5 253.8,88.2 254.4,88.0 255.0,87.8 255.6,87.6 256.2,87.5 256.8,87.5 257.4,87.5 258.0,87.5 258.6,87.6 259.2,87.6 259.8,87.6 260.4,87.6 261.0,87.4 261.6,87.1 262.2,86.7 262.8,86.1 263.4,85.3 264.0,84.3 264.6,83.2 265.2,81.9 265.8,80.5 266.4,79.1 267.0,77.6 267.6,76.4 268.2,75.7 268.8,75.2 269.4,74.4 270.0,71.7 270.6,66.1 271.2,57.2 271.8,45.3 272.4,31.7 273.0,18.9 273.6,10.8 274.2,10.3 274.8,18.2 275.4,32.3 276.0,48.9 276.6,64.4 277.2,76.7 277.8,85.1 278.4,89.9 279.0,91.7 279.6,91.4 280.2,90.1 280.8,88.6 281.4,87.4 282.0,86.8 282.6,86.6 283.2,86.7 283.8,86.9 284.4,87.2 285.0,87.5 285.6,87.9 286.2,88.2 286.8,88.4 287.4,88.7 288.0,88.9 288.6,89.1 289.2,89.3 289.8,89.4 290.4,89.4 291.0,89.3 291.6,89.2 292.2,89.1 292.8,88.9 293.4,88.7 294.0,88.5 294.6,88.4 295.2,88.2 295.8,88.2 296.4,88.2 297.0,88.3 297.6,88.5 298.2,88.8 298.8,89.2 299.4,89.6 300.0,90.1 300.6,90.5 301.2,91.0 301.8,91.3 302.4,91.6 303.0,91.7 303.6,91.6 304.2,91.4 304.8,90.9 305.4,90.3 306.0,89.5 306.6,88.5 307.2,87.4 307.8,86.1 308.4,84.8 309.0,83.5 309.6,82.1 310.2,80.8 310.8,79.6 311.4,78.4 312.0,77.4 312.6,76.5 313.2,75.8 313.8,75.2 314.4,74.8 315.0,74.5 315.6,74.3 316.2,74.2 316.8,74.2 317.4,74.2 318.0,74.3 318.6,74.5 319.2,74.7 319.8,74.9 320.4,75.1 321.0,75.5 321.6,75.8 322.2,76.2 322.8,76.7 323.4,77.3 324.0,77.9 324.6,78.6 325.2,79.4 325.8,80.2 326.4,81.0 327.0,81.9 327.6,82.8 328.2,83.6 328.8,84.4 329.4,85.1 330.0,85.7 330.6,86.2 331.2,86.7 331.8,87.0 332.4,87.2 333.0,87.3 333.6,87.3 334.2,87.3 334.8,87.3 335.4,87.3 336.0,87.3 336.6,87.4 337.2,87.6 337.8,87.8 338.4,88.2 339.0,88.6 339.6,89.1 340.2,89.7 340.8,90.3 341.4,90.9 342.0,91.5 342.6,92.0 343.2,92.4 343.8,92.8 344.4,92.9 345.0,92.9 345.6,92.8 346.2,92.5 346.8,92.1 347.4,91.6 348.0,91.0 348.6,90.4 349.2,89.7 349.8,89.1 350.4,88.5 351.0,88.0 351.6,87.7 352.2,87.4 352.8,87.3 353.4,87.4 354.0,87.5 354.6,87.8 355.2,88.2 355.8,88.6 356.4,89.1 357.0,89.6 357.6,90.0 358.2,90.4 358.8,90.8 359.4,91.0 360.0,91.2 360.6,91.3 361.2,91.3 361.8,91.3 362.4,91.2 363.0,91.1 363.6,90.9 364.2,90.8 364.8,90.7 365.4,90.6 366.0,90.5 366.6,90.5 367.2,90.5 367.8,90.5 368.4,90.5 369.0,90.6 369.6,90.6 370.2,90.6 370.8,90.9 371.4,91.4 372.0,92.1 372.6,91.8 373.2,89.2 373.8,83.3 374.4,73.8 375.0,61.2 375.6,46.9 376.2,33.9 376.8,26.1 377.4,26.2 378.0,34.3 378.6,48.2 379.2,63.8 379.8,78.0 380.4,88.8 381.0,95.9 381.6,99.6 382.2,100.6 382.8,99.7 383.4,98.0 384.0,96.3 384.6,94.9 385.2,94.0 385.8,93.4 386.4,93.0 387.0,92.6 387.6,92.1 388.2,91.6 388.8,91.0 389.4,90.4 390.0,89.7 390.6,89.1 391.2,88.6 391.8,88.1 392.4,87.8 393.0,87.6 393.6,87.5 394.2,87.5 394.8,87.7 395.4,87.9 396.0,88.3 396.6,88.7 397.2,89.1 397.8,89.5 398.4,89.9 399.0,90.3 399.6,90.5 400.2,90.7 400.8,90.8 401.4,90.9 402.0,90.8 402.6,90.7 403.2,90.6 403.8,90.4 404.4,90.2 405.0,90.0 405.6,89.8 406.2,89.5 406.8,89.3 407.4,89.1 408.0,88.8 408.6,88.5 409.2,88.1 409.8,87.7 410.4,87.1 411.0,86.5 411.6,85.7 412.2,84.8 412.8,83.7 413.4,82.6 414.0,81.4 414.6,80.1 415.2,78.8 415.8,77.5 416.4,76.3 417.0,75.2 417.6,74.2 418.2,73.4 418.8,72.7 419.4,72.3 420.0,72.2 420.6,72.2 421.2,72.5 421.8,73.0 422.4,73.6 423.0,74.3 423.6,75.2 424.2,76.1 424.8,77.0 425.4,77.9 426.0,78.8 426.6,79.5 427.2,80.2 427.8,80.8 428.4,81.2 429.0,81.6 429.6,81.9 430.2,82.2 430.8,82.4 431.4,82.7 432.0,82.9 432.6,83.2 433.2,83.6 433.8,84.0 434.4,84.4 435.0,85.0 435.6,85.6 436.2,86.2 436.8,86.9 437.4,87.5 438.0,88.1 438.6,88.7 439.2,89.2 439.8,89.6 440.4,90.0 441.0,90.2 441.6,90.4 442.2,90.5 442.8,90.6 443.4,90.6 444.0,90.6 444.6,90.6 445.2,90.6 445.8,90.6 446.4,90.6 447.0,90.6 447.6,90.7 448.2,90.8 448.8,90.9 449.4,91.0 450.0,91.1 450.6,91.2 451.2,91.1 451.8,91.1 452.4,90.9 453.0,90.7 453.6,90.4 454.2,90.0 454.8,89.6 455.4,89.1 456.0,88.7 456.6,88.3 457.2,87.9 457.8,87.6 458.4,87.5 459.0,87.4 459.6,87.5 460.2,87.7 460.8,88.1 461.4,88.5 462.0,89.1 462.6,89.7 463.2,90.4 463.8,91.0 464.4,91.6 465.0,92.1 465.6,92.5 466.2,92.8 466.8,93.0 467.4,93.0 468.0,92.8 468.6,92.5 469.2,92.1 469.8,91.6 470.4,91.0 471.0,90.4 471.6,89.8 472.2,89.3 472.8,88.8 473.4,88.4 474.0,88.1 474.6,87.9 475.2,88.0 475.8,88.5 476.4,89.4 477.0,90.4 477.6,90.2 478.2,87.5 478.8,81.4 479.4,71.7 480.0,59.1 480.6,45.3 481.2,33.7 481.8,27.8 482.4,30.1 483.0,40.0 483.6,54.4 484.2,69.6 484.8,82.6 485.4,92.0 486.0,97.7 486.6,100.0 487.2,99.9 487.8,98.3 488.4,96.2 489.0,94.3 489.6,92.9 490.2,92.1 490.8,91.7 491.4,91.6 492.0,91.5 492.6,91.3 493.2,91.1 493.8,90.8 494.4,90.5 495.0,90.1 495.6,89.6 496.2,89.1 496.8,88.6 497.4,88.2 498.0,87.8 498.6,87.5 499.2,87.3 499.8,87.3 500.4,87.4 501.0,87.6 501.6,88.0 502.2,88.4 502.8,89.0 503.4,89.6 504.0,90.3 504.6,90.9 505.2,91.5 505.8,92.0 506.4,92.3 507.0,92.6 507.6,92.6 508.2,92.5 508.8,92.3 509.4,91.9 510.0,91.3 510.6,90.6 511.2,89.9 511.8,89.1 512.4,88.2 513.0,87.4 513.6,86.5 514.2,85.7 514.8,85.0 515.4,84.2 516.0,83.6 516.6,83.0 517.2,82.4 517.8,81.8 518.4,81.2 519.0,80.6 519.6,80.0 520.2,79.3 520.8,78.6 521.4,77.9 522.0,77.2 522.6,76.5 523.2,75.7 523.8,75.1 524.4,74.5 525.0,74.0 525.6,73.7 526.2,73.5 526.8,73.5 527.4,73.6 528.0,73.9 528.6,74.4 529.2,75.0 529.8,75.8 530.4,76.6 531.0,77.5 531.6,78.4 532.2,79.3 532.8,80.1 533.4,80.9 534.0,81.6 534.6,82.1 535.2,82.6 535.8,83.0 536.4,83.3 537.0,83.5 537.6,83.7 538.2,83.9 538.8,84.1 539.4,84.3 540.0,84.6 540.6,85.0 541.2,85.5 541.8,86.0 542.4,86.7 543.0,87.4 543.6,88.2 544.2,89.0 544.8,89.8 545.4,90.6 546.0,91.2 546.6,91.8 547.2,92.3 547.8,92.6 548.4,92.7 549.0,92.7 549.6,92.6 550.2,92.3 550.8,91.9 551.4,91.5 552.0,91.0 552.6,90.4 553.2,89.9 553.8,89.4 554.4,89.0 555.0,88.7 555.6,88.5 556.2,88.4 556.8,88.3 557.4,88.4 558.0,88.7 558.6,89.4 559.2,90.4 559.8,91.2 560.4,90.6 561.0,87.2 561.6,80.2 562.2,69.7 562.8,56.5 563.4,42.7 564.0,31.7 564.6,27.1 565.2,30.8 565.8,41.8 566.4,56.7 567.0,71.7 567.6,84.3 568.2,93.2 568.8,98.4 569.4,100.4 570.0,100.1 570.6,98.5 571.2,96.5 571.8,94.7 572.4,93.4 573.0,92.7 573.6,92.2 574.2,91.9 574.8,91.5 575.4,91.1 576.0,90.7 576.6,90.2 577.2,89.6 577.8,89.0 578.4,88.5 579.0,88.0 579.6,87.6 580.2,87.3 580.8,87.1 581.4,87.1 582.0,87.2 582.6,87.5 583.2,87.9 583.8,88.4 584.4,89.0 585.0,89.6 585.6,90.3 586.2,90.9 586.8,91.5 587.4,91.9 588.0,92.3 588.6,92.5 589.2,92.6 589.8,92.5 590.4,92.2 591.0,91.9 591.6,91.4 592.2,90.8 592.8,90.2 593.4,89.5 594.0,88.8 594.6,88.1 595.2,87.5 595.8,86.9 596.4,86.3 597.0,85.7 597.6,85.2 598.2,84.6 598.8,84.1 599.4,83.6 600.0,83.0 600.6,82.4 601.2,81.7 601.8,80.9 602.4,80.1 603.0,79.2 603.6,78.3 604.2,77.4 604.8,76.6 605.4,75.8 606.0,75.0 606.6,74.4 607.2,73.9 607.8,73.6 608.4,73.4 609.0,73.5 609.6,73.7 610.2,74.0 610.8,74.6 611.4,75.2 612.0,75.9 612.6,76.7 613.2,77.5 613.8,78.3 614.4,79.0 615.0,79.7 615.6,80.3 616.2,80.8 616.8,81.2 617.4,81.5 618.0,81.8 618.6,82.0 619.2,82.3 619.8,82.5 620.4,82.8 621.0,83.1 621.6,83.5 622.2,84.0 622.8,84.7 623.4,85.3 624.0,86.1 624.6,86.9 625.2,87.8 625.8,88.7 626.4,89.5 627.0,90.3 627.6,91.0 628.2,91.5 628.8,92.0 629.4,92.3 630.0,92.4 630.6,92.4 631.2,92.3 631.8,92.0 632.4,91.7 633.0,91.3 633.6,90.9 634.2,90.4 634.8,90.0 635.4,89.7 636.0,89.3 636.6,89.1 637.2,89.0 637.8,88.9 638.4,88.9 639.0,88.9 639.6,89.0 640.2,89.1 640.8,89.2 641.4,89.3 642.0,89.4 642.6,89.4 643.2,89.4 643.8,89.4 644.4,89.4 645.0,89.3 645.6,89.3 646.2,89.4 646.8,89.9 647.4,90.7 648.0,91.5 648.6,91.0 649.2,87.8 649.8,81.2 650.4,71.1 651.0,58.4 651.6,44.8 652.2,33.9 652.8,29.2 653.4,32.7 654.0,43.5 654.6,58.2 655.2,73.2 655.8,85.7 656.4,94.3 657.0,99.1 657.6,100.5 658.2,99.5 658.8,97.0 659.4,94.1 660.0,91.5 660.6,89.5 661.2,88.2 661.8,87.5 662.4,87.1 663.0,87.1 663.6,87.2 664.2,87.5 664.8,87.9 665.4,88.4 666.0,89.0 666.6,89.6 667.2,90.2 667.8,90.8 668.4,91.4 669.0,91.8 669.6,92.1 670.2,92.3 670.8,92.4 671.4,92.4 672.0,92.2 672.6,91.9 673.2,91.6 673.8,91.2 674.4,90.8 675.0,90.4 675.6,90.0 676.2,89.7 676.8,89.4 677.4,89.2 678.0,89.0 678.6,88.9 679.2,88.8 679.8,88.7 680.4,88.7 681.0,88.6 681.6,88.5 682.2,88.3 682.8,88.0 683.4,87.7 684.0,87.3 684.6,86.8 685.2,86.3 685.8,85.7 686.4,85.0 687.0,84.4 687.6,83.7 688.2,83.0 688.8,82.4 689.4,81.8 690.0,81.2 690.6,80.6 691.2,80.1 691.8,79.7 692.4,79.2 693.0,78.8 693.6,78.3 694.2,77.8 694.8,77.4 695.4,76.8 696.0,76.3 696.6,75.8 697.2,75.2 697.8,74.8 698.4,74.6 699.0,74.9 699.6,75.4 700.2,75.0 700.8,72.3 701.4,66.5 702.0,57.3 702.6,45.3 703.2,32.0 703.8,20.5 704.4,14.5 705.0,16.7 705.6,26.9 706.2,42.3 706.8,59.0 707.4,73.9 708.0,85.2 708.6,92.7 709.2,96.5 709.8,97.6 710.4,96.9 711.0,95.3 711.6,93.7 712.2,92.3 712.8,91.5 713.4,91.0 714.0,90.7 714.6,90.4 715.2,90.2 715.8,90.0 716.4,89.8 717.0,89.6 717.6,89.5 718.2,89.4 718.8,89.4 719.4,89.3 720.0,89.4 720.6,89.5 721.2,89.5 721.8,89.5 722.4,89.5 723.0,89.5 723.6,89.4 724.2,89.3 724.8,89.2 725.4,89.1 726.0,88.9 726.6,88.8 727.2,88.6 727.8,88.6 728.4,88.6 729.0,88.6 729.6,88.7 730.2,88.9 730.8,89.2 731.4,89.5 732.0,89.9 732.6,90.2 733.2,90.5 733.8,90.7 734.4,90.9 735.0,90.9 735.6,90.7 736.2,90.4 736.8,89.8 737.4,89.1 738.0,88.2 738.6,87.1 739.2,85.9 739.8,84.5 740.4,83.1 741.0,81.6 741.6,80.2 742.2,78.8 742.8,77.4 743.4,76.3 744.0,75.2 744.6,74.4 745.2,73.7 745.8,73.3 746.4,73.0 747.0,72.9 747.6,73.0 748.2,73.2 748.8,73.5 749.4,73.9 750.0,74.4 750.6,74.9 751.2,75.4 751.8,76.0 752.4,76.5 753.0,77.1 753.6,77.7 754.2,78.2 754.8,78.8 755.4,79.4 756.0,80.0 756.6,80.6 757.2,81.3 757.8,82.0 758.4,82.7 759.0,83.4 759.6,84.1 760.2,84.8 760.8,85.5 761.4,86.1 762.0,86.6 762.6,87.1 763.2,87.5 763.8,87.7 764.4,87.9 765.0,88.0 765.6,88.1 766.2,88.1 766.8,88.1 767.4,88.0 768.0,88.0 768.6,88.1 769.2,88.2 769.8,88.3 770.4,88.6 771.0,88.9 771.6,89.4 772.2,89.9 772.8,90.4 773.4,90.9 774.0,91.4 774.6,91.9 775.2,92.3 775.8,92.6 776.4,92.8 777.0,92.8 777.6,92.7 778.2,92.4 778.8,92.1 779.4,91.6 780.0,91.0 780.6,90.3 781.2,89.7 781.8,89.0 782.4,88.4 783.0,87.9 783.6,87.5 784.2,87.3 784.8,87.1 785.4,87.2 786.0,87.3 786.6,87.6 787.2,88.0 787.8,88.5 788.4,89.0 789.0,89.6 789.6,90.1 790.2,90.6 790.8,91.0 791.4,91.4 792.0,91.8 792.6,92.3 793.2,93.1 793.8,93.8 794.4,93.3 795.0,90.1 795.6,83.5 796.2,73.4 796.8,60.3 797.4,46.1 798.0,34.0 798.6,27.8 799.2,29.7 799.8,39.3 800.4,53.7 801.0,68.9 801.6,82.0 802.2,91.5 802.8,97.2 803.4,99.5 804.0,99.2 804.6,97.4 805.2,94.9 805.8,92.6 806.4,90.8 807.0,89.6 807.6,88.9 808.2,88.5 808.8,88.2 809.4,88.2 810.0,88.2 810.6,88.3 811.2,88.6 811.8,88.9 812.4,89.3 813.0,89.8 813.6,90.4 814.2,91.0 814.8,91.5 815.4,92.0 816.0,92.4 816.6,92.7 817.2,92.9 817.8,92.9 818.4,92.8 819.0,92.5 819.6,92.1 820.2,91.6 820.8,91.0 821.4,90.3 822.0,89.6 822.6,88.9 823.2,88.3 823.8,87.8 824.4,87.3 825.0,87.0 825.6,86.8 826.2,86.7 826.8,86.7 827.4,86.8 828.0,87.0 828.6,87.2 829.2,87.4 829.8,87.6 830.4,87.7 831.0,87.7 831.6,87.6 832.2,87.3 832.8,86.9 833.4,86.3 834.0,85.6 834.6,84.8 835.2,83.8 835.8,82.8 836.4,81.8 837.0,80.7 837.6,79.6 838.2,78.6 838.8,77.6 839.4,76.8 840.0,76.0 840.6,75.3 841.2,74.7 841.8,74.3 842.4,73.9 843.0,73.7 843.6,73.5 844.2,73.4 844.8,73.4 845.4,73.5 846.0,73.6 846.6,73.8 847.2,74.2 847.8,74.6 848.4,75.1 849.0,75.7 849.6,76.4 850.2,77.2 850.8,78.2 851.4,79.2 852.0,80.4 852.6,81.7 853.2,83.1 853.8,84.7 854.4,86.8 855.0,88.8 855.6,89.7 856.2,88.0 856.8,82.9 857.4,74.0 858.0,61.9 858.6,48.2 859.2,36.1 859.8,29.3 860.4,30.4 861.0,39.2 861.6,52.8 862.2,67.6 862.8,80.4 863.4,89.6 864.0,95.2 864.6,97.4 865.2,97.1 865.8,95.3 866.4,93.0 867.0,90.9 867.6,89.5 868.2,88.8 868.8,88.6 869.4,88.8 870.0,89.1 870.6,89.6 871.2,90.0 871.8,90.4 872.4,90.7 873.0,91.0 873.6,91.1 874.2,91.2 874.8,91.2 875.4,91.2 876.0,91.1 876.6,91.0 877.2,90.9 877.8,90.7 878.4,90.6 879.0,90.6 879.6,90.5 880.2,90.5 880.8,90.5 881.4,90.6 882.0,90.6 882.6,90.6 883.2,90.6 883.8,90.5 884.4,90.4 885.0,90.2 885.6,89.9 886.2,89.5 886.8,89.1 887.4,88.6 888.0,88.1 888.6,87.6 889.2,87.1 889.8,86.6 890.4,86.1 891.0,85.8 891.6,85.4 892.2,85.2 892.8,85.0 893.4,84.9 894.0,84.8 894.6,84.7 895.2,84.5 895.8,84.4 896.4,84.1 897.0,83.8 897.6,83.3 898.2,82.7 898.8,82.0 899.4,81.1 900.0,80.1\"/><text class=\"cap\" x=\"4\" y=\"193\">afib · 116 bpm · 25 mm/s, 10 mm/mV</text></svg>"
+ },
+ {
+  "id": "kmle-2026-2073",
+  "exam": "kmle",
+  "subject": "Endocrinology",
+  "subject_file": "Endocrinology",
+  "subtopic": "Health Checkup Results with a High Cholesterol and No Symptoms in a Man in His Early Fifties Whose Father Had a Heart Attack",
+  "type": "Health Checkup Results with a High Cholesterol and No Symptoms in a Man in His Early Fifties Whose Father Had a Heart Attack",
+  "difficulty": 2,
+  "created": "2026-12-02",
+  "vignette": "52세 남자가 회사 건강검진 결과를 상담하러 왔다. 콜레스테롤이 높다는 결과를 보고 걱정이 되어 왔다고 하며, 특별한 증상은 없다. 고혈압·당뇨병 진단을 받거나 약을 먹은 적이 없다. 아버지가 62세에 심근경색을 앓았다. 담배는 피우지 않고 일주일에 두 번 맥주 한두 캔을 마신다. 운동은 거의 하지 않는다. 키 172 cm, 몸무게 78 kg, 허리둘레 88 cm이다. 목의 갑상샘은 만져지지 않고 심음·호흡음은 정상이며, 눈꺼풀이나 힘줄에 노란 결절은 없다. 진료실에서 두 번 잰 혈압의 평균은 자료와 같다. 12시간 금식 뒤 검사 결과는 자료와 같다.",
+  "question": "이 환자가 충족하는 대사증후군 진단 기준 항목은?",
+  "options": [
+   "중성지방",
+   "총콜레스테롤",
+   "허리둘레",
+   "혈압",
+   "LDL"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답근거: ① 대사증후군 기준은 허리둘레(한국 남자 ≥ 90 cm)·중성지방(≥ 150 mg/dL)·HDL 콜레스테롤(남자 < 40 mg/dL)·혈압(≥ 130/85 mmHg 또는 약)·공복 혈당(≥ 100 mg/dL 또는 약)의 다섯 항목이고, 셋 이상이면 대사증후군이다. ② 이 환자는 중성지방 186만 충족한다 — 총콜레스테롤·LDL은 항목이 아니다. 이 환자는 대사증후군이 아니지만 LDL·가족력으로 심혈관 위험 평가는 따로 한다.\n- 오답감별:\n  - (B) 총콜레스테롤은 대사증후군 기준 항목이 아니다.\n  - (C) 허리둘레 88 cm는 한국 남자 기준(≥ 90 cm)에 못 미친다.\n  - (D) 128/82 mmHg는 기준(≥ 130/85 mmHg 또는 혈압약 복용)에 못 미친다.\n  - (E) LDL 콜레스테롤은 이상값이지만 대사증후군 기준 항목이 아니다.\n- 임상핵심: 대사증후군 지질 항목은 중성지방·HDL뿐 — 총콜레스테롤·LDL은 들어가지 않는다.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 420장 The Metabolic Syndrome · 대한비만학회. 비만 진료지침 2022(한국인 허리둘레 기준)",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "① 대사증후군 기준은 허리둘레(한국 남자 ≥ 90 cm)·중성지방(≥ 150 mg/dL)·HDL 콜레스테롤(남자 < 40 mg/dL)·혈압(≥ 130/85 mmHg 또는 약)·공복 혈당(≥ 100 mg/dL 또는 약)의 다섯 항목이고, 셋 이상이면 대사증후군이다. ② 이 환자는 중성지방 186만 충족한다 — 총콜레스테롤·LDL은 항목이 아니다. 이 환자는 대사증후군이 아니지만 LDL·가족력으로 심혈관 위험 평가는 따로 한다."
+   },
+   {
+    "k": "오답감별",
+    "v": "(B) 총콜레스테롤은 대사증후군 기준 항목이 아니다.\n(C) 허리둘레 88 cm는 한국 남자 기준(≥ 90 cm)에 못 미친다.\n(D) 128/82 mmHg는 기준(≥ 130/85 mmHg 또는 혈압약 복용)에 못 미친다.\n(E) LDL 콜레스테롤은 이상값이지만 대사증후군 기준 항목이 아니다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "대사증후군 지질 항목은 중성지방·HDL뿐 — 총콜레스테롤·LDL은 들어가지 않는다."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 420장 The Metabolic Syndrome · 대한비만학회. 비만 진료지침 2022(한국인 허리둘레 기준)"
+   }
+  ],
+  "source": "KMLE 2026 / Claude",
+  "vitals": [
+   {
+    "name": "혈압",
+    "value": "128/82 mmHg(두 번 잰 평균)"
+   },
+   {
+    "name": "맥박",
+    "value": "74회/분"
+   },
+   {
+    "name": "호흡",
+    "value": "16회/분"
+   },
+   {
+    "name": "체온",
+    "value": "36.5 ℃"
+   }
+  ],
+  "labs": [
+   {
+    "name": "공복 혈당",
+    "value": "98 mg/dL",
+    "ref": "70–99"
+   },
+   {
+    "name": "중성지방",
+    "value": "186 mg/dL",
+    "ref": "< 150"
+   },
+   {
+    "name": "HDL 콜레스테롤",
+    "value": "44 mg/dL",
+    "ref": "≥ 40"
+   },
+   {
+    "name": "총콜레스테롤",
+    "value": "248 mg/dL",
+    "ref": "< 200"
+   },
+   {
+    "name": "LDL 콜레스테롤",
+    "value": "158 mg/dL",
+    "ref": "< 130"
+   },
+   {
+    "name": "ALT",
+    "value": "32 U/L",
+    "ref": "0–40"
+   }
+  ],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "대사증후군 기준은 허리둘레·중성지방·HDL·혈압·공복 혈당 다섯 항목이고, 총콜레스테롤·LDL은 항목이 아니다 — 각 값을 기준과 대조하면 중성지방만 충족한다.",
+   "rival": [
+    "B",
+    "C"
+   ],
+   "discriminator": "총콜레스테롤이 가장 눈에 띄는 이상값이지만 대사증후군 항목이 아니다. 허리둘레 88 cm는 한국 남자 기준 90 cm에 못 미친다.",
+   "steps": 2,
+   "chain": [
+    "총콜레스테롤 · LDL 콜레스테롤 → 대사증후군 항목이 아님",
+    "허리둘레 88 (< 90) · 혈압 128/82 (< 130/85) · HDL 44 (≥ 40) · 공복 혈당 98 (< 100) · 중성지방 186 (≥ 150) → 중성지방만 충족"
+   ],
+   "key": [
+    {
+     "item": "중성지방",
+     "why": "≥ 150 mg/dL — 기준 충족",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "총콜레스테롤",
+     "why": "눈에 띄는 이상값이지만 기준 항목이 아니다",
+     "also": []
+    },
+    {
+     "item": "LDL 콜레스테롤",
+     "why": "이상값이지만 기준 항목이 아니다",
+     "also": []
+    },
+    {
+     "item": "허리둘레 88 cm",
+     "why": "한국 남자 기준 90 cm 미만",
+     "also": []
+    },
+    {
+     "item": "HDL 콜레스테롤",
+     "why": "남자 기준 40 mg/dL 미만이 아니다",
+     "also": []
+    },
+    {
+     "item": "공복 혈당",
+     "why": "100 mg/dL 미만",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "고혈압·당뇨병 진단을 받거나 약을 먹은 적이 없다",
+     "why": "약 복용이면 혈압·혈당 항목을 충족한 것으로 센다 — 없다",
+     "also": []
+    }
+   ],
+   "background": [],
+   "summary": "대사증후군은 허리둘레·중성지방·HDL·혈압·공복 혈당 다섯 항목으로 판정한다. 총콜레스테롤·LDL은 항목이 아니고, 허리둘레·혈압·HDL·혈당은 기준에 못 미쳐 이 환자는 중성지방만 충족한다(대사증후군은 아니다).",
+   "switch": {
+    "choice": "D",
+    "condition": "혈압이 130/85 mmHg 이상이거나 혈압약을 먹고 있으면 혈압 항목도 충족한다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "track": "weak",
+  "objective": "cn.endo.metabolic-syndrome.diagnostic-criteria",
+  "distractors": {
+   "B": {
+    "tempting": "검진에서 가장 크게 표시된 이상값이 총콜레스테롤이다.",
+    "answer_first": "총콜레스테롤은 심혈관 위험 평가에는 쓰지만 대사증후군 기준 항목이 아니다. 지질 항목은 중성지방과 HDL 콜레스테롤이다.",
+    "discriminator": "기준 다섯 항목에 들어가는가.",
+    "when_right": "",
+    "split": ""
+   },
+   "C": {
+    "tempting": "배가 나온 중년 남자라 복부비만이 떠오른다.",
+    "answer_first": "한국 남자의 허리둘레 기준은 90 cm 이상이다. 88 cm는 기준에 못 미친다.",
+    "discriminator": "허리둘레 기준값(한국 남자 90 cm · 여자 85 cm).",
+    "when_right": "허리둘레가 90 cm 이상일 때.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "kmle-2026-2072",
+  "exam": "kmle",
+  "subject": "Nephrology",
+  "subject_file": "Nephrology",
+  "subtopic": "Almost No Urine, a High Potassium and Fluid in the Lungs on the Third ICU Day of Septic Shock from a Bile Duct Infection in a Woman in Her Late Sixties",
+  "type": "Almost No Urine, a High Potassium and Fluid in the Lungs on the Third ICU Day of Septic Shock from a Bile Duct Infection in a Woman in Her Late Sixties",
+  "difficulty": 4,
+  "created": "2026-12-02",
+  "vignette": "67세 여자가 담관염에 의한 패혈성 쇼크로 중환자실에 입원한 지 사흘째다. 입원 첫날 내시경으로 담즙을 빼냈고 피페라실린-타조박탐을 맞고 있다. 노르에피네프린 0.35 μg/kg/분에 바소프레신을 더해도 평균 동맥압이 60~65 mmHg에 머문다. 지난 12시간 소변은 60 mL였고, 입원 뒤 누적 수액은 +7 L다. 인공호흡기 흡입 산소 농도 0.6, 호기말 양압 10 cmH2O에서 양쪽 폐 아래쪽에 거품소리가 들리고 흉부 X선에서 양쪽 폐부종이 보인다. 입원 전 크레아티닌은 0.8 mg/dL였다. 탄산수소나트륨과 인슐린-포도당을 이미 주었지만 칼륨과 산증이 나아지지 않았다. 심전도는 동성빈맥 외에 이상이 없다. 검사 결과는 자료와 같다.",
+  "question": "가장 적절한 치료는?",
+  "options": [
+   "간헐적 혈액투석",
+   "고용량 푸로세마이드",
+   "탄산수소나트륨 추가",
+   "지속적 신대체요법",
+   "복막투석"
+  ],
+  "answer": 4,
+  "explanationText": "- 정답근거: ① 기저 크레아티닌 0.8에서 3.6으로, 12시간 소변 60 mL → 패혈성 급성콩팥손상. ② 탄산수소나트륨·인슐린-포도당에도 칼륨 6.4·pH 7.16이고 누적 +7 L로 폐부종 → 응급 신대체요법의 적응(교정되지 않는 고칼륨·산증·체액 과다). ③ 노르에피네프린 0.35 μg/kg/분과 바소프레신에도 평균 동맥압 60~65 → 혈역학적으로 불안정해 지속적 신대체요법(CRRT)을 쓴다.\n- 오답감별:\n  - (A) 간헐적 혈액투석은 혈압이 불안정한 환자에서 저혈압을 악화시킨다.\n  - (B) 핍뇨에서 이뇨제로는 고칼륨·산증·폐부종을 교정하지 못하고 신대체요법을 늦춘다.\n  - (C) 탄산수소나트륨은 이미 반응하지 않았고, 더 주면 나트륨·체액 부하로 폐부종이 악화된다.\n  - (E) 복막투석은 제거 속도를 조절하기 어렵고 담관염·복부 시술 뒤라 성인 중환자 급성콩팥손상에 쓰지 않는다.\n- 임상핵심: 신대체요법 적응(AEIOU) + 승압제가 필요한 불안정 혈압 → 지속적 신대체요법.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 321장 Acute Kidney Injury · Harrison's Principles of Internal Medicine, 22e. 323장 Dialysis in the Treatment of Kidney Failure · KDIGO Clinical Practice Guideline for Acute Kidney Injury(2012)",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "① 기저 크레아티닌 0.8에서 3.6으로, 12시간 소변 60 mL → 패혈성 급성콩팥손상. ② 탄산수소나트륨·인슐린-포도당에도 칼륨 6.4·pH 7.16이고 누적 +7 L로 폐부종 → 응급 신대체요법의 적응(교정되지 않는 고칼륨·산증·체액 과다). ③ 노르에피네프린 0.35 μg/kg/분과 바소프레신에도 평균 동맥압 60~65 → 혈역학적으로 불안정해 지속적 신대체요법(CRRT)을 쓴다."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) 간헐적 혈액투석은 혈압이 불안정한 환자에서 저혈압을 악화시킨다.\n(B) 핍뇨에서 이뇨제로는 고칼륨·산증·폐부종을 교정하지 못하고 신대체요법을 늦춘다.\n(C) 탄산수소나트륨은 이미 반응하지 않았고, 더 주면 나트륨·체액 부하로 폐부종이 악화된다.\n(E) 복막투석은 제거 속도를 조절하기 어렵고 담관염·복부 시술 뒤라 성인 중환자 급성콩팥손상에 쓰지 않는다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "신대체요법 적응(AEIOU) + 승압제가 필요한 불안정 혈압 → 지속적 신대체요법."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 321장 Acute Kidney Injury · Harrison's Principles of Internal Medicine, 22e. 323장 Dialysis in the Treatment of Kidney Failure · KDIGO Clinical Practice Guideline for Acute Kidney Injury(2012)"
+   }
+  ],
+  "source": "KMLE 2026 / Claude",
+  "vitals": [
+   {
+    "name": "혈압",
+    "value": "88/52 mmHg(노르에피네프린·바소프레신 투여 중)"
+   },
+   {
+    "name": "맥박",
+    "value": "118회/분"
+   },
+   {
+    "name": "호흡",
+    "value": "24회/분(인공호흡기)"
+   },
+   {
+    "name": "체온",
+    "value": "37.9 ℃"
+   }
+  ],
+  "labs": [
+   {
+    "name": "칼륨",
+    "value": "6.4 mEq/L",
+    "ref": "3.5–5.0"
+   },
+   {
+    "name": "동맥혈 pH",
+    "value": "7.16",
+    "ref": "7.35–7.45"
+   },
+   {
+    "name": "중탄산염",
+    "value": "10 mEq/L",
+    "ref": "22–28"
+   },
+   {
+    "name": "크레아티닌",
+    "value": "3.6 mg/dL",
+    "ref": "0.5–1.1"
+   },
+   {
+    "name": "혈중요소질소",
+    "value": "68 mg/dL",
+    "ref": "8–20"
+   },
+   {
+    "name": "젖산",
+    "value": "3.8 mmol/L",
+    "ref": "< 2.0"
+   }
+  ],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "교정되지 않는 고칼륨·산증·체액 과다가 있는 급성콩팥손상은 신대체요법의 적응이고, 승압제로도 혈압이 불안정하면 간헐적 혈액투석 대신 지속적 신대체요법을 쓴다.",
+   "rival": [
+    "A",
+    "B"
+   ],
+   "discriminator": "간헐적 혈액투석은 몇 시간 안에 많은 체액·용질을 빼 승압제 두 가지를 쓰는 환자의 저혈압을 악화시킨다. 푸로세마이드는 12시간 60 mL의 핍뇨에서 고칼륨·산증을 교정하지 못한다.",
+   "steps": 3,
+   "chain": [
+    "기저 크레아티닌 0.8 → 3.6 · 12시간 소변 60 mL · 패혈성 쇼크 → 패혈성 급성콩팥손상",
+    "내과 치료에도 칼륨 6.4 · pH 7.16 · 폐부종(누적 +7 L) → 응급 신대체요법의 적응",
+    "노르에피네프린 0.35 + 바소프레신에도 평균 동맥압 60~65 → 지속적 신대체요법"
+   ],
+   "key": [
+    {
+     "item": "지난 12시간 소변은 60 mL였고",
+     "why": "핍뇨 — 이뇨제 반응을 기대하기 어렵다",
+     "also": []
+    },
+    {
+     "item": "누적 수액은 +7 L",
+     "why": "체액 과다",
+     "also": []
+    },
+    {
+     "item": "양쪽 폐부종이 보인다",
+     "why": "체액 과다로 산소화 악화",
+     "also": []
+    },
+    {
+     "item": "탄산수소나트륨과 인슐린-포도당을 이미 주었지만",
+     "why": "내과 치료에 반응하지 않는다",
+     "also": []
+    },
+    {
+     "item": "칼륨",
+     "why": "교정되지 않는 고칼륨",
+     "also": []
+    },
+    {
+     "item": "동맥혈 pH",
+     "why": "교정되지 않는 대사산증",
+     "also": []
+    }
+   ],
+   "ruleOut": [],
+   "management": [
+    {
+     "item": "노르에피네프린 0.35 μg/kg/분에 바소프레신을 더해도",
+     "why": "혈역학적 불안정 — 투석 방식을 바꾼다",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "심전도는 동성빈맥 외에 이상이 없다",
+     "why": "지금 칼슘 정주가 급한 심전도 변화는 없다",
+     "also": []
+    }
+   ],
+   "summary": "패혈성 쇼크의 급성콩팥손상에서 내과 치료에 반응하지 않는 고칼륨·산증·폐부종과 핍뇨가 있어 신대체요법이 필요하다. 승압제 두 가지로도 혈압이 불안정해 간헐적 혈액투석 대신 지속적 신대체요법을 고른다.",
+   "switch": {
+    "choice": "A",
+    "condition": "승압제 없이 혈압이 안정적이면 간헐적 혈액투석도 같은 적응에서 쓸 수 있고, 고칼륨을 더 빨리 낮춘다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "track": "weak",
+  "objective": "cn.neph.aki.crrt-hemodynamic-instability",
+  "distractors": {
+   "A": {
+    "tempting": "고칼륨을 가장 빨리 낮추는 투석이다.",
+    "answer_first": "간헐적 혈액투석은 3~4시간에 많은 체액을 빼 승압제를 두 가지 쓰는 환자의 혈압을 더 떨어뜨린다. 혈역학이 불안정하면 지속적 신대체요법을 쓴다.",
+    "discriminator": "승압제 필요 여부·혈압 안정.",
+    "when_right": "혈압이 안정된 급성콩팥손상의 응급 투석.",
+    "split": ""
+   },
+   "B": {
+    "tempting": "체액 과다와 폐부종에는 이뇨제가 먼저 떠오른다.",
+    "answer_first": "12시간 소변 60 mL의 핍뇨라 반응을 기대하기 어렵고, 고칼륨·산증의 적응을 해결하지 못하며 신대체요법을 늦춘다.",
+    "discriminator": "소변량·내과 치료 반응.",
+    "when_right": "소변이 나오고 고칼륨·산증이 없는 체액 과다.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "kmle-2026-2071",
+  "exam": "kmle",
+  "subject": "Gastroenterology",
+  "subject_file": "Gastroenterology",
+  "subtopic": "A Third Duodenal Ulcer in a Year with Months of Loose Stools in a Man in His Mid-forties Who Tested Negative for the Stomach Bacterium",
+  "type": "A Third Duodenal Ulcer in a Year with Months of Loose Stools in a Man in His Mid-forties Who Tested Negative for the Stomach Bacterium",
+  "difficulty": 4,
+  "created": "2026-12-02",
+  "vignette": "44세 남자가 열흘 전부터 명치가 쓰리고 아프다며 왔다. 1년 동안 십이지장 궤양으로 두 번 치료받았고, 그때마다 양성자펌프억제제를 먹으면 좋아졌다가 약을 끊으면 다시 생겼다. 여섯 달 전부터 하루 네다섯 번 묽은 변을 보는데, 약을 먹는 동안에는 설사도 줄었다고 한다. 진통제·아스피린은 먹지 않고 술·담배도 하지 않는다. 마지막 치료 뒤 석 달 전부터 아무 약도 먹지 않는다. 체중 변화는 없다. 상부내시경에서 위 주름이 두껍고, 십이지장 둘째 부분에 궤양이 2개 있다. 궤양과 위 몸통 생검의 신속요소분해효소검사와 조직검사에서 헬리코박터는 없었고, 대변 항원 검사도 음성이다. 배는 부드럽고 압통은 명치에만 가볍게 있다. 검사 결과는 자료와 같다.",
+  "question": "진단을 위해 다음으로 할 검사로 가장 적절한 것은?",
+  "options": [
+   "요소호기검사",
+   "복부 조영증강 CT",
+   "공복 혈청 가스트린",
+   "세크레틴 자극검사",
+   "소마토스타틴 수용체 영상"
+  ],
+  "answer": 3,
+  "explanationText": "- 정답근거: ① 헬리코박터(생검·대변 항원) 음성, NSAID 없음인데 궤양이 반복된다 → 흔한 원인이 없다. ② 십이지장 둘째 부분의 다발 궤양, 두꺼운 위 주름, 위산억제제로 줄어드는 설사 → 가스트린종(졸링거-엘리슨 증후군). ③ 석 달 동안 위산억제제를 먹지 않아 공복 혈청 가스트린을 바로 잴 수 있다(위산 pH 함께) — 확진 뒤 CT·소마토스타틴 수용체 영상으로 위치를 찾는다.\n- 오답감별:\n  - (A) 헬리코박터는 생검·대변 항원 모두 음성이고 치료 전 검사다 — 다시 해도 진단이 바뀌지 않는다.\n  - (B) 복부 CT는 가스트린 과다를 생화학적으로 확인한 뒤 종양 위치를 찾는 검사다.\n  - (D) 세크레틴 자극검사는 공복 가스트린이 애매할 때 하는 확진 검사다.\n  - (E) 소마토스타틴 수용체 영상도 생화학 확인 뒤 위치·전이를 찾는 검사다.\n- 임상핵심: 원인 없는 재발·원위 궤양 + 설사 → 위산억제제를 끊고 공복 가스트린부터, 영상은 그 뒤.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 335장 Peptic Ulcer Disease and Related Disorders · Harrison's Principles of Internal Medicine, 22e. 89장 Gastrointestinal Neuroendocrine Tumors",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "① 헬리코박터(생검·대변 항원) 음성, NSAID 없음인데 궤양이 반복된다 → 흔한 원인이 없다. ② 십이지장 둘째 부분의 다발 궤양, 두꺼운 위 주름, 위산억제제로 줄어드는 설사 → 가스트린종(졸링거-엘리슨 증후군). ③ 석 달 동안 위산억제제를 먹지 않아 공복 혈청 가스트린을 바로 잴 수 있다(위산 pH 함께) — 확진 뒤 CT·소마토스타틴 수용체 영상으로 위치를 찾는다."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) 헬리코박터는 생검·대변 항원 모두 음성이고 치료 전 검사다 — 다시 해도 진단이 바뀌지 않는다.\n(B) 복부 CT는 가스트린 과다를 생화학적으로 확인한 뒤 종양 위치를 찾는 검사다.\n(D) 세크레틴 자극검사는 공복 가스트린이 애매할 때 하는 확진 검사다.\n(E) 소마토스타틴 수용체 영상도 생화학 확인 뒤 위치·전이를 찾는 검사다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "원인 없는 재발·원위 궤양 + 설사 → 위산억제제를 끊고 공복 가스트린부터, 영상은 그 뒤."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 335장 Peptic Ulcer Disease and Related Disorders · Harrison's Principles of Internal Medicine, 22e. 89장 Gastrointestinal Neuroendocrine Tumors"
+   }
+  ],
+  "source": "KMLE 2026 / Claude",
+  "vitals": [
+   {
+    "name": "혈압",
+    "value": "124/78 mmHg"
+   },
+   {
+    "name": "맥박",
+    "value": "76회/분"
+   },
+   {
+    "name": "호흡",
+    "value": "16회/분"
+   },
+   {
+    "name": "체온",
+    "value": "36.6 ℃"
+   }
+  ],
+  "labs": [
+   {
+    "name": "혈색소",
+    "value": "13.6 g/dL",
+    "ref": "13–17"
+   },
+   {
+    "name": "칼슘",
+    "value": "9.6 mg/dL",
+    "ref": "8.5–10.5"
+   },
+   {
+    "name": "크레아티닌",
+    "value": "0.8 mg/dL",
+    "ref": "0.7–1.2"
+   }
+  ],
+  "appendix": null,
+  "design": {
+   "target": "검사 선택",
+   "decision": "헬리코박터·NSAID 없이 재발하는 원위 십이지장 궤양과 위산억제제에 반응하는 설사는 가스트린종을 의심하게 하고, 첫 검사는 위산억제제를 끊은 상태의 공복 가스트린이다.",
+   "rival": [
+    "D",
+    "B"
+   ],
+   "discriminator": "세크레틴 자극검사는 공복 가스트린이 애매하게(10배 미만) 오를 때 확진에 쓰고, CT·소마토스타틴 수용체 영상은 생화학적으로 확인한 뒤 위치를 찾는 검사다.",
+   "steps": 3,
+   "chain": [
+    "헬리코박터 음성(생검·대변 항원) · NSAID 없음 · 반복 궤양 → 흔한 원인이 없는 궤양",
+    "십이지장 둘째 부분 궤양 · 두꺼운 위 주름 · 위산억제제로 줄어드는 설사 → 가스트린종 의심",
+    "석 달 동안 위산억제제 없음 → 공복 혈청 가스트린이 첫 검사(위치 영상은 그 뒤)"
+   ],
+   "key": [
+    {
+     "item": "십이지장 둘째 부분에 궤양이 2개 있다",
+     "why": "원위·다발 궤양 — 가스트린종",
+     "also": []
+    },
+    {
+     "item": "위 주름이 두껍고",
+     "why": "가스트린의 영양 효과",
+     "also": []
+    },
+    {
+     "item": "약을 먹는 동안에는 설사도 줄었다",
+     "why": "위산 과다에 의한 설사",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "헬리코박터는 없었고, 대변 항원 검사도 음성이다",
+     "why": "헬리코박터 궤양 가능성을 낮춘다 — 요소호기검사를 다시 할 이유가 적다",
+     "also": []
+    },
+    {
+     "item": "진통제·아스피린은 먹지 않고",
+     "why": "NSAID 궤양 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "석 달 전부터 아무 약도 먹지 않는다",
+     "why": "양성자펌프억제제가 가스트린을 올리지 않는 상태 — 공복 가스트린을 바로 잴 수 있다",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "칼슘",
+     "why": "MEN1 부갑상선기능항진증 단서는 지금 없다 — 진단 검사 순서는 그대로",
+     "also": []
+    }
+   ],
+   "summary": "헬리코박터·NSAID가 없는데 원위 십이지장 궤양이 반복되고 위 주름이 두꺼우며 설사가 위산억제제로 줄어 가스트린종을 의심한다. 위산억제제를 끊은 상태라 공복 혈청 가스트린을 먼저 재고, 위치 영상은 생화학 확인 뒤에 한다.",
+   "switch": {
+    "choice": "D",
+    "condition": "공복 가스트린이 정상 상한의 10배 미만으로 애매하게 오르고 위산 pH가 2 미만이면 세크레틴 자극검사로 확진한다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "track": "base",
+  "objective": "cn.gi.zollinger-ellison.fasting-gastrin-first",
+  "distractors": {
+   "D": {
+    "tempting": "졸링거-엘리슨 증후군의 확진 검사로 배운다.",
+    "answer_first": "세크레틴 자극검사는 공복 가스트린이 애매하게 오를 때 하는 2단계 검사다. 공복 가스트린을 먼저 잰다.",
+    "discriminator": "공복 가스트린 결과가 이미 있는가.",
+    "when_right": "공복 가스트린이 10배 미만으로 오르고 위산 pH < 2일 때.",
+    "split": ""
+   },
+   "B": {
+    "tempting": "종양을 찾으려면 영상이 필요해 보인다.",
+    "answer_first": "위치를 찾는 영상은 가스트린 과다를 생화학적으로 확인한 뒤에 한다.",
+    "discriminator": "생화학적 확진 여부.",
+    "when_right": "공복 가스트린 상승과 위산 과다가 확인된 뒤 위치 확인.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "kmle-2026-2070",
+  "exam": "kmle",
+  "subject": "Cardiology",
+  "subject_file": "Cardiology",
+  "subtopic": "Two Months of Chest Tightness That Wakes Him before Dawn but Never on Hiking in a Smoker in His Mid-forties",
+  "type": "Two Months of Chest Tightness That Wakes Him before Dawn but Never on Hiking in a Smoker in His Mid-forties",
+  "difficulty": 4,
+  "created": "2026-12-02",
+  "vignette": "46세 남자가 두 달 전부터 일주일에 두세 번 새벽 4~5시쯤 가슴을 조이는 통증으로 깨며, 10분쯤 지나면 가라앉는다며 왔다. 주말마다 등산을 하고 계단을 빨리 올라도 통증은 없다. 하루 한 갑씩 20년 동안 담배를 피웠고 고혈압·당뇨병은 없다. 지난주 새벽 통증으로 응급실에 갔을 때 혀밑 니트로글리세린을 쓰자 3분 만에 통증이 사라졌다. 통증 중에 찍은 심전도에서 II·III·aVF 유도의 ST분절이 2 mm 올라갔다가 통증이 사라지면서 정상으로 돌아왔다. 다음 날 시행한 관상동맥조영술에서 의미 있는 협착은 없었다. 지금은 통증이 없고 진찰과 심전도는 정상이다. 검사 결과는 자료와 같다.",
+  "question": "금연을 권하고, 재발을 막기 위해 매일 먹을 약으로 가장 적절한 것은?",
+  "options": [
+   "아스피린",
+   "메토프롤롤",
+   "이소소르비드 일질산염",
+   "딜티아젬",
+   "라놀라진"
+  ],
+  "answer": 4,
+  "explanationText": "- 정답근거: ① 운동에는 통증이 없고 새벽 안정 시에만 10분 남짓 생기며, 통증 중 하벽 유도 ST 상승이 저절로 돌아오고 관상동맥 협착이 없다 → 혈관연축(변이형) 협심증. ② 베타차단제는 관상동맥의 β2 확장을 막아 α 수축이 우세해져 연축을 악화시킬 수 있다. ③ 재발 예방은 칼슘통로차단제(딜티아젬·암로디핀 등)가 1차이고, 금연이 가장 중요한 생활 교정이다.\n- 오답감별:\n  - (A) 아스피린은 죽상경화 협착의 혈전 예방 약이다 — 연축 자체를 막지 못하고 협착이 없다.\n  - (B) 베타차단제는 α 수축을 남겨 연축을 악화시킬 수 있어 혈관연축 협심증에서는 피한다.\n  - (C) 지속형 질산염은 칼슘통로차단제로 부족할 때 더하는 2차 약이다.\n  - (E) 라놀라진은 다른 약으로 조절되지 않는 만성 안정형 협심증의 추가 약이다.\n- 임상핵심: 혈관연축 협심증 = 칼슘통로차단제 + 금연, 베타차단제는 피한다.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 284장 Ischemic Heart Disease · 2024 ESC Guidelines for the management of chronic coronary syndromes",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "① 운동에는 통증이 없고 새벽 안정 시에만 10분 남짓 생기며, 통증 중 하벽 유도 ST 상승이 저절로 돌아오고 관상동맥 협착이 없다 → 혈관연축(변이형) 협심증. ② 베타차단제는 관상동맥의 β2 확장을 막아 α 수축이 우세해져 연축을 악화시킬 수 있다. ③ 재발 예방은 칼슘통로차단제(딜티아젬·암로디핀 등)가 1차이고, 금연이 가장 중요한 생활 교정이다."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) 아스피린은 죽상경화 협착의 혈전 예방 약이다 — 연축 자체를 막지 못하고 협착이 없다.\n(B) 베타차단제는 α 수축을 남겨 연축을 악화시킬 수 있어 혈관연축 협심증에서는 피한다.\n(C) 지속형 질산염은 칼슘통로차단제로 부족할 때 더하는 2차 약이다.\n(E) 라놀라진은 다른 약으로 조절되지 않는 만성 안정형 협심증의 추가 약이다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "혈관연축 협심증 = 칼슘통로차단제 + 금연, 베타차단제는 피한다."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 284장 Ischemic Heart Disease · 2024 ESC Guidelines for the management of chronic coronary syndromes"
+   }
+  ],
+  "source": "KMLE 2026 / Claude",
+  "vitals": [
+   {
+    "name": "혈압",
+    "value": "128/80 mmHg"
+   },
+   {
+    "name": "맥박",
+    "value": "72회/분"
+   },
+   {
+    "name": "호흡",
+    "value": "16회/분"
+   },
+   {
+    "name": "체온",
+    "value": "36.5 ℃"
+   }
+  ],
+  "labs": [
+   {
+    "name": "고감도 트로포닌 I(통증 3시간 뒤)",
+    "value": "4 ng/L",
+    "ref": "< 26"
+   },
+   {
+    "name": "LDL 콜레스테롤",
+    "value": "118 mg/dL",
+    "ref": "< 130"
+   }
+  ],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "새벽 안정 시 통증 + 일과성 ST 상승 + 협착 없는 관상동맥이면 혈관연축 협심증이고, 재발 예방은 칼슘통로차단제가 1차이며 베타차단제는 피한다.",
+   "rival": [
+    "B",
+    "C"
+   ],
+   "discriminator": "운동에는 통증이 없고 새벽 안정 시에만 생기며 관상동맥에 협착이 없다 — 고정 협착 협심증의 1차 약(베타차단제)이 아니라 연축을 푸는 약을 고른다. 지속형 질산염은 칼슘통로차단제로 부족할 때 더한다.",
+   "steps": 3,
+   "chain": [
+    "새벽 안정 시 통증 · 운동 시 무통 · 통증 중 일과성 ST 상승 · 협착 없음 → 혈관연축 협심증",
+    "베타차단제는 β2 혈관 확장을 막아 α 수축을 남김 → 연축 악화 가능, 피한다",
+    "연축 재발 예방 → 칼슘통로차단제 1차(질산염은 추가)"
+   ],
+   "key": [
+    {
+     "item": "새벽 4~5시쯤 가슴을 조이는 통증으로 깨며",
+     "why": "안정 시·새벽 — 연축의 전형적 시간대",
+     "also": []
+    },
+    {
+     "item": "ST분절이 2 mm 올라갔다가 통증이 사라지면서 정상으로 돌아왔다",
+     "why": "일과성 전층 허혈",
+     "also": []
+    },
+    {
+     "item": "의미 있는 협착은 없었다",
+     "why": "고정 협착이 없다 — 연축",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "계단을 빨리 올라도 통증은 없다",
+     "why": "고정 협착에 의한 운동 협심증 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "고감도 트로포닌 I(통증 3시간 뒤)",
+     "why": "심근경색 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "하루 한 갑씩 20년 동안 담배를 피웠고",
+     "why": "흡연은 연축의 가장 강한 위험인자 — 금연",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "LDL 콜레스테롤",
+     "why": "약 선택을 바꾸지 않는다",
+     "also": []
+    }
+   ],
+   "summary": "운동에는 통증이 없고 새벽 안정 시 통증과 일과성 ST 상승이 있으며 관상동맥 협착이 없어 혈관연축 협심증이다. 재발 예방은 칼슘통로차단제가 1차이고 베타차단제는 연축을 악화시킬 수 있다.",
+   "switch": {
+    "choice": "B",
+    "condition": "운동할 때만 통증이 생기고 관상동맥에 고정 협착이 있는 안정형 협심증이면 베타차단제가 1차다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "track": "weak",
+  "objective": "cn.cardio.vasospastic-angina.ccb-first-line",
+  "distractors": {
+   "B": {
+    "tempting": "협심증 재발 예방의 대표 약이 베타차단제다.",
+    "answer_first": "베타차단제는 β2 매개 관상동맥 확장을 막아 α 매개 수축을 남겨 혈관연축을 악화시킬 수 있다. 연축에는 칼슘통로차단제를 쓴다.",
+    "discriminator": "운동 시 통증·고정 협착 여부.",
+    "when_right": "운동 유발 안정형 협심증(고정 협착).",
+    "split": ""
+   },
+   "C": {
+    "tempting": "니트로글리세린에 바로 좋아졌으니 같은 계열의 지속형 질산염이 떠오른다.",
+    "answer_first": "지속형 질산염도 연축을 막지만 내성이 생겨 칼슘통로차단제로 부족할 때 더하는 약이다.",
+    "discriminator": "칼슘통로차단제를 이미 쓰고 있는가.",
+    "when_right": "칼슘통로차단제 최대 용량에도 발작이 반복될 때 추가.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "kmle-2026-2069",
+  "exam": "kmle",
+  "subject": "Cardiology",
+  "subject_file": "Cardiology",
+  "subtopic": "Three Months of Breathlessness on Two Flights of Stairs and Palpitations in a Man in His Mid-thirties Taking Only a Water Pill",
+  "type": "Three Months of Breathlessness on Two Flights of Stairs and Palpitations in a Man in His Mid-thirties Taking Only a Water Pill",
+  "difficulty": 3,
+  "created": "2026-12-02",
+  "vignette": "34세 남자가 석 달 전부터 계단을 두 층 오르면 숨이 차고 저녁이면 발목이 붓는다며 왔다. 요즘은 가만히 있어도 가슴이 두근거릴 때가 잦다고 한다. 한 달 전 다른 병원 심장초음파에서 좌심실 박출률 28 %, 좌심실 확장기말 직경 75 mm이고 판막 이상은 없었으며, 관상동맥 CT에서 협착이 없었다. 그때부터 푸로세마이드만 먹고 있다. 술·담배는 하지 않고 가족 가운데 심장병이나 급사는 없다. 평지를 걷거나 일상 업무에는 불편이 없다. 진찰에서 목정맥 팽대는 없고 양쪽 폐는 깨끗하며, 심첨 박동이 왼쪽 아래로 밀려 있고 발목에 가벼운 오목부종이 있다. 심전도는 동성 리듬이고 다른 이상은 없다. 검사 결과는 자료와 같다.",
+  "question": "푸로세마이드에 더해 지금 시작할 약으로 가장 적절한 것은?",
+  "options": [
+   "딜티아젬",
+   "사쿠비트릴/발사르탄",
+   "아미오다론",
+   "이바브라딘",
+   "히드랄라진·질산염"
+  ],
+  "answer": 2,
+  "explanationText": "- 정답근거: ① 박출률 28 %·좌심실 확장, 관상동맥 협착 없음 → 비허혈성 확장성 심근병증의 HFrEF(NYHA II). ② 이뇨제만 쓰고 있어 사망을 줄이는 기본 약(ARNI/ACE 억제제·베타차단제·MRA·SGLT2 억제제)이 없다. ③ 혈압 116/72·칼륨 4.4·크레아티닌 0.9로 사쿠비트릴/발사르탄을 시작할 수 있다. 두근거림은 박출량 저하에 대한 보상성 동성 빈맥이라 칼슘통로차단제로 늦추지 않는다.\n- 오답감별:\n  - (A) 딜티아젬은 음성 변력 작용이 있는 비디히드로피리딘 외 칼슘통로차단제로 HFrEF에서는 금기다 — 두근거림·동성 빈맥은 보상 반응이다.\n  - (C) 아미오다론은 사망을 줄이지 않는 항부정맥제다 — 동성 리듬의 보상성 빈맥에 쓸 이유가 없다.\n  - (D) 이바브라딘은 베타차단제 최대 용량에도 동성 맥박이 70회/분 이상일 때 더하는 약이다.\n  - (E) 히드랄라진/질산이소소르비드는 ACE 억제제·ARB·ARNI를 쓸 수 없을 때나 흑인 환자의 추가 약이다.\n- 임상핵심: HFrEF는 증상을 푸는 약(이뇨제)보다 사망을 줄이는 약을 먼저 — 딜티아젬·베라파밀은 쓰지 않는다.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 265장 Heart Failure: Management · Harrison's Principles of Internal Medicine, 22e. 269장 Dilated Cardiomyopathies · 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "① 박출률 28 %·좌심실 확장, 관상동맥 협착 없음 → 비허혈성 확장성 심근병증의 HFrEF(NYHA II). ② 이뇨제만 쓰고 있어 사망을 줄이는 기본 약(ARNI/ACE 억제제·베타차단제·MRA·SGLT2 억제제)이 없다. ③ 혈압 116/72·칼륨 4.4·크레아티닌 0.9로 사쿠비트릴/발사르탄을 시작할 수 있다. 두근거림은 박출량 저하에 대한 보상성 동성 빈맥이라 칼슘통로차단제로 늦추지 않는다."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) 딜티아젬은 음성 변력 작용이 있는 비디히드로피리딘 외 칼슘통로차단제로 HFrEF에서는 금기다 — 두근거림·동성 빈맥은 보상 반응이다.\n(C) 아미오다론은 사망을 줄이지 않는 항부정맥제다 — 동성 리듬의 보상성 빈맥에 쓸 이유가 없다.\n(D) 이바브라딘은 베타차단제 최대 용량에도 동성 맥박이 70회/분 이상일 때 더하는 약이다.\n(E) 히드랄라진/질산이소소르비드는 ACE 억제제·ARB·ARNI를 쓸 수 없을 때나 흑인 환자의 추가 약이다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "HFrEF는 증상을 푸는 약(이뇨제)보다 사망을 줄이는 약을 먼저 — 딜티아젬·베라파밀은 쓰지 않는다."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 265장 Heart Failure: Management · Harrison's Principles of Internal Medicine, 22e. 269장 Dilated Cardiomyopathies · 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure"
+   }
+  ],
+  "source": "KMLE 2026 / Claude",
+  "vitals": [
+   {
+    "name": "혈압",
+    "value": "116/72 mmHg"
+   },
+   {
+    "name": "맥박",
+    "value": "96회/분(규칙적)"
+   },
+   {
+    "name": "호흡",
+    "value": "18회/분"
+   },
+   {
+    "name": "체온",
+    "value": "36.6 ℃"
+   }
+  ],
+  "labs": [
+   {
+    "name": "칼륨",
+    "value": "4.4 mEq/L",
+    "ref": "3.5–5.0"
+   },
+   {
+    "name": "크레아티닌",
+    "value": "0.9 mg/dL",
+    "ref": "0.7–1.2"
+   },
+   {
+    "name": "NT-proBNP",
+    "value": "1,850 pg/mL",
+    "ref": "< 125"
+   }
+  ],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "박출률이 낮은 심부전(HFrEF)에 이뇨제만 쓰고 있으면 사망을 줄이는 기본 약을 시작하고, 혈압·칼륨·신기능이 허용하면 사쿠비트릴/발사르탄을 쓴다.",
+   "rival": [
+    "A",
+    "D"
+   ],
+   "discriminator": "두근거림·빠른 맥은 심부전의 보상 반응이라 딜티아젬으로 맥을 늦추면 수축력이 더 떨어진다. 이바브라딘은 최대 용량 베타차단제에도 맥박이 70회 이상일 때 더하는 약이다 — 아직 기본 약이 없다.",
+   "steps": 3,
+   "chain": [
+    "박출률 28 % · 좌심실 확장기말 직경 75 mm · 관상동맥 협착 없음 → 비허혈성 확장성 심근병증의 HFrEF",
+    "푸로세마이드만 복용 · 계단 두 층에서 숨참 → 사망을 줄이는 기본 약을 시작해야 함",
+    "혈압 116/72 · 칼륨·크레아티닌 정상 → 사쿠비트릴/발사르탄(비디히드로피리딘 CCB는 금기)"
+   ],
+   "key": [
+    {
+     "item": "좌심실 박출률 28 %",
+     "why": "HFrEF — 사망을 줄이는 약의 적응",
+     "also": []
+    },
+    {
+     "item": "좌심실 확장기말 직경 75 mm",
+     "why": "확장된 좌심실",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "관상동맥 CT에서 협착이 없었다",
+     "why": "허혈성 심근병증 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "푸로세마이드만 먹고 있다",
+     "why": "기본 약이 아직 없다 — 이바브라딘보다 먼저",
+     "also": []
+    },
+    {
+     "item": "칼륨",
+     "why": "ARNI·MRA를 시작할 수 있는 칼륨",
+     "also": []
+    },
+    {
+     "item": "크레아티닌",
+     "why": "신기능이 ARNI를 허용",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "가슴이 두근거릴 때가 잦다",
+     "why": "딜티아젬으로 끌리는 단서 — 동성 빈맥은 보상 반응",
+     "also": []
+    },
+    {
+     "item": "NT-proBNP",
+     "why": "심부전을 뒷받침하지만 약 선택은 바꾸지 않는다",
+     "also": []
+    }
+   ],
+   "summary": "박출률 28 %의 확장성 심근병증 HFrEF에 이뇨제만 쓰고 있다. 혈압·칼륨·신기능이 허용하므로 사망을 줄이는 사쿠비트릴/발사르탄을 시작한다 — 두근거림 때문에 딜티아젬을 쓰면 수축력이 떨어져 심부전이 악화된다.",
+   "switch": {
+    "choice": "D",
+    "condition": "베타차단제를 최대 용량까지 올렸는데도 동성 리듬 맥박이 70회/분 이상이면 이바브라딘을 더한다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "track": "weak",
+  "objective": "cn.cardio.heart-failure.hfref-gdmt-selection",
+  "distractors": {
+   "A": {
+    "tempting": "빠른 맥과 두근거림을 늦추는 약으로 떠오른다.",
+    "answer_first": "딜티아젬은 비디히드로피리딘 칼슘통로차단제로 음성 변력 작용이 있어 HFrEF에서 심부전 악화·사망 증가와 관련되어 쓰지 않는다.",
+    "discriminator": "박출률 40 % 이하 여부.",
+    "when_right": "박출률이 보존된 환자의 심방세동 맥박 조절.",
+    "split": ""
+   },
+   "D": {
+    "tempting": "맥박이 96회/분이라 맥을 늦춰 예후를 좋게 하는 약이 떠오른다.",
+    "answer_first": "이바브라딘은 베타차단제를 최대 용량으로 쓰고도 동성 리듬 맥박이 70회/분 이상일 때 더한다. 지금은 기본 약이 하나도 없다.",
+    "discriminator": "베타차단제 최대 용량 사용 여부.",
+    "when_right": "최대 용량 베타차단제에도 동성 맥박 ≥ 70회/분인 HFrEF.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
   "id": "kmle-2026-2068",
   "exam": "kmle",
   "subject": "Preventive Medicine",

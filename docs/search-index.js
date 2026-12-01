@@ -5,37 +5,37 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4488,
+  "total": 4505,
   "byType": {
+   "kmle": 2048,
    "usmle": 300,
+   "paper": 1011,
    "concept": 272,
-   "paper": 1010,
-   "kmle": 2032,
    "imaging": 857,
    "ailab": 14,
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 376,
-   "Nephrology": 283,
-   "Infectious Disease": 256,
-   "Pediatrics": 243,
+   "Cardiology": 379,
+   "Nephrology": 284,
+   "Infectious Disease": 257,
+   "Pediatrics": 245,
    "Obstetrics & Gynecology": 183,
-   "Psychiatry": 156,
-   "Neurology": 155,
+   "Psychiatry": 158,
+   "Neurology": 156,
    "Pathology": 155,
    "Rheumatology": 155,
    "순환기": 149,
-   "Orthopedics": 141,
-   "Endocrinology": 139,
+   "Orthopedics": 142,
+   "Endocrinology": 141,
    "Hematology-Oncology": 138,
    "General Surgery": 135,
+   "Gastroenterology": 133,
    "Pulmonology": 133,
-   "Gastroenterology": 132,
+   "Dermatology": 132,
    "Ophthalmology": 132,
    "Surgery": 132,
-   "Dermatology": 131,
-   "Hematology": 128,
+   "Hematology": 129,
    "Laboratory Medicine": 106,
    "산부인과": 101,
    "호흡기": 53,
@@ -64,7 +64,7 @@ window.MEDKOS_INDEX = {
    "이비인후과": 14,
    "영상의학": 13,
    "Emergency Medicine": 10,
-   "Preventive Medicine": 9,
+   "Preventive Medicine": 10,
    "Obstetrics and Gynecology": 6,
    "Allergy": 4,
    "Medical AI Lab": 4,
@@ -82,13 +82,291 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3173,
-   "medium": 1311,
+   "high": 3188,
+   "medium": 1313,
    "low": 4
   },
-  "tagCount": 5141
+  "tagCount": 5156
  },
  "docs": [
+  {
+   "id": "kmle-2026-2084",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Preventive Medicine",
+   "subtopic": "Strokes Prevented and Bleeds Caused by a New Drug over Three Years in a Randomized Trial of Older Adults with an Irregular Heart Rhythm",
+   "tags": [
+    "evidence-based-medicine",
+    "effect-measures"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-02",
+   "path": "content/kmle/2026/kmle-2026-2084.md",
+   "snippet": "65세 이상 심방세동 환자 6,000명을 무작위로 두 군으로 나누어 3,000명에게는 새 항혈전제를, 3,000명에게는 위약을 3년 동안 주었다. 두 군의 나이·성별·고혈압·당뇨병 비율은 비슷했고 추적 탈락은 두 군 모두 2 % 미만이었다. 3년 동안 뇌졸중은 위약군에서 300명(10 %), 새 약군에서 150명(5 %)에게 생겼다. 같은 기간 수혈이 필요한 큰 출혈은 위약군에서 60명(2 %), 새 약군에서 90명(3 %)에",
+   "text": "Preventive Medicine Strokes Prevented and Bleeds Caused by a New Drug over Three Years in a Randomized Trial of Older Adults with an Irregular Heart Rhythm evidence-based-medicine effect-measures KMLE 2026 / Claude 65세 이상 심방세동 환자 6,000명을 무작위로 두 군으로 나누어 3,000명에게는 새 항혈전제를, 3,000명에게는 위약을 3년 동안 주었다. 두 군의 나이·성별·고혈압·당뇨병 비율은 비슷했고 추적 탈락은 두 군 모두 2 % 미만이었다. 3년 동안 뇌졸중은 위약군에서 300명(10 %), 새 약군에서 150명(5 %)에게 생겼다. 같은 기간 수혈이 필요한 큰 출혈은 위약군에서 60명(2 %), 새 약군에서 90명(3 %)에게 생겼다. 연구자는 이 약이 뇌졸중 위험을 50 % 줄였다고 발표했다. 이 결과에서 3년 동안 뇌졸중 1건을 막기 위해 새 약으로 치료해야 하는 환자 수는? A. 2명 B. 5명 C. 10명 D. 50명 E. 20명 절대위험감소 = 10 % − 5 % = 5 %(0.05)이고, 치료필요수 = 1 / 0.05 = 20명이다. 50 %는 상대위험감소이고, 큰 출혈의 위해필요수는 1 / (3 % − 2 %) = 100명이다."
+  },
+  {
+   "id": "kmle-2026-2083",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Dermatology",
+   "subtopic": "Four Months of Growing White Patches on the Backs of the Hands and around the Mouth in a Woman in Her Mid-twenties Taking Thyroid Hormone",
+   "tags": [
+    "hypopigmentation",
+    "autoimmune"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-02",
+   "path": "content/kmle/2026/kmle-2026-2083.md",
+   "snippet": "26세 여자가 넉 달 전부터 손등과 입 둘레에 하얀 반점이 생겨 점점 커진다며 왔다. 가렵거나 아프지 않고, 반점이 생기기 전에 그 자리가 붉어지거나 각질이 일어나거나 다친 적은 없다. 2년 전부터 갑상샘기능저하증으로 레보티록신을 먹고 있다. 여름에 햇볕을 쬐면 반점 둘레만 더 까맣게 탄다고 한다. 진찰에서 양쪽 손등과 입 둘레에 경계가 뚜렷한 지름 2~4 cm의 젖빛 흰 반이 대칭으로 있고, 비늘은 없으며 반 안의 털 일부가",
+   "text": "Dermatology Four Months of Growing White Patches on the Backs of the Hands and around the Mouth in a Woman in Her Mid-twenties Taking Thyroid Hormone hypopigmentation autoimmune KMLE 2026 / Claude 26세 여자가 넉 달 전부터 손등과 입 둘레에 하얀 반점이 생겨 점점 커진다며 왔다. 가렵거나 아프지 않고, 반점이 생기기 전에 그 자리가 붉어지거나 각질이 일어나거나 다친 적은 없다. 2년 전부터 갑상샘기능저하증으로 레보티록신을 먹고 있다. 여름에 햇볕을 쬐면 반점 둘레만 더 까맣게 탄다고 한다. 진찰에서 양쪽 손등과 입 둘레에 경계가 뚜렷한 지름 2~4 cm의 젖빛 흰 반이 대칭으로 있고, 비늘은 없으며 반 안의 털 일부가 하얗다. 반 안의 감각은 정상이다. 우드등을 비추면 반이 푸르스름한 흰빛으로 더 뚜렷해진다. 검사 결과는 자료와 같다. 가장 가능성이 높은 진단은? A. 어루러기 B. 백반증 C. 백색 비강진 D. 탈색소 모반 E. 염증후 저색소침착 자가면역 갑상샘질환이 있는 젊은 여자의 손등·입 둘레에 대칭으로 생겨 커지는 경계 뚜렷한 젖빛 흰 반이고, 털이 하얗게 세며 우드등에서 더 뚜렷해진다. 비늘·KOH 음성·앞선 염증 없음으로 백반증이다."
+  },
+  {
+   "id": "kmle-2026-2082",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Orthopedics",
+   "subtopic": "A Swollen Elbow after Falling from a Climbing Frame onto an Outstretched Hand in a Six-year-old Girl with a Warm Pink Hand",
+   "tags": [
+    "pediatric-fracture",
+    "elbow"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-02",
+   "path": "content/kmle/2026/kmle-2026-2082.md",
+   "snippet": "6세 여아가 3시간 전 놀이터 정글짐에서 떨어지며 오른손을 뻗어 짚은 뒤 팔꿈치가 붓고 아파 움직이지 못한다며 왔다. 다른 곳을 다치지 않았고 머리를 부딪치지 않았다. 오른쪽 팔꿈치 주위가 심하게 부어 있고 뒤쪽으로 튀어나와 보이며 피부 상처는 없다. 손은 따뜻하고 분홍빛이며 노동맥 맥박이 잘 만져지고 모세혈관 재충혈 시간은 2초 이내이다. 엄지와 검지 끝마디를 굽힐 수 있고, 손가락을 벌리고 모을 수 있으며 손목과 손가락을 ",
+   "text": "Orthopedics A Swollen Elbow after Falling from a Climbing Frame onto an Outstretched Hand in a Six-year-old Girl with a Warm Pink Hand pediatric-fracture elbow KMLE 2026 / Claude 6세 여아가 3시간 전 놀이터 정글짐에서 떨어지며 오른손을 뻗어 짚은 뒤 팔꿈치가 붓고 아파 움직이지 못한다며 왔다. 다른 곳을 다치지 않았고 머리를 부딪치지 않았다. 오른쪽 팔꿈치 주위가 심하게 부어 있고 뒤쪽으로 튀어나와 보이며 피부 상처는 없다. 손은 따뜻하고 분홍빛이며 노동맥 맥박이 잘 만져지고 모세혈관 재충혈 시간은 2초 이내이다. 엄지와 검지 끝마디를 굽힐 수 있고, 손가락을 벌리고 모을 수 있으며 손목과 손가락을 펼 수 있다. 손의 감각은 정상이다. 손가락을 수동으로 펴도 아래팔 통증이 심해지지 않고 아래팔은 말랑하다. 단순 X선에서 위팔뼈 원위부 과상부 골절이 있고 먼 쪽 골편이 뒤쪽으로 완전히 밀려 앞뒤 피질의 접촉이 없다. 가장 적절한 치료는? A. 도수 정복과 경피적 핀 고정 B. 긴 팔 석고 고정 C. 관혈적 정복과 혈관 탐색 D. 피부 견인 E. 팔걸이 고정 피질 접촉이 없이 완전히 전위된 소아 과상부 골절(가틀랜드 III형)이다. 손의 혈류와 신경이 정상이므로 혈관 탐색은 필요 없고, 마취 아래 도수 정복과 경피적 핀 고정을 한다."
+  },
+  {
+   "id": "kmle-2026-2081",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Pediatrics",
+   "subtopic": "Two Days of Watery Diarrhea and Vomiting with Fewer Wet Diapers in a Two-year-old from a Daycare with the Same Illness",
+   "tags": [
+    "gastroenteritis",
+    "dehydration",
+    "rehydration"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-02",
+   "path": "content/kmle/2026/kmle-2026-2081.md",
+   "snippet": "2세 남아가 이틀 전부터 하루 6~7번 물 같은 설사를 하고 하루 두세 번 토한다며 왔다. 다니는 어린이집에 같은 증상을 앓는 아이들이 있다. 기저귀가 젖는 횟수가 평소의 절반으로 줄었다. 변에 피나 점액은 없고, 지난 6시간 동안은 물을 조금씩 먹이면 토하지 않았다. 일주일 전 몸무게는 12.0 kg이었고 오늘은 11.4 kg이다. 진찰에서 보채지만 엄마가 안아 주면 달래지고, 입술과 혀가 말라 있으며 눈이 조금 꺼지고 울 ",
+   "text": "Pediatrics Two Days of Watery Diarrhea and Vomiting with Fewer Wet Diapers in a Two-year-old from a Daycare with the Same Illness gastroenteritis dehydration rehydration KMLE 2026 / Claude 2세 남아가 이틀 전부터 하루 6~7번 물 같은 설사를 하고 하루 두세 번 토한다며 왔다. 다니는 어린이집에 같은 증상을 앓는 아이들이 있다. 기저귀가 젖는 횟수가 평소의 절반으로 줄었다. 변에 피나 점액은 없고, 지난 6시간 동안은 물을 조금씩 먹이면 토하지 않았다. 일주일 전 몸무게는 12.0 kg이었고 오늘은 11.4 kg이다. 진찰에서 보채지만 엄마가 안아 주면 달래지고, 입술과 혀가 말라 있으며 눈이 조금 꺼지고 울 때 눈물이 적다. 피부를 집었다 놓으면 천천히 펴지지만 2초 안에 돌아오고, 모세혈관 재충혈 시간은 2초이며 손발은 따뜻하고 노동맥 맥박이 잘 만져진다. 배는 부드럽고 장음이 늘어 있으며 압통은 없다. 목은 뻣뻣하지 않다. 가장 적절한 처치는? A. 생리식염수 정맥 일시 주입 B. 로페라미드 C. 경구 아지트로마이신 D. 금식과 정맥 수액 E. 경구수액요법 급성 위장관염으로 몸무게가 5 % 줄고 입·눈이 마르고 눈물이 적지만 의식·순환이 유지되는 중등도 탈수다. 조금씩 먹이면 토하지 않으므로 경구수액요법이 1차 처치다."
+  },
+  {
+   "id": "kmle-2026-2080",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Pediatrics",
+   "subtopic": "A Heart Murmur Heard at a Kindergarten Entry Checkup in a Healthy Four-year-old Boy",
+   "tags": [
+    "heart-murmur",
+    "innocent-murmur",
+    "physical-exam"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-02",
+   "path": "content/kmle/2026/kmle-2026-2080.md",
+   "snippet": "4세 남아가 유치원 입학 검진에서 심잡음이 들린다는 말을 듣고 어머니와 함께 왔다. 잘 뛰어놀고 친구들만큼 달리며, 숨이 차거나 입술이 파래지거나 쓰러진 적이 없다. 키와 몸무게는 50 백분위수이고, 가족 가운데 어린 나이에 갑자기 숨진 사람은 없다. 진찰에서 누운 자세로 들으면 왼쪽 복장뼈 아래쪽 가장자리와 심첨 사이에서 2/6 등급의 수축중기 잡음이 들리는데, 낮고 진동하는 음색이며 떨림은 만져지지 않는다. 아이를 일으켜 ",
+   "text": "Pediatrics A Heart Murmur Heard at a Kindergarten Entry Checkup in a Healthy Four-year-old Boy heart-murmur innocent-murmur physical-exam KMLE 2026 / Claude 4세 남아가 유치원 입학 검진에서 심잡음이 들린다는 말을 듣고 어머니와 함께 왔다. 잘 뛰어놀고 친구들만큼 달리며, 숨이 차거나 입술이 파래지거나 쓰러진 적이 없다. 키와 몸무게는 50 백분위수이고, 가족 가운데 어린 나이에 갑자기 숨진 사람은 없다. 진찰에서 누운 자세로 들으면 왼쪽 복장뼈 아래쪽 가장자리와 심첨 사이에서 2/6 등급의 수축중기 잡음이 들리는데, 낮고 진동하는 음색이며 떨림은 만져지지 않는다. 아이를 일으켜 세우면 잡음이 작아진다. 목의 정맥을 손가락으로 눌러도 잡음은 변하지 않고 쇄골 아래에서는 잡음이 들리지 않는다. 제2심음은 숨을 들이쉴 때 갈라지고 내쉴 때 합쳐진다. 확장기 잡음은 없고 넙다리동맥 맥박은 양쪽이 잘 만져진다. 가장 가능성이 높은 진단은? A. 스틸 잡음 B. 정맥 잡음 C. 심실중격결손 D. 심방중격결손 E. 비후성 심근병증 증상 없는 학령 전 아이의 왼쪽 복장뼈 아래 가장자리–심첨 사이 2/6 등급 수축중기 잡음이 낮고 진동하는 음색이며 누우면 크고 서면 작아진다. 떨림·확장기 잡음이 없고 제2심음이 정상적으로 갈라져 무해한 스틸 잡음이다."
+  },
+  {
+   "id": "kmle-2026-2079",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Psychiatry",
+   "subtopic": "Eight Months of Constant Worry, Tight Shoulders and Poor Sleep in a Working Mother in Her Mid-thirties Who Stopped Drinking Three Years Ago",
+   "tags": [
+    "anxiety",
+    "pharmacotherapy"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-02",
+   "path": "content/kmle/2026/kmle-2026-2079.md",
+   "snippet": "36세 여자가 여덟 달 전부터 거의 매일 회사 일과 아이 건강, 집안 돈 문제를 걱정하느라 잠들기 어렵다며 왔다. 걱정을 멈추려 해도 잘 안 되고, 어깨가 늘 뭉쳐 있으며 쉽게 피곤하고 일에 집중이 안 된다. 갑자기 숨이 막히고 죽을 것 같은 발작은 없었다. 기분이 가라앉을 때가 있지만 좋아하던 일에 대한 흥미는 그대로이고 자살 생각은 없다. 커피는 하루 한 잔 마신다. 3년 전 알코올 사용장애로 입원 치료를 받았고 그 뒤로 ",
+   "text": "Psychiatry Eight Months of Constant Worry, Tight Shoulders and Poor Sleep in a Working Mother in Her Mid-thirties Who Stopped Drinking Three Years Ago anxiety pharmacotherapy KMLE 2026 / Claude 36세 여자가 여덟 달 전부터 거의 매일 회사 일과 아이 건강, 집안 돈 문제를 걱정하느라 잠들기 어렵다며 왔다. 걱정을 멈추려 해도 잘 안 되고, 어깨가 늘 뭉쳐 있으며 쉽게 피곤하고 일에 집중이 안 된다. 갑자기 숨이 막히고 죽을 것 같은 발작은 없었다. 기분이 가라앉을 때가 있지만 좋아하던 일에 대한 흥미는 그대로이고 자살 생각은 없다. 커피는 하루 한 잔 마신다. 3년 전 알코올 사용장애로 입원 치료를 받았고 그 뒤로 술을 끊고 지낸다. 다른 약은 먹지 않으며 임신 계획은 없다. 진찰에서 손떨림·안구돌출·갑상샘 비대는 없다. 상담 치료는 시간이 맞지 않아 어렵다며 약을 원한다. 검사 결과는 자료와 같다. 가장 적절한 약물 치료는? A. 알프라졸람 B. 프로프라놀롤 C. 에스시탈로프람 D. 쿠에티아핀 E. 졸피뎀 여섯 달 넘게 여러 일에 대한 통제하기 어려운 걱정과 근육 긴장·피로·집중 저하·수면 장애가 있어 범불안장애다. 약물 1차는 SSRI(에스시탈로프람 등)나 SNRI이고, 알코올 사용장애 병력이 있어 벤조디아제핀은 특히 피한다."
+  },
+  {
+   "id": "kmle-2026-2078",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Psychiatry",
+   "subtopic": "A Year of Irritability and Tearfulness Each Week before Her Period in an Office Worker in Her Late Twenties with Migraine",
+   "tags": [
+    "premenstrual-dysphoric-disorder",
+    "mood"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-02",
+   "path": "content/kmle/2026/kmle-2026-2078.md",
+   "snippet": "29세 여자가 1년 전부터 월경 전마다 짜증과 우울이 심해 직장 동료와 자주 다툰다며 왔다. 월경 7~10일 전부터 기분이 가라앉고 눈물이 나며 사소한 일에 화가 치밀고, 집중이 안 되고 단 음식을 찾으며 유방이 붓고 아프다. 증상은 월경 시작 2~3일 안에 사라지고, 월경이 끝난 뒤 일주일은 기분이 평소와 같다. 두 달 동안 매일 쓴 증상 일지도 같은 양상이었다. 이 때문에 지난 석 달 동안 두 번 결근했다. 전에 우울증이나",
+   "text": "Psychiatry A Year of Irritability and Tearfulness Each Week before Her Period in an Office Worker in Her Late Twenties with Migraine premenstrual-dysphoric-disorder mood KMLE 2026 / Claude 29세 여자가 1년 전부터 월경 전마다 짜증과 우울이 심해 직장 동료와 자주 다툰다며 왔다. 월경 7~10일 전부터 기분이 가라앉고 눈물이 나며 사소한 일에 화가 치밀고, 집중이 안 되고 단 음식을 찾으며 유방이 붓고 아프다. 증상은 월경 시작 2~3일 안에 사라지고, 월경이 끝난 뒤 일주일은 기분이 평소와 같다. 두 달 동안 매일 쓴 증상 일지도 같은 양상이었다. 이 때문에 지난 석 달 동안 두 번 결근했다. 전에 우울증이나 기분이 들뜬 시기는 없었고 자살 생각은 없다. 술은 거의 마시지 않는다. 조짐을 동반한 편두통으로 신경과 진료를 받고 있다. 남편이 정관수술을 받아 피임은 필요 없다. 신체 진찰은 정상이다. 검사 결과는 자료와 같다. 가장 적절한 치료는? A. 플루옥세틴 B. 알프라졸람 C. 복합 경구피임약 D. 류프롤라이드 E. 탄산리튬 월경 전 황체기에만 우울·짜증·분노·집중 저하·신체 증상이 나타나 월경 직후 사라지고, 두 달 일지로 확인되며 기능 장애가 있어 월경전불쾌장애다. 1차 치료는 SSRI(플루옥세틴 등)다. 조짐 편두통은 에스트로겐 함유 피임약의 금기이고 피임도 필요 없다."
+  },
+  {
+   "id": "kmle-2026-2077",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Neurology",
+   "subtopic": "A Year and a Half of Falling Backward and Slurred Speech That Did Not Improve on a Parkinson Medicine in a Man in His Late Sixties",
+   "tags": [
+    "parkinsonism",
+    "movement-disorder"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-02",
+   "path": "content/kmle/2026/kmle-2026-2077.md",
+   "snippet": "69세 남자가 1년 반 전부터 자주 넘어진다며 아내와 함께 왔다. 주로 뒤로 넘어지며, 여섯 달 전에는 뒤로 넘어져 손목이 부러졌다. 계단을 내려갈 때 발밑을 보기가 어렵다고 한다. 말이 느리고 웅얼거리며 식사 중에 자주 사레가 든다. 다른 병원에서 받은 레보도파를 하루 600 mg까지 올려 넉 달 먹었지만 나아지지 않았다. 헛것이 보이거나 하루하루 정신이 오락가락한 적은 없고, 소변 실수나 발기부전은 없다. 진찰에서 눈으로 ",
+   "text": "Neurology A Year and a Half of Falling Backward and Slurred Speech That Did Not Improve on a Parkinson Medicine in a Man in His Late Sixties parkinsonism movement-disorder KMLE 2026 / Claude 69세 남자가 1년 반 전부터 자주 넘어진다며 아내와 함께 왔다. 주로 뒤로 넘어지며, 여섯 달 전에는 뒤로 넘어져 손목이 부러졌다. 계단을 내려갈 때 발밑을 보기가 어렵다고 한다. 말이 느리고 웅얼거리며 식사 중에 자주 사레가 든다. 다른 병원에서 받은 레보도파를 하루 600 mg까지 올려 넉 달 먹었지만 나아지지 않았다. 헛것이 보이거나 하루하루 정신이 오락가락한 적은 없고, 소변 실수나 발기부전은 없다. 진찰에서 눈으로 아래를 따라보는 움직임이 느리고 범위가 줄었지만 머리를 위로 젖혀 주면 눈이 끝까지 내려간다. 목과 몸통이 뻣뻣하고 팔다리 강직은 가벼우며 안정 시 떨림은 없다. 뒤에서 어깨를 당기면 받쳐 주지 않으면 넘어진다. 손가락 코 검사는 정상이다. 활력징후는 자료와 같다. 가장 가능성이 높은 진단은? A. 파킨슨병 B. 다계통위축 C. 진행핵상마비 D. 루이소체치매 E. 정상압수두증 일찍부터 뒤로 넘어지고, 아래쪽 수직 핵상 주시마비(머리를 움직이면 눈이 끝까지 감), 목·몸통 위주의 강직, 구음·삼킴 장애, 레보도파 무반응은 진행핵상마비다."
+  },
+  {
+   "id": "kmle-2026-2076",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Infectious Disease",
+   "subtopic": "Two Days of Burning Urination and Frequency Two Months after a Similar Episode in a Woman in Her Late Twenties Who Once Broke Out in Hives after a Sulfa Drug",
+   "tags": [
+    "urinary-tract-infection",
+    "antibiotic-selection"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "medium",
+   "date": "2026-12-02",
+   "path": "content/kmle/2026/kmle-2026-2076.md",
+   "snippet": "27세 여자가 이틀 전부터 소변을 자주 보고 볼 때마다 따가우며 아랫배가 묵직하다며 왔다. 열·오한·옆구리 통증은 없고 질 분비물이나 가려움도 없다. 두 달 전에도 같은 증상이 있어 근처 의원에서 시프로플록사신을 사흘 먹고 나았다. 몇 년 전 코트리목사졸을 먹고 온몸에 두드러기가 난 적이 있다. 당뇨병이나 요로 이상을 진단받은 적이 없고, 마지막 월경은 2주 전이었다. 진찰에서 치골 위 가벼운 압통이 있고 늑골척추각 압통은 없",
+   "text": "Infectious Disease Two Days of Burning Urination and Frequency Two Months after a Similar Episode in a Woman in Her Late Twenties Who Once Broke Out in Hives after a Sulfa Drug urinary-tract-infection antibiotic-selection KMLE 2026 / Claude 27세 여자가 이틀 전부터 소변을 자주 보고 볼 때마다 따가우며 아랫배가 묵직하다며 왔다. 열·오한·옆구리 통증은 없고 질 분비물이나 가려움도 없다. 두 달 전에도 같은 증상이 있어 근처 의원에서 시프로플록사신을 사흘 먹고 나았다. 몇 년 전 코트리목사졸을 먹고 온몸에 두드러기가 난 적이 있다. 당뇨병이나 요로 이상을 진단받은 적이 없고, 마지막 월경은 2주 전이었다. 진찰에서 치골 위 가벼운 압통이 있고 늑골척추각 압통은 없다. 소변 배양 검체를 보냈다. 검사 결과는 자료와 같다. 경험적 치료로 가장 적절한 것은? A. 시프로플록사신 B. 트리메토프림 설파메톡사졸 C. 세프트리악손 정주 D. 아목시실린 E. 포스포마이신 열·옆구리 통증·늑골척추각 압통이 없는 비임신 여성의 단순 방광염이다. 설파제 알레르기로 트리메토프림 설파메톡사졸을 쓸 수 없고, 두 달 전 플루오로퀴놀론을 썼으며 한국은 대장균의 플루오로퀴놀론 내성이 높다. 경구 포스포마이신 1회 투여가 적절하다."
+  },
+  {
+   "id": "kmle-2026-2075",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Hematology",
+   "subtopic": "Oozing at a Central Line Site and Blood in the Urine in the Third Week of Hospital Antibiotics in a Man in His Early Sixties Who Barely Ate after Surgery",
+   "tags": [
+    "coagulopathy",
+    "vitamin-k"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-02",
+   "path": "content/kmle/2026/kmle-2026-2075.md",
+   "snippet": "63세 남자가 복강 내 농양 배액술 뒤 3주째 입원 중이다. 수술 뒤 메스꺼움으로 거의 먹지 못해 포도당 수액만 맞았고, 2주 넘게 정맥 광범위 항생제를 맞고 있다. 오늘 아침 목의 중심정맥관 자리에서 피가 계속 배어 나오고 소변이 붉게 변했다. 간질환이나 출혈 질환을 앓은 적이 없고, 술을 마시지 않으며, 와파린 같은 항응고제는 쓰지 않는다. 피부에 점상 출혈은 없고 황달·복수·거미혈관종도 없다. 열은 내렸고 배액관으로 나오",
+   "text": "Hematology Oozing at a Central Line Site and Blood in the Urine in the Third Week of Hospital Antibiotics in a Man in His Early Sixties Who Barely Ate after Surgery coagulopathy vitamin-k KMLE 2026 / Claude 63세 남자가 복강 내 농양 배액술 뒤 3주째 입원 중이다. 수술 뒤 메스꺼움으로 거의 먹지 못해 포도당 수액만 맞았고, 2주 넘게 정맥 광범위 항생제를 맞고 있다. 오늘 아침 목의 중심정맥관 자리에서 피가 계속 배어 나오고 소변이 붉게 변했다. 간질환이나 출혈 질환을 앓은 적이 없고, 술을 마시지 않으며, 와파린 같은 항응고제는 쓰지 않는다. 피부에 점상 출혈은 없고 황달·복수·거미혈관종도 없다. 열은 내렸고 배액관으로 나오는 양도 줄었다. 검사 결과는 자료와 같다. 이 환자 응고 이상의 기전으로 가장 적절한 것은? A. 간의 응고인자 합성 감소 B. 응고인자의 감마 카르복실화 장애 C. 응고인자의 소모 D. 응고인자에 대한 억제 항체 E. 섬유소 용해 항진 먹지 못한 채 광범위 항생제를 오래 쓴 환자에서 PT가 aPTT보다 훨씬 늘고, 혼합검사에서 교정되며, 비타민 K 의존 제VII인자만 낮고 제V인자는 정상이다. 비타민 K 결핍으로 응고인자 II·VII·IX·X의 감마 카르복실화가 일어나지 않은 것이다."
+  },
+  {
+   "id": "kmle-2026-2074",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Endocrinology",
+   "subtopic": "Three Months of Weight Loss and an Irregular Racing Pulse in a Woman in Her Mid-seventies with a Lumpy Neck Known for Twenty Years",
+   "tags": [
+    "thyrotoxicosis",
+    "goiter",
+    "atrial-fibrillation"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-02",
+   "path": "content/kmle/2026/kmle-2026-2074.md",
+   "snippet": "74세 여자가 석 달 동안 몸무게가 5 kg 줄고 가슴이 자주 두근거린다며 왔다. 식욕은 오히려 늘었고 손이 떨린다고 한다. 20년 전부터 목에 혹이 여러 개 있다는 말을 들었고 해마다 초음파로 지켜보았다. 최근 감기를 앓거나 목이 아픈 적은 없고, 조영제를 쓴 검사나 요오드가 든 약을 먹은 적도 없다. 눈이 튀어나오거나 눈꺼풀이 당겨 올라가지 않았고 정강이 부종도 없다. 진찰에서 갑상샘이 좌우 비대칭으로 커져 있고 크고 작은",
+   "text": "Endocrinology Three Months of Weight Loss and an Irregular Racing Pulse in a Woman in Her Mid-seventies with a Lumpy Neck Known for Twenty Years thyrotoxicosis goiter atrial-fibrillation KMLE 2026 / Claude 74세 여자가 석 달 동안 몸무게가 5 kg 줄고 가슴이 자주 두근거린다며 왔다. 식욕은 오히려 늘었고 손이 떨린다고 한다. 20년 전부터 목에 혹이 여러 개 있다는 말을 들었고 해마다 초음파로 지켜보았다. 최근 감기를 앓거나 목이 아픈 적은 없고, 조영제를 쓴 검사나 요오드가 든 약을 먹은 적도 없다. 눈이 튀어나오거나 눈꺼풀이 당겨 올라가지 않았고 정강이 부종도 없다. 진찰에서 갑상샘이 좌우 비대칭으로 커져 있고 크고 작은 결절이 여러 개 만져지며 누르는 통증은 없다. 손을 뻗으면 가는 떨림이 있다. 심전도는 그림과 같다. 검사 결과는 자료와 같다. 가장 가능성이 높은 진단은? A. 그레이브스병 B. 아급성 갑상샘염 C. 무통성 갑상샘염 D. 독성 다결절성 갑상샘종 E. 독성 선종 오래된 다결절성 갑상샘종이 있는 고령 여자의 갑상샘중독증이고, 방사성요오드 섭취율이 높아 갑상샘염이 아니며, TSH 수용체 항체 음성·눈병증 없음으로 그레이브스병 가능성이 낮다. 결절이 여럿이므로 독성 다결절성 갑상샘종이다. 심전도는 갑상샘중독증에 동반된 빠른 심방세동이다."
+  },
+  {
+   "id": "kmle-2026-2073",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Endocrinology",
+   "subtopic": "Health Checkup Results with a High Cholesterol and No Symptoms in a Man in His Early Fifties Whose Father Had a Heart Attack",
+   "tags": [
+    "metabolic-syndrome",
+    "dyslipidemia",
+    "health-checkup"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-02",
+   "path": "content/kmle/2026/kmle-2026-2073.md",
+   "snippet": "52세 남자가 회사 건강검진 결과를 상담하러 왔다. 콜레스테롤이 높다는 결과를 보고 걱정이 되어 왔다고 하며, 특별한 증상은 없다. 고혈압·당뇨병 진단을 받거나 약을 먹은 적이 없다. 아버지가 62세에 심근경색을 앓았다. 담배는 피우지 않고 일주일에 두 번 맥주 한두 캔을 마신다. 운동은 거의 하지 않는다. 키 172 cm, 몸무게 78 kg, 허리둘레 88 cm이다. 목의 갑상샘은 만져지지 않고 심음·호흡음은 정상이며, 눈꺼",
+   "text": "Endocrinology Health Checkup Results with a High Cholesterol and No Symptoms in a Man in His Early Fifties Whose Father Had a Heart Attack metabolic-syndrome dyslipidemia health-checkup KMLE 2026 / Claude 52세 남자가 회사 건강검진 결과를 상담하러 왔다. 콜레스테롤이 높다는 결과를 보고 걱정이 되어 왔다고 하며, 특별한 증상은 없다. 고혈압·당뇨병 진단을 받거나 약을 먹은 적이 없다. 아버지가 62세에 심근경색을 앓았다. 담배는 피우지 않고 일주일에 두 번 맥주 한두 캔을 마신다. 운동은 거의 하지 않는다. 키 172 cm, 몸무게 78 kg, 허리둘레 88 cm이다. 목의 갑상샘은 만져지지 않고 심음·호흡음은 정상이며, 눈꺼풀이나 힘줄에 노란 결절은 없다. 진료실에서 두 번 잰 혈압의 평균은 자료와 같다. 12시간 금식 뒤 검사 결과는 자료와 같다. 이 환자가 충족하는 대사증후군 진단 기준 항목은? A. 중성지방 B. 총콜레스테롤 C. 허리둘레 D. 혈압 E. LDL 대사증후군 기준은 허리둘레·중성지방·HDL 콜레스테롤·혈압·공복 혈당의 다섯 항목이다. 중성지방 186 mg/dL(≥ 150)만 충족하고, 총콜레스테롤과 LDL 콜레스테롤은 기준 항목이 아니며, 허리둘레 88 cm(한국 남자 ≥ 90)와 혈압 128/82(≥ 130/85)는 기준에 못 미친다."
+  },
+  {
+   "id": "kmle-2026-2072",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Nephrology",
+   "subtopic": "Almost No Urine, a High Potassium and Fluid in the Lungs on the Third ICU Day of Septic Shock from a Bile Duct Infection in a Woman in Her Late Sixties",
+   "tags": [
+    "aki",
+    "septic-shock",
+    "kidney-replacement-therapy"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-02",
+   "path": "content/kmle/2026/kmle-2026-2072.md",
+   "snippet": "67세 여자가 담관염에 의한 패혈성 쇼크로 중환자실에 입원한 지 사흘째다. 입원 첫날 내시경으로 담즙을 빼냈고 피페라실린 타조박탐을 맞고 있다. 노르에피네프린 0.35 μg/kg/분에 바소프레신을 더해도 평균 동맥압이 60~65 mmHg에 머문다. 지난 12시간 소변은 60 mL였고, 입원 뒤 누적 수액은 +7 L다. 인공호흡기 흡입 산소 농도 0.6, 호기말 양압 10 cmH2O에서 양쪽 폐 아래쪽에 거품소리가 들리고 흉부 ",
+   "text": "Nephrology Almost No Urine, a High Potassium and Fluid in the Lungs on the Third ICU Day of Septic Shock from a Bile Duct Infection in a Woman in Her Late Sixties aki septic-shock kidney-replacement-therapy KMLE 2026 / Claude 67세 여자가 담관염에 의한 패혈성 쇼크로 중환자실에 입원한 지 사흘째다. 입원 첫날 내시경으로 담즙을 빼냈고 피페라실린 타조박탐을 맞고 있다. 노르에피네프린 0.35 μg/kg/분에 바소프레신을 더해도 평균 동맥압이 60~65 mmHg에 머문다. 지난 12시간 소변은 60 mL였고, 입원 뒤 누적 수액은 +7 L다. 인공호흡기 흡입 산소 농도 0.6, 호기말 양압 10 cmH2O에서 양쪽 폐 아래쪽에 거품소리가 들리고 흉부 X선에서 양쪽 폐부종이 보인다. 입원 전 크레아티닌은 0.8 mg/dL였다. 탄산수소나트륨과 인슐린 포도당을 이미 주었지만 칼륨과 산증이 나아지지 않았다. 심전도는 동성빈맥 외에 이상이 없다. 검사 결과는 자료와 같다. 가장 적절한 치료는? A. 간헐적 혈액투석 B. 고용량 푸로세마이드 C. 탄산수소나트륨 추가 D. 지속적 신대체요법 E. 복막투석 패혈성 급성콩팥손상에서 내과 치료로 교정되지 않는 고칼륨·대사산증·폐부종과 핍뇨가 있어 신대체요법이 필요하다. 승압제 두 가지로도 혈압이 불안정하므로 체액을 천천히 빼는 지속적 신대체요법을 쓴다."
+  },
+  {
+   "id": "kmle-2026-2071",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Gastroenterology",
+   "subtopic": "A Third Duodenal Ulcer in a Year with Months of Loose Stools in a Man in His Mid-forties Who Tested Negative for the Stomach Bacterium",
+   "tags": [
+    "peptic-ulcer",
+    "gastrinoma"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-02",
+   "path": "content/kmle/2026/kmle-2026-2071.md",
+   "snippet": "44세 남자가 열흘 전부터 명치가 쓰리고 아프다며 왔다. 1년 동안 십이지장 궤양으로 두 번 치료받았고, 그때마다 양성자펌프억제제를 먹으면 좋아졌다가 약을 끊으면 다시 생겼다. 여섯 달 전부터 하루 네다섯 번 묽은 변을 보는데, 약을 먹는 동안에는 설사도 줄었다고 한다. 진통제·아스피린은 먹지 않고 술·담배도 하지 않는다. 마지막 치료 뒤 석 달 전부터 아무 약도 먹지 않는다. 체중 변화는 없다. 상부내시경에서 위 주름이 두껍",
+   "text": "Gastroenterology A Third Duodenal Ulcer in a Year with Months of Loose Stools in a Man in His Mid-forties Who Tested Negative for the Stomach Bacterium peptic-ulcer gastrinoma KMLE 2026 / Claude 44세 남자가 열흘 전부터 명치가 쓰리고 아프다며 왔다. 1년 동안 십이지장 궤양으로 두 번 치료받았고, 그때마다 양성자펌프억제제를 먹으면 좋아졌다가 약을 끊으면 다시 생겼다. 여섯 달 전부터 하루 네다섯 번 묽은 변을 보는데, 약을 먹는 동안에는 설사도 줄었다고 한다. 진통제·아스피린은 먹지 않고 술·담배도 하지 않는다. 마지막 치료 뒤 석 달 전부터 아무 약도 먹지 않는다. 체중 변화는 없다. 상부내시경에서 위 주름이 두껍고, 십이지장 둘째 부분에 궤양이 2개 있다. 궤양과 위 몸통 생검의 신속요소분해효소검사와 조직검사에서 헬리코박터는 없었고, 대변 항원 검사도 음성이다. 배는 부드럽고 압통은 명치에만 가볍게 있다. 검사 결과는 자료와 같다. 진단을 위해 다음으로 할 검사로 가장 적절한 것은? A. 요소호기검사 B. 복부 조영증강 CT C. 공복 혈청 가스트린 D. 세크레틴 자극검사 E. 소마토스타틴 수용체 영상 헬리코박터 음성·NSAID 없음인데 궤양이 반복되고, 원위 십이지장 궤양·두꺼운 위 주름·위산억제제로 줄어드는 설사가 있어 가스트린종(졸링거 엘리슨 증후군)을 의심한다. 첫 검사는 위산억제제를 끊은 상태의 공복 혈청 가스트린(위산 pH 함께)이다."
+  },
+  {
+   "id": "kmle-2026-2070",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "Two Months of Chest Tightness That Wakes Him before Dawn but Never on Hiking in a Smoker in His Mid-forties",
+   "tags": [
+    "angina",
+    "coronary-vasospasm"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-02",
+   "path": "content/kmle/2026/kmle-2026-2070.md",
+   "snippet": "46세 남자가 두 달 전부터 일주일에 두세 번 새벽 4~5시쯤 가슴을 조이는 통증으로 깨며, 10분쯤 지나면 가라앉는다며 왔다. 주말마다 등산을 하고 계단을 빨리 올라도 통증은 없다. 하루 한 갑씩 20년 동안 담배를 피웠고 고혈압·당뇨병은 없다. 지난주 새벽 통증으로 응급실에 갔을 때 혀밑 니트로글리세린을 쓰자 3분 만에 통증이 사라졌다. 통증 중에 찍은 심전도에서 II·III·aVF 유도의 ST분절이 2 mm 올라갔다가 통",
+   "text": "Cardiology Two Months of Chest Tightness That Wakes Him before Dawn but Never on Hiking in a Smoker in His Mid-forties angina coronary-vasospasm KMLE 2026 / Claude 46세 남자가 두 달 전부터 일주일에 두세 번 새벽 4~5시쯤 가슴을 조이는 통증으로 깨며, 10분쯤 지나면 가라앉는다며 왔다. 주말마다 등산을 하고 계단을 빨리 올라도 통증은 없다. 하루 한 갑씩 20년 동안 담배를 피웠고 고혈압·당뇨병은 없다. 지난주 새벽 통증으로 응급실에 갔을 때 혀밑 니트로글리세린을 쓰자 3분 만에 통증이 사라졌다. 통증 중에 찍은 심전도에서 II·III·aVF 유도의 ST분절이 2 mm 올라갔다가 통증이 사라지면서 정상으로 돌아왔다. 다음 날 시행한 관상동맥조영술에서 의미 있는 협착은 없었다. 지금은 통증이 없고 진찰과 심전도는 정상이다. 검사 결과는 자료와 같다. 금연을 권하고, 재발을 막기 위해 매일 먹을 약으로 가장 적절한 것은? A. 아스피린 B. 메토프롤롤 C. 이소소르비드 일질산염 D. 딜티아젬 E. 라놀라진 새벽 안정 시 협심증, 통증 중 일과성 ST 상승, 니트로글리세린에 빠른 호전, 관상동맥 협착 없음은 혈관연축 협심증이다. 재발 예방의 1차 약은 칼슘통로차단제이고, 베타차단제는 연축을 악화시킬 수 있어 피한다."
+  },
+  {
+   "id": "kmle-2026-2069",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "Three Months of Breathlessness on Two Flights of Stairs and Palpitations in a Man in His Mid-thirties Taking Only a Water Pill",
+   "tags": [
+    "heart-failure",
+    "cardiomyopathy",
+    "gdmt"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-02",
+   "path": "content/kmle/2026/kmle-2026-2069.md",
+   "snippet": "34세 남자가 석 달 전부터 계단을 두 층 오르면 숨이 차고 저녁이면 발목이 붓는다며 왔다. 요즘은 가만히 있어도 가슴이 두근거릴 때가 잦다고 한다. 한 달 전 다른 병원 심장초음파에서 좌심실 박출률 28 %, 좌심실 확장기말 직경 75 mm이고 판막 이상은 없었으며, 관상동맥 CT에서 협착이 없었다. 그때부터 푸로세마이드만 먹고 있다. 술·담배는 하지 않고 가족 가운데 심장병이나 급사는 없다. 평지를 걷거나 일상 업무에는 불",
+   "text": "Cardiology Three Months of Breathlessness on Two Flights of Stairs and Palpitations in a Man in His Mid-thirties Taking Only a Water Pill heart-failure cardiomyopathy gdmt KMLE 2026 / Claude 34세 남자가 석 달 전부터 계단을 두 층 오르면 숨이 차고 저녁이면 발목이 붓는다며 왔다. 요즘은 가만히 있어도 가슴이 두근거릴 때가 잦다고 한다. 한 달 전 다른 병원 심장초음파에서 좌심실 박출률 28 %, 좌심실 확장기말 직경 75 mm이고 판막 이상은 없었으며, 관상동맥 CT에서 협착이 없었다. 그때부터 푸로세마이드만 먹고 있다. 술·담배는 하지 않고 가족 가운데 심장병이나 급사는 없다. 평지를 걷거나 일상 업무에는 불편이 없다. 진찰에서 목정맥 팽대는 없고 양쪽 폐는 깨끗하며, 심첨 박동이 왼쪽 아래로 밀려 있고 발목에 가벼운 오목부종이 있다. 심전도는 동성 리듬이고 다른 이상은 없다. 검사 결과는 자료와 같다. 푸로세마이드에 더해 지금 시작할 약으로 가장 적절한 것은? A. 딜티아젬 B. 사쿠비트릴/발사르탄 C. 아미오다론 D. 이바브라딘 E. 히드랄라진·질산염 박출률 28 %의 HFrEF(비허혈성 확장성 심근병증, NYHA II)에 이뇨제만 쓰고 있다. 사망을 줄이는 기본 약을 시작해야 하고, 혈압·칼륨·크레아티닌이 허용하므로 사쿠비트릴/발사르탄을 시작한다. 딜티아젬은 음성 변력 작용으로 HFrEF를 악화시킨다."
+  },
   {
    "id": "usmle-2026-0313",
    "type": "usmle",
@@ -317,6 +595,23 @@ window.MEDKOS_INDEX = {
    "path": "content/usmle/usmle-2026-0302.md",
    "snippet": "A 74 year old man is brought to the emergency department by his daughter because of confusion and sweating that began 2 hours ago. He has type 2 diabetes mellitus and chronic kidney disease. His medications are glyburide, 10 mg twice daily,",
    "text": "Pharmacology Confusion and Drenching Sweats Returning Three Hours After a Dextrose Bolus in a 74-Year-Old Man With Diabetes and Kidney Disease sulfonylurea hypoglycemia octreotide chronic-kidney-disease USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 418장 Hypoglycemia) A 74 year old man is brought to the emergency department by his daughter because of confusion and sweating that began 2 hours ago. He has type 2 diabetes mellitus and chronic kidney disease. His medications are glyburide, 10 mg twice daily, and lisinopril; neither dose has changed in the past year, and he took his usual morning dose of glyburide. He has eaten little for 3 days because of a cold. He has never taken glucocorticoids. On arrival, his vital signs are shown; he is diaphoretic and oriented only to person. There is no skin hyperpigmentation. After intravenous administration of 50 mL of 50% dextrose, he becomes fully alert, and an infusion of 10% dextrose is started. Three hours later, he again becomes sweaty and confused. Laboratory results are shown. Which of the following is the most appropriate next step in management to prevent further episodes? A. Glucagon B. Hydrocortisone C. Activated charcoal D. Octreotide E. Hemodialysis glyburide 를 먹는 신기능 저하 환자의 저혈당이 포도당 볼루스와 10% 포도당 주입 중에도 3시간 만에 재발했다. 포도당은 설포닐우레아가 K ATP 통로를 닫아 둔 β세포에서 인슐린 분비를 다시 자극해 저혈당이 되풀이된다. octreotide 는 β세포의 소마토스타틴 수용체를 통해 인슐린 분비(세포 내 칼슘 유입 · 엑소사이토시스)를 억제해 재발을 막는다. 글루카곤은 일시적이고 인슐린 분비를 더 자극하며, glyburide 는 단백 결합이 높아 투석으로 빠지지 않는다."
+  },
+  {
+   "id": "paper-2026-1011",
+   "type": "paper",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Europace : European pacing, arrhythmias, and cardiac electrophysiology : journal of the working groups on cardiac pacing, arrhythmias, and cardiac cellular electrophysiology of the European Society of Cardiology",
+   "confidence": "medium",
+   "date": "2026-12-01",
+   "path": "content/papers/2026/2026-12-01_paper-2026-1011_relationship_of_desmoglein_2_variants_and_clinical_phenotype.md",
+   "snippet": "Title Relationship of desmoglein 2 variants and clinical phenotypes in arrhythmogenic cardiomyopathy Authors Wu Wenxiao, Chen Zhongli, Shi Anteng, Hu Yuxiao, Saguner Ardan M, Pinci Serena, Celeghin Rudy, Bauce Barbara, et al. Journal / DOI ",
+   "text": "Cardiology scraped pubmed PubMed / Europace : European pacing, arrhythmias, and cardiac electrophysiology : journal of the working groups on cardiac pacing, arrhythmias, and cardiac cellular electrophysiology of the European Society of Cardiology Title Relationship of desmoglein 2 variants and clinical phenotypes in arrhythmogenic cardiomyopathy Authors Wu Wenxiao, Chen Zhongli, Shi Anteng, Hu Yuxiao, Saguner Ardan M, Pinci Serena, Celeghin Rudy, Bauce Barbara, et al. Journal / DOI Europace : European pacing, arrhythmias, and cardiac electrophysiology : journal of the working groups on cardiac pacing, arrhythmias, and cardiac cellular electrophysiology of the European Society of Cardiology · DOI: 10.1093/europace/euag339 · PMID: 43113543 https://pubmed.ncbi.nlm.nih.gov/43113543/ Abstract BACKGROUND: Desmoglein 2 (DSG2) related arrhythmogenic cardiomyopathy (DSG2 ACM) has a unique phenotypic profile, but variant specific genotype phenotype associations remain unclear. We aimed to explore phenotype associations across DSG2 variants. METHODS: This multicenter cohort included individuals with DSG2 ACM from China and Europe. Clinical, genetic, and outcome data were retrospectively collected and compared across variant groups. RESULTS: Of 208 participants, 157 carried missense and 51 truncating variants. Missense variants clustered in the extracellular domain, with cleavage site hotspots, whereas truncating variants were more evenly distributed. Clinical features were comparable, although truncating variant carriers exhibited worse right ventricular (RV) function at enrollment. Among single missense variant carriers, extracellular anchor (EA) domain variants were associated with milder RV structural involvement. Cleavage site variants were associated with higher malignant ventricular arrhythmia (MVA) risk than EA domain variants (HR, 3.61; 95% CI, 1.36 9.61; P=0.010). Propeptide region variants were associated with earlier MVA and end stage heart failure (ESHF) than extracellular domain variants (log rank P=0.001 and 0.028, respectively). Neither nonsense mediated decay nor splice site involvement was associated with outcomes among truncating variant carriers. Multiple truncating variants were associated with earlier diagnosis than multiple missense variants (HR, 3.85; 95% CI, 1.44 10.29; P=0.007). CONCLUSIONS: Overall outcomes were comparable between missense and truncating variant carriers. In single variant carriers, EA domain missense variants were associated with milder RV remodeling, whereas cleavage site and propeptide region missense variants were associated with higher MVA risk. Propeptide region missense variants were also associated with poorer ESHF free survival. In multiple variant carriers, truncating variants were associated with earlier diagnosis. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
   },
   {
    "id": "cn.physio.vwf-multimer-processing.adamts13-cleavage",

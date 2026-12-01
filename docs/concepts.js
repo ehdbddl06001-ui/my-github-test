@@ -19858,7 +19858,9 @@ window.MEDKOS_CONCEPTS = {
     "branches": []
    }
   ],
-  "questions": [],
+  "questions": [
+   "kmle-2026-2069"
+  ],
   "hasErrors": false
  },
  "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis": {
