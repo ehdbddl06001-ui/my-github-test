@@ -916,8 +916,29 @@
    "date": "2026-11-30",
    "device": "pc-haprn5",
    "note": ""
+  },
+  "imaging-2026-0859": {
+   "id": "imaging-2026-0859",
+   "exam": "imaging",
+   "subject": "호흡기",
+   "step": "",
+   "type": "호흡기 — 갑자기 쓰러졌다가 깬 중년 남성의 CT 폐동맥조영",
+   "style": "kmle_style",
+   "modality": "CT",
+   "question": "가장 적절한 치료는?",
+   "chosen": 1,
+   "chosenText": "수술적 폐색전 제거술",
+   "answer": 4,
+   "answerText": "저분자량 헤파린 투여와 집중 감시",
+   "coreNote": "",
+   "differ": "",
+   "decision": "CT 의 안장 색전은 폐색전증을 확인할 뿐이고, 혈압이 정상이며 우심실 부담 지표가 있어 중간-고위험이다. 일차 치료는 항응고와 집중 감시이며, 혈전용해는 혈압이 떨어질 때 쓴다.",
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261201T202832Z_일일영상_2026-12-02_16units_16q_a6f998df",
+   "date": "2026-12-02",
+   "device": "pc-6cgqx4",
+   "note": ""
   }
  },
  "removed": {},
- "updated": "2026-12-01T11:09:59.517Z"
+ "updated": "2026-12-02T02:24:08.269Z"
 }
