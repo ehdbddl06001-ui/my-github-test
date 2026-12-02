@@ -5,25 +5,25 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4524,
+  "total": 4542,
   "byType": {
+   "usmle": 312,
+   "paper": 1017,
    "kmle": 2048,
    "concept": 274,
-   "usmle": 300,
-   "paper": 1011,
    "imaging": 874,
    "ailab": 14,
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 379,
-   "Nephrology": 284,
-   "Infectious Disease": 258,
-   "Pediatrics": 245,
-   "Obstetrics & Gynecology": 183,
-   "Psychiatry": 158,
-   "Neurology": 156,
-   "Pathology": 155,
+   "Cardiology": 380,
+   "Nephrology": 285,
+   "Infectious Disease": 259,
+   "Pediatrics": 247,
+   "Obstetrics & Gynecology": 184,
+   "Psychiatry": 159,
+   "Neurology": 157,
+   "Pathology": 157,
    "Rheumatology": 155,
    "순환기": 152,
    "Orthopedics": 142,
@@ -32,16 +32,16 @@ window.MEDKOS_INDEX = {
    "General Surgery": 135,
    "Gastroenterology": 133,
    "Pulmonology": 133,
+   "Surgery": 133,
    "Dermatology": 132,
    "Ophthalmology": 132,
-   "Surgery": 132,
    "Hematology": 129,
-   "Laboratory Medicine": 106,
+   "Laboratory Medicine": 107,
    "산부인과": 103,
    "호흡기": 55,
    "소화기": 52,
    "소아과": 45,
-   "Physiology": 42,
+   "Physiology": 43,
    "감염": 39,
    "응급·중환자": 39,
    "혈액·종양": 39,
@@ -50,15 +50,15 @@ window.MEDKOS_INDEX = {
    "신경": 37,
    "병리·조직학": 34,
    "외과": 34,
+   "Pharmacology": 32,
    "피부과": 32,
-   "Pharmacology": 31,
    "예방의학·역학": 28,
-   "Biochemistry": 26,
-   "Microbiology": 25,
-   "Immunology": 24,
+   "Biochemistry": 27,
+   "Microbiology": 26,
+   "Immunology": 25,
    "근골격·류마티스": 23,
+   "Internal Medicine": 21,
    "약리": 21,
-   "Internal Medicine": 20,
    "정신과": 20,
    "안과": 17,
    "이비인후과": 15,
@@ -82,13 +82,343 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3205,
-   "medium": 1315,
+   "high": 3216,
+   "medium": 1322,
    "low": 4
   },
-  "tagCount": 5157
+  "tagCount": 5171
  },
  "docs": [
+  {
+   "id": "usmle-2026-0325",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Psychiatry",
+   "subtopic": "Daily Breast Self-Checks, Hours of Online Searching and Three Specialist Visits in Eight Months in a 38-Year-Old Woman With Only Occasional Mild Bloating",
+   "tags": [
+    "illness-anxiety-disorder",
+    "somatic-symptom-disorder",
+    "health-anxiety",
+    "dsm-5-tr"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 463장 Psychiatric Disorders; American Psychiatric Association. Diagnostic and Statistical Manual of Mental Disorders, 5th ed, Text Revision (DSM-5-TR). 2022.)",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/usmle/usmle-2026-0325.md",
+   "snippet": "A 38 year old woman comes to the physician requesting a CT scan of her abdomen because she is convinced that she has ovarian cancer. For the past 8 months, she has examined her breasts and abdomen every morning, spends 2 to 3 hours daily re",
+   "text": "Psychiatry Daily Breast Self-Checks, Hours of Online Searching and Three Specialist Visits in Eight Months in a 38-Year-Old Woman With Only Occasional Mild Bloating illness-anxiety-disorder somatic-symptom-disorder health-anxiety dsm-5-tr USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 463장 Psychiatric Disorders; American Psychiatric Association. Diagnostic and Statistical Manual of Mental Disorders, 5th ed, Text Revision (DSM-5-TR). 2022.) A 38 year old woman comes to the physician requesting a CT scan of her abdomen because she is convinced that she has ovarian cancer. For the past 8 months, she has examined her breasts and abdomen every morning, spends 2 to 3 hours daily reading about cancer online, and has seen a gynecologist, a gastroenterologist, and a breast surgeon. Her only physical symptom is occasional mild bloating after meals, which does not interfere with her activities. Mammography 3 months ago, colonoscopy 2 months ago, and pelvic ultrasonography 1 month ago showed no abnormalities; she felt reassured for a few days after each test. Her concerns began after a coworker died of ovarian cancer. She works full time as an accountant and does not have excessive worries about her finances, family, or work. She has not had depressed mood, panic attacks, or intrusive thoughts unrelated to her health. She has no history of medical illness and takes no medications. Her vital signs are shown. Physical examination, including abdominal and pelvic examinations, shows no abnormalities. Laboratory results are shown. Which of the following is the most likely diagnosis? A. Generalized anxiety disorder B. Illness anxiety disorder C. Somatic symptom disorder D. Factitious disorder E. Functional neurological symptom disorder 6개월 넘게 심각한 병(난소암)에 걸렸다는 생각에 사로잡혀 매일 몸을 확인하고 검색하며 진료를 찾고, 정상 결과에도 잠깐만 안심한다. 신체 증상은 가벼운 더부룩함뿐이고 일상을 방해하지 않는다 — 증상이 거의 없이 병에 대한 걱정이 중심인 질병불안장애다. 괴로운 신체 증상 자체에 지나치게 매달리는 신체증상장애, 여러 영역의 걱정인 범불안장애와 다르다."
+  },
+  {
+   "id": "usmle-2026-0324",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Obstetrics & Gynecology",
+   "subtopic": "Spotting and Mild Left-Sided Cramping Six Weeks After Her Last Period in a 29-Year-Old Woman Whose hCG Has Barely Risen Over Two Days",
+   "tags": [
+    "ectopic-pregnancy",
+    "methotrexate",
+    "tubal-pregnancy",
+    "medical-management"
+   ],
+   "source": "USMLE-style / MedKOS (American College of Obstetricians and Gynecologists. ACOG Practice Bulletin No. 193: Tubal ectopic pregnancy. Obstet Gynecol. 2018;131:e91-e103. PMID 29470343)",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/usmle/usmle-2026-0324.md",
+   "snippet": "A 29 year old woman, gravida 2, para 1, comes to the physician because of light vaginal spotting and mild left lower abdominal cramping for 2 days. Her last menstrual period was 6 weeks ago. Two days ago, she had a positive home pregnancy t",
+   "text": "Obstetrics & Gynecology Spotting and Mild Left-Sided Cramping Six Weeks After Her Last Period in a 29-Year-Old Woman Whose hCG Has Barely Risen Over Two Days ectopic-pregnancy methotrexate tubal-pregnancy medical-management USMLE-style / MedKOS (American College of Obstetricians and Gynecologists. ACOG Practice Bulletin No. 193: Tubal ectopic pregnancy. Obstet Gynecol. 2018;131:e91-e103. PMID 29470343) A 29 year old woman, gravida 2, para 1, comes to the physician because of light vaginal spotting and mild left lower abdominal cramping for 2 days. Her last menstrual period was 6 weeks ago. Two days ago, she had a positive home pregnancy test, and her serum β hCG concentration was measured. She has no history of pelvic surgery but was treated for chlamydial cervicitis 4 years ago. She is not breastfeeding and takes no medications. She wishes to have more children, lives 10 minutes from the hospital, and can return for follow up visits. Her vital signs are shown. The abdomen is soft, with mild left lower quadrant tenderness and no rebound. Pelvic examination shows a closed cervical os, a small amount of blood in the vault, and mild left adnexal tenderness without cervical motion tenderness. Laboratory results are shown. Transvaginal ultrasonography shows an empty uterus with a thin endometrium and a 2.2 cm left adnexal mass separate from the ovary without fetal cardiac activity; there is no free fluid in the pelvis. Which of the following is the most appropriate next step in management? A. Laparoscopic salpingectomy B. Dilation and curettage C. Intramuscular methotrexate D. Repeat β hCG measurement in 48 hours E. Intramuscular Rh immune globulin 자궁 안이 비어 있고 난소와 떨어진 2.2 cm 부속기 종괴가 있으며 β hCG 가 48시간에 10 % 정도만 올랐다 — 난관 임신이다. 활력징후가 안정되고 복강 내 액체가 없어 파열되지 않았다. β hCG 1,600(< 5,000) · 태아 심박 없음 · 종괴 3.5 cm 미만 · 혈구 · 간 · 신기능 정상 · 추적 가능 · 수유하지 않음 — methotrexate 근육 주사의 조건을 모두 갖췄다. 수술은 불안정 · 파열 · 약물 금기일 때다."
+  },
+  {
+   "id": "usmle-2026-0323",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Pediatrics",
+   "subtopic": "A Limp and Right Groin Pain Since Waking Up in a 5-Year-Old Boy Who Had a Runny Nose and Cough Ten Days Ago",
+   "tags": [
+    "transient-synovitis",
+    "septic-arthritis",
+    "kocher-criteria",
+    "limping-child"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 135장 Infectious Arthritis; Kocher MS, Zurakowski D, Kasser JR. Differentiating between septic arthritis and transient synovitis of the hip in children: an evidence-based clinical prediction algorithm. J Bone Joint Surg Am. 1999;81:1662-1670. PMID 10608376)",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/usmle/usmle-2026-0323.md",
+   "snippet": "A 5 year old boy is brought to the physician because of a limp and right groin pain since he woke up this morning. He has not had any known injury. Ten days ago, he had a runny nose and cough that resolved without treatment. He has not had ",
+   "text": "Pediatrics A Limp and Right Groin Pain Since Waking Up in a 5-Year-Old Boy Who Had a Runny Nose and Cough Ten Days Ago transient-synovitis septic-arthritis kocher-criteria limping-child USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 135장 Infectious Arthritis; Kocher MS, Zurakowski D, Kasser JR. Differentiating between septic arthritis and transient synovitis of the hip in children: an evidence-based clinical prediction algorithm. J Bone Joint Surg Am. 1999;81:1662-1670. PMID 10608376) A 5 year old boy is brought to the physician because of a limp and right groin pain since he woke up this morning. He has not had any known injury. Ten days ago, he had a runny nose and cough that resolved without treatment. He has not had fever, rash, or pain in other joints. He has met all developmental milestones, and his immunizations are up to date. He is at the 50th percentile for height and weight. His vital signs are shown. He appears well and is playing with toys in the examination room. He walks with an antalgic gait but bears weight on the right leg. He holds the right hip in slight flexion and external rotation; there is mild pain at the extremes of internal rotation and abduction. There is no warmth, swelling, or tenderness of the thigh or knee. Laboratory results are shown. X rays of the pelvis show symmetric, normal appearing femoral heads and physes. Ultrasonography shows a small right hip effusion. Which of the following is the most likely diagnosis? A. Septic arthritis of the hip B. Legg Calvé Perthes disease C. Slipped capital femoral epiphysis D. Transient synovitis E. Juvenile idiopathic arthritis 바이러스 감염 10일 뒤 아침에 갑자기 생긴 파행 · 사타구니 통증에 소량 관절 삼출이 있다. 열이 없고 체중을 싣고 백혈구 · ESR · CRP 가 정상이라 화농성 관절염의 위험 인자(Kocher 기준)가 하나도 없다. 하루 된 급성 경과와 정상 대퇴골두 · 골단은 Legg Calvé Perthes 병 · 대퇴골두 골단 분리증과 맞지 않는다 — 일과성 활막염이다."
+  },
+  {
+   "id": "usmle-2026-0322",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Neurology",
+   "subtopic": "Tingling Feet, Then Legs Too Weak to Climb Stairs Over Five Days, Two Weeks After a Bout of Diarrhea in a 41-Year-Old Woman",
+   "tags": [
+    "guillain-barre-syndrome",
+    "aidp",
+    "intravenous-immunoglobulin",
+    "albuminocytologic-dissociation"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 458장 Guillain-Barré Syndrome and Other Immune-Mediated Neuropathies)",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/usmle/usmle-2026-0322.md",
+   "snippet": "A 41 year old woman comes to the emergency department because of progressive weakness for 5 days. It began with tingling in her toes and fingers, and her legs then became weak; since yesterday, she has been unable to climb stairs or walk wi",
+   "text": "Neurology Tingling Feet, Then Legs Too Weak to Climb Stairs Over Five Days, Two Weeks After a Bout of Diarrhea in a 41-Year-Old Woman guillain-barre-syndrome aidp intravenous-immunoglobulin albuminocytologic-dissociation USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 458장 Guillain-Barré Syndrome and Other Immune-Mediated Neuropathies) A 41 year old woman comes to the emergency department because of progressive weakness for 5 days. It began with tingling in her toes and fingers, and her legs then became weak; since yesterday, she has been unable to climb stairs or walk without holding onto someone. Two weeks ago, she had 3 days of watery diarrhea that resolved without treatment. She has no double vision, drooping eyelids, or difficulty swallowing, and she has no back pain or urinary retention. She takes no medications and has not eaten home canned foods. Her vital signs are shown. Muscle strength is 3/5 in the hip flexors and knee extensors, 4/5 in the ankle dorsiflexors, and 4+/5 in the upper extremities. Deep tendon reflexes are absent throughout. Sensation to vibration is mildly decreased in the toes. Pupils and extraocular movements are normal, and there is no facial weakness. There is no sensory level. Repeated hand grip testing does not produce worsening weakness. Laboratory results are shown. MRI of the spine shows no abnormalities. Which of the following is the most appropriate treatment? A. Intravenous immune globulin B. Intravenous methylprednisolone C. Oral pyridostigmine D. Botulinum antitoxin E. Intravenous rituximab 설사 2주 뒤 손발 저림에 이어 오르는 대칭 근력 약화 · 반사 소실, 뇌척수액 단백 98 에 세포 2 — 단백 세포 해리, 신경전도 탈수초 소견 — Guillain Barré 증후군(AIDP)이다. 도움 없이 걷지 못하므로 면역 치료 대상이고, 발병 4주 안에 IVIG 또는 혈장 교환을 한다. 당질코르티코이드는 효과가 없다. 지금 FVC 가 유지되지만 호흡 기능은 계속 감시한다."
+  },
+  {
+   "id": "usmle-2026-0321",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Surgery",
+   "subtopic": "A Tense, Drum-Like Belly and No Flatus for Two Days After Hip Fracture Repair in a 78-Year-Old Man Whose Distension Has Not Eased With Two Days of Tube Decompression",
+   "tags": [
+    "acute-colonic-pseudo-obstruction",
+    "ogilvie-syndrome",
+    "neostigmine",
+    "postoperative-ileus"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 341장 Acute Intestinal Obstruction)",
+   "confidence": "medium",
+   "date": "2026-12-03",
+   "path": "content/usmle/usmle-2026-0321.md",
+   "snippet": "A 78 year old man has progressive abdominal distension on the fourth day after hemiarthroplasty for a femoral neck fracture. He has not passed flatus or stool for 2 days and reports mild abdominal discomfort but no severe pain. Two days ago",
+   "text": "Surgery A Tense, Drum-Like Belly and No Flatus for Two Days After Hip Fracture Repair in a 78-Year-Old Man Whose Distension Has Not Eased With Two Days of Tube Decompression acute-colonic-pseudo-obstruction ogilvie-syndrome neostigmine postoperative-ileus USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 341장 Acute Intestinal Obstruction) A 78 year old man has progressive abdominal distension on the fourth day after hemiarthroplasty for a femoral neck fracture. He has not passed flatus or stool for 2 days and reports mild abdominal discomfort but no severe pain. Two days ago, his oxycodone was discontinued, a nasogastric tube and a rectal tube were placed, he was made nil by mouth, and he was encouraged to change position frequently; his distension has not improved. He has hypertension treated with amlodipine. He has no history of asthma or heart disease. His vital signs are shown. The abdomen is markedly distended and tympanic, with mild diffuse tenderness and no guarding or rebound. Bowel sounds are hypoactive. Rectal examination shows an empty rectum. Laboratory results are shown. An ECG shows normal sinus rhythm. Abdominal x ray shows diffuse dilation of the colon from the cecum to the descending colon; the cecal diameter is 11 cm, and it was 9 cm 2 days ago. CT scan of the abdomen with contrast shows no mechanical obstruction, pneumatosis, or free air. Which of the following is the most appropriate next step in management? A. Colonoscopic decompression B. Exploratory laparotomy C. Oral polyethylene glycol lavage D. Observation for another 72 hours E. Intravenous neostigmine 수술 뒤 기계적 폐쇄 없이 맹장부터 하행결장까지 늘어난 급성 결장 가성폐쇄(Ogilvie 증후군)다. 48시간의 보존 치료(감압관 · 금식 · 마약성 진통제 중단 · 전해질 교정)에도 맹장이 9 → 11 cm 로 커졌고 허혈 · 천공 징후는 없다. 다음은 약물 감압 — IV neostigmine(심장 감시 · atropine 준비)이고, 서맥 · 기관지 천식 · 기계적 폐쇄 · 신부전 같은 금기가 없다. 대장내시경 감압은 neostigmine 이 실패하거나 금기일 때다."
+  },
+  {
+   "id": "usmle-2026-0320",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Internal Medicine",
+   "subtopic": "Lightheaded Spells and a Pulse of 42 Three Weeks After a Hiking Trip and an Expanding Red Patch on the Thigh in a 32-Year-Old Man From Connecticut Whose Tracing Is Shown",
+   "tags": [
+    "lyme-carditis",
+    "complete-heart-block",
+    "borrelia-burgdorferi",
+    "ecg"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 191장 Lyme Borreliosis; Harrison's Principles of Internal Medicine, 22e. 252장 The Bradyarrhythmias: Disorders of the Atrioventricular Node; Lantos PM, Rumbaugh J, Bockenstedt LK, et al. Clinical practice guidelines by the Infectious Diseases Society of America (IDSA), American Academy of Neurology (AAN), and American College of Rheumatology (ACR): 2020 guidelines for the prevention, diagnosis, and treatment of Lyme disease. Clin Infect Dis. 2021;72:e1-e48. PMID 33417672)",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/usmle/usmle-2026-0320.md",
+   "snippet": "A 32 year old man from Connecticut comes to the emergency department in July because of a 3 day history of fatigue and three episodes of lightheadedness while standing. He has not lost consciousness. Three weeks ago, he went hiking and camp",
+   "text": "Internal Medicine Lightheaded Spells and a Pulse of 42 Three Weeks After a Hiking Trip and an Expanding Red Patch on the Thigh in a 32-Year-Old Man From Connecticut Whose Tracing Is Shown lyme-carditis complete-heart-block borrelia-burgdorferi ecg USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 191장 Lyme Borreliosis; Harrison's Principles of Internal Medicine, 22e. 252장 The Bradyarrhythmias: Disorders of the Atrioventricular Node; Lantos PM, Rumbaugh J, Bockenstedt LK, et al. Clinical practice guidelines by the Infectious Diseases Society of America (IDSA), American Academy of Neurology (AAN), and American College of Rheumatology (ACR): 2020 guidelines for the prevention, diagnosis, and treatment of Lyme disease. Clin Infect Dis. 2021;72:e1-e48. PMID 33417672) A 32 year old man from Connecticut comes to the emergency department in July because of a 3 day history of fatigue and three episodes of lightheadedness while standing. He has not lost consciousness. Three weeks ago, he went hiking and camping in the woods; a few days later, he noticed a red patch on his left thigh that expanded to about 12 cm with central clearing and resolved without treatment. He has had mild knee and shoulder aches since then. He has no history of heart disease, and he takes no medications. He does not use illicit drugs. His vital signs are shown. He appears tired. Cardiac examination shows a regular, slow rhythm and no murmurs. The lungs are clear. There is no edema. Neurologic examination shows no abnormalities, including the facial nerves. Laboratory results are shown. An ECG is shown. He is admitted to a monitored bed, and transcutaneous pacing pads are placed. Which of the following is the most appropriate treatment? A. Oral doxycycline B. Intravenous ceftriaxone C. Permanent pacemaker implantation D. Intravenous atropine E. Oral azithromycin 여름 Connecticut 의 숲 산행 뒤 중심부가 맑아지는 퍼지는 홍반 · 관절통 · Lyme 혈청 양성 — 파종된 Lyme 병이다. 심전도는 P 파와 QRS 가 따로 노는 완전 방실차단이고 어지럼이 있다 — 입원이 필요한 Lyme 심장염이다. 고도 방실차단의 Lyme 심장염은 IV ceftriaxone 으로 시작하고(필요하면 임시 박동), 차단은 대개 며칠~몇 주에 풀리므로 영구 심장박동기를 서두르지 않는다."
+  },
+  {
+   "id": "usmle-2026-0319",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Physiology",
+   "subtopic": "Seven Liters of Ice Water a Day and Getting Up Four Times a Night Since a Motorcycle Crash Two Months Ago in a 34-Year-Old Woman",
+   "tags": [
+    "diabetes-insipidus",
+    "water-deprivation-test",
+    "vasopressin",
+    "polyuria"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 393장 Disorders of the Neurohypophysis; Harrison's Principles of Internal Medicine, 22e. 56장 Fluid and Electrolyte Disturbances)",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/usmle/usmle-2026-0319.md",
+   "snippet": "A 34 year old woman comes to the physician because of excessive thirst and frequent urination for 2 months. She drinks about 7 L of fluid daily, preferably ice cold water, and wakes up four times nightly to urinate. Two months ago, she was ",
+   "text": "Physiology Seven Liters of Ice Water a Day and Getting Up Four Times a Night Since a Motorcycle Crash Two Months Ago in a 34-Year-Old Woman diabetes-insipidus water-deprivation-test vasopressin polyuria USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 393장 Disorders of the Neurohypophysis; Harrison's Principles of Internal Medicine, 22e. 56장 Fluid and Electrolyte Disturbances) A 34 year old woman comes to the physician because of excessive thirst and frequent urination for 2 months. She drinks about 7 L of fluid daily, preferably ice cold water, and wakes up four times nightly to urinate. Two months ago, she was hospitalized for 5 days after a motorcycle collision in which she sustained a skull base fracture; she did not require surgery. She has no history of psychiatric illness. She takes no medications and has never taken lithium. Her weight is stable. Her vital signs are shown. Mucous membranes are slightly dry. Visual fields are full to confrontation. Neurologic examination shows no focal findings. Laboratory results, including a water deprivation test, are shown. Which of the following is the most likely diagnosis? A. Central diabetes insipidus B. Nephrogenic diabetes insipidus C. Primary polydipsia D. Osmotic diuresis E. Cerebral salt wasting 묽은 소변(90 mOsm/kg)을 많이 보면서 혈청 Na · 삼투압이 정상 상한을 넘는다 — 물을 먼저 잃는 물 이뇨다. 물 제한으로 혈청 삼투압이 306 까지 올라도 소변이 농축되지 않아 요붕증이고, desmopressin 뒤 소변 삼투압이 105 → 470 으로 50 % 넘게 올라 콩팥은 vasopressin 에 반응한다 — 두개 기저부 골절 뒤의 중추성 요붕증이다."
+  },
+  {
+   "id": "usmle-2026-0318",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Pathology",
+   "subtopic": "A Week of Coughing Up Blood, Then Dark Urine and a Creatinine of 3.4 in a 24-Year-Old House Painter Who Smokes",
+   "tags": [
+    "anti-gbm-disease",
+    "pulmonary-renal-syndrome",
+    "rapidly-progressive-glomerulonephritis",
+    "immunofluorescence"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 326장 Glomerular Diseases; Kidney Disease: Improving Global Outcomes (KDIGO) Glomerular Diseases Work Group. KDIGO 2021 Clinical Practice Guideline for the Management of Glomerular Diseases. Kidney Int. 2021;100(4S):S1-S276. PMID 34556256)",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/usmle/usmle-2026-0318.md",
+   "snippet": "A 24 year old man comes to the emergency department because of a 1 week history of coughing up blood streaked sputum and a 3 day history of dark urine and decreased urine output. He works as a house painter and has smoked one pack of cigare",
+   "text": "Pathology A Week of Coughing Up Blood, Then Dark Urine and a Creatinine of 3.4 in a 24-Year-Old House Painter Who Smokes anti-gbm-disease pulmonary-renal-syndrome rapidly-progressive-glomerulonephritis immunofluorescence USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 326장 Glomerular Diseases; Kidney Disease: Improving Global Outcomes (KDIGO) Glomerular Diseases Work Group. KDIGO 2021 Clinical Practice Guideline for the Management of Glomerular Diseases. Kidney Int. 2021;100(4S):S1-S276. PMID 34556256) A 24 year old man comes to the emergency department because of a 1 week history of coughing up blood streaked sputum and a 3 day history of dark urine and decreased urine output. He works as a house painter and has smoked one pack of cigarettes daily for 6 years. He has not had a sore throat, skin infection, sinus symptoms, nosebleeds, joint pain, or rash. A physical examination for employment 6 months ago was normal, and his serum creatinine concentration was 0.9 mg/dL at that time. He takes no medications. His vital signs are shown. Inspiratory crackles are heard over both lung fields. There is no edema. The skin and joints show no abnormalities. Laboratory results are shown. A chest x ray shows bilateral patchy alveolar opacities. A kidney biopsy is most likely to show which of the following on immunofluorescence microscopy? A. Granular subepithelial IgG and C3 deposits B. Mesangial IgA deposits C. Crescents with scant or no immune deposits D. Subendothelial immune complex deposits E. Linear IgG along the basement membrane 객혈 · 양측 폐포 음영에 RBC 원주 · 빠른 creatinine 상승 — 폐 신장 증후군이다. 보체 C3 · C4 가 정상이고 ANA · ASO 가 정상이라 면역복합체 사구체신염(루푸스 · 연쇄상구균 감염 뒤)의 가능성이 낮고, ANCA 가 음성이라 소수면역 혈관염보다 항 GBM 병이 가장 그럴듯하다. 흡연 · 탄화수소 용제 노출은 폐포 기저막을 드러내 폐출혈을 부르는 인자다. 면역형광에서는 GBM 을 따라 선 모양 IgG 가 보인다."
+  },
+  {
+   "id": "usmle-2026-0317",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Microbiology",
+   "subtopic": "High Fever, Watery Diarrhea, a Sodium of 128 and a Right Lower Lobe Consolidation Five Days After a Hotel Stay With a Hot Tub in a 62-Year-Old Smoker",
+   "tags": [
+    "legionella-pneumophila",
+    "atypical-pneumonia",
+    "urinary-antigen",
+    "community-acquired-pneumonia"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 164장 Legionella Infections; Harrison's Principles of Internal Medicine, 22e. 131장 Pneumonia; Metlay JP, Waterer GW, Long AC, et al. Diagnosis and treatment of adults with community-acquired pneumonia. An official clinical practice guideline of the American Thoracic Society and Infectious Diseases Society of America. Am J Respir Crit Care Med. 2019;200:e45-e67. PMID 31573350)",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/usmle/usmle-2026-0317.md",
+   "snippet": "A 62 year old man is brought to the emergency department in August because of a 3 day history of fever, a nonproductive cough that has become productive of small amounts of sputum, and four or five watery stools daily. His wife says that he",
+   "text": "Microbiology High Fever, Watery Diarrhea, a Sodium of 128 and a Right Lower Lobe Consolidation Five Days After a Hotel Stay With a Hot Tub in a 62-Year-Old Smoker legionella-pneumophila atypical-pneumonia urinary-antigen community-acquired-pneumonia USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 164장 Legionella Infections; Harrison's Principles of Internal Medicine, 22e. 131장 Pneumonia; Metlay JP, Waterer GW, Long AC, et al. Diagnosis and treatment of adults with community-acquired pneumonia. An official clinical practice guideline of the American Thoracic Society and Infectious Diseases Society of America. Am J Respir Crit Care Med. 2019;200:e45-e67. PMID 31573350) A 62 year old man is brought to the emergency department in August because of a 3 day history of fever, a nonproductive cough that has become productive of small amounts of sputum, and four or five watery stools daily. His wife says that he has been intermittently confused since this morning. Five days before the onset of symptoms, he returned from a 4 night conference at a hotel, where he used the hot tub daily. He has type 2 diabetes mellitus treated with metformin and has smoked one pack of cigarettes daily for 40 years. His vital signs are shown. He is oriented to person only. Crackles are heard over the right lower lung field. The abdomen is soft and nontender. Laboratory results are shown. A chest x ray shows consolidation of the right lower lobe. A Gram stain of sputum shows many neutrophils and no organisms. Which of the following is the most appropriate test to identify the cause of this patient's illness? A. Sputum culture on sheep blood agar B. Urine antigen test C. Cold agglutinin titer D. Sputum acid fast bacilli smear E. Nasopharyngeal influenza PCR 고열 · 설사 · 혼돈 · 저나트륨혈증 · 아미노전이효소 상승 · 대엽 경화에, 호텔 온수 욕조 노출 뒤 발병했다 — Legionella pneumophila 폐렴이다. 가래에 호중구는 많은데 그람 염색에 균이 보이지 않는 것은 그람 염색이 잘 안 되고 일반 배지에서 자라지 않는 세포 내 균이기 때문이다. 빠르고 쉽게 확인하는 검사는 소변 항원 검사(혈청군 1)다."
+  },
+  {
+   "id": "usmle-2026-0316",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Biochemistry",
+   "subtopic": "Poor Feeding, Fast Breathing and Growing Sleepiness on the Third Day of Life in a Term Boy Whose Maternal Uncle Died in Infancy",
+   "tags": [
+    "urea-cycle-disorder",
+    "hyperammonemia",
+    "orotic-aciduria",
+    "x-linked-inheritance"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 431장 Inherited Disorders of Amino Acid Metabolism in Adults)",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/usmle/usmle-2026-0316.md",
+   "snippet": "A 3 day old boy is brought to the emergency department because of poor feeding, vomiting, and increasing sleepiness for 12 hours. He was born at term after an uncomplicated pregnancy and vaginal delivery, and he fed well with formula for th",
+   "text": "Biochemistry Poor Feeding, Fast Breathing and Growing Sleepiness on the Third Day of Life in a Term Boy Whose Maternal Uncle Died in Infancy urea-cycle-disorder hyperammonemia orotic-aciduria x-linked-inheritance USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 431장 Inherited Disorders of Amino Acid Metabolism in Adults) A 3 day old boy is brought to the emergency department because of poor feeding, vomiting, and increasing sleepiness for 12 hours. He was born at term after an uncomplicated pregnancy and vaginal delivery, and he fed well with formula for the first 36 hours. His mother's brother died at 1 week of age of an unknown cause. His vital signs are shown. He is lethargic and responds only to painful stimuli. His breathing is rapid and deep. He has generalized hypotonia. The anterior fontanelle is flat. There is no hepatomegaly. There are no dysmorphic features. A blood culture is obtained. Laboratory results are shown. A deficiency of which of the following enzymes is the most likely cause of this patient's condition? A. Carbamoyl phosphate synthetase I B. Argininosuccinate synthetase C. Propionyl CoA carboxylase D. Ornithine transcarbamylase E. Argininosuccinate lyase 생후 이틀째 단백질 섭취가 늘면서 고암모니아혈증 · 호흡성 알칼리증이 왔고 대사성 산증 · 케톤이 없다 — 유기산혈증이 아니라 요소회로 결함이다. citrulline 이 없어 citrulline 생성 전 단계(CPS I 또는 OTC)의 결함이고, 소변 orotic acid 가 크게 늘어 쌓인 carbamoyl phosphate 가 피리미딘 합성으로 넘어간 OTC 결핍이다. 외삼촌의 신생아 사망은 X 연관 유전과 맞는다."
+  },
+  {
+   "id": "usmle-2026-0315",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Immunology",
+   "subtopic": "Hives, Wheezing and a Blood Pressure of 78/40 Within Minutes of a First Red Cell Transfusion in a 31-Year-Old With Frequent Sinus Infections and Celiac Disease",
+   "tags": [
+    "selective-iga-deficiency",
+    "anaphylactic-transfusion-reaction",
+    "anti-iga-antibodies",
+    "primary-immunodeficiency"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 362장 Primary Immune Deficiency Diseases; Harrison's Principles of Internal Medicine, 22e. 118장 Transfusion Therapy and Biology)",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/usmle/usmle-2026-0315.md",
+   "snippet": "A 31 year old man is receiving his first transfusion of packed red blood cells after a femur fracture repair with substantial blood loss. Five minutes after the transfusion is started, he reports itching, chest tightness, and difficulty bre",
+   "text": "Immunology Hives, Wheezing and a Blood Pressure of 78/40 Within Minutes of a First Red Cell Transfusion in a 31-Year-Old With Frequent Sinus Infections and Celiac Disease selective-iga-deficiency anaphylactic-transfusion-reaction anti-iga-antibodies primary-immunodeficiency USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 362장 Primary Immune Deficiency Diseases; Harrison's Principles of Internal Medicine, 22e. 118장 Transfusion Therapy and Biology) A 31 year old man is receiving his first transfusion of packed red blood cells after a femur fracture repair with substantial blood loss. Five minutes after the transfusion is started, he reports itching, chest tightness, and difficulty breathing. He has had sinus infections three or four times a year since childhood, each treated with oral antibiotics as an outpatient, and an episode of giardiasis 2 years ago. He has celiac disease controlled with a gluten free diet. He has never been hospitalized for an infection. He takes no medications. His vital signs are shown. There are raised, erythematous wheals over the trunk and swelling of the lips. Diffuse expiratory wheezes are heard bilaterally; there are no crackles. He has no flank pain, and his urine is clear. The transfusion is stopped. Laboratory results are shown. Which of the following is most likely to be found on further evaluation of this patient? A. Undetectable serum IgA with normal IgG B. Antibodies against donor leukocyte antigens C. Low serum C1 esterase inhibitor concentration D. Recipient anti A antibodies bound to donor cells E. Absent B cells in peripheral blood 수혈 시작 몇 분 만에 두드러기 · 입술 부종 · 쌕쌕거림 · 저혈압이 왔고 열 · 옆구리 통증 · 혈뇨가 없다 — 아나필락시스성 수혈 반응이다. 어릴 때부터 가벼운 굴염 · giardiasis · celiac disease 가 있어 선택적 IgA 결핍이 가장 그럴듯하다. IgA 가 없는 환자는 항 IgA 항체를 만들 수 있고, 첫 수혈의 혈장에 섞인 IgA 에 반응한다."
+  },
+  {
+   "id": "usmle-2026-0314",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Pharmacology",
+   "subtopic": "Coarse Tremor, Diarrhea and an Unsteady Walk Four Weeks After a New Blood Pressure Pill in a 46-Year-Old Woman on Long-Term Mood Stabilizer Therapy",
+   "tags": [
+    "lithium",
+    "thiazide-diuretic",
+    "drug-interaction",
+    "renal-tubular-reabsorption"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 463장 Psychiatric Disorders; Katzung BG, Vanderah TW, eds. Basic & Clinical Pharmacology, 14th ed. McGraw Hill.)",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/usmle/usmle-2026-0314.md",
+   "snippet": "A 46 year old woman comes to the physician because of a 5 day history of shaking hands, nausea, loose stools, and unsteadiness when walking. Her husband says that she has seemed slightly confused for the past 2 days. She has bipolar I disor",
+   "text": "Pharmacology Coarse Tremor, Diarrhea and an Unsteady Walk Four Weeks After a New Blood Pressure Pill in a 46-Year-Old Woman on Long-Term Mood Stabilizer Therapy lithium thiazide-diuretic drug-interaction renal-tubular-reabsorption USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 463장 Psychiatric Disorders; Katzung BG, Vanderah TW, eds. Basic & Clinical Pharmacology, 14th ed. McGraw Hill.) A 46 year old woman comes to the physician because of a 5 day history of shaking hands, nausea, loose stools, and unsteadiness when walking. Her husband says that she has seemed slightly confused for the past 2 days. She has bipolar I disorder that has been well controlled with lithium for 6 years; her serum lithium concentration was 0.8 mEq/L 3 months ago, and she has not changed her dose. Four weeks ago, she began taking hydrochlorothiazide for hypertension. She takes no other medications, including over the counter analgesics. She has not had vomiting, fever, or decreased oral intake. Her vital signs are shown. She is oriented to person and place but not to date. There is a coarse tremor of both hands. Deep tendon reflexes are 3+ throughout. Her gait is wide based and unsteady. Mucous membranes are moist. Laboratory results are shown. Which of the following best explains the increase in this patient's serum lithium concentration? A. Inhibition of hepatic lithium metabolism B. Decreased glomerular filtration from afferent arteriolar constriction C. Increased proximal tubular lithium reabsorption D. Displacement of lithium from plasma protein binding E. Decreased glomerular filtration from efferent arteriolar dilation hydrochlorothiazide 시작 4주 뒤 거친 떨림 · 실조 · 혼돈과 혈청 lithium 2.1 mEq/L — 만성 lithium 중독이다. thiazide 는 원위세뇨관 Na Cl 공수송체를 막아 Na 를 잃게 하고, 줄어든 체액량을 보상하려고 근위세뇨관이 Na 를 더 재흡수할 때 lithium 이 Na 와 같은 길로 함께 재흡수된다. creatinine 이 정상이라 사구체 여과 감소(NSAID · ACE 억제제 기전)는 주된 설명이 아니다."
+  },
+  {
+   "id": "paper-2026-1017",
+   "type": "paper",
+   "unit": "",
+   "topic": "Pediatrics",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Journal of evaluation in clinical practice",
+   "confidence": "medium",
+   "date": "2026-12-02",
+   "path": "content/papers/2026/2026-12-02_paper-2026-1017_longitudinal_resource_utilisation_in_paediatric_otitis_media.md",
+   "snippet": "Title Longitudinal Resource Utilisation in Paediatric Otitis Media: 12 Month Results From a Pragmatic Trial Authors Nathanson Brian H, Martine Madeleine, Zambelli Weiner April Journal / DOI Journal of evaluation in clinical practice · DOI: ",
+   "text": "Pediatrics scraped pubmed PubMed / Journal of evaluation in clinical practice Title Longitudinal Resource Utilisation in Paediatric Otitis Media: 12 Month Results From a Pragmatic Trial Authors Nathanson Brian H, Martine Madeleine, Zambelli Weiner April Journal / DOI Journal of evaluation in clinical practice · DOI: 10.1111/jep.70699 · PMID: 43116509 https://pubmed.ncbi.nlm.nih.gov/43116509/ Abstract OBJECTIVES: To evaluate the care trajectory and resource utilisation of children with suspected otitis media (OM) diagnosed with either the standard of care otoscope (SOC) or optical coherence tomography (OCT) otoscope. STUDY DESIGN: Pragmatic, multicenter cluster randomised controlled trial. SETTING: Five frontline healthcare sites in the United States. METHODS: At the baseline visit (BV), patients presenting with suspected otitis media (OM) were evaluated by providers randomised to standard of care (SOC, conventional otoscopy) or intervention (OCT guided assessment). Demographic, clinical, and resource utilisation data were collected at the BV, site follow up visits, and reported outside visits at 6 months and through 12 months. RESULTS: A total of 300 patients were enroled (153 OCT, 147 SOC). Treatment patterns differed between study arms, with OCT patients significantly less likely to receive the most aggressive treatment option of antibiotics plus other treatments (\"Abx + Other\") compared to SOC (3.9% vs. 12.9%, p = 0.005). The Abx + Other treatment category had the most follow up visits among all patients and treatment categories (p < 0.001), while also incurring the most overall median [25th, 75th percentile] charges (Abx + Other = OCT: 555 [489, 657], SOC: 929 [306, 1389]; Abx Only = OCT: 418 [209, 565], SOC: 356 [250, 463]; WW Only = OCT: 301 [125, 458], SOC: 316 [209, 507]; Other = OCT: 568 [421, 700], SOC: 319 [263, 840]; No Treatment = OCT: 263 [231, 303], SOC: 394 [295, 462]). OCT was associated with a higher rate of patients with no unscheduled office visits (76.67% vs 58.73%, p = 0.034) among patients with an initial treatment plan of watchful waiting or no treatment. CONCLUSION: In OM, baseline treatment plans were associated with differences in resource utilisation and the total number of office visits over time. OCT use appears to better identify patients who would benefit from watchful waiting or no treatment. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1016",
+   "type": "paper",
+   "unit": "",
+   "topic": "Laboratory Medicine",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / International journal of women's dermatology",
+   "confidence": "medium",
+   "date": "2026-12-02",
+   "path": "content/papers/2026/2026-12-02_paper-2026-1016_closing_the_gap_in_dermatologic_care_for_afro_textured_hair_.md",
+   "snippet": "Title Closing the gap in dermatologic care for afro textured hair: education, equity, and collaboration Authors Sataray Rodriguez Alejandra, Oladinni Damilola, Jones Kaylahn, Delva Camile, Hassan Hafsa, Ezekwe Udokama, Jannu Sreshta, Eze Ak",
+   "text": "Laboratory Medicine scraped pubmed PubMed / International journal of women's dermatology Title Closing the gap in dermatologic care for afro textured hair: education, equity, and collaboration Authors Sataray Rodriguez Alejandra, Oladinni Damilola, Jones Kaylahn, Delva Camile, Hassan Hafsa, Ezekwe Udokama, Jannu Sreshta, Eze Akachukwu N Journal / DOI International journal of women's dermatology · DOI: 10.1097/JW9.0000000000000260 · PMID: 43121541 https://pubmed.ncbi.nlm.nih.gov/43121541/ Abstract BACKGROUND: Hair and scalp health are essential components of dermatologic care; however, individuals with afro textured hair experience persistent disparities in diagnosis, treatment, and overall care. These inequities are driven by systemic factors, including limited representation of afro textured hair in medical education, inadequate dermatology training, and gaps in culturally competent care. Patients frequently report discomfort and mistrust when seeking care from providers unfamiliar with cultural hair practices. OBJECTIVE: To examine the underlying causes of disparities in dermatologic care for afro textured hair and propose practical, systems level strategies to improve diagnosis, management, and patient outcomes. METHODS: A narrative review of the literature was conducted to evaluate disparities in hair and scalp care affecting individuals with afro textured hair. The review focused on common conditions, including traction alopecia, as well as educational gaps, provider knowledge deficits, and barriers to culturally competent care. Relevant initiatives aimed at improving training and interdisciplinary collaboration were also assessed. RESULTS: Dermatologists often report low confidence in managing hair disorders affecting afro textured hair, contributing to misdiagnosis, delayed diagnosis, and suboptimal treatment. Cultural hair practices and limited provider familiarity further exacerbate disparities, while insufficient collaboration between dermatologists and hairstylists restricts a comprehensive approach to care. Emerging initiatives, including The Black Hair Curriculum and The Stylists Training, Research, and Networking with Dermatologists Network, demonstrate the potential of culturally informed education and community partnerships to improve clinical competence and patient trust. LIMITATIONS: This study is limited by its narrative review design and lack of systematic methodology, which may introduce selection bias. CONCLUSION: Disparities in dermatologic care for afro textured hair reflect interconnected educational, clinical, and structural gaps. Addressing these inequities requires expansion of dermatology curricula, improved cultural competency, increased representation, and strengthened collaboration with community partners. Implementing these strategies may enhance diagnostic accuracy, improve patient provider relationships, and promote more equitable health outcomes. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1015",
+   "type": "paper",
+   "unit": "",
+   "topic": "Pathology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / ACG case reports journal",
+   "confidence": "medium",
+   "date": "2026-12-02",
+   "path": "content/papers/2026/2026-12-02_paper-2026-1015_relapsing_cytomegalovirus_enteritis_complicated_by_protein_l.md",
+   "snippet": "Title Relapsing Cytomegalovirus Enteritis Complicated by Protein Losing Enteropathy Following Embolic Mesenteric Ischemia Authors Hu Kai Yu, Hsueh Te Yao, Chang Wan Li, Cheng Tsu Yao, Tseng Ping Huei, Han Ming Lun Journal / DOI ACG case rep",
+   "text": "Pathology scraped pubmed PubMed / ACG case reports journal Title Relapsing Cytomegalovirus Enteritis Complicated by Protein Losing Enteropathy Following Embolic Mesenteric Ischemia Authors Hu Kai Yu, Hsueh Te Yao, Chang Wan Li, Cheng Tsu Yao, Tseng Ping Huei, Han Ming Lun Journal / DOI ACG case reports journal · DOI: 10.14309/crj.0000000000002410 · PMID: 43121518 https://pubmed.ncbi.nlm.nih.gov/43121518/ Abstract Cytomegalovirus (CMV) enteritis is uncommon in immunocompetent individuals and is typically regarded as a cause, rather than a consequence, of intestinal ischemia. We report a case of relapsing CMV enteritis complicated by protein losing enteropathy following mesenteric ischemia. Recurrent enteritis and severe hypoalbuminemia developed after resolution of mesenteric ischemia. Enteroscopy, histopathology, and elevated α1 antitrypsin clearance confirmed CMV enteritis with secondary protein losing enteropathy. Symptoms initially resolved under ganciclovir but relapsed 1 month later, requiring valganciclovir. This case highlights that clinicians should maintain high suspicion for CMV infection and secondary protein losing enteropathy under the circumstance of prolonged recovery from mesenteric ischemia. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1014",
+   "type": "paper",
+   "unit": "",
+   "topic": "Nephrology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Health science reports",
+   "confidence": "medium",
+   "date": "2026-12-02",
+   "path": "content/papers/2026/2026-12-02_paper-2026-1014_metformin_in_type_2_diabetes_during_covid_19_glycaemic_contr.md",
+   "snippet": "Title Metformin in Type 2 Diabetes During COVID 19: Glycaemic Control, Potential Renal Effect and Evidence of the Omicron XBB Era A Narrative Review Authors Akter Mst Afroja, Podder Munna Kumar, Biswas Mohammad Shahangir, Hasan Md Mahmudul,",
+   "text": "Nephrology scraped pubmed PubMed / Health science reports Title Metformin in Type 2 Diabetes During COVID 19: Glycaemic Control, Potential Renal Effect and Evidence of the Omicron XBB Era A Narrative Review Authors Akter Mst Afroja, Podder Munna Kumar, Biswas Mohammad Shahangir, Hasan Md Mahmudul, Rayhan Saiful Islam, Tamannaa Zinat, Hossain Md Nazmul, Badhon Rabeya Sultana, et al. Journal / DOI Health science reports · DOI: 10.1002/hsr2.73598 · PMID: 43121617 https://pubmed.ncbi.nlm.nih.gov/43121617/ Abstract BACKGROUND AND AIMS: People with type 2 diabetes mellitus (T2DM) may be more vulnerable to adverse clinical outcomes during COVID 19, largely because metabolic disruptions, ongoing systemic inflammation, preexisting kidney issues, and the sudden shock of infection kind of pile up and can quickly shift the clinical picture in an ugly direction. Metformin is already used a lot for glucose lowering, but it's also been looked at for other angles like anti inflammatory and metabolic effects, changes in endothelial behavior, plus renal protection, or at least renal linked signaling. Still, a big chunk of the clinical support on metformin and COVID 19 showed up before the Omicron XBB wave, so it doesn't quite feel \"matched\" for XBB infection itself. In this narrative review, we lay out how metformin use, glycaemic control, inflammatory routes, and kidney outcomes connect in T2DM patients with COVID 19, while leaning strongly on what we know from the Omicron XBB era. METHODS: We ran a structured search across PubMed, Scopus, and Google Scholar, pulling studies from 2019 to 13 September 2026. The search strings mixed concepts like \"metformin,\" \"COVID 19,\" \"SARS CoV 2,\" \"Omicron,\" \"XBB,\" \"type 2 diabetes,\" \"kidney,\" \"acute kidney injury,\" \"chronic kidney disease,\" \"AMPK,\" and \"inflammation.\" Randomized controlled trials, observational studies, systematic reviews, meta analyses, and selected mechanistic and experimental studies were all considered. This is a narrative review, and there was no new quantitative synthesis or meta analysis performed; clinical and experimental evidence was synthesized qualitatively. RESULTS: Overall, the evidence we found points to metformin offering useful glycaemic advantages, and it might also influence AMPK signaling, inflammatory pathways, oxidative stress, endothelial function, and pro fibrotic processes. Observational findings plus meta analyses have reported associations suggesting metformin use could be linked with lower mortality or fewer hospitalizations in people living with diabetes during COVID 19, though those signals can get distorted by confounding and by baseline patient differences. Randomized trials are more mixed, and the COVID OUT trial did not show a statistically significant reduction in its prespecified primary composite endpoint. While there is a lack of direct clinical evidence of efficacy for metformin in patients who have laboratory confirmation of Omicron XBB infection, there is laboratory specific evidence of efficacy. CONCLUSION: In short, metformin could plausibly deliver clinically meaningful metabolic benefits, and maybe some kidney related advantages, for T2DM during COVID 19. However, there is no current evidence that metformin is an XBB specific nephroprotective medication. Any potential upside should be read alongside routine diabetes management, including baseline kidney function, and also whether someone is already on metformin versus starting it during the acute infection stage. There is a need for further prospective studies to further confirm the effects of the SARS CoV 2 variant and standardize renal outcomes to better understand its potential clinical effects. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1013",
+   "type": "paper",
+   "unit": "",
+   "topic": "Infectious Disease",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Frontiers in pediatrics",
+   "confidence": "medium",
+   "date": "2026-12-02",
+   "path": "content/papers/2026/2026-12-02_paper-2026-1013_developmental_concerns_at_2_years_in_preterm_children_the_ro.md",
+   "snippet": "Title Developmental concerns at 2 years in preterm children: the role of neonatal factors Authors Pavlyshyn Halyna, Sarapuk Iryna Journal / DOI Frontiers in pediatrics · DOI: 10.3389/fped.2026.1996320 · PMID: 43121511 https://pubmed.ncbi.nl",
+   "text": "Infectious Disease scraped pubmed PubMed / Frontiers in pediatrics Title Developmental concerns at 2 years in preterm children: the role of neonatal factors Authors Pavlyshyn Halyna, Sarapuk Iryna Journal / DOI Frontiers in pediatrics · DOI: 10.3389/fped.2026.1996320 · PMID: 43121511 https://pubmed.ncbi.nlm.nih.gov/43121511/ Abstract INTRODUCTION: Preterm children are at increased risk of developmental difficulties that may affect different areas and may be associated with neonatal factors. THE OBJECTIVE OF THE STUDY: To identify developmental concerns at 24 30 months of corrected age using the Ages and Stages Questionnaire, Third Edition (ASQ 3), and to explore their associations with neonatal factors across individual developmental domains. MATERIALS AND METHODS: This prospective observational follow up study included 86 children born at ≤34 weeks of gestation. ASQ 3 scores close to or below the cutoff were classified as developmental concerns. Associations with neonatal factors were initially examined using Fisher's exact test. Factors with p < 0.05 were further examined in separate exploratory logistic regression models adjusted for sex and gestational age at birth. RESULTS: Developmental concerns were identified in at least one ASQ 3 domain in 58.1% of children. They were most frequent in communication (32.6%), personal social development (31.4%), and problem solving (26.7%), and less frequent in fine motor (14.0%) and gross motor (10.5%) domains. Exploratory logistic regression analyses adjusted for sex and gestational age suggested associations of communication concerns with neonatal sepsis (aOR 1.90, 95% CI 1.14 3.18), neonatal seizures (aOR 1.91, 95% CI 1.07 3.39), and mechanical ventilation (aOR 1.93, 95% CI 1.14 3.28). Gross motor concerns showed associations with sepsis (aOR 3.82, 95% CI 1.27 11.47), intraventricular hemorrhage (aOR 2.55, 95% CI 1.17 5.58), and postnatal growth failure (aOR 2.69, 95% CI 1.22 5.91). Problem solving concerns were associated with sepsis (aOR 2.00, 95% CI 1.16 3.43) and necrotizing enterocolitis (aOR 2.30, 95% CI 1.14 4.60). Formula feeding was associated with personal social concerns (aOR 2.10, 95% CI 1.22 3.62). CONCLUSIONS: Exploratory analyses suggested different patterns of association between neonatal factors and domain specific developmental concerns. Assessment of individual developmental areas together with neonatal history may help identify children who require further developmental evaluation and early intervention. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1012",
+   "type": "paper",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Frontiers in pharmacology",
+   "confidence": "medium",
+   "date": "2026-12-02",
+   "path": "content/papers/2026/2026-12-02_paper-2026-1012_association_between_clinical_pharmacist_intervention_intensi.md",
+   "snippet": "Title Association between clinical pharmacist intervention intensity and clinical outcomes in diabetic kidney disease: a real world analysis utilizing K means clustering Authors Zhang Xinran, Li Menglin, Song Xinyuan, Bu Yishan Journal / DO",
+   "text": "Cardiology scraped pubmed PubMed / Frontiers in pharmacology Title Association between clinical pharmacist intervention intensity and clinical outcomes in diabetic kidney disease: a real world analysis utilizing K means clustering Authors Zhang Xinran, Li Menglin, Song Xinyuan, Bu Yishan Journal / DOI Frontiers in pharmacology · DOI: 10.3389/fphar.2026.1940469 · PMID: 43121564 https://pubmed.ncbi.nlm.nih.gov/43121564/ Abstract BACKGROUND: Diabetic kidney disease (DKD) is a key driver of end stage renal disease, requiring intensive multidisciplinary care with clinical pharmacists as critical members. Though existing studies confirm pharmacist intervention efficacy, the relationship between intervention intensity and DKD patient outcomes remains poorly defined. Based on prior work, intervention intensity was quantified via two variable categories: (1) Clinical measures: therapeutic regimen optimization, Guideline Directed Medical Therapy (GDMT) utilization and managing drug drug interactions/adverse reactions; (2) Management metrics: medication education, physician acceptance of recommendation, medication rationality assessment and patient adherence evaluation. This study aimed to assess the association between clinical pharmacist intervention intensity and DKD patients' key outcomes and prognosis via data driven clustering. METHODS: Retrospective real world cohort study at a Chinese Grade A tertiary hospital (May 2021 August 2025) assessed 148 inpatients, enrolling 97 patients were stratified via K means clustering with uniform pharmacist intervention parameters; principal component analysis reduced dimensionality. Primary outcomes: eGFR. Secondary outcomes: UACR, HbA1c, readmission, dialysis initiation, MACE (heart failure, myocardial infarction, stroke, and cardiovascular death.). RESULTS: Of 97 inpatients, 58 had low intensity and 39 had high intensity clinical pharmacist intervention. Baseline characteristics were similar except for age. Changes from baseline to the 6 month follow up, patients in the high intensity group demonstrated significantly greater improvements in eGFR (median: 9.23 vs. 9.92 mL/min/1.73 m2, P < 0.05) and more pronounced reductions in UACR (median: 2038.21 vs. 901.92 mg/g, P < 0.05) and HbA1c (median: 1.17 vs. 0.24%, P < 0.05) compared with those in the low intensity control group. In prognostic analysis, an eGFR decline (threshold: 10 mL/min/1.73 m2) in the low intensity group increased the incidence of MACE (P = 0.020). Post hoc analyses identified medium to high adherence (OR = 4.058, 95% CI:1.167 14.111, P = 0.028) and ≥7 medication education sessions (OR = 6.250, 95% CI:1.996 17.574,P = 0.002) as independent predictors of eGFR improvement in DKD patients. Moreover, higher GDMT utilization/adherence correlated with greater eGFR improvement. CONCLUSION: This study demonstrates that, compared with low intensity intervention, high intensity clinical pharmacist intervention is associated with better renal function and glycemic control, and may offer potential implications for delivering clinical value to high risk patients. Limitations include the study's limited follow up duration and selection bias; future research will require larger samples and extended follow up to confirm these findings. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
   {
    "id": "kmle-2026-2084",
    "type": "kmle",

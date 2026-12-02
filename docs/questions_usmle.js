@@ -41374,5 +41374,2236 @@ window.USMLE_QUESTIONS = [
    }
   },
   "figureSvg": ""
+ },
+ {
+  "id": "usmle-2026-0314",
+  "exam": "usmle",
+  "step": "Step 1",
+  "subject": "Pharmacology",
+  "subject_file": "Pharmacology",
+  "subtopic": "Coarse Tremor, Diarrhea and an Unsteady Walk Four Weeks After a New Blood Pressure Pill in a 46-Year-Old Woman on Long-Term Mood Stabilizer Therapy",
+  "type": "Coarse Tremor, Diarrhea and an Unsteady Walk Four Weeks After a New Blood Pressure Pill in a 46-Year-Old Woman on Long-Term Mood Stabilizer Therapy",
+  "difficulty": 3,
+  "created": "2026-12-03",
+  "vignette": "A 46-year-old woman comes to the physician because of a 5-day history of shaking hands, nausea, loose stools, and unsteadiness when walking. Her husband says that she has seemed slightly confused for the past 2 days. She has bipolar I disorder that has been well controlled with lithium for 6 years; her serum lithium concentration was 0.8 mEq/L 3 months ago, and she has not changed her dose. Four weeks ago, she began taking hydrochlorothiazide for hypertension. She takes no other medications, including over-the-counter analgesics. She has not had vomiting, fever, or decreased oral intake. Her vital signs are shown. She is oriented to person and place but not to date. There is a coarse tremor of both hands. Deep tendon reflexes are 3+ throughout. Her gait is wide-based and unsteady. Mucous membranes are moist. Laboratory results are shown.",
+  "question": "Which of the following best explains the increase in this patient's serum lithium concentration?",
+  "options": [
+   "Inhibition of hepatic lithium metabolism",
+   "Decreased glomerular filtration from afferent arteriolar constriction",
+   "Increased proximal tubular lithium reabsorption",
+   "Displacement of lithium from plasma protein binding",
+   "Decreased glomerular filtration from efferent arteriolar dilation"
+  ],
+  "answer": 3,
+  "explanationText": "- 정답근거: 3단계. ① 거친 떨림 · 과반사 · 실조 · 혼돈 + Lithium 2.1 mEq/L → 만성 lithium 중독. ② 용량 변화 없음 · 4주 전 hydrochlorothiazide 시작 · 진통제 없음 → thiazide 상호작용. ③ creatinine 정상 → GFR 감소가 아니라 체액 감소 보상으로 근위세뇨관 Na · Li 재흡수 증가.\n- 오답감별:\n  - (A) lithium 은 간에서 대사되지 않고 거의 전부 콩팥으로 배설된다.\n  - (B) NSAID 의 기전(프로스타글란딘 억제 → 들세동맥 수축) — 진통제 복용이 없고 creatinine 이 정상이다.\n  - (D) lithium 은 혈장 단백에 결합하지 않는다.\n  - (E) ACE 억제제 · ARB 의 기전 — 새 약은 thiazide 이고 GFR 감소 근거가 없다.\n- 임상핵심: lithium 은 Na 처럼 다뤄진다: Na 를 잃게 하는 thiazide → 근위세뇨관 보상 재흡수 ↑ → lithium ↑. NSAID · ACE 억제제는 GFR 을 줄여 같은 결과를 낸다. loop 이뇨제는 영향이 작다.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 463장 Psychiatric Disorders; Katzung BG, Vanderah TW, eds. Basic & Clinical Pharmacology, 14th ed. McGraw Hill.",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "3단계. ① 거친 떨림 · 과반사 · 실조 · 혼돈 + Lithium 2.1 mEq/L → 만성 lithium 중독. ② 용량 변화 없음 · 4주 전 hydrochlorothiazide 시작 · 진통제 없음 → thiazide 상호작용. ③ creatinine 정상 → GFR 감소가 아니라 체액 감소 보상으로 근위세뇨관 Na · Li 재흡수 증가."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) lithium 은 간에서 대사되지 않고 거의 전부 콩팥으로 배설된다.\n(B) NSAID 의 기전(프로스타글란딘 억제 → 들세동맥 수축) — 진통제 복용이 없고 creatinine 이 정상이다.\n(D) lithium 은 혈장 단백에 결합하지 않는다.\n(E) ACE 억제제 · ARB 의 기전 — 새 약은 thiazide 이고 GFR 감소 근거가 없다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "lithium 은 Na 처럼 다뤄진다: Na 를 잃게 하는 thiazide → 근위세뇨관 보상 재흡수 ↑ → lithium ↑. NSAID · ACE 억제제는 GFR 을 줄여 같은 결과를 낸다. loop 이뇨제는 영향이 작다."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 463장 Psychiatric Disorders; Katzung BG, Vanderah TW, eds. Basic & Clinical Pharmacology, 14th ed. McGraw Hill."
+   }
+  ],
+  "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 463장 Psychiatric Disorders; Katzung BG, Vanderah TW, eds. Basic & Clinical Pharmacology, 14th ed. McGraw Hill.)",
+  "vitals": [
+   {
+    "name": "Temperature",
+    "value": "37.0 °C (98.6 °F)"
+   },
+   {
+    "name": "Pulse",
+    "value": "64 /min"
+   },
+   {
+    "name": "Respirations",
+    "value": "14 /min"
+   },
+   {
+    "name": "Blood pressure",
+    "value": "132/84 mm Hg"
+   }
+  ],
+  "labs": [
+   {
+    "name": "Lithium",
+    "value": "2.1 mEq/L",
+    "ref": "0.6–1.2 mEq/L"
+   },
+   {
+    "name": "Sodium",
+    "value": "136 mEq/L",
+    "ref": "136–145 mEq/L"
+   },
+   {
+    "name": "Creatinine",
+    "value": "1.0 mg/dL",
+    "ref": "0.6–1.1 mg/dL"
+   },
+   {
+    "name": "Thyroid-stimulating hormone",
+    "value": "2.4 μU/mL",
+    "ref": "0.5–5.0 μU/mL"
+   }
+  ],
+  "appendix": {
+   "참고문헌": [
+    "Harrison's Principles of Internal Medicine, 22e. 463장 Psychiatric Disorders",
+    "Katzung BG, Vanderah TW, eds. Basic & Clinical Pharmacology, 14th ed. McGraw Hill."
+   ]
+  },
+  "design": {
+   "target": "기전",
+   "decision": "thiazide 는 체액 감소에 대한 보상으로 근위세뇨관 Na 재흡수를 늘리고, lithium 이 Na 와 함께 재흡수되어 혈중 농도가 오른다.",
+   "rival": [
+    "B",
+    "E"
+   ],
+   "discriminator": "creatinine 1.0 정상 · 진통제 복용 없음 — GFR 감소 기전(B NSAID · E ACE 억제제)이 아니라 새로 시작한 thiazide 의 세뇨관 재흡수 기전이다.",
+   "steps": 3,
+   "chain": [
+    "거친 떨림 · 과반사 · 실조 · 혼돈 + Lithium 2.1 → 만성 lithium 중독",
+    "용량 변화 없음 · 4주 전 hydrochlorothiazide 시작 · 진통제 없음 → thiazide 상호작용",
+    "creatinine 정상 → GFR 감소가 아니라 체액 감소 보상성 근위세뇨관 Na · Li 재흡수 증가"
+   ],
+   "key": [
+    {
+     "item": "Four weeks ago, she began taking hydrochlorothiazide for hypertension",
+     "why": "새로 시작한 약 — 상호작용의 원인",
+     "also": []
+    },
+    {
+     "item": "Lithium",
+     "why": "2.1 mEq/L — 중독 범위",
+     "also": []
+    },
+    {
+     "item": "There is a coarse tremor of both hands",
+     "why": "거친 떨림 — 치료 농도의 미세 떨림과 다른 중독 소견",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "Creatinine",
+     "why": "정상 — GFR 감소 기전(B · E)의 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "She takes no other medications, including over-the-counter analgesics",
+     "why": "NSAID(B) 복용 없음",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "she has not changed her dose",
+     "why": "용량 변화로 설명되지 않는다",
+     "also": []
+    },
+    {
+     "item": "Thyroid-stimulating hormone",
+     "why": "정상 — lithium 갑상샘저하증이 증상의 원인이 아님",
+     "also": []
+    }
+   ],
+   "summary": "용량 변화 없이 hydrochlorothiazide 를 시작한 뒤 lithium 이 중독 범위로 올랐다. thiazide 의 natriuresis 와 체액 감소를 보상하려 근위세뇨관이 Na 를 더 재흡수할 때 lithium 이 함께 재흡수된다. creatinine 이 정상이라 GFR 감소 기전이 아니다.",
+   "switch": {
+    "choice": "B",
+    "condition": "새로 시작한 약이 ibuprofen 같은 NSAID 였다면 프로스타글란딘 억제로 들세동맥이 수축해 GFR 이 줄어드는 기전(B)이 답이다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "objective": "cn.pharm.lithium.renal-handling-dialyzability",
+  "distractors": {
+   "B": {
+    "tempting": "lithium 농도를 올리는 가장 유명한 상호작용 약은 NSAID 이고, 기전은 들세동맥 수축이다.",
+    "answer_first": "이 환자는 진통제를 먹지 않았고 새 약은 thiazide 다. creatinine 도 정상이라 GFR 감소로 설명되지 않는다.",
+    "discriminator": "「no other medications, including over-the-counter analgesics」 + Creatinine 1.0.",
+    "when_right": "NSAID 를 새로 시작한 뒤 lithium 농도가 올랐을 때.",
+    "split": ""
+   },
+   "E": {
+    "tempting": "고혈압 약 시작 뒤 lithium 이 올랐으니 ACE 억제제의 날세동맥 확장 기전을 떠올린다.",
+    "answer_first": "시작한 약은 ACE 억제제가 아니라 hydrochlorothiazide 이고, creatinine 정상이라 GFR 감소 기전의 근거가 없다.",
+    "discriminator": "약 이름 hydrochlorothiazide + creatinine 정상.",
+    "when_right": "ACE 억제제 · ARB 시작 뒤 GFR 이 줄어 lithium 이 올랐을 때.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "usmle-2026-0315",
+  "exam": "usmle",
+  "step": "Step 1",
+  "subject": "Immunology",
+  "subject_file": "Immunology",
+  "subtopic": "Hives, Wheezing and a Blood Pressure of 78/40 Within Minutes of a First Red Cell Transfusion in a 31-Year-Old With Frequent Sinus Infections and Celiac Disease",
+  "type": "Hives, Wheezing and a Blood Pressure of 78/40 Within Minutes of a First Red Cell Transfusion in a 31-Year-Old With Frequent Sinus Infections and Celiac Disease",
+  "difficulty": 3,
+  "created": "2026-12-03",
+  "vignette": "A 31-year-old man is receiving his first transfusion of packed red blood cells after a femur fracture repair with substantial blood loss. Five minutes after the transfusion is started, he reports itching, chest tightness, and difficulty breathing. He has had sinus infections three or four times a year since childhood, each treated with oral antibiotics as an outpatient, and an episode of giardiasis 2 years ago. He has celiac disease controlled with a gluten-free diet. He has never been hospitalized for an infection. He takes no medications. His vital signs are shown. There are raised, erythematous wheals over the trunk and swelling of the lips. Diffuse expiratory wheezes are heard bilaterally; there are no crackles. He has no flank pain, and his urine is clear. The transfusion is stopped. Laboratory results are shown.",
+  "question": "Which of the following is most likely to be found on further evaluation of this patient?",
+  "options": [
+   "Undetectable serum IgA with normal IgG",
+   "Antibodies against donor leukocyte antigens",
+   "Low serum C1 esterase inhibitor concentration",
+   "Recipient anti-A antibodies bound to donor cells",
+   "Absent B cells in peripheral blood"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답근거: 3단계. ① 수혈 5분 만의 두드러기 · 입술 부종 · 쌕쌕거림 · 저혈압 → 아나필락시스성 수혈 반응. ② DAT 음성 · ABO 적합 · 유리 Hb 정상 · 수포음 없음 → 용혈 반응 · TRALI 가능성 낮음. ③ 가벼운 반복 굴염 · giardiasis · celiac disease → 선택적 IgA 결핍(항-IgA 항체가 공여 혈장의 IgA 에 반응).\n- 오답감별:\n  - (B) TRALI — 수포음 · 양측 폐 침윤이 특징이고 두드러기 · 혈관부종이 없다.\n  - (C) 유전성 혈관부종 — 두드러기 · 기관지 연축 없이 부종만 오고, 수혈과 시간적으로 묶이지 않는다.\n  - (D) 급성 용혈 반응(ABO 부적합) — 열 · 옆구리 통증 · 혈색소뇨 · DAT 양성이 있다. ABO 재확인 적합 · DAT 음성이다.\n  - (E) XLA — 어린 시절 중증 침습성 감염, 모든 Ig 결핍. 감염이 가볍고 입원한 적이 없다.\n- 임상핵심: 수혈 몇 분 만의 아나필락시스 + 반복 점막 감염 · giardiasis · celiac disease → 선택적 IgA 결핍(항-IgA 항체). 이후 수혈은 세척 적혈구나 IgA 결핍 공여자 혈액으로.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 362장 Primary Immune Deficiency Diseases; Harrison's Principles of Internal Medicine, 22e. 118장 Transfusion Therapy and Biology",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "3단계. ① 수혈 5분 만의 두드러기 · 입술 부종 · 쌕쌕거림 · 저혈압 → 아나필락시스성 수혈 반응. ② DAT 음성 · ABO 적합 · 유리 Hb 정상 · 수포음 없음 → 용혈 반응 · TRALI 가능성 낮음. ③ 가벼운 반복 굴염 · giardiasis · celiac disease → 선택적 IgA 결핍(항-IgA 항체가 공여 혈장의 IgA 에 반응)."
+   },
+   {
+    "k": "오답감별",
+    "v": "(B) TRALI — 수포음 · 양측 폐 침윤이 특징이고 두드러기 · 혈관부종이 없다.\n(C) 유전성 혈관부종 — 두드러기 · 기관지 연축 없이 부종만 오고, 수혈과 시간적으로 묶이지 않는다.\n(D) 급성 용혈 반응(ABO 부적합) — 열 · 옆구리 통증 · 혈색소뇨 · DAT 양성이 있다. ABO 재확인 적합 · DAT 음성이다.\n(E) XLA — 어린 시절 중증 침습성 감염, 모든 Ig 결핍. 감염이 가볍고 입원한 적이 없다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "수혈 몇 분 만의 아나필락시스 + 반복 점막 감염 · giardiasis · celiac disease → 선택적 IgA 결핍(항-IgA 항체). 이후 수혈은 세척 적혈구나 IgA 결핍 공여자 혈액으로."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 362장 Primary Immune Deficiency Diseases; Harrison's Principles of Internal Medicine, 22e. 118장 Transfusion Therapy and Biology"
+   }
+  ],
+  "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 362장 Primary Immune Deficiency Diseases; Harrison's Principles of Internal Medicine, 22e. 118장 Transfusion Therapy and Biology)",
+  "vitals": [
+   {
+    "name": "Temperature",
+    "value": "37.0 °C (98.6 °F)"
+   },
+   {
+    "name": "Pulse",
+    "value": "124 /min"
+   },
+   {
+    "name": "Respirations",
+    "value": "26 /min"
+   },
+   {
+    "name": "Blood pressure",
+    "value": "78/40 mm Hg"
+   },
+   {
+    "name": "Oxygen saturation",
+    "value": "91% on room air"
+   }
+  ],
+  "labs": [
+   {
+    "name": "Direct antiglobulin test",
+    "value": "Negative",
+    "ref": "Negative"
+   },
+   {
+    "name": "Repeat ABO and Rh typing",
+    "value": "Compatible with donor unit"
+   },
+   {
+    "name": "Plasma free hemoglobin",
+    "value": "2 mg/dL",
+    "ref": "<5 mg/dL"
+   }
+  ],
+  "appendix": {
+   "참고문헌": [
+    "Harrison's Principles of Internal Medicine, 22e. 362장 Primary Immune Deficiency Diseases",
+    "Harrison's Principles of Internal Medicine, 22e. 118장 Transfusion Therapy and Biology"
+   ]
+  },
+  "design": {
+   "target": "진단",
+   "decision": "수혈 몇 분 만의 아나필락시스 + 가벼운 반복 점막 감염 · giardiasis · celiac disease 는 선택적 IgA 결핍(항-IgA 항체)을 가리킨다.",
+   "rival": [
+    "B",
+    "E"
+   ],
+   "discriminator": "두드러기 · 입술 부종 · 쌕쌕거림이 있고 수포음이 없다 — 폐 모세혈관 누출(TRALI, B)이 아니라 아나필락시스다. 감염이 외래 치료로 끝나는 가벼운 굴염이고 입원한 적이 없다 — B 세포가 없는 XLA(E)의 중증 세균 감염과 다르다.",
+   "steps": 3,
+   "chain": [
+    "수혈 5분 만의 두드러기 · 입술 부종 · 쌕쌕거림 · 저혈압, 열 · 혈뇨 없음 → 아나필락시스성 수혈 반응",
+    "DAT 음성 · ABO 적합 · 유리 Hb 정상 · 수포음 없음 → 용혈 반응 · TRALI 가능성 낮음",
+    "어릴 때부터 가벼운 굴염 · giardiasis · celiac disease → 선택적 IgA 결핍(항-IgA 항체)"
+   ],
+   "key": [
+    {
+     "item": "Five minutes after the transfusion is started",
+     "why": "몇 분 만의 발병 — IgE/항-IgA 매개 아나필락시스",
+     "also": []
+    },
+    {
+     "item": "There are raised, erythematous wheals over the trunk and swelling of the lips",
+     "why": "두드러기 · 혈관부종",
+     "also": []
+    },
+    {
+     "item": "He has had sinus infections three or four times a year since childhood",
+     "why": "반복 점막 감염",
+     "also": []
+    },
+    {
+     "item": "an episode of giardiasis 2 years ago",
+     "why": "IgA 결핍과 연관된 장 감염",
+     "also": []
+    },
+    {
+     "item": "He has celiac disease controlled with a gluten-free diet",
+     "why": "IgA 결핍에 흔한 자가면역 동반 질환",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "each treated with oral antibiotics as an outpatient",
+     "why": "가벼운 감염 — XLA(E)의 중증 감염 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "Direct antiglobulin test",
+     "why": "음성 — 급성 용혈 반응(D) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "there are no crackles",
+     "why": "폐부종 소견 없음 — TRALI(B) 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "Oxygen saturation",
+     "why": "91% — 기관지 연축으로 설명되며 단독으로 TRALI 를 가리키지 않는다",
+     "also": []
+    }
+   ],
+   "summary": "첫 수혈 몇 분 만에 두드러기 · 혈관부종 · 기관지 연축 · 저혈압이 왔고 용혈 · 폐부종 소견이 없다. 반복되는 가벼운 굴염 · giardiasis · celiac disease 는 선택적 IgA 결핍이고, 항-IgA 항체가 혈장 속 IgA 에 반응했다.",
+   "switch": {
+    "choice": "B",
+    "condition": "수혈 1~6시간 안에 열 · 양측 폐 침윤 · 수포음이 있는 저산소증이 생기고 두드러기가 없었다면 공여자 항-백혈구 항체에 의한 TRALI(B)다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "objective": "cn.immuno.selective-iga-deficiency.transfusion-anaphylaxis",
+  "distractors": {
+   "B": {
+    "tempting": "수혈 중 저산소증과 저혈압이 함께 오면 TRALI 를 떠올린다.",
+    "answer_first": "TRALI 는 비심인성 폐부종이라 수포음 · 양측 침윤이 있고 두드러기 · 입술 부종이 없다. 이 환자는 쌕쌕거림과 두드러기 · 혈관부종이다.",
+    "discriminator": "「wheals」 · 「swelling of the lips」 · 「no crackles」.",
+    "when_right": "수혈 6시간 안의 양측 폐 침윤 · 수포음 · 저산소증에 두드러기가 없을 때.",
+    "split": ""
+   },
+   "E": {
+    "tempting": "어릴 때부터 반복되는 굴염은 항체 결핍을 가리키고, 가장 유명한 것이 XLA 다.",
+    "answer_first": "XLA 는 모든 면역글로불린이 없어 어린 시절 중증 · 침습성 세균 감염(폐렴 · 수막염)으로 입원한다. 이 환자는 외래 치료로 끝나는 가벼운 감염이고, 항-IgA 항체를 만들려면 IgG 를 만들 수 있어야 한다.",
+    "discriminator": "「treated with oral antibiotics as an outpatient」 · 「never been hospitalized for an infection」.",
+    "when_right": "생후 6개월 이후 반복 중증 세균 감염 · 편도 · 림프절 형성 부전이 있는 남아.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "usmle-2026-0316",
+  "exam": "usmle",
+  "step": "Step 1",
+  "subject": "Biochemistry",
+  "subject_file": "Biochemistry",
+  "subtopic": "Poor Feeding, Fast Breathing and Growing Sleepiness on the Third Day of Life in a Term Boy Whose Maternal Uncle Died in Infancy",
+  "type": "Poor Feeding, Fast Breathing and Growing Sleepiness on the Third Day of Life in a Term Boy Whose Maternal Uncle Died in Infancy",
+  "difficulty": 3,
+  "created": "2026-12-03",
+  "vignette": "A 3-day-old boy is brought to the emergency department because of poor feeding, vomiting, and increasing sleepiness for 12 hours. He was born at term after an uncomplicated pregnancy and vaginal delivery, and he fed well with formula for the first 36 hours. His mother's brother died at 1 week of age of an unknown cause. His vital signs are shown. He is lethargic and responds only to painful stimuli. His breathing is rapid and deep. He has generalized hypotonia. The anterior fontanelle is flat. There is no hepatomegaly. There are no dysmorphic features. A blood culture is obtained. Laboratory results are shown.",
+  "question": "A deficiency of which of the following enzymes is the most likely cause of this patient's condition?",
+  "options": [
+   "Carbamoyl phosphate synthetase I",
+   "Argininosuccinate synthetase",
+   "Propionyl-CoA carboxylase",
+   "Ornithine transcarbamylase",
+   "Argininosuccinate lyase"
+  ],
+  "answer": 4,
+  "explanationText": "- 정답근거: 3단계. ① 고암모니아혈증 + 호흡성 알칼리증, 음이온 차 정상 · 케톤 음성 → 요소회로 결함(유기산혈증 아님). ② citrulline 없음 → CPS I 또는 OTC. ③ 소변 orotic acid 증가 + 외삼촌 신생아 사망 → OTC 결핍(X 연관).\n- 오답감별:\n  - (A) CPS I 결핍 — citrulline 은 낮지만 orotic acid 가 늘지 않는다.\n  - (B) ASS 결핍(citrullinemia) — citrulline 이 크게 오른다.\n  - (C) propionic acidemia — 음이온 차 대사성 산증 · 케톤뇨가 있다.\n  - (E) ASL 결핍 — citrulline 이 오르고 argininosuccinic acid 가 쌓인다.\n- 임상핵심: 신생아 고암모니아혈증: 산증 있으면 유기산혈증, 없으면 요소회로 → citrulline 낮고 orotic acid 높으면 OTC(X 연관, 가장 흔함), orotic acid 정상이면 CPS I, citrulline 높으면 ASS · ASL.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 431장 Inherited Disorders of Amino Acid Metabolism in Adults",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "3단계. ① 고암모니아혈증 + 호흡성 알칼리증, 음이온 차 정상 · 케톤 음성 → 요소회로 결함(유기산혈증 아님). ② citrulline 없음 → CPS I 또는 OTC. ③ 소변 orotic acid 증가 + 외삼촌 신생아 사망 → OTC 결핍(X 연관)."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) CPS I 결핍 — citrulline 은 낮지만 orotic acid 가 늘지 않는다.\n(B) ASS 결핍(citrullinemia) — citrulline 이 크게 오른다.\n(C) propionic acidemia — 음이온 차 대사성 산증 · 케톤뇨가 있다.\n(E) ASL 결핍 — citrulline 이 오르고 argininosuccinic acid 가 쌓인다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "신생아 고암모니아혈증: 산증 있으면 유기산혈증, 없으면 요소회로 → citrulline 낮고 orotic acid 높으면 OTC(X 연관, 가장 흔함), orotic acid 정상이면 CPS I, citrulline 높으면 ASS · ASL."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 431장 Inherited Disorders of Amino Acid Metabolism in Adults"
+   }
+  ],
+  "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 431장 Inherited Disorders of Amino Acid Metabolism in Adults)",
+  "vitals": [
+   {
+    "name": "Temperature",
+    "value": "36.8 °C (98.2 °F)"
+   },
+   {
+    "name": "Pulse",
+    "value": "158 /min"
+   },
+   {
+    "name": "Respirations",
+    "value": "68 /min"
+   },
+   {
+    "name": "Blood pressure",
+    "value": "70/42 mm Hg"
+   }
+  ],
+  "labs": [
+   {
+    "name": "Ammonia (plasma)",
+    "value": "620 μmol/L",
+    "ref": "<100 μmol/L"
+   },
+   {
+    "name": "Glucose",
+    "value": "84 mg/dL",
+    "ref": "50–90 mg/dL"
+   },
+   {
+    "name": "Arterial pH",
+    "value": "7.51",
+    "ref": "7.35–7.45"
+   },
+   {
+    "name": "Arterial Pco2",
+    "value": "27 mm Hg",
+    "ref": "35–45 mm Hg"
+   },
+   {
+    "name": "Bicarbonate",
+    "value": "22 mEq/L",
+    "ref": "20–26 mEq/L"
+   },
+   {
+    "name": "Anion gap",
+    "value": "12 mEq/L",
+    "ref": "7–16 mEq/L"
+   },
+   {
+    "name": "Urine ketones",
+    "value": "Negative",
+    "ref": "Negative"
+   },
+   {
+    "name": "Plasma citrulline",
+    "value": "Undetectable",
+    "ref": "10–45 μmol/L"
+   },
+   {
+    "name": "Urine orotic acid",
+    "value": "Markedly increased",
+    "ref": "Not detected"
+   }
+  ],
+  "appendix": {
+   "참고문헌": [
+    "Harrison's Principles of Internal Medicine, 22e. 431장 Inherited Disorders of Amino Acid Metabolism in Adults"
+   ]
+  },
+  "design": {
+   "target": "감별",
+   "decision": "대사성 산증 없는 신생아 고암모니아혈증 + 낮은 citrulline + 높은 소변 orotic acid 는 OTC 결핍이다.",
+   "rival": [
+    "A",
+    "C"
+   ],
+   "discriminator": "소변 orotic acid 증가 — CPS I 결핍(A)은 carbamoyl phosphate 자체가 만들어지지 않아 orotic acid 가 낮거나 정상이다. 음이온 차 정상 · 케톤 음성 — 유기산혈증(C)이 아니다.",
+   "steps": 3,
+   "chain": [
+    "고암모니아혈증 + 호흡성 알칼리증, 음이온 차 정상 · 케톤 음성 → 유기산혈증이 아닌 요소회로 결함",
+    "Plasma citrulline 없음 → citrulline 생성 전 단계(CPS I 또는 OTC) 결함 — ASS · ASL 가능성 낮음",
+    "Urine orotic acid 증가 + 외삼촌 신생아 사망(X 연관) → OTC 결핍"
+   ],
+   "key": [
+    {
+     "item": "Ammonia (plasma)",
+     "why": "620 μmol/L — 심한 고암모니아혈증",
+     "also": []
+    },
+    {
+     "item": "Arterial pH",
+     "why": "7.51 — 암모니아의 호흡 중추 자극에 의한 호흡성 알칼리증",
+     "also": []
+    },
+    {
+     "item": "Plasma citrulline",
+     "why": "없음 — CPS I · OTC 단계 결함(B · E 가능성 낮음)",
+     "also": []
+    },
+    {
+     "item": "Urine orotic acid",
+     "why": "증가 — OTC 결핍과 CPS I 결핍(A)을 가른다",
+     "also": []
+    },
+    {
+     "item": "His mother's brother died at 1 week of age of an unknown cause",
+     "why": "X 연관 유전과 맞다 — 다른 요소회로 결함은 상염색체 열성",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "Anion gap",
+     "why": "정상 — 유기산혈증(C) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "Urine ketones",
+     "why": "음성 — 유기산혈증(C) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "Glucose",
+     "why": "정상 — 저혈당성 대사 질환 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "A blood culture is obtained",
+     "why": "신생아 패혈증은 늘 함께 확인하지만 고암모니아혈증 정도를 설명하지 못한다",
+     "also": []
+    }
+   ],
+   "summary": "산증 · 케톤 없는 신생아 고암모니아혈증은 요소회로 결함이다. citrulline 이 없으면 CPS I 또는 OTC 이고, orotic acid 가 높으면 carbamoyl phosphate 가 쌓여 피리미딘 합성으로 넘어간 OTC 결핍이다.",
+   "switch": {
+    "choice": "A",
+    "condition": "같은 고암모니아혈증 · 낮은 citrulline 에 소변 orotic acid 가 낮거나 정상이면 CPS I 결핍(A)이다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "objective": "cn.biochem.urea-cycle-disorder.otc-vs-cps1",
+  "distractors": {
+   "A": {
+    "tempting": "citrulline 이 낮은 신생아 고암모니아혈증이라 요소회로 첫 효소 CPS I 결핍도 똑같아 보인다.",
+    "answer_first": "CPS I 이 없으면 carbamoyl phosphate 가 만들어지지 않아 orotic acid 가 늘지 않는다. 이 환자는 orotic acid 가 크게 늘었다.",
+    "discriminator": "Urine orotic acid「Markedly increased」.",
+    "when_right": "고암모니아혈증 · 낮은 citrulline 에 orotic acid 가 정상 또는 낮을 때.",
+    "split": ""
+   },
+   "C": {
+    "tempting": "신생아가 며칠 잘 먹다가 구토 · 기면 · 빠른 호흡으로 오면 propionic acidemia 같은 유기산혈증도 같은 모습이다.",
+    "answer_first": "유기산혈증은 음이온 차 대사성 산증 · 케톤뇨가 있고, 빠른 호흡은 산증의 보상이다. 이 환자는 pH 7.51 호흡성 알칼리증 · 음이온 차 정상 · 케톤 음성이다.",
+    "discriminator": "Arterial pH 7.51 · Anion gap 12 · Urine ketones 음성.",
+    "when_right": "고암모니아혈증과 함께 음이온 차 대사성 산증 · 케톤뇨가 있을 때.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "usmle-2026-0317",
+  "exam": "usmle",
+  "step": "Step 1",
+  "subject": "Microbiology",
+  "subject_file": "Microbiology",
+  "subtopic": "High Fever, Watery Diarrhea, a Sodium of 128 and a Right Lower Lobe Consolidation Five Days After a Hotel Stay With a Hot Tub in a 62-Year-Old Smoker",
+  "type": "High Fever, Watery Diarrhea, a Sodium of 128 and a Right Lower Lobe Consolidation Five Days After a Hotel Stay With a Hot Tub in a 62-Year-Old Smoker",
+  "difficulty": 3,
+  "created": "2026-12-03",
+  "vignette": "A 62-year-old man is brought to the emergency department in August because of a 3-day history of fever, a nonproductive cough that has become productive of small amounts of sputum, and four or five watery stools daily. His wife says that he has been intermittently confused since this morning. Five days before the onset of symptoms, he returned from a 4-night conference at a hotel, where he used the hot tub daily. He has type 2 diabetes mellitus treated with metformin and has smoked one pack of cigarettes daily for 40 years. His vital signs are shown. He is oriented to person only. Crackles are heard over the right lower lung field. The abdomen is soft and nontender. Laboratory results are shown. A chest x-ray shows consolidation of the right lower lobe. A Gram stain of sputum shows many neutrophils and no organisms.",
+  "question": "Which of the following is the most appropriate test to identify the cause of this patient's illness?",
+  "options": [
+   "Sputum culture on sheep blood agar",
+   "Urine antigen test",
+   "Cold agglutinin titer",
+   "Sputum acid-fast bacilli smear",
+   "Nasopharyngeal influenza PCR"
+  ],
+  "answer": 2,
+  "explanationText": "- 정답근거: 2단계. ① 고열 · 설사 · 혼돈 · Na 128 · AST/ALT 상승 · 대엽 경화 + 호텔 온수 욕조 → Legionella 폐렴. ② 그람 염색에 호중구만 있고 균 없음, 일반 배지에서 자라지 않음 → 소변 항원 검사(혈청군 1, 빠름).\n- 오답감별:\n  - (A) Legionella 는 혈액 한천에서 자라지 않는다 — BCYE 배지가 필요하다.\n  - (C) Mycoplasma 의 검사 — 젊은이의 가벼운 비정형 폐렴에 맞고, 민감도 · 특이도도 낮다.\n  - (D) 결핵 — 몇 주에 걸친 기침 · 체중 감소 · 상엽 공동이 단서다. 3일 급성 고열 · 대엽 경화와 맞지 않는다.\n  - (E) 인플루엔자 — 8월은 유행기가 아니고, 설사 · 저나트륨혈증 · 간효소 상승 · 온수 노출을 설명하지 못한다.\n- 임상핵심: 호중구는 많은데 균이 안 보이는 중증 폐렴 + 설사 · 저나트륨혈증 · 간효소 상승 · 물 노출 → Legionella → 소변 항원(혈청군 1), 배양은 BCYE.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 164장 Legionella Infections; Harrison's Principles of Internal Medicine, 22e. 131장 Pneumonia; Metlay JP, Waterer GW, Long AC, et al. Diagnosis and treatment of adults with community-acquired pneumonia. An official clinical practice guideline of the American Thoracic Society and Infectious Diseases Society of America. Am J Respir Crit Care Med. 2019;200:e45-e67. PMID 31573350",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "2단계. ① 고열 · 설사 · 혼돈 · Na 128 · AST/ALT 상승 · 대엽 경화 + 호텔 온수 욕조 → Legionella 폐렴. ② 그람 염색에 호중구만 있고 균 없음, 일반 배지에서 자라지 않음 → 소변 항원 검사(혈청군 1, 빠름)."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) Legionella 는 혈액 한천에서 자라지 않는다 — BCYE 배지가 필요하다.\n(C) Mycoplasma 의 검사 — 젊은이의 가벼운 비정형 폐렴에 맞고, 민감도 · 특이도도 낮다.\n(D) 결핵 — 몇 주에 걸친 기침 · 체중 감소 · 상엽 공동이 단서다. 3일 급성 고열 · 대엽 경화와 맞지 않는다.\n(E) 인플루엔자 — 8월은 유행기가 아니고, 설사 · 저나트륨혈증 · 간효소 상승 · 온수 노출을 설명하지 못한다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "호중구는 많은데 균이 안 보이는 중증 폐렴 + 설사 · 저나트륨혈증 · 간효소 상승 · 물 노출 → Legionella → 소변 항원(혈청군 1), 배양은 BCYE."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 164장 Legionella Infections; Harrison's Principles of Internal Medicine, 22e. 131장 Pneumonia; Metlay JP, Waterer GW, Long AC, et al. Diagnosis and treatment of adults with community-acquired pneumonia. An official clinical practice guideline of the American Thoracic Society and Infectious Diseases Society of America. Am J Respir Crit Care Med. 2019;200:e45-e67. PMID 31573350"
+   }
+  ],
+  "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 164장 Legionella Infections; Harrison's Principles of Internal Medicine, 22e. 131장 Pneumonia; Metlay JP, Waterer GW, Long AC, et al. Diagnosis and treatment of adults with community-acquired pneumonia. An official clinical practice guideline of the American Thoracic Society and Infectious Diseases Society of America. Am J Respir Crit Care Med. 2019;200:e45-e67. PMID 31573350)",
+  "vitals": [
+   {
+    "name": "Temperature",
+    "value": "39.6 °C (103.3 °F)"
+   },
+   {
+    "name": "Pulse",
+    "value": "90 /min"
+   },
+   {
+    "name": "Respirations",
+    "value": "26 /min"
+   },
+   {
+    "name": "Blood pressure",
+    "value": "118/72 mm Hg"
+   },
+   {
+    "name": "Oxygen saturation",
+    "value": "90% on room air"
+   }
+  ],
+  "labs": [
+   {
+    "name": "Leukocyte count",
+    "value": "14,500/mm3",
+    "ref": "4,500–11,000/mm3"
+   },
+   {
+    "name": "Sodium",
+    "value": "128 mEq/L",
+    "ref": "136–145 mEq/L"
+   },
+   {
+    "name": "Creatinine",
+    "value": "1.3 mg/dL",
+    "ref": "0.7–1.3 mg/dL"
+   },
+   {
+    "name": "Aspartate aminotransferase (AST)",
+    "value": "78 U/L",
+    "ref": "10–40 U/L"
+   },
+   {
+    "name": "Alanine aminotransferase (ALT)",
+    "value": "70 U/L",
+    "ref": "10–40 U/L"
+   },
+   {
+    "name": "Glucose",
+    "value": "168 mg/dL",
+    "ref": "70–100 mg/dL"
+   }
+  ],
+  "appendix": {
+   "참고문헌": [
+    "Harrison's Principles of Internal Medicine, 22e. 164장 Legionella Infections",
+    "Harrison's Principles of Internal Medicine, 22e. 131장 Pneumonia",
+    "Metlay JP, Waterer GW, Long AC, et al. Diagnosis and treatment of adults with community-acquired pneumonia. An official clinical practice guideline of the American Thoracic Society and Infectious Diseases Society of America. Am J Respir Crit Care Med. 2019;200:e45-e67. PMID 31573350"
+   ]
+  },
+  "design": {
+   "target": "검사 선택",
+   "decision": "호중구는 많은데 균이 안 보이는 대엽 폐렴 + 설사 · 저나트륨혈증 · 간효소 상승 + 온수 노출이면 Legionella 이고, 확인 검사는 소변 항원이다.",
+   "rival": [
+    "A",
+    "C"
+   ],
+   "discriminator": "Legionella 는 일반 혈액 한천에서 자라지 않는다(BCYE 배지 필요) — A 는 음성으로 나온다. 고령 · 흡연 · 저나트륨혈증 · 설사 · 혼돈을 동반한 중증 대엽 폐렴 — 젊은이의 가벼운 Mycoplasma(C)와 다르다.",
+   "steps": 2,
+   "chain": [
+    "고열 · 설사 · 혼돈 · Na 128 · AST/ALT 상승 · 대엽 경화 + 호텔 온수 욕조 → Legionella 폐렴",
+    "그람 염색에 호중구만 있고 균 없음 · 일반 배지에서 자라지 않음 → 소변 항원 검사로 확인"
+   ],
+   "key": [
+    {
+     "item": "he used the hot tub daily",
+     "why": "오염된 물 에어로졸 노출",
+     "also": []
+    },
+    {
+     "item": "four or five watery stools daily",
+     "why": "폐 밖 증상 — 위장관",
+     "also": []
+    },
+    {
+     "item": "Sodium",
+     "why": "128 — 저나트륨혈증",
+     "also": []
+    },
+    {
+     "item": "Aspartate aminotransferase (AST)",
+     "why": "간효소 상승",
+     "also": []
+    },
+    {
+     "item": "A Gram stain of sputum shows many neutrophils and no organisms",
+     "why": "그람 염색이 잘 안 되는 세포 내 균 — 혈액 한천 배양(A)이 도움이 안 된다",
+     "also": []
+    },
+    {
+     "item": "He is oriented to person only",
+     "why": "신경학적 증상(혼돈)",
+     "also": []
+    }
+   ],
+   "ruleOut": [],
+   "management": [],
+   "background": [
+    {
+     "item": "in August",
+     "why": "여름 — Legionella 가 흔한 계절이며 인플루엔자(E) 유행기가 아님",
+     "also": []
+    },
+    {
+     "item": "has smoked one pack of cigarettes daily for 40 years",
+     "why": "흡연 · 당뇨병 · 고령 — Legionella 위험 인자",
+     "also": []
+    }
+   ],
+   "summary": "온수 욕조 노출 뒤 고열 · 설사 · 혼돈 · 저나트륨혈증 · 간효소 상승을 동반한 대엽 폐렴이고, 가래에 호중구만 있고 균이 없다. Legionella 는 일반 배지에서 자라지 않으므로 소변 항원 검사로 확인한다.",
+   "switch": {
+    "choice": "C",
+    "condition": "젊은 학생이 몇 주에 걸친 가벼운 마른기침 · 두통 · 간질성 침윤에 용혈 소견이 있었다면 Mycoplasma 를 생각하고 한랭응집소(C)를 떠올린다(지금은 PCR 이 선호된다)."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "objective": "cn.id.legionella-pneumonia.urinary-antigen-diagnosis",
+  "distractors": {
+   "A": {
+    "tempting": "세균성 대엽 폐렴이면 가래 배양이 원인균 확인의 기본이다.",
+    "answer_first": "Legionella 는 L-cysteine · 철이 든 BCYE 배지가 필요해 혈액 한천에서 자라지 않는다. 그람 염색에서 균이 안 보인 것이 그 단서다.",
+    "discriminator": "「many neutrophils and no organisms」.",
+    "when_right": "그람 염색에 그람 양성 쌍알균 등 균이 보이는 전형적 세균 폐렴.",
+    "split": ""
+   },
+   "C": {
+    "tempting": "그람 염색에 균이 없는 「비정형 폐렴」이라 Mycoplasma 의 한랭응집소를 떠올린다.",
+    "answer_first": "Mycoplasma 는 젊은 사람의 가벼운 「걸어 다니는 폐렴」이다. 고령 흡연자의 중증 대엽 폐렴 · 설사 · 저나트륨혈증 · 간효소 상승 · 온수 노출은 Legionella 다. 한랭응집소는 민감도 · 특이도도 낮다.",
+    "discriminator": "온수 욕조 · 설사 · Na 128 · AST/ALT 상승.",
+    "when_right": "젊은이의 가벼운 비정형 폐렴에 자가면역 용혈 · 다형홍반이 동반될 때(현재는 PCR).",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "usmle-2026-0318",
+  "exam": "usmle",
+  "step": "Step 1",
+  "subject": "Pathology",
+  "subject_file": "Pathology",
+  "subtopic": "A Week of Coughing Up Blood, Then Dark Urine and a Creatinine of 3.4 in a 24-Year-Old House Painter Who Smokes",
+  "type": "A Week of Coughing Up Blood, Then Dark Urine and a Creatinine of 3.4 in a 24-Year-Old House Painter Who Smokes",
+  "difficulty": 3,
+  "created": "2026-12-03",
+  "vignette": "A 24-year-old man comes to the emergency department because of a 1-week history of coughing up blood-streaked sputum and a 3-day history of dark urine and decreased urine output. He works as a house painter and has smoked one pack of cigarettes daily for 6 years. He has not had a sore throat, skin infection, sinus symptoms, nosebleeds, joint pain, or rash. A physical examination for employment 6 months ago was normal, and his serum creatinine concentration was 0.9 mg/dL at that time. He takes no medications. His vital signs are shown. Inspiratory crackles are heard over both lung fields. There is no edema. The skin and joints show no abnormalities. Laboratory results are shown. A chest x-ray shows bilateral patchy alveolar opacities.",
+  "question": "A kidney biopsy is most likely to show which of the following on immunofluorescence microscopy?",
+  "options": [
+   "Granular subepithelial IgG and C3 deposits",
+   "Mesangial IgA deposits",
+   "Crescents with scant or no immune deposits",
+   "Subendothelial immune complex deposits",
+   "Linear IgG along the basement membrane"
+  ],
+  "answer": 5,
+  "explanationText": "- 정답근거: 3단계. ① 객혈 · 양측 폐포 음영 + RBC 원주 · creatinine 0.9 → 3.4 → 폐-신장 증후군. ② C3 · C4 정상 · ANA 음성 · ASO 정상 → 면역복합체 사구체신염 가능성 낮음. ③ ANCA 음성 → 항-GBM 병 → GBM 을 따라 선 모양 IgG.\n- 오답감별:\n  - (A) 과립형 상피하 침착 — 연쇄상구균 감염 뒤 사구체신염(보체 저하 · ASO 상승) · 막성 신병증(신증후군). 보체 · ASO 가 정상이다.\n  - (B) 사구체간질 IgA — IgA 신병증 · IgA 혈관염. 상기도 감염과 함께 오는 혈뇨가 전형이고 폐출혈 · 급속 신부전이 드물다.\n  - (C) 소수면역 초승달 — ANCA 혈관염. ANCA 음성이고 굴 · 코 증상이 없다.\n  - (D) 내피하 면역복합체 — 루푸스 신염. 보체 정상 · ANA 음성이다.\n- 임상핵심: 급속 진행 사구체신염은 면역형광으로 셋: 선 모양(항-GBM) · 과립형(면역복합체 — 보체 ↓) · 거의 없음(소수면역 — ANCA). 폐출혈 + 보체 정상 + ANCA 음성이면 항-GBM.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 326장 Glomerular Diseases; Kidney Disease: Improving Global Outcomes (KDIGO) Glomerular Diseases Work Group. KDIGO 2021 Clinical Practice Guideline for the Management of Glomerular Diseases. Kidney Int. 2021;100(4S):S1-S276. PMID 34556256",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "3단계. ① 객혈 · 양측 폐포 음영 + RBC 원주 · creatinine 0.9 → 3.4 → 폐-신장 증후군. ② C3 · C4 정상 · ANA 음성 · ASO 정상 → 면역복합체 사구체신염 가능성 낮음. ③ ANCA 음성 → 항-GBM 병 → GBM 을 따라 선 모양 IgG."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) 과립형 상피하 침착 — 연쇄상구균 감염 뒤 사구체신염(보체 저하 · ASO 상승) · 막성 신병증(신증후군). 보체 · ASO 가 정상이다.\n(B) 사구체간질 IgA — IgA 신병증 · IgA 혈관염. 상기도 감염과 함께 오는 혈뇨가 전형이고 폐출혈 · 급속 신부전이 드물다.\n(C) 소수면역 초승달 — ANCA 혈관염. ANCA 음성이고 굴 · 코 증상이 없다.\n(D) 내피하 면역복합체 — 루푸스 신염. 보체 정상 · ANA 음성이다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "급속 진행 사구체신염은 면역형광으로 셋: 선 모양(항-GBM) · 과립형(면역복합체 — 보체 ↓) · 거의 없음(소수면역 — ANCA). 폐출혈 + 보체 정상 + ANCA 음성이면 항-GBM."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 326장 Glomerular Diseases; Kidney Disease: Improving Global Outcomes (KDIGO) Glomerular Diseases Work Group. KDIGO 2021 Clinical Practice Guideline for the Management of Glomerular Diseases. Kidney Int. 2021;100(4S):S1-S276. PMID 34556256"
+   }
+  ],
+  "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 326장 Glomerular Diseases; Kidney Disease: Improving Global Outcomes (KDIGO) Glomerular Diseases Work Group. KDIGO 2021 Clinical Practice Guideline for the Management of Glomerular Diseases. Kidney Int. 2021;100(4S):S1-S276. PMID 34556256)",
+  "vitals": [
+   {
+    "name": "Temperature",
+    "value": "37.2 °C (99.0 °F)"
+   },
+   {
+    "name": "Pulse",
+    "value": "98 /min"
+   },
+   {
+    "name": "Respirations",
+    "value": "22 /min"
+   },
+   {
+    "name": "Blood pressure",
+    "value": "152/94 mm Hg"
+   },
+   {
+    "name": "Oxygen saturation",
+    "value": "93% on room air"
+   }
+  ],
+  "labs": [
+   {
+    "name": "Hemoglobin",
+    "value": "10.8 g/dL",
+    "ref": "13.5–17.5 g/dL"
+   },
+   {
+    "name": "Creatinine",
+    "value": "3.4 mg/dL",
+    "ref": "0.7–1.3 mg/dL"
+   },
+   {
+    "name": "Urinalysis",
+    "value": "Blood 3+, protein 2+, RBC casts"
+   },
+   {
+    "name": "Complement C3",
+    "value": "118 mg/dL",
+    "ref": "83–177 mg/dL"
+   },
+   {
+    "name": "Complement C4",
+    "value": "28 mg/dL",
+    "ref": "15–45 mg/dL"
+   },
+   {
+    "name": "Antinuclear antibodies",
+    "value": "Negative",
+    "ref": "Negative"
+   },
+   {
+    "name": "ANCA (MPO and PR3)",
+    "value": "Negative",
+    "ref": "Negative"
+   },
+   {
+    "name": "Antistreptolysin O titer",
+    "value": "Within reference range"
+   }
+  ],
+  "appendix": {
+   "참고문헌": [
+    "Harrison's Principles of Internal Medicine, 22e. 326장 Glomerular Diseases",
+    "Kidney Disease: Improving Global Outcomes (KDIGO) Glomerular Diseases Work Group. KDIGO 2021 Clinical Practice Guideline for the Management of Glomerular Diseases. Kidney Int. 2021;100(4S):S1-S276. PMID 34556256"
+   ]
+  },
+  "design": {
+   "target": "진단",
+   "decision": "보체 정상 · ANCA 음성인 폐-신장 증후군은 항-GBM 병이고, 면역형광에서 GBM 을 따라 선 모양 IgG 가 보인다.",
+   "rival": [
+    "C",
+    "D"
+   ],
+   "discriminator": "ANCA(MPO · PR3) 음성 · 굴 · 코 증상 없음 — 소수면역 초승달(C)의 가능성이 낮다. C3 · C4 정상 · ANA 음성 — 내피하 면역복합체(D, 루푸스)의 가능성이 낮다.",
+   "steps": 3,
+   "chain": [
+    "객혈 · 양측 폐포 음영 + RBC 원주 · creatinine 0.9 → 3.4 → 폐-신장 증후군(급속 진행 사구체신염)",
+    "C3 · C4 정상 · ANA 음성 · ASO 정상 → 면역복합체 사구체신염 가능성 낮음",
+    "ANCA 음성 · 젊은 흡연 남성 · 용제 노출 → 항-GBM 병 → 선 모양 IgG"
+   ],
+   "key": [
+    {
+     "item": "coughing up blood-streaked sputum",
+     "why": "폐포 출혈",
+     "also": []
+    },
+    {
+     "item": "Urinalysis",
+     "why": "RBC 원주 — 사구체신염",
+     "also": []
+    },
+    {
+     "item": "Creatinine",
+     "why": "6개월 전 0.9 → 3.4 — 급속 진행",
+     "also": []
+    },
+    {
+     "item": "A chest x-ray shows bilateral patchy alveolar opacities",
+     "why": "폐포 출혈",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "Complement C3",
+     "why": "정상 — 루푸스 · 감염 후 사구체신염(A · D) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "Antinuclear antibodies",
+     "why": "음성 — 루푸스 신염(D) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "ANCA (MPO and PR3)",
+     "why": "음성 — 소수면역 혈관염(C) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "He has not had a sore throat, skin infection, sinus symptoms, nosebleeds, joint pain, or rash",
+     "why": "감염 후 사구체신염 · GPA · 루푸스의 동반 증상 없음",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "He works as a house painter and has smoked one pack of cigarettes daily for 6 years",
+     "why": "흡연 · 탄화수소 노출 — 항-GBM 병에서 폐출혈의 촉발 인자",
+     "also": []
+    }
+   ],
+   "summary": "객혈과 RBC 원주를 동반한 급속 진행 사구체신염은 폐-신장 증후군이다. 보체 · ANA · ASO 가 정상이고 ANCA 가 음성이므로 항-GBM 병이 가장 그럴듯하며, 면역형광에서 GBM 을 따라 선 모양 IgG 가 보인다.",
+   "switch": {
+    "choice": "C",
+    "condition": "같은 폐-신장 증후군에 ANCA(PR3 또는 MPO)가 양성이고 굴 · 코 증상이 있었다면 소수면역 초승달 사구체신염(C)이다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "objective": "cn.neph.anti-gbm.linear-igg-pulmonary-renal",
+  "distractors": {
+   "C": {
+    "tempting": "폐-신장 증후군과 초승달 사구체신염은 ANCA 혈관염(GPA · MPA)에서 가장 흔하다.",
+    "answer_first": "ANCA 가 음성이고 굴 · 코 증상이 없다. 젊은 남성 흡연자의 폐출혈 + 사구체신염에 보체 정상 · ANCA 음성이면 항-GBM 병이 먼저다.",
+    "discriminator": "ANCA (MPO and PR3) 음성 · 「sinus symptoms, nosebleeds」 없음.",
+    "when_right": "ANCA 양성 폐-신장 증후군 — 면역형광에 침착이 거의 없다.",
+    "split": ""
+   },
+   "D": {
+    "tempting": "사구체신염 + 폐출혈 + 빈혈은 루푸스에서도 온다.",
+    "answer_first": "루푸스 신염은 C3 · C4 가 낮고 ANA 가 양성이며 관절 · 피부 증상이 흔하다. 이 환자는 보체 정상 · ANA 음성 · 관절 · 피부 증상 없음이다.",
+    "discriminator": "Complement C3 · C4 정상 · Antinuclear antibodies 음성.",
+    "when_right": "보체 저하 · ANA · 항-dsDNA 양성인 루푸스 신염(IV형).",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "usmle-2026-0319",
+  "exam": "usmle",
+  "step": "Step 1",
+  "subject": "Physiology",
+  "subject_file": "Physiology",
+  "subtopic": "Seven Liters of Ice Water a Day and Getting Up Four Times a Night Since a Motorcycle Crash Two Months Ago in a 34-Year-Old Woman",
+  "type": "Seven Liters of Ice Water a Day and Getting Up Four Times a Night Since a Motorcycle Crash Two Months Ago in a 34-Year-Old Woman",
+  "difficulty": 3,
+  "created": "2026-12-03",
+  "vignette": "A 34-year-old woman comes to the physician because of excessive thirst and frequent urination for 2 months. She drinks about 7 L of fluid daily, preferably ice-cold water, and wakes up four times nightly to urinate. Two months ago, she was hospitalized for 5 days after a motorcycle collision in which she sustained a skull base fracture; she did not require surgery. She has no history of psychiatric illness. She takes no medications and has never taken lithium. Her weight is stable. Her vital signs are shown. Mucous membranes are slightly dry. Visual fields are full to confrontation. Neurologic examination shows no focal findings. Laboratory results, including a water deprivation test, are shown.",
+  "question": "Which of the following is the most likely diagnosis?",
+  "options": [
+   "Central diabetes insipidus",
+   "Nephrogenic diabetes insipidus",
+   "Primary polydipsia",
+   "Osmotic diuresis",
+   "Cerebral salt wasting"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답근거: 3단계. ① 다뇨 + 소변 삼투압 90 · 혈청 Na 146 · glucose 정상 → 물 이뇨(삼투성 이뇨 · 일차성 다음증 가능성 낮음). ② 물 제한으로 혈청 306 에도 소변 105 → 요붕증. ③ desmopressin 뒤 470(50 % 넘게 상승) + 두개 기저부 골절 → 중추성 요붕증.\n- 오답감별:\n  - (B) 신장성 요붕증 — desmopressin 에 반응하지 않는다. 소변이 470 까지 올랐다.\n  - (C) 일차성 다음증 — Na 가 낮은 정상이고 물 제한으로 소변이 농축된다.\n  - (D) 삼투성 이뇨 — 소변 삼투압이 300 이상(등장 · 고장)이고 원인 용질(glucose · 요소 · mannitol)이 있다.\n  - (E) 뇌 염분 소모 — 저나트륨혈증 · 체액 감소와 Na 가 많은 소변이 특징이다. 이 환자는 Na 가 높고 소변이 묽다.\n- 임상핵심: 다뇨 + 묽은 소변: 물 제한으로 농축되면 일차성 다음증, 안 되면 요붕증 → desmopressin 에 50 % 넘게 오르면 중추성, 거의 안 오르면 신장성.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 393장 Disorders of the Neurohypophysis; Harrison's Principles of Internal Medicine, 22e. 56장 Fluid and Electrolyte Disturbances",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "3단계. ① 다뇨 + 소변 삼투압 90 · 혈청 Na 146 · glucose 정상 → 물 이뇨(삼투성 이뇨 · 일차성 다음증 가능성 낮음). ② 물 제한으로 혈청 306 에도 소변 105 → 요붕증. ③ desmopressin 뒤 470(50 % 넘게 상승) + 두개 기저부 골절 → 중추성 요붕증."
+   },
+   {
+    "k": "오답감별",
+    "v": "(B) 신장성 요붕증 — desmopressin 에 반응하지 않는다. 소변이 470 까지 올랐다.\n(C) 일차성 다음증 — Na 가 낮은 정상이고 물 제한으로 소변이 농축된다.\n(D) 삼투성 이뇨 — 소변 삼투압이 300 이상(등장 · 고장)이고 원인 용질(glucose · 요소 · mannitol)이 있다.\n(E) 뇌 염분 소모 — 저나트륨혈증 · 체액 감소와 Na 가 많은 소변이 특징이다. 이 환자는 Na 가 높고 소변이 묽다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "다뇨 + 묽은 소변: 물 제한으로 농축되면 일차성 다음증, 안 되면 요붕증 → desmopressin 에 50 % 넘게 오르면 중추성, 거의 안 오르면 신장성."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 393장 Disorders of the Neurohypophysis; Harrison's Principles of Internal Medicine, 22e. 56장 Fluid and Electrolyte Disturbances"
+   }
+  ],
+  "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 393장 Disorders of the Neurohypophysis; Harrison's Principles of Internal Medicine, 22e. 56장 Fluid and Electrolyte Disturbances)",
+  "vitals": [
+   {
+    "name": "Temperature",
+    "value": "36.8 °C (98.2 °F)"
+   },
+   {
+    "name": "Pulse",
+    "value": "82 /min"
+   },
+   {
+    "name": "Respirations",
+    "value": "14 /min"
+   },
+   {
+    "name": "Blood pressure",
+    "value": "118/74 mm Hg"
+   }
+  ],
+  "labs": [
+   {
+    "name": "Sodium",
+    "value": "146 mEq/L",
+    "ref": "136–145 mEq/L"
+   },
+   {
+    "name": "Potassium",
+    "value": "4.1 mEq/L",
+    "ref": "3.5–5.0 mEq/L"
+   },
+   {
+    "name": "Calcium",
+    "value": "9.4 mg/dL",
+    "ref": "8.4–10.2 mg/dL"
+   },
+   {
+    "name": "Glucose",
+    "value": "92 mg/dL",
+    "ref": "70–100 mg/dL"
+   },
+   {
+    "name": "Serum osmolality",
+    "value": "298 mOsm/kg H2O",
+    "ref": "275–295 mOsm/kg H2O"
+   },
+   {
+    "name": "Urine osmolality",
+    "value": "90 mOsm/kg H2O"
+   },
+   {
+    "name": "After 6 hours of water deprivation",
+    "value": "Serum osmolality 306 mOsm/kg H2O; urine osmolality 105 mOsm/kg H2O"
+   },
+   {
+    "name": "One hour after subcutaneous desmopressin",
+    "value": "Urine osmolality 470 mOsm/kg H2O"
+   }
+  ],
+  "appendix": {
+   "참고문헌": [
+    "Harrison's Principles of Internal Medicine, 22e. 393장 Disorders of the Neurohypophysis",
+    "Harrison's Principles of Internal Medicine, 22e. 56장 Fluid and Electrolyte Disturbances"
+   ]
+  },
+  "design": {
+   "target": "감별",
+   "decision": "물 제한에도 소변이 농축되지 않고 desmopressin 에 50 % 넘게 농축되면 중추성 요붕증이다.",
+   "rival": [
+    "B",
+    "C"
+   ],
+   "discriminator": "desmopressin 뒤 소변 삼투압 105 → 470 — 신장성 요붕증(B)은 거의 오르지 않는다. 처음 혈청 Na 146 · 삼투압 298 로 정상 상한 이상 — 일차성 다음증(C)은 Na 가 낮은 정상이고 물 제한으로 소변이 농축된다.",
+   "steps": 3,
+   "chain": [
+    "다뇨 + 소변 삼투압 90 · 혈청 Na 146, glucose 정상 → 삼투성 이뇨가 아닌 물 이뇨, 물을 먼저 잃음(일차성 다음증 가능성 낮음)",
+    "물 제한으로 혈청 삼투압 306 에도 소변 105 → 요붕증",
+    "desmopressin 뒤 소변 470(50 % 넘게 상승) + 두개 기저부 골절 → 중추성 요붕증"
+   ],
+   "key": [
+    {
+     "item": "Sodium",
+     "why": "146 — 물을 먼저 잃는 상태, 일차성 다음증(C)과 반대 방향",
+     "also": []
+    },
+    {
+     "item": "Urine osmolality",
+     "why": "90 — 묽은 소변",
+     "also": []
+    },
+    {
+     "item": "After 6 hours of water deprivation",
+     "why": "혈청 삼투압이 올라도 소변이 농축되지 않는다",
+     "also": []
+    },
+    {
+     "item": "One hour after subcutaneous desmopressin",
+     "why": "470 — 콩팥이 vasopressin 에 반응한다(B 가능성 낮음)",
+     "also": []
+    },
+    {
+     "item": "she sustained a skull base fracture",
+     "why": "뇌하수체 줄기 · 시상하부 손상",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "Glucose",
+     "why": "정상 — 삼투성 이뇨(D) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "Calcium",
+     "why": "정상 — 고칼슘혈증에 의한 신장성 요붕증(B) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "has never taken lithium",
+     "why": "lithium 에 의한 신장성 요붕증(B) 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "preferably ice-cold water",
+     "why": "요붕증에 흔하지만 단독으로 감별하지 못한다",
+     "also": []
+    }
+   ],
+   "summary": "Na 가 높은 정상 이상인 상태에서 묽은 소변을 많이 보고, 물 제한으로도 농축되지 않는다 — 요붕증이다. desmopressin 에 소변 삼투압이 50 % 넘게 올라 콩팥은 반응하므로 두개 기저부 골절 뒤의 중추성 요붕증이다.",
+   "switch": {
+    "choice": "B",
+    "condition": "desmopressin 뒤에도 소변 삼투압이 거의 오르지 않았다면(10 % 안팎) 신장성 요붕증(B)이다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "objective": "cn.physio.polyuria.water-deprivation-desmopressin",
+  "distractors": {
+   "B": {
+    "tempting": "물 제한에도 소변이 묽게 유지되는 것은 요붕증 두 형 모두의 공통 소견이다.",
+    "answer_first": "감별은 desmopressin 반응이다. 신장성 요붕증은 콩팥이 vasopressin 에 반응하지 않아 소변 삼투압이 거의 오르지 않는다. 이 환자는 105 → 470 으로 올랐다.",
+    "discriminator": "One hour after subcutaneous desmopressin — Urine osmolality 470.",
+    "when_right": "desmopressin 뒤에도 소변이 묽게 남을 때(lithium · 고칼슘혈증 · 저칼륨혈증 · 유전형).",
+    "split": ""
+   },
+   "C": {
+    "tempting": "하루 7 L 의 찬물을 마시니 물을 너무 많이 마셔서 소변이 묽은 것처럼 보인다.",
+    "answer_first": "일차성 다음증은 물이 남아 혈청 Na 가 낮은 정상이고, 물 제한으로 소변이 농축된다. 이 환자는 처음부터 Na 146 이고 제한해도 소변이 105 에 머문다.",
+    "discriminator": "Sodium 146 · 물 제한 뒤 urine osmolality 105.",
+    "when_right": "혈청 Na 가 낮은 정상이고 물 제한으로 소변이 농축될 때(정신질환 · phenothiazine 복용 등).",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "usmle-2026-0320",
+  "exam": "usmle",
+  "step": "Step 2",
+  "subject": "Internal Medicine",
+  "subject_file": "Internal Medicine",
+  "subtopic": "Lightheaded Spells and a Pulse of 42 Three Weeks After a Hiking Trip and an Expanding Red Patch on the Thigh in a 32-Year-Old Man From Connecticut Whose Tracing Is Shown",
+  "type": "Lightheaded Spells and a Pulse of 42 Three Weeks After a Hiking Trip and an Expanding Red Patch on the Thigh in a 32-Year-Old Man From Connecticut Whose Tracing Is Shown",
+  "difficulty": 4,
+  "created": "2026-12-03",
+  "vignette": "A 32-year-old man from Connecticut comes to the emergency department in July because of a 3-day history of fatigue and three episodes of lightheadedness while standing. He has not lost consciousness. Three weeks ago, he went hiking and camping in the woods; a few days later, he noticed a red patch on his left thigh that expanded to about 12 cm with central clearing and resolved without treatment. He has had mild knee and shoulder aches since then. He has no history of heart disease, and he takes no medications. He does not use illicit drugs. His vital signs are shown. He appears tired. Cardiac examination shows a regular, slow rhythm and no murmurs. The lungs are clear. There is no edema. Neurologic examination shows no abnormalities, including the facial nerves. Laboratory results are shown. An ECG is shown. He is admitted to a monitored bed, and transcutaneous pacing pads are placed.",
+  "question": "Which of the following is the most appropriate treatment?",
+  "options": [
+   "Oral doxycycline",
+   "Intravenous ceftriaxone",
+   "Permanent pacemaker implantation",
+   "Intravenous atropine",
+   "Oral azithromycin"
+  ],
+  "answer": 2,
+  "explanationText": "- 정답근거: 3단계. ① 숲 산행 · 중심부가 맑아지는 퍼지는 홍반 · Lyme 혈청 양성 → 파종된 Lyme 병. ② 심전도 완전 방실차단 + 어지럼 → 입원이 필요한 Lyme 심장염. ③ 차단은 가역적 → IV ceftriaxone(필요 시 임시 박동), 영구 박동기는 아니다.\n- 오답감별:\n  - (A) 경구 doxycycline — 증상 없는 1도 차단(PR < 300 ms) 외래 환자의 치료. 완전 방실차단은 입원 · IV 치료.\n  - (C) 영구 박동기 — Lyme 차단은 대개 풀리므로 항생제 뒤에도 지속될 때만.\n  - (D) atropine — 방실결절 수준 차단에 일시적으로 쓸 수 있으나 원인 치료가 아니다.\n  - (E) azithromycin — doxycycline · β-lactam 을 쓸 수 없는 유주성 홍반의 차선책이다. 심장염 치료가 아니다.\n- 임상핵심: Lyme 심장염: 증상 · PR ≥ 300 ms · 고도 차단이면 입원 + IV ceftriaxone(임시 박동), 가벼우면 경구 doxycycline — 영구 박동기는 차단이 지속될 때만.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 191장 Lyme Borreliosis; Harrison's Principles of Internal Medicine, 22e. 252장 The Bradyarrhythmias: Disorders of the Atrioventricular Node; Lantos PM, Rumbaugh J, Bockenstedt LK, et al. Clinical practice guidelines by the Infectious Diseases Society of America (IDSA), American Academy of Neurology (AAN), and American College of Rheumatology (ACR): 2020 guidelines for the prevention, diagnosis, and treatment of Lyme disease. Clin Infect Dis. 2021;72:e1-e48. PMID 33417672",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "3단계. ① 숲 산행 · 중심부가 맑아지는 퍼지는 홍반 · Lyme 혈청 양성 → 파종된 Lyme 병. ② 심전도 완전 방실차단 + 어지럼 → 입원이 필요한 Lyme 심장염. ③ 차단은 가역적 → IV ceftriaxone(필요 시 임시 박동), 영구 박동기는 아니다."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) 경구 doxycycline — 증상 없는 1도 차단(PR < 300 ms) 외래 환자의 치료. 완전 방실차단은 입원 · IV 치료.\n(C) 영구 박동기 — Lyme 차단은 대개 풀리므로 항생제 뒤에도 지속될 때만.\n(D) atropine — 방실결절 수준 차단에 일시적으로 쓸 수 있으나 원인 치료가 아니다.\n(E) azithromycin — doxycycline · β-lactam 을 쓸 수 없는 유주성 홍반의 차선책이다. 심장염 치료가 아니다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "Lyme 심장염: 증상 · PR ≥ 300 ms · 고도 차단이면 입원 + IV ceftriaxone(임시 박동), 가벼우면 경구 doxycycline — 영구 박동기는 차단이 지속될 때만."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 191장 Lyme Borreliosis; Harrison's Principles of Internal Medicine, 22e. 252장 The Bradyarrhythmias: Disorders of the Atrioventricular Node; Lantos PM, Rumbaugh J, Bockenstedt LK, et al. Clinical practice guidelines by the Infectious Diseases Society of America (IDSA), American Academy of Neurology (AAN), and American College of Rheumatology (ACR): 2020 guidelines for the prevention, diagnosis, and treatment of Lyme disease. Clin Infect Dis. 2021;72:e1-e48. PMID 33417672"
+   }
+  ],
+  "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 191장 Lyme Borreliosis; Harrison's Principles of Internal Medicine, 22e. 252장 The Bradyarrhythmias: Disorders of the Atrioventricular Node; Lantos PM, Rumbaugh J, Bockenstedt LK, et al. Clinical practice guidelines by the Infectious Diseases Society of America (IDSA), American Academy of Neurology (AAN), and American College of Rheumatology (ACR): 2020 guidelines for the prevention, diagnosis, and treatment of Lyme disease. Clin Infect Dis. 2021;72:e1-e48. PMID 33417672)",
+  "vitals": [
+   {
+    "name": "Temperature",
+    "value": "37.6 °C (99.7 °F)"
+   },
+   {
+    "name": "Pulse",
+    "value": "42 /min"
+   },
+   {
+    "name": "Respirations",
+    "value": "16 /min"
+   },
+   {
+    "name": "Blood pressure",
+    "value": "112/68 mm Hg"
+   }
+  ],
+  "labs": [
+   {
+    "name": "Potassium",
+    "value": "4.2 mEq/L",
+    "ref": "3.5–5.0 mEq/L"
+   },
+   {
+    "name": "Troponin I",
+    "value": "0.02 ng/mL",
+    "ref": "<0.04 ng/mL"
+   },
+   {
+    "name": "Thyroid-stimulating hormone",
+    "value": "1.9 μU/mL",
+    "ref": "0.5–5.0 μU/mL"
+   },
+   {
+    "name": "Lyme disease enzyme immunoassay",
+    "value": "Positive",
+    "ref": "Negative"
+   },
+   {
+    "name": "Lyme disease IgM and IgG Western blot",
+    "value": "Positive",
+    "ref": "Negative"
+   }
+  ],
+  "appendix": {
+   "참고문헌": [
+    "Harrison's Principles of Internal Medicine, 22e. 191장 Lyme Borreliosis",
+    "Harrison's Principles of Internal Medicine, 22e. 252장 The Bradyarrhythmias: Disorders of the Atrioventricular Node",
+    "Lantos PM, Rumbaugh J, Bockenstedt LK, et al. Clinical practice guidelines by the Infectious Diseases Society of America (IDSA), American Academy of Neurology (AAN), and American College of Rheumatology (ACR): 2020 guidelines for the prevention, diagnosis, and treatment of Lyme disease. Clin Infect Dis. 2021;72:e1-e48. PMID 33417672"
+   ]
+  },
+  "design": {
+   "target": "치료",
+   "decision": "증상 있는 완전 방실차단의 Lyme 심장염은 입원해 IV ceftriaxone 으로 치료하고, 차단이 풀리므로 영구 박동기를 바로 넣지 않는다.",
+   "rival": [
+    "A",
+    "C"
+   ],
+   "discriminator": "완전 방실차단 + 어지럼 — 경구 치료(A)는 PR 300 ms 미만 1도 차단의 외래 환자 몫이다. 젊은 남성 · 심장병 없음 · Lyme 혈청 양성 — 가역적 원인이 있어 영구 박동기(C)를 바로 넣지 않는다.",
+   "steps": 3,
+   "chain": [
+    "숲 산행 · 중심부가 맑아지는 퍼지는 홍반 · Lyme 혈청 양성 → 파종된 Lyme 병",
+    "심전도: 완전 방실차단 + 어지럼 → 입원 · 감시가 필요한 Lyme 심장염",
+    "가역적 차단 + 입원 환자 → IV ceftriaxone(임시 박동 대비), 영구 박동기 아님"
+   ],
+   "key": [
+    {
+     "item": "심전도: P 파와 QRS 가 서로 무관한 완전 방실차단, 좁은 QRS 이탈 박동",
+     "why": "고도 방실차단 — 입원 · 비경구 치료 기준",
+     "also": []
+    },
+    {
+     "item": "a red patch on his left thigh that expanded to about 12 cm with central clearing",
+     "why": "유주성 홍반",
+     "also": []
+    },
+    {
+     "item": "he went hiking and camping in the woods",
+     "why": "진드기 노출",
+     "also": []
+    },
+    {
+     "item": "Lyme disease IgM and IgG Western blot",
+     "why": "양성 — Lyme 병 확인",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "Troponin I",
+     "why": "정상 — 급성 심근경색에 의한 차단 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "Potassium",
+     "why": "정상 — 고칼륨혈증에 의한 차단 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "three episodes of lightheadedness while standing",
+     "why": "증상 있는 서맥 — 경구 외래 치료(A)가 아니다",
+     "also": []
+    },
+    {
+     "item": "He has no history of heart disease",
+     "why": "구조적 심장병 없음 — 가역적 원인 먼저(C 아님)",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "He is admitted to a monitored bed, and transcutaneous pacing pads are placed",
+     "why": "임시 박동 대비 — 치료 선택은 항생제",
+     "also": []
+    }
+   ],
+   "summary": "숲 노출 · 유주성 홍반 · 양성 혈청에 완전 방실차단과 어지럼이 있다 — 입원이 필요한 Lyme 심장염이다. IV ceftriaxone 으로 시작하고 필요하면 임시 박동을 하며, 차단이 대개 풀리므로 영구 박동기를 바로 넣지 않는다.",
+   "switch": {
+    "choice": "A",
+    "condition": "증상이 없고 PR 간격이 300 ms 미만인 1도 방실차단뿐이었다면 외래에서 경구 doxycycline(A)으로 치료한다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "objective": "cn.id.lyme-carditis.iv-ceftriaxone",
+  "distractors": {
+   "A": {
+    "tempting": "Lyme 병의 기본 약은 경구 doxycycline 이고, 심장염에도 경구 치료가 쓰인다.",
+    "answer_first": "경구 치료는 증상 없는 가벼운 1도 차단(PR < 300 ms) 외래 환자 몫이다. 증상 있는 완전 방실차단은 입원해 IV ceftriaxone 으로 시작한다(호전되면 경구로 바꿔 마친다).",
+    "discriminator": "심전도의 완전 방실차단 + 「lightheadedness」.",
+    "when_right": "증상 없는 1도 방실차단(PR < 300 ms) Lyme 심장염 · 유주성 홍반.",
+    "split": ""
+   },
+   "C": {
+    "tempting": "증상 있는 완전 방실차단의 표준 치료는 영구 심장박동기다.",
+    "answer_first": "가역적 원인(Lyme 심장염)이 있으면 먼저 원인을 치료한다. Lyme 의 방실차단은 항생제로 대개 며칠~몇 주에 풀리므로 그동안 임시 박동으로 버틴다.",
+    "discriminator": "젊음 · 심장병 없음 · Lyme 혈청 양성.",
+    "when_right": "가역적 원인이 없거나, 항생제 치료 뒤에도 완전 방실차단이 지속될 때.",
+    "split": ""
+   }
+  },
+  "figureSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 198\" width=\"900\" height=\"198\" role=\"img\" aria-label=\"ECG cavb · 42 bpm · 25 mm/s, 10 mm/mV\"><style>.bg{fill:#fff}.gmin{stroke:#f4c9c9;stroke-width:0.5}.gmaj{stroke:#e59a9a;stroke-width:1}.trace{fill:none;stroke:#111;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}.cap{font:11px -apple-system,Segoe UI,sans-serif;fill:#555}</style><rect class=\"bg\" x=\"0\" y=\"0\" width=\"900\" height=\"180\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"180\" class=\"gmaj\"/><line x1=\"6\" y1=\"0\" x2=\"6\" y2=\"180\" class=\"gmin\"/><line x1=\"12\" y1=\"0\" x2=\"12\" y2=\"180\" class=\"gmin\"/><line x1=\"18\" y1=\"0\" x2=\"18\" y2=\"180\" class=\"gmin\"/><line x1=\"24\" y1=\"0\" x2=\"24\" y2=\"180\" class=\"gmin\"/><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"180\" class=\"gmaj\"/><line x1=\"36\" y1=\"0\" x2=\"36\" y2=\"180\" class=\"gmin\"/><line x1=\"42\" y1=\"0\" x2=\"42\" y2=\"180\" class=\"gmin\"/><line x1=\"48\" y1=\"0\" x2=\"48\" y2=\"180\" class=\"gmin\"/><line x1=\"54\" y1=\"0\" x2=\"54\" y2=\"180\" class=\"gmin\"/><line x1=\"60\" y1=\"0\" x2=\"60\" y2=\"180\" class=\"gmaj\"/><line x1=\"66\" y1=\"0\" x2=\"66\" y2=\"180\" class=\"gmin\"/><line x1=\"72\" y1=\"0\" x2=\"72\" y2=\"180\" class=\"gmin\"/><line x1=\"78\" y1=\"0\" x2=\"78\" y2=\"180\" class=\"gmin\"/><line x1=\"84\" y1=\"0\" x2=\"84\" y2=\"180\" class=\"gmin\"/><line x1=\"90\" y1=\"0\" x2=\"90\" y2=\"180\" class=\"gmaj\"/><line x1=\"96\" y1=\"0\" x2=\"96\" y2=\"180\" class=\"gmin\"/><line x1=\"102\" y1=\"0\" x2=\"102\" y2=\"180\" class=\"gmin\"/><line x1=\"108\" y1=\"0\" x2=\"108\" y2=\"180\" class=\"gmin\"/><line x1=\"114\" y1=\"0\" x2=\"114\" y2=\"180\" class=\"gmin\"/><line x1=\"120\" y1=\"0\" x2=\"120\" y2=\"180\" class=\"gmaj\"/><line x1=\"126\" y1=\"0\" x2=\"126\" y2=\"180\" class=\"gmin\"/><line x1=\"132\" y1=\"0\" x2=\"132\" y2=\"180\" class=\"gmin\"/><line x1=\"138\" y1=\"0\" x2=\"138\" y2=\"180\" class=\"gmin\"/><line x1=\"144\" y1=\"0\" x2=\"144\" y2=\"180\" class=\"gmin\"/><line x1=\"150\" y1=\"0\" x2=\"150\" y2=\"180\" class=\"gmaj\"/><line x1=\"156\" y1=\"0\" x2=\"156\" y2=\"180\" class=\"gmin\"/><line x1=\"162\" y1=\"0\" x2=\"162\" y2=\"180\" class=\"gmin\"/><line x1=\"168\" y1=\"0\" x2=\"168\" y2=\"180\" class=\"gmin\"/><line x1=\"174\" y1=\"0\" x2=\"174\" y2=\"180\" class=\"gmin\"/><line x1=\"180\" y1=\"0\" x2=\"180\" y2=\"180\" class=\"gmaj\"/><line x1=\"186\" y1=\"0\" x2=\"186\" y2=\"180\" class=\"gmin\"/><line x1=\"192\" y1=\"0\" x2=\"192\" y2=\"180\" class=\"gmin\"/><line x1=\"198\" y1=\"0\" x2=\"198\" y2=\"180\" class=\"gmin\"/><line x1=\"204\" y1=\"0\" x2=\"204\" y2=\"180\" class=\"gmin\"/><line x1=\"210\" y1=\"0\" x2=\"210\" y2=\"180\" class=\"gmaj\"/><line x1=\"216\" y1=\"0\" x2=\"216\" y2=\"180\" class=\"gmin\"/><line x1=\"222\" y1=\"0\" x2=\"222\" y2=\"180\" class=\"gmin\"/><line x1=\"228\" y1=\"0\" x2=\"228\" y2=\"180\" class=\"gmin\"/><line x1=\"234\" y1=\"0\" x2=\"234\" y2=\"180\" class=\"gmin\"/><line x1=\"240\" y1=\"0\" x2=\"240\" y2=\"180\" class=\"gmaj\"/><line x1=\"246\" y1=\"0\" x2=\"246\" y2=\"180\" class=\"gmin\"/><line x1=\"252\" y1=\"0\" x2=\"252\" y2=\"180\" class=\"gmin\"/><line x1=\"258\" y1=\"0\" x2=\"258\" y2=\"180\" class=\"gmin\"/><line x1=\"264\" y1=\"0\" x2=\"264\" y2=\"180\" class=\"gmin\"/><line x1=\"270\" y1=\"0\" x2=\"270\" y2=\"180\" class=\"gmaj\"/><line x1=\"276\" y1=\"0\" x2=\"276\" y2=\"180\" class=\"gmin\"/><line x1=\"282\" y1=\"0\" x2=\"282\" y2=\"180\" class=\"gmin\"/><line x1=\"288\" y1=\"0\" x2=\"288\" y2=\"180\" class=\"gmin\"/><line x1=\"294\" y1=\"0\" x2=\"294\" y2=\"180\" class=\"gmin\"/><line x1=\"300\" y1=\"0\" x2=\"300\" y2=\"180\" class=\"gmaj\"/><line x1=\"306\" y1=\"0\" x2=\"306\" y2=\"180\" class=\"gmin\"/><line x1=\"312\" y1=\"0\" x2=\"312\" y2=\"180\" class=\"gmin\"/><line x1=\"318\" y1=\"0\" x2=\"318\" y2=\"180\" class=\"gmin\"/><line x1=\"324\" y1=\"0\" x2=\"324\" y2=\"180\" class=\"gmin\"/><line x1=\"330\" y1=\"0\" x2=\"330\" y2=\"180\" class=\"gmaj\"/><line x1=\"336\" y1=\"0\" x2=\"336\" y2=\"180\" class=\"gmin\"/><line x1=\"342\" y1=\"0\" x2=\"342\" y2=\"180\" class=\"gmin\"/><line x1=\"348\" y1=\"0\" x2=\"348\" y2=\"180\" class=\"gmin\"/><line x1=\"354\" y1=\"0\" x2=\"354\" y2=\"180\" class=\"gmin\"/><line x1=\"360\" y1=\"0\" x2=\"360\" y2=\"180\" class=\"gmaj\"/><line x1=\"366\" y1=\"0\" x2=\"366\" y2=\"180\" class=\"gmin\"/><line x1=\"372\" y1=\"0\" x2=\"372\" y2=\"180\" class=\"gmin\"/><line x1=\"378\" y1=\"0\" x2=\"378\" y2=\"180\" class=\"gmin\"/><line x1=\"384\" y1=\"0\" x2=\"384\" y2=\"180\" class=\"gmin\"/><line x1=\"390\" y1=\"0\" x2=\"390\" y2=\"180\" class=\"gmaj\"/><line x1=\"396\" y1=\"0\" x2=\"396\" y2=\"180\" class=\"gmin\"/><line x1=\"402\" y1=\"0\" x2=\"402\" y2=\"180\" class=\"gmin\"/><line x1=\"408\" y1=\"0\" x2=\"408\" y2=\"180\" class=\"gmin\"/><line x1=\"414\" y1=\"0\" x2=\"414\" y2=\"180\" class=\"gmin\"/><line x1=\"420\" y1=\"0\" x2=\"420\" y2=\"180\" class=\"gmaj\"/><line x1=\"426\" y1=\"0\" x2=\"426\" y2=\"180\" class=\"gmin\"/><line x1=\"432\" y1=\"0\" x2=\"432\" y2=\"180\" class=\"gmin\"/><line x1=\"438\" y1=\"0\" x2=\"438\" y2=\"180\" class=\"gmin\"/><line x1=\"444\" y1=\"0\" x2=\"444\" y2=\"180\" class=\"gmin\"/><line x1=\"450\" y1=\"0\" x2=\"450\" y2=\"180\" class=\"gmaj\"/><line x1=\"456\" y1=\"0\" x2=\"456\" y2=\"180\" class=\"gmin\"/><line x1=\"462\" y1=\"0\" x2=\"462\" y2=\"180\" class=\"gmin\"/><line x1=\"468\" y1=\"0\" x2=\"468\" y2=\"180\" class=\"gmin\"/><line x1=\"474\" y1=\"0\" x2=\"474\" y2=\"180\" class=\"gmin\"/><line x1=\"480\" y1=\"0\" x2=\"480\" y2=\"180\" class=\"gmaj\"/><line x1=\"486\" y1=\"0\" x2=\"486\" y2=\"180\" class=\"gmin\"/><line x1=\"492\" y1=\"0\" x2=\"492\" y2=\"180\" class=\"gmin\"/><line x1=\"498\" y1=\"0\" x2=\"498\" y2=\"180\" class=\"gmin\"/><line x1=\"504\" y1=\"0\" x2=\"504\" y2=\"180\" class=\"gmin\"/><line x1=\"510\" y1=\"0\" x2=\"510\" y2=\"180\" class=\"gmaj\"/><line x1=\"516\" y1=\"0\" x2=\"516\" y2=\"180\" class=\"gmin\"/><line x1=\"522\" y1=\"0\" x2=\"522\" y2=\"180\" class=\"gmin\"/><line x1=\"528\" y1=\"0\" x2=\"528\" y2=\"180\" class=\"gmin\"/><line x1=\"534\" y1=\"0\" x2=\"534\" y2=\"180\" class=\"gmin\"/><line x1=\"540\" y1=\"0\" x2=\"540\" y2=\"180\" class=\"gmaj\"/><line x1=\"546\" y1=\"0\" x2=\"546\" y2=\"180\" class=\"gmin\"/><line x1=\"552\" y1=\"0\" x2=\"552\" y2=\"180\" class=\"gmin\"/><line x1=\"558\" y1=\"0\" x2=\"558\" y2=\"180\" class=\"gmin\"/><line x1=\"564\" y1=\"0\" x2=\"564\" y2=\"180\" class=\"gmin\"/><line x1=\"570\" y1=\"0\" x2=\"570\" y2=\"180\" class=\"gmaj\"/><line x1=\"576\" y1=\"0\" x2=\"576\" y2=\"180\" class=\"gmin\"/><line x1=\"582\" y1=\"0\" x2=\"582\" y2=\"180\" class=\"gmin\"/><line x1=\"588\" y1=\"0\" x2=\"588\" y2=\"180\" class=\"gmin\"/><line x1=\"594\" y1=\"0\" x2=\"594\" y2=\"180\" class=\"gmin\"/><line x1=\"600\" y1=\"0\" x2=\"600\" y2=\"180\" class=\"gmaj\"/><line x1=\"606\" y1=\"0\" x2=\"606\" y2=\"180\" class=\"gmin\"/><line x1=\"612\" y1=\"0\" x2=\"612\" y2=\"180\" class=\"gmin\"/><line x1=\"618\" y1=\"0\" x2=\"618\" y2=\"180\" class=\"gmin\"/><line x1=\"624\" y1=\"0\" x2=\"624\" y2=\"180\" class=\"gmin\"/><line x1=\"630\" y1=\"0\" x2=\"630\" y2=\"180\" class=\"gmaj\"/><line x1=\"636\" y1=\"0\" x2=\"636\" y2=\"180\" class=\"gmin\"/><line x1=\"642\" y1=\"0\" x2=\"642\" y2=\"180\" class=\"gmin\"/><line x1=\"648\" y1=\"0\" x2=\"648\" y2=\"180\" class=\"gmin\"/><line x1=\"654\" y1=\"0\" x2=\"654\" y2=\"180\" class=\"gmin\"/><line x1=\"660\" y1=\"0\" x2=\"660\" y2=\"180\" class=\"gmaj\"/><line x1=\"666\" y1=\"0\" x2=\"666\" y2=\"180\" class=\"gmin\"/><line x1=\"672\" y1=\"0\" x2=\"672\" y2=\"180\" class=\"gmin\"/><line x1=\"678\" y1=\"0\" x2=\"678\" y2=\"180\" class=\"gmin\"/><line x1=\"684\" y1=\"0\" x2=\"684\" y2=\"180\" class=\"gmin\"/><line x1=\"690\" y1=\"0\" x2=\"690\" y2=\"180\" class=\"gmaj\"/><line x1=\"696\" y1=\"0\" x2=\"696\" y2=\"180\" class=\"gmin\"/><line x1=\"702\" y1=\"0\" x2=\"702\" y2=\"180\" class=\"gmin\"/><line x1=\"708\" y1=\"0\" x2=\"708\" y2=\"180\" class=\"gmin\"/><line x1=\"714\" y1=\"0\" x2=\"714\" y2=\"180\" class=\"gmin\"/><line x1=\"720\" y1=\"0\" x2=\"720\" y2=\"180\" class=\"gmaj\"/><line x1=\"726\" y1=\"0\" x2=\"726\" y2=\"180\" class=\"gmin\"/><line x1=\"732\" y1=\"0\" x2=\"732\" y2=\"180\" class=\"gmin\"/><line x1=\"738\" y1=\"0\" x2=\"738\" y2=\"180\" class=\"gmin\"/><line x1=\"744\" y1=\"0\" x2=\"744\" y2=\"180\" class=\"gmin\"/><line x1=\"750\" y1=\"0\" x2=\"750\" y2=\"180\" class=\"gmaj\"/><line x1=\"756\" y1=\"0\" x2=\"756\" y2=\"180\" class=\"gmin\"/><line x1=\"762\" y1=\"0\" x2=\"762\" y2=\"180\" class=\"gmin\"/><line x1=\"768\" y1=\"0\" x2=\"768\" y2=\"180\" class=\"gmin\"/><line x1=\"774\" y1=\"0\" x2=\"774\" y2=\"180\" class=\"gmin\"/><line x1=\"780\" y1=\"0\" x2=\"780\" y2=\"180\" class=\"gmaj\"/><line x1=\"786\" y1=\"0\" x2=\"786\" y2=\"180\" class=\"gmin\"/><line x1=\"792\" y1=\"0\" x2=\"792\" y2=\"180\" class=\"gmin\"/><line x1=\"798\" y1=\"0\" x2=\"798\" y2=\"180\" class=\"gmin\"/><line x1=\"804\" y1=\"0\" x2=\"804\" y2=\"180\" class=\"gmin\"/><line x1=\"810\" y1=\"0\" x2=\"810\" y2=\"180\" class=\"gmaj\"/><line x1=\"816\" y1=\"0\" x2=\"816\" y2=\"180\" class=\"gmin\"/><line x1=\"822\" y1=\"0\" x2=\"822\" y2=\"180\" class=\"gmin\"/><line x1=\"828\" y1=\"0\" x2=\"828\" y2=\"180\" class=\"gmin\"/><line x1=\"834\" y1=\"0\" x2=\"834\" y2=\"180\" class=\"gmin\"/><line x1=\"840\" y1=\"0\" x2=\"840\" y2=\"180\" class=\"gmaj\"/><line x1=\"846\" y1=\"0\" x2=\"846\" y2=\"180\" class=\"gmin\"/><line x1=\"852\" y1=\"0\" x2=\"852\" y2=\"180\" class=\"gmin\"/><line x1=\"858\" y1=\"0\" x2=\"858\" y2=\"180\" class=\"gmin\"/><line x1=\"864\" y1=\"0\" x2=\"864\" y2=\"180\" class=\"gmin\"/><line x1=\"870\" y1=\"0\" x2=\"870\" y2=\"180\" class=\"gmaj\"/><line x1=\"876\" y1=\"0\" x2=\"876\" y2=\"180\" class=\"gmin\"/><line x1=\"882\" y1=\"0\" x2=\"882\" y2=\"180\" class=\"gmin\"/><line x1=\"888\" y1=\"0\" x2=\"888\" y2=\"180\" class=\"gmin\"/><line x1=\"894\" y1=\"0\" x2=\"894\" y2=\"180\" class=\"gmin\"/><line x1=\"900\" y1=\"0\" x2=\"900\" y2=\"180\" class=\"gmaj\"/><line x1=\"0\" y1=\"0\" x2=\"900\" y2=\"0\" class=\"gmaj\"/><line x1=\"0\" y1=\"6\" x2=\"900\" y2=\"6\" class=\"gmin\"/><line x1=\"0\" y1=\"12\" x2=\"900\" y2=\"12\" class=\"gmin\"/><line x1=\"0\" y1=\"18\" x2=\"900\" y2=\"18\" class=\"gmin\"/><line x1=\"0\" y1=\"24\" x2=\"900\" y2=\"24\" class=\"gmin\"/><line x1=\"0\" y1=\"30\" x2=\"900\" y2=\"30\" class=\"gmaj\"/><line x1=\"0\" y1=\"36\" x2=\"900\" y2=\"36\" class=\"gmin\"/><line x1=\"0\" y1=\"42\" x2=\"900\" y2=\"42\" class=\"gmin\"/><line x1=\"0\" y1=\"48\" x2=\"900\" y2=\"48\" class=\"gmin\"/><line x1=\"0\" y1=\"54\" x2=\"900\" y2=\"54\" class=\"gmin\"/><line x1=\"0\" y1=\"60\" x2=\"900\" y2=\"60\" class=\"gmaj\"/><line x1=\"0\" y1=\"66\" x2=\"900\" y2=\"66\" class=\"gmin\"/><line x1=\"0\" y1=\"72\" x2=\"900\" y2=\"72\" class=\"gmin\"/><line x1=\"0\" y1=\"78\" x2=\"900\" y2=\"78\" class=\"gmin\"/><line x1=\"0\" y1=\"84\" x2=\"900\" y2=\"84\" class=\"gmin\"/><line x1=\"0\" y1=\"90\" x2=\"900\" y2=\"90\" class=\"gmaj\"/><line x1=\"0\" y1=\"96\" x2=\"900\" y2=\"96\" class=\"gmin\"/><line x1=\"0\" y1=\"102\" x2=\"900\" y2=\"102\" class=\"gmin\"/><line x1=\"0\" y1=\"108\" x2=\"900\" y2=\"108\" class=\"gmin\"/><line x1=\"0\" y1=\"114\" x2=\"900\" y2=\"114\" class=\"gmin\"/><line x1=\"0\" y1=\"120\" x2=\"900\" y2=\"120\" class=\"gmaj\"/><line x1=\"0\" y1=\"126\" x2=\"900\" y2=\"126\" class=\"gmin\"/><line x1=\"0\" y1=\"132\" x2=\"900\" y2=\"132\" class=\"gmin\"/><line x1=\"0\" y1=\"138\" x2=\"900\" y2=\"138\" class=\"gmin\"/><line x1=\"0\" y1=\"144\" x2=\"900\" y2=\"144\" class=\"gmin\"/><line x1=\"0\" y1=\"150\" x2=\"900\" y2=\"150\" class=\"gmaj\"/><line x1=\"0\" y1=\"156\" x2=\"900\" y2=\"156\" class=\"gmin\"/><line x1=\"0\" y1=\"162\" x2=\"900\" y2=\"162\" class=\"gmin\"/><line x1=\"0\" y1=\"168\" x2=\"900\" y2=\"168\" class=\"gmin\"/><line x1=\"0\" y1=\"174\" x2=\"900\" y2=\"174\" class=\"gmin\"/><line x1=\"0\" y1=\"180\" x2=\"900\" y2=\"180\" class=\"gmaj\"/><polyline class=\"trace\" points=\"0.0,90.0 0.6,90.0 1.2,90.0 1.8,90.0 2.4,90.0 3.0,90.0 3.6,90.0 4.2,90.0 4.8,90.0 5.4,90.0 6.0,90.0 6.6,90.0 7.2,90.0 7.8,90.0 8.4,90.0 9.0,90.0 9.6,90.0 10.2,90.0 10.8,90.0 11.4,90.0 12.0,90.0 12.6,90.0 13.2,90.0 13.8,90.0 14.4,90.0 15.0,90.0 15.6,90.0 16.2,90.0 16.8,90.0 17.4,90.0 18.0,90.0 18.6,90.0 19.2,90.0 19.8,90.0 20.4,90.0 21.0,90.0 21.6,90.0 22.2,90.0 22.8,90.0 23.4,90.0 24.0,90.0 24.6,89.9 25.2,89.9 25.8,89.9 26.4,89.8 27.0,89.7 27.6,89.6 28.2,89.4 28.8,89.2 29.4,88.9 30.0,88.5 30.6,88.1 31.2,87.7 31.8,87.1 32.4,86.6 33.0,85.9 33.6,85.3 34.2,84.7 34.8,84.1 35.4,83.6 36.0,83.2 36.6,83.0 37.2,82.8 37.8,82.8 38.4,83.0 39.0,83.2 39.6,83.6 40.2,84.1 40.8,84.7 41.4,85.3 42.0,85.9 42.6,86.6 43.2,87.1 43.8,87.7 44.4,88.1 45.0,88.5 45.6,88.9 46.2,89.2 46.8,89.4 47.4,89.6 48.0,89.7 48.6,89.8 49.2,89.9 49.8,89.9 50.4,89.9 51.0,90.0 51.6,90.0 52.2,90.0 52.8,90.0 53.4,90.0 54.0,90.0 54.6,90.0 55.2,90.0 55.8,90.0 56.4,90.0 57.0,90.0 57.6,90.0 58.2,90.0 58.8,90.0 59.4,90.0 60.0,89.9 60.6,89.9 61.2,89.9 61.8,89.8 62.4,89.8 63.0,89.7 63.6,89.6 64.2,89.4 64.8,89.2 65.4,89.0 66.0,88.6 66.6,88.2 67.2,87.7 67.8,87.0 68.4,86.2 69.0,85.2 69.6,84.1 70.2,82.7 70.8,81.0 71.4,79.2 72.0,77.0 72.6,74.6 73.2,72.0 73.8,69.0 74.4,65.9 75.0,62.5 75.6,59.0 76.2,55.5 76.8,51.8 77.4,48.2 78.0,44.8 78.6,41.5 79.2,38.5 79.8,35.9 80.4,33.7 81.0,32.0 81.6,30.8 82.2,30.3 82.8,30.3 83.4,30.9 84.0,32.1 84.6,33.9 85.2,36.2 85.8,38.9 86.4,42.0 87.0,45.4 87.6,49.0 88.2,52.7 88.8,56.5 89.4,60.3 90.0,63.9 90.6,67.5 91.2,70.9 91.8,74.1 92.4,77.0 93.0,79.7 93.6,82.2 94.2,84.5 94.8,86.5 95.4,88.4 96.0,90.0 96.6,91.6 97.2,92.9 97.8,94.2 98.4,95.4 99.0,96.5 99.6,97.5 100.2,98.6 100.8,99.6 101.4,100.5 102.0,101.5 102.6,102.5 103.2,103.4 103.8,104.4 104.4,105.4 105.0,106.3 105.6,107.3 106.2,108.2 106.8,109.1 107.4,110.0 108.0,110.9 108.6,111.8 109.2,112.5 109.8,113.3 110.4,114.0 111.0,114.6 111.6,115.2 112.2,115.7 112.8,116.1 113.4,116.5 114.0,116.7 114.6,116.9 115.2,117.0 115.8,117.0 116.4,116.9 117.0,116.7 117.6,116.5 118.2,116.1 118.8,115.7 119.4,115.2 120.0,114.6 120.6,114.0 121.2,113.3 121.8,112.5 122.4,111.7 123.0,110.9 123.6,110.0 124.2,109.1 124.8,108.2 125.4,107.2 126.0,106.2 126.6,105.2 127.2,104.2 127.8,103.1 128.4,102.0 129.0,100.9 129.6,99.7 130.2,98.5 130.8,97.3 131.4,96.1 132.0,94.8 132.6,93.5 133.2,92.3 133.8,91.0 134.4,89.9 135.0,88.8 135.6,87.8 136.2,87.0 136.8,86.3 137.4,85.9 138.0,85.6 138.6,85.4 139.2,85.5 139.8,85.7 140.4,85.9 141.0,86.3 141.6,86.8 142.2,87.2 142.8,87.7 143.4,88.1 144.0,88.5 144.6,88.9 145.2,89.2 145.8,89.4 146.4,89.6 147.0,89.7 147.6,89.9 148.2,89.9 148.8,90.0 149.4,90.0 150.0,90.0 150.6,89.9 151.2,90.0 151.8,90.0 152.4,90.0 153.0,90.0 153.6,90.0 154.2,90.0 154.8,90.0 155.4,90.0 156.0,90.0 156.6,90.0 157.2,90.0 157.8,90.0 158.4,90.0 159.0,90.0 159.6,90.0 160.2,90.0 160.8,90.0 161.4,90.0 162.0,90.0 162.6,90.0 163.2,90.0 163.8,90.0 164.4,90.0 165.0,90.0 165.6,90.0 166.2,90.0 166.8,90.0 167.4,90.0 168.0,90.0 168.6,90.0 169.2,90.0 169.8,90.0 170.4,90.0 171.0,90.0 171.6,90.0 172.2,90.0 172.8,90.0 173.4,90.0 174.0,90.0 174.6,90.0 175.2,90.0 175.8,90.0 176.4,90.0 177.0,90.0 177.6,90.0 178.2,90.0 178.8,90.0 179.4,90.0 180.0,90.0 180.6,90.0 181.2,90.0 181.8,90.0 182.4,90.0 183.0,90.0 183.6,90.0 184.2,90.0 184.8,90.0 185.4,90.0 186.0,90.0 186.6,90.0 187.2,90.0 187.8,90.0 188.4,90.0 189.0,90.0 189.6,90.0 190.2,90.0 190.8,90.0 191.4,90.0 192.0,90.0 192.6,90.0 193.2,90.0 193.8,90.0 194.4,90.0 195.0,90.0 195.6,90.0 196.2,90.0 196.8,90.0 197.4,90.0 198.0,90.0 198.6,90.0 199.2,90.0 199.8,90.0 200.4,90.0 201.0,90.0 201.6,90.0 202.2,90.0 202.8,90.0 203.4,90.0 204.0,90.0 204.6,90.0 205.2,90.0 205.8,90.0 206.4,90.0 207.0,90.0 207.6,90.0 208.2,90.0 208.8,90.0 209.4,90.0 210.0,90.0 210.6,90.0 211.2,90.0 211.8,90.0 212.4,90.0 213.0,90.0 213.6,90.0 214.2,90.0 214.8,90.0 215.4,90.0 216.0,90.0 216.6,90.0 217.2,90.0 217.8,90.0 218.4,90.0 219.0,90.0 219.6,90.0 220.2,90.0 220.8,90.0 221.4,90.0 222.0,90.0 222.6,90.0 223.2,90.0 223.8,90.0 224.4,89.9 225.0,89.9 225.6,89.9 226.2,89.8 226.8,89.7 227.4,89.6 228.0,89.4 228.6,89.2 229.2,89.0 229.8,88.7 230.4,88.3 231.0,87.8 231.6,87.3 232.2,86.8 232.8,86.2 233.4,85.5 234.0,84.9 234.6,84.3 235.2,83.8 235.8,83.4 236.4,83.0 237.0,82.9 237.6,82.8 238.2,82.9 238.8,83.1 239.4,83.5 240.0,84.0 240.6,84.5 241.2,85.1 241.8,85.7 242.4,86.4 243.0,86.9 243.6,87.5 244.2,88.0 244.8,88.4 245.4,88.8 246.0,89.1 246.6,89.3 247.2,89.5 247.8,89.6 248.4,89.8 249.0,89.8 249.6,89.9 250.2,89.9 250.8,90.0 251.4,90.0 252.0,90.0 252.6,90.0 253.2,90.0 253.8,90.0 254.4,90.0 255.0,90.0 255.6,90.0 256.2,90.0 256.8,90.0 257.4,90.0 258.0,90.0 258.6,90.0 259.2,90.0 259.8,90.0 260.4,90.0 261.0,90.0 261.6,90.0 262.2,90.0 262.8,90.0 263.4,90.0 264.0,90.0 264.6,90.0 265.2,90.0 265.8,90.0 266.4,90.0 267.0,90.0 267.6,90.0 268.2,90.0 268.8,90.0 269.4,90.0 270.0,90.0 270.6,90.0 271.2,90.0 271.8,90.0 272.4,90.0 273.0,90.0 273.6,90.0 274.2,89.9 274.8,89.9 275.4,89.9 276.0,89.9 276.6,89.8 277.2,89.7 277.8,89.6 278.4,89.5 279.0,89.3 279.6,89.0 280.2,88.7 280.8,88.3 281.4,87.8 282.0,87.1 282.6,86.3 283.2,85.4 283.8,84.2 284.4,82.9 285.0,81.3 285.6,79.4 286.2,77.4 286.8,75.0 287.4,72.4 288.0,69.5 288.6,66.4 289.2,63.0 289.8,59.6 290.4,56.0 291.0,52.3 291.6,48.7 292.2,45.2 292.8,41.9 293.4,38.9 294.0,36.2 294.6,34.0 295.2,32.2 295.8,30.9 296.4,30.3 297.0,30.2 297.6,30.8 298.2,31.9 298.8,33.6 299.4,35.8 300.0,38.5 300.6,41.5 301.2,44.9 301.8,48.5 302.4,52.2 303.0,56.0 303.6,59.7 304.2,63.4 304.8,67.0 305.4,70.4 306.0,73.6 306.6,76.6 307.2,79.4 307.8,81.9 308.4,84.2 309.0,86.2 309.6,88.1 310.2,89.8 310.8,91.3 311.4,92.7 312.0,94.0 312.6,95.2 313.2,96.3 313.8,97.4 314.4,98.4 315.0,99.4 315.6,100.4 316.2,101.4 316.8,102.3 317.4,103.3 318.0,104.3 318.6,105.2 319.2,106.2 319.8,107.1 320.4,108.1 321.0,109.0 321.6,109.9 322.2,110.8 322.8,111.6 323.4,112.4 324.0,113.2 324.6,113.8 325.2,114.4 325.8,115.0 326.4,115.4 327.0,115.7 327.6,116.0 328.2,116.1 328.8,116.0 329.4,115.9 330.0,115.5 330.6,115.1 331.2,114.4 331.8,113.6 332.4,112.7 333.0,111.7 333.6,110.6 334.2,109.4 334.8,108.2 335.4,107.0 336.0,105.9 336.6,104.8 337.2,103.9 337.8,103.0 338.4,102.2 339.0,101.6 339.6,101.1 340.2,100.7 340.8,100.3 341.4,100.0 342.0,99.7 342.6,99.4 343.2,99.1 343.8,98.7 344.4,98.4 345.0,98.0 345.6,97.6 346.2,97.1 346.8,96.6 347.4,96.2 348.0,95.7 348.6,95.2 349.2,94.7 349.8,94.3 350.4,93.9 351.0,93.5 351.6,93.1 352.2,92.8 352.8,92.4 353.4,92.1 354.0,91.9 354.6,91.7 355.2,91.4 355.8,91.3 356.4,91.1 357.0,90.9 357.6,90.8 358.2,90.7 358.8,90.6 359.4,90.5 360.0,90.4 360.6,90.4 361.2,90.3 361.8,90.3 362.4,90.2 363.0,90.2 363.6,90.2 364.2,90.1 364.8,90.0 365.4,90.0 366.0,90.0 366.6,90.0 367.2,90.0 367.8,90.0 368.4,90.0 369.0,90.0 369.6,90.0 370.2,90.0 370.8,90.0 371.4,90.0 372.0,90.0 372.6,90.0 373.2,90.0 373.8,90.0 374.4,90.0 375.0,90.0 375.6,90.0 376.2,90.0 376.8,90.0 377.4,90.0 378.0,90.0 378.6,90.0 379.2,90.0 379.8,90.0 380.4,90.0 381.0,90.0 381.6,90.0 382.2,90.0 382.8,90.0 383.4,90.0 384.0,90.0 384.6,90.0 385.2,90.0 385.8,90.0 386.4,90.0 387.0,90.0 387.6,90.0 388.2,90.0 388.8,90.0 389.4,90.0 390.0,90.0 390.6,90.0 391.2,90.0 391.8,90.0 392.4,90.0 393.0,90.0 393.6,90.0 394.2,90.0 394.8,90.0 395.4,90.0 396.0,90.0 396.6,90.0 397.2,90.0 397.8,90.0 398.4,90.0 399.0,90.0 399.6,90.0 400.2,90.0 400.8,90.0 401.4,90.0 402.0,90.0 402.6,90.0 403.2,90.0 403.8,90.0 404.4,90.0 405.0,90.0 405.6,90.0 406.2,90.0 406.8,90.0 407.4,90.0 408.0,90.0 408.6,90.0 409.2,90.0 409.8,90.0 410.4,90.0 411.0,90.0 411.6,90.0 412.2,90.0 412.8,90.0 413.4,90.0 414.0,90.0 414.6,90.0 415.2,90.0 415.8,90.0 416.4,90.0 417.0,90.0 417.6,90.0 418.2,90.0 418.8,90.0 419.4,90.0 420.0,90.0 420.6,90.0 421.2,90.0 421.8,90.0 422.4,90.0 423.0,90.0 423.6,90.0 424.2,90.0 424.8,89.9 425.4,89.9 426.0,89.8 426.6,89.8 427.2,89.6 427.8,89.5 428.4,89.3 429.0,89.1 429.6,88.8 430.2,88.4 430.8,88.0 431.4,87.5 432.0,86.9 432.6,86.4 433.2,85.7 433.8,85.1 434.4,84.5 435.0,84.0 435.6,83.5 436.2,83.1 436.8,82.9 437.4,82.8 438.0,82.9 438.6,83.0 439.2,83.4 439.8,83.8 440.4,84.3 441.0,84.9 441.6,85.5 442.2,86.2 442.8,86.8 443.4,87.3 444.0,87.8 444.6,88.3 445.2,88.7 445.8,89.0 446.4,89.2 447.0,89.4 447.6,89.6 448.2,89.7 448.8,89.8 449.4,89.9 450.0,89.9 450.6,89.9 451.2,90.0 451.8,90.0 452.4,90.0 453.0,90.0 453.6,90.0 454.2,90.0 454.8,90.0 455.4,90.0 456.0,90.0 456.6,90.0 457.2,90.0 457.8,90.0 458.4,90.0 459.0,90.0 459.6,90.0 460.2,90.0 460.8,90.0 461.4,90.0 462.0,90.0 462.6,90.0 463.2,90.0 463.8,90.0 464.4,90.0 465.0,90.0 465.6,90.0 466.2,90.0 466.8,90.0 467.4,90.0 468.0,90.0 468.6,90.0 469.2,90.0 469.8,90.0 470.4,90.0 471.0,90.0 471.6,90.0 472.2,90.0 472.8,90.0 473.4,90.0 474.0,90.0 474.6,90.0 475.2,90.0 475.8,90.0 476.4,90.0 477.0,90.0 477.6,90.0 478.2,90.0 478.8,90.0 479.4,90.0 480.0,90.0 480.6,90.0 481.2,90.0 481.8,90.0 482.4,90.0 483.0,90.0 483.6,90.0 484.2,90.0 484.8,90.0 485.4,90.0 486.0,90.0 486.6,90.0 487.2,90.0 487.8,90.0 488.4,90.0 489.0,89.9 489.6,89.9 490.2,89.9 490.8,89.8 491.4,89.7 492.0,89.6 492.6,89.5 493.2,89.3 493.8,89.0 494.4,88.7 495.0,88.3 495.6,87.8 496.2,87.2 496.8,86.5 497.4,85.5 498.0,84.4 498.6,83.1 499.2,81.5 499.8,79.7 500.4,77.7 501.0,75.3 501.6,72.7 502.2,69.9 502.8,66.8 503.4,63.5 504.0,60.1 504.6,56.5 505.2,52.9 505.8,49.2 506.4,45.7 507.0,42.4 507.6,39.3 508.2,36.6 508.8,34.2 509.4,32.4 510.0,31.1 510.6,30.4 511.2,30.2 511.8,30.7 512.4,31.7 513.0,33.4 513.6,35.5 514.2,38.1 514.8,41.1 515.4,44.4 516.0,47.9 516.6,51.6 517.2,55.4 517.8,59.2 518.4,62.9 519.0,66.5 519.6,69.9 520.2,73.2 520.8,76.2 521.4,79.0 522.0,81.5 522.6,83.9 523.2,85.9 523.8,87.8 524.4,89.5 525.0,91.0 525.6,92.4 526.2,93.7 526.8,94.8 527.4,95.8 528.0,96.7 528.6,97.5 529.2,98.3 529.8,98.9 530.4,99.5 531.0,100.0 531.6,100.5 532.2,100.9 532.8,101.2 533.4,101.6 534.0,101.9 534.6,102.3 535.2,102.7 535.8,103.2 536.4,103.7 537.0,104.4 537.6,105.1 538.2,106.0 538.8,106.9 539.4,108.0 540.0,109.0 540.6,110.1 541.2,111.1 541.8,112.1 542.4,113.0 543.0,113.8 543.6,114.5 544.2,115.0 544.8,115.3 545.4,115.6 546.0,115.6 546.6,115.5 547.2,115.3 547.8,115.0 548.4,114.6 549.0,114.0 549.6,113.4 550.2,112.7 550.8,111.9 551.4,111.1 552.0,110.3 552.6,109.4 553.2,108.5 553.8,107.6 554.4,106.6 555.0,105.7 555.6,104.8 556.2,103.9 556.8,102.9 557.4,102.1 558.0,101.2 558.6,100.4 559.2,99.6 559.8,98.8 560.4,98.1 561.0,97.4 561.6,96.7 562.2,96.1 562.8,95.5 563.4,95.0 564.0,94.5 564.6,94.0 565.2,93.6 565.8,93.2 566.4,92.8 567.0,92.5 567.6,92.2 568.2,91.9 568.8,91.7 569.4,91.5 570.0,91.3 570.6,91.1 571.2,91.0 571.8,90.8 572.4,90.7 573.0,90.6 573.6,90.5 574.2,90.4 574.8,90.4 575.4,90.3 576.0,90.3 576.6,90.2 577.2,90.2 577.8,90.2 578.4,90.1 579.0,90.0 579.6,90.0 580.2,90.0 580.8,90.0 581.4,90.0 582.0,90.0 582.6,90.0 583.2,90.0 583.8,90.0 584.4,90.0 585.0,90.0 585.6,90.0 586.2,90.0 586.8,90.0 587.4,90.0 588.0,90.0 588.6,90.0 589.2,90.0 589.8,90.0 590.4,90.0 591.0,90.0 591.6,90.0 592.2,90.0 592.8,90.0 593.4,90.0 594.0,90.0 594.6,90.0 595.2,90.0 595.8,90.0 596.4,90.0 597.0,90.0 597.6,90.0 598.2,90.0 598.8,90.0 599.4,90.0 600.0,90.0 600.6,90.0 601.2,90.0 601.8,90.0 602.4,90.0 603.0,90.0 603.6,90.0 604.2,90.0 604.8,90.0 605.4,90.0 606.0,90.0 606.6,90.0 607.2,90.0 607.8,90.0 608.4,90.0 609.0,90.0 609.6,90.0 610.2,90.0 610.8,90.0 611.4,90.0 612.0,90.0 612.6,90.0 613.2,90.0 613.8,90.0 614.4,90.0 615.0,90.0 615.6,90.0 616.2,90.0 616.8,90.0 617.4,90.0 618.0,90.0 618.6,90.0 619.2,90.0 619.8,90.0 620.4,90.0 621.0,90.0 621.6,90.0 622.2,90.0 622.8,90.0 623.4,90.0 624.0,90.0 624.6,89.9 625.2,89.9 625.8,89.9 626.4,89.8 627.0,89.7 627.6,89.6 628.2,89.4 628.8,89.2 629.4,88.9 630.0,88.5 630.6,88.1 631.2,87.7 631.8,87.1 632.4,86.6 633.0,85.9 633.6,85.3 634.2,84.7 634.8,84.1 635.4,83.6 636.0,83.2 636.6,83.0 637.2,82.8 637.8,82.8 638.4,83.0 639.0,83.2 639.6,83.6 640.2,84.1 640.8,84.7 641.4,85.3 642.0,85.9 642.6,86.6 643.2,87.1 643.8,87.7 644.4,88.1 645.0,88.5 645.6,88.9 646.2,89.2 646.8,89.4 647.4,89.6 648.0,89.7 648.6,89.8 649.2,89.9 649.8,89.9 650.4,89.9 651.0,90.0 651.6,90.0 652.2,90.0 652.8,90.0 653.4,90.0 654.0,90.0 654.6,90.0 655.2,90.0 655.8,90.0 656.4,90.0 657.0,90.0 657.6,90.0 658.2,90.0 658.8,90.0 659.4,90.0 660.0,90.0 660.6,90.0 661.2,90.0 661.8,90.0 662.4,90.0 663.0,90.0 663.6,90.0 664.2,90.0 664.8,90.0 665.4,90.0 666.0,90.0 666.6,90.0 667.2,90.0 667.8,90.0 668.4,90.0 669.0,90.0 669.6,90.0 670.2,90.0 670.8,90.0 671.4,90.0 672.0,90.0 672.6,90.0 673.2,90.0 673.8,90.0 674.4,90.0 675.0,90.0 675.6,90.0 676.2,90.0 676.8,90.0 677.4,90.0 678.0,90.0 678.6,90.0 679.2,90.0 679.8,90.0 680.4,90.0 681.0,90.0 681.6,90.0 682.2,90.0 682.8,90.0 683.4,90.0 684.0,90.0 684.6,90.0 685.2,90.0 685.8,90.0 686.4,90.0 687.0,90.0 687.6,90.0 688.2,90.0 688.8,90.0 689.4,90.0 690.0,90.0 690.6,90.0 691.2,90.0 691.8,90.0 692.4,90.0 693.0,90.0 693.6,90.0 694.2,90.0 694.8,90.0 695.4,90.0 696.0,90.0 696.6,90.0 697.2,90.0 697.8,90.0 698.4,90.0 699.0,90.0 699.6,90.0 700.2,90.0 700.8,90.0 701.4,90.0 702.0,90.0 702.6,90.0 703.2,89.9 703.8,89.9 704.4,89.9 705.0,89.8 705.6,89.7 706.2,89.6 706.8,89.5 707.4,89.3 708.0,89.1 708.6,88.8 709.2,88.4 709.8,87.9 710.4,87.3 711.0,86.6 711.6,85.7 712.2,84.6 712.8,83.3 713.4,81.8 714.0,80.0 714.6,78.0 715.2,75.7 715.8,73.1 716.4,70.3 717.0,67.3 717.6,64.0 718.2,60.6 718.8,57.0 719.4,53.4 720.0,49.8 720.6,46.2 721.2,42.9 721.8,39.7 722.4,36.9 723.0,34.5 723.6,32.6 724.2,31.2 724.8,30.3 725.4,30.1 726.0,30.4 726.6,31.3 727.2,32.7 727.8,34.7 728.4,37.0 729.0,39.7 729.6,42.7 730.2,45.8 730.8,49.1 731.4,52.4 732.0,55.6 732.6,58.7 733.2,61.7 733.8,64.6 734.4,67.2 735.0,69.8 735.6,72.1 736.2,74.3 736.8,76.4 737.4,78.5 738.0,80.5 738.6,82.4 739.2,84.3 739.8,86.2 740.4,88.0 741.0,89.8 741.6,91.5 742.2,93.2 742.8,94.9 743.4,96.5 744.0,97.9 744.6,99.4 745.2,100.7 745.8,102.0 746.4,103.2 747.0,104.4 747.6,105.5 748.2,106.6 748.8,107.6 749.4,108.6 750.0,109.6 750.6,110.5 751.2,111.4 751.8,112.2 752.4,113.0 753.0,113.7 753.6,114.4 754.2,115.0 754.8,115.5 755.4,115.9 756.0,116.3 756.6,116.6 757.2,116.8 757.8,117.0 758.4,117.0 759.0,116.9 759.6,116.8 760.2,116.6 760.8,116.3 761.4,115.9 762.0,115.4 762.6,114.9 763.2,114.3 763.8,113.6 764.4,112.9 765.0,112.1 765.6,111.3 766.2,110.4 766.8,109.5 767.4,108.6 768.0,107.7 768.6,106.8 769.2,105.8 769.8,104.9 770.4,104.0 771.0,103.1 771.6,102.2 772.2,101.3 772.8,100.5 773.4,99.7 774.0,98.9 774.6,98.2 775.2,97.5 775.8,96.8 776.4,96.2 777.0,95.6 777.6,95.0 778.2,94.5 778.8,94.1 779.4,93.6 780.0,93.2 780.6,92.9 781.2,92.5 781.8,92.2 782.4,92.0 783.0,91.7 783.6,91.5 784.2,91.3 784.8,91.1 785.4,91.0 786.0,90.8 786.6,90.7 787.2,90.6 787.8,90.5 788.4,90.5 789.0,90.4 789.6,90.3 790.2,90.3 790.8,90.2 791.4,90.2 792.0,90.2 792.6,90.1 793.2,90.0 793.8,90.0 794.4,90.0 795.0,90.0 795.6,90.0 796.2,90.0 796.8,90.0 797.4,90.0 798.0,90.0 798.6,90.0 799.2,90.0 799.8,90.0 800.4,90.0 801.0,90.0 801.6,90.0 802.2,90.0 802.8,90.0 803.4,90.0 804.0,90.0 804.6,90.0 805.2,90.0 805.8,90.0 806.4,90.0 807.0,90.0 807.6,90.0 808.2,90.0 808.8,90.0 809.4,90.0 810.0,90.0 810.6,90.0 811.2,90.0 811.8,90.0 812.4,90.0 813.0,90.0 813.6,90.0 814.2,90.0 814.8,90.0 815.4,90.0 816.0,90.0 816.6,90.0 817.2,90.0 817.8,90.0 818.4,90.0 819.0,90.0 819.6,90.0 820.2,90.0 820.8,90.0 821.4,90.0 822.0,90.0 822.6,90.0 823.2,90.0 823.8,90.0 824.4,89.9 825.0,89.9 825.6,89.9 826.2,89.8 826.8,89.7 827.4,89.6 828.0,89.4 828.6,89.2 829.2,89.0 829.8,88.7 830.4,88.3 831.0,87.8 831.6,87.3 832.2,86.8 832.8,86.2 833.4,85.5 834.0,84.9 834.6,84.3 835.2,83.8 835.8,83.4 836.4,83.0 837.0,82.9 837.6,82.8 838.2,82.9 838.8,83.1 839.4,83.5 840.0,84.0 840.6,84.5 841.2,85.1 841.8,85.7 842.4,86.4 843.0,86.9 843.6,87.5 844.2,88.0 844.8,88.4 845.4,88.8 846.0,89.1 846.6,89.3 847.2,89.5 847.8,89.6 848.4,89.8 849.0,89.8 849.6,89.9 850.2,89.9 850.8,90.0 851.4,90.0 852.0,90.0 852.6,90.0 853.2,90.0 853.8,90.0 854.4,90.0 855.0,90.0 855.6,90.0 856.2,90.0 856.8,90.0 857.4,90.0 858.0,90.0 858.6,90.0 859.2,90.0 859.8,90.0 860.4,90.0 861.0,90.0 861.6,90.0 862.2,90.0 862.8,90.0 863.4,90.0 864.0,90.0 864.6,90.0 865.2,90.0 865.8,90.0 866.4,90.0 867.0,90.0 867.6,90.0 868.2,90.0 868.8,90.0 869.4,90.0 870.0,90.0 870.6,90.0 871.2,90.0 871.8,90.0 872.4,90.0 873.0,90.0 873.6,90.0 874.2,90.0 874.8,90.0 875.4,90.0 876.0,90.0 876.6,90.0 877.2,90.0 877.8,90.0 878.4,90.0 879.0,90.0 879.6,90.0 880.2,90.0 880.8,90.0 881.4,90.0 882.0,90.0 882.6,90.0 883.2,90.0 883.8,90.0 884.4,90.0 885.0,90.0 885.6,90.0 886.2,90.0 886.8,90.0 887.4,90.0 888.0,90.0 888.6,90.0 889.2,90.0 889.8,90.0 890.4,90.0 891.0,90.0 891.6,90.0 892.2,90.0 892.8,90.0 893.4,90.0 894.0,90.0 894.6,90.0 895.2,90.0 895.8,90.0 896.4,90.0 897.0,90.0 897.6,90.0 898.2,90.0 898.8,90.0 899.4,90.0 900.0,90.0\"/><text class=\"cap\" x=\"4\" y=\"193\">cavb · 42 bpm · 25 mm/s, 10 mm/mV</text></svg>"
+ },
+ {
+  "id": "usmle-2026-0321",
+  "exam": "usmle",
+  "step": "Step 2",
+  "subject": "Surgery",
+  "subject_file": "Surgery",
+  "subtopic": "A Tense, Drum-Like Belly and No Flatus for Two Days After Hip Fracture Repair in a 78-Year-Old Man Whose Distension Has Not Eased With Two Days of Tube Decompression",
+  "type": "A Tense, Drum-Like Belly and No Flatus for Two Days After Hip Fracture Repair in a 78-Year-Old Man Whose Distension Has Not Eased With Two Days of Tube Decompression",
+  "difficulty": 4,
+  "created": "2026-12-03",
+  "vignette": "A 78-year-old man has progressive abdominal distension on the fourth day after hemiarthroplasty for a femoral neck fracture. He has not passed flatus or stool for 2 days and reports mild abdominal discomfort but no severe pain. Two days ago, his oxycodone was discontinued, a nasogastric tube and a rectal tube were placed, he was made nil by mouth, and he was encouraged to change position frequently; his distension has not improved. He has hypertension treated with amlodipine. He has no history of asthma or heart disease. His vital signs are shown. The abdomen is markedly distended and tympanic, with mild diffuse tenderness and no guarding or rebound. Bowel sounds are hypoactive. Rectal examination shows an empty rectum. Laboratory results are shown. An ECG shows normal sinus rhythm. Abdominal x-ray shows diffuse dilation of the colon from the cecum to the descending colon; the cecal diameter is 11 cm, and it was 9 cm 2 days ago. CT scan of the abdomen with contrast shows no mechanical obstruction, pneumatosis, or free air.",
+  "question": "Which of the following is the most appropriate next step in management?",
+  "options": [
+   "Colonoscopic decompression",
+   "Exploratory laparotomy",
+   "Oral polyethylene glycol lavage",
+   "Observation for another 72 hours",
+   "Intravenous neostigmine"
+  ],
+  "answer": 5,
+  "explanationText": "- 정답근거: 3단계. ① 수술 뒤 맹장~하행결장 확장 + CT 기계적 폐쇄 없음 → 급성 결장 가성폐쇄. ② 48시간 보존 치료 실패 · 맹장 9 → 11 cm, 허혈 · 천공 없음 → 약물 감압 단계. ③ 서맥 · 천식 · 신부전 없음 → IV neostigmine(심장 감시 · atropine 준비).\n- 오답감별:\n  - (A) 대장내시경 감압 — neostigmine 실패 · 금기일 때. 금기가 없다.\n  - (B) 개복술 — 천공 · 허혈 · 복막염 징후가 있거나 내시경 감압까지 실패할 때. CT · 진찰 · lactate 에서 그런 소견이 없다.\n  - (C) 경구 polyethylene glycol — 늘어난 결장에 많은 양의 장세척액은 확장을 악화시킨다. 감압 뒤 재발 예방에 소량을 쓴다.\n  - (D) 관찰 연장 — 이미 48시간 실패했고 맹장이 커지고 있다.\n- 임상핵심: Ogilvie: 원인 교정 · 감압관 24–48시간 → 실패하거나 맹장 > 10–12 cm 면 IV neostigmine(금기: 서맥 · 천식 · 기계적 폐쇄) → 실패 시 대장내시경 → 천공 · 허혈이면 수술.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 341장 Acute Intestinal Obstruction",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "3단계. ① 수술 뒤 맹장~하행결장 확장 + CT 기계적 폐쇄 없음 → 급성 결장 가성폐쇄. ② 48시간 보존 치료 실패 · 맹장 9 → 11 cm, 허혈 · 천공 없음 → 약물 감압 단계. ③ 서맥 · 천식 · 신부전 없음 → IV neostigmine(심장 감시 · atropine 준비)."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) 대장내시경 감압 — neostigmine 실패 · 금기일 때. 금기가 없다.\n(B) 개복술 — 천공 · 허혈 · 복막염 징후가 있거나 내시경 감압까지 실패할 때. CT · 진찰 · lactate 에서 그런 소견이 없다.\n(C) 경구 polyethylene glycol — 늘어난 결장에 많은 양의 장세척액은 확장을 악화시킨다. 감압 뒤 재발 예방에 소량을 쓴다.\n(D) 관찰 연장 — 이미 48시간 실패했고 맹장이 커지고 있다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "Ogilvie: 원인 교정 · 감압관 24–48시간 → 실패하거나 맹장 > 10–12 cm 면 IV neostigmine(금기: 서맥 · 천식 · 기계적 폐쇄) → 실패 시 대장내시경 → 천공 · 허혈이면 수술."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 341장 Acute Intestinal Obstruction"
+   }
+  ],
+  "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 341장 Acute Intestinal Obstruction)",
+  "vitals": [
+   {
+    "name": "Temperature",
+    "value": "37.2 °C (99.0 °F)"
+   },
+   {
+    "name": "Pulse",
+    "value": "84 /min"
+   },
+   {
+    "name": "Respirations",
+    "value": "18 /min"
+   },
+   {
+    "name": "Blood pressure",
+    "value": "136/78 mm Hg"
+   }
+  ],
+  "labs": [
+   {
+    "name": "Leukocyte count",
+    "value": "8,900/mm3",
+    "ref": "4,500–11,000/mm3"
+   },
+   {
+    "name": "Potassium",
+    "value": "4.0 mEq/L",
+    "ref": "3.5–5.0 mEq/L"
+   },
+   {
+    "name": "Magnesium",
+    "value": "2.0 mg/dL",
+    "ref": "1.5–2.0 mg/dL"
+   },
+   {
+    "name": "Calcium",
+    "value": "9.0 mg/dL",
+    "ref": "8.4–10.2 mg/dL"
+   },
+   {
+    "name": "Creatinine",
+    "value": "0.9 mg/dL",
+    "ref": "0.7–1.3 mg/dL"
+   },
+   {
+    "name": "Lactate",
+    "value": "1.1 mmol/L",
+    "ref": "0.5–2.2 mmol/L"
+   },
+   {
+    "name": "Thyroid-stimulating hormone",
+    "value": "2.2 μU/mL",
+    "ref": "0.5–5.0 μU/mL"
+   }
+  ],
+  "appendix": {
+   "참고문헌": [
+    "Harrison's Principles of Internal Medicine, 22e. 341장 Acute Intestinal Obstruction"
+   ]
+  },
+  "design": {
+   "target": "다음 처치",
+   "decision": "보존 치료 48시간에도 맹장이 커지는 Ogilvie 증후군은 허혈 · 천공이 없고 금기가 없으면 IV neostigmine 으로 감압한다.",
+   "rival": [
+    "A",
+    "D"
+   ],
+   "discriminator": "보존 치료 48시간 실패 + 맹장 11 cm 로 커지는 중 — 관찰(D)을 이어 가지 않는다. neostigmine 금기(서맥 · 천식 · 기계적 폐쇄 · 신부전)가 없다 — 대장내시경(A)은 neostigmine 실패 · 금기일 때다.",
+   "steps": 3,
+   "chain": [
+    "수술 뒤 맹장~하행결장 확장 + CT 기계적 폐쇄 없음 → 급성 결장 가성폐쇄",
+    "48시간 보존 치료 실패 · 맹장 9 → 11 cm, 복막 자극 · 기복증 · 장벽 공기 없음 → 수술이 아닌 약물 감압 단계",
+    "정상 동리듬 · 맥박 84 · 천식 없음 · creatinine 정상 → IV neostigmine"
+   ],
+   "key": [
+    {
+     "item": "CT scan of the abdomen with contrast shows no mechanical obstruction, pneumatosis, or free air",
+     "why": "기계적 폐쇄 · 허혈 · 천공 없음 — 가성폐쇄, 수술(B) 불필요",
+     "also": []
+    },
+    {
+     "item": "the cecal diameter is 11 cm, and it was 9 cm 2 days ago",
+     "why": "커지는 맹장 — 관찰(D) 중단",
+     "also": []
+    },
+    {
+     "item": "his distension has not improved",
+     "why": "48시간 보존 치료 실패",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "Lactate",
+     "why": "정상 — 장 허혈 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "Potassium",
+     "why": "정상 — 교정할 전해질 이상 없음",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "no guarding or rebound",
+     "why": "복막염 없음 — 수술(B) 아님",
+     "also": []
+    },
+    {
+     "item": "He has no history of asthma or heart disease",
+     "why": "neostigmine 금기 없음",
+     "also": []
+    },
+    {
+     "item": "An ECG shows normal sinus rhythm",
+     "why": "서맥 · 전도 장애 없음 — neostigmine 가능",
+     "also": []
+    },
+    {
+     "item": "Creatinine",
+     "why": "정상 — neostigmine 은 신부전에서 용량 주의",
+     "also": []
+    }
+   ],
+   "background": [],
+   "summary": "수술 뒤 기계적 폐쇄 없는 결장 확장은 급성 결장 가성폐쇄다. 48시간 보존 치료에도 맹장이 커지고 허혈 · 천공이 없으며 서맥 · 천식 등 금기가 없으므로 IV neostigmine 이 다음 단계다.",
+   "switch": {
+    "choice": "A",
+    "condition": "서맥 · 활동성 기관지 연축 등으로 neostigmine 을 쓸 수 없거나 neostigmine 에도 감압되지 않았다면 대장내시경 감압(A)이다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "objective": "cn.gs.colonic-pseudo-obstruction.neostigmine",
+  "distractors": {
+   "A": {
+    "tempting": "늘어난 결장을 직접 감압하고 허혈도 볼 수 있는 대장내시경이 확실해 보인다.",
+    "answer_first": "대장내시경 감압은 재발이 흔하고 천공 위험이 있어 neostigmine 이 실패하거나 금기일 때 쓴다. 이 환자는 금기가 없다.",
+    "discriminator": "정상 동리듬 · 천식 없음 · creatinine 정상.",
+    "when_right": "neostigmine 금기(서맥 · 기관지 연축)이거나 neostigmine 뒤에도 감압이 안 될 때.",
+    "split": ""
+   },
+   "D": {
+    "tempting": "Ogilvie 증후군 대부분은 보존 치료로 풀리고 맹장이 12 cm 를 넘지 않았다.",
+    "answer_first": "보존 치료는 이미 48시간 했고 맹장이 9 → 11 cm 로 커지고 있다. 기다리면 허혈 · 천공 위험이 커진다.",
+    "discriminator": "「has not improved」 + 맹장 9 → 11 cm.",
+    "when_right": "보존 치료를 시작한 지 얼마 안 됐고 맹장이 커지지 않을 때.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "usmle-2026-0322",
+  "exam": "usmle",
+  "step": "Step 2",
+  "subject": "Neurology",
+  "subject_file": "Neurology",
+  "subtopic": "Tingling Feet, Then Legs Too Weak to Climb Stairs Over Five Days, Two Weeks After a Bout of Diarrhea in a 41-Year-Old Woman",
+  "type": "Tingling Feet, Then Legs Too Weak to Climb Stairs Over Five Days, Two Weeks After a Bout of Diarrhea in a 41-Year-Old Woman",
+  "difficulty": 3,
+  "created": "2026-12-03",
+  "vignette": "A 41-year-old woman comes to the emergency department because of progressive weakness for 5 days. It began with tingling in her toes and fingers, and her legs then became weak; since yesterday, she has been unable to climb stairs or walk without holding onto someone. Two weeks ago, she had 3 days of watery diarrhea that resolved without treatment. She has no double vision, drooping eyelids, or difficulty swallowing, and she has no back pain or urinary retention. She takes no medications and has not eaten home-canned foods. Her vital signs are shown. Muscle strength is 3/5 in the hip flexors and knee extensors, 4/5 in the ankle dorsiflexors, and 4+/5 in the upper extremities. Deep tendon reflexes are absent throughout. Sensation to vibration is mildly decreased in the toes. Pupils and extraocular movements are normal, and there is no facial weakness. There is no sensory level. Repeated hand-grip testing does not produce worsening weakness. Laboratory results are shown. MRI of the spine shows no abnormalities.",
+  "question": "Which of the following is the most appropriate treatment?",
+  "options": [
+   "Intravenous immune globulin",
+   "Intravenous methylprednisolone",
+   "Oral pyridostigmine",
+   "Botulinum antitoxin",
+   "Intravenous rituximab"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답근거: 3단계. ① 설사 2주 뒤 오르는 대칭 약화 + 반사 소실 + 저림 → Guillain-Barré 증후군. ② CSF 단백 98 · 세포 2 + 탈수초 신경전도 · 척추 MRI 정상 → AIDP 확인. ③ 도움 없이 못 걸음 · 발병 5일 → IVIG(또는 혈장 교환), 스테로이드는 효과 없음.\n- 오답감별:\n  - (B) 당질코르티코이드 — GBS 에서 효과가 없다(CIDP 에는 쓴다).\n  - (C) pyridostigmine — 중증 근무력증의 증상 치료. 반사 · 감각이 정상이고 피로성 약화가 특징이다.\n  - (D) 보툴리누스 항독소 — 하행성 마비 · 뇌신경 마비 · 동공 확대가 먼저 온다. 뇌신경 · 동공이 정상이다.\n  - (E) rituximab — GBS 의 표준 치료가 아니다.\n- 임상핵심: GBS: 걷지 못하면(또는 빠른 진행 · 호흡 · 연수 침범) 4주 안에 IVIG 또는 혈장 교환 — 스테로이드 ✗, 둘을 함께 쓰지 않는다. FVC · 흡기압을 반복해 잰다.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 458장 Guillain-Barré Syndrome and Other Immune-Mediated Neuropathies",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "3단계. ① 설사 2주 뒤 오르는 대칭 약화 + 반사 소실 + 저림 → Guillain-Barré 증후군. ② CSF 단백 98 · 세포 2 + 탈수초 신경전도 · 척추 MRI 정상 → AIDP 확인. ③ 도움 없이 못 걸음 · 발병 5일 → IVIG(또는 혈장 교환), 스테로이드는 효과 없음."
+   },
+   {
+    "k": "오답감별",
+    "v": "(B) 당질코르티코이드 — GBS 에서 효과가 없다(CIDP 에는 쓴다).\n(C) pyridostigmine — 중증 근무력증의 증상 치료. 반사 · 감각이 정상이고 피로성 약화가 특징이다.\n(D) 보툴리누스 항독소 — 하행성 마비 · 뇌신경 마비 · 동공 확대가 먼저 온다. 뇌신경 · 동공이 정상이다.\n(E) rituximab — GBS 의 표준 치료가 아니다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "GBS: 걷지 못하면(또는 빠른 진행 · 호흡 · 연수 침범) 4주 안에 IVIG 또는 혈장 교환 — 스테로이드 ✗, 둘을 함께 쓰지 않는다. FVC · 흡기압을 반복해 잰다."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 458장 Guillain-Barré Syndrome and Other Immune-Mediated Neuropathies"
+   }
+  ],
+  "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 458장 Guillain-Barré Syndrome and Other Immune-Mediated Neuropathies)",
+  "vitals": [
+   {
+    "name": "Temperature",
+    "value": "36.9 °C (98.4 °F)"
+   },
+   {
+    "name": "Pulse",
+    "value": "88 /min"
+   },
+   {
+    "name": "Respirations",
+    "value": "16 /min"
+   },
+   {
+    "name": "Blood pressure",
+    "value": "128/80 mm Hg"
+   },
+   {
+    "name": "Oxygen saturation",
+    "value": "98% on room air"
+   }
+  ],
+  "labs": [
+   {
+    "name": "Forced vital capacity",
+    "value": "2.6 L (80% of predicted)"
+   },
+   {
+    "name": "Maximal inspiratory pressure",
+    "value": "−55 cm H2O",
+    "ref": "More negative than −30 cm H2O"
+   },
+   {
+    "name": "Cerebrospinal fluid protein",
+    "value": "98 mg/dL",
+    "ref": "15–45 mg/dL"
+   },
+   {
+    "name": "Cerebrospinal fluid leukocyte count",
+    "value": "2/mm3",
+    "ref": "0–5/mm3"
+   },
+   {
+    "name": "Cerebrospinal fluid glucose",
+    "value": "62 mg/dL",
+    "ref": "40–70 mg/dL"
+   },
+   {
+    "name": "Nerve conduction studies",
+    "value": "Prolonged distal latencies, conduction block, and slowed conduction velocities"
+   }
+  ],
+  "appendix": {
+   "참고문헌": [
+    "Harrison's Principles of Internal Medicine, 22e. 458장 Guillain-Barré Syndrome and Other Immune-Mediated Neuropathies"
+   ]
+  },
+  "design": {
+   "target": "치료",
+   "decision": "도움 없이 걷지 못하는 발병 4주 안의 Guillain-Barré 증후군은 IVIG(또는 혈장 교환)로 치료하고, 당질코르티코이드는 쓰지 않는다.",
+   "rival": [
+    "B",
+    "C"
+   ],
+   "discriminator": "GBS 는 염증성 신경병증이지만 당질코르티코이드(B)는 효과가 없다. 반사 소실 · 감각 증상 · 반복 운동에 약해지지 않음 — 중증 근무력증(C)이 아니다.",
+   "steps": 3,
+   "chain": [
+    "설사 2주 뒤 오르는 대칭 약화 + 반사 소실 + 원위 저림 → Guillain-Barré 증후군",
+    "CSF 단백 98 · 세포 2(단백-세포 해리) + 신경전도 전도 차단 · 척추 MRI 정상 → AIDP 확인, 척수 병변 가능성 낮음",
+    "도움 없이 못 걸음 · 발병 5일 → IVIG(또는 혈장 교환), 스테로이드 아님"
+   ],
+   "key": [
+    {
+     "item": "Two weeks ago, she had 3 days of watery diarrhea",
+     "why": "선행 감염(Campylobacter 등)",
+     "also": []
+    },
+    {
+     "item": "Deep tendon reflexes are absent throughout",
+     "why": "반사 소실 — 말초 신경병증",
+     "also": []
+    },
+    {
+     "item": "Cerebrospinal fluid protein",
+     "why": "98 — 단백-세포 해리",
+     "also": []
+    },
+    {
+     "item": "Nerve conduction studies",
+     "why": "탈수초 소견",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "Pupils and extraocular movements are normal, and there is no facial weakness",
+     "why": "하행성 마비 · 동공 이상 없음 — 보툴리누스 중독(D) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "Repeated hand-grip testing does not produce worsening weakness",
+     "why": "피로성 없음 — 중증 근무력증(C) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "MRI of the spine shows no abnormalities",
+     "why": "척수 압박 · 척수염 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "she has been unable to climb stairs or walk without holding onto someone",
+     "why": "보행 불가 — 면역 치료 적응",
+     "also": []
+    },
+    {
+     "item": "Forced vital capacity",
+     "why": "유지 — 지금 삽관은 필요 없지만 계속 감시",
+     "also": []
+    }
+   ],
+   "background": [],
+   "summary": "설사 뒤 오르는 대칭 약화 · 반사 소실 · 단백-세포 해리 · 탈수초 신경전도는 Guillain-Barré 증후군이다. 걷지 못하는 발병 4주 안의 환자는 IVIG 또는 혈장 교환으로 치료하며, 당질코르티코이드는 효과가 없다.",
+   "switch": {
+    "choice": "B",
+    "condition": "증상이 8주 넘게 진행하거나 재발하는 만성 염증성 탈수초 다발신경병증(CIDP)이었다면 당질코르티코이드(B)가 1차 치료가 된다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "objective": "cn.neuro.guillain-barre.ivig-or-plasma-exchange",
+  "distractors": {
+   "B": {
+    "tempting": "자가면역 염증성 신경병증이니 고용량 스테로이드가 당연해 보인다.",
+    "answer_first": "GBS 에서 당질코르티코이드는 회복을 앞당기지 못한다는 것이 무작위 시험의 결론이다. 효과가 입증된 것은 IVIG 와 혈장 교환이다.",
+    "discriminator": "발병 5일의 급성 경과 — 급성 GBS 이지 CIDP 가 아니다.",
+    "when_right": "8주 넘게 진행하는 CIDP.",
+    "split": ""
+   },
+   "C": {
+    "tempting": "급성 근력 약화의 면역 신경근 질환으로 중증 근무력증을 떠올린다.",
+    "answer_first": "근무력증은 반사 · 감각이 정상이고 반복 운동에 약해지며 눈꺼풀 처짐 · 복시가 흔하다. 이 환자는 반사 소실 · 저림 · 감각 저하가 있고 피로성이 없다.",
+    "discriminator": "반사 소실 · 「Repeated hand-grip testing does not produce worsening weakness」.",
+    "when_right": "피로성 약화 · 눈꺼풀 처짐 · 복시 · 반사 정상인 중증 근무력증의 증상 치료.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "usmle-2026-0323",
+  "exam": "usmle",
+  "step": "Step 2",
+  "subject": "Pediatrics",
+  "subject_file": "Pediatrics",
+  "subtopic": "A Limp and Right Groin Pain Since Waking Up in a 5-Year-Old Boy Who Had a Runny Nose and Cough Ten Days Ago",
+  "type": "A Limp and Right Groin Pain Since Waking Up in a 5-Year-Old Boy Who Had a Runny Nose and Cough Ten Days Ago",
+  "difficulty": 3,
+  "created": "2026-12-03",
+  "vignette": "A 5-year-old boy is brought to the physician because of a limp and right groin pain since he woke up this morning. He has not had any known injury. Ten days ago, he had a runny nose and cough that resolved without treatment. He has not had fever, rash, or pain in other joints. He has met all developmental milestones, and his immunizations are up-to-date. He is at the 50th percentile for height and weight. His vital signs are shown. He appears well and is playing with toys in the examination room. He walks with an antalgic gait but bears weight on the right leg. He holds the right hip in slight flexion and external rotation; there is mild pain at the extremes of internal rotation and abduction. There is no warmth, swelling, or tenderness of the thigh or knee. Laboratory results are shown. X-rays of the pelvis show symmetric, normal-appearing femoral heads and physes. Ultrasonography shows a small right hip effusion.",
+  "question": "Which of the following is the most likely diagnosis?",
+  "options": [
+   "Septic arthritis of the hip",
+   "Legg-Calvé-Perthes disease",
+   "Slipped capital femoral epiphysis",
+   "Transient synovitis",
+   "Juvenile idiopathic arthritis"
+  ],
+  "answer": 4,
+  "explanationText": "- 정답근거: 3단계. ① 열 없음 · 체중 부하 · 백혈구 · ESR · CRP 정상 → 화농성 관절염 가능성 낮음(Kocher 0개). ② 하루 된 급성 발병 · 대퇴골두 · 골단 정상 → Perthes · SCFE 가능성 낮음. ③ 바이러스 감염 10일 뒤 + 소량 삼출 + 잘 노는 아이 → 일과성 활막염.\n- 오답감별:\n  - (A) 화농성 관절염 — 열 · 체중 부하 불가 · 염증 지표 상승이 흔하다. 하나도 없다.\n  - (B) Legg-Calvé-Perthes 병 — 몇 주에 걸친 서서한 파행 · 대퇴골두 변화. 하루 된 급성 경과 · 정상 방사선.\n  - (C) 대퇴골두 골단 분리증 — 비만 청소년(10–16세), 방사선에서 골단이 밀려 있다. 5세 정상 체중 · 골단 정상.\n  - (E) 소아 특발성 관절염 — 6주 이상 지속되는 관절염이 필요하다. 하루째다.\n- 임상핵심: 아이 엉덩이 통증 + 삼출: Kocher 기준(열 > 38.5 · 체중 부하 불가 · ESR > 40 · 백혈구 > 12,000, + CRP > 2) 많을수록 화농성 → 천자, 없으면 일과성 활막염 → NSAID · 경과 관찰.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 135장 Infectious Arthritis; Kocher MS, Zurakowski D, Kasser JR. Differentiating between septic arthritis and transient synovitis of the hip in children: an evidence-based clinical prediction algorithm. J Bone Joint Surg Am. 1999;81:1662-1670. PMID 10608376",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "3단계. ① 열 없음 · 체중 부하 · 백혈구 · ESR · CRP 정상 → 화농성 관절염 가능성 낮음(Kocher 0개). ② 하루 된 급성 발병 · 대퇴골두 · 골단 정상 → Perthes · SCFE 가능성 낮음. ③ 바이러스 감염 10일 뒤 + 소량 삼출 + 잘 노는 아이 → 일과성 활막염."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) 화농성 관절염 — 열 · 체중 부하 불가 · 염증 지표 상승이 흔하다. 하나도 없다.\n(B) Legg-Calvé-Perthes 병 — 몇 주에 걸친 서서한 파행 · 대퇴골두 변화. 하루 된 급성 경과 · 정상 방사선.\n(C) 대퇴골두 골단 분리증 — 비만 청소년(10–16세), 방사선에서 골단이 밀려 있다. 5세 정상 체중 · 골단 정상.\n(E) 소아 특발성 관절염 — 6주 이상 지속되는 관절염이 필요하다. 하루째다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "아이 엉덩이 통증 + 삼출: Kocher 기준(열 > 38.5 · 체중 부하 불가 · ESR > 40 · 백혈구 > 12,000, + CRP > 2) 많을수록 화농성 → 천자, 없으면 일과성 활막염 → NSAID · 경과 관찰."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 135장 Infectious Arthritis; Kocher MS, Zurakowski D, Kasser JR. Differentiating between septic arthritis and transient synovitis of the hip in children: an evidence-based clinical prediction algorithm. J Bone Joint Surg Am. 1999;81:1662-1670. PMID 10608376"
+   }
+  ],
+  "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 135장 Infectious Arthritis; Kocher MS, Zurakowski D, Kasser JR. Differentiating between septic arthritis and transient synovitis of the hip in children: an evidence-based clinical prediction algorithm. J Bone Joint Surg Am. 1999;81:1662-1670. PMID 10608376)",
+  "vitals": [
+   {
+    "name": "Temperature",
+    "value": "37.3 °C (99.1 °F)"
+   },
+   {
+    "name": "Pulse",
+    "value": "96 /min"
+   },
+   {
+    "name": "Respirations",
+    "value": "20 /min"
+   },
+   {
+    "name": "Blood pressure",
+    "value": "98/60 mm Hg"
+   }
+  ],
+  "labs": [
+   {
+    "name": "Leukocyte count",
+    "value": "8,400/mm3",
+    "ref": "5,000–14,500/mm3"
+   },
+   {
+    "name": "Erythrocyte sedimentation rate",
+    "value": "14 mm/h",
+    "ref": "0–20 mm/h"
+   },
+   {
+    "name": "C-reactive protein",
+    "value": "0.4 mg/dL",
+    "ref": "<1.0 mg/dL"
+   }
+  ],
+  "appendix": {
+   "참고문헌": [
+    "Harrison's Principles of Internal Medicine, 22e. 135장 Infectious Arthritis",
+    "Kocher MS, Zurakowski D, Kasser JR. Differentiating between septic arthritis and transient synovitis of the hip in children: an evidence-based clinical prediction algorithm. J Bone Joint Surg Am. 1999;81:1662-1670. PMID 10608376"
+   ]
+  },
+  "design": {
+   "target": "감별",
+   "decision": "열 · 체중 부하 불가 · 백혈구 · ESR · CRP 상승이 없는 바이러스 감염 뒤 급성 엉덩이 통증 + 소량 삼출은 일과성 활막염이다.",
+   "rival": [
+    "A",
+    "B"
+   ],
+   "discriminator": "Kocher 기준(열 > 38.5 °C · 체중 부하 불가 · ESR > 40 · 백혈구 > 12,000) 0개 + CRP 정상 — 화농성 관절염(A) 가능성이 낮다. 하루 된 급성 발병 · 대퇴골두 정상 — 몇 주에 걸쳐 오는 Perthes 병(B)과 다르다.",
+   "steps": 3,
+   "chain": [
+    "열 없음 · 체중 부하 · 백혈구 · ESR · CRP 정상 → 화농성 관절염 가능성 낮음",
+    "하루 된 급성 발병 · 대퇴골두 · 골단 정상 · 5세 정상 체중 → Perthes · SCFE 가능성 낮음",
+    "바이러스 감염 10일 뒤 + 소량 삼출 + 잘 노는 아이 → 일과성 활막염"
+   ],
+   "key": [
+    {
+     "item": "Ten days ago, he had a runny nose and cough",
+     "why": "선행 바이러스 감염",
+     "also": []
+    },
+    {
+     "item": "since he woke up this morning",
+     "why": "하루 된 급성 발병 — Perthes(B) 의 서서히 오는 경과와 다르다",
+     "also": []
+    },
+    {
+     "item": "Ultrasonography shows a small right hip effusion",
+     "why": "소량 삼출 — 일과성 활막염에 맞다(화농성에서도 보여 단독으로 가르지 못한다)",
+     "also": []
+    },
+    {
+     "item": "He appears well and is playing with toys in the examination room",
+     "why": "전신 상태 좋음",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "He has not had fever",
+     "why": "Kocher 기준의 열 없음 — 화농성 관절염(A) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "but bears weight on the right leg",
+     "why": "체중 부하 가능 — 화농성 관절염(A) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "Erythrocyte sedimentation rate",
+     "why": "14 — 화농성 관절염(A) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "C-reactive protein",
+     "why": "정상 — 화농성 관절염(A) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "X-rays of the pelvis show symmetric, normal-appearing femoral heads and physes",
+     "why": "SCFE(C) · 진행한 Perthes(B) 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [],
+   "summary": "바이러스 감염 뒤 급성 엉덩이 통증 · 소량 삼출이 있지만 열이 없고 체중을 싣고 염증 지표가 정상이다 — Kocher 기준 0개로 화농성 관절염 가능성이 낮다. 급성 경과 · 정상 방사선은 Perthes · SCFE 와 맞지 않아 일과성 활막염이다.",
+   "switch": {
+    "choice": "A",
+    "condition": "38.5 °C 넘는 열이 있고 체중을 싣지 못하며 ESR · 백혈구 · CRP 가 올랐다면 화농성 관절염(A)으로 보고 관절 천자를 한다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "objective": "cn.peds.limping-child.septic-vs-transient-synovitis",
+  "distractors": {
+   "A": {
+    "tempting": "아이의 급성 엉덩이 통증 · 굽힌 자세 · 관절 삼출은 놓치면 안 되는 화농성 관절염이다.",
+    "answer_first": "화농성 관절염은 열 · 체중 부하 불가 · ESR > 40 · 백혈구 > 12,000 · CRP 상승이 흔하다. 이 환자는 하나도 없고 잘 논다. 삼출 자체는 두 질환 모두에 있다.",
+    "discriminator": "열 없음 · 체중 부하 · ESR 14 · 백혈구 8,400 · CRP 0.4.",
+    "when_right": "열 · 체중 부하 불가 · 염증 지표 상승(Kocher 기준 3–4개)일 때.",
+    "split": ""
+   },
+   "B": {
+    "tempting": "4–8세 남아의 파행 · 엉덩이 통증 · 안쪽 회전 제한은 Perthes 병의 전형이다.",
+    "answer_first": "Perthes 병은 몇 주에 걸쳐 서서히 오는 통증 없거나 가벼운 파행이고, 방사선에서 대퇴골두 경화 · 납작해짐이 보인다. 이 환자는 오늘 아침 갑자기 시작됐고 대퇴골두가 정상이다.",
+    "discriminator": "「since he woke up this morning」 + 정상 대퇴골두.",
+    "when_right": "몇 주 이상의 파행 · 무릎 · 넓적다리 통증에 대퇴골두 변화가 있을 때(초기에는 MRI).",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "usmle-2026-0324",
+  "exam": "usmle",
+  "step": "Step 2",
+  "subject": "Obstetrics & Gynecology",
+  "subject_file": "Obstetrics & Gynecology",
+  "subtopic": "Spotting and Mild Left-Sided Cramping Six Weeks After Her Last Period in a 29-Year-Old Woman Whose hCG Has Barely Risen Over Two Days",
+  "type": "Spotting and Mild Left-Sided Cramping Six Weeks After Her Last Period in a 29-Year-Old Woman Whose hCG Has Barely Risen Over Two Days",
+  "difficulty": 4,
+  "created": "2026-12-03",
+  "vignette": "A 29-year-old woman, gravida 2, para 1, comes to the physician because of light vaginal spotting and mild left lower abdominal cramping for 2 days. Her last menstrual period was 6 weeks ago. Two days ago, she had a positive home pregnancy test, and her serum β-hCG concentration was measured. She has no history of pelvic surgery but was treated for chlamydial cervicitis 4 years ago. She is not breastfeeding and takes no medications. She wishes to have more children, lives 10 minutes from the hospital, and can return for follow-up visits. Her vital signs are shown. The abdomen is soft, with mild left lower quadrant tenderness and no rebound. Pelvic examination shows a closed cervical os, a small amount of blood in the vault, and mild left adnexal tenderness without cervical motion tenderness. Laboratory results are shown. Transvaginal ultrasonography shows an empty uterus with a thin endometrium and a 2.2-cm left adnexal mass separate from the ovary without fetal cardiac activity; there is no free fluid in the pelvis.",
+  "question": "Which of the following is the most appropriate next step in management?",
+  "options": [
+   "Laparoscopic salpingectomy",
+   "Dilation and curettage",
+   "Intramuscular methotrexate",
+   "Repeat β-hCG measurement in 48 hours",
+   "Intramuscular Rh immune globulin"
+  ],
+  "answer": 3,
+  "explanationText": "- 정답근거: 3단계. ① 빈 자궁 + 난소와 떨어진 부속기 종괴 + β-hCG 48시간 10 % 상승 → 난관 임신. ② 활력징후 안정 · 반동압통 · 복강 내 액체 없음 → 미파열, 내과적 치료 후보. ③ β-hCG 1,600 · 심박 없음 · 2.2 cm · 검사 정상 · 추적 가능 → methotrexate 근육 주사.\n- 오답감별:\n  - (A) 복강경 난관 절제 — 불안정 · 파열 · 약물 금기 · 추적 불가일 때. 해당하지 않는다.\n  - (B) 소파술 — 자궁 안 실패 임신과 위치 불명 임신을 가를 때 쓴다. 자궁 밖 종괴가 보여 진단이 됐다.\n  - (D) β-hCG 반복 — 위치 불명 임신의 추적. 난관 임신이 진단됐다.\n  - (E) Rh 면역글로불린 — Rh 음성 여성에게 준다. Rh 양성이다.\n- 임상핵심: 난관 임신 methotrexate: 안정 · 미파열 · β-hCG 낮을수록(< 5,000) · 심박 없음 · 종괴 < 3.5 cm · 혈구 · 간 · 신기능 정상 · 수유 아님 · 추적 가능. 하나라도 어긋나면 수술.\n- 출처: American College of Obstetricians and Gynecologists. ACOG Practice Bulletin No. 193: Tubal ectopic pregnancy. Obstet Gynecol. 2018;131:e91-e103. PMID 29470343",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "3단계. ① 빈 자궁 + 난소와 떨어진 부속기 종괴 + β-hCG 48시간 10 % 상승 → 난관 임신. ② 활력징후 안정 · 반동압통 · 복강 내 액체 없음 → 미파열, 내과적 치료 후보. ③ β-hCG 1,600 · 심박 없음 · 2.2 cm · 검사 정상 · 추적 가능 → methotrexate 근육 주사."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) 복강경 난관 절제 — 불안정 · 파열 · 약물 금기 · 추적 불가일 때. 해당하지 않는다.\n(B) 소파술 — 자궁 안 실패 임신과 위치 불명 임신을 가를 때 쓴다. 자궁 밖 종괴가 보여 진단이 됐다.\n(D) β-hCG 반복 — 위치 불명 임신의 추적. 난관 임신이 진단됐다.\n(E) Rh 면역글로불린 — Rh 음성 여성에게 준다. Rh 양성이다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "난관 임신 methotrexate: 안정 · 미파열 · β-hCG 낮을수록(< 5,000) · 심박 없음 · 종괴 < 3.5 cm · 혈구 · 간 · 신기능 정상 · 수유 아님 · 추적 가능. 하나라도 어긋나면 수술."
+   },
+   {
+    "k": "출처",
+    "v": "American College of Obstetricians and Gynecologists. ACOG Practice Bulletin No. 193: Tubal ectopic pregnancy. Obstet Gynecol. 2018;131:e91-e103. PMID 29470343"
+   }
+  ],
+  "source": "USMLE-style / MedKOS (American College of Obstetricians and Gynecologists. ACOG Practice Bulletin No. 193: Tubal ectopic pregnancy. Obstet Gynecol. 2018;131:e91-e103. PMID 29470343)",
+  "vitals": [
+   {
+    "name": "Temperature",
+    "value": "36.8 °C (98.2 °F)"
+   },
+   {
+    "name": "Pulse",
+    "value": "82 /min"
+   },
+   {
+    "name": "Respirations",
+    "value": "14 /min"
+   },
+   {
+    "name": "Blood pressure",
+    "value": "118/74 mm Hg"
+   }
+  ],
+  "labs": [
+   {
+    "name": "β-hCG (today)",
+    "value": "1,600 mIU/mL"
+   },
+   {
+    "name": "β-hCG (48 hours ago)",
+    "value": "1,450 mIU/mL"
+   },
+   {
+    "name": "Hemoglobin",
+    "value": "13.1 g/dL",
+    "ref": "12.0–16.0 g/dL"
+   },
+   {
+    "name": "Platelet count",
+    "value": "240,000/mm3",
+    "ref": "150,000–400,000/mm3"
+   },
+   {
+    "name": "Creatinine",
+    "value": "0.7 mg/dL",
+    "ref": "0.6–1.1 mg/dL"
+   },
+   {
+    "name": "Aspartate aminotransferase (AST)",
+    "value": "22 U/L",
+    "ref": "10–40 U/L"
+   },
+   {
+    "name": "Alanine aminotransferase (ALT)",
+    "value": "18 U/L",
+    "ref": "10–40 U/L"
+   },
+   {
+    "name": "Blood type",
+    "value": "O, Rh-positive"
+   }
+  ],
+  "appendix": {
+   "참고문헌": [
+    "American College of Obstetricians and Gynecologists. ACOG Practice Bulletin No. 193: Tubal ectopic pregnancy. Obstet Gynecol. 2018;131:e91-e103. PMID 29470343"
+   ]
+  },
+  "design": {
+   "target": "치료",
+   "decision": "안정적인 미파열 난관 임신에서 β-hCG < 5,000 · 심박 없음 · 종괴 < 3.5 cm · 혈구 · 간 · 신기능 정상 · 추적 가능하면 methotrexate 근육 주사다.",
+   "rival": [
+    "A",
+    "D"
+   ],
+   "discriminator": "활력징후 안정 · 복강 내 액체 없음 · 금기 없음 — 수술(A)이 필요하지 않다. 부속기 종괴가 보이고 β-hCG 가 거의 오르지 않는다 — 위치를 모르는 임신이 아니라 진단된 난관 임신이라 반복 측정(D)만 하지 않는다.",
+   "steps": 3,
+   "chain": [
+    "빈 자궁 + 난소와 떨어진 부속기 종괴 + β-hCG 48시간 10 % 상승 → 난관 임신",
+    "활력징후 안정 · 반동압통 없음 · 복강 내 액체 없음 · Hb 정상 → 미파열, 내과적 치료 후보",
+    "β-hCG 1,600 · 심박 없음 · 2.2 cm · 혈구 · 간 · 신기능 정상 · 추적 가능 → methotrexate 근육 주사"
+   ],
+   "key": [
+    {
+     "item": "an empty uterus with a thin endometrium and a 2.2-cm left adnexal mass separate from the ovary",
+     "why": "자궁 밖 임신 종괴",
+     "also": []
+    },
+    {
+     "item": "β-hCG (48 hours ago)",
+     "why": "1,450 → 1,600 — 정상 임신의 상승에 못 미친다",
+     "also": []
+    }
+   ],
+   "ruleOut": [],
+   "management": [
+    {
+     "item": "without fetal cardiac activity",
+     "why": "심박 없음 — methotrexate 성공 조건",
+     "also": []
+    },
+    {
+     "item": "there is no free fluid in the pelvis",
+     "why": "파열 · 출혈 없음 — 수술(A) 불필요",
+     "also": []
+    },
+    {
+     "item": "Aspartate aminotransferase (AST)",
+     "why": "정상 간기능 — methotrexate 금기 아님",
+     "also": []
+    },
+    {
+     "item": "Creatinine",
+     "why": "정상 신기능 — methotrexate 금기 아님",
+     "also": []
+    },
+    {
+     "item": "Platelet count",
+     "why": "정상 혈구 — methotrexate 금기 아님",
+     "also": []
+    },
+    {
+     "item": "lives 10 minutes from the hospital, and can return for follow-up visits",
+     "why": "추적 가능 — methotrexate 조건",
+     "also": []
+    },
+    {
+     "item": "Blood type",
+     "why": "Rh 양성 — Rh 면역글로불린(E) 불필요",
+     "also": []
+    },
+    {
+     "item": "She is not breastfeeding",
+     "why": "수유 중이면 methotrexate 금기",
+     "also": []
+    }
+   ],
+   "background": [],
+   "summary": "빈 자궁 · 부속기 종괴 · 거의 오르지 않는 β-hCG 는 난관 임신이다. 활력징후가 안정되고 파열 소견이 없으며 β-hCG · 종괴 크기 · 검사 · 추적 조건을 모두 갖춰 methotrexate 근육 주사가 적절하다.",
+   "switch": {
+    "choice": "A",
+    "condition": "저혈압 · 복막 자극 · 골반 내 다량 액체로 파열이 의심되거나, 수유 중 · 간 · 신기능 이상 등 methotrexate 금기가 있었다면 복강경 수술(A)이다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "objective": "cn.obgyn.ectopic-pregnancy.methotrexate-eligibility",
+  "distractors": {
+   "A": {
+    "tempting": "난관 임신의 확실한 치료는 수술로 제거하는 것이다.",
+    "answer_first": "안정적인 미파열 난관 임신이 methotrexate 조건을 모두 갖추면 수술 없이 약물로 치료할 수 있다. 수술은 불안정 · 파열 · 약물 금기 · 추적 불가일 때다.",
+    "discriminator": "활력징후 안정 · 「no free fluid」 · 정상 검사 · 추적 가능.",
+    "when_right": "혈역학 불안정 · 파열 의심 · methotrexate 금기 · 추적 불가 · 환자가 수술을 원할 때.",
+    "split": ""
+   },
+   "D": {
+    "tempting": "β-hCG 가 2,000 미만이라 위치를 확정하기 전에 다시 재 보는 것이 신중해 보인다.",
+    "answer_first": "반복 측정은 초음파에서 위치를 알 수 없는 임신일 때다. 이 환자는 자궁 밖 종괴가 보이고 β-hCG 가 거의 오르지 않아 난관 임신으로 진단됐다. 기대 요법은 β-hCG 가 낮고(< 200) 떨어질 때나 고려한다.",
+    "discriminator": "「2.2-cm left adnexal mass」 + 1,450 → 1,600.",
+    "when_right": "초음파에서 자궁 안 · 밖 모두 임신이 보이지 않는 위치 불명 임신.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "usmle-2026-0325",
+  "exam": "usmle",
+  "step": "Step 2",
+  "subject": "Psychiatry",
+  "subject_file": "Psychiatry",
+  "subtopic": "Daily Breast Self-Checks, Hours of Online Searching and Three Specialist Visits in Eight Months in a 38-Year-Old Woman With Only Occasional Mild Bloating",
+  "type": "Daily Breast Self-Checks, Hours of Online Searching and Three Specialist Visits in Eight Months in a 38-Year-Old Woman With Only Occasional Mild Bloating",
+  "difficulty": 3,
+  "created": "2026-12-03",
+  "vignette": "A 38-year-old woman comes to the physician requesting a CT scan of her abdomen because she is convinced that she has ovarian cancer. For the past 8 months, she has examined her breasts and abdomen every morning, spends 2 to 3 hours daily reading about cancer online, and has seen a gynecologist, a gastroenterologist, and a breast surgeon. Her only physical symptom is occasional mild bloating after meals, which does not interfere with her activities. Mammography 3 months ago, colonoscopy 2 months ago, and pelvic ultrasonography 1 month ago showed no abnormalities; she felt reassured for a few days after each test. Her concerns began after a coworker died of ovarian cancer. She works full time as an accountant and does not have excessive worries about her finances, family, or work. She has not had depressed mood, panic attacks, or intrusive thoughts unrelated to her health. She has no history of medical illness and takes no medications. Her vital signs are shown. Physical examination, including abdominal and pelvic examinations, shows no abnormalities. Laboratory results are shown.",
+  "question": "Which of the following is the most likely diagnosis?",
+  "options": [
+   "Generalized anxiety disorder",
+   "Illness anxiety disorder",
+   "Somatic symptom disorder",
+   "Factitious disorder",
+   "Functional neurological symptom disorder"
+  ],
+  "answer": 2,
+  "explanationText": "- 정답근거: 3단계. ① 8개월 난소암 확신 · 매일 확인 · 검색 · 여러 전문의 · 잠깐의 안심 → 건강 염려가 중심. ② 신체 증상은 가볍고 일상을 방해하지 않음 → 신체증상장애 가능성 낮음. ③ 걱정이 건강에만 · 의도적 생성 · 신경학적 증상 없음 → 질병불안장애.\n- 오답감별:\n  - (A) 범불안장애 — 여러 영역의 걱정이다. 걱정이 건강에만 있다.\n  - (C) 신체증상장애 — 괴로운 신체 증상이 중심이다. 증상이 가볍고 방해하지 않는다.\n  - (D) 인위성장애 — 환자 역할을 위해 증상 · 징후를 의도적으로 만든다. 그런 행동이 없다.\n  - (E) 기능성 신경학적 증상장애 — 신경 질환으로 설명되지 않는 운동 · 감각 증상이 있다. 신경학적 증상이 없다.\n- 임상핵심: 건강 걱정: 증상이 없거나 가볍고 「병에 걸렸다」는 생각이 중심이면 질병불안장애, 괴로운 증상 자체에 매달리면 신체증상장애, 걱정이 여러 영역이면 범불안장애.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 463장 Psychiatric Disorders; American Psychiatric Association. Diagnostic and Statistical Manual of Mental Disorders, 5th ed, Text Revision (DSM-5-TR). 2022.",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "3단계. ① 8개월 난소암 확신 · 매일 확인 · 검색 · 여러 전문의 · 잠깐의 안심 → 건강 염려가 중심. ② 신체 증상은 가볍고 일상을 방해하지 않음 → 신체증상장애 가능성 낮음. ③ 걱정이 건강에만 · 의도적 생성 · 신경학적 증상 없음 → 질병불안장애."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) 범불안장애 — 여러 영역의 걱정이다. 걱정이 건강에만 있다.\n(C) 신체증상장애 — 괴로운 신체 증상이 중심이다. 증상이 가볍고 방해하지 않는다.\n(D) 인위성장애 — 환자 역할을 위해 증상 · 징후를 의도적으로 만든다. 그런 행동이 없다.\n(E) 기능성 신경학적 증상장애 — 신경 질환으로 설명되지 않는 운동 · 감각 증상이 있다. 신경학적 증상이 없다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "건강 걱정: 증상이 없거나 가볍고 「병에 걸렸다」는 생각이 중심이면 질병불안장애, 괴로운 증상 자체에 매달리면 신체증상장애, 걱정이 여러 영역이면 범불안장애."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 463장 Psychiatric Disorders; American Psychiatric Association. Diagnostic and Statistical Manual of Mental Disorders, 5th ed, Text Revision (DSM-5-TR). 2022."
+   }
+  ],
+  "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 463장 Psychiatric Disorders; American Psychiatric Association. Diagnostic and Statistical Manual of Mental Disorders, 5th ed, Text Revision (DSM-5-TR). 2022.)",
+  "vitals": [
+   {
+    "name": "Temperature",
+    "value": "36.7 °C (98.1 °F)"
+   },
+   {
+    "name": "Pulse",
+    "value": "76 /min"
+   },
+   {
+    "name": "Respirations",
+    "value": "14 /min"
+   },
+   {
+    "name": "Blood pressure",
+    "value": "116/72 mm Hg"
+   }
+  ],
+  "labs": [
+   {
+    "name": "Hemoglobin",
+    "value": "13.4 g/dL",
+    "ref": "12.0–16.0 g/dL"
+   },
+   {
+    "name": "Thyroid-stimulating hormone",
+    "value": "2.1 μU/mL",
+    "ref": "0.5–5.0 μU/mL"
+   }
+  ],
+  "appendix": {
+   "참고문헌": [
+    "Harrison's Principles of Internal Medicine, 22e. 463장 Psychiatric Disorders",
+    "American Psychiatric Association. Diagnostic and Statistical Manual of Mental Disorders, 5th ed, Text Revision (DSM-5-TR). 2022."
+   ]
+  },
+  "design": {
+   "target": "진단",
+   "decision": "신체 증상이 없거나 가벼운데 심각한 병에 걸렸다는 걱정 · 확인 행동이 6개월 넘게 이어지면 질병불안장애다.",
+   "rival": [
+    "C",
+    "A"
+   ],
+   "discriminator": "신체 증상은 활동을 방해하지 않는 가벼운 더부룩함뿐 — 괴로운 신체 증상이 중심인 신체증상장애(C)가 아니다. 걱정이 건강에만 있고 재정 · 가족 · 일에는 없다 — 범불안장애(A)가 아니다.",
+   "steps": 3,
+   "chain": [
+    "8개월 동안 난소암에 걸렸다는 확신 · 매일 확인 · 검색 · 여러 전문의 방문 · 정상 결과에 잠깐만 안심 → 건강 염려가 중심인 장애",
+    "신체 증상은 가볍고 일상을 방해하지 않음 → 신체증상장애 가능성 낮음",
+    "걱정이 건강에만 · 의도적 증상 생성 없음 · 신경학적 증상 없음 → 질병불안장애"
+   ],
+   "key": [
+    {
+     "item": "she is convinced that she has ovarian cancer",
+     "why": "심각한 병에 걸렸다는 확신",
+     "also": []
+    },
+    {
+     "item": "For the past 8 months",
+     "why": "6개월 넘게 지속",
+     "also": []
+    },
+    {
+     "item": "she has examined her breasts and abdomen every morning",
+     "why": "지나친 확인 행동",
+     "also": []
+    },
+    {
+     "item": "she felt reassured for a few days after each test",
+     "why": "정상 결과에도 걱정이 돌아온다",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "Her only physical symptom is occasional mild bloating after meals, which does not interfere with her activities",
+     "why": "증상이 가볍다 — 신체증상장애(C) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "does not have excessive worries about her finances, family, or work",
+     "why": "걱정이 건강에만 — 범불안장애(A) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "intrusive thoughts unrelated to her health",
+     "why": "건강과 무관한 강박 사고 없음",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "Her concerns began after a coworker died of ovarian cancer",
+     "why": "흔한 촉발 계기 — 진단 기준은 아니다",
+     "also": []
+    },
+    {
+     "item": "Thyroid-stimulating hormone",
+     "why": "정상 — 갑상샘 질환에 의한 불안 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "summary": "신체 증상은 가볍고 일상을 방해하지 않는데 8개월째 난소암에 걸렸다고 확신하며 확인 · 검색 · 진료 찾기를 되풀이한다. 증상이 아니라 병에 대한 걱정이 중심이고 걱정이 건강에만 있어 질병불안장애다.",
+   "switch": {
+    "choice": "C",
+    "condition": "복통 · 더부룩함이 심해 일상을 방해하고 그 증상에 대한 생각 · 시간 · 에너지가 지나치다면 신체증상장애(C)다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "objective": "cn.psy.illness-anxiety.vs-somatic-symptom-disorder",
+  "distractors": {
+   "C": {
+    "tempting": "검사가 정상인데 몸 걱정으로 여러 의사를 찾아다니는 모습은 신체증상장애와 겹친다.",
+    "answer_first": "신체증상장애는 괴로운 신체 증상이 중심이고 그 증상에 지나치게 매달린다. 이 환자는 증상이 활동을 방해하지 않는 가벼운 더부룩함뿐이고, 걱정은 병에 걸렸다는 생각 자체다.",
+    "discriminator": "「occasional mild bloating … does not interfere with her activities」.",
+    "when_right": "괴롭거나 일상을 방해하는 신체 증상에 대한 생각 · 불안 · 시간이 지나칠 때.",
+    "split": ""
+   },
+   "A": {
+    "tempting": "하루 몇 시간씩 걱정하고 안심이 오래가지 않는 지속적 불안이다.",
+    "answer_first": "범불안장애는 재정 · 가족 · 일 등 여러 영역의 걱정이다. 이 환자의 걱정은 건강 한 가지에 묶여 있다.",
+    "discriminator": "「does not have excessive worries about her finances, family, or work」.",
+    "when_right": "6개월 넘게 여러 일상 영역의 통제하기 어려운 걱정 + 안절부절 · 피로 · 수면 장애.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
  }
 ];
