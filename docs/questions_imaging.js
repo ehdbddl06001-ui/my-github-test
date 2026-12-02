@@ -1802,6 +1802,7 @@ window.IMAGING_QUESTIONS = [
    }
   },
   "reviewStatus": "unreviewed",
+  "objective": "cn.pulm.pulmonary-embolism.intermediate-high-risk-management",
   "figureImg": {
    "src": "assets/imaging/imaging-2026-0859.jpg",
    "caption": "흉부 CT 폐동맥조영 축상면 — 출판된 증례 그림 한 컷 그대로, 검은 화살표는 원 그림의 것 (PMC Open Access Subset, CC BY — 크롭·보정 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",

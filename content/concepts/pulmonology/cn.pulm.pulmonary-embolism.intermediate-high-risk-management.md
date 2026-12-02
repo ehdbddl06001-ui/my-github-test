@@ -5,7 +5,7 @@ topic: Cardiology
 see_also: [Pulmonology, Emergency Medicine]
 date: 2026-09-23
 updated: 2026-12-02
-version: 4
+version: 6
 outline: h279            # 기본틀 슬롯(content/outline/subjects.yaml) — 해리슨 21판 279장 Deep-Venous Thrombosis and Pulmonary Thromboembolism(순환기내과 책)
 confidence: medium
 review_status: unreviewed
@@ -178,11 +178,12 @@ pitfalls:
   - contrast: "수술적 색전제거를 혈압이 유지되는 환자에게?"
     point: "수술적 색전제거는 고위험(쇼크)에서 혈전용해가 금기이거나 실패했을 때의 재관류 수단이다. 혈압이 유지되면 침습 위험이 이득을 넘는다."
     cites: ["harrison-21"]
-    covers: ["kmle-2026-1128:D"]
+    covers: ["kmle-2026-1128:D", "imaging-2026-0859:B"]
   - contrast: "아스피린으로 정맥혈전을 치료?"
     point: "아스피린은 혈소판을 막을 뿐 정맥 혈전의 주성분인 섬유소 형성을 막지 못한다. 급성 폐색전증의 치료 항응고를 대신하지 않는다."
     cites: ["?chest-vte-2021"]
     covers: ["kmle-2026-1128:E"]
+roots: [cn.physio.right-ventricle.afterload-interdependence]
 kr_diffs: [diff.cardio.vte.provoked-terminology, diff.cardio.vte.duration-minor-transient, diff.cardio.vte.ivc-filter]
 kr_diffs_skip: [diff.cardio.vte.postop-prophylaxis-risk-tiers, diff.cardio.vte.korean-lower-incidence-major-ortho, diff.cardio.vte.major-ortho-prophylaxis-options, diff.cardio.vte.medical-inpatient-prophylaxis, diff.cardio.vte.cancer-associated-agent, diff.cardio.vte.isolated-distal-dvt, diff.cardio.vte.pregnancy-pe-diagnosis]
 diagram:
@@ -246,6 +247,26 @@ variants:
     answer: "B"
     explanation: "나이·성별·유발 경위·검사 이름이 달라도 결정적 단서는 같다 — 혈압이 유지되고 젖산이 정상이라 고위험이 아니고, 우심실 기능장애 + 트로포닌 상승이라 중간-고위험이다. 첫 처치는 치료 용량 항응고(콩팥 기능이 정상이라 저분자량 헤파린)와 감시이며, 붕괴하면 구제 혈전용해로 넘어간다. 와파린은 효과가 나기까지 5일 이상 걸리고 초기 응고 경향이 있어 단독으로 시작하지 않는다. 필터는 항응고 금기·재발일 때, 수술적 색전제거는 쇼크에서 혈전용해 금기·실패일 때다."
     kind: application
+  - id: v3
+    of: imaging-2026-0859
+    flip: true
+    changed: "혈압 124/78 유지 → 저분자량 헤파린 6시간 뒤 수축기 78 mmHg 가 15분 넘게 지속·승압제 필요 ⇒ 중간-고위험이 고위험으로 넘어가 정답이 항응고·감시에서 구제 전신 혈전용해(알테플라제)로"
+    context: "같은 안장 색전 · 우심실 부담 환자가 감시 중 무너진 변형"
+    stem: "55세 남자가 장거리 버스 여행 이틀 뒤 화장실에서 잠깐 의식을 잃었다가 깨어 응급실에 왔다. CT 폐동맥조영에서 폐동맥 분지부에 걸친 안장 색전이 있고, 심초음파에서 우심실이 커져 있으며 트로포닌 I 와 BNP 가 올라 있었다. 내원 때 혈압은 122/76 mmHg 여서 저분자량 헤파린을 주고 집중치료실에서 감시하였다. 6시간 뒤 혈압이 78/48 mmHg 로 떨어져 수액 500 mL 를 주었으나 20분 넘게 수축기 80 mmHg 를 넘지 못해 노르에피네프린을 시작하였다. 맥박 128회/분, 젖산 3.8 mmol/L 이다. 최근 수술·외상·출혈·뇌졸중은 없다. 다음 처치로 가장 적절한 것은?"
+    choices: ["A. 저분자량 헤파린 유지와 감시", "B. 알테플라제 전신 투여", "C. 하대정맥 필터 삽입", "D. 생리식염수 2 L 추가 급속 투여", "E. 와파린으로 전환"]
+    answer: "B"
+    explanation: "같은 안장 색전이라도 치료를 가르는 것은 혈압이다. 감시 중 수축기 < 90 mmHg 가 15분 넘게 지속되고 승압제가 필요해졌으므로 고위험이 되었고, 금기가 없으니 구제 전신 혈전용해를 한다. 대량 수액은 늘어난 우심실의 벽 긴장과 중격 이동을 악화시킨다. 필터는 항응고 금기 · 재발일 때다."
+    kind: application
+  - id: v4
+    of: imaging-2026-0859
+    flip: false
+    changed: "58세 남자·비행 뒤 실신·영상 문항 → 46세 여자·경구 피임약 복용·숨참과 가슴 통증, 영상 대신 CT 소견 글로 제시 · 보기 순서 바꿈 ⇒ 혈압 유지 + 우심실 부담 + 안장 색전이라 답은 그대로 항응고와 집중 감시"
+    context: "겉모습만 바꾼 변형 — 「큰 색전 + 정상 혈압 + 우심실 부담」이라는 결정 단서는 같다"
+    stem: "46세 여자가 사흘 전부터 계단을 오를 때 숨이 차고 숨을 들이쉴 때 가슴이 아파 왔다. 경구 피임약을 3년째 먹고 있다. 혈압 132/84 mmHg, 맥박 112회/분, 호흡 24회/분, 산소포화도 92 % 이다. CT 폐동맥조영에서 폐동맥 분지부에 걸쳐 좌우 주폐동맥으로 이어지는 큰 충만 결손이 있고 우심실/좌심실 지름 비는 1.3 이다. 고감도 트로포닌 T 와 NT-proBNP 가 올라 있다. 크레아티닌 0.7 mg/dL, 혈소판 260,000 /mm³ 이고 출혈 병력은 없다. 가장 적절한 치료는?"
+    choices: ["A. 저분자량 헤파린 투여와 집중 감시", "B. 카테터 혈전 흡인술", "C. 알테플라제 전신 투여", "D. 하대정맥 필터 삽입", "E. 아스피린 투여 후 외래 추적"]
+    answer: "A"
+    explanation: "나이 · 성별 · 위험 인자 · 증상이 달라도 결정 단서는 같다 — 안장 색전이 크지만 혈압이 유지되고 우심실 확장 · 트로포닌 · NT-proBNP 상승이 있어 중간-고위험이다. 일차 치료는 치료 용량 항응고와 집중 감시이고, 혈역학이 무너질 때 구제 혈전용해나 카테터 · 수술 치료로 넘어간다. 혈전의 크기만으로 혈전용해 · 필터를 고르지 않는다."
+    kind: application
 figures_rejected:
 - asset: PMC-PMC13531219_VisualSummar
   reason: 그림 요약(도식) — CT 사진이 아니다
@@ -272,6 +293,23 @@ figures:
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13809852/
   asset: PMC-PMC13809852_FIGURE3
   privacy_check: 단일 축상 CT 한 장 — 측정선 숫자 외 환자 이름·등록번호·병원명·얼굴 없음
+- id: f2
+  file: docs/assets/figures/pmc-pmc12950287_figure3.jpg
+  kind: ct
+  at: 기전에서 소견으로
+  shows: CT 폐동맥조영 축상면 — 폐동맥이 좌우로 갈라지는 곳에 걸친 큰 혈전(안장 폐색전)
+  look_for:
+  - 검은 화살표 — 폐동맥 분지부의 조영되지 않는 충만 결손
+  - 밝게 조영된 폐동맥 안의 어두운 혈전 띠
+  label: 「CTA axial view of chest demonstrating saddle pulmonary embolism with a large clot burdenBlack arrows point to the thromboembolisms in the pulmonary artery.CTA, computed tomography angiography.」 — Syncope as the Sole Manifestation of a Saddle Pulmonary Embolism in a Hemodynamically Stable Patient
+  label_basis: published_figure
+  reference: 동료 심사 논문의 그림 설명(저자가 그 소견이라고 쓴 그림)
+  paper: Syncope as the Sole Manifestation of a Saddle Pulmonary Embolism in a Hemodynamically Stable Patient. Cureus
+  doi: 10.7759/cureus.102660
+  credit: 'Syncope as the Sole Manifestation of a Saddle Pulmonary Embolism in a Hemodynamically Stable Patient. Cureus. 2026 Jan 30;18(1):e102660. doi: 10.7759/cureus.102660 (CC BY) — Figure 3'
+  license: CC BY
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12950287/
+  asset: PMC-PMC12950287_Figure3
 ---
 
 ## 판단 — 왜 항응고 + 감시가 먼저인가

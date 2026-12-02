@@ -1,7 +1,7 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/concepts · content/papers  →  `python pipelines/export_related_web.py`로 재생성
 window.MEDKOS_RELATED = {
- "generated": "2026-12-01",
+ "generated": "2026-12-02",
  "concepts": {
   "cn.allergy.anaphylaxis.im-epinephrine-first": [
    {
@@ -702,6 +702,13 @@ window.MEDKOS_RELATED = {
     "id": "paper-2026-0464",
     "how": "a",
     "term": "c peptide"
+   }
+  ],
+  "cn.physio.right-ventricle.afterload-interdependence": [
+   {
+    "id": "paper-2026-0745",
+    "how": "a",
+    "term": "right ventricle"
    }
   ],
   "cn.physio.ventricular-activation.bundle-branch-block": [
@@ -1741,6 +1748,14 @@ window.MEDKOS_RELATED = {
     "cn.ent.hearing-loss.conductive-vs-sensorineural"
    ]
   },
+  "paper-2026-0745": {
+   "t": "Kartagener syndrome with pulmonary mycetoma and recurrent thromboembolism: A case report",
+   "j": "Medicine",
+   "d": "2026-10-09",
+   "c": [
+    "cn.physio.right-ventricle.afterload-interdependence"
+   ]
+  },
   "paper-2026-0748": {
    "t": "Nailfold Capillaroscopy Reveals Peripheral Microcirculatory Trajectories in Septic Shock",
    "j": "Journal of intensive care medicine",
@@ -2185,6 +2200,7 @@ window.MEDKOS_RELATED = {
   "cn.pharm.digoxin.na-k-atpase-inhibition": "디곡신 — Na⁺/K⁺-ATPase 를 막아 수축·전도·칼륨이 바뀐다",
   "cn.physio.hypoxemia.shunt-oxygen-unresponsive": "저산소혈증 기전 — 산소에 안 오르면 션트",
   "cn.physio.insulin-secretion.c-peptide-cosecretion": "인슐린 분비 — 프로인슐린이 잘려 C 펩티드와 함께 나온다",
+  "cn.physio.right-ventricle.afterload-interdependence": "우심실 후부하 — 늘어난 우심실이 좌심실을 누른다",
   "cn.physio.ventricular-activation.bundle-branch-block": "심실 탈분극 순서 — 늦게 깨는 쪽으로 QRS 끝이 향한다",
   "cn.prev.association-measures.rr-or-ar-selection": "역학 지표 — 설계가 쓸 수 있는 지표를 정한다",
   "cn.prev.diagnostic-test.predictive-value-prevalence-cutoff": "검사 타당도 — 유병률은 예측도만, 기준점은 둘 다",

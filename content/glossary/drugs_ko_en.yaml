@@ -231,6 +231,11 @@ drugs:
   아밀로라이드: amiloride
   트리암테렌: triamterene
   염화칼륨: potassium chloride
+  포스포마이신: fosfomycin
+  니트로푸란토인: nitrofurantoin
+  피브메실리남: pivmecillinam
+  시프로플록사신: ciprofloxacin
+  레보플록사신: levofloxacin
 
 classes:
   베타차단제: {en: beta-blocker, check: Adrenergic beta-Antagonists}
