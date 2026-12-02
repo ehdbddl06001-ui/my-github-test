@@ -4,8 +4,8 @@ type: concept
 topic: Gastroenterology
 see_also: [General Surgery, Infectious Disease]
 date: 2026-11-24
-updated: 2026-11-25
-version: 1
+updated: 2026-12-03
+version: 2
 outline: h344            # 기본틀 슬롯 — 해리슨 21판 344장 → 22판 355장 Cirrhosis and Its Complications
 roots_none: "복수 검사 수치 기준(이차성 복막염 기준)으로 다음 검사를 고르는 진단 경로 — 지침 수치 기준이다"
 confidence: medium
@@ -82,6 +82,8 @@ checks:
     a: "낮은 단백 복수는 옵소닌(보체·면역글로불린)이 적어 장에서 넘어온 한 균이 자리 잡기 쉽다. 반대로 단백·LDH 가 높고 포도당이 낮으면 장 내용물 유출과 많은 균·호중구의 소비를 뜻해 이차성을 의심한다."
   - q: "복수 그람 염색에서 그람 양성 알균·그람 음성 막대균·효모가 함께 보이면?"
     a: "여러 균은 장 천공을 시사하므로 이차성 복막염을 의심해 즉시 복부 CT 와 외과 협진을 한다."
+kr_diffs: [diff.gi.cirrhosis.sbp-prophylaxis]
+kr_diffs_skip: [diff.gi.hcc.surveillance-target, diff.gi.hcc.noninvasive-dx-population, diff.gi.hcc.indeterminate-nodule-followup, diff.gi.hcc.staging-system, diff.gi.cirrhosis.sodium-restriction, diff.gi.cirrhosis.varices-primary-prophylaxis, diff.gi.cirrhosis.hepatic-encephalopathy]
 figures_none: "복수 검사 수치로 가르는 검사 선택이 목표 — 영상은 다음 단계의 결과이지 판단 단서가 아니다"
 variants:
   - id: v1
@@ -105,6 +107,17 @@ variants:
     explanation: "혼돈으로 왔지만 열·복부 압통과 복수 호중구 6,100/μL 는 세균 복막염이고, 단백 > 1 g/dL·포도당 < 50 mg/dL·LDH 상승에 여러 균까지 보여 이차성 복막염이다. 혼돈은 감염이 부른 간성뇌증으로 설명된다. 천공·농양을 찾아 수술 여부를 정해야 하므로 즉시 복부 CT 를 찍고 외과에 알린다."
     kind: application
 sources:
+  - id: kr-kasl-cirrhosis
+    org: "대한간학회(KASL)"
+    title: "간경변증 진료 가이드라인: 복수 및 관련 합병증 2026"
+    kind: guideline
+    year: 2026
+    citation: "대한간학회. 간경변증 진료 가이드라인: 복수 및 관련 합병증. Clin Mol Hepatol 2026;32:961-1028"
+    doi: "10.3350/cmh.2026.0281"
+    pmid: "42050795"
+    checked_at: 2026-12-03
+    checked: "kr_vs_harrison diff.gi.cirrhosis.sbp-prophylaxis 의 원문 대조(p.987 권고 1 · 2)에서 옮김"
+    verified: citation
   - id: harrison-22
     org: "McGraw Hill"
     title: "Harrison's Principles of Internal Medicine, 22nd ed."
@@ -139,8 +152,9 @@ sources:
 - 자발성 세균 복막염은 열·복통·의식 변화·급성 신손상으로 오거나 아무 증상 없이 올 수 있어, 입원한 간경변 복수 환자에게는 천자를 넓게 한다 [[harrison-22: 355장 p.2716]].
 
 ## 권고와 예외
-- 자발성이면 3세대 세팔로스포린 5일과 알부민(1일 1.5 g/kg, 3일 1.0 g/kg)으로 신부전을 줄인다. 회복 뒤에는 퀴놀론 예방 [[harrison-22: 355장 p.2716]].
+- 자발성이면 3세대 세팔로스포린 5일과 알부민(1일 1.5 g/kg, 3일 1.0 g/kg)으로 신부전을 줄인다. 회복 뒤에는 재발 예방으로 리팍시민 또는 노르플록사신을 고려한다 [[kr-kasl-cirrhosis: p.987]](해리슨은 퀴놀론 예방 [[harrison-22: 355장 p.2716]] — 시험 쟁점 Z1).
 - 자발성으로 시작했어도 48시간에 좋아지지 않으면 재천자로 반응을 보고 이차성을 다시 생각한다 [[?aasld-ascites-2021]].
 
 ## 시험 쟁점 — 충돌·맥락·새 근거
-- 해당 없음(대조: 해리슨 22판 355장 p.2716, 342장 p.2597 — 이차성 기준 수치는 해리슨에 없어 지침 미대조로 둔다)
+- **Z1 맥락 · 자발성 세균 복막염 예방 항생제** — 시험 기준: 위장관 출혈이 있는 간경변 환자는 정맥 세프트리악손 1 g/일로 감염을 예방하고(A1), 자발성 세균 복막염에서 회복했거나 복수 단백 ≤ 1.5 g/dL 에 중증 간부전 · 신기능 장애 · 저나트륨혈증이 있으면 리팍시민 또는 노르플록사신 예방을 고려한다(A2) [[kr-kasl-cirrhosis: p.987]] / 다른 기준: 정맥류 출혈 때 예방 항생제(대개 세프트리악손), 자발성 세균 복막염 회복 뒤 재발 예방은 퀴놀론. 복수 단백 < 1.5 g/dL 은 위험 증가로만 적고 1차 예방 권고는 없다 [[harrison-22: 355장 p.2716]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 출혈 시 세프트리악손 · 2차 예방과 고위험 1차 예방에 리팍시민 또는 노르플록사신 · USMLE 출혈 시 세프트리악손 · 회복 뒤 퀴놀론 2차 예방.
+- 이차성 기준 수치는 해리슨에 없어 지침 미대조로 둔다(대조: 해리슨 22판 355장 p.2716, 342장 p.2597).
