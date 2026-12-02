@@ -5,13 +5,13 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4542,
+  "total": 4551,
   "byType": {
    "usmle": 312,
    "paper": 1017,
    "kmle": 2048,
+   "imaging": 883,
    "concept": 274,
-   "imaging": 874,
    "ailab": 14,
    "basic": 3
   },
@@ -25,7 +25,7 @@ window.MEDKOS_INDEX = {
    "Neurology": 157,
    "Pathology": 157,
    "Rheumatology": 155,
-   "순환기": 152,
+   "순환기": 155,
    "Orthopedics": 142,
    "Endocrinology": 141,
    "Hematology-Oncology": 138,
@@ -42,25 +42,25 @@ window.MEDKOS_INDEX = {
    "소화기": 52,
    "소아과": 45,
    "Physiology": 43,
-   "감염": 39,
+   "감염": 40,
    "응급·중환자": 39,
    "혈액·종양": 39,
    "내분비": 38,
+   "신경": 38,
    "신장·비뇨기": 38,
-   "신경": 37,
-   "병리·조직학": 34,
+   "병리·조직학": 35,
    "외과": 34,
+   "피부과": 33,
    "Pharmacology": 32,
-   "피부과": 32,
    "예방의학·역학": 28,
    "Biochemistry": 27,
    "Microbiology": 26,
    "Immunology": 25,
-   "근골격·류마티스": 23,
+   "근골격·류마티스": 24,
    "Internal Medicine": 21,
    "약리": 21,
    "정신과": 20,
-   "안과": 17,
+   "안과": 18,
    "이비인후과": 15,
    "영상의학": 13,
    "Emergency Medicine": 10,
@@ -82,7 +82,7 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3216,
+   "high": 3225,
    "medium": 1322,
    "low": 4
   },
@@ -696,6 +696,177 @@ window.MEDKOS_INDEX = {
    "path": "content/kmle/2026/kmle-2026-2069.md",
    "snippet": "34세 남자가 석 달 전부터 계단을 두 층 오르면 숨이 차고 저녁이면 발목이 붓는다며 왔다. 요즘은 가만히 있어도 가슴이 두근거릴 때가 잦다고 한다. 한 달 전 다른 병원 심장초음파에서 좌심실 박출률 28 %, 좌심실 확장기말 직경 75 mm이고 판막 이상은 없었으며, 관상동맥 CT에서 협착이 없었다. 그때부터 푸로세마이드만 먹고 있다. 술·담배는 하지 않고 가족 가운데 심장병이나 급사는 없다. 평지를 걷거나 일상 업무에는 불",
    "text": "Cardiology Three Months of Breathlessness on Two Flights of Stairs and Palpitations in a Man in His Mid-thirties Taking Only a Water Pill heart-failure cardiomyopathy gdmt KMLE 2026 / Claude 34세 남자가 석 달 전부터 계단을 두 층 오르면 숨이 차고 저녁이면 발목이 붓는다며 왔다. 요즘은 가만히 있어도 가슴이 두근거릴 때가 잦다고 한다. 한 달 전 다른 병원 심장초음파에서 좌심실 박출률 28 %, 좌심실 확장기말 직경 75 mm이고 판막 이상은 없었으며, 관상동맥 CT에서 협착이 없었다. 그때부터 푸로세마이드만 먹고 있다. 술·담배는 하지 않고 가족 가운데 심장병이나 급사는 없다. 평지를 걷거나 일상 업무에는 불편이 없다. 진찰에서 목정맥 팽대는 없고 양쪽 폐는 깨끗하며, 심첨 박동이 왼쪽 아래로 밀려 있고 발목에 가벼운 오목부종이 있다. 심전도는 동성 리듬이고 다른 이상은 없다. 검사 결과는 자료와 같다. 푸로세마이드에 더해 지금 시작할 약으로 가장 적절한 것은? A. 딜티아젬 B. 사쿠비트릴/발사르탄 C. 아미오다론 D. 이바브라딘 E. 히드랄라진·질산염 박출률 28 %의 HFrEF(비허혈성 확장성 심근병증, NYHA II)에 이뇨제만 쓰고 있다. 사망을 줄이는 기본 약을 시작해야 하고, 혈압·칼륨·크레아티닌이 허용하므로 사쿠비트릴/발사르탄을 시작한다. 딜티아젬은 음성 변력 작용으로 HFrEF를 악화시킨다."
+  },
+  {
+   "id": "imaging-2026-0884",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "ECG reading — fast pulse in a man with fever and cough",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202348Z_일일심전도_2026-12-03_3units_3q_abc1d2e6",
+   "confidence": "high",
+   "date": "2026-12-02",
+   "path": "content/imaging/2026/imaging-2026-0884.md",
+   "snippet": "A 45 year old man comes to the emergency department because of 3 days of fever, cough productive of yellow sputum, and malaise. He has no chest pain or history of heart disease. Temperature is 38.9°C (102°F), pulse is 110/min and regular, r",
+   "text": "순환기 ECG reading — fast pulse in a man with fever and cough opendata usmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202348Z_일일심전도_2026-12-03_3units_3q_abc1d2e6 A 45 year old man comes to the emergency department because of 3 days of fever, cough productive of yellow sputum, and malaise. He has no chest pain or history of heart disease. Temperature is 38.9°C (102°F), pulse is 110/min and regular, respirations are 20/min, and blood pressure is 124/78 mm Hg. Oxygen saturation is 95% on room air. Crackles are heard over the right lower lung field. Serum potassium is 4.1 mEq/L. A 12 lead ECG is shown. Which of the following is the most likely diagnosis? A. Sinus tachycardia B. Atrial flutter with 2:1 atrioventricular conduction C. Atrioventricular nodal reentrant tachycardia D. Multifocal atrial tachycardia E. Atrial fibrillation"
+  },
+  {
+   "id": "imaging-2026-0883",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 처치 — 수술 전 검사에서 나온 넓은 QRS",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202348Z_일일심전도_2026-12-03_3units_3q_abc1d2e6",
+   "confidence": "high",
+   "date": "2026-12-02",
+   "path": "content/imaging/2026/imaging-2026-0883.md",
+   "snippet": "58세 남자가 서혜부 탈장 수술 전 검사로 왔다. 증상은 없고 계단을 세 층 올라도 숨차거나 가슴이 아프지 않다. 실신한 적이 없다. 담배는 피우지 않는다. 혈압 128/80 mmHg, 맥박 68회/분, 호흡수 14회/분 이다. 심잡음은 없고 폐 소리는 깨끗하다. 흉부 X선 사진은 정상이다. 심초음파에서 좌심실 박출률 60 %, 우심실 크기와 폐동맥압은 정상이다. 12유도 심전도는 그림과 같다. 가장 적절한 처치는? A. 아미",
+   "text": "순환기 심전도 처치 — 수술 전 검사에서 나온 넓은 QRS opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202348Z_일일심전도_2026-12-03_3units_3q_abc1d2e6 58세 남자가 서혜부 탈장 수술 전 검사로 왔다. 증상은 없고 계단을 세 층 올라도 숨차거나 가슴이 아프지 않다. 실신한 적이 없다. 담배는 피우지 않는다. 혈압 128/80 mmHg, 맥박 68회/분, 호흡수 14회/분 이다. 심잡음은 없고 폐 소리는 깨끗하다. 흉부 X선 사진은 정상이다. 심초음파에서 좌심실 박출률 60 %, 우심실 크기와 폐동맥압은 정상이다. 12유도 심전도는 그림과 같다. 가장 적절한 처치는? A. 아미오다론 투여 B. 전기생리검사 후 수술 C. 추가 처치 없이 예정대로 수술 D. 영구 심박동기 삽입 E. 관상동맥조영술"
+  },
+  {
+   "id": "imaging-2026-0882",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 판독 — 두근거림으로 온 고령 여성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202348Z_일일심전도_2026-12-03_3units_3q_abc1d2e6",
+   "confidence": "high",
+   "date": "2026-12-02",
+   "path": "content/imaging/2026/imaging-2026-0882.md",
+   "snippet": "71세 여자가 사흘 전부터 가슴이 불규칙하게 두근거린다고 왔다. 가슴 통증과 실신은 없다. 고혈압으로 암로디핀을 먹고 있다. 혈압 138/82 mmHg, 맥박 82회/분이고 맥이 불규칙하다. 호흡수 16회/분, 체온 36.6 ℃ 이다. 폐 소리는 깨끗하고 하지 부종은 없다. 혈청 갑상선자극호르몬은 정상이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 2도 방실차단 모비츠 1형 B. 심방세동 C. ",
+   "text": "순환기 심전도 판독 — 두근거림으로 온 고령 여성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202348Z_일일심전도_2026-12-03_3units_3q_abc1d2e6 71세 여자가 사흘 전부터 가슴이 불규칙하게 두근거린다고 왔다. 가슴 통증과 실신은 없다. 고혈압으로 암로디핀을 먹고 있다. 혈압 138/82 mmHg, 맥박 82회/분이고 맥이 불규칙하다. 호흡수 16회/분, 체온 36.6 ℃ 이다. 폐 소리는 깨끗하고 하지 부종은 없다. 혈청 갑상선자극호르몬은 정상이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 2도 방실차단 모비츠 1형 B. 심방세동 C. 다소성 심방빈맥 D. 심방조동 E. 동성 부정맥"
+  },
+  {
+   "id": "imaging-2026-0881",
+   "type": "imaging",
+   "unit": "",
+   "topic": "신경",
+   "subtopic": "Neurology — pure motor weakness in a patient with hypertension",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "mr",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202156Z_일일영상_2026-12-03_6units_6q_77ac09b5",
+   "confidence": "high",
+   "date": "2026-12-02",
+   "path": "content/imaging/2026/imaging-2026-0881.md",
+   "snippet": "A 71 year old man comes to the emergency department because of weakness of his right arm and leg that he noticed on waking 6 hours ago. He has had hypertension for 25 years and type 2 diabetes mellitus. He is alert, speaks fluently, names o",
+   "text": "신경 Neurology — pure motor weakness in a patient with hypertension opendata usmle_style mr image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202156Z_일일영상_2026-12-03_6units_6q_77ac09b5 A 71 year old man comes to the emergency department because of weakness of his right arm and leg that he noticed on waking 6 hours ago. He has had hypertension for 25 years and type 2 diabetes mellitus. He is alert, speaks fluently, names objects correctly, and has no visual field defect or sensory loss. There is mild weakness of the right face, arm, and leg. Pulse is 76/min and regular, and blood pressure is 182/98 mm Hg. An ECG shows sinus rhythm with left ventricular hypertrophy. Carotid duplex ultrasonography shows no stenosis. MRI of the brain is shown. Which of the following is the most likely underlying mechanism? A. Lipohyalinosis of a small penetrating artery B. Embolism from the left atrial appendage C. Artery to artery embolism from the internal carotid artery D. Rupture of a Charcot Bouchard microaneurysm E. Cortical vein thrombosis"
+  },
+  {
+   "id": "imaging-2026-0880",
+   "type": "imaging",
+   "unit": "",
+   "topic": "근골격·류마티스",
+   "subtopic": "Orthopedics — a child who will not bear weight after a trampoline fall",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "xr_msk",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202156Z_일일영상_2026-12-03_6units_6q_77ac09b5",
+   "confidence": "high",
+   "date": "2026-12-02",
+   "path": "content/imaging/2026/imaging-2026-0880.md",
+   "snippet": "A 7 year old boy is brought to the emergency department 2 hours after he twisted his right leg when he landed awkwardly from a trampoline. The patient refuses to bear weight on the leg. He has no history of previous fractures. Pulse is 104/",
+   "text": "근골격·류마티스 Orthopedics — a child who will not bear weight after a trampoline fall opendata usmle_style xr_msk image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202156Z_일일영상_2026-12-03_6units_6q_77ac09b5 A 7 year old boy is brought to the emergency department 2 hours after he twisted his right leg when he landed awkwardly from a trampoline. The patient refuses to bear weight on the leg. He has no history of previous fractures. Pulse is 104/min and blood pressure is 102/64 mm Hg. There is swelling and point tenderness over the distal third of the right shin; the skin is intact. Dorsalis pedis and posterior tibial pulses are palpable, capillary refill is brisk, and passive motion of the toes is not painful. An anteroposterior radiograph of the right lower leg is shown. Which of the following is the most appropriate management? A. Long leg cast B. Flexible intramedullary nailing C. Open reduction and plate fixation D. External fixation E. Fasciotomy of the leg compartments"
+  },
+  {
+   "id": "imaging-2026-0879",
+   "type": "imaging",
+   "unit": "",
+   "topic": "병리·조직학",
+   "subtopic": "Pathology/basic — cells of the gastric body glands",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "histology_ihc",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202156Z_일일영상_2026-12-03_6units_6q_77ac09b5",
+   "confidence": "high",
+   "date": "2026-12-02",
+   "path": "content/imaging/2026/imaging-2026-0879.md",
+   "snippet": "A 68 year old man undergoes upper endoscopy for evaluation of dyspepsia. Biopsy specimens from the gastric body show normal mucosa without inflammation or Helicobacter organisms. A section is stained by immunohistochemistry with an antibody",
+   "text": "병리·조직학 Pathology/basic — cells of the gastric body glands opendata usmle_style histology_ihc image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202156Z_일일영상_2026-12-03_6units_6q_77ac09b5 A 68 year old man undergoes upper endoscopy for evaluation of dyspepsia. Biopsy specimens from the gastric body show normal mucosa without inflammation or Helicobacter organisms. A section is stained by immunohistochemistry with an antibody against a membrane protein; brown indicates the protein. A photomicrograph is shown. In a patient whose autoantibodies destroy the stained cells, which of the following serum findings is most likely? A. Decreased gastrin B. Increased pepsinogen I C. Decreased methylmalonic acid D. Decreased chromogranin A E. Increased gastrin"
+  },
+  {
+   "id": "imaging-2026-0878",
+   "type": "imaging",
+   "unit": "",
+   "topic": "피부과",
+   "subtopic": "Dermatology — clustered rash on one side of the trunk",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "clinical_photo",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202156Z_일일영상_2026-12-03_6units_6q_77ac09b5",
+   "confidence": "high",
+   "date": "2026-12-02",
+   "path": "content/imaging/2026/imaging-2026-0878.md",
+   "snippet": "A 64 year old woman comes to the physician because of a rash on her trunk that appeared 4 days ago. The rash began on her lower back and spread around to her left flank. She has no history of similar rashes and has not used any new soaps, l",
+   "text": "피부과 Dermatology — clustered rash on one side of the trunk opendata usmle_style clinical_photo image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202156Z_일일영상_2026-12-03_6units_6q_77ac09b5 A 64 year old woman comes to the physician because of a rash on her trunk that appeared 4 days ago. The rash began on her lower back and spread around to her left flank. She has no history of similar rashes and has not used any new soaps, lotions, or adhesive dressings. She takes no medications. Temperature is 37.1°C (98.8°F). There are no lesions on the right side of the trunk, on the mouth, or on the genitals. A photograph of the left lower back and flank is shown. Which of the following is the most likely diagnosis? A. Bullous pemphigoid B. Tinea corporis C. Herpes zoster D. Allergic contact dermatitis E. Herpes simplex virus infection"
+  },
+  {
+   "id": "imaging-2026-0877",
+   "type": "imaging",
+   "unit": "",
+   "topic": "안과",
+   "subtopic": "Ophthalmology — sudden distortion of central vision",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "oct",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202156Z_일일영상_2026-12-03_6units_6q_77ac09b5",
+   "confidence": "high",
+   "date": "2026-12-02",
+   "path": "content/imaging/2026/imaging-2026-0877.md",
+   "snippet": "A 76 year old woman comes to the ophthalmologist because of 2 weeks of blurred central vision; straight lines such as door frames look wavy in her left eye. She has hypertension controlled with amlodipine. She does not have diabetes mellitu",
+   "text": "안과 Ophthalmology — sudden distortion of central vision opendata usmle_style oct image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202156Z_일일영상_2026-12-03_6units_6q_77ac09b5 A 76 year old woman comes to the ophthalmologist because of 2 weeks of blurred central vision; straight lines such as door frames look wavy in her left eye. She has hypertension controlled with amlodipine. She does not have diabetes mellitus. Best corrected visual acuity is 20/80 in the left eye and 20/25 in the right eye. Intraocular pressure is normal in both eyes. Amsler grid testing of the left eye shows distorted lines near the center. Optical coherence tomography of the macula of the left eye is shown. Which of the following is the most appropriate next step in management? A. Pars plana vitrectomy B. Intravitreal anti VEGF injection C. Oral AREDS2 supplement alone D. Observation and repeat OCT in 6 months E. Topical timolol eye drops"
+  },
+  {
+   "id": "imaging-2026-0876",
+   "type": "imaging",
+   "unit": "",
+   "topic": "감염",
+   "subtopic": "Infectious disease — fever after travel to South Asia",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "blood_smear",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202156Z_일일영상_2026-12-03_6units_6q_77ac09b5",
+   "confidence": "high",
+   "date": "2026-12-02",
+   "path": "content/imaging/2026/imaging-2026-0876.md",
+   "snippet": "A 28 year old man comes to the emergency department because of 4 days of fever, chills, headache, and muscle aches. He returned from a 3 week visit to relatives in rural Bangladesh 10 days ago. He did not take malaria chemoprophylaxis. He i",
+   "text": "감염 Infectious disease — fever after travel to South Asia opendata usmle_style blood_smear image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202156Z_일일영상_2026-12-03_6units_6q_77ac09b5 A 28 year old man comes to the emergency department because of 4 days of fever, chills, headache, and muscle aches. He returned from a 3 week visit to relatives in rural Bangladesh 10 days ago. He did not take malaria chemoprophylaxis. He is alert and oriented. Temperature is 39.4°C (102.9°F), pulse is 108/min, respirations are 18/min, and blood pressure is 118/72 mm Hg. Oxygen saturation is 98% on room air. The spleen tip is palpable. Hemoglobin is 12.1 g/dL, platelet count is 88,000/mm3, serum creatinine is 1.0 mg/dL, glucose is 96 mg/dL, and total bilirubin is 1.6 mg/dL. A Giemsa stained thin blood smear is shown. Which of the following is the most appropriate pharmacotherapy? A. Oral chloroquine B. Oral atovaquone proguanil C. Oral primaquine D. Intravenous artesunate E. Oral artemether lumefantrine"
   },
   {
    "id": "cn.physio.right-ventricle.afterload-interdependence",

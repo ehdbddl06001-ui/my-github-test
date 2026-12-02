@@ -2,6 +2,1225 @@
 // 원본: content/imaging/**/*.md  →  `python pipelines/export_imaging_web.py`로 재생성
 window.IMAGING_QUESTIONS = [
  {
+  "id": "imaging-2026-0884",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "순환기",
+  "kmleTopic": "",
+  "track": "",
+  "weakPoint": "",
+  "subject_file": "순환기",
+  "setSubject": "순환기 — 12유도 심전도 판독",
+  "subtopic": "ECG reading — fast pulse in a man with fever and cough",
+  "type": "ECG reading — fast pulse in a man with fever and cough",
+  "modality": "ECG",
+  "step": "Step 2",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-12-03",
+  "vignette": "A 45-year-old man comes to the emergency department because of 3 days of fever, cough productive of yellow sputum, and malaise. He has no chest pain or history of heart disease. Temperature is 38.9°C (102°F), pulse is 110/min and regular, respirations are 20/min, and blood pressure is 124/78 mm Hg. Oxygen saturation is 95% on room air. Crackles are heard over the right lower lung field. Serum potassium is 4.1 mEq/L. A 12-lead ECG is shown.",
+  "question": "Which of the following is the most likely diagnosis?",
+  "options": [
+   "Sinus tachycardia",
+   "Atrial flutter with 2:1 atrioventricular conduction",
+   "Atrioventricular nodal reentrant tachycardia",
+   "Multifocal atrial tachycardia",
+   "Atrial fibrillation"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답 핵심: The lead II rhythm strip is <b>regular</b> with an RR interval of about 0.55 s — a rate of <b>about 110/min</b>. <b>Every QRS is preceded by one upright P wave in lead II</b> with a normal, constant PR interval; the QRS is narrow and there is no ST elevation. There are no sawtooth flutter waves and no retrograde P waves. A normal P axis (upright in II) at a rate just over 100/min is <b>sinus tachycardia</b>, here a physiologic response to <b>fever and pneumonia</b>. Treatment is of the cause (antibiotics, antipyretics, fluids), not the rhythm.\n- 원리: <b>Why the P wave proves the sinus origin</b>: The sinus node sits high in the right atrium, so atrial depolarization spreads downward and leftward; lead II faces that direction, so a sinus P wave is upright in II (and inverted in aVR). An ectopic or retrograde atrial rhythm starting low in the atria or from the AV node gives inverted P waves in II, III, and aVF, or none visible.<br> <b>Why fever speeds the sinus node</b>: Fever, pain, hypovolemia, hypoxemia, and catecholamines increase the slope of phase 4 depolarization in sinus-node cells (via β1-adrenergic stimulation of the funny current and calcium channels), so they reach threshold sooner. The rate rises gradually with the stimulus and falls gradually when it is removed — unlike reentrant tachycardias, which start and stop abruptly.<br> <b>Why it matters</b>: Sinus tachycardia is a sign, not a disease. Slowing it with β-blockers can be harmful when the body depends on the faster rate to maintain cardiac output (sepsis, bleeding).\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Sinus tachycardia (answer)</th><th>Atrial flutter with 2:1 conduction</th></tr></thead><tbody> <tr><td>Rate</td><td>100–~150/min, varies with cause</td><td>Fixed near <b>150/min</b> (atrial ~300)</td></tr> <tr><td>Atrial activity in II</td><td><b>One upright P before each QRS</b></td><td>Sawtooth F waves, often one hidden in the QRS or T</td></tr> <tr><td>Baseline between beats</td><td>Flat</td><td>Never flat</td></tr> <tr><td>Onset</td><td>Gradual, with a clear cause</td><td>Abrupt; rate does not change with fever or fluids</td></tr> </tbody></table> A narrow regular tachycardia locked at about 150/min should make you hunt for a second flutter wave; at 110/min with one clear upright P per beat, the sinus node is driving.\n- 오답 이유:\n  - (B) Atrial flutter with 2:1 conduction would be correct if the rate were fixed near 150/min with sawtooth waves in II, III, and aVF.\n  - (C) AV nodal reentrant tachycardia would fit an abrupt-onset regular rhythm of 150–250/min with no visible P waves or a pseudo-r' in V1.\n  - (D) Multifocal atrial tachycardia would be correct if the rhythm were irregular with three or more P-wave shapes, usually in severe COPD.\n  - (E) Atrial fibrillation would be correct if RR intervals were irregularly irregular and discrete P waves were replaced by fibrillatory waves.\n- 함정: Labeling any narrow regular tachycardia as SVT — check for an upright P wave before every QRS in lead II first.\n- 학습목표: Read a regular narrow-complex rhythm at about 110/min with an upright P wave before every QRS in lead II as sinus tachycardia and distinguish it from atrial flutter with 2:1 conduction\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 253: Approach to Supraventricular Arrhythmias · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154\n\n## 출처\n- PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 7127 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "The lead II rhythm strip is <b>regular</b> with an RR interval of about 0.55 s — a rate of <b>about 110/min</b>. <b>Every QRS is preceded by one upright P wave in lead II</b> with a normal, constant PR interval; the QRS is narrow and there is no ST elevation. There are no sawtooth flutter waves and no retrograde P waves. A normal P axis (upright in II) at a rate just over 100/min is <b>sinus tachycardia</b>, here a physiologic response to <b>fever and pneumonia</b>. Treatment is of the cause (antibiotics, antipyretics, fluids), not the rhythm."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Why the P wave proves the sinus origin</b>: The sinus node sits high in the right atrium, so atrial depolarization spreads downward and leftward; lead II faces that direction, so a sinus P wave is upright in II (and inverted in aVR). An ectopic or retrograde atrial rhythm starting low in the atria or from the AV node gives inverted P waves in II, III, and aVF, or none visible.<br> <b>Why fever speeds the sinus node</b>: Fever, pain, hypovolemia, hypoxemia, and catecholamines increase the slope of phase 4 depolarization in sinus-node cells (via β1-adrenergic stimulation of the funny current and calcium channels), so they reach threshold sooner. The rate rises gradually with the stimulus and falls gradually when it is removed — unlike reentrant tachycardias, which start and stop abruptly.<br> <b>Why it matters</b>: Sinus tachycardia is a sign, not a disease. Slowing it with β-blockers can be harmful when the body depends on the faster rate to maintain cardiac output (sepsis, bleeding)."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Sinus tachycardia (answer)</th><th>Atrial flutter with 2:1 conduction</th></tr></thead><tbody> <tr><td>Rate</td><td>100–~150/min, varies with cause</td><td>Fixed near <b>150/min</b> (atrial ~300)</td></tr> <tr><td>Atrial activity in II</td><td><b>One upright P before each QRS</b></td><td>Sawtooth F waves, often one hidden in the QRS or T</td></tr> <tr><td>Baseline between beats</td><td>Flat</td><td>Never flat</td></tr> <tr><td>Onset</td><td>Gradual, with a clear cause</td><td>Abrupt; rate does not change with fever or fluids</td></tr> </tbody></table> A narrow regular tachycardia locked at about 150/min should make you hunt for a second flutter wave; at 110/min with one clear upright P per beat, the sinus node is driving."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(B) Atrial flutter with 2:1 conduction would be correct if the rate were fixed near 150/min with sawtooth waves in II, III, and aVF.\n(C) AV nodal reentrant tachycardia would fit an abrupt-onset regular rhythm of 150–250/min with no visible P waves or a pseudo-r' in V1.\n(D) Multifocal atrial tachycardia would be correct if the rhythm were irregular with three or more P-wave shapes, usually in severe COPD.\n(E) Atrial fibrillation would be correct if RR intervals were irregularly irregular and discrete P waves were replaced by fibrillatory waves."
+   },
+   {
+    "k": "함정",
+    "v": "Labeling any narrow regular tachycardia as SVT — check for an upright P wave before every QRS in lead II first."
+   },
+   {
+    "k": "학습목표",
+    "v": "Read a regular narrow-complex rhythm at about 110/min with an upright P wave before every QRS in lead II as sinus tachycardia and distinguish it from atrial flutter with 2:1 conduction"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 253: Approach to Supraventricular Arrhythmias · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154 ## 출처 PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 7127 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202348Z_일일심전도_2026-12-03_3units_3q_abc1d2e6",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "약 110회/분의 규칙적인 좁은 QRS 빈맥에서 II 의 양성 P 파가 각 QRS 앞에 하나씩 있으면 동빈맥이다",
+   "rival": [
+    "B"
+   ],
+   "discriminator": "심박수가 150회/분 근처로 고정되지 않았고 톱니 조동파 없이 II 의 양성 P 파가 하나씩 보인다",
+   "steps": 2,
+   "chain": [
+    "영상: II 리듬 스트립 RR 약 0.55초로 규칙, 약 110회/분, QRS 좁음",
+    "영상: 각 QRS 앞에 II 양성 P 파 하나, PR 일정 + 발열·폐렴 → 동빈맥"
+   ],
+   "key": [
+    {
+     "item": "영상: RR 약 0.55초로 규칙, 약 110회/분",
+     "why": "규칙적인 빈맥",
+     "also": []
+    },
+    {
+     "item": "영상: 각 QRS 앞에 II 에서 양성인 P 파 하나, PR 일정",
+     "why": "동결절 기원",
+     "also": []
+    },
+    {
+     "item": "Temperature is 38.9°C (102°F)",
+     "why": "동빈맥의 생리적 원인",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "Serum potassium is 4.1 mEq/L",
+     "why": "전해질 이상에 의한 부정맥 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "Crackles are heard over the right lower lung field",
+     "why": "폐렴의 근거 — 리듬 판독 자체에는 영향이 적다",
+     "also": []
+    },
+    {
+     "item": "He has no chest pain or history of heart disease",
+     "why": "구조적 심질환 배경이 없다 — 판독에 결정적이지 않다",
+     "also": []
+    }
+   ],
+   "summary": "규칙적인 약 110회/분의 좁은 QRS 리듬이고 각 QRS 앞에 II 양성 P 파가 있다. 발열·폐렴에 따른 동빈맥으로 판독하고 원인을 치료한다.",
+   "switch": {
+    "choice": "B",
+    "condition": "심박수가 150회/분으로 고정되고 하벽 유도에 톱니 모양 조동파가 보였다면 2:1 전도 심방조동"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0884.png",
+   "caption": "12-lead ECG, 25 mm/s, 10 mm/mV, 3×4 + lead II rhythm strip (PTB-XL, PhysioNet, CC BY 4.0; raw signal, no filtering)",
+   "alt": "ECG 영상"
+  },
+  "attribution": {
+   "dataset": "PTB-XL, a large publicly available electrocardiography dataset",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+   "url": "https://physionet.org/content/ptb-xl/1.0.3/records500/07000/#files-panel",
+   "asset_id": "PTBXL-07127",
+   "text": "PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 7127"
+  },
+  "run_id": "20261202T202348Z_일일심전도_2026-12-03_3units_3q_abc1d2e6",
+  "qid": "Q0003"
+ },
+ {
+  "id": "imaging-2026-0883",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "순환기",
+  "kmleTopic": "Cardiology",
+  "track": "",
+  "weakPoint": "",
+  "subject_file": "순환기",
+  "setSubject": "순환기 — 12유도 심전도 판독",
+  "subtopic": "심전도 처치 — 수술 전 검사에서 나온 넓은 QRS",
+  "type": "심전도 처치 — 수술 전 검사에서 나온 넓은 QRS",
+  "modality": "ECG",
+  "step": "",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-12-03",
+  "vignette": "58세 남자가 서혜부 탈장 수술 전 검사로 왔다. 증상은 없고 계단을 세 층 올라도 숨차거나 가슴이 아프지 않다. 실신한 적이 없다. 담배는 피우지 않는다. 혈압 128/80 mmHg, 맥박 68회/분, 호흡수 14회/분 이다. 심잡음은 없고 폐 소리는 깨끗하다. 흉부 X선 사진은 정상이다. 심초음파에서 좌심실 박출률 60 %, 우심실 크기와 폐동맥압은 정상이다. 12유도 심전도는 그림과 같다.",
+  "question": "가장 적절한 처치는?",
+  "options": [
+   "아미오다론 투여",
+   "전기생리검사 후 수술",
+   "추가 처치 없이 예정대로 수술",
+   "영구 심박동기 삽입",
+   "관상동맥조영술"
+  ],
+  "answer": 3,
+  "explanationText": "- 정답 핵심: 동리듬 약 68회/분, PR 은 정상이다. <b>QRS 가 약 0.14초로 넓고</b>, <b>V1·V2 에서 rsR'(뒤의 R' 가 넓고 큼)</b>, <b>I·V6 에서 넓고 끄는 S 파</b>가 있으며, V1·V2 의 T 역위는 우각차단에 따른 이차성 변화다 → <b>완전 우각차단</b>. 증상·실신이 없고 심초음파에서 좌·우심실과 폐동맥압이 정상이므로 고립된 우각차단은 예후가 좋다 — 심박동기·추가 검사가 필요 없고 <b>예정대로 수술</b>한다.\n- 원리: <b>왜 V1 에 R' 가 생기는가</b>: 우각이 막히면 심실중격과 좌심실은 좌각을 통해 정상으로 먼저 탈분극하고(rS), 우심실은 근육을 따라 천천히 늦게 탈분극한다. 이 늦은 우측 전류가 V1 쪽(오른쪽 앞)으로 향해 뒤늦은 넓은 R' 를, 반대쪽인 I·V6 에서는 넓은 S 를 만든다. 전도가 근육을 통해 느리게 가니 QRS 가 0.12초 이상으로 넓어진다.<br> <b>왜 대개 처치가 필요 없는가</b>: 우각은 가늘고 길어 나이가 들며 쉽게 섬유화된다. 고립된 우각차단은 좌각 전도가 보존되어 있어 완전 방실차단으로 잘 진행하지 않는다. 심박동기는 증상이 있는 서맥이나 진행된 방실차단(교대성 각차단, 2도 모비츠 2형, 3도)일 때 쓴다.<br> <b>언제 더 찾아보는가</b>: 새로 생긴 우각차단이 흉통·호흡곤란과 함께 오면 폐색전·우심실 부하를, 우심실 확장이 있으면 심방중격결손을 찾는다. 이 환자는 그런 소견이 없다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">고립된 우각차단 — 경과 관찰(정답)</th><th>심박동기가 필요한 전도 장애</th></tr></thead><tbody> <tr><td>심전도</td><td>QRS ≥ 0.12초, V1 rsR', PR 정상</td><td>3도 방실차단, 2도 모비츠 2형, 교대성 좌·우각차단</td></tr> <tr><td>증상</td><td><b>없음</b></td><td>실신·어지러움·서맥 증상</td></tr> <tr><td>구조적 심질환</td><td>없음(심초음파 정상)</td><td>흔히 동반</td></tr> <tr><td>처치</td><td><b>추가 처치 없음</b>, 수술 지연 불필요</td><td>영구 심박동기</td></tr> </tbody></table> 넓은 QRS 자체가 아니라 「방실 전도가 끊길 위험(PR·차단 양상)과 증상」이 심박동기를 정한다.\n- 오답 이유:\n  - ① 아미오다론은 심방세동·심실빈맥 같은 빈맥성 부정맥을 조절할 때 쓰며, 전도 장애만 있는 이 환자에게는 서맥을 악화시킬 수 있다.\n  - ② 전기생리검사는 원인 모를 실신에 각차단이 동반되어 히스-퍼킨제 전도 지연(HV 간격)을 확인해야 한다면 정답이 된다.\n  - ④ 영구 심박동기는 실신·서맥 증상이 있거나 3도 방실차단, 2도 모비츠 2형, 교대성 각차단이 보인다면 정답이 된다.\n  - ⑤ 관상동맥조영술은 새로 생긴 좌각차단이나 ST 상승이 흉통과 함께 있고 급성 관상동맥증후군이 의심된다면 정답이 된다.\n- 함정: 넓은 QRS 를 보고 수술을 미루는 것 — 증상 없는 고립 우각차단은 수술 위험을 높이지 않는다.\n- 학습목표: V1 의 rsR' 와 I·V6 의 넓은 S 로 완전 우각차단을 판독하고, 증상과 구조적 심질환이 없는 경우 추가 처치 없이 경과 관찰함을 안다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 252: The Bradyarrhythmias: Disorders of the Atrioventricular Node · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154\n\n## 출처\n- PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 16128 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "동리듬 약 68회/분, PR 은 정상이다. <b>QRS 가 약 0.14초로 넓고</b>, <b>V1·V2 에서 rsR'(뒤의 R' 가 넓고 큼)</b>, <b>I·V6 에서 넓고 끄는 S 파</b>가 있으며, V1·V2 의 T 역위는 우각차단에 따른 이차성 변화다 → <b>완전 우각차단</b>. 증상·실신이 없고 심초음파에서 좌·우심실과 폐동맥압이 정상이므로 고립된 우각차단은 예후가 좋다 — 심박동기·추가 검사가 필요 없고 <b>예정대로 수술</b>한다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>왜 V1 에 R' 가 생기는가</b>: 우각이 막히면 심실중격과 좌심실은 좌각을 통해 정상으로 먼저 탈분극하고(rS), 우심실은 근육을 따라 천천히 늦게 탈분극한다. 이 늦은 우측 전류가 V1 쪽(오른쪽 앞)으로 향해 뒤늦은 넓은 R' 를, 반대쪽인 I·V6 에서는 넓은 S 를 만든다. 전도가 근육을 통해 느리게 가니 QRS 가 0.12초 이상으로 넓어진다.<br> <b>왜 대개 처치가 필요 없는가</b>: 우각은 가늘고 길어 나이가 들며 쉽게 섬유화된다. 고립된 우각차단은 좌각 전도가 보존되어 있어 완전 방실차단으로 잘 진행하지 않는다. 심박동기는 증상이 있는 서맥이나 진행된 방실차단(교대성 각차단, 2도 모비츠 2형, 3도)일 때 쓴다.<br> <b>언제 더 찾아보는가</b>: 새로 생긴 우각차단이 흉통·호흡곤란과 함께 오면 폐색전·우심실 부하를, 우심실 확장이 있으면 심방중격결손을 찾는다. 이 환자는 그런 소견이 없다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">고립된 우각차단 — 경과 관찰(정답)</th><th>심박동기가 필요한 전도 장애</th></tr></thead><tbody> <tr><td>심전도</td><td>QRS ≥ 0.12초, V1 rsR', PR 정상</td><td>3도 방실차단, 2도 모비츠 2형, 교대성 좌·우각차단</td></tr> <tr><td>증상</td><td><b>없음</b></td><td>실신·어지러움·서맥 증상</td></tr> <tr><td>구조적 심질환</td><td>없음(심초음파 정상)</td><td>흔히 동반</td></tr> <tr><td>처치</td><td><b>추가 처치 없음</b>, 수술 지연 불필요</td><td>영구 심박동기</td></tr> </tbody></table> 넓은 QRS 자체가 아니라 「방실 전도가 끊길 위험(PR·차단 양상)과 증상」이 심박동기를 정한다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "① 아미오다론은 심방세동·심실빈맥 같은 빈맥성 부정맥을 조절할 때 쓰며, 전도 장애만 있는 이 환자에게는 서맥을 악화시킬 수 있다.\n② 전기생리검사는 원인 모를 실신에 각차단이 동반되어 히스-퍼킨제 전도 지연(HV 간격)을 확인해야 한다면 정답이 된다.\n④ 영구 심박동기는 실신·서맥 증상이 있거나 3도 방실차단, 2도 모비츠 2형, 교대성 각차단이 보인다면 정답이 된다.\n⑤ 관상동맥조영술은 새로 생긴 좌각차단이나 ST 상승이 흉통과 함께 있고 급성 관상동맥증후군이 의심된다면 정답이 된다."
+   },
+   {
+    "k": "함정",
+    "v": "넓은 QRS 를 보고 수술을 미루는 것 — 증상 없는 고립 우각차단은 수술 위험을 높이지 않는다."
+   },
+   {
+    "k": "학습목표",
+    "v": "V1 의 rsR' 와 I·V6 의 넓은 S 로 완전 우각차단을 판독하고, 증상과 구조적 심질환이 없는 경우 추가 처치 없이 경과 관찰함을 안다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 252: The Bradyarrhythmias: Disorders of the Atrioventricular Node · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154 ## 출처 PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 16128 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202348Z_일일심전도_2026-12-03_3units_3q_abc1d2e6",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "다음 처치",
+   "decision": "증상·구조적 심질환이 없는 고립 완전 우각차단은 추가 처치 없이 예정된 수술을 진행한다",
+   "rival": [
+    "D"
+   ],
+   "discriminator": "실신·서맥 증상이 없고 PR 정상, 진행된 방실차단이 없다 — 심박동기 적응증이 아니다",
+   "steps": 3,
+   "chain": [
+    "영상: QRS 약 0.14초, V1·V2 rsR', I·V6 넓은 S → 완전 우각차단",
+    "영상: 동리듬 약 68회/분, PR 정상 → 방실 전도 보존",
+    "증상 없음 + 심초음파 정상 → 고립 우각차단, 추가 처치 없이 수술"
+   ],
+   "key": [
+    {
+     "item": "영상: QRS 약 0.14초, V1·V2 rsR', I·V6 넓고 끄는 S",
+     "why": "완전 우각차단",
+     "also": []
+    },
+    {
+     "item": "영상: 동리듬, PR 정상",
+     "why": "방실 전도가 보존됨",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "실신한 적이 없다",
+     "why": "증상 있는 전도 장애(심박동기·전기생리검사) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "우심실 크기와 폐동맥압은 정상",
+     "why": "심방중격결손·폐고혈압 같은 우심 부하 원인 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "계단을 세 층 올라도 숨차거나 가슴이 아프지 않다",
+     "why": "운동 능력 양호 — 수술 전 추가 심장 검사가 필요 없다",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "영상: V4·V5 R 전압이 높음",
+     "why": "고전압만으로는 판단하지 않는다 — 심초음파에서 벽 두께·박출률 정상",
+     "also": []
+    }
+   ],
+   "summary": "QRS 가 넓고 V1 rsR', I·V6 넓은 S 로 완전 우각차단이다. 증상이 없고 PR 정상, 심초음파 정상이라 추가 처치 없이 예정대로 수술한다.",
+   "switch": {
+    "choice": "D",
+    "condition": "반복 실신이 있고 심전도에 2도 모비츠 2형 방실차단이 함께 보였다면 영구 심박동기"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0883.png",
+   "caption": "12유도 심전도, 25 mm/s · 10 mm/mV, 3×4 + II 리듬 스트립 (PTB-XL ECG dataset, PhysioNet, CC BY 4.0 — 원신호 그대로 작도)",
+   "alt": "ECG 영상"
+  },
+  "attribution": {
+   "dataset": "PTB-XL, a large publicly available electrocardiography dataset",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+   "url": "https://physionet.org/content/ptb-xl/1.0.3/records500/16000/#files-panel",
+   "asset_id": "PTBXL-16128",
+   "text": "PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 16128"
+  },
+  "run_id": "20261202T202348Z_일일심전도_2026-12-03_3units_3q_abc1d2e6",
+  "qid": "Q0002"
+ },
+ {
+  "id": "imaging-2026-0882",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "순환기",
+  "kmleTopic": "Cardiology",
+  "track": "",
+  "weakPoint": "",
+  "subject_file": "순환기",
+  "setSubject": "순환기 — 12유도 심전도 판독",
+  "subtopic": "심전도 판독 — 두근거림으로 온 고령 여성",
+  "type": "심전도 판독 — 두근거림으로 온 고령 여성",
+  "modality": "ECG",
+  "step": "",
+  "difficulty": 3,
+  "difficultyLabel": "중",
+  "created": "2026-12-03",
+  "vignette": "71세 여자가 사흘 전부터 가슴이 불규칙하게 두근거린다고 왔다. 가슴 통증과 실신은 없다. 고혈압으로 암로디핀을 먹고 있다. 혈압 138/82 mmHg, 맥박 82회/분이고 맥이 불규칙하다. 호흡수 16회/분, 체온 36.6 ℃ 이다. 폐 소리는 깨끗하고 하지 부종은 없다. 혈청 갑상선자극호르몬은 정상이다. 12유도 심전도는 그림과 같다.",
+  "question": "심전도 판독으로 가장 적절한 것은?",
+  "options": [
+   "2도 방실차단 모비츠 1형",
+   "심방세동",
+   "다소성 심방빈맥",
+   "심방조동",
+   "동성 부정맥"
+  ],
+  "answer": 2,
+  "explanationText": "- 정답 핵심: II 리듬 스트립에서 <b>RR 간격이 약 0.6~0.9초로 아무 규칙 없이 달라진다</b>(평균 약 80회/분). <b>어느 유도에서도 뚜렷한 P 파가 없고</b> II·III·aVF 기저선이 <b>잔잔하게 떨린다</b>(세동파). QRS 는 좁아 전도는 정상 경로다. 「완전히 불규칙한 RR + P 파 없음」은 <b>심방세동</b>이다. 심박수가 100회/분 미만이라 속도는 조절된 상태다.\n- 원리: <b>왜 RR 이 완전히 불규칙한가</b>: 심방세동에서는 심방 여러 곳에서 분당 350~600회의 무질서한 전기 활동이 생긴다(주로 폐정맥 입구의 이소성 발화와 심방 안의 여러 회귀 소파). 방실결절은 이 중 일부만 무작위로 통과시키므로 심실 박동 간격에 어떤 규칙도 없다 — 「irregularly irregular」.<br> <b>왜 P 파가 없는가</b>: 심방이 한꺼번에 탈분극하지 않으니 P 파라는 하나의 파형이 생기지 않고, 대신 작고 불규칙한 세동파(f 파)가 기저선을 흔든다. V1 과 하벽 유도에서 가장 잘 보인다.<br> <b>판독 뒤 할 일</b>: 리듬을 확인하면 속도 조절(베타차단제·비디히드로피리딘 칼슘통로차단제)과 CHA₂DS₂-VASc 점수에 따른 항응고를 결정한다 — 이 환자는 여성·고혈압·65~74세로 3점이다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">심방세동 — 정답</th><th>다소성 심방빈맥</th></tr></thead><tbody> <tr><td>P 파</td><td><b>없음</b>, 잔떨림 기저선</td><td><b>있음</b> — 모양이 3가지 이상</td></tr> <tr><td>RR 간격</td><td>완전히 불규칙</td><td>불규칙</td></tr> <tr><td>PR 간격</td><td>잴 수 없음</td><td>박동마다 다름</td></tr> <tr><td>흔한 배경</td><td>고령·고혈압·판막병·갑상선항진증</td><td>중증 만성폐쇄폐질환·저칼륨·저마그네슘</td></tr> </tbody></table> 둘 다 불규칙하다. 먼저 QRS 앞에 P 파가 있는지 찾는다 — 있으면 모양을 세어 다소성 심방빈맥, 없으면 심방세동이다.\n- 오답 이유:\n  - ① 2도 방실차단 모비츠 1형은 P 파가 규칙적이고 PR 이 점점 길어지다 QRS 가 하나 빠지는 묶음이 반복된다면 정답이 된다.\n  - ③ 다소성 심방빈맥은 모양이 다른 P 파가 3가지 이상 보이고 PR 이 박동마다 다르며 주로 중증 폐질환 환자에서라면 정답이 된다.\n  - ④ 심방조동은 II·III·aVF 에 톱니 모양 조동파가 규칙적으로 보이고 RR 이 일정하거나 정수배로 변한다면 정답이 된다.\n  - ⑤ 동성 부정맥은 모든 QRS 앞에 같은 모양 P 파가 있고 RR 이 호흡에 따라 서서히 변한다면 정답이 되며 주로 젊은 사람에서 본다.\n- 함정: 불규칙한 리듬을 모두 심방세동으로 부르는 것 — P 파가 보이는지 먼저 확인한다.\n- 학습목표: P 파 없이 잔떨림 기저선과 완전히 불규칙한 RR 간격을 읽어 심방세동을 판독하고, 뚜렷한 P 파가 있는 불규칙 리듬(다소성 심방빈맥)과 구별한다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 258: Atrial Fibrillation · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154\n\n## 출처\n- PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 8215 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "II 리듬 스트립에서 <b>RR 간격이 약 0.6~0.9초로 아무 규칙 없이 달라진다</b>(평균 약 80회/분). <b>어느 유도에서도 뚜렷한 P 파가 없고</b> II·III·aVF 기저선이 <b>잔잔하게 떨린다</b>(세동파). QRS 는 좁아 전도는 정상 경로다. 「완전히 불규칙한 RR + P 파 없음」은 <b>심방세동</b>이다. 심박수가 100회/분 미만이라 속도는 조절된 상태다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>왜 RR 이 완전히 불규칙한가</b>: 심방세동에서는 심방 여러 곳에서 분당 350~600회의 무질서한 전기 활동이 생긴다(주로 폐정맥 입구의 이소성 발화와 심방 안의 여러 회귀 소파). 방실결절은 이 중 일부만 무작위로 통과시키므로 심실 박동 간격에 어떤 규칙도 없다 — 「irregularly irregular」.<br> <b>왜 P 파가 없는가</b>: 심방이 한꺼번에 탈분극하지 않으니 P 파라는 하나의 파형이 생기지 않고, 대신 작고 불규칙한 세동파(f 파)가 기저선을 흔든다. V1 과 하벽 유도에서 가장 잘 보인다.<br> <b>판독 뒤 할 일</b>: 리듬을 확인하면 속도 조절(베타차단제·비디히드로피리딘 칼슘통로차단제)과 CHA₂DS₂-VASc 점수에 따른 항응고를 결정한다 — 이 환자는 여성·고혈압·65~74세로 3점이다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">심방세동 — 정답</th><th>다소성 심방빈맥</th></tr></thead><tbody> <tr><td>P 파</td><td><b>없음</b>, 잔떨림 기저선</td><td><b>있음</b> — 모양이 3가지 이상</td></tr> <tr><td>RR 간격</td><td>완전히 불규칙</td><td>불규칙</td></tr> <tr><td>PR 간격</td><td>잴 수 없음</td><td>박동마다 다름</td></tr> <tr><td>흔한 배경</td><td>고령·고혈압·판막병·갑상선항진증</td><td>중증 만성폐쇄폐질환·저칼륨·저마그네슘</td></tr> </tbody></table> 둘 다 불규칙하다. 먼저 QRS 앞에 P 파가 있는지 찾는다 — 있으면 모양을 세어 다소성 심방빈맥, 없으면 심방세동이다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "① 2도 방실차단 모비츠 1형은 P 파가 규칙적이고 PR 이 점점 길어지다 QRS 가 하나 빠지는 묶음이 반복된다면 정답이 된다.\n③ 다소성 심방빈맥은 모양이 다른 P 파가 3가지 이상 보이고 PR 이 박동마다 다르며 주로 중증 폐질환 환자에서라면 정답이 된다.\n④ 심방조동은 II·III·aVF 에 톱니 모양 조동파가 규칙적으로 보이고 RR 이 일정하거나 정수배로 변한다면 정답이 된다.\n⑤ 동성 부정맥은 모든 QRS 앞에 같은 모양 P 파가 있고 RR 이 호흡에 따라 서서히 변한다면 정답이 되며 주로 젊은 사람에서 본다."
+   },
+   {
+    "k": "함정",
+    "v": "불규칙한 리듬을 모두 심방세동으로 부르는 것 — P 파가 보이는지 먼저 확인한다."
+   },
+   {
+    "k": "학습목표",
+    "v": "P 파 없이 잔떨림 기저선과 완전히 불규칙한 RR 간격을 읽어 심방세동을 판독하고, 뚜렷한 P 파가 있는 불규칙 리듬(다소성 심방빈맥)과 구별한다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 258: Atrial Fibrillation · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154 ## 출처 PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 8215 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202348Z_일일심전도_2026-12-03_3units_3q_abc1d2e6",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "RR 이 완전히 불규칙하고 P 파 대신 잔떨림 기저선이 있으면 심방세동이다",
+   "rival": [
+    "C"
+   ],
+   "discriminator": "QRS 앞에 뚜렷한 P 파가 없다 — 다소성 심방빈맥은 모양이 다른 P 파가 3가지 이상 보인다",
+   "steps": 2,
+   "chain": [
+    "영상: II 리듬 스트립 RR 0.6~0.9초로 규칙 없이 변함, 평균 약 80회/분",
+    "영상: 모든 유도에 뚜렷한 P 파 없이 잔떨림 기저선, QRS 좁음 → 심방세동(속도 조절된 상태)"
+   ],
+   "key": [
+    {
+     "item": "영상: RR 간격이 규칙 없이 0.6~0.9초로 변함",
+     "why": "완전히 불규칙한 리듬",
+     "also": []
+    },
+    {
+     "item": "영상: P 파 없이 II·III·aVF 기저선이 잔잔히 떨림",
+     "why": "세동파 — 심방세동",
+     "also": []
+    },
+    {
+     "item": "맥이 불규칙하다",
+     "why": "진찰에서 본 불규칙 맥",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "혈청 갑상선자극호르몬은 정상",
+     "why": "갑상선항진증에 의한 심방세동 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "폐 소리는 깨끗하고",
+     "why": "다소성 심방빈맥의 배경인 중증 폐질환 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "고혈압으로 암로디핀을 먹고 있다",
+     "why": "심방세동 위험 인자이자 항응고 점수 항목 — 판독 자체에는 영향이 적다",
+     "also": []
+    }
+   ],
+   "summary": "RR 간격이 규칙 없이 변하고 P 파 대신 잔떨림 기저선이 있으며 QRS 는 좁다. 속도가 조절된 심방세동으로 판독한다.",
+   "switch": {
+    "choice": "C",
+    "condition": "QRS 앞에 모양이 다른 P 파가 3가지 이상 보이고 중증 만성폐쇄폐질환 악화 중이었다면 다소성 심방빈맥"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0882.png",
+   "caption": "12유도 심전도, 25 mm/s · 10 mm/mV, 3×4 + II 리듬 스트립 (PTB-XL ECG dataset, PhysioNet, CC BY 4.0 — 원신호 그대로 작도)",
+   "alt": "ECG 영상"
+  },
+  "attribution": {
+   "dataset": "PTB-XL, a large publicly available electrocardiography dataset",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+   "url": "https://physionet.org/content/ptb-xl/1.0.3/records500/08000/#files-panel",
+   "asset_id": "PTBXL-08215",
+   "text": "PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 8215"
+  },
+  "run_id": "20261202T202348Z_일일심전도_2026-12-03_3units_3q_abc1d2e6",
+  "qid": "Q0001"
+ },
+ {
+  "id": "imaging-2026-0881",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "신경",
+  "kmleTopic": "",
+  "track": "base",
+  "weakPoint": "",
+  "subject_file": "신경",
+  "setSubject": "통합(USMLE 과목 배분 — 하루 세트의 영상 반쪽 6칸)",
+  "subtopic": "Neurology — pure motor weakness in a patient with hypertension",
+  "type": "Neurology — pure motor weakness in a patient with hypertension",
+  "modality": "MR",
+  "step": "Step 2",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-12-03",
+  "vignette": "A 71-year-old man comes to the emergency department because of weakness of his right arm and leg that he noticed on waking 6 hours ago. He has had hypertension for 25 years and type 2 diabetes mellitus. He is alert, speaks fluently, names objects correctly, and has no visual field defect or sensory loss. There is mild weakness of the right face, arm, and leg. Pulse is 76/min and regular, and blood pressure is 182/98 mm Hg. An ECG shows sinus rhythm with left ventricular hypertrophy. Carotid duplex ultrasonography shows no stenosis. MRI of the brain is shown.",
+  "question": "Which of the following is the most likely underlying mechanism?",
+  "options": [
+   "Lipohyalinosis of a small penetrating artery",
+   "Embolism from the left atrial appendage",
+   "Artery-to-artery embolism from the internal carotid artery",
+   "Rupture of a Charcot-Bouchard microaneurysm",
+   "Cortical vein thrombosis"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답 핵심: On the DWI image (left panel) there is a <b>small bright lesion, about 1.5 cm, in the white matter just lateral to the body of the lateral ventricle on the screen's right</b>; the ADC map (right panel) is <b>dark at the same spot</b>, so this is an <b>acute infarct</b> in the <b>left corona radiata</b> (radiological convention). The cortex is spared. A <b>small deep (lacunar) infarct</b> with a <b>pure motor hemiparesis</b> — no aphasia, field cut, or sensory loss — in a man with long-standing hypertension and diabetes is caused by <b>lipohyalinosis (and microatheroma) of a single penetrating lenticulostriate artery</b>.\n- 원리: <b>Why small deep arteries close</b>: Lenticulostriate and other penetrating arteries branch at right angles from the MCA and carry full arterial pressure into thin vessels with no collateral supply. Years of hypertension and diabetes thicken their walls with hyaline material (lipohyalinosis) and narrow the origin with microatheroma, until one vessel occludes and infarcts a small territory of 3–15 mm (up to about 20 mm on acute DWI).<br> <b>Why the syndrome is \"pure\"</b>: The corona radiata and internal capsule carry the corticospinal and corticobulbar fibers packed close together, so one small lesion weakens face, arm, and leg without touching the cortex — hence no aphasia, neglect, or field defect (\"cortical signs\"), which point instead to an embolic or large-artery cortical infarct.<br> <b>Why mechanism matters</b>: Lacunar strokes are prevented mainly by strict blood pressure and glucose control and antiplatelet therapy; anticoagulation is for cardioembolism, and carotid revascularization for symptomatic carotid stenosis.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Lacunar (small-vessel) infarct (answer)</th><th>Cardioembolic infarct (closest distractor)</th></tr></thead><tbody> <tr><td>Size/site</td><td><b>Small (&lt;1.5–2 cm), deep</b> white matter, capsule, basal ganglia, pons</td><td>Often cortical or large, several territories</td></tr> <tr><td>Signs</td><td><b>Pure motor/sensory</b>, no cortical signs</td><td>Aphasia, neglect, field defects</td></tr> <tr><td>Source</td><td>Penetrating artery wall disease</td><td>Atrial fibrillation, LV thrombus, valve disease</td></tr> <tr><td>ECG/rhythm</td><td>Sinus rhythm; LVH from hypertension</td><td>Atrial fibrillation</td></tr> </tbody></table> Small, deep, single, and without cortical signs in a hypertensive patient with sinus rhythm points to the vessel wall; large, cortical, or multiple territories with atrial fibrillation points to the heart.\n- 오답 이유:\n  - (B) Embolism from the left atrial appendage would be likely with atrial fibrillation and cortical or multiterritory infarcts; he is in sinus rhythm.\n  - (C) Artery-to-artery embolism from the carotid would need a stenotic plaque and usually gives cortical MCA infarcts; duplex shows no stenosis.\n  - (D) Rupture of a Charcot-Bouchard microaneurysm causes a hypertensive hemorrhage, which is bright on CT; here DWI and ADC show an infarct.\n  - (E) Cortical vein thrombosis causes headache, seizures, and hemorrhagic venous infarcts that do not follow an arterial territory, unlike this lesion.\n- 함정: Assuming every stroke is embolic — a small deep infarct with a pure motor syndrome and sinus rhythm is small-vessel disease.\n- 제작 가정: 원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). ISLES 2022 는 영상과 경색 분할만 공개하고 나이·성별·병력이 없다 — 소혈관 질환이 흔한 오래된 고혈압·당뇨가 있는 70대 남성을 가정했다. 답은 영상의 작은 피질하 병변 위치와 크기로 가린다 (가정한 정보: 71-year-old man · He has had hypertension for 25 years and type 2 diabetes mellitus)\n- 학습목표: Recognize a small subcortical (corona radiata) infarct on DWI/ADC with a pure motor syndrome and attribute it to lipohyalinosis of a penetrating artery\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 438: Ischemic Stroke · Hernandez Petzsche MR, de la Rosa E, Hanning U, et al. ISLES 2022: A multi-center magnetic resonance imaging stroke lesion segmentation dataset. Sci Data. 2022;9:762\n\n## 출처\n- ISLES 2022 (Zenodo, CC BY 4.0) · strokecase0095 · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "On the DWI image (left panel) there is a <b>small bright lesion, about 1.5 cm, in the white matter just lateral to the body of the lateral ventricle on the screen's right</b>; the ADC map (right panel) is <b>dark at the same spot</b>, so this is an <b>acute infarct</b> in the <b>left corona radiata</b> (radiological convention). The cortex is spared. A <b>small deep (lacunar) infarct</b> with a <b>pure motor hemiparesis</b> — no aphasia, field cut, or sensory loss — in a man with long-standing hypertension and diabetes is caused by <b>lipohyalinosis (and microatheroma) of a single penetrating lenticulostriate artery</b>."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Why small deep arteries close</b>: Lenticulostriate and other penetrating arteries branch at right angles from the MCA and carry full arterial pressure into thin vessels with no collateral supply. Years of hypertension and diabetes thicken their walls with hyaline material (lipohyalinosis) and narrow the origin with microatheroma, until one vessel occludes and infarcts a small territory of 3–15 mm (up to about 20 mm on acute DWI).<br> <b>Why the syndrome is \"pure\"</b>: The corona radiata and internal capsule carry the corticospinal and corticobulbar fibers packed close together, so one small lesion weakens face, arm, and leg without touching the cortex — hence no aphasia, neglect, or field defect (\"cortical signs\"), which point instead to an embolic or large-artery cortical infarct.<br> <b>Why mechanism matters</b>: Lacunar strokes are prevented mainly by strict blood pressure and glucose control and antiplatelet therapy; anticoagulation is for cardioembolism, and carotid revascularization for symptomatic carotid stenosis."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Lacunar (small-vessel) infarct (answer)</th><th>Cardioembolic infarct (closest distractor)</th></tr></thead><tbody> <tr><td>Size/site</td><td><b>Small (&lt;1.5–2 cm), deep</b> white matter, capsule, basal ganglia, pons</td><td>Often cortical or large, several territories</td></tr> <tr><td>Signs</td><td><b>Pure motor/sensory</b>, no cortical signs</td><td>Aphasia, neglect, field defects</td></tr> <tr><td>Source</td><td>Penetrating artery wall disease</td><td>Atrial fibrillation, LV thrombus, valve disease</td></tr> <tr><td>ECG/rhythm</td><td>Sinus rhythm; LVH from hypertension</td><td>Atrial fibrillation</td></tr> </tbody></table> Small, deep, single, and without cortical signs in a hypertensive patient with sinus rhythm points to the vessel wall; large, cortical, or multiple territories with atrial fibrillation points to the heart."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(B) Embolism from the left atrial appendage would be likely with atrial fibrillation and cortical or multiterritory infarcts; he is in sinus rhythm.\n(C) Artery-to-artery embolism from the carotid would need a stenotic plaque and usually gives cortical MCA infarcts; duplex shows no stenosis.\n(D) Rupture of a Charcot-Bouchard microaneurysm causes a hypertensive hemorrhage, which is bright on CT; here DWI and ADC show an infarct.\n(E) Cortical vein thrombosis causes headache, seizures, and hemorrhagic venous infarcts that do not follow an arterial territory, unlike this lesion."
+   },
+   {
+    "k": "함정",
+    "v": "Assuming every stroke is embolic — a small deep infarct with a pure motor syndrome and sinus rhythm is small-vessel disease."
+   },
+   {
+    "k": "제작 가정",
+    "v": "원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). ISLES 2022 는 영상과 경색 분할만 공개하고 나이·성별·병력이 없다 — 소혈관 질환이 흔한 오래된 고혈압·당뇨가 있는 70대 남성을 가정했다. 답은 영상의 작은 피질하 병변 위치와 크기로 가린다 (가정한 정보: 71-year-old man · He has had hypertension for 25 years and type 2 diabetes mellitus)"
+   },
+   {
+    "k": "학습목표",
+    "v": "Recognize a small subcortical (corona radiata) infarct on DWI/ADC with a pure motor syndrome and attribute it to lipohyalinosis of a penetrating artery"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 438: Ischemic Stroke · Hernandez Petzsche MR, de la Rosa E, Hanning U, et al. ISLES 2022: A multi-center magnetic resonance imaging stroke lesion segmentation dataset. Sci Data. 2022;9:762 ## 출처 ISLES 2022 (Zenodo, CC BY 4.0) · strokecase0095 · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202156Z_일일영상_2026-12-03_6units_6q_77ac09b5",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "기전",
+   "decision": "작은 깊은(피질하) 경색 + 피질 징후 없는 순수 운동 반신마비 + 동리듬 → 관통동맥의 지질유리질증(열공성 경색)",
+   "rival": [
+    "B"
+   ],
+   "discriminator": "병변이 작고 깊으며 피질 징후가 없고 동리듬이다 — 심인성 색전이면 심방세동·피질 경색",
+   "steps": 3,
+   "chain": [
+    "영상: DWI 고신호 + 같은 자리 ADC 저신호 → 급성 경색",
+    "화면 오른쪽 = 환자 왼쪽, 가쪽뇌실 몸통 바깥 방사관의 약 1.5 cm 병변, 피질 침범 없음 → 소피질하(열공성) 경색",
+    "순수 운동 + 고혈압·당뇨 + 동리듬·경동맥 정상 → 관통동맥 지질유리질증"
+   ],
+   "key": [
+    {
+     "item": "영상: 화면 오른쪽(환자 왼쪽) 방사관의 약 1.5 cm DWI 고신호, 같은 자리 ADC 저신호, 피질 정상",
+     "why": "작은 깊은 급성 경색",
+     "also": []
+    },
+    {
+     "item": "speaks fluently, names objects correctly, and has no visual field defect or sensory loss",
+     "why": "피질 징후 없는 순수 운동 증후군",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "Pulse is 76/min and regular",
+     "why": "심방세동에 의한 심인성 색전 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "Carotid duplex ultrasonography shows no stenosis",
+     "why": "경동맥 동맥-동맥 색전 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "He has had hypertension for 25 years and type 2 diabetes mellitus",
+     "why": "가정한 정보 — 소혈관 질환의 위험 인자이나 답은 영상과 증후군으로 정한다",
+     "also": []
+    },
+    {
+     "item": "blood pressure is 182/98 mm Hg",
+     "why": "급성 뇌졸중에 흔한 혈압 상승 — 기전 판단에 결정적이지 않다",
+     "also": []
+    }
+   ],
+   "summary": "DWI·ADC 에 왼쪽 방사관의 작은 급성 경색이 있고 피질 징후 없는 순수 운동 반신마비다. 동리듬·경동맥 정상인 고혈압·당뇨 환자라 관통동맥 지질유리질증(열공성 경색)이다.",
+   "switch": {
+    "choice": "B",
+    "condition": "심전도가 심방세동이고 MRI 에 여러 혈관 영역의 피질 경색이 있었다면 좌심방귀 색전"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0881.png",
+   "caption": "Brain MRI, axial diffusion-weighted image (left) and ADC map (right) at the same level, radiological convention — no crop or adjustment (public challenge dataset on Zenodo, CC BY 4.0) ※ The source dataset does not disclose age, sex, or history — the age, sex, and clinical scenario in the stem were assigned for this item; the image findings are unchanged",
+   "alt": "MR 영상"
+  },
+  "attribution": {
+   "dataset": "ISLES 2022 (급성~아급성 허혈성 뇌졸중 MRI — DWI · ADC · FLAIR + 경색 분할)",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://zenodo.org/records/7153326",
+   "asset_id": "ISLES-strokecase0095",
+   "text": "ISLES 2022 (Zenodo, CC BY 4.0) · strokecase0095"
+  },
+  "run_id": "20261202T202156Z_일일영상_2026-12-03_6units_6q_77ac09b5",
+  "qid": "Q0006"
+ },
+ {
+  "id": "imaging-2026-0880",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "근골격·류마티스",
+  "kmleTopic": "",
+  "track": "base",
+  "weakPoint": "",
+  "subject_file": "근골격·류마티스",
+  "setSubject": "통합(USMLE 과목 배분 — 하루 세트의 영상 반쪽 6칸)",
+  "subtopic": "Orthopedics — a child who will not bear weight after a trampoline fall",
+  "type": "Orthopedics — a child who will not bear weight after a trampoline fall",
+  "modality": "XR_MSK",
+  "step": "Step 2",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-12-03",
+  "vignette": "A 7-year-old boy is brought to the emergency department 2 hours after he twisted his right leg when he landed awkwardly from a trampoline. The patient refuses to bear weight on the leg. He has no history of previous fractures. Pulse is 104/min and blood pressure is 102/64 mm Hg. There is swelling and point tenderness over the distal third of the right shin; the skin is intact. Dorsalis pedis and posterior tibial pulses are palpable, capillary refill is brisk, and passive motion of the toes is not painful. An anteroposterior radiograph of the right lower leg is shown.",
+  "question": "Which of the following is the most appropriate management?",
+  "options": [
+   "Long leg cast",
+   "Flexible intramedullary nailing",
+   "Open reduction and plate fixation",
+   "External fixation",
+   "Fasciotomy of the leg compartments"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답 핵심: In the <b>distal third of the tibial shaft</b> there is a <b>thin oblique fracture line</b> crossing the cortex with <b>almost no displacement or angulation</b>; the <b>fibula is intact</b>, and the growth plates at the knee and ankle are <b>open</b>. A nondisplaced, closed tibial shaft fracture in a child with an intact fibula is stable: the thick periosteum and the intact fibula act as internal splints, and children remodel residual angulation well. The standard treatment is <b>closed treatment in a long leg cast</b> (knee flexed, ankle neutral), with repeat radiographs in 1–2 weeks to check alignment.\n- 원리: <b>Why children's tibial fractures are usually treated without surgery</b>: A child's periosteum is thick and strong; it often stays intact on one side, holding the fragments together and providing a rich blood supply, so union occurs in 6–10 weeks. Active growth plates keep remodeling the bone, so small residual angulation in the plane of joint motion corrects over time.<br> <b>Why the intact fibula matters</b>: With the fibula unbroken, the tibia cannot shorten much; an isolated tibial fracture tends to drift into varus (the fibula pushes the distal fragment), which is why alignment is rechecked during casting. A long leg cast is needed because it must control rotation — a short cast cannot stop the leg from twisting around a shaft fracture.<br> <b>When surgery is chosen</b>: Open fractures, unstable or irreducible displacement, unacceptable alignment in a cast, polytrauma, or an adolescent near skeletal maturity are indications for flexible (elastic) intramedullary nails or other fixation. Compartment syndrome — pain out of proportion and pain on passive toe stretch — needs urgent fasciotomy.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Long leg cast (answer)</th><th>Flexible intramedullary nails (closest distractor)</th></tr></thead><tbody> <tr><td>Displacement</td><td><b>Nondisplaced</b> or reducible</td><td>Unstable, irreducible, or lost reduction in cast</td></tr> <tr><td>Skin/soft tissue</td><td><b>Closed</b>, no compartment syndrome</td><td>Open fracture, severe soft-tissue injury</td></tr> <tr><td>Patient</td><td>Young child with remodeling potential</td><td>Adolescent near maturity, polytrauma</td></tr> <tr><td>Fibula</td><td>Intact (adds stability)</td><td>Often also fractured (both-bone instability)</td></tr> </tbody></table> Read the film for displacement and the fibula, then the leg for open wounds and compartment pressure; only an unstable or complicated fracture moves a child's tibia to the operating room.\n- 오답 이유:\n  - (B) Flexible intramedullary nailing would be chosen for an unstable or displaced tibial shaft fracture, or one that loses alignment in a cast.\n  - (C) Plate fixation is used mainly for displaced fractures near the metaphysis in older adolescents, not a stable shaft fracture in a young child.\n  - (D) External fixation is reserved for open fractures with major soft-tissue wounds or for damage control in polytrauma; this fracture is closed.\n  - (E) Fasciotomy would be needed if he had compartment syndrome, with pain on passive toe motion and tense swelling; his toes move without pain.\n- 함정: Choosing fixation because the tibia is a long-bone shaft — a nondisplaced closed fracture with an intact fibula in a child heals in a cast.\n- 제작 가정: 원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). FracAtlas 는 골절 유무·주석 상자만 공개하고 나이·성별·병력이 없다 — 사진의 열린 성장판과 뼈 크기에 맞춰 학령기 남아와 흔한 비틀림 손상 기전을 가정했다. 답은 영상의 비전위 사선 골절·온전한 비골로 가린다 (가정한 정보: 7-year-old boy · twisted his right leg when he landed awkwardly from a trampoline)\n- 학습목표: Recognize a nondisplaced oblique fracture of the distal tibial shaft with an intact fibula in a child and choose closed treatment in a long leg cast\n- 근거·출처: Mashru RP, Herman MJ, Pizzutillo PD. Tibial shaft fractures in children and adolescents. J Am Acad Orthop Surg. 2005;13(5):345-352 · Abedi MM, Lim C, Mazumdar M, et al. FracAtlas: a dataset for fracture classification, localization and segmentation of musculoskeletal radiographs. Sci Data. 2023;10:521\n\n## 출처\n- FracAtlas (figshare, CC BY 4.0) · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "In the <b>distal third of the tibial shaft</b> there is a <b>thin oblique fracture line</b> crossing the cortex with <b>almost no displacement or angulation</b>; the <b>fibula is intact</b>, and the growth plates at the knee and ankle are <b>open</b>. A nondisplaced, closed tibial shaft fracture in a child with an intact fibula is stable: the thick periosteum and the intact fibula act as internal splints, and children remodel residual angulation well. The standard treatment is <b>closed treatment in a long leg cast</b> (knee flexed, ankle neutral), with repeat radiographs in 1–2 weeks to check alignment."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Why children's tibial fractures are usually treated without surgery</b>: A child's periosteum is thick and strong; it often stays intact on one side, holding the fragments together and providing a rich blood supply, so union occurs in 6–10 weeks. Active growth plates keep remodeling the bone, so small residual angulation in the plane of joint motion corrects over time.<br> <b>Why the intact fibula matters</b>: With the fibula unbroken, the tibia cannot shorten much; an isolated tibial fracture tends to drift into varus (the fibula pushes the distal fragment), which is why alignment is rechecked during casting. A long leg cast is needed because it must control rotation — a short cast cannot stop the leg from twisting around a shaft fracture.<br> <b>When surgery is chosen</b>: Open fractures, unstable or irreducible displacement, unacceptable alignment in a cast, polytrauma, or an adolescent near skeletal maturity are indications for flexible (elastic) intramedullary nails or other fixation. Compartment syndrome — pain out of proportion and pain on passive toe stretch — needs urgent fasciotomy."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Long leg cast (answer)</th><th>Flexible intramedullary nails (closest distractor)</th></tr></thead><tbody> <tr><td>Displacement</td><td><b>Nondisplaced</b> or reducible</td><td>Unstable, irreducible, or lost reduction in cast</td></tr> <tr><td>Skin/soft tissue</td><td><b>Closed</b>, no compartment syndrome</td><td>Open fracture, severe soft-tissue injury</td></tr> <tr><td>Patient</td><td>Young child with remodeling potential</td><td>Adolescent near maturity, polytrauma</td></tr> <tr><td>Fibula</td><td>Intact (adds stability)</td><td>Often also fractured (both-bone instability)</td></tr> </tbody></table> Read the film for displacement and the fibula, then the leg for open wounds and compartment pressure; only an unstable or complicated fracture moves a child's tibia to the operating room."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(B) Flexible intramedullary nailing would be chosen for an unstable or displaced tibial shaft fracture, or one that loses alignment in a cast.\n(C) Plate fixation is used mainly for displaced fractures near the metaphysis in older adolescents, not a stable shaft fracture in a young child.\n(D) External fixation is reserved for open fractures with major soft-tissue wounds or for damage control in polytrauma; this fracture is closed.\n(E) Fasciotomy would be needed if he had compartment syndrome, with pain on passive toe motion and tense swelling; his toes move without pain."
+   },
+   {
+    "k": "함정",
+    "v": "Choosing fixation because the tibia is a long-bone shaft — a nondisplaced closed fracture with an intact fibula in a child heals in a cast."
+   },
+   {
+    "k": "제작 가정",
+    "v": "원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). FracAtlas 는 골절 유무·주석 상자만 공개하고 나이·성별·병력이 없다 — 사진의 열린 성장판과 뼈 크기에 맞춰 학령기 남아와 흔한 비틀림 손상 기전을 가정했다. 답은 영상의 비전위 사선 골절·온전한 비골로 가린다 (가정한 정보: 7-year-old boy · twisted his right leg when he landed awkwardly from a trampoline)"
+   },
+   {
+    "k": "학습목표",
+    "v": "Recognize a nondisplaced oblique fracture of the distal tibial shaft with an intact fibula in a child and choose closed treatment in a long leg cast"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Mashru RP, Herman MJ, Pizzutillo PD. Tibial shaft fractures in children and adolescents. J Am Acad Orthop Surg. 2005;13(5):345-352 · Abedi MM, Lim C, Mazumdar M, et al. FracAtlas: a dataset for fracture classification, localization and segmentation of musculoskeletal radiographs. Sci Data. 2023;10:521 ## 출처 FracAtlas (figshare, CC BY 4.0) · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202156Z_일일영상_2026-12-03_6units_6q_77ac09b5",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "비골이 온전한 소아의 비전위 폐쇄성 경골 간부 골절은 안정적이다 — 장하지 석고붕대로 보존 치료한다",
+   "rival": [
+    "B"
+   ],
+   "discriminator": "골편 전위가 거의 없고 비골이 온전하며 피부가 닫혀 있다 — 굴곡성 골수강내 정은 불안정·전위 골절일 때",
+   "steps": 2,
+   "chain": [
+    "영상: 경골 원위 1/3 간부의 가는 사선 골절선, 전위·각형성 거의 없음, 비골 온전, 성장판 열림 → 소아의 안정적 경골 간부 골절",
+    "폐쇄성 + 구획증후군 징후 없음 → 장하지 석고붕대(1~2주 뒤 정렬 재확인)"
+   ],
+   "key": [
+    {
+     "item": "영상: 경골 원위 1/3 간부의 사선 골절선, 전위 거의 없음, 비골 온전, 성장판 열림",
+     "why": "안정적 소아 경골 간부 골절",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "the skin is intact",
+     "why": "개방 골절(외고정·수술) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "passive motion of the toes is not painful",
+     "why": "구획증후군(근막절개) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "Dorsalis pedis and posterior tibial pulses are palpable",
+     "why": "혈관 손상 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "twisted his right leg when he landed awkwardly from a trampoline",
+     "why": "가정한 정보 — 비틀림 손상이 사선 골절에 맞는 배경이나 답은 영상으로 정한다",
+     "also": []
+    },
+    {
+     "item": "He has no history of previous fractures",
+     "why": "병적 골절·학대 의심을 낮추는 배경 — 치료 선택에 영향이 적다",
+     "also": []
+    }
+   ],
+   "summary": "경골 원위 1/3 간부에 전위 없는 사선 골절이 있고 비골은 온전하며 성장판이 열려 있다. 피부가 닫혀 있고 구획증후군 징후가 없어 장하지 석고붕대로 치료한다.",
+   "switch": {
+    "choice": "B",
+    "condition": "골편이 1 cm 넘게 전위되어 석고붕대에서 정렬을 유지할 수 없었다면 굴곡성 골수강내 정"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0880.png",
+   "caption": "Anteroposterior radiograph of the lower leg — resized only, no crop or adjustment (figshare, CC BY 4.0) ※ The source dataset does not disclose age, sex, or history — the age, sex, and clinical scenario in the stem were assigned for this item; the image findings are unchanged",
+   "alt": "XR_MSK 영상"
+  },
+  "attribution": {
+   "dataset": "FracAtlas: A Dataset for Fracture Classification, Localization and Segmentation",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://figshare.com/articles/dataset/The_dataset/22363012",
+   "asset_id": "FRACATLAS-IMG0002322",
+   "text": "FracAtlas (figshare, CC BY 4.0)"
+  },
+  "run_id": "20261202T202156Z_일일영상_2026-12-03_6units_6q_77ac09b5",
+  "qid": "Q0005"
+ },
+ {
+  "id": "imaging-2026-0879",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "병리·조직학",
+  "kmleTopic": "",
+  "track": "base",
+  "weakPoint": "",
+  "subject_file": "병리·조직학",
+  "setSubject": "통합(USMLE 과목 배분 — 하루 세트의 영상 반쪽 6칸)",
+  "subtopic": "Pathology/basic — cells of the gastric body glands",
+  "type": "Pathology/basic — cells of the gastric body glands",
+  "modality": "HISTOLOGY_IHC",
+  "step": "Step 2",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-12-03",
+  "vignette": "A 68-year-old man undergoes upper endoscopy for evaluation of dyspepsia. Biopsy specimens from the gastric body show normal mucosa without inflammation or Helicobacter organisms. A section is stained by immunohistochemistry with an antibody against a membrane protein; brown indicates the protein. A photomicrograph is shown.",
+  "question": "In a patient whose autoantibodies destroy the stained cells, which of the following serum findings is most likely?",
+  "options": [
+   "Decreased gastrin",
+   "Increased pepsinogen I",
+   "Decreased methylmalonic acid",
+   "Decreased chromogranin A",
+   "Increased gastrin"
+  ],
+  "answer": 5,
+  "explanationText": "- 정답 핵심: The brown staining is confined to <b>large, round cells with abundant cytoplasm in the middle and deep portions of the gastric glands</b>; the <b>surface foveolar (mucous) epithelium is unstained</b>, as are the small basophilic cells at the gland bases. These are <b>parietal cells</b> (the protein is the H⁺/K⁺-ATPase). In <b>autoimmune gastritis</b>, antibodies against parietal cells and intrinsic factor destroy them, causing <b>achlorhydria</b>. Without acid, the antral G cells lose their negative feedback (somatostatin release from D cells falls), so <b>serum gastrin rises markedly</b>.\n- 원리: <b>Acid normally switches gastrin off</b>: Gastrin from antral G cells stimulates parietal cells (directly and via ECL-cell histamine). When the antral lumen becomes acidic (pH &lt; 3), D cells release somatostatin, which suppresses G cells. This closed loop keeps gastrin low after a meal is acidified.<br> <b>What happens when parietal cells are destroyed</b>: Autoimmune gastritis targets the body and fundus, where parietal cells live, and spares the antrum. Acid disappears, the D-cell brake is lost, and the intact antral G cells secrete gastrin continuously. Chronic hypergastrinemia makes ECL cells proliferate, which is why these patients can develop type 1 gastric neuroendocrine (carcinoid) tumors.<br> <b>Other consequences of the same cells</b>: Parietal cells also make intrinsic factor, so vitamin B12 absorption fails (pernicious anemia, with raised methylmalonic acid and homocysteine). Chief cells in the body are lost too, so pepsinogen I falls.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Autoimmune (body) gastritis (answer)</th><th>H. pylori antral gastritis</th></tr></thead><tbody> <tr><td>Site</td><td><b>Body/fundus</b> — parietal cells</td><td><b>Antrum</b> — G and D cells</td></tr> <tr><td>Acid</td><td>Absent</td><td>Usually increased</td></tr> <tr><td>Serum gastrin</td><td><b>Markedly increased</b> (no acid feedback)</td><td>Mildly increased or normal</td></tr> <tr><td>Pepsinogen I</td><td>Decreased</td><td>Normal or increased</td></tr> <tr><td>Complications</td><td>B12 deficiency, carcinoid, adenocarcinoma</td><td>Duodenal ulcer, adenocarcinoma, MALT lymphoma</td></tr> </tbody></table> Gastrin moves opposite to acid: destroy the acid-makers and gastrin climbs; destroy the antrum (antrectomy) and gastrin falls.\n- 오답 이유:\n  - (A) Decreased gastrin would follow loss of antral G cells, as after antrectomy, or a markedly acidic stomach that keeps somatostatin high.\n  - (B) Increased pepsinogen I would fit hyperacidic states with an intact body mucosa; here the body mucosa and its chief cells are lost, so it falls.\n  - (C) Methylmalonic acid rises, not falls, because loss of intrinsic factor causes vitamin B12 deficiency; it would fall only after B12 replacement.\n  - (D) Chromogranin A rises, not falls, because gastrin drives ECL-cell hyperplasia; low levels are not a feature of autoimmune gastritis.\n- 함정: Assuming a gastritis lowers gastrin — losing acid removes the brake on G cells, so gastrin rises.\n- 학습목표: Identify parietal cells in the mid-portion of oxyntic glands on immunohistochemistry and predict hypergastrinemia when autoimmune gastritis destroys them\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 335: Peptic Ulcer Disease and Related Disorders · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 104: Megaloblastic Anemias · Uhlén M, Fagerberg L, Hallström BM, et al. Tissue-based map of the human proteome. Science. 2015;347(6220):1260419\n\n## 출처\n- Human Protein Atlas, ATP4A / Stomach 1 (CC BY 4.0), https://images.proteinatlas.org/39154/83028_A_5_1.jpg · Creative Commons Attribution 4.0 International · https://www.proteinatlas.org/about/licence",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "The brown staining is confined to <b>large, round cells with abundant cytoplasm in the middle and deep portions of the gastric glands</b>; the <b>surface foveolar (mucous) epithelium is unstained</b>, as are the small basophilic cells at the gland bases. These are <b>parietal cells</b> (the protein is the H⁺/K⁺-ATPase). In <b>autoimmune gastritis</b>, antibodies against parietal cells and intrinsic factor destroy them, causing <b>achlorhydria</b>. Without acid, the antral G cells lose their negative feedback (somatostatin release from D cells falls), so <b>serum gastrin rises markedly</b>."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Acid normally switches gastrin off</b>: Gastrin from antral G cells stimulates parietal cells (directly and via ECL-cell histamine). When the antral lumen becomes acidic (pH &lt; 3), D cells release somatostatin, which suppresses G cells. This closed loop keeps gastrin low after a meal is acidified.<br> <b>What happens when parietal cells are destroyed</b>: Autoimmune gastritis targets the body and fundus, where parietal cells live, and spares the antrum. Acid disappears, the D-cell brake is lost, and the intact antral G cells secrete gastrin continuously. Chronic hypergastrinemia makes ECL cells proliferate, which is why these patients can develop type 1 gastric neuroendocrine (carcinoid) tumors.<br> <b>Other consequences of the same cells</b>: Parietal cells also make intrinsic factor, so vitamin B12 absorption fails (pernicious anemia, with raised methylmalonic acid and homocysteine). Chief cells in the body are lost too, so pepsinogen I falls."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Autoimmune (body) gastritis (answer)</th><th>H. pylori antral gastritis</th></tr></thead><tbody> <tr><td>Site</td><td><b>Body/fundus</b> — parietal cells</td><td><b>Antrum</b> — G and D cells</td></tr> <tr><td>Acid</td><td>Absent</td><td>Usually increased</td></tr> <tr><td>Serum gastrin</td><td><b>Markedly increased</b> (no acid feedback)</td><td>Mildly increased or normal</td></tr> <tr><td>Pepsinogen I</td><td>Decreased</td><td>Normal or increased</td></tr> <tr><td>Complications</td><td>B12 deficiency, carcinoid, adenocarcinoma</td><td>Duodenal ulcer, adenocarcinoma, MALT lymphoma</td></tr> </tbody></table> Gastrin moves opposite to acid: destroy the acid-makers and gastrin climbs; destroy the antrum (antrectomy) and gastrin falls."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(A) Decreased gastrin would follow loss of antral G cells, as after antrectomy, or a markedly acidic stomach that keeps somatostatin high.\n(B) Increased pepsinogen I would fit hyperacidic states with an intact body mucosa; here the body mucosa and its chief cells are lost, so it falls.\n(C) Methylmalonic acid rises, not falls, because loss of intrinsic factor causes vitamin B12 deficiency; it would fall only after B12 replacement.\n(D) Chromogranin A rises, not falls, because gastrin drives ECL-cell hyperplasia; low levels are not a feature of autoimmune gastritis."
+   },
+   {
+    "k": "함정",
+    "v": "Assuming a gastritis lowers gastrin — losing acid removes the brake on G cells, so gastrin rises."
+   },
+   {
+    "k": "학습목표",
+    "v": "Identify parietal cells in the mid-portion of oxyntic glands on immunohistochemistry and predict hypergastrinemia when autoimmune gastritis destroys them"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 335: Peptic Ulcer Disease and Related Disorders · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 104: Megaloblastic Anemias · Uhlén M, Fagerberg L, Hallström BM, et al. Tissue-based map of the human proteome. Science. 2015;347(6220):1260419 ## 출처 Human Protein Atlas, ATP4A / Stomach 1 (CC BY 4.0), https://images.proteinatlas.org/39154/83028_A_5_1.jpg · Creative Commons Attribution 4.0 International · https://www.proteinatlas.org/about/licence"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202156Z_일일영상_2026-12-03_6units_6q_77ac09b5",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "기전",
+   "decision": "위 체부 샘 중간층의 벽세포가 파괴되면 위산이 없어져 G 세포 억제가 풀리므로 혈청 가스트린이 오른다",
+   "rival": [
+    "A"
+   ],
+   "discriminator": "염색된 것은 체부 샘의 벽세포다 — 가스트린이 떨어지는 것은 전정 G 세포가 없어질 때다",
+   "steps": 3,
+   "chain": [
+    "영상: 샘 중간~깊은 층의 크고 둥근 세포만 갈색, 표면 점액상피·샘 바닥 작은 세포는 음성 → 벽세포",
+    "벽세포 자가항체 → 무산증(자가면역 위염)",
+    "산 → D 세포 소마토스타틴 되먹임 소실 → 전정 G 세포 과분비 → 고가스트린혈증"
+   ],
+   "key": [
+    {
+     "item": "영상: 위샘 중간~깊은 층의 크고 둥근 세포만 진한 갈색, 표면 오목 상피 음성",
+     "why": "벽세포 분포",
+     "also": []
+    },
+    {
+     "item": "Biopsy specimens from the gastric body",
+     "why": "벽세포가 있는 체부 점막",
+     "also": []
+    }
+   ],
+   "ruleOut": [],
+   "management": [],
+   "background": [
+    {
+     "item": "without inflammation or Helicobacter organisms",
+     "why": "정상 기준 조직이라는 배경 — 판단은 염색 세포의 정체로 한다",
+     "also": []
+    },
+    {
+     "item": "evaluation of dyspepsia",
+     "why": "내시경을 한 이유 — 답에 영향이 적다",
+     "also": []
+    }
+   ],
+   "summary": "위 체부 샘 중간층의 크고 둥근 벽세포만 염색된다. 이 세포가 자가면역으로 없어지면 위산이 없어져 G 세포 억제가 풀리고 혈청 가스트린이 오른다.",
+   "switch": {
+    "choice": "A",
+    "condition": "염색 세포가 전정 샘의 G 세포였고 그것이 없어졌다면(전정절제) 가스트린 감소"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0879.jpg",
+   "caption": "Immunohistochemistry of a tissue microarray core (DAB brown, hematoxylin counterstain) — resized only, no crop or color correction (Human Protein Atlas, CC BY 4.0)",
+   "alt": "HISTOLOGY_IHC 영상"
+  },
+  "attribution": {
+   "dataset": "Human Protein Atlas (tissue IHC)",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://www.proteinatlas.org/about/licence",
+   "url": "https://www.proteinatlas.org/ENSG00000105675-ATP4A/tissue/Stomach",
+   "asset_id": "HPA-ATP4A_83028_A_5_1",
+   "text": "Human Protein Atlas, ATP4A / Stomach 1 (CC BY 4.0), https://images.proteinatlas.org/39154/83028_A_5_1.jpg"
+  },
+  "run_id": "20261202T202156Z_일일영상_2026-12-03_6units_6q_77ac09b5",
+  "qid": "Q0004"
+ },
+ {
+  "id": "imaging-2026-0878",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "피부과",
+  "kmleTopic": "",
+  "track": "base",
+  "weakPoint": "",
+  "subject_file": "피부과",
+  "setSubject": "통합(USMLE 과목 배분 — 하루 세트의 영상 반쪽 6칸)",
+  "subtopic": "Dermatology — clustered rash on one side of the trunk",
+  "type": "Dermatology — clustered rash on one side of the trunk",
+  "modality": "CLINICAL_PHOTO",
+  "step": "Step 2",
+  "difficulty": 3,
+  "difficultyLabel": "중",
+  "created": "2026-12-03",
+  "vignette": "A 64-year-old woman comes to the physician because of a rash on her trunk that appeared 4 days ago. The rash began on her lower back and spread around to her left flank. She has no history of similar rashes and has not used any new soaps, lotions, or adhesive dressings. She takes no medications. Temperature is 37.1°C (98.8°F). There are no lesions on the right side of the trunk, on the mouth, or on the genitals. A photograph of the left lower back and flank is shown.",
+  "question": "Which of the following is the most likely diagnosis?",
+  "options": [
+   "Bullous pemphigoid",
+   "Tinea corporis",
+   "Herpes zoster",
+   "Allergic contact dermatitis",
+   "Herpes simplex virus infection"
+  ],
+  "answer": 3,
+  "explanationText": "- 정답 핵심: The photograph shows <b>several separate clusters</b> of <b>red, edematous papules and small vesicles on an erythematous base</b>, lined up in a <b>horizontal band on one side of the lower trunk</b> and stopping short of the midline. Grouped vesicles in a <b>unilateral dermatomal band</b> in an older adult are <b>herpes zoster</b> — reactivation of varicella-zoster virus from a single dorsal root ganglion (here a lower thoracic or upper lumbar dermatome). The absence of a new contactant and the band-like rather than geometric shape argue against contact dermatitis.\n- 원리: <b>Why a band</b>: After chickenpox, varicella-zoster virus stays latent in sensory ganglia. When cell-mediated immunity wanes with age, stress or immunosuppression, the virus reactivates in one ganglion and travels down that nerve to the skin it supplies. The rash therefore maps one dermatome on one side and does not cross the midline; clusters appear where nerve branches reach the skin.<br> <b>Why clusters of vesicles</b>: Viral replication in keratinocytes causes ballooning degeneration and multinucleated giant cells, forming intraepidermal vesicles on an inflamed base. New clusters appear over 3–5 days, then crust over 7–10 days.<br> <b>What follows from the diagnosis</b>: Antivirals (valacyclovir, famciclovir, acyclovir) started within 72 hours shorten the eruption; pain may outlast the rash (postherpetic neuralgia), especially after age 60, and the recombinant zoster vaccine is advised for adults 50 and older after recovery.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Herpes zoster (answer)</th><th>Allergic contact dermatitis (closest distractor)</th></tr></thead><tbody> <tr><td>Shape</td><td><b>Unilateral dermatomal band</b> of clusters</td><td>Follows the <b>contact area</b> — straight edges, patches, belt line</td></tr> <tr><td>Lesions</td><td>Grouped vesicles on red base, then crusts</td><td>Itchy eczematous papules, vesicles, oozing</td></tr> <tr><td>Trigger</td><td>None needed; older age</td><td>New metal, fragrance, adhesive, plant 1–3 days earlier</td></tr> <tr><td>Symptom</td><td>Burning, pain (often before the rash)</td><td>Itch</td></tr> </tbody></table> Ask whether the outline follows a nerve or an object: a nerve gives a one-sided band that stops at the midline; an object gives the shape of the object.\n- 오답 이유:\n  - (A) Bullous pemphigoid would show tense bullae on both sides of the trunk and the flexures of an older adult, often with itch and urticarial plaques.\n  - (B) Tinea corporis would form an annular scaly plaque with a raised advancing edge and central clearing, without grouped vesicles in a band.\n  - (D) Allergic contact dermatitis would fit itchy eczematous plaques shaped like a new contactant, such as a belt buckle or adhesive dressing.\n  - (E) Herpes simplex forms one cluster of vesicles at a recurring site, typically lips or genitals, rather than several clusters along a dermatome.\n- 함정: Calling grouped vesicles 'herpes simplex' — several clusters following one dermatome on one side is zoster.\n- 제작 가정: 원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). SCIN 은 나이를 10년 구간(60–69세)으로만 공개한다 — 성별(여)·기간(1주 미만)·부위(몸통 앞뒤)는 기록 그대로 쓰고 나이만 그 구간의 64세로 정했다. 답은 사진의 분포(한쪽 몸통의 띠 모양 무리)로 가린다 (가정한 정보: 64-year-old woman)\n- 학습목표: Recognize grouped erythematous papulovesicles in a unilateral band on the trunk as herpes zoster and distinguish it from contact dermatitis and herpes simplex\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 198: Varicella-Zoster Virus Infections · Ward A, Li J, Wang J, et al. Creating an empirically derived dataset of skin conditions (SCIN): a crowdsourced dataset of skin condition images from Google Search. JAMA Netw Open. 2024;7(11):e2446615\n\n## 출처\n- SCIN Dataset (Google Research, SCIN Data Use License) — 축소 · JPEG 변환 · SCIN Data Use License · https://github.com/google-research-datasets/scin/blob/main/LICENSE",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "The photograph shows <b>several separate clusters</b> of <b>red, edematous papules and small vesicles on an erythematous base</b>, lined up in a <b>horizontal band on one side of the lower trunk</b> and stopping short of the midline. Grouped vesicles in a <b>unilateral dermatomal band</b> in an older adult are <b>herpes zoster</b> — reactivation of varicella-zoster virus from a single dorsal root ganglion (here a lower thoracic or upper lumbar dermatome). The absence of a new contactant and the band-like rather than geometric shape argue against contact dermatitis."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Why a band</b>: After chickenpox, varicella-zoster virus stays latent in sensory ganglia. When cell-mediated immunity wanes with age, stress or immunosuppression, the virus reactivates in one ganglion and travels down that nerve to the skin it supplies. The rash therefore maps one dermatome on one side and does not cross the midline; clusters appear where nerve branches reach the skin.<br> <b>Why clusters of vesicles</b>: Viral replication in keratinocytes causes ballooning degeneration and multinucleated giant cells, forming intraepidermal vesicles on an inflamed base. New clusters appear over 3–5 days, then crust over 7–10 days.<br> <b>What follows from the diagnosis</b>: Antivirals (valacyclovir, famciclovir, acyclovir) started within 72 hours shorten the eruption; pain may outlast the rash (postherpetic neuralgia), especially after age 60, and the recombinant zoster vaccine is advised for adults 50 and older after recovery."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Herpes zoster (answer)</th><th>Allergic contact dermatitis (closest distractor)</th></tr></thead><tbody> <tr><td>Shape</td><td><b>Unilateral dermatomal band</b> of clusters</td><td>Follows the <b>contact area</b> — straight edges, patches, belt line</td></tr> <tr><td>Lesions</td><td>Grouped vesicles on red base, then crusts</td><td>Itchy eczematous papules, vesicles, oozing</td></tr> <tr><td>Trigger</td><td>None needed; older age</td><td>New metal, fragrance, adhesive, plant 1–3 days earlier</td></tr> <tr><td>Symptom</td><td>Burning, pain (often before the rash)</td><td>Itch</td></tr> </tbody></table> Ask whether the outline follows a nerve or an object: a nerve gives a one-sided band that stops at the midline; an object gives the shape of the object."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(A) Bullous pemphigoid would show tense bullae on both sides of the trunk and the flexures of an older adult, often with itch and urticarial plaques.\n(B) Tinea corporis would form an annular scaly plaque with a raised advancing edge and central clearing, without grouped vesicles in a band.\n(D) Allergic contact dermatitis would fit itchy eczematous plaques shaped like a new contactant, such as a belt buckle or adhesive dressing.\n(E) Herpes simplex forms one cluster of vesicles at a recurring site, typically lips or genitals, rather than several clusters along a dermatome."
+   },
+   {
+    "k": "함정",
+    "v": "Calling grouped vesicles 'herpes simplex' — several clusters following one dermatome on one side is zoster."
+   },
+   {
+    "k": "제작 가정",
+    "v": "원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). SCIN 은 나이를 10년 구간(60–69세)으로만 공개한다 — 성별(여)·기간(1주 미만)·부위(몸통 앞뒤)는 기록 그대로 쓰고 나이만 그 구간의 64세로 정했다. 답은 사진의 분포(한쪽 몸통의 띠 모양 무리)로 가린다 (가정한 정보: 64-year-old woman)"
+   },
+   {
+    "k": "학습목표",
+    "v": "Recognize grouped erythematous papulovesicles in a unilateral band on the trunk as herpes zoster and distinguish it from contact dermatitis and herpes simplex"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 198: Varicella-Zoster Virus Infections · Ward A, Li J, Wang J, et al. Creating an empirically derived dataset of skin conditions (SCIN): a crowdsourced dataset of skin condition images from Google Search. JAMA Netw Open. 2024;7(11):e2446615 ## 출처 SCIN Dataset (Google Research, SCIN Data Use License) — 축소 · JPEG 변환 · SCIN Data Use License · https://github.com/google-research-datasets/scin/blob/main/LICENSE"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202156Z_일일영상_2026-12-03_6units_6q_77ac09b5",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "한쪽 몸통에 정중선을 넘지 않는 띠 모양으로 무리 지은 홍반성 구진·수포는 대상포진이다",
+   "rival": [
+    "D"
+   ],
+   "discriminator": "모양이 접촉 물건이 아니라 한 피부분절을 따른다 — 새 접촉원도 없다",
+   "steps": 2,
+   "chain": [
+    "영상: 붉은 바탕 위 구진·작은 수포가 여러 무리로 한쪽 아래 몸통에 띠처럼 늘어섬 → 피부분절 분포",
+    "고령 + 한쪽 피부분절의 무리 지은 수포 → 대상포진(VZV 재활성화)"
+   ],
+   "key": [
+    {
+     "item": "영상: 홍반성 구진·작은 수포가 여러 무리로 한쪽 아래 몸통에 띠 모양, 정중선을 넘지 않음",
+     "why": "피부분절 분포",
+     "also": []
+    },
+    {
+     "item": "There are no lesions on the right side of the trunk",
+     "why": "한쪽에 국한된 분포",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "has not used any new soaps, lotions, or adhesive dressings",
+     "why": "알레르기 접촉피부염 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "on the mouth, or on the genitals",
+     "why": "단순포진의 흔한 자리에 병변이 없다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "64-year-old woman",
+     "why": "가정한 나이(기록은 60대) — 재활성화가 흔한 나이라는 배경이나 답은 분포로 정한다",
+     "also": []
+    }
+   ],
+   "summary": "붉은 바탕의 구진·수포가 여러 무리로 한쪽 아래 몸통에 띠처럼 늘어서 정중선을 넘지 않는다. 새 접촉원이 없는 60대의 한쪽 피부분절 발진은 대상포진이다.",
+   "switch": {
+    "choice": "D",
+    "condition": "새로 찬 허리띠 버클 모양 그대로 가렵고 진물 나는 습진성 판이었다면 알레르기 접촉피부염"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0878.jpg",
+   "caption": "Clinical photograph of the skin taken by the patient, resized and converted to JPEG only — no crop or color correction (SCIN dataset, Google Research, SCIN Data Use License) ※ The source dataset does not disclose age, sex, or history — the age, sex, and clinical scenario in the stem were assigned for this item; the image findings are unchanged",
+   "alt": "CLINICAL_PHOTO 영상"
+  },
+  "attribution": {
+   "dataset": "SCIN — Skin Condition Image Network (Google Research)",
+   "license": "SCIN Data Use License",
+   "license_url": "https://github.com/google-research-datasets/scin/blob/main/LICENSE",
+   "url": "https://storage.googleapis.com/dx-scin-public-data/dataset/images/-5631783721569270716.png",
+   "asset_id": "SCIN-9203788839127520281",
+   "text": "SCIN Dataset (Google Research, SCIN Data Use License) — 축소 · JPEG 변환"
+  },
+  "run_id": "20261202T202156Z_일일영상_2026-12-03_6units_6q_77ac09b5",
+  "qid": "Q0003"
+ },
+ {
+  "id": "imaging-2026-0877",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "안과",
+  "kmleTopic": "",
+  "track": "weak",
+  "weakPoint": "",
+  "subject_file": "안과",
+  "setSubject": "통합(USMLE 과목 배분 — 하루 세트의 영상 반쪽 6칸)",
+  "subtopic": "Ophthalmology — sudden distortion of central vision",
+  "type": "Ophthalmology — sudden distortion of central vision",
+  "modality": "OCT",
+  "step": "Step 2",
+  "difficulty": 3,
+  "difficultyLabel": "중",
+  "created": "2026-12-03",
+  "vignette": "A 76-year-old woman comes to the ophthalmologist because of 2 weeks of blurred central vision; straight lines such as door frames look wavy in her left eye. She has hypertension controlled with amlodipine. She does not have diabetes mellitus. Best-corrected visual acuity is 20/80 in the left eye and 20/25 in the right eye. Intraocular pressure is normal in both eyes. Amsler grid testing of the left eye shows distorted lines near the center. Optical coherence tomography of the macula of the left eye is shown.",
+  "question": "Which of the following is the most appropriate next step in management?",
+  "options": [
+   "Pars plana vitrectomy",
+   "Intravitreal anti-VEGF injection",
+   "Oral AREDS2 supplement alone",
+   "Observation and repeat OCT in 6 months",
+   "Topical timolol eye drops"
+  ],
+  "answer": 2,
+  "explanationText": "- 정답 핵심: Beneath the fovea the <b>retinal pigment epithelium (RPE) is lifted in an irregular mound</b> (a fibrovascular pigment epithelial detachment) and there is <b>dark subretinal fluid</b> with hyperreflective material above it; the normal foveal pit is lost. Fluid under the retina in an older adult with <b>new metamorphopsia</b> means <b>choroidal neovascularization</b> — neovascular (wet) age-related macular degeneration. The treatment is <b>intravitreal anti-VEGF injections</b> (e.g., aflibercept, ranibizumab, bevacizumab, faricimab), started promptly because vision lost to scarring does not come back.\n- 원리: <b>Where the new vessels come from</b>: In AMD, deposits (drusen) and oxidative damage at Bruch membrane make the outer retina hypoxic. The RPE responds by secreting vascular endothelial growth factor (VEGF), which drives new vessels from the choroid through breaks in Bruch membrane. These vessels are leaky: they fill the space under the RPE or retina with fluid and blood, which on OCT appears as a pigment epithelial detachment and dark subretinal or intraretinal spaces.<br> <b>Why distortion and fast loss</b>: Fluid lifts and separates the photoreceptors unevenly, so straight lines bend (metamorphopsia). If the leak is left alone, the vessels organize into a fibrovascular (disciform) scar that destroys central vision permanently.<br> <b>Why anti-VEGF</b>: Blocking VEGF closes the leak and regresses the vessels; OCT is used at each visit to check that the fluid has dried, which guides how often injections are given.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Neovascular AMD (answer)</th><th>Nonexudative AMD (AREDS2 alone)</th></tr></thead><tbody> <tr><td>OCT</td><td><b>Irregular PED + subretinal fluid</b></td><td>Drusen domes, no fluid</td></tr> <tr><td>Symptoms</td><td><b>Weeks</b> of distortion, central blur</td><td>Years of slow reading difficulty</td></tr> <tr><td>Amsler grid</td><td>Wavy lines</td><td>Usually normal</td></tr> <tr><td>Treatment</td><td><b>Intravitreal anti-VEGF</b></td><td>AREDS2 vitamins if intermediate disease, smoking cessation</td></tr> </tbody></table> Both forms share drusen and age; fluid on OCT is the switch from \"supplement and watch\" to \"inject now.\"\n- 오답 이유:\n  - (A) Pars plana vitrectomy treats macular holes, epiretinal membranes, or vitreous hemorrhage that blocks the view, not leaking choroidal vessels.\n  - (C) AREDS2 supplements alone are for intermediate dry AMD; they would be the answer if OCT showed drusen without fluid and there was no distortion.\n  - (D) Observation is reasonable for early drusen only; waiting 6 months with active subretinal fluid lets a disciform scar form.\n  - (E) Topical timolol lowers intraocular pressure in glaucoma; it would fit an elevated pressure with optic disc cupping, which she does not have.\n- 함정: Seeing drusen-like bumps and choosing vitamins — fluid under the retina and new distortion mean wet AMD that needs anti-VEGF.\n- 제작 가정: 원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). Kermany 황반 OCT 는 진단 분류만 공개하고 나이·성별·병력이 없다 — 삼출성 나이관련황반변성이 흔한 70대 여성을 가정했다. 답은 OCT 의 색소상피박리와 망막하액으로 가린다 (가정한 정보: 76-year-old woman · straight lines such as door frames look wavy in her left eye)\n- 학습목표: Recognize a fibrovascular pigment epithelial detachment with subretinal fluid on macular OCT as neovascular age-related macular degeneration and choose intravitreal anti-VEGF therapy\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 34: Disorders of the Eye · Kermany DS, Goldbaum M, Cai W, et al. Identifying medical diagnoses and treatable diseases by image-based deep learning. Cell. 2018;172(5):1122-1131.e9\n\n## 출처\n- Kermany et al., Mendeley Data v2 (CC BY 4.0) — JPEG 재저장 · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "Beneath the fovea the <b>retinal pigment epithelium (RPE) is lifted in an irregular mound</b> (a fibrovascular pigment epithelial detachment) and there is <b>dark subretinal fluid</b> with hyperreflective material above it; the normal foveal pit is lost. Fluid under the retina in an older adult with <b>new metamorphopsia</b> means <b>choroidal neovascularization</b> — neovascular (wet) age-related macular degeneration. The treatment is <b>intravitreal anti-VEGF injections</b> (e.g., aflibercept, ranibizumab, bevacizumab, faricimab), started promptly because vision lost to scarring does not come back."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Where the new vessels come from</b>: In AMD, deposits (drusen) and oxidative damage at Bruch membrane make the outer retina hypoxic. The RPE responds by secreting vascular endothelial growth factor (VEGF), which drives new vessels from the choroid through breaks in Bruch membrane. These vessels are leaky: they fill the space under the RPE or retina with fluid and blood, which on OCT appears as a pigment epithelial detachment and dark subretinal or intraretinal spaces.<br> <b>Why distortion and fast loss</b>: Fluid lifts and separates the photoreceptors unevenly, so straight lines bend (metamorphopsia). If the leak is left alone, the vessels organize into a fibrovascular (disciform) scar that destroys central vision permanently.<br> <b>Why anti-VEGF</b>: Blocking VEGF closes the leak and regresses the vessels; OCT is used at each visit to check that the fluid has dried, which guides how often injections are given."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Neovascular AMD (answer)</th><th>Nonexudative AMD (AREDS2 alone)</th></tr></thead><tbody> <tr><td>OCT</td><td><b>Irregular PED + subretinal fluid</b></td><td>Drusen domes, no fluid</td></tr> <tr><td>Symptoms</td><td><b>Weeks</b> of distortion, central blur</td><td>Years of slow reading difficulty</td></tr> <tr><td>Amsler grid</td><td>Wavy lines</td><td>Usually normal</td></tr> <tr><td>Treatment</td><td><b>Intravitreal anti-VEGF</b></td><td>AREDS2 vitamins if intermediate disease, smoking cessation</td></tr> </tbody></table> Both forms share drusen and age; fluid on OCT is the switch from \"supplement and watch\" to \"inject now.\""
+   },
+   {
+    "k": "오답 이유",
+    "v": "(A) Pars plana vitrectomy treats macular holes, epiretinal membranes, or vitreous hemorrhage that blocks the view, not leaking choroidal vessels.\n(C) AREDS2 supplements alone are for intermediate dry AMD; they would be the answer if OCT showed drusen without fluid and there was no distortion.\n(D) Observation is reasonable for early drusen only; waiting 6 months with active subretinal fluid lets a disciform scar form.\n(E) Topical timolol lowers intraocular pressure in glaucoma; it would fit an elevated pressure with optic disc cupping, which she does not have."
+   },
+   {
+    "k": "함정",
+    "v": "Seeing drusen-like bumps and choosing vitamins — fluid under the retina and new distortion mean wet AMD that needs anti-VEGF."
+   },
+   {
+    "k": "제작 가정",
+    "v": "원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). Kermany 황반 OCT 는 진단 분류만 공개하고 나이·성별·병력이 없다 — 삼출성 나이관련황반변성이 흔한 70대 여성을 가정했다. 답은 OCT 의 색소상피박리와 망막하액으로 가린다 (가정한 정보: 76-year-old woman · straight lines such as door frames look wavy in her left eye)"
+   },
+   {
+    "k": "학습목표",
+    "v": "Recognize a fibrovascular pigment epithelial detachment with subretinal fluid on macular OCT as neovascular age-related macular degeneration and choose intravitreal anti-VEGF therapy"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 34: Disorders of the Eye · Kermany DS, Goldbaum M, Cai W, et al. Identifying medical diagnoses and treatable diseases by image-based deep learning. Cell. 2018;172(5):1122-1131.e9 ## 출처 Kermany et al., Mendeley Data v2 (CC BY 4.0) — JPEG 재저장 · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202156Z_일일영상_2026-12-03_6units_6q_77ac09b5",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "망막하액과 불규칙한 색소상피박리가 있으면 삼출성 나이관련황반변성 — 유리체강내 항VEGF 주사",
+   "rival": [
+    "C"
+   ],
+   "discriminator": "OCT 에 망막하액이 있다 — 액체 없는 드루젠만이면 AREDS2 보충제",
+   "steps": 2,
+   "chain": [
+    "영상: 중심와 아래 불규칙한 색소상피박리 + 망막하액, 중심와 오목 소실 → 맥락막 신생혈관",
+    "삼출성 나이관련황반변성 → 유리체강내 항VEGF 주사"
+   ],
+   "key": [
+    {
+     "item": "영상: 중심와 아래 불규칙하게 들린 망막색소상피와 저반사 망막하액",
+     "why": "맥락막 신생혈관의 삼출",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "She does not have diabetes mellitus",
+     "why": "당뇨황반부종 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "Intraocular pressure is normal in both eyes",
+     "why": "녹내장 치료(티몰롤) 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "straight lines such as door frames look wavy in her left eye",
+     "why": "가정한 정보 — 변시증은 삼출을 시사하지만 답은 OCT 로 정한다",
+     "also": []
+    },
+    {
+     "item": "She has hypertension controlled with amlodipine",
+     "why": "고령 환자의 흔한 배경 — 치료 선택에 영향이 적다",
+     "also": []
+    }
+   ],
+   "summary": "OCT 에 섬유혈관성 색소상피박리와 망막하액이 있고 변시증이 새로 생겼다. 삼출성 나이관련황반변성이라 유리체강내 항VEGF 주사를 바로 시작한다.",
+   "switch": {
+    "choice": "C",
+    "condition": "OCT 에 액체 없는 중간 크기 드루젠만 있고 변시증이 없었다면 AREDS2 보충제"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0877.jpg",
+   "caption": "Spectral-domain macular OCT, one horizontal B-scan through the fovea — resized only (Mendeley Data, CC BY 4.0) ※ The source dataset does not disclose age, sex, or history — the age, sex, and clinical scenario in the stem were assigned for this item; the image findings are unchanged",
+   "alt": "OCT 영상"
+  },
+  "attribution": {
+   "dataset": "Retinal OCT — Kermany et al., Cell 2018 (Mendeley rscbjbr9sj v2)",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://data.mendeley.com/public-files/datasets/rscbjbr9sj/files/5699a1d8-d1b6-45db-bb92-b61051445347/file_downloaded",
+   "asset_id": "KOCT-CNV-1130960-1",
+   "text": "Kermany et al., Mendeley Data v2 (CC BY 4.0) — JPEG 재저장"
+  },
+  "run_id": "20261202T202156Z_일일영상_2026-12-03_6units_6q_77ac09b5",
+  "qid": "Q0002"
+ },
+ {
+  "id": "imaging-2026-0876",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "감염",
+  "kmleTopic": "",
+  "track": "weak",
+  "weakPoint": "",
+  "subject_file": "감염",
+  "setSubject": "통합(USMLE 과목 배분 — 하루 세트의 영상 반쪽 6칸)",
+  "subtopic": "Infectious disease — fever after travel to South Asia",
+  "type": "Infectious disease — fever after travel to South Asia",
+  "modality": "BLOOD_SMEAR",
+  "step": "Step 2",
+  "difficulty": 5,
+  "difficultyLabel": "최상",
+  "created": "2026-12-03",
+  "vignette": "A 28-year-old man comes to the emergency department because of 4 days of fever, chills, headache, and muscle aches. He returned from a 3-week visit to relatives in rural Bangladesh 10 days ago. He did not take malaria chemoprophylaxis. He is alert and oriented. Temperature is 39.4°C (102.9°F), pulse is 108/min, respirations are 18/min, and blood pressure is 118/72 mm Hg. Oxygen saturation is 98% on room air. The spleen tip is palpable. Hemoglobin is 12.1 g/dL, platelet count is 88,000/mm3, serum creatinine is 1.0 mg/dL, glucose is 96 mg/dL, and total bilirubin is 1.6 mg/dL. A Giemsa-stained thin blood smear is shown.",
+  "question": "Which of the following is the most appropriate pharmacotherapy?",
+  "options": [
+   "Oral chloroquine",
+   "Oral atovaquone-proguanil",
+   "Oral primaquine",
+   "Intravenous artesunate",
+   "Oral artemether-lumefantrine"
+  ],
+  "answer": 4,
+  "explanationText": "- 정답 핵심: The smear shows many <b>small, delicate ring forms</b> inside red cells that are <b>not enlarged</b> and have no stippling; several rings sit <b>at the cell edge (appliqué/accolé forms)</b> and some show a double chromatin dot. Only rings are seen — no trophozoites or schizonts in the peripheral blood. This is <b>Plasmodium falciparum</b>. Counting the field, about <b>12 of 74 red cells (≈16%)</b> are parasitized. <b>Parasitemia above 5%</b> is a criterion of <b>severe malaria</b> even when the patient is alert and organ function is still normal, so treatment is <b>intravenous artesunate</b>, followed by a full oral artemisinin-based course once he can take pills and parasitemia falls.\n- 원리: <b>Why falciparum gets dangerous fast</b>: P. falciparum invades red cells of every age, so parasitemia is not capped the way it is for P. vivax (young cells only) or P. malariae (old cells only). As the parasite matures it puts PfEMP1 knobs on the red-cell surface; these cells stick to endothelium (sequestration) in the brain, kidney and placenta. That is why only rings circulate on the smear, and why the number of rings underestimates the true burden.<br> <b>Why parasitemia itself defines \"severe\"</b>: The more cells are infected, the more sequestration, hemolysis and microvascular obstruction are about to occur — cerebral malaria, acute kidney injury, acidosis and hypoglycemia can follow within hours. So a high count (>5% in most guidelines, >10% in WHO's high-transmission definition) triggers severe-malaria treatment before organ failure appears.<br> <b>Why artesunate</b>: Artemisinins act on the youngest ring stages and clear parasites faster than any other drug, preventing the rings from maturing into sequestering forms. Intravenous artesunate lowered mortality compared with quinine in large trials. Watch for delayed hemolysis 1–3 weeks later.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Severe falciparum malaria (answer)</th><th>Uncomplicated falciparum malaria (closest distractor)</th></tr></thead><tbody> <tr><td>Parasitemia</td><td><b>&gt;5%</b> (this smear ≈16%)</td><td>&lt;5%</td></tr> <tr><td>Other criteria</td><td>Any of: impaired consciousness, seizures, shock, creatinine &gt;3 mg/dL, bilirubin &gt;3 mg/dL, glucose &lt;40 mg/dL, severe anemia, ARDS, acidosis</td><td>None</td></tr> <tr><td>Route</td><td><b>Intravenous</b> (artesunate)</td><td>Oral</td></tr> <tr><td>Drug</td><td>IV artesunate, then oral ACT</td><td>Artemether-lumefantrine or atovaquone-proguanil</td></tr> </tbody></table> Every number in this stem is below the organ-failure thresholds, so the only feature that makes this malaria severe is the density of parasites — which you have to read from the smear.\n- 오답 이유:\n  - (A) Oral chloroquine works only for chloroquine-sensitive species and regions, such as P. vivax from Central America; South Asian falciparum is resistant.\n  - (B) Oral atovaquone-proguanil is another choice for uncomplicated falciparum malaria, appropriate if parasitemia were low and he could take pills.\n  - (C) Oral primaquine kills dormant liver hypnozoites of P. vivax or P. ovale after blood-stage treatment; falciparum forms no hypnozoites.\n  - (E) Oral artemether-lumefantrine is correct for uncomplicated falciparum malaria; it would be the answer if fewer than 5% of red cells were infected.\n- 함정: Treating an alert patient with normal labs as uncomplicated malaria — a parasitemia above 5% alone makes it severe.\n- 제작 가정: 원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). NLM 박층 도말 모음은 감염 여부와 적혈구 판독만 공개하고 나이·성별·병력이 없다 — 수집 병원(방글라데시 치타공)에 맞춰 그곳을 다녀온 젊은 성인 남성 여행자를 가정했다. 답은 도말의 원충 형태와 감염 적혈구 비율(약 16 %)로 가린다 (가정한 정보: 28-year-old man · returned from a 3-week visit to relatives in rural Bangladesh · He did not take malaria chemoprophylaxis)\n- 학습목표: Recognize Plasmodium falciparum ring forms on a thin smear, estimate parasitemia above 5% as a criterion of severe malaria, and choose intravenous artesunate\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 231: Malaria · Kassim YM, Palaniappan K, Yang F, et al. Clustering-based dual deep learning architecture for detecting red blood cells in malaria diagnostic smears. IEEE J Biomed Health Inform. 2021;25(5):1735-1746\n\n## 출처\n- Courtesy of the U.S. National Library of Medicine — NIH-NLM-ThinBloodSmearsPf (Kassim YM et al., IEEE J Biomed Health Inform 2020) — 시야 일부를 잘라 냄 · NLM Data License Agreement (NIH-NLM-ThinBloodSmearsPf) — commercial and non-commercial use · https://data.lhncbc.nlm.nih.gov/public/Malaria/NIH-NLM-ThinBloodSmearsPf/Data%20License%20Agreement.docx",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "The smear shows many <b>small, delicate ring forms</b> inside red cells that are <b>not enlarged</b> and have no stippling; several rings sit <b>at the cell edge (appliqué/accolé forms)</b> and some show a double chromatin dot. Only rings are seen — no trophozoites or schizonts in the peripheral blood. This is <b>Plasmodium falciparum</b>. Counting the field, about <b>12 of 74 red cells (≈16%)</b> are parasitized. <b>Parasitemia above 5%</b> is a criterion of <b>severe malaria</b> even when the patient is alert and organ function is still normal, so treatment is <b>intravenous artesunate</b>, followed by a full oral artemisinin-based course once he can take pills and parasitemia falls."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Why falciparum gets dangerous fast</b>: P. falciparum invades red cells of every age, so parasitemia is not capped the way it is for P. vivax (young cells only) or P. malariae (old cells only). As the parasite matures it puts PfEMP1 knobs on the red-cell surface; these cells stick to endothelium (sequestration) in the brain, kidney and placenta. That is why only rings circulate on the smear, and why the number of rings underestimates the true burden.<br> <b>Why parasitemia itself defines \"severe\"</b>: The more cells are infected, the more sequestration, hemolysis and microvascular obstruction are about to occur — cerebral malaria, acute kidney injury, acidosis and hypoglycemia can follow within hours. So a high count (>5% in most guidelines, >10% in WHO's high-transmission definition) triggers severe-malaria treatment before organ failure appears.<br> <b>Why artesunate</b>: Artemisinins act on the youngest ring stages and clear parasites faster than any other drug, preventing the rings from maturing into sequestering forms. Intravenous artesunate lowered mortality compared with quinine in large trials. Watch for delayed hemolysis 1–3 weeks later."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Severe falciparum malaria (answer)</th><th>Uncomplicated falciparum malaria (closest distractor)</th></tr></thead><tbody> <tr><td>Parasitemia</td><td><b>&gt;5%</b> (this smear ≈16%)</td><td>&lt;5%</td></tr> <tr><td>Other criteria</td><td>Any of: impaired consciousness, seizures, shock, creatinine &gt;3 mg/dL, bilirubin &gt;3 mg/dL, glucose &lt;40 mg/dL, severe anemia, ARDS, acidosis</td><td>None</td></tr> <tr><td>Route</td><td><b>Intravenous</b> (artesunate)</td><td>Oral</td></tr> <tr><td>Drug</td><td>IV artesunate, then oral ACT</td><td>Artemether-lumefantrine or atovaquone-proguanil</td></tr> </tbody></table> Every number in this stem is below the organ-failure thresholds, so the only feature that makes this malaria severe is the density of parasites — which you have to read from the smear."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(A) Oral chloroquine works only for chloroquine-sensitive species and regions, such as P. vivax from Central America; South Asian falciparum is resistant.\n(B) Oral atovaquone-proguanil is another choice for uncomplicated falciparum malaria, appropriate if parasitemia were low and he could take pills.\n(C) Oral primaquine kills dormant liver hypnozoites of P. vivax or P. ovale after blood-stage treatment; falciparum forms no hypnozoites.\n(E) Oral artemether-lumefantrine is correct for uncomplicated falciparum malaria; it would be the answer if fewer than 5% of red cells were infected."
+   },
+   {
+    "k": "함정",
+    "v": "Treating an alert patient with normal labs as uncomplicated malaria — a parasitemia above 5% alone makes it severe."
+   },
+   {
+    "k": "제작 가정",
+    "v": "원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). NLM 박층 도말 모음은 감염 여부와 적혈구 판독만 공개하고 나이·성별·병력이 없다 — 수집 병원(방글라데시 치타공)에 맞춰 그곳을 다녀온 젊은 성인 남성 여행자를 가정했다. 답은 도말의 원충 형태와 감염 적혈구 비율(약 16 %)로 가린다 (가정한 정보: 28-year-old man · returned from a 3-week visit to relatives in rural Bangladesh · He did not take malaria chemoprophylaxis)"
+   },
+   {
+    "k": "학습목표",
+    "v": "Recognize Plasmodium falciparum ring forms on a thin smear, estimate parasitemia above 5% as a criterion of severe malaria, and choose intravenous artesunate"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 231: Malaria · Kassim YM, Palaniappan K, Yang F, et al. Clustering-based dual deep learning architecture for detecting red blood cells in malaria diagnostic smears. IEEE J Biomed Health Inform. 2021;25(5):1735-1746 ## 출처 Courtesy of the U.S. National Library of Medicine — NIH-NLM-ThinBloodSmearsPf (Kassim YM et al., IEEE J Biomed Health Inform 2020) — 시야 일부를 잘라 냄 · NLM Data License Agreement (NIH-NLM-ThinBloodSmearsPf) — commercial and non-commercial use · https://data.lhncbc.nlm.nih.gov/public/Malaria/NIH-NLM-ThinBloodSmearsPf/Data%20License%20Agreement.docx"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261202T202156Z_일일영상_2026-12-03_6units_6q_77ac09b5",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "고리형만 보이는 열대열원충이 적혈구의 5 %를 넘게 감염했다면 장기 기능이 정상이어도 중증 말라리아 — 정맥 아르테수네이트",
+   "rival": [
+    "E"
+   ],
+   "discriminator": "도말의 감염 적혈구가 약 16 %로 5 %를 넘는다 — 비중증이라면 경구 ACT",
+   "steps": 3,
+   "chain": [
+    "영상: 커지지 않은 적혈구의 가는 고리형·가장자리 부착형, 분열체 없음 → 열대열원충",
+    "영상: 적혈구 약 74개 중 약 12개 감염(약 16 %) → 고원충혈증(>5 %) = 중증 말라리아",
+    "중증 말라리아 → 정맥 아르테수네이트 후 경구 ACT 마무리"
+   ],
+   "key": [
+    {
+     "item": "영상: 커지지 않은 적혈구 안의 작은 고리형 영양체, 가장자리 부착형과 이중 염색질",
+     "why": "열대열원충의 형태",
+     "also": []
+    },
+    {
+     "item": "영상: 적혈구 약 74개 중 약 12개 감염(약 16 %)",
+     "why": "5 %를 넘는 원충혈증 — 중증 기준",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "He is alert and oriented",
+     "why": "뇌말라리아 가능성을 낮춘다 — 그래도 중증은 원충혈증으로 정해진다",
+     "also": []
+    },
+    {
+     "item": "serum creatinine is 1.0 mg/dL, glucose is 96 mg/dL, and total bilirubin is 1.6 mg/dL",
+     "why": "다른 중증 기준(신부전·저혈당·황달)에 해당하지 않음",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "returned from a 3-week visit to relatives in rural Bangladesh",
+     "why": "가정한 정보 — 클로로퀸 내성 지역이라는 배경이나 답은 도말로 정한다",
+     "also": []
+    },
+    {
+     "item": "platelet count is 88,000/mm3",
+     "why": "말라리아에 흔한 혈소판감소 — 중증 기준은 아니다",
+     "also": []
+    }
+   ],
+   "summary": "도말에 열대열원충 고리형이 적혈구의 약 16 %를 감염했다. 의식·신장·혈당이 정상이어도 원충혈증 5 % 초과는 중증 말라리아라 정맥 아르테수네이트를 쓴다.",
+   "switch": {
+    "choice": "E",
+    "condition": "감염 적혈구가 1 % 정도였고 다른 중증 기준이 없었다면 경구 아르테메터-루메판트린"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0876.jpg",
+   "caption": "Thin peripheral blood smear, Giemsa stain, oil immersion — part of the original field cropped, no color adjustment (courtesy of the U.S. National Library of Medicine) ※ The source dataset does not disclose age, sex, or history — the age, sex, and clinical scenario in the stem were assigned for this item; the image findings are unchanged",
+   "alt": "BLOOD_SMEAR 영상"
+  },
+  "attribution": {
+   "dataset": "NLM thin blood smears — P. falciparum (NIH-NLM-ThinBloodSmearsPf, Chittagong Medical College Hospital)",
+   "license": "NLM Data License Agreement (NIH-NLM-ThinBloodSmearsPf) — commercial and non-commercial use",
+   "license_url": "https://data.lhncbc.nlm.nih.gov/public/Malaria/NIH-NLM-ThinBloodSmearsPf/Data%20License%20Agreement.docx",
+   "url": "https://data.lhncbc.nlm.nih.gov/public/Malaria/NIH-NLM-ThinBloodSmearsPf/NIH-NLM-ThinBloodSmearsPf.zip",
+   "asset_id": "MALARIA-233C91P52ThinF_IMG_20150821_124504",
+   "text": "Courtesy of the U.S. National Library of Medicine — NIH-NLM-ThinBloodSmearsPf (Kassim YM et al., IEEE J Biomed Health Inform 2020) — 시야 일부를 잘라 냄"
+  },
+  "run_id": "20261202T202156Z_일일영상_2026-12-03_6units_6q_77ac09b5",
+  "qid": "Q0001"
+ },
+ {
   "id": "imaging-2026-0875",
   "exam": "imaging",
   "style": "kmle_style",
