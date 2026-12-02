@@ -1712,9 +1712,9 @@
    ]
   },
   "혈액종양내과": {
-   "hash": "4fcc22956db25a866dc5",
-   "version": 14,
-   "date": "2026-12-01",
+   "hash": "3130e188d427bf07218b",
+   "version": 15,
+   "date": "2026-12-03",
    "file": "MedKOS_학습서_혈액종양내과.pdf",
    "pages": 17,
    "template_version": 13,
@@ -1772,13 +1772,19 @@
      "page": 15,
      "concept_hash": "9553292e474a279e",
      "concept_version": 2
+    },
+    "cn.hem.vitamin-k-deficiency.factor-v-vs-vii": {
+     "title": "Oozing at a Central Line Site and Blood in the Urine in the Third Week of Hospital Antibiotics in a Man in His Early Sixties Who Barely Ate after Surgery",
+     "page": 17,
+     "concept_hash": null,
+     "concept_version": null
     }
    },
    "drive": {
     "id": "1deFd_j5r6G_Z3gOUIDyMxTTPxDRastUS",
-    "md5": "c505575ef4aad3bb4445f56247628797",
-    "version": 14,
-    "uploaded": "2026-12-01T19:10:59+09:00"
+    "md5": "09e36647e41c6398649cd5c8788e3b6b",
+    "version": 15,
+    "uploaded": "2026-12-03T02:03:34+09:00"
    },
    "archive": [
     "MedKOS_학습서_혈액종양내과_v1_2026-09-25.pdf",
@@ -1794,10 +1800,11 @@
     "MedKOS_학습서_혈액종양내과_v11_2026-11-25.pdf",
     "MedKOS_학습서_혈액종양내과_v12_2026-11-26.pdf",
     "MedKOS_학습서_혈액종양내과_v13_2026-11-27.pdf",
-    "MedKOS_학습서_혈액종양내과_v14_2026-12-01.pdf"
+    "MedKOS_학습서_혈액종양내과_v14_2026-12-01.pdf",
+    "MedKOS_학습서_혈액종양내과_v15_2026-12-03.pdf"
    ],
    "changes": [
-    "새 단원: 혈전성 혈소판감소자색반병 — 결과 전에 혈장교환"
+    "새 단원: Oozing at a Central Line Site and Blood in the Urine in the Third Week of Hospital Antibiotics in a Man in His Early Sixties Who Barely Ate after Surgery"
    ]
   },
   "알레르기내과": {
@@ -1880,11 +1887,11 @@
    "retired": "2026-11-24"
   },
   "감염내과": {
-   "hash": "77f1824dd38853d89da6",
-   "version": 19,
-   "date": "2026-11-28",
+   "hash": "106074d1c2e57134ecfd",
+   "version": 20,
+   "date": "2026-12-03",
    "file": "MedKOS_학습서_감염내과.pdf",
-   "pages": 16,
+   "pages": 17,
    "template_version": 13,
    "units": {
     "cn.pulm.community-acquired-pneumonia.curb65-site-of-care": {
@@ -1893,60 +1900,66 @@
      "concept_hash": "dc4a42d9bf24ee8c",
      "concept_version": 2
     },
+    "cn.id.acute-cystitis.empiric-antibiotic-choice": {
+     "title": "단순 방광염 — 최근 쓴 약·알레르기를 빼고 고른다",
+     "page": 3,
+     "concept_hash": "6619643a085488d3",
+     "concept_version": 1
+    },
     "cn.derm.ssss.antistaphylococcal-therapy": {
      "title": "포도알균 열상피부증후군 — 스테로이드 말고 균을 친다",
-     "page": 4,
+     "page": 5,
      "concept_hash": "ba0ad13482d85bd2",
      "concept_version": 3
     },
     "cn.id.legionella-pneumonia.urinary-antigen-diagnosis": {
      "title": "레지오넬라 폐렴 — 급성 단서가 모이면 소변 항원",
-     "page": 6,
+     "page": 7,
      "concept_hash": "eb9d3f84037f6d39",
      "concept_version": 2
     },
     "cn.id.bacillary-angiomatosis.kaposi-differentiation": {
      "title": "세균성 혈관종증 — 카포시육종과 조직으로 가른다",
-     "page": 7,
+     "page": 8,
      "concept_hash": "83e52451270220ab",
      "concept_version": 1
     },
     "cn.id.disseminated-nocardiosis.partial-acid-fast-identification": {
      "title": "파종 노카르디아증 — 가지 친 그람 양성 균은 부분 항산성",
-     "page": 9,
+     "page": 10,
      "concept_hash": "4ef28b787f2b626e",
      "concept_version": 2
     },
     "cn.id.syphilis-pregnancy.penicillin-desensitization": {
      "title": "임신 중 매독 — 페니실린 알레르기면 탈감작",
-     "page": 10,
+     "page": 11,
      "concept_hash": "d26fdc25b027b4c5",
      "concept_version": 1
     },
     "cn.id.covid19-pneumonia.tocilizumab-add-on": {
      "title": "COVID-19 폐렴 악화 — 스테로이드 증량 아닌 IL-6 차단",
-     "page": 12,
+     "page": 13,
      "concept_hash": "9731fa4463b5dd0a",
      "concept_version": 1
     },
     "cn.id.cryptococcal-meningitis.csf-antigen": {
      "title": "크립토코쿠스 수막염 — 뇌척수액 항원으로 잡는다",
-     "page": 13,
+     "page": 14,
      "concept_hash": "6e8a2d34713f2d5c",
      "concept_version": 1
     },
     "cn.id.invasive-aspergillosis.angioinvasion-mechanism": {
      "title": "침습성 폐 아스페르길루스증 — 혈관 침습이 객혈·halo를 만든다",
-     "page": 14,
+     "page": 15,
      "concept_hash": "8d2774be6329d172",
      "concept_version": 2
     }
    },
    "drive": {
     "id": "17y_t3MJ8FEmptH1TKsbhSbqOS8o6o0II",
-    "md5": "d3fab29892860952d108bb72633b7c54",
-    "version": 19,
-    "uploaded": "2026-11-28T12:33:30+09:00"
+    "md5": "caa719a6060764186c8f5faa6b5f30bd",
+    "version": 20,
+    "uploaded": "2026-12-03T02:03:34+09:00"
    },
    "archive": [
     "MedKOS_학습서_감염내과_v1_2026-09-25.pdf",
@@ -1967,11 +1980,11 @@
     "MedKOS_학습서_감염내과_v16_2026-11-25.pdf",
     "MedKOS_학습서_감염내과_v17_2026-11-26.pdf",
     "MedKOS_학습서_감염내과_v18_2026-11-27.pdf",
-    "MedKOS_학습서_감염내과_v19_2026-11-28.pdf"
+    "MedKOS_학습서_감염내과_v19_2026-11-28.pdf",
+    "MedKOS_학습서_감염내과_v20_2026-12-03.pdf"
    ],
    "changes": [
-    "내용 수정: 임신 중 매독 — 페니실린 알레르기면 탈감작",
-    "내용 수정: 크립토코쿠스 수막염 — 뇌척수액 항원으로 잡는다"
+    "새 단원: 단순 방광염 — 최근 쓴 약·알레르기를 빼고 고른다"
    ]
   },
   "소화기내과": {
@@ -2256,11 +2269,11 @@
    "changes": []
   },
   "예방의학": {
-   "hash": "ad4c6f019edf8f3e8da2",
-   "version": 4,
-   "date": "2026-12-01",
+   "hash": "1613b51cd91906bd59f5",
+   "version": 5,
+   "date": "2026-12-03",
    "file": "MedKOS_학습서_예방의학.pdf",
-   "pages": 18,
+   "pages": 19,
    "template_version": 13,
    "units": {
     "cn.prev.association-measures.rr-or-ar-selection": {
@@ -2290,42 +2303,43 @@
     "cn.prev.screening.criteria-and-lead-length-bias": {
      "title": "선별검사 — 생존율이 아니라 사망률로 판단한다",
      "page": 9,
-     "concept_hash": "22ea5489f273ed2d",
-     "concept_version": 2
+     "concept_hash": "9ac7582ed6208e36",
+     "concept_version": 3
     },
     "cn.prev.outbreak-investigation.epidemic-curve-and-steps": {
      "title": "집단 발병 — 유행 곡선으로 전파 양식을 읽는다",
-     "page": 11,
+     "page": 12,
      "concept_hash": "9a69526733155883",
      "concept_version": 1
     },
     "cn.prev.occupational-disease.exposure-to-disease-matching": {
      "title": "직업성 질환 — 노출 물질과 소견을 짝짓는다",
-     "page": 13,
+     "page": 14,
      "concept_hash": "eb58d10db2243f5c",
      "concept_version": 1
     },
     "cn.prev.provider-payment.incentive-comparison": {
      "title": "진료비 지불 제도 — 무엇에 돈을 주면 무엇이 느나",
-     "page": 16,
+     "page": 17,
      "concept_hash": "46b37bca9c660b99",
      "concept_version": 1
     }
    },
    "drive": {
     "id": "1CRSMdEBHbezBMvnFHhLM3hSu-BtqAt58",
-    "md5": "177dec53679ba787fe7b2a9d0d71dec0",
-    "version": 4,
-    "uploaded": "2026-12-01T19:10:59+09:00"
+    "md5": "524a5744a0c7274dca493e805f8b9a37",
+    "version": 5,
+    "uploaded": "2026-12-03T02:03:34+09:00"
    },
    "archive": [
     "MedKOS_학습서_예방의학_v1_2026-11-20.pdf",
     "MedKOS_학습서_예방의학_v2_2026-11-24.pdf",
     "MedKOS_학습서_예방의학_v3_2026-11-30.pdf",
-    "MedKOS_학습서_예방의학_v4_2026-12-01.pdf"
+    "MedKOS_학습서_예방의학_v4_2026-12-01.pdf",
+    "MedKOS_학습서_예방의학_v5_2026-12-03.pdf"
    ],
    "changes": [
-    "내용 갱신: 선별검사 — 생존율이 아니라 사망률로 판단한다 (정리본 v1 → v2)"
+    "내용 갱신: 선별검사 — 생존율이 아니라 사망률로 판단한다 (정리본 v2 → v3)"
    ]
   },
   "순환기내과 1권": {
@@ -2597,9 +2611,9 @@
    ]
   },
   "순환기내과 2권": {
-   "hash": "886429e66837e2e82896",
-   "version": 6,
-   "date": "2026-12-01",
+   "hash": "4663329b7a4c47b63b88",
+   "version": 7,
+   "date": "2026-12-03",
    "file": "MedKOS_학습서_순환기내과_2권.pdf",
    "pages": 14,
    "template_version": 13,
@@ -2613,14 +2627,14 @@
     "cn.pulm.pulmonary-embolism.high-risk-reperfusion": {
      "title": "고위험 폐색전증 — 쇼크면 금기 확인 뒤 전신 혈전용해",
      "page": 3,
-     "concept_hash": "86dbd2fd99302a03",
-     "concept_version": 3
+     "concept_hash": "fdf45435edd0d884",
+     "concept_version": 4
     },
     "cn.pulm.pulmonary-embolism.intermediate-high-risk-management": {
      "title": "중간-고위험 폐색전증 — 항응고·감시가 먼저, 혈전용해는 붕괴 때",
-     "page": 6,
-     "concept_hash": "9c80f01a4f7f8edb",
-     "concept_version": 3
+     "page": 5,
+     "concept_hash": "029cff9940c32bf9",
+     "concept_version": 6
     },
     "cn.cardio.aortic-dissection.impulse-control-first": {
      "title": "급성 대동맥박리 — 혈압보다 심박수·수축력을 먼저",
@@ -2637,9 +2651,9 @@
    },
    "drive": {
     "id": "1aDYsZNEVp6f-PXTJzQK4tjPPpgeHk2zJ",
-    "md5": "ed8b4412a84aa0a898602a471024b4ca",
-    "version": 6,
-    "uploaded": "2026-12-01T19:10:59+09:00"
+    "md5": "c119ef9f044a28dbf8691b1348596e63",
+    "version": 7,
+    "uploaded": "2026-12-03T02:03:34+09:00"
    },
    "archive": [
     "MedKOS_학습서_순환기내과_2권_v1_2026-11-24.pdf",
@@ -2647,12 +2661,12 @@
     "MedKOS_학습서_순환기내과_2권_v3_2026-11-26.pdf",
     "MedKOS_학습서_순환기내과_2권_v4_2026-11-27.pdf",
     "MedKOS_학습서_순환기내과_2권_v5_2026-11-30.pdf",
-    "MedKOS_학습서_순환기내과_2권_v6_2026-12-01.pdf"
+    "MedKOS_학습서_순환기내과_2권_v6_2026-12-01.pdf",
+    "MedKOS_학습서_순환기내과_2권_v7_2026-12-03.pdf"
    ],
    "changes": [
-    "새 단원: 우심실 경색 — 전부하에 기대니 질산염을 피한다",
-    "내용 갱신: 중간-고위험 폐색전증 — 항응고·감시가 먼저, 혈전용해는 붕괴 때 (정리본 v2 → v3)",
-    "빠진 단원(다른 권으로 이동 등): Two Days of Sharp Central Chest Pain That Eases on Leaning Forward Ten Days after a Cold in a Man in His Late Twenties"
+    "내용 갱신: 고위험 폐색전증 — 쇼크면 금기 확인 뒤 전신 혈전용해 (정리본 v3 → v4)",
+    "내용 갱신: 중간-고위험 폐색전증 — 항응고·감시가 먼저, 혈전용해는 붕괴 때 (정리본 v3 → v6)"
    ]
   },
   "내과 총론": {
@@ -2683,9 +2697,9 @@
    "retired": "2026-11-25"
   },
   "생리학": {
-   "hash": "a25cfb699416418d964d",
-   "version": 6,
-   "date": "2026-12-01",
+   "hash": "e1a28994c4a5440ca6bb",
+   "version": 7,
+   "date": "2026-12-03",
    "file": "MedKOS_학습서_생리학.pdf",
    "pages": 10,
    "template_version": 13,
@@ -2708,6 +2722,12 @@
      "concept_hash": "403ca0afa8d35e81",
      "concept_version": 1
     },
+    "cn.physio.right-ventricle.afterload-interdependence": {
+     "title": "우심실 후부하 — 늘어난 우심실이 좌심실을 누른다",
+     "page": 4,
+     "concept_hash": "8ba48c3c40b401dd",
+     "concept_version": 1
+    },
     "cn.physio.glomerular-hemodynamics.ace-inhibitor-bilateral-ras": {
      "title": "사구체 혈역학 — 신동맥협착에서 ACE억제제가 GFR 을 떨어뜨린다",
      "page": 4,
@@ -2722,19 +2742,19 @@
     },
     "cn.physio.hypoxemia.shunt-oxygen-unresponsive": {
      "title": "저산소혈증 기전 — 산소에 안 오르면 션트",
-     "page": 5,
+     "page": 6,
      "concept_hash": "5b671511683ce01d",
      "concept_version": 1
     },
     "cn.physio.thyroid-hormone-synthesis.tsh-follicle": {
      "title": "갑상샘 호르몬 합성 — TSH 가 여포의 요오드 공정을 돌린다",
-     "page": 6,
+     "page": 7,
      "concept_hash": "8b8b6a46a6b24d86",
      "concept_version": 1
     },
     "cn.physio.insulin-secretion.c-peptide-cosecretion": {
      "title": "인슐린 분비 — 프로인슐린이 잘려 C 펩티드와 함께 나온다",
-     "page": 7,
+     "page": 8,
      "concept_hash": "8fd45f60f4bde08a",
      "concept_version": 1
     },
@@ -2746,22 +2766,22 @@
     },
     "cn.physio.vestibulo-ocular-reflex.head-impulse": {
      "title": "전정안반사 — 한쪽이 꺼지면 머리 충동에 눈이 따라간다",
-     "page": 8,
+     "page": 9,
      "concept_hash": "577623f93c574d37",
      "concept_version": 1
     },
     "cn.physio.thermoregulation.fever-vs-hyperthermia": {
      "title": "체온 조절 — 발열은 설정점, 고체온은 열 균형",
-     "page": 9,
+     "page": 10,
      "concept_hash": "1fc8f195ec3d79b9",
      "concept_version": 1
     }
    },
    "drive": {
     "id": "1Wcq74rVUr__S67NRSD1KABELuwUPWJ_S",
-    "md5": "7711db9dadc56a3567b176b12125f67a",
-    "version": 6,
-    "uploaded": "2026-12-01T19:10:59+09:00"
+    "md5": "8bc8e4a17d75c6b476c470a46f1fecf0",
+    "version": 7,
+    "uploaded": "2026-12-03T02:03:34+09:00"
    },
    "archive": [
     "MedKOS_학습서_생리학_v1_2026-11-24.pdf",
@@ -2769,11 +2789,11 @@
     "MedKOS_학습서_생리학_v3_2026-11-26.pdf",
     "MedKOS_학습서_생리학_v4_2026-11-27.pdf",
     "MedKOS_학습서_생리학_v5_2026-11-29.pdf",
-    "MedKOS_학습서_생리학_v6_2026-12-01.pdf"
+    "MedKOS_학습서_생리학_v6_2026-12-01.pdf",
+    "MedKOS_학습서_생리학_v7_2026-12-03.pdf"
    ],
    "changes": [
-    "새 단원: 폰빌레브란트인자 가공 — 자르는 효소가 멈추면 혈소판이 붙는다",
-    "새 단원: 뇌척수액 균형 — 만드는 양이 두개내압을 정한다"
+    "새 단원: 우심실 후부하 — 늘어난 우심실이 좌심실을 누른다"
    ]
   },
   "미생물학": {
@@ -3052,13 +3072,13 @@
  },
  "index": {
   "file": "MedKOS_학습서_전체목차.pdf",
-  "date": "2026-12-01",
+  "date": "2026-12-03",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "ebcfa4cf187173c7757fba9d3417e939",
+   "md5": "c6c74367a460ead4dc2094b4faf5950e",
    "version": null,
-   "uploaded": "2026-12-01T19:10:59+09:00"
+   "uploaded": "2026-12-03T02:03:34+09:00"
   }
  },
- "updated": "2026-12-01"
+ "updated": "2026-12-03"
 }
