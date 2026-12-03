@@ -4,12 +4,13 @@ type: concept
 topic: Gastroenterology
 see_also: [Pathology, Cardiology]
 date: 2026-09-23
-updated: 2026-10-09
-version: 2
+updated: 2026-12-03
+version: 3
 outline: h344            # 해리슨 21판 344장 Cirrhosis and Its Complications — Cardiac Cirrhosis 절(소화기내과 책)
 discipline: pathology      # 학문 꼬리표 — 학문별 책 목차의 「다른 책에 실린 단원」에 적힌다(2026-11-21)
 confidence: medium
 review_status: unreviewed
+kr_diffs_skip: [diff.gi.hcc.surveillance-target, diff.gi.hcc.noninvasive-dx-population, diff.gi.hcc.indeterminate-nodule-followup, diff.gi.hcc.staging-system, diff.gi.cirrhosis.sbp-prophylaxis, diff.gi.cirrhosis.sodium-restriction, diff.gi.cirrhosis.varices-primary-prophylaxis, diff.gi.cirrhosis.hepatic-encephalopathy]
 note_form: 2            # 판형 2(2026-09-25) — 결론·시험 단서·왜 → 혼동 → 표·도식 → 목표에 맞춘 본문
 title: "육두구 간 — 중심정맥 주위(zone 3)가 먼저 다치는 이유"
 objective: "우심부전의 만성 수동 간울혈에서 울혈·괴사가 중심정맥 주위(zone 3)에 모이는 이유를 간소엽의 혈류 방향(문맥삼합 → 굴모세혈관 → 중심정맥)에 따른 산소 기울기와 역행성 정맥압 전달로 설명하고, Kupffer 세포·담즙·가상의 밸브 같은 다른 설명이 왜 틀렸는지, 심장성 간경화·Budd-Chiari 와의 차이를 가른다"

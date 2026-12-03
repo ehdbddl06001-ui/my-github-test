@@ -3,8 +3,8 @@ id: cn.cardio.rv-infarction.avoid-preload-reduction
 type: concept
 topic: Cardiology
 date: 2026-11-26
-updated: 2026-11-27
-version: 1
+updated: 2026-12-03
+version: 2
 outline: h275
 roots: [cn.physio.ventricular-preload.frank-starling]
 confidence: medium
@@ -82,7 +82,7 @@ sources:
     checked_at: 2026-11-26
     checked: "본문 대조(드라이브 문서 H22_286) — p.2115 하벽 경색의 부교감 항진(서맥 · 저혈압); p.2118 수축기 < 90 mmHg 또는 우심실 경색 의심(하벽 경색 · 목정맥 압력 상승 · 맑은 폐 · 저혈압)이면 질산염을 피함, 24시간 내 PDE-5 억제제면 금기, 모르핀의 정맥 고임 · 하벽 경색 서맥; p.2121 아스피린에 클로피도그렐을 더하면 사망 · 재경색 · 뇌졸중 감소, 일차 PCI 에 미분획 헤파린; p.2123 하벽 경색의 약 1/3 에 우심실 괴사, 목정맥 확장 · 쿠스마울 징후, V4R ST 상승, 치료는 우심실 전부하 유지를 위한 수액"
     verified: text
-kr_diffs_skip: [diff.cardio.acs.dapt-12-months, diff.cardio.acs.ace-inhibitor-indication, diff.cardio.acs.mra-indication, diff.cardio.acs.beta-blocker-preserved-ef]
+kr_diffs_skip: [diff.cardio.acs.dapt-12-months, diff.cardio.acs.ace-inhibitor-indication, diff.cardio.acs.mra-indication, diff.cardio.acs.beta-blocker-preserved-ef, diff.cardio.acs.p2y12-choice, diff.cardio.acs.dapt-de-escalation, diff.cardio.acs.prasugrel-dose, diff.cardio.acs.extended-dapt-high-ischemic-risk, diff.cardio.acs.after-12-months-monotherapy, diff.cardio.acs.nonstatin-add-on-stepwise, diff.cardio.acs.oac-antithrombotic]
 variants:
   - id: v1
     of: kmle-2026-1957

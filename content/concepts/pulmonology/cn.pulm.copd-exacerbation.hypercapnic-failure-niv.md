@@ -4,8 +4,8 @@ type: concept
 topic: Pulmonology
 see_also: [Emergency Medicine]
 date: 2026-09-23
-updated: 2026-10-13
-version: 2
+updated: 2026-12-03
+version: 3
 outline: h292            # 해리슨 21판 292장 Chronic Obstructive Pulmonary Disease(호흡기내과 책)
 confidence: medium
 review_status: unreviewed
@@ -43,6 +43,25 @@ criteria:
     basis: current
     exams: [kmle, usmle]
 sources:
+  - id: kr-katrd-copd-2024
+    org: "대한결핵및호흡기학회(KATRD)"
+    title: "COPD 진료지침 2024 개정판"
+    kind: guideline
+    year: 2024
+    citation: "대한결핵및호흡기학회. COPD 진료지침 2024 개정판. 학회 단행본(2024-12-27 게시)"
+    url: "https://lungkorea.org"
+    checked_at: 2026-12-03
+    checked: "kr_vs_harrison diff.pulm.copd.exacerbation-antibiotic-criteria 의 원문 대조(p.137)에서 옮김"
+    verified: citation
+  - id: harrison-22
+    org: "McGraw Hill"
+    title: "Harrison's Principles of Internal Medicine, 22nd ed."
+    kind: textbook
+    year: 2025
+    citation: "Harrison's Principles of Internal Medicine, 22e. 303장 Chronic Obstructive Pulmonary Disease p.2249–2259"
+    checked_at: 2026-12-03
+    checked: "본문 대조(드라이브 문서 H22_303) — p.2259 중등도·중증 악화는 특정 병원체 근거가 없어도 항생제 5–7일, 선택은 지역 감수성과 환자 상태에 따른다"
+    verified: text
   - id: harrison-21
     org: "McGraw Hill"
     title: "Harrison's Principles of Internal Medicine, 21st ed. — Chapter 292: Chronic Obstructive Pulmonary Disease"
@@ -154,6 +173,8 @@ variants:
     answer: "B"
     explanation: "계기·나이·성별이 달라도 결정적 단서는 같다 — pH < 7.35 와 PaCO₂ > 45 의 급성 고탄산 호흡부전이고, 의식·협조·가래 배출·혈역학이 유지돼 금기가 없으니 NIPPV 가 1차다. 삽관은 금기·실패 때이고, 산소를 끊으면 저산소혈증이 위험하며, 고유량 비강 산소는 환기 보조 근거가 NIV 에 못 미친다."
     kind: application
+kr_diffs: [diff.pulm.copd.exacerbation-antibiotic-criteria]
+kr_diffs_skip: [diff.pulm.copd.spirometric-grading-reference, diff.pulm.copd.reference-equations, diff.pulm.copd.risk-group-classification, diff.pulm.copd.initial-therapy-low-risk, diff.pulm.copd.ics-escalation-eos100, diff.pulm.copd.ltot-criteria, diff.pulm.copd.vaccination]
 figures_none: 동맥혈 가스로 비침습 환기를 정하는 문제 — 영상 소견이 단서가 아니다
 ---
 
@@ -181,7 +202,7 @@ NIPPV 는 흡기 압력으로 호흡근 일을 덜어 주고 호기 압력으로
 - **폐기능 검사**는 악화의 진단·치료에 도움이 안 된다. **입원 적응**: 호흡성 산증·고탄산혈증, 새롭거나 악화된 저산소혈증, 중증 기저 질환, 집에서 관찰이 어려운 경우 [[harrison-21: 292장 p.2189]].
 
 ## 선택 — 환기를 돕는 도구 고르기
-1. **바탕 치료**: 흡입 베타 작용제·항무스카린제, 전신 스테로이드(프레드니솔론 30–40 mg 5–10일 수준), 적응 시 항생제 [[harrison-21: 292장 p.2189]].
+1. **바탕 치료**: 흡입 베타 작용제·항무스카린제, 전신 스테로이드(프레드니솔론 30–40 mg 5–10일 수준), 적응 시 항생제 [[harrison-21: 292장 p.2189]] — 항생제 적응 · 기간의 국내 기준은 시험 쟁점 Z3.
 2. **산소**: 저산소혈증을 교정할 만큼. 해리슨은 포화도 ≥ 90 % 를 적고, 산소가 분당 환기를 줄이지는 않지만 V/Q 변화로 PaCO₂ 를 약간 올릴 수 있으며 그래도 필요한 산소를 주저하지 말라고 한다 [[harrison-21: 292장 p.2189]].
 3. **NIPPV**: 지침은 pH ≤ 7.35 를 함께 요구한다 [[?ers-ats-niv-2017]]. 도구별 비교는 표.
 4. **삽관**: NIPPV 금기, 또는 초기 치료에도 심한 호흡곤란·생명 위협 저산소혈증·심한 고탄산혈증/산혈증·뚜렷한 의식 저하·호흡정지·혈역학 불안정 [[harrison-21: 292장 p.2189]].
@@ -193,6 +214,7 @@ NIPPV 는 흡기 압력으로 호흡근 일을 덜어 주고 호기 압력으로
 ## 시험 쟁점 — 충돌·맥락·새 근거
 - **Z1 충돌 · 악화 중 목표 산소포화도** — 시험 기준: 88–92 %(조절 산소) [[?gold-2024]] / 다른 기준: 해리슨은 악화 중 포화도 ≥ 90 % 유지를 적고, 급·만성 고탄산혈증 모두에서 산소가 분당 환기를 줄이지 않으며 PaCO₂ 상승은 주로 V/Q 변화 때문이라고 쓴다 [[harrison-21: 292장 p.2189]] / 왜 다른가: 지침은 과량 산소의 고탄산 위험을 줄이려 상한을 두고, 교과서는 저산소 교정을 우선한다 — 두 값은 90 % 근처에서 겹친다 / 시험에서는: KMLE 는 88–92 % 를 고른다. 「산소가 호흡 구동을 없애 CO₂ 가 오른다」는 설명은 해리슨과 어긋나니 V/Q 변화(저산소성 폐혈관수축 해제)·홀데인 효과를 기전으로 쓴다. USMLE 도 88–92 % 가 흔한 답이다.
 - **Z2 맥락 · NIV 적응의 pH 기준** — 시험 기준: pH ≤ 7.35 + PaCO₂ > 45 [[?ers-ats-niv-2017]] / 다른 기준: 해리슨은 「PaCO₂ > 45 mmHg 의 호흡부전」으로만 적는다 [[harrison-21: 292장 p.2189]] / 왜 다른가: 해리슨의 「호흡부전」 정의에 급성은 산혈증 동반이 들어 있다 [[harrison-21: 292장 p.2186]] / 시험에서는: 산혈증 + 고탄산혈증을 함께 확인한다.
+- **Z3 맥락 · 급성 악화의 항생제 적응과 기간** — 시험 기준: 주요 증상 셋(호흡곤란 악화 · 가래양 증가 · 화농성 객담 증가)을 모두 만족하거나, 화농성 객담을 포함한 둘을 만족하거나, 기계호흡이 필요하면 항생제를 준다. 기간은 5–7일, 외래 치료는 5일 이내 [[kr-katrd-copd-2024: p.137]] / 다른 기준: 중등도 · 중증 악화는 특정 병원체 근거가 없어도 대개 항생제 5–7일, 약 선택은 지역 감수성과 환자 상태에 따른다 [[harrison-22: 303장 p.2259]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 는 증상 수(화농성 객담 포함 2가지 이상) 또는 기계호흡으로 항생제 여부를 가르고 5–7일(외래 5일 이내) · USMLE 는 moderate · severe 악화에 항생제 5–7일.
 
 ## (심화) 왜 NIPPV 가 사망을 줄이나
 삽관을 피하면 인공호흡기 관련 폐렴·진정·이탈 실패 같은 침습적 환기의 합병증이 줄어든다. 해리슨이 NIPPV 의 이득으로 사망률·삽관 필요와 함께 「치료 합병증」·「재원 기간」 감소를 드는 이유다 [[harrison-21: 292장 p.2189]]. 그 대신 실패를 늦게 알아차리면 이득이 사라지므로, 짧은 간격의 재평가가 치료의 일부다.
