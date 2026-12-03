@@ -5,12 +5,12 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4567,
+  "total": 4585,
   "byType": {
    "kmle": 2064,
    "usmle": 312,
+   "imaging": 901,
    "paper": 1017,
-   "imaging": 883,
    "concept": 274,
    "ailab": 14,
    "basic": 3
@@ -22,10 +22,10 @@ window.MEDKOS_INDEX = {
    "Pediatrics": 250,
    "Obstetrics & Gynecology": 184,
    "Psychiatry": 160,
+   "순환기": 158,
    "Neurology": 157,
    "Pathology": 157,
    "Rheumatology": 156,
-   "순환기": 155,
    "Orthopedics": 143,
    "Endocrinology": 142,
    "Hematology-Oncology": 138,
@@ -37,20 +37,20 @@ window.MEDKOS_INDEX = {
    "Surgery": 133,
    "Hematology": 130,
    "Laboratory Medicine": 107,
-   "산부인과": 103,
-   "호흡기": 55,
-   "소화기": 52,
-   "소아과": 45,
+   "산부인과": 105,
+   "호흡기": 56,
+   "소화기": 54,
+   "소아과": 46,
    "Physiology": 43,
-   "감염": 40,
-   "응급·중환자": 39,
-   "혈액·종양": 39,
-   "내분비": 38,
-   "신경": 38,
-   "신장·비뇨기": 38,
+   "감염": 41,
+   "응급·중환자": 40,
+   "혈액·종양": 40,
+   "내분비": 39,
+   "신경": 39,
+   "신장·비뇨기": 39,
    "병리·조직학": 35,
-   "외과": 34,
-   "피부과": 33,
+   "외과": 35,
+   "피부과": 34,
    "Pharmacology": 32,
    "예방의학·역학": 28,
    "Biochemistry": 27,
@@ -61,7 +61,7 @@ window.MEDKOS_INDEX = {
    "약리": 21,
    "정신과": 20,
    "안과": 18,
-   "이비인후과": 15,
+   "이비인후과": 16,
    "영상의학": 13,
    "Emergency Medicine": 10,
    "Preventive Medicine": 10,
@@ -82,11 +82,11 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3241,
+   "high": 3259,
    "medium": 1322,
    "low": 4
   },
-  "tagCount": 5188
+  "tagCount": 5189
  },
  "docs": [
   {
@@ -604,6 +604,342 @@ window.MEDKOS_INDEX = {
    "path": "content/usmle/usmle-2026-0314.md",
    "snippet": "A 46 year old woman comes to the physician because of a 5 day history of shaking hands, nausea, loose stools, and unsteadiness when walking. Her husband says that she has seemed slightly confused for the past 2 days. She has bipolar I disor",
    "text": "Pharmacology Coarse Tremor, Diarrhea and an Unsteady Walk Four Weeks After a New Blood Pressure Pill in a 46-Year-Old Woman on Long-Term Mood Stabilizer Therapy lithium thiazide-diuretic drug-interaction renal-tubular-reabsorption USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 463장 Psychiatric Disorders; Katzung BG, Vanderah TW, eds. Basic & Clinical Pharmacology, 14th ed. McGraw Hill.) A 46 year old woman comes to the physician because of a 5 day history of shaking hands, nausea, loose stools, and unsteadiness when walking. Her husband says that she has seemed slightly confused for the past 2 days. She has bipolar I disorder that has been well controlled with lithium for 6 years; her serum lithium concentration was 0.8 mEq/L 3 months ago, and she has not changed her dose. Four weeks ago, she began taking hydrochlorothiazide for hypertension. She takes no other medications, including over the counter analgesics. She has not had vomiting, fever, or decreased oral intake. Her vital signs are shown. She is oriented to person and place but not to date. There is a coarse tremor of both hands. Deep tendon reflexes are 3+ throughout. Her gait is wide based and unsteady. Mucous membranes are moist. Laboratory results are shown. Which of the following best explains the increase in this patient's serum lithium concentration? A. Inhibition of hepatic lithium metabolism B. Decreased glomerular filtration from afferent arteriolar constriction C. Increased proximal tubular lithium reabsorption D. Displacement of lithium from plasma protein binding E. Decreased glomerular filtration from efferent arteriolar dilation hydrochlorothiazide 시작 4주 뒤 거친 떨림 · 실조 · 혼돈과 혈청 lithium 2.1 mEq/L — 만성 lithium 중독이다. thiazide 는 원위세뇨관 Na Cl 공수송체를 막아 Na 를 잃게 하고, 줄어든 체액량을 보상하려고 근위세뇨관이 Na 를 더 재흡수할 때 lithium 이 Na 와 같은 길로 함께 재흡수된다. creatinine 이 정상이라 사구체 여과 감소(NSAID · ACE 억제제 기전)는 주된 설명이 아니다."
+  },
+  {
+   "id": "imaging-2026-0902",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 처치 — 폐렴으로 입원한 마른 고령 여성의 QT",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202814Z_일일심전도_2026-12-04_2units_2q_c31f980a",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/imaging/2026/imaging-2026-0902.md",
+   "snippet": "79세 여자가 폐렴으로 입원해 사흘째 레보플록사신을 맞고 있다. 밤에 섬망이 있어 할로페리돌을 정맥으로 맞았고 구토로 온단세트론도 맞았다. 체중은 44 kg 이다. 지금 두근거림과 실신은 없다. 혈압 118/70 mmHg, 맥박 72회/분, 체온 37.4 ℃ 이다. 혈청 칼륨 3.1 mEq/L, 마그네슘 1.5 mg/dL, 칼슘 8.8 mg/dL, 크레아티닌 1.0 mg/dL 이다. 12유도 심전도에서 QT 간격은 약 0.52",
+   "text": "순환기 심전도 처치 — 폐렴으로 입원한 마른 고령 여성의 QT opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202814Z_일일심전도_2026-12-04_2units_2q_c31f980a 79세 여자가 폐렴으로 입원해 사흘째 레보플록사신을 맞고 있다. 밤에 섬망이 있어 할로페리돌을 정맥으로 맞았고 구토로 온단세트론도 맞았다. 체중은 44 kg 이다. 지금 두근거림과 실신은 없다. 혈압 118/70 mmHg, 맥박 72회/분, 체온 37.4 ℃ 이다. 혈청 칼륨 3.1 mEq/L, 마그네슘 1.5 mg/dL, 칼슘 8.8 mg/dL, 크레아티닌 1.0 mg/dL 이다. 12유도 심전도에서 QT 간격은 약 0.52초, QTc 는 약 0.56초로 계산된다. 심전도는 그림과 같다. 가장 적절한 처치는? A. 영구 심박조율기 삽입 B. 원인 약 중단과 칼륨·마그네슘 보충 C. 아미오다론 정맥 투여 D. 소탈롤 경구 투여 E. 즉시 비동기 제세동"
+  },
+  {
+   "id": "imaging-2026-0901",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 판독 — 맥이 건너뛴다는 고령 남성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202814Z_일일심전도_2026-12-04_2units_2q_c31f980a",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/imaging/2026/imaging-2026-0901.md",
+   "snippet": "80세 남자가 몇 주 전부터 맥이 자꾸 건너뛰는 느낌이 든다고 왔다. 어지럼과 실신, 가슴 통증은 없다. 고혈압으로 약을 먹는다. 혈압 136/78 mmHg 이고 손목 맥박은 불규칙하게 만져지며 분당 약 60회이다. 폐 소리는 깨끗하다. 혈청 칼륨 4.3 mEq/L, 마그네슘 2.0 mg/dL, 갑상선자극호르몬은 정상이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 심실 이단맥 B. 심방조기수축 ",
+   "text": "순환기 심전도 판독 — 맥이 건너뛴다는 고령 남성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202814Z_일일심전도_2026-12-04_2units_2q_c31f980a 80세 남자가 몇 주 전부터 맥이 자꾸 건너뛰는 느낌이 든다고 왔다. 어지럼과 실신, 가슴 통증은 없다. 고혈압으로 약을 먹는다. 혈압 136/78 mmHg 이고 손목 맥박은 불규칙하게 만져지며 분당 약 60회이다. 폐 소리는 깨끗하다. 혈청 칼륨 4.3 mEq/L, 마그네슘 2.0 mg/dL, 갑상선자극호르몬은 정상이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 심실 이단맥 B. 심방조기수축 이단맥 C. 2:1 방실차단 D. 간헐적 좌각차단 E. 심방세동"
+  },
+  {
+   "id": "imaging-2026-0900",
+   "type": "imaging",
+   "unit": "",
+   "topic": "내분비",
+   "subtopic": "내분비 — 당뇨병케톤산증의 첫 혈청 칼륨 3.1",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/imaging/2026/imaging-2026-0900.md",
+   "snippet": "19세 여자가 이틀 전부터 토하고 배가 아프며 숨이 가쁘다고 왔다. 1형 당뇨병으로 인슐린을 맞는데 장염으로 먹지 못해 사흘 동안 인슐린을 맞지 않았다. 혈압 98/60 mmHg, 맥박 122회/분, 호흡 30회/분으로 깊고 빠르다. 입안이 말라 있고 숨에서 과일 냄새가 난다. 혈당 486 mg/dL, 동맥혈 pH 7.12, 중탄산 8 mEq/L, 음이온 차 26, 혈청 베타 히드록시부티르산 6.8 mmol/L, 칼륨 3.1 ",
+   "text": "내분비 내분비 — 당뇨병케톤산증의 첫 혈청 칼륨 3.1 opendata kmle_style image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae 19세 여자가 이틀 전부터 토하고 배가 아프며 숨이 가쁘다고 왔다. 1형 당뇨병으로 인슐린을 맞는데 장염으로 먹지 못해 사흘 동안 인슐린을 맞지 않았다. 혈압 98/60 mmHg, 맥박 122회/분, 호흡 30회/분으로 깊고 빠르다. 입안이 말라 있고 숨에서 과일 냄새가 난다. 혈당 486 mg/dL, 동맥혈 pH 7.12, 중탄산 8 mEq/L, 음이온 차 26, 혈청 베타 히드록시부티르산 6.8 mmol/L, 칼륨 3.1 mEq/L, 나트륨 132 mEq/L, 크레아티닌 1.2 mg/dL 이다. 소변이 나오고 있다. 생리식염수 1 L 를 1시간 동안 주입했다. 다음 처치로 가장 적절한 것은? A. 속효성 인슐린 정맥 지속 주입 시작 B. 탄산수소나트륨 정맥 투여 C. 5% 포도당액으로 수액 교체 D. 인산칼륨만 투여하고 수액 중단 E. 칼륨 보충 후 인슐린 시작"
+  },
+  {
+   "id": "imaging-2026-0899",
+   "type": "imaging",
+   "unit": "",
+   "topic": "신장·비뇨기",
+   "subtopic": "신장·비뇨 — 투석을 빠뜨린 환자의 심전도 변화와 고칼륨혈증",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/imaging/2026/imaging-2026-0899.md",
+   "snippet": "62세 남자가 기운이 없고 팔다리가 저리다며 응급실에 왔다. 말기 신부전으로 주 3회 혈액투석을 받는데 지난 투석 두 번을 빠뜨렸다. 혈압 148/88 mmHg, 맥박 52회/분, 호흡 18회/분, 산소포화도 96% 이다. 양쪽 다리에 약간의 부종이 있고 폐 소리는 깨끗하다. 혈청 칼륨 7.4 mEq/L, 나트륨 136 mEq/L, 중탄산 18 mEq/L, 혈당 108 mg/dL 이다. 12유도 심전도에서 앞가슴 유도의 T 파",
+   "text": "신장·비뇨기 신장·비뇨 — 투석을 빠뜨린 환자의 심전도 변화와 고칼륨혈증 opendata kmle_style image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae 62세 남자가 기운이 없고 팔다리가 저리다며 응급실에 왔다. 말기 신부전으로 주 3회 혈액투석을 받는데 지난 투석 두 번을 빠뜨렸다. 혈압 148/88 mmHg, 맥박 52회/분, 호흡 18회/분, 산소포화도 96% 이다. 양쪽 다리에 약간의 부종이 있고 폐 소리는 깨끗하다. 혈청 칼륨 7.4 mEq/L, 나트륨 136 mEq/L, 중탄산 18 mEq/L, 혈당 108 mg/dL 이다. 12유도 심전도에서 앞가슴 유도의 T 파가 높고 뾰족하며 QRS 가 0.14초로 넓어져 있고 P 파가 납작하다. 가장 먼저 시행할 처치는? A. 글루콘산칼슘 정맥 투여 B. 인슐린과 포도당 정맥 투여 C. 응급 혈액투석 D. 칼륨 결합 수지 경구 투여 E. 탄산수소나트륨 정맥 투여"
+  },
+  {
+   "id": "imaging-2026-0898",
+   "type": "imaging",
+   "unit": "",
+   "topic": "감염",
+   "subtopic": "감염 — 열·두통·목 경직으로 온 젊은 성인",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/imaging/2026/imaging-2026-0898.md",
+   "snippet": "24세 남자가 하루 전부터 열이 나고 머리가 깨질 듯 아프며 토해서 왔다. 빛을 보면 눈이 부시다. 혈압 118/72 mmHg, 맥박 112회/분, 체온 39.6 ℃ 이다. 의식은 명료하지만 처져 있고 목이 뻣뻣하며 Kernig 징후가 양성이다. 국소 신경학적 결손과 유두부종은 없고 경련은 없었다. 피부 발진은 없다. 면역저하 병력은 없다. 혈액배양을 채취했고 요추천자 결과는 백혈구 2,400/mm³(호중구 90%), 단백 2",
+   "text": "감염 감염 — 열·두통·목 경직으로 온 젊은 성인 opendata kmle_style image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae 24세 남자가 하루 전부터 열이 나고 머리가 깨질 듯 아프며 토해서 왔다. 빛을 보면 눈이 부시다. 혈압 118/72 mmHg, 맥박 112회/분, 체온 39.6 ℃ 이다. 의식은 명료하지만 처져 있고 목이 뻣뻣하며 Kernig 징후가 양성이다. 국소 신경학적 결손과 유두부종은 없고 경련은 없었다. 피부 발진은 없다. 면역저하 병력은 없다. 혈액배양을 채취했고 요추천자 결과는 백혈구 2,400/mm³(호중구 90%), 단백 240 mg/dL, 포도당 18 mg/dL(혈당 110 mg/dL)이다. 그람 염색 결과는 아직 나오지 않았다. 가장 적절한 치료는? A. 세프트리악손 단독 B. 그람 염색 결과를 기다림 C. 암피실린과 겐타마이신 D. 덱사메타손과 세프트리악손·반코마이신 E. 아시클로버 단독"
+  },
+  {
+   "id": "imaging-2026-0897",
+   "type": "imaging",
+   "unit": "",
+   "topic": "산부인과",
+   "subtopic": "산과 — 임신 35주 두통과 혈압 상승",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/imaging/2026/imaging-2026-0897.md",
+   "snippet": "29세 초산부가 임신 35주 1일에 하루 전부터 머리가 심하게 아프고 눈앞이 번쩍거린다고 왔다. 혈압 166/112 mmHg(15분 뒤 다시 재도 164/110 mmHg), 맥박 88회/분 이다. 무릎 반사가 항진되어 있다. 소변 단백/크레아티닌 비 0.9, 혈소판 142,000/mm³, AST 38 IU/L, ALT 35 IU/L, 크레아티닌 0.8 mg/dL 이다. 태아 심박동 감시는 정상 범주이고 초음파에서 태아 체중은 ",
+   "text": "산부인과 산과 — 임신 35주 두통과 혈압 상승 opendata kmle_style image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae 29세 초산부가 임신 35주 1일에 하루 전부터 머리가 심하게 아프고 눈앞이 번쩍거린다고 왔다. 혈압 166/112 mmHg(15분 뒤 다시 재도 164/110 mmHg), 맥박 88회/분 이다. 무릎 반사가 항진되어 있다. 소변 단백/크레아티닌 비 0.9, 혈소판 142,000/mm³, AST 38 IU/L, ALT 35 IU/L, 크레아티닌 0.8 mg/dL 이다. 태아 심박동 감시는 정상 범주이고 초음파에서 태아 체중은 35주에 맞다. 정맥으로 라베탈롤을 투여하기 시작했다. 다음 처치로 가장 적절한 것은? A. 푸로세미드 정맥 투여 B. 디아제팜 정맥 투여 후 기다림 C. 황산마그네슘 투여 후 분만 D. 베타메타손 투여 후 37주까지 기다림 E. 외래에서 혈압약 처방 후 1주 뒤 재진"
+  },
+  {
+   "id": "imaging-2026-0896",
+   "type": "imaging",
+   "unit": "",
+   "topic": "이비인후과",
+   "subtopic": "이비인후과 — 아침에 갑자기 한쪽 귀가 안 들리는 회사원",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/imaging/2026/imaging-2026-0896.md",
+   "snippet": "38세 남자가 오늘 아침 일어나 보니 오른쪽 귀가 잘 들리지 않고 귀가 먹먹하며 삐 소리가 난다고 왔다. 어지럼은 없다. 감기 증상이나 귀 통증, 큰 소리 노출은 없었다. 혈압 124/78 mmHg, 체온 36.6 ℃ 이다. 이경 검사에서 양쪽 외이도와 고막은 정상이다. 음차 검사에서 Weber 검사는 왼쪽으로 치우치고, Rinne 검사는 양쪽 모두 공기전도가 골전도보다 크다. 순음청력검사에서 오른쪽 귀의 연속된 세 주파수에서",
+   "text": "이비인후과 이비인후과 — 아침에 갑자기 한쪽 귀가 안 들리는 회사원 opendata kmle_style image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae 38세 남자가 오늘 아침 일어나 보니 오른쪽 귀가 잘 들리지 않고 귀가 먹먹하며 삐 소리가 난다고 왔다. 어지럼은 없다. 감기 증상이나 귀 통증, 큰 소리 노출은 없었다. 혈압 124/78 mmHg, 체온 36.6 ℃ 이다. 이경 검사에서 양쪽 외이도와 고막은 정상이다. 음차 검사에서 Weber 검사는 왼쪽으로 치우치고, Rinne 검사는 양쪽 모두 공기전도가 골전도보다 크다. 순음청력검사에서 오른쪽 귀의 연속된 세 주파수에서 45 dB 의 감각신경성 청력 손실이 있다. 혈당은 정상이다. 가장 적절한 치료는? A. 항히스타민제와 비충혈제거제 B. 고막 절개와 환기관 삽입 C. 경구 아목시실린 D. 보청기 착용 E. 고용량 경구 스테로이드"
+  },
+  {
+   "id": "imaging-2026-0895",
+   "type": "imaging",
+   "unit": "",
+   "topic": "소화기",
+   "subtopic": "소화기 — 열·황달·오른쪽 윗배 통증에 혈압이 떨어지는 노인",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/imaging/2026/imaging-2026-0895.md",
+   "snippet": "78세 여자가 하루 전부터 열이 나고 오른쪽 윗배가 아프며 눈이 노래져 왔다. 오늘은 횡설수설한다. 혈압 84/52 mmHg, 맥박 118회/분, 체온 39.2 ℃, 호흡 22회/분 이다. 오른쪽 윗배에 압통이 있고 반발통은 없다. 백혈구 18,600/mm³, 총빌리루빈 5.8 mg/dL, 알칼리인산분해효소 420 IU/L, AST 210 IU/L, ALT 180 IU/L, 리파아제는 정상, 크레아티닌 1.8 mg/dL, 혈소",
+   "text": "소화기 소화기 — 열·황달·오른쪽 윗배 통증에 혈압이 떨어지는 노인 opendata kmle_style image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae 78세 여자가 하루 전부터 열이 나고 오른쪽 윗배가 아프며 눈이 노래져 왔다. 오늘은 횡설수설한다. 혈압 84/52 mmHg, 맥박 118회/분, 체온 39.2 ℃, 호흡 22회/분 이다. 오른쪽 윗배에 압통이 있고 반발통은 없다. 백혈구 18,600/mm³, 총빌리루빈 5.8 mg/dL, 알칼리인산분해효소 420 IU/L, AST 210 IU/L, ALT 180 IU/L, 리파아제는 정상, 크레아티닌 1.8 mg/dL, 혈소판 96,000/mm³ 이다. 복부 초음파에서 총담관이 12 mm 로 늘어나 있고 그 안에 결석이 있다. 혈액배양을 하고 수액과 광범위 항생제를 시작했다. 다음 처치로 가장 적절한 것은? A. 자기공명 담췌관조영술 B. 48시간 항생제 투여 뒤 재평가 C. 체외충격파 쇄석술 D. 긴급 내시경 역행 담췌관조영술 E. 응급 담낭절제술"
+  },
+  {
+   "id": "imaging-2026-0894",
+   "type": "imaging",
+   "unit": "",
+   "topic": "혈액·종양",
+   "subtopic": "혈액·종양 — 백혈구 증가와 비장 비대의 말초혈액도말",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "blood_smear",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/imaging/2026/imaging-2026-0894.md",
+   "snippet": "52세 남자가 석 달 전부터 왼쪽 윗배가 묵직하고 쉽게 배부르다고 왔다. 체중이 4 kg 줄었다. 혈압 130/80 mmHg, 체온 36.9 ℃ 이다. 왼쪽 갈비뼈 아래로 비장이 8 cm 만져진다. 백혈구 98,000/mm³(골수구·후골수구가 많고 모세포 2%, 호염기구 7%), 혈색소 11.8 g/dL, 혈소판 520,000/mm³ 이다. 말초혈액도말에서 많이 늘어난 세포 하나는 그림과 같다. 진단을 위해 다음으로 시행할 검",
+   "text": "혈액·종양 혈액·종양 — 백혈구 증가와 비장 비대의 말초혈액도말 opendata kmle_style blood_smear image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae 52세 남자가 석 달 전부터 왼쪽 윗배가 묵직하고 쉽게 배부르다고 왔다. 체중이 4 kg 줄었다. 혈압 130/80 mmHg, 체온 36.9 ℃ 이다. 왼쪽 갈비뼈 아래로 비장이 8 cm 만져진다. 백혈구 98,000/mm³(골수구·후골수구가 많고 모세포 2%, 호염기구 7%), 혈색소 11.8 g/dL, 혈소판 520,000/mm³ 이다. 말초혈액도말에서 많이 늘어난 세포 하나는 그림과 같다. 진단을 위해 다음으로 시행할 검사로 가장 적절한 것은? A. 골수 철 염색 B. BCR::ABL1 검사 C. JAK2 V617F 검사 D. 혈청 IgE 측정 E. 대변 기생충 검사"
+  },
+  {
+   "id": "imaging-2026-0893",
+   "type": "imaging",
+   "unit": "",
+   "topic": "신경",
+   "subtopic": "신경 — 이틀 전 시작된 오른쪽 마비와 말더듬",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "mr",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/imaging/2026/imaging-2026-0893.md",
+   "snippet": "71세 남자가 이틀 전 아침부터 오른쪽 팔다리에 힘이 빠지고 말이 잘 나오지 않아 왔다. 증상은 그 뒤로 좋아지지도 나빠지지도 않았다. 고혈압과 당뇨병으로 약을 먹는다. 혈압 152/88 mmHg, 맥박 76회/분으로 규칙적, 체온 36.8 ℃ 이다. 오른쪽 팔다리의 근력은 4등급이고 말을 이해하지만 유창하지 않다. 12유도 심전도는 동리듬이다. 혈소판 245,000/mm³, 혈당 168 mg/dL 이다. 뇌 MRI 의 같은 ",
+   "text": "신경 신경 — 이틀 전 시작된 오른쪽 마비와 말더듬 opendata kmle_style mr image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae 71세 남자가 이틀 전 아침부터 오른쪽 팔다리에 힘이 빠지고 말이 잘 나오지 않아 왔다. 증상은 그 뒤로 좋아지지도 나빠지지도 않았다. 고혈압과 당뇨병으로 약을 먹는다. 혈압 152/88 mmHg, 맥박 76회/분으로 규칙적, 체온 36.8 ℃ 이다. 오른쪽 팔다리의 근력은 4등급이고 말을 이해하지만 유창하지 않다. 12유도 심전도는 동리듬이다. 혈소판 245,000/mm³, 혈당 168 mg/dL 이다. 뇌 MRI 의 같은 축상면 확산강조영상과 ADC 지도는 그림과 같다. 가장 적절한 치료는? A. 헤파린 정맥 투여 B. 혈압을 120/80 mmHg 까지 급히 낮춤 C. 아스피린 투여 D. 알테플라제 정맥 투여 E. 기계적 혈전제거술"
+  },
+  {
+   "id": "imaging-2026-0892",
+   "type": "imaging",
+   "unit": "",
+   "topic": "산부인과",
+   "subtopic": "부인과 — 월경량 과다와 빈혈의 골반 MRI",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "mr",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/imaging/2026/imaging-2026-0892.md",
+   "snippet": "42세 여자가 1년 전부터 월경량이 많아지고 월경 기간이 9일로 길어졌다고 왔다. 아랫배가 묵직하고 소변을 자주 본다. 월경통은 심하지 않다. 출산력은 2 0 0 2 이다. 혈압 118/72 mmHg 이다. 하복부에 단단하고 경계가 뚜렷한 덩이가 배꼽 아래 세 손가락까지 만져진다. 혈색소 9.4 g/dL, MCV 74 fL 이다. 임신 반응 검사는 음성이다. 골반 MRI 시상면 T2 강조영상은 그림과 같다. 가장 가능성이 높은",
+   "text": "산부인과 부인과 — 월경량 과다와 빈혈의 골반 MRI opendata kmle_style mr image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae 42세 여자가 1년 전부터 월경량이 많아지고 월경 기간이 9일로 길어졌다고 왔다. 아랫배가 묵직하고 소변을 자주 본다. 월경통은 심하지 않다. 출산력은 2 0 0 2 이다. 혈압 118/72 mmHg 이다. 하복부에 단단하고 경계가 뚜렷한 덩이가 배꼽 아래 세 손가락까지 만져진다. 혈색소 9.4 g/dL, MCV 74 fL 이다. 임신 반응 검사는 음성이다. 골반 MRI 시상면 T2 강조영상은 그림과 같다. 가장 가능성이 높은 진단은? A. 자궁육종 B. 자궁내막암 C. 난소 섬유종 D. 자궁근종 E. 자궁선근증"
+  },
+  {
+   "id": "imaging-2026-0891",
+   "type": "imaging",
+   "unit": "",
+   "topic": "응급·중환자",
+   "subtopic": "응급 — 겨울 새벽 길에서 발견된 의식 저하 노인",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/imaging/2026/imaging-2026-0891.md",
+   "snippet": "76세 남자가 술을 마신 채 겨울 새벽 길가에 쓰러져 있는 것을 행인이 발견해 응급실로 왔다. 말을 걸면 웅얼거리고 몸을 떨지 않는다. 직장 체온 28.1 ℃, 혈압 102/64 mmHg, 맥박 54회/분, 호흡 10회/분, 산소포화도 95% 이다. 피부는 차갑고 동공 반사는 있다. 혈청 칼륨 4.0 mEq/L, 혈당 110 mg/dL 이다. 12유도 심전도는 그림과 같다. 가장 적절한 처치는? A. 즉시 비동기 제세동 B. ",
+   "text": "응급·중환자 응급 — 겨울 새벽 길에서 발견된 의식 저하 노인 opendata kmle_style ecg image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae 76세 남자가 술을 마신 채 겨울 새벽 길가에 쓰러져 있는 것을 행인이 발견해 응급실로 왔다. 말을 걸면 웅얼거리고 몸을 떨지 않는다. 직장 체온 28.1 ℃, 혈압 102/64 mmHg, 맥박 54회/분, 호흡 10회/분, 산소포화도 95% 이다. 피부는 차갑고 동공 반사는 있다. 혈청 칼륨 4.0 mEq/L, 혈당 110 mg/dL 이다. 12유도 심전도는 그림과 같다. 가장 적절한 처치는? A. 즉시 비동기 제세동 B. 가온 수액과 능동 외부 가온 C. 아트로핀 정맥 투여 D. 경피 심박조율 E. 아미오다론 정맥 투여"
+  },
+  {
+   "id": "imaging-2026-0890",
+   "type": "imaging",
+   "unit": "",
+   "topic": "소아과",
+   "subtopic": "소아청소년 — 미숙아의 반복되는 심박수 저하",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "nicu_monitor",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/imaging/2026/imaging-2026-0890.md",
+   "snippet": "신생아 집중치료실에 입원한 환자인 생후 19일 여아는 재태 28주에 태어난 미숙아로 지금 교정 나이 30주 5일, 체중 1.76 kg 이다. 자발 호흡으로 실내 공기를 마시고 있다. 하루에도 여러 번 심박 감시 경보가 울리고, 그때마다 피부가 창백해졌다가 가볍게 자극하면 회복된다. 체온 36.8 ℃, 수유는 잘하고 배는 부드럽다. 혈당 72 mg/dL, 혈색소 13.5 g/dL, C 반응단백은 음성이다. 뇌 초음파에서 출혈은 ",
+   "text": "소아과 소아청소년 — 미숙아의 반복되는 심박수 저하 opendata kmle_style nicu_monitor image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae 신생아 집중치료실에 입원한 환자인 생후 19일 여아는 재태 28주에 태어난 미숙아로 지금 교정 나이 30주 5일, 체중 1.76 kg 이다. 자발 호흡으로 실내 공기를 마시고 있다. 하루에도 여러 번 심박 감시 경보가 울리고, 그때마다 피부가 창백해졌다가 가볍게 자극하면 회복된다. 체온 36.8 ℃, 수유는 잘하고 배는 부드럽다. 혈당 72 mg/dL, 혈색소 13.5 g/dL, C 반응단백은 음성이다. 뇌 초음파에서 출혈은 없다. 경보가 울린 때의 심폐 감시 기록은 그림과 같다. 가장 적절한 처치는? A. 카페인 시트르산 투여 B. 아트로핀 정맥 투여 C. 기관내 삽관 후 기계 환기 D. 광범위 항생제 정맥 투여 E. 페노바르비탈 투여"
+  },
+  {
+   "id": "imaging-2026-0889",
+   "type": "imaging",
+   "unit": "",
+   "topic": "소화기",
+   "subtopic": "소화기 — B형간염 보유자의 간 초음파 종괴",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ultrasound",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/imaging/2026/imaging-2026-0889.md",
+   "snippet": "57세 남자가 정기 간 초음파에서 이상이 있다는 말을 듣고 왔다. 만성 B형간염으로 6개월마다 간 초음파 감시를 받아 왔고 6개월 전에는 종괴가 없었다. 증상은 없다. 혈압 126/80 mmHg, 체온 36.6 ℃ 이다. 황달과 복수는 없다. 혈청 알부민 4.0 g/dL, 총빌리루빈 0.9 mg/dL, 혈소판 142,000/mm³, 알파태아단백 18 ng/mL 이다. 간 초음파는 그림과 같다. 다음으로 시행할 검사로 가장 적절",
+   "text": "소화기 소화기 — B형간염 보유자의 간 초음파 종괴 opendata kmle_style ultrasound image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae 57세 남자가 정기 간 초음파에서 이상이 있다는 말을 듣고 왔다. 만성 B형간염으로 6개월마다 간 초음파 감시를 받아 왔고 6개월 전에는 종괴가 없었다. 증상은 없다. 혈압 126/80 mmHg, 체온 36.6 ℃ 이다. 황달과 복수는 없다. 혈청 알부민 4.0 g/dL, 총빌리루빈 0.9 mg/dL, 혈소판 142,000/mm³, 알파태아단백 18 ng/mL 이다. 간 초음파는 그림과 같다. 다음으로 시행할 검사로 가장 적절한 것은? A. 상부위장관 내시경 B. 다상 조영증강 복부 CT C. 3개월 뒤 간 초음파 재검 D. 초음파 유도 간 생검 E. PET CT"
+  },
+  {
+   "id": "imaging-2026-0888",
+   "type": "imaging",
+   "unit": "",
+   "topic": "외과",
+   "subtopic": "외과계 — 검진 유방촬영의 미세석회",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "mg",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/imaging/2026/imaging-2026-0888.md",
+   "snippet": "54세 여자가 국가 유방암 검진에서 왼쪽 유방촬영 이상 소견이 있다는 연락을 받고 왔다. 만져지는 덩이와 유두 분비물은 없다. 어머니가 유방암 치료를 받았다. 혈압 124/78 mmHg 이다. 양쪽 유방과 겨드랑이에 만져지는 덩이나 림프절이 없다. 유방 초음파에서 그 자리에 뚜렷한 종괴는 보이지 않는다. 왼쪽 유방촬영의 병변 부위 확대 사진은 그림과 같다. 다음 처치로 가장 적절한 것은? A. 6개월 뒤 유방촬영 추적 B. 초",
+   "text": "외과 외과계 — 검진 유방촬영의 미세석회 opendata kmle_style mg image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae 54세 여자가 국가 유방암 검진에서 왼쪽 유방촬영 이상 소견이 있다는 연락을 받고 왔다. 만져지는 덩이와 유두 분비물은 없다. 어머니가 유방암 치료를 받았다. 혈압 124/78 mmHg 이다. 양쪽 유방과 겨드랑이에 만져지는 덩이나 림프절이 없다. 유방 초음파에서 그 자리에 뚜렷한 종괴는 보이지 않는다. 왼쪽 유방촬영의 병변 부위 확대 사진은 그림과 같다. 다음 처치로 가장 적절한 것은? A. 6개월 뒤 유방촬영 추적 B. 초음파 유도 중심부 바늘생검 C. 유방 MRI 로 추적 D. 왼쪽 유방 전절제술 E. 정위 진공보조 생검"
+  },
+  {
+   "id": "imaging-2026-0887",
+   "type": "imaging",
+   "unit": "",
+   "topic": "피부과",
+   "subtopic": "피부 — 등에서 커지는 얼룩덜룩한 검은 반점",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "clinical_photo",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/imaging/2026/imaging-2026-0887.md",
+   "snippet": "70세 여자가 등에 있던 검은 점이 1년 사이 커지고 색이 얼룩덜룩해졌다고 왔다. 가렵거나 피가 난 적은 없다. 젊을 때 밭일을 오래 했다. 등 한가운데에 지름 약 1.5 cm 의 색소 병변이 있고 주변 림프절은 만져지지 않는다. 혈압 132/80 mmHg, 체온 36.6 ℃ 이다. 병변의 근접 임상 사진은 그림과 같다. 다음 처치로 가장 적절한 것은? A. 6개월 뒤 사진 비교 추적 B. 이미퀴모드 크림 도포 C. 1~3 m",
+   "text": "피부과 피부 — 등에서 커지는 얼룩덜룩한 검은 반점 opendata kmle_style clinical_photo image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae 70세 여자가 등에 있던 검은 점이 1년 사이 커지고 색이 얼룩덜룩해졌다고 왔다. 가렵거나 피가 난 적은 없다. 젊을 때 밭일을 오래 했다. 등 한가운데에 지름 약 1.5 cm 의 색소 병변이 있고 주변 림프절은 만져지지 않는다. 혈압 132/80 mmHg, 체온 36.6 ℃ 이다. 병변의 근접 임상 사진은 그림과 같다. 다음 처치로 가장 적절한 것은? A. 6개월 뒤 사진 비교 추적 B. 이미퀴모드 크림 도포 C. 1~3 mm 경계의 전층 절제생검 D. 병변 중앙의 면도생검 E. 액체질소 냉동치료"
+  },
+  {
+   "id": "imaging-2026-0886",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "순환기 — 두근거림으로 온 젊은 남성의 넓은 QRS 빈맥",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/imaging/2026/imaging-2026-0886.md",
+   "snippet": "38세 남자가 1시간 전부터 갑자기 가슴이 빠르게 두근거린다고 응급실에 왔다. 가슴 통증과 실신은 없다. 혈압 118/76 mmHg, 맥박 185회/분이고 규칙적이다. 호흡 18회/분, 산소포화도 98% 이다. 의식은 명료하고 폐 소리는 깨끗하다. 혈청 칼륨 4.2 mEq/L, 마그네슘 2.1 mg/dL 이다. 12유도 심전도는 그림과 같다. 가장 적절한 처치는? A. 아미오다론 정맥 투여 B. 즉시 동기화 심율동전환 C. 경",
+   "text": "순환기 순환기 — 두근거림으로 온 젊은 남성의 넓은 QRS 빈맥 opendata kmle_style ecg image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae 38세 남자가 1시간 전부터 갑자기 가슴이 빠르게 두근거린다고 응급실에 왔다. 가슴 통증과 실신은 없다. 혈압 118/76 mmHg, 맥박 185회/분이고 규칙적이다. 호흡 18회/분, 산소포화도 98% 이다. 의식은 명료하고 폐 소리는 깨끗하다. 혈청 칼륨 4.2 mEq/L, 마그네슘 2.1 mg/dL 이다. 12유도 심전도는 그림과 같다. 가장 적절한 처치는? A. 아미오다론 정맥 투여 B. 즉시 동기화 심율동전환 C. 경동맥동 마사지 D. 디곡신 정맥 투여 E. 경피 심박조율"
+  },
+  {
+   "id": "imaging-2026-0885",
+   "type": "imaging",
+   "unit": "",
+   "topic": "호흡기",
+   "subtopic": "호흡기 — 검진 흉부 X선에서 발견된 폐결절",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "dx",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae",
+   "confidence": "high",
+   "date": "2026-12-03",
+   "path": "content/imaging/2026/imaging-2026-0885.md",
+   "snippet": "63세 남자가 건강검진에서 찍은 흉부 X선에 이상이 있다는 말을 듣고 왔다. 기침, 객혈, 체중 감소는 없다. 담배를 하루 한 갑씩 35년 피웠다. 비교할 이전 흉부 영상은 없다. 혈압 128/80 mmHg, 맥박 76회/분, 체온 36.7 ℃, 산소포화도 97% 이다. 청진에서 이상 호흡음은 없고 쇄골위 림프절은 만져지지 않는다. 일반 혈액검사와 간기능검사는 정상이다. 흉부 X선은 그림과 같다. 다음으로 시행할 검사로 가장 ",
+   "text": "호흡기 호흡기 — 검진 흉부 X선에서 발견된 폐결절 opendata kmle_style dx image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261203T202601Z_일일영상_2026-12-04_16units_16q_423986ae 63세 남자가 건강검진에서 찍은 흉부 X선에 이상이 있다는 말을 듣고 왔다. 기침, 객혈, 체중 감소는 없다. 담배를 하루 한 갑씩 35년 피웠다. 비교할 이전 흉부 영상은 없다. 혈압 128/80 mmHg, 맥박 76회/분, 체온 36.7 ℃, 산소포화도 97% 이다. 청진에서 이상 호흡음은 없고 쇄골위 림프절은 만져지지 않는다. 일반 혈액검사와 간기능검사는 정상이다. 흉부 X선은 그림과 같다. 다음으로 시행할 검사로 가장 적절한 것은? A. 흉부 CT B. 3개월 뒤 흉부 X선 재촬영 C. PET CT D. 기관지내시경 생검 E. 객담 세포검사"
   },
   {
    "id": "paper-2026-1017",
