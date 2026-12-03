@@ -97033,7 +97033,8 @@ window.MEDKOS_CONCEPTS = {
    }
   ],
   "questions": [
-   "kmle-2026-1704"
+   "kmle-2026-1704",
+   "kmle-2026-2086"
   ],
   "hasErrors": false
  },

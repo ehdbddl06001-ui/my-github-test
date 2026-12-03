@@ -5,11 +5,11 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4551,
+  "total": 4567,
   "byType": {
+   "kmle": 2064,
    "usmle": 312,
    "paper": 1017,
-   "kmle": 2048,
    "imaging": 883,
    "concept": 274,
    "ailab": 14,
@@ -17,25 +17,25 @@ window.MEDKOS_INDEX = {
   },
   "byTopic": {
    "Cardiology": 380,
-   "Nephrology": 285,
-   "Infectious Disease": 259,
-   "Pediatrics": 247,
+   "Nephrology": 286,
+   "Infectious Disease": 262,
+   "Pediatrics": 250,
    "Obstetrics & Gynecology": 184,
-   "Psychiatry": 159,
+   "Psychiatry": 160,
    "Neurology": 157,
    "Pathology": 157,
-   "Rheumatology": 155,
+   "Rheumatology": 156,
    "순환기": 155,
-   "Orthopedics": 142,
-   "Endocrinology": 141,
+   "Orthopedics": 143,
+   "Endocrinology": 142,
    "Hematology-Oncology": 138,
    "General Surgery": 135,
+   "Dermatology": 133,
    "Gastroenterology": 133,
+   "Ophthalmology": 133,
    "Pulmonology": 133,
    "Surgery": 133,
-   "Dermatology": 132,
-   "Ophthalmology": 132,
-   "Hematology": 129,
+   "Hematology": 130,
    "Laboratory Medicine": 107,
    "산부인과": 103,
    "호흡기": 55,
@@ -70,6 +70,7 @@ window.MEDKOS_INDEX = {
    "Medical AI Lab": 4,
    "Medical Signal AI": 4,
    "Otorhinolaryngology": 4,
+   "Medical Law": 3,
    "Oncology": 3,
    "Anatomy": 2,
    "Medical Imaging AI": 2,
@@ -78,17 +79,304 @@ window.MEDKOS_INDEX = {
    "ML Debugging": 1,
    "ML Engineering": 1,
    "Medical AI Curriculum": 1,
-   "Medical Law": 1,
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3225,
+   "high": 3241,
    "medium": 1322,
    "low": 4
   },
-  "tagCount": 5171
+  "tagCount": 5188
  },
  "docs": [
+  {
+   "id": "kmle-2026-2101",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Medical Law",
+   "subtopic": "Fever, Cough, Red Eyes and a Rash Spreading Down from behind the Ears in an Unvaccinated Five-year-old Back from Abroad",
+   "tags": [
+    "infectious-disease-control",
+    "notification",
+    "rash"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-04",
+   "path": "content/kmle/2026/kmle-2026-2101.md",
+   "snippet": "5세 남아가 나흘 전부터 열이 나고 기침·콧물이 있으며 눈이 빨갛다며 의원에 왔다. 2주 전 가족과 동남아시아 여행에서 돌아왔다. 부모의 신념으로 예방접종을 하나도 맞지 않았다. 오늘 아침 귀 뒤와 이마에서 붉은 반점이 생겨 얼굴과 몸통으로 번졌다. 진찰에서 결막이 충혈되어 있고, 아래 어금니 맞은편 볼 점막에 붉은 바탕의 작은 흰 반점들이 있으며, 얼굴과 몸통에 서로 합쳐지는 반구진 발진이 있다. 폐 청진은 정상이다. 의사는",
+   "text": "Medical Law Fever, Cough, Red Eyes and a Rash Spreading Down from behind the Ears in an Unvaccinated Five-year-old Back from Abroad infectious-disease-control notification rash KMLE 2026 / Claude 5세 남아가 나흘 전부터 열이 나고 기침·콧물이 있으며 눈이 빨갛다며 의원에 왔다. 2주 전 가족과 동남아시아 여행에서 돌아왔다. 부모의 신념으로 예방접종을 하나도 맞지 않았다. 오늘 아침 귀 뒤와 이마에서 붉은 반점이 생겨 얼굴과 몸통으로 번졌다. 진찰에서 결막이 충혈되어 있고, 아래 어금니 맞은편 볼 점막에 붉은 바탕의 작은 흰 반점들이 있으며, 얼굴과 몸통에 서로 합쳐지는 반구진 발진이 있다. 폐 청진은 정상이다. 의사는 바이러스 검사를 의뢰했고 결과는 사흘 뒤에 나온다. 감염병의 예방 및 관리에 관한 법률상 이 의사의 신고로 옳은 것은? A. 즉시 신고 B. 24시간 이내 신고 C. 7일 이내 신고 D. 검사 확진 후 신고 E. 신고 대상 아님 예방접종을 하지 않은 아이가 해외여행 뒤 고열·기침·콧물·결막염 뒤 볼 점막 반점과 귀 뒤에서 내려오는 반구진 발진을 보여 홍역 의사환자다. 홍역은 제2급 감염병이고, 감염병환자등(의사환자 포함)을 진단하면 확진을 기다리지 않고 24시간 이내에 관할 보건소장(또는 질병관리청장)에게 신고한다."
+  },
+  {
+   "id": "kmle-2026-2100",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Medical Law",
+   "subtopic": "An Emergency Department Asking a Local Clinic for the Records of an Unconscious Man Whose Family Cannot Be Reached",
+   "tags": [
+    "medical-records",
+    "emergency",
+    "medical-service-act"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-04",
+   "path": "content/kmle/2026/kmle-2026-2100.md",
+   "snippet": "66세 남자가 대형마트에서 쓰러져 119 구급대로 종합병원 응급실에 실려 왔다. 의식이 없고 글래스고 혼수 척도는 7점이다. 가방에서 동네 의원 이름이 적힌 약 봉투가 나왔으나 어떤 약인지 알 수 없다. 신분증으로 신원은 확인했지만 휴대전화가 잠겨 있어 보호자에게 연락이 닿지 않는다. 응급실 의사가 그 의원에 전화해 환자의 진단명·처방 약 목록과 최근 진료기록 사본을 바로 보내 달라고 요청했다. 의원 의사는 환자 본인이나 보호",
+   "text": "Medical Law An Emergency Department Asking a Local Clinic for the Records of an Unconscious Man Whose Family Cannot Be Reached medical-records emergency medical-service-act KMLE 2026 / Claude 66세 남자가 대형마트에서 쓰러져 119 구급대로 종합병원 응급실에 실려 왔다. 의식이 없고 글래스고 혼수 척도는 7점이다. 가방에서 동네 의원 이름이 적힌 약 봉투가 나왔으나 어떤 약인지 알 수 없다. 신분증으로 신원은 확인했지만 휴대전화가 잠겨 있어 보호자에게 연락이 닿지 않는다. 응급실 의사가 그 의원에 전화해 환자의 진단명·처방 약 목록과 최근 진료기록 사본을 바로 보내 달라고 요청했다. 의원 의사는 환자 본인이나 보호자의 동의를 받지 못했다며 망설이고 있다. 의료법상 의원 의사의 대응으로 옳은 것은? A. 보호자 동의 후 송부 B. 의식 회복 후 송부 C. 동의 없이 사본 송부 D. 법원 명령 후 송부 E. 경찰 공문 접수 후 송부 의료법은 다른 의료기관이 진료기록 사본 송부를 요청하면 환자나 보호자의 동의를 받아 응하도록 하지만, 환자의 의식이 없거나 응급환자인 경우, 또는 보호자가 없어 동의를 받을 수 없는 경우에는 동의 없이 송부할 수 있게 한다. 의식이 없는 응급환자이고 보호자 연락이 안 되므로 바로 보낸다."
+  },
+  {
+   "id": "kmle-2026-2099",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Ophthalmology",
+   "subtopic": "Two Days of a Painful Light-sensitive Red Right Eye without Discharge in a Man in His Early Thirties with Years of Morning Back Stiffness",
+   "tags": [
+    "red-eye",
+    "anterior-uveitis",
+    "hla-b27"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-04",
+   "path": "content/kmle/2026/kmle-2026-2099.md",
+   "snippet": "31세 남자가 이틀 전부터 오른눈이 아프고 빨개지며 밝은 곳에서 눈을 뜨기 힘들다고 왔다. 눈곱이나 가려움은 없고 시야가 약간 흐리다. 4년 전부터 아침에 허리가 뻣뻣하고 움직이면 나아져 강직척추염을 진단받고 소염진통제를 먹는다. 콘택트렌즈는 쓰지 않고 다친 적도 없다. 두통·구토는 없다. 진찰에서 오른눈 각막 둘레가 빙 둘러 충혈되어 있고, 오른쪽 동공이 왼쪽보다 작고 빛반응이 느리다. 세극등 검사에서 각막은 맑고 전방에 세",
+   "text": "Ophthalmology Two Days of a Painful Light-sensitive Red Right Eye without Discharge in a Man in His Early Thirties with Years of Morning Back Stiffness red-eye anterior-uveitis hla-b27 KMLE 2026 / Claude 31세 남자가 이틀 전부터 오른눈이 아프고 빨개지며 밝은 곳에서 눈을 뜨기 힘들다고 왔다. 눈곱이나 가려움은 없고 시야가 약간 흐리다. 4년 전부터 아침에 허리가 뻣뻣하고 움직이면 나아져 강직척추염을 진단받고 소염진통제를 먹는다. 콘택트렌즈는 쓰지 않고 다친 적도 없다. 두통·구토는 없다. 진찰에서 오른눈 각막 둘레가 빙 둘러 충혈되어 있고, 오른쪽 동공이 왼쪽보다 작고 빛반응이 느리다. 세극등 검사에서 각막은 맑고 전방에 세포(2+)와 혼탁이 보이며 전방축농은 없다. 각막에 나뭇가지 모양 병변은 없고 안저는 정상이다. 검사 결과는 자료와 같다. 가장 적절한 치료는? A. 목시플록사신 점안 B. 아시클로버 안연고 C. 인공눈물 점안 D. 프레드니솔론 점안 E. 필로카르핀 점안 강직척추염 환자의 눈곱 없는 통증성 적색안·눈부심·각막 둘레 충혈·작은 동공·전방 세포와 혼탁은 HLA B27 관련 급성 앞포도막염이다. 안압 정상·플루오레세인 착색 없음으로 녹내장 발작·각막염 가능성이 낮아, 국소 스테로이드(프레드니솔론)와 조절마비제로 치료한다."
+  },
+  {
+   "id": "kmle-2026-2098",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Dermatology",
+   "subtopic": "A Spreading Itchy Red Patch on the Inner Thigh That Briefly Improved and Then Grew on a Cream from the Pharmacy in a Man in His Early Thirties",
+   "tags": [
+    "annular-plaque",
+    "itch",
+    "topical-steroid"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-04",
+   "path": "content/kmle/2026/kmle-2026-2098.md",
+   "snippet": "32세 남자가 6주 전부터 오른쪽 허벅지 안쪽이 가렵고 붉은 반이 넓어진다며 왔다. 처음에는 동전만 한 크기였고, 약국에서 산 연고를 3주 동안 하루 두 번 발랐더니 가려움이 잠시 줄었다가 오히려 더 넓어졌다. 연고 이름은 모른다. 여름 동안 땀이 많이 차는 작업복을 입고 일했다. 지병은 없다. 진찰에서 오른쪽 허벅지 안쪽에 지름 8 cm 의 둥근 붉은 판이 있고, 가장자리가 조금 더 붉고 작은 털구멍 구진이 있으며 가운데는 ",
+   "text": "Dermatology A Spreading Itchy Red Patch on the Inner Thigh That Briefly Improved and Then Grew on a Cream from the Pharmacy in a Man in His Early Thirties annular-plaque itch topical-steroid KMLE 2026 / Claude 32세 남자가 6주 전부터 오른쪽 허벅지 안쪽이 가렵고 붉은 반이 넓어진다며 왔다. 처음에는 동전만 한 크기였고, 약국에서 산 연고를 3주 동안 하루 두 번 발랐더니 가려움이 잠시 줄었다가 오히려 더 넓어졌다. 연고 이름은 모른다. 여름 동안 땀이 많이 차는 작업복을 입고 일했다. 지병은 없다. 진찰에서 오른쪽 허벅지 안쪽에 지름 8 cm 의 둥근 붉은 판이 있고, 가장자리가 조금 더 붉고 작은 털구멍 구진이 있으며 가운데는 옅다. 각질은 가장자리에 약간 있다. 양쪽 4·5번째 발가락 사이 피부가 하얗게 불어 있고 벗겨진다. 손발톱은 정상이다. 다음으로 해야 할 것은? A. 강한 국소 스테로이드 B. 경구 항히스타민제 C. 피부 생검 D. KOH 도말 검사 E. 국소 칼시뉴린 억제제 가장자리가 진하고 가운데가 옅은 고리 모양 판이 약국 연고(스테로이드 가능성) 뒤 오히려 넓어졌고, 발가락 사이 백선이 함께 있다. 국소 스테로이드로 모양이 흐려진 피부사상균 감염(백선)을 먼저 의심해 KOH 도말로 균사를 확인한다."
+  },
+  {
+   "id": "kmle-2026-2097",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Orthopedics",
+   "subtopic": "A Right Foot Turned Inward and Downward That Cannot Be Brought to Neutral in a Three-day-old Boy",
+   "tags": [
+    "clubfoot",
+    "newborn",
+    "foot-deformity"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-04",
+   "path": "content/kmle/2026/kmle-2026-2097.md",
+   "snippet": "생후 3일 된 남아의 오른발이 안쪽으로 휘어 있다며 소아청소년과에서 의뢰되었다. 임신 24주 초음파에서 발 모양 이상을 들었다. 39주에 3.3 kg 으로 정상 분만했고 둔위가 아니었다. 진찰에서 오른발은 발뒤꿈치가 안쪽으로 돌고 발끝이 아래로 처져 있으며 앞발이 안쪽으로 휘고 발바닥 아치가 높다. 발 안쪽에 깊은 주름이 있고, 손으로 부드럽게 밀어도 중립 위치까지 펴지지 않는다. 발목을 긁으면 발가락을 잘 움직인다. 왼발은 ",
+   "text": "Orthopedics A Right Foot Turned Inward and Downward That Cannot Be Brought to Neutral in a Three-day-old Boy clubfoot newborn foot-deformity KMLE 2026 / Claude 생후 3일 된 남아의 오른발이 안쪽으로 휘어 있다며 소아청소년과에서 의뢰되었다. 임신 24주 초음파에서 발 모양 이상을 들었다. 39주에 3.3 kg 으로 정상 분만했고 둔위가 아니었다. 진찰에서 오른발은 발뒤꿈치가 안쪽으로 돌고 발끝이 아래로 처져 있으며 앞발이 안쪽으로 휘고 발바닥 아치가 높다. 발 안쪽에 깊은 주름이 있고, 손으로 부드럽게 밀어도 중립 위치까지 펴지지 않는다. 발목을 긁으면 발가락을 잘 움직인다. 왼발은 정상이다. 양쪽 고관절 진찰에서 덜컥거림은 없고, 등 피부와 척추는 정상이며 팔다리 근육 긴장도 정상이다. 다른 기형은 없다. 가장 적절한 치료는? A. 경과 관찰 B. 연속 석고 교정 C. 후내측 유리술 D. 외전 보조기 착용 E. 수동 스트레칭 운동 뒤꿈치 내반·첨족·앞발 내전·요족이 있고 손으로 중립까지 펴지지 않는 구조적 선천성 내반족이다. 신경·증후군 원인 단서가 없는 특발성이므로, 생후 첫 주부터 폰세티법의 연속 석고 교정(대개 아킬레스건 절단술 뒤 외전 보조기)을 시작한다."
+  },
+  {
+   "id": "kmle-2026-2096",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Pediatrics",
+   "subtopic": "Bouts of Screaming with Drawn-up Legs Every Fifteen Minutes and a Mucous Bloody Stool in an Eleven-month-old Boy",
+   "tags": [
+    "abdominal-pain",
+    "bloody-stool",
+    "infant"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-04",
+   "path": "content/kmle/2026/kmle-2026-2096.md",
+   "snippet": "생후 11개월 남아가 12시간 전부터 갑자기 자지러지게 울며 다리를 배 쪽으로 끌어당기는 일이 15~20분마다 되풀이된다고 왔다. 울음 사이에는 조용히 누워 있거나 잠든다. 그동안 초록색이 아닌 젖을 세 번 토했고, 조금 전 점액이 섞인 검붉은 변을 한 번 보았다. 지난주 콧물 감기를 앓았다. 다리·엉덩이에 반점이 생기거나 관절이 부은 적은 없다. 예방접종은 일정대로 맞았다. 진찰에서 배는 부드럽고 반발통은 없으며, 오른쪽 위",
+   "text": "Pediatrics Bouts of Screaming with Drawn-up Legs Every Fifteen Minutes and a Mucous Bloody Stool in an Eleven-month-old Boy abdominal-pain bloody-stool infant KMLE 2026 / Claude 생후 11개월 남아가 12시간 전부터 갑자기 자지러지게 울며 다리를 배 쪽으로 끌어당기는 일이 15~20분마다 되풀이된다고 왔다. 울음 사이에는 조용히 누워 있거나 잠든다. 그동안 초록색이 아닌 젖을 세 번 토했고, 조금 전 점액이 섞인 검붉은 변을 한 번 보았다. 지난주 콧물 감기를 앓았다. 다리·엉덩이에 반점이 생기거나 관절이 부은 적은 없다. 예방접종은 일정대로 맞았다. 진찰에서 배는 부드럽고 반발통은 없으며, 오른쪽 위배에서 소시지 모양의 덩이가 만져지고 오른쪽 아랫배는 비어 있는 느낌이다. 피부에 자반은 없다. 가장 가능성이 높은 진단은? A. 장중첩증 B. 메켈 게실 C. 급성 충수염 D. 바이러스 위장관염 E. 헤노흐 쇤라인 자반증 생후 11개월 아기가 감기 뒤 15~20분 간격의 발작성 복통(사이에는 조용함), 구토, 점액성 혈변, 오른쪽 위배의 소시지 모양 덩이를 보여 회결장 장중첩증이다(초음파로 확인)."
+  },
+  {
+   "id": "kmle-2026-2095",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Pediatrics",
+   "subtopic": "Limp Weak Crying and No Startle Reflex Two Hours after an Emergency Cesarean for Placental Abruption in a Term Boy",
+   "tags": [
+    "neonatal-encephalopathy",
+    "perinatal-asphyxia",
+    "newborn"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-04",
+   "path": "content/kmle/2026/kmle-2026-2095.md",
+   "snippet": "재태 39주 남아가 태반조기박리로 태아 서맥이 이어져 응급 제왕절개로 태어났다. 출생 몸무게는 3.2 kg 이다. 태어날 때 울지 않고 축 늘어져 양압 환기를 했고, 아프가 점수는 1분 1점, 5분 3점, 10분 4점이었으며 10분까지 양압 환기가 필요했다. 지금 생후 2시간으로 실내 공기에서 스스로 숨을 쉰다. 진찰에서 자극해야 잠깐 눈을 뜨고, 팔다리가 축 늘어져 있으며 빠는 힘이 약하고 모로 반사가 나오지 않는다. 동공은",
+   "text": "Pediatrics Limp Weak Crying and No Startle Reflex Two Hours after an Emergency Cesarean for Placental Abruption in a Term Boy neonatal-encephalopathy perinatal-asphyxia newborn KMLE 2026 / Claude 재태 39주 남아가 태반조기박리로 태아 서맥이 이어져 응급 제왕절개로 태어났다. 출생 몸무게는 3.2 kg 이다. 태어날 때 울지 않고 축 늘어져 양압 환기를 했고, 아프가 점수는 1분 1점, 5분 3점, 10분 4점이었으며 10분까지 양압 환기가 필요했다. 지금 생후 2시간으로 실내 공기에서 스스로 숨을 쉰다. 진찰에서 자극해야 잠깐 눈을 뜨고, 팔다리가 축 늘어져 있으며 빠는 힘이 약하고 모로 반사가 나오지 않는다. 동공은 작고 빛에 반응한다. 경련은 없었다. 뇌 초음파에서 출혈은 보이지 않는다. 검사 결과는 자료와 같다. 다음 처치로 가장 적절한 것은? A. 페노바르비탈 투여 B. 탄산수소나트륨 정주 C. 생리식염수 볼루스 D. 10% 포도당 볼루스 E. 치료적 저체온 요법 36주 이상 신생아가 급성 주산기 사건 뒤 제대혈 pH 6.92·염기결핍 17, 10분 아프가 4점·10분까지 환기를 받았고, 생후 6시간 안에 중등도 이상의 뇌병증(기면·저긴장·약한 빨기·모로 반사 소실)이 있다. 저산소허혈뇌병증으로 생후 6시간 안에 치료적 저체온 요법(33.5 ℃, 72시간)을 시작한다."
+  },
+  {
+   "id": "kmle-2026-2094",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Pediatrics",
+   "subtopic": "Yellow Skin since the Third Day of Life, Constipation and a Hoarse Cry in a Seven-week-old Girl Born Abroad",
+   "tags": [
+    "prolonged-jaundice",
+    "infant",
+    "workup"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-04",
+   "path": "content/kmle/2026/kmle-2026-2094.md",
+   "snippet": "생후 7주 된 여아가 노란 피부가 없어지지 않는다며 왔다. 40주에 3.4 kg 으로 외국의 집에서 태어났고, 생후 6주에 귀국해 신생아 선별검사 기록이 없다. 생후 3일째부터 노랬다고 한다. 젖을 빠는 힘이 약하고 잠이 많으며 사나흘에 한 번 단단한 변을 보는데, 변은 노란색이고 소변은 맑다. 울음소리가 쉬어 있다. 몸무게는 3.9 kg 이다. 진찰에서 피부와 공막이 노랗고 피부가 건조하며, 혀가 커서 입 밖으로 나와 있고 ",
+   "text": "Pediatrics Yellow Skin since the Third Day of Life, Constipation and a Hoarse Cry in a Seven-week-old Girl Born Abroad prolonged-jaundice infant workup KMLE 2026 / Claude 생후 7주 된 여아가 노란 피부가 없어지지 않는다며 왔다. 40주에 3.4 kg 으로 외국의 집에서 태어났고, 생후 6주에 귀국해 신생아 선별검사 기록이 없다. 생후 3일째부터 노랬다고 한다. 젖을 빠는 힘이 약하고 잠이 많으며 사나흘에 한 번 단단한 변을 보는데, 변은 노란색이고 소변은 맑다. 울음소리가 쉬어 있다. 몸무게는 3.9 kg 이다. 진찰에서 피부와 공막이 노랗고 피부가 건조하며, 혀가 커서 입 밖으로 나와 있고 배꼽 탈장이 있다. 대천문이 크고 소천문이 1 cm 열려 있으며 근육 긴장이 낮다. 간과 비장은 만져지지 않는다. 검사 결과는 자료와 같다. 다음으로 해야 할 검사는? A. 갑상샘기능검사 B. 직접 쿰즈검사 C. 복부 초음파 D. G6PD 효소 검사 E. 간담도 스캔 생후 2주를 넘긴 간접형 황달에 빈혈·망상적혈구 증가가 없어 용혈이 아니고, 변이 노래 담즙정체도 아니다. 거대혀·배꼽 탈장·변비·쉰 울음·열린 소천문·저긴장이 있고 선별검사를 받지 않아, 선천성 갑상샘저하증을 갑상샘기능검사(TSH·유리 T4)로 확인한다."
+  },
+  {
+   "id": "kmle-2026-2093",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Psychiatry",
+   "subtopic": "Eight Months of Restricted Eating, Daily Running and Lightheadedness on Standing in a University Student Who Wants to Stay in School",
+   "tags": [
+    "anorexia-nervosa",
+    "medical-instability",
+    "bradycardia"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-04",
+   "path": "content/kmle/2026/kmle-2026-2093.md",
+   "snippet": "19세 여자 대학생이 어머니 손에 이끌려 왔다. 8개월 전부터 살이 찔까 봐 하루 한 끼 채소만 먹고 매일 두 시간씩 달리며, 거울을 보면 아직 배가 나왔다고 말한다. 먹고 토하거나 폭식한 적은 없고 설사약은 쓰지 않는다. 5개월째 월경이 없다. 요즘 일어서면 눈앞이 캄캄해지고 계단을 오를 때 숨이 찬다. 본인은 학교를 계속 다니며 상담만 받고 싶다고 한다. 진찰에서 키 162 cm, 몸무게 38.5 kg 이고 손발이 차며 팔",
+   "text": "Psychiatry Eight Months of Restricted Eating, Daily Running and Lightheadedness on Standing in a University Student Who Wants to Stay in School anorexia-nervosa medical-instability bradycardia KMLE 2026 / Claude 19세 여자 대학생이 어머니 손에 이끌려 왔다. 8개월 전부터 살이 찔까 봐 하루 한 끼 채소만 먹고 매일 두 시간씩 달리며, 거울을 보면 아직 배가 나왔다고 말한다. 먹고 토하거나 폭식한 적은 없고 설사약은 쓰지 않는다. 5개월째 월경이 없다. 요즘 일어서면 눈앞이 캄캄해지고 계단을 오를 때 숨이 찬다. 본인은 학교를 계속 다니며 상담만 받고 싶다고 한다. 진찰에서 키 162 cm, 몸무게 38.5 kg 이고 손발이 차며 팔에 솜털이 많다. 일어서면 맥박이 62회/분으로 오른다. 심전도는 그림과 같다. 검사 결과는 자료와 같다. 가장 적절한 치료는? A. 외래 인지행동치료 B. 입원 영양 재활 C. 올란자핀 D. 플루옥세틴 E. 외래 가족기반치료 제한형 신경성 식욕부진증으로 체질량지수 14.7, 맥박 38회/분, 혈압 84/50 mmHg, 체온 35.8 ℃, 기립성 맥박 상승이 있어 의학적으로 불안정하다. 외래 정신치료보다 입원해 재급식 증후군을 감시하며 영양 재활을 하는 것이 먼저다."
+  },
+  {
+   "id": "kmle-2026-2092",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Rheumatology",
+   "subtopic": "An Overnight Hot Swollen Knee after a Company Dinner in a Man in His Mid-fifties Taking a Water Pill",
+   "tags": [
+    "acute-monoarthritis",
+    "knee-effusion",
+    "fever"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-04",
+   "path": "content/kmle/2026/kmle-2026-2092.md",
+   "snippet": "54세 남자가 오늘 새벽 오른쪽 무릎이 갑자기 붓고 너무 아파 걷지 못하겠다며 왔다. 어젯밤 회식에서 맥주를 많이 마셨고 다친 적은 없다. 관절이 이렇게 아픈 것은 처음이다. 3년 전부터 고혈압으로 하이드로클로로티아자이드를 먹는다. 최근 피부 상처·주사 시술·성 접촉은 없었다. 진찰에서 오른쪽 무릎이 붉고 뜨거우며 관절 삼출이 뚜렷하고, 조금만 굽혀도 심하게 아파한다. 다른 관절과 피부는 정상이고 결절은 만져지지 않는다. 무릎",
+   "text": "Rheumatology An Overnight Hot Swollen Knee after a Company Dinner in a Man in His Mid-fifties Taking a Water Pill acute-monoarthritis knee-effusion fever KMLE 2026 / Claude 54세 남자가 오늘 새벽 오른쪽 무릎이 갑자기 붓고 너무 아파 걷지 못하겠다며 왔다. 어젯밤 회식에서 맥주를 많이 마셨고 다친 적은 없다. 관절이 이렇게 아픈 것은 처음이다. 3년 전부터 고혈압으로 하이드로클로로티아자이드를 먹는다. 최근 피부 상처·주사 시술·성 접촉은 없었다. 진찰에서 오른쪽 무릎이 붉고 뜨거우며 관절 삼출이 뚜렷하고, 조금만 굽혀도 심하게 아파한다. 다른 관절과 피부는 정상이고 결절은 만져지지 않는다. 무릎 단순 X선 사진에서 관절 삼출 외에 골절이나 연골 석회화는 없다. 검사 결과는 자료와 같다. 진단을 위해 다음으로 해야 할 검사는? A. 관절 천자 B. 혈청 요산 재검 C. 무릎 자기공명영상 D. 혈액 배양 E. 관절경 검사 열이 나는 급성 단일관절염은 통풍처럼 보여도 화농성 관절염을 먼저 가려야 한다. 발작 중 혈청 요산은 정상일 수 있어 통풍을 가릴 수 없고, 관절액 세포 수·그람 염색·배양·결정 검사가 두 질환을 함께 가린다."
+  },
+  {
+   "id": "kmle-2026-2091",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Infectious Disease",
+   "subtopic": "Fever and Shaking Chills Returning Every Other Day in a Night-fishing Man in His Mid-thirties from a Northern Border County in August",
+   "tags": [
+    "fever",
+    "thrombocytopenia",
+    "korea-endemic"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-04",
+   "path": "content/kmle/2026/kmle-2026-2091.md",
+   "snippet": "34세 남자가 닷새 동안 오한과 열이 났다며 8월에 왔다. 첫날 오후 심하게 떨리는 오한 뒤 열이 오르고 몇 시간 뒤 땀을 흠뻑 흘리며 내렸는데, 다음 날은 멀쩡했다가 셋째 날과 다섯째 날 같은 일이 되풀이되었다. 경기 북부 접경 지역에 살며 여름 내내 밤에 강가에서 낚시를 했다. 해외여행을 한 적은 없다. 근육통은 심하지 않고 기침·설사·소변 이상은 없다. 진찰에서 결막이 충혈되지 않았고 장딴지를 눌러도 아프지 않다. 온몸 ",
+   "text": "Infectious Disease Fever and Shaking Chills Returning Every Other Day in a Night-fishing Man in His Mid-thirties from a Northern Border County in August fever thrombocytopenia korea-endemic KMLE 2026 / Claude 34세 남자가 닷새 동안 오한과 열이 났다며 8월에 왔다. 첫날 오후 심하게 떨리는 오한 뒤 열이 오르고 몇 시간 뒤 땀을 흠뻑 흘리며 내렸는데, 다음 날은 멀쩡했다가 셋째 날과 다섯째 날 같은 일이 되풀이되었다. 경기 북부 접경 지역에 살며 여름 내내 밤에 강가에서 낚시를 했다. 해외여행을 한 적은 없다. 근육통은 심하지 않고 기침·설사·소변 이상은 없다. 진찰에서 결막이 충혈되지 않았고 장딴지를 눌러도 아프지 않다. 온몸 피부를 살폈으나 발진이나 검은 딱지는 없다. 왼쪽 갈비뼈 아래에서 비장 끝이 만져지고 공막이 약간 노랗다. 검사 결과는 자료와 같다. 가장 가능성이 높은 진단은? A. 쯔쯔가무시증 B. 신증후군출혈열 C. 렙토스피라증 D. 삼일열 말라리아 E. 장티푸스 여름 접경 지역 야간 노출 뒤 이틀 간격(48시간 주기)으로 오한 고열 발한이 되풀이되고 비장비대·혈소판감소·경한 빈혈과 황달이 있다. 딱지·발진·콩팥 침범·결막 충혈이 없어 삼일열 말라리아다(말초혈액 도말로 확인)."
+  },
+  {
+   "id": "kmle-2026-2090",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Infectious Disease",
+   "subtopic": "High Fever, Aching Muscles and Cough since Yesterday in a Woman in Her Late Fifties with Diabetes and Chronic Lung Disease",
+   "tags": [
+    "influenza",
+    "antiviral",
+    "high-risk"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-04",
+   "path": "content/kmle/2026/kmle-2026-2090.md",
+   "snippet": "58세 여자가 어제 오후부터 갑자기 39 ℃ 의 열과 오한이 나고 온몸 근육이 쑤시며 마른기침이 난다고 1월에 외래로 왔다. 같은 사무실에 비슷한 증상으로 쉬는 사람이 둘 있다. 10년 전부터 제2형 당뇨병으로 메트포르민을 먹고, 5년 전 만성폐쇄성폐질환을 진단받아 흡입제를 쓴다. 임신 가능성은 없고 약물 알레르기는 없다. 숨이 차지는 않고 물과 음식을 먹을 수 있다. 진찰에서 인두가 약간 붉고 양쪽 폐에서 수포음은 들리지 않",
+   "text": "Infectious Disease High Fever, Aching Muscles and Cough since Yesterday in a Woman in Her Late Fifties with Diabetes and Chronic Lung Disease influenza antiviral high-risk KMLE 2026 / Claude 58세 여자가 어제 오후부터 갑자기 39 ℃ 의 열과 오한이 나고 온몸 근육이 쑤시며 마른기침이 난다고 1월에 외래로 왔다. 같은 사무실에 비슷한 증상으로 쉬는 사람이 둘 있다. 10년 전부터 제2형 당뇨병으로 메트포르민을 먹고, 5년 전 만성폐쇄성폐질환을 진단받아 흡입제를 쓴다. 임신 가능성은 없고 약물 알레르기는 없다. 숨이 차지는 않고 물과 음식을 먹을 수 있다. 진찰에서 인두가 약간 붉고 양쪽 폐에서 수포음은 들리지 않는다. 흉부 X선 사진에서 폐렴 소견은 없다. 검사 결과는 자료와 같다. 외래에서 투여할 약으로 가장 적절한 것은? A. 니르마트렐비르 리토나비르 B. 렘데시비르 C. 아시클로버 D. 아만타딘 E. 발록사비르 A형 인플루엔자가 확인된 합병증 고위험군(당뇨병·만성폐쇄성폐질환·50세 이상)이 발병 48시간 안에 왔다. 외래에서 쓸 수 있는 인플루엔자 항바이러스제(오셀타미비르·발록사비르 등)를 바로 시작한다 — 보기 중에서는 발록사비르다."
+  },
+  {
+   "id": "kmle-2026-2089",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Infectious Disease",
+   "subtopic": "Three Days of a Spreading Red Swollen Shin with Fever in a Man in His Late Forties with Cracked Skin between the Toes",
+   "tags": [
+    "cellulitis",
+    "skin-soft-tissue-infection",
+    "antibiotic-choice"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-04",
+   "path": "content/kmle/2026/kmle-2026-2089.md",
+   "snippet": "47세 남자가 사흘 전부터 오른쪽 정강이가 붉게 부어오르고 화끈거리며 아프다고 왔다. 붉은 부위가 하루 사이에 더 넓어졌고 어제부터 오한과 함께 열이 났다. 몇 년째 발가락 사이가 가렵고 갈라지는데 치료한 적은 없다. 당뇨병이나 다른 지병은 없고, 최근 입원하거나 항생제를 쓴 적이 없으며 주사 약물을 쓰지 않는다. 진찰에서 오른쪽 정강이 앞쪽에 경계가 비교적 흐린 15×10 cm 크기의 붉고 따뜻한 부종이 있고 누르면 아프다.",
+   "text": "Infectious Disease Three Days of a Spreading Red Swollen Shin with Fever in a Man in His Late Forties with Cracked Skin between the Toes cellulitis skin-soft-tissue-infection antibiotic-choice KMLE 2026 / Claude 47세 남자가 사흘 전부터 오른쪽 정강이가 붉게 부어오르고 화끈거리며 아프다고 왔다. 붉은 부위가 하루 사이에 더 넓어졌고 어제부터 오한과 함께 열이 났다. 몇 년째 발가락 사이가 가렵고 갈라지는데 치료한 적은 없다. 당뇨병이나 다른 지병은 없고, 최근 입원하거나 항생제를 쓴 적이 없으며 주사 약물을 쓰지 않는다. 진찰에서 오른쪽 정강이 앞쪽에 경계가 비교적 흐린 15×10 cm 크기의 붉고 따뜻한 부종이 있고 누르면 아프다. 고름이나 물렁하게 출렁이는 부위는 없고, 초음파에서도 고름집은 보이지 않는다. 피부 밑에서 염발음은 없고 통증은 보이는 병변 정도에 맞는다. 4·5번째 발가락 사이 피부가 짓무르고 갈라져 있다. 입원해 정맥 항생제를 쓰기로 했다. 가장 적절한 항생제는? A. 반코마이신 B. 피페라실린 타조박탐 C. 메트로니다졸 D. 세파졸린 E. 시프로플록사신 고름이 없는 봉와직염으로 원인균은 연쇄알균이 대부분이고 황색포도알균이 일부다. 열이 있는 중등증이지만 저혈압·면역저하·MRSA 위험 요인이 없어 두 균을 함께 덮는 세파졸린이 알맞다."
+  },
+  {
+   "id": "kmle-2026-2088",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Hematology",
+   "subtopic": "A High White Count Found on Two Health Checkups Three Months Apart with Small Painless Neck Nodes in a Woman in Her Late Sixties",
+   "tags": [
+    "lymphocytosis",
+    "flow-cytometry",
+    "health-checkup"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-04",
+   "path": "content/kmle/2026/kmle-2026-2088.md",
+   "snippet": "67세 여자가 건강검진에서 백혈구가 높다는 말을 듣고 왔다. 석 달 전 검진에서도 백혈구가 25,000/μL 였다고 한다. 피곤하지 않고, 열·밤에 흠뻑 젖는 땀·체중 감소가 없으며, 최근 감기나 다른 감염을 앓은 적도 없다. 고혈압으로 약을 먹는 것 외에는 건강하다. 진찰에서 목 양쪽과 왼쪽 겨드랑이에 지름 1~2 cm 의 고무처럼 말랑하고 아프지 않은 림프절이 여러 개 만져진다. 간과 비장은 만져지지 않고 피부 발진이나 출",
+   "text": "Hematology A High White Count Found on Two Health Checkups Three Months Apart with Small Painless Neck Nodes in a Woman in Her Late Sixties lymphocytosis flow-cytometry health-checkup KMLE 2026 / Claude 67세 여자가 건강검진에서 백혈구가 높다는 말을 듣고 왔다. 석 달 전 검진에서도 백혈구가 25,000/μL 였다고 한다. 피곤하지 않고, 열·밤에 흠뻑 젖는 땀·체중 감소가 없으며, 최근 감기나 다른 감염을 앓은 적도 없다. 고혈압으로 약을 먹는 것 외에는 건강하다. 진찰에서 목 양쪽과 왼쪽 겨드랑이에 지름 1~2 cm 의 고무처럼 말랑하고 아프지 않은 림프절이 여러 개 만져진다. 간과 비장은 만져지지 않고 피부 발진이나 출혈 반점은 없다. 검사 결과는 자료와 같다. 가장 가능성이 높은 진단은? A. 반응성 림프구증가증 B. 외투세포림프종 C. 만성 림프구백혈병 D. 털세포백혈병 E. 급성 림프모구백혈병 석 달 넘게 지속하는 성숙 림프구 증가( 5,000/μL)가 κ 단독(단클론)이고 CD5+·CD23+·CD10−·표면 면역글로불린 약양성이며 깨진 세포가 많다. 만성 림프구백혈병의 면역표현형이다."
+  },
+  {
+   "id": "kmle-2026-2087",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Endocrinology",
+   "subtopic": "Thirst, Constipation and Mild Confusion with a High Calcium in a Man Newly Diagnosed with Lymphoma",
+   "tags": [
+    "hypercalcemia",
+    "lymphoma",
+    "paraneoplastic"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-04",
+   "path": "content/kmle/2026/kmle-2026-2087.md",
+   "snippet": "63세 남자가 2주 전부터 목이 자주 마르고 변비가 생겼으며, 며칠 전부터는 깜빡하는 일이 잦다며 가족과 함께 왔다. 한 달 전 목의 림프절 생검으로 미만성 큰B세포림프종을 진단받고 항암치료를 기다리는 중이다. 비타민 보충제·칼슘제·이뇨제는 먹지 않는다. 진찰에서 의식은 명료하나 날짜를 헷갈리고, 목과 겨드랑이에 단단한 림프절이 여러 개 만져지며 비장 끝이 만져진다. 뼈 통증이나 누르는 통증은 없고, 뼈 스캔에서 골전이 소견은",
+   "text": "Endocrinology Thirst, Constipation and Mild Confusion with a High Calcium in a Man Newly Diagnosed with Lymphoma hypercalcemia lymphoma paraneoplastic KMLE 2026 / Claude 63세 남자가 2주 전부터 목이 자주 마르고 변비가 생겼으며, 며칠 전부터는 깜빡하는 일이 잦다며 가족과 함께 왔다. 한 달 전 목의 림프절 생검으로 미만성 큰B세포림프종을 진단받고 항암치료를 기다리는 중이다. 비타민 보충제·칼슘제·이뇨제는 먹지 않는다. 진찰에서 의식은 명료하나 날짜를 헷갈리고, 목과 겨드랑이에 단단한 림프절이 여러 개 만져지며 비장 끝이 만져진다. 뼈 통증이나 누르는 통증은 없고, 뼈 스캔에서 골전이 소견은 없었다. 검사 결과는 자료와 같다. 이 환자 고칼슘혈증의 기전은? A. PTH 관련 펩타이드 분비 B. 골전이에 의한 골용해 C. 종양의 비타민 D 활성화 D. 부갑상샘 선종 E. 비타민 D 과다 섭취 부갑상샘호르몬이 억제되어 PTH 비의존 고칼슘혈증이고, PTH 관련 펩타이드가 낮으며 25 하이드록시비타민 D 는 정상인데 1,25 다이하이드록시비타민 D 만 높다. 림프종 세포가 1α 수산화효소로 비타민 D 를 활성화하는 기전이다."
+  },
+  {
+   "id": "kmle-2026-2086",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Nephrology",
+   "subtopic": "Two Months of Swollen Legs and Foamy Urine with Normal Kidney Function in a Man in His Late Fifties without Diabetes",
+   "tags": [
+    "nephrotic-syndrome",
+    "glomerular-disease",
+    "edema"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-04",
+   "path": "content/kmle/2026/kmle-2026-2086.md",
+   "snippet": "58세 남자가 두 달 전부터 다리가 붓고 소변에 거품이 많이 인다며 왔다. 부종은 서서히 심해져 지금은 양말 자국이 깊게 남고, 아침에는 눈꺼풀도 붓는다. 소변 색은 평소와 같고 양도 줄지 않았다. 고혈압·당뇨병 진단을 받은 적이 없고, 진통소염제나 한약을 먹은 적도 없다. B형·C형 간염 검사는 음성이었고, 지난해 위·대장 내시경과 올해 흉부 X선 사진은 정상이었다. 피부 발진·관절통·입안 궤양은 없다. 진찰에서 양쪽 정강이",
+   "text": "Nephrology Two Months of Swollen Legs and Foamy Urine with Normal Kidney Function in a Man in His Late Fifties without Diabetes nephrotic-syndrome glomerular-disease edema KMLE 2026 / Claude 58세 남자가 두 달 전부터 다리가 붓고 소변에 거품이 많이 인다며 왔다. 부종은 서서히 심해져 지금은 양말 자국이 깊게 남고, 아침에는 눈꺼풀도 붓는다. 소변 색은 평소와 같고 양도 줄지 않았다. 고혈압·당뇨병 진단을 받은 적이 없고, 진통소염제나 한약을 먹은 적도 없다. B형·C형 간염 검사는 음성이었고, 지난해 위·대장 내시경과 올해 흉부 X선 사진은 정상이었다. 피부 발진·관절통·입안 궤양은 없다. 진찰에서 양쪽 정강이에 오목부종이 있고 복수나 흉수 소견은 없다. 검사 결과는 자료와 같다. 가장 가능성이 높은 진단은? A. 미세변화병 B. 국소분절사구체경화증 C. 당뇨병콩팥병 D. IgA신병증 E. 막성신병증 성인 신증후군(단백뇨 8.2 g/g, 알부민 2.1 g/dL, 고콜레스테롤혈증)에 요 침사가 조용하고 보체가 정상이며, 항PLA2R 항체가 높게 양성이다. 이차 원인(당뇨병·간염·약물·악성종양) 단서가 없어 일차 막성신병증이다."
+  },
   {
    "id": "usmle-2026-0325",
    "type": "usmle",

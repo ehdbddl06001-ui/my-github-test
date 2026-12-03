@@ -37,12 +37,12 @@ window.MEDKOS_WEIGHTS = {
   "진단": 0.81,
   "예후": 0.86,
   "감별": 1.26,
-  "금기": 1.02
+  "금기": 1.01
  },
  "source": "2026 2차 임상의학종합평가 (2026-11-27)",
  "live": {
-  "asof": "2026-12-03",
-  "exam_factor": 0.933,
+  "asof": "2026-12-04",
+  "exam_factor": 0.922,
   "medkos_first_attempts": 155,
   "medkos_wrong": 88
  },
