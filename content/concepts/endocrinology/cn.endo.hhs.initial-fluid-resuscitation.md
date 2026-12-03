@@ -4,8 +4,8 @@ type: concept
 topic: Endocrinology
 see_also: [Emergency Medicine, Nephrology]
 date: 2026-09-23
-updated: 2026-10-03
-version: 2
+updated: 2026-12-04
+version: 3
 outline: h404            # 기본틀 슬롯(content/outline/subjects.yaml)
 confidence: medium
 review_status: unreviewed
@@ -155,6 +155,7 @@ variants:
     explanation: "폐렴이 유발한 HHS(극심한 고혈당·고삼투·케톤 음성·pH 정상)에 저혈압·빈맥이 있다. 첫 치료는 0.9% 생리식염수로 혈역학을 안정시키는 것이다(처음 2–3시간 1–3 L). 인슐린은 수액을 시작하고 칼륨을 확인한 뒤, 저장성·포도당 수액은 혈역학 안정·혈당 저하 뒤다. 유발 질환(폐렴) 치료는 함께 시작한다. 나이·성별·유발 질환이 달라도 결정적 단서(탈수·저혈압·케톤 경미한 고삼투)가 같아 답이 같다."
     kind: application
 figures_none: 수액 종류·속도를 고르는 치료 문제 — 영상 소견이 없다
+kr_diffs_skip: [diff.endo.diabetes.screening-age-interval, diff.endo.diabetes.hba1c-target, diff.endo.diabetes.initial-combination-metformin, diff.endo.diabetes.severe-hyperglycemia-insulin, diff.endo.diabetes.ldl-target]
 ---
 
 ## 판단 — 왜 등장식염수가 먼저인가

@@ -4,8 +4,8 @@ type: concept
 topic: Gastroenterology
 see_also: [General Surgery, Neurology]
 date: 2026-11-06
-updated: 2026-11-06
-version: 1
+updated: 2026-12-04
+version: 2
 outline: h324           # 기본틀 슬롯 — 해리슨 21판 324장(22판 335장) Peptic Ulcer Disease and Related Disorders
 confidence: medium
 review_status: unreviewed
@@ -102,6 +102,7 @@ variants:
     answer: "B"
     explanation: "뇌손상의 원인·나이·출혈 양상이 달라도 결정 단서는 같다 — 두개내압이 높은 중추신경계 손상, 혈압 유지·승압제·화상 없음, 약물·위절제 없음, 헬리코박터 음성. 중추신경계 손상 뒤의 깊은 위·십이지장 궤양은 쿠싱 궤양이고 미주신경 자극에 따른 위산 과다분비로 설명한다 [[?sabiston-21e]]. 출혈은 손상 48–72시간 뒤에 흔하고, 기계환기는 출혈 위험 인자다 [[harrison-22: 335장 p.2537]]."
     kind: application
+kr_diffs_skip: [diff.gi.hpylori.eradication-gastric-cancer-prevention, diff.gi.hpylori.tailored-therapy-first-line, diff.gi.hpylori.clarithromycin-triple-threshold, diff.gi.hpylori.empirical-concomitant, diff.gi.hpylori.bismuth-quadruple-position, diff.gi.hpylori.second-line-and-referral]
 ---
 
 ## 기전 — 뇌손상에서 위산 과다로
