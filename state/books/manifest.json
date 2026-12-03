@@ -1435,9 +1435,9 @@
    ]
   },
   "호흡기내과": {
-   "hash": "246616fd23f10e280c65",
-   "version": 20,
-   "date": "2026-11-28",
+   "hash": "07f0345249246b0b7357",
+   "version": 21,
+   "date": "2026-12-04",
    "file": "MedKOS_학습서_호흡기내과.pdf",
    "pages": 12,
    "template_version": 13,
@@ -1468,9 +1468,9 @@
     },
     "cn.pulm.copd-exacerbation.hypercapnic-failure-niv": {
      "title": "COPD 악화 고탄산 호흡부전 — 금기 없으면 NIPPV 먼저",
-     "page": 7,
-     "concept_hash": "a821eb5cab2cbf9f",
-     "concept_version": 2
+     "page": 8,
+     "concept_hash": "cb744f5abe886af4",
+     "concept_version": 3
     },
     "cn.pulm.tuberculous-pleurisy.ada-diagnosis": {
      "title": "결핵성 흉막염 — 림프구 삼출액에 ADA가 높으면",
@@ -1487,9 +1487,9 @@
    },
    "drive": {
     "id": "1kfbGXSybqpdUuWUkM5tpLZdukpx0hXzV",
-    "md5": "199fad6cb8cdaab82853954918804669",
-    "version": 20,
-    "uploaded": "2026-11-28T12:33:30+09:00"
+    "md5": "c3494d6a30c2708fc7a2a5960e594443",
+    "version": 21,
+    "uploaded": "2026-12-04T06:14:41+09:00"
    },
    "archive": [
     "MedKOS_학습서_호흡기내과_v1_2026-09-23.pdf",
@@ -1511,10 +1511,11 @@
     "MedKOS_학습서_호흡기내과_v17_2026-11-25.pdf",
     "MedKOS_학습서_호흡기내과_v18_2026-11-26.pdf",
     "MedKOS_학습서_호흡기내과_v19_2026-11-27.pdf",
-    "MedKOS_학습서_호흡기내과_v20_2026-11-28.pdf"
+    "MedKOS_학습서_호흡기내과_v20_2026-11-28.pdf",
+    "MedKOS_학습서_호흡기내과_v21_2026-12-04.pdf"
    ],
    "changes": [
-    "내용 수정: 과민성 폐렴 — 노출력 · 공기 걸림 · 세척액 림프구로 가른다"
+    "내용 갱신: COPD 악화 고탄산 호흡부전 — 금기 없으면 NIPPV 먼저 (정리본 v2 → v3)"
    ]
   },
   "응급의학과": {
@@ -1613,11 +1614,11 @@
    ]
   },
   "내분비내과": {
-   "hash": "1c509f96a6ba12c80c20",
-   "version": 18,
-   "date": "2026-12-01",
+   "hash": "ce617bd33d2e9c7e45af",
+   "version": 19,
+   "date": "2026-12-04",
    "file": "MedKOS_학습서_내분비내과.pdf",
-   "pages": 19,
+   "pages": 21,
    "template_version": 13,
    "units": {
     "cn.endo.thyroid-hormone-synthesis.thyroglobulin-colloid-localization": {
@@ -1634,58 +1635,58 @@
     },
     "cn.endo.thyroid-nodule.low-tsh-scan-first": {
      "title": "갑상선 결절 — TSH 가 낮으면 스캔이 먼저",
-     "page": 6,
-     "concept_hash": "ee221540f9211a59",
-     "concept_version": 1
+     "page": 7,
+     "concept_hash": "33d694204be978a6",
+     "concept_version": 2
     },
     "cn.endo.cushing-syndrome.screening-test": {
      "title": "쿠싱증후군 — 특이 소견이면 코르티솔 선별검사부터",
-     "page": 8,
+     "page": 9,
      "concept_hash": "2c49ae16a91ce864",
      "concept_version": 3
     },
     "cn.endo.pheochromocytoma.biochemical-diagnosis": {
      "title": "갈색세포종 — 영상보다 메타네프린이 먼저",
-     "page": 9,
+     "page": 11,
      "concept_hash": "b413b31dfc301667",
      "concept_version": 1
     },
     "cn.endo.pheochromocytoma.preoperative-alpha-blockade": {
      "title": "갈색세포종 수술 전 — 알파차단 먼저, 베타는 나중",
-     "page": 11,
+     "page": 12,
      "concept_hash": "99dfbf2fa4afa2fa",
      "concept_version": 2
     },
     "cn.endo.hhs.initial-fluid-resuscitation": {
      "title": "HHS — 첫 치료는 인슐린이 아니라 등장식염수",
-     "page": 13,
+     "page": 14,
      "concept_hash": "d67c6e924d21865e",
      "concept_version": 2
     },
     "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism": {
      "title": "SGLT2 inhibitor(SGLT2 억제제) — 혈당이 낮아도 케톤산증이 온다",
-     "page": 14,
+     "page": 16,
      "concept_hash": "7b9e89d80e52bb2d",
      "concept_version": 1
     },
     "cn.endo.hypoglycemia.c-peptide-differential": {
      "title": "고인슐린 저혈당 — C 펩티드가 내인성과 외인성을 가른다",
-     "page": 16,
+     "page": 17,
      "concept_hash": "54ad079bb8551aac",
      "concept_version": 1
     },
     "cn.endo.primary-hyperparathyroidism.surgery-indication": {
      "title": "무증상 원발성 부갑상샘기능항진증 — 기준 하나면 수술",
-     "page": 17,
+     "page": 19,
      "concept_hash": "85b4d5ceb16f1190",
      "concept_version": 1
     }
    },
    "drive": {
     "id": "1U11Wq5DUj1tmgEpmmngQzH4YpOQ99JjM",
-    "md5": "70db5c3db787e1eddd4ff39e76415fe2",
-    "version": 18,
-    "uploaded": "2026-12-01T19:10:59+09:00"
+    "md5": "8194b10a3cee6daca693278d15225b6e",
+    "version": 19,
+    "uploaded": "2026-12-04T06:14:41+09:00"
    },
    "archive": [
     "MedKOS_학습서_내분비내과_v1_2026-09-25.pdf",
@@ -1705,10 +1706,11 @@
     "MedKOS_학습서_내분비내과_v15_2026-11-27.pdf",
     "MedKOS_학습서_내분비내과_v16_2026-11-29.pdf",
     "MedKOS_학습서_내분비내과_v17_2026-11-30.pdf",
-    "MedKOS_학습서_내분비내과_v18_2026-12-01.pdf"
+    "MedKOS_학습서_내분비내과_v18_2026-12-01.pdf",
+    "MedKOS_학습서_내분비내과_v19_2026-12-04.pdf"
    ],
    "changes": [
-    "내용 갱신: SGLT2 inhibitor(SGLT2 억제제) — 혈당이 낮아도 케톤산증이 온다 (정리본 vNone → v1)"
+    "내용 갱신: 갑상선 결절 — TSH 가 낮으면 스캔이 먼저 (정리본 v1 → v2)"
    ]
   },
   "혈액종양내과": {
@@ -1887,79 +1889,79 @@
    "retired": "2026-11-24"
   },
   "감염내과": {
-   "hash": "106074d1c2e57134ecfd",
-   "version": 20,
-   "date": "2026-12-03",
+   "hash": "f85baf04f23eb6873062",
+   "version": 21,
+   "date": "2026-12-04",
    "file": "MedKOS_학습서_감염내과.pdf",
-   "pages": 17,
+   "pages": 18,
    "template_version": 13,
    "units": {
     "cn.pulm.community-acquired-pneumonia.curb65-site-of-care": {
      "title": "지역사회획득폐렴 — CURB-65 를 다 세어 치료 장소를 정한다",
      "page": 2,
-     "concept_hash": "dc4a42d9bf24ee8c",
-     "concept_version": 2
+     "concept_hash": "845a911e52c08e15",
+     "concept_version": 3
     },
     "cn.id.acute-cystitis.empiric-antibiotic-choice": {
      "title": "단순 방광염 — 최근 쓴 약·알레르기를 빼고 고른다",
-     "page": 3,
+     "page": 4,
      "concept_hash": "6619643a085488d3",
      "concept_version": 1
     },
     "cn.derm.ssss.antistaphylococcal-therapy": {
      "title": "포도알균 열상피부증후군 — 스테로이드 말고 균을 친다",
-     "page": 5,
+     "page": 6,
      "concept_hash": "ba0ad13482d85bd2",
      "concept_version": 3
     },
     "cn.id.legionella-pneumonia.urinary-antigen-diagnosis": {
      "title": "레지오넬라 폐렴 — 급성 단서가 모이면 소변 항원",
-     "page": 7,
+     "page": 8,
      "concept_hash": "eb9d3f84037f6d39",
      "concept_version": 2
     },
     "cn.id.bacillary-angiomatosis.kaposi-differentiation": {
      "title": "세균성 혈관종증 — 카포시육종과 조직으로 가른다",
-     "page": 8,
+     "page": 9,
      "concept_hash": "83e52451270220ab",
      "concept_version": 1
     },
     "cn.id.disseminated-nocardiosis.partial-acid-fast-identification": {
      "title": "파종 노카르디아증 — 가지 친 그람 양성 균은 부분 항산성",
-     "page": 10,
+     "page": 11,
      "concept_hash": "4ef28b787f2b626e",
      "concept_version": 2
     },
     "cn.id.syphilis-pregnancy.penicillin-desensitization": {
      "title": "임신 중 매독 — 페니실린 알레르기면 탈감작",
-     "page": 11,
+     "page": 12,
      "concept_hash": "d26fdc25b027b4c5",
      "concept_version": 1
     },
     "cn.id.covid19-pneumonia.tocilizumab-add-on": {
      "title": "COVID-19 폐렴 악화 — 스테로이드 증량 아닌 IL-6 차단",
-     "page": 13,
+     "page": 14,
      "concept_hash": "9731fa4463b5dd0a",
      "concept_version": 1
     },
     "cn.id.cryptococcal-meningitis.csf-antigen": {
      "title": "크립토코쿠스 수막염 — 뇌척수액 항원으로 잡는다",
-     "page": 14,
+     "page": 15,
      "concept_hash": "6e8a2d34713f2d5c",
      "concept_version": 1
     },
     "cn.id.invasive-aspergillosis.angioinvasion-mechanism": {
      "title": "침습성 폐 아스페르길루스증 — 혈관 침습이 객혈·halo를 만든다",
-     "page": 15,
+     "page": 16,
      "concept_hash": "8d2774be6329d172",
      "concept_version": 2
     }
    },
    "drive": {
     "id": "17y_t3MJ8FEmptH1TKsbhSbqOS8o6o0II",
-    "md5": "caa719a6060764186c8f5faa6b5f30bd",
-    "version": 20,
-    "uploaded": "2026-12-03T02:03:34+09:00"
+    "md5": "954e1e35e17a94e2e4bd7a065567219b",
+    "version": 21,
+    "uploaded": "2026-12-04T06:14:41+09:00"
    },
    "archive": [
     "MedKOS_학습서_감염내과_v1_2026-09-25.pdf",
@@ -1981,18 +1983,19 @@
     "MedKOS_학습서_감염내과_v17_2026-11-26.pdf",
     "MedKOS_학습서_감염내과_v18_2026-11-27.pdf",
     "MedKOS_학습서_감염내과_v19_2026-11-28.pdf",
-    "MedKOS_학습서_감염내과_v20_2026-12-03.pdf"
+    "MedKOS_학습서_감염내과_v20_2026-12-03.pdf",
+    "MedKOS_학습서_감염내과_v21_2026-12-04.pdf"
    ],
    "changes": [
-    "새 단원: 단순 방광염 — 최근 쓴 약·알레르기를 빼고 고른다"
+    "내용 갱신: 지역사회획득폐렴 — CURB-65 를 다 세어 치료 장소를 정한다 (정리본 v2 → v3)"
    ]
   },
   "소화기내과": {
-   "hash": "93d546b6361b97b3f45b",
-   "version": 19,
-   "date": "2026-11-30",
+   "hash": "ec109013ee8d80c22b48",
+   "version": 20,
+   "date": "2026-12-04",
    "file": "MedKOS_학습서_소화기내과.pdf",
-   "pages": 13,
+   "pages": 14,
    "template_version": 13,
    "units": {
     "cn.gs.cushing-ulcer.vagal-acid-mechanism": {
@@ -2021,28 +2024,28 @@
     },
     "cn.gi.secondary-bacterial-peritonitis.ascitic-criteria-ct": {
      "title": "간경변 복막염 — 복수가 이차성을 말하면 바로 CT",
-     "page": 8,
-     "concept_hash": "4f0de4112503436a",
-     "concept_version": 1
+     "page": 9,
+     "concept_hash": "229368dfc8f6c311",
+     "concept_version": 2
     },
     "cn.path.hepatic-congestion.zone3-mechanism": {
      "title": "육두구 간 — 중심정맥 주위(zone 3)가 먼저 다치는 이유",
-     "page": 10,
-     "concept_hash": "894d93611e5329a5",
-     "concept_version": 2
+     "page": 11,
+     "concept_hash": "d37cee09f4499e89",
+     "concept_version": 3
     },
     "cn.gs.acute-pancreatitis.biliary-etiology-ultrasound": {
      "title": "급성 췌장염 — 원인 찾기의 첫 영상은 복부 초음파",
-     "page": 11,
+     "page": 12,
      "concept_hash": "397835d9d877c517",
      "concept_version": 1
     }
    },
    "drive": {
     "id": "1SqztTnF-UsEVLXq8-YDs1IDw3swDVXIW",
-    "md5": "a05ead1d6708857a88fe9e68d4dc9dbd",
-    "version": 19,
-    "uploaded": "2026-11-30T12:02:14+09:00"
+    "md5": "af944fced2acf8e80953c9ab6edac7a4",
+    "version": 20,
+    "uploaded": "2026-12-04T06:14:41+09:00"
    },
    "archive": [
     "MedKOS_학습서_소화기내과_v1_2026-09-25.pdf",
@@ -2063,10 +2066,12 @@
     "MedKOS_학습서_소화기내과_v16_2026-11-20.pdf",
     "MedKOS_학습서_소화기내과_v17_2026-11-24.pdf",
     "MedKOS_학습서_소화기내과_v18_2026-11-25.pdf",
-    "MedKOS_학습서_소화기내과_v19_2026-11-30.pdf"
+    "MedKOS_학습서_소화기내과_v19_2026-11-30.pdf",
+    "MedKOS_학습서_소화기내과_v20_2026-12-04.pdf"
    ],
    "changes": [
-    "내용 갱신: 크론병 — 분포·깊이·육아종으로 궤양성대장염과 가르기 (정리본 v3 → v4)"
+    "내용 갱신: 간경변 복막염 — 복수가 이차성을 말하면 바로 CT (정리본 v1 → v2)",
+    "내용 갱신: 육두구 간 — 중심정맥 주위(zone 3)가 먼저 다치는 이유 (정리본 v2 → v3)"
    ]
   },
   "신경과": {
@@ -2611,9 +2616,9 @@
    ]
   },
   "순환기내과 2권": {
-   "hash": "4663329b7a4c47b63b88",
-   "version": 7,
-   "date": "2026-12-03",
+   "hash": "0e1cd16e3641d0743325",
+   "version": 8,
+   "date": "2026-12-04",
    "file": "MedKOS_학습서_순환기내과_2권.pdf",
    "pages": 14,
    "template_version": 13,
@@ -2621,8 +2626,8 @@
     "cn.cardio.rv-infarction.avoid-preload-reduction": {
      "title": "우심실 경색 — 전부하에 기대니 질산염을 피한다",
      "page": 2,
-     "concept_hash": "45f2f9cf3377b944",
-     "concept_version": 1
+     "concept_hash": "29235858f8b0e137",
+     "concept_version": 2
     },
     "cn.pulm.pulmonary-embolism.high-risk-reperfusion": {
      "title": "고위험 폐색전증 — 쇼크면 금기 확인 뒤 전신 혈전용해",
@@ -2651,9 +2656,9 @@
    },
    "drive": {
     "id": "1aDYsZNEVp6f-PXTJzQK4tjPPpgeHk2zJ",
-    "md5": "c119ef9f044a28dbf8691b1348596e63",
-    "version": 7,
-    "uploaded": "2026-12-03T02:03:34+09:00"
+    "md5": "aee43f091cc7df56d7abf3d53ccb1758",
+    "version": 8,
+    "uploaded": "2026-12-04T06:14:41+09:00"
    },
    "archive": [
     "MedKOS_학습서_순환기내과_2권_v1_2026-11-24.pdf",
@@ -2662,11 +2667,11 @@
     "MedKOS_학습서_순환기내과_2권_v4_2026-11-27.pdf",
     "MedKOS_학습서_순환기내과_2권_v5_2026-11-30.pdf",
     "MedKOS_학습서_순환기내과_2권_v6_2026-12-01.pdf",
-    "MedKOS_학습서_순환기내과_2권_v7_2026-12-03.pdf"
+    "MedKOS_학습서_순환기내과_2권_v7_2026-12-03.pdf",
+    "MedKOS_학습서_순환기내과_2권_v8_2026-12-04.pdf"
    ],
    "changes": [
-    "내용 갱신: 고위험 폐색전증 — 쇼크면 금기 확인 뒤 전신 혈전용해 (정리본 v3 → v4)",
-    "내용 갱신: 중간-고위험 폐색전증 — 항응고·감시가 먼저, 혈전용해는 붕괴 때 (정리본 v3 → v6)"
+    "내용 갱신: 우심실 경색 — 전부하에 기대니 질산염을 피한다 (정리본 v1 → v2)"
    ]
   },
   "내과 총론": {
@@ -3072,13 +3077,13 @@
  },
  "index": {
   "file": "MedKOS_학습서_전체목차.pdf",
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "c6c74367a460ead4dc2094b4faf5950e",
+   "md5": "df2db1f8369438d82f54190c9522a692",
    "version": null,
-   "uploaded": "2026-12-03T02:03:34+09:00"
+   "uploaded": "2026-12-04T06:14:41+09:00"
   }
  },
- "updated": "2026-12-03"
+ "updated": "2026-12-04"
 }
