@@ -5,26 +5,26 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4585,
+  "total": 4588,
   "byType": {
    "kmle": 2064,
    "usmle": 312,
+   "paper": 1020,
    "imaging": 901,
-   "paper": 1017,
    "concept": 274,
    "ailab": 14,
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 380,
+   "Cardiology": 381,
    "Nephrology": 286,
    "Infectious Disease": 262,
-   "Pediatrics": 250,
+   "Pediatrics": 251,
    "Obstetrics & Gynecology": 184,
    "Psychiatry": 160,
+   "Pathology": 158,
    "순환기": 158,
    "Neurology": 157,
-   "Pathology": 157,
    "Rheumatology": 156,
    "Orthopedics": 143,
    "Endocrinology": 142,
@@ -83,7 +83,7 @@ window.MEDKOS_INDEX = {
   },
   "byConfidence": {
    "high": 3259,
-   "medium": 1322,
+   "medium": 1325,
    "low": 4
   },
   "tagCount": 5189
@@ -604,6 +604,57 @@ window.MEDKOS_INDEX = {
    "path": "content/usmle/usmle-2026-0314.md",
    "snippet": "A 46 year old woman comes to the physician because of a 5 day history of shaking hands, nausea, loose stools, and unsteadiness when walking. Her husband says that she has seemed slightly confused for the past 2 days. She has bipolar I disor",
    "text": "Pharmacology Coarse Tremor, Diarrhea and an Unsteady Walk Four Weeks After a New Blood Pressure Pill in a 46-Year-Old Woman on Long-Term Mood Stabilizer Therapy lithium thiazide-diuretic drug-interaction renal-tubular-reabsorption USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 463장 Psychiatric Disorders; Katzung BG, Vanderah TW, eds. Basic & Clinical Pharmacology, 14th ed. McGraw Hill.) A 46 year old woman comes to the physician because of a 5 day history of shaking hands, nausea, loose stools, and unsteadiness when walking. Her husband says that she has seemed slightly confused for the past 2 days. She has bipolar I disorder that has been well controlled with lithium for 6 years; her serum lithium concentration was 0.8 mEq/L 3 months ago, and she has not changed her dose. Four weeks ago, she began taking hydrochlorothiazide for hypertension. She takes no other medications, including over the counter analgesics. She has not had vomiting, fever, or decreased oral intake. Her vital signs are shown. She is oriented to person and place but not to date. There is a coarse tremor of both hands. Deep tendon reflexes are 3+ throughout. Her gait is wide based and unsteady. Mucous membranes are moist. Laboratory results are shown. Which of the following best explains the increase in this patient's serum lithium concentration? A. Inhibition of hepatic lithium metabolism B. Decreased glomerular filtration from afferent arteriolar constriction C. Increased proximal tubular lithium reabsorption D. Displacement of lithium from plasma protein binding E. Decreased glomerular filtration from efferent arteriolar dilation hydrochlorothiazide 시작 4주 뒤 거친 떨림 · 실조 · 혼돈과 혈청 lithium 2.1 mEq/L — 만성 lithium 중독이다. thiazide 는 원위세뇨관 Na Cl 공수송체를 막아 Na 를 잃게 하고, 줄어든 체액량을 보상하려고 근위세뇨관이 Na 를 더 재흡수할 때 lithium 이 Na 와 같은 길로 함께 재흡수된다. creatinine 이 정상이라 사구체 여과 감소(NSAID · ACE 억제제 기전)는 주된 설명이 아니다."
+  },
+  {
+   "id": "paper-2026-1020",
+   "type": "paper",
+   "unit": "",
+   "topic": "Pediatrics",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Health promotion journal of Australia : official journal of Australian Association of Health Promotion Professionals",
+   "confidence": "medium",
+   "date": "2026-12-03",
+   "path": "content/papers/2026/2026-12-03_paper-2026-1020_first_bite_increasing_children_s_vegetable_intake_in_early_c.md",
+   "snippet": "Title First Bite: Increasing Children's Vegetable Intake in Early Childhood Education and Care Services in Areas of High Socio Economic Disadvantage A Process Evaluation of the Randomised Control Trial Authors Duncan Sharon F, Hammersley Me",
+   "text": "Pediatrics scraped pubmed PubMed / Health promotion journal of Australia : official journal of Australian Association of Health Promotion Professionals Title First Bite: Increasing Children's Vegetable Intake in Early Childhood Education and Care Services in Areas of High Socio Economic Disadvantage A Process Evaluation of the Randomised Control Trial Authors Duncan Sharon F, Hammersley Megan L, Norman Jennifer, Bestman Amy, Cook Rebecca Junor, Davies Emma, Ryan Sarah T, Jeong Sarah, et al. Journal / DOI Health promotion journal of Australia : official journal of Australian Association of Health Promotion Professionals · DOI: 10.1002/hpja.70292 · PMID: 43122588 https://pubmed.ncbi.nlm.nih.gov/43122588/ Abstract ISSUE ADDRESSED: First Bite was an 8 week, multicomponent intervention designed to increase vegetable consumption in children aged 3 5 years attending Early Childhood Education and Care (ECEC) services in socio economically disadvantaged communities in New South Wales (NSW). METHODS: A realist mixed methods process evaluation, guided by the United Kingdom, Medical Research Council (MRC) framework, was undertaken. Quantitative data from educator implementation logs identifying fidelity and director time cost outcomes were integrated with categorical and qualitative survey and interview responses. Implementation dose, fidelity, reach, adaptations, mechanisms of impact and contextual factors influencing delivery were examined via thematic analysis of surveys and interviews. RESULTS: Implementation fidelity varied across services with half achieving high fidelity delivery. Mechanisms supporting implementation included resource provision, educator training and staff engagement, curriculum alignment with the Early Years Learning Framework (EYLF). Barriers included time constraints, staffing capacity, competing curriculum demands and variable staff food knowledge. The intervention increased educator confidence, vegetable focused experiential learning, nutrition related communication with families and changes to ECEC programming. Unanticipated outcomes included service policy changes, community vegetable sharing initiatives and increased recognition of cultural influences on vegetable preparation and role modelling. Improvements in lunchbox practices were generally constrained by broader socio economic and household factors. CONCLUSIONS: The evaluation of First Bite found that the programme was acceptable and feasible for integration into routine ECEC practice for the services reviewed. These findings support the continued refinement and broader implementation of the intervention, with future research directed towards optimising implementation strategies and assessing its effectiveness in real world settings. SO WHAT: Implementation support is critical for intervention fidelity, sustainability and scale up in ECEC settings. These findings inform strategies to strengthen nutrition promotion and improve population health impact. TRIAL REGISTRATION: Australian New Zealand Clinical Trials Registry (ANZCTR): 12624000249550 (14/03/2024). Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1019",
+   "type": "paper",
+   "unit": "",
+   "topic": "Pathology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Pediatric neurosurgery",
+   "confidence": "medium",
+   "date": "2026-12-03",
+   "path": "content/papers/2026/2026-12-03_paper-2026-1019_pediatric_meningiomas_clinicopathological_spectrum_long_term.md",
+   "snippet": "Title Pediatric Meningiomas: Clinicopathological Spectrum, Long Term Outcomes, and Recurrence Predictors Authors Joseph Jeena, Ganesh Swaminathan, Raju Krishnaprabhu Journal / DOI Pediatric neurosurgery · DOI: 10.1159/000551876 · PMID: 4313",
+   "text": "Pathology scraped pubmed PubMed / Pediatric neurosurgery Title Pediatric Meningiomas: Clinicopathological Spectrum, Long Term Outcomes, and Recurrence Predictors Authors Joseph Jeena, Ganesh Swaminathan, Raju Krishnaprabhu Journal / DOI Pediatric neurosurgery · DOI: 10.1159/000551876 · PMID: 43130389 https://pubmed.ncbi.nlm.nih.gov/43130389/ Abstract INTRODUCTION: Pediatric meningiomas are rare tumors with clinical and biological features distinct from adult meningiomas. This study reviews 20 year experience of managing pediatric meningiomas at a tertiary referral center, focusing on their clinical characteristics, pathological features, treatment outcomes, and prognostic factors. METHODS: A retrospective analysis of 47 pediatric patients (<18 years) diagnosed with meningiomas between January 2005 and December 2024 was performed. Data on demographics, clinical presentation, radiological features, tumor location, histopathology, extent of resection, adjuvant therapy, and outcomes were collected. Recurrence rate and event free survival were analyzed using Kaplan Meier estimates, and predictors of recurrence were assessed with univariate and multivariate analyses. RESULTS: Pediatric cases accounted for 3.9% of all meningiomas treated during the study period (47/1,194). The median age was 13 years (IQR, 10 15), with a slight female predominance (55.3%). Neurofibromatosis was present in 21% of patients. Most tumors were supratentorial (76.6%), and 19% were intraventricular. The mean tumor volume in the series was 61.4 ± 75.2 cm3. High grade meningiomas (WHO grade II and III) comprised 61.7% of cases. Gross total resection was achieved in 82.9%, and 53.2% received adjuvant radiotherapy. At a median follow up of 41 months (IQR, 20 74 months), recurrence occurred in 21.3% of patients. On multivariate analysis, higher MIB 1 labeling index and longer follow up duration were independent predictors of recurrence. CONCLUSION: Pediatric meningiomas, though rare, often display aggressive histopathology and a high risk of recurrence despite gross total resection. Multivariate analysis identified the MIB 1 labeling index and longer follow up duration as independent predictors of recurrence, highlighting the importance of proliferative activity and extended surveillance in long term disease control. These findings underscore the importance of biomarker driven risk stratification and ongoing post treatment monitoring in pediatric meningioma management. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1018",
+   "type": "paper",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / JACC. Heart failure",
+   "confidence": "medium",
+   "date": "2026-12-03",
+   "path": "content/papers/2026/2026-12-03_paper-2026-1018_temporal_trends_in_mortality_and_causes_of_death_in_heart_fa.md",
+   "snippet": "Title Temporal Trends in Mortality and Causes of Death in Heart Failure Clinical Trials: A Systematic Review and Meta Regression Analysis Authors Kim Joon Seok, Kim Dong Woo, Park Sun Kyeong, Kim Eui Soon, Lee So Young, Jung Mi Hyang, Kim J",
+   "text": "Cardiology scraped pubmed PubMed / JACC. Heart failure Title Temporal Trends in Mortality and Causes of Death in Heart Failure Clinical Trials: A Systematic Review and Meta Regression Analysis Authors Kim Joon Seok, Kim Dong Woo, Park Sun Kyeong, Kim Eui Soon, Lee So Young, Jung Mi Hyang, Kim Jin Jin, Youn Jong Chan, et al. Journal / DOI JACC. Heart failure · DOI: 10.1016/j.jchf.2026.103504 · PMID: 43130531 https://pubmed.ncbi.nlm.nih.gov/43130531/ Abstract BACKGROUND: Changes over time in demographics, comorbidity burden, and therapy may affect outcomes in heart failure (HF) clinical trials. OBJECTIVES: This study aims to evaluate temporal trends in mortality, hospitalizations, and causes of death among patients enrolled in clinical trials of heart failure with preserved ejection fraction (HFpEF) and heart failure with reduced ejection fraction (HFrEF). METHODS: A systematic review of randomized trials that enrolled patients with HF that reported all cause death, cardiovascular death, noncardiovascular death, sudden cardiac death, and hospitalization for heart failure (HHF) was conducted. Data extraction and quality assessment were performed using a risk of bias tool. Weighted multivariable meta regression analyses were used to evaluate trends in these outcomes. RESULTS: A total of 23 trials (7 HFpEF and 16 HFrEF) comprising 97,113 patients, 19,236 all cause deaths, and 14,208 cardiovascular deaths were included. Among patients with HFrEF, all cause mortality declined significantly over time ( 1.07 events per 100 patient years per decade; P < 0.001), primarily driven by a reduction in cardiovascular mortality ( 1.14 per decade; P < 0.001), whereas noncardiovascular mortality remained stable (+0.06 per decade; P = 0.687). In contrast, among patients with HFpEF, all cause mortality increased significantly over time (+0.92 per decade; P < 0.001). Cardiovascular mortality remained unchanged ( 0.05 per decade; P = 0.701), whereas noncardiovascular mortality increased significantly (+0.97 per decade; P < 0.001). CONCLUSIONS: Temporal trends demonstrate improving survival in HFrEF trials along with reductions in cardiovascular mortality, contrasted with worsening outcomes in HFpEF trials accompanied by rising noncardiovascular mortality. These findings highlight the increasing importance of noncardiovascular comorbidity in HF and the need for multidisciplinary strategies in clinical care and future research. (Temporal Trends of Clinical Outcomes Among Heart Failure Patients Participating in a Randomized Clinical Trial; CRD42024543151). Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
   },
   {
    "id": "imaging-2026-0902",

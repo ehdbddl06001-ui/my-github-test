@@ -188,6 +188,11 @@ window.MEDKOS_RELATED = {
   ],
   "cn.cardio.heart-failure.hfref-gdmt-selection": [
    {
+    "id": "paper-2026-1018",
+    "how": "t",
+    "term": "heart failure"
+   },
+   {
     "id": "paper-2026-0964",
     "how": "t",
     "term": "heart failure"
@@ -219,17 +224,17 @@ window.MEDKOS_RELATED = {
    },
    {
     "id": "paper-2026-0919",
-    "how": "t",
-    "term": "heart failure"
-   },
-   {
-    "id": "paper-2026-0915",
     "how": "t",
     "term": "heart failure"
    }
   ],
   "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis": [
    {
+    "id": "paper-2026-1018",
+    "how": "t",
+    "term": "heart failure"
+   },
+   {
     "id": "paper-2026-0964",
     "how": "t",
     "term": "heart failure"
@@ -261,11 +266,6 @@ window.MEDKOS_RELATED = {
    },
    {
     "id": "paper-2026-0919",
-    "how": "t",
-    "term": "heart failure"
-   },
-   {
-    "id": "paper-2026-0915",
     "how": "t",
     "term": "heart failure"
    }
@@ -1962,15 +1962,6 @@ window.MEDKOS_RELATED = {
     "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
    ]
   },
-  "paper-2026-0915": {
-   "t": "Effects of Sotatercept on Cardiac Structure and Function in Combined Post- and Precapillary Pulmonary Hypertension in Heart Failure With Preserved Ejection Fraction: Analysis of the CADENCE Study",
-   "j": "Circulation",
-   "d": "2026-11-08",
-   "c": [
-    "cn.cardio.heart-failure.hfref-gdmt-selection",
-    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"
-   ]
-  },
   "paper-2026-0919": {
    "t": "Chronic kidney disease in heart failure: results from an Ecuadorian registry",
    "j": "Archivos de cardiologia de Mexico",
@@ -2153,6 +2144,15 @@ window.MEDKOS_RELATED = {
    "d": "2026-11-30",
    "c": [
     "cn.ent.hearing-loss.conductive-vs-sensorineural"
+   ]
+  },
+  "paper-2026-1018": {
+   "t": "Temporal Trends in Mortality and Causes of Death in Heart Failure Clinical Trials: A Systematic Review and Meta-Regression Analysis",
+   "j": "JACC. Heart failure",
+   "d": "2026-12-01",
+   "c": [
+    "cn.cardio.heart-failure.hfref-gdmt-selection",
+    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"
    ]
   }
  },
