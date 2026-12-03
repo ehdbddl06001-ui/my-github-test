@@ -2,6 +2,111 @@
 // 원본: content/papers/**/*.md  →  `python pipelines/export_papers_web.py`로 재생성
 window.PAPERS = [
  {
+  "id": "paper-2026-1020",
+  "topic": "Pediatrics",
+  "subtopic": "",
+  "title": "First Bite: Increasing Children's Vegetable Intake in Early Childhood Education and Care Services in Areas of High Socio-Economic Disadvantage-A Process Evaluation of the Randomised Control Trial",
+  "authors": [
+   "Duncan Sharon F",
+   "Hammersley Megan L",
+   "Norman Jennifer",
+   "Bestman Amy",
+   "Cook Rebecca Junor",
+   "Davies Emma",
+   "Ryan Sarah T",
+   "Jeong Sarah",
+   "et al."
+  ],
+  "journal": "Health promotion journal of Australia : official journal of Australian Association of Health Promotion Professionals",
+  "doi": "10.1002/hpja.70292",
+  "pmid": "43122588",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43122588/",
+  "pubdate": "2027-01",
+  "date": "2026-12-03",
+  "tags": [
+   "scraped",
+   "pubmed"
+  ],
+  "confidence": "medium",
+  "landmark": false,
+  "citations": null,
+  "rcr": null,
+  "nihPercentile": null,
+  "abstract": "**ISSUE ADDRESSED:** First Bite was an 8-week, multicomponent intervention designed to increase vegetable consumption in children aged 3-5 years attending Early Childhood Education and Care (ECEC) services in socio-economically disadvantaged communities in New South Wales (NSW).\n\n**METHODS:** A realist mixed methods process evaluation, guided by the United Kingdom, Medical Research Council (MRC) framework, was undertaken. Quantitative data from educator implementation logs identifying fidelity and director time-cost outcomes were integrated with categorical and qualitative survey and interview responses. Implementation dose, fidelity, reach, adaptations, mechanisms of impact and contextual factors influencing delivery were examined via thematic analysis of surveys and interviews.\n\n**RESULTS:** Implementation fidelity varied across services with half achieving high-fidelity delivery. Mechanisms supporting implementation included resource provision, educator training and staff engagement, curriculum alignment with the Early Years Learning Framework (EYLF). Barriers included time constraints, staffing capacity, competing curriculum demands and variable staff food knowledge. The intervention increased educator confidence, vegetable-focused experiential learning, nutrition-related communication with families and changes to ECEC programming. Unanticipated outcomes included service policy changes, community vegetable-sharing initiatives and increased recognition of cultural influences on vegetable preparation and role modelling. Improvements in lunchbox practices were generally constrained by broader socio-economic and household factors.\n\n**CONCLUSIONS:** The evaluation of First Bite found that the programme was acceptable and feasible for integration into routine ECEC practice for the services reviewed. These findings support the continued refinement and broader implementation of the intervention, with future research directed towards optimising implementation strategies and assessing its effectiveness in real-world settings.\n\n**SO WHAT:** Implementation support is critical for intervention fidelity, sustainability and scale-up in ECEC settings. These findings inform strategies to strengthen nutrition promotion and improve population health impact.\n\n**TRIAL REGISTRATION:** Australian New Zealand Clinical Trials Registry (ANZCTR): 12624000249550 (14/03/2024).",
+  "whyMustRead": "",
+  "summary": "",
+  "clinicalImpact": "",
+  "myIdeas": ""
+ },
+ {
+  "id": "paper-2026-1019",
+  "topic": "Pathology",
+  "subtopic": "",
+  "title": "Pediatric Meningiomas: Clinicopathological Spectrum, Long-Term Outcomes, and Recurrence Predictors",
+  "authors": [
+   "Joseph Jeena",
+   "Ganesh Swaminathan",
+   "Raju Krishnaprabhu"
+  ],
+  "journal": "Pediatric neurosurgery",
+  "doi": "10.1159/000551876",
+  "pmid": "43130389",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43130389/",
+  "pubdate": "2026-12-01",
+  "date": "2026-12-03",
+  "tags": [
+   "scraped",
+   "pubmed"
+  ],
+  "confidence": "medium",
+  "landmark": false,
+  "citations": null,
+  "rcr": null,
+  "nihPercentile": null,
+  "abstract": "**INTRODUCTION:** Pediatric meningiomas are rare tumors with clinical and biological features distinct from adult meningiomas. This study reviews 20-year experience of managing pediatric meningiomas at a tertiary referral center, focusing on their clinical characteristics, pathological features, treatment outcomes, and prognostic factors.\n\n**METHODS:** A retrospective analysis of 47 pediatric patients (<18 years) diagnosed with meningiomas between January 2005 and December 2024 was performed. Data on demographics, clinical presentation, radiological features, tumor location, histopathology, extent of resection, adjuvant therapy, and outcomes were collected. Recurrence rate and event-free survival were analyzed using Kaplan-Meier estimates, and predictors of recurrence were assessed with univariate and multivariate analyses.\n\n**RESULTS:** Pediatric cases accounted for 3.9% of all meningiomas treated during the study period (47/1,194). The median age was 13 years (IQR, 10-15), with a slight female predominance (55.3%). Neurofibromatosis was present in 21% of patients. Most tumors were supratentorial (76.6%), and 19% were intraventricular. The mean tumor volume in the series was 61.4 ± 75.2 cm3. High-grade meningiomas (WHO grade II and III) comprised 61.7% of cases. Gross total resection was achieved in 82.9%, and 53.2% received adjuvant radiotherapy. At a median follow-up of 41 months (IQR, 20-74 months), recurrence occurred in 21.3% of patients. On multivariate analysis, higher MIB-1 labeling index and longer follow-up duration were independent predictors of recurrence.\n\n**CONCLUSION:** Pediatric meningiomas, though rare, often display aggressive histopathology and a high risk of recurrence despite gross total resection. Multivariate analysis identified the MIB-1 labeling index and longer follow-up duration as independent predictors of recurrence, highlighting the importance of proliferative activity and extended surveillance in long-term disease control. These findings underscore the importance of biomarker-driven risk stratification and ongoing post-treatment monitoring in pediatric meningioma management.",
+  "whyMustRead": "",
+  "summary": "",
+  "clinicalImpact": "",
+  "myIdeas": ""
+ },
+ {
+  "id": "paper-2026-1018",
+  "topic": "Cardiology",
+  "subtopic": "",
+  "title": "Temporal Trends in Mortality and Causes of Death in Heart Failure Clinical Trials: A Systematic Review and Meta-Regression Analysis",
+  "authors": [
+   "Kim Joon-Seok",
+   "Kim Dong-Woo",
+   "Park Sun-Kyeong",
+   "Kim Eui-Soon",
+   "Lee So-Young",
+   "Jung Mi-Hyang",
+   "Kim Jin-Jin",
+   "Youn Jong-Chan",
+   "et al."
+  ],
+  "journal": "JACC. Heart failure",
+  "doi": "10.1016/j.jchf.2026.103504",
+  "pmid": "43130531",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43130531/",
+  "pubdate": "2026-12-01",
+  "date": "2026-12-03",
+  "tags": [
+   "scraped",
+   "pubmed"
+  ],
+  "confidence": "medium",
+  "landmark": false,
+  "citations": null,
+  "rcr": null,
+  "nihPercentile": null,
+  "abstract": "**BACKGROUND:** Changes over time in demographics, comorbidity burden, and therapy may affect outcomes in heart failure (HF) clinical trials.\n\n**OBJECTIVES:** This study aims to evaluate temporal trends in mortality, hospitalizations, and causes of death among patients enrolled in clinical trials of heart failure with preserved ejection fraction (HFpEF) and heart failure with reduced ejection fraction (HFrEF).\n\n**METHODS:** A systematic review of randomized trials that enrolled patients with HF that reported all-cause death, cardiovascular death, noncardiovascular death, sudden cardiac death, and hospitalization for heart failure (HHF) was conducted. Data extraction and quality assessment were performed using a risk-of-bias tool. Weighted multivariable meta-regression analyses were used to evaluate trends in these outcomes.\n\n**RESULTS:** A total of 23 trials (7 HFpEF and 16 HFrEF) comprising 97,113 patients, 19,236 all-cause deaths, and 14,208 cardiovascular deaths were included. Among patients with HFrEF, all-cause mortality declined significantly over time (-1.07 events per 100 patient-years per decade; P < 0.001), primarily driven by a reduction in cardiovascular mortality (-1.14 per decade; P < 0.001), whereas noncardiovascular mortality remained stable (+0.06 per decade; P = 0.687). In contrast, among patients with HFpEF, all-cause mortality increased significantly over time (+0.92 per decade; P < 0.001). Cardiovascular mortality remained unchanged (-0.05 per decade; P = 0.701), whereas noncardiovascular mortality increased significantly (+0.97 per decade; P < 0.001).\n\n**CONCLUSIONS:** Temporal trends demonstrate improving survival in HFrEF trials along with reductions in cardiovascular mortality, contrasted with worsening outcomes in HFpEF trials accompanied by rising noncardiovascular mortality. These findings highlight the increasing importance of noncardiovascular comorbidity in HF and the need for multidisciplinary strategies in clinical care and future research. (Temporal Trends of Clinical Outcomes Among Heart Failure Patients Participating in a Randomized Clinical Trial; CRD42024543151).",
+  "whyMustRead": "",
+  "summary": "",
+  "clinicalImpact": "",
+  "myIdeas": ""
+ },
+ {
   "id": "paper-2026-1017",
   "topic": "Pediatrics",
   "subtopic": "",
