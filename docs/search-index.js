@@ -5,13 +5,13 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4589,
+  "total": 4590,
   "byType": {
+   "concept": 275,
    "kmle": 2064,
    "imaging": 902,
    "usmle": 312,
    "paper": 1020,
-   "concept": 274,
    "ailab": 14,
    "basic": 3
   },
@@ -29,7 +29,7 @@ window.MEDKOS_INDEX = {
    "Orthopedics": 143,
    "Endocrinology": 142,
    "Hematology-Oncology": 138,
-   "General Surgery": 135,
+   "General Surgery": 136,
    "Dermatology": 133,
    "Gastroenterology": 133,
    "Ophthalmology": 133,
@@ -82,13 +82,27 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
+   "medium": 1326,
    "high": 3260,
-   "medium": 1325,
    "low": 4
   },
   "tagCount": 5189
  },
  "docs": [
+  {
+   "id": "cn.gs.abdominal-aortic-aneurysm.repair-threshold",
+   "type": "concept",
+   "unit": "",
+   "topic": "General Surgery",
+   "subtopic": "",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-12-05",
+   "path": "content/concepts/general-surgery/cn.gs.abdominal-aortic-aneurysm.repair-threshold.md",
+   "snippet": "판단 — 왜 지름·성별·증상이 처치를 정하나 복구 적응은 파열 위험이 수술 위험을 넘는 지점 이다. 5년 파열 위험은 5 cm 미만 1~2 %, 5 cm 초과 20~40 %이고 선택 수술 사망률은 1~2 %다 [[harrison 22: 291장 p.2168]] [[harrison 22: 291장 p.2169]]. 5.5 cm 미만 무작위 시험에서 즉시 복구와 초음파 추적의 장기(8년 넘게) 사망률이 같았다 — 그래서 문턱 아래",
+   "text": "General Surgery 판단 — 왜 지름·성별·증상이 처치를 정하나 복구 적응은 파열 위험이 수술 위험을 넘는 지점 이다. 5년 파열 위험은 5 cm 미만 1~2 %, 5 cm 초과 20~40 %이고 선택 수술 사망률은 1~2 %다 [[harrison 22: 291장 p.2168]] [[harrison 22: 291장 p.2169]]. 5.5 cm 미만 무작위 시험에서 즉시 복구와 초음파 추적의 장기(8년 넘게) 사망률이 같았다 — 그래서 문턱 아래 무증상은 추적이다 [[harrison 22: 291장 p.2168]]. 여자는 더 작은 지름에서 터지므로 문턱이 5.0 cm 다 [[harrison 22: 291장 p.2168]]. 통증이 있거나 빠르게 커지면 지름을 따지지 않는다 — 통증은 흔히 파열의 전조이고, 통증 + 저혈압은 파열이라 응급 복구다 [[harrison 22: 291장 p.2168]]. 기전 — 벽이 약해져 커지고 터진다 대동맥 벽의 엘라스틴(elastin) · 콜라겐이 염증 · 단백분해효소로 깎여 늘어난다. 4 cm 넘는 복부대동맥류의 90 % 이상이 죽상경화와 관련되고 대부분 신동맥 아래에 있다 [[harrison 22: 291장 p.2167]]. 나이 · 남자 · 흡연 · 고혈압 · 고콜레스테롤이 위험인자이고, 흡연이 가장 강한 교정 가능 인자다 [[harrison 22: 291장 p.2165]] [[harrison 22: 291장 p.2167]]. 가르는 소견 — 증상과 지름 재기 대개 증상이 없다 — 진찰의 박동성 · 팽창성 · 압통 없는 종괴나 다른 이유로 찍은 영상에서 발견된다. 커지면 배 · 허리 · 음낭 통증이 생길 수 있다 [[harrison 22: 291장 p.2168]]. 지름은 복부 초음파로 재고 추적한다. 복부 X선은 약 25 % 가 석회화가 없어 놓치고, 대동맥조영은 벽 혈전 때문에 지름을 작게 잰다. 시술 계획은 조영 CT · MRI 로 한다 [[harrison 22: 291장 p.2168]]. 선택 — 지름·증상으로 가르는 처치 선택적 복구는 개복 인조혈관 치환 또는 혈관내 스텐트그라프트(endovascular aneurysm repair, EVAR)다. 혈관내 복구는 단기 합병증이 적지만 장기 사망률은 개복과 비슷하고, 누출 · 재확장을 보려고 CT · MR 추적을 오래 한다 [[harrison 22: 291장 p.2169]]. 수술 전 관상동맥질환 · 심부전 · 폐질환 · 당뇨 · 고령이 위험을 높이므로 심장 · 전신 평가를 먼저 한다 [[harrison 22: 291장 p.2169]]. 약물: 스타틴 · 아스피린 · 혈압 <130/80 mmHg 는 동반 죽상경화의 심혈관 사건을 줄이려는 것이고, 베타차단제 · 레닌 안지오텐신 억제제는 동맥류 성장을 늦추지 못했다 [[harrison 22: 291장 p.2168]]. 권고와 예외 파열 뒤 응급 수술의 사망률은 45~50 % 이고, 혈관내 복구는 파열에서도 대안이며 사망률이 더 낮을 수 있다 [[harrison 22: 291장 p.2169]]. 선별(AHA/ACC, 해리슨 인용): 흡연한 적 있는 65세 이상 남자는 초음파 선별을 권하고, 같은 조건의 여자는 고려할 만하며, 형제 · 자녀가 복부대동맥류인 65세 이상 남녀도 선별한다 [[harrison 22: 291장 p.2168]]. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 291장 p.2165~2169)"
+  },
   {
    "id": "kmle-2026-2101",
    "type": "kmle",

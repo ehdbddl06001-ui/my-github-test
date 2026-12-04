@@ -4,7 +4,7 @@ type: concept
 topic: Obstetrics & Gynecology
 see_also: [Infectious Disease]
 date: 2026-11-20
-updated: 2026-11-22
+updated: 2026-12-05
 version: 3
 outline: gyn.infection   # 기본틀 슬롯(content/outline/subjects.yaml) — 산부인과 손 슬롯 「생식기 감염과 성매개감염」
 confidence: medium
@@ -67,6 +67,7 @@ criteria:
     source: cdc-sti-2021
     basis: current
     exams: [kmle, usmle]
+kr_diffs_skip: [diff.id.sti.gonorrhea-ceftriaxone-dose, diff.id.sti.chlamydia-ngu-first-line, diff.id.sti.mycoplasma-genitalium-regimen, diff.id.sti.chancroid-ciprofloxacin, diff.id.sti.genital-ulcer-empiric, diff.id.sti.pid-outpatient-regimen, diff.id.sti.chlamydia-screening, diff.id.sti.hiv-screening, diff.id.sti.partner-management-ept]   # 질염 셋(세균질증·칸디다·트리코모나스)과 무관 — 임균·클라미디아·궤양·PID·선별·EPT 항목
 sources:
   - id: cdc-sti-2021
     org: "CDC (Workowski KA, Bachmann LH, Chan PA, et al.)"

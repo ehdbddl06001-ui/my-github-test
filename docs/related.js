@@ -532,6 +532,13 @@ window.MEDKOS_RELATED = {
     "term": "crohn disease"
    }
   ],
+  "cn.gs.abdominal-aortic-aneurysm.repair-threshold": [
+   {
+    "id": "paper-2026-0676",
+    "how": "t",
+    "term": "abdominal aortic aneurysm"
+   }
+  ],
   "cn.gs.acute-cholecystitis.grade2-early-lc": [
    {
     "id": "paper-2026-0174",
@@ -1666,6 +1673,14 @@ window.MEDKOS_RELATED = {
     "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
    ]
   },
+  "paper-2026-0676": {
+   "t": "Simultaneous Versus Staged Surgery for Concomitant Abdominal Aortic Aneurysm and Gastrointestinal Malignancy: A Systematic Review With Meta-Analysis",
+   "j": "Journal of endovascular therapy : an official journal of the International Society of Endovascular Specialists",
+   "d": "2026-09-27",
+   "c": [
+    "cn.gs.abdominal-aortic-aneurysm.repair-threshold"
+   ]
+  },
   "paper-2026-0678": {
    "t": "Carbapenemase-producing Kluyvera spp.: epidemiology of an evolving species",
    "j": "The Journal of infectious diseases",
@@ -2184,6 +2199,7 @@ window.MEDKOS_RELATED = {
   "cn.ent.adult-neck-mass.malignancy-workup": "성인 목덩이 — 악성 위험이면 영상·세침흡인 먼저",
   "cn.ent.hearing-loss.conductive-vs-sensorineural": "난청 — 음차·청력검사로 전음성과 감각신경성 가르기",
   "cn.gi.crohn-disease.distribution-histology-diagnosis": "크론병 — 분포·깊이·육아종으로 궤양성대장염과 가르기",
+  "cn.gs.abdominal-aortic-aneurysm.repair-threshold": "복부대동맥류 — 무증상은 지름·성별, 증상은 크기 무관",
   "cn.gs.acute-cholecystitis.grade2-early-lc": "급성 담석 담낭염 — 등급과 수술 위험이 처치를 정한다",
   "cn.gs.acute-pancreatitis.biliary-etiology-ultrasound": "급성 췌장염 — 원인 찾기의 첫 영상은 복부 초음파",
   "cn.heme.apl.immediate-atra": "급성 전골수구 백혈병 — 의심되면 확진 전 ATRA",
