@@ -4,8 +4,8 @@ type: concept
 topic: Cardiology
 see_also: [cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis, cn.cardio.nyha-class.functional-assessment]
 date: 2026-11-18
-updated: 2026-11-18
-version: 1
+updated: 2026-12-04
+version: 2
 outline: h258            # 기본틀 슬롯 — 해리슨 22판 265장 Heart Failure: Management
 confidence: high
 review_status: unreviewed
@@ -71,6 +71,17 @@ sources:
     checked_at: 2026-11-18
     checked: "드라이브 22판 장별 문서 H22_265 본문 대조 — 급성 악화 유발 약(NSAID·티아졸리딘디온·TNF 억제제 등, p.1990), HFrEF 치료의 기둥(RAAS 차단·ARNI·β차단제·SGLT2 억제제, p.1992), 그림 265-3 사망률 단계(ACEI/ARB→β차단제→MRA→ARNI→SGLT2i, 이바브라딘·베리시구앗은 입원만, p.1993), ACEI 사망 23 %·사망+입원 35 % 감소·β차단제 추가 35 %·ARB 는 기침·혈관부종 대체·계열 효과 vs β차단제 3종 한정·CIBIS III 순서 무관·고용량 우위·2주마다 증량·MRA NYHA II–IV·RALES·에플레레논 항안드로젠 없음·ACEI+ARB+MRA 병용 비권장·하이드랄라진/질산염(RAAS 불내성·A-HeFT, p.1994), PARADIGM-HF 20 %·16 %·고칼륨·신기능 악화 적음·저혈압 많음·혈관부종 병력 금기·36시간 간격·이바브라딘 SHIFT·표 265-2 시작/목표 용량(p.1995), 이바브라딘 적응(동리듬·HR>70)·DAPA-HF 26 %·EMPEROR-Reduced 25 %·당뇨 무관·SGLT2i 기본 약·베리시구앗 VICTORIA 10 %(p.1996), 디곡신 DIG(입원 감소·사망 무관·여성 위해)·고리 이뇨제 생존 근거 없음·암로디핀 안전·베라파밀/딜티아젬 피함(p.1996–1997)"
     verified: text
+  - id: kr-kshf-hf-2022
+    org: "대한심부전학회 (KSHF)"
+    title: "2022 심부전 진료지침 전면개정판 — Part 2 치료 · Part 3 동반질환"
+    kind: guideline
+    year: 2022
+    citation: "Korean Circ J 2023;53:217-238 (Part 2) · 2023;53:425-451 (Part 3)"
+    doi: "10.4070/kcj.2023.0047"
+    pmid: "37161681"
+    checked_at: 2026-12-04
+    checked: "kr_vs_harrison diff.cardio.heart-failure.arni-first-line · improved-ef-terminology · iron-deficiency 의 원문 대조(Part 2 p.218-220 · Part 3 p.437)에서 옮김 — 이 실행에서 PDF 를 다시 열지 않음"
+    verified: citation
 diagram:
   title: "HFrEF 약물치료 — 기본 약을 먼저"
   nodes:
@@ -102,6 +113,11 @@ diagram_notes:
   - "β차단제는 카르베딜롤·비소프롤롤·메토프롤롤 숙시네이트만. ACE 억제제와 β차단제의 시작 순서는 결과에 차이가 없다(CIBIS III)."
   - "혈관부종 병력이면 ARNI 는 금기다 — ARB 는 ACE 억제제를 기침·혈관부종으로 못 쓸 때의 대안이다. RAAS 차단을 못 쓰면(신기능 저하·고칼륨) 하이드랄라진+질산이소소르비드."
   - "추가 약: 이바브라딘(동리듬·HR > 70), 디곡신(후순위), 아프리카계 미국인은 하이드랄라진+질산이소소르비드 추가. 베라파밀·딜티아젬·NSAID 는 피한다."
+kr_diffs: [diff.cardio.heart-failure.arni-first-line, diff.cardio.heart-failure.iron-deficiency, diff.cardio.heart-failure.improved-ef-terminology]
+kr_diffs_skip: [diff.cardio.heart-failure.natriuretic-peptide-cutoffs, diff.cardio.heart-failure.np-guided-titration, diff.cardio.heart-failure.hfpef-diagnostic-score, diff.cardio.heart-failure.hfmref-hfpef-treatment, diff.cardio.heart-failure.icd-primary-prevention, diff.cardio.heart-failure.crt-qrs-criteria]
+exam_points:
+  kmle: "약으로 LVEF 가 40 % 넘게 좋아진 HFrEF 는 「개선된 HFrEF」 — 기본 약을 계속한다(Class I), 끊는 보기는 오답 [[kr-kshf-hf-2022: Part 2 p.218]]."
+  usmle: "HF with recovered/improved EF — 증상이 없어져도 질병 조절 약을 끊으면 최대 절반이 6개월 안에 재발하므로 계속한다 [[harrison-22: 264장 p.1977]]."
 figures_none: "약 선택은 박출률·증상·칼륨·신기능·혈관부종 병력으로 가린다 — 영상 소견이 시험 단서가 아니다"
 checks:
   - q: "LVEF 30 % 심부전 환자의 생존을 늘리지 않는 약은? (카르베딜롤 · 스피로노락톤 · 다파글리플로진 · 푸로세미드 · 사쿠비트릴-발사르탄)"
@@ -134,4 +150,5 @@ checks:
 - 디곡신은 낮은 용량이면 충분하고, 높은 농도면 줄이지만 낮은 농도라고 올리지 않는다 [[harrison-22: 265장 p.1996]].
 
 ## 시험 쟁점 — 충돌·맥락·새 근거
-- 해당 없음(대조: 해리슨 22판 265장 p.1990~1997)
+- **Z1 맥락 · 첫 RAAS 차단제** — 시험 기준: ARNI 가 ACE 억제제보다 앞선 1차 약이고, ARNI 를 못 쓰면 ACE 억제제, 둘 다 못 쓰면 ARB(Class I). 급성 악화로 입원한 신규 진단 · ACE 억제제/ARB 미사용 환자도 ARNI 로 시작할 수 있다 [[kr-kshf-hf-2022: Part 2 p.219-220]] / 다른 기준: 해리슨은 ACE 억제제 · ARB 를 견디는 증상성 HFrEF 를 ARNI 로 바꾸라고 하고, 처음부터 ARNI 는 혈압이 충분하면 「적절할 수 있다」 [[harrison-22: 265장 p.1995]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 는 처음부터 ARNI, USMLE 는 ACE 억제제 · ARB 에서 ARNI 로 교체(36시간 휴약)를 정답으로 본다.
+- **Z2 맥락 · 철 결핍** — 시험 기준: ferritin < 100 ng/mL, 또는 100~299 ng/mL 이면서 TSAT < 20 % 면 철 결핍. 정맥 철분(ferric carboxymaltose) Class IIa, 조혈 자극제는 권하지 않는다(Class III) [[kr-kshf-hf-2022: Part 3 p.437]] / 다른 기준: 해리슨도 같은 정의(CONFIRM-HF)지만 정맥 철분의 이득은 증상 · 기능, 아마도 입원 감소에 한정되고 HEART-FID 는 1차 결과 이득이 없었다. 경구 철분은 효과 없다 [[harrison-22: 265장 p.1998]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE · USMLE 모두 경구가 아닌 정맥 철분 — 사망 감소를 근거로 들지 않는다.

@@ -4,8 +4,8 @@ type: concept
 topic: Preventive Medicine
 see_also: [Infectious Disease]
 date: 2026-11-20
-updated: 2026-11-20
-version: 1
+updated: 2026-12-04
+version: 2
 outline: prev.infection-control   # 기본틀 슬롯(content/outline/subjects.yaml) — 예방의학 손 슬롯 「감염병 관리와 역학조사」
 confidence: medium
 review_status: unreviewed
@@ -107,6 +107,25 @@ sources:
     checked_at: 2026-11-20
     checked: "PMC7236739 전문(PubMed MCP)을 처음부터 끝까지 읽음 — 집단면역 = 면역자가 충분할 때 감수성자가 받는 간접 보호, R0 정의(완전 감수성 집단에서 1명이 만드는 평균 2차 감염), 임계값 1 − 1/R0(R0 4 → 0.75, R0 3 → 약 67 %), Re·Rt 정의와 예방접종 목표(Re < 1), 가정(고른 섞임·감염 차단 면역), R0 는 병원체와 집단에 따라 다르다, 면역이 감염 전파를 막아야 한다, 면역 약화(백일해·로타바이러스)·감수성자 집단에서 국소 유행. 서지(권 52 · 5호 · 737–741)는 PubMed 메타데이터로 확인"
     verified: text
+  - id: kr-kdca-nip-notifiable-2026
+    org: "질병관리청 (KDCA) · 대한감염학회 (KSID)"
+    title: "질병관리청 국가예방접종(2025~2026) · 성인예방접종 권고안 · 법정감염병 1~4급 분류"
+    kind: guideline
+    year: 2026
+    citation: "2026 국가예방접종 지침(의료기관용, 10.2 수정본) · 2026 법정감염병 진단·신고 기준(질병관리청)"
+    url: "https://kdca.go.kr"
+    checked_at: 2026-12-04
+    checked: "kr_vs_harrison diff.prev.notifiable.classes-deadlines · diff.prev.notifiable.vpd-class-measles-pertussis-hib 의 원문 대조(2026 법정감염병 진단·신고 기준 p.3-4, p.9, p.17-18)에서 옮김 — 이 실행에서 PDF 를 다시 열지 않음"
+    verified: citation
+  - id: harrison-22
+    org: "McGraw Hill"
+    title: "Harrison's Principles of Internal Medicine, 22nd ed. — Chapter 129: Immunization Principles and Vaccine Use"
+    kind: textbook
+    year: 2025
+    citation: "Harrison's Principles of Internal Medicine, 22e. 129장 p.1003"
+    checked_at: 2026-12-04
+    checked: "kr_vs_harrison diff.prev.notifiable.* 의 해리슨 원문 인용(129장 p.1003 PUBLIC HEALTH REPORTING — 홍역·백일해·Hib 침습 질환은 nationally notifiable, case definition 에 따라 local/state 보건당국에 보고, 등급·기한 체계 서술 없음)에서 옮김 — 이 실행에서 문서를 다시 열지 않음"
+    verified: citation
 diagram:
   title: "집단 발병 — 유행 확인에서 관리까지"
   nodes:
@@ -141,6 +160,11 @@ checks:
     a: "사람 간 전파(propagated) — 세대마다 잠복기만큼 늦게 다음 환자가 생긴다."
   - q: "R0 가 4 인 병원체의 집단면역 임계값은?"
     a: "1 − 1/4 = 0.75, 즉 집단의 75 %가 면역이어야 지속 전파가 끊긴다(고른 섞임·감염 차단 면역 가정)."
+kr_diffs: [diff.prev.notifiable.classes-deadlines, diff.prev.notifiable.vpd-class-measles-pertussis-hib]
+kr_diffs_skip: [diff.prev.vaccine.bcg-at-birth, diff.prev.vaccine.japanese-encephalitis, diff.prev.vaccine.influenza-trivalent, diff.prev.vaccine.influenza-target-groups, diff.prev.vaccine.influenza-egg-allergy, diff.prev.vaccine.covid19-target, diff.prev.vaccine.adult-pneumococcal, diff.prev.vaccine.zoster, diff.prev.vaccine.hpv-age-doses, diff.prev.vaccine.hpv-pregnancy-category]
+exam_points:
+  kmle: "홍역 · 백일해 · b형헤모필루스인플루엔자 · 수두 · 유행성이하선염 · 풍진 · 폴리오는 제2급(24시간 이내, 의사환자도 신고), 파상풍 · B형간염 · 일본뇌염은 제3급 [[kr-kdca-nip-notifiable-2026: 법정감염병 신고 기준 p.4, p.9]]."
+  usmle: "measles · pertussis · invasive Hib disease are nationally notifiable — report to the local or state health department by case definition [[harrison-22: 129장 p.1003]]."
 figures_none: "유행 곡선은 개념 도식이고 실제 영상 소견이 시험 단서가 아니다"
 ---
 
@@ -167,7 +191,8 @@ figures_none: "유행 곡선은 개념 도식이고 실제 영상 소견이 시�
 ## 권고와 예외
 - 검사실·환경 조사는 역학적 결론을 확인하고 왜 일어났는지를 설명한다 — 역학 분석을 대신하지 않는다 [[cdc-poe-l6: Step 8 Evaluate hypotheses epidemiologically]].
 - 집단면역이 실제로 생기려면 면역이 질병뿐 아니라 **전파**를 막아야 한다. 무증상 감염자가 전파하는 병원체는 임상 소견으로 면역 정도를 가늠하기 어렵다 [[randolph-2020: Establishing Herd Immunity within Populations]].
-- 한국 「감염병의 예방 및 관리에 관한 법률」의 신고·역학조사 절차와 질병관리청 지침은 대조하지 않았다(검토 항목). 백신 효과를 반영한 접종 목표율 공식도 읽은 출처에 없어 싣지 않았다.
+- 신고 등급 · 기한은 「시험 쟁점」 Z2. 국내 역학조사 절차와 백신 효과를 반영한 접종 목표율 공식은 대조하지 않았다(검토 항목).
 
 ## 시험 쟁점 — 충돌·맥락·새 근거
 - **Z1 맥락 · 조사 단계의 순서** — 시험 기준: CDC 표 6.2 는 현장 준비 → 유행 확인 → 진단 확인 → 환자 정의 → … 순이다 [[cdc-poe-l6: Step 2 Establish the existence of an outbreak]] / 다른 기준: 같은 자료가 처음 세 단계(준비·유행 확인·진단 확인)의 순서는 매우 가변적이라고 쓴다 [[cdc-poe-l6: Table 6.2 순서 설명]]. 국내 교과서의 단계 이름·순서는 대조하지 않았다 / 왜 다른가: 단계는 개념상의 순서이고 실제로는 동시에 진행한다 / 시험에서는: 보기 중 「유행 확인(기대치와 비교)」이 「진단 확인」과 함께 나오면 둘 다 초기 단계다 — 문항이 「가장 먼저」를 물으면 국내 교과서 순서를 확인해야 한다(검토 항목). 「관리는 분석이 끝난 뒤」는 KMLE·USMLE 모두 오답으로 본다.
+- **Z2 맥락 · 신고 — 등급과 기한** — 시험 기준: 법정감염병은 제1급 즉시(신고서 전에 유선 등으로 먼저 알림) · 제2급 24시간 이내 · 제3급 24시간 이내 · 제4급(표본감시) 7일 이내 신고 [[kr-kdca-nip-notifiable-2026: 법정감염병 신고 기준 p.3-4, p.17-18]] / 다른 기준: 해리슨은 nationally notifiable disease 를 case definition 에 따라 지역 · 주 보건당국에 보고하라고만 하고 등급 · 기한 체계는 서술하지 않는다 [[harrison-22: 129장 p.1003]] / 왜 다른가: 신고 체계는 나라의 법이 정한다(미국은 주 · 시의 신고 요건) / 시험에서는: KMLE 는 등급별 신고 기한(1급 즉시 · 2 · 3급 24시간 · 4급 7일)을 묻고, USMLE 는 「지역 · 주 보건당국에 보고」 원칙만 적용한다.

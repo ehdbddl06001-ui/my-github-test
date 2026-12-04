@@ -18939,10 +18939,10 @@ window.MEDKOS_CONCEPTS = {
    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis",
    "cn.cardio.nyha-class.functional-assessment"
   ],
-  "version": 1,
-  "updated": "2026-11-18",
+  "version": 2,
+  "updated": "2026-12-04",
   "reviewStatus": "unreviewed",
-  "hash": "3f922b0d588a846f",
+  "hash": "b878893afacd2d07",
   "summary": [
    "결론: HFrEF 의 기본 약은 RAAS 차단(ACE 억제제·ARB 또는 ARNI)·검증된 β차단제·MRA·SGLT2 억제제다 [[harrison-22: 265장 p.1992, p.1996]]",
    "시험 단서: LVEF ≤ 40 % + 「예후·사망률을 낮추는 약은?」 → 이 넷. 「증상을 바로 푸는 약은?」 → 고리 이뇨제(loop diuretic).",
@@ -19035,9 +19035,30 @@ window.MEDKOS_CONCEPTS = {
    }
   ],
   "issues": {
-   "none": true,
-   "ref": "대조: 해리슨 22판 265장 p.1990~1997",
-   "items": []
+   "none": false,
+   "ref": "",
+   "items": [
+    {
+     "id": "Z1",
+     "kind": "맥락",
+     "title": "첫 RAAS 차단제",
+     "exam": "ARNI 가 ACE 억제제보다 앞선 1차 약이고, ARNI 를 못 쓰면 ACE 억제제, 둘 다 못 쓰면 ARB(Class I). 급성 악화로 입원한 신규 진단 · ACE 억제제/ARB 미사용 환자도 ARNI 로 시작할 수 있다 <sup>[2† Part 2 p.219-220]</sup>",
+     "other": "해리슨은 ACE 억제제 · ARB 를 견디는 증상성 HFrEF 를 ARNI 로 바꾸라고 하고, 처음부터 ARNI 는 혈압이 충분하면 「적절할 수 있다」 <sup>[1 265장 p.1995]</sup>",
+     "why": "대조 파일에 적힌 까닭 없음",
+     "onexam": "KMLE 는 처음부터 ARNI, USMLE 는 ACE 억제제 · ARB 에서 ARNI 로 교체(36시간 휴약)를 정답으로 본다.",
+     "body": ""
+    },
+    {
+     "id": "Z2",
+     "kind": "맥락",
+     "title": "철 결핍",
+     "exam": "ferritin &lt; 100 ng/mL, 또는 100~299 ng/mL 이면서 TSAT &lt; 20 % 면 철 결핍. 정맥 철분(ferric carboxymaltose) Class IIa, 조혈 자극제는 권하지 않는다(Class III) <sup>[2† Part 3 p.437]</sup>",
+     "other": "해리슨도 같은 정의(CONFIRM-HF)지만 정맥 철분의 이득은 증상 · 기능, 아마도 입원 감소에 한정되고 HEART-FID 는 1차 결과 이득이 없었다. 경구 철분은 효과 없다 <sup>[1 265장 p.1998]</sup>",
+     "why": "대조 파일에 적힌 까닭 없음",
+     "onexam": "KMLE · USMLE 모두 경구가 아닌 정맥 철분 — 사망 감소를 근거로 들지 않는다.",
+     "body": ""
+    }
+   ]
   },
   "layer": "clinical",
   "discipline": "",
@@ -19058,7 +19079,10 @@ window.MEDKOS_CONCEPTS = {
     "kind": "치료"
    }
   ],
-  "examPoints": {},
+  "examPoints": {
+   "kmle": "약으로 LVEF 가 40 % 넘게 좋아진 HFrEF 는 「개선된 HFrEF」 — 기본 약을 계속한다(Class I), 끊는 보기는 오답 <sup>[2† Part 2 p.218]</sup>.",
+   "usmle": "HF with recovered/improved EF — 증상이 없어져도 질병 조절 약을 끊으면 최대 절반이 6개월 안에 재발하므로 계속한다 <sup>[1 264장 p.1977]</sup>."
+  },
   "checklists": [],
   "sections": [
    {
@@ -19088,7 +19112,7 @@ window.MEDKOS_CONCEPTS = {
    {
     "title": "시험 쟁점 — 충돌·맥락·새 근거",
     "deep": false,
-    "html": "<ul>\n<li>해당 없음(대조: 해리슨 22판 265장 p.1990~1997)</li>\n</ul>",
+    "html": "<ul>\n<li><strong>Z1 맥락 · 첫 RAAS 차단제</strong> — 시험 기준: ARNI 가 ACE 억제제보다 앞선 1차 약이고, ARNI 를 못 쓰면 ACE 억제제, 둘 다 못 쓰면 ARB(Class I). 급성 악화로 입원한 신규 진단 · ACE 억제제/ARB 미사용 환자도 ARNI 로 시작할 수 있다 <sup>[2† Part 2 p.219-220]</sup> / 다른 기준: 해리슨은 ACE 억제제 · ARB 를 견디는 증상성 HFrEF 를 ARNI 로 바꾸라고 하고, 처음부터 ARNI 는 혈압이 충분하면 「적절할 수 있다」 <sup>[1 265장 p.1995]</sup> / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 는 처음부터 ARNI, USMLE 는 ACE 억제제 · ARB 에서 ARNI 로 교체(36시간 휴약)를 정답으로 본다.</li>\n<li><strong>Z2 맥락 · 철 결핍</strong> — 시험 기준: ferritin &lt; 100 ng/mL, 또는 100~299 ng/mL 이면서 TSAT &lt; 20 % 면 철 결핍. 정맥 철분(ferric carboxymaltose) Class IIa, 조혈 자극제는 권하지 않는다(Class III) <sup>[2† Part 3 p.437]</sup> / 다른 기준: 해리슨도 같은 정의(CONFIRM-HF)지만 정맥 철분의 이득은 증상 · 기능, 아마도 입원 감소에 한정되고 HEART-FID 는 1차 결과 이득이 없었다. 경구 철분은 효과 없다 <sup>[1 265장 p.1998]</sup> / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE · USMLE 모두 경구가 아닌 정맥 철분 — 사망 감소를 근거로 들지 않는다.</li>\n</ul>",
     "issue": true
    }
   ],
@@ -19213,6 +19237,20 @@ window.MEDKOS_CONCEPTS = {
     "year": "2025",
     "checkedAt": "2026-11-18",
     "url": ""
+   },
+   {
+    "id": "kr-kshf-hf-2022",
+    "org": "대한심부전학회 (KSHF)",
+    "title": "2022 심부전 진료지침 전면개정판 — Part 2 치료 · Part 3 동반질환",
+    "kind": "guideline",
+    "citation": "Korean Circ J 2023;53:217-238 (Part 2) · 2023;53:425-451 (Part 3)",
+    "checked": "kr_vs_harrison diff.cardio.heart-failure.arni-first-line · improved-ef-terminology · iron-deficiency 의 원문 대조(Part 2 p.218-220 · Part 3 p.437)에서 옮김 — 이 실행에서 PDF 를 다시 열지 않음",
+    "doi": "10.4070/kcj.2023.0047",
+    "pmid": "37161681",
+    "verified": "citation",
+    "year": "2022",
+    "checkedAt": "2026-12-04",
+    "url": "https://doi.org/10.4070/kcj.2023.0047"
    }
   ],
   "checks": [
@@ -19875,10 +19913,10 @@ window.MEDKOS_CONCEPTS = {
    "cn.cardio.edema.generalized-cause",
    "cn.cardio.jugular-venous-pulse.waveform-diagnosis"
   ],
-  "version": 1,
-  "updated": "2026-11-17",
+  "version": 2,
+  "updated": "2026-12-04",
   "reviewStatus": "unreviewed",
-  "hash": "03b15a767a67f28e",
+  "hash": "d6b8a6c900b96017",
   "summary": [
    "결론: 심부전 의심이면 BNP·NT-proBNP 로 뒷받침하고 심초음파 박출률로 확인·분류한다 [[harrison-22: 264장 p.1977, p.1985]]",
    "시험 단서: 숨참·기좌호흡(orthopnea)·발작성 야간 호흡곤란(PND)·부종 + 폐질환이 함께 있어 원인이 애매한 환자 → BNP.",
@@ -19977,6 +20015,36 @@ window.MEDKOS_CONCEPTS = {
      "why": "학회마다 강조점이 다르고 보편 정의는 둘을 묶으려는 합의안",
      "onexam": "KMLE · USMLE 모두 「증상·징후 + 심장 구조·기능 이상 확인(심초음파)」으로 답한다.",
      "body": ""
+    },
+    {
+     "id": "Z2",
+     "kind": "맥락",
+     "title": "펩타이드 배제 기준값",
+     "exam": "비급성 BNP &lt; 35 · NT-proBNP &lt; 125 pg/mL, 응급실 급성 BNP &lt; 100 · NT-proBNP &lt; 300 pg/mL 이면 배제 <sup>[2† Part 1 p.202-203]</sup>",
+     "other": "해리슨은 수치 없이 「아주 낮으면 비만이 아닌 환자에서 배제」만 쓴다 <sup>[1 264장 p.1985–1986]</sup>",
+     "why": "대조 파일에 적힌 까닭 없음",
+     "onexam": "KMLE 는 이 수치, USMLE 는 낮으면 배제 · 비만의 거짓 음성.",
+     "body": ""
+    },
+    {
+     "id": "Z3",
+     "kind": "맥락",
+     "title": "HFpEF 진단",
+     "exam": "증상 · 징후 + LVEF ≥ 50 % + 이완기능장애 · 충만압 상승의 구조 · 기능 증거(펩타이드 상승 포함) 셋 모두. H2FPEF · HFA-PEFF 점수가 돕고, HFA-PEFF ≥ 5 점이면 HFpEF, 2~4 점이면 이완기 부하검사 <sup>[2† Part 1 p.209]</sup>",
+     "other": "해리슨은 비심장 원인 배제가 필요해 더 어렵다고만 쓰고 점수는 없다 <sup>[1 264장 p.1977]</sup>",
+     "why": "대조 파일에 적힌 까닭 없음",
+     "onexam": "KMLE 는 세 기준과 점수, USMLE 는 EF 보존 + 충만압 상승 + 비심장 원인 배제.",
+     "body": ""
+    },
+    {
+     "id": "Z4",
+     "kind": "맥락",
+     "title": "펩타이드로 용량 조절",
+     "exam": "펩타이드는 중증도 · 예후 지표(Class I), 용량 조절용 측정은 Class III <sup>[2† Part 1 p.202]</sup>",
+     "other": "해리슨은 안정된 외래 환자의 최적 용량을 정하는 데 「도움이 될 수 있다」 <sup>[1 264장 p.1985]</sup>",
+     "why": "대조 파일에 적힌 까닭 없음",
+     "onexam": "KMLE · USMLE 모두 펩타이드 유도 용량 조절을 정답 근거로 쓰지 않는다.",
+     "body": ""
     }
    ]
   },
@@ -19999,7 +20067,10 @@ window.MEDKOS_CONCEPTS = {
     "kind": "치료"
    }
   ],
-  "examPoints": {},
+  "examPoints": {
+   "kmle": "약으로 LVEF 가 40 % 넘게 좋아진 HFrEF 는 따로 된 유형이 아니라 「개선된 HFrEF」 — 분류표에 칸이 없고 치료는 그대로 <sup>[2† Part 2 p.218]</sup>.",
+   "usmle": "HF with recovered EF(HFrecEF) — 해리슨은 숫자 기준을 두지 않는다 <sup>[1 264장 p.1977]</sup>."
+  },
   "checklists": [],
   "sections": [
    {
@@ -20023,13 +20094,13 @@ window.MEDKOS_CONCEPTS = {
    {
     "title": "권고와 예외",
     "deep": false,
-    "html": "<ul>\n<li>숨참에서 심장·폐 원인을 가르기 어렵다. 밤에 깨는 숨참이 기침·가래로 풀리면 폐, 일어나 앉아야 풀리면 심장 쪽이다. 두 병이 함께 있으면 구분이 불가능할 수 있어, 이뇨 뒤 폐기능 검사나 심폐 운동 검사가 돕는다 <sup>[1 264장 p.1986]</sup>.</li>\n<li>유형이 정해지면 원인을 찾는다 — 관상동맥 조영으로 되돌릴 수 있는 허혈성 원인을 배제하고, CMR 로 허혈·심근염·아밀로이드증·혈색소증을 가른다 <sup>[1 264장 p.1985]</sup>.</li>\n<li>혈액검사: 저나트륨은 입원 시 나쁜 예후의 지표이고, 우심부전의 간 울혈은 아미노전이효소·ALP·빌리루빈을 조금 올려 담도 질환과 혼동될 수 있다 <sup>[1 264장 p.1984]</sup>.</li>\n<li>BNP·NT-proBNP 의 진단 절단값은 이 장에 없어 대조하지 않았다(검토 항목).</li>\n</ul>",
+    "html": "<ul>\n<li>숨참에서 심장·폐 원인을 가르기 어렵다. 밤에 깨는 숨참이 기침·가래로 풀리면 폐, 일어나 앉아야 풀리면 심장 쪽이다. 두 병이 함께 있으면 구분이 불가능할 수 있어, 이뇨 뒤 폐기능 검사나 심폐 운동 검사가 돕는다 <sup>[1 264장 p.1986]</sup>.</li>\n<li>유형이 정해지면 원인을 찾는다 — 관상동맥 조영으로 되돌릴 수 있는 허혈성 원인을 배제하고, CMR 로 허혈·심근염·아밀로이드증·혈색소증을 가른다 <sup>[1 264장 p.1985]</sup>.</li>\n<li>혈액검사: 저나트륨은 입원 시 나쁜 예후의 지표이고, 우심부전의 간 울혈은 아미노전이효소·ALP·빌리루빈을 조금 올려 담도 질환과 혼동될 수 있다 <sup>[1 264장 p.1984]</sup>.</li>\n<li>배제 절단값은 해리슨에 없다 — 국내 값은 「시험 쟁점」 Z2.</li>\n</ul>",
     "issue": false
    },
    {
     "title": "시험 쟁점 — 충돌·맥락·새 근거",
     "deep": false,
-    "html": "<ul>\n<li><strong>Z1 맥락 · 심부전 정의</strong> — 시험 기준: 구조·기능 이상에 의한 증상·징후 + 펩타이드 상승 또는 울혈의 객관적 증거(보편 정의) <sup>[1 264장 p.1976]</sup> / 다른 기준: AHA/ACC/HFSA 는 충만·박출 장애의 임상 증후군, ESC 는 주요 증상과 징후 중심 <sup>[1 264장 p.1975]</sup> / 왜 다른가: 학회마다 강조점이 다르고 보편 정의는 둘을 묶으려는 합의안 / 시험에서는: KMLE · USMLE 모두 「증상·징후 + 심장 구조·기능 이상 확인(심초음파)」으로 답한다.</li>\n</ul>",
+    "html": "<ul>\n<li><strong>Z1 맥락 · 심부전 정의</strong> — 시험 기준: 구조·기능 이상에 의한 증상·징후 + 펩타이드 상승 또는 울혈의 객관적 증거(보편 정의) <sup>[1 264장 p.1976]</sup> / 다른 기준: AHA/ACC/HFSA 는 충만·박출 장애의 임상 증후군, ESC 는 주요 증상과 징후 중심 <sup>[1 264장 p.1975]</sup> / 왜 다른가: 학회마다 강조점이 다르고 보편 정의는 둘을 묶으려는 합의안 / 시험에서는: KMLE · USMLE 모두 「증상·징후 + 심장 구조·기능 이상 확인(심초음파)」으로 답한다.</li>\n<li><strong>Z2 맥락 · 펩타이드 배제 기준값</strong> — 시험 기준: 비급성 BNP &lt; 35 · NT-proBNP &lt; 125 pg/mL, 응급실 급성 BNP &lt; 100 · NT-proBNP &lt; 300 pg/mL 이면 배제 <sup>[2† Part 1 p.202-203]</sup> / 다른 기준: 해리슨은 수치 없이 「아주 낮으면 비만이 아닌 환자에서 배제」만 쓴다 <sup>[1 264장 p.1985–1986]</sup> / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 는 이 수치, USMLE 는 낮으면 배제 · 비만의 거짓 음성.</li>\n<li><strong>Z3 맥락 · HFpEF 진단</strong> — 시험 기준: 증상 · 징후 + LVEF ≥ 50 % + 이완기능장애 · 충만압 상승의 구조 · 기능 증거(펩타이드 상승 포함) 셋 모두. H2FPEF · HFA-PEFF 점수가 돕고, HFA-PEFF ≥ 5 점이면 HFpEF, 2~4 점이면 이완기 부하검사 <sup>[2† Part 1 p.209]</sup> / 다른 기준: 해리슨은 비심장 원인 배제가 필요해 더 어렵다고만 쓰고 점수는 없다 <sup>[1 264장 p.1977]</sup> / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 는 세 기준과 점수, USMLE 는 EF 보존 + 충만압 상승 + 비심장 원인 배제.</li>\n<li><strong>Z4 맥락 · 펩타이드로 용량 조절</strong> — 시험 기준: 펩타이드는 중증도 · 예후 지표(Class I), 용량 조절용 측정은 Class III <sup>[2† Part 1 p.202]</sup> / 다른 기준: 해리슨은 안정된 외래 환자의 최적 용량을 정하는 데 「도움이 될 수 있다」 <sup>[1 264장 p.1985]</sup> / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE · USMLE 모두 펩타이드 유도 용량 조절을 정답 근거로 쓰지 않는다.</li>\n</ul>",
     "issue": true
    }
   ],
@@ -20158,6 +20229,20 @@ window.MEDKOS_CONCEPTS = {
     "year": "2025",
     "checkedAt": "2026-11-17",
     "url": ""
+   },
+   {
+    "id": "kr-kshf-hf-2022",
+    "org": "대한심부전학회 (KSHF)",
+    "title": "2022 심부전 진료지침 전면개정판 — Part 1 정의 · 진단",
+    "kind": "guideline",
+    "citation": "Korean Circ J 2023;53(4):195-216 (Part 1) · 2023;53:217-238 (Part 2)",
+    "checked": "kr_vs_harrison diff.cardio.heart-failure.natriuretic-peptide-cutoffs · np-guided-titration · hfpef-diagnostic-score · improved-ef-terminology 의 원문 대조(Part 1 p.201-203, p.209 · Part 2 p.218)에서 옮김 — 이 실행에서 PDF 를 다시 열지 않음",
+    "doi": "10.4070/kcj.2023.0046",
+    "pmid": "37161680",
+    "verified": "citation",
+    "year": "2022",
+    "checkedAt": "2026-12-04",
+    "url": "https://doi.org/10.4070/kcj.2023.0046"
    }
   ],
   "checks": [
@@ -185377,10 +185462,10 @@ window.MEDKOS_CONCEPTS = {
   "seeAlso": [
    "Infectious Disease"
   ],
-  "version": 1,
-  "updated": "2026-11-20",
+  "version": 2,
+  "updated": "2026-12-04",
   "reviewStatus": "unreviewed",
-  "hash": "9a69526733155883",
+  "hash": "372f50a10576ee97",
   "summary": [
    "결론: 가파르게 올라 완만히 내려가는 한 봉우리는 단일 노출, 고원은 지속 노출, 잠복기 간격의 여러 봉우리는 사람 간 전파.",
    "시험 단서: 「같은 식사 뒤 하루 사이 환자 집중」(point source), 「몇 주째 비슷한 수」(continuous), 「약 1 잠복기마다 새 봉우리」(propagated).",
@@ -185481,6 +185566,16 @@ window.MEDKOS_CONCEPTS = {
      "why": "단계는 개념상의 순서이고 실제로는 동시에 진행한다",
      "onexam": "보기 중 「유행 확인(기대치와 비교)」이 「진단 확인」과 함께 나오면 둘 다 초기 단계다 — 문항이 「가장 먼저」를 물으면 국내 교과서 순서를 확인해야 한다(검토 항목). 「관리는 분석이 끝난 뒤」는 KMLE·USMLE 모두 오답으로 본다.",
      "body": ""
+    },
+    {
+     "id": "Z2",
+     "kind": "맥락",
+     "title": "신고 — 등급과 기한",
+     "exam": "법정감염병은 제1급 즉시(신고서 전에 유선 등으로 먼저 알림) · 제2급 24시간 이내 · 제3급 24시간 이내 · 제4급(표본감시) 7일 이내 신고 <sup>[4† 법정감염병 신고 기준 p.3-4, p.17-18]</sup>",
+     "other": "해리슨은 nationally notifiable disease 를 case definition 에 따라 지역 · 주 보건당국에 보고하라고만 하고 등급 · 기한 체계는 서술하지 않는다 <sup>[5† 129장 p.1003]</sup>",
+     "why": "신고 체계는 나라의 법이 정한다(미국은 주 · 시의 신고 요건)",
+     "onexam": "KMLE 는 등급별 신고 기한(1급 즉시 · 2 · 3급 24시간 · 4급 7일)을 묻고, USMLE 는 「지역 · 주 보건당국에 보고」 원칙만 적용한다.",
+     "body": ""
     }
    ]
   },
@@ -185492,7 +185587,10 @@ window.MEDKOS_CONCEPTS = {
   "outline": "prev.infection-control",
   "order": 5,
   "series": [],
-  "examPoints": {},
+  "examPoints": {
+   "kmle": "홍역 · 백일해 · b형헤모필루스인플루엔자 · 수두 · 유행성이하선염 · 풍진 · 폴리오는 제2급(24시간 이내, 의사환자도 신고), 파상풍 · B형간염 · 일본뇌염은 제3급 <sup>[4† 법정감염병 신고 기준 p.4, p.9]</sup>.",
+   "usmle": "measles · pertussis · invasive Hib disease are nationally notifiable — report to the local or state health department by case definition <sup>[5† 129장 p.1003]</sup>."
+  },
   "checklists": [],
   "sections": [
    {
@@ -185522,13 +185620,13 @@ window.MEDKOS_CONCEPTS = {
    {
     "title": "권고와 예외",
     "deep": false,
-    "html": "<ul>\n<li>검사실·환경 조사는 역학적 결론을 확인하고 왜 일어났는지를 설명한다 — 역학 분석을 대신하지 않는다 <sup>[2 Step 8 Evaluate hypotheses epidemiologically]</sup>.</li>\n<li>집단면역이 실제로 생기려면 면역이 질병뿐 아니라 <strong>전파</strong>를 막아야 한다. 무증상 감염자가 전파하는 병원체는 임상 소견으로 면역 정도를 가늠하기 어렵다 <sup>[3 Establishing Herd Immunity within Populations]</sup>.</li>\n<li>한국 「감염병의 예방 및 관리에 관한 법률」의 신고·역학조사 절차와 질병관리청 지침은 대조하지 않았다(검토 항목). 백신 효과를 반영한 접종 목표율 공식도 읽은 출처에 없어 싣지 않았다.</li>\n</ul>",
+    "html": "<ul>\n<li>검사실·환경 조사는 역학적 결론을 확인하고 왜 일어났는지를 설명한다 — 역학 분석을 대신하지 않는다 <sup>[2 Step 8 Evaluate hypotheses epidemiologically]</sup>.</li>\n<li>집단면역이 실제로 생기려면 면역이 질병뿐 아니라 <strong>전파</strong>를 막아야 한다. 무증상 감염자가 전파하는 병원체는 임상 소견으로 면역 정도를 가늠하기 어렵다 <sup>[3 Establishing Herd Immunity within Populations]</sup>.</li>\n<li>신고 등급 · 기한은 「시험 쟁점」 Z2. 국내 역학조사 절차와 백신 효과를 반영한 접종 목표율 공식은 대조하지 않았다(검토 항목).</li>\n</ul>",
     "issue": false
    },
    {
     "title": "시험 쟁점 — 충돌·맥락·새 근거",
     "deep": false,
-    "html": "<ul>\n<li><strong>Z1 맥락 · 조사 단계의 순서</strong> — 시험 기준: CDC 표 6.2 는 현장 준비 → 유행 확인 → 진단 확인 → 환자 정의 → … 순이다 <sup>[2 Step 2 Establish the existence of an outbreak]</sup> / 다른 기준: 같은 자료가 처음 세 단계(준비·유행 확인·진단 확인)의 순서는 매우 가변적이라고 쓴다 <sup>[2 Table 6.2 순서 설명]</sup>. 국내 교과서의 단계 이름·순서는 대조하지 않았다 / 왜 다른가: 단계는 개념상의 순서이고 실제로는 동시에 진행한다 / 시험에서는: 보기 중 「유행 확인(기대치와 비교)」이 「진단 확인」과 함께 나오면 둘 다 초기 단계다 — 문항이 「가장 먼저」를 물으면 국내 교과서 순서를 확인해야 한다(검토 항목). 「관리는 분석이 끝난 뒤」는 KMLE·USMLE 모두 오답으로 본다.</li>\n</ul>",
+    "html": "<ul>\n<li><strong>Z1 맥락 · 조사 단계의 순서</strong> — 시험 기준: CDC 표 6.2 는 현장 준비 → 유행 확인 → 진단 확인 → 환자 정의 → … 순이다 <sup>[2 Step 2 Establish the existence of an outbreak]</sup> / 다른 기준: 같은 자료가 처음 세 단계(준비·유행 확인·진단 확인)의 순서는 매우 가변적이라고 쓴다 <sup>[2 Table 6.2 순서 설명]</sup>. 국내 교과서의 단계 이름·순서는 대조하지 않았다 / 왜 다른가: 단계는 개념상의 순서이고 실제로는 동시에 진행한다 / 시험에서는: 보기 중 「유행 확인(기대치와 비교)」이 「진단 확인」과 함께 나오면 둘 다 초기 단계다 — 문항이 「가장 먼저」를 물으면 국내 교과서 순서를 확인해야 한다(검토 항목). 「관리는 분석이 끝난 뒤」는 KMLE·USMLE 모두 오답으로 본다.</li>\n<li><strong>Z2 맥락 · 신고 — 등급과 기한</strong> — 시험 기준: 법정감염병은 제1급 즉시(신고서 전에 유선 등으로 먼저 알림) · 제2급 24시간 이내 · 제3급 24시간 이내 · 제4급(표본감시) 7일 이내 신고 <sup>[4† 법정감염병 신고 기준 p.3-4, p.17-18]</sup> / 다른 기준: 해리슨은 nationally notifiable disease 를 case definition 에 따라 지역 · 주 보건당국에 보고하라고만 하고 등급 · 기한 체계는 서술하지 않는다 <sup>[5† 129장 p.1003]</sup> / 왜 다른가: 신고 체계는 나라의 법이 정한다(미국은 주 · 시의 신고 요건) / 시험에서는: KMLE 는 등급별 신고 기한(1급 즉시 · 2 · 3급 24시간 · 4급 7일)을 묻고, USMLE 는 「지역 · 주 보건당국에 보고」 원칙만 적용한다.</li>\n</ul>",
     "issue": true
    }
   ],
@@ -185738,6 +185836,34 @@ window.MEDKOS_CONCEPTS = {
     "year": "2020",
     "checkedAt": "2026-11-20",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7236739/"
+   },
+   {
+    "id": "kr-kdca-nip-notifiable-2026",
+    "org": "질병관리청 (KDCA) · 대한감염학회 (KSID)",
+    "title": "질병관리청 국가예방접종(2025~2026) · 성인예방접종 권고안 · 법정감염병 1~4급 분류",
+    "kind": "guideline",
+    "citation": "2026 국가예방접종 지침(의료기관용, 10.2 수정본) · 2026 법정감염병 진단·신고 기준(질병관리청)",
+    "checked": "kr_vs_harrison diff.prev.notifiable.classes-deadlines · diff.prev.notifiable.vpd-class-measles-pertussis-hib 의 원문 대조(2026 법정감염병 진단·신고 기준 p.3-4, p.9, p.17-18)에서 옮김 — 이 실행에서 PDF 를 다시 열지 않음",
+    "doi": "",
+    "pmid": "",
+    "verified": "citation",
+    "year": "2026",
+    "checkedAt": "2026-12-04",
+    "url": "https://kdca.go.kr"
+   },
+   {
+    "id": "harrison-22",
+    "org": "McGraw Hill",
+    "title": "Harrison's Principles of Internal Medicine, 22nd ed. — Chapter 129: Immunization Principles and Vaccine Use",
+    "kind": "textbook",
+    "citation": "Harrison's Principles of Internal Medicine, 22e. 129장 p.1003",
+    "checked": "kr_vs_harrison diff.prev.notifiable.* 의 해리슨 원문 인용(129장 p.1003 PUBLIC HEALTH REPORTING — 홍역·백일해·Hib 침습 질환은 nationally notifiable, case definition 에 따라 local/state 보건당국에 보고, 등급·기한 체계 서술 없음)에서 옮김 — 이 실행에서 문서를 다시 열지 않음",
+    "doi": "",
+    "pmid": "",
+    "verified": "citation",
+    "year": "2025",
+    "checkedAt": "2026-12-04",
+    "url": ""
    }
   ],
   "checks": [

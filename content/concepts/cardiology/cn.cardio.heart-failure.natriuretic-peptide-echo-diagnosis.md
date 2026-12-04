@@ -4,8 +4,8 @@ type: concept
 topic: Cardiology
 see_also: [cn.cardio.nyha-class.functional-assessment, cn.cardio.edema.generalized-cause, cn.cardio.jugular-venous-pulse.waveform-diagnosis]
 date: 2026-11-17
-updated: 2026-11-17
-version: 1
+updated: 2026-12-04
+version: 2
 outline: h257            # 기본틀 슬롯 — 해리슨 22판 264장 Heart Failure: Pathophysiology and Diagnosis
 confidence: high
 review_status: unreviewed
@@ -82,6 +82,17 @@ sources:
     checked_at: 2026-11-17
     checked: "드라이브 22판 장별 문서 H22_264 본문 대조 — AHA/ACC/HFSA·ESC 정의(p.1975), 그림 264-1 보편 정의: 구조·기능 이상에 의한 증상·징후 + 나트륨이뇨펩타이드 상승 또는 심인성 울혈의 객관적 증거(p.1976), 박출률 ≤40 % 약 절반·보존 ≥50 %·경도 감소 41–49 %, 수축기/이완기 심부전 용어 폐기·HFrEF/HFmrEF/HFpEF 분류(p.1977), 그림 264-8 초기 평가(병력·진찰·검사·흉부 X선·심전도·심초음파 → 원인 → 위험 분류), 심첨 박동 아래·왼쪽 이동, S3 는 용적 과부하·빈맥·나쁜 예후, S4 는 고혈압 HFpEF 에서 가능·비특이, 간비대는 전신 정맥 울혈의 초기 징후, 대량 복수는 수축성 심낭염·간부전 탐색, 증상·징후는 특이도·민감도 모두 낮음, 일반 검사(대사 패널·혈구·응고·소변), 저나트륨은 예후 불량(p.1984), 흉부 X선 심흉곽비 >0.5·폐정맥 울혈·상엽 재분포·소엽간 중격 비후, 만성 심부전에서는 림프 배출 증가로 울혈 소견이 없을 수 있음, 심전도는 진단 패턴 없음 — 좌심실 비대·좌심방 확대는 HFpEF, Q 파는 허혈, 저전압+가성 경색은 아밀로이드, 전도 장애는 사르코이드·샤가스, 심방세동 최대 40 %, QRS 폭·LBBB 는 재동기화 판단, 심초음파 LVEF ≥50 % 면 수축 기능 정상, CMR 은 원인 감별, BNP·NT-proBNP 는 벽 긴장에 심방·심실에서 분비·보조 진단 도구·HFrEF > HFpEF·비만에서 거짓으로 낮은 값·외래 숨참에서 애매하거나 폐질환 동반 시 도움·중증도·예후·나이·여성·CKD·심방세동·폐색전증·폐동맥 고혈압이 올림, 관상동맥 조영은 허혈성 원인 배제(p.1985), 감별: 폐질환과 심장 원인 구분 어려움·PND 유사 증상은 기침·객담으로 풀리면 폐, 앉아야 풀리면 심장, 아주 낮은 BNP 는 비만이 아닌 환자에서 숨참의 원인으로 심부전 배제, 표 264-8 감별(p.1986). BNP 절단값은 이 장에 없다"
     verified: text
+  - id: kr-kshf-hf-2022
+    org: "대한심부전학회 (KSHF)"
+    title: "2022 심부전 진료지침 전면개정판 — Part 1 정의 · 진단"
+    kind: guideline
+    year: 2022
+    citation: "Korean Circ J 2023;53(4):195-216 (Part 1) · 2023;53:217-238 (Part 2)"
+    doi: "10.4070/kcj.2023.0046"
+    pmid: "37161680"
+    checked_at: 2026-12-04
+    checked: "kr_vs_harrison diff.cardio.heart-failure.natriuretic-peptide-cutoffs · np-guided-titration · hfpef-diagnostic-score · improved-ef-terminology 의 원문 대조(Part 1 p.201-203, p.209 · Part 2 p.218)에서 옮김 — 이 실행에서 PDF 를 다시 열지 않음"
+    verified: citation
 diagram:
   title: "심부전 의심 — 확인과 분류"
   nodes:
@@ -109,6 +120,11 @@ diagram_notes:
   - "BNP 상승은 나이·여성·만성 콩팥병·심방세동·폐색전증·폐동맥 고혈압으로도 생긴다 — 높음 갈래도 심초음파로 구조 이상을 확인한다."
   - "비만이면 BNP 가 거짓으로 낮다 — 낮아도 임상 의심이 크면 심초음파로 간다."
   - "유형을 정한 뒤 원인을 찾는다: 허혈(관상동맥 조영·CT), 침윤·염증(CMR·PET, 필요하면 심내막 생검)."
+kr_diffs: [diff.cardio.heart-failure.natriuretic-peptide-cutoffs, diff.cardio.heart-failure.hfpef-diagnostic-score, diff.cardio.heart-failure.np-guided-titration, diff.cardio.heart-failure.improved-ef-terminology]
+kr_diffs_skip: [diff.cardio.heart-failure.arni-first-line, diff.cardio.heart-failure.hfmref-hfpef-treatment, diff.cardio.heart-failure.icd-primary-prevention, diff.cardio.heart-failure.crt-qrs-criteria, diff.cardio.heart-failure.iron-deficiency]
+exam_points:
+  kmle: "약으로 LVEF 가 40 % 넘게 좋아진 HFrEF 는 따로 된 유형이 아니라 「개선된 HFrEF」 — 분류표에 칸이 없고 치료는 그대로 [[kr-kshf-hf-2022: Part 2 p.218]]."
+  usmle: "HF with recovered EF(HFrecEF) — 해리슨은 숫자 기준을 두지 않는다 [[harrison-22: 264장 p.1977]]."
 figures_none: "판단은 펩타이드 값의 교란 요인과 박출률 수치로 가린다 — 영상 소견 하나가 시험 단서가 아니다"
 checks:
   - q: "BMI 38 인 62세 여자의 숨참. NT-proBNP 가 정상 범위다. 심부전을 배제할 수 있나?"
@@ -139,7 +155,10 @@ BNP 와 NT-proBNP 는 심방·심실의 **벽 긴장(wall stress)** 이 늘면 �
 - 숨참에서 심장·폐 원인을 가르기 어렵다. 밤에 깨는 숨참이 기침·가래로 풀리면 폐, 일어나 앉아야 풀리면 심장 쪽이다. 두 병이 함께 있으면 구분이 불가능할 수 있어, 이뇨 뒤 폐기능 검사나 심폐 운동 검사가 돕는다 [[harrison-22: 264장 p.1986]].
 - 유형이 정해지면 원인을 찾는다 — 관상동맥 조영으로 되돌릴 수 있는 허혈성 원인을 배제하고, CMR 로 허혈·심근염·아밀로이드증·혈색소증을 가른다 [[harrison-22: 264장 p.1985]].
 - 혈액검사: 저나트륨은 입원 시 나쁜 예후의 지표이고, 우심부전의 간 울혈은 아미노전이효소·ALP·빌리루빈을 조금 올려 담도 질환과 혼동될 수 있다 [[harrison-22: 264장 p.1984]].
-- BNP·NT-proBNP 의 진단 절단값은 이 장에 없어 대조하지 않았다(검토 항목).
+- 배제 절단값은 해리슨에 없다 — 국내 값은 「시험 쟁점」 Z2.
 
 ## 시험 쟁점 — 충돌·맥락·새 근거
 - **Z1 맥락 · 심부전 정의** — 시험 기준: 구조·기능 이상에 의한 증상·징후 + 펩타이드 상승 또는 울혈의 객관적 증거(보편 정의) [[harrison-22: 264장 p.1976]] / 다른 기준: AHA/ACC/HFSA 는 충만·박출 장애의 임상 증후군, ESC 는 주요 증상과 징후 중심 [[harrison-22: 264장 p.1975]] / 왜 다른가: 학회마다 강조점이 다르고 보편 정의는 둘을 묶으려는 합의안 / 시험에서는: KMLE · USMLE 모두 「증상·징후 + 심장 구조·기능 이상 확인(심초음파)」으로 답한다.
+- **Z2 맥락 · 펩타이드 배제 기준값** — 시험 기준: 비급성 BNP < 35 · NT-proBNP < 125 pg/mL, 응급실 급성 BNP < 100 · NT-proBNP < 300 pg/mL 이면 배제 [[kr-kshf-hf-2022: Part 1 p.202-203]] / 다른 기준: 해리슨은 수치 없이 「아주 낮으면 비만이 아닌 환자에서 배제」만 쓴다 [[harrison-22: 264장 p.1985–1986]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 는 이 수치, USMLE 는 낮으면 배제 · 비만의 거짓 음성.
+- **Z3 맥락 · HFpEF 진단** — 시험 기준: 증상 · 징후 + LVEF ≥ 50 % + 이완기능장애 · 충만압 상승의 구조 · 기능 증거(펩타이드 상승 포함) 셋 모두. H2FPEF · HFA-PEFF 점수가 돕고, HFA-PEFF ≥ 5 점이면 HFpEF, 2~4 점이면 이완기 부하검사 [[kr-kshf-hf-2022: Part 1 p.209]] / 다른 기준: 해리슨은 비심장 원인 배제가 필요해 더 어렵다고만 쓰고 점수는 없다 [[harrison-22: 264장 p.1977]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 는 세 기준과 점수, USMLE 는 EF 보존 + 충만압 상승 + 비심장 원인 배제.
+- **Z4 맥락 · 펩타이드로 용량 조절** — 시험 기준: 펩타이드는 중증도 · 예후 지표(Class I), 용량 조절용 측정은 Class III [[kr-kshf-hf-2022: Part 1 p.202]] / 다른 기준: 해리슨은 안정된 외래 환자의 최적 용량을 정하는 데 「도움이 될 수 있다」 [[harrison-22: 264장 p.1985]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE · USMLE 모두 펩타이드 유도 용량 조절을 정답 근거로 쓰지 않는다.
