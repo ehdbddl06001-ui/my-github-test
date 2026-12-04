@@ -907,9 +907,9 @@
    ]
   },
   "산부인과": {
-   "hash": "36bdac25ce312611657b",
-   "version": 25,
-   "date": "2026-11-29",
+   "hash": "42837f3fa4d9c6764aef",
+   "version": 26,
+   "date": "2026-12-04",
    "file": "MedKOS_학습서_산부인과.pdf",
    "pages": 55,
    "template_version": 13,
@@ -1079,9 +1079,9 @@
    },
    "drive": {
     "id": "1ZcYVITkpTWEk8WTWSawn_IS-QxbuiTfL",
-    "md5": "078e7caea2c6c5838bd3590fa93bae86",
-    "version": 25,
-    "uploaded": "2026-11-29T11:34:27+09:00"
+    "md5": "d12ec4f773ea6ef82cb8846782b026ac",
+    "version": 26,
+    "uploaded": "2026-12-04T19:54:07+09:00"
    },
    "archive": [
     "MedKOS_학습서_산부인과_v1_2026-09-23.pdf",
@@ -1108,11 +1108,10 @@
     "MedKOS_학습서_산부인과_v22_2026-11-24.pdf",
     "MedKOS_학습서_산부인과_v23_2026-11-26.pdf",
     "MedKOS_학습서_산부인과_v24_2026-11-28.pdf",
-    "MedKOS_학습서_산부인과_v25_2026-11-29.pdf"
+    "MedKOS_학습서_산부인과_v25_2026-11-29.pdf",
+    "MedKOS_학습서_산부인과_v26_2026-12-04.pdf"
    ],
-   "changes": [
-    "내용 수정: 분만 중 태아심박동 — 네 요소로 범주, 범주로 대응"
-   ]
+   "changes": []
   },
   "정신건강의학과": {
    "hash": "b3a30939a2d6c300f8e0",
@@ -1614,8 +1613,8 @@
    ]
   },
   "내분비내과": {
-   "hash": "ce617bd33d2e9c7e45af",
-   "version": 19,
+   "hash": "d7f9337b8009561edca9",
+   "version": 20,
    "date": "2026-12-04",
    "file": "MedKOS_학습서_내분비내과.pdf",
    "pages": 21,
@@ -1660,8 +1659,8 @@
     "cn.endo.hhs.initial-fluid-resuscitation": {
      "title": "HHS — 첫 치료는 인슐린이 아니라 등장식염수",
      "page": 14,
-     "concept_hash": "d67c6e924d21865e",
-     "concept_version": 2
+     "concept_hash": "fc6158062f5ad8a3",
+     "concept_version": 3
     },
     "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism": {
      "title": "SGLT2 inhibitor(SGLT2 억제제) — 혈당이 낮아도 케톤산증이 온다",
@@ -1684,9 +1683,9 @@
    },
    "drive": {
     "id": "1U11Wq5DUj1tmgEpmmngQzH4YpOQ99JjM",
-    "md5": "8194b10a3cee6daca693278d15225b6e",
-    "version": 19,
-    "uploaded": "2026-12-04T06:14:41+09:00"
+    "md5": "05a3f9d1fda648adf8185de3035e18e8",
+    "version": 20,
+    "uploaded": "2026-12-04T19:54:07+09:00"
    },
    "archive": [
     "MedKOS_학습서_내분비내과_v1_2026-09-25.pdf",
@@ -1707,10 +1706,11 @@
     "MedKOS_학습서_내분비내과_v16_2026-11-29.pdf",
     "MedKOS_학습서_내분비내과_v17_2026-11-30.pdf",
     "MedKOS_학습서_내분비내과_v18_2026-12-01.pdf",
-    "MedKOS_학습서_내분비내과_v19_2026-12-04.pdf"
+    "MedKOS_학습서_내분비내과_v19_2026-12-04.pdf",
+    "MedKOS_학습서_내분비내과_v20_2026-12-04.pdf"
    ],
    "changes": [
-    "내용 갱신: 갑상선 결절 — TSH 가 낮으면 스캔이 먼저 (정리본 v1 → v2)"
+    "내용 갱신: HHS — 첫 치료는 인슐린이 아니라 등장식염수 (정리본 v2 → v3)"
    ]
   },
   "혈액종양내과": {
@@ -1991,8 +1991,8 @@
    ]
   },
   "소화기내과": {
-   "hash": "ec109013ee8d80c22b48",
-   "version": 20,
+   "hash": "7f73c9ee80287f8f1d0a",
+   "version": 21,
    "date": "2026-12-04",
    "file": "MedKOS_학습서_소화기내과.pdf",
    "pages": 14,
@@ -2001,8 +2001,8 @@
     "cn.gs.cushing-ulcer.vagal-acid-mechanism": {
      "title": "쿠싱 궤양 — 뇌손상이 미주신경으로 위산을 늘린다",
      "page": 2,
-     "concept_hash": "877130c7c4e94ae9",
-     "concept_version": 1
+     "concept_hash": "2f20fa71244c93b3",
+     "concept_version": 2
     },
     "cn.gi.crohn-disease.distribution-histology-diagnosis": {
      "title": "크론병 — 분포·깊이·육아종으로 궤양성대장염과 가르기",
@@ -2030,22 +2030,22 @@
     },
     "cn.path.hepatic-congestion.zone3-mechanism": {
      "title": "육두구 간 — 중심정맥 주위(zone 3)가 먼저 다치는 이유",
-     "page": 11,
+     "page": 10,
      "concept_hash": "d37cee09f4499e89",
      "concept_version": 3
     },
     "cn.gs.acute-pancreatitis.biliary-etiology-ultrasound": {
      "title": "급성 췌장염 — 원인 찾기의 첫 영상은 복부 초음파",
      "page": 12,
-     "concept_hash": "397835d9d877c517",
-     "concept_version": 1
+     "concept_hash": "f0bcf4c75a01de86",
+     "concept_version": 2
     }
    },
    "drive": {
     "id": "1SqztTnF-UsEVLXq8-YDs1IDw3swDVXIW",
-    "md5": "af944fced2acf8e80953c9ab6edac7a4",
-    "version": 20,
-    "uploaded": "2026-12-04T06:14:41+09:00"
+    "md5": "66eadd5b11e53848d6faa79babc11103",
+    "version": 21,
+    "uploaded": "2026-12-04T19:54:07+09:00"
    },
    "archive": [
     "MedKOS_학습서_소화기내과_v1_2026-09-25.pdf",
@@ -2067,11 +2067,12 @@
     "MedKOS_학습서_소화기내과_v17_2026-11-24.pdf",
     "MedKOS_학습서_소화기내과_v18_2026-11-25.pdf",
     "MedKOS_학습서_소화기내과_v19_2026-11-30.pdf",
-    "MedKOS_학습서_소화기내과_v20_2026-12-04.pdf"
+    "MedKOS_학습서_소화기내과_v20_2026-12-04.pdf",
+    "MedKOS_학습서_소화기내과_v21_2026-12-04.pdf"
    ],
    "changes": [
-    "내용 갱신: 간경변 복막염 — 복수가 이차성을 말하면 바로 CT (정리본 v1 → v2)",
-    "내용 갱신: 육두구 간 — 중심정맥 주위(zone 3)가 먼저 다치는 이유 (정리본 v2 → v3)"
+    "내용 갱신: 쿠싱 궤양 — 뇌손상이 미주신경으로 위산을 늘린다 (정리본 v1 → v2)",
+    "내용 갱신: 급성 췌장염 — 원인 찾기의 첫 영상은 복부 초음파 (정리본 v1 → v2)"
    ]
   },
   "신경과": {
@@ -2274,9 +2275,9 @@
    "changes": []
   },
   "예방의학": {
-   "hash": "1613b51cd91906bd59f5",
-   "version": 5,
-   "date": "2026-12-03",
+   "hash": "344fc188780d96ab7e3e",
+   "version": 6,
+   "date": "2026-12-04",
    "file": "MedKOS_학습서_예방의학.pdf",
    "pages": 19,
    "template_version": 13,
@@ -2313,9 +2314,9 @@
     },
     "cn.prev.outbreak-investigation.epidemic-curve-and-steps": {
      "title": "집단 발병 — 유행 곡선으로 전파 양식을 읽는다",
-     "page": 12,
-     "concept_hash": "9a69526733155883",
-     "concept_version": 1
+     "page": 11,
+     "concept_hash": "372f50a10576ee97",
+     "concept_version": 2
     },
     "cn.prev.occupational-disease.exposure-to-disease-matching": {
      "title": "직업성 질환 — 노출 물질과 소견을 짝짓는다",
@@ -2332,27 +2333,28 @@
    },
    "drive": {
     "id": "1CRSMdEBHbezBMvnFHhLM3hSu-BtqAt58",
-    "md5": "524a5744a0c7274dca493e805f8b9a37",
-    "version": 5,
-    "uploaded": "2026-12-03T02:03:34+09:00"
+    "md5": "2ef3bab02c3c91d771e471906ad07c4a",
+    "version": 6,
+    "uploaded": "2026-12-04T19:54:07+09:00"
    },
    "archive": [
     "MedKOS_학습서_예방의학_v1_2026-11-20.pdf",
     "MedKOS_학습서_예방의학_v2_2026-11-24.pdf",
     "MedKOS_학습서_예방의학_v3_2026-11-30.pdf",
     "MedKOS_학습서_예방의학_v4_2026-12-01.pdf",
-    "MedKOS_학습서_예방의학_v5_2026-12-03.pdf"
+    "MedKOS_학습서_예방의학_v5_2026-12-03.pdf",
+    "MedKOS_학습서_예방의학_v6_2026-12-04.pdf"
    ],
    "changes": [
-    "내용 갱신: 선별검사 — 생존율이 아니라 사망률로 판단한다 (정리본 v2 → v3)"
+    "내용 갱신: 집단 발병 — 유행 곡선으로 전파 양식을 읽는다 (정리본 v1 → v2)"
    ]
   },
   "순환기내과 1권": {
-   "hash": "271544c3b0b2e4d27a38",
-   "version": 6,
-   "date": "2026-12-01",
+   "hash": "3cee315307ca60152470",
+   "version": 7,
+   "date": "2026-12-04",
    "file": "MedKOS_학습서_순환기내과_1권.pdf",
-   "pages": 75,
+   "pages": 76,
    "template_version": 13,
    "units": {
     "cn.cardio.syncope.high-risk-admit": {
@@ -2513,94 +2515,94 @@
     },
     "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation": {
      "title": "심방세동 — 뇌졸중 예방은 점수로 anticoagulant(항응고제)",
-     "page": 47,
+     "page": 48,
      "concept_hash": "63ac0150ba1498ea",
      "concept_version": 3
     },
     "cn.cardio.premature-ventricular-complex.ecg-recognition": {
      "title": "심실 기외수축 — 조기·P파 없음·넓은 QRS",
-     "page": 49,
+     "page": 50,
      "concept_hash": "9438a56ea8ac6481",
      "concept_version": 2
     },
     "cn.cardio.pvc-nsvt.structural-heart-risk-first": {
      "title": "심실 기외수축·NSVT — 치료는 심장 구조가 정한다",
-     "page": 50,
+     "page": 51,
      "concept_hash": "81a38caebb849c22",
      "concept_version": 1
     },
     "cn.cardio.sustained-vt.wide-complex-tachycardia-management": {
      "title": "지속성 심실빈맥 — 넓은 QRS 빈맥은 VT 로 보고 처치",
-     "page": 53,
+     "page": 54,
      "concept_hash": "9db1147683fc8b24",
      "concept_version": 2
     },
     "cn.cardio.long-qt-syndrome.first-line-drug": {
      "title": "선천 QT연장증후군 — 1차 약은 비선택 beta-blocker(베타차단제)",
-     "page": 55,
+     "page": 56,
      "concept_hash": "b38563e37108094b",
      "concept_version": 4
     },
     "cn.cardio.electrical-storm.substrate-directed-stabilization": {
      "title": "전기 폭풍 — 리듬과 바탕이 처치를 정한다",
-     "page": 58,
+     "page": 59,
      "concept_hash": "e7ff6075e5bc1709",
      "concept_version": 1
     },
     "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis": {
      "title": "심부전 진단 — 펩타이드로 거르고 심초음파로 나눈다",
-     "page": 60,
-     "concept_hash": "03b15a767a67f28e",
-     "concept_version": 1
+     "page": 61,
+     "concept_hash": "d6b8a6c900b96017",
+     "concept_version": 2
     },
     "cn.cardio.heart-failure.hfref-gdmt-selection": {
      "title": "HFrEF 약물 — 사망을 줄이는 약과 증상만 푸는 약",
-     "page": 62,
-     "concept_hash": "3f922b0d588a846f",
-     "concept_version": 1
+     "page": 63,
+     "concept_hash": "b878893afacd2d07",
+     "concept_version": 2
     },
     "cn.cardio.hypertrophic-cardiomyopathy.obstruction-management": {
      "title": "비대심근병증 — 폐쇄는 음성 변력으로 푼다",
-     "page": 64,
+     "page": 65,
      "concept_hash": "23e2ccff94234198",
      "concept_version": 1
     },
     "cn.cardio.heart-transplant.post-transplant-complication": {
      "title": "심장이식 후 — 시기와 기전이 합병증을 가른다",
-     "page": 66,
+     "page": 67,
      "concept_hash": "d93ee328fb1b1875",
      "concept_version": 1
     },
     "cn.cardio.aortic-stenosis.valve-replacement-timing": {
      "title": "대동맥판 협착 — 증상과 박출률이 교체 시점을 정한다",
-     "page": 68,
+     "page": 69,
      "concept_hash": "08e863ce14c7aa2a",
      "concept_version": 1
     },
     "cn.cardio.aortic-regurgitation.surgery-timing": {
      "title": "대동맥판 역류 — 증상·좌심실 기능 저하가 수술 시점",
-     "page": 70,
+     "page": 71,
      "concept_hash": "c9c253448257c808",
      "concept_version": 1
     },
     "cn.cardio.mitral-stenosis.commissurotomy-selection": {
      "title": "승모판 협착 — 증상·판막 모양이 교련절개를 정한다",
-     "page": 72,
+     "page": 73,
      "concept_hash": "e28fb0ec5bb74b38",
      "concept_version": 1
     },
     "cn.cardio.acute-pericarditis.nsaid-colchicine": {
      "title": "급성 심장막염 — 눌림이 없으면 소염제 + colchicine(콜히친)",
-     "page": 74,
+     "page": 75,
      "concept_hash": "512bd12b04b31b64",
      "concept_version": 2
     }
    },
    "drive": {
     "id": "1-IBpnsVO5zKQ0mRKWPlbVZE2u2aK_BVT",
-    "md5": "63a5c3164e13e4c3a187ef21bb718029",
-    "version": 6,
-    "uploaded": "2026-12-01T19:10:59+09:00"
+    "md5": "96000373bedffa111657b24e0aaa2847",
+    "version": 7,
+    "uploaded": "2026-12-04T19:54:07+09:00"
    },
    "archive": [
     "MedKOS_학습서_순환기내과_1권_v1_2026-11-24.pdf",
@@ -2608,11 +2610,12 @@
     "MedKOS_학습서_순환기내과_1권_v3_2026-11-26.pdf",
     "MedKOS_학습서_순환기내과_1권_v4_2026-11-27.pdf",
     "MedKOS_학습서_순환기내과_1권_v5_2026-11-30.pdf",
-    "MedKOS_학습서_순환기내과_1권_v6_2026-12-01.pdf"
+    "MedKOS_학습서_순환기내과_1권_v6_2026-12-01.pdf",
+    "MedKOS_학습서_순환기내과_1권_v7_2026-12-04.pdf"
    ],
    "changes": [
-    "새 단원: 급성 심장막염 — 눌림이 없으면 소염제 + colchicine(콜히친)",
-    "빠진 단원(다른 권으로 이동 등): 우심실 경색 — 전부하에 기대니 질산염을 피한다"
+    "내용 갱신: 심부전 진단 — 펩타이드로 거르고 심초음파로 나눈다 (정리본 v1 → v2)",
+    "내용 갱신: HFrEF 약물 — 사망을 줄이는 약과 증상만 푸는 약 (정리본 v1 → v2)"
    ]
   },
   "순환기내과 2권": {
@@ -3080,9 +3083,9 @@
   "date": "2026-12-04",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "df2db1f8369438d82f54190c9522a692",
+   "md5": "3823aac493d8e353cf6072d39d1e6335",
    "version": null,
-   "uploaded": "2026-12-04T06:14:41+09:00"
+   "uploaded": "2026-12-04T19:54:07+09:00"
   }
  },
  "updated": "2026-12-04"
