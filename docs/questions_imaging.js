@@ -2,6 +2,148 @@
 // 원본: content/imaging/**/*.md  →  `python pipelines/export_imaging_web.py`로 재생성
 window.IMAGING_QUESTIONS = [
  {
+  "id": "imaging-2026-0903",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "순환기",
+  "kmleTopic": "Cardiology",
+  "track": "",
+  "weakPoint": "",
+  "subject_file": "순환기",
+  "setSubject": "순환기 — 12유도 심전도 판독",
+  "subtopic": "심전도 처치 — 검진에서 맥이 불규칙하다고 들은 18세 남성",
+  "type": "심전도 처치 — 검진에서 맥이 불규칙하다고 들은 18세 남성",
+  "modality": "ECG",
+  "step": "",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-12-05",
+  "vignette": "18세 남자가 입대 신체검사에서 맥박이 불규칙하다는 말을 듣고 왔다. 두근거림, 어지럼, 실신, 운동 시 호흡곤란은 없다. 축구를 일주일에 세 번 한다. 가족 중 젊은 나이에 갑자기 사망한 사람은 없다. 혈압 118/72 mmHg, 맥박 분당 약 60회이며, 맥박은 숨을 들이쉴 때 빨라지고 내쉴 때 느려진다. 심잡음은 없다. 혈청 칼륨 4.2 mEq/L, 갑상선자극호르몬은 정상이다. 12유도 심전도는 그림과 같다.",
+  "question": "가장 적절한 처치는?",
+  "options": [
+   "추가 검사 없이 안심시킨다",
+   "24시간 활동 심전도 검사",
+   "베타차단제 투여",
+   "와파린 항응고 치료",
+   "영구 심박조율기 삽입"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답 핵심: II 리듬 스트립에서 <b>모든 QRS 앞에 위로 선 같은 모양의 P 파</b>가 있고 <b>PR 이 일정</b>하며 QRS 는 좁다 — 동리듬이다. 다만 <b>RR 간격이 약 0.78초에서 1.24초까지 서서히 늘었다 줄었다</b> 하여(최장과 최단의 차 0.16초 초과) <b>동성 부정맥</b>이다. 맥박이 들숨에 빨라지고 날숨에 느려지는 <b>호흡성 동성 부정맥</b>은 미주신경 긴장도가 높은 젊고 건강한 사람의 <b>정상 변이</b>이므로, 증상이 없으면 <b>추가 검사나 치료 없이 안심시킨다</b>.\n- 원리: <b>왜 숨에 따라 심박수가 변하는가</b>: 들숨 때 흉강 내압이 떨어지면 정맥 환류가 늘고, 폐 신장 수용체와 뇌간 호흡 중추의 연결을 통해 <b>미주신경 출력이 잠시 줄어</b> 동결절이 빨라진다. 날숨에는 미주신경 출력이 회복되어 느려진다. 그래서 동결절 자체는 정상인데 RR 만 호흡 주기에 맞춰 서서히 변한다 — P 파 모양과 PR 은 그대로다.<br> <b>왜 젊은 운동선수에서 뚜렷한가</b>: 미주신경 긴장도가 높을수록(젊은 나이, 지구력 운동) 이 변동 폭이 크고, 심장 자율신경 조절이 건강하다는 표지로 본다. 나이가 들거나 당뇨병성 자율신경병증·심부전이 있으면 오히려 줄어든다. 따라서 무증상의 호흡성 동성 부정맥은 병이 아니며 검사·약물·시술 대상이 아니다. 반대로 호흡과 관계없는 동성 부정맥이 고령자에서 동정지·서맥과 함께 나오면 동결절 기능부전을 의심해 활동 심전도로 확인한다.\n- 비교: <table><thead><tr><th style=\"width:26%\">불규칙한 맥</th><th style=\"width:37%\">호흡성 동성 부정맥 — 정답</th><th>동결절 기능부전(동기능부전 증후군)</th></tr></thead><tbody> <tr><td>나이·배경</td><td>젊고 건강함, 운동선수</td><td>대개 고령, 퇴행성 전도계 질환</td></tr> <tr><td>RR 변화</td><td><b>호흡에 맞춰 서서히</b> 늘고 줄어듦</td><td>호흡과 무관한 동정지·심한 동서맥(&lt;40회/분), 빈맥-서맥 교대</td></tr> <tr><td>증상</td><td>없음</td><td>어지럼·실신·피로(뇌 저관류)</td></tr> <tr><td>처치</td><td><b>안심시킴</b></td><td>증상과 리듬의 관련을 활동 심전도로 확인 → 영구 심박조율기</td></tr> </tbody></table> P 파·PR 이 일정하다는 것만으로는 둘을 가를 수 없다 — 「호흡과 연동되는가, 증상이 있는가」가 가른다.\n- 오답 이유:\n  - ② 24시간 활동 심전도는 실신·어지럼이 있거나 호흡과 무관한 긴 휴지가 보여 동결절 기능부전이나 간헐적 방실차단을 찾아야 한다면 정답이 된다.\n  - ③ 베타차단제는 증상이 있는 동빈맥이나 잦은 기외수축에서 쓰며, 미주신경성 변동인 동성 부정맥에는 오히려 서맥을 키울 수 있다.\n  - ④ 와파린 항응고는 P 파 없이 완전히 불규칙한 심방세동에서 뇌졸중 위험 점수가 높을 때 쓰는 것으로, P 파가 매번 있는 이 기록에는 해당하지 않는다.\n  - ⑤ 영구 심박조율기는 고령자의 증상 있는 동결절 기능부전이나 고도 방실차단이 확인된다면 정답이 되며, 무증상 젊은이의 정상 변이에는 쓰지 않는다.\n- 함정: 「불규칙한 맥 = 부정맥 검사·치료」로 반응하는 것 — 매 박동 앞에 같은 P 파가 있고 RR 이 숨에 따라 변하면 정상 변이다.\n- 학습목표: P 파·PR 이 일정하고 RR 만 호흡에 따라 서서히 변하는 젊은 사람의 동성 부정맥을 정상 변이로 판단하고, 추가 검사·치료 없이 안심시키는 것이 처치임을 안다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 251: The Bradyarrhythmias: Disorders of the Sinoatrial Node · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154\n\n## 출처\n- PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 15940 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "II 리듬 스트립에서 <b>모든 QRS 앞에 위로 선 같은 모양의 P 파</b>가 있고 <b>PR 이 일정</b>하며 QRS 는 좁다 — 동리듬이다. 다만 <b>RR 간격이 약 0.78초에서 1.24초까지 서서히 늘었다 줄었다</b> 하여(최장과 최단의 차 0.16초 초과) <b>동성 부정맥</b>이다. 맥박이 들숨에 빨라지고 날숨에 느려지는 <b>호흡성 동성 부정맥</b>은 미주신경 긴장도가 높은 젊고 건강한 사람의 <b>정상 변이</b>이므로, 증상이 없으면 <b>추가 검사나 치료 없이 안심시킨다</b>."
+   },
+   {
+    "k": "원리",
+    "v": "<b>왜 숨에 따라 심박수가 변하는가</b>: 들숨 때 흉강 내압이 떨어지면 정맥 환류가 늘고, 폐 신장 수용체와 뇌간 호흡 중추의 연결을 통해 <b>미주신경 출력이 잠시 줄어</b> 동결절이 빨라진다. 날숨에는 미주신경 출력이 회복되어 느려진다. 그래서 동결절 자체는 정상인데 RR 만 호흡 주기에 맞춰 서서히 변한다 — P 파 모양과 PR 은 그대로다.<br> <b>왜 젊은 운동선수에서 뚜렷한가</b>: 미주신경 긴장도가 높을수록(젊은 나이, 지구력 운동) 이 변동 폭이 크고, 심장 자율신경 조절이 건강하다는 표지로 본다. 나이가 들거나 당뇨병성 자율신경병증·심부전이 있으면 오히려 줄어든다. 따라서 무증상의 호흡성 동성 부정맥은 병이 아니며 검사·약물·시술 대상이 아니다. 반대로 호흡과 관계없는 동성 부정맥이 고령자에서 동정지·서맥과 함께 나오면 동결절 기능부전을 의심해 활동 심전도로 확인한다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:26%\">불규칙한 맥</th><th style=\"width:37%\">호흡성 동성 부정맥 — 정답</th><th>동결절 기능부전(동기능부전 증후군)</th></tr></thead><tbody> <tr><td>나이·배경</td><td>젊고 건강함, 운동선수</td><td>대개 고령, 퇴행성 전도계 질환</td></tr> <tr><td>RR 변화</td><td><b>호흡에 맞춰 서서히</b> 늘고 줄어듦</td><td>호흡과 무관한 동정지·심한 동서맥(&lt;40회/분), 빈맥-서맥 교대</td></tr> <tr><td>증상</td><td>없음</td><td>어지럼·실신·피로(뇌 저관류)</td></tr> <tr><td>처치</td><td><b>안심시킴</b></td><td>증상과 리듬의 관련을 활동 심전도로 확인 → 영구 심박조율기</td></tr> </tbody></table> P 파·PR 이 일정하다는 것만으로는 둘을 가를 수 없다 — 「호흡과 연동되는가, 증상이 있는가」가 가른다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "② 24시간 활동 심전도는 실신·어지럼이 있거나 호흡과 무관한 긴 휴지가 보여 동결절 기능부전이나 간헐적 방실차단을 찾아야 한다면 정답이 된다.\n③ 베타차단제는 증상이 있는 동빈맥이나 잦은 기외수축에서 쓰며, 미주신경성 변동인 동성 부정맥에는 오히려 서맥을 키울 수 있다.\n④ 와파린 항응고는 P 파 없이 완전히 불규칙한 심방세동에서 뇌졸중 위험 점수가 높을 때 쓰는 것으로, P 파가 매번 있는 이 기록에는 해당하지 않는다.\n⑤ 영구 심박조율기는 고령자의 증상 있는 동결절 기능부전이나 고도 방실차단이 확인된다면 정답이 되며, 무증상 젊은이의 정상 변이에는 쓰지 않는다."
+   },
+   {
+    "k": "함정",
+    "v": "「불규칙한 맥 = 부정맥 검사·치료」로 반응하는 것 — 매 박동 앞에 같은 P 파가 있고 RR 이 숨에 따라 변하면 정상 변이다."
+   },
+   {
+    "k": "학습목표",
+    "v": "P 파·PR 이 일정하고 RR 만 호흡에 따라 서서히 변하는 젊은 사람의 동성 부정맥을 정상 변이로 판단하고, 추가 검사·치료 없이 안심시키는 것이 처치임을 안다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 251: The Bradyarrhythmias: Disorders of the Sinoatrial Node · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154 ## 출처 PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 15940 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261204T201314Z_일일심전도_2026-12-05_1units_1q_789a9020",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "다음 처치",
+   "decision": "P 파·PR 이 일정하고 RR 만 호흡에 따라 변하는 무증상 젊은이의 동성 부정맥은 정상 변이라 안심시킨다",
+   "rival": [
+    "B"
+   ],
+   "discriminator": "증상이 없고 RR 변화가 호흡과 연동된다 — 활동 심전도로 찾을 병적 휴지·실신이 없다",
+   "steps": 3,
+   "chain": [
+    "영상: 모든 QRS 앞에 같은 모양의 P 파, PR 일정, 좁은 QRS → 동리듬",
+    "영상: II 리듬 스트립의 RR 이 약 0.78~1.24초로 서서히 변함 + 들숨에 빨라지는 맥 → 호흡성 동성 부정맥",
+    "무증상 젊은 사람의 정상 변이 → 추가 검사·치료 없이 안심"
+   ],
+   "key": [
+    {
+     "item": "영상: 모든 QRS 앞에 위로 선 같은 모양의 P 파와 일정한 PR",
+     "why": "동결절 기원 — 심방세동·방실차단이 아니다",
+     "also": []
+    },
+    {
+     "item": "영상: II 리듬 스트립의 RR 이 서서히 늘었다 줄었다 함",
+     "why": "동성 부정맥",
+     "also": []
+    },
+    {
+     "item": "맥박은 숨을 들이쉴 때 빨라지고 내쉴 때 느려진다",
+     "why": "호흡성 — 미주신경 변동",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "가족 중 젊은 나이에 갑자기 사망한 사람은 없다",
+     "why": "유전성 부정맥 증후군 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "혈청 칼륨 4.2 mEq/L, 갑상선자극호르몬은 정상이다",
+     "why": "전해질·갑상선 원인 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "두근거림, 어지럼, 실신, 운동 시 호흡곤란은 없다",
+     "why": "증상이 없어 활동 심전도·치료가 필요 없다",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "축구를 일주일에 세 번 한다",
+     "why": "미주신경 긴장도가 높은 배경 — 처치는 같다",
+     "also": []
+    }
+   ],
+   "summary": "모든 박동 앞에 같은 P 파가 있고 PR 이 일정하며 RR 만 호흡에 맞춰 서서히 변해 호흡성 동성 부정맥이다. 무증상 젊은이의 정상 변이이므로 추가 검사 없이 안심시킨다.",
+   "switch": {
+    "choice": "B",
+    "condition": "실신·어지럼이 있거나 호흡과 무관한 긴 휴지(동정지)가 보인다면 24시간 활동 심전도로 동결절 기능부전을 확인"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0903.png",
+   "caption": "12유도 심전도, 25 mm/s · 10 mm/mV, 3×4 + II 리듬 스트립 (PTB-XL ECG dataset, PhysioNet, CC BY 4.0 — 원신호 그대로 작도)",
+   "alt": "ECG 영상"
+  },
+  "attribution": {
+   "dataset": "PTB-XL, a large publicly available electrocardiography dataset",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+   "url": "https://physionet.org/content/ptb-xl/1.0.3/records500/15000/#files-panel",
+   "asset_id": "PTBXL-15940",
+   "text": "PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 15940"
+  },
+  "run_id": "20261204T201314Z_일일심전도_2026-12-05_1units_1q_789a9020",
+  "qid": "Q0001"
+ },
+ {
   "id": "imaging-2026-0902",
   "exam": "imaging",
   "style": "kmle_style",

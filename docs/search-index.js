@@ -5,12 +5,12 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4588,
+  "total": 4589,
   "byType": {
    "kmle": 2064,
+   "imaging": 902,
    "usmle": 312,
    "paper": 1020,
-   "imaging": 901,
    "concept": 274,
    "ailab": 14,
    "basic": 3
@@ -22,8 +22,8 @@ window.MEDKOS_INDEX = {
    "Pediatrics": 251,
    "Obstetrics & Gynecology": 184,
    "Psychiatry": 160,
+   "순환기": 159,
    "Pathology": 158,
-   "순환기": 158,
    "Neurology": 157,
    "Rheumatology": 156,
    "Orthopedics": 143,
@@ -82,7 +82,7 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3259,
+   "high": 3260,
    "medium": 1325,
    "low": 4
   },
@@ -376,6 +376,25 @@ window.MEDKOS_INDEX = {
    "path": "content/kmle/2026/kmle-2026-2086.md",
    "snippet": "58세 남자가 두 달 전부터 다리가 붓고 소변에 거품이 많이 인다며 왔다. 부종은 서서히 심해져 지금은 양말 자국이 깊게 남고, 아침에는 눈꺼풀도 붓는다. 소변 색은 평소와 같고 양도 줄지 않았다. 고혈압·당뇨병 진단을 받은 적이 없고, 진통소염제나 한약을 먹은 적도 없다. B형·C형 간염 검사는 음성이었고, 지난해 위·대장 내시경과 올해 흉부 X선 사진은 정상이었다. 피부 발진·관절통·입안 궤양은 없다. 진찰에서 양쪽 정강이",
    "text": "Nephrology Two Months of Swollen Legs and Foamy Urine with Normal Kidney Function in a Man in His Late Fifties without Diabetes nephrotic-syndrome glomerular-disease edema KMLE 2026 / Claude 58세 남자가 두 달 전부터 다리가 붓고 소변에 거품이 많이 인다며 왔다. 부종은 서서히 심해져 지금은 양말 자국이 깊게 남고, 아침에는 눈꺼풀도 붓는다. 소변 색은 평소와 같고 양도 줄지 않았다. 고혈압·당뇨병 진단을 받은 적이 없고, 진통소염제나 한약을 먹은 적도 없다. B형·C형 간염 검사는 음성이었고, 지난해 위·대장 내시경과 올해 흉부 X선 사진은 정상이었다. 피부 발진·관절통·입안 궤양은 없다. 진찰에서 양쪽 정강이에 오목부종이 있고 복수나 흉수 소견은 없다. 검사 결과는 자료와 같다. 가장 가능성이 높은 진단은? A. 미세변화병 B. 국소분절사구체경화증 C. 당뇨병콩팥병 D. IgA신병증 E. 막성신병증 성인 신증후군(단백뇨 8.2 g/g, 알부민 2.1 g/dL, 고콜레스테롤혈증)에 요 침사가 조용하고 보체가 정상이며, 항PLA2R 항체가 높게 양성이다. 이차 원인(당뇨병·간염·약물·악성종양) 단서가 없어 일차 막성신병증이다."
+  },
+  {
+   "id": "imaging-2026-0903",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 처치 — 검진에서 맥이 불규칙하다고 들은 18세 남성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261204T201314Z_일일심전도_2026-12-05_1units_1q_789a9020",
+   "confidence": "high",
+   "date": "2026-12-04",
+   "path": "content/imaging/2026/imaging-2026-0903.md",
+   "snippet": "18세 남자가 입대 신체검사에서 맥박이 불규칙하다는 말을 듣고 왔다. 두근거림, 어지럼, 실신, 운동 시 호흡곤란은 없다. 축구를 일주일에 세 번 한다. 가족 중 젊은 나이에 갑자기 사망한 사람은 없다. 혈압 118/72 mmHg, 맥박 분당 약 60회이며, 맥박은 숨을 들이쉴 때 빨라지고 내쉴 때 느려진다. 심잡음은 없다. 혈청 칼륨 4.2 mEq/L, 갑상선자극호르몬은 정상이다. 12유도 심전도는 그림과 같다. 가장 적절한",
+   "text": "순환기 심전도 처치 — 검진에서 맥이 불규칙하다고 들은 18세 남성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261204T201314Z_일일심전도_2026-12-05_1units_1q_789a9020 18세 남자가 입대 신체검사에서 맥박이 불규칙하다는 말을 듣고 왔다. 두근거림, 어지럼, 실신, 운동 시 호흡곤란은 없다. 축구를 일주일에 세 번 한다. 가족 중 젊은 나이에 갑자기 사망한 사람은 없다. 혈압 118/72 mmHg, 맥박 분당 약 60회이며, 맥박은 숨을 들이쉴 때 빨라지고 내쉴 때 느려진다. 심잡음은 없다. 혈청 칼륨 4.2 mEq/L, 갑상선자극호르몬은 정상이다. 12유도 심전도는 그림과 같다. 가장 적절한 처치는? A. 추가 검사 없이 안심시킨다 B. 24시간 활동 심전도 검사 C. 베타차단제 투여 D. 와파린 항응고 치료 E. 영구 심박조율기 삽입"
   },
   {
    "id": "usmle-2026-0325",
