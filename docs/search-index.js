@@ -5,11 +5,11 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4600,
+  "total": 4601,
   "byType": {
+   "concept": 279,
    "paper": 1024,
    "imaging": 905,
-   "concept": 278,
    "kmle": 2064,
    "usmle": 312,
    "ailab": 14,
@@ -76,19 +76,34 @@ window.MEDKOS_INDEX = {
    "Medical Imaging AI": 2,
    "AI Mentorship": 1,
    "Embryology": 1,
+   "Histology": 1,
    "ML Debugging": 1,
    "ML Engineering": 1,
    "Medical AI Curriculum": 1,
    "Urology": 1
   },
   "byConfidence": {
-   "medium": 1333,
+   "medium": 1334,
    "high": 3263,
    "low": 4
   },
   "tagCount": 5189
  },
  "docs": [
+  {
+   "id": "cn.histo.growth-plate.hypertrophic-zone-fracture-plane",
+   "type": "concept",
+   "unit": "",
+   "topic": "Histology",
+   "subtopic": "성장판 — 골절선은 비대층을, 성장은 증식층이",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-12-06",
+   "path": "content/concepts/histology/cn.histo.growth-plate.hypertrophic-zone-fracture-plane.md",
+   "snippet": "정상 — 연골이 자라 뼈로 바뀌는 줄 긴뼈의 길이는 성장판(골단판, physis)에서 연골세포가 증식하고 연골내 골화가 이어져 자라며, 에스트로겐으로 성장판이 닫히면 멈춘다 [[harrison 22: 421장 p.3261]]. 정상 성장판에는 휴지층 · 증식층 · 비대층 세 층의 연골세포가 있다 [[harrison 22: 421장 p.3270]]. 골단 쪽 휴지층의 세포가 증식층에서 분열해 세로 기둥을 쌓고, 비대층에서 부푼 ",
+   "text": "Histology 성장판 — 골절선은 비대층을, 성장은 증식층이 성장판(골단판, physis)의 층 구조와 성장판 골절의 골절면(zone of hypertrophy) 정상 — 연골이 자라 뼈로 바뀌는 줄 긴뼈의 길이는 성장판(골단판, physis)에서 연골세포가 증식하고 연골내 골화가 이어져 자라며, 에스트로겐으로 성장판이 닫히면 멈춘다 [[harrison 22: 421장 p.3261]]. 정상 성장판에는 휴지층 · 증식층 · 비대층 세 층의 연골세포가 있다 [[harrison 22: 421장 p.3270]]. 골단 쪽 휴지층의 세포가 증식층에서 분열해 세로 기둥을 쌓고, 비대층에서 부푼 뒤 기질이 석회화된다. 늦은 비대 연골세포는 죽거나 조골세포 전구가 되고, 석회화 연골 위에 뼈가 얹혀 일차 해면골이 된다 [[harrison 22: 421장 p.3260]] [[harrison 22: 421장 p.3259]]. 고장 — 성장판은 비대층에서 갈라진다 연골인 성장판은 둘레 뼈 · 인대보다 약해 아이의 손 짚음 손상이 성장판을 벌린다(→ 소아 뼈 기초 정리본). 성장판 안에서도 강도가 다르다. 휴지 · 증식층은 세포 사이 연골 기질이 많아 질기고, 일차 해면골은 이미 석회화된 뼈다. 비대층은 세포가 부피 대부분을 차지해 기질이 얇고 석회화 전이라, 전단 · 비틀림이 여기서 성장판을 가른다. 그래서 I 형(성장판만)과 II 형(성장판 + 골간단 골편)은 골절면이 비대층이고, 휴지 · 증식층은 골단과 그 혈류에 붙은 채 남는다. III · IV 형은 골절선이 성장판을 세로로 가로질러 증식층을 끊고, V 형은 성장판이 짓눌린다 — 끊긴 자리에 골다리가 생기면 성장 정지 · 각 변형이 온다. 소견으로 — 층이 X선 모양을 정한다 비대층에서 갈라진 골단은 골단과 함께 통째로 밀리고(I 형은 성장판 넓어짐만), 골막이 온전한 쪽으로 빠져나간 골간단 조각이 II 형의 삼각 골편이다. 구루병에서는 늦은 비대 연골세포가 죽지 못해 비대층이 넓어지고, X선의 넓고 퍼진 성장판 · 갈비연골 접합부 혹(구루병 염주)이 된다 [[harrison 22: 421장 p.3270]] [[harrison 22: 421장 p.3271]]. 임상 판단으로 — 이 기전이 가르는 선택 I · II 형은 증식층이 남아 대개 닫힌 정복 · 석고 고정으로 성장 장애 없이 붙는다(→ Salter Harris II 치유 정리본). III · IV 형은 관절면과 증식층을 맞춰야 해 정확한 정복이 필요하고, V 형은 첫 X선이 정상일 수 있어 성장 정지를 추적한다. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 22판 421장 p.3259~3261 · p.3270~3271 — 성장판 층 · 연골내 골화 · 구루병의 비대층만 대조했고, 성장판 골절면과 Salter Harris 분류는 해리슨이 다루지 않는다)"
+  },
   {
    "id": "paper-2026-1024",
    "type": "paper",

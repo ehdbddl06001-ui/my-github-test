@@ -77391,6 +77391,7 @@ window.IMAGING_QUESTIONS = [
    }
   },
   "reviewStatus": "unreviewed",
+  "objective": "cn.histo.growth-plate.hypertrophic-zone-fracture-plane",
   "figureImg": {
    "src": "assets/imaging/imaging-2026-0322.png",
    "caption": "오른쪽 손목 측면 단순 X선, 위치 표지는 원본의 것, 크기 조정만 (GRAZPEDWRI-DX, figshare, CC BY 4.0)",

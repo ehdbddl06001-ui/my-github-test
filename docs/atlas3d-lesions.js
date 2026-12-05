@@ -477,7 +477,7 @@ window.ATLAS3D_LESIONS = {
      "look": [],
      "answer": "비대층",
      "caption": "오른쪽 손목 측면 단순 X선, 위치 표지는 원본의 것, 크기 조정만 (GRAZPEDWRI-DX, figshare, CC BY 4.0)",
-     "conceptId": "",
+     "conceptId": "cn.histo.growth-plate.hypertrophic-zone-fracture-plane",
      "qid": "imaging-2026-0322",
      "credit": "GRAZPEDWRI-DX (figshare, CC BY 4.0)",
      "license": "Creative Commons Attribution 4.0 International",
@@ -6821,6 +6821,14 @@ window.ATLAS3D_LESIONS = {
     "scene": "o3d-hand",
     "title": "손목 삼각섬유연골(TFCC) 석회화 · 류마티스 관절염 변형",
     "category": "lesion"
+   }
+  ],
+  "cn.histo.growth-plate.hypertrophic-zone-fracture-plane": [
+   {
+    "id": "lesion.ortho.distal-radius-physeal",
+    "scene": "o3d-hand",
+    "title": "소아 원위 노뼈 성장판 골절 (Salter-Harris II형 · 치유 가골)",
+    "category": "fracture"
    }
   ],
   "cn.ortho.torus-fracture.splint-no-reduction": [
