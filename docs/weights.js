@@ -7,8 +7,8 @@ window.MEDKOS_WEIGHTS = {
  "topics": {
   "Infectious Disease": 1.22,
   "Allergy": 1.13,
-  "Cardiology": 1.21,
-  "Medical Law": 1.07,
+  "Cardiology": 1.23,
+  "Medical Law": 1.06,
   "Nephrology": 1.07,
   "Urology": 1.09,
   "General Surgery": 1.02,
@@ -30,8 +30,8 @@ window.MEDKOS_WEIGHTS = {
   "Obstetrics & Gynecology": 0.74
  },
  "targets": {
-  "치료": 1.16,
-  "다음 처치": 1.0,
+  "치료": 1.15,
+  "다음 처치": 1.01,
   "검사 선택": 1.01,
   "기전": 0.86,
   "진단": 0.81,
@@ -43,8 +43,8 @@ window.MEDKOS_WEIGHTS = {
  "live": {
   "asof": "2026-12-05",
   "exam_factor": 0.912,
-  "medkos_first_attempts": 155,
-  "medkos_wrong": 88
+  "medkos_first_attempts": 156,
+  "medkos_wrong": 89
  },
  "exam": {
   "date": "2026-11-27",
@@ -1101,6 +1101,12 @@ window.MEDKOS_WEIGHTS = {
    0,
    "2026-12-02",
    "2026-12-02T02:24:02.849Z"
+  ],
+  [
+   "imaging-2026-0903",
+   0,
+   "2026-12-05",
+   "2026-12-05T01:37:40.092Z"
   ]
  ]
 };
