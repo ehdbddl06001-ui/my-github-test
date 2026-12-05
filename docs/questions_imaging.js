@@ -2,6 +2,414 @@
 // 원본: content/imaging/**/*.md  →  `python pipelines/export_imaging_web.py`로 재생성
 window.IMAGING_QUESTIONS = [
  {
+  "id": "imaging-2026-0906",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "순환기",
+  "kmleTopic": "",
+  "track": "",
+  "weakPoint": "",
+  "subject_file": "순환기",
+  "setSubject": "순환기 — 12유도 심전도 판독",
+  "subtopic": "ECG reading — routine visit in an older woman",
+  "type": "ECG reading — routine visit in an older woman",
+  "modality": "ECG",
+  "step": "Step 2",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-12-06",
+  "vignette": "A 66-year-old woman comes to the physician for a routine health maintenance examination. She feels well and has had no palpitations, dizziness, or syncope. She has hypothyroidism treated with levothyroxine and takes no other medications. Temperature is 36.7°C (98.1°F), pulse is 78/min, respirations are 14/min, and blood pressure is 128/76 mm Hg. Cardiac examination shows no murmurs. Serum potassium is 4.3 mEq/L and TSH is within the reference range. A 12-lead ECG is shown.",
+  "question": "Which of the following is the most likely diagnosis?",
+  "options": [
+   "Third-degree atrioventricular block",
+   "Ventricular preexcitation",
+   "First-degree atrioventricular block",
+   "Second-degree atrioventricular block, Mobitz type I",
+   "Second-degree atrioventricular block, Mobitz type II"
+  ],
+  "answer": 3,
+  "explanationText": "- 정답 핵심: The lead II rhythm strip shows sinus rhythm at <b>about 78/min</b> with slight beat-to-beat variation in the RR interval. <b>Every P wave is followed by a narrow QRS</b>, and the <b>PR interval is about 0.22 s and the same in every beat</b> — longer than the 0.20-s upper limit but constant, with <b>no dropped beats</b>. A uniformly prolonged PR with 1:1 conduction is <b>first-degree AV block</b>, which in an asymptomatic patient needs no treatment.\n- 원리: <b>What the PR interval measures</b>: It runs from the start of atrial depolarization to the start of ventricular depolarization, so it includes atrial conduction, the AV node, the His bundle, and the bundle branches. Most of the time is spent in the AV node, where conduction is deliberately slow (calcium-channel–dependent action potentials) to let the atria finish filling the ventricles.<br> <b>Why it becomes prolonged</b>: Age-related fibrosis of the conduction system, high vagal tone (athletes, sleep), and AV-nodal blocking drugs (β-blockers, nondihydropyridine calcium-channel blockers, digoxin) slow nodal conduction. Every impulse still gets through — just later — so the PR is long but fixed and each P has its QRS.<br> <b>Why it is usually benign</b>: With a narrow QRS the delay is almost always within the AV node, which rarely progresses abruptly to complete block. A very long PR (> 0.30 s) can cause symptoms by making atrial contraction occur against closed AV valves, and a long PR with a wide QRS raises concern for infranodal disease.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">First-degree AV block (answer)</th><th>Mobitz type I (Wenckebach)</th></tr></thead><tbody> <tr><td>PR interval</td><td><b>&gt; 0.20 s and constant</b></td><td><b>Progressively lengthens</b> beat to beat</td></tr> <tr><td>Dropped QRS</td><td><b>None</b> — every P conducts</td><td>Yes — a P wave is not followed by a QRS, then the cycle repeats</td></tr> <tr><td>RR pattern</td><td>Follows the sinus rate</td><td>Group beating; the pause is shorter than two PP intervals</td></tr> <tr><td>Level of block</td><td>AV node</td><td>Usually AV node</td></tr> </tbody></table> Both can show a long PR. Measure the PR in several consecutive beats: if it never changes and no P is left without a QRS, it is first-degree block.\n- 오답 이유:\n  - (A) Third-degree block would be correct if P waves and QRS complexes marched independently with no fixed PR and a slow escape rhythm.\n  - (B) Ventricular preexcitation would be correct if the PR were short (< 0.12 s) with a slurred delta wave widening the QRS upstroke.\n  - (D) Mobitz type I would be correct if the PR interval lengthened progressively until a P wave was not conducted, producing grouped beating.\n  - (E) Mobitz type II would be correct if the PR were constant but some P waves were suddenly not followed by a QRS, often with a wide QRS.\n- 함정: Calling any long PR a 'second-degree' block — look for a P wave without a QRS before upgrading the diagnosis.\n- 학습목표: Read a constant PR interval longer than 0.20 s with every P wave conducted as first-degree AV block and distinguish it from Mobitz type I second-degree block\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 252: The Bradyarrhythmias: Disorders of the Atrioventricular Node · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154\n\n## 출처\n- PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 18458 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "The lead II rhythm strip shows sinus rhythm at <b>about 78/min</b> with slight beat-to-beat variation in the RR interval. <b>Every P wave is followed by a narrow QRS</b>, and the <b>PR interval is about 0.22 s and the same in every beat</b> — longer than the 0.20-s upper limit but constant, with <b>no dropped beats</b>. A uniformly prolonged PR with 1:1 conduction is <b>first-degree AV block</b>, which in an asymptomatic patient needs no treatment."
+   },
+   {
+    "k": "원리",
+    "v": "<b>What the PR interval measures</b>: It runs from the start of atrial depolarization to the start of ventricular depolarization, so it includes atrial conduction, the AV node, the His bundle, and the bundle branches. Most of the time is spent in the AV node, where conduction is deliberately slow (calcium-channel–dependent action potentials) to let the atria finish filling the ventricles.<br> <b>Why it becomes prolonged</b>: Age-related fibrosis of the conduction system, high vagal tone (athletes, sleep), and AV-nodal blocking drugs (β-blockers, nondihydropyridine calcium-channel blockers, digoxin) slow nodal conduction. Every impulse still gets through — just later — so the PR is long but fixed and each P has its QRS.<br> <b>Why it is usually benign</b>: With a narrow QRS the delay is almost always within the AV node, which rarely progresses abruptly to complete block. A very long PR (> 0.30 s) can cause symptoms by making atrial contraction occur against closed AV valves, and a long PR with a wide QRS raises concern for infranodal disease."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">First-degree AV block (answer)</th><th>Mobitz type I (Wenckebach)</th></tr></thead><tbody> <tr><td>PR interval</td><td><b>&gt; 0.20 s and constant</b></td><td><b>Progressively lengthens</b> beat to beat</td></tr> <tr><td>Dropped QRS</td><td><b>None</b> — every P conducts</td><td>Yes — a P wave is not followed by a QRS, then the cycle repeats</td></tr> <tr><td>RR pattern</td><td>Follows the sinus rate</td><td>Group beating; the pause is shorter than two PP intervals</td></tr> <tr><td>Level of block</td><td>AV node</td><td>Usually AV node</td></tr> </tbody></table> Both can show a long PR. Measure the PR in several consecutive beats: if it never changes and no P is left without a QRS, it is first-degree block."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(A) Third-degree block would be correct if P waves and QRS complexes marched independently with no fixed PR and a slow escape rhythm.\n(B) Ventricular preexcitation would be correct if the PR were short (< 0.12 s) with a slurred delta wave widening the QRS upstroke.\n(D) Mobitz type I would be correct if the PR interval lengthened progressively until a P wave was not conducted, producing grouped beating.\n(E) Mobitz type II would be correct if the PR were constant but some P waves were suddenly not followed by a QRS, often with a wide QRS."
+   },
+   {
+    "k": "함정",
+    "v": "Calling any long PR a 'second-degree' block — look for a P wave without a QRS before upgrading the diagnosis."
+   },
+   {
+    "k": "학습목표",
+    "v": "Read a constant PR interval longer than 0.20 s with every P wave conducted as first-degree AV block and distinguish it from Mobitz type I second-degree block"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 252: The Bradyarrhythmias: Disorders of the Atrioventricular Node · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154 ## 출처 PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 18458 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261205T201459Z_일일심전도_2026-12-06_3units_3q_49cf0235",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "PR 이 0.20초를 넘어 일정하고 모든 P 가 QRS 로 이어지면 1도 방실차단이다",
+   "rival": [
+    "D"
+   ],
+   "discriminator": "PR 이 박동마다 같고 QRS 가 빠지는 P 파가 없다 — 모비츠 1형은 PR 이 점점 길어지다 하나가 빠진다",
+   "steps": 2,
+   "chain": [
+    "영상: II 리듬 스트립 동리듬 약 78회/분, 모든 P 뒤에 좁은 QRS",
+    "영상: PR 약 0.22초로 모든 박동에서 일정, 탈락 박동 없음 → 1도 방실차단"
+   ],
+   "key": [
+    {
+     "item": "영상: PR 약 0.22초로 모든 박동에서 일정",
+     "why": "0.20초 초과의 고정된 PR",
+     "also": []
+    },
+    {
+     "item": "영상: 모든 P 파 뒤에 QRS, 탈락 박동 없음",
+     "why": "1:1 전도 — 2도·3도 차단 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "takes no other medications",
+     "why": "방실결절 차단 약물에 의한 PR 연장 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "no palpitations, dizziness, or syncope",
+     "why": "무증상 — 치료가 필요 없는 상태임을 뒷받침",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "TSH is within the reference range",
+     "why": "갑상선 기능 정상 — 판독 자체에는 영향이 적다",
+     "also": []
+    },
+    {
+     "item": "Serum potassium is 4.3 mEq/L",
+     "why": "전해질 정상 — 판독에 결정적이지 않다",
+     "also": []
+    }
+   ],
+   "summary": "동리듬에서 PR 이 약 0.22초로 길지만 일정하고 모든 P 가 QRS 로 이어진다. 1도 방실차단으로 판독한다.",
+   "switch": {
+    "choice": "D",
+    "condition": "PR 이 박동마다 점점 길어지다 한 P 파 뒤에 QRS 가 빠지는 묶음이 반복되었다면 2도 방실차단 모비츠 1형"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0906.png",
+   "caption": "12-lead ECG, 25 mm/s, 10 mm/mV, 3×4 + lead II rhythm strip (PTB-XL, PhysioNet, CC BY 4.0; raw signal, no filtering)",
+   "alt": "ECG 영상"
+  },
+  "attribution": {
+   "dataset": "PTB-XL, a large publicly available electrocardiography dataset",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+   "url": "https://physionet.org/content/ptb-xl/1.0.3/records500/18000/#files-panel",
+   "asset_id": "PTBXL-18458",
+   "text": "PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 18458"
+  },
+  "run_id": "20261205T201459Z_일일심전도_2026-12-06_3units_3q_49cf0235",
+  "qid": "Q0003"
+ },
+ {
+  "id": "imaging-2026-0905",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "순환기",
+  "kmleTopic": "Cardiology",
+  "track": "",
+  "weakPoint": "",
+  "subject_file": "순환기",
+  "setSubject": "순환기 — 12유도 심전도 판독",
+  "subtopic": "심전도 처치 — 새로 발견된 고혈압과 흉부 유도 고전압",
+  "type": "심전도 처치 — 새로 발견된 고혈압과 흉부 유도 고전압",
+  "modality": "ECG",
+  "step": "",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-12-06",
+  "vignette": "68세 여자가 석 달 전 건강검진에서 혈압이 높다는 말을 듣고 왔다. 그 뒤 가정혈압 평균은 152/94 mmHg 였다. 두통, 가슴 통증, 숨참은 없다. 혈압 158/96 mmHg, 맥박 72회/분, 호흡수 14회/분 이다. 심잡음은 없고 폐 소리는 깨끗하며 하지 부종은 없다. 혈청 크레아티닌 0.8 mg/dL, 칼륨 4.2 mEq/L 이고 소변 단백은 음성이다. 12유도 심전도는 그림과 같다.",
+  "question": "다음 검사로 가장 적절한 것은?",
+  "options": [
+   "심장 초음파검사",
+   "심장 자기공명영상",
+   "운동부하 심전도검사",
+   "관상동맥 CT 혈관조영술",
+   "24시간 활동 심전도검사"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답 핵심: 동리듬 약 72회/분, PR·QRS 폭과 축은 정상이다. <b>V1 의 S 파가 약 18 mm, V5 의 R 파가 약 19 mm</b>로 합이 약 37 mm 라 <b>Sokolow-Lyon 전압 기준(35 mm 초과)을 넘는다</b>. V5·V6 에 ST 하강·T 역위(strain)는 없다. 심전도 전압만으로는 좌심실 비대를 확정할 수 없다(마른 체형·고령 여성에서 위양성, 민감도도 낮다). 새로 발견된 고혈압에서 표적장기 손상(좌심실 비대)을 확인해야 위험도와 치료 강도를 정할 수 있으므로 <b>심장 초음파검사</b>로 좌심실 벽 두께·질량을 잰다.\n- 원리: <b>왜 전압이 높아지는가</b>: QRS 전압은 좌심실 근육의 양과 전극까지의 거리에 비례한다. 압력 과부하로 좌심실 벽이 두꺼워지면 왼쪽·뒤쪽으로 향하는 전류가 커져 V5·V6 의 R 과 V1·V2 의 S 가 함께 커진다 — Sokolow-Lyon 은 이 둘을 더한 값이다.<br> <b>왜 심전도만으로 정하지 않는가</b>: 전압은 심장 바깥 요인(흉벽 두께·유방 조직·폐·나이)에도 좌우된다. 그래서 전압 기준의 민감도는 대개 50 % 미만이고, 흉벽이 얇은 사람에서는 근육이 정상이어도 기준을 넘는다. 비대가 진행해 재분극이 바뀌면(strain — V5·V6 ST 하강과 비대칭 T 역위) 특이도가 높아지지만 이 환자에게는 없다.<br> <b>왜 심장 초음파인가</b>: 좌심실 비대는 고혈압성 표적장기 손상이며 심혈관 위험을 높인다. 심장 초음파는 침습이 없고 쉽게 할 수 있으며, 벽 두께·좌심실 질량·이완 기능·좌심방 크기를 한 번에 보여 준다. 비대가 확인되면 위험도가 올라가 목표 혈압 달성을 더 서두르고, 레닌-안지오텐신계 억제제처럼 비대를 되돌리는 약을 우선한다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">심장 초음파 — 정답</th><th>심장 자기공명영상</th></tr></thead><tbody> <tr><td>순서</td><td><b>첫 검사</b></td><td>초음파가 부족할 때의 다음 검사</td></tr> <tr><td>장점</td><td>비침습·쉽게 반복, 벽 두께·질량·이완 기능·판막을 함께 봄</td><td>질량 측정이 가장 정확, 조직 특성(섬유화·침윤) 평가</td></tr> <tr><td>쓰는 때</td><td>고혈압 + 심전도 전압 이상</td><td>음향창이 나쁘거나 비대형 심근병증·아밀로이드증 같은 침윤 질환 의심</td></tr> <tr><td>단점</td><td>음향창에 따라 화질 차이</td><td>비용·접근성, 조영제</td></tr> </tbody></table> 「무엇이 가장 정확한가」가 아니라 「무엇을 먼저 하는가」를 묻는다 — 첫 검사는 초음파, 초음파로 원인을 못 가릴 때 자기공명영상이다.\n- 오답 이유:\n  - ② 심장 자기공명영상은 초음파 음향창이 나빠 판독이 어렵거나 비대형 심근병증·심장 아밀로이드증 같은 침윤성 질환을 의심할 때라면 정답이 된다.\n  - ③ 운동부하 심전도검사는 운동 때 생기는 흉통처럼 안정형 협심증이 의심되는 증상이 있다면 정답이 되지만 이 환자는 증상이 없다.\n  - ④ 관상동맥 CT 혈관조영술은 중등도 위험의 흉통이 있어 관상동맥 협착을 확인해야 할 때라면 정답이 되며 무증상 고혈압의 표적장기 평가가 아니다.\n  - ⑤ 24시간 활동 심전도검사는 두근거림·실신처럼 간헐적인 부정맥이 의심될 때라면 정답이 되지만 이 심전도는 규칙적인 동리듬이다.\n- 함정: 전압 기준만으로 좌심실 비대를 확정하거나, 「정상 범위 근처」라고 무시하는 것 — 고혈압 환자는 초음파로 확인한다.\n- 학습목표: 흉부 유도 고전압(Sokolow-Lyon 기준 충족)을 판독하고, 심전도 전압 기준은 특이도·민감도가 낮으므로 고혈압 환자의 좌심실 비대는 심장 초음파로 확인함을 안다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 288: Hypertension · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 248: Noninvasive Cardiac Imaging: Echocardiography, Nuclear Cardiology, and Magnetic Resonance/ Computed Tomography Imaging · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154\n\n## 출처\n- PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 4731 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "동리듬 약 72회/분, PR·QRS 폭과 축은 정상이다. <b>V1 의 S 파가 약 18 mm, V5 의 R 파가 약 19 mm</b>로 합이 약 37 mm 라 <b>Sokolow-Lyon 전압 기준(35 mm 초과)을 넘는다</b>. V5·V6 에 ST 하강·T 역위(strain)는 없다. 심전도 전압만으로는 좌심실 비대를 확정할 수 없다(마른 체형·고령 여성에서 위양성, 민감도도 낮다). 새로 발견된 고혈압에서 표적장기 손상(좌심실 비대)을 확인해야 위험도와 치료 강도를 정할 수 있으므로 <b>심장 초음파검사</b>로 좌심실 벽 두께·질량을 잰다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>왜 전압이 높아지는가</b>: QRS 전압은 좌심실 근육의 양과 전극까지의 거리에 비례한다. 압력 과부하로 좌심실 벽이 두꺼워지면 왼쪽·뒤쪽으로 향하는 전류가 커져 V5·V6 의 R 과 V1·V2 의 S 가 함께 커진다 — Sokolow-Lyon 은 이 둘을 더한 값이다.<br> <b>왜 심전도만으로 정하지 않는가</b>: 전압은 심장 바깥 요인(흉벽 두께·유방 조직·폐·나이)에도 좌우된다. 그래서 전압 기준의 민감도는 대개 50 % 미만이고, 흉벽이 얇은 사람에서는 근육이 정상이어도 기준을 넘는다. 비대가 진행해 재분극이 바뀌면(strain — V5·V6 ST 하강과 비대칭 T 역위) 특이도가 높아지지만 이 환자에게는 없다.<br> <b>왜 심장 초음파인가</b>: 좌심실 비대는 고혈압성 표적장기 손상이며 심혈관 위험을 높인다. 심장 초음파는 침습이 없고 쉽게 할 수 있으며, 벽 두께·좌심실 질량·이완 기능·좌심방 크기를 한 번에 보여 준다. 비대가 확인되면 위험도가 올라가 목표 혈압 달성을 더 서두르고, 레닌-안지오텐신계 억제제처럼 비대를 되돌리는 약을 우선한다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">심장 초음파 — 정답</th><th>심장 자기공명영상</th></tr></thead><tbody> <tr><td>순서</td><td><b>첫 검사</b></td><td>초음파가 부족할 때의 다음 검사</td></tr> <tr><td>장점</td><td>비침습·쉽게 반복, 벽 두께·질량·이완 기능·판막을 함께 봄</td><td>질량 측정이 가장 정확, 조직 특성(섬유화·침윤) 평가</td></tr> <tr><td>쓰는 때</td><td>고혈압 + 심전도 전압 이상</td><td>음향창이 나쁘거나 비대형 심근병증·아밀로이드증 같은 침윤 질환 의심</td></tr> <tr><td>단점</td><td>음향창에 따라 화질 차이</td><td>비용·접근성, 조영제</td></tr> </tbody></table> 「무엇이 가장 정확한가」가 아니라 「무엇을 먼저 하는가」를 묻는다 — 첫 검사는 초음파, 초음파로 원인을 못 가릴 때 자기공명영상이다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "② 심장 자기공명영상은 초음파 음향창이 나빠 판독이 어렵거나 비대형 심근병증·심장 아밀로이드증 같은 침윤성 질환을 의심할 때라면 정답이 된다.\n③ 운동부하 심전도검사는 운동 때 생기는 흉통처럼 안정형 협심증이 의심되는 증상이 있다면 정답이 되지만 이 환자는 증상이 없다.\n④ 관상동맥 CT 혈관조영술은 중등도 위험의 흉통이 있어 관상동맥 협착을 확인해야 할 때라면 정답이 되며 무증상 고혈압의 표적장기 평가가 아니다.\n⑤ 24시간 활동 심전도검사는 두근거림·실신처럼 간헐적인 부정맥이 의심될 때라면 정답이 되지만 이 심전도는 규칙적인 동리듬이다."
+   },
+   {
+    "k": "함정",
+    "v": "전압 기준만으로 좌심실 비대를 확정하거나, 「정상 범위 근처」라고 무시하는 것 — 고혈압 환자는 초음파로 확인한다."
+   },
+   {
+    "k": "학습목표",
+    "v": "흉부 유도 고전압(Sokolow-Lyon 기준 충족)을 판독하고, 심전도 전압 기준은 특이도·민감도가 낮으므로 고혈압 환자의 좌심실 비대는 심장 초음파로 확인함을 안다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 288: Hypertension · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 248: Noninvasive Cardiac Imaging: Echocardiography, Nuclear Cardiology, and Magnetic Resonance/ Computed Tomography Imaging · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154 ## 출처 PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 4731 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261205T201459Z_일일심전도_2026-12-06_3units_3q_49cf0235",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "검사 선택",
+   "decision": "고혈압 환자의 심전도 전압 기준 충족은 좌심실 비대를 확정하지 못하므로 심장 초음파로 표적장기 손상을 확인한다",
+   "rival": [
+    "B"
+   ],
+   "discriminator": "침윤성 질환을 의심할 단서가 없고 첫 평가 단계다 — 첫 검사는 심장 초음파, 자기공명영상은 그 다음",
+   "steps": 3,
+   "chain": [
+    "영상: 동리듬 약 72회/분, PR·QRS·축 정상",
+    "영상: S(V1) 약 18 mm + R(V5) 약 19 mm ≈ 37 mm, strain 없음 → 흉부 유도 고전압(전압 기준만 충족)",
+    "새로 발견된 고혈압 + 전압 이상 → 좌심실 비대 확인을 위해 심장 초음파"
+   ],
+   "key": [
+    {
+     "item": "영상: S(V1) + R(V5) 약 37 mm",
+     "why": "Sokolow-Lyon 전압 기준 충족",
+     "also": []
+    },
+    {
+     "item": "가정혈압 평균은 152/94 mmHg",
+     "why": "고혈압 확진 — 표적장기 손상 평가 대상",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "두통, 가슴 통증, 숨참은 없다",
+     "why": "운동부하검사·관상동맥 CT 의 적응증인 흉통 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "영상: V5·V6 ST 하강·T 역위 없음",
+     "why": "strain 이 없어 심전도만으로 비대를 확정하지 못한다 — 확인 검사가 필요",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "소변 단백은 음성",
+     "why": "다른 표적장기(신장) 평가 — 심장 검사 선택에는 영향이 적다",
+     "also": []
+    },
+    {
+     "item": "칼륨 4.2 mEq/L",
+     "why": "이차성(알도스테론증) 단서가 없다 — 검사 선택에 결정적이지 않다",
+     "also": []
+    }
+   ],
+   "summary": "흉부 유도 전압이 Sokolow-Lyon 기준을 넘지만 strain 은 없다. 새로 발견된 고혈압의 좌심실 비대를 확인하려면 심장 초음파를 먼저 한다.",
+   "switch": {
+    "choice": "B",
+    "condition": "심장 초음파에서 벽이 비대칭으로 두껍고 혈압에 비해 비대가 지나쳐 침윤성 질환이나 비대형 심근병증이 의심된다면 심장 자기공명영상"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0905.png",
+   "caption": "12유도 심전도, 25 mm/s · 10 mm/mV, 3×4 + II 리듬 스트립 (PTB-XL ECG dataset, PhysioNet, CC BY 4.0 — 원신호 그대로 작도)",
+   "alt": "ECG 영상"
+  },
+  "attribution": {
+   "dataset": "PTB-XL, a large publicly available electrocardiography dataset",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+   "url": "https://physionet.org/content/ptb-xl/1.0.3/records500/04000/#files-panel",
+   "asset_id": "PTBXL-04731",
+   "text": "PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 4731"
+  },
+  "run_id": "20261205T201459Z_일일심전도_2026-12-06_3units_3q_49cf0235",
+  "qid": "Q0002"
+ },
+ {
+  "id": "imaging-2026-0904",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "순환기",
+  "kmleTopic": "Cardiology",
+  "track": "",
+  "weakPoint": "",
+  "subject_file": "순환기",
+  "setSubject": "순환기 — 12유도 심전도 판독",
+  "subtopic": "심전도 판독 — 검진에서 심전도 이상을 들은 고혈압 고령 남성",
+  "type": "심전도 판독 — 검진에서 심전도 이상을 들은 고혈압 고령 남성",
+  "modality": "ECG",
+  "step": "",
+  "difficulty": 3,
+  "difficultyLabel": "중",
+  "created": "2026-12-06",
+  "vignette": "74세 남자가 건강검진에서 심전도 이상이 있다는 말을 듣고 왔다. 20년 전부터 고혈압으로 약을 먹고 있다. 가슴 통증, 두근거림, 실신은 없고 평지를 걸을 때 숨차지 않다. 담배는 피우지 않는다. 혈압 146/88 mmHg, 맥박 80회/분이고 규칙적이다. 호흡수 16회/분, 체온 36.5 ℃ 이다. 경정맥 확장은 없고 심잡음은 들리지 않는다. 폐 소리는 깨끗하고 하지 부종은 없다. 12유도 심전도는 그림과 같다.",
+  "question": "심전도 판독으로 가장 적절한 것은?",
+  "options": [
+   "완전 좌각차단",
+   "좌심방 확장",
+   "우심방 확장",
+   "1도 방실차단",
+   "완전 우각차단"
+  ],
+  "answer": 2,
+  "explanationText": "- 정답 핵심: II 리듬 스트립에서 모든 QRS 앞에 같은 모양의 P 파가 있고 RR 이 규칙적인 <b>동리듬, 약 80회/분</b>이다. PR 은 약 0.17초로 정상이고 QRS 는 좁다. <b>V1 의 P 파가 작은 양성 뒤에 넓고 깊은 음성 성분</b>(약 1 mm 이상 깊이, 0.04초 이상 폭)으로 끝난다 — 좌심방 탈분극이 늦고 크다는 뜻이며 <b>좌심방 확장</b>으로 판독한다. II 의 P 파는 낮아 우심방 확장의 높고 뾰족한 P 는 없다. 축은 I 양성·III 깊은 음성으로 왼쪽으로 치우쳐 있으나 보기에는 없는 소견이다.\n- 원리: <b>왜 V1 의 P 파 뒤쪽이 좌심방을 보여 주는가</b>: 동결절은 우심방 위쪽에 있어 우심방이 먼저, 좌심방이 나중에 탈분극한다. 그래서 P 파의 앞부분은 우심방, 뒷부분은 좌심방의 전기다. 좌심방은 몸의 뒤쪽에 놓여 있어 좌심방의 전류는 앞가슴의 V1 에서 멀어지는 방향 — V1 P 파의 <b>뒤쪽 음성 성분</b>이 된다.<br> <b>왜 커지는가</b>: 오래된 고혈압으로 좌심실이 두꺼워지고 이완이 나빠지면 좌심실 충만압이 올라가고, 그 압력이 좌심방에 걸려 좌심방이 늘어나고 전도가 느려진다. 늘어난 좌심방은 더 많은 전기를 더 오래 내므로 V1 의 음성 끝 성분이 1 mm 이상 깊고 0.04초 이상 넓어진다(II 에서는 0.12초 이상 넓고 쌍봉인 P 로 보이기도 한다).<br> <b>판독 뒤 할 일</b>: 심전도의 좌심방 확장은 민감도가 낮은 간접 소견이다. 고혈압성 심장 변화·승모판 질환을 심초음파로 확인하고, 좌심방 확장은 심방세동의 위험 인자이므로 맥이 불규칙해지는지 관찰한다.\n- 비교: <table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">좌심방 확장 — 정답</th><th>우심방 확장</th></tr></thead><tbody> <tr><td>가장 잘 보이는 유도</td><td><b>V1</b>(음성 끝 성분), II(넓은 P)</td><td><b>II·III·aVF</b>(높은 P), V1(양성 앞 성분)</td></tr> <tr><td>P 파 모양</td><td>넓다 — II 에서 0.12초 이상, 쌍봉</td><td>높다 — II 에서 2.5 mm 이상, 뾰족</td></tr> <tr><td>V1 P 파</td><td>음성 끝 성분 ≥ 1 mm × 0.04초</td><td>양성 앞 성분이 1.5 mm 이상</td></tr> <tr><td>흔한 원인</td><td>고혈압·승모판 질환·좌심실 기능부전</td><td>만성폐쇄폐질환·폐고혈압·삼첨판 질환</td></tr> </tbody></table> 좌심방은 늦게 탈분극하므로 「넓어지고 뒤가 깊어진다」, 우심방은 먼저 탈분극하므로 「높아지고 앞이 커진다」로 묶으면 어느 쪽으로 물어도 대응된다.\n- 오답 이유:\n  - ① 완전 좌각차단은 QRS 가 0.12초 이상이고 I·V6 에 넓은 단상 R, V1 에 깊은 QS 와 반대 방향 ST-T 가 있다면 정답이 된다.\n  - ③ 우심방 확장은 II·III·aVF 의 P 파가 2.5 mm 이상 높고 뾰족하며 만성폐쇄폐질환·폐고혈압 같은 배경이 있다면 정답이 된다.\n  - ④ 1도 방실차단은 모든 P 파 뒤에 QRS 가 따르면서 PR 간격이 0.20초를 넘어 일정하게 길다면 정답이 되지만 여기 PR 은 약 0.17초다.\n  - ⑤ 완전 우각차단은 QRS 가 0.12초 이상으로 넓고 V1 에 rsR', I·V6 에 넓은 S 가 있다면 정답이 되지만 여기 QRS 는 좁다.\n- 함정: P 파는 II 에서만 보는 것 — 좌심방은 V1 P 파의 뒤쪽 음성 성분에서 가장 잘 드러난다.\n- 학습목표: V1 P 파의 넓고 깊은 음성 끝 성분으로 좌심방 확장을 판독하고, II 의 높고 뾰족한 P 파로 판독하는 우심방 확장과 구별한다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 288: Hypertension · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154\n\n## 출처\n- PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 6685 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "II 리듬 스트립에서 모든 QRS 앞에 같은 모양의 P 파가 있고 RR 이 규칙적인 <b>동리듬, 약 80회/분</b>이다. PR 은 약 0.17초로 정상이고 QRS 는 좁다. <b>V1 의 P 파가 작은 양성 뒤에 넓고 깊은 음성 성분</b>(약 1 mm 이상 깊이, 0.04초 이상 폭)으로 끝난다 — 좌심방 탈분극이 늦고 크다는 뜻이며 <b>좌심방 확장</b>으로 판독한다. II 의 P 파는 낮아 우심방 확장의 높고 뾰족한 P 는 없다. 축은 I 양성·III 깊은 음성으로 왼쪽으로 치우쳐 있으나 보기에는 없는 소견이다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>왜 V1 의 P 파 뒤쪽이 좌심방을 보여 주는가</b>: 동결절은 우심방 위쪽에 있어 우심방이 먼저, 좌심방이 나중에 탈분극한다. 그래서 P 파의 앞부분은 우심방, 뒷부분은 좌심방의 전기다. 좌심방은 몸의 뒤쪽에 놓여 있어 좌심방의 전류는 앞가슴의 V1 에서 멀어지는 방향 — V1 P 파의 <b>뒤쪽 음성 성분</b>이 된다.<br> <b>왜 커지는가</b>: 오래된 고혈압으로 좌심실이 두꺼워지고 이완이 나빠지면 좌심실 충만압이 올라가고, 그 압력이 좌심방에 걸려 좌심방이 늘어나고 전도가 느려진다. 늘어난 좌심방은 더 많은 전기를 더 오래 내므로 V1 의 음성 끝 성분이 1 mm 이상 깊고 0.04초 이상 넓어진다(II 에서는 0.12초 이상 넓고 쌍봉인 P 로 보이기도 한다).<br> <b>판독 뒤 할 일</b>: 심전도의 좌심방 확장은 민감도가 낮은 간접 소견이다. 고혈압성 심장 변화·승모판 질환을 심초음파로 확인하고, 좌심방 확장은 심방세동의 위험 인자이므로 맥이 불규칙해지는지 관찰한다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">구분</th><th style=\"width:38%\">좌심방 확장 — 정답</th><th>우심방 확장</th></tr></thead><tbody> <tr><td>가장 잘 보이는 유도</td><td><b>V1</b>(음성 끝 성분), II(넓은 P)</td><td><b>II·III·aVF</b>(높은 P), V1(양성 앞 성분)</td></tr> <tr><td>P 파 모양</td><td>넓다 — II 에서 0.12초 이상, 쌍봉</td><td>높다 — II 에서 2.5 mm 이상, 뾰족</td></tr> <tr><td>V1 P 파</td><td>음성 끝 성분 ≥ 1 mm × 0.04초</td><td>양성 앞 성분이 1.5 mm 이상</td></tr> <tr><td>흔한 원인</td><td>고혈압·승모판 질환·좌심실 기능부전</td><td>만성폐쇄폐질환·폐고혈압·삼첨판 질환</td></tr> </tbody></table> 좌심방은 늦게 탈분극하므로 「넓어지고 뒤가 깊어진다」, 우심방은 먼저 탈분극하므로 「높아지고 앞이 커진다」로 묶으면 어느 쪽으로 물어도 대응된다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "① 완전 좌각차단은 QRS 가 0.12초 이상이고 I·V6 에 넓은 단상 R, V1 에 깊은 QS 와 반대 방향 ST-T 가 있다면 정답이 된다.\n③ 우심방 확장은 II·III·aVF 의 P 파가 2.5 mm 이상 높고 뾰족하며 만성폐쇄폐질환·폐고혈압 같은 배경이 있다면 정답이 된다.\n④ 1도 방실차단은 모든 P 파 뒤에 QRS 가 따르면서 PR 간격이 0.20초를 넘어 일정하게 길다면 정답이 되지만 여기 PR 은 약 0.17초다.\n⑤ 완전 우각차단은 QRS 가 0.12초 이상으로 넓고 V1 에 rsR', I·V6 에 넓은 S 가 있다면 정답이 되지만 여기 QRS 는 좁다."
+   },
+   {
+    "k": "함정",
+    "v": "P 파는 II 에서만 보는 것 — 좌심방은 V1 P 파의 뒤쪽 음성 성분에서 가장 잘 드러난다."
+   },
+   {
+    "k": "학습목표",
+    "v": "V1 P 파의 넓고 깊은 음성 끝 성분으로 좌심방 확장을 판독하고, II 의 높고 뾰족한 P 파로 판독하는 우심방 확장과 구별한다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 288: Hypertension · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154 ## 출처 PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 6685 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261205T201459Z_일일심전도_2026-12-06_3units_3q_49cf0235",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "V1 P 파의 넓고 깊은 음성 끝 성분은 좌심방 확장이다",
+   "rival": [
+    "C"
+   ],
+   "discriminator": "II 의 P 파가 높거나 뾰족하지 않고, 변화가 V1 P 파의 앞이 아니라 뒤쪽 음성 성분에 있다",
+   "steps": 2,
+   "chain": [
+    "영상: 모든 QRS 앞에 같은 P 파, RR 규칙 약 80회/분, PR 약 0.17초, QRS 좁음 → 동리듬, 전도 정상",
+    "영상: V1 P 파의 뒤쪽 음성 성분이 넓고 깊음, II P 파는 낮음 → 좌심방 확장"
+   ],
+   "key": [
+    {
+     "item": "영상: V1 P 파 뒤쪽 음성 성분이 약 1 mm 이상 깊고 0.04초 이상 넓음",
+     "why": "좌심방 탈분극이 크고 늦다 — 좌심방 확장",
+     "also": []
+    },
+    {
+     "item": "20년 전부터 고혈압으로 약을 먹고 있다",
+     "why": "좌심실 충만압 상승 → 좌심방 확장의 흔한 원인",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "영상: II 의 P 파가 낮음",
+     "why": "우심방 확장(높고 뾰족한 P) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "영상: PR 약 0.17초, QRS 좁음",
+     "why": "1도 방실차단·각차단 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "심잡음은 들리지 않는다",
+     "why": "승모판 질환 단서가 없다 — 판독 자체에는 영향이 적다",
+     "also": []
+    },
+    {
+     "item": "영상: 축이 왼쪽으로 치우침(I 양성, III 깊은 음성)",
+     "why": "같이 있는 소견이나 보기에 없어 답을 가르지 않는다",
+     "also": []
+    }
+   ],
+   "summary": "동리듬·정상 PR·좁은 QRS 에 V1 P 파의 뒤쪽 음성 성분이 넓고 깊다. 오래된 고혈압 환자의 좌심방 확장으로 판독한다.",
+   "switch": {
+    "choice": "C",
+    "condition": "II·III·aVF 의 P 파가 2.5 mm 이상 높고 뾰족하며 중증 만성폐쇄폐질환이 있었다면 우심방 확장"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0904.png",
+   "caption": "12유도 심전도, 25 mm/s · 10 mm/mV, 3×4 + II 리듬 스트립 (PTB-XL ECG dataset, PhysioNet, CC BY 4.0 — 원신호 그대로 작도)",
+   "alt": "ECG 영상"
+  },
+  "attribution": {
+   "dataset": "PTB-XL, a large publicly available electrocardiography dataset",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+   "url": "https://physionet.org/content/ptb-xl/1.0.3/records500/06000/#files-panel",
+   "asset_id": "PTBXL-06685",
+   "text": "PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 6685"
+  },
+  "run_id": "20261205T201459Z_일일심전도_2026-12-06_3units_3q_49cf0235",
+  "qid": "Q0001"
+ },
+ {
   "id": "imaging-2026-0903",
   "exam": "imaging",
   "style": "kmle_style",

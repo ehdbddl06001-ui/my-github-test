@@ -7,7 +7,7 @@ window.MEDKOS_WEIGHTS = {
  "topics": {
   "Infectious Disease": 1.24,
   "Allergy": 1.13,
-  "Cardiology": 1.23,
+  "Cardiology": 1.22,
   "Medical Law": 1.04,
   "Nephrology": 1.07,
   "Urology": 1.09,
@@ -41,8 +41,8 @@ window.MEDKOS_WEIGHTS = {
  },
  "source": "2026 2차 임상의학종합평가 (2026-11-27)",
  "live": {
-  "asof": "2026-12-05",
-  "exam_factor": 0.912,
+  "asof": "2026-12-06",
+  "exam_factor": 0.901,
   "medkos_first_attempts": 159,
   "medkos_wrong": 91
  },

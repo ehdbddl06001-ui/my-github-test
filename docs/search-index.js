@@ -5,12 +5,12 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4597,
+  "total": 4600,
   "byType": {
    "paper": 1024,
+   "imaging": 905,
    "concept": 278,
    "kmle": 2064,
-   "imaging": 902,
    "usmle": 312,
    "ailab": 14,
    "basic": 3
@@ -21,9 +21,9 @@ window.MEDKOS_INDEX = {
    "Infectious Disease": 264,
    "Pediatrics": 251,
    "Obstetrics & Gynecology": 184,
+   "순환기": 162,
    "Psychiatry": 160,
    "Pathology": 159,
-   "순환기": 159,
    "Neurology": 157,
    "Rheumatology": 156,
    "Orthopedics": 143,
@@ -83,7 +83,7 @@ window.MEDKOS_INDEX = {
   },
   "byConfidence": {
    "medium": 1333,
-   "high": 3260,
+   "high": 3263,
    "low": 4
   },
   "tagCount": 5189
@@ -156,6 +156,63 @@ window.MEDKOS_INDEX = {
    "path": "content/papers/2026/2026-12-05_paper-2026-1021_effects_of_exercise_mode_and_intensity_on_retinal_microvascu.md",
    "snippet": "Title Effects of Exercise Mode and Intensity on Retinal Microvascular Structure and Function in Heart Failure Patients with Preserved Ejection Fraction: A Pilot Exercise Intervention Trial Authors Streese Lukas, Ritter Egbert Thomas, Schoch",
    "text": "Cardiology scraped pubmed PubMed / Journal of vascular research Title Effects of Exercise Mode and Intensity on Retinal Microvascular Structure and Function in Heart Failure Patients with Preserved Ejection Fraction: A Pilot Exercise Intervention Trial Authors Streese Lukas, Ritter Egbert Thomas, Schoch Raphael, Kröpfl Julia Maria, Hauser Christoph, Gasser Benedikt, Dieterle Thomas, Schmidt Trucksäss Arno, et al. Journal / DOI Journal of vascular research · DOI: 10.1159/000553072 · PMID: 43138127 https://pubmed.ncbi.nlm.nih.gov/43138127/ Abstract INTRODUCTION: We aimed to investigate the effect of different exercise modes on retinal microvascular endothelial function in patients with HF with preserved ejection fraction (HFpEF). METHODS: Twenty eight patients were randomly allocated to either a moderate (MCT) or high intensity interval training (HIIT) group for 12 weeks. Retinal microvascular structure and function were investigated by analyzing central retinal arteriolar (CRAE) and venular (CRVE) diameter equivalents, the arteriolar to venular diameter ratio (AVR), and the dynamic arteriolar (aFID) and venular (vFID) flicker light induced dilation response. RESULTS: Twenty patients (mean age 70 ± 9 years) were included in the final analysis. After HIIT, AVR increased (0.80 ± 0.03 vs. 0.83 ± 0.04, p = 0.03) due to arteriolar widening. CRAE increased (157 ± 18 µm vs. 164 ± 18 µm, p = 0.05), but CRVE did not change (196 ± 27 µm vs. 197 ± 24 µm, p = 0.56). After MCT, AVR also increased (0.80 ± 0.08 vs. 0.83 ± 0.06, p = 0.02) without significant changes in CRAE (160 ± 19 µm vs. 165 ± 18 µm, p = 0.07) or CRVE (201 ± 14 µm vs. 199 ± 14 µm, p = 0.40). aFID improved after MCT (2.1 ± 1.6% vs. 3.1 ± 1.8%, p = 0.03) but not after the HIIT intervention (2.1 ± 1.7% vs. 2.4 ± 2.1%, p = 0.60). vFID did not statistically significant change neither in the HIIT (4.4 ± 2.2% vs. 3.4 ± 1.9%, p = 0.06) nor in the MCT (4.3 ± 2.2% vs. 5.5 ± 4.1%, p = 0.26) group. CONCLUSION: MCT and HIIT are both adequate therapy options to improve microvascular health in patients with HFpEF. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "imaging-2026-0906",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "ECG reading — routine visit in an older woman",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261205T201459Z_일일심전도_2026-12-06_3units_3q_49cf0235",
+   "confidence": "high",
+   "date": "2026-12-05",
+   "path": "content/imaging/2026/imaging-2026-0906.md",
+   "snippet": "A 66 year old woman comes to the physician for a routine health maintenance examination. She feels well and has had no palpitations, dizziness, or syncope. She has hypothyroidism treated with levothyroxine and takes no other medications. Te",
+   "text": "순환기 ECG reading — routine visit in an older woman opendata usmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261205T201459Z_일일심전도_2026-12-06_3units_3q_49cf0235 A 66 year old woman comes to the physician for a routine health maintenance examination. She feels well and has had no palpitations, dizziness, or syncope. She has hypothyroidism treated with levothyroxine and takes no other medications. Temperature is 36.7°C (98.1°F), pulse is 78/min, respirations are 14/min, and blood pressure is 128/76 mm Hg. Cardiac examination shows no murmurs. Serum potassium is 4.3 mEq/L and TSH is within the reference range. A 12 lead ECG is shown. Which of the following is the most likely diagnosis? A. Third degree atrioventricular block B. Ventricular preexcitation C. First degree atrioventricular block D. Second degree atrioventricular block, Mobitz type I E. Second degree atrioventricular block, Mobitz type II"
+  },
+  {
+   "id": "imaging-2026-0905",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 처치 — 새로 발견된 고혈압과 흉부 유도 고전압",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261205T201459Z_일일심전도_2026-12-06_3units_3q_49cf0235",
+   "confidence": "high",
+   "date": "2026-12-05",
+   "path": "content/imaging/2026/imaging-2026-0905.md",
+   "snippet": "68세 여자가 석 달 전 건강검진에서 혈압이 높다는 말을 듣고 왔다. 그 뒤 가정혈압 평균은 152/94 mmHg 였다. 두통, 가슴 통증, 숨참은 없다. 혈압 158/96 mmHg, 맥박 72회/분, 호흡수 14회/분 이다. 심잡음은 없고 폐 소리는 깨끗하며 하지 부종은 없다. 혈청 크레아티닌 0.8 mg/dL, 칼륨 4.2 mEq/L 이고 소변 단백은 음성이다. 12유도 심전도는 그림과 같다. 다음 검사로 가장 적절한 것은",
+   "text": "순환기 심전도 처치 — 새로 발견된 고혈압과 흉부 유도 고전압 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261205T201459Z_일일심전도_2026-12-06_3units_3q_49cf0235 68세 여자가 석 달 전 건강검진에서 혈압이 높다는 말을 듣고 왔다. 그 뒤 가정혈압 평균은 152/94 mmHg 였다. 두통, 가슴 통증, 숨참은 없다. 혈압 158/96 mmHg, 맥박 72회/분, 호흡수 14회/분 이다. 심잡음은 없고 폐 소리는 깨끗하며 하지 부종은 없다. 혈청 크레아티닌 0.8 mg/dL, 칼륨 4.2 mEq/L 이고 소변 단백은 음성이다. 12유도 심전도는 그림과 같다. 다음 검사로 가장 적절한 것은? A. 심장 초음파검사 B. 심장 자기공명영상 C. 운동부하 심전도검사 D. 관상동맥 CT 혈관조영술 E. 24시간 활동 심전도검사"
+  },
+  {
+   "id": "imaging-2026-0904",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 판독 — 검진에서 심전도 이상을 들은 고혈압 고령 남성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261205T201459Z_일일심전도_2026-12-06_3units_3q_49cf0235",
+   "confidence": "high",
+   "date": "2026-12-05",
+   "path": "content/imaging/2026/imaging-2026-0904.md",
+   "snippet": "74세 남자가 건강검진에서 심전도 이상이 있다는 말을 듣고 왔다. 20년 전부터 고혈압으로 약을 먹고 있다. 가슴 통증, 두근거림, 실신은 없고 평지를 걸을 때 숨차지 않다. 담배는 피우지 않는다. 혈압 146/88 mmHg, 맥박 80회/분이고 규칙적이다. 호흡수 16회/분, 체온 36.5 ℃ 이다. 경정맥 확장은 없고 심잡음은 들리지 않는다. 폐 소리는 깨끗하고 하지 부종은 없다. 12유도 심전도는 그림과 같다. 심전도 판",
+   "text": "순환기 심전도 판독 — 검진에서 심전도 이상을 들은 고혈압 고령 남성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261205T201459Z_일일심전도_2026-12-06_3units_3q_49cf0235 74세 남자가 건강검진에서 심전도 이상이 있다는 말을 듣고 왔다. 20년 전부터 고혈압으로 약을 먹고 있다. 가슴 통증, 두근거림, 실신은 없고 평지를 걸을 때 숨차지 않다. 담배는 피우지 않는다. 혈압 146/88 mmHg, 맥박 80회/분이고 규칙적이다. 호흡수 16회/분, 체온 36.5 ℃ 이다. 경정맥 확장은 없고 심잡음은 들리지 않는다. 폐 소리는 깨끗하고 하지 부종은 없다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 완전 좌각차단 B. 좌심방 확장 C. 우심방 확장 D. 1도 방실차단 E. 완전 우각차단"
   },
   {
    "id": "cn.physio.sinoatrial-node.autonomic-rate-control",
