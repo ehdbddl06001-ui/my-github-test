@@ -1,34 +1,34 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-12-04",
+ "generated": "2026-12-05",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4590,
+  "total": 4597,
   "byType": {
-   "concept": 275,
+   "paper": 1024,
+   "concept": 278,
    "kmle": 2064,
    "imaging": 902,
    "usmle": 312,
-   "paper": 1020,
    "ailab": 14,
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 381,
+   "Cardiology": 382,
    "Nephrology": 286,
-   "Infectious Disease": 262,
+   "Infectious Disease": 264,
    "Pediatrics": 251,
    "Obstetrics & Gynecology": 184,
    "Psychiatry": 160,
+   "Pathology": 159,
    "순환기": 159,
-   "Pathology": 158,
    "Neurology": 157,
    "Rheumatology": 156,
    "Orthopedics": 143,
    "Endocrinology": 142,
-   "Hematology-Oncology": 138,
+   "Hematology-Oncology": 139,
    "General Surgery": 136,
    "Dermatology": 133,
    "Gastroenterology": 133,
@@ -41,7 +41,7 @@ window.MEDKOS_INDEX = {
    "호흡기": 56,
    "소화기": 54,
    "소아과": 46,
-   "Physiology": 43,
+   "Physiology": 44,
    "감염": 41,
    "응급·중환자": 40,
    "혈액·종양": 40,
@@ -54,7 +54,7 @@ window.MEDKOS_INDEX = {
    "Pharmacology": 32,
    "예방의학·역학": 28,
    "Biochemistry": 27,
-   "Microbiology": 26,
+   "Microbiology": 27,
    "Immunology": 25,
    "근골격·류마티스": 24,
    "Internal Medicine": 21,
@@ -82,13 +82,123 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "medium": 1326,
+   "medium": 1333,
    "high": 3260,
    "low": 4
   },
   "tagCount": 5189
  },
  "docs": [
+  {
+   "id": "paper-2026-1024",
+   "type": "paper",
+   "unit": "",
+   "topic": "Pathology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Revista medica del Instituto Mexicano del Seguro Social",
+   "confidence": "medium",
+   "date": "2026-12-05",
+   "path": "content/papers/2026/2026-12-05_paper-2026-1024_association_between_bi_rads_4_and_5_and_histopathological_fi.md",
+   "snippet": "Title [Association between BI RADS 4 and 5 and histopathological findings: A retrospective analytical study] Authors Gómez Santoyo Javier Oswaldo, Murillo Ortiz Blanca Olivia, Velázquez Fernández Luz Fabiola Journal / DOI Revista medica del",
+   "text": "Pathology scraped pubmed PubMed / Revista medica del Instituto Mexicano del Seguro Social Title [Association between BI RADS 4 and 5 and histopathological findings: A retrospective analytical study] Authors Gómez Santoyo Javier Oswaldo, Murillo Ortiz Blanca Olivia, Velázquez Fernández Luz Fabiola Journal / DOI Revista medica del Instituto Mexicano del Seguro Social · DOI: 10.5281/zenodo.22129839 · PMID: 43138430 https://pubmed.ncbi.nlm.nih.gov/43138430/ Abstract BACKGROUND: Approximately 2.26 million cases of breast cancer are diagnosed worldwide each year. Early diagnosis improves prognosis, and annual mammographic screening is performed using the American College of Radiology Breast Imaging Reporting and Data System (ACR BI RADS) to guide appropriate clinical management. OBJECTIVE: To evaluate the association between the radiological findings of ACR BI RADS category 4 and 5 mammograms and the histopathological results of breast biopsies in women. MATERIALS AND METHODS: A retrospective, analytical, observational study was conducted. Mammographic examinations from the Department of Radiology and Imaging at the Unidad Médica de Alta Especialidad del Bajío No. 1, and the corresponding histopathology reports of patients evaluated between January and December 2022 were reviewed. A database comprising 291 patients was analyzed. RESULTS: The morphology and distribution descriptors of calcifications were significantly associated with malignancy (p = 0.001); linear and segmental distributions were observed almost exclusively in malignant lesions. Nodule shape was significantly associated with malignancy (Chi square = 19.133; p = 0.001). Associated findings related to nodules were also significantly associated with malignant pathology (p = 0.001). CONCLUSIONS: Irregular shape and spiculated margins of mammographic nodules are strongly associated with malignant breast pathology. Associated findings and architectural distortion increase the likelihood of malignancy in a breast nodule. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1023",
+   "type": "paper",
+   "unit": "",
+   "topic": "Hematology-Oncology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Blood advances",
+   "confidence": "medium",
+   "date": "2026-12-05",
+   "path": "content/papers/2026/2026-12-05_paper-2026-1023_durable_responses_with_fixed_duration_mosunetuzumab_plus_pol.md",
+   "snippet": "Title Durable responses with fixed duration mosunetuzumab plus polatuzumab vedotin in large B cell lymphoma: 3 year follow up Authors Kamdar Manali, Chavez Julio C, Olzewski Adam J, Assouline Sarit E, Lossos Izidore S, Diefenbach Catherine,",
+   "text": "Hematology-Oncology scraped pubmed PubMed / Blood advances Title Durable responses with fixed duration mosunetuzumab plus polatuzumab vedotin in large B cell lymphoma: 3 year follow up Authors Kamdar Manali, Chavez Julio C, Olzewski Adam J, Assouline Sarit E, Lossos Izidore S, Diefenbach Catherine, Modi Dipenkumar, Sabry Waleed, et al. Journal / DOI Blood advances · DOI: 10.1182/bloodadvances.2026020734 · PMID: 43138542 https://pubmed.ncbi.nlm.nih.gov/43138542/ Abstract At the primary analysis, intravenous mosunetuzumab plus polatuzumab vedotin (Mosun Pola) demonstrated durable responses and manageable safety in patients with transplant ineligible relapsed or refractory (R/R) large B cell lymphoma (LBCL) in a phase 1b/2 study (NCT03671018). We report efficacy and safety results, including in high risk patient subgroups, with 3 years of follow up. The primary endpoint was independent review committee assessed best overall response rate. Secondary endpoints included overall survival (OS) and independent review committee assessed complete response (CR) rate, duration of response (DOR), duration of CR (DOCR), progression free survival (PFS), and safety. As of November 15, 2024, 98 patients were enrolled. Median follow up was 38.5 months (range, 0 52). Median DOR and DOCR were both 43.7 months. Median PFS was 14.1 months and the 36 month PFS rate was 37%. Median OS was 26.9 months, and the 36 month OS rate was 48.2%. In patients with early relapsed or primary refractory LBCL (n = 72), median DOR was 24.1 months and median PFS was 11.5 months. In patients with prior chimeric antigen receptor T cell therapy (n = 36) the median DOR was 43.7 months and median PFS was 11.5 months. Safety data were consistent with previous analyses; no new cytokine release syndrome or grade 5 events were reported. After 3 years of follow up, Mosun Pola continues to show durable and clinically meaningful responses with manageable safety in patients with R/R LBCL, including in high risk patient subgroups. This trial was registered at www.clinicaltrials.gov as NCT03671018. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1022",
+   "type": "paper",
+   "unit": "",
+   "topic": "Infectious Disease",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Medecine sciences : M/S",
+   "confidence": "medium",
+   "date": "2026-12-05",
+   "path": "content/papers/2026/2026-12-05_paper-2026-1022_antibiotic_use_and_antimicrobial_resistance_in_france_in_202.md",
+   "snippet": "Title [Antibiotic use and antimicrobial resistance in France in 2024: surveillance highlights progress made and challenges ahead] Authors Lemenand Olivier, Patry Alice, Ben Hmidene Ghaya, Chabaud Aurélie, Thibaut Sonia, Dugravot Lory, Ali B",
+   "text": "Infectious Disease scraped pubmed PubMed / Medecine sciences : M/S Title [Antibiotic use and antimicrobial resistance in France in 2024: surveillance highlights progress made and challenges ahead] Authors Lemenand Olivier, Patry Alice, Ben Hmidene Ghaya, Chabaud Aurélie, Thibaut Sonia, Dugravot Lory, Ali Brandmeyer Olivia, Coëffic Thomas, et al. Journal / DOI Medecine sciences : M/S · DOI: 10.1051/medsci/2026181 · PMID: 43138593 https://pubmed.ncbi.nlm.nih.gov/43138593/ Abstract To tackle antimicrobial resistance, monitoring antibiotic use and bacterial resistance is essential. In France, this monitoring relies on complementary systems covering healthcare facilities, community care, and nursing homes. In 2024, a concerning increase in antibiotic use was observed in both hospital and outpatient settings. Penicillins remain the most commonly used antibiotics, while the use of fluoroquinolone has decreased significantly. Contrasting trends are observed with regard to bacterial resistance. The increase in extended spectrum beta lactamase producing Enterobacterales and the rapid emergence of carbapenemases, now also evident in community care, are particularly concerning. Conversely, resistance to fluoroquinolone has decreased, as has resistance to meticillin resistant Staphylococcus aureus. Therefore, national targets appear difficult to achieve. Strengthening surveillance to guide policy, responsible antimicrobial stewardship, infection prevention and an integrated \"One Health\" approach are essential to sustainably contain antimicrobial resistance. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1021",
+   "type": "paper",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Journal of vascular research",
+   "confidence": "medium",
+   "date": "2026-12-05",
+   "path": "content/papers/2026/2026-12-05_paper-2026-1021_effects_of_exercise_mode_and_intensity_on_retinal_microvascu.md",
+   "snippet": "Title Effects of Exercise Mode and Intensity on Retinal Microvascular Structure and Function in Heart Failure Patients with Preserved Ejection Fraction: A Pilot Exercise Intervention Trial Authors Streese Lukas, Ritter Egbert Thomas, Schoch",
+   "text": "Cardiology scraped pubmed PubMed / Journal of vascular research Title Effects of Exercise Mode and Intensity on Retinal Microvascular Structure and Function in Heart Failure Patients with Preserved Ejection Fraction: A Pilot Exercise Intervention Trial Authors Streese Lukas, Ritter Egbert Thomas, Schoch Raphael, Kröpfl Julia Maria, Hauser Christoph, Gasser Benedikt, Dieterle Thomas, Schmidt Trucksäss Arno, et al. Journal / DOI Journal of vascular research · DOI: 10.1159/000553072 · PMID: 43138127 https://pubmed.ncbi.nlm.nih.gov/43138127/ Abstract INTRODUCTION: We aimed to investigate the effect of different exercise modes on retinal microvascular endothelial function in patients with HF with preserved ejection fraction (HFpEF). METHODS: Twenty eight patients were randomly allocated to either a moderate (MCT) or high intensity interval training (HIIT) group for 12 weeks. Retinal microvascular structure and function were investigated by analyzing central retinal arteriolar (CRAE) and venular (CRVE) diameter equivalents, the arteriolar to venular diameter ratio (AVR), and the dynamic arteriolar (aFID) and venular (vFID) flicker light induced dilation response. RESULTS: Twenty patients (mean age 70 ± 9 years) were included in the final analysis. After HIIT, AVR increased (0.80 ± 0.03 vs. 0.83 ± 0.04, p = 0.03) due to arteriolar widening. CRAE increased (157 ± 18 µm vs. 164 ± 18 µm, p = 0.05), but CRVE did not change (196 ± 27 µm vs. 197 ± 24 µm, p = 0.56). After MCT, AVR also increased (0.80 ± 0.08 vs. 0.83 ± 0.06, p = 0.02) without significant changes in CRAE (160 ± 19 µm vs. 165 ± 18 µm, p = 0.07) or CRVE (201 ± 14 µm vs. 199 ± 14 µm, p = 0.40). aFID improved after MCT (2.1 ± 1.6% vs. 3.1 ± 1.8%, p = 0.03) but not after the HIIT intervention (2.1 ± 1.7% vs. 2.4 ± 2.1%, p = 0.60). vFID did not statistically significant change neither in the HIIT (4.4 ± 2.2% vs. 3.4 ± 1.9%, p = 0.06) nor in the MCT (4.3 ± 2.2% vs. 5.5 ± 4.1%, p = 0.26) group. CONCLUSION: MCT and HIIT are both adequate therapy options to improve microvascular health in patients with HFpEF. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "cn.physio.sinoatrial-node.autonomic-rate-control",
+   "type": "concept",
+   "unit": "",
+   "topic": "Physiology",
+   "subtopic": "",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-12-05",
+   "path": "content/concepts/physiology/cn.physio.sinoatrial-node.autonomic-rate-control.md",
+   "snippet": "정상 — 스스로 뛰는 동결절 동결절 세포는 진짜 휴지 전위가 없고, 활동 전위가 끝나면 4기 자발 탈분극으로 다시 문턱에 닿는다 — funny 전류(If)와 T · L형 칼슘 전류가 4기를 만들고, 0기 상승은 빠른 나트륨이 아니라 느린 칼슘 전류다 [[harrison 22: 251장 p.1917]] [[harrison 22: 251장 p.1918]]. 동결절의 4기가 가장 빨라 정상 심장의 박동원이 된다 [[harrison ",
+   "text": "Physiology 정상 — 스스로 뛰는 동결절 동결절 세포는 진짜 휴지 전위가 없고, 활동 전위가 끝나면 4기 자발 탈분극으로 다시 문턱에 닿는다 — funny 전류(If)와 T · L형 칼슘 전류가 4기를 만들고, 0기 상승은 빠른 나트륨이 아니라 느린 칼슘 전류다 [[harrison 22: 251장 p.1917]] [[harrison 22: 251장 p.1918]]. 동결절의 4기가 가장 빨라 정상 심장의 박동원이 된다 [[harrison 22: 251장 p.1917]]. 고장 — 자율신경이 기울기를 바꾼다 쉴 때는 부교감이 우세하고, 부교감이 빠지거나 교감이 늘면 탈분극 속도가 빨라진다 [[harrison 22: 251장 p.1917]]. 자율신경을 모두 막은 내재 심박수는 100~110회/분이고 나이 10년마다 5~6회/분 줄어든다 [[harrison 22: 251장 p.1918]]. 박동을 시작하는 자리는 심박수에 따라 동결절 안에서 위 · 아래로 옮겨 간다 [[harrison 22: 251장 p.1918]]. 소견으로 — 호흡성 변동과 운동선수 서맥 들숨 때 미주신경 긴장이 반사적으로 억제되어 심박이 빨라지고 날숨에 느려진다 — 호흡성 동부정맥 [[harrison 22: 254장 p.1935]]. 박동원이 그대로라 P파 · PR 은 같다. 미주 긴장이 높은 단련된 운동선수는 쉴 때 40회/분 미만일 수 있고, 수면 중 서맥 · 휴지도 흔하다 [[harrison 22: 251장 p.1922]]. 심장 이식 뒤에는 신경이 끊겨 쉴 때 90~110회/분이 정상이다 [[harrison 22: 251장 p.1920]]. 임상 판단으로 — 증상이 병을 가른다 미주신경성 서맥 · 휴지 · 호흡성 변동은 증상이 없으면 검사 · 심박조율 대상이 아니다 [[harrison 22: 251장 p.1922]]. 증상과 느린 맥 · 휴지가 함께 오면 동결절 기능부전을 의심해 활동 심전도로 관련을 확인한다 — 판단은 임상 정리본 cn.cardio.sinus arrhythmia.ecg recognition 에 둔다 [[harrison 22: 251장 p.1918]]. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 22판 251장 p.1917~1922)"
+  },
+  {
+   "id": "cn.micro.plasmodium-vivax.erythrocytic-cycle-hypnozoite",
+   "type": "concept",
+   "unit": "",
+   "topic": "Microbiology",
+   "subtopic": "",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-12-05",
+   "path": "content/concepts/microbiology/cn.micro.plasmodium-vivax.erythrocytic-cycle-hypnozoite.md",
+   "snippet": "정상 — 모기에서 간, 간에서 적혈구로 감염된 얼룩날개모기가 문 뒤 원충은 간세포에서 분열해 분열소체(merozoite)를 혈액으로 내보내고, 분열소체가 적혈구에 들어가 영양형이 되어 48시간마다 6~20배 늘어난다 [[harrison 22: 231장 p.1760]]. 원충이 혈액 1 μL 에 약 50개가 되면 증상이 시작된다 [[harrison 22: 231장 p.1760]]. 삼일열의 간 단계는 약 8일이고 감염 적혈구는 ",
+   "text": "Microbiology 정상 — 모기에서 간, 간에서 적혈구로 감염된 얼룩날개모기가 문 뒤 원충은 간세포에서 분열해 분열소체(merozoite)를 혈액으로 내보내고, 분열소체가 적혈구에 들어가 영양형이 되어 48시간마다 6~20배 늘어난다 [[harrison 22: 231장 p.1760]]. 원충이 혈액 1 μL 에 약 50개가 되면 증상이 시작된다 [[harrison 22: 231장 p.1760]]. 삼일열의 간 단계는 약 8일이고 감염 적혈구는 커지며 Schüffner 반점이 보인다 [[harrison 22: 231장 p.1760]]. 고장 — 터지는 적혈구와 잠드는 간 단계 분열체가 터질 때 나온 물질이 단핵구 · 대식세포를 활성화해 염증성 사이토카인이 열을 낸다 [[harrison 22: 231장 p.1762]]. 40 ℃ 이상의 열은 성숙한 원충을 손상시켜 치료하지 않으면 주기가 더 맞춰지고, 정기적 열발작이 생긴다 [[harrison 22: 231장 p.1762]]. 삼일열 · 난형열은 간 단계의 일부가 분열하지 않고 2주~1년 넘게 잠드는 수면소체(hypnozoite)가 되어 재발을 일으킨다 [[harrison 22: 231장 p.1760]]. 소견으로 — 하루걸러 열, 낮은 원충혈증, 재발 터지는 날에만 열이 나서 오한 → 고열 → 발한이 하루걸러 온다 [[harrison 22: 231장 p.1762]]. 망상적혈구 · 어린 적혈구만 고르므로 원충혈증이 2 %를 넘는 일이 드물다 [[harrison 22: 231장 p.1762]]. 비장이 감염 적혈구를 걸러 내 빈혈 · 비장비대가 오고, 혈액 단계를 치료해도 간에 남은 수면소체가 몇 달 뒤 재발을 일으킨다 [[harrison 22: 231장 p.1760]] [[harrison 22: 231장 p.1762]]. 임상 판단으로 — 생활사가 치료를 정한다 혈액 단계를 없애는 클로로퀸만으로는 재발을 막지 못한다 — 수면소체를 없애는 근치는 G6PD 결핍 검사가 음성인 뒤 프리마퀸으로 한다 [[harrison 22: 231장 p.1772]]. 진단 판단(노출 · 열 양상 · 도말)은 임상 정리본 cn.id.vivax malaria.diagnosis 에 둔다. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 22판 231장 p.1760 · 1762 · 1772)"
+  },
+  {
+   "id": "cn.id.vivax-malaria.diagnosis",
+   "type": "concept",
+   "unit": "",
+   "topic": "Infectious Disease",
+   "subtopic": "",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-12-05",
+   "path": "content/concepts/infectious-disease/cn.id.vivax-malaria.diagnosis.md",
+   "snippet": "판단 — 왜 삼일열 말라리아가 먼저인가 노출이 맞다 : 국내 토착 말라리아는 삼일열뿐이고, 위험지역에서 5~10월 새벽·야간 야외활동이 감염 위험요인이다 [[kr kdca malaria 2026: 표 1 말라리아 감염 위험요인]]. 밤낚시처럼 1박이 안 되는 야간 활동도 노출로 친다 [[kr kdca malaria 2026: 감염경로 추정 및 사례 판정]]. 열이 주기적이다 : 오한→고열→발한이 정해진 간격으로 되풀이되면 삼일",
+   "text": "Infectious Disease 판단 — 왜 삼일열 말라리아가 먼저인가 노출이 맞다 : 국내 토착 말라리아는 삼일열뿐이고, 위험지역에서 5~10월 새벽·야간 야외활동이 감염 위험요인이다 [[kr kdca malaria 2026: 표 1 말라리아 감염 위험요인]]. 밤낚시처럼 1박이 안 되는 야간 활동도 노출로 친다 [[kr kdca malaria 2026: 감염경로 추정 및 사례 판정]]. 열이 주기적이다 : 오한→고열→발한이 정해진 간격으로 되풀이되면 삼일열·난형열(흔히 재발)을 시사한다 [[harrison 22: 231장 p.1763]]. 다만 이 전형적 주기는 치료가 빨라 요즘은 드물다 [[harrison 22: 231장 p.1762]] — 주기가 없다고 말라리아를 지우지 않는다. 다른 국내 열을 지우는 소견이 없다 : 말라리아에는 발진이 없고 근육 압통도 없다 [[harrison 22: 231장 p.1763]]. 딱지·발진, 단백뇨·크레아티닌 상승, 결막 충혈·장딴지 압통이 없으면 다른 질환 쪽이 멀어진다. 임상 진단으로 끝내지 않는다 : 말라리아는 임상 진단이 아니다 — 위험지역 노출 뒤 열이면 두꺼운·얇은 도말을 바로 만들어 확인하고 종을 가른다 [[harrison 22: 231장 p.1766]]. 기전 — 48시간마다 터지는 적혈구 간에서 나온 분열소체가 적혈구에 들어가 48시간마다 증식하고 [[harrison 22: 231장 p.1760]], 분열체가 터질 때 나온 물질이 단핵구·대식세포를 깨워 사이토카인이 열을 낸다 [[harrison 22: 231장 p.1762]]. 감염이 고르게 맞춰지면 터지는 날에만 열이 나서 하루걸러 열발작이 온다. 삼일열 원충은 망상적혈구·어린 적혈구만 골라 원충혈증이 2 %를 넘는 일이 드물고 [[harrison 22: 231장 p.1760]] [[harrison 22: 231장 p.1762]], 감염·비감염 적혈구가 비장에서 제거되어 빈혈·간접 황달·비장비대가 생긴다 [[harrison 22: 231장 p.1763]]. 간에 남은 수면소체(hypnozoite)가 몇 달 뒤 재발을 일으킨다 [[harrison 22: 231장 p.1760]]. 가르는 소견 — 국내 급성 열성 질환 혈소판감소는 말라리아에서 흔하고, 혈소판이 정상이면 진단을 다시 의심한다 [[harrison 22: 231장 p.1765]]. 피부 점상출혈은 바이러스 출혈열·렙토스피라증의 소견이고 말라리아에서는 중증 열대열에서도 매우 드물다 [[harrison 22: 231장 p.1763]]. 잠복기는 보통 7~30일이지만 삼일열은 몇 달~몇 년 뒤에도 증상이 날 수 있다 — 지난해 노출도 묻는다 [[kr kdca malaria 2026: 표 1 말라리아 감염 위험요인]]. 선택 — 확인 검사 확인진단은 도말에서 원충 확인 또는 유전자 검출이고, 신속진단키트는 추정진단이다 [[kr kdca malaria 2026: 진단 검사 기준]]. 두꺼운 도말은 원충을 모아 민감도가 높고, 얇은 도말은 종(삼일열 — 커진 적혈구, Schüffner 반점)과 원충 밀도를 본다 [[harrison 22: 231장 p.1760]] [[harrison 22: 231장 p.1767]]. LDH 신속키트는 저밀도 삼일열을 놓칠 수 있어 음성이어도 의심이 크면 도말을 반복한다 [[harrison 22: 231장 p.1769]] [[kr kdca malaria 2026: 진단 검사 기준]]. 확진 뒤 비중증 삼일열은 클로로퀸으로 혈액 단계를 치료하고 [[harrison 22: 231장 p.1772]], G6PD 결핍이 아님을 확인한 뒤 프리마퀸으로 수면소체를 없앤다 [[harrison 22: 231장 p.1772]]. 권고와 예외 임신부에게는 프리마퀸을 주지 않고 분만 1개월 뒤까지 클로로퀸 주 1회로 억제한 뒤 근치한다 [[harrison 22: 231장 p.1773]]. 경한 G6PD 결핍이면 프리마퀸 0.75 mg base/kg 주 1회 8주로 준다 [[harrison 22: 231장 p.1773]]. 시험 쟁점 — 충돌·맥락·새 근거 Z1 맥락 · 국내발생 삼일열의 근치 기간 — 시험 기준: 국내발생 말라리아는 클로로퀸 3일 + 프리마퀸 7일 또는 14일 [[kr kdca malaria 2026: p.20]] / 다른 기준: 프리마퀸 동아시아 0.5 mg base/kg 1일 1회 14일, 같은 총량을 7일에 줄 수 있다 [[harrison 22: 231장 p.1772]] / 왜 다른가: 같은 권고다 — 국내 지침도 2025년판 14일에서 7일 또는 14일로 바뀌었고, 읽은 범위에 국내 mg/kg 용량은 없다 / 시험에서는: KMLE 클로로퀸 3일 + 프리마퀸 7일 또는 14일(용량은 묻지 않음) · USMLE chloroquine + primaquine 0.5 mg base/kg 14일(또는 7일) Z2 맥락 · 프리마퀸 전 G6PD 검사 — 시험 기준: 프리마퀸 투약 전 G6PD 검사를 가급적 시행하고 타페노퀸 전에는 반드시, 결핍이면 프리마퀸 0.75 mg base/kg 주 1회 8주 [[kr kdca malaria 2026: p.75]] / 다른 기준: G6PD 결핍 검사가 음성으로 확인된 뒤 프리마퀸을 주고, 경한 결핍은 주 1회 8주, 중증 결핍에는 주지 않는다 [[harrison 22: 231장 p.1772]] [[harrison 22: 231장 p.1773]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 「가급적」 검사 · 타페노퀸 전 필수 · USMLE 검사 음성 확인 뒤 primaquine"
+  },
   {
    "id": "cn.gs.abdominal-aortic-aneurysm.repair-threshold",
    "type": "concept",
