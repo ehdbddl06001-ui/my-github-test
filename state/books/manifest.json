@@ -859,11 +859,11 @@
    ]
   },
   "외과": {
-   "hash": "406b494ae17d60f55d3f",
-   "version": 15,
-   "date": "2026-12-01",
+   "hash": "a8544610e1e92118af02",
+   "version": 16,
+   "date": "2026-12-05",
    "file": "MedKOS_학습서_외과.pdf",
-   "pages": 8,
+   "pages": 9,
    "template_version": 13,
    "units": {
     "cn.gs.acute-cholecystitis.grade2-early-lc": {
@@ -877,13 +877,19 @@
      "page": 5,
      "concept_hash": "6501f1b61c5a5b45",
      "concept_version": 3
+    },
+    "cn.gs.abdominal-aortic-aneurysm.repair-threshold": {
+     "title": "복부대동맥류 — 무증상은 지름·성별, 증상은 크기 무관",
+     "page": 8,
+     "concept_hash": "64bbce0afaea6f12",
+     "concept_version": 1
     }
    },
    "drive": {
     "id": "1335KMhzaApEdEoziUFPsZh6DBWmEodmN",
-    "md5": "14d51b55d89e1c3bfbc0ebc6cf7910ff",
-    "version": 15,
-    "uploaded": "2026-12-01T19:10:59+09:00"
+    "md5": "13ad4ee66560bcc24ddb0ac0911af180",
+    "version": 16,
+    "uploaded": "2026-12-05T12:09:46+09:00"
    },
    "archive": [
     "MedKOS_학습서_외과_v1_2026-09-23.pdf",
@@ -900,16 +906,17 @@
     "MedKOS_학습서_외과_v12_2026-11-25.pdf",
     "MedKOS_학습서_외과_v13_2026-11-26.pdf",
     "MedKOS_학습서_외과_v14_2026-11-27.pdf",
-    "MedKOS_학습서_외과_v15_2026-12-01.pdf"
+    "MedKOS_학습서_외과_v15_2026-12-01.pdf",
+    "MedKOS_학습서_외과_v16_2026-12-05.pdf"
    ],
    "changes": [
-    "내용 갱신: 급성 담석 담낭염 — 등급과 수술 위험이 처치를 정한다 (정리본 v4 → v5)"
+    "새 단원: 복부대동맥류 — 무증상은 지름·성별, 증상은 크기 무관"
    ]
   },
   "산부인과": {
-   "hash": "42837f3fa4d9c6764aef",
-   "version": 26,
-   "date": "2026-12-04",
+   "hash": "8a71faa37dd84698dec4",
+   "version": 27,
+   "date": "2026-12-05",
    "file": "MedKOS_학습서_산부인과.pdf",
    "pages": 55,
    "template_version": 13,
@@ -1025,7 +1032,7 @@
     "cn.obgyn.vaginitis.ph-microscopy-differentiation": {
      "title": "질염 — pH·도말로 가르고 파트너 치료는 원충만",
      "page": 37,
-     "concept_hash": "2cc2abdc087d9655",
+     "concept_hash": "6f87f85b78541faa",
      "concept_version": 3
     },
     "cn.obgyn.endometriosis.pain-vs-fertility-treatment": {
@@ -1079,9 +1086,9 @@
    },
    "drive": {
     "id": "1ZcYVITkpTWEk8WTWSawn_IS-QxbuiTfL",
-    "md5": "d12ec4f773ea6ef82cb8846782b026ac",
-    "version": 26,
-    "uploaded": "2026-12-04T19:54:07+09:00"
+    "md5": "ae5fac8ba7e2934d55bf573422e1e516",
+    "version": 27,
+    "uploaded": "2026-12-05T12:09:46+09:00"
    },
    "archive": [
     "MedKOS_학습서_산부인과_v1_2026-09-23.pdf",
@@ -1109,9 +1116,12 @@
     "MedKOS_학습서_산부인과_v23_2026-11-26.pdf",
     "MedKOS_학습서_산부인과_v24_2026-11-28.pdf",
     "MedKOS_학습서_산부인과_v25_2026-11-29.pdf",
-    "MedKOS_학습서_산부인과_v26_2026-12-04.pdf"
+    "MedKOS_학습서_산부인과_v26_2026-12-04.pdf",
+    "MedKOS_학습서_산부인과_v27_2026-12-05.pdf"
    ],
-   "changes": []
+   "changes": [
+    "내용 수정: 질염 — pH·도말로 가르고 파트너 치료는 원충만"
+   ]
   },
   "정신건강의학과": {
    "hash": "b3a30939a2d6c300f8e0",
@@ -1889,9 +1899,9 @@
    "retired": "2026-11-24"
   },
   "감염내과": {
-   "hash": "f85baf04f23eb6873062",
-   "version": 21,
-   "date": "2026-12-04",
+   "hash": "b9ff0b16945a90b5b91f",
+   "version": 22,
+   "date": "2026-12-05",
    "file": "MedKOS_학습서_감염내과.pdf",
    "pages": 18,
    "template_version": 13,
@@ -1955,13 +1965,19 @@
      "page": 16,
      "concept_hash": "8d2774be6329d172",
      "concept_version": 2
+    },
+    "cn.id.vivax-malaria.diagnosis": {
+     "title": "Fever and Shaking Chills Returning Every Other Day in a Night-fishing Man in His Mid-thirties from a Northern Border County in August",
+     "page": 18,
+     "concept_hash": null,
+     "concept_version": null
     }
    },
    "drive": {
     "id": "17y_t3MJ8FEmptH1TKsbhSbqOS8o6o0II",
-    "md5": "954e1e35e17a94e2e4bd7a065567219b",
-    "version": 21,
-    "uploaded": "2026-12-04T06:14:41+09:00"
+    "md5": "fac2adfebb85907ac78805c084b6e923",
+    "version": 22,
+    "uploaded": "2026-12-05T12:09:46+09:00"
    },
    "archive": [
     "MedKOS_학습서_감염내과_v1_2026-09-25.pdf",
@@ -1984,10 +2000,11 @@
     "MedKOS_학습서_감염내과_v18_2026-11-27.pdf",
     "MedKOS_학습서_감염내과_v19_2026-11-28.pdf",
     "MedKOS_학습서_감염내과_v20_2026-12-03.pdf",
-    "MedKOS_학습서_감염내과_v21_2026-12-04.pdf"
+    "MedKOS_학습서_감염내과_v21_2026-12-04.pdf",
+    "MedKOS_학습서_감염내과_v22_2026-12-05.pdf"
    ],
    "changes": [
-    "내용 갱신: 지역사회획득폐렴 — CURB-65 를 다 세어 치료 장소를 정한다 (정리본 v2 → v3)"
+    "새 단원: Fever and Shaking Chills Returning Every Other Day in a Night-fishing Man in His Mid-thirties from a Northern Border County in August"
    ]
   },
   "소화기내과": {
@@ -3080,13 +3097,13 @@
  },
  "index": {
   "file": "MedKOS_학습서_전체목차.pdf",
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "3823aac493d8e353cf6072d39d1e6335",
+   "md5": "8d6dc75e79c121398f179dc569a6cebf",
    "version": null,
-   "uploaded": "2026-12-04T19:54:07+09:00"
+   "uploaded": "2026-12-05T12:09:46+09:00"
   }
  },
- "updated": "2026-12-04"
+ "updated": "2026-12-05"
 }
