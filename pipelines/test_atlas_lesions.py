@@ -124,11 +124,14 @@ class WiringAndAssets(unittest.TestCase):
             "setLesionModel", "setLesionStage", "clearLesionModel", "setLesionSeverity",
             "setLesionModelVisible", "setSurgicalGuideVisible", "stageForce", "fmtName",
             "createMedicalTextures", "setTurntable", "lesionMuscleFade",
+            "setLesionPalette", "setSlicePlane", "setCameraPreset", "setSurgicalStep",
+            "vividLesion", "slicePlane", "spreadPulses", "inferApproachDir",
         ):
             self.assertIn(sym, v3d)
         acss = (DOCS / "atlas3d.css").read_text(encoding="utf-8")
         self.assertIn(':root[data-theme="dark"]', acss)
-        self.assertIn(".hidden", acss)
+        for tok in (".hidden", ".dark-studio", ".vpresets", ".lp-legend", ".surg-stepper"):
+            self.assertIn(tok, acss)
         ajs = (DOCS / "atlas3d-app.js").read_text(encoding="utf-8")
         for tok in (
             "openZoom", "revealFindings ? m :",
@@ -136,6 +139,8 @@ class WiringAndAssets(unittest.TestCase):
             'id="lp-sev"', "lp-surg-steps", "'surgical'", "'staging'",
             "fmtName", "hashchange", "data-lsite", "data-lstage", "insp-tabs",
             'id="l-play"', "data-lpins-toggle",
+            "data-lpal", "data-vpreset", "data-slice-axis", "data-sstep", "data-lspread-play",
+            "medkos_atlas3d_progress", "data-lstar", "data-ldone",
         ):
             self.assertIn(tok, ajs)
         zjs = (DOCS / "zoom.js").read_text(encoding="utf-8")

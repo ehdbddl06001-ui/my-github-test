@@ -213,10 +213,30 @@
 
     var S = {
       data: null, name: null, meshes: [], byId: {}, bySid: {}, classVis: {}, classOp: {},
-      tint: {}, xray: true, clipSusp: false, dim: false, dimPref: true, glow: new Map(), force: new Set(), stageForce: new Set(), visSig: '', hl: new Set(), riskHl: new Set(), lesionMode: false, lesionMuscleFade: false, lesionSpec: null, stageSpec: null, surgicalSpec: null, lesionSeverity: 1, lesionModelOn: true, surgicalOn: false, markers: [], markerEls: new Map(), ghost: false, iso: null, hidden: new Set(), hideStack: [], wheel: 'zoom', sel: null, hover: null, labels: true, clip: null, turntable: false, turntableSpeed: 0.42,
+      tint: {}, xray: true, clipSusp: false, dim: false, dimPref: true, glow: new Map(), force: new Set(), stageForce: new Set(), visSig: '', hl: new Set(), riskHl: new Set(), lesionMode: false, vividLesion: true, lesionMuscleFade: false, lesionSpec: null, stageSpec: null, allStages: null, stageIndex: 0, spreadPulses: [], surgicalSpec: null, lesionSeverity: 1, lesionModelOn: true, surgicalOn: false, surgicalStep: 4, markers: [], markerEls: new Map(), ghost: false, iso: null, hidden: new Set(), hideStack: [], wheel: 'zoom', sel: null, hover: null, labels: true, clip: null, slice: { axis: null, t: 0.5, flip: false, keepLesion: true }, turntable: false, turntableSpeed: 0.42,
       dirty: true, autoFit: true, tween: null, raf: 0, disposed: false, labelEls: new Map()
     };
     var clipPlane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
+    var slicePlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
+    var sliceFrame = new THREE.Group();
+    var sliceFill = new THREE.Mesh(
+      new THREE.PlaneGeometry(1, 1),
+      new THREE.MeshBasicMaterial({ color: '#38bdf8', transparent: true, opacity: 0.08, depthWrite: false, side: THREE.DoubleSide })
+    );
+    sliceFill.renderOrder = 24;
+    sliceFill.raycast = function () {};
+    var sliceEdgeBase = new THREE.PlaneGeometry(1, 1);
+    var sliceEdge = new THREE.LineSegments(
+      new THREE.EdgesGeometry(sliceEdgeBase),
+      new THREE.LineBasicMaterial({ color: '#0ea5e9', transparent: true, opacity: 0.78 })
+    );
+    sliceEdgeBase.dispose();
+    sliceEdge.renderOrder = 25;
+    sliceEdge.raycast = function () {};
+    sliceFrame.add(sliceFill);
+    sliceFrame.add(sliceEdge);
+    sliceFrame.visible = false;
+    root.add(sliceFrame);
 
     // ── 크기 ────────────────────────────────────────────────
     function resize() {
@@ -263,13 +283,19 @@
       disposeGroup(lesionGroup);
       disposeGroup(surgicalGroup);
       S.stageForce = new Set();
+      S.spreadPulses = [];
       S.meshes.forEach(function (m) {
         m.userData.replacedByLesion = false;
         m.userData.lesionOpacity = null;
+        m.userData.corridorOp = null;
+        m.userData.lastCutCenter = null;
+        m.position.set(0, 0, 0);
       });
       if (!keepSpecs) {
         S.lesionSpec = null;
         S.stageSpec = null;
+        S.allStages = null;
+        S.stageIndex = 0;
         S.surgicalSpec = null;
       }
       S.dirty = true;
@@ -278,6 +304,8 @@
     function clearScene() {
       clearMarkers();
       clearLesionModel(false);
+      S.slice.axis = null;
+      sliceFrame.visible = false;
       S.meshes.forEach(function (m) { m.geometry.dispose(); m.material.dispose(); if (m.userData.xray) m.userData.xray.material.dispose(); root.remove(m); });
       S.glow.forEach(function (gm) { gm.material.dispose(); }); S.glow = new Map(); S.dim = false; S.clipSusp = false;
       S.meshes = []; S.byId = {}; S.bySid = {}; S.hl = new Set(); S.riskHl = new Set(); S.lesionMode = false; S.lesionMuscleFade = false; S.turntable = false; S.iso = null; S.sel = null; S.hover = null;
@@ -385,6 +413,7 @@
       if (m.userData.lesionOpacity != null && S.lesionModelOn && S.lesionSpec) {
         var opL = m.userData.lesionOpacity;
         if (S.classOp[p.cls] != null) opL = Math.min(opL, S.classOp[p.cls]);
+        if (m.userData.corridorOp != null && S.surgicalOn && S.surgicalSpec) opL = Math.min(opL, m.userData.corridorOp);
         return opL;
       }
       if (S.hl.has(m) || S.riskHl.has(m)) return 1;
@@ -392,13 +421,17 @@
       var hasHl = S.hl.size || S.riskHl.size;
       if (S.ghost && hasHl) op = Math.min(op, 0.16);
       else if (S.dim && hasHl) op = Math.min(op, DIM_OP);   // 찾기 — 나머지를 옅게(두꺼운 근육 · 뼈에 묻혀도 찾은 것이 보이게)
-      if (S.lesionMode && S.lesionMuscleFade && p.cls === 'muscle' && !S.hl.has(m) && !S.riskHl.has(m) && S.classOp.muscle == null) {
+      var surgStep1 = !!(S.surgicalOn && S.surgicalSpec && S.surgicalStep === 1);
+      if (S.lesionMode && S.lesionMuscleFade && !surgStep1 && p.cls === 'muscle' && !S.hl.has(m) && !S.riskHl.has(m) && S.classOp.muscle == null) {
         op = Math.min(op, 0.14);
+      }
+      if (m.userData.corridorOp != null && S.surgicalOn && S.surgicalSpec) {
+        op = Math.min(op, m.userData.corridorOp);
       }
       return op;
     }
     var hlC = new THREE.Color(HL_COLOR), hlN = new THREE.Color('#ff3fd2'), WHITE = new THREE.Color('#ffffff');
-    var lesionC = new THREE.Color(LESION_COLOR), riskC = new THREE.Color(RISK_COLOR);
+    var lesionC = new THREE.Color(LESION_COLOR), lesionVividC = new THREE.Color('#ff4d2e'), riskC = new THREE.Color(RISK_COLOR);
     // 찾은 구조물 위에 한 겹 더 그리는 빛 — 옅게 한 구조물(투명)보다 나중에, 찾은 구조물의 앞면에만(같은 깊이) 그려져 덮인 층을 뚫고 또렷이 보임
     function glowOf(m, colorHex) {
       var c = colorHex || (m.userData.part.cls === 'nerve' ? GLOW_N : GLOW_C);
@@ -433,16 +466,18 @@
         m.renderOrder = tr ? 1 : 0;
         if (S.hl.has(m)) {
           var procHost = !!(S.lesionMode && S.lesionModelOn && S.lesionSpec);
+          var activeLesC = S.vividLesion ? lesionVividC : lesionC;
+          var activeLesEm = S.vividLesion ? '#b91c1c' : LESION_EMISSIVE;
           if (procHost) {
             if (S.glow.has(m)) dropGlow(m);
             mat.color.copy(m.userData.baseColor);
-            if (m.userData.lesionOpacity == null) mat.color.lerp(lesionC, 0.22);
-            mat.emissive.set(LESION_EMISSIVE).multiplyScalar(0.18 * pulse);
+            if (m.userData.lesionOpacity == null) mat.color.lerp(activeLesC, S.vividLesion ? 0.34 : 0.22);
+            mat.emissive.set(activeLesEm).multiplyScalar((S.vividLesion ? 0.28 : 0.18) * pulse);
           } else {
-            var targetCol = S.lesionMode ? lesionC : (m.userData.part.cls === 'nerve' ? hlN : hlC);
-            mat.color.copy(m.userData.baseColor).lerp(targetCol, S.lesionMode ? 0.72 : 0.7);
-            mat.emissive.set(S.lesionMode ? LESION_EMISSIVE : HL_EMISSIVE).multiplyScalar(pulse);
-            var gm = glowOf(m, S.lesionMode ? LESION_GLOW : null);
+            var targetCol = S.lesionMode ? activeLesC : (m.userData.part.cls === 'nerve' ? hlN : hlC);
+            mat.color.copy(m.userData.baseColor).lerp(targetCol, S.lesionMode ? (S.vividLesion ? 0.84 : 0.72) : 0.7);
+            mat.emissive.set(S.lesionMode ? activeLesEm : HL_EMISSIVE).multiplyScalar(pulse);
+            var gm = glowOf(m, S.lesionMode ? (S.vividLesion ? '#ff6a3d' : LESION_GLOW) : null);
             gm.material.opacity = 0.32 + 0.3 * (0.5 + 0.5 * Math.sin(t * 4));   // 0.32~0.62 로 맥박
           }
         } else if (S.riskHl.has(m)) {
@@ -533,7 +568,7 @@
           var hits = rc.intersectObjects(vis, false), seen = new Set();
           for (var i = 0; i < hits.length; i++) {
             var o = hits[i].object;
-            if (!S.clipSusp && clipsMesh(o) && clipPlane.distanceToPoint(hits[i].point) < 0) continue;   // 단면으로 잘려 안 보이는 쪽은 가리지 않음
+            if (isPointClipped(o, hits[i].point)) continue;   // 단면으로 잘려 안 보이는 쪽은 가리지 않음
             if (set.has(o)) break;               // 대상에 닿음 — 그 앞의 것만 센다
             if (seen.has(o)) continue;
             seen.add(o);
@@ -582,20 +617,86 @@
       S.dirty = true;
     }
 
+    function sceneBoundingBox() {
+      var bb = S.data && S.data.bbox;
+      if (bb && bb.length >= 6) {
+        return new THREE.Box3(new THREE.Vector3(bb[0], bb[1], bb[2]), new THREE.Vector3(bb[3], bb[4], bb[5]));
+      }
+      return boxOf(new Set(S.meshes));
+    }
+    function updateSliceGeometry() {
+      if (!S.slice.axis || !S.meshes.length) {
+        sliceFrame.visible = false;
+        return;
+      }
+      var b = sceneBoundingBox();
+      if (b.isEmpty()) { sliceFrame.visible = false; return; }
+      var axIdx = { x: 0, y: 1, z: 2 }[S.slice.axis];
+      if (axIdx == null) { sliceFrame.visible = false; return; }
+      var t = Math.max(0, Math.min(1, S.slice.t == null ? 0.5 : +S.slice.t));
+      var val = b.min.getComponent(axIdx) + t * (b.max.getComponent(axIdx) - b.min.getComponent(axIdx));
+      var sign = S.slice.flip ? 1 : -1;
+      slicePlane.normal.set(0, 0, 0);
+      slicePlane.normal.setComponent(axIdx, sign);
+      slicePlane.constant = sign > 0 ? -val : val;
+      var c = new THREE.Vector3(), sz = new THREE.Vector3();
+      b.getCenter(c); b.getSize(sz);
+      c.setComponent(axIdx, val);
+      sliceFrame.position.copy(c);
+      if (axIdx === 0) {
+        sliceFrame.scale.set(Math.max(10, sz.z * 1.06), Math.max(10, sz.y * 1.06), 1);
+        sliceFrame.rotation.set(0, Math.PI * 0.5, 0);
+      } else if (axIdx === 1) {
+        sliceFrame.scale.set(Math.max(10, sz.x * 1.06), Math.max(10, sz.z * 1.06), 1);
+        sliceFrame.rotation.set(Math.PI * 0.5, 0, 0);
+      } else {
+        sliceFrame.scale.set(Math.max(10, sz.x * 1.06), Math.max(10, sz.y * 1.06), 1);
+        sliceFrame.rotation.set(0, 0, 0);
+      }
+      sliceFrame.visible = true;
+    }
+    function applySliceToGroup(grp) {
+      var gp = (S.slice.axis && !S.slice.keepLesion) ? [slicePlane] : [];
+      grp.traverse(function (n) {
+        if (!n.material) return;
+        if (Array.isArray(n.material)) {
+          n.material.forEach(function (mt) { mt.clippingPlanes = gp; mt.needsUpdate = true; });
+        } else {
+          n.material.clippingPlanes = gp;
+          n.material.needsUpdate = true;
+        }
+      });
+    }
+    function isPointClipped(obj, pt) {
+      var isLesionObj = false, cur = obj;
+      while (cur && cur !== root) {
+        if (cur === lesionGroup || cur === surgicalGroup) { isLesionObj = true; break; }
+        cur = cur.parent;
+      }
+      var src = (obj.userData && obj.userData.sourceMesh) || obj;
+      if (!S.clipSusp && clipsMesh(src) && clipPlane.distanceToPoint(pt) < 0) return true;
+      if (S.slice.axis && (!isLesionObj || !S.slice.keepLesion) && slicePlane.distanceToPoint(pt) < 0) return true;
+      return false;
+    }
     function applyClip() {
-      var planes = [];
+      updateSliceGeometry();
+      var basePlanes = [];
       if (S.clip) {
         var ax = { x: 0, y: 1, z: 2 }[S.clip.axis] || 0;
         var n = new THREE.Vector3(); n.setComponent(ax, S.clip.keep === 'pos' ? 1 : -1);
         clipPlane.normal.copy(n);
         clipPlane.constant = S.clip.keep === 'pos' ? -S.clip.value : S.clip.value;
-        if (!S.clipSusp) planes = [clipPlane];   // clipSusp = 잘려 나간 쪽 구조물을 강조하는 동안만 단면을 끔
+        if (!S.clipSusp) basePlanes = [clipPlane];   // clipSusp = 잘려 나간 쪽 구조물을 강조하는 동안만 단면을 끔
       }
       S.meshes.forEach(function (m) {
-        m.material.clippingPlanes = clipsMesh(m) ? planes : []; m.material.needsUpdate = true;
+        var mp = clipsMesh(m) ? basePlanes.slice() : [];
+        if (S.slice.axis) mp.push(slicePlane);
+        m.material.clippingPlanes = mp; m.material.needsUpdate = true;
         if (m.userData.xray) { m.userData.xray.material.clippingPlanes = m.material.clippingPlanes; m.userData.xray.material.needsUpdate = true; }
         var gm = S.glow.get(m); if (gm) { gm.material.clippingPlanes = m.material.clippingPlanes; gm.material.needsUpdate = true; }
       });
+      applySliceToGroup(lesionGroup);
+      applySliceToGroup(surgicalGroup);
       S.dirty = true;
     }
     function clipsMesh(m) { return !!S.clip && (!S.clip.only || S.clip.only.indexOf(m.userData.part.cls) >= 0); }
@@ -629,9 +730,8 @@
       var hits = ray.intersectObjects(cand, false);
       for (var i = 0; i < hits.length; i++) {
         var obj = hits[i].object;
-        var src = (obj.userData && obj.userData.sourceMesh) || obj;
-        if (clipsMesh(src) && clipPlane.distanceToPoint(hits[i].point) < 0) continue;
-        return src;
+        if (isPointClipped(obj, hits[i].point)) continue;
+        return (obj.userData && obj.userData.sourceMesh) || obj;
       }
       return null;
     }
@@ -665,7 +765,7 @@
       var cand = S.meshes.filter(function (m) { return m.visible && m.material.opacity >= 0.3; });
       var hits = ray.intersectObjects(cand, false);
       for (var i = 0; i < hits.length; i++) {
-        if (clipsMesh(hits[i].object) && clipPlane.distanceToPoint(hits[i].point) < 0) continue;
+        if (isPointClipped(hits[i].object, hits[i].point)) continue;
         S.autoFit = false;
         fly(hits[i].point, camera.position.distanceTo(controls.target) * 0.6);
         return true;
@@ -687,7 +787,7 @@
         ndc.set(((clientX - rc.left) / rc.width) * 2 - 1, -((clientY - rc.top) / rc.height) * 2 + 1);
         ray.setFromCamera(ndc, camera);
         var hits = ray.intersectObjects(S.meshes.filter(function (x) { return x.visible; }), false);
-        for (var i = 0; i < hits.length; i++) { if (!(clipsMesh(hits[i].object) && clipPlane.distanceToPoint(hits[i].point) < 0)) { m = hits[i].object; break; } }
+        for (var i = 0; i < hits.length; i++) { if (!isPointClipped(hits[i].object, hits[i].point)) { m = hits[i].object; break; } }
       }
       hideMesh(m);
     }
@@ -855,6 +955,27 @@
       var sp = surfacePointFor(mesh, rel);
       return bp.lerp(sp, clamp01(mixSurf));
     }
+    function sliceCenterFor(mesh, rel) {
+      var bp = boxPointFor(mesh, rel);
+      var b = mesh.geometry.boundingBox;
+      if (!b) { mesh.geometry.computeBoundingBox(); b = mesh.geometry.boundingBox; }
+      var sz = new THREE.Vector3();
+      b.getSize(sz);
+      var pos = mesh.geometry.getAttribute('position');
+      if (!pos || !pos.count) return bp;
+      var longAx = sz.x >= sz.y && sz.x >= sz.z ? 0 : sz.y >= sz.z ? 1 : 2;
+      var targetCoord = bp.getComponent(longAx);
+      var tol = Math.max(4, sz.getComponent(longAx) * 0.08);
+      var sx = 0, sy = 0, ssz = 0, cnt = 0;
+      for (var i = 0; i < pos.count; i++) {
+        var vc = longAx === 0 ? pos.getX(i) : longAx === 1 ? pos.getY(i) : pos.getZ(i);
+        if (Math.abs(vc - targetCoord) <= tol) {
+          sx += pos.getX(i); sy += pos.getY(i); ssz += pos.getZ(i); cnt++;
+        }
+      }
+      if (cnt >= 3) return new THREE.Vector3(sx / cnt, sy / cnt, ssz / cnt);
+      return anchorPointFor(mesh, rel, 0.5);
+    }
     function orientToAxis(axisVec) {
       var ax = axisVec.clone();
       if (ax.lengthSq() < 1e-6) ax.set(0, 1, 0);
@@ -892,7 +1013,8 @@
       return scale * (Math.sin(x * 0.37 + y * 0.23) + 0.55 * Math.cos(z * 0.51 - x * 0.29));
     }
 
-    function buildFractureSplit(m, spec, sev) {
+    function buildFractureSplit(m, spec, sev, dispSev) {
+      var dSev = dispSev == null ? sev : dispSev;
       var g = m.geometry;
       var pos = g.getAttribute('position'), idx = g.getIndex();
       var triCount = idx ? Math.floor(idx.count / 3) : Math.floor(pos.count / 3);
@@ -975,16 +1097,20 @@
       }
       if (!arrA.length || !arrB.length) return;
 
+      var vivid = S.vividLesion !== false;
       var baseC = m.userData.baseColor.clone();
-      var bruiseC = new THREE.Color('#9f1d20');
+      var bruiseC = new THREE.Color(vivid ? '#ff5a1f' : '#9f1d20');
+      var dispBaseC = vivid ? baseC.clone().lerp(new THREE.Color('#f59e0b'), 0.40) : baseC.clone();
+      var dispBruiseC = new THREE.Color(vivid ? '#ff3b1f' : '#9f1d20');
       var tmpC = new THREE.Color();
-      var band = Math.max(1.5, medW * 0.22);
+      var band = Math.max(vivid ? 2.2 : 1.5, medW * (vivid ? 0.36 : 0.22));
       var uvScale = Math.max(4, medW * 0.75);
 
-      function makeFragGeo(flatPos, centerShift) {
+      function makeFragGeo(flatPos, centerShift, fBase, eCol) {
         var fg = new THREE.BufferGeometry();
         var nV = flatPos.length / 3;
         var pArr = new Float32Array(flatPos.length), cArr = new Float32Array(flatPos.length), uArr = new Float32Array(nV * 2);
+        var expPow = vivid ? 1.35 : 2.0, minW = vivid ? 0.24 : 0.18, maxB = vivid ? 0.88 : 0.80;
         for (var k = 0; k < nV; k++) {
           var x = flatPos[3 * k], y = flatPos[3 * k + 1], z = flatPos[3 * k + 2];
           pArr[3 * k] = x - centerShift.x;
@@ -994,8 +1120,8 @@
           uArr[2 * k + 1] = y / uvScale;
           var dist = Math.abs((x - P.x) * N.x + (y - P.y) * N.y + (z - P.z) * N.z);
           var w = Math.max(0, 1 - dist / band);
-          w = w * w * (0.18 + 0.82 * sev);
-          tmpC.copy(baseC).lerp(bruiseC, Math.min(0.80, w));
+          w = Math.pow(w, expPow) * (minW + (1 - minW) * sev);
+          tmpC.copy(fBase).lerp(eCol, Math.min(maxB, w));
           cArr[3 * k] = tmpC.r; cArr[3 * k + 1] = tmpC.g; cArr[3 * k + 2] = tmpC.b;
         }
         fg.setAttribute('position', new THREE.BufferAttribute(pArr, 3));
@@ -1009,14 +1135,16 @@
 
       var fragMatA = new THREE.MeshStandardMaterial({
         color: 0xffffff, vertexColors: true, bumpMap: TEX.boneBump, bumpScale: 0.35,
-        roughness: 0.60, metalness: 0.04, side: THREE.DoubleSide
+        roughness: 0.58, metalness: 0.04, side: THREE.DoubleSide
       });
-      var fragA = new THREE.Mesh(makeFragGeo(arrA, new THREE.Vector3(0, 0, 0)), fragMatA);
+      var fragA = new THREE.Mesh(makeFragGeo(arrA, new THREE.Vector3(0, 0, 0), baseC, bruiseC), fragMatA);
       fragA.userData.sourceMesh = m;
       lesionGroup.add(fragA);
 
       var fragBWrap = new THREE.Group();
-      var fragB = new THREE.Mesh(makeFragGeo(arrB, P), fragMatA.clone());
+      var fragMatB = fragMatA.clone();
+      if (vivid) { fragMatB.emissive.set('#7c2d12'); fragMatB.emissiveIntensity = 0.22; }
+      var fragB = new THREE.Mesh(makeFragGeo(arrB, P, dispBaseC, dispBruiseC), fragMatB);
       fragB.userData.sourceMesh = m;
       fragBWrap.add(fragB);
 
@@ -1028,6 +1156,7 @@
       } else {
         cutC.copy(P);
       }
+      m.userData.lastCutCenter = cutC.clone();
       var refV = Math.abs(N.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
       var axU = new THREE.Vector3().crossVectors(refV, N).normalize();
       var axV = new THREE.Vector3().crossVectors(N, axU).normalize();
@@ -1061,8 +1190,9 @@
         rg.setAttribute('uv', new THREE.Float32BufferAttribute(rimUv, 2));
         rg.computeVertexNormals();
         var rimMesh = new THREE.Mesh(rg, new THREE.MeshStandardMaterial({
-          color: baseC.clone().lerp(new THREE.Color('#efe6d2'), 0.45), bumpMap: TEX.boneBump, bumpScale: 0.28,
-          roughness: 0.56, metalness: 0.04, side: THREE.DoubleSide
+          color: vivid ? baseC.clone().lerp(new THREE.Color('#fb923c'), 0.65) : baseC.clone().lerp(new THREE.Color('#efe6d2'), 0.45),
+          emissive: vivid ? new THREE.Color('#9a3412') : new THREE.Color(0x000000), emissiveIntensity: vivid ? 0.22 : 0,
+          bumpMap: TEX.boneBump, bumpScale: 0.28, roughness: 0.54, metalness: 0.04, side: THREE.DoubleSide
         }));
         rimMesh.userData.sourceMesh = m;
         targetGroup.add(rimMesh);
@@ -1073,30 +1203,80 @@
         cg.computeVertexNormals();
         var corMesh = new THREE.Mesh(cg, new THREE.MeshStandardMaterial({
           map: TEX.marrowColor, bumpMap: TEX.marrowBump, bumpScale: 0.45,
-          roughness: 0.82, metalness: 0.02, side: THREE.DoubleSide
+          emissive: vivid ? new THREE.Color('#991b1b') : new THREE.Color(0x000000), emissiveIntensity: vivid ? 0.42 : 0,
+          roughness: 0.78, metalness: 0.02, side: THREE.DoubleSide
         }));
         corMesh.userData.sourceMesh = m;
         targetGroup.add(corMesh);
+
+        if (vivid && cutEdges.length) {
+          var glowPos = [];
+          var rw = Math.max(0.32, Math.min(2.2, medW * 0.030));
+          var eDir = new THREE.Vector3(), b2 = new THREE.Vector3();
+          var pushQ = function (a, b3, c2, d2) {
+            glowPos.push(a[0], a[1], a[2], b3[0], b3[1], b3[2], c2[0], c2[1], c2[2]);
+            glowPos.push(a[0], a[1], a[2], c2[0], c2[1], c2[2], d2[0], d2[1], d2[2]);
+          };
+          for (var gi = 0; gi < cutEdges.length; gi++) {
+            var ep0 = cutEdges[gi][0], ep1 = cutEdges[gi][1];
+            var q0 = [ep0[0] - centerShift.x, ep0[1] - centerShift.y, ep0[2] - centerShift.z];
+            var q1 = [ep1[0] - centerShift.x, ep1[1] - centerShift.y, ep1[2] - centerShift.z];
+            eDir.set(q1[0] - q0[0], q1[1] - q0[1], q1[2] - q0[2]);
+            if (eDir.lengthSq() < 1e-6) continue;
+            eDir.normalize();
+            b2.crossVectors(eDir, N);
+            if (b2.lengthSq() < 1e-6) b2.crossVectors(eDir, axU);
+            if (b2.lengthSq() < 1e-6) continue;
+            b2.normalize();
+            var offs = [
+              [N.x * rw, N.y * rw, N.z * rw],
+              [b2.x * rw, b2.y * rw, b2.z * rw],
+              [-N.x * rw, -N.y * rw, -N.z * rw],
+              [-b2.x * rw, -b2.y * rw, -b2.z * rw]
+            ];
+            for (var oi = 0; oi < 4; oi++) {
+              var oa = offs[oi], ob = offs[(oi + 1) % 4];
+              pushQ(
+                [q0[0] + oa[0], q0[1] + oa[1], q0[2] + oa[2]],
+                [q1[0] + oa[0], q1[1] + oa[1], q1[2] + oa[2]],
+                [q1[0] + ob[0], q1[1] + ob[1], q1[2] + ob[2]],
+                [q0[0] + ob[0], q0[1] + ob[1], q0[2] + ob[2]]
+              );
+            }
+          }
+          if (glowPos.length) {
+            var gg = new THREE.BufferGeometry();
+            gg.setAttribute('position', new THREE.Float32BufferAttribute(glowPos, 3));
+            gg.computeVertexNormals();
+            var gMesh = new THREE.Mesh(gg, new THREE.MeshStandardMaterial({
+              color: '#ff5a1f', emissive: '#ff3b00', emissiveIntensity: 0.90,
+              roughness: 0.26, metalness: 0.05, side: THREE.DoubleSide
+            }));
+            gMesh.raycast = function () {};
+            targetGroup.add(gMesh);
+          }
+        }
       }
 
       addCutFace(lesionGroup, new THREE.Vector3(0, 0, 0), 1);
       addCutFace(fragBWrap, P, -1);
 
-      var disp = new THREE.Vector3().fromArray(spec.displacement || [0.15, -0.04, 0.1]).multiplyScalar(medW * sev);
-      disp.addScaledVector(N, medW * 0.14 * sev);
+      var disp = new THREE.Vector3().fromArray(spec.displacement || [0.15, -0.04, 0.1]).multiplyScalar(medW * dSev);
+      disp.addScaledVector(N, medW * (dSev < 0.25 ? 0.04 : 0.14) * dSev);
       fragBWrap.position.copy(P).add(disp);
       var ang = spec.angulation || [0, 0, 0];
       var d2r = Math.PI / 180;
-      fragBWrap.rotation.set((ang[0] || 0) * sev * d2r, (ang[1] || 0) * sev * d2r, (ang[2] || 0) * sev * d2r);
+      fragBWrap.rotation.set((ang[0] || 0) * dSev * d2r, (ang[1] || 0) * dSev * d2r, (ang[2] || 0) * dSev * d2r);
       lesionGroup.add(fragBWrap);
 
-      if (sev > 0.15) {
+      if (dSev > 0.15) {
         var splMat = new THREE.MeshStandardMaterial({
-          color: baseC.clone().lerp(new THREE.Color('#d6c6a8'), 0.35), bumpMap: TEX.boneBump, bumpScale: 0.25,
-          roughness: 0.62, metalness: 0.03
+          color: vivid ? baseC.clone().lerp(new THREE.Color('#fb923c'), 0.55) : baseC.clone().lerp(new THREE.Color('#d6c6a8'), 0.35),
+          emissive: vivid ? new THREE.Color('#9a3412') : new THREE.Color(0x000000), emissiveIntensity: vivid ? 0.25 : 0,
+          bumpMap: TEX.boneBump, bumpScale: 0.25, roughness: 0.58, metalness: 0.03
         });
         for (var si = 0; si < 4; si++) {
-          var sr = Math.max(0.7, medW * (0.045 + (si % 2) * 0.025) * sev);
+          var sr = Math.max(0.7, medW * (0.045 + (si % 2) * 0.025) * dSev);
           var spMesh = new THREE.Mesh(new THREE.DodecahedronGeometry(sr, 0), splMat);
           var angle = si * 1.65;
           spMesh.position.copy(cutC).addScaledVector(disp, 0.45).addScaledVector(axU, Math.cos(angle) * medW * 0.22).addScaledVector(axV, Math.sin(angle) * medW * 0.22);
@@ -1106,8 +1286,12 @@
           lesionGroup.add(spMesh);
         }
         var hem = new THREE.Mesh(
-          new THREE.SphereGeometry(Math.max(1.2, medW * 0.24 * sev), 14, 10),
-          new THREE.MeshStandardMaterial({ color: '#6b0f1a', roughness: 0.28, metalness: 0.02, transparent: true, opacity: 0.34 * sev, depthWrite: false })
+          new THREE.SphereGeometry(Math.max(1.2, medW * 0.24 * dSev), 14, 10),
+          new THREE.MeshStandardMaterial({
+            color: vivid ? '#ff3b30' : '#6b0f1a',
+            emissive: vivid ? new THREE.Color('#991b1b') : new THREE.Color(0x000000), emissiveIntensity: vivid ? 0.40 : 0,
+            roughness: 0.28, metalness: 0.02, transparent: true, opacity: (vivid ? 0.30 : 0.34) * dSev, depthWrite: false
+          })
         );
         hem.position.copy(cutC).addScaledVector(disp, 0.48);
         hem.scale.set(1.1, 0.52, 1.1);
@@ -1119,6 +1303,7 @@
     }
 
     function buildFractureBuckle(m, spec, sev) {
+      var vivid = S.vividLesion !== false;
       var g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
       var pos = g.getAttribute('position');
       var b = g.boundingBox || (g.computeBoundingBox(), g.boundingBox);
@@ -1127,9 +1312,9 @@
       var medW = medianSize(sz);
       var P = boxPointFor(m, spec.rel);
       var axis = sz.y >= sz.x && sz.y >= sz.z ? new THREE.Vector3(0, 1, 0) : sz.x >= sz.z ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1);
-      var band = medW * 0.55;
+      var band = medW * (vivid ? 0.68 : 0.55);
       var bulge = (spec.bulge || 0.28) * medW * sev;
-      var baseC = m.userData.baseColor.clone(), bruiseC = new THREE.Color('#c2272d'), tmpC = new THREE.Color();
+      var baseC = m.userData.baseColor.clone(), bruiseC = new THREE.Color(vivid ? '#ff4d1a' : '#c2272d'), tmpC = new THREE.Color();
       var cArr = new Float32Array(pos.count * 3);
       var radial = new THREE.Vector3(), dv = new THREE.Vector3();
       for (var i = 0; i < pos.count; i++) {
@@ -1145,25 +1330,40 @@
           dv.addScaledVector(radial, w * bulge);
           pos.setXYZ(i, P.x + dv.x, P.y + dv.y, P.z + dv.z);
         }
-        tmpC.copy(baseC).lerp(bruiseC, Math.min(0.8, w * (0.2 + 0.8 * sev)));
+        tmpC.copy(baseC).lerp(bruiseC, Math.min(vivid ? 0.90 : 0.80, w * (0.22 + 0.78 * sev)));
         cArr[3 * i] = tmpC.r; cArr[3 * i + 1] = tmpC.g; cArr[3 * i + 2] = tmpC.b;
       }
       g.setAttribute('color', new THREE.BufferAttribute(cArr, 3));
       g.computeVertexNormals();
       g.computeBoundingBox();
       g.computeBoundingSphere();
-      var bm = new THREE.Mesh(g, new THREE.MeshPhongMaterial({ color: 0xffffff, vertexColors: true, specular: 0x1c1c1c, shininess: 14, side: THREE.DoubleSide }));
+      var bm = new THREE.Mesh(g, new THREE.MeshStandardMaterial({
+        color: 0xffffff, vertexColors: true, bumpMap: TEX.boneBump, bumpScale: 0.30,
+        emissive: vivid ? new THREE.Color('#7c2d12') : new THREE.Color(0x000000), emissiveIntensity: vivid ? 0.24 : 0,
+        roughness: 0.56, metalness: 0.04, side: THREE.DoubleSide
+      }));
       bm.userData.sourceMesh = m;
       lesionGroup.add(bm);
+      if (vivid && sev > 0.12) {
+        var collar = new THREE.Mesh(
+          new THREE.TorusGeometry(Math.max(2.0, medW * 0.38), Math.max(0.45, Math.min(2.2, medW * 0.042)), 8, 28),
+          new THREE.MeshStandardMaterial({ color: '#ff5a1f', emissive: '#ff3b00', emissiveIntensity: 0.85, transparent: true, opacity: 0.84 * sev })
+        );
+        collar.position.copy(P);
+        collar.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), axis);
+        collar.raycast = function () {};
+        lesionGroup.add(collar);
+      }
       m.userData.replacedByLesion = true;
     }
 
     function buildDislocation(m, spec, sev) {
+      var vivid = S.vividLesion !== false;
       var b = m.geometry.boundingBox || (m.geometry.computeBoundingBox(), m.geometry.boundingBox);
       var sz = new THREE.Vector3();
       b.getSize(sz);
       var P = boxPointFor(m, spec.rel);
-      var ghostMat = new THREE.MeshPhongMaterial({ color: '#94a3b8', transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide });
+      var ghostMat = new THREE.MeshPhongMaterial({ color: vivid ? '#38bdf8' : '#94a3b8', transparent: true, opacity: vivid ? 0.30 : 0.22, depthWrite: false, side: THREE.DoubleSide });
       var ghost = new THREE.Mesh(m.geometry.clone(), ghostMat);
       ghost.raycast = function () {};
       lesionGroup.add(ghost);
@@ -1171,14 +1371,16 @@
       var g2 = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
       var pos = g2.getAttribute('position');
       var medW = medianSize(sz);
-      var baseC = m.userData.baseColor.clone(), redC = new THREE.Color('#cf2e2e'), tmpC = new THREE.Color();
+      var baseC = m.userData.baseColor.clone();
+      var tintBase = vivid ? baseC.clone().lerp(new THREE.Color('#f97316'), 0.42) : baseC;
+      var redC = new THREE.Color(vivid ? '#ff3b1f' : '#cf2e2e'), tmpC = new THREE.Color();
       var cArr = new Float32Array(pos.count * 3);
       for (var i = 0; i < pos.count; i++) {
         var x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
         pos.setXYZ(i, x - P.x, y - P.y, z - P.z);
         var d = Math.hypot(x - P.x, y - P.y, z - P.z);
         var w = Math.max(0, 1 - d / (medW * 0.9));
-        tmpC.copy(baseC).lerp(redC, w * 0.55 * sev);
+        tmpC.copy(tintBase).lerp(redC, w * (vivid ? 0.78 : 0.55) * sev);
         cArr[3 * i] = tmpC.r; cArr[3 * i + 1] = tmpC.g; cArr[3 * i + 2] = tmpC.b;
       }
       g2.setAttribute('color', new THREE.BufferAttribute(cArr, 3));
@@ -1186,7 +1388,11 @@
       g2.computeBoundingSphere();
 
       var wrap = new THREE.Group();
-      var dm = new THREE.Mesh(g2, new THREE.MeshPhongMaterial({ color: 0xffffff, vertexColors: true, specular: 0x1c1c1c, shininess: 14, side: THREE.DoubleSide }));
+      var dm = new THREE.Mesh(g2, new THREE.MeshStandardMaterial({
+        color: 0xffffff, vertexColors: true,
+        emissive: vivid ? new THREE.Color('#7c2d12') : new THREE.Color(0x000000), emissiveIntensity: vivid ? 0.22 : 0,
+        roughness: 0.54, metalness: 0.04, side: THREE.DoubleSide
+      }));
       dm.userData.sourceMesh = m;
       wrap.add(dm);
 
@@ -1201,7 +1407,7 @@
       if (off.length() > 1.5) {
         var len = off.length();
         var shR = Math.max(0.9, medW * 0.06);
-        var aMat = new THREE.MeshBasicMaterial({ color: '#ff3b30', transparent: true, opacity: 0.85 });
+        var aMat = new THREE.MeshBasicMaterial({ color: vivid ? '#ff5a1f' : '#ff3b30', transparent: true, opacity: vivid ? 0.94 : 0.85 });
         var arrow = new THREE.Group();
         var shaft = new THREE.Mesh(new THREE.CylinderGeometry(shR, shR, Math.max(1, len - shR * 3), 10), aMat);
         shaft.position.set(0, len * 0.45, 0);
@@ -1217,6 +1423,7 @@
     }
 
     function buildTumorMass(m, spec, sev) {
+      var vivid = S.vividLesion !== false;
       var b = m.geometry.boundingBox || (m.geometry.computeBoundingBox(), m.geometry.boundingBox);
       var sz = new THREE.Vector3();
       b.getSize(sz);
@@ -1227,8 +1434,8 @@
       var pos = mg.getAttribute('position');
       var cArr = new Float32Array(pos.count * 3);
       var style = spec.style || 'lobulated';
-      var cHot = new THREE.Color(style === 'cystic' ? '#ea580c' : style === 'necrotic' ? '#881337' : '#d91e36');
-      var cRim = new THREE.Color(style === 'cystic' ? '#facc15' : style === 'necrotic' ? '#4c0519' : '#f43f5e');
+      var cHot = new THREE.Color(vivid ? (style === 'cystic' ? '#f59e0b' : style === 'necrotic' ? '#7e22ce' : '#ff1f71') : (style === 'cystic' ? '#ea580c' : style === 'necrotic' ? '#881337' : '#d91e36'));
+      var cRim = new THREE.Color(vivid ? (style === 'cystic' ? '#fde047' : style === 'necrotic' ? '#ff2d78' : '#ff7b00') : (style === 'cystic' ? '#facc15' : style === 'necrotic' ? '#4c0519' : '#f43f5e'));
       var tmpC = new THREE.Color();
       for (var i = 0; i < pos.count; i++) {
         var x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
@@ -1245,16 +1452,21 @@
       }
       mg.setAttribute('color', new THREE.BufferAttribute(cArr, 3));
       mg.computeVertexNormals();
+      var tEmiss = vivid ? (style === 'cystic' ? '#b45309' : style === 'necrotic' ? '#6b21a8' : '#be123c') : '#000000';
       var mass = new THREE.Mesh(mg, new THREE.MeshStandardMaterial({
         color: 0xffffff, vertexColors: true, bumpMap: TEX.tumorBump, bumpScale: 0.38,
-        roughness: style === 'cystic' ? 0.30 : 0.50, metalness: 0.04, side: THREE.DoubleSide
+        emissive: new THREE.Color(tEmiss), emissiveIntensity: vivid ? (style === 'necrotic' ? 0.42 : 0.38) : 0,
+        roughness: style === 'cystic' ? 0.28 : 0.46, metalness: 0.04, side: THREE.DoubleSide
       }));
       mass.position.copy(C);
       mass.userData.sourceMesh = m;
       lesionGroup.add(mass);
 
       if (sev > 0.25) {
-        var neoMat = new THREE.MeshStandardMaterial({ color: '#7f1d1d', emissive: '#450a0a', emissiveIntensity: 0.25, roughness: 0.42 });
+        var neoMat = new THREE.MeshStandardMaterial({
+          color: vivid ? '#ff2d78' : '#7f1d1d',
+          emissive: vivid ? '#9d174d' : '#450a0a', emissiveIntensity: vivid ? 0.48 : 0.25, roughness: 0.38
+        });
         for (var vi = 0; vi < 3; vi++) {
           var pts = [];
           for (var s = 0; s <= 6; s++) {
@@ -1272,16 +1484,17 @@
       if (spec.edema && sev > 0.15) {
         var halo = new THREE.Mesh(
           new THREE.IcosahedronGeometry(rBase * 1.38, 2),
-          new THREE.MeshBasicMaterial({ color: '#fb7185', transparent: true, opacity: 0.14 * sev, depthWrite: false, side: THREE.DoubleSide })
+          new THREE.MeshBasicMaterial({ color: vivid ? '#f472b6' : '#fb7185', transparent: true, opacity: (vivid ? 0.18 : 0.14) * sev, depthWrite: false, side: THREE.DoubleSide })
         );
         halo.position.copy(C);
         halo.raycast = function () {};
         lesionGroup.add(halo);
       }
-      if (spec.translucentHost) m.userData.lesionOpacity = 0.52;
+      if (spec.translucentHost) m.userData.lesionOpacity = vivid ? 0.48 : 0.52;
     }
 
     function buildVascularLesion(m, spec, sev) {
+      var vivid = S.vividLesion !== false;
       var b = m.geometry.boundingBox || (m.geometry.computeBoundingBox(), m.geometry.boundingBox);
       var sz = new THREE.Vector3();
       b.getSize(sz);
@@ -1295,7 +1508,7 @@
         var g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
         var pos = g.getAttribute('position');
         var band = medW * 1.1;
-        var baseC = m.userData.baseColor.clone(), anC = new THREE.Color('#be123c'), tmpC = new THREE.Color();
+        var baseC = m.userData.baseColor.clone(), anC = new THREE.Color(vivid ? '#ff2d78' : '#be123c'), tmpC = new THREE.Color();
         var cArr = new Float32Array(pos.count * 3), dv = new THREE.Vector3();
         for (var i = 0; i < pos.count; i++) {
           dv.set(pos.getX(i) - C.x, pos.getY(i) - C.y, pos.getZ(i) - C.z);
@@ -1306,13 +1519,17 @@
             dv.multiplyScalar(1 + 1.1 * sev * w);
             pos.setXYZ(i, C.x + dv.x, C.y + dv.y, C.z + dv.z);
           }
-          tmpC.copy(baseC).lerp(anC, Math.min(0.85, w * (0.25 + 0.75 * sev)));
+          tmpC.copy(baseC).lerp(anC, Math.min(0.88, w * (0.28 + 0.72 * sev)));
           cArr[3 * i] = tmpC.r; cArr[3 * i + 1] = tmpC.g; cArr[3 * i + 2] = tmpC.b;
         }
         g.setAttribute('color', new THREE.BufferAttribute(cArr, 3));
         g.computeVertexNormals();
         g.computeBoundingBox();
-        var anMesh = new THREE.Mesh(g, new THREE.MeshPhongMaterial({ color: 0xffffff, vertexColors: true, specular: 0x2a1215, shininess: 28, side: THREE.DoubleSide }));
+        var anMesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({
+          color: 0xffffff, vertexColors: true,
+          emissive: vivid ? new THREE.Color('#881337') : new THREE.Color(0x000000), emissiveIntensity: vivid ? 0.28 : 0,
+          roughness: 0.40, metalness: 0.04, side: THREE.DoubleSide
+        }));
         anMesh.userData.sourceMesh = m;
         lesionGroup.add(anMesh);
         m.userData.replacedByLesion = true;
@@ -1321,12 +1538,12 @@
 
       var r = Math.max(1.8, medW * (spec.radius || 0.36) * (0.35 + 0.65 * sev));
       var len = Math.max(r * 2.2, medW * (spec.length || 0.8) * 1.6);
-      m.userData.lesionOpacity = 0.40;
+      m.userData.lesionOpacity = vivid ? 0.34 : 0.40;
 
       if (style === 'dissection') {
         var cuff = new THREE.Mesh(
           new THREE.CylinderGeometry(r * 1.45, r * 1.45, len, 20, 4, true),
-          new THREE.MeshPhongMaterial({ color: '#991b1b', transparent: true, opacity: 0.34 * sev, depthWrite: false, side: THREE.DoubleSide })
+          new THREE.MeshPhongMaterial({ color: vivid ? '#ff2d78' : '#991b1b', transparent: true, opacity: (vivid ? 0.38 : 0.34) * sev, depthWrite: false, side: THREE.DoubleSide })
         );
         cuff.position.copy(C);
         cuff.quaternion.copy(qAx);
@@ -1335,7 +1552,7 @@
 
         var flap = new THREE.Mesh(
           new THREE.PlaneGeometry(r * 1.95, len * 0.94, 2, 10),
-          new THREE.MeshPhongMaterial({ color: '#ef4444', emissive: '#7f1d1d', transparent: true, opacity: 0.88, side: THREE.DoubleSide })
+          new THREE.MeshStandardMaterial({ color: vivid ? '#ff7a00' : '#ef4444', emissive: vivid ? '#ea580c' : '#7f1d1d', emissiveIntensity: vivid ? 0.55 : 0.30, transparent: true, opacity: 0.92, side: THREE.DoubleSide })
         );
         var fp = flap.geometry.getAttribute('position');
         for (var fi = 0; fi < fp.count; fi++) {
@@ -1350,7 +1567,7 @@
         return;
       }
 
-      // thrombus: 다엽 혈전 덩이
+      // thrombus: 다엽 혈전 덩이 (고대비 주황-황금색으로 동맥/정맥 내부에서도 선명히 구분)
       var clotOffsets = [-len * 0.25, 0, len * 0.25];
       clotOffsets.forEach(function (offD, k) {
         var cg = new THREE.IcosahedronGeometry(r * (k === 1 ? 1.0 : 0.78), 2);
@@ -1361,7 +1578,10 @@
           cp.setXYZ(ci, vx * f, vy * 1.35 * f, vz * f);
         }
         cg.computeVertexNormals();
-        var clot = new THREE.Mesh(cg, new THREE.MeshPhongMaterial({ color: k === 1 ? '#7f1d1d' : '#991b1b', specular: 0x220808, shininess: 18 }));
+        var clotMat = vivid
+          ? new THREE.MeshStandardMaterial({ color: k === 1 ? '#ff7a00' : '#facc15', emissive: '#c2410c', emissiveIntensity: 0.48, roughness: 0.36, metalness: 0.05 })
+          : new THREE.MeshPhongMaterial({ color: k === 1 ? '#7f1d1d' : '#991b1b', specular: 0x220808, shininess: 18 });
+        var clot = new THREE.Mesh(cg, clotMat);
         clot.position.copy(C).addScaledVector(ax, offD);
         clot.quaternion.copy(qAx);
         clot.userData.sourceMesh = m;
@@ -1370,6 +1590,7 @@
     }
 
     function buildHerniation(m, spec, sev) {
+      var vivid = S.vividLesion !== false;
       var b = m.geometry.boundingBox || (m.geometry.computeBoundingBox(), m.geometry.boundingBox);
       var sz = new THREE.Vector3();
       b.getSize(sz);
@@ -1379,7 +1600,10 @@
       var r = Math.max(1.8, medW * (spec.radius || 0.32) * (0.3 + 0.7 * sev));
       var sac = new THREE.Mesh(
         new THREE.SphereGeometry(r, 18, 14),
-        new THREE.MeshPhongMaterial({ color: '#e11d48', emissive: '#640d23', specular: 0x331118, shininess: 26 })
+        new THREE.MeshStandardMaterial({
+          color: vivid ? '#ff5a1f' : '#e11d48',
+          emissive: vivid ? '#c2410c' : '#640d23', emissiveIntensity: vivid ? 0.45 : 0.25, roughness: 0.36
+        })
       );
       sac.scale.set(0.9, 0.75, 1.35);
       sac.position.copy(C).add(off);
@@ -1388,6 +1612,7 @@
     }
 
     function buildRupture(m, spec, sev) {
+      var vivid = S.vividLesion !== false;
       var b = m.geometry.boundingBox || (m.geometry.computeBoundingBox(), m.geometry.boundingBox);
       var sz = new THREE.Vector3();
       b.getSize(sz);
@@ -1398,7 +1623,7 @@
       var r = Math.max(2.0, medW * (spec.radius || 0.28) * (0.35 + 0.65 * sev));
       var tear = new THREE.Mesh(
         new THREE.TorusGeometry(r, Math.max(0.8, r * 0.22), 10, 22),
-        new THREE.MeshPhongMaterial({ color: '#7f1d1d', emissive: '#450a0a' })
+        new THREE.MeshStandardMaterial({ color: vivid ? '#ff2e4c' : '#7f1d1d', emissive: vivid ? '#be123c' : '#450a0a', emissiveIntensity: vivid ? 0.55 : 0.25, roughness: 0.35 })
       );
       tear.position.copy(C);
       tear.quaternion.copy(q);
@@ -1408,7 +1633,7 @@
       if (sev > 0.08) {
         var leak = new THREE.Mesh(
           new THREE.IcosahedronGeometry(r * 1.15, 2),
-          new THREE.MeshPhongMaterial({ color: '#fb7185', transparent: true, opacity: 0.42 * sev, depthWrite: false, side: THREE.DoubleSide })
+          new THREE.MeshPhongMaterial({ color: vivid ? '#ff6b6b' : '#fb7185', transparent: true, opacity: (vivid ? 0.45 : 0.42) * sev, depthWrite: false, side: THREE.DoubleSide })
         );
         leak.position.copy(C).addScaledVector(off.clone().normalize(), r * 0.85);
         leak.raycast = function () {};
@@ -1418,6 +1643,7 @@
     }
 
     function buildCalcification(m, spec, sev) {
+      var vivid = S.vividLesion !== false;
       var b = m.geometry.boundingBox || (m.geometry.computeBoundingBox(), m.geometry.boundingBox);
       var sz = new THREE.Vector3();
       b.getSize(sz);
@@ -1425,7 +1651,9 @@
       var pos = m.geometry.getAttribute('position');
       var cnt = Math.max(3, spec.count || 6);
       var r = Math.max(0.8, medW * (spec.radius || 0.16) * (0.3 + 0.7 * sev));
-      var mat = new THREE.MeshPhongMaterial({ color: '#fef9c3', emissive: '#ca8a04', emissiveIntensity: 0.35, specular: 0xffffff, shininess: 40 });
+      var mat = new THREE.MeshStandardMaterial({
+        color: vivid ? '#fef08a' : '#fef9c3', emissive: vivid ? '#eab308' : '#ca8a04', emissiveIntensity: vivid ? 0.52 : 0.35, roughness: 0.28, metalness: 0.08
+      });
       var step = Math.max(1, Math.floor(pos.count / cnt));
       for (var i = 0; i < cnt && i * step < pos.count; i++) {
         var vi = i * step;
@@ -1439,15 +1667,21 @@
     }
 
     function buildDeformity(m, spec, sev) {
+      var vivid = S.vividLesion !== false;
       var list = (spec.parts || []).map(findPartMesh).filter(Boolean);
       if (!list.length) list = [m];
       var amp = (spec.amplitude || 0.4) * sev;
+      var defTarget = vivid ? new THREE.Color('#f97316') : lesionC;
       list.forEach(function (pm, idx) {
         var b = pm.geometry.boundingBox || (pm.geometry.computeBoundingBox(), pm.geometry.boundingBox);
         var sz = new THREE.Vector3();
         b.getSize(sz);
         var phase = idx === 0 ? -1 : idx === 1 ? 1.25 : -0.8;
-        var clone = new THREE.Mesh(pm.geometry.clone(), new THREE.MeshPhongMaterial({ color: pm.userData.baseColor.clone().lerp(lesionC, 0.35), specular: 0x222222, shininess: 14, side: THREE.DoubleSide }));
+        var clone = new THREE.Mesh(pm.geometry.clone(), new THREE.MeshStandardMaterial({
+          color: pm.userData.baseColor.clone().lerp(defTarget, vivid ? 0.55 : 0.35),
+          emissive: vivid ? new THREE.Color('#7c2d12') : new THREE.Color(0x000000), emissiveIntensity: vivid ? 0.22 : 0,
+          roughness: 0.52, side: THREE.DoubleSide
+        }));
         clone.position.set(sz.x * amp * phase, 0, 0);
         clone.rotation.set(0, 0.16 * phase * sev, 0.18 * phase * sev);
         clone.userData.sourceMesh = pm;
@@ -1457,6 +1691,7 @@
     }
 
     function buildTissueRemodel(m, spec, sev) {
+      var vivid = S.vividLesion !== false;
       var g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
       g.computeVertexNormals();
       var pos = g.getAttribute('position');
@@ -1473,29 +1708,29 @@
       var rZone = medW * (spec.radius || 0.38);
 
       if (style === 'cirrhosis_nodular') {
-        var cirrA = new THREE.Color('#b7791f'), cirrB = new THREE.Color('#6b4423');
+        var cirrA = new THREE.Color(vivid ? '#f59e0b' : '#b7791f'), cirrB = new THREE.Color(vivid ? '#78350f' : '#6b4423');
         for (var i = 0; i < pos.count; i++) {
           var x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
           var w1 = Math.abs(Math.sin(x * 0.22 + 0.4) * Math.cos(y * 0.22) * Math.sin(z * 0.22 + 0.8));
           var w2 = 0.5 + 0.5 * Math.sin(x * 0.48 - z * 0.37 + y * 0.31);
           var nod = (w1 * 0.72 + w2 * 0.28) * medW * 0.085 * sev;
           pos.setXYZ(i, x + norm.getX(i) * nod, y + norm.getY(i) * nod, z + norm.getZ(i) * nod);
-          tmpC.copy(baseC).lerp(cirrA, (0.28 + 0.45 * w1) * sev).lerp(cirrB, 0.28 * (1 - w1) * sev);
+          tmpC.copy(baseC).lerp(cirrA, (0.30 + 0.48 * w1) * sev).lerp(cirrB, 0.28 * (1 - w1) * sev);
           cArr[3 * i] = tmpC.r; cArr[3 * i + 1] = tmpC.g; cArr[3 * i + 2] = tmpC.b;
         }
       } else if (style === 'wall_thickening') {
-        var edC = new THREE.Color('#dc2626'), deepC = new THREE.Color('#881337');
+        var edC = new THREE.Color(vivid ? '#ff2e63' : '#dc2626'), deepC = new THREE.Color(vivid ? '#be123c' : '#881337');
         var bulgeAmp = (spec.bulge || 0.25) * medW * 0.22 * sev;
         for (var j = 0; j < pos.count; j++) {
           var wx = pos.getX(j), wy = pos.getY(j), wz = pos.getZ(j);
           var rip = 0.7 + 0.3 * Math.sin(wx * 0.28 + wy * 0.22);
           var disp = bulgeAmp * rip;
           pos.setXYZ(j, wx + norm.getX(j) * disp, wy + norm.getY(j) * disp, wz + norm.getZ(j) * disp);
-          tmpC.copy(baseC).lerp(edC, 0.48 * sev).lerp(deepC, 0.24 * (1 - rip) * sev);
+          tmpC.copy(baseC).lerp(edC, (vivid ? 0.58 : 0.48) * sev).lerp(deepC, 0.24 * (1 - rip) * sev);
           cArr[3 * j] = tmpC.r; cArr[3 * j + 1] = tmpC.g; cArr[3 * j + 2] = tmpC.b;
         }
       } else if (style === 'infarct_zone') {
-        var coreC = new THREE.Color('#e2e8f0'), rimC = new THREE.Color('#9f1239');
+        var coreC = new THREE.Color(vivid ? '#e0f2fe' : '#e2e8f0'), rimC = new THREE.Color(vivid ? '#ff1f5a' : '#9f1239');
         for (var k = 0; k < pos.count; k++) {
           var ix = pos.getX(k), iy = pos.getY(k), iz = pos.getZ(k);
           var d = Math.hypot(ix - C.x, iy - C.y, iz - C.z);
@@ -1504,10 +1739,10 @@
             if (u < 0.62) {
               var indent = -medW * 0.045 * sev * (1 - u / 0.62);
               pos.setXYZ(k, ix + norm.getX(k) * indent, iy + norm.getY(k) * indent, iz + norm.getZ(k) * indent);
-              tmpC.copy(baseC).lerp(coreC, 0.80 * sev);
+              tmpC.copy(baseC).lerp(coreC, 0.82 * sev);
             } else {
               var bw = 1 - Math.abs(u - 0.81) / 0.19;
-              tmpC.copy(baseC).lerp(rimC, clamp01(bw) * 0.85 * sev);
+              tmpC.copy(baseC).lerp(rimC, clamp01(bw) * 0.90 * sev);
             }
           } else {
             tmpC.copy(baseC);
@@ -1516,7 +1751,7 @@
         }
       } else {
         // infiltrative_cancer: 국소 조직 견인(함몰) 또는 피질 외향 융기 + 침윤 색조
-        var infC = new THREE.Color('#9f1239');
+        var infC = new THREE.Color(vivid ? '#ff1f71' : '#9f1239');
         var pull = spec.part && spec.part.indexOf('breast') !== -1 ? -0.14 : 0.14;
         for (var q = 0; q < pos.count; q++) {
           var cx = pos.getX(q), cy = pos.getY(q), cz = pos.getZ(q);
@@ -1527,7 +1762,7 @@
             var push = pull * medW * cw * sev;
             pos.setXYZ(q, cx + norm.getX(q) * push, cy + norm.getY(q) * push, cz + norm.getZ(q) * push);
           }
-          tmpC.copy(baseC).lerp(infC, Math.min(0.65, cw * 0.7 * sev));
+          tmpC.copy(baseC).lerp(infC, Math.min(vivid ? 0.78 : 0.65, cw * (vivid ? 0.82 : 0.7) * sev));
           cArr[3 * q] = tmpC.r; cArr[3 * q + 1] = tmpC.g; cArr[3 * q + 2] = tmpC.b;
         }
       }
@@ -1538,12 +1773,14 @@
       g.computeBoundingSphere();
 
       var useTrans = !!spec.translucentHost;
+      var hostEm = vivid ? (style === 'cirrhosis_nodular' ? '#451a03' : style === 'wall_thickening' ? '#881337' : style === 'infarct_zone' ? '#4c0519' : '#881337') : '#000000';
       var hostMat = new THREE.MeshStandardMaterial({
         color: 0xffffff, vertexColors: true,
         bumpMap: style === 'cirrhosis_nodular' ? TEX.cirrhosisBump : TEX.tumorBump,
         bumpScale: style === 'cirrhosis_nodular' ? 0.45 : 0.28,
-        roughness: style === 'wall_thickening' ? 0.38 : 0.56, metalness: 0.03,
-        transparent: useTrans, opacity: useTrans ? 0.56 : 1.0, depthWrite: !useTrans, side: THREE.DoubleSide
+        emissive: new THREE.Color(hostEm), emissiveIntensity: vivid ? 0.18 : 0,
+        roughness: style === 'wall_thickening' ? 0.36 : 0.54, metalness: 0.03,
+        transparent: useTrans, opacity: useTrans ? (vivid ? 0.50 : 0.56) : 1.0, depthWrite: !useTrans, side: THREE.DoubleSide
       });
       var host = new THREE.Mesh(g, hostMat);
       host.userData.sourceMesh = m;
@@ -1554,7 +1791,7 @@
         var stR = Math.max(1.5, medW * 0.22 * (0.4 + 0.6 * sev));
         var st = new THREE.Mesh(
           new THREE.DodecahedronGeometry(stR, 0),
-          new THREE.MeshPhongMaterial({ color: '#451a03', emissive: '#78350f', specular: 0xfef3c7, shininess: 48 })
+          new THREE.MeshStandardMaterial({ color: vivid ? '#facc15' : '#451a03', emissive: vivid ? '#a16207' : '#78350f', emissiveIntensity: vivid ? 0.40 : 0.2, roughness: 0.32 })
         );
         st.position.copy(boxPointFor(m, [0.0, 0.22, 0.0]));
         st.rotation.set(0.5, 0.9, 0.2);
@@ -1570,7 +1807,7 @@
           var sSz = new THREE.Vector3(); sB.getSize(sSz);
           var spot = new THREE.Mesh(
             new THREE.SphereGeometry(Math.max(1.5, medianSize(sSz) * 0.55 * (0.4 + 0.6 * sev)), 14, 10),
-            new THREE.MeshPhongMaterial({ color: '#e11d48', emissive: '#9f1239' })
+            new THREE.MeshStandardMaterial({ color: vivid ? '#ff2d78' : '#e11d48', emissive: vivid ? '#be123c' : '#9f1239', emissiveIntensity: vivid ? 0.52 : 0.3, roughness: 0.35 })
           );
           spot.position.copy(sC);
           spot.userData.sourceMesh = sm;
@@ -1592,6 +1829,225 @@
       }
     }
 
+    function inferApproachDir(target, sspec, C) {
+      if (Array.isArray(sspec.approach) && sspec.approach.length === 3) {
+        var av = new THREE.Vector3().fromArray(sspec.approach);
+        if (av.lengthSq() > 1e-6) return av.normalize();
+      }
+      var pid = (target.userData.part && target.userData.part.id) || '';
+      var sb = sceneBoundingBox(), sc = new THREE.Vector3();
+      sb.getCenter(sc);
+      var outX = Math.abs(C.x - sc.x) > 8 ? (C.x >= sc.x ? 1 : -1) : 1;
+      if (/vertebra|intervertebral-disc/.test(pid)) return new THREE.Vector3(0, 0.06, -1).normalize();
+      if (/adenohypophysis|neurohypophysis/.test(pid)) return new THREE.Vector3(0, -0.30, 0.95).normalize();
+      if (/gyrus|lobe/.test(pid) && !/lung|liver/.test(pid)) {
+        var radial = C.clone().sub(sc);
+        if (radial.lengthSq() > 1e-4) return radial.normalize();
+      }
+      if (/kidney|lung|diaphragm/.test(pid)) return new THREE.Vector3(outX * 0.78, 0.08, 0.62).normalize();
+      if (/femur/.test(pid)) return new THREE.Vector3(outX * 0.78, 0.05, -0.62).normalize();
+      if (/humerus|radius|ulna|scaphoid/.test(pid)) return new THREE.Vector3(outX * 0.85, 0.06, 0.52).normalize();
+      if (sspec.kind === 'stent_drain' && /aorta/.test(pid)) return new THREE.Vector3(0.35, -0.25, 0.90).normalize();
+      return new THREE.Vector3(0.12, 0.06, 0.99).normalize();
+    }
+
+    function buildSurgicalApproach(target, sspec, C, medW) {
+      var step = Math.max(1, Math.min(4, Math.round(S.surgicalStep || 4)));
+      var kind = sspec.kind || 'pin_fixation';
+      var approachDir = inferApproachDir(target, sspec, C);
+      var corridorR = Math.max(8, Math.min(28, medW * 0.55));
+      var reachMax = Math.max(24, medW * 1.85);
+
+      var maxP = -Infinity, vp = new THREE.Vector3(), dv = new THREE.Vector3();
+      S.meshes.forEach(function (om) {
+        if (!om.geometry) return;
+        var ocls = om.userData.part && om.userData.part.cls;
+        if (ocls === 'space' || ocls === 'bursa') return;
+        var bs = om.geometry.boundingSphere;
+        if (bs && bs.center.distanceTo(C) - bs.radius > reachMax) return;
+        var pos = om.geometry.getAttribute('position');
+        if (!pos || !pos.count) return;
+        var stride = Math.max(1, Math.floor(pos.count / 350));
+        for (var i = 0; i < pos.count; i += stride) {
+          vp.set(pos.getX(i), pos.getY(i), pos.getZ(i));
+          if (vp.distanceToSquared(C) > reachMax * reachMax) continue;
+          dv.copy(vp).sub(C);
+          var pr = dv.dot(approachDir);
+          if (pr <= 0) continue;
+          dv.addScaledVector(approachDir, -pr);
+          if (dv.lengthSq() <= corridorR * corridorR * 3.24 && pr > maxP) maxP = pr;
+        }
+      });
+      var surfDist = Math.min(medW * 0.95, Math.max(medW * 0.55, (maxP > 0 ? maxP : medW * 0.72) + 4));
+      var entryPt = C.clone().addScaledVector(approachDir, surfDist);
+
+      if (step >= 2) {
+        var mc = new THREE.Vector3(), dvC = new THREE.Vector3(), perpV = new THREE.Vector3();
+        var fallbackAxis = Math.abs(approachDir.y) < 0.85 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
+        var fallbackSide = new THREE.Vector3().crossVectors(approachDir, fallbackAxis).normalize();
+        S.meshes.forEach(function (om) {
+          if (om === target || S.hl.has(om) || S.riskHl.has(om)) return;
+          var ocls = om.userData.part && om.userData.part.cls;
+          if (ocls === 'nerve' || ocls === 'artery' || ocls === 'vein') return;
+          if (!om.geometry || !om.geometry.boundingBox) return;
+          om.geometry.boundingBox.getCenter(mc);
+          dvC.copy(mc).sub(C);
+          var pr = dvC.dot(approachDir);
+          perpV.copy(dvC).addScaledVector(approachDir, -pr);
+          if (pr > 2 && pr < surfDist + 15 && perpV.length() < corridorR * 1.35) {
+            var depthRatio = clamp01(1 - pr / Math.max(1, surfDist));
+            if ((step === 2 && depthRatio < 0.55) || step >= 3) {
+              om.userData.corridorOp = depthRatio < 0.55 ? 0.16 : 0.12;
+              if (ocls === 'muscle') {
+                var rDir = perpV.lengthSq() > 1e-4 ? perpV.clone().normalize() : fallbackSide;
+                om.position.addScaledVector(rDir, Math.min(12, medW * 0.25));
+              }
+            }
+          }
+        });
+      }
+
+      var refU = Math.abs(approachDir.y) < 0.85 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
+      var uAx = new THREE.Vector3().crossVectors(refU, approachDir).normalize();
+      var vAx = new THREE.Vector3().crossVectors(approachDir, uAx).normalize();
+      var qPatch = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), approachDir);
+      var incLen = Math.max(8, Math.min(28, medW * 0.72));
+
+      var skin = new THREE.Mesh(
+        new THREE.CircleGeometry(incLen * 0.85, 28),
+        new THREE.MeshBasicMaterial({ color: '#f1c6a8', transparent: true, opacity: step === 1 ? 0.44 : 0.20, depthWrite: false, side: THREE.DoubleSide })
+      );
+      skin.position.copy(entryPt);
+      skin.quaternion.copy(qPatch);
+      skin.renderOrder = 21;
+      skin.raycast = function () {};
+      surgicalGroup.add(skin);
+
+      var drape = new THREE.Mesh(
+        new THREE.RingGeometry(incLen * 0.82, incLen * 0.94, 28),
+        new THREE.MeshBasicMaterial({ color: '#0d9488', transparent: true, opacity: 0.76, side: THREE.DoubleSide })
+      );
+      drape.position.copy(entryPt).addScaledVector(approachDir, 0.15);
+      drape.quaternion.copy(qPatch);
+      drape.renderOrder = 22;
+      drape.raycast = function () {};
+      surgicalGroup.add(drape);
+
+      var tPid = (target.userData.part && target.userData.part.id) || '';
+      var isPort = kind === 'laparoscopic_clip' || kind === 'stent_drain' || (kind === 'resection_wedge' && /lung|kidney|colon|liver/.test(tPid));
+      if (isPort) {
+        var portMat = new THREE.MeshStandardMaterial({ color: '#14b8a6', emissive: '#0f766e', emissiveIntensity: 0.40, roughness: 0.28, metalness: 0.35 });
+        var capMat = new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.25, metalness: 0.65 });
+        var pR = Math.max(0.9, incLen * 0.085);
+        var pOffsets = [[0, 0.38], [-0.42, -0.26], [0.42, -0.26]];
+        pOffsets.forEach(function (po) {
+          var pt = entryPt.clone().addScaledVector(uAx, po[0] * incLen).addScaledVector(vAx, po[1] * incLen);
+          var axP = C.clone().sub(pt).normalize();
+          var qP = orientToAxis(axP);
+          var port = new THREE.Mesh(new THREE.CylinderGeometry(pR, pR * 0.82, pR * 5.2, 12), portMat);
+          port.position.copy(pt).addScaledVector(axP, pR * 1.4);
+          port.quaternion.copy(qP);
+          port.raycast = function () {};
+          surgicalGroup.add(port);
+          var cap = new THREE.Mesh(new THREE.CylinderGeometry(pR * 1.45, pR * 1.1, pR * 1.1, 12), capMat);
+          cap.position.copy(pt).addScaledVector(axP, -pR * 0.6);
+          cap.quaternion.copy(qP);
+          cap.raycast = function () {};
+          surgicalGroup.add(cap);
+        });
+      } else {
+        var incMat = new THREE.MeshBasicMaterial({ color: step === 1 ? '#facc15' : '#10b981' });
+        var qInc = orientToAxis(vAx);
+        var dashLen = incLen * 0.14;
+        var dashR = Math.max(0.45, incLen * 0.038);
+        var sides = step >= 2 ? [-0.15 * incLen, 0.15 * incLen] : [0];
+        sides.forEach(function (sx) {
+          for (var di = -2; di <= 2; di++) {
+            var dash = new THREE.Mesh(new THREE.CylinderGeometry(dashR, dashR, dashLen, 8), incMat);
+            dash.position.copy(entryPt).addScaledVector(approachDir, 0.35).addScaledVector(uAx, sx).addScaledVector(vAx, di * incLen * 0.24);
+            dash.quaternion.copy(qInc);
+            dash.raycast = function () {};
+            surgicalGroup.add(dash);
+          }
+        });
+      }
+
+      if (step === 1) {
+        var entMat = new THREE.MeshBasicMaterial({ color: '#facc15', transparent: true, opacity: 0.90 });
+        var inDir = approachDir.clone().negate();
+        var qIn = orientToAxis(inDir);
+        var aLen = Math.max(6, surfDist * 0.42);
+        var aR = Math.max(0.55, incLen * 0.045);
+        var sft = new THREE.Mesh(new THREE.CylinderGeometry(aR, aR, aLen, 10), entMat);
+        sft.position.copy(entryPt).addScaledVector(approachDir, aLen * 0.62);
+        sft.quaternion.copy(qIn);
+        sft.raycast = function () {};
+        surgicalGroup.add(sft);
+        var tipC = new THREE.Mesh(new THREE.ConeGeometry(aR * 2.4, aR * 4.5, 12), entMat);
+        tipC.position.copy(entryPt).addScaledVector(approachDir, aR * 2.4);
+        tipC.quaternion.copy(qIn);
+        tipC.raycast = function () {};
+        surgicalGroup.add(tipC);
+      }
+
+      if (step >= 2) {
+        var spreadW = (step >= 3 ? 0.48 : 0.30) * incLen;
+        var bladeLen = Math.max(6, Math.min(surfDist * 0.72, medW * 1.45));
+        var bladeW = Math.max(2.5, incLen * 0.28);
+        var bladeMat = new THREE.MeshStandardMaterial({ color: '#cbd5e1', emissive: '#0f766e', emissiveIntensity: 0.22, roughness: 0.24, metalness: 0.72 });
+        [-1, 1].forEach(function (sgn) {
+          var bl = new THREE.Mesh(new THREE.BoxGeometry(Math.max(0.8, incLen * 0.055), bladeLen, bladeW), bladeMat);
+          var blDir = approachDir.clone().negate().addScaledVector(uAx, sgn * 0.16).normalize();
+          bl.position.copy(entryPt).addScaledVector(uAx, sgn * spreadW).addScaledVector(blDir, bladeLen * 0.42);
+          bl.quaternion.copy(orientToAxis(blDir));
+          bl.raycast = function () {};
+          surgicalGroup.add(bl);
+
+          var arm = new THREE.Mesh(new THREE.BoxGeometry(incLen * 0.34, Math.max(0.8, incLen * 0.05), bladeW * 0.65), bladeMat);
+          arm.position.copy(entryPt).addScaledVector(uAx, sgn * (spreadW + incLen * 0.18)).addScaledVector(approachDir, 1.2);
+          arm.quaternion.copy(qPatch);
+          arm.raycast = function () {};
+          surgicalGroup.add(arm);
+        });
+
+        var corL = surfDist * 0.88;
+        var corTube = new THREE.Mesh(
+          new THREE.CylinderGeometry(Math.max(2.5, incLen * 0.22), Math.max(3.2, incLen * 0.40), corL, 18, 1, true),
+          new THREE.MeshBasicMaterial({ color: '#10b981', transparent: true, opacity: 0.11, depthWrite: false, side: THREE.DoubleSide })
+        );
+        corTube.position.copy(C).lerp(entryPt, 0.5);
+        corTube.quaternion.copy(orientToAxis(approachDir));
+        corTube.raycast = function () {};
+        surgicalGroup.add(corTube);
+      }
+
+      if (step >= 3 && S.riskHl.size) {
+        var loopMat = new THREE.MeshStandardMaterial({ color: '#00e5ff', emissive: '#0284c7', emissiveIntensity: 0.70, roughness: 0.25 });
+        var risks = Array.from(S.riskHl).slice(0, 4);
+        var vpR = new THREE.Vector3();
+        risks.forEach(function (rm) {
+          if (!rm.geometry) return;
+          var pos = rm.geometry.getAttribute('position');
+          if (!pos || !pos.count) return;
+          var bestD = Infinity, bpt = C.clone();
+          var stp = Math.max(1, Math.floor(pos.count / 240));
+          for (var ri = 0; ri < pos.count; ri += stp) {
+            vpR.set(pos.getX(ri), pos.getY(ri), pos.getZ(ri));
+            var d2 = vpR.distanceToSquared(C);
+            if (d2 < bestD) { bestD = d2; bpt.copy(vpR); }
+          }
+          var ringR = Math.max(1.8, Math.min(6.0, medW * 0.14));
+          var loopM = new THREE.Mesh(new THREE.TorusGeometry(ringR, Math.max(0.42, ringR * 0.16), 8, 20), loopMat);
+          loopM.position.copy(bpt);
+          loopM.quaternion.copy(qPatch);
+          loopM.renderOrder = 23;
+          loopM.raycast = function () {};
+          surgicalGroup.add(loopM);
+        });
+      }
+      return step;
+    }
+
     function buildSurgicalGuide(m, sspec, lspec) {
       var target = findPartMesh(sspec.part) || m;
       if (!target) return;
@@ -1599,8 +2055,13 @@
       var sz = new THREE.Vector3();
       b.getSize(sz);
       var medW = medianSize(sz);
-      var C = boxPointFor(target, sspec.rel || (lspec && lspec.rel) || [0, 0.5, 0]);
+      var localW = Math.max(8, Math.min(medW, Math.min(sz.x, sz.y, sz.z) * 1.25, 38));
+      var C = target.userData.lastCutCenter
+        ? target.userData.lastCutCenter.clone()
+        : sliceCenterFor(target, sspec.rel || (lspec && lspec.rel) || [0, 0.5, 0]);
       var kind = sspec.kind || 'pin_fixation';
+      var step = buildSurgicalApproach(target, sspec, C, localW);
+      if (step < 4) return;
 
       if (kind === 'resection_margin' || kind === 'resection_wedge') {
         var mr = Math.max(3.0, medW * (sspec.radius || 0.48));
@@ -1750,10 +2211,10 @@
 
       // pin_fixation: K-강선 · 유관나사
       var axes = Array.isArray(sspec.axes) && sspec.axes.length ? sspec.axes : [[0, 1, 0]];
-      var pinR = Math.max(0.65, medW * 0.055);
-      var pinL = Math.max(medW * (sspec.length || 1.4), 10);
-      var steelMat = new THREE.MeshPhongMaterial({ color: '#dbeafe', emissive: '#0f766e', emissiveIntensity: 0.25, specular: 0xffffff, shininess: 95 });
-      var headMat = new THREE.MeshPhongMaterial({ color: '#10b981', specular: 0xffffff, shininess: 80 });
+      var pinR = Math.max(0.70, Math.min(1.85, localW * 0.052));
+      var pinL = Math.max(localW * (sspec.length || 1.4) * 1.45, 22);
+      var steelMat = new THREE.MeshStandardMaterial({ color: '#e0f2fe', emissive: '#0284c7', emissiveIntensity: 0.42, roughness: 0.22, metalness: 0.65 });
+      var headMat = new THREE.MeshStandardMaterial({ color: '#10b981', emissive: '#059669', emissiveIntensity: 0.55, roughness: 0.28, metalness: 0.35 });
       var heads = [];
       axes.forEach(function (arr) {
         var v = new THREE.Vector3().fromArray(arr);
@@ -1761,15 +2222,15 @@
         var shaft = new THREE.Mesh(new THREE.CylinderGeometry(pinR, pinR * 0.8, pinL, 12), steelMat);
         shaft.position.copy(C);
         shaft.quaternion.copy(q);
-        shaft.renderOrder = 15;
+        shaft.renderOrder = 22;
         shaft.raycast = function () {};
         surgicalGroup.add(shaft);
 
-        var head = new THREE.Mesh(new THREE.CylinderGeometry(pinR * 2.1, pinR * 2.1, pinR * 2.8, 12), headMat);
+        var head = new THREE.Mesh(new THREE.CylinderGeometry(pinR * 1.85, pinR * 1.85, pinR * 2.0, 12), headMat);
         var dirN = v.clone().normalize();
         head.position.copy(C).addScaledVector(dirN, pinL * 0.5);
         head.quaternion.copy(q);
-        head.renderOrder = 16;
+        head.renderOrder = 23;
         head.raycast = function () {};
         surgicalGroup.add(head);
         heads.push(head.position.clone());
@@ -1792,7 +2253,47 @@
       return mesh;
     }
 
-    function buildStageOverlay(stageSpec, primaryMesh, sev) {
+    function addSpreadFlow(pts, colorHex, pulseColorHex, tubeR, speed) {
+      if (!pts || pts.length < 2) return;
+      var pathPts = [];
+      for (var i = 0; i < pts.length; i++) {
+        if (!pathPts.length || pathPts[pathPts.length - 1].distanceTo(pts[i]) > 1.0) {
+          pathPts.push(pts[i].clone());
+        }
+      }
+      if (pathPts.length < 2) return;
+      if (pathPts.length === 2) {
+        var dir = pathPts[1].clone().sub(pathPts[0]);
+        var dist = dir.length();
+        var up = Math.abs(dir.y / (dist || 1)) < 0.85 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
+        var arch = new THREE.Vector3().crossVectors(dir, up).normalize();
+        var mid = pathPts[0].clone().lerp(pathPts[1], 0.5).addScaledVector(arch, dist * 0.12);
+        pathPts = [pathPts[0], mid, pathPts[1]];
+      }
+      var curve = new THREE.CatmullRomCurve3(pathPts);
+      var len = Math.max(10, curve.getLength());
+      var tube = new THREE.Mesh(
+        new THREE.TubeGeometry(curve, Math.max(14, pathPts.length * 10), tubeR, 6, false),
+        new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.44, depthWrite: false })
+      );
+      tube.renderOrder = 17;
+      tube.raycast = function () {};
+      lesionGroup.add(tube);
+
+      var nPulses = Math.max(2, Math.min(4, Math.round(len / 28)));
+      var pGeo = new THREE.SphereGeometry(tubeR * 2.15, 8, 6);
+      var pMat = new THREE.MeshBasicMaterial({ color: pulseColorHex });
+      for (var j = 0; j < nPulses; j++) {
+        var pm = new THREE.Mesh(pGeo, pMat);
+        pm.renderOrder = 18;
+        pm.raycast = function () {};
+        lesionGroup.add(pm);
+        S.spreadPulses.push({ curve: curve, mesh: pm, speed: speed || 0.28, offset: j / nPulses });
+      }
+    }
+
+    function buildStageOverlay(stageSpec, primaryMesh, sev, lesionSpec) {
+      var vivid = S.vividLesion !== false;
       var k = Math.max(0.25, sev);
       if (primaryMesh) {
         S.stageForce.add(primaryMesh);
@@ -1808,10 +2309,12 @@
       if (primaryMesh && primaryMesh.geometry && primaryMesh.geometry.boundingBox) {
         primaryMesh.geometry.boundingBox.getCenter(pCenter);
       }
+      var pAnchor = primaryMesh ? anchorPointFor(primaryMesh, (lesionSpec && lesionSpec.rel) || [0, 0.5, 0], 0.45) : pCenter.clone();
 
+      var invContacts = [];
       var invMat = new THREE.MeshPhongMaterial({
-        color: '#b91c1c', emissive: '#7f1d1d', emissiveIntensity: 0.48,
-        transparent: true, opacity: 0.72, shininess: 24, depthWrite: false
+        color: vivid ? '#ff2d78' : '#b91c1c', emissive: vivid ? '#be123c' : '#7f1d1d', emissiveIntensity: vivid ? 0.56 : 0.48,
+        transparent: true, opacity: vivid ? 0.80 : 0.72, shininess: 24, depthWrite: false
       });
       (stageSpec.invade_parts || []).forEach(function (pid) {
         var im = findPartMesh(pid);
@@ -1820,30 +2323,33 @@
         var ic = new THREE.Vector3(), isz = new THREE.Vector3();
         im.geometry.boundingBox.getCenter(ic);
         im.geometry.boundingBox.getSize(isz);
-        var contact = primaryMesh ? pCenter.clone().lerp(ic, 0.72) : ic.clone();
+        var contact = primaryMesh ? pAnchor.clone().lerp(ic, 0.72) : ic.clone();
+        invContacts.push(contact);
         var nr = Math.max(2.6, Math.min(11, medianSize(isz) * 0.22)) * k;
         addStageMesh(new THREE.SphereGeometry(nr, 14, 10), invMat).position.copy(contact);
-        if (primaryMesh && pCenter.distanceTo(contact) > 2) {
-          var bridgeLen = pCenter.distanceTo(contact);
+        if (primaryMesh && pAnchor.distanceTo(contact) > 2) {
+          var bridgeLen = pAnchor.distanceTo(contact);
           var cyl = addStageMesh(new THREE.CylinderGeometry(nr * 0.34, nr * 0.56, bridgeLen, 10), invMat);
-          cyl.position.copy(pCenter).lerp(contact, 0.5);
-          cyl.quaternion.copy(orientToAxis(contact.clone().sub(pCenter)));
+          cyl.position.copy(pAnchor).lerp(contact, 0.5);
+          cyl.quaternion.copy(orientToAxis(contact.clone().sub(pAnchor)));
         }
       });
 
+      var thCenters = [];
       var thMat = new THREE.MeshStandardMaterial({
-        color: '#e11d48', emissive: '#881337', emissiveIntensity: 0.45,
-        bumpMap: TEX.tumorBump, bumpScale: 0.35, roughness: 0.36, metalness: 0.04,
-        transparent: true, opacity: 0.90
+        color: vivid ? '#ff7a00' : '#e11d48', emissive: vivid ? '#d97706' : '#881337', emissiveIntensity: vivid ? 0.54 : 0.45,
+        bumpMap: TEX.tumorBump, bumpScale: 0.35, roughness: 0.34, metalness: 0.05,
+        transparent: true, opacity: vivid ? 0.94 : 0.90
       });
       (stageSpec.thrombus_parts || []).forEach(function (pid) {
         var vm = findPartMesh(pid);
         if (!vm || !vm.geometry || !vm.geometry.boundingBox) return;
         S.stageForce.add(vm);
-        vm.userData.lesionOpacity = 0.38;
+        vm.userData.lesionOpacity = vivid ? 0.34 : 0.38;
         var vc = new THREE.Vector3(), vsz = new THREE.Vector3();
         vm.geometry.boundingBox.getCenter(vc);
         vm.geometry.boundingBox.getSize(vsz);
+        thCenters.push(vc);
         var axis = localVesselAxis(vm, vc);
         var maxSpan = Math.max(vsz.x, vsz.y, vsz.z, 8);
         var thLen = Math.max(8, maxSpan * 0.56 * k);
@@ -1857,12 +2363,13 @@
         }
       });
 
+      var nodeEntries = [];
       var nodeCoreMat = new THREE.MeshStandardMaterial({
-        color: '#f59e0b', emissive: '#b45309', emissiveIntensity: 0.55,
-        bumpMap: TEX.tumorBump, bumpScale: 0.25, roughness: 0.38, metalness: 0.05
+        color: vivid ? '#fde047' : '#f59e0b', emissive: vivid ? '#ca8a04' : '#b45309', emissiveIntensity: vivid ? 0.62 : 0.55,
+        bumpMap: TEX.tumorBump, bumpScale: 0.25, roughness: 0.36, metalness: 0.05
       });
       var nodeHaloMat = new THREE.MeshBasicMaterial({
-        color: '#fbbf24', transparent: true, opacity: 0.24, depthWrite: false
+        color: vivid ? '#facc15' : '#fbbf24', transparent: true, opacity: vivid ? 0.30 : 0.24, depthWrite: false
       });
       (stageSpec.node_parts || []).forEach(function (pid) {
         var nm = findPartMesh(pid);
@@ -1872,14 +2379,23 @@
         var nc = new THREE.Vector3(), nsz = new THREE.Vector3();
         nm.geometry.boundingBox.getCenter(nc);
         nm.geometry.boundingBox.getSize(nsz);
+        var tier = 0;
+        if (Array.isArray(S.allStages)) {
+          for (var si = 0; si < S.allStages.length; si++) {
+            var stN = (S.allStages[si] && S.allStages[si].node_parts) || [];
+            if (stN.indexOf(pid) >= 0) { tier = si; break; }
+          }
+        }
+        nodeEntries.push({ pid: pid, center: nc, tier: tier });
         var nr = Math.max(2.2, Math.min(7.2, medianSize(nsz) * 0.32)) * (0.75 + 0.35 * k);
         addStageMesh(new THREE.IcosahedronGeometry(nr * 0.95, 2), nodeCoreMat).position.copy(nc);
         addStageMesh(new THREE.SphereGeometry(nr * 1.45, 14, 10), nodeHaloMat).position.copy(nc);
       });
 
+      var metPoints = [];
       var metMat = new THREE.MeshStandardMaterial({
-        color: '#c026d3', emissive: '#701a75', emissiveIntensity: 0.48,
-        bumpMap: TEX.tumorBump, bumpScale: 0.30, roughness: 0.42
+        color: vivid ? '#e879f9' : '#c026d3', emissive: vivid ? '#a21caf' : '#701a75', emissiveIntensity: vivid ? 0.58 : 0.48,
+        bumpMap: TEX.tumorBump, bumpScale: 0.30, roughness: 0.40
       });
       var metOffsets = [[-0.22, 0.20, 0.14], [0.24, -0.14, -0.10], [0.05, 0.08, -0.22]];
       (stageSpec.met_parts || []).forEach(function (pid) {
@@ -1890,37 +2406,89 @@
         var mc = new THREE.Vector3(), msz = new THREE.Vector3();
         mm.geometry.boundingBox.getCenter(mc);
         mm.geometry.boundingBox.getSize(msz);
+        metPoints.push(mc);
         var mr = Math.max(2.6, Math.min(8.5, medianSize(msz) * 0.14)) * k;
         metOffsets.forEach(function (off, idx) {
           var nod = addStageMesh(new THREE.SphereGeometry(mr * (1 - idx * 0.12), 14, 10), metMat);
           nod.position.set(mc.x + off[0] * msz.x, mc.y + off[1] * msz.y, mc.z + off[2] * msz.z);
         });
       });
+
+      // 3D 시간별 전이 경로 · 유동 펄스 (림프절 N1→N2→N3 · 혈행 M1 · 직접 침윤)
+      var sbF = sceneBoundingBox(), fSz = new THREE.Vector3();
+      sbF.getSize(fSz);
+      var flowR = Math.max(0.55, Math.min(1.6, medianSize(fSz) * 0.0045));
+      if (nodeEntries.length) {
+        nodeEntries.sort(function (a, b) {
+          if (a.tier !== b.tier) return a.tier - b.tier;
+          return a.center.distanceToSquared(pAnchor) - b.center.distanceToSquared(pAnchor);
+        });
+        var anchors = [pAnchor];
+        var byTier = {};
+        nodeEntries.forEach(function (ne) { (byTier[ne.tier] = byTier[ne.tier] || []).push(ne); });
+        Object.keys(byTier).map(Number).sort(function (a, b) { return a - b; }).forEach(function (tk) {
+          var nextAnchors = [];
+          byTier[tk].forEach(function (ne) {
+            var bestA = anchors[0], bestD = Infinity;
+            anchors.forEach(function (an) {
+              var d2 = an.distanceToSquared(ne.center);
+              if (d2 < bestD) { bestD = d2; bestA = an; }
+            });
+            addSpreadFlow([bestA, ne.center], '#facc15', '#fef08a', flowR, 0.28);
+            nextAnchors.push(ne.center);
+          });
+          if (nextAnchors.length) anchors = nextAnchors;
+        });
+      }
+      if (thCenters.length) {
+        thCenters.forEach(function (tc) {
+          addSpreadFlow([pAnchor, tc], '#ff7a00', '#fed7aa', flowR * 1.15, 0.34);
+        });
+      }
+      if (metPoints.length) {
+        var metOrigin = thCenters.length ? thCenters[thCenters.length - 1] : (invContacts.length ? invContacts[0] : pAnchor);
+        metPoints.forEach(function (mp) {
+          if (thCenters.length && metOrigin !== pAnchor) {
+            addSpreadFlow([pAnchor, metOrigin, mp], '#e879f9', '#f5d0fe', flowR * 1.15, 0.24);
+          } else {
+            addSpreadFlow([metOrigin, mp], '#e879f9', '#f5d0fe', flowR * 1.15, 0.24);
+          }
+        });
+      }
+      invContacts.forEach(function (ic) {
+        addSpreadFlow([pAnchor, ic], '#ff2d78', '#fda4af', flowR * 0.9, 0.20);
+      });
     }
 
     function rebuildLesionModel() {
       clearLesionModel(true);
       var spec = S.lesionSpec;
-      if (!spec || !S.data) { refresh(); return; }
+      if (!spec || !S.data) { applySliceToGroup(lesionGroup); applySliceToGroup(surgicalGroup); refresh(); return; }
       var m = findPartMesh(spec.part);
       var sev = clamp01(S.lesionSeverity == null ? 1 : S.lesionSeverity);
+      var effSev = sev;
+      var t = spec.type || 'tumor_mass';
+      if (t === 'fracture_split' && S.surgicalOn && (S.surgicalStep || 4) >= 4 && (!spec.part || spec.part.indexOf('art-cart-of-femur-head') === -1)) {
+        effSev = sev * 0.16;
+      }
       if (m && S.lesionModelOn) {
-        var t = spec.type || 'tumor_mass';
-        if (t === 'fracture_split') buildFractureSplit(m, spec, sev);
-        else if (t === 'fracture_buckle') buildFractureBuckle(m, spec, sev);
-        else if (t === 'dislocation') buildDislocation(m, spec, sev);
-        else if (t === 'tumor_mass') buildTumorMass(m, spec, sev);
-        else if (t === 'vascular_lesion') buildVascularLesion(m, spec, sev);
-        else if (t === 'herniation') buildHerniation(m, spec, sev);
-        else if (t === 'rupture') buildRupture(m, spec, sev);
-        else if (t === 'calcification') buildCalcification(m, spec, sev);
-        else if (t === 'deformity') buildDeformity(m, spec, sev);
-        else if (t === 'tissue_remodel') buildTissueRemodel(m, spec, sev);
-        if (S.stageSpec) buildStageOverlay(S.stageSpec, m, sev);
+        if (t === 'fracture_split') buildFractureSplit(m, spec, sev, effSev);
+        else if (t === 'fracture_buckle') buildFractureBuckle(m, spec, effSev);
+        else if (t === 'dislocation') buildDislocation(m, spec, effSev);
+        else if (t === 'tumor_mass') buildTumorMass(m, spec, effSev);
+        else if (t === 'vascular_lesion') buildVascularLesion(m, spec, effSev);
+        else if (t === 'herniation') buildHerniation(m, spec, effSev);
+        else if (t === 'rupture') buildRupture(m, spec, effSev);
+        else if (t === 'calcification') buildCalcification(m, spec, effSev);
+        else if (t === 'deformity') buildDeformity(m, spec, effSev);
+        else if (t === 'tissue_remodel') buildTissueRemodel(m, spec, effSev);
+        if (S.stageSpec) buildStageOverlay(S.stageSpec, m, sev, spec);
       } else if (S.stageSpec && S.lesionModelOn) {
-        buildStageOverlay(S.stageSpec, m, sev);
+        buildStageOverlay(S.stageSpec, m, sev, spec);
       }
       if (S.surgicalOn && S.surgicalSpec) buildSurgicalGuide(m, S.surgicalSpec, spec);
+      applySliceToGroup(lesionGroup);
+      applySliceToGroup(surgicalGroup);
       refresh();
     }
 
@@ -1960,7 +2528,7 @@
 
     // ── 그리기 ───────────────────────────────────────────────
     var lastFrameT = performance.now();
-    var rotVec = new THREE.Vector3();
+    var rotVec = new THREE.Vector3(), _pulsePt = new THREE.Vector3();
     function loop() {
       if (S.disposed) return;
       S.raf = requestAnimationFrame(loop);
@@ -1986,6 +2554,17 @@
       }
       if (controls.update()) S.dirty = true;
       if (S.hl.size || S.riskHl.size) refresh();
+      if (S.spreadPulses.length) {
+        var ptS = nowT / 1000;
+        for (var pi = 0; pi < S.spreadPulses.length; pi++) {
+          var spP = S.spreadPulses[pi];
+          var uP = (ptS * spP.speed + spP.offset) % 1;
+          spP.curve.getPointAt(uP, _pulsePt);
+          spP.mesh.position.copy(_pulsePt);
+          spP.mesh.scale.setScalar(0.72 + 0.42 * Math.sin(uP * Math.PI));
+        }
+        S.dirty = true;
+      }
       if (S.markers.length) {
         var t = performance.now() / 1000;
         var s = 1 + 0.14 * Math.sin(t * 4);
@@ -2119,9 +2698,12 @@
         S.lesionSpec = model3d || null;
         S.surgicalSpec = surgical || null;
         if ('stage' in opts) S.stageSpec = opts.stage || null;
+        if ('allStages' in opts) S.allStages = opts.allStages || null;
+        if (opts.stageIndex != null) S.stageIndex = +opts.stageIndex || 0;
         if (opts.severity != null) S.lesionSeverity = clamp01(+opts.severity);
         if (opts.showModel != null) S.lesionModelOn = !!opts.showModel;
         if (opts.showSurgical != null) S.surgicalOn = !!opts.showSurgical;
+        if (opts.surgicalStep != null) S.surgicalStep = Math.max(1, Math.min(4, Math.round(+opts.surgicalStep || 4)));
         rebuildLesionModel();
       },
       setLesionStage: function (stageSpec) {
@@ -2139,6 +2721,71 @@
       setSurgicalGuideVisible: function (on) {
         S.surgicalOn = !!on;
         rebuildLesionModel();
+      },
+      setSurgicalStep: function (step) {
+        S.surgicalStep = Math.max(1, Math.min(4, Math.round(+step || 4)));
+        if (S.surgicalSpec) rebuildLesionModel();
+        return S.surgicalStep;
+      },
+      getSurgicalStep: function () { return S.surgicalStep; },
+      setLesionPalette: function (mode) {
+        S.vividLesion = mode !== 'natural';
+        if (S.lesionSpec || S.stageSpec) rebuildLesionModel();
+        else refresh();
+      },
+      getLesionPalette: function () { return S.vividLesion ? 'vivid' : 'natural'; },
+      setSlicePlane: function (opts) {
+        if (!opts || opts.axis === null || opts.axis === '') {
+          S.slice.axis = null;
+        } else {
+          if (opts.axis != null) S.slice.axis = (opts.axis === 'x' || opts.axis === 'y' || opts.axis === 'z') ? opts.axis : null;
+          if (opts.t != null) S.slice.t = clamp01(+opts.t);
+          if (opts.flip != null) S.slice.flip = !!opts.flip;
+          if (opts.keepLesion != null) S.slice.keepLesion = !!opts.keepLesion;
+        }
+        applyClip();
+        return api.getSlicePlane();
+      },
+      getSlicePlane: function () {
+        return { axis: S.slice.axis, t: S.slice.t, flip: S.slice.flip, keepLesion: S.slice.keepLesion };
+      },
+      setCameraPreset: function (preset) {
+        if (!S.data) return false;
+        S.turntable = false;
+        bestJob++;
+        S.autoFit = false;
+        if (preset === 'close') {
+          var lm = S.lesionSpec && findPartMesh(S.lesionSpec.part);
+          if (lm) {
+            var lb = lm.geometry.boundingBox || (lm.geometry.computeBoundingBox(), lm.geometry.boundingBox);
+            var lsz = new THREE.Vector3(); lb.getSize(lsz);
+            var anchor = anchorPointFor(lm, S.lesionSpec.rel, 0.45);
+            var rr = Math.max(medianSize(lsz) * 0.95, 16);
+            fly(anchor, fitDist(rr * 1.45), null);
+            return true;
+          }
+          if (S.hl.size || S.sel) {
+            var fset = S.hl.size ? S.hl : new Set([S.sel]);
+            var fb = boxOf(fset), fc = new THREE.Vector3(), fsz = new THREE.Vector3();
+            fb.getCenter(fc); fb.getSize(fsz);
+            fly(fc, fitDist(Math.max(fsz.length() / 2, 16) * 1.15), null);
+            return true;
+          }
+          resetView(true);
+          return false;
+        }
+        var dirs = { AP: [0, 0, 1], Lat: [1, 0, 0], Post: [0, 0, -1], Sup: [0, 1, 0.08] };
+        var dArr = dirs[preset];
+        if (!dArr) return false;
+        var curT = controls.target.clone();
+        var curD = camera.position.distanceTo(curT);
+        if (!curD || curD < 10) {
+          var vb = visBox(), vsz = new THREE.Vector3();
+          vb.getSize(vsz);
+          curD = fitDist(Math.max(vsz.length() / 2, 20));
+        }
+        fly(curT, curD, new THREE.Vector3().fromArray(dArr));
+        return true;
       },
       clearLesionModel: function () {
         clearLesionModel(false);
@@ -2283,6 +2930,8 @@
         cv.removeEventListener('wheel', onWheel);
         cv.removeEventListener('keydown', onKey);
         clearScene();
+        disposeGroup(sliceFrame);
+        root.remove(sliceFrame);
         if (TEX && TEX.dispose) TEX.dispose();
         controls.dispose();
         renderer.dispose();

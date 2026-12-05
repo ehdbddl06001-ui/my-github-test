@@ -8,7 +8,8 @@
   const SCENES = A.scenes || [], LAYERS = A.layers || [];
   const LESIONS = LDATA.lesions || [];
   const CAT_LABELS = LDATA.categories || { fracture: '골절', dislocation: '탈구 · 아탈구', vascular: '혈관', lesion: '장기 · 종괴' };
-  const BASE = 'assets/atlas3d/', VER = '?v=61&b=' + (A.built || '0');
+  const BASE = 'assets/atlas3d/', VER = '?v=62&b=' + (A.built || '0');
+  const PROGRESS_KEY = 'medkos_atlas3d_progress';
   const fmtName = (en, ko, fb) => (en && ko && en !== ko ? `${en} (${ko})` : (en || ko || fb || ''));
   const $ = (sel, el = document) => el.querySelector(sel);
   const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
@@ -44,6 +45,7 @@
       <button class="btn at-sidebtn" id="side-btn" aria-expanded="false">목록 고르기 ▾</button>
       <nav class="at-areas" id="sp-groups" aria-label="장면 목록"></nav>
       <div class="at-lside" id="ls-side" hidden>
+        <div class="ls-prog" id="ls-prog"></div>
         <input class="search" id="ls-q" type="search" placeholder="골절 · 병변 · 질환 찾기" autocomplete="off">
         <div class="at-cats" id="ls-cats"></div>
         <div class="ls-list" id="ls-list"></div>
@@ -65,6 +67,14 @@
           <button class="btn sm" id="t-unhide" title="숨긴 구조물을 모두 다시 보이기">숨긴 것 모두 되돌리기</button>
           <button class="btn sm" id="t-pins" aria-pressed="false" hidden title="이 장면에 연결된 실제 골절 · 병변 위치를 핀으로 표시">🦴 병변 핀</button>
           <span class="hint">두 번 누르기 = 그 구조물 숨기기 · 휠 = 확대 · 위아래는 오른쪽 막대 · ▲▼ · 오른쪽 끌기 = 옮기기</span></div>
+        <div class="vpresets" id="vpresets" aria-label="방사선 시점 프리셋">
+          <button type="button" data-vpreset="AP" title="전후면 (Anterior-Posterior)">AP</button>
+          <button type="button" data-vpreset="Lat" title="측면 (Lateral)">Lat</button>
+          <button type="button" data-vpreset="Post" title="후면 (Posterior)">Post</button>
+          <button type="button" data-vpreset="Sup" title="위에서 (Superior)">Sup</button>
+          <button type="button" data-vpreset="close" title="병변 부위 밀착 확대">🔎 밀착</button>
+          <button type="button" id="t-dark3d" aria-pressed="false" title="3D 다크 스튜디오 배경 전환">🌃 다크</button>
+        </div>
         <div class="hbar" title="보는 높이(위 ↔ 아래)"><span>위</span><div class="htrack" id="t-height" role="slider" aria-label="보는 높이" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"><i class="hthumb"></i></div><span>아래</span></div>
         <div class="pad" aria-label="화면 이동">
           <button data-pan="0,1" aria-label="위로">▲</button><button data-zoom="0.8" aria-label="확대">+</button>
@@ -86,6 +96,7 @@
           <div class="btnrow"><button class="btn" id="t-reset">시점 처음으로</button><button class="btn" id="t-all">전부 보이기</button></div>
           <p class="sec-title">층별로 벗기기</p><div id="t-layers"></div>
           <p class="sec-title">보이기</p><div id="clsbox" style="display:grid;gap:6px"></div>
+          <p class="sec-title">🔪 3D CT/MRI 단면 절단</p><div class="slice-box" id="t-slice-ctl"></div>
           <p class="sec-title">투명도</p>
           <label>근육 <input type="range" id="op-muscle" min="0" max="100" value="100"></label>
           <label>뼈 <input type="range" id="op-bone" min="0" max="100" value="100"></label>
@@ -106,10 +117,118 @@
   let showScenePins = store.get('pins', false);
   let lesionId = (LESIONS[0] && LESIONS[0].id) || null;
   let lesionCat = 'all', lesionQuery = '', mediaIdx = 0, revealFindings = false, imgInverted = false;
-  let lesionModelOn = true, lesionSev = 1, surgicalOn = false, showLesionPins = false;
+  let lesionModelOn = true, lesionSev = 1, vividLesion = store.get('vivid', true), surgicalOn = false, surgicalStep = 1, showLesionPins = false;
+  let darkStudio = store.get('dark3d', false);
+  let sliceOpen = false, sliceState = { axis: null, t: 50, flip: false, keepLesion: true };
+  let lesionProg = (() => { try { const v = localStorage.getItem(PROGRESS_KEY); return v ? (JSON.parse(v) || {}) : {}; } catch (e) { return {}; } })();
   let siteIdx = 0, stageIdx = 0, inspTab = 'lesion', lesionSubTab = 'stage';
   let playTimer = null, playPlaying = false;
+  let surgPlayTimer = null, surgPlaying = false;
+  let spreadPlayTimer = null, spreadPlaying = false, spreadPct = 0;
   const quiz = { deck: [], pos: 0, ok: 0, total: 0, answered: false, mediaIdx: 0, hintShown: false, lastVerdict: null };
+
+  function getProg(id) { return (id && lesionProg[id]) || {}; }
+  function saveProg() { try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(lesionProg)); } catch (e) {} }
+  function toggleProg(id, key) {
+    if (!id) return;
+    const cur = { ...(lesionProg[id] || {}) };
+    cur[key] = !cur[key];
+    if (!cur.star && !cur.done) delete lesionProg[id];
+    else lesionProg[id] = cur;
+    saveProg();
+    paintLesionSide();
+    const l = lesionById.get(id);
+    if (l && mode === 'lesions' && lesionId === id) renderLesionPanel(l);
+  }
+
+  function applyDarkStudio(on) {
+    darkStudio = !!on;
+    $('#three').classList.toggle('dark-studio', darkStudio);
+    const btn = $('#t-dark3d');
+    if (btn) {
+      btn.setAttribute('aria-pressed', String(darkStudio));
+      btn.textContent = darkStudio ? '☀️ 라이트' : '🌃 다크';
+    }
+    store.set('dark3d', darkStudio);
+  }
+  applyDarkStudio(darkStudio);
+  $('#vpresets').addEventListener('click', e => {
+    const vp = e.target.closest('[data-vpreset]');
+    if (vp) {
+      stopPlay();
+      if (viewer && viewer.setCameraPreset) viewer.setCameraPreset(vp.dataset.vpreset);
+      return;
+    }
+    if (e.target.closest('#t-dark3d')) applyDarkStudio(!darkStudio);
+  });
+
+  function sliceControlsHtml(withKeep) {
+    const axes = [
+      ['', '끄기'],
+      ['y', '축상 Axial'],
+      ['z', '관상 Coronal'],
+      ['x', '시상 Sagittal'],
+    ];
+    const axOn = !!sliceState.axis;
+    return `<div class="slice-ctl">
+      <div class="btnrow">${axes.map(([ax, lbl]) => `<button type="button" class="btn sm" data-slice-axis="${esc(ax)}" aria-pressed="${(sliceState.axis || '') === ax}">${esc(lbl)}</button>`).join('')}</div>
+      <label class="slice-slider"><span class="note">위치</span><input type="range" data-slice-pos="1" min="5" max="95" value="${sliceState.t}" ${axOn ? '' : 'disabled'} /><span class="note slice-pct">${sliceState.t}%</span></label>
+      <button type="button" class="btn sm" data-slice-flip="1" aria-pressed="${sliceState.flip}" ${axOn ? '' : 'disabled'}>⇄ 반전</button>
+      ${withKeep ? `<label class="toggle slice-keep"><input type="checkbox" data-slice-keep="1" ${sliceState.keepLesion ? 'checked' : ''} /> 병변 유지</label>` : ''}
+    </div>`;
+  }
+  function syncSliceContainer(box, withKeep) {
+    if (!box) return;
+    if (!box.querySelector('[data-slice-axis]')) {
+      box.innerHTML = sliceControlsHtml(withKeep);
+      return;
+    }
+    const axOn = !!sliceState.axis;
+    $$('[data-slice-axis]', box).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sliceAxis === (sliceState.axis || ''))));
+    const rng = $('[data-slice-pos]', box);
+    if (rng) {
+      rng.disabled = !axOn;
+      if (document.activeElement !== rng) rng.value = String(sliceState.t);
+    }
+    const pct = $('.slice-pct', box);
+    if (pct) pct.textContent = `${sliceState.t}%`;
+    const fl = $('[data-slice-flip]', box);
+    if (fl) { fl.disabled = !axOn; fl.setAttribute('aria-pressed', String(sliceState.flip)); }
+    const kp = $('[data-slice-keep]', box);
+    if (kp) kp.checked = !!sliceState.keepLesion;
+  }
+  function syncSliceUI() {
+    syncSliceContainer($('#t-slice-ctl'), false);
+    const lTray = $('#l-slice-ctl');
+    if (lTray) {
+      lTray.hidden = !(sliceOpen || sliceState.axis);
+      syncSliceContainer(lTray, true);
+    }
+    const lOpenBtn = $('[data-lslice-open]');
+    if (lOpenBtn) lOpenBtn.setAttribute('aria-pressed', String(sliceOpen || !!sliceState.axis));
+  }
+  function applySlice(patch) {
+    Object.assign(sliceState, patch || {});
+    if (sliceState.axis === '') sliceState.axis = null;
+    if (viewer && viewer.setSlicePlane) {
+      viewer.setSlicePlane({
+        axis: sliceState.axis,
+        t: sliceState.t / 100,
+        flip: sliceState.flip,
+        keepLesion: sliceState.keepLesion,
+      });
+    }
+    syncSliceUI();
+  }
+  syncSliceUI();
+  $('#t-slice-ctl').addEventListener('click', e => {
+    const ab = e.target.closest('[data-slice-axis]');
+    if (ab) { applySlice({ axis: ab.dataset.sliceAxis || null }); return; }
+    if (e.target.closest('[data-slice-flip]')) applySlice({ flip: !sliceState.flip });
+  });
+  $('#t-slice-ctl').addEventListener('input', e => {
+    if (e.target && e.target.dataset && e.target.dataset.slicePos) applySlice({ t: Number(e.target.value) });
+  });
 
   const sideCollapseBtn = $('#side-collapse');
   function applySideCollapse(on) {
@@ -210,9 +329,12 @@
   function filteredLesions() {
     const q = (lesionQuery || '').trim().toLowerCase();
     return LESIONS.filter(l => {
+      const pr = getProg(l.id);
+      if (lesionCat === 'starred' && !pr.star) return false;
+      if (lesionCat === 'todo' && pr.done) return false;
       if (lesionCat === 'staging' && !l.staging) return false;
       if (lesionCat === 'surgical' && !l.surgical) return false;
-      if (lesionCat !== 'all' && lesionCat !== 'staging' && lesionCat !== 'surgical' && l.category !== lesionCat) return false;
+      if (!['all', 'starred', 'todo', 'staging', 'surgical'].includes(lesionCat) && l.category !== lesionCat) return false;
       if (!q) return true;
       const stWords = l.staging ? [
         ...(l.staging.sites || []).flatMap(s => [s.label, s.en, s.partLabel]),
@@ -223,10 +345,22 @@
     });
   }
   function paintLesionSide() {
-    const cats = ['all', 'staging', 'surgical', ...Object.keys(CAT_LABELS)];
+    const doneCnt = LESIONS.filter(l => getProg(l.id).done).length;
+    const starCnt = LESIONS.filter(l => getProg(l.id).star).length;
+    const progPct = LESIONS.length ? Math.round(doneCnt * 100 / LESIONS.length) : 0;
+    const progEl = $('#ls-prog');
+    if (progEl) {
+      progEl.innerHTML = `<div class="ls-prog-top"><span>학습 완료 <b>${doneCnt}</b> / ${LESIONS.length}</span><span>★ ${starCnt}</span></div><div class="ls-prog-track"><i style="width:${progPct}%"></i></div>`;
+    }
+    const cats = ['all', 'starred', 'todo', 'staging', 'surgical', ...Object.keys(CAT_LABELS)];
     $('#ls-cats').innerHTML = cats.map(c => {
-      const cnt = c === 'all' ? LESIONS.length : c === 'staging' ? LESIONS.filter(l => l.staging).length : c === 'surgical' ? LESIONS.filter(l => l.surgical).length : LESIONS.filter(l => l.category === c).length;
-      const label = c === 'all' ? '전체' : c === 'staging' ? '🎯 병기 3D' : c === 'surgical' ? '🔧 수술 3D' : CAT_LABELS[c];
+      const cnt = c === 'all' ? LESIONS.length
+        : c === 'starred' ? starCnt
+          : c === 'todo' ? (LESIONS.length - doneCnt)
+            : c === 'staging' ? LESIONS.filter(l => l.staging).length
+              : c === 'surgical' ? LESIONS.filter(l => l.surgical).length
+                : LESIONS.filter(l => l.category === c).length;
+      const label = c === 'all' ? '전체' : c === 'starred' ? '★ 중요' : c === 'todo' ? '미학습' : c === 'staging' ? '🎯 병기 3D' : c === 'surgical' ? '🔧 수술 3D' : CAT_LABELS[c];
       return `<button type="button" class="chip" data-lcat="${esc(c)}" aria-pressed="${lesionCat === c}">${esc(label)} ${cnt}</button>`;
     }).join('');
     const list = filteredLesions();
@@ -239,10 +373,13 @@
     let html = '';
     byArea.forEach((items, area) => {
       html += `<div class="ls-group">${esc(area)} (${items.length})</div>`;
-      html += items.map(l => `<button type="button" class="ls-row" data-lid="${esc(l.id)}" aria-pressed="${mode === 'lesions' && l.id === lesionId}">
-        <span class="ls-row-top"><span class="ls-cat ${esc(l.category)}">${esc(CAT_LABELS[l.category] || l.category)}</span><span>${l.staging ? '<span class="ls-stage-badge">📈 병기</span> ' : ''}${l.surgical ? '<span class="ls-surg-badge">🔧 수술</span> ' : ''}<span class="note">영상 ${(l.media || []).length}</span></span></span>
-        <span class="ls-row-t">${esc(l.title)}</span>
-      </button>`).join('');
+      html += items.map(l => {
+        const pr = getProg(l.id);
+        return `<button type="button" class="ls-row${pr.done ? ' is-done' : ''}" data-lid="${esc(l.id)}" aria-pressed="${mode === 'lesions' && l.id === lesionId}">
+          <span class="ls-row-top"><span class="ls-cat ${esc(l.category)}">${esc(CAT_LABELS[l.category] || l.category)}</span><span>${pr.star ? '<span class="ls-star-ic" title="중요">★</span> ' : ''}${pr.done ? '<span class="ls-done-ic" title="학습 완료">✓</span> ' : ''}${l.staging ? '<span class="ls-stage-badge">📈 병기</span> ' : ''}${l.surgical ? '<span class="ls-surg-badge">🔧 수술</span> ' : ''}<span class="note">영상 ${(l.media || []).length}</span></span></span>
+          <span class="ls-row-t">${esc(l.title)}</span>
+        </button>`;
+      }).join('');
     });
     $('#ls-list').innerHTML = html;
     updateSideBtn();
@@ -286,6 +423,7 @@
       viewer.setBrightness(store.get('bright', 80) / 100);
       viewer.setXray(store.get('xray', true));
       viewer.setDimOnSearch(store.get('dim', true));
+      if (viewer.setLesionPalette) viewer.setLesionPalette(vividLesion ? 'vivid' : 'natural');
       return viewer;
     })().catch(e => { viewerP = null; throw e; });
     return viewerP;
@@ -321,6 +459,8 @@
       $('#t-skullbase').hidden = !(data.clip && data.clip.axis === 'y' && (data.parts || []).some(p => /occipital|sphenoid/i.test(p.en || '')));
       $('#t-sbase').setAttribute('aria-pressed', 'false');
       threeLayer.id = null; threeLayer.k = 0; renderLayers(); setTimeout(syncHeight, 600);
+      sliceState = { axis: null, t: 50, flip: false, keepLesion: sliceState.keepLesion };
+      syncSliceUI();
       syncScenePinsBtn();
 
       if (pendingAction) {
@@ -398,15 +538,55 @@
   }
 
   const stageLabelShort = s => (s || '').split(' ')[0] || 'Stage';
+  const SURG_STAGE_META = [
+    { step: 1, label: '1. 피부 절개', desc: '표면 피부·멸균 덮개 위에서 절개선(또는 최소침습 투관침 포트) 위치와 진입 각도를 잡습니다.' },
+    { step: 2, label: '2. 표재 박리·견인', desc: '표재 근막·근육층을 옆으로 견인하고 수술 견인기(retractor)를 걸어 진입 통로를 엽니다.' },
+    { step: 3, label: '3. 심부·위험 보호', desc: '심부 층까지 열고 인접 위험 신경·혈관(하늘색 루프)을 박리·보호하며 병변을 노출합니다.' },
+    { step: 4, label: '4. 병변 처치', desc: '골편 정복 · 내고정(K-강선/나사/인공관절) · 종양 절제연 및 혈관 스텐트를 배치합니다.' },
+  ];
+  function stopSurgPlay() {
+    if (surgPlayTimer) { clearInterval(surgPlayTimer); surgPlayTimer = null; }
+    surgPlaying = false;
+    const sb = $('[data-splay]');
+    if (sb) { sb.setAttribute('aria-pressed', 'false'); sb.textContent = '▶ 단계 재생'; }
+  }
+  function stopSpreadPlay() {
+    if (spreadPlayTimer) { clearInterval(spreadPlayTimer); spreadPlayTimer = null; }
+    spreadPlaying = false;
+    const sb = $('#l-spread-play');
+    if (sb) { sb.setAttribute('aria-pressed', 'false'); sb.textContent = '⏱ 시간별 전이 재생'; }
+  }
   function stopPlay(keepTurntable = false) {
     if (playTimer) { clearInterval(playTimer); playTimer = null; }
     playPlaying = false;
+    stopSurgPlay();
+    stopSpreadPlay();
     if (!keepTurntable && viewer && viewer.setTurntable) viewer.setTurntable(false);
     const pb = $('#l-play');
     if (pb) {
       pb.setAttribute('aria-pressed', 'false');
       pb.textContent = '▶ 진행 영상 재생';
     }
+  }
+
+  function legendHtml(l) {
+    const items = [];
+    if (l.staging || l.category === 'lesion') {
+      items.push(['#ff1f71', '원발 종양·침윤']);
+      if (l.staging || l.category === 'vascular') items.push(['#ff7a00', '혈관 혈전']);
+      if (l.staging) {
+        items.push(['#fde047', '림프절(N)']);
+        items.push(['#e879f9', '원격전이(M)']);
+      }
+    } else if (l.category === 'vascular') {
+      items.push(['#ff7a00', '혈전·박리']);
+    } else {
+      items.push(['#ff5a1f', '골절선·변형']);
+      if (l.category === 'fracture' || l.category === 'dislocation') items.push(['#f59e0b', '전위 골편']);
+    }
+    if ((l.riskParts || []).length) items.push(['#00c8ff', '인접 위험']);
+    if (surgicalOn) items.push(['#10b981', '수술 접근']);
+    return items.map(([c, lbl]) => `<span class="lp-leg-item"><i class="lp-ldot" style="background:${c}"></i>${esc(lbl)}</span>`).join('');
   }
 
   function applyLesion3D(l, focusCamera, forceHighlight = false) {
@@ -420,7 +600,13 @@
       });
     }
     viewer.setLesionModel(st.model3d, st.surgical, {
-      severity: lesionSev, showModel: lesionModelOn, showSurgical: surgicalOn, stage: st.stage,
+      severity: lesionSev,
+      showModel: lesionModelOn,
+      showSurgical: surgicalOn,
+      surgicalStep,
+      stage: st.stage,
+      allStages: l.staging ? l.staging.stages : null,
+      stageIndex: stageIdx,
     });
     if (showLesionPins || !lesionModelOn) {
       viewer.setMarkers([{
@@ -435,7 +621,7 @@
       viewer.clearMarkers();
     }
     const stInfo = st.site && st.stage ? ` · ${esc(st.site.label)} · ${esc(st.stage.label)}` : '';
-    pick(`<b>${esc(l.en ? fmtName(l.en, l.title, l.id) : l.title)}</b>${stInfo} <span class="note">· 붉은색 = 병변 · 주황 = 림프절 · 자홍 = 전이 · 하늘색 = 인접 위험</span>`);
+    pick(`<b>${esc(l.en ? fmtName(l.en, l.title, l.id) : l.title)}</b>${stInfo} <span class="note">· 주황=골절/혈전 · 자홍=종양/침윤 · 노랑=림프절 · 보라=원격전이 · 하늘=위험</span>`);
   }
 
   function startPlay(l) {
@@ -458,6 +644,7 @@
         const targetStage = Math.min(stages.length - 1, Math.floor(u * stages.length));
         const subU = (u * stages.length) - targetStage;
         lesionSev = Math.max(0.30, Math.min(1, 0.30 + 0.70 * Math.min(1, subU * 1.4)));
+        spreadPct = Math.round(u * 100);
         if (targetStage !== stageIdx) {
           stageIdx = targetStage;
           renderLesionPanel(cur);
@@ -470,6 +657,8 @@
         const wantSurg = !!(cur.surgical && u >= 0.76);
         if (wantSurg !== surgicalOn) {
           surgicalOn = wantSurg;
+          if (wantSurg) surgicalStep = 4;
+          if (viewer.setSurgicalStep) viewer.setSurgicalStep(surgicalStep);
           viewer.setSurgicalGuideVisible(surgicalOn);
           renderLesion3DBar(cur);
           renderLesionPanel(cur);
@@ -481,6 +670,69 @@
       if (sevEl) sevEl.value = String(pct);
       if (vEl) vEl.textContent = `${pct}%`;
     }, 95);
+  }
+
+  function applySpreadPct(l, pct) {
+    if (!l || !l.staging || !(l.staging.stages || []).length) return;
+    spreadPct = Math.max(0, Math.min(100, Number(pct) || 0));
+    const stages = l.staging.stages;
+    const u = spreadPct / 100;
+    const targetStage = Math.min(stages.length - 1, Math.floor(u * stages.length));
+    const subU = Math.min(1, Math.max(0, (u * stages.length) - targetStage));
+    lesionSev = Math.max(0.35, Math.min(1, 0.35 + 0.65 * Math.min(1, subU * 1.4)));
+    const changed = targetStage !== stageIdx;
+    stageIdx = targetStage;
+    const lbl = $('#lp-spread-lbl');
+    if (lbl) lbl.textContent = stageLabelShort(stages[stageIdx].label);
+    const sevEl = $('#lp-sev'), vEl = $('#lp-sev-v');
+    if (sevEl && document.activeElement !== sevEl) sevEl.value = String(Math.round(lesionSev * 100));
+    if (vEl) vEl.textContent = `${Math.round(lesionSev * 100)}%`;
+    if (changed) {
+      renderLesionPanel(l);
+      applyLesion3D(l, false);
+    } else if (viewer) {
+      viewer.setLesionSeverity(lesionSev);
+    }
+  }
+
+  function startSpreadPlay(l) {
+    if (!l || !l.staging || !(l.staging.stages || []).length) return;
+    stopPlay(true);
+    spreadPlaying = true;
+    lesionModelOn = true;
+    if (viewer) viewer.setLesionModelVisible(true);
+    if (spreadPct >= 99) spreadPct = 0;
+    renderLesionPanel(l);
+    spreadPlayTimer = setInterval(() => {
+      const cur = lesionById.get(lesionId);
+      if (!cur || mode !== 'lesions' || !spreadPlaying || !cur.staging) { stopSpreadPlay(); return; }
+      const nextPct = (spreadPct + 1.5) % 101;
+      const rng = $('#lp-spread-t');
+      if (rng && document.activeElement !== rng) rng.value = String(Math.round(nextPct));
+      applySpreadPct(cur, nextPct);
+    }, 115);
+  }
+
+  function startSurgPlay(l) {
+    if (!l || !l.surgical) return;
+    stopPlay(true);
+    surgicalOn = true;
+    surgicalStep = surgicalStep >= 4 ? 1 : surgicalStep;
+    surgPlaying = true;
+    if (viewer) {
+      if (viewer.setSurgicalStep) viewer.setSurgicalStep(surgicalStep);
+      viewer.setSurgicalGuideVisible(true);
+    }
+    renderLesion3DBar(l);
+    renderLesionPanel(l);
+    surgPlayTimer = setInterval(() => {
+      const cur = lesionById.get(lesionId);
+      if (!cur || mode !== 'lesions' || !surgPlaying || !surgicalOn) { stopSurgPlay(); return; }
+      if (surgicalStep >= 4) { stopSurgPlay(); renderLesionPanel(cur); return; }
+      surgicalStep++;
+      if (viewer && viewer.setSurgicalStep) viewer.setSurgicalStep(surgicalStep);
+      renderLesionPanel(cur);
+    }, 2200);
   }
 
   function renderLesion3DBar(l) {
@@ -495,9 +747,13 @@
       <button type="button" class="btn sm primary" id="l-play" data-lplay="1" aria-pressed="${playPlaying}">${playPlaying ? '⏸ 일시정지' : '▶ 진행 영상 재생'}</button>
       <button type="button" class="btn sm" data-l3d-toggle="1" aria-pressed="${lesionModelOn}">${lesionModelOn ? '🦴 3D 병변' : '🧊 정상 비교'}</button>
       <label class="lp-sev-wrap"><span class="note">정상</span><input type="range" id="lp-sev" min="0" max="100" value="${pct}" ${lesionModelOn ? '' : 'disabled'} /><span class="note"><b id="lp-sev-v">${pct}%</b></span></label>
+      <button type="button" class="btn sm" data-lpal="1" aria-pressed="${vividLesion}" title="병변을 또렷한 고대비 임상색 / 자연 해부색으로 전환">🎨 ${vividLesion ? '고대비색' : '자연색'}</button>
+      <button type="button" class="btn sm" data-lslice-open="1" aria-pressed="${sliceOpen || !!sliceState.axis}" title="3D CT/MRI 축상·관상·시상 단면 절단">🔪 3D 단면</button>
       ${surgBtn}
       <button type="button" class="btn sm" id="l-pins-btn" data-lpins-toggle="1" aria-pressed="${showLesionPins}" title="병변 핀 · 이름표 켜고 끄기">📍 핀 · 이름표</button>
-      <button type="button" class="btn sm" data-lreset="1">↺ 포커스</button>`;
+      <button type="button" class="btn sm" data-lreset="1">↺ 포커스</button>
+      <div class="slice-tray" id="l-slice-ctl" ${sliceOpen || sliceState.axis ? '' : 'hidden'}>${sliceControlsHtml(true)}</div>
+      <div class="lp-legend">${legendHtml(l)}</div>`;
   }
 
   function selectLesion(id) {
@@ -507,8 +763,11 @@
     mediaIdx = 0;
     revealFindings = false;
     imgInverted = false;
+    lesionSev = 1;
     siteIdx = 0;
     stageIdx = 0;
+    spreadPct = 0;
+    surgicalStep = 1;
     inspTab = 'lesion';
     paintLesionSide();
     syncInspTabs();
@@ -528,6 +787,7 @@
     if (!l) { box.hidden = true; return; }
     box.hidden = false;
     const st = resolveLesionState(l);
+    const pr = getProg(l.id);
     const media = l.media || [];
     const m = media[Math.min(mediaIdx, Math.max(0, media.length - 1))] || null;
     const conceptBtns = (l.concepts || []).map(c =>
@@ -582,6 +842,11 @@
         <div class="lp-stage-row">${sites.map((x, i) => `<button type="button" class="lp-stage-btn" data-lsite="${i}" aria-pressed="${i === st.sIdx}" title="${esc(x.partLabel || x.en || '')}">${esc(x.label)}</button>`).join('')}</div>
         <div class="lp-stage-sub">📈 AJCC 병기 단계 (Stage I–IV)</div>
         <div class="lp-stage-row">${stages.map((x, i) => `<button type="button" class="lp-stage-btn" data-lstage="${i}" aria-pressed="${i === st.gIdx}">${esc(x.label)}</button>`).join('')}</div>
+        <div class="lp-spread-bar">
+          <button type="button" class="btn sm primary" id="l-spread-play" data-lspread-play="1" aria-pressed="${spreadPlaying}">${spreadPlaying ? '⏸ 전이 정지' : '⏱ 시간별 전이 재생'}</button>
+          <input type="range" id="lp-spread-t" data-lspread-t="1" min="0" max="100" value="${Math.round(spreadPct)}" title="시간 경과에 따른 림프절 · 원격 전이 경로 탐색" />
+          <span class="note" id="lp-spread-lbl">${esc(stageLabelShort(sg.label))}</span>
+        </div>
         <div class="lp-stage-info">
           <div class="lp-stage-tnm"><span class="badge g">${esc(sg.tnm || sg.label)}</span> <b>${esc(st.site.partLabel || st.site.label)}</b></div>
           ${sg.summary ? `<div>${esc(sg.summary)}</div>` : ''}
@@ -592,10 +857,18 @@
     }
 
     const activeSurg = st.surgical || l.surgical;
+    const activeMeta = SURG_STAGE_META[surgicalStep - 1] || SURG_STAGE_META[3];
+    const activeLiIdx = activeSurg && Array.isArray(activeSurg.steps) && activeSurg.steps.length
+      ? Math.min(activeSurg.steps.length - 1, Math.max(0, Math.floor((surgicalStep - 1) * activeSurg.steps.length / 4))) : -1;
     const surgSteps = activeSurg && Array.isArray(activeSurg.steps) && activeSurg.steps.length
-      ? `<ol class="lp-surg-steps">${activeSurg.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : '';
+      ? `<ol class="lp-surg-steps">${activeSurg.steps.map((s, idx) => `<li${idx === activeLiIdx ? ' class="active"' : ''}>${esc(s)}</li>`).join('')}</ol>` : '';
     const surgBox = activeSurg && surgicalOn
-      ? `<div class="lp-surg-box"><div class="lp-surg-head"><b>🔧 ${esc(activeSurg.label)}</b> <span class="badge">교육용 3D</span></div>${activeSurg.note ? `<div class="note">${esc(activeSurg.note)}</div>` : ''}${surgSteps}</div>` : '';
+      ? `<div class="lp-surg-box">
+          <div class="lp-surg-head"><b>🔧 ${esc(activeSurg.label)}</b> <button type="button" class="btn sm primary" data-splay="1" aria-pressed="${surgPlaying}">${surgPlaying ? '⏸ 정지' : '▶ 단계 재생'}</button></div>
+          <div class="surg-stepper" role="group" aria-label="단계별 수술 접근">${SURG_STAGE_META.map(mS => `<button type="button" class="surg-step-btn" data-sstep="${mS.step}" aria-pressed="${surgicalStep === mS.step}">${esc(mS.label)}</button>`).join('')}</div>
+          <div class="surg-cur-note"><b>${esc(activeMeta.label)}:</b> ${esc(activeMeta.desc)}</div>
+          ${activeSurg.note ? `<div class="note">${esc(activeSurg.note)}</div>` : ''}${surgSteps}
+        </div>` : '';
 
     const partChips = (l.parts || []).map((pid, i) =>
       `<button type="button" class="lp-chip lesion" data-lfocus="${esc(pid)}">병변: ${esc((l.partLabels || [])[i] || pid)}</button>`).join('');
@@ -622,6 +895,8 @@
           ${l.en && l.title !== l.en ? `<div class="lp-en">${esc(l.title)}</div>` : ''}
         </div>
         <div class="lp-navbtns">
+          <button type="button" class="btn sm lp-starbtn" data-lstar="1" aria-pressed="${!!pr.star}" title="중요 표시">${pr.star ? '★' : '☆'}</button>
+          <button type="button" class="btn sm lp-donebtn" data-ldone="1" aria-pressed="${!!pr.done}" title="학습 완료 표시">${pr.done ? '✓ 완료' : '✓ 체크'}</button>
           <button type="button" class="btn sm" data-lstep="-1" title="이전 병변">◀</button>
           <button type="button" class="btn sm" data-lstep="1" title="다음 병변">▶</button>
           <button type="button" class="btn sm" data-lquiz="${esc(l.id)}">🎯 퀴즈</button>
@@ -642,6 +917,41 @@
       else startPlay(l);
       return;
     }
+    if (e.target.closest('[data-lspread-play]')) {
+      if (spreadPlaying) stopSpreadPlay();
+      else startSpreadPlay(l);
+      return;
+    }
+    if (e.target.closest('[data-splay]')) {
+      if (surgPlaying) stopSurgPlay();
+      else startSurgPlay(l);
+      return;
+    }
+    const ssBtn = e.target.closest('[data-sstep]');
+    if (ssBtn) {
+      stopSurgPlay();
+      surgicalStep = Math.max(1, Math.min(4, Number(ssBtn.dataset.sstep) || 1));
+      if (viewer && viewer.setSurgicalStep) viewer.setSurgicalStep(surgicalStep);
+      renderLesionPanel(l);
+      return;
+    }
+    if (e.target.closest('[data-lpal]')) {
+      vividLesion = !vividLesion;
+      store.set('vivid', vividLesion);
+      if (viewer && viewer.setLesionPalette) viewer.setLesionPalette(vividLesion ? 'vivid' : 'natural');
+      renderLesion3DBar(l);
+      return;
+    }
+    if (e.target.closest('[data-lslice-open]')) {
+      sliceOpen = !sliceOpen;
+      syncSliceUI();
+      return;
+    }
+    const slAx = e.target.closest('[data-slice-axis]');
+    if (slAx) { applySlice({ axis: slAx.dataset.sliceAxis || null }); return; }
+    if (e.target.closest('[data-slice-flip]')) { applySlice({ flip: !sliceState.flip }); return; }
+    if (e.target.closest('[data-lstar]')) { toggleProg(l.id, 'star'); return; }
+    if (e.target.closest('[data-ldone]')) { toggleProg(l.id, 'done'); return; }
     if (e.target.closest('[data-lpins-toggle]')) {
       showLesionPins = !showLesionPins;
       renderLesion3DBar(l);
@@ -671,6 +981,8 @@
     if (stageBtn) {
       stopPlay();
       stageIdx = Number(stageBtn.dataset.lstage) || 0;
+      const stages = (l.staging && l.staging.stages) || [];
+      spreadPct = stages.length > 1 ? Math.round((stageIdx / (stages.length - 1)) * 100) : 0;
       renderLesionPanel(l);
       applyLesion3D(l, false);
       return;
@@ -686,7 +998,11 @@
     if (e.target.closest('[data-lsurg-toggle]')) {
       stopPlay();
       surgicalOn = !surgicalOn;
-      if (viewer) viewer.setSurgicalGuideVisible(surgicalOn);
+      if (surgicalOn) surgicalStep = 1;
+      if (viewer) {
+        if (viewer.setSurgicalStep) viewer.setSurgicalStep(surgicalStep);
+        viewer.setSurgicalGuideVisible(surgicalOn);
+      }
       renderLesion3DBar(l);
       renderLesionPanel(l);
       return;
@@ -710,19 +1026,37 @@
     if (lq) { setMode('quiz', { lesionId: lq.dataset.lquiz }); }
   }
   function onLesionInput(e) {
-    if (e.target && e.target.id === 'lp-sev') {
+    const t = e.target;
+    if (!t) return;
+    if (t.id === 'lp-sev') {
       stopPlay();
-      const val = Number(e.target.value);
+      const val = Number(t.value);
       lesionSev = Math.max(0, Math.min(1, val / 100));
       const vEl = $('#lp-sev-v');
       if (vEl) vEl.textContent = `${Math.round(val)}%`;
       if (viewer) viewer.setLesionSeverity(lesionSev);
+      return;
+    }
+    if (t.dataset && t.dataset.lspreadT) {
+      stopSpreadPlay();
+      const l = lesionById.get(lesionId);
+      if (l) applySpreadPct(l, t.value);
+      return;
+    }
+    if (t.dataset && t.dataset.slicePos) {
+      applySlice({ t: Number(t.value) });
+      return;
+    }
+    if (t.dataset && t.dataset.sliceKeep) {
+      applySlice({ keepLesion: !!t.checked });
     }
   }
   $('#lesion-panel').addEventListener('click', onLesionClick);
   $('#lesion-panel').addEventListener('input', onLesionInput);
+  $('#lesion-panel').addEventListener('change', onLesionInput);
   $('#lesion-3dbar').addEventListener('click', onLesionClick);
   $('#lesion-3dbar').addEventListener('input', onLesionInput);
+  $('#lesion-3dbar').addEventListener('change', onLesionInput);
 
   /* ── 3D 위치 찍기 미니 퀴즈 ── */
   function buildQuizDeck(preferId) {
