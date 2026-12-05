@@ -694,36 +694,90 @@ lesions:
     auto_keywords: ["cerebral artery", "뇌경색", "lipohyalinosis", "pca"]
 
   - id: lesion.neuro.glioblastoma-ms
-    title: 교모세포종 · 다발경화증 뇌실질 병변 MRI
-    en: Glioblastoma (ring-enhancing) & Multiple sclerosis (FLAIR plaques)
+    title: 교모세포종(GBM) 부위·진행 3D & 다발경화증 MRI
+    en: Glioblastoma (lobe/butterfly callosal invasion) & Multiple sclerosis MRI
     category: lesion
     area: "머리 · 뇌 · 눈"
     scene: brain
-    parts: [right-anterior-parietal-artery, insular-part-of-right-middle-cerebral-artery]
-    risk_parts: []
+    parts: [right-anterior-parietal-artery, insular-part-of-right-middle-cerebral-artery, right-superior-frontal-gyrus, right-superior-parietal-lobule]
+    risk_parts: [corpus-callosum]
     marker:
-      part: right-anterior-parietal-artery
-      rel: [0.0, 0.50, 0.0]
+      part: right-superior-frontal-gyrus
+      rel: [0.0, 0.55, 0.0]
       kind: lesion
     model3d:
       type: tumor_mass
-      part: right-anterior-parietal-artery
+      part: right-superior-frontal-gyrus
       rel: [0.0, 0.55, 0.0]
       style: necrotic
-      radius: 0.42
+      radius: 0.36
       edema: true
       translucentHost: false
     surgical:
       kind: resection_wedge
       label: "신경항법 유도 최대 안전 절제 범위 (5-ALA / FLAIR 경계)"
       note: "고리 조영증강 중심 괴사·활발 종양 부위를 피질 기능 영역 손상 없이 최대한 절제하고 주변 혈관성 부종 경계를 구분합니다."
-      part: right-anterior-parietal-artery
+      part: right-superior-frontal-gyrus
       rel: [0.0, 0.55, 0.0]
-      radius: 0.60
+      radius: 0.54
       steps:
         - "신경항법(neuronavigation) 및 운동·언어 피질 매핑으로 접근 경로 설정"
         - "5-ALA 형광 유도 하 조영증강 종양 코어 최대 안전 절제"
         - "지혈 클립/전기소작 후 주변 FLAIR 침윤 경계(방사선+테모졸로미드 병행 대상) 확인"
+    staging:
+      sites:
+        - id: r-frontal
+          label: "우측 전두엽 (Superior frontal)"
+          en: "Right superior frontal gyrus"
+          part: right-superior-frontal-gyrus
+          rel: [0.0, 0.55, 0.0]
+          surgical_note: "운동앞피질·보조운동영역 보존을 위한 각성/피질자극 매핑 후 최대 안전 절제 시행"
+        - id: r-parietal
+          label: "우측 두정엽 (Superior parietal)"
+          en: "Right superior parietal lobule"
+          part: right-superior-parietal-lobule
+          rel: [0.0, 0.52, 0.0]
+          surgical_note: "일차감각피질·시각방사 경로 보존을 고려한 뇌고랑 접근 절제"
+        - id: r-temporal
+          label: "우측 측두엽 (Middle temporal)"
+          en: "Right middle temporal gyrus"
+          part: right-middle-temporal-gyrus
+          rel: [0.0, 0.50, 0.0]
+          surgical_note: "측뇌실 측두각·시신경방사(Meyer loop) 침범 여부를 DTI 추적 후 절제"
+        - id: r-occipital
+          label: "우측 후두엽 (Occipital lobe)"
+          en: "Right occipital lobe"
+          part: right-occipital-lobe
+          rel: [0.0, 0.50, 0.0]
+          surgical_note: "조거피질 시야 결손 위험을 설명하고 후두극 절제연 확보"
+      stages:
+        - id: g2
+          label: "Grade II–III (국한 침윤)"
+          tnm: "Localized FLAIR"
+          summary: "피질하 백질에 국한된 초기 침윤성 신경교종 단계로 정중선 이동이 경미합니다."
+          radius_scale: 0.72
+          surgical_note: "T2/FLAIR 이상 신호 전 범위를 기능 보존 하에 아전/전절제 목표."
+        - id: g4-ring
+          label: "Grade IV (고리 조영증강)"
+          tnm: "IDH-wt GBM"
+          summary: "중심 괴사·불규칙 고리 조영증강과 주변 혈관성 부종(FLAIR)이 뚜렷해집니다."
+          radius_scale: 1.05
+          surgical_note: "조영증강 종양 핵 95% 이상 최대 안전 절제 + Stupp(RT+TMZ) 표준 치료."
+        - id: g4-butterfly
+          label: "뇌량 침범 (Butterfly)"
+          tnm: "Corpus Callosum"
+          summary: "뇌량(corpus callosum) 백질로를 따라 반대쪽 반구로 교차 침범하는 나비 모양 교모세포종입니다."
+          radius_scale: 1.32
+          invade_parts: [corpus-callosum]
+          surgical_note: "양측 반구 침범 시 무리한 일괄 절제 대신 조직생검 후 방사선·항암 병합 치료 우선."
+        - id: g4-multifocal
+          label: "반대반구 · 다발 파종"
+          tnm: "Multifocal Spread"
+          summary: "뇌량 침범과 더불어 반대쪽 전두엽까지 다발성 위성 병변이 파종된 진행기입니다."
+          radius_scale: 1.50
+          invade_parts: [corpus-callosum]
+          met_parts: [left-superior-frontal-gyrus]
+          surgical_note: "증상 완화 감압 또는 표적 생검 후 전신/방사선 완화 요법 시행."
     summary: "혈액뇌장벽(BBB) 파괴를 동반한 교모세포종은 중심 괴사·불규칙 고리 조영증강과 정중선 이동을 보이며, 다발경화증은 뇌실옆·피질옆 백질에 수직 배열(Dawson fingers)을 보입니다."
     key_signs:
       - "조영 T1에서 두껍고 불규칙한 고리 조영증강(중심 괴사) 및 광범위한 혈관성 부종"
@@ -946,6 +1000,109 @@ lesions:
     imaging: [imaging-2026-0301, imaging-2026-0280, imaging-2026-0273, imaging-2026-0705, imaging-2026-0144, imaging-2026-0885, imaging-2026-0674]
     auto_keywords: ["혈기흉", "가로막", "흉관", "폐결절"]
 
+  - id: lesion.pulm.lung-cancer-staging
+    title: 폐암 5엽 발생 · TNM 병기(N1–N3 · 종격동/SVC 침범) 3D 시뮬레이션
+    en: Lung Carcinoma — 5 Lobes & AJCC TNM Staging (N1–N3, SVC & Mediastinal Invasion)
+    category: lesion
+    area: "가슴 · 심장 · 허파 · 유방"
+    scene: zanat-thorax
+    parts: [superior-lobe-of-right-lung, inferior-lobe-of-right-lung, superior-lobe-of-left-lung]
+    risk_parts: [trachea, oesophagus, superior-vena-cava, thoracic-aorta]
+    marker:
+      part: superior-lobe-of-right-lung
+      rel: [0.0, 0.52, 0.0]
+      kind: lesion
+    model3d:
+      type: tissue_remodel
+      part: superior-lobe-of-right-lung
+      rel: [0.0, 0.52, 0.0]
+      style: infiltrative_cancer
+      radius: 0.25
+      edema: true
+      translucentHost: true
+    surgical:
+      kind: resection_wedge
+      label: "해부학적 폐엽절제술(Lobectomy) & 종격동 림프절 곽청술"
+      note: "원발 폐엽의 폐동맥·폐정맥·기관지 분지를 결찰하고 N1/N2 림프절을 일괄 절제합니다."
+      part: superior-lobe-of-right-lung
+      rel: [0.0, 0.52, 0.0]
+      radius: 0.44
+      steps:
+        - "흉강경/개흉으로 원발 폐엽의 폐문부 혈관(폐동맥지·상/하폐정맥) 분리 결찰"
+        - "엽기관지 스테이플링 절단 및 폐 실질 절제(Stage I–II 근치 목적)"
+        - "폐문부(N1)·기관분기하/기관방 종격동(N2) 림프절 청소 및 동결절편 확인"
+    staging:
+      sites:
+        - id: rul
+          label: "우상엽 (RUL)"
+          en: "Right upper lobe"
+          part: superior-lobe-of-right-lung
+          rel: [0.0, 0.55, 0.0]
+          surgical_note: "우상엽 폐엽절제술 + 상기관방(4R)·기관분기하(7) 림프절 곽청 대상"
+        - id: rml
+          label: "우중엽 (RML)"
+          en: "Right middle lobe"
+          part: middle-lobe-of-right-lung
+          rel: [0.0, 0.50, 0.0]
+          surgical_note: "우중엽 폐엽절제술 (틈새 미발달 시 RUL/RLL 이엽절제 주의)"
+        - id: rll
+          label: "우하엽 (RLL)"
+          en: "Right lower lobe"
+          part: inferior-lobe-of-right-lung
+          rel: [0.0, 0.48, 0.0]
+          surgical_note: "우하엽 폐엽절제술 + 하폐정맥 결찰 및 7·8·9번 림프절 청소"
+        - id: lul
+          label: "좌상엽 (LUL)"
+          en: "Left upper lobe"
+          part: superior-lobe-of-left-lung
+          rel: [0.0, 0.52, 0.0]
+          surgical_note: "좌상엽 폐엽절제술 + 대동맥창(AP window, #5)·대동맥방(#6) 림프절 청소"
+        - id: lll
+          label: "좌하엽 (LLL)"
+          en: "Left lower lobe"
+          part: inferior-lobe-of-left-lung
+          rel: [0.0, 0.48, 0.0]
+          surgical_note: "좌하엽 폐엽절제술 및 기관분기하(#7) · 식도주위(#8) 림프절 곽청"
+      stages:
+        - id: s1
+          label: "Stage I (N0M0)"
+          tnm: "T1–2a N0 M0"
+          summary: "폐실질 내 ≤ 3–4 cm 국한 결절이며 폐문부·종격동 림프절 전이가 없는 조기 병기입니다."
+          radius_scale: 0.75
+          surgical_note: "표준 폐엽절제술(VATS/RATS lobectomy) 또는 내과적 수술 불가 시 SBRT 시행."
+        - id: s2
+          label: "Stage II (N1 폐문)"
+          tnm: "T2b–3 N1 M0"
+          summary: "동측 폐내·폐문부 림프절(N1, intrapulmonary/hilar nodes)로 전이가 시작된 단계입니다."
+          radius_scale: 1.05
+          node_parts: [intrapulmonary-nodes]
+          surgical_note: "폐엽절제술 + N1/N2 림프절 곽청술 후 백금기반 보조항암화학요법 병행."
+        - id: s3
+          label: "Stage III (N2·SVC 침범)"
+          tnm: "T4 N2 M0"
+          summary: "동측 종격동 림프절(N2: 기관분기하·기관방·대동맥하) 전이와 기관·식도·위대정맥(SVC 증후군) 침범이 동반됩니다."
+          radius_scale: 1.35
+          invade_parts: [trachea, oesophagus]
+          thrombus_parts: [superior-vena-cava]
+          node_parts: [inferior-tracheobronchial-nodes, superior-tracheobronchial-nodes, paratracheal-thoracic-nodes, subaortic-nodes]
+          surgical_note: "동시 항암방사선요법(CCRT) + 면역공고(Durvalumab); SVC 폐색 시 스텐트 고려."
+        - id: s4
+          label: "Stage IV (N3 쇄골위·M1)"
+          tnm: "Any T N3 M1a/b"
+          summary: "쇄골위(N3, supraclavicular) 림프절 및 반대측 폐엽(M1)으로 원격 전이가 진행한 병기입니다."
+          radius_scale: 1.55
+          invade_parts: [trachea]
+          node_parts: [paratracheal-thoracic-nodes, left-supraclavicular-nodes, right-supraclavicular-nodes]
+          met_parts: [inferior-lobe-of-left-lung]
+          surgical_note: "근치 절제 적응 아님 — EGFR/ALK/ROS1 표적·면역항암 전신 치료(조직/액체 생검) 중심."
+    summary: "폐암은 원발 엽 위치(우상·중·하/좌상·하엽)와 림프절 단계(N1 폐문 → N2 종격동 → N3 쇄골위) 및 종격동 주요 구조(기관·식도·위대정맥) 침범 여부에 따라 수술 가능성과 치료 방침이 결정됩니다."
+    key_signs:
+      - "침상 경계(spiculation)·조영증강 폐결절 → PET-CT/EBUS-TBNA로 N1–N3 병기 결정"
+      - "우상엽 종양 진행 시 위대정맥(SVC) 압박·혈전으로 안면 부종·측부정맥 확장(SVC 증후군)"
+    concepts: [cn.pulm.hypersensitivity-pneumonitis.exposure-bal-diagnosis]
+    imaging: [imaging-2026-0674, imaging-2026-0885, imaging-2026-0301]
+    auto_keywords: ["폐암", "lung cancer", "폐결절", "adenocarcinoma", "squamous"]
+
   - id: lesion.gs.breast-lesions
     title: 유방암 · 섬유샘종 · 관내유두종 · 미세석회 (US · MG · MRI)
     en: Breast carcinoma, Fibroadenoma, Intraductal papilloma & Microcalcifications
@@ -977,12 +1134,155 @@ lesions:
         - "종괴 촉진/초음파 표적화 및 액와 감시림프절 동정"
         - "정상 유방 실질 포함 사방 음성 절제연 확보하여 광범위 국소 절제"
         - "절제강 티타늄 클립 표식 후 술후 전유방 방사선 치료 계획"
+    staging:
+      sites:
+        - id: uoq
+          label: "상외측 사분면 (UOQ)"
+          en: "Upper-outer quadrant"
+          part: body-of-left-breast-mammary-lobes
+          rel: [0.22, 0.62, 0.16]
+          surgical_note: "가장 흔한 유방암 호발 부위 — 액와 꼬리·감시림프절 연계 절제 주의"
+        - id: uiq
+          label: "상내측 사분면 (UIQ)"
+          en: "Upper-inner quadrant"
+          part: body-of-left-breast-mammary-lobes
+          rel: [-0.22, 0.62, 0.16]
+          surgical_note: "내측 유방보존술 시 내유방 림프절(parasternal) 배액 경로 염두"
+        - id: loq
+          label: "하외측 사분면 (LOQ)"
+          en: "Lower-outer quadrant"
+          part: body-of-left-breast-mammary-lobes
+          rel: [0.22, 0.34, 0.16]
+          surgical_note: "유방 하방 주름 변형 최소화를 위한 방사상/종양성형 절개 계획"
+        - id: central-duct
+          label: "유륜뒤 주유관 (Retroareolar)"
+          en: "Central / Retroareolar duct"
+          part: lactiferous-ducts-left-breast
+          rel: [0.0, 0.52, 0.25]
+          surgical_note: "유두-유륜 복합체 침범 시 중심 유방절제 또는 유방전절제 필요"
+      stages:
+        - id: s1
+          label: "Stage I (T1 ≤2cm)"
+          tnm: "T1 N0"
+          summary: "≤ 2 cm 의 소형 종괴로 유선 실질 내에 국한되어 유방보존술이 가능한 단계입니다."
+          radius_scale: 0.72
+          surgical_note: "유방보존술(BCT) + 감시림프절 생검(SLNB) + 전유방 방사선 치료."
+        - id: s2
+          label: "Stage II (T2 2–5cm)"
+          tnm: "T2 N0–1"
+          summary: "2–5 cm 로 커지며 주변 Cooper 걸이인대 견인이 시작되는 단계입니다."
+          radius_scale: 1.05
+          invade_parts: [suspensory-ligaments-of-left-breast]
+          surgical_note: "종양 크기에 따라 선행항암화학요법 후 보존술 또는 유방절제술 고려."
+        - id: s3
+          label: "Stage III (T4 인대·유두 침범)"
+          tnm: "T4 N2"
+          summary: "Cooper 인대 수축(skin dimpling), 유두 함몰·유륜 부종(peau d'orange)을 유발한 국소 진행기입니다."
+          radius_scale: 1.38
+          invade_parts: [nipple-left-breast, areola-left-breast, suspensory-ligaments-of-left-breast]
+          surgical_note: "선행항암(NAT) 반응 평가 후 변형근치유방절제술(MRM) + 방사선 치료."
+        - id: s4
+          label: "Stage IV (광범위 다발 유방 침윤)"
+          tnm: "T4 Diffuse / M1"
+          summary: "지방조직·유두·인대까지 다발성 위성 결절로 파급된 진행 단계입니다(액와 N1–N3는 우측 유방·액와 3D 병기 모델 연계)."
+          radius_scale: 1.60
+          invade_parts: [nipple-left-breast, suspensory-ligaments-of-left-breast]
+          met_parts: [fat-of-left-breast]
+          surgical_note: "전신 항암·내분비/HER2 표적 치료 우선; 국소 출혈/궤양 완화 절제만 선별 고려."
     summary: "젖샘 소엽과 젖샘관(유관)에서 기원하는 병변을 구분합니다: 섬유샘종(경계 좋은 타원형 평행 종괴), 침윤성 유관암(침상 경계·세로가 긴 non-parallel·후방음향그림자), 관내유두종(단일 유관 혈성 유두 분비물), DCIS 의심 미세석회(정위 생검)."
     key_signs:
       - "유방 초음파 악성 시사 소견: 불규칙/침상 경계, taller-than-wide, 후방 그림자"
       - "군집 다형성 미세석회화는 정위 진공보조 생검(stereotactic biopsy) 적응"
     imaging: [imaging-2026-0413, imaging-2026-0304, imaging-2026-0384, imaging-2026-0397, imaging-2026-0888, imaging-2026-0863, imaging-2026-0323, imaging-2026-0385]
     auto_keywords: ["유방", "breast", "미세석회", "섬유샘종", "엽상종양", "관내유두종"]
+
+  - id: lesion.gs.breast-axillary-staging
+    title: 유방암 흉벽 침범 & 액와 림프절(Level I–III · 내유 · 쇄골위) TNM 3D 병기
+    en: Breast Cancer — Pectoral Chest-Wall Invasion & Axillary/Internal Mammary Nodal Staging
+    category: lesion
+    area: "가슴 · 심장 · 허파 · 유방"
+    scene: zanat-shoulder-chest
+    parts: [right-mammary-region, right-sternocostal-head-of-pectoralis-major-muscle]
+    risk_parts: [right-axillary-vein, right-axillary-artery, right-axillary-nerve, right-pectoralis-minor-muscle]
+    marker:
+      part: right-mammary-region
+      rel: [-0.12, 0.60, 0.20]
+      kind: lesion
+    model3d:
+      type: tissue_remodel
+      part: right-mammary-region
+      rel: [-0.12, 0.60, 0.20]
+      style: infiltrative_cancer
+      radius: 0.24
+      edema: true
+      translucentHost: true
+    surgical:
+      kind: resection_wedge
+      label: "감시림프절 생검(SLNB) & 액와 림프절 곽청술(ALND Level I–II)"
+      note: "작은가슴근(pectoralis minor) 기준으로 Level I(외측) → II(뒤쪽) → III(내측/꼭대기) 림프절과 겨드랑정맥·신경 보존 범위를 확인합니다."
+      part: right-mammary-region
+      rel: [-0.12, 0.60, 0.20]
+      radius: 0.38
+      steps:
+        - "큰가슴근 흉벽 근막 박리 및 원발 유방 종괴 광범위 절제"
+        - "겨드랑 앞·외측(Level I) 감시림프절 동정 — 방사능·청색염료 추적"
+        - "ALND 시 긴가슴신경(long thoracic n.)·가슴등신경·겨드랑정맥 손상 회피"
+    staging:
+      sites:
+        - id: r-uoq
+          label: "우측 상외측 (UOQ)"
+          en: "Right UOQ"
+          part: right-mammary-region
+          rel: [-0.12, 0.60, 0.20]
+          surgical_note: "앞겨드랑(Level I) 림프절로 직통 배액 — 표준 감시림프절 표적 부위"
+        - id: r-central
+          label: "우측 중심부 (Central)"
+          en: "Right central mammary"
+          part: right-mammary-region
+          rel: [0.06, 0.54, 0.22]
+          surgical_note: "큰가슴근 근막 침범 여부를 MRI·초음파로 확인 후 절제"
+        - id: r-inner
+          label: "우측 내측 (Inner quadrant)"
+          en: "Right medial mammary"
+          part: right-mammary-region
+          rel: [0.18, 0.56, 0.20]
+          surgical_note: "내측 유방암은 흉골곁(내유방, parasternal) 림프절 배액 빈도가 증가합니다"
+      stages:
+        - id: s1
+          label: "Stage I (N0)"
+          tnm: "T1 N0 M0"
+          summary: "흉벽 근육과 액와 림프절 전이가 없는 초기 병기입니다."
+          radius_scale: 0.78
+          surgical_note: "유방보존술 + 감시림프절 생검(SLNB, ≤2개 미세전이 시 추가 ALND 생략 가능)."
+        - id: s2
+          label: "Stage II (Level I N1)"
+          tnm: "T2 N1 M0"
+          summary: "작은가슴근 외측의 앞·외·뒤 겨드랑 림프절(Level I N1) 전이가 관찰됩니다."
+          radius_scale: 1.05
+          node_parts: [right-anterior-axillary-nodes, right-lateral-axillary-nodes, right-posterior-axillary-nodes]
+          surgical_note: "ALND(Level I–II) 또는 선행항암 반응 후 표적 액와절제술(TAD)."
+        - id: s3ab
+          label: "Stage IIIA/B (흉근·Level II–III)"
+          tnm: "T3–4 N2–3a"
+          summary: "큰/작은가슴근 흉벽 침범 및 중심·꼭대기 겨드랑(Level II–III)·내유방 림프절(parasternal)까지 진행된 단계입니다."
+          radius_scale: 1.38
+          invade_parts: [right-sternocostal-head-of-pectoralis-major-muscle, right-pectoralis-minor-muscle]
+          node_parts: [right-central-axillary-nodes, right-apical-axillary-nodes, right-interpectoral-nodes, right-parasternal-nodes]
+          surgical_note: "선행항암화학·표적치료 후 변형근치유방절제술 + 포괄적 구역방사선(PMRT+RNI)."
+        - id: s3c4
+          label: "Stage IIIC/IV (쇄골위·정맥 침범)"
+          tnm: "N3b/c · Axillary Vein"
+          summary: "쇄골위(supraclavicular) N3 림프절 전이와 겨드랑정맥 침범/폐색 위험이 동반된 고위험 진행기입니다."
+          radius_scale: 1.56
+          thrombus_parts: [right-axillary-vein]
+          node_parts: [right-supraclavicular-nodes, right-apical-axillary-nodes, right-parasternal-nodes]
+          surgical_note: "전신 치료(호르몬/CDK4/6i, anti-HER2, 면역항암) 중심 + 구역 방사선 치료."
+    summary: "유방암 병기 평가에서는 작은가슴근을 해부학적 이정표로 삼아 액와 Level I(외측) → Level II(뒤·중심) → Level III(내측·꼭대기)와 내유방·쇄골위 림프절(N3) 파급 및 흉벽 근육(큰·작은가슴근) 침범 여부를 함께 판정합니다."
+    key_signs:
+      - "초음파에서 피질 두꺼워짐(>3 mm)·지방문(fatty hilum) 소실 림프절 → FNA/중심바늘생검"
+      - "Level III(꼭대기)·쇄골위 N3 전이는 수술 전 선행 전신치료 및 쇄골위/내유방 방사선 영역 결정"
+    imaging: [imaging-2026-0413, imaging-2026-0304, imaging-2026-0384, imaging-2026-0397]
+    auto_keywords: ["유방암", "breast carcinoma", "액와 림프절", "sentinel"]
 
   # ── 6. 배 · 배안 · 콩팥 · 골반 ─────────────────────────────────
   - id: lesion.gs.gallbladder-cholecystitis
@@ -1025,51 +1325,113 @@ lesions:
     auto_keywords: ["cholecystitis", "담낭염"]
 
   - id: lesion.gi.liver-hcc
-    title: 간세포암(HCC) 다상 조영 CT · 간 초음파 종괴
-    en: Hepatocellular carcinoma (HCC) multiphase CT & US
+    title: 간세포암(HCC) Couinaud 구역 · 문맥/간정맥 혈전 TNM 3D 병기
+    en: Hepatocellular carcinoma (HCC) — Couinaud Segments I–VIII & TNM Staging
     category: lesion
     area: "배 · 배안 · 콩팥"
-    scene: hra-liver
-    parts: [right-lobe-of-liver-anterosuperior-segment-couinaud-viii, right-lobe-of-liver-posterosuperior-segment-couinaud-vii]
-    risk_parts: [liver-capsule-fibrous-capsule]
+    scene: zanat-abdomen
+    parts: [liver, posterior-medial-segment-of-liver-viii]
+    risk_parts: [hepatic-portal-vein, hepatic-veins, proper-hepatic-artery, gallbladder]
     marker:
-      part: right-lobe-of-liver-anterosuperior-segment-couinaud-viii
+      part: posterior-medial-segment-of-liver-viii
       rel: [0.0, 0.50, 0.0]
       kind: lesion
     model3d:
       type: tissue_remodel
-      part: right-lobe-of-liver-anterosuperior-segment-couinaud-viii
+      part: posterior-medial-segment-of-liver-viii
       rel: [0.0, 0.50, 0.0]
       style: cirrhosis_nodular
       mass: true
-      radius: 0.34
+      radius: 0.30
       translucentHost: true
     surgical:
       kind: resection_wedge
-      label: "Couinaud VIII구역 해부학적 간절제 / RFA 안전 절제연 (≥1 cm)"
-      note: "간경변 결절 변화와 잔여 간기능(ICG·Child-Pugh)을 평가해 종양 주변 최소 1 cm 미세혈관 침범 안전 경계로 절제합니다."
-      part: right-lobe-of-liver-anterosuperior-segment-couinaud-viii
+      label: "Couinaud 구역 해부학적 간절제 / RFA 안전 절제연 (≥1 cm)"
+      note: "간경변 결절 변화와 잔여 간기능(ICG·Child-Pugh)을 평가해 Couinaud 구역 문맥지 경계로 절제합니다."
+      part: posterior-medial-segment-of-liver-viii
       rel: [0.0, 0.50, 0.0]
-      radius: 0.50
+      radius: 0.48
       steps:
-        - "간문부(Glissonean) VIII구역 문맥지·중간/우측 간정맥 경계 확인"
+        - "간문부(Glissonean) 해당 Couinaud 구역 문맥지·간정맥 경계 확인"
         - "종양 테두리 ≥ 1 cm 안전 절제연 설정 및 실질 절개(CUSA)"
         - "절제면 문맥지·담관 지혈 클립 결찰 및 담즙 누출 점검"
-    summary: "간경변·B형간염 환자에서 간동맥 혈류 비중이 큰 간세포암은 동맥기 조영증강(arterial hyperenhancement) 후 문맥기/지연기 씻김(washout)이 보이면 조직검사 없이 확진할 수 있습니다."
+    staging:
+      sites:
+        - id: s8
+          label: "VIII구역 (우상전구역)"
+          en: "Segment VIII"
+          part: posterior-medial-segment-of-liver-viii
+          rel: [0.0, 0.50, 0.0]
+          surgical_note: "우측 앞구역(VIII) 단독 구역절제(Segmentectomy VIII) 또는 중간·우측 간정맥 박리"
+        - id: s7
+          label: "VII구역 (우상후구역)"
+          en: "Segment VII"
+          part: posterior-lateral-segment-of-liver-vii
+          rel: [0.0, 0.50, 0.0]
+          surgical_note: "우후구역(VII) 절제 — 우간정맥·아래대정맥 인접 박리 및 삼각인대 절개 필요"
+        - id: s5
+          label: "V구역 (우하전구역)"
+          en: "Segment V"
+          part: anterior-medial-segment-of-liver-v
+          rel: [0.0, 0.48, 0.0]
+          surgical_note: "담낭와(gallbladder bed) 인접 구역 — 필요 시 담낭절제 병행"
+        - id: s2
+          label: "II구역 (좌외측상구역)"
+          en: "Segment II"
+          part: left-posterior-lateral-segment-of-liver-ii
+          rel: [0.0, 0.50, 0.0]
+          surgical_note: "복강경 좌외측구역절제술(Left lateral sectionectomy) 접근 용이"
+        - id: s4
+          label: "IV구역 (좌내측구역)"
+          en: "Segment IV"
+          part: left-medial-segment-of-liver-iv
+          rel: [0.0, 0.50, 0.0]
+          surgical_note: "중앙이구역절제(Central bisectionectomy) 고려 — 문맥지·중간간정맥 보존 핵심"
+      stages:
+        - id: s1
+          label: "Stage I (T1a/bN0)"
+          tnm: "T1 N0 M0"
+          summary: "해당 Couinaud 구역 내 단일 결절로 혈관 침범이 없는 근치적 절제·RFA 적응 단계입니다."
+          radius_scale: 0.78
+          surgical_note: "단일 구역 해부학적 절제 또는 2–3 cm 이하 시 고주파 열치료(RFA)로 완치 기대."
+        - id: s2
+          label: "Stage II (T2 다발·미세혈관)"
+          tnm: "T2 N0 M0"
+          summary: "미세혈관 침범을 동반한 진행 단일 종양 또는 다발성 결절(≤5 cm) 단계입니다."
+          radius_scale: 1.08
+          surgical_note: "Milan 기준 내 간이식 평가, 잔여 간기능 보존 범위 내 부분 간절제·TACE."
+        - id: s3
+          label: "Stage III (문맥·간정맥 혈전)"
+          tnm: "T3–4 N0 M0"
+          summary: "주요 간문맥·간정맥 내 종양혈전(PVTT/HVTT) 침범 및 담낭와 인접 파급이 발생한 국소 진행기입니다."
+          radius_scale: 1.38
+          thrombus_parts: [hepatic-portal-vein, hepatic-veins]
+          invade_parts: [gallbladder]
+          surgical_note: "주요 문맥 침범 시 전신 면역항암(atezo+bev/durva+treme)·TARE(방사선색전술) 우선."
+        - id: s4
+          label: "Stage IV (N1·부신/원격)"
+          tnm: "Any T N1 / M1"
+          summary: "복강동맥·간문부 주위 림프절(N1) 및 부신/간외 장기로 원격 전이가 동반된 단계입니다."
+          radius_scale: 1.56
+          thrombus_parts: [hepatic-portal-vein]
+          node_parts: [coeliac-nodes, cystic-node, pre-aortic-nodes]
+          met_parts: [left-suprarenal-gland, pancreas]
+          surgical_note: "수술적 절제 금기 — 전신 표적/면역 병합 치료 및 완화적 처치 시행."
+    summary: "간경변·B형간염 환자에서 간동맥 혈류 비중이 큰 간세포암은 동맥기 조영증강 후 문맥기/지연기 씻김(washout)이 보이면 조직검사 없이 확진할 수 있으며, Couinaud 8구역 위치와 간문맥·간정맥 종양혈전 여부에 따라 절제·색전·전신 치료가 달라집니다."
     key_signs:
       - "간 초음파 감시에서 1 cm 이상 결절 → 다상 조영증강 복부 CT/MRI 시행"
-      - "동맥기 과조영증강 + 문맥기/지연기 조영 씻김(washout)"
+      - "동맥기 과조영증강 + 문맥기/지연기 조영 씻김(washout) · 문맥 혈전 동반 시 Stage III 이상"
     imaging: [imaging-2026-0864, imaging-2026-0889]
     auto_keywords: ["간세포암", "간 초음파 종괴", "알파태아단백"]
 
   - id: lesion.gi.pyloric-esophagus-colon
-    title: 비대유문협착증 · 식도염 · 대장용종 · 게실 농양
-    en: Pyloric stenosis, Esophagitis, Colon polyp & Diverticular abscess
+    title: 대장암(분절·장간막 림프절·간전이 3D) · 비대유문협착 · 게실 농양
+    en: Colorectal Carcinoma Staging (Colon Segments · Nodes · Liver Mets) & GI Lesions
     category: lesion
     area: "배 · 배안 · 콩팥"
-    scene: hra-gut
-    parts: [sigmoid-colon, ampulla-of-duodenum-duodenal-bulb]
-    risk_parts: [descending-colon]
+    scene: zanat-abdomen
+    parts: [sigmoid-colon, ascending-colon, duodenum]
+    risk_parts: [descending-colon, transverse-colon, hepatic-portal-vein]
     marker:
       part: sigmoid-colon
       rel: [0.0, 0.50, 0.0]
@@ -1084,34 +1446,88 @@ lesions:
       radius: 0.26
       translucentHost: true
     surgical:
-      kind: stent_drain
-      label: "CT 유도 경피적 농양 배농술 (PCD)"
-      note: "크기 3~4 cm 이상의 국한성 구불창자 게실 농양은 항생제와 함께 CT 유도 배농관을 거치해 응급 개복술을 피하고 1단계 절제로 넘깁니다."
+      kind: resection_wedge
+      label: "대장암 분절별 결장절제(CME/D3) & 게실 농양 배농"
+      note: "원발 결장 분절의 혈관 기시부(CME/D3)까지 동맥·장간막 림프절을 일괄 절제합니다(국한성 게실 농양 ≥3–4 cm는 PCD 우선)."
       part: sigmoid-colon
       rel: [0.0, 0.50, 0.0]
-      axes: [[0.7, 0.2, 0.65]]
-      length: 1.35
-      radius: 0.16
+      radius: 0.42
       steps:
-        - "복부 CT로 장관·주요 혈관 피하는 안전 경피 천자 경로 설정"
-        - "Seldinger 기법으로 가이드와이어 → pig-tail 배농관 농양강 내 거치"
-        - "농양 배농·항생제 반응 후 지연기 선택적 대장절제 평가"
-    summary: "생후 3~6주 비담즙성 뿜는 구토는 초음파 유문근 비후(두께 ≥ 3 mm, 길이 ≥ 14 mm)로 진단하며 수술 전 전해질·탈수 교정이 우선입니다. 구불창자 게실 농양(≥ 3~4 cm)은 CT 유도 경피 배농관 삽입이 표준입니다."
+        - "장간막 림프절 배액 축(ileocolic / middle colic / IMA) 확인 및 중앙 혈관 결찰(CME)"
+        - "근위부·원위부 충분한 장관 안전 절제연 확보 후 단단/측단 문합"
+        - "국한성 게실 농양 동반 시 CT 유도 경피 배농(PCD) 후 1단계 절제"
+    staging:
+      sites:
+        - id: asc
+          label: "오름결장 (Ascending)"
+          en: "Ascending colon"
+          part: ascending-colon
+          rel: [0.0, 0.52, 0.0]
+          surgical_note: "우반결장절제술(Right hemicolectomy) — 회결장동맥·우결장동맥·우측결장림프절 일괄 절제"
+        - id: trans
+          label: "가로결장 (Transverse)"
+          en: "Transverse colon"
+          part: transverse-colon
+          rel: [0.0, 0.52, 0.0]
+          surgical_note: "확대 우반결장절제 또는 횡행결장절제 — 중간결장동맥(middle colic) 림프절 곽청"
+        - id: desc
+          label: "내림결장 (Descending)"
+          en: "Descending colon"
+          part: descending-colon
+          rel: [0.0, 0.50, 0.0]
+          surgical_note: "좌반결장절제술(Left hemicolectomy) — 좌결장동맥 기시부 중심 림프절 청소"
+        - id: sig
+          label: "구불결장 (Sigmoid)"
+          en: "Sigmoid colon"
+          part: sigmoid-colon
+          rel: [0.0, 0.50, 0.0]
+          surgical_note: "전방절제술(AR) — 아래장간막동맥(IMA)·구불결장 림프절 청소 및 요관 보존"
+      stages:
+        - id: s1
+          label: "Stage I (T1–2N0)"
+          tnm: "T1–2 N0 M0"
+          summary: "점막하·고유근층까지 침범했으나 장간막 림프절 전이가 없는 초기 단계입니다."
+          radius_scale: 0.78
+          surgical_note: "조기 점막하 침범 <1000 um 등 저위험 T1은 ESD 가능, 그 외 표준 결장절제술(보조항암 불필요)."
+        - id: s2
+          label: "Stage II (T3–4 인접장기)"
+          tnm: "T3–4 N0 M0"
+          summary: "장벽 장막을 뚫고 인접 위·샘창자(duodenum) 장막·주변 조직까지 직접 침윤한 단계입니다."
+          radius_scale: 1.08
+          invade_parts: [stomach, duodenum]
+          surgical_note: "En-bloc 인접장기 병합절제 가능; T4/폐색/천공 등 고위험 인자 시 보조항암 시행."
+        - id: s3
+          label: "Stage III (N1–2 장간막)"
+          tnm: "Any T N1–2 M0"
+          summary: "결장주위(paracolic)·우/중/좌 결장동맥·구불결장 장간막 림프절(N1–N2)로 다발 전이한 병기입니다."
+          radius_scale: 1.32
+          node_parts: [right-colic-nodes, middle-colic-nodes, left-colic-nodes, ileocolic-nodes, paracolic-superior-mesenteric-nodes, sigmoid-nodes]
+          surgical_note: "CME/D3 근치 결장절제술 + 술후 Oxaliplatin 병합 보조항암(CAPEOX/FOLFOX) 필수."
+        - id: s4
+          label: "Stage IV (M1 간·중심림프절)"
+          tnm: "Any T N+ M1a (Liver)"
+          summary: "중심 장간막/대동맥앞 림프절과 간문맥 경로를 통해 간 실질(liver)로 원격 전이한 병기입니다."
+          radius_scale: 1.54
+          thrombus_parts: [hepatic-portal-vein]
+          node_parts: [central-superior-mesenteric-nodes, pre-aortic-nodes]
+          met_parts: [liver]
+          surgical_note: "절제 가능한 단일·소수 간전이 시 원발+간전이 동시/단계 절제 + 전신 항암·표적치료."
+    summary: "생후 3~6주 비담즙성 구토는 유문근 비후 초음파로, 구불창자 게실 농양(≥3–4 cm)은 CT 유도 경피배농(PCD)으로 치료합니다. 대장암은 원발 결장 분절(오름·가로·내림·구불)과 장간막 림프절(Stage III)·간전이(Stage IV) 여부에 따라 CME 수술과 항암 범위가 결정됩니다."
     key_signs:
-      - "구불창자 주위 염증·벽비후와 조영 증강 벽을 가진 농양강 → 경피 배농(PCD)"
-      - "영아 유문부 횡단·종단 초음파에서 비후된 유문근('표적 징후')"
+      - "대장 조영/내시경 '사과속 징후(apple-core)', 병리 벽비후·장간막 림프절 비대 및 간 저음영 전이"
+      - "구불창자 주위 염증·벽비후 농양강 → 경피 배농(PCD) / 영아 유문부 표적 징후"
     concepts: [cn.peds.pyloric-stenosis.preop-resuscitation, cn.gs.diverticular-abscess.percutaneous-drainage]
     imaging: [imaging-2026-0865, imaging-2026-0565, imaging-2026-0542]
     auto_keywords: ["게실", "유문", "대장내시경", "식도염"]
 
   - id: lesion.uro.kidney-rcc-trauma
-    title: 신세포암(RCC) · 신장 둔상 · 복부대동맥류
-    en: Renal cell carcinoma, Renal trauma & Abdominal aortic aneurysm
+    title: 신세포암(RCC) 극별 · 신정맥/IVC 혈전 TNM 3D & 복부대동맥류
+    en: Renal Cell Carcinoma — Pole/Hilar Sites & T1–T4/IVC Thrombus Staging
     category: lesion
     area: "배 · 배안 · 콩팥"
-    scene: retroperitoneum
+    scene: zanat-abdomen
     parts: [left-kidney, right-kidney, abdominal-aorta]
-    risk_parts: [left-renal-artery, right-renal-artery, left-ureter]
+    risk_parts: [left-renal-vein, right-renal-vein, inferior-vena-cava-abdominal-part, left-renal-artery, left-ureter]
     marker:
       part: left-kidney
       rel: [0.0, 0.50, 0.0]
@@ -1121,24 +1537,81 @@ lesions:
       part: left-kidney
       rel: [-0.15, 0.58, 0.0]
       style: infiltrative_cancer
-      radius: 0.34
+      radius: 0.30
       edema: true
       translucentHost: true
     surgical:
       kind: resection_wedge
-      label: "로봇/복강경 부분 신장절제술 (T1 신장종괴 보존 경계)"
-      note: "신장동맥·집뇨계 손상을 피하면서 신세포암 종괴와 얇은 정상 신실질 경계만 쐐기 절제(nephron-sparing)하는 범위입니다."
+      label: "부분/근치 신장절제술 & IVC 종양혈전 제거술(Thrombectomy)"
+      note: "Stage I T1은 신동맥 일시 차단 하 부분 신절제, Stage III 신정맥·IVC 혈전은 혈관 겸자 차단 후 혈전 제거를 병행합니다."
       part: left-kidney
       rel: [-0.15, 0.58, 0.0]
       radius: 0.48
       steps:
-        - "신문부 박리 후 신동맥 일시 차단(warm ischemia)으로 출혈 제어"
-        - "종양 피막 손상 없이 얇은 정상 신실질 포함 쐐기 절제"
-        - "집뇨계·혈관 내층 봉합 및 지혈 클립 적용 후 클램프 해제"
-    summary: "콩팥 겉질의 조영증강 고형 종괴는 병기(흉부 CT) 확인 후 크기·위치에 따라 부분 또는 근치 신장절제술을 시행합니다. 혈역학적으로 안정한 신장 둔상은 비수술적 보존 치료, 복부대동맥류(남성 ≥ 5.5 cm)는 EVAR/개복 교정이 적응입니다."
+        - "신문부(renal hilum) 박리 후 신동맥·신정맥·IVC 혈관 테이프 확보"
+        - "Stage I T1: 정상 신실질 보존 쐐기 부분절제 / Stage II+: Gerota 근막 포함 근치 절제"
+        - "Stage III T3b: IVC 정맥절개 후 종양혈전 일괄 적출 및 4-0 프롤린 봉합"
+    staging:
+      sites:
+        - id: l-upper
+          label: "좌신 상극 (L Upper pole)"
+          en: "Left upper pole"
+          part: left-kidney
+          rel: [-0.10, 0.78, 0.0]
+          surgical_note: "좌측 부신 인접 상극 종괴 — 부분절제 시 상극 분지동맥 선택 차단 고려"
+        - id: l-lower
+          label: "좌신 하극 (L Lower pole)"
+          en: "Left lower pole"
+          part: left-kidney
+          rel: [0.05, 0.24, 0.0]
+          surgical_note: "요관·생식선정맥 인접 하극 병변 — 요관 손상 회피 후 부분절제 유리"
+        - id: r-upper
+          label: "우신 상극 (R Upper pole)"
+          en: "Right upper pole"
+          part: right-kidney
+          rel: [0.10, 0.78, 0.0]
+          surgical_note: "간 우엽·우부신 인접 — 우신정맥이 짧아 IVC 이행 평가가 중요"
+        - id: r-hilar
+          label: "우신 문부 (R Mid-hilar)"
+          en: "Right mid-hilar"
+          part: right-kidney
+          rel: [0.0, 0.50, 0.05]
+          surgical_note: "중심 신동(renal sinus)·신우 인접 — 근치 신적출 또는 고난도 로봇 부분절제"
+      stages:
+        - id: s1
+          label: "Stage I (T1 ≤7cm)"
+          tnm: "T1a/b N0 M0"
+          summary: "신피막 내 7 cm 이하 국한 종괴로 신장 기능 보존 부분절제술(PN) 표준 적응입니다."
+          radius_scale: 0.78
+          surgical_note: "신원보존 부분 신장절제술(Partial nephrectomy) — 5년 생존율 >90%."
+        - id: s2
+          label: "Stage II (T2 >7cm)"
+          tnm: "T2 N0 M0"
+          summary: "7 cm 초과 대형 종양이나 아직 Gerota 근막 내 신실질에 국한된 단계입니다."
+          radius_scale: 1.15
+          surgical_note: "근치적 신장절제술(Radical nephrectomy) 우선 고려."
+        - id: s3
+          label: "Stage III (신정맥·IVC 혈전)"
+          tnm: "T3a/b N1 M0"
+          summary: "신정맥(renal vein) 및 아래대정맥(IVC) 내 종양혈전이 자라 올라가고 대동맥주위 림프절을 침범한 T3 병기입니다."
+          radius_scale: 1.38
+          thrombus_parts: [left-renal-vein, right-renal-vein, inferior-vena-cava-abdominal-part]
+          node_parts: [intermediate-lumbar-nodes, lateral-aortic-nodes]
+          surgical_note: "근치적 신적출 + IVC 정맥절개 종양혈전 제거술(흉부/간정맥 상방 시 심폐우회 협진)."
+        - id: s4
+          label: "Stage IV (T4 부신·M1)"
+          tnm: "T4 / M1"
+          summary: "Gerota 근막 넘어 부신(suprarenal gland) 직접 침윤, IVC 혈전, 대정맥주위 림프절 및 간/췌장 원격전이가 동반됩니다."
+          radius_scale: 1.56
+          invade_parts: [left-suprarenal-gland, right-suprarenal-gland]
+          thrombus_parts: [left-renal-vein, inferior-vena-cava-abdominal-part]
+          node_parts: [lateral-aortic-nodes, precaval-nodes, retrocaval-nodes]
+          met_parts: [liver, pancreas]
+          surgical_note: "면역항암·VEGF TKI 병합(pembro+axi, nivo+ipi 등) 중심; 선별적 세포감소 신적출 고려."
+    summary: "콩팥 겉질의 조영증강 고형 종괴(RCC)는 극 위치와 TNM 병기(신정맥/IVC 혈전·부신 침범·대동맥주위 림프절)에 따라 부분 vs 근치+혈전제거 vs 전신 면역/표적 치료가 나뉩니다. 신하 복부대동맥류 ≥5.5 cm는 EVAR/개복 교정 대상입니다."
     key_signs:
-      - "동맥기 조영 CT에서 콩팥 실질 내 불균일 조영증강 종괴(RCC) vs 주변 혈종"
-      - "콩팥동맥·정맥 아래쪽 배대동맥(신하 복부대동맥류) 직경 계측"
+      - "동맥기 조영 CT에서 콩팥 실질 내 불균일 조영증강 종괴 · 신정맥/IVC 충만결손(종양혈전)"
+      - "콩팥동맥 아래쪽 배대동맥 직경 ≥ 5.5 cm 또는 급격 증가 시 복부대동맥류 교정"
     concepts: [cn.gs.abdominal-aortic-aneurysm.repair-threshold]
     imaging: [imaging-2026-0840, imaging-2026-0870, imaging-2026-0765, imaging-2026-0540, imaging-2026-0282]
     auto_keywords: ["renal cell", "신세포암", "신장", "대동맥류"]

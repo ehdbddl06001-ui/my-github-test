@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipelines"))
 
 import export_atlas_lesions as al  # noqa: E402
+import enrich_atlas3d_structures as es  # noqa: E402
 from concepts import load_concepts  # noqa: E402
 from export_imaging_web import load_records as load_imaging_records  # noqa: E402
 
@@ -38,9 +39,20 @@ class LesionContract(unittest.TestCase):
             self.lesions, self.atlas, self.concepts, self.imaging_by_id, docs_root=DOCS,
         )
         self.assertEqual(errs, [], errs)
-        self.assertGreaterEqual(len(self.lesions), 30)
+        self.assertGreaterEqual(len(self.lesions), 40)
         areas = {x["area"] for x in self.lesions}
         self.assertGreaterEqual(len(areas), 5, areas)
+
+    def test_enriched_regional_scenes_integrity(self):
+        self.assertEqual(es.run_check(), 0)
+        ab = next(s for s in self.atlas["scenes"] if s["id"] == "zanat-abdomen")
+        self.assertGreaterEqual(ab["n"], 350)
+        ab_ids = {n[2] for n in ab["names"] if len(n) >= 3}
+        for req in (
+            "posterior-medial-segment-of-liver-viii", "hepatic-veins",
+            "left-renal-vein", "inferior-vena-cava-abdominal-part", "coeliac-nodes",
+        ):
+            self.assertIn(req, ab_ids)
 
     def test_bundle_has_verified_media_and_bidirectional_indices(self):
         self.assertEqual(self.errs, [])
@@ -50,10 +62,15 @@ class LesionContract(unittest.TestCase):
         tissue_remodels = 0
         surgical_kinds = set()
         surgical_cnt = 0
+        staged_cnt = 0
+        bilingual_cnt = 0
         for item in lesions:
             self.assertTrue(item["media"], f"{item['id']} has no clinical media")
             for m in item["media"]:
                 self.assertTrue((DOCS / m["src"]).exists(), f"missing image file: {m['src']}")
+            for lbl in item.get("partLabels") or []:
+                if re.search(r"[A-Za-z].*\([^)]*[가-힣]", lbl):
+                    bilingual_cnt += 1
             m3d = item.get("model3d") or {}
             self.assertIn(m3d.get("type"), al.MODEL3D_TYPES, item["id"])
             self.assertTrue(m3d.get("part"), item["id"])
@@ -65,8 +82,15 @@ class LesionContract(unittest.TestCase):
                 self.assertIn(surg.get("kind"), al.SURGICAL_KINDS, item["id"])
                 surgical_kinds.add(surg.get("kind"))
                 self.assertTrue(surg.get("steps"), f"{item['id']} surgical missing steps")
+            stg = item.get("staging")
+            if stg:
+                staged_cnt += 1
+                self.assertTrue(stg.get("sites"), f"{item['id']} staging missing sites")
+                self.assertTrue(stg.get("stages"), f"{item['id']} staging missing stages")
         self.assertGreaterEqual(tissue_remodels, 5)
         self.assertGreaterEqual(surgical_cnt, 15)
+        self.assertGreaterEqual(staged_cnt, 6)
+        self.assertGreaterEqual(bilingual_cnt, 20)
         for req_k in ("arthroplasty", "resection_wedge", "laparoscopic_clip", "stent_drain", "decompression_repair", "pin_fixation"):
             self.assertIn(req_k, surgical_kinds)
         self.assertTrue(self.bundle["byScene"])
@@ -96,20 +120,22 @@ class WiringAndAssets(unittest.TestCase):
         for sym in (
             "surfacePointFor", "setMarkers", "clearMarkers", "highlightLesion", "clearLesionHighlight",
             "buildTissueRemodel", "buildFractureSplit", "buildTumorMass", "buildDislocation",
-            "buildVascularLesion", "buildSurgicalGuide",
-            "setLesionModel", "clearLesionModel", "setLesionSeverity", "setLesionModelVisible", "setSurgicalGuideVisible",
+            "buildVascularLesion", "buildSurgicalGuide", "buildStageOverlay",
+            "setLesionModel", "setLesionStage", "clearLesionModel", "setLesionSeverity",
+            "setLesionModelVisible", "setSurgicalGuideVisible", "stageForce", "fmtName",
         ):
             self.assertIn(sym, v3d)
         acss = (DOCS / "atlas3d.css").read_text(encoding="utf-8")
         self.assertIn(':root[data-theme="dark"]', acss)
         self.assertIn(".hidden", acss)
         ajs = (DOCS / "atlas3d-app.js").read_text(encoding="utf-8")
-        self.assertIn("openZoom", ajs)
-        self.assertIn("revealFindings ? m :", ajs)
-        self.assertIn("if (mode !== 'lesions') { $('#lesion-panel').hidden = true; }", ajs)
-        self.assertIn("id=\"lp-sev\"", ajs)
-        self.assertIn("lp-surg-steps", ajs)
-        self.assertIn("'surgical'", ajs)
+        for tok in (
+            "openZoom", "revealFindings ? m :",
+            "if (mode !== 'lesions') { $('#lesion-panel').hidden = true; }",
+            'id="lp-sev"', "lp-surg-steps", "'surgical'", "'staging'",
+            "fmtName", "hashchange", "data-lsite", "data-lstage", "insp-tabs",
+        ):
+            self.assertIn(tok, ajs)
         zjs = (DOCS / "zoom.js").read_text(encoding="utf-8")
         self.assertIn("Z.el.hidden = true;", zjs)
 

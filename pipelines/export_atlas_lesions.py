@@ -185,6 +185,39 @@ def validate_lesions(
                 if spart and spart not in valid_parts:
                     errs.append(f"{lid}: scene '{sid}' 에 없는 surgical.part '{spart}'")
 
+        staging = item.get("staging")
+        if staging is not None:
+            if not isinstance(staging, dict):
+                errs.append(f"{lid}: staging 은 매핑이어야 함")
+            else:
+                sites = staging.get("sites")
+                if not isinstance(sites, list) or not sites:
+                    errs.append(f"{lid}: staging.sites 가 비어 있음")
+                else:
+                    for sidx, st in enumerate(sites):
+                        if not isinstance(st, dict):
+                            errs.append(f"{lid}: staging.sites[{sidx}] 는 매핑이어야 함")
+                            continue
+                        if not str(st.get("id") or "").strip() or not str(st.get("label") or "").strip():
+                            errs.append(f"{lid}: staging.sites[{sidx}] id/label 누락")
+                        sp = str(st.get("part") or "")
+                        if sp not in valid_parts:
+                            errs.append(f"{lid}: scene '{sid}' 에 없는 staging.site.part '{sp}'")
+                stages = staging.get("stages")
+                if not isinstance(stages, list) or not stages:
+                    errs.append(f"{lid}: staging.stages 가 비어 있음")
+                else:
+                    for stidx, sg in enumerate(stages):
+                        if not isinstance(sg, dict):
+                            errs.append(f"{lid}: staging.stages[{stidx}] 는 매핑이어야 함")
+                            continue
+                        if not str(sg.get("id") or "").strip() or not str(sg.get("label") or "").strip():
+                            errs.append(f"{lid}: staging.stages[{stidx}] id/label 누락")
+                        for sk in ("invade_parts", "thrombus_parts", "node_parts", "met_parts"):
+                            for xp in sg.get(sk) or []:
+                                if str(xp) not in valid_parts:
+                                    errs.append(f"{lid}: scene '{sid}' 에 없는 staging.stages[{stidx}].{sk} '{xp}'")
+
         for cid in [str(x) for x in item.get("concepts") or []]:
             if cid not in concepts:
                 errs.append(f"{lid}: 존재하지 않는 concept '{cid}'")
@@ -213,7 +246,8 @@ def _part_label_map(sc: dict[str, Any]) -> dict[str, str]:
     out: dict[str, str] = {}
     for n in sc.get("names", []):
         if len(n) >= 3:
-            out[n[2]] = n[0] or n[1] or n[2]
+            ko, en, pid = str(n[0] or ""), str(n[1] or ""), str(n[2])
+            out[pid] = f"{en} ({ko})" if (en and ko and en != ko) else (en or ko or pid)
     return out
 
 
@@ -344,6 +378,54 @@ def _normalize_surgical(item: dict[str, Any], marker_obj: dict[str, Any]) -> dic
     return out
 
 
+def _normalize_staging(
+    item: dict[str, Any],
+    marker_obj: dict[str, Any],
+    labels: dict[str, str],
+) -> dict[str, Any] | None:
+    raw = item.get("staging")
+    if not isinstance(raw, dict):
+        return None
+    norm_sites: list[dict[str, Any]] = []
+    for st in raw.get("sites") or []:
+        part = str(st.get("part") or marker_obj["part"])
+        s_obj: dict[str, Any] = {
+            "id": str(st.get("id") or ""),
+            "label": str(st.get("label") or ""),
+            "en": str(st.get("en") or ""),
+            "part": part,
+            "partLabel": labels.get(part, part),
+            "rel": _float_list(st.get("rel"), marker_obj["rel"], 3),
+        }
+        if st.get("surgical_note"):
+            s_obj["surgical_note"] = str(st["surgical_note"])
+        norm_sites.append(s_obj)
+
+    norm_stages: list[dict[str, Any]] = []
+    for sg in raw.get("stages") or []:
+        g_obj: dict[str, Any] = {
+            "id": str(sg.get("id") or ""),
+            "label": str(sg.get("label") or ""),
+            "tnm": str(sg.get("tnm") or ""),
+            "summary": str(sg.get("summary") or ""),
+            "radius_scale": float(sg.get("radius_scale") if sg.get("radius_scale") is not None else 1.0),
+        }
+        for pkey, lkey in (
+            ("invade_parts", "invadeLabels"),
+            ("thrombus_parts", "thrombusLabels"),
+            ("node_parts", "nodeLabels"),
+            ("met_parts", "metLabels"),
+        ):
+            plist = [str(p) for p in sg.get(pkey) or []]
+            g_obj[pkey] = plist
+            g_obj[lkey] = [labels.get(p, p) for p in plist]
+        if sg.get("surgical_note"):
+            g_obj["surgical_note"] = str(sg["surgical_note"])
+        norm_stages.append(g_obj)
+
+    return {"sites": norm_sites, "stages": norm_stages}
+
+
 def build_bundle(
     lesions: list[dict[str, Any]] | None = None,
     atlas_data: dict[str, Any] | None = None,
@@ -452,6 +534,7 @@ def build_bundle(
             "marker": marker_obj,
             "model3d": _normalize_model3d(item, marker_obj),
             "surgical": _normalize_surgical(item, marker_obj),
+            "staging": _normalize_staging(item, marker_obj, labels),
             "summary": str(item["summary"]),
             "keySigns": [str(x) for x in item.get("key_signs") or []],
             "concepts": [{"id": cid, "title": str(concepts[cid].get("title") or cid)} for cid in cids],
@@ -519,12 +602,21 @@ def selftest() -> int:
             "marker": {"part": "scaphoid", "rel": [0, 0.5, 0], "kind": "fracture"},
             "model3d": {"type": "fracture_split", "part": "scaphoid", "rel": [0, 0.5, 0], "displacement": [0.16, 0.04, 0.08]},
             "surgical": {"kind": "pin_fixation", "label": "무두 나사 고정", "part": "scaphoid", "axes": [[0.35, 0.85, 0.2]]},
+            "staging": {
+                "sites": [{"id": "waist", "label": "허리", "en": "Waist", "part": "scaphoid", "rel": [0, 0.5, 0]}],
+                "stages": [{
+                    "id": "s1", "label": "Stage I", "tnm": "T1N0M0", "summary": "국한", "radius_scale": 1.0,
+                    "invade_parts": ["radial-artery"], "thrombus_parts": [], "node_parts": [], "met_parts": [],
+                }],
+            },
             "summary": "요약",
             "concepts": ["cn.ortho.scaphoid.test"], "imaging": ["imaging-2026-9991"],
         }]
         bundle, errs = build_bundle(good, atlas, concepts, imaging, docs_root=docs)
         assert not errs, errs
         assert len(bundle["lesions"]) == 1
+        assert bundle["lesions"][0]["partLabels"][0] == "Scaphoid (손배뼈)"
+        assert bundle["lesions"][0]["staging"]["stages"][0]["invadeLabels"][0] == "Radial artery (노동맥)"
         assert bundle["lesions"][0]["model3d"]["type"] == "fracture_split"
         assert bundle["lesions"][0]["surgical"]["kind"] == "pin_fixation"
         assert bundle["lesions"][0]["media"][1]["findings"] == "주상골 골절"
@@ -536,6 +628,9 @@ def selftest() -> int:
         bad2 = [dict(good[0], model3d={"type": "bad_type"})]
         _, errs3 = build_bundle(bad2, atlas, concepts, imaging, docs_root=docs)
         assert errs3 and "model3d.type" in errs3[0], errs3
+        bad3 = [dict(good[0], staging={"sites": [{"id": "s", "label": "S", "part": "missing-part"}], "stages": [{"id": "g", "label": "I"}]})]
+        _, errs4 = build_bundle(bad3, atlas, concepts, imaging, docs_root=docs)
+        assert errs4 and "missing-part" in errs4[0], errs4
     print("[ OK ] export_atlas_lesions selftest")
     return 0
 
