@@ -10,7 +10,7 @@
    경로는 전부 상대경로라 GitHub Pages(/my-github-test/)와 Cloudflare Pages(/) 어디서든 같다. */
 "use strict";
 
-const VERSION = "medkos-v62";   // 올리면 index.html 의 ?v= 도 같은 번호로(test_sync_key 가 본다)
+const VERSION = "medkos-v63";   // 올리면 index.html 의 ?v= 도 같은 번호로(test_sync_key 가 본다)
 const DATA_TIMEOUT_MS = 8000;   // 이 시간 안에 네트워크 응답이 없으면 캐시로 먼저 보여 준다
 const SHELL = [
   "./", "./index.html", "./style.css", "./theme.js", "./app.js", "./ink.js", "./learn.js", "./synckey.js", "./pwa.js", "./manifest.webmanifest",
@@ -72,7 +72,7 @@ async function cacheFirst(req) {
   const hit = await cache.match(req);
   if (hit) return hit;
   const res = await fetch(req);
-  if (res && res.ok) cache.put(req, res.clone());
+  if (res && res.ok && res.status === 200) cache.put(req, res.clone());
   return res;
 }
 
@@ -104,6 +104,7 @@ async function networkFirstData(req) {
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
+  if (req.headers.has("range")) return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.includes("/api/")) return;              // 오답 동기화 API — 캐시 금지

@@ -63,6 +63,22 @@ lesions:
         - "도수 견인·과굴곡으로 후방 전위 및 각형성 정복"
         - "요골측/교차 K-강선 2개를 원위 골편에서 근위 피질까지 고정"
         - "고정 후 요골동맥 맥박·정중/척골신경 기능 재확인"
+    blender:
+      glb: "assets/atlas3d/blender/supracondylar-crpp.glb"
+      video: "assets/atlas3d/blender/supracondylar-crpp.mp4"
+      poster: "assets/atlas3d/blender/supracondylar-crpp-poster.png"
+      label: "Blender 리얼 다층 절개 · 교차 K-강선 고정 (CRPP)"
+      note: "실제 팔꿈치 해부 메쉬 위에 피부→피하지방→근막→근육 Shape Key 절개·견인·신경혈관 루프·골절 정복·K-강선 고정까지 연속 재현한 파일럿 에셋입니다."
+      duration: 9.0
+      stages:
+        - t: 0.18
+          label: "1. 피부 절개"
+        - t: 0.44
+          label: "2. 지방·근막·근육 견인"
+        - t: 0.68
+          label: "3. 신경·혈관 보호"
+        - t: 0.94
+          label: "4. 정복 · K-강선 고정"
     summary: "팔꿈치를 펴고 손을 짚어 넘어질 때 위팔뼈 먼쪽 과상부(supracondylar)가 꺾이며 뒤로 전위됩니다. 앞쪽을 지나는 위팔동맥·정중신경(앞뼈사이신경) 손상 평가가 필수입니다."
     key_signs:
       - "팔꿈치 측면 X선에서 앞위팔선(anterior humeral line)이 작은머리(capitellum)를 지나지 못함"
