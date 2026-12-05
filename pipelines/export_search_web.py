@@ -49,13 +49,13 @@ def build_record(d: Doc) -> dict:
     else:
         body = d.body
     clean = _strip_md(body)
-    unit = ""
+    subtopic = m.get("subtopic") or m.get("title") or ""
     return {
         "id": d.id,
         "type": d.type,
-        "unit": unit,
+        "unit": "",
         "topic": m.get("topic", "") or "",
-        "subtopic": m.get("subtopic", "") or "",
+        "subtopic": subtopic,
         "tags": [str(t) for t in (m.get("tags", []) or [])],
         "source": m.get("source", "") or "",
         "confidence": m.get("confidence", "") or "",
@@ -63,9 +63,8 @@ def build_record(d: Doc) -> dict:
         "path": d.path.relative_to(ROOT).as_posix(),   # Windows 에서도 슬래시 — 검색 결과의 GitHub 링크가 이 경로로 만들어진다
         "snippet": clean[:SNIPPET_LEN],
         # 검색 대상 텍스트(제목+주제+태그+본문). 소문자는 브라우저에서 처리.
-        # 검색어로도 걸리게 unit 을 넣는다 — "2회차"·"등"으로 그 회차 자료를 모을 수 있다.
         "text": " ".join(filter(None, [
-            m.get("topic", ""), m.get("subtopic", ""), unit,
+            m.get("topic", ""), subtopic, m.get("condition", ""),
             " ".join(str(t) for t in (m.get("tags", []) or [])),
             m.get("source", ""), clean,
         ])),

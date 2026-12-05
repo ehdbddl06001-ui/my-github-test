@@ -1,20 +1,13 @@
-// 새 자료 화면 — window.MEDKOS_INDEX(search-index.js)를 만든 날짜순으로 보여준다.
-// 별도 번들을 만들지 않는 이유: 검색 색인이 이미 content/ 전체를 date 내림차순으로
-// 담고 있어, 새 파이프라인을 붙이면 같은 사실이 두 곳에 생겨 어긋난다.
+// 새 자료 화면 — window.MEDKOS_INDEX(search-index.js)를 만든 날짜순으로 보여주고 앱 내 항목으로 바로 연결한다.
 (function () {
   "use strict";
   var DATA = window.MEDKOS_INDEX || {};
   var DOCS = (DATA.docs || []).filter(function (d) { return d.date; });
   var SEEN_KEY = "medkos_whatsnew_seen";   // 마지막으로 "여기까지 봤음" 누른 날짜
-  var unitSel = "";                        // 회차 배지로 좁힌 상태("6회차")
 
   var TYPE_LABEL = {
-    kmle: "KMLE", usmle: "USMLE", paper: "논문",
+    kmle: "KMLE", usmle: "USMLE", paper: "논문", concept: "정리본",
     ailab: "AI랩", basic: "기초의학", disease: "질환", drug: "약물", imaging: "영상"
-  };
-  var TYPE_HREF = {
-    kmle: "index.html", usmle: "index.html",
-    paper: "papers.html", ailab: "ailab.html", imaging: "index.html"
   };
   var REPO = DATA.repo || "";
   var BRANCH = DATA.branch || "main";
@@ -22,7 +15,7 @@
   function $(id) { return document.getElementById(id); }
   function esc(s) {
     return String(s == null ? "" : s)
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
   function kstToday() {
     return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul" }).format(new Date());
@@ -37,8 +30,16 @@
     try { localStorage.setItem(SEEN_KEY, v); } catch (e) { /* 무시 */ }
   }
   function ghUrl(path) {
-    if (!REPO) return "";
+    if (!REPO || !path) return "";
     return "https://github.com/" + REPO + "/blob/" + BRANCH + "/" + path;
+  }
+  function openHref(d) {
+    var id = encodeURIComponent(d.id);
+    if (d.type === "kmle" || d.type === "usmle" || d.type === "imaging") return "index.html?q=" + id;
+    if (d.type === "concept") return "index.html?concept=" + id;
+    if (d.type === "paper") return "papers.html?id=" + id;
+    if (d.type === "ailab") return "ailab.html#card-" + id;
+    return "search.html";
   }
   function weekday(iso) {
     var d = new Date(iso + "T00:00:00+09:00");
@@ -70,11 +71,8 @@
     return DOCS.filter(function (d) {
       if (t !== "__ALL__" && d.type !== t) return false;
       if (range > 0 && daysAgo(d.date) > range) return false;
-      // 회차 배지 필터는 정확일치다 — 부분일치면 '1회차'가 '11회차'까지 끌고 온다.
-      if (unitSel && (d.unit || "").split(" · ")[0] !== unitSel) return false;
       if (q) {
-        var hay = (d.subtopic + " " + d.topic + " " + (d.unit || "") + " "
-                   + (d.tags || []).join(" ") + " " + d.id).toLowerCase();
+        var hay = (d.subtopic + " " + d.topic + " " + (d.tags || []).join(" ") + " " + d.id).toLowerCase();
         if (hay.indexOf(q) < 0) return false;
       }
       return true;
@@ -82,15 +80,10 @@
   }
 
   function card(d) {
-    var href = TYPE_HREF[d.type] || "search.html";
+    var href = openHref(d);
     var gh = ghUrl(d.path);
-    // 날짜순으로 늘어놓으면 해부 자료는 소속을 잃는다 → '2회차 · 등'을 제목 앞에.
-    var unit = d.unit
-      ? '<button class="wn-unit" data-unit="' + esc(d.unit.split(" · ")[0]) + '"'
-        + ' title="이 회차만 보기">' + esc(d.unit) + "</button>" : "";
     return '<li class="wn-item' + (isNew(d) ? " is-new" : "") + '">' +
       '<span class="wn-type wn-' + esc(d.type) + '">' + esc(TYPE_LABEL[d.type] || d.type) + "</span>" +
-      unit +
       '<span class="wn-title">' + esc(d.subtopic || d.topic || d.id) + "</span>" +
       (d.topic && d.subtopic ? '<span class="wn-topic">' + esc(d.topic) + "</span>" : "") +
       '<span class="wn-links">' +
@@ -117,17 +110,7 @@
         "</h3><ul class=\"wn-list\">" + items.map(card).join("") + "</ul></div>";
     }).join("");
     $("timeline").innerHTML = html || '<div class="card muted">조건에 맞는 자료가 없습니다.</div>';
-    $("count").innerHTML = esc(rows.length + "건 · " + order.length + "일")
-      + (unitSel ? ' <button class="wn-unit wn-unitclear" title="회차 필터 해제">'
-                   + esc(unitSel) + " ✕</button>" : "");
-    var clear = $("count").querySelector(".wn-unitclear");
-    if (clear) clear.addEventListener("click", function () { unitSel = ""; render(); });
-    Array.prototype.forEach.call($("timeline").querySelectorAll(".wn-unit"), function (b) {
-      b.addEventListener("click", function () {
-        unitSel = b.getAttribute("data-unit");
-        render();
-      });
-    });
+    $("count").textContent = rows.length + "건 · " + order.length + "일";
 
     var newTotal = DOCS.filter(isNew).length;
     var badge = $("newBadge");
@@ -147,7 +130,7 @@
     });
     $("q").addEventListener("input", render);
     $("markSeen").addEventListener("click", function () {
-      setSeen(DOCS[0].date);   // 가장 최근 자료 날짜까지 확인한 것으로 기록
+      setSeen(DOCS[0].date);
       render();
     });
     var s = seenDate();

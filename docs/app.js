@@ -759,6 +759,7 @@ function startQuiz() {
   }
   pos = 0; correctCnt = 0; sessionWrong = []; answers = [];
   hide($("setup")); hide($("result")); hide($("wrongbook"));
+  if ($("analytics")) hide($("analytics"));
   show($("quiz"));
   renderQuestion();
   saveProgress();
@@ -799,7 +800,10 @@ function renderQuestion() {
   $("vignette").classList.toggle("hidden", !(q.vignette || "").trim());
   $("clindata").innerHTML = figureHtml(q) + dataBox(q);
   $("clindata").querySelectorAll("img[data-zoom]").forEach((img) => {
-    img.onclick = () => openZoom(img.getAttribute("src"), img.getAttribute("alt"));
+    img.onclick = () => openZoom(img.getAttribute("src"), img.getAttribute("alt"), {
+      modality: q.modality || "",
+      caption: (q.figureImg && q.figureImg.caption) || "",
+    });
   });
   $("question").textContent = (q.question || "").trim() ? "Q. " + q.question.trim() : "";
   $("question").classList.toggle("hidden", !(q.question || "").trim());
@@ -870,6 +874,22 @@ function attributionHtml(q) {
   return `<div class="src">영상 출처: ${body}${link}${a.asset_id ? ` · <span class="muted">${escapeHtml(a.asset_id)}</span>` : ""}</div>`;
 }
 
+function atlasLinksHtml(q) {
+  const A = typeof ATLAS3D_LESIONS === "object" && ATLAS3D_LESIONS ? ATLAS3D_LESIONS : null;
+  if (!A || !q) return "";
+  const seen = new Set();
+  const list = [];
+  const push = (arr) => (arr || []).forEach((x) => {
+    if (x && x.id && !seen.has(x.id)) { seen.add(x.id); list.push(x); }
+  });
+  if (A.byQuestion && q.id) push(A.byQuestion[q.id]);
+  if (A.byConcept && q.objective) push(A.byConcept[q.objective]);
+  if (!list.length) return "";
+  return `<div class="atlas-links"><span class="k">🧊 3D 아틀라스 · 실제 병변</span>`
+    + list.map((x) => `<a class="pill" href="atlas3d.html#lesion=${encodeURIComponent(x.id)}" target="_blank" rel="noopener">${escapeHtml(x.title || x.id)}</a>`).join("")
+    + `</div>`;
+}
+
 function renderExplanation(q, chosenIdx, ok) {
   const el = $("explanation");
   const verdict = ok
@@ -900,8 +920,9 @@ function renderExplanation(q, chosenIdx, ok) {
     else if (typeof LEARN === "object") learnHtml = ok ? LEARN.flagRowHtml(q) : LEARN.wrongPanelHtml(q, chosenIdx);
   } catch (e) { learnHtml = ""; }             // 학습 흐름 오류가 해설 표시를 막지 않게
   // 변형은 해설이 먼저, 원래 문항·정리본은 그 뒤(오답 흐름 패널이 없다)
-  el.innerHTML = ok || q.isVariant ? verdict + bodyHtml + attributionHtml(q) + learnHtml
-                    : verdict + learnHtml + `<div class="expl-head">해설</div>` + bodyHtml + attributionHtml(q);
+  const atlasHtml = atlasLinksHtml(q);
+  el.innerHTML = ok || q.isVariant ? verdict + bodyHtml + attributionHtml(q) + atlasHtml + learnHtml
+                    : verdict + learnHtml + `<div class="expl-head">해설</div>` + bodyHtml + attributionHtml(q) + atlasHtml;
   el.classList.remove("hidden");
   try {
     if (q.isVariant) bindVariantFoot(el, q);
@@ -1251,7 +1272,11 @@ function applyZoom() {
   if (ZOOM.scale === 1) { ZOOM.x = 0; ZOOM.y = 0; }
   img.style.transform = `translate(${ZOOM.x}px, ${ZOOM.y}px) scale(${ZOOM.scale})`;
 }
-function openZoom(src, alt) {
+function openZoom(src, alt, opts) {
+  if (window.MedkosZoom && typeof window.MedkosZoom.open === "function") {
+    window.MedkosZoom.open(src, alt, opts);
+    return;
+  }
   const z = zoomEl();
   const img = z.querySelector("img");
   img.src = src; img.alt = alt || "";
@@ -1260,6 +1285,9 @@ function openZoom(src, alt) {
   document.body.classList.add("noscroll");
 }
 function closeZoom() {
+  if (window.MedkosZoom && typeof window.MedkosZoom.close === "function") {
+    window.MedkosZoom.close();
+  }
   const z = $("zoom");
   if (!z) return;
   hide(z);
@@ -1321,6 +1349,7 @@ function resumeQuiz() {
     if (a === deck[i].answer - 1) correctCnt++; else sessionWrong.push(deck[i]);
   });
   hide($("setup")); hide($("result")); hide($("wrongbook"));
+  if ($("analytics")) hide($("analytics"));
   show($("quiz"));
   renderQuestion();
 }
@@ -1355,7 +1384,7 @@ function openSingleQuestion(id) {
     if (!q) continue;
     if (!has(e)) { setSel([e]); onExamChange(); }
     deck = [q]; pos = 0; correctCnt = 0; sessionWrong = []; answers = [];
-    ["setup", "result", "wrongbook", "review"].forEach((s) => { if ($(s)) hide($(s)); });
+    ["setup", "result", "wrongbook", "review", "analytics"].forEach((s) => { if ($(s)) hide($(s)); });
     show($("quiz"));
     renderQuestion();
     window.scrollTo(0, 0);
@@ -1383,7 +1412,7 @@ function updateReviewBadge() {
   }
 }
 function renderReview(openConcept) {
-  ["setup", "quiz", "result", "wrongbook"].forEach((s) => hide($(s)));
+  ["setup", "quiz", "result", "wrongbook", "analytics"].forEach((s) => { if ($(s)) hide($(s)); });
   show($("review"));
   if (typeof LEARN !== "object") { $("rvList").textContent = "학습 흐름 스크립트를 불러오지 못했습니다."; return; }
   LEARN.renderReviewList($("rvList"), "all");
@@ -1395,9 +1424,53 @@ function renderReview(openConcept) {
   window.scrollTo(0, 0);
 }
 
+/* ---------- 학습·약점 분석 대시보드 ---------- */
+function matchSubjectOption(subj) {
+  const sel = $("subject");
+  if (!sel || !subj) return "";
+  const opts = [...sel.options].map((o) => o.value);
+  if (opts.includes(subj)) return subj;
+  const ko = typeof MEDKOS_ANALYTICS === "object" && MEDKOS_ANALYTICS.TOPIC_KO && MEDKOS_ANALYTICS.TOPIC_KO[subj];
+  if (ko && opts.includes(ko)) return ko;
+  return "";
+}
+function renderAnalytics() {
+  ["setup", "quiz", "result", "wrongbook", "review"].forEach((s) => { if ($(s)) hide($(s)); });
+  show($("analytics"));
+  const body = $("anBody");
+  if (!body) return;
+  if (typeof MEDKOS_ANALYTICS !== "object" || !MEDKOS_ANALYTICS.render) {
+    body.innerHTML = '<p class="muted">분석 모듈(analytics.js)을 불러오지 못했습니다.</p>';
+    return;
+  }
+  MEDKOS_ANALYTICS.render(body, {
+    weights: currentWeights(),
+    qmeta: kmleMeta(),
+    onPickSubject: (subj) => {
+      setSel(["kmle"]);
+      $("mode").value = "unsolved";
+      onExamChange();
+      let matched = matchSubjectOption(subj);
+      if (matched) $("subject").value = matched;
+      updateQList();
+      if (!currentList().length) {
+        $("mode").value = "all";
+        onModeChange();
+        matched = matchSubjectOption(subj);
+        if (matched) $("subject").value = matched;
+        updateQList();
+      }
+      if (currentList().length) startQuiz();
+      else { hide($("analytics")); show($("setup")); onModeChange(); }
+    },
+  });
+  window.scrollTo(0, 0);
+}
+
 /* ---------- 오답노트 화면 ---------- */
 function renderWrongbook() {
   hide($("setup")); hide($("quiz")); hide($("result"));
+  if ($("analytics")) hide($("analytics"));
   show($("wrongbook"));
   const map = deckWrong();
   const items = Object.values(map);
@@ -1661,7 +1734,7 @@ function applyQueryParams() {
   if (e && DECKS[e]) setSel([e]);
   const m = p.get("mode");
   if (m && [...$("mode").options].some((o) => o.value === m)) $("mode").value = m;
-  return { start: p.get("start") === "1", q: p.get("q") || "", concept: p.get("concept") || "", view: p.get("view") || "" };
+  return { start: p.get("start") === "1", q: p.get("q") || "", concept: p.get("concept") || "", view: p.get("view") || "", subject: p.get("subject") || "" };
 }
 
 /* ---------- 초기화 ---------- */
@@ -1693,6 +1766,10 @@ function init() {
   if ($("rangeFrom")) $("rangeFrom").onchange = onModeChange;
   if ($("rangeTo")) $("rangeTo").onchange = onModeChange;
   onExamChange();
+  if (qp.subject) {
+    const matched = matchSubjectOption(qp.subject);
+    if (matched) { $("subject").value = matched; updateQList(); }
+  }
 
   $("startBtn").onclick = startQuiz;
   $("resumeBtn").onclick = resumeQuiz;
@@ -1741,6 +1818,8 @@ function init() {
   document.addEventListener("visibilitychange", () => { if (!document.hidden && SYNC.available !== false) syncAll(true); });
   if ($("reviewOpenBtn")) $("reviewOpenBtn").onclick = () => renderReview();
   if ($("rvBackBtn")) $("rvBackBtn").onclick = () => { hide($("review")); show($("setup")); onModeChange(); updateReviewBadge(); };
+  if ($("analyticsOpenBtn")) $("analyticsOpenBtn").onclick = () => renderAnalytics();
+  if ($("anBackBtn")) $("anBackBtn").onclick = () => { hide($("analytics")); show($("setup")); onModeChange(); };
   updateReviewBadge();
   if ($("rvExportBtn")) $("rvExportBtn").onclick = () => LEARN.exportJson();
   if ($("rvImportFile")) $("rvImportFile").onchange = (ev) => {
@@ -1756,6 +1835,7 @@ function init() {
   if (qp.q) openSingleQuestion(qp.q);
   else if (qp.concept) renderReview(qp.concept);
   else if (qp.view === "wrong") renderWrongbook();      // 홈 화면 바로가기 「오답노트 필기」
+  else if (qp.view === "analytics") renderAnalytics();
   else if (qp.start) startQuiz();
 }
 

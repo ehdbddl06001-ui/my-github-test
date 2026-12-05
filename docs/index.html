@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 대화형 퀴즈 (KMLE · USMLE · 영상)</title>
-<script src="theme.js?v=57"></script>
-<link rel="stylesheet" href="style.css?v=57" />
+<script src="theme.js?v=59"></script>
+<link rel="stylesheet" href="style.css?v=59" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#f3f6fa" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -107,6 +107,7 @@
     <button id="resumeBtn" class="hidden">이어서 풀기</button>
     <button id="viewWrongBtn">오답노트 보기</button>
     <button id="reviewOpenBtn">개념 복습</button>
+    <button id="analyticsOpenBtn">📊 학습·약점 분석</button>
   </div>
   <p id="modeHint" class="muted"></p>
   <p id="trackStats" class="muted hidden"></p>
@@ -194,6 +195,15 @@
   <div id="rvList"></div>
 </section>
 
+<section id="analytics" class="card hidden">
+  <div class="row">
+    <h2 style="margin:0">📊 학습 · 약점 분석</h2>
+    <button id="anBackBtn">← 처음으로</button>
+  </div>
+  <p class="muted small">서버에 모인 첫 풀이 ∪ 이 기기의 학습 기록으로 실시간 계산합니다. 과목 옆 「풀기 →」를 누르면 해당 과목 미풀이 문항을 바로 시작합니다.</p>
+  <div id="anBody"></div>
+</section>
+
 <footer>
   <p class="muted">
     오답과 학습 기록은 이 기기의 브라우저 저장소에 먼저 쌓입니다. Cloudflare 에 배포된 주소에서는
@@ -212,12 +222,15 @@
 <script src="concepts.js"></script>
 <script src="related.js"></script>
 <script src="weights.js"></script>
+<script src="atlas3d-lesions.js"></script>
 <!-- 앱 코드는 ?v=<sw.js VERSION 번호> 로 부른다(2026-11-02) — GitHub Pages 는 파일마다 10분(max-age=600) 따로 캐시해서
      배포 직후 새 index.html 이 옛 app.js 와 만나 첫 화면이 멈췄다. app.js·learn.js·style.css 등을 고치면 sw.js VERSION 과 함께 올린다. -->
-<script src="synckey.js?v=57"></script>
-<script src="learn.js?v=57"></script>
-<script src="app.js?v=57"></script>
-<script src="ink.js?v=57"></script>
-<script src="pwa.js?v=57"></script>
+<script src="zoom.js?v=59"></script>
+<script src="analytics.js?v=59"></script>
+<script src="synckey.js?v=59"></script>
+<script src="learn.js?v=59"></script>
+<script src="app.js?v=59"></script>
+<script src="ink.js?v=59"></script>
+<script src="pwa.js?v=59"></script>
 </body>
 </html>
