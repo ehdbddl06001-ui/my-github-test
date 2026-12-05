@@ -413,8 +413,21 @@ details.alsoin[open] > summary { margin-bottom: 5px; color: var(--ink); font-wei
 .lp-surg-steps { margin: 4px 0 0; padding-left: 1.3em; font-size: .82rem; color: var(--ink); display: grid; gap: 2px; }
 .ls-surg-badge { font-size: .68rem; font-weight: 700; color: var(--ok); background: var(--ok-soft); border-radius: 4px; padding: 1px 5px; }
 .ls-stage-badge { font-size: .68rem; font-weight: 700; color: var(--tag); background: var(--tag-soft); border-radius: 4px; padding: 1px 5px; }
+.ls-blend-badge { font-size: .68rem; font-weight: 700; color: var(--drape-ink); background: var(--drape-soft); border-radius: 4px; padding: 1px 5px; }
 .ls-row[aria-pressed="true"] .ls-surg-badge,
-.ls-row[aria-pressed="true"] .ls-stage-badge { background: rgba(255, 255, 255, .22); color: var(--on-accent); }
+.ls-row[aria-pressed="true"] .ls-stage-badge,
+.ls-row[aria-pressed="true"] .ls-blend-badge { background: rgba(255, 255, 255, .22); color: var(--on-accent); }
+.blender-bar {
+  width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
+  padding: 7px 9px; background: var(--surface); border: 1.5px solid var(--drape); border-radius: 8px;
+}
+.blender-stages { display: flex; flex-wrap: wrap; gap: 4px; flex: 1 1 100%; }
+.lp-mtabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px; background: var(--panel); border: 1px solid var(--line); border-radius: 7px; }
+.lp-mtab { border: 0; background: transparent; border-radius: 5px; padding: 5px 8px; font-size: .79rem; font-weight: 600; color: var(--muted); cursor: pointer; }
+.lp-mtab:hover { color: var(--ink); background: var(--surface); }
+.lp-mtab[aria-selected="true"] { background: var(--drape); color: var(--on-accent); }
+.lp-bvid { display: block; width: 100%; max-height: 245px; background: #070c14; border-radius: 6px; object-fit: contain; }
+.lp-vsteps { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 
 /* ── 해부 엽·구역 + TNM 병기 3D 시뮬레이션 컨트롤 ── */
 .lp-stage-box {

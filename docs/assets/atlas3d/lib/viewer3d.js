@@ -201,6 +201,9 @@
     root.add(lesionGroup);
     var surgicalGroup = new THREE.Group();
     root.add(surgicalGroup);
+    var blenderGroup = new THREE.Group();
+    blenderGroup.visible = false;
+    scene.add(blenderGroup);
 
     var controls = new THREE.OrbitControls(camera, cv);
     controls.enableDamping = true;
@@ -214,6 +217,7 @@
     var S = {
       data: null, name: null, meshes: [], byId: {}, bySid: {}, classVis: {}, classOp: {},
       tint: {}, xray: true, clipSusp: false, dim: false, dimPref: true, glow: new Map(), force: new Set(), stageForce: new Set(), visSig: '', hl: new Set(), riskHl: new Set(), lesionMode: false, vividLesion: true, lesionMuscleFade: false, lesionSpec: null, stageSpec: null, allStages: null, stageIndex: 0, spreadPulses: [], surgicalSpec: null, lesionSeverity: 1, lesionModelOn: true, surgicalOn: false, surgicalStep: 4, markers: [], markerEls: new Map(), ghost: false, iso: null, hidden: new Set(), hideStack: [], wheel: 'zoom', sel: null, hover: null, labels: true, clip: null, slice: { axis: null, t: 0.5, flip: false, keepLesion: true }, turntable: false, turntableSpeed: 0.42,
+      blenderActive: false, blenderMixer: null, blenderDur: 9, blenderTime: 0, blenderPlaying: false, onBlenderTime: null, blenderEnv: null, blenderBox: null, blenderDir: [0.18, 0.14, 0.97],
       dirty: true, autoFit: true, tween: null, raf: 0, disposed: false, labelEls: new Map()
     };
     var clipPlane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
@@ -245,7 +249,7 @@
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       S.dirty = true;
-      if (S.autoFit && S.data && !S.tween) resetView(false);
+      if (S.autoFit && (S.data || S.blenderActive) && !S.tween) resetView(false);
     }
     var ro = window.ResizeObserver ? new ResizeObserver(resize) : null;
     if (ro) ro.observe(container); else window.addEventListener('resize', resize);
@@ -302,6 +306,7 @@
     }
 
     function clearScene() {
+      exitBlenderModel();
       clearMarkers();
       clearLesionModel(false);
       S.slice.axis = null;
@@ -597,6 +602,22 @@
     }
 
     function resetView(animate) {
+      if (S.blenderActive && S.blenderBox && !S.blenderBox.isEmpty()) {
+        var bc = new THREE.Vector3(), bsz = new THREE.Vector3();
+        S.blenderBox.getCenter(bc); S.blenderBox.getSize(bsz);
+        var br = Math.max(bsz.length() / 2, 10);
+        var bdir = new THREE.Vector3().fromArray(S.blenderDir || [0.18, 0.14, 0.97]).normalize();
+        camera.near = Math.max(br / 200, 0.1); camera.far = br * 40 + 2000; camera.updateProjectionMatrix();
+        S.autoFit = true;
+        if (animate) { fly(bc, fitDist(br * 0.85), bdir); return; }
+        S.tween = null;
+        controls.target.copy(bc);
+        camera.position.copy(bc).add(bdir.multiplyScalar(fitDist(br * 0.85)));
+        camera.up.set(0, 1, 0);
+        controls.update();
+        S.dirty = true;
+        return;
+      }
       if (!S.data) return;
       var vis = new Set(S.meshes.filter(function (m) { return m.visible; }));
       if (!vis.size) vis = new Set(S.meshes);
@@ -2509,7 +2530,7 @@
     function placeLabels() {
       var w = cv.clientWidth, h = cv.clientHeight;
       S.labelEls.forEach(function (el, m) {
-        if (!S.labels || !m.visible) { el.style.display = 'none'; return; }
+        if (S.blenderActive || !S.labels || !m.visible) { el.style.display = 'none'; return; }
         m.geometry.boundingSphere.center && v3.copy(m.geometry.boundingSphere.center);
         v3.project(camera);
         if (v3.z > 1 || v3.z < -1) { el.style.display = 'none'; return; }
@@ -2518,11 +2539,156 @@
         el.style.top = ((1 - v3.y) / 2 * h) + 'px';
       });
       S.markerEls.forEach(function (entry) {
+        if (S.blenderActive) { entry.el.style.display = 'none'; return; }
         v3.copy(entry.pos).project(camera);
         if (v3.z > 1 || v3.z < -1) { entry.el.style.display = 'none'; return; }
         entry.el.style.display = 'inline-flex';
         entry.el.style.left = ((v3.x + 1) / 2 * w) + 'px';
         entry.el.style.top = ((1 - v3.y) / 2 * h) + 'px';
+      });
+    }
+
+    // ── Blender glTF 리얼 수술 3D (Direction A) ─────────────────
+    function ensureBlenderEnv() {
+      if (S.blenderEnv || !THREE.PMREMGenerator) return S.blenderEnv;
+      try {
+        var pmrem = new THREE.PMREMGenerator(renderer);
+        var es = new THREE.Scene();
+        es.background = new THREE.Color(0x8899aa);
+        var mTop = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.BackSide });
+        var mKey = new THREE.MeshBasicMaterial({ color: 0xfff8e8 });
+        var mFill = new THREE.MeshBasicMaterial({ color: 0xcbe3ff });
+        var room = new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20), mTop);
+        var p1 = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), mKey);
+        p1.position.set(0, 8, 2); p1.rotation.x = Math.PI / 2;
+        var p2 = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), mFill);
+        p2.position.set(-8, 1, 4); p2.rotation.y = Math.PI / 2;
+        es.add(room); es.add(p1); es.add(p2);
+        var rt = pmrem.fromScene(es, 0.04);
+        mTop.dispose(); mKey.dispose(); mFill.dispose();
+        room.geometry.dispose(); p1.geometry.dispose(); p2.geometry.dispose();
+        pmrem.dispose();
+        S.blenderEnv = rt;
+      } catch (err) { S.blenderEnv = null; }
+      return S.blenderEnv;
+    }
+
+    function disposeBlenderScene() {
+      if (S.blenderMixer) {
+        S.blenderMixer.stopAllAction();
+        S.blenderMixer = null;
+      }
+      S.blenderPlaying = false;
+      S.onBlenderTime = null;
+      S.blenderBox = null;
+      blenderGroup.traverse(function (o) {
+        if (o.isMesh) {
+          if (o.geometry) o.geometry.dispose();
+          var ms = Array.isArray(o.material) ? o.material : [o.material];
+          ms.forEach(function (mt) {
+            if (!mt) return;
+            ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap'].forEach(function (k) {
+              if (mt[k] && mt[k].dispose) mt[k].dispose();
+            });
+            mt.dispose();
+          });
+        }
+      });
+      while (blenderGroup.children.length) blenderGroup.remove(blenderGroup.children[0]);
+    }
+
+    function exitBlenderModel() {
+      disposeBlenderScene();
+      blenderGroup.visible = false;
+      if (S.blenderActive) {
+        S.blenderActive = false;
+        scene.environment = null;
+        root.visible = true;
+        refresh();
+        if (S.data) resetView(false);
+      }
+    }
+
+    function applyBlenderTimeNorm(norm01) {
+      if (!S.blenderMixer || !S.blenderActive) return 0;
+      var u = Math.max(0, Math.min(1, +norm01 || 0));
+      S.blenderTime = u;
+      var dur = Math.max(0.05, S.blenderDur || 9);
+      var tSec = u * Math.max(0.01, dur - 0.002);
+      S.blenderMixer.setTime(tSec);
+      S.blenderMixer.update(0);
+      S.dirty = true;
+      return u;
+    }
+
+    function loadBlenderModel(url, opts) {
+      opts = opts || {};
+      if (!THREE.GLTFLoader) return Promise.reject(new Error('GLTFLoader missing'));
+      return new Promise(function (resolve, reject) {
+        var loader = new THREE.GLTFLoader();
+        loader.load(url, function (gltf) {
+          disposeBlenderScene();
+          var model = gltf.scene || (gltf.scenes && gltf.scenes[0]);
+          if (!model) { reject(new Error('Empty glTF scene')); return; }
+          model.traverse(function (o) {
+            if (o.isMesh && o.material) {
+              var ms = Array.isArray(o.material) ? o.material : [o.material];
+              ms.forEach(function (mt) {
+                mt.side = THREE.DoubleSide;
+                if (mt.envMapIntensity != null) mt.envMapIntensity = 1.15;
+                mt.needsUpdate = true;
+              });
+            }
+          });
+          var wrap = new THREE.Group();
+          wrap.add(model);
+          blenderGroup.add(wrap);
+          wrap.updateMatrixWorld(true);
+          var rawBox = new THREE.Box3().setFromObject(wrap);
+          var rawCtr = new THREE.Vector3(), rawSz = new THREE.Vector3();
+          rawBox.getCenter(rawCtr); rawBox.getSize(rawSz);
+          var rawR = Math.max(rawSz.length() / 2, 0.001);
+          var scaleF = 120 / rawR;
+          wrap.scale.setScalar(scaleF);
+          wrap.position.copy(rawCtr).multiplyScalar(-scaleF);
+          blenderGroup.updateMatrixWorld(true);
+          S.blenderBox = new THREE.Box3().setFromObject(blenderGroup);
+          S.blenderDir = Array.isArray(opts.dir) ? opts.dir : [0.18, 0.14, 0.97];
+          var clips = gltf.animations || [];
+          var dur = clips.reduce(function (mx, c) { return Math.max(mx, c.duration || 0); }, 0) || opts.duration || 9.0;
+          S.blenderDur = dur;
+          if (clips.length) {
+            S.blenderMixer = new THREE.AnimationMixer(model);
+            clips.forEach(function (clip) {
+              var act = S.blenderMixer.clipAction(clip);
+              act.clampWhenFinished = true;
+              if (THREE.LoopRepeat != null) act.setLoop(THREE.LoopRepeat, Infinity);
+              act.play();
+            });
+          }
+          S.blenderActive = true;
+          S.onBlenderTime = typeof opts.onTime === 'function' ? opts.onTime : null;
+          root.visible = false;
+          blenderGroup.visible = true;
+          var envRT = ensureBlenderEnv();
+          if (envRT) scene.environment = envRT.texture;
+          applyBlenderTimeNorm(opts.initialTime != null ? opts.initialTime : 0.25);
+          S.blenderPlaying = opts.autoplay !== false;
+          bestJob++;
+          S.turntable = false;
+          resetView(true);
+          resolve({
+            duration: dur,
+            clips: clips.length,
+            morphMeshes: (function () {
+              var n = 0;
+              model.traverse(function (o) { if (o.isMesh && o.morphTargetInfluences && o.morphTargetInfluences.length) n++; });
+              return n;
+            })()
+          });
+        }, undefined, function (err) {
+          reject(err || new Error('glTF load failed'));
+        });
       });
     }
 
@@ -2553,8 +2719,13 @@
         S.dirty = true;
       }
       if (controls.update()) S.dirty = true;
-      if (S.hl.size || S.riskHl.size) refresh();
-      if (S.spreadPulses.length) {
+      if (S.blenderActive && S.blenderMixer && S.blenderPlaying) {
+        var nextBT = (S.blenderTime + dt / Math.max(0.5, S.blenderDur || 9)) % 1;
+        applyBlenderTimeNorm(nextBT);
+        if (S.onBlenderTime) { try { S.onBlenderTime(nextBT); } catch (err) {} }
+      }
+      if (!S.blenderActive && (S.hl.size || S.riskHl.size)) refresh();
+      if (!S.blenderActive && S.spreadPulses.length) {
         var ptS = nowT / 1000;
         for (var pi = 0; pi < S.spreadPulses.length; pi++) {
           var spP = S.spreadPulses[pi];
@@ -2755,6 +2926,12 @@
         bestJob++;
         S.autoFit = false;
         if (preset === 'close') {
+          if (S.blenderActive && S.blenderBox && !S.blenderBox.isEmpty()) {
+            var bc0 = new THREE.Vector3(), bs0 = new THREE.Vector3();
+            S.blenderBox.getCenter(bc0); S.blenderBox.getSize(bs0);
+            fly(bc0, fitDist(Math.max(bs0.length() / 2, 10) * 0.72), null);
+            return true;
+          }
           var lm = S.lesionSpec && findPartMesh(S.lesionSpec.part);
           if (lm) {
             var lb = lm.geometry.boundingBox || (lm.geometry.computeBoundingBox(), lm.geometry.boundingBox);
@@ -2780,13 +2957,19 @@
         var curT = controls.target.clone();
         var curD = camera.position.distanceTo(curT);
         if (!curD || curD < 10) {
-          var vb = visBox(), vsz = new THREE.Vector3();
+          var vb = (S.blenderActive && S.blenderBox && !S.blenderBox.isEmpty()) ? S.blenderBox : visBox(), vsz = new THREE.Vector3();
           vb.getSize(vsz);
           curD = fitDist(Math.max(vsz.length() / 2, 20));
         }
         fly(curT, curD, new THREE.Vector3().fromArray(dArr));
         return true;
       },
+      loadBlenderModel: loadBlenderModel,
+      setBlenderTime: function (norm01) { return applyBlenderTimeNorm(norm01); },
+      setBlenderPlaying: function (on) { S.blenderPlaying = !!on; S.dirty = true; },
+      isBlenderPlaying: function () { return !!S.blenderPlaying; },
+      isBlenderActive: function () { return !!S.blenderActive; },
+      exitBlenderModel: exitBlenderModel,
       clearLesionModel: function () {
         clearLesionModel(false);
         refresh();
@@ -2930,6 +3113,9 @@
         cv.removeEventListener('wheel', onWheel);
         cv.removeEventListener('keydown', onKey);
         clearScene();
+        disposeBlenderScene();
+        if (S.blenderEnv && S.blenderEnv.dispose) S.blenderEnv.dispose();
+        blenderGroup.removeFromParent && blenderGroup.removeFromParent();
         disposeGroup(sliceFrame);
         root.remove(sliceFrame);
         if (TEX && TEX.dispose) TEX.dispose();

@@ -185,6 +185,16 @@ def validate_lesions(
                 if spart and spart not in valid_parts:
                     errs.append(f"{lid}: scene '{sid}' 에 없는 surgical.part '{spart}'")
 
+        bl = item.get("blender")
+        if bl is not None:
+            if not isinstance(bl, dict):
+                errs.append(f"{lid}: blender 는 매핑이어야 함")
+            else:
+                for bk in ("glb", "video", "poster"):
+                    bp = str(bl.get(bk) or "").strip()
+                    if bp and not (docs_root / bp).exists():
+                        errs.append(f"{lid}: blender.{bk} 파일 없음: {bp}")
+
         staging = item.get("staging")
         if staging is not None:
             if not isinstance(staging, dict):
@@ -378,6 +388,25 @@ def _normalize_surgical(item: dict[str, Any], marker_obj: dict[str, Any]) -> dic
     return out
 
 
+def _normalize_blender(item: dict[str, Any]) -> dict[str, Any] | None:
+    raw = item.get("blender")
+    if not isinstance(raw, dict):
+        return None
+    out: dict[str, Any] = {}
+    for k in ("glb", "video", "poster", "label", "note"):
+        if raw.get(k):
+            out[k] = str(raw[k])
+    if raw.get("duration") is not None:
+        out["duration"] = float(raw["duration"])
+    if isinstance(raw.get("stages"), list) and raw["stages"]:
+        out["stages"] = [
+            {"t": float(s.get("t") or 0.0), "label": str(s.get("label") or "")}
+            for s in raw["stages"]
+            if isinstance(s, dict)
+        ]
+    return out or None
+
+
 def _normalize_staging(
     item: dict[str, Any],
     marker_obj: dict[str, Any],
@@ -534,6 +563,7 @@ def build_bundle(
             "marker": marker_obj,
             "model3d": _normalize_model3d(item, marker_obj),
             "surgical": _normalize_surgical(item, marker_obj),
+            "blender": _normalize_blender(item),
             "staging": _normalize_staging(item, marker_obj, labels),
             "summary": str(item["summary"]),
             "keySigns": [str(x) for x in item.get("key_signs") or []],

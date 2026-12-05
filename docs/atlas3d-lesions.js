@@ -65,6 +65,7 @@ window.ATLAS3D_LESIONS = {
     ]
    },
    "surgical": null,
+   "blender": null,
    "staging": null,
    "summary": "위팔뼈 외과목(surgical neck)을 감싸고 도는 겨드랑신경(axillary nerve)과 뒤위팔휘돌이동맥이 어깨 앞쪽 탈구·외과목 골절 시 함께 손상됩니다.",
    "keySigns": [
@@ -177,6 +178,32 @@ window.ATLAS3D_LESIONS = {
      "고정 후 요골동맥 맥박·정중/척골신경 기능 재확인"
     ]
    },
+   "blender": {
+    "glb": "assets/atlas3d/blender/supracondylar-crpp.glb",
+    "video": "assets/atlas3d/blender/supracondylar-crpp.mp4",
+    "poster": "assets/atlas3d/blender/supracondylar-crpp-poster.png",
+    "label": "Blender 리얼 다층 절개 · 교차 K-강선 고정 (CRPP)",
+    "note": "실제 팔꿈치 해부 메쉬 위에 피부→피하지방→근막→근육 Shape Key 절개·견인·신경혈관 루프·골절 정복·K-강선 고정까지 연속 재현한 파일럿 에셋입니다.",
+    "duration": 9.0,
+    "stages": [
+     {
+      "t": 0.18,
+      "label": "1. 피부 절개"
+     },
+     {
+      "t": 0.44,
+      "label": "2. 지방·근막·근육 견인"
+     },
+     {
+      "t": 0.68,
+      "label": "3. 신경·혈관 보호"
+     },
+     {
+      "t": 0.94,
+      "label": "4. 정복 · K-강선 고정"
+     }
+    ]
+   },
    "staging": null,
    "summary": "팔꿈치를 펴고 손을 짚어 넘어질 때 위팔뼈 먼쪽 과상부(supracondylar)가 꺾이며 뒤로 전위됩니다. 앞쪽을 지나는 위팔동맥·정중신경(앞뼈사이신경) 손상 평가가 필수입니다.",
    "keySigns": [
@@ -261,6 +288,7 @@ window.ATLAS3D_LESIONS = {
     ]
    },
    "surgical": null,
+   "blender": null,
    "staging": null,
    "summary": "소아 전완부 골절은 각형성·전위 정도와 나이별 재형성 여력을 함께 보며, 도수 정복 후 장상지 석고 고정 시 구획증후군과 신경혈관 상태를 확인합니다.",
    "keySigns": [
@@ -359,6 +387,7 @@ window.ATLAS3D_LESIONS = {
     ]
    },
    "surgical": null,
+   "blender": null,
    "staging": null,
    "summary": "손을 짚고 넘어질 때 원위 노뼈 성장판(비대층, zone of hypertrophy)과 골간단을 가로질러 발생합니다. 2~3주 추적 X선에서 골막 가골(periosteal callus) 형성을 확인합니다.",
    "keySigns": [
@@ -516,6 +545,7 @@ window.ATLAS3D_LESIONS = {
     "style": "torus"
    },
    "surgical": null,
+   "blender": null,
    "staging": null,
    "summary": "소아의 유연하고 구멍이 많은 골간단 뼈가 축방향 압박력을 받아 피질골이 바깥으로 볼록하게 융기(buckle)되는 안정 골절로, 정복 없이 부목/단상지 고정으로 치유됩니다.",
    "keySigns": [
@@ -755,6 +785,7 @@ window.ATLAS3D_LESIONS = {
      "노동맥 등쪽 가지 혈류 보존 및 불유합 방지"
     ]
    },
+   "blender": null,
    "staging": null,
    "summary": "노동맥(radial artery)의 등쪽 가지가 먼쪽에서 역행성으로 혈류를 공급하므로 허리부(waist) 골절 시 몸쪽 골편의 무혈성 괴사(AVN)·불유합 위험이 높습니다. 첫 X선이 정상이어도 엄지 포함 부목 고정 후 10~14일 뒤 재촬영합니다.",
    "keySigns": [
@@ -896,6 +927,7 @@ window.ATLAS3D_LESIONS = {
     "translucentHost": true
    },
    "surgical": null,
+   "blender": null,
    "staging": null,
    "summary": "골단이 닫힌 젊은 성인의 장골 끝(골단–골간단, 특히 원위 노뼈·무릎 주변)에 편심성 골용해성 팽창 병변('비눗방울' 모양)이 생겨 가벼운 외상에도 병적 골절로 발견됩니다.",
    "keySigns": [
@@ -967,6 +999,7 @@ window.ATLAS3D_LESIONS = {
     "count": 7
    },
    "surgical": null,
+   "blender": null,
    "staging": null,
    "summary": "CPPD에서는 자뼈 먼쪽끝과 손목뼈 사이의 삼각섬유연골복합체(TFCC)에 선형 석회침착이 보이며, 류마티스 관절염은 MCP·PIP·손목관절을 대칭적으로 침범해 관절간격 협소·미란·아탈구를 만듭니다.",
    "keySigns": [
@@ -1118,6 +1151,7 @@ window.ATLAS3D_LESIONS = {
     ]
    },
    "surgical": null,
+   "blender": null,
    "staging": null,
    "summary": "다이빙 등 정수리 축방향 압박 시 뒤통수뼈 관절융기가 쐐기처럼 고리뼈(C1)의 외측덩이를 바깥으로 밀어 앞고리·뒤고리가 함께 부러집니다. 횡인대(transverse ligament) 파열 여부가 안정성을 가릅니다.",
    "keySigns": [
@@ -1255,6 +1289,7 @@ window.ATLAS3D_LESIONS = {
     ]
    },
    "surgical": null,
+   "blender": null,
    "staging": null,
    "summary": "고령 낙상에서 턱을 부딪쳐 과신전될 때 빈발하는 II형 치아돌기(odontoid) 기저부 골절은 혈류 공급이 취약해 불유합 위험이 크고 불안정합니다.",
    "keySigns": [
@@ -1404,6 +1439,7 @@ window.ATLAS3D_LESIONS = {
     ]
    },
    "surgical": null,
+   "blender": null,
    "staging": null,
    "summary": "소아 외상·인두염(Grisel) 뒤 고개가 한쪽으로 기울고 돌아가지 않을 때 C1-C2 회전 아탈구를 의심합니다. 고리뒤통수 해리는 견인(traction) 금기이며 엄격 고정 후 후두-경추 유합술이 필요합니다.",
    "keySigns": [
@@ -1643,6 +1679,7 @@ window.ATLAS3D_LESIONS = {
      "로드 연결 및 척주 정렬 복원 후 골이식 유합"
     ]
    },
+   "blender": null,
    "staging": null,
    "summary": "단단한 흉추와 유연한 요추가 만나는 흉요추 이행부(T11–L2)는 파열골절(burst fracture)과 압박골절이 가장 흔합니다. 뒤기둥(posterior column) 침범과 척추관 내 골편 돌출이 신경 손상을 결정합니다.",
    "keySigns": [
@@ -1773,6 +1810,7 @@ window.ATLAS3D_LESIONS = {
      "탈출된 수핵 조각 제거 후 신경근 자유 이동 확인"
     ]
    },
+   "blender": null,
    "staging": null,
    "summary": "뒤세로인대(PLL)가 가운데서 버티므로 후외측(posterolateral) 탈출이 가장 흔하며, L4–L5 탈출은 L5 신경근(엄지 발등 굽힘 약화), L5–S1 탈출은 S1 신경근(발목 반사 감소·발바닥 굽힘 약화)을 누릅니다.",
    "keySigns": [
@@ -1860,6 +1898,7 @@ window.ATLAS3D_LESIONS = {
     ]
    },
    "surgical": null,
+   "blender": null,
    "staging": null,
    "summary": "척추의 가쪽 휨(측만)과 축 회전이 동반되는 3차원 변형으로, 기립 전척추 X선에서 Cobb 각도가 45~50° 이상이거나 진행하면 수술적 교정·유합술 적응증이 됩니다.",
    "keySigns": [
@@ -1931,6 +1970,7 @@ window.ATLAS3D_LESIONS = {
     "count": 8
    },
    "surgical": null,
+   "blender": null,
    "staging": null,
    "summary": "만성 염증성 요통을 보이는 젊은 성인에서 X선이 정상이어도 엉치엉덩관절 반축상 STIR MRI의 연골하 골수 부종(활동성 염증)으로 조기 진단합니다.",
    "keySigns": [
@@ -2072,6 +2112,7 @@ window.ATLAS3D_LESIONS = {
      "이중극성(bipolar) 인공 골두 정복 및 관절 안정성 검증"
     ]
    },
+   "blender": null,
    "staging": null,
    "summary": "대퇴골두 혈류 대부분을 공급하는 안쪽넙다리휘돌이동맥(MFCA)의 관절주머니내 가지가 대퇴경부를 따라 올라가므로, 전위된 관절주머니내(골두하·경부) 골절은 불유합·무혈성 괴사 위험이 높아 고령에서 인공관절 치환술을 시행합니다.",
    "keySigns": [
@@ -2173,6 +2214,7 @@ window.ATLAS3D_LESIONS = {
     ]
    },
    "surgical": null,
+   "blender": null,
    "staging": null,
    "summary": "앉은 자세의 계기판 충돌 등으로 고관절이 뒤쪽으로 탈구되면 넙다리뼈 머리가 바로 뒤를 지나는 궁둥신경(sciatic nerve, 특히 온종아리신경 분지)을 압박·손상시킵니다.",
    "keySigns": [
@@ -2273,6 +2315,7 @@ window.ATLAS3D_LESIONS = {
      "단일 6.5/7.3 mm 유관나사 삽입(관절면 5 mm 이내 관통 금지)"
     ]
    },
+   "blender": null,
    "staging": null,
    "summary": "사춘기 성장 급증기·비만 청소년에서 대퇴경부 골간단이 앞위쪽으로 이동하고 대퇴골두 골단이 뒤아래쪽으로 미끄러집니다. 추가 전위와 무혈성 괴사를 막기 위해 정위치 나사 고정(in situ pinning)을 시행합니다.",
    "keySigns": [
@@ -2386,6 +2429,7 @@ window.ATLAS3D_LESIONS = {
     ]
    },
    "surgical": null,
+   "blender": null,
    "staging": null,
    "summary": "유아·아동이 트램펄린·미끄럼틀 등에서 비틀림 힘을 받은 뒤 다리를 딛지 못할 때 정강뼈 먼쪽/중간부 나선 골절이 흔합니다. 초기 X선에서 미세한 골절선만 보이기도 합니다.",
    "keySigns": [
@@ -2468,6 +2512,7 @@ window.ATLAS3D_LESIONS = {
     ]
    },
    "surgical": null,
+   "blender": null,
    "staging": null,
    "summary": "안구에 가해진 둔상으로 가장 얇은 안와 바닥(위턱뼈 윗벽)이 위턱굴로 꺼지며 아래곧은근 포착(상방 주시 복시)과 눈확아래신경 손상(동측 뺨·윗입술 감각저하)을 일으킵니다.",
    "keySigns": [
@@ -2550,6 +2595,7 @@ window.ATLAS3D_LESIONS = {
     ]
    },
    "surgical": null,
+   "blender": null,
    "staging": null,
    "summary": "뒤통수뼈 관절융기(occipital condyle) 및 목정맥구멍·혀밑신경관 주변 골절 시 혀인두·미주·더부·혀밑신경(Collet-Sicard/Vernet 증후군)이 마비되어 쉰 목소리·삼킴 곤란·혀 치우침이 생깁니다.",
    "keySigns": [
@@ -2660,6 +2706,7 @@ window.ATLAS3D_LESIONS = {
      "종괴 감압·절제 후 시각교차 하강 및 뇌척수액 누출 차단 재건"
     ]
    },
+   "blender": null,
    "staging": null,
    "summary": "안장(sella turcica)에서 위로 자란 뇌하수체 거대샘종·두개인두종이 바로 위를 가로지르는 시각교차(optic chiasm)의 교차 섬유(코쪽 망막 섬유)를 아래에서 눌러 양이측 반맹을 유발합니다.",
    "keySigns": [
@@ -2730,6 +2777,7 @@ window.ATLAS3D_LESIONS = {
     "style": "thrombus"
    },
    "surgical": null,
+   "blender": null,
    "staging": null,
    "summary": "중간대뇌동맥(MCA) 폐색은 반대측 얼굴·팔 위주 마비와 실어증(우성 반구), 관통동맥(열공)은 얼굴·팔·다리 균등 순수운동마비, 뒤대뇌동맥(PCA)은 황반보존 동측 반맹을 일으킵니다.",
    "keySigns": [
@@ -2869,6 +2917,7 @@ window.ATLAS3D_LESIONS = {
      "지혈 클립/전기소작 후 주변 FLAIR 침윤 경계(방사선+테모졸로미드 병행 대상) 확인"
     ]
    },
+   "blender": null,
    "staging": {
     "sites": [
      {
@@ -3165,6 +3214,7 @@ window.ATLAS3D_LESIONS = {
     "spotPart": "macula-macula-lutea"
    },
    "surgical": null,
+   "blender": null,
    "staging": null,
    "summary": "망막중심동맥폐쇄(CRAO)는 창백한 허혈 망막 속 앵두반점, 망막중심정맥폐쇄(CRVO)는 전 사분면 출혈('피와 천둥'), 유두부종은 시신경유두 경계 소실과 정맥 울혈을 보입니다.",
    "keySigns": [
@@ -3388,6 +3438,7 @@ window.ATLAS3D_LESIONS = {
     "translucentHost": true
    },
    "surgical": null,
+   "blender": null,
    "staging": null,
    "summary": "백내장 등 안구내 수술 뒤 발생하는 감염 안내염은 전방 아래쪽에 하얀 고름층(전방축농, hypopyon)과 유리체 혼탁을 보이며, 철 이물 잔류 시 안구 철침착증(siderosis)을 일으킵니다.",
    "keySigns": [
@@ -3485,6 +3536,7 @@ window.ATLAS3D_LESIONS = {
     "style": "wall_thickening"
    },
    "surgical": null,
+   "blender": null,
    "staging": null,
    "summary": "후두개염은 침 흘림과 상기도 폐색 위험으로 검사 전 수술실 기도 확보가 우선이고, 편도주위 농양은 목젖 편위와 개구장애, 왼쪽 성대마비는 대동맥활 밑을 도는 왼쪽 되돌이후두신경 압박을 감별해야 합니다.",
    "keySigns": [
@@ -3627,6 +3679,7 @@ window.ATLAS3D_LESIONS = {
      "가강 혈전 유도 및 내장·척수 관류(하반신 마비 예방) 확인"
     ]
    },
+   "blender": null,
    "staging": null,
    "summary": "가슴·등으로 찢어지는 통증 또는 감속 외상(대동맥 협부, aortic isthmus)에서 발생합니다. 내막판(intimal flap)이 참강과 가강을 나누며, 혈관확장제 전에 먼저 정맥 베타차단제(esmolol/labetalol)로 심박수와 수축력을 낮춥니다.",
    "keySigns": [
@@ -3719,6 +3772,7 @@ window.ATLAS3D_LESIONS = {
     "style": "thrombus"
    },
    "surgical": null,
+   "blender": null,
    "staging": null,
    "summary": "폐동맥 줄기 갈림부(saddle)와 양쪽 주폐동맥 내 조영 결손(혈전)이 보이며, 폐혈관 저항 급증으로 우심실 확장(RV/LV 비 > 1.0) 및 심실사이막 편평화가 동반되면 조기 위험도 분류 후 항응고·재관류를 결정합니다.",
    "keySigns": [
@@ -3857,6 +3911,7 @@ window.ATLAS3D_LESIONS = {
     "secondaryPart": "trunk-of-anterior-interventricular-branch-of-left-coronary-a"
    },
    "surgical": null,
+   "blender": null,
    "staging": null,
    "summary": "허혈성 경색은 심내막하(subendocardial)부터 관상동맥 영역을 따르는 반면, 심근염·루푸스 LGE는 심외막하(subepicardial)를 침범합니다. 외상 뒤 심장압전은 우심실 이완기 허탈을 보이며 초음파 유도 심낭천자가 치료입니다.",
    "keySigns": [
@@ -4002,6 +4057,7 @@ window.ATLAS3D_LESIONS = {
      "흉관 삽입 후 수봉배액병 연결(시간당 200 mL 이상 혈액 시 개흉술 고려)"
     ]
    },
+   "blender": null,
    "staging": null,
    "summary": "복부 둔상 뒤 왼쪽 가로막이 파열되면 위·대장이 왼쪽 흉강으로 탈출합니다. 흉부 둔상 혈기흉은 즉시 흉관삽관술, 기도 이물 흡인은 강직 기관지내시경 제거가 필요합니다.",
    "keySigns": [
@@ -4273,6 +4329,7 @@ window.ATLAS3D_LESIONS = {
      "폐문부(N1)·기관분기하/기관방 종격동(N2) 림프절 청소 및 동결절편 확인"
     ]
    },
+   "blender": null,
    "staging": {
     "sites": [
      {
@@ -4623,6 +4680,7 @@ window.ATLAS3D_LESIONS = {
      "절제강 티타늄 클립 표식 후 술후 전유방 방사선 치료 계획"
     ]
    },
+   "blender": null,
    "staging": {
     "sites": [
      {
@@ -5019,6 +5077,7 @@ window.ATLAS3D_LESIONS = {
      "ALND 시 긴가슴신경(long thoracic n.)·가슴등신경·겨드랑정맥 손상 회피"
     ]
    },
+   "blender": null,
    "staging": {
     "sites": [
      {
@@ -5321,6 +5380,7 @@ window.ATLAS3D_LESIONS = {
      "간바닥(cystic plate)에서 염증성 담낭 박리·회수"
     ]
    },
+   "blender": null,
    "staging": null,
    "summary": "담석이 담낭관을 막아 담낭 내압이 오르고 벽 부종(> 3~4 mm)·담낭주위 액체 저류·초음파 머피 징후가 나타납니다. 등급 I/II는 조기 복강경 담낭절제술이 표준입니다.",
    "keySigns": [
@@ -5422,6 +5482,7 @@ window.ATLAS3D_LESIONS = {
      "절제면 문맥지·담관 지혈 클립 결찰 및 담즙 누출 점검"
     ]
    },
+   "blender": null,
    "staging": {
     "sites": [
      {
@@ -5694,6 +5755,7 @@ window.ATLAS3D_LESIONS = {
      "국한성 게실 농양 동반 시 CT 유도 경피 배농(PCD) 후 1단계 절제"
     ]
    },
+   "blender": null,
    "staging": {
     "sites": [
      {
@@ -6026,6 +6088,7 @@ window.ATLAS3D_LESIONS = {
      "Stage III T3b: IVC 정맥절개 후 종양혈전 일괄 적출 및 4-0 프롤린 봉합"
     ]
    },
+   "blender": null,
    "staging": {
     "sites": [
      {
@@ -6400,6 +6463,7 @@ window.ATLAS3D_LESIONS = {
      "유치도뇨관 거치 후 방광조영술로 누출 없음 확인 뒤 발관"
     ]
    },
+   "blender": null,
    "staging": null,
    "summary": "충만한 방광 상태에서 하복부 둔상을 입으면 복막과 맞닿은 가장 약한 방광 천장(dome)이 찢어져 조영제·소변이 복강 내 장관 사이로 샙니다(복강내 파열 = 외과적 수술 봉합 필수).",
    "keySigns": [
@@ -6488,6 +6552,7 @@ window.ATLAS3D_LESIONS = {
      "자궁근층 다층 봉합으로 사강 제거 및 향후 임신 자궁파열 예방"
     ]
    },
+   "blender": null,
    "staging": null,
    "summary": "점막하·근층내 자궁근종은 T2 MRI에서 경계 분명한 저신호 종괴로 월경과다·빈혈을 유발하며, 완전포상기태는 초음파 '눈보라/포도송이' 소견과 극심한 hCG 상승, 난소 성숙낭성기형종은 털·피지·석회화를 동반합니다.",
    "keySigns": [
