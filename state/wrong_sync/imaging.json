@@ -958,8 +958,29 @@
    "date": "2026-12-05",
    "device": "pc-6cgqx4",
    "note": ""
+  },
+  "imaging-2026-0322": {
+   "id": "imaging-2026-0322",
+   "exam": "imaging",
+   "subject": "소아과",
+   "step": "",
+   "type": "소아청소년 — 자전거에서 떨어진 청소년의 손목 측면 X선",
+   "style": "kmle_style",
+   "modality": "XR_MSK",
+   "question": "이 골절선이 주로 지나는 성장판의 층은?",
+   "chosen": 2,
+   "chosenText": "증식층",
+   "answer": 0,
+   "answerText": "비대층",
+   "coreNote": "",
+   "differ": "",
+   "decision": "측면 X선에서 원위 요골 성장판을 따라 골단이 밀리고 등쪽 골간단에 골편이 남은 Salter-Harris II형 골절이다. 성장판 골절선은 기질이 얇고 석회화 전인 비대층을 지나므로 증식층이 남아 예후가 좋다.",
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261013T202627Z_일일영상_2026-10-14_10units_10q_e402d0db",
+   "date": "2026-12-05",
+   "device": "pc-haprn5",
+   "note": ""
   }
  },
  "removed": {},
- "updated": "2026-12-05T09:10:15.995Z"
+ "updated": "2026-12-05T09:53:20.004Z"
 }
