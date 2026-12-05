@@ -2078,8 +2078,29 @@
    "date": "2026-12-02",
    "device": "pc-6cgqx4",
    "note": ""
+  },
+  "kmle-2026-2091": {
+   "id": "kmle-2026-2091",
+   "exam": "kmle",
+   "subject": "Infectious Disease",
+   "step": "",
+   "type": "Fever and Shaking Chills Returning Every Other Day in a Night-fishing Man in His Mid-thirties from a Northern Border County in August",
+   "style": "",
+   "modality": "",
+   "question": "가장 가능성이 높은 진단은?",
+   "chosen": 0,
+   "chosenText": "쯔쯔가무시증",
+   "answer": 3,
+   "answerText": "삼일열 말라리아",
+   "coreNote": "",
+   "differ": "",
+   "decision": "여름 경기 북부 접경 지역의 야간 모기 노출 뒤 48시간 주기의 오한-고열-발한과 비장비대·혈소판감소·경한 용혈이 있다. 딱지·발진·단백뇨·결막 충혈이 없어 쯔쯔가무시증·신증후군출혈열·렙토스피라증보다 삼일열 말라리아다.",
+   "source": "KMLE 2026 / Claude",
+   "date": "2026-12-05",
+   "device": "pc-6cgqx4",
+   "note": ""
   }
  },
  "removed": {},
- "updated": "2026-12-02T02:08:31.273Z"
+ "updated": "2026-12-05T01:37:55.182Z"
 }
