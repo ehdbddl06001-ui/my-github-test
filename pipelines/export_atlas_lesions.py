@@ -39,6 +39,33 @@ CATEGORIES = {
     "vascular": "혈관",
     "lesion": "장기 · 종괴",
 }
+MODEL3D_TYPES = {
+    "fracture_split",
+    "fracture_buckle",
+    "dislocation",
+    "tumor_mass",
+    "vascular_lesion",
+    "herniation",
+    "rupture",
+    "calcification",
+    "deformity",
+    "tissue_remodel",
+}
+SURGICAL_KINDS = {
+    "pin_fixation",
+    "arthroplasty",
+    "resection_wedge",
+    "resection_margin",
+    "laparoscopic_clip",
+    "stent_drain",
+    "decompression_repair",
+}
+CATEGORY_DEFAULT_MODEL3D = {
+    "fracture": "fracture_split",
+    "dislocation": "dislocation",
+    "vascular": "vascular_lesion",
+    "lesion": "tumor_mass",
+}
 SKIP_AUTO_MODALITIES = {
     "ECG", "CTG", "HISTOLOGY_IHC", "HISTOLOGY", "HISTOLOGY_HE",
     "BLOOD_SMEAR", "NICU_MONITOR",
@@ -124,6 +151,39 @@ def validate_lesions(
         if isinstance(mk, dict) and mk.get("part"):
             if str(mk["part"]) not in valid_parts:
                 errs.append(f"{lid}: scene '{sid}' 에 없는 marker.part '{mk['part']}'")
+
+        m3d = item.get("model3d")
+        if m3d is not None:
+            if not isinstance(m3d, dict):
+                errs.append(f"{lid}: model3d 는 매핑이어야 함")
+            else:
+                mtype = str(m3d.get("type") or "")
+                if mtype not in MODEL3D_TYPES:
+                    errs.append(f"{lid}: 알 수 없는 model3d.type '{mtype}'")
+                mpart = str(m3d.get("part") or "")
+                if mpart and mpart not in valid_parts:
+                    errs.append(f"{lid}: scene '{sid}' 에 없는 model3d.part '{mpart}'")
+                for extra_k in ("spotPart", "secondaryPart"):
+                    ev = str(m3d.get(extra_k) or "")
+                    if ev and ev not in valid_parts:
+                        errs.append(f"{lid}: scene '{sid}' 에 없는 model3d.{extra_k} '{ev}'")
+                for extra_p in m3d.get("parts") or []:
+                    if str(extra_p) not in valid_parts:
+                        errs.append(f"{lid}: scene '{sid}' 에 없는 model3d.parts '{extra_p}'")
+
+        surg = item.get("surgical")
+        if surg is not None:
+            if not isinstance(surg, dict):
+                errs.append(f"{lid}: surgical 은 매핑이어야 함")
+            else:
+                skind = str(surg.get("kind") or "")
+                if skind not in SURGICAL_KINDS:
+                    errs.append(f"{lid}: 알 수 없는 surgical.kind '{skind}'")
+                if not str(surg.get("label") or "").strip():
+                    errs.append(f"{lid}: surgical.label 누락")
+                spart = str(surg.get("part") or "")
+                if spart and spart not in valid_parts:
+                    errs.append(f"{lid}: scene '{sid}' 에 없는 surgical.part '{spart}'")
 
         for cid in [str(x) for x in item.get("concepts") or []]:
             if cid not in concepts:
@@ -216,6 +276,72 @@ def _imaging_media(q: dict[str, Any], auto: bool = False) -> dict[str, Any] | No
         "url": str(attr.get("url") or ""),
         "auto": auto,
     }
+
+
+def _float_list(val: Any, default: list[float], n: int) -> list[float]:
+    if not isinstance(val, (list, tuple)) or not val:
+        return list(default)
+    out = [float(x) for x in val[:n]]
+    while len(out) < n:
+        out.append(default[len(out)])
+    return out
+
+
+def _normalize_model3d(item: dict[str, Any], marker_obj: dict[str, Any]) -> dict[str, Any]:
+    raw = item.get("model3d") if isinstance(item.get("model3d"), dict) else {}
+    cat = str(item.get("category") or "lesion")
+    mtype = str(raw.get("type") or CATEGORY_DEFAULT_MODEL3D.get(cat, "tumor_mass"))
+    part = str(raw.get("part") or marker_obj["part"])
+    rel = _float_list(raw.get("rel"), marker_obj["rel"], 3)
+    out: dict[str, Any] = {"type": mtype, "part": part, "rel": rel}
+    for vec_key, vec_def in (
+        ("normal", [0.15, 0.96, 0.15]),
+        ("displacement", [0.15, -0.04, 0.10]),
+        ("angulation", [0.0, 0.0, 0.0]),
+        ("offset", [0.15, 0.10, -0.15]),
+        ("rotation", [0.0, 0.0, 0.0]),
+    ):
+        if vec_key in raw:
+            out[vec_key] = _float_list(raw.get(vec_key), vec_def, 3)
+    for num_key in ("bulge", "radius", "length", "amplitude"):
+        if raw.get(num_key) is not None:
+            out[num_key] = float(raw[num_key])
+    if raw.get("count") is not None:
+        out["count"] = int(raw["count"])
+    if raw.get("style"):
+        out["style"] = str(raw["style"])
+    for str_key in ("spotPart", "secondaryPart"):
+        if raw.get(str_key):
+            out[str_key] = str(raw[str_key])
+    for bool_key in ("edema", "translucentHost", "mass", "gallstone"):
+        if bool_key in raw:
+            out[bool_key] = bool(raw[bool_key])
+    if raw.get("parts"):
+        out["parts"] = [str(p) for p in raw["parts"]]
+    return out
+
+
+def _normalize_surgical(item: dict[str, Any], marker_obj: dict[str, Any]) -> dict[str, Any] | None:
+    raw = item.get("surgical")
+    if not isinstance(raw, dict):
+        return None
+    out: dict[str, Any] = {
+        "kind": str(raw.get("kind") or "pin_fixation"),
+        "label": str(raw.get("label") or ""),
+        "note": str(raw.get("note") or ""),
+        "part": str(raw.get("part") or marker_obj["part"]),
+        "rel": _float_list(raw.get("rel"), marker_obj["rel"], 3),
+    }
+    if isinstance(raw.get("axes"), list) and raw["axes"]:
+        out["axes"] = [_float_list(ax, [0.0, 1.0, 0.0], 3) for ax in raw["axes"]]
+    for num_key in ("radius", "length"):
+        if raw.get(num_key) is not None:
+            out[num_key] = float(raw[num_key])
+    if isinstance(raw.get("steps"), list) and raw["steps"]:
+        out["steps"] = [str(s).strip() for s in raw["steps"] if str(s).strip()]
+    if "resect" in raw:
+        out["resect"] = bool(raw["resect"])
+    return out
 
 
 def build_bundle(
@@ -324,6 +450,8 @@ def build_bundle(
             "riskParts": risk_parts,
             "riskLabels": [labels.get(p, p) for p in risk_parts],
             "marker": marker_obj,
+            "model3d": _normalize_model3d(item, marker_obj),
+            "surgical": _normalize_surgical(item, marker_obj),
             "summary": str(item["summary"]),
             "keySigns": [str(x) for x in item.get("key_signs") or []],
             "concepts": [{"id": cid, "title": str(concepts[cid].get("title") or cid)} for cid in cids],
@@ -388,18 +516,26 @@ def selftest() -> int:
         good = [{
             "id": "lesion.test.scaphoid", "title": "주상골 골절", "en": "Scaphoid", "category": "fracture",
             "area": "어깨 · 팔 · 손", "scene": "o3d-hand", "parts": ["scaphoid"], "risk_parts": ["radial-artery"],
-            "marker": {"part": "scaphoid", "rel": [0, 0.5, 0], "kind": "fracture"}, "summary": "요약",
+            "marker": {"part": "scaphoid", "rel": [0, 0.5, 0], "kind": "fracture"},
+            "model3d": {"type": "fracture_split", "part": "scaphoid", "rel": [0, 0.5, 0], "displacement": [0.16, 0.04, 0.08]},
+            "surgical": {"kind": "pin_fixation", "label": "무두 나사 고정", "part": "scaphoid", "axes": [[0.35, 0.85, 0.2]]},
+            "summary": "요약",
             "concepts": ["cn.ortho.scaphoid.test"], "imaging": ["imaging-2026-9991"],
         }]
         bundle, errs = build_bundle(good, atlas, concepts, imaging, docs_root=docs)
         assert not errs, errs
         assert len(bundle["lesions"]) == 1
+        assert bundle["lesions"][0]["model3d"]["type"] == "fracture_split"
+        assert bundle["lesions"][0]["surgical"]["kind"] == "pin_fixation"
         assert bundle["lesions"][0]["media"][1]["findings"] == "주상골 골절"
         assert "cn.ortho.scaphoid.test" in bundle["byConcept"]
         assert "imaging-2026-9991" in bundle["byQuestion"]
         bad = [dict(good[0], parts=["no-such-bone"])]
         _, errs2 = build_bundle(bad, atlas, concepts, imaging, docs_root=docs)
         assert errs2 and "no-such-bone" in errs2[0], errs2
+        bad2 = [dict(good[0], model3d={"type": "bad_type"})]
+        _, errs3 = build_bundle(bad2, atlas, concepts, imaging, docs_root=docs)
+        assert errs3 and "model3d.type" in errs3[0], errs3
     print("[ OK ] export_atlas_lesions selftest")
     return 0
 

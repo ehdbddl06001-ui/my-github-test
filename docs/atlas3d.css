@@ -295,6 +295,25 @@ body:has(.nav) { padding-top: calc(var(--safe-top) + var(--nav-h)); }
 .lp-ans { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--drape); border-radius: 6px; padding: 8px 10px; font-size: .86rem; display: grid; gap: 4px; }
 .lp-credit { font-size: .74rem; color: var(--muted); }
 .lp-credit a { color: var(--drape-ink); }
+.lp-3dctl {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  padding: 8px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+}
+.lp-3dctl .btn[aria-pressed="true"] {
+  background: var(--drape); border-color: var(--drape); color: var(--on-accent); font-weight: 600;
+}
+.lp-sev-wrap {
+  display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; flex: 1 1 210px;
+}
+.lp-sev-wrap input[type="range"] { flex: 1; min-width: 90px; max-width: 220px; accent-color: var(--drape); }
+.lp-surg-box {
+  padding: 9px 12px; background: var(--ok-soft); border: 1px solid var(--ok);
+  border-left: 4px solid var(--ok); border-radius: 8px; display: grid; gap: 4px; font-size: .85rem;
+}
+.lp-surg-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }
+.lp-surg-steps { margin: 4px 0 0; padding-left: 1.3em; font-size: .82rem; color: var(--ink); display: grid; gap: 2px; }
+.ls-surg-badge { font-size: .68rem; font-weight: 700; color: var(--ok); background: var(--ok-soft); border-radius: 4px; padding: 1px 5px; }
+.ls-row[aria-pressed="true"] .ls-surg-badge { background: rgba(255, 255, 255, .22); color: var(--on-accent); }
 
 /* ── 3D 위치 찍기 미니 퀴즈 ── */
 .at-quizbar {

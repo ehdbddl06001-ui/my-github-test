@@ -47,10 +47,28 @@ class LesionContract(unittest.TestCase):
         lesions = self.bundle["lesions"]
         n_media = sum(len(x["media"]) for x in lesions)
         self.assertGreaterEqual(n_media, 100)
+        tissue_remodels = 0
+        surgical_kinds = set()
+        surgical_cnt = 0
         for item in lesions:
             self.assertTrue(item["media"], f"{item['id']} has no clinical media")
             for m in item["media"]:
                 self.assertTrue((DOCS / m["src"]).exists(), f"missing image file: {m['src']}")
+            m3d = item.get("model3d") or {}
+            self.assertIn(m3d.get("type"), al.MODEL3D_TYPES, item["id"])
+            self.assertTrue(m3d.get("part"), item["id"])
+            if m3d.get("type") == "tissue_remodel":
+                tissue_remodels += 1
+            surg = item.get("surgical")
+            if surg:
+                surgical_cnt += 1
+                self.assertIn(surg.get("kind"), al.SURGICAL_KINDS, item["id"])
+                surgical_kinds.add(surg.get("kind"))
+                self.assertTrue(surg.get("steps"), f"{item['id']} surgical missing steps")
+        self.assertGreaterEqual(tissue_remodels, 5)
+        self.assertGreaterEqual(surgical_cnt, 15)
+        for req_k in ("arthroplasty", "resection_wedge", "laparoscopic_clip", "stent_drain", "decompression_repair", "pin_fixation"):
+            self.assertIn(req_k, surgical_kinds)
         self.assertTrue(self.bundle["byScene"])
         self.assertTrue(self.bundle["byConcept"])
         self.assertTrue(self.bundle["byQuestion"])
@@ -75,7 +93,12 @@ class WiringAndAssets(unittest.TestCase):
 
     def test_viewer3d_and_atlas_ui_contract(self):
         v3d = (DOCS / "assets" / "atlas3d" / "lib" / "viewer3d.js").read_text(encoding="utf-8")
-        for sym in ("surfacePointFor", "setMarkers", "clearMarkers", "highlightLesion", "clearLesionHighlight"):
+        for sym in (
+            "surfacePointFor", "setMarkers", "clearMarkers", "highlightLesion", "clearLesionHighlight",
+            "buildTissueRemodel", "buildFractureSplit", "buildTumorMass", "buildDislocation",
+            "buildVascularLesion", "buildSurgicalGuide",
+            "setLesionModel", "clearLesionModel", "setLesionSeverity", "setLesionModelVisible", "setSurgicalGuideVisible",
+        ):
             self.assertIn(sym, v3d)
         acss = (DOCS / "atlas3d.css").read_text(encoding="utf-8")
         self.assertIn(':root[data-theme="dark"]', acss)
@@ -84,6 +107,9 @@ class WiringAndAssets(unittest.TestCase):
         self.assertIn("openZoom", ajs)
         self.assertIn("revealFindings ? m :", ajs)
         self.assertIn("if (mode !== 'lesions') { $('#lesion-panel').hidden = true; }", ajs)
+        self.assertIn("id=\"lp-sev\"", ajs)
+        self.assertIn("lp-surg-steps", ajs)
+        self.assertIn("'surgical'", ajs)
         zjs = (DOCS / "zoom.js").read_text(encoding="utf-8")
         self.assertIn("Z.el.hidden = true;", zjs)
 
@@ -118,6 +144,11 @@ class WiringAndAssets(unittest.TestCase):
         sjs = (DOCS / "search-app.js").read_text(encoding="utf-8")
         self.assertIn('lesion: "3D 병변"', sjs)
         self.assertIn("atlas3d.html#lesion=", sjs)
+        for token in ("scopePresets", "scopeChips", "dateFilter", "viewGrouped", "SCOPE_ORDER"):
+            self.assertIn(token, sjs)
+        shtml = (DOCS / "search.html").read_text(encoding="utf-8")
+        for token in ('id="scopePresets"', 'id="scopeChips"', 'id="dateFilter"', 'id="viewGrouped"'):
+            self.assertIn(token, shtml)
 
 
 if __name__ == "__main__":

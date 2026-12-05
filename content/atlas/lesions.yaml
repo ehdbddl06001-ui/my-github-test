@@ -18,6 +18,13 @@ lesions:
       part: humerus
       rel: [0.0, 0.85, 0.0]
       kind: fracture
+    model3d:
+      type: fracture_split
+      part: humerus
+      rel: [0.0, 0.85, 0.0]
+      normal: [0.1, 0.96, 0.15]
+      displacement: [0.22, -0.05, 0.18]
+      angulation: [0, 0, -14]
     summary: "위팔뼈 외과목(surgical neck)을 감싸고 도는 겨드랑신경(axillary nerve)과 뒤위팔휘돌이동맥이 어깨 앞쪽 탈구·외과목 골절 시 함께 손상됩니다."
     key_signs:
       - "어깨뼈 관절오목에서 위팔뼈 머리가 빠진 위치(전하방 탈구) 확인"
@@ -37,6 +44,25 @@ lesions:
       part: humerus
       rel: [0.0, 0.08, 0.0]
       kind: fracture
+    model3d:
+      type: fracture_split
+      part: humerus
+      rel: [0.0, 0.12, 0.0]
+      normal: [0.05, 0.98, 0.1]
+      displacement: [0.05, 0.08, -0.35]
+      angulation: [-22, 0, 6]
+    surgical:
+      kind: pin_fixation
+      label: "도수 정복 후 경피적 교차 K-강선 고정 (CRPP)"
+      note: "소아 전위 과상부 골절(Gartland II/III)에서 가쪽 K-강선 2~3개 또는 교차 고정 시 척골신경 손상에 유의해 삽입 각도를 잡습니다."
+      part: humerus
+      rel: [0.0, 0.12, 0.0]
+      axes: [[0.55, 0.78, 0.1], [-0.55, 0.78, 0.1]]
+      length: 1.5
+      steps:
+        - "도수 견인·과굴곡으로 후방 전위 및 각형성 정복"
+        - "요골측/교차 K-강선 2개를 원위 골편에서 근위 피질까지 고정"
+        - "고정 후 요골동맥 맥박·정중/척골신경 기능 재확인"
     summary: "팔꿈치를 펴고 손을 짚어 넘어질 때 위팔뼈 먼쪽 과상부(supracondylar)가 꺾이며 뒤로 전위됩니다. 앞쪽을 지나는 위팔동맥·정중신경(앞뼈사이신경) 손상 평가가 필수입니다."
     key_signs:
       - "팔꿈치 측면 X선에서 앞위팔선(anterior humeral line)이 작은머리(capitellum)를 지나지 못함"
@@ -56,6 +82,13 @@ lesions:
       part: radius
       rel: [0.0, 0.50, 0.0]
       kind: fracture
+    model3d:
+      type: fracture_split
+      part: radius
+      rel: [0.0, 0.50, 0.0]
+      normal: [0.18, 0.95, 0.0]
+      displacement: [0.25, 0.02, 0.12]
+      angulation: [10, 0, -16]
     summary: "소아 전완부 골절은 각형성·전위 정도와 나이별 재형성 여력을 함께 보며, 도수 정복 후 장상지 석고 고정 시 구획증후군과 신경혈관 상태를 확인합니다."
     key_signs:
       - "노뼈·자뼈 몸통 연속성 소실 및 각형성/전위 확인"
@@ -75,6 +108,13 @@ lesions:
       part: radius
       rel: [0.0, 0.12, 0.0]
       kind: fracture
+    model3d:
+      type: fracture_split
+      part: radius
+      rel: [0.0, 0.18, 0.0]
+      normal: [0.08, 0.96, 0.2]
+      displacement: [0.06, 0.04, -0.28]
+      angulation: [-18, 0, 5]
     summary: "손을 짚고 넘어질 때 원위 노뼈 성장판(비대층, zone of hypertrophy)과 골간단을 가로질러 발생합니다. 2~3주 추적 X선에서 골막 가골(periosteal callus) 형성을 확인합니다."
     key_signs:
       - "성장판과 골간단 삼각 골편(Thurston-Holland sign) 동반"
@@ -95,6 +135,12 @@ lesions:
       part: radius
       rel: [0.0, 0.22, 0.0]
       kind: fracture
+    model3d:
+      type: fracture_buckle
+      part: radius
+      rel: [0.0, 0.22, 0.0]
+      style: torus
+      bulge: 0.30
     summary: "소아의 유연하고 구멍이 많은 골간단 뼈가 축방향 압박력을 받아 피질골이 바깥으로 볼록하게 융기(buckle)되는 안정 골절로, 정복 없이 부목/단상지 고정으로 치유됩니다."
     key_signs:
       - "원위 노뼈 등쪽/가쪽 피질의 국소적 돌출(torus) 또는 불완전 굴곡"
@@ -115,6 +161,25 @@ lesions:
       part: scaphoid
       rel: [0.0, 0.50, 0.0]
       kind: fracture
+    model3d:
+      type: fracture_split
+      part: scaphoid
+      rel: [0.0, 0.50, 0.0]
+      normal: [0.35, 0.85, 0.2]
+      displacement: [0.16, 0.04, 0.08]
+      angulation: [8, 0, -10]
+    surgical:
+      kind: pin_fixation
+      label: "무두 압박나사 내고정 (Herbert screw)"
+      note: "주상골 허리 전위·근위극 골절 또는 빠른 복귀가 필요한 경우 장축을 따라 무두 나사를 삽입해 역행성 혈류를 보존하며 압박 고정합니다."
+      part: scaphoid
+      rel: [0.0, 0.50, 0.0]
+      axes: [[0.35, 0.85, 0.2]]
+      length: 1.3
+      steps:
+        - "투시 영상 하 주상골 중심 장축 방향 가이드와이어 삽입"
+        - "골절면 간격을 조이는 무두 나사(headless compression screw) 삽입"
+        - "노동맥 등쪽 가지 혈류 보존 및 불유합 방지"
     summary: "노동맥(radial artery)의 등쪽 가지가 먼쪽에서 역행성으로 혈류를 공급하므로 허리부(waist) 골절 시 몸쪽 골편의 무혈성 괴사(AVN)·불유합 위험이 높습니다. 첫 X선이 정상이어도 엄지 포함 부목 고정 후 10~14일 뒤 재촬영합니다."
     key_signs:
       - "해부학적 코담배갑 압통이 있으나 초기 단순 X선은 정상(잠재 골절)일 수 있음"
@@ -135,6 +200,14 @@ lesions:
       part: radius
       rel: [0.0, 0.10, 0.0]
       kind: lesion
+    model3d:
+      type: tumor_mass
+      part: radius
+      rel: [0.15, 0.16, 0.10]
+      style: lobulated
+      radius: 0.42
+      edema: true
+      translucentHost: true
     summary: "골단이 닫힌 젊은 성인의 장골 끝(골단–골간단, 특히 원위 노뼈·무릎 주변)에 편심성 골용해성 팽창 병변('비눗방울' 모양)이 생겨 가벼운 외상에도 병적 골절로 발견됩니다."
     key_signs:
       - "연골하 뼈까지 닿는 경계 분명한 편심성 골용해 병변(경화성 테두리 없음)"
@@ -154,6 +227,12 @@ lesions:
       part: triangular-fibro-cartilage-disc
       rel: [0.0, 0.50, 0.0]
       kind: lesion
+    model3d:
+      type: calcification
+      part: triangular-fibro-cartilage-disc
+      rel: [0.0, 0.50, 0.0]
+      count: 7
+      radius: 0.20
     summary: "CPPD에서는 자뼈 먼쪽끝과 손목뼈 사이의 삼각섬유연골복합체(TFCC)에 선형 석회침착이 보이며, 류마티스 관절염은 MCP·PIP·손목관절을 대칭적으로 침범해 관절간격 협소·미란·아탈구를 만듭니다."
     key_signs:
       - "자뼈 먼쪽끝 관절면 위 TFCC 내 얇은 선형 석회 음영(연골석회화증)"
@@ -175,6 +254,13 @@ lesions:
       part: atlas-c1
       rel: [0.0, 0.50, 0.0]
       kind: fracture
+    model3d:
+      type: fracture_split
+      part: atlas-c1
+      rel: [0.0, 0.50, 0.0]
+      normal: [0.95, 0.1, 0.1]
+      displacement: [0.22, 0.0, 0.06]
+      angulation: [0, 12, 0]
     summary: "다이빙 등 정수리 축방향 압박 시 뒤통수뼈 관절융기가 쐐기처럼 고리뼈(C1)의 외측덩이를 바깥으로 밀어 앞고리·뒤고리가 함께 부러집니다. 횡인대(transverse ligament) 파열 여부가 안정성을 가릅니다."
     key_signs:
       - "축상 CT에서 고리뼈 앞·뒤고리 양측/다발 골절선 확인"
@@ -195,6 +281,13 @@ lesions:
       part: axis-c2
       rel: [0.0, 0.72, 0.0]
       kind: fracture
+    model3d:
+      type: fracture_split
+      part: axis-c2
+      rel: [0.0, 0.72, 0.0]
+      normal: [0.05, 0.98, 0.1]
+      displacement: [0.04, 0.02, -0.22]
+      angulation: [-14, 0, 0]
     summary: "고령 낙상에서 턱을 부딪쳐 과신전될 때 빈발하는 II형 치아돌기(odontoid) 기저부 골절은 혈류 공급이 취약해 불유합 위험이 크고 불안정합니다."
     key_signs:
       - "시상·관상 경추 CT에서 치아돌기 기저부(몸통 이행부) 횡골절 및 전위"
@@ -215,6 +308,12 @@ lesions:
       part: atlas-c1
       rel: [0.0, 0.35, 0.0]
       kind: dislocation
+    model3d:
+      type: dislocation
+      part: atlas-c1
+      rel: [0.0, 0.35, 0.0]
+      offset: [0.14, 0.06, 0.12]
+      rotation: [6, 26, -10]
     summary: "소아 외상·인두염(Grisel) 뒤 고개가 한쪽으로 기울고 돌아가지 않을 때 C1-C2 회전 아탈구를 의심합니다. 고리뒤통수 해리는 견인(traction) 금기이며 엄격 고정 후 후두-경추 유합술이 필요합니다."
     key_signs:
       - "축상 CT에서 C1 고리가 C2 위에 비대칭 회전·전위(ADI 증가 여부로 횡인대 평가)"
@@ -235,6 +334,25 @@ lesions:
       part: vertebra-t12
       rel: [0.0, 0.50, 0.0]
       kind: fracture
+    model3d:
+      type: fracture_split
+      part: vertebra-t12
+      rel: [0.0, 0.50, 0.0]
+      normal: [0.05, 0.96, 0.2]
+      displacement: [0.0, -0.10, -0.18]
+      angulation: [15, 0, 0]
+    surgical:
+      kind: pin_fixation
+      label: "척추 후방 감압 및 척추경 나사 유합술 (Pedicle screw)"
+      note: "T11–L1 신경근 압박 골편(retropulsion) 감압 후 양측 척추경을 통해 티타늄 나사·로드로 척주를 안정화합니다."
+      part: vertebra-t12
+      rel: [0.0, 0.50, 0.0]
+      axes: [[0.3, 0.1, -0.95], [-0.3, 0.1, -0.95]]
+      length: 1.4
+      steps:
+        - "후궁절제술로 척추관 내 돌출 골편 감압 및 마미 신경 보호"
+        - "손상 상·하 분절 양측 척추경에 티타늄 나사 삽입"
+        - "로드 연결 및 척주 정렬 복원 후 골이식 유합"
     summary: "단단한 흉추와 유연한 요추가 만나는 흉요추 이행부(T11–L2)는 파열골절(burst fracture)과 압박골절이 가장 흔합니다. 뒤기둥(posterior column) 침범과 척추관 내 골편 돌출이 신경 손상을 결정합니다."
     key_signs:
       - "시상 CT에서 척추체 앞뒤 높이 감소 및 뒤쪽 골편의 척추관 후방 돌출(retropulsion)"
@@ -254,6 +372,24 @@ lesions:
       part: intervertebral-disc-l5-s1
       rel: [0.0, 0.50, -0.35]
       kind: lesion
+    model3d:
+      type: herniation
+      part: intervertebral-disc-l5-s1
+      rel: [0.0, 0.50, -0.35]
+      offset: [0.22, -0.05, -0.45]
+      radius: 0.34
+    surgical:
+      kind: decompression_repair
+      label: "현미경 요추 추간판 절제술 (Microdiscectomy)"
+      note: "황색인대를 열어 신경근을 견인한 뒤 신경근·경막낭을 누르는 돌출 추간판 조각을 선택적으로 감압 제거합니다."
+      part: intervertebral-disc-l5-s1
+      rel: [0.0, 0.50, -0.35]
+      axes: [[0.2, 0.0, -0.95]]
+      length: 1.3
+      steps:
+        - "후방 후궁간 창(laminotomy) 확보 및 신경근 확인"
+        - "압박된 신경근을 조심스럽게 내측 견인"
+        - "탈출된 수핵 조각 제거 후 신경근 자유 이동 확인"
     summary: "뒤세로인대(PLL)가 가운데서 버티므로 후외측(posterolateral) 탈출이 가장 흔하며, L4–L5 탈출은 L5 신경근(엄지 발등 굽힘 약화), L5–S1 탈출은 S1 신경근(발목 반사 감소·발바닥 굽힘 약화)을 누릅니다."
     key_signs:
       - "시상·축상 T2 강조 MRI에서 추간판의 후외측 돌출 및 신경근 압박"
@@ -273,6 +409,12 @@ lesions:
       part: vertebra-t10
       rel: [0.0, 0.50, 0.0]
       kind: lesion
+    model3d:
+      type: deformity
+      part: vertebra-t10
+      rel: [0.0, 0.50, 0.0]
+      parts: [vertebra-t4, vertebra-t10, vertebra-l1]
+      amplitude: 0.45
     summary: "척추의 가쪽 휨(측만)과 축 회전이 동반되는 3차원 변형으로, 기립 전척추 X선에서 Cobb 각도가 45~50° 이상이거나 진행하면 수술적 교정·유합술 적응증이 됩니다."
     key_signs:
       - "전후면 전척추 X선에서 흉추부 만곡과 척추뼈 고리뿌리(pedicle) 비대칭 회전"
@@ -292,6 +434,12 @@ lesions:
       part: art-cart-of-sacroiliac-joint-on-sacrum
       rel: [0.0, 0.50, 0.0]
       kind: lesion
+    model3d:
+      type: calcification
+      part: art-cart-of-sacroiliac-joint-on-sacrum
+      rel: [0.0, 0.50, 0.0]
+      count: 8
+      radius: 0.16
     summary: "만성 염증성 요통을 보이는 젊은 성인에서 X선이 정상이어도 엉치엉덩관절 반축상 STIR MRI의 연골하 골수 부종(활동성 염증)으로 조기 진단합니다."
     key_signs:
       - "STIR/T2 지방억제 MRI에서 천장관절 연골하 골수 부종(고신호)"
@@ -312,6 +460,25 @@ lesions:
       part: femur
       rel: [-0.25, 0.92, 0.0]
       kind: fracture
+    model3d:
+      type: fracture_split
+      part: femur
+      rel: [-0.25, 0.88, 0.0]
+      normal: [0.55, 0.80, 0.10]
+      displacement: [0.20, -0.18, 0.10]
+      angulation: [0, 12, -20]
+    surgical:
+      kind: arthroplasty
+      label: "인공고관절 반치환술 (Bipolar Hemiarthroplasty)"
+      note: "내측대퇴회선동맥 손상·AVN 고위험 고령 전위 골절은 대퇴골두·경부 절제 후 금속 주대(stem)와 인공 골두로 치환하고, 젊은 환자 비전위 골절은 유관나사 고정합니다."
+      part: femur
+      rel: [-0.25, 0.88, 0.0]
+      axes: [[-0.78, 0.62, 0.05], [0.05, -0.99, 0.0]]
+      length: 1.4
+      steps:
+        - "전위된 대퇴골두·경부 절제 및 비구 관절연골 상태 확인"
+        - "대퇴 골수강 확공(reaming) 후 금속 주대·경부 삽입"
+        - "이중극성(bipolar) 인공 골두 정복 및 관절 안정성 검증"
     summary: "대퇴골두 혈류 대부분을 공급하는 안쪽넙다리휘돌이동맥(MFCA)의 관절주머니내 가지가 대퇴경부를 따라 올라가므로, 전위된 관절주머니내(골두하·경부) 골절은 불유합·무혈성 괴사 위험이 높아 고령에서 인공관절 치환술을 시행합니다."
     key_signs:
       - "Shenton 선 불연속과 대퇴경부 골절선·외회전 단축 변형"
@@ -332,6 +499,12 @@ lesions:
       part: hip-bone
       rel: [0.15, 0.40, 0.0]
       kind: dislocation
+    model3d:
+      type: dislocation
+      part: femur
+      rel: [0.0, 0.90, 0.0]
+      offset: [0.16, 0.14, -0.26]
+      rotation: [12, -22, 8]
     summary: "앉은 자세의 계기판 충돌 등으로 고관절이 뒤쪽으로 탈구되면 넙다리뼈 머리가 바로 뒤를 지나는 궁둥신경(sciatic nerve, 특히 온종아리신경 분지)을 압박·손상시킵니다."
     key_signs:
       - "골반 AP에서 대퇴골두가 비구(acetabulum) 위·바깥쪽으로 이탈하고 작아 보임"
@@ -351,6 +524,24 @@ lesions:
       part: art-cart-of-femur-head
       rel: [0.0, 0.50, 0.0]
       kind: dislocation
+    model3d:
+      type: dislocation
+      part: art-cart-of-femur-head
+      rel: [0.0, 0.50, 0.0]
+      offset: [0.18, -0.28, -0.22]
+      rotation: [15, 0, -24]
+    surgical:
+      kind: pin_fixation
+      label: "정위치 유관나사 단일 고정술 (In situ pinning)"
+      note: "추가 미끄러짐과 AVN 위험을 줄이기 위해 무리한 도수 정복 없이 대퇴골두 중심(center-center)으로 단일 유관나사를 수직 삽입합니다."
+      part: art-cart-of-femur-head
+      rel: [0.0, 0.50, 0.0]
+      axes: [[-0.75, 0.65, 0.1]]
+      length: 1.5
+      steps:
+        - "도수 정복 금지 — 미끄러진 현 위치 그대로 수술대 배치"
+        - "전면·측면 투시 상 성장판 수직(center-center) 방향으로 가이드핀 진입"
+        - "단일 6.5/7.3 mm 유관나사 삽입(관절면 5 mm 이내 관통 금지)"
     summary: "사춘기 성장 급증기·비만 청소년에서 대퇴경부 골간단이 앞위쪽으로 이동하고 대퇴골두 골단이 뒤아래쪽으로 미끄러집니다. 추가 전위와 무혈성 괴사를 막기 위해 정위치 나사 고정(in situ pinning)을 시행합니다."
     key_signs:
       - "Klein 선(대퇴경부 위쪽 모서리 연장선)이 대퇴골두 골단 바깥쪽을 지나지 못함"
@@ -370,6 +561,13 @@ lesions:
       part: tibia
       rel: [0.0, 0.35, 0.0]
       kind: fracture
+    model3d:
+      type: fracture_split
+      part: tibia
+      rel: [0.0, 0.35, 0.0]
+      normal: [0.35, 0.90, 0.18]
+      displacement: [0.18, -0.04, 0.14]
+      angulation: [8, 0, 12]
     summary: "유아·아동이 트램펄린·미끄럼틀 등에서 비틀림 힘을 받은 뒤 다리를 딛지 못할 때 정강뼈 먼쪽/중간부 나선 골절이 흔합니다. 초기 X선에서 미세한 골절선만 보이기도 합니다."
     key_signs:
       - "정강뼈 몸통의 사선/나선 골절선(때로 초기엔 희미함)"
@@ -390,6 +588,13 @@ lesions:
       part: left-maxilla
       rel: [0.0, 0.78, 0.20]
       kind: fracture
+    model3d:
+      type: fracture_split
+      part: left-maxilla
+      rel: [0.0, 0.78, 0.20]
+      normal: [0.05, 0.96, 0.25]
+      displacement: [0.02, -0.22, -0.05]
+      angulation: [14, 0, 0]
     summary: "안구에 가해진 둔상으로 가장 얇은 안와 바닥(위턱뼈 윗벽)이 위턱굴로 꺼지며 아래곧은근 포착(상방 주시 복시)과 눈확아래신경 손상(동측 뺨·윗입술 감각저하)을 일으킵니다."
     key_signs:
       - "관상 안와 CT에서 안와 바닥 뼈 결손 및 위턱굴 내 안와 지방·근육 탈출('눈물방울 징후')"
@@ -409,6 +614,13 @@ lesions:
       part: occipital-bone
       rel: [0.15, 0.25, 0.15]
       kind: fracture
+    model3d:
+      type: fracture_split
+      part: occipital-bone
+      rel: [0.15, 0.25, 0.15]
+      normal: [0.75, 0.35, 0.55]
+      displacement: [0.10, -0.08, 0.04]
+      angulation: [5, -8, 6]
     summary: "뒤통수뼈 관절융기(occipital condyle) 및 목정맥구멍·혀밑신경관 주변 골절 시 혀인두·미주·더부·혀밑신경(Collet-Sicard/Vernet 증후군)이 마비되어 쉰 목소리·삼킴 곤란·혀 치우침이 생깁니다."
     key_signs:
       - "골 창(bone window) 두개저 CT에서 뒤통수뼈 관절융기/혀밑신경관 골절선"
@@ -428,6 +640,26 @@ lesions:
       part: adenohypophysis
       rel: [0.0, 0.50, 0.0]
       kind: lesion
+    model3d:
+      type: tumor_mass
+      part: adenohypophysis
+      rel: [0.0, 0.75, 0.0]
+      style: lobulated
+      radius: 0.75
+      edema: false
+      translucentHost: false
+    surgical:
+      kind: decompression_repair
+      label: "내시경 경접형동 접근 종양 절제술 (Transsphenoidal Approach, TSA)"
+      note: "개두술 없이 비강–나비굴(접형동)–안장 바닥을 통해 아래에서 종괴 내부를 감압해 위쪽 시각교차 압박을 풀어 줍니다."
+      part: adenohypophysis
+      rel: [0.0, 0.75, 0.0]
+      axes: [[0.0, 0.65, 0.75]]
+      length: 1.6
+      steps:
+        - "비강 경유 나비굴 앞벽 개방 및 터키안장 바닥 확인"
+        - "내경동맥·해면정맥동 손상 없이 경막 절개"
+        - "종괴 감압·절제 후 시각교차 하강 및 뇌척수액 누출 차단 재건"
     summary: "안장(sella turcica)에서 위로 자란 뇌하수체 거대샘종·두개인두종이 바로 위를 가로지르는 시각교차(optic chiasm)의 교차 섬유(코쪽 망막 섬유)를 아래에서 눌러 양이측 반맹을 유발합니다."
     key_signs:
       - "시상·관상 뇌 MRI에서 안장위수조로 솟아오른 종괴가 시각교차를 위로 들어 올림"
@@ -447,6 +679,13 @@ lesions:
       part: insular-part-of-left-middle-cerebral-artery
       rel: [0.0, 0.50, 0.0]
       kind: vascular
+    model3d:
+      type: vascular_lesion
+      part: insular-part-of-left-middle-cerebral-artery
+      rel: [0.0, 0.50, 0.0]
+      style: thrombus
+      radius: 0.38
+      length: 0.7
     summary: "중간대뇌동맥(MCA) 폐색은 반대측 얼굴·팔 위주 마비와 실어증(우성 반구), 관통동맥(열공)은 얼굴·팔·다리 균등 순수운동마비, 뒤대뇌동맥(PCA)은 황반보존 동측 반맹을 일으킵니다."
     key_signs:
       - "DWI 고신호 + ADC 저신호 = 세포독성 부종을 동반한 급성 허혈성 뇌경색"
@@ -466,6 +705,25 @@ lesions:
       part: right-anterior-parietal-artery
       rel: [0.0, 0.50, 0.0]
       kind: lesion
+    model3d:
+      type: tumor_mass
+      part: right-anterior-parietal-artery
+      rel: [0.0, 0.55, 0.0]
+      style: necrotic
+      radius: 0.42
+      edema: true
+      translucentHost: false
+    surgical:
+      kind: resection_wedge
+      label: "신경항법 유도 최대 안전 절제 범위 (5-ALA / FLAIR 경계)"
+      note: "고리 조영증강 중심 괴사·활발 종양 부위를 피질 기능 영역 손상 없이 최대한 절제하고 주변 혈관성 부종 경계를 구분합니다."
+      part: right-anterior-parietal-artery
+      rel: [0.0, 0.55, 0.0]
+      radius: 0.60
+      steps:
+        - "신경항법(neuronavigation) 및 운동·언어 피질 매핑으로 접근 경로 설정"
+        - "5-ALA 형광 유도 하 조영증강 종양 코어 최대 안전 절제"
+        - "지혈 클립/전기소작 후 주변 FLAIR 침윤 경계(방사선+테모졸로미드 병행 대상) 확인"
     summary: "혈액뇌장벽(BBB) 파괴를 동반한 교모세포종은 중심 괴사·불규칙 고리 조영증강과 정중선 이동을 보이며, 다발경화증은 뇌실옆·피질옆 백질에 수직 배열(Dawson fingers)을 보입니다."
     key_signs:
       - "조영 T1에서 두껍고 불규칙한 고리 조영증강(중심 괴사) 및 광범위한 혈관성 부종"
@@ -486,6 +744,13 @@ lesions:
       part: optic-disc
       rel: [0.0, 0.50, 0.0]
       kind: vascular
+    model3d:
+      type: tissue_remodel
+      part: retina
+      rel: [0.0, 0.50, 0.0]
+      style: infarct_zone
+      spotPart: macula-macula-lutea
+      radius: 0.55
     summary: "망막중심동맥폐쇄(CRAO)는 창백한 허혈 망막 속 앵두반점, 망막중심정맥폐쇄(CRVO)는 전 사분면 출혈('피와 천둥'), 유두부종은 시신경유두 경계 소실과 정맥 울혈을 보입니다."
     key_signs:
       - "시신경유두(optic disc) 부종/경계 소실 vs 황반(macula) 체리 반점·드루젠·부종 비교"
@@ -506,6 +771,14 @@ lesions:
       part: cornea
       rel: [0.0, 0.50, 0.0]
       kind: lesion
+    model3d:
+      type: tumor_mass
+      part: cornea
+      rel: [0.0, 0.25, 0.15]
+      style: cystic
+      radius: 0.24
+      edema: false
+      translucentHost: true
     summary: "백내장 등 안구내 수술 뒤 발생하는 감염 안내염은 전방 아래쪽에 하얀 고름층(전방축농, hypopyon)과 유리체 혼탁을 보이며, 철 이물 잔류 시 안구 철침착증(siderosis)을 일으킵니다."
     key_signs:
       - "앞방 아래쪽 수평 경계의 전방축농과 결막 충혈·각막 부종"
@@ -526,6 +799,12 @@ lesions:
       part: epiglottis-epiglottic-cartilage
       rel: [0.0, 0.50, 0.0]
       kind: lesion
+    model3d:
+      type: tissue_remodel
+      part: epiglottis-epiglottic-cartilage
+      rel: [0.0, 0.55, 0.0]
+      style: wall_thickening
+      bulge: 0.34
     summary: "후두개염은 침 흘림과 상기도 폐색 위험으로 검사 전 수술실 기도 확보가 우선이고, 편도주위 농양은 목젖 편위와 개구장애, 왼쪽 성대마비는 대동맥활 밑을 도는 왼쪽 되돌이후두신경 압박을 감별해야 합니다."
     key_signs:
       - "부어오른 체리빛 후두개(thumbprint sign) — 억지 인두 진찰 금지"
@@ -546,6 +825,26 @@ lesions:
       part: descending-thoracic-aorta
       rel: [0.0, 0.72, 0.0]
       kind: vascular
+    model3d:
+      type: vascular_lesion
+      part: descending-thoracic-aorta
+      rel: [0.0, 0.72, 0.0]
+      style: dissection
+      radius: 0.38
+      length: 0.85
+    surgical:
+      kind: stent_drain
+      label: "Stanford B: TEVAR 스텐트그라프트 / A형: 오름대동맥 치환술"
+      note: "하행대동맥 원위부 열공을 덮는 흉부대동맥 혈관내 스텐트(TEVAR)로 가강 혈류를 차단하고 참강을 재확장하는 경로를 나타냅니다."
+      part: descending-thoracic-aorta
+      rel: [0.0, 0.72, 0.0]
+      axes: [[0.0, 1.0, 0.0]]
+      length: 1.35
+      radius: 0.30
+      steps:
+        - "대퇴동맥 경유 가이드와이어를 참강(true lumen) 내로 진입 확인"
+        - "원위부 쇄골하동맥 기시부 보존하며 내막 열공 부위에 스텐트그라프트 전개"
+        - "가강 혈전 유도 및 내장·척수 관류(하반신 마비 예방) 확인"
     summary: "가슴·등으로 찢어지는 통증 또는 감속 외상(대동맥 협부, aortic isthmus)에서 발생합니다. 내막판(intimal flap)이 참강과 가강을 나누며, 혈관확장제 전에 먼저 정맥 베타차단제(esmolol/labetalol)로 심박수와 수축력을 낮춥니다."
     key_signs:
       - "조영 CT에서 내막판과 조영 정도·크기가 다른 참강/가강 확인"
@@ -566,6 +865,13 @@ lesions:
       part: pulmonary-trunk
       rel: [0.0, 0.70, 0.0]
       kind: vascular
+    model3d:
+      type: vascular_lesion
+      part: pulmonary-trunk
+      rel: [0.0, 0.70, 0.0]
+      style: thrombus
+      radius: 0.42
+      length: 0.75
     summary: "폐동맥 줄기 갈림부(saddle)와 양쪽 주폐동맥 내 조영 결손(혈전)이 보이며, 폐혈관 저항 급증으로 우심실 확장(RV/LV 비 > 1.0) 및 심실사이막 편평화가 동반되면 조기 위험도 분류 후 항응고·재관류를 결정합니다."
     key_signs:
       - "조영 CT 폐동맥조영(CTPA)에서 폐동맥 내강 안 저음영 충만결손"
@@ -586,6 +892,13 @@ lesions:
       part: trunk-of-anterior-interventricular-branch-of-left-coronary-a
       rel: [0.0, 0.50, 0.0]
       kind: vascular
+    model3d:
+      type: tissue_remodel
+      part: wall-of-ventricle
+      rel: [0.1, 0.55, 0.35]
+      style: infarct_zone
+      radius: 0.34
+      secondaryPart: trunk-of-anterior-interventricular-branch-of-left-coronary-a
     summary: "허혈성 경색은 심내막하(subendocardial)부터 관상동맥 영역을 따르는 반면, 심근염·루푸스 LGE는 심외막하(subepicardial)를 침범합니다. 외상 뒤 심장압전은 우심실 이완기 허탈을 보이며 초음파 유도 심낭천자가 치료입니다."
     key_signs:
       - "LGE 층 구분: 관상동맥 영역 심내막하(허혈) vs 비허혈 심외막하(심근염)"
@@ -606,6 +919,25 @@ lesions:
       part: diaphragm
       rel: [-0.25, 0.50, 0.0]
       kind: lesion
+    model3d:
+      type: rupture
+      part: diaphragm
+      rel: [-0.25, 0.50, 0.0]
+      offset: [0.0, 0.25, 0.05]
+      radius: 0.22
+    surgical:
+      kind: stent_drain
+      label: "폐쇄성 흉관 삽관술 경로 (안전 삼각 / 5번째 갈비사이공간)"
+      note: "혈기흉 배액 시 중간겨드랑선 앞쪽 5번째 갈비사이공간 위쪽 모서리로 흉관을 후상방(기흉) 또는 후하방(혈흉) 향해 거치합니다."
+      part: diaphragm
+      rel: [-0.30, 0.65, 0.15]
+      axes: [[-0.7, 0.65, 0.2]]
+      length: 1.3
+      radius: 0.18
+      steps:
+        - "안전 삼각(넓은등근 앞·큰가슴근 뒤·유두선 위 4~5갈비사이) 국소마취"
+        - "갈비뼈 위쪽 모서리를 따라 늑간신경·혈관 피하여 흉막강 진입"
+        - "흉관 삽입 후 수봉배액병 연결(시간당 200 mL 이상 혈액 시 개흉술 고려)"
     summary: "복부 둔상 뒤 왼쪽 가로막이 파열되면 위·대장이 왼쪽 흉강으로 탈출합니다. 흉부 둔상 혈기흉은 즉시 흉관삽관술, 기도 이물 흡인은 강직 기관지내시경 제거가 필요합니다."
     key_signs:
       - "가로막 파열: 왼쪽 흉강 내 장관 가스·비위관 코일(collar sign)"
@@ -626,6 +958,25 @@ lesions:
       part: body-of-left-breast-mammary-lobes
       rel: [0.0, 0.50, 0.0]
       kind: lesion
+    model3d:
+      type: tissue_remodel
+      part: body-of-left-breast-mammary-lobes
+      rel: [0.18, 0.58, 0.15]
+      style: infiltrative_cancer
+      radius: 0.24
+      edema: true
+      translucentHost: true
+    surgical:
+      kind: resection_wedge
+      label: "유방보존술 절제 안전 경계 + 감시림프절 생검"
+      note: "침상 종괴 중심에서 사방 안전 절제연(음성 경계)을 확보해 광범위 국소 절제(lumpectomy) 후 방사선 치료를 병행합니다."
+      part: body-of-left-breast-mammary-lobes
+      rel: [0.18, 0.58, 0.15]
+      radius: 0.36
+      steps:
+        - "종괴 촉진/초음파 표적화 및 액와 감시림프절 동정"
+        - "정상 유방 실질 포함 사방 음성 절제연 확보하여 광범위 국소 절제"
+        - "절제강 티타늄 클립 표식 후 술후 전유방 방사선 치료 계획"
     summary: "젖샘 소엽과 젖샘관(유관)에서 기원하는 병변을 구분합니다: 섬유샘종(경계 좋은 타원형 평행 종괴), 침윤성 유관암(침상 경계·세로가 긴 non-parallel·후방음향그림자), 관내유두종(단일 유관 혈성 유두 분비물), DCIS 의심 미세석회(정위 생검)."
     key_signs:
       - "유방 초음파 악성 시사 소견: 불규칙/침상 경계, taller-than-wide, 후방 그림자"
@@ -646,6 +997,26 @@ lesions:
       part: gallbladder
       rel: [0.0, 0.50, 0.0]
       kind: lesion
+    model3d:
+      type: tissue_remodel
+      part: gallbladder
+      rel: [0.0, 0.55, 0.0]
+      style: wall_thickening
+      gallstone: true
+      bulge: 0.22
+      translucentHost: true
+    surgical:
+      kind: laparoscopic_clip
+      label: "복강경 담낭절제술 (Calot 삼각 Critical View of Safety)"
+      note: "쓸개주머니관과 쓸개동맥 2개 구조물이 담낭으로만 들어가는 것을 확인한 뒤 티타늄 클립으로 결찰·절제해 총담관 손상을 방지합니다."
+      part: gallbladder
+      rel: [0.0, 0.20, 0.0]
+      axes: [[0.5, -0.7, 0.2]]
+      radius: 0.48
+      steps:
+        - "Calot 삼각 지방·섬유조직 박리 및 Critical View of Safety(2구조물) 확보"
+        - "쓸개주머니관(cystic duct)과 쓸개동맥 각각 클립 결찰 후 절단"
+        - "간바닥(cystic plate)에서 염증성 담낭 박리·회수"
     summary: "담석이 담낭관을 막아 담낭 내압이 오르고 벽 부종(> 3~4 mm)·담낭주위 액체 저류·초음파 머피 징후가 나타납니다. 등급 I/II는 조기 복강경 담낭절제술이 표준입니다."
     key_signs:
       - "복부 초음파에서 두꺼워진 담낭벽(≥ 4 mm), 담석, 담낭주위 체액"
@@ -665,6 +1036,25 @@ lesions:
       part: right-lobe-of-liver-anterosuperior-segment-couinaud-viii
       rel: [0.0, 0.50, 0.0]
       kind: lesion
+    model3d:
+      type: tissue_remodel
+      part: right-lobe-of-liver-anterosuperior-segment-couinaud-viii
+      rel: [0.0, 0.50, 0.0]
+      style: cirrhosis_nodular
+      mass: true
+      radius: 0.34
+      translucentHost: true
+    surgical:
+      kind: resection_wedge
+      label: "Couinaud VIII구역 해부학적 간절제 / RFA 안전 절제연 (≥1 cm)"
+      note: "간경변 결절 변화와 잔여 간기능(ICG·Child-Pugh)을 평가해 종양 주변 최소 1 cm 미세혈관 침범 안전 경계로 절제합니다."
+      part: right-lobe-of-liver-anterosuperior-segment-couinaud-viii
+      rel: [0.0, 0.50, 0.0]
+      radius: 0.50
+      steps:
+        - "간문부(Glissonean) VIII구역 문맥지·중간/우측 간정맥 경계 확인"
+        - "종양 테두리 ≥ 1 cm 안전 절제연 설정 및 실질 절개(CUSA)"
+        - "절제면 문맥지·담관 지혈 클립 결찰 및 담즙 누출 점검"
     summary: "간경변·B형간염 환자에서 간동맥 혈류 비중이 큰 간세포암은 동맥기 조영증강(arterial hyperenhancement) 후 문맥기/지연기 씻김(washout)이 보이면 조직검사 없이 확진할 수 있습니다."
     key_signs:
       - "간 초음파 감시에서 1 cm 이상 결절 → 다상 조영증강 복부 CT/MRI 시행"
@@ -684,6 +1074,28 @@ lesions:
       part: sigmoid-colon
       rel: [0.0, 0.50, 0.0]
       kind: lesion
+    model3d:
+      type: tissue_remodel
+      part: sigmoid-colon
+      rel: [0.0, 0.50, 0.0]
+      style: wall_thickening
+      bulge: 0.24
+      mass: true
+      radius: 0.26
+      translucentHost: true
+    surgical:
+      kind: stent_drain
+      label: "CT 유도 경피적 농양 배농술 (PCD)"
+      note: "크기 3~4 cm 이상의 국한성 구불창자 게실 농양은 항생제와 함께 CT 유도 배농관을 거치해 응급 개복술을 피하고 1단계 절제로 넘깁니다."
+      part: sigmoid-colon
+      rel: [0.0, 0.50, 0.0]
+      axes: [[0.7, 0.2, 0.65]]
+      length: 1.35
+      radius: 0.16
+      steps:
+        - "복부 CT로 장관·주요 혈관 피하는 안전 경피 천자 경로 설정"
+        - "Seldinger 기법으로 가이드와이어 → pig-tail 배농관 농양강 내 거치"
+        - "농양 배농·항생제 반응 후 지연기 선택적 대장절제 평가"
     summary: "생후 3~6주 비담즙성 뿜는 구토는 초음파 유문근 비후(두께 ≥ 3 mm, 길이 ≥ 14 mm)로 진단하며 수술 전 전해질·탈수 교정이 우선입니다. 구불창자 게실 농양(≥ 3~4 cm)은 CT 유도 경피 배농관 삽입이 표준입니다."
     key_signs:
       - "구불창자 주위 염증·벽비후와 조영 증강 벽을 가진 농양강 → 경피 배농(PCD)"
@@ -704,6 +1116,25 @@ lesions:
       part: left-kidney
       rel: [0.0, 0.50, 0.0]
       kind: lesion
+    model3d:
+      type: tissue_remodel
+      part: left-kidney
+      rel: [-0.15, 0.58, 0.0]
+      style: infiltrative_cancer
+      radius: 0.34
+      edema: true
+      translucentHost: true
+    surgical:
+      kind: resection_wedge
+      label: "로봇/복강경 부분 신장절제술 (T1 신장종괴 보존 경계)"
+      note: "신장동맥·집뇨계 손상을 피하면서 신세포암 종괴와 얇은 정상 신실질 경계만 쐐기 절제(nephron-sparing)하는 범위입니다."
+      part: left-kidney
+      rel: [-0.15, 0.58, 0.0]
+      radius: 0.48
+      steps:
+        - "신문부 박리 후 신동맥 일시 차단(warm ischemia)으로 출혈 제어"
+        - "종양 피막 손상 없이 얇은 정상 신실질 포함 쐐기 절제"
+        - "집뇨계·혈관 내층 봉합 및 지혈 클립 적용 후 클램프 해제"
     summary: "콩팥 겉질의 조영증강 고형 종괴는 병기(흉부 CT) 확인 후 크기·위치에 따라 부분 또는 근치 신장절제술을 시행합니다. 혈역학적으로 안정한 신장 둔상은 비수술적 보존 치료, 복부대동맥류(남성 ≥ 5.5 cm)는 EVAR/개복 교정이 적응입니다."
     key_signs:
       - "동맥기 조영 CT에서 콩팥 실질 내 불균일 조영증강 종괴(RCC) vs 주변 혈종"
@@ -724,6 +1155,24 @@ lesions:
       part: urinary-bladder-dome-hra-fundus-dome
       rel: [0.0, 0.85, 0.0]
       kind: lesion
+    model3d:
+      type: rupture
+      part: urinary-bladder-dome-hra-fundus-dome
+      rel: [0.0, 0.85, 0.0]
+      offset: [0.0, 0.35, 0.0]
+      radius: 0.34
+    surgical:
+      kind: decompression_repair
+      label: "복강내 방광 천장 2층 봉합술 (Two-layer Repair)"
+      note: "복막과 맞닿은 방광 천장 파열은 소변 복강 유출로 복막염이 생기므로 반드시 수술로 파열 부위를 확인하고 2층 흡수사 봉합 + 도뇨관 배액합니다."
+      part: urinary-bladder-dome-hra-fundus-dome
+      rel: [0.0, 0.85, 0.0]
+      axes: [[0.0, 1.0, 0.0]]
+      radius: 0.36
+      steps:
+        - "복강 내 유리 소변 세척 및 방광 천장 파열 가장자리 변연절제"
+        - "점막층–근육층(장막층) 흡수사 2층 연속·단속 봉합으로 방수 폐쇄"
+        - "유치도뇨관 거치 후 방광조영술로 누출 없음 확인 뒤 발관"
     summary: "충만한 방광 상태에서 하복부 둔상을 입으면 복막과 맞닿은 가장 약한 방광 천장(dome)이 찢어져 조영제·소변이 복강 내 장관 사이로 샙니다(복강내 파열 = 외과적 수술 봉합 필수)."
     key_signs:
       - "방광조영 CT에서 방광 천장 결손 및 장관 사이로 퍼진 조영제(복막내)"
@@ -743,6 +1192,24 @@ lesions:
       part: body-of-uterus
       rel: [0.0, 0.50, 0.0]
       kind: lesion
+    model3d:
+      type: tissue_remodel
+      part: body-of-uterus
+      rel: [0.05, 0.55, 0.0]
+      style: infiltrative_cancer
+      radius: 0.35
+      translucentHost: true
+    surgical:
+      kind: resection_wedge
+      label: "자궁근종절제술 (Myomectomy) 피막 박리 경계"
+      note: "임신 계획을 보존하는 경우 근종 거짓피막(pseudocapsule) 면을 따라 근종핵만 박리 절제한 뒤 자궁근층을 다층 봉합합니다."
+      part: body-of-uterus
+      rel: [0.05, 0.55, 0.0]
+      radius: 0.48
+      steps:
+        - "자궁 장막·근층 수직 절개 및 거짓피막 박리평면(cleavage plane) 확인"
+        - "영양 혈관 결찰하며 근종핵 완전 적출(점막하 접근 시 자궁내막 보존)"
+        - "자궁근층 다층 봉합으로 사강 제거 및 향후 임신 자궁파열 예방"
     summary: "점막하·근층내 자궁근종은 T2 MRI에서 경계 분명한 저신호 종괴로 월경과다·빈혈을 유발하며, 완전포상기태는 초음파 '눈보라/포도송이' 소견과 극심한 hCG 상승, 난소 성숙낭성기형종은 털·피지·석회화를 동반합니다."
     key_signs:
       - "T2 강조 골반 MRI에서 자궁근층 내 저신호 둥근 종괴와 자궁내막 압박(자궁근종)"
