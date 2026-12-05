@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 대화형 퀴즈 (KMLE · USMLE · 영상)</title>
-<script src="theme.js?v=60"></script>
-<link rel="stylesheet" href="style.css?v=60" />
+<script src="theme.js?v=61"></script>
+<link rel="stylesheet" href="style.css?v=61" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#f3f6fa" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -51,89 +51,99 @@
       <button type="button" class="chip all" data-deck-all="1" aria-pressed="false">전체</button>
     </div>
   </div>
-  <div class="row">
-    <label for="mode">학습 구역</label>
-    <select id="mode">
-      <optgroup label="새로 풀기">
-        <option value="latest" selected>최신 세트 (가장 최근에 만든 문항)</option>
-        <option value="unsolved">안 푼 문항 (누적 중 아직 안 푼 것)</option>
-        <option value="mix">🎯⚖️ 두 칸 섞어 풀기 (약점 4 : 기본 6 — 안 푼 문항)</option>
-        <option value="weak">🎯 약점 칸만 (임의총 결과로 가중 — 안 푼 문항)</option>
-      </optgroup>
-      <optgroup label="다시 풀기">
-        <option value="due">오늘 다시 풀 것 (복습 예정일이 된 것 — 틀린 다음 날 · 7일 뒤)</option>
-        <option value="review">오답 복습 (오답노트에 쌓인 문항)</option>
-        <option value="solved">푼 문항 다시 (맞힌 것까지 전부)</option>
-      </optgroup>
-      <optgroup label="골라 풀기">
-        <option value="range">기간 선택 (날짜 범위로 풀기)</option>
-        <option value="all">전체 문항 (누적)</option>
-      </optgroup>
-    </select>
+  <div class="setup-grid">
+    <div class="row">
+      <label for="mode">학습 구역</label>
+      <select id="mode">
+        <optgroup label="새로 풀기">
+          <option value="latest" selected>최신 세트 (가장 최근에 만든 문항)</option>
+          <option value="unsolved">안 푼 문항 (누적 중 아직 안 푼 것)</option>
+          <option value="mix">🎯⚖️ 두 칸 섞어 풀기 (약점 4 : 기본 6 — 안 푼 문항)</option>
+          <option value="weak">🎯 약점 칸만 (임의총 결과로 가중 — 안 푼 문항)</option>
+        </optgroup>
+        <optgroup label="다시 풀기">
+          <option value="due">오늘 다시 풀 것 (복습 예정일이 된 것 — 틀린 다음 날 · 7일 뒤)</option>
+          <option value="review">오답 복습 (오답노트에 쌓인 문항)</option>
+          <option value="solved">푼 문항 다시 (맞힌 것까지 전부)</option>
+        </optgroup>
+        <optgroup label="골라 풀기">
+          <option value="range">기간 선택 (날짜 범위로 풀기)</option>
+          <option value="all">전체 문항 (누적)</option>
+        </optgroup>
+      </select>
+    </div>
+    <div class="row" id="subjectRow">
+      <label for="subject">과목</label>
+      <select id="subject"></select>
+    </div>
+    <div class="row" id="stepRow" style="display:none">
+      <label for="step">Step</label>
+      <select id="step">
+        <option value="__ALL__" selected>전체 (Step 1 + Step 2)</option>
+        <option value="Step 1">Step 1 (기초의학)</option>
+        <option value="Step 2">Step 2 (임상)</option>
+      </select>
+    </div>
+    <div class="row" id="styleRow" style="display:none">
+      <label for="style">형식</label>
+      <select id="style">
+        <option value="__ALL__" selected>전체 (국시형 + USMLE형)</option>
+        <option value="kmle_style">국시형 (①~⑤)</option>
+        <option value="usmle_style">USMLE형 (A~E)</option>
+      </select>
+      <label style="min-width:auto;font-weight:400"><input type="checkbox" id="imgOnly" checked /> 영상 문항만</label>
+    </div>
+    <div class="row" id="rangeRow" style="display:none">
+      <label for="rangeFrom">기간</label>
+      <input type="date" id="rangeFrom" />
+      <span class="muted">~</span>
+      <input type="date" id="rangeTo" />
+    </div>
   </div>
-  <div class="row" id="stepRow" style="display:none">
-    <label for="step">Step</label>
-    <select id="step">
-      <option value="__ALL__" selected>전체 (Step 1 + Step 2)</option>
-      <option value="Step 1">Step 1 (기초의학)</option>
-      <option value="Step 2">Step 2 (임상)</option>
-    </select>
-  </div>
-  <div class="row" id="styleRow" style="display:none">
-    <label for="style">형식</label>
-    <select id="style">
-      <option value="__ALL__" selected>전체 (국시형 + USMLE형)</option>
-      <option value="kmle_style">국시형 (①~⑤)</option>
-      <option value="usmle_style">USMLE형 (A~E)</option>
-    </select>
-    <label><input type="checkbox" id="imgOnly" checked /> 영상이 붙은 문항만</label>
-  </div>
-  <div class="row" id="rangeRow" style="display:none">
-    <label for="rangeFrom">기간</label>
-    <input type="date" id="rangeFrom" />
-    <span class="muted">~</span>
-    <input type="date" id="rangeTo" />
-  </div>
-  <div class="row" id="subjectRow">
-    <label for="subject">과목</label>
-    <select id="subject"></select>
-  </div>
-  <div class="row">
+  <div class="row" style="margin:6px 0">
     <label><input type="checkbox" id="shuffle" /> 문항 순서 섞기</label>
-    <span class="muted">끄면 최신 세트 · 안 푼 문항은 덜 푼 과목부터 한 문항씩 번갈아 나옵니다.</span>
+    <span class="muted small">끄면 덜 푼 과목부터 한 문항씩 번갈아 나옵니다.</span>
   </div>
-  <div class="row">
-    <button id="startBtn" class="primary">퀴즈 시작</button>
-    <button id="resumeBtn" class="hidden">이어서 풀기</button>
-    <button id="viewWrongBtn">오답노트 보기</button>
-    <button id="reviewOpenBtn">개념 복습</button>
-    <button id="analyticsOpenBtn">📊 학습·약점 분석</button>
+  <div class="setup-actions">
+    <div class="setup-actions-main">
+      <button id="startBtn" class="primary">퀴즈 시작</button>
+      <button id="resumeBtn" class="hidden">이어서 풀기</button>
+    </div>
+    <div class="setup-actions-tools">
+      <button id="viewWrongBtn">오답노트</button>
+      <button id="reviewOpenBtn">개념 복습</button>
+      <button id="analyticsOpenBtn">📊 학습·약점 분석</button>
+    </div>
   </div>
-  <p id="modeHint" class="muted"></p>
-  <p id="trackStats" class="muted hidden"></p>
-  <p id="solvedBasis" class="muted small hidden">「푼 것」은 채점 기록(2026-09-18~, 다른 기기와 동기화된 것 포함)과 오답노트로 셉니다 — 그 전에 맞히기만 한 문항은 기록이 없어 「안 푼 문항」에 남습니다.</p>
+  <div class="setup-status">
+    <p id="modeHint" class="muted"></p>
+    <p id="trackStats" class="muted hidden"></p>
+    <p id="solvedBasis" class="muted small hidden">「푼 것」은 채점 기록(2026-09-18~, 다른 기기와 동기화된 것 포함)과 오답노트로 셉니다 — 그 전에 맞히기만 한 문항은 기록이 없어 「안 푼 문항」에 남습니다.</p>
+    <p id="wrongCount" class="muted"></p>
+  </div>
   <details id="qlist" class="qlistbox">
     <summary id="qlistSum" class="muted">문항 목록 보기</summary>
     <div id="qlistBody"></div>
   </details>
-  <p id="wrongCount" class="muted"></p>
   <div id="syncNeedKey" class="syncwarn hidden" role="alert">
     <p id="syncNeedKeyText"></p>
     <button id="syncNeedKeyBtn" class="small">동기화 키 넣기</button>
   </div>
-  <div class="row syncrow">
-    <p id="syncStatus" class="muted sync">☁ 오답 동기화 확인 중…</p>
-    <button id="syncBtn" class="small">지금 동기화</button>
+  <div class="setup-sync">
+    <div class="row syncrow">
+      <p id="syncStatus" class="muted sync">☁ 오답 동기화 확인 중…</p>
+      <button id="syncBtn" class="small">지금 동기화</button>
+    </div>
+    <details class="syncopts">
+      <summary class="muted">동기화 설정</summary>
+      <label class="muted" for="syncKey">동기화 키(서버에 SYNC_KEY 를 설정했을 때만 입력)</label>
+      <input type="password" id="syncKey" autocomplete="off" placeholder="비워두면 키 없이 요청" />
+      <p id="syncAuthInfo" class="muted"></p>
+      <button id="syncLinkBtn" class="small">다른 기기 연결 링크</button>
+      <p class="muted">키가 든 링크입니다. 새 기기에서 한 번 열면 키가 저장되고, 그 기기의 기존 오답·학습 기록도 함께 올라갑니다. 본인 기기에만 보내세요.</p>
+      <input type="text" id="syncLinkOut" class="hidden" readonly aria-label="연결 링크" />
+    </details>
   </div>
-  <details class="syncopts">
-    <summary class="muted">동기화 설정</summary>
-    <label class="muted" for="syncKey">동기화 키(서버에 SYNC_KEY 를 설정했을 때만 입력)</label>
-    <input type="password" id="syncKey" autocomplete="off" placeholder="비워두면 키 없이 요청" />
-    <p id="syncAuthInfo" class="muted"></p>
-    <button id="syncLinkBtn" class="small">다른 기기 연결 링크</button>
-    <p class="muted">키가 든 링크입니다. 새 기기에서 한 번 열면 키가 저장되고, 그 기기의 기존 오답·학습 기록도 함께 올라갑니다. 본인 기기에만 보내세요.</p>
-    <input type="text" id="syncLinkOut" class="hidden" readonly aria-label="연결 링크" />
-  </details>
 </section>
 
 <!-- 퀴즈 화면 -->
@@ -205,14 +215,17 @@
 </section>
 
 <footer>
-  <p class="muted">
-    오답과 학습 기록은 이 기기의 브라우저 저장소에 먼저 쌓입니다. Cloudflare 에 배포된 주소에서는
-    <code>/api/wrong</code> 이 오답노트를(<code>state/wrong_sync/</code>), <code>/api/learning</code> 이 풀이 이력을
-    (<code>state/learning_sync/</code>) GitHub 저장소와 합쳐 핸드폰·PC·아이패드가 같은 기록을 봅니다.
-    그 기록으로 매일 새벽 루틴이 틀린 주제의 이론 정리본을 쓰고, 과별 PDF 학습서가 Google Drive 에서 갱신됩니다.
-    GitHub Pages 주소에서는 이 기기에만 남습니다(그때는 「개념 복습 ▸ 학습 기록 내보내기」로 옮깁니다).<br />
-    Android Chrome 메뉴 ▸ <b>홈 화면에 추가</b>(또는 화면의 「📲 앱으로 설치」)로 앱처럼 쓸 수 있고, 한 번 연 문항은 오프라인에서도 열립니다.
-  </p>
+  <details class="foot-help">
+    <summary>동기화 · 오프라인 · 앱 설치 안내</summary>
+    <p class="muted">
+      오답과 학습 기록은 이 기기의 브라우저 저장소에 먼저 쌓입니다. Cloudflare 에 배포된 주소에서는
+      <code>/api/wrong</code> 이 오답노트를(<code>state/wrong_sync/</code>), <code>/api/learning</code> 이 풀이 이력을
+      (<code>state/learning_sync/</code>) GitHub 저장소와 합쳐 핸드폰·PC·아이패드가 같은 기록을 봅니다.
+      그 기록으로 매일 새벽 루틴이 틀린 주제의 이론 정리본을 쓰고, 과별 PDF 학습서가 Google Drive 에서 갱신됩니다.
+      GitHub Pages 주소에서는 이 기기에만 남습니다(그때는 「개념 복습 ▸ 학습 기록 내보내기」로 옮깁니다).<br />
+      Android Chrome 메뉴 ▸ <b>홈 화면에 추가</b>(또는 화면의 「📲 앱으로 설치」)로 앱처럼 쓸 수 있고, 한 번 연 문항은 오프라인에서도 열립니다.
+    </p>
+  </details>
 </footer>
 
 <script src="questions.js"></script>
@@ -225,12 +238,12 @@
 <script src="atlas3d-lesions.js"></script>
 <!-- 앱 코드는 ?v=<sw.js VERSION 번호> 로 부른다(2026-11-02) — GitHub Pages 는 파일마다 10분(max-age=600) 따로 캐시해서
      배포 직후 새 index.html 이 옛 app.js 와 만나 첫 화면이 멈췄다. app.js·learn.js·style.css 등을 고치면 sw.js VERSION 과 함께 올린다. -->
-<script src="zoom.js?v=60"></script>
-<script src="analytics.js?v=60"></script>
-<script src="synckey.js?v=60"></script>
-<script src="learn.js?v=60"></script>
-<script src="app.js?v=60"></script>
-<script src="ink.js?v=60"></script>
-<script src="pwa.js?v=60"></script>
+<script src="zoom.js?v=61"></script>
+<script src="analytics.js?v=61"></script>
+<script src="synckey.js?v=61"></script>
+<script src="learn.js?v=61"></script>
+<script src="app.js?v=61"></script>
+<script src="ink.js?v=61"></script>
+<script src="pwa.js?v=61"></script>
 </body>
 </html>

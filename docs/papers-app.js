@@ -5,6 +5,7 @@
 (function () {
   "use strict";
   var PAPERS = (window.PAPERS || []).slice();
+  var PAGE_SIZE = 30, visibleLimit = PAGE_SIZE;
   var NOTE_KEY = "medkos_paper_notes";
   // 정리본 ↔ 논문 연결(related.js) · 정리본에서 넘어오면 ?id= 로 그 논문만 띄운다
   var REL = window.MEDKOS_RELATED || {};
@@ -182,12 +183,26 @@
       return;
     }
     var noteN = Object.keys(NOTES).length;
-    countEl.textContent = "총 " + PAPERS.length + "편 중 " + rows.length + "편 표시"
+    var shown = ONLY ? rows : rows.slice(0, visibleLimit);
+    countEl.textContent = "총 " + PAPERS.length + "편 중 " + rows.length + "편"
+      + (shown.length < rows.length ? " (현재 " + shown.length + "편 표시)" : " 표시")
       + (noteN ? " · 내 노트 " + noteN + "개" : "");
     if (ONLY) countEl.innerHTML = '정리본에서 고른 논문 1편 · <a href="papers.html">전체 논문 보기</a>';
-    listEl.innerHTML = rows.length
-      ? (sortBy === "citations" ? rows.map(card).join("") : groupedHTML(rows))
+    var bodyHtml = shown.length
+      ? (sortBy === "citations" ? shown.map(card).join("") : groupedHTML(shown))
       : '<div class="empty">조건에 맞는 논문이 없습니다.</div>';
+    if (!ONLY && rows.length > visibleLimit) {
+      var remain = rows.length - visibleLimit;
+      bodyHtml += '<div class="pager-bar">'
+        + '<span class="muted">' + shown.length + " / " + rows.length + "편 표시 중</span>"
+        + '<button type="button" id="papersMoreBtn">더 보기 (+' + Math.min(PAGE_SIZE, remain) + "편)</button>"
+        + '<button type="button" id="papersAllBtn">전체 ' + rows.length + "편 보기</button>"
+        + "</div>";
+    }
+    listEl.innerHTML = bodyHtml;
+    var moreB = $("papersMoreBtn"), allB = $("papersAllBtn");
+    if (moreB) moreB.addEventListener("click", function () { visibleLimit += PAGE_SIZE; render(); });
+    if (allB) allB.addEventListener("click", function () { visibleLimit = rows.length; render(); });
     bindNoteEditors();
   }
 
@@ -222,10 +237,11 @@
     download("medkos-notes.md", out.join("\n"), "text/markdown;charset=utf-8");
   });
 
-  searchEl.addEventListener("input", render);
-  topicEl.addEventListener("change", render);
-  notesOnlyEl.addEventListener("change", render);
-  landmarkOnlyEl.addEventListener("change", render);
-  sortByEl.addEventListener("change", render);
+  function resetAndRender() { visibleLimit = PAGE_SIZE; render(); }
+  searchEl.addEventListener("input", resetAndRender);
+  topicEl.addEventListener("change", resetAndRender);
+  notesOnlyEl.addEventListener("change", resetAndRender);
+  landmarkOnlyEl.addEventListener("change", resetAndRender);
+  sortByEl.addEventListener("change", resetAndRender);
   render();
 })();
