@@ -21,15 +21,15 @@ window.ATLAS3D_LESIONS = {
     "humerus"
    ],
    "partLabels": [
-    "위팔뼈"
+    "Humerus (위팔뼈)"
    ],
    "riskParts": [
     "axillary-nerve-superior-lateral-branch-cutaneous-nerve",
     "axillary-artery"
    ],
    "riskLabels": [
-    "위가쪽위팔피부신경",
-    "겨드랑동맥"
+    "Axillary nerve - superior lateral branch cutaneous nerve (위가쪽위팔피부신경)",
+    "Axillary artery (겨드랑동맥)"
    ],
    "marker": {
     "part": "humerus",
@@ -65,6 +65,7 @@ window.ATLAS3D_LESIONS = {
     ]
    },
    "surgical": null,
+   "staging": null,
    "summary": "위팔뼈 외과목(surgical neck)을 감싸고 도는 겨드랑신경(axillary nerve)과 뒤위팔휘돌이동맥이 어깨 앞쪽 탈구·외과목 골절 시 함께 손상됩니다.",
    "keySigns": [
     "어깨뼈 관절오목에서 위팔뼈 머리가 빠진 위치(전하방 탈구) 확인",
@@ -102,7 +103,7 @@ window.ATLAS3D_LESIONS = {
     "humerus"
    ],
    "partLabels": [
-    "위팔뼈"
+    "Humerus (위팔뼈)"
    ],
    "riskParts": [
     "brachial-artery",
@@ -110,9 +111,9 @@ window.ATLAS3D_LESIONS = {
     "radial-nerve"
    ],
    "riskLabels": [
-    "위팔동맥",
-    "정중신경",
-    "노신경"
+    "Brachial artery (위팔동맥)",
+    "Median nerve (정중신경)",
+    "Radial nerve (노신경)"
    ],
    "marker": {
     "part": "humerus",
@@ -176,6 +177,7 @@ window.ATLAS3D_LESIONS = {
      "고정 후 요골동맥 맥박·정중/척골신경 기능 재확인"
     ]
    },
+   "staging": null,
    "summary": "팔꿈치를 펴고 손을 짚어 넘어질 때 위팔뼈 먼쪽 과상부(supracondylar)가 꺾이며 뒤로 전위됩니다. 앞쪽을 지나는 위팔동맥·정중신경(앞뼈사이신경) 손상 평가가 필수입니다.",
    "keySigns": [
     "팔꿈치 측면 X선에서 앞위팔선(anterior humeral line)이 작은머리(capitellum)를 지나지 못함",
@@ -214,16 +216,16 @@ window.ATLAS3D_LESIONS = {
     "ulna"
    ],
    "partLabels": [
-    "노뼈",
-    "자뼈"
+    "Radius (노뼈)",
+    "Ulna (자뼈)"
    ],
    "riskParts": [
     "median-nerve",
     "radial-nerve"
    ],
    "riskLabels": [
-    "정중신경",
-    "노신경"
+    "Median nerve (정중신경)",
+    "Radial nerve (노신경)"
    ],
    "marker": {
     "part": "radius",
@@ -259,6 +261,7 @@ window.ATLAS3D_LESIONS = {
     ]
    },
    "surgical": null,
+   "staging": null,
    "summary": "소아 전완부 골절은 각형성·전위 정도와 나이별 재형성 여력을 함께 보며, 도수 정복 후 장상지 석고 고정 시 구획증후군과 신경혈관 상태를 확인합니다.",
    "keySigns": [
     "노뼈·자뼈 몸통 연속성 소실 및 각형성/전위 확인",
@@ -313,14 +316,14 @@ window.ATLAS3D_LESIONS = {
     "articular-cartilage-of-radius-distal-end"
    ],
    "partLabels": [
-    "노뼈",
-    "노뼈 먼쪽끝 관절연골"
+    "Radius (노뼈)",
+    "Articular cartilage of radius distal end (노뼈 먼쪽끝 관절연골)"
    ],
    "riskParts": [
     "radial-artery"
    ],
    "riskLabels": [
-    "노동맥"
+    "Radial artery (노동맥)"
    ],
    "marker": {
     "part": "radius",
@@ -356,6 +359,7 @@ window.ATLAS3D_LESIONS = {
     ]
    },
    "surgical": null,
+   "staging": null,
    "summary": "손을 짚고 넘어질 때 원위 노뼈 성장판(비대층, zone of hypertrophy)과 골간단을 가로질러 발생합니다. 2~3주 추적 X선에서 골막 가골(periosteal callus) 형성을 확인합니다.",
    "keySigns": [
     "성장판과 골간단 삼각 골편(Thurston-Holland sign) 동반",
@@ -482,14 +486,14 @@ window.ATLAS3D_LESIONS = {
     "ulna"
    ],
    "partLabels": [
-    "노뼈",
-    "자뼈"
+    "Radius (노뼈)",
+    "Ulna (자뼈)"
    ],
    "riskParts": [
     "radial-artery"
    ],
    "riskLabels": [
-    "노동맥"
+    "Radial artery (노동맥)"
    ],
    "marker": {
     "part": "radius",
@@ -512,6 +516,7 @@ window.ATLAS3D_LESIONS = {
     "style": "torus"
    },
    "surgical": null,
+   "staging": null,
    "summary": "소아의 유연하고 구멍이 많은 골간단 뼈가 축방향 압박력을 받아 피질골이 바깥으로 볼록하게 융기(buckle)되는 안정 골절로, 정복 없이 부목/단상지 고정으로 치유됩니다.",
    "keySigns": [
     "원위 노뼈 등쪽/가쪽 피질의 국소적 돌출(torus) 또는 불완전 굴곡",
@@ -685,13 +690,13 @@ window.ATLAS3D_LESIONS = {
     "scaphoid"
    ],
    "partLabels": [
-    "손배뼈"
+    "Scaphoid (손배뼈)"
    ],
    "riskParts": [
     "radial-artery"
    ],
    "riskLabels": [
-    "노동맥"
+    "Radial artery (노동맥)"
    ],
    "marker": {
     "part": "scaphoid",
@@ -750,6 +755,7 @@ window.ATLAS3D_LESIONS = {
      "노동맥 등쪽 가지 혈류 보존 및 불유합 방지"
     ]
    },
+   "staging": null,
    "summary": "노동맥(radial artery)의 등쪽 가지가 먼쪽에서 역행성으로 혈류를 공급하므로 허리부(waist) 골절 시 몸쪽 골편의 무혈성 괴사(AVN)·불유합 위험이 높습니다. 첫 X선이 정상이어도 엄지 포함 부목 고정 후 10~14일 뒤 재촬영합니다.",
    "keySigns": [
     "해부학적 코담배갑 압통이 있으나 초기 단순 X선은 정상(잠재 골절)일 수 있음",
@@ -859,13 +865,13 @@ window.ATLAS3D_LESIONS = {
     "radius"
    ],
    "partLabels": [
-    "노뼈"
+    "Radius (노뼈)"
    ],
    "riskParts": [
     "ulna"
    ],
    "riskLabels": [
-    "자뼈"
+    "Ulna (자뼈)"
    ],
    "marker": {
     "part": "radius",
@@ -890,6 +896,7 @@ window.ATLAS3D_LESIONS = {
     "translucentHost": true
    },
    "surgical": null,
+   "staging": null,
    "summary": "골단이 닫힌 젊은 성인의 장골 끝(골단–골간단, 특히 원위 노뼈·무릎 주변)에 편심성 골용해성 팽창 병변('비눗방울' 모양)이 생겨 가벼운 외상에도 병적 골절로 발견됩니다.",
    "keySigns": [
     "연골하 뼈까지 닿는 경계 분명한 편심성 골용해 병변(경화성 테두리 없음)",
@@ -929,15 +936,15 @@ window.ATLAS3D_LESIONS = {
    ],
    "partLabels": [
     "Triangular fibro cartilage disc",
-    "반달뼈"
+    "Lunate bone (반달뼈)"
    ],
    "riskParts": [
     "radius",
     "ulna"
    ],
    "riskLabels": [
-    "노뼈",
-    "자뼈"
+    "Radius (노뼈)",
+    "Ulna (자뼈)"
    ],
    "marker": {
     "part": "triangular-fibro-cartilage-disc",
@@ -960,6 +967,7 @@ window.ATLAS3D_LESIONS = {
     "count": 7
    },
    "surgical": null,
+   "staging": null,
    "summary": "CPPD에서는 자뼈 먼쪽끝과 손목뼈 사이의 삼각섬유연골복합체(TFCC)에 선형 석회침착이 보이며, 류마티스 관절염은 MCP·PIP·손목관절을 대칭적으로 침범해 관절간격 협소·미란·아탈구를 만듭니다.",
    "keySigns": [
     "자뼈 먼쪽끝 관절면 위 TFCC 내 얇은 선형 석회 음영(연골석회화증)",
@@ -1068,13 +1076,13 @@ window.ATLAS3D_LESIONS = {
     "atlas-c1"
    ],
    "partLabels": [
-    "고리뼈"
+    "Atlas (C1) (고리뼈)"
    ],
    "riskParts": [
     "axis-c2"
    ],
    "riskLabels": [
-    "중쇠뼈"
+    "Axis (C2) (중쇠뼈)"
    ],
    "marker": {
     "part": "atlas-c1",
@@ -1110,6 +1118,7 @@ window.ATLAS3D_LESIONS = {
     ]
    },
    "surgical": null,
+   "staging": null,
    "summary": "다이빙 등 정수리 축방향 압박 시 뒤통수뼈 관절융기가 쐐기처럼 고리뼈(C1)의 외측덩이를 바깥으로 밀어 앞고리·뒤고리가 함께 부러집니다. 횡인대(transverse ligament) 파열 여부가 안정성을 가릅니다.",
    "keySigns": [
     "축상 CT에서 고리뼈 앞·뒤고리 양측/다발 골절선 확인",
@@ -1204,13 +1213,13 @@ window.ATLAS3D_LESIONS = {
     "axis-c2"
    ],
    "partLabels": [
-    "중쇠뼈"
+    "Axis (C2) (중쇠뼈)"
    ],
    "riskParts": [
     "atlas-c1"
    ],
    "riskLabels": [
-    "고리뼈"
+    "Atlas (C1) (고리뼈)"
    ],
    "marker": {
     "part": "axis-c2",
@@ -1246,6 +1255,7 @@ window.ATLAS3D_LESIONS = {
     ]
    },
    "surgical": null,
+   "staging": null,
    "summary": "고령 낙상에서 턱을 부딪쳐 과신전될 때 빈발하는 II형 치아돌기(odontoid) 기저부 골절은 혈류 공급이 취약해 불유합 위험이 크고 불안정합니다.",
    "keySigns": [
     "시상·관상 경추 CT에서 치아돌기 기저부(몸통 이행부) 횡골절 및 전위",
@@ -1356,14 +1366,14 @@ window.ATLAS3D_LESIONS = {
     "axis-c2"
    ],
    "partLabels": [
-    "고리뼈",
-    "중쇠뼈"
+    "Atlas (C1) (고리뼈)",
+    "Axis (C2) (중쇠뼈)"
    ],
    "riskParts": [
     "intervertebral-disc-c2-c3"
    ],
    "riskLabels": [
-    "척추사이원반"
+    "Intervertebral disc C2-C3 (척추사이원반)"
    ],
    "marker": {
     "part": "atlas-c1",
@@ -1394,6 +1404,7 @@ window.ATLAS3D_LESIONS = {
     ]
    },
    "surgical": null,
+   "staging": null,
    "summary": "소아 외상·인두염(Grisel) 뒤 고개가 한쪽으로 기울고 돌아가지 않을 때 C1-C2 회전 아탈구를 의심합니다. 고리뒤통수 해리는 견인(traction) 금기이며 엄격 고정 후 후두-경추 유합술이 필요합니다.",
    "keySigns": [
     "축상 CT에서 C1 고리가 C2 위에 비대칭 회전·전위(ADI 증가 여부로 횡인대 평가)",
@@ -1560,15 +1571,15 @@ window.ATLAS3D_LESIONS = {
     "vertebra-t11"
    ],
    "partLabels": [
-    "열두째등뼈",
-    "첫째허리뼈",
-    "열한째등뼈"
+    "Vertebra T12 (열두째등뼈)",
+    "Vertebra L1 (첫째허리뼈)",
+    "Vertebra T11 (열한째등뼈)"
    ],
    "riskParts": [
     "cauda-equina"
    ],
    "riskLabels": [
-    "말총"
+    "Cauda equina (말총)"
    ],
    "marker": {
     "part": "vertebra-t12",
@@ -1632,6 +1643,7 @@ window.ATLAS3D_LESIONS = {
      "로드 연결 및 척주 정렬 복원 후 골이식 유합"
     ]
    },
+   "staging": null,
    "summary": "단단한 흉추와 유연한 요추가 만나는 흉요추 이행부(T11–L2)는 파열골절(burst fracture)과 압박골절이 가장 흔합니다. 뒤기둥(posterior column) 침범과 척추관 내 골편 돌출이 신경 손상을 결정합니다.",
    "keySigns": [
     "시상 CT에서 척추체 앞뒤 높이 감소 및 뒤쪽 골편의 척추관 후방 돌출(retropulsion)",
@@ -1702,16 +1714,16 @@ window.ATLAS3D_LESIONS = {
     "intervertebral-disc-l4-l5"
    ],
    "partLabels": [
-    "척추사이원반",
-    "척추사이원반"
+    "Intervertebral disc L5-S1 (척추사이원반)",
+    "Intervertebral disc L4-L5 (척추사이원반)"
    ],
    "riskParts": [
     "cauda-equina",
     "vertebra-l5"
    ],
    "riskLabels": [
-    "말총",
-    "다섯째허리뼈"
+    "Cauda equina (말총)",
+    "Vertebra L5 (다섯째허리뼈)"
    ],
    "marker": {
     "part": "intervertebral-disc-l5-s1",
@@ -1761,6 +1773,7 @@ window.ATLAS3D_LESIONS = {
      "탈출된 수핵 조각 제거 후 신경근 자유 이동 확인"
     ]
    },
+   "staging": null,
    "summary": "뒤세로인대(PLL)가 가운데서 버티므로 후외측(posterolateral) 탈출이 가장 흔하며, L4–L5 탈출은 L5 신경근(엄지 발등 굽힘 약화), L5–S1 탈출은 S1 신경근(발목 반사 감소·발바닥 굽힘 약화)을 누릅니다.",
    "keySigns": [
     "시상·축상 T2 강조 MRI에서 추간판의 후외측 돌출 및 신경근 압박",
@@ -1816,9 +1829,9 @@ window.ATLAS3D_LESIONS = {
     "vertebra-l1"
    ],
    "partLabels": [
-    "넷째등뼈",
-    "열째등뼈",
-    "첫째허리뼈"
+    "Vertebra T4 (넷째등뼈)",
+    "Vertebra T10 (열째등뼈)",
+    "Vertebra L1 (첫째허리뼈)"
    ],
    "riskParts": [],
    "riskLabels": [],
@@ -1847,6 +1860,7 @@ window.ATLAS3D_LESIONS = {
     ]
    },
    "surgical": null,
+   "staging": null,
    "summary": "척추의 가쪽 휨(측만)과 축 회전이 동반되는 3차원 변형으로, 기립 전척추 X선에서 Cobb 각도가 45~50° 이상이거나 진행하면 수술적 교정·유합술 적응증이 됩니다.",
    "keySigns": [
     "전후면 전척추 X선에서 흉추부 만곡과 척추뼈 고리뿌리(pedicle) 비대칭 회전",
@@ -1886,15 +1900,15 @@ window.ATLAS3D_LESIONS = {
     "sacrum"
    ],
    "partLabels": [
-    "엉치엉덩관절 관절연골 (엉치뼈)",
-    "엉치엉덩관절 관절연골 (볼기뼈)",
-    "엉치뼈"
+    "Articular cartilage of sacroiliac joint on sacrum (엉치엉덩관절 관절연골 (엉치뼈))",
+    "Articular cartilage of sacroiliac joint on hip bone (엉치엉덩관절 관절연골 (볼기뼈))",
+    "Sacrum (엉치뼈)"
    ],
    "riskParts": [
     "hip-bone"
    ],
    "riskLabels": [
-    "볼기뼈"
+    "Hip bone (볼기뼈)"
    ],
    "marker": {
     "part": "art-cart-of-sacroiliac-joint-on-sacrum",
@@ -1917,6 +1931,7 @@ window.ATLAS3D_LESIONS = {
     "count": 8
    },
    "surgical": null,
+   "staging": null,
    "summary": "만성 염증성 요통을 보이는 젊은 성인에서 X선이 정상이어도 엉치엉덩관절 반축상 STIR MRI의 연골하 골수 부종(활동성 염증)으로 조기 진단합니다.",
    "keySigns": [
     "STIR/T2 지방억제 MRI에서 천장관절 연골하 골수 부종(고신호)",
@@ -1985,15 +2000,15 @@ window.ATLAS3D_LESIONS = {
     "femur"
    ],
    "partLabels": [
-    "넙다리뼈"
+    "Femur (넙다리뼈)"
    ],
    "riskParts": [
     "medial-circumflex-femoral-artery",
     "lateral-circumflex-femoral-artery"
    ],
    "riskLabels": [
-    "안쪽넙다리휘돌이동맥",
-    "가쪽넙다리휘돌이동맥"
+    "Medial circumflex femoral artery (안쪽넙다리휘돌이동맥)",
+    "Lateral circumflex femoral artery (가쪽넙다리휘돌이동맥)"
    ],
    "marker": {
     "part": "femur",
@@ -2057,6 +2072,7 @@ window.ATLAS3D_LESIONS = {
      "이중극성(bipolar) 인공 골두 정복 및 관절 안정성 검증"
     ]
    },
+   "staging": null,
    "summary": "대퇴골두 혈류 대부분을 공급하는 안쪽넙다리휘돌이동맥(MFCA)의 관절주머니내 가지가 대퇴경부를 따라 올라가므로, 전위된 관절주머니내(골두하·경부) 골절은 불유합·무혈성 괴사 위험이 높아 고령에서 인공관절 치환술을 시행합니다.",
    "keySigns": [
     "Shenton 선 불연속과 대퇴경부 골절선·외회전 단축 변형",
@@ -2119,14 +2135,14 @@ window.ATLAS3D_LESIONS = {
     "hip-bone"
    ],
    "partLabels": [
-    "넙다리뼈",
-    "볼기뼈"
+    "Femur (넙다리뼈)",
+    "Hip bone (볼기뼈)"
    ],
    "riskParts": [
     "sciatic-nerve"
    ],
    "riskLabels": [
-    "궁둥신경"
+    "Sciatic nerve (궁둥신경)"
    ],
    "marker": {
     "part": "hip-bone",
@@ -2157,6 +2173,7 @@ window.ATLAS3D_LESIONS = {
     ]
    },
    "surgical": null,
+   "staging": null,
    "summary": "앉은 자세의 계기판 충돌 등으로 고관절이 뒤쪽으로 탈구되면 넙다리뼈 머리가 바로 뒤를 지나는 궁둥신경(sciatic nerve, 특히 온종아리신경 분지)을 압박·손상시킵니다.",
    "keySigns": [
     "골반 AP에서 대퇴골두가 비구(acetabulum) 위·바깥쪽으로 이탈하고 작아 보임",
@@ -2195,14 +2212,14 @@ window.ATLAS3D_LESIONS = {
     "femur"
    ],
    "partLabels": [
-    "넙다리뼈머리 관절연골",
-    "넙다리뼈"
+    "Articular cartilage of femur head (넙다리뼈머리 관절연골)",
+    "Femur (넙다리뼈)"
    ],
    "riskParts": [
     "hip-bone"
    ],
    "riskLabels": [
-    "볼기뼈"
+    "Hip bone (볼기뼈)"
    ],
    "marker": {
     "part": "art-cart-of-femur-head",
@@ -2256,6 +2273,7 @@ window.ATLAS3D_LESIONS = {
      "단일 6.5/7.3 mm 유관나사 삽입(관절면 5 mm 이내 관통 금지)"
     ]
    },
+   "staging": null,
    "summary": "사춘기 성장 급증기·비만 청소년에서 대퇴경부 골간단이 앞위쪽으로 이동하고 대퇴골두 골단이 뒤아래쪽으로 미끄러집니다. 추가 전위와 무혈성 괴사를 막기 위해 정위치 나사 고정(in situ pinning)을 시행합니다.",
    "keySigns": [
     "Klein 선(대퇴경부 위쪽 모서리 연장선)이 대퇴골두 골단 바깥쪽을 지나지 못함",
@@ -2324,15 +2342,15 @@ window.ATLAS3D_LESIONS = {
     "tibia"
    ],
    "partLabels": [
-    "정강뼈"
+    "Tibia (정강뼈)"
    ],
    "riskParts": [
     "fibula",
     "anterior-tibial-artery"
    ],
    "riskLabels": [
-    "종아리뼈",
-    "앞정강동맥"
+    "Fibula (종아리뼈)",
+    "Anterior tibial artery (앞정강동맥)"
    ],
    "marker": {
     "part": "tibia",
@@ -2368,6 +2386,7 @@ window.ATLAS3D_LESIONS = {
     ]
    },
    "surgical": null,
+   "staging": null,
    "summary": "유아·아동이 트램펄린·미끄럼틀 등에서 비틀림 힘을 받은 뒤 다리를 딛지 못할 때 정강뼈 먼쪽/중간부 나선 골절이 흔합니다. 초기 X선에서 미세한 골절선만 보이기도 합니다.",
    "keySigns": [
     "정강뼈 몸통의 사선/나선 골절선(때로 초기엔 희미함)",
@@ -2406,14 +2425,14 @@ window.ATLAS3D_LESIONS = {
     "left-zygomatic-bone"
    ],
    "partLabels": [
-    "왼위턱뼈",
-    "왼광대뼈"
+    "Left maxilla (왼위턱뼈)",
+    "Left zygomatic bone (왼광대뼈)"
    ],
    "riskParts": [
     "left-optic-nerve"
    ],
    "riskLabels": [
-    "왼시각신경"
+    "Left optic nerve (왼시각신경)"
    ],
    "marker": {
     "part": "left-maxilla",
@@ -2449,6 +2468,7 @@ window.ATLAS3D_LESIONS = {
     ]
    },
    "surgical": null,
+   "staging": null,
    "summary": "안구에 가해진 둔상으로 가장 얇은 안와 바닥(위턱뼈 윗벽)이 위턱굴로 꺼지며 아래곧은근 포착(상방 주시 복시)과 눈확아래신경 손상(동측 뺨·윗입술 감각저하)을 일으킵니다.",
    "keySigns": [
     "관상 안와 CT에서 안와 바닥 뼈 결손 및 위턱굴 내 안와 지방·근육 탈출('눈물방울 징후')",
@@ -2486,15 +2506,15 @@ window.ATLAS3D_LESIONS = {
     "occipital-bone"
    ],
    "partLabels": [
-    "뒤통수뼈"
+    "Occipital bone (뒤통수뼈)"
    ],
    "riskParts": [
     "right-hypoglossal-nerve-xii",
     "right-glossopharyngeal-nerve-ix"
    ],
    "riskLabels": [
-    "오른혀밑신경",
-    "오른혀인두신경"
+    "Right hypoglossal nerve (XII) (오른혀밑신경)",
+    "Right glossopharyngeal nerve (IX) (오른혀인두신경)"
    ],
    "marker": {
     "part": "occipital-bone",
@@ -2530,6 +2550,7 @@ window.ATLAS3D_LESIONS = {
     ]
    },
    "surgical": null,
+   "staging": null,
    "summary": "뒤통수뼈 관절융기(occipital condyle) 및 목정맥구멍·혀밑신경관 주변 골절 시 혀인두·미주·더부·혀밑신경(Collet-Sicard/Vernet 증후군)이 마비되어 쉰 목소리·삼킴 곤란·혀 치우침이 생깁니다.",
    "keySigns": [
     "골 창(bone window) 두개저 CT에서 뒤통수뼈 관절융기/혀밑신경관 골절선",
@@ -2584,14 +2605,14 @@ window.ATLAS3D_LESIONS = {
     "neurohypophysis"
    ],
    "partLabels": [
-    "샘뇌하수체",
-    "신경뇌하수체"
+    "Adenohypophysis (샘뇌하수체)",
+    "Neurohypophysis (신경뇌하수체)"
    ],
    "riskParts": [
     "optic-chiasm"
    ],
    "riskLabels": [
-    "시각교차"
+    "Optic chiasm (시각교차)"
    ],
    "marker": {
     "part": "adenohypophysis",
@@ -2639,6 +2660,7 @@ window.ATLAS3D_LESIONS = {
      "종괴 감압·절제 후 시각교차 하강 및 뇌척수액 누출 차단 재건"
     ]
    },
+   "staging": null,
    "summary": "안장(sella turcica)에서 위로 자란 뇌하수체 거대샘종·두개인두종이 바로 위를 가로지르는 시각교차(optic chiasm)의 교차 섬유(코쪽 망막 섬유)를 아래에서 눌러 양이측 반맹을 유발합니다.",
    "keySigns": [
     "시상·관상 뇌 MRI에서 안장위수조로 솟아오른 종괴가 시각교차를 위로 들어 올림",
@@ -2677,14 +2699,14 @@ window.ATLAS3D_LESIONS = {
     "postcommunicating-part-of-right-posterior-cerebral-artery"
    ],
    "partLabels": [
-    "왼중간대뇌동맥",
-    "오른뒤대뇌동맥"
+    "Insular part of left middle cerebral artery (왼중간대뇌동맥)",
+    "Postcommunicating part of right posterior cerebral artery (오른뒤대뇌동맥)"
    ],
    "riskParts": [
     "sphenoid-part-of-left-middle-cerebral-artery"
    ],
    "riskLabels": [
-    "왼중간대뇌동맥"
+    "Sphenoid part of left middle cerebral artery (왼중간대뇌동맥)"
    ],
    "marker": {
     "part": "insular-part-of-left-middle-cerebral-artery",
@@ -2708,6 +2730,7 @@ window.ATLAS3D_LESIONS = {
     "style": "thrombus"
    },
    "surgical": null,
+   "staging": null,
    "summary": "중간대뇌동맥(MCA) 폐색은 반대측 얼굴·팔 위주 마비와 실어증(우성 반구), 관통동맥(열공)은 얼굴·팔·다리 균등 순수운동마비, 뒤대뇌동맥(PCA)은 황반보존 동측 반맹을 일으킵니다.",
    "keySigns": [
     "DWI 고신호 + ADC 저신호 = 세포독성 부종을 동반한 급성 허혈성 뇌경색",
@@ -2783,40 +2806,48 @@ window.ATLAS3D_LESIONS = {
   },
   {
    "id": "lesion.neuro.glioblastoma-ms",
-   "title": "교모세포종 · 다발경화증 뇌실질 병변 MRI",
-   "en": "Glioblastoma (ring-enhancing) & Multiple sclerosis (FLAIR plaques)",
+   "title": "교모세포종(GBM) 부위·진행 3D & 다발경화증 MRI",
+   "en": "Glioblastoma (lobe/butterfly callosal invasion) & Multiple sclerosis MRI",
    "category": "lesion",
    "area": "머리 · 뇌 · 눈",
    "scene": "brain",
    "sceneTitle": "뇌 · 뇌동맥",
    "parts": [
     "right-anterior-parietal-artery",
-    "insular-part-of-right-middle-cerebral-artery"
+    "insular-part-of-right-middle-cerebral-artery",
+    "right-superior-frontal-gyrus",
+    "right-superior-parietal-lobule"
    ],
    "partLabels": [
-    "오른앞마루동맥",
-    "오른중간대뇌동맥"
+    "Right anterior parietal artery (오른앞마루동맥)",
+    "Insular part of right middle cerebral artery (오른중간대뇌동맥)",
+    "Right superior frontal gyrus (오른위이마이랑)",
+    "Right superior parietal lobule (오른위마루소엽)"
    ],
-   "riskParts": [],
-   "riskLabels": [],
+   "riskParts": [
+    "corpus-callosum"
+   ],
+   "riskLabels": [
+    "Corpus callosum (뇌들보)"
+   ],
    "marker": {
-    "part": "right-anterior-parietal-artery",
+    "part": "right-superior-frontal-gyrus",
     "rel": [
      0.0,
-     0.5,
+     0.55,
      0.0
     ],
     "kind": "lesion"
    },
    "model3d": {
     "type": "tumor_mass",
-    "part": "right-anterior-parietal-artery",
+    "part": "right-superior-frontal-gyrus",
     "rel": [
      0.0,
      0.55,
      0.0
     ],
-    "radius": 0.42,
+    "radius": 0.36,
     "style": "necrotic",
     "edema": true,
     "translucentHost": false
@@ -2825,17 +2856,151 @@ window.ATLAS3D_LESIONS = {
     "kind": "resection_wedge",
     "label": "신경항법 유도 최대 안전 절제 범위 (5-ALA / FLAIR 경계)",
     "note": "고리 조영증강 중심 괴사·활발 종양 부위를 피질 기능 영역 손상 없이 최대한 절제하고 주변 혈관성 부종 경계를 구분합니다.",
-    "part": "right-anterior-parietal-artery",
+    "part": "right-superior-frontal-gyrus",
     "rel": [
      0.0,
      0.55,
      0.0
     ],
-    "radius": 0.6,
+    "radius": 0.54,
     "steps": [
      "신경항법(neuronavigation) 및 운동·언어 피질 매핑으로 접근 경로 설정",
      "5-ALA 형광 유도 하 조영증강 종양 코어 최대 안전 절제",
      "지혈 클립/전기소작 후 주변 FLAIR 침윤 경계(방사선+테모졸로미드 병행 대상) 확인"
+    ]
+   },
+   "staging": {
+    "sites": [
+     {
+      "id": "r-frontal",
+      "label": "우측 전두엽 (Superior frontal)",
+      "en": "Right superior frontal gyrus",
+      "part": "right-superior-frontal-gyrus",
+      "partLabel": "Right superior frontal gyrus (오른위이마이랑)",
+      "rel": [
+       0.0,
+       0.55,
+       0.0
+      ],
+      "surgical_note": "운동앞피질·보조운동영역 보존을 위한 각성/피질자극 매핑 후 최대 안전 절제 시행"
+     },
+     {
+      "id": "r-parietal",
+      "label": "우측 두정엽 (Superior parietal)",
+      "en": "Right superior parietal lobule",
+      "part": "right-superior-parietal-lobule",
+      "partLabel": "Right superior parietal lobule (오른위마루소엽)",
+      "rel": [
+       0.0,
+       0.52,
+       0.0
+      ],
+      "surgical_note": "일차감각피질·시각방사 경로 보존을 고려한 뇌고랑 접근 절제"
+     },
+     {
+      "id": "r-temporal",
+      "label": "우측 측두엽 (Middle temporal)",
+      "en": "Right middle temporal gyrus",
+      "part": "right-middle-temporal-gyrus",
+      "partLabel": "Right middle temporal gyrus (오른중간관자이랑)",
+      "rel": [
+       0.0,
+       0.5,
+       0.0
+      ],
+      "surgical_note": "측뇌실 측두각·시신경방사(Meyer loop) 침범 여부를 DTI 추적 후 절제"
+     },
+     {
+      "id": "r-occipital",
+      "label": "우측 후두엽 (Occipital lobe)",
+      "en": "Right occipital lobe",
+      "part": "right-occipital-lobe",
+      "partLabel": "Right occipital lobe (오른뒤통수엽)",
+      "rel": [
+       0.0,
+       0.5,
+       0.0
+      ],
+      "surgical_note": "조거피질 시야 결손 위험을 설명하고 후두극 절제연 확보"
+     }
+    ],
+    "stages": [
+     {
+      "id": "g2",
+      "label": "Grade II–III (국한 침윤)",
+      "tnm": "Localized FLAIR",
+      "summary": "피질하 백질에 국한된 초기 침윤성 신경교종 단계로 정중선 이동이 경미합니다.",
+      "radius_scale": 0.72,
+      "invade_parts": [],
+      "invadeLabels": [],
+      "thrombus_parts": [],
+      "thrombusLabels": [],
+      "node_parts": [],
+      "nodeLabels": [],
+      "met_parts": [],
+      "metLabels": [],
+      "surgical_note": "T2/FLAIR 이상 신호 전 범위를 기능 보존 하에 아전/전절제 목표."
+     },
+     {
+      "id": "g4-ring",
+      "label": "Grade IV (고리 조영증강)",
+      "tnm": "IDH-wt GBM",
+      "summary": "중심 괴사·불규칙 고리 조영증강과 주변 혈관성 부종(FLAIR)이 뚜렷해집니다.",
+      "radius_scale": 1.05,
+      "invade_parts": [],
+      "invadeLabels": [],
+      "thrombus_parts": [],
+      "thrombusLabels": [],
+      "node_parts": [],
+      "nodeLabels": [],
+      "met_parts": [],
+      "metLabels": [],
+      "surgical_note": "조영증강 종양 핵 95% 이상 최대 안전 절제 + Stupp(RT+TMZ) 표준 치료."
+     },
+     {
+      "id": "g4-butterfly",
+      "label": "뇌량 침범 (Butterfly)",
+      "tnm": "Corpus Callosum",
+      "summary": "뇌량(corpus callosum) 백질로를 따라 반대쪽 반구로 교차 침범하는 나비 모양 교모세포종입니다.",
+      "radius_scale": 1.32,
+      "invade_parts": [
+       "corpus-callosum"
+      ],
+      "invadeLabels": [
+       "Corpus callosum (뇌들보)"
+      ],
+      "thrombus_parts": [],
+      "thrombusLabels": [],
+      "node_parts": [],
+      "nodeLabels": [],
+      "met_parts": [],
+      "metLabels": [],
+      "surgical_note": "양측 반구 침범 시 무리한 일괄 절제 대신 조직생검 후 방사선·항암 병합 치료 우선."
+     },
+     {
+      "id": "g4-multifocal",
+      "label": "반대반구 · 다발 파종",
+      "tnm": "Multifocal Spread",
+      "summary": "뇌량 침범과 더불어 반대쪽 전두엽까지 다발성 위성 병변이 파종된 진행기입니다.",
+      "radius_scale": 1.5,
+      "invade_parts": [
+       "corpus-callosum"
+      ],
+      "invadeLabels": [
+       "Corpus callosum (뇌들보)"
+      ],
+      "thrombus_parts": [],
+      "thrombusLabels": [],
+      "node_parts": [],
+      "nodeLabels": [],
+      "met_parts": [
+       "left-superior-frontal-gyrus"
+      ],
+      "metLabels": [
+       "Left superior frontal gyrus (왼위이마이랑)"
+      ],
+      "surgical_note": "증상 완화 감압 또는 표적 생검 후 전신/방사선 완화 요법 시행."
+     }
     ]
    },
    "summary": "혈액뇌장벽(BBB) 파괴를 동반한 교모세포종은 중심 괴사·불규칙 고리 조영증강과 정중선 이동을 보이며, 다발경화증은 뇌실옆·피질옆 백질에 수직 배열(Dawson fingers)을 보입니다.",
@@ -2972,9 +3137,9 @@ window.ATLAS3D_LESIONS = {
     "optic-disc"
    ],
    "partLabels": [
-    "망막",
-    "황반",
-    "시각신경원반"
+    "Retina (망막)",
+    "Macula (macula lutea) (황반)",
+    "Optic disc (시각신경원반)"
    ],
    "riskParts": [],
    "riskLabels": [],
@@ -3000,6 +3165,7 @@ window.ATLAS3D_LESIONS = {
     "spotPart": "macula-macula-lutea"
    },
    "surgical": null,
+   "staging": null,
    "summary": "망막중심동맥폐쇄(CRAO)는 창백한 허혈 망막 속 앵두반점, 망막중심정맥폐쇄(CRVO)는 전 사분면 출혈('피와 천둥'), 유두부종은 시신경유두 경계 소실과 정맥 울혈을 보입니다.",
    "keySigns": [
     "시신경유두(optic disc) 부종/경계 소실 vs 황반(macula) 체리 반점·드루젠·부종 비교",
@@ -3189,15 +3355,15 @@ window.ATLAS3D_LESIONS = {
     "lens"
    ],
    "partLabels": [
-    "각막",
-    "홍채",
-    "수정체"
+    "Cornea (각막)",
+    "Iris (홍채)",
+    "Lens (수정체)"
    ],
    "riskParts": [
     "vitreous-body-vitreous-humor"
    ],
    "riskLabels": [
-    "유리체"
+    "Vitreous body (vitreous humor) (유리체)"
    ],
    "marker": {
     "part": "cornea",
@@ -3222,6 +3388,7 @@ window.ATLAS3D_LESIONS = {
     "translucentHost": true
    },
    "surgical": null,
+   "staging": null,
    "summary": "백내장 등 안구내 수술 뒤 발생하는 감염 안내염은 전방 아래쪽에 하얀 고름층(전방축농, hypopyon)과 유리체 혼탁을 보이며, 철 이물 잔류 시 안구 철침착증(siderosis)을 일으킵니다.",
    "keySigns": [
     "앞방 아래쪽 수평 경계의 전방축농과 결막 충혈·각막 부종",
@@ -3285,17 +3452,17 @@ window.ATLAS3D_LESIONS = {
     "left-arytenoid-cartilage"
    ],
    "partLabels": [
-    "후두덮개",
-    "왼목구멍편도",
-    "왼모뿔연골"
+    "Epiglottis (epiglottic cartilage) (후두덮개)",
+    "Left palatine tonsil (왼목구멍편도)",
+    "Left arytenoid cartilage (왼모뿔연골)"
    ],
    "riskParts": [
     "thyroid-cartilage",
     "cricoid-cartilage"
    ],
    "riskLabels": [
-    "방패연골",
-    "반지연골"
+    "Thyroid cartilage (방패연골)",
+    "Cricoid cartilage (반지연골)"
    ],
    "marker": {
     "part": "epiglottis-epiglottic-cartilage",
@@ -3318,6 +3485,7 @@ window.ATLAS3D_LESIONS = {
     "style": "wall_thickening"
    },
    "surgical": null,
+   "staging": null,
    "summary": "후두개염은 침 흘림과 상기도 폐색 위험으로 검사 전 수술실 기도 확보가 우선이고, 편도주위 농양은 목젖 편위와 개구장애, 왼쪽 성대마비는 대동맥활 밑을 도는 왼쪽 되돌이후두신경 압박을 감별해야 합니다.",
    "keySigns": [
     "부어오른 체리빛 후두개(thumbprint sign) — 억지 인두 진찰 금지",
@@ -3404,14 +3572,14 @@ window.ATLAS3D_LESIONS = {
     "descending-thoracic-aorta"
    ],
    "partLabels": [
-    "대동맥활",
-    "내림대동맥"
+    "Arch of aorta (대동맥활)",
+    "Descending thoracic aorta (내림대동맥)"
    ],
    "riskParts": [
     "ascending-aorta"
    ],
    "riskLabels": [
-    "오름대동맥"
+    "Ascending aorta (오름대동맥)"
    ],
    "marker": {
     "part": "descending-thoracic-aorta",
@@ -3459,6 +3627,7 @@ window.ATLAS3D_LESIONS = {
      "가강 혈전 유도 및 내장·척수 관류(하반신 마비 예방) 확인"
     ]
    },
+   "staging": null,
    "summary": "가슴·등으로 찢어지는 통증 또는 감속 외상(대동맥 협부, aortic isthmus)에서 발생합니다. 내막판(intimal flap)이 참강과 가강을 나누며, 혈관확장제 전에 먼저 정맥 베타차단제(esmolol/labetalol)로 심박수와 수축력을 낮춥니다.",
    "keySigns": [
     "조영 CT에서 내막판과 조영 정도·크기가 다른 참강/가강 확인",
@@ -3522,9 +3691,9 @@ window.ATLAS3D_LESIONS = {
     "right-pulmonary-artery"
    ],
    "partLabels": [
-    "허파동맥",
-    "왼허파동맥",
-    "오른허파동맥"
+    "Pulmonary trunk (허파동맥)",
+    "Left pulmonary artery (왼허파동맥)",
+    "Right pulmonary artery (오른허파동맥)"
    ],
    "riskParts": [],
    "riskLabels": [],
@@ -3550,6 +3719,7 @@ window.ATLAS3D_LESIONS = {
     "style": "thrombus"
    },
    "surgical": null,
+   "staging": null,
    "summary": "폐동맥 줄기 갈림부(saddle)와 양쪽 주폐동맥 내 조영 결손(혈전)이 보이며, 폐혈관 저항 급증으로 우심실 확장(RV/LV 비 > 1.0) 및 심실사이막 편평화가 동반되면 조기 위험도 분류 후 항응고·재관류를 결정합니다.",
    "keySigns": [
     "조영 CT 폐동맥조영(CTPA)에서 폐동맥 내강 안 저음영 충만결손",
@@ -3655,15 +3825,15 @@ window.ATLAS3D_LESIONS = {
    ],
    "partLabels": [
     "Wall of ventricle",
-    "앞심실사이가지"
+    "Trunk of anterior interventricular branch of left coronary artery (앞심실사이가지)"
    ],
    "riskParts": [
     "cavity-of-left-ventricle",
     "cavity-of-right-ventricle"
    ],
    "riskLabels": [
-    "심실안",
-    "심실안"
+    "Cavity of left ventricle (심실안)",
+    "Cavity of right ventricle (심실안)"
    ],
    "marker": {
     "part": "trunk-of-anterior-interventricular-branch-of-left-coronary-a",
@@ -3687,6 +3857,7 @@ window.ATLAS3D_LESIONS = {
     "secondaryPart": "trunk-of-anterior-interventricular-branch-of-left-coronary-a"
    },
    "surgical": null,
+   "staging": null,
    "summary": "허혈성 경색은 심내막하(subendocardial)부터 관상동맥 영역을 따르는 반면, 심근염·루푸스 LGE는 심외막하(subepicardial)를 침범합니다. 외상 뒤 심장압전은 우심실 이완기 허탈을 보이며 초음파 유도 심낭천자가 치료입니다.",
    "keySigns": [
     "LGE 층 구분: 관상동맥 영역 심내막하(허혈) vs 비허혈 심외막하(심근염)",
@@ -3772,15 +3943,15 @@ window.ATLAS3D_LESIONS = {
     "trachea"
    ],
    "partLabels": [
-    "가로막",
-    "오른기관지",
-    "기관"
+    "Diaphragm (가로막)",
+    "Right main bronchus proper (오른기관지)",
+    "Trachea (기관)"
    ],
    "riskParts": [
     "esophagus"
    ],
    "riskLabels": [
-    "식도"
+    "Esophagus (식도)"
    ],
    "marker": {
     "part": "diaphragm",
@@ -3831,6 +4002,7 @@ window.ATLAS3D_LESIONS = {
      "흉관 삽입 후 수봉배액병 연결(시간당 200 mL 이상 혈액 시 개흉술 고려)"
     ]
    },
+   "staging": null,
    "summary": "복부 둔상 뒤 왼쪽 가로막이 파열되면 위·대장이 왼쪽 흉강으로 탈출합니다. 흉부 둔상 혈기흉은 즉시 흉관삽관술, 기도 이물 흡인은 강직 기관지내시경 제거가 필요합니다.",
    "keySigns": [
     "가로막 파열: 왼쪽 흉강 내 장관 가스·비위관 코일(collar sign)",
@@ -4033,6 +4205,364 @@ window.ATLAS3D_LESIONS = {
    ]
   },
   {
+   "id": "lesion.pulm.lung-cancer-staging",
+   "title": "폐암 5엽 발생 · TNM 병기(N1–N3 · 종격동/SVC 침범) 3D 시뮬레이션",
+   "en": "Lung Carcinoma — 5 Lobes & AJCC TNM Staging (N1–N3, SVC & Mediastinal Invasion)",
+   "category": "lesion",
+   "area": "가슴 · 심장 · 허파 · 유방",
+   "scene": "zanat-thorax",
+   "sceneTitle": "기관 · 기관지 · 미주신경",
+   "parts": [
+    "superior-lobe-of-right-lung",
+    "inferior-lobe-of-right-lung",
+    "superior-lobe-of-left-lung"
+   ],
+   "partLabels": [
+    "Superior lobe of right lung (오른허파)",
+    "Inferior lobe of right lung (오른허파)",
+    "Superior lobe of left lung (왼허파)"
+   ],
+   "riskParts": [
+    "trachea",
+    "oesophagus",
+    "superior-vena-cava",
+    "thoracic-aorta"
+   ],
+   "riskLabels": [
+    "Trachea (기관)",
+    "Oesophagus (식도)",
+    "Superior vena cava (위대정맥)",
+    "Thoracic aorta (내림대동맥)"
+   ],
+   "marker": {
+    "part": "superior-lobe-of-right-lung",
+    "rel": [
+     0.0,
+     0.52,
+     0.0
+    ],
+    "kind": "lesion"
+   },
+   "model3d": {
+    "type": "tissue_remodel",
+    "part": "superior-lobe-of-right-lung",
+    "rel": [
+     0.0,
+     0.52,
+     0.0
+    ],
+    "radius": 0.25,
+    "style": "infiltrative_cancer",
+    "edema": true,
+    "translucentHost": true
+   },
+   "surgical": {
+    "kind": "resection_wedge",
+    "label": "해부학적 폐엽절제술(Lobectomy) & 종격동 림프절 곽청술",
+    "note": "원발 폐엽의 폐동맥·폐정맥·기관지 분지를 결찰하고 N1/N2 림프절을 일괄 절제합니다.",
+    "part": "superior-lobe-of-right-lung",
+    "rel": [
+     0.0,
+     0.52,
+     0.0
+    ],
+    "radius": 0.44,
+    "steps": [
+     "흉강경/개흉으로 원발 폐엽의 폐문부 혈관(폐동맥지·상/하폐정맥) 분리 결찰",
+     "엽기관지 스테이플링 절단 및 폐 실질 절제(Stage I–II 근치 목적)",
+     "폐문부(N1)·기관분기하/기관방 종격동(N2) 림프절 청소 및 동결절편 확인"
+    ]
+   },
+   "staging": {
+    "sites": [
+     {
+      "id": "rul",
+      "label": "우상엽 (RUL)",
+      "en": "Right upper lobe",
+      "part": "superior-lobe-of-right-lung",
+      "partLabel": "Superior lobe of right lung (오른허파)",
+      "rel": [
+       0.0,
+       0.55,
+       0.0
+      ],
+      "surgical_note": "우상엽 폐엽절제술 + 상기관방(4R)·기관분기하(7) 림프절 곽청 대상"
+     },
+     {
+      "id": "rml",
+      "label": "우중엽 (RML)",
+      "en": "Right middle lobe",
+      "part": "middle-lobe-of-right-lung",
+      "partLabel": "Middle lobe of right lung (오른허파)",
+      "rel": [
+       0.0,
+       0.5,
+       0.0
+      ],
+      "surgical_note": "우중엽 폐엽절제술 (틈새 미발달 시 RUL/RLL 이엽절제 주의)"
+     },
+     {
+      "id": "rll",
+      "label": "우하엽 (RLL)",
+      "en": "Right lower lobe",
+      "part": "inferior-lobe-of-right-lung",
+      "partLabel": "Inferior lobe of right lung (오른허파)",
+      "rel": [
+       0.0,
+       0.48,
+       0.0
+      ],
+      "surgical_note": "우하엽 폐엽절제술 + 하폐정맥 결찰 및 7·8·9번 림프절 청소"
+     },
+     {
+      "id": "lul",
+      "label": "좌상엽 (LUL)",
+      "en": "Left upper lobe",
+      "part": "superior-lobe-of-left-lung",
+      "partLabel": "Superior lobe of left lung (왼허파)",
+      "rel": [
+       0.0,
+       0.52,
+       0.0
+      ],
+      "surgical_note": "좌상엽 폐엽절제술 + 대동맥창(AP window, #5)·대동맥방(#6) 림프절 청소"
+     },
+     {
+      "id": "lll",
+      "label": "좌하엽 (LLL)",
+      "en": "Left lower lobe",
+      "part": "inferior-lobe-of-left-lung",
+      "partLabel": "Inferior lobe of left lung (왼허파)",
+      "rel": [
+       0.0,
+       0.48,
+       0.0
+      ],
+      "surgical_note": "좌하엽 폐엽절제술 및 기관분기하(#7) · 식도주위(#8) 림프절 곽청"
+     }
+    ],
+    "stages": [
+     {
+      "id": "s1",
+      "label": "Stage I (N0M0)",
+      "tnm": "T1–2a N0 M0",
+      "summary": "폐실질 내 ≤ 3–4 cm 국한 결절이며 폐문부·종격동 림프절 전이가 없는 조기 병기입니다.",
+      "radius_scale": 0.75,
+      "invade_parts": [],
+      "invadeLabels": [],
+      "thrombus_parts": [],
+      "thrombusLabels": [],
+      "node_parts": [],
+      "nodeLabels": [],
+      "met_parts": [],
+      "metLabels": [],
+      "surgical_note": "표준 폐엽절제술(VATS/RATS lobectomy) 또는 내과적 수술 불가 시 SBRT 시행."
+     },
+     {
+      "id": "s2",
+      "label": "Stage II (N1 폐문)",
+      "tnm": "T2b–3 N1 M0",
+      "summary": "동측 폐내·폐문부 림프절(N1, intrapulmonary/hilar nodes)로 전이가 시작된 단계입니다.",
+      "radius_scale": 1.05,
+      "invade_parts": [],
+      "invadeLabels": [],
+      "thrombus_parts": [],
+      "thrombusLabels": [],
+      "node_parts": [
+       "intrapulmonary-nodes"
+      ],
+      "nodeLabels": [
+       "Intrapulmonary nodes (허파속림프절)"
+      ],
+      "met_parts": [],
+      "metLabels": [],
+      "surgical_note": "폐엽절제술 + N1/N2 림프절 곽청술 후 백금기반 보조항암화학요법 병행."
+     },
+     {
+      "id": "s3",
+      "label": "Stage III (N2·SVC 침범)",
+      "tnm": "T4 N2 M0",
+      "summary": "동측 종격동 림프절(N2: 기관분기하·기관방·대동맥하) 전이와 기관·식도·위대정맥(SVC 증후군) 침범이 동반됩니다.",
+      "radius_scale": 1.35,
+      "invade_parts": [
+       "trachea",
+       "oesophagus"
+      ],
+      "invadeLabels": [
+       "Trachea (기관)",
+       "Oesophagus (식도)"
+      ],
+      "thrombus_parts": [
+       "superior-vena-cava"
+      ],
+      "thrombusLabels": [
+       "Superior vena cava (위대정맥)"
+      ],
+      "node_parts": [
+       "inferior-tracheobronchial-nodes",
+       "superior-tracheobronchial-nodes",
+       "paratracheal-thoracic-nodes",
+       "subaortic-nodes"
+      ],
+      "nodeLabels": [
+       "Inferior tracheobronchial nodes (아래기관기관지림프절)",
+       "Superior tracheobronchial nodes (위기관기관지림프절)",
+       "Paratracheal thoracic nodes (기관곁림프절 (가슴))",
+       "Subaortic nodes (대동맥밑림프절)"
+      ],
+      "met_parts": [],
+      "metLabels": [],
+      "surgical_note": "동시 항암방사선요법(CCRT) + 면역공고(Durvalumab); SVC 폐색 시 스텐트 고려."
+     },
+     {
+      "id": "s4",
+      "label": "Stage IV (N3 쇄골위·M1)",
+      "tnm": "Any T N3 M1a/b",
+      "summary": "쇄골위(N3, supraclavicular) 림프절 및 반대측 폐엽(M1)으로 원격 전이가 진행한 병기입니다.",
+      "radius_scale": 1.55,
+      "invade_parts": [
+       "trachea"
+      ],
+      "invadeLabels": [
+       "Trachea (기관)"
+      ],
+      "thrombus_parts": [],
+      "thrombusLabels": [],
+      "node_parts": [
+       "paratracheal-thoracic-nodes",
+       "left-supraclavicular-nodes",
+       "right-supraclavicular-nodes"
+      ],
+      "nodeLabels": [
+       "Paratracheal thoracic nodes (기관곁림프절 (가슴))",
+       "Left supraclavicular nodes (왼빗장위림프절)",
+       "Right supraclavicular nodes (오른빗장위림프절)"
+      ],
+      "met_parts": [
+       "inferior-lobe-of-left-lung"
+      ],
+      "metLabels": [
+       "Inferior lobe of left lung (왼허파)"
+      ],
+      "surgical_note": "근치 절제 적응 아님 — EGFR/ALK/ROS1 표적·면역항암 전신 치료(조직/액체 생검) 중심."
+     }
+    ]
+   },
+   "summary": "폐암은 원발 엽 위치(우상·중·하/좌상·하엽)와 림프절 단계(N1 폐문 → N2 종격동 → N3 쇄골위) 및 종격동 주요 구조(기관·식도·위대정맥) 침범 여부에 따라 수술 가능성과 치료 방침이 결정됩니다.",
+   "keySigns": [
+    "침상 경계(spiculation)·조영증강 폐결절 → PET-CT/EBUS-TBNA로 N1–N3 병기 결정",
+    "우상엽 종양 진행 시 위대정맥(SVC) 압박·혈전으로 안면 부종·측부정맥 확장(SVC 증후군)"
+   ],
+   "concepts": [
+    {
+     "id": "cn.pulm.hypersensitivity-pneumonitis.exposure-bal-diagnosis",
+     "title": "과민성 폐렴 — 노출력 · 공기 걸림 · 세척액 림프구로 가른다"
+    }
+   ],
+   "media": [
+    {
+     "kind": "concept",
+     "src": "assets/figures/pmc-pmc13225593_figure1-400-0-777-322.jpg",
+     "modality": "CT",
+     "title": "과민성 폐렴 — 노출력 · 공기 걸림 · 세척액 림프구로 가른다",
+     "findings": "비섬유성 과민성 폐렴의 고해상도 CT — 양쪽 폐에 흐린 소엽 중심 결절 · 간유리 음영 · 공기 걸림",
+     "look": [
+      "검은 화살표: 경계가 흐린 소엽 중심 결절",
+      "흰 화살표: 혈관 · 기관지 벽이 비쳐 보이는 간유리 음영",
+      "별표: 공기 걸림으로 어두운 소엽"
+     ],
+     "answer": "과민성 폐렴 — 노출력 · 공기 걸림 · 세척액 림프구로 가른다",
+     "caption": "「Patient 1 - High-resolution computed tomography (HRCT) scans, coronal and axial planes. (A, B) baseline scans, (C, D) follow-up scanes. (A, B) Bilateral diffuse ill-defined centrilobular nodules (black arrows), an increase in lung density with visibility of vessels and bronchial walls - ground glass opacities (white arrows) and air trapping indicating nonfibrous HP (asterisks); (C, D) nearly complete regression of ground glass opacities.」 — Acute respiratory failure as a rare presentation of non-fibrotic hypersensitivity pneumonitis: Case series",
+     "conceptId": "cn.pulm.hypersensitivity-pneumonitis.exposure-bal-diagnosis",
+     "qid": "",
+     "credit": "Acute respiratory failure as a rare presentation of non-fibrotic hypersensitivity pneumonitis: Case series. Medicine (Baltimore). 2026 May 29;105(22):e49011. doi: 10.1097/MD.0000000000049011 (CC BY) — Figure 1.",
+     "license": "CC BY",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13225593/",
+     "auto": false
+    },
+    {
+     "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-0674.png",
+     "modality": "CT",
+     "title": "소아 — 넘어진 뒤 호흡곤란이 심해진 걸음마기 아이의 흉부 CT",
+     "findings": "The CT shows air in the trachea and right bronchial tree, but the left main bronchus stops abruptly just below the carina, and the entire left lung is airless and opaque. The mediastinum is pulled toward the opaque left side and the right lung is hyperexpanded — volume loss (complete atelectasis), not a space-occupying effusion or hemothorax. Abrupt bronchial cutoff with lobar or whole-lung collapse in a toddler indicates an endobronchial foreign body until proved otherwise, even without a witnessed choking episode. The diagnostic and therapeutic procedure of choice is rigid bronchoscopy under general anesthesia.",
+     "look": [],
+     "answer": "Rigid bronchoscopy",
+     "caption": "Coronal reconstruction of a chest CT scan; one panel of a published case figure, side markers and scale text cropped at the edges, no other adjustment (PMC Open Access Subset, CC BY)",
+     "conceptId": "",
+     "qid": "imaging-2026-0674",
+     "credit": "Foreign Body Aspiration in Children—Diagnostic Clues through a Clinical Case. Pediatr Rep. 2022 Feb 10;14(1):81–5. doi: 10.3390/pediatric14010012 (CC BY) — Figure 2",
+     "license": "CC BY",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8883880/",
+     "auto": false
+    },
+    {
+     "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-0885.jpg",
+     "modality": "DX",
+     "title": "호흡기 — 검진 흉부 X선에서 발견된 폐결절",
+     "findings": "흉부 X선에서 오른쪽 아래 폐야에 약 2.5 cm 의 둥근 결절이 있고 석회화는 보이지 않는다. 이전 영상과 비교할 수 없는 새로 발견된 폐결절의 첫 평가는 흉부 CT다 — X선은 겹친 구조 때문에 크기·경계(침상·분엽)·석회화 양상·고형/간유리 성분·다른 결절과 림프절을 제대로 보여 주지 못한다. 흡연력이 많은 63세라 악성 가능성이 높아 CT 소견에 따라 PET-CT·조직검사로 이어간다.",
+     "look": [],
+     "answer": "흉부 CT",
+     "caption": "정면(후전면) 흉부 X선, 위치 표지는 원본의 것 — 흑백 변환·축소만 (TCIA, CC BY 3.0 — 크롭·보정·표시 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
+     "conceptId": "",
+     "qid": "imaging-2026-0885",
+     "credit": "LIDC-IDRI (Armato SG III, et al.), The Cancer Imaging Archive, doi:10.7937/K9/TCIA.2015.LO9QL9SX, CC BY 3.0 — 흑백 JPEG 재저장 · 결절 표시 없음",
+     "license": "Creative Commons Attribution 3.0 Unported",
+     "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.14519.5.2.1.6279.6001.298718327861275033002179186448",
+     "auto": false
+    },
+    {
+     "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-0301.jpg",
+     "modality": "DX",
+     "title": "호흡기 — 흉부 둔상 다음 날의 숨참",
+     "findings": "선 자세 흉부 X선에서 오른쪽 흉곽 가운데 높이에 곧고 수평인 공기-액체 경계면이 있고, 그 위 바깥쪽에는 혈관 음영이 없는 공기와 안쪽으로 밀린 장측 흉막선이 보인다. 흉막강 안에 공기와 액체(외상 뒤이므로 피)가 함께 있다는 뜻이므로 오른쪽 혈기흉이다. 타진의 위쪽 과공명·아래쪽 둔탁도 같은 분포를 가리킨다.",
+     "look": [],
+     "answer": "오른쪽 혈기흉",
+     "caption": "직립 전후 흉부 X선, 흰 화살표와 R 표지는 원 그림의 것 — 출판된 증례 그림 한 컷 그대로 (PMC Open Access Subset, CC BY — 크롭·보정 없음)",
+     "conceptId": "",
+     "qid": "imaging-2026-0301",
+     "credit": "Delayed Hemopneumothorax and Multiple Rib Fractures Following Blunt Chest Trauma. Cureus. 2026 Sep 2;18(9):e115642. doi: 10.7759/cureus.115642 (CC BY) — Figure 2",
+     "license": "CC BY",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13536977/",
+     "auto": false
+    },
+    {
+     "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-0193.jpg",
+     "modality": "GROSS",
+     "title": "병리·조직 — 폐경 후 큰 난소 낭종의 악성 변화",
+     "findings": "The opened cyst (star) contains a mass of matted hair with bone fragments (arrow) — a mature cystic teratoma (dermoid cyst). Malignant transformation occurs in about 1–2 % of these tumors, mainly in postmenopausal women with large (>10 cm), rapidly growing cysts with a solid mural component. About 80 % of these malignancies are squamous cell carcinomas, arising from the squamous epithelium that lines the cyst.",
+     "look": [],
+     "answer": "Squamous cell carcinoma",
+     "caption": "Photograph of the opened surgical specimen — single-panel figure as published, star and arrow as in the original (PMC Open Access Subset, CC BY; no cropping or color change)",
+     "conceptId": "cn.path.ovarian-mature-cystic-teratoma.malignant-transformation-type",
+     "qid": "imaging-2026-0193",
+     "credit": "Unexpected Malignancy: Squamous Cell Carcinoma Arising in an Ovarian Mature Cystic Teratoma Diagnosed Postoperatively. Cureus. 2025 Dec 8;17(12):e98775. doi: 10.7759/cureus.98775 (CC BY) — Figure 2",
+     "license": "CC BY",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12780604/",
+     "auto": true
+    },
+    {
+     "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-0144.png",
+     "modality": "CT",
+     "title": "호흡기 — 폐암 선별 CT 에서 발견된 결절",
+     "findings": "The lesion is a solid nodule — it has soft-tissue attenuation that completely obscures the lung vessels, with a slightly lobulated, irregular margin and no calcification. In a screening CT, a solid nodule of 15 mm or larger is Lung-RADS category 4B, for which the malignancy risk exceeds 15 %; it is evaluated with diagnostic chest CT, PET-CT, and/or tissue sampling rather than by short-interval surveillance. In a 61-year-old former heavy smoker, FDG PET-CT characterizes the nodule and stages the mediastinum before biopsy or resection.",
+     "look": [],
+     "answer": "Fluorodeoxyglucose PET-CT scan",
+     "caption": "Axial chest CT, lung window, standard display orientation (patient's right on the viewer's left) (The Cancer Imaging Archive, CC BY 3.0; converted from DICOM without cropping)",
+     "conceptId": "",
+     "qid": "imaging-2026-0144",
+     "credit": "LIDC-IDRI, The Cancer Imaging Archive (CC BY 3.0) · series …02774757 · LIDC XML 판독 윤곽",
+     "license": "Creative Commons Attribution 3.0 Unported",
+     "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.14519.5.2.1.6279.6001.204566802718283633558802774757",
+     "auto": true
+    }
+   ]
+  },
+  {
    "id": "lesion.gs.breast-lesions",
    "title": "유방암 · 섬유샘종 · 관내유두종 · 미세석회 (US · MG · MRI)",
    "en": "Breast carcinoma, Fibroadenoma, Intraductal papilloma & Microcalcifications",
@@ -4045,14 +4575,14 @@ window.ATLAS3D_LESIONS = {
     "lactiferous-ducts-left-breast"
    ],
    "partLabels": [
-    "젖몸통",
-    "젖샘관"
+    "Body of left breast (mammary lobes) (젖몸통)",
+    "Lactiferous ducts (left breast) (젖샘관)"
    ],
    "riskParts": [
     "nipple-left-breast"
    ],
    "riskLabels": [
-    "젖꼭지"
+    "Nipple (left breast) (젖꼭지)"
    ],
    "marker": {
     "part": "body-of-left-breast-mammary-lobes",
@@ -4091,6 +4621,150 @@ window.ATLAS3D_LESIONS = {
      "종괴 촉진/초음파 표적화 및 액와 감시림프절 동정",
      "정상 유방 실질 포함 사방 음성 절제연 확보하여 광범위 국소 절제",
      "절제강 티타늄 클립 표식 후 술후 전유방 방사선 치료 계획"
+    ]
+   },
+   "staging": {
+    "sites": [
+     {
+      "id": "uoq",
+      "label": "상외측 사분면 (UOQ)",
+      "en": "Upper-outer quadrant",
+      "part": "body-of-left-breast-mammary-lobes",
+      "partLabel": "Body of left breast (mammary lobes) (젖몸통)",
+      "rel": [
+       0.22,
+       0.62,
+       0.16
+      ],
+      "surgical_note": "가장 흔한 유방암 호발 부위 — 액와 꼬리·감시림프절 연계 절제 주의"
+     },
+     {
+      "id": "uiq",
+      "label": "상내측 사분면 (UIQ)",
+      "en": "Upper-inner quadrant",
+      "part": "body-of-left-breast-mammary-lobes",
+      "partLabel": "Body of left breast (mammary lobes) (젖몸통)",
+      "rel": [
+       -0.22,
+       0.62,
+       0.16
+      ],
+      "surgical_note": "내측 유방보존술 시 내유방 림프절(parasternal) 배액 경로 염두"
+     },
+     {
+      "id": "loq",
+      "label": "하외측 사분면 (LOQ)",
+      "en": "Lower-outer quadrant",
+      "part": "body-of-left-breast-mammary-lobes",
+      "partLabel": "Body of left breast (mammary lobes) (젖몸통)",
+      "rel": [
+       0.22,
+       0.34,
+       0.16
+      ],
+      "surgical_note": "유방 하방 주름 변형 최소화를 위한 방사상/종양성형 절개 계획"
+     },
+     {
+      "id": "central-duct",
+      "label": "유륜뒤 주유관 (Retroareolar)",
+      "en": "Central / Retroareolar duct",
+      "part": "lactiferous-ducts-left-breast",
+      "partLabel": "Lactiferous ducts (left breast) (젖샘관)",
+      "rel": [
+       0.0,
+       0.52,
+       0.25
+      ],
+      "surgical_note": "유두-유륜 복합체 침범 시 중심 유방절제 또는 유방전절제 필요"
+     }
+    ],
+    "stages": [
+     {
+      "id": "s1",
+      "label": "Stage I (T1 ≤2cm)",
+      "tnm": "T1 N0",
+      "summary": "≤ 2 cm 의 소형 종괴로 유선 실질 내에 국한되어 유방보존술이 가능한 단계입니다.",
+      "radius_scale": 0.72,
+      "invade_parts": [],
+      "invadeLabels": [],
+      "thrombus_parts": [],
+      "thrombusLabels": [],
+      "node_parts": [],
+      "nodeLabels": [],
+      "met_parts": [],
+      "metLabels": [],
+      "surgical_note": "유방보존술(BCT) + 감시림프절 생검(SLNB) + 전유방 방사선 치료."
+     },
+     {
+      "id": "s2",
+      "label": "Stage II (T2 2–5cm)",
+      "tnm": "T2 N0–1",
+      "summary": "2–5 cm 로 커지며 주변 Cooper 걸이인대 견인이 시작되는 단계입니다.",
+      "radius_scale": 1.05,
+      "invade_parts": [
+       "suspensory-ligaments-of-left-breast"
+      ],
+      "invadeLabels": [
+       "Suspensory ligaments of left breast (젖샘걸이인대)"
+      ],
+      "thrombus_parts": [],
+      "thrombusLabels": [],
+      "node_parts": [],
+      "nodeLabels": [],
+      "met_parts": [],
+      "metLabels": [],
+      "surgical_note": "종양 크기에 따라 선행항암화학요법 후 보존술 또는 유방절제술 고려."
+     },
+     {
+      "id": "s3",
+      "label": "Stage III (T4 인대·유두 침범)",
+      "tnm": "T4 N2",
+      "summary": "Cooper 인대 수축(skin dimpling), 유두 함몰·유륜 부종(peau d'orange)을 유발한 국소 진행기입니다.",
+      "radius_scale": 1.38,
+      "invade_parts": [
+       "nipple-left-breast",
+       "areola-left-breast",
+       "suspensory-ligaments-of-left-breast"
+      ],
+      "invadeLabels": [
+       "Nipple (left breast) (젖꼭지)",
+       "Areola (left breast) (젖꽃판)",
+       "Suspensory ligaments of left breast (젖샘걸이인대)"
+      ],
+      "thrombus_parts": [],
+      "thrombusLabels": [],
+      "node_parts": [],
+      "nodeLabels": [],
+      "met_parts": [],
+      "metLabels": [],
+      "surgical_note": "선행항암(NAT) 반응 평가 후 변형근치유방절제술(MRM) + 방사선 치료."
+     },
+     {
+      "id": "s4",
+      "label": "Stage IV (광범위 다발 유방 침윤)",
+      "tnm": "T4 Diffuse / M1",
+      "summary": "지방조직·유두·인대까지 다발성 위성 결절로 파급된 진행 단계입니다(액와 N1–N3는 우측 유방·액와 3D 병기 모델 연계).",
+      "radius_scale": 1.6,
+      "invade_parts": [
+       "nipple-left-breast",
+       "suspensory-ligaments-of-left-breast"
+      ],
+      "invadeLabels": [
+       "Nipple (left breast) (젖꼭지)",
+       "Suspensory ligaments of left breast (젖샘걸이인대)"
+      ],
+      "thrombus_parts": [],
+      "thrombusLabels": [],
+      "node_parts": [],
+      "nodeLabels": [],
+      "met_parts": [
+       "fat-of-left-breast"
+      ],
+      "metLabels": [
+       "Fat of left breast (유방 지방)"
+      ],
+      "surgical_note": "전신 항암·내분비/HER2 표적 치료 우선; 국소 출혈/궤양 완화 절제만 선별 고려."
+     }
     ]
    },
    "summary": "젖샘 소엽과 젖샘관(유관)에서 기원하는 병변을 구분합니다: 섬유샘종(경계 좋은 타원형 평행 종괴), 침윤성 유관암(침상 경계·세로가 긴 non-parallel·후방음향그림자), 관내유두종(단일 유관 혈성 유두 분비물), DCIS 의심 미세석회(정위 생검).",
@@ -4279,6 +4953,307 @@ window.ATLAS3D_LESIONS = {
    ]
   },
   {
+   "id": "lesion.gs.breast-axillary-staging",
+   "title": "유방암 흉벽 침범 & 액와 림프절(Level I–III · 내유 · 쇄골위) TNM 3D 병기",
+   "en": "Breast Cancer — Pectoral Chest-Wall Invasion & Axillary/Internal Mammary Nodal Staging",
+   "category": "lesion",
+   "area": "가슴 · 심장 · 허파 · 유방",
+   "scene": "zanat-shoulder-chest",
+   "sceneTitle": "어깨 · 가슴벽",
+   "parts": [
+    "right-mammary-region",
+    "right-sternocostal-head-of-pectoralis-major-muscle"
+   ],
+   "partLabels": [
+    "Right mammary region (오른유방부위)",
+    "Right sternocostal head of pectoralis major muscle (오른큰가슴근)"
+   ],
+   "riskParts": [
+    "right-axillary-vein",
+    "right-axillary-artery",
+    "right-axillary-nerve",
+    "right-pectoralis-minor-muscle"
+   ],
+   "riskLabels": [
+    "Right axillary vein (오른겨드랑정맥)",
+    "Right axillary artery (오른겨드랑동맥)",
+    "Right axillary nerve (오른겨드랑신경)",
+    "Right pectoralis minor muscle (오른작은가슴근)"
+   ],
+   "marker": {
+    "part": "right-mammary-region",
+    "rel": [
+     -0.12,
+     0.6,
+     0.2
+    ],
+    "kind": "lesion"
+   },
+   "model3d": {
+    "type": "tissue_remodel",
+    "part": "right-mammary-region",
+    "rel": [
+     -0.12,
+     0.6,
+     0.2
+    ],
+    "radius": 0.24,
+    "style": "infiltrative_cancer",
+    "edema": true,
+    "translucentHost": true
+   },
+   "surgical": {
+    "kind": "resection_wedge",
+    "label": "감시림프절 생검(SLNB) & 액와 림프절 곽청술(ALND Level I–II)",
+    "note": "작은가슴근(pectoralis minor) 기준으로 Level I(외측) → II(뒤쪽) → III(내측/꼭대기) 림프절과 겨드랑정맥·신경 보존 범위를 확인합니다.",
+    "part": "right-mammary-region",
+    "rel": [
+     -0.12,
+     0.6,
+     0.2
+    ],
+    "radius": 0.38,
+    "steps": [
+     "큰가슴근 흉벽 근막 박리 및 원발 유방 종괴 광범위 절제",
+     "겨드랑 앞·외측(Level I) 감시림프절 동정 — 방사능·청색염료 추적",
+     "ALND 시 긴가슴신경(long thoracic n.)·가슴등신경·겨드랑정맥 손상 회피"
+    ]
+   },
+   "staging": {
+    "sites": [
+     {
+      "id": "r-uoq",
+      "label": "우측 상외측 (UOQ)",
+      "en": "Right UOQ",
+      "part": "right-mammary-region",
+      "partLabel": "Right mammary region (오른유방부위)",
+      "rel": [
+       -0.12,
+       0.6,
+       0.2
+      ],
+      "surgical_note": "앞겨드랑(Level I) 림프절로 직통 배액 — 표준 감시림프절 표적 부위"
+     },
+     {
+      "id": "r-central",
+      "label": "우측 중심부 (Central)",
+      "en": "Right central mammary",
+      "part": "right-mammary-region",
+      "partLabel": "Right mammary region (오른유방부위)",
+      "rel": [
+       0.06,
+       0.54,
+       0.22
+      ],
+      "surgical_note": "큰가슴근 근막 침범 여부를 MRI·초음파로 확인 후 절제"
+     },
+     {
+      "id": "r-inner",
+      "label": "우측 내측 (Inner quadrant)",
+      "en": "Right medial mammary",
+      "part": "right-mammary-region",
+      "partLabel": "Right mammary region (오른유방부위)",
+      "rel": [
+       0.18,
+       0.56,
+       0.2
+      ],
+      "surgical_note": "내측 유방암은 흉골곁(내유방, parasternal) 림프절 배액 빈도가 증가합니다"
+     }
+    ],
+    "stages": [
+     {
+      "id": "s1",
+      "label": "Stage I (N0)",
+      "tnm": "T1 N0 M0",
+      "summary": "흉벽 근육과 액와 림프절 전이가 없는 초기 병기입니다.",
+      "radius_scale": 0.78,
+      "invade_parts": [],
+      "invadeLabels": [],
+      "thrombus_parts": [],
+      "thrombusLabels": [],
+      "node_parts": [],
+      "nodeLabels": [],
+      "met_parts": [],
+      "metLabels": [],
+      "surgical_note": "유방보존술 + 감시림프절 생검(SLNB, ≤2개 미세전이 시 추가 ALND 생략 가능)."
+     },
+     {
+      "id": "s2",
+      "label": "Stage II (Level I N1)",
+      "tnm": "T2 N1 M0",
+      "summary": "작은가슴근 외측의 앞·외·뒤 겨드랑 림프절(Level I N1) 전이가 관찰됩니다.",
+      "radius_scale": 1.05,
+      "invade_parts": [],
+      "invadeLabels": [],
+      "thrombus_parts": [],
+      "thrombusLabels": [],
+      "node_parts": [
+       "right-anterior-axillary-nodes",
+       "right-lateral-axillary-nodes",
+       "right-posterior-axillary-nodes"
+      ],
+      "nodeLabels": [
+       "Right anterior axillary nodes (오른앞겨드랑림프절)",
+       "Right lateral axillary nodes (오른가쪽겨드랑림프절)",
+       "Right posterior axillary nodes (오른뒤겨드랑림프절)"
+      ],
+      "met_parts": [],
+      "metLabels": [],
+      "surgical_note": "ALND(Level I–II) 또는 선행항암 반응 후 표적 액와절제술(TAD)."
+     },
+     {
+      "id": "s3ab",
+      "label": "Stage IIIA/B (흉근·Level II–III)",
+      "tnm": "T3–4 N2–3a",
+      "summary": "큰/작은가슴근 흉벽 침범 및 중심·꼭대기 겨드랑(Level II–III)·내유방 림프절(parasternal)까지 진행된 단계입니다.",
+      "radius_scale": 1.38,
+      "invade_parts": [
+       "right-sternocostal-head-of-pectoralis-major-muscle",
+       "right-pectoralis-minor-muscle"
+      ],
+      "invadeLabels": [
+       "Right sternocostal head of pectoralis major muscle (오른큰가슴근)",
+       "Right pectoralis minor muscle (오른작은가슴근)"
+      ],
+      "thrombus_parts": [],
+      "thrombusLabels": [],
+      "node_parts": [
+       "right-central-axillary-nodes",
+       "right-apical-axillary-nodes",
+       "right-interpectoral-nodes",
+       "right-parasternal-nodes"
+      ],
+      "nodeLabels": [
+       "Right central axillary nodes (오른중심겨드랑림프절)",
+       "Right apical axillary nodes (오른꼭대기겨드랑림프절)",
+       "Right interpectoral nodes (오른가슴근사이림프절)",
+       "Right parasternal nodes (오른복장곁림프절)"
+      ],
+      "met_parts": [],
+      "metLabels": [],
+      "surgical_note": "선행항암화학·표적치료 후 변형근치유방절제술 + 포괄적 구역방사선(PMRT+RNI)."
+     },
+     {
+      "id": "s3c4",
+      "label": "Stage IIIC/IV (쇄골위·정맥 침범)",
+      "tnm": "N3b/c · Axillary Vein",
+      "summary": "쇄골위(supraclavicular) N3 림프절 전이와 겨드랑정맥 침범/폐색 위험이 동반된 고위험 진행기입니다.",
+      "radius_scale": 1.56,
+      "invade_parts": [],
+      "invadeLabels": [],
+      "thrombus_parts": [
+       "right-axillary-vein"
+      ],
+      "thrombusLabels": [
+       "Right axillary vein (오른겨드랑정맥)"
+      ],
+      "node_parts": [
+       "right-supraclavicular-nodes",
+       "right-apical-axillary-nodes",
+       "right-parasternal-nodes"
+      ],
+      "nodeLabels": [
+       "Right supraclavicular nodes (오른빗장위림프절)",
+       "Right apical axillary nodes (오른꼭대기겨드랑림프절)",
+       "Right parasternal nodes (오른복장곁림프절)"
+      ],
+      "met_parts": [],
+      "metLabels": [],
+      "surgical_note": "전신 치료(호르몬/CDK4/6i, anti-HER2, 면역항암) 중심 + 구역 방사선 치료."
+     }
+    ]
+   },
+   "summary": "유방암 병기 평가에서는 작은가슴근을 해부학적 이정표로 삼아 액와 Level I(외측) → Level II(뒤·중심) → Level III(내측·꼭대기)와 내유방·쇄골위 림프절(N3) 파급 및 흉벽 근육(큰·작은가슴근) 침범 여부를 함께 판정합니다.",
+   "keySigns": [
+    "초음파에서 피질 두꺼워짐(>3 mm)·지방문(fatty hilum) 소실 림프절 → FNA/중심바늘생검",
+    "Level III(꼭대기)·쇄골위 N3 전이는 수술 전 선행 전신치료 및 쇄골위/내유방 방사선 영역 결정"
+   ],
+   "concepts": [],
+   "media": [
+    {
+     "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-0413.png",
+     "modality": "US",
+     "title": "외과계 — 외상 없이 만져진 중년 여성의 유방 종괴와 초음파",
+     "findings": "The ultrasound shows an irregular, hypoechoic solid mass with angular and spiculated margins and posterior acoustic shadowing. These are the features most predictive of malignancy (BI-RADS 5). In a 52-year-old woman with a new, firm, fixed mass and no trauma, the most likely diagnosis is invasive ductal carcinoma (invasive carcinoma of no special type); core needle biopsy would confirm it.",
+     "look": [],
+     "answer": "Invasive ductal carcinoma",
+     "caption": "Gray-scale breast ultrasound, unaltered apart from scaling (The Cancer Imaging Archive, CC BY 4.0; no cropping or adjustment)",
+     "conceptId": "",
+     "qid": "imaging-2026-0413",
+     "credit": "BrEaST-Lesions-USG, The Cancer Imaging Archive (CC BY 4.0) · case007",
+     "license": "Creative Commons Attribution 4.0 International",
+     "url": "https://www.cancerimagingarchive.net/collection/breast-lesions-usg/",
+     "auto": false
+    },
+    {
+     "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-0304.png",
+     "modality": "US",
+     "title": "외과계 — 젊은 여성의 검진 유방 초음파 종괴",
+     "findings": "초음파에서 피부와 평행한(가로가 세로보다 긴) 작은 타원형 종괴가 있고, 외곽이 매끈하고 명확하며 내부는 균일한 저에코이고 후방 음향 변화가 없다. 무에코가 아닌 고형 종괴이면서 양성 모양(타원·평행·외곽 명확)을 모두 갖추었고, 21세 무증상 여성이므로 섬유샘종이 가장 가능성 높다(BI-RADS 3).",
+     "look": [],
+     "answer": "섬유샘종",
+     "caption": "회색조 초음파 한 컷, 표시 없음 (TCIA, CC BY 4.0 — 크롭·보정 없음)",
+     "conceptId": "",
+     "qid": "imaging-2026-0304",
+     "credit": "BrEaST-Lesions-USG, The Cancer Imaging Archive (CC BY 4.0) · case202",
+     "license": "Creative Commons Attribution 4.0 International",
+     "url": "https://www.cancerimagingarchive.net/collection/breast-lesions-usg/",
+     "auto": false
+    },
+    {
+     "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-0384.png",
+     "modality": "US",
+     "title": "외과계 — 한 유관에서 나오는 피 섞인 유두 분비물과 유방 초음파",
+     "findings": "영상에서 무에코로 확장된 관 속을 등~고에코의 고형 성분이 채우고 있다. 한 유관에서 저절로 나오는 피 섞인 분비물과 관 안의 고형 종괴가 함께 있으면 가장 흔한 원인은 관내유두종이다. 다만 같은 양상을 관상피내암도 보일 수 있어 중심부 바늘생검이나 해당 유관 절제로 조직을 확인한다.",
+     "look": [],
+     "answer": "관내유두종",
+     "caption": "유방 초음파 회색조 영상, 원본 그대로 (TCIA, CC BY 4.0 — 자르기·보정 없음)",
+     "conceptId": "",
+     "qid": "imaging-2026-0384",
+     "credit": "BrEaST-Lesions-USG, The Cancer Imaging Archive (CC BY 4.0) · case036",
+     "license": "Creative Commons Attribution 4.0 International",
+     "url": "https://www.cancerimagingarchive.net/collection/breast-lesions-usg/",
+     "auto": false
+    },
+    {
+     "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-0397.png",
+     "modality": "US",
+     "title": "외과계 — 석 달 사이 빠르게 커진 젊은 여성의 유방 종괴",
+     "findings": "초음파에서 외곽이 명확하고 완만하게 분엽된 큰 타원형 등에코 고형 종괴가 보인다. 섬유샘종과 같은 양성 모양이지만 지름 4 cm 로 크고 석 달 사이 빠르게 커졌다는 점이 엽상종양을 시사한다. 무에코가 아니어서 낭이 아니고, 외곽이 명확해 암의 침상·불규칙 변연과 다르다.",
+     "look": [],
+     "answer": "엽상종양",
+     "caption": "유방 초음파 회색조 영상, 원본 그대로 (TCIA, CC BY 4.0 — 자르기·보정 없음)",
+     "conceptId": "",
+     "qid": "imaging-2026-0397",
+     "credit": "BrEaST-Lesions-USG, The Cancer Imaging Archive (CC BY 4.0) · case078",
+     "license": "Creative Commons Attribution 4.0 International",
+     "url": "https://www.cancerimagingarchive.net/collection/breast-lesions-usg/",
+     "auto": false
+    },
+    {
+     "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-0385.png",
+     "modality": "MR",
+     "title": "영상 판독 — 유방암 수술 전 동적 조영증강 MRI 의 감산 영상",
+     "findings": "영상에서 유방 안에 불규칙한 종괴가 밝게 증강되고, 굵어진 혈관이 여러 갈래로 종괴 쪽에 모여든다. 감산 영상은 조영 전 신호를 뺀 것이므로 밝은 부분은 조영제가 들어간 곳이다. 유방암은 VEGF 로 새 혈관을 많이 만들고 그 혈관은 내피 사이가 성기어 조영제가 빨리 들어가고 빨리 빠지므로 일찍 강하게 밝아진다.",
+     "look": [],
+     "answer": "종양 신생혈관의 증가와 높은 혈관 투과성",
+     "caption": "유방 동적 조영증강 MRI 감산 최대강도투사(MIP) 영상, 원본 그대로 (TCIA, CC BY — 자르기·보정 없음)",
+     "conceptId": "",
+     "qid": "imaging-2026-0385",
+     "credit": "The Cancer Imaging Archive (CC BY 3.0) · TCGA-BH-A0E2",
+     "license": "Creative Commons Attribution 3.0 Unported",
+     "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.14519.5.2.1.6450.4002.155537552001506889957140934551",
+     "auto": true
+    }
+   ]
+  },
+  {
    "id": "lesion.gs.gallbladder-cholecystitis",
    "title": "급성 담낭염 (초음파 담낭벽 비후)",
    "en": "Acute cholecystitis (Gallbladder wall thickening on US)",
@@ -4290,15 +5265,15 @@ window.ATLAS3D_LESIONS = {
     "gallbladder"
    ],
    "partLabels": [
-    "쓸개"
+    "Gallbladder (쓸개)"
    ],
    "riskParts": [
     "right-lobe-of-liver",
     "duodenum"
    ],
    "riskLabels": [
-    "오른간엽",
-    "샘창자"
+    "Right lobe of liver (오른간엽)",
+    "Duodenum (샘창자)"
    ],
    "marker": {
     "part": "gallbladder",
@@ -4346,6 +5321,7 @@ window.ATLAS3D_LESIONS = {
      "간바닥(cystic plate)에서 염증성 담낭 박리·회수"
     ]
    },
+   "staging": null,
    "summary": "담석이 담낭관을 막아 담낭 내압이 오르고 벽 부종(> 3~4 mm)·담낭주위 액체 저류·초음파 머피 징후가 나타납니다. 등급 I/II는 조기 복강경 담낭절제술이 표준입니다.",
    "keySigns": [
     "복부 초음파에서 두꺼워진 담낭벽(≥ 4 mm), 담석, 담낭주위 체액",
@@ -4381,28 +5357,34 @@ window.ATLAS3D_LESIONS = {
   },
   {
    "id": "lesion.gi.liver-hcc",
-   "title": "간세포암(HCC) 다상 조영 CT · 간 초음파 종괴",
-   "en": "Hepatocellular carcinoma (HCC) multiphase CT & US",
+   "title": "간세포암(HCC) Couinaud 구역 · 문맥/간정맥 혈전 TNM 3D 병기",
+   "en": "Hepatocellular carcinoma (HCC) — Couinaud Segments I–VIII & TNM Staging",
    "category": "lesion",
    "area": "배 · 배안 · 콩팥",
-   "scene": "hra-liver",
-   "sceneTitle": "간 · 간 인대 · 간 구역",
+   "scene": "zanat-abdomen",
+   "sceneTitle": "배안 · 배벽 — 그물막 · 쓸개관 · 배벽근육",
    "parts": [
-    "right-lobe-of-liver-anterosuperior-segment-couinaud-viii",
-    "right-lobe-of-liver-posterosuperior-segment-couinaud-vii"
+    "liver",
+    "posterior-medial-segment-of-liver-viii"
    ],
    "partLabels": [
-    "오른간엽",
-    "오른간엽"
+    "Liver (간)",
+    "Posterior medial segment of liver (VIII) (간 뒤안쪽구역 (VIII))"
    ],
    "riskParts": [
-    "liver-capsule-fibrous-capsule"
+    "hepatic-portal-vein",
+    "hepatic-veins",
+    "proper-hepatic-artery",
+    "gallbladder"
    ],
    "riskLabels": [
-    "간 섬유피막"
+    "Hepatic portal vein (간문맥)",
+    "Hepatic veins (간정맥)",
+    "Proper hepatic artery (고유간동맥)",
+    "Gallbladder (쓸개)"
    ],
    "marker": {
-    "part": "right-lobe-of-liver-anterosuperior-segment-couinaud-viii",
+    "part": "posterior-medial-segment-of-liver-viii",
     "rel": [
      0.0,
      0.5,
@@ -4412,38 +5394,201 @@ window.ATLAS3D_LESIONS = {
    },
    "model3d": {
     "type": "tissue_remodel",
-    "part": "right-lobe-of-liver-anterosuperior-segment-couinaud-viii",
+    "part": "posterior-medial-segment-of-liver-viii",
     "rel": [
      0.0,
      0.5,
      0.0
     ],
-    "radius": 0.34,
+    "radius": 0.3,
     "style": "cirrhosis_nodular",
     "translucentHost": true,
     "mass": true
    },
    "surgical": {
     "kind": "resection_wedge",
-    "label": "Couinaud VIII구역 해부학적 간절제 / RFA 안전 절제연 (≥1 cm)",
-    "note": "간경변 결절 변화와 잔여 간기능(ICG·Child-Pugh)을 평가해 종양 주변 최소 1 cm 미세혈관 침범 안전 경계로 절제합니다.",
-    "part": "right-lobe-of-liver-anterosuperior-segment-couinaud-viii",
+    "label": "Couinaud 구역 해부학적 간절제 / RFA 안전 절제연 (≥1 cm)",
+    "note": "간경변 결절 변화와 잔여 간기능(ICG·Child-Pugh)을 평가해 Couinaud 구역 문맥지 경계로 절제합니다.",
+    "part": "posterior-medial-segment-of-liver-viii",
     "rel": [
      0.0,
      0.5,
      0.0
     ],
-    "radius": 0.5,
+    "radius": 0.48,
     "steps": [
-     "간문부(Glissonean) VIII구역 문맥지·중간/우측 간정맥 경계 확인",
+     "간문부(Glissonean) 해당 Couinaud 구역 문맥지·간정맥 경계 확인",
      "종양 테두리 ≥ 1 cm 안전 절제연 설정 및 실질 절개(CUSA)",
      "절제면 문맥지·담관 지혈 클립 결찰 및 담즙 누출 점검"
     ]
    },
-   "summary": "간경변·B형간염 환자에서 간동맥 혈류 비중이 큰 간세포암은 동맥기 조영증강(arterial hyperenhancement) 후 문맥기/지연기 씻김(washout)이 보이면 조직검사 없이 확진할 수 있습니다.",
+   "staging": {
+    "sites": [
+     {
+      "id": "s8",
+      "label": "VIII구역 (우상전구역)",
+      "en": "Segment VIII",
+      "part": "posterior-medial-segment-of-liver-viii",
+      "partLabel": "Posterior medial segment of liver (VIII) (간 뒤안쪽구역 (VIII))",
+      "rel": [
+       0.0,
+       0.5,
+       0.0
+      ],
+      "surgical_note": "우측 앞구역(VIII) 단독 구역절제(Segmentectomy VIII) 또는 중간·우측 간정맥 박리"
+     },
+     {
+      "id": "s7",
+      "label": "VII구역 (우상후구역)",
+      "en": "Segment VII",
+      "part": "posterior-lateral-segment-of-liver-vii",
+      "partLabel": "Posterior lateral segment of liver (VII) (간 뒤가쪽구역 (VII))",
+      "rel": [
+       0.0,
+       0.5,
+       0.0
+      ],
+      "surgical_note": "우후구역(VII) 절제 — 우간정맥·아래대정맥 인접 박리 및 삼각인대 절개 필요"
+     },
+     {
+      "id": "s5",
+      "label": "V구역 (우하전구역)",
+      "en": "Segment V",
+      "part": "anterior-medial-segment-of-liver-v",
+      "partLabel": "Anterior medial segment of liver (V) (간 앞안쪽구역 (V))",
+      "rel": [
+       0.0,
+       0.48,
+       0.0
+      ],
+      "surgical_note": "담낭와(gallbladder bed) 인접 구역 — 필요 시 담낭절제 병행"
+     },
+     {
+      "id": "s2",
+      "label": "II구역 (좌외측상구역)",
+      "en": "Segment II",
+      "part": "left-posterior-lateral-segment-of-liver-ii",
+      "partLabel": "Left posterior lateral segment of liver (II) (왼간 뒤가쪽구역 (II))",
+      "rel": [
+       0.0,
+       0.5,
+       0.0
+      ],
+      "surgical_note": "복강경 좌외측구역절제술(Left lateral sectionectomy) 접근 용이"
+     },
+     {
+      "id": "s4",
+      "label": "IV구역 (좌내측구역)",
+      "en": "Segment IV",
+      "part": "left-medial-segment-of-liver-iv",
+      "partLabel": "Left medial segment of liver (IV) (왼간 안쪽구역 (IV))",
+      "rel": [
+       0.0,
+       0.5,
+       0.0
+      ],
+      "surgical_note": "중앙이구역절제(Central bisectionectomy) 고려 — 문맥지·중간간정맥 보존 핵심"
+     }
+    ],
+    "stages": [
+     {
+      "id": "s1",
+      "label": "Stage I (T1a/bN0)",
+      "tnm": "T1 N0 M0",
+      "summary": "해당 Couinaud 구역 내 단일 결절로 혈관 침범이 없는 근치적 절제·RFA 적응 단계입니다.",
+      "radius_scale": 0.78,
+      "invade_parts": [],
+      "invadeLabels": [],
+      "thrombus_parts": [],
+      "thrombusLabels": [],
+      "node_parts": [],
+      "nodeLabels": [],
+      "met_parts": [],
+      "metLabels": [],
+      "surgical_note": "단일 구역 해부학적 절제 또는 2–3 cm 이하 시 고주파 열치료(RFA)로 완치 기대."
+     },
+     {
+      "id": "s2",
+      "label": "Stage II (T2 다발·미세혈관)",
+      "tnm": "T2 N0 M0",
+      "summary": "미세혈관 침범을 동반한 진행 단일 종양 또는 다발성 결절(≤5 cm) 단계입니다.",
+      "radius_scale": 1.08,
+      "invade_parts": [],
+      "invadeLabels": [],
+      "thrombus_parts": [],
+      "thrombusLabels": [],
+      "node_parts": [],
+      "nodeLabels": [],
+      "met_parts": [],
+      "metLabels": [],
+      "surgical_note": "Milan 기준 내 간이식 평가, 잔여 간기능 보존 범위 내 부분 간절제·TACE."
+     },
+     {
+      "id": "s3",
+      "label": "Stage III (문맥·간정맥 혈전)",
+      "tnm": "T3–4 N0 M0",
+      "summary": "주요 간문맥·간정맥 내 종양혈전(PVTT/HVTT) 침범 및 담낭와 인접 파급이 발생한 국소 진행기입니다.",
+      "radius_scale": 1.38,
+      "invade_parts": [
+       "gallbladder"
+      ],
+      "invadeLabels": [
+       "Gallbladder (쓸개)"
+      ],
+      "thrombus_parts": [
+       "hepatic-portal-vein",
+       "hepatic-veins"
+      ],
+      "thrombusLabels": [
+       "Hepatic portal vein (간문맥)",
+       "Hepatic veins (간정맥)"
+      ],
+      "node_parts": [],
+      "nodeLabels": [],
+      "met_parts": [],
+      "metLabels": [],
+      "surgical_note": "주요 문맥 침범 시 전신 면역항암(atezo+bev/durva+treme)·TARE(방사선색전술) 우선."
+     },
+     {
+      "id": "s4",
+      "label": "Stage IV (N1·부신/원격)",
+      "tnm": "Any T N1 / M1",
+      "summary": "복강동맥·간문부 주위 림프절(N1) 및 부신/간외 장기로 원격 전이가 동반된 단계입니다.",
+      "radius_scale": 1.56,
+      "invade_parts": [],
+      "invadeLabels": [],
+      "thrombus_parts": [
+       "hepatic-portal-vein"
+      ],
+      "thrombusLabels": [
+       "Hepatic portal vein (간문맥)"
+      ],
+      "node_parts": [
+       "coeliac-nodes",
+       "cystic-node",
+       "pre-aortic-nodes"
+      ],
+      "nodeLabels": [
+       "Coeliac nodes (복강림프절)",
+       "Cystic node (쓸개림프절)",
+       "Pre-aortic nodes (대동맥앞림프절)"
+      ],
+      "met_parts": [
+       "left-suprarenal-gland",
+       "pancreas"
+      ],
+      "metLabels": [
+       "Left suprarenal gland (왼부신)",
+       "Pancreas (이자)"
+      ],
+      "surgical_note": "수술적 절제 금기 — 전신 표적/면역 병합 치료 및 완화적 처치 시행."
+     }
+    ]
+   },
+   "summary": "간경변·B형간염 환자에서 간동맥 혈류 비중이 큰 간세포암은 동맥기 조영증강 후 문맥기/지연기 씻김(washout)이 보이면 조직검사 없이 확진할 수 있으며, Couinaud 8구역 위치와 간문맥·간정맥 종양혈전 여부에 따라 절제·색전·전신 치료가 달라집니다.",
    "keySigns": [
     "간 초음파 감시에서 1 cm 이상 결절 → 다상 조영증강 복부 CT/MRI 시행",
-    "동맥기 과조영증강 + 문맥기/지연기 조영 씻김(washout)"
+    "동맥기 과조영증강 + 문맥기/지연기 조영 씻김(washout) · 문맥 혈전 동반 시 Stage III 이상"
    ],
    "concepts": [],
    "media": [
@@ -4483,25 +5628,31 @@ window.ATLAS3D_LESIONS = {
   },
   {
    "id": "lesion.gi.pyloric-esophagus-colon",
-   "title": "비대유문협착증 · 식도염 · 대장용종 · 게실 농양",
-   "en": "Pyloric stenosis, Esophagitis, Colon polyp & Diverticular abscess",
+   "title": "대장암(분절·장간막 림프절·간전이 3D) · 비대유문협착 · 게실 농양",
+   "en": "Colorectal Carcinoma Staging (Colon Segments · Nodes · Liver Mets) & GI Lesions",
    "category": "lesion",
    "area": "배 · 배안 · 콩팥",
-   "scene": "hra-gut",
-   "sceneTitle": "작은창자 · 큰창자 · 이자 · 지라",
+   "scene": "zanat-abdomen",
+   "sceneTitle": "배안 · 배벽 — 그물막 · 쓸개관 · 배벽근육",
    "parts": [
     "sigmoid-colon",
-    "ampulla-of-duodenum-duodenal-bulb"
+    "ascending-colon",
+    "duodenum"
    ],
    "partLabels": [
-    "구불창자",
-    "샘창자팽대"
+    "Sigmoid colon (구불창자)",
+    "Ascending colon (오름창자)",
+    "Duodenum (샘창자)"
    ],
    "riskParts": [
-    "descending-colon"
+    "descending-colon",
+    "transverse-colon",
+    "hepatic-portal-vein"
    ],
    "riskLabels": [
-    "내림창자"
+    "Descending colon (내림창자)",
+    "Transverse colon (가로창자)",
+    "Hepatic portal vein (간문맥)"
    ],
    "marker": {
     "part": "sigmoid-colon",
@@ -4527,34 +5678,182 @@ window.ATLAS3D_LESIONS = {
     "mass": true
    },
    "surgical": {
-    "kind": "stent_drain",
-    "label": "CT 유도 경피적 농양 배농술 (PCD)",
-    "note": "크기 3~4 cm 이상의 국한성 구불창자 게실 농양은 항생제와 함께 CT 유도 배농관을 거치해 응급 개복술을 피하고 1단계 절제로 넘깁니다.",
+    "kind": "resection_wedge",
+    "label": "대장암 분절별 결장절제(CME/D3) & 게실 농양 배농",
+    "note": "원발 결장 분절의 혈관 기시부(CME/D3)까지 동맥·장간막 림프절을 일괄 절제합니다(국한성 게실 농양 ≥3–4 cm는 PCD 우선).",
     "part": "sigmoid-colon",
     "rel": [
      0.0,
      0.5,
      0.0
     ],
-    "axes": [
-     [
-      0.7,
-      0.2,
-      0.65
-     ]
-    ],
-    "radius": 0.16,
-    "length": 1.35,
+    "radius": 0.42,
     "steps": [
-     "복부 CT로 장관·주요 혈관 피하는 안전 경피 천자 경로 설정",
-     "Seldinger 기법으로 가이드와이어 → pig-tail 배농관 농양강 내 거치",
-     "농양 배농·항생제 반응 후 지연기 선택적 대장절제 평가"
+     "장간막 림프절 배액 축(ileocolic / middle colic / IMA) 확인 및 중앙 혈관 결찰(CME)",
+     "근위부·원위부 충분한 장관 안전 절제연 확보 후 단단/측단 문합",
+     "국한성 게실 농양 동반 시 CT 유도 경피 배농(PCD) 후 1단계 절제"
     ]
    },
-   "summary": "생후 3~6주 비담즙성 뿜는 구토는 초음파 유문근 비후(두께 ≥ 3 mm, 길이 ≥ 14 mm)로 진단하며 수술 전 전해질·탈수 교정이 우선입니다. 구불창자 게실 농양(≥ 3~4 cm)은 CT 유도 경피 배농관 삽입이 표준입니다.",
+   "staging": {
+    "sites": [
+     {
+      "id": "asc",
+      "label": "오름결장 (Ascending)",
+      "en": "Ascending colon",
+      "part": "ascending-colon",
+      "partLabel": "Ascending colon (오름창자)",
+      "rel": [
+       0.0,
+       0.52,
+       0.0
+      ],
+      "surgical_note": "우반결장절제술(Right hemicolectomy) — 회결장동맥·우결장동맥·우측결장림프절 일괄 절제"
+     },
+     {
+      "id": "trans",
+      "label": "가로결장 (Transverse)",
+      "en": "Transverse colon",
+      "part": "transverse-colon",
+      "partLabel": "Transverse colon (가로창자)",
+      "rel": [
+       0.0,
+       0.52,
+       0.0
+      ],
+      "surgical_note": "확대 우반결장절제 또는 횡행결장절제 — 중간결장동맥(middle colic) 림프절 곽청"
+     },
+     {
+      "id": "desc",
+      "label": "내림결장 (Descending)",
+      "en": "Descending colon",
+      "part": "descending-colon",
+      "partLabel": "Descending colon (내림창자)",
+      "rel": [
+       0.0,
+       0.5,
+       0.0
+      ],
+      "surgical_note": "좌반결장절제술(Left hemicolectomy) — 좌결장동맥 기시부 중심 림프절 청소"
+     },
+     {
+      "id": "sig",
+      "label": "구불결장 (Sigmoid)",
+      "en": "Sigmoid colon",
+      "part": "sigmoid-colon",
+      "partLabel": "Sigmoid colon (구불창자)",
+      "rel": [
+       0.0,
+       0.5,
+       0.0
+      ],
+      "surgical_note": "전방절제술(AR) — 아래장간막동맥(IMA)·구불결장 림프절 청소 및 요관 보존"
+     }
+    ],
+    "stages": [
+     {
+      "id": "s1",
+      "label": "Stage I (T1–2N0)",
+      "tnm": "T1–2 N0 M0",
+      "summary": "점막하·고유근층까지 침범했으나 장간막 림프절 전이가 없는 초기 단계입니다.",
+      "radius_scale": 0.78,
+      "invade_parts": [],
+      "invadeLabels": [],
+      "thrombus_parts": [],
+      "thrombusLabels": [],
+      "node_parts": [],
+      "nodeLabels": [],
+      "met_parts": [],
+      "metLabels": [],
+      "surgical_note": "조기 점막하 침범 <1000 um 등 저위험 T1은 ESD 가능, 그 외 표준 결장절제술(보조항암 불필요)."
+     },
+     {
+      "id": "s2",
+      "label": "Stage II (T3–4 인접장기)",
+      "tnm": "T3–4 N0 M0",
+      "summary": "장벽 장막을 뚫고 인접 위·샘창자(duodenum) 장막·주변 조직까지 직접 침윤한 단계입니다.",
+      "radius_scale": 1.08,
+      "invade_parts": [
+       "stomach",
+       "duodenum"
+      ],
+      "invadeLabels": [
+       "Stomach (위)",
+       "Duodenum (샘창자)"
+      ],
+      "thrombus_parts": [],
+      "thrombusLabels": [],
+      "node_parts": [],
+      "nodeLabels": [],
+      "met_parts": [],
+      "metLabels": [],
+      "surgical_note": "En-bloc 인접장기 병합절제 가능; T4/폐색/천공 등 고위험 인자 시 보조항암 시행."
+     },
+     {
+      "id": "s3",
+      "label": "Stage III (N1–2 장간막)",
+      "tnm": "Any T N1–2 M0",
+      "summary": "결장주위(paracolic)·우/중/좌 결장동맥·구불결장 장간막 림프절(N1–N2)로 다발 전이한 병기입니다.",
+      "radius_scale": 1.32,
+      "invade_parts": [],
+      "invadeLabels": [],
+      "thrombus_parts": [],
+      "thrombusLabels": [],
+      "node_parts": [
+       "right-colic-nodes",
+       "middle-colic-nodes",
+       "left-colic-nodes",
+       "ileocolic-nodes",
+       "paracolic-superior-mesenteric-nodes",
+       "sigmoid-nodes"
+      ],
+      "nodeLabels": [
+       "Right colic nodes (오른잘록창자림프절)",
+       "Middle colic nodes (중간잘록창자림프절)",
+       "Left colic nodes (왼잘록창자림프절)",
+       "Ileocolic nodes (돌잘록창자림프절)",
+       "Paracolic superior mesenteric nodes (잘록창자곁림프절)",
+       "Sigmoid nodes (구불창자림프절)"
+      ],
+      "met_parts": [],
+      "metLabels": [],
+      "surgical_note": "CME/D3 근치 결장절제술 + 술후 Oxaliplatin 병합 보조항암(CAPEOX/FOLFOX) 필수."
+     },
+     {
+      "id": "s4",
+      "label": "Stage IV (M1 간·중심림프절)",
+      "tnm": "Any T N+ M1a (Liver)",
+      "summary": "중심 장간막/대동맥앞 림프절과 간문맥 경로를 통해 간 실질(liver)로 원격 전이한 병기입니다.",
+      "radius_scale": 1.54,
+      "invade_parts": [],
+      "invadeLabels": [],
+      "thrombus_parts": [
+       "hepatic-portal-vein"
+      ],
+      "thrombusLabels": [
+       "Hepatic portal vein (간문맥)"
+      ],
+      "node_parts": [
+       "central-superior-mesenteric-nodes",
+       "pre-aortic-nodes"
+      ],
+      "nodeLabels": [
+       "Central superior mesenteric nodes (중심위창자간막림프절)",
+       "Pre-aortic nodes (대동맥앞림프절)"
+      ],
+      "met_parts": [
+       "liver"
+      ],
+      "metLabels": [
+       "Liver (간)"
+      ],
+      "surgical_note": "절제 가능한 단일·소수 간전이 시 원발+간전이 동시/단계 절제 + 전신 항암·표적치료."
+     }
+    ]
+   },
+   "summary": "생후 3~6주 비담즙성 구토는 유문근 비후 초음파로, 구불창자 게실 농양(≥3–4 cm)은 CT 유도 경피배농(PCD)으로 치료합니다. 대장암은 원발 결장 분절(오름·가로·내림·구불)과 장간막 림프절(Stage III)·간전이(Stage IV) 여부에 따라 CME 수술과 항암 범위가 결정됩니다.",
    "keySigns": [
-    "구불창자 주위 염증·벽비후와 조영 증강 벽을 가진 농양강 → 경피 배농(PCD)",
-    "영아 유문부 횡단·종단 초음파에서 비후된 유문근('표적 징후')"
+    "대장 조영/내시경 '사과속 징후(apple-core)', 병리 벽비후·장간막 림프절 비대 및 간 저음영 전이",
+    "구불창자 주위 염증·벽비후 농양강 → 경피 배농(PCD) / 영아 유문부 표적 징후"
    ],
    "concepts": [
     {
@@ -4658,31 +5957,35 @@ window.ATLAS3D_LESIONS = {
   },
   {
    "id": "lesion.uro.kidney-rcc-trauma",
-   "title": "신세포암(RCC) · 신장 둔상 · 복부대동맥류",
-   "en": "Renal cell carcinoma, Renal trauma & Abdominal aortic aneurysm",
+   "title": "신세포암(RCC) 극별 · 신정맥/IVC 혈전 TNM 3D & 복부대동맥류",
+   "en": "Renal Cell Carcinoma — Pole/Hilar Sites & T1–T4/IVC Thrombus Staging",
    "category": "lesion",
    "area": "배 · 배안 · 콩팥",
-   "scene": "retroperitoneum",
-   "sceneTitle": "콩팥 · 배안 뒤벽",
+   "scene": "zanat-abdomen",
+   "sceneTitle": "배안 · 배벽 — 그물막 · 쓸개관 · 배벽근육",
    "parts": [
     "left-kidney",
     "right-kidney",
     "abdominal-aorta"
    ],
    "partLabels": [
-    "왼콩팥",
-    "오른콩팥",
-    "배대동맥"
+    "Left kidney (왼콩팥)",
+    "Right kidney (오른콩팥)",
+    "Abdominal aorta (배대동맥)"
    ],
    "riskParts": [
+    "left-renal-vein",
+    "right-renal-vein",
+    "inferior-vena-cava-abdominal-part",
     "left-renal-artery",
-    "right-renal-artery",
     "left-ureter"
    ],
    "riskLabels": [
-    "왼콩팥동맥",
-    "오른콩팥동맥",
-    "왼요관"
+    "Left renal vein (왼콩팥정맥)",
+    "Right renal vein (오른콩팥정맥)",
+    "Inferior vena cava (abdominal part) (아래대정맥)",
+    "Left renal artery (왼콩팥동맥)",
+    "Left ureter (왼요관)"
    ],
    "marker": {
     "part": "left-kidney",
@@ -4701,15 +6004,15 @@ window.ATLAS3D_LESIONS = {
      0.58,
      0.0
     ],
-    "radius": 0.34,
+    "radius": 0.3,
     "style": "infiltrative_cancer",
     "edema": true,
     "translucentHost": true
    },
    "surgical": {
     "kind": "resection_wedge",
-    "label": "로봇/복강경 부분 신장절제술 (T1 신장종괴 보존 경계)",
-    "note": "신장동맥·집뇨계 손상을 피하면서 신세포암 종괴와 얇은 정상 신실질 경계만 쐐기 절제(nephron-sparing)하는 범위입니다.",
+    "label": "부분/근치 신장절제술 & IVC 종양혈전 제거술(Thrombectomy)",
+    "note": "Stage I T1은 신동맥 일시 차단 하 부분 신절제, Stage III 신정맥·IVC 혈전은 혈관 겸자 차단 후 혈전 제거를 병행합니다.",
     "part": "left-kidney",
     "rel": [
      -0.15,
@@ -4718,15 +6021,177 @@ window.ATLAS3D_LESIONS = {
     ],
     "radius": 0.48,
     "steps": [
-     "신문부 박리 후 신동맥 일시 차단(warm ischemia)으로 출혈 제어",
-     "종양 피막 손상 없이 얇은 정상 신실질 포함 쐐기 절제",
-     "집뇨계·혈관 내층 봉합 및 지혈 클립 적용 후 클램프 해제"
+     "신문부(renal hilum) 박리 후 신동맥·신정맥·IVC 혈관 테이프 확보",
+     "Stage I T1: 정상 신실질 보존 쐐기 부분절제 / Stage II+: Gerota 근막 포함 근치 절제",
+     "Stage III T3b: IVC 정맥절개 후 종양혈전 일괄 적출 및 4-0 프롤린 봉합"
     ]
    },
-   "summary": "콩팥 겉질의 조영증강 고형 종괴는 병기(흉부 CT) 확인 후 크기·위치에 따라 부분 또는 근치 신장절제술을 시행합니다. 혈역학적으로 안정한 신장 둔상은 비수술적 보존 치료, 복부대동맥류(남성 ≥ 5.5 cm)는 EVAR/개복 교정이 적응입니다.",
+   "staging": {
+    "sites": [
+     {
+      "id": "l-upper",
+      "label": "좌신 상극 (L Upper pole)",
+      "en": "Left upper pole",
+      "part": "left-kidney",
+      "partLabel": "Left kidney (왼콩팥)",
+      "rel": [
+       -0.1,
+       0.78,
+       0.0
+      ],
+      "surgical_note": "좌측 부신 인접 상극 종괴 — 부분절제 시 상극 분지동맥 선택 차단 고려"
+     },
+     {
+      "id": "l-lower",
+      "label": "좌신 하극 (L Lower pole)",
+      "en": "Left lower pole",
+      "part": "left-kidney",
+      "partLabel": "Left kidney (왼콩팥)",
+      "rel": [
+       0.05,
+       0.24,
+       0.0
+      ],
+      "surgical_note": "요관·생식선정맥 인접 하극 병변 — 요관 손상 회피 후 부분절제 유리"
+     },
+     {
+      "id": "r-upper",
+      "label": "우신 상극 (R Upper pole)",
+      "en": "Right upper pole",
+      "part": "right-kidney",
+      "partLabel": "Right kidney (오른콩팥)",
+      "rel": [
+       0.1,
+       0.78,
+       0.0
+      ],
+      "surgical_note": "간 우엽·우부신 인접 — 우신정맥이 짧아 IVC 이행 평가가 중요"
+     },
+     {
+      "id": "r-hilar",
+      "label": "우신 문부 (R Mid-hilar)",
+      "en": "Right mid-hilar",
+      "part": "right-kidney",
+      "partLabel": "Right kidney (오른콩팥)",
+      "rel": [
+       0.0,
+       0.5,
+       0.05
+      ],
+      "surgical_note": "중심 신동(renal sinus)·신우 인접 — 근치 신적출 또는 고난도 로봇 부분절제"
+     }
+    ],
+    "stages": [
+     {
+      "id": "s1",
+      "label": "Stage I (T1 ≤7cm)",
+      "tnm": "T1a/b N0 M0",
+      "summary": "신피막 내 7 cm 이하 국한 종괴로 신장 기능 보존 부분절제술(PN) 표준 적응입니다.",
+      "radius_scale": 0.78,
+      "invade_parts": [],
+      "invadeLabels": [],
+      "thrombus_parts": [],
+      "thrombusLabels": [],
+      "node_parts": [],
+      "nodeLabels": [],
+      "met_parts": [],
+      "metLabels": [],
+      "surgical_note": "신원보존 부분 신장절제술(Partial nephrectomy) — 5년 생존율 >90%."
+     },
+     {
+      "id": "s2",
+      "label": "Stage II (T2 >7cm)",
+      "tnm": "T2 N0 M0",
+      "summary": "7 cm 초과 대형 종양이나 아직 Gerota 근막 내 신실질에 국한된 단계입니다.",
+      "radius_scale": 1.15,
+      "invade_parts": [],
+      "invadeLabels": [],
+      "thrombus_parts": [],
+      "thrombusLabels": [],
+      "node_parts": [],
+      "nodeLabels": [],
+      "met_parts": [],
+      "metLabels": [],
+      "surgical_note": "근치적 신장절제술(Radical nephrectomy) 우선 고려."
+     },
+     {
+      "id": "s3",
+      "label": "Stage III (신정맥·IVC 혈전)",
+      "tnm": "T3a/b N1 M0",
+      "summary": "신정맥(renal vein) 및 아래대정맥(IVC) 내 종양혈전이 자라 올라가고 대동맥주위 림프절을 침범한 T3 병기입니다.",
+      "radius_scale": 1.38,
+      "invade_parts": [],
+      "invadeLabels": [],
+      "thrombus_parts": [
+       "left-renal-vein",
+       "right-renal-vein",
+       "inferior-vena-cava-abdominal-part"
+      ],
+      "thrombusLabels": [
+       "Left renal vein (왼콩팥정맥)",
+       "Right renal vein (오른콩팥정맥)",
+       "Inferior vena cava (abdominal part) (아래대정맥)"
+      ],
+      "node_parts": [
+       "intermediate-lumbar-nodes",
+       "lateral-aortic-nodes"
+      ],
+      "nodeLabels": [
+       "Intermediate lumbar nodes (중간허리림프절)",
+       "Lateral aortic nodes (가쪽대동맥림프절)"
+      ],
+      "met_parts": [],
+      "metLabels": [],
+      "surgical_note": "근치적 신적출 + IVC 정맥절개 종양혈전 제거술(흉부/간정맥 상방 시 심폐우회 협진)."
+     },
+     {
+      "id": "s4",
+      "label": "Stage IV (T4 부신·M1)",
+      "tnm": "T4 / M1",
+      "summary": "Gerota 근막 넘어 부신(suprarenal gland) 직접 침윤, IVC 혈전, 대정맥주위 림프절 및 간/췌장 원격전이가 동반됩니다.",
+      "radius_scale": 1.56,
+      "invade_parts": [
+       "left-suprarenal-gland",
+       "right-suprarenal-gland"
+      ],
+      "invadeLabels": [
+       "Left suprarenal gland (왼부신)",
+       "Right suprarenal gland (오른부신)"
+      ],
+      "thrombus_parts": [
+       "left-renal-vein",
+       "inferior-vena-cava-abdominal-part"
+      ],
+      "thrombusLabels": [
+       "Left renal vein (왼콩팥정맥)",
+       "Inferior vena cava (abdominal part) (아래대정맥)"
+      ],
+      "node_parts": [
+       "lateral-aortic-nodes",
+       "precaval-nodes",
+       "retrocaval-nodes"
+      ],
+      "nodeLabels": [
+       "Lateral aortic nodes (가쪽대동맥림프절)",
+       "Precaval nodes (대정맥앞림프절)",
+       "Retrocaval nodes (대정맥뒤림프절)"
+      ],
+      "met_parts": [
+       "liver",
+       "pancreas"
+      ],
+      "metLabels": [
+       "Liver (간)",
+       "Pancreas (이자)"
+      ],
+      "surgical_note": "면역항암·VEGF TKI 병합(pembro+axi, nivo+ipi 등) 중심; 선별적 세포감소 신적출 고려."
+     }
+    ]
+   },
+   "summary": "콩팥 겉질의 조영증강 고형 종괴(RCC)는 극 위치와 TNM 병기(신정맥/IVC 혈전·부신 침범·대동맥주위 림프절)에 따라 부분 vs 근치+혈전제거 vs 전신 면역/표적 치료가 나뉩니다. 신하 복부대동맥류 ≥5.5 cm는 EVAR/개복 교정 대상입니다.",
    "keySigns": [
-    "동맥기 조영 CT에서 콩팥 실질 내 불균일 조영증강 종괴(RCC) vs 주변 혈종",
-    "콩팥동맥·정맥 아래쪽 배대동맥(신하 복부대동맥류) 직경 계측"
+    "동맥기 조영 CT에서 콩팥 실질 내 불균일 조영증강 종괴 · 신정맥/IVC 충만결손(종양혈전)",
+    "콩팥동맥 아래쪽 배대동맥 직경 ≥ 5.5 cm 또는 급격 증가 시 복부대동맥류 교정"
    ],
    "concepts": [
     {
@@ -4877,15 +6342,15 @@ window.ATLAS3D_LESIONS = {
     "urinary-bladder-dome-hra-fundus-dome"
    ],
    "partLabels": [
-    "방광"
+    "Urinary bladder (dome; HRA: fundus, dome) (방광)"
    ],
    "riskParts": [
     "urinary-bladder-base-hra-fundus-base",
     "trigone-of-bladder"
    ],
    "riskLabels": [
-    "방광",
-    "방광삼각"
+    "Urinary bladder (base; HRA: fundus, base) (방광)",
+    "Trigone of bladder (방광삼각)"
    ],
    "marker": {
     "part": "urinary-bladder-dome-hra-fundus-dome",
@@ -4935,6 +6400,7 @@ window.ATLAS3D_LESIONS = {
      "유치도뇨관 거치 후 방광조영술로 누출 없음 확인 뒤 발관"
     ]
    },
+   "staging": null,
    "summary": "충만한 방광 상태에서 하복부 둔상을 입으면 복막과 맞닿은 가장 약한 방광 천장(dome)이 찢어져 조영제·소변이 복강 내 장관 사이로 샙니다(복강내 파열 = 외과적 수술 봉합 필수).",
    "keySigns": [
     "방광조영 CT에서 방광 천장 결손 및 장관 사이로 퍼진 조영제(복막내)",
@@ -4973,16 +6439,16 @@ window.ATLAS3D_LESIONS = {
     "left-ovary"
    ],
    "partLabels": [
-    "자궁몸통",
-    "왼난소"
+    "Body of uterus (자궁몸통)",
+    "Left ovary (왼난소)"
    ],
    "riskParts": [
     "fundus-of-uterus",
     "cervix-of-uterus"
    ],
    "riskLabels": [
-    "자궁바닥",
-    "자궁목"
+    "Fundus of uterus (자궁바닥)",
+    "Cervix of uterus (자궁목)"
    ],
    "marker": {
     "part": "body-of-uterus",
@@ -5022,6 +6488,7 @@ window.ATLAS3D_LESIONS = {
      "자궁근층 다층 봉합으로 사강 제거 및 향후 임신 자궁파열 예방"
     ]
    },
+   "staging": null,
    "summary": "점막하·근층내 자궁근종은 T2 MRI에서 경계 분명한 저신호 종괴로 월경과다·빈혈을 유발하며, 완전포상기태는 초음파 '눈보라/포도송이' 소견과 극심한 hCG 상승, 난소 성숙낭성기형종은 털·피지·석회화를 동반합니다.",
    "keySigns": [
     "T2 강조 골반 MRI에서 자궁근층 내 저신호 둥근 종괴와 자궁내막 압박(자궁근종)",
@@ -5252,19 +6719,21 @@ window.ATLAS3D_LESIONS = {
   "heart": [
    "lesion.cardio.myocarditis-tamponade-coronary"
   ],
+  "zanat-thorax": [
+   "lesion.pulm.lung-cancer-staging"
+  ],
   "hra-breast": [
    "lesion.gs.breast-lesions"
+  ],
+  "zanat-shoulder-chest": [
+   "lesion.gs.breast-axillary-staging"
   ],
   "abdomen-viscera": [
    "lesion.gs.gallbladder-cholecystitis"
   ],
-  "hra-liver": [
-   "lesion.gi.liver-hcc"
-  ],
-  "hra-gut": [
-   "lesion.gi.pyloric-esophagus-colon"
-  ],
-  "retroperitoneum": [
+  "zanat-abdomen": [
+   "lesion.gi.liver-hcc",
+   "lesion.gi.pyloric-esophagus-colon",
    "lesion.uro.kidney-rcc-trauma"
   ],
   "hra-male-pelvis": [
@@ -5389,7 +6858,7 @@ window.ATLAS3D_LESIONS = {
    {
     "id": "lesion.neuro.glioblastoma-ms",
     "scene": "brain",
-    "title": "교모세포종 · 다발경화증 뇌실질 병변 MRI",
+    "title": "교모세포종(GBM) 부위·진행 3D & 다발경화증 MRI",
     "category": "lesion"
    }
   ],
@@ -5397,7 +6866,7 @@ window.ATLAS3D_LESIONS = {
    {
     "id": "lesion.neuro.glioblastoma-ms",
     "scene": "brain",
-    "title": "교모세포종 · 다발경화증 뇌실질 병변 MRI",
+    "title": "교모세포종(GBM) 부위·진행 3D & 다발경화증 MRI",
     "category": "lesion"
    }
   ],
@@ -5487,6 +6956,12 @@ window.ATLAS3D_LESIONS = {
     "scene": "thorax-postmed",
     "title": "혈기흉 · 가로막 파열 · ARDS · 폐결절 · 기도이물",
     "category": "lesion"
+   },
+   {
+    "id": "lesion.pulm.lung-cancer-staging",
+    "scene": "zanat-thorax",
+    "title": "폐암 5엽 발생 · TNM 병기(N1–N3 · 종격동/SVC 침범) 3D 시뮬레이션",
+    "category": "lesion"
    }
   ],
   "cn.pulm.chest-ct-anatomy.diaphragm-level-structures": [
@@ -5494,6 +6969,20 @@ window.ATLAS3D_LESIONS = {
     "id": "lesion.pulm.thorax-trauma-parenchyma",
     "scene": "thorax-postmed",
     "title": "혈기흉 · 가로막 파열 · ARDS · 폐결절 · 기도이물",
+    "category": "lesion"
+   }
+  ],
+  "cn.path.ovarian-mature-cystic-teratoma.malignant-transformation-type": [
+   {
+    "id": "lesion.pulm.lung-cancer-staging",
+    "scene": "zanat-thorax",
+    "title": "폐암 5엽 발생 · TNM 병기(N1–N3 · 종격동/SVC 침범) 3D 시뮬레이션",
+    "category": "lesion"
+   },
+   {
+    "id": "lesion.obgyn.uterus-ovary",
+    "scene": "hra-female-pelvis",
+    "title": "자궁근종 MRI · 포상기태 · 난소 종양 · 성숙기형종",
     "category": "lesion"
    }
   ],
@@ -5508,36 +6997,28 @@ window.ATLAS3D_LESIONS = {
   "cn.peds.pyloric-stenosis.preop-resuscitation": [
    {
     "id": "lesion.gi.pyloric-esophagus-colon",
-    "scene": "hra-gut",
-    "title": "비대유문협착증 · 식도염 · 대장용종 · 게실 농양",
+    "scene": "zanat-abdomen",
+    "title": "대장암(분절·장간막 림프절·간전이 3D) · 비대유문협착 · 게실 농양",
     "category": "lesion"
    }
   ],
   "cn.gs.diverticular-abscess.percutaneous-drainage": [
    {
     "id": "lesion.gi.pyloric-esophagus-colon",
-    "scene": "hra-gut",
-    "title": "비대유문협착증 · 식도염 · 대장용종 · 게실 농양",
+    "scene": "zanat-abdomen",
+    "title": "대장암(분절·장간막 림프절·간전이 3D) · 비대유문협착 · 게실 농양",
     "category": "lesion"
    }
   ],
   "cn.gs.abdominal-aortic-aneurysm.repair-threshold": [
    {
     "id": "lesion.uro.kidney-rcc-trauma",
-    "scene": "retroperitoneum",
-    "title": "신세포암(RCC) · 신장 둔상 · 복부대동맥류",
+    "scene": "zanat-abdomen",
+    "title": "신세포암(RCC) 극별 · 신정맥/IVC 혈전 TNM 3D & 복부대동맥류",
     "category": "lesion"
    }
   ],
   "cn.obgyn.hydatidiform-mole.diagnosis": [
-   {
-    "id": "lesion.obgyn.uterus-ovary",
-    "scene": "hra-female-pelvis",
-    "title": "자궁근종 MRI · 포상기태 · 난소 종양 · 성숙기형종",
-    "category": "lesion"
-   }
-  ],
-  "cn.path.ovarian-mature-cystic-teratoma.malignant-transformation-type": [
    {
     "id": "lesion.obgyn.uterus-ovary",
     "scene": "hra-female-pelvis",
@@ -6009,7 +7490,7 @@ window.ATLAS3D_LESIONS = {
    {
     "id": "lesion.neuro.glioblastoma-ms",
     "scene": "brain",
-    "title": "교모세포종 · 다발경화증 뇌실질 병변 MRI",
+    "title": "교모세포종(GBM) 부위·진행 3D & 다발경화증 MRI",
     "category": "lesion"
    }
   ],
@@ -6017,7 +7498,7 @@ window.ATLAS3D_LESIONS = {
    {
     "id": "lesion.neuro.glioblastoma-ms",
     "scene": "brain",
-    "title": "교모세포종 · 다발경화증 뇌실질 병변 MRI",
+    "title": "교모세포종(GBM) 부위·진행 3D & 다발경화증 MRI",
     "category": "lesion"
    }
   ],
@@ -6025,7 +7506,7 @@ window.ATLAS3D_LESIONS = {
    {
     "id": "lesion.neuro.glioblastoma-ms",
     "scene": "brain",
-    "title": "교모세포종 · 다발경화증 뇌실질 병변 MRI",
+    "title": "교모세포종(GBM) 부위·진행 3D & 다발경화증 MRI",
     "category": "lesion"
    }
   ],
@@ -6033,7 +7514,7 @@ window.ATLAS3D_LESIONS = {
    {
     "id": "lesion.neuro.glioblastoma-ms",
     "scene": "brain",
-    "title": "교모세포종 · 다발경화증 뇌실질 병변 MRI",
+    "title": "교모세포종(GBM) 부위·진행 3D & 다발경화증 MRI",
     "category": "lesion"
    }
   ],
@@ -6147,6 +7628,12 @@ window.ATLAS3D_LESIONS = {
     "scene": "thorax-postmed",
     "title": "혈기흉 · 가로막 파열 · ARDS · 폐결절 · 기도이물",
     "category": "lesion"
+   },
+   {
+    "id": "lesion.pulm.lung-cancer-staging",
+    "scene": "zanat-thorax",
+    "title": "폐암 5엽 발생 · TNM 병기(N1–N3 · 종격동/SVC 침범) 3D 시뮬레이션",
+    "category": "lesion"
    }
   ],
   "imaging-2026-0280": [
@@ -6179,6 +7666,12 @@ window.ATLAS3D_LESIONS = {
     "scene": "thorax-postmed",
     "title": "혈기흉 · 가로막 파열 · ARDS · 폐결절 · 기도이물",
     "category": "lesion"
+   },
+   {
+    "id": "lesion.pulm.lung-cancer-staging",
+    "scene": "zanat-thorax",
+    "title": "폐암 5엽 발생 · TNM 병기(N1–N3 · 종격동/SVC 침범) 3D 시뮬레이션",
+    "category": "lesion"
    }
   ],
   "imaging-2026-0885": [
@@ -6187,6 +7680,12 @@ window.ATLAS3D_LESIONS = {
     "scene": "thorax-postmed",
     "title": "혈기흉 · 가로막 파열 · ARDS · 폐결절 · 기도이물",
     "category": "lesion"
+   },
+   {
+    "id": "lesion.pulm.lung-cancer-staging",
+    "scene": "zanat-thorax",
+    "title": "폐암 5엽 발생 · TNM 병기(N1–N3 · 종격동/SVC 침범) 3D 시뮬레이션",
+    "category": "lesion"
    }
   ],
   "imaging-2026-0674": [
@@ -6194,6 +7693,12 @@ window.ATLAS3D_LESIONS = {
     "id": "lesion.pulm.thorax-trauma-parenchyma",
     "scene": "thorax-postmed",
     "title": "혈기흉 · 가로막 파열 · ARDS · 폐결절 · 기도이물",
+    "category": "lesion"
+   },
+   {
+    "id": "lesion.pulm.lung-cancer-staging",
+    "scene": "zanat-thorax",
+    "title": "폐암 5엽 발생 · TNM 병기(N1–N3 · 종격동/SVC 침범) 3D 시뮬레이션",
     "category": "lesion"
    }
   ],
@@ -6213,11 +7718,31 @@ window.ATLAS3D_LESIONS = {
     "category": "lesion"
    }
   ],
+  "imaging-2026-0193": [
+   {
+    "id": "lesion.pulm.lung-cancer-staging",
+    "scene": "zanat-thorax",
+    "title": "폐암 5엽 발생 · TNM 병기(N1–N3 · 종격동/SVC 침범) 3D 시뮬레이션",
+    "category": "lesion"
+   },
+   {
+    "id": "lesion.obgyn.uterus-ovary",
+    "scene": "hra-female-pelvis",
+    "title": "자궁근종 MRI · 포상기태 · 난소 종양 · 성숙기형종",
+    "category": "lesion"
+   }
+  ],
   "imaging-2026-0413": [
    {
     "id": "lesion.gs.breast-lesions",
     "scene": "hra-breast",
     "title": "유방암 · 섬유샘종 · 관내유두종 · 미세석회 (US · MG · MRI)",
+    "category": "lesion"
+   },
+   {
+    "id": "lesion.gs.breast-axillary-staging",
+    "scene": "zanat-shoulder-chest",
+    "title": "유방암 흉벽 침범 & 액와 림프절(Level I–III · 내유 · 쇄골위) TNM 3D 병기",
     "category": "lesion"
    }
   ],
@@ -6227,6 +7752,12 @@ window.ATLAS3D_LESIONS = {
     "scene": "hra-breast",
     "title": "유방암 · 섬유샘종 · 관내유두종 · 미세석회 (US · MG · MRI)",
     "category": "lesion"
+   },
+   {
+    "id": "lesion.gs.breast-axillary-staging",
+    "scene": "zanat-shoulder-chest",
+    "title": "유방암 흉벽 침범 & 액와 림프절(Level I–III · 내유 · 쇄골위) TNM 3D 병기",
+    "category": "lesion"
    }
   ],
   "imaging-2026-0384": [
@@ -6235,6 +7766,12 @@ window.ATLAS3D_LESIONS = {
     "scene": "hra-breast",
     "title": "유방암 · 섬유샘종 · 관내유두종 · 미세석회 (US · MG · MRI)",
     "category": "lesion"
+   },
+   {
+    "id": "lesion.gs.breast-axillary-staging",
+    "scene": "zanat-shoulder-chest",
+    "title": "유방암 흉벽 침범 & 액와 림프절(Level I–III · 내유 · 쇄골위) TNM 3D 병기",
+    "category": "lesion"
    }
   ],
   "imaging-2026-0397": [
@@ -6242,6 +7779,12 @@ window.ATLAS3D_LESIONS = {
     "id": "lesion.gs.breast-lesions",
     "scene": "hra-breast",
     "title": "유방암 · 섬유샘종 · 관내유두종 · 미세석회 (US · MG · MRI)",
+    "category": "lesion"
+   },
+   {
+    "id": "lesion.gs.breast-axillary-staging",
+    "scene": "zanat-shoulder-chest",
+    "title": "유방암 흉벽 침범 & 액와 림프절(Level I–III · 내유 · 쇄골위) TNM 3D 병기",
     "category": "lesion"
    }
   ],
@@ -6266,6 +7809,12 @@ window.ATLAS3D_LESIONS = {
     "id": "lesion.gs.breast-lesions",
     "scene": "hra-breast",
     "title": "유방암 · 섬유샘종 · 관내유두종 · 미세석회 (US · MG · MRI)",
+    "category": "lesion"
+   },
+   {
+    "id": "lesion.gs.breast-axillary-staging",
+    "scene": "zanat-shoulder-chest",
+    "title": "유방암 흉벽 침범 & 액와 림프절(Level I–III · 내유 · 쇄골위) TNM 3D 병기",
     "category": "lesion"
    }
   ],
@@ -6296,104 +7845,104 @@ window.ATLAS3D_LESIONS = {
   "imaging-2026-0864": [
    {
     "id": "lesion.gi.liver-hcc",
-    "scene": "hra-liver",
-    "title": "간세포암(HCC) 다상 조영 CT · 간 초음파 종괴",
+    "scene": "zanat-abdomen",
+    "title": "간세포암(HCC) Couinaud 구역 · 문맥/간정맥 혈전 TNM 3D 병기",
     "category": "lesion"
    }
   ],
   "imaging-2026-0889": [
    {
     "id": "lesion.gi.liver-hcc",
-    "scene": "hra-liver",
-    "title": "간세포암(HCC) 다상 조영 CT · 간 초음파 종괴",
+    "scene": "zanat-abdomen",
+    "title": "간세포암(HCC) Couinaud 구역 · 문맥/간정맥 혈전 TNM 3D 병기",
     "category": "lesion"
    }
   ],
   "imaging-2026-0865": [
    {
     "id": "lesion.gi.pyloric-esophagus-colon",
-    "scene": "hra-gut",
-    "title": "비대유문협착증 · 식도염 · 대장용종 · 게실 농양",
+    "scene": "zanat-abdomen",
+    "title": "대장암(분절·장간막 림프절·간전이 3D) · 비대유문협착 · 게실 농양",
     "category": "lesion"
    }
   ],
   "imaging-2026-0565": [
    {
     "id": "lesion.gi.pyloric-esophagus-colon",
-    "scene": "hra-gut",
-    "title": "비대유문협착증 · 식도염 · 대장용종 · 게실 농양",
+    "scene": "zanat-abdomen",
+    "title": "대장암(분절·장간막 림프절·간전이 3D) · 비대유문협착 · 게실 농양",
     "category": "lesion"
    }
   ],
   "imaging-2026-0542": [
    {
     "id": "lesion.gi.pyloric-esophagus-colon",
-    "scene": "hra-gut",
-    "title": "비대유문협착증 · 식도염 · 대장용종 · 게실 농양",
+    "scene": "zanat-abdomen",
+    "title": "대장암(분절·장간막 림프절·간전이 3D) · 비대유문협착 · 게실 농양",
     "category": "lesion"
    }
   ],
   "imaging-2026-0840": [
    {
     "id": "lesion.uro.kidney-rcc-trauma",
-    "scene": "retroperitoneum",
-    "title": "신세포암(RCC) · 신장 둔상 · 복부대동맥류",
+    "scene": "zanat-abdomen",
+    "title": "신세포암(RCC) 극별 · 신정맥/IVC 혈전 TNM 3D & 복부대동맥류",
     "category": "lesion"
    }
   ],
   "imaging-2026-0870": [
    {
     "id": "lesion.uro.kidney-rcc-trauma",
-    "scene": "retroperitoneum",
-    "title": "신세포암(RCC) · 신장 둔상 · 복부대동맥류",
+    "scene": "zanat-abdomen",
+    "title": "신세포암(RCC) 극별 · 신정맥/IVC 혈전 TNM 3D & 복부대동맥류",
     "category": "lesion"
    }
   ],
   "imaging-2026-0765": [
    {
     "id": "lesion.uro.kidney-rcc-trauma",
-    "scene": "retroperitoneum",
-    "title": "신세포암(RCC) · 신장 둔상 · 복부대동맥류",
+    "scene": "zanat-abdomen",
+    "title": "신세포암(RCC) 극별 · 신정맥/IVC 혈전 TNM 3D & 복부대동맥류",
     "category": "lesion"
    }
   ],
   "imaging-2026-0540": [
    {
     "id": "lesion.uro.kidney-rcc-trauma",
-    "scene": "retroperitoneum",
-    "title": "신세포암(RCC) · 신장 둔상 · 복부대동맥류",
+    "scene": "zanat-abdomen",
+    "title": "신세포암(RCC) 극별 · 신정맥/IVC 혈전 TNM 3D & 복부대동맥류",
     "category": "lesion"
    }
   ],
   "imaging-2026-0282": [
    {
     "id": "lesion.uro.kidney-rcc-trauma",
-    "scene": "retroperitoneum",
-    "title": "신세포암(RCC) · 신장 둔상 · 복부대동맥류",
+    "scene": "zanat-abdomen",
+    "title": "신세포암(RCC) 극별 · 신정맥/IVC 혈전 TNM 3D & 복부대동맥류",
     "category": "lesion"
    }
   ],
   "imaging-2026-0817": [
    {
     "id": "lesion.uro.kidney-rcc-trauma",
-    "scene": "retroperitoneum",
-    "title": "신세포암(RCC) · 신장 둔상 · 복부대동맥류",
+    "scene": "zanat-abdomen",
+    "title": "신세포암(RCC) 극별 · 신정맥/IVC 혈전 TNM 3D & 복부대동맥류",
     "category": "lesion"
    }
   ],
   "imaging-2026-0789": [
    {
     "id": "lesion.uro.kidney-rcc-trauma",
-    "scene": "retroperitoneum",
-    "title": "신세포암(RCC) · 신장 둔상 · 복부대동맥류",
+    "scene": "zanat-abdomen",
+    "title": "신세포암(RCC) 극별 · 신정맥/IVC 혈전 TNM 3D & 복부대동맥류",
     "category": "lesion"
    }
   ],
   "imaging-2026-0711": [
    {
     "id": "lesion.uro.kidney-rcc-trauma",
-    "scene": "retroperitoneum",
-    "title": "신세포암(RCC) · 신장 둔상 · 복부대동맥류",
+    "scene": "zanat-abdomen",
+    "title": "신세포암(RCC) 극별 · 신정맥/IVC 혈전 TNM 3D & 복부대동맥류",
     "category": "lesion"
    }
   ],
@@ -6430,14 +7979,6 @@ window.ATLAS3D_LESIONS = {
    }
   ],
   "imaging-2026-0262": [
-   {
-    "id": "lesion.obgyn.uterus-ovary",
-    "scene": "hra-female-pelvis",
-    "title": "자궁근종 MRI · 포상기태 · 난소 종양 · 성숙기형종",
-    "category": "lesion"
-   }
-  ],
-  "imaging-2026-0193": [
    {
     "id": "lesion.obgyn.uterus-ovary",
     "scene": "hra-female-pelvis",

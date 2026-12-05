@@ -97,22 +97,25 @@ body:has(.nav) { padding-top: calc(var(--safe-top) + var(--nav-h)); }
 }
 
 /* ── 머리 · 모드 전환 ── */
-.at-head { padding: 10px 16px 0; max-width: 1440px; margin: 0 auto; }
-.at-head-top { display: flex; gap: 12px 18px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
-.at-head h1 { margin: 0; font-size: 1.3rem; }
-.lede { margin: 3px 0 0; color: var(--muted); max-width: 72ch; font-size: .88rem; }
+.at-head { padding: 8px 16px 0; max-width: 1520px; margin: 0 auto; }
+.at-head-top { display: flex; gap: 10px 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.at-title-wrap { display: grid; gap: 2px; min-width: 0; }
+.at-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.at-head h1 { margin: 0; font-size: 1.22rem; }
+.lede { margin: 0; color: var(--muted); max-width: 78ch; font-size: .82rem; line-height: 1.4; }
 .lede b { color: var(--ink); }
+.side-colbtn[aria-pressed="true"] { background: var(--drape-soft); border-color: var(--drape); color: var(--drape-ink); }
 .at-modes { display: inline-flex; gap: 6px; flex-wrap: wrap; }
 .at-mode {
   border: 1px solid var(--line); background: var(--panel); color: var(--ink);
-  border-radius: 999px; padding: 6px 13px; font-size: .88rem; font-weight: 600;
+  border-radius: 999px; padding: 6px 13px; font-size: .86rem; font-weight: 600;
   display: inline-flex; align-items: center; gap: 5px;
 }
 .at-mode:hover { border-color: var(--drape); }
 .at-mode[aria-pressed="true"] { background: var(--drape); border-color: var(--drape); color: var(--on-accent); }
 .at-mode .cnt { font-size: .78rem; opacity: .85; }
 
-.at-main { padding: 12px 16px 40px; max-width: 1440px; margin: 0 auto; display: grid; gap: 14px; }
+.at-main { padding: 10px 16px 36px; max-width: 1520px; margin: 0 auto; display: grid; gap: 12px; }
 .empty { border: 1px dashed var(--line); border-radius: var(--r); padding: 28px; text-align: center; color: var(--muted); background: var(--panel); }
 
 /* ── 공통 버튼 · 칩 · 검색 ── */
@@ -142,7 +145,9 @@ body:has(.nav) { padding-top: calc(var(--safe-top) + var(--nav-h)); }
 .badge.g { border-color: var(--tag); color: var(--tag); }
 
 /* ── 레이아웃: 왼쪽 목록 + 3D 뷰어 + 오른쪽 컨트롤 ── */
-.at-body { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 14px; align-items: start; }
+.at-body { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 12px; align-items: start; }
+.at-body.side-collapsed { grid-template-columns: minmax(0, 1fr); }
+.at-body.side-collapsed .at-side { display: none; }
 .at-side {
   position: sticky; top: calc(var(--nav-h) + var(--safe-top) + 8px);
   max-height: calc(100vh - var(--nav-h) - var(--safe-top) - 18px); overflow: auto;
@@ -192,10 +197,10 @@ body:has(.nav) { padding-top: calc(var(--safe-top) + var(--nav-h)); }
 .ls-row[aria-pressed="true"] .ls-cat, .ls-row[aria-pressed="true"] .note { color: var(--on-accent); opacity: .9; }
 
 /* ── 3D 작업면 + 컨트롤 패널 ── */
-.three-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 14px; align-items: start; }
+.three-wrap { display: grid; grid-template-columns: minmax(0, 1fr) clamp(290px, 26vw, 350px); gap: 12px; align-items: start; }
 .tcol { display: grid; gap: 10px; min-width: 0; }
 .three {
-  position: relative; height: min(68vh, 620px); min-height: 360px;
+  position: relative; height: min(70vh, 650px); min-height: 360px;
   background: radial-gradient(circle at 50% 40%, var(--panel), var(--surface-2));
   border: 1px solid var(--line); border-radius: var(--r); overflow: hidden;
 }
@@ -203,7 +208,7 @@ body:has(.nav) { padding-top: calc(var(--safe-top) + var(--nav-h)); }
 .three .hud { position: absolute; left: 10px; top: 10px; right: 10px; display: flex; gap: 5px; flex-wrap: wrap; pointer-events: none; z-index: 4; }
 .three .hud > * { pointer-events: auto; }
 .three .hint { font-size: .72rem; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 2px 7px; opacity: .92; }
-.hud.compact > :not(#t-more) { display: none; }
+.hud.compact > :not(#t-more):not(#t-drag):not(#t-undo):not(#t-pins) { display: none; }
 #t-more[aria-expanded="true"] { background: var(--drape); border-color: var(--drape); color: var(--on-accent); }
 
 .hbar {
@@ -237,11 +242,32 @@ body:has(.nav) { padding-top: calc(var(--safe-top) + var(--nav-h)); }
 .at-pin-lesion { background: #9333ea; }
 
 .pick { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 9px 12px; font-size: .88rem; line-height: 1.5; min-height: 2.6em; }
-.alsoin { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); display: grid; gap: 4px; }
+details.alsoin { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); }
+details.alsoin > summary { cursor: pointer; font-size: .8rem; color: var(--muted); user-select: none; }
+details.alsoin[open] > summary { margin-bottom: 5px; color: var(--ink); font-weight: 600; }
 .skullbase { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .skullbase label { display: inline-flex; align-items: center; gap: 4px; }
 
-/* ── 오른쪽 컨트롤 패널 ── */
+/* ── 오른쪽 통합 인스펙터 · 컨트롤 패널 ── */
+.insp-col {
+  position: sticky; top: calc(var(--nav-h) + var(--safe-top) + 8px);
+  max-height: calc(100vh - var(--nav-h) - var(--safe-top) - 18px); overflow: auto;
+  display: grid; gap: 8px; align-content: start; min-width: 0;
+}
+.insp-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
+}
+.insp-tab {
+  border: 0; background: transparent; border-radius: 6px; padding: 6px 8px;
+  font-size: .82rem; font-weight: 600; color: var(--muted);
+}
+.insp-tab:hover { color: var(--ink); background: var(--panel); }
+.insp-tab[aria-selected="true"] { background: var(--drape); color: var(--on-accent); }
+.lesion-insp { gap: 10px; }
+.insp-head { display: grid; gap: 3px; }
+.insp-head h3 { margin: 0; font-size: .98rem; line-height: 1.35; }
+.insp-actions { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; display: grid; gap: 9px; align-content: start; min-width: 0; }
 .panel label { display: flex; align-items: center; gap: 8px; font-size: .86rem; }
 .panel input[type="range"] { flex: 1; min-width: 0; accent-color: var(--drape); }
@@ -313,7 +339,36 @@ body:has(.nav) { padding-top: calc(var(--safe-top) + var(--nav-h)); }
 .lp-surg-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }
 .lp-surg-steps { margin: 4px 0 0; padding-left: 1.3em; font-size: .82rem; color: var(--ink); display: grid; gap: 2px; }
 .ls-surg-badge { font-size: .68rem; font-weight: 700; color: var(--ok); background: var(--ok-soft); border-radius: 4px; padding: 1px 5px; }
-.ls-row[aria-pressed="true"] .ls-surg-badge { background: rgba(255, 255, 255, .22); color: var(--on-accent); }
+.ls-stage-badge { font-size: .68rem; font-weight: 700; color: var(--tag); background: var(--tag-soft); border-radius: 4px; padding: 1px 5px; }
+.ls-row[aria-pressed="true"] .ls-surg-badge,
+.ls-row[aria-pressed="true"] .ls-stage-badge { background: rgba(255, 255, 255, .22); color: var(--on-accent); }
+
+/* ── 해부 엽·구역 + TNM 병기 3D 시뮬레이션 컨트롤 ── */
+.lp-stage-box {
+  display: grid; gap: 7px; padding: 9px 10px;
+  background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--tag);
+  border-radius: 8px;
+}
+.lp-stage-sub { font: 700 .72rem var(--f-mono); color: var(--muted); letter-spacing: .03em; }
+.lp-stage-row { display: flex; flex-wrap: wrap; gap: 4px; }
+.lp-stage-btn {
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  border-radius: 6px; padding: 4px 8px; font-size: .76rem; font-weight: 600; line-height: 1.25;
+}
+.lp-stage-btn:hover { border-color: var(--drape); background: var(--drape-soft); }
+.lp-stage-btn[aria-pressed="true"] { background: var(--drape); border-color: var(--drape); color: var(--on-accent); }
+.lp-stage-info {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+  padding: 7px 9px; display: grid; gap: 5px; font-size: .8rem; line-height: 1.45;
+}
+.lp-stage-tnm { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.lp-stage-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.lp-stage-tag { font-size: .72rem; border-radius: 99px; padding: 1px 7px; font-weight: 600; border: 1px solid var(--line); }
+.lp-stage-tag.invade { border-color: var(--bad); color: var(--bad); background: var(--bad-soft); }
+.lp-stage-tag.thrombus { border-color: var(--bad); color: var(--bad); background: var(--tag-soft); }
+.lp-stage-tag.node { border-color: var(--tag); color: var(--tag); background: var(--tag-soft); }
+.lp-stage-tag.met { border-color: var(--drape-ink); color: var(--drape-ink); background: var(--drape-soft); }
+.lp-stage-surg { padding-top: 4px; border-top: 1px dashed var(--line); color: var(--ok); font-weight: 600; font-size: .78rem; }
 
 /* ── 3D 위치 찍기 미니 퀴즈 ── */
 .at-quizbar {
@@ -350,6 +405,8 @@ body:has(.nav) { padding-top: calc(var(--safe-top) + var(--nav-h)); }
 @media (max-width: 1050px) {
   .at-body { grid-template-columns: minmax(0, 1fr); }
   .at-side { position: static; max-height: none; }
+  .side-colbtn { display: none; }
+  .insp-col { position: static; max-height: none; }
   .at-sidebtn { display: block; }
   .at-side:not(.open) .at-areas, .at-side:not(.open) .at-lside { display: none; }
   .at-side.open .at-areas, .at-side.open .at-lside { margin-top: 8px; max-height: 55vh; overflow: auto; }
