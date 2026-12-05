@@ -404,7 +404,7 @@ const LEARN = (() => {
       h += `<details class="cn-part"><summary>기준·권고 (${c.criteria.length})</summary>` + c.criteria.map((cr) => criterionHtml(c, cr)).join("") + `</details>`;
     }
     if (f2) h += issuesHtml(c);
-    h += checksHtml(c, f2) + variantsHtml(c) + (f2 ? supportsHtml(c) : "") + selfHtml(c) + papersHtml(c) + sourcesHtml(c) + `</article>`;
+    h += checksHtml(c, f2) + variantsHtml(c) + (f2 ? supportsHtml(c) : "") + atlasHtml(c) + selfHtml(c) + papersHtml(c) + sourcesHtml(c) + `</article>`;
     box.innerHTML = h;
     drawDiagram(box.querySelector(".dia-box"), c, dq, splitNode, L ? label(chosenIdx, q) : "", box.querySelector(".dia-text"));
     bindConcept(box, c);
@@ -711,6 +711,14 @@ const LEARN = (() => {
           + ` <span class="muted small">${escapeHtml([p.j, p.d].filter(Boolean).join(" · "))} · ${r.how === "t" ? "제목" : "초록"}에 「${escapeHtml(r.term)}」</span></li>`;
       }).join("")
       + `</ul></div></details>`;
+  }
+  function atlasHtml(c) {
+    const A = typeof ATLAS3D_LESIONS === "object" && ATLAS3D_LESIONS ? ATLAS3D_LESIONS : null;
+    const rows = A && A.byConcept ? A.byConcept[c.id] : null;
+    if (!rows || !rows.length) return "";
+    return `<div class="cn-atlas"><div class="cn-sec">3D 아틀라스 · 실제 병변</div><div class="btnrow">`
+      + rows.map((x) => `<a class="pill" href="atlas3d.html#lesion=${encodeURIComponent(x.id)}" target="_blank" rel="noopener" data-atlas-lesion="${escapeHtml(x.id)}">🧊 ${escapeHtml(x.title || x.id)}</a>`).join("")
+      + `</div></div>`;
   }
   function sourcesHtml(c) {
     if (!c.sources || !c.sources.length) return "";

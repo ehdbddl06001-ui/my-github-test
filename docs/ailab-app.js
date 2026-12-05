@@ -394,4 +394,7 @@
   initKindFilter();
   renderDatasets();
   renderCards();
+  if (location.hash && location.hash.indexOf("#card-") === 0) {
+    openCard(decodeURIComponent(location.hash.slice("#card-".length)));
+  }
 })();

@@ -1,0 +1,124 @@
+"""test_atlas_lesions.py — 3D 아틀라스 실제 골절·병변 뷰어, 공용 확대 판독, 학습 분석, 인앱 딥링크 회귀 시험.
+
+    python pipelines/test_atlas_lesions.py
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "pipelines"))
+
+import export_atlas_lesions as al  # noqa: E402
+from concepts import load_concepts  # noqa: E402
+from export_imaging_web import load_records as load_imaging_records  # noqa: E402
+
+DOCS = ROOT / "docs"
+PIPELINES = ROOT / "pipelines"
+
+
+class LesionContract(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.lesions = al.load_lesions_yaml()
+        cls.atlas = al.load_atlas_data()
+        cls.concepts, _ = load_concepts()
+        cls.imaging = load_imaging_records()
+        cls.imaging_by_id = {r["id"]: r for r in cls.imaging}
+        cls.bundle, cls.errs = al.build_bundle(
+            cls.lesions, cls.atlas, cls.concepts, cls.imaging, docs_root=DOCS,
+        )
+
+    def test_lesions_yaml_validates_with_zero_errors(self):
+        errs = al.validate_lesions(
+            self.lesions, self.atlas, self.concepts, self.imaging_by_id, docs_root=DOCS,
+        )
+        self.assertEqual(errs, [], errs)
+        self.assertGreaterEqual(len(self.lesions), 30)
+        areas = {x["area"] for x in self.lesions}
+        self.assertGreaterEqual(len(areas), 5, areas)
+
+    def test_bundle_has_verified_media_and_bidirectional_indices(self):
+        self.assertEqual(self.errs, [])
+        lesions = self.bundle["lesions"]
+        n_media = sum(len(x["media"]) for x in lesions)
+        self.assertGreaterEqual(n_media, 100)
+        for item in lesions:
+            self.assertTrue(item["media"], f"{item['id']} has no clinical media")
+            for m in item["media"]:
+                self.assertTrue((DOCS / m["src"]).exists(), f"missing image file: {m['src']}")
+        self.assertTrue(self.bundle["byScene"])
+        self.assertTrue(self.bundle["byConcept"])
+        self.assertTrue(self.bundle["byQuestion"])
+
+    def test_written_js_bundle_matches_build(self):
+        raw = (DOCS / "atlas3d-lesions.js").read_text(encoding="utf-8")
+        written = json.loads(raw[raw.index("{"):raw.rindex("}") + 1])
+        for k in ("categories", "lesions", "byScene", "byConcept", "byQuestion"):
+            self.assertEqual(written[k], self.bundle[k], f"stale docs/atlas3d-lesions.js field: {k}")
+
+
+class WiringAndAssets(unittest.TestCase):
+    def test_publish_and_sw_include_atlas_lesions_and_tools(self):
+        pub = (PIPELINES / "publish.py").read_text(encoding="utf-8")
+        self.assertIn('"export_atlas_lesions.py"', pub)
+        sw = (DOCS / "sw.js").read_text(encoding="utf-8")
+        for asset in ('"./zoom.js"', '"./analytics.js"'):
+            self.assertIn(asset, sw)
+        m = re.search(r"const DATA_RE = /([^;]+?)/;", sw)
+        self.assertTrue(m, "DATA_RE not found in sw.js")
+        self.assertTrue(re.search(m.group(1), "/atlas3d-lesions.js"))
+
+    def test_viewer3d_and_atlas_ui_contract(self):
+        v3d = (DOCS / "assets" / "atlas3d" / "lib" / "viewer3d.js").read_text(encoding="utf-8")
+        for sym in ("surfacePointFor", "setMarkers", "clearMarkers", "highlightLesion", "clearLesionHighlight"):
+            self.assertIn(sym, v3d)
+        acss = (DOCS / "atlas3d.css").read_text(encoding="utf-8")
+        self.assertIn(':root[data-theme="dark"]', acss)
+        self.assertIn(".hidden", acss)
+        ajs = (DOCS / "atlas3d-app.js").read_text(encoding="utf-8")
+        self.assertIn("openZoom", ajs)
+        self.assertIn("revealFindings ? m :", ajs)
+        self.assertIn("if (mode !== 'lesions') { $('#lesion-panel').hidden = true; }", ajs)
+        zjs = (DOCS / "zoom.js").read_text(encoding="utf-8")
+        self.assertIn("Z.el.hidden = true;", zjs)
+
+    def test_learn_and_app_wire_atlas_zoom_and_analytics(self):
+        learn = (DOCS / "learn.js").read_text(encoding="utf-8")
+        self.assertIn("function atlasHtml(c)", learn)
+        self.assertIn("selfHtml(c) + papersHtml(c) + sourcesHtml(c)", learn)
+
+        app = (DOCS / "app.js").read_text(encoding="utf-8")
+        self.assertIn("function atlasLinksHtml(q)", app)
+        self.assertIn("function renderAnalytics()", app)
+        # qp is only in scope inside init(); resumeQuiz / renderAnalytics must not reference qp
+        resume_slice = app[app.index("function resumeQuiz()"):app.index("function openSingleQuestion(")]
+        self.assertNotIn("qp.subject", resume_slice)
+        an_slice = app[app.index("function renderAnalytics()"):app.index("function renderWrongbook()")]
+        self.assertNotIn("qp.subject", an_slice)
+        # index.html loads atlas3d-lesions.js, zoom.js, analytics.js at matching sw version
+        sw_ver = re.search(r'const VERSION = "medkos-v(\d+)"', (DOCS / "sw.js").read_text(encoding="utf-8")).group(1)
+        idx_html = (DOCS / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<script src="atlas3d-lesions.js"></script>', idx_html)
+        self.assertIn(f'<script src="zoom.js?v={sw_ver}"></script>', idx_html)
+        self.assertIn(f'<script src="analytics.js?v={sw_ver}"></script>', idx_html)
+        self.assertIn('id="analytics"', idx_html)
+        self.assertIn('id="analyticsOpenBtn"', idx_html)
+
+    def test_search_and_whatsnew_labels_and_deeplinks(self):
+        for fname in ("search-app.js", "whatsnew-app.js"):
+            js = (DOCS / fname).read_text(encoding="utf-8")
+            self.assertIn('concept: "정리본"', js, fname)
+            for link in ("index.html?q=", "index.html?concept=", "papers.html?id=", "ailab.html#card-"):
+                self.assertIn(link, js, f"{fname} missing {link}")
+        sjs = (DOCS / "search-app.js").read_text(encoding="utf-8")
+        self.assertIn('lesion: "3D 병변"', sjs)
+        self.assertIn("atlas3d.html#lesion=", sjs)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

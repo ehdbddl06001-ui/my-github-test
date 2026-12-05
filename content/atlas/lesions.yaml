@@ -1,0 +1,752 @@
+# content/atlas/lesions.yaml — 3D 아틀라스 실제 골절 · 병변 매핑 큐레이션
+# 원칙:
+# - 임의 생성 그림을 넣지 않고 MedKOS 가 보유한 검증 영상(정리본 그림 · 오픈데이터 영상 문항)만 연결한다.
+# - scene · parts · risk_parts · marker.part 는 docs/atlas3d-data.js 에 실제 존재하는 id 여야 한다.
+# - 검증 · 내보내기: python pipelines/export_atlas_lesions.py --check
+
+lesions:
+  # ── 1. 어깨 · 팔 · 손 ─────────────────────────────────────────
+  - id: lesion.ortho.shoulder-axillary
+    title: 어깨 탈구 · 위팔뼈 외과목 골절 (겨드랑신경 손상)
+    en: Shoulder dislocation / Surgical neck fracture of humerus (Axillary nerve)
+    category: fracture
+    area: "어깨 · 팔 · 손"
+    scene: o3d-upper-limb
+    parts: [humerus]
+    risk_parts: [axillary-nerve-superior-lateral-branch-cutaneous-nerve, axillary-artery]
+    marker:
+      part: humerus
+      rel: [0.0, 0.85, 0.0]
+      kind: fracture
+    summary: "위팔뼈 외과목(surgical neck)을 감싸고 도는 겨드랑신경(axillary nerve)과 뒤위팔휘돌이동맥이 어깨 앞쪽 탈구·외과목 골절 시 함께 손상됩니다."
+    key_signs:
+      - "어깨뼈 관절오목에서 위팔뼈 머리가 빠진 위치(전하방 탈구) 확인"
+      - "위팔 가쪽 위쪽(어깨세모근 위) 감각 저하와 팔 벌림 약화 동반 여부 확인"
+    imaging: [imaging-2026-0636]
+    auto_keywords: ["surgical neck", "axillary nerve", "겨드랑신경", "어깨 탈구"]
+
+  - id: lesion.ortho.supracondylar-humerus
+    title: 소아 위팔뼈 과상부 골절
+    en: Pediatric supracondylar humeral fracture
+    category: fracture
+    area: "어깨 · 팔 · 손"
+    scene: o3d-upper-limb
+    parts: [humerus]
+    risk_parts: [brachial-artery, median-nerve, radial-nerve]
+    marker:
+      part: humerus
+      rel: [0.0, 0.08, 0.0]
+      kind: fracture
+    summary: "팔꿈치를 펴고 손을 짚어 넘어질 때 위팔뼈 먼쪽 과상부(supracondylar)가 꺾이며 뒤로 전위됩니다. 앞쪽을 지나는 위팔동맥·정중신경(앞뼈사이신경) 손상 평가가 필수입니다."
+    key_signs:
+      - "팔꿈치 측면 X선에서 앞위팔선(anterior humeral line)이 작은머리(capitellum)를 지나지 못함"
+      - "뒤쪽 지방층 징후(posterior fat pad sign) 및 말초 맥박·구획증후군 확인"
+    imaging: [imaging-2026-0841]
+    auto_keywords: ["supracondylar", "과상부 골절"]
+
+  - id: lesion.ortho.forearm-both-bone
+    title: 소아 아래팔 노뼈·자뼈 골절
+    en: Pediatric forearm both-bone fracture
+    category: fracture
+    area: "어깨 · 팔 · 손"
+    scene: o3d-upper-limb
+    parts: [radius, ulna]
+    risk_parts: [median-nerve, radial-nerve]
+    marker:
+      part: radius
+      rel: [0.0, 0.50, 0.0]
+      kind: fracture
+    summary: "소아 전완부 골절은 각형성·전위 정도와 나이별 재형성 여력을 함께 보며, 도수 정복 후 장상지 석고 고정 시 구획증후군과 신경혈관 상태를 확인합니다."
+    key_signs:
+      - "노뼈·자뼈 몸통 연속성 소실 및 각형성/전위 확인"
+      - "팔꿉관절·손목관절을 함께 촬영해 몬테지아·갈레아치 탈구 배제"
+    imaging: [imaging-2026-0837]
+    auto_keywords: ["forearm", "both-bone", "전완 변형", "요골과 척골"]
+
+  - id: lesion.ortho.distal-radius-physeal
+    title: 소아 원위 노뼈 성장판 골절 (Salter-Harris II형 · 치유 가골)
+    en: Distal radius physeal fracture (Salter-Harris II & callus healing)
+    category: fracture
+    area: "어깨 · 팔 · 손"
+    scene: o3d-hand
+    parts: [radius, articular-cartilage-of-radius-distal-end]
+    risk_parts: [radial-artery]
+    marker:
+      part: radius
+      rel: [0.0, 0.12, 0.0]
+      kind: fracture
+    summary: "손을 짚고 넘어질 때 원위 노뼈 성장판(비대층, zone of hypertrophy)과 골간단을 가로질러 발생합니다. 2~3주 추적 X선에서 골막 가골(periosteal callus) 형성을 확인합니다."
+    key_signs:
+      - "성장판과 골간단 삼각 골편(Thurston-Holland sign) 동반"
+      - "측면 X선에서 등쪽 전위 및 치유기 골막 반응·가골 확인"
+    concepts: [cn.ortho.salter-harris-ii.healing-callus-cast]
+    imaging: [imaging-2026-0066, imaging-2026-0109, imaging-2026-0253, imaging-2026-0322, imaging-2026-0426]
+    auto_keywords: ["salter-harris", "원위 요골 성장판", "성장판 골절", "골막 새뼈"]
+
+  - id: lesion.ortho.distal-radius-torus
+    title: 소아 원위 노뼈 융기 · 골간단 골절 (Torus / Buckle)
+    en: Pediatric distal radius torus (buckle) and metaphyseal fracture
+    category: fracture
+    area: "어깨 · 팔 · 손"
+    scene: o3d-hand
+    parts: [radius, ulna]
+    risk_parts: [radial-artery]
+    marker:
+      part: radius
+      rel: [0.0, 0.22, 0.0]
+      kind: fracture
+    summary: "소아의 유연하고 구멍이 많은 골간단 뼈가 축방향 압박력을 받아 피질골이 바깥으로 볼록하게 융기(buckle)되는 안정 골절로, 정복 없이 부목/단상지 고정으로 치유됩니다."
+    key_signs:
+      - "원위 노뼈 등쪽/가쪽 피질의 국소적 돌출(torus) 또는 불완전 굴곡"
+      - "성장판 침범 여부와 완전 골절 여부를 전후·측면 X선에서 감별"
+    concepts: [cn.ortho.torus-fracture.splint-no-reduction]
+    imaging: [imaging-2026-0056, imaging-2026-0161, imaging-2026-0168, imaging-2026-0363, imaging-2026-0722, imaging-2026-0766, imaging-2026-0780, imaging-2026-0867]
+    auto_keywords: ["torus", "buckle", "융기 골절"]
+
+  - id: lesion.ortho.scaphoid-fracture
+    title: 손배뼈(주상골) 골절 (해부학적 코담배갑 압통)
+    en: Scaphoid fracture (Anatomical snuffbox tenderness)
+    category: fracture
+    area: "어깨 · 팔 · 손"
+    scene: o3d-hand
+    parts: [scaphoid]
+    risk_parts: [radial-artery]
+    marker:
+      part: scaphoid
+      rel: [0.0, 0.50, 0.0]
+      kind: fracture
+    summary: "노동맥(radial artery)의 등쪽 가지가 먼쪽에서 역행성으로 혈류를 공급하므로 허리부(waist) 골절 시 몸쪽 골편의 무혈성 괴사(AVN)·불유합 위험이 높습니다. 첫 X선이 정상이어도 엄지 포함 부목 고정 후 10~14일 뒤 재촬영합니다."
+    key_signs:
+      - "해부학적 코담배갑 압통이 있으나 초기 단순 X선은 정상(잠재 골절)일 수 있음"
+      - "주상골 허리부 횡선 골절선 및 10~14일 뒤 골흡수에 의한 선명한 골절선 확인"
+    concepts: [cn.ortho.scaphoid-fracture.occult-imaging]
+    imaging: [imaging-2026-0263, imaging-2026-0444, imaging-2026-0612, imaging-2026-0788]
+    auto_keywords: ["scaphoid", "주상골", "손배뼈", "코담배갑"]
+
+  - id: lesion.ortho.distal-radius-gct
+    title: 원위 노뼈 거대세포종(GCT) 병적 골절
+    en: Giant cell tumor of distal radius with pathologic fracture
+    category: lesion
+    area: "어깨 · 팔 · 손"
+    scene: o3d-hand
+    parts: [radius]
+    risk_parts: [ulna]
+    marker:
+      part: radius
+      rel: [0.0, 0.10, 0.0]
+      kind: lesion
+    summary: "골단이 닫힌 젊은 성인의 장골 끝(골단–골간단, 특히 원위 노뼈·무릎 주변)에 편심성 골용해성 팽창 병변('비눗방울' 모양)이 생겨 가벼운 외상에도 병적 골절로 발견됩니다."
+    key_signs:
+      - "연골하 뼈까지 닿는 경계 분명한 편심성 골용해 병변(경화성 테두리 없음)"
+      - "피질골 비박 및 관절면 인접 병적 골절선 동반"
+    imaging: [imaging-2026-0802]
+    auto_keywords: ["giant cell tumor", "거대세포종"]
+
+  - id: lesion.rheum.wrist-cppd-ra
+    title: 손목 삼각섬유연골(TFCC) 석회화 · 류마티스 관절염 변형
+    en: Wrist TFCC chondrocalcinosis (CPPD) & Rheumatoid arthritis deformity
+    category: lesion
+    area: "어깨 · 팔 · 손"
+    scene: o3d-hand
+    parts: [triangular-fibro-cartilage-disc, lunate-bone]
+    risk_parts: [radius, ulna]
+    marker:
+      part: triangular-fibro-cartilage-disc
+      rel: [0.0, 0.50, 0.0]
+      kind: lesion
+    summary: "CPPD에서는 자뼈 먼쪽끝과 손목뼈 사이의 삼각섬유연골복합체(TFCC)에 선형 석회침착이 보이며, 류마티스 관절염은 MCP·PIP·손목관절을 대칭적으로 침범해 관절간격 협소·미란·아탈구를 만듭니다."
+    key_signs:
+      - "자뼈 먼쪽끝 관절면 위 TFCC 내 얇은 선형 석회 음영(연골석회화증)"
+      - "손목뼈·MCP 관절 주위 골감소, 관절간격 소실, 변연부 미란과 척측 편위"
+    concepts: [cn.rheum.cppd.crystal-diagnosis]
+    imaging: [imaging-2026-0457]
+    auto_keywords: ["cppd", "tfcc", "석회", "류마티스"]
+
+  # ── 2. 등 · 척주 · 척수 ─────────────────────────────────────────
+  - id: lesion.ortho.atlas-jefferson
+    title: 고리뼈(C1) 제퍼슨 파열 골절 (축방향 압박)
+    en: Atlas (C1) Jefferson burst fracture
+    category: fracture
+    area: "등 · 척주 · 척수"
+    scene: zanat-spine
+    parts: [atlas-c1]
+    risk_parts: [axis-c2]
+    marker:
+      part: atlas-c1
+      rel: [0.0, 0.50, 0.0]
+      kind: fracture
+    summary: "다이빙 등 정수리 축방향 압박 시 뒤통수뼈 관절융기가 쐐기처럼 고리뼈(C1)의 외측덩이를 바깥으로 밀어 앞고리·뒤고리가 함께 부러집니다. 횡인대(transverse ligament) 파열 여부가 안정성을 가릅니다."
+    key_signs:
+      - "축상 CT에서 고리뼈 앞·뒤고리 양측/다발 골절선 확인"
+      - "개구치(open-mouth) X선에서 C1 외측덩이의 C2 대비 양측 합계 7 mm 이상 외측 전위"
+    concepts: [cn.ortho.atlas-burst-fracture.mechanism]
+    imaging: [imaging-2026-0331, imaging-2026-0467, imaging-2026-0508]
+    auto_keywords: ["jefferson", "제퍼슨", "고리뼈", "transverse ligament"]
+
+  - id: lesion.ortho.odontoid-c2
+    title: 중쇠뼈(C2) 치아돌기 II형 골절 · 과신전 손상
+    en: Axis (C2) Type II odontoid fracture & Hangman injury
+    category: fracture
+    area: "등 · 척주 · 척수"
+    scene: zanat-spine
+    parts: [axis-c2]
+    risk_parts: [atlas-c1]
+    marker:
+      part: axis-c2
+      rel: [0.0, 0.72, 0.0]
+      kind: fracture
+    summary: "고령 낙상에서 턱을 부딪쳐 과신전될 때 빈발하는 II형 치아돌기(odontoid) 기저부 골절은 혈류 공급이 취약해 불유합 위험이 크고 불안정합니다."
+    key_signs:
+      - "시상·관상 경추 CT에서 치아돌기 기저부(몸통 이행부) 횡골절 및 전위"
+      - "고령 환자 경미한 두경부 외상 후 목 통증 시 측면 X선 한계로 경추 CT 필수"
+    concepts: [cn.ortho.odontoid-fracture.diagnosis]
+    imaging: [imaging-2026-0321, imaging-2026-0445, imaging-2026-0409, imaging-2026-0281]
+    auto_keywords: ["odontoid", "치아돌기", "os odontoideum"]
+
+  - id: lesion.ortho.c1c2-subluxation
+    title: 환추축추 회전 아탈구 · 고리뒤통수 탈구
+    en: Atlantoaxial rotatory subluxation & Craniocervical dislocation
+    category: dislocation
+    area: "등 · 척주 · 척수"
+    scene: zanat-spine
+    parts: [atlas-c1, axis-c2]
+    risk_parts: [intervertebral-disc-c2-c3]
+    marker:
+      part: atlas-c1
+      rel: [0.0, 0.35, 0.0]
+      kind: dislocation
+    summary: "소아 외상·인두염(Grisel) 뒤 고개가 한쪽으로 기울고 돌아가지 않을 때 C1-C2 회전 아탈구를 의심합니다. 고리뒤통수 해리는 견인(traction) 금기이며 엄격 고정 후 후두-경추 유합술이 필요합니다."
+    key_signs:
+      - "축상 CT에서 C1 고리가 C2 위에 비대칭 회전·전위(ADI 증가 여부로 횡인대 평가)"
+      - "고리뒤통수 해리에서 기저-치돌기 간격(BDI > 12 mm) 확대 및 척추앞 연부조직 부종"
+    concepts: [cn.ortho.atlantoaxial-rotatory-subluxation.diagnosis, cn.ortho.craniocervical-dislocation.no-traction-fusion]
+    imaging: [imaging-2026-0283, imaging-2026-0433, imaging-2026-0373, imaging-2026-0431, imaging-2026-0575, imaging-2026-0408]
+    auto_keywords: ["atlantoaxial", "craniocervical", "고리뒤통수", "회전 아탈구"]
+
+  - id: lesion.ortho.thoracolumbar-fracture
+    title: 흉추 · 흉요추 외상성 파열골절 & 골다공증 압박골절
+    en: Thoracolumbar burst fracture & Osteoporotic compression fracture
+    category: fracture
+    area: "등 · 척주 · 척수"
+    scene: zanat-spine
+    parts: [vertebra-t12, vertebra-l1, vertebra-t11]
+    risk_parts: [cauda-equina]
+    marker:
+      part: vertebra-t12
+      rel: [0.0, 0.50, 0.0]
+      kind: fracture
+    summary: "단단한 흉추와 유연한 요추가 만나는 흉요추 이행부(T11–L2)는 파열골절(burst fracture)과 압박골절이 가장 흔합니다. 뒤기둥(posterior column) 침범과 척추관 내 골편 돌출이 신경 손상을 결정합니다."
+    key_signs:
+      - "시상 CT에서 척추체 앞뒤 높이 감소 및 뒤쪽 골편의 척추관 후방 돌출(retropulsion)"
+      - "신경학적 결손 동반 외상성 불안정 골절은 조기 감압 및 후방 유합술 고려"
+    imaging: [imaging-2026-0762, imaging-2026-0682, imaging-2026-0147]
+    auto_keywords: ["burst fracture", "compression fracture", "흉요추", "압박골절"]
+
+  - id: lesion.neuro.lumbar-disc-herniation
+    title: 요추 추간판 탈출증 (L4–L5 · L5–S1 신경근 압박)
+    en: Lumbar disc herniation compressing nerve roots
+    category: lesion
+    area: "등 · 척주 · 척수"
+    scene: zanat-spine
+    parts: [intervertebral-disc-l5-s1, intervertebral-disc-l4-l5]
+    risk_parts: [cauda-equina, vertebra-l5]
+    marker:
+      part: intervertebral-disc-l5-s1
+      rel: [0.0, 0.50, -0.35]
+      kind: lesion
+    summary: "뒤세로인대(PLL)가 가운데서 버티므로 후외측(posterolateral) 탈출이 가장 흔하며, L4–L5 탈출은 L5 신경근(엄지 발등 굽힘 약화), L5–S1 탈출은 S1 신경근(발목 반사 감소·발바닥 굽힘 약화)을 누릅니다."
+    key_signs:
+      - "시상·축상 T2 강조 MRI에서 추간판의 후외측 돌출 및 신경근 압박"
+      - "정중앙 대량 탈출 시 말총증후군(안장 감각저하·배뇨장애) 응급 감압 필요"
+    imaging: [imaging-2026-0684, imaging-2026-0660]
+    auto_keywords: ["herniation", "disc", "추간판 탈출", "말총"]
+
+  - id: lesion.ortho.scoliosis
+    title: 청소년 특발성 척추측만증 (Cobb 각)
+    en: Adolescent idiopathic scoliosis
+    category: lesion
+    area: "등 · 척주 · 척수"
+    scene: zanat-spine
+    parts: [vertebra-t4, vertebra-t10, vertebra-l1]
+    risk_parts: []
+    marker:
+      part: vertebra-t10
+      rel: [0.0, 0.50, 0.0]
+      kind: lesion
+    summary: "척추의 가쪽 휨(측만)과 축 회전이 동반되는 3차원 변형으로, 기립 전척추 X선에서 Cobb 각도가 45~50° 이상이거나 진행하면 수술적 교정·유합술 적응증이 됩니다."
+    key_signs:
+      - "전후면 전척추 X선에서 흉추부 만곡과 척추뼈 고리뿌리(pedicle) 비대칭 회전"
+      - "Cobb 각도 25~40°(성장 잔여)는 보조기, 45~50° 이상은 후방 척추 유합술"
+    imaging: [imaging-2026-0753]
+    auto_keywords: ["scoliosis", "척추측만", "후방 척추 유합술"]
+
+  - id: lesion.rheum.sacroiliitis
+    title: 축성 척추관절염 — 엉치엉덩관절염 (천장관절염)
+    en: Axial spondyloarthritis — Sacroiliitis
+    category: lesion
+    area: "관절"
+    scene: o3d-lower-joints
+    parts: [art-cart-of-sacroiliac-joint-on-sacrum, art-cart-of-sacroiliac-joint-on-hip-bone, sacrum]
+    risk_parts: [hip-bone]
+    marker:
+      part: art-cart-of-sacroiliac-joint-on-sacrum
+      rel: [0.0, 0.50, 0.0]
+      kind: lesion
+    summary: "만성 염증성 요통을 보이는 젊은 성인에서 X선이 정상이어도 엉치엉덩관절 반축상 STIR MRI의 연골하 골수 부종(활동성 염증)으로 조기 진단합니다."
+    key_signs:
+      - "STIR/T2 지방억제 MRI에서 천장관절 연골하 골수 부종(고신호)"
+      - "진행기 X선·CT에서 관절면 미란, 연골하 경화, 관절 강직 확인"
+    concepts: [cn.ortho.axial-spondyloarthritis.sacroiliac-mri, cn.rheum.axial-spa.nsaid-failure-biologic]
+    auto_keywords: ["sacroiliitis", "천장관절", "엉치엉덩관절"]
+
+  # ── 3. 볼기 · 다리 · 발 · 관절 ─────────────────────────────────
+  - id: lesion.ortho.femoral-neck-fracture
+    title: 대퇴경부(골두하) 골절 (대퇴골두 무혈성괴사 위험)
+    en: Displaced femoral neck (subcapital) fracture
+    category: fracture
+    area: "볼기 · 다리 · 발"
+    scene: o3d-gluteal-thigh
+    parts: [femur]
+    risk_parts: [medial-circumflex-femoral-artery, lateral-circumflex-femoral-artery]
+    marker:
+      part: femur
+      rel: [-0.25, 0.92, 0.0]
+      kind: fracture
+    summary: "대퇴골두 혈류 대부분을 공급하는 안쪽넙다리휘돌이동맥(MFCA)의 관절주머니내 가지가 대퇴경부를 따라 올라가므로, 전위된 관절주머니내(골두하·경부) 골절은 불유합·무혈성 괴사 위험이 높아 고령에서 인공관절 치환술을 시행합니다."
+    key_signs:
+      - "Shenton 선 불연속과 대퇴경부 골절선·외회전 단축 변형"
+      - "돌기사이 골절(extracapsular, 혈류 양호)과 달리 전위된 경부 골절은 고관절 치환술 적응"
+    concepts: [cn.ortho.femoral-neck-fracture.arthroplasty-rationale]
+    imaging: [imaging-2026-0850]
+    auto_keywords: ["femoral neck", "대퇴경부", "hip arthroplasty"]
+
+  - id: lesion.ortho.hip-dislocation
+    title: 외상성 고관절 후방 탈구 (궁둥신경 손상)
+    en: Traumatic posterior hip dislocation (Sciatic nerve)
+    category: dislocation
+    area: "볼기 · 다리 · 발"
+    scene: o3d-gluteal-thigh
+    parts: [femur, hip-bone]
+    risk_parts: [sciatic-nerve]
+    marker:
+      part: hip-bone
+      rel: [0.15, 0.40, 0.0]
+      kind: dislocation
+    summary: "앉은 자세의 계기판 충돌 등으로 고관절이 뒤쪽으로 탈구되면 넙다리뼈 머리가 바로 뒤를 지나는 궁둥신경(sciatic nerve, 특히 온종아리신경 분지)을 압박·손상시킵니다."
+    key_signs:
+      - "골반 AP에서 대퇴골두가 비구(acetabulum) 위·바깥쪽으로 이탈하고 작아 보임"
+      - "비구 뒤쪽 가장자리 골절 동반 및 발목 배측굴곡(궁둥신경) 신경학적 평가 필수"
+    imaging: [imaging-2026-0672]
+    auto_keywords: ["hip dislocation", "고관절 탈구", "sciatic nerve", "궁둥신경"]
+
+  - id: lesion.ortho.scfe
+    title: 대퇴골두골단분리증 (SCFE)
+    en: Slipped capital femoral epiphysis (SCFE)
+    category: dislocation
+    area: "관절"
+    scene: o3d-lower-joints
+    parts: [art-cart-of-femur-head, femur]
+    risk_parts: [hip-bone]
+    marker:
+      part: art-cart-of-femur-head
+      rel: [0.0, 0.50, 0.0]
+      kind: dislocation
+    summary: "사춘기 성장 급증기·비만 청소년에서 대퇴경부 골간단이 앞위쪽으로 이동하고 대퇴골두 골단이 뒤아래쪽으로 미끄러집니다. 추가 전위와 무혈성 괴사를 막기 위해 정위치 나사 고정(in situ pinning)을 시행합니다."
+    key_signs:
+      - "Klein 선(대퇴경부 위쪽 모서리 연장선)이 대퇴골두 골단 바깥쪽을 지나지 못함"
+      - "개구리 다리 측면 X선에서 골단 미끄러짐이 가장 뚜렷함 (양측성 여부도 확인)"
+    concepts: [cn.ortho.scfe.adolescent-limp-diagnosis, cn.ortho.scfe.in-situ-fixation]
+    auto_keywords: ["scfe", "대퇴골두골단분리"]
+
+  - id: lesion.ortho.tibia-fracture
+    title: 소아 정강뼈(경골) 나선·골절 (트램펄린 외상)
+    en: Pediatric tibial fracture
+    category: fracture
+    area: "볼기 · 다리 · 발"
+    scene: o3d-leg-foot
+    parts: [tibia]
+    risk_parts: [fibula, anterior-tibial-artery]
+    marker:
+      part: tibia
+      rel: [0.0, 0.35, 0.0]
+      kind: fracture
+    summary: "유아·아동이 트램펄린·미끄럼틀 등에서 비틀림 힘을 받은 뒤 다리를 딛지 못할 때 정강뼈 먼쪽/중간부 나선 골절이 흔합니다. 초기 X선에서 미세한 골절선만 보이기도 합니다."
+    key_signs:
+      - "정강뼈 몸통의 사선/나선 골절선(때로 초기엔 희미함)"
+      - "비전위·안정 골절은 장하지 석고 고정(long leg cast)으로 보존 치료"
+    imaging: [imaging-2026-0880]
+    auto_keywords: ["tibia", "경골", "정강뼈", "long leg cast"]
+
+  # ── 4. 머리 · 뇌 · 눈 · 얼굴 · 목 ───────────────────────────────
+  - id: lesion.ophth.orbital-blowout
+    title: 안와 바닥 파열골절 (눈확아래신경 포착)
+    en: Orbital floor blowout fracture (Infraorbital nerve)
+    category: fracture
+    area: "머리 · 뇌 · 눈"
+    scene: head-orbit
+    parts: [left-maxilla, left-zygomatic-bone]
+    risk_parts: [left-optic-nerve]
+    marker:
+      part: left-maxilla
+      rel: [0.0, 0.78, 0.20]
+      kind: fracture
+    summary: "안구에 가해진 둔상으로 가장 얇은 안와 바닥(위턱뼈 윗벽)이 위턱굴로 꺼지며 아래곧은근 포착(상방 주시 복시)과 눈확아래신경 손상(동측 뺨·윗입술 감각저하)을 일으킵니다."
+    key_signs:
+      - "관상 안와 CT에서 안와 바닥 뼈 결손 및 위턱굴 내 안와 지방·근육 탈출('눈물방울 징후')"
+      - "동측 볼·윗입술·잇몸 감각 저하 및 안구운동 제한(어린이는 trapdoor 골절 응급)"
+    imaging: [imaging-2026-0312]
+    auto_keywords: ["blowout", "안와", "orbital floor"]
+
+  - id: lesion.neuro.skull-base-cn
+    title: 두개저 골절 — 하부 뇌신경(CN IX–XII) 손상
+    en: Skull base fracture injuring lower cranial nerves (CN IX–XII)
+    category: fracture
+    area: "머리 · 뇌 · 눈"
+    scene: zanat-head-unified
+    parts: [occipital-bone]
+    risk_parts: [right-hypoglossal-nerve-xii, right-glossopharyngeal-nerve-ix]
+    marker:
+      part: occipital-bone
+      rel: [0.15, 0.25, 0.15]
+      kind: fracture
+    summary: "뒤통수뼈 관절융기(occipital condyle) 및 목정맥구멍·혀밑신경관 주변 골절 시 혀인두·미주·더부·혀밑신경(Collet-Sicard/Vernet 증후군)이 마비되어 쉰 목소리·삼킴 곤란·혀 치우침이 생깁니다."
+    key_signs:
+      - "골 창(bone window) 두개저 CT에서 뒤통수뼈 관절융기/혀밑신경관 골절선"
+      - "동측 하부 뇌신경 마비 — 혀를 내밀면 병변 쪽으로 치우침(CN XII)"
+    imaging: [imaging-2026-0343]
+    auto_keywords: ["skull base", "두개저", "hypoglossal", "혀밑신경"]
+
+  - id: lesion.neuro.pituitary-sellar
+    title: 뇌하수체 · 안장 부위 종괴 (시각교차 압박)
+    en: Pituitary / Sellar mass compressing the optic chiasm
+    category: lesion
+    area: "머리 · 뇌 · 눈"
+    scene: zanat-head-unified
+    parts: [adenohypophysis, neurohypophysis]
+    risk_parts: [optic-chiasm]
+    marker:
+      part: adenohypophysis
+      rel: [0.0, 0.50, 0.0]
+      kind: lesion
+    summary: "안장(sella turcica)에서 위로 자란 뇌하수체 거대샘종·두개인두종이 바로 위를 가로지르는 시각교차(optic chiasm)의 교차 섬유(코쪽 망막 섬유)를 아래에서 눌러 양이측 반맹을 유발합니다."
+    key_signs:
+      - "시상·관상 뇌 MRI에서 안장위수조로 솟아오른 종괴가 시각교차를 위로 들어 올림"
+      - "특징적 시야 결손: 양이측 반맹(bitemporal hemianopsia)"
+    imaging: [imaging-2026-0696]
+    auto_keywords: ["양이측 반맹", "시각교차", "안장 부위"]
+
+  - id: lesion.neuro.stroke-mca-pca
+    title: 급성 허혈성 뇌졸중 (MCA · 열공 · PCA 뇌경색 MRI)
+    en: Acute ischemic stroke (MCA, lacunar, and PCA territory MRI)
+    category: vascular
+    area: "머리 · 뇌 · 눈"
+    scene: brain
+    parts: [insular-part-of-left-middle-cerebral-artery, postcommunicating-part-of-right-posterior-cerebral-artery]
+    risk_parts: [sphenoid-part-of-left-middle-cerebral-artery]
+    marker:
+      part: insular-part-of-left-middle-cerebral-artery
+      rel: [0.0, 0.50, 0.0]
+      kind: vascular
+    summary: "중간대뇌동맥(MCA) 폐색은 반대측 얼굴·팔 위주 마비와 실어증(우성 반구), 관통동맥(열공)은 얼굴·팔·다리 균등 순수운동마비, 뒤대뇌동맥(PCA)은 황반보존 동측 반맹을 일으킵니다."
+    key_signs:
+      - "DWI 고신호 + ADC 저신호 = 세포독성 부종을 동반한 급성 허혈성 뇌경색"
+      - "뇌혈관 영역(MCA 겉질 vs 내포 뒤다리 관통지 vs PCA 뒤통수엽)별 국소 신경학적 결손 대응"
+    imaging: [imaging-2026-0893, imaging-2026-0881, imaging-2026-0851, imaging-2026-0707]
+    auto_keywords: ["cerebral artery", "뇌경색", "lipohyalinosis", "pca"]
+
+  - id: lesion.neuro.glioblastoma-ms
+    title: 교모세포종 · 다발경화증 뇌실질 병변 MRI
+    en: Glioblastoma (ring-enhancing) & Multiple sclerosis (FLAIR plaques)
+    category: lesion
+    area: "머리 · 뇌 · 눈"
+    scene: brain
+    parts: [right-anterior-parietal-artery, insular-part-of-right-middle-cerebral-artery]
+    risk_parts: []
+    marker:
+      part: right-anterior-parietal-artery
+      rel: [0.0, 0.50, 0.0]
+      kind: lesion
+    summary: "혈액뇌장벽(BBB) 파괴를 동반한 교모세포종은 중심 괴사·불규칙 고리 조영증강과 정중선 이동을 보이며, 다발경화증은 뇌실옆·피질옆 백질에 수직 배열(Dawson fingers)을 보입니다."
+    key_signs:
+      - "조영 T1에서 두껍고 불규칙한 고리 조영증강(중심 괴사) 및 광범위한 혈관성 부종"
+      - "FLAIR에서 뇌척수액 신호 억제 덕분에 뇌실 주변 탈수초 병변 선명히 관찰"
+    concepts: [cn.neuro.glioblastoma.ring-enhancing-diagnosis, cn.neuro.multiple-sclerosis.dissemination-diagnosis]
+    imaging: [imaging-2026-0115, imaging-2026-0129, imaging-2026-0836, imaging-2026-0088]
+    auto_keywords: ["glioblastoma", "교모세포종", "다발경화증", "종괴효과"]
+
+  - id: lesion.ophth.retinal-vascular-disc
+    title: 망막혈관폐쇄(CRAO · CRVO) · 유두부종 · 당뇨망막병증 · 황반변성
+    en: Retinal vascular occlusion, Papilledema, Diabetic retinopathy & AMD
+    category: vascular
+    area: "머리 · 뇌 · 눈"
+    scene: hra-eye
+    parts: [retina, macula-macula-lutea, optic-disc]
+    risk_parts: []
+    marker:
+      part: optic-disc
+      rel: [0.0, 0.50, 0.0]
+      kind: vascular
+    summary: "망막중심동맥폐쇄(CRAO)는 창백한 허혈 망막 속 앵두반점, 망막중심정맥폐쇄(CRVO)는 전 사분면 출혈('피와 천둥'), 유두부종은 시신경유두 경계 소실과 정맥 울혈을 보입니다."
+    key_signs:
+      - "시신경유두(optic disc) 부종/경계 소실 vs 황반(macula) 체리 반점·드루젠·부종 비교"
+      - "당뇨망막병증의 미세동맥류·경성 삼출물·면화반 및 습성 AMD 맥락막 신생혈관"
+    concepts: [cn.ophth.crao.arteritic-workup, cn.ophth.crvo.neovascular-glaucoma-risk, cn.neuro.idiopathic-intracranial-hypertension.acetazolamide]
+    imaging: [imaging-2026-0832, imaging-2026-0877, imaging-2026-0854, imaging-2026-0524, imaging-2026-0554, imaging-2026-0727]
+    auto_keywords: ["retinal", "papilledema", "유두부종", "황반"]
+
+  - id: lesion.ophth.anterior-segment
+    title: 수술 후 안내염(전방축농) · 안구내 금속 이물
+    en: Postoperative endophthalmitis (Hypopyon) & Intraocular foreign body
+    category: lesion
+    area: "머리 · 뇌 · 눈"
+    scene: hra-eye
+    parts: [cornea, iris, lens]
+    risk_parts: [vitreous-body-vitreous-humor]
+    marker:
+      part: cornea
+      rel: [0.0, 0.50, 0.0]
+      kind: lesion
+    summary: "백내장 등 안구내 수술 뒤 발생하는 감염 안내염은 전방 아래쪽에 하얀 고름층(전방축농, hypopyon)과 유리체 혼탁을 보이며, 철 이물 잔류 시 안구 철침착증(siderosis)을 일으킵니다."
+    key_signs:
+      - "앞방 아래쪽 수평 경계의 전방축농과 결막 충혈·각막 부종"
+      - "안구내 금속 이물 확인에는 MRI 금기 — 안와 CT로 위치·크기 확인"
+    concepts: [cn.ophth.postop-endophthalmitis.tap-inject-vs-vitrectomy]
+    imaging: [imaging-2026-0292]
+    auto_keywords: ["endophthalmitis", "철침착증", "안내염"]
+
+  - id: lesion.ent.larynx-tonsil
+    title: 급성 후두개염 · 편도주위 농양 · 성대마비
+    en: Acute epiglottitis, Peritonsillar abscess & Vocal fold paralysis
+    category: lesion
+    area: "얼굴 · 목 · 인두 · 후두"
+    scene: hra-larynx
+    parts: [epiglottis-epiglottic-cartilage, left-palatine-tonsil, left-arytenoid-cartilage]
+    risk_parts: [thyroid-cartilage, cricoid-cartilage]
+    marker:
+      part: epiglottis-epiglottic-cartilage
+      rel: [0.0, 0.50, 0.0]
+      kind: lesion
+    summary: "후두개염은 침 흘림과 상기도 폐색 위험으로 검사 전 수술실 기도 확보가 우선이고, 편도주위 농양은 목젖 편위와 개구장애, 왼쪽 성대마비는 대동맥활 밑을 도는 왼쪽 되돌이후두신경 압박을 감별해야 합니다."
+    key_signs:
+      - "부어오른 체리빛 후두개(thumbprint sign) — 억지 인두 진찰 금지"
+      - "성대 위축·마비 시 두개저~대동맥활(aortopulmonary window)까지 경부·흉부 CT 필수"
+    imaging: [imaging-2026-0827, imaging-2026-0683, imaging-2026-0741, imaging-2026-0812]
+    auto_keywords: ["epiglottitis", "후두내시경", "편도", "성대"]
+
+  # ── 5. 가슴 · 심장 · 허파 · 유방 ───────────────────────────────
+  - id: lesion.cardio.aortic-dissection
+    title: 급성 대동맥박리 · 외상성 대동맥 손상
+    en: Acute aortic dissection & Traumatic aortic injury
+    category: vascular
+    area: "가슴 · 심장 · 허파 · 유방"
+    scene: thorax-postmed
+    parts: [arch-of-aorta, descending-thoracic-aorta]
+    risk_parts: [ascending-aorta]
+    marker:
+      part: descending-thoracic-aorta
+      rel: [0.0, 0.72, 0.0]
+      kind: vascular
+    summary: "가슴·등으로 찢어지는 통증 또는 감속 외상(대동맥 협부, aortic isthmus)에서 발생합니다. 내막판(intimal flap)이 참강과 가강을 나누며, 혈관확장제 전에 먼저 정맥 베타차단제(esmolol/labetalol)로 심박수와 수축력을 낮춥니다."
+    key_signs:
+      - "조영 CT에서 내막판과 조영 정도·크기가 다른 참강/가강 확인"
+      - "Stanford A형(오름대동맥 침범)은 응급 수술, B형(하행대동맥)은 약물 심박수·혈압 조절"
+    concepts: [cn.cardio.aortic-dissection.impulse-control-first]
+    imaging: [imaging-2026-0291]
+    auto_keywords: ["aortic dissection", "대동맥박리", "esmolol"]
+
+  - id: lesion.pulm.pulmonary-embolism
+    title: 안장 폐색전증 · 우심실 부담 (CT 폐동맥조영)
+    en: Saddle pulmonary embolism & RV strain on CTPA
+    category: vascular
+    area: "가슴 · 심장 · 허파 · 유방"
+    scene: thorax-postmed
+    parts: [pulmonary-trunk, left-pulmonary-artery, right-pulmonary-artery]
+    risk_parts: []
+    marker:
+      part: pulmonary-trunk
+      rel: [0.0, 0.70, 0.0]
+      kind: vascular
+    summary: "폐동맥 줄기 갈림부(saddle)와 양쪽 주폐동맥 내 조영 결손(혈전)이 보이며, 폐혈관 저항 급증으로 우심실 확장(RV/LV 비 > 1.0) 및 심실사이막 편평화가 동반되면 조기 위험도 분류 후 항응고·재관류를 결정합니다."
+    key_signs:
+      - "조영 CT 폐동맥조영(CTPA)에서 폐동맥 내강 안 저음영 충만결손"
+      - "우심실/좌심실 지름 비 > 1.0(우심실 부담) 여부로 중간-고위험군 감별"
+    concepts: [cn.pulm.pulmonary-embolism.high-risk-reperfusion, cn.pulm.pulmonary-embolism.intermediate-high-risk-management]
+    imaging: [imaging-2026-0859]
+    auto_keywords: ["pulmonary embolism", "폐색전", "saddle"]
+
+  - id: lesion.cardio.myocarditis-tamponade-coronary
+    title: 심근염 LGE · 심장압전 · 가와사키 관상동맥류
+    en: Myocarditis LGE, Cardiac tamponade & Kawasaki coronary aneurysm
+    category: vascular
+    area: "가슴 · 심장 · 허파 · 유방"
+    scene: heart
+    parts: [wall-of-ventricle, trunk-of-anterior-interventricular-branch-of-left-coronary-a]
+    risk_parts: [cavity-of-left-ventricle, cavity-of-right-ventricle]
+    marker:
+      part: trunk-of-anterior-interventricular-branch-of-left-coronary-a
+      rel: [0.0, 0.50, 0.0]
+      kind: vascular
+    summary: "허혈성 경색은 심내막하(subendocardial)부터 관상동맥 영역을 따르는 반면, 심근염·루푸스 LGE는 심외막하(subepicardial)를 침범합니다. 외상 뒤 심장압전은 우심실 이완기 허탈을 보이며 초음파 유도 심낭천자가 치료입니다."
+    key_signs:
+      - "LGE 층 구분: 관상동맥 영역 심내막하(허혈) vs 비허혈 심외막하(심근염)"
+      - "가와사키병 좌전하행지(LAD) 관상동맥류 및 심장압전 심낭삼출"
+    concepts: [cn.cardio.cardiac-mri-lge.pattern-etiology, cn.peds.kawasaki.acute-ivig]
+    imaging: [imaging-2026-0271]
+    auto_keywords: ["tamponade", "심낭천자", "myocarditis", "관상동맥류"]
+
+  - id: lesion.pulm.thorax-trauma-parenchyma
+    title: 혈기흉 · 가로막 파열 · ARDS · 폐결절 · 기도이물
+    en: Hemopneumothorax, Diaphragmatic rupture, ARDS, Lung nodule & Foreign body
+    category: lesion
+    area: "가슴 · 심장 · 허파 · 유방"
+    scene: thorax-postmed
+    parts: [diaphragm, right-main-bronchus-proper, trachea]
+    risk_parts: [esophagus]
+    marker:
+      part: diaphragm
+      rel: [-0.25, 0.50, 0.0]
+      kind: lesion
+    summary: "복부 둔상 뒤 왼쪽 가로막이 파열되면 위·대장이 왼쪽 흉강으로 탈출합니다. 흉부 둔상 혈기흉은 즉시 흉관삽관술, 기도 이물 흡인은 강직 기관지내시경 제거가 필요합니다."
+    key_signs:
+      - "가로막 파열: 왼쪽 흉강 내 장관 가스·비위관 코일(collar sign)"
+      - "혈기흉·대량 흉수: 한쪽 흉곽 전체 불투명화와 종격동 반대측 편위"
+    concepts: [cn.em.ards.lung-protective-ventilation, cn.pulm.hypersensitivity-pneumonitis.exposure-bal-diagnosis]
+    imaging: [imaging-2026-0301, imaging-2026-0280, imaging-2026-0273, imaging-2026-0705, imaging-2026-0144, imaging-2026-0885, imaging-2026-0674]
+    auto_keywords: ["혈기흉", "가로막", "흉관", "폐결절"]
+
+  - id: lesion.gs.breast-lesions
+    title: 유방암 · 섬유샘종 · 관내유두종 · 미세석회 (US · MG · MRI)
+    en: Breast carcinoma, Fibroadenoma, Intraductal papilloma & Microcalcifications
+    category: lesion
+    area: "가슴 · 심장 · 허파 · 유방"
+    scene: hra-breast
+    parts: [body-of-left-breast-mammary-lobes, lactiferous-ducts-left-breast]
+    risk_parts: [nipple-left-breast]
+    marker:
+      part: body-of-left-breast-mammary-lobes
+      rel: [0.0, 0.50, 0.0]
+      kind: lesion
+    summary: "젖샘 소엽과 젖샘관(유관)에서 기원하는 병변을 구분합니다: 섬유샘종(경계 좋은 타원형 평행 종괴), 침윤성 유관암(침상 경계·세로가 긴 non-parallel·후방음향그림자), 관내유두종(단일 유관 혈성 유두 분비물), DCIS 의심 미세석회(정위 생검)."
+    key_signs:
+      - "유방 초음파 악성 시사 소견: 불규칙/침상 경계, taller-than-wide, 후방 그림자"
+      - "군집 다형성 미세석회화는 정위 진공보조 생검(stereotactic biopsy) 적응"
+    imaging: [imaging-2026-0413, imaging-2026-0304, imaging-2026-0384, imaging-2026-0397, imaging-2026-0888, imaging-2026-0863, imaging-2026-0323, imaging-2026-0385]
+    auto_keywords: ["유방", "breast", "미세석회", "섬유샘종", "엽상종양", "관내유두종"]
+
+  # ── 6. 배 · 배안 · 콩팥 · 골반 ─────────────────────────────────
+  - id: lesion.gs.gallbladder-cholecystitis
+    title: 급성 담낭염 (초음파 담낭벽 비후)
+    en: Acute cholecystitis (Gallbladder wall thickening on US)
+    category: lesion
+    area: "배 · 배안 · 콩팥"
+    scene: abdomen-viscera
+    parts: [gallbladder]
+    risk_parts: [right-lobe-of-liver, duodenum]
+    marker:
+      part: gallbladder
+      rel: [0.0, 0.50, 0.0]
+      kind: lesion
+    summary: "담석이 담낭관을 막아 담낭 내압이 오르고 벽 부종(> 3~4 mm)·담낭주위 액체 저류·초음파 머피 징후가 나타납니다. 등급 I/II는 조기 복강경 담낭절제술이 표준입니다."
+    key_signs:
+      - "복부 초음파에서 두꺼워진 담낭벽(≥ 4 mm), 담석, 담낭주위 체액"
+      - "수술 전/중 쓸개관(총담관) 손상 예방을 위해 Calot 삼각 해부 확인"
+    concepts: [cn.gs.acute-cholecystitis.grade2-early-lc]
+    auto_keywords: ["cholecystitis", "담낭염"]
+
+  - id: lesion.gi.liver-hcc
+    title: 간세포암(HCC) 다상 조영 CT · 간 초음파 종괴
+    en: Hepatocellular carcinoma (HCC) multiphase CT & US
+    category: lesion
+    area: "배 · 배안 · 콩팥"
+    scene: hra-liver
+    parts: [right-lobe-of-liver-anterosuperior-segment-couinaud-viii, right-lobe-of-liver-posterosuperior-segment-couinaud-vii]
+    risk_parts: [liver-capsule-fibrous-capsule]
+    marker:
+      part: right-lobe-of-liver-anterosuperior-segment-couinaud-viii
+      rel: [0.0, 0.50, 0.0]
+      kind: lesion
+    summary: "간경변·B형간염 환자에서 간동맥 혈류 비중이 큰 간세포암은 동맥기 조영증강(arterial hyperenhancement) 후 문맥기/지연기 씻김(washout)이 보이면 조직검사 없이 확진할 수 있습니다."
+    key_signs:
+      - "간 초음파 감시에서 1 cm 이상 결절 → 다상 조영증강 복부 CT/MRI 시행"
+      - "동맥기 과조영증강 + 문맥기/지연기 조영 씻김(washout)"
+    imaging: [imaging-2026-0864, imaging-2026-0889]
+    auto_keywords: ["간세포암", "간 초음파 종괴", "알파태아단백"]
+
+  - id: lesion.gi.pyloric-esophagus-colon
+    title: 비대유문협착증 · 식도염 · 대장용종 · 게실 농양
+    en: Pyloric stenosis, Esophagitis, Colon polyp & Diverticular abscess
+    category: lesion
+    area: "배 · 배안 · 콩팥"
+    scene: hra-gut
+    parts: [sigmoid-colon, ampulla-of-duodenum-duodenal-bulb]
+    risk_parts: [descending-colon]
+    marker:
+      part: sigmoid-colon
+      rel: [0.0, 0.50, 0.0]
+      kind: lesion
+    summary: "생후 3~6주 비담즙성 뿜는 구토는 초음파 유문근 비후(두께 ≥ 3 mm, 길이 ≥ 14 mm)로 진단하며 수술 전 전해질·탈수 교정이 우선입니다. 구불창자 게실 농양(≥ 3~4 cm)은 CT 유도 경피 배농관 삽입이 표준입니다."
+    key_signs:
+      - "구불창자 주위 염증·벽비후와 조영 증강 벽을 가진 농양강 → 경피 배농(PCD)"
+      - "영아 유문부 횡단·종단 초음파에서 비후된 유문근('표적 징후')"
+    concepts: [cn.peds.pyloric-stenosis.preop-resuscitation, cn.gs.diverticular-abscess.percutaneous-drainage]
+    imaging: [imaging-2026-0865, imaging-2026-0565, imaging-2026-0542]
+    auto_keywords: ["게실", "유문", "대장내시경", "식도염"]
+
+  - id: lesion.uro.kidney-rcc-trauma
+    title: 신세포암(RCC) · 신장 둔상 · 복부대동맥류
+    en: Renal cell carcinoma, Renal trauma & Abdominal aortic aneurysm
+    category: lesion
+    area: "배 · 배안 · 콩팥"
+    scene: retroperitoneum
+    parts: [left-kidney, right-kidney, abdominal-aorta]
+    risk_parts: [left-renal-artery, right-renal-artery, left-ureter]
+    marker:
+      part: left-kidney
+      rel: [0.0, 0.50, 0.0]
+      kind: lesion
+    summary: "콩팥 겉질의 조영증강 고형 종괴는 병기(흉부 CT) 확인 후 크기·위치에 따라 부분 또는 근치 신장절제술을 시행합니다. 혈역학적으로 안정한 신장 둔상은 비수술적 보존 치료, 복부대동맥류(남성 ≥ 5.5 cm)는 EVAR/개복 교정이 적응입니다."
+    key_signs:
+      - "동맥기 조영 CT에서 콩팥 실질 내 불균일 조영증강 종괴(RCC) vs 주변 혈종"
+      - "콩팥동맥·정맥 아래쪽 배대동맥(신하 복부대동맥류) 직경 계측"
+    concepts: [cn.gs.abdominal-aortic-aneurysm.repair-threshold]
+    imaging: [imaging-2026-0840, imaging-2026-0870, imaging-2026-0765, imaging-2026-0540, imaging-2026-0282]
+    auto_keywords: ["renal cell", "신세포암", "신장", "대동맥류"]
+
+  - id: lesion.uro.bladder-rupture
+    title: 복강내 방광 파열 (방광천장 파열 CT)
+    en: Intraperitoneal bladder rupture at the dome
+    category: lesion
+    area: "골반 · 샅 · 생식기관"
+    scene: hra-male-pelvis
+    parts: [urinary-bladder-dome-hra-fundus-dome]
+    risk_parts: [urinary-bladder-base-hra-fundus-base, trigone-of-bladder]
+    marker:
+      part: urinary-bladder-dome-hra-fundus-dome
+      rel: [0.0, 0.85, 0.0]
+      kind: lesion
+    summary: "충만한 방광 상태에서 하복부 둔상을 입으면 복막과 맞닿은 가장 약한 방광 천장(dome)이 찢어져 조영제·소변이 복강 내 장관 사이로 샙니다(복강내 파열 = 외과적 수술 봉합 필수)."
+    key_signs:
+      - "방광조영 CT에서 방광 천장 결손 및 장관 사이로 퍼진 조영제(복막내)"
+      - "복막외 파열(도뇨관 배액)과 달리 복강내 파열은 반드시 수술적 봉합 필요"
+    imaging: [imaging-2026-0272]
+    auto_keywords: ["bladder", "방광 파열"]
+
+  - id: lesion.obgyn.uterus-ovary
+    title: 자궁근종 MRI · 포상기태 · 난소 종양 · 성숙기형종
+    en: Uterine leiomyoma MRI, Hydatidiform mole & Ovarian teratoma/tumor
+    category: lesion
+    area: "골반 · 샅 · 생식기관"
+    scene: hra-female-pelvis
+    parts: [body-of-uterus, left-ovary]
+    risk_parts: [fundus-of-uterus, cervix-of-uterus]
+    marker:
+      part: body-of-uterus
+      rel: [0.0, 0.50, 0.0]
+      kind: lesion
+    summary: "점막하·근층내 자궁근종은 T2 MRI에서 경계 분명한 저신호 종괴로 월경과다·빈혈을 유발하며, 완전포상기태는 초음파 '눈보라/포도송이' 소견과 극심한 hCG 상승, 난소 성숙낭성기형종은 털·피지·석회화를 동반합니다."
+    key_signs:
+      - "T2 강조 골반 MRI에서 자궁근층 내 저신호 둥근 종괴와 자궁내막 압박(자궁근종)"
+      - "초음파 자궁강 내 다발성 무에코 소포('눈보라' 모양, 완전포상기태)"
+    concepts: [cn.obgyn.hydatidiform-mole.diagnosis, cn.path.ovarian-mature-cystic-teratoma.malignant-transformation-type]
+    imaging: [imaging-2026-0892, imaging-2026-0191, imaging-2026-0203, imaging-2026-0262, imaging-2026-0193]
+    auto_keywords: ["자궁근종", "포상기태", "난소", "기형종"]
