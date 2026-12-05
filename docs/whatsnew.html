@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 새 자료 · 날짜순</title>
-<script src="theme.js"></script>
-<link rel="stylesheet" href="style.css" />
+<script src="theme.js?v=61"></script>
+<link rel="stylesheet" href="style.css?v=61" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#f3f6fa" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -28,8 +28,12 @@
 </nav>
 
 <header>
-  <h1>새 자료 <span id="newBadge" class="wn-badge" hidden></span></h1>
-  <p class="sub">만든 날짜(<code>frontmatter.date</code>) 최신순. 마지막으로 확인한 시점 이후에 생긴 것은 <b>NEW</b> 로 표시됩니다.</p>
+  <div class="head-row">
+    <h1>새 자료 <span id="newBadge" class="wn-badge" hidden></span></h1>
+    <details class="howto"><summary>사용법</summary>
+      <p class="sub">만든 날짜(<code>frontmatter.date</code>) 최신순. 마지막으로 확인한 시점 이후에 생긴 것은 <b>NEW</b>로 표시됩니다.</p>
+    </details>
+  </div>
 </header>
 
 <section class="card">
@@ -49,12 +53,15 @@
 
 <section id="timeline"></section>
 
-<footer class="muted" style="margin:28px 0 40px">
-  <span id="meta"></span>
+<footer class="muted" style="margin:24px 0 40px">
+  <details class="foot-help">
+    <summary>새 자료 색인 메타 정보</summary>
+    <p class="muted"><span id="meta"></span></p>
+  </details>
 </footer>
 
 <script src="search-index.js"></script>
-<script src="whatsnew-app.js"></script>
-<script src="pwa.js"></script>
+<script src="whatsnew-app.js?v=61"></script>
+<script src="pwa.js?v=61"></script>
 </body>
 </html>

@@ -337,7 +337,7 @@
     var defaultCap = solo ? 20 : (hasFilter ? 5 : 3);
     var sortMode = sortEl.value;
 
-    return order.map(function (t) {
+    return order.map(function (t, gIdx) {
       var meta = SCOPE_META[t] || { label: TYPE_LABEL[t] || t, icon: "•" };
       var allDocs = sortDocs(byType[t], scores, sortMode);
 
@@ -352,7 +352,9 @@
       var cap = groupCaps[t] || defaultCap;
       var shown = filtered.slice(0, cap);
       var rest = filtered.length - shown.length;
-      var openAttr = groupClosed[t] ? "" : " open";
+      var defaultOpen = (terms.length > 0 || solo || gIdx < 2);
+      var isOpen = Object.prototype.hasOwnProperty.call(groupClosed, t) ? !groupClosed[t] : defaultOpen;
+      var openAttr = isOpen ? " open" : "";
 
       var subChips = subTopics.length > 1
         ? '<div class="sr-gtopics">'

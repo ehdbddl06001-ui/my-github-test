@@ -197,12 +197,23 @@ body:has(.nav) { padding-top: calc(var(--safe-top) + var(--nav-h)); }
 .ls-row[aria-pressed="true"] .ls-cat, .ls-row[aria-pressed="true"] .note { color: var(--on-accent); opacity: .9; }
 
 /* ── 3D 작업면 + 컨트롤 패널 ── */
-.three-wrap { display: grid; grid-template-columns: minmax(0, 1fr) clamp(290px, 26vw, 350px); gap: 12px; align-items: start; }
-.tcol { display: grid; gap: 10px; min-width: 0; }
+.three-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 12px; align-items: start; }
+.at-body.mode-lesions .three-wrap { grid-template-columns: minmax(0, 1fr) clamp(360px, 39vw, 520px); }
+.tcol { display: grid; gap: 8px; min-width: 0; }
 .three {
-  position: relative; height: min(70vh, 650px); min-height: 360px;
-  background: radial-gradient(circle at 50% 40%, var(--panel), var(--surface-2));
+  position: relative; height: min(72vh, 660px); min-height: 360px;
+  background: radial-gradient(circle at 50% 42%, var(--surface), var(--line));
   border: 1px solid var(--line); border-radius: var(--r); overflow: hidden;
+}
+.lesion-3dbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+  padding: 7px 10px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r);
+}
+.lesion-3dbar .btn[aria-pressed="true"]:not(.primary) {
+  background: var(--drape-soft); border-color: var(--drape); color: var(--drape-ink); font-weight: 600;
+}
+#l-play[aria-pressed="true"] {
+  background: var(--bad); border-color: var(--bad); color: var(--on-accent); font-weight: 700;
 }
 .three canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 .three .hud { position: absolute; left: 10px; top: 10px; right: 10px; display: flex; gap: 5px; flex-wrap: wrap; pointer-events: none; z-index: 4; }
@@ -286,52 +297,47 @@ details.alsoin[open] > summary { margin-bottom: 5px; color: var(--ink); font-wei
 .plist label { font-size: .82rem; gap: 6px; }
 .plist .search { margin-bottom: 4px; padding: 4px 8px; }
 
-/* ── 실제 골절 · 병변 패널 ── */
-.lesion-panel {
-  background: var(--panel); border: 1px solid var(--line); border-radius: var(--r);
-  padding: 14px 16px; display: grid; gap: 12px;
-}
-.lp-head { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
-.lp-head h2 { margin: 0; font-size: 1.15rem; }
-.lp-en { font-size: .84rem; color: var(--muted); }
-.lp-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 14px; align-items: start; }
-.lp-summary { margin: 0; font-size: .92rem; line-height: 1.6; }
-.lp-signs { margin: 4px 0 0; padding-left: 1.2em; font-size: .88rem; color: var(--ink); display: grid; gap: 3px; }
-.lp-focus-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+/* ── 실제 골절 · 병변 패널 (우측 X선·CT·병기 사이드워크스테이션) ── */
+.lesion-panel { padding: 12px; gap: 10px; }
+.lp-head { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+.lp-head h2 { margin: 2px 0 0; font-size: 1.02rem; line-height: 1.35; }
+.lp-en { font-size: .8rem; color: var(--muted); }
+.lp-navbtns { display: inline-flex; gap: 4px; flex: none; }
+.lp-subtabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 7px; }
+.lp-subtab { border: 0; background: transparent; border-radius: 5px; padding: 5px 8px; font-size: .8rem; font-weight: 600; color: var(--muted); }
+.lp-subtab:hover { color: var(--ink); background: var(--panel); }
+.lp-subtab[aria-selected="true"] { background: var(--panel); color: var(--drape-ink); box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
+.lp-summary { margin: 0; font-size: .88rem; line-height: 1.58; }
+.lp-signs { margin: 4px 0 0; padding-left: 1.2em; font-size: .84rem; color: var(--ink); display: grid; gap: 3px; }
+.lp-focus-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
 .lp-chip {
   border: 1px solid var(--line); background: var(--surface); border-radius: 99px;
-  padding: 3px 10px; font-size: .78rem; font-weight: 600;
+  padding: 3px 9px; font-size: .76rem; font-weight: 600;
 }
 .lp-chip.lesion { border-color: var(--bad); color: var(--bad); background: var(--bad-soft); }
 .lp-chip.risk { border-color: var(--risk); color: var(--risk); background: var(--risk-soft); }
-.lp-media { display: grid; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px; }
+.lp-media { display: grid; gap: 7px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 9px; }
 .lp-thumbs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
 .lp-thumb {
-  flex: none; width: 64px; height: 50px; padding: 0; border: 2px solid var(--line);
+  flex: none; width: 60px; height: 46px; padding: 0; border: 2px solid var(--line);
   border-radius: 6px; overflow: hidden; background: #000000; position: relative;
 }
 .lp-thumb[aria-pressed="true"] { border-color: var(--drape); box-shadow: 0 0 0 1px var(--drape); }
 .lp-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .lp-thumb .m { position: absolute; left: 2px; bottom: 2px; font-size: 9px; background: rgba(0, 0, 0, .75); color: #fff; padding: 0 3px; border-radius: 3px; }
 .lp-stage { position: relative; background: #0b0f16; border-radius: 6px; overflow: hidden; text-align: center; }
-.lp-stage img { display: block; max-height: 300px; width: auto; max-width: 100%; margin: 0 auto; cursor: zoom-in; }
-.lp-mhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: .82rem; }
-.lp-mod { font: 700 .72rem var(--f-mono); background: var(--drape-soft); color: var(--drape-ink); border-radius: 4px; padding: 2px 6px; }
-.lp-veil { border-top: 1px dashed var(--line); padding-top: 8px; display: grid; gap: 6px; }
-.lp-ans { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--drape); border-radius: 6px; padding: 8px 10px; font-size: .86rem; display: grid; gap: 4px; }
-.lp-credit { font-size: .74rem; color: var(--muted); }
+.lp-stage img { display: block; max-height: 245px; width: auto; max-width: 100%; margin: 0 auto; cursor: zoom-in; }
+.lp-stage img.inv { filter: invert(1) contrast(1.08); }
+.lp-mhead { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: .8rem; }
+.lp-mod { font: 700 .7rem var(--f-mono); background: var(--drape-soft); color: var(--drape-ink); border-radius: 4px; padding: 2px 6px; }
+.lp-veil { border-top: 1px dashed var(--line); padding-top: 7px; display: grid; gap: 6px; }
+.lp-ans { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--drape); border-radius: 6px; padding: 8px 10px; font-size: .84rem; display: grid; gap: 4px; }
+.lp-credit { font-size: .72rem; color: var(--muted); }
 .lp-credit a { color: var(--drape-ink); }
-.lp-3dctl {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
-  padding: 8px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
-}
-.lp-3dctl .btn[aria-pressed="true"] {
-  background: var(--drape); border-color: var(--drape); color: var(--on-accent); font-weight: 600;
-}
 .lp-sev-wrap {
-  display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; flex: 1 1 210px;
+  display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; flex: 1 1 170px;
 }
-.lp-sev-wrap input[type="range"] { flex: 1; min-width: 90px; max-width: 220px; accent-color: var(--drape); }
+.lp-sev-wrap input[type="range"] { flex: 1; min-width: 80px; max-width: 210px; accent-color: var(--drape); }
 .lp-surg-box {
   padding: 9px 12px; background: var(--ok-soft); border: 1px solid var(--ok);
   border-left: 4px solid var(--ok); border-radius: 8px; display: grid; gap: 4px; font-size: .85rem;
@@ -412,7 +418,7 @@ details.alsoin[open] > summary { margin-bottom: 5px; color: var(--ink); font-wei
   .at-side.open .at-areas, .at-side.open .at-lside { margin-top: 8px; max-height: 55vh; overflow: auto; }
 }
 @media (max-width: 900px) {
-  .three-wrap { grid-template-columns: minmax(0, 1fr); }
+  .three-wrap, .at-body.mode-lesions .three-wrap { grid-template-columns: minmax(0, 1fr); }
   .lp-grid, .aq-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (pointer: coarse) {

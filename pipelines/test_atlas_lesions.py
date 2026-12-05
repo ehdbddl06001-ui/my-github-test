@@ -123,6 +123,7 @@ class WiringAndAssets(unittest.TestCase):
             "buildVascularLesion", "buildSurgicalGuide", "buildStageOverlay",
             "setLesionModel", "setLesionStage", "clearLesionModel", "setLesionSeverity",
             "setLesionModelVisible", "setSurgicalGuideVisible", "stageForce", "fmtName",
+            "createMedicalTextures", "setTurntable", "lesionMuscleFade",
         ):
             self.assertIn(sym, v3d)
         acss = (DOCS / "atlas3d.css").read_text(encoding="utf-8")
@@ -131,13 +132,18 @@ class WiringAndAssets(unittest.TestCase):
         ajs = (DOCS / "atlas3d-app.js").read_text(encoding="utf-8")
         for tok in (
             "openZoom", "revealFindings ? m :",
-            "if (mode !== 'lesions') { $('#lesion-panel').hidden = true; }",
+            "$('#lesion-panel').hidden = true;",
             'id="lp-sev"', "lp-surg-steps", "'surgical'", "'staging'",
             "fmtName", "hashchange", "data-lsite", "data-lstage", "insp-tabs",
+            'id="l-play"', "data-lpins-toggle",
         ):
             self.assertIn(tok, ajs)
         zjs = (DOCS / "zoom.js").read_text(encoding="utf-8")
         self.assertIn("Z.el.hidden = true;", zjs)
+        self.assertIn("PAGE_SIZE", (DOCS / "papers-app.js").read_text(encoding="utf-8"))
+        self.assertIn("DAY_CAP", (DOCS / "whatsnew-app.js").read_text(encoding="utf-8"))
+        for page in ("index.html", "papers.html", "whatsnew.html", "search.html", "ailab.html"):
+            self.assertIn("foot-help", (DOCS / page).read_text(encoding="utf-8"), page)
 
     def test_learn_and_app_wire_atlas_zoom_and_analytics(self):
         learn = (DOCS / "learn.js").read_text(encoding="utf-8")
