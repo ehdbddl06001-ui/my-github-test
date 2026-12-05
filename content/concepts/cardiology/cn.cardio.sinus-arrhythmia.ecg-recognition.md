@@ -4,8 +4,8 @@ type: concept
 topic: Cardiology
 see_also: [cn.cardio.premature-ventricular-complex.ecg-recognition, cn.cardio.palpitations.arrhythmia-evaluation]
 date: 2026-11-11
-updated: 2026-11-22
-version: 2
+updated: 2026-12-05
+version: 3
 outline: h247
 confidence: medium
 review_status: unreviewed
@@ -30,8 +30,9 @@ pitfalls:
     point: "동부정맥은 건강한 사람의 정상 생리이고 쉴 때 흔하며 운동으로 심박수가 오르면 사라진다. 무증상이면 심장 검사를 더 하지 않는다."
     cites: ["harrison-22: 254장 p.1935"]
   - contrast: "불규칙 RR = 심방세동?"
-    point: "심방세동은 구분되는 P파가 없다. 모든 QRS 앞에 같은 P파가 보이면 박동원이 동결절이다."
+    point: "심방세동은 구분되는 P파가 없다. 모든 QRS 앞에 같은 P파가 보이면 박동원이 동결절이다 — 심방세동이 아니므로 항응고 치료를 따질 대상도 아니다."
     cites: ["harrison-22: 253장 p.1932"]
+    covers: ["imaging-2026-0903:D"]
 tables:
   - id: irregular-narrow
     section: "가르는 소견 — 좁은 QRS 의 불규칙한 리듬"
@@ -94,8 +95,10 @@ diagram_notes:
 checks:
   - q: "28세 여자, 모든 QRS 앞에 같은 P파, PP 가 0.84~1.1초로 서서히 변한다. 판독은?"
     a: "동부정맥. P파 모양이 같고 변화가 서서히 오므로 박동원은 동결절이다."
+    d: ["심방세동", "2도 방실차단 Mobitz I", "동방 출구 차단"]
   - q: "심방 기외수축과 무엇으로 가르나?"
     a: "P파 모양과 간격 변화의 양상. 심방 기외수축은 다른 P파의 박동이 갑자기 일찍 온다."
+    d: ["QRS 폭. 심방 기외수축은 QRS 가 넓다.", "PR 길이. 심방 기외수축은 PR 이 점점 길어진다.", "심박수. 심방 기외수축은 늘 100회/분을 넘는다."]
 variants:
   - id: v1
     of: imaging-2026-0608
@@ -117,6 +120,27 @@ variants:
     answer: "A"
     explanation: "Age, sex, and setting changed, but the deciding clues did not: one sinus P-wave shape, a constant PR, and a P-P interval that drifts smoothly by more than 120 ms without dropped P waves or QRS complexes. That is sinus arrhythmia, a normal finding in a fit adolescent, and an asymptomatic patient needs no further cardiac testing."
     kind: application
+  - id: v3
+    of: imaging-2026-0903
+    flip: true
+    changed: "무증상 · 호흡과 연동된 RR 변화 → 최근 두 번 앞이 캄캄해지며 쓰러질 뻔했고, 심전도에 호흡과 무관하게 P파 없이 2.8초 멈추는 휴지가 있음 ⇒ 정상 변이가 아니라 동결절 기능부전 의심이 되어 정답이 안심에서 24시간 활동 심전도로"
+    context: "같은 젊은 남자의 불규칙한 맥, 증상과 긴 휴지를 넣은 글 변형(그림 없음)"
+    stem: "19세 남자가 입대 신체검사에서 맥박이 불규칙하다는 말을 듣고 왔다. 최근 한 달 사이 앉아 있다가 갑자기 눈앞이 캄캄해지며 쓰러질 뻔한 적이 두 번 있었다. 가족 중 젊은 나이에 갑자기 사망한 사람은 없다. 혈압 116/70 mmHg, 맥박 분당 약 52회로 불규칙하며, 숨쉬기와 관계없이 가끔 멈추는 듯하다. 심잡음은 없다. 혈청 칼륨 4.1 mEq/L, 갑상선자극호르몬은 정상이다. 12유도 심전도에서 보이는 P파는 모두 같은 모양이고 PR 은 일정하지만, 리듬 스트립 중간에 호흡과 무관하게 P파와 QRS 가 함께 없는 2.8초의 휴지가 한 번 있다. 가장 적절한 처치는?"
+    choices: ["A. 추가 검사 없이 안심시킨다", "B. 24시간 활동 심전도 검사", "C. 베타차단제 투여", "D. 와파린 항응고 치료", "E. 영구 심박조율기 즉시 삽입"]
+    answer: "B"
+    explanation: "바뀐 단서는 실신 전 증상과 호흡과 무관한 긴 휴지다. 이는 정상 동부정맥이 아니라 동결절 기능부전이나 간헐적 전도 장애를 시사하므로, 증상과 리듬의 관련을 활동 심전도로 확인해야 한다. 증상과 서맥의 관련이 확인되기 전에 심박조율기를 넣지 않고, P파가 매번 같으므로 심방세동의 항응고는 해당 없다."
+    kind: application
+  - id: v4
+    of: imaging-2026-0903
+    flip: false
+    changed: "18세 남자 · 입대 검진 · 축구 → 16세 여자 · 학교 검진 · 수영부, 심전도 소견을 글로 제시 ⇒ 무증상 · 같은 P파와 일정한 PR · RR 이 호흡 따라 서서히 변함이라는 결정 단서는 같아 답은 그대로 안심"
+    context: "겉모습만 바꾼 글 변형(그림 없음)"
+    stem: "16세 여자가 학교 건강검진에서 맥이 고르지 않다는 말을 듣고 어머니와 함께 왔다. 수영부에서 매일 훈련하며, 두근거림 · 어지럼 · 실신 · 가슴 통증은 없다. 가족 중 급사한 사람은 없다. 혈압 108/66 mmHg, 맥박 분당 약 58회이며 숨을 들이쉴 때 빨라지고 내쉴 때 느려진다. 심잡음은 없다. 혈청 칼륨과 갑상선 기능은 정상이다. 12유도 심전도에서 모든 좁은 QRS 앞에 II · aVF 에서 위로 선 같은 모양의 P파가 있고 PR 은 0.16초로 일정하며, PP 간격이 0.9초에서 1.2초 사이로 호흡에 맞춰 서서히 늘었다 줄었다 한다. 가장 적절한 처치는?"
+    choices: ["A. 24시간 활동 심전도 검사", "B. 운동부하 검사", "C. 추가 검사 없이 안심시킨다", "D. 베타차단제 투여", "E. 심장 전기생리 검사"]
+    answer: "C"
+    explanation: "나이 · 성별 · 운동 종목 · 검진 경위가 바뀌었지만 결정 단서는 같다 — 증상이 없고, P파 모양이 같고 PR 이 일정하며, PP 차이가 120 ms 를 넘게 호흡에 맞춰 서서히 변한다. 호흡성 동부정맥은 정상 생리이므로 무증상이면 더 검사하지 않고 안심시킨다."
+    kind: application
+roots: [cn.physio.sinoatrial-node.autonomic-rate-control]
 figures_rejected:
 - asset: PMC-PMC13420558_Figure1
   reason: 그림은 2:1 방실차단 + 심실위상성(ventriculophasic) 동부정맥·우각차단 — 전도 안 된 P파가 끼어 있어 목표(모든 P파가 전도되고 PP가 호흡에 따라 서서히 변하는 호흡성 동부정맥)와 다르고 방실차단과 혼동을 준다

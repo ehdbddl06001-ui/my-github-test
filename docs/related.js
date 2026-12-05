@@ -1,7 +1,7 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/concepts · content/papers  →  `python pipelines/export_related_web.py`로 재생성
 window.MEDKOS_RELATED = {
- "generated": "2026-12-04",
+ "generated": "2026-12-05",
  "concepts": {
   "cn.allergy.anaphylaxis.im-epinephrine-first": [
    {
@@ -188,6 +188,11 @@ window.MEDKOS_RELATED = {
   ],
   "cn.cardio.heart-failure.hfref-gdmt-selection": [
    {
+    "id": "paper-2026-1021",
+    "how": "t",
+    "term": "heart failure"
+   },
+   {
     "id": "paper-2026-1018",
     "how": "t",
     "term": "heart failure"
@@ -219,17 +224,17 @@ window.MEDKOS_RELATED = {
    },
    {
     "id": "paper-2026-0940",
-    "how": "t",
-    "term": "heart failure"
-   },
-   {
-    "id": "paper-2026-0919",
     "how": "t",
     "term": "heart failure"
    }
   ],
   "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis": [
    {
+    "id": "paper-2026-1021",
+    "how": "t",
+    "term": "heart failure"
+   },
+   {
     "id": "paper-2026-1018",
     "how": "t",
     "term": "heart failure"
@@ -261,11 +266,6 @@ window.MEDKOS_RELATED = {
    },
    {
     "id": "paper-2026-0940",
-    "how": "t",
-    "term": "heart failure"
-   },
-   {
-    "id": "paper-2026-0919",
     "how": "t",
     "term": "heart failure"
    }
@@ -1977,15 +1977,6 @@ window.MEDKOS_RELATED = {
     "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
    ]
   },
-  "paper-2026-0919": {
-   "t": "Chronic kidney disease in heart failure: results from an Ecuadorian registry",
-   "j": "Archivos de cardiologia de Mexico",
-   "d": "2026-11-10",
-   "c": [
-    "cn.cardio.heart-failure.hfref-gdmt-selection",
-    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"
-   ]
-  },
   "paper-2026-0928": {
    "t": "Paired neutrophil association and ex vivo perturbation sensitivity define a bounded myeloid activation model in ARDS",
    "j": "PloS one",
@@ -2165,6 +2156,15 @@ window.MEDKOS_RELATED = {
    "t": "Temporal Trends in Mortality and Causes of Death in Heart Failure Clinical Trials: A Systematic Review and Meta-Regression Analysis",
    "j": "JACC. Heart failure",
    "d": "2026-12-01",
+   "c": [
+    "cn.cardio.heart-failure.hfref-gdmt-selection",
+    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"
+   ]
+  },
+  "paper-2026-1021": {
+   "t": "Effects of Exercise Mode and Intensity on Retinal Microvascular Structure and Function in Heart Failure Patients with Preserved Ejection Fraction: A Pilot Exercise Intervention Trial",
+   "j": "Journal of vascular research",
+   "d": "2026-12-03",
    "c": [
     "cn.cardio.heart-failure.hfref-gdmt-selection",
     "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"

@@ -35388,10 +35388,10 @@ window.MEDKOS_CONCEPTS = {
    "cn.cardio.premature-ventricular-complex.ecg-recognition",
    "cn.cardio.palpitations.arrhythmia-evaluation"
   ],
-  "version": 2,
-  "updated": "2026-11-22",
+  "version": 3,
+  "updated": "2026-12-05",
   "reviewStatus": "unreviewed",
-  "hash": "d6d994fab486620a",
+  "hash": "3843ddabcb292e4b",
   "summary": [
    "결론: P파 모양이 모두 같고 PP 간격만 0.12초 넘게 서서히 늘었다 줄었다 하면 동부정맥 — 정상 소견이다.",
    "시험 단서: 젊고 건강한 사람, 쉴 때·깊은 호흡 때 「맥이 고르지 않다」, 증상 없음, 검사 정상(respiratory sinus arrhythmia).",
@@ -35486,7 +35486,9 @@ window.MEDKOS_CONCEPTS = {
   },
   "layer": "clinical",
   "discipline": "",
-  "roots": [],
+  "roots": [
+   "cn.physio.sinoatrial-node.autonomic-rate-control"
+  ],
   "rootsNone": "",
   "rootSupports": [],
   "outline": "h247",
@@ -35574,7 +35576,7 @@ window.MEDKOS_CONCEPTS = {
    },
    {
     "contrast": "불규칙 RR = 심방세동?",
-    "point": "심방세동은 구분되는 P파가 없다. 모든 QRS 앞에 같은 P파가 보이면 박동원이 동결절이다.",
+    "point": "심방세동은 구분되는 P파가 없다. 모든 QRS 앞에 같은 P파가 보이면 박동원이 동결절이다 — 심방세동이 아니므로 항응고 치료를 따질 대상도 아니다.",
     "exception": "",
     "cites": "<sup>[1 253장 p.1932]</sup>"
    }
@@ -35619,11 +35621,21 @@ window.MEDKOS_CONCEPTS = {
   "checks": [
    {
     "q": "28세 여자, 모든 QRS 앞에 같은 P파, PP 가 0.84~1.1초로 서서히 변한다. 판독은?",
-    "a": "동부정맥. P파 모양이 같고 변화가 서서히 오므로 박동원은 동결절이다."
+    "a": "동부정맥. P파 모양이 같고 변화가 서서히 오므로 박동원은 동결절이다.",
+    "d": [
+     "심방세동",
+     "2도 방실차단 Mobitz I",
+     "동방 출구 차단"
+    ]
    },
    {
     "q": "심방 기외수축과 무엇으로 가르나?",
-    "a": "P파 모양과 간격 변화의 양상. 심방 기외수축은 다른 P파의 박동이 갑자기 일찍 온다."
+    "a": "P파 모양과 간격 변화의 양상. 심방 기외수축은 다른 P파의 박동이 갑자기 일찍 온다.",
+    "d": [
+     "QRS 폭. 심방 기외수축은 QRS 가 넓다.",
+     "PR 길이. 심방 기외수축은 PR 이 점점 길어진다.",
+     "심박수. 심방 기외수축은 늘 100회/분을 넘는다."
+    ]
    }
   ],
   "variants": [
@@ -35659,6 +35671,40 @@ window.MEDKOS_CONCEPTS = {
     "explanation": "Age, sex, and setting changed, but the deciding clues did not: one sinus P-wave shape, a constant PR, and a P-P interval that drifts smoothly by more than 120 ms without dropped P waves or QRS complexes. That is sinus arrhythmia, a normal finding in a fit adolescent, and an asymptomatic patient needs no further cardiac testing.",
     "of": "imaging-2026-0608",
     "changed": "28세 여자·요가 호흡 → 16세 남자 수영 선수·학교 검진 심전도, 소견을 글로 제시 ⇒ 같은 동성 P파·일정한 PR·PP 가 호흡에 따라 서서히 변함이라는 결정 단서는 같아 답은 그대로 동부정맥",
+    "flip": false
+   },
+   {
+    "id": "cn.cardio.sinus-arrhythmia.ecg-recognition#v3",
+    "context": "같은 젊은 남자의 불규칙한 맥, 증상과 긴 휴지를 넣은 글 변형(그림 없음)",
+    "stem": "19세 남자가 입대 신체검사에서 맥박이 불규칙하다는 말을 듣고 왔다. 최근 한 달 사이 앉아 있다가 갑자기 눈앞이 캄캄해지며 쓰러질 뻔한 적이 두 번 있었다. 가족 중 젊은 나이에 갑자기 사망한 사람은 없다. 혈압 116/70 mmHg, 맥박 분당 약 52회로 불규칙하며, 숨쉬기와 관계없이 가끔 멈추는 듯하다. 심잡음은 없다. 혈청 칼륨 4.1 mEq/L, 갑상선자극호르몬은 정상이다. 12유도 심전도에서 보이는 P파는 모두 같은 모양이고 PR 은 일정하지만, 리듬 스트립 중간에 호흡과 무관하게 P파와 QRS 가 함께 없는 2.8초의 휴지가 한 번 있다. 가장 적절한 처치는?",
+    "options": [
+     "추가 검사 없이 안심시킨다",
+     "24시간 활동 심전도 검사",
+     "베타차단제 투여",
+     "와파린 항응고 치료",
+     "영구 심박조율기 즉시 삽입"
+    ],
+    "answer": 2,
+    "explanation": "바뀐 단서는 실신 전 증상과 호흡과 무관한 긴 휴지다. 이는 정상 동부정맥이 아니라 동결절 기능부전이나 간헐적 전도 장애를 시사하므로, 증상과 리듬의 관련을 활동 심전도로 확인해야 한다. 증상과 서맥의 관련이 확인되기 전에 심박조율기를 넣지 않고, P파가 매번 같으므로 심방세동의 항응고는 해당 없다.",
+    "of": "imaging-2026-0903",
+    "changed": "무증상 · 호흡과 연동된 RR 변화 → 최근 두 번 앞이 캄캄해지며 쓰러질 뻔했고, 심전도에 호흡과 무관하게 P파 없이 2.8초 멈추는 휴지가 있음 ⇒ 정상 변이가 아니라 동결절 기능부전 의심이 되어 정답이 안심에서 24시간 활동 심전도로",
+    "flip": true
+   },
+   {
+    "id": "cn.cardio.sinus-arrhythmia.ecg-recognition#v4",
+    "context": "겉모습만 바꾼 글 변형(그림 없음)",
+    "stem": "16세 여자가 학교 건강검진에서 맥이 고르지 않다는 말을 듣고 어머니와 함께 왔다. 수영부에서 매일 훈련하며, 두근거림 · 어지럼 · 실신 · 가슴 통증은 없다. 가족 중 급사한 사람은 없다. 혈압 108/66 mmHg, 맥박 분당 약 58회이며 숨을 들이쉴 때 빨라지고 내쉴 때 느려진다. 심잡음은 없다. 혈청 칼륨과 갑상선 기능은 정상이다. 12유도 심전도에서 모든 좁은 QRS 앞에 II · aVF 에서 위로 선 같은 모양의 P파가 있고 PR 은 0.16초로 일정하며, PP 간격이 0.9초에서 1.2초 사이로 호흡에 맞춰 서서히 늘었다 줄었다 한다. 가장 적절한 처치는?",
+    "options": [
+     "24시간 활동 심전도 검사",
+     "운동부하 검사",
+     "추가 검사 없이 안심시킨다",
+     "베타차단제 투여",
+     "심장 전기생리 검사"
+    ],
+    "answer": 3,
+    "explanation": "나이 · 성별 · 운동 종목 · 검진 경위가 바뀌었지만 결정 단서는 같다 — 증상이 없고, P파 모양이 같고 PR 이 일정하며, PP 차이가 120 ms 를 넘게 호흡에 맞춰 서서히 변한다. 호흡성 동부정맥은 정상 생리이므로 무증상이면 더 검사하지 않고 안심시킨다.",
+    "of": "imaging-2026-0903",
+    "changed": "18세 남자 · 입대 검진 · 축구 → 16세 여자 · 학교 검진 · 수영부, 심전도 소견을 글로 제시 ⇒ 무증상 · 같은 P파와 일정한 PR · RR 이 호흡 따라 서서히 변함이라는 결정 단서는 같아 답은 그대로 안심",
     "flip": false
    }
   ],
@@ -36246,7 +36292,8 @@ window.MEDKOS_CONCEPTS = {
    }
   ],
   "questions": [
-   "imaging-2026-0608"
+   "imaging-2026-0608",
+   "imaging-2026-0903"
   ],
   "hasErrors": false
  },
@@ -88169,6 +88216,839 @@ window.MEDKOS_CONCEPTS = {
   ],
   "hasErrors": false
  },
+ "cn.id.vivax-malaria.diagnosis": {
+  "id": "cn.id.vivax-malaria.diagnosis",
+  "title": "삼일열 말라리아 — 접경 여름 노출 + 48시간 주기 열",
+  "objective": "국내 위험지역 노출 뒤 주기적 오한·고열·발한과 혈소판감소·비장비대가 있는 환자를 삼일열 말라리아로 진단하고 쯔쯔가무시증·신증후군출혈열·렙토스피라증과 가른다",
+  "objectiveKind": "진단",
+  "condition": "삼일열 말라리아(Plasmodium vivax malaria)",
+  "topic": "Infectious Disease",
+  "seeAlso": [
+   "Hematology"
+  ],
+  "version": 1,
+  "updated": "2026-12-05",
+  "reviewStatus": "unreviewed",
+  "hash": "c2ee31c6edb23c51",
+  "summary": [
+   "결론: 위험지역 노출 뒤 48시간 주기 오한→고열→발한 + 혈소판감소·비장비대 = 삼일열 말라리아, 혈액 도말로 확진한다.",
+   "시험 단서: 5~10월, 경기·강원 북부 접경, 야간 야외활동(낚시·군복무), 딱지·발진·단백뇨 없음(P. vivax, tertian fever).",
+   "왜: 적혈구 안 무성생식이 48시간마다 끝나 동시에 터지며 사이토카인이 열을 낸다 — 터지는 날만 열이 난다.",
+   "확진은 두꺼운·얇은 혈액 도말(종 감별), 신속진단키트는 추정진단이라 음성이어도 의심되면 도말을 한다.",
+   "혈소판 수가 정상이면 말라리아 진단을 다시 의심한다 — 말라리아에는 발진이 없다."
+  ],
+  "slots": [
+   {
+    "kind": "conclusion",
+    "label": "핵심 결론",
+    "text": "위험지역 노출 뒤 48시간 주기 오한→고열→발한 + 혈소판감소·비장비대 = 삼일열 말라리아, 혈액 도말로 확진한다.",
+    "raw": "결론:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "위험지역 노출 뒤 48시간 주기 오한→고열→발한 + 혈소판감소·비장비대 = 삼일열 말라리아, 혈액 도말로 확진한다."
+      ]
+     }
+    ],
+    "html": "위험지역 노출 뒤 48시간 주기 오한→고열→발한 + 혈소판감소·비장비대 = 삼일열 말라리아, 혈액 도말로 확진한다."
+   },
+   {
+    "kind": "cue",
+    "label": "발문 단서",
+    "text": "5~10월, 경기·강원 북부 접경, 야간 야외활동(낚시·군복무), 딱지·발진·단백뇨 없음(P. vivax, tertian fever).",
+    "raw": "시험 단서:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "5~10월",
+       "경기·강원 북부 접경",
+       "야간 야외활동(낚시·군복무)",
+       "딱지·발진·단백뇨 없음(P",
+       "vivax",
+       "tertian fever)."
+      ]
+     }
+    ],
+    "html": "5~10월, 경기·강원 북부 접경, 야간 야외활동(낚시·군복무), 딱지·발진·단백뇨 없음(P. vivax, tertian fever)."
+   },
+   {
+    "kind": "why",
+    "label": "왜 이 판단인가",
+    "text": "적혈구 안 무성생식이 48시간마다 끝나 동시에 터지며 사이토카인이 열을 낸다 — 터지는 날만 열이 난다.",
+    "raw": "왜:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "적혈구 안 무성생식이 48시간마다 끝나 동시에 터지며 사이토카인이 열을 낸다 — 터지는 날만 열이 난다."
+      ]
+     }
+    ],
+    "html": "적혈구 안 무성생식이 48시간마다 끝나 동시에 터지며 사이토카인이 열을 낸다 — 터지는 날만 열이 난다."
+   },
+   {
+    "kind": "more",
+    "label": "",
+    "text": "확진은 두꺼운·얇은 혈액 도말(종 감별), 신속진단키트는 추정진단이라 음성이어도 의심되면 도말을 한다.",
+    "raw": "",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "확진은 두꺼운·얇은 혈액 도말(종 감별), 신속진단키트는 추정진단이라 음성이어도 의심되면 도말을 한다."
+      ]
+     }
+    ],
+    "html": "확진은 두꺼운·얇은 혈액 도말(종 감별), 신속진단키트는 추정진단이라 음성이어도 의심되면 도말을 한다."
+   },
+   {
+    "kind": "more",
+    "label": "",
+    "text": "혈소판 수가 정상이면 말라리아 진단을 다시 의심한다 — 말라리아에는 발진이 없다.",
+    "raw": "",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "혈소판 수가 정상이면 말라리아 진단을 다시 의심한다 — 말라리아에는 발진이 없다."
+      ]
+     }
+    ],
+    "html": "혈소판 수가 정상이면 말라리아 진단을 다시 의심한다 — 말라리아에는 발진이 없다."
+   }
+  ],
+  "issues": {
+   "none": false,
+   "ref": "",
+   "items": [
+    {
+     "id": "Z1",
+     "kind": "맥락",
+     "title": "국내발생 삼일열의 근치 기간",
+     "exam": "국내발생 말라리아는 클로로퀸 3일 + 프리마퀸 7일 또는 14일 <sup>[2 p.20]</sup>",
+     "other": "프리마퀸 동아시아 0.5 mg base/kg 1일 1회 14일, 같은 총량을 7일에 줄 수 있다 <sup>[1 231장 p.1772]</sup>",
+     "why": "같은 권고다 — 국내 지침도 2025년판 14일에서 7일 또는 14일로 바뀌었고, 읽은 범위에 국내 mg/kg 용량은 없다",
+     "onexam": "KMLE 클로로퀸 3일 + 프리마퀸 7일 또는 14일(용량은 묻지 않음) · USMLE chloroquine + primaquine 0.5 mg base/kg 14일(또는 7일)",
+     "body": ""
+    },
+    {
+     "id": "Z2",
+     "kind": "맥락",
+     "title": "프리마퀸 전 G6PD 검사",
+     "exam": "프리마퀸 투약 전 G6PD 검사를 가급적 시행하고 타페노퀸 전에는 반드시, 결핍이면 프리마퀸 0.75 mg base/kg 주 1회 8주 <sup>[2 p.75]</sup>",
+     "other": "G6PD 결핍 검사가 음성으로 확인된 뒤 프리마퀸을 주고, 경한 결핍은 주 1회 8주, 중증 결핍에는 주지 않는다 <sup>[1 231장 p.1772]</sup> <sup>[1 231장 p.1773]</sup>",
+     "why": "대조 파일에 적힌 까닭 없음",
+     "onexam": "KMLE 「가급적」 검사 · 타페노퀸 전 필수 · USMLE 검사 음성 확인 뒤 primaquine",
+     "body": ""
+    }
+   ]
+  },
+  "layer": "clinical",
+  "discipline": "",
+  "roots": [
+   "cn.micro.plasmodium-vivax.erythrocytic-cycle-hypnozoite"
+  ],
+  "rootsNone": "",
+  "rootSupports": [],
+  "outline": "h224",
+  "order": 108,
+  "series": [],
+  "examPoints": {
+   "kmle": "국내발생 말라리아는 삼일열뿐 — 확진 뒤 클로로퀸 3일 + 프리마퀸 7일 또는 14일, 프리마퀸 전 G6PD 검사는 「가급적」(타페노퀸 전에는 반드시).",
+   "usmle": "P. vivax: chloroquine(또는 ACT) + primaquine(동아시아 0.5 mg base/kg 14일 또는 같은 총량 7일), primaquine 은 G6PD 결핍 검사가 음성인 뒤에."
+  },
+  "checklists": [],
+  "sections": [
+   {
+    "title": "판단 — 왜 삼일열 말라리아가 먼저인가",
+    "deep": false,
+    "html": "<ul>\n<li><strong>노출이 맞다</strong>: 국내 토착 말라리아는 삼일열뿐이고, 위험지역에서 5~10월 새벽·야간 야외활동이 감염 위험요인이다 <sup>[2 표 1 말라리아 감염 위험요인]</sup>. 밤낚시처럼 1박이 안 되는 야간 활동도 노출로 친다 <sup>[2 감염경로 추정 및 사례 판정]</sup>.</li>\n<li><strong>열이 주기적이다</strong>: 오한→고열→발한이 정해진 간격으로 되풀이되면 삼일열·난형열(흔히 재발)을 시사한다 <sup>[1 231장 p.1763]</sup>. 다만 이 전형적 주기는 치료가 빨라 요즘은 드물다 <sup>[1 231장 p.1762]</sup> — 주기가 없다고 말라리아를 지우지 않는다.</li>\n<li><strong>다른 국내 열을 지우는 소견이 없다</strong>: 말라리아에는 발진이 없고 근육 압통도 없다 <sup>[1 231장 p.1763]</sup>. 딱지·발진, 단백뇨·크레아티닌 상승, 결막 충혈·장딴지 압통이 없으면 다른 질환 쪽이 멀어진다.</li>\n<li><strong>임상 진단으로 끝내지 않는다</strong>: 말라리아는 임상 진단이 아니다 — 위험지역 노출 뒤 열이면 두꺼운·얇은 도말을 바로 만들어 확인하고 종을 가른다 <sup>[1 231장 p.1766]</sup>.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "기전 — 48시간마다 터지는 적혈구",
+    "deep": false,
+    "html": "<p>간에서 나온 분열소체가 적혈구에 들어가 48시간마다 증식하고 <sup>[1 231장 p.1760]</sup>, 분열체가 터질 때 나온 물질이 단핵구·대식세포를 깨워 사이토카인이 열을 낸다 <sup>[1 231장 p.1762]</sup>. 감염이 고르게 맞춰지면 터지는 날에만 열이 나서 하루걸러 열발작이 온다. 삼일열 원충은 망상적혈구·어린 적혈구만 골라 원충혈증이 2 %를 넘는 일이 드물고 <sup>[1 231장 p.1760]</sup> <sup>[1 231장 p.1762]</sup>, 감염·비감염 적혈구가 비장에서 제거되어 빈혈·간접 황달·비장비대가 생긴다 <sup>[1 231장 p.1763]</sup>. 간에 남은 수면소체(hypnozoite)가 몇 달 뒤 재발을 일으킨다 <sup>[1 231장 p.1760]</sup>.</p>",
+    "issue": false
+   },
+   {
+    "title": "가르는 소견 — 국내 급성 열성 질환",
+    "deep": false,
+    "html": "<ul>\n<li>혈소판감소는 말라리아에서 흔하고, 혈소판이 정상이면 진단을 다시 의심한다 <sup>[1 231장 p.1765]</sup>.</li>\n<li>피부 점상출혈은 바이러스 출혈열·렙토스피라증의 소견이고 말라리아에서는 중증 열대열에서도 매우 드물다 <sup>[1 231장 p.1763]</sup>.</li>\n<li>잠복기는 보통 7~30일이지만 삼일열은 몇 달~몇 년 뒤에도 증상이 날 수 있다 — 지난해 노출도 묻는다 <sup>[2 표 1 말라리아 감염 위험요인]</sup>.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "선택 — 확인 검사",
+    "deep": false,
+    "html": "<ul>\n<li>확인진단은 도말에서 원충 확인 또는 유전자 검출이고, 신속진단키트는 추정진단이다 <sup>[2 진단 검사 기준]</sup>.</li>\n<li>두꺼운 도말은 원충을 모아 민감도가 높고, 얇은 도말은 종(삼일열 — 커진 적혈구, Schüffner 반점)과 원충 밀도를 본다 <sup>[1 231장 p.1760]</sup> <sup>[1 231장 p.1767]</sup>.</li>\n<li>LDH 신속키트는 저밀도 삼일열을 놓칠 수 있어 음성이어도 의심이 크면 도말을 반복한다 <sup>[1 231장 p.1769]</sup> <sup>[2 진단 검사 기준]</sup>.</li>\n<li>확진 뒤 비중증 삼일열은 클로로퀸으로 혈액 단계를 치료하고 <sup>[1 231장 p.1772]</sup>, G6PD 결핍이 아님을 확인한 뒤 프리마퀸으로 수면소체를 없앤다 <sup>[1 231장 p.1772]</sup>.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "권고와 예외",
+    "deep": false,
+    "html": "<ul>\n<li>임신부에게는 프리마퀸을 주지 않고 분만 1개월 뒤까지 클로로퀸 주 1회로 억제한 뒤 근치한다 <sup>[1 231장 p.1773]</sup>.</li>\n<li>경한 G6PD 결핍이면 프리마퀸 0.75 mg base/kg 주 1회 8주로 준다 <sup>[1 231장 p.1773]</sup>.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "시험 쟁점 — 충돌·맥락·새 근거",
+    "deep": false,
+    "html": "<ul>\n<li><strong>Z1 맥락 · 국내발생 삼일열의 근치 기간</strong> — 시험 기준: 국내발생 말라리아는 클로로퀸 3일 + 프리마퀸 7일 또는 14일 <sup>[2 p.20]</sup> / 다른 기준: 프리마퀸 동아시아 0.5 mg base/kg 1일 1회 14일, 같은 총량을 7일에 줄 수 있다 <sup>[1 231장 p.1772]</sup> / 왜 다른가: 같은 권고다 — 국내 지침도 2025년판 14일에서 7일 또는 14일로 바뀌었고, 읽은 범위에 국내 mg/kg 용량은 없다 / 시험에서는: KMLE 클로로퀸 3일 + 프리마퀸 7일 또는 14일(용량은 묻지 않음) · USMLE chloroquine + primaquine 0.5 mg base/kg 14일(또는 7일)</li>\n<li><strong>Z2 맥락 · 프리마퀸 전 G6PD 검사</strong> — 시험 기준: 프리마퀸 투약 전 G6PD 검사를 가급적 시행하고 타페노퀸 전에는 반드시, 결핍이면 프리마퀸 0.75 mg base/kg 주 1회 8주 <sup>[2 p.75]</sup> / 다른 기준: G6PD 결핍 검사가 음성으로 확인된 뒤 프리마퀸을 주고, 경한 결핍은 주 1회 8주, 중증 결핍에는 주지 않는다 <sup>[1 231장 p.1772]</sup> <sup>[1 231장 p.1773]</sup> / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 「가급적」 검사 · 타페노퀸 전 필수 · USMLE 검사 음성 확인 뒤 primaquine</li>\n</ul>",
+    "issue": true
+   }
+  ],
+  "tables": [
+   {
+    "title": "혈소판이 낮은 국내 급성 열 — 무엇이 가르나",
+    "columns": [
+     "질환",
+     "때·노출",
+     "가르는 소견"
+    ],
+    "rows": [
+     [
+      "삼일열 말라리아",
+      "5~10월 위험지역 야간 노출 <sup>[2 표 1 말라리아 감염 위험요인]</sup>",
+      "48시간 주기 열발작, 비장비대, 발진 없음 <sup>[1 231장 p.1763]</sup>"
+     ],
+     [
+      "쯔쯔가무시증",
+      "가을 야외 활동",
+      "검은 딱지 · 몸통 발진, 지속 열"
+     ],
+     [
+      "신증후군출혈열",
+      "접경 군 지역 · 들쥐",
+      "단백뇨 · 크레아티닌 상승 · 저혈압기"
+     ],
+     [
+      "렙토스피라증",
+      "홍수 뒤 물 · 논일",
+      "결막 충혈 · 장딴지 압통 · 콩팥 손상 <sup>[1 231장 p.1763]</sup>"
+     ]
+    ],
+    "note": ""
+   }
+  ],
+  "pitfalls": [
+   {
+    "contrast": "쯔쯔가무시증 vs 삼일열 말라리아 — 둘 다 국내 열·혈소판감소",
+    "point": "쯔쯔가무시증은 가을 야외 활동 뒤 검은 딱지(가피)와 몸통 반점구진 발진이 있고 열이 지속된다. 말라리아는 여름(5~10월) 접경 지역 노출, 주기적 열발작이고 발진이 없다 — 온몸 피부에 딱지·발진이 없으면 말라리아 쪽이다.",
+    "exception": "말라리아 증상은 노출 뒤 몇 달 지나 나타날 수 있어(장기 잠복 · 재발) 계절이 맞지 않아도 노출 지역이 있으면 지우지 않는다.",
+    "cites": "<sup>[1 231장 p.1763]</sup> <sup>[2 표 1 말라리아 감염 위험요인]</sup>"
+   },
+   {
+    "contrast": "신증후군출혈열 vs 삼일열 말라리아 — 접경 지역 · 혈소판감소",
+    "point": "신증후군출혈열은 열 뒤 단백뇨·크레아티닌 상승·저혈압기가 오고 열이 주기적이지 않다. 소변 단백 음성·크레아티닌 정상에 열이 하루걸러 오면 말라리아다.",
+    "exception": "",
+    "cites": "<sup>[1 231장 p.1763]</sup>"
+   },
+   {
+    "contrast": "렙토스피라증 · 장티푸스 — 열 양상으로 가른다",
+    "point": "렙토스피라증은 결막 충혈·장딴지 근육 압통·콩팥 손상이 있고, 장티푸스는 계단식으로 오르는 지속 열이다. 말라리아의 근육통은 있어도 근육 압통은 없고, 열은 발작 사이에 내려간다.",
+    "exception": "",
+    "cites": "<sup>[1 231장 p.1763]</sup>"
+   }
+  ],
+  "diagramNotes": [
+   "위험지역: 거주 · 직장 · 군복무 · 1박 이상 여행(낚시 등 야간 활동은 1박 미만도) <sup>[2 감염경로 추정 및 사례 판정]</sup>.",
+   "신속진단키트 양성 = 추정진단 — 도말 · 유전자 검사로 확인한다 <sup>[2 진단 검사 기준]</sup>.",
+   "두꺼운 도말 음성 판정 전 100~200 시야 <sup>[1 231장 p.1767]</sup>."
+  ],
+  "criteria": [
+   {
+    "id": "kr-dx",
+    "name": "말라리아 진단 검사 기준(국내)",
+    "kind": "진단 기준",
+    "population": "말라리아 의심 환자",
+    "statement": "확인진단 = 혈액 도말에서 원충 확인 또는 특이 유전자 검출(PCR · LAMP), 추정진단 = 특이 항원 검출(신속진단키트) [[kr-kdca-malaria-2026: 진단 검사 기준]]",
+    "exceptions": "키트 양성이면 반드시 확인검사, 음성이어도 임상적으로 강하게 의심되면 확인검사를 한다 [[kr-kdca-malaria-2026: 진단 검사 기준]]",
+    "source": "kr-kdca-malaria-2026",
+    "basis": "current",
+    "exams": [
+     "kmle"
+    ]
+   },
+   {
+    "id": "smear",
+    "name": "혈액 도말 읽기",
+    "kind": "검사 기준",
+    "population": "말라리아 의심 환자",
+    "statement": "두꺼운 도말은 원충을 40~100배 모아 민감도를 높이고 음성 판정 전 100~200 시야를 본다. 얇은 도말은 종을 가르고 원충 밀도를 적혈구 1,000개당으로 센다 [[harrison-22: 231장 p.1766]] [[harrison-22: 231장 p.1767]]",
+    "exceptions": "삼일열은 커진 감염 적혈구가 도말 끝에 몰려 얇은 도말에서 고르게 보이지 않을 수 있다 [[harrison-22: 231장 p.1769]]",
+    "source": "harrison-22",
+    "basis": "current",
+    "exams": [
+     "kmle",
+     "usmle"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "harrison-22",
+    "org": "McGraw Hill",
+    "title": "Harrison's Principles of Internal Medicine, 22nd ed. — Chapter 231: Malaria",
+    "kind": "textbook",
+    "citation": "Harrison's Principles of Internal Medicine, 22e. 231장 p.1760, 1762–1763, 1765–1767, 1769, 1772–1773",
+    "checked": "드라이브 22판 장별 문서 H22_231 본문 대조 — 표 231-1: 삼일열 적혈구 주기 48 h · 망상적혈구 선호 · 커진 적혈구와 Schüffner 반점 · 재발 있음, 수면소체가 재발 원인(p.1760) · 삼일열·난형열은 어린 적혈구를 선호해 원충혈증 2 % 넘는 일 드묾, 정기적 열 양상(tertian = 2일마다)은 요즘 드묾(p.1762) · 비특이 초기 증상, 정기적 열발작은 삼일열·난형열(흔히 재발)을 시사, 근육 압통 없음(렙토스피라증·발진티푸스와 다름), 경한 빈혈·비장 촉지·황달 가능, 말라리아에는 발진이 없다, 혈소판감소는 흔하다(p.1763) · 경한 혈소판감소가 흔하고 정상 혈소판은 진단을 의심케 한다(p.1765) · 위험지역 열이면 두꺼운·얇은 도말을 즉시, 말라리아는 임상 진단이 아니다, Giemsa pH 7.2(p.1766) · 두꺼운 도말 40~100배 농축 · 음성 판정 전 100~200 시야 · 신속진단검사(PfHRP2·LDH, pan/vivax 띠)(p.1767) · 표 231-5: 얇은 도말은 삼일열 커진 적혈구가 끝에 몰림 · LDH 키트는 저밀도 삼일열을 놓칠 수 있음(p.1769) · 비중증 삼일열 ACT 또는 클로로퀸 25 mg base/kg(p.1772) · 프리마퀸 동아시아 0.5 mg base/kg 14일 또는 같은 총량 7일, G6PD 음성 확인 뒤, 경한 결핍은 0.75 mg/kg 주 1회 8주, 임신부 금기(p.1772–1773)",
+    "doi": "",
+    "pmid": "",
+    "verified": "text",
+    "year": "2025",
+    "checkedAt": "2026-12-05",
+    "url": ""
+   },
+   {
+    "id": "kr-kdca-malaria-2026",
+    "org": "질병관리청 (KDCA)",
+    "title": "2026년도 말라리아 관리지침",
+    "kind": "guideline",
+    "citation": "2026년도 말라리아 관리지침(질병관리청)",
+    "checked": "드라이브 KDCA_malaria_management_2026.pdf 본문을 이 실행에서 읽음(커넥터 글자 추출본이라 인쇄쪽을 가릴 수 없어 표·절 이름으로 인용) — 표 1 말라리아 감염 위험요인: 잠복기 일반적으로 7~30일, 삼일열·난형열은 수면소체로 몇 달~몇 년 뒤 증상, 유행시기 5~10월 새벽·야간 야외활동 · 감염경로 추정 및 사례 판정: 낚시 등 야간 여행은 1박 미만도 잠복기 내 국내여행 · 진단 검사 기준: 확인진단 = 도말 원충 확인 또는 유전자 검출, 추정진단 = 신속진단키트 항원, 키트 양성은 확인검사, 음성이어도 강하게 의심되면 확인검사 · 질환 개요: 삼일열 48시간 주기 열발작(오한→고열→발한), 국내 토착형은 삼일열만. 클로로퀸 3일 + 프리마퀸 7·14일(p.20)과 권고 5-3·5-4(p.75)는 kr_vs_harrison 대조 파일의 원문 대조에서 옮김",
+    "doi": "",
+    "pmid": "",
+    "verified": "text",
+    "year": "2026",
+    "checkedAt": "2026-12-05",
+    "url": "https://kdca.go.kr"
+   }
+  ],
+  "checks": [
+   {
+    "q": "삼일열 말라리아의 열발작 주기는?",
+    "a": "48시간(하루걸러).",
+    "d": [
+     "24시간(매일)",
+     "72시간(이틀걸러)",
+     "주기 없이 지속"
+    ]
+   },
+   {
+    "q": "국내 말라리아 확인진단 검사는?",
+    "a": "혈액 도말에서 원충 확인(또는 PCR 등 유전자 검출).",
+    "d": [
+     "신속진단키트 항원 양성",
+     "간접면역형광 항체 4배 상승",
+     "혈액 배양 양성"
+    ]
+   },
+   {
+    "q": "삼일열이 몇 달 뒤 다시 열을 내는 원인은?",
+    "a": "간 안에 잠자는 수면소체(hypnozoite).",
+    "d": [
+     "비장에 숨은 생식모체",
+     "골수에 남은 분열체",
+     "약제 내성 원충의 재감염"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": "cn.id.vivax-malaria.diagnosis#v1",
+    "context": "같은 국내 열성 질환 감별 뼈대, 계절 · 딱지 · 열 양상만 바꾼 변형",
+    "stem": "58세 여자가 엿새 동안 열이 나고 머리가 아프다며 11월 초에 왔다. 열은 하루 종일 38~39 ℃로 계속되고 내려가지 않는다. 10월 말 경기도 야산에서 사흘 동안 밤을 주웠다. 해외여행을 한 적은 없다. 기침·설사·소변 이상은 없다. 혈압 116/70 mmHg, 맥박 98회/분, 호흡 18회/분, 체온 39.0 ℃. 결막 충혈은 없고 장딴지 압통도 없다. 왼쪽 사타구니에 지름 6 mm 의 검은 딱지가 있고 그 둘레가 붉으며, 몸통에 붉은 반점구진 발진이 퍼져 있다. 비장은 만져지지 않는다. 혈색소 13.0 g/dL, 백혈구 5,200/μL, 혈소판 98,000/μL, AST/ALT 86/74 U/L, 크레아티닌 0.8 mg/dL, 소변 단백 음성이다. 가장 가능성이 높은 진단은?",
+    "options": [
+     "쯔쯔가무시증",
+     "신증후군출혈열",
+     "렙토스피라증",
+     "삼일열 말라리아",
+     "장티푸스"
+    ],
+    "answer": 1,
+    "explanation": "가을 야산 활동 뒤 검은 딱지(가피)와 몸통 발진, 주기 없이 지속되는 열은 쯔쯔가무시증이다. 말라리아는 발진이 없고 열이 하루걸러 발작처럼 오르내리며, 단백뇨·크레아티닌이 정상이라 신증후군출혈열, 결막 충혈·장딴지 압통이 없어 렙토스피라증도 멀다.",
+    "of": "kmle-2026-2091",
+    "changed": "8월 밤낚시·딱지 없음 → 10월 말 밤 줍기 뒤 사타구니의 검은 딱지와 몸통 반점구진 발진, 열이 지속됨 ⇒ 정답이 삼일열 말라리아에서 쯔쯔가무시증으로",
+    "flip": true
+   },
+   {
+    "id": "cn.id.vivax-malaria.diagnosis#v2",
+    "context": "겉모습만 바꾼 변형",
+    "stem": "21세 남자 병사가 나흘 전부터 열이 오르내린다며 7월에 군 병원에 왔다. 강원 북부 접경 지역 부대에서 한 달째 야간 경계 근무를 서고 있다. 첫날과 셋째 날 오후에 이가 부딪칠 만큼 떨리다가 열이 40 ℃까지 오르고, 몇 시간 뒤 옷이 젖도록 땀을 흘리며 열이 내렸다. 둘째 날과 넷째 날에는 열이 없었다. 해외에 나간 적은 없다. 혈압 120/74 mmHg, 맥박 92회/분, 호흡 16회/분, 체온 37.2 ℃. 피부에 딱지나 발진은 없고 결막 충혈·장딴지 압통도 없다. 왼쪽 갈비뼈 아래에서 비장 끝이 만져진다. 혈색소 12.8 g/dL, 백혈구 3,900/μL, 혈소판 71,000/μL, 총빌리루빈 1.5 mg/dL, 크레아티닌 0.8 mg/dL, 소변 단백 음성이다. 가장 가능성이 높은 진단은?",
+    "options": [
+     "신증후군출혈열",
+     "삼일열 말라리아",
+     "쯔쯔가무시증",
+     "장티푸스",
+     "렙토스피라증"
+    ],
+    "answer": 2,
+    "explanation": "나이 · 직업 · 지역 · 노출 방식이 바뀌었지만 결정 단서는 같다 — 여름 접경 지역 야간 노출, 하루걸러 오는 오한-고열-발한, 비장비대 · 혈소판감소 · 경한 빈혈, 딱지 · 발진 · 단백뇨 없음. 삼일열 말라리아이고 혈액 도말로 확인한다.",
+    "of": "kmle-2026-2091",
+    "changed": "34세 밤낚시 남자 → 강원 북부 접경 부대에서 7월에 야간 경계 근무를 선 21세 병사, 소견 제시 순서와 검사 표기를 바꿈 ⇒ 하루걸러 오는 오한-고열-발한 · 비장비대 · 혈소판감소 · 딱지·발진·단백뇨 없음이라는 결정 단서는 같아 답은 그대로 삼일열 말라리아",
+    "flip": false
+   }
+  ],
+  "figures": [],
+  "diagramTitle": "위험지역 노출 뒤 열 — 말라리아를 확인하는 길",
+  "geo": {
+   "title": "위험지역 노출 뒤 열 — 말라리아를 확인하는 길",
+   "w": 680.0,
+   "h": 504.0,
+   "nodes": [
+    {
+     "id": "start",
+     "kind": "start",
+     "kindLabel": "시작",
+     "lines": [
+      "급성 열 + 위험지역 노출"
+     ],
+     "w": 196,
+     "h": 47,
+     "x": 129.0,
+     "y": 16.0
+    },
+    {
+     "id": "info",
+     "kind": "info",
+     "kindLabel": "추가 정보 필요",
+     "lines": [
+      "피부 딱지·발진, 소변 단백,",
+      "크레아티닌 확인"
+     ],
+     "w": 196,
+     "h": 64,
+     "x": 129.0,
+     "y": 85.0
+    },
+    {
+     "id": "skin",
+     "kind": "decision",
+     "kindLabel": "판단",
+     "lines": [
+      "검은 딱지·발진이 있나?"
+     ],
+     "w": 196,
+     "h": 47,
+     "x": 129.0,
+     "y": 171.0
+    },
+    {
+     "id": "scrub",
+     "kind": "end",
+     "kindLabel": "결론",
+     "lines": [
+      "쯔쯔가무시증 쪽"
+     ],
+     "w": 196,
+     "h": 47,
+     "x": 16.0,
+     "y": 261.0
+    },
+    {
+     "id": "kidney",
+     "kind": "decision",
+     "kindLabel": "판단",
+     "lines": [
+      "단백뇨·크레아티닌 상승?"
+     ],
+     "w": 196,
+     "h": 47,
+     "x": 242.0,
+     "y": 261.0
+    },
+    {
+     "id": "hfrs",
+     "kind": "end",
+     "kindLabel": "결론",
+     "lines": [
+      "신증후군출혈열 쪽"
+     ],
+     "w": 196,
+     "h": 47,
+     "x": 129.0,
+     "y": 351.0
+    },
+    {
+     "id": "smear",
+     "kind": "decision",
+     "kindLabel": "판단",
+     "lines": [
+      "두꺼운·얇은 도말에 원충?"
+     ],
+     "w": 196,
+     "h": 47,
+     "x": 355.0,
+     "y": 351.0
+    },
+    {
+     "id": "vivax",
+     "kind": "end",
+     "kindLabel": "결론",
+     "lines": [
+      "삼일열 말라리아 — 종 감별"
+     ],
+     "w": 196,
+     "h": 47,
+     "x": 242.0,
+     "y": 441.0
+    },
+    {
+     "id": "repeat",
+     "kind": "alert",
+     "kindLabel": "위험·이 도식 범위 밖",
+     "lines": [
+      "의심 계속되면 도말·PCR 반복"
+     ],
+     "w": 196,
+     "h": 47,
+     "x": 468.0,
+     "y": 441.0
+    }
+   ],
+   "edges": [
+    {
+     "from": "start",
+     "to": "info",
+     "points": [
+      [
+       227.0,
+       63.0
+      ],
+      [
+       227.0,
+       85.0
+      ]
+     ],
+     "label": null
+    },
+    {
+     "from": "info",
+     "to": "skin",
+     "points": [
+      [
+       227.0,
+       149.0
+      ],
+      [
+       227.0,
+       171.0
+      ]
+     ],
+     "label": null
+    },
+    {
+     "from": "skin",
+     "to": "scrub",
+     "points": [
+      [
+       194.3,
+       218.0
+      ],
+      [
+       194.3,
+       247.0
+      ],
+      [
+       114.0,
+       247.0
+      ],
+      [
+       114.0,
+       261.0
+      ]
+     ],
+     "label": {
+      "lines": [
+       "있음"
+      ],
+      "w": 30.0,
+      "h": 17,
+      "x": 179.3,
+      "y": 222.0
+     }
+    },
+    {
+     "from": "skin",
+     "to": "kidney",
+     "points": [
+      [
+       259.7,
+       218.0
+      ],
+      [
+       259.7,
+       247.0
+      ],
+      [
+       340.0,
+       247.0
+      ],
+      [
+       340.0,
+       261.0
+      ]
+     ],
+     "label": {
+      "lines": [
+       "없음"
+      ],
+      "w": 30.0,
+      "h": 17,
+      "x": 244.7,
+      "y": 222.0
+     }
+    },
+    {
+     "from": "kidney",
+     "to": "hfrs",
+     "points": [
+      [
+       307.3,
+       308.0
+      ],
+      [
+       307.3,
+       337.0
+      ],
+      [
+       227.0,
+       337.0
+      ],
+      [
+       227.0,
+       351.0
+      ]
+     ],
+     "label": {
+      "lines": [
+       "있음"
+      ],
+      "w": 30.0,
+      "h": 17,
+      "x": 292.3,
+      "y": 312.0
+     }
+    },
+    {
+     "from": "kidney",
+     "to": "smear",
+     "points": [
+      [
+       372.7,
+       308.0
+      ],
+      [
+       372.7,
+       337.0
+      ],
+      [
+       453.0,
+       337.0
+      ],
+      [
+       453.0,
+       351.0
+      ]
+     ],
+     "label": {
+      "lines": [
+       "없음"
+      ],
+      "w": 30.0,
+      "h": 17,
+      "x": 357.7,
+      "y": 312.0
+     }
+    },
+    {
+     "from": "smear",
+     "to": "vivax",
+     "points": [
+      [
+       420.3,
+       398.0
+      ],
+      [
+       420.3,
+       427.0
+      ],
+      [
+       340.0,
+       427.0
+      ],
+      [
+       340.0,
+       441.0
+      ]
+     ],
+     "label": {
+      "lines": [
+       "있음"
+      ],
+      "w": 30.0,
+      "h": 17,
+      "x": 405.3,
+      "y": 402.0
+     }
+    },
+    {
+     "from": "smear",
+     "to": "repeat",
+     "points": [
+      [
+       485.7,
+       398.0
+      ],
+      [
+       485.7,
+       427.0
+      ],
+      [
+       566.0,
+       427.0
+      ],
+      [
+       566.0,
+       441.0
+      ]
+     ],
+     "label": {
+      "lines": [
+       "없음"
+      ],
+      "w": 30.0,
+      "h": 17,
+      "x": 470.7,
+      "y": 402.0
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "id": "start",
+    "num": 1,
+    "kind": "시작",
+    "marker": "시작",
+    "text": "급성 열 + 위험지역 노출",
+    "note": "",
+    "branches": [
+     {
+      "label": "다음",
+      "to": 2,
+      "toText": "피부 딱지·발진, 소변 단백, 크레아티닌 확인"
+     }
+    ]
+   },
+   {
+    "id": "info",
+    "num": 2,
+    "kind": "추가 정보 필요",
+    "marker": "추가 정보 필요",
+    "text": "피부 딱지·발진, 소변 단백, 크레아티닌 확인",
+    "note": "",
+    "branches": [
+     {
+      "label": "다음",
+      "to": 3,
+      "toText": "검은 딱지·발진이 있나?"
+     }
+    ]
+   },
+   {
+    "id": "skin",
+    "num": 3,
+    "kind": "판단",
+    "marker": "판단",
+    "text": "검은 딱지·발진이 있나?",
+    "note": "",
+    "branches": [
+     {
+      "label": "있음",
+      "to": 4,
+      "toText": "쯔쯔가무시증 쪽"
+     },
+     {
+      "label": "없음",
+      "to": 5,
+      "toText": "단백뇨·크레아티닌 상승?"
+     }
+    ]
+   },
+   {
+    "id": "scrub",
+    "num": 4,
+    "kind": "결론",
+    "marker": "결론",
+    "text": "쯔쯔가무시증 쪽",
+    "note": "",
+    "branches": []
+   },
+   {
+    "id": "kidney",
+    "num": 5,
+    "kind": "판단",
+    "marker": "판단",
+    "text": "단백뇨·크레아티닌 상승?",
+    "note": "",
+    "branches": [
+     {
+      "label": "있음",
+      "to": 6,
+      "toText": "신증후군출혈열 쪽"
+     },
+     {
+      "label": "없음",
+      "to": 7,
+      "toText": "두꺼운·얇은 도말에 원충?"
+     }
+    ]
+   },
+   {
+    "id": "hfrs",
+    "num": 6,
+    "kind": "결론",
+    "marker": "결론",
+    "text": "신증후군출혈열 쪽",
+    "note": "",
+    "branches": []
+   },
+   {
+    "id": "smear",
+    "num": 7,
+    "kind": "판단",
+    "marker": "판단",
+    "text": "두꺼운·얇은 도말에 원충?",
+    "note": "",
+    "branches": [
+     {
+      "label": "있음",
+      "to": 8,
+      "toText": "삼일열 말라리아 — 종 감별"
+     },
+     {
+      "label": "없음",
+      "to": 9,
+      "toText": "의심 계속되면 도말·PCR 반복"
+     }
+    ]
+   },
+   {
+    "id": "vivax",
+    "num": 8,
+    "kind": "결론",
+    "marker": "결론",
+    "text": "삼일열 말라리아 — 종 감별",
+    "note": "",
+    "branches": []
+   },
+   {
+    "id": "repeat",
+    "num": 9,
+    "kind": "위험·이 도식 범위 밖",
+    "marker": "위험·이 도식 범위 밖",
+    "text": "의심 계속되면 도말·PCR 반복",
+    "note": "",
+    "branches": []
+   }
+  ],
+  "questions": [
+   "kmle-2026-2091"
+  ],
+  "hasErrors": false
+ },
  "cn.micro.cryptococcus-capsule.polysaccharide-antigen": {
   "id": "cn.micro.cryptococcus-capsule.polysaccharide-antigen",
   "title": "크립토코쿠스 피막 — 숨기는 다당류가 진단 항원이 된다",
@@ -88627,6 +89507,266 @@ window.MEDKOS_CONCEPTS = {
     "explanation": "Nocardia has mycolic acids in its cell wall, but they are shorter (45–65 carbons) than those of mycobacteria, so the organism holds the dye only when a weak acid is used for decolorization (weakly acid-fast). Mycobacteria resist strong acid-alcohol; Actinomyces has peptidoglycan without mycolic acids and is not acid-fast; a capsule, LPS outer membrane, or absent cell wall does not produce acid-fastness.",
     "of": "",
     "changed": "핵심 변형 — 약산 탈색에서만 붉게 남는 염색 결과의 세포벽 기전을 묻는다",
+    "flip": false
+   }
+  ],
+  "figures": [],
+  "diagramTitle": "",
+  "geo": null,
+  "steps": [],
+  "questions": [],
+  "hasErrors": false
+ },
+ "cn.micro.plasmodium-vivax.erythrocytic-cycle-hypnozoite": {
+  "id": "cn.micro.plasmodium-vivax.erythrocytic-cycle-hypnozoite",
+  "title": "삼일열 원충 — 48시간 적혈구 주기와 간의 수면소체",
+  "objective": "삼일열 원충의 간 단계 · 48시간 적혈구 주기 · 수면소체를 설명해 하루걸러 오는 열발작, 낮은 원충혈증, 몇 달 뒤 재발과 프리마퀸이 필요한 이유를 가른다",
+  "objectiveKind": "기전",
+  "condition": "삼일열 원충의 생활사(Plasmodium vivax life cycle)",
+  "topic": "Microbiology",
+  "seeAlso": [
+   "Infectious Disease",
+   "Hematology"
+  ],
+  "version": 1,
+  "updated": "2026-12-05",
+  "reviewStatus": "unreviewed",
+  "hash": "0f58bf0ad4ac96e3",
+  "summary": [
+   "결론: 삼일열 원충은 적혈구 안에서 48시간마다 터지고, 간에 수면소체를 남긴다 — 하루걸러 열, 몇 달 뒤 재발.",
+   "시험 단서: 하루걸러 오한-고열-발한, 커진 감염 적혈구 · Schüffner 반점, 치료 뒤 몇 달 만의 재발(hypnozoite, tertian fever).",
+   "왜: 분열체가 동시에 터질 때 나온 물질이 단핵구 · 대식세포를 깨워 사이토카인 열을 내고, 수면소체는 혈액 단계 약이 닿지 않는다.",
+   "망상적혈구만 골라 들어가 원충혈증이 2 %를 넘는 일이 드물다 — 열대열과 다르다."
+  ],
+  "slots": [
+   {
+    "kind": "conclusion",
+    "label": "핵심 결론",
+    "text": "삼일열 원충은 적혈구 안에서 48시간마다 터지고, 간에 수면소체를 남긴다 — 하루걸러 열, 몇 달 뒤 재발.",
+    "raw": "결론:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "삼일열 원충은 적혈구 안에서 48시간마다 터지고, 간에 수면소체를 남긴다 — 하루걸러 열, 몇 달 뒤 재발."
+      ]
+     }
+    ],
+    "html": "삼일열 원충은 적혈구 안에서 48시간마다 터지고, 간에 수면소체를 남긴다 — 하루걸러 열, 몇 달 뒤 재발."
+   },
+   {
+    "kind": "cue",
+    "label": "발문 단서",
+    "text": "하루걸러 오한-고열-발한, 커진 감염 적혈구 · Schüffner 반점, 치료 뒤 몇 달 만의 재발(hypnozoite, tertian fever).",
+    "raw": "시험 단서:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "하루걸러 오한-고열-발한",
+       "커진 감염 적혈구 · Schüffner 반점",
+       "치료 뒤 몇 달 만의 재발(hypnozoite, tertian fever)."
+      ]
+     }
+    ],
+    "html": "하루걸러 오한-고열-발한, 커진 감염 적혈구 · Schüffner 반점, 치료 뒤 몇 달 만의 재발(hypnozoite, tertian fever)."
+   },
+   {
+    "kind": "why",
+    "label": "왜 이 판단인가",
+    "text": "분열체가 동시에 터질 때 나온 물질이 단핵구 · 대식세포를 깨워 사이토카인 열을 내고, 수면소체는 혈액 단계 약이 닿지 않는다.",
+    "raw": "왜:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "분열체가 동시에 터질 때 나온 물질이 단핵구 · 대식세포를 깨워 사이토카인 열을 내고, 수면소체는 혈액 단계 약이 닿지 않는다."
+      ]
+     }
+    ],
+    "html": "분열체가 동시에 터질 때 나온 물질이 단핵구 · 대식세포를 깨워 사이토카인 열을 내고, 수면소체는 혈액 단계 약이 닿지 않는다."
+   },
+   {
+    "kind": "more",
+    "label": "",
+    "text": "망상적혈구만 골라 들어가 원충혈증이 2 %를 넘는 일이 드물다 — 열대열과 다르다.",
+    "raw": "",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "망상적혈구만 골라 들어가 원충혈증이 2 %를 넘는 일이 드물다 — 열대열과 다르다."
+      ]
+     }
+    ],
+    "html": "망상적혈구만 골라 들어가 원충혈증이 2 %를 넘는 일이 드물다 — 열대열과 다르다."
+   }
+  ],
+  "issues": {
+   "none": true,
+   "ref": "대조: 해리슨 22판 231장 p.1760 · 1762 · 1772",
+   "items": []
+  },
+  "layer": "basic",
+  "discipline": "microbiology",
+  "roots": [],
+  "rootsNone": "",
+  "rootSupports": [
+   "cn.id.vivax-malaria.diagnosis"
+  ],
+  "outline": "micro.parasite",
+  "order": 4,
+  "series": [],
+  "examPoints": {},
+  "checklists": [],
+  "sections": [
+   {
+    "title": "정상 — 모기에서 간, 간에서 적혈구로",
+    "deep": false,
+    "html": "<p>감염된 얼룩날개모기가 문 뒤 원충은 간세포에서 분열해 분열소체(merozoite)를 혈액으로 내보내고, 분열소체가 적혈구에 들어가 영양형이 되어 48시간마다 6~20배 늘어난다 <sup>[1 231장 p.1760]</sup>. 원충이 혈액 1 μL 에 약 50개가 되면 증상이 시작된다 <sup>[1 231장 p.1760]</sup>. 삼일열의 간 단계는 약 8일이고 감염 적혈구는 커지며 Schüffner 반점이 보인다 <sup>[1 231장 p.1760]</sup>.</p>",
+    "issue": false
+   },
+   {
+    "title": "고장 — 터지는 적혈구와 잠드는 간 단계",
+    "deep": false,
+    "html": "<ul>\n<li>분열체가 터질 때 나온 물질이 단핵구 · 대식세포를 활성화해 염증성 사이토카인이 열을 낸다 <sup>[1 231장 p.1762]</sup>.</li>\n<li>40 ℃ 이상의 열은 성숙한 원충을 손상시켜 치료하지 않으면 주기가 더 맞춰지고, 정기적 열발작이 생긴다 <sup>[1 231장 p.1762]</sup>.</li>\n<li>삼일열 · 난형열은 간 단계의 일부가 분열하지 않고 2주~1년 넘게 잠드는 수면소체(hypnozoite)가 되어 재발을 일으킨다 <sup>[1 231장 p.1760]</sup>.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "소견으로 — 하루걸러 열, 낮은 원충혈증, 재발",
+    "deep": false,
+    "html": "<ul>\n<li>터지는 날에만 열이 나서 오한 → 고열 → 발한이 하루걸러 온다 <sup>[1 231장 p.1762]</sup>.</li>\n<li>망상적혈구 · 어린 적혈구만 고르므로 원충혈증이 2 %를 넘는 일이 드물다 <sup>[1 231장 p.1762]</sup>.</li>\n<li>비장이 감염 적혈구를 걸러 내 빈혈 · 비장비대가 오고, 혈액 단계를 치료해도 간에 남은 수면소체가 몇 달 뒤 재발을 일으킨다 <sup>[1 231장 p.1760]</sup> <sup>[1 231장 p.1762]</sup>.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "임상 판단으로 — 생활사가 치료를 정한다",
+    "deep": false,
+    "html": "<ul>\n<li>혈액 단계를 없애는 클로로퀸만으로는 재발을 막지 못한다 — 수면소체를 없애는 근치는 G6PD 결핍 검사가 음성인 뒤 프리마퀸으로 한다 <sup>[1 231장 p.1772]</sup>.</li>\n<li>진단 판단(노출 · 열 양상 · 도말)은 임상 정리본 「삼일열 말라리아 — 접경 여름 노출 + 48시간 주기 열」 에 둔다.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "시험 쟁점 — 충돌·맥락·새 근거",
+    "deep": false,
+    "html": "<ul>\n<li>해당 없음(대조: 해리슨 22판 231장 p.1760 · 1762 · 1772)</li>\n</ul>",
+    "issue": true
+   }
+  ],
+  "tables": [
+   {
+    "title": "사람 말라리아 원충 — 무엇이 다른가",
+    "columns": [
+     "원충",
+     "적혈구 주기 · 선호",
+     "재발"
+    ],
+    "rows": [
+     [
+      "삼일열(P. vivax)",
+      "48 h · 망상적혈구와 2주 이내 적혈구 <sup>[1 231장 p.1760]</sup>",
+      "있음(수면소체) <sup>[1 231장 p.1760]</sup>"
+     ],
+     [
+      "난형열(P. ovale)",
+      "50 h · 망상적혈구 <sup>[1 231장 p.1760]</sup>",
+      "있음 <sup>[1 231장 p.1760]</sup>"
+     ],
+     [
+      "열대열(P. falciparum)",
+      "48 h · 모든 나이 <sup>[1 231장 p.1760]</sup>",
+      "없음 <sup>[1 231장 p.1760]</sup>"
+     ],
+     [
+      "사일열(P. malariae)",
+      "72 h · 늙은 적혈구 <sup>[1 231장 p.1760]</sup>",
+      "없음 <sup>[1 231장 p.1760]</sup>"
+     ]
+    ],
+    "note": ""
+   }
+  ],
+  "pitfalls": [
+   {
+    "contrast": "혈액 도말이 음전 = 완치?",
+    "point": "혈액 단계 약(클로로퀸)은 간의 수면소체를 없애지 못한다 — 수면소체가 2주~1년 넘게 잠들었다가 재발을 일으키므로 근치에는 프리마퀸이 따로 필요하다 <sup>[1 231장 p.1760]</sup> <sup>[1 231장 p.1772]</sup>.",
+    "exception": "",
+    "cites": ""
+   },
+   {
+    "contrast": "열대열 vs 삼일열 — 원충혈증의 높이",
+    "point": "열대열은 모든 나이의 적혈구에 들어가 원충 밀도가 매우 높아질 수 있고, 삼일열 · 난형열은 어린 적혈구만 골라 2 %를 넘는 일이 드물다 <sup>[1 231장 p.1762]</sup>.",
+    "exception": "",
+    "cites": ""
+   },
+   {
+    "contrast": "주기가 없으면 말라리아가 아니다?",
+    "point": "정기적 열 양상(삼일열 = 2일마다)은 치료가 빨라 요즘 드물다 — 주기는 있으면 단서, 없다고 지우지 않는다 <sup>[1 231장 p.1762]</sup>.",
+    "exception": "",
+    "cites": ""
+   }
+  ],
+  "diagramNotes": [],
+  "criteria": [],
+  "sources": [
+   {
+    "id": "harrison-22",
+    "org": "McGraw Hill",
+    "title": "Harrison's Principles of Internal Medicine, 22nd ed. — Chapter 231: Malaria",
+    "kind": "textbook",
+    "citation": "Harrison's Principles of Internal Medicine, 22e. 231장 p.1760, 1762, 1772",
+    "checked": "드라이브 22판 장별 문서 H22_231 본문 대조 — 간 단계 뒤 분열소체가 적혈구에 들어가 48 h 마다 6~20배 증식, 원충 약 50/μL 에서 증상 시작, 삼일열·난형열의 일부 간 단계는 2주~1년 넘게 잠드는 수면소체가 되어 재발을 일으킴, 표 231-1(간 단계 기간 · 적혈구 주기 48/48/50/72/24 h · 적혈구 선호 · 형태 · 재발 유무)(p.1760) · 삼일열·난형열은 어린 적혈구를 선호해 원충혈증 2 % 넘는 일이 드묾, 열대열은 모든 나이에 침입, 분열체가 터질 때 나온 물질이 단핵구·대식세포를 깨워 사이토카인으로 열, 40 ℃ 이상 열이 주기를 동기화해 정기적 열발작(tertian = 2일마다)이 생기나 요즘은 드묾(p.1762) · 수면소체를 없애는 근치에 프리마퀸(G6PD 음성 뒤)(p.1772). 미생물학 전공 교과서는 등록되어 있지 않아(textbook_check: unavailable) 해리슨으로 대조",
+    "doi": "",
+    "pmid": "",
+    "verified": "text",
+    "year": "2025",
+    "checkedAt": "2026-12-05",
+    "url": ""
+   }
+  ],
+  "checks": [
+   {
+    "q": "삼일열 원충의 적혈구 안 무성생식 주기는?",
+    "a": "약 48시간.",
+    "d": [
+     "약 24시간",
+     "약 72시간",
+     "약 50시간"
+    ]
+   },
+   {
+    "q": "삼일열의 재발을 일으키는 형태와 자리는?",
+    "a": "간세포 안의 수면소체(hypnozoite).",
+    "d": [
+     "비장 대식세포 안의 분열소체",
+     "골수 적혈모구 안의 영양형",
+     "혈액의 생식모체"
+    ]
+   },
+   {
+    "q": "삼일열 원충혈증이 2 %를 넘는 일이 드문 이유는?",
+    "a": "망상적혈구 · 어린 적혈구만 골라 들어가서.",
+    "d": [
+     "간 단계가 길어서",
+     "비장이 모두 걸러 내서",
+     "분열소체를 적게 내서"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": "cn.micro.plasmodium-vivax.erythrocytic-cycle-hypnozoite#v1",
+    "context": "클로로퀸만 받은 뒤 몇 달 만에 같은 열발작이 다시 온 환자",
+    "stem": "A 24-year-old man comes to the physician because of recurrent fever. Seven months ago, while serving near the northern border of South Korea, he had paroxysms of chills, high fever, and drenching sweats every other day; a thin blood smear showed enlarged red cells containing amoeboid trophozoites with fine red stippling, and he was treated with chloroquine alone, after which the smear became negative. He has not left his current city since then. For the past 5 days he has again had chills and fever every 48 hours. His spleen is palpable and his platelet count is 82,000/mm3. A blood smear shows the same organism. Which of the following best explains this episode?",
+    "options": [
+     "Activation of dormant parasite forms in hepatocytes",
+     "Chloroquine-resistant parasites persisting in red cells",
+     "Gametocytes remaining in the peripheral blood",
+     "Merozoites sequestered in the splenic red pulp",
+     "Reinfection from a new mosquito bite"
+    ],
+    "answer": 1,
+    "explanation": "P. vivax leaves dormant liver forms (hypnozoites) that can stay inert for weeks to more than a year and then cause relapse. Chloroquine clears only the blood stage, so radical cure requires primaquine after G6PD testing. Gametocytes do not cause fever paroxysms, and reinfection is unlikely without new exposure in a transmission season.",
+    "of": "",
+    "changed": "핵심 변형 — 치료 뒤 재발의 원인인 수면소체를 묻는다",
     "flip": false
    }
   ],
@@ -180845,6 +181985,265 @@ window.MEDKOS_CONCEPTS = {
     "explanation": "압력 과부하로 늘어난 우심실에 용적을 더하면 벽 긴장과 우심실 허혈이 커지고, 같은 심막 안에서 중격이 좌심실 쪽으로 더 밀려 좌심실 이완기 충만이 줄어 박출량과 혈압이 떨어진다. 그래서 폐색전증 쇼크의 수액은 약 500 mL 로 제한하고 노르에피네프린으로 체혈압을 올린다.",
     "of": "",
     "changed": "기전 확인 문항 — 우심실 압력 과부하에서 좌심실 충만이 줄어드는 고리를 묻는다",
+    "flip": false
+   }
+  ],
+  "figures": [],
+  "diagramTitle": "",
+  "geo": null,
+  "steps": [],
+  "questions": [],
+  "hasErrors": false
+ },
+ "cn.physio.sinoatrial-node.autonomic-rate-control": {
+  "id": "cn.physio.sinoatrial-node.autonomic-rate-control",
+  "title": "동결절 자동능 — 미주신경이 평소 속도를 늦춘다",
+  "objective": "동결절 세포의 4기 자발 탈분극과 자율신경 조절을 설명해, 쉴 때 부교감 우세 · 내재 심박수 · 호흡에 따른 심박 변동과 단련된 사람의 서맥이 정상인 이유를 가른다",
+  "objectiveKind": "기전",
+  "condition": "동결절 자동능과 자율신경 조절(sinoatrial node automaticity, autonomic control)",
+  "topic": "Physiology",
+  "seeAlso": [
+   "Cardiology"
+  ],
+  "version": 1,
+  "updated": "2026-12-05",
+  "reviewStatus": "unreviewed",
+  "hash": "e3fffba02091bd34",
+  "summary": [
+   "결론: 동결절은 4기 자발 탈분극으로 스스로 뛰고, 쉴 때는 부교감(미주신경)이 그 속도를 늦춰 60~100회/분이 된다.",
+   "시험 단서: 아트로핀 · 심장 이식 뒤 100~110회/분, 들숨에 빨라지는 맥, 단련된 운동선수의 40회/분 미만 서맥(intrinsic heart rate, vagal tone).",
+   "왜: 미주신경 긴장이 빠지거나 교감이 늘면 4기 기울기가 가팔라져 문턱에 빨리 닿는다 — 박동원은 그대로라 P파 모양은 같다.",
+   "증상 없는 미주신경성 서맥 · 휴지는 병이 아니다 — 증상과 느린 맥이 함께 올 때만 동결절 기능부전을 따진다."
+  ],
+  "slots": [
+   {
+    "kind": "conclusion",
+    "label": "핵심 결론",
+    "text": "동결절은 4기 자발 탈분극으로 스스로 뛰고, 쉴 때는 부교감(미주신경)이 그 속도를 늦춰 60~100회/분이 된다.",
+    "raw": "결론:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "동결절은 4기 자발 탈분극으로 스스로 뛰고, 쉴 때는 부교감(미주신경)이 그 속도를 늦춰 60~100회/분이 된다."
+      ]
+     }
+    ],
+    "html": "동결절은 4기 자발 탈분극으로 스스로 뛰고, 쉴 때는 부교감(미주신경)이 그 속도를 늦춰 60~100회/분이 된다."
+   },
+   {
+    "kind": "cue",
+    "label": "발문 단서",
+    "text": "아트로핀 · 심장 이식 뒤 100~110회/분, 들숨에 빨라지는 맥, 단련된 운동선수의 40회/분 미만 서맥(intrinsic heart rate, vagal tone).",
+    "raw": "시험 단서:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "아트로핀 · 심장 이식 뒤 100~110회/분",
+       "들숨에 빨라지는 맥",
+       "단련된 운동선수의 40회/분 미만 서맥(intrinsic heart rate, vagal tone)."
+      ]
+     }
+    ],
+    "html": "아트로핀 · 심장 이식 뒤 100~110회/분, 들숨에 빨라지는 맥, 단련된 운동선수의 40회/분 미만 서맥(intrinsic heart rate, vagal tone)."
+   },
+   {
+    "kind": "why",
+    "label": "왜 이 판단인가",
+    "text": "미주신경 긴장이 빠지거나 교감이 늘면 4기 기울기가 가팔라져 문턱에 빨리 닿는다 — 박동원은 그대로라 P파 모양은 같다.",
+    "raw": "왜:",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "미주신경 긴장이 빠지거나 교감이 늘면 4기 기울기가 가팔라져 문턱에 빨리 닿는다 — 박동원은 그대로라 P파 모양은 같다."
+      ]
+     }
+    ],
+    "html": "미주신경 긴장이 빠지거나 교감이 늘면 4기 기울기가 가팔라져 문턱에 빨리 닿는다 — 박동원은 그대로라 P파 모양은 같다."
+   },
+   {
+    "kind": "more",
+    "label": "",
+    "text": "증상 없는 미주신경성 서맥 · 휴지는 병이 아니다 — 증상과 느린 맥이 함께 올 때만 동결절 기능부전을 따진다.",
+    "raw": "",
+    "groups": [
+     {
+      "lead": "",
+      "items": [
+       "증상 없는 미주신경성 서맥 · 휴지는 병이 아니다 — 증상과 느린 맥이 함께 올 때만 동결절 기능부전을 따진다."
+      ]
+     }
+    ],
+    "html": "증상 없는 미주신경성 서맥 · 휴지는 병이 아니다 — 증상과 느린 맥이 함께 올 때만 동결절 기능부전을 따진다."
+   }
+  ],
+  "issues": {
+   "none": true,
+   "ref": "대조: 해리슨 22판 251장 p.1917~1922",
+   "items": []
+  },
+  "layer": "basic",
+  "discipline": "physiology",
+  "roots": [],
+  "rootsNone": "",
+  "rootSupports": [
+   "cn.cardio.sinus-arrhythmia.ecg-recognition"
+  ],
+  "outline": "physio.cardiac",
+  "order": 2,
+  "series": [],
+  "examPoints": {},
+  "checklists": [],
+  "sections": [
+   {
+    "title": "정상 — 스스로 뛰는 동결절",
+    "deep": false,
+    "html": "<p>동결절 세포는 진짜 휴지 전위가 없고, 활동 전위가 끝나면 4기 자발 탈분극으로 다시 문턱에 닿는다 — funny 전류(If)와 T · L형 칼슘 전류가 4기를 만들고, 0기 상승은 빠른 나트륨이 아니라 느린 칼슘 전류다 <sup>[1 251장 p.1917]</sup> <sup>[1 251장 p.1918]</sup>. 동결절의 4기가 가장 빨라 정상 심장의 박동원이 된다 <sup>[1 251장 p.1917]</sup>.</p>",
+    "issue": false
+   },
+   {
+    "title": "고장 — 자율신경이 기울기를 바꾼다",
+    "deep": false,
+    "html": "<ul>\n<li>쉴 때는 부교감이 우세하고, 부교감이 빠지거나 교감이 늘면 탈분극 속도가 빨라진다 <sup>[1 251장 p.1917]</sup>.</li>\n<li>자율신경을 모두 막은 내재 심박수는 100~110회/분이고 나이 10년마다 5~6회/분 줄어든다 <sup>[1 251장 p.1918]</sup>.</li>\n<li>박동을 시작하는 자리는 심박수에 따라 동결절 안에서 위 · 아래로 옮겨 간다 <sup>[1 251장 p.1918]</sup>.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "소견으로 — 호흡성 변동과 운동선수 서맥",
+    "deep": false,
+    "html": "<ul>\n<li>들숨 때 미주신경 긴장이 반사적으로 억제되어 심박이 빨라지고 날숨에 느려진다 — 호흡성 동부정맥 <sup>[1 254장 p.1935]</sup>. 박동원이 그대로라 P파 · PR 은 같다.</li>\n<li>미주 긴장이 높은 단련된 운동선수는 쉴 때 40회/분 미만일 수 있고, 수면 중 서맥 · 휴지도 흔하다 <sup>[1 251장 p.1922]</sup>.</li>\n<li>심장 이식 뒤에는 신경이 끊겨 쉴 때 90~110회/분이 정상이다 <sup>[1 251장 p.1920]</sup>.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "임상 판단으로 — 증상이 병을 가른다",
+    "deep": false,
+    "html": "<ul>\n<li>미주신경성 서맥 · 휴지 · 호흡성 변동은 증상이 없으면 검사 · 심박조율 대상이 아니다 <sup>[1 251장 p.1922]</sup>.</li>\n<li>증상과 느린 맥 · 휴지가 함께 오면 동결절 기능부전을 의심해 활동 심전도로 관련을 확인한다 — 판단은 임상 정리본 「동부정맥 — 같은 P파, 서서히 변하는 PP」 에 둔다 <sup>[1 251장 p.1918]</sup>.</li>\n</ul>",
+    "issue": false
+   },
+   {
+    "title": "시험 쟁점 — 충돌·맥락·새 근거",
+    "deep": false,
+    "html": "<ul>\n<li>해당 없음(대조: 해리슨 22판 251장 p.1917~1922)</li>\n</ul>",
+    "issue": true
+   }
+  ],
+  "tables": [
+   {
+    "title": "심박수를 정하는 것 — 어디서 얼마나",
+    "columns": [
+     "상태",
+     "심박수",
+     "까닭"
+    ],
+    "rows": [
+     [
+      "쉴 때(85세 미만)",
+      "60~100회/분 <sup>[1 251장 p.1917]</sup>",
+      "부교감 우세 <sup>[1 251장 p.1918]</sup>"
+     ],
+     [
+      "자율신경 차단(아트로핀 등)",
+      "100~110회/분 <sup>[1 251장 p.1918]</sup>",
+      "내재 심박수 — 미주 억제가 없다"
+     ],
+     [
+      "심장 이식 뒤",
+      "90~110회/분 <sup>[1 251장 p.1920]</sup>",
+      "신경 절단(탈신경)"
+     ],
+     [
+      "방실결절 자동능",
+      "20~60회/분 <sup>[1 252장 p.1924]</sup>",
+      "동결절이 멈출 때의 예비 박동원"
+     ]
+    ],
+    "note": ""
+   }
+  ],
+  "pitfalls": [
+   {
+    "contrast": "느린 맥 = 동결절 병?",
+    "point": "단련된 운동선수는 쉴 때 40회/분 미만일 수 있고, 증상 없는 동서맥 · 높은 미주 긴장에 따른 휴지는 나쁜 결과와 관련이 없어 심박조율기 대상이 아니다 <sup>[1 251장 p.1922]</sup>.",
+    "exception": "",
+    "cites": ""
+   },
+   {
+    "contrast": "동결절이 스스로 내는 속도 = 쉴 때 심박수?",
+    "point": "자율신경을 모두 막은 내재 심박수는 100~110회/분이다 — 쉴 때 60~100회/분인 것은 부교감이 평소 늦추고 있기 때문이다 <sup>[1 251장 p.1918]</sup>.",
+    "exception": "",
+    "cites": ""
+   },
+   {
+    "contrast": "P파 모양이 조금 달라지면 다른 박동원?",
+    "point": "동결절 안에서 박동을 시작하는 자리는 빠를 때 위로, 느릴 때 아래로 옮겨 가 심박수에 따라 P파가 약간 달라 보일 수 있다 <sup>[1 251장 p.1918]</sup>.",
+    "exception": "",
+    "cites": ""
+   }
+  ],
+  "diagramNotes": [],
+  "criteria": [],
+  "sources": [
+   {
+    "id": "harrison-22",
+    "org": "McGraw Hill",
+    "title": "Harrison's Principles of Internal Medicine, 22nd ed. — Chapter 251: The Bradyarrhythmias: Disorders of the Sinoatrial Node · Chapter 252 · Chapter 254",
+    "kind": "textbook",
+    "citation": "Harrison's Principles of Internal Medicine, 22e. 251장 p.1917–1918, 1920, 1922 · 252장 p.1924 · 254장 p.1935",
+    "checked": "드라이브 22판 장별 문서 H22_251 본문 대조 — 쉴 때 60~100회/분, 평소 부교감 우세, 부교감 제거·교감 증가로 탈분극 속도 증가, 탈신경 심장 약 100회/분, 동결절은 휴지 전위 덜 음성 · 느린 4기 탈분극 · 0기는 칼슘 전류(p.1917) · 4기는 funny 전류(If)와 T·L형 칼슘 전류, 85세 미만에서 쉴 때 심박수는 부교감 영향이 크고 아트로핀 뒤 내재 심박수 100~110회/분, 심박수에 따라 시작 자리가 위·아래로 옮겨 P파가 약간 달라짐, 나이 들며 부교감 감소(p.1918) · 심장 이식 뒤 정상 안정 심박수 90~110회/분(p.1920) · 단련된 운동선수 40회/분 미만 가능, 증상 없는 동서맥·높은 미주 긴장 휴지는 심박조율 대상 아님(p.1922) · 방실결절 자동능 20~60회/분(H22_251 문서 끝 252장 첫 쪽 p.1924). 254장 p.1935(들숨 때 미주 긴장 반사적 억제 — 호흡성 동부정맥)는 cn.cardio.sinus-arrhythmia.ecg-recognition 의 22판 대조(2026-11-11)에서 옮김. 생리학 전공 교과서는 아직 읽기 도구가 없어(textbook_check: pending) 해리슨으로 대조",
+    "doi": "",
+    "pmid": "",
+    "verified": "text",
+    "year": "2025",
+    "checkedAt": "2026-12-05",
+    "url": ""
+   }
+  ],
+  "checks": [
+   {
+    "q": "자율신경을 모두 막았을 때의 내재 심박수는?",
+    "a": "약 100~110회/분.",
+    "d": [
+     "약 60~70회/분",
+     "약 40~50회/분",
+     "약 140~150회/분"
+    ]
+   },
+   {
+    "q": "쉴 때 동결절 속도를 주로 정하는 것은?",
+    "a": "부교감(미주신경) 긴장.",
+    "d": [
+     "교감신경 긴장",
+     "순환 카테콜아민",
+     "방실결절의 자동능"
+    ]
+   },
+   {
+    "q": "동결절 세포의 0기 상승을 맡는 전류는?",
+    "a": "느린 칼슘 전류.",
+    "d": [
+     "빠른 나트륨 전류",
+     "바깥 칼륨 전류",
+     "염소 전류"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": "cn.physio.sinoatrial-node.autonomic-rate-control#v1",
+    "context": "건강한 젊은이에게 아트로핀을 준 뒤의 심박수",
+    "stem": "A 22-year-old man volunteers for a physiology study. He is healthy and runs 30 km per week. His resting pulse is 52/min and regular, and his ECG shows sinus rhythm with identical P waves and a constant PR interval. After intravenous propranolol and then atropine are given to block both autonomic inputs to the heart, his heart rate rises to 104/min while the P waves keep the same shape. Which of the following best explains his resting heart rate before the drugs?",
+    "options": [
+     "Predominant parasympathetic slowing of sinoatrial node phase 4 depolarization",
+     "Reduced fast sodium current during sinoatrial node phase 0",
+     "Shift of the pacemaker to the atrioventricular node",
+     "Intrinsic sinoatrial node disease with fibrosis",
+     "Increased sympathetic tone with downregulated beta receptors"
+    ],
+    "answer": 1,
+    "explanation": "With both autonomic inputs blocked, the sinoatrial node fires at its intrinsic rate of about 100–110/min. A resting rate far below that reflects tonic vagal slowing of phase 4 depolarization, which is pronounced in young, well-conditioned people. Sinoatrial node upstroke depends on slow calcium current, not fast sodium channels, and the unchanged P waves exclude a junctional pacemaker.",
+    "of": "",
+    "changed": "핵심 변형 — 자율신경 차단 뒤의 심박수로 쉴 때 부교감 우세를 묻는다",
     "flip": false
    }
   ],
