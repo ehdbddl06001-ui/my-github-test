@@ -103,6 +103,9 @@ class LesionContract(unittest.TestCase):
                 self.assertTrue(vw.get(bk), f"supracondylar view {vw.get('id')} {bk} missing")
                 self.assertTrue((DOCS / vw[bk]).is_file(), f"missing disk file: {vw[bk]}")
             self.assertGreaterEqual(len(vw.get("annotations") or []), 5, vw.get("id"))
+            for ann in vw.get("annotations") or []:
+                self.assertTrue(ann.get("abbr"), f"supracondylar {vw.get('id')} {ann.get('id')} abbr missing")
+                self.assertTrue(ann.get("short"), f"supracondylar {vw.get('id')} {ann.get('id')} short missing")
         for cid, exp_posture in (
             ("lesion.ortho.supracondylar-humerus", "supine"),
             ("lesion.ortho.femoral-neck-fracture", "lateral"),
@@ -121,6 +124,8 @@ class LesionContract(unittest.TestCase):
             self.assertGreaterEqual(len(anns), 5, cid)
             for ann in anns:
                 self.assertTrue(ann.get("track"), f"{cid} {ann.get('id')} empty track")
+                self.assertTrue(ann.get("abbr"), f"{cid} {ann.get('id')} abbr missing")
+                self.assertTrue(ann.get("short"), f"{cid} {ann.get('id')} short missing")
         self.assertFalse((DOCS / "assets" / "atlas3d" / "blender" / "supracondylar-crpp.glb").exists())
         self.assertTrue((DOCS / "assets" / "atlas3d" / "lib" / "vendor" / "GLTFLoader.js").is_file())
         self.assertTrue(self.bundle["byScene"])
@@ -150,7 +155,7 @@ class WiringAndAssets(unittest.TestCase):
         for sym in (
             "surfacePointFor", "setMarkers", "clearMarkers", "highlightLesion", "clearLesionHighlight",
             "buildTissueRemodel", "buildFractureSplit", "buildTumorMass", "buildDislocation",
-            "buildVascularLesion", "buildSurgicalGuide", "buildStageOverlay",
+            "buildVascularLesion", "buildSurgicalGuide", "buildStageOverlay", "buildHerniation",
             "setLesionModel", "setLesionStage", "clearLesionModel", "setLesionSeverity",
             "setLesionModelVisible", "setSurgicalGuideVisible", "stageForce", "fmtName",
             "createMedicalTextures", "setTurntable", "lesionMuscleFade",
@@ -160,9 +165,11 @@ class WiringAndAssets(unittest.TestCase):
             "setPosture", "getPosture", "setClassStyle", "resetClassStyles", "setPeriBoost", "orTableGroup",
         ):
             self.assertIn(sym, v3d)
+        self.assertIn("replacedByLesion", v3d)
+        self.assertIn("Annulus Fibrosus", v3d)
         acss = (DOCS / "atlas3d.css").read_text(encoding="utf-8")
         self.assertIn(':root[data-theme="dark"]', acss)
-        for tok in (".hidden", ".dark-studio", ".vpresets", ".lp-legend", ".surg-stepper", ".ls-blend-badge", ".blender-bar", ".lp-mtabs", ".lp-bvid", ".lp-vwrap", ".lp-vpill", ".vtheater", ".color-lab", ".lp-vviews", ".lp-vview-btn"):
+        for tok in (".hidden", ".dark-studio", ".vpresets", ".lp-legend", ".surg-stepper", ".ls-blend-badge", ".blender-bar", ".lp-mtabs", ".lp-bvid", ".lp-vwrap", ".lp-vpill", ".lp-vlegend", ".lp-vleg-item", ".vtheater", ":fullscreen", ".color-lab", ".lp-vviews", ".lp-vview-btn"):
             self.assertIn(tok, acss)
         ajs = (DOCS / "atlas3d-app.js").read_text(encoding="utf-8")
         for tok in (
@@ -175,7 +182,8 @@ class WiringAndAssets(unittest.TestCase):
             "medkos_atlas3d_progress", "data-lstar", "data-ldone",
             "GLTFLoader.js", "data-lblender-toggle", "data-lblender-t", "data-lblender-stage", "data-lmediatab", "lp-bvid",
             "data-vposture", "data-lsurg-posture", "data-colorpreset", "data-lvlabels", "data-lvtheater", "t-periboost",
-            "data-lopen-video", "data-lview-idx", "getBlenderViews", "'🎬 수술 영상'",
+            "data-lopen-video", "data-lview-idx", "getBlenderViews", "'🎬 수술 영상'", "videoLegendHtml", "bindVideoLegendHover",
+            'controlsList="nofullscreen"', "toggleVideoFullscreen", "fullscreenchange", "data-lvfs",
         ):
             self.assertIn(tok, ajs)
         self.assertNotIn("setTurntable(true)", ajs)

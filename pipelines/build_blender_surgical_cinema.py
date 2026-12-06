@@ -87,6 +87,7 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--res-y", type=int, default=0)
     ap.add_argument("--samples", type=int, default=0)
     ap.add_argument("--no-encode", action="store_true")
+    ap.add_argument("--tracks-only", action="store_true")
     return ap.parse_args(argv)
 
 
@@ -456,8 +457,8 @@ def build_cinema_materials() -> dict[str, bpy.types.Material]:
         ("vloop_blue", "#0ea5e9", 0.24, 0.0),
         ("vloop_gold", "#facc15", 0.24, 0.0),
         ("flavum", "#d4b23c", 0.42, 0.0),
-        ("disc", "#c7d4e2", 0.30, 0.0),
-        ("hernia", "#e11d48", 0.22, 0.0),
+        ("annular_tear", "#6e1b24", 0.42, 0.0),
+        ("annular_cleft", "#3d0d14", 0.38, 0.0),
         ("hematoma", "#5b0711", 0.14, 0.0),
     ):
         m = bpy.data.materials.new(f"Mat_{k}")
@@ -466,12 +467,59 @@ def build_cinema_materials() -> dict[str, bpy.types.Material]:
         _set_bsdf(bsdf, "Base Color", hex_lin(hx))
         _set_bsdf(bsdf, "Roughness", rgh)
         _set_bsdf(bsdf, "Metallic", met)
-        if k in ("hematoma", "hernia", "disc"):
-            _set_bsdf(bsdf, "Clearcoat", 0.72)
-        if k in ("hernia", "vloop_blue", "vloop_gold"):
+        if k in ("hematoma", "annular_tear", "annular_cleft"):
+            _set_bsdf(bsdf, "Clearcoat", 0.45 if k != "hematoma" else 0.65)
+        if k in ("vloop_blue", "vloop_gold"):
             _set_bsdf(bsdf, "Emission", hex_lin(hx))
             _set_bsdf(bsdf, "Emission Strength", 0.16)
         mats[k] = m
+
+    # Fibrous lamellar Annulus Fibrosus (intervertebral disc)
+    dm = bpy.data.materials.new("Mat_disc")
+    dm.use_nodes = True
+    dnt = dm.node_tree
+    dbsdf = dnt.nodes["Principled BSDF"]
+    dtex = dnt.nodes.new("ShaderNodeTexCoord")
+    dwav = dnt.nodes.new("ShaderNodeTexWave")
+    dwav.wave_type = "RINGS"
+    dwav.inputs["Scale"].default_value = 34.0
+    dwav.inputs["Distortion"].default_value = 2.4
+    dbump = dnt.nodes.new("ShaderNodeBump")
+    dbump.inputs["Strength"].default_value = 0.16
+    dnt.links.new(dtex.outputs["Object"], dwav.inputs["Vector"])
+    dnt.links.new(dwav.outputs["Fac"], dbump.inputs["Height"])
+    dnt.links.new(dbump.outputs["Normal"], dbsdf.inputs["Normal"])
+    _set_bsdf(dbsdf, "Base Color", hex_lin("#cfd7df"))
+    _set_bsdf(dbsdf, "Roughness", 0.28)
+    _set_bsdf(dbsdf, "Clearcoat", 0.58)
+    _set_bsdf(dbsdf, "Subsurface", 0.12)
+    mats["disc"] = dm
+
+    # Realistic hydrated pearly pinkish-ivory fibro-gelatinous extruded nucleus pulposus
+    hm = bpy.data.materials.new("Mat_hernia")
+    hm.use_nodes = True
+    hnt = hm.node_tree
+    hbsdf = hnt.nodes["Principled BSDF"]
+    htex = hnt.nodes.new("ShaderNodeTexCoord")
+    hnoise = hnt.nodes.new("ShaderNodeTexNoise")
+    hnoise.inputs["Scale"].default_value = 28.0
+    hnoise.inputs["Detail"].default_value = 4.0
+    hramp = hnt.nodes.new("ShaderNodeValToRGB")
+    hramp.color_ramp.elements[0].position = 0.28
+    hramp.color_ramp.elements[0].color = hex_lin("#b64652")
+    hramp.color_ramp.elements[1].position = 0.72
+    hramp.color_ramp.elements[1].color = hex_lin("#ead1ce")
+    hbump = hnt.nodes.new("ShaderNodeBump")
+    hbump.inputs["Strength"].default_value = 0.22
+    hnt.links.new(htex.outputs["Object"], hnoise.inputs["Vector"])
+    hnt.links.new(hnoise.outputs["Fac"], hramp.inputs["Fac"])
+    hnt.links.new(hramp.outputs["Color"], hbsdf.inputs["Base Color"])
+    hnt.links.new(hnoise.outputs["Fac"], hbump.inputs["Height"])
+    hnt.links.new(hbump.outputs["Normal"], hbsdf.inputs["Normal"])
+    _set_bsdf(hbsdf, "Roughness", 0.20)
+    _set_bsdf(hbsdf, "Clearcoat", 0.78)
+    _set_bsdf(hbsdf, "Subsurface", 0.30)
+    mats["hernia"] = hm
 
     return mats
 
@@ -837,21 +885,28 @@ def build_case_supracondylar(mats: dict) -> tuple[Path, Path, list[dict]]:
     key_xform(cam, 68, loc=(-0.42, -4.02, 1.44))
     key_xform(cam, 144, loc=(-0.45, -4.08, 1.40))
 
-    # Tracked peri-lesional structures (compute 3D anchors & project cleanly across animation!)
+    # Tracked peri-lesional structures (raycasted visibly against actual rendered meshes)
     track_specs = [
         {"id": "brachialis", "en": "Brachialis muscle", "ko": "위팔근", "cls": "muscle", "part": "brachialis-muscle", "risk": False, "appear": [0.0, 1.0],
+         "obj_names": ["Brachialis_Muscle"], "hint_pt": Vector((-0.55, -0.08, 0.16)),
          "pt_fn": lambda f: Vector((-0.55, -0.08, 0.16))},
         {"id": "biceps", "en": "Biceps brachii & tendon", "ko": "위팔두갈래근 · 힘줄", "cls": "muscle", "part": "common-tendon-of-biceps-brachii", "risk": False, "appear": [0.0, 1.0],
+         "obj_names": ["Biceps_Long", "Biceps_Short", "Biceps_Tendon"], "hint_pt": Vector((-0.42, 0.08, 0.40)),
          "pt_fn": lambda f: Vector((-0.42, 0.08, 0.40))},
         {"id": "brachial_a", "en": "Brachial artery", "ko": "위팔동맥", "cls": "artery", "part": "brachial-artery", "risk": True, "appear": [0.0, 1.0],
+         "obj_names": ["Brachial_Artery", "Radial_Artery", "Ulnar_Artery"], "hint_pt": Vector((-0.24, 0.18, 0.14)),
          "pt_fn": lambda f: Vector((-0.24, 0.18, 0.14))},
         {"id": "median_n", "en": "Median nerve", "ko": "정중신경", "cls": "nerve", "part": "median-nerve", "risk": True, "appear": [0.0, 1.0],
+         "obj_names": ["Median_Nerve"], "hint_pt": Vector((-0.18, 0.16, 0.24)),
          "pt_fn": lambda f: Vector((-0.18, 0.16, 0.24))},
         {"id": "radial_n", "en": "Radial nerve", "ko": "노신경", "cls": "nerve", "part": "radial-nerve", "risk": True, "appear": [0.0, 1.0],
+         "obj_names": ["Radial_Nerve"], "hint_pt": Vector((-0.34, -0.22, -0.02)),
          "pt_fn": lambda f: Vector((-0.34, -0.22, -0.02))},
         {"id": "ulnar_n", "en": "Ulnar nerve (Avoid medial!)", "ko": "자신경", "cls": "nerve", "part": "ulnar-nerve", "risk": True, "appear": [0.42, 1.0],
+         "obj_names": ["Ulnar_Nerve"], "hint_pt": Vector((-0.12, 0.34, -0.14)),
          "pt_fn": lambda f: Vector((-0.12, 0.34, -0.14))},
         {"id": "humerus_fx", "en": "Supracondylar humerus fracture", "ko": "과상부 골절 · 교차 정복", "cls": "bone", "part": "humerus", "risk": False, "appear": [0.0, 1.0],
+         "obj_names": ["Humerus_Dist", "Humerus_Prox"], "hint_pt": Vector((0.02, -0.22, -0.02)), "hint_w": 6.5,
          "pt_fn": lambda f: dist_pivot.matrix_world @ Vector((0.08, -0.16, 0.02))},
     ]
     return OUT_DIR / "supracondylar-crpp.mp4", OUT_DIR / "supracondylar-crpp-poster.png", track_specs
@@ -1149,18 +1204,25 @@ def build_case_supracondylar_open(mats: dict) -> tuple[Path, Path, list[dict]]:
 
     track_specs = [
         {"id": "brachialis", "en": "Brachialis (Retracted)", "ko": "위팔근 · 견인", "cls": "muscle", "part": "brachialis-muscle", "risk": False, "appear": [0.18, 1.0],
+         "obj_names": ["Open_Brachialis_Lat", "Open_Brachialis_Med"], "hint_pt": Vector((-0.34, -0.34, 0.14)),
          "pt_fn": lambda f: Vector((-0.34, -0.42, 0.14))},
         {"id": "biceps", "en": "Biceps brachii & tendon", "ko": "위팔두갈래근 · 힘줄", "cls": "muscle", "part": "common-tendon-of-biceps-brachii", "risk": False, "appear": [0.14, 1.0],
+         "obj_names": ["Open_Biceps_Long", "Open_Biceps_Short"], "hint_pt": Vector((-0.44, 0.24, 0.16)),
          "pt_fn": lambda f: Vector((-0.44, 0.36, 0.22))},
         {"id": "brachioradialis", "en": "Brachioradialis", "ko": "위팔노근", "cls": "muscle", "part": "brachioradialis-muscle", "risk": False, "appear": [0.14, 1.0],
+         "obj_names": ["Open_Brachioradialis"], "hint_pt": Vector((0.18, -0.26, 0.14)), "hint_w": 5.0,
          "pt_fn": lambda f: Vector((0.36, -0.40, 0.16))},
         {"id": "brachial_a", "en": "Brachial artery (Vessel loop)", "ko": "위팔동맥 · ⚠ 루프 견인", "cls": "artery", "part": "brachial-artery", "risk": True, "appear": [0.22, 1.0],
+         "obj_names": ["Open_Brachial_Artery"], "hint_pt": Vector((nv_c.x - 0.04, nv_c.y + 0.14, nv_c.z + 0.05)),
          "pt_fn": lambda f: Vector((nv_c.x - 0.04, nv_c.y + 0.16 * vl_w * smoothstep(_kf(40), _kf(76), f), nv_c.z + 0.06 * vl_w))},
         {"id": "median_n", "en": "Median nerve (Protected)", "ko": "정중신경 · ⚠ 루프 보호", "cls": "nerve", "part": "median-nerve", "risk": True, "appear": [0.24, 1.0],
+         "obj_names": ["Open_Median_Nerve"], "hint_pt": Vector((nv_c.x + 0.05, nv_c.y + 0.14, nv_c.z + 0.06)),
          "pt_fn": lambda f: Vector((nv_c.x + 0.05, nv_c.y + 0.04 + 0.16 * vl_w * smoothstep(_kf(40), _kf(76), f), nv_c.z + 0.07 * vl_w))},
         {"id": "radial_n", "en": "Radial nerve (Lateral)", "ko": "노신경 · 가쪽 주의", "cls": "nerve", "part": "radial-nerve", "risk": True, "appear": [0.30, 1.0],
+         "obj_names": ["Open_Radial_Nerve"], "hint_pt": Vector((-0.24, -0.28, 0.02)),
          "pt_fn": lambda f: Vector((-0.24, -0.28, 0.02))},
         {"id": "humerus_fx", "en": "Distal humerus fracture (ORIF)", "ko": "원위 상완골 골절 정복", "cls": "bone", "part": "humerus", "risk": False, "appear": [0.34, 1.0],
+         "obj_names": ["Humerus_Open_Dist", "Humerus_Open_Prox"], "hint_pt": Vector((-0.14, -0.02, 0.06)),
          "pt_fn": lambda f: dist_pivot.matrix_world @ Vector((-0.14, -0.02, 0.06))},
     ]
     return OUT_DIR / "supracondylar-orif-open.mp4", OUT_DIR / "supracondylar-orif-open-poster.png", track_specs
@@ -1335,18 +1397,25 @@ def build_case_femoral_neck(mats: dict) -> tuple[Path, Path, list[dict]]:
 
     track_specs = [
         {"id": "glut_max", "en": "Gluteus maximus", "ko": "큰볼기근", "cls": "muscle", "part": "gluteus-maximus-muscle", "risk": False, "appear": [0.0, 1.0],
+         "obj_names": ["Gluteus_Maximus"], "hint_pt": Vector((0.36, -0.34, 0.10)), "hint_w": 5.0,
          "pt_fn": lambda f: Vector((0.12, -0.32, 0.16))},
         {"id": "glut_med", "en": "Gluteus medius", "ko": "중간볼기근", "cls": "muscle", "part": "gluteus-medius-muscle", "risk": False, "appear": [0.0, 1.0],
+         "obj_names": ["Gluteus_Medius"], "hint_pt": Vector((-0.34, 0.06, 0.14)), "hint_w": 5.0,
          "pt_fn": lambda f: Vector((-0.34, 0.06, 0.28))},
         {"id": "piriformis", "en": "Piriformis muscle", "ko": "궁둥구멍근", "cls": "muscle", "part": "piriformis-muscle", "risk": False, "appear": [0.22, 1.0],
+         "obj_names": ["Piriformis"], "hint_pt": Vector((-0.18, -0.14, 0.10)), "hint_w": 5.0,
          "pt_fn": lambda f: Vector((-0.32, -0.36, 0.06))},
         {"id": "sciatic_n", "en": "Sciatic nerve (Posterior protect!)", "ko": "궁둥신경 · ⚠ 후방 주의", "cls": "nerve", "part": "sciatic-nerve", "risk": True, "appear": [0.18, 1.0],
+         "obj_names": ["Sciatic_Nerve"], "hint_pt": Vector((0.36, -0.32, -0.16)),
          "pt_fn": lambda f: Vector((0.36, -0.32, -0.16))},
         {"id": "mfca", "en": "Medial circumflex femoral a.", "ko": "안쪽넙다리휘돌이동맥 (AVN 위험)", "cls": "artery", "part": "medial-circumflex-femoral-artery", "risk": True, "appear": [0.25, 1.0],
+         "obj_names": ["MFCA_Artery"], "hint_pt": Vector((0.18, 0.16, 0.02)),
          "pt_fn": lambda f: Vector((0.18, 0.16, 0.02))},
         {"id": "femur", "en": "Femur / Bipolar prosthesis", "ko": "대퇴경부 · 인공관절 주대", "cls": "bone", "part": "femur", "risk": False, "appear": [0.0, 1.0],
+         "obj_names": ["Bipolar_Hemiarthroplasty", "Femur_Shaft"], "hint_pt": Vector((0.18, 0.02, 0.06)), "hint_w": 4.5,
          "pt_fn": lambda f: Vector((0.30, 0.02, 0.18))},
         {"id": "acetab", "en": "Hip bone / Acetabulum", "ko": "볼기뼈 · 비구", "cls": "bone", "part": "hip-bone", "risk": False, "appear": [0.35, 1.0],
+         "obj_names": ["Hip_Bone_Acetabulum"], "hint_pt": Vector((-0.24, 0.08, -0.22)),
          "pt_fn": lambda f: Vector((-0.24, 0.08, -0.22))},
     ]
     return OUT_DIR / "femoral-neck-hemiarthroplasty.mp4", OUT_DIR / "femoral-neck-hemiarthroplasty-poster.png", track_specs
@@ -1404,13 +1473,13 @@ def build_case_lumbar_disc(mats: dict) -> tuple[Path, Path, list[dict]]:
                 v.co.z -= 0.06 * w
         er_mesh.update()
 
-    # Create a clean posterior hemilaminotomy surgical window in Vertebra L5 so microscope sees down into canal!
+    # Create a clean posterior hemilaminotomy surgical window in Vertebra L5 so microscope sees down into canal & L5-S1 disc!
     if "vertebra-l5" in spine_objs:
         bm_l5 = bmesh.new()
         bm_l5.from_mesh(spine_objs["vertebra-l5"].data)
         to_del = [
             f for f in bm_l5.faces
-            if (-0.06 <= f.calc_center_median().x <= 0.38 and -0.06 <= f.calc_center_median().y <= 0.36 and f.calc_center_median().z >= 0.02)
+            if (-0.08 <= f.calc_center_median().x <= 0.44 and -0.06 <= f.calc_center_median().y <= 0.38 and f.calc_center_median().z >= -0.04)
         ]
         if to_del:
             bmesh.ops.delete(bm_l5, geom=to_del, context="FACES")
@@ -1422,50 +1491,147 @@ def build_case_lumbar_disc(mats: dict) -> tuple[Path, Path, list[dict]]:
     lf_bm = bmesh.new()
     bmesh.ops.create_cube(
         lf_bm, size=1.0,
-        matrix=Matrix.Translation((0.16, 0.08, 0.16)) @ Matrix.Diagonal((0.24, 0.22, 0.035, 1.0)),
+        matrix=Matrix.Translation((0.18, 0.09, 0.16)) @ Matrix.Diagonal((0.24, 0.22, 0.035, 1.0)),
     )
     lf = create_obj_from_bm("Ligamentum_Flavum", lf_bm, [mats["flavum"]])
     key_xform(lf, 1, scale=(1.0, 1.0, 1.0))
     key_xform(lf, 38, scale=(1.0, 1.0, 1.0))
-    key_xform(lf, 68, loc=(0.16, 0.22, 0.26), scale=(0.05, 0.05, 0.05))
-    key_xform(lf, 144, loc=(0.16, 0.22, 0.26), scale=(0.001, 0.001, 0.001))
+    key_xform(lf, 68, loc=(0.18, 0.22, 0.26), scale=(0.05, 0.05, 0.05))
+    key_xform(lf, 144, loc=(0.18, 0.22, 0.26), scale=(0.001, 0.001, 0.001))
 
-    # Procedural extruded Disc Herniation fragment inside canal next to traversing L5/S1 nerve root (y=0.07)
+    # Sculpt realistic posterolateral Annulus Fibrosus bulge & tear bed on real Disc_L5_S1 mesh (midline PLL restrains midline!)
+    tear_pt = Vector((0.22, 0.14, -0.04))
+    disc_l5s1 = spine_objs.get("intervertebral-disc-l5-s1")
+    if disc_l5s1:
+        dm = disc_l5s1.data
+        post_pts = [
+            v.co.copy() for v in dm.vertices
+            if 0.12 <= v.co.x <= 0.30 and 0.06 <= v.co.y <= 0.24
+        ]
+        if post_pts:
+            post_pts.sort(key=lambda p: p.z, reverse=True)
+            top_k = post_pts[:max(4, len(post_pts) // 6)]
+            avg_p = sum(top_k, Vector((0, 0, 0))) / len(top_k)
+            tear_pt = Vector((max(0.16, min(0.24, avg_p.x)), max(0.11, min(0.18, avg_p.y)), avg_p.z))
+        for v in dm.vertices:
+            dx = (v.co.x - tear_pt.x) / 0.19
+            dy = (v.co.y - tear_pt.y) / 0.17
+            r2 = dx * dx + dy * dy
+            if r2 < 1.8 and v.co.z >= tear_pt.z - 0.38:
+                bell = math.exp(-r2 * 1.35)
+                pll_restraint = 1.0 - 0.60 * math.exp(-((v.co.y / 0.05) ** 2))
+                cleft = -0.036 * math.exp(-r2 * 6.0)
+                v.co.z += (0.125 * bell * pll_restraint) + cleft
+                v.co.y += 0.032 * bell * (1.0 if v.co.y >= tear_pt.y else -0.4)
+        dm.update()
+        apex_pts = [
+            v.co.copy() for v in dm.vertices
+            if (v.co.x - tear_pt.x) ** 2 + (v.co.y - tear_pt.y) ** 2 < 0.012
+        ]
+        if apex_pts:
+            tear_pt = Vector((tear_pt.x, tear_pt.y, max(p.z for p in apex_pts)))
+        else:
+            tear_pt = Vector((tear_pt.x, tear_pt.y, tear_pt.z + 0.095))
+
+    # Elongated crescentic crimson-brown Annular Tear Rim + recessed dark oval cleft flush inside the L5-S1 fissure
+    tear_bm = bmesh.new()
+    segs_t, rings_t = 32, 10
+    r_maj, r_min, tube_r = 0.056, 0.022, 0.010
+    grid_t = []
+    for i in range(segs_t):
+        th = (2.0 * math.pi * i) / segs_t
+        jag = 1.0 + 0.05 * math.sin(3.0 * th) + 0.04 * math.cos(5.0 * th + 0.6)
+        cx_t = math.cos(th) * r_maj * jag
+        cy_t = math.sin(th) * r_min * jag
+        rad_dir = Vector((math.cos(th), math.sin(th), 0.0)).normalized()
+        ring = []
+        for j in range(rings_t):
+            ph = (2.0 * math.pi * j) / rings_t
+            p_t = Vector((cx_t, cy_t, 0.0)) + rad_dir * (math.cos(ph) * tube_r) + Vector((0.0, 0.0, math.sin(ph) * tube_r * 0.72))
+            ring.append(tear_bm.verts.new(p_t))
+        grid_t.append(ring)
+    for i in range(segs_t):
+        ni = (i + 1) % segs_t
+        for j in range(rings_t):
+            nj = (j + 1) % rings_t
+            tear_bm.faces.new((grid_t[i][j], grid_t[ni][j], grid_t[ni][nj], grid_t[i][nj]))
+    bmesh.ops.recalc_face_normals(tear_bm, faces=tear_bm.faces)
+    ann_tear = create_obj_from_bm("Annular_Tear_Rim", tear_bm, [mats["annular_tear"]])
+    ann_tear.location = (tear_pt.x, tear_pt.y, tear_pt.z + 0.008)
+    ann_tear.rotation_euler = (0.08, -0.06, 0.22)
+
+    cleft_bm = bmesh.new()
+    bmesh.ops.create_circle(cleft_bm, cap_ends=True, segments=28, radius=1.0)
+    for v in cleft_bm.verts:
+        ang_c = math.atan2(v.co.y, v.co.x)
+        jc = 1.0 + 0.05 * math.sin(3.0 * ang_c) + 0.04 * math.cos(5.0 * ang_c + 0.6)
+        v.co.x *= 0.052 * jc
+        v.co.y *= 0.019 * jc
+    bmesh.ops.recalc_face_normals(cleft_bm, faces=cleft_bm.faces)
+    ann_cleft = create_obj_from_bm("Annular_Cleft_Core", cleft_bm, [mats["annular_cleft"]])
+    ann_cleft.location = (tear_pt.x, tear_pt.y, tear_pt.z + 0.004)
+    ann_cleft.rotation_euler = (0.08, -0.06, 0.22)
+
+    # Anatomically realistic Non-Spherical Bilobed Extruded Nucleus Pulposus (narrow torn-annulus neck -> flattened asymmetric extruded mass)
     hern_bm = bmesh.new()
-    bmesh.ops.create_icosphere(hern_bm, subdivisions=3, radius=0.095)
+    bmesh.ops.create_icosphere(hern_bm, subdivisions=3, radius=1.0)
     for v in hern_bm.verts:
-        v.co.x *= 1.15
-        v.co.y *= 1.25
-        v.co.z *= 0.80
+        ux, uy, uz = v.co.x, v.co.y, v.co.z
+        s = clamp01((uz + 1.0) * 0.5)
+        ang = math.atan2(uy, ux)
+        # Narrow pinched isthmus at tear exit (s~0.18..0.38), smooth asymmetric bilobed cap above (s~0.55..0.95)
+        neck_pinch = 1.0 - 0.58 * math.exp(-(((s - 0.26) / 0.14) ** 2))
+        lobe = 1.0 + 0.14 * math.sin(2.0 * ang + 0.6) + 0.07 * math.cos(3.0 * ang + 1.1) + 0.06 * math.cos(4.0 * s)
+        r_prof = (0.044 * (1.0 - s) + 0.116 * math.sin(math.pow(max(0.05, s), 0.72) * math.pi)) * neck_pinch * lobe
+        v.co.x = ux * r_prof * 1.20 + (s * s) * 0.024
+        v.co.y = uy * r_prof * 0.94 + (s * s) * 0.014
+        v.co.z = -0.012 + s * 0.145
+    bmesh.ops.recalc_face_normals(hern_bm, faces=hern_bm.faces)
     hernia = create_obj_from_bm("Herniated_Disc_Fragment", hern_bm, [mats["hernia"]])
-    key_xform(hernia, 1, loc=(0.16, 0.07, 0.01), scale=(1.0, 1.0, 1.0))
-    key_xform(hernia, 102, loc=(0.16, 0.07, 0.01), scale=(1.0, 1.0, 1.0))
-    key_xform(hernia, 128, loc=(0.16, 0.20, 0.56), scale=(0.75, 0.75, 0.75))
-    key_xform(hernia, 134, loc=(0.16, 0.22, 0.65), scale=(0.001, 0.001, 0.001))
-    key_xform(hernia, 144, loc=(0.16, 0.22, 0.65), scale=(0.001, 0.001, 0.001))
+    key_xform(hernia, 1, loc=tuple(tear_pt), rot=(0.06, -0.05, 0.22), scale=(1.0, 1.0, 1.0))
+    key_xform(hernia, 102, loc=tuple(tear_pt), rot=(0.06, -0.05, 0.22), scale=(1.0, 1.0, 1.0))
+    key_xform(hernia, 128, loc=(tear_pt.x + 0.02, tear_pt.y + 0.09, tear_pt.z + 0.28), rot=(0.24, -0.18, 0.35), scale=(0.86, 0.86, 0.86))
+    key_xform(hernia, 138, loc=(tear_pt.x + 0.04, tear_pt.y + 0.15, tear_pt.z + 0.48), rot=(0.30, -0.22, 0.42), scale=(0.001, 0.001, 0.001))
+    key_xform(hernia, 144, loc=(tear_pt.x + 0.04, tear_pt.y + 0.15, tear_pt.z + 0.48), rot=(0.30, -0.22, 0.42), scale=(0.001, 0.001, 0.001))
 
-    # Procedural traversing Nerve Root segment gently retracted medially (-Y) away from herniated disc in Stage 3..4!
+    # Multi-ring traversing Nerve Root segment gently retracted medially (-Y) away from herniated disc in Stage 3..4!
     root_bm = bmesh.new()
-    bmesh.ops.create_cone(
-        root_bm, cap_ends=True, segments=16, radius1=0.038, radius2=0.030, depth=0.68,
-        matrix=Matrix.Rotation(math.pi * 0.5, 4, "Y") @ Matrix.Rotation(0.28, 4, "X"),
-    )
+    n_rings, n_segs = 11, 16
+    r_grid = []
+    rot_m = Matrix.Rotation(math.pi * 0.5, 4, "Y") @ Matrix.Rotation(0.28, 4, "X")
+    for ir in range(n_rings):
+        u_r = ir / (n_rings - 1)
+        z_local = (u_r - 0.5) * 0.68
+        rad_r = 0.038 * (1.0 - u_r) + 0.030 * u_r
+        ring = []
+        for iseg in range(n_segs):
+            th_r = (2.0 * math.pi * iseg) / n_segs
+            p_r = rot_m @ Vector((math.cos(th_r) * rad_r, math.sin(th_r) * rad_r, z_local))
+            ring.append(root_bm.verts.new(p_r))
+        r_grid.append(ring)
+    for ir in range(n_rings - 1):
+        for iseg in range(n_segs):
+            nis = (iseg + 1) % n_segs
+            root_bm.faces.new((r_grid[ir][iseg], r_grid[ir][nis], r_grid[ir + 1][nis], r_grid[ir + 1][iseg]))
+    root_bm.faces.new(r_grid[0][::-1])
+    root_bm.faces.new(r_grid[-1])
+    bmesh.ops.recalc_face_normals(root_bm, faces=root_bm.faces)
     root_seg = create_obj_from_bm("Traversing_Nerve_Root_Segment", root_bm, [mats["nerve_risk"]])
-    key_xform(root_seg, 1, loc=(0.16, 0.09, 0.05))
-    key_xform(root_seg, 72, loc=(0.16, 0.09, 0.05))
-    key_xform(root_seg, 98, loc=(0.16, -0.04, 0.06), rot=(0.0, 0.0, -0.14))
-    key_xform(root_seg, 136, loc=(0.16, 0.01, 0.05), rot=(0.0, 0.0, -0.08))
-    key_xform(root_seg, 144, loc=(0.16, 0.01, 0.05), rot=(0.0, 0.0, -0.08))
+    key_xform(root_seg, 1, loc=(tear_pt.x - 0.03, tear_pt.y - 0.02, tear_pt.z + 0.095))
+    key_xform(root_seg, 72, loc=(tear_pt.x - 0.03, tear_pt.y - 0.02, tear_pt.z + 0.095))
+    key_xform(root_seg, 98, loc=(0.14, -0.06, 0.06), rot=(0.0, 0.0, -0.14))
+    key_xform(root_seg, 136, loc=(0.14, -0.01, 0.05), rot=(0.0, 0.0, -0.08))
+    key_xform(root_seg, 144, loc=(0.14, -0.01, 0.05), rot=(0.0, 0.0, -0.08))
 
-    # Fine micro nerve root retractor
+    # Fine micro nerve root retractor (shifted slightly cranial so herniation crater stays unobstructed)
     mret_bm = bmesh.new()
-    bmesh.ops.create_cube(mret_bm, size=1.0, matrix=Matrix.Translation((0.0, -0.35, 0.36)) @ Matrix.Diagonal((0.028, 0.72, 0.020, 1.0)))
-    bmesh.ops.create_cube(mret_bm, size=1.0, matrix=Matrix.Translation((0.0, -0.01, 0.16)) @ Matrix.Diagonal((0.045, 0.018, 0.42, 1.0)))
+    bmesh.ops.create_cube(mret_bm, size=1.0, matrix=Matrix.Translation((0.0, -0.35, 0.36)) @ Matrix.Diagonal((0.024, 0.72, 0.020, 1.0)))
+    bmesh.ops.create_cube(mret_bm, size=1.0, matrix=Matrix.Translation((0.0, -0.01, 0.16)) @ Matrix.Diagonal((0.038, 0.016, 0.42, 1.0)))
     mret = create_obj_from_bm("Micro_Root_Retractor", mret_bm, [mats["steel"]])
-    key_xform(mret, 1, loc=(0.16, 0.08, 0.45), scale=(0.001, 0.001, 0.001))
-    key_xform(mret, 72, loc=(0.16, 0.08, 0.25), scale=(1.0, 1.0, 1.0))
-    key_xform(mret, 98, loc=(0.16, -0.05, 0.04), scale=(1.0, 1.0, 1.0))
-    key_xform(mret, 144, loc=(0.16, -0.02, 0.04), scale=(1.0, 1.0, 1.0))
+    key_xform(mret, 1, loc=(0.08, 0.08, 0.45), scale=(0.001, 0.001, 0.001))
+    key_xform(mret, 72, loc=(0.08, 0.08, 0.25), scale=(1.0, 1.0, 1.0))
+    key_xform(mret, 98, loc=(0.08, -0.06, 0.04), scale=(1.0, 1.0, 1.0))
+    key_xform(mret, 144, loc=(0.08, -0.03, 0.04), scale=(1.0, 1.0, 1.0))
 
     # Taylor/Caspar wound retractors holding lumbar skin/fat/paraspinal flaps open around canal (y=0.06 center)
     for rname, sgn in (("Lumbar_Retractor_R", 1), ("Lumbar_Retractor_L", -1)):
@@ -1497,16 +1663,22 @@ def build_case_lumbar_disc(mats: dict) -> tuple[Path, Path, list[dict]]:
 
     track_specs = [
         {"id": "erector", "en": "Erector spinae muscle", "ko": "척주세움근", "cls": "muscle", "part": "right-erector-spinae-muscle", "risk": False, "appear": [0.0, 1.0],
+         "obj_names": ["Right_Erector_Spinae"], "hint_pt": Vector((-0.14, 0.36, 0.22)), "hint_w": 5.5,
          "pt_fn": lambda f: Vector((0.02, 0.46, 0.24))},
         {"id": "lamina_l5", "en": "Vertebra L5 (Lamina)", "ko": "제5요추 후궁", "cls": "bone", "part": "vertebra-l5", "risk": False, "appear": [0.0, 1.0],
+         "obj_names": ["Vert_L5"], "hint_pt": Vector((0.02, 0.06, 0.24)),
          "pt_fn": lambda f: Vector((0.02, 0.06, 0.24))},
         {"id": "dura", "en": "Spinal dura / Cauda equina", "ko": "척수경막 · 말총", "cls": "nerve", "part": "cauda-equina", "risk": True, "appear": [0.22, 1.0],
+         "obj_names": ["Cauda_Equina", "Spinal_Dura"], "hint_pt": Vector((0.16, -0.02, 0.08)),
          "pt_fn": lambda f: Vector((0.16, -0.02, 0.08))},
         {"id": "nerve_root", "en": "L5 / S1 Nerve root", "ko": "요추 신경근 · ⚠ 견인 감압", "cls": "nerve", "part": "right-posterior-root-of-spinal-nerve", "risk": True, "appear": [0.28, 1.0],
+         "obj_names": ["Traversing_Nerve_Root_Segment", "Spinal_Nerve_Root"], "hint_pt": root_seg.matrix_world @ Vector((0.0, 0.0, 0.0)),
          "pt_fn": lambda f: root_seg.matrix_world @ Vector((0.0, 0.0, 0.0))},
-        {"id": "hernia", "en": "Herniated disc (L5–S1)", "ko": "탈출 수핵 조각", "cls": "bone", "part": "intervertebral-disc-l5-s1", "risk": False, "appear": [0.30, 0.92],
-         "pt_fn": lambda f: Vector((0.16, 0.07, 0.01))},
+        {"id": "hernia", "en": "Herniated disc (L5–S1)", "ko": "탈출 수핵 조각", "cls": "bone", "part": "intervertebral-disc-l5-s1", "risk": False, "appear": [0.22, 0.90], "ref_u": 0.56,
+         "obj_names": ["Herniated_Disc_Fragment"], "hint_pt": tear_pt,
+         "pt_fn": lambda f, tp=tear_pt: Vector((tp.x, tp.y, tp.z + 0.04))},
         {"id": "lumbar_a", "en": "Lumbar vessels", "ko": "요추 분절 동·정맥", "cls": "artery", "part": "right-lumbar-arteries", "risk": True, "appear": [0.25, 1.0],
+         "obj_names": ["Lumbar_Arteries"], "hint_pt": Vector((-0.38, 0.24, -0.04)),
          "pt_fn": lambda f: Vector((-0.38, 0.24, -0.04))},
     ]
     return OUT_DIR / "lumbar-microdiscectomy.mp4", OUT_DIR / "lumbar-microdiscectomy-poster.png", track_specs
@@ -1571,6 +1743,9 @@ def configure_cycles_gpu(scene: bpy.types.Scene, is_preview: bool = False) -> st
 def extract_camera_tracks(scene: bpy.types.Scene, track_specs: list[dict]) -> list[dict]:
     cam = scene.camera
     out = []
+    picked_2d: list[tuple[float, float]] = []
+    anchors: list[tuple[str, int] | None] = []
+
     for sp in track_specs:
         out.append({
             "id": sp["id"],
@@ -1582,12 +1757,121 @@ def extract_camera_tracks(scene: bpy.types.Scene, track_specs: list[dict]) -> li
             "appear": [round(float(sp["appear"][0]), 2), round(float(sp["appear"][1]), 2)],
             "track": [],
         })
+        obj_names = [n for n in (sp.get("obj_names") or []) if bpy.data.objects.get(n)]
+        target_set = set(obj_names)
+        if not obj_names:
+            anchors.append(None)
+            print(f"[track] {sp['id']}: NO_OBJ_FALLBACK")
+            continue
+
+        a0, a1 = float(sp["appear"][0]), float(sp["appear"][1])
+        ref_u = float(sp["ref_u"]) if sp.get("ref_u") is not None else (
+            min(0.88, max(a0 + 0.14, 0.72)) if a1 >= 0.98 else (a0 + a1) * 0.5
+        )
+        ref_fr = max(1, min(FRAME_END, round(1 + (FRAME_END - 1) * ref_u)))
+        scene.frame_set(ref_fr)
+        bpy.context.view_layer.update()
+        deps = bpy.context.evaluated_depsgraph_get()
+        cam_loc = cam.matrix_world.translation.copy()
+        hint_pt = sp.get("hint_pt")
+
+        best_vis = None  # (score, oname, pidx, px, py)
+        best_wide = None
+        best_near = None  # fallback nearest to hint_pt
+
+        for oname in obj_names:
+            obj = bpy.data.objects[oname]
+            eobj = obj.evaluated_get(deps)
+            if min(eobj.scale) < 0.05:
+                continue
+            emesh = eobj.to_mesh()
+            try:
+                polys = emesh.polygons
+                n_polys = len(polys)
+                if n_polys == 0:
+                    continue
+                stride = max(1, n_polys // 5000)
+                mw = eobj.matrix_world
+                mw3 = mw.to_3x3()
+                for pidx in range(0, n_polys, stride):
+                    poly = polys[pidx]
+                    wpt = mw @ poly.center
+                    to_cam = cam_loc - wpt
+                    d_cam = to_cam.length
+                    if d_cam < 1e-4:
+                        continue
+                    wnorm = (mw3 @ poly.normal).normalized()
+                    facing = wnorm.dot(to_cam / d_cam)
+                    co = world_to_camera_view(scene, cam, wpt)
+                    px = float(co.x) * 100.0
+                    py = (1.0 - float(co.y)) * 100.0
+
+                    if co.z > 0 and 6.0 <= px <= 94.0 and 6.0 <= py <= 86.0:
+                        nd = (wpt - hint_pt).length if hint_pt is not None else 0.0
+                        if best_near is None or nd < best_near[0]:
+                            best_near = (nd, oname, pidx, px, py)
+
+                    if facing < 0.01 or co.z <= 0 or not (7.0 <= px <= 93.0 and 7.0 <= py <= 82.0):
+                        continue
+
+                    ray_dir = (wpt - cam_loc) / d_cam
+                    hit, hloc, _, _, hobj, _ = scene.ray_cast(deps, cam_loc, ray_dir)
+                    if not (hit and hobj and hobj.name in target_set and (hloc - wpt).length <= 0.08):
+                        continue
+
+                    score = facing * 2.0
+                    if hint_pt is not None:
+                        score -= float(sp.get("hint_w", 2.0)) * (wpt - hint_pt).length
+                    score -= 0.012 * abs(px - 50.0) + 0.012 * abs(py - 44.0)
+                    for ox, oy in picked_2d:
+                        d2 = math.hypot(px - ox, py - oy)
+                        if d2 < 7.5:
+                            score -= 3.5 * (7.5 - d2) / 7.5
+                    cand = (score, oname, pidx, px, py)
+                    if best_wide is None or score > best_wide[0]:
+                        best_wide = cand
+                    if 10.0 <= px <= 90.0 and 8.0 <= py <= 75.5:
+                        if best_vis is None or score > best_vis[0]:
+                            best_vis = cand
+            finally:
+                eobj.to_mesh_clear()
+
+        chosen = best_vis or best_wide
+        if chosen is not None:
+            _, oname, pidx, px, py = chosen
+            anchors.append((oname, pidx))
+            picked_2d.append((px, py))
+            print(f"[track] {sp['id']}: VISIBLE on {oname}[{pidx}] @ u={ref_u:.2f} -> ({px:.1f}%, {py:.1f}%)")
+        elif best_near is not None:
+            _, oname, pidx, px, py = best_near
+            anchors.append((oname, pidx))
+            picked_2d.append((px, py))
+            print(f"[track] {sp['id']}: OCCLUDED_FALLBACK on {oname}[{pidx}] @ u={ref_u:.2f} -> ({px:.1f}%, {py:.1f}%)")
+        else:
+            anchors.append(None)
+            print(f"[track] {sp['id']}: PT_FN_FALLBACK")
+
     for fr in TRACK_FRAMES:
         scene.frame_set(fr)
         bpy.context.view_layer.update()
+        deps = bpy.context.evaluated_depsgraph_get()
         t_norm = round((fr - 1) / max(1, FRAME_END - 1), 3)
         for idx_s, sp in enumerate(track_specs):
-            pt = sp["pt_fn"](fr)
+            anch = anchors[idx_s]
+            pt = None
+            if anch is not None:
+                oname, pidx = anch
+                obj = bpy.data.objects.get(oname)
+                if obj is not None:
+                    eobj = obj.evaluated_get(deps)
+                    emesh = eobj.to_mesh()
+                    try:
+                        if pidx < len(emesh.polygons):
+                            pt = eobj.matrix_world @ emesh.polygons[pidx].center
+                    finally:
+                        eobj.to_mesh_clear()
+            if pt is None:
+                pt = sp["pt_fn"](fr)
             co = world_to_camera_view(scene, cam, pt)
             px = round(max(4.0, min(96.0, float(co.x) * 100.0)), 1)
             py = round(max(6.0, min(94.0, (1.0 - float(co.y)) * 100.0)), 1)
@@ -1610,12 +1894,20 @@ def run_case(name: str, builder, args: argparse.Namespace) -> None:
     args.frames_dir.mkdir(parents=True, exist_ok=True)
     mp4_path, poster_path, track_specs = builder({})
     scene = bpy.context.scene
-    configure_cycles_gpu(scene, is_preview=args.preview_only)
+    if args.tracks_only:
+        scene.render.resolution_x = RES_X
+        scene.render.resolution_y = RES_Y
+        scene.render.resolution_percentage = 100
+    else:
+        configure_cycles_gpu(scene, is_preview=args.preview_only)
 
     tracks = extract_camera_tracks(scene, track_specs)
     tracks_path = args.frames_dir / f"{name}_tracks.json"
     tracks_path.write_text(json.dumps(tracks, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[cinema] wrote tracks ({len(tracks)} labels): {tracks_path}")
+
+    if args.tracks_only:
+        return
 
     if args.preview_only:
         pv_path = args.frames_dir / f"preview_{name}.png"
@@ -1634,7 +1926,7 @@ def run_case(name: str, builder, args: argparse.Namespace) -> None:
     bpy.ops.render.render(animation=True)
 
     ff = find_ffmpeg()
-    poster_src = case_frames / f"frame_{_kf(132):04d}.jpg"
+    poster_src = case_frames / f"frame_{_kf(112 if name == 'lumbar_disc' else 132):04d}.jpg"
     if not poster_src.exists():
         poster_src = case_frames / f"frame_{FRAME_END:04d}.jpg"
     if poster_src.exists():

@@ -8,7 +8,7 @@
   const SCENES = A.scenes || [], LAYERS = A.layers || [];
   const LESIONS = LDATA.lesions || [];
   const CAT_LABELS = LDATA.categories || { fracture: '골절', dislocation: '탈구 · 아탈구', vascular: '혈관', lesion: '장기 · 종괴' };
-  const BASE = 'assets/atlas3d/', VER = '?v=65&b=' + (A.built || '0');
+  const BASE = 'assets/atlas3d/', VER = '?v=67&b=' + (A.built || '0');
   const PROGRESS_KEY = 'medkos_atlas3d_progress';
   const POSTURE_LABEL = { standing: '기립', supine: '앙와위(Supine)', lateral: '측와위(Lateral)', prone: '복와위(Prone)' };
   const CLS_DEFAULT_STYLE = {
@@ -923,6 +923,89 @@
     }
     return [last[1], last[2]];
   }
+  const VANN_COLORS = { artery: '#ef4444', vein: '#3b82f6', nerve: '#eab308', muscle: '#f87171', bone: '#e5e7eb' };
+  function annAbbr(a) {
+    if (a && a.abbr) return String(a.abbr).trim();
+    const en = String((a && a.en) || '').replace(/\([^)]*\)/g, '').trim();
+    const words = en.split(/[\s/&,-]+/).filter(Boolean);
+    if (words.length >= 2) return words.slice(0, 3).map(w => w[0].toUpperCase()).join('');
+    return (words[0] || String((a && a.ko) || '?')).slice(0, 3).toUpperCase();
+  }
+  function annShort(a) {
+    return String((a && (a.short || a.en || a.ko)) || '').trim();
+  }
+  function annFullTitle(a) {
+    if (!a) return '';
+    return a.ko ? `${a.en} (${a.ko})` : String(a.en || '');
+  }
+  function videoLegendHtml(anns, dur) {
+    if (!Array.isArray(anns) || !anns.length) return '';
+    const d = Number(dur) || 5.0;
+    const rows = anns.map(a => {
+      const app = Array.isArray(a.appear) ? a.appear : [0, 1];
+      const midT = (((+app[0] || 0) + (+app[1] || 1)) * 0.5 * d).toFixed(2);
+      const cls = a.cls || 'other', colHex = VANN_COLORS[cls] || '#94a3b8';
+      const abbr = annAbbr(a), full = annFullTitle(a);
+      return `<button type="button" class="lp-vleg-item cls-${esc(cls)}${a.risk ? ' is-risk' : ''}" data-lvpart="${esc(a.part || '')}" data-lvt="${midT}" data-ann-id="${esc(a.id || '')}" title="${esc(full)} — 클릭 시 시점 이동 및 3D 강조"><span class="lp-vleg-code"><i class="lp-vdot" style="background:${colHex}"></i>${a.risk ? '<span class="lp-vrisk">⚠</span>' : ''}${esc(abbr)}</span><span class="lp-vleg-txt"><b>${esc(a.en || '')}</b>${a.ko ? `<span class="lp-vleg-ko">${esc(a.ko)}</span>` : ''}</span></button>`;
+    }).join('');
+    return `<div class="lp-vlegend"><div class="lp-vleg-head">해부 구조 범례 · 클릭 시 시점 이동 &amp; 3D 강조</div><div class="lp-vleg-grid">${rows}</div></div>`;
+  }
+  function applyVideoAnnHighlight(scopeEl, annId) {
+    if (!scopeEl) return;
+    scopeEl.dataset.annHl = annId || '';
+    const active = !!annId;
+    scopeEl.querySelectorAll('.lp-vlabels [data-ann-id], .lp-vsvg [data-ann-id], .lp-vlegend [data-ann-id]').forEach(el => {
+      const hit = active && el.dataset.annId === annId;
+      el.classList.toggle('is-hl', hit);
+      el.classList.toggle('is-dim', active && !hit);
+    });
+  }
+  function bindVideoLegendHover(scopeEl) {
+    if (!scopeEl || scopeEl.dataset.vlegBound === '1') return;
+    scopeEl.dataset.vlegBound = '1';
+    scopeEl.addEventListener('pointerover', ev => {
+      const t = ev.target && ev.target.closest ? ev.target.closest('[data-ann-id]') : null;
+      if (t && scopeEl.contains(t)) applyVideoAnnHighlight(scopeEl, t.dataset.annId || '');
+    });
+    scopeEl.addEventListener('pointerout', ev => {
+      const from = ev.target && ev.target.closest ? ev.target.closest('[data-ann-id]') : null;
+      if (!from) return;
+      const to = ev.relatedTarget && ev.relatedTarget.closest ? ev.relatedTarget.closest('[data-ann-id]') : null;
+      if (to && scopeEl.contains(to)) return;
+      applyVideoAnnHighlight(scopeEl, '');
+    });
+    scopeEl.addEventListener('focusin', ev => {
+      const t = ev.target && ev.target.closest ? ev.target.closest('[data-ann-id]') : null;
+      if (t && scopeEl.contains(t)) applyVideoAnnHighlight(scopeEl, t.dataset.annId || '');
+    });
+    scopeEl.addEventListener('focusout', ev => {
+      const to = ev.relatedTarget && ev.relatedTarget.closest ? ev.relatedTarget.closest('[data-ann-id]') : null;
+      if (!to || !scopeEl.contains(to)) applyVideoAnnHighlight(scopeEl, '');
+    });
+  }
+  function fsElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+  function toggleVideoFullscreen(scopeEl) {
+    if (!scopeEl) return;
+    const curFs = fsElement();
+    if (curFs) {
+      if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      return;
+    }
+    const req = scopeEl.requestFullscreen || scopeEl.webkitRequestFullscreen;
+    if (req) Promise.resolve(req.call(scopeEl)).catch(() => {});
+  }
+  function syncVideoFsButtons() {
+    const curFs = fsElement();
+    $$('[data-lvfs]').forEach(btn => {
+      const scope = btn.closest('.vt-card, .lp-media') || btn.parentElement;
+      const active = !!(curFs && scope && (curFs === scope || curFs.contains(scope) || scope.contains(curFs)));
+      btn.setAttribute('aria-pressed', String(active));
+      btn.textContent = active ? '✕ 전체화면 닫기' : '⛶ 전체화면';
+    });
+  }
   function renderVideoOverlay(wrapEl, videoEl, anns, dur, isTheater) {
     if (!wrapEl || !videoEl) return;
     const svg = wrapEl.querySelector('.lp-vsvg'), lblBox = wrapEl.querySelector('.lp-vlabels');
@@ -930,7 +1013,11 @@
     if (!videoLabelsOn || !Array.isArray(anns) || !anns.length) {
       svg.innerHTML = ''; lblBox.innerHTML = ''; return;
     }
-    const d = Math.max(0.1, Number(videoEl.duration) || Number(dur) || 6.0);
+    const wRect = wrapEl.getBoundingClientRect();
+    const curFs = fsElement();
+    const inFs = !!(curFs && (curFs === wrapEl || curFs.contains(wrapEl)));
+    const isWide = !!(isTheater || inFs || wRect.width >= 640);
+    const d = Math.max(0.1, Number(videoEl.duration) || Number(dur) || 5.0);
     const u = Math.max(0, Math.min(1, (Number(videoEl.currentTime) || 0) / d));
     const items = [];
     anns.forEach(a => {
@@ -940,37 +1027,56 @@
       if (!pt) return;
       items.push({ a, x: pt[0], y: pt[1], ly: pt[1], side: pt[0] < 50 ? 'left' : 'right' });
     });
-    const minGap = isTheater ? 9.5 : 13.5;
+    const topMin = 7, bottomMax = isWide ? 86 : 76, baseGap = isWide ? 7.2 : 11.0;
     ['left', 'right'].forEach(side => {
       const col = items.filter(it => it.side === side).sort((a, b) => a.y - b.y);
+      if (!col.length) return;
+      const gap = col.length > 1 ? Math.min(baseGap, (bottomMax - topMin) / (col.length - 1)) : baseGap;
+      col[0].ly = Math.max(topMin, col[0].ly);
       for (let i = 1; i < col.length; i++) {
-        if (col[i].ly - col[i - 1].ly < minGap) col[i].ly = col[i - 1].ly + minGap;
+        if (col[i].ly - col[i - 1].ly < gap) col[i].ly = col[i - 1].ly + gap;
       }
       for (let i = col.length - 1; i >= 0; i--) {
-        const maxY = 92 - (col.length - 1 - i) * minGap;
-        if (col[i].ly > maxY) col[i].ly = maxY;
-        if (i < col.length - 1 && col[i + 1].ly - col[i].ly < minGap) col[i].ly = col[i + 1].ly - minGap;
+        const capY = bottomMax - (col.length - 1 - i) * gap;
+        if (col[i].ly > capY) col[i].ly = capY;
+        if (i < col.length - 1 && col[i + 1].ly - col[i].ly < gap) col[i].ly = col[i + 1].ly - gap;
       }
-      col.forEach((it, idx) => { it.ly = Math.max(8 + idx * 0.5, Math.min(92, it.ly)); });
+      col.forEach((it, idx) => {
+        const floorY = topMin + idx * gap;
+        it.ly = Math.max(floorY, Math.min(bottomMax, it.ly));
+      });
     });
-    const clsHex = { artery: '#ef4444', vein: '#3b82f6', nerve: '#eab308', muscle: '#f87171', bone: '#e5e7eb' };
     lblBox.innerHTML = items.map(it => {
-      const colHex = clsHex[it.a.cls] || '#94a3b8';
-      const txt = it.a.ko ? `${it.a.en} (${it.a.ko})` : it.a.en;
-      return `<button type="button" class="lp-vpill ${it.side} cls-${esc(it.a.cls || 'other')}${it.a.risk ? ' is-risk' : ''}" data-lvpart="${esc(it.a.part || '')}" style="top:${it.ly.toFixed(1)}%" title="${esc(txt)}${it.a.part ? ' — 누르면 왼쪽 3D 모델에서 강조' : ''}"><i class="lp-vdot" style="background:${colHex}"></i>${it.a.risk ? '⚠ ' : ''}<span>${esc(txt)}</span></button>`;
+      const colHex = VANN_COLORS[it.a.cls] || '#94a3b8';
+      const abbr = annAbbr(it.a), short = annShort(it.a), full = annFullTitle(it.a);
+      const inner = isWide
+        ? `<i class="lp-vdot" style="background:${colHex}"></i>${it.a.risk ? '<span class="lp-vrisk">⚠</span>' : ''}<span class="lp-vpill-code">${esc(abbr)}</span><span class="lp-vpill-en">${esc(short)}</span>`
+        : `<i class="lp-vdot" style="background:${colHex}"></i>${it.a.risk ? '<span class="lp-vrisk">⚠</span>' : ''}<span class="lp-vpill-code">${esc(abbr)}</span>`;
+      return `<button type="button" class="lp-vpill ${it.side} cls-${esc(it.a.cls || 'other')}${it.a.risk ? ' is-risk' : ''}" data-lvpart="${esc(it.a.part || '')}" data-ann-id="${esc(it.a.id || '')}" style="top:${it.ly.toFixed(1)}%" title="${esc(full)}${it.a.part ? ' — 누르면 왼쪽 3D 모델에서 강조' : ''}">${inner}</button>`;
     }).join('');
-    const wRect = wrapEl.getBoundingClientRect();
+    const w = Math.max(100, Math.round(wRect.width) || (isWide ? 1152 : 460));
+    const h = Math.max(60, Math.round(wRect.height) || Math.round(w * 9 / 16));
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
     const pills = [...lblBox.querySelectorAll('.lp-vpill')];
+    const rDot = isWide ? 3.2 : 2.4;
     svg.innerHTML = items.map((it, i) => {
-      const colHex = clsHex[it.a.cls] || '#94a3b8';
-      let ex = it.side === 'left' ? 32 : 68, ey = it.ly;
+      const colHex = VANN_COLORS[it.a.cls] || '#94a3b8';
+      const tx = (it.x / 100) * w, ty = (it.y / 100) * h;
+      let ex = it.side === 'left' ? w * 0.14 : w * 0.86, ey = (it.ly / 100) * h;
       if (pills[i] && wRect.width > 20 && wRect.height > 20) {
         const pr = pills[i].getBoundingClientRect();
-        ex = ((it.side === 'left' ? pr.right : pr.left) - wRect.left) / wRect.width * 100;
-        ey = ((pr.top + pr.height * 0.5) - wRect.top) / wRect.height * 100;
+        ex = (it.side === 'left' ? pr.right : pr.left) - wRect.left;
+        ey = (pr.top + pr.height * 0.5) - wRect.top;
       }
-      return `<line x1="${ex.toFixed(1)}" y1="${ey.toFixed(1)}" x2="${it.x.toFixed(1)}" y2="${it.y.toFixed(1)}" stroke="${colHex}" /><ellipse class="dot" cx="${it.x.toFixed(1)}" cy="${it.y.toFixed(1)}" rx="1.05" ry="1.85" fill="${colHex}" />`;
+      const pts = (it.side === 'left' && tx - ex > 12)
+        ? `${ex.toFixed(1)},${ey.toFixed(1)} ${(ex + 6).toFixed(1)},${ey.toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)}`
+        : ((it.side === 'right' && ex - tx > 12)
+          ? `${ex.toFixed(1)},${ey.toFixed(1)} ${(ex - 6).toFixed(1)},${ey.toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)}`
+          : `${ex.toFixed(1)},${ey.toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)}`);
+      return `<g class="vann-g" data-ann-id="${esc(it.a.id || '')}"><polyline class="vann-halo" points="${pts}" /><polyline class="vann-line" points="${pts}" stroke="${colHex}" /><circle class="dot" cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${rDot}" fill="${colHex}" /></g>`;
     }).join('');
+    const scope = wrapEl.closest('.lp-media, .vt-card');
+    if (scope && scope.dataset.annHl) applyVideoAnnHighlight(scope, scope.dataset.annHl);
   }
   function bindVideoOverlay(wrapEl, videoEl, anns, dur, isTheater) {
     if (!wrapEl || !videoEl) return;
@@ -989,11 +1095,27 @@
     ['loadedmetadata', 'timeupdate', 'seeked'].forEach(ev => videoEl.addEventListener(ev, draw));
     videoEl.addEventListener('play', () => { stopRaf(); tick(); });
     ['pause', 'ended'].forEach(ev => videoEl.addEventListener(ev, () => { stopRaf(); draw(); }));
+    videoEl.addEventListener('dblclick', ev => {
+      ev.preventDefault();
+      toggleVideoFullscreen(wrapEl.closest('.vt-card, .lp-media') || wrapEl);
+    });
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => {
+        if (!document.body.contains(wrapEl)) { ro.disconnect(); return; }
+        draw();
+      });
+      ro.observe(wrapEl);
+    }
     requestAnimationFrame(draw);
   }
   function closeVideoTheater() {
     if (theaterRafId) { cancelAnimationFrame(theaterRafId); theaterRafId = 0; }
     if (theaterEl) {
+      const curFs = fsElement();
+      if (curFs && (curFs === theaterEl || theaterEl.contains(curFs))) {
+        if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
       const vtVid = theaterEl.querySelector('#vt-vid'), pv = $('#lp-bvid');
       if (vtVid && pv && !Number.isNaN(vtVid.currentTime)) {
         pv.currentTime = vtVid.currentTime;
@@ -1007,6 +1129,10 @@
     const bViews = getBlenderViews(l);
     const b = activeBlenderView(l);
     if (!b || !b.video) return;
+    if (fsElement()) {
+      if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }
     closeVideoTheater();
     const dur = b.duration || 5.0, anns = Array.isArray(b.annotations) ? b.annotations : [];
     const pv = $('#lp-bvid'), startT = pv && !Number.isNaN(pv.currentTime) ? pv.currentTime : 0;
@@ -1023,27 +1149,24 @@
       : '';
     const vBtns = (b.stages || []).map(st =>
       `<button type="button" class="btn sm" data-lvideo-t="${((st.t || 0) * dur).toFixed(2)}">${esc(st.label)}</button>`).join('');
-    const chips = anns.map(a => {
-      const app = Array.isArray(a.appear) ? a.appear : [0, 1];
-      const midT = (((+app[0] || 0) + (+app[1] || 1)) * 0.5 * dur).toFixed(2);
-      return `<button type="button" class="lp-vanat-chip" data-lvpart="${esc(a.part || '')}" data-lvt="${midT}"><i class="lp-vdot" style="background:var(--c-${esc(a.cls || 'other')},#94a3b8)"></i>${a.risk ? '⚠ ' : ''}${esc(a.ko ? `${a.en} (${a.ko})` : a.en)}</button>`;
-    }).join('');
+    const legend = videoLegendHtml(anns, dur);
     el.innerHTML = `<div class="vt-card">
       <div class="vt-head">
         <span><span class="lp-mod">BLENDER CYCLES</span> <b>${esc(b.label || '수술 시술 영상')}</b>${b.posture_label ? ` <span class="lp-vposture">${esc(b.posture_label)}</span>` : ''}</span>
         <span class="btnrow">
           ${anns.length ? `<button type="button" class="btn sm" data-lvlabels="1" aria-pressed="${videoLabelsOn}">🏷 해부 라벨</button>` : ''}
+          <button type="button" class="btn sm" data-lvfs="1" aria-pressed="false" title="라벨 유지 전체화면">⛶ 전체화면</button>
           <button type="button" class="btn sm" id="vt-close">✕ 닫기</button>
         </span>
       </div>
       ${vViewBtns}
       <div class="lp-vwrap${videoLabelsOn ? '' : ' labels-off'}" id="vt-vwrap">
-        <video id="vt-vid" class="lp-bvid" src="${esc(b.video)}"${b.poster ? ` poster="${esc(b.poster)}"` : ''} controls loop playsinline muted preload="metadata"></video>
-        <svg class="lp-vsvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <video id="vt-vid" class="lp-bvid" src="${esc(b.video)}"${b.poster ? ` poster="${esc(b.poster)}"` : ''} controls controlsList="nofullscreen" loop playsinline muted preload="metadata"></video>
+        <svg class="lp-vsvg" aria-hidden="true"></svg>
         <div class="lp-vlabels"></div>
       </div>
       ${vBtns ? `<div class="lp-vsteps">${vBtns}</div>` : ''}
-      ${chips ? `<div class="lp-vanat-chips">${chips}</div>` : ''}
+      ${legend}
     </div>`;
     document.body.appendChild(el);
     document.body.classList.add('noscroll');
@@ -1054,8 +1177,14 @@
       renderVideoOverlay(vtWrap, vtVid, anns, dur, true);
     }, { once: true });
     bindVideoOverlay(vtWrap, vtVid, anns, dur, true);
+    bindVideoLegendHover($('.vt-card', el));
     el.addEventListener('click', ev => {
       if (ev.target === el || ev.target.closest('#vt-close')) { closeVideoTheater(); return; }
+      const fsB = ev.target.closest('[data-lvfs]');
+      if (fsB) {
+        toggleVideoFullscreen($('.vt-card', el) || vtWrap);
+        return;
+      }
       const vwB = ev.target.closest('[data-lview-idx]');
       if (vwB) {
         blenderViewIdx = Number(vwB.dataset.lviewIdx) || 0;
@@ -1187,27 +1316,24 @@
             `<button type="button" class="lp-vview-btn" data-lview-idx="${i}" role="tab" aria-selected="${i === blenderViewIdx}">${esc(vw.tab_label || vw.label || `시야 ${i + 1}`)}</button>`).join('')}</div>` : '';
       const vBtns = (b.stages || []).map(st =>
         `<button type="button" class="btn sm" data-lvideo-t="${((st.t || 0) * dur).toFixed(2)}">${esc(st.label)}</button>`).join('');
-      const anatChips = anns.length ? `<div class="lp-vanat-chips">${anns.map(a => {
-        const app = Array.isArray(a.appear) ? a.appear : [0, 1];
-        const midT = (((+app[0] || 0) + (+app[1] || 1)) * 0.5 * dur).toFixed(2);
-        return `<button type="button" class="lp-vanat-chip" data-lvpart="${esc(a.part || '')}" data-lvt="${midT}" title="누르면 왼쪽 3D 모델에서 해당 구조물 강조"><i class="lp-vdot" style="background:var(--c-${esc(a.cls || 'other')},#94a3b8)"></i>${a.risk ? '⚠ ' : ''}${esc(a.ko ? `${a.en} (${a.ko})` : a.en)}</button>`;
-      }).join('')}</div>` : '';
+      const anatLegend = videoLegendHtml(anns, dur);
       mediaHtml = `<div class="lp-media">${mediaTabs}
         ${viewSwitcher}
         <div class="lp-mhead">
           <span><span class="lp-mod">BLENDER CYCLES</span> <b>${esc(b.label || '수술 시술 영상')}</b>${b.posture_label ? ` <span class="lp-vposture">${esc(b.posture_label)}</span>` : ''}</span>
           <span class="btnrow">
             ${anns.length ? `<button type="button" class="btn sm" data-lvlabels="1" aria-pressed="${videoLabelsOn}" title="주변 근육·신경·혈관 추적 라벨 켜고 끄기">🏷 해부 라벨</button>` : ''}
+            <button type="button" class="btn sm" data-lvfs="1" aria-pressed="false" title="라벨 유지 전체화면">⛶ 전체화면</button>
             <button type="button" class="btn sm" data-lvtheater="1" title="크게 보기 (Cinema Modal)">🔍 크게 보기</button>
           </span>
         </div>
         <div class="lp-stage"><div class="lp-vwrap${videoLabelsOn ? '' : ' labels-off'}" id="lp-vwrap">
-          <video id="lp-bvid" class="lp-bvid" src="${esc(b.video)}"${b.poster ? ` poster="${esc(b.poster)}"` : ''} controls loop playsinline muted preload="metadata"></video>
-          <svg class="lp-vsvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <video id="lp-bvid" class="lp-bvid" src="${esc(b.video)}"${b.poster ? ` poster="${esc(b.poster)}"` : ''} controls controlsList="nofullscreen" loop playsinline muted preload="metadata"></video>
+          <svg class="lp-vsvg" aria-hidden="true"></svg>
           <div class="lp-vlabels"></div>
         </div></div>
         ${vBtns ? `<div class="lp-vsteps">${vBtns}</div>` : ''}
-        ${anatChips}
+        ${anatLegend}
         ${b.note ? `<div class="note">${esc(b.note)}</div>` : ''}</div>`;
     } else if (m) {
       const thumbs = media.length > 1
@@ -1325,7 +1451,10 @@
         <button type="button" class="lp-subtab" data-lsub="clinical" role="tab" aria-selected="${lesionSubTab === 'clinical'}">📖 요약 · 정리본</button>
       </div>
       <div style="display:grid;gap:8px">${lesionSubTab === 'stage' ? stageTabBody : clinicalTabBody}</div>`;
-    if (videoAnns) bindVideoOverlay($('#lp-vwrap', box), $('#lp-bvid', box), videoAnns, videoDur, false);
+    if (videoAnns) {
+      bindVideoOverlay($('#lp-vwrap', box), $('#lp-bvid', box), videoAnns, videoDur, false);
+      bindVideoLegendHover($('.lp-media', box));
+    }
   }
 
   function onLesionClick(e) {
@@ -1385,6 +1514,10 @@
       $$('[data-lvlabels]').forEach(btn => btn.setAttribute('aria-pressed', String(videoLabelsOn)));
       const pw = $('#lp-vwrap'), pv = $('#lp-bvid'), bv = activeBlenderView(l);
       if (pw && pv && bv) renderVideoOverlay(pw, pv, bv.annotations || [], bv.duration || 5.0, false);
+      return;
+    }
+    if (e.target.closest('[data-lvfs]')) {
+      toggleVideoFullscreen(e.target.closest('.lp-media') || $('#lp-vwrap'));
       return;
     }
     if (e.target.closest('[data-lvtheater]')) {
@@ -2020,6 +2153,22 @@
       }
     }
   });
+  const onFsChange = () => {
+    syncVideoFsButtons();
+    const l = lesionById.get(lesionId), bv = l && activeBlenderView(l);
+    if (!bv) return;
+    const anns = bv.annotations || [], dur = bv.duration || 5.0;
+    requestAnimationFrame(() => {
+      const pw = $('#lp-vwrap'), pv = $('#lp-bvid');
+      if (pw && pv) renderVideoOverlay(pw, pv, anns, dur, false);
+      if (theaterEl) {
+        const vw = $('#vt-vwrap', theaterEl), vv = $('#vt-vid', theaterEl);
+        if (vw && vv) renderVideoOverlay(vw, vv, anns, dur, true);
+      }
+    });
+  };
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
   const sbaseClip = () => {
     const bb = viewer && viewer.getBounds(); if (!bb) return null;
     const h = +$('#t-sbase-h').value / 100;

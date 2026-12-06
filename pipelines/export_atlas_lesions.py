@@ -471,6 +471,10 @@ def _normalize_blender_view(raw: dict[str, Any]) -> dict[str, Any]:
                 "ko": str(a.get("ko") or ""),
                 "cls": str(a.get("cls") or ""),
             }
+            if a.get("abbr"):
+                item_a["abbr"] = str(a["abbr"]).strip()
+            if a.get("short"):
+                item_a["short"] = str(a["short"]).strip()
             if a.get("part"):
                 item_a["part"] = str(a["part"])
             if "risk" in a:

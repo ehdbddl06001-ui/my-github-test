@@ -1777,24 +1777,183 @@
 
     function buildHerniation(m, spec, sev) {
       var vivid = S.vividLesion !== false;
-      var b = m.geometry.boundingBox || (m.geometry.computeBoundingBox(), m.geometry.boundingBox);
+      var g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
+      g.computeBoundingBox();
+      var b = g.boundingBox;
       var sz = new THREE.Vector3();
+      var Cdisc = new THREE.Vector3();
       b.getSize(sz);
+      b.getCenter(Cdisc);
       var medW = medianSize(sz);
-      var C = anchorPointFor(m, spec.rel, 0.55);
-      var off = new THREE.Vector3().fromArray(spec.offset || [0.22, -0.05, -0.45]).multiplyScalar(medW * 0.65 * sev);
-      var r = Math.max(1.8, medW * (spec.radius || 0.32) * (0.3 + 0.7 * sev));
-      var sac = new THREE.Mesh(
-        new THREE.SphereGeometry(r, 18, 14),
-        new THREE.MeshStandardMaterial({
-          color: vivid ? '#ff5a1f' : '#e11d48',
-          emissive: vivid ? '#c2410c' : '#640d23', emissiveIntensity: vivid ? 0.45 : 0.25, roughness: 0.36
-        })
-      );
-      sac.scale.set(0.9, 0.75, 1.35);
-      sac.position.copy(C).add(off);
-      sac.userData.sourceMesh = m;
-      lesionGroup.add(sac);
+      var hRaw = new THREE.Vector3().fromArray(spec.offset || [0.22, -0.05, -0.45]);
+      var hDirXZ = new THREE.Vector3(hRaw.x, 0, hRaw.z);
+      if (hDirXZ.lengthSq() < 1e-6) hDirXZ.set(0.35, 0, -0.94);
+      hDirXZ.normalize();
+      var hDir = hRaw.clone().normalize();
+      var perpXZ = new THREE.Vector3(-hDirXZ.z, 0, hDirXZ.x).normalize();
+
+      var bulgeK = clamp01(sev / 0.32);
+      var protrK = clamp01((sev - 0.30) / 0.32);
+      var extrK = clamp01((sev - 0.60) / 0.25);
+      var seqK = clamp01((sev - 0.84) / 0.16);
+      var tearW = clamp01((sev - 0.24) / 0.32);
+
+      // 1. Deform the real Annulus Fibrosus mesh: height collapse, posterolateral bulge restrained at midline PLL, radial tear cleft
+      var pos = g.getAttribute('position');
+      var baseC = (m.userData.baseColor || new THREE.Color('#d8d2c5')).clone();
+      var desicC = new THREE.Color(vivid ? '#a89a8c' : '#968b7e');
+      var strainC = new THREE.Color(vivid ? '#f59e0b' : '#b45309');
+      var tearC = new THREE.Color(vivid ? '#be123c' : '#881337');
+      var tmpC = new THREE.Color();
+      var cArr = new Float32Array(pos.count * 3);
+      var rxHalf = Math.max(1, sz.x * 0.5), ryHalf = Math.max(1, sz.y * 0.5), rzHalf = Math.max(1, sz.z * 0.5);
+      var tearSum = new THREE.Vector3(), tearCnt = 0;
+
+      for (var i = 0; i < pos.count; i++) {
+        var vx = pos.getX(i), vy = pos.getY(i), vz = pos.getZ(i);
+        var ux = vx - Cdisc.x, uy = vy - Cdisc.y, uz = vz - Cdisc.z;
+        var nxD = ux / rxHalf, nyD = uy / ryHalf, nzD = uz / rzHalf;
+        var rXZ = Math.hypot(nxD, nzD) || 0.001;
+        var xzLen = Math.hypot(ux, uz) || 0.001;
+        var rDirX = ux / xzLen, rDirZ = uz / xzLen;
+        var align = rDirX * hDirXZ.x + rDirZ * hDirXZ.z;
+        var postW = clamp01((-nzD + 0.15) * 0.9);
+        var midBand = Math.exp(-Math.pow(nxD / 0.26, 2)) * clamp01(-nzD);
+        var midRestraint = 1.0 - 0.62 * midBand;
+
+        var nvy = Cdisc.y + uy * (1.0 - 0.22 * sev * (0.65 + 0.35 * postW));
+        var bulgeBell = Math.pow(clamp01((align - 0.08) / 0.92), 1.5) * clamp01((rXZ - 0.32) / 0.68) * midRestraint;
+        var endplateEnv = clamp01(1.0 - 0.28 * nyD * nyD);
+        var bulgeDist = bulgeBell * endplateEnv * medW * (0.13 * bulgeK + 0.08 * sev);
+
+        var tearZone = Math.exp(-Math.pow((1.0 - align) / 0.055, 2) - Math.pow(nyD / 0.44, 2)) * clamp01((rXZ - 0.55) / 0.45);
+        var tearCleft = -medW * 0.065 * tearW * tearZone * clamp01(tearZone * 1.4 - 0.35);
+        var tearLip = medW * 0.052 * tearW * tearZone * (1.0 - tearZone) * 3.8;
+        var radialBump = bulgeDist + tearCleft + tearLip;
+
+        var nvx = vx + (hDirXZ.x * 0.68 + rDirX * 0.32) * radialBump;
+        var nvz = vz + (hDirXZ.z * 0.68 + rDirZ * 0.32) * radialBump;
+        pos.setXYZ(i, nvx, nvy, nvz);
+
+        if (align > 0.88 && rXZ > 0.72 && Math.abs(nyD) < 0.48) {
+          tearSum.x += nvx; tearSum.y += nvy; tearSum.z += nvz; tearCnt++;
+        }
+
+        var lam = 0.5 + 0.5 * Math.sin(rXZ * 22.0 + nyD * 1.1);
+        tmpC.copy(baseC).lerp(desicC, (0.28 + 0.22 * lam) * sev);
+        tmpC.lerp(strainC, clamp01(bulgeBell * sev * (vivid ? 0.45 : 0.30)));
+        tmpC.lerp(tearC, clamp01(tearZone * tearW * (vivid ? 0.92 : 0.78)));
+        cArr[3 * i] = tmpC.r; cArr[3 * i + 1] = tmpC.g; cArr[3 * i + 2] = tmpC.b;
+      }
+      g.setAttribute('color', new THREE.BufferAttribute(cArr, 3));
+      g.computeVertexNormals();
+      g.computeBoundingBox();
+      g.computeBoundingSphere();
+
+      var discMesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({
+        color: 0xffffff, vertexColors: true, bumpMap: TEX.boneBump, bumpScale: 0.24,
+        emissive: vivid ? new THREE.Color('#7f1d1d') : new THREE.Color(0x000000), emissiveIntensity: vivid ? 0.14 * tearW : 0,
+        roughness: 0.42, metalness: 0.04, side: THREE.DoubleSide
+      }));
+      discMesh.userData.sourceMesh = m;
+      lesionGroup.add(discMesh);
+      m.userData.replacedByLesion = true;
+
+      var tearPt = tearCnt >= 3 ? tearSum.divideScalar(tearCnt) : anchorPointFor(m, spec.rel, 0.78);
+
+      // 2. Midline Posterior Longitudinal Ligament (PLL) band showing posterolateral escape mechanics
+      var pllGeo = new THREE.BoxGeometry(Math.max(1.8, sz.x * 0.16), sz.y * 1.18, Math.max(0.6, sz.z * 0.05));
+      var pll = new THREE.Mesh(pllGeo, new THREE.MeshStandardMaterial({
+        color: vivid ? '#e2e8f0' : '#d6d3d1', roughness: 0.48, transparent: true, opacity: 0.56
+      }));
+      pll.position.set(Cdisc.x, Cdisc.y, b.min.z - Math.max(0.5, sz.z * 0.02));
+      pll.raycast = function () {};
+      lesionGroup.add(pll);
+
+      if (sev <= 0.03) return;
+
+      // 3. Frayed crimson annular fissure collar at posterior exit defect
+      if (tearW > 0.05) {
+        var rTear = Math.max(1.4, medW * (0.09 + 0.06 * protrK + 0.03 * extrK));
+        var ringG = new THREE.TorusGeometry(rTear, Math.max(0.45, rTear * 0.26), 10, 24);
+        var rPos = ringG.getAttribute('position');
+        for (var ri = 0; ri < rPos.count; ri++) {
+          var rvx = rPos.getX(ri), rvy = rPos.getY(ri), rvz = rPos.getZ(ri);
+          var ang = Math.atan2(rvy, rvx);
+          var jag = 1.0 + 0.06 * Math.sin(3 * ang) + 0.04 * Math.cos(5 * ang + 0.8);
+          rPos.setXYZ(ri, rvx * jag * 1.38, rvy * jag * 0.42, rvz);
+        }
+        ringG.computeVertexNormals();
+        var tearRing = new THREE.Mesh(ringG, new THREE.MeshStandardMaterial({
+          color: vivid ? '#e11d48' : '#881337',
+          emissive: vivid ? '#9f1239' : '#450a0a', emissiveIntensity: vivid ? 0.42 : 0.18, roughness: 0.34
+        }));
+        tearRing.position.copy(tearPt);
+        tearRing.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), hDirXZ);
+        tearRing.userData.sourceMesh = m;
+        lesionGroup.add(tearRing);
+      }
+
+      // 4. Organic Non-Spherical Herniated Nucleus Pulposus (Bulge -> Broad Protrusion -> Pinched-Neck Lobulated Extrusion -> Caudal Sequestration)
+      var nGeo = new THREE.IcosahedronGeometry(1.0, 3);
+      var nPos = nGeo.getAttribute('position');
+      var ncArr = new Float32Array(nPos.count * 3);
+      var nucCoreC = new THREE.Color(vivid ? '#ff4d6d' : '#edd9d5');
+      var nucFringeC = new THREE.Color(vivid ? '#c2410c' : '#a94452');
+      var reachL = Math.max(2.2, medW * (0.14 * bulgeK + 0.17 * protrK + 0.18 * extrK + 0.08 * seqK));
+      var baseW = Math.max(1.8, medW * (0.25 * bulgeK + 0.04 * protrK - 0.05 * extrK));
+      var capW = Math.max(1.6, medW * (0.16 * bulgeK + 0.10 * protrK + 0.13 * extrK - 0.02 * seqK));
+      var vertH = Math.max(1.1, medW * (0.095 + 0.045 * protrK + 0.055 * extrK));
+
+      for (var ni = 0; ni < nPos.count; ni++) {
+        var x = nPos.getX(ni), y = nPos.getY(ni), z = nPos.getZ(ni);
+        var s = clamp01((z + 1.0) * 0.5);
+        var radA = Math.atan2(y, x);
+        // Pinched isthmus near annular neck (s ~ 0.18..0.38), wider asymmetric multi-lobed mass at canal cap (s ~ 0.6..0.95)
+        var neckPinch = 1.0 - extrK * (0.58 + 0.24 * seqK) * Math.exp(-Math.pow((s - 0.24) / 0.15, 2));
+        var bulgeProfile = (1.0 - 0.45 * s) * (1.0 - Math.max(protrK, extrK)) + Math.sin(Math.pow(s, 0.72) * Math.PI) * Math.max(protrK, extrK);
+        var lobeW = 1.0 + (0.16 + 0.16 * extrK) * Math.sin(3.0 * radA + 0.8) + 0.10 * Math.cos(5.0 * s + x * 2.4);
+        var radScale = (baseW * (1.0 - s) + capW * s) * (0.45 + 0.55 * Math.max(0.35, bulgeProfile)) * neckPinch * lobeW;
+        var lx = x * radScale;
+        var ly = y * vertH * neckPinch * (0.78 + 0.22 * lobeW) - (s * s) * medW * (0.06 * protrK + 0.14 * extrK + 0.10 * seqK);
+        var lz = s * reachL;
+        nPos.setXYZ(ni, lx, ly, lz);
+
+        var vColorMix = clamp01((1.0 - s) * 0.65 + (neckPinch < 0.75 ? (1.0 - neckPinch) * 1.4 : 0));
+        tmpC.copy(nucCoreC).lerp(nucFringeC, vColorMix);
+        ncArr[3 * ni] = tmpC.r; ncArr[3 * ni + 1] = tmpC.g; ncArr[3 * ni + 2] = tmpC.b;
+      }
+      nGeo.setAttribute('color', new THREE.BufferAttribute(ncArr, 3));
+      nGeo.computeVertexNormals();
+
+      var hBasis = new THREE.Matrix4().makeBasis(perpXZ, new THREE.Vector3(0, 1, 0), hDirXZ);
+      var nucMesh = new THREE.Mesh(nGeo, new THREE.MeshStandardMaterial({
+        color: 0xffffff, vertexColors: true, bumpMap: TEX.tumorBump, bumpScale: 0.28,
+        emissive: vivid ? new THREE.Color('#9f1239') : new THREE.Color(0x000000), emissiveIntensity: vivid ? 0.34 : 0,
+        roughness: 0.26, metalness: 0.04, side: THREE.DoubleSide
+      }));
+      nucMesh.quaternion.setFromRotationMatrix(hBasis);
+      nucMesh.position.copy(tearPt)
+        .addScaledVector(hDirXZ, -medW * 0.03 + seqK * medW * 0.14)
+        .add(new THREE.Vector3(0, -seqK * medW * 0.11, 0));
+      nucMesh.userData.sourceMesh = m;
+      lesionGroup.add(nucMesh);
+
+      if (sev > 0.55) {
+        var impingePt = tearPt.clone()
+          .addScaledVector(hDirXZ, reachL * 0.85 + seqK * medW * 0.12)
+          .add(new THREE.Vector3(0, -medW * (0.08 * extrK + 0.12 * seqK), 0));
+        var haloN = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(Math.max(2.0, medW * 0.22), 2),
+          new THREE.MeshBasicMaterial({
+            color: vivid ? '#fb7185' : '#fda4af',
+            transparent: true, opacity: (vivid ? 0.24 : 0.16) * sev, depthWrite: false
+          })
+        );
+        haloN.position.copy(impingePt);
+        haloN.raycast = function () {};
+        lesionGroup.add(haloN);
+      }
     }
 
     function buildRupture(m, spec, sev) {
