@@ -8,8 +8,30 @@
   const SCENES = A.scenes || [], LAYERS = A.layers || [];
   const LESIONS = LDATA.lesions || [];
   const CAT_LABELS = LDATA.categories || { fracture: '골절', dislocation: '탈구 · 아탈구', vascular: '혈관', lesion: '장기 · 종괴' };
-  const BASE = 'assets/atlas3d/', VER = '?v=63&b=' + (A.built || '0');
+  const BASE = 'assets/atlas3d/', VER = '?v=64&b=' + (A.built || '0');
   const PROGRESS_KEY = 'medkos_atlas3d_progress';
+  const POSTURE_LABEL = { standing: '기립', supine: '앙와위(Supine)', lateral: '측와위(Lateral)', prone: '복와위(Prone)' };
+  const CLS_DEFAULT_STYLE = {
+    artery: { sat: 138, light: 90, hue: 0 },
+    vein: { sat: 138, light: 90, hue: 0 },
+    nerve: { sat: 144, light: 92, hue: 0 },
+    muscle: { sat: 116, light: 98, hue: 0 },
+  };
+  const COLOR_PRESETS = {
+    default: { styles: CLS_DEFAULT_STYLE, peri: true, bright: 90 },
+    'vivid-nv': { styles: { artery: { sat: 175, light: 84, hue: 0 }, vein: { sat: 175, light: 82, hue: 0 }, nerve: { sat: 185, light: 88, hue: 0 }, muscle: { sat: 95, light: 105, hue: 0 } }, peri: true, bright: 92 },
+    'deep-peri': { styles: { artery: { sat: 165, light: 82, hue: 0 }, vein: { sat: 165, light: 82, hue: 0 }, nerve: { sat: 175, light: 85, hue: 0 }, muscle: { sat: 82, light: 116, hue: 0 } }, peri: true, bright: 96 },
+    bright: { styles: { artery: { sat: 130, light: 102, hue: 0 }, vein: { sat: 130, light: 102, hue: 0 }, nerve: { sat: 136, light: 104, hue: 0 }, muscle: { sat: 112, light: 112, hue: 0 } }, peri: true, bright: 120 },
+    reset: { styles: { artery: { sat: 100, light: 100, hue: 0 }, vein: { sat: 100, light: 100, hue: 0 }, nerve: { sat: 100, light: 100, hue: 0 }, muscle: { sat: 100, light: 100, hue: 0 } }, peri: false, bright: 85 },
+  };
+  const cloneClassStyles = src => {
+    const out = {};
+    ['artery', 'vein', 'nerve', 'muscle'].forEach(c => {
+      const d = CLS_DEFAULT_STYLE[c], v = src && src[c];
+      out[c] = v ? { sat: +v.sat || d.sat, light: +v.light || d.light, hue: +v.hue || 0 } : { ...d };
+    });
+    return out;
+  };
   const fmtName = (en, ko, fb) => (en && ko && en !== ko ? `${en} (${ko})` : (en || ko || fb || ''));
   const $ = (sel, el = document) => el.querySelector(sel);
   const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
@@ -67,13 +89,18 @@
           <button class="btn sm" id="t-unhide" title="숨긴 구조물을 모두 다시 보이기">숨긴 것 모두 되돌리기</button>
           <button class="btn sm" id="t-pins" aria-pressed="false" hidden title="이 장면에 연결된 실제 골절 · 병변 위치를 핀으로 표시">🦴 병변 핀</button>
           <span class="hint">두 번 누르기 = 그 구조물 숨기기 · 휠 = 확대 · 위아래는 오른쪽 막대 · ▲▼ · 오른쪽 끌기 = 옮기기</span></div>
-        <div class="vpresets" id="vpresets" aria-label="방사선 시점 프리셋">
+        <div class="vpresets" id="vpresets" aria-label="방사선 시점 · 수술 체위 프리셋">
           <button type="button" data-vpreset="AP" title="전후면 (Anterior-Posterior)">AP</button>
           <button type="button" data-vpreset="Lat" title="측면 (Lateral)">Lat</button>
           <button type="button" data-vpreset="Post" title="후면 (Posterior)">Post</button>
           <button type="button" data-vpreset="Sup" title="위에서 (Superior)">Sup</button>
           <button type="button" data-vpreset="close" title="병변 부위 밀착 확대">🔎 밀착</button>
           <button type="button" id="t-dark3d" aria-pressed="false" title="3D 다크 스튜디오 배경 전환">🌃 다크</button>
+          <span class="vp-sep" aria-hidden="true"></span>
+          <button type="button" data-vposture="standing" aria-pressed="true" title="기립 자세 (Standing)">🧍 기립</button>
+          <button type="button" data-vposture="supine" aria-pressed="false" title="앙와위 (Supine · 바로 누운 수술 자세)">🛏 앙와위</button>
+          <button type="button" data-vposture="lateral" aria-pressed="false" title="측와위 (Lateral Decubitus · 옆으로 누운 자세)">🛏 측와위</button>
+          <button type="button" data-vposture="prone" aria-pressed="false" title="복와위 (Prone · 엎드린 자세)">🛏 복와위</button>
         </div>
         <div class="hbar" title="보는 높이(위 ↔ 아래)"><span>위</span><div class="htrack" id="t-height" role="slider" aria-label="보는 높이" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"><i class="hthumb"></i></div><span>아래</span></div>
         <div class="pad" aria-label="화면 이동">
@@ -97,11 +124,29 @@
           <p class="sec-title">층별로 벗기기</p><div id="t-layers"></div>
           <p class="sec-title">보이기</p><div id="clsbox" style="display:grid;gap:6px"></div>
           <p class="sec-title">🔪 3D CT/MRI 단면 절단</p><div class="slice-box" id="t-slice-ctl"></div>
-          <p class="sec-title">투명도</p>
+          <p class="sec-title">투명도 · 밝기</p>
           <label>근육 <input type="range" id="op-muscle" min="0" max="100" value="100"></label>
           <label>뼈 <input type="range" id="op-bone" min="0" max="100" value="100"></label>
           <label>장기 <input type="range" id="op-organ" min="0" max="100" value="100"></label>
-          <label>밝기 <input type="range" id="t-bright" min="40" max="130" value="80" title="화면 밝기 — 옅은 곳이 하얗게 날아가면 낮추세요"></label>
+          <label>밝기 <input type="range" id="t-bright" min="20" max="220" value="90" title="화면 밝기 스펙트럼 (20–220%)"><span class="cval" id="t-bright-v">90%</span></label>
+          <p class="sec-title">🎨 혈관 · 신경 · 근육 색상 스펙트럼</p>
+          <div class="color-lab" id="t-colorlab">
+            <div class="color-presets">
+              <button type="button" class="btn sm" data-colorpreset="default">진한 기본</button>
+              <button type="button" class="btn sm" data-colorpreset="vivid-nv">혈관·신경 초선명</button>
+              <button type="button" class="btn sm" data-colorpreset="deep-peri">주변 집중</button>
+              <button type="button" class="btn sm" data-colorpreset="bright">밝게</button>
+              <button type="button" class="btn sm" data-colorpreset="reset">원래 색</button>
+            </div>
+            <label class="toggle"><input type="checkbox" id="t-periboost" checked> 병변 주변 근육 · 신경 · 동맥 · 정맥 더 진하게</label>
+            ${[['artery', 'Artery (동맥)'], ['vein', 'Vein (정맥)'], ['nerve', 'Nerve (신경)'], ['muscle', 'Muscles (근육)']].map(([c, lbl]) => `
+              <div class="color-cls" data-cbox="${c}">
+                <div class="color-cls-head"><span><span class="cls cls-${c}"></span>${lbl}</span></div>
+                <div class="color-row"><span>채도</span><input type="range" min="20" max="260" step="2" value="${CLS_DEFAULT_STYLE[c].sat}" data-ccls="${c}" data-ckey="sat"><span class="cval" id="cs-val-${c}-sat">${CLS_DEFAULT_STYLE[c].sat}%</span></div>
+                <div class="color-row"><span>명암</span><input type="range" min="25" max="220" step="2" value="${CLS_DEFAULT_STYLE[c].light}" data-ccls="${c}" data-ckey="light"><span class="cval" id="cs-val-${c}-light">${CLS_DEFAULT_STYLE[c].light}%</span></div>
+                <div class="color-row"><span>색조</span><input type="range" min="-90" max="90" step="1" value="0" data-ccls="${c}" data-ckey="hue"><span class="cval" id="cs-val-${c}-hue">0°</span></div>
+              </div>`).join('')}
+          </div>
           <p class="attr note" id="t-attr"></p>
         </div>
       </div>
@@ -119,6 +164,10 @@
   let lesionCat = 'all', lesionQuery = '', mediaIdx = 0, revealFindings = false, imgInverted = false;
   let lesionModelOn = true, lesionSev = 1, vividLesion = store.get('vivid', true), surgicalOn = false, surgicalStep = 1, showLesionPins = false;
   let darkStudio = store.get('dark3d', false);
+  let postureMode = 'standing';
+  let periBoost = store.get('periBoost', true);
+  let classStyles = cloneClassStyles(store.get('clsStyles', null));
+  let videoLabelsOn = store.get('vlabels', true), videoRafId = 0, theaterRafId = 0, theaterEl = null;
   let sliceOpen = false, sliceState = { axis: null, t: 50, flip: false, keepLesion: true };
   let lesionProg = (() => { try { const v = localStorage.getItem(PROGRESS_KEY); return v ? (JSON.parse(v) || {}) : {}; } catch (e) { return {}; } })();
   let siteIdx = 0, stageIdx = 0, inspTab = 'lesion', lesionSubTab = 'stage';
@@ -127,6 +176,47 @@
   let spreadPlayTimer = null, spreadPlaying = false, spreadPct = 0;
   let blenderMode = false, blenderLoading = false, blenderPlaying = false, blenderT = 0.25, mediaTab = 'imaging';
   const quiz = { deck: [], pos: 0, ok: 0, total: 0, answered: false, mediaIdx: 0, hintShown: false, lastVerdict: null };
+
+  function syncPostureUI() {
+    $$('#vpresets [data-vposture]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vposture === postureMode)));
+    $$('[data-lsurg-posture]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lsurgPosture === postureMode)));
+  }
+  function applyPosture(next, animate = true) {
+    if (!POSTURE_LABEL[next]) next = 'standing';
+    postureMode = next;
+    syncPostureUI();
+    if (viewer && viewer.setPosture) viewer.setPosture(postureMode, animate);
+  }
+  function applyColorStylesToViewer() {
+    if (!viewer) return;
+    if (viewer.setPeriBoost) viewer.setPeriBoost(periBoost);
+    if (viewer.setClassStyle) {
+      ['artery', 'vein', 'nerve', 'muscle'].forEach(c => {
+        const s = classStyles[c] || CLS_DEFAULT_STYLE[c];
+        viewer.setClassStyle(c, { sat: s.sat / 100, light: s.light / 100, hue: s.hue / 360 });
+      });
+    }
+  }
+  function syncColorUI() {
+    const br = $('#t-bright'), brv = $('#t-bright-v');
+    if (br) {
+      const bv = +store.get('bright', 90);
+      br.value = String(bv);
+      if (brv) brv.textContent = `${Math.round(bv)}%`;
+    }
+    const pb = $('#t-periboost');
+    if (pb) pb.checked = !!periBoost;
+    ['artery', 'vein', 'nerve', 'muscle'].forEach(c => {
+      const s = classStyles[c] || CLS_DEFAULT_STYLE[c];
+      ['sat', 'light', 'hue'].forEach(k => {
+        const inp = $(`#t-colorlab input[data-ccls="${c}"][data-ckey="${k}"]`);
+        const valEl = $(`#cs-val-${c}-${k}`);
+        const v = Math.round(+s[k] || 0);
+        if (inp) inp.value = String(v);
+        if (valEl) valEl.textContent = k === 'hue' ? `${v > 0 ? '+' : ''}${v}°` : `${v}%`;
+      });
+    });
+  }
 
   function getProg(id) { return (id && lesionProg[id]) || {}; }
   function saveProg() { try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(lesionProg)); } catch (e) {} }
@@ -158,6 +248,16 @@
     if (vp) {
       stopPlay();
       if (viewer && viewer.setCameraPreset) viewer.setCameraPreset(vp.dataset.vpreset);
+      return;
+    }
+    const vpos = e.target.closest('[data-vposture]');
+    if (vpos) {
+      stopPlay();
+      applyPosture(vpos.dataset.vposture, true);
+      if (mode === 'lesions') {
+        const cur = lesionById.get(lesionId);
+        if (cur) setTimeout(() => applyLesion3D(cur, true), 60);
+      }
       return;
     }
     if (e.target.closest('#t-dark3d')) applyDarkStudio(!darkStudio);
@@ -421,10 +521,12 @@
       await loadScript(BASE + 'lib/vendor/OrbitControls.js');
       await loadScript(BASE + 'lib/viewer3d.js' + VER);
       viewer = window.Viewer3D.createViewer($('#three'), { onPick: onPick3D, onHide: onHide3D, onVisChange: syncPartList, modelsBase: BASE + 'models/' });
-      viewer.setBrightness(store.get('bright', 80) / 100);
+      viewer.setBrightness(store.get('bright', 90) / 100);
       viewer.setXray(store.get('xray', true));
       viewer.setDimOnSearch(store.get('dim', true));
       if (viewer.setLesionPalette) viewer.setLesionPalette(vividLesion ? 'vivid' : 'natural');
+      applyColorStylesToViewer();
+      syncColorUI();
       return viewer;
     })().catch(e => { viewerP = null; throw e; });
     return viewerP;
@@ -446,6 +548,9 @@
       if (sceneWant !== id) return;
       await viewer.loadScene(id);
       if (sceneWant !== id) return;
+      if (postureMode !== 'standing' && viewer.setPosture) viewer.setPosture(postureMode, false);
+      syncPostureUI();
+      applyColorStylesToViewer();
       sceneLoaded = id; store.set('scene', id);
       if (mode === 'anatomy') {
         try { history.replaceState(null, '', '#' + id); } catch (e) { /* file:// 등 */ }
@@ -687,7 +792,7 @@
     playPlaying = true;
     lesionModelOn = true;
     viewer.setLesionModelVisible(true);
-    if (viewer.setTurntable) viewer.setTurntable(true);
+    if (viewer.setTurntable) viewer.setTurntable(false);
     let phase = 0;
     const hasStages = !!(l.staging && (l.staging.stages || []).length > 1);
     renderLesion3DBar(l);
@@ -792,6 +897,168 @@
     }, 2200);
   }
 
+  function interpTrackPoint(track, u) {
+    if (!Array.isArray(track) || !track.length) return null;
+    if (track.length === 1 || u <= track[0][0]) return [track[0][1], track[0][2]];
+    const last = track[track.length - 1];
+    if (u >= last[0]) return [last[1], last[2]];
+    for (let i = 1; i < track.length; i++) {
+      const a = track[i - 1], b = track[i];
+      if (u <= b[0]) {
+        const span = Math.max(1e-5, b[0] - a[0]);
+        const f = (u - a[0]) / span;
+        return [a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
+      }
+    }
+    return [last[1], last[2]];
+  }
+  function renderVideoOverlay(wrapEl, videoEl, anns, dur, isTheater) {
+    if (!wrapEl || !videoEl) return;
+    const svg = wrapEl.querySelector('.lp-vsvg'), lblBox = wrapEl.querySelector('.lp-vlabels');
+    if (!svg || !lblBox) return;
+    if (!videoLabelsOn || !Array.isArray(anns) || !anns.length) {
+      svg.innerHTML = ''; lblBox.innerHTML = ''; return;
+    }
+    const d = Math.max(0.1, Number(videoEl.duration) || Number(dur) || 6.0);
+    const u = Math.max(0, Math.min(1, (Number(videoEl.currentTime) || 0) / d));
+    const items = [];
+    anns.forEach(a => {
+      const app = Array.isArray(a.appear) ? a.appear : [0, 1];
+      if (u < (Number(app[0]) || 0) - 0.015 || u > (Number(app[1]) || 1) + 0.015) return;
+      const pt = interpTrackPoint(a.track, u);
+      if (!pt) return;
+      items.push({ a, x: pt[0], y: pt[1], ly: pt[1], side: pt[0] < 50 ? 'left' : 'right' });
+    });
+    const minGap = isTheater ? 9.5 : 13.5;
+    ['left', 'right'].forEach(side => {
+      const col = items.filter(it => it.side === side).sort((a, b) => a.y - b.y);
+      for (let i = 1; i < col.length; i++) {
+        if (col[i].ly - col[i - 1].ly < minGap) col[i].ly = col[i - 1].ly + minGap;
+      }
+      for (let i = col.length - 1; i >= 0; i--) {
+        const maxY = 92 - (col.length - 1 - i) * minGap;
+        if (col[i].ly > maxY) col[i].ly = maxY;
+        if (i < col.length - 1 && col[i + 1].ly - col[i].ly < minGap) col[i].ly = col[i + 1].ly - minGap;
+      }
+      col.forEach((it, idx) => { it.ly = Math.max(8 + idx * 0.5, Math.min(92, it.ly)); });
+    });
+    const clsHex = { artery: '#ef4444', vein: '#3b82f6', nerve: '#eab308', muscle: '#f87171', bone: '#e5e7eb' };
+    lblBox.innerHTML = items.map(it => {
+      const colHex = clsHex[it.a.cls] || '#94a3b8';
+      const txt = it.a.ko ? `${it.a.en} (${it.a.ko})` : it.a.en;
+      return `<button type="button" class="lp-vpill ${it.side} cls-${esc(it.a.cls || 'other')}${it.a.risk ? ' is-risk' : ''}" data-lvpart="${esc(it.a.part || '')}" style="top:${it.ly.toFixed(1)}%" title="${esc(txt)}${it.a.part ? ' — 누르면 왼쪽 3D 모델에서 강조' : ''}"><i class="lp-vdot" style="background:${colHex}"></i>${it.a.risk ? '⚠ ' : ''}<span>${esc(txt)}</span></button>`;
+    }).join('');
+    const wRect = wrapEl.getBoundingClientRect();
+    const pills = [...lblBox.querySelectorAll('.lp-vpill')];
+    svg.innerHTML = items.map((it, i) => {
+      const colHex = clsHex[it.a.cls] || '#94a3b8';
+      let ex = it.side === 'left' ? 32 : 68, ey = it.ly;
+      if (pills[i] && wRect.width > 20 && wRect.height > 20) {
+        const pr = pills[i].getBoundingClientRect();
+        ex = ((it.side === 'left' ? pr.right : pr.left) - wRect.left) / wRect.width * 100;
+        ey = ((pr.top + pr.height * 0.5) - wRect.top) / wRect.height * 100;
+      }
+      return `<line x1="${ex.toFixed(1)}" y1="${ey.toFixed(1)}" x2="${it.x.toFixed(1)}" y2="${it.y.toFixed(1)}" stroke="${colHex}" /><ellipse class="dot" cx="${it.x.toFixed(1)}" cy="${it.y.toFixed(1)}" rx="1.05" ry="1.85" fill="${colHex}" />`;
+    }).join('');
+  }
+  function bindVideoOverlay(wrapEl, videoEl, anns, dur, isTheater) {
+    if (!wrapEl || !videoEl) return;
+    const draw = () => renderVideoOverlay(wrapEl, videoEl, anns, dur, isTheater);
+    const stopRaf = () => {
+      const rid = isTheater ? theaterRafId : videoRafId;
+      if (rid) cancelAnimationFrame(rid);
+      if (isTheater) theaterRafId = 0; else videoRafId = 0;
+    };
+    const tick = () => {
+      if (!document.body.contains(videoEl) || videoEl.paused || videoEl.ended) { stopRaf(); return; }
+      draw();
+      const id = requestAnimationFrame(tick);
+      if (isTheater) theaterRafId = id; else videoRafId = id;
+    };
+    ['loadedmetadata', 'timeupdate', 'seeked'].forEach(ev => videoEl.addEventListener(ev, draw));
+    videoEl.addEventListener('play', () => { stopRaf(); tick(); });
+    ['pause', 'ended'].forEach(ev => videoEl.addEventListener(ev, () => { stopRaf(); draw(); }));
+    requestAnimationFrame(draw);
+  }
+  function closeVideoTheater() {
+    if (theaterRafId) { cancelAnimationFrame(theaterRafId); theaterRafId = 0; }
+    if (theaterEl) {
+      const vtVid = theaterEl.querySelector('#vt-vid'), pv = $('#lp-bvid');
+      if (vtVid && pv && !Number.isNaN(vtVid.currentTime)) {
+        pv.currentTime = vtVid.currentTime;
+      }
+      theaterEl.remove();
+      theaterEl = null;
+      document.body.classList.remove('noscroll');
+    }
+  }
+  function openVideoTheater(l) {
+    if (!l || !l.blender || !l.blender.video) return;
+    closeVideoTheater();
+    const b = l.blender, dur = b.duration || 6.0, anns = Array.isArray(b.annotations) ? b.annotations : [];
+    const pv = $('#lp-bvid'), startT = pv && !Number.isNaN(pv.currentTime) ? pv.currentTime : 0;
+    if (pv && !pv.paused) pv.pause();
+    const el = document.createElement('div');
+    el.id = 'vtheater';
+    el.className = 'vtheater';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    el.setAttribute('aria-label', b.label || '수술 시술 확대 보기');
+    const vBtns = (b.stages || []).map(st =>
+      `<button type="button" class="btn sm" data-lvideo-t="${((st.t || 0) * dur).toFixed(2)}">${esc(st.label)}</button>`).join('');
+    const chips = anns.map(a => {
+      const app = Array.isArray(a.appear) ? a.appear : [0, 1];
+      const midT = (((+app[0] || 0) + (+app[1] || 1)) * 0.5 * dur).toFixed(2);
+      return `<button type="button" class="lp-vanat-chip" data-lvpart="${esc(a.part || '')}" data-lvt="${midT}"><i class="lp-vdot" style="background:var(--c-${esc(a.cls || 'other')},#94a3b8)"></i>${a.risk ? '⚠ ' : ''}${esc(a.ko ? `${a.en} (${a.ko})` : a.en)}</button>`;
+    }).join('');
+    el.innerHTML = `<div class="vt-card">
+      <div class="vt-head">
+        <span><span class="lp-mod">BLENDER CYCLES</span> <b>${esc(b.label || '수술 시술 영상')}</b>${b.posture_label ? ` <span class="lp-vposture">${esc(b.posture_label)}</span>` : ''}</span>
+        <span class="btnrow">
+          ${anns.length ? `<button type="button" class="btn sm" data-lvlabels="1" aria-pressed="${videoLabelsOn}">🏷 해부 라벨</button>` : ''}
+          <button type="button" class="btn sm" id="vt-close">✕ 닫기</button>
+        </span>
+      </div>
+      <div class="lp-vwrap${videoLabelsOn ? '' : ' labels-off'}" id="vt-vwrap">
+        <video id="vt-vid" class="lp-bvid" src="${esc(b.video)}"${b.poster ? ` poster="${esc(b.poster)}"` : ''} controls loop playsinline muted preload="metadata"></video>
+        <svg class="lp-vsvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="lp-vlabels"></div>
+      </div>
+      ${vBtns ? `<div class="lp-vsteps">${vBtns}</div>` : ''}
+      ${chips ? `<div class="lp-vanat-chips">${chips}</div>` : ''}
+    </div>`;
+    document.body.appendChild(el);
+    document.body.classList.add('noscroll');
+    theaterEl = el;
+    const vtWrap = $('#vt-vwrap', el), vtVid = $('#vt-vid', el);
+    vtVid.addEventListener('loadedmetadata', () => {
+      if (startT > 0) vtVid.currentTime = startT;
+      renderVideoOverlay(vtWrap, vtVid, anns, dur, true);
+    }, { once: true });
+    bindVideoOverlay(vtWrap, vtVid, anns, dur, true);
+    el.addEventListener('click', ev => {
+      if (ev.target === el || ev.target.closest('#vt-close')) { closeVideoTheater(); return; }
+      const lb = ev.target.closest('[data-lvlabels]');
+      if (lb) {
+        videoLabelsOn = !videoLabelsOn;
+        store.set('vlabels', videoLabelsOn);
+        $$('.lp-vwrap').forEach(w => w.classList.toggle('labels-off', !videoLabelsOn));
+        $$('[data-lvlabels]').forEach(btn => btn.setAttribute('aria-pressed', String(videoLabelsOn)));
+        renderVideoOverlay(vtWrap, vtVid, anns, dur, true);
+        const pw = $('#lp-vwrap'), pvEl = $('#lp-bvid');
+        if (pw && pvEl) renderVideoOverlay(pw, pvEl, anns, dur, false);
+        return;
+      }
+      const stB = ev.target.closest('[data-lvideo-t]');
+      if (stB) { vtVid.currentTime = Number(stB.dataset.lvideoT) || 0; vtVid.play().catch(() => {}); return; }
+      const pB = ev.target.closest('[data-lvpart]');
+      if (pB) {
+        if (pB.dataset.lvt != null) { vtVid.currentTime = Number(pB.dataset.lvt) || 0; renderVideoOverlay(vtWrap, vtVid, anns, dur, true); }
+        if (pB.dataset.lvpart && viewer && viewer.focusPart) viewer.focusPart(pB.dataset.lvpart);
+      }
+    });
+  }
+
   function renderLesion3DBar(l) {
     const bar = $('#lesion-3dbar');
     if (!bar) return;
@@ -799,6 +1066,9 @@
     bar.hidden = false;
     const pct = Math.round(lesionSev * 100);
     const bPct = Math.round(blenderT * 100);
+    const surgPosture = (l.surgical && l.surgical.posture) || (l.blender && l.blender.posture) || '';
+    const postBtn = surgPosture && POSTURE_LABEL[surgPosture]
+      ? `<button type="button" class="btn sm" id="l-posture-btn" data-lsurg-posture="${esc(surgPosture)}" aria-pressed="${postureMode === surgPosture}" title="이 수술의 실제 환자 체위로 3D 모델 눕히기">🏥 수술 체위: ${esc(POSTURE_LABEL[surgPosture])}</button>` : '';
     const surgBtn = l.surgical
       ? `<button type="button" class="btn sm" id="l-surg-btn" data-lsurg-toggle="1" aria-pressed="${surgicalOn}">🔧 수술 3D</button>` : '';
     const blendBtn = (l.blender && l.blender.glb)
@@ -815,7 +1085,7 @@
       <label class="lp-sev-wrap"><span class="note">정상</span><input type="range" id="lp-sev" min="0" max="100" value="${pct}" ${lesionModelOn ? '' : 'disabled'} /><span class="note"><b id="lp-sev-v">${pct}%</b></span></label>
       <button type="button" class="btn sm" data-lpal="1" aria-pressed="${vividLesion}" title="병변을 또렷한 고대비 임상색 / 자연 해부색으로 전환">🎨 ${vividLesion ? '고대비색' : '자연색'}</button>
       <button type="button" class="btn sm" data-lslice-open="1" aria-pressed="${sliceOpen || !!sliceState.axis}" title="3D CT/MRI 축상·관상·시상 단면 절단">🔪 3D 단면</button>
-      ${surgBtn}${blendBtn}
+      ${postBtn}${surgBtn}${blendBtn}
       <button type="button" class="btn sm" id="l-pins-btn" data-lpins-toggle="1" aria-pressed="${showLesionPins}" title="병변 핀 · 이름표 켜고 끄기">📍 핀 · 이름표</button>
       <button type="button" class="btn sm" data-lreset="1">↺ 포커스</button>
       <div class="slice-tray" id="l-slice-ctl" ${sliceOpen || sliceState.axis ? '' : 'hidden'}>${sliceControlsHtml(true)}</div>
@@ -826,7 +1096,10 @@
   function selectLesion(id) {
     const l = lesionById.get(id); if (!l) return;
     stopPlay();
+    closeVideoTheater();
     exitBlenderUI(false);
+    postureMode = 'standing';
+    syncPostureUI();
     lesionId = l.id;
     mediaIdx = 0;
     mediaTab = 'imaging';
@@ -844,7 +1117,10 @@
     try { history.replaceState(null, '', '#lesion=' + encodeURIComponent(l.id)); } catch (e) { /* 무시 */ }
     renderLesion3DBar(l);
     renderLesionPanel(l);
-    const apply = () => applyLesion3D(l, true);
+    const apply = () => {
+      if (viewer && viewer.setPosture && viewer.getPosture && viewer.getPosture() !== 'standing') viewer.setPosture('standing', false);
+      applyLesion3D(l, true);
+    };
     if (sceneLoaded === l.scene && viewer) apply();
     else {
       pendingAction = apply;
@@ -870,14 +1146,32 @@
           <button type="button" class="lp-mtab" data-lmediatab="video" role="tab" aria-selected="${mediaTab === 'video'}">🎥 Blender 시술 영상 (B)</button>
         </div>` : '';
     let mediaHtml = '<p class="note">연결된 임상 영상이 아직 없습니다.</p>';
+    let videoAnns = null, videoDur = 6.0;
     if (hasBVideo && mediaTab === 'video') {
-      const b = l.blender, dur = b.duration || 9.0;
+      const b = l.blender, dur = b.duration || 6.0, anns = Array.isArray(b.annotations) ? b.annotations : [];
+      videoAnns = anns; videoDur = dur;
       const vBtns = (b.stages || []).map(st =>
         `<button type="button" class="btn sm" data-lvideo-t="${((st.t || 0) * dur).toFixed(2)}">${esc(st.label)}</button>`).join('');
+      const anatChips = anns.length ? `<div class="lp-vanat-chips">${anns.map(a => {
+        const app = Array.isArray(a.appear) ? a.appear : [0, 1];
+        const midT = (((+app[0] || 0) + (+app[1] || 1)) * 0.5 * dur).toFixed(2);
+        return `<button type="button" class="lp-vanat-chip" data-lvpart="${esc(a.part || '')}" data-lvt="${midT}" title="누르면 왼쪽 3D 모델에서 해당 구조물 강조"><i class="lp-vdot" style="background:var(--c-${esc(a.cls || 'other')},#94a3b8)"></i>${a.risk ? '⚠ ' : ''}${esc(a.ko ? `${a.en} (${a.ko})` : a.en)}</button>`;
+      }).join('')}</div>` : '';
       mediaHtml = `<div class="lp-media">${mediaTabs}
-        <div class="lp-mhead"><span><span class="lp-mod">BLENDER 3D</span> <b>${esc(b.label || '수술 시술 영상')}</b></span></div>
-        <div class="lp-stage"><video id="lp-bvid" class="lp-bvid" src="${esc(b.video)}"${b.poster ? ` poster="${esc(b.poster)}"` : ''} controls loop playsinline muted preload="metadata"></video></div>
+        <div class="lp-mhead">
+          <span><span class="lp-mod">BLENDER CYCLES</span> <b>${esc(b.label || '수술 시술 영상')}</b>${b.posture_label ? ` <span class="lp-vposture">${esc(b.posture_label)}</span>` : ''}</span>
+          <span class="btnrow">
+            ${anns.length ? `<button type="button" class="btn sm" data-lvlabels="1" aria-pressed="${videoLabelsOn}" title="주변 근육·신경·혈관 추적 라벨 켜고 끄기">🏷 해부 라벨</button>` : ''}
+            <button type="button" class="btn sm" data-lvtheater="1" title="크게 보기 (Cinema Modal)">🔍 크게 보기</button>
+          </span>
+        </div>
+        <div class="lp-stage"><div class="lp-vwrap${videoLabelsOn ? '' : ' labels-off'}" id="lp-vwrap">
+          <video id="lp-bvid" class="lp-bvid" src="${esc(b.video)}"${b.poster ? ` poster="${esc(b.poster)}"` : ''} controls loop playsinline muted preload="metadata"></video>
+          <svg class="lp-vsvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="lp-vlabels"></div>
+        </div></div>
         ${vBtns ? `<div class="lp-vsteps">${vBtns}</div>` : ''}
+        ${anatChips}
         ${b.note ? `<div class="note">${esc(b.note)}</div>` : ''}</div>`;
     } else if (m) {
       const thumbs = media.length > 1
@@ -995,6 +1289,7 @@
         <button type="button" class="lp-subtab" data-lsub="clinical" role="tab" aria-selected="${lesionSubTab === 'clinical'}">📖 요약 · 정리본</button>
       </div>
       <div style="display:grid;gap:8px">${lesionSubTab === 'stage' ? stageTabBody : clinicalTabBody}</div>`;
+    if (videoAnns) bindVideoOverlay($('#lp-vwrap', box), $('#lp-bvid', box), videoAnns, videoDur, false);
   }
 
   function onLesionClick(e) {
@@ -1026,6 +1321,44 @@
     if (mtBtn) {
       mediaTab = mtBtn.dataset.lmediatab === 'video' ? 'video' : 'imaging';
       renderLesionPanel(l);
+      return;
+    }
+    if (e.target.closest('[data-lvlabels]')) {
+      videoLabelsOn = !videoLabelsOn;
+      store.set('vlabels', videoLabelsOn);
+      $$('.lp-vwrap').forEach(w => w.classList.toggle('labels-off', !videoLabelsOn));
+      $$('[data-lvlabels]').forEach(btn => btn.setAttribute('aria-pressed', String(videoLabelsOn)));
+      const pw = $('#lp-vwrap'), pv = $('#lp-bvid');
+      if (pw && pv && l.blender) renderVideoOverlay(pw, pv, l.blender.annotations || [], l.blender.duration || 6.0, false);
+      return;
+    }
+    if (e.target.closest('[data-lvtheater]')) {
+      openVideoTheater(l);
+      return;
+    }
+    const vpBtn = e.target.closest('[data-lvpart]');
+    if (vpBtn) {
+      const pv = $('#lp-bvid');
+      if (pv && vpBtn.dataset.lvt != null) {
+        pv.currentTime = Number(vpBtn.dataset.lvt) || 0;
+        const pw = $('#lp-vwrap');
+        if (pw && l.blender) renderVideoOverlay(pw, pv, l.blender.annotations || [], l.blender.duration || 6.0, false);
+      }
+      if (vpBtn.dataset.lvpart && viewer && viewer.focusPart) {
+        if (blenderMode) exitBlenderUI(true);
+        stopPlay();
+        viewer.focusPart(vpBtn.dataset.lvpart);
+      }
+      return;
+    }
+    const spBtn = e.target.closest('[data-lsurg-posture]');
+    if (spBtn) {
+      stopPlay();
+      const targetPos = spBtn.dataset.lsurgPosture;
+      const next = postureMode === targetPos ? 'standing' : targetPos;
+      applyPosture(next, true);
+      renderLesion3DBar(l);
+      setTimeout(() => applyLesion3D(l, true), 60);
       return;
     }
     const vtBtn = e.target.closest('[data-lvideo-t]');
@@ -1127,12 +1460,15 @@
       stopPlay();
       surgicalOn = !surgicalOn;
       if (surgicalOn) surgicalStep = 1;
+      const sp = (l.surgical && l.surgical.posture) || (l.blender && l.blender.posture);
+      if (surgicalOn && sp && postureMode !== sp) applyPosture(sp, true);
       if (viewer) {
         if (viewer.setSurgicalStep) viewer.setSurgicalStep(surgicalStep);
         viewer.setSurgicalGuideVisible(surgicalOn);
       }
       renderLesion3DBar(l);
       renderLesionPanel(l);
+      if (surgicalOn && sp) setTimeout(() => applyLesion3D(l, true), 60);
       return;
     }
     const mid = e.target.closest('[data-midx]');
@@ -1350,6 +1686,7 @@
     mode = next;
     if (mode !== 'lesions') {
       stopPlay();
+      closeVideoTheater();
       exitBlenderUI(false);
     }
     $$('.at-mode').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
@@ -1573,8 +1910,61 @@
     if (showScenePins && sceneLoaded) applySceneMarkers(sceneLoaded);
     else viewer.clearMarkers();
   });
-  $('#t-bright').value = store.get('bright', 80);
-  $('#t-bright').addEventListener('input', e => { store.set('bright', +e.target.value); viewer && viewer.setBrightness(e.target.value / 100); });
+  syncColorUI();
+  $('#t-bright').addEventListener('input', e => {
+    const v = +e.target.value;
+    store.set('bright', v);
+    const vEl = $('#t-bright-v');
+    if (vEl) vEl.textContent = `${Math.round(v)}%`;
+    viewer && viewer.setBrightness(v / 100);
+  });
+  $('#t-periboost').addEventListener('change', e => {
+    periBoost = !!e.target.checked;
+    store.set('periBoost', periBoost);
+    viewer && viewer.setPeriBoost && viewer.setPeriBoost(periBoost);
+  });
+  $('#t-colorlab').addEventListener('input', e => {
+    const inp = e.target;
+    if (!inp || !inp.dataset || !inp.dataset.ccls || !inp.dataset.ckey) return;
+    const c = inp.dataset.ccls, k = inp.dataset.ckey, v = +inp.value;
+    if (!classStyles[c]) classStyles[c] = { ...CLS_DEFAULT_STYLE[c] };
+    classStyles[c][k] = v;
+    store.set('clsStyles', classStyles);
+    const valEl = $(`#cs-val-${c}-${k}`);
+    if (valEl) valEl.textContent = k === 'hue' ? `${v > 0 ? '+' : ''}${Math.round(v)}°` : `${Math.round(v)}%`;
+    applyColorStylesToViewer();
+  });
+  $('#t-colorlab').addEventListener('click', e => {
+    const pb = e.target.closest('[data-colorpreset]');
+    if (!pb) return;
+    const preset = COLOR_PRESETS[pb.dataset.colorpreset];
+    if (!preset) return;
+    classStyles = cloneClassStyles(preset.styles);
+    periBoost = !!preset.peri;
+    store.set('clsStyles', classStyles);
+    store.set('periBoost', periBoost);
+    store.set('bright', preset.bright);
+    syncColorUI();
+    if (viewer) {
+      if (pb.dataset.colorpreset === 'default' && viewer.resetClassStyles) viewer.resetClassStyles();
+      applyColorStylesToViewer();
+      viewer.setBrightness(preset.bright / 100);
+    }
+  });
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && theaterEl) closeVideoTheater();
+  });
+  window.addEventListener('resize', () => {
+    const l = lesionById.get(lesionId);
+    if (l && l.blender) {
+      const pw = $('#lp-vwrap'), pv = $('#lp-bvid');
+      if (pw && pv) renderVideoOverlay(pw, pv, l.blender.annotations || [], l.blender.duration || 6.0, false);
+      if (theaterEl) {
+        const vw = $('#vt-vwrap', theaterEl), vv = $('#vt-vid', theaterEl);
+        if (vw && vv) renderVideoOverlay(vw, vv, l.blender.annotations || [], l.blender.duration || 6.0, true);
+      }
+    }
+  });
   const sbaseClip = () => {
     const bb = viewer && viewer.getBounds(); if (!bb) return null;
     const h = +$('#t-sbase-h').value / 100;
