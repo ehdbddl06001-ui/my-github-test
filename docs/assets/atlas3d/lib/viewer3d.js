@@ -469,7 +469,7 @@
       else if (S.dim && hasHl) op = Math.min(op, DIM_OP);   // 찾기 — 나머지를 옅게(두꺼운 근육 · 뼈에 묻혀도 찾은 것이 보이게)
       var surgStep1 = !!(S.surgicalOn && S.surgicalSpec && S.surgicalStep === 1);
       if (S.lesionMode && S.lesionMuscleFade && !surgStep1 && p.cls === 'muscle' && !S.hl.has(m) && !S.riskHl.has(m) && S.classOp.muscle == null) {
-        op = Math.min(op, (S.periBoost && m.userData.nearLesion) ? 0.34 : 0.12);
+        op = Math.min(op, (S.periBoost && m.userData.nearLesion) ? 0.15 : 0.07);
       }
       if (S.lesionMode && S.periBoost && m.userData.nearLesion && (p.cls === 'artery' || p.cls === 'vein' || p.cls === 'nerve') && S.classOp[p.cls] == null && !S.ghost) {
         op = Math.max(op, 0.94);
@@ -701,12 +701,13 @@
     // 덜 가리는 방향 찾기 — 방향 27개 × 점 3개 광선을 한 번에 하면 큰 장면(전신)에서 1초 넘게 화면이 멈춤 →
     // 12 ms 씩 나눠 계산하고 끝나면 cb(방향). 다시 강조하거나 사용자가 돌리기 시작하면(controls start) 그만둠(2026-10-17).
     var bestJob = 0;
-    function bestDirAsync(set, dist, cb) {
+    function bestDirAsync(set, dist, cb, focusCenter) {
       var job = ++bestJob;
       var b = worldBoxOf(set), c = new THREE.Vector3(), sz = new THREE.Vector3();
       b.getCenter(c); b.getSize(sz);
+      if (focusCenter) c.copy(focusCenter);
       var ax = sz.x >= sz.y && sz.x >= sz.z ? new THREE.Vector3(1, 0, 0) : sz.y >= sz.z ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, 0, 1);
-      var L = Math.max(sz.x, sz.y, sz.z) * 0.3;
+      var L = Math.min(26, Math.max(sz.x, sz.y, sz.z) * 0.16);
       var samples = [c.clone(), c.clone().addScaledVector(ax, L), c.clone().addScaledVector(ax, -L)];
       // 가릴 수 있는 것 = 대상 둘레 dist 안에 걸치는 부품만(광선이 그 거리까지만 감) — 전신 장면에서 1초 넘던 계산을 줄임
       var reach = dist * 1.05 + L + sz.length() / 2;
@@ -718,10 +719,14 @@
         return tmpC.distanceTo(c) - bs.radius < reach;
       });
       var cur = camera.position.clone().sub(controls.target).normalize();
-      var dirs = [cur];
-      [-1, 0, 1].forEach(function (x) { [-1, 0, 1].forEach(function (y) { [-1, 0, 1].forEach(function (z) {
-        if (x || y || z) dirs.push(new THREE.Vector3(x, y, z).normalize());
-      }); }); });
+      var dirs = [];
+      if (Math.abs(cur.y) <= 0.45 && cur.lengthSq() > 1e-4) dirs.push(cur);
+      [-0.10, 0.08, 0.28].forEach(function (elevY) {
+        for (var ai = 0; ai < 8; ai++) {
+          var ang = (ai * Math.PI) / 4;
+          dirs.push(new THREE.Vector3(Math.sin(ang), elevY, Math.cos(ang)).normalize());
+        }
+      });
       var rc = new THREE.Raycaster(), best = null;
       function evalDir(k) {
         var d = dirs[k], score = 0;
@@ -736,11 +741,12 @@
             if (set.has(o)) break;               // 대상에 닿음 — 그 앞의 것만 센다
             if (seen.has(o)) continue;
             seen.add(o);
-            score += o.material.opacity > 0.5 ? 1 : 0.3;
+            var op = o.material.opacity;
+            score += op > 0.5 ? 1 : (op <= 0.28 ? 0.08 : 0.25);
           }
         });
-        // 같은 점수면 지금 방향 → 앞쪽(+Z) 을 조금 우대
-        score -= (k === 0 ? 0.25 : 0) + Math.max(0, d.z) * 0.1;
+        // 같은 점수면 자연스러운 수평·전외측 시야(+Z, 낮은 |Y|)를 우대하고 절단면 직하/직상 시야를 피함
+        score += 0.18 * Math.abs(d.y) - (k === 0 && dirs.length > 24 ? 0.18 : 0) - Math.max(0, d.z) * 0.14;
         if (!best || score < best.s) best = { s: score, d: d };
       }
       var k = 0;
@@ -749,7 +755,7 @@
         var t0 = performance.now();
         while (k < dirs.length && performance.now() - t0 < 12) evalDir(k++);
         if (k < dirs.length) setTimeout(step, 0);
-        else cb(best ? best.d : cur);
+        else cb(best ? best.d : (cur.lengthSq() > 1e-4 ? cur : new THREE.Vector3(0, 0.12, 1)));
       })();
     }
     function fitDist(sphereR) {
@@ -1222,7 +1228,7 @@
       }
       var span = maxProj - minProj;
       if (span > 1e-3) {
-        var lo = minProj + span * 0.14, hi = maxProj - span * 0.14;
+        var lo = minProj + span * 0.05, hi = maxProj - span * 0.05;
         if (0 < lo) P.addScaledVector(N, lo);
         else if (0 > hi) P.addScaledVector(N, hi);
       }
@@ -1785,12 +1791,52 @@
       b.getSize(sz);
       b.getCenter(Cdisc);
       var medW = medianSize(sz);
+
+      // Measure real anatomical disc plane tilt (L5-S1 lordosis slope) from midline anterior/posterior vertices
+      var basePos = g.getAttribute('position');
+      var antY = 0, antZ = 0, antN = 0, postY = 0, postZ = 0, postN = 0;
+      for (var mi = 0; mi < basePos.count; mi++) {
+        var mvx = basePos.getX(mi), mvy = basePos.getY(mi), mvz = basePos.getZ(mi);
+        if (Math.abs(mvx - Cdisc.x) < sz.x * 0.22) {
+          if (mvz > Cdisc.z + sz.z * 0.22) { antY += mvy; antZ += mvz; antN++; }
+          else if (mvz < Cdisc.z - sz.z * 0.22) { postY += mvy; postZ += mvz; postN++; }
+        }
+      }
+      var tilt = (antN >= 3 && postN >= 3)
+        ? Math.atan2((antY / antN) - (postY / postN), Math.max(1, (antZ / antN) - (postZ / postN)))
+        : 0;
+      var discRight = new THREE.Vector3(1, 0, 0);
+      var discAnt = new THREE.Vector3(0, Math.sin(tilt), Math.cos(tilt)).normalize();
+      var discUp = new THREE.Vector3(0, Math.cos(tilt), -Math.sin(tilt)).normalize();
+
+      // Compute tight half-extents & actual posterior midline arc inside the tilted disc frame
+      var minLx = Infinity, maxLx = -Infinity, minLy = Infinity, maxLy = -Infinity, minLz = Infinity, maxLz = -Infinity;
+      for (var ei = 0; ei < basePos.count; ei++) {
+        var ex = basePos.getX(ei) - Cdisc.x, ey = basePos.getY(ei) - Cdisc.y, ez = basePos.getZ(ei) - Cdisc.z;
+        var elx = ex;
+        var ely = ey * discUp.y + ez * discUp.z;
+        var elz = ey * discAnt.y + ez * discAnt.z;
+        if (elx < minLx) minLx = elx; if (elx > maxLx) maxLx = elx;
+        if (ely < minLy) minLy = ely; if (ely > maxLy) maxLy = ely;
+        if (elz < minLz) minLz = elz; if (elz > maxLz) maxLz = elz;
+      }
+      var rxHalf = Math.max(2, (maxLx - minLx) * 0.5);
+      var ryHalf = Math.max(1.5, (maxLy - minLy) * 0.5);
+      var rzHalf = Math.max(2, (maxLz - minLz) * 0.5);
+      var cenLx = 0.5 * (minLx + maxLx), cenLy = 0.5 * (minLy + maxLy), cenLz = 0.5 * (minLz + maxLz);
+      var Cplane = Cdisc.clone()
+        .addScaledVector(discRight, cenLx)
+        .addScaledVector(discUp, cenLy)
+        .addScaledVector(discAnt, cenLz);
+
       var hRaw = new THREE.Vector3().fromArray(spec.offset || [0.22, -0.05, -0.45]);
-      var hDirXZ = new THREE.Vector3(hRaw.x, 0, hRaw.z);
-      if (hDirXZ.lengthSq() < 1e-6) hDirXZ.set(0.35, 0, -0.94);
-      hDirXZ.normalize();
-      var hDir = hRaw.clone().normalize();
-      var perpXZ = new THREE.Vector3(-hDirXZ.z, 0, hDirXZ.x).normalize();
+      var hPlX = hRaw.x;
+      var hPlZ = hRaw.y * discAnt.y + hRaw.z * discAnt.z;
+      if (Math.hypot(hPlX, hPlZ) < 1e-4) { hPlX = 0.35; hPlZ = -0.94; }
+      var hPlLen = Math.hypot(hPlX, hPlZ);
+      hPlX /= hPlLen; hPlZ /= hPlLen;
+      var hDirWorld = discRight.clone().multiplyScalar(hPlX).addScaledVector(discAnt, hPlZ).normalize();
+      var perpWorld = new THREE.Vector3().crossVectors(discUp, hDirWorld).normalize();
 
       var bulgeK = clamp01(sev / 0.32);
       var protrK = clamp01((sev - 0.30) / 0.32);
@@ -1798,50 +1844,68 @@
       var seqK = clamp01((sev - 0.84) / 0.16);
       var tearW = clamp01((sev - 0.24) / 0.32);
 
-      // 1. Deform the real Annulus Fibrosus mesh: height collapse, posterolateral bulge restrained at midline PLL, radial tear cleft
+      // 1. Deform real Annulus Fibrosus + Endplate rim mesh: rounded rim shoulder, axial collapse along discUp, posterolateral bulge restrained at midline PLL
       var pos = g.getAttribute('position');
-      var baseC = (m.userData.baseColor || new THREE.Color('#d8d2c5')).clone();
+      var baseC = (m.userData.baseColor || new THREE.Color('#d6cfc0')).clone();
+      var endplateC = new THREE.Color(vivid ? '#cfe4f7' : '#dce6ee');
+      var junctionC = new THREE.Color(vivid ? '#b8cde0' : '#c7cfd6');
       var desicC = new THREE.Color(vivid ? '#a89a8c' : '#968b7e');
       var strainC = new THREE.Color(vivid ? '#f59e0b' : '#b45309');
       var tearC = new THREE.Color(vivid ? '#be123c' : '#881337');
       var tmpC = new THREE.Color();
       var cArr = new Float32Array(pos.count * 3);
-      var rxHalf = Math.max(1, sz.x * 0.5), ryHalf = Math.max(1, sz.y * 0.5), rzHalf = Math.max(1, sz.z * 0.5);
       var tearSum = new THREE.Vector3(), tearCnt = 0;
 
       for (var i = 0; i < pos.count; i++) {
         var vx = pos.getX(i), vy = pos.getY(i), vz = pos.getZ(i);
-        var ux = vx - Cdisc.x, uy = vy - Cdisc.y, uz = vz - Cdisc.z;
-        var nxD = ux / rxHalf, nyD = uy / ryHalf, nzD = uz / rzHalf;
-        var rXZ = Math.hypot(nxD, nzD) || 0.001;
-        var xzLen = Math.hypot(ux, uz) || 0.001;
-        var rDirX = ux / xzLen, rDirZ = uz / xzLen;
-        var align = rDirX * hDirXZ.x + rDirZ * hDirXZ.z;
+        var ux = vx - Cplane.x, uy = vy - Cplane.y, uz = vz - Cplane.z;
+        var lx = ux;
+        var lyTilt = uy * discUp.y + uz * discUp.z;
+        var lzAnt = uy * discAnt.y + uz * discAnt.z;
+        var nxD = lx / rxHalf, nyD = lyTilt / ryHalf, nzD = lzAnt / rzHalf;
+        var rPlane = Math.hypot(nxD, nzD) || 0.001;
+        var planeLen = Math.hypot(lx, lzAnt) || 0.001;
+        var rDirX = lx / planeLen, rDirZ = lzAnt / planeLen;
+
+        // Subtle anatomical rounding of sharp superior/inferior epiphyseal ring rims
+        var rimShoulder = rPlane > 0.72 ? (1.0 - 0.08 * Math.pow(Math.min(1, Math.abs(nyD)), 3.0) * clamp01((rPlane - 0.72) / 0.28)) : 1.0;
+        lx *= rimShoulder; lzAnt *= rimShoulder;
+
+        var align = rDirX * hPlX + rDirZ * hPlZ;
         var postW = clamp01((-nzD + 0.15) * 0.9);
         var midBand = Math.exp(-Math.pow(nxD / 0.26, 2)) * clamp01(-nzD);
         var midRestraint = 1.0 - 0.62 * midBand;
 
-        var nvy = Cdisc.y + uy * (1.0 - 0.22 * sev * (0.65 + 0.35 * postW));
-        var bulgeBell = Math.pow(clamp01((align - 0.08) / 0.92), 1.5) * clamp01((rXZ - 0.32) / 0.68) * midRestraint;
-        var endplateEnv = clamp01(1.0 - 0.28 * nyD * nyD);
+        var collapsedLy = lyTilt * (1.0 - 0.22 * sev * (0.65 + 0.35 * postW));
+        var bulgeBell = Math.pow(clamp01((align - 0.08) / 0.92), 1.5) * clamp01((rPlane - 0.32) / 0.68) * midRestraint;
+        var endplateEnv = clamp01(1.0 - 0.30 * nyD * nyD);
         var bulgeDist = bulgeBell * endplateEnv * medW * (0.13 * bulgeK + 0.08 * sev);
 
-        var tearZone = Math.exp(-Math.pow((1.0 - align) / 0.055, 2) - Math.pow(nyD / 0.44, 2)) * clamp01((rXZ - 0.55) / 0.45);
+        var tearZone = Math.exp(-Math.pow((1.0 - align) / 0.058, 2) - Math.pow(nyD / 0.44, 2)) * clamp01((rPlane - 0.55) / 0.45);
         var tearCleft = -medW * 0.065 * tearW * tearZone * clamp01(tearZone * 1.4 - 0.35);
         var tearLip = medW * 0.052 * tearW * tearZone * (1.0 - tearZone) * 3.8;
         var radialBump = bulgeDist + tearCleft + tearLip;
 
-        var nvx = vx + (hDirXZ.x * 0.68 + rDirX * 0.32) * radialBump;
-        var nvz = vz + (hDirXZ.z * 0.68 + rDirZ * 0.32) * radialBump;
+        var nlx = lx + (hPlX * 0.68 + rDirX * 0.32) * radialBump;
+        var nlz = lzAnt + (hPlZ * 0.68 + rDirZ * 0.32) * radialBump;
+
+        var nvx = Cplane.x + nlx;
+        var nvy = Cplane.y + collapsedLy * discUp.y + nlz * discAnt.y;
+        var nvz = Cplane.z + collapsedLy * discUp.z + nlz * discAnt.z;
         pos.setXYZ(i, nvx, nvy, nvz);
 
-        if (align > 0.88 && rXZ > 0.72 && Math.abs(nyD) < 0.48) {
+        if (align > 0.88 && rPlane > 0.72 && Math.abs(nyD) < 0.48) {
           tearSum.x += nvx; tearSum.y += nvy; tearSum.z += nvz; tearCnt++;
         }
 
-        var lam = 0.5 + 0.5 * Math.sin(rXZ * 22.0 + nyD * 1.1);
-        tmpC.copy(baseC).lerp(desicC, (0.28 + 0.22 * lam) * sev);
-        tmpC.lerp(strainC, clamp01(bulgeBell * sev * (vivid ? 0.45 : 0.30)));
+        // Layer-differentiated disc coloring: outer lamellar Annulus Fibrosus -> epiphyseal junction -> hyaline Endplate
+        var lam = 0.5 + 0.5 * Math.sin(rPlane * 24.0 + Math.atan2(nzD, nxD) * 2.0 + nyD * 1.1);
+        tmpC.copy(baseC).lerp(desicC, (0.24 + 0.20 * lam) * (0.35 + 0.65 * sev));
+        var epMix = clamp01((Math.abs(nyD) - 0.64) / 0.24) * clamp01(1.0 - Math.max(0, rPlane - 0.88) / 0.14);
+        var juncMix = Math.exp(-Math.pow((Math.abs(nyD) - 0.68) / 0.11, 2));
+        tmpC.lerp(junctionC, juncMix * 0.55);
+        tmpC.lerp(endplateC, epMix * 0.88);
+        tmpC.lerp(strainC, clamp01(bulgeBell * sev * (vivid ? 0.45 : 0.30)) * (1.0 - epMix * 0.7));
         tmpC.lerp(tearC, clamp01(tearZone * tearW * (vivid ? 0.92 : 0.78)));
         cArr[3 * i] = tmpC.r; cArr[3 * i + 1] = tmpC.g; cArr[3 * i + 2] = tmpC.b;
       }
@@ -1851,50 +1915,146 @@
       g.computeBoundingSphere();
 
       var discMesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({
-        color: 0xffffff, vertexColors: true, bumpMap: TEX.boneBump, bumpScale: 0.24,
+        color: 0xffffff, vertexColors: true, bumpMap: TEX.boneBump, bumpScale: 0.22,
         emissive: vivid ? new THREE.Color('#7f1d1d') : new THREE.Color(0x000000), emissiveIntensity: vivid ? 0.14 * tearW : 0,
-        roughness: 0.42, metalness: 0.04, side: THREE.DoubleSide
+        roughness: 0.40, metalness: 0.04, side: THREE.DoubleSide
       }));
       discMesh.userData.sourceMesh = m;
       lesionGroup.add(discMesh);
       m.userData.replacedByLesion = true;
 
+      // 2. Superior & Inferior Hyaline Cartilaginous Endplate Caps conforming smoothly to tilted L5/S1 endplate surfaces
+      var discQuat = new THREE.Quaternion().setFromRotationMatrix(
+        new THREE.Matrix4().makeBasis(discRight, discUp, discAnt)
+      );
+      var epMat = new THREE.MeshStandardMaterial({
+        color: vivid ? '#cfe6f7' : '#dbe5ed',
+        roughness: 0.22, metalness: 0.05, transparent: true, opacity: 0.88
+      });
+      var epScaleY = 1.0 - 0.19 * sev;
+      [-1, 1].forEach(function (sgn) {
+        var epG = new THREE.CylinderGeometry(1.0, 0.96, Math.max(0.65, ryHalf * 0.16), 36, 1, false);
+        var ePos = epG.getAttribute('position');
+        for (var k = 0; k < ePos.count; k++) {
+          var px = ePos.getX(k), py = ePos.getY(k), pz = ePos.getZ(k);
+          var rr = Math.hypot(px, pz) || 1;
+          var ang = Math.atan2(pz, px);
+          // Kidney-bean intervertebral disc silhouette (gently concave posteriorly toward canal at pz < 0)
+          var kidney = (pz < 0 ? 1.0 - 0.16 * Math.exp(-Math.pow(px / 0.42, 2)) : 1.0) * (0.98 + 0.02 * Math.cos(2 * ang));
+          var cupY = (rr * rr) * 0.08 * ryHalf * sgn;
+          ePos.setXYZ(k, px * rxHalf * 0.87 * kidney, py + cupY, pz * rzHalf * 0.83 * kidney);
+        }
+        epG.computeVertexNormals();
+        var epMesh = new THREE.Mesh(epG, epMat);
+        epMesh.quaternion.copy(discQuat);
+        epMesh.position.copy(Cplane).addScaledVector(discUp, sgn * ryHalf * 0.90 * epScaleY);
+        epMesh.raycast = function () {};
+        lesionGroup.add(epMesh);
+      });
+
+      // 3. Central Hydrated Gelatinous Nucleus Pulposus core (visible under 3D Cross-Section Slicer!)
+      var coreG = new THREE.SphereGeometry(1.0, 22, 14);
+      var coreP = coreG.getAttribute('position');
+      for (var ci = 0; ci < coreP.count; ci++) {
+        coreP.setXYZ(ci,
+          coreP.getX(ci) * rxHalf * 0.40,
+          coreP.getY(ci) * ryHalf * 0.56 * epScaleY,
+          coreP.getZ(ci) * rzHalf * 0.36
+        );
+      }
+      coreG.computeVertexNormals();
+      var nucCore = new THREE.Mesh(coreG, new THREE.MeshStandardMaterial({
+        color: vivid ? '#f47292' : '#e6b8b8',
+        emissive: vivid ? '#831843' : '#000000', emissiveIntensity: vivid ? 0.16 : 0,
+        roughness: 0.24, metalness: 0.03
+      }));
+      nucCore.quaternion.copy(discQuat);
+      nucCore.position.copy(Cplane).addScaledVector(discAnt, -rzHalf * 0.06);
+      nucCore.raycast = function () {};
+      lesionGroup.add(nucCore);
+
       var tearPt = tearCnt >= 3 ? tearSum.divideScalar(tearCnt) : anchorPointFor(m, spec.rel, 0.78);
 
-      // 2. Midline Posterior Longitudinal Ligament (PLL) band showing posterolateral escape mechanics
-      var pllGeo = new THREE.BoxGeometry(Math.max(1.8, sz.x * 0.16), sz.y * 1.18, Math.max(0.6, sz.z * 0.05));
+      // 4. Anatomically Conformed Curved Hourglass Posterior Longitudinal Ligament (PLL) Ribbon (narrow over vertebral bodies, flaring across disc)
+      var nRows = 14, nCols = 6;
+      var pllPos = [], pllIdx = [];
+      var dPosArr = g.getAttribute('position');
+      function postZAtTilt(lyTarget, lxTarget) {
+        var bestD2 = Infinity, bestZ = -rzHalf;
+        for (var pi = 0; pi < dPosArr.count; pi++) {
+          var qx = dPosArr.getX(pi) - Cplane.x, qy = dPosArr.getY(pi) - Cplane.y, qz = dPosArr.getZ(pi) - Cplane.z;
+          var qly = qy * discUp.y + qz * discUp.z;
+          var qlz = qy * discAnt.y + qz * discAnt.z;
+          if (qlz > 0) continue;
+          var d2 = (qx - lxTarget) * (qx - lxTarget) + (qly - lyTarget) * (qly - lyTarget) * 2.2;
+          if (d2 < bestD2) { bestD2 = d2; bestZ = qlz; }
+        }
+        return bestD2 < (medW * medW * 0.25) ? bestZ : -rzHalf * 0.92;
+      }
+      var pllSpanY = ryHalf * 2.15;
+      for (var ri = 0; ri <= nRows; ri++) {
+        var vt = (ri / nRows) * 2.0 - 1.0; // -1..+1 along tilted discUp spanning sacrum -> disc -> L5 body
+        var syLocal = vt * pllSpanY;
+        var discBell = Math.exp(-Math.pow(vt / 0.56, 2)); // wide denticulate flare across disc space, narrow strap over bodies
+        var halfW = rxHalf * (0.13 + 0.24 * discBell);
+        var tentPost = (sev > 0.15 ? medW * 0.03 * sev * discBell : 0);
+        for (var ci2 = 0; ci2 <= nCols; ci2++) {
+          var u = (ci2 / nCols) * 2.0 - 1.0;
+          var sxLocal = u * halfW;
+          var baseLz = postZAtTilt(clamp01(Math.abs(syLocal) / (ryHalf * 0.96)) * (syLocal >= 0 ? ryHalf * 0.92 : -ryHalf * 0.92), sxLocal);
+          // Slight anterior curvature around posterolateral disc corners + flush posterior offset (-0.55 mm)
+          var wrapAnt = (u * u) * medW * (0.045 * discBell + 0.015);
+          var slz = baseLz - 0.55 - tentPost * (1.0 - u * u) + wrapAnt;
+          var wx = Cplane.x + sxLocal;
+          var wy = Cplane.y + syLocal * discUp.y + slz * discAnt.y;
+          var wz = Cplane.z + syLocal * discUp.z + slz * discAnt.z;
+          pllPos.push(wx, wy, wz);
+        }
+      }
+      var rowStride = nCols + 1;
+      for (var r2 = 0; r2 < nRows; r2++) {
+        for (var c2 = 0; c2 < nCols; c2++) {
+          var i0 = r2 * rowStride + c2, i1 = i0 + 1, i2 = i0 + rowStride, i3 = i2 + 1;
+          pllIdx.push(i0, i1, i3, i0, i3, i2);
+        }
+      }
+      var pllGeo = new THREE.BufferGeometry();
+      pllGeo.setAttribute('position', new THREE.Float32BufferAttribute(pllPos, 3));
+      pllGeo.setIndex(pllIdx);
+      pllGeo.computeVertexNormals();
       var pll = new THREE.Mesh(pllGeo, new THREE.MeshStandardMaterial({
-        color: vivid ? '#e2e8f0' : '#d6d3d1', roughness: 0.48, transparent: true, opacity: 0.56
+        color: vivid ? '#f1f5f9' : '#e5e0d5',
+        roughness: 0.44, metalness: 0.04, transparent: true, opacity: 0.64, side: THREE.DoubleSide
       }));
-      pll.position.set(Cdisc.x, Cdisc.y, b.min.z - Math.max(0.5, sz.z * 0.02));
       pll.raycast = function () {};
       lesionGroup.add(pll);
 
       if (sev <= 0.03) return;
 
-      // 3. Frayed crimson annular fissure collar at posterior exit defect
+      // 5. Frayed crimson annular fissure collar at posterior exit defect
       if (tearW > 0.05) {
         var rTear = Math.max(1.4, medW * (0.09 + 0.06 * protrK + 0.03 * extrK));
         var ringG = new THREE.TorusGeometry(rTear, Math.max(0.45, rTear * 0.26), 10, 24);
         var rPos = ringG.getAttribute('position');
-        for (var ri = 0; ri < rPos.count; ri++) {
-          var rvx = rPos.getX(ri), rvy = rPos.getY(ri), rvz = rPos.getZ(ri);
+        for (var rj = 0; rj < rPos.count; rj++) {
+          var rvx = rPos.getX(rj), rvy = rPos.getY(rj), rvz = rPos.getZ(rj);
           var ang = Math.atan2(rvy, rvx);
           var jag = 1.0 + 0.06 * Math.sin(3 * ang) + 0.04 * Math.cos(5 * ang + 0.8);
-          rPos.setXYZ(ri, rvx * jag * 1.38, rvy * jag * 0.42, rvz);
+          rPos.setXYZ(rj, rvx * jag * 1.38, rvy * jag * 0.42, rvz);
         }
         ringG.computeVertexNormals();
         var tearRing = new THREE.Mesh(ringG, new THREE.MeshStandardMaterial({
           color: vivid ? '#e11d48' : '#881337',
           emissive: vivid ? '#9f1239' : '#450a0a', emissiveIntensity: vivid ? 0.42 : 0.18, roughness: 0.34
         }));
+        var ringBasis = new THREE.Matrix4().makeBasis(perpWorld, discUp, hDirWorld);
+        tearRing.quaternion.setFromRotationMatrix(ringBasis);
         tearRing.position.copy(tearPt);
-        tearRing.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), hDirXZ);
         tearRing.userData.sourceMesh = m;
         lesionGroup.add(tearRing);
       }
 
-      // 4. Organic Non-Spherical Herniated Nucleus Pulposus (Bulge -> Broad Protrusion -> Pinched-Neck Lobulated Extrusion -> Caudal Sequestration)
+      // 6. Organic Non-Spherical Herniated Nucleus Pulposus (Bulge -> Broad Protrusion -> Pinched-Neck Lobulated Extrusion -> Caudal Sequestration)
       var nGeo = new THREE.IcosahedronGeometry(1.0, 3);
       var nPos = nGeo.getAttribute('position');
       var ncArr = new Float32Array(nPos.count * 3);
@@ -1914,10 +2074,10 @@
         var bulgeProfile = (1.0 - 0.45 * s) * (1.0 - Math.max(protrK, extrK)) + Math.sin(Math.pow(s, 0.72) * Math.PI) * Math.max(protrK, extrK);
         var lobeW = 1.0 + (0.16 + 0.16 * extrK) * Math.sin(3.0 * radA + 0.8) + 0.10 * Math.cos(5.0 * s + x * 2.4);
         var radScale = (baseW * (1.0 - s) + capW * s) * (0.45 + 0.55 * Math.max(0.35, bulgeProfile)) * neckPinch * lobeW;
-        var lx = x * radScale;
-        var ly = y * vertH * neckPinch * (0.78 + 0.22 * lobeW) - (s * s) * medW * (0.06 * protrK + 0.14 * extrK + 0.10 * seqK);
-        var lz = s * reachL;
-        nPos.setXYZ(ni, lx, ly, lz);
+        var lxH = x * radScale;
+        var lyH = y * vertH * neckPinch * (0.78 + 0.22 * lobeW) - (s * s) * medW * (0.06 * protrK + 0.14 * extrK + 0.10 * seqK);
+        var lzH = s * reachL;
+        nPos.setXYZ(ni, lxH, lyH, lzH);
 
         var vColorMix = clamp01((1.0 - s) * 0.65 + (neckPinch < 0.75 ? (1.0 - neckPinch) * 1.4 : 0));
         tmpC.copy(nucCoreC).lerp(nucFringeC, vColorMix);
@@ -1926,7 +2086,7 @@
       nGeo.setAttribute('color', new THREE.BufferAttribute(ncArr, 3));
       nGeo.computeVertexNormals();
 
-      var hBasis = new THREE.Matrix4().makeBasis(perpXZ, new THREE.Vector3(0, 1, 0), hDirXZ);
+      var hBasis = new THREE.Matrix4().makeBasis(perpWorld, discUp, hDirWorld);
       var nucMesh = new THREE.Mesh(nGeo, new THREE.MeshStandardMaterial({
         color: 0xffffff, vertexColors: true, bumpMap: TEX.tumorBump, bumpScale: 0.28,
         emissive: vivid ? new THREE.Color('#9f1239') : new THREE.Color(0x000000), emissiveIntensity: vivid ? 0.34 : 0,
@@ -1934,15 +2094,15 @@
       }));
       nucMesh.quaternion.setFromRotationMatrix(hBasis);
       nucMesh.position.copy(tearPt)
-        .addScaledVector(hDirXZ, -medW * 0.03 + seqK * medW * 0.14)
-        .add(new THREE.Vector3(0, -seqK * medW * 0.11, 0));
+        .addScaledVector(hDirWorld, -medW * 0.03 + seqK * medW * 0.14)
+        .addScaledVector(discUp, -seqK * medW * 0.11);
       nucMesh.userData.sourceMesh = m;
       lesionGroup.add(nucMesh);
 
       if (sev > 0.55) {
         var impingePt = tearPt.clone()
-          .addScaledVector(hDirXZ, reachL * 0.85 + seqK * medW * 0.12)
-          .add(new THREE.Vector3(0, -medW * (0.08 * extrK + 0.12 * seqK), 0));
+          .addScaledVector(hDirWorld, reachL * 0.85 + seqK * medW * 0.12)
+          .addScaledVector(discUp, -medW * (0.08 * extrK + 0.12 * seqK));
         var haloN = new THREE.Mesh(
           new THREE.IcosahedronGeometry(Math.max(2.0, medW * 0.22), 2),
           new THREE.MeshBasicMaterial({
@@ -3210,11 +3370,21 @@
           S.autoFit = false;
           var b = worldBoxOf(focusSet), c = new THREE.Vector3(), sz = new THREE.Vector3();
           b.getCenter(c); b.getSize(sz);
-          var r = Math.max(sz.length() / 2, 22), dist = fitDist(r * 1.25);
-          fly(c, dist, null);
-          if (o.bestView) {
-            var hl = S.hl;
-            bestDirAsync(focusSet, dist, function (d) { if (S.hl === hl && S.lesionMode) fly(c, dist, d); });
+          var r = Math.max(sz.length() / 2, 22);
+          var fm = (o.focusPart && focusSet.size === 1) ? Array.from(focusSet)[0] : null;
+          if (fm && Array.isArray(o.focusRel) && Math.max(sz.x, sz.y, sz.z) > medianSize(sz) * 2.1) {
+            c = toWorldPt(anchorPointFor(fm, o.focusRel, 0.45));
+            r = Math.max(36, Math.min(medianSize(sz) * 1.05, 86));
+          }
+          var dist = fitDist(r * 1.25);
+          if (Array.isArray(o.viewDir) && o.viewDir.length >= 3) {
+            fly(c, dist, toWorldDir(new THREE.Vector3().fromArray(o.viewDir)));
+          } else {
+            fly(c, dist, null);
+            if (o.bestView) {
+              var hl = S.hl;
+              bestDirAsync(focusSet, dist, function (d) { if (S.hl === hl && S.lesionMode) fly(c, dist, d); }, c);
+            }
           }
         }
         return Array.from(S.hl).map(function (m) { return m.userData.part.id; });

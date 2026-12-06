@@ -407,6 +407,8 @@ def _normalize_model3d(item: dict[str, Any], marker_obj: dict[str, Any]) -> dict
     for num_key in ("bulge", "radius", "length", "amplitude"):
         if raw.get(num_key) is not None:
             out[num_key] = float(raw[num_key])
+    if "view_dir" in raw:
+        out["viewDir"] = _float_list(raw.get("view_dir"), [0.0, 0.12, 1.0], 3)
     if raw.get("count") is not None:
         out["count"] = int(raw["count"])
     if raw.get("style"):
@@ -454,6 +456,8 @@ def _normalize_blender_view(raw: dict[str, Any]) -> dict[str, Any]:
             out[k] = str(raw[k])
     if raw.get("duration") is not None:
         out["duration"] = float(raw["duration"])
+    if raw.get("poster_t") is not None:
+        out["poster_t"] = round(float(raw["poster_t"]), 4)
     if isinstance(raw.get("stages"), list) and raw["stages"]:
         out["stages"] = [
             {"t": float(s.get("t") or 0.0), "label": str(s.get("label") or "")}
@@ -507,7 +511,7 @@ def _normalize_blender(item: dict[str, Any]) -> dict[str, Any] | None:
         if norm_views:
             out["views"] = norm_views
             first = norm_views[0]
-            for fk in ("video", "poster", "posture", "posture_label", "label", "note", "duration", "stages", "annotations"):
+            for fk in ("video", "poster", "poster_t", "posture", "posture_label", "label", "note", "duration", "stages", "annotations"):
                 if fk not in out and fk in first:
                     out[fk] = first[fk]
     return out or None
