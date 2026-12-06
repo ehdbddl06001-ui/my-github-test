@@ -1,14 +1,14 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-12-05",
+ "generated": "2026-12-06",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4601,
+  "total": 4604,
   "byType": {
+   "paper": 1027,
    "concept": 279,
-   "paper": 1024,
    "imaging": 905,
    "kmle": 2064,
    "usmle": 312,
@@ -16,8 +16,8 @@ window.MEDKOS_INDEX = {
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 382,
-   "Nephrology": 286,
+   "Cardiology": 383,
+   "Nephrology": 287,
    "Infectious Disease": 264,
    "Pediatrics": 251,
    "Obstetrics & Gynecology": 184,
@@ -36,7 +36,7 @@ window.MEDKOS_INDEX = {
    "Pulmonology": 133,
    "Surgery": 133,
    "Hematology": 130,
-   "Laboratory Medicine": 107,
+   "Laboratory Medicine": 108,
    "산부인과": 105,
    "호흡기": 56,
    "소화기": 54,
@@ -83,13 +83,64 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "medium": 1334,
+   "medium": 1337,
    "high": 3263,
    "low": 4
   },
   "tagCount": 5189
  },
  "docs": [
+  {
+   "id": "paper-2026-1027",
+   "type": "paper",
+   "unit": "",
+   "topic": "Laboratory Medicine",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / BMC infectious diseases",
+   "confidence": "medium",
+   "date": "2026-12-06",
+   "path": "content/papers/2026/2026-12-06_paper-2026-1027_clinical_utility_of_myxovirus_resistance_protein_a_mxa_for_d.md",
+   "snippet": "Title Clinical utility of Myxovirus resistance protein A (MxA) for differentiation between viral and bacterial infection in adult acute care: a prospective observational study Authors Muller Jiri, Rajdl Daniel, Vimmerova Hana, Matejovic Mar",
+   "text": "Laboratory Medicine scraped pubmed PubMed / BMC infectious diseases Title Clinical utility of Myxovirus resistance protein A (MxA) for differentiation between viral and bacterial infection in adult acute care: a prospective observational study Authors Muller Jiri, Rajdl Daniel, Vimmerova Hana, Matejovic Martin Journal / DOI BMC infectious diseases · DOI: 10.1186/s12879 026 14385 1 · PMID: 43140086 https://pubmed.ncbi.nlm.nih.gov/43140086/ Abstract BACKGROUND: Distinguishing between viral and bacterial infections remains a diagnostic challenge with major implications for treatment and appropriate antibiotic use. This study aimed to evaluate the performance of Myxovirus resistance protein A (MxA) as a marker of viral infection in acutely ill adult patients. METHODS: A total of 869 consecutive adult patients was allocated into groups based on the presence or absence of infection and its etiology. The effectiveness of MxA and MxA based ratios in identifying viral infections was evaluated and results were compared with an optimal statistical model obtained through multiple linear regression analysis. Confounding factors influencing MxA production were identified. Additionally, we developed an algorithm to guide antibiotic prescription in a subgroup of patients with respiratory tract infections. RESULTS: MxA was significantly elevated in viral infections and coinfections. With an AUC of 0.87, a sensitivity of 79.8% and a specificity of 87.1% at an optimal cut off of 21 µg/l, MxA exhibited a high diagnostic yield. Combining MxA with CRP and procalcitonin further enhanced its performance and was comparable to that of the optimal statistical model. The magnitude of MxA production differed by viral etiology. Comorbidities were not associated with any consistent alteration in MxA expression. CONCLUSION: MxA is a reliable biomarker for distinguishing viral from bacterial infections in acutely ill adults. The MxA/PCT ratio further improves diagnostic accuracy and may support future antibiotic stewardship strategies. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1026",
+   "type": "paper",
+   "unit": "",
+   "topic": "Nephrology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Journal of cardiovascular medicine (Hagerstown, Md.)",
+   "confidence": "medium",
+   "date": "2026-12-06",
+   "path": "content/papers/2026/2026-12-06_paper-2026-1026_waiting_time_before_transcatheter_aortic_valve_implantation_.md",
+   "snippet": "Title Waiting time before transcatheter aortic valve implantation: associations with preprocedural and postprocedural outcomes Authors Cocco Marta, Cavazza Caterina, Pedone Chiara, Biasco Luigi, Moretti Carolina, Cerrato Enrico, Tumscitz Ca",
+   "text": "Nephrology scraped pubmed PubMed / Journal of cardiovascular medicine (Hagerstown, Md.) Title Waiting time before transcatheter aortic valve implantation: associations with preprocedural and postprocedural outcomes Authors Cocco Marta, Cavazza Caterina, Pedone Chiara, Biasco Luigi, Moretti Carolina, Cerrato Enrico, Tumscitz Carlo, Ottani Filippo, et al. Journal / DOI Journal of cardiovascular medicine (Hagerstown, Md.) · DOI: 10.2459/JCM.0000000000001967 · PMID: 43140254 https://pubmed.ncbi.nlm.nih.gov/43140254/ Abstract AIMS: To evaluate the association of waiting time after Heart Team acceptance/listing for transcatheter aortic valve implantation (TAVI) with preprocedural and postprocedural outcomes. METHODS: This study included 1074 consecutive patients with severe aortic stenosis accepted for TAVI at six Italian centres without on site cardiac surgery. The main endpoint was all cause death or unplanned heart failure hospitalization. Associations between listing to TAVI waiting time and postprocedural outcomes were assessed using adjusted Cox models and restricted cubic splines. RESULTS: Overall, 978 patients underwent TAVI after a median waiting time of 132 days; 34.9% waited for more than 180 days. Before TAVI, 188 patients (17.5%) experienced death or heart failure hospitalization, including 49 deaths and 144 heart failure hospitalizations, with five patients experiencing both. The cumulative incidence was 11.3% at 180 days and 15.8% at 365 days. Severe clinical presentation, NYHA class III/IV, left ventricle ejection fraction less than 50%, chronic kidney disease, and Society of Thoracic Surgeons (STS) score were associated with waiting list events in multivariable analyses. After TAVI, 168 patients (17.2%) experienced death or heart failure hospitalization. Event rates were 9, 15.6, and 25.5% for waiting times 90 or less, 91 180, and more than 180 days, respectively. Adjusted hazard ratios were 1.75 [95% confidence interval (CI) 1.10 2.78] for waiting time more than 90 days and 1.81 (95% CI 1.31 2.51) for more than 180 days. Spline analysis showed a progressive association without a discrete threshold. CONCLUSION: Waiting time after Heart Team acceptance/listing was associated with adverse outcomes before and after TAVI, supporting risk based prioritization and strategies to shorten the waiting list period. CLINICAL TRIAL REGISTRATION: ClinicalTrials.gov NCT06679517. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1025",
+   "type": "paper",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Expert review of hematology",
+   "confidence": "medium",
+   "date": "2026-12-06",
+   "path": "content/papers/2026/2026-12-06_paper-2026-1025_how_can_online_dashboards_aid_clinicians_in_reducing_inappro.md",
+   "snippet": "Title How can online dashboards aid clinicians in reducing inappropriate direct oral anticoagulant dosing to reduce thromboembolic risks? Authors Barnes Geoffrey D, Allen Arthur, Lanham Michael S M, Spoutz Patrick Journal / DOI Expert revie",
+   "text": "Cardiology scraped pubmed PubMed / Expert review of hematology Title How can online dashboards aid clinicians in reducing inappropriate direct oral anticoagulant dosing to reduce thromboembolic risks? Authors Barnes Geoffrey D, Allen Arthur, Lanham Michael S M, Spoutz Patrick Journal / DOI Expert review of hematology · DOI: 10.1080/17474086.2026.2774548 · PMID: 43140378 https://pubmed.ncbi.nlm.nih.gov/43140378/ Abstract INTRODUCTION: Antithrombotic medications prevent stroke, venous thromboembolism, and coronary thrombotic conditions but are associated with an increased risk of bleeding. Bleeding risk is markedly elevated when antithrombotic use does not follow evidence based prescribing recommendations. AREAS COVERED: In this article, we discuss an emerging approach to antithrombotic stewardship that leverages the broad data in electronic health records to identify patients most likely to have possible antithrombotic prescribing problems. We highlight evidence from the Veterans Health Administration system, where the implementation of an ambulatory population health dashboard has been associated with improved efficiency of oversight, fewer inappropriate direct oral anticoagulant prescriptions and lower rates of stroke and venous thromboembolic complications. We also highlight a similar tool that has been implemented across several diverse health systems in Michigan and has since been expanded to the acute care setting. EXPERT OPINION: Population health dashboards can transform care in a broad category of conditions by leveraging large healthcare datasets and empowering healthcare team members, including pharmacists, nurses, and advanced practice providers. However, it is critical that broader adoption of population health tools is paired with robust evaluation of their clinical and economic impact in order to inform more robust quality measure development. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
   {
    "id": "cn.histo.growth-plate.hypertrophic-zone-fracture-plane",
    "type": "concept",
@@ -269,7 +320,7 @@ window.MEDKOS_INDEX = {
    "date": "2026-12-05",
    "path": "content/concepts/infectious-disease/cn.id.vivax-malaria.diagnosis.md",
    "snippet": "판단 — 왜 삼일열 말라리아가 먼저인가 노출이 맞다 : 국내 토착 말라리아는 삼일열뿐이고, 위험지역에서 5~10월 새벽·야간 야외활동이 감염 위험요인이다 [[kr kdca malaria 2026: 표 1 말라리아 감염 위험요인]]. 밤낚시처럼 1박이 안 되는 야간 활동도 노출로 친다 [[kr kdca malaria 2026: 감염경로 추정 및 사례 판정]]. 열이 주기적이다 : 오한→고열→발한이 정해진 간격으로 되풀이되면 삼일",
-   "text": "Infectious Disease 삼일열 말라리아 — 접경 여름 노출 + 48시간 주기 열 삼일열 말라리아(Plasmodium vivax malaria) 판단 — 왜 삼일열 말라리아가 먼저인가 노출이 맞다 : 국내 토착 말라리아는 삼일열뿐이고, 위험지역에서 5~10월 새벽·야간 야외활동이 감염 위험요인이다 [[kr kdca malaria 2026: 표 1 말라리아 감염 위험요인]]. 밤낚시처럼 1박이 안 되는 야간 활동도 노출로 친다 [[kr kdca malaria 2026: 감염경로 추정 및 사례 판정]]. 열이 주기적이다 : 오한→고열→발한이 정해진 간격으로 되풀이되면 삼일열·난형열(흔히 재발)을 시사한다 [[harrison 22: 231장 p.1763]]. 다만 이 전형적 주기는 치료가 빨라 요즘은 드물다 [[harrison 22: 231장 p.1762]] — 주기가 없다고 말라리아를 지우지 않는다. 다른 국내 열을 지우는 소견이 없다 : 말라리아에는 발진이 없고 근육 압통도 없다 [[harrison 22: 231장 p.1763]]. 딱지·발진, 단백뇨·크레아티닌 상승, 결막 충혈·장딴지 압통이 없으면 다른 질환 쪽이 멀어진다. 임상 진단으로 끝내지 않는다 : 말라리아는 임상 진단이 아니다 — 위험지역 노출 뒤 열이면 두꺼운·얇은 도말을 바로 만들어 확인하고 종을 가른다 [[harrison 22: 231장 p.1766]]. 기전 — 48시간마다 터지는 적혈구 간에서 나온 분열소체가 적혈구에 들어가 48시간마다 증식하고 [[harrison 22: 231장 p.1760]], 분열체가 터질 때 나온 물질이 단핵구·대식세포를 깨워 사이토카인이 열을 낸다 [[harrison 22: 231장 p.1762]]. 감염이 고르게 맞춰지면 터지는 날에만 열이 나서 하루걸러 열발작이 온다. 삼일열 원충은 망상적혈구·어린 적혈구만 골라 원충혈증이 2 %를 넘는 일이 드물고 [[harrison 22: 231장 p.1760]] [[harrison 22: 231장 p.1762]], 감염·비감염 적혈구가 비장에서 제거되어 빈혈·간접 황달·비장비대가 생긴다 [[harrison 22: 231장 p.1763]]. 간에 남은 수면소체(hypnozoite)가 몇 달 뒤 재발을 일으킨다 [[harrison 22: 231장 p.1760]]. 가르는 소견 — 국내 급성 열성 질환 혈소판감소는 말라리아에서 흔하고, 혈소판이 정상이면 진단을 다시 의심한다 [[harrison 22: 231장 p.1765]]. 피부 점상출혈은 바이러스 출혈열·렙토스피라증의 소견이고 말라리아에서는 중증 열대열에서도 매우 드물다 [[harrison 22: 231장 p.1763]]. 잠복기는 보통 7~30일이지만 삼일열은 몇 달~몇 년 뒤에도 증상이 날 수 있다 — 지난해 노출도 묻는다 [[kr kdca malaria 2026: 표 1 말라리아 감염 위험요인]]. 선택 — 확인 검사 확인진단은 도말에서 원충 확인 또는 유전자 검출이고, 신속진단키트는 추정진단이다 [[kr kdca malaria 2026: 진단 검사 기준]]. 두꺼운 도말은 원충을 모아 민감도가 높고, 얇은 도말은 종(삼일열 — 커진 적혈구, Schüffner 반점)과 원충 밀도를 본다 [[harrison 22: 231장 p.1760]] [[harrison 22: 231장 p.1767]]. LDH 신속키트는 저밀도 삼일열을 놓칠 수 있어 음성이어도 의심이 크면 도말을 반복한다 [[harrison 22: 231장 p.1769]] [[kr kdca malaria 2026: 진단 검사 기준]]. 확진 뒤 비중증 삼일열은 클로로퀸으로 혈액 단계를 치료하고 [[harrison 22: 231장 p.1772]], G6PD 결핍이 아님을 확인한 뒤 프리마퀸으로 수면소체를 없앤다 [[harrison 22: 231장 p.1772]]. 권고와 예외 임신부에게는 프리마퀸을 주지 않고 분만 1개월 뒤까지 클로로퀸 주 1회로 억제한 뒤 근치한다 [[harrison 22: 231장 p.1773]]. 경한 G6PD 결핍이면 프리마퀸 0.75 mg base/kg 주 1회 8주로 준다 [[harrison 22: 231장 p.1773]]. 시험 쟁점 — 충돌·맥락·새 근거 Z1 맥락 · 국내발생 삼일열의 근치 기간 — 시험 기준: 국내발생 말라리아는 클로로퀸 3일 + 프리마퀸 7일 또는 14일 [[kr kdca malaria 2026: p.20]] / 다른 기준: 프리마퀸 동아시아 0.5 mg base/kg 1일 1회 14일, 같은 총량을 7일에 줄 수 있다 [[harrison 22: 231장 p.1772]] / 왜 다른가: 같은 권고다 — 국내 지침도 2025년판 14일에서 7일 또는 14일로 바뀌었고, 읽은 범위에 국내 mg/kg 용량은 없다 / 시험에서는: KMLE 클로로퀸 3일 + 프리마퀸 7일 또는 14일(용량은 묻지 않음) · USMLE chloroquine + primaquine 0.5 mg base/kg 14일(또는 7일) Z2 맥락 · 프리마퀸 전 G6PD 검사 — 시험 기준: 프리마퀸 투약 전 G6PD 검사를 가급적 시행하고 타페노퀸 전에는 반드시, 결핍이면 프리마퀸 0.75 mg base/kg 주 1회 8주 [[kr kdca malaria 2026: p.75]] / 다른 기준: G6PD 결핍 검사가 음성으로 확인된 뒤 프리마퀸을 주고, 경한 결핍은 주 1회 8주, 중증 결핍에는 주지 않는다 [[harrison 22: 231장 p.1772]] [[harrison 22: 231장 p.1773]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 「가급적」 검사 · 타페노퀸 전 필수 · USMLE 검사 음성 확인 뒤 primaquine"
+   "text": "Infectious Disease 삼일열 말라리아 — 접경 여름 노출 + 48시간 주기 열 삼일열 말라리아(Plasmodium vivax malaria) 판단 — 왜 삼일열 말라리아가 먼저인가 노출이 맞다 : 국내 토착 말라리아는 삼일열뿐이고, 위험지역에서 5~10월 새벽·야간 야외활동이 감염 위험요인이다 [[kr kdca malaria 2026: 표 1 말라리아 감염 위험요인]]. 밤낚시처럼 1박이 안 되는 야간 활동도 노출로 친다 [[kr kdca malaria 2026: 감염경로 추정 및 사례 판정]]. 열이 주기적이다 : 오한→고열→발한이 정해진 간격으로 되풀이되면 삼일열·난형열(흔히 재발)을 시사한다 [[harrison 22: 231장 p.1763]]. 다만 이 전형적 주기는 치료가 빨라 요즘은 드물다 [[harrison 22: 231장 p.1762]] — 주기가 없다고 말라리아를 지우지 않는다. 다른 국내 열을 지우는 소견이 없다 : 말라리아에는 발진이 없고 근육 압통도 없다 [[harrison 22: 231장 p.1763]]. 딱지·발진, 단백뇨·크레아티닌 상승, 결막 충혈·장딴지 압통이 없으면 다른 질환 쪽이 멀어진다. 임상 진단으로 끝내지 않는다 : 말라리아는 임상 진단이 아니다 — 위험지역 노출 뒤 열이면 두꺼운·얇은 도말을 바로 만들어 확인하고 종을 가른다 [[harrison 22: 231장 p.1766]]. 기전 — 48시간마다 터지는 적혈구 간에서 나온 분열소체가 적혈구에 들어가 48시간마다 증식하고 [[harrison 22: 231장 p.1760]], 분열체가 터질 때 나온 물질이 단핵구·대식세포를 깨워 사이토카인이 열을 낸다 [[harrison 22: 231장 p.1762]]. 감염이 고르게 맞춰지면 터지는 날에만 열이 나서 하루걸러 열발작이 온다. 삼일열 원충은 망상적혈구·어린 적혈구만 골라 원충혈증이 2 %를 넘는 일이 드물고 [[harrison 22: 231장 p.1760]] [[harrison 22: 231장 p.1762]], 감염·비감염 적혈구가 비장에서 제거되어 빈혈·간접 황달·비장비대가 생긴다 [[harrison 22: 231장 p.1763]]. 간에 남은 수면소체(hypnozoite)가 몇 달 뒤 재발을 일으킨다 [[harrison 22: 231장 p.1760]]. 가르는 소견 — 국내 급성 열성 질환 혈소판감소는 말라리아에서 흔하고, 혈소판이 정상이면 진단을 다시 의심한다 [[harrison 22: 231장 p.1765]]. 피부 점상출혈은 바이러스 출혈열·렙토스피라증의 소견이고 말라리아에서는 중증 열대열에서도 매우 드물다 [[harrison 22: 231장 p.1763]]. 잠복기는 보통 7~30일이지만 삼일열은 몇 달~몇 년 뒤에도 증상이 날 수 있다 — 지난해 노출도 묻는다 [[kr kdca malaria 2026: 표 1 말라리아 감염 위험요인]]. 선택 — 확인 검사 확인진단은 도말에서 원충 확인 또는 유전자 검출이고, 신속진단키트는 추정진단이다 [[kr kdca malaria 2026: 진단 검사 기준]]. 두꺼운 도말은 원충을 모아 민감도가 높고, 얇은 도말은 종(삼일열 — 커진 적혈구, Schüffner 반점)과 원충 밀도를 본다 [[harrison 22: 231장 p.1760]] [[harrison 22: 231장 p.1767]]. LDH 신속키트는 저밀도 삼일열을 놓칠 수 있어 음성이어도 의심이 크면 도말을 반복한다 [[harrison 22: 231장 p.1769]] [[kr kdca malaria 2026: 진단 검사 기준]]. 확진 뒤 비중증 삼일열은 클로로퀸으로 혈액 단계를 치료하고 [[harrison 22: 231장 p.1772]], G6PD 결핍이 아님을 확인한 뒤 프리마퀸으로 수면소체를 없앤다 [[harrison 22: 231장 p.1772]]. 권고와 예외 임신부에게는 프리마퀸을 주지 않고 분만 1개월 뒤까지 클로로퀸 주 1회로 억제한 뒤 근치한다 [[harrison 22: 231장 p.1773]]. 경한 G6PD 결핍이면 프리마퀸 0.75 mg base/kg 주 1회 8주로 준다 [[harrison 22: 231장 p.1773]]. 시험 쟁점 — 충돌·맥락·새 근거 Z1 맥락 · 국내발생 삼일열의 근치 기간 — 시험 기준: 국내발생 말라리아는 클로로퀸 3일 + 프리마퀸 7일 또는 14일 [[kr kdca malaria 2026: p.20]] / 다른 기준: 프리마퀸 동아시아 0.5 mg base/kg 1일 1회 14일, 같은 총량을 7일에 줄 수 있다 [[harrison 22: 231장 p.1772]] / 왜 다른가: 같은 권고다 — 국내 지침도 2025년판 14일에서 7일 또는 14일로 바뀌었고, 읽은 범위에 국내 mg/kg 용량은 없다 / 시험에서는: KMLE 클로로퀸 3일 + 프리마퀸 7일 또는 14일(용량은 묻지 않음) · USMLE chloroquine + primaquine 0.5 mg base/kg 14일(또는 7일) Z2 맥락 · 프리마퀸 전 G6PD 검사 — 시험 기준: 프리마퀸 투약 전 G6PD 검사를 가급적 시행하고 타페노퀸 전에는 반드시, 결핍이면 프리마퀸 0.75 mg base/kg 주 1회 8주 [[kr kdca malaria 2026: p.75]] / 다른 기준: G6PD 결핍 검사가 음성으로 확인된 뒤 프리마퀸을 주고, 경한 결핍은 주 1회 8주, 중증 결핍에는 주지 않는다 [[harrison 22: 231장 p.1772]] [[harrison 22: 231장 p.1773]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 「가급적」 검사 · 타페노퀸 전 필수 · USMLE 검사 음성 확인 뒤 primaquine Z3 맥락 · 쯔쯔가무시증 가피를 감별 단서로 얼마나 믿나 — 시험 기준: 국내 환자 가피 발견율 약 94.3 %, 추정환자 신고는 가피 확인이 필수다(노출력 · 특이항체와 함께) [[kr kdca endemic: p.35, p.38]] / 다른 기준: 가피·국소 림프절병증·발진은 토착민 환자에게서 드물고, 귀국 여행자의 50 % 미만에서 가피가 생긴다 [[harrison 22: 192장 p.1460]] / 왜 다른가: 대상이 다르다 — 국내 환자 집계 vs 유행지 토착민 · 귀국 여행자 / 시험에서는: KMLE 국내 열 환자에서 가피가 있으면 쯔쯔가무시증 쪽, 가피가 없고 하루걸러 열 · 혈소판감소 · 비장비대면 말라리아 쪽 · USMLE 가피가 없다고 쯔쯔가무시증을 배제하지 않는다"
   },
   {
    "id": "cn.gs.abdominal-aortic-aneurysm.repair-threshold",

@@ -5,7 +5,7 @@ topic: Histology
 see_also: [Orthopedics, Pediatrics, Anatomy]
 date: 2026-12-06
 updated: 2026-12-06
-version: 1
+version: 2
 outline: histo.tissues   # 해부·조직·발생 책 「조직학 — 기본 조직」(연골 · 뼈)
 layer: basic             # 기초 정리본 — 임상 정리본의 roots 가 가리키는 기전 단위
 discipline: histology
@@ -54,7 +54,6 @@ checks:
   - q: "구루병에서 넓어지는 성장판의 층과 그 까닭은?"
     a: "비대층 — 늦은 비대 연골세포가 죽지 못해(저인산혈증) 쌓인다."
     d: ["증식층 — 분열이 지나치게 빨라진다", "휴지층 — 공급 세포가 늘어난다", "일차 해면골 — 조골세포가 많아진다"]
-figures_none: 층은 현미경 조직 소견이라 X선으로 보이지 않고, 풀에는 성장판 층 라벨이 붙은 조직 사진이 없다 — 성장판 골절 X선 판독은 임상 정리본의 몫
 sources:
   - id: harrison-22
     org: "McGraw Hill"
@@ -86,6 +85,27 @@ variants:
     answer: "A"
     explanation: "성장판을 따라 지나 골간단 골편을 남기고 골단은 온전한 것은 Salter-Harris II 형이다. 뼈와 나이가 달라도 성장판 골절선은 세포가 부풀어 기질이 얇고 석회화 전인 비대층을 지난다. 성장을 만드는 증식층은 골단 쪽에 남는다. 골절선이 골단 · 관절면을 지나지 않으므로 이차 골화중심은 손상 부위가 아니다."
     kind: application
+figures:
+- id: f1
+  file: docs/assets/figures/graz-0712_0206898023_02_wri-r2_m013-mark.jpg
+  kind: radiograph
+  at: 소견으로 — 층이 X선 모양을 정한다
+  shows: 소아 손목 측면 X선 — 원위 요골 골단판을 지나는 골절(전문의 주석 AO 소아 분류 23r-E/2.1)
+  look_for:
+  - 원위 요골 골단판을 따라 벌어진 골절선
+  - 배측 골간단의 작은 삼각 골편
+  label: pediatric wrist fracture (initial exam) · AO/OTA 소아 분류 23r-E/2.1; 23u-E/7 — 골절 주석 상자 1개
+  label_basis: dataset_expert
+  reference: 소아 손목 X선의 골절·골막반응 등을 전문가가 상자로 주석
+  paper: Nagy E 외. A pediatric wrist trauma X-ray dataset (GRAZPEDWRI-DX) for machine learning. Sci Data 2022;9:222
+  doi: 10.1038/s41597-022-01328-z
+  credit: GRAZPEDWRI-DX (figshare, CC BY 4.0)
+  license: Creative Commons Attribution 4.0 International
+  url: https://figshare.com/articles/dataset/GRAZPEDWRI-DX/14825193
+  asset: GRAZ-0712_0206898023_02_WRI-R2_M013
+  paper_cited_by: 101
+  from_question: imaging-2026-0322
+  marked: 노란 테두리 = 데이터셋 주석 위치(판독의·전문가가 표시한 곳)
 ---
 
 ## 정상 — 연골이 자라 뼈로 바뀌는 줄

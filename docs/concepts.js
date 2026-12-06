@@ -80767,10 +80767,10 @@ window.MEDKOS_CONCEPTS = {
    "Pediatrics",
    "Anatomy"
   ],
-  "version": 1,
+  "version": 2,
   "updated": "2026-12-06",
   "reviewStatus": "unreviewed",
-  "hash": "59ac07dd90da63bb",
+  "hash": "df5d53439558d039",
   "summary": [
    "결론: 성장판 골절선은 기질이 얇고 아직 석회화 전인 비대층을 지나므로, 성장을 만드는 휴지 · 증식층은 골단 쪽에 남는다.",
    "시험 단서: 성장판을 따라 골단이 밀리고 골간단 골편이 붙은 소아 손목(Salter-Harris II, Thurston-Holland fragment).",
@@ -81016,7 +81016,29 @@ window.MEDKOS_CONCEPTS = {
     "flip": false
    }
   ],
-  "figures": [],
+  "figures": [
+   {
+    "id": "f1",
+    "src": "assets/figures/graz-0712_0206898023_02_wri-r2_m013-mark.jpg",
+    "kind": "radiograph",
+    "at": "소견으로 — 층이 X선 모양을 정한다",
+    "shows": "소아 손목 측면 X선 — 원위 요골 골단판을 지나는 골절(전문의 주석 AO 소아 분류 23r-E/2.1)",
+    "look": [
+     "원위 요골 골단판을 따라 벌어진 골절선",
+     "배측 골간단의 작은 삼각 골편"
+    ],
+    "label": "pediatric wrist fracture (initial exam) · AO/OTA 소아 분류 23r-E/2.1; 23u-E/7 — 골절 주석 상자 1개",
+    "basis": "dataset_expert",
+    "reference": "소아 손목 X선의 골절·골막반응 등을 전문가가 상자로 주석",
+    "paper": "Nagy E 외. A pediatric wrist trauma X-ray dataset (GRAZPEDWRI-DX) for machine learning. Sci Data 2022;9:222",
+    "doiUrl": "https://doi.org/10.1038/s41597-022-01328-z",
+    "citedBy": 101,
+    "credit": "GRAZPEDWRI-DX (figshare, CC BY 4.0)",
+    "license": "Creative Commons Attribution 4.0 International",
+    "url": "https://figshare.com/articles/dataset/GRAZPEDWRI-DX/14825193",
+    "marked": "노란 테두리 = 데이터셋 주석 위치(판독의·전문가가 표시한 곳)"
+   }
+  ],
   "diagramTitle": "",
   "geo": null,
   "steps": [],
@@ -88496,10 +88518,10 @@ window.MEDKOS_CONCEPTS = {
   "seeAlso": [
    "Hematology"
   ],
-  "version": 1,
-  "updated": "2026-12-05",
+  "version": 2,
+  "updated": "2026-12-06",
   "reviewStatus": "unreviewed",
-  "hash": "c2ee31c6edb23c51",
+  "hash": "d6d892d625240a33",
   "summary": [
    "결론: 위험지역 노출 뒤 48시간 주기 오한→고열→발한 + 혈소판감소·비장비대 = 삼일열 말라리아, 혈액 도말로 확진한다.",
    "시험 단서: 5~10월, 경기·강원 북부 접경, 야간 야외활동(낚시·군복무), 딱지·발진·단백뇨 없음(P. vivax, tertian fever).",
@@ -88612,6 +88634,16 @@ window.MEDKOS_CONCEPTS = {
      "why": "대조 파일에 적힌 까닭 없음",
      "onexam": "KMLE 「가급적」 검사 · 타페노퀸 전 필수 · USMLE 검사 음성 확인 뒤 primaquine",
      "body": ""
+    },
+    {
+     "id": "Z3",
+     "kind": "맥락",
+     "title": "쯔쯔가무시증 가피를 감별 단서로 얼마나 믿나",
+     "exam": "국내 환자 가피 발견율 약 94.3 %, 추정환자 신고는 가피 확인이 필수다(노출력 · 특이항체와 함께) <sup>[3† p.35, p.38]</sup>",
+     "other": "가피·국소 림프절병증·발진은 토착민 환자에게서 드물고, 귀국 여행자의 50 % 미만에서 가피가 생긴다 <sup>[1 192장 p.1460]</sup>",
+     "why": "대상이 다르다 — 국내 환자 집계 vs 유행지 토착민 · 귀국 여행자",
+     "onexam": "KMLE 국내 열 환자에서 가피가 있으면 쯔쯔가무시증 쪽, 가피가 없고 하루걸러 열 · 혈소판감소 · 비장비대면 말라리아 쪽 · USMLE 가피가 없다고 쯔쯔가무시증을 배제하지 않는다",
+     "body": ""
     }
    ]
   },
@@ -88664,7 +88696,7 @@ window.MEDKOS_CONCEPTS = {
    {
     "title": "시험 쟁점 — 충돌·맥락·새 근거",
     "deep": false,
-    "html": "<ul>\n<li><strong>Z1 맥락 · 국내발생 삼일열의 근치 기간</strong> — 시험 기준: 국내발생 말라리아는 클로로퀸 3일 + 프리마퀸 7일 또는 14일 <sup>[2 p.20]</sup> / 다른 기준: 프리마퀸 동아시아 0.5 mg base/kg 1일 1회 14일, 같은 총량을 7일에 줄 수 있다 <sup>[1 231장 p.1772]</sup> / 왜 다른가: 같은 권고다 — 국내 지침도 2025년판 14일에서 7일 또는 14일로 바뀌었고, 읽은 범위에 국내 mg/kg 용량은 없다 / 시험에서는: KMLE 클로로퀸 3일 + 프리마퀸 7일 또는 14일(용량은 묻지 않음) · USMLE chloroquine + primaquine 0.5 mg base/kg 14일(또는 7일)</li>\n<li><strong>Z2 맥락 · 프리마퀸 전 G6PD 검사</strong> — 시험 기준: 프리마퀸 투약 전 G6PD 검사를 가급적 시행하고 타페노퀸 전에는 반드시, 결핍이면 프리마퀸 0.75 mg base/kg 주 1회 8주 <sup>[2 p.75]</sup> / 다른 기준: G6PD 결핍 검사가 음성으로 확인된 뒤 프리마퀸을 주고, 경한 결핍은 주 1회 8주, 중증 결핍에는 주지 않는다 <sup>[1 231장 p.1772]</sup> <sup>[1 231장 p.1773]</sup> / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 「가급적」 검사 · 타페노퀸 전 필수 · USMLE 검사 음성 확인 뒤 primaquine</li>\n</ul>",
+    "html": "<ul>\n<li><strong>Z1 맥락 · 국내발생 삼일열의 근치 기간</strong> — 시험 기준: 국내발생 말라리아는 클로로퀸 3일 + 프리마퀸 7일 또는 14일 <sup>[2 p.20]</sup> / 다른 기준: 프리마퀸 동아시아 0.5 mg base/kg 1일 1회 14일, 같은 총량을 7일에 줄 수 있다 <sup>[1 231장 p.1772]</sup> / 왜 다른가: 같은 권고다 — 국내 지침도 2025년판 14일에서 7일 또는 14일로 바뀌었고, 읽은 범위에 국내 mg/kg 용량은 없다 / 시험에서는: KMLE 클로로퀸 3일 + 프리마퀸 7일 또는 14일(용량은 묻지 않음) · USMLE chloroquine + primaquine 0.5 mg base/kg 14일(또는 7일)</li>\n<li><strong>Z2 맥락 · 프리마퀸 전 G6PD 검사</strong> — 시험 기준: 프리마퀸 투약 전 G6PD 검사를 가급적 시행하고 타페노퀸 전에는 반드시, 결핍이면 프리마퀸 0.75 mg base/kg 주 1회 8주 <sup>[2 p.75]</sup> / 다른 기준: G6PD 결핍 검사가 음성으로 확인된 뒤 프리마퀸을 주고, 경한 결핍은 주 1회 8주, 중증 결핍에는 주지 않는다 <sup>[1 231장 p.1772]</sup> <sup>[1 231장 p.1773]</sup> / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 「가급적」 검사 · 타페노퀸 전 필수 · USMLE 검사 음성 확인 뒤 primaquine</li>\n<li><strong>Z3 맥락 · 쯔쯔가무시증 가피를 감별 단서로 얼마나 믿나</strong> — 시험 기준: 국내 환자 가피 발견율 약 94.3 %, 추정환자 신고는 가피 확인이 필수다(노출력 · 특이항체와 함께) <sup>[3† p.35, p.38]</sup> / 다른 기준: 가피·국소 림프절병증·발진은 토착민 환자에게서 드물고, 귀국 여행자의 50 % 미만에서 가피가 생긴다 <sup>[1 192장 p.1460]</sup> / 왜 다른가: 대상이 다르다 — 국내 환자 집계 vs 유행지 토착민 · 귀국 여행자 / 시험에서는: KMLE 국내 열 환자에서 가피가 있으면 쯔쯔가무시증 쪽, 가피가 없고 하루걸러 열 · 혈소판감소 · 비장비대면 말라리아 쪽 · USMLE 가피가 없다고 쯔쯔가무시증을 배제하지 않는다</li>\n</ul>",
     "issue": true
    }
   ],
@@ -88762,7 +88794,7 @@ window.MEDKOS_CONCEPTS = {
     "title": "Harrison's Principles of Internal Medicine, 22nd ed. — Chapter 231: Malaria",
     "kind": "textbook",
     "citation": "Harrison's Principles of Internal Medicine, 22e. 231장 p.1760, 1762–1763, 1765–1767, 1769, 1772–1773",
-    "checked": "드라이브 22판 장별 문서 H22_231 본문 대조 — 표 231-1: 삼일열 적혈구 주기 48 h · 망상적혈구 선호 · 커진 적혈구와 Schüffner 반점 · 재발 있음, 수면소체가 재발 원인(p.1760) · 삼일열·난형열은 어린 적혈구를 선호해 원충혈증 2 % 넘는 일 드묾, 정기적 열 양상(tertian = 2일마다)은 요즘 드묾(p.1762) · 비특이 초기 증상, 정기적 열발작은 삼일열·난형열(흔히 재발)을 시사, 근육 압통 없음(렙토스피라증·발진티푸스와 다름), 경한 빈혈·비장 촉지·황달 가능, 말라리아에는 발진이 없다, 혈소판감소는 흔하다(p.1763) · 경한 혈소판감소가 흔하고 정상 혈소판은 진단을 의심케 한다(p.1765) · 위험지역 열이면 두꺼운·얇은 도말을 즉시, 말라리아는 임상 진단이 아니다, Giemsa pH 7.2(p.1766) · 두꺼운 도말 40~100배 농축 · 음성 판정 전 100~200 시야 · 신속진단검사(PfHRP2·LDH, pan/vivax 띠)(p.1767) · 표 231-5: 얇은 도말은 삼일열 커진 적혈구가 끝에 몰림 · LDH 키트는 저밀도 삼일열을 놓칠 수 있음(p.1769) · 비중증 삼일열 ACT 또는 클로로퀸 25 mg base/kg(p.1772) · 프리마퀸 동아시아 0.5 mg base/kg 14일 또는 같은 총량 7일, G6PD 음성 확인 뒤, 경한 결핍은 0.75 mg/kg 주 1회 8주, 임신부 금기(p.1772–1773)",
+    "checked": "드라이브 22판 장별 문서 H22_231 본문 대조 — 표 231-1: 삼일열 적혈구 주기 48 h · 망상적혈구 선호 · 커진 적혈구와 Schüffner 반점 · 재발 있음, 수면소체가 재발 원인(p.1760) · 삼일열·난형열은 어린 적혈구를 선호해 원충혈증 2 % 넘는 일 드묾, 정기적 열 양상(tertian = 2일마다)은 요즘 드묾(p.1762) · 비특이 초기 증상, 정기적 열발작은 삼일열·난형열(흔히 재발)을 시사, 근육 압통 없음(렙토스피라증·발진티푸스와 다름), 경한 빈혈·비장 촉지·황달 가능, 말라리아에는 발진이 없다, 혈소판감소는 흔하다(p.1763) · 경한 혈소판감소가 흔하고 정상 혈소판은 진단을 의심케 한다(p.1765) · 위험지역 열이면 두꺼운·얇은 도말을 즉시, 말라리아는 임상 진단이 아니다, Giemsa pH 7.2(p.1766) · 두꺼운 도말 40~100배 농축 · 음성 판정 전 100~200 시야 · 신속진단검사(PfHRP2·LDH, pan/vivax 띠)(p.1767) · 표 231-5: 얇은 도말은 삼일열 커진 적혈구가 끝에 몰림 · LDH 키트는 저밀도 삼일열을 놓칠 수 있음(p.1769) · 비중증 삼일열 ACT 또는 클로로퀸 25 mg base/kg(p.1772) · 프리마퀸 동아시아 0.5 mg base/kg 14일 또는 같은 총량 7일, G6PD 음성 확인 뒤, 경한 결핍은 0.75 mg/kg 주 1회 8주, 임신부 금기(p.1772–1773). 192장 p.1460(쯔쯔가무시증 가피 빈도)은 이 실행에서 읽지 않고 kr_vs_harrison 원문 대조에서 옮김",
     "doi": "",
     "pmid": "",
     "verified": "text",
@@ -88782,6 +88814,20 @@ window.MEDKOS_CONCEPTS = {
     "verified": "text",
     "year": "2026",
     "checkedAt": "2026-12-05",
+    "url": "https://kdca.go.kr"
+   },
+   {
+    "id": "kr-kdca-endemic",
+    "org": "질병관리청 (KDCA)",
+    "title": "2026년도 진드기·설치류매개감염병 관리지침",
+    "kind": "guideline",
+    "citation": "2026년도 진드기·설치류매개감염병 관리지침(질병관리청 — 쯔쯔가무시증·SFTS 등 통합본)",
+    "checked": "kr_vs_harrison diff.id.endemic.scrub-typhus-eschar 의 원문 대조(p.35 가피 발견율 약 94.3 %, p.38 추정환자 신고 기준 — 가피 확인 필수 + 노출력 + 특이항체)에서 옮김. 해리슨 22판 192장 p.1460(여행자 가피 50 % 미만, 토착민 환자에서 고전적 소견 드묾)도 같은 대조에서 옮김",
+    "doi": "",
+    "pmid": "",
+    "verified": "citation",
+    "year": "2026",
+    "checkedAt": "2026-12-06",
     "url": "https://kdca.go.kr"
    }
   ],
@@ -88850,7 +88896,29 @@ window.MEDKOS_CONCEPTS = {
     "flip": false
    }
   ],
-  "figures": [],
+  "figures": [
+   {
+    "id": "f1",
+    "src": "assets/figures/pmc-pmc13454756_figure1.jpg",
+    "kind": "smear",
+    "at": "선택 — 확인 검사",
+    "shows": "얇은 혈액 도말 — 커진 적혈구 안의 삼일열 원충 영양형(초록 화살표), 같은 도말의 열대열 원충 고리형(빨간 화살표) — 혼합 감염 증례",
+    "look": [
+     "초록 화살표: 주변 적혈구보다 커진 감염 적혈구와 그 안의 아메바 모양 영양형",
+     "빨간 화살표: 크기가 정상인 적혈구 안의 작은 고리형"
+    ],
+    "label": "「Peripheral thin blood smear revealing mixed Plasmodium vivax (green arrow) and Plasmodium falciparum trophozoites (red arrow) within erythrocytes. Infected erythrocytes exhibit morphological features consistent with both species (May–Grünwald–Giemsa stain, oil immersion, ×1,000).」 — Secondary Hemophagocytic Lymphohistiocytosis Triggered by Mixed Plasmodium spp. and SARS-CoV-2 Coinfection",
+    "basis": "published_figure",
+    "reference": "동료 심사 논문의 그림 설명(저자가 그 소견이라고 쓴 그림)",
+    "paper": "Secondary Hemophagocytic Lymphohistiocytosis Triggered by Mixed Plasmodium spp. and SARS-CoV-2 Coinfection. The American Journal of Tropical Medicine and Hygiene",
+    "doiUrl": "https://doi.org/10.4269/ajtmh.26-0249",
+    "citedBy": null,
+    "credit": "Secondary Hemophagocytic Lymphohistiocytosis Triggered by Mixed Plasmodium spp. and SARS-CoV-2 Coinfection. Am J Trop Med Hyg. 2026 Aug 6;115(4):807–10. doi: 10.4269/ajtmh.26-0249 (CC BY) — Figure 1.",
+    "license": "CC BY",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13454756/",
+    "marked": ""
+   }
+  ],
   "diagramTitle": "위험지역 노출 뒤 열 — 말라리아를 확인하는 길",
   "geo": {
    "title": "위험지역 노출 뒤 열 — 말라리아를 확인하는 길",
