@@ -242,6 +242,8 @@ body:has(.nav) { padding-top: calc(var(--safe-top) + var(--nav-h)); }
   border-radius: 7px; padding: 4px 8px; font: 600 .74rem var(--f-mono); opacity: .94;
 }
 .vpresets button:hover { border-color: var(--drape); }
+.vpresets button[aria-pressed="true"] { background: var(--drape); border-color: var(--drape); color: var(--on-accent); opacity: 1; }
+.vpresets .vp-sep { width: 1px; background: var(--line); margin: 2px 2px; align-self: stretch; opacity: .75; }
 .lesion-3dbar {
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
   padding: 7px 10px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r);
@@ -426,8 +428,63 @@ details.alsoin[open] > summary { margin-bottom: 5px; color: var(--ink); font-wei
 .lp-mtab { border: 0; background: transparent; border-radius: 5px; padding: 5px 8px; font-size: .79rem; font-weight: 600; color: var(--muted); cursor: pointer; }
 .lp-mtab:hover { color: var(--ink); background: var(--surface); }
 .lp-mtab[aria-selected="true"] { background: var(--drape); color: var(--on-accent); }
-.lp-bvid { display: block; width: 100%; max-height: 245px; background: #070c14; border-radius: 6px; object-fit: contain; }
+.lp-bvid { display: block; width: 100%; max-height: 260px; background: #070c14; border-radius: 6px; object-fit: contain; }
 .lp-vsteps { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.lp-vposture { font: 600 .72rem var(--f-mono); background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok); border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
+.lp-vwrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #070c14; border-radius: 6px; overflow: hidden; }
+.lp-vwrap .lp-bvid { display: block; width: 100%; height: 100%; max-height: none; border-radius: 6px; object-fit: cover; }
+.lp-vsvg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.lp-vsvg line { stroke-width: 1.5; stroke-linecap: round; opacity: .9; }
+.lp-vsvg circle.dot { stroke: #ffffff; stroke-width: 1.2; }
+.lp-vlabels { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.lp-vwrap.labels-off .lp-vsvg, .lp-vwrap.labels-off .lp-vlabels { display: none; }
+.lp-vpill {
+  position: absolute; pointer-events: auto; transform: translateY(-50%);
+  background: rgba(9, 15, 24, .86); color: #f8fafc; border: 1.5px solid #94a3b8;
+  border-radius: 999px; padding: 2px 7px; font-size: 10px; font-weight: 600; line-height: 1.25;
+  white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .5); max-width: 40%; overflow: hidden; text-overflow: ellipsis;
+}
+.lp-vpill:hover { filter: brightness(1.18); transform: translateY(-50%) scale(1.04); z-index: 4; }
+.lp-vpill.left { left: 6px; }
+.lp-vpill.right { right: 6px; }
+.lp-vpill.cls-artery { border-color: #ef4444; background: rgba(110, 20, 24, .88); }
+.lp-vpill.cls-vein { border-color: #3b82f6; background: rgba(23, 47, 108, .88); }
+.lp-vpill.cls-nerve { border-color: #eab308; background: rgba(92, 54, 12, .9); }
+.lp-vpill.cls-muscle { border-color: #f87171; background: rgba(74, 24, 28, .86); }
+.lp-vpill.cls-bone { border-color: #e5e7eb; background: rgba(31, 41, 55, .88); }
+.lp-vpill.is-risk { box-shadow: 0 0 0 1px rgba(251, 191, 36, .65), 0 2px 8px rgba(0, 0, 0, .55); }
+.lp-vdot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.lp-vanat-chips { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.lp-vanat-chip {
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  border-radius: 999px; padding: 2px 8px; font-size: .74rem; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.lp-vanat-chip:hover { border-color: var(--drape); background: var(--drape-soft); }
+.vtheater {
+  position: fixed; inset: 0; z-index: 1050; background: rgba(4, 8, 15, .92);
+  display: flex; align-items: center; justify-content: center; padding: 14px;
+}
+.vt-card {
+  width: min(96vw, 1120px); max-height: 94vh; overflow: auto;
+  background: #0b121e; color: #e2e8f0; border: 1px solid #2b3f5a; border-radius: 12px;
+  padding: 12px 14px; display: grid; gap: 10px; box-shadow: 0 18px 50px rgba(0, 0, 0, .65);
+}
+.vt-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.vt-card .lp-vwrap { max-width: min(92vw, calc(68vh * 16 / 9)); margin: 0 auto; }
+.vt-card .lp-vpill { font-size: 12px; padding: 3px 10px; max-width: 34%; }
+.vt-card .btn { background: #162234; border-color: #334a66; color: #f1f5f9; }
+.vt-card .btn.primary { background: var(--drape); border-color: var(--drape); color: #ffffff; }
+.color-lab {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 9px; display: grid; gap: 7px;
+}
+.color-presets { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.color-cls { display: grid; gap: 4px; padding-top: 6px; border-top: 1px dashed var(--line); }
+.color-cls-head { display: flex; align-items: center; justify-content: space-between; font-size: .78rem; font-weight: 700; gap: 6px; }
+.color-row { display: grid; grid-template-columns: 36px 1fr 38px; align-items: center; gap: 6px; font-size: .74rem; color: var(--muted); }
+.color-row .cval { text-align: right; font: 600 .72rem var(--f-mono); color: var(--ink); font-variant-numeric: tabular-nums; }
 
 /* ── 해부 엽·구역 + TNM 병기 3D 시뮬레이션 컨트롤 ── */
 .lp-stage-box {

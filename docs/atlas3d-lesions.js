@@ -1,7 +1,7 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/atlas/lesions.yaml + content/concepts · content/imaging  →  `python pipelines/export_atlas_lesions.py`로 재생성
 window.ATLAS3D_LESIONS = {
- "generated": "2026-12-05",
+ "generated": "2026-12-06",
  "categories": {
   "fracture": "골절",
   "dislocation": "탈구 · 아탈구",
@@ -159,6 +159,7 @@ window.ATLAS3D_LESIONS = {
      0.12,
      0.0
     ],
+    "posture": "supine",
     "axes": [
      [
       0.55,
@@ -179,28 +180,409 @@ window.ATLAS3D_LESIONS = {
     ]
    },
    "blender": {
-    "glb": "assets/atlas3d/blender/supracondylar-crpp.glb",
     "video": "assets/atlas3d/blender/supracondylar-crpp.mp4",
     "poster": "assets/atlas3d/blender/supracondylar-crpp-poster.png",
-    "label": "Blender 리얼 다층 절개 · 교차 K-강선 고정 (CRPP)",
-    "note": "실제 팔꿈치 해부 메쉬 위에 피부→피하지방→근막→근육 Shape Key 절개·견인·신경혈관 루프·골절 정복·K-강선 고정까지 연속 재현한 파일럿 에셋입니다.",
-    "duration": 9.0,
+    "label": "Blender Cycles · 팔꿈치 굴곡 폐쇄정복 & 가쪽 K-강선 2개 (CRPP)",
+    "note": "수술대 팔 지지대(Armboard) 위 앙와위에서 실제 팔꿈치 굴곡(24°→104°→52°)으로 정복한 뒤, 위팔동맥·정중신경·요골신경·자신경을 피해 가쪽 진입(Lateral-only) 발산 K-강선 2개를 삽입하는 과정을 Cycles GPU로 렌더링했습니다.",
+    "posture": "supine",
+    "posture_label": "앙와위 · 팔 지지대 굴곡 (Supine Armboard Flexed CRPP)",
+    "duration": 6.0,
     "stages": [
      {
-      "t": 0.18,
-      "label": "1. 피부 절개"
+      "t": 0.1,
+      "label": "1. 앙와위 · 견인 정복 (24°)"
      },
      {
-      "t": 0.44,
-      "label": "2. 지방·근막·근육 견인"
+      "t": 0.42,
+      "label": "2. 과굴곡 정복잠금 (104°)"
      },
      {
-      "t": 0.68,
-      "label": "3. 신경·혈관 보호"
+      "t": 0.7,
+      "label": "3. 가쪽 경피 K-강선 2개"
      },
      {
       "t": 0.94,
-      "label": "4. 정복 · K-강선 고정"
+      "label": "4. 신전 안정 · 신경혈관 확인"
+     }
+    ],
+    "annotations": [
+     {
+      "id": "brachialis",
+      "en": "Brachialis muscle",
+      "ko": "위팔근",
+      "cls": "muscle",
+      "part": "brachialis-muscle",
+      "risk": false,
+      "appear": [
+       0.0,
+       1.0
+      ],
+      "track": [
+       [
+        0.0,
+        40.7,
+        66.7
+       ],
+       [
+        0.137,
+        40.7,
+        66.8
+       ],
+       [
+        0.263,
+        40.6,
+        67.0
+       ],
+       [
+        0.411,
+        40.4,
+        67.2
+       ],
+       [
+        0.558,
+        40.4,
+        67.2
+       ],
+       [
+        0.705,
+        40.5,
+        67.2
+       ],
+       [
+        0.853,
+        40.5,
+        67.1
+       ],
+       [
+        1.0,
+        40.5,
+        67.1
+       ]
+      ]
+     },
+     {
+      "id": "biceps",
+      "en": "Biceps brachii & tendon",
+      "ko": "위팔두갈래근 · 힘줄",
+      "cls": "muscle",
+      "part": "common-tendon-of-biceps-brachii",
+      "risk": false,
+      "appear": [
+       0.0,
+       1.0
+      ],
+      "track": [
+       [
+        0.0,
+        43.6,
+        55.5
+       ],
+       [
+        0.137,
+        43.5,
+        55.6
+       ],
+       [
+        0.263,
+        43.5,
+        55.6
+       ],
+       [
+        0.411,
+        43.4,
+        55.7
+       ],
+       [
+        0.558,
+        43.4,
+        55.7
+       ],
+       [
+        0.705,
+        43.4,
+        55.7
+       ],
+       [
+        0.853,
+        43.5,
+        55.7
+       ],
+       [
+        1.0,
+        43.5,
+        55.7
+       ]
+      ]
+     },
+     {
+      "id": "brachial_a",
+      "en": "Brachial artery",
+      "ko": "위팔동맥",
+      "cls": "artery",
+      "part": "brachial-artery",
+      "risk": true,
+      "appear": [
+       0.0,
+       1.0
+      ],
+      "track": [
+       [
+        0.0,
+        47.5,
+        64.1
+       ],
+       [
+        0.137,
+        47.5,
+        64.2
+       ],
+       [
+        0.263,
+        47.5,
+        64.3
+       ],
+       [
+        0.411,
+        47.5,
+        64.5
+       ],
+       [
+        0.558,
+        47.5,
+        64.6
+       ],
+       [
+        0.705,
+        47.5,
+        64.6
+       ],
+       [
+        0.853,
+        47.5,
+        64.6
+       ],
+       [
+        1.0,
+        47.5,
+        64.5
+       ]
+      ]
+     },
+     {
+      "id": "median_n",
+      "en": "Median nerve",
+      "ko": "정중신경",
+      "cls": "nerve",
+      "part": "median-nerve",
+      "risk": true,
+      "appear": [
+       0.0,
+       1.0
+      ],
+      "track": [
+       [
+        0.0,
+        48.8,
+        60.6
+       ],
+       [
+        0.137,
+        48.8,
+        60.6
+       ],
+       [
+        0.263,
+        48.8,
+        60.8
+       ],
+       [
+        0.411,
+        48.8,
+        60.9
+       ],
+       [
+        0.558,
+        48.8,
+        60.9
+       ],
+       [
+        0.705,
+        48.8,
+        60.9
+       ],
+       [
+        0.853,
+        48.8,
+        60.9
+       ],
+       [
+        1.0,
+        48.8,
+        60.9
+       ]
+      ]
+     },
+     {
+      "id": "radial_n",
+      "en": "Radial nerve",
+      "ko": "노신경",
+      "cls": "nerve",
+      "part": "radial-nerve",
+      "risk": true,
+      "appear": [
+       0.0,
+       1.0
+      ],
+      "track": [
+       [
+        0.0,
+        45.7,
+        75.5
+       ],
+       [
+        0.137,
+        45.7,
+        75.6
+       ],
+       [
+        0.263,
+        45.6,
+        76.0
+       ],
+       [
+        0.411,
+        45.5,
+        76.3
+       ],
+       [
+        0.558,
+        45.5,
+        76.3
+       ],
+       [
+        0.705,
+        45.5,
+        76.2
+       ],
+       [
+        0.853,
+        45.6,
+        76.1
+       ],
+       [
+        1.0,
+        45.6,
+        76.0
+       ]
+      ]
+     },
+     {
+      "id": "ulnar_n",
+      "en": "Ulnar nerve (Avoid medial!)",
+      "ko": "자신경",
+      "cls": "nerve",
+      "part": "ulnar-nerve",
+      "risk": true,
+      "appear": [
+       0.42,
+       1.0
+      ],
+      "track": [
+       [
+        0.0,
+        49.8,
+        72.0
+       ],
+       [
+        0.137,
+        49.8,
+        72.2
+       ],
+       [
+        0.263,
+        49.9,
+        72.4
+       ],
+       [
+        0.411,
+        49.9,
+        72.7
+       ],
+       [
+        0.558,
+        49.9,
+        72.8
+       ],
+       [
+        0.705,
+        49.9,
+        72.8
+       ],
+       [
+        0.853,
+        49.9,
+        72.8
+       ],
+       [
+        1.0,
+        49.8,
+        72.8
+       ]
+      ]
+     },
+     {
+      "id": "humerus_fx",
+      "en": "Supracondylar humerus fracture",
+      "ko": "과상부 골절 · 교차 정복",
+      "cls": "bone",
+      "part": "humerus",
+      "risk": false,
+      "appear": [
+       0.0,
+       1.0
+      ],
+      "track": [
+       [
+        0.0,
+        53.2,
+        77.1
+       ],
+       [
+        0.137,
+        53.2,
+        77.2
+       ],
+       [
+        0.263,
+        53.3,
+        77.3
+       ],
+       [
+        0.411,
+        55.3,
+        73.6
+       ],
+       [
+        0.558,
+        55.4,
+        73.4
+       ],
+       [
+        0.705,
+        55.4,
+        73.3
+       ],
+       [
+        0.853,
+        55.4,
+        73.1
+       ],
+       [
+        1.0,
+        55.4,
+        73.1
+       ]
+      ]
      }
     ]
    },
@@ -1660,6 +2042,7 @@ window.ATLAS3D_LESIONS = {
      0.5,
      0.0
     ],
+    "posture": "prone",
     "axes": [
      [
       0.3,
@@ -1796,6 +2179,7 @@ window.ATLAS3D_LESIONS = {
      0.5,
      -0.35
     ],
+    "posture": "prone",
     "axes": [
      [
       0.2,
@@ -1810,7 +2194,359 @@ window.ATLAS3D_LESIONS = {
      "탈출된 수핵 조각 제거 후 신경근 자유 이동 확인"
     ]
    },
-   "blender": null,
+   "blender": {
+    "video": "assets/atlas3d/blender/lumbar-microdiscectomy.mp4",
+    "poster": "assets/atlas3d/blender/lumbar-microdiscectomy-poster.png",
+    "label": "Blender Cycles · 복와위 L5–S1 후방 미세현미경 디스크 절제술",
+    "note": "복와위(Prone) 후방 동축 현미경 시야에서 척주세움근 견인 후 L5 후궁절제창·황색인대 절제, 척수경막·L5/S1 신경근 내측 견인 보호 및 탈출 수핵(Herniated disc) 적출 과정을 Cycles GPU로 렌더링했습니다.",
+    "posture": "prone",
+    "posture_label": "복와위 · 후방 현미경 감압 (Prone Posterior Microdiscectomy)",
+    "duration": 6.0,
+    "stages": [
+     {
+      "t": 0.1,
+      "label": "1. 복와위 · 척주세움근 견인"
+     },
+     {
+      "t": 0.34,
+      "label": "2. L5 후궁창 · 황색인대 절제"
+     },
+     {
+      "t": 0.62,
+      "label": "3. 신경근 내측 견인 보호"
+     },
+     {
+      "t": 0.92,
+      "label": "4. 탈출 수핵 적출 · 감압"
+     }
+    ],
+    "annotations": [
+     {
+      "id": "erector",
+      "en": "Erector spinae muscle",
+      "ko": "척주세움근",
+      "cls": "muscle",
+      "part": "right-erector-spinae-muscle",
+      "risk": false,
+      "appear": [
+       0.0,
+       1.0
+      ],
+      "track": [
+       [
+        0.0,
+        44.3,
+        16.0
+       ],
+       [
+        0.137,
+        44.2,
+        15.6
+       ],
+       [
+        0.263,
+        44.0,
+        14.6
+       ],
+       [
+        0.411,
+        43.8,
+        13.6
+       ],
+       [
+        0.558,
+        43.8,
+        13.4
+       ],
+       [
+        0.705,
+        43.9,
+        13.8
+       ],
+       [
+        0.853,
+        44.0,
+        14.3
+       ],
+       [
+        1.0,
+        44.0,
+        14.5
+       ]
+      ]
+     },
+     {
+      "id": "lamina_l5",
+      "en": "Vertebra L5 (Lamina)",
+      "ko": "제5요추 후궁",
+      "cls": "bone",
+      "part": "vertebra-l5",
+      "risk": false,
+      "appear": [
+       0.0,
+       1.0
+      ],
+      "track": [
+       [
+        0.0,
+        43.9,
+        48.1
+       ],
+       [
+        0.137,
+        43.8,
+        48.1
+       ],
+       [
+        0.263,
+        43.6,
+        48.2
+       ],
+       [
+        0.411,
+        43.5,
+        48.3
+       ],
+       [
+        0.558,
+        43.4,
+        48.3
+       ],
+       [
+        0.705,
+        43.5,
+        48.3
+       ],
+       [
+        0.853,
+        43.6,
+        48.2
+       ],
+       [
+        1.0,
+        43.6,
+        48.2
+       ]
+      ]
+     },
+     {
+      "id": "dura",
+      "en": "Spinal dura / Cauda equina",
+      "ko": "척수경막 · 말총",
+      "cls": "nerve",
+      "part": "cauda-equina",
+      "risk": true,
+      "appear": [
+       0.22,
+       1.0
+      ],
+      "track": [
+       [
+        0.0,
+        51.0,
+        59.1
+       ],
+       [
+        0.137,
+        51.0,
+        59.3
+       ],
+       [
+        0.263,
+        51.0,
+        59.5
+       ],
+       [
+        0.411,
+        51.0,
+        59.9
+       ],
+       [
+        0.558,
+        51.0,
+        59.9
+       ],
+       [
+        0.705,
+        51.0,
+        59.8
+       ],
+       [
+        0.853,
+        51.0,
+        59.6
+       ],
+       [
+        1.0,
+        51.0,
+        59.6
+       ]
+      ]
+     },
+     {
+      "id": "nerve_root",
+      "en": "L5 / S1 Nerve root",
+      "ko": "요추 신경근 · ⚠ 견인 감압",
+      "cls": "nerve",
+      "part": "right-posterior-root-of-spinal-nerve",
+      "risk": true,
+      "appear": [
+       0.28,
+       1.0
+      ],
+      "track": [
+       [
+        0.0,
+        50.9,
+        51.1
+       ],
+       [
+        0.137,
+        50.9,
+        51.1
+       ],
+       [
+        0.263,
+        51.0,
+        51.1
+       ],
+       [
+        0.411,
+        51.0,
+        51.1
+       ],
+       [
+        0.558,
+        51.0,
+        54.2
+       ],
+       [
+        0.705,
+        51.0,
+        61.8
+       ],
+       [
+        0.853,
+        51.0,
+        58.9
+       ],
+       [
+        1.0,
+        51.0,
+        57.7
+       ]
+      ]
+     },
+     {
+      "id": "hernia",
+      "en": "Herniated disc (L5–S1)",
+      "ko": "탈출 수핵 조각",
+      "cls": "bone",
+      "part": "intervertebral-disc-l5-s1",
+      "risk": false,
+      "appear": [
+       0.3,
+       0.92
+      ],
+      "track": [
+       [
+        0.0,
+        50.9,
+        53.7
+       ],
+       [
+        0.137,
+        50.9,
+        53.7
+       ],
+       [
+        0.263,
+        51.0,
+        53.8
+       ],
+       [
+        0.411,
+        51.0,
+        53.8
+       ],
+       [
+        0.558,
+        51.0,
+        53.9
+       ],
+       [
+        0.705,
+        51.0,
+        53.8
+       ],
+       [
+        0.853,
+        51.0,
+        53.8
+       ],
+       [
+        1.0,
+        51.0,
+        53.8
+       ]
+      ]
+     },
+     {
+      "id": "lumbar_a",
+      "en": "Lumbar vessels",
+      "ko": "요추 분절 동·정맥",
+      "cls": "artery",
+      "part": "right-lumbar-arteries",
+      "risk": true,
+      "appear": [
+       0.25,
+       1.0
+      ],
+      "track": [
+       [
+        0.0,
+        27.0,
+        42.2
+       ],
+       [
+        0.137,
+        26.7,
+        42.0
+       ],
+       [
+        0.263,
+        26.1,
+        41.8
+       ],
+       [
+        0.411,
+        25.5,
+        41.4
+       ],
+       [
+        0.558,
+        25.4,
+        41.4
+       ],
+       [
+        0.705,
+        25.6,
+        41.5
+       ],
+       [
+        0.853,
+        25.9,
+        41.7
+       ],
+       [
+        1.0,
+        26.1,
+        41.7
+       ]
+      ]
+     }
+    ]
+   },
    "staging": null,
    "summary": "뒤세로인대(PLL)가 가운데서 버티므로 후외측(posterolateral) 탈출이 가장 흔하며, L4–L5 탈출은 L5 신경근(엄지 발등 굽힘 약화), L5–S1 탈출은 S1 신경근(발목 반사 감소·발바닥 굽힘 약화)을 누릅니다.",
    "keySigns": [
@@ -2093,6 +2829,7 @@ window.ATLAS3D_LESIONS = {
      0.88,
      0.0
     ],
+    "posture": "lateral",
     "axes": [
      [
       -0.78,
@@ -2112,7 +2849,413 @@ window.ATLAS3D_LESIONS = {
      "이중극성(bipolar) 인공 골두 정복 및 관절 안정성 검증"
     ]
    },
-   "blender": null,
+   "blender": {
+    "video": "assets/atlas3d/blender/femoral-neck-hemiarthroplasty.mp4",
+    "poster": "assets/atlas3d/blender/femoral-neck-hemiarthroplasty-poster.png",
+    "label": "Blender Cycles · 측와위 양극성 반관절 치환술 (Posterior Approach)",
+    "note": "측와위(Lateral Decubitus)에서 큰볼기근·중간볼기근을 견인하고, 궁둥구멍근(Piriformis) 뒤쪽의 궁둥신경과 안쪽넙다리휘돌이동맥(MFCA)을 보호하며 전위 골두 적출 후 티타늄 양극성 인공관절 스템·헤드를 치환하는 과정을 Cycles GPU로 렌더링했습니다.",
+    "posture": "lateral",
+    "posture_label": "측와위 · 후외측 Moore 접근 (Lateral Decubitus)",
+    "duration": 6.0,
+    "stages": [
+     {
+      "t": 0.1,
+      "label": "1. 측와위 절개 · 근육 견인"
+     },
+     {
+      "t": 0.32,
+      "label": "2. 궁둥신경 · MFCA 보호"
+     },
+     {
+      "t": 0.6,
+      "label": "3. 골두 적출 · 비구 노출"
+     },
+     {
+      "t": 0.9,
+      "label": "4. 양극성 스템 · 헤드 치환"
+     }
+    ],
+    "annotations": [
+     {
+      "id": "glut_max",
+      "en": "Gluteus maximus",
+      "ko": "큰볼기근",
+      "cls": "muscle",
+      "part": "gluteus-maximus-muscle",
+      "risk": false,
+      "appear": [
+       0.0,
+       1.0
+      ],
+      "track": [
+       [
+        0.0,
+        58.7,
+        65.6
+       ],
+       [
+        0.137,
+        58.7,
+        66.0
+       ],
+       [
+        0.263,
+        58.7,
+        66.9
+       ],
+       [
+        0.411,
+        58.7,
+        67.9
+       ],
+       [
+        0.558,
+        58.7,
+        68.1
+       ],
+       [
+        0.705,
+        58.7,
+        67.7
+       ],
+       [
+        0.853,
+        58.6,
+        67.3
+       ],
+       [
+        1.0,
+        58.6,
+        67.1
+       ]
+      ]
+     },
+     {
+      "id": "glut_med",
+      "en": "Gluteus medius",
+      "ko": "중간볼기근",
+      "cls": "muscle",
+      "part": "gluteus-medius-muscle",
+      "risk": false,
+      "appear": [
+       0.0,
+       1.0
+      ],
+      "track": [
+       [
+        0.0,
+        35.6,
+        36.4
+       ],
+       [
+        0.137,
+        35.4,
+        36.1
+       ],
+       [
+        0.263,
+        35.1,
+        35.4
+       ],
+       [
+        0.411,
+        34.7,
+        34.5
+       ],
+       [
+        0.558,
+        34.7,
+        34.4
+       ],
+       [
+        0.705,
+        34.8,
+        34.6
+       ],
+       [
+        0.853,
+        35.0,
+        35.0
+       ],
+       [
+        1.0,
+        35.1,
+        35.1
+       ]
+      ]
+     },
+     {
+      "id": "piriformis",
+      "en": "Piriformis muscle",
+      "ko": "궁둥구멍근",
+      "cls": "muscle",
+      "part": "piriformis-muscle",
+      "risk": false,
+      "appear": [
+       0.22,
+       1.0
+      ],
+      "track": [
+       [
+        0.0,
+        38.7,
+        74.6
+       ],
+       [
+        0.137,
+        38.4,
+        74.8
+       ],
+       [
+        0.263,
+        37.8,
+        75.1
+       ],
+       [
+        0.411,
+        37.1,
+        75.5
+       ],
+       [
+        0.558,
+        37.0,
+        75.5
+       ],
+       [
+        0.705,
+        37.3,
+        75.3
+       ],
+       [
+        0.853,
+        37.5,
+        75.1
+       ],
+       [
+        1.0,
+        37.7,
+        75.0
+       ]
+      ]
+     },
+     {
+      "id": "sciatic_n",
+      "en": "Sciatic nerve (Posterior protect!)",
+      "ko": "궁둥신경 · ⚠ 후방 주의",
+      "cls": "nerve",
+      "part": "sciatic-nerve",
+      "risk": true,
+      "appear": [
+       0.18,
+       1.0
+      ],
+      "track": [
+       [
+        0.0,
+        67.6,
+        71.0
+       ],
+       [
+        0.137,
+        67.8,
+        71.5
+       ],
+       [
+        0.263,
+        68.0,
+        72.5
+       ],
+       [
+        0.411,
+        68.3,
+        73.7
+       ],
+       [
+        0.558,
+        68.3,
+        73.9
+       ],
+       [
+        0.705,
+        68.2,
+        73.5
+       ],
+       [
+        0.853,
+        68.1,
+        73.1
+       ],
+       [
+        1.0,
+        68.0,
+        72.9
+       ]
+      ]
+     },
+     {
+      "id": "mfca",
+      "en": "Medial circumflex femoral a.",
+      "ko": "안쪽넙다리휘돌이동맥 (AVN 위험)",
+      "cls": "artery",
+      "part": "medial-circumflex-femoral-artery",
+      "risk": true,
+      "appear": [
+       0.25,
+       1.0
+      ],
+      "track": [
+       [
+        0.0,
+        58.2,
+        34.6
+       ],
+       [
+        0.137,
+        58.4,
+        34.4
+       ],
+       [
+        0.263,
+        58.8,
+        34.2
+       ],
+       [
+        0.411,
+        59.3,
+        34.0
+       ],
+       [
+        0.558,
+        59.3,
+        34.0
+       ],
+       [
+        0.705,
+        59.2,
+        34.1
+       ],
+       [
+        0.853,
+        59.0,
+        34.2
+       ],
+       [
+        1.0,
+        58.9,
+        34.3
+       ]
+      ]
+     },
+     {
+      "id": "femur",
+      "en": "Femur / Bipolar prosthesis",
+      "ko": "대퇴경부 · 인공관절 주대",
+      "cls": "bone",
+      "part": "femur",
+      "risk": false,
+      "appear": [
+       0.0,
+       1.0
+      ],
+      "track": [
+       [
+        0.0,
+        64.7,
+        38.1
+       ],
+       [
+        0.137,
+        65.0,
+        38.2
+       ],
+       [
+        0.263,
+        65.5,
+        38.4
+       ],
+       [
+        0.411,
+        66.1,
+        38.6
+       ],
+       [
+        0.558,
+        66.2,
+        38.7
+       ],
+       [
+        0.705,
+        66.0,
+        38.6
+       ],
+       [
+        0.853,
+        65.7,
+        38.5
+       ],
+       [
+        1.0,
+        65.6,
+        38.5
+       ]
+      ]
+     },
+     {
+      "id": "acetab",
+      "en": "Hip bone / Acetabulum",
+      "ko": "볼기뼈 · 비구",
+      "cls": "bone",
+      "part": "hip-bone",
+      "risk": false,
+      "appear": [
+       0.35,
+       1.0
+      ],
+      "track": [
+       [
+        0.0,
+        41.7,
+        49.5
+       ],
+       [
+        0.137,
+        41.6,
+        49.3
+       ],
+       [
+        0.263,
+        41.5,
+        48.8
+       ],
+       [
+        0.411,
+        41.4,
+        48.2
+       ],
+       [
+        0.558,
+        41.4,
+        48.1
+       ],
+       [
+        0.705,
+        41.5,
+        48.3
+       ],
+       [
+        0.853,
+        41.5,
+        48.6
+       ],
+       [
+        1.0,
+        41.5,
+        48.7
+       ]
+      ]
+     }
+    ]
+   },
    "staging": null,
    "summary": "대퇴골두 혈류 대부분을 공급하는 안쪽넙다리휘돌이동맥(MFCA)의 관절주머니내 가지가 대퇴경부를 따라 올라가므로, 전위된 관절주머니내(골두하·경부) 골절은 불유합·무혈성 괴사 위험이 높아 고령에서 인공관절 치환술을 시행합니다.",
    "keySigns": [
@@ -5366,6 +6509,7 @@ window.ATLAS3D_LESIONS = {
      0.2,
      0.0
     ],
+    "posture": "supine",
     "axes": [
      [
       0.5,
@@ -5475,6 +6619,7 @@ window.ATLAS3D_LESIONS = {
      0.5,
      0.0
     ],
+    "posture": "supine",
     "radius": 0.48,
     "steps": [
      "간문부(Glissonean) 해당 Couinaud 구역 문맥지·간정맥 경계 확인",
@@ -6081,6 +7226,7 @@ window.ATLAS3D_LESIONS = {
      0.58,
      0.0
     ],
+    "posture": "lateral",
     "radius": 0.48,
     "steps": [
      "신문부(renal hilum) 박리 후 신동맥·신정맥·IVC 혈관 테이프 확보",

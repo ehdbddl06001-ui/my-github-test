@@ -60,6 +60,7 @@ SURGICAL_KINDS = {
     "stent_drain",
     "decompression_repair",
 }
+POSTURES = {"standing", "supine", "lateral", "prone"}
 CATEGORY_DEFAULT_MODEL3D = {
     "fracture": "fracture_split",
     "dislocation": "dislocation",
@@ -184,6 +185,9 @@ def validate_lesions(
                 spart = str(surg.get("part") or "")
                 if spart and spart not in valid_parts:
                     errs.append(f"{lid}: scene '{sid}' 에 없는 surgical.part '{spart}'")
+                spost = str(surg.get("posture") or "").strip()
+                if spost and spost not in POSTURES:
+                    errs.append(f"{lid}: 알 수 없는 surgical.posture '{spost}'")
 
         bl = item.get("blender")
         if bl is not None:
@@ -194,6 +198,28 @@ def validate_lesions(
                     bp = str(bl.get(bk) or "").strip()
                     if bp and not (docs_root / bp).exists():
                         errs.append(f"{lid}: blender.{bk} 파일 없음: {bp}")
+                bpost = str(bl.get("posture") or "").strip()
+                if bpost and bpost not in POSTURES:
+                    errs.append(f"{lid}: 알 수 없는 blender.posture '{bpost}'")
+                anns = bl.get("annotations")
+                if anns is not None:
+                    if not isinstance(anns, list):
+                        errs.append(f"{lid}: blender.annotations 는 리스트여야 함")
+                    else:
+                        for aidx, ann in enumerate(anns):
+                            if not isinstance(ann, dict):
+                                errs.append(f"{lid}: blender.annotations[{aidx}] 는 매핑이어야 함")
+                                continue
+                            if not str(ann.get("id") or "").strip():
+                                errs.append(f"{lid}: blender.annotations[{aidx}].id 누락")
+                            if not (str(ann.get("en") or "").strip() or str(ann.get("ko") or "").strip()):
+                                errs.append(f"{lid}: blender.annotations[{aidx}] en/ko 라벨 누락")
+                            apart = str(ann.get("part") or "").strip()
+                            if apart and apart not in valid_parts:
+                                errs.append(f"{lid}: scene '{sid}' 에 없는 blender.annotations[{aidx}].part '{apart}'")
+                            trk = ann.get("track")
+                            if not isinstance(trk, list) or not trk:
+                                errs.append(f"{lid}: blender.annotations[{aidx}].track 비어 있음")
 
         staging = item.get("staging")
         if staging is not None:
@@ -376,6 +402,8 @@ def _normalize_surgical(item: dict[str, Any], marker_obj: dict[str, Any]) -> dic
         "part": str(raw.get("part") or marker_obj["part"]),
         "rel": _float_list(raw.get("rel"), marker_obj["rel"], 3),
     }
+    if raw.get("posture"):
+        out["posture"] = str(raw["posture"]).strip()
     if isinstance(raw.get("axes"), list) and raw["axes"]:
         out["axes"] = [_float_list(ax, [0.0, 1.0, 0.0], 3) for ax in raw["axes"]]
     for num_key in ("radius", "length"):
@@ -393,7 +421,7 @@ def _normalize_blender(item: dict[str, Any]) -> dict[str, Any] | None:
     if not isinstance(raw, dict):
         return None
     out: dict[str, Any] = {}
-    for k in ("glb", "video", "poster", "label", "note"):
+    for k in ("glb", "video", "poster", "label", "note", "posture", "posture_label"):
         if raw.get(k):
             out[k] = str(raw[k])
     if raw.get("duration") is not None:
@@ -404,6 +432,36 @@ def _normalize_blender(item: dict[str, Any]) -> dict[str, Any] | None:
             for s in raw["stages"]
             if isinstance(s, dict)
         ]
+    if isinstance(raw.get("annotations"), list) and raw["annotations"]:
+        anns: list[dict[str, Any]] = []
+        for a in raw["annotations"]:
+            if not isinstance(a, dict):
+                continue
+            item_a: dict[str, Any] = {
+                "id": str(a.get("id") or ""),
+                "en": str(a.get("en") or ""),
+                "ko": str(a.get("ko") or ""),
+                "cls": str(a.get("cls") or ""),
+            }
+            if a.get("part"):
+                item_a["part"] = str(a["part"])
+            if "risk" in a:
+                item_a["risk"] = bool(a["risk"])
+            app = a.get("appear")
+            if isinstance(app, (list, tuple)) and len(app) >= 2:
+                item_a["appear"] = [round(float(app[0]), 4), round(float(app[1]), 4)]
+            elif app is not None:
+                item_a["appear"] = [round(float(app), 4), 1.0]
+            trk = a.get("track")
+            if isinstance(trk, list):
+                item_a["track"] = [
+                    [round(float(p[0]), 4), round(float(p[1]), 4), round(float(p[2]), 4)]
+                    for p in trk
+                    if isinstance(p, (list, tuple)) and len(p) >= 3
+                ]
+            anns.append(item_a)
+        if anns:
+            out["annotations"] = anns
     return out or None
 
 

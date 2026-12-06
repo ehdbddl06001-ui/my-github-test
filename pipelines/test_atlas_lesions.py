@@ -93,13 +93,25 @@ class LesionContract(unittest.TestCase):
         self.assertGreaterEqual(bilingual_cnt, 20)
         for req_k in ("arthroplasty", "resection_wedge", "laparoscopic_clip", "stent_drain", "decompression_repair", "pin_fixation"):
             self.assertIn(req_k, surgical_kinds)
-        sup = next((x for x in self.bundle["lesions"] if x["id"] == "lesion.ortho.supracondylar-humerus"), None)
-        self.assertIsNotNone(sup)
-        bl = sup.get("blender")
-        self.assertIsInstance(bl, dict)
-        for bk in ("glb", "video", "poster"):
-            self.assertTrue(bl.get(bk), f"blender.{bk} missing")
-            self.assertTrue((DOCS / bl[bk]).is_file(), f"missing disk file: {bl[bk]}")
+        for cid, exp_posture in (
+            ("lesion.ortho.supracondylar-humerus", "supine"),
+            ("lesion.ortho.femoral-neck-fracture", "lateral"),
+            ("lesion.neuro.lumbar-disc-herniation", "prone"),
+        ):
+            citem = next((x for x in self.bundle["lesions"] if x["id"] == cid), None)
+            self.assertIsNotNone(citem, cid)
+            bl = citem.get("blender")
+            self.assertIsInstance(bl, dict, cid)
+            self.assertFalse(bl.get("glb"), f"{cid} should not reference obsolete glb")
+            self.assertEqual(bl.get("posture"), exp_posture, cid)
+            for bk in ("video", "poster"):
+                self.assertTrue(bl.get(bk), f"{cid} blender.{bk} missing")
+                self.assertTrue((DOCS / bl[bk]).is_file(), f"missing disk file: {bl[bk]}")
+            anns = bl.get("annotations") or []
+            self.assertGreaterEqual(len(anns), 5, cid)
+            for ann in anns:
+                self.assertTrue(ann.get("track"), f"{cid} {ann.get('id')} empty track")
+        self.assertFalse((DOCS / "assets" / "atlas3d" / "blender" / "supracondylar-crpp.glb").exists())
         self.assertTrue((DOCS / "assets" / "atlas3d" / "lib" / "vendor" / "GLTFLoader.js").is_file())
         self.assertTrue(self.bundle["byScene"])
         self.assertTrue(self.bundle["byConcept"])
@@ -135,11 +147,12 @@ class WiringAndAssets(unittest.TestCase):
             "setLesionPalette", "setSlicePlane", "setCameraPreset", "setSurgicalStep",
             "vividLesion", "slicePlane", "spreadPulses", "inferApproachDir",
             "loadBlenderModel", "setBlenderTime", "exitBlenderModel", "isBlenderActive",
+            "setPosture", "getPosture", "setClassStyle", "resetClassStyles", "setPeriBoost", "orTableGroup",
         ):
             self.assertIn(sym, v3d)
         acss = (DOCS / "atlas3d.css").read_text(encoding="utf-8")
         self.assertIn(':root[data-theme="dark"]', acss)
-        for tok in (".hidden", ".dark-studio", ".vpresets", ".lp-legend", ".surg-stepper", ".ls-blend-badge", ".blender-bar", ".lp-mtabs", ".lp-bvid"):
+        for tok in (".hidden", ".dark-studio", ".vpresets", ".lp-legend", ".surg-stepper", ".ls-blend-badge", ".blender-bar", ".lp-mtabs", ".lp-bvid", ".lp-vwrap", ".lp-vpill", ".vtheater", ".color-lab"):
             self.assertIn(tok, acss)
         ajs = (DOCS / "atlas3d-app.js").read_text(encoding="utf-8")
         for tok in (
@@ -151,8 +164,10 @@ class WiringAndAssets(unittest.TestCase):
             "data-lpal", "data-vpreset", "data-slice-axis", "data-sstep", "data-lspread-play",
             "medkos_atlas3d_progress", "data-lstar", "data-ldone",
             "GLTFLoader.js", "data-lblender-toggle", "data-lblender-t", "data-lblender-stage", "data-lmediatab", "lp-bvid",
+            "data-vposture", "data-lsurg-posture", "data-colorpreset", "data-lvlabels", "data-lvtheater", "t-periboost",
         ):
             self.assertIn(tok, ajs)
+        self.assertNotIn("setTurntable(true)", ajs)
         zjs = (DOCS / "zoom.js").read_text(encoding="utf-8")
         self.assertIn("Z.el.hidden = true;", zjs)
         self.assertIn("PAGE_SIZE", (DOCS / "papers-app.js").read_text(encoding="utf-8"))

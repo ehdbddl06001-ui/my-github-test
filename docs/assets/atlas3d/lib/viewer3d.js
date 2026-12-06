@@ -16,11 +16,24 @@
 (function () {
   'use strict';
   var CLS_COLOR = {
-    bone: '#e8dcc0', muscle: '#b5534c', artery: '#d42a2a', vein: '#2f5fc0', nerve: '#f2c84b',
+    bone: '#e8dcc0', muscle: '#a83c38', artery: '#c8101c', vein: '#1646a8', nerve: '#eab308',
     organ: '#d9a58e', ligament: '#b9c8da', cartilage: '#a8c6d6', space: '#9fb7a8', bursa: '#c9b8e0', lymph: '#8fbf7f', other: '#bdbdbd'
   };
   var CLASSES = ['bone', 'muscle', 'artery', 'vein', 'nerve', 'organ', 'ligament', 'cartilage', 'space', 'bursa', 'lymph', 'other'];
-  var XRAY_OP = 0.3;
+  var XRAY_OP = 0.42;
+  var DEFAULT_CLASS_STYLE = {
+    artery: { sat: 1.38, light: 0.90, hue: 0 },
+    vein: { sat: 1.38, light: 0.90, hue: 0 },
+    nerve: { sat: 1.44, light: 0.92, hue: 0 },
+    muscle: { sat: 1.16, light: 0.98, hue: 0 }
+  };
+  function cloneDefaultClassStyles() {
+    var out = {};
+    Object.keys(DEFAULT_CLASS_STYLE).forEach(function (k) {
+      out[k] = Object.assign({}, DEFAULT_CLASS_STYLE[k]);
+    });
+    return out;
+  }
   var HL_COLOR = '#19d3c5', HL_EMISSIVE = '#0b6f68', SEL_EMISSIVE = '#1f5a8a', HOVER_EMISSIVE = '#3a3a3a';
   // 찾기 — 나머지를 옅게(불투명도 · 흰색 섞기) · 찾은 구조물 위에 덧칠하는 빛 색(신경은 분홍 — 노란 신경 사이에서 구별)
   var DIM_OP = 0.28, DIM_WHITE = 0.5, GLOW_C = '#3ffff0', GLOW_N = '#ff4fe0';
@@ -194,7 +207,22 @@
     rim.position.set(-0.35, 0.55, -1.0);
     camera.add(rim);
     var root = new THREE.Group();
+    root.rotation.order = 'YXZ';
     scene.add(root);
+    var orTableGroup = new THREE.Group();
+    orTableGroup.visible = false;
+    var orPadMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(1, 1, 1),
+      new THREE.MeshPhongMaterial({ color: '#1b2636', specular: 0x263244, shininess: 18 })
+    );
+    var orRailMat = new THREE.MeshPhongMaterial({ color: '#94a3b8', specular: 0x64748b, shininess: 48 });
+    var orRailF = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), orRailMat);
+    var orRailB = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), orRailMat);
+    orTableGroup.add(orPadMesh);
+    orTableGroup.add(orRailF);
+    orTableGroup.add(orRailB);
+    orTableGroup.traverse(function (o) { if (o.isMesh) { o.raycast = function () {}; o.renderOrder = -2; } });
+    scene.add(orTableGroup);
     var markerGroup = new THREE.Group();
     root.add(markerGroup);
     var lesionGroup = new THREE.Group();
@@ -216,6 +244,7 @@
 
     var S = {
       data: null, name: null, meshes: [], byId: {}, bySid: {}, classVis: {}, classOp: {},
+      classStyle: cloneDefaultClassStyles(), periBoost: true, posture: 'standing', lesionCenterLocal: null, periRadius: 95,
       tint: {}, xray: true, clipSusp: false, dim: false, dimPref: true, glow: new Map(), force: new Set(), stageForce: new Set(), visSig: '', hl: new Set(), riskHl: new Set(), lesionMode: false, vividLesion: true, lesionMuscleFade: false, lesionSpec: null, stageSpec: null, allStages: null, stageIndex: 0, spreadPulses: [], surgicalSpec: null, lesionSeverity: 1, lesionModelOn: true, surgicalOn: false, surgicalStep: 4, markers: [], markerEls: new Map(), ghost: false, iso: null, hidden: new Set(), hideStack: [], wheel: 'zoom', sel: null, hover: null, labels: true, clip: null, slice: { axis: null, t: 0.5, flip: false, keepLesion: true }, turntable: false, turntableSpeed: 0.42,
       blenderActive: false, blenderMixer: null, blenderDur: 9, blenderTime: 0, blenderPlaying: false, onBlenderTime: null, blenderEnv: null, blenderBox: null, blenderDir: [0.18, 0.14, 0.97],
       dirty: true, autoFit: true, tween: null, raf: 0, disposed: false, labelEls: new Map()
@@ -309,6 +338,8 @@
       exitBlenderModel();
       clearMarkers();
       clearLesionModel(false);
+      orTableGroup.visible = false;
+      S.lesionCenterLocal = null;
       S.slice.axis = null;
       sliceFrame.visible = false;
       S.meshes.forEach(function (m) { m.geometry.dispose(); m.material.dispose(); if (m.userData.xray) m.userData.xray.material.dispose(); root.remove(m); });
@@ -334,6 +365,7 @@
       }
       data.parts.forEach(function (p, k) { addMesh(p, fpos, idx, k); });
       S.clip = data.clip || null;
+      applyPostureTransform(S.posture);
       applyClip();
       refresh();
       resetView();
@@ -350,14 +382,23 @@
         g.computeBoundingSphere();
         // 인대는 장면 자료의 색(HRA · Open3D 장면은 인대마다 다른 색)을 쓰지 않고 한 색 — 인대가 한눈에 인대로 보이게(사용자 2026-10-17)
         var col = new THREE.Color((p.cls === 'ligament' ? null : p.color) || CLS_COLOR[p.cls] || CLS_COLOR.other);
-        // 아주 옅은 장기 색(뇌 겉질 · 백색질 등)은 조금 어둡게 — 주름 · 경계가 보이게
-        if (p.cls === 'organ' && (0.299 * col.r + 0.587 * col.g + 0.114 * col.b) > 0.78) col.multiplyScalar(0.86);
+        if (p.cls === 'artery' || p.cls === 'vein' || p.cls === 'nerve') {
+          var clsC = new THREE.Color(CLS_COLOR[p.cls]);
+          col.lerp(clsC, 0.72);
+          var cH = { h: 0, s: 0, l: 0 };
+          col.getHSL(cH);
+          col.setHSL(cH.h, Math.min(1, cH.s * 1.32 + 0.14), Math.min(cH.l, p.cls === 'nerve' ? 0.56 : 0.44));
+        } else if (p.cls === 'muscle') {
+          col.lerp(new THREE.Color(CLS_COLOR.muscle), 0.30);
+        } else if (p.cls === 'organ' && (0.299 * col.r + 0.587 * col.g + 0.114 * col.b) > 0.78) {
+          col.multiplyScalar(0.86);
+        }
         var mat = new THREE.MeshPhongMaterial({
           color: col, specular: 0x1c1c1c, shininess: p.cls === 'bone' ? 12 : 22, side: THREE.DoubleSide
         });
         if (p.ov) { mat.polygonOffset = true; mat.polygonOffsetFactor = -1; mat.polygonOffsetUnits = -4; }
         var m = new THREE.Mesh(g, mat);
-        m.userData = { part: p, baseColor: col.clone(), baseOp: p.op == null ? 1 : p.op, baseVis: p.vis !== 0, k: k };
+        m.userData = { part: p, baseColor: col.clone(), baseOp: p.op == null ? 1 : p.op, baseVis: p.vis !== 0, nearLesion: false, k: k };
         // 비춰 보기 — 동맥 · 신경이 뼈 · 근육 · 장기(불투명) 뒤나 속으로 들어간 구간을 옅게 비춰 그림(깊이가 더 먼 곳에만 그려짐).
         // 가지가 어느 시점에 안 보이게 묻히는 일을 없앰(사용자 2026-10-17). 고르기(raycast)에는 안 걸림.
         if (p.cls === 'artery' || p.cls === 'nerve') {
@@ -428,12 +469,62 @@
       else if (S.dim && hasHl) op = Math.min(op, DIM_OP);   // 찾기 — 나머지를 옅게(두꺼운 근육 · 뼈에 묻혀도 찾은 것이 보이게)
       var surgStep1 = !!(S.surgicalOn && S.surgicalSpec && S.surgicalStep === 1);
       if (S.lesionMode && S.lesionMuscleFade && !surgStep1 && p.cls === 'muscle' && !S.hl.has(m) && !S.riskHl.has(m) && S.classOp.muscle == null) {
-        op = Math.min(op, 0.14);
+        op = Math.min(op, (S.periBoost && m.userData.nearLesion) ? 0.34 : 0.12);
+      }
+      if (S.lesionMode && S.periBoost && m.userData.nearLesion && (p.cls === 'artery' || p.cls === 'vein' || p.cls === 'nerve') && S.classOp[p.cls] == null && !S.ghost) {
+        op = Math.max(op, 0.94);
       }
       if (m.userData.corridorOp != null && S.surgicalOn && S.surgicalSpec) {
         op = Math.min(op, m.userData.corridorOp);
       }
       return op;
+    }
+    var _hslTmp = { h: 0, s: 0, l: 0 };
+    function applyColorStyle(col, cls, isNear) {
+      var st = S.classStyle && S.classStyle[cls];
+      var sat = st && st.sat != null ? st.sat : 1;
+      var light = st && st.light != null ? st.light : 1;
+      var hue = st && st.hue != null ? st.hue : 0;
+      if (isNear && S.lesionMode && S.periBoost) {
+        if (cls === 'artery' || cls === 'vein' || cls === 'nerve') {
+          sat *= 1.24;
+          light *= 0.90;
+        } else if (cls === 'muscle') {
+          sat *= 1.18;
+          light *= 0.93;
+        }
+      }
+      if (Math.abs(sat - 1) < 0.005 && Math.abs(light - 1) < 0.005 && Math.abs(hue) < 0.002) return;
+      col.getHSL(_hslTmp);
+      var nh = (((_hslTmp.h + hue) % 1) + 1) % 1;
+      var ns = Math.max(0, Math.min(1, _hslTmp.s * sat));
+      var nl = Math.max(0.05, Math.min(0.92, _hslTmp.l * light));
+      col.setHSL(nh, ns, nl);
+    }
+    function updatePeriLesionTags() {
+      var c = null, diag = 160;
+      if (S.lesionSpec && findPartMesh) {
+        var pm = findPartMesh(S.lesionSpec.part);
+        if (pm) {
+          c = anchorPointFor(pm, S.lesionSpec.rel, 0.45);
+          var pbb = pm.geometry.boundingBox || (pm.geometry.computeBoundingBox(), pm.geometry.boundingBox);
+          var psz = new THREE.Vector3(); pbb.getSize(psz);
+          diag = psz.length();
+        }
+      }
+      if (!c && S.hl.size) {
+        var hb = boxOf(S.hl), hsz = new THREE.Vector3();
+        c = new THREE.Vector3();
+        hb.getCenter(c); hb.getSize(hsz);
+        diag = hsz.length();
+      }
+      S.lesionCenterLocal = c;
+      S.periRadius = Math.max(85, Math.min(180, diag * 0.55));
+      S.meshes.forEach(function (m) {
+        if (!c || !S.lesionMode) { m.userData.nearLesion = false; return; }
+        var bb = m.geometry.boundingBox || (m.geometry.computeBoundingBox(), m.geometry.boundingBox);
+        m.userData.nearLesion = bb ? (bb.distanceToPoint(c) <= S.periRadius) : false;
+      });
     }
     var hlC = new THREE.Color(HL_COLOR), hlN = new THREE.Color('#ff3fd2'), WHITE = new THREE.Color('#ffffff');
     var lesionC = new THREE.Color(LESION_COLOR), lesionVividC = new THREE.Color('#ff4d2e'), riskC = new THREE.Color(RISK_COLOR);
@@ -486,16 +577,24 @@
             gm.material.opacity = 0.32 + 0.3 * (0.5 + 0.5 * Math.sin(t * 4));   // 0.32~0.62 로 맥박
           }
         } else if (S.riskHl.has(m)) {
-          mat.color.copy(m.userData.baseColor).lerp(riskC, 0.75);
-          mat.emissive.set(RISK_EMISSIVE).multiplyScalar(pulse);
+          mat.color.copy(m.userData.baseColor);
+          applyColorStyle(mat.color, m.userData.part.cls, true);
+          mat.color.lerp(riskC, S.periBoost ? 0.18 : 0.75);
+          mat.emissive.set(RISK_EMISSIVE).multiplyScalar(pulse * 0.85);
           var rgm = glowOf(m, RISK_GLOW);
-          rgm.material.opacity = 0.35 + 0.3 * (0.5 + 0.5 * Math.sin(t * 4 + 1.4));
+          rgm.material.opacity = 0.28 + 0.26 * (0.5 + 0.5 * Math.sin(t * 4 + 1.4));
         } else {
           if (S.glow.has(m)) dropGlow(m);
+          var cls = m.userData.part.cls;
+          var near = !!m.userData.nearLesion;
           mat.color.copy(m.userData.baseColor);
-          if (S.tint[m.userData.part.cls]) mat.color.multiplyScalar(S.tint[m.userData.part.cls]);
+          applyColorStyle(mat.color, cls, near);
+          if (S.tint[cls]) mat.color.multiplyScalar(S.tint[cls]);
           if (S.ghost && hasHl) mat.color.lerp(WHITE, 0.75);   // 주변을 하얗게 — 이름 가리기 대상이 장기에 가려도 보이게(사용자 2026-10-17)
-          else if (S.dim && hasHl) mat.color.lerp(WHITE, S.lesionMode ? 0.16 : DIM_WHITE);   // 찾기 — 주변은 흐린 색(사용자 2026-10-18)
+          else if (S.dim && hasHl) {
+            var dw = S.lesionMode ? ((near && S.periBoost) ? (cls === 'muscle' ? 0.08 : 0.03) : (cls === 'artery' || cls === 'vein' || cls === 'nerve' ? 0.08 : 0.16)) : DIM_WHITE;
+            mat.color.lerp(WHITE, dw);
+          }
           if (m === S.sel) mat.emissive.set(SEL_EMISSIVE);
           else if (m === S.hover) mat.emissive.set(HOVER_EMISSIVE);
           else mat.emissive.setRGB(0, 0, 0);
@@ -533,6 +632,64 @@
       return b;
     }
 
+    function worldBoxOf(set) {
+      root.updateMatrixWorld(true);
+      var b = new THREE.Box3(), tb = new THREE.Box3();
+      set.forEach(function (m) {
+        if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+        tb.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld);
+        b.union(tb);
+      });
+      return b;
+    }
+
+    function toWorldPt(v) {
+      root.updateMatrixWorld(true);
+      return v.clone().applyMatrix4(root.matrixWorld);
+    }
+
+    function toWorldDir(d) {
+      root.updateMatrixWorld(true);
+      var q = new THREE.Quaternion();
+      root.getWorldQuaternion(q);
+      return d.clone().applyQuaternion(q).normalize();
+    }
+
+    var POSTURES = {
+      standing: [0, 0, 0],
+      supine: [-Math.PI / 2, Math.PI / 2, 0],
+      lateral: [0, 0, Math.PI / 2],
+      prone: [Math.PI / 2, -Math.PI / 2, 0]
+    };
+    function updateORTable() {
+      if (S.blenderActive || S.posture === 'standing' || !S.meshes.length) {
+        orTableGroup.visible = false;
+        return;
+      }
+      var wb = worldBoxOf(new Set(S.meshes));
+      if (wb.isEmpty()) { orTableGroup.visible = false; return; }
+      var wc = new THREE.Vector3(), wsz = new THREE.Vector3();
+      wb.getCenter(wc); wb.getSize(wsz);
+      var tw = Math.max(wsz.x * 1.14, 140), td = Math.max(wsz.z * 1.25, 110);
+      orPadMesh.scale.set(tw, 8, td);
+      orPadMesh.position.set(wc.x, wb.min.y - 4.5, wc.z);
+      orRailF.scale.set(tw, 2.2, 2.2);
+      orRailF.position.set(wc.x, wb.min.y - 4.5, wc.z + td * 0.5 + 1.5);
+      orRailB.scale.set(tw, 2.2, 2.2);
+      orRailB.position.set(wc.x, wb.min.y - 4.5, wc.z - td * 0.5 - 1.5);
+      orTableGroup.visible = true;
+      S.dirty = true;
+    }
+
+    function applyPostureTransform(mode) {
+      var m = POSTURES[mode] ? mode : 'standing';
+      S.posture = m;
+      var e = POSTURES[m];
+      root.rotation.set(e[0], e[1], e[2], 'YXZ');
+      root.updateMatrixWorld(true);
+      updateORTable();
+    }
+
     function fly(target, dist, dir) {
       var from = { t: controls.target.clone(), p: camera.position.clone() };
       var d = dir ? dir.clone().normalize() : camera.position.clone().sub(controls.target).normalize();
@@ -546,17 +703,19 @@
     var bestJob = 0;
     function bestDirAsync(set, dist, cb) {
       var job = ++bestJob;
-      var b = boxOf(set), c = new THREE.Vector3(), sz = new THREE.Vector3();
+      var b = worldBoxOf(set), c = new THREE.Vector3(), sz = new THREE.Vector3();
       b.getCenter(c); b.getSize(sz);
       var ax = sz.x >= sz.y && sz.x >= sz.z ? new THREE.Vector3(1, 0, 0) : sz.y >= sz.z ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, 0, 1);
       var L = Math.max(sz.x, sz.y, sz.z) * 0.3;
       var samples = [c.clone(), c.clone().addScaledVector(ax, L), c.clone().addScaledVector(ax, -L)];
       // 가릴 수 있는 것 = 대상 둘레 dist 안에 걸치는 부품만(광선이 그 거리까지만 감) — 전신 장면에서 1초 넘던 계산을 줄임
       var reach = dist * 1.05 + L + sz.length() / 2;
+      var tmpC = new THREE.Vector3();
       var vis = S.meshes.filter(function (m) {
         if (!m.visible) return false;
         var bs = m.geometry.boundingSphere;
-        return bs.center.distanceTo(c) - bs.radius < reach;
+        tmpC.copy(bs.center).applyMatrix4(m.matrixWorld);
+        return tmpC.distanceTo(c) - bs.radius < reach;
       });
       var cur = camera.position.clone().sub(controls.target).normalize();
       var dirs = [cur];
@@ -619,14 +778,17 @@
         return;
       }
       if (!S.data) return;
+      root.updateMatrixWorld(true);
       var vis = new Set(S.meshes.filter(function (m) { return m.visible; }));
       if (!vis.size) vis = new Set(S.meshes);
       var vb = S.data.view && S.data.view.box;
-      var b = (!S.iso && vb) ? new THREE.Box3(new THREE.Vector3(vb[0], vb[1], vb[2]), new THREE.Vector3(vb[3], vb[4], vb[5])) : boxOf(vis);
+      var b = (!S.iso && vb) ? new THREE.Box3(new THREE.Vector3(vb[0], vb[1], vb[2]), new THREE.Vector3(vb[3], vb[4], vb[5])).applyMatrix4(root.matrixWorld) : worldBoxOf(vis);
       var c = new THREE.Vector3(), sz = new THREE.Vector3();
       b.getCenter(c); b.getSize(sz);
       var r = sz.length() / 2;
-      var dir = new THREE.Vector3().fromArray((S.data.view && S.data.view.dir) || [0, 0, 1]).normalize();
+      var dir = S.posture === 'standing'
+        ? toWorldDir(new THREE.Vector3().fromArray((S.data.view && S.data.view.dir) || [0, 0, 1]))
+        : new THREE.Vector3(0, 0.52, 0.86).normalize();
       camera.near = Math.max(r / 200, 0.5); camera.far = r * 40 + 2000; camera.updateProjectionMatrix();
       S.autoFit = true;
       if (animate) { fly(c, fitDist(r), dir); return; }
@@ -700,13 +862,16 @@
       return false;
     }
     function applyClip() {
+      root.updateMatrixWorld(true);
       updateSliceGeometry();
+      if (S.slice.axis) slicePlane.applyMatrix4(root.matrixWorld);
       var basePlanes = [];
       if (S.clip) {
         var ax = { x: 0, y: 1, z: 2 }[S.clip.axis] || 0;
         var n = new THREE.Vector3(); n.setComponent(ax, S.clip.keep === 'pos' ? 1 : -1);
         clipPlane.normal.copy(n);
         clipPlane.constant = S.clip.keep === 'pos' ? -S.clip.value : S.clip.value;
+        clipPlane.applyMatrix4(root.matrixWorld);
         if (!S.clipSusp) basePlanes = [clipPlane];   // clipSusp = 잘려 나간 쪽 구조물을 강조하는 동안만 단면을 끔
       }
       S.meshes.forEach(function (m) {
@@ -840,7 +1005,7 @@
     }
     function visBox() {
       var vis = new Set(S.meshes.filter(function (m) { return m.visible; }));
-      return boxOf(vis.size ? vis : new Set(S.meshes));
+      return worldBoxOf(vis.size ? vis : new Set(S.meshes));
     }
     function onKey(e) {
       if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
@@ -2508,6 +2673,7 @@
         buildStageOverlay(S.stageSpec, m, sev, spec);
       }
       if (S.surgicalOn && S.surgicalSpec) buildSurgicalGuide(m, S.surgicalSpec, spec);
+      updatePeriLesionTags();
       applySliceToGroup(lesionGroup);
       applySliceToGroup(surgicalGroup);
       refresh();
@@ -2529,9 +2695,12 @@
     var v3 = new THREE.Vector3();
     function placeLabels() {
       var w = cv.clientWidth, h = cv.clientHeight;
+      root.updateMatrixWorld(true);
       S.labelEls.forEach(function (el, m) {
         if (S.blenderActive || !S.labels || !m.visible) { el.style.display = 'none'; return; }
-        m.geometry.boundingSphere.center && v3.copy(m.geometry.boundingSphere.center);
+        if (m.geometry.boundingSphere && m.geometry.boundingSphere.center) {
+          v3.copy(m.geometry.boundingSphere.center).applyMatrix4(m.matrixWorld);
+        }
         v3.project(camera);
         if (v3.z > 1 || v3.z < -1) { el.style.display = 'none'; return; }
         el.style.display = 'block';
@@ -2540,7 +2709,7 @@
       });
       S.markerEls.forEach(function (entry) {
         if (S.blenderActive) { entry.el.style.display = 'none'; return; }
-        v3.copy(entry.pos).project(camera);
+        v3.copy(entry.pos).applyMatrix4(root.matrixWorld).project(camera);
         if (v3.z > 1 || v3.z < -1) { entry.el.style.display = 'none'; return; }
         entry.el.style.display = 'inline-flex';
         entry.el.style.left = ((v3.x + 1) / 2 * w) + 'px';
@@ -2604,6 +2773,7 @@
         S.blenderActive = false;
         scene.environment = null;
         root.visible = true;
+        updateORTable();
         refresh();
         if (S.data) resetView(false);
       }
@@ -2669,6 +2839,7 @@
           S.blenderActive = true;
           S.onBlenderTime = typeof opts.onTime === 'function' ? opts.onTime : null;
           root.visible = false;
+          orTableGroup.visible = false;
           blenderGroup.visible = true;
           var envRT = ensureBlenderEnv();
           if (envRT) scene.environment = envRT.texture;
@@ -2769,7 +2940,42 @@
       setClassVisible: function (cls, on) { S.classVis[cls] = !!on; refresh(); },
       setClassOpacity: function (cls, a) { S.classOp[cls] = Math.max(0, Math.min(1, +a)); refresh(); },
       clearClassOpacity: function (cls) { delete S.classOp[cls]; refresh(); },
-      setBrightness: function (f) { bright = Math.max(0.3, Math.min(1.5, +f || 0.8)); hemi.intensity = LIGHT0.hemi * bright; key.intensity = LIGHT0.key * bright; fill.intensity = LIGHT0.fill * bright; rim.intensity = LIGHT0.rim * bright; S.dirty = true; },
+      setClassStyle: function (cls, st) {
+        if (!cls || !st) return;
+        var cur = S.classStyle[cls] || { sat: 1, light: 1, hue: 0 };
+        if (st.sat != null) cur.sat = Math.max(0.2, Math.min(2.6, +st.sat));
+        if (st.light != null) cur.light = Math.max(0.25, Math.min(2.2, +st.light));
+        if (st.hue != null) cur.hue = Math.max(-0.5, Math.min(0.5, +st.hue));
+        S.classStyle[cls] = cur;
+        refresh();
+      },
+      getClassStyle: function (cls) {
+        var cur = (S.classStyle && S.classStyle[cls]) || { sat: 1, light: 1, hue: 0 };
+        return Object.assign({}, cur);
+      },
+      resetClassStyles: function () {
+        S.classStyle = cloneDefaultClassStyles();
+        refresh();
+        return S.classStyle;
+      },
+      setPeriBoost: function (on) { S.periBoost = !!on; refresh(); },
+      setPosture: function (mode, animate) {
+        applyPostureTransform(mode);
+        applyClip();
+        refresh();
+        if (S.data) resetView(animate !== false);
+        return S.posture;
+      },
+      getPosture: function () { return S.posture; },
+      setBrightness: function (f) {
+        bright = Math.max(0.2, Math.min(2.2, +f || 0.8));
+        hemi.intensity = LIGHT0.hemi * bright;
+        key.intensity = LIGHT0.key * bright;
+        fill.intensity = LIGHT0.fill * bright;
+        rim.intensity = LIGHT0.rim * bright;
+        if (THREE.ACESFilmicToneMapping != null) renderer.toneMappingExposure = 0.76 + 0.34 * bright;
+        S.dirty = true;
+      },
       /** 가려진 동맥 · 신경 비춰 보기 켜고 끄기 */
       setXray: function (on) { S.xray = !!on; refresh(); },
       getXray: function () { return S.xray; },
@@ -2798,7 +3004,7 @@
         refresh();
         if (S.hl.size && o.focus !== false) {
           S.autoFit = false;
-          var b = boxOf(S.hl), c = new THREE.Vector3(), sz = new THREE.Vector3();
+          var b = worldBoxOf(S.hl), c = new THREE.Vector3(), sz = new THREE.Vector3();
           b.getCenter(c); b.getSize(sz);
           var r = Math.max(sz.length() / 2, 25), dist = fitDist(r * 1.6);
           fly(c, dist, null);   // 먼저 지금 방향에서 그 구조물로 다가감(바로 빛남)
@@ -2837,12 +3043,13 @@
           S.hl.forEach(function (m) { addLabel(m); });
           S.riskHl.forEach(function (m) { addLabel(m); });
         }
+        updatePeriLesionTags();
         refresh();
         var focusSet = o.focusPart ? resolve([o.focusPart]) : null;
         if (!focusSet || !focusSet.size) focusSet = S.hl.size ? S.hl : both;
         if (focusSet.size && o.focus !== false) {
           S.autoFit = false;
-          var b = boxOf(focusSet), c = new THREE.Vector3(), sz = new THREE.Vector3();
+          var b = worldBoxOf(focusSet), c = new THREE.Vector3(), sz = new THREE.Vector3();
           b.getCenter(c); b.getSize(sz);
           var r = Math.max(sz.length() / 2, 22), dist = fitDist(r * 1.25);
           fly(c, dist, null);
@@ -2936,14 +3143,14 @@
           if (lm) {
             var lb = lm.geometry.boundingBox || (lm.geometry.computeBoundingBox(), lm.geometry.boundingBox);
             var lsz = new THREE.Vector3(); lb.getSize(lsz);
-            var anchor = anchorPointFor(lm, S.lesionSpec.rel, 0.45);
+            var anchor = toWorldPt(anchorPointFor(lm, S.lesionSpec.rel, 0.45));
             var rr = Math.max(medianSize(lsz) * 0.95, 16);
             fly(anchor, fitDist(rr * 1.45), null);
             return true;
           }
           if (S.hl.size || S.sel) {
             var fset = S.hl.size ? S.hl : new Set([S.sel]);
-            var fb = boxOf(fset), fc = new THREE.Vector3(), fsz = new THREE.Vector3();
+            var fb = worldBoxOf(fset), fc = new THREE.Vector3(), fsz = new THREE.Vector3();
             fb.getCenter(fc); fb.getSize(fsz);
             fly(fc, fitDist(Math.max(fsz.length() / 2, 16) * 1.15), null);
             return true;
@@ -2951,7 +3158,9 @@
           resetView(true);
           return false;
         }
-        var dirs = { AP: [0, 0, 1], Lat: [1, 0, 0], Post: [0, 0, -1], Sup: [0, 1, 0.08] };
+        var dirs = S.posture === 'standing'
+          ? { AP: [0, 0, 1], Lat: [1, 0, 0], Post: [0, 0, -1], Sup: [0, 1, 0.08] }
+          : { AP: [0, 0.42, 0.91], Lat: [1, 0.25, 0], Post: [0, -0.45, -0.89], Sup: [0, 1, 0.05] };
         var dArr = dirs[preset];
         if (!dArr) return false;
         var curT = controls.target.clone();
@@ -2978,9 +3187,10 @@
       clearMarkers: clearMarkers,
       clearHighlight: function () {
         bestJob++;
-        S.lesionMode = false; S.lesionMuscleFade = false; S.turntable = false; S.riskHl = new Set();
+        S.lesionMode = false; S.lesionMuscleFade = false; S.turntable = false; S.riskHl = new Set(); S.lesionCenterLocal = null;
         clearLesionModel(false);
         S.hl = new Set(); S.ghost = false; S.dim = false; S.sel = null;
+        S.meshes.forEach(function (m) { m.userData.nearLesion = false; });
         if (S.clipSusp) { S.clipSusp = false; applyClip(); }
         S.labelEls.forEach(function (el) { el.remove(); });
         S.labelEls = new Map();
@@ -3021,9 +3231,9 @@
         // 고른 부품에 맞춰 시점을 잡는다(뼈 전체가 아니라)
         if (picked.size) {
           S.autoFit = false;
-          var b = boxOf(picked), c = new THREE.Vector3(), sz = new THREE.Vector3();
+          var b = worldBoxOf(picked), c = new THREE.Vector3(), sz = new THREE.Vector3();
           b.getCenter(c); b.getSize(sz);
-          fly(c, fitDist(Math.max(sz.length() / 2, 25) * 1.3), opt.dir ? new THREE.Vector3().fromArray(opt.dir) : null);
+          fly(c, fitDist(Math.max(sz.length() / 2, 25) * 1.3), opt.dir ? toWorldDir(new THREE.Vector3().fromArray(opt.dir)) : null);
         } else resetView(true);
       },
       hide: function (ids) { resolve(ids).forEach(function (m) { S.force.delete(m); if (S.hidden.has(m)) return; S.hidden.add(m); S.hideStack.push(m); S.hl.delete(m); S.riskHl.delete(m); if (S.sel === m) S.sel = null; var el = S.labelEls.get(m); if (el) { el.remove(); S.labelEls.delete(m); } }); refresh(); },
@@ -3054,7 +3264,7 @@
       focusPart: function (id) {
         var s2 = resolve([id]); if (!s2.size) return;
         S.autoFit = false;
-        var b = boxOf(s2), c = new THREE.Vector3(), sz = new THREE.Vector3();
+        var b = worldBoxOf(s2), c = new THREE.Vector3(), sz = new THREE.Vector3();
         b.getCenter(c); b.getSize(sz);
         fly(c, fitDist(Math.max(sz.length() / 2, 25) * 1.6));
       },
@@ -3116,6 +3326,9 @@
         disposeBlenderScene();
         if (S.blenderEnv && S.blenderEnv.dispose) S.blenderEnv.dispose();
         blenderGroup.removeFromParent && blenderGroup.removeFromParent();
+        orPadMesh.geometry.dispose(); orPadMesh.material.dispose();
+        orRailF.geometry.dispose(); orRailB.geometry.dispose(); orRailMat.dispose();
+        orTableGroup.removeFromParent && orTableGroup.removeFromParent();
         disposeGroup(sliceFrame);
         root.remove(sliceFrame);
         if (TEX && TEX.dispose) TEX.dispose();
