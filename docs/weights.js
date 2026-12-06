@@ -16,7 +16,7 @@ window.MEDKOS_WEIGHTS = {
   "Emergency Medicine": 1.11,
   "Other": 1.09,
   "Ophthalmology": 1.05,
-  "Orthopedics": 1.22,
+  "Orthopedics": 1.21,
   "Pediatrics": 0.98,
   "Pulmonology": 0.99,
   "Neurology": 1.05,
@@ -24,7 +24,7 @@ window.MEDKOS_WEIGHTS = {
   "Rheumatology": 1.04,
   "Endocrinology": 1.01,
   "Preventive Medicine": 0.86,
-  "Dermatology": 0.76,
+  "Dermatology": 0.77,
   "Otorhinolaryngology": 0.8,
   "Hematology": 0.87,
   "Obstetrics & Gynecology": 0.74
@@ -41,8 +41,8 @@ window.MEDKOS_WEIGHTS = {
  },
  "source": "2026 2차 임상의학종합평가 (2026-11-27)",
  "live": {
-  "asof": "2026-12-06",
-  "exam_factor": 0.901,
+  "asof": "2026-12-07",
+  "exam_factor": 0.891,
   "medkos_first_attempts": 159,
   "medkos_wrong": 91
  },

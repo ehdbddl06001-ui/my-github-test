@@ -5804,6 +5804,22 @@ window.ATLAS3D_LESIONS = {
      "license": "Creative Commons Attribution 4.0 International",
      "url": "https://idrid.grand-challenge.org/Data/",
      "auto": false
+    },
+    {
+     "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-0909.jpg",
+     "modality": "OCT",
+     "title": "안과 — 고령 여성의 서서히 흐려지는 중심 시력",
+     "findings": "OCT 에서 중심와 아래 망막색소상피가 여러 개의 돔 모양으로 솟아 있다(드루젠). 그 위 망막에 망막하액·망막내액이 없고 신경망막의 두께도 유지된다. 안저의 노란 점(드루젠), 서서히 진행한 시력 저하, 변시증과 출혈이 없다는 점을 더하면 건성(비삼출성) 연령관련황반변성이다.",
+     "look": [],
+     "answer": "건성 연령관련황반변성",
+     "caption": "황반부 빛간섭단층촬영(OCT) 수평 단면 1장, 흑백 (Mendeley Data, CC BY 4.0 — 크롭·보정 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
+     "conceptId": "",
+     "qid": "imaging-2026-0909",
+     "credit": "Kermany et al., Mendeley Data v2 (CC BY 4.0) — JPEG 재저장",
+     "license": "Creative Commons Attribution 4.0 International",
+     "url": "https://data.mendeley.com/public-files/datasets/rscbjbr9sj/files/5699a1d8-d1b6-45db-bb92-b61051445347/file_downloaded",
+     "auto": true
     }
    ]
   },
@@ -7378,6 +7394,22 @@ window.ATLAS3D_LESIONS = {
     },
     {
      "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-0910.png",
+     "modality": "MG",
+     "title": "외과계 — 검진 유방촬영의 불규칙한 종괴",
+     "findings": "유방촬영에서 경계가 불규칙하고 주변으로 가는 선(침상)이 뻗는 고밀도 종괴가 있다 — 2년 전에는 없던 병변이며 BI-RADS 5(악성 가능성 95% 이상)에 해당한다. BI-RADS 4·5 는 조직 진단이 다음 단계이고, 표준은 영상 유도(초음파 또는 정위) 중심부 바늘생검이다. 수술 범위·항암 순서는 조직형과 수용체(ER·PR·HER2) 결과를 본 뒤 정한다.",
+     "look": [],
+     "answer": "중심부 바늘생검",
+     "caption": "유방촬영 내외사위(MLO) 영상에서 병변 둘레만 잘라 확대한 사진 (TCIA, CC BY 3.0 — 크롭과 등비 축소만, 표시 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
+     "conceptId": "",
+     "qid": "imaging-2026-0910",
+     "credit": "CBIS-DDSM, The Cancer Imaging Archive (CC BY 3.0) · P_00296 LEFT MLO",
+     "license": "Creative Commons Attribution 3.0 Unported",
+     "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.9590.100.1.2.205940907212865861439105350533077325098",
+     "auto": true
+    },
+    {
+     "kind": "imaging",
      "src": "assets/imaging/imaging-2026-0455.png",
      "modality": "US",
      "title": "외과계 — 20대 여성의 전형적 양성 소견 유방 종괴와 추적",
@@ -7404,22 +7436,6 @@ window.ATLAS3D_LESIONS = {
      "conceptId": "",
      "qid": "imaging-2026-0432",
      "credit": "BrEaST-Lesions-USG, The Cancer Imaging Archive (CC BY 4.0) · case013",
-     "license": "Creative Commons Attribution 4.0 International",
-     "url": "https://www.cancerimagingarchive.net/collection/breast-lesions-usg/",
-     "auto": true
-    },
-    {
-     "kind": "imaging",
-     "src": "assets/imaging/imaging-2026-0422.png",
-     "modality": "US",
-     "title": "외과계 — 여러 유관에서 나오는 녹갈색 유두 분비물과 유방 초음파",
-     "findings": "초음파에서 무에코의 관 모양 구조가 여러 개 가지 치듯 늘어서 있고 관 안에 고형 결절이 없다. 폐경 후 흡연자에게 여러 유관에서 짜야 나오는 끈적한 녹갈색 분비물, 틈 모양 유두 함몰, 잠혈 음성, 유방촬영 정상이 함께 있으므로 유관 확장증이다.",
-     "look": [],
-     "answer": "유관 확장증",
-     "caption": "유방 초음파 회색조 영상, 원본 그대로 (TCIA, CC BY 4.0 — 자르기·보정 없음)",
-     "conceptId": "",
-     "qid": "imaging-2026-0422",
-     "credit": "BrEaST-Lesions-USG, The Cancer Imaging Archive (CC BY 4.0) · case140",
      "license": "Creative Commons Attribution 4.0 International",
      "url": "https://www.cancerimagingarchive.net/collection/breast-lesions-usg/",
      "auto": true
@@ -8764,6 +8780,22 @@ window.ATLAS3D_LESIONS = {
     },
     {
      "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-0918.png",
+     "modality": "CT",
+     "title": "신장·비뇨 — 우연히 발견된 신장 종괴",
+     "findings": "CT 에서 한쪽 신장을 거의 대신할 만큼 큰(10 cm 이상) 불균일하게 조영되는 고형 종괴가 있다. 반대쪽 신장은 정상이다. 조영되는 고형 신장 종괴는 대부분 신세포암이고, 전이가 없는 국한성 종양이며 크기가 커서(7 cm 초과, T2) 부분절제가 어렵다 — 근치적 신장절제술이 진단과 치료를 함께 한다. 반대쪽 신장 기능이 정상이라 한쪽을 떼어도 된다.",
+     "look": [],
+     "answer": "근치적 신장절제술",
+     "caption": "조영증강 복부 CT, 축상 단면 1장, 연부조직 창 (TCIA, CC BY 3.0 — 크롭·보정·분할 표시 없음)",
+     "conceptId": "",
+     "qid": "imaging-2026-0918",
+     "credit": "The Cancer Imaging Archive (CC BY 3.0) · KiTS-00181",
+     "license": "Creative Commons Attribution 3.0 Unported",
+     "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.14519.5.2.1.6919.4624.334085256695258417181273489436",
+     "auto": true
+    },
+    {
+     "kind": "imaging",
      "src": "assets/imaging/imaging-2026-0817.png",
      "modality": "CT",
      "title": "신장·비뇨 — 검진에서 발견된 큰 콩팥 종괴의 병기 검사",
@@ -8792,22 +8824,6 @@ window.ATLAS3D_LESIONS = {
      "credit": "The Cancer Imaging Archive (CC BY 3.0) · KiTS-00056",
      "license": "Creative Commons Attribution 3.0 Unported",
      "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.14519.5.2.1.6919.4624.492444591845205280171152909620",
-     "auto": true
-    },
-    {
-     "kind": "imaging",
-     "src": "assets/imaging/imaging-2026-0711.png",
-     "modality": "CT",
-     "title": "신장·비뇨 — 건강검진 현미경 혈뇨와 작은 콩팥 고형 종괴",
-     "findings": "In radiologic convention the screen's right is the patient's left: the CT shows a rounded, exophytic solid mass in the lateral portion of the left kidney that enhances less than the normal cortex, with a normal right kidney. A solid enhancing renal mass is presumed to be renal cell carcinoma. A localized tumor of 7 cm or less (T1) that is peripheral and exophytic is best treated by partial nephrectomy, which gives the same cancer control as radical nephrectomy while preserving renal function; a biopsy would not change the plan for a surgical candidate.",
-     "look": [],
-     "answer": "Left partial nephrectomy",
-     "caption": "Axial contrast-enhanced abdominal CT, arterial phase, standard radiologic orientation (The Cancer Imaging Archive, CC BY 4.0; converted from DICOM without cropping)",
-     "conceptId": "",
-     "qid": "imaging-2026-0711",
-     "credit": "The Cancer Imaging Archive (CC BY 3.0) · KiTS-00094",
-     "license": "Creative Commons Attribution 3.0 Unported",
-     "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.14519.5.2.1.6919.4624.104300402041745710822541447925",
      "auto": true
     }
    ]
@@ -10058,6 +10074,14 @@ window.ATLAS3D_LESIONS = {
     "category": "vascular"
    }
   ],
+  "imaging-2026-0909": [
+   {
+    "id": "lesion.ophth.retinal-vascular-disc",
+    "scene": "hra-eye",
+    "title": "망막혈관폐쇄(CRAO · CRVO) · 유두부종 · 당뇨망막병증 · 황반변성",
+    "category": "vascular"
+   }
+  ],
   "imaging-2026-0292": [
    {
     "id": "lesion.ophth.anterior-segment",
@@ -10310,6 +10334,14 @@ window.ATLAS3D_LESIONS = {
     "category": "lesion"
    }
   ],
+  "imaging-2026-0910": [
+   {
+    "id": "lesion.gs.breast-lesions",
+    "scene": "hra-breast",
+    "title": "유방암 · 섬유샘종 · 관내유두종 · 미세석회 (US · MG · MRI)",
+    "category": "lesion"
+   }
+  ],
   "imaging-2026-0455": [
    {
     "id": "lesion.gs.breast-lesions",
@@ -10319,14 +10351,6 @@ window.ATLAS3D_LESIONS = {
    }
   ],
   "imaging-2026-0432": [
-   {
-    "id": "lesion.gs.breast-lesions",
-    "scene": "hra-breast",
-    "title": "유방암 · 섬유샘종 · 관내유두종 · 미세석회 (US · MG · MRI)",
-    "category": "lesion"
-   }
-  ],
-  "imaging-2026-0422": [
    {
     "id": "lesion.gs.breast-lesions",
     "scene": "hra-breast",
@@ -10414,6 +10438,14 @@ window.ATLAS3D_LESIONS = {
     "category": "lesion"
    }
   ],
+  "imaging-2026-0918": [
+   {
+    "id": "lesion.uro.kidney-rcc-trauma",
+    "scene": "zanat-abdomen",
+    "title": "신세포암(RCC) 극별 · 신정맥/IVC 혈전 TNM 3D & 복부대동맥류",
+    "category": "lesion"
+   }
+  ],
   "imaging-2026-0817": [
    {
     "id": "lesion.uro.kidney-rcc-trauma",
@@ -10423,14 +10455,6 @@ window.ATLAS3D_LESIONS = {
    }
   ],
   "imaging-2026-0789": [
-   {
-    "id": "lesion.uro.kidney-rcc-trauma",
-    "scene": "zanat-abdomen",
-    "title": "신세포암(RCC) 극별 · 신정맥/IVC 혈전 TNM 3D & 복부대동맥류",
-    "category": "lesion"
-   }
-  ],
-  "imaging-2026-0711": [
    {
     "id": "lesion.uro.kidney-rcc-trauma",
     "scene": "zanat-abdomen",
