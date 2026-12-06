@@ -8,7 +8,7 @@
   const SCENES = A.scenes || [], LAYERS = A.layers || [];
   const LESIONS = LDATA.lesions || [];
   const CAT_LABELS = LDATA.categories || { fracture: '골절', dislocation: '탈구 · 아탈구', vascular: '혈관', lesion: '장기 · 종괴' };
-  const BASE = 'assets/atlas3d/', VER = '?v=67&b=' + (A.built || '0');
+  const BASE = 'assets/atlas3d/', VER = '?v=68&b=' + (A.built || '0');
   const PROGRESS_KEY = 'medkos_atlas3d_progress';
   const POSTURE_LABEL = { standing: '기립', supine: '앙와위(Supine)', lateral: '측와위(Lateral)', prone: '복와위(Prone)' };
   const CLS_DEFAULT_STYLE = {
@@ -768,8 +768,11 @@
     viewer.setQuizMode(false);
     if (focusCamera || forceHighlight) {
       const fPart = (st.model3d && st.model3d.part) || (st.site && st.site.part) || null;
+      const fRel = (st.model3d && st.model3d.rel) || (st.site && st.site.rel) || null;
+      const vDir = (st.model3d && st.model3d.viewDir) || null;
       viewer.highlightLesion(st.hlParts, l.riskParts, {
-        focus: !!focusCamera, bestView: !!focusCamera, label: showLesionPins, autoFadeMuscle: true, focusPart: fPart,
+        focus: !!focusCamera, bestView: !!focusCamera, label: showLesionPins, autoFadeMuscle: true,
+        focusPart: fPart, focusRel: fRel, viewDir: vDir,
       });
     }
     viewer.setLesionModel(st.model3d, st.surgical, {
@@ -1006,7 +1009,7 @@
       btn.textContent = active ? '✕ 전체화면 닫기' : '⛶ 전체화면';
     });
   }
-  function renderVideoOverlay(wrapEl, videoEl, anns, dur, isTheater) {
+  function renderVideoOverlay(wrapEl, videoEl, anns, dur, isTheater, posterT) {
     if (!wrapEl || !videoEl) return;
     const svg = wrapEl.querySelector('.lp-vsvg'), lblBox = wrapEl.querySelector('.lp-vlabels');
     if (!svg || !lblBox) return;
@@ -1018,7 +1021,10 @@
     const inFs = !!(curFs && (curFs === wrapEl || curFs.contains(wrapEl)));
     const isWide = !!(isTheater || inFs || wRect.width >= 640);
     const d = Math.max(0.1, Number(videoEl.duration) || Number(dur) || 5.0);
-    const u = Math.max(0, Math.min(1, (Number(videoEl.currentTime) || 0) / d));
+    const isIdlePoster = videoEl.dataset.vStarted !== '1' && videoEl.paused && (Number(videoEl.currentTime) || 0) < 0.05 && posterT != null;
+    const u = isIdlePoster
+      ? Math.max(0, Math.min(1, Number(posterT)))
+      : Math.max(0, Math.min(1, (Number(videoEl.currentTime) || 0) / d));
     const items = [];
     anns.forEach(a => {
       const app = Array.isArray(a.appear) ? a.appear : [0, 1];
@@ -1078,9 +1084,9 @@
     const scope = wrapEl.closest('.lp-media, .vt-card');
     if (scope && scope.dataset.annHl) applyVideoAnnHighlight(scope, scope.dataset.annHl);
   }
-  function bindVideoOverlay(wrapEl, videoEl, anns, dur, isTheater) {
+  function bindVideoOverlay(wrapEl, videoEl, anns, dur, isTheater, posterT) {
     if (!wrapEl || !videoEl) return;
-    const draw = () => renderVideoOverlay(wrapEl, videoEl, anns, dur, isTheater);
+    const draw = () => renderVideoOverlay(wrapEl, videoEl, anns, dur, isTheater, posterT);
     const stopRaf = () => {
       const rid = isTheater ? theaterRafId : videoRafId;
       if (rid) cancelAnimationFrame(rid);
@@ -1092,8 +1098,9 @@
       const id = requestAnimationFrame(tick);
       if (isTheater) theaterRafId = id; else videoRafId = id;
     };
-    ['loadedmetadata', 'timeupdate', 'seeked'].forEach(ev => videoEl.addEventListener(ev, draw));
-    videoEl.addEventListener('play', () => { stopRaf(); tick(); });
+    ['loadedmetadata', 'timeupdate'].forEach(ev => videoEl.addEventListener(ev, draw));
+    videoEl.addEventListener('seeked', () => { videoEl.dataset.vStarted = '1'; draw(); });
+    videoEl.addEventListener('play', () => { videoEl.dataset.vStarted = '1'; stopRaf(); tick(); });
     ['pause', 'ended'].forEach(ev => videoEl.addEventListener(ev, () => { stopRaf(); draw(); }));
     videoEl.addEventListener('dblclick', ev => {
       ev.preventDefault();
@@ -1172,11 +1179,12 @@
     document.body.classList.add('noscroll');
     theaterEl = el;
     const vtWrap = $('#vt-vwrap', el), vtVid = $('#vt-vid', el);
+    if (startT > 0 || (pv && pv.dataset.vStarted === '1')) vtVid.dataset.vStarted = '1';
     vtVid.addEventListener('loadedmetadata', () => {
       if (startT > 0) vtVid.currentTime = startT;
-      renderVideoOverlay(vtWrap, vtVid, anns, dur, true);
+      renderVideoOverlay(vtWrap, vtVid, anns, dur, true, b.poster_t);
     }, { once: true });
-    bindVideoOverlay(vtWrap, vtVid, anns, dur, true);
+    bindVideoOverlay(vtWrap, vtVid, anns, dur, true, b.poster_t);
     bindVideoLegendHover($('.vt-card', el));
     el.addEventListener('click', ev => {
       if (ev.target === el || ev.target.closest('#vt-close')) { closeVideoTheater(); return; }
@@ -1199,16 +1207,16 @@
         store.set('vlabels', videoLabelsOn);
         $$('.lp-vwrap').forEach(w => w.classList.toggle('labels-off', !videoLabelsOn));
         $$('[data-lvlabels]').forEach(btn => btn.setAttribute('aria-pressed', String(videoLabelsOn)));
-        renderVideoOverlay(vtWrap, vtVid, anns, dur, true);
+        renderVideoOverlay(vtWrap, vtVid, anns, dur, true, b.poster_t);
         const pw = $('#lp-vwrap'), pvEl = $('#lp-bvid');
-        if (pw && pvEl) renderVideoOverlay(pw, pvEl, anns, dur, false);
+        if (pw && pvEl) renderVideoOverlay(pw, pvEl, anns, dur, false, b.poster_t);
         return;
       }
       const stB = ev.target.closest('[data-lvideo-t]');
-      if (stB) { vtVid.currentTime = Number(stB.dataset.lvideoT) || 0; vtVid.play().catch(() => {}); return; }
+      if (stB) { vtVid.dataset.vStarted = '1'; vtVid.currentTime = Number(stB.dataset.lvideoT) || 0; renderVideoOverlay(vtWrap, vtVid, anns, dur, true, b.poster_t); vtVid.play().catch(() => {}); return; }
       const pB = ev.target.closest('[data-lvpart]');
       if (pB) {
-        if (pB.dataset.lvt != null) { vtVid.currentTime = Number(pB.dataset.lvt) || 0; renderVideoOverlay(vtWrap, vtVid, anns, dur, true); }
+        if (pB.dataset.lvt != null) { vtVid.dataset.vStarted = '1'; vtVid.currentTime = Number(pB.dataset.lvt) || 0; renderVideoOverlay(vtWrap, vtVid, anns, dur, true, b.poster_t); }
         if (pB.dataset.lvpart && viewer && viewer.focusPart) viewer.focusPart(pB.dataset.lvpart);
       }
     });
@@ -1307,10 +1315,10 @@
           <button type="button" class="lp-mtab" data-lmediatab="video" role="tab" aria-selected="${mediaTab === 'video'}">🎥 Blender 시술 영상${bViews.length > 1 ? ` (${bViews.length})` : ''}</button>
         </div>` : '';
     let mediaHtml = '<p class="note">연결된 임상 영상이 아직 없습니다.</p>';
-    let videoAnns = null, videoDur = 5.0;
+    let videoAnns = null, videoDur = 5.0, videoPosterT = null;
     if (hasBVideo && mediaTab === 'video') {
       const b = activeBlenderView(l), dur = b.duration || 5.0, anns = Array.isArray(b.annotations) ? b.annotations : [];
-      videoAnns = anns; videoDur = dur;
+      videoAnns = anns; videoDur = dur; videoPosterT = b.poster_t != null ? b.poster_t : null;
       const viewSwitcher = bViews.length > 1
         ? `<div class="lp-vviews" role="tablist" aria-label="수술 시야 선택">${bViews.map((vw, i) =>
             `<button type="button" class="lp-vview-btn" data-lview-idx="${i}" role="tab" aria-selected="${i === blenderViewIdx}">${esc(vw.tab_label || vw.label || `시야 ${i + 1}`)}</button>`).join('')}</div>` : '';
@@ -1452,7 +1460,7 @@
       </div>
       <div style="display:grid;gap:8px">${lesionSubTab === 'stage' ? stageTabBody : clinicalTabBody}</div>`;
     if (videoAnns) {
-      bindVideoOverlay($('#lp-vwrap', box), $('#lp-bvid', box), videoAnns, videoDur, false);
+      bindVideoOverlay($('#lp-vwrap', box), $('#lp-bvid', box), videoAnns, videoDur, false, videoPosterT);
       bindVideoLegendHover($('.lp-media', box));
     }
   }
@@ -1513,7 +1521,7 @@
       $$('.lp-vwrap').forEach(w => w.classList.toggle('labels-off', !videoLabelsOn));
       $$('[data-lvlabels]').forEach(btn => btn.setAttribute('aria-pressed', String(videoLabelsOn)));
       const pw = $('#lp-vwrap'), pv = $('#lp-bvid'), bv = activeBlenderView(l);
-      if (pw && pv && bv) renderVideoOverlay(pw, pv, bv.annotations || [], bv.duration || 5.0, false);
+      if (pw && pv && bv) renderVideoOverlay(pw, pv, bv.annotations || [], bv.duration || 5.0, false, bv.poster_t);
       return;
     }
     if (e.target.closest('[data-lvfs]')) {
@@ -1528,9 +1536,10 @@
     if (vpBtn) {
       const pv = $('#lp-bvid'), bv = activeBlenderView(l);
       if (pv && vpBtn.dataset.lvt != null) {
+        pv.dataset.vStarted = '1';
         pv.currentTime = Number(vpBtn.dataset.lvt) || 0;
         const pw = $('#lp-vwrap');
-        if (pw && bv) renderVideoOverlay(pw, pv, bv.annotations || [], bv.duration || 5.0, false);
+        if (pw && bv) renderVideoOverlay(pw, pv, bv.annotations || [], bv.duration || 5.0, false, bv.poster_t);
       }
       if (vpBtn.dataset.lvpart && viewer && viewer.focusPart) {
         if (blenderMode) exitBlenderUI(true);
@@ -1553,7 +1562,10 @@
     if (vtBtn) {
       const v = $('#lp-bvid');
       if (v) {
+        v.dataset.vStarted = '1';
         v.currentTime = Number(vtBtn.dataset.lvideoT) || 0;
+        const pw = $('#lp-vwrap'), bv = activeBlenderView(l);
+        if (pw && bv) renderVideoOverlay(pw, v, bv.annotations || [], bv.duration || 5.0, false, bv.poster_t);
         v.play().catch(() => {});
       }
       return;
@@ -2146,10 +2158,10 @@
     const l = lesionById.get(lesionId), bv = l && activeBlenderView(l);
     if (bv) {
       const pw = $('#lp-vwrap'), pv = $('#lp-bvid');
-      if (pw && pv) renderVideoOverlay(pw, pv, bv.annotations || [], bv.duration || 5.0, false);
+      if (pw && pv) renderVideoOverlay(pw, pv, bv.annotations || [], bv.duration || 5.0, false, bv.poster_t);
       if (theaterEl) {
         const vw = $('#vt-vwrap', theaterEl), vv = $('#vt-vid', theaterEl);
-        if (vw && vv) renderVideoOverlay(vw, vv, bv.annotations || [], bv.duration || 5.0, true);
+        if (vw && vv) renderVideoOverlay(vw, vv, bv.annotations || [], bv.duration || 5.0, true, bv.poster_t);
       }
     }
   });
@@ -2160,10 +2172,10 @@
     const anns = bv.annotations || [], dur = bv.duration || 5.0;
     requestAnimationFrame(() => {
       const pw = $('#lp-vwrap'), pv = $('#lp-bvid');
-      if (pw && pv) renderVideoOverlay(pw, pv, anns, dur, false);
+      if (pw && pv) renderVideoOverlay(pw, pv, anns, dur, false, bv.poster_t);
       if (theaterEl) {
         const vw = $('#vt-vwrap', theaterEl), vv = $('#vt-vid', theaterEl);
-        if (vw && vv) renderVideoOverlay(vw, vv, anns, dur, true);
+        if (vw && vv) renderVideoOverlay(vw, vv, anns, dur, true, bv.poster_t);
       }
     });
   };
