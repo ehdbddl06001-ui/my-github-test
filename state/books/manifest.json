@@ -1899,11 +1899,11 @@
    "retired": "2026-11-24"
   },
   "감염내과": {
-   "hash": "b9ff0b16945a90b5b91f",
-   "version": 22,
-   "date": "2026-12-05",
+   "hash": "2b4c7eb1da7bbe7daf81",
+   "version": 23,
+   "date": "2026-12-06",
    "file": "MedKOS_학습서_감염내과.pdf",
-   "pages": 18,
+   "pages": 19,
    "template_version": 13,
    "units": {
     "cn.pulm.community-acquired-pneumonia.curb65-site-of-care": {
@@ -1967,17 +1967,17 @@
      "concept_version": 2
     },
     "cn.id.vivax-malaria.diagnosis": {
-     "title": "Fever and Shaking Chills Returning Every Other Day in a Night-fishing Man in His Mid-thirties from a Northern Border County in August",
+     "title": "삼일열 말라리아 — 접경 여름 노출 + 48시간 주기 열",
      "page": 18,
-     "concept_hash": null,
-     "concept_version": null
+     "concept_hash": "c2ee31c6edb23c51",
+     "concept_version": 1
     }
    },
    "drive": {
     "id": "17y_t3MJ8FEmptH1TKsbhSbqOS8o6o0II",
-    "md5": "fac2adfebb85907ac78805c084b6e923",
-    "version": 22,
-    "uploaded": "2026-12-05T12:09:46+09:00"
+    "md5": "7a8ba5cd99b58f70e9ee7307affefd50",
+    "version": 23,
+    "uploaded": "2026-12-06T11:40:38+09:00"
    },
    "archive": [
     "MedKOS_학습서_감염내과_v1_2026-09-25.pdf",
@@ -2001,10 +2001,11 @@
     "MedKOS_학습서_감염내과_v19_2026-11-28.pdf",
     "MedKOS_학습서_감염내과_v20_2026-12-03.pdf",
     "MedKOS_학습서_감염내과_v21_2026-12-04.pdf",
-    "MedKOS_학습서_감염내과_v22_2026-12-05.pdf"
+    "MedKOS_학습서_감염내과_v22_2026-12-05.pdf",
+    "MedKOS_학습서_감염내과_v23_2026-12-06.pdf"
    ],
    "changes": [
-    "새 단원: Fever and Shaking Chills Returning Every Other Day in a Night-fishing Man in His Mid-thirties from a Northern Border County in August"
+    "내용 갱신: 삼일열 말라리아 — 접경 여름 노출 + 48시간 주기 열 (정리본 vNone → v1)"
    ]
   },
   "소화기내과": {
@@ -2367,9 +2368,9 @@
    ]
   },
   "순환기내과 1권": {
-   "hash": "3cee315307ca60152470",
-   "version": 7,
-   "date": "2026-12-04",
+   "hash": "a04e94e6cc30ecd8737e",
+   "version": 8,
+   "date": "2026-12-06",
    "file": "MedKOS_학습서_순환기내과_1권.pdf",
    "pages": 76,
    "template_version": 13,
@@ -2503,8 +2504,8 @@
     "cn.cardio.sinus-arrhythmia.ecg-recognition": {
      "title": "동부정맥 — 같은 P파, 서서히 변하는 PP",
      "page": 38,
-     "concept_hash": "d6d994fab486620a",
-     "concept_version": 2
+     "concept_hash": "3843ddabcb292e4b",
+     "concept_version": 3
     },
     "cn.cardio.focal-atrial-tachycardia.ecg-differential": {
      "title": "국소 심방빈맥 — P파 모양과 방실 차단 반응으로 가른다",
@@ -2617,9 +2618,9 @@
    },
    "drive": {
     "id": "1-IBpnsVO5zKQ0mRKWPlbVZE2u2aK_BVT",
-    "md5": "96000373bedffa111657b24e0aaa2847",
-    "version": 7,
-    "uploaded": "2026-12-04T19:54:07+09:00"
+    "md5": "5fa6807cf1079d86c9084a5250c04d7e",
+    "version": 8,
+    "uploaded": "2026-12-06T11:40:38+09:00"
    },
    "archive": [
     "MedKOS_학습서_순환기내과_1권_v1_2026-11-24.pdf",
@@ -2628,11 +2629,11 @@
     "MedKOS_학습서_순환기내과_1권_v4_2026-11-27.pdf",
     "MedKOS_학습서_순환기내과_1권_v5_2026-11-30.pdf",
     "MedKOS_학습서_순환기내과_1권_v6_2026-12-01.pdf",
-    "MedKOS_학습서_순환기내과_1권_v7_2026-12-04.pdf"
+    "MedKOS_학습서_순환기내과_1권_v7_2026-12-04.pdf",
+    "MedKOS_학습서_순환기내과_1권_v8_2026-12-06.pdf"
    ],
    "changes": [
-    "내용 갱신: 심부전 진단 — 펩타이드로 거르고 심초음파로 나눈다 (정리본 v1 → v2)",
-    "내용 갱신: HFrEF 약물 — 사망을 줄이는 약과 증상만 푸는 약 (정리본 v1 → v2)"
+    "내용 갱신: 동부정맥 — 같은 P파, 서서히 변하는 PP (정리본 v2 → v3)"
    ]
   },
   "순환기내과 2권": {
@@ -2722,13 +2723,19 @@
    "retired": "2026-11-25"
   },
   "생리학": {
-   "hash": "e1a28994c4a5440ca6bb",
-   "version": 7,
-   "date": "2026-12-03",
+   "hash": "97e4db26458768714eb1",
+   "version": 8,
+   "date": "2026-12-06",
    "file": "MedKOS_학습서_생리학.pdf",
-   "pages": 10,
+   "pages": 11,
    "template_version": 13,
    "units": {
+    "cn.physio.sinoatrial-node.autonomic-rate-control": {
+     "title": "동결절 자동능 — 미주신경이 평소 속도를 늦춘다",
+     "page": 2,
+     "concept_hash": "e3fffba02091bd34",
+     "concept_version": 1
+    },
     "cn.physio.ventricular-repolarization.long-qt": {
      "title": "심실 재분극 — 칼륨 전류가 줄면 QT 가 길어진다",
      "page": 2,
@@ -2737,13 +2744,13 @@
     },
     "cn.physio.ventricular-preload.frank-starling": {
      "title": "심실 전부하 — 이완기말 길이가 박출량을 정한다",
-     "page": 2,
+     "page": 3,
      "concept_hash": "3bf0f2db03284f5f",
      "concept_version": 1
     },
     "cn.physio.ventricular-activation.bundle-branch-block": {
      "title": "심실 탈분극 순서 — 늦게 깨는 쪽으로 QRS 끝이 향한다",
-     "page": 3,
+     "page": 4,
      "concept_hash": "403ca0afa8d35e81",
      "concept_version": 1
     },
@@ -2755,25 +2762,25 @@
     },
     "cn.physio.glomerular-hemodynamics.ace-inhibitor-bilateral-ras": {
      "title": "사구체 혈역학 — 신동맥협착에서 ACE억제제가 GFR 을 떨어뜨린다",
-     "page": 4,
+     "page": 5,
      "concept_hash": "83d8364dd76e10e4",
      "concept_version": 2
     },
     "cn.physio.vwf-multimer-processing.adamts13-cleavage": {
      "title": "폰빌레브란트인자 가공 — 자르는 효소가 멈추면 혈소판이 붙는다",
-     "page": 5,
+     "page": 6,
      "concept_hash": "2c0a7ab97bb068d2",
      "concept_version": 1
     },
     "cn.physio.hypoxemia.shunt-oxygen-unresponsive": {
      "title": "저산소혈증 기전 — 산소에 안 오르면 션트",
-     "page": 6,
+     "page": 7,
      "concept_hash": "5b671511683ce01d",
      "concept_version": 1
     },
     "cn.physio.thyroid-hormone-synthesis.tsh-follicle": {
      "title": "갑상샘 호르몬 합성 — TSH 가 여포의 요오드 공정을 돌린다",
-     "page": 7,
+     "page": 8,
      "concept_hash": "8b8b6a46a6b24d86",
      "concept_version": 1
     },
@@ -2785,13 +2792,13 @@
     },
     "cn.physio.csf-dynamics.production-and-intracranial-pressure": {
      "title": "뇌척수액 균형 — 만드는 양이 두개내압을 정한다",
-     "page": 8,
+     "page": 9,
      "concept_hash": "eaee5f4c5bdf5356",
      "concept_version": 1
     },
     "cn.physio.vestibulo-ocular-reflex.head-impulse": {
      "title": "전정안반사 — 한쪽이 꺼지면 머리 충동에 눈이 따라간다",
-     "page": 9,
+     "page": 10,
      "concept_hash": "577623f93c574d37",
      "concept_version": 1
     },
@@ -2804,9 +2811,9 @@
    },
    "drive": {
     "id": "1Wcq74rVUr__S67NRSD1KABELuwUPWJ_S",
-    "md5": "8bc8e4a17d75c6b476c470a46f1fecf0",
-    "version": 7,
-    "uploaded": "2026-12-03T02:03:34+09:00"
+    "md5": "bb3701f1aec25de7901f73c8a9edd14b",
+    "version": 8,
+    "uploaded": "2026-12-06T11:40:38+09:00"
    },
    "archive": [
     "MedKOS_학습서_생리학_v1_2026-11-24.pdf",
@@ -2815,16 +2822,17 @@
     "MedKOS_학습서_생리학_v4_2026-11-27.pdf",
     "MedKOS_학습서_생리학_v5_2026-11-29.pdf",
     "MedKOS_학습서_생리학_v6_2026-12-01.pdf",
-    "MedKOS_학습서_생리학_v7_2026-12-03.pdf"
+    "MedKOS_학습서_생리학_v7_2026-12-03.pdf",
+    "MedKOS_학습서_생리학_v8_2026-12-06.pdf"
    ],
    "changes": [
-    "새 단원: 우심실 후부하 — 늘어난 우심실이 좌심실을 누른다"
+    "새 단원: 동결절 자동능 — 미주신경이 평소 속도를 늦춘다"
    ]
   },
   "미생물학": {
-   "hash": "d6cd34f4b076949272b5",
-   "version": 3,
-   "date": "2026-11-28",
+   "hash": "730d34bd46810f297233",
+   "version": 4,
+   "date": "2026-12-06",
    "file": "MedKOS_학습서_미생물학.pdf",
    "pages": 3,
    "template_version": 13,
@@ -2840,21 +2848,28 @@
      "page": 2,
      "concept_hash": "d4b3e01805327130",
      "concept_version": 1
+    },
+    "cn.micro.plasmodium-vivax.erythrocytic-cycle-hypnozoite": {
+     "title": "삼일열 원충 — 48시간 적혈구 주기와 간의 수면소체",
+     "page": 3,
+     "concept_hash": "0f58bf0ad4ac96e3",
+     "concept_version": 1
     }
    },
    "drive": {
     "id": "1KZwlEMxMYSmSpRjwO_1xLDvOTqXMB-5o",
-    "md5": "9728628b42a5f2eb55dbb763a30a837d",
-    "version": 3,
-    "uploaded": "2026-11-28T12:33:30+09:00"
+    "md5": "4fe119306dc981f226635fc52f968634",
+    "version": 4,
+    "uploaded": "2026-12-06T11:40:38+09:00"
    },
    "archive": [
     "MedKOS_학습서_미생물학_v1_2026-11-24.pdf",
     "MedKOS_학습서_미생물학_v2_2026-11-26.pdf",
-    "MedKOS_학습서_미생물학_v3_2026-11-28.pdf"
+    "MedKOS_학습서_미생물학_v3_2026-11-28.pdf",
+    "MedKOS_학습서_미생물학_v4_2026-12-06.pdf"
    ],
    "changes": [
-    "새 단원: 크립토코쿠스 피막 — 숨기는 다당류가 진단 항원이 된다"
+    "새 단원: 삼일열 원충 — 48시간 적혈구 주기와 간의 수면소체"
    ]
   },
   "생화학·유전": {
@@ -2949,9 +2964,9 @@
    ]
   },
   "해부·조직·발생": {
-   "hash": "069721b44578f82cc7af",
-   "version": 2,
-   "date": "2026-11-30",
+   "hash": "3ca3c0b3b33ed6cb516f",
+   "version": 3,
+   "date": "2026-12-06",
    "file": "MedKOS_학습서_해부_조직_발생.pdf",
    "pages": 4,
    "template_version": 13,
@@ -2968,26 +2983,32 @@
      "concept_hash": "f67891d3228f88d5",
      "concept_version": 1
     },
+    "cn.histo.growth-plate.hypertrophic-zone-fracture-plane": {
+     "title": "성장판 — 골절선은 비대층을, 성장은 증식층이",
+     "page": 3,
+     "concept_hash": "59ac07dd90da63bb",
+     "concept_version": 1
+    },
     "cn.embryo.vitelline-duct.meckel-heterotopic-mucosa": {
      "title": "난황관 잔류 — 남은 위점막이 회장을 헐게 한다",
-     "page": 3,
+     "page": 4,
      "concept_hash": "b2755e0aabb83c1f",
      "concept_version": 1
     }
    },
    "drive": {
     "id": "1QxrKKGvngsOWjSXA1F3R6l5xQqRK7RS7",
-    "md5": "158d2e31a0f8ef6d04c6c73eee2ae539",
-    "version": 2,
-    "uploaded": "2026-11-30T12:02:14+09:00"
+    "md5": "83a50b99809d5df5a8aaa32613e81efd",
+    "version": 3,
+    "uploaded": "2026-12-06T11:40:38+09:00"
    },
    "archive": [
     "MedKOS_학습서_해부_조직_발생_v1_2026-11-25.pdf",
-    "MedKOS_학습서_해부_조직_발생_v2_2026-11-30.pdf"
+    "MedKOS_학습서_해부_조직_발생_v2_2026-11-30.pdf",
+    "MedKOS_학습서_해부_조직_발생_v3_2026-12-06.pdf"
    ],
    "changes": [
-    "새 단원: 소아 뼈 — 휘고 접히며 성장판이 먼저 끊긴다",
-    "새 단원: 난황관 잔류 — 남은 위점막이 회장을 헐게 한다"
+    "새 단원: 성장판 — 골절선은 비대층을, 성장은 증식층이"
    ]
   },
   "약리학": {
@@ -3097,13 +3118,13 @@
  },
  "index": {
   "file": "MedKOS_학습서_전체목차.pdf",
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "8d6dc75e79c121398f179dc569a6cebf",
+   "md5": "dd177ec1a49d87ad1fff033fbe54ee5b",
    "version": null,
-   "uploaded": "2026-12-05T12:09:46+09:00"
+   "uploaded": "2026-12-06T11:40:38+09:00"
   }
  },
- "updated": "2026-12-05"
+ "updated": "2026-12-06"
 }
