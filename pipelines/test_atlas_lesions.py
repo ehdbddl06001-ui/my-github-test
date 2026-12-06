@@ -93,6 +93,16 @@ class LesionContract(unittest.TestCase):
         self.assertGreaterEqual(bilingual_cnt, 20)
         for req_k in ("arthroplasty", "resection_wedge", "laparoscopic_clip", "stent_drain", "decompression_repair", "pin_fixation"):
             self.assertIn(req_k, surgical_kinds)
+        sup = next((x for x in self.bundle["lesions"] if x["id"] == "lesion.ortho.supracondylar-humerus"), None)
+        self.assertIsNotNone(sup)
+        sup_bl = sup.get("blender") or {}
+        sup_views = sup_bl.get("views") or []
+        self.assertEqual(len(sup_views), 2, sup_views)
+        for vw in sup_views:
+            for bk in ("video", "poster"):
+                self.assertTrue(vw.get(bk), f"supracondylar view {vw.get('id')} {bk} missing")
+                self.assertTrue((DOCS / vw[bk]).is_file(), f"missing disk file: {vw[bk]}")
+            self.assertGreaterEqual(len(vw.get("annotations") or []), 5, vw.get("id"))
         for cid, exp_posture in (
             ("lesion.ortho.supracondylar-humerus", "supine"),
             ("lesion.ortho.femoral-neck-fracture", "lateral"),
@@ -152,7 +162,7 @@ class WiringAndAssets(unittest.TestCase):
             self.assertIn(sym, v3d)
         acss = (DOCS / "atlas3d.css").read_text(encoding="utf-8")
         self.assertIn(':root[data-theme="dark"]', acss)
-        for tok in (".hidden", ".dark-studio", ".vpresets", ".lp-legend", ".surg-stepper", ".ls-blend-badge", ".blender-bar", ".lp-mtabs", ".lp-bvid", ".lp-vwrap", ".lp-vpill", ".vtheater", ".color-lab"):
+        for tok in (".hidden", ".dark-studio", ".vpresets", ".lp-legend", ".surg-stepper", ".ls-blend-badge", ".blender-bar", ".lp-mtabs", ".lp-bvid", ".lp-vwrap", ".lp-vpill", ".vtheater", ".color-lab", ".lp-vviews", ".lp-vview-btn"):
             self.assertIn(tok, acss)
         ajs = (DOCS / "atlas3d-app.js").read_text(encoding="utf-8")
         for tok in (
@@ -165,6 +175,7 @@ class WiringAndAssets(unittest.TestCase):
             "medkos_atlas3d_progress", "data-lstar", "data-ldone",
             "GLTFLoader.js", "data-lblender-toggle", "data-lblender-t", "data-lblender-stage", "data-lmediatab", "lp-bvid",
             "data-vposture", "data-lsurg-posture", "data-colorpreset", "data-lvlabels", "data-lvtheater", "t-periboost",
+            "data-lopen-video", "data-lview-idx", "getBlenderViews", "'🎬 수술 영상'",
         ):
             self.assertIn(tok, ajs)
         self.assertNotIn("setTurntable(true)", ajs)

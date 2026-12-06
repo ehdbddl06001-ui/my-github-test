@@ -95,6 +95,43 @@ def load_lesions_yaml(path: Path = LESIONS_YAML) -> list[dict[str, Any]]:
     return [x for x in (items or []) if isinstance(x, dict)]
 
 
+def _validate_blender_item(
+    lid: str,
+    sid: str,
+    bl: dict[str, Any],
+    prefix: str,
+    valid_parts: set[str],
+    docs_root: Path,
+    errs: list[str],
+) -> None:
+    for bk in ("glb", "video", "poster"):
+        bp = str(bl.get(bk) or "").strip()
+        if bp and not (docs_root / bp).exists():
+            errs.append(f"{lid}: {prefix}.{bk} 파일 없음: {bp}")
+    bpost = str(bl.get("posture") or "").strip()
+    if bpost and bpost not in POSTURES:
+        errs.append(f"{lid}: 알 수 없는 {prefix}.posture '{bpost}'")
+    anns = bl.get("annotations")
+    if anns is not None:
+        if not isinstance(anns, list):
+            errs.append(f"{lid}: {prefix}.annotations 는 리스트여야 함")
+        else:
+            for aidx, ann in enumerate(anns):
+                if not isinstance(ann, dict):
+                    errs.append(f"{lid}: {prefix}.annotations[{aidx}] 는 매핑이어야 함")
+                    continue
+                if not str(ann.get("id") or "").strip():
+                    errs.append(f"{lid}: {prefix}.annotations[{aidx}].id 누락")
+                if not (str(ann.get("en") or "").strip() or str(ann.get("ko") or "").strip()):
+                    errs.append(f"{lid}: {prefix}.annotations[{aidx}] en/ko 라벨 누락")
+                apart = str(ann.get("part") or "").strip()
+                if apart and apart not in valid_parts:
+                    errs.append(f"{lid}: scene '{sid}' 에 없는 {prefix}.annotations[{aidx}].part '{apart}'")
+                trk = ann.get("track")
+                if not isinstance(trk, list) or not trk:
+                    errs.append(f"{lid}: {prefix}.annotations[{aidx}].track 비어 있음")
+
+
 def validate_lesions(
     lesions: list[dict[str, Any]],
     atlas_data: dict[str, Any],
@@ -194,32 +231,26 @@ def validate_lesions(
             if not isinstance(bl, dict):
                 errs.append(f"{lid}: blender 는 매핑이어야 함")
             else:
-                for bk in ("glb", "video", "poster"):
-                    bp = str(bl.get(bk) or "").strip()
-                    if bp and not (docs_root / bp).exists():
-                        errs.append(f"{lid}: blender.{bk} 파일 없음: {bp}")
-                bpost = str(bl.get("posture") or "").strip()
-                if bpost and bpost not in POSTURES:
-                    errs.append(f"{lid}: 알 수 없는 blender.posture '{bpost}'")
-                anns = bl.get("annotations")
-                if anns is not None:
-                    if not isinstance(anns, list):
-                        errs.append(f"{lid}: blender.annotations 는 리스트여야 함")
+                _validate_blender_item(lid, sid, bl, "blender", valid_parts, docs_root, errs)
+                views = bl.get("views")
+                if views is not None:
+                    if not isinstance(views, list) or not views:
+                        errs.append(f"{lid}: blender.views 는 비어있지 않은 리스트여야 함")
                     else:
-                        for aidx, ann in enumerate(anns):
-                            if not isinstance(ann, dict):
-                                errs.append(f"{lid}: blender.annotations[{aidx}] 는 매핑이어야 함")
+                        seen_v: set[str] = set()
+                        for vidx, vw in enumerate(views):
+                            if not isinstance(vw, dict):
+                                errs.append(f"{lid}: blender.views[{vidx}] 는 매핑이어야 함")
                                 continue
-                            if not str(ann.get("id") or "").strip():
-                                errs.append(f"{lid}: blender.annotations[{aidx}].id 누락")
-                            if not (str(ann.get("en") or "").strip() or str(ann.get("ko") or "").strip()):
-                                errs.append(f"{lid}: blender.annotations[{aidx}] en/ko 라벨 누락")
-                            apart = str(ann.get("part") or "").strip()
-                            if apart and apart not in valid_parts:
-                                errs.append(f"{lid}: scene '{sid}' 에 없는 blender.annotations[{aidx}].part '{apart}'")
-                            trk = ann.get("track")
-                            if not isinstance(trk, list) or not trk:
-                                errs.append(f"{lid}: blender.annotations[{aidx}].track 비어 있음")
+                            vid = str(vw.get("id") or "").strip()
+                            if not vid:
+                                errs.append(f"{lid}: blender.views[{vidx}].id 누락")
+                            elif vid in seen_v:
+                                errs.append(f"{lid}: 중복된 blender.views id '{vid}'")
+                            seen_v.add(vid)
+                            if not str(vw.get("video") or "").strip():
+                                errs.append(f"{lid}: blender.views[{vidx}].video 누락")
+                            _validate_blender_item(lid, sid, vw, f"blender.views[{vidx}]", valid_parts, docs_root, errs)
 
         staging = item.get("staging")
         if staging is not None:
@@ -416,12 +447,9 @@ def _normalize_surgical(item: dict[str, Any], marker_obj: dict[str, Any]) -> dic
     return out
 
 
-def _normalize_blender(item: dict[str, Any]) -> dict[str, Any] | None:
-    raw = item.get("blender")
-    if not isinstance(raw, dict):
-        return None
+def _normalize_blender_view(raw: dict[str, Any]) -> dict[str, Any]:
     out: dict[str, Any] = {}
-    for k in ("glb", "video", "poster", "label", "note", "posture", "posture_label"):
+    for k in ("id", "tab_label", "glb", "video", "poster", "label", "note", "posture", "posture_label"):
         if raw.get(k):
             out[k] = str(raw[k])
     if raw.get("duration") is not None:
@@ -462,6 +490,22 @@ def _normalize_blender(item: dict[str, Any]) -> dict[str, Any] | None:
             anns.append(item_a)
         if anns:
             out["annotations"] = anns
+    return out
+
+
+def _normalize_blender(item: dict[str, Any]) -> dict[str, Any] | None:
+    raw = item.get("blender")
+    if not isinstance(raw, dict):
+        return None
+    out = _normalize_blender_view(raw)
+    if isinstance(raw.get("views"), list) and raw["views"]:
+        norm_views = [_normalize_blender_view(v) for v in raw["views"] if isinstance(v, dict)]
+        if norm_views:
+            out["views"] = norm_views
+            first = norm_views[0]
+            for fk in ("video", "poster", "posture", "posture_label", "label", "note", "duration", "stages", "annotations"):
+                if fk not in out and fk in first:
+                    out[fk] = first[fk]
     return out or None
 
 

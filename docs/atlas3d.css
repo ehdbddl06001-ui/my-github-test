@@ -429,6 +429,13 @@ details.alsoin[open] > summary { margin-bottom: 5px; color: var(--ink); font-wei
 .lp-mtab:hover { color: var(--ink); background: var(--surface); }
 .lp-mtab[aria-selected="true"] { background: var(--drape); color: var(--on-accent); }
 .lp-bvid { display: block; width: 100%; max-height: 260px; background: #070c14; border-radius: 6px; object-fit: contain; }
+.lp-vviews { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.lp-vview-btn {
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  border-radius: 7px; padding: 4px 9px; font-size: .76rem; font-weight: 600;
+}
+.lp-vview-btn:hover { border-color: var(--drape); background: var(--drape-soft); }
+.lp-vview-btn[aria-selected="true"] { background: var(--drape); border-color: var(--drape); color: var(--on-accent); }
 .lp-vsteps { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .lp-vposture { font: 600 .72rem var(--f-mono); background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok); border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
 .lp-vwrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #070c14; border-radius: 6px; overflow: hidden; }
@@ -467,12 +474,14 @@ details.alsoin[open] > summary { margin-bottom: 5px; color: var(--ink); font-wei
   display: flex; align-items: center; justify-content: center; padding: 14px;
 }
 .vt-card {
-  width: min(96vw, 1120px); max-height: 94vh; overflow: auto;
+  width: min(96vw, 1240px); max-height: 94vh; overflow: auto;
   background: #0b121e; color: #e2e8f0; border: 1px solid #2b3f5a; border-radius: 12px;
   padding: 12px 14px; display: grid; gap: 10px; box-shadow: 0 18px 50px rgba(0, 0, 0, .65);
 }
 .vt-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.vt-card .lp-vwrap { max-width: min(92vw, calc(68vh * 16 / 9)); margin: 0 auto; }
+.vt-card .lp-vviews .lp-vview-btn { background: #162234; border-color: #334a66; color: #e2e8f0; }
+.vt-card .lp-vviews .lp-vview-btn[aria-selected="true"] { background: var(--drape); border-color: var(--drape); color: #ffffff; }
+.vt-card .lp-vwrap { max-width: min(94vw, calc(72vh * 16 / 9)); margin: 0 auto; }
 .vt-card .lp-vpill { font-size: 12px; padding: 3px 10px; max-width: 34%; }
 .vt-card .btn { background: #162234; border-color: #334a66; color: #f1f5f9; }
 .vt-card .btn.primary { background: var(--drape); border-color: var(--drape); color: #ffffff; }
