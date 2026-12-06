@@ -558,6 +558,28 @@ window.MEDKOS_RELATED = {
     "term": "acute pancreatitis"
    }
   ],
+  "cn.gs.kidney-transplant.rising-creatinine-biopsy": [
+   {
+    "id": "paper-2026-0698",
+    "how": "t",
+    "term": "kidney transplant"
+   },
+   {
+    "id": "paper-2026-0648",
+    "how": "t",
+    "term": "kidney transplant"
+   },
+   {
+    "id": "paper-2026-0134",
+    "how": "a",
+    "term": "kidney transplant"
+   },
+   {
+    "id": "paper-2026-0360",
+    "how": "a",
+    "term": "kidney transplant"
+   }
+  ],
   "cn.heme.apl.immediate-atra": [
    {
     "id": "paper-2026-0100",
@@ -1129,6 +1151,14 @@ window.MEDKOS_RELATED = {
     "cn.neph.aki.atn-vs-prerenal"
    ]
   },
+  "paper-2026-0134": {
+   "t": "Artificial Intelligence in Renal Transplantation: Current Innovations and Future Horizons",
+   "j": "Experimental and clinical transplantation : official journal of the Middle East Society for Organ Transplantation",
+   "d": "2026-07",
+   "c": [
+    "cn.gs.kidney-transplant.rising-creatinine-biopsy"
+   ]
+  },
   "paper-2026-0145": {
    "t": "Myocardial fibrosis in patients with coronary artery disease and diabetes mellitus assessed by cardiovascular magnetic resonance T1 mapping",
    "j": "The international journal of cardiovascular imaging",
@@ -1379,6 +1409,14 @@ window.MEDKOS_RELATED = {
    "d": "2021-08",
    "c": [
     "cn.cardio.cvd-epidemiology.transition-risk-burden"
+   ]
+  },
+  "paper-2026-0360": {
+   "t": "Executive summary of the 2017 KDIGO Chronic Kidney Disease-Mineral and Bone Disorder (CKD-MBD) Guideline Update: what's changed and why it matters",
+   "j": "Kidney international",
+   "d": "2017-07",
+   "c": [
+    "cn.gs.kidney-transplant.rising-creatinine-biopsy"
    ]
   },
   "paper-2026-0366": {
@@ -1664,6 +1702,14 @@ window.MEDKOS_RELATED = {
     "cn.derm.scabies.treat-with-contacts"
    ]
   },
+  "paper-2026-0648": {
+   "t": "Mycobacterium marinum Hand Infection in a Kidney Transplant Recipient: A Diagnostic Challenge",
+   "j": "Infectious disease reports",
+   "d": "2026-08-29",
+   "c": [
+    "cn.gs.kidney-transplant.rising-creatinine-biopsy"
+   ]
+  },
   "paper-2026-0670": {
    "t": "Pulsed Field Ablation Is Associated With Favorable Outcomes After Atrial Fibrillation Ablation: Insights From the Polish National Ablation Registry (POL-AR)",
    "j": "Journal of cardiovascular electrophysiology",
@@ -1695,6 +1741,14 @@ window.MEDKOS_RELATED = {
    "d": "2026-09-28",
    "c": [
     "cn.obgyn.gestational-diabetes.insulin-indication"
+   ]
+  },
+  "paper-2026-0698": {
+   "t": "The influence of recipient's pre-existing diabetes mellitus on outcomes of living donor kidney transplant",
+   "j": "Pakistan journal of medical sciences",
+   "d": "2026-09",
+   "c": [
+    "cn.gs.kidney-transplant.rising-creatinine-biopsy"
    ]
   },
   "paper-2026-0710": {
@@ -2202,6 +2256,7 @@ window.MEDKOS_RELATED = {
   "cn.gs.abdominal-aortic-aneurysm.repair-threshold": "복부대동맥류 — 무증상은 지름·성별, 증상은 크기 무관",
   "cn.gs.acute-cholecystitis.grade2-early-lc": "급성 담석 담낭염 — 등급과 수술 위험이 처치를 정한다",
   "cn.gs.acute-pancreatitis.biliary-etiology-ultrasound": "급성 췌장염 — 원인 찾기의 첫 영상은 복부 초음파",
+  "cn.gs.kidney-transplant.rising-creatinine-biopsy": "신장이식 뒤 크레아티닌 상승 — 초음파 다음 생검",
   "cn.heme.apl.immediate-atra": "급성 전골수구 백혈병 — 의심되면 확진 전 ATRA",
   "cn.id.invasive-aspergillosis.angioinvasion-mechanism": "침습성 폐 아스페르길루스증 — 혈관 침습이 객혈·halo를 만든다",
   "cn.id.legionella-pneumonia.urinary-antigen-diagnosis": "레지오넬라 폐렴 — 급성 단서가 모이면 소변 항원",
