@@ -2,6 +2,107 @@
 // 원본: content/papers/**/*.md  →  `python pipelines/export_papers_web.py`로 재생성
 window.PAPERS = [
  {
+  "id": "paper-2026-1027",
+  "topic": "Laboratory Medicine",
+  "subtopic": "",
+  "title": "Clinical utility of Myxovirus resistance protein A (MxA) for differentiation between viral and bacterial infection in adult acute care: a prospective observational study",
+  "authors": [
+   "Muller Jiri",
+   "Rajdl Daniel",
+   "Vimmerova Hana",
+   "Matejovic Martin"
+  ],
+  "journal": "BMC infectious diseases",
+  "doi": "10.1186/s12879-026-14385-1",
+  "pmid": "43140086",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43140086/",
+  "pubdate": "2026-09-14",
+  "date": "2026-12-06",
+  "tags": [
+   "scraped",
+   "pubmed"
+  ],
+  "confidence": "medium",
+  "landmark": false,
+  "citations": null,
+  "rcr": null,
+  "nihPercentile": null,
+  "abstract": "**BACKGROUND:** Distinguishing between viral and bacterial infections remains a diagnostic challenge with major implications for treatment and appropriate antibiotic use. This study aimed to evaluate the performance of Myxovirus resistance protein A (MxA) as a marker of viral infection in acutely ill adult patients.\n\n**METHODS:** A total of 869 consecutive adult patients was allocated into groups based on the presence or absence of infection and its etiology. The effectiveness of MxA and MxA-based ratios in identifying viral infections was evaluated and results were compared with an optimal statistical model obtained through multiple linear regression analysis. Confounding factors influencing MxA production were identified. Additionally, we developed an algorithm to guide antibiotic prescription in a subgroup of patients with respiratory tract infections.\n\n**RESULTS:** MxA was significantly elevated in viral infections and coinfections. With an AUC of 0.87, a sensitivity of 79.8% and a specificity of 87.1% at an optimal cut-off of 21 µg/l, MxA exhibited a high diagnostic yield. Combining MxA with CRP and procalcitonin further enhanced its performance and was comparable to that of the optimal statistical model. The magnitude of MxA production differed by viral etiology. Comorbidities were not associated with any consistent alteration in MxA expression.\n\n**CONCLUSION:** MxA is a reliable biomarker for distinguishing viral from bacterial infections in acutely ill adults. The MxA/PCT ratio further improves diagnostic accuracy and may support future antibiotic stewardship strategies.",
+  "whyMustRead": "",
+  "summary": "",
+  "clinicalImpact": "",
+  "myIdeas": ""
+ },
+ {
+  "id": "paper-2026-1026",
+  "topic": "Nephrology",
+  "subtopic": "",
+  "title": "Waiting time before transcatheter aortic valve implantation: associations with preprocedural and postprocedural outcomes",
+  "authors": [
+   "Cocco Marta",
+   "Cavazza Caterina",
+   "Pedone Chiara",
+   "Biasco Luigi",
+   "Moretti Carolina",
+   "Cerrato Enrico",
+   "Tumscitz Carlo",
+   "Ottani Filippo",
+   "et al."
+  ],
+  "journal": "Journal of cardiovascular medicine (Hagerstown, Md.)",
+  "doi": "10.2459/JCM.0000000000001967",
+  "pmid": "43140254",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43140254/",
+  "pubdate": "2026-12-01",
+  "date": "2026-12-06",
+  "tags": [
+   "scraped",
+   "pubmed"
+  ],
+  "confidence": "medium",
+  "landmark": false,
+  "citations": null,
+  "rcr": null,
+  "nihPercentile": null,
+  "abstract": "**AIMS:** To evaluate the association of waiting time after Heart Team acceptance/listing for transcatheter aortic valve implantation (TAVI) with preprocedural and postprocedural outcomes.\n\n**METHODS:** This study included 1074 consecutive patients with severe aortic stenosis accepted for TAVI at six Italian centres without on-site cardiac surgery. The main endpoint was all-cause death or unplanned heart-failure hospitalization. Associations between listing-to-TAVI waiting time and postprocedural outcomes were assessed using adjusted Cox models and restricted cubic splines.\n\n**RESULTS:** Overall, 978 patients underwent TAVI after a median waiting time of 132 days; 34.9% waited for more than 180 days. Before TAVI, 188 patients (17.5%) experienced death or heart-failure hospitalization, including 49 deaths and 144 heart-failure hospitalizations, with five patients experiencing both. The cumulative incidence was 11.3% at 180 days and 15.8% at 365 days. Severe clinical presentation, NYHA class III/IV, left ventricle ejection fraction less than 50%, chronic kidney disease, and Society of Thoracic Surgeons (STS) score were associated with waiting-list events in multivariable analyses. After TAVI, 168 patients (17.2%) experienced death or heart-failure hospitalization. Event rates were 9, 15.6, and 25.5% for waiting times 90 or less, 91-180, and more than 180 days, respectively. Adjusted hazard ratios were 1.75 [95% confidence interval (CI) 1.10-2.78] for waiting time more than 90 days and 1.81 (95% CI 1.31-2.51) for more than 180 days. Spline analysis showed a progressive association without a discrete threshold.\n\n**CONCLUSION:** Waiting time after Heart Team acceptance/listing was associated with adverse outcomes before and after TAVI, supporting risk-based prioritization and strategies to shorten the waiting-list period.\n\n**CLINICAL TRIAL REGISTRATION:** ClinicalTrials.gov NCT06679517.",
+  "whyMustRead": "",
+  "summary": "",
+  "clinicalImpact": "",
+  "myIdeas": ""
+ },
+ {
+  "id": "paper-2026-1025",
+  "topic": "Cardiology",
+  "subtopic": "",
+  "title": "How can online dashboards aid clinicians in reducing inappropriate direct oral anticoagulant dosing to reduce thromboembolic risks?",
+  "authors": [
+   "Barnes Geoffrey D",
+   "Allen Arthur",
+   "Lanham Michael S M",
+   "Spoutz Patrick"
+  ],
+  "journal": "Expert review of hematology",
+  "doi": "10.1080/17474086.2026.2774548",
+  "pmid": "43140378",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43140378/",
+  "pubdate": "2026-12-05",
+  "date": "2026-12-06",
+  "tags": [
+   "scraped",
+   "pubmed"
+  ],
+  "confidence": "medium",
+  "landmark": false,
+  "citations": null,
+  "rcr": null,
+  "nihPercentile": null,
+  "abstract": "**INTRODUCTION:** Antithrombotic medications prevent stroke, venous thromboembolism, and coronary thrombotic conditions but are associated with an increased risk of bleeding. Bleeding risk is markedly elevated when antithrombotic use does not follow evidence-based prescribing recommendations.\n\n**AREAS COVERED:** In this article, we discuss an emerging approach to antithrombotic stewardship that leverages the broad data in electronic health records to identify patients most likely to have possible antithrombotic prescribing problems. We highlight evidence from the Veterans Health Administration system, where the implementation of an ambulatory population health dashboard has been associated with improved efficiency of oversight, fewer inappropriate direct oral anticoagulant prescriptions and lower rates of stroke and venous thromboembolic complications. We also highlight a similar tool that has been implemented across several diverse health systems in Michigan and has since been expanded to the acute care setting.\n\n**EXPERT OPINION:** Population health dashboards can transform care in a broad category of conditions by leveraging large healthcare datasets and empowering healthcare team members, including pharmacists, nurses, and advanced practice providers. However, it is critical that broader adoption of population health tools is paired with robust evaluation of their clinical and economic impact in order to inform more robust quality measure development.",
+  "whyMustRead": "",
+  "summary": "",
+  "clinicalImpact": "",
+  "myIdeas": ""
+ },
+ {
   "id": "paper-2026-1024",
   "topic": "Pathology",
   "subtopic": "",
