@@ -35,15 +35,15 @@ DEFAULT_SCRATCH = Path(
     r"C:\Users\user\.gemini\antigravity\brain\2628951a-1224-4798-a60c-d43d4a643ad7\scratch\cinema_frames"
 )
 
-FPS = 16
-FRAME_END = 96   # 6.0s @ 16fps
+FPS = 15
+FRAME_END = 75   # 5.0s @ 15fps
 TIMELINE_AUTH = 144
 SCALE = 0.01     # 100 mm -> 1.0 Blender m
-RES_X = 960
-RES_Y = 540
-SAMPLES = 12
+RES_X = 1920
+RES_Y = 1080
+SAMPLES = 8
 
-TRACK_FRAMES = [1, 14, 26, 40, 54, 68, 82, 96]
+TRACK_FRAMES = [1, 11, 21, 32, 43, 54, 65, 75]
 
 
 def _kf(fr: int) -> int:
@@ -79,10 +79,13 @@ def smoothstep(edge0: float, edge1: float, x: float) -> float:
 def parse_args() -> argparse.Namespace:
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     ap = argparse.ArgumentParser()
-    ap.add_argument("--case", choices=("supracondylar", "femoral_neck", "lumbar_disc", "all"), default="all")
+    ap.add_argument("--case", choices=("supracondylar", "supracondylar_open", "femoral_neck", "lumbar_disc", "all"), default="all")
     ap.add_argument("--frames-dir", type=Path, default=DEFAULT_SCRATCH)
     ap.add_argument("--preview-only", action="store_true")
     ap.add_argument("--preview-frame", type=int, default=124)
+    ap.add_argument("--res-x", type=int, default=0)
+    ap.add_argument("--res-y", type=int, default=0)
+    ap.add_argument("--samples", type=int, default=0)
     ap.add_argument("--no-encode", action="store_true")
     return ap.parse_args(argv)
 
@@ -211,6 +214,15 @@ def key_shape(obj: bpy.types.Object, pairs: list[tuple[int, float]]) -> None:
     for fr, val in pairs:
         sk.value = val
         sk.keyframe_insert(data_path="value", frame=_kf(fr))
+
+
+def add_open_shapekey(obj: bpy.types.Object, shift_fn: Callable[[Vector], Vector]) -> None:
+    """Attach a Basis->Open vertex displacement shape key to an extracted anatomical mesh."""
+    mesh = obj.data
+    obj.shape_key_add(name="Basis", from_mix=False)
+    sk = obj.shape_key_add(name="Open", from_mix=False)
+    for vi, v in enumerate(mesh.vertices):
+        sk.data[vi].co = v.co + shift_fn(v.co)
 
 
 # ──────────────────────────────────────────────────────────────────────
@@ -531,10 +543,18 @@ def build_or_backdrop(center: tuple[float, float, float], z_floor: float, size_x
     create_obj_from_bm("OR_Sterile_Sheet", dr_bm, [mats["drape"]], smooth=False)
 
 
-def build_kwire_obj(name: str, mats: dict) -> bpy.types.Object:
+def build_kwire_obj(name: str, mats: dict, radius_scale: float = 1.0) -> bpy.types.Object:
     bm = bmesh.new()
-    bmesh.ops.create_cone(bm, cap_ends=True, segments=14, radius1=0.011, radius2=0.010, depth=0.88, matrix=Matrix.Translation((0.0, 0.0, 0.44)))
-    bmesh.ops.create_cone(bm, cap_ends=True, segments=14, radius1=0.010, radius2=0.001, depth=0.065, matrix=Matrix.Translation((0.0, 0.0, 0.91)))
+    bmesh.ops.create_cone(
+        bm, cap_ends=True, segments=14,
+        radius1=0.011 * radius_scale, radius2=0.010 * radius_scale, depth=0.88,
+        matrix=Matrix.Translation((0.0, 0.0, 0.44)),
+    )
+    bmesh.ops.create_cone(
+        bm, cap_ends=True, segments=14,
+        radius1=0.010 * radius_scale, radius2=0.001 * radius_scale, depth=0.065,
+        matrix=Matrix.Translation((0.0, 0.0, 0.91)),
+    )
     return create_obj_from_bm(name, bm, [mats["steel"]])
 
 
@@ -835,6 +855,315 @@ def build_case_supracondylar(mats: dict) -> tuple[Path, Path, list[dict]]:
          "pt_fn": lambda f: dist_pivot.matrix_world @ Vector((0.08, -0.16, 0.02))},
     ]
     return OUT_DIR / "supracondylar-crpp.mp4", OUT_DIR / "supracondylar-crpp-poster.png", track_specs
+
+
+# ──────────────────────────────────────────────────────────────────────
+# Case 1B: Pediatric Supracondylar Fracture — Anterior/Anterolateral Layered ORIF View
+# ──────────────────────────────────────────────────────────────────────
+def build_case_supracondylar_open(mats: dict) -> tuple[Path, Path, list[dict]]:
+    clear_scene()
+    mats = build_cinema_materials()
+    data, pos, idx, sc, by_id = load_scene_bundle("o3d-upper-limb")
+
+    hum = by_id["humerus"]
+    v0, nv, _, _ = hum["r"]
+    pts = [(pos[3 * (v0 + k)] * sc[0], pos[3 * (v0 + k) + 1] * sc[1], pos[3 * (v0 + k) + 2] * sc[2]) for k in range(nv)]
+    sl = [p for p in pts if -50.0 <= p[1] <= -16.0]
+    cx = sum(p[0] for p in sl) / len(sl)
+    cy = sum(p[1] for p in sl) / len(sl)
+    cz = sum(p[2] for p in sl) / len(sl)
+
+    # Same supine armboard frame: -X=proximal shoulder, +X=forearm, +Y=medial, -Y=lateral, +Z=anterior UP
+    def to_supine(x: float, y: float, z: float) -> Vector:
+        return Vector((-(y - cy) * SCALE, (x - cx) * SCALE, (z - cz) * SCALE))
+
+    def keep_elbow(x: float, y: float, z: float) -> bool:
+        return -155.0 <= (y - cy) <= 165.0
+
+    def keep_wide(x: float, y: float, z: float) -> bool:
+        return -245.0 <= (y - cy) <= 245.0
+
+    # Humerus split above olecranon fossa with red marrow cap
+    hum_objs = []
+    for oname, keep_prox in (("Humerus_Open_Prox", True), ("Humerus_Open_Dist", False)):
+        bm = extract_bmesh_xform(hum, pos, idx, sc, to_supine, keep_elbow)
+        geom = list(bm.verts) + list(bm.edges) + list(bm.faces)
+        res = bmesh.ops.bisect_plane(
+            bm, geom=geom, plane_co=(-0.16, 0.0, 0.0), plane_no=(-0.99, 0.04, 0.10),
+            clear_inner=not keep_prox, clear_outer=keep_prox,
+        )
+        cuts = [g for g in res.get("geom_cut", []) if isinstance(g, bmesh.types.BMEdge)]
+        if cuts:
+            try:
+                filled = bmesh.ops.triangle_fill(bm, edges=cuts, use_beauty=True)
+                for f in filled.get("faces", []):
+                    f.material_index = 1
+            except Exception:
+                pass
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        hum_objs.append(create_obj_from_bm(oname, bm, [mats["bone"], mats["marrow"]]))
+
+    hum_prox, hum_dist = hum_objs
+    dist_pivot = bpy.data.objects.new("Open_Dist_Pivot", None)
+    dist_pivot.location = (0.0, 0.0, 0.0)
+    bpy.context.collection.objects.link(dist_pivot)
+    hum_dist.parent = dist_pivot
+
+    flex_pivot = bpy.data.objects.new("Open_Flex_Pivot", None)
+    flex_pivot.location = (0.20, 0.0, -0.02)
+    bpy.context.collection.objects.link(flex_pivot)
+    flex_pivot.parent = dist_pivot
+
+    def to_flex_local(x: float, y: float, z: float) -> Vector:
+        return to_supine(x, y, z) - flex_pivot.location
+
+    def keep_arm_elbow(x: float, y: float, z: float) -> bool:
+        return -52.0 <= (y - cy) <= 165.0
+
+    for pid, oname, mat, clip_fn in (
+        ("radius", "Open_Radius", mats["bone"], keep_arm_elbow),
+        ("ulna", "Open_Ulna", mats["bone"], keep_arm_elbow),
+        ("common-tendon-of-biceps-brachii", "Open_Biceps_Tendon", mats["fascia"], keep_wide),
+    ):
+        if pid not in by_id:
+            continue
+        bm = extract_bmesh_xform(by_id[pid], pos, idx, sc, to_flex_local, clip_fn)
+        if len(bm.faces):
+            o = create_obj_from_bm(oname, bm, [mat])
+            o.parent = flex_pivot
+            if pid == "common-tendon-of-biceps-brachii":
+                add_open_shapekey(
+                    o,
+                    lambda co: Vector((
+                        0.0,
+                        max(0.0, 0.36 - co.y) * smoothstep(0.95, 0.12, abs(co.x)),
+                        0.0,
+                    )),
+                )
+                key_shape(o, [(1, 0.0), (20, 0.06), (66, 1.0), (144, 1.0)])
+        else:
+            bm.free()
+
+    # Keep all anterior muscles cleanly tucked below the unopened skin/fat/fascia at Frame 1
+    def tuck_under_flaps(obj: bpy.types.Object) -> None:
+        m = obj.data
+        for v in m.vertices:
+            if abs(v.co.x + 0.14) < 0.94 and abs(v.co.y) < 0.56 and v.co.z > 0.32:
+                v.co.z = 0.32 + 0.12 * (v.co.z - 0.32)
+        m.update()
+
+    # Cleanly bisect Brachialis along Y = 0 so Med (+Y) and Lat (-Y) halves part without bridging quads!
+    arm_objs = {}
+    if "brachialis-muscle" in by_id:
+        for bname, keep_med in (("Open_Brachialis_Med", True), ("Open_Brachialis_Lat", False)):
+            bm = extract_bmesh_xform(by_id["brachialis-muscle"], pos, idx, sc, to_supine, keep_wide)
+            geom = list(bm.verts) + list(bm.edges) + list(bm.faces)
+            bmesh.ops.bisect_plane(
+                bm, geom=geom, plane_co=(0.0, 0.0, 0.0), plane_no=(0.0, 1.0, 0.0),
+                clear_inner=not keep_med, clear_outer=keep_med,
+            )
+            bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+            if len(bm.faces):
+                o = create_obj_from_bm(bname, bm, [mats["muscle_a"]])
+                tuck_under_flaps(o)
+                arm_objs[bname] = o
+                sgn = 1.0 if keep_med else -1.0
+                add_open_shapekey(
+                    o,
+                    lambda co, s=sgn: Vector((
+                        0.0,
+                        s * 0.38 * smoothstep(0.95, 0.14, abs(co.x + 0.10)),
+                        -0.08 * smoothstep(0.95, 0.14, abs(co.x + 0.10)),
+                    )),
+                )
+                key_shape(o, [(1, 0.0), (22, 0.05), (66, 1.0), (144, 1.0)])
+            else:
+                bm.free()
+
+    # Remaining anterior muscles & continuous neurovascular bundle
+    arm_specs = (
+        ("long-head-of-biceps-brachii", "Open_Biceps_Long", mats["muscle_b"], keep_wide),
+        ("short-head-of-biceps-brachii", "Open_Biceps_Short", mats["muscle_b"], keep_wide),
+        ("brachioradialis-muscle", "Open_Brachioradialis", mats["muscle_b"], keep_wide),
+        ("humeral-head-of-pronator-teres", "Open_Pronator_Teres", mats["muscle_c"], keep_wide),
+        ("medial-head-of-triceps-brachii", "Open_Triceps_Med", mats["muscle_c"], keep_wide),
+        ("lateral-head-of-triceps-brachii", "Open_Triceps_Lat", mats["muscle_c"], keep_wide),
+        ("brachial-artery", "Open_Brachial_Artery", mats["artery"], keep_wide),
+        ("radial-artery", "Open_Radial_Artery", mats["artery"], keep_wide),
+        ("ulnar-artery", "Open_Ulnar_Artery", mats["artery"], keep_wide),
+        ("median-nerve", "Open_Median_Nerve", mats["nerve"], keep_wide),
+        ("radial-nerve", "Open_Radial_Nerve", mats["nerve_risk"], keep_wide),
+        ("ulnar-nerve", "Open_Ulnar_Nerve", mats["nerve_risk"], keep_wide),
+        ("arm-superficial-vein-basilic-vein", "Open_Basilic_Vein", mats["vein"], keep_wide),
+        ("arm-superficial-vein-cephalic-vein", "Open_Cephalic_Vein", mats["vein"], keep_wide),
+    )
+    for pid, oname, mat, clip_fn in arm_specs:
+        if pid not in by_id:
+            continue
+        bm = extract_bmesh_xform(by_id[pid], pos, idx, sc, to_supine, clip_fn)
+        if len(bm.faces):
+            o = create_obj_from_bm(oname, bm, [mat])
+            tuck_under_flaps(o)
+            arm_objs[pid] = o
+        else:
+            bm.free()
+
+    # Keep triceps slightly recessed behind posterior humerus margin so white cortex stands out cleanly
+    for tpid in ("medial-head-of-triceps-brachii", "lateral-head-of-triceps-brachii"):
+        if tpid in arm_objs:
+            m = arm_objs[tpid].data
+            for v in m.vertices:
+                v.co.z = min(v.co.z, -0.11)
+            m.update()
+
+    # Retract biceps & pronator medially (+Y), brachioradialis laterally (-Y), and tuck superficial veins with flaps
+    for mpid, shift_y, z_off in (
+        ("long-head-of-biceps-brachii", 0.36, -0.04),
+        ("short-head-of-biceps-brachii", 0.36, -0.04),
+        ("humeral-head-of-pronator-teres", 0.30, -0.04),
+        ("brachioradialis-muscle", -0.36, -0.04),
+        ("arm-superficial-vein-basilic-vein", 0.38, 0.08),
+        ("arm-superficial-vein-cephalic-vein", -0.38, 0.08),
+    ):
+        if mpid in arm_objs:
+            o = arm_objs[mpid]
+            add_open_shapekey(
+                o,
+                lambda co, sy=shift_y, zo=z_off: Vector((
+                    0.0,
+                    sy * smoothstep(1.05, 0.22, abs(co.x + 0.05)),
+                    zo * smoothstep(1.05, 0.22, abs(co.x + 0.05)),
+                )),
+            )
+            key_shape(o, [(1, 0.0), (14, 0.06), (60, 1.0), (144, 1.0)])
+
+    # Seamless continuous vascular retraction (Brachial Artery + Radial/Ulnar bifurcation + Median Nerve) via Blue Vessel Loop!
+    def _nv_shift(co: Vector) -> Vector:
+        w = smoothstep(1.08, 0.24, abs(co.x - 0.02))
+        return Vector((0.0, 0.16 * w, 0.06 * w))
+
+    nv_samples = []
+    for nvpid in ("brachial-artery", "radial-artery", "ulnar-artery", "median-nerve"):
+        if nvpid in arm_objs:
+            o = arm_objs[nvpid]
+            if nvpid in ("brachial-artery", "median-nerve"):
+                for v in o.data.vertices:
+                    if -0.26 <= v.co.x <= 0.04:
+                        nv_samples.append(v.co.copy())
+            add_open_shapekey(o, _nv_shift)
+            key_shape(o, [(1, 0.0), (40, 0.0), (76, 1.0), (144, 1.0)])
+
+    # Procedural blue silicone vessel loop cradling the Brachial Artery + Median Nerve bundle visibly inside corridor
+    nv_c = sum(nv_samples, Vector((0, 0, 0))) / max(1, len(nv_samples)) if nv_samples else Vector((-0.12, 0.08, 0.18))
+    vl_curve = bpy.data.curves.new("VesselLoop_Curve", "CURVE")
+    vl_curve.dimensions = "3D"
+    vl_curve.bevel_depth = 0.016
+    vl_curve.bevel_resolution = 4
+    vl_curve.extrude = 0.008
+    sp = vl_curve.splines.new("NURBS")
+    pts_vl = [
+        (nv_c.x - 0.02, nv_c.y + 0.44, 0.48, 1.0),
+        (nv_c.x - 0.03, nv_c.y + 0.14, nv_c.z + 0.10, 1.0),
+        (nv_c.x - 0.02, nv_c.y - 0.05, nv_c.z - 0.04, 1.0),
+        (nv_c.x + 0.02, nv_c.y + 0.04, nv_c.z - 0.05, 1.0),
+        (nv_c.x + 0.03, nv_c.y + 0.16, nv_c.z + 0.09, 1.0),
+        (nv_c.x + 0.02, nv_c.y + 0.44, 0.48, 1.0),
+    ]
+    sp.points.add(len(pts_vl) - 1)
+    for idx_p, pt in enumerate(pts_vl):
+        sp.points[idx_p].co = pt
+    sp.use_endpoint_u = True
+    vloop = bpy.data.objects.new("Vessel_Loop_NV", vl_curve)
+    vloop.data.materials.append(mats["vloop_blue"])
+    bpy.context.collection.objects.link(vloop)
+    vl_w = smoothstep(1.08, 0.24, abs(nv_c.x - 0.02))
+    key_xform(vloop, 1, loc=(0.0, 0.0, 0.0), scale=(0.001, 0.001, 0.001))
+    key_xform(vloop, 38, loc=(0.0, 0.0, 0.0), scale=(0.001, 0.001, 0.001))
+    key_xform(vloop, 44, loc=(0.0, 0.0, 0.0), scale=(1.0, 1.0, 1.0))
+    key_xform(vloop, 76, loc=(0.0, 0.16 * vl_w, 0.06 * vl_w), scale=(1.0, 1.0, 1.0))
+    key_xform(vloop, 144, loc=(0.0, 0.16 * vl_w, 0.06 * vl_w), scale=(1.0, 1.0, 1.0))
+
+    # Fracture hematoma cleared cleanly upon direct visualization
+    hem_bm = bmesh.new()
+    bmesh.ops.create_icosphere(hem_bm, subdivisions=2, radius=0.095)
+    hem = create_obj_from_bm("Open_Fracture_Hematoma", hem_bm, [mats["hematoma"]])
+    hem.location = (-0.16, -0.02, 0.02)
+    key_xform(hem, 1, scale=(1.0, 1.0, 1.0))
+    key_xform(hem, 56, scale=(1.0, 1.0, 1.0))
+    key_xform(hem, 82, scale=(0.001, 0.001, 0.001))
+    key_xform(hem, 144, scale=(0.001, 0.001, 0.001))
+
+    # 3 Layered Tissue Flaps (Skin -> Subcutaneous Fat -> Brachial Fascia) centered cleanly on distal humerus
+    skin_flap = build_layered_flap_shell("Open_Skin_Flap", Vector((-0.14, 0.0, 0.54)), 0.78, 0.36, 0.54, 0.042, 0.44, mats["skin"])
+    fat_flap = build_layered_flap_shell("Open_Fat_Flap", Vector((-0.14, 0.0, 0.48)), 0.74, 0.33, 0.48, 0.036, 0.40, mats["fat"])
+    fasc_flap = build_layered_flap_shell("Open_Fascia_Flap", Vector((-0.14, 0.0, 0.42)), 0.70, 0.30, 0.42, 0.024, 0.36, mats["fascia"])
+    key_shape(skin_flap, [(1, 0.04), (10, 0.12), (42, 0.98), (144, 1.0)])
+    key_shape(fat_flap, [(1, 0.04), (14, 0.08), (52, 0.96), (144, 1.0)])
+    key_shape(fasc_flap, [(1, 0.04), (20, 0.08), (60, 0.96), (144, 1.0)])
+
+    # Twin self-retaining stainless retractors holding multi-layer surgical corridor open visibly
+    for rname, sgn in (("Open_Retractor_Med", 1), ("Open_Retractor_Lat", -1)):
+        ret = build_retractor_blade(rname, sgn, mats, width=0.30, depth=0.22)
+        key_xform(ret, 1, loc=(-0.14, sgn * 0.14, 0.58), scale=(0.001, 0.001, 0.001))
+        key_xform(ret, 20, loc=(-0.14, sgn * 0.16, 0.50), scale=(1.0, 1.0, 1.0))
+        key_xform(ret, 60, loc=(-0.14, sgn * 0.48, 0.40), rot=(-sgn * 0.22, 0.0, 0.0), scale=(1.0, 1.0, 1.0))
+        key_xform(ret, 144, loc=(-0.14, sgn * 0.48, 0.40), rot=(-sgn * 0.22, 0.0, 0.0), scale=(1.0, 1.0, 1.0))
+
+    # Displacement -> Direct-Vision Reduction -> Lateral Divergent K-wires (both gleaming clearly!)
+    key_xform(dist_pivot, 1, loc=(-0.09, -0.02, -0.10), rot=(0.04, -0.26, 0.04))
+    key_xform(dist_pivot, 64, loc=(-0.09, -0.02, -0.10), rot=(0.04, -0.26, 0.04))
+    key_xform(dist_pivot, 94, loc=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0))
+    key_xform(dist_pivot, 144, loc=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0))
+
+    key_xform(flex_pivot, 1, rot=(0.0, -math.radians(16), 0.0))
+    key_xform(flex_pivot, 64, rot=(0.0, -math.radians(28), 0.0))
+    key_xform(flex_pivot, 144, rot=(0.0, -math.radians(22), 0.0))
+
+    for kname, kdir, entry_pt in (
+        ("Open_KWire_Prox", Vector((-0.66, 0.74, -0.04)).normalized(), Vector((0.00, -0.24, 0.08))),
+        ("Open_KWire_Dist", Vector((-0.36, 0.92, -0.06)).normalized(), Vector((0.08, -0.21, 0.09))),
+    ):
+        kw = build_kwire_obj(kname, mats, radius_scale=1.55)
+        kw.parent = dist_pivot
+        krot = Vector((0.0, 0.0, 1.0)).rotation_difference(kdir).to_euler()
+        staged = entry_pt - kdir * 0.88
+        engaged = entry_pt - kdir * 0.24
+        key_xform(kw, 1, loc=tuple(staged), rot=tuple(krot), scale=(0.001, 0.001, 0.001))
+        key_xform(kw, 94, loc=tuple(staged), rot=tuple(krot), scale=(0.001, 0.001, 0.001))
+        key_xform(kw, 100, loc=tuple(staged), rot=tuple(krot), scale=(1.0, 1.0, 1.0))
+        key_xform(kw, 134, loc=tuple(engaged), rot=tuple(krot), scale=(1.0, 1.0, 1.0))
+        key_xform(kw, 144, loc=tuple(engaged), rot=tuple(krot), scale=(1.0, 1.0, 1.0))
+
+    # Deep posterior floor bed + wide OR drape framing full layered incision cleanly without stray edge artifacts
+    bed_bm = bmesh.new()
+    bmesh.ops.create_cube(bed_bm, size=1.0, matrix=Matrix.Translation((-0.14, 0.0, -0.44)) @ Matrix.Diagonal((3.6, 2.4, 0.12, 1.0)))
+    create_obj_from_bm("Open_Elbow_Floor", bed_bm, [mats["muscle_c"]])
+    build_or_backdrop((-0.14, 0.0, 0.0), z_floor=-0.62, size_xy=(6.6, 4.6), mats=mats)
+    build_surgical_drape_window("Open_Elbow_Drape", (-0.14, 0.0, 0.56), 0.86, 0.58, 0.56, mats, border=2.10)
+
+    cam, _ = setup_or_studio(bpy.context.scene, (-0.14, 0.02, 0.04))
+    cam.data.lens = 34.0
+    key_xform(cam, 1, loc=(-0.14, -0.82, 2.82))
+    key_xform(cam, 76, loc=(-0.14, -0.74, 2.66))
+    key_xform(cam, 144, loc=(-0.14, -0.78, 2.72))
+
+    track_specs = [
+        {"id": "brachialis", "en": "Brachialis (Retracted)", "ko": "위팔근 · 견인", "cls": "muscle", "part": "brachialis-muscle", "risk": False, "appear": [0.18, 1.0],
+         "pt_fn": lambda f: Vector((-0.34, -0.42, 0.14))},
+        {"id": "biceps", "en": "Biceps brachii & tendon", "ko": "위팔두갈래근 · 힘줄", "cls": "muscle", "part": "common-tendon-of-biceps-brachii", "risk": False, "appear": [0.14, 1.0],
+         "pt_fn": lambda f: Vector((-0.44, 0.36, 0.22))},
+        {"id": "brachioradialis", "en": "Brachioradialis", "ko": "위팔노근", "cls": "muscle", "part": "brachioradialis-muscle", "risk": False, "appear": [0.14, 1.0],
+         "pt_fn": lambda f: Vector((0.36, -0.40, 0.16))},
+        {"id": "brachial_a", "en": "Brachial artery (Vessel loop)", "ko": "위팔동맥 · ⚠ 루프 견인", "cls": "artery", "part": "brachial-artery", "risk": True, "appear": [0.22, 1.0],
+         "pt_fn": lambda f: Vector((nv_c.x - 0.04, nv_c.y + 0.16 * vl_w * smoothstep(_kf(40), _kf(76), f), nv_c.z + 0.06 * vl_w))},
+        {"id": "median_n", "en": "Median nerve (Protected)", "ko": "정중신경 · ⚠ 루프 보호", "cls": "nerve", "part": "median-nerve", "risk": True, "appear": [0.24, 1.0],
+         "pt_fn": lambda f: Vector((nv_c.x + 0.05, nv_c.y + 0.04 + 0.16 * vl_w * smoothstep(_kf(40), _kf(76), f), nv_c.z + 0.07 * vl_w))},
+        {"id": "radial_n", "en": "Radial nerve (Lateral)", "ko": "노신경 · 가쪽 주의", "cls": "nerve", "part": "radial-nerve", "risk": True, "appear": [0.30, 1.0],
+         "pt_fn": lambda f: Vector((-0.24, -0.28, 0.02))},
+        {"id": "humerus_fx", "en": "Distal humerus fracture (ORIF)", "ko": "원위 상완골 골절 정복", "cls": "bone", "part": "humerus", "risk": False, "appear": [0.34, 1.0],
+         "pt_fn": lambda f: dist_pivot.matrix_world @ Vector((-0.14, -0.02, 0.06))},
+    ]
+    return OUT_DIR / "supracondylar-orif-open.mp4", OUT_DIR / "supracondylar-orif-open-poster.png", track_specs
 
 
 # ──────────────────────────────────────────────────────────────────────
@@ -1186,11 +1515,17 @@ def build_case_lumbar_disc(mats: dict) -> tuple[Path, Path, list[dict]]:
 # ──────────────────────────────────────────────────────────────────────
 # Cycles OPTIX GPU Render + Camera Tracking Export + FFMPEG Encode
 # ──────────────────────────────────────────────────────────────────────
-def configure_cycles_gpu(scene: bpy.types.Scene) -> str:
+def configure_cycles_gpu(scene: bpy.types.Scene, is_preview: bool = False) -> str:
     scene.view_settings.view_transform = "Filmic"
     scene.view_settings.look = "Medium High Contrast"
-    scene.render.image_settings.file_format = "PNG"
-    scene.render.image_settings.color_mode = "RGB"
+    if is_preview:
+        scene.render.image_settings.file_format = "PNG"
+        scene.render.image_settings.color_mode = "RGB"
+        scene.render.image_settings.compression = 15
+    else:
+        scene.render.image_settings.file_format = "JPEG"
+        scene.render.image_settings.color_mode = "RGB"
+        scene.render.image_settings.quality = 97
     scene.render.resolution_x = RES_X
     scene.render.resolution_y = RES_Y
     scene.render.resolution_percentage = 100
@@ -1209,14 +1544,19 @@ def configure_cycles_gpu(scene: bpy.types.Scene) -> str:
                 scene.cycles.device = "GPU"
                 scene.cycles.samples = SAMPLES
                 scene.cycles.use_adaptive_sampling = True
-                scene.cycles.adaptive_threshold = 0.045
+                scene.cycles.adaptive_threshold = 0.05
                 scene.cycles.use_denoising = True
                 scene.cycles.denoiser = denoiser
-                scene.cycles.max_bounces = 4
-                scene.cycles.diffuse_bounces = 2
+                if hasattr(scene.cycles, "denoising_input_passes"):
+                    scene.cycles.denoising_input_passes = "RGB_ALBEDO_NORMAL"
+                scene.cycles.max_bounces = 3
+                scene.cycles.diffuse_bounces = 1
                 scene.cycles.glossy_bounces = 2
-                scene.cycles.transmission_bounces = 2
-                print(f"[cinema] Cycles GPU ready: {backend} ({gpus[0].name}), {SAMPLES} spp + {denoiser}")
+                scene.cycles.transmission_bounces = 1
+                scene.cycles.transparent_max_bounces = 2
+                scene.cycles.caustics_reflective = False
+                scene.cycles.caustics_refractive = False
+                print(f"[cinema] Cycles GPU ready: {backend} ({gpus[0].name}), {SAMPLES} spp + {denoiser} ({RES_X}x{RES_Y})")
                 return backend
         except Exception as exc:
             print(f"[cinema] {backend} unavailable: {exc}")
@@ -1270,7 +1610,7 @@ def run_case(name: str, builder, args: argparse.Namespace) -> None:
     args.frames_dir.mkdir(parents=True, exist_ok=True)
     mp4_path, poster_path, track_specs = builder({})
     scene = bpy.context.scene
-    configure_cycles_gpu(scene)
+    configure_cycles_gpu(scene, is_preview=args.preview_only)
 
     tracks = extract_camera_tracks(scene, track_specs)
     tracks_path = args.frames_dir / f"{name}_tracks.json"
@@ -1293,22 +1633,24 @@ def run_case(name: str, builder, args: argparse.Namespace) -> None:
     print(f"[cinema] rendering {name}: {FRAME_END} frames @ {RES_X}x{RES_Y}...")
     bpy.ops.render.render(animation=True)
 
-    poster_src = case_frames / f"frame_{_kf(132):04d}.png"
+    ff = find_ffmpeg()
+    poster_src = case_frames / f"frame_{_kf(132):04d}.jpg"
     if not poster_src.exists():
-        poster_src = case_frames / f"frame_{FRAME_END:04d}.png"
+        poster_src = case_frames / f"frame_{FRAME_END:04d}.jpg"
     if poster_src.exists():
-        shutil.copyfile(poster_src, poster_path)
+        subprocess.run([ff, "-y", "-i", str(poster_src), str(poster_path)], check=True)
         print(f"[cinema] poster saved: {poster_path}")
 
     if not args.no_encode:
-        ff = find_ffmpeg()
         cmd = [
             ff, "-y",
             "-framerate", str(FPS),
-            "-i", str(case_frames / "frame_%04d.png"),
+            "-i", str(case_frames / "frame_%04d.jpg"),
             "-c:v", "libx264",
+            "-profile:v", "high",
+            "-level", "4.1",
             "-pix_fmt", "yuv420p",
-            "-crf", "21",
+            "-crf", "18",
             "-preset", "slow",
             "-movflags", "+faststart",
             str(mp4_path),
@@ -1320,13 +1662,21 @@ def run_case(name: str, builder, args: argparse.Namespace) -> None:
 
 CASES = {
     "supracondylar": build_case_supracondylar,
+    "supracondylar_open": build_case_supracondylar_open,
     "femoral_neck": build_case_femoral_neck,
     "lumbar_disc": build_case_lumbar_disc,
 }
 
 
 def main() -> None:
+    global RES_X, RES_Y, SAMPLES
     args = parse_args()
+    if args.res_x > 0:
+        RES_X = args.res_x
+    if args.res_y > 0:
+        RES_Y = args.res_y
+    if args.samples > 0:
+        SAMPLES = args.samples
     targets = list(CASES.keys()) if args.case == "all" else [args.case]
     for name in targets:
         run_case(name, CASES[name], args)
