@@ -8,7 +8,7 @@
   const SCENES = A.scenes || [], LAYERS = A.layers || [];
   const LESIONS = LDATA.lesions || [];
   const CAT_LABELS = LDATA.categories || { fracture: '골절', dislocation: '탈구 · 아탈구', vascular: '혈관', lesion: '장기 · 종괴' };
-  const BASE = 'assets/atlas3d/', VER = '?v=69&b=' + (A.built || '0');
+  const BASE = 'assets/atlas3d/', VER = '?v=70&b=' + (A.built || '0');
   const PROGRESS_KEY = 'medkos_atlas3d_progress';
   const POSTURE_LABEL = { standing: '기립', supine: '앙와위(Supine)', lateral: '측와위(Lateral)', prone: '복와위(Prone)' };
   const CLS_DEFAULT_STYLE = {
@@ -167,8 +167,10 @@
   let postureMode = 'standing';
   let periBoost = store.get('periBoost', true);
   let classStyles = cloneClassStyles(store.get('clsStyles', null));
-  const VIDEO_SPEEDS = [0.33, 0.5, 0.75, 1.0];
-  let videoSpeed = (() => { const s = Number(store.get('vspeed', 0.33)); return VIDEO_SPEEDS.includes(s) ? s : 0.33; })();
+  // Surgical cinema is rendered natively at 24 fps x 18 s, so 1x is the real-time default;
+  // an old stored 0.33 (from the 6 s slow-motion era) falls back to 1x.
+  const VIDEO_SPEEDS = [0.5, 0.75, 1.0, 1.5];
+  let videoSpeed = (() => { const s = Number(store.get('vspeed', 1.0)); return VIDEO_SPEEDS.includes(s) ? s : 1.0; })();
   let videoLabelsOn = store.get('vlabels', true), videoRafId = 0, theaterRafId = 0, theaterEl = null;
   let sliceOpen = false, sliceState = { axis: null, t: 50, flip: false, keepLesion: true };
   let lesionProg = (() => { try { const v = localStorage.getItem(PROGRESS_KEY); return v ? (JSON.parse(v) || {}) : {}; } catch (e) { return {}; } })();
@@ -913,6 +915,12 @@
     }, 2200);
   }
 
+  // Re-rendered video keeps its path; the exporter's content hash (rev) changes the URL so
+  // Range requests (which skip the service worker) never mix old and new bytes.
+  function bvMedia(b, key) {
+    const src = b && b[key];
+    return src ? (b.rev ? `${src}?r=${b.rev}` : src) : '';
+  }
   function interpTrackPoint(track, u) {
     if (!Array.isArray(track) || !track.length) return null;
     if (track.length === 1 || u <= track[0][0]) return [track[0][1], track[0][2]];
@@ -1012,15 +1020,15 @@
     });
   }
   function videoSpeedBarHtml(dur) {
-    const d = Math.max(0.5, Number(dur) || 6.0);
+    const d = Math.max(0.5, Number(dur) || 18.0);
     return `<span class="lp-vspeed" role="group" aria-label="재생 속도">${VIDEO_SPEEDS.map(r => {
       const sec = Math.round(d / r);
-      const lbl = r === 0.33 ? `0.33× (${sec}초)` : `${r}×`;
+      const lbl = r === 1 ? `1× (${sec}초)` : `${r}×`;
       return `<button type="button" class="btn sm" data-lvspeed="${r}" aria-pressed="${videoSpeed === r}" title="${r}배속 (약 ${sec}초)">${lbl}</button>`;
     }).join('')}</span>`;
   }
   function applyVideoSpeed(rate) {
-    const r = VIDEO_SPEEDS.includes(Number(rate)) ? Number(rate) : 0.33;
+    const r = VIDEO_SPEEDS.includes(Number(rate)) ? Number(rate) : 1.0;
     videoSpeed = r;
     store.set('vspeed', r);
     $$('.lp-bvid').forEach(v => { v.defaultPlaybackRate = r; v.playbackRate = r; });
@@ -1031,7 +1039,7 @@
     const anyPlaying = [...document.querySelectorAll('.lp-bvid')].some(v => !v.paused && !v.ended);
     viewer.setIdlePaused(anyPlaying);
   }
-  function renderVideoOverlay(wrapEl, videoEl, anns, dur, isTheater, posterT) {
+  function renderVideoOverlay(wrapEl, videoEl, anns, dur, isTheater, posterT, mediaTime) {
     if (!wrapEl || !videoEl) return;
     const svg = wrapEl.querySelector('.lp-vsvg'), lblBox = wrapEl.querySelector('.lp-vlabels');
     if (!svg || !lblBox) return;
@@ -1055,7 +1063,9 @@
     const isIdlePoster = videoEl.dataset.vStarted !== '1' && videoEl.paused && (Number(videoEl.currentTime) || 0) < 0.05 && posterT != null;
     const u = isIdlePoster
       ? Math.max(0, Math.min(1, Number(posterT)))
-      : Math.max(0, Math.min(1, (Number(videoEl.currentTime) || 0) / d));
+      // mediaTime (requestVideoFrameCallback) is the presented frame's own timestamp; the
+      // tracks are sampled at exactly those frame times, so pins land on the frame on screen.
+      : Math.max(0, Math.min(1, (Number.isFinite(mediaTime) ? mediaTime : (Number(videoEl.currentTime) || 0)) / d));
     const scope = wrapEl.closest('.lp-media, .vt-card');
     const curHl = (scope && scope.dataset.annHl) || '';
     const items = [];
@@ -1191,10 +1201,10 @@
       const id = requestAnimationFrame(tickRaf);
       if (isTheater) theaterRafId = id; else videoRafId = id;
     };
-    const tickRvfc = () => {
+    const tickRvfc = (now, meta) => {
       rvfcId = 0;
       if (!document.body.contains(videoEl) || videoEl.paused || videoEl.ended) { stopLoop(); return; }
-      draw();
+      renderVideoOverlay(wrapEl, videoEl, anns, dur, isTheater, posterT, meta ? meta.mediaTime : undefined);
       rvfcId = videoEl.requestVideoFrameCallback(tickRvfc);
     };
     const startLoop = () => {
@@ -1291,7 +1301,7 @@
       </div>
       ${vViewBtns}
       <div class="lp-vwrap${videoLabelsOn ? '' : ' labels-off'}" id="vt-vwrap">
-        <video id="vt-vid" class="lp-bvid" src="${esc(b.video)}"${b.poster ? ` poster="${esc(b.poster)}"` : ''} controls controlsList="nofullscreen" loop playsinline muted preload="metadata"></video>
+        <video id="vt-vid" class="lp-bvid" src="${esc(bvMedia(b, 'video'))}"${b.poster ? ` poster="${esc(bvMedia(b, 'poster'))}"` : ''} controls controlsList="nofullscreen" loop playsinline muted preload="metadata"></video>
         <svg class="lp-vsvg" aria-hidden="true"></svg>
         <div class="lp-vlabels"></div>
       </div>
@@ -1463,7 +1473,7 @@
           </span>
         </div>
         <div class="lp-stage"><div class="lp-vwrap${videoLabelsOn ? '' : ' labels-off'}" id="lp-vwrap">
-          <video id="lp-bvid" class="lp-bvid" src="${esc(b.video)}"${b.poster ? ` poster="${esc(b.poster)}"` : ''} controls controlsList="nofullscreen" loop playsinline muted preload="metadata"></video>
+          <video id="lp-bvid" class="lp-bvid" src="${esc(bvMedia(b, 'video'))}"${b.poster ? ` poster="${esc(bvMedia(b, 'poster'))}"` : ''} controls controlsList="nofullscreen" loop playsinline muted preload="metadata"></video>
           <svg class="lp-vsvg" aria-hidden="true"></svg>
           <div class="lp-vlabels"></div>
         </div></div>

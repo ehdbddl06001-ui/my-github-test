@@ -14,6 +14,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import html as html_mod
 import json
 import re
@@ -449,11 +450,30 @@ def _normalize_surgical(item: dict[str, Any], marker_obj: dict[str, Any]) -> dic
     return out
 
 
+def _media_rev(rel: str) -> str:
+    """Short content hash of a docs/ media file (cache-busting query for re-rendered video).
+
+    Video is fetched with Range requests, which bypass the service worker and hit the HTTP
+    cache; without a content-keyed URL a re-rendered MP4 can be stitched from stale bytes.
+    """
+    fp = ROOT / "docs" / rel
+    if not fp.is_file():
+        return ""
+    h = hashlib.sha1()
+    with fp.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()[:10]
+
+
 def _normalize_blender_view(raw: dict[str, Any]) -> dict[str, Any]:
     out: dict[str, Any] = {}
     for k in ("id", "tab_label", "glb", "video", "poster", "label", "note", "posture", "posture_label"):
         if raw.get(k):
             out[k] = str(raw[k])
+    rev = "".join(_media_rev(out[k]) for k in ("video", "poster") if out.get(k))
+    if rev:
+        out["rev"] = hashlib.sha1(rev.encode("ascii")).hexdigest()[:10]
     if raw.get("duration") is not None:
         out["duration"] = float(raw["duration"])
     if raw.get("poster_t") is not None:
@@ -511,7 +531,7 @@ def _normalize_blender(item: dict[str, Any]) -> dict[str, Any] | None:
         if norm_views:
             out["views"] = norm_views
             first = norm_views[0]
-            for fk in ("video", "poster", "poster_t", "posture", "posture_label", "label", "note", "duration", "stages", "annotations"):
+            for fk in ("video", "poster", "rev", "poster_t", "posture", "posture_label", "label", "note", "duration", "stages", "annotations"):
                 if fk not in out and fk in first:
                     out[fk] = first[fk]
     return out or None

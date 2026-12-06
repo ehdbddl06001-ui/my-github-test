@@ -1,4 +1,4 @@
-"""build_blender_surgical_cinema.py — Blender 3.6+ Cycles OPTIX GPU 수술 3D 시네마 렌더러.
+"""build_blender_surgical_cinema.py — Blender 4.5 LTS(3.6 호환) Cycles OPTIX GPU 수술 3D 시네마 렌더러.
 
 실제 MedKOS 3D 아틀라스 해부 메쉬(o3d-upper-limb / o3d-gluteal-thigh / zanat-spine)를
 수술실 실제 자세(앙와위 팔받침대·측와위·복와위)와 관절 굴곡(팔꿈치 24°→104°→70°),
@@ -9,6 +9,7 @@
 
 사용 예:
   blender.exe --background --python pipelines/build_blender_surgical_cinema.py -- --case all --preview-only
+  (기준 버전 Blender 4.5 LTS: Principled v2 · AgX · GPU OIDN · random-walk skin SSS. 3.6 에서도 v1 이름으로 돈다)
   blender.exe --background --python pipelines/build_blender_surgical_cinema.py -- --case femoral_neck
 """
 from __future__ import annotations
@@ -37,15 +38,21 @@ DEFAULT_SCRATCH = Path(
     r"C:\Users\user\.gemini\antigravity\brain\2628951a-1224-4798-a60c-d43d4a643ad7\scratch\cinema_frames"
 )
 
-FPS = 15
-FRAME_END = 90   # 6.0s @ 15fps (Stage 1 incision -> Stage 2-4 exposure/repair -> Stage 5 closure)
-TIMELINE_AUTH = 144
+FPS = 24
+FRAME_END = 432  # native 18.0 s @ 24 fps (Stage 1 incision -> Stage 2-4 exposure/repair -> Stage 5 closure)
+TIMELINE_AUTH = 144  # choreography is authored on a 1..144 grid and mapped onto 1..FRAME_END by _kf()
 SCALE = 0.01     # 100 mm -> 1.0 Blender m
 RES_X = 1920
 RES_Y = 1080
-SAMPLES = 8
+SAMPLES = 32
+CRF = 20
+EXPOSURE_AGX = -0.75  # AgX (4.x) maps mid-tones brighter than Filmic MHC; tuned on the f300 previews
+AGX_LOOK = "AgX - Punchy"  # keeps tissue/drape saturation that base AgX washes out
 
-TRACK_FRAMES = [1, 11, 21, 31, 41, 51, 61, 71, 81, 90]
+# Every rendered frame is projected; the stored web track is then thinned to the fewest
+# keyframes whose linear interpolation stays within TRACK_TOL_PX of every frame.
+TRACK_FRAMES = list(range(1, FRAME_END + 1))
+TRACK_TOL_PX = 0.25
 
 POSTER_AUTH_FRAME = {
     "supracondylar": 106,
@@ -95,7 +102,7 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--case", choices=("supracondylar", "supracondylar_open", "femoral_neck", "lumbar_disc", "all"), default="all")
     ap.add_argument("--frames-dir", type=Path, default=DEFAULT_SCRATCH)
     ap.add_argument("--preview-only", action="store_true")
-    ap.add_argument("--preview-frame", type=int, default=62)
+    ap.add_argument("--preview-frame", type=int, default=300)
     ap.add_argument("--res-x", type=int, default=0)
     ap.add_argument("--res-y", type=int, default=0)
     ap.add_argument("--samples", type=int, default=0)
@@ -104,6 +111,11 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--encode-only", action="store_true")
     ap.add_argument("--fps", type=int, default=0)
     ap.add_argument("--frames", type=int, default=0)
+    ap.add_argument("--crf", type=int, default=0)
+    ap.add_argument("--sss", choices=("auto", "burley", "randomwalk"), default="burley",
+                    help="4.x SSS: burley (default) | auto = random-walk skin on skin/fat/muscle | randomwalk")
+    ap.add_argument("--exposure", type=float, default=None, help="AgX exposure override (4.x)")
+    ap.add_argument("--denoiser", choices=("auto", "optix"), default="auto")
     return ap.parse_args(argv)
 
 
@@ -274,333 +286,571 @@ def add_open_shapekey(obj: bpy.types.Object, shift_fn: Callable[[Vector], Vector
 # ──────────────────────────────────────────────────────────────────────
 # Procedural Medical Studio Material Library (Cycles Nodes)
 # ──────────────────────────────────────────────────────────────────────
-def _set_bsdf(bsdf, name: str, val) -> None:
+# Principled BSDF v2 (Blender 4.0+) renamed most layer inputs. The library below is written
+# with the v1 names; _inp() resolves them on either version so nothing is silently dropped.
+BSDF_V2 = bpy.app.version >= (4, 0, 0)
+_BSDF_V2_NAMES = {
+    "Subsurface": "Subsurface Weight",
+    "Specular": "Specular IOR Level",
+    "Clearcoat": "Coat Weight",
+    "Clearcoat Roughness": "Coat Roughness",
+    "Clearcoat Normal": "Coat Normal",
+    "Sheen": "Sheen Weight",
+    "Emission": "Emission Color",
+    "Transmission": "Transmission Weight",
+}
+# v2 sheen is a microfiber layer with a white tint (v1 tinted toward the base colour at 0.5):
+# the same weight reads roughly twice as strong on tissue, so halve it there (cloth keeps it).
+SHEEN_V2_SCALE = 0.5
+# SSS method. Default Burley: on the 4 GB GTX 1650 Ti, v2 random-walk skin cost ~2.5x render
+# time and showed seams where the drape skin shell is split into pieces. "auto" (random-walk
+# skin on skin/fat/muscle) / "randomwalk" are kept for a stronger GPU (e.g. RTX 50-series).
+SSS_MODE = "burley"
+DENOISER = "auto"  # auto: GPU OIDN on 4.1+, OptiX on 3.x
+OIDN_QUALITY = "BALANCED"
+
+
+def _inp(bsdf, name: str):
     if name in bsdf.inputs:
-        bsdf.inputs[name].default_value = val
+        return bsdf.inputs[name]
+    alt = _BSDF_V2_NAMES.get(name)
+    if alt and alt in bsdf.inputs:
+        return bsdf.inputs[alt]
+    return None
+
+
+def _set_bsdf(bsdf, name: str, val) -> None:
+    sock = _inp(bsdf, name)
+    if sock is not None:
+        sock.default_value = val
+
+
+def _sheen(bsdf, w: float, cloth: bool = False) -> None:
+    _set_bsdf(bsdf, "Sheen", w if (cloth or not BSDF_V2) else w * SHEEN_V2_SCALE)
+
+
+def _new_mat(name: str):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    return m, nt, nt.nodes["Principled BSDF"]
+
+
+def _obj_coord(nt, scale=(1.0, 1.0, 1.0)):
+    """Object-space coordinate (1.0 unit = 100 mm) optionally scaled."""
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    if scale == (1.0, 1.0, 1.0):
+        return tc.outputs["Object"]
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = scale
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    return mp.outputs["Vector"]
+
+
+def _fiber_coord(nt, across: float, along: float):
+    """Anisotropic coordinate aligned to the object's principal (fibre) axis.
+
+    ``assign_fiber_axes`` stores each object's PCA long axis as the custom
+    property ``fiber_axis``; the Attribute node (OBJECT) reads it per object so one
+    shared material shows fibres running along every muscle/nerve/vessel. Without
+    the property the axis is (0,0,0) and this falls back to isotropic ``across`` scale.
+    v = P*across - A*dot(P, A)*(across - along)
+    """
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    at = nt.nodes.new("ShaderNodeAttribute")
+    at.attribute_type = "OBJECT"
+    at.attribute_name = "fiber_axis"
+    dot = nt.nodes.new("ShaderNodeVectorMath")
+    dot.operation = "DOT_PRODUCT"
+    nt.links.new(tc.outputs["Object"], dot.inputs[0])
+    nt.links.new(at.outputs["Vector"], dot.inputs[1])
+    ax_s = nt.nodes.new("ShaderNodeVectorMath")
+    ax_s.operation = "SCALE"
+    nt.links.new(at.outputs["Vector"], ax_s.inputs[0])
+    k = nt.nodes.new("ShaderNodeMath")
+    k.operation = "MULTIPLY"
+    k.inputs[1].default_value = across - along
+    nt.links.new(dot.outputs["Value"], k.inputs[0])
+    nt.links.new(k.outputs[0], ax_s.inputs["Scale"])
+    p_s = nt.nodes.new("ShaderNodeVectorMath")
+    p_s.operation = "SCALE"
+    p_s.inputs["Scale"].default_value = across
+    nt.links.new(tc.outputs["Object"], p_s.inputs[0])
+    sub = nt.nodes.new("ShaderNodeVectorMath")
+    sub.operation = "SUBTRACT"
+    nt.links.new(p_s.outputs["Vector"], sub.inputs[0])
+    nt.links.new(ax_s.outputs["Vector"], sub.inputs[1])
+    return sub.outputs["Vector"]
+
+
+def _noise(nt, vec, scale: float, detail: float = 4.0, rough: float = 0.55, distortion: float = 0.0):
+    n = nt.nodes.new("ShaderNodeTexNoise")
+    n.inputs["Scale"].default_value = scale
+    n.inputs["Detail"].default_value = detail
+    n.inputs["Roughness"].default_value = rough
+    if "Distortion" in n.inputs:
+        n.inputs["Distortion"].default_value = distortion
+    nt.links.new(vec, n.inputs["Vector"])
+    return n.outputs["Fac"]
+
+
+def _ramp(nt, fac, stops):
+    r = nt.nodes.new("ShaderNodeValToRGB")
+    els = r.color_ramp.elements
+    while len(els) < len(stops):
+        els.new(0.5)
+    for el, (pos, hx) in zip(els, stops):
+        el.position = pos
+        el.color = hex_lin(hx)
+    nt.links.new(fac, r.inputs["Fac"])
+    return r.outputs["Color"]
+
+
+def _map_range(nt, fac, lo: float, hi: float, from_lo: float = 0.0, from_hi: float = 1.0):
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.inputs["From Min"].default_value = from_lo
+    mr.inputs["From Max"].default_value = from_hi
+    mr.inputs["To Min"].default_value = lo
+    mr.inputs["To Max"].default_value = hi
+    nt.links.new(fac, mr.inputs["Value"])
+    return mr.outputs["Result"]
+
+
+def _bump_chain(nt, bsdf, layers):
+    """Stack several (height, strength, distance) bumps; last feeds BSDF and clearcoat normals."""
+    prev = None
+    for height, strength, dist in layers:
+        b = nt.nodes.new("ShaderNodeBump")
+        b.inputs["Strength"].default_value = strength
+        b.inputs["Distance"].default_value = dist
+        nt.links.new(height, b.inputs["Height"])
+        if prev is not None:
+            nt.links.new(prev, b.inputs["Normal"])
+        prev = b.outputs["Normal"]
+    if prev is not None:
+        nt.links.new(prev, bsdf.inputs["Normal"])
+    return prev
+
+
+def _sss(bsdf, radius_mm: tuple[float, float, float], color=None, nt=None, method: str = "BURLEY") -> None:
+    """Real-scale subsurface scattering; ``radius_mm`` is the mean free path per RGB channel.
+
+    v1 (3.x): effective radius = Subsurface * Subsurface Radius (scene units, 1 mm = SCALE);
+              the scattered albedo is Subsurface Color, so it is fed the same colour as Base Color.
+    v2 (4.x): effective radius = Subsurface Radius * Subsurface Scale; albedo is Base Color.
+    ``method="SKIN"`` asks for v2 random-walk skin (falls back to Burley on v1 / --sss burley).
+    """
+    _set_bsdf(bsdf, "Subsurface", 1.0)
+    if BSDF_V2:
+        _set_bsdf(bsdf, "Subsurface Radius", tuple(radius_mm))
+        _set_bsdf(bsdf, "Subsurface Scale", SCALE)
+    else:
+        _set_bsdf(bsdf, "Subsurface Radius", tuple(r * SCALE for r in radius_mm))
+        if color is not None:
+            if isinstance(color, str):
+                _set_bsdf(bsdf, "Subsurface Color", hex_lin(color))
+            elif nt is not None:
+                nt.links.new(color, bsdf.inputs["Subsurface Color"])
+    want = "BURLEY"
+    if BSDF_V2 and (SSS_MODE == "randomwalk" or (SSS_MODE == "auto" and method == "SKIN")):
+        want = "RANDOM_WALK_SKIN"
+    if hasattr(bsdf, "subsurface_method"):
+        try:
+            bsdf.subsurface_method = want
+        except TypeError:
+            bsdf.subsurface_method = "BURLEY"
+
+
+def _wet(nt, bsdf, coat: float, coat_rough: float, patch_vec=None, patch_scale: float = 9.0, coat_normal=None) -> None:
+    """Wet tissue film: clearcoat with patchy thickness (pooled irrigation vs drier rims)."""
+    _set_bsdf(bsdf, "Specular", 0.5)
+    _set_bsdf(bsdf, "Clearcoat Roughness", coat_rough)
+    if patch_vec is None:
+        _set_bsdf(bsdf, "Clearcoat", coat)
+    else:
+        f = _noise(nt, patch_vec, patch_scale, detail=2.0, rough=0.5)
+        nt.links.new(_map_range(nt, f, coat * 0.55, min(1.0, coat * 1.15), 0.35, 0.68), _inp(bsdf, "Clearcoat"))
+    if coat_normal is not None and _inp(bsdf, "Clearcoat Normal") is not None:
+        # Fluid film smooths micro-relief: feed only the coarse bump to the coat.
+        nt.links.new(coat_normal, _inp(bsdf, "Clearcoat Normal"))
+    if BSDF_V2:
+        _set_bsdf(bsdf, "Coat IOR", 1.33)  # water film, not lacquer (v2 default 1.5)
+
+
+BLOOD_FRESH = "#7c0a12"   # oxygenated ooze
+BLOOD_DARK = "#3a0207"    # pooled / clotting blood in recesses
+USE_CREVICE_AO = False    # Cycles AO node: blood in folds. Off: on the GTX 1650 Ti it cost ~10x render time
+
+
+def _blood(nt, base_col, vec, cover: float, scale: float = 6.0, streak=None):
+    """Blood film over tissue, as in real operative footage (the strongest realism cue).
+
+    ``cover`` ~ fraction of the surface stained. Patches come from low-frequency noise (optionally
+    an anisotropic ``streak`` coordinate for smears along a direction); with USE_CREVICE_AO the
+    stain also collects in concavities (Ambient Occlusion, 4 mm reach). Returns (colour, mask) so
+    the caller can make stained areas glossier.
+    """
+    n = _noise(nt, streak if streak is not None else vec, scale, detail=3.0, rough=0.62, distortion=0.4)
+    t = 0.64 - 0.26 * cover
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.inputs["From Min"].default_value = t
+    mr.inputs["From Max"].default_value = t + 0.07
+    nt.links.new(n, mr.inputs["Value"])
+    mask = mr.outputs["Result"]
+    if USE_CREVICE_AO:
+        ao = nt.nodes.new("ShaderNodeAmbientOcclusion")
+        ao.samples = 4
+        ao.inputs["Distance"].default_value = 4.0 * SCALE
+        inv = nt.nodes.new("ShaderNodeMath")
+        inv.operation = "SUBTRACT"
+        inv.inputs[0].default_value = 1.0
+        nt.links.new(ao.outputs["AO"], inv.inputs[1])
+        crev = _map_range(nt, inv.outputs[0], 0.0, 1.0, 0.15, 0.55)
+        mx = nt.nodes.new("ShaderNodeMath")
+        mx.operation = "MAXIMUM"
+        nt.links.new(mask, mx.inputs[0])
+        nt.links.new(crev, mx.inputs[1])
+        mask = mx.outputs[0]
+    shade = _ramp(nt, _noise(nt, vec, scale * 3.0, detail=2.0), [(0.35, BLOOD_DARK), (0.70, BLOOD_FRESH)])
+    mix = nt.nodes.new("ShaderNodeMixRGB")
+    nt.links.new(mask, mix.inputs["Fac"])
+    nt.links.new(base_col, mix.inputs["Color1"])
+    nt.links.new(shade, mix.inputs["Color2"])
+    return mix.outputs["Color"], mask
 
 
 def build_cinema_materials() -> dict[str, bpy.types.Material]:
+    """Physically scaled wet-tissue PBR library (1 unit = 100 mm, SSS radii in mm)."""
     mats: dict[str, bpy.types.Material] = {}
 
-    # 1. Prepped surgical skin (chlorhexidine/Betadine warm tone + micro-pores)
-    m = bpy.data.materials.new("Skin_Prepped")
-    m.use_nodes = True
-    nt = m.node_tree
-    bsdf = nt.nodes["Principled BSDF"]
-    tex = nt.nodes.new("ShaderNodeTexCoord")
-    noise = nt.nodes.new("ShaderNodeTexNoise")
-    noise.inputs["Scale"].default_value = 95.0
-    noise.inputs["Detail"].default_value = 8.0
-    noise.inputs["Roughness"].default_value = 0.65
-    bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.14
-    bump.inputs["Distance"].default_value = 0.004
-    ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].position = 0.25
-    ramp.color_ramp.elements[0].color = hex_lin("#d49269")
-    ramp.color_ramp.elements[1].position = 0.78
-    ramp.color_ramp.elements[1].color = hex_lin("#e7b38e")
-    nt.links.new(tex.outputs["Object"], noise.inputs["Vector"])
-    nt.links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
-    nt.links.new(noise.outputs["Fac"], bump.inputs["Height"])
-    nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
-    nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
-    _set_bsdf(bsdf, "Subsurface", 0.20)
-    _set_bsdf(bsdf, "Subsurface Color", hex_lin("#d94c38"))
-    if hasattr(bsdf, "subsurface_method"):
-        bsdf.subsurface_method = "BURLEY"
-    _set_bsdf(bsdf, "Roughness", 0.42)
-    _set_bsdf(bsdf, "Clearcoat", 0.16)
+    # 1. Prepped skin: povidone-iodine stain over pinkish dermis, pores, real-scale SSS.
+    m, nt, bsdf = _new_mat("Skin_Prepped")
+    p = _obj_coord(nt)
+    pores = _noise(nt, p, 180.0, detail=6.0, rough=0.7)
+    mottle = _noise(nt, p, 7.0, detail=3.0, rough=0.5)
+    base = _ramp(nt, pores, [(0.25, "#c48262"), (0.75, "#d99c7c")])
+    iodine = _ramp(nt, mottle, [(0.30, "#c98a52"), (0.72, "#9c5424")])  # povidone-iodine prep: even orange-brown
+    mix = nt.nodes.new("ShaderNodeMixRGB")
+    mix.blend_type = "MULTIPLY"
+    mix.inputs["Fac"].default_value = 0.85
+    nt.links.new(base, mix.inputs["Color1"])
+    nt.links.new(iodine, mix.inputs["Color2"])
+    nt.links.new(mix.outputs["Color"], bsdf.inputs["Base Color"])
+    _sss(bsdf, (1.6, 0.62, 0.34), mix.outputs["Color"], nt, method="SKIN")
+    _bump_chain(nt, bsdf, [(pores, 0.10, 0.002), (_noise(nt, p, 40.0, 3.0), 0.06, 0.004)])
+    _set_bsdf(bsdf, "Roughness", 0.46)
+    _wet(nt, bsdf, 0.22, 0.18, p, 4.0)
     mats["skin"] = m
 
-    # Moist freshly-incised dermal margin
-    m = bpy.data.materials.new("Dermis_Edge")
-    m.use_nodes = True
-    bsdf = m.node_tree.nodes["Principled BSDF"]
-    _set_bsdf(bsdf, "Base Color", hex_lin("#a33e42"))
-    _set_bsdf(bsdf, "Subsurface", 0.24)
-    _set_bsdf(bsdf, "Roughness", 0.24)
-    _set_bsdf(bsdf, "Clearcoat", 0.62)
+    # Fresh dermal cut edge: glistening, capillary ooze.
+    m, nt, bsdf = _new_mat("Dermis_Edge")
+    p = _obj_coord(nt)
+    ooze = _noise(nt, p, 55.0, 4.0)
+    col = _ramp(nt, ooze, [(0.35, "#7a1622"), (0.65, "#b24a4e")])
+    col, _ = _blood(nt, col, p, 0.55, 30.0)
+    nt.links.new(col, bsdf.inputs["Base Color"])
+    _sss(bsdf, (1.0, 0.35, 0.2), col, nt, method="SKIN")
+    _bump_chain(nt, bsdf, [(ooze, 0.12, 0.002)])
+    _set_bsdf(bsdf, "Roughness", 0.30)
+    _wet(nt, bsdf, 0.85, 0.05)
     mats["dermis_edge"] = m
 
-    # 2. Translucent anatomical cutaway skin shell (for percutaneous CRPP arm view)
-    m = bpy.data.materials.new("Skin_Cutaway")
-    m.use_nodes = True
-    bsdf = m.node_tree.nodes["Principled BSDF"]
+    # 2. Translucent anatomical cutaway skin shell (percutaneous CRPP arm view).
+    m, nt, bsdf = _new_mat("Skin_Cutaway")
     _set_bsdf(bsdf, "Base Color", hex_lin("#f2c7a5"))
     _set_bsdf(bsdf, "Roughness", 0.35)
     _set_bsdf(bsdf, "Alpha", 0.15)
     _set_bsdf(bsdf, "IOR", 1.38)
+    _set_bsdf(bsdf, "Clearcoat", 0.25)
     mats["skin_glass"] = m
 
-    # 3. Subcutaneous adipose lobules (Voronoi F1 bumpy yellow fat + wet gleam)
-    m = bpy.data.materials.new("Fat_Lobules")
-    m.use_nodes = True
-    nt = m.node_tree
-    bsdf = nt.nodes["Principled BSDF"]
-    tex = nt.nodes.new("ShaderNodeTexCoord")
+    # 3. Subcutaneous fat: lobules separated by pink fibrous septa with capillaries.
+    m, nt, bsdf = _new_mat("Fat_Lobules")
+    p = _obj_coord(nt)
     vor = nt.nodes.new("ShaderNodeTexVoronoi")
-    vor.inputs["Scale"].default_value = 62.0
-    vor.inputs["Randomness"].default_value = 0.85
-    bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.42
-    bump.inputs["Distance"].default_value = 0.008
-    ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].position = 0.15
-    ramp.color_ramp.elements[0].color = hex_lin("#ecc93d")
-    ramp.color_ramp.elements[1].position = 0.78
-    ramp.color_ramp.elements[1].color = hex_lin("#fae06b")
-    nt.links.new(tex.outputs["Object"], vor.inputs["Vector"])
-    nt.links.new(vor.outputs["Distance"], ramp.inputs["Fac"])
-    nt.links.new(vor.outputs["Distance"], bump.inputs["Height"])
-    nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
-    nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
-    _set_bsdf(bsdf, "Subsurface", 0.30)
-    _set_bsdf(bsdf, "Subsurface Color", hex_lin("#f59e0b"))
-    _set_bsdf(bsdf, "Roughness", 0.22)
-    _set_bsdf(bsdf, "Clearcoat", 0.75)
+    vor.inputs["Scale"].default_value = 48.0
+    vor.inputs["Randomness"].default_value = 0.9
+    nt.links.new(p, vor.inputs["Vector"])
+    edge = nt.nodes.new("ShaderNodeTexVoronoi")
+    edge.feature = "DISTANCE_TO_EDGE"
+    edge.inputs["Scale"].default_value = 48.0
+    edge.inputs["Randomness"].default_value = 0.9
+    nt.links.new(p, edge.inputs["Vector"])
+    lob = _ramp(nt, vor.outputs["Distance"], [(0.10, "#f5c93a"), (0.80, "#d9961c")])
+    sept_mask = _map_range(nt, edge.outputs["Distance"], 1.0, 0.0, 0.0, 0.06)
+    sept = nt.nodes.new("ShaderNodeMixRGB")
+    nt.links.new(sept_mask, sept.inputs["Fac"])
+    nt.links.new(lob, sept.inputs["Color1"])
+    sept.inputs["Color2"].default_value = hex_lin("#d98a80")
+    fat_col, _ = _blood(nt, sept.outputs["Color"], p, 0.28, 9.0)
+    nt.links.new(fat_col, bsdf.inputs["Base Color"])
+    _sss(bsdf, (2.2, 1.4, 0.7), fat_col, nt, method="SKIN")
+    dome = _map_range(nt, vor.outputs["Distance"], 1.0, 0.0, 0.0, 0.6)
+    coarse = _bump_chain(nt, bsdf, [(dome, 0.45, 0.010)])
+    _set_bsdf(bsdf, "Roughness", 0.24)
+    _wet(nt, bsdf, 0.85, 0.05, p, 6.0, coat_normal=coarse)
     mats["fat"] = m
 
-    # 4. Fibrous fascia & joint capsule sheets
-    m = bpy.data.materials.new("Fascia_Fibrous")
-    m.use_nodes = True
-    nt = m.node_tree
-    bsdf = nt.nodes["Principled BSDF"]
-    tex = nt.nodes.new("ShaderNodeTexCoord")
-    wav = nt.nodes.new("ShaderNodeTexWave")
-    wav.inputs["Scale"].default_value = 18.0
-    wav.inputs["Distortion"].default_value = 3.2
-    bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.22
-    bump.inputs["Distance"].default_value = 0.004
-    nt.links.new(tex.outputs["Object"], wav.inputs["Vector"])
-    nt.links.new(wav.outputs["Fac"], bump.inputs["Height"])
-    nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
-    _set_bsdf(bsdf, "Base Color", hex_lin("#f0e6da"))
-    _set_bsdf(bsdf, "Roughness", 0.30)
-    _set_bsdf(bsdf, "Clearcoat", 0.45)
+    # 4. Deep fascia: pearly, aligned collagen sheen, thin and slightly translucent.
+    m, nt, bsdf = _new_mat("Fascia_Fibrous")
+    fv = _fiber_coord(nt, 140.0, 6.0)
+    fib = _noise(nt, fv, 1.0, detail=5.0, rough=0.6)
+    col = _ramp(nt, fib, [(0.3, "#e3d9cf"), (0.7, "#f7f1ea")])
+    col, _ = _blood(nt, col, _obj_coord(nt), 0.12, 7.0)
+    nt.links.new(col, bsdf.inputs["Base Color"])
+    _sss(bsdf, (0.6, 0.45, 0.35), col, nt)
+    _bump_chain(nt, bsdf, [(fib, 0.18, 0.002)])
+    _set_bsdf(bsdf, "Roughness", 0.32)
+    _sheen(bsdf, 0.35)
+    _set_bsdf(bsdf, "Anisotropic", 0.35)
+    _wet(nt, bsdf, 0.75, 0.06)
     mats["fascia"] = m
 
-    m = bpy.data.materials.new("Capsule_Fibrous")
-    m.use_nodes = True
-    bsdf = m.node_tree.nodes["Principled BSDF"]
-    _set_bsdf(bsdf, "Base Color", hex_lin("#e6dfd2"))
-    _set_bsdf(bsdf, "Roughness", 0.34)
-    _set_bsdf(bsdf, "Clearcoat", 0.35)
+    m, nt, bsdf = _new_mat("Capsule_Fibrous")
+    fv = _fiber_coord(nt, 110.0, 8.0)
+    fib = _noise(nt, fv, 1.0, detail=4.0)
+    col = _ramp(nt, fib, [(0.3, "#cdbfa8"), (0.7, "#e2d5c0")])
+    nt.links.new(col, bsdf.inputs["Base Color"])
+    _sss(bsdf, (0.7, 0.5, 0.4), col, nt)
+    _bump_chain(nt, bsdf, [(fib, 0.16, 0.002)])
+    _set_bsdf(bsdf, "Roughness", 0.36)
+    _wet(nt, bsdf, 0.6, 0.08)
     mats["capsule"] = m
 
-    # 5. Deep Striated Muscle variants
+    # 5. Skeletal muscle: fascicles along the muscle axis, perimysium streaks, wet film.
     for key, c_dark, c_light, alpha_val in (
-        ("muscle_a", "#6e1116", "#a8242b", 1.0),
-        ("muscle_b", "#801820", "#be3239", 1.0),
-        ("muscle_c", "#5b0e14", "#921f28", 1.0),
+        # Beefy dark red as in operative footage (lighter values read pink under the lamp + AgX).
+        ("muscle_a", "#4c0a10", "#8c1e28", 1.0),
+        ("muscle_b", "#5a0e14", "#9a2630", 1.0),
+        ("muscle_c", "#40080d", "#781820", 1.0),
         ("muscle_ghost", "#7d171c", "#b52d35", 0.52),
     ):
-        m = bpy.data.materials.new(f"Muscle_{key}")
-        m.use_nodes = True
-        nt = m.node_tree
-        bsdf = nt.nodes["Principled BSDF"]
-        tex = nt.nodes.new("ShaderNodeTexCoord")
-        wav = nt.nodes.new("ShaderNodeTexWave")
-        wav.wave_type = "BANDS"
-        wav.bands_direction = "Z"
-        wav.inputs["Scale"].default_value = 34.0
-        wav.inputs["Distortion"].default_value = 5.5
-        wav.inputs["Detail"].default_value = 4.0
-        bump = nt.nodes.new("ShaderNodeBump")
-        bump.inputs["Strength"].default_value = 0.32
-        bump.inputs["Distance"].default_value = 0.005
-        ramp = nt.nodes.new("ShaderNodeValToRGB")
-        ramp.color_ramp.elements[0].position = 0.22
-        ramp.color_ramp.elements[0].color = hex_lin(c_dark)
-        ramp.color_ramp.elements[1].position = 0.78
-        ramp.color_ramp.elements[1].color = hex_lin(c_light)
-        nt.links.new(tex.outputs["Object"], wav.inputs["Vector"])
-        nt.links.new(wav.outputs["Fac"], ramp.inputs["Fac"])
-        nt.links.new(wav.outputs["Fac"], bump.inputs["Height"])
-        nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
-        nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
-        _set_bsdf(bsdf, "Subsurface", 0.16)
-        _set_bsdf(bsdf, "Subsurface Color", hex_lin("#dc2626"))
-        _set_bsdf(bsdf, "Roughness", 0.26)
-        _set_bsdf(bsdf, "Clearcoat", 0.72)
+        m, nt, bsdf = _new_mat(f"Muscle_{key}")
+        fv = _fiber_coord(nt, 170.0, 5.0)
+        fibers = _noise(nt, fv, 1.0, detail=6.0, rough=0.62)
+        fasc_v = _fiber_coord(nt, 38.0, 2.0)
+        fasc = _noise(nt, fasc_v, 1.0, detail=2.0, rough=0.5)
+        col = _ramp(nt, fibers, [(0.28, c_dark), (0.74, c_light)])
+        peri = nt.nodes.new("ShaderNodeMixRGB")
+        nt.links.new(_map_range(nt, fasc, 0.0, 0.16, 0.64, 0.70), peri.inputs["Fac"])
+        nt.links.new(col, peri.inputs["Color1"])
+        peri.inputs["Color2"].default_value = hex_lin("#c98a86")
+        mcol, _ = _blood(nt, peri.outputs["Color"], _obj_coord(nt), 0.20, 8.0)
+        nt.links.new(mcol, bsdf.inputs["Base Color"])
+        _sss(bsdf, (0.9, 0.22, 0.12), mcol, nt, method="SKIN")
+        coarse = _bump_chain(nt, bsdf, [(fasc, 0.20, 0.006), (fibers, 0.22, 0.0015)])
+        _set_bsdf(bsdf, "Roughness", 0.34)
+        _sheen(bsdf, 0.2)
+        _set_bsdf(bsdf, "Anisotropic", 0.25)
+        _wet(nt, bsdf, 0.9, 0.05, _obj_coord(nt), 7.0)
         if alpha_val < 0.99:
             _set_bsdf(bsdf, "Alpha", alpha_val)
         mats[key] = m
 
-    # 6. Cortical bone & trabecular bone marrow
-    m = bpy.data.materials.new("Bone_Cortex_Cinema")
-    m.use_nodes = True
-    nt = m.node_tree
-    bsdf = nt.nodes["Principled BSDF"]
-    tex = nt.nodes.new("ShaderNodeTexCoord")
-    noise = nt.nodes.new("ShaderNodeTexNoise")
-    noise.inputs["Scale"].default_value = 26.0
-    noise.inputs["Detail"].default_value = 6.0
-    bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.16
-    bump.inputs["Distance"].default_value = 0.004
-    ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].position = 0.2
-    ramp.color_ramp.elements[0].color = hex_lin("#dfd0b2")
-    ramp.color_ramp.elements[1].position = 0.8
-    ramp.color_ramp.elements[1].color = hex_lin("#f5ecd9")
-    nt.links.new(tex.outputs["Object"], noise.inputs["Vector"])
-    nt.links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
-    nt.links.new(noise.outputs["Fac"], bump.inputs["Height"])
-    nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
-    nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
-    _set_bsdf(bsdf, "Subsurface", 0.08)
-    _set_bsdf(bsdf, "Roughness", 0.36)
-    _set_bsdf(bsdf, "Clearcoat", 0.20)
+    # 6. Cortical bone with Haversian pitting and a pink periosteal film; red marrow.
+    m, nt, bsdf = _new_mat("Bone_Cortex_Cinema")
+    p = _obj_coord(nt)
+    pits = nt.nodes.new("ShaderNodeTexVoronoi")
+    pits.inputs["Scale"].default_value = 260.0
+    nt.links.new(p, pits.inputs["Vector"])
+    stain = _noise(nt, p, 9.0, detail=3.0)
+    col = _ramp(nt, stain, [(0.35, "#b49a6e"), (0.55, "#c8b086"), (0.78, "#a67a62")])  # ivory, not paper white
+    dots = nt.nodes.new("ShaderNodeTexVoronoi")
+    dots.inputs["Scale"].default_value = 120.0
+    nt.links.new(p, dots.inputs["Vector"])
+    bleed = _map_range(nt, dots.outputs["Distance"], 0.75, 0.0, 0.0, 0.07)  # punctate bleeding points
+    bp = nt.nodes.new("ShaderNodeMixRGB")
+    nt.links.new(bleed, bp.inputs["Fac"])
+    nt.links.new(col, bp.inputs["Color1"])
+    bp.inputs["Color2"].default_value = hex_lin(BLOOD_FRESH)
+    col, _ = _blood(nt, bp.outputs["Color"], p, 0.08, 7.0)
+    nt.links.new(col, bsdf.inputs["Base Color"])
+    _sss(bsdf, (0.8, 0.55, 0.40), col, nt, method="BURLEY")
+    _bump_chain(nt, bsdf, [(_noise(nt, p, 28.0, 5.0), 0.12, 0.004), (pits.outputs["Distance"], 0.10, 0.001)])
+    _set_bsdf(bsdf, "Roughness", 0.42)
+    _wet(nt, bsdf, 0.35, 0.12, p, 5.0)
     mats["bone"] = m
 
-    m = bpy.data.materials.new("Bone_Marrow_Cinema")
-    m.use_nodes = True
-    nt = m.node_tree
-    bsdf = nt.nodes["Principled BSDF"]
-    tex = nt.nodes.new("ShaderNodeTexCoord")
+    m, nt, bsdf = _new_mat("Bone_Marrow_Cinema")
+    p = _obj_coord(nt)
     vor = nt.nodes.new("ShaderNodeTexVoronoi")
     vor.inputs["Scale"].default_value = 85.0
-    bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.55
-    ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].color = hex_lin("#4a060b")
-    ramp.color_ramp.elements[1].color = hex_lin("#9e1922")
-    nt.links.new(tex.outputs["Object"], vor.inputs["Vector"])
-    nt.links.new(vor.outputs["Distance"], ramp.inputs["Fac"])
-    nt.links.new(vor.outputs["Distance"], bump.inputs["Height"])
-    nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
-    nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
-    _set_bsdf(bsdf, "Roughness", 0.45)
-    _set_bsdf(bsdf, "Clearcoat", 0.65)
+    nt.links.new(p, vor.inputs["Vector"])
+    col = _ramp(nt, vor.outputs["Distance"], [(0.05, "#4a060b"), (0.6, "#8e1a22"), (0.95, "#c9876a")])
+    nt.links.new(col, bsdf.inputs["Base Color"])
+    _bump_chain(nt, bsdf, [(vor.outputs["Distance"], 0.5, 0.004)])
+    _set_bsdf(bsdf, "Roughness", 0.4)
+    _wet(nt, bsdf, 0.9, 0.04)
     mats["marrow"] = m
 
-    # 7. Rich Artery, Vein & Golden Fascicular Nerve
-    for name, c_hex, emit_hex, emit_s, rgh, cc in (
-        ("artery", "#c40d1a", "#7f0610", 0.08, 0.16, 0.92),
-        ("vein", "#123ba6", "#0b246b", 0.08, 0.18, 0.88),
-        ("nerve", "#f5be0b", "#d97706", 0.14, 0.24, 0.55),
-        ("nerve_risk", "#fbbf24", "#0284c7", 0.16, 0.24, 0.55),
+    # Hyaline cartilage / endplate: bluish-white, glassy, translucent.
+    m, nt, bsdf = _new_mat("Hyaline_Cartilage")
+    p = _obj_coord(nt)
+    col = _ramp(nt, _noise(nt, p, 14.0, 3.0), [(0.3, "#d5e1e8"), (0.7, "#eef3f4")])
+    nt.links.new(col, bsdf.inputs["Base Color"])
+    _sss(bsdf, (1.2, 1.0, 1.1), col, nt)
+    _set_bsdf(bsdf, "Roughness", 0.18)
+    _wet(nt, bsdf, 0.95, 0.03)
+    mats["cartilage"] = m
+
+    # 7. Vessels and nerves: wet adventitia, longitudinal vasa / fascicles, faint id-glow kept low.
+    for name, c_dark, c_light, emit_hex, emit_s, sss_mm in (
+        # Real colours (artery = pink-red wall, vein = dark violet-blue, nerve = cream-white cord
+        # with vasa nervorum), kept just distinct enough to tell apart while studying.
+        ("artery", "#8a1620", "#c8434a", "#7f0610", 0.0, (1.0, 0.3, 0.2)),
+        ("vein", "#221a4a", "#45397a", "#0b246b", 0.0, (0.8, 0.4, 0.6)),
+        ("nerve", "#d6c492", "#f3ead0", "#d97706", 0.0, (1.0, 0.8, 0.5)),
+        ("nerve_risk", "#dcc68c", "#f6eccf", "#0284c7", 0.03, (1.0, 0.8, 0.5)),
     ):
-        m = bpy.data.materials.new(f"NV_{name}")
-        m.use_nodes = True
-        nt = m.node_tree
-        bsdf = nt.nodes["Principled BSDF"]
-        _set_bsdf(bsdf, "Base Color", hex_lin(c_hex))
-        _set_bsdf(bsdf, "Roughness", rgh)
-        _set_bsdf(bsdf, "Clearcoat", cc)
+        m, nt, bsdf = _new_mat(f"NV_{name}")
+        is_nerve = name.startswith("nerve")
+        fv = _fiber_coord(nt, 240.0 if is_nerve else 120.0, 3.0)
+        lon = _noise(nt, fv, 1.0, detail=4.0, rough=0.55)
+        col = _ramp(nt, lon, [(0.3, c_dark), (0.72, c_light)])
+        if is_nerve:  # vasa nervorum: fine longitudinal red capillaries on the epineurium
+            vasa = _map_range(nt, _noise(nt, _fiber_coord(nt, 420.0, 2.0), 1.0, detail=2.0), 0.0, 0.55, 0.62, 0.70)
+            vm = nt.nodes.new("ShaderNodeMixRGB")
+            nt.links.new(vasa, vm.inputs["Fac"])
+            nt.links.new(col, vm.inputs["Color1"])
+            vm.inputs["Color2"].default_value = hex_lin("#b23a3a")
+            col = vm.outputs["Color"]
+        nt.links.new(col, bsdf.inputs["Base Color"])
+        _sss(bsdf, sss_mm, col, nt, method="BURLEY")
+        _bump_chain(nt, bsdf, [(lon, 0.16 if is_nerve else 0.08, 0.0015)])
+        _set_bsdf(bsdf, "Roughness", 0.30 if is_nerve else 0.22)
+        _sheen(bsdf, 0.25 if is_nerve else 0.0)
+        _wet(nt, bsdf, 0.95, 0.04)
         _set_bsdf(bsdf, "Emission", hex_lin(emit_hex))
         _set_bsdf(bsdf, "Emission Strength", emit_s)
         mats[name] = m
 
-    # 8. Woven surgical drape & adhesive fenestration cuff
-    m = bpy.data.materials.new("Drape_Woven")
-    m.use_nodes = True
-    nt = m.node_tree
-    bsdf = nt.nodes["Principled BSDF"]
-    tex = nt.nodes.new("ShaderNodeTexCoord")
+    # 8. Non-woven surgical drape & adhesive fenestration cuff.
+    m, nt, bsdf = _new_mat("Drape_Woven")
+    p = _obj_coord(nt)
+    weave = _noise(nt, p, 220.0, detail=2.0)
     wav = nt.nodes.new("ShaderNodeTexWave")
-    wav.inputs["Scale"].default_value = 95.0
-    wav.inputs["Distortion"].default_value = 0.6
-    bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.18
-    nt.links.new(tex.outputs["Object"], wav.inputs["Vector"])
-    nt.links.new(wav.outputs["Fac"], bump.inputs["Height"])
-    nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
-    _set_bsdf(bsdf, "Base Color", hex_lin("#0e6270"))
-    _set_bsdf(bsdf, "Roughness", 0.88)
-    _set_bsdf(bsdf, "Sheen", 0.45)
+    wav.inputs["Scale"].default_value = 3.0
+    wav.inputs["Distortion"].default_value = 4.0
+    nt.links.new(p, wav.inputs["Vector"])
+    _bump_chain(nt, bsdf, [(wav.outputs["Fac"], 0.08, 0.02), (weave, 0.16, 0.0015)])
+    col = _ramp(nt, weave, [(0.3, "#0c5865"), (0.7, "#11707f")])
+    nt.links.new(col, bsdf.inputs["Base Color"])
+    _set_bsdf(bsdf, "Roughness", 0.9)
+    _sheen(bsdf, 0.6, cloth=True)
+    _set_bsdf(bsdf, "Specular", 0.3)
     mats["drape"] = m
 
-    m = bpy.data.materials.new("Drape_Adhesive_Seal")
-    m.use_nodes = True
-    bsdf = m.node_tree.nodes["Principled BSDF"]
+    m, nt, bsdf = _new_mat("Drape_Adhesive_Seal")
     _set_bsdf(bsdf, "Base Color", hex_lin("#0a4a55"))
-    _set_bsdf(bsdf, "Roughness", 0.28)
-    _set_bsdf(bsdf, "Clearcoat", 0.45)
+    _set_bsdf(bsdf, "Roughness", 0.22)
+    _set_bsdf(bsdf, "Clearcoat", 0.7)
+    _set_bsdf(bsdf, "Clearcoat Roughness", 0.06)
     mats["drape_seal"] = m
 
-    # 9. Instruments, sutures, staples, endplates & splints
+    # 9. Instruments, sutures, staples, endplates & splints.
     for k, hx, rgh, met in (
         ("or_table", "#141d29", 0.55, 0.05),
         ("gauze", "#f1f5f9", 0.92, 0.0),
-        ("steel", "#dce6f2", 0.16, 0.98),
-        ("staple_steel", "#e2e8f0", 0.14, 0.98),
-        ("titanium", "#c8d4e3", 0.12, 0.99),
+        ("steel", "#d4dbe3", 0.13, 1.0),       # polished CoCr head / stainless instruments
+        ("staple_steel", "#dde3ea", 0.16, 1.0),
+        ("titanium", "#b9c2cc", 0.30, 1.0),    # bead-blasted titanium
         ("vloop_blue", "#0ea5e9", 0.24, 0.0),
         ("vloop_gold", "#facc15", 0.24, 0.0),
         ("suture_nylon", "#1d4ed8", 0.28, 0.0),
         ("flavum", "#d4b23c", 0.42, 0.0),
         ("annular_tear", "#6e1b24", 0.42, 0.0),
         ("annular_cleft", "#3d0d14", 0.38, 0.0),
-        ("hematoma", "#5b0711", 0.14, 0.0),
-        ("endplate", "#cfe4f5", 0.22, 0.02),
+        ("hematoma", "#4a0610", 0.10, 0.0),
+        ("endplate", "#d6e3ea", 0.20, 0.0),
         ("splint_wrap", "#dbeafe", 0.68, 0.0),
     ):
-        m = bpy.data.materials.new(f"Mat_{k}")
-        m.use_nodes = True
-        bsdf = m.node_tree.nodes["Principled BSDF"]
+        m, nt, bsdf = _new_mat(f"Mat_{k}")
         _set_bsdf(bsdf, "Base Color", hex_lin(hx))
         _set_bsdf(bsdf, "Roughness", rgh)
         _set_bsdf(bsdf, "Metallic", met)
-        if k in ("hematoma", "annular_tear", "annular_cleft", "endplate"):
-            _set_bsdf(bsdf, "Clearcoat", 0.45 if k != "hematoma" else 0.65)
+        if met > 0.5:
+            # Brushed / bead-blasted surgical metal: anisotropic streaks, no mirror finish.
+            fv = _obj_coord(nt, (2.0, 2.0, 260.0))
+            brush = _noise(nt, fv, 1.0, detail=3.0)
+            nt.links.new(_map_range(nt, brush, rgh * 0.9, rgh * 1.1), bsdf.inputs["Roughness"])
+        if k == "gauze":  # laparotomy sponge soaked in patches: dark centres, pink wicked rims
+            gp = _obj_coord(nt)
+            gcol, gmask = _blood(nt, _ramp(nt, _noise(nt, gp, 300.0, 2.0), [(0.4, "#e9edf0"), (0.6, "#f8fafb")]), gp, 0.40, 5.0)
+            nt.links.new(gcol, bsdf.inputs["Base Color"])
+        if k == "endplate":
+            _sss(bsdf, (1.2, 1.0, 1.1), hx)
+            _wet(nt, bsdf, 0.9, 0.04)
+        elif k in ("annular_tear", "annular_cleft", "flavum"):
+            _sss(bsdf, (0.6, 0.3, 0.2), hx, method="BURLEY")
+            _wet(nt, bsdf, 0.6, 0.08)
+        elif k == "hematoma":
+            _wet(nt, bsdf, 1.0, 0.02)
         if k == "splint_wrap":
             _set_bsdf(bsdf, "Alpha", 0.68)
         if k in ("vloop_blue", "vloop_gold"):
+            _set_bsdf(bsdf, "Clearcoat", 0.8)
+            _set_bsdf(bsdf, "Clearcoat Roughness", 0.05)
             _set_bsdf(bsdf, "Emission", hex_lin(hx))
-            _set_bsdf(bsdf, "Emission Strength", 0.16)
+            _set_bsdf(bsdf, "Emission Strength", 0.10)
         mats[k] = m
 
-    # Fibrous lamellar Annulus Fibrosus (intervertebral disc)
-    dm = bpy.data.materials.new("Mat_disc")
-    dm.use_nodes = True
-    dnt = dm.node_tree
-    dbsdf = dnt.nodes["Principled BSDF"]
-    dtex = dnt.nodes.new("ShaderNodeTexCoord")
-    dwav = dnt.nodes.new("ShaderNodeTexWave")
-    dwav.wave_type = "RINGS"
-    dwav.inputs["Scale"].default_value = 34.0
-    dwav.inputs["Distortion"].default_value = 2.4
-    dbump = dnt.nodes.new("ShaderNodeBump")
-    dbump.inputs["Strength"].default_value = 0.16
-    dnt.links.new(dtex.outputs["Object"], dwav.inputs["Vector"])
-    dnt.links.new(dwav.outputs["Fac"], dbump.inputs["Height"])
-    dnt.links.new(dbump.outputs["Normal"], dbsdf.inputs["Normal"])
-    _set_bsdf(dbsdf, "Base Color", hex_lin("#cfd7df"))
-    _set_bsdf(dbsdf, "Roughness", 0.28)
-    _set_bsdf(dbsdf, "Clearcoat", 0.58)
-    _set_bsdf(dbsdf, "Subsurface", 0.12)
-    mats["disc"] = dm
+    # Annulus fibrosus: concentric lamellae with alternating collagen sheen.
+    m, nt, bsdf = _new_mat("Mat_disc")
+    p = _obj_coord(nt)
+    wav = nt.nodes.new("ShaderNodeTexWave")
+    wav.wave_type = "RINGS"
+    wav.inputs["Scale"].default_value = 34.0
+    wav.inputs["Distortion"].default_value = 2.4
+    nt.links.new(p, wav.inputs["Vector"])
+    col = _ramp(nt, wav.outputs["Fac"], [(0.3, "#c7d0d8"), (0.7, "#e3e8ec")])
+    nt.links.new(col, bsdf.inputs["Base Color"])
+    _sss(bsdf, (0.9, 0.8, 0.8), col, nt, method="BURLEY")
+    _bump_chain(nt, bsdf, [(wav.outputs["Fac"], 0.16, 0.003)])
+    _set_bsdf(bsdf, "Roughness", 0.28)
+    _set_bsdf(bsdf, "Anisotropic", 0.3)
+    _wet(nt, bsdf, 0.7, 0.06)
+    mats["disc"] = m
 
-    # Realistic hydrated pearly pinkish-ivory fibro-gelatinous extruded nucleus pulposus
-    hm = bpy.data.materials.new("Mat_hernia")
-    hm.use_nodes = True
-    hnt = hm.node_tree
-    hbsdf = hnt.nodes["Principled BSDF"]
-    htex = hnt.nodes.new("ShaderNodeTexCoord")
-    hnoise = hnt.nodes.new("ShaderNodeTexNoise")
-    hnoise.inputs["Scale"].default_value = 28.0
-    hnoise.inputs["Detail"].default_value = 4.0
-    hramp = hnt.nodes.new("ShaderNodeValToRGB")
-    hramp.color_ramp.elements[0].position = 0.28
-    hramp.color_ramp.elements[0].color = hex_lin("#b64652")
-    hramp.color_ramp.elements[1].position = 0.72
-    hramp.color_ramp.elements[1].color = hex_lin("#ead1ce")
-    hbump = hnt.nodes.new("ShaderNodeBump")
-    hbump.inputs["Strength"].default_value = 0.22
-    hnt.links.new(htex.outputs["Object"], hnoise.inputs["Vector"])
-    hnt.links.new(hnoise.outputs["Fac"], hramp.inputs["Fac"])
-    hnt.links.new(hramp.outputs["Color"], hbsdf.inputs["Base Color"])
-    hnt.links.new(hnoise.outputs["Fac"], hbump.inputs["Height"])
-    hnt.links.new(hbump.outputs["Normal"], hbsdf.inputs["Normal"])
-    _set_bsdf(hbsdf, "Roughness", 0.20)
-    _set_bsdf(hbsdf, "Clearcoat", 0.78)
-    _set_bsdf(hbsdf, "Subsurface", 0.30)
-    mats["hernia"] = hm
+    # Extruded nucleus pulposus: hydrated pearly pink-ivory gel.
+    m, nt, bsdf = _new_mat("Mat_hernia")
+    p = _obj_coord(nt)
+    n = _noise(nt, p, 28.0, 4.0)
+    col = _ramp(nt, n, [(0.28, "#b64652"), (0.72, "#ead1ce")])
+    nt.links.new(col, bsdf.inputs["Base Color"])
+    _sss(bsdf, (1.5, 1.0, 0.9), col, nt)
+    _bump_chain(nt, bsdf, [(n, 0.22, 0.003)])
+    _set_bsdf(bsdf, "Roughness", 0.2)
+    _wet(nt, bsdf, 0.95, 0.03)
+    mats["hernia"] = m
 
     return mats
+
+
+FIBER_MAT_PREFIXES = ("Muscle_", "Fascia_", "Capsule_", "NV_")
+
+
+def assign_fiber_axes() -> int:
+    """Store each fibrous mesh's PCA long axis (object space) as ``fiber_axis`` for _fiber_coord."""
+    import numpy as np
+
+    n_set = 0
+    for obj in bpy.data.objects:
+        if obj.type != "MESH" or not obj.data.materials:
+            continue
+        if not any(mt and mt.name.startswith(FIBER_MAT_PREFIXES) for mt in obj.data.materials):
+            continue
+        nv = len(obj.data.vertices)
+        if nv < 8:
+            continue
+        co = np.empty(nv * 3, dtype=np.float64)
+        obj.data.vertices.foreach_get("co", co)
+        co = co.reshape(-1, 3)
+        co -= co.mean(axis=0)
+        w, v = np.linalg.eigh(co.T @ co)
+        ax = v[:, int(np.argmax(w))]
+        obj["fiber_axis"] = [float(ax[0]), float(ax[1]), float(ax[2])]
+        n_set += 1
+    return n_set
 
 
 # ──────────────────────────────────────────────────────────────────────
@@ -612,15 +862,32 @@ def setup_or_studio(scene: bpy.types.Scene, focus_pt: tuple[float, float, float]
     world.use_nodes = True
     nt = world.node_tree
     bg = nt.nodes["Background"]
-    bg.inputs["Color"].default_value = hex_lin("#0b1523")
-    bg.inputs["Strength"].default_value = 0.48
+    # Study first: a dim slate room (not black) so shadowed structures and the limb silhouette
+    # stay readable; the lamp pool still draws the eye to the field.
+    bg.inputs["Color"].default_value = hex_lin("#2b3a4a")
+    bg.inputs["Strength"].default_value = 0.55
+    # What the camera sees behind the patient: a soft mid-grey OR wall instead of a black void,
+    # so silhouettes in the cutaway views read clearly (lighting still comes from the dim room).
+    wall = nt.nodes.new("ShaderNodeBackground")
+    wall.inputs["Color"].default_value = hex_lin("#6d7f90")
+    wall.inputs["Strength"].default_value = 1.0
+    lp = nt.nodes.new("ShaderNodeLightPath")
+    wmix = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(lp.outputs["Is Camera Ray"], wmix.inputs["Fac"])
+    nt.links.new(bg.outputs["Background"], wmix.inputs[1])
+    nt.links.new(wall.outputs["Background"], wmix.inputs[2])
+    nt.links.new(wmix.outputs["Shader"], nt.nodes["World Output"].inputs["Surface"])
 
-    def add_area(name: str, loc, energy: float, size: float, hx: str):
+    def add_area(name: str, loc, energy: float, size: float, hx: str, spread_deg: float = 180.0):
         ld = bpy.data.lights.new(name, type="AREA")
         ld.energy = energy
         ld.size = size
         ld.shape = "DISK"
         ld.color = hex_lin(hx)[:3]
+        if hasattr(ld, "spread"):
+            # Surgical lamp heads are multi-LED disks with a collimated beam: a bright,
+            # shadow-softened field falling off toward the drape edge.
+            ld.spread = math.radians(spread_deg)
         lo = bpy.data.objects.new(name, ld)
         lo.location = loc
         bpy.context.collection.objects.link(lo)
@@ -634,10 +901,14 @@ def setup_or_studio(scene: bpy.types.Scene, focus_pt: tuple[float, float, float]
     target.location = focus_pt
     bpy.context.collection.objects.link(target)
 
-    add_area("OR_Dome_Main", (focus_pt[0] - 0.55, focus_pt[1] - 0.85, focus_pt[2] + 2.40), 170.0, 1.35, "#fffaf2")
-    add_area("OR_Dome_Sat", (focus_pt[0] + 0.75, focus_pt[1] - 0.65, focus_pt[2] + 2.10), 95.0, 1.15, "#f0f9ff")
-    add_area("OR_Fill", (focus_pt[0] - 1.90, focus_pt[1] - 1.25, focus_pt[2] + 0.70), 58.0, 1.80, "#dbeafe")
-    add_area("OR_Rim", (focus_pt[0] + 0.25, focus_pt[1] + 1.85, focus_pt[2] + 1.15), 76.0, 1.10, "#bae6fd")
+    # Two-head surgical lamp (~4300 K main, ~5000 K satellite) + low ambient OR fill + cool rim.
+    # Real OR footage: a bright, near-shadowless pool on the wound that falls off toward the drapes.
+    # For study the falloff is gentle and the fill/rim strong enough that no structure sinks into
+    # black (shadow side of a limb, deep recesses, the cutaway views).
+    add_area("OR_Dome_Main", (focus_pt[0] - 0.55, focus_pt[1] - 0.85, focus_pt[2] + 2.40), 105.0, 1.10, "#fff0dc", 52.0)
+    add_area("OR_Dome_Sat", (focus_pt[0] + 0.75, focus_pt[1] - 0.65, focus_pt[2] + 2.10), 55.0, 1.00, "#f6f8ff", 56.0)
+    add_area("OR_Fill", (focus_pt[0] - 1.90, focus_pt[1] - 1.25, focus_pt[2] + 0.70), 48.0, 2.40, "#e6eefa")
+    add_area("OR_Rim", (focus_pt[0] + 0.25, focus_pt[1] + 1.85, focus_pt[2] + 1.15), 42.0, 1.40, "#d6ecf7")
 
     cam_d = bpy.data.cameras.new("OR_Cam")
     cam_d.lens = 46.0
@@ -2368,8 +2639,16 @@ def build_case_lumbar_disc(mats: dict) -> tuple[Path, Path, list[dict]]:
 # Cycles OPTIX GPU Render + Camera Tracking Export + FFMPEG Encode
 # ──────────────────────────────────────────────────────────────────────
 def configure_cycles_gpu(scene: bpy.types.Scene, is_preview: bool = False) -> str:
-    scene.view_settings.view_transform = "Filmic"
-    scene.view_settings.look = "Medium High Contrast"
+    # 4.x: AgX rolls the surgical-lamp hot spots off smoothly and desaturates them instead of
+    # skewing hue (Filmic pushed wet highlights toward cyan/yellow); 3.x keeps Filmic.
+    try:
+        scene.view_settings.view_transform = "AgX"
+        scene.view_settings.look = AGX_LOOK
+        scene.view_settings.exposure = EXPOSURE_AGX
+    except TypeError:
+        scene.view_settings.view_transform = "Filmic"
+        scene.view_settings.look = "Medium High Contrast"
+        scene.view_settings.exposure = -0.45
     if is_preview:
         scene.render.image_settings.file_format = "PNG"
         scene.render.image_settings.color_mode = "RGB"
@@ -2384,7 +2663,10 @@ def configure_cycles_gpu(scene: bpy.types.Scene, is_preview: bool = False) -> st
     scene.render.use_persistent_data = True
 
     prefs = bpy.context.preferences.addons["cycles"].preferences
-    for backend, denoiser in (("OPTIX", "OPTIX"), ("CUDA", "OPENIMAGEDENOISE")):
+    # 4.1+: OpenImageDenoise runs on the GPU and keeps fine tissue texture better than the
+    # OptiX denoiser at final quality, so prefer it there; 3.x keeps OptiX denoising.
+    oidn_gpu = hasattr(scene.cycles, "denoising_use_gpu") and DENOISER != "optix"
+    for backend, denoiser in (("OPTIX", "OPENIMAGEDENOISE" if oidn_gpu else "OPTIX"), ("CUDA", "OPENIMAGEDENOISE")):
         try:
             prefs.compute_device_type = backend
             prefs.get_devices()
@@ -2396,16 +2678,28 @@ def configure_cycles_gpu(scene: bpy.types.Scene, is_preview: bool = False) -> st
                 scene.cycles.device = "GPU"
                 scene.cycles.samples = SAMPLES
                 scene.cycles.use_adaptive_sampling = True
-                scene.cycles.adaptive_threshold = 0.05
+                scene.cycles.adaptive_threshold = 0.02
+                scene.cycles.adaptive_min_samples = max(8, SAMPLES // 4)
                 scene.cycles.use_denoising = True
                 scene.cycles.denoiser = denoiser
                 if hasattr(scene.cycles, "denoising_input_passes"):
                     scene.cycles.denoising_input_passes = "RGB_ALBEDO_NORMAL"
-                scene.cycles.max_bounces = 3
-                scene.cycles.diffuse_bounces = 1
+                if hasattr(scene.cycles, "denoising_prefilter"):
+                    scene.cycles.denoising_prefilter = "ACCURATE"
+                if denoiser == "OPENIMAGEDENOISE" and oidn_gpu:
+                    scene.cycles.denoising_use_gpu = True
+                    if hasattr(scene.cycles, "denoising_quality"):
+                        scene.cycles.denoising_quality = OIDN_QUALITY
+                if hasattr(scene.cycles, "use_light_tree"):
+                    scene.cycles.use_light_tree = True
+                # Fixed seed: identical noise pattern frame to frame -> no denoiser shimmer.
+                scene.cycles.use_animated_seed = False
+                scene.cycles.sample_clamp_indirect = 4.0
+                scene.cycles.max_bounces = 4
+                scene.cycles.diffuse_bounces = 2
                 scene.cycles.glossy_bounces = 2
-                scene.cycles.transmission_bounces = 1
-                scene.cycles.transparent_max_bounces = 2
+                scene.cycles.transmission_bounces = 2
+                scene.cycles.transparent_max_bounces = 4
                 scene.cycles.caustics_reflective = False
                 scene.cycles.caustics_refractive = False
                 print(f"[cinema] Cycles GPU ready: {backend} ({gpus[0].name}), {SAMPLES} spp + {denoiser} ({RES_X}x{RES_Y})")
@@ -2413,10 +2707,14 @@ def configure_cycles_gpu(scene: bpy.types.Scene, is_preview: bool = False) -> st
         except Exception as exc:
             print(f"[cinema] {backend} unavailable: {exc}")
 
-    scene.render.engine = "BLENDER_EEVEE"
+    try:
+        scene.render.engine = "BLENDER_EEVEE_NEXT"  # 4.2-4.x
+    except TypeError:
+        scene.render.engine = "BLENDER_EEVEE"
     scene.eevee.taa_render_samples = 24
-    scene.eevee.use_gtao = True
-    print("[cinema] Falling back to BLENDER_EEVEE")
+    if hasattr(scene.eevee, "use_gtao"):
+        scene.eevee.use_gtao = True
+    print(f"[cinema] Falling back to {scene.render.engine}")
     return "EEVEE"
 
 
@@ -2531,32 +2829,104 @@ def extract_camera_tracks(scene: bpy.types.Scene, track_specs: list[dict]) -> li
             anchors.append(None)
             print(f"[track] {sp['id']}: PT_FN_FALLBACK")
 
+    raw: list[list[tuple[float, float, float]]] = [[] for _ in track_specs]
     for fr in TRACK_FRAMES:
         scene.frame_set(fr)
         bpy.context.view_layer.update()
         deps = bpy.context.evaluated_depsgraph_get()
-        t_norm = round((fr - 1) / max(1, FRAME_END - 1), 3)
-        for idx_s, sp in enumerate(track_specs):
-            anch = anchors[idx_s]
-            pt = None
+        # Presented-frame time: the web overlay reads video.currentTime / duration, and frame
+        # ``fr`` is on screen for t in [(fr-1)/FPS, fr/FPS) -> u = (fr-1)/FRAME_END.
+        u = (fr - 1) / FRAME_END
+        by_obj: dict[str, list[int]] = {}
+        for idx_s, anch in enumerate(anchors):
             if anch is not None:
-                oname, pidx = anch
-                obj = bpy.data.objects.get(oname)
-                if obj is not None:
-                    eobj = obj.evaluated_get(deps)
-                    emesh = eobj.to_mesh()
-                    try:
-                        if pidx < len(emesh.polygons):
-                            pt = eobj.matrix_world @ emesh.polygons[pidx].center
-                    finally:
-                        eobj.to_mesh_clear()
+                by_obj.setdefault(anch[0], []).append(idx_s)
+        pts: dict[int, Vector] = {}
+        for oname, idxs in by_obj.items():
+            obj = bpy.data.objects.get(oname)
+            if obj is None:
+                continue
+            eobj = obj.evaluated_get(deps)
+            emesh = eobj.to_mesh()
+            try:
+                for idx_s in idxs:
+                    pidx = anchors[idx_s][1]
+                    if pidx < len(emesh.polygons):
+                        pts[idx_s] = eobj.matrix_world @ emesh.polygons[pidx].center
+            finally:
+                eobj.to_mesh_clear()
+        for idx_s, sp in enumerate(track_specs):
+            pt = pts.get(idx_s)
             if pt is None:
                 pt = sp["pt_fn"](fr)
             co = world_to_camera_view(scene, cam, pt)
-            px = round(max(4.0, min(96.0, float(co.x) * 100.0)), 1)
-            py = round(max(6.0, min(94.0, (1.0 - float(co.y)) * 100.0)), 1)
-            out[idx_s]["track"].append([t_norm, px, py])
+            px = max(4.0, min(96.0, float(co.x) * 100.0))
+            py = max(6.0, min(94.0, (1.0 - float(co.y)) * 100.0))
+            raw[idx_s].append((u, px, py))
+
+    for idx_s, samples in enumerate(raw):
+        kept = simplify_track(samples, TRACK_TOL_PX)
+        trk = [[round(t, 4), round(x, 2), round(y, 2)] for t, x, y in kept]
+        err = track_max_error_px(trk, samples)
+        out[idx_s]["track"] = trk
+        out[idx_s]["track_check"] = {"frames": len(samples), "keys": len(trk), "max_err_px": round(err, 3)}
+        print(f"[track] {out[idx_s]['id']}: {len(samples)} frames -> {len(trk)} keys, max err {err:.3f}px")
     return out
+
+
+def _err_px(ax: float, ay: float, bx: float, by: float) -> float:
+    return math.hypot((ax - bx) * RES_X / 100.0, (ay - by) * RES_Y / 100.0)
+
+
+def simplify_track(samples: list[tuple[float, float, float]], tol_px: float) -> list[tuple[float, float, float]]:
+    """Ramer-Douglas-Peucker over time: keep the fewest samples whose linear interpolation
+    stays within ``tol_px`` (output-resolution pixels) of every rendered frame."""
+    n = len(samples)
+    if n <= 2:
+        return list(samples)
+    keep = [False] * n
+    keep[0] = keep[-1] = True
+    stack = [(0, n - 1)]
+    while stack:
+        i, j = stack.pop()
+        t0, x0, y0 = samples[i]
+        t1, x1, y1 = samples[j]
+        span = max(1e-9, t1 - t0)
+        worst, wk = -1.0, -1
+        for k in range(i + 1, j):
+            tk, xk, yk = samples[k]
+            f = (tk - t0) / span
+            e = _err_px(x0 + (x1 - x0) * f, y0 + (y1 - y0) * f, xk, yk)
+            if e > worst:
+                worst, wk = e, k
+        if worst > tol_px and wk > 0:
+            keep[wk] = True
+            stack.append((i, wk))
+            stack.append((wk, j))
+    return [smp for smp, kp in zip(samples, keep) if kp]
+
+
+def interp_track(track: list[list[float]], u: float) -> tuple[float, float]:
+    """Same piecewise-linear lookup as interpTrackPoint() in docs/atlas3d-app.js."""
+    if len(track) == 1 or u <= track[0][0]:
+        return track[0][1], track[0][2]
+    if u >= track[-1][0]:
+        return track[-1][1], track[-1][2]
+    for a, b in zip(track, track[1:]):
+        if u <= b[0]:
+            f = (u - a[0]) / max(1e-5, b[0] - a[0])
+            return a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f
+    return track[-1][1], track[-1][2]
+
+
+def track_max_error_px(track: list[list[float]], samples: list[tuple[float, float, float]]) -> float:
+    """Worst pixel distance, over every rendered frame, between the stored (rounded) web track
+    and the exact per-frame 3D projection."""
+    worst = 0.0
+    for u, x, y in samples:
+        ix, iy = interp_track(track, round(u, 4))
+        worst = max(worst, _err_px(ix, iy, x, y))
+    return worst
 
 
 def find_ffmpeg() -> str:
@@ -2591,7 +2961,7 @@ def encode_case_media(
         poster_src = case_frames / f"frame_{FRAME_END:04d}.jpg"
     if poster_src.exists():
         subprocess.run([ff, "-y", "-i", str(poster_src), str(poster_path)], check=True)
-        print(f"[cinema] poster saved (@ frame {p_fr}, u={(p_fr - 1) / (FRAME_END - 1):.4f}): {poster_path}")
+        print(f"[cinema] poster saved (@ frame {p_fr}, u={(p_fr - 1) / FRAME_END:.4f}): {poster_path}")
 
     if encode_mp4:
         gop = max(1, FPS // 2)
@@ -2608,7 +2978,7 @@ def encode_case_media(
             "-sc_threshold", "0",
             "-bf", "2",
             "-tune", "fastdecode",
-            "-crf", "17",
+            "-crf", str(CRF),
             "-preset", "slow",
             "-movflags", "+faststart",
             str(mp4_path),
@@ -2636,6 +3006,7 @@ def run_case(name: str, builder, args: argparse.Namespace) -> None:
         return
     mp4_path, poster_path, track_specs = builder({})
     scene = bpy.context.scene
+    print(f"[cinema] fibre axes set on {assign_fiber_axes()} tissue meshes")
     if args.tracks_only:
         scene.render.resolution_x = RES_X
         scene.render.resolution_y = RES_Y
@@ -2644,9 +3015,25 @@ def run_case(name: str, builder, args: argparse.Namespace) -> None:
         configure_cycles_gpu(scene, is_preview=args.preview_only)
 
     tracks = extract_camera_tracks(scene, track_specs)
+    worst = max((t["track_check"]["max_err_px"] for t in tracks), default=0.0)
+    if worst > 1.0:
+        raise RuntimeError(f"{name}: web track deviates {worst:.2f}px (> 1px) from the 3D projection")
+    p_fr = _kf(POSTER_AUTH_FRAME.get(name, 100))
+    bundle = {
+        "case": name,
+        "video": f"assets/atlas3d/blender/{CASE_SLUGS[name]}.mp4",
+        "fps": FPS,
+        "frames": FRAME_END,
+        "duration": round(FRAME_END / FPS, 3),
+        "poster_frame": p_fr,
+        "poster_t": round((p_fr - 1) / FRAME_END, 4),
+        "res": [RES_X, RES_Y],
+        "max_err_px": worst,
+        "annotations": tracks,
+    }
     tracks_path = args.frames_dir / f"{name}_tracks.json"
-    tracks_path.write_text(json.dumps(tracks, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[cinema] wrote tracks ({len(tracks)} labels): {tracks_path}")
+    tracks_path.write_text(json.dumps(bundle, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"[cinema] wrote tracks ({len(tracks)} labels, worst {worst:.3f}px): {tracks_path}")
 
     if args.tracks_only:
         return
@@ -2680,8 +3067,15 @@ CASES = {
 
 
 def main() -> None:
-    global RES_X, RES_Y, SAMPLES, FPS, FRAME_END, TRACK_FRAMES
+    global RES_X, RES_Y, SAMPLES, FPS, FRAME_END, TRACK_FRAMES, CRF, SSS_MODE, EXPOSURE_AGX, DENOISER
     args = parse_args()
+    SSS_MODE = args.sss
+    DENOISER = args.denoiser
+    if args.exposure is not None:
+        EXPOSURE_AGX = args.exposure
+    print(f"[cinema] Blender {bpy.app.version_string}, Principled {'v2' if BSDF_V2 else 'v1'}, SSS mode {SSS_MODE}")
+    if args.crf > 0:
+        CRF = args.crf
     if args.res_x > 0:
         RES_X = args.res_x
     if args.res_y > 0:
@@ -2693,7 +3087,7 @@ def main() -> None:
     if args.frames > 0:
         FRAME_END = args.frames
     if args.fps > 0 or args.frames > 0:
-        TRACK_FRAMES = [max(1, min(FRAME_END, round(1 + i * (FRAME_END - 1) / 9))) for i in range(10)]
+        TRACK_FRAMES = list(range(1, FRAME_END + 1))
     targets = list(CASES.keys()) if args.case == "all" else [args.case]
     for name in targets:
         run_case(name, CASES[name], args)
