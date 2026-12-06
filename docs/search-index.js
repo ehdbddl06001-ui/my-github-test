@@ -5,37 +5,37 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4604,
+  "total": 4620,
   "byType": {
+   "kmle": 2080,
    "paper": 1027,
    "concept": 279,
    "imaging": 905,
-   "kmle": 2064,
    "usmle": 312,
    "ailab": 14,
    "basic": 3
   },
   "byTopic": {
    "Cardiology": 383,
-   "Nephrology": 287,
+   "Nephrology": 290,
    "Infectious Disease": 264,
-   "Pediatrics": 251,
-   "Obstetrics & Gynecology": 184,
+   "Pediatrics": 254,
+   "Obstetrics & Gynecology": 185,
    "순환기": 162,
-   "Psychiatry": 160,
+   "Psychiatry": 161,
    "Pathology": 159,
    "Neurology": 157,
-   "Rheumatology": 156,
+   "Rheumatology": 157,
    "Orthopedics": 143,
    "Endocrinology": 142,
    "Hematology-Oncology": 139,
-   "General Surgery": 136,
+   "General Surgery": 137,
+   "Gastroenterology": 134,
+   "Pulmonology": 134,
    "Dermatology": 133,
-   "Gastroenterology": 133,
    "Ophthalmology": 133,
-   "Pulmonology": 133,
    "Surgery": 133,
-   "Hematology": 130,
+   "Hematology": 131,
    "Laboratory Medicine": 108,
    "산부인과": 105,
    "호흡기": 56,
@@ -65,12 +65,12 @@ window.MEDKOS_INDEX = {
    "영상의학": 13,
    "Emergency Medicine": 10,
    "Preventive Medicine": 10,
+   "Medical Law": 6,
    "Obstetrics and Gynecology": 6,
    "Allergy": 4,
    "Medical AI Lab": 4,
    "Medical Signal AI": 4,
    "Otorhinolaryngology": 4,
-   "Medical Law": 3,
    "Oncology": 3,
    "Anatomy": 2,
    "Medical Imaging AI": 2,
@@ -83,13 +83,301 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
+   "high": 3279,
    "medium": 1337,
-   "high": 3263,
    "low": 4
   },
-  "tagCount": 5189
+  "tagCount": 5202
  },
  "docs": [
+  {
+   "id": "kmle-2026-2117",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Medical Law",
+   "subtopic": "Paperwork for Funeral and Death Registration Requested from a Doctor Who Never Treated a Man Found Dead at Home",
+   "tags": [
+    "death-certificate",
+    "medical-service-act",
+    "documentation"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-07",
+   "path": "content/kmle/2026/kmle-2026-2117.md",
+   "snippet": "82세 남자가 아침에 혼자 사는 집 침대에서 숨진 채 이웃에게 발견되었다. 고혈압과 협심증으로 집 근처 의원에서 진료를 받아 왔으며 마지막 진료는 2주 전이었다. 연락을 받은 같은 동네 다른 의원의 의사가 집으로 와서 시신을 살펴보았다. 이 의사는 그 남자를 진료한 적이 없다. 몸에 외상이나 약물·독극물을 의심할 흔적은 없고 방 안도 정돈되어 있다. 유족이 장례와 사망 신고를 위해 서류를 요청하였다. 의료법상 이 의사가 내줄 ",
+   "text": "Medical Law Paperwork for Funeral and Death Registration Requested from a Doctor Who Never Treated a Man Found Dead at Home death-certificate medical-service-act documentation KMLE 2026 / Claude 82세 남자가 아침에 혼자 사는 집 침대에서 숨진 채 이웃에게 발견되었다. 고혈압과 협심증으로 집 근처 의원에서 진료를 받아 왔으며 마지막 진료는 2주 전이었다. 연락을 받은 같은 동네 다른 의원의 의사가 집으로 와서 시신을 살펴보았다. 이 의사는 그 남자를 진료한 적이 없다. 몸에 외상이나 약물·독극물을 의심할 흔적은 없고 방 안도 정돈되어 있다. 유족이 장례와 사망 신고를 위해 서류를 요청하였다. 의료법상 이 의사가 내줄 서류로 옳은 것은? A. 사망진단서 B. 진단서 C. 소견서 D. 진료기록 사본 E. 시체검안서 의료법 제17조상 사망진단서는 그 환자를 진료하던 의사가, 시체검안서는 진료하지 않은 의사가 시신을 검안하고 발급한다. 이 의사는 그 남자를 진료한 적이 없으므로 시체검안서를 발급한다. 외상이나 독극물 흔적 등 변사가 의심되면 경찰에 신고한다."
+  },
+  {
+   "id": "kmle-2026-2116",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Medical Law",
+   "subtopic": "A Pregnancy Confirmation Paper Used to Apply for a Prenatal Care Voucher by an Insured Woman at Eight Weeks",
+   "tags": [
+    "national-health-insurance",
+    "pregnancy",
+    "benefits"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-07",
+   "path": "content/kmle/2026/kmle-2026-2116.md",
+   "snippet": "29세 여자가 임신 8주로 확인되어 산부인과 의원에서 첫 산전 진찰을 받았다. 이 여자는 국민건강보험 직장가입자이다. 의사는 임신 확인서를 발급해 주며, 이 확인서로 신청하면 임신·출산과 관련한 진료비를 결제할 수 있는 이용권을 받을 수 있다고 안내하였다. 이 여자는 앞으로 받을 산전 진찰과 초음파 검사의 본인부담금을 이 이용권으로 결제하려 한다. 국민건강보험법상 이 이용권 지원이 속하는 보험급여의 종류는? A. 요양급여 B.",
+   "text": "Medical Law A Pregnancy Confirmation Paper Used to Apply for a Prenatal Care Voucher by an Insured Woman at Eight Weeks national-health-insurance pregnancy benefits KMLE 2026 / Claude 29세 여자가 임신 8주로 확인되어 산부인과 의원에서 첫 산전 진찰을 받았다. 이 여자는 국민건강보험 직장가입자이다. 의사는 임신 확인서를 발급해 주며, 이 확인서로 신청하면 임신·출산과 관련한 진료비를 결제할 수 있는 이용권을 받을 수 있다고 안내하였다. 이 여자는 앞으로 받을 산전 진찰과 초음파 검사의 본인부담금을 이 이용권으로 결제하려 한다. 국민건강보험법상 이 이용권 지원이 속하는 보험급여의 종류는? A. 요양급여 B. 요양비 C. 부가급여 D. 건강검진 E. 본인부담 환급 국민건강보험법 제50조는 공단이 요양급여 외에 대통령령으로 정하는 바에 따라 임신·출산 진료비, 장제비, 상병수당 등의 급여를 실시할 수 있다고 정하며 이를 부가급여라 한다. 임신·출산 진료비 이용권은 부가급여다."
+  },
+  {
+   "id": "kmle-2026-2115",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Medical Law",
+   "subtopic": "A Permanent Hoarse Voice after Thyroid Surgery Done without Error in a Singing Teacher Who Was Never Told of That Risk",
+   "tags": [
+    "informed-consent",
+    "patient-rights",
+    "medical-service-act"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-07",
+   "path": "content/kmle/2026/kmle-2026-2115.md",
+   "snippet": "45세 여자가 갑상샘 유두암으로 갑상샘 전절제술을 받았다. 수술 전 외과 의사는 수술 방법·입원 기간·흉터에 대해 설명하고 동의서를 받았으나, 드물지만 영구적으로 목소리가 변할 수 있다는 점은 설명하지 않았다. 수술은 표준 술기대로 이루어졌고 수술 중 과실은 확인되지 않았다. 수술 뒤 한쪽 되돌이후두신경 마비로 쉰 목소리가 6개월 넘게 이어지고 있다. 환자는 성악 강사로 일하고 있으며, 「목소리가 변할 수 있다는 것을 알았다면",
+   "text": "Medical Law A Permanent Hoarse Voice after Thyroid Surgery Done without Error in a Singing Teacher Who Was Never Told of That Risk informed-consent patient-rights medical-service-act KMLE 2026 / Claude 45세 여자가 갑상샘 유두암으로 갑상샘 전절제술을 받았다. 수술 전 외과 의사는 수술 방법·입원 기간·흉터에 대해 설명하고 동의서를 받았으나, 드물지만 영구적으로 목소리가 변할 수 있다는 점은 설명하지 않았다. 수술은 표준 술기대로 이루어졌고 수술 중 과실은 확인되지 않았다. 수술 뒤 한쪽 되돌이후두신경 마비로 쉰 목소리가 6개월 넘게 이어지고 있다. 환자는 성악 강사로 일하고 있으며, 「목소리가 변할 수 있다는 것을 알았다면 다른 병원의 의견을 듣거나 수술 범위를 다시 생각했을 것」이라며 손해배상을 청구하였다. 이 사안에서 의사가 침해한 환자의 권리로 가장 적절한 것은? A. 알 권리 B. 비밀보호권 C. 진료받을 권리 D. 자기결정권 E. 분쟁조정 신청권 수술은 과실 없이 이루어졌지만, 중대한 합병증 위험을 설명하지 않아 환자가 수술 여부·범위를 스스로 정할 기회를 잃었다. 설명의무(의료법 제24조의2) 위반이 침해하는 것은 수술을 받을지 스스로 결정할 권리, 곧 자기결정권이다."
+  },
+  {
+   "id": "kmle-2026-2114",
+   "type": "kmle",
+   "unit": "",
+   "topic": "General Surgery",
+   "subtopic": "Six Days of Right Lower Belly Pain with Ongoing Fever and a Firm Tender Mass in a Man in His Mid-thirties",
+   "tags": [
+    "appendicitis",
+    "abscess",
+    "interventional-drainage"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-07",
+   "path": "content/kmle/2026/kmle-2026-2114.md",
+   "snippet": "34세 남자가 6일 전부터 배꼽 주위 통증이 오른쪽 아랫배로 옮겨 가 지속되어 왔다. 처음 이틀은 참으며 집에서 진통제를 먹었고 이후 통증은 조금 줄었지만 열이 계속된다. 구토는 없고 방귀는 나오며 대변도 보았다. 과거 병력은 없다. 진찰에서 오른쪽 아랫배에 압통과 함께 단단한 덩이가 만져지고, 복부 전체 반발통이나 근육 강직은 없다. 복부 CT 에서 충수 주위에 5 cm 크기의 벽이 있는 액체 저류가 있고 자유 공기나 장폐색",
+   "text": "General Surgery Six Days of Right Lower Belly Pain with Ongoing Fever and a Firm Tender Mass in a Man in His Mid-thirties appendicitis abscess interventional-drainage KMLE 2026 / Claude 34세 남자가 6일 전부터 배꼽 주위 통증이 오른쪽 아랫배로 옮겨 가 지속되어 왔다. 처음 이틀은 참으며 집에서 진통제를 먹었고 이후 통증은 조금 줄었지만 열이 계속된다. 구토는 없고 방귀는 나오며 대변도 보았다. 과거 병력은 없다. 진찰에서 오른쪽 아랫배에 압통과 함께 단단한 덩이가 만져지고, 복부 전체 반발통이나 근육 강직은 없다. 복부 CT 에서 충수 주위에 5 cm 크기의 벽이 있는 액체 저류가 있고 자유 공기나 장폐색 소견은 없다. 혈액검사에서 백혈구가 늘어 있다. 가장 적절한 치료는? A. 응급 충수절제술 B. 경피 배액술 C. 정맥 항생제 투여 D. 우반결장절제술 E. 대장내시경 증상 6일째 오른쪽 아랫배 덩이와 CT 의 충수 주위 5 cm 벽 있는 액체 저류는 천공 충수염에 동반된 농양이다. 범발성 복막염·자유 공기가 없고 활력징후가 안정적이어서 즉시 수술보다 비수술 치료를 한다. 농양이 3~4 cm 보다 커서 항생제만으로는 부족하므로 영상 유도 경피 배액술과 항생제를 함께 한다."
+  },
+  {
+   "id": "kmle-2026-2113",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Obstetrics & Gynecology",
+   "subtopic": "Light Bleeding and Mild Left Lower Belly Pain Six Weeks after the Last Period with an Empty Uterus on Ultrasound in a Woman in Her Early Thirties",
+   "tags": [
+    "early-pregnancy",
+    "adnexal-mass",
+    "medical-management"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-07",
+   "path": "content/kmle/2026/kmle-2026-2113.md",
+   "snippet": "31세 여자가 마지막 월경 후 6주째 소량의 질 출혈과 왼쪽 아랫배의 약한 통증으로 왔다. 임신 1회 분만 1회이고 2년 전 골반염으로 치료받은 적이 있다. 어지럼이나 실신은 없다. 진찰에서 복부는 부드럽고 반발통은 없으며 왼쪽 부속기에 가벼운 압통이 있다. 질경 검사에서 자궁경부 입구는 닫혀 있다. 질식 초음파에서 자궁 안에 임신낭이 없고 왼쪽 부속기에 2.5 cm 덩이가 있으며 태아 심박동은 보이지 않는다. 더글라스와에 액",
+   "text": "Obstetrics & Gynecology Light Bleeding and Mild Left Lower Belly Pain Six Weeks after the Last Period with an Empty Uterus on Ultrasound in a Woman in Her Early Thirties early-pregnancy adnexal-mass medical-management KMLE 2026 / Claude 31세 여자가 마지막 월경 후 6주째 소량의 질 출혈과 왼쪽 아랫배의 약한 통증으로 왔다. 임신 1회 분만 1회이고 2년 전 골반염으로 치료받은 적이 있다. 어지럼이나 실신은 없다. 진찰에서 복부는 부드럽고 반발통은 없으며 왼쪽 부속기에 가벼운 압통이 있다. 질경 검사에서 자궁경부 입구는 닫혀 있다. 질식 초음파에서 자궁 안에 임신낭이 없고 왼쪽 부속기에 2.5 cm 덩이가 있으며 태아 심박동은 보이지 않는다. 더글라스와에 액체는 거의 없다. 48시간 간격으로 잰 혈청 hCG 는 2,100 에서 2,600 mIU/mL 로 올랐다. 다음 임신을 원하며 정기적으로 외래에 올 수 있다고 한다. 검사 결과는 자료와 같다. 가장 적절한 치료는? A. 복강경 난관절제술 B. 기대 요법 C. 자궁 내막 소파술 D. 복강경 난관절개술 E. 메토트렉세이트 근육 주사 hCG 가 감별 기준을 넘는데 자궁 안 임신낭이 없고 부속기에 덩이가 있어 난관 임신이다. 활력징후가 안정적이고 복강 내 출혈이 거의 없으며, 덩이 2.5 cm·심박동 없음·hCG < 5,000 으로 약물치료 조건을 갖췄다. hCG 가 오르고 있어 기대 요법은 맞지 않고, 간·신장·혈액 검사가 정상이며 추적이 가능하므로 메토트렉세이트를 근육 주사한다."
+  },
+  {
+   "id": "kmle-2026-2112",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Pediatrics",
+   "subtopic": "A Week of Forceful Milky Vomiting after Every Feed with Hunger Right Afterward in a Four-week-old First-born Boy",
+   "tags": [
+    "infant-vomiting",
+    "metabolic-alkalosis",
+    "imaging"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-07",
+   "path": "content/kmle/2026/kmle-2026-2112.md",
+   "snippet": "생후 4주 남아가 1주 전부터 먹고 나면 곧 분수처럼 토해 왔다. 토물은 젖 색깔이고 초록색이 섞이지 않았다. 토한 뒤에도 다시 먹으려고 보챈다. 첫째 아이이고 재태기간 39주에 태어났다. 대변은 이틀에 한 번 소량이고 피는 섞이지 않았다. 열은 없다. 진찰에서 체중은 출생 때보다 100 g 줄었고 입안이 말라 있으며 대천문은 약간 들어가 있다. 배는 부르지 않고 압통은 없으며 덩이는 만져지지 않는다. 검사 결과는 자료와 같다",
+   "text": "Pediatrics A Week of Forceful Milky Vomiting after Every Feed with Hunger Right Afterward in a Four-week-old First-born Boy infant-vomiting metabolic-alkalosis imaging KMLE 2026 / Claude 생후 4주 남아가 1주 전부터 먹고 나면 곧 분수처럼 토해 왔다. 토물은 젖 색깔이고 초록색이 섞이지 않았다. 토한 뒤에도 다시 먹으려고 보챈다. 첫째 아이이고 재태기간 39주에 태어났다. 대변은 이틀에 한 번 소량이고 피는 섞이지 않았다. 열은 없다. 진찰에서 체중은 출생 때보다 100 g 줄었고 입안이 말라 있으며 대천문은 약간 들어가 있다. 배는 부르지 않고 압통은 없으며 덩이는 만져지지 않는다. 검사 결과는 자료와 같다. 진단을 위해 다음으로 시행할 검사로 가장 적절한 것은? A. 상부위장관 조영술 B. 복부 단순 촬영 C. 복부 초음파 D. 상부위장관 내시경 E. 복부 CT 생후 4주 첫째 남아의 비담즙성 분출성 구토, 토한 뒤 배고파함, 저염소·저칼륨 대사알칼리증은 비후날문협착증을 시사한다. 덩이가 만져지지 않으므로 날문 근육 두께·길이를 재는 복부 초음파로 확인한다."
+  },
+  {
+   "id": "kmle-2026-2111",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Pediatrics",
+   "subtopic": "Yellow Skin since the Fourth Day of Life in a Thriving Nine-day-old Breastfed Girl Born at Term",
+   "tags": [
+    "neonatal-jaundice",
+    "breastfeeding",
+    "hyperbilirubinemia"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-07",
+   "path": "content/kmle/2026/kmle-2026-2111.md",
+   "snippet": "생후 9일 여아가 피부가 노랗다며 왔다. 재태기간 39주, 출생체중 3.20 kg 으로 질식 분만하였고 출생 후 특별한 문제 없이 3일째 퇴원하였다. 생후 4일째부터 얼굴과 가슴이 노래졌다고 한다. 모유만 하루 9~10번 먹고, 하루 기저귀 7~8개가 젖으며, 대변은 노란색이다. 잘 깨고 힘차게 운다. 어머니는 O형, Rh 양성이고 첫째 아이도 신생아 때 황달이 있었으나 치료 없이 좋아졌다. 진찰에서 체중은 3.25 kg 이고",
+   "text": "Pediatrics Yellow Skin since the Fourth Day of Life in a Thriving Nine-day-old Breastfed Girl Born at Term neonatal-jaundice breastfeeding hyperbilirubinemia KMLE 2026 / Claude 생후 9일 여아가 피부가 노랗다며 왔다. 재태기간 39주, 출생체중 3.20 kg 으로 질식 분만하였고 출생 후 특별한 문제 없이 3일째 퇴원하였다. 생후 4일째부터 얼굴과 가슴이 노래졌다고 한다. 모유만 하루 9~10번 먹고, 하루 기저귀 7~8개가 젖으며, 대변은 노란색이다. 잘 깨고 힘차게 운다. 어머니는 O형, Rh 양성이고 첫째 아이도 신생아 때 황달이 있었으나 치료 없이 좋아졌다. 진찰에서 체중은 3.25 kg 이고 활기차며 황달은 배꼽 위까지 보인다. 간·비장은 만져지지 않는다. 검사 결과는 자료와 같다. 다음 처치로 가장 적절한 것은? A. 광선요법 B. 교환수혈 C. 분유로 전환 D. 모유 수유 유지 E. 간담도 초음파 만삭·건강한 9일 아기의 간접 고빌리루빈혈증이다. 용혈·수유 부족·담즙정체의 근거가 없어 모유 황달로 보고, 총빌리루빈 11.4 mg/dL 는 39주·위험인자 없는 아기의 생후 9일 광선요법 기준(약 20 mg/dL 안팎)보다 한참 낮다. 모유 수유를 계속하며 경과를 본다."
+  },
+  {
+   "id": "kmle-2026-2110",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Pediatrics",
+   "subtopic": "Two Days of Runny Nose Followed by Fast Breathing and Wheezing Heard in Both Lungs in an Eight-month-old Boy",
+   "tags": [
+    "lower-respiratory-infection",
+    "infant",
+    "wheeze"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-07",
+   "path": "content/kmle/2026/kmle-2026-2110.md",
+   "snippet": "생후 8개월 남아가 이틀 전부터 콧물과 기침이 있다가 오늘 숨을 빠르게 쉬어 왔다. 젖병을 평소의 절반만 빨고 기저귀는 하루 다섯 번 젖는다. 쉰 목소리나 개 짖는 듯한 기침은 없고, 음식을 먹다 갑자기 숨이 막혀 캑캑거린 적도 없다. 쌕쌕거림은 처음이며 아토피피부염이나 가족의 천식은 없다. 세 살 누나가 지난주에 감기를 앓았다. 예방접종은 일정대로 맞았다. 진찰에서 콧물이 많고 숨쉴 때 갈비뼈 아래가 들어간다. 청진에서 양쪽",
+   "text": "Pediatrics Two Days of Runny Nose Followed by Fast Breathing and Wheezing Heard in Both Lungs in an Eight-month-old Boy lower-respiratory-infection infant wheeze KMLE 2026 / Claude 생후 8개월 남아가 이틀 전부터 콧물과 기침이 있다가 오늘 숨을 빠르게 쉬어 왔다. 젖병을 평소의 절반만 빨고 기저귀는 하루 다섯 번 젖는다. 쉰 목소리나 개 짖는 듯한 기침은 없고, 음식을 먹다 갑자기 숨이 막혀 캑캑거린 적도 없다. 쌕쌕거림은 처음이며 아토피피부염이나 가족의 천식은 없다. 세 살 누나가 지난주에 감기를 앓았다. 예방접종은 일정대로 맞았다. 진찰에서 콧물이 많고 숨쉴 때 갈비뼈 아래가 들어간다. 청진에서 양쪽 폐 전체에 날숨 쌕쌕거림과 들숨 끝 수포음이 들리며 좌우 차이는 없다. 들숨 그렁거림은 없다. 흉부 X선에서 양쪽 폐가 과팽창되고 기관지 주위가 두꺼워 보이며 경화는 없다. 산소포화도는 실내 공기에서 93 % 다. 가장 가능성이 높은 진단은? A. 크룹 B. 세균성 폐렴 C. 천식 D. 기도 이물 E. 세기관지염 2세 미만 영아가 감기 증상 이틀 뒤 빠른 호흡·갈비뼈 아래 함몰과 양쪽 날숨 쌕쌕거림·수포음을 보이고, X선에서 과팽창·기관지 주위 비후가 있다. 바이러스성 세기관지염이다. 들숨 그렁거림·개 짖는 기침이 없어 크룹이 아니고, 좌우 차이·질식 병력이 없어 이물이 아니며, 경화가 없고 고열·독성 소견이 없어 세균성 폐렴도 낮다."
+  },
+  {
+   "id": "kmle-2026-2109",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Psychiatry",
+   "subtopic": "Three Days of Not Speaking, Refusing Food and Holding Odd Postures after Two Weeks of Suspicion and Sleeplessness in a Man in His Late Twenties",
+   "tags": [
+    "catatonia",
+    "psychosis",
+    "benzodiazepine"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-07",
+   "path": "content/kmle/2026/kmle-2026-2109.md",
+   "snippet": "27세 남자가 사흘째 말을 하지 않고 같은 자세로 서 있다며 가족이 데려왔다. 2주 전부터 잠을 거의 자지 않고 「누가 나를 지켜본다」고 했으며, 사흘 전부터 먹고 마시기를 거부하고 질문에 대답하지 않는다. 정신과 약을 먹은 적은 없고 술·약물 사용은 없다. 머리 외상·경련 병력은 없다. 진찰에서 눈은 뜨고 있으나 묻는 말에 답하지 않고, 팔을 들어 올리면 그 자세를 몇 분 동안 유지한다. 검사자가 팔을 움직이려 하면 반대로 ",
+   "text": "Psychiatry Three Days of Not Speaking, Refusing Food and Holding Odd Postures after Two Weeks of Suspicion and Sleeplessness in a Man in His Late Twenties catatonia psychosis benzodiazepine KMLE 2026 / Claude 27세 남자가 사흘째 말을 하지 않고 같은 자세로 서 있다며 가족이 데려왔다. 2주 전부터 잠을 거의 자지 않고 「누가 나를 지켜본다」고 했으며, 사흘 전부터 먹고 마시기를 거부하고 질문에 대답하지 않는다. 정신과 약을 먹은 적은 없고 술·약물 사용은 없다. 머리 외상·경련 병력은 없다. 진찰에서 눈은 뜨고 있으나 묻는 말에 답하지 않고, 팔을 들어 올리면 그 자세를 몇 분 동안 유지한다. 검사자가 팔을 움직이려 하면 반대로 힘을 준다. 땀은 많지 않고 근육이 뻣뻣하게 굳어 있지는 않다. 뇌 MRI 는 정상이다. 혈액검사에서 크레아틴키나아제·전해질·혈당·갑상샘 기능은 정상이다. 가장 적절한 치료는? A. 로라제팜 B. 할로페리돌 C. 올란자핀 D. 전기경련치료 E. 플루옥세틴 함구·자세 유지(납굴증)·거부증·음식 거부가 있는 긴장증이다. 열·자율신경 불안정·CK 상승이 없어 악성 긴장증이나 신경이완제 악성증후군이 아니고, 항정신병약 노출도 없다. 긴장증의 1차 치료는 벤조디아제핀(로라제팜)이며, 항정신병약은 긴장증을 악화시키거나 악성증후군 위험을 높일 수 있어 먼저 쓰지 않는다."
+  },
+  {
+   "id": "kmle-2026-2108",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Rheumatology",
+   "subtopic": "Two Months of Aching and Stiff Shoulders and Hips Worst in the Morning with Normal Strength in a Woman in Her Early Seventies",
+   "tags": [
+    "polymyalgia",
+    "inflammatory-markers",
+    "elderly"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-07",
+   "path": "content/kmle/2026/kmle-2026-2108.md",
+   "snippet": "73세 여자가 2개월 전부터 양쪽 어깨와 엉덩이 둘레가 아프고 뻣뻣해 왔다. 아침에 일어나면 1시간 넘게 팔을 머리 위로 올리기 어렵고 침대에서 일어나기 힘들지만, 오후가 되면 조금 낫다. 입맛이 떨어지고 2 kg 이 빠졌다. 두통·두피 압통·씹을 때 턱 통증·시야 이상은 없다. 손가락 관절이 붓지는 않는다. 고지혈증으로 3년째 같은 스타틴을 먹고 있다. 진찰에서 양쪽 어깨를 움직이면 아프지만 팔다리 근력은 정상이다. 손가락·",
+   "text": "Rheumatology Two Months of Aching and Stiff Shoulders and Hips Worst in the Morning with Normal Strength in a Woman in Her Early Seventies polymyalgia inflammatory-markers elderly KMLE 2026 / Claude 73세 여자가 2개월 전부터 양쪽 어깨와 엉덩이 둘레가 아프고 뻣뻣해 왔다. 아침에 일어나면 1시간 넘게 팔을 머리 위로 올리기 어렵고 침대에서 일어나기 힘들지만, 오후가 되면 조금 낫다. 입맛이 떨어지고 2 kg 이 빠졌다. 두통·두피 압통·씹을 때 턱 통증·시야 이상은 없다. 손가락 관절이 붓지는 않는다. 고지혈증으로 3년째 같은 스타틴을 먹고 있다. 진찰에서 양쪽 어깨를 움직이면 아프지만 팔다리 근력은 정상이다. 손가락·손목 관절에 부기나 압통은 없다. 관자동맥 박동은 양쪽이 잘 만져지고 압통이 없다. 검사 결과는 자료와 같다. 가장 가능성이 높은 진단은? A. 류마티스관절염 B. 다발근육염 C. 류마티스다발근통 D. 섬유근육통 E. 거대세포동맥염 50세 이상에서 양쪽 어깨·골반 둘레의 통증과 1시간 넘는 아침 뻣뻣함, 적혈구침강속도·C 반응단백 상승이 있다. 근력·크레아틴키나아제가 정상이라 근염이 아니고, 말초 관절염·류마티스인자·항CCP항체가 없어 노인 발병 류마티스관절염도 낮다. 두통·턱 파행·시야 이상이 없어 거대세포동맥염의 근거는 없다."
+  },
+  {
+   "id": "kmle-2026-2107",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Hematology",
+   "subtopic": "Two Weeks of Tiredness, Yellow Eyes and Dark Urine with Round Red Cells on the Smear in a Woman in Her Mid-thirties with Joint Pains and a Facial Rash",
+   "tags": [
+    "hemolytic-anemia",
+    "spherocytes",
+    "coombs"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-07",
+   "path": "content/kmle/2026/kmle-2026-2107.md",
+   "snippet": "34세 여자가 2주 전부터 피곤하고 계단을 오르면 숨이 차며 눈이 노래져 왔다. 소변 색이 진해졌지만 붉은 소변은 없다. 추운 곳에서 손가락이 하얘지거나 보라색으로 변한 적은 없다. 최근 감염이나 새로 먹은 약은 없다. 부모와 형제 가운데 빈혈·담석·비장 수술을 한 사람은 없다. 3년 전부터 손가락 관절통과 햇빛에 붉어지는 얼굴 발진이 있었으나 진료를 받지 않았다. 진찰에서 결막이 창백하고 공막 황달이 있으며 비장 끝이 만져진",
+   "text": "Hematology Two Weeks of Tiredness, Yellow Eyes and Dark Urine with Round Red Cells on the Smear in a Woman in Her Mid-thirties with Joint Pains and a Facial Rash hemolytic-anemia spherocytes coombs KMLE 2026 / Claude 34세 여자가 2주 전부터 피곤하고 계단을 오르면 숨이 차며 눈이 노래져 왔다. 소변 색이 진해졌지만 붉은 소변은 없다. 추운 곳에서 손가락이 하얘지거나 보라색으로 변한 적은 없다. 최근 감염이나 새로 먹은 약은 없다. 부모와 형제 가운데 빈혈·담석·비장 수술을 한 사람은 없다. 3년 전부터 손가락 관절통과 햇빛에 붉어지는 얼굴 발진이 있었으나 진료를 받지 않았다. 진찰에서 결막이 창백하고 공막 황달이 있으며 비장 끝이 만져진다. 말초혈액 도말에서 구형적혈구가 많고 조각난 적혈구는 없다. 검사 결과는 자료와 같다. 가장 가능성이 높은 진단은? A. 유전구형적혈구증 B. 한랭응집소병 C. 혈전혈소판감소자반병 D. 포도당 6 인산탈수소효소 결핍증 E. 온난자가면역용혈빈혈 망상적혈구 증가·LDH 상승·합토글로빈 감소·간접빌리루빈 상승으로 용혈빈혈이다. 구형적혈구가 보이지만 직접항글로불린검사 IgG 양성·C3 음성이고 가족력이 없어 유전구형적혈구증이 아니라 IgG 온난항체에 의한 자가면역용혈이다. 루푸스를 시사하는 관절통·광과민 발진이 동반되어 있다."
+  },
+  {
+   "id": "kmle-2026-2106",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Nephrology",
+   "subtopic": "A Year of Passing Large Amounts of Urine and Waking at Night to Void in a Woman Treated for Ten Years for Bipolar Disorder",
+   "tags": [
+    "polyuria",
+    "diabetes-insipidus",
+    "lithium"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-07",
+   "path": "content/kmle/2026/kmle-2026-2106.md",
+   "snippet": "46세 여자가 1년 전부터 소변을 자주 보고 밤에 세 번 이상 깨서 소변을 봐 왔다. 하루 소변량은 약 4.5 L 이고 찬물을 자주 찾는다. 양극성장애로 10년째 리튬을 먹고 있으며 최근 2년간 기분 삽화는 없었다. 리튬 혈중농도는 치료 범위로 유지되어 왔다. 두통·시야 변화·머리 외상·뇌 수술 병력은 없고, 당뇨병은 없다. 진찰에서 혀가 약간 말라 있고 신경학적 진찰은 정상이다. 입원해 수분 제한 검사를 하였고, 수분 제한 ",
+   "text": "Nephrology A Year of Passing Large Amounts of Urine and Waking at Night to Void in a Woman Treated for Ten Years for Bipolar Disorder polyuria diabetes-insipidus lithium KMLE 2026 / Claude 46세 여자가 1년 전부터 소변을 자주 보고 밤에 세 번 이상 깨서 소변을 봐 왔다. 하루 소변량은 약 4.5 L 이고 찬물을 자주 찾는다. 양극성장애로 10년째 리튬을 먹고 있으며 최근 2년간 기분 삽화는 없었다. 리튬 혈중농도는 치료 범위로 유지되어 왔다. 두통·시야 변화·머리 외상·뇌 수술 병력은 없고, 당뇨병은 없다. 진찰에서 혀가 약간 말라 있고 신경학적 진찰은 정상이다. 입원해 수분 제한 검사를 하였고, 수분 제한 뒤 소변 삼투질농도가 더 오르지 않을 때 데스모프레신을 투여하였다. 검사 결과는 자료와 같다. 이 환자의 다뇨를 일으킨 기전으로 가장 적절한 것은? A. 시상하부 항이뇨호르몬 분비 감소 B. 집합관 아쿠아포린 2 발현 감소 C. 근위세관 포도당 재흡수 포화 D. 고칼슘혈증에 따른 수질 농축 장애 E. 과도한 수분 섭취에 따른 수질 씻김 혈청 나트륨·삼투질농도가 높은데 소변은 묽어 요붕증이다. 데스모프레신 뒤 소변 삼투질농도가 180 에서 192 로 거의 오르지 않아 신장성 요붕증이다. 장기 리튬은 주세포에 들어가 바소프레신 신호를 막고 아쿠아포린 2 발현을 줄인다."
+  },
+  {
+   "id": "kmle-2026-2105",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Nephrology",
+   "subtopic": "A Rising Potassium Three Months after a New Kidney-protective Pill in a Man in His Early Sixties with Diabetes and Protein in the Urine",
+   "tags": [
+    "hyperkalemia",
+    "diabetic-kidney-disease",
+    "pharmacology"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-07",
+   "path": "content/kmle/2026/kmle-2026-2105.md",
+   "snippet": "63세 남자가 정기 진료에서 혈청 칼륨이 높다는 말을 들었다. 12년 전 제2형 당뇨병을 진단받아 메트포르민을 먹고 있고, 3년 전부터 고혈압과 단백뇨로 로사르탄을, 1년 전부터 엠파글리플로진을 같은 용량으로 먹고 있다. 3개월 전 진료에서 혈청 칼륨은 4.8 mEq/L 였고, 단백뇨가 줄지 않아 그때 피네레논을 추가했다. 이후 다른 약은 바꾸지 않았고, 칼륨 보충제·진통소염제를 먹지 않았으며 식사도 바뀌지 않았다. 근력 저하",
+   "text": "Nephrology A Rising Potassium Three Months after a New Kidney-protective Pill in a Man in His Early Sixties with Diabetes and Protein in the Urine hyperkalemia diabetic-kidney-disease pharmacology KMLE 2026 / Claude 63세 남자가 정기 진료에서 혈청 칼륨이 높다는 말을 들었다. 12년 전 제2형 당뇨병을 진단받아 메트포르민을 먹고 있고, 3년 전부터 고혈압과 단백뇨로 로사르탄을, 1년 전부터 엠파글리플로진을 같은 용량으로 먹고 있다. 3개월 전 진료에서 혈청 칼륨은 4.8 mEq/L 였고, 단백뇨가 줄지 않아 그때 피네레논을 추가했다. 이후 다른 약은 바꾸지 않았고, 칼륨 보충제·진통소염제를 먹지 않았으며 식사도 바뀌지 않았다. 근력 저하·두근거림은 없다. 진찰에서 이상 소견은 없다. 심전도는 정상 동리듬이다. 다시 채혈한 검체에도 용혈은 없었다. 검사 결과는 자료와 같다. 이 환자에서 혈청 칼륨이 오른 기전으로 가장 적절한 것은? A. 집합관 무기질코르티코이드 수용체 차단 B. 근위세관 나트륨 포도당 공동수송체 차단 C. 젖산 증가에 따른 세포 밖 칼륨 이동 D. 채혈 검체의 용혈 E. 부신 알도스테론 분비 감소 칼륨이 4.8 에서 5.9 로 오른 시점은 피네레논을 추가한 뒤이고, 로사르탄·엠파글리플로진은 그 전부터 같은 용량이었다. 피네레논은 비스테로이드 무기질코르티코이드 수용체 길항제로 집합관 주세포의 수용체를 막아 ENaC·ROMK 를 줄이고 칼륨 배설을 낮춘다."
+  },
+  {
+   "id": "kmle-2026-2104",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Nephrology",
+   "subtopic": "Four Days of Falling Urine Output and Dull Pain in Both Flanks Two Years after Pelvic Radiation in a Woman in Her Late Sixties",
+   "tags": [
+    "acute-kidney-injury",
+    "obstructive-uropathy",
+    "imaging"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-07",
+   "path": "content/kmle/2026/kmle-2026-2104.md",
+   "snippet": "69세 여자가 4일 전부터 소변량이 줄어 왔다. 하루 소변이 종이컵 두 컵 정도라고 한다. 양쪽 옆구리가 묵직하게 아프고, 발열·배뇨통은 없다. 2년 전 자궁경부암으로 항암방사선치료를 받았고 이후 추적에서 재발 소견은 없었다. 6개월 전 건강검진에서 혈청 크레아티닌은 0.9 mg/dL 이었다. 진통소염제·조영제·새로운 약을 쓴 적이 없고, 구토·설사도 없었다. 진찰에서 피부 긴장도는 정상이고 양쪽 척추갈비각 압통이 있다. 하지",
+   "text": "Nephrology Four Days of Falling Urine Output and Dull Pain in Both Flanks Two Years after Pelvic Radiation in a Woman in Her Late Sixties acute-kidney-injury obstructive-uropathy imaging KMLE 2026 / Claude 69세 여자가 4일 전부터 소변량이 줄어 왔다. 하루 소변이 종이컵 두 컵 정도라고 한다. 양쪽 옆구리가 묵직하게 아프고, 발열·배뇨통은 없다. 2년 전 자궁경부암으로 항암방사선치료를 받았고 이후 추적에서 재발 소견은 없었다. 6개월 전 건강검진에서 혈청 크레아티닌은 0.9 mg/dL 이었다. 진통소염제·조영제·새로운 약을 쓴 적이 없고, 구토·설사도 없었다. 진찰에서 피부 긴장도는 정상이고 양쪽 척추갈비각 압통이 있다. 하지 부종은 없다. 아랫배는 부풀어 있지 않고, 도뇨관을 넣자 나온 소변은 40 mL 였다. 검사 결과는 자료와 같다. 다음으로 시행할 검사로 가장 적절한 것은? A. 신장 초음파 B. 복부 자기공명영상 C. 조영증강 복부 CT D. 신장 생검 E. 신장 핵의학 스캔 크레아티닌이 0.9 에서 4.2 로 오른 급성 신손상이다. 탈수·신독성 약이 없고 소변 침사가 깨끗하며, 골반 방사선 병력과 양쪽 척추갈비각 압통이 있어 양쪽 요관 폐색(신후성)을 먼저 확인해야 한다. 도뇨 잔뇨가 적어 방광 아래 폐색은 아니다. 수신증 확인의 1차 검사는 신장 초음파다."
+  },
+  {
+   "id": "kmle-2026-2103",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Gastroenterology",
+   "subtopic": "Six Months of Itching Worse at Night with Normal Bile Ducts on Ultrasound in a Woman in Her Early Fifties Taking Thyroid Hormone",
+   "tags": [
+    "cholestasis",
+    "liver",
+    "autoantibody"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-07",
+   "path": "content/kmle/2026/kmle-2026-2103.md",
+   "snippet": "52세 여자가 6개월 전부터 온몸이 가려워 왔다. 밤에 더 심하고 피부약을 발라도 나아지지 않는다. 쉽게 피곤하다. 술은 마시지 않고 최근 새로 먹은 약이나 건강보조식품은 없다. 복통·발열·체중 감소는 없고 설사나 혈변도 없다. 갑상샘기능저하증으로 레보티록신을 5년째 먹고 있다. 진찰에서 팔다리에 긁은 자국이 있고 공막 황달은 없다. 양쪽 눈꺼풀 안쪽에 노란 판이 있다. 간·비장은 만져지지 않는다. 복부 초음파에서 간 실질은 ",
+   "text": "Gastroenterology Six Months of Itching Worse at Night with Normal Bile Ducts on Ultrasound in a Woman in Her Early Fifties Taking Thyroid Hormone cholestasis liver autoantibody KMLE 2026 / Claude 52세 여자가 6개월 전부터 온몸이 가려워 왔다. 밤에 더 심하고 피부약을 발라도 나아지지 않는다. 쉽게 피곤하다. 술은 마시지 않고 최근 새로 먹은 약이나 건강보조식품은 없다. 복통·발열·체중 감소는 없고 설사나 혈변도 없다. 갑상샘기능저하증으로 레보티록신을 5년째 먹고 있다. 진찰에서 팔다리에 긁은 자국이 있고 공막 황달은 없다. 양쪽 눈꺼풀 안쪽에 노란 판이 있다. 간·비장은 만져지지 않는다. 복부 초음파에서 간 실질은 고르고 간내·간외 담관은 늘어나 있지 않으며 담석은 없다. 검사 결과는 자료와 같다. 가장 가능성이 높은 진단은? A. 원발경화담관염 B. 자가면역간염 C. 약물 유발 간손상 D. 원발담즙성 담관염 E. 총담관결석 ALP·GGT 가 아미노전이효소보다 훨씬 높은 담즙정체형이고 초음파에서 담관 확장이 없어 간내 담즙정체다. 중년 여성의 가려움 + 항미토콘드리아항체 양성 + IgM 상승은 원발담즙성 담관염이다."
+  },
+  {
+   "id": "kmle-2026-2102",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Pulmonology",
+   "subtopic": "Fainting and Breathlessness with a Low Blood Pressure That Does Not Rise after Fluids Three Weeks into a Leg Cast in a Woman in Her Mid-fifties",
+   "tags": [
+    "pulmonary-embolism",
+    "thrombolysis",
+    "shock"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-07",
+   "path": "content/kmle/2026/kmle-2026-2102.md",
+   "snippet": "54세 여자가 갑자기 숨이 차고 잠시 정신을 잃어 응급실에 왔다. 3주 전 계단에서 넘어져 왼쪽 발목이 부러져 수술 없이 반깁스를 하고 지냈으며, 집에서 거의 누워 지냈다. 1시간 전 화장실에서 일어서다 숨이 차며 쓰러졌고 곧 깨어났다. 가슴 통증은 약하고 기침·객혈은 없다. 고혈압·당뇨병은 없고, 출혈·뇌졸중·최근 수술 병력은 없으며 복용하는 약은 없다. 생리식염수 1 L 를 빠르게 주었으나 혈압이 오르지 않는다. 의식은 명",
+   "text": "Pulmonology Fainting and Breathlessness with a Low Blood Pressure That Does Not Rise after Fluids Three Weeks into a Leg Cast in a Woman in Her Mid-fifties pulmonary-embolism thrombolysis shock KMLE 2026 / Claude 54세 여자가 갑자기 숨이 차고 잠시 정신을 잃어 응급실에 왔다. 3주 전 계단에서 넘어져 왼쪽 발목이 부러져 수술 없이 반깁스를 하고 지냈으며, 집에서 거의 누워 지냈다. 1시간 전 화장실에서 일어서다 숨이 차며 쓰러졌고 곧 깨어났다. 가슴 통증은 약하고 기침·객혈은 없다. 고혈압·당뇨병은 없고, 출혈·뇌졸중·최근 수술 병력은 없으며 복용하는 약은 없다. 생리식염수 1 L 를 빠르게 주었으나 혈압이 오르지 않는다. 의식은 명료하고 목정맥이 확장되어 있으며 폐는 깨끗하다. 왼쪽 종아리가 오른쪽보다 굵다. 산소 마스크 10 L/분에서 산소포화도는 89 % 다. 심전도는 그림과 같다. 침상 심장초음파에서 우심실이 커지고 심실사이막이 좌심실 쪽으로 밀려 있다. 흉부 CT 혈관조영에서 양쪽 주폐동맥에 걸친 색전이 보인다. 헤파린 정맥 볼루스를 투여하였다. 다음 처치로 가장 적절한 것은? A. 하대정맥 필터 삽입 B. 알테플라제 정맥 투여 C. 리바록사반 경구 투여 D. 저분자량 헤파린 피하 주사 E. 수술적 색전제거술 양쪽 주폐동맥 색전과 우심실 확장이 있고 수액에도 수축기 혈압이 90 mmHg 미만이라 고위험(대량) 폐색전증이다. 출혈·뇌졸중·최근 수술 같은 금기가 없으므로 헤파린에 이어 전신 혈전용해(알테플라제)를 한다."
+  },
   {
    "id": "paper-2026-1027",
    "type": "paper",
