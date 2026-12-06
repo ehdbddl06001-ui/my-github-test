@@ -247,7 +247,7 @@
       classStyle: cloneDefaultClassStyles(), periBoost: true, posture: 'standing', lesionCenterLocal: null, periRadius: 95,
       tint: {}, xray: true, clipSusp: false, dim: false, dimPref: true, glow: new Map(), force: new Set(), stageForce: new Set(), visSig: '', hl: new Set(), riskHl: new Set(), lesionMode: false, vividLesion: true, lesionMuscleFade: false, lesionSpec: null, stageSpec: null, allStages: null, stageIndex: 0, spreadPulses: [], surgicalSpec: null, lesionSeverity: 1, lesionModelOn: true, surgicalOn: false, surgicalStep: 4, markers: [], markerEls: new Map(), ghost: false, iso: null, hidden: new Set(), hideStack: [], wheel: 'zoom', sel: null, hover: null, labels: true, clip: null, slice: { axis: null, t: 0.5, flip: false, keepLesion: true }, turntable: false, turntableSpeed: 0.42,
       blenderActive: false, blenderMixer: null, blenderDur: 9, blenderTime: 0, blenderPlaying: false, onBlenderTime: null, blenderEnv: null, blenderBox: null, blenderDir: [0.18, 0.14, 0.97],
-      dirty: true, autoFit: true, tween: null, raf: 0, disposed: false, labelEls: new Map()
+      dirty: true, idlePaused: false, lastPulseT: 0, lastHoverT: 0, vw: 0, vh: 0, autoFit: true, tween: null, raf: 0, disposed: false, labelEls: new Map()
     };
     var clipPlane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
     var slicePlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
@@ -274,6 +274,7 @@
     // ── 크기 ────────────────────────────────────────────────
     function resize() {
       var w = container.clientWidth || 300, h = container.clientHeight || 300;
+      S.vw = w; S.vh = h;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
@@ -528,6 +529,35 @@
     }
     var hlC = new THREE.Color(HL_COLOR), hlN = new THREE.Color('#ff3fd2'), WHITE = new THREE.Color('#ffffff');
     var lesionC = new THREE.Color(LESION_COLOR), lesionVividC = new THREE.Color('#ff4d2e'), riskC = new THREE.Color(RISK_COLOR);
+    var EM_HL = new THREE.Color(HL_EMISSIVE), EM_LESION = new THREE.Color(LESION_EMISSIVE), EM_LESION_VIVID = new THREE.Color('#b91c1c');
+    var EM_RISK = new THREE.Color(RISK_EMISSIVE), EM_SEL = new THREE.Color(SEL_EMISSIVE), EM_HOVER = new THREE.Color(HOVER_EMISSIVE), EM_ZERO = new THREE.Color(0, 0, 0);
+    function applyRestEmissive(m) {
+      if (!m || S.hl.has(m) || S.riskHl.has(m)) return;
+      if (m === S.sel) m.material.emissive.copy(EM_SEL);
+      else if (m === S.hover) m.material.emissive.copy(EM_HOVER);
+      else m.material.emissive.copy(EM_ZERO);
+    }
+    function updateHighlightPulse(t) {
+      var pulse = 0.35 + 0.25 * Math.sin(t * 4);
+      var procHost = !!(S.lesionMode && S.lesionModelOn && S.lesionSpec);
+      var emLes = S.vividLesion ? EM_LESION_VIVID : EM_LESION;
+      S.hl.forEach(function (m) {
+        if (procHost) {
+          m.material.emissive.copy(emLes).multiplyScalar((S.vividLesion ? 0.28 : 0.18) * pulse);
+        } else {
+          m.material.emissive.copy(S.lesionMode ? emLes : EM_HL).multiplyScalar(pulse);
+          var gm = S.glow.get(m);
+          if (gm) gm.material.opacity = 0.32 + 0.3 * (0.5 + 0.5 * Math.sin(t * 4));
+        }
+      });
+      var rScalar = pulse * 0.85;
+      var rOp = 0.28 + 0.26 * (0.5 + 0.5 * Math.sin(t * 4 + 1.4));
+      S.riskHl.forEach(function (m) {
+        m.material.emissive.copy(EM_RISK).multiplyScalar(rScalar);
+        var rgm = S.glow.get(m);
+        if (rgm) rgm.material.opacity = rOp;
+      });
+    }
     // 찾은 구조물 위에 한 겹 더 그리는 빛 — 옅게 한 구조물(투명)보다 나중에, 찾은 구조물의 앞면에만(같은 깊이) 그려져 덮인 층을 뚫고 또렷이 보임
     function glowOf(m, colorHex) {
       var c = colorHex || (m.userData.part.cls === 'nerve' ? GLOW_N : GLOW_C);
@@ -1027,12 +1057,24 @@
       if (e.pointerType !== 'mouse' || down) return;
       hoverReq = { x: e.clientX, y: e.clientY };
     }
-    function onLeave() { hoverReq = null; if (S.hover) { S.hover = null; refresh(); } tip.style.display = 'none'; cv.style.cursor = ''; }
-    function doHover() {
+    function onLeave() {
+      hoverReq = null;
+      if (S.hover) { var prev = S.hover; S.hover = null; applyRestEmissive(prev); S.dirty = true; }
+      tip.style.display = 'none'; cv.style.cursor = '';
+    }
+    function doHover(nowT) {
       if (!hoverReq) return;
+      if (nowT - S.lastHoverT < 45) return;
+      S.lastHoverT = nowT;
       var q = hoverReq; hoverReq = null;
       var m = pickAt(q.x, q.y);
-      if (m !== S.hover) { S.hover = m; refresh(); }
+      if (m !== S.hover) {
+        var prev = S.hover;
+        S.hover = m;
+        applyRestEmissive(prev);
+        applyRestEmissive(m);
+        S.dirty = true;
+      }
       cv.style.cursor = m ? 'pointer' : '';
       if (m && hoverTip) {
         var p = m.userData.part, rc = container.getBoundingClientRect();
@@ -3013,7 +3055,7 @@
     }
     var v3 = new THREE.Vector3();
     function placeLabels() {
-      var w = cv.clientWidth, h = cv.clientHeight;
+      var w = S.vw || cv.clientWidth, h = S.vh || cv.clientHeight;
       root.updateMatrixWorld(true);
       S.labelEls.forEach(function (el, m) {
         if (S.blenderActive || !S.labels || !m.visible) { el.style.display = 'none'; return; }
@@ -3189,9 +3231,10 @@
       if (S.disposed) return;
       S.raf = requestAnimationFrame(loop);
       var nowT = performance.now();
+      if (document.hidden) { lastFrameT = nowT; return; }
       var dt = Math.min(0.05, Math.max(0.001, (nowT - lastFrameT) / 1000));
       lastFrameT = nowT;
-      doHover();
+      doHover(nowT);
       if (S.tween) {
         var k = Math.min(1, (nowT - S.tween.t0) / S.tween.dur);
         var e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
@@ -3214,25 +3257,28 @@
         applyBlenderTimeNorm(nextBT);
         if (S.onBlenderTime) { try { S.onBlenderTime(nextBT); } catch (err) {} }
       }
-      if (!S.blenderActive && (S.hl.size || S.riskHl.size)) refresh();
-      if (!S.blenderActive && S.spreadPulses.length) {
-        var ptS = nowT / 1000;
-        for (var pi = 0; pi < S.spreadPulses.length; pi++) {
-          var spP = S.spreadPulses[pi];
-          var uP = (ptS * spP.speed + spP.offset) % 1;
-          spP.curve.getPointAt(uP, _pulsePt);
-          spP.mesh.position.copy(_pulsePt);
-          spP.mesh.scale.setScalar(0.72 + 0.42 * Math.sin(uP * Math.PI));
+      var hasPulse = (!S.blenderActive && (S.hl.size || S.riskHl.size || S.spreadPulses.length)) || S.markers.length > 0;
+      var interactive = S.dirty;
+      if (!S.idlePaused && hasPulse && (interactive || nowT - S.lastPulseT >= 75)) {
+        S.lastPulseT = nowT;
+        var t = nowT / 1000;
+        if (!S.blenderActive && (S.hl.size || S.riskHl.size)) updateHighlightPulse(t);
+        if (!S.blenderActive && S.spreadPulses.length) {
+          for (var pi = 0; pi < S.spreadPulses.length; pi++) {
+            var spP = S.spreadPulses[pi];
+            var uP = (t * spP.speed + spP.offset) % 1;
+            spP.curve.getPointAt(uP, _pulsePt);
+            spP.mesh.position.copy(_pulsePt);
+            spP.mesh.scale.setScalar(0.72 + 0.42 * Math.sin(uP * Math.PI));
+          }
         }
-        S.dirty = true;
-      }
-      if (S.markers.length) {
-        var t = performance.now() / 1000;
-        var s = 1 + 0.14 * Math.sin(t * 4);
-        S.markers.forEach(function (entry) {
-          entry.ring.scale.set(s, s, s);
-          entry.ring.lookAt(camera.position);
-        });
+        if (S.markers.length) {
+          var s = 1 + 0.14 * Math.sin(t * 4);
+          S.markers.forEach(function (entry) {
+            entry.ring.scale.set(s, s, s);
+            entry.ring.lookAt(camera.position);
+          });
+        }
         S.dirty = true;
       }
       if (S.dirty) {
@@ -3620,6 +3666,7 @@
         if (THREE.TOUCH) controls.touches = { ONE: pan ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
       },
       setLabelsVisible: function (on) { S.labels = !!on; S.dirty = true; },
+      setIdlePaused: function (on) { S.idlePaused = !!on; if (!S.idlePaused) S.dirty = true; },
       setClipping: function (c) {
         S.clipSusp = false;
         if (c === true) S.clip = (S.data && S.data.clip) || { axis: 'x', value: 0, keep: 'neg' };
