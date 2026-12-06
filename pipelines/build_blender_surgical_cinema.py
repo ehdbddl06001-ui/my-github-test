@@ -101,6 +101,9 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--samples", type=int, default=0)
     ap.add_argument("--no-encode", action="store_true")
     ap.add_argument("--tracks-only", action="store_true")
+    ap.add_argument("--encode-only", action="store_true")
+    ap.add_argument("--fps", type=int, default=0)
+    ap.add_argument("--frames", type=int, default=0)
     return ap.parse_args(argv)
 
 
@@ -2566,9 +2569,71 @@ def find_ffmpeg() -> str:
     raise RuntimeError("ffmpeg not found on PATH or WinGet Links")
 
 
+CASE_SLUGS = {
+    "supracondylar": "supracondylar-crpp",
+    "supracondylar_open": "supracondylar-orif-open",
+    "femoral_neck": "femoral-neck-hemiarthroplasty",
+    "lumbar_disc": "lumbar-microdiscectomy",
+}
+
+
+def encode_case_media(
+    name: str,
+    case_frames: Path,
+    mp4_path: Path,
+    poster_path: Path,
+    encode_mp4: bool = True,
+) -> None:
+    ff = find_ffmpeg()
+    p_fr = _kf(POSTER_AUTH_FRAME.get(name, 100))
+    poster_src = case_frames / f"frame_{p_fr:04d}.jpg"
+    if not poster_src.exists():
+        poster_src = case_frames / f"frame_{FRAME_END:04d}.jpg"
+    if poster_src.exists():
+        subprocess.run([ff, "-y", "-i", str(poster_src), str(poster_path)], check=True)
+        print(f"[cinema] poster saved (@ frame {p_fr}, u={(p_fr - 1) / (FRAME_END - 1):.4f}): {poster_path}")
+
+    if encode_mp4:
+        gop = max(1, FPS // 2)
+        cmd = [
+            ff, "-y",
+            "-framerate", str(FPS),
+            "-i", str(case_frames / "frame_%04d.jpg"),
+            "-c:v", "libx264",
+            "-profile:v", "high",
+            "-level", "4.1",
+            "-pix_fmt", "yuv420p",
+            "-g", str(gop),
+            "-keyint_min", str(gop),
+            "-sc_threshold", "0",
+            "-bf", "2",
+            "-tune", "fastdecode",
+            "-crf", "17",
+            "-preset", "slow",
+            "-movflags", "+faststart",
+            str(mp4_path),
+        ]
+        subprocess.run(cmd, check=True)
+        sz = mp4_path.stat().st_size
+        print(f"[cinema] encoded MP4 ({FPS}fps, g={gop}): {mp4_path} ({sz / 1024:.1f} KB)")
+
+
 def run_case(name: str, builder, args: argparse.Namespace) -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     args.frames_dir.mkdir(parents=True, exist_ok=True)
+    if args.encode_only:
+        slug = CASE_SLUGS[name]
+        case_frames = args.frames_dir / name
+        if not (case_frames / "frame_0001.jpg").exists():
+            raise FileNotFoundError(f"missing rendered frames under {case_frames}")
+        encode_case_media(
+            name,
+            case_frames,
+            OUT_DIR / f"{slug}.mp4",
+            OUT_DIR / f"{slug}-poster.png",
+            encode_mp4=not args.no_encode,
+        )
+        return
     mp4_path, poster_path, track_specs = builder({})
     scene = bpy.context.scene
     if args.tracks_only:
@@ -2603,32 +2668,7 @@ def run_case(name: str, builder, args: argparse.Namespace) -> None:
     print(f"[cinema] rendering {name}: {FRAME_END} frames @ {RES_X}x{RES_Y}...")
     bpy.ops.render.render(animation=True)
 
-    ff = find_ffmpeg()
-    p_fr = _kf(POSTER_AUTH_FRAME.get(name, 100))
-    poster_src = case_frames / f"frame_{p_fr:04d}.jpg"
-    if not poster_src.exists():
-        poster_src = case_frames / f"frame_{FRAME_END:04d}.jpg"
-    if poster_src.exists():
-        subprocess.run([ff, "-y", "-i", str(poster_src), str(poster_path)], check=True)
-        print(f"[cinema] poster saved (@ frame {p_fr}, u={(p_fr - 1) / (FRAME_END - 1):.4f}): {poster_path}")
-
-    if not args.no_encode:
-        cmd = [
-            ff, "-y",
-            "-framerate", str(FPS),
-            "-i", str(case_frames / "frame_%04d.jpg"),
-            "-c:v", "libx264",
-            "-profile:v", "high",
-            "-level", "4.1",
-            "-pix_fmt", "yuv420p",
-            "-crf", "18",
-            "-preset", "slow",
-            "-movflags", "+faststart",
-            str(mp4_path),
-        ]
-        subprocess.run(cmd, check=True)
-        sz = mp4_path.stat().st_size
-        print(f"[cinema] encoded MP4: {mp4_path} ({sz / 1024:.1f} KB)")
+    encode_case_media(name, case_frames, mp4_path, poster_path, encode_mp4=not args.no_encode)
 
 
 CASES = {
@@ -2640,7 +2680,7 @@ CASES = {
 
 
 def main() -> None:
-    global RES_X, RES_Y, SAMPLES
+    global RES_X, RES_Y, SAMPLES, FPS, FRAME_END, TRACK_FRAMES
     args = parse_args()
     if args.res_x > 0:
         RES_X = args.res_x
@@ -2648,6 +2688,12 @@ def main() -> None:
         RES_Y = args.res_y
     if args.samples > 0:
         SAMPLES = args.samples
+    if args.fps > 0:
+        FPS = args.fps
+    if args.frames > 0:
+        FRAME_END = args.frames
+    if args.fps > 0 or args.frames > 0:
+        TRACK_FRAMES = [max(1, min(FRAME_END, round(1 + i * (FRAME_END - 1) / 9))) for i in range(10)]
     targets = list(CASES.keys()) if args.case == "all" else [args.case]
     for name in targets:
         run_case(name, CASES[name], args)

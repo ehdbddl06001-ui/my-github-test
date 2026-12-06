@@ -8,7 +8,7 @@
   const SCENES = A.scenes || [], LAYERS = A.layers || [];
   const LESIONS = LDATA.lesions || [];
   const CAT_LABELS = LDATA.categories || { fracture: '골절', dislocation: '탈구 · 아탈구', vascular: '혈관', lesion: '장기 · 종괴' };
-  const BASE = 'assets/atlas3d/', VER = '?v=68&b=' + (A.built || '0');
+  const BASE = 'assets/atlas3d/', VER = '?v=69&b=' + (A.built || '0');
   const PROGRESS_KEY = 'medkos_atlas3d_progress';
   const POSTURE_LABEL = { standing: '기립', supine: '앙와위(Supine)', lateral: '측와위(Lateral)', prone: '복와위(Prone)' };
   const CLS_DEFAULT_STYLE = {
@@ -167,6 +167,8 @@
   let postureMode = 'standing';
   let periBoost = store.get('periBoost', true);
   let classStyles = cloneClassStyles(store.get('clsStyles', null));
+  const VIDEO_SPEEDS = [0.33, 0.5, 0.75, 1.0];
+  let videoSpeed = (() => { const s = Number(store.get('vspeed', 0.33)); return VIDEO_SPEEDS.includes(s) ? s : 0.33; })();
   let videoLabelsOn = store.get('vlabels', true), videoRafId = 0, theaterRafId = 0, theaterEl = null;
   let sliceOpen = false, sliceState = { axis: null, t: 50, flip: false, keepLesion: true };
   let lesionProg = (() => { try { const v = localStorage.getItem(PROGRESS_KEY); return v ? (JSON.parse(v) || {}) : {}; } catch (e) { return {}; } })();
@@ -1009,22 +1011,53 @@
       btn.textContent = active ? '✕ 전체화면 닫기' : '⛶ 전체화면';
     });
   }
+  function videoSpeedBarHtml(dur) {
+    const d = Math.max(0.5, Number(dur) || 6.0);
+    return `<span class="lp-vspeed" role="group" aria-label="재생 속도">${VIDEO_SPEEDS.map(r => {
+      const sec = Math.round(d / r);
+      const lbl = r === 0.33 ? `0.33× (${sec}초)` : `${r}×`;
+      return `<button type="button" class="btn sm" data-lvspeed="${r}" aria-pressed="${videoSpeed === r}" title="${r}배속 (약 ${sec}초)">${lbl}</button>`;
+    }).join('')}</span>`;
+  }
+  function applyVideoSpeed(rate) {
+    const r = VIDEO_SPEEDS.includes(Number(rate)) ? Number(rate) : 0.33;
+    videoSpeed = r;
+    store.set('vspeed', r);
+    $$('.lp-bvid').forEach(v => { v.defaultPlaybackRate = r; v.playbackRate = r; });
+    $$('[data-lvspeed]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.lvspeed) === r)));
+  }
+  function syncViewerVideoPause() {
+    if (!viewer || !viewer.setIdlePaused) return;
+    const anyPlaying = [...document.querySelectorAll('.lp-bvid')].some(v => !v.paused && !v.ended);
+    viewer.setIdlePaused(anyPlaying);
+  }
   function renderVideoOverlay(wrapEl, videoEl, anns, dur, isTheater, posterT) {
     if (!wrapEl || !videoEl) return;
     const svg = wrapEl.querySelector('.lp-vsvg'), lblBox = wrapEl.querySelector('.lp-vlabels');
     if (!svg || !lblBox) return;
     if (!videoLabelsOn || !Array.isArray(anns) || !anns.length) {
-      svg.innerHTML = ''; lblBox.innerHTML = ''; return;
+      svg.innerHTML = ''; lblBox.innerHTML = ''; wrapEl._vov = null; return;
     }
-    const wRect = wrapEl.getBoundingClientRect();
     const curFs = fsElement();
     const inFs = !!(curFs && (curFs === wrapEl || curFs.contains(wrapEl)));
-    const isWide = !!(isTheater || inFs || wRect.width >= 640);
+    let cache = wrapEl._vov;
+    let wRect = null, w, h, wLeft, wTop, isWide;
+    if (!cache || !cache.canReuseRect || cache.inFs !== inFs) {
+      wRect = wrapEl.getBoundingClientRect();
+      isWide = !!(isTheater || inFs || wRect.width >= 640);
+      w = Math.max(100, Math.round(wRect.width) || (isWide ? 1152 : 460));
+      h = Math.max(60, Math.round(wRect.height) || Math.round(w * 9 / 16));
+      wLeft = wRect.left; wTop = wRect.top;
+    } else {
+      w = cache.w; h = cache.h; wLeft = cache.wLeft; wTop = cache.wTop; isWide = cache.isWide;
+    }
     const d = Math.max(0.1, Number(videoEl.duration) || Number(dur) || 5.0);
     const isIdlePoster = videoEl.dataset.vStarted !== '1' && videoEl.paused && (Number(videoEl.currentTime) || 0) < 0.05 && posterT != null;
     const u = isIdlePoster
       ? Math.max(0, Math.min(1, Number(posterT)))
       : Math.max(0, Math.min(1, (Number(videoEl.currentTime) || 0) / d));
+    const scope = wrapEl.closest('.lp-media, .vt-card');
+    const curHl = (scope && scope.dataset.annHl) || '';
     const items = [];
     anns.forEach(a => {
       const app = Array.isArray(a.appear) ? a.appear : [0, 1];
@@ -1033,6 +1066,10 @@
       if (!pt) return;
       items.push({ a, x: pt[0], y: pt[1], ly: pt[1], side: pt[0] < 50 ? 'left' : 'right' });
     });
+    const key = (isWide ? 'W' : 'N') + '|' + items.map(it => `${it.a.id}:${it.side}`).join(',');
+    if (cache && cache.canReuseRect && cache.inFs === inFs && cache.w === w && cache.h === h && cache.key === key && cache.hl === curHl && Math.abs(u - cache.lastU) < 0.0015) {
+      return;
+    }
     const topMin = 7, bottomMax = isWide ? 86 : 76, baseGap = isWide ? 7.2 : 11.0;
     ['left', 'right'].forEach(side => {
       const col = items.filter(it => it.side === side).sort((a, b) => a.y - b.y);
@@ -1052,56 +1089,139 @@
         it.ly = Math.max(floorY, Math.min(bottomMax, it.ly));
       });
     });
-    lblBox.innerHTML = items.map(it => {
-      const colHex = VANN_COLORS[it.a.cls] || '#94a3b8';
-      const abbr = annAbbr(it.a), short = annShort(it.a), full = annFullTitle(it.a);
-      const inner = isWide
-        ? `<i class="lp-vdot" style="background:${colHex}"></i>${it.a.risk ? '<span class="lp-vrisk">⚠</span>' : ''}<span class="lp-vpill-code">${esc(abbr)}</span><span class="lp-vpill-en">${esc(short)}</span>`
-        : `<i class="lp-vdot" style="background:${colHex}"></i>${it.a.risk ? '<span class="lp-vrisk">⚠</span>' : ''}<span class="lp-vpill-code">${esc(abbr)}</span>`;
-      return `<button type="button" class="lp-vpill ${it.side} cls-${esc(it.a.cls || 'other')}${it.a.risk ? ' is-risk' : ''}" data-lvpart="${esc(it.a.part || '')}" data-ann-id="${esc(it.a.id || '')}" style="top:${it.ly.toFixed(1)}%" title="${esc(full)}${it.a.part ? ' — 누르면 왼쪽 3D 모델에서 강조' : ''}">${inner}</button>`;
-    }).join('');
-    const w = Math.max(100, Math.round(wRect.width) || (isWide ? 1152 : 460));
-    const h = Math.max(60, Math.round(wRect.height) || Math.round(w * 9 / 16));
-    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    const pills = [...lblBox.querySelectorAll('.lp-vpill')];
-    const rDot = isWide ? 3.2 : 2.4;
-    svg.innerHTML = items.map((it, i) => {
-      const colHex = VANN_COLORS[it.a.cls] || '#94a3b8';
-      const tx = (it.x / 100) * w, ty = (it.y / 100) * h;
-      let ex = it.side === 'left' ? w * 0.14 : w * 0.86, ey = (it.ly / 100) * h;
-      if (pills[i] && wRect.width > 20 && wRect.height > 20) {
-        const pr = pills[i].getBoundingClientRect();
-        ex = (it.side === 'left' ? pr.right : pr.left) - wRect.left;
-        ey = (pr.top + pr.height * 0.5) - wRect.top;
+    const needRebuild = !cache || !cache.canReuseRect || cache.key !== key || cache.w !== w || cache.h !== h || cache.inFs !== inFs;
+    if (needRebuild) {
+      if (!wRect) {
+        wRect = wrapEl.getBoundingClientRect();
+        wLeft = wRect.left; wTop = wRect.top;
+        isWide = !!(isTheater || inFs || wRect.width >= 640);
+        w = Math.max(100, Math.round(wRect.width) || (isWide ? 1152 : 460));
+        h = Math.max(60, Math.round(wRect.height) || Math.round(w * 9 / 16));
       }
+      lblBox.innerHTML = items.map(it => {
+        const colHex = VANN_COLORS[it.a.cls] || '#94a3b8';
+        const abbr = annAbbr(it.a), short = annShort(it.a), full = annFullTitle(it.a);
+        const inner = isWide
+          ? `<i class="lp-vdot" style="background:${colHex}"></i>${it.a.risk ? '<span class="lp-vrisk">⚠</span>' : ''}<span class="lp-vpill-code">${esc(abbr)}</span><span class="lp-vpill-en">${esc(short)}</span>`
+          : `<i class="lp-vdot" style="background:${colHex}"></i>${it.a.risk ? '<span class="lp-vrisk">⚠</span>' : ''}<span class="lp-vpill-code">${esc(abbr)}</span>`;
+        return `<button type="button" class="lp-vpill ${it.side} cls-${esc(it.a.cls || 'other')}${it.a.risk ? ' is-risk' : ''}" data-lvpart="${esc(it.a.part || '')}" data-ann-id="${esc(it.a.id || '')}" style="top:${it.ly.toFixed(1)}%" title="${esc(full)}${it.a.part ? ' — 누르면 왼쪽 3D 모델에서 강조' : ''}">${inner}</button>`;
+      }).join('');
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      const pills = [...lblBox.querySelectorAll('.lp-vpill')];
+      const canMeasure = !!(wRect && wRect.width > 20 && wRect.height > 20);
+      const pillMeta = items.map((it, i) => {
+        if (pills[i] && canMeasure) {
+          const pr = pills[i].getBoundingClientRect();
+          const ex = (it.side === 'left' ? pr.right : pr.left) - wLeft;
+          const ey = (pr.top + pr.height * 0.5) - wTop;
+          return { ex, dyOff: ey - (it.ly / 100) * h };
+        }
+        return { ex: it.side === 'left' ? w * 0.14 : w * 0.86, dyOff: 0 };
+      });
+      const rDot = isWide ? 3.2 : 2.4;
+      svg.innerHTML = items.map((it, i) => {
+        const colHex = VANN_COLORS[it.a.cls] || '#94a3b8';
+        const tx = (it.x / 100) * w, ty = (it.y / 100) * h;
+        const ex = pillMeta[i].ex, ey = (it.ly / 100) * h + pillMeta[i].dyOff;
+        const pts = (it.side === 'left' && tx - ex > 12)
+          ? `${ex.toFixed(1)},${ey.toFixed(1)} ${(ex + 6).toFixed(1)},${ey.toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)}`
+          : ((it.side === 'right' && ex - tx > 12)
+            ? `${ex.toFixed(1)},${ey.toFixed(1)} ${(ex - 6).toFixed(1)},${ey.toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)}`
+            : `${ex.toFixed(1)},${ey.toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)}`);
+        return `<g class="vann-g" data-ann-id="${esc(it.a.id || '')}"><polyline class="vann-halo" points="${pts}" /><polyline class="vann-line" points="${pts}" stroke="${colHex}" /><circle class="dot" cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${rDot}" fill="${colHex}" /></g>`;
+      }).join('');
+      const gs = [...svg.querySelectorAll('g.vann-g')];
+      const nodes = gs.map(g => ({
+        halo: g.querySelector('.vann-halo'),
+        line: g.querySelector('.vann-line'),
+        dot: g.querySelector('.dot'),
+      }));
+      wrapEl._vov = {
+        w, h, wLeft, wTop, isWide, inFs, key, lastU: u, hl: curHl,
+        canReuseRect: canMeasure, pills, pillMeta, nodes,
+        topStrs: items.map(it => it.ly.toFixed(1) + '%'),
+      };
+      if (scope && curHl) applyVideoAnnHighlight(scope, curHl);
+      return;
+    }
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      const topStr = it.ly.toFixed(1) + '%';
+      if (topStr !== cache.topStrs[i]) {
+        cache.pills[i].style.top = topStr;
+        cache.topStrs[i] = topStr;
+      }
+      const tx = (it.x / 100) * w, ty = (it.y / 100) * h;
+      const ex = cache.pillMeta[i].ex, ey = (it.ly / 100) * h + cache.pillMeta[i].dyOff;
       const pts = (it.side === 'left' && tx - ex > 12)
         ? `${ex.toFixed(1)},${ey.toFixed(1)} ${(ex + 6).toFixed(1)},${ey.toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)}`
         : ((it.side === 'right' && ex - tx > 12)
           ? `${ex.toFixed(1)},${ey.toFixed(1)} ${(ex - 6).toFixed(1)},${ey.toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)}`
           : `${ex.toFixed(1)},${ey.toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)}`);
-      return `<g class="vann-g" data-ann-id="${esc(it.a.id || '')}"><polyline class="vann-halo" points="${pts}" /><polyline class="vann-line" points="${pts}" stroke="${colHex}" /><circle class="dot" cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${rDot}" fill="${colHex}" /></g>`;
-    }).join('');
-    const scope = wrapEl.closest('.lp-media, .vt-card');
-    if (scope && scope.dataset.annHl) applyVideoAnnHighlight(scope, scope.dataset.annHl);
+      const nd = cache.nodes[i];
+      if (nd) {
+        if (nd.halo) nd.halo.setAttribute('points', pts);
+        if (nd.line) nd.line.setAttribute('points', pts);
+        if (nd.dot) {
+          nd.dot.setAttribute('cx', tx.toFixed(1));
+          nd.dot.setAttribute('cy', ty.toFixed(1));
+        }
+      }
+    }
+    cache.lastU = u;
+    cache.hl = curHl;
   }
   function bindVideoOverlay(wrapEl, videoEl, anns, dur, isTheater, posterT) {
     if (!wrapEl || !videoEl) return;
     const draw = () => renderVideoOverlay(wrapEl, videoEl, anns, dur, isTheater, posterT);
-    const stopRaf = () => {
+    const hasRvfc = typeof videoEl.requestVideoFrameCallback === 'function';
+    let rvfcId = 0;
+    const stopLoop = () => {
       const rid = isTheater ? theaterRafId : videoRafId;
       if (rid) cancelAnimationFrame(rid);
       if (isTheater) theaterRafId = 0; else videoRafId = 0;
+      if (rvfcId && videoEl.cancelVideoFrameCallback) {
+        try { videoEl.cancelVideoFrameCallback(rvfcId); } catch (e) {}
+      }
+      rvfcId = 0;
     };
-    const tick = () => {
-      if (!document.body.contains(videoEl) || videoEl.paused || videoEl.ended) { stopRaf(); return; }
+    const tickRaf = () => {
+      if (!document.body.contains(videoEl) || videoEl.paused || videoEl.ended) { stopLoop(); return; }
       draw();
-      const id = requestAnimationFrame(tick);
+      const id = requestAnimationFrame(tickRaf);
       if (isTheater) theaterRafId = id; else videoRafId = id;
     };
-    ['loadedmetadata', 'timeupdate'].forEach(ev => videoEl.addEventListener(ev, draw));
-    videoEl.addEventListener('seeked', () => { videoEl.dataset.vStarted = '1'; draw(); });
-    videoEl.addEventListener('play', () => { videoEl.dataset.vStarted = '1'; stopRaf(); tick(); });
-    ['pause', 'ended'].forEach(ev => videoEl.addEventListener(ev, () => { stopRaf(); draw(); }));
+    const tickRvfc = () => {
+      rvfcId = 0;
+      if (!document.body.contains(videoEl) || videoEl.paused || videoEl.ended) { stopLoop(); return; }
+      draw();
+      rvfcId = videoEl.requestVideoFrameCallback(tickRvfc);
+    };
+    const startLoop = () => {
+      stopLoop();
+      if (hasRvfc) rvfcId = videoEl.requestVideoFrameCallback(tickRvfc);
+      else tickRaf();
+    };
+    videoEl.defaultPlaybackRate = videoSpeed;
+    videoEl.playbackRate = videoSpeed;
+    ['loadedmetadata', 'seeked'].forEach(ev => videoEl.addEventListener(ev, () => {
+      if (ev === 'loadedmetadata') { videoEl.defaultPlaybackRate = videoSpeed; videoEl.playbackRate = videoSpeed; }
+      if (ev === 'seeked') videoEl.dataset.vStarted = '1';
+      draw();
+    }));
+    videoEl.addEventListener('play', () => {
+      videoEl.defaultPlaybackRate = videoSpeed;
+      videoEl.playbackRate = videoSpeed;
+      videoEl.dataset.vStarted = '1';
+      syncViewerVideoPause();
+      draw();
+      startLoop();
+    });
+    ['pause', 'ended'].forEach(ev => videoEl.addEventListener(ev, () => {
+      stopLoop();
+      syncViewerVideoPause();
+      draw();
+    }));
     videoEl.addEventListener('dblclick', ev => {
       ev.preventDefault();
       toggleVideoFullscreen(wrapEl.closest('.vt-card, .lp-media') || wrapEl);
@@ -1109,6 +1229,7 @@
     if (typeof ResizeObserver !== 'undefined') {
       const ro = new ResizeObserver(() => {
         if (!document.body.contains(wrapEl)) { ro.disconnect(); return; }
+        wrapEl._vov = null;
         draw();
       });
       ro.observe(wrapEl);
@@ -1131,6 +1252,7 @@
       theaterEl = null;
       document.body.classList.remove('noscroll');
     }
+    syncViewerVideoPause();
   }
   function openVideoTheater(l) {
     const bViews = getBlenderViews(l);
@@ -1161,6 +1283,7 @@
       <div class="vt-head">
         <span><span class="lp-mod">BLENDER CYCLES</span> <b>${esc(b.label || '수술 시술 영상')}</b>${b.posture_label ? ` <span class="lp-vposture">${esc(b.posture_label)}</span>` : ''}</span>
         <span class="btnrow">
+          ${videoSpeedBarHtml(dur)}
           ${anns.length ? `<button type="button" class="btn sm" data-lvlabels="1" aria-pressed="${videoLabelsOn}">🏷 해부 라벨</button>` : ''}
           <button type="button" class="btn sm" data-lvfs="1" aria-pressed="false" title="라벨 유지 전체화면">⛶ 전체화면</button>
           <button type="button" class="btn sm" id="vt-close">✕ 닫기</button>
@@ -1212,6 +1335,8 @@
         if (pw && pvEl) renderVideoOverlay(pw, pvEl, anns, dur, false, b.poster_t);
         return;
       }
+      const spB = ev.target.closest('[data-lvspeed]');
+      if (spB) { applyVideoSpeed(Number(spB.dataset.lvspeed)); return; }
       const stB = ev.target.closest('[data-lvideo-t]');
       if (stB) { vtVid.dataset.vStarted = '1'; vtVid.currentTime = Number(stB.dataset.lvideoT) || 0; renderVideoOverlay(vtWrap, vtVid, anns, dur, true, b.poster_t); vtVid.play().catch(() => {}); return; }
       const pB = ev.target.closest('[data-lvpart]');
@@ -1285,6 +1410,7 @@
     try { history.replaceState(null, '', '#lesion=' + encodeURIComponent(l.id)); } catch (e) { /* 무시 */ }
     renderLesion3DBar(l);
     renderLesionPanel(l);
+    syncViewerVideoPause();
     const apply = () => {
       if (viewer && viewer.setPosture && viewer.getPosture && viewer.getPosture() !== 'standing') viewer.setPosture('standing', false);
       applyLesion3D(l, true);
@@ -1330,6 +1456,7 @@
         <div class="lp-mhead">
           <span><span class="lp-mod">BLENDER CYCLES</span> <b>${esc(b.label || '수술 시술 영상')}</b>${b.posture_label ? ` <span class="lp-vposture">${esc(b.posture_label)}</span>` : ''}</span>
           <span class="btnrow">
+            ${videoSpeedBarHtml(dur)}
             ${anns.length ? `<button type="button" class="btn sm" data-lvlabels="1" aria-pressed="${videoLabelsOn}" title="주변 근육·신경·혈관 추적 라벨 켜고 끄기">🏷 해부 라벨</button>` : ''}
             <button type="button" class="btn sm" data-lvfs="1" aria-pressed="false" title="라벨 유지 전체화면">⛶ 전체화면</button>
             <button type="button" class="btn sm" data-lvtheater="1" title="크게 보기 (Cinema Modal)">🔍 크게 보기</button>
@@ -1524,6 +1651,8 @@
       if (pw && pv && bv) renderVideoOverlay(pw, pv, bv.annotations || [], bv.duration || 5.0, false, bv.poster_t);
       return;
     }
+    const spB = e.target.closest('[data-lvspeed]');
+    if (spB) { applyVideoSpeed(Number(spB.dataset.lvspeed)); return; }
     if (e.target.closest('[data-lvfs]')) {
       toggleVideoFullscreen(e.target.closest('.lp-media') || $('#lp-vwrap'));
       return;
@@ -2158,10 +2287,10 @@
     const l = lesionById.get(lesionId), bv = l && activeBlenderView(l);
     if (bv) {
       const pw = $('#lp-vwrap'), pv = $('#lp-bvid');
-      if (pw && pv) renderVideoOverlay(pw, pv, bv.annotations || [], bv.duration || 5.0, false, bv.poster_t);
+      if (pw && pv) { pw._vov = null; renderVideoOverlay(pw, pv, bv.annotations || [], bv.duration || 5.0, false, bv.poster_t); }
       if (theaterEl) {
         const vw = $('#vt-vwrap', theaterEl), vv = $('#vt-vid', theaterEl);
-        if (vw && vv) renderVideoOverlay(vw, vv, bv.annotations || [], bv.duration || 5.0, true, bv.poster_t);
+        if (vw && vv) { vw._vov = null; renderVideoOverlay(vw, vv, bv.annotations || [], bv.duration || 5.0, true, bv.poster_t); }
       }
     }
   });
@@ -2172,10 +2301,10 @@
     const anns = bv.annotations || [], dur = bv.duration || 5.0;
     requestAnimationFrame(() => {
       const pw = $('#lp-vwrap'), pv = $('#lp-bvid');
-      if (pw && pv) renderVideoOverlay(pw, pv, anns, dur, false, bv.poster_t);
+      if (pw && pv) { pw._vov = null; renderVideoOverlay(pw, pv, anns, dur, false, bv.poster_t); }
       if (theaterEl) {
         const vw = $('#vt-vwrap', theaterEl), vv = $('#vt-vid', theaterEl);
-        if (vw && vv) renderVideoOverlay(vw, vv, anns, dur, true, bv.poster_t);
+        if (vw && vv) { vw._vov = null; renderVideoOverlay(vw, vv, anns, dur, true, bv.poster_t); }
       }
     });
   };
