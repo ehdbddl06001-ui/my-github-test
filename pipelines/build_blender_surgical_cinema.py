@@ -606,6 +606,26 @@ def build_cinema_materials() -> dict[str, bpy.types.Material]:
     _wet(nt, bsdf, 0.75, 0.06)
     mats["fascia"] = m
 
+    # 4b. Spinal dura mater: pale blue-grey glistening sac with fine epidural vessels, so the thecal
+    # sac reads as its own structure next to the cream nerve root and the ivory bone.
+    m, nt, bsdf = _new_mat("Dura_Mater")
+    fv = _fiber_coord(nt, 90.0, 4.0)
+    fib = _noise(nt, fv, 1.0, detail=4.0, rough=0.55)
+    col = _ramp(nt, fib, [(0.3, "#aab8c6"), (0.72, "#d8e1e9")])
+    ves = _map_range(nt, _noise(nt, _fiber_coord(nt, 300.0, 2.0), 1.0, detail=2.0), 0.0, 0.55, 0.63, 0.70)
+    vm = nt.nodes.new("ShaderNodeMixRGB")
+    nt.links.new(ves, vm.inputs["Fac"])
+    nt.links.new(col, vm.inputs["Color1"])
+    vm.inputs["Color2"].default_value = hex_lin("#a8323a")
+    col = vm.outputs["Color"]
+    nt.links.new(col, bsdf.inputs["Base Color"])
+    _sss(bsdf, (0.9, 0.7, 0.6), col, nt, method="BURLEY")
+    _bump_chain(nt, bsdf, [(fib, 0.10, 0.0015)])
+    _set_bsdf(bsdf, "Roughness", 0.28)
+    _sheen(bsdf, 0.2)
+    _wet(nt, bsdf, 0.9, 0.05)
+    mats["dura"] = m
+
     m, nt, bsdf = _new_mat("Capsule_Fibrous")
     fv = _fiber_coord(nt, 110.0, 8.0)
     fib = _noise(nt, fv, 1.0, detail=4.0)
@@ -2298,6 +2318,56 @@ def build_case_femoral_neck(mats: dict) -> tuple[Path, Path, list[dict]]:
 # ──────────────────────────────────────────────────────────────────────
 # Case 3: Lumbar Disc Herniation (L4–L5 / L5–S1) — Prone Posterior Microdiscectomy
 # ──────────────────────────────────────────────────────────────────────
+def catmull_rom_path(ctrl: list[Vector], per_span: int) -> list[Vector]:
+    """Centripetal-free uniform Catmull-Rom through ``ctrl`` (ends clamped), ``per_span`` samples per span."""
+    pts = [ctrl[0]] + list(ctrl) + [ctrl[-1]]
+    out: list[Vector] = []
+    for i in range(1, len(pts) - 2):
+        p0, p1, p2, p3 = pts[i - 1], pts[i], pts[i + 1], pts[i + 2]
+        for k in range(per_span):
+            t = k / per_span
+            t2, t3 = t * t, t * t * t
+            out.append(0.5 * ((2.0 * p1) + (-p0 + p2) * t + (2.0 * p0 - 5.0 * p1 + 4.0 * p2 - p3) * t2 + (-p0 + 3.0 * p1 - 3.0 * p2 + p3) * t3))
+    out.append(ctrl[-1].copy())
+    return out
+
+
+def tube_along_path(path: list[Vector], radii: list[float], n_segs: int = 16) -> tuple[bmesh.types.BMesh, list[tuple[list[int], Vector]]]:
+    """Closed tube following ``path`` with parallel-transport frames (no twist). Returns the bmesh and,
+    per ring, (vertex indices, centreline point) so callers can build per-ring shape keys."""
+    bm = bmesh.new()
+    rings: list[list[bmesh.types.BMVert]] = []
+    info: list[tuple[list[int], Vector]] = []
+    tan0 = (path[1] - path[0]).normalized()
+    ref = Vector((0.0, 0.0, 1.0)) if abs(tan0.z) < 0.9 else Vector((0.0, 1.0, 0.0))
+    nrm = tan0.cross(ref).normalized()
+    prev_t = tan0
+    vi = 0
+    for i, c in enumerate(path):
+        t = (path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]).normalized()
+        ax = prev_t.cross(t)
+        if ax.length > 1e-6:
+            ang = math.acos(max(-1.0, min(1.0, prev_t.dot(t))))
+            nrm = (Matrix.Rotation(ang, 3, ax.normalized()) @ nrm).normalized()
+        prev_t = t
+        bin_ = t.cross(nrm).normalized()
+        ring = []
+        for s_ in range(n_segs):
+            th = 2.0 * math.pi * s_ / n_segs
+            ring.append(bm.verts.new(c + (nrm * math.cos(th) + bin_ * math.sin(th)) * radii[i]))
+        rings.append(ring)
+        info.append((list(range(vi, vi + n_segs)), c.copy()))
+        vi += n_segs
+    for a, b in zip(rings[:-1], rings[1:]):
+        for s_ in range(n_segs):
+            n_ = (s_ + 1) % n_segs
+            bm.faces.new((a[s_], a[n_], b[n_], b[s_]))
+    bm.faces.new(rings[0][::-1])
+    bm.faces.new(rings[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm, info
+
+
 def build_case_lumbar_disc(mats: dict) -> tuple[Path, Path, list[dict]]:
     clear_scene()
     mats = build_cinema_materials()
@@ -2505,46 +2575,77 @@ def build_case_lumbar_disc(mats: dict) -> tuple[Path, Path, list[dict]]:
     key_xform(hernia, 108, loc=(tear_pt.x + 0.04, tear_pt.y + 0.14, tear_pt.z + 0.42), rot=(0.30, -0.22, 0.42), scale=(0.001, 0.001, 0.001))
     key_xform(hernia, 144, loc=(tear_pt.x + 0.04, tear_pt.y + 0.14, tear_pt.z + 0.42), rot=(0.30, -0.22, 0.42), scale=(0.001, 0.001, 0.001))
 
-    # Traversing Nerve Root retracted medially (-Y) then relaxed
-    root_bm = bmesh.new()
-    n_rings, n_segs = 11, 16
-    r_grid = []
-    rot_m = Matrix.Rotation(math.pi * 0.5, 4, "Y") @ Matrix.Rotation(0.28, 4, "X")
-    for ir in range(n_rings):
-        u_r = ir / (n_rings - 1)
-        z_local = (u_r - 0.5) * 0.68
-        rad_r = 0.038 * (1.0 - u_r) + 0.030 * u_r
-        ring = []
-        for iseg in range(n_segs):
-            th_r = (2.0 * math.pi * iseg) / n_segs
-            p_r = rot_m @ Vector((math.cos(th_r) * rad_r, math.sin(th_r) * rad_r, z_local))
-            ring.append(root_bm.verts.new(p_r))
-        r_grid.append(ring)
-    for ir in range(n_rings - 1):
-        for iseg in range(n_segs):
-            nis = (iseg + 1) % n_segs
-            root_bm.faces.new((r_grid[ir][iseg], r_grid[ir][nis], r_grid[ir + 1][nis], r_grid[ir + 1][iseg]))
-    root_bm.faces.new(r_grid[0][::-1])
-    root_bm.faces.new(r_grid[-1])
-    bmesh.ops.recalc_face_normals(root_bm, faces=root_bm.faces)
-    root_seg = create_obj_from_bm("Traversing_Nerve_Root_Segment", root_bm, [mats["nerve_risk"]])
-    key_xform(root_seg, 1, loc=(tear_pt.x - 0.03, tear_pt.y - 0.02, tear_pt.z + 0.095))
-    key_xform(root_seg, 52, loc=(tear_pt.x - 0.03, tear_pt.y - 0.02, tear_pt.z + 0.095))
-    key_xform(root_seg, 74, loc=(0.14, -0.06, 0.06), rot=(0.0, 0.0, -0.14))
-    key_xform(root_seg, 108, loc=(0.14, -0.01, 0.05), rot=(0.0, 0.0, -0.08))
-    key_xform(root_seg, 144, loc=(0.14, -0.01, 0.05), rot=(0.0, 0.0, -0.08))
+    # Traversing S1 nerve root — ONE continuous sleeve, not a cut-off rod: it leaves the thecal sac
+    # under the intact cranial lamina edge (medial), tents over the herniation, and runs caudolaterally
+    # into the S1 foramen under the sacrum. Both ends stay buried under bone so nothing ends in mid-air.
+    # The root retractor pulls only the middle medially (shape key "Retract"); after the fragment is
+    # out the root settles into the decompressed bed ("Settle"). Ends never move.
+    # Thecal (dural) sac fills the canal medial to the root — without it the root hung over an
+    # empty 2 cm-deep canal. Flattened oval tube, both ends buried under L5 / sacral lamina.
+    sac_ctrl = [Vector((-0.62, -0.03, -0.10)), Vector((-0.30, -0.03, -0.08)), Vector((-0.05, -0.03, -0.07)),
+                Vector((0.12, -0.03, -0.03)), Vector((0.30, -0.03, -0.03)), Vector((0.55, -0.03, -0.12))]
+    sac_path = catmull_rom_path(sac_ctrl, 14)
+    sac_r = [0.10 if q.x < 0.25 else max(0.07, 0.10 - (q.x - 0.25) * 0.10) for q in sac_path]
+    sac_bm, sac_rings = tube_along_path(sac_path, sac_r, n_segs=28)
+    sac = create_obj_from_bm("Thecal_Sac", sac_bm, [mats["dura"]])
+    for ring_vi, ctr in sac_rings:
+        for vi in ring_vi:
+            co = sac.data.vertices[vi].co
+            co.z = ctr.z + (co.z - ctr.z) * 0.70
+    sac.data.update()
+    add_open_shapekey(sac, lambda co: Vector((0.0, -0.03 * math.exp(-(((co.x - 0.10) / 0.20) ** 2)), 0.0)), key_name="Retract")
+    key_shape(sac, [(1, 0.0), (52, 0.0), (74, 1.0), (106, 1.0), (118, 0.0), (144, 0.0)], key_name="Retract")
 
+    root_ctrl = [
+        Vector((-0.16, -0.02, -0.09)),                       # deep inside the sac
+        Vector((-0.05, 0.03, -0.06)),
+        Vector((0.03, 0.07, 0.00)),                          # dural root sleeve leaves the lateral sac wall
+        Vector((0.10, 0.095, 0.09)),
+        Vector((0.17, 0.12, 0.155)),                         # tented over the herniation apex
+        Vector((0.25, 0.15, 0.10)),
+        Vector((0.40, 0.20, -0.04)),                         # under the S1 lamina edge
+        Vector((0.56, 0.25, -0.12)),                         # into the S1 foramen
+    ]
+    root_path = catmull_rom_path(root_ctrl, 18)
+    # Flared dural root sleeve where it branches off the sac, tapering to the root proper.
+    root_r = [0.034 - 0.005 * (i / (len(root_path) - 1)) + 0.022 * smoothstep(0.07, -0.04, q.x) for i, q in enumerate(root_path)]
+    root_bm, root_rings = tube_along_path(root_path, root_r, n_segs=18)
+    root_seg = create_obj_from_bm("Traversing_Nerve_Root_Segment", root_bm, [mats["nerve_risk"]])
+
+    RET_X, RET_W, RET_DY, RET_DZ = 0.12, 0.17, -0.085, -0.035
+    SET_X, SET_W, SET_DY, SET_DZ = 0.20, 0.17, -0.020, -0.090
+    bell = lambda x, c, w: math.exp(-(((x - c) / w) ** 2))
+    root_seg.shape_key_add(name="Basis", from_mix=False)
+    for kname, (c, w, dy, dz) in (("Retract", (RET_X, RET_W, RET_DY, RET_DZ)), ("Settle", (SET_X, SET_W, SET_DY, SET_DZ))):
+        sk = root_seg.shape_key_add(name=kname, from_mix=False)
+        for ring_vi, ctr in root_rings:
+            b = bell(ctr.x, c, w)
+            d = Vector((0.0, dy * b, dz * b))
+            for vi in ring_vi:
+                sk.data[vi].co = root_seg.data.vertices[vi].co + d
+    key_shape(root_seg, [(1, 0.0), (52, 0.0), (74, 1.0), (106, 1.0), (118, 0.0), (144, 0.0)], key_name="Retract")
+    key_shape(root_seg, [(1, 0.0), (104, 0.0), (118, 1.0), (144, 1.0)], key_name="Settle")
+
+    def root_at(x: float, retract: float = 0.0) -> Vector:
+        p = min(root_path, key=lambda q: abs(q.x - x)).copy()
+        b = bell(p.x, RET_X, RET_W)
+        return p + Vector((0.0, RET_DY * b * retract, RET_DZ * b * retract))
+
+    # Root retractor blade sits on the LATERAL side of the root and pulls it medially; it never cuts through.
+    r_rest, r_held = root_at(0.08), root_at(0.08, 1.0)
     mret_bm = bmesh.new()
     bmesh.ops.create_cube(mret_bm, size=1.0, matrix=Matrix.Translation((0.0, -0.35, 0.36)) @ Matrix.Diagonal((0.024, 0.72, 0.020, 1.0)))
     bmesh.ops.create_cube(mret_bm, size=1.0, matrix=Matrix.Translation((0.0, -0.01, 0.16)) @ Matrix.Diagonal((0.038, 0.016, 0.42, 1.0)))
     mret = create_obj_from_bm("Micro_Root_Retractor", mret_bm, [mats["steel"]])
-    key_xform(mret, 1, loc=(0.08, 0.08, 0.70), scale=(0.001, 0.001, 0.001))
-    key_xform(mret, 50, loc=(0.08, 0.08, 0.40), scale=(0.001, 0.001, 0.001))
-    key_xform(mret, 56, loc=(0.08, 0.08, 0.22), scale=(1.0, 1.0, 1.0))
-    key_xform(mret, 74, loc=(0.08, -0.06, 0.04), scale=(1.0, 1.0, 1.0))
-    key_xform(mret, 106, loc=(0.08, -0.03, 0.04), scale=(1.0, 1.0, 1.0))
-    key_xform(mret, 114, loc=(0.08, 0.04, 0.56), scale=(0.001, 0.001, 0.001))
-    key_xform(mret, 144, loc=(0.08, 0.04, 0.56), scale=(0.001, 0.001, 0.001))
+    lat = 0.036 + 0.008 + 0.012 + 0.01   # root radius + half blade + gap, blade centre is local y -0.01
+    key_xform(mret, 1, loc=(0.08, r_rest.y + lat, 0.70), scale=(0.001, 0.001, 0.001))
+    key_xform(mret, 50, loc=(0.08, r_rest.y + lat, 0.40), scale=(0.001, 0.001, 0.001))
+    key_xform(mret, 56, loc=(0.08, r_rest.y + lat, r_rest.z - 0.03), scale=(1.0, 1.0, 1.0))
+    key_xform(mret, 74, loc=(0.08, r_held.y + lat, r_held.z - 0.03), scale=(1.0, 1.0, 1.0))
+    key_xform(mret, 106, loc=(0.08, r_held.y + lat, r_held.z - 0.03), scale=(1.0, 1.0, 1.0))
+    key_xform(mret, 114, loc=(0.08, r_held.y + lat + 0.04, 0.56), scale=(0.001, 0.001, 0.001))
+    key_xform(mret, 144, loc=(0.08, r_held.y + lat + 0.04, 0.56), scale=(0.001, 0.001, 0.001))
+    root_hint = root_at(tear_pt.x, 1.0)
 
     build_unbroken_preincision_skin("Lumbar_Skin_Intact_Pre", Vector((field_c.x, field_c.y, 0.0)), 1.38, 1.06, 0.61, 0.030, mats["skin"], end_auth=4)
 
@@ -2620,11 +2721,11 @@ def build_case_lumbar_disc(mats: dict) -> tuple[Path, Path, list[dict]]:
          "obj_names": ["Vert_L5"], "hint_pt": Vector((0.02, 0.06, 0.22)),
          "pt_fn": lambda f: Vector((0.02, 0.06, 0.22))},
         {"id": "dura", "en": "Spinal dura / Cauda equina", "ko": "척수경막 · 말총", "cls": "nerve", "part": "cauda-equina", "risk": True, "appear": [0.22, 0.78], "ref_u": 0.58,
-         "obj_names": ["Cauda_Equina", "Spinal_Dura"], "hint_pt": Vector((0.16, -0.02, 0.08)),
+         "obj_names": ["Thecal_Sac", "Cauda_Equina", "Spinal_Dura"], "hint_pt": Vector((0.16, -0.02, 0.08)),
          "pt_fn": lambda f: Vector((0.16, -0.02, 0.08))},
         {"id": "nerve_root", "en": "L5 / S1 Nerve root", "ko": "요추 신경근 · ⚠ 견인 감압", "cls": "nerve", "part": "right-posterior-root-of-spinal-nerve", "risk": True, "appear": [0.28, 0.78], "ref_u": 0.58,
-         "obj_names": ["Traversing_Nerve_Root_Segment", "Spinal_Nerve_Root"], "hint_pt": root_seg.matrix_world @ Vector((0.0, 0.0, 0.0)),
-         "pt_fn": lambda f: root_seg.matrix_world @ Vector((0.0, 0.0, 0.0))},
+         "obj_names": ["Traversing_Nerve_Root_Segment", "Spinal_Nerve_Root"], "hint_pt": root_hint, "hint_w": 5.0,
+         "pt_fn": lambda f, p=root_hint: p},
         {"id": "hernia", "en": "Herniated disc (L5–S1)", "ko": "탈출 수핵 조각", "cls": "bone", "part": "intervertebral-disc-l5-s1", "risk": False, "appear": [0.24, 0.66], "ref_u": 0.54,
          "obj_names": ["Herniated_Disc_Fragment"], "hint_pt": tear_pt,
          "pt_fn": lambda f, tp=tear_pt: Vector((tp.x, tp.y, tp.z + 0.04))},
