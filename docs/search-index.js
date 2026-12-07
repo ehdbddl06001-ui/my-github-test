@@ -5,13 +5,13 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4663,
+  "total": 4664,
   "byType": {
    "usmle": 324,
+   "concept": 281,
    "paper": 1029,
    "kmle": 2080,
    "imaging": 933,
-   "concept": 280,
    "ailab": 14,
    "basic": 3
   },
@@ -28,8 +28,8 @@ window.MEDKOS_INDEX = {
    "Rheumatology": 157,
    "Orthopedics": 143,
    "Endocrinology": 142,
+   "General Surgery": 139,
    "Hematology-Oncology": 139,
-   "General Surgery": 138,
    "Surgery": 135,
    "Gastroenterology": 134,
    "Pulmonology": 134,
@@ -84,7 +84,7 @@ window.MEDKOS_INDEX = {
   },
   "byConfidence": {
    "high": 3319,
-   "medium": 1340,
+   "medium": 1341,
    "low": 4
   },
   "tagCount": 5231
@@ -322,6 +322,20 @@ window.MEDKOS_INDEX = {
    "path": "content/usmle/usmle-2026-0327.md",
    "snippet": "A 26 year old woman comes to the physician because of 2 weeks of nausea and breast tenderness. Her last menstrual period was 7 weeks ago. Three months ago, she had a positive interferon gamma release assay during employment screening at a h",
    "text": "Pharmacology Nausea and a Positive Pregnancy Test in a 26-Year-Old Who Never Missed a Pill, Three Months Into Treatment for a Positive Tuberculosis Blood Test rifampin cyp3a4-induction drug-interaction oral-contraceptive latent-tuberculosis USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 71장 Principles of Clinical Pharmacology; Harrison's Principles of Internal Medicine, 22e. 183장 Tuberculosis) A 26 year old woman comes to the physician because of 2 weeks of nausea and breast tenderness. Her last menstrual period was 7 weeks ago. Three months ago, she had a positive interferon gamma release assay during employment screening at a hospital; a chest x ray showed no abnormalities, and she began a 4 month course of daily rifampin. She has taken a combined oral contraceptive pill containing ethinyl estradiol and norethindrone every day for 5 years and reports that she has not missed any doses and has not had vomiting or diarrhea. She takes no other medications and no herbal supplements. She has no history of pelvic surgery. Her vital signs are shown. Physical examination shows no abnormalities. A urine pregnancy test is positive. Laboratory results are shown. Which of the following best explains the failure of her contraception? A. Reduced intestinal absorption of the hormones B. Inhibition of hepatic cytochrome P450 3A4 C. Loss of gut bacteria that recycle ethinyl estradiol D. Increased hepatic metabolism of the hormones E. Displacement of the hormones from plasma proteins 잠복결핵 치료로 rifampin 을 3개월째 먹는 중, 피임약을 빠뜨리지 않았는데 임신했다. rifampin 은 PXR 를 통해 간 CYP3A4 를 강하게 유도해 ethinyl estradiol · norethindrone 의 대사를 늘리고 혈중 농도를 떨어뜨린다. 효소 억제는 반대로 농도를 올리고, 장내세균 설명은 근거가 약하다."
+  },
+  {
+   "id": "cn.gs.coronary-stent-noncardiac-surgery.dapt-timing",
+   "type": "concept",
+   "unit": "",
+   "topic": "General Surgery",
+   "subtopic": "스텐트 뒤 비심장 수술 — 미루고, 아스피린은 둔다",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-12-08",
+   "path": "content/concepts/general-surgery/cn.gs.coronary-stent-noncardiac-surgery.dapt-timing.md",
+   "snippet": "판단 — 왜 미루고, 왜 아스피린은 두나 스텐트를 넣은 뒤 4~6주가 스텐트 혈전증 위험이 가장 큰 시기다 — 미룰 수 있는 수술은 이 시기를 피한다 [[harrison 22: 492장 p.3908]]. 수술 직전 스텐트는 두 위험을 한꺼번에 만든다 — DAPT 를 이어 가면 수술 출혈, 일찍 끊으면 스텐트 혈전증으로 인한 심근경색 · 심장사 [[harrison 22: 492장 p.3907]]. 그래서 수술 때 멈추는 것은 P",
+   "text": "General Surgery 스텐트 뒤 비심장 수술 — 미루고, 아스피린은 둔다 관상동맥 스텐트 환자의 비심장 수술(noncardiac surgery after coronary stent, perioperative dual antiplatelet therapy) 판단 — 왜 미루고, 왜 아스피린은 두나 스텐트를 넣은 뒤 4~6주가 스텐트 혈전증 위험이 가장 큰 시기다 — 미룰 수 있는 수술은 이 시기를 피한다 [[harrison 22: 492장 p.3908]]. 수술 직전 스텐트는 두 위험을 한꺼번에 만든다 — DAPT 를 이어 가면 수술 출혈, 일찍 끊으면 스텐트 혈전증으로 인한 심근경색 · 심장사 [[harrison 22: 492장 p.3907]]. 그래서 수술 때 멈추는 것은 P2Y12 억제제 하나이고, 아스피린은 출혈이 치명적인 수술이 아니면 이어 간다 [[harrison 22: 492장 p.3908]]. 기전 — 스텐트 혈전증이 생기는 창 스텐트 금속이 혈관 내피로 덮이기 전까지 혈소판이 스텐트에 붙는다. 이 시기를 아스피린(트롬복산 A2 억제)과 P2Y12 억제제(ADP 수용체 차단) 두 길로 막는 것이 DAPT 이고, 수술의 스트레스 · 염증이 그 위험을 더 올린다 [[harrison 22: 492장 p.3907]]. 선택 — 아스피린은 두고 P2Y12 억제제만 멈춘다 선택 수술은 선택적 PCI 뒤 6개월, ACS 뒤 12개월까지 미룬다 [[harrison 22: 492장 p.3907]]. DAPT 는 금속 스텐트 30일 · 약물 방출 스텐트 6개월이 지나면 수술을 위해 멈출 수 있다 [[harrison 22: 492장 p.3908]]. P2Y12 억제제는 수술 뒤 가능한 한 빨리 다시 쓴다 — 스텐트 환자의 항혈소판제 결정은 다학제로 한다 [[harrison 22: 492장 p.3908]]. 권고와 예외 안정 관상동맥질환에서 수술 위험을 낮추려고 미리 재관류(CABG · PCI)하지 않는다 — 수술과 상관없이 지침이 요구할 때만 한다 [[harrison 22: 492장 p.3907]]. 미루기 어려운 시간 민감 수술은 DAPT 1개월 뒤 고려하고, PCI 뒤 이른 시기(14일 넘어)에 수술해야 하면 스텐트 없는 풍선 확장술이 대안이다 [[harrison 22: 492장 p.3907]]. 출혈이 치명적인 신경외과 · 척추 수술은 아스피린도 멈출 수 있다 [[harrison 22: 492장 p.3908]]. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 492장 p.3906~3908)"
   },
   {
    "id": "paper-2026-1029",
