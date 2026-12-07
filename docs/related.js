@@ -1,7 +1,7 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/concepts · content/papers  →  `python pipelines/export_related_web.py`로 재생성
 window.MEDKOS_RELATED = {
- "generated": "2026-12-06",
+ "generated": "2026-12-07",
  "concepts": {
   "cn.allergy.anaphylaxis.im-epinephrine-first": [
    {
@@ -45,6 +45,11 @@ window.MEDKOS_RELATED = {
   ],
   "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation": [
    {
+    "id": "paper-2026-1028",
+    "how": "t",
+    "term": "atrial fibrillation"
+   },
+   {
     "id": "paper-2026-1003",
     "how": "t",
     "term": "atrial fibrillation"
@@ -76,17 +81,17 @@ window.MEDKOS_RELATED = {
    },
    {
     "id": "paper-2026-0670",
-    "how": "t",
-    "term": "atrial fibrillation"
-   },
-   {
-    "id": "paper-2026-0633",
     "how": "t",
     "term": "atrial fibrillation"
    }
   ],
   "cn.cardio.atrial-fibrillation.hfref-rate-control-drug": [
    {
+    "id": "paper-2026-1028",
+    "how": "t",
+    "term": "atrial fibrillation"
+   },
+   {
     "id": "paper-2026-1003",
     "how": "t",
     "term": "atrial fibrillation"
@@ -118,11 +123,6 @@ window.MEDKOS_RELATED = {
    },
    {
     "id": "paper-2026-0670",
-    "how": "t",
-    "term": "atrial fibrillation"
-   },
-   {
-    "id": "paper-2026-0633",
     "how": "t",
     "term": "atrial fibrillation"
    }
@@ -1685,15 +1685,6 @@ window.MEDKOS_RELATED = {
     "cn.prev.association-measures.rr-or-ar-selection"
    ]
   },
-  "paper-2026-0633": {
-   "t": "Response by Oldgren and Wallentin to Letter Regarding Article, \"Biomarker-Based ABC-AF Risk Scores for Personalized Treatment to Reduce Stroke or Death in Atrial Fibrillation: A Registry-Based, Multicenter, Randomized, Controlled Study\"",
-   "j": "Circulation",
-   "d": "2026-09-22",
-   "c": [
-    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
-    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
-   ]
-  },
   "paper-2026-0639": {
    "t": "Comparison of topical 5% permethrin and oral ivermectin for treatment of childhood scabies: a randomized controlled trial",
    "j": "Journal of tropical pediatrics",
@@ -2222,6 +2213,15 @@ window.MEDKOS_RELATED = {
    "c": [
     "cn.cardio.heart-failure.hfref-gdmt-selection",
     "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"
+   ]
+  },
+  "paper-2026-1028": {
+   "t": "Thromboembolic Risk and Bleeding Outcomes After Discontinuation of Oral Anticoagulation Therapy After Catheter Ablation for Atrial Fibrillation-A Systematic Review, Meta-Analysis, and Meta-Regression",
+   "j": "Journal of cardiovascular electrophysiology",
+   "d": "2026-12-06",
+   "c": [
+    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
+    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
    ]
   }
  },

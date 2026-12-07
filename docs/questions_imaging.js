@@ -2,6 +2,1242 @@
 // 원본: content/imaging/**/*.md  →  `python pipelines/export_imaging_web.py`로 재생성
 window.IMAGING_QUESTIONS = [
  {
+  "id": "imaging-2026-0934",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "순환기",
+  "kmleTopic": "",
+  "track": "",
+  "weakPoint": "",
+  "subject_file": "순환기",
+  "setSubject": "순환기 — 12유도 심전도 판독",
+  "subtopic": "ECG reading — skipped beats in an older woman",
+  "type": "ECG reading — skipped beats in an older woman",
+  "modality": "ECG",
+  "step": "Step 2",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-12-08",
+  "vignette": "A 65-year-old woman comes to the physician because of an occasional sensation that her heart skips a beat over the past month, worse after coffee. She has had no chest pain, dyspnea, or syncope. She has hypertension treated with hydrochlorothiazide. Pulse is 74/min and irregular at times, and blood pressure is 138/82 mm Hg. Cardiac examination shows no murmurs. Serum potassium is 3.8 mEq/L and magnesium is 2.0 mg/dL. Echocardiography 6 months ago showed normal ventricular size and function. A 12-lead ECG is shown.",
+  "question": "Which of the following is the most likely diagnosis?",
+  "options": [
+   "Intermittent left bundle branch block",
+   "Nonsustained ventricular tachycardia",
+   "Premature ventricular complexes",
+   "Premature atrial complexes with aberrant conduction",
+   "Mobitz type II atrioventricular block"
+  ],
+  "answer": 3,
+  "explanationText": "- 정답 핵심: The lead II rhythm strip shows <b>sinus rhythm at about 75/min</b>. The 5th and 12th complexes come <b>early</b>, are <b>wide and bizarre</b> (seen best as tall, broad complexes in V2 and V3), are <b>not preceded by a P wave</b>, and have <b>ST-T deflections opposite to the QRS</b>. Each is followed by a <b>full compensatory pause</b> — the R-R interval surrounding the early beat equals twice the normal R-R — because the sinus node keeps firing on time and the next sinus P wave falls in the refractory period. These are <b>isolated premature ventricular complexes</b>.\n- 원리: <b>Why a ventricular beat is wide and bizarre</b>: A PVC starts in ventricular muscle and spreads cell to cell instead of through the fast His–Purkinje system, so depolarization takes longer (QRS ≥ 120 ms) and follows an abnormal path; repolarization then also runs abnormally, so the T wave points opposite to the QRS.<br> <b>Why the pause is fully compensatory</b>: The PVC usually does not conduct back into the atria and reset the sinus node. The sinus node fires on schedule; the P wave that falls during the PVC finds the ventricles refractory and is blocked, and the next sinus beat comes exactly on time — so the two R-R intervals around the PVC add up to two normal cycles. A premature atrial complex enters and resets the sinus node, so its pause is usually less than compensatory.<br> <b>Clinical meaning</b>: Isolated PVCs in a patient with a structurally normal heart are benign; check electrolytes (she takes a thiazide), reduce triggers such as caffeine, and treat with a β-blocker only if symptoms bother her. A high burden (&gt;10–15% of beats) can cause cardiomyopathy.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Premature ventricular complex (answer)</th><th>Premature atrial complex with aberrancy</th></tr></thead><tbody> <tr><td>P wave before the early QRS</td><td><b>None</b></td><td><b>Present</b>, premature and differently shaped, often hidden in the preceding T</td></tr> <tr><td>QRS</td><td>Wide, bizarre, ST-T opposite</td><td>Wide, usually a typical RBBB pattern</td></tr> <tr><td>Pause after</td><td><b>Full compensatory</b></td><td>Usually less than compensatory (sinus node reset)</td></tr> </tbody></table> Look at the T wave just before the wide beat: a deformed T means a hidden premature P wave and favors aberrancy.\n- 오답 이유:\n  - (A) Intermittent left bundle branch block would make wide complexes appear on time after normal P waves, not prematurely without P waves.\n  - (B) Nonsustained ventricular tachycardia requires 3 or more consecutive ventricular beats at more than 100/min; these premature beats are single.\n  - (D) Aberrant premature atrial complexes would show a premature P wave (often deforming the preceding T) before each wide beat and a less than compensatory pause.\n  - (E) Mobitz type II block would show regular P waves with a sudden nonconducted P and no QRS, a dropped beat rather than an extra early one.\n- 함정: Calling every early wide beat aberrancy or VT — single, P-less, early wide complexes with a full compensatory pause are PVCs.\n- 학습목표: Identify isolated premature ventricular complexes (early, wide, bizarre QRS without a preceding P wave, followed by a full compensatory pause) and distinguish them from aberrantly conducted premature atrial complexes\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 259: Approach to Ventricular Arrhythmias · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154\n\n## 출처\n- PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 8380 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "The lead II rhythm strip shows <b>sinus rhythm at about 75/min</b>. The 5th and 12th complexes come <b>early</b>, are <b>wide and bizarre</b> (seen best as tall, broad complexes in V2 and V3), are <b>not preceded by a P wave</b>, and have <b>ST-T deflections opposite to the QRS</b>. Each is followed by a <b>full compensatory pause</b> — the R-R interval surrounding the early beat equals twice the normal R-R — because the sinus node keeps firing on time and the next sinus P wave falls in the refractory period. These are <b>isolated premature ventricular complexes</b>."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Why a ventricular beat is wide and bizarre</b>: A PVC starts in ventricular muscle and spreads cell to cell instead of through the fast His–Purkinje system, so depolarization takes longer (QRS ≥ 120 ms) and follows an abnormal path; repolarization then also runs abnormally, so the T wave points opposite to the QRS.<br> <b>Why the pause is fully compensatory</b>: The PVC usually does not conduct back into the atria and reset the sinus node. The sinus node fires on schedule; the P wave that falls during the PVC finds the ventricles refractory and is blocked, and the next sinus beat comes exactly on time — so the two R-R intervals around the PVC add up to two normal cycles. A premature atrial complex enters and resets the sinus node, so its pause is usually less than compensatory.<br> <b>Clinical meaning</b>: Isolated PVCs in a patient with a structurally normal heart are benign; check electrolytes (she takes a thiazide), reduce triggers such as caffeine, and treat with a β-blocker only if symptoms bother her. A high burden (&gt;10–15% of beats) can cause cardiomyopathy."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Premature ventricular complex (answer)</th><th>Premature atrial complex with aberrancy</th></tr></thead><tbody> <tr><td>P wave before the early QRS</td><td><b>None</b></td><td><b>Present</b>, premature and differently shaped, often hidden in the preceding T</td></tr> <tr><td>QRS</td><td>Wide, bizarre, ST-T opposite</td><td>Wide, usually a typical RBBB pattern</td></tr> <tr><td>Pause after</td><td><b>Full compensatory</b></td><td>Usually less than compensatory (sinus node reset)</td></tr> </tbody></table> Look at the T wave just before the wide beat: a deformed T means a hidden premature P wave and favors aberrancy."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(A) Intermittent left bundle branch block would make wide complexes appear on time after normal P waves, not prematurely without P waves.\n(B) Nonsustained ventricular tachycardia requires 3 or more consecutive ventricular beats at more than 100/min; these premature beats are single.\n(D) Aberrant premature atrial complexes would show a premature P wave (often deforming the preceding T) before each wide beat and a less than compensatory pause.\n(E) Mobitz type II block would show regular P waves with a sudden nonconducted P and no QRS, a dropped beat rather than an extra early one."
+   },
+   {
+    "k": "함정",
+    "v": "Calling every early wide beat aberrancy or VT — single, P-less, early wide complexes with a full compensatory pause are PVCs."
+   },
+   {
+    "k": "학습목표",
+    "v": "Identify isolated premature ventricular complexes (early, wide, bizarre QRS without a preceding P wave, followed by a full compensatory pause) and distinguish them from aberrantly conducted premature atrial complexes"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 259: Approach to Ventricular Arrhythmias · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154 ## 출처 PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 8380 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202418Z_일일심전도_2026-12-08_3units_3q_d9707b1f",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "P 파 없이 일찍 오는 넓고 기괴한 단발 QRS 뒤 완전 보상 휴지가 있으면 심실 기외수축이다",
+   "rival": [
+    "D"
+   ],
+   "discriminator": "넓은 박동 앞에 일찍 온 P 파가 없고 휴지가 완전 보상이다 — 변행 전도 심방기외수축은 앞에 P 파가 있고 보상이 불완전하다",
+   "steps": 2,
+   "chain": [
+    "영상: II 리듬 스트립 5번째·12번째 박동이 일찍 오는 넓고 기괴한 QRS, 앞에 P 파 없음, ST-T 반대 방향",
+    "앞뒤 RR 합 = 정상 RR 의 2배(완전 보상 휴지) + 단발 → 단발 심실 기외수축"
+   ],
+   "key": [
+    {
+     "item": "영상: 일찍 오는 넓고 기괴한 QRS 2개, 앞에 P 파 없음, 뒤에 완전 보상 휴지",
+     "why": "심실 기외수축",
+     "also": []
+    },
+    {
+     "item": "her heart skips a beat",
+     "why": "기외수축의 흔한 증상(보상 휴지 뒤 강한 박동)",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "Serum potassium is 3.8 mEq/L and magnesium is 2.0 mg/dL",
+     "why": "전해질 이상 유발 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "Echocardiography 6 months ago showed normal ventricular size and function",
+     "why": "구조적 심질환이 없으면 양성 — 치료는 증상 위주",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "worse after coffee",
+     "why": "유발 요인 — 진단을 가르지 않는다",
+     "also": []
+    }
+   ],
+   "summary": "P 파 없이 일찍 오는 넓고 기괴한 단발 박동 뒤에 완전 보상 휴지가 있다 — 단발 심실 기외수축이다.",
+   "switch": {
+    "choice": "B",
+    "condition": "넓은 박동이 3개 이상 100회/분 넘게 이어졌다면 비지속성 심실빈맥"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0934.png",
+   "caption": "12-lead ECG, 25 mm/s, 10 mm/mV, 3×4 + lead II rhythm strip (PTB-XL, PhysioNet, CC BY 4.0; raw signal, no filtering)",
+   "alt": "ECG 영상"
+  },
+  "attribution": {
+   "dataset": "PTB-XL, a large publicly available electrocardiography dataset",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+   "url": "https://physionet.org/content/ptb-xl/1.0.3/records500/08000/#files-panel",
+   "asset_id": "PTBXL-08380",
+   "text": "PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 8380"
+  },
+  "run_id": "20261207T202418Z_일일심전도_2026-12-08_3units_3q_d9707b1f",
+  "qid": "Q0003"
+ },
+ {
+  "id": "imaging-2026-0933",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "순환기",
+  "kmleTopic": "Cardiology",
+  "track": "",
+  "weakPoint": "",
+  "subject_file": "순환기",
+  "setSubject": "순환기 — 12유도 심전도 판독",
+  "subtopic": "심전도 처치 — 입원 중 새 약을 시작한 여성",
+  "type": "심전도 처치 — 입원 중 새 약을 시작한 여성",
+  "modality": "ECG",
+  "step": "",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-12-08",
+  "vignette": "59세 여자가 지역사회획득 폐렴으로 입원해 3일째 레보플록사신을 맞고 있다. 어제부터 구역이 심해 온단세트론 정맥 주사를 하루 세 번 받았다. 오늘 아침 잠깐 어지러웠다고 하나 실신은 없었고 지금은 증상이 없다. 혈압 122/76 mmHg, 맥박 94회/분이고 규칙적이다. 체온 37.2 ℃, 산소포화도 96 % 이다. 혈청 칼륨 3.3 mEq/L, 마그네슘 1.6 mg/dL, 칼슘 9.0 mg/dL, 크레아티닌 0.8 mg/dL 이다. 입원 때 심전도의 QTc 는 440 ms 였다. 오늘 12유도 심전도는 그림과 같다.",
+  "question": "가장 적절한 처치는?",
+  "options": [
+   "원인 약물 중단과 칼륨·마그네슘 보충",
+   "아미오다론 정맥 투여",
+   "동기화 심율동전환",
+   "경정맥 심박조율기 삽입",
+   "현재 약물 유지하고 경과 관찰"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답 핵심: 리듬 스트립은 약 95회/분의 동리듬이고 QRS 는 좁다. II 에서 QRS 시작부터 낮고 넓은 T 파 끝까지가 약 <b>0.46초</b>, RR 은 약 0.64초라서 <b>QTc(Bazett) 약 0.57초</b>로 입원 때(440 ms)보다 크게 늘었다. 레보플록사신·온단세트론이라는 <b>QT 연장 약물 두 가지</b>와 <b>저칼륨혈증·저마그네슘혈증</b>이 겹친 <b>약물 유발 QT 연장</b>이다. QTc 가 500 ms 를 넘으면 염전성 심실빈맥 위험이 커지므로 <b>원인 약물을 끊고(대체 항생제·항구토제), 칼륨은 4.0 이상·마그네슘은 2.0 이상으로 보충</b>하며 심전도 감시를 한다.\n- 원리: <b>왜 이 약들이 QT 를 늘리는가</b>: 심실 재분극의 주된 바깥 전류는 hERG 통로를 지나는 지연 정류 칼륨 전류(I<sub>Kr</sub>)다. 플루오로퀴놀론·5-HT<sub>3</sub> 길항제·마크롤라이드·항정신병약 등 많은 약이 이 통로를 막아 활동전위 고원기가 길어지고, 그 결과가 QT 연장이다.<br> <b>왜 칼륨·마그네슘이 중요한가</b>: 바깥 칼륨이 낮으면 역설적으로 I<sub>Kr</sub> 전도도가 떨어져 재분극이 더 늦어지고, 마그네슘이 낮으면 조기 후탈분극이 쉽게 생긴다. 조기 후탈분극이 연속되면 QRS 축이 꼬이듯 바뀌는 염전성 심실빈맥이 된다. 그래서 약을 끊는 것과 전해질 교정이 같은 무게의 치료다.<br> <b>위험의 문턱</b>: QTc 500 ms 이상 또는 기준보다 60 ms 이상 늘어나면 염전성 위험이 뚜렷이 커진다. 실제로 염전성 심실빈맥이 생기면 정맥 마그네슘이 첫 약이고, 맥박 없는 다형 심실빈맥이면 비동기 제세동이다.\n- 비교: <table><thead><tr><th style=\"width:24%\">상황</th><th style=\"width:38%\">약물 유발 QT 연장, 부정맥 없음 — 정답</th><th>같은 약을 유지하고 관찰</th></tr></thead><tbody> <tr><td>QTc</td><td><b>약 570 ms</b>(기준 440 ms 에서 130 ms 증가)</td><td>&lt; 470~480 ms 이고 늘어난 폭이 작을 때만 허용</td></tr> <tr><td>전해질</td><td>칼륨 3.3 · 마그네슘 1.6 — <b>교정 필요</b></td><td>정상일 때</td></tr> <tr><td>위험 요인</td><td>QT 연장 약 2가지 + 여성 + 저칼륨</td><td>위험 요인이 거의 없을 때</td></tr> </tbody></table> 「QTc 가 500 을 넘었는가」와 「약·전해질처럼 고칠 수 있는 원인이 있는가」 두 가지를 보면 처치가 정해진다.\n- 오답 이유:\n  - ② 아미오다론은 자체로 QT 를 늘리므로 여기서는 위험하며, QT 가 정상인 환자의 단형 심실빈맥이나 심방세동 리듬 조절이라면 쓸 수 있다.\n  - ③ 동기화 심율동전환은 맥박이 있으나 혈역학이 불안정한 빈맥(예: 저혈압이 동반된 단형 심실빈맥)이라면 정답이 된다.\n  - ④ 경정맥 심박조율기는 약을 끊고 마그네슘을 줘도 서맥 의존성 염전성 심실빈맥이 반복된다면 심박을 올려 QT 를 줄이려고 쓴다.\n  - ⑤ 경과 관찰은 QTc 증가가 작고(500 ms 미만, 기준 대비 60 ms 미만) 전해질이 정상이라면 받아들일 수 있다.\n- 함정: 부정맥이 아직 없다고 약을 유지하는 것 — QTc 500 ms 이상은 염전성 심실빈맥 전에 원인을 끊는 신호다.\n- 학습목표: 약물을 시작한 뒤 찍은 심전도에서 QTc 가 500 ms 를 넘으면 원인 약물을 끊고 칼륨·마그네슘을 정상 상한 쪽으로 교정한다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 259: Approach to Ventricular Arrhythmias · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Drew BJ, Ackerman MJ, Funk M, et al. Prevention of torsade de pointes in hospital settings: a scientific statement from the American Heart Association and the American College of Cardiology Foundation. Circulation. 2010;121(8):1047-1060 · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154\n\n## 출처\n- PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 21556 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "리듬 스트립은 약 95회/분의 동리듬이고 QRS 는 좁다. II 에서 QRS 시작부터 낮고 넓은 T 파 끝까지가 약 <b>0.46초</b>, RR 은 약 0.64초라서 <b>QTc(Bazett) 약 0.57초</b>로 입원 때(440 ms)보다 크게 늘었다. 레보플록사신·온단세트론이라는 <b>QT 연장 약물 두 가지</b>와 <b>저칼륨혈증·저마그네슘혈증</b>이 겹친 <b>약물 유발 QT 연장</b>이다. QTc 가 500 ms 를 넘으면 염전성 심실빈맥 위험이 커지므로 <b>원인 약물을 끊고(대체 항생제·항구토제), 칼륨은 4.0 이상·마그네슘은 2.0 이상으로 보충</b>하며 심전도 감시를 한다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>왜 이 약들이 QT 를 늘리는가</b>: 심실 재분극의 주된 바깥 전류는 hERG 통로를 지나는 지연 정류 칼륨 전류(I<sub>Kr</sub>)다. 플루오로퀴놀론·5-HT<sub>3</sub> 길항제·마크롤라이드·항정신병약 등 많은 약이 이 통로를 막아 활동전위 고원기가 길어지고, 그 결과가 QT 연장이다.<br> <b>왜 칼륨·마그네슘이 중요한가</b>: 바깥 칼륨이 낮으면 역설적으로 I<sub>Kr</sub> 전도도가 떨어져 재분극이 더 늦어지고, 마그네슘이 낮으면 조기 후탈분극이 쉽게 생긴다. 조기 후탈분극이 연속되면 QRS 축이 꼬이듯 바뀌는 염전성 심실빈맥이 된다. 그래서 약을 끊는 것과 전해질 교정이 같은 무게의 치료다.<br> <b>위험의 문턱</b>: QTc 500 ms 이상 또는 기준보다 60 ms 이상 늘어나면 염전성 위험이 뚜렷이 커진다. 실제로 염전성 심실빈맥이 생기면 정맥 마그네슘이 첫 약이고, 맥박 없는 다형 심실빈맥이면 비동기 제세동이다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">상황</th><th style=\"width:38%\">약물 유발 QT 연장, 부정맥 없음 — 정답</th><th>같은 약을 유지하고 관찰</th></tr></thead><tbody> <tr><td>QTc</td><td><b>약 570 ms</b>(기준 440 ms 에서 130 ms 증가)</td><td>&lt; 470~480 ms 이고 늘어난 폭이 작을 때만 허용</td></tr> <tr><td>전해질</td><td>칼륨 3.3 · 마그네슘 1.6 — <b>교정 필요</b></td><td>정상일 때</td></tr> <tr><td>위험 요인</td><td>QT 연장 약 2가지 + 여성 + 저칼륨</td><td>위험 요인이 거의 없을 때</td></tr> </tbody></table> 「QTc 가 500 을 넘었는가」와 「약·전해질처럼 고칠 수 있는 원인이 있는가」 두 가지를 보면 처치가 정해진다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "② 아미오다론은 자체로 QT 를 늘리므로 여기서는 위험하며, QT 가 정상인 환자의 단형 심실빈맥이나 심방세동 리듬 조절이라면 쓸 수 있다.\n③ 동기화 심율동전환은 맥박이 있으나 혈역학이 불안정한 빈맥(예: 저혈압이 동반된 단형 심실빈맥)이라면 정답이 된다.\n④ 경정맥 심박조율기는 약을 끊고 마그네슘을 줘도 서맥 의존성 염전성 심실빈맥이 반복된다면 심박을 올려 QT 를 줄이려고 쓴다.\n⑤ 경과 관찰은 QTc 증가가 작고(500 ms 미만, 기준 대비 60 ms 미만) 전해질이 정상이라면 받아들일 수 있다."
+   },
+   {
+    "k": "함정",
+    "v": "부정맥이 아직 없다고 약을 유지하는 것 — QTc 500 ms 이상은 염전성 심실빈맥 전에 원인을 끊는 신호다."
+   },
+   {
+    "k": "학습목표",
+    "v": "약물을 시작한 뒤 찍은 심전도에서 QTc 가 500 ms 를 넘으면 원인 약물을 끊고 칼륨·마그네슘을 정상 상한 쪽으로 교정한다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 259: Approach to Ventricular Arrhythmias · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Drew BJ, Ackerman MJ, Funk M, et al. Prevention of torsade de pointes in hospital settings: a scientific statement from the American Heart Association and the American College of Cardiology Foundation. Circulation. 2010;121(8):1047-1060 · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154 ## 출처 PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 21556 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202418Z_일일심전도_2026-12-08_3units_3q_d9707b1f",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "다음 처치",
+   "decision": "QT 연장 약물 두 가지와 저칼륨·저마그네슘 속에서 QTc 가 약 570 ms 로 늘었다 — 약을 끊고 칼륨·마그네슘을 보충한다",
+   "rival": [
+    "E"
+   ],
+   "discriminator": "QTc 가 500 ms 를 넘고 기준보다 130 ms 늘었으며 전해질이 낮다 — 경과 관찰은 작은 증가·정상 전해질일 때뿐이다",
+   "steps": 3,
+   "chain": [
+    "영상: 동리듬 약 95회/분, II 에서 QT 약 0.46초 · RR 약 0.64초 → QTc 약 0.57초",
+    "입원 때 440 ms + 레보플록사신·온단세트론 + 저칼륨·저마그네슘 → 약물 유발 QT 연장",
+    "부정맥 전 단계 → 원인 약물 중단과 칼륨·마그네슘 보충, 감시"
+   ],
+   "key": [
+    {
+     "item": "영상: 동리듬, 좁은 QRS, 낮고 넓은 T 파로 QT 약 0.46초(QTc 약 0.57초)",
+     "why": "QT 연장",
+     "also": []
+    },
+    {
+     "item": "레보플록사신",
+     "why": "QT 연장 약물",
+     "also": []
+    },
+    {
+     "item": "온단세트론 정맥 주사",
+     "why": "QT 연장 약물",
+     "also": []
+    },
+    {
+     "item": "입원 때 심전도의 QTc 는 440 ms",
+     "why": "새로 생긴 연장임을 보여 준다",
+     "also": []
+    }
+   ],
+   "ruleOut": [],
+   "management": [
+    {
+     "item": "혈청 칼륨 3.3 mEq/L, 마그네슘 1.6 mg/dL",
+     "why": "교정할 위험 요인",
+     "also": []
+    },
+    {
+     "item": "실신은 없었고 지금은 증상이 없다",
+     "why": "염전성 심실빈맥이 아직 없다 — 제세동·조율 대상이 아니다",
+     "also": []
+    }
+   ],
+   "background": [],
+   "summary": "QT 연장 약 두 가지와 저칼륨·저마그네슘 속에서 QTc 가 약 570 ms 로 늘었다. 부정맥이 생기기 전에 원인 약을 끊고 칼륨·마그네슘을 보충한다.",
+   "switch": {
+    "choice": "D",
+    "condition": "약을 끊고 마그네슘을 준 뒤에도 서맥에 이어 염전성 심실빈맥이 반복되었다면 경정맥 심박조율"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0933.png",
+   "caption": "12유도 심전도, 25 mm/s · 10 mm/mV, 3×4 + II 리듬 스트립 (PTB-XL ECG dataset, PhysioNet, CC BY 4.0 — 원신호 그대로 작도)",
+   "alt": "ECG 영상"
+  },
+  "attribution": {
+   "dataset": "PTB-XL, a large publicly available electrocardiography dataset",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+   "url": "https://physionet.org/content/ptb-xl/1.0.3/records500/21000/#files-panel",
+   "asset_id": "PTBXL-21556",
+   "text": "PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 21556"
+  },
+  "run_id": "20261207T202418Z_일일심전도_2026-12-08_3units_3q_d9707b1f",
+  "qid": "Q0002"
+ },
+ {
+  "id": "imaging-2026-0932",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "순환기",
+  "kmleTopic": "Cardiology",
+  "track": "",
+  "weakPoint": "",
+  "subject_file": "순환기",
+  "setSubject": "순환기 — 12유도 심전도 판독",
+  "subtopic": "심전도 판독 — 두근거림으로 온 중년 남성",
+  "type": "심전도 판독 — 두근거림으로 온 중년 남성",
+  "modality": "ECG",
+  "step": "",
+  "difficulty": 3,
+  "difficultyLabel": "중",
+  "created": "2026-12-08",
+  "vignette": "61세 남자가 이틀 전부터 가슴이 불규칙하게 두근거린다고 왔다. 계단을 오를 때 조금 숨이 차지만 흉통이나 실신은 없다. 고혈압으로 암로디핀을 먹고 있고, 술은 주말마다 소주 두 병을 마신다. 혈압 134/84 mmHg, 맥박 104회/분이고 불규칙하다. 호흡 18회/분, 산소포화도 97 % 이다. 폐 소리는 깨끗하고 다리 부종은 없다. 혈청 칼륨 4.1 mEq/L, 갑상샘자극호르몬 1.8 mIU/L 이다. 12유도 심전도는 그림과 같다.",
+  "question": "심전도 판독으로 가장 적절한 것은?",
+  "options": [
+   "발작성 상심실빈맥",
+   "빠른 심실 반응의 심방세동",
+   "심방조동(2:1 전도)",
+   "다소성 심방빈맥",
+   "동빈맥과 잦은 심방기외수축"
+  ],
+  "answer": 2,
+  "explanationText": "- 정답 핵심: 리듬 스트립(II)의 RR 간격이 <b>규칙성 없이 제멋대로(완전 불규칙)</b>이고, 어느 유도에서도 QRS 앞에 일정한 <b>P 파가 없으며</b> I·III·aVL 의 기준선이 <b>잘게 흔들린다</b>(세동파). QRS 는 좁고 심실 반응은 약 105회/분이다. 이 세 가지(불규칙 RR · P 파 없음 · 세동파)로 <b>빠른 심실 반응의 심방세동</b>으로 판독한다. 사지 유도의 전압이 낮은 것은 부수 소견이다.\n- 원리: <b>왜 RR 이 완전히 불규칙한가</b>: 심방세동에서는 심방 안에 여러 개의 작은 재진입 회로가 동시에 돌아 분당 350~600회의 무질서한 전기 활동이 생긴다. 이 자극이 방실결절에 제멋대로 도착하고, 방실결절은 불응기 때문에 그중 일부만 통과시킨다(은닉 전도). 그래서 심실 박동 간격에 어떤 규칙도 없다 — 「불규칙하게 불규칙한」 리듬이다.<br> <b>왜 P 파가 없는가</b>: 심방 전체가 한꺼번에 탈분극하는 조직된 활동이 없으므로 P 파 대신 기준선의 작은 떨림(f 파)만 남는다. 심방조동은 하나의 큰 회로(대개 삼첨판 고리)가 분당 약 300회로 돌아 톱니 모양 F 파가 규칙적으로 보이고, 방실 전도 비율이 일정하면 RR 도 규칙적이다.<br> <b>판독 다음</b>: 혈역학이 안정된 심방세동은 심박수 조절(베타차단제·비디하이드로피리딘 칼슘통로차단제)과 CHA<sub>2</sub>DS<sub>2</sub>-VASc 로 정하는 항응고가 기본이다. 갑상샘 기능·음주(「휴일 심장」) 같은 원인도 찾는다.\n- 비교: <table><thead><tr><th style=\"width:24%\">소견</th><th style=\"width:38%\">심방세동 — 정답</th><th>다소성 심방빈맥</th></tr></thead><tbody> <tr><td>P 파</td><td><b>없음</b>, 기준선의 잘게 흔들리는 f 파</td><td><b>있다</b> — 모양이 3가지 이상</td></tr> <tr><td>PR 간격</td><td>잴 수 없음</td><td>P 마다 다르다</td></tr> <tr><td>RR</td><td>완전 불규칙</td><td>불규칙</td></tr> <tr><td>흔한 배경</td><td>고혈압·음주·갑상샘항진·판막질환</td><td>중증 COPD 악화·저산소증</td></tr> </tbody></table> 둘 다 불규칙한 좁은 QRS 빈맥이다. 「QRS 앞에 P 파가 있는가, 있다면 몇 가지 모양인가」가 가른다.\n- 오답 이유:\n  - ① 발작성 상심실빈맥은 RR 이 자로 잰 듯 규칙적인 150~250회/분의 좁은 QRS 빈맥이 갑자기 시작하고 끝난다면 정답이 된다.\n  - ③ 심방조동(2:1 전도)은 II·III·aVF 에 규칙적인 톱니 모양 F 파가 있고 심실 박동이 약 150회/분으로 규칙적이라면 정답이 된다.\n  - ④ 다소성 심방빈맥은 QRS 앞에 모양이 서로 다른 P 파가 3가지 이상 보이고 PR 간격이 제각각이라면 정답이 된다(대개 중증 폐질환).\n  - ⑤ 동빈맥과 잦은 심방기외수축은 대부분의 박동 앞에 같은 모양의 P 파가 있고 일찍 오는 박동에만 다른 P 파가 있다면 정답이 된다.\n- 함정: 불규칙한 빈맥이면 다 심방세동으로 읽는 것 — QRS 앞의 P 파 유무와 모양을 먼저 확인한다.\n- 학습목표: P 파가 없고 RR 간격이 완전히 불규칙한 좁은 QRS 빈맥을 빠른 심실 반응의 심방세동으로 판독하고, 다소성 심방빈맥·심방조동과 구별한다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 258: Atrial Fibrillation · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154\n\n## 출처\n- PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 12147 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "리듬 스트립(II)의 RR 간격이 <b>규칙성 없이 제멋대로(완전 불규칙)</b>이고, 어느 유도에서도 QRS 앞에 일정한 <b>P 파가 없으며</b> I·III·aVL 의 기준선이 <b>잘게 흔들린다</b>(세동파). QRS 는 좁고 심실 반응은 약 105회/분이다. 이 세 가지(불규칙 RR · P 파 없음 · 세동파)로 <b>빠른 심실 반응의 심방세동</b>으로 판독한다. 사지 유도의 전압이 낮은 것은 부수 소견이다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>왜 RR 이 완전히 불규칙한가</b>: 심방세동에서는 심방 안에 여러 개의 작은 재진입 회로가 동시에 돌아 분당 350~600회의 무질서한 전기 활동이 생긴다. 이 자극이 방실결절에 제멋대로 도착하고, 방실결절은 불응기 때문에 그중 일부만 통과시킨다(은닉 전도). 그래서 심실 박동 간격에 어떤 규칙도 없다 — 「불규칙하게 불규칙한」 리듬이다.<br> <b>왜 P 파가 없는가</b>: 심방 전체가 한꺼번에 탈분극하는 조직된 활동이 없으므로 P 파 대신 기준선의 작은 떨림(f 파)만 남는다. 심방조동은 하나의 큰 회로(대개 삼첨판 고리)가 분당 약 300회로 돌아 톱니 모양 F 파가 규칙적으로 보이고, 방실 전도 비율이 일정하면 RR 도 규칙적이다.<br> <b>판독 다음</b>: 혈역학이 안정된 심방세동은 심박수 조절(베타차단제·비디하이드로피리딘 칼슘통로차단제)과 CHA<sub>2</sub>DS<sub>2</sub>-VASc 로 정하는 항응고가 기본이다. 갑상샘 기능·음주(「휴일 심장」) 같은 원인도 찾는다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">소견</th><th style=\"width:38%\">심방세동 — 정답</th><th>다소성 심방빈맥</th></tr></thead><tbody> <tr><td>P 파</td><td><b>없음</b>, 기준선의 잘게 흔들리는 f 파</td><td><b>있다</b> — 모양이 3가지 이상</td></tr> <tr><td>PR 간격</td><td>잴 수 없음</td><td>P 마다 다르다</td></tr> <tr><td>RR</td><td>완전 불규칙</td><td>불규칙</td></tr> <tr><td>흔한 배경</td><td>고혈압·음주·갑상샘항진·판막질환</td><td>중증 COPD 악화·저산소증</td></tr> </tbody></table> 둘 다 불규칙한 좁은 QRS 빈맥이다. 「QRS 앞에 P 파가 있는가, 있다면 몇 가지 모양인가」가 가른다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "① 발작성 상심실빈맥은 RR 이 자로 잰 듯 규칙적인 150~250회/분의 좁은 QRS 빈맥이 갑자기 시작하고 끝난다면 정답이 된다.\n③ 심방조동(2:1 전도)은 II·III·aVF 에 규칙적인 톱니 모양 F 파가 있고 심실 박동이 약 150회/분으로 규칙적이라면 정답이 된다.\n④ 다소성 심방빈맥은 QRS 앞에 모양이 서로 다른 P 파가 3가지 이상 보이고 PR 간격이 제각각이라면 정답이 된다(대개 중증 폐질환).\n⑤ 동빈맥과 잦은 심방기외수축은 대부분의 박동 앞에 같은 모양의 P 파가 있고 일찍 오는 박동에만 다른 P 파가 있다면 정답이 된다."
+   },
+   {
+    "k": "함정",
+    "v": "불규칙한 빈맥이면 다 심방세동으로 읽는 것 — QRS 앞의 P 파 유무와 모양을 먼저 확인한다."
+   },
+   {
+    "k": "학습목표",
+    "v": "P 파가 없고 RR 간격이 완전히 불규칙한 좁은 QRS 빈맥을 빠른 심실 반응의 심방세동으로 판독하고, 다소성 심방빈맥·심방조동과 구별한다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 258: Atrial Fibrillation · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154 ## 출처 PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 12147 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202418Z_일일심전도_2026-12-08_3units_3q_d9707b1f",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "P 파 없이 RR 이 완전히 불규칙한 좁은 QRS 빈맥은 빠른 심실 반응의 심방세동이다",
+   "rival": [
+    "D"
+   ],
+   "discriminator": "QRS 앞에 P 파가 전혀 없고 기준선이 잘게 흔들린다 — 다소성 심방빈맥은 모양이 다른 P 파가 3가지 이상 보인다",
+   "steps": 2,
+   "chain": [
+    "영상: II 리듬 스트립의 RR 완전 불규칙, 어느 유도에도 P 파 없음, I·III·aVL 기준선의 잘게 흔들림",
+    "불규칙 RR + P 파 없음 + 세동파 + 심실 반응 약 105회/분 → 빠른 심실 반응의 심방세동"
+   ],
+   "key": [
+    {
+     "item": "영상: RR 간격 완전 불규칙, P 파 없음, 기준선의 잘게 흔들리는 세동파, 좁은 QRS",
+     "why": "심방세동의 세 가지 소견",
+     "also": []
+    },
+    {
+     "item": "맥박 104회/분이고 불규칙하다",
+     "why": "불규칙한 빈맥 — 진찰에서 이미 시사",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "갑상샘자극호르몬 1.8 mIU/L",
+     "why": "갑상샘항진증에 의한 빈맥 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "흉통이나 실신은 없다",
+     "why": "혈역학적으로 안정 — 응급 심율동전환 대상이 아니다",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "술은 주말마다 소주 두 병을 마신다",
+     "why": "음주는 심방세동의 유발 요인이나 판독을 정하지 않는다",
+     "also": []
+    }
+   ],
+   "summary": "RR 이 완전히 불규칙하고 P 파가 없으며 기준선이 잘게 흔들린다 — 심실 반응 약 105회/분의 심방세동이다.",
+   "switch": {
+    "choice": "D",
+    "condition": "QRS 앞에 모양이 다른 P 파가 3가지 이상 보이고 중증 COPD 악화 중이었다면 다소성 심방빈맥"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0932.png",
+   "caption": "12유도 심전도, 25 mm/s · 10 mm/mV, 3×4 + II 리듬 스트립 (PTB-XL ECG dataset, PhysioNet, CC BY 4.0 — 원신호 그대로 작도)",
+   "alt": "ECG 영상"
+  },
+  "attribution": {
+   "dataset": "PTB-XL, a large publicly available electrocardiography dataset",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+   "url": "https://physionet.org/content/ptb-xl/1.0.3/records500/12000/#files-panel",
+   "asset_id": "PTBXL-12147",
+   "text": "PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 12147"
+  },
+  "run_id": "20261207T202418Z_일일심전도_2026-12-08_3units_3q_d9707b1f",
+  "qid": "Q0001"
+ },
+ {
+  "id": "imaging-2026-0931",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "호흡기",
+  "kmleTopic": "",
+  "track": "weak",
+  "weakPoint": "",
+  "subject_file": "호흡기",
+  "setSubject": "통합(USMLE 과목 배분 — 하루 세트의 영상 반쪽 6칸)",
+  "subtopic": "Pulmonology — incidental lung nodule on trauma CT",
+  "type": "Pulmonology — incidental lung nodule on trauma CT",
+  "modality": "CT",
+  "step": "Step 2",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-12-08",
+  "vignette": "A 56-year-old woman is brought to the emergency department after falling from a ladder onto her right side. She has right-sided chest pain but no dyspnea. She has never smoked and has no history of cancer. Pulse is 88/min, respirations are 16/min, blood pressure is 128/80 mm Hg, and oxygen saturation is 98% on room air. Chest CT shows no rib fracture, pneumothorax, or hemothorax. One axial image is shown; the finding is solitary and measures 18 mm, and no previous chest imaging is available. She is discharged with analgesics.",
+  "question": "Which of the following is the most appropriate next step regarding the lung finding?",
+  "options": [
+   "CT-guided needle biopsy now",
+   "Surgical wedge resection now",
+   "No further imaging",
+   "Repeat chest CT in 6 to 12 months",
+   "PET-CT now"
+  ],
+  "answer": 4,
+  "explanationText": "- 정답 핵심: In the posterior part of the right lung there is a <b>hazy, round area of increased attenuation through which the vessels and lung structure remain visible</b> — a <b>ground-glass nodule</b> — with <b>no solid component</b>. For an incidental <b>solitary pure ground-glass nodule ≥6 mm</b>, the Fleischner Society recommends <b>CT at 6 to 12 months</b> to confirm persistence (many such nodules are transient inflammation or hemorrhage and disappear), then CT every 2 years until 5 years if it persists unchanged. Resection is considered only if it grows or develops a solid component.\n- 원리: <b>What ground glass is</b>: Attenuation that is higher than normal lung but does not hide vessels means that the air spaces are only partly filled or the alveolar walls are thickened — by blood, edema, inflammatory cells, or tumor cells growing along intact alveolar walls (lepidic growth).<br> <b>Why wait rather than act</b>: A new ground-glass nodule is often transient (infection, hemorrhage — after trauma too), so the first task is to confirm persistence. When a pure ground-glass nodule persists, the usual pathology is atypical adenomatous hyperplasia, adenocarcinoma in situ, or minimally invasive adenocarcinoma — lesions that grow over years and have near-100% survival after resection. Slow interval CT costs nothing in outcome.<br> <b>Why PET and needle biopsy are poor tools here</b>: Lepidic tumors have low cell density and low glucose uptake, so PET is often falsely negative; a needle through mostly aerated lung frequently misses diagnostic tissue. A developing <b>solid component</b> is what signals invasion — that is when the plan changes.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Pure ground-glass nodule ≥6 mm (answer)</th><th>Solid nodule &gt;8 mm</th></tr></thead><tbody> <tr><td>CT appearance</td><td>Hazy, <b>vessels visible through it</b></td><td>Soft-tissue density, hides vessels</td></tr> <tr><td>Usual cause if persistent</td><td>AAH/AIS/minimally invasive adenocarcinoma — slow growth</td><td>Invasive cancer, granuloma, hamartoma</td></tr> <tr><td>PET</td><td>Often falsely negative</td><td>Useful</td></tr> <tr><td>Fleischner 2017</td><td><b>CT at 6–12 months</b>, then every 2 years to 5 years</td><td>CT at 3 months, PET-CT, or tissue sampling</td></tr> </tbody></table> Size alone does not set the plan; the solid component does. A part-solid nodule ≥6 mm is rechecked sooner (3–6 months), and a growing solid part leads to resection.\n- 오답 이유:\n  - (A) Needle biopsy is chosen for a solid or part-solid nodule with a growing solid component; aerated ground glass gives a low yield.\n  - (B) Wedge resection becomes appropriate if this nodule persists and grows or develops a solid component on follow-up CT.\n  - (C) No follow-up is correct only for a pure ground-glass nodule smaller than 6 mm, which this 18-mm nodule is not.\n  - (E) PET-CT is useful for a solid nodule larger than 8 mm; low-density lepidic ground-glass lesions are often falsely negative on PET.\n- 함정: Rushing an incidental pure ground-glass nodule to PET or biopsy — first confirm it persists on CT in 6 to 12 months.\n- 제작 가정: 원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). LIDC-IDRI 는 CT 와 판독자 주석만 공개하고 나이·성별·병력이 없다 — 우연히 발견된 간유리 결절이 흔한 비흡연 중년 여성을 가정했다. 답은 영상의 순수 간유리 결절(고형 성분 없음)과 Fleischner 지침으로 가린다 (가정한 정보: 56-year-old woman · She has never smoked)\n- 학습목표: Recognize an incidental solitary pure ground-glass nodule ≥6 mm on chest CT and follow Fleischner 2017 — repeat CT in 6 to 12 months to confirm persistence rather than immediate PET or biopsy\n- 근거·출처: MacMahon H, Naidich DP, Goo JM, et al. Guidelines for Management of Incidental Pulmonary Nodules Detected on CT Images: From the Fleischner Society 2017. Radiology. 2017;284(1):228-243 · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 83: Neoplasms of the Lung · Armato SG 3rd, McLennan G, Bidaut L, et al. The Lung Image Database Consortium (LIDC) and Image Database Resource Initiative (IDRI): a completed reference database of lung nodules on CT scans. Med Phys. 2011;38(2):915-931\n\n## 출처\n- LIDC-IDRI, The Cancer Imaging Archive (CC BY 3.0) · series …39615169 · LIDC XML 판독 윤곽 · Creative Commons Attribution 3.0 Unported · https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "In the posterior part of the right lung there is a <b>hazy, round area of increased attenuation through which the vessels and lung structure remain visible</b> — a <b>ground-glass nodule</b> — with <b>no solid component</b>. For an incidental <b>solitary pure ground-glass nodule ≥6 mm</b>, the Fleischner Society recommends <b>CT at 6 to 12 months</b> to confirm persistence (many such nodules are transient inflammation or hemorrhage and disappear), then CT every 2 years until 5 years if it persists unchanged. Resection is considered only if it grows or develops a solid component."
+   },
+   {
+    "k": "원리",
+    "v": "<b>What ground glass is</b>: Attenuation that is higher than normal lung but does not hide vessels means that the air spaces are only partly filled or the alveolar walls are thickened — by blood, edema, inflammatory cells, or tumor cells growing along intact alveolar walls (lepidic growth).<br> <b>Why wait rather than act</b>: A new ground-glass nodule is often transient (infection, hemorrhage — after trauma too), so the first task is to confirm persistence. When a pure ground-glass nodule persists, the usual pathology is atypical adenomatous hyperplasia, adenocarcinoma in situ, or minimally invasive adenocarcinoma — lesions that grow over years and have near-100% survival after resection. Slow interval CT costs nothing in outcome.<br> <b>Why PET and needle biopsy are poor tools here</b>: Lepidic tumors have low cell density and low glucose uptake, so PET is often falsely negative; a needle through mostly aerated lung frequently misses diagnostic tissue. A developing <b>solid component</b> is what signals invasion — that is when the plan changes."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Pure ground-glass nodule ≥6 mm (answer)</th><th>Solid nodule &gt;8 mm</th></tr></thead><tbody> <tr><td>CT appearance</td><td>Hazy, <b>vessels visible through it</b></td><td>Soft-tissue density, hides vessels</td></tr> <tr><td>Usual cause if persistent</td><td>AAH/AIS/minimally invasive adenocarcinoma — slow growth</td><td>Invasive cancer, granuloma, hamartoma</td></tr> <tr><td>PET</td><td>Often falsely negative</td><td>Useful</td></tr> <tr><td>Fleischner 2017</td><td><b>CT at 6–12 months</b>, then every 2 years to 5 years</td><td>CT at 3 months, PET-CT, or tissue sampling</td></tr> </tbody></table> Size alone does not set the plan; the solid component does. A part-solid nodule ≥6 mm is rechecked sooner (3–6 months), and a growing solid part leads to resection."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(A) Needle biopsy is chosen for a solid or part-solid nodule with a growing solid component; aerated ground glass gives a low yield.\n(B) Wedge resection becomes appropriate if this nodule persists and grows or develops a solid component on follow-up CT.\n(C) No follow-up is correct only for a pure ground-glass nodule smaller than 6 mm, which this 18-mm nodule is not.\n(E) PET-CT is useful for a solid nodule larger than 8 mm; low-density lepidic ground-glass lesions are often falsely negative on PET."
+   },
+   {
+    "k": "함정",
+    "v": "Rushing an incidental pure ground-glass nodule to PET or biopsy — first confirm it persists on CT in 6 to 12 months."
+   },
+   {
+    "k": "제작 가정",
+    "v": "원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). LIDC-IDRI 는 CT 와 판독자 주석만 공개하고 나이·성별·병력이 없다 — 우연히 발견된 간유리 결절이 흔한 비흡연 중년 여성을 가정했다. 답은 영상의 순수 간유리 결절(고형 성분 없음)과 Fleischner 지침으로 가린다 (가정한 정보: 56-year-old woman · She has never smoked)"
+   },
+   {
+    "k": "학습목표",
+    "v": "Recognize an incidental solitary pure ground-glass nodule ≥6 mm on chest CT and follow Fleischner 2017 — repeat CT in 6 to 12 months to confirm persistence rather than immediate PET or biopsy"
+   },
+   {
+    "k": "근거·출처",
+    "v": "MacMahon H, Naidich DP, Goo JM, et al. Guidelines for Management of Incidental Pulmonary Nodules Detected on CT Images: From the Fleischner Society 2017. Radiology. 2017;284(1):228-243 · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 83: Neoplasms of the Lung · Armato SG 3rd, McLennan G, Bidaut L, et al. The Lung Image Database Consortium (LIDC) and Image Database Resource Initiative (IDRI): a completed reference database of lung nodules on CT scans. Med Phys. 2011;38(2):915-931 ## 출처 LIDC-IDRI, The Cancer Imaging Archive (CC BY 3.0) · series …39615169 · LIDC XML 판독 윤곽 · Creative Commons Attribution 3.0 Unported · https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202156Z_일일영상_2026-12-08_6units_6q_f52dff75",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "다음 처치",
+   "decision": "우연히 발견된 단일 순수 간유리 결절(6 mm 이상, 고형 성분 없음)은 지속 여부를 보려고 6~12개월 뒤 CT 를 다시 찍는다",
+   "rival": [
+    "E"
+   ],
+   "discriminator": "결절 안으로 혈관이 보이는 순수 간유리 음영이고 고형 성분이 없다 — PET 는 8 mm 넘는 고형 결절에서 쓸모 있고 간유리 병변에서는 위음성이 흔하다",
+   "steps": 2,
+   "chain": [
+    "영상: 오른쪽 폐 뒤쪽, 혈관이 비쳐 보이는 1.8 cm 간유리 결절, 고형 성분 없음 → 단일 순수 간유리 결절",
+    "Fleischner 2017: 단일 순수 간유리 결절 6 mm 이상 → 6~12개월 뒤 CT 로 지속 확인"
+   ],
+   "key": [
+    {
+     "item": "영상: 오른쪽 폐 뒤쪽의 혈관이 비쳐 보이는 둥근 간유리 음영, 고형 성분 없음",
+     "why": "순수 간유리 결절",
+     "also": []
+    },
+    {
+     "item": "the finding is solitary and measures 18 mm",
+     "why": "6 mm 이상 단일 결절 — 추적 대상",
+     "also": []
+    },
+    {
+     "item": "no previous chest imaging is available",
+     "why": "지속 여부를 아직 모른다",
+     "also": []
+    }
+   ],
+   "ruleOut": [],
+   "management": [
+    {
+     "item": "She has never smoked and has no history of cancer",
+     "why": "가정한 정보 포함 — Fleischner 대상(암 병력 없는 성인)이라는 조건, 간유리 결절 추적 간격은 흡연과 무관",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "Chest CT shows no rib fracture, pneumothorax, or hemothorax",
+     "why": "외상 평가 — 결절 처치와 무관",
+     "also": []
+    }
+   ],
+   "summary": "외상 CT 에서 우연히 1.8 cm 단일 순수 간유리 결절이 보였다. 고형 성분이 없어 PET·생검보다 6~12개월 뒤 CT 로 지속 여부를 먼저 확인한다.",
+   "switch": {
+    "choice": "A",
+    "condition": "결절에 6 mm 넘는 고형 성분이 있고 추적 중 커졌다면 조직 확인(생검) 또는 절제"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0931.png",
+   "caption": "Axial chest CT, lung window, standard display orientation (patient's right on the viewer's left) (The Cancer Imaging Archive, CC BY 3.0; converted from DICOM with windowing only) ※ The source dataset does not disclose age, sex, or history — the age, sex, and clinical scenario in the stem were assigned for this item; the image findings are unchanged",
+   "alt": "CT 영상"
+  },
+  "attribution": {
+   "dataset": "TCIA LIDC-IDRI (Lung Image Database Consortium)",
+   "license": "Creative Commons Attribution 3.0 Unported",
+   "license_url": "https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/",
+   "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.14519.5.2.1.6279.6001.296738183013079390785739615169",
+   "asset_id": "TCIA-LIDC_IDRI-NOD704375428520",
+   "text": "LIDC-IDRI, The Cancer Imaging Archive (CC BY 3.0) · series …39615169 · LIDC XML 판독 윤곽"
+  },
+  "run_id": "20261207T202156Z_일일영상_2026-12-08_6units_6q_f52dff75",
+  "qid": "Q0006"
+ },
+ {
+  "id": "imaging-2026-0930",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "이비인후과",
+  "kmleTopic": "",
+  "track": "base",
+  "weakPoint": "",
+  "subject_file": "이비인후과",
+  "setSubject": "통합(USMLE 과목 배분 — 하루 세트의 영상 반쪽 6칸)",
+  "subtopic": "ENT — recurrent painless ear discharge",
+  "type": "ENT — recurrent painless ear discharge",
+  "modality": "OTOSCOPY",
+  "step": "Step 2",
+  "difficulty": 3,
+  "difficultyLabel": "중",
+  "created": "2026-12-08",
+  "vignette": "A 38-year-old woman comes to the physician because of intermittent painless discharge from her right ear for 3 years, usually after colds or swimming, and gradually decreased hearing in that ear. She had repeated ear infections as a child. The discharge stopped 2 weeks ago. She has no fever, vertigo, or facial weakness. Temperature is 36.8°C. The external ear canal is dry and not tender. A tuning fork placed on the forehead is heard louder in the right ear. An otoscopic photograph of the right tympanic membrane is shown.",
+  "question": "Which of the following is the most likely diagnosis?",
+  "options": [
+   "Chronic otitis media with central perforation",
+   "Cholesteatoma",
+   "Acute otitis media",
+   "Otitis media with effusion",
+   "Acute otitis externa"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답 핵심: The photograph shows a <b>large hole in the central part of the tympanic membrane</b> through which the <b>moist pink mucosa of the middle ear</b> is seen. The remaining drum is <b>thick and chalky white</b> (scarring/tympanosclerosis), the <b>rim (annulus) is preserved all around</b>, and there is <b>no white keratin debris or retraction pocket</b> in the upper part. Years of painless discharge after colds or water exposure with conductive hearing loss (Weber lateralizing to the affected ear) and a <b>central perforation</b> is <b>chronic otitis media</b> (the so-called safe type) — currently inactive because the ear is dry.\n- 원리: <b>Why \"central\" means \"safe\"</b>: A central perforation has drum all around it, so squamous epithelium from the canal has no free edge to grow in along. In cholesteatoma, a retraction pocket or a marginal/attic defect lets keratinizing squamous epithelium migrate into the middle ear, where it accumulates as keratin and erodes the ossicles, the bony labyrinth and the facial canal through enzyme release and pressure.<br> <b>Why the discharge comes after colds and swimming</b>: The open drum lets nasopharyngeal pathogens (via the eustachian tube) or water from the canal reach the middle-ear mucosa, which becomes inflamed and secretes mucopurulent fluid. The discharge is painless because the pressure that causes pain in acute otitis media cannot build up behind a perforated drum.<br> <b>Why hearing is conductive</b>: Sound pressure acts on both sides of the perforated drum and the ossicular chain may be scarred, so less energy reaches the cochlea; in conductive loss the bone-conducted Weber tone lateralizes to the bad ear.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Chronic otitis media, central perforation (answer)</th><th>Cholesteatoma</th></tr></thead><tbody> <tr><td>Location of defect</td><td><b>Central</b>, annulus intact</td><td>Attic (pars flaccida) or posterosuperior margin</td></tr> <tr><td>What is seen</td><td>Middle-ear mucosa through the hole, white scarred remnant</td><td><b>Pearly white keratin debris</b>, retraction pocket</td></tr> <tr><td>Discharge</td><td>Mucoid, intermittent, odorless</td><td>Scant, persistent, foul-smelling</td></tr> <tr><td>Risk</td><td>Low (\"safe\")</td><td>Bone erosion — ossicles, labyrinth, facial nerve, intracranial</td></tr> </tbody></table> Both cause chronic discharge and conductive loss; the position of the defect and keratin debris decide which.\n- 오답 이유:\n  - (B) Cholesteatoma would be favored by a defect in the attic or posterosuperior margin filled with pearly keratin debris and a foul-smelling discharge.\n  - (C) Acute otitis media would show a red, bulging intact drum with ear pain and fever, typically after a few days of an upper respiratory infection.\n  - (D) Otitis media with effusion would show an intact, dull, retracted drum with an air-fluid level or bubbles, not a hole.\n  - (E) Acute otitis externa would cause a painful, swollen canal with tenderness on tragal pressure; this canal is dry and nontender.\n- 함정: Calling any chronic draining ear a cholesteatoma — look for a central hole with an intact rim versus an attic/marginal pocket with keratin.\n- 제작 가정: 원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). Ear imagery database 는 고막 사진과 진단 분류만 공개하고 나이·성별·병력이 없다 — 만성 중이염이 흔한 어린 시절 반복 중이염 병력의 성인 여성을 가정했다. 답은 고막의 중앙 천공(고리 보존, 각질 덩어리 없음)으로 가린다 (가정한 정보: 38-year-old woman · repeated ear infections as a child)\n- 학습목표: Recognize a central tympanic membrane perforation with an intact annulus and no keratin debris as chronic otitis media and distinguish it from cholesteatoma\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 37: Upper Respiratory Symptoms, Including Earache, Sinus Symptoms, and Sore Throat · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 36: Disorders of Hearing · Viscaino M, Maass JC, Delano PH, et al. Computer-aided diagnosis of external and middle ear conditions: a machine learning approach. PLoS One. 2020;15(3):e0229226\n\n## 출처\n- Ear imagery database (figshare, CC0) · CC0 · https://creativecommons.org/publicdomain/zero/1.0/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "The photograph shows a <b>large hole in the central part of the tympanic membrane</b> through which the <b>moist pink mucosa of the middle ear</b> is seen. The remaining drum is <b>thick and chalky white</b> (scarring/tympanosclerosis), the <b>rim (annulus) is preserved all around</b>, and there is <b>no white keratin debris or retraction pocket</b> in the upper part. Years of painless discharge after colds or water exposure with conductive hearing loss (Weber lateralizing to the affected ear) and a <b>central perforation</b> is <b>chronic otitis media</b> (the so-called safe type) — currently inactive because the ear is dry."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Why \"central\" means \"safe\"</b>: A central perforation has drum all around it, so squamous epithelium from the canal has no free edge to grow in along. In cholesteatoma, a retraction pocket or a marginal/attic defect lets keratinizing squamous epithelium migrate into the middle ear, where it accumulates as keratin and erodes the ossicles, the bony labyrinth and the facial canal through enzyme release and pressure.<br> <b>Why the discharge comes after colds and swimming</b>: The open drum lets nasopharyngeal pathogens (via the eustachian tube) or water from the canal reach the middle-ear mucosa, which becomes inflamed and secretes mucopurulent fluid. The discharge is painless because the pressure that causes pain in acute otitis media cannot build up behind a perforated drum.<br> <b>Why hearing is conductive</b>: Sound pressure acts on both sides of the perforated drum and the ossicular chain may be scarred, so less energy reaches the cochlea; in conductive loss the bone-conducted Weber tone lateralizes to the bad ear."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Chronic otitis media, central perforation (answer)</th><th>Cholesteatoma</th></tr></thead><tbody> <tr><td>Location of defect</td><td><b>Central</b>, annulus intact</td><td>Attic (pars flaccida) or posterosuperior margin</td></tr> <tr><td>What is seen</td><td>Middle-ear mucosa through the hole, white scarred remnant</td><td><b>Pearly white keratin debris</b>, retraction pocket</td></tr> <tr><td>Discharge</td><td>Mucoid, intermittent, odorless</td><td>Scant, persistent, foul-smelling</td></tr> <tr><td>Risk</td><td>Low (\"safe\")</td><td>Bone erosion — ossicles, labyrinth, facial nerve, intracranial</td></tr> </tbody></table> Both cause chronic discharge and conductive loss; the position of the defect and keratin debris decide which."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(B) Cholesteatoma would be favored by a defect in the attic or posterosuperior margin filled with pearly keratin debris and a foul-smelling discharge.\n(C) Acute otitis media would show a red, bulging intact drum with ear pain and fever, typically after a few days of an upper respiratory infection.\n(D) Otitis media with effusion would show an intact, dull, retracted drum with an air-fluid level or bubbles, not a hole.\n(E) Acute otitis externa would cause a painful, swollen canal with tenderness on tragal pressure; this canal is dry and nontender."
+   },
+   {
+    "k": "함정",
+    "v": "Calling any chronic draining ear a cholesteatoma — look for a central hole with an intact rim versus an attic/marginal pocket with keratin."
+   },
+   {
+    "k": "제작 가정",
+    "v": "원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). Ear imagery database 는 고막 사진과 진단 분류만 공개하고 나이·성별·병력이 없다 — 만성 중이염이 흔한 어린 시절 반복 중이염 병력의 성인 여성을 가정했다. 답은 고막의 중앙 천공(고리 보존, 각질 덩어리 없음)으로 가린다 (가정한 정보: 38-year-old woman · repeated ear infections as a child)"
+   },
+   {
+    "k": "학습목표",
+    "v": "Recognize a central tympanic membrane perforation with an intact annulus and no keratin debris as chronic otitis media and distinguish it from cholesteatoma"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 37: Upper Respiratory Symptoms, Including Earache, Sinus Symptoms, and Sore Throat · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 36: Disorders of Hearing · Viscaino M, Maass JC, Delano PH, et al. Computer-aided diagnosis of external and middle ear conditions: a machine learning approach. PLoS One. 2020;15(3):e0229226 ## 출처 Ear imagery database (figshare, CC0) · CC0 · https://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202156Z_일일영상_2026-12-08_6units_6q_f52dff75",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "고리가 보존된 고막 중앙의 큰 천공으로 중이 점막이 보이고 각질 덩어리가 없으면 만성 중이염(안전형)이다",
+   "rival": [
+    "B"
+   ],
+   "discriminator": "천공이 중앙이고 고리가 남아 있으며 진주 같은 흰 각질이 없다 — 진주종은 상고실·변연부 결손과 각질 덩어리를 보인다",
+   "steps": 2,
+   "chain": [
+    "영상: 고막 중앙의 큰 천공, 고리 보존, 남은 고막은 두껍고 하얗다, 각질 덩어리 없음 → 중앙 천공",
+    "반복되는 무통성 이루 + 전음성 난청 + 중앙 천공 → 만성 중이염(현재 비활동기)"
+   ],
+   "key": [
+    {
+     "item": "영상: 고막 중앙의 큰 천공으로 중이 점막이 보이고, 남은 고막은 두껍고 하얗고, 가장자리 고리가 남아 있으며 각질 덩어리가 없음",
+     "why": "만성 중이염의 중앙 천공",
+     "also": []
+    },
+    {
+     "item": "intermittent painless discharge from her right ear for 3 years",
+     "why": "만성 중이염의 반복 이루",
+     "also": []
+    },
+    {
+     "item": "A tuning fork placed on the forehead is heard louder in the right ear",
+     "why": "같은 쪽 전음성 난청",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "She has no fever, vertigo, or facial weakness",
+     "why": "진주종·합병증(미로누공·안면신경 침범) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "The external ear canal is dry and not tender",
+     "why": "외이도염 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "She had repeated ear infections as a child",
+     "why": "가정한 정보 — 흔한 배경이나 진단을 가르지 않는다",
+     "also": []
+    }
+   ],
+   "summary": "고리가 남은 고막 중앙 천공으로 중이 점막이 보이고 각질이 없다. 반복되는 무통성 이루·전음성 난청과 함께 만성 중이염(안전형)이다.",
+   "switch": {
+    "choice": "B",
+    "condition": "상고실(이완부)에 진주 같은 흰 각질 덩어리가 찬 결손과 악취 나는 이루가 있었다면 진주종"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0930.jpg",
+   "caption": "Otoscopic photograph of the tympanic membrane, as in the original (Ear imagery database, CC0 — no crop or adjustment) ※ The source dataset does not disclose age, sex, or history — the age, sex, and clinical scenario in the stem were assigned for this item; the image findings are unchanged",
+   "alt": "OTOSCOPY 영상"
+  },
+  "attribution": {
+   "dataset": "Ear imagery database (Viscaino & Auat Cheein — otoscopic tympanic membrane images)",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://figshare.com/articles/dataset/Ear_imagery_database/11886630",
+   "asset_id": "EAR-com_test_o9",
+   "text": "Ear imagery database (figshare, CC0)"
+  },
+  "run_id": "20261207T202156Z_일일영상_2026-12-08_6units_6q_f52dff75",
+  "qid": "Q0005"
+ },
+ {
+  "id": "imaging-2026-0929",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "소아과",
+  "kmleTopic": "",
+  "track": "weak",
+  "weakPoint": "",
+  "subject_file": "소아과",
+  "setSubject": "통합(USMLE 과목 배분 — 하루 세트의 영상 반쪽 6칸)",
+  "subtopic": "Neonatology — monitor alarms in a preterm infant",
+  "type": "Neonatology — monitor alarms in a preterm infant",
+  "modality": "NICU_MONITOR",
+  "step": "Step 2",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-12-08",
+  "vignette": "A male infant born at 29 weeks' gestation is in the neonatal intensive care unit at a postmenstrual age of 32 weeks. He weighs 2.1 kg, breathes room air without support, and is fed by nasogastric tube. Over the past 2 days, the monitor has alarmed 8 to 10 times daily; nurses note pauses in breathing with pallor, each resolving with gentle stimulation. Temperature is 36.9°C. He is feeding well, and the abdomen is soft and not distended. Hematocrit is 38%, serum glucose is 76 mg/dL, and C-reactive protein is normal; blood cultures show no growth. Cranial ultrasonography is normal. A 2-minute monitor recording during an alarm is shown.",
+  "question": "Which of the following is the most appropriate pharmacotherapy?",
+  "options": [
+   "Adenosine receptor antagonist",
+   "Muscarinic receptor antagonist",
+   "β-Adrenergic receptor agonist",
+   "GABA-A receptor modulator",
+   "Dopamine receptor agonist"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답 핵심: The top trace shows the instantaneous heart rate falling abruptly from about 150/min to a <b>nadir of about 65/min</b> for roughly 10 seconds (shaded band) and then <b>recovering on its own</b>; the ECG strip shows narrow QRS complexes without a conduction block. Recurrent self-limited bradycardia with pauses in breathing in an infant born before 34 weeks, with <b>sepsis, anemia, hypoglycemia, intracranial hemorrhage and feeding problems made unlikely</b>, is <b>apnea of prematurity</b>: the immature brainstem responds weakly to CO<sub>2</sub> and hypoxia, and breathing pauses lead to hypoxemia and reflex bradycardia. The treatment is a methylxanthine — <b>caffeine citrate</b>, an <b>adenosine receptor antagonist</b> that blocks the inhibitory effect of adenosine on the respiratory centers.\n- 원리: <b>Why adenosine matters in the preterm brainstem</b>: Adenosine, released by hypoxic or immature neurons, acts on A1 and A2A receptors to depress respiratory drive — a protective brake in the fetus that becomes a liability after birth. Caffeine blocks these receptors, increasing central sensitivity to CO<sub>2</sub>, minute ventilation and diaphragm contractility, so breathing pauses become shorter and rarer.<br> <b>Why the heart slows</b>: In apnea of prematurity the bradycardia is secondary — hypoxemia from the pause stimulates the carotid body, and in the immature infant this produces a vagal reflex slowing of the heart. Treating the breathing control treats the bradycardia; giving a drug aimed at the heart alone leaves the apnea untouched.<br> <b>Why caffeine rather than theophylline</b>: Caffeine has a long half-life in neonates (once-daily dosing), a wide therapeutic margin and fewer adverse effects; in a large randomized trial it reduced bronchopulmonary dysplasia and improved survival without neurodevelopmental disability. Phosphodiesterase inhibition, the textbook mechanism of methylxanthines, occurs only at higher concentrations than those used clinically.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Adenosine receptor antagonist — caffeine (answer)</th><th>Muscarinic receptor antagonist — atropine</th></tr></thead><tbody> <tr><td>Target</td><td><b>Central respiratory control</b> (the cause)</td><td>Vagal effect on the sinoatrial node (the consequence)</td></tr> <tr><td>Effect on the pauses</td><td><b>Fewer and shorter</b></td><td>None</td></tr> <tr><td>Use</td><td>Daily maintenance for apnea of prematurity</td><td>Symptomatic bradycardia from vagal stimulation, e.g., before intubation</td></tr> </tbody></table> The bradycardia here is a downstream reflex of a breathing pause — treat the pause, not the heart rate.\n- 오답 이유:\n  - (B) A muscarinic antagonist (atropine) is used for vagally mediated bradycardia during procedures such as intubation; it does not reduce the breathing pauses.\n  - (C) A β-adrenergic agonist would be considered for persistent bradycardia from heart block or poor cardiac output, which this self-recovering narrow-QRS trace does not show.\n  - (D) GABA-A modulators such as phenobarbital treat neonatal seizures, which can present as apnea, but they depress respiratory drive and would worsen apnea of prematurity.\n  - (E) Dopamine receptor agonists are not used for apnea; dopamine infusion supports blood pressure in neonatal shock, and this infant is stable.\n- 함정: Treating the heart rate — the bradycardia of apnea of prematurity is a reflex to hypoxemia, so the drug targets central breathing control.\n- 제작 가정: 원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). PICS 데이터베이스는 교정 나이(32 3/7주)·체중(2.1 kg)만 공개하고 성별·출생 주수·병력이 없다 — 미숙아 무호흡이 흔한 재태 29주 출생 남아를 가정했다. 답은 감시 기록의 반복 서맥(최저 약 65회/분)과 다른 원인을 낮추는 소견으로 가린다 (가정한 정보: male infant · born at 29 weeks' gestation)\n- 학습목표: Read a self-limited bradycardia event (nadir about 65/min) on a preterm infant's cardiorespiratory monitor and treat apnea of prematurity, once other causes are unlikely, with an adenosine receptor antagonist (caffeine)\n- 근거·출처: Eichenwald EC; Committee on Fetus and Newborn, American Academy of Pediatrics. Apnea of Prematurity. Pediatrics. 2016;137(1):e20153757 · Schmidt B, Roberts RS, Davis P, et al. Caffeine therapy for apnea of prematurity. N Engl J Med. 2006;354(20):2112-2121\n\n## 출처\n- Preterm Infant Cardio-Respiratory Signals Database (PhysioNet, ODC-By 1.0) · infant8 · Open Data Commons Attribution License v1.0 · https://physionet.org/about/licenses/open-data-commons-attribution-license-v10/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "The top trace shows the instantaneous heart rate falling abruptly from about 150/min to a <b>nadir of about 65/min</b> for roughly 10 seconds (shaded band) and then <b>recovering on its own</b>; the ECG strip shows narrow QRS complexes without a conduction block. Recurrent self-limited bradycardia with pauses in breathing in an infant born before 34 weeks, with <b>sepsis, anemia, hypoglycemia, intracranial hemorrhage and feeding problems made unlikely</b>, is <b>apnea of prematurity</b>: the immature brainstem responds weakly to CO<sub>2</sub> and hypoxia, and breathing pauses lead to hypoxemia and reflex bradycardia. The treatment is a methylxanthine — <b>caffeine citrate</b>, an <b>adenosine receptor antagonist</b> that blocks the inhibitory effect of adenosine on the respiratory centers."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Why adenosine matters in the preterm brainstem</b>: Adenosine, released by hypoxic or immature neurons, acts on A1 and A2A receptors to depress respiratory drive — a protective brake in the fetus that becomes a liability after birth. Caffeine blocks these receptors, increasing central sensitivity to CO<sub>2</sub>, minute ventilation and diaphragm contractility, so breathing pauses become shorter and rarer.<br> <b>Why the heart slows</b>: In apnea of prematurity the bradycardia is secondary — hypoxemia from the pause stimulates the carotid body, and in the immature infant this produces a vagal reflex slowing of the heart. Treating the breathing control treats the bradycardia; giving a drug aimed at the heart alone leaves the apnea untouched.<br> <b>Why caffeine rather than theophylline</b>: Caffeine has a long half-life in neonates (once-daily dosing), a wide therapeutic margin and fewer adverse effects; in a large randomized trial it reduced bronchopulmonary dysplasia and improved survival without neurodevelopmental disability. Phosphodiesterase inhibition, the textbook mechanism of methylxanthines, occurs only at higher concentrations than those used clinically."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Adenosine receptor antagonist — caffeine (answer)</th><th>Muscarinic receptor antagonist — atropine</th></tr></thead><tbody> <tr><td>Target</td><td><b>Central respiratory control</b> (the cause)</td><td>Vagal effect on the sinoatrial node (the consequence)</td></tr> <tr><td>Effect on the pauses</td><td><b>Fewer and shorter</b></td><td>None</td></tr> <tr><td>Use</td><td>Daily maintenance for apnea of prematurity</td><td>Symptomatic bradycardia from vagal stimulation, e.g., before intubation</td></tr> </tbody></table> The bradycardia here is a downstream reflex of a breathing pause — treat the pause, not the heart rate."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(B) A muscarinic antagonist (atropine) is used for vagally mediated bradycardia during procedures such as intubation; it does not reduce the breathing pauses.\n(C) A β-adrenergic agonist would be considered for persistent bradycardia from heart block or poor cardiac output, which this self-recovering narrow-QRS trace does not show.\n(D) GABA-A modulators such as phenobarbital treat neonatal seizures, which can present as apnea, but they depress respiratory drive and would worsen apnea of prematurity.\n(E) Dopamine receptor agonists are not used for apnea; dopamine infusion supports blood pressure in neonatal shock, and this infant is stable."
+   },
+   {
+    "k": "함정",
+    "v": "Treating the heart rate — the bradycardia of apnea of prematurity is a reflex to hypoxemia, so the drug targets central breathing control."
+   },
+   {
+    "k": "제작 가정",
+    "v": "원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). PICS 데이터베이스는 교정 나이(32 3/7주)·체중(2.1 kg)만 공개하고 성별·출생 주수·병력이 없다 — 미숙아 무호흡이 흔한 재태 29주 출생 남아를 가정했다. 답은 감시 기록의 반복 서맥(최저 약 65회/분)과 다른 원인을 낮추는 소견으로 가린다 (가정한 정보: male infant · born at 29 weeks' gestation)"
+   },
+   {
+    "k": "학습목표",
+    "v": "Read a self-limited bradycardia event (nadir about 65/min) on a preterm infant's cardiorespiratory monitor and treat apnea of prematurity, once other causes are unlikely, with an adenosine receptor antagonist (caffeine)"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Eichenwald EC; Committee on Fetus and Newborn, American Academy of Pediatrics. Apnea of Prematurity. Pediatrics. 2016;137(1):e20153757 · Schmidt B, Roberts RS, Davis P, et al. Caffeine therapy for apnea of prematurity. N Engl J Med. 2006;354(20):2112-2121 ## 출처 Preterm Infant Cardio-Respiratory Signals Database (PhysioNet, ODC-By 1.0) · infant8 · Open Data Commons Attribution License v1.0 · https://physionet.org/about/licenses/open-data-commons-attribution-license-v10/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202156Z_일일영상_2026-12-08_6units_6q_f52dff75",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "다른 원인을 낮춘 미숙아의 반복되는 자연 회복 서맥과 호흡 멈춤은 미숙아 무호흡이다 — 치료는 아데노신 수용체 길항제 카페인",
+   "rival": [
+    "B"
+   ],
+   "discriminator": "서맥이 호흡 멈춤에 따른 반사(저산소)이고 스스로 회복된다 — 아트로핀은 미주신경성 서맥에 쓰고 무호흡을 줄이지 못한다",
+   "steps": 3,
+   "chain": [
+    "영상: 심박수가 약 150 에서 약 65회/분까지 10초가량 떨어졌다 스스로 회복, QRS 좁음 → 미숙아의 서맥 사건",
+    "패혈증·빈혈·저혈당·뇌출혈·수유 문제 가능성 낮음 + 호흡 멈춤 → 미숙아 무호흡",
+    "호흡 중추의 아데노신 억제를 푼다 → 아데노신 수용체 길항제(카페인)"
+   ],
+   "key": [
+    {
+     "item": "영상: 순간 심박수가 약 150 에서 최저 약 65회/분까지 약 10초 떨어졌다가 스스로 회복, 심전도 QRS 좁음",
+     "why": "자연 회복되는 서맥 사건",
+     "also": []
+    },
+    {
+     "item": "nurses note pauses in breathing with pallor, each resolving with gentle stimulation",
+     "why": "미숙아 무호흡의 전형적 경과",
+     "also": []
+    },
+    {
+     "item": "postmenstrual age of 32 weeks",
+     "why": "원 자료의 교정 나이 — 34주 미만 미숙아(무호흡 위험군)",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "C-reactive protein is normal; blood cultures show no growth",
+     "why": "패혈증 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "Hematocrit is 38%",
+     "why": "빈혈에 의한 무호흡 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "serum glucose is 76 mg/dL",
+     "why": "저혈당 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "Cranial ultrasonography is normal",
+     "why": "뇌실내출혈 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "born at 29 weeks' gestation",
+     "why": "가정한 정보 — 미숙아라는 배경, 판단은 교정 나이와 기록으로",
+     "also": []
+    }
+   ],
+   "summary": "미숙아 감시 기록에서 자연 회복되는 서맥이 반복되고 다른 원인을 낮추는 소견이 있다 — 미숙아 무호흡이다. 호흡 중추의 아데노신 억제를 푸는 카페인(아데노신 수용체 길항제)을 쓴다.",
+   "switch": {
+    "choice": "D",
+    "condition": "무호흡과 함께 눈 깜박임·씹기 같은 미세 발작과 뇌파 이상이 있었다면 신생아 경련으로 보고 항경련제"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0929.png",
+   "caption": "Neonatal intensive care cardiorespiratory monitor recording, 120 seconds — top: instantaneous heart rate (/min), middle: chest respiratory signal, bottom: part of the ECG (25 mm/s); the gray band marks the alarm (PhysioNet, ODC-By 1.0 — plotted from the original signals, no other marks) ※ The source dataset does not disclose age, sex, or history — the age, sex, and clinical scenario in the stem were assigned for this item; the image findings are unchanged",
+   "alt": "NICU_MONITOR 영상"
+  },
+  "attribution": {
+   "dataset": "Preterm Infant Cardio-Respiratory Signals Database (PhysioNet picsdb)",
+   "license": "Open Data Commons Attribution License v1.0",
+   "license_url": "https://physionet.org/about/licenses/open-data-commons-attribution-license-v10/",
+   "url": "https://physionet.org/content/picsdb/1.0.0/",
+   "asset_id": "PICS-infant8_3955s",
+   "text": "Preterm Infant Cardio-Respiratory Signals Database (PhysioNet, ODC-By 1.0) · infant8"
+  },
+  "run_id": "20261207T202156Z_일일영상_2026-12-08_6units_6q_f52dff75",
+  "qid": "Q0004"
+ },
+ {
+  "id": "imaging-2026-0928",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "감염",
+  "kmleTopic": "",
+  "track": "base",
+  "weakPoint": "",
+  "subject_file": "감염",
+  "setSubject": "통합(USMLE 과목 배분 — 하루 세트의 영상 반쪽 6칸)",
+  "subtopic": "Infectious disease — confused traveler with fever",
+  "type": "Infectious disease — confused traveler with fever",
+  "modality": "BLOOD_SMEAR",
+  "step": "Step 2",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-12-08",
+  "vignette": "A 34-year-old man is brought to the emergency department because of fever, headache, and myalgias for 4 days and increasing confusion since this morning. He returned from a 3-week business trip to Nigeria 10 days ago. He did not take malaria prophylaxis. Temperature is 39.8°C, pulse is 118/min, respirations are 24/min, and blood pressure is 104/62 mm Hg. He is oriented only to person. The neck is supple, and there are no focal neurologic deficits. Hemoglobin is 10.1 g/dL, platelet count is 48,000/mm3, and serum glucose is 92 mg/dL. A thin peripheral blood smear is shown.",
+  "question": "Which of the following best explains this patient's neurologic findings?",
+  "options": [
+   "Hypoglycemia caused by parasite glucose consumption",
+   "Infected erythrocytes adhering to cerebral microvascular endothelium",
+   "Relapse of parasites from dormant liver-stage hypnozoites",
+   "Immune-complex vasculitis of the cerebral arteries",
+   "Direct invasion of brain parenchyma by sporozoites"
+  ],
+  "answer": 2,
+  "explanationText": "- 정답 핵심: The smear shows <b>red cells of normal size</b>, several containing <b>delicate ring forms</b>, some with <b>double chromatin dots</b> and some lying flat against the cell edge (appliqué forms); <b>no larger trophozoites or schizonts</b> are seen. Only rings in normal-sized cells, in a febrile traveler returning from West Africa, is <b>Plasmodium falciparum</b>. Mature falciparum stages are absent from the peripheral smear because they <b>express PfEMP1 on knobs of the red cell membrane and stick to endothelium (ICAM-1, EPCR)</b> in deep microvessels. In the brain this <b>sequestration</b> obstructs flow and activates endothelium, causing <b>cerebral malaria</b> — fever with impaired consciousness, as here.\n- 원리: <b>Why falciparum hides its mature stages</b>: About 24 hours into its 48-hour cycle, the parasite inserts PfEMP1 into knob-like protrusions on the red cell surface. These knobs bind endothelial receptors, so trophozoite- and schizont-infected cells leave the circulation and stay in capillaries and venules of the brain, placenta, kidney and gut. The blood film therefore shows mostly young rings — the clue that separates <i>P. falciparum</i> from <i>P. vivax</i> and <i>P. ovale</i>, where all stages circulate in enlarged red cells.<br> <b>Why sequestration damages the brain</b>: Packed, rigid infected cells (plus rosettes of uninfected cells) slow microvascular flow, while bound parasites trigger cytokine release and breakdown of the blood–brain barrier, producing brain swelling and coma. The parasite never leaves the vessels.<br> <b>Why the answer is not relapse</b>: Hypnozoites are dormant liver forms of <i>P. vivax</i> and <i>P. ovale</i> that cause relapses weeks to months later; <i>P. falciparum</i> forms none, so primaquine is not needed after treating it.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\"><i>P. falciparum</i> (answer)</th><th><i>P. vivax</i>/<i>P. ovale</i> (hypnozoite option)</th></tr></thead><tbody> <tr><td>Red cell size</td><td><b>Normal</b></td><td>Enlarged, Schüffner dots</td></tr> <tr><td>Stages in blood</td><td><b>Rings only</b> (mature stages sequestered)</td><td>All stages, including large amoeboid trophozoites and schizonts</td></tr> <tr><td>Rings</td><td>Fine, double chromatin, appliqué, several per cell</td><td>Thicker, usually one per cell</td></tr> <tr><td>Severe disease</td><td><b>Cerebral malaria</b> by cytoadherence</td><td>Rarely cerebral; relapses from hypnozoites</td></tr> </tbody></table> The smear answers both questions at once: rings only means the mature forms are stuck in vessels, which is the mechanism of cerebral disease.\n- 오답 이유:\n  - (A) Hypoglycemia can cause coma in severe malaria (especially in children, pregnancy, or with quinine), but this patient's glucose is 92 mg/dL.\n  - (C) Hypnozoite relapse explains recurrent P. vivax or P. ovale attacks months later, recognized by enlarged red cells with all stages on the smear.\n  - (D) Immune-complex disease in malaria is the nephrotic syndrome of P. malariae; it does not produce acute confusion through cerebral arteritis.\n  - (E) Sporozoites go from the mosquito bite straight to the liver and never enter the brain; cerebral injury arises from blood-stage parasites inside vessels.\n- 함정: Mistaking falciparum rings for vivax because only one stage is seen — the absence of mature stages is itself the sign of sequestration.\n- 제작 가정: 원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). NLM 말라리아 도말은 사진과 적혈구별 판독만 공개하고 나이·성별·병력이 없다 — 열대열 말라리아가 흔히 오는 사하라 이남 아프리카 방문 후 예방약을 먹지 않은 성인 여행자를 가정했다. 답은 도말 소견(커지지 않은 적혈구의 가는 고리형만 보임)과 의식 변화로 가린다 (가정한 정보: 34-year-old man · returned from a 3-week business trip to Nigeria · He did not take malaria prophylaxis)\n- 학습목표: Recognize Plasmodium falciparum on a thin smear (only fine ring forms in normal-sized red cells) and explain cerebral malaria by sequestration of infected erythrocytes in cerebral microvessels\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 231: Malaria · World Health Organization. Severe malaria. Trop Med Int Health. 2014;19(Suppl 1):7-131 · Rajaraman S, Antani SK, Poostchi M, et al. Pre-trained convolutional neural networks as feature extractors toward improved malaria parasite detection in thin blood smear images. PeerJ. 2018;6:e4568\n\n## 출처\n- Courtesy of the U.S. National Library of Medicine — NIH-NLM-ThinBloodSmearsPf (Kassim YM et al., IEEE J Biomed Health Inform 2020) — 시야 일부를 잘라 냄 · NLM Data License Agreement (NIH-NLM-ThinBloodSmearsPf) — commercial and non-commercial use · https://data.lhncbc.nlm.nih.gov/public/Malaria/NIH-NLM-ThinBloodSmearsPf/Data%20License%20Agreement.docx",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "The smear shows <b>red cells of normal size</b>, several containing <b>delicate ring forms</b>, some with <b>double chromatin dots</b> and some lying flat against the cell edge (appliqué forms); <b>no larger trophozoites or schizonts</b> are seen. Only rings in normal-sized cells, in a febrile traveler returning from West Africa, is <b>Plasmodium falciparum</b>. Mature falciparum stages are absent from the peripheral smear because they <b>express PfEMP1 on knobs of the red cell membrane and stick to endothelium (ICAM-1, EPCR)</b> in deep microvessels. In the brain this <b>sequestration</b> obstructs flow and activates endothelium, causing <b>cerebral malaria</b> — fever with impaired consciousness, as here."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Why falciparum hides its mature stages</b>: About 24 hours into its 48-hour cycle, the parasite inserts PfEMP1 into knob-like protrusions on the red cell surface. These knobs bind endothelial receptors, so trophozoite- and schizont-infected cells leave the circulation and stay in capillaries and venules of the brain, placenta, kidney and gut. The blood film therefore shows mostly young rings — the clue that separates <i>P. falciparum</i> from <i>P. vivax</i> and <i>P. ovale</i>, where all stages circulate in enlarged red cells.<br> <b>Why sequestration damages the brain</b>: Packed, rigid infected cells (plus rosettes of uninfected cells) slow microvascular flow, while bound parasites trigger cytokine release and breakdown of the blood–brain barrier, producing brain swelling and coma. The parasite never leaves the vessels.<br> <b>Why the answer is not relapse</b>: Hypnozoites are dormant liver forms of <i>P. vivax</i> and <i>P. ovale</i> that cause relapses weeks to months later; <i>P. falciparum</i> forms none, so primaquine is not needed after treating it."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\"><i>P. falciparum</i> (answer)</th><th><i>P. vivax</i>/<i>P. ovale</i> (hypnozoite option)</th></tr></thead><tbody> <tr><td>Red cell size</td><td><b>Normal</b></td><td>Enlarged, Schüffner dots</td></tr> <tr><td>Stages in blood</td><td><b>Rings only</b> (mature stages sequestered)</td><td>All stages, including large amoeboid trophozoites and schizonts</td></tr> <tr><td>Rings</td><td>Fine, double chromatin, appliqué, several per cell</td><td>Thicker, usually one per cell</td></tr> <tr><td>Severe disease</td><td><b>Cerebral malaria</b> by cytoadherence</td><td>Rarely cerebral; relapses from hypnozoites</td></tr> </tbody></table> The smear answers both questions at once: rings only means the mature forms are stuck in vessels, which is the mechanism of cerebral disease."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(A) Hypoglycemia can cause coma in severe malaria (especially in children, pregnancy, or with quinine), but this patient's glucose is 92 mg/dL.\n(C) Hypnozoite relapse explains recurrent P. vivax or P. ovale attacks months later, recognized by enlarged red cells with all stages on the smear.\n(D) Immune-complex disease in malaria is the nephrotic syndrome of P. malariae; it does not produce acute confusion through cerebral arteritis.\n(E) Sporozoites go from the mosquito bite straight to the liver and never enter the brain; cerebral injury arises from blood-stage parasites inside vessels."
+   },
+   {
+    "k": "함정",
+    "v": "Mistaking falciparum rings for vivax because only one stage is seen — the absence of mature stages is itself the sign of sequestration."
+   },
+   {
+    "k": "제작 가정",
+    "v": "원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). NLM 말라리아 도말은 사진과 적혈구별 판독만 공개하고 나이·성별·병력이 없다 — 열대열 말라리아가 흔히 오는 사하라 이남 아프리카 방문 후 예방약을 먹지 않은 성인 여행자를 가정했다. 답은 도말 소견(커지지 않은 적혈구의 가는 고리형만 보임)과 의식 변화로 가린다 (가정한 정보: 34-year-old man · returned from a 3-week business trip to Nigeria · He did not take malaria prophylaxis)"
+   },
+   {
+    "k": "학습목표",
+    "v": "Recognize Plasmodium falciparum on a thin smear (only fine ring forms in normal-sized red cells) and explain cerebral malaria by sequestration of infected erythrocytes in cerebral microvessels"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 231: Malaria · World Health Organization. Severe malaria. Trop Med Int Health. 2014;19(Suppl 1):7-131 · Rajaraman S, Antani SK, Poostchi M, et al. Pre-trained convolutional neural networks as feature extractors toward improved malaria parasite detection in thin blood smear images. PeerJ. 2018;6:e4568 ## 출처 Courtesy of the U.S. National Library of Medicine — NIH-NLM-ThinBloodSmearsPf (Kassim YM et al., IEEE J Biomed Health Inform 2020) — 시야 일부를 잘라 냄 · NLM Data License Agreement (NIH-NLM-ThinBloodSmearsPf) — commercial and non-commercial use · https://data.lhncbc.nlm.nih.gov/public/Malaria/NIH-NLM-ThinBloodSmearsPf/Data%20License%20Agreement.docx"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202156Z_일일영상_2026-12-08_6units_6q_f52dff75",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "기전",
+   "decision": "커지지 않은 적혈구에 가는 고리형만 보이면 열대열 말라리아이고, 의식 저하는 PfEMP1 로 뇌 미세혈관 내피에 달라붙은 감염 적혈구(격리) 때문이다",
+   "rival": [
+    "C"
+   ],
+   "discriminator": "적혈구가 커지지 않았고 고리형만 있다(성숙형 없음) — 휴면체가 있는 삼일열·난형열은 커진 적혈구에 모든 단계가 보인다",
+   "steps": 2,
+   "chain": [
+    "영상: 정상 크기 적혈구의 가는 고리형(이중 염색질 · 가장자리 부착형)만 보이고 성숙형 없음 → 열대열 말라리아",
+    "성숙 감염 적혈구가 PfEMP1 로 뇌 미세혈관 내피에 붙음(격리) → 뇌 말라리아의 의식 저하"
+   ],
+   "key": [
+    {
+     "item": "영상: 커지지 않은 적혈구 여럿에 가는 고리형 원충, 이중 염색질 · 가장자리 부착형, 성숙 영양체·분열체 없음",
+     "why": "열대열 말라리아와 성숙형의 격리",
+     "also": []
+    },
+    {
+     "item": "increasing confusion since this morning",
+     "why": "뇌 말라리아 — 중증 말라리아 기준",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "The neck is supple",
+     "why": "세균성 수막염 가능성을 낮춘다(배제는 아님)",
+     "also": []
+    },
+    {
+     "item": "serum glucose is 92 mg/dL",
+     "why": "저혈당에 의한 의식 저하 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "returned from a 3-week business trip to Nigeria",
+     "why": "가정한 정보 — 열대열 유행 지역 노출, 답은 도말로 가린다",
+     "also": []
+    },
+    {
+     "item": "platelet count is 48,000/mm3",
+     "why": "말라리아에 흔한 혈소판 감소 — 기전을 가르지 않는다",
+     "also": []
+    }
+   ],
+   "summary": "정상 크기 적혈구의 가는 고리형만 보이는 도말은 열대열 말라리아다. 성숙형이 PfEMP1 로 뇌 미세혈관 내피에 붙어 격리되면서 뇌 말라리아의 의식 저하가 생긴다.",
+   "switch": {
+    "choice": "A",
+    "condition": "혈당이 35 mg/dL 였다면 의식 저하의 즉각적 원인으로 저혈당을 먼저 생각하고 포도당을 준다"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0928.jpg",
+   "caption": "Thin peripheral blood smear, Giemsa stain, oil immersion — part of the original field cropped, no color adjustment (courtesy of the U.S. National Library of Medicine) ※ The source dataset does not disclose age, sex, or history — the age, sex, and clinical scenario in the stem were assigned for this item; the image findings are unchanged",
+   "alt": "BLOOD_SMEAR 영상"
+  },
+  "attribution": {
+   "dataset": "NLM thin blood smears — P. falciparum (NIH-NLM-ThinBloodSmearsPf, Chittagong Medical College Hospital)",
+   "license": "NLM Data License Agreement (NIH-NLM-ThinBloodSmearsPf) — commercial and non-commercial use",
+   "license_url": "https://data.lhncbc.nlm.nih.gov/public/Malaria/NIH-NLM-ThinBloodSmearsPf/Data%20License%20Agreement.docx",
+   "url": "https://data.lhncbc.nlm.nih.gov/public/Malaria/NIH-NLM-ThinBloodSmearsPf/NIH-NLM-ThinBloodSmearsPf.zip",
+   "asset_id": "MALARIA-248C100P61ThinF_IMG_20150918_144104",
+   "text": "Courtesy of the U.S. National Library of Medicine — NIH-NLM-ThinBloodSmearsPf (Kassim YM et al., IEEE J Biomed Health Inform 2020) — 시야 일부를 잘라 냄"
+  },
+  "run_id": "20261207T202156Z_일일영상_2026-12-08_6units_6q_f52dff75",
+  "qid": "Q0003"
+ },
+ {
+  "id": "imaging-2026-0927",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "신장·비뇨기",
+  "kmleTopic": "",
+  "track": "base",
+  "weakPoint": "",
+  "subject_file": "신장·비뇨기",
+  "setSubject": "통합(USMLE 과목 배분 — 하루 세트의 영상 반쪽 6칸)",
+  "subtopic": "Nephrology — polyuria in a patient on long-term lithium",
+  "type": "Nephrology — polyuria in a patient on long-term lithium",
+  "modality": "HISTOLOGY_IHC",
+  "step": "Step 2",
+  "difficulty": 5,
+  "difficultyLabel": "최상",
+  "created": "2026-12-08",
+  "vignette": "A 61-year-old man comes to the physician because of excessive urination and thirst for 4 months. He passes about 5 L of urine daily and wakes 4 times nightly to void. He has bipolar I disorder that has been stable on lithium for 15 years; his psychiatrist wishes to continue it. Pulse is 76/min and blood pressure is 128/80 mm Hg. Serum sodium is 146 mEq/L, glucose is 98 mg/dL, calcium is 9.4 mg/dL, and the lithium level is within the therapeutic range. Urine osmolality is 160 mOsm/kg after an overnight water restriction and does not rise after desmopressin. A section of normal kidney cortex immunostained for the water channel whose insertion is impaired in this patient is shown.",
+  "question": "Which of the following drugs most directly reduces lithium entry into the stained cells?",
+  "options": [
+   "Hydrochlorothiazide",
+   "Furosemide",
+   "Acetazolamide",
+   "Empagliflozin",
+   "Amiloride"
+  ],
+  "answer": 5,
+  "explanationText": "- 정답 핵심: In the immunostain, brown staining is confined to the <b>luminal (apical) membrane of a few scattered tubules lined by cuboidal cells with sharp cell borders</b>, while the large <b>proximal tubules with brush borders, the glomeruli and the interstitium are negative</b> — the pattern of <b>collecting-duct principal cells</b>, where vasopressin inserts aquaporin-2. Concentrating failure that does not respond to desmopressin in a patient on long-term lithium is <b>lithium-induced nephrogenic diabetes insipidus</b>. Lithium enters principal cells from the tubular fluid through the <b>epithelial sodium channel (ENaC)</b> in the same apical membrane, accumulates, and inhibits GSK-3 signaling so that aquaporin-2 is not made or inserted. <b>Amiloride blocks ENaC</b>, reducing lithium entry, and is the drug of choice when lithium must be continued.\n- 원리: <b>Why lithium targets this one cell type</b>: Filtered lithium is handled like sodium. Most is reabsorbed in the proximal tubule without harming those cells, but in the collecting duct the only apical entry for sodium-like ions is ENaC. Principal cells pump lithium back out poorly (the Na/K-ATPase handles it badly), so it builds up inside them, inhibits glycogen synthase kinase-3 and cAMP generation after V2-receptor activation, and aquaporin-2 expression falls. Water then cannot cross the apical membrane however much vasopressin is present.<br> <b>Why amiloride works where other diuretics do not</b>: Amiloride closes ENaC from the lumen, so less lithium enters the principal cell; urine volume falls and concentrating ability partly returns. Thiazides also reduce polyuria in nephrogenic DI, but indirectly — mild volume contraction increases proximal reabsorption of salt and water (and of lithium, raising its level) — they do not act on the stained cells.<br> <b>Reading the stain</b>: Proximal tubules are the large tubules with brush borders that fill the cortex; collecting ducts are smaller, with pale cuboidal cells and crisp lateral borders. The stain lies only on the luminal side — where vasopressin-regulated water channels are inserted.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Amiloride (answer)</th><th>Hydrochlorothiazide (closest option)</th></tr></thead><tbody> <tr><td>Site of action</td><td><b>ENaC, apical membrane of principal cells</b> — the stained cells</td><td>Na-Cl cotransporter of the distal convoluted tubule</td></tr> <tr><td>Lithium entry into principal cells</td><td><b>Reduced</b></td><td>No direct effect</td></tr> <tr><td>Serum lithium</td><td>Little change</td><td><b>Rises</b> (more proximal reabsorption) — needs dose reduction</td></tr> <tr><td>Use in nephrogenic DI</td><td>First choice for lithium-induced DI</td><td>Other causes of nephrogenic DI (with a low-salt diet)</td></tr> </tbody></table> Both reduce urine volume; only amiloride acts on the cells that lithium injures.\n- 오답 이유:\n  - (A) Hydrochlorothiazide reduces polyuria in nephrogenic DI of other causes by volume contraction, but acts in the distal tubule and raises serum lithium.\n  - (B) Furosemide blocks NKCC2 in the thick ascending limb and washes out the medullary gradient; it would worsen rather than correct concentrating failure.\n  - (C) Acetazolamide inhibits carbonic anhydrase in the proximal tubule; it can increase lithium excretion but does not protect the principal cells.\n  - (D) Empagliflozin blocks SGLT2 in the proximal tubule, cells that are unstained here; it causes osmotic diuresis and would add to the polyuria.\n- 함정: Answering thiazide because it is the classic treatment of nephrogenic DI — for lithium the targeted drug is amiloride, which blocks lithium's entry into principal cells.\n- 학습목표: Recognize apical staining of collecting-duct principal cells (proximal tubules negative) on kidney immunohistochemistry and treat lithium-induced nephrogenic diabetes insipidus with amiloride, which blocks lithium entry through ENaC in those cells\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 56: Fluid and Electrolyte Disturbances · Uhlén M, Fagerberg L, Hallström BM, et al. Tissue-based map of the human proteome. Science. 2015;347(6220):1260419\n\n## 출처\n- Human Protein Atlas, AQP2 / Kidney (CC BY 4.0), https://images.proteinatlas.org/46834/147521_A_7_5.jpg · Creative Commons Attribution 4.0 International · https://www.proteinatlas.org/about/licence",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "In the immunostain, brown staining is confined to the <b>luminal (apical) membrane of a few scattered tubules lined by cuboidal cells with sharp cell borders</b>, while the large <b>proximal tubules with brush borders, the glomeruli and the interstitium are negative</b> — the pattern of <b>collecting-duct principal cells</b>, where vasopressin inserts aquaporin-2. Concentrating failure that does not respond to desmopressin in a patient on long-term lithium is <b>lithium-induced nephrogenic diabetes insipidus</b>. Lithium enters principal cells from the tubular fluid through the <b>epithelial sodium channel (ENaC)</b> in the same apical membrane, accumulates, and inhibits GSK-3 signaling so that aquaporin-2 is not made or inserted. <b>Amiloride blocks ENaC</b>, reducing lithium entry, and is the drug of choice when lithium must be continued."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Why lithium targets this one cell type</b>: Filtered lithium is handled like sodium. Most is reabsorbed in the proximal tubule without harming those cells, but in the collecting duct the only apical entry for sodium-like ions is ENaC. Principal cells pump lithium back out poorly (the Na/K-ATPase handles it badly), so it builds up inside them, inhibits glycogen synthase kinase-3 and cAMP generation after V2-receptor activation, and aquaporin-2 expression falls. Water then cannot cross the apical membrane however much vasopressin is present.<br> <b>Why amiloride works where other diuretics do not</b>: Amiloride closes ENaC from the lumen, so less lithium enters the principal cell; urine volume falls and concentrating ability partly returns. Thiazides also reduce polyuria in nephrogenic DI, but indirectly — mild volume contraction increases proximal reabsorption of salt and water (and of lithium, raising its level) — they do not act on the stained cells.<br> <b>Reading the stain</b>: Proximal tubules are the large tubules with brush borders that fill the cortex; collecting ducts are smaller, with pale cuboidal cells and crisp lateral borders. The stain lies only on the luminal side — where vasopressin-regulated water channels are inserted."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Amiloride (answer)</th><th>Hydrochlorothiazide (closest option)</th></tr></thead><tbody> <tr><td>Site of action</td><td><b>ENaC, apical membrane of principal cells</b> — the stained cells</td><td>Na-Cl cotransporter of the distal convoluted tubule</td></tr> <tr><td>Lithium entry into principal cells</td><td><b>Reduced</b></td><td>No direct effect</td></tr> <tr><td>Serum lithium</td><td>Little change</td><td><b>Rises</b> (more proximal reabsorption) — needs dose reduction</td></tr> <tr><td>Use in nephrogenic DI</td><td>First choice for lithium-induced DI</td><td>Other causes of nephrogenic DI (with a low-salt diet)</td></tr> </tbody></table> Both reduce urine volume; only amiloride acts on the cells that lithium injures."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(A) Hydrochlorothiazide reduces polyuria in nephrogenic DI of other causes by volume contraction, but acts in the distal tubule and raises serum lithium.\n(B) Furosemide blocks NKCC2 in the thick ascending limb and washes out the medullary gradient; it would worsen rather than correct concentrating failure.\n(C) Acetazolamide inhibits carbonic anhydrase in the proximal tubule; it can increase lithium excretion but does not protect the principal cells.\n(D) Empagliflozin blocks SGLT2 in the proximal tubule, cells that are unstained here; it causes osmotic diuresis and would add to the polyuria."
+   },
+   {
+    "k": "함정",
+    "v": "Answering thiazide because it is the classic treatment of nephrogenic DI — for lithium the targeted drug is amiloride, which blocks lithium's entry into principal cells."
+   },
+   {
+    "k": "학습목표",
+    "v": "Recognize apical staining of collecting-duct principal cells (proximal tubules negative) on kidney immunohistochemistry and treat lithium-induced nephrogenic diabetes insipidus with amiloride, which blocks lithium entry through ENaC in those cells"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 56: Fluid and Electrolyte Disturbances · Uhlén M, Fagerberg L, Hallström BM, et al. Tissue-based map of the human proteome. Science. 2015;347(6220):1260419 ## 출처 Human Protein Atlas, AQP2 / Kidney (CC BY 4.0), https://images.proteinatlas.org/46834/147521_A_7_5.jpg · Creative Commons Attribution 4.0 International · https://www.proteinatlas.org/about/licence"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202156Z_일일영상_2026-12-08_6units_6q_f52dff75",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "관강막만 염색된 세관은 집합관 주세포다 — 리튬은 이 세포의 관강막 ENaC 로 들어가 요붕증을 일으키므로 ENaC 차단제 아밀로라이드가 리튬 유입을 직접 줄인다",
+   "rival": [
+    "A"
+   ],
+   "discriminator": "티아지드는 원위곡세관 NCC 에 작용해 체액량 감소로 요량을 줄일 뿐 주세포의 리튬 유입을 막지 못하고 혈중 리튬을 올린다",
+   "steps": 3,
+   "chain": [
+    "영상: 솔가장자리 있는 근위세관·사구체는 음성, 세포 경계 뚜렷한 입방상피 세관의 관강막만 갈색 → 집합관 주세포(AQP2)",
+    "장기 리튬 + 물 제한에도 낮은 요삼투압 + 데스모프레신 무반응 → 리튬 신성 요붕증",
+    "리튬은 주세포 관강막 ENaC 로 들어간다 → ENaC 차단제 아밀로라이드"
+   ],
+   "key": [
+    {
+     "item": "영상: 흩어진 소수의 세관에서 관강 쪽 막만 갈색, 솔가장자리가 있는 근위세관·사구체·사이질은 음성",
+     "why": "집합관 주세포 — 리튬이 들어가는 세포",
+     "also": []
+    },
+    {
+     "item": "stable on lithium for 15 years",
+     "why": "리튬 신성 요붕증의 원인",
+     "also": []
+    },
+    {
+     "item": "does not rise after desmopressin",
+     "why": "신성(콩팥) 요붕증 — 중추성 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "glucose is 98 mg/dL",
+     "why": "당뇨병의 삼투성 이뇨 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "calcium is 9.4 mg/dL",
+     "why": "고칼슘혈증에 의한 신성 요붕증 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "his psychiatrist wishes to continue it",
+     "why": "리튬을 끊지 못할 때 아밀로라이드를 더한다",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "the lithium level is within the therapeutic range",
+     "why": "치료 농도에서도 생긴다 — 판단을 바꾸지 않는다",
+     "also": []
+    }
+   ],
+   "summary": "염색은 집합관 주세포의 관강막(AQP2)이다. 리튬은 같은 관강막의 ENaC 로 들어가 신성 요붕증을 일으키므로, 리튬을 계속 써야 하면 아밀로라이드로 유입을 막는다.",
+   "switch": {
+    "choice": "A",
+    "condition": "리튬과 무관한 유전성 신성 요붕증이었다면 저염식과 티아지드"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0927.jpg",
+   "caption": "Immunohistochemistry of a tissue microarray core (DAB brown, hematoxylin counterstain) — resized only, no crop or color correction (Human Protein Atlas, CC BY 4.0)",
+   "alt": "HISTOLOGY_IHC 영상"
+  },
+  "attribution": {
+   "dataset": "Human Protein Atlas (tissue IHC)",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://www.proteinatlas.org/about/licence",
+   "url": "https://www.proteinatlas.org/ENSG00000167580-AQP2/tissue/Kidney",
+   "asset_id": "HPA-AQP2_147521_A_7_5",
+   "text": "Human Protein Atlas, AQP2 / Kidney (CC BY 4.0), https://images.proteinatlas.org/46834/147521_A_7_5.jpg"
+  },
+  "run_id": "20261207T202156Z_일일영상_2026-12-08_6units_6q_f52dff75",
+  "qid": "Q0002"
+ },
+ {
+  "id": "imaging-2026-0926",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "산부인과",
+  "kmleTopic": "",
+  "track": "base",
+  "weakPoint": "",
+  "subject_file": "산부인과",
+  "setSubject": "통합(USMLE 과목 배분 — 하루 세트의 영상 반쪽 6칸)",
+  "subtopic": "Gynecology — heavy menses and pelvic pressure before hysterectomy",
+  "type": "Gynecology — heavy menses and pelvic pressure before hysterectomy",
+  "modality": "MR",
+  "step": "Step 2",
+  "difficulty": 3,
+  "difficultyLabel": "중",
+  "created": "2026-12-08",
+  "vignette": "A 47-year-old woman comes to the physician because of heavy menstrual bleeding for 1 year and a feeling of pelvic pressure with urinary frequency for 6 months. Her periods are regular and last 8 days; she changes pads every hour on the heaviest days. She has 2 children. Blood pressure is 124/78 mm Hg and pulse is 88/min. The abdomen is soft, and a firm, nontender midline mass is palpable halfway to the umbilicus. Hemoglobin is 9.4 g/dL. Urine pregnancy test is negative. MRI of the pelvis is shown. She undergoes hysterectomy.",
+  "question": "Microscopic examination of the mass is most likely to show which of the following?",
+  "options": [
+   "Malignant endometrial glands invading the myometrium",
+   "Granulosa cells arranged around Call-Exner bodies",
+   "Whorled fascicles of uniform spindle smooth muscle cells",
+   "Endometrial glands and stroma scattered within myometrium",
+   "Atypical spindle cells with tumor necrosis and many mitoses"
+  ],
+  "answer": 3,
+  "explanationText": "- 정답 핵심: The sagittal T2 image shows a <b>huge, round, sharply marginated mass</b> filling the uterine body, <b>dark to intermediate in signal</b> and <b>surrounded by myometrium</b>; it pushes the bladder down and forward. A well-circumscribed, T2-dark mass arising in the myometrium of a premenopausal woman with heavy menses and bulk symptoms is a <b>leiomyoma (fibroid)</b>. Its histology is <b>interlacing, whorled fascicles of uniform spindle-shaped smooth muscle cells</b> with cigar-shaped nuclei, little atypia, few mitoses and no tumor-cell necrosis — the whorls are what make the cut surface look like a white, bulging swirl.\n- 원리: <b>Why a fibroid is dark on T2</b>: T2 signal comes from free water. A leiomyoma is a dense mass of smooth muscle bundles and collagen with little free water, so it is darker than normal myometrium; the brighter patches in the center reflect degeneration (edema, hyaline or cystic change), which is common in large fibroids that outgrow their blood supply.<br> <b>Why the margin matters</b>: A leiomyoma grows by expansion and compresses the surrounding muscle into a pseudocapsule, so it shells out cleanly and looks sharply circumscribed. Adenomyosis is endometrium growing into the myometrium, so it has no edge — the uterus is diffusely enlarged with a thickened junctional zone.<br> <b>Pathogenesis</b>: Each fibroid is a monoclonal smooth muscle tumor (often with <i>MED12</i> mutations) whose growth depends on estrogen and progesterone — which is why fibroids enlarge during reproductive years and shrink after menopause, and why leiomyosarcoma is not thought to arise from them.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Leiomyoma (answer)</th><th>Leiomyosarcoma (closest wrong option)</th></tr></thead><tbody> <tr><td>Typical patient</td><td>Reproductive age, menorrhagia, bulk symptoms</td><td>Usually postmenopausal, rapidly enlarging mass</td></tr> <tr><td>MRI</td><td><b>Sharp margin</b>, T2 dark, degeneration possible</td><td>Irregular margin, heterogeneous T2-bright areas, hemorrhage/necrosis</td></tr> <tr><td>Histology</td><td><b>Uniform spindle cells, ≤ few mitoses, no tumor necrosis</b></td><td>Atypia + coagulative tumor-cell necrosis + &gt;10 mitoses/10 HPF</td></tr> </tbody></table> Size alone does not make a smooth muscle tumor malignant; the triad of atypia, tumor-cell necrosis and high mitotic count does.\n- 오답 이유:\n  - (A) Invasive malignant endometrial glands mean endometrial carcinoma, which arises in the cavity and would thicken the endometrial stripe rather than form a myometrial ball.\n  - (B) Call-Exner bodies are seen in an ovarian granulosa cell tumor, an adnexal mass that would lie beside rather than within the uterus.\n  - (D) Endometrial glands and stroma within the myometrium define adenomyosis, which would appear as a diffusely enlarged uterus without a discrete margin.\n  - (E) Atypia, tumor-cell necrosis and many mitoses define leiomyosarcoma, expected with an irregular, hemorrhagic mass in a postmenopausal woman.\n- 함정: Equating a very large fibroid with sarcoma — size and central degeneration do not mean malignancy; margin and histologic triad do.\n- 학습목표: Recognize a large, well-circumscribed intramural uterine mass on sagittal T2 MRI as a leiomyoma and predict its histology (whorled fascicles of bland smooth muscle)\n- 근거·출처: American College of Obstetricians and Gynecologists. Management of Symptomatic Uterine Leiomyomas: ACOG Practice Bulletin No. 228. Obstet Gynecol. 2021;137(6):e100-e115 · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 94: Gynecologic Malignancies · Pan H, et al. A dataset of uterine myoma MRI with expert segmentation. Sci Data. 2024 (figshare 23541312)\n\n## 출처\n- Pan et al., figshare 23541312 (CC BY 4.0) · UMD_221129_172 · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "The sagittal T2 image shows a <b>huge, round, sharply marginated mass</b> filling the uterine body, <b>dark to intermediate in signal</b> and <b>surrounded by myometrium</b>; it pushes the bladder down and forward. A well-circumscribed, T2-dark mass arising in the myometrium of a premenopausal woman with heavy menses and bulk symptoms is a <b>leiomyoma (fibroid)</b>. Its histology is <b>interlacing, whorled fascicles of uniform spindle-shaped smooth muscle cells</b> with cigar-shaped nuclei, little atypia, few mitoses and no tumor-cell necrosis — the whorls are what make the cut surface look like a white, bulging swirl."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Why a fibroid is dark on T2</b>: T2 signal comes from free water. A leiomyoma is a dense mass of smooth muscle bundles and collagen with little free water, so it is darker than normal myometrium; the brighter patches in the center reflect degeneration (edema, hyaline or cystic change), which is common in large fibroids that outgrow their blood supply.<br> <b>Why the margin matters</b>: A leiomyoma grows by expansion and compresses the surrounding muscle into a pseudocapsule, so it shells out cleanly and looks sharply circumscribed. Adenomyosis is endometrium growing into the myometrium, so it has no edge — the uterus is diffusely enlarged with a thickened junctional zone.<br> <b>Pathogenesis</b>: Each fibroid is a monoclonal smooth muscle tumor (often with <i>MED12</i> mutations) whose growth depends on estrogen and progesterone — which is why fibroids enlarge during reproductive years and shrink after menopause, and why leiomyosarcoma is not thought to arise from them."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Leiomyoma (answer)</th><th>Leiomyosarcoma (closest wrong option)</th></tr></thead><tbody> <tr><td>Typical patient</td><td>Reproductive age, menorrhagia, bulk symptoms</td><td>Usually postmenopausal, rapidly enlarging mass</td></tr> <tr><td>MRI</td><td><b>Sharp margin</b>, T2 dark, degeneration possible</td><td>Irregular margin, heterogeneous T2-bright areas, hemorrhage/necrosis</td></tr> <tr><td>Histology</td><td><b>Uniform spindle cells, ≤ few mitoses, no tumor necrosis</b></td><td>Atypia + coagulative tumor-cell necrosis + &gt;10 mitoses/10 HPF</td></tr> </tbody></table> Size alone does not make a smooth muscle tumor malignant; the triad of atypia, tumor-cell necrosis and high mitotic count does."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(A) Invasive malignant endometrial glands mean endometrial carcinoma, which arises in the cavity and would thicken the endometrial stripe rather than form a myometrial ball.\n(B) Call-Exner bodies are seen in an ovarian granulosa cell tumor, an adnexal mass that would lie beside rather than within the uterus.\n(D) Endometrial glands and stroma within the myometrium define adenomyosis, which would appear as a diffusely enlarged uterus without a discrete margin.\n(E) Atypia, tumor-cell necrosis and many mitoses define leiomyosarcoma, expected with an irregular, hemorrhagic mass in a postmenopausal woman."
+   },
+   {
+    "k": "함정",
+    "v": "Equating a very large fibroid with sarcoma — size and central degeneration do not mean malignancy; margin and histologic triad do."
+   },
+   {
+    "k": "학습목표",
+    "v": "Recognize a large, well-circumscribed intramural uterine mass on sagittal T2 MRI as a leiomyoma and predict its histology (whorled fascicles of bland smooth muscle)"
+   },
+   {
+    "k": "근거·출처",
+    "v": "American College of Obstetricians and Gynecologists. Management of Symptomatic Uterine Leiomyomas: ACOG Practice Bulletin No. 228. Obstet Gynecol. 2021;137(6):e100-e115 · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 94: Gynecologic Malignancies · Pan H, et al. A dataset of uterine myoma MRI with expert segmentation. Sci Data. 2024 (figshare 23541312) ## 출처 Pan et al., figshare 23541312 (CC BY 4.0) · UMD_221129_172 · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202156Z_일일영상_2026-12-08_6units_6q_f52dff75",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "가임기 여성의 월경과다·압박 증상과 MRI 의 경계 뚜렷한 T2 저신호 근층 내 종괴는 근종이다 — 조직은 소용돌이 모양의 균일한 평활근 다발",
+   "rival": [
+    "E"
+   ],
+   "discriminator": "경계가 매끈하고 근층에 둘러싸인 저신호 종괴 — 육종은 경계가 불규칙하고 출혈·괴사가 있는 폐경 후 종괴다",
+   "steps": 2,
+   "chain": [
+    "영상: 자궁체부를 채우는 경계 뚜렷한 T2 저~중간 신호 종괴, 근층에 둘러싸임 → 근층 내 근종",
+    "근종의 조직 → 소용돌이 모양 평활근 다발, 이형성·괴사·분열 적음"
+   ],
+   "key": [
+    {
+     "item": "영상: 자궁체부를 거의 채우는 경계 뚜렷한 저~중간 신호 종괴가 자궁근층에 둘러싸여 있음",
+     "why": "근종의 전형적 모양",
+     "also": []
+    },
+    {
+     "item": "heavy menstrual bleeding for 1 year",
+     "why": "근종의 흔한 증상(자궁내막 면적 증가)",
+     "also": []
+    },
+    {
+     "item": "pelvic pressure with urinary frequency",
+     "why": "큰 근종의 압박 증상 — 방광을 누른다",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "47-year-old woman",
+     "why": "폐경 전 — 폐경 후 새로 커지는 종괴(육종 의심) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "Urine pregnancy test is negative",
+     "why": "임신 자궁 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "Hemoglobin is 9.4 g/dL",
+     "why": "월경과다로 인한 빈혈 — 진단에 결정적이지 않다",
+     "also": []
+    }
+   ],
+   "summary": "경계 뚜렷한 T2 저신호 근층 내 종괴와 월경과다·압박 증상은 근종이다. 조직은 균일한 방추형 평활근 세포의 소용돌이 다발이며 이형성·괴사가 없다.",
+   "switch": {
+    "choice": "E",
+    "condition": "폐경 후 여성에서 경계가 불규칙하고 출혈·괴사로 T2 고신호가 섞인 종괴가 빠르게 커졌다면 평활근육종"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0926.png",
+   "caption": "Sagittal T2-weighted MRI of the pelvis, single slice; the viewer's left is the patient's anterior side (figshare, CC BY 4.0 — no crop, adjustment, or segmentation overlay)",
+   "alt": "MR 영상"
+  },
+  "attribution": {
+   "dataset": "UMD — Uterine Myoma MRI Dataset (Pan H et al., Sci Data 2024 · figshare 23541312 v3)",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://figshare.com/articles/dataset/UMD_zip/23541312",
+   "asset_id": "UMD-172_x12",
+   "text": "Pan et al., figshare 23541312 (CC BY 4.0) · UMD_221129_172"
+  },
+  "run_id": "20261207T202156Z_일일영상_2026-12-08_6units_6q_f52dff75",
+  "qid": "Q0001"
+ },
+ {
   "id": "imaging-2026-0925",
   "exam": "imaging",
   "style": "usmle_style",

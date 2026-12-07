@@ -5739,6 +5739,22 @@ window.ATLAS3D_LESIONS = {
      "license": "CC BY",
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9960683/",
      "auto": false
+    },
+    {
+     "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-0930.jpg",
+     "modality": "OTOSCOPY",
+     "title": "ENT — recurrent painless ear discharge",
+     "findings": "The photograph shows a large hole in the central part of the tympanic membrane through which the moist pink mucosa of the middle ear is seen. The remaining drum is thick and chalky white (scarring/tympanosclerosis), the rim (annulus) is preserved all around, and there is no white keratin debris or retraction pocket in the upper part. Years of painless discharge after colds or water exposure with conductive hearing loss (Weber lateralizing to the affected ear) and a central perforation is chronic otitis media (the so-called safe type) — currently inactive because the ear is dry.",
+     "look": [],
+     "answer": "Chronic otitis media with central perforation",
+     "caption": "Otoscopic photograph of the tympanic membrane, as in the original (Ear imagery database, CC0 — no crop or adjustment) ※ The source dataset does not disclose age, sex, or history — the age, sex, and clinical scenario in the stem were assigned for this item; the image findings are unchanged",
+     "conceptId": "",
+     "qid": "imaging-2026-0930",
+     "credit": "Ear imagery database (figshare, CC0)",
+     "license": "CC0",
+     "url": "https://figshare.com/articles/dataset/Ear_imagery_database/11886630",
+     "auto": true
     }
    ]
   },
@@ -13145,6 +13161,14 @@ window.ATLAS3D_LESIONS = {
    }
   ],
   "imaging-2026-0660": [
+   {
+    "id": "lesion.neuro.lumbar-disc-herniation",
+    "scene": "zanat-spine",
+    "title": "요추 추간판 탈출증 (L4–L5 · L5–S1 신경근 압박)",
+    "category": "lesion"
+   }
+  ],
+  "imaging-2026-0930": [
    {
     "id": "lesion.neuro.lumbar-disc-herniation",
     "scene": "zanat-spine",
