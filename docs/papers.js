@@ -2,6 +2,80 @@
 // 원본: content/papers/**/*.md  →  `python pipelines/export_papers_web.py`로 재생성
 window.PAPERS = [
  {
+  "id": "paper-2026-1029",
+  "topic": "Surgery",
+  "subtopic": "",
+  "title": "Safety and efficacy of endoscopic submucosal dissection for early esophageal squamous cell carcinoma in Scandinavia",
+  "authors": [
+   "Maltzman Henrik",
+   "Omae Masami",
+   "Achiam Michael Patrick",
+   "Pham Khanh Do-Cong",
+   "Evensen Helge",
+   "Konradsson Magnus",
+   "Namikawa Ken",
+   "von Seth Erik",
+   "et al."
+  ],
+  "journal": "Diseases of the esophagus : official journal of the International Society for Diseases of the Esophagus",
+  "doi": "10.1093/dote/doag139",
+  "pmid": "43144580",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43144580/",
+  "pubdate": "2026-11-02",
+  "date": "2026-12-07",
+  "tags": [
+   "scraped",
+   "pubmed"
+  ],
+  "confidence": "medium",
+  "landmark": false,
+  "citations": null,
+  "rcr": null,
+  "nihPercentile": null,
+  "abstract": "Endoscopic submucosal dissection (ESD) is recommended for the treatment of early-stage esophageal squamous cell carcinoma (ESCC). Most data regarding the efficacy of ESD for ESCC comes from Asia. This study aimed to evaluate the safety and efficacy of ESD for ESCC in a Scandinavian cohort. We performed a multicenter retrospective cohort study including all patients with ESCC treated with ESD at five specialized centers in Sweden, Norway, Denmark, and Iceland between 2010 and 2024. The primary outcome was en bloc resection rate. Secondary outcomes included complete resection (CR), radical resection (R0), curative resection, adverse events, overall survival (OS), and disease-specific survival (DSS). Fifty-four patients were included, with a median age of 73 years (interquartile range [IQR] 67-79). Median operation time was 121 minutes (IQR, 81-180). Median hospital stay was 2.5 days (IQR 1-4). The primary outcome, en bloc resection rate, was achieved in 96.3%. CR, R0, and curative rates were 98.2%, 64.8%, and 40.7%, respectively. One patient (1.9%) had a postoperative bleeding, and one had a perforation. Stricture occurred in 33.3%. One patient died within 30 days. During follow-up 5 patients (9.3%) died of ESCC and 11 (20.4%) of other causes. Five-year OS and DSS were 60.3% and 85.5%, respectively. In summary, we found that even in Scandinavia, where ESCC incidence is low, ESD is a safe and a technically effective treatment. Compared with Asian studies, high en bloc resection rates were achieved, but lower curative resection rates indicating more advanced tumors. During follow-up, <10% of treated patients died from ESCC.",
+  "whyMustRead": "",
+  "summary": "",
+  "clinicalImpact": "",
+  "myIdeas": ""
+ },
+ {
+  "id": "paper-2026-1028",
+  "topic": "Cardiology",
+  "subtopic": "",
+  "title": "Thromboembolic Risk and Bleeding Outcomes After Discontinuation of Oral Anticoagulation Therapy After Catheter Ablation for Atrial Fibrillation-A Systematic Review, Meta-Analysis, and Meta-Regression",
+  "authors": [
+   "Ramalingam Vadivelu",
+   "Ranganathan Deepti",
+   "Abdulkader Rizwan S",
+   "Tai Peter",
+   "Bagga Arindam",
+   "Velez Jonathan Cardona",
+   "Hasheminia Amin",
+   "Essebag Vidal",
+   "et al."
+  ],
+  "journal": "Journal of cardiovascular electrophysiology",
+  "doi": "10.1111/jce.70578",
+  "pmid": "43144559",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43144559/",
+  "pubdate": "2026-12-06",
+  "date": "2026-12-07",
+  "tags": [
+   "scraped",
+   "pubmed"
+  ],
+  "confidence": "medium",
+  "landmark": false,
+  "citations": null,
+  "rcr": null,
+  "nihPercentile": null,
+  "abstract": "**IMPORTANCE:** The optimal anticoagulation strategy after atrial fibrillation (AF) ablation remains uncertain; prior evidence has been largely from nonrandomized studies, but newer randomized studies are emerging.\n\n**OBJECTIVE:** To compare thromboembolic (TE) and major bleeding events (MBE) after successful AF ablation among patients who discontinued oral anticoagulation (OFF-OAC) vs. continued oral anticoagulation (ON-OAC).\n\n**DATA SOURCES:** PubMed, Embase, Cochrane Library, Scopus, and Web of Science were searched from 1990 through November 2025, supplemented by ClinicalTrials.gov and WHO ICTRP.\n\n**STUDY SELECTION:** Randomized controlled trials (RCTs) and nonrandomized studies of adults undergoing AF ablation reporting extractable OFF- vs. ON-OAC outcomes beyond a ≥ 3-month post-ablation period were included. Abstracts, conference proceedings, non-AF ablation studies, and studies without extractable comparative data were excluded.\n\n**DATA EXTRACTION AND SYNTHESIS:** Data were extracted in duplicate using PRISMA guidance. Risk of bias was assessed using ROBINS-I v2 and RoB 2. Outcomes were pooled as incidence rate ratios (IRRs) using inverse-variance random-effects meta-analysis (DerSimonian-Laird), with heterogeneity assessed using τ2, and I2.\n\n**MAIN OUTCOMES AND MEASURES:** TE (ischemic stroke, transient ischemic attack, and/or systemic embolism) and MBE, as defined by individual studies.\n\n**RESULTS:** TE was reported in 27 studies (25 nonrandomized; 2 RCTs), including 250 605 patients (OFF-OAC 86 021; ON-OAC 164 584) and 2757 TE events. Overall, TE did not differ between OFF-OAC and ON-OAC (IRR 0.88 [95% CI 0.66-1.18]; I2 = 56.3%). In RCTs, TE risk was numerically higher with OFF-OAC, although the difference was not statistically significant (IRR 1.66 [0.72-3.83]). In propensity score-matched cohorts, TE risk was significantly higher with discontinuation (IRR 2.19 [1.39-3.46]), whereas no significant difference was observed in unmatched cohorts (IRR 0.79 [0.54-1.15]). CHADS2 ≥ 3 subgroup showed higher TE risk (IRR 1.82 [1.24-2.68]). Certainty of evidence was very low for non-RCTs and moderate for RCTs. Meta-regression showed no effect modification, including prior stroke/TIA. MBE was reported in 23 studies (247 950 patients; 2602 events) and was lower with OFF-OAC (IRR 0.35 [0.25-0.49]; I2 = 52.9%), with similar trends in RCTs and non-RCTs.\n\n**CONCLUSIONS AND RELEVANCE:** OAC discontinuation was associated with fewer major bleeds and no overall difference in TE. However, in patients with a higher risk (CHADS2 ≥ 3), discontinuation appears to be associated with a higher TE risk, supporting individualized decisions in these patients.",
+  "whyMustRead": "",
+  "summary": "",
+  "clinicalImpact": "",
+  "myIdeas": ""
+ },
+ {
   "id": "paper-2026-1027",
   "topic": "Laboratory Medicine",
   "subtopic": "",
