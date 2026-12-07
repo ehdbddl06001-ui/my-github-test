@@ -1,20 +1,19 @@
 {
- "started": "2026-12-06T11:37:26+09:00",
+ "started": "2026-12-07T11:50:30+09:00",
  "built": [
-  "순환기내과 1권",
+  "외과",
   "감염내과",
-  "생리학",
   "해부·조직·발생",
-  "미생물학"
+  "이비인후과"
  ],
  "skipped": [
   "응급의학과",
   "정형외과",
   "피부과",
+  "순환기내과 1권",
   "순환기내과 2권",
   "내분비내과",
   "안과",
-  "외과",
   "산부인과",
   "소아청소년과",
   "정신건강의학과",
@@ -23,12 +22,13 @@
   "호흡기내과",
   "소화기내과",
   "신장내과",
+  "생리학",
   "신경과",
   "예방의학",
   "알레르기내과",
   "생화학·유전",
   "면역학",
-  "이비인후과",
+  "미생물학",
   "병리학",
   "약리학",
   "비뇨의학과"
@@ -37,23 +37,18 @@
  "retry": [],
  "previews": [],
  "validation": {
-  "순환기내과 1권": [],
+  "외과": [],
   "감염내과": [],
-  "생리학": [],
   "해부·조직·발생": [],
-  "미생물학": []
+  "이비인후과": []
  },
  "notes": {
-  "순환기내과 1권": [
-   "배치 탐색 뒤에도 남은 빈 공간: 24쪽 오른쪽 단 아래가 비어 있다(빈 공간 33%)",
-   "배치 탐색 뒤에도 남은 빈 공간: 26쪽 왼쪽 단 아래가 비어 있다(빈 공간 44%)",
-   "배치 탐색 뒤에도 남은 빈 공간: 26쪽 오른쪽 단 아래가 비어 있다(빈 공간 44%)",
-   "배치 탐색 뒤에도 남은 빈 공간: 27쪽 왼쪽 단 아래가 비어 있다(빈 공간 35%)"
-  ],
+  "외과": [],
   "감염내과": [],
-  "생리학": [],
   "해부·조직·발생": [],
-  "미생물학": []
+  "이비인후과": [
+   "마지막 쪽 내용이 적다(8%)"
+  ]
  },
  "concept_errors": [
   "content/concepts/allergy/cn.allergy.anaphylaxis.im-epinephrine-first.md: [WARN] 도식 설명: diagram_notes 7줄 > 4 — 도식만으로 전달되지 않는 조건 · 예외만 남기고 기준 목록 · 수치는 표(tables) · criteria 로 옮긴다",
@@ -538,89 +533,22 @@
   "content/concepts/urology/cn.uro.testis-histology.leydig-lh-target.md: [WARN] 함정 보기 없음: checks 1, 2, 3, 4, 5번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다"
  ],
  "renders": {
-  "순환기내과 1권": 4,
+  "외과": 1,
   "감염내과": 1,
-  "생리학": 1,
   "해부·조직·발생": 1,
-  "미생물학": 1
+  "이비인후과": 1
  },
  "layout_trials": {
-  "순환기내과 1권": {
+  "외과": {
    "mode": "measure",
-   "tried": 792,
-   "renders": 4,
+   "tried": 31,
+   "renders": 1,
    "diagram_after_section": {
-    "u-cn-cardio-syncope-high-risk-admit": 15,
-    "u-cn-cardio-syncope-high-risk-admit#shrink": 1.0,
-    "u-cn-cardio-syncope-high-risk-admit#pad": 42,
-    "u-cn-cardio-syncope-high-risk-admit#col": false,
-    "u-cn-cardio-edema-generalized-cause": 9,
-    "u-cn-cardio-edema-generalized-cause#shrink": 1.0,
-    "u-cn-cardio-edema-generalized-cause#pad": 14,
-    "u-cn-cardio-edema-generalized-cause#col": false,
-    "u-cn-cardio-nyha-class-functional-assessment": 12,
-    "u-cn-cardio-nyha-class-functional-assessment#shrink": 1.0,
-    "u-cn-cardio-nyha-class-functional-assessment#pad": 0,
-    "u-cn-cardio-nyha-class-functional-assessment#col": true,
-    "u-cn-cardio-complete-rbbb-ecg-recognition#fig:f2": 8,
-    "u-cn-cardio-complete-lbbb-discordant-st-not-stemi": 4,
-    "u-cn-cardio-complete-lbbb-discordant-st-not-stemi#shrink": 1.0,
-    "u-cn-cardio-complete-lbbb-discordant-st-not-stemi#pad": 0,
-    "u-cn-cardio-complete-lbbb-discordant-st-not-stemi#col": false,
-    "u-cn-cardio-cardiac-mri-lge-pattern-etiology": 5,
-    "u-cn-cardio-cardiac-mri-lge-pattern-etiology#shrink": 1.0,
-    "u-cn-cardio-cardiac-mri-lge-pattern-etiology#pad": 0,
-    "u-cn-cardio-cardiac-mri-lge-pattern-etiology#col": false,
-    "u-cn-cardio-pericardial-restrictive-hemodynamics-catheter-differential": 14,
-    "u-cn-cardio-pericardial-restrictive-hemodynamics-catheter-differential#shrink": 0.88,
-    "u-cn-cardio-pericardial-restrictive-hemodynamics-catheter-differential#pad": 0,
-    "u-cn-cardio-pericardial-restrictive-hemodynamics-catheter-differential#col": false,
-    "u-cn-cardio-digoxin-toxicity-digoxin-fab": 13,
-    "u-cn-cardio-digoxin-toxicity-digoxin-fab#shrink": 1.0,
-    "u-cn-cardio-digoxin-toxicity-digoxin-fab#pad": 0,
-    "u-cn-cardio-digoxin-toxicity-digoxin-fab#col": false,
-    "u-cn-cardio-svt-av-nodal-blockade-response": 12,
-    "u-cn-cardio-svt-av-nodal-blockade-response#shrink": 1.0,
-    "u-cn-cardio-svt-av-nodal-blockade-response#pad": 28,
-    "u-cn-cardio-svt-av-nodal-blockade-response#col": false,
-    "u-cn-cardio-psvt-narrow-regular-tachycardia-ecg#figscale:f1": 0.85,
-    "u-cn-cardio-psvt-narrow-regular-tachycardia-ecg": 11,
-    "u-cn-cardio-psvt-narrow-regular-tachycardia-ecg#shrink": 1.0,
-    "u-cn-cardio-psvt-narrow-regular-tachycardia-ecg#pad": 28,
-    "u-cn-cardio-psvt-narrow-regular-tachycardia-ecg#col": false,
-    "u-cn-cardio-atrial-flutter-stable-rate-control-first": 16,
-    "u-cn-cardio-atrial-flutter-stable-rate-control-first#shrink": 1.0,
-    "u-cn-cardio-atrial-flutter-stable-rate-control-first#pad": 0,
-    "u-cn-cardio-atrial-flutter-stable-rate-control-first#col": false,
-    "u-cn-cardio-atrial-fibrillation-doac-nonvalvular-anticoagulation": 8,
-    "u-cn-cardio-atrial-fibrillation-doac-nonvalvular-anticoagulation#shrink": 1.0,
-    "u-cn-cardio-atrial-fibrillation-doac-nonvalvular-anticoagulation#pad": 14,
-    "u-cn-cardio-atrial-fibrillation-doac-nonvalvular-anticoagulation#col": false,
-    "u-cn-cardio-premature-ventricular-complex-ecg-recognition#figscale:f1": 0.75,
-    "u-cn-cardio-sustained-vt-wide-complex-tachycardia-management": 15,
-    "u-cn-cardio-sustained-vt-wide-complex-tachycardia-management#shrink": 1.0,
-    "u-cn-cardio-sustained-vt-wide-complex-tachycardia-management#pad": 0,
-    "u-cn-cardio-sustained-vt-wide-complex-tachycardia-management#col": false,
-    "u-cn-cardio-electrical-storm-substrate-directed-stabilization": 9,
-    "u-cn-cardio-electrical-storm-substrate-directed-stabilization#shrink": 0.76,
-    "u-cn-cardio-electrical-storm-substrate-directed-stabilization#pad": 0,
-    "u-cn-cardio-electrical-storm-substrate-directed-stabilization#col": false,
-    "u-cn-cardio-heart-failure-natriuretic-peptide-echo-diagnosis": 19,
-    "u-cn-cardio-heart-failure-natriuretic-peptide-echo-diagnosis#shrink": 1.0,
-    "u-cn-cardio-heart-failure-natriuretic-peptide-echo-diagnosis#pad": 14,
-    "u-cn-cardio-heart-failure-natriuretic-peptide-echo-diagnosis#col": false,
-    "u-cn-cardio-heart-failure-hfref-gdmt-selection": 8,
-    "u-cn-cardio-heart-failure-hfref-gdmt-selection#shrink": 0.76,
-    "u-cn-cardio-heart-failure-hfref-gdmt-selection#pad": 0,
-    "u-cn-cardio-heart-failure-hfref-gdmt-selection#col": false,
-    "u-cn-cardio-aortic-regurgitation-surgery-timing": 11,
-    "u-cn-cardio-aortic-regurgitation-surgery-timing#shrink": 0.76,
-    "u-cn-cardio-aortic-regurgitation-surgery-timing#pad": 0,
-    "u-cn-cardio-aortic-regurgitation-surgery-timing#col": false
-   },
-   "unpredicted": [
-    "62쪽 두 단 도식 아래 좁은 띠(빈 공간 아님, 8%) — 좌우로 오가며 읽힌다"
-   ]
+    "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a": 26,
+    "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a#shrink": 1.0,
+    "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a#pad": 0,
+    "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a#col": false
+   }
   },
   "감염내과": {
    "mode": "measure",
@@ -652,61 +580,68 @@
     "u-cn-id-cryptococcal-meningitis-csf-antigen#pad": 0,
     "u-cn-id-cryptococcal-meningitis-csf-antigen#col": false
    }
+  },
+  "이비인후과": {
+   "mode": "measure",
+   "tried": 45,
+   "renders": 1,
+   "diagram_after_section": {
+    "u-cn-ent-hearing-loss-conductive-vs-sensorineural": 11,
+    "u-cn-ent-hearing-loss-conductive-vs-sensorineural#shrink": 1.0,
+    "u-cn-ent-hearing-loss-conductive-vs-sensorineural#pad": 14,
+    "u-cn-ent-hearing-loss-conductive-vs-sensorineural#col": false,
+    "u-cn-ent-epistaxis-stepwise-control": 8,
+    "u-cn-ent-epistaxis-stepwise-control#shrink": 1.0,
+    "u-cn-ent-epistaxis-stepwise-control#pad": 0,
+    "u-cn-ent-epistaxis-stepwise-control#col": true
+   }
   }
  },
  "result": "ok",
- "finished": "2026-12-06T11:40:38+09:00",
+ "finished": "2026-12-07T11:51:04+09:00",
  "upload": {
   "result": "ok",
   "items": {
-   "순환기내과 1권": {
-    "file": "MedKOS_학습서_순환기내과_1권.pdf",
+   "외과": {
+    "file": "MedKOS_학습서_외과.pdf",
     "status": "uploaded",
-    "id": "1-IBpnsVO5zKQ0mRKWPlbVZE2u2aK_BVT",
+    "id": "1335KMhzaApEdEoziUFPsZh6DBWmEodmN",
     "kept_id": true,
-    "md5": "5fa6807cf1079d86c9084a5250c04d7e",
-    "archive": "MedKOS_학습서_순환기내과_1권_v8_2026-12-06.pdf"
+    "md5": "60a7faf297859a9d6a89e51c0a9d3170",
+    "archive": "MedKOS_학습서_외과_v17_2026-12-07.pdf"
    },
    "감염내과": {
     "file": "MedKOS_학습서_감염내과.pdf",
     "status": "uploaded",
     "id": "17y_t3MJ8FEmptH1TKsbhSbqOS8o6o0II",
     "kept_id": true,
-    "md5": "7a8ba5cd99b58f70e9ee7307affefd50",
-    "archive": "MedKOS_학습서_감염내과_v23_2026-12-06.pdf"
-   },
-   "생리학": {
-    "file": "MedKOS_학습서_생리학.pdf",
-    "status": "uploaded",
-    "id": "1Wcq74rVUr__S67NRSD1KABELuwUPWJ_S",
-    "kept_id": true,
-    "md5": "bb3701f1aec25de7901f73c8a9edd14b",
-    "archive": "MedKOS_학습서_생리학_v8_2026-12-06.pdf"
+    "md5": "94fba9e7101167ea50bfd6ffaa9d7504",
+    "archive": "MedKOS_학습서_감염내과_v24_2026-12-07.pdf"
    },
    "해부·조직·발생": {
     "file": "MedKOS_학습서_해부_조직_발생.pdf",
     "status": "uploaded",
     "id": "1QxrKKGvngsOWjSXA1F3R6l5xQqRK7RS7",
     "kept_id": true,
-    "md5": "83a50b99809d5df5a8aaa32613e81efd",
-    "archive": "MedKOS_학습서_해부_조직_발생_v3_2026-12-06.pdf"
+    "md5": "d71069c97706bd1c6a392181e3f60b45",
+    "archive": "MedKOS_학습서_해부_조직_발생_v4_2026-12-07.pdf"
    },
-   "미생물학": {
-    "file": "MedKOS_학습서_미생물학.pdf",
+   "이비인후과": {
+    "file": "MedKOS_학습서_이비인후과.pdf",
     "status": "uploaded",
-    "id": "1KZwlEMxMYSmSpRjwO_1xLDvOTqXMB-5o",
+    "id": "1r8u6zkqH-vYJLmkN59WA6d6uVJwfm3FZ",
     "kept_id": true,
-    "md5": "4fe119306dc981f226635fc52f968634",
-    "archive": "MedKOS_학습서_미생물학_v4_2026-12-06.pdf"
+    "md5": "7cd2caf59312531b77fc65645bc20595",
+    "archive": "MedKOS_학습서_이비인후과_v3_2026-12-07.pdf"
    },
    "__index__": {
     "file": "MedKOS_학습서_전체목차.pdf",
     "status": "uploaded",
     "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
     "kept_id": true,
-    "md5": "dd177ec1a49d87ad1fff033fbe54ee5b"
+    "md5": "a32fb1ad2a17c4923471f2498673b9ab"
    }
   },
-  "at": "2026-12-06T11:40:38+09:00"
+  "at": "2026-12-07T11:51:04+09:00"
  }
 }

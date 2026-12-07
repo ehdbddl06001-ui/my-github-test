@@ -859,11 +859,11 @@
    ]
   },
   "외과": {
-   "hash": "a8544610e1e92118af02",
-   "version": 16,
-   "date": "2026-12-05",
+   "hash": "92080831ff3206e2babf",
+   "version": 17,
+   "date": "2026-12-07",
    "file": "MedKOS_학습서_외과.pdf",
-   "pages": 9,
+   "pages": 11,
    "template_version": 13,
    "units": {
     "cn.gs.acute-cholecystitis.grade2-early-lc": {
@@ -883,13 +883,19 @@
      "page": 8,
      "concept_hash": "64bbce0afaea6f12",
      "concept_version": 1
+    },
+    "cn.gs.kidney-transplant.rising-creatinine-biopsy": {
+     "title": "신장이식 뒤 크레아티닌 상승 — 초음파 다음 생검",
+     "page": 9,
+     "concept_hash": "9ca9033ece883d2b",
+     "concept_version": 1
     }
    },
    "drive": {
     "id": "1335KMhzaApEdEoziUFPsZh6DBWmEodmN",
-    "md5": "13ad4ee66560bcc24ddb0ac0911af180",
-    "version": 16,
-    "uploaded": "2026-12-05T12:09:46+09:00"
+    "md5": "60a7faf297859a9d6a89e51c0a9d3170",
+    "version": 17,
+    "uploaded": "2026-12-07T11:51:04+09:00"
    },
    "archive": [
     "MedKOS_학습서_외과_v1_2026-09-23.pdf",
@@ -907,10 +913,11 @@
     "MedKOS_학습서_외과_v13_2026-11-26.pdf",
     "MedKOS_학습서_외과_v14_2026-11-27.pdf",
     "MedKOS_학습서_외과_v15_2026-12-01.pdf",
-    "MedKOS_학습서_외과_v16_2026-12-05.pdf"
+    "MedKOS_학습서_외과_v16_2026-12-05.pdf",
+    "MedKOS_학습서_외과_v17_2026-12-07.pdf"
    ],
    "changes": [
-    "새 단원: 복부대동맥류 — 무증상은 지름·성별, 증상은 크기 무관"
+    "새 단원: 신장이식 뒤 크레아티닌 상승 — 초음파 다음 생검"
    ]
   },
   "산부인과": {
@@ -1899,11 +1906,11 @@
    "retired": "2026-11-24"
   },
   "감염내과": {
-   "hash": "2b4c7eb1da7bbe7daf81",
-   "version": 23,
-   "date": "2026-12-06",
+   "hash": "e49975bc31025675475b",
+   "version": 24,
+   "date": "2026-12-07",
    "file": "MedKOS_학습서_감염내과.pdf",
-   "pages": 19,
+   "pages": 20,
    "template_version": 13,
    "units": {
     "cn.pulm.community-acquired-pneumonia.curb65-site-of-care": {
@@ -1969,15 +1976,15 @@
     "cn.id.vivax-malaria.diagnosis": {
      "title": "삼일열 말라리아 — 접경 여름 노출 + 48시간 주기 열",
      "page": 18,
-     "concept_hash": "c2ee31c6edb23c51",
-     "concept_version": 1
+     "concept_hash": "d6d892d625240a33",
+     "concept_version": 2
     }
    },
    "drive": {
     "id": "17y_t3MJ8FEmptH1TKsbhSbqOS8o6o0II",
-    "md5": "7a8ba5cd99b58f70e9ee7307affefd50",
-    "version": 23,
-    "uploaded": "2026-12-06T11:40:38+09:00"
+    "md5": "94fba9e7101167ea50bfd6ffaa9d7504",
+    "version": 24,
+    "uploaded": "2026-12-07T11:51:04+09:00"
    },
    "archive": [
     "MedKOS_학습서_감염내과_v1_2026-09-25.pdf",
@@ -2002,10 +2009,11 @@
     "MedKOS_학습서_감염내과_v20_2026-12-03.pdf",
     "MedKOS_학습서_감염내과_v21_2026-12-04.pdf",
     "MedKOS_학습서_감염내과_v22_2026-12-05.pdf",
-    "MedKOS_학습서_감염내과_v23_2026-12-06.pdf"
+    "MedKOS_학습서_감염내과_v23_2026-12-06.pdf",
+    "MedKOS_학습서_감염내과_v24_2026-12-07.pdf"
    ],
    "changes": [
-    "내용 갱신: 삼일열 말라리아 — 접경 여름 노출 + 48시간 주기 열 (정리본 vNone → v1)"
+    "내용 갱신: 삼일열 말라리아 — 접경 여름 노출 + 48시간 주기 열 (정리본 v1 → v2)"
    ]
   },
   "소화기내과": {
@@ -2248,9 +2256,9 @@
    "retired": "2026-11-16"
   },
   "이비인후과": {
-   "hash": "ae597be5e59510ea6ddd",
-   "version": 2,
-   "date": "2026-11-24",
+   "hash": "416d65ab9ab22ffe6ac3",
+   "version": 3,
+   "date": "2026-12-07",
    "file": "MedKOS_학습서_이비인후과.pdf",
    "pages": 10,
    "template_version": 13,
@@ -2282,13 +2290,14 @@
    },
    "drive": {
     "id": "1r8u6zkqH-vYJLmkN59WA6d6uVJwfm3FZ",
-    "md5": "7336cad53da9d591c296bbd0130b30ee",
-    "version": 2,
-    "uploaded": "2026-11-24T14:41:22+09:00"
+    "md5": "7cd2caf59312531b77fc65645bc20595",
+    "version": 3,
+    "uploaded": "2026-12-07T11:51:04+09:00"
    },
    "archive": [
     "MedKOS_학습서_이비인후과_v1_2026-11-20.pdf",
-    "MedKOS_학습서_이비인후과_v2_2026-11-24.pdf"
+    "MedKOS_학습서_이비인후과_v2_2026-11-24.pdf",
+    "MedKOS_학습서_이비인후과_v3_2026-12-07.pdf"
    ],
    "changes": []
   },
@@ -2964,11 +2973,11 @@
    ]
   },
   "해부·조직·발생": {
-   "hash": "3ca3c0b3b33ed6cb516f",
-   "version": 3,
-   "date": "2026-12-06",
+   "hash": "b1c4c6fa9a7471d519a1",
+   "version": 4,
+   "date": "2026-12-07",
    "file": "MedKOS_학습서_해부_조직_발생.pdf",
-   "pages": 4,
+   "pages": 5,
    "template_version": 13,
    "units": {
     "cn.anat.bone-blood-supply.retrograde-avn": {
@@ -2986,8 +2995,8 @@
     "cn.histo.growth-plate.hypertrophic-zone-fracture-plane": {
      "title": "성장판 — 골절선은 비대층을, 성장은 증식층이",
      "page": 3,
-     "concept_hash": "59ac07dd90da63bb",
-     "concept_version": 1
+     "concept_hash": "df5d53439558d039",
+     "concept_version": 2
     },
     "cn.embryo.vitelline-duct.meckel-heterotopic-mucosa": {
      "title": "난황관 잔류 — 남은 위점막이 회장을 헐게 한다",
@@ -2998,17 +3007,18 @@
    },
    "drive": {
     "id": "1QxrKKGvngsOWjSXA1F3R6l5xQqRK7RS7",
-    "md5": "83a50b99809d5df5a8aaa32613e81efd",
-    "version": 3,
-    "uploaded": "2026-12-06T11:40:38+09:00"
+    "md5": "d71069c97706bd1c6a392181e3f60b45",
+    "version": 4,
+    "uploaded": "2026-12-07T11:51:04+09:00"
    },
    "archive": [
     "MedKOS_학습서_해부_조직_발생_v1_2026-11-25.pdf",
     "MedKOS_학습서_해부_조직_발생_v2_2026-11-30.pdf",
-    "MedKOS_학습서_해부_조직_발생_v3_2026-12-06.pdf"
+    "MedKOS_학습서_해부_조직_발생_v3_2026-12-06.pdf",
+    "MedKOS_학습서_해부_조직_발생_v4_2026-12-07.pdf"
    ],
    "changes": [
-    "새 단원: 성장판 — 골절선은 비대층을, 성장은 증식층이"
+    "내용 갱신: 성장판 — 골절선은 비대층을, 성장은 증식층이 (정리본 v1 → v2)"
    ]
   },
   "약리학": {
@@ -3118,13 +3128,13 @@
  },
  "index": {
   "file": "MedKOS_학습서_전체목차.pdf",
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "dd177ec1a49d87ad1fff033fbe54ee5b",
+   "md5": "a32fb1ad2a17c4923471f2498673b9ab",
    "version": null,
-   "uploaded": "2026-12-06T11:40:38+09:00"
+   "uploaded": "2026-12-07T11:51:04+09:00"
   }
  },
- "updated": "2026-12-06"
+ "updated": "2026-12-07"
 }
