@@ -1,47 +1,47 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-12-06",
+ "generated": "2026-12-07",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4640,
+  "total": 4654,
   "byType": {
+   "usmle": 324,
+   "paper": 1029,
    "kmle": 2080,
    "concept": 280,
-   "paper": 1027,
    "imaging": 924,
-   "usmle": 312,
    "ailab": 14,
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 383,
+   "Cardiology": 384,
    "Nephrology": 290,
    "Infectious Disease": 264,
-   "Pediatrics": 254,
-   "Obstetrics & Gynecology": 185,
+   "Pediatrics": 255,
+   "Obstetrics & Gynecology": 186,
    "순환기": 166,
-   "Psychiatry": 161,
-   "Pathology": 159,
-   "Neurology": 157,
+   "Psychiatry": 162,
+   "Pathology": 160,
+   "Neurology": 158,
    "Rheumatology": 157,
    "Orthopedics": 143,
    "Endocrinology": 142,
    "Hematology-Oncology": 139,
    "General Surgery": 138,
+   "Surgery": 135,
    "Gastroenterology": 134,
    "Pulmonology": 134,
    "Dermatology": 133,
    "Ophthalmology": 133,
-   "Surgery": 133,
    "Hematology": 131,
    "Laboratory Medicine": 108,
    "산부인과": 107,
    "호흡기": 58,
    "소화기": 55,
    "소아과": 47,
-   "Physiology": 44,
+   "Physiology": 45,
    "감염": 42,
    "혈액·종양": 41,
    "내분비": 40,
@@ -51,13 +51,13 @@ window.MEDKOS_INDEX = {
    "외과": 36,
    "병리·조직학": 35,
    "피부과": 35,
-   "Pharmacology": 32,
+   "Pharmacology": 33,
+   "Biochemistry": 28,
+   "Microbiology": 28,
    "예방의학·역학": 28,
-   "Biochemistry": 27,
-   "Microbiology": 27,
-   "Immunology": 25,
+   "Immunology": 26,
    "근골격·류마티스": 24,
-   "Internal Medicine": 21,
+   "Internal Medicine": 22,
    "약리": 21,
    "정신과": 20,
    "안과": 19,
@@ -83,13 +83,280 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3298,
-   "medium": 1338,
+   "high": 3310,
+   "medium": 1340,
    "low": 4
   },
-  "tagCount": 5203
+  "tagCount": 5231
  },
  "docs": [
+  {
+   "id": "usmle-2026-0338",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Psychiatry",
+   "subtopic": "Nineteen Days of Nightmares, Jumpiness and Avoiding the Highway After a Crash in Which Her Passenger Died, in a 29-Year-Old Who Has Missed Work",
+   "tags": [
+    "acute-stress-disorder",
+    "ptsd-differential",
+    "trauma",
+    "dsm-5-tr",
+    "symptom-duration"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 463장 Psychiatric Disorders; American Psychiatric Association. Diagnostic and Statistical Manual of Mental Disorders, 5th ed, Text Revision (DSM-5-TR). 2022.)",
+   "confidence": "high",
+   "date": "2026-12-08",
+   "path": "content/usmle/usmle-2026-0338.md",
+   "snippet": "A 29 year old woman comes to the physician because she cannot sleep. Nineteen days ago she was driving when another car struck hers; her close friend in the passenger seat died at the scene. Since then she has had nightly nightmares about t",
+   "text": "Psychiatry Nineteen Days of Nightmares, Jumpiness and Avoiding the Highway After a Crash in Which Her Passenger Died, in a 29-Year-Old Who Has Missed Work acute-stress-disorder ptsd-differential trauma dsm-5-tr symptom-duration USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 463장 Psychiatric Disorders; American Psychiatric Association. Diagnostic and Statistical Manual of Mental Disorders, 5th ed, Text Revision (DSM-5-TR). 2022.) A 29 year old woman comes to the physician because she cannot sleep. Nineteen days ago she was driving when another car struck hers; her close friend in the passenger seat died at the scene. Since then she has had nightly nightmares about the crash and sudden vivid images of the impact during the day, and she becomes sweaty and tremulous when she hears screeching tires. She has stopped driving on the highway, avoids talking about her friend, and has twice called in sick to her job as a teacher. She startles when a door closes, scans the road constantly when a relative drives her, and says that for the first week everything felt unreal, as if she were watching herself from outside. She denies feeling worthless or hopeless, has not had thoughts of self harm, and has not had panic attacks out of the blue. She drinks one glass of wine weekly and uses no drugs. She has no psychiatric history. Her vital signs are shown. Physical and neurologic examinations show no abnormalities. Laboratory results are shown. Which of the following is the most likely diagnosis? A. Post traumatic stress disorder B. Adjustment disorder with anxiety C. Acute stress disorder D. Major depressive disorder E. Panic disorder 생명을 위협하는 사고 뒤 침습적 기억 · 악몽 · 회피 · 각성 증가 · 해리 증상이 19일째 이어지며 일상에 지장을 준다. 증상이 외상 뒤 3일~1개월 사이에 있으므로 급성 스트레스 장애다. 같은 증상이 1개월을 넘기면 외상후 스트레스 장애로 진단이 바뀐다."
+  },
+  {
+   "id": "usmle-2026-0337",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Obstetrics & Gynecology",
+   "subtopic": "No Periods for Eight Months After Curettage for Heavy Bleeding Following Delivery, With Normal FSH and Prolactin and No Bleeding After a Hormone Trial",
+   "tags": [
+    "intrauterine-adhesions",
+    "secondary-amenorrhea",
+    "asherman-syndrome",
+    "postpartum-curettage"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 405장 Menstrual Disorders and Pelvic Pain; Harrison's Principles of Internal Medicine, 22e. 391장 Hypopituitarism)",
+   "confidence": "high",
+   "date": "2026-12-08",
+   "path": "content/usmle/usmle-2026-0337.md",
+   "snippet": "A 32 year old woman, gravida 2 para 2, comes to the physician because she has not had a menstrual period for 8 months. Fourteen months ago she had a vaginal delivery complicated by heavy bleeding from retained placental tissue, which was tr",
+   "text": "Obstetrics & Gynecology No Periods for Eight Months After Curettage for Heavy Bleeding Following Delivery, With Normal FSH and Prolactin and No Bleeding After a Hormone Trial intrauterine-adhesions secondary-amenorrhea asherman-syndrome postpartum-curettage USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 405장 Menstrual Disorders and Pelvic Pain; Harrison's Principles of Internal Medicine, 22e. 391장 Hypopituitarism) A 32 year old woman, gravida 2 para 2, comes to the physician because she has not had a menstrual period for 8 months. Fourteen months ago she had a vaginal delivery complicated by heavy bleeding from retained placental tissue, which was treated with two uterine curettage procedures. She breastfed for 4 months without difficulty and stopped 9 months ago; she had one light period 1 month after stopping and none since. She has monthly breast tenderness and mild lower abdominal cramping without bleeding. She has no hot flashes, vaginal dryness, headaches, visual changes, galactorrhea, hirsutism, or weight change, and she is not using hormonal contraception. Her vital signs are shown. Body mass index is 23 kg/m2. Breast and pelvic examinations show a normal vagina and cervix, a normal sized mobile uterus, and no adnexal masses. Laboratory results are shown. She is given 10 days of oral medroxyprogesterone with no withdrawal bleeding, and a subsequent 35 day course of oral estrogen followed by progestin also produces no bleeding. Which of the following is the most likely cause of her amenorrhea? A. Primary ovarian insufficiency B. Functional hypothalamic amenorrhea C. Lactotroph adenoma of the pituitary D. Intrauterine adhesions E. Postpartum pituitary necrosis 출산 후 잔류 태반으로 두 번 소파술을 받은 뒤 월경이 끊겼다. FSH · 에스트라디올 · 프롤락틴 · TSH 가 정상이고 주기적인 유방 통증 · 하복부 경련은 있지만 출혈이 없으며, 에스트로겐 · 프로게스틴을 준 뒤에도 출혈이 없다 — 자궁내막 · 유출로의 문제, 즉 자궁내 유착(Asherman)이다."
+  },
+  {
+   "id": "usmle-2026-0336",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Pediatrics",
+   "subtopic": "Raised Purple Spots on the Buttocks and Shins, Crampy Belly Pain and Swollen Ankles in a 6-Year-Old Boy With a Normal Platelet Count",
+   "tags": [
+    "iga-vasculitis",
+    "palpable-purpura",
+    "pediatric-vasculitis",
+    "itp-differential"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 375장 The Vasculitis Syndromes)",
+   "confidence": "high",
+   "date": "2026-12-08",
+   "path": "content/usmle/usmle-2026-0336.md",
+   "snippet": "A 6 year old boy is brought to the physician because of a rash for 4 days and 2 days of crampy abdominal pain. The rash began as pink spots on the buttocks and the fronts of both shins and became purple; it does not fade when pressed. He ha",
+   "text": "Pediatrics Raised Purple Spots on the Buttocks and Shins, Crampy Belly Pain and Swollen Ankles in a 6-Year-Old Boy With a Normal Platelet Count iga-vasculitis palpable-purpura pediatric-vasculitis itp-differential USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 375장 The Vasculitis Syndromes) A 6 year old boy is brought to the physician because of a rash for 4 days and 2 days of crampy abdominal pain. The rash began as pink spots on the buttocks and the fronts of both shins and became purple; it does not fade when pressed. He has had intermittent pain in both ankles, which look puffy, and he limps when he walks. He had a sore throat and runny nose 2 weeks ago that resolved. He has had no bleeding from the gums or nose, no bloody or black stools, and no weight loss. He takes no medications and has had all recommended vaccinations. His vital signs are shown. There are raised purple papules 2 to 8 mm in diameter over the buttocks, thighs, and shins, with sparing of the trunk. Both ankles are mildly swollen and tender with full range of motion. The abdomen is soft with mild periumbilical tenderness and no mass; the scrotum is normal. Conjunctivae, lips, and oral mucosa are normal, and there is no lymphadenopathy. Laboratory results are shown. Which of the following is the most likely diagnosis? A. Immune thrombocytopenia B. IgA vasculitis C. Kawasaki disease D. Post streptococcal glomerulonephritis E. Meningococcemia 엉덩이 · 정강이에 만져지는 자반이 생기고 관절 부종 · 복통 · 혈뇨와 단백뇨가 함께 있다. 혈소판이 378,000 으로 정상이라 혈소판 감소성 출혈이 아니고, 발열 · 점막 변화도 없다 — 소아에서 가장 흔한 혈관염인 IgA 혈관염(Henoch Schönlein purpura)이다."
+  },
+  {
+   "id": "usmle-2026-0335",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Neurology",
+   "subtopic": "Two Weeks of Midback Pain That Wakes Her at Night and Two Days of Both Legs Giving Way in a 58-Year-Old Treated for Breast Cancer Five Years Ago",
+   "tags": [
+    "metastatic-epidural-spinal-cord-compression",
+    "breast-cancer",
+    "spine-mri",
+    "dexamethasone"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 453장 Diseases of the Spinal Cord; Harrison's Principles of Internal Medicine, 22e. 80장 Oncologic Emergencies)",
+   "confidence": "high",
+   "date": "2026-12-08",
+   "path": "content/usmle/usmle-2026-0335.md",
+   "snippet": "A 58 year old woman comes to the emergency department because of 2 weeks of constant midback pain that wakes her at night and is worse when she lies flat, and 2 days of both legs feeling heavy and giving way on stairs. She had a right maste",
+   "text": "Neurology Two Weeks of Midback Pain That Wakes Her at Night and Two Days of Both Legs Giving Way in a 58-Year-Old Treated for Breast Cancer Five Years Ago metastatic-epidural-spinal-cord-compression breast-cancer spine-mri dexamethasone USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 453장 Diseases of the Spinal Cord; Harrison's Principles of Internal Medicine, 22e. 80장 Oncologic Emergencies) A 58 year old woman comes to the emergency department because of 2 weeks of constant midback pain that wakes her at night and is worse when she lies flat, and 2 days of both legs feeling heavy and giving way on stairs. She had a right mastectomy and chemotherapy for breast cancer 5 years ago and has had no follow up imaging for 2 years. She has no fever, chills, night sweats, or recent infection, and she does not use injection drugs. She reports that she has had to strain to start urinating since yesterday. Her vital signs are shown. There is midline tenderness over the mid thoracic spine. Strength is 4−/5 in hip flexion and knee extension bilaterally and 5/5 in the arms. Deep tendon reflexes are 3+ at both knees and ankles with bilateral extensor plantar responses. Pinprick sensation is reduced below a line across the lower chest. Perianal sensation is intact, and rectal tone is normal. Laboratory results are shown. Intravenous dexamethasone is given. Which of the following is the most appropriate next step in diagnosis? A. Plain radiographs of the thoracic spine B. Radionuclide bone scan C. MRI of the entire spine with gadolinium D. Lumbar puncture for cytology E. CT of the chest, abdomen, and pelvis 유방암 병력에 누우면 심해지는 흉추 통증, 양측 하지 근력 저하, 감각 수준, 반사 증가 · 병적 반사와 배뇨 시작 곤란이 있다 — 전이성 척수외 압박이다. 덱사메타손을 준 뒤 전체 척추 MRI 로 압박 높이와 흔히 있는 다발 병변을 모두 확인해야 방사선 · 수술 범위를 정할 수 있다. 단순 X선 · 뼈 스캔은 경막외 종양과 척수를 보여 주지 못한다."
+  },
+  {
+   "id": "usmle-2026-0334",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Surgery",
+   "subtopic": "Sudden Severe Upper Abdominal Pain Four Hours Ago, a Rigid Abdomen and Air Under Both Diaphragms in a 62-Year-Old Taking Naproxen for Knee Pain",
+   "tags": [
+    "perforated-peptic-ulcer",
+    "pneumoperitoneum",
+    "nsaid",
+    "emergency-laparotomy"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 335장 Peptic Ulcer Disease and Related Disorders; Harrison's Principles of Internal Medicine, 22e. 16장 Abdominal Pain)",
+   "confidence": "high",
+   "date": "2026-12-08",
+   "path": "content/usmle/usmle-2026-0334.md",
+   "snippet": "A 62 year old man comes to the emergency department 4 hours after the sudden onset of severe upper abdominal pain that began while he was watching television and now spreads across the whole abdomen and to both shoulders. He has taken napro",
+   "text": "Surgery Sudden Severe Upper Abdominal Pain Four Hours Ago, a Rigid Abdomen and Air Under Both Diaphragms in a 62-Year-Old Taking Naproxen for Knee Pain perforated-peptic-ulcer pneumoperitoneum nsaid emergency-laparotomy USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 335장 Peptic Ulcer Disease and Related Disorders; Harrison's Principles of Internal Medicine, 22e. 16장 Abdominal Pain) A 62 year old man comes to the emergency department 4 hours after the sudden onset of severe upper abdominal pain that began while he was watching television and now spreads across the whole abdomen and to both shoulders. He has taken naproxen twice daily for 3 months for knee osteoarthritis and has had intermittent burning epigastric pain for several weeks. He has not vomited blood or passed black stools. His vital signs are shown. He lies still with his knees drawn up. The abdomen is rigid with absent bowel sounds and diffuse guarding and rebound tenderness; rectal examination shows brown stool that is negative for occult blood. Laboratory results are shown. An upright chest x ray shows free air under both hemidiaphragms, and there is no consolidation. He receives intravenous crystalloid, piperacillin tazobactam, a proton pump inhibitor, and a nasogastric tube; after 1 L of fluid his blood pressure is 108/66 mm Hg and his pulse is 104/min. Which of the following is the most appropriate next step in management? A. Upper gastrointestinal series with water soluble contrast B. Upper endoscopy with biopsy of the ulcer C. Nonoperative management with serial abdominal examinations D. Percutaneous drainage of the largest fluid collection E. Emergency laparotomy with repair of the perforation NSAID 를 쓰던 사람이 갑작스러운 상복부 통증 뒤 복부 전체가 판자처럼 굳고 반동 압통이 있으며, 선 자세 흉부 X선에서 양쪽 횡격막 아래 공기가 보인다 — 궤양 천공에 의한 전반적 복막염이다. 수액 · 항생제 · PPI 를 시작한 뒤의 다음 처치는 응급 개복 · 천공 봉합이다. 비수술 치료는 통증이 국한되고 복막염이 없으며 조영 누출이 막힌 경우에만 고른다."
+  },
+  {
+   "id": "usmle-2026-0333",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Internal Medicine",
+   "subtopic": "A Temperature of 40.2 °C, Agitation and an Irregular Pulse of 158 in a 44-Year-Old With Graves Disease Who Stopped Her Pills Two Months Ago, One Hour After the First Drugs Were Given",
+   "tags": [
+    "thyroid-storm",
+    "graves-disease",
+    "potassium-iodide",
+    "thionamide-first",
+    "wolff-chaikoff"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 396장 Hyperthyroidism and Other Causes of Thyrotoxicosis; Ross DS, Burch HB, Cooper DS, et al. 2016 American Thyroid Association guidelines for diagnosis and management of hyperthyroidism and other causes of thyrotoxicosis. Thyroid. 2016;26:1343-1421. PMID 27521067)",
+   "confidence": "high",
+   "date": "2026-12-08",
+   "path": "content/usmle/usmle-2026-0333.md",
+   "snippet": "A 44 year old woman is brought to the emergency department because of 2 days of fever, vomiting, and confusion. She has Graves disease and stopped taking methimazole 2 months ago because she could not afford follow up visits. Four days ago ",
+   "text": "Internal Medicine A Temperature of 40.2 °C, Agitation and an Irregular Pulse of 158 in a 44-Year-Old With Graves Disease Who Stopped Her Pills Two Months Ago, One Hour After the First Drugs Were Given thyroid-storm graves-disease potassium-iodide thionamide-first wolff-chaikoff USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 396장 Hyperthyroidism and Other Causes of Thyrotoxicosis; Ross DS, Burch HB, Cooper DS, et al. 2016 American Thyroid Association guidelines for diagnosis and management of hyperthyroidism and other causes of thyrotoxicosis. Thyroid. 2016;26:1343-1421. PMID 27521067) A 44 year old woman is brought to the emergency department because of 2 days of fever, vomiting, and confusion. She has Graves disease and stopped taking methimazole 2 months ago because she could not afford follow up visits. Four days ago she developed a cough and sore throat. Her vital signs are shown. She is agitated and disoriented to place, with warm moist skin, a fine tremor, and a diffusely enlarged thyroid gland with a bruit. An ECG is shown. Lung examination shows a few bibasilar crackles, and jugular veins are not distended. She has no chest pain and no focal neurologic deficits; a chest x ray shows no consolidation. Laboratory results are shown. She is given intravenous fluids, acetaminophen, cooling blankets, esmolol, hydrocortisone, and propylthiouracil; one hour has now passed since the propylthiouracil was given, and her heart rate is 142/min. Which of the following is the most appropriate next step in pharmacotherapy? A. Potassium iodide solution B. Lithium carbonate C. Cholestyramine D. Radioactive iodine ablation E. Therapeutic plasma exchange 갑상선 위기에 베타차단제 · 글루코코르티코이드 · 티오아마이드를 주고 1시간이 지났다. 이제 요오드화칼륨을 더해 저장된 호르몬의 분비를 막는다(Wolff Chaikoff). 요오드는 반드시 티오아마이드 뒤에 주어야 한다 — 먼저 주면 새 호르몬 합성의 기질이 된다. 리튬 · 콜레스티라민 · 혈장교환은 요오드를 쓸 수 없거나 반응이 없을 때의 2차 수단이고, 방사성요오드는 위기에서 쓰지 않는다."
+  },
+  {
+   "id": "usmle-2026-0332",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Physiology",
+   "subtopic": "A Blood Pressure of 82/54 With Cold Hands on the Second Day After a Large Anterior Myocardial Infarction and a Wedge Pressure of 27",
+   "tags": [
+    "cardiogenic-shock",
+    "hemodynamic-profile",
+    "pulmonary-capillary-wedge-pressure",
+    "systemic-vascular-resistance"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 314장 Approach to the Patient with Shock; Harrison's Principles of Internal Medicine, 22e. 316장 Cardiogenic Shock and Pulmonary Edema)",
+   "confidence": "high",
+   "date": "2026-12-08",
+   "path": "content/usmle/usmle-2026-0332.md",
+   "snippet": "A 67 year old man is in the coronary care unit on the second day after an extensive anterior myocardial infarction treated with percutaneous coronary intervention. He becomes breathless, and his urine output falls to 15 mL/h. His vital sign",
+   "text": "Physiology A Blood Pressure of 82/54 With Cold Hands on the Second Day After a Large Anterior Myocardial Infarction and a Wedge Pressure of 27 cardiogenic-shock hemodynamic-profile pulmonary-capillary-wedge-pressure systemic-vascular-resistance USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 314장 Approach to the Patient with Shock; Harrison's Principles of Internal Medicine, 22e. 316장 Cardiogenic Shock and Pulmonary Edema) A 67 year old man is in the coronary care unit on the second day after an extensive anterior myocardial infarction treated with percutaneous coronary intervention. He becomes breathless, and his urine output falls to 15 mL/h. His vital signs are shown. He is cool and clammy, with mottled knees and delayed capillary refill. Jugular veins are distended to the angle of the jaw, and crackles are heard over both lower and middle lung fields. There is no murmur, no pericardial rub, and no pulsus paradoxus. The abdomen is soft, and there is no rash or source of infection; blood and urine cultures are sterile. Bedside echocardiography shows a large akinetic anterior wall with an ejection fraction of 20%, no pericardial fluid, and a normally positioned interventricular septum. A pulmonary artery catheter is placed, and results are shown. Which of the following best explains this patient's hypotension? A. Decreased intravascular volume with low filling pressures B. Impaired ventricular emptying with elevated filling pressures C. Reduced systemic vascular resistance from inflammatory vasodilation D. Restricted ventricular filling from pericardial fluid E. Loss of sympathetic vascular tone from spinal injury 전벽 심근경색 이틀째에 저혈압 · 소변 감소 · 차고 얼룩진 피부가 생겼다. 쐐기압 27 · 중심정맥압 14 로 충만압이 높고 심장지수 1.7 로 심박출은 낮으며 전신혈관저항은 1,840 으로 높다 — 혈관 수축으로 보상하는 심장성 쇼크다. 저혈량(낮은 충만압) · 분포성(낮은 저항) · 심장눌림증(심막 삼출 · 호흡기 역설맥)과 모두 다르다."
+  },
+  {
+   "id": "usmle-2026-0331",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Pathology",
+   "subtopic": "Four Months of Right Chest Pain and a Bloody Pleural Effusion in a 68-Year-Old Retired Shipyard Pipefitter Who Never Smoked",
+   "tags": [
+    "mesothelioma",
+    "asbestos",
+    "pleural-effusion",
+    "calretinin",
+    "occupational-lung-disease"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 305장 Disorders of the Pleura; Harrison's Principles of Internal Medicine, 22e. 300장 Occupational and Environmental Lung Disease)",
+   "confidence": "high",
+   "date": "2026-12-08",
+   "path": "content/usmle/usmle-2026-0331.md",
+   "snippet": "A 68 year old man comes to the physician because of 4 months of dull right sided chest pain and progressive breathlessness on walking. He has lost 6 kg over this period. He worked as a pipefitter in a shipyard from age 19 to age 48, cutting",
+   "text": "Pathology Four Months of Right Chest Pain and a Bloody Pleural Effusion in a 68-Year-Old Retired Shipyard Pipefitter Who Never Smoked mesothelioma asbestos pleural-effusion calretinin occupational-lung-disease USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 305장 Disorders of the Pleura; Harrison's Principles of Internal Medicine, 22e. 300장 Occupational and Environmental Lung Disease) A 68 year old man comes to the physician because of 4 months of dull right sided chest pain and progressive breathlessness on walking. He has lost 6 kg over this period. He worked as a pipefitter in a shipyard from age 19 to age 48, cutting and replacing insulation, and has never smoked. He has no fever, night sweats, or hemoptysis, and he has not traveled. His vital signs are shown. There is dullness to percussion and absent breath sounds over the right lower chest, and the right hemithorax appears slightly contracted. There is no clubbing, cervical lymphadenopathy, or peripheral edema. A CT scan of the chest shows diffuse nodular thickening of the right pleura encasing the lung, calcified plaques on the left diaphragmatic pleura, and a moderate right pleural effusion; the lung parenchyma shows no mass. Thoracentesis yields blood tinged fluid; results are shown. Pleural biopsy shows sheets of epithelioid cells that are positive for calretinin and WT 1 and negative for TTF 1 and claudin 4. Which of the following is the most likely diagnosis? A. Malignant pleural mesothelioma B. Metastatic pulmonary adenocarcinoma C. Benign asbestos related pleural plaques D. Tuberculous pleuritis E. Pleural involvement by diffuse large B cell lymphoma 석면에 30년 노출된 비흡연자에게 흉막이 폐를 감싸듯 두꺼워지고 혈성 삼출액이 고였다. 조직에서 epithelioid 세포가 calretinin · WT 1 양성이고 TTF 1 · claudin 4 음성 — 폐 선암 전이가 아니라 악성 흉막 중피종이다. 좌측 석회화 흉막판은 노출의 표지일 뿐 증상을 만들지 않는다."
+  },
+  {
+   "id": "usmle-2026-0330",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Microbiology",
+   "subtopic": "A Hemoglobin of 4.1 With a Reticulocyte Count of 0.3% in an 8-Year-Old With Sickle Cell Anemia Whose Cousin Had a Bright Red Facial Rash",
+   "tags": [
+    "parvovirus-b19",
+    "transient-aplastic-crisis",
+    "sickle-cell-anemia",
+    "reticulocytopenia"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 202장 Parvovirus Infections; Harrison's Principles of Internal Medicine, 22e. 105장 Hemolytic Anemias)",
+   "confidence": "high",
+   "date": "2026-12-08",
+   "path": "content/usmle/usmle-2026-0330.md",
+   "snippet": "An 8 year old boy with homozygous sickle cell anemia is brought to the emergency department because of 4 days of fever and headache and 2 days of increasing tiredness and pallor. He has had no bone pain, cough, or dark urine, and his usual ",
+   "text": "Microbiology A Hemoglobin of 4.1 With a Reticulocyte Count of 0.3% in an 8-Year-Old With Sickle Cell Anemia Whose Cousin Had a Bright Red Facial Rash parvovirus-b19 transient-aplastic-crisis sickle-cell-anemia reticulocytopenia USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 202장 Parvovirus Infections; Harrison's Principles of Internal Medicine, 22e. 105장 Hemolytic Anemias) An 8 year old boy with homozygous sickle cell anemia is brought to the emergency department because of 4 days of fever and headache and 2 days of increasing tiredness and pallor. He has had no bone pain, cough, or dark urine, and his usual baseline hemoglobin concentration is 8.4 g/dL. He takes hydroxyurea and folic acid daily and has never been transfused. A cousin he played with 2 weeks ago had a bright red rash on both cheeks followed by a lacy rash on the arms. His vital signs are shown. He is pale and tired but alert. The conjunctivae are pale. Cardiac examination shows a soft systolic flow murmur. The spleen is not palpable, and the abdomen is soft and nontender. There is no lymphadenopathy, petechiae, or joint swelling. Laboratory results are shown. Which of the following is the most likely cause of this boy's anemia? A. Acute splenic sequestration B. Folate deficiency from chronic hemolysis C. Parvovirus B19 infection of erythroid precursors D. Hydroxyurea induced marrow suppression E. Iron deficiency from occult gastrointestinal blood loss 만성 용혈이 있는 아이에게 급격한 빈혈이 오면서 그물적혈구가 0.3% 로 떨어졌다 — 골수의 적혈구 생산이 멈춘 일시적 무형성 위기다. 2주 전 「뺨이 붉어지는 발진」을 보인 사촌과 접촉했고 백혈구 · 혈소판은 정상이다. parvovirus B19 가 적혈구 전구세포만 감염해 생산을 멈춘 것으로, 비장이 만져지지 않아 비장 격리와 다르다."
+  },
+  {
+   "id": "usmle-2026-0329",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Biochemistry",
+   "subtopic": "Bleeding Gums, Bruised Legs and a Scrape That Will Not Heal in a 64-Year-Old Widower Living on White Bread, Canned Meat and Beer",
+   "tags": [
+    "scurvy",
+    "vitamin-c",
+    "collagen-synthesis",
+    "prolyl-hydroxylase",
+    "nutritional-deficiency"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 344장 Vitamin and Trace Mineral Deficiency and Excess)",
+   "confidence": "high",
+   "date": "2026-12-08",
+   "path": "content/usmle/usmle-2026-0329.md",
+   "snippet": "A 64 year old man is brought to the physician by his daughter because of 2 months of fatigue, bleeding of the gums when he brushes his teeth, and easy bruising of the legs. Since his wife died a year ago, he has lived alone and eats mostly ",
+   "text": "Biochemistry Bleeding Gums, Bruised Legs and a Scrape That Will Not Heal in a 64-Year-Old Widower Living on White Bread, Canned Meat and Beer scurvy vitamin-c collagen-synthesis prolyl-hydroxylase nutritional-deficiency USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 344장 Vitamin and Trace Mineral Deficiency and Excess) A 64 year old man is brought to the physician by his daughter because of 2 months of fatigue, bleeding of the gums when he brushes his teeth, and easy bruising of the legs. Since his wife died a year ago, he has lived alone and eats mostly white bread, canned meat, and coffee; he drinks 4 to 5 cans of beer daily. He takes no aspirin, anticoagulants, or other medications. His vital signs are shown. Examination shows swollen, purplish gums that bleed easily and two loose teeth. There are pinpoint hemorrhages around hair follicles on both thighs, many of them surrounding coiled hairs, and a large ecchymosis on the right calf. A scab over a 3 week old abrasion on the forearm has not healed. The abdomen is soft, and there is no hepatosplenomegaly or lymphadenopathy. Laboratory results are shown. Deficiency of a cofactor for which of the following reactions is the most likely cause of these findings? A. γ Carboxylation of glutamate residues B. Oxidative deamination and cross linking of lysine residues C. Cleavage of procollagen terminal peptides D. Glycosylation of hydroxylysine residues E. Hydroxylation of proline and lysine residues 과일 · 채소 없이 빵 · 통조림 고기 · 커피 · 맥주로 지내는 노인에게 잇몸 출혈, 모낭 주위 출혈과 꼬인 털, 상처 치유 지연이 있다. PT · aPTT · 혈소판이 모두 정상이라 응고 · 혈소판 문제가 아니다 — 비타민 C 결핍(괴혈병)이다. 아스코르브산은 prolyl · lysyl hydroxylase 의 보조인자로 철을 Fe2+ 로 유지해 콜라겐의 프롤린 · 라이신 수산화를 가능하게 한다."
+  },
+  {
+   "id": "usmle-2026-0328",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Immunology",
+   "subtopic": "A Kidney Graft That Turns Mottled and Dark Ten Minutes After the Clamps Come Off in a 52-Year-Old With Four Pregnancies and Repeated Transfusions",
+   "tags": [
+    "hyperacute-rejection",
+    "transplant-rejection",
+    "type-ii-hypersensitivity",
+    "hla-sensitization"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 325장 Kidney Transplantation; Harrison's Principles of Internal Medicine, 22e. 360장 Introduction to the Immune System)",
+   "confidence": "high",
+   "date": "2026-12-08",
+   "path": "content/usmle/usmle-2026-0328.md",
+   "snippet": "A 52 year old woman with end stage kidney disease due to polycystic kidney disease undergoes deceased donor kidney transplantation. She has had four pregnancies and received several red blood cell transfusions during 3 years of hemodialysis",
+   "text": "Immunology A Kidney Graft That Turns Mottled and Dark Ten Minutes After the Clamps Come Off in a 52-Year-Old With Four Pregnancies and Repeated Transfusions hyperacute-rejection transplant-rejection type-ii-hypersensitivity hla-sensitization USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 325장 Kidney Transplantation; Harrison's Principles of Internal Medicine, 22e. 360장 Introduction to the Immune System) A 52 year old woman with end stage kidney disease due to polycystic kidney disease undergoes deceased donor kidney transplantation. She has had four pregnancies and received several red blood cell transfusions during 3 years of hemodialysis. Donor and recipient are ABO compatible. Within 10 minutes after the vascular clamps are released, the transplanted kidney, which had initially turned pink and firm, becomes soft, mottled, and dark, and no urine is produced. Her intraoperative vital signs are shown. There is no wheezing, rash, or facial swelling, and the surgical field is dry. The graft is removed. Microscopic examination of the graft shows neutrophils along glomerular and peritubular capillaries, fibrin thrombi occluding small vessels, and widespread cortical necrosis. Which of the following is the most likely mechanism of this graft injury? A. Recipient CD8+ T cells recognizing donor MHC class I molecules B. Preformed recipient antibodies binding donor endothelial antigens C. Donor T cells reacting against recipient tissue antigens D. Recipient IgE cross linked on mast cells by donor proteins E. Recipient CD4+ T cells driving intimal smooth muscle proliferation 혈관 겸자를 푼 지 10분 만에 이식신이 얼룩지고 어두워지며 소변이 나오지 않는다 — 초급성 거부다. 임신 · 수혈로 감작돼 미리 만들어져 있던 수혜자 항체(주로 항 HLA)가 공여 내피에 붙어 보체를 활성화하고 혈전을 만든다(제2형 과민반응). T 세포 매개 거부는 활성화 · 증식에 며칠 이상 걸린다."
+  },
+  {
+   "id": "usmle-2026-0327",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Pharmacology",
+   "subtopic": "Nausea and a Positive Pregnancy Test in a 26-Year-Old Who Never Missed a Pill, Three Months Into Treatment for a Positive Tuberculosis Blood Test",
+   "tags": [
+    "rifampin",
+    "cyp3a4-induction",
+    "drug-interaction",
+    "oral-contraceptive",
+    "latent-tuberculosis"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 71장 Principles of Clinical Pharmacology; Harrison's Principles of Internal Medicine, 22e. 183장 Tuberculosis)",
+   "confidence": "high",
+   "date": "2026-12-08",
+   "path": "content/usmle/usmle-2026-0327.md",
+   "snippet": "A 26 year old woman comes to the physician because of 2 weeks of nausea and breast tenderness. Her last menstrual period was 7 weeks ago. Three months ago, she had a positive interferon gamma release assay during employment screening at a h",
+   "text": "Pharmacology Nausea and a Positive Pregnancy Test in a 26-Year-Old Who Never Missed a Pill, Three Months Into Treatment for a Positive Tuberculosis Blood Test rifampin cyp3a4-induction drug-interaction oral-contraceptive latent-tuberculosis USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 71장 Principles of Clinical Pharmacology; Harrison's Principles of Internal Medicine, 22e. 183장 Tuberculosis) A 26 year old woman comes to the physician because of 2 weeks of nausea and breast tenderness. Her last menstrual period was 7 weeks ago. Three months ago, she had a positive interferon gamma release assay during employment screening at a hospital; a chest x ray showed no abnormalities, and she began a 4 month course of daily rifampin. She has taken a combined oral contraceptive pill containing ethinyl estradiol and norethindrone every day for 5 years and reports that she has not missed any doses and has not had vomiting or diarrhea. She takes no other medications and no herbal supplements. She has no history of pelvic surgery. Her vital signs are shown. Physical examination shows no abnormalities. A urine pregnancy test is positive. Laboratory results are shown. Which of the following best explains the failure of her contraception? A. Reduced intestinal absorption of the hormones B. Inhibition of hepatic cytochrome P450 3A4 C. Loss of gut bacteria that recycle ethinyl estradiol D. Increased hepatic metabolism of the hormones E. Displacement of the hormones from plasma proteins 잠복결핵 치료로 rifampin 을 3개월째 먹는 중, 피임약을 빠뜨리지 않았는데 임신했다. rifampin 은 PXR 를 통해 간 CYP3A4 를 강하게 유도해 ethinyl estradiol · norethindrone 의 대사를 늘리고 혈중 농도를 떨어뜨린다. 효소 억제는 반대로 농도를 올리고, 장내세균 설명은 근거가 약하다."
+  },
+  {
+   "id": "paper-2026-1029",
+   "type": "paper",
+   "unit": "",
+   "topic": "Surgery",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Diseases of the esophagus : official journal of the International Society for Diseases of the Esophagus",
+   "confidence": "medium",
+   "date": "2026-12-07",
+   "path": "content/papers/2026/2026-12-07_paper-2026-1029_safety_and_efficacy_of_endoscopic_submucosal_dissection_for_.md",
+   "snippet": "Title Safety and efficacy of endoscopic submucosal dissection for early esophageal squamous cell carcinoma in Scandinavia Authors Maltzman Henrik, Omae Masami, Achiam Michael Patrick, Pham Khanh Do Cong, Evensen Helge, Konradsson Magnus, Na",
+   "text": "Surgery scraped pubmed PubMed / Diseases of the esophagus : official journal of the International Society for Diseases of the Esophagus Title Safety and efficacy of endoscopic submucosal dissection for early esophageal squamous cell carcinoma in Scandinavia Authors Maltzman Henrik, Omae Masami, Achiam Michael Patrick, Pham Khanh Do Cong, Evensen Helge, Konradsson Magnus, Namikawa Ken, von Seth Erik, et al. Journal / DOI Diseases of the esophagus : official journal of the International Society for Diseases of the Esophagus · DOI: 10.1093/dote/doag139 · PMID: 43144580 https://pubmed.ncbi.nlm.nih.gov/43144580/ Abstract Endoscopic submucosal dissection (ESD) is recommended for the treatment of early stage esophageal squamous cell carcinoma (ESCC). Most data regarding the efficacy of ESD for ESCC comes from Asia. This study aimed to evaluate the safety and efficacy of ESD for ESCC in a Scandinavian cohort. We performed a multicenter retrospective cohort study including all patients with ESCC treated with ESD at five specialized centers in Sweden, Norway, Denmark, and Iceland between 2010 and 2024. The primary outcome was en bloc resection rate. Secondary outcomes included complete resection (CR), radical resection (R0), curative resection, adverse events, overall survival (OS), and disease specific survival (DSS). Fifty four patients were included, with a median age of 73 years (interquartile range [IQR] 67 79). Median operation time was 121 minutes (IQR, 81 180). Median hospital stay was 2.5 days (IQR 1 4). The primary outcome, en bloc resection rate, was achieved in 96.3%. CR, R0, and curative rates were 98.2%, 64.8%, and 40.7%, respectively. One patient (1.9%) had a postoperative bleeding, and one had a perforation. Stricture occurred in 33.3%. One patient died within 30 days. During follow up 5 patients (9.3%) died of ESCC and 11 (20.4%) of other causes. Five year OS and DSS were 60.3% and 85.5%, respectively. In summary, we found that even in Scandinavia, where ESCC incidence is low, ESD is a safe and a technically effective treatment. Compared with Asian studies, high en bloc resection rates were achieved, but lower curative resection rates indicating more advanced tumors. During follow up, <10% of treated patients died from ESCC. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1028",
+   "type": "paper",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Journal of cardiovascular electrophysiology",
+   "confidence": "medium",
+   "date": "2026-12-07",
+   "path": "content/papers/2026/2026-12-07_paper-2026-1028_thromboembolic_risk_and_bleeding_outcomes_after_discontinuat.md",
+   "snippet": "Title Thromboembolic Risk and Bleeding Outcomes After Discontinuation of Oral Anticoagulation Therapy After Catheter Ablation for Atrial Fibrillation A Systematic Review, Meta Analysis, and Meta Regression Authors Ramalingam Vadivelu, Ranga",
+   "text": "Cardiology scraped pubmed PubMed / Journal of cardiovascular electrophysiology Title Thromboembolic Risk and Bleeding Outcomes After Discontinuation of Oral Anticoagulation Therapy After Catheter Ablation for Atrial Fibrillation A Systematic Review, Meta Analysis, and Meta Regression Authors Ramalingam Vadivelu, Ranganathan Deepti, Abdulkader Rizwan S, Tai Peter, Bagga Arindam, Velez Jonathan Cardona, Hasheminia Amin, Essebag Vidal, et al. Journal / DOI Journal of cardiovascular electrophysiology · DOI: 10.1111/jce.70578 · PMID: 43144559 https://pubmed.ncbi.nlm.nih.gov/43144559/ Abstract IMPORTANCE: The optimal anticoagulation strategy after atrial fibrillation (AF) ablation remains uncertain; prior evidence has been largely from nonrandomized studies, but newer randomized studies are emerging. OBJECTIVE: To compare thromboembolic (TE) and major bleeding events (MBE) after successful AF ablation among patients who discontinued oral anticoagulation (OFF OAC) vs. continued oral anticoagulation (ON OAC). DATA SOURCES: PubMed, Embase, Cochrane Library, Scopus, and Web of Science were searched from 1990 through November 2025, supplemented by ClinicalTrials.gov and WHO ICTRP. STUDY SELECTION: Randomized controlled trials (RCTs) and nonrandomized studies of adults undergoing AF ablation reporting extractable OFF vs. ON OAC outcomes beyond a ≥ 3 month post ablation period were included. Abstracts, conference proceedings, non AF ablation studies, and studies without extractable comparative data were excluded. DATA EXTRACTION AND SYNTHESIS: Data were extracted in duplicate using PRISMA guidance. Risk of bias was assessed using ROBINS I v2 and RoB 2. Outcomes were pooled as incidence rate ratios (IRRs) using inverse variance random effects meta analysis (DerSimonian Laird), with heterogeneity assessed using τ2, and I2. MAIN OUTCOMES AND MEASURES: TE (ischemic stroke, transient ischemic attack, and/or systemic embolism) and MBE, as defined by individual studies. RESULTS: TE was reported in 27 studies (25 nonrandomized; 2 RCTs), including 250 605 patients (OFF OAC 86 021; ON OAC 164 584) and 2757 TE events. Overall, TE did not differ between OFF OAC and ON OAC (IRR 0.88 [95% CI 0.66 1.18]; I2 = 56.3%). In RCTs, TE risk was numerically higher with OFF OAC, although the difference was not statistically significant (IRR 1.66 [0.72 3.83]). In propensity score matched cohorts, TE risk was significantly higher with discontinuation (IRR 2.19 [1.39 3.46]), whereas no significant difference was observed in unmatched cohorts (IRR 0.79 [0.54 1.15]). CHADS2 ≥ 3 subgroup showed higher TE risk (IRR 1.82 [1.24 2.68]). Certainty of evidence was very low for non RCTs and moderate for RCTs. Meta regression showed no effect modification, including prior stroke/TIA. MBE was reported in 23 studies (247 950 patients; 2602 events) and was lower with OFF OAC (IRR 0.35 [0.25 0.49]; I2 = 52.9%), with similar trends in RCTs and non RCTs. CONCLUSIONS AND RELEVANCE: OAC discontinuation was associated with fewer major bleeds and no overall difference in TE. However, in patients with a higher risk (CHADS2 ≥ 3), discontinuation appears to be associated with a higher TE risk, supporting individualized decisions in these patients. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
   {
    "id": "kmle-2026-2117",
    "type": "kmle",

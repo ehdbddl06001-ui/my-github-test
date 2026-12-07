@@ -43605,5 +43605,2106 @@ window.USMLE_QUESTIONS = [
    }
   },
   "figureSvg": ""
+ },
+ {
+  "id": "usmle-2026-0327",
+  "exam": "usmle",
+  "step": "Step 1",
+  "subject": "Pharmacology",
+  "subject_file": "Pharmacology",
+  "subtopic": "Nausea and a Positive Pregnancy Test in a 26-Year-Old Who Never Missed a Pill, Three Months Into Treatment for a Positive Tuberculosis Blood Test",
+  "type": "Nausea and a Positive Pregnancy Test in a 26-Year-Old Who Never Missed a Pill, Three Months Into Treatment for a Positive Tuberculosis Blood Test",
+  "difficulty": 3,
+  "created": "2026-12-08",
+  "vignette": "A 26-year-old woman comes to the physician because of 2 weeks of nausea and breast tenderness. Her last menstrual period was 7 weeks ago. Three months ago, she had a positive interferon-gamma release assay during employment screening at a hospital; a chest x-ray showed no abnormalities, and she began a 4-month course of daily rifampin. She has taken a combined oral contraceptive pill containing ethinyl estradiol and norethindrone every day for 5 years and reports that she has not missed any doses and has not had vomiting or diarrhea. She takes no other medications and no herbal supplements. She has no history of pelvic surgery. Her vital signs are shown. Physical examination shows no abnormalities. A urine pregnancy test is positive. Laboratory results are shown.",
+  "question": "Which of the following best explains the failure of her contraception?",
+  "options": [
+   "Reduced intestinal absorption of the hormones",
+   "Inhibition of hepatic cytochrome P450 3A4",
+   "Loss of gut bacteria that recycle ethinyl estradiol",
+   "Increased hepatic metabolism of the hormones",
+   "Displacement of the hormones from plasma proteins"
+  ],
+  "answer": 4,
+  "explanationText": "- 정답근거: 3단계. ① 복용 누락 · 구토 · 설사가 없다 → 순응 · 흡수 문제가 아니다. ② rifampin 은 PXR 를 통해 CYP3A4(와 UGT)를 강하게 유도한다. ③ ethinyl estradiol · norethindrone 의 간 대사 증가 → 혈중 농도 저하 → 피임 실패.\n- 오답감별:\n  - (A) 흡수 저하 — 구토 · 설사 · 복용 누락이 있을 때 생각한다. 세 가지 모두 없다.\n  - (B) CYP3A4 억제 — 기질 농도를 올리므로 피임 실패 방향이 아니다.\n  - (C) 장내세균 감소로 장간 순환이 끊긴다는 설 — 근거가 약하고, 실제로 문제가 되는 것은 효소 유도제다.\n  - (E) 단백 결합 치환 — 유리 분율이 일시적으로 변할 뿐 지속적인 농도 저하를 만들지 않는다.\n- 임상핵심: 효소 유도제(rifampin · rifabutin · carbamazepine 등)와 호르몬 피임을 함께 쓰면 피임이 실패할 수 있다 — 자궁내장치 등 영향을 받지 않는 방법이나 추가 피임을 권한다.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 71장 Principles of Clinical Pharmacology; Harrison's Principles of Internal Medicine, 22e. 183장 Tuberculosis",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "3단계. ① 복용 누락 · 구토 · 설사가 없다 → 순응 · 흡수 문제가 아니다. ② rifampin 은 PXR 를 통해 CYP3A4(와 UGT)를 강하게 유도한다. ③ ethinyl estradiol · norethindrone 의 간 대사 증가 → 혈중 농도 저하 → 피임 실패."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) 흡수 저하 — 구토 · 설사 · 복용 누락이 있을 때 생각한다. 세 가지 모두 없다.\n(B) CYP3A4 억제 — 기질 농도를 올리므로 피임 실패 방향이 아니다.\n(C) 장내세균 감소로 장간 순환이 끊긴다는 설 — 근거가 약하고, 실제로 문제가 되는 것은 효소 유도제다.\n(E) 단백 결합 치환 — 유리 분율이 일시적으로 변할 뿐 지속적인 농도 저하를 만들지 않는다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "효소 유도제(rifampin · rifabutin · carbamazepine 등)와 호르몬 피임을 함께 쓰면 피임이 실패할 수 있다 — 자궁내장치 등 영향을 받지 않는 방법이나 추가 피임을 권한다."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 71장 Principles of Clinical Pharmacology; Harrison's Principles of Internal Medicine, 22e. 183장 Tuberculosis"
+   }
+  ],
+  "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 71장 Principles of Clinical Pharmacology; Harrison's Principles of Internal Medicine, 22e. 183장 Tuberculosis)",
+  "vitals": [
+   {
+    "name": "Temperature",
+    "value": "36.8 °C (98.2 °F)"
+   },
+   {
+    "name": "Pulse",
+    "value": "78 /min"
+   },
+   {
+    "name": "Respirations",
+    "value": "14 /min"
+   },
+   {
+    "name": "Blood pressure",
+    "value": "112/70 mm Hg"
+   }
+  ],
+  "labs": [
+   {
+    "name": "Alanine aminotransferase (ALT)",
+    "value": "22 U/L",
+    "ref": "7–35 U/L"
+   },
+   {
+    "name": "Total bilirubin",
+    "value": "0.6 mg/dL",
+    "ref": "0.1–1.2 mg/dL"
+   }
+  ],
+  "appendix": {
+   "참고문헌": [
+    "Harrison's Principles of Internal Medicine, 22e. 71장 Principles of Clinical Pharmacology",
+    "Harrison's Principles of Internal Medicine, 22e. 183장 Tuberculosis"
+   ]
+  },
+  "design": {
+   "target": "기전",
+   "decision": "복합 경구피임약을 빠짐없이 먹는 중 rifampin 을 함께 쓰다 임신했다면 CYP3A4 유도로 호르몬의 간 대사가 늘어난 것이다.",
+   "rival": [
+    "C",
+    "B"
+   ],
+   "discriminator": "함께 쓴 약이 rifampin — 효소 유도제다. 피임 실패는 호르몬 농도 저하를 뜻하므로 억제(B)와 반대 방향이고, 장내세균 설(C)은 근거가 약하다.",
+   "steps": 3,
+   "chain": [
+    "매일 rifampin 복용 + 약을 빠뜨리거나 구토 · 설사한 적 없음 → 순응 · 흡수 문제가 아닌 약물 상호작용",
+    "rifampin = PXR 를 통한 강력한 CYP3A4 유도제 → 효소 발현 증가",
+    "ethinyl estradiol · norethindrone 의 간 대사 증가 → 혈중 농도 저하 → 피임 실패"
+   ],
+   "key": [
+    {
+     "item": "she began a 4-month course of daily rifampin",
+     "why": "강력한 CYP3A4 유도제",
+     "also": []
+    },
+    {
+     "item": "a combined oral contraceptive pill containing ethinyl estradiol and norethindrone",
+     "why": "두 성분 모두 CYP3A4 기질",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "she has not missed any doses and has not had vomiting or diarrhea",
+     "why": "복용 누락 · 흡수 저하(A) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "She takes no other medications and no herbal supplements",
+     "why": "다른 유도제(St John's wort 등) 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "Alanine aminotransferase (ALT)",
+     "why": "정상 — rifampin 간독성은 없고 답과 무관하다",
+     "also": []
+    }
+   ],
+   "summary": "잠복결핵 치료로 rifampin 을 먹는 동안 복합 경구피임약을 빠짐없이 먹었는데 임신했다. rifampin 이 간 CYP3A4 를 유도해 두 호르몬의 대사를 늘려 혈중 농도가 떨어진 것이다.",
+   "switch": {
+    "choice": "B",
+    "condition": "함께 쓴 약이 clarithromycin · ketoconazole 같은 CYP3A4 억제제라면 기전은 억제(B)이고, 결과는 피임 실패가 아니라 호르몬 농도 상승 · 부작용이다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "objective": "cn.pharm.enzyme-induction.rifampin-contraceptive-failure",
+  "distractors": {
+   "C": {
+    "tempting": "항생제가 장내세균을 줄여 에스트로겐의 장간 순환을 끊는다는 설명이 널리 퍼져 있다.",
+    "answer_first": "광범위 항생제의 장내세균 효과로 피임이 실패한다는 근거는 약하다. 피임 실패가 분명한 항균제는 rifampin · rifabutin 같은 간 효소 유도제다.",
+    "discriminator": "「a 4-month course of daily rifampin」 — 장내세균이 아니라 간 CYP3A4 유도.",
+    "when_right": "",
+    "split": ""
+   },
+   "B": {
+    "tempting": "약물 상호작용이라고 하면 CYP 억제가 먼저 떠오른다.",
+    "answer_first": "억제는 기질의 대사를 줄여 농도를 올린다 — 피임 실패가 아니라 부작용이 늘어난다. rifampin 은 유도제다.",
+    "discriminator": "피임 실패 = 호르몬 농도 저하 → 유도 방향.",
+    "when_right": "CYP3A4 억제제(azole · macrolide · ritonavir)를 함께 써서 기질 약물의 독성이 나타날 때.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "usmle-2026-0328",
+  "exam": "usmle",
+  "step": "Step 1",
+  "subject": "Immunology",
+  "subject_file": "Immunology",
+  "subtopic": "A Kidney Graft That Turns Mottled and Dark Ten Minutes After the Clamps Come Off in a 52-Year-Old With Four Pregnancies and Repeated Transfusions",
+  "type": "A Kidney Graft That Turns Mottled and Dark Ten Minutes After the Clamps Come Off in a 52-Year-Old With Four Pregnancies and Repeated Transfusions",
+  "difficulty": 3,
+  "created": "2026-12-08",
+  "vignette": "A 52-year-old woman with end-stage kidney disease due to polycystic kidney disease undergoes deceased-donor kidney transplantation. She has had four pregnancies and received several red blood cell transfusions during 3 years of hemodialysis. Donor and recipient are ABO compatible. Within 10 minutes after the vascular clamps are released, the transplanted kidney, which had initially turned pink and firm, becomes soft, mottled, and dark, and no urine is produced. Her intraoperative vital signs are shown. There is no wheezing, rash, or facial swelling, and the surgical field is dry. The graft is removed. Microscopic examination of the graft shows neutrophils along glomerular and peritubular capillaries, fibrin thrombi occluding small vessels, and widespread cortical necrosis.",
+  "question": "Which of the following is the most likely mechanism of this graft injury?",
+  "options": [
+   "Recipient CD8+ T cells recognizing donor MHC class I molecules",
+   "Preformed recipient antibodies binding donor endothelial antigens",
+   "Donor T cells reacting against recipient tissue antigens",
+   "Recipient IgE cross-linked on mast cells by donor proteins",
+   "Recipient CD4+ T cells driving intimal smooth muscle proliferation"
+  ],
+  "answer": 2,
+  "explanationText": "- 정답근거: 3단계. ① 겸자 해제 10분 안에 이식신 변색 · 무뇨 → 초급성 거부. ② 임신 4회 · 반복 수혈로 공여 HLA 에 대한 항체가 이미 있다. ③ 기존 항체가 내피에 결합 → 보체 활성 · 호중구 유입 · 섬유소 혈전 → 제2형 과민반응.\n- 오답감별:\n  - (A) 급성 세포성 거부 — 수일~수개월 뒤에 나타난다. 분 단위가 아니다.\n  - (C) 이식편대숙주병 — 공여 T 세포가 수혜자 조직을 공격한다(조혈모세포 이식). 신장 이식편 자체의 즉시 괴사를 설명하지 못한다.\n  - (D) 아나필락시스 — 저혈압 · 쌕쌕거림 · 두드러기가 따른다. 활력징후가 안정적이고 손상이 이식편에 국한된다.\n  - (E) 만성 거부(이식 혈관병증) — 수개월~수년의 내막 비후다.\n- 임상핵심: 거부의 시간 축: 분 = 기존 항체(초급성, 제2형) · 수일~수개월 = T 세포 · 새 항체(급성) · 수년 = 혈관병증 · 섬유화(만성). 교차시험으로 초급성을 예방한다.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 325장 Kidney Transplantation; Harrison's Principles of Internal Medicine, 22e. 360장 Introduction to the Immune System",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "3단계. ① 겸자 해제 10분 안에 이식신 변색 · 무뇨 → 초급성 거부. ② 임신 4회 · 반복 수혈로 공여 HLA 에 대한 항체가 이미 있다. ③ 기존 항체가 내피에 결합 → 보체 활성 · 호중구 유입 · 섬유소 혈전 → 제2형 과민반응."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) 급성 세포성 거부 — 수일~수개월 뒤에 나타난다. 분 단위가 아니다.\n(C) 이식편대숙주병 — 공여 T 세포가 수혜자 조직을 공격한다(조혈모세포 이식). 신장 이식편 자체의 즉시 괴사를 설명하지 못한다.\n(D) 아나필락시스 — 저혈압 · 쌕쌕거림 · 두드러기가 따른다. 활력징후가 안정적이고 손상이 이식편에 국한된다.\n(E) 만성 거부(이식 혈관병증) — 수개월~수년의 내막 비후다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "거부의 시간 축: 분 = 기존 항체(초급성, 제2형) · 수일~수개월 = T 세포 · 새 항체(급성) · 수년 = 혈관병증 · 섬유화(만성). 교차시험으로 초급성을 예방한다."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 325장 Kidney Transplantation; Harrison's Principles of Internal Medicine, 22e. 360장 Introduction to the Immune System"
+   }
+  ],
+  "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 325장 Kidney Transplantation; Harrison's Principles of Internal Medicine, 22e. 360장 Introduction to the Immune System)",
+  "vitals": [
+   {
+    "name": "Temperature",
+    "value": "36.4 °C (97.5 °F)"
+   },
+   {
+    "name": "Pulse",
+    "value": "88 /min"
+   },
+   {
+    "name": "Respirations",
+    "value": "14 /min"
+   },
+   {
+    "name": "Blood pressure",
+    "value": "128/76 mm Hg"
+   }
+  ],
+  "labs": [],
+  "appendix": {
+   "참고문헌": [
+    "Harrison's Principles of Internal Medicine, 22e. 325장 Kidney Transplantation",
+    "Harrison's Principles of Internal Medicine, 22e. 360장 Introduction to the Immune System"
+   ]
+  },
+  "design": {
+   "target": "기전",
+   "decision": "문합 직후 분 단위로 이식편이 혈전 · 괴사로 망가지면 미리 만들어진 수혜자 항체가 공여 내피에 결합한 초급성 거부다.",
+   "rival": [
+    "A",
+    "E"
+   ],
+   "discriminator": "10분이라는 시간 — T 세포가 감작 · 증식할 시간이 없다. 급성 세포성 거부(A)는 수일~수개월, 만성 이식 혈관병증(E)은 수개월~수년이 걸린다.",
+   "steps": 3,
+   "chain": [
+    "겸자 해제 10분 안에 이식신이 얼룩지고 어두워지며 무뇨 → 초급성 거부",
+    "임신 4회 · 수혈 여러 번 + ABO 적합 → 공여 HLA 에 대한 항체가 이미 만들어져 있음",
+    "모세혈관 호중구 · 섬유소 혈전 · 피질 괴사 → 기존 항체가 내피에 결합해 보체 활성 · 혈전(제2형 과민반응)"
+   ],
+   "key": [
+    {
+     "item": "Within 10 minutes after the vascular clamps are released",
+     "why": "분 단위 손상 — 기존 항체만 가능하다",
+     "also": []
+    },
+    {
+     "item": "She has had four pregnancies and received several red blood cell transfusions",
+     "why": "항 HLA 감작의 원천",
+     "also": []
+    },
+    {
+     "item": "fibrin thrombi occluding small vessels",
+     "why": "항체 · 보체에 의한 내피 손상과 미세혈전",
+     "also": []
+    },
+    {
+     "item": "neutrophils along glomerular and peritubular capillaries",
+     "why": "항체 매개 손상의 모세혈관염",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "There is no wheezing, rash, or facial swelling",
+     "why": "아나필락시스(D) 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "Donor and recipient are ABO compatible",
+     "why": "ABO 항체가 아니라 감작된 항 HLA 항체 쪽을 가리킨다",
+     "also": []
+    }
+   ],
+   "summary": "문합 10분 만에 이식신이 어두워지고 미세혈관 혈전 · 피질 괴사가 생겼다. 임신 · 수혈로 감작된 수혜자의 기존 항체가 공여 내피에 결합해 보체를 활성화한 초급성 거부다.",
+   "switch": {
+    "choice": "A",
+    "condition": "이식 1주~수개월 뒤 크레아티닌이 오르고 생검에서 세뇨관염 · 간질 림프구 침윤이 보이면 급성 세포성 거부(A)다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "objective": "cn.immuno.hyperacute-rejection.preformed-antibody",
+  "distractors": {
+   "A": {
+    "tempting": "이식 거부의 대표 기전으로 공여 MHC 를 인식하는 세포독성 T 세포를 먼저 떠올린다.",
+    "answer_first": "급성 세포성 거부는 T 세포가 감작 · 증식해야 하므로 며칠 이상 걸린다. 수술장에서 분 단위로 생기는 손상은 이미 존재하는 항체만 일으킨다.",
+    "discriminator": "「Within 10 minutes after the vascular clamps are released」.",
+    "when_right": "이식 1주~수개월 뒤 기능이 떨어지고 생검에서 세뇨관염 · 간질 침윤이 보일 때.",
+    "split": ""
+   },
+   "E": {
+    "tempting": "혈관이 망가진 거부라고 하면 이식 혈관병증이 떠오른다.",
+    "answer_first": "만성 거부의 내막 비후는 수개월~수년에 걸쳐 쌓이는 변화다. 이 환자는 수술장에서 몇 분 만에 괴사했다.",
+    "discriminator": "시간 축 — 분 대 년.",
+    "when_right": "이식 수년 뒤 서서히 기능이 떨어지고 동맥 내막 비후 · 간질 섬유화가 보일 때.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "usmle-2026-0329",
+  "exam": "usmle",
+  "step": "Step 1",
+  "subject": "Biochemistry",
+  "subject_file": "Biochemistry",
+  "subtopic": "Bleeding Gums, Bruised Legs and a Scrape That Will Not Heal in a 64-Year-Old Widower Living on White Bread, Canned Meat and Beer",
+  "type": "Bleeding Gums, Bruised Legs and a Scrape That Will Not Heal in a 64-Year-Old Widower Living on White Bread, Canned Meat and Beer",
+  "difficulty": 3,
+  "created": "2026-12-08",
+  "vignette": "A 64-year-old man is brought to the physician by his daughter because of 2 months of fatigue, bleeding of the gums when he brushes his teeth, and easy bruising of the legs. Since his wife died a year ago, he has lived alone and eats mostly white bread, canned meat, and coffee; he drinks 4 to 5 cans of beer daily. He takes no aspirin, anticoagulants, or other medications. His vital signs are shown. Examination shows swollen, purplish gums that bleed easily and two loose teeth. There are pinpoint hemorrhages around hair follicles on both thighs, many of them surrounding coiled hairs, and a large ecchymosis on the right calf. A scab over a 3-week-old abrasion on the forearm has not healed. The abdomen is soft, and there is no hepatosplenomegaly or lymphadenopathy. Laboratory results are shown.",
+  "question": "Deficiency of a cofactor for which of the following reactions is the most likely cause of these findings?",
+  "options": [
+   "γ-Carboxylation of glutamate residues",
+   "Oxidative deamination and cross-linking of lysine residues",
+   "Cleavage of procollagen terminal peptides",
+   "Glycosylation of hydroxylysine residues",
+   "Hydroxylation of proline and lysine residues"
+  ],
+  "answer": 5,
+  "explanationText": "- 정답근거: 3단계. ① 과일 · 채소가 없는 식사 → 비타민 C 섭취 부족. ② PT · aPTT · 혈소판 정상 → 응고 · 혈소판 문제가 아니다. ③ 모낭 주위 출혈 · 꼬인 털 · 잇몸 출혈 · 상처 치유 지연 → 괴혈병. 아스코르브산은 prolyl · lysyl hydroxylase 의 철을 Fe2+ 로 유지하는 보조인자이므로, 결핍되면 프롤린 · 라이신 수산화가 막혀 삼중나선이 불안정해진다.\n- 오답감별:\n  - (A) γ-카르복실화(비타민 K) — PT 가 연장돼야 한다. 정상이다.\n  - (B) 리실 산화효소의 산화적 교차결합(구리) — Menkes 병 · 구리 결핍에서 문제가 된다. 식사력 · 피부 소견이 맞지 않는다.\n  - (C) procollagen 말단 펩타이드 절단 — 펩티데이스 결함(일부 Ehlers-Danlos 형)이고 비타민 보조인자 결핍으로 막히는 단계가 아니다.\n  - (D) hydroxylysine 당화 — 수산화 이후 단계이며, 보조인자 결핍으로 일차적으로 막히는 반응이 아니다.\n- 임상핵심: PT · 혈소판이 정상인 출혈 + 모낭 주위 출혈 · 꼬인 털 · 잇몸 병변 · 상처 치유 지연 → 비타민 C 결핍(프롤린 · 라이신 수산화 장애).\n- 출처: Harrison's Principles of Internal Medicine, 22e. 344장 Vitamin and Trace Mineral Deficiency and Excess",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "3단계. ① 과일 · 채소가 없는 식사 → 비타민 C 섭취 부족. ② PT · aPTT · 혈소판 정상 → 응고 · 혈소판 문제가 아니다. ③ 모낭 주위 출혈 · 꼬인 털 · 잇몸 출혈 · 상처 치유 지연 → 괴혈병. 아스코르브산은 prolyl · lysyl hydroxylase 의 철을 Fe2+ 로 유지하는 보조인자이므로, 결핍되면 프롤린 · 라이신 수산화가 막혀 삼중나선이 불안정해진다."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) γ-카르복실화(비타민 K) — PT 가 연장돼야 한다. 정상이다.\n(B) 리실 산화효소의 산화적 교차결합(구리) — Menkes 병 · 구리 결핍에서 문제가 된다. 식사력 · 피부 소견이 맞지 않는다.\n(C) procollagen 말단 펩타이드 절단 — 펩티데이스 결함(일부 Ehlers-Danlos 형)이고 비타민 보조인자 결핍으로 막히는 단계가 아니다.\n(D) hydroxylysine 당화 — 수산화 이후 단계이며, 보조인자 결핍으로 일차적으로 막히는 반응이 아니다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "PT · 혈소판이 정상인 출혈 + 모낭 주위 출혈 · 꼬인 털 · 잇몸 병변 · 상처 치유 지연 → 비타민 C 결핍(프롤린 · 라이신 수산화 장애)."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 344장 Vitamin and Trace Mineral Deficiency and Excess"
+   }
+  ],
+  "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 344장 Vitamin and Trace Mineral Deficiency and Excess)",
+  "vitals": [
+   {
+    "name": "Temperature",
+    "value": "36.7 °C (98.1 °F)"
+   },
+   {
+    "name": "Pulse",
+    "value": "84 /min"
+   },
+   {
+    "name": "Respirations",
+    "value": "14 /min"
+   },
+   {
+    "name": "Blood pressure",
+    "value": "126/78 mm Hg"
+   }
+  ],
+  "labs": [
+   {
+    "name": "Hemoglobin",
+    "value": "11.2 g/dL",
+    "ref": "13.5–17.5 g/dL"
+   },
+   {
+    "name": "Mean corpuscular volume",
+    "value": "96 μm3",
+    "ref": "80–100 μm3"
+   },
+   {
+    "name": "Platelet count",
+    "value": "245,000/mm3",
+    "ref": "150,000–400,000/mm3"
+   },
+   {
+    "name": "Prothrombin time",
+    "value": "12.4 sec",
+    "ref": "11.0–13.5 sec"
+   },
+   {
+    "name": "Activated partial thromboplastin time",
+    "value": "30 sec",
+    "ref": "25–35 sec"
+   }
+  ],
+  "appendix": {
+   "참고문헌": [
+    "Harrison's Principles of Internal Medicine, 22e. 344장 Vitamin and Trace Mineral Deficiency and Excess"
+   ]
+  },
+  "design": {
+   "target": "기전",
+   "decision": "PT · 혈소판이 정상인 잇몸 출혈 · 모낭 주위 출혈 · 꼬인 털 · 상처 치유 지연은 비타민 C 결핍에 의한 프롤린 · 라이신 수산화 장애다.",
+   "rival": [
+    "A",
+    "B"
+   ],
+   "discriminator": "PT 가 정상이다 — 비타민 K 의존 γ-카르복실화(A) 장애가 아니다. 과일 · 채소가 빠진 식사와 모낭 주위 출혈 · 꼬인 털은 구리 결핍(B)이 아니라 비타민 C 결핍의 그림이다.",
+   "steps": 3,
+   "chain": [
+    "흰 빵 · 통조림 고기 · 커피만 먹고 맥주를 마시며 혼자 사는 노인 → 신선 과일 · 채소 섭취 부족",
+    "PT · aPTT · 혈소판 정상 → 비타민 K 결핍 · 혈소판 감소 가능성 낮음",
+    "잇몸 출혈 + 모낭 주위 출혈 · 꼬인 털 · 상처 치유 지연 → 비타민 C 결핍 → 프롤린 · 라이신 수산화 장애"
+   ],
+   "key": [
+    {
+     "item": "eats mostly white bread, canned meat, and coffee",
+     "why": "비타민 C 의 주된 공급원(과일 · 채소)이 없다",
+     "also": []
+    },
+    {
+     "item": "pinpoint hemorrhages around hair follicles on both thighs, many of them surrounding coiled hairs",
+     "why": "괴혈병의 특징적 피부 소견",
+     "also": []
+    },
+    {
+     "item": "swollen, purplish gums that bleed easily and two loose teeth",
+     "why": "잇몸 결합조직의 콜라겐 약화",
+     "also": []
+    },
+    {
+     "item": "A scab over a 3-week-old abrasion on the forearm has not healed",
+     "why": "콜라겐 합성 장애로 상처 치유가 늦다",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "Prothrombin time",
+     "why": "정상 — 비타민 K 결핍(A) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "Platelet count",
+     "why": "정상 — 혈소판 감소에 의한 출혈 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "he drinks 4 to 5 cans of beer daily",
+     "why": "영양 결핍의 위험 요인 — 간비대 · 비장비대는 없다",
+     "also": []
+    },
+    {
+     "item": "Hemoglobin",
+     "why": "경한 빈혈 — 출혈 · 영양 결핍에 동반할 수 있고 결정적이지 않다",
+     "also": []
+    }
+   ],
+   "summary": "과일 · 채소가 없는 식사를 하는 음주자에게 잇몸 출혈, 모낭 주위 출혈과 꼬인 털, 상처 치유 지연이 있고 PT · aPTT · 혈소판은 정상이다. 비타민 C 가 보조인자인 프롤린 · 라이신 수산화가 막혀 콜라겐 삼중나선이 불안정해진 괴혈병이다.",
+   "switch": {
+    "choice": "A",
+    "condition": "같은 식사 · 음주라도 PT 가 연장돼 있고 모낭 주위 출혈 · 꼬인 털 없이 멍 · 점막 출혈만 있다면 비타민 K 결핍(A)을 먼저 본다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "objective": "cn.biochem.ascorbate.collagen-hydroxylation",
+  "distractors": {
+   "A": {
+    "tempting": "영양 상태가 나쁜 음주자의 출혈 경향이라면 비타민 K 결핍이 먼저 떠오른다.",
+    "answer_first": "비타민 K 결핍은 II · VII · IX · X 인자의 γ-카르복실화를 막아 PT 를 연장시킨다. 이 환자의 PT 는 정상이다.",
+    "discriminator": "「Prothrombin time 12.4 sec」(정상) + 모낭 주위 출혈 · 꼬인 털.",
+    "when_right": "PT 가 연장된 출혈 + 지방 흡수 장애 · 장기 항생제 · 극단적 영양 결핍.",
+    "split": ""
+   },
+   "B": {
+    "tempting": "콜라겐 교차결합이 안 되면 역시 결합조직이 약해져 멍 · 혈관 취약성이 생긴다.",
+    "answer_first": "리실 산화효소의 보조인자는 구리다(Menkes 병 · 구리 결핍). 이 환자의 식사와 잇몸 · 모낭 소견은 비타민 C 결핍의 전형이다.",
+    "discriminator": "잇몸 출혈 · 꼬인 털 · 과일 · 채소 없는 식사 → 비타민 C.",
+    "when_right": "꼬불꼬불하고 잘 부러지는 머리카락 · 발달 지연이 있는 영아(Menkes), 또는 아연 과다 복용 뒤 구리 결핍.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "usmle-2026-0330",
+  "exam": "usmle",
+  "step": "Step 1",
+  "subject": "Microbiology",
+  "subject_file": "Microbiology",
+  "subtopic": "A Hemoglobin of 4.1 With a Reticulocyte Count of 0.3% in an 8-Year-Old With Sickle Cell Anemia Whose Cousin Had a Bright Red Facial Rash",
+  "type": "A Hemoglobin of 4.1 With a Reticulocyte Count of 0.3% in an 8-Year-Old With Sickle Cell Anemia Whose Cousin Had a Bright Red Facial Rash",
+  "difficulty": 3,
+  "created": "2026-12-08",
+  "vignette": "An 8-year-old boy with homozygous sickle cell anemia is brought to the emergency department because of 4 days of fever and headache and 2 days of increasing tiredness and pallor. He has had no bone pain, cough, or dark urine, and his usual baseline hemoglobin concentration is 8.4 g/dL. He takes hydroxyurea and folic acid daily and has never been transfused. A cousin he played with 2 weeks ago had a bright red rash on both cheeks followed by a lacy rash on the arms. His vital signs are shown. He is pale and tired but alert. The conjunctivae are pale. Cardiac examination shows a soft systolic flow murmur. The spleen is not palpable, and the abdomen is soft and nontender. There is no lymphadenopathy, petechiae, or joint swelling. Laboratory results are shown.",
+  "question": "Which of the following is the most likely cause of this boy's anemia?",
+  "options": [
+   "Acute splenic sequestration",
+   "Folate deficiency from chronic hemolysis",
+   "Parvovirus B19 infection of erythroid precursors",
+   "Hydroxyurea-induced marrow suppression",
+   "Iron deficiency from occult gastrointestinal blood loss"
+  ],
+  "answer": 3,
+  "explanationText": "- 정답근거: 3단계. ① 기저 혈색소 8.4 → 4.1 로 급락. ② 그물적혈구 0.3% 로 감소(용혈이라면 증가해야 한다) + 백혈구 · 혈소판 정상 → 적혈구 계열만 생산이 멈췄다. ③ 2주 전 뺨의 붉은 발진 뒤 레이스 모양 발진을 보인 사촌과 접촉 → parvovirus B19 의 적혈구 전구세포 감염 = 일시적 무형성 위기.\n- 오답감별:\n  - (A) 급성 비장 격리 — 비장이 커지고 아프며 그물적혈구가 증가한다. 비장이 만져지지 않는다.\n  - (B) 엽산 결핍 — 서서히 진행하는 대적혈구성 빈혈이고, 매일 엽산을 복용 중이다.\n  - (D) hydroxyurea 골수 억제 — 보통 백혈구 · 혈소판까지 함께 떨어진다. 둘 다 정상이다.\n  - (E) 철결핍 — 소적혈구성이고 서서히 진행하며, 흑색변 · 혈변 등 출혈 소견이 없다.\n- 임상핵심: 만성 용혈 환자에서 그물적혈구가 떨어지는 급성 빈혈 = parvovirus B19 일시적 무형성 위기. 수혈로 넘기고, 면역 환자는 격리 · 임신부 접촉에 주의한다.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 202장 Parvovirus Infections; Harrison's Principles of Internal Medicine, 22e. 105장 Hemolytic Anemias",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "3단계. ① 기저 혈색소 8.4 → 4.1 로 급락. ② 그물적혈구 0.3% 로 감소(용혈이라면 증가해야 한다) + 백혈구 · 혈소판 정상 → 적혈구 계열만 생산이 멈췄다. ③ 2주 전 뺨의 붉은 발진 뒤 레이스 모양 발진을 보인 사촌과 접촉 → parvovirus B19 의 적혈구 전구세포 감염 = 일시적 무형성 위기."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) 급성 비장 격리 — 비장이 커지고 아프며 그물적혈구가 증가한다. 비장이 만져지지 않는다.\n(B) 엽산 결핍 — 서서히 진행하는 대적혈구성 빈혈이고, 매일 엽산을 복용 중이다.\n(D) hydroxyurea 골수 억제 — 보통 백혈구 · 혈소판까지 함께 떨어진다. 둘 다 정상이다.\n(E) 철결핍 — 소적혈구성이고 서서히 진행하며, 흑색변 · 혈변 등 출혈 소견이 없다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "만성 용혈 환자에서 그물적혈구가 떨어지는 급성 빈혈 = parvovirus B19 일시적 무형성 위기. 수혈로 넘기고, 면역 환자는 격리 · 임신부 접촉에 주의한다."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 202장 Parvovirus Infections; Harrison's Principles of Internal Medicine, 22e. 105장 Hemolytic Anemias"
+   }
+  ],
+  "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 202장 Parvovirus Infections; Harrison's Principles of Internal Medicine, 22e. 105장 Hemolytic Anemias)",
+  "vitals": [
+   {
+    "name": "Temperature",
+    "value": "37.9 °C (100.2 °F)"
+   },
+   {
+    "name": "Pulse",
+    "value": "122 /min"
+   },
+   {
+    "name": "Respirations",
+    "value": "26 /min"
+   },
+   {
+    "name": "Blood pressure",
+    "value": "98/58 mm Hg"
+   }
+  ],
+  "labs": [
+   {
+    "name": "Hemoglobin",
+    "value": "4.1 g/dL",
+    "ref": "11.5–15.5 g/dL"
+   },
+   {
+    "name": "Reticulocyte count",
+    "value": "0.3%",
+    "ref": "0.5–2.5%"
+   },
+   {
+    "name": "Leukocyte count",
+    "value": "7,200/mm3",
+    "ref": "4,500–13,500/mm3"
+   },
+   {
+    "name": "Platelet count",
+    "value": "198,000/mm3",
+    "ref": "150,000–400,000/mm3"
+   },
+   {
+    "name": "Total bilirubin",
+    "value": "2.1 mg/dL",
+    "ref": "0.1–1.2 mg/dL"
+   },
+   {
+    "name": "Lactate dehydrogenase",
+    "value": "310 U/L",
+    "ref": "60–160 U/L"
+   }
+  ],
+  "appendix": {
+   "참고문헌": [
+    "Harrison's Principles of Internal Medicine, 22e. 202장 Parvovirus Infections",
+    "Harrison's Principles of Internal Medicine, 22e. 105장 Hemolytic Anemias"
+   ]
+  },
+  "design": {
+   "target": "진단",
+   "decision": "만성 용혈 환자에서 빈혈이 급격히 심해지면서 그물적혈구가 감소하면 적혈구 전구세포를 감염하는 parvovirus B19 에 의한 일시적 무형성 위기다.",
+   "rival": [
+    "A",
+    "B"
+   ],
+   "discriminator": "그물적혈구가 0.3% 로 낮고 비장이 만져지지 않는다 — 비장 격리(A)는 그물적혈구가 늘고 비장이 급히 커지며, 엽산 결핍(B)은 몇 달에 걸쳐 서서히 온다.",
+   "steps": 3,
+   "chain": [
+    "기저 혈색소 8.4 → 4.1 로 급락하며 창백 · 빈맥 → 급성 빈혈 악화",
+    "그물적혈구 0.3%(감소) + 백혈구 · 혈소판 정상 → 적혈구 계열만 생산이 멈춤",
+    "2주 전 뺨의 붉은 발진 뒤 팔의 레이스 모양 발진을 보인 사촌과 접촉 → parvovirus B19 에 의한 일시적 무형성 위기"
+   ],
+   "key": [
+    {
+     "item": "Reticulocyte count",
+     "why": "0.3% — 용혈 환자라면 올라야 하는데 떨어졌다. 생산 정지를 뜻한다",
+     "also": []
+    },
+    {
+     "item": "A cousin he played with 2 weeks ago had a bright red rash on both cheeks followed by a lacy rash on the arms",
+     "why": "parvovirus B19 노출",
+     "also": []
+    },
+    {
+     "item": "his usual baseline hemoglobin concentration is 8.4 g/dL",
+     "why": "기저보다 급격히 떨어졌다",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "The spleen is not palpable",
+     "why": "급성 비장 격리(A) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "Platelet count",
+     "why": "정상 — 범혈구 감소를 일으키는 골수 억제(D) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "Leukocyte count",
+     "why": "정상 — 적혈구 계열에 국한된 생산 정지를 뜻한다",
+     "also": []
+    },
+    {
+     "item": "He has had no bone pain, cough, or dark urine",
+     "why": "통증 위기 · 급성 흉부증후군 · 심한 용혈 가속 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "Lactate dehydrogenase",
+     "why": "만성 용혈에 따른 상승 — 급성 악화의 원인을 가리지 못한다",
+     "also": []
+    }
+   ],
+   "summary": "만성 용혈이 있는 아이의 혈색소가 기저 8.4 에서 4.1 로 떨어졌는데 그물적혈구는 0.3% 로 낮고 백혈구 · 혈소판은 정상이며 비장은 만져지지 않는다. 2주 전 parvovirus B19 감염 아동과 접촉한 것이 더해져 적혈구 전구세포 감염에 의한 일시적 무형성 위기다.",
+   "switch": {
+    "choice": "A",
+    "condition": "비장이 갑자기 커지고 아프며 그물적혈구가 증가해 있으면 급성 비장 격리(A)다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "objective": "cn.micro.parvovirus-b19.aplastic-crisis-in-hemolysis",
+  "distractors": {
+   "A": {
+    "tempting": "낫적혈구병 아동이 창백하고 빈혈이 급격히 심해지면 비장 격리를 먼저 떠올린다.",
+    "answer_first": "급성 비장 격리는 비장이 급히 커지고 아프며, 골수는 반응해 그물적혈구가 늘어난다. 이 환자는 비장이 만져지지 않고 그물적혈구가 감소했다.",
+    "discriminator": "「The spleen is not palpable」 + 「Reticulocyte count 0.3%」.",
+    "when_right": "급격한 빈혈 + 커지고 아픈 비장 + 그물적혈구 증가.",
+    "split": ""
+   },
+   "B": {
+    "tempting": "만성 용혈에서는 엽산 소모가 많아 결핍이 생기면 빈혈이 심해진다.",
+    "answer_first": "엽산 결핍은 몇 주~몇 달에 걸쳐 서서히 진행하고 대적혈구성 변화를 보이며, 이 환자는 엽산을 매일 복용하고 있다.",
+    "discriminator": "며칠 사이의 급격한 악화 + 「takes hydroxyurea and folic acid daily」.",
+    "when_right": "엽산 보충을 받지 않는 만성 용혈 환자의 서서한 빈혈 · 대적혈구증.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "usmle-2026-0331",
+  "exam": "usmle",
+  "step": "Step 1",
+  "subject": "Pathology",
+  "subject_file": "Pathology",
+  "subtopic": "Four Months of Right Chest Pain and a Bloody Pleural Effusion in a 68-Year-Old Retired Shipyard Pipefitter Who Never Smoked",
+  "type": "Four Months of Right Chest Pain and a Bloody Pleural Effusion in a 68-Year-Old Retired Shipyard Pipefitter Who Never Smoked",
+  "difficulty": 4,
+  "created": "2026-12-08",
+  "vignette": "A 68-year-old man comes to the physician because of 4 months of dull right-sided chest pain and progressive breathlessness on walking. He has lost 6 kg over this period. He worked as a pipefitter in a shipyard from age 19 to age 48, cutting and replacing insulation, and has never smoked. He has no fever, night sweats, or hemoptysis, and he has not traveled. His vital signs are shown. There is dullness to percussion and absent breath sounds over the right lower chest, and the right hemithorax appears slightly contracted. There is no clubbing, cervical lymphadenopathy, or peripheral edema. A CT scan of the chest shows diffuse nodular thickening of the right pleura encasing the lung, calcified plaques on the left diaphragmatic pleura, and a moderate right pleural effusion; the lung parenchyma shows no mass. Thoracentesis yields blood-tinged fluid; results are shown. Pleural biopsy shows sheets of epithelioid cells that are positive for calretinin and WT-1 and negative for TTF-1 and claudin-4.",
+  "question": "Which of the following is the most likely diagnosis?",
+  "options": [
+   "Malignant pleural mesothelioma",
+   "Metastatic pulmonary adenocarcinoma",
+   "Benign asbestos-related pleural plaques",
+   "Tuberculous pleuritis",
+   "Pleural involvement by diffuse large B-cell lymphoma"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답근거: 3단계. ① 조선소 단열재 작업 30년 + 좌측 석회화 흉막판 → 석면 노출이 확인된다. ② 폐를 감싸는 결절성 흉막 두꺼움 · 혈성 삼출액 · 흉곽 수축 · 체중 감소 → 악성 흉막 질환. ③ calretinin · WT-1 양성, TTF-1 · claudin-4 음성, 폐 실질 종괴 없음 → 악성 흉막 중피종.\n- 오답감별:\n  - (B) 폐 선암 흉막 전이 — TTF-1 · claudin-4 양성이어야 하고 원발 종괴가 보통 보인다.\n  - (C) 양성 석면 흉막판 — 증상 · 삼출액 · 체중 감소를 만들지 않는다. 좌측 소견이 그것이다.\n  - (D) 결핵성 흉막염 — 발열 · 야간 발한과 림프구 우세 삼출액이 흔하고, 조직에서 육아종 · 괴사를 본다.\n  - (E) 림프종의 흉막 침범 — 림프절 비대 · 전신 증상이 흔하고 조직에서 림프 세포가 보인다. epithelioid 세포 · 중피 표지자와 맞지 않는다.\n- 임상핵심: 석면 노출 + 폐를 감싸는 흉막 두꺼움 · 혈성 삼출액 → 중피종을 의심하고, 중피 표지자(calretinin · WT-1)와 선암 표지자(TTF-1 · claudin-4)로 전이와 가른다.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 305장 Disorders of the Pleura; Harrison's Principles of Internal Medicine, 22e. 300장 Occupational and Environmental Lung Disease",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "3단계. ① 조선소 단열재 작업 30년 + 좌측 석회화 흉막판 → 석면 노출이 확인된다. ② 폐를 감싸는 결절성 흉막 두꺼움 · 혈성 삼출액 · 흉곽 수축 · 체중 감소 → 악성 흉막 질환. ③ calretinin · WT-1 양성, TTF-1 · claudin-4 음성, 폐 실질 종괴 없음 → 악성 흉막 중피종."
+   },
+   {
+    "k": "오답감별",
+    "v": "(B) 폐 선암 흉막 전이 — TTF-1 · claudin-4 양성이어야 하고 원발 종괴가 보통 보인다.\n(C) 양성 석면 흉막판 — 증상 · 삼출액 · 체중 감소를 만들지 않는다. 좌측 소견이 그것이다.\n(D) 결핵성 흉막염 — 발열 · 야간 발한과 림프구 우세 삼출액이 흔하고, 조직에서 육아종 · 괴사를 본다.\n(E) 림프종의 흉막 침범 — 림프절 비대 · 전신 증상이 흔하고 조직에서 림프 세포가 보인다. epithelioid 세포 · 중피 표지자와 맞지 않는다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "석면 노출 + 폐를 감싸는 흉막 두꺼움 · 혈성 삼출액 → 중피종을 의심하고, 중피 표지자(calretinin · WT-1)와 선암 표지자(TTF-1 · claudin-4)로 전이와 가른다."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 305장 Disorders of the Pleura; Harrison's Principles of Internal Medicine, 22e. 300장 Occupational and Environmental Lung Disease"
+   }
+  ],
+  "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 305장 Disorders of the Pleura; Harrison's Principles of Internal Medicine, 22e. 300장 Occupational and Environmental Lung Disease)",
+  "vitals": [
+   {
+    "name": "Temperature",
+    "value": "37.0 °C (98.6 °F)"
+   },
+   {
+    "name": "Pulse",
+    "value": "92 /min"
+   },
+   {
+    "name": "Respirations",
+    "value": "20 /min"
+   },
+   {
+    "name": "Blood pressure",
+    "value": "132/80 mm Hg"
+   }
+  ],
+  "labs": [
+   {
+    "name": "Hemoglobin",
+    "value": "11.8 g/dL",
+    "ref": "13.5–17.5 g/dL"
+   },
+   {
+    "name": "Pleural fluid lactate dehydrogenase",
+    "value": "420 U/L",
+    "ref": "serum 60–160 U/L"
+   },
+   {
+    "name": "Pleural fluid protein / serum protein ratio",
+    "value": "0.71",
+    "ref": "<0.5 in transudate"
+   },
+   {
+    "name": "Pleural fluid glucose",
+    "value": "62 mg/dL",
+    "ref": "70–100 mg/dL"
+   }
+  ],
+  "appendix": {
+   "참고문헌": [
+    "Harrison's Principles of Internal Medicine, 22e. 305장 Disorders of the Pleura",
+    "Harrison's Principles of Internal Medicine, 22e. 300장 Occupational and Environmental Lung Disease"
+   ]
+  },
+  "design": {
+   "target": "진단",
+   "decision": "석면 노출 뒤 흉막이 폐를 감싸며 두꺼워지고 혈성 삼출액이 있으며 calretinin · WT-1 양성 · TTF-1 음성이면 악성 흉막 중피종이다.",
+   "rival": [
+    "B",
+    "C"
+   ],
+   "discriminator": "면역조직화학 — 중피 표지자(calretinin · WT-1) 양성이고 폐 선암 표지자(TTF-1 · claudin-4) 음성이다. 폐 실질에는 종괴가 없다. 석회화 흉막판(C)은 양성 소견이며 폐를 감싸는 결절성 두꺼움 · 혈성 삼출액을 설명하지 못한다.",
+   "steps": 3,
+   "chain": [
+    "조선소에서 30년 단열재 작업 · 비흡연 + 좌측 석회화 흉막판 → 상당한 석면 노출",
+    "흉막이 폐를 감싸는 결절성 두꺼움 · 혈성 삼출액 · 흉곽 수축 → 양성 흉막판이 아닌 악성 흉막 질환",
+    "calretinin · WT-1 양성, TTF-1 · claudin-4 음성 + 폐 실질 종괴 없음 → 중피종(선암 전이가 아니다)"
+   ],
+   "key": [
+    {
+     "item": "He worked as a pipefitter in a shipyard from age 19 to age 48, cutting and replacing insulation",
+     "why": "석면 노출 — 중피종의 결정적 위험 요인",
+     "also": []
+    },
+    {
+     "item": "diffuse nodular thickening of the right pleura encasing the lung",
+     "why": "악성 흉막 질환의 형태",
+     "also": []
+    },
+    {
+     "item": "positive for calretinin and WT-1",
+     "why": "중피 기원 표지자",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "negative for TTF-1 and claudin-4",
+     "why": "폐 선암 전이(B) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "the lung parenchyma shows no mass",
+     "why": "원발 폐암에서의 흉막 침범 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "He has no fever, night sweats, or hemoptysis, and he has not traveled",
+     "why": "결핵성 흉막염(D) 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "Pleural fluid protein / serum protein ratio",
+     "why": "삼출액임을 확인 — 심부전 등 여출액 원인을 배제한다",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "calcified plaques on the left diaphragmatic pleura",
+     "why": "노출의 표지 — 그 자체로는 증상 · 삼출액을 만들지 않는다",
+     "also": []
+    }
+   ],
+   "summary": "30년 석면 노출 비흡연자에게 흉막이 폐를 감싸는 결절성 두꺼움과 혈성 삼출액이 있고, 조직은 calretinin · WT-1 양성 · TTF-1 음성이다. 중피 기원의 악성 흉막 중피종이다.",
+   "switch": {
+    "choice": "B",
+    "condition": "같은 흉막 소견에서 TTF-1 · claudin-4 가 양성이고 폐 실질에 종괴가 보이면 폐 선암의 흉막 전이(B)다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "objective": "cn.path.pleural-malignancy.mesothelioma-vs-metastatic-adenocarcinoma",
+  "distractors": {
+   "B": {
+    "tempting": "흉막을 두껍게 하고 혈성 삼출액을 만드는 가장 흔한 악성 원인은 선암의 흉막 전이다.",
+    "answer_first": "선암 전이는 TTF-1 · claudin-4 같은 상피 · 폐 표지자가 양성이고 중피 표지자는 음성이다. 이 환자는 그 반대이며 폐 실질에 종괴가 없다.",
+    "discriminator": "「positive for calretinin and WT-1 and negative for TTF-1 and claudin-4」.",
+    "when_right": "TTF-1 양성 · 중피 표지자 음성이고 폐나 다른 장기에 원발 종괴가 있을 때.",
+    "split": ""
+   },
+   "C": {
+    "tempting": "석면 노출의 가장 흔한 흉막 소견이 석회화 흉막판이라 그것으로 설명하고 싶어진다.",
+    "answer_first": "석면 흉막판은 양성이고 증상이 없다. 폐를 감싸는 결절성 두꺼움 · 혈성 삼출액 · 체중 감소는 악성을 뜻한다.",
+    "discriminator": "좌측에는 석회화 흉막판, 우측에는 폐를 감싸는 결절성 두꺼움과 삼출액 — 다른 병변이다.",
+    "when_right": "흉부 영상에서 석회화 흉막판만 있고 증상 · 삼출액 · 체중 감소가 없을 때.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "usmle-2026-0332",
+  "exam": "usmle",
+  "step": "Step 1",
+  "subject": "Physiology",
+  "subject_file": "Physiology",
+  "subtopic": "A Blood Pressure of 82/54 With Cold Hands on the Second Day After a Large Anterior Myocardial Infarction and a Wedge Pressure of 27",
+  "type": "A Blood Pressure of 82/54 With Cold Hands on the Second Day After a Large Anterior Myocardial Infarction and a Wedge Pressure of 27",
+  "difficulty": 4,
+  "created": "2026-12-08",
+  "vignette": "A 67-year-old man is in the coronary care unit on the second day after an extensive anterior myocardial infarction treated with percutaneous coronary intervention. He becomes breathless, and his urine output falls to 15 mL/h. His vital signs are shown. He is cool and clammy, with mottled knees and delayed capillary refill. Jugular veins are distended to the angle of the jaw, and crackles are heard over both lower and middle lung fields. There is no murmur, no pericardial rub, and no pulsus paradoxus. The abdomen is soft, and there is no rash or source of infection; blood and urine cultures are sterile. Bedside echocardiography shows a large akinetic anterior wall with an ejection fraction of 20%, no pericardial fluid, and a normally positioned interventricular septum. A pulmonary artery catheter is placed, and results are shown.",
+  "question": "Which of the following best explains this patient's hypotension?",
+  "options": [
+   "Decreased intravascular volume with low filling pressures",
+   "Impaired ventricular emptying with elevated filling pressures",
+   "Reduced systemic vascular resistance from inflammatory vasodilation",
+   "Restricted ventricular filling from pericardial fluid",
+   "Loss of sympathetic vascular tone from spinal injury"
+  ],
+  "answer": 2,
+  "explanationText": "- 정답근거: 3단계. ① 차고 얼룩진 피부 · 소변 15 mL/h · 젖산 4.6 · 혼합정맥 산소포화도 48% → 저박출 쇼크. ② 쐐기압 27 · 중심정맥압 14 → 충만압 상승(저혈량과 반대). ③ 전신혈관저항 1,840(보상적 수축) + 전벽 무운동 · 구혈률 20% · 심막액 없음 → 심장성 쇼크.\n- 오답감별:\n  - (A) 저혈량 쇼크 — 쐐기압 · 중심정맥압이 낮다. 둘 다 높다.\n  - (C) 분포성 쇼크 — 저항이 낮고 심박출이 높으며 혼합정맥 포화도가 오른다. 모두 반대다.\n  - (D) 심장눌림증 — 심막 삼출 · 역설맥 · 압력 균등화가 있어야 한다. 심막액이 없다.\n  - (E) 신경성 쇼크 — 척수 손상 뒤 저항이 떨어지고 서맥을 보인다. 외상도 서맥도 없다.\n- 임상핵심: 쇼크는 세 숫자로 가른다: 충만압(쐐기압) · 심박출 · 전신혈관저항. 높은 충만압 + 낮은 박출 + 높은 저항 = 심장성.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 314장 Approach to the Patient with Shock; Harrison's Principles of Internal Medicine, 22e. 316장 Cardiogenic Shock and Pulmonary Edema",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "3단계. ① 차고 얼룩진 피부 · 소변 15 mL/h · 젖산 4.6 · 혼합정맥 산소포화도 48% → 저박출 쇼크. ② 쐐기압 27 · 중심정맥압 14 → 충만압 상승(저혈량과 반대). ③ 전신혈관저항 1,840(보상적 수축) + 전벽 무운동 · 구혈률 20% · 심막액 없음 → 심장성 쇼크."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) 저혈량 쇼크 — 쐐기압 · 중심정맥압이 낮다. 둘 다 높다.\n(C) 분포성 쇼크 — 저항이 낮고 심박출이 높으며 혼합정맥 포화도가 오른다. 모두 반대다.\n(D) 심장눌림증 — 심막 삼출 · 역설맥 · 압력 균등화가 있어야 한다. 심막액이 없다.\n(E) 신경성 쇼크 — 척수 손상 뒤 저항이 떨어지고 서맥을 보인다. 외상도 서맥도 없다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "쇼크는 세 숫자로 가른다: 충만압(쐐기압) · 심박출 · 전신혈관저항. 높은 충만압 + 낮은 박출 + 높은 저항 = 심장성."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 314장 Approach to the Patient with Shock; Harrison's Principles of Internal Medicine, 22e. 316장 Cardiogenic Shock and Pulmonary Edema"
+   }
+  ],
+  "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 314장 Approach to the Patient with Shock; Harrison's Principles of Internal Medicine, 22e. 316장 Cardiogenic Shock and Pulmonary Edema)",
+  "vitals": [
+   {
+    "name": "Temperature",
+    "value": "36.5 °C (97.7 °F)"
+   },
+   {
+    "name": "Pulse",
+    "value": "116 /min"
+   },
+   {
+    "name": "Respirations",
+    "value": "26 /min"
+   },
+   {
+    "name": "Blood pressure",
+    "value": "82/54 mm Hg"
+   }
+  ],
+  "labs": [
+   {
+    "name": "Cardiac index",
+    "value": "1.7 L/min/m2",
+    "ref": "2.5–4.0 L/min/m2"
+   },
+   {
+    "name": "Pulmonary capillary wedge pressure",
+    "value": "27 mm Hg",
+    "ref": "6–12 mm Hg"
+   },
+   {
+    "name": "Central venous pressure",
+    "value": "14 mm Hg",
+    "ref": "2–8 mm Hg"
+   },
+   {
+    "name": "Systemic vascular resistance",
+    "value": "1,840 dyn·s/cm5",
+    "ref": "800–1,200 dyn·s/cm5"
+   },
+   {
+    "name": "Mixed venous oxygen saturation",
+    "value": "48%",
+    "ref": "65–75%"
+   },
+   {
+    "name": "Lactate",
+    "value": "4.6 mmol/L",
+    "ref": "0.5–2.2 mmol/L"
+   }
+  ],
+  "appendix": {
+   "참고문헌": [
+    "Harrison's Principles of Internal Medicine, 22e. 314장 Approach to the Patient with Shock",
+    "Harrison's Principles of Internal Medicine, 22e. 316장 Cardiogenic Shock and Pulmonary Edema"
+   ]
+  },
+  "design": {
+   "target": "감별",
+   "decision": "충만압이 높고(쐐기압 27 · 중심정맥압 14) 심박출이 낮으며 전신혈관저항이 높은 저혈압은 심장의 박출 장애, 즉 심장성 쇼크다.",
+   "rival": [
+    "D",
+    "C"
+   ],
+   "discriminator": "심막 삼출이 없고 역설맥도 없다 — 심장눌림증(D)이 아니다. 전신혈관저항이 1,840 으로 높다 — 혈관 확장이 원인인 분포성 쇼크(C)와 반대 방향이다.",
+   "steps": 3,
+   "chain": [
+    "차고 얼룩진 피부 · 소변 감소 · 젖산 4.6 · 혼합정맥 산소포화도 48% → 심박출이 부족한 저관류 쇼크",
+    "쐐기압 27 · 중심정맥압 14(높은 충만압) + 폐 전반의 수포음 → 저혈량이 아니라 심장 뒤로 막힌 울혈",
+    "전신혈관저항 1,840(상승) + 전벽 무운동 · 구혈률 20% · 심막 삼출 없음 → 박출 장애에 의한 심장성 쇼크"
+   ],
+   "key": [
+    {
+     "item": "Pulmonary capillary wedge pressure",
+     "why": "27 mm Hg — 좌심 충만압 상승. 저혈량(A)과 반대",
+     "also": []
+    },
+    {
+     "item": "Cardiac index",
+     "why": "1.7 L/min/m2 — 심박출 저하",
+     "also": []
+    },
+    {
+     "item": "Systemic vascular resistance",
+     "why": "1,840 — 보상적 혈관 수축. 분포성 쇼크(C)와 반대",
+     "also": []
+    },
+    {
+     "item": "a large akinetic anterior wall with an ejection fraction of 20%",
+     "why": "박출 장애의 원인",
+     "also": []
+    },
+    {
+     "item": "Mixed venous oxygen saturation",
+     "why": "48% — 조직이 산소를 많이 뽑아 쓰는 저박출 상태",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "no pericardial fluid",
+     "why": "심장눌림증(D) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "no pulsus paradoxus",
+     "why": "심장눌림증(D) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "blood and urine cultures are sterile",
+     "why": "감염 · 분포성 쇼크(C) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "There is no murmur",
+     "why": "급성 승모판 역류 · 심실중격 파열 같은 기계적 합병증 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "Lactate",
+     "why": "저관류의 정도를 보여 주지만 쇼크의 종류를 가르지는 않는다",
+     "also": []
+    }
+   ],
+   "summary": "전벽 심근경색 이틀째 저혈압 환자에서 충만압은 높고(쐐기압 27) 심박출은 낮으며(심장지수 1.7) 전신혈관저항은 높다. 심막 삼출 · 역설맥 · 감염 소견이 없어 전벽 무운동에 의한 심장성 쇼크다.",
+   "switch": {
+    "choice": "C",
+    "condition": "같은 저혈압에서 전신혈관저항이 낮고 심박출이 높으며 혼합정맥 산소포화도가 올라 있으면 분포성(패혈) 쇼크(C)다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "objective": "cn.physio.shock.hemodynamic-profile-differentiation",
+  "distractors": {
+   "D": {
+    "tempting": "충만압이 높고 목정맥이 늘어난 저혈압이면 심장눌림증도 같은 모양을 만든다.",
+    "answer_first": "심장눌림증은 심막 삼출이 있고 흡기에 수축기압이 10 mm Hg 넘게 떨어지는 역설맥, 압력 균등화를 보인다. 이 환자는 심막액이 없고 역설맥도 없다.",
+    "discriminator": "「no pericardial fluid」 · 「no pulsus paradoxus」.",
+    "when_right": "심막 삼출 + 역설맥 + 우심방 · 우심실 · 쐐기압의 균등화.",
+    "split": ""
+   },
+   "C": {
+    "tempting": "쇼크 · 젖산 상승 · 소변 감소는 패혈 쇼크의 흔한 모습이다.",
+    "answer_first": "분포성 쇼크는 전신혈관저항이 낮고 심박출이 높으며 피부가 따뜻한 편이고 혼합정맥 산소포화도가 올라간다. 이 환자는 저항이 높고 피부가 차며 포화도가 48% 다.",
+    "discriminator": "「Systemic vascular resistance 1,840」 + 차고 얼룩진 피부.",
+    "when_right": "발열 · 감염원 + 낮은 저항 · 높은 심박출 · 따뜻한 사지.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "usmle-2026-0333",
+  "exam": "usmle",
+  "step": "Step 2",
+  "subject": "Internal Medicine",
+  "subject_file": "Internal Medicine",
+  "subtopic": "A Temperature of 40.2 °C, Agitation and an Irregular Pulse of 158 in a 44-Year-Old With Graves Disease Who Stopped Her Pills Two Months Ago, One Hour After the First Drugs Were Given",
+  "type": "A Temperature of 40.2 °C, Agitation and an Irregular Pulse of 158 in a 44-Year-Old With Graves Disease Who Stopped Her Pills Two Months Ago, One Hour After the First Drugs Were Given",
+  "difficulty": 4,
+  "created": "2026-12-08",
+  "vignette": "A 44-year-old woman is brought to the emergency department because of 2 days of fever, vomiting, and confusion. She has Graves disease and stopped taking methimazole 2 months ago because she could not afford follow-up visits. Four days ago she developed a cough and sore throat. Her vital signs are shown. She is agitated and disoriented to place, with warm moist skin, a fine tremor, and a diffusely enlarged thyroid gland with a bruit. An ECG is shown. Lung examination shows a few bibasilar crackles, and jugular veins are not distended. She has no chest pain and no focal neurologic deficits; a chest x-ray shows no consolidation. Laboratory results are shown. She is given intravenous fluids, acetaminophen, cooling blankets, esmolol, hydrocortisone, and propylthiouracil; one hour has now passed since the propylthiouracil was given, and her heart rate is 142/min.",
+  "question": "Which of the following is the most appropriate next step in pharmacotherapy?",
+  "options": [
+   "Potassium iodide solution",
+   "Lithium carbonate",
+   "Cholestyramine",
+   "Radioactive iodine ablation",
+   "Therapeutic plasma exchange"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답근거: 3단계. ① 체온 40.2 · 섬망 · 구토 + TSH 억제 · 유리 T4 6.8 + 심전도의 심방세동(158/min) → 갑상선 위기. ② 이미 esmolol(아드레날린 효과) · hydrocortisone(말초 전환 · 부신 보조) · propylthiouracil(합성 · 전환 차단)을 주었다. ③ 티오아마이드 1시간 경과 → 요오드화칼륨으로 저장 호르몬의 분비를 막는다(Wolff-Chaikoff). 순서를 뒤집어 요오드를 먼저 주면 합성의 기질이 된다.\n- 오답감별:\n  - (B) 리튬 — 요오드를 쓸 수 없을 때의 대안이다. 금기가 없다.\n  - (C) 콜레스티라민 — 장간 순환을 끊는 보조 수단이고, 표준 순서의 다음 칸은 아니다.\n  - (D) 방사성요오드 — 위기에서는 쓰지 않는다. 안정된 뒤의 근본 치료 선택지다.\n  - (E) 혈장교환 — 약물에 반응하지 않는 불응성 위기의 구조 요법이다. 아직 표준 치료를 다 쓰지 않았다.\n- 임상핵심: 갑상선 위기의 약 순서: 베타차단제 → 티오아마이드 → (1시간 뒤) 요오드 → 글루코코르티코이드, 그리고 촉발 요인 치료. 요오드를 티오아마이드보다 먼저 주지 않는다.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 396장 Hyperthyroidism and Other Causes of Thyrotoxicosis; Ross DS, Burch HB, Cooper DS, et al. 2016 American Thyroid Association guidelines for diagnosis and management of hyperthyroidism and other causes of thyrotoxicosis. Thyroid. 2016;26:1343-1421. PMID 27521067",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "3단계. ① 체온 40.2 · 섬망 · 구토 + TSH 억제 · 유리 T4 6.8 + 심전도의 심방세동(158/min) → 갑상선 위기. ② 이미 esmolol(아드레날린 효과) · hydrocortisone(말초 전환 · 부신 보조) · propylthiouracil(합성 · 전환 차단)을 주었다. ③ 티오아마이드 1시간 경과 → 요오드화칼륨으로 저장 호르몬의 분비를 막는다(Wolff-Chaikoff). 순서를 뒤집어 요오드를 먼저 주면 합성의 기질이 된다."
+   },
+   {
+    "k": "오답감별",
+    "v": "(B) 리튬 — 요오드를 쓸 수 없을 때의 대안이다. 금기가 없다.\n(C) 콜레스티라민 — 장간 순환을 끊는 보조 수단이고, 표준 순서의 다음 칸은 아니다.\n(D) 방사성요오드 — 위기에서는 쓰지 않는다. 안정된 뒤의 근본 치료 선택지다.\n(E) 혈장교환 — 약물에 반응하지 않는 불응성 위기의 구조 요법이다. 아직 표준 치료를 다 쓰지 않았다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "갑상선 위기의 약 순서: 베타차단제 → 티오아마이드 → (1시간 뒤) 요오드 → 글루코코르티코이드, 그리고 촉발 요인 치료. 요오드를 티오아마이드보다 먼저 주지 않는다."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 396장 Hyperthyroidism and Other Causes of Thyrotoxicosis; Ross DS, Burch HB, Cooper DS, et al. 2016 American Thyroid Association guidelines for diagnosis and management of hyperthyroidism and other causes of thyrotoxicosis. Thyroid. 2016;26:1343-1421. PMID 27521067"
+   }
+  ],
+  "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 396장 Hyperthyroidism and Other Causes of Thyrotoxicosis; Ross DS, Burch HB, Cooper DS, et al. 2016 American Thyroid Association guidelines for diagnosis and management of hyperthyroidism and other causes of thyrotoxicosis. Thyroid. 2016;26:1343-1421. PMID 27521067)",
+  "vitals": [
+   {
+    "name": "Temperature",
+    "value": "40.2 °C (104.4 °F)"
+   },
+   {
+    "name": "Pulse",
+    "value": "158 /min, irregularly irregular"
+   },
+   {
+    "name": "Respirations",
+    "value": "28 /min"
+   },
+   {
+    "name": "Blood pressure",
+    "value": "104/52 mm Hg"
+   }
+  ],
+  "labs": [
+   {
+    "name": "Thyroid-stimulating hormone",
+    "value": "<0.01 μU/mL",
+    "ref": "0.5–5.0 μU/mL"
+   },
+   {
+    "name": "Free thyroxine (T4)",
+    "value": "6.8 ng/dL",
+    "ref": "0.9–1.7 ng/dL"
+   },
+   {
+    "name": "Aspartate aminotransferase (AST)",
+    "value": "68 U/L",
+    "ref": "8–20 U/L"
+   },
+   {
+    "name": "Total bilirubin",
+    "value": "2.4 mg/dL",
+    "ref": "0.1–1.2 mg/dL"
+   },
+   {
+    "name": "Leukocyte count",
+    "value": "11,800/mm3",
+    "ref": "4,500–11,000/mm3"
+   }
+  ],
+  "appendix": {
+   "참고문헌": [
+    "Harrison's Principles of Internal Medicine, 22e. 396장 Hyperthyroidism and Other Causes of Thyrotoxicosis",
+    "Ross DS, Burch HB, Cooper DS, et al. 2016 American Thyroid Association guidelines for diagnosis and management of hyperthyroidism and other causes of thyrotoxicosis. Thyroid. 2016;26:1343-1421. PMID 27521067"
+   ]
+  },
+  "design": {
+   "target": "다음 처치",
+   "decision": "갑상선 위기에서 티오아마이드를 준 뒤 한 시간이 지나면 요오드화칼륨을 더해 저장 호르몬의 분비를 막는다.",
+   "rival": [
+    "B",
+    "C"
+   ],
+   "discriminator": "요오드를 못 쓰는 사정(알레르기 · 요오드 유발 갑상선중독증)이 없고 티오아마이드가 이미 1시간 전에 투여됐다 — 표준 다음 약은 요오드화칼륨이고, 리튬 · 콜레스티라민은 그 자리를 대신하거나 보태는 2차 수단이다.",
+   "steps": 3,
+   "chain": [
+    "체온 40.2 · 섬망 · 구토 + TSH <0.01 · 유리 T4 6.8 · 심방세동 158 → 갑상선 위기",
+    "베타차단제 · 하이드로코르티손 · propylthiouracil 투여 완료 → 합성과 말초 전환 · 아드레날린 효과는 막았다",
+    "티오아마이드 1시간 경과 → 이제 요오드화칼륨으로 저장 호르몬의 분비를 막는다(순서를 지켜야 기질이 되지 않는다)"
+   ],
+   "key": [
+    {
+     "item": "She is given intravenous fluids, acetaminophen, cooling blankets, esmolol, hydrocortisone, and propylthiouracil",
+     "why": "티오아마이드가 이미 투여됐다 — 요오드를 줄 수 있는 조건",
+     "also": []
+    },
+    {
+     "item": "one hour has now passed since the propylthiouracil was given",
+     "why": "요오드를 주는 시점(티오아마이드 뒤 ≥1시간)",
+     "also": []
+    },
+    {
+     "item": "Free thyroxine (T4)",
+     "why": "6.8 ng/dL — 저장 · 순환 호르몬이 매우 많아 분비 차단이 필요하다",
+     "also": []
+    },
+    {
+     "item": "심전도: 불규칙하게 불규칙한 좁은 QRS 빈맥, P 파가 보이지 않는다",
+     "why": "갑상선중독성 심방세동 — 위기의 심장 소견",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "jugular veins are not distended",
+     "why": "심한 울혈성 심부전 · 비심장성 원인 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "Total bilirubin",
+     "why": "갑상선 위기의 간 소견 — 심한 간손상이면 propylthiouracil 선택을 다시 본다",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "she could not afford follow-up visits",
+     "why": "치료 중단의 이유 — 흔한 촉발 요인",
+     "also": []
+    },
+    {
+     "item": "Four days ago she developed a cough and sore throat",
+     "why": "감염이라는 촉발 요인 — 흉부 X선은 정상이다",
+     "also": []
+    }
+   ],
+   "summary": "치료를 끊은 Graves 환자가 감염 뒤 고열 · 섬망 · 심방세동으로 갑상선 위기에 빠졌다. 베타차단제 · 글루코코르티코이드 · 티오아마이드를 먼저 주었고 한 시간이 지났으므로, 저장 호르몬의 분비를 막는 요오드화칼륨이 다음 약이다.",
+   "switch": {
+    "choice": "B",
+    "condition": "요오드에 심한 과민 반응이 있거나 요오드 유발 갑상선중독증이라면 리튬(B)으로 분비를 막는다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "objective": "cn.endo.thyroid-storm.iodide-after-thionamide",
+  "distractors": {
+   "B": {
+    "tempting": "리튬도 갑상선 호르몬 분비를 막아 위기에서 쓸 수 있다.",
+    "answer_first": "리튬은 요오드를 쓸 수 없을 때의 대안이다. 이 환자는 요오드 금기가 없고 티오아마이드도 이미 들어갔으므로 표준 순서대로 요오드화칼륨을 준다.",
+    "discriminator": "요오드 금기에 해당하는 병력이 없다.",
+    "when_right": "요오드 알레르기 · 요오드 유발 갑상선중독증에서 분비를 막아야 할 때.",
+    "split": ""
+   },
+   "C": {
+    "tempting": "콜레스티라민은 장간 순환을 끊어 호르몬 농도를 빨리 낮춘다.",
+    "answer_first": "보조 수단이다. 분비 자체를 막는 요오드화칼륨이 표준 다음 단계이고, 콜레스티라민은 반응이 더딜 때 더한다.",
+    "discriminator": "아직 요오드를 주지 않았다 — 표준 순서의 빠진 칸이 그것이다.",
+    "when_right": "표준 치료에도 호르몬 농도가 잘 떨어지지 않아 제거를 보탤 때.",
+    "split": ""
+   }
+  },
+  "figureSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 198\" width=\"900\" height=\"198\" role=\"img\" aria-label=\"ECG afib · 158 bpm · 25 mm/s, 10 mm/mV\"><style>.bg{fill:#fff}.gmin{stroke:#f4c9c9;stroke-width:0.5}.gmaj{stroke:#e59a9a;stroke-width:1}.trace{fill:none;stroke:#111;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}.cap{font:11px -apple-system,Segoe UI,sans-serif;fill:#555}</style><rect class=\"bg\" x=\"0\" y=\"0\" width=\"900\" height=\"180\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"180\" class=\"gmaj\"/><line x1=\"6\" y1=\"0\" x2=\"6\" y2=\"180\" class=\"gmin\"/><line x1=\"12\" y1=\"0\" x2=\"12\" y2=\"180\" class=\"gmin\"/><line x1=\"18\" y1=\"0\" x2=\"18\" y2=\"180\" class=\"gmin\"/><line x1=\"24\" y1=\"0\" x2=\"24\" y2=\"180\" class=\"gmin\"/><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"180\" class=\"gmaj\"/><line x1=\"36\" y1=\"0\" x2=\"36\" y2=\"180\" class=\"gmin\"/><line x1=\"42\" y1=\"0\" x2=\"42\" y2=\"180\" class=\"gmin\"/><line x1=\"48\" y1=\"0\" x2=\"48\" y2=\"180\" class=\"gmin\"/><line x1=\"54\" y1=\"0\" x2=\"54\" y2=\"180\" class=\"gmin\"/><line x1=\"60\" y1=\"0\" x2=\"60\" y2=\"180\" class=\"gmaj\"/><line x1=\"66\" y1=\"0\" x2=\"66\" y2=\"180\" class=\"gmin\"/><line x1=\"72\" y1=\"0\" x2=\"72\" y2=\"180\" class=\"gmin\"/><line x1=\"78\" y1=\"0\" x2=\"78\" y2=\"180\" class=\"gmin\"/><line x1=\"84\" y1=\"0\" x2=\"84\" y2=\"180\" class=\"gmin\"/><line x1=\"90\" y1=\"0\" x2=\"90\" y2=\"180\" class=\"gmaj\"/><line x1=\"96\" y1=\"0\" x2=\"96\" y2=\"180\" class=\"gmin\"/><line x1=\"102\" y1=\"0\" x2=\"102\" y2=\"180\" class=\"gmin\"/><line x1=\"108\" y1=\"0\" x2=\"108\" y2=\"180\" class=\"gmin\"/><line x1=\"114\" y1=\"0\" x2=\"114\" y2=\"180\" class=\"gmin\"/><line x1=\"120\" y1=\"0\" x2=\"120\" y2=\"180\" class=\"gmaj\"/><line x1=\"126\" y1=\"0\" x2=\"126\" y2=\"180\" class=\"gmin\"/><line x1=\"132\" y1=\"0\" x2=\"132\" y2=\"180\" class=\"gmin\"/><line x1=\"138\" y1=\"0\" x2=\"138\" y2=\"180\" class=\"gmin\"/><line x1=\"144\" y1=\"0\" x2=\"144\" y2=\"180\" class=\"gmin\"/><line x1=\"150\" y1=\"0\" x2=\"150\" y2=\"180\" class=\"gmaj\"/><line x1=\"156\" y1=\"0\" x2=\"156\" y2=\"180\" class=\"gmin\"/><line x1=\"162\" y1=\"0\" x2=\"162\" y2=\"180\" class=\"gmin\"/><line x1=\"168\" y1=\"0\" x2=\"168\" y2=\"180\" class=\"gmin\"/><line x1=\"174\" y1=\"0\" x2=\"174\" y2=\"180\" class=\"gmin\"/><line x1=\"180\" y1=\"0\" x2=\"180\" y2=\"180\" class=\"gmaj\"/><line x1=\"186\" y1=\"0\" x2=\"186\" y2=\"180\" class=\"gmin\"/><line x1=\"192\" y1=\"0\" x2=\"192\" y2=\"180\" class=\"gmin\"/><line x1=\"198\" y1=\"0\" x2=\"198\" y2=\"180\" class=\"gmin\"/><line x1=\"204\" y1=\"0\" x2=\"204\" y2=\"180\" class=\"gmin\"/><line x1=\"210\" y1=\"0\" x2=\"210\" y2=\"180\" class=\"gmaj\"/><line x1=\"216\" y1=\"0\" x2=\"216\" y2=\"180\" class=\"gmin\"/><line x1=\"222\" y1=\"0\" x2=\"222\" y2=\"180\" class=\"gmin\"/><line x1=\"228\" y1=\"0\" x2=\"228\" y2=\"180\" class=\"gmin\"/><line x1=\"234\" y1=\"0\" x2=\"234\" y2=\"180\" class=\"gmin\"/><line x1=\"240\" y1=\"0\" x2=\"240\" y2=\"180\" class=\"gmaj\"/><line x1=\"246\" y1=\"0\" x2=\"246\" y2=\"180\" class=\"gmin\"/><line x1=\"252\" y1=\"0\" x2=\"252\" y2=\"180\" class=\"gmin\"/><line x1=\"258\" y1=\"0\" x2=\"258\" y2=\"180\" class=\"gmin\"/><line x1=\"264\" y1=\"0\" x2=\"264\" y2=\"180\" class=\"gmin\"/><line x1=\"270\" y1=\"0\" x2=\"270\" y2=\"180\" class=\"gmaj\"/><line x1=\"276\" y1=\"0\" x2=\"276\" y2=\"180\" class=\"gmin\"/><line x1=\"282\" y1=\"0\" x2=\"282\" y2=\"180\" class=\"gmin\"/><line x1=\"288\" y1=\"0\" x2=\"288\" y2=\"180\" class=\"gmin\"/><line x1=\"294\" y1=\"0\" x2=\"294\" y2=\"180\" class=\"gmin\"/><line x1=\"300\" y1=\"0\" x2=\"300\" y2=\"180\" class=\"gmaj\"/><line x1=\"306\" y1=\"0\" x2=\"306\" y2=\"180\" class=\"gmin\"/><line x1=\"312\" y1=\"0\" x2=\"312\" y2=\"180\" class=\"gmin\"/><line x1=\"318\" y1=\"0\" x2=\"318\" y2=\"180\" class=\"gmin\"/><line x1=\"324\" y1=\"0\" x2=\"324\" y2=\"180\" class=\"gmin\"/><line x1=\"330\" y1=\"0\" x2=\"330\" y2=\"180\" class=\"gmaj\"/><line x1=\"336\" y1=\"0\" x2=\"336\" y2=\"180\" class=\"gmin\"/><line x1=\"342\" y1=\"0\" x2=\"342\" y2=\"180\" class=\"gmin\"/><line x1=\"348\" y1=\"0\" x2=\"348\" y2=\"180\" class=\"gmin\"/><line x1=\"354\" y1=\"0\" x2=\"354\" y2=\"180\" class=\"gmin\"/><line x1=\"360\" y1=\"0\" x2=\"360\" y2=\"180\" class=\"gmaj\"/><line x1=\"366\" y1=\"0\" x2=\"366\" y2=\"180\" class=\"gmin\"/><line x1=\"372\" y1=\"0\" x2=\"372\" y2=\"180\" class=\"gmin\"/><line x1=\"378\" y1=\"0\" x2=\"378\" y2=\"180\" class=\"gmin\"/><line x1=\"384\" y1=\"0\" x2=\"384\" y2=\"180\" class=\"gmin\"/><line x1=\"390\" y1=\"0\" x2=\"390\" y2=\"180\" class=\"gmaj\"/><line x1=\"396\" y1=\"0\" x2=\"396\" y2=\"180\" class=\"gmin\"/><line x1=\"402\" y1=\"0\" x2=\"402\" y2=\"180\" class=\"gmin\"/><line x1=\"408\" y1=\"0\" x2=\"408\" y2=\"180\" class=\"gmin\"/><line x1=\"414\" y1=\"0\" x2=\"414\" y2=\"180\" class=\"gmin\"/><line x1=\"420\" y1=\"0\" x2=\"420\" y2=\"180\" class=\"gmaj\"/><line x1=\"426\" y1=\"0\" x2=\"426\" y2=\"180\" class=\"gmin\"/><line x1=\"432\" y1=\"0\" x2=\"432\" y2=\"180\" class=\"gmin\"/><line x1=\"438\" y1=\"0\" x2=\"438\" y2=\"180\" class=\"gmin\"/><line x1=\"444\" y1=\"0\" x2=\"444\" y2=\"180\" class=\"gmin\"/><line x1=\"450\" y1=\"0\" x2=\"450\" y2=\"180\" class=\"gmaj\"/><line x1=\"456\" y1=\"0\" x2=\"456\" y2=\"180\" class=\"gmin\"/><line x1=\"462\" y1=\"0\" x2=\"462\" y2=\"180\" class=\"gmin\"/><line x1=\"468\" y1=\"0\" x2=\"468\" y2=\"180\" class=\"gmin\"/><line x1=\"474\" y1=\"0\" x2=\"474\" y2=\"180\" class=\"gmin\"/><line x1=\"480\" y1=\"0\" x2=\"480\" y2=\"180\" class=\"gmaj\"/><line x1=\"486\" y1=\"0\" x2=\"486\" y2=\"180\" class=\"gmin\"/><line x1=\"492\" y1=\"0\" x2=\"492\" y2=\"180\" class=\"gmin\"/><line x1=\"498\" y1=\"0\" x2=\"498\" y2=\"180\" class=\"gmin\"/><line x1=\"504\" y1=\"0\" x2=\"504\" y2=\"180\" class=\"gmin\"/><line x1=\"510\" y1=\"0\" x2=\"510\" y2=\"180\" class=\"gmaj\"/><line x1=\"516\" y1=\"0\" x2=\"516\" y2=\"180\" class=\"gmin\"/><line x1=\"522\" y1=\"0\" x2=\"522\" y2=\"180\" class=\"gmin\"/><line x1=\"528\" y1=\"0\" x2=\"528\" y2=\"180\" class=\"gmin\"/><line x1=\"534\" y1=\"0\" x2=\"534\" y2=\"180\" class=\"gmin\"/><line x1=\"540\" y1=\"0\" x2=\"540\" y2=\"180\" class=\"gmaj\"/><line x1=\"546\" y1=\"0\" x2=\"546\" y2=\"180\" class=\"gmin\"/><line x1=\"552\" y1=\"0\" x2=\"552\" y2=\"180\" class=\"gmin\"/><line x1=\"558\" y1=\"0\" x2=\"558\" y2=\"180\" class=\"gmin\"/><line x1=\"564\" y1=\"0\" x2=\"564\" y2=\"180\" class=\"gmin\"/><line x1=\"570\" y1=\"0\" x2=\"570\" y2=\"180\" class=\"gmaj\"/><line x1=\"576\" y1=\"0\" x2=\"576\" y2=\"180\" class=\"gmin\"/><line x1=\"582\" y1=\"0\" x2=\"582\" y2=\"180\" class=\"gmin\"/><line x1=\"588\" y1=\"0\" x2=\"588\" y2=\"180\" class=\"gmin\"/><line x1=\"594\" y1=\"0\" x2=\"594\" y2=\"180\" class=\"gmin\"/><line x1=\"600\" y1=\"0\" x2=\"600\" y2=\"180\" class=\"gmaj\"/><line x1=\"606\" y1=\"0\" x2=\"606\" y2=\"180\" class=\"gmin\"/><line x1=\"612\" y1=\"0\" x2=\"612\" y2=\"180\" class=\"gmin\"/><line x1=\"618\" y1=\"0\" x2=\"618\" y2=\"180\" class=\"gmin\"/><line x1=\"624\" y1=\"0\" x2=\"624\" y2=\"180\" class=\"gmin\"/><line x1=\"630\" y1=\"0\" x2=\"630\" y2=\"180\" class=\"gmaj\"/><line x1=\"636\" y1=\"0\" x2=\"636\" y2=\"180\" class=\"gmin\"/><line x1=\"642\" y1=\"0\" x2=\"642\" y2=\"180\" class=\"gmin\"/><line x1=\"648\" y1=\"0\" x2=\"648\" y2=\"180\" class=\"gmin\"/><line x1=\"654\" y1=\"0\" x2=\"654\" y2=\"180\" class=\"gmin\"/><line x1=\"660\" y1=\"0\" x2=\"660\" y2=\"180\" class=\"gmaj\"/><line x1=\"666\" y1=\"0\" x2=\"666\" y2=\"180\" class=\"gmin\"/><line x1=\"672\" y1=\"0\" x2=\"672\" y2=\"180\" class=\"gmin\"/><line x1=\"678\" y1=\"0\" x2=\"678\" y2=\"180\" class=\"gmin\"/><line x1=\"684\" y1=\"0\" x2=\"684\" y2=\"180\" class=\"gmin\"/><line x1=\"690\" y1=\"0\" x2=\"690\" y2=\"180\" class=\"gmaj\"/><line x1=\"696\" y1=\"0\" x2=\"696\" y2=\"180\" class=\"gmin\"/><line x1=\"702\" y1=\"0\" x2=\"702\" y2=\"180\" class=\"gmin\"/><line x1=\"708\" y1=\"0\" x2=\"708\" y2=\"180\" class=\"gmin\"/><line x1=\"714\" y1=\"0\" x2=\"714\" y2=\"180\" class=\"gmin\"/><line x1=\"720\" y1=\"0\" x2=\"720\" y2=\"180\" class=\"gmaj\"/><line x1=\"726\" y1=\"0\" x2=\"726\" y2=\"180\" class=\"gmin\"/><line x1=\"732\" y1=\"0\" x2=\"732\" y2=\"180\" class=\"gmin\"/><line x1=\"738\" y1=\"0\" x2=\"738\" y2=\"180\" class=\"gmin\"/><line x1=\"744\" y1=\"0\" x2=\"744\" y2=\"180\" class=\"gmin\"/><line x1=\"750\" y1=\"0\" x2=\"750\" y2=\"180\" class=\"gmaj\"/><line x1=\"756\" y1=\"0\" x2=\"756\" y2=\"180\" class=\"gmin\"/><line x1=\"762\" y1=\"0\" x2=\"762\" y2=\"180\" class=\"gmin\"/><line x1=\"768\" y1=\"0\" x2=\"768\" y2=\"180\" class=\"gmin\"/><line x1=\"774\" y1=\"0\" x2=\"774\" y2=\"180\" class=\"gmin\"/><line x1=\"780\" y1=\"0\" x2=\"780\" y2=\"180\" class=\"gmaj\"/><line x1=\"786\" y1=\"0\" x2=\"786\" y2=\"180\" class=\"gmin\"/><line x1=\"792\" y1=\"0\" x2=\"792\" y2=\"180\" class=\"gmin\"/><line x1=\"798\" y1=\"0\" x2=\"798\" y2=\"180\" class=\"gmin\"/><line x1=\"804\" y1=\"0\" x2=\"804\" y2=\"180\" class=\"gmin\"/><line x1=\"810\" y1=\"0\" x2=\"810\" y2=\"180\" class=\"gmaj\"/><line x1=\"816\" y1=\"0\" x2=\"816\" y2=\"180\" class=\"gmin\"/><line x1=\"822\" y1=\"0\" x2=\"822\" y2=\"180\" class=\"gmin\"/><line x1=\"828\" y1=\"0\" x2=\"828\" y2=\"180\" class=\"gmin\"/><line x1=\"834\" y1=\"0\" x2=\"834\" y2=\"180\" class=\"gmin\"/><line x1=\"840\" y1=\"0\" x2=\"840\" y2=\"180\" class=\"gmaj\"/><line x1=\"846\" y1=\"0\" x2=\"846\" y2=\"180\" class=\"gmin\"/><line x1=\"852\" y1=\"0\" x2=\"852\" y2=\"180\" class=\"gmin\"/><line x1=\"858\" y1=\"0\" x2=\"858\" y2=\"180\" class=\"gmin\"/><line x1=\"864\" y1=\"0\" x2=\"864\" y2=\"180\" class=\"gmin\"/><line x1=\"870\" y1=\"0\" x2=\"870\" y2=\"180\" class=\"gmaj\"/><line x1=\"876\" y1=\"0\" x2=\"876\" y2=\"180\" class=\"gmin\"/><line x1=\"882\" y1=\"0\" x2=\"882\" y2=\"180\" class=\"gmin\"/><line x1=\"888\" y1=\"0\" x2=\"888\" y2=\"180\" class=\"gmin\"/><line x1=\"894\" y1=\"0\" x2=\"894\" y2=\"180\" class=\"gmin\"/><line x1=\"900\" y1=\"0\" x2=\"900\" y2=\"180\" class=\"gmaj\"/><line x1=\"0\" y1=\"0\" x2=\"900\" y2=\"0\" class=\"gmaj\"/><line x1=\"0\" y1=\"6\" x2=\"900\" y2=\"6\" class=\"gmin\"/><line x1=\"0\" y1=\"12\" x2=\"900\" y2=\"12\" class=\"gmin\"/><line x1=\"0\" y1=\"18\" x2=\"900\" y2=\"18\" class=\"gmin\"/><line x1=\"0\" y1=\"24\" x2=\"900\" y2=\"24\" class=\"gmin\"/><line x1=\"0\" y1=\"30\" x2=\"900\" y2=\"30\" class=\"gmaj\"/><line x1=\"0\" y1=\"36\" x2=\"900\" y2=\"36\" class=\"gmin\"/><line x1=\"0\" y1=\"42\" x2=\"900\" y2=\"42\" class=\"gmin\"/><line x1=\"0\" y1=\"48\" x2=\"900\" y2=\"48\" class=\"gmin\"/><line x1=\"0\" y1=\"54\" x2=\"900\" y2=\"54\" class=\"gmin\"/><line x1=\"0\" y1=\"60\" x2=\"900\" y2=\"60\" class=\"gmaj\"/><line x1=\"0\" y1=\"66\" x2=\"900\" y2=\"66\" class=\"gmin\"/><line x1=\"0\" y1=\"72\" x2=\"900\" y2=\"72\" class=\"gmin\"/><line x1=\"0\" y1=\"78\" x2=\"900\" y2=\"78\" class=\"gmin\"/><line x1=\"0\" y1=\"84\" x2=\"900\" y2=\"84\" class=\"gmin\"/><line x1=\"0\" y1=\"90\" x2=\"900\" y2=\"90\" class=\"gmaj\"/><line x1=\"0\" y1=\"96\" x2=\"900\" y2=\"96\" class=\"gmin\"/><line x1=\"0\" y1=\"102\" x2=\"900\" y2=\"102\" class=\"gmin\"/><line x1=\"0\" y1=\"108\" x2=\"900\" y2=\"108\" class=\"gmin\"/><line x1=\"0\" y1=\"114\" x2=\"900\" y2=\"114\" class=\"gmin\"/><line x1=\"0\" y1=\"120\" x2=\"900\" y2=\"120\" class=\"gmaj\"/><line x1=\"0\" y1=\"126\" x2=\"900\" y2=\"126\" class=\"gmin\"/><line x1=\"0\" y1=\"132\" x2=\"900\" y2=\"132\" class=\"gmin\"/><line x1=\"0\" y1=\"138\" x2=\"900\" y2=\"138\" class=\"gmin\"/><line x1=\"0\" y1=\"144\" x2=\"900\" y2=\"144\" class=\"gmin\"/><line x1=\"0\" y1=\"150\" x2=\"900\" y2=\"150\" class=\"gmaj\"/><line x1=\"0\" y1=\"156\" x2=\"900\" y2=\"156\" class=\"gmin\"/><line x1=\"0\" y1=\"162\" x2=\"900\" y2=\"162\" class=\"gmin\"/><line x1=\"0\" y1=\"168\" x2=\"900\" y2=\"168\" class=\"gmin\"/><line x1=\"0\" y1=\"174\" x2=\"900\" y2=\"174\" class=\"gmin\"/><line x1=\"0\" y1=\"180\" x2=\"900\" y2=\"180\" class=\"gmaj\"/><polyline class=\"trace\" points=\"0.0,88.8 0.6,88.5 1.2,88.2 1.8,88.0 2.4,88.0 3.0,88.1 3.6,88.2 4.2,88.4 4.8,88.7 5.4,89.0 6.0,89.2 6.6,89.5 7.2,89.7 7.8,89.9 8.4,90.1 9.0,90.2 9.6,90.2 10.2,90.2 10.8,90.2 11.4,90.2 12.0,90.2 12.6,90.3 13.2,90.3 13.8,90.4 14.4,90.5 15.0,90.7 15.6,90.9 16.2,91.1 16.8,91.3 17.4,91.4 18.0,91.6 18.6,91.6 19.2,91.6 19.8,91.5 20.4,91.3 21.0,90.9 21.6,90.6 22.2,90.1 22.8,89.6 23.4,89.1 24.0,88.6 24.6,88.1 25.2,87.7 25.8,87.4 26.4,87.2 27.0,87.3 27.6,87.6 28.2,88.3 28.8,89.5 29.4,90.6 30.0,90.1 30.6,86.7 31.2,79.8 31.8,69.5 32.4,56.6 33.0,43.3 33.6,33.3 34.2,30.0 34.8,34.9 35.4,46.5 36.0,61.3 36.6,75.8 37.2,87.4 37.8,95.2 38.4,99.2 39.0,100.1 39.6,98.8 40.2,96.4 40.8,93.7 41.4,91.4 42.0,89.8 42.6,88.9 43.2,88.5 43.8,88.4 44.4,88.4 45.0,88.6 45.6,88.8 46.2,89.1 46.8,89.3 47.4,89.5 48.0,89.7 48.6,89.8 49.2,89.9 49.8,89.9 50.4,89.9 51.0,89.9 51.6,89.9 52.2,89.9 52.8,90.0 53.4,90.0 54.0,90.1 54.6,90.3 55.2,90.5 55.8,90.7 56.4,90.9 57.0,91.2 57.6,91.4 58.2,91.5 58.8,91.6 59.4,91.6 60.0,91.5 60.6,91.3 61.2,91.0 61.8,90.5 62.4,89.9 63.0,89.2 63.6,88.4 64.2,87.6 64.8,86.8 65.4,85.9 66.0,85.1 66.6,84.3 67.2,83.6 67.8,83.0 68.4,82.5 69.0,82.1 69.6,81.8 70.2,81.5 70.8,81.2 71.4,81.0 72.0,80.8 72.6,80.5 73.2,80.2 73.8,79.8 74.4,79.3 75.0,78.8 75.6,78.2 76.2,77.5 76.8,76.8 77.4,76.0 78.0,75.3 78.6,74.7 79.2,74.1 79.8,73.7 80.4,73.4 81.0,73.3 81.6,73.4 82.2,73.6 82.8,74.1 83.4,74.7 84.0,75.5 84.6,76.4 85.2,77.4 85.8,78.4 86.4,79.5 87.0,80.6 87.6,81.6 88.2,82.6 88.8,83.5 89.4,84.3 90.0,85.0 90.6,85.6 91.2,86.2 91.8,86.7 92.4,87.2 93.0,87.6 93.6,88.0 94.2,88.4 94.8,88.8 95.4,89.3 96.0,89.7 96.6,90.2 97.2,90.6 97.8,91.0 98.4,91.4 99.0,91.7 99.6,91.9 100.2,92.0 100.8,91.9 101.4,91.8 102.0,91.6 102.6,91.2 103.2,90.7 103.8,90.2 104.4,89.6 105.0,89.1 105.6,88.6 106.2,88.5 106.8,88.8 107.4,89.3 108.0,88.8 108.6,85.9 109.2,79.8 109.8,70.3 110.4,57.9 111.0,44.4 111.6,33.0 112.2,27.3 112.8,29.6 113.4,39.7 114.0,54.5 114.6,70.2 115.2,83.8 115.8,93.7 116.4,99.6 117.0,102.1 117.6,101.8 118.2,99.9 118.8,97.3 119.4,94.8 120.0,92.7 120.6,91.3 121.2,90.4 121.8,89.7 122.4,89.3 123.0,89.1 123.6,88.9 124.2,88.8 124.8,88.8 125.4,88.8 126.0,88.9 126.6,89.0 127.2,89.1 127.8,89.3 128.4,89.4 129.0,89.4 129.6,89.5 130.2,89.5 130.8,89.4 131.4,89.4 132.0,89.3 132.6,89.3 133.2,89.3 133.8,89.3 134.4,89.4 135.0,89.6 135.6,89.8 136.2,90.0 136.8,90.3 137.4,90.6 138.0,90.9 138.6,91.2 139.2,91.4 139.8,91.5 140.4,91.5 141.0,91.4 141.6,91.2 142.2,90.7 142.8,90.1 143.4,89.4 144.0,88.5 144.6,87.5 145.2,86.3 145.8,85.2 146.4,84.0 147.0,82.8 147.6,81.6 148.2,80.5 148.8,79.6 149.4,78.7 150.0,77.9 150.6,77.3 151.2,76.8 151.8,76.5 152.4,76.2 153.0,76.0 153.6,75.9 154.2,75.8 154.8,75.8 155.4,75.8 156.0,75.7 156.6,75.7 157.2,75.7 157.8,75.7 158.4,75.6 159.0,75.7 159.6,75.8 160.2,76.2 160.8,77.0 161.4,78.1 162.0,78.9 162.6,77.8 163.2,73.6 163.8,66.1 164.4,55.2 165.0,42.3 165.6,29.8 166.2,21.4 166.8,20.4 167.4,27.5 168.0,40.9 168.6,56.9 169.2,71.9 169.8,83.7 170.4,91.7 171.0,95.9 171.6,97.1 172.2,96.2 172.8,94.3 173.4,92.3 174.0,90.7 174.6,89.7 175.2,89.3 175.8,89.2 176.4,89.5 177.0,89.8 177.6,90.3 178.2,90.7 178.8,91.2 179.4,91.6 180.0,92.0 180.6,92.3 181.2,92.4 181.8,92.5 182.4,92.4 183.0,92.2 183.6,91.9 184.2,91.4 184.8,90.9 185.4,90.3 186.0,89.6 186.6,89.0 187.2,88.4 187.8,87.9 188.4,87.4 189.0,87.1 189.6,86.9 190.2,86.9 190.8,87.0 191.4,87.3 192.0,87.7 192.6,88.1 193.2,88.6 193.8,89.1 194.4,89.7 195.0,90.6 195.6,91.6 196.2,92.6 196.8,92.2 197.4,89.1 198.0,82.5 198.6,72.1 199.2,58.6 199.8,43.8 200.4,31.0 201.0,23.9 201.6,24.8 202.2,33.4 202.8,46.6 203.4,60.7 204.0,72.7 204.6,81.2 205.2,85.9 205.8,87.4 206.4,86.3 207.0,83.8 207.6,80.8 208.2,78.1 208.8,75.9 209.4,74.4 210.0,73.5 210.6,72.9 211.2,72.5 211.8,72.4 212.4,72.3 213.0,72.4 213.6,72.7 214.2,73.1 214.8,73.7 215.4,74.4 216.0,75.4 216.6,76.4 217.2,77.6 217.8,78.9 218.4,80.2 219.0,81.6 219.6,82.9 220.2,84.2 220.8,85.4 221.4,86.5 222.0,87.4 222.6,88.1 223.2,88.6 223.8,88.9 224.4,89.0 225.0,89.0 225.6,88.8 226.2,88.4 226.8,88.0 227.4,87.6 228.0,87.1 228.6,86.6 229.2,86.2 229.8,85.8 230.4,85.6 231.0,85.4 231.6,85.4 232.2,85.4 232.8,85.5 233.4,85.5 234.0,85.6 234.6,85.7 235.2,85.7 235.8,85.6 236.4,85.3 237.0,84.9 237.6,84.4 238.2,83.7 238.8,82.8 239.4,81.9 240.0,80.8 240.6,79.7 241.2,78.6 241.8,77.5 242.4,76.4 243.0,75.4 243.6,74.6 244.2,73.9 244.8,73.4 245.4,73.1 246.0,72.9 246.6,72.9 247.2,73.0 247.8,73.3 248.4,73.8 249.0,74.3 249.6,74.9 250.2,75.5 250.8,76.2 251.4,76.9 252.0,77.6 252.6,78.3 253.2,79.0 253.8,79.8 254.4,80.5 255.0,81.3 255.6,82.2 256.2,83.0 256.8,83.9 257.4,84.9 258.0,85.9 258.6,86.8 259.2,87.8 259.8,88.7 260.4,89.6 261.0,90.4 261.6,91.0 262.2,91.6 262.8,91.9 263.4,92.1 264.0,92.2 264.6,92.0 265.2,91.7 265.8,91.3 266.4,90.8 267.0,90.2 267.6,89.6 268.2,88.9 268.8,88.4 269.4,87.9 270.0,87.6 270.6,87.7 271.2,88.3 271.8,89.1 272.4,89.2 273.0,87.0 273.6,81.5 274.2,72.6 274.8,60.7 275.4,47.3 276.0,35.3 276.6,28.6 277.2,29.8 277.8,38.8 278.4,52.9 279.0,68.4 279.6,82.0 280.2,92.0 280.8,98.2 281.4,100.8 282.0,100.8 282.6,99.0 283.2,96.5 283.8,94.1 284.4,92.3 285.0,91.1 285.6,90.5 286.2,90.1 286.8,90.0 287.4,90.0 288.0,90.0 288.6,90.0 289.2,89.9 289.8,89.9 290.4,89.8 291.0,89.7 291.6,89.5 292.2,89.3 292.8,89.1 293.4,88.8 294.0,88.6 294.6,88.4 295.2,88.3 295.8,88.2 296.4,88.2 297.0,88.4 297.6,88.6 298.2,88.9 298.8,89.3 299.4,89.8 300.0,90.3 300.6,90.8 301.2,91.3 301.8,91.8 302.4,92.1 303.0,92.3 303.6,92.4 304.2,92.3 304.8,92.1 305.4,91.6 306.0,91.0 306.6,90.3 307.2,89.4 307.8,88.4 308.4,87.4 309.0,86.3 309.6,85.2 310.2,84.2 310.8,83.2 311.4,82.3 312.0,81.4 312.6,80.7 313.2,80.0 313.8,79.5 314.4,79.0 315.0,78.5 315.6,78.1 316.2,77.8 316.8,77.4 317.4,77.0 318.0,76.7 318.6,76.3 319.2,75.9 319.8,75.5 320.4,75.2 321.0,74.9 321.6,74.6 322.2,74.5 322.8,74.4 323.4,74.5 324.0,74.7 324.6,75.1 325.2,75.5 325.8,76.1 326.4,76.9 327.0,77.7 327.6,78.5 328.2,79.4 328.8,80.4 329.4,81.2 330.0,82.1 330.6,82.8 331.2,83.5 331.8,84.1 332.4,84.5 333.0,84.9 333.6,85.2 334.2,85.5 334.8,85.7 335.4,85.9 336.0,86.2 336.6,86.4 337.2,86.8 337.8,87.1 338.4,87.6 339.0,88.2 339.6,88.7 340.2,89.4 340.8,90.1 341.4,90.7 342.0,91.3 342.6,91.9 343.2,92.3 343.8,92.7 344.4,92.9 345.0,92.9 345.6,92.8 346.2,92.5 346.8,92.2 347.4,91.9 348.0,91.9 348.6,92.2 349.2,91.8 349.8,89.5 350.4,84.2 351.0,75.3 351.6,63.3 352.2,49.3 352.8,35.8 353.4,26.7 354.0,25.1 354.6,31.9 355.2,45.0 355.8,60.7 356.4,75.5 357.0,87.2 357.6,95.0 358.2,99.3 358.8,100.5 359.4,99.6 360.0,97.7 360.6,95.5 361.2,93.7 361.8,92.5 362.4,91.7 363.0,91.3 363.6,91.0 364.2,90.8 364.8,90.7 365.4,90.6 366.0,90.5 366.6,90.5 367.2,90.5 367.8,90.5 368.4,90.5 369.0,90.6 369.6,90.6 370.2,90.5 370.8,90.4 371.4,90.3 372.0,90.1 372.6,89.8 373.2,89.5 373.8,89.2 374.4,88.8 375.0,88.5 375.6,88.2 376.2,87.9 376.8,87.7 377.4,87.7 378.0,87.7 378.6,87.8 379.2,88.1 379.8,88.4 380.4,88.8 381.0,89.3 381.6,89.7 382.2,90.2 382.8,90.6 383.4,90.9 384.0,91.0 384.6,91.0 385.2,90.8 385.8,90.4 386.4,89.8 387.0,88.9 387.6,87.9 388.2,86.8 388.8,85.5 389.4,84.1 390.0,82.6 390.6,81.2 391.2,79.7 391.8,78.4 392.4,77.1 393.0,76.0 393.6,75.0 394.2,74.3 394.8,73.6 395.4,73.2 396.0,72.9 396.6,72.8 397.2,72.8 397.8,73.0 398.4,73.2 399.0,73.5 399.6,73.9 400.2,74.3 400.8,74.8 401.4,75.4 402.0,76.0 402.6,76.6 403.2,77.3 403.8,78.0 404.4,78.8 405.0,79.6 405.6,80.4 406.2,81.3 406.8,82.2 407.4,83.2 408.0,84.3 408.6,85.7 409.2,87.3 409.8,88.5 410.4,87.9 411.0,84.3 411.6,77.0 412.2,66.1 412.8,52.7 413.4,39.0 414.0,28.8 414.6,25.4 415.2,30.2 415.8,41.9 416.4,56.8 417.0,71.3 417.6,83.1 418.2,91.3 418.8,95.8 419.4,97.4 420.0,96.9 420.6,95.4 421.2,93.7 421.8,92.4 422.4,91.7 423.0,91.6 423.6,91.8 424.2,92.2 424.8,92.6 425.4,92.8 426.0,93.0 426.6,93.0 427.2,92.8 427.8,92.5 428.4,92.1 429.0,91.6 429.6,91.0 430.2,90.4 430.8,89.8 431.4,89.2 432.0,88.7 432.6,88.2 433.2,87.9 433.8,87.7 434.4,87.6 435.0,87.7 435.6,87.8 436.2,88.1 436.8,88.4 437.4,88.7 438.0,89.1 438.6,89.4 439.2,89.7 439.8,89.9 440.4,90.1 441.0,90.2 441.6,90.2 442.2,90.1 442.8,90.0 443.4,89.8 444.0,89.5 444.6,89.2 445.2,88.8 445.8,88.5 446.4,88.1 447.0,87.6 447.6,87.2 448.2,86.7 448.8,86.2 449.4,85.6 450.0,84.9 450.6,84.2 451.2,83.3 451.8,82.4 452.4,81.3 453.0,80.2 453.6,79.0 454.2,77.7 454.8,76.5 455.4,75.2 456.0,74.1 456.6,73.0 457.2,72.1 457.8,71.4 458.4,70.9 459.0,70.7 459.6,70.7 460.2,71.0 460.8,71.5 461.4,72.3 462.0,73.4 462.6,74.5 463.2,75.8 463.8,77.2 464.4,78.6 465.0,80.0 465.6,81.3 466.2,82.5 466.8,83.5 467.4,84.4 468.0,85.1 468.6,85.7 469.2,86.0 469.8,86.3 470.4,86.4 471.0,86.4 471.6,86.4 472.2,86.4 472.8,86.6 473.4,87.1 474.0,88.0 474.6,88.6 475.2,87.6 475.8,83.6 476.4,76.1 477.0,65.3 477.6,52.1 478.2,38.8 478.8,29.2 479.4,26.6 480.0,32.3 480.6,44.6 481.2,59.9 481.8,74.7 482.4,86.6 483.0,94.6 483.6,98.9 484.2,100.2 484.8,99.2 485.4,97.2 486.0,95.0 486.6,93.1 487.2,91.9 487.8,91.3 488.4,91.0 489.0,91.1 489.6,91.2 490.2,91.3 490.8,91.4 491.4,91.4 492.0,91.4 492.6,91.3 493.2,91.1 493.8,90.8 494.4,90.5 495.0,90.1 495.6,89.6 496.2,89.1 496.8,88.6 497.4,88.2 498.0,87.8 498.6,87.5 499.2,87.3 499.8,87.2 500.4,87.3 501.0,87.6 501.6,87.9 502.2,88.4 502.8,88.9 503.4,89.5 504.0,90.2 504.6,90.8 505.2,91.3 505.8,91.7 506.4,92.0 507.0,92.2 507.6,92.1 508.2,91.9 508.8,91.5 509.4,91.0 510.0,90.3 510.6,89.6 511.2,89.0 511.8,88.8 512.4,88.4 513.0,86.8 513.6,82.6 514.2,74.9 514.8,63.8 515.4,49.8 516.0,35.0 516.6,22.5 517.2,16.1 517.8,17.9 518.4,27.4 519.0,41.3 519.6,55.8 520.2,68.2 520.8,77.0 521.4,82.0 522.0,83.8 522.6,83.2 523.2,81.1 523.8,78.7 524.4,76.6 525.0,75.1 525.6,74.4 526.2,74.3 526.8,74.7 527.4,75.2 528.0,76.0 528.6,76.9 529.2,78.0 529.8,79.0 530.4,80.1 531.0,81.2 531.6,82.2 532.2,83.2 532.8,84.0 533.4,84.7 534.0,85.3 534.6,85.7 535.2,86.0 535.8,86.1 536.4,86.2 537.0,86.2 537.6,86.1 538.2,86.0 538.8,85.9 539.4,85.9 540.0,86.0 540.6,86.1 541.2,86.4 541.8,86.8 542.4,87.2 543.0,87.8 543.6,88.4 544.2,89.0 544.8,89.6 545.4,90.1 546.0,90.6 546.6,90.9 547.2,91.1 547.8,91.1 548.4,90.8 549.0,90.4 549.6,89.8 550.2,89.0 550.8,88.0 551.4,86.9 552.0,85.8 552.6,84.5 553.2,83.2 553.8,81.9 554.4,80.6 555.0,79.4 555.6,78.3 556.2,77.2 556.8,76.3 557.4,75.5 558.0,74.8 558.6,74.3 559.2,73.8 559.8,73.4 560.4,73.2 561.0,73.0 561.6,72.9 562.2,72.9 562.8,73.0 563.4,73.2 564.0,73.5 564.6,74.0 565.2,74.5 565.8,75.1 566.4,75.9 567.0,76.7 567.6,77.7 568.2,78.8 568.8,79.9 569.4,81.0 570.0,82.2 570.6,83.3 571.2,84.4 571.8,85.5 572.4,86.4 573.0,87.1 573.6,87.7 574.2,88.2 574.8,88.4 575.4,88.6 576.0,88.5 576.6,88.4 577.2,88.1 577.8,87.8 578.4,87.5 579.0,87.2 579.6,87.1 580.2,87.3 580.8,87.9 581.4,88.8 582.0,88.8 582.6,86.5 583.2,81.0 583.8,72.0 584.4,60.0 585.0,46.8 585.6,35.1 586.2,28.8 586.8,30.4 587.4,39.9 588.0,54.3 588.6,69.8 589.2,83.3 589.8,93.2 590.4,99.2 591.0,101.6 591.6,101.3 592.2,99.3 592.8,96.6 593.4,94.0 594.0,91.9 594.6,90.5 595.2,89.6 595.8,89.0 596.4,88.8 597.0,88.6 597.6,88.6 598.2,88.6 598.8,88.7 599.4,88.9 600.0,89.0 600.6,89.2 601.2,89.3 601.8,89.4 602.4,89.5 603.0,89.6 603.6,89.6 604.2,89.6 604.8,89.5 605.4,89.5 606.0,89.5 606.6,89.5 607.2,89.6 607.8,89.7 608.4,89.9 609.0,90.1 609.6,90.4 610.2,90.7 610.8,91.0 611.4,91.2 612.0,91.5 612.6,91.6 613.2,91.7 613.8,91.6 614.4,91.4 615.0,91.1 615.6,90.6 616.2,89.9 616.8,89.2 617.4,88.3 618.0,87.3 618.6,86.3 619.2,85.2 619.8,84.1 620.4,83.1 621.0,82.1 621.6,81.2 622.2,80.5 622.8,79.8 623.4,79.2 624.0,78.7 624.6,78.5 625.2,78.6 625.8,79.0 626.4,79.6 627.0,79.1 627.6,76.1 628.2,69.8 628.8,59.8 629.4,46.9 630.0,32.6 630.6,20.1 631.2,13.3 631.8,14.5 632.4,23.6 633.0,37.6 633.6,52.9 634.2,66.2 634.8,76.2 635.4,82.4 636.0,85.4 636.6,86.0 637.2,85.1 637.8,83.7 638.4,82.4 639.0,81.8 639.6,81.8 640.2,82.2 640.8,82.9 641.4,83.7 642.0,84.4 642.6,85.1 643.2,85.7 643.8,86.3 644.4,86.7 645.0,87.1 645.6,87.4 646.2,87.7 646.8,88.0 647.4,88.3 648.0,88.6 648.6,88.9 649.2,89.3 649.8,89.7 650.4,90.1 651.0,90.6 651.6,91.0 652.2,91.4 652.8,91.7 653.4,92.0 654.0,92.2 654.6,92.3 655.2,92.2 655.8,91.9 656.4,91.6 657.0,91.1 657.6,90.5 658.2,89.8 658.8,89.1 659.4,88.3 660.0,87.6 660.6,87.2 661.2,87.2 661.8,87.4 662.4,87.1 663.0,84.8 663.6,79.4 664.2,70.6 664.8,58.5 665.4,44.6 666.0,31.4 666.6,22.7 667.2,21.5 667.8,28.4 668.4,41.2 669.0,56.0 669.6,69.6 670.2,79.8 670.8,86.0 671.4,88.6 672.0,88.3 672.6,86.0 673.2,82.9 673.8,79.7 674.4,77.1 675.0,75.1 675.6,73.9 676.2,73.2 676.8,72.8 677.4,72.7 678.0,72.9 678.6,73.2 679.2,73.7 679.8,74.4 680.4,75.1 681.0,76.0 681.6,76.9 682.2,77.8 682.8,78.7 683.4,79.6 684.0,80.4 684.6,81.2 685.2,82.0 685.8,82.7 686.4,83.4 687.0,84.0 687.6,84.7 688.2,85.3 688.8,86.0 689.4,86.7 690.0,87.4 690.6,88.1 691.2,88.8 691.8,89.4 692.4,90.0 693.0,90.6 693.6,91.0 694.2,91.3 694.8,91.4 695.4,91.4 696.0,91.2 696.6,90.8 697.2,90.2 697.8,89.5 698.4,88.6 699.0,87.7 699.6,86.5 700.2,85.4 700.8,84.2 701.4,83.0 702.0,81.8 702.6,80.8 703.2,79.8 703.8,79.0 704.4,78.3 705.0,77.7 705.6,77.2 706.2,76.8 706.8,76.5 707.4,76.3 708.0,76.1 708.6,76.0 709.2,75.8 709.8,75.7 710.4,75.6 711.0,75.5 711.6,75.4 712.2,75.4 712.8,75.3 713.4,75.3 714.0,75.4 714.6,75.6 715.2,75.8 715.8,76.1 716.4,76.6 717.0,77.2 717.6,77.8 718.2,78.6 718.8,79.4 719.4,80.3 720.0,81.1 720.6,82.0 721.2,82.9 721.8,83.7 722.4,84.4 723.0,85.1 723.6,85.6 724.2,86.1 724.8,86.4 725.4,86.7 726.0,87.0 726.6,87.2 727.2,87.4 727.8,87.6 728.4,87.8 729.0,88.1 729.6,88.4 730.2,88.9 730.8,89.6 731.4,90.8 732.0,92.2 732.6,92.7 733.2,90.9 733.8,85.8 734.4,77.1 735.0,65.2 735.6,51.4 736.2,38.7 736.8,30.9 737.4,30.7 738.0,38.5 738.6,51.6 739.2,66.3 739.8,79.5 740.4,89.2 741.0,95.2 741.6,97.7 742.2,97.5 742.8,95.7 743.4,93.2 744.0,90.8 744.6,89.2 745.2,88.3 745.8,88.0 746.4,88.1 747.0,88.5 747.6,89.0 748.2,89.6 748.8,90.2 749.4,90.7 750.0,91.2 750.6,91.5 751.2,91.8 751.8,92.0 752.4,92.0 753.0,91.9 753.6,91.8 754.2,91.6 754.8,91.3 755.4,91.0 756.0,90.8 756.6,90.5 757.2,90.2 757.8,90.0 758.4,89.9 759.0,89.8 759.6,89.7 760.2,89.7 760.8,89.6 761.4,89.6 762.0,89.6 762.6,89.5 763.2,89.4 763.8,89.2 764.4,88.9 765.0,88.6 765.6,88.3 766.2,87.9 766.8,87.4 767.4,87.0 768.0,86.6 768.6,86.1 769.2,85.7 769.8,85.4 770.4,85.0 771.0,84.7 771.6,84.4 772.2,84.2 772.8,83.9 773.4,83.6 774.0,83.3 774.6,82.9 775.2,82.4 775.8,81.7 776.4,81.0 777.0,80.2 777.6,79.3 778.2,78.2 778.8,77.2 779.4,76.1 780.0,75.1 780.6,74.3 781.2,73.9 781.8,74.0 782.4,73.8 783.0,71.8 783.6,67.0 784.2,58.8 784.8,47.6 785.4,34.5 786.0,21.9 786.6,13.7 787.2,12.9 787.8,20.5 788.4,34.5 789.0,51.3 789.6,67.1 790.2,79.8 790.8,88.6 791.4,93.6 792.0,95.6 792.6,95.3 793.2,93.9 793.8,92.2 794.4,90.8 795.0,89.9 795.6,89.4 796.2,89.3 796.8,89.2 797.4,89.2 798.0,89.3 798.6,89.4 799.2,89.4 799.8,89.5 800.4,89.6 801.0,89.7 801.6,89.8 802.2,89.9 802.8,89.9 803.4,89.8 804.0,89.8 804.6,89.6 805.2,89.5 805.8,89.3 806.4,89.0 807.0,88.7 807.6,88.5 808.2,88.3 808.8,88.2 809.4,88.1 810.0,88.1 810.6,88.2 811.2,88.4 811.8,88.7 812.4,89.1 813.0,89.5 813.6,90.0 814.2,90.4 814.8,90.9 815.4,91.2 816.0,91.4 816.6,91.5 817.2,91.4 817.8,91.1 818.4,90.6 819.0,89.9 819.6,89.1 820.2,88.0 820.8,86.8 821.4,85.5 822.0,84.2 822.6,82.8 823.2,81.4 823.8,80.0 824.4,78.8 825.0,77.6 825.6,76.6 826.2,75.7 826.8,75.0 827.4,74.5 828.0,74.1 828.6,73.8 829.2,73.7 829.8,73.7 830.4,73.8 831.0,73.9 831.6,74.1 832.2,74.4 832.8,74.7 833.4,75.0 834.0,75.4 834.6,75.8 835.2,76.3 835.8,76.8 836.4,77.4 837.0,78.0 837.6,78.7 838.2,79.4 838.8,80.2 839.4,81.1 840.0,81.9 840.6,82.8 841.2,83.6 841.8,84.4 842.4,85.2 843.0,86.0 843.6,87.1 844.2,88.3 844.8,89.3 845.4,88.7 846.0,85.1 846.6,78.0 847.2,67.4 847.8,54.0 848.4,40.1 849.0,29.1 849.6,24.7 850.2,28.6 850.8,39.8 851.4,54.9 852.0,70.2 852.6,83.0 853.2,92.2 853.8,97.6 854.4,100.0 855.0,100.1 855.6,98.8 856.2,97.0 856.8,95.4 857.4,94.3 858.0,93.6 858.6,93.2 859.2,92.9 859.8,92.6 860.4,92.1 861.0,91.6 861.6,91.0 862.2,90.4 862.8,89.7 863.4,89.1 864.0,88.5 864.6,88.1 865.2,87.7 865.8,87.5 866.4,87.4 867.0,87.4 867.6,87.6 868.2,87.8 868.8,88.2 869.4,88.6 870.0,89.1 870.6,89.5 871.2,90.0 871.8,90.3 872.4,90.6 873.0,90.9 873.6,91.0 874.2,91.0 874.8,91.0 875.4,90.9 876.0,90.7 876.6,90.5 877.2,90.3 877.8,90.0 878.4,89.7 879.0,89.4 879.6,89.1 880.2,88.8 880.8,88.5 881.4,88.1 882.0,87.7 882.6,87.2 883.2,86.7 883.8,86.0 884.4,85.2 885.0,84.3 885.6,83.3 886.2,82.2 886.8,81.0 887.4,79.7 888.0,78.5 888.6,77.2 889.2,76.0 889.8,74.9 890.4,74.0 891.0,73.2 891.6,72.6 892.2,72.2 892.8,72.1 893.4,72.2 894.0,72.5 894.6,73.0 895.2,73.6 895.8,74.4 896.4,75.3 897.0,76.3 897.6,77.3 898.2,78.2 898.8,79.1 899.4,79.9 900.0,80.6\"/><text class=\"cap\" x=\"4\" y=\"193\">afib · 158 bpm · 25 mm/s, 10 mm/mV</text></svg>"
+ },
+ {
+  "id": "usmle-2026-0334",
+  "exam": "usmle",
+  "step": "Step 2",
+  "subject": "Surgery",
+  "subject_file": "Surgery",
+  "subtopic": "Sudden Severe Upper Abdominal Pain Four Hours Ago, a Rigid Abdomen and Air Under Both Diaphragms in a 62-Year-Old Taking Naproxen for Knee Pain",
+  "type": "Sudden Severe Upper Abdominal Pain Four Hours Ago, a Rigid Abdomen and Air Under Both Diaphragms in a 62-Year-Old Taking Naproxen for Knee Pain",
+  "difficulty": 4,
+  "created": "2026-12-08",
+  "vignette": "A 62-year-old man comes to the emergency department 4 hours after the sudden onset of severe upper abdominal pain that began while he was watching television and now spreads across the whole abdomen and to both shoulders. He has taken naproxen twice daily for 3 months for knee osteoarthritis and has had intermittent burning epigastric pain for several weeks. He has not vomited blood or passed black stools. His vital signs are shown. He lies still with his knees drawn up. The abdomen is rigid with absent bowel sounds and diffuse guarding and rebound tenderness; rectal examination shows brown stool that is negative for occult blood. Laboratory results are shown. An upright chest x-ray shows free air under both hemidiaphragms, and there is no consolidation. He receives intravenous crystalloid, piperacillin-tazobactam, a proton pump inhibitor, and a nasogastric tube; after 1 L of fluid his blood pressure is 108/66 mm Hg and his pulse is 104/min.",
+  "question": "Which of the following is the most appropriate next step in management?",
+  "options": [
+   "Upper gastrointestinal series with water-soluble contrast",
+   "Upper endoscopy with biopsy of the ulcer",
+   "Nonoperative management with serial abdominal examinations",
+   "Percutaneous drainage of the largest fluid collection",
+   "Emergency laparotomy with repair of the perforation"
+  ],
+  "answer": 5,
+  "explanationText": "- 정답근거: 3단계. ① 갑작스러운 상복부 통증 + NSAID 장기 복용 + 선행 상복부 쓰림 → 궤양 천공 의심. ② 판자 같은 복부 · 반동 압통 + 양쪽 횡격막 아래 공기 → 기복증 + 전반적 복막염. ③ 수액 · 항생제 · PPI 로 소생한 뒤 응급 개복 · 천공 봉합(보통 omental patch)이 다음 처치다.\n- 오답감별:\n  - (A) 수용성 조영 상부 위장관 검사 — 비수술 치료를 고려하는 애매한 경우에 누출 여부를 볼 때 쓴다. 복막염이 분명하면 수술을 늦출 뿐이다.\n  - (B) 내시경 — 천공 환자에게 송기하면 오염 · 천공 확대 위험이 있다.\n  - (C) 비수술 치료 — 국한된 통증 · 복막염 없음 · 막힌 누출이라는 조건을 만족하지 않는다.\n  - (D) 경피 배액 — 국한된 농양 · 복강 내 고름집에 쓴다. 활성 천공은 막아야 낫는다.\n- 임상핵심: 기복증 + 전반적 복막염 = 소생술 · 항생제 뒤 응급 수술. 비수술 치료는 「국한 · 복막염 없음 · 누출 막힘」 세 조건이 모두 맞을 때만.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 335장 Peptic Ulcer Disease and Related Disorders; Harrison's Principles of Internal Medicine, 22e. 16장 Abdominal Pain",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "3단계. ① 갑작스러운 상복부 통증 + NSAID 장기 복용 + 선행 상복부 쓰림 → 궤양 천공 의심. ② 판자 같은 복부 · 반동 압통 + 양쪽 횡격막 아래 공기 → 기복증 + 전반적 복막염. ③ 수액 · 항생제 · PPI 로 소생한 뒤 응급 개복 · 천공 봉합(보통 omental patch)이 다음 처치다."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) 수용성 조영 상부 위장관 검사 — 비수술 치료를 고려하는 애매한 경우에 누출 여부를 볼 때 쓴다. 복막염이 분명하면 수술을 늦출 뿐이다.\n(B) 내시경 — 천공 환자에게 송기하면 오염 · 천공 확대 위험이 있다.\n(C) 비수술 치료 — 국한된 통증 · 복막염 없음 · 막힌 누출이라는 조건을 만족하지 않는다.\n(D) 경피 배액 — 국한된 농양 · 복강 내 고름집에 쓴다. 활성 천공은 막아야 낫는다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "기복증 + 전반적 복막염 = 소생술 · 항생제 뒤 응급 수술. 비수술 치료는 「국한 · 복막염 없음 · 누출 막힘」 세 조건이 모두 맞을 때만."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 335장 Peptic Ulcer Disease and Related Disorders; Harrison's Principles of Internal Medicine, 22e. 16장 Abdominal Pain"
+   }
+  ],
+  "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 335장 Peptic Ulcer Disease and Related Disorders; Harrison's Principles of Internal Medicine, 22e. 16장 Abdominal Pain)",
+  "vitals": [
+   {
+    "name": "Temperature",
+    "value": "38.1 °C (100.6 °F)"
+   },
+   {
+    "name": "Pulse",
+    "value": "116 /min"
+   },
+   {
+    "name": "Respirations",
+    "value": "24 /min"
+   },
+   {
+    "name": "Blood pressure",
+    "value": "102/64 mm Hg"
+   }
+  ],
+  "labs": [
+   {
+    "name": "Leukocyte count",
+    "value": "17,400/mm3",
+    "ref": "4,500–11,000/mm3"
+   },
+   {
+    "name": "Lactate",
+    "value": "3.1 mmol/L",
+    "ref": "0.5–2.2 mmol/L"
+   },
+   {
+    "name": "Creatinine",
+    "value": "1.3 mg/dL",
+    "ref": "0.7–1.3 mg/dL"
+   },
+   {
+    "name": "Lipase",
+    "value": "48 U/L",
+    "ref": "10–140 U/L"
+   }
+  ],
+  "appendix": {
+   "참고문헌": [
+    "Harrison's Principles of Internal Medicine, 22e. 335장 Peptic Ulcer Disease and Related Disorders",
+    "Harrison's Principles of Internal Medicine, 22e. 16장 Abdominal Pain"
+   ]
+  },
+  "design": {
+   "target": "다음 처치",
+   "decision": "기복증과 전반적 복막염이 함께 있는 궤양 천공은 소생술과 항생제를 시작한 뒤 응급 수술로 천공을 막아야 한다.",
+   "rival": [
+    "C",
+    "B"
+   ],
+   "discriminator": "복부 전체의 경직 · 반동 압통 · 발열 · 백혈구 17,400 · 젖산 3.1 — 복막염이 전반적이다. 비수술 치료(C)의 조건인 「국한된 통증 · 복막염 없음 · 막힌 누출」이 아니다.",
+   "steps": 3,
+   "chain": [
+    "갑작스러운 상복부 통증 + NSAID 장기 복용 + 수 주의 상복부 쓰림 → 궤양 천공 의심",
+    "판자 같은 복부 · 반동 압통 · 선 자세 X선의 양쪽 횡격막 아래 공기 → 기복증 + 전반적 복막염 확인",
+    "소생술 · 항생제 · PPI 뒤에도 빈맥 · 발열 · 젖산 상승 → 비수술 치료 조건이 아니므로 응급 개복 · 천공 봉합"
+   ],
+   "key": [
+    {
+     "item": "free air under both hemidiaphragms",
+     "why": "기복증 — 소화관 천공",
+     "also": []
+    },
+    {
+     "item": "The abdomen is rigid with absent bowel sounds and diffuse guarding and rebound tenderness",
+     "why": "전반적 복막염 — 수술 적응",
+     "also": []
+    },
+    {
+     "item": "He has taken naproxen twice daily for 3 months",
+     "why": "NSAID 궤양의 위험 요인",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "Lipase",
+     "why": "정상 — 급성 췌장염 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "He has not vomited blood or passed black stools",
+     "why": "출혈성 궤양으로 내시경을 먼저 할 상황이 아니다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "Lactate",
+     "why": "3.1 mmol/L — 저관류 · 중증도를 보여 수술 지연을 막는다",
+     "also": []
+    },
+    {
+     "item": "Leukocyte count",
+     "why": "17,400 — 복강 내 감염의 정도",
+     "also": []
+    },
+    {
+     "item": "after 1 L of fluid his blood pressure is 108/66 mm Hg and his pulse is 104/min",
+     "why": "수술실로 갈 수 있을 만큼 소생됐다",
+     "also": []
+    }
+   ],
+   "background": [],
+   "summary": "NSAID 를 복용하던 환자에게 갑작스러운 복통 뒤 판자 같은 복부 · 반동 압통 · 양쪽 횡격막 아래 공기가 나타났다. 전반적 복막염을 동반한 궤양 천공이므로 수액 · 항생제 · PPI 뒤 응급 개복 · 천공 봉합을 한다.",
+   "switch": {
+    "choice": "C",
+    "condition": "통증이 상복부에 국한되고 복막염 소견이 없으며 수용성 조영 검사에서 누출이 막혀 있고 활력징후가 안정적이면 비수술 치료(C)를 고를 수 있다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "objective": "cn.gs.perforated-peptic-ulcer.operative-vs-nonoperative",
+  "distractors": {
+   "C": {
+    "tempting": "천공이 저절로 막히는 경우가 있어 비수술 치료로 넘길 수 있다고 배운다.",
+    "answer_first": "비수술 치료는 통증이 국한되고 복막염이 없으며 조영 누출이 막힌 안정된 환자에게만 쓴다. 이 환자는 복부 전체가 굳고 반동 압통 · 발열 · 젖산 상승이 있다.",
+    "discriminator": "「rigid … diffuse guarding and rebound tenderness」 + 젖산 3.1.",
+    "when_right": "국한된 통증 · 복막염 없음 · 조영 누출 없음 · 활력징후 안정, 그리고 수술 위험이 매우 높을 때.",
+    "split": ""
+   },
+   "B": {
+    "tempting": "궤양이면 내시경으로 보고 생검해 원인을 확인하고 싶어진다.",
+    "answer_first": "천공이 확인된 상태에서 내시경 송기는 복강 오염 · 천공 확대를 만든다. 생검 · 제균은 수술 뒤에 한다.",
+    "discriminator": "이미 기복증이 보인다 — 진단이 아니라 치료의 시점이다.",
+    "when_right": "천공이 없는 궤양에서 출혈을 멈추거나 악성 여부를 확인할 때.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "usmle-2026-0335",
+  "exam": "usmle",
+  "step": "Step 2",
+  "subject": "Neurology",
+  "subject_file": "Neurology",
+  "subtopic": "Two Weeks of Midback Pain That Wakes Her at Night and Two Days of Both Legs Giving Way in a 58-Year-Old Treated for Breast Cancer Five Years Ago",
+  "type": "Two Weeks of Midback Pain That Wakes Her at Night and Two Days of Both Legs Giving Way in a 58-Year-Old Treated for Breast Cancer Five Years Ago",
+  "difficulty": 4,
+  "created": "2026-12-08",
+  "vignette": "A 58-year-old woman comes to the emergency department because of 2 weeks of constant midback pain that wakes her at night and is worse when she lies flat, and 2 days of both legs feeling heavy and giving way on stairs. She had a right mastectomy and chemotherapy for breast cancer 5 years ago and has had no follow-up imaging for 2 years. She has no fever, chills, night sweats, or recent infection, and she does not use injection drugs. She reports that she has had to strain to start urinating since yesterday. Her vital signs are shown. There is midline tenderness over the mid-thoracic spine. Strength is 4−/5 in hip flexion and knee extension bilaterally and 5/5 in the arms. Deep tendon reflexes are 3+ at both knees and ankles with bilateral extensor plantar responses. Pinprick sensation is reduced below a line across the lower chest. Perianal sensation is intact, and rectal tone is normal. Laboratory results are shown. Intravenous dexamethasone is given.",
+  "question": "Which of the following is the most appropriate next step in diagnosis?",
+  "options": [
+   "Plain radiographs of the thoracic spine",
+   "Radionuclide bone scan",
+   "MRI of the entire spine with gadolinium",
+   "Lumbar puncture for cytology",
+   "CT of the chest, abdomen, and pelvis"
+  ],
+  "answer": 3,
+  "explanationText": "- 정답근거: 3단계. ① 유방암 병력 + 누우면 심해지고 밤에 깨우는 흉추 통증 → 전이 의심. ② 양측 하지 근력 저하 · 하부 흉부 감각 수준 · 반사 증가 · 병적 반사 · 배뇨 시작 곤란 → 척수 압박. ③ 덱사메타손을 준 뒤 전체 척추 MRI(조영) — 압박 높이와 흔히 함께 있는 다른 높이의 병변까지 확인해 방사선 · 수술 범위를 정한다.\n- 오답감별:\n  - (A) 단순 X선 — 뼈 파괴가 커진 뒤에야 보이고 경막외 종양 · 척수를 보지 못한다.\n  - (B) 뼈 스캔 — 뼈 대사만 본다. 압박 높이를 정할 수 없다.\n  - (D) 척수액 검사 — 수막 전이를 의심할 때 쓰고, 압박이 있으면 천자 자체가 신경학적 악화를 부를 수 있다.\n  - (E) 몸통 CT — 병기 평가에는 필요하지만 척수 압박의 응급 진단 검사가 아니다.\n- 임상핵심: 암 병력 + 누우면 심해지는 척추 통증 + 척수 징후 = 응급. 스테로이드를 먼저 주고 전체 척추 MRI 로 모든 높이를 확인한다.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 453장 Diseases of the Spinal Cord; Harrison's Principles of Internal Medicine, 22e. 80장 Oncologic Emergencies",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "3단계. ① 유방암 병력 + 누우면 심해지고 밤에 깨우는 흉추 통증 → 전이 의심. ② 양측 하지 근력 저하 · 하부 흉부 감각 수준 · 반사 증가 · 병적 반사 · 배뇨 시작 곤란 → 척수 압박. ③ 덱사메타손을 준 뒤 전체 척추 MRI(조영) — 압박 높이와 흔히 함께 있는 다른 높이의 병변까지 확인해 방사선 · 수술 범위를 정한다."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) 단순 X선 — 뼈 파괴가 커진 뒤에야 보이고 경막외 종양 · 척수를 보지 못한다.\n(B) 뼈 스캔 — 뼈 대사만 본다. 압박 높이를 정할 수 없다.\n(D) 척수액 검사 — 수막 전이를 의심할 때 쓰고, 압박이 있으면 천자 자체가 신경학적 악화를 부를 수 있다.\n(E) 몸통 CT — 병기 평가에는 필요하지만 척수 압박의 응급 진단 검사가 아니다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "암 병력 + 누우면 심해지는 척추 통증 + 척수 징후 = 응급. 스테로이드를 먼저 주고 전체 척추 MRI 로 모든 높이를 확인한다."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 453장 Diseases of the Spinal Cord; Harrison's Principles of Internal Medicine, 22e. 80장 Oncologic Emergencies"
+   }
+  ],
+  "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 453장 Diseases of the Spinal Cord; Harrison's Principles of Internal Medicine, 22e. 80장 Oncologic Emergencies)",
+  "vitals": [
+   {
+    "name": "Temperature",
+    "value": "36.9 °C (98.4 °F)"
+   },
+   {
+    "name": "Pulse",
+    "value": "84 /min"
+   },
+   {
+    "name": "Respirations",
+    "value": "16 /min"
+   },
+   {
+    "name": "Blood pressure",
+    "value": "134/82 mm Hg"
+   }
+  ],
+  "labs": [
+   {
+    "name": "Hemoglobin",
+    "value": "10.9 g/dL",
+    "ref": "12.0–16.0 g/dL"
+   },
+   {
+    "name": "Alkaline phosphatase",
+    "value": "186 U/L",
+    "ref": "30–120 U/L"
+   },
+   {
+    "name": "Calcium",
+    "value": "10.4 mg/dL",
+    "ref": "8.5–10.5 mg/dL"
+   },
+   {
+    "name": "Erythrocyte sedimentation rate",
+    "value": "28 mm/h",
+    "ref": "0–20 mm/h"
+   },
+   {
+    "name": "Leukocyte count",
+    "value": "7,100/mm3",
+    "ref": "4,500–11,000/mm3"
+   }
+  ],
+  "appendix": {
+   "참고문헌": [
+    "Harrison's Principles of Internal Medicine, 22e. 453장 Diseases of the Spinal Cord",
+    "Harrison's Principles of Internal Medicine, 22e. 80장 Oncologic Emergencies"
+   ]
+  },
+  "design": {
+   "target": "검사 선택",
+   "decision": "암 병력 환자에서 누우면 심해지는 척추 통증과 척수 증상이 있으면 스테로이드를 준 뒤 전체 척추 MRI 로 압박 높이와 다발 병변을 확인한다.",
+   "rival": [
+    "A",
+    "B"
+   ],
+   "discriminator": "필요한 것은 경막외 종양과 척수 자체를 보는 검사다 — 단순 X선(A)과 뼈 스캔(B)은 뼈 변화만 보여 주고 압박 높이 · 다발 병변을 놓친다.",
+   "steps": 3,
+   "chain": [
+    "유방암 병력 + 누우면 심해지고 밤에 깨우는 흉추 통증 → 전이성 척추 병변 의심",
+    "양측 하지 근력 저하 · 하부 흉부 감각 수준 · 반사 증가 · 병적 반사 · 배뇨 시작 곤란 → 척수 압박(원뿔 아래 병변이 아니다)",
+    "치료 범위를 정하려면 압박 높이와 흔한 다발 병변을 모두 봐야 한다 → 전체 척추 MRI(조영)"
+   ],
+   "key": [
+    {
+     "item": "2 weeks of constant midback pain that wakes her at night and is worse when she lies flat",
+     "why": "악성 척추 통증의 양상",
+     "also": []
+    },
+    {
+     "item": "She had a right mastectomy and chemotherapy for breast cancer 5 years ago",
+     "why": "척추 전이가 흔한 원발암",
+     "also": []
+    },
+    {
+     "item": "Pinprick sensation is reduced below a line across the lower chest",
+     "why": "감각 수준 — 척수 병변의 높이",
+     "also": []
+    },
+    {
+     "item": "Deep tendon reflexes are 3+ at both knees and ankles with bilateral extensor plantar responses",
+     "why": "상위운동신경 징후 — 척수 압박",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "She has no fever, chills, night sweats, or recent infection, and she does not use injection drugs",
+     "why": "경막외 농양 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "Perianal sensation is intact, and rectal tone is normal",
+     "why": "마미 증후군 양상 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "she has had to strain to start urinating since yesterday",
+     "why": "자율신경 침범 — 응급으로 치료 범위를 정해야 한다",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "Alkaline phosphatase",
+     "why": "186 U/L — 뼈 전이와 어울리지만 압박 높이를 알려 주지 않는다",
+     "also": []
+    }
+   ],
+   "summary": "유방암 병력 환자에게 누우면 심해지는 흉추 통증과 양측 하지 근력 저하 · 감각 수준 · 상위운동신경 징후 · 배뇨 곤란이 생겼다. 전이성 척수외 압박이므로 스테로이드를 준 뒤 전체 척추 MRI 로 압박 높이와 다발 병변을 확인한다.",
+   "switch": {
+    "choice": "E",
+    "condition": "척수 징후 없이 통증만 있고 목적이 재발 범위 확인이라면 몸통 CT(E)로 전신 병변을 먼저 본다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "objective": "cn.neuro.epidural-cord-compression.whole-spine-mri",
+  "distractors": {
+   "A": {
+    "tempting": "척추 통증의 첫 영상으로 단순 X선을 떠올린다.",
+    "answer_first": "단순 X선은 척추체 파괴가 상당히 진행한 뒤에야 보이고, 경막외 종양 · 척수 압박은 보여 주지 못한다. 정상이어도 압박을 배제하지 못한다.",
+    "discriminator": "감각 수준 · 병적 반사 — 척수 자체를 봐야 한다.",
+    "when_right": "외상 뒤 골절 선별이나 MRI 가 아예 불가능할 때의 보조.",
+    "split": ""
+   },
+   "B": {
+    "tempting": "뼈 전이를 찾는 검사로 뼈 스캔이 익숙하다.",
+    "answer_first": "뼈 스캔은 뼈의 대사 변화를 보여 줄 뿐 경막외 공간과 척수를 보여 주지 않아 압박 높이와 치료 범위를 정할 수 없다.",
+    "discriminator": "응급으로 필요한 정보는 「어디서 척수가 눌렸는가」다.",
+    "when_right": "척수 증상이 없는 환자에서 뼈 전이의 전신 분포를 볼 때.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "usmle-2026-0336",
+  "exam": "usmle",
+  "step": "Step 2",
+  "subject": "Pediatrics",
+  "subject_file": "Pediatrics",
+  "subtopic": "Raised Purple Spots on the Buttocks and Shins, Crampy Belly Pain and Swollen Ankles in a 6-Year-Old Boy With a Normal Platelet Count",
+  "type": "Raised Purple Spots on the Buttocks and Shins, Crampy Belly Pain and Swollen Ankles in a 6-Year-Old Boy With a Normal Platelet Count",
+  "difficulty": 3,
+  "created": "2026-12-08",
+  "vignette": "A 6-year-old boy is brought to the physician because of a rash for 4 days and 2 days of crampy abdominal pain. The rash began as pink spots on the buttocks and the fronts of both shins and became purple; it does not fade when pressed. He has had intermittent pain in both ankles, which look puffy, and he limps when he walks. He had a sore throat and runny nose 2 weeks ago that resolved. He has had no bleeding from the gums or nose, no bloody or black stools, and no weight loss. He takes no medications and has had all recommended vaccinations. His vital signs are shown. There are raised purple papules 2 to 8 mm in diameter over the buttocks, thighs, and shins, with sparing of the trunk. Both ankles are mildly swollen and tender with full range of motion. The abdomen is soft with mild periumbilical tenderness and no mass; the scrotum is normal. Conjunctivae, lips, and oral mucosa are normal, and there is no lymphadenopathy. Laboratory results are shown.",
+  "question": "Which of the following is the most likely diagnosis?",
+  "options": [
+   "Immune thrombocytopenia",
+   "IgA vasculitis",
+   "Kawasaki disease",
+   "Post-streptococcal glomerulonephritis",
+   "Meningococcemia"
+  ],
+  "answer": 2,
+  "explanationText": "- 정답근거: 3단계. ① 엉덩이 · 정강이에 눌러도 사라지지 않는 만져지는 자반, 몸통은 비어 있다 → 소혈관 혈관염. ② 혈소판 378,000 · PT 정상 → 혈소판 · 응고 문제가 아니다. ③ 관절 부종 · 복통 + 혈뇨 · 단백뇨 → 피부 · 관절 · 장 · 신장을 치는 IgA 혈관염.\n- 오답감별:\n  - (A) 면역혈소판감소증 — 혈소판이 크게 낮고 자반이 만져지지 않는다. 혈소판이 정상이다.\n  - (C) 가와사키병 — 5일 이상의 발열 + 결막 · 입술 · 손발 변화 · 림프절 비대가 있다. 모두 없다.\n  - (D) 사슬알균감염후 사구체신염 — 부종 · 고혈압 · 콜라색 소변이 중심이고 만져지는 자반 · 관절 · 복부 증상을 설명하지 못한다.\n  - (E) 수막알균 혈증 — 급격한 발열 · 쇼크 · 번지는 자반과 함께 중증으로 보인다. 아이는 활력징후가 안정적이고 4일째다.\n- 임상핵심: 만져지는 자반 + 정상 혈소판 + 관절 · 복부 · 신장 = IgA 혈관염. 소변 검사와 혈압을 반복해 신장 침범을 쫓는다.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 375장 The Vasculitis Syndromes",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "3단계. ① 엉덩이 · 정강이에 눌러도 사라지지 않는 만져지는 자반, 몸통은 비어 있다 → 소혈관 혈관염. ② 혈소판 378,000 · PT 정상 → 혈소판 · 응고 문제가 아니다. ③ 관절 부종 · 복통 + 혈뇨 · 단백뇨 → 피부 · 관절 · 장 · 신장을 치는 IgA 혈관염."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) 면역혈소판감소증 — 혈소판이 크게 낮고 자반이 만져지지 않는다. 혈소판이 정상이다.\n(C) 가와사키병 — 5일 이상의 발열 + 결막 · 입술 · 손발 변화 · 림프절 비대가 있다. 모두 없다.\n(D) 사슬알균감염후 사구체신염 — 부종 · 고혈압 · 콜라색 소변이 중심이고 만져지는 자반 · 관절 · 복부 증상을 설명하지 못한다.\n(E) 수막알균 혈증 — 급격한 발열 · 쇼크 · 번지는 자반과 함께 중증으로 보인다. 아이는 활력징후가 안정적이고 4일째다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "만져지는 자반 + 정상 혈소판 + 관절 · 복부 · 신장 = IgA 혈관염. 소변 검사와 혈압을 반복해 신장 침범을 쫓는다."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 375장 The Vasculitis Syndromes"
+   }
+  ],
+  "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 375장 The Vasculitis Syndromes)",
+  "vitals": [
+   {
+    "name": "Temperature",
+    "value": "37.4 °C (99.3 °F)"
+   },
+   {
+    "name": "Pulse",
+    "value": "96 /min"
+   },
+   {
+    "name": "Respirations",
+    "value": "20 /min"
+   },
+   {
+    "name": "Blood pressure",
+    "value": "102/64 mm Hg"
+   }
+  ],
+  "labs": [
+   {
+    "name": "Platelet count",
+    "value": "378,000/mm3",
+    "ref": "150,000–400,000/mm3"
+   },
+   {
+    "name": "Hemoglobin",
+    "value": "12.6 g/dL",
+    "ref": "11.5–15.5 g/dL"
+   },
+   {
+    "name": "Leukocyte count",
+    "value": "11,200/mm3",
+    "ref": "4,500–13,500/mm3"
+   },
+   {
+    "name": "Prothrombin time",
+    "value": "12.0 sec",
+    "ref": "11.0–13.5 sec"
+   },
+   {
+    "name": "Creatinine",
+    "value": "0.5 mg/dL",
+    "ref": "0.3–0.7 mg/dL"
+   },
+   {
+    "name": "Urinalysis",
+    "value": "25 RBC/hpf, protein 1+, no casts",
+    "ref": "no blood, no protein"
+   }
+  ],
+  "appendix": {
+   "참고문헌": [
+    "Harrison's Principles of Internal Medicine, 22e. 375장 The Vasculitis Syndromes"
+   ]
+  },
+  "design": {
+   "target": "진단",
+   "decision": "혈소판이 정상인 만져지는 자반이 아래쪽에 치우쳐 있고 관절 · 복부 · 신장 소견이 함께 있으면 IgA 혈관염이다.",
+   "rival": [
+    "A",
+    "D"
+   ],
+   "discriminator": "혈소판 378,000 과 정상 PT — 면역혈소판감소증(A)이 아니다. 자반은 만져지고(혈관염) 분포가 아래쪽이며, 혈압이 정상이고 부종 · 적혈구 원주가 없어 급성 사슬알균감염후 사구체신염(D)의 주 그림과 다르다.",
+   "steps": 3,
+   "chain": [
+    "엉덩이 · 정강이에 눌러도 안 사라지는 만져지는 자반, 몸통은 비어 있음 → 소혈관 혈관염 분포",
+    "혈소판 378,000 · PT 정상 → 혈소판 · 응고 문제가 아니다",
+    "관절 부종 · 복통 + 혈뇨 · 단백뇨 → 피부 · 관절 · 장 · 신장을 함께 치는 IgA 혈관염"
+   ],
+   "key": [
+    {
+     "item": "There are raised purple papules 2 to 8 mm in diameter over the buttocks, thighs, and shins, with sparing of the trunk",
+     "why": "만져지는 자반과 그 분포 — 혈관염",
+     "also": []
+    },
+    {
+     "item": "Both ankles are mildly swollen and tender with full range of motion",
+     "why": "관절 침범",
+     "also": []
+    },
+    {
+     "item": "2 days of crampy abdominal pain",
+     "why": "장 침범 — 장간막 혈관염",
+     "also": []
+    },
+    {
+     "item": "Urinalysis",
+     "why": "25 RBC/hpf, protein 1+ — 신장 침범",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "Platelet count",
+     "why": "378,000 으로 정상 — 면역혈소판감소증(A) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "Prothrombin time",
+     "why": "정상 — 응고 장애 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "Conjunctivae, lips, and oral mucosa are normal, and there is no lymphadenopathy",
+     "why": "가와사키병(C) 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "the scrotum is normal",
+     "why": "고환 침범 여부 확인 — 있으면 염전과 가려야 한다",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "He had a sore throat and runny nose 2 weeks ago that resolved",
+     "why": "흔한 선행 감염 — 진단을 정하는 소견은 아니다",
+     "also": []
+    }
+   ],
+   "summary": "혈소판이 정상인 만져지는 자반이 엉덩이 · 다리에 치우쳐 있고 관절 부종 · 복통 · 혈뇨 · 단백뇨가 함께 있다. 피부 · 관절 · 장 · 신장을 치는 소아의 IgA 혈관염이다.",
+   "switch": {
+    "choice": "A",
+    "condition": "자반이 만져지지 않는 점출혈 · 멍이고 혈소판이 2만 수준으로 낮으며 관절 · 복부 · 신장 소견이 없으면 면역혈소판감소증(A)이다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "objective": "cn.peds.iga-vasculitis.palpable-purpura-normal-platelets",
+  "distractors": {
+   "A": {
+    "tempting": "감염 2주 뒤 소아에게 자반이 생기는 가장 흔한 원인으로 면역혈소판감소증을 배운다.",
+    "answer_first": "면역혈소판감소증의 자반은 만져지지 않고 혈소판이 크게 낮으며, 관절 부종 · 복통 · 신장 소견을 설명하지 못한다. 이 환자의 혈소판은 정상이다.",
+    "discriminator": "「Platelet count 378,000/mm3」 + 「raised purple papules」.",
+    "when_right": "건강한 아이에게 점출혈 · 멍만 있고 혈소판만 크게 낮을 때.",
+    "split": ""
+   },
+   "D": {
+    "tempting": "감염 뒤 혈뇨 · 단백뇨가 있으니 사슬알균감염후 사구체신염을 떠올린다.",
+    "answer_first": "그 병의 중심은 부종 · 고혈압 · 콜라색 소변이고 피부에 만져지는 자반이나 관절 · 복부 증상은 설명하지 못한다. 이 환자는 혈압이 정상이고 자반이 중심이다.",
+    "discriminator": "만져지는 자반 + 관절 · 복부 침범 + 정상 혈압.",
+    "when_right": "인두염 · 피부 감염 2~3주 뒤 부종 · 고혈압 · 콜라색 소변 + 보체 C3 감소.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "usmle-2026-0337",
+  "exam": "usmle",
+  "step": "Step 2",
+  "subject": "Obstetrics & Gynecology",
+  "subject_file": "Obstetrics & Gynecology",
+  "subtopic": "No Periods for Eight Months After Curettage for Heavy Bleeding Following Delivery, With Normal FSH and Prolactin and No Bleeding After a Hormone Trial",
+  "type": "No Periods for Eight Months After Curettage for Heavy Bleeding Following Delivery, With Normal FSH and Prolactin and No Bleeding After a Hormone Trial",
+  "difficulty": 4,
+  "created": "2026-12-08",
+  "vignette": "A 32-year-old woman, gravida 2 para 2, comes to the physician because she has not had a menstrual period for 8 months. Fourteen months ago she had a vaginal delivery complicated by heavy bleeding from retained placental tissue, which was treated with two uterine curettage procedures. She breastfed for 4 months without difficulty and stopped 9 months ago; she had one light period 1 month after stopping and none since. She has monthly breast tenderness and mild lower abdominal cramping without bleeding. She has no hot flashes, vaginal dryness, headaches, visual changes, galactorrhea, hirsutism, or weight change, and she is not using hormonal contraception. Her vital signs are shown. Body mass index is 23 kg/m2. Breast and pelvic examinations show a normal vagina and cervix, a normal-sized mobile uterus, and no adnexal masses. Laboratory results are shown. She is given 10 days of oral medroxyprogesterone with no withdrawal bleeding, and a subsequent 35-day course of oral estrogen followed by progestin also produces no bleeding.",
+  "question": "Which of the following is the most likely cause of her amenorrhea?",
+  "options": [
+   "Primary ovarian insufficiency",
+   "Functional hypothalamic amenorrhea",
+   "Lactotroph adenoma of the pituitary",
+   "Intrauterine adhesions",
+   "Postpartum pituitary necrosis"
+  ],
+  "answer": 4,
+  "explanationText": "- 정답근거: 3단계. ① 잔류 태반으로 두 번의 소파술 뒤 월경이 끊겼다 → 자궁내막 손상 가능성. ② FSH · LH · 에스트라디올 · 프롤락틴 · TSH 정상, 저에스트로겐 증상 없음, 주기적 유방 통증 · 경련은 유지 → 난소 · 뇌하수체 · 시상하부 원인이 아니다. ③ 에스트로겐 · 프로게스틴 투여에도 출혈이 없다 → 반응할 자궁내막 · 빠져나올 길이 없는 자궁내 유착. 진단은 자궁초음파조영 · 자궁경이다.\n- 오답감별:\n  - (A) 난소 기능 저하 — FSH 상승 · 에스트라디올 저하가 있어야 한다. 둘 다 정상이다.\n  - (B) 기능성 시상하부 무월경 — 저체중 · 과한 운동 · 스트레스와 낮은 LH · 에스트라디올이 따른다. 체질량지수 23 이고 호르몬이 정상이다.\n  - (C) 프롤락틴 분비 종양 — 프롤락틴 상승 · 유즙 분비 · 시야 변화가 흔하다. 프롤락틴이 정상이다.\n  - (E) 분만 후 뇌하수체 경색 — 수유 실패와 여러 호르몬 결핍이 핵심이다. 4개월 수유에 문제가 없었다.\n- 임상핵심: 이차 무월경은 위에서 아래로: 임신 → 프롤락틴 · TSH → FSH · 에스트라디올 → 호르몬 투여 뒤 출혈 여부. 호르몬이 정상인데 출혈이 없으면 자궁 · 유출로를 본다.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 405장 Menstrual Disorders and Pelvic Pain; Harrison's Principles of Internal Medicine, 22e. 391장 Hypopituitarism",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "3단계. ① 잔류 태반으로 두 번의 소파술 뒤 월경이 끊겼다 → 자궁내막 손상 가능성. ② FSH · LH · 에스트라디올 · 프롤락틴 · TSH 정상, 저에스트로겐 증상 없음, 주기적 유방 통증 · 경련은 유지 → 난소 · 뇌하수체 · 시상하부 원인이 아니다. ③ 에스트로겐 · 프로게스틴 투여에도 출혈이 없다 → 반응할 자궁내막 · 빠져나올 길이 없는 자궁내 유착. 진단은 자궁초음파조영 · 자궁경이다."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) 난소 기능 저하 — FSH 상승 · 에스트라디올 저하가 있어야 한다. 둘 다 정상이다.\n(B) 기능성 시상하부 무월경 — 저체중 · 과한 운동 · 스트레스와 낮은 LH · 에스트라디올이 따른다. 체질량지수 23 이고 호르몬이 정상이다.\n(C) 프롤락틴 분비 종양 — 프롤락틴 상승 · 유즙 분비 · 시야 변화가 흔하다. 프롤락틴이 정상이다.\n(E) 분만 후 뇌하수체 경색 — 수유 실패와 여러 호르몬 결핍이 핵심이다. 4개월 수유에 문제가 없었다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "이차 무월경은 위에서 아래로: 임신 → 프롤락틴 · TSH → FSH · 에스트라디올 → 호르몬 투여 뒤 출혈 여부. 호르몬이 정상인데 출혈이 없으면 자궁 · 유출로를 본다."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 405장 Menstrual Disorders and Pelvic Pain; Harrison's Principles of Internal Medicine, 22e. 391장 Hypopituitarism"
+   }
+  ],
+  "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 405장 Menstrual Disorders and Pelvic Pain; Harrison's Principles of Internal Medicine, 22e. 391장 Hypopituitarism)",
+  "vitals": [
+   {
+    "name": "Temperature",
+    "value": "36.6 °C (97.9 °F)"
+   },
+   {
+    "name": "Pulse",
+    "value": "72 /min"
+   },
+   {
+    "name": "Respirations",
+    "value": "14 /min"
+   },
+   {
+    "name": "Blood pressure",
+    "value": "114/72 mm Hg"
+   }
+  ],
+  "labs": [
+   {
+    "name": "Follicle-stimulating hormone",
+    "value": "5.8 mIU/mL",
+    "ref": "4–13 mIU/mL (follicular)"
+   },
+   {
+    "name": "Luteinizing hormone",
+    "value": "4.9 mIU/mL",
+    "ref": "1–18 mIU/mL"
+   },
+   {
+    "name": "Estradiol",
+    "value": "68 pg/mL",
+    "ref": "25–75 pg/mL (follicular)"
+   },
+   {
+    "name": "Prolactin",
+    "value": "14 ng/mL",
+    "ref": "<25 ng/mL"
+   },
+   {
+    "name": "Thyroid-stimulating hormone",
+    "value": "1.8 μU/mL",
+    "ref": "0.5–5.0 μU/mL"
+   },
+   {
+    "name": "β-Human chorionic gonadotropin, serum",
+    "value": "<2 mIU/mL",
+    "ref": "<5 mIU/mL"
+   }
+  ],
+  "appendix": {
+   "참고문헌": [
+    "Harrison's Principles of Internal Medicine, 22e. 405장 Menstrual Disorders and Pelvic Pain",
+    "Harrison's Principles of Internal Medicine, 22e. 391장 Hypopituitarism"
+   ]
+  },
+  "design": {
+   "target": "진단",
+   "decision": "호르몬이 정상인 이차 무월경에서 에스트로겐 · 프로게스틴을 주어도 출혈이 없으면 난소 · 뇌하수체가 아니라 자궁내막 · 유출로의 문제다.",
+   "rival": [
+    "A",
+    "E"
+   ],
+   "discriminator": "FSH 5.8 · 에스트라디올 68 로 정상이고 안면홍조 · 건조감이 없다 — 난소 기능 저하(A)가 아니다. 모유 수유가 문제없었고 프롤락틴 · TSH 가 정상이다 — 분만 후 뇌하수체 경색(E)이 아니다.",
+   "steps": 3,
+   "chain": [
+    "잔류 태반으로 두 번의 자궁 소파술 뒤 월경이 끊김 → 자궁내막 손상 가능성",
+    "FSH · LH · 에스트라디올 · 프롤락틴 · TSH 정상 + 안면홍조 · 건조감 없음 → 난소 · 뇌하수체 · 시상하부 원인 가능성 낮음",
+    "에스트로겐 · 프로게스틴을 준 뒤에도 출혈 없음 → 반응할 자궁내막 · 빠져나올 길이 없다 → 자궁내 유착"
+   ],
+   "key": [
+    {
+     "item": "which was treated with two uterine curettage procedures",
+     "why": "자궁내막 기저층 손상 — 유착의 원인",
+     "also": []
+    },
+    {
+     "item": "a subsequent 35-day course of oral estrogen followed by progestin also produces no bleeding",
+     "why": "자궁내막 · 유출로 문제를 가리키는 결정적 소견",
+     "also": []
+    },
+    {
+     "item": "She has monthly breast tenderness and mild lower abdominal cramping without bleeding",
+     "why": "배란 주기는 돌고 있다 — 막힌 쪽이 아래다",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "Follicle-stimulating hormone",
+     "why": "5.8 mIU/mL 정상 — 난소 기능 저하(A) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "Prolactin",
+     "why": "정상 — 프롤락틴 분비 종양(C) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "She breastfed for 4 months without difficulty",
+     "why": "분만 후 뇌하수체 경색(E) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "She has no hot flashes, vaginal dryness, headaches, visual changes, galactorrhea, hirsutism, or weight change",
+     "why": "저에스트로겐 · 뇌하수체 종양 · 안드로겐 과다 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "β-Human chorionic gonadotropin, serum",
+     "why": "임신 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "Body mass index is 23 kg/m2",
+     "why": "기능성 시상하부 무월경(B) 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [],
+   "summary": "두 번의 산후 소파술 뒤 무월경이 왔고, 생식 호르몬이 모두 정상이며 주기적 증상은 남아 있는데 에스트로겐 · 프로게스틴을 주어도 출혈이 없다. 반응할 자궁내막이 없는 자궁내 유착이다.",
+   "switch": {
+    "choice": "A",
+    "condition": "FSH 가 두 번 이상 25 mIU/mL 를 넘고 에스트라디올이 낮으며 안면홍조 · 건조감이 있으면 난소 기능 저하(A)다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "objective": "cn.obgyn.secondary-amenorrhea.outflow-tract-vs-ovarian-failure",
+  "distractors": {
+   "A": {
+    "tempting": "32세의 이차 무월경에서 조기 난소 기능 저하를 떠올린다.",
+    "answer_first": "난소 기능 저하는 FSH 가 높고 에스트라디올이 낮으며 안면홍조 · 질 건조감이 따른다. 이 환자는 FSH · 에스트라디올이 정상이고 저에스트로겐 증상이 없다.",
+    "discriminator": "「Follicle-stimulating hormone 5.8 mIU/mL」 + 저에스트로겐 증상 없음.",
+    "when_right": "40세 이전에 FSH 상승 · 에스트라디올 저하 · 안면홍조가 있을 때.",
+    "split": ""
+   },
+   "E": {
+    "tempting": "분만 후 출혈이 많았다는 병력이 뇌하수체 경색을 떠올리게 한다.",
+    "answer_first": "분만 후 뇌하수체 경색은 수유 실패와 여러 축의 결핍(프롤락틴 · TSH · 코르티솔 저하)으로 나타난다. 이 환자는 4개월 수유에 문제가 없었고 프롤락틴 · TSH 가 정상이다.",
+    "discriminator": "「breastfed for 4 months without difficulty」 + 정상 프롤락틴 · TSH.",
+    "when_right": "산후 출혈 뒤 수유 실패 · 피로 · 저혈압 · 저나트륨혈증과 여러 호르몬 결핍이 있을 때.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
+ },
+ {
+  "id": "usmle-2026-0338",
+  "exam": "usmle",
+  "step": "Step 2",
+  "subject": "Psychiatry",
+  "subject_file": "Psychiatry",
+  "subtopic": "Nineteen Days of Nightmares, Jumpiness and Avoiding the Highway After a Crash in Which Her Passenger Died, in a 29-Year-Old Who Has Missed Work",
+  "type": "Nineteen Days of Nightmares, Jumpiness and Avoiding the Highway After a Crash in Which Her Passenger Died, in a 29-Year-Old Who Has Missed Work",
+  "difficulty": 3,
+  "created": "2026-12-08",
+  "vignette": "A 29-year-old woman comes to the physician because she cannot sleep. Nineteen days ago she was driving when another car struck hers; her close friend in the passenger seat died at the scene. Since then she has had nightly nightmares about the crash and sudden vivid images of the impact during the day, and she becomes sweaty and tremulous when she hears screeching tires. She has stopped driving on the highway, avoids talking about her friend, and has twice called in sick to her job as a teacher. She startles when a door closes, scans the road constantly when a relative drives her, and says that for the first week everything felt unreal, as if she were watching herself from outside. She denies feeling worthless or hopeless, has not had thoughts of self-harm, and has not had panic attacks out of the blue. She drinks one glass of wine weekly and uses no drugs. She has no psychiatric history. Her vital signs are shown. Physical and neurologic examinations show no abnormalities. Laboratory results are shown.",
+  "question": "Which of the following is the most likely diagnosis?",
+  "options": [
+   "Post-traumatic stress disorder",
+   "Adjustment disorder with anxiety",
+   "Acute stress disorder",
+   "Major depressive disorder",
+   "Panic disorder"
+  ],
+  "answer": 3,
+  "explanationText": "- 정답근거: 3단계. ① 친구가 사망한 사고를 직접 겪음 → 외상 노출. ② 악몽 · 침습적 영상 · 회피 · 놀람 · 과각성 · 비현실감 + 결근 → 외상 관련 증상 묶음과 기능 저하. ③ 증상이 19일째(3일~1개월) → 급성 스트레스 장애. 1개월을 넘기면 외상후 스트레스 장애가 된다.\n- 오답감별:\n  - (A) 외상후 스트레스 장애 — 증상이 1개월 넘게 이어져야 한다. 19일째다.\n  - (B) 적응장애 — 다른 진단 기준을 채우지 못할 때 쓰는 진단이다. 여기서는 기준을 채운다.\n  - (D) 주요우울장애 — 지속적 우울 기분 · 무가치감 · 흥미 상실이 중심이다. 부인하고 있다.\n  - (E) 공황장애 — 예기치 못한 공황 발작이 반복돼야 한다. 증상은 사고를 떠올리는 자극에 붙어 있다.\n- 임상핵심: 외상 뒤 증상의 시계: 3일 미만 = 급성 스트레스 반응 · 3일~1개월 = 급성 스트레스 장애 · 1개월 초과 = 외상후 스트레스 장애. 치료는 외상 중심 인지행동치료가 먼저다.\n- 출처: Harrison's Principles of Internal Medicine, 22e. 463장 Psychiatric Disorders; American Psychiatric Association. Diagnostic and Statistical Manual of Mental Disorders, 5th ed, Text Revision (DSM-5-TR). 2022.",
+  "explanationItems": [
+   {
+    "k": "정답근거",
+    "v": "3단계. ① 친구가 사망한 사고를 직접 겪음 → 외상 노출. ② 악몽 · 침습적 영상 · 회피 · 놀람 · 과각성 · 비현실감 + 결근 → 외상 관련 증상 묶음과 기능 저하. ③ 증상이 19일째(3일~1개월) → 급성 스트레스 장애. 1개월을 넘기면 외상후 스트레스 장애가 된다."
+   },
+   {
+    "k": "오답감별",
+    "v": "(A) 외상후 스트레스 장애 — 증상이 1개월 넘게 이어져야 한다. 19일째다.\n(B) 적응장애 — 다른 진단 기준을 채우지 못할 때 쓰는 진단이다. 여기서는 기준을 채운다.\n(D) 주요우울장애 — 지속적 우울 기분 · 무가치감 · 흥미 상실이 중심이다. 부인하고 있다.\n(E) 공황장애 — 예기치 못한 공황 발작이 반복돼야 한다. 증상은 사고를 떠올리는 자극에 붙어 있다."
+   },
+   {
+    "k": "임상핵심",
+    "v": "외상 뒤 증상의 시계: 3일 미만 = 급성 스트레스 반응 · 3일~1개월 = 급성 스트레스 장애 · 1개월 초과 = 외상후 스트레스 장애. 치료는 외상 중심 인지행동치료가 먼저다."
+   },
+   {
+    "k": "출처",
+    "v": "Harrison's Principles of Internal Medicine, 22e. 463장 Psychiatric Disorders; American Psychiatric Association. Diagnostic and Statistical Manual of Mental Disorders, 5th ed, Text Revision (DSM-5-TR). 2022."
+   }
+  ],
+  "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 463장 Psychiatric Disorders; American Psychiatric Association. Diagnostic and Statistical Manual of Mental Disorders, 5th ed, Text Revision (DSM-5-TR). 2022.)",
+  "vitals": [
+   {
+    "name": "Temperature",
+    "value": "36.8 °C (98.2 °F)"
+   },
+   {
+    "name": "Pulse",
+    "value": "88 /min"
+   },
+   {
+    "name": "Respirations",
+    "value": "16 /min"
+   },
+   {
+    "name": "Blood pressure",
+    "value": "122/76 mm Hg"
+   }
+  ],
+  "labs": [
+   {
+    "name": "Thyroid-stimulating hormone",
+    "value": "1.6 μU/mL",
+    "ref": "0.5–5.0 μU/mL"
+   },
+   {
+    "name": "Hemoglobin",
+    "value": "13.1 g/dL",
+    "ref": "12.0–16.0 g/dL"
+   },
+   {
+    "name": "Urine toxicology screen",
+    "value": "negative",
+    "ref": "negative"
+   }
+  ],
+  "appendix": {
+   "참고문헌": [
+    "Harrison's Principles of Internal Medicine, 22e. 463장 Psychiatric Disorders",
+    "American Psychiatric Association. Diagnostic and Statistical Manual of Mental Disorders, 5th ed, Text Revision (DSM-5-TR). 2022."
+   ]
+  },
+  "design": {
+   "target": "진단",
+   "decision": "외상 노출 뒤 침습 · 회피 · 각성 · 해리 증상이 3일~1개월 사이에 있으면 급성 스트레스 장애이고, 1개월을 넘기면 외상후 스트레스 장애다.",
+   "rival": [
+    "A",
+    "B"
+   ],
+   "discriminator": "증상이 19일째다 — 1개월을 넘지 않았으므로 외상후 스트레스 장애(A)의 기간 기준을 못 채운다. 증상이 침습 · 회피 · 각성의 전형적 묶음이고 생명을 위협한 사건이라 적응장애(B)의 「기준에 맞지 않는 스트레스 반응」이 아니다.",
+   "steps": 3,
+   "chain": [
+    "친구가 사망한 교통사고를 직접 겪음 → 외상 사건 노출 기준 충족",
+    "악몽 · 침습적 영상 · 회피 · 놀람 반응 · 과각성 · 비현실감 → 외상 관련 증상 묶음이고 직업 기능에 지장",
+    "증상이 19일째(3일~1개월) → 급성 스트레스 장애"
+   ],
+   "key": [
+    {
+     "item": "Nineteen days ago she was driving when another car struck hers",
+     "why": "기간 — 3일 이상 1개월 미만",
+     "also": []
+    },
+    {
+     "item": "her close friend in the passenger seat died at the scene",
+     "why": "외상 사건 노출 기준",
+     "also": []
+    },
+    {
+     "item": "nightly nightmares about the crash and sudden vivid images of the impact during the day",
+     "why": "침습 증상",
+     "also": []
+    },
+    {
+     "item": "She has stopped driving on the highway, avoids talking about her friend",
+     "why": "회피 증상",
+     "also": []
+    },
+    {
+     "item": "She startles when a door closes, scans the road constantly",
+     "why": "각성 · 경계 증상",
+     "also": []
+    },
+    {
+     "item": "for the first week everything felt unreal, as if she were watching herself from outside",
+     "why": "해리 증상",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "She denies feeling worthless or hopeless, has not had thoughts of self-harm",
+     "why": "주요우울장애(D) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "has not had panic attacks out of the blue",
+     "why": "공황장애(E) 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "Urine toxicology screen",
+     "why": "음성 — 물질에 의한 증상 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "has twice called in sick to her job as a teacher",
+     "why": "기능 저하 — 진단과 치료 필요성의 근거",
+     "also": []
+    }
+   ],
+   "background": [],
+   "summary": "친구가 사망한 교통사고 19일 뒤 침습적 기억 · 악몽 · 회피 · 과각성 · 해리 증상이 이어지고 직업 기능이 떨어졌다. 외상 뒤 3일~1개월 사이의 증상이므로 급성 스트레스 장애다.",
+   "switch": {
+    "choice": "A",
+    "condition": "같은 증상이 외상 1개월을 넘겨 이어지면 외상후 스트레스 장애(A)로 진단이 바뀐다."
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "objective": "cn.psy.acute-stress-disorder.duration-vs-ptsd",
+  "distractors": {
+   "A": {
+    "tempting": "증상 묶음이 외상후 스트레스 장애와 똑같다.",
+    "answer_first": "두 진단을 가르는 것은 기간이다. 외상후 스트레스 장애는 증상이 1개월 넘게 이어져야 한다. 이 환자는 19일째다.",
+    "discriminator": "「Nineteen days ago」.",
+    "when_right": "같은 증상이 외상 후 1개월을 넘겨 지속될 때.",
+    "split": ""
+   },
+   "B": {
+    "tempting": "사별 · 사고 뒤의 괴로움과 결근을 적응장애로 묶고 싶어진다.",
+    "answer_first": "적응장애는 다른 진단의 기준을 채우지 못하는 스트레스 반응에 쓴다. 이 환자는 생명을 위협한 사건과 침습 · 회피 · 각성 · 해리 증상으로 급성 스트레스 장애 기준을 채운다.",
+    "discriminator": "침습적 영상 · 악몽 · 회피 · 과각성 · 비현실감이 모두 있다.",
+    "when_right": "스트레스 사건 뒤 과한 괴로움이 있으나 외상 기준 · 증상 묶음을 채우지 못할 때.",
+    "split": ""
+   }
+  },
+  "figureSvg": ""
  }
 ];
