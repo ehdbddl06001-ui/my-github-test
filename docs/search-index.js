@@ -5,13 +5,13 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4654,
+  "total": 4663,
   "byType": {
    "usmle": 324,
    "paper": 1029,
    "kmle": 2080,
+   "imaging": 933,
    "concept": 280,
-   "imaging": 924,
    "ailab": 14,
    "basic": 3
   },
@@ -21,7 +21,7 @@ window.MEDKOS_INDEX = {
    "Infectious Disease": 264,
    "Pediatrics": 255,
    "Obstetrics & Gynecology": 186,
-   "순환기": 166,
+   "순환기": 169,
    "Psychiatry": 162,
    "Pathology": 160,
    "Neurology": 158,
@@ -37,16 +37,16 @@ window.MEDKOS_INDEX = {
    "Ophthalmology": 133,
    "Hematology": 131,
    "Laboratory Medicine": 108,
-   "산부인과": 107,
-   "호흡기": 58,
+   "산부인과": 108,
+   "호흡기": 59,
    "소화기": 55,
-   "소아과": 47,
+   "소아과": 48,
    "Physiology": 45,
-   "감염": 42,
+   "감염": 43,
+   "신장·비뇨기": 41,
    "혈액·종양": 41,
    "내분비": 40,
    "신경": 40,
-   "신장·비뇨기": 40,
    "응급·중환자": 40,
    "외과": 36,
    "병리·조직학": 35,
@@ -61,7 +61,7 @@ window.MEDKOS_INDEX = {
    "약리": 21,
    "정신과": 20,
    "안과": 19,
-   "이비인후과": 17,
+   "이비인후과": 18,
    "영상의학": 13,
    "Emergency Medicine": 10,
    "Preventive Medicine": 10,
@@ -83,7 +83,7 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3310,
+   "high": 3319,
    "medium": 1340,
    "low": 4
   },
@@ -644,6 +644,177 @@ window.MEDKOS_INDEX = {
    "path": "content/kmle/2026/kmle-2026-2102.md",
    "snippet": "54세 여자가 갑자기 숨이 차고 잠시 정신을 잃어 응급실에 왔다. 3주 전 계단에서 넘어져 왼쪽 발목이 부러져 수술 없이 반깁스를 하고 지냈으며, 집에서 거의 누워 지냈다. 1시간 전 화장실에서 일어서다 숨이 차며 쓰러졌고 곧 깨어났다. 가슴 통증은 약하고 기침·객혈은 없다. 고혈압·당뇨병은 없고, 출혈·뇌졸중·최근 수술 병력은 없으며 복용하는 약은 없다. 생리식염수 1 L 를 빠르게 주었으나 혈압이 오르지 않는다. 의식은 명",
    "text": "Pulmonology Fainting and Breathlessness with a Low Blood Pressure That Does Not Rise after Fluids Three Weeks into a Leg Cast in a Woman in Her Mid-fifties pulmonary-embolism thrombolysis shock KMLE 2026 / Claude 54세 여자가 갑자기 숨이 차고 잠시 정신을 잃어 응급실에 왔다. 3주 전 계단에서 넘어져 왼쪽 발목이 부러져 수술 없이 반깁스를 하고 지냈으며, 집에서 거의 누워 지냈다. 1시간 전 화장실에서 일어서다 숨이 차며 쓰러졌고 곧 깨어났다. 가슴 통증은 약하고 기침·객혈은 없다. 고혈압·당뇨병은 없고, 출혈·뇌졸중·최근 수술 병력은 없으며 복용하는 약은 없다. 생리식염수 1 L 를 빠르게 주었으나 혈압이 오르지 않는다. 의식은 명료하고 목정맥이 확장되어 있으며 폐는 깨끗하다. 왼쪽 종아리가 오른쪽보다 굵다. 산소 마스크 10 L/분에서 산소포화도는 89 % 다. 심전도는 그림과 같다. 침상 심장초음파에서 우심실이 커지고 심실사이막이 좌심실 쪽으로 밀려 있다. 흉부 CT 혈관조영에서 양쪽 주폐동맥에 걸친 색전이 보인다. 헤파린 정맥 볼루스를 투여하였다. 다음 처치로 가장 적절한 것은? A. 하대정맥 필터 삽입 B. 알테플라제 정맥 투여 C. 리바록사반 경구 투여 D. 저분자량 헤파린 피하 주사 E. 수술적 색전제거술 양쪽 주폐동맥 색전과 우심실 확장이 있고 수액에도 수축기 혈압이 90 mmHg 미만이라 고위험(대량) 폐색전증이다. 출혈·뇌졸중·최근 수술 같은 금기가 없으므로 헤파린에 이어 전신 혈전용해(알테플라제)를 한다."
+  },
+  {
+   "id": "imaging-2026-0934",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "ECG reading — skipped beats in an older woman",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202418Z_일일심전도_2026-12-08_3units_3q_d9707b1f",
+   "confidence": "high",
+   "date": "2026-12-07",
+   "path": "content/imaging/2026/imaging-2026-0934.md",
+   "snippet": "A 65 year old woman comes to the physician because of an occasional sensation that her heart skips a beat over the past month, worse after coffee. She has had no chest pain, dyspnea, or syncope. She has hypertension treated with hydrochloro",
+   "text": "순환기 ECG reading — skipped beats in an older woman opendata usmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202418Z_일일심전도_2026-12-08_3units_3q_d9707b1f A 65 year old woman comes to the physician because of an occasional sensation that her heart skips a beat over the past month, worse after coffee. She has had no chest pain, dyspnea, or syncope. She has hypertension treated with hydrochlorothiazide. Pulse is 74/min and irregular at times, and blood pressure is 138/82 mm Hg. Cardiac examination shows no murmurs. Serum potassium is 3.8 mEq/L and magnesium is 2.0 mg/dL. Echocardiography 6 months ago showed normal ventricular size and function. A 12 lead ECG is shown. Which of the following is the most likely diagnosis? A. Intermittent left bundle branch block B. Nonsustained ventricular tachycardia C. Premature ventricular complexes D. Premature atrial complexes with aberrant conduction E. Mobitz type II atrioventricular block"
+  },
+  {
+   "id": "imaging-2026-0933",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 처치 — 입원 중 새 약을 시작한 여성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202418Z_일일심전도_2026-12-08_3units_3q_d9707b1f",
+   "confidence": "high",
+   "date": "2026-12-07",
+   "path": "content/imaging/2026/imaging-2026-0933.md",
+   "snippet": "59세 여자가 지역사회획득 폐렴으로 입원해 3일째 레보플록사신을 맞고 있다. 어제부터 구역이 심해 온단세트론 정맥 주사를 하루 세 번 받았다. 오늘 아침 잠깐 어지러웠다고 하나 실신은 없었고 지금은 증상이 없다. 혈압 122/76 mmHg, 맥박 94회/분이고 규칙적이다. 체온 37.2 ℃, 산소포화도 96 % 이다. 혈청 칼륨 3.3 mEq/L, 마그네슘 1.6 mg/dL, 칼슘 9.0 mg/dL, 크레아티닌 0.8 mg/d",
+   "text": "순환기 심전도 처치 — 입원 중 새 약을 시작한 여성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202418Z_일일심전도_2026-12-08_3units_3q_d9707b1f 59세 여자가 지역사회획득 폐렴으로 입원해 3일째 레보플록사신을 맞고 있다. 어제부터 구역이 심해 온단세트론 정맥 주사를 하루 세 번 받았다. 오늘 아침 잠깐 어지러웠다고 하나 실신은 없었고 지금은 증상이 없다. 혈압 122/76 mmHg, 맥박 94회/분이고 규칙적이다. 체온 37.2 ℃, 산소포화도 96 % 이다. 혈청 칼륨 3.3 mEq/L, 마그네슘 1.6 mg/dL, 칼슘 9.0 mg/dL, 크레아티닌 0.8 mg/dL 이다. 입원 때 심전도의 QTc 는 440 ms 였다. 오늘 12유도 심전도는 그림과 같다. 가장 적절한 처치는? A. 원인 약물 중단과 칼륨·마그네슘 보충 B. 아미오다론 정맥 투여 C. 동기화 심율동전환 D. 경정맥 심박조율기 삽입 E. 현재 약물 유지하고 경과 관찰"
+  },
+  {
+   "id": "imaging-2026-0932",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 판독 — 두근거림으로 온 중년 남성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202418Z_일일심전도_2026-12-08_3units_3q_d9707b1f",
+   "confidence": "high",
+   "date": "2026-12-07",
+   "path": "content/imaging/2026/imaging-2026-0932.md",
+   "snippet": "61세 남자가 이틀 전부터 가슴이 불규칙하게 두근거린다고 왔다. 계단을 오를 때 조금 숨이 차지만 흉통이나 실신은 없다. 고혈압으로 암로디핀을 먹고 있고, 술은 주말마다 소주 두 병을 마신다. 혈압 134/84 mmHg, 맥박 104회/분이고 불규칙하다. 호흡 18회/분, 산소포화도 97 % 이다. 폐 소리는 깨끗하고 다리 부종은 없다. 혈청 칼륨 4.1 mEq/L, 갑상샘자극호르몬 1.8 mIU/L 이다. 12유도 심전도는 ",
+   "text": "순환기 심전도 판독 — 두근거림으로 온 중년 남성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202418Z_일일심전도_2026-12-08_3units_3q_d9707b1f 61세 남자가 이틀 전부터 가슴이 불규칙하게 두근거린다고 왔다. 계단을 오를 때 조금 숨이 차지만 흉통이나 실신은 없다. 고혈압으로 암로디핀을 먹고 있고, 술은 주말마다 소주 두 병을 마신다. 혈압 134/84 mmHg, 맥박 104회/분이고 불규칙하다. 호흡 18회/분, 산소포화도 97 % 이다. 폐 소리는 깨끗하고 다리 부종은 없다. 혈청 칼륨 4.1 mEq/L, 갑상샘자극호르몬 1.8 mIU/L 이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 발작성 상심실빈맥 B. 빠른 심실 반응의 심방세동 C. 심방조동(2:1 전도) D. 다소성 심방빈맥 E. 동빈맥과 잦은 심방기외수축"
+  },
+  {
+   "id": "imaging-2026-0931",
+   "type": "imaging",
+   "unit": "",
+   "topic": "호흡기",
+   "subtopic": "Pulmonology — incidental lung nodule on trauma CT",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ct",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202156Z_일일영상_2026-12-08_6units_6q_f52dff75",
+   "confidence": "high",
+   "date": "2026-12-07",
+   "path": "content/imaging/2026/imaging-2026-0931.md",
+   "snippet": "A 56 year old woman is brought to the emergency department after falling from a ladder onto her right side. She has right sided chest pain but no dyspnea. She has never smoked and has no history of cancer. Pulse is 88/min, respirations are ",
+   "text": "호흡기 Pulmonology — incidental lung nodule on trauma CT opendata usmle_style ct image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202156Z_일일영상_2026-12-08_6units_6q_f52dff75 A 56 year old woman is brought to the emergency department after falling from a ladder onto her right side. She has right sided chest pain but no dyspnea. She has never smoked and has no history of cancer. Pulse is 88/min, respirations are 16/min, blood pressure is 128/80 mm Hg, and oxygen saturation is 98% on room air. Chest CT shows no rib fracture, pneumothorax, or hemothorax. One axial image is shown; the finding is solitary and measures 18 mm, and no previous chest imaging is available. She is discharged with analgesics. Which of the following is the most appropriate next step regarding the lung finding? A. CT guided needle biopsy now B. Surgical wedge resection now C. No further imaging D. Repeat chest CT in 6 to 12 months E. PET CT now"
+  },
+  {
+   "id": "imaging-2026-0930",
+   "type": "imaging",
+   "unit": "",
+   "topic": "이비인후과",
+   "subtopic": "ENT — recurrent painless ear discharge",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "otoscopy",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202156Z_일일영상_2026-12-08_6units_6q_f52dff75",
+   "confidence": "high",
+   "date": "2026-12-07",
+   "path": "content/imaging/2026/imaging-2026-0930.md",
+   "snippet": "A 38 year old woman comes to the physician because of intermittent painless discharge from her right ear for 3 years, usually after colds or swimming, and gradually decreased hearing in that ear. She had repeated ear infections as a child. ",
+   "text": "이비인후과 ENT — recurrent painless ear discharge opendata usmle_style otoscopy image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202156Z_일일영상_2026-12-08_6units_6q_f52dff75 A 38 year old woman comes to the physician because of intermittent painless discharge from her right ear for 3 years, usually after colds or swimming, and gradually decreased hearing in that ear. She had repeated ear infections as a child. The discharge stopped 2 weeks ago. She has no fever, vertigo, or facial weakness. Temperature is 36.8°C. The external ear canal is dry and not tender. A tuning fork placed on the forehead is heard louder in the right ear. An otoscopic photograph of the right tympanic membrane is shown. Which of the following is the most likely diagnosis? A. Chronic otitis media with central perforation B. Cholesteatoma C. Acute otitis media D. Otitis media with effusion E. Acute otitis externa"
+  },
+  {
+   "id": "imaging-2026-0929",
+   "type": "imaging",
+   "unit": "",
+   "topic": "소아과",
+   "subtopic": "Neonatology — monitor alarms in a preterm infant",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "nicu_monitor",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202156Z_일일영상_2026-12-08_6units_6q_f52dff75",
+   "confidence": "high",
+   "date": "2026-12-07",
+   "path": "content/imaging/2026/imaging-2026-0929.md",
+   "snippet": "A male infant born at 29 weeks' gestation is in the neonatal intensive care unit at a postmenstrual age of 32 weeks. He weighs 2.1 kg, breathes room air without support, and is fed by nasogastric tube. Over the past 2 days, the monitor has ",
+   "text": "소아과 Neonatology — monitor alarms in a preterm infant opendata usmle_style nicu_monitor image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202156Z_일일영상_2026-12-08_6units_6q_f52dff75 A male infant born at 29 weeks' gestation is in the neonatal intensive care unit at a postmenstrual age of 32 weeks. He weighs 2.1 kg, breathes room air without support, and is fed by nasogastric tube. Over the past 2 days, the monitor has alarmed 8 to 10 times daily; nurses note pauses in breathing with pallor, each resolving with gentle stimulation. Temperature is 36.9°C. He is feeding well, and the abdomen is soft and not distended. Hematocrit is 38%, serum glucose is 76 mg/dL, and C reactive protein is normal; blood cultures show no growth. Cranial ultrasonography is normal. A 2 minute monitor recording during an alarm is shown. Which of the following is the most appropriate pharmacotherapy? A. Adenosine receptor antagonist B. Muscarinic receptor antagonist C. β Adrenergic receptor agonist D. GABA A receptor modulator E. Dopamine receptor agonist"
+  },
+  {
+   "id": "imaging-2026-0928",
+   "type": "imaging",
+   "unit": "",
+   "topic": "감염",
+   "subtopic": "Infectious disease — confused traveler with fever",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "blood_smear",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202156Z_일일영상_2026-12-08_6units_6q_f52dff75",
+   "confidence": "high",
+   "date": "2026-12-07",
+   "path": "content/imaging/2026/imaging-2026-0928.md",
+   "snippet": "A 34 year old man is brought to the emergency department because of fever, headache, and myalgias for 4 days and increasing confusion since this morning. He returned from a 3 week business trip to Nigeria 10 days ago. He did not take malari",
+   "text": "감염 Infectious disease — confused traveler with fever opendata usmle_style blood_smear image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202156Z_일일영상_2026-12-08_6units_6q_f52dff75 A 34 year old man is brought to the emergency department because of fever, headache, and myalgias for 4 days and increasing confusion since this morning. He returned from a 3 week business trip to Nigeria 10 days ago. He did not take malaria prophylaxis. Temperature is 39.8°C, pulse is 118/min, respirations are 24/min, and blood pressure is 104/62 mm Hg. He is oriented only to person. The neck is supple, and there are no focal neurologic deficits. Hemoglobin is 10.1 g/dL, platelet count is 48,000/mm3, and serum glucose is 92 mg/dL. A thin peripheral blood smear is shown. Which of the following best explains this patient's neurologic findings? A. Hypoglycemia caused by parasite glucose consumption B. Infected erythrocytes adhering to cerebral microvascular endothelium C. Relapse of parasites from dormant liver stage hypnozoites D. Immune complex vasculitis of the cerebral arteries E. Direct invasion of brain parenchyma by sporozoites"
+  },
+  {
+   "id": "imaging-2026-0927",
+   "type": "imaging",
+   "unit": "",
+   "topic": "신장·비뇨기",
+   "subtopic": "Nephrology — polyuria in a patient on long-term lithium",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "histology_ihc",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202156Z_일일영상_2026-12-08_6units_6q_f52dff75",
+   "confidence": "high",
+   "date": "2026-12-07",
+   "path": "content/imaging/2026/imaging-2026-0927.md",
+   "snippet": "A 61 year old man comes to the physician because of excessive urination and thirst for 4 months. He passes about 5 L of urine daily and wakes 4 times nightly to void. He has bipolar I disorder that has been stable on lithium for 15 years; h",
+   "text": "신장·비뇨기 Nephrology — polyuria in a patient on long-term lithium opendata usmle_style histology_ihc image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202156Z_일일영상_2026-12-08_6units_6q_f52dff75 A 61 year old man comes to the physician because of excessive urination and thirst for 4 months. He passes about 5 L of urine daily and wakes 4 times nightly to void. He has bipolar I disorder that has been stable on lithium for 15 years; his psychiatrist wishes to continue it. Pulse is 76/min and blood pressure is 128/80 mm Hg. Serum sodium is 146 mEq/L, glucose is 98 mg/dL, calcium is 9.4 mg/dL, and the lithium level is within the therapeutic range. Urine osmolality is 160 mOsm/kg after an overnight water restriction and does not rise after desmopressin. A section of normal kidney cortex immunostained for the water channel whose insertion is impaired in this patient is shown. Which of the following drugs most directly reduces lithium entry into the stained cells? A. Hydrochlorothiazide B. Furosemide C. Acetazolamide D. Empagliflozin E. Amiloride"
+  },
+  {
+   "id": "imaging-2026-0926",
+   "type": "imaging",
+   "unit": "",
+   "topic": "산부인과",
+   "subtopic": "Gynecology — heavy menses and pelvic pressure before hysterectomy",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "mr",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202156Z_일일영상_2026-12-08_6units_6q_f52dff75",
+   "confidence": "high",
+   "date": "2026-12-07",
+   "path": "content/imaging/2026/imaging-2026-0926.md",
+   "snippet": "A 47 year old woman comes to the physician because of heavy menstrual bleeding for 1 year and a feeling of pelvic pressure with urinary frequency for 6 months. Her periods are regular and last 8 days; she changes pads every hour on the heav",
+   "text": "산부인과 Gynecology — heavy menses and pelvic pressure before hysterectomy opendata usmle_style mr image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261207T202156Z_일일영상_2026-12-08_6units_6q_f52dff75 A 47 year old woman comes to the physician because of heavy menstrual bleeding for 1 year and a feeling of pelvic pressure with urinary frequency for 6 months. Her periods are regular and last 8 days; she changes pads every hour on the heaviest days. She has 2 children. Blood pressure is 124/78 mm Hg and pulse is 88/min. The abdomen is soft, and a firm, nontender midline mass is palpable halfway to the umbilicus. Hemoglobin is 9.4 g/dL. Urine pregnancy test is negative. MRI of the pelvis is shown. She undergoes hysterectomy. Microscopic examination of the mass is most likely to show which of the following? A. Malignant endometrial glands invading the myometrium B. Granulosa cells arranged around Call Exner bodies C. Whorled fascicles of uniform spindle smooth muscle cells D. Endometrial glands and stroma scattered within myometrium E. Atypical spindle cells with tumor necrosis and many mitoses"
   },
   {
    "id": "cn.gs.kidney-transplant.rising-creatinine-biopsy",
