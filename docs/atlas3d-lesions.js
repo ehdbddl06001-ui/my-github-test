@@ -3956,6 +3956,22 @@ window.ATLAS3D_LESIONS = {
     },
     {
      "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-0941.png",
+     "modality": "XR_MSK",
+     "title": "류마티스·근골격 — 그네에서 떨어진 어린이의 다리 통증",
+     "findings": "X선에서 경골 골간 아래 1/3 에 비스듬한 골절선이 있고 전위·각형성이 거의 없으며 비골은 온전하다. 성장판이 열린 아이의 단독 경골 골간 골절이다. 피부 상처가 없고(폐쇄성) 맥박·감각·운동이 정상이며 구획이 부드러워 신경혈관 손상이나 구획증후군 소견이 없다. 소아는 골막이 두껍고 재형성 능력이 커서 이런 골절은 무릎 위부터 발까지 고정하는 장하지 석고붕대로 보존 치료한다.",
+     "look": [],
+     "answer": "장하지 석고붕대 고정",
+     "caption": "하퇴 측면 단순 X선, 원본 그대로 크기 조정만 (figshare, CC BY 4.0 — 크롭·보정 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
+     "conceptId": "",
+     "qid": "imaging-2026-0941",
+     "credit": "FracAtlas (figshare, CC BY 4.0)",
+     "license": "Creative Commons Attribution 4.0 International",
+     "url": "https://figshare.com/articles/dataset/The_dataset/22363012",
+     "auto": true
+    },
+    {
+     "kind": "imaging",
      "src": "assets/imaging/imaging-2026-0888.png",
      "modality": "MG",
      "title": "외과계 — 검진 유방촬영의 미세석회",
@@ -3984,22 +4000,6 @@ window.ATLAS3D_LESIONS = {
      "credit": "FracAtlas (figshare, CC BY 4.0)",
      "license": "Creative Commons Attribution 4.0 International",
      "url": "https://figshare.com/articles/dataset/The_dataset/22363012",
-     "auto": true
-    },
-    {
-     "kind": "imaging",
-     "src": "assets/imaging/imaging-2026-0576.png",
-     "modality": "XR_MSK",
-     "title": "류마티스·근골격 — 넘어진 지 2주 지나도 아픈 소아의 손목 측면 X선",
-     "findings": "The lateral radiograph shows an open distal radial physis with an oblique fracture line that runs from the physis into the dorsal metaphysis, isolating a small metaphyseal fragment, and a thin layer of periosteal new bone along the dorsal cortex. Displacement and angulation are minimal. This is a Salter-Harris type II fracture of the distal radius that was missed on the day of injury and is now 2 weeks into healing; the periosteal reaction is callus, not infection. A nondisplaced healing type II fracture is treated with cast immobilization for a further 3 to 4 weeks, and growth disturbance is uncommon.",
-     "look": [],
-     "answer": "Short arm cast immobilization for 3 to 4 weeks",
-     "caption": "Lateral radiograph of the left wrist and distal forearm; side marker as in the original, resized only (GRAZPEDWRI-DX, figshare, CC BY 4.0)",
-     "conceptId": "cn.ortho.salter-harris-ii.healing-callus-cast",
-     "qid": "imaging-2026-0576",
-     "credit": "GRAZPEDWRI-DX (figshare, CC BY 4.0)",
-     "license": "Creative Commons Attribution 4.0 International",
-     "url": "https://figshare.com/articles/dataset/GRAZPEDWRI-DX/14825193",
      "auto": true
     }
    ]
@@ -12526,12 +12526,6 @@ window.ATLAS3D_LESIONS = {
     "scene": "o3d-hand",
     "title": "소아 원위 노뼈 성장판 골절 (Salter-Harris II형 · 치유 가골)",
     "category": "fracture"
-   },
-   {
-    "id": "lesion.rheum.wrist-cppd-ra",
-    "scene": "o3d-hand",
-    "title": "손목 삼각섬유연골(TFCC) 석회화 · 류마티스 관절염 변형",
-    "category": "lesion"
    }
   ],
   "cn.histo.growth-plate.hypertrophic-zone-fracture-plane": [
@@ -13002,6 +12996,14 @@ window.ATLAS3D_LESIONS = {
     "category": "lesion"
    }
   ],
+  "imaging-2026-0941": [
+   {
+    "id": "lesion.rheum.wrist-cppd-ra",
+    "scene": "o3d-hand",
+    "title": "손목 삼각섬유연골(TFCC) 석회화 · 류마티스 관절염 변형",
+    "category": "lesion"
+   }
+  ],
   "imaging-2026-0888": [
    {
     "id": "lesion.rheum.wrist-cppd-ra",
@@ -13013,14 +13015,6 @@ window.ATLAS3D_LESIONS = {
     "id": "lesion.gs.breast-lesions",
     "scene": "hra-breast",
     "title": "유방암 · 섬유샘종 · 관내유두종 · 미세석회 (US · MG · MRI)",
-    "category": "lesion"
-   }
-  ],
-  "imaging-2026-0576": [
-   {
-    "id": "lesion.rheum.wrist-cppd-ra",
-    "scene": "o3d-hand",
-    "title": "손목 삼각섬유연골(TFCC) 석회화 · 류마티스 관절염 변형",
     "category": "lesion"
    }
   ],
