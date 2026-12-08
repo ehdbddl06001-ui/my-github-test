@@ -1,9 +1,8 @@
 {
- "started": "2026-12-07T11:50:30+09:00",
+ "started": "2026-12-08T16:19:57+09:00",
  "built": [
   "외과",
-  "감염내과",
-  "해부·조직·발생",
+  "산부인과",
   "이비인후과"
  ],
  "skipped": [
@@ -14,17 +13,18 @@
   "순환기내과 2권",
   "내분비내과",
   "안과",
-  "산부인과",
   "소아청소년과",
   "정신건강의학과",
   "혈액종양내과",
   "류마티스내과",
   "호흡기내과",
+  "감염내과",
   "소화기내과",
   "신장내과",
   "생리학",
   "신경과",
   "예방의학",
+  "해부·조직·발생",
   "알레르기내과",
   "생화학·유전",
   "면역학",
@@ -38,14 +38,12 @@
  "previews": [],
  "validation": {
   "외과": [],
-  "감염내과": [],
-  "해부·조직·발생": [],
+  "산부인과": [],
   "이비인후과": []
  },
  "notes": {
   "외과": [],
-  "감염내과": [],
-  "해부·조직·발생": [],
+  "산부인과": [],
   "이비인후과": [
    "마지막 쪽 내용이 적다(8%)"
   ]
@@ -534,51 +532,102 @@
  ],
  "renders": {
   "외과": 1,
-  "감염내과": 1,
-  "해부·조직·발생": 1,
+  "산부인과": 1,
   "이비인후과": 1
  },
  "layout_trials": {
   "외과": {
    "mode": "measure",
-   "tried": 31,
+   "tried": 51,
    "renders": 1,
    "diagram_after_section": {
+    "u-cn-gs-coronary-stent-noncardiac-surgery-dapt-timing": 8,
+    "u-cn-gs-coronary-stent-noncardiac-surgery-dapt-timing#shrink": 1.0,
+    "u-cn-gs-coronary-stent-noncardiac-surgery-dapt-timing#pad": 14,
+    "u-cn-gs-coronary-stent-noncardiac-surgery-dapt-timing#col": false,
     "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a": 26,
     "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a#shrink": 1.0,
     "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a#pad": 0,
     "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a#col": false
    }
   },
-  "감염내과": {
+  "산부인과": {
    "mode": "measure",
-   "tried": 170,
+   "tried": 519,
    "renders": 1,
    "diagram_after_section": {
-    "u-cn-pulm-community-acquired-pneumonia-curb65-site-of-care": 13,
-    "u-cn-pulm-community-acquired-pneumonia-curb65-site-of-care#shrink": 1.0,
-    "u-cn-pulm-community-acquired-pneumonia-curb65-site-of-care#pad": 28,
-    "u-cn-pulm-community-acquired-pneumonia-curb65-site-of-care#col": false,
-    "u-cn-derm-ssss-antistaphylococcal-therapy": 15,
-    "u-cn-derm-ssss-antistaphylococcal-therapy#shrink": 1.0,
-    "u-cn-derm-ssss-antistaphylococcal-therapy#pad": 0,
-    "u-cn-derm-ssss-antistaphylococcal-therapy#col": false,
-    "u-cn-id-legionella-pneumonia-urinary-antigen-diagnosis": 18,
-    "u-cn-id-legionella-pneumonia-urinary-antigen-diagnosis#shrink": 1.0,
-    "u-cn-id-legionella-pneumonia-urinary-antigen-diagnosis#pad": 0,
-    "u-cn-id-legionella-pneumonia-urinary-antigen-diagnosis#col": true,
-    "u-cn-id-bacillary-angiomatosis-kaposi-differentiation": 13,
-    "u-cn-id-bacillary-angiomatosis-kaposi-differentiation#shrink": 1.0,
-    "u-cn-id-bacillary-angiomatosis-kaposi-differentiation#pad": 0,
-    "u-cn-id-bacillary-angiomatosis-kaposi-differentiation#col": false,
-    "u-cn-id-syphilis-pregnancy-penicillin-desensitization": 9,
-    "u-cn-id-syphilis-pregnancy-penicillin-desensitization#shrink": 1.0,
-    "u-cn-id-syphilis-pregnancy-penicillin-desensitization#pad": 0,
-    "u-cn-id-syphilis-pregnancy-penicillin-desensitization#col": false,
-    "u-cn-id-cryptococcal-meningitis-csf-antigen": 9,
-    "u-cn-id-cryptococcal-meningitis-csf-antigen#shrink": 0.88,
-    "u-cn-id-cryptococcal-meningitis-csf-antigen#pad": 0,
-    "u-cn-id-cryptococcal-meningitis-csf-antigen#col": false
+    "u-cn-obgyn-menstrual-cycle-ovulation-confirmation": 10,
+    "u-cn-obgyn-menstrual-cycle-ovulation-confirmation#shrink": 1.0,
+    "u-cn-obgyn-menstrual-cycle-ovulation-confirmation#pad": 0,
+    "u-cn-obgyn-menstrual-cycle-ovulation-confirmation#col": true,
+    "u-cn-obgyn-primary-amenorrhea-absent-uterus-karyotype-differentiation": 9,
+    "u-cn-obgyn-primary-amenorrhea-absent-uterus-karyotype-differentiation#shrink": 0.76,
+    "u-cn-obgyn-primary-amenorrhea-absent-uterus-karyotype-differentiation#pad": 0,
+    "u-cn-obgyn-primary-amenorrhea-absent-uterus-karyotype-differentiation#col": false,
+    "u-cn-obgyn-functional-hypothalamic-amenorrhea-hypoestrogenic-risk": 16,
+    "u-cn-obgyn-functional-hypothalamic-amenorrhea-hypoestrogenic-risk#shrink": 1.0,
+    "u-cn-obgyn-functional-hypothalamic-amenorrhea-hypoestrogenic-risk#pad": 42,
+    "u-cn-obgyn-functional-hypothalamic-amenorrhea-hypoestrogenic-risk#col": false,
+    "u-cn-obgyn-hirsutism-evaluation-tumor-vs-pcos": 9,
+    "u-cn-obgyn-hirsutism-evaluation-tumor-vs-pcos#shrink": 0.88,
+    "u-cn-obgyn-hirsutism-evaluation-tumor-vs-pcos#pad": 0,
+    "u-cn-obgyn-hirsutism-evaluation-tumor-vs-pcos#col": false,
+    "u-cn-obgyn-menopause-hormone-therapy-decision": 2,
+    "u-cn-obgyn-menopause-hormone-therapy-decision#shrink": 1.0,
+    "u-cn-obgyn-menopause-hormone-therapy-decision#pad": 0,
+    "u-cn-obgyn-menopause-hormone-therapy-decision#col": false,
+    "u-cn-obgyn-pregnancy-physiology-normal-vs-abnormal": 13,
+    "u-cn-obgyn-pregnancy-physiology-normal-vs-abnormal#shrink": 1.0,
+    "u-cn-obgyn-pregnancy-physiology-normal-vs-abnormal#pad": 0,
+    "u-cn-obgyn-pregnancy-physiology-normal-vs-abnormal#col": false,
+    "u-cn-obgyn-aneuploidy-screening-positive-screen-diagnostic-test": 12,
+    "u-cn-obgyn-aneuploidy-screening-positive-screen-diagnostic-test#shrink": 1.0,
+    "u-cn-obgyn-aneuploidy-screening-positive-screen-diagnostic-test#pad": 0,
+    "u-cn-obgyn-aneuploidy-screening-positive-screen-diagnostic-test#col": true,
+    "u-cn-obgyn-acute-fatty-liver-of-pregnancy-hellp-differentiation": 2,
+    "u-cn-obgyn-acute-fatty-liver-of-pregnancy-hellp-differentiation#shrink": 1.0,
+    "u-cn-obgyn-acute-fatty-liver-of-pregnancy-hellp-differentiation#pad": 0,
+    "u-cn-obgyn-acute-fatty-liver-of-pregnancy-hellp-differentiation#col": false,
+    "u-cn-obgyn-postpartum-preeclampsia-magnesium-antihypertensive": 12,
+    "u-cn-obgyn-postpartum-preeclampsia-magnesium-antihypertensive#shrink": 1.0,
+    "u-cn-obgyn-postpartum-preeclampsia-magnesium-antihypertensive#pad": 14,
+    "u-cn-obgyn-postpartum-preeclampsia-magnesium-antihypertensive#col": false,
+    "u-cn-obgyn-gestational-diabetes-insulin-indication": 20,
+    "u-cn-obgyn-gestational-diabetes-insulin-indication#shrink": 1.0,
+    "u-cn-obgyn-gestational-diabetes-insulin-indication#pad": 0,
+    "u-cn-obgyn-gestational-diabetes-insulin-indication#col": true,
+    "u-cn-obgyn-preeclampsia-severe-late-preterm-delivery": 9,
+    "u-cn-obgyn-preeclampsia-severe-late-preterm-delivery#shrink": 1.0,
+    "u-cn-obgyn-preeclampsia-severe-late-preterm-delivery#pad": 14,
+    "u-cn-obgyn-preeclampsia-severe-late-preterm-delivery#col": false,
+    "u-cn-obgyn-late-pregnancy-bleeding-previa-vs-abruption": 12,
+    "u-cn-obgyn-late-pregnancy-bleeding-previa-vs-abruption#shrink": 1.0,
+    "u-cn-obgyn-late-pregnancy-bleeding-previa-vs-abruption#pad": 28,
+    "u-cn-obgyn-late-pregnancy-bleeding-previa-vs-abruption#col": false,
+    "u-cn-obgyn-shoulder-dystocia-maneuver-sequence": 7,
+    "u-cn-obgyn-shoulder-dystocia-maneuver-sequence#shrink": 0.88,
+    "u-cn-obgyn-shoulder-dystocia-maneuver-sequence#pad": 0,
+    "u-cn-obgyn-shoulder-dystocia-maneuver-sequence#col": false,
+    "u-cn-obgyn-postpartum-hemorrhage-cause-directed-first-step": 27,
+    "u-cn-obgyn-postpartum-hemorrhage-cause-directed-first-step#shrink": 1.0,
+    "u-cn-obgyn-postpartum-hemorrhage-cause-directed-first-step#pad": 0,
+    "u-cn-obgyn-postpartum-hemorrhage-cause-directed-first-step#col": false,
+    "u-cn-obgyn-vaginitis-ph-microscopy-differentiation": 8,
+    "u-cn-obgyn-vaginitis-ph-microscopy-differentiation#shrink": 1.0,
+    "u-cn-obgyn-vaginitis-ph-microscopy-differentiation#pad": 0,
+    "u-cn-obgyn-vaginitis-ph-microscopy-differentiation#col": false,
+    "u-cn-obgyn-endometriosis-pain-vs-fertility-treatment": 13,
+    "u-cn-obgyn-endometriosis-pain-vs-fertility-treatment#shrink": 0.76,
+    "u-cn-obgyn-endometriosis-pain-vs-fertility-treatment#pad": 0,
+    "u-cn-obgyn-endometriosis-pain-vs-fertility-treatment#col": false,
+    "u-cn-obgyn-ovarian-germ-cell-tumor-tumor-markers": 10,
+    "u-cn-obgyn-ovarian-germ-cell-tumor-tumor-markers#shrink": 1.0,
+    "u-cn-obgyn-ovarian-germ-cell-tumor-tumor-markers#pad": 0,
+    "u-cn-obgyn-ovarian-germ-cell-tumor-tumor-markers#col": true,
+    "u-cn-obgyn-cervix-transformation-zone-squamous-metaplasia": 14,
+    "u-cn-obgyn-cervix-transformation-zone-squamous-metaplasia#shrink": 1.0,
+    "u-cn-obgyn-cervix-transformation-zone-squamous-metaplasia#pad": 14,
+    "u-cn-obgyn-cervix-transformation-zone-squamous-metaplasia#col": false
    }
   },
   "이비인후과": {
@@ -598,7 +647,7 @@
   }
  },
  "result": "ok",
- "finished": "2026-12-07T11:51:04+09:00",
+ "finished": "2026-12-08T16:21:48+09:00",
  "upload": {
   "result": "ok",
   "items": {
@@ -607,41 +656,33 @@
     "status": "uploaded",
     "id": "1335KMhzaApEdEoziUFPsZh6DBWmEodmN",
     "kept_id": true,
-    "md5": "60a7faf297859a9d6a89e51c0a9d3170",
-    "archive": "MedKOS_학습서_외과_v17_2026-12-07.pdf"
+    "md5": "12a363127237f9040b9ff46a0780b819",
+    "archive": "MedKOS_학습서_외과_v18_2026-12-08.pdf"
    },
-   "감염내과": {
-    "file": "MedKOS_학습서_감염내과.pdf",
+   "산부인과": {
+    "file": "MedKOS_학습서_산부인과.pdf",
     "status": "uploaded",
-    "id": "17y_t3MJ8FEmptH1TKsbhSbqOS8o6o0II",
+    "id": "1ZcYVITkpTWEk8WTWSawn_IS-QxbuiTfL",
     "kept_id": true,
-    "md5": "94fba9e7101167ea50bfd6ffaa9d7504",
-    "archive": "MedKOS_학습서_감염내과_v24_2026-12-07.pdf"
-   },
-   "해부·조직·발생": {
-    "file": "MedKOS_학습서_해부_조직_발생.pdf",
-    "status": "uploaded",
-    "id": "1QxrKKGvngsOWjSXA1F3R6l5xQqRK7RS7",
-    "kept_id": true,
-    "md5": "d71069c97706bd1c6a392181e3f60b45",
-    "archive": "MedKOS_학습서_해부_조직_발생_v4_2026-12-07.pdf"
+    "md5": "613fb5a3e1f995d4c9bcdcd884956862",
+    "archive": "MedKOS_학습서_산부인과_v28_2026-12-08.pdf"
    },
    "이비인후과": {
     "file": "MedKOS_학습서_이비인후과.pdf",
     "status": "uploaded",
     "id": "1r8u6zkqH-vYJLmkN59WA6d6uVJwfm3FZ",
     "kept_id": true,
-    "md5": "7cd2caf59312531b77fc65645bc20595",
-    "archive": "MedKOS_학습서_이비인후과_v3_2026-12-07.pdf"
+    "md5": "a3d5c488d9d629fc6883ada655711b3d",
+    "archive": "MedKOS_학습서_이비인후과_v4_2026-12-08.pdf"
    },
    "__index__": {
     "file": "MedKOS_학습서_전체목차.pdf",
     "status": "uploaded",
     "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
     "kept_id": true,
-    "md5": "a32fb1ad2a17c4923471f2498673b9ab"
+    "md5": "05778534bce9ff7060cb07825949fd43"
    }
   },
-  "at": "2026-12-07T11:51:04+09:00"
+  "at": "2026-12-08T16:21:48+09:00"
  }
 }

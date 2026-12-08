@@ -859,43 +859,49 @@
    ]
   },
   "외과": {
-   "hash": "92080831ff3206e2babf",
-   "version": 17,
-   "date": "2026-12-07",
+   "hash": "f6f63083724138b5cc57",
+   "version": 18,
+   "date": "2026-12-08",
    "file": "MedKOS_학습서_외과.pdf",
-   "pages": 11,
+   "pages": 12,
    "template_version": 13,
    "units": {
+    "cn.gs.coronary-stent-noncardiac-surgery.dapt-timing": {
+     "title": "스텐트 뒤 비심장 수술 — 미루고, aspirin(아스피린)은 둔다",
+     "page": 2,
+     "concept_hash": "4018125726c572a6",
+     "concept_version": 1
+    },
     "cn.gs.acute-cholecystitis.grade2-early-lc": {
      "title": "급성 담석 담낭염 — 등급과 수술 위험이 처치를 정한다",
-     "page": 2,
+     "page": 3,
      "concept_hash": "92c7bb892cdd9a38",
      "concept_version": 5
     },
     "cn.gs.papillary-thyroid-carcinoma.surgical-extent-n1a": {
      "title": "유두갑상선암 — 림프절 전이 구역이 수술 범위를 정한다",
-     "page": 5,
+     "page": 6,
      "concept_hash": "6501f1b61c5a5b45",
      "concept_version": 3
     },
     "cn.gs.abdominal-aortic-aneurysm.repair-threshold": {
      "title": "복부대동맥류 — 무증상은 지름·성별, 증상은 크기 무관",
-     "page": 8,
+     "page": 9,
      "concept_hash": "64bbce0afaea6f12",
      "concept_version": 1
     },
     "cn.gs.kidney-transplant.rising-creatinine-biopsy": {
      "title": "신장이식 뒤 크레아티닌 상승 — 초음파 다음 생검",
-     "page": 9,
+     "page": 10,
      "concept_hash": "9ca9033ece883d2b",
      "concept_version": 1
     }
    },
    "drive": {
     "id": "1335KMhzaApEdEoziUFPsZh6DBWmEodmN",
-    "md5": "60a7faf297859a9d6a89e51c0a9d3170",
-    "version": 17,
-    "uploaded": "2026-12-07T11:51:04+09:00"
+    "md5": "12a363127237f9040b9ff46a0780b819",
+    "version": 18,
+    "uploaded": "2026-12-08T16:21:48+09:00"
    },
    "archive": [
     "MedKOS_학습서_외과_v1_2026-09-23.pdf",
@@ -914,16 +920,17 @@
     "MedKOS_학습서_외과_v14_2026-11-27.pdf",
     "MedKOS_학습서_외과_v15_2026-12-01.pdf",
     "MedKOS_학습서_외과_v16_2026-12-05.pdf",
-    "MedKOS_학습서_외과_v17_2026-12-07.pdf"
+    "MedKOS_학습서_외과_v17_2026-12-07.pdf",
+    "MedKOS_학습서_외과_v18_2026-12-08.pdf"
    ],
    "changes": [
-    "새 단원: 신장이식 뒤 크레아티닌 상승 — 초음파 다음 생검"
+    "새 단원: 스텐트 뒤 비심장 수술 — 미루고, aspirin(아스피린)은 둔다"
    ]
   },
   "산부인과": {
-   "hash": "8a71faa37dd84698dec4",
-   "version": 27,
-   "date": "2026-12-05",
+   "hash": "87b86a5c6c4c5820b763",
+   "version": 28,
+   "date": "2026-12-08",
    "file": "MedKOS_학습서_산부인과.pdf",
    "pages": 55,
    "template_version": 13,
@@ -1093,9 +1100,9 @@
    },
    "drive": {
     "id": "1ZcYVITkpTWEk8WTWSawn_IS-QxbuiTfL",
-    "md5": "ae5fac8ba7e2934d55bf573422e1e516",
-    "version": 27,
-    "uploaded": "2026-12-05T12:09:46+09:00"
+    "md5": "613fb5a3e1f995d4c9bcdcd884956862",
+    "version": 28,
+    "uploaded": "2026-12-08T16:21:48+09:00"
    },
    "archive": [
     "MedKOS_학습서_산부인과_v1_2026-09-23.pdf",
@@ -1124,11 +1131,10 @@
     "MedKOS_학습서_산부인과_v24_2026-11-28.pdf",
     "MedKOS_학습서_산부인과_v25_2026-11-29.pdf",
     "MedKOS_학습서_산부인과_v26_2026-12-04.pdf",
-    "MedKOS_학습서_산부인과_v27_2026-12-05.pdf"
+    "MedKOS_학습서_산부인과_v27_2026-12-05.pdf",
+    "MedKOS_학습서_산부인과_v28_2026-12-08.pdf"
    ],
-   "changes": [
-    "내용 수정: 질염 — pH·도말로 가르고 파트너 치료는 원충만"
-   ]
+   "changes": []
   },
   "정신건강의학과": {
    "hash": "b3a30939a2d6c300f8e0",
@@ -2256,9 +2262,9 @@
    "retired": "2026-11-16"
   },
   "이비인후과": {
-   "hash": "416d65ab9ab22ffe6ac3",
-   "version": 3,
-   "date": "2026-12-07",
+   "hash": "ae597be5e59510ea6ddd",
+   "version": 4,
+   "date": "2026-12-08",
    "file": "MedKOS_학습서_이비인후과.pdf",
    "pages": 10,
    "template_version": 13,
@@ -2290,14 +2296,15 @@
    },
    "drive": {
     "id": "1r8u6zkqH-vYJLmkN59WA6d6uVJwfm3FZ",
-    "md5": "7cd2caf59312531b77fc65645bc20595",
-    "version": 3,
-    "uploaded": "2026-12-07T11:51:04+09:00"
+    "md5": "a3d5c488d9d629fc6883ada655711b3d",
+    "version": 4,
+    "uploaded": "2026-12-08T16:21:48+09:00"
    },
    "archive": [
     "MedKOS_학습서_이비인후과_v1_2026-11-20.pdf",
     "MedKOS_학습서_이비인후과_v2_2026-11-24.pdf",
-    "MedKOS_학습서_이비인후과_v3_2026-12-07.pdf"
+    "MedKOS_학습서_이비인후과_v3_2026-12-07.pdf",
+    "MedKOS_학습서_이비인후과_v4_2026-12-08.pdf"
    ],
    "changes": []
   },
@@ -3128,13 +3135,13 @@
  },
  "index": {
   "file": "MedKOS_학습서_전체목차.pdf",
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "a32fb1ad2a17c4923471f2498673b9ab",
+   "md5": "05778534bce9ff7060cb07825949fd43",
    "version": null,
-   "uploaded": "2026-12-07T11:51:04+09:00"
+   "uploaded": "2026-12-08T16:21:48+09:00"
   }
  },
- "updated": "2026-12-07"
+ "updated": "2026-12-08"
 }
