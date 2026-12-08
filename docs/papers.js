@@ -2,6 +2,98 @@
 // 원본: content/papers/**/*.md  →  `python pipelines/export_papers_web.py`로 재생성
 window.PAPERS = [
  {
+  "id": "paper-2026-1032",
+  "topic": "Surgery",
+  "subtopic": "",
+  "title": "Evaluating artificial intelligence in foot and ankle surgical decision-making",
+  "authors": [
+   "Embaby Osama M",
+   "Elalfy Mohamed M"
+  ],
+  "journal": "Foot and ankle surgery : official journal of the European Society of Foot and Ankle Surgeons",
+  "doi": "10.1016/j.fas.2026.12.002",
+  "pmid": "43149451",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43149451/",
+  "pubdate": "2026-12-04",
+  "date": "2026-12-08",
+  "tags": [
+   "scraped",
+   "pubmed"
+  ],
+  "confidence": "medium",
+  "landmark": false,
+  "citations": null,
+  "rcr": null,
+  "nihPercentile": null,
+  "abstract": "**BACKGROUND:** Artificial intelligence (AI) can classify fractures and automate foot and ankle measurements, but technical accuracy does not establish whether surgical decisions improve.\n\n**OBJECTIVE:** To examine how clinical reference standards, independent validation and consequences of error influence the clinical readiness of AI for decision support in foot and ankle surgery.\n\n**METHODS:** This focused narrative review appraised representative primary studies, related imaging techniques, and reporting and regulatory guidance identified using PubMed/MEDLINE and reference searching, with selected updates through 5 November 2026. Evidence was organised by clinical task and evaluation stage; no systematic screening or meta-analysis was undertaken.\n\n**RESULTS:** Independent testing has revealed variation in model performance: a malleolar-fracture model's weighted mean AUC fell from 0.95 internally to 0.86 in an external cohort, while a WBCT segmentation model achieved a mean Dice score of 0.95 without demonstrating improved clinical outcomes. In ankle MRI, an externally tested ligament model was also assessed in a clinician-assisted reader study, with improved diagnostic performance. Across fracture instability, deformity, MRI, arthroplasty, wound care and postoperative communication, evidence that AI improves treatment decisions or patient outcomes remains limited. We introduce a decision-focused framework linking reference standards, validation stage, harms from incorrect results and meaningful clinical endpoints.\n\n**CONCLUSIONS:** Promising AI tools require reliable reference standards, external testing, clinician-comparison studies and prospective outcome evaluation before routine use. Technical success should not be equated with clinical benefit.\n\n**LEVEL OF EVIDENCE:** V.",
+  "whyMustRead": "",
+  "summary": "",
+  "clinicalImpact": "",
+  "myIdeas": ""
+ },
+ {
+  "id": "paper-2026-1031",
+  "topic": "Laboratory Medicine",
+  "subtopic": "",
+  "title": "Cepstral and Multiparametric Acoustic Measures in Children's Voices: Diagnostic Accuracy and Cutoff Points",
+  "authors": [
+   "Ferreira Marina Peluci Malta Carvalho",
+   "Nunes Raquel Buzelin",
+   "Gama Ana Cristina Côrtes"
+  ],
+  "journal": "Journal of voice : official journal of the Voice Foundation",
+  "doi": "10.1016/j.jvoice.2026.11.045",
+  "pmid": "43149400",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43149400/",
+  "pubdate": "2026-12-07",
+  "date": "2026-12-08",
+  "tags": [
+   "scraped",
+   "pubmed"
+  ],
+  "confidence": "medium",
+  "landmark": false,
+  "citations": null,
+  "rcr": null,
+  "nihPercentile": null,
+  "abstract": "**OBJECTIVES:** To investigate the diagnostic accuracy and determine cutoff points for the cepstral acoustic measures Cepstral Peak Prominence (CPP) and Smoothed Cepstral Peak Prominence (CPPS) obtained from sustained vowel and speech tasks, and for the multiparametric acoustic indices Acoustic Voice Quality Index (AVQI) and Acoustic Breathiness Index (ABI) in children aged 6 to 10 years.\n\n**METHODS:** This cross-sectional analytical observational study included 358 children from public and private schools in Belo Horizonte, Brazil. Voice samples were classified by four experienced speech-language pathologists through auditory-perceptual assessment into voices without vocal deviation (n = 304) or dysphonic voices (n = 54). Sustained vowel [a] and continuous speech samples were analyzed to obtain the acoustic measures. Receiver operating characteristic (ROC) curve analysis was performed considering the area under the curve, sensitivity, specificity, and accuracy.\n\n**RESULTS:** Children with dysphonia showed higher AVQI and ABI values and lower CPP and CPPS values for both sustained vowel and speech. All measures were able to discriminate between voices without vocal deviation and dysphonic voices. Among the measures investigated, AVQI showed the best diagnostic performance. The cutoff points obtained differed from those previously proposed for Brazilian children.\n\n**CONCLUSIONS:** AVQI, ABI, CPP, and CPPS demonstrated the ability to discriminate between children with voices without vocal deviation and those with dysphonic voices. AVQI showed good discriminative ability and the best diagnostic performance among the measures investigated, whereas ABI and the cepstral measures showed fair discriminative ability. The different cutoff points identified reinforce the need for further studies to validate these values before their clinical application in the Brazilian pediatric population.",
+  "whyMustRead": "",
+  "summary": "",
+  "clinicalImpact": "",
+  "myIdeas": ""
+ },
+ {
+  "id": "paper-2026-1030",
+  "topic": "Cardiology",
+  "subtopic": "",
+  "title": "Perioperative discontinuation of SGLT2 inhibitors and cardiac complications after noncardiac surgery. Response to Br J Anaesth 2026; 137: 1551-2",
+  "authors": [
+   "Haziri Fisnik",
+   "Durak Koray",
+   "Mueller Christian"
+  ],
+  "journal": "British journal of anaesthesia",
+  "doi": "10.1016/j.bja.2026.09.047",
+  "pmid": "43149421",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43149421/",
+  "pubdate": "2026-12-07",
+  "date": "2026-12-08",
+  "tags": [
+   "scraped",
+   "pubmed"
+  ],
+  "confidence": "medium",
+  "landmark": false,
+  "citations": null,
+  "rcr": null,
+  "nihPercentile": null,
+  "abstract": "(PubMed에 초록 없음)",
+  "whyMustRead": "",
+  "summary": "",
+  "clinicalImpact": "",
+  "myIdeas": ""
+ },
+ {
   "id": "paper-2026-1029",
   "topic": "Surgery",
   "subtopic": "",
