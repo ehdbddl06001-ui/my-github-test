@@ -207283,7 +207283,8 @@ window.MEDKOS_CONCEPTS = {
    }
   ],
   "questions": [
-   "kmle-2026-1192"
+   "kmle-2026-1192",
+   "kmle-2026-2121"
   ],
   "hasErrors": false
  },

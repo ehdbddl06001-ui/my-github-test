@@ -1,42 +1,42 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-12-07",
+ "generated": "2026-12-08",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4664,
+  "total": 4683,
   "byType": {
+   "kmle": 2096,
    "usmle": 324,
+   "paper": 1032,
    "concept": 281,
-   "paper": 1029,
-   "kmle": 2080,
    "imaging": 933,
    "ailab": 14,
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 384,
-   "Nephrology": 290,
-   "Infectious Disease": 264,
+   "Cardiology": 386,
+   "Nephrology": 291,
+   "Infectious Disease": 265,
    "Pediatrics": 255,
-   "Obstetrics & Gynecology": 186,
+   "Obstetrics & Gynecology": 187,
    "순환기": 169,
-   "Psychiatry": 162,
+   "Psychiatry": 163,
    "Pathology": 160,
    "Neurology": 158,
    "Rheumatology": 157,
+   "Endocrinology": 143,
    "Orthopedics": 143,
-   "Endocrinology": 142,
    "General Surgery": 139,
    "Hematology-Oncology": 139,
-   "Surgery": 135,
-   "Gastroenterology": 134,
-   "Pulmonology": 134,
-   "Dermatology": 133,
+   "Pulmonology": 137,
+   "Gastroenterology": 136,
+   "Surgery": 136,
+   "Dermatology": 134,
    "Ophthalmology": 133,
    "Hematology": 131,
-   "Laboratory Medicine": 108,
+   "Laboratory Medicine": 109,
    "산부인과": 108,
    "호흡기": 59,
    "소화기": 55,
@@ -63,9 +63,9 @@ window.MEDKOS_INDEX = {
    "안과": 19,
    "이비인후과": 18,
    "영상의학": 13,
+   "Preventive Medicine": 11,
    "Emergency Medicine": 10,
-   "Preventive Medicine": 10,
-   "Medical Law": 6,
+   "Medical Law": 9,
    "Obstetrics and Gynecology": 6,
    "Allergy": 4,
    "Medical AI Lab": 4,
@@ -83,13 +83,301 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3319,
-   "medium": 1341,
+   "high": 3335,
+   "medium": 1344,
    "low": 4
   },
-  "tagCount": 5231
+  "tagCount": 5250
  },
  "docs": [
+  {
+   "id": "kmle-2026-2133",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Preventive Medicine",
+   "subtopic": "A Study Comparing Past Home Radon Levels between Two Hundred People with Lung Cancer and Two Hundred without",
+   "tags": [
+    "epidemiology",
+    "case-control",
+    "odds-ratio"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-09",
+   "path": "content/kmle/2026/kmle-2026-2133.md",
+   "snippet": "한 연구진이 라돈 노출과 폐암의 관계를 알아보려고 한 지역 대학병원에서 새로 폐암을 진단받은 비흡연자 200명과, 같은 병원 다른 과에 입원한 폐암이 없는 비흡연자 200명을 나이·성별을 맞추어 모았다. 두 무리 모두 지난 20년 동안 살았던 집의 실내 라돈 농도를 기록과 측정으로 조사하였다. 고농도 라돈 주택에서 10년 넘게 산 사람은 폐암군 80명, 대조군 40명이었다. 조사원은 대상자가 어느 무리인지 모르는 상태에서 면접",
+   "text": "Preventive Medicine A Study Comparing Past Home Radon Levels between Two Hundred People with Lung Cancer and Two Hundred without epidemiology case-control odds-ratio KMLE 2026 / Claude 한 연구진이 라돈 노출과 폐암의 관계를 알아보려고 한 지역 대학병원에서 새로 폐암을 진단받은 비흡연자 200명과, 같은 병원 다른 과에 입원한 폐암이 없는 비흡연자 200명을 나이·성별을 맞추어 모았다. 두 무리 모두 지난 20년 동안 살았던 집의 실내 라돈 농도를 기록과 측정으로 조사하였다. 고농도 라돈 주택에서 10년 넘게 산 사람은 폐암군 80명, 대조군 40명이었다. 조사원은 대상자가 어느 무리인지 모르는 상태에서 면접하였다. 이 연구에서 구할 수 있는 연관성 지표와 그 값으로 가장 적절한 것은? A. 교차비 2.67 B. 상대위험도 2.00 C. 상대위험도 1.56 D. 교차비 0.38 E. 귀속위험도 0.24 질병 유무로 대상을 모아 과거 노출을 비교한 환자 대조군 연구다. 발생률을 구할 수 없으므로 상대위험도·귀속위험도가 아니라 교차비를 구한다. 교차비 = (80 × 160) ÷ (120 × 40) = 2.67."
+  },
+  {
+   "id": "kmle-2026-2132",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Medical Law",
+   "subtopic": "A Retiring Clinic Owner in His Early Sixties Asking What to Do with Twenty Years of Patient Charts When He Closes",
+   "tags": [
+    "medical-service-act",
+    "medical-records",
+    "clinic-closure"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-09",
+   "path": "content/kmle/2026/kmle-2026-2132.md",
+   "snippet": "63세 내과 의원 원장이 은퇴하면서 다음 달 의원을 폐업하기로 하였다. 20년 동안 진료한 환자 약 5천 명의 진료기록부와 검사 결과지가 종이와 전자 기록으로 남아 있다. 의원을 이어받을 의사는 없고, 원장은 은퇴 뒤 기록을 집에서 보관할 계획을 세우지 않았다. 일부 환자는 다른 병원으로 옮길 때 기록 사본을 받아 갔다. 직원은 「폐업하면 기록은 의미가 없으니 정리해서 버리면 된다」고 말한다. 원장이 폐업 신고를 하면서 진료기",
+   "text": "Medical Law A Retiring Clinic Owner in His Early Sixties Asking What to Do with Twenty Years of Patient Charts When He Closes medical-service-act medical-records clinic-closure KMLE 2026 / Claude 63세 내과 의원 원장이 은퇴하면서 다음 달 의원을 폐업하기로 하였다. 20년 동안 진료한 환자 약 5천 명의 진료기록부와 검사 결과지가 종이와 전자 기록으로 남아 있다. 의원을 이어받을 의사는 없고, 원장은 은퇴 뒤 기록을 집에서 보관할 계획을 세우지 않았다. 일부 환자는 다른 병원으로 옮길 때 기록 사본을 받아 갔다. 직원은 「폐업하면 기록은 의미가 없으니 정리해서 버리면 된다」고 말한다. 원장이 폐업 신고를 하면서 진료기록부를 처리하는 방법으로 옳은 것은? A. 환자에게 우편으로 돌려준다 B. 폐업일에 모두 파기한다 C. 관할 보건소장에게 넘긴다 D. 국민건강보험공단에 보낸다 E. 대한의사협회에 맡긴다 의료법은 의료기관 개설자가 폐업·휴업 신고를 할 때 진료기록부 등을 관할 보건소장에게 넘기도록 한다. 보관계획서를 내고 보건소장의 허가를 받으면 직접 보관할 수 있지만, 이 원장은 직접 보관할 계획이 없다."
+  },
+  {
+   "id": "kmle-2026-2131",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Medical Law",
+   "subtopic": "A Family Asking to Withhold a Breathing Tube for an Unresponsive Man in His Late Seventies with Spread Pancreatic Cancer and No Written Wishes",
+   "tags": [
+    "life-sustaining-treatment",
+    "end-of-life",
+    "patient-rights"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-09",
+   "path": "content/kmle/2026/kmle-2026-2131.md",
+   "snippet": "79세 남자가 전이된 췌장암으로 입원해 있다. 사흘 전부터 의식이 떨어져 지금은 부르거나 꼬집어도 반응하지 않고, 혈압이 떨어지며 소변이 거의 나오지 않는다. 산소포화도는 마스크 산소로 86 %다. 사전연명의료의향서와 연명의료계획서는 등록되어 있지 않은 것을 확인하였다. 배우자와 성인 자녀 둘은 환자가 평소 「기계에 매달려 살고 싶지 않다」고 여러 번 말했다고 똑같이 진술하였다. 담당의사는 환자가 임종이 가까워 보인다고 진료기",
+   "text": "Medical Law A Family Asking to Withhold a Breathing Tube for an Unresponsive Man in His Late Seventies with Spread Pancreatic Cancer and No Written Wishes life-sustaining-treatment end-of-life patient-rights KMLE 2026 / Claude 79세 남자가 전이된 췌장암으로 입원해 있다. 사흘 전부터 의식이 떨어져 지금은 부르거나 꼬집어도 반응하지 않고, 혈압이 떨어지며 소변이 거의 나오지 않는다. 산소포화도는 마스크 산소로 86 %다. 사전연명의료의향서와 연명의료계획서는 등록되어 있지 않은 것을 확인하였다. 배우자와 성인 자녀 둘은 환자가 평소 「기계에 매달려 살고 싶지 않다」고 여러 번 말했다고 똑같이 진술하였다. 담당의사는 환자가 임종이 가까워 보인다고 진료기록에 적었으나 다른 의사의 판단은 아직 없다. 병원에는 의료기관윤리위원회가 설치되어 있다. 담당의사가 지금 바로 기관삽관과 심폐소생술을 하지 않기로 결정해 이행할 수 없는 까닭으로 가장 적절한 것은? A. 가족 전원의 서면 합의가 없다 B. 의료기관윤리위원회 심의가 없다 C. 가정법원의 허가가 없다 D. 환자의 연명의료계획서가 없다 E. 전문의의 임종과정 판단이 없다 연명의료결정법은 연명의료중단등결정을 이행하기 전에 담당의사와 해당 분야 전문의 1명이 함께 환자가 임종과정에 있는지 판단하도록 한다. 환자의 뜻은 환자가족 2명 이상의 일치하는 진술로 확인할 수 있어 가족 전원의 합의는 필요하지 않다."
+  },
+  {
+   "id": "kmle-2026-2130",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Medical Law",
+   "subtopic": "Watery Diarrhea at an Airport Quarantine Station with a Positive Stool Culture in a Traveler Returning from an Outbreak Area",
+   "tags": [
+    "quarantine-act",
+    "cholera",
+    "isolation"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-09",
+   "path": "content/kmle/2026/kmle-2026-2130.md",
+   "snippet": "41세 남자가 콜레라가 유행하는 나라에서 출장을 마치고 귀국하던 중, 인천공항 검역 단계에서 하루 열 번 넘게 쌀뜨물 같은 설사를 한다고 신고하였다. 열은 없고 입안이 마르며 피부 탄력이 줄어 있다. 검역소에서 정맥 수액을 시작했고 대변 검사에서 콜레라균(O1)이 확인되었다. 함께 여행한 동료는 증상이 없다. 검역소장은 이 환자를 격리하기로 하였다. 검역법에 따른 이 환자의 격리 기간은? A. 감염력이 없어질 때까지 B. 최대",
+   "text": "Medical Law Watery Diarrhea at an Airport Quarantine Station with a Positive Stool Culture in a Traveler Returning from an Outbreak Area quarantine-act cholera isolation KMLE 2026 / Claude 41세 남자가 콜레라가 유행하는 나라에서 출장을 마치고 귀국하던 중, 인천공항 검역 단계에서 하루 열 번 넘게 쌀뜨물 같은 설사를 한다고 신고하였다. 열은 없고 입안이 마르며 피부 탄력이 줄어 있다. 검역소에서 정맥 수액을 시작했고 대변 검사에서 콜레라균(O1)이 확인되었다. 함께 여행한 동료는 증상이 없다. 검역소장은 이 환자를 격리하기로 하였다. 검역법에 따른 이 환자의 격리 기간은? A. 감염력이 없어질 때까지 B. 최대 잠복기인 5일 C. 증상이 시작된 날부터 14일 D. 입국한 날부터 3일 E. 격리 없이 보건소 통보 검역법은 검역감염병 환자 등의 격리 기간을 감염력이 없어질 때까지로 하고, 격리 기간이 지나면 즉시 해제하도록 한다. 최대 잠복기는 증상이 없는 접촉자를 감시·격리하는 기간의 상한이다."
+  },
+  {
+   "id": "kmle-2026-2129",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Dermatology",
+   "subtopic": "A Dark Spot on the Back That His Wife Says Has Grown over Six Months in a Man in His Late Fifties",
+   "tags": [
+    "pigmented-lesion",
+    "skin-cancer",
+    "biopsy"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-09",
+   "path": "content/kmle/2026/kmle-2026-2129.md",
+   "snippet": "58세 남자가 등에 있는 검은 점이 여섯 달 사이 커졌다고 아내가 말해 왔다. 가끔 가렵지만 피가 나거나 진물이 난 적은 없다. 젊을 때 해변에서 등에 물집이 잡히도록 햇볕에 덴 적이 여러 번 있다. 피부암 병력이나 가족력은 없다. 오른쪽 어깨뼈 아래에 1.2 cm 크기의 납작한 갈색 검은색 푸른색이 섞인 반점이 있고, 모양이 비대칭이며 경계가 들쭉날쭉하다. 궤양은 없고 주변 피부는 정상이다. 다른 곳에는 비슷한 점이 없다. ",
+   "text": "Dermatology A Dark Spot on the Back That His Wife Says Has Grown over Six Months in a Man in His Late Fifties pigmented-lesion skin-cancer biopsy KMLE 2026 / Claude 58세 남자가 등에 있는 검은 점이 여섯 달 사이 커졌다고 아내가 말해 왔다. 가끔 가렵지만 피가 나거나 진물이 난 적은 없다. 젊을 때 해변에서 등에 물집이 잡히도록 햇볕에 덴 적이 여러 번 있다. 피부암 병력이나 가족력은 없다. 오른쪽 어깨뼈 아래에 1.2 cm 크기의 납작한 갈색 검은색 푸른색이 섞인 반점이 있고, 모양이 비대칭이며 경계가 들쭉날쭉하다. 궤양은 없고 주변 피부는 정상이다. 다른 곳에는 비슷한 점이 없다. 겨드랑이와 목의 림프절은 만져지지 않는다. 피부확대경에서 불규칙한 색소 그물과 청백색 막이 보인다. 다음으로 시행할 검사로 가장 적절한 것은? A. 면도 생검 B. 6개월 뒤 피부확대경 재검 C. 병변 일부 펀치 생검 D. 감시 림프절 생검 E. 1~3 mm 경계 절제 생검 비대칭·불규칙한 경계·여러 색·1.2 cm·자라는 색소 병변에 피부확대경 이상 소견이 있어 흑색종이 의심된다. 진단과 브레슬로 두께 측정을 위해 1~3 mm 경계로 병변 전체를 절제 생검한다. 두께에 따라 넓은 절제 범위와 감시 림프절 생검 여부를 정한다."
+  },
+  {
+   "id": "kmle-2026-2128",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Obstetrics & Gynecology",
+   "subtopic": "Raised Blood Pressure on Two Readings at a Routine Visit at Thirty-seven Weeks without Headache in a Woman in Her First Pregnancy",
+   "tags": [
+    "hypertension-in-pregnancy",
+    "term",
+    "antenatal-care"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-09",
+   "path": "content/kmle/2026/kmle-2026-2128.md",
+   "snippet": "32세 초임부가 임신 37주 2일에 정기 산전 진찰을 받으러 왔다. 진찰실에서 잰 혈압이 148/94 mmHg였고 4시간 뒤 다시 잰 값은 아래와 같다. 임신 전과 임신 20주 이전 혈압은 정상이었다. 두통·시야 흐림·윗배 통증은 없고 숨이 차지 않다. 태동은 잘 느낀다. 얼굴과 손이 조금 부었다. 비자극검사는 반응성이고 양수량은 정상이며 초음파로 잰 태아 체중은 50 백분위수다. 태아는 머리가 아래이고 자궁경부는 부드럽고 2",
+   "text": "Obstetrics & Gynecology Raised Blood Pressure on Two Readings at a Routine Visit at Thirty-seven Weeks without Headache in a Woman in Her First Pregnancy hypertension-in-pregnancy term antenatal-care KMLE 2026 / Claude 32세 초임부가 임신 37주 2일에 정기 산전 진찰을 받으러 왔다. 진찰실에서 잰 혈압이 148/94 mmHg였고 4시간 뒤 다시 잰 값은 아래와 같다. 임신 전과 임신 20주 이전 혈압은 정상이었다. 두통·시야 흐림·윗배 통증은 없고 숨이 차지 않다. 태동은 잘 느낀다. 얼굴과 손이 조금 부었다. 비자극검사는 반응성이고 양수량은 정상이며 초음파로 잰 태아 체중은 50 백분위수다. 태아는 머리가 아래이고 자궁경부는 부드럽고 2 cm 열려 있다(비숍 점수 7점). 진통은 없다. 검사 결과는 다음과 같다. 다음 처치로 가장 적절한 것은? A. 주 2회 산전 감시하며 대기 B. 니페디핀 복용 후 임신 유지 C. 베타메타손 근육주사 D. 분만 유도 E. 응급 제왕절개 임신 20주 뒤 새로 생긴 고혈압(4시간 간격 2회 140/90 이상)과 단백뇨(단백/크레아티닌 비 0.42)로 전자간증이다. 증상·혈소판·간·콩팥 기능에 중증 소견이 없지만 임신 37주가 넘었으므로 기다리지 않고 분만한다. 태아 상태가 좋고 경부가 숙화되어 분만 유도가 알맞다."
+  },
+  {
+   "id": "kmle-2026-2127",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Psychiatry",
+   "subtopic": "A Year of Washing Her Hands for Three Hours a Day in a Graduate Student in Her Mid-twenties Who Knows It Is Excessive",
+   "tags": [
+    "anxiety-disorder",
+    "ssri",
+    "psychotherapy"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-09",
+   "path": "content/kmle/2026/kmle-2026-2127.md",
+   "snippet": "24세 여자 대학원생이 1년 전부터 문손잡이나 엘리베이터 단추를 만지면 손이 오염됐다는 생각이 떠올라 비누로 같은 순서대로 손을 씻어야 마음이 놓여 왔다. 손 씻기에 하루 세 시간을 쓰고, 손등이 갈라져 피가 난다. 이 생각이 지나치다는 것을 알지만 멈추지 못해 실험실 일을 자주 놓친다. 몸이 오염되었다고 말하는 목소리를 듣거나 누가 자신을 해치려 한다고 느낀 적은 없다. 2주 넘게 기분이 가라앉거나 흥미를 잃은 적은 없고, ",
+   "text": "Psychiatry A Year of Washing Her Hands for Three Hours a Day in a Graduate Student in Her Mid-twenties Who Knows It Is Excessive anxiety-disorder ssri psychotherapy KMLE 2026 / Claude 24세 여자 대학원생이 1년 전부터 문손잡이나 엘리베이터 단추를 만지면 손이 오염됐다는 생각이 떠올라 비누로 같은 순서대로 손을 씻어야 마음이 놓여 왔다. 손 씻기에 하루 세 시간을 쓰고, 손등이 갈라져 피가 난다. 이 생각이 지나치다는 것을 알지만 멈추지 못해 실험실 일을 자주 놓친다. 몸이 오염되었다고 말하는 목소리를 듣거나 누가 자신을 해치려 한다고 느낀 적은 없다. 2주 넘게 기분이 가라앉거나 흥미를 잃은 적은 없고, 기분이 들뜨거나 잠을 안 자도 피곤하지 않은 때도 없었다. 눈 깜빡임이나 소리 내기 같은 틱은 없다. 술은 거의 마시지 않고 임신 계획은 없다. 가장 적절한 약물 치료는? A. 알프라졸람 B. 플루옥세틴 C. 할로페리돌 D. 리튬 E. 부프로피온 침투적인 오염 생각(강박사고)과 이를 누그러뜨리려는 반복 손 씻기(강박행동)가 하루 한 시간 넘게 이어지고, 지나치다는 것을 아는 강박장애다. 약물 1차는 SSRI(우울증보다 높은 용량·긴 기간)이고 노출 및 반응 방지 인지행동치료와 함께 쓴다."
+  },
+  {
+   "id": "kmle-2026-2126",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Infectious Disease",
+   "subtopic": "Five Days of High Fever and Aching Calves Followed by Yellow Eyes and Less Urine after Barefoot Work in Flooded Paddies in a Farmer in His Late Forties",
+   "tags": [
+    "febrile-illness",
+    "korea",
+    "zoonosis"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-09",
+   "path": "content/kmle/2026/kmle-2026-2126.md",
+   "snippet": "47세 남자 벼농사 농부가 5일 전부터 39 ℃가 넘는 열과 두통, 양쪽 종아리가 몹시 아파 왔고 어제부터 눈이 노래지고 소변량이 줄었다. 9월 말 태풍으로 논이 잠긴 뒤 열흘 전까지 일주일 동안 맨발로 물에 잠긴 논에서 일하였다. 해외여행은 없다. 양쪽 눈의 흰자위가 충혈되어 있으나 눈곱은 없고 공막에 황달이 있다. 양쪽 종아리를 누르면 심하게 아파한다. 온몸을 살펴보았으나 딱지가 앉은 궤양이나 발진은 없다. 림프절은 만져지",
+   "text": "Infectious Disease Five Days of High Fever and Aching Calves Followed by Yellow Eyes and Less Urine after Barefoot Work in Flooded Paddies in a Farmer in His Late Forties febrile-illness korea zoonosis KMLE 2026 / Claude 47세 남자 벼농사 농부가 5일 전부터 39 ℃가 넘는 열과 두통, 양쪽 종아리가 몹시 아파 왔고 어제부터 눈이 노래지고 소변량이 줄었다. 9월 말 태풍으로 논이 잠긴 뒤 열흘 전까지 일주일 동안 맨발로 물에 잠긴 논에서 일하였다. 해외여행은 없다. 양쪽 눈의 흰자위가 충혈되어 있으나 눈곱은 없고 공막에 황달이 있다. 양쪽 종아리를 누르면 심하게 아파한다. 온몸을 살펴보았으나 딱지가 앉은 궤양이나 발진은 없다. 림프절은 만져지지 않는다. 검사 결과는 다음과 같다. 가장 가능성이 높은 진단은? A. 쯔쯔가무시증 B. 신증후군출혈열 C. 중증열성혈소판감소증후군 D. 렙토스피라증 E. 급성 A형간염 침수된 논에서 맨발로 일한 뒤 고열·종아리 근육통·결막 충혈로 시작해 황달·급성 콩팥 손상·혈소판 감소로 진행하였다. 빌리루빈은 크게 오르는데 간효소는 조금만 오르고 CK가 높다 — 중증 렙토스피라증(바일병)이다."
+  },
+  {
+   "id": "kmle-2026-2125",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Endocrinology",
+   "subtopic": "Two Months of Weight Loss, a Racing Heart and Heat Intolerance in a Breastfeeding Mother Seven Months after Delivery",
+   "tags": [
+    "thyrotoxicosis",
+    "antithyroid-drug",
+    "lactation"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-09",
+   "path": "content/kmle/2026/kmle-2026-2125.md",
+   "snippet": "31세 여자가 두 달 전부터 가슴이 두근거리고 더위를 못 참으며 체중이 5 kg 줄어 왔다. 7개월 전 첫 아이를 낳았고 지금도 모유를 먹이며, 앞으로 1~2년 안에 둘째를 가질 계획은 없다. 목 앞이 붓는 느낌은 있지만 아프지는 않다. 사물이 둘로 보이거나 눈이 아프지는 않다. 요오드 조영제나 미역 보충제를 먹은 적은 없다. 갑상샘이 고르게 커져 있고 압통이 없으며, 청진하면 혈관음이 들린다. 위눈꺼풀이 조금 올라가 흰자위가",
+   "text": "Endocrinology Two Months of Weight Loss, a Racing Heart and Heat Intolerance in a Breastfeeding Mother Seven Months after Delivery thyrotoxicosis antithyroid-drug lactation KMLE 2026 / Claude 31세 여자가 두 달 전부터 가슴이 두근거리고 더위를 못 참으며 체중이 5 kg 줄어 왔다. 7개월 전 첫 아이를 낳았고 지금도 모유를 먹이며, 앞으로 1~2년 안에 둘째를 가질 계획은 없다. 목 앞이 붓는 느낌은 있지만 아프지는 않다. 사물이 둘로 보이거나 눈이 아프지는 않다. 요오드 조영제나 미역 보충제를 먹은 적은 없다. 갑상샘이 고르게 커져 있고 압통이 없으며, 청진하면 혈관음이 들린다. 위눈꺼풀이 조금 올라가 흰자위가 보이지만 눈꺼풀 부종이나 결막 충혈은 없다. 손이 가늘게 떨린다. 검사 결과는 다음과 같다. 갑상샘 기능을 정상으로 되돌리기 위한 치료로 가장 적절한 것은? A. 프로필싸이오우라실 B. 메티마졸 C. 방사성 요오드 치료 D. 갑상샘 전절제술 E. 프로프라놀롤 TRAb 양성·혈관음이 들리는 미만성 갑상샘종으로 그레이브스병이다. 수유 중에도 메티마졸(하루 20 mg 이하)은 쓸 수 있고 임신 첫 3개월이 아니므로 프로필싸이오우라실을 고를 까닭이 없다. 방사성 요오드는 수유 중 금기다."
+  },
+  {
+   "id": "kmle-2026-2124",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Nephrology",
+   "subtopic": "Two Days of Leg Weakness and a Slow Pulse in a Man in His Late Sixties with Advanced Kidney Disease Taking Two Blood Pressure Pills",
+   "tags": [
+    "hyperkalemia",
+    "ckd",
+    "ecg"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-09",
+   "path": "content/kmle/2026/kmle-2026-2124.md",
+   "snippet": "68세 남자가 이틀 전부터 다리에 힘이 빠지고 기운이 없어 왔다. 당뇨병성 콩팥병으로 만성콩팥병 4기(사구체여과율 18 mL/min/1.73 m²)이고, 혈압약으로 리시노프릴을 먹다가 한 달 전 단백뇨가 늘어 스피로놀락톤이 더해졌다. 최근 설사나 구토는 없고 소변량은 평소와 같다. 투석을 받은 적은 없다. 의식은 명료하고 숨이 차지 않으며 폐는 깨끗하고 다리 부종은 가볍다. 근력은 양쪽 다리에서 조금 떨어져 있다. 12유도 심",
+   "text": "Nephrology Two Days of Leg Weakness and a Slow Pulse in a Man in His Late Sixties with Advanced Kidney Disease Taking Two Blood Pressure Pills hyperkalemia ckd ecg KMLE 2026 / Claude 68세 남자가 이틀 전부터 다리에 힘이 빠지고 기운이 없어 왔다. 당뇨병성 콩팥병으로 만성콩팥병 4기(사구체여과율 18 mL/min/1.73 m²)이고, 혈압약으로 리시노프릴을 먹다가 한 달 전 단백뇨가 늘어 스피로놀락톤이 더해졌다. 최근 설사나 구토는 없고 소변량은 평소와 같다. 투석을 받은 적은 없다. 의식은 명료하고 숨이 차지 않으며 폐는 깨끗하고 다리 부종은 가볍다. 근력은 양쪽 다리에서 조금 떨어져 있다. 12유도 심전도에서 좁고 뾰족한 T파와 함께 QRS 폭이 0.14초로 넓어져 있고 P파가 낮다. 검사 결과는 다음과 같다. 가장 먼저 투여할 약은? A. 소듐 폴리스티렌 설포네이트 B. 푸로세미드 C. 탄산수소나트륨 D. 인슐린과 포도당 E. 글루콘산칼슘 칼륨 7.4 mEq/L에 뾰족한 T파·넓은 QRS·낮은 P파가 있는 고칼륨혈증 응급이다. 가장 먼저 칼슘을 정맥 투여해 심근 세포막을 안정시키고, 이어서 인슐린·포도당으로 칼륨을 세포 안으로 옮기고 몸 밖으로 빼낸다. 원인인 스피로놀락톤·리시노프릴은 멈춘다."
+  },
+  {
+   "id": "kmle-2026-2123",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Gastroenterology",
+   "subtopic": "Yellow Eyes Noticed after Two Days of Little Food during a Stomach Bug in a Healthy Man in His Early Twenties",
+   "tags": [
+    "jaundice",
+    "bilirubin",
+    "mechanism"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-09",
+   "path": "content/kmle/2026/kmle-2026-2123.md",
+   "snippet": "22세 남자가 이틀 동안 장염으로 거의 먹지 못한 뒤 눈이 노래진 것을 알고 왔다. 설사는 어제 멎었다. 소변 색은 평소와 같고 대변 색도 정상이다. 가려움이나 복통은 없다. 술은 거의 마시지 않고 복용하는 약이나 건강보조식품은 없다. 2년 전 신체검사에서 빌리루빈이 조금 높다는 말을 들었지만 다시 확인하지는 않았다. 가족 가운데 빈혈이나 쓸개 수술을 받은 사람은 없다. 공막에 가벼운 황달이 있고 간과 비장은 만져지지 않는다.",
+   "text": "Gastroenterology Yellow Eyes Noticed after Two Days of Little Food during a Stomach Bug in a Healthy Man in His Early Twenties jaundice bilirubin mechanism KMLE 2026 / Claude 22세 남자가 이틀 동안 장염으로 거의 먹지 못한 뒤 눈이 노래진 것을 알고 왔다. 설사는 어제 멎었다. 소변 색은 평소와 같고 대변 색도 정상이다. 가려움이나 복통은 없다. 술은 거의 마시지 않고 복용하는 약이나 건강보조식품은 없다. 2년 전 신체검사에서 빌리루빈이 조금 높다는 말을 들었지만 다시 확인하지는 않았다. 가족 가운데 빈혈이나 쓸개 수술을 받은 사람은 없다. 공막에 가벼운 황달이 있고 간과 비장은 만져지지 않는다. 소변 빌리루빈은 음성이다. 검사 결과는 다음과 같다. 이 황달의 기전으로 가장 적절한 것은? A. 적혈구 파괴 증가 B. 포합 빌리루빈의 간 재흡수 장애 C. 빌리루빈 포합 효소 활성 감소 D. 포합 빌리루빈의 모세담관 배출 장애 E. 간외 담관 폐쇄 비포합(간접) 빌리루빈만 오르고 간효소·용혈 지표가 정상이며 금식 뒤 드러났다 — 길버트증후군이다. UGT1A1 유전자 이상으로 빌리루빈 포합 효소(UDP 글루쿠론산전이효소) 활성이 정상의 10~35 %로 줄어 있다."
+  },
+  {
+   "id": "kmle-2026-2122",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Gastroenterology",
+   "subtopic": "The Fourth Hospital Day after Banding for Vomited Blood with No Further Bleeding in a Man in His Mid-fifties with Alcohol-related Liver Disease",
+   "tags": [
+    "cirrhosis",
+    "varices",
+    "portal-hypertension"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-09",
+   "path": "content/kmle/2026/kmle-2026-2122.md",
+   "snippet": "54세 남자가 알코올 간경화증으로 치료받던 중 나흘 전 피를 토해 입원하였다. 입원 당일 테를리프레신과 세프트리악손을 시작하고 내시경으로 식도정맥류 결찰술을 받았다. 그 뒤 72시간 동안 재출혈은 없고 헤모글로빈은 9.6 g/dL에서 그대로이며, 오늘로 테를리프레신 투여가 끝난다. 술은 입원 뒤 마시지 않았다. 천식은 없고, 의식은 명료하며 손떨림은 없다. 복수는 소량으로 이뇨제 없이 지낸다. 간경화증 중증도는 Child Pu",
+   "text": "Gastroenterology The Fourth Hospital Day after Banding for Vomited Blood with No Further Bleeding in a Man in His Mid-fifties with Alcohol-related Liver Disease cirrhosis varices portal-hypertension KMLE 2026 / Claude 54세 남자가 알코올 간경화증으로 치료받던 중 나흘 전 피를 토해 입원하였다. 입원 당일 테를리프레신과 세프트리악손을 시작하고 내시경으로 식도정맥류 결찰술을 받았다. 그 뒤 72시간 동안 재출혈은 없고 헤모글로빈은 9.6 g/dL에서 그대로이며, 오늘로 테를리프레신 투여가 끝난다. 술은 입원 뒤 마시지 않았다. 천식은 없고, 의식은 명료하며 손떨림은 없다. 복수는 소량으로 이뇨제 없이 지낸다. 간경화증 중증도는 Child Pugh B(8점)다. 결찰 부위에 대해서는 반복 결찰 일정이 잡혀 있다. 재출혈을 막기 위해 지금 시작할 약으로 가장 적절한 것은? A. 카르베딜롤 B. 이소소르비드 일질산염 C. 옥트레오타이드 D. 스피로놀락톤 E. 에소메프라졸 급성 정맥류 출혈이 멎고 혈관수축제를 끝내는 3~5일째에 재출혈 예방(2차 예방)을 시작한다. 2차 예방은 비선택 베타차단제와 반복 내시경 결찰의 병용이다. 천식이 없고 혈압이 유지되어 카르베딜롤을 쓸 수 있다."
+  },
+  {
+   "id": "kmle-2026-2121",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Pulmonology",
+   "subtopic": "Three Weeks of Fever, Dry Cough and Right-sided Chest Pain with Fluid at the Right Lung Base in a Man in His Mid-thirties",
+   "tags": [
+    "pleural-effusion",
+    "thoracentesis",
+    "tuberculosis"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-09",
+   "path": "content/kmle/2026/kmle-2026-2121.md",
+   "snippet": "34세 남자가 3주 전부터 저녁마다 열이 나고 마른기침과 숨을 깊이 쉴 때 오른쪽 가슴이 찌르는 듯 아파 왔다. 이 기간에 체중이 4 kg 줄었다. 담배는 피우지 않고 직업은 물류창고 관리자다. 기침에 고름 가래나 피는 없고 다리가 붓거나 누우면 숨이 찬 일은 없다. 다리 통증이나 최근 장거리 이동·수술은 없다. 오른쪽 아래 가슴에서 타진음이 둔탁하고 호흡음이 줄어 있다. 목정맥은 부어 있지 않고 다리 부종은 없다. 흉부 X선",
+   "text": "Pulmonology Three Weeks of Fever, Dry Cough and Right-sided Chest Pain with Fluid at the Right Lung Base in a Man in His Mid-thirties pleural-effusion thoracentesis tuberculosis KMLE 2026 / Claude 34세 남자가 3주 전부터 저녁마다 열이 나고 마른기침과 숨을 깊이 쉴 때 오른쪽 가슴이 찌르는 듯 아파 왔다. 이 기간에 체중이 4 kg 줄었다. 담배는 피우지 않고 직업은 물류창고 관리자다. 기침에 고름 가래나 피는 없고 다리가 붓거나 누우면 숨이 찬 일은 없다. 다리 통증이나 최근 장거리 이동·수술은 없다. 오른쪽 아래 가슴에서 타진음이 둔탁하고 호흡음이 줄어 있다. 목정맥은 부어 있지 않고 다리 부종은 없다. 흉부 X선에서 오른쪽에 중등량의 흉수가 보이고 폐 실질의 경화나 종괴는 보이지 않는다. 흉수천자 결과는 다음과 같다. 가장 가능성이 높은 원인은? A. 부폐렴성 흉수 B. 악성 흉수 C. 결핵성 흉막염 D. 심부전에 의한 흉수 E. 폐색전증에 의한 흉수 삼출성이며 림프구가 우세하고 ADA가 높은 젊은 환자의 흉수다. 우리나라처럼 결핵이 흔한 곳에서 림프구 우세 삼출액에 ADA 40 IU/L 이상이면 결핵성 흉막염 가능성이 높다."
+  },
+  {
+   "id": "kmle-2026-2120",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Pulmonology",
+   "subtopic": "Seven Weeks of Cough That Outlasted Antibiotics for a Right Lower Lung Infection with a Fixed Wheeze in a Heavy Smoker in His Mid-sixties",
+   "tags": [
+    "lung-cancer",
+    "nonresolving-pneumonia",
+    "smoker"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-09",
+   "path": "content/kmle/2026/kmle-2026-2120.md",
+   "snippet": "66세 남자가 7주 전 오른쪽 아래 폐렴으로 아목시실린 클라불란산을 10일 먹은 뒤 열은 내렸지만 기침이 계속되어 왔다. 2주 전부터 가래에 피가 두 번 섞였고 석 달 동안 체중이 3 kg 줄었다. 하루 한 갑씩 50년 담배를 피웠고 지금도 피운다. 결핵을 앓은 적은 없고 결핵 환자와 접촉한 적도 없다. 청진에서 오른쪽 아래 가슴에 높은 음의 쌕쌕거림이 같은 자리에서만 들리고 기침을 해도 사라지지 않는다. 목·빗장뼈 위 림프절",
+   "text": "Pulmonology Seven Weeks of Cough That Outlasted Antibiotics for a Right Lower Lung Infection with a Fixed Wheeze in a Heavy Smoker in His Mid-sixties lung-cancer nonresolving-pneumonia smoker KMLE 2026 / Claude 66세 남자가 7주 전 오른쪽 아래 폐렴으로 아목시실린 클라불란산을 10일 먹은 뒤 열은 내렸지만 기침이 계속되어 왔다. 2주 전부터 가래에 피가 두 번 섞였고 석 달 동안 체중이 3 kg 줄었다. 하루 한 갑씩 50년 담배를 피웠고 지금도 피운다. 결핵을 앓은 적은 없고 결핵 환자와 접촉한 적도 없다. 청진에서 오른쪽 아래 가슴에 높은 음의 쌕쌕거림이 같은 자리에서만 들리고 기침을 해도 사라지지 않는다. 목·빗장뼈 위 림프절은 만져지지 않는다. 흉부 CT에서 오른쪽 아래엽 기관지 입구를 막는 2.5 cm 기관지 안 병변과 그 뒤쪽의 경화·부분 무기폐가 보이며, 종격동 림프절은 커져 있지 않다. 다음으로 시행할 검사로 가장 적절한 것은? A. CT 유도 경피 폐생검 B. 기관지내시경 C. 객담 세포검사 D. 6주 뒤 흉부 CT 추적 E. 양전자방출단층촬영 중증 흡연자의 낫지 않는 폐렴과 한 자리의 고정된 쌕쌕거림은 기관지를 막는 폐암(폐쇄 후 폐렴)을 시사하고, CT에서 기관지 안 중심부 병변이 보인다. 중심부·기관지 안 병변은 기관지내시경으로 직접 보고 조직을 얻는 것이 진단 수율이 높다."
+  },
+  {
+   "id": "kmle-2026-2119",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Pulmonology",
+   "subtopic": "Six Months of Night-time Cough and Wheeze a Few Times a Month with Colds and Cold Air in an Office Worker in Her Mid-twenties",
+   "tags": [
+    "asthma",
+    "inhaler",
+    "gina"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-09",
+   "path": "content/kmle/2026/kmle-2026-2119.md",
+   "snippet": "26세 여자 사무직 회사원이 6개월 전부터 감기에 걸리거나 찬 공기를 마시면 밤에 기침과 쌕쌕거림이 생겨 왔다. 증상은 한 달에 두세 번이고 밤에 깨는 일은 한 달에 한 번쯤이며, 일상생활이나 운동에는 지장이 없다. 그동안 따로 쓴 약은 없고, 응급실에 가거나 먹는 스테로이드를 쓴 적은 없다. 담배는 피우지 않고 반려동물은 없다. 어릴 때 알레르기비염이 있었다. 지금은 증상이 없어 청진에서 쌕쌕거림이 들리지 않고 콧속 점막이 ",
+   "text": "Pulmonology Six Months of Night-time Cough and Wheeze a Few Times a Month with Colds and Cold Air in an Office Worker in Her Mid-twenties asthma inhaler gina KMLE 2026 / Claude 26세 여자 사무직 회사원이 6개월 전부터 감기에 걸리거나 찬 공기를 마시면 밤에 기침과 쌕쌕거림이 생겨 왔다. 증상은 한 달에 두세 번이고 밤에 깨는 일은 한 달에 한 번쯤이며, 일상생활이나 운동에는 지장이 없다. 그동안 따로 쓴 약은 없고, 응급실에 가거나 먹는 스테로이드를 쓴 적은 없다. 담배는 피우지 않고 반려동물은 없다. 어릴 때 알레르기비염이 있었다. 지금은 증상이 없어 청진에서 쌕쌕거림이 들리지 않고 콧속 점막이 약간 창백하다. 흉부 X선은 정상이다. 폐기능검사 결과는 다음과 같다. 가장 적절한 치료는? A. 필요시 살부타몰 흡입 B. 필요시 부데소니드 포르모테롤 흡입 C. 매일 몬테루카스트 복용 D. 매일 플루티카손 살메테롤 흡입 E. 경구 프레드니솔론 5일 가역적 기류제한(기관지확장제 후 FEV1 +14 %, +290 mL)으로 천식이 확인되고, 증상이 한 달에 두세 번인 경증 천식이다. GINA는 경증 천식에서도 흡입 스테로이드 없이 속효성 베타작용제만 쓰지 않도록 하고, 필요할 때 저용량 부데소니드 포르모테롤을 쓰는 것을 권한다."
+  },
+  {
+   "id": "kmle-2026-2118",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "Two Weeks of Lightheadedness and a Brief Faint This Morning with a Slow Pulse in a Man in His Early Seventies Taking No Medicines",
+   "tags": [
+    "bradyarrhythmia",
+    "ecg",
+    "syncope"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-09",
+   "path": "content/kmle/2026/kmle-2026-2118.md",
+   "snippet": "72세 남자가 2주 전부터 일어설 때 어질어질하고 오늘 아침 세수를 하다 잠깐 쓰러졌다가 1분 안에 깨어나 왔다. 쓰러지기 전 가슴 두근거림이나 흉통은 없었고, 깨어난 뒤 혼동이나 혀 깨묾·요실금은 없었다. 고혈압·당뇨병은 없고 복용하는 약은 없다. 최근 고열이나 진드기에 물린 적은 없다. 의식은 명료하고 목정맥에서 때때로 크게 솟는 파동이 보이며, 첫째 심음의 세기가 박동마다 달라진다. 심잡음은 없고 폐는 깨끗하며 신경학적 ",
+   "text": "Cardiology Two Weeks of Lightheadedness and a Brief Faint This Morning with a Slow Pulse in a Man in His Early Seventies Taking No Medicines bradyarrhythmia ecg syncope KMLE 2026 / Claude 72세 남자가 2주 전부터 일어설 때 어질어질하고 오늘 아침 세수를 하다 잠깐 쓰러졌다가 1분 안에 깨어나 왔다. 쓰러지기 전 가슴 두근거림이나 흉통은 없었고, 깨어난 뒤 혼동이나 혀 깨묾·요실금은 없었다. 고혈압·당뇨병은 없고 복용하는 약은 없다. 최근 고열이나 진드기에 물린 적은 없다. 의식은 명료하고 목정맥에서 때때로 크게 솟는 파동이 보이며, 첫째 심음의 세기가 박동마다 달라진다. 심잡음은 없고 폐는 깨끗하며 신경학적 결손은 없다. 응급실에서 찍은 리듬 심전도는 그림과 같다. 가장 가능성이 높은 진단은? A. 동기능부전증후군 B. 1도 방실차단 C. 모비츠 1형 방실차단 D. 3도 방실차단 E. 모비츠 2형 방실차단 P파는 규칙적으로 더 빠르게, QRS는 규칙적으로 느리게 뛰며 PR 간격이 일정한 관계 없이 달라진다 — 방실해리를 동반한 3도(완전) 방실차단이다. 목정맥의 큰 파동(대포 a파)과 박동마다 다른 첫째 심음이 같은 해리를 진찰로 보여 준다."
+  },
   {
    "id": "usmle-2026-0338",
    "type": "usmle",
@@ -322,6 +610,57 @@ window.MEDKOS_INDEX = {
    "path": "content/usmle/usmle-2026-0327.md",
    "snippet": "A 26 year old woman comes to the physician because of 2 weeks of nausea and breast tenderness. Her last menstrual period was 7 weeks ago. Three months ago, she had a positive interferon gamma release assay during employment screening at a h",
    "text": "Pharmacology Nausea and a Positive Pregnancy Test in a 26-Year-Old Who Never Missed a Pill, Three Months Into Treatment for a Positive Tuberculosis Blood Test rifampin cyp3a4-induction drug-interaction oral-contraceptive latent-tuberculosis USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 71장 Principles of Clinical Pharmacology; Harrison's Principles of Internal Medicine, 22e. 183장 Tuberculosis) A 26 year old woman comes to the physician because of 2 weeks of nausea and breast tenderness. Her last menstrual period was 7 weeks ago. Three months ago, she had a positive interferon gamma release assay during employment screening at a hospital; a chest x ray showed no abnormalities, and she began a 4 month course of daily rifampin. She has taken a combined oral contraceptive pill containing ethinyl estradiol and norethindrone every day for 5 years and reports that she has not missed any doses and has not had vomiting or diarrhea. She takes no other medications and no herbal supplements. She has no history of pelvic surgery. Her vital signs are shown. Physical examination shows no abnormalities. A urine pregnancy test is positive. Laboratory results are shown. Which of the following best explains the failure of her contraception? A. Reduced intestinal absorption of the hormones B. Inhibition of hepatic cytochrome P450 3A4 C. Loss of gut bacteria that recycle ethinyl estradiol D. Increased hepatic metabolism of the hormones E. Displacement of the hormones from plasma proteins 잠복결핵 치료로 rifampin 을 3개월째 먹는 중, 피임약을 빠뜨리지 않았는데 임신했다. rifampin 은 PXR 를 통해 간 CYP3A4 를 강하게 유도해 ethinyl estradiol · norethindrone 의 대사를 늘리고 혈중 농도를 떨어뜨린다. 효소 억제는 반대로 농도를 올리고, 장내세균 설명은 근거가 약하다."
+  },
+  {
+   "id": "paper-2026-1032",
+   "type": "paper",
+   "unit": "",
+   "topic": "Surgery",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Foot and ankle surgery : official journal of the European Society of Foot and Ankle Surgeons",
+   "confidence": "medium",
+   "date": "2026-12-08",
+   "path": "content/papers/2026/2026-12-08_paper-2026-1032_evaluating_artificial_intelligence_in_foot_and_ankle_surgica.md",
+   "snippet": "Title Evaluating artificial intelligence in foot and ankle surgical decision making Authors Embaby Osama M, Elalfy Mohamed M Journal / DOI Foot and ankle surgery : official journal of the European Society of Foot and Ankle Surgeons · DOI: 1",
+   "text": "Surgery scraped pubmed PubMed / Foot and ankle surgery : official journal of the European Society of Foot and Ankle Surgeons Title Evaluating artificial intelligence in foot and ankle surgical decision making Authors Embaby Osama M, Elalfy Mohamed M Journal / DOI Foot and ankle surgery : official journal of the European Society of Foot and Ankle Surgeons · DOI: 10.1016/j.fas.2026.12.002 · PMID: 43149451 https://pubmed.ncbi.nlm.nih.gov/43149451/ Abstract BACKGROUND: Artificial intelligence (AI) can classify fractures and automate foot and ankle measurements, but technical accuracy does not establish whether surgical decisions improve. OBJECTIVE: To examine how clinical reference standards, independent validation and consequences of error influence the clinical readiness of AI for decision support in foot and ankle surgery. METHODS: This focused narrative review appraised representative primary studies, related imaging techniques, and reporting and regulatory guidance identified using PubMed/MEDLINE and reference searching, with selected updates through 5 November 2026. Evidence was organised by clinical task and evaluation stage; no systematic screening or meta analysis was undertaken. RESULTS: Independent testing has revealed variation in model performance: a malleolar fracture model's weighted mean AUC fell from 0.95 internally to 0.86 in an external cohort, while a WBCT segmentation model achieved a mean Dice score of 0.95 without demonstrating improved clinical outcomes. In ankle MRI, an externally tested ligament model was also assessed in a clinician assisted reader study, with improved diagnostic performance. Across fracture instability, deformity, MRI, arthroplasty, wound care and postoperative communication, evidence that AI improves treatment decisions or patient outcomes remains limited. We introduce a decision focused framework linking reference standards, validation stage, harms from incorrect results and meaningful clinical endpoints. CONCLUSIONS: Promising AI tools require reliable reference standards, external testing, clinician comparison studies and prospective outcome evaluation before routine use. Technical success should not be equated with clinical benefit. LEVEL OF EVIDENCE: V. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1031",
+   "type": "paper",
+   "unit": "",
+   "topic": "Laboratory Medicine",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Journal of voice : official journal of the Voice Foundation",
+   "confidence": "medium",
+   "date": "2026-12-08",
+   "path": "content/papers/2026/2026-12-08_paper-2026-1031_cepstral_and_multiparametric_acoustic_measures_in_children_s.md",
+   "snippet": "Title Cepstral and Multiparametric Acoustic Measures in Children's Voices: Diagnostic Accuracy and Cutoff Points Authors Ferreira Marina Peluci Malta Carvalho, Nunes Raquel Buzelin, Gama Ana Cristina Côrtes Journal / DOI Journal of voice : ",
+   "text": "Laboratory Medicine scraped pubmed PubMed / Journal of voice : official journal of the Voice Foundation Title Cepstral and Multiparametric Acoustic Measures in Children's Voices: Diagnostic Accuracy and Cutoff Points Authors Ferreira Marina Peluci Malta Carvalho, Nunes Raquel Buzelin, Gama Ana Cristina Côrtes Journal / DOI Journal of voice : official journal of the Voice Foundation · DOI: 10.1016/j.jvoice.2026.11.045 · PMID: 43149400 https://pubmed.ncbi.nlm.nih.gov/43149400/ Abstract OBJECTIVES: To investigate the diagnostic accuracy and determine cutoff points for the cepstral acoustic measures Cepstral Peak Prominence (CPP) and Smoothed Cepstral Peak Prominence (CPPS) obtained from sustained vowel and speech tasks, and for the multiparametric acoustic indices Acoustic Voice Quality Index (AVQI) and Acoustic Breathiness Index (ABI) in children aged 6 to 10 years. METHODS: This cross sectional analytical observational study included 358 children from public and private schools in Belo Horizonte, Brazil. Voice samples were classified by four experienced speech language pathologists through auditory perceptual assessment into voices without vocal deviation (n = 304) or dysphonic voices (n = 54). Sustained vowel [a] and continuous speech samples were analyzed to obtain the acoustic measures. Receiver operating characteristic (ROC) curve analysis was performed considering the area under the curve, sensitivity, specificity, and accuracy. RESULTS: Children with dysphonia showed higher AVQI and ABI values and lower CPP and CPPS values for both sustained vowel and speech. All measures were able to discriminate between voices without vocal deviation and dysphonic voices. Among the measures investigated, AVQI showed the best diagnostic performance. The cutoff points obtained differed from those previously proposed for Brazilian children. CONCLUSIONS: AVQI, ABI, CPP, and CPPS demonstrated the ability to discriminate between children with voices without vocal deviation and those with dysphonic voices. AVQI showed good discriminative ability and the best diagnostic performance among the measures investigated, whereas ABI and the cepstral measures showed fair discriminative ability. The different cutoff points identified reinforce the need for further studies to validate these values before their clinical application in the Brazilian pediatric population. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1030",
+   "type": "paper",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / British journal of anaesthesia",
+   "confidence": "medium",
+   "date": "2026-12-08",
+   "path": "content/papers/2026/2026-12-08_paper-2026-1030_perioperative_discontinuation_of_sglt2_inhibitors_and_cardia.md",
+   "snippet": "Title Perioperative discontinuation of SGLT2 inhibitors and cardiac complications after noncardiac surgery. Response to Br J Anaesth 2026; 137: 1551 2 Authors Haziri Fisnik, Durak Koray, Mueller Christian Journal / DOI British journal of an",
+   "text": "Cardiology scraped pubmed PubMed / British journal of anaesthesia Title Perioperative discontinuation of SGLT2 inhibitors and cardiac complications after noncardiac surgery. Response to Br J Anaesth 2026; 137: 1551 2 Authors Haziri Fisnik, Durak Koray, Mueller Christian Journal / DOI British journal of anaesthesia · DOI: 10.1016/j.bja.2026.09.047 · PMID: 43149421 https://pubmed.ncbi.nlm.nih.gov/43149421/ Abstract (PubMed에 초록 없음) Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
   },
   {
    "id": "cn.gs.coronary-stent-noncardiac-surgery.dapt-timing",
