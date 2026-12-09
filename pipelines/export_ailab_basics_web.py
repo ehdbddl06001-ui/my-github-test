@@ -8,7 +8,7 @@ AI 랩의 12주 실습 앞에 두는 0주차 트랙이다(2026-12-09). 카드 �
   kind: basics · stage(1~5) · order(단계 안 순서) · lab(실험 위젯 열쇠 — docs/ailab-labs*.js 에 등록된 것) ·
   subtopic(카드 제목) · minutes(읽고 만지는 데 드는 분) · bridge(닿는 과목: 예방의학 · 의학통계 · 내 실습 …)
 본문 절(이 이름 그대로, 이 순서):
-  ## 한 줄 / ## 개념 / ## 실험 / ## 통계 · 예방의학 연결 / ## 검증 체크 / ## 퀴즈
+  ## 한 줄 / ## 개념 / ## 실험 / ## 통계 · 예방의학 연결 / ## 검증 체크 / (## 연구로 잇기 — 6단계부터 필수) / ## 퀴즈
 퀴즈 문항:
   ### <발문>
   1. 선지 … 4. 선지
@@ -49,11 +49,19 @@ STAGES = [
     {"n": 5, "key": "now", "title": "지금의 AI — 임베딩에서 LLM 까지",
      "blurb": "말을 숫자로 바꾸고, 어디를 볼지 정하고, 다음 낱말을 고른다. 그리고 그것을 어떻게 검증하나.",
      "bridge": "내 실습 · 의료 LLM 평가"},
+    {"n": 6, "key": "gap", "title": "연구의 빈 곳 — 아직 답이 얇은 질문",
+     "blurb": "진료에 넣기 전에 꼭 걸리는데 근거가 얇은 자리. 신뢰 · 안전, 인과 · 역학 방법, 새 모델 · 새 자료, 연구 실무.",
+     "bridge": "예방의학(역학 방법) · 연구 설계 · 내 연구"},
+    {"n": 7, "key": "far", "title": "먼 곳에서 온 아이디어 — 수학이 유전체를 만날 때",
+     "blurb": "매듭 · 한붓그리기 · 쿠폰 모으기 · 오류정정부호 · 정이십면체. 의학과 멀어 보이는 생각이 닿은 자리와, 아직 안 닿은 가지.",
+     "bridge": "수학 · 분자생물학 · 약리학 · 진단검사의학"},
 ]
 
 SECTIONS = [("한 줄", "one"), ("개념", "concept"), ("실험", "labNote"),
             ("통계 · 예방의학 연결", "bridge"), ("검증 체크", "check"), ("퀴즈", "quiz")]
 QUIZ_MIN = 3
+RESEARCH = ("연구로 잇기", "research")     # 선택 절 — 6단계부터는 필수(왜 빈 곳인가 · 연구 질문 예 · 필요한 자료 · 내 첫 걸음)
+RESEARCH_FROM = 6
 
 
 def split_sections(body: str) -> dict[str, str]:
@@ -136,9 +144,10 @@ def build_card(path: Path) -> tuple[dict | None, list[str]]:
         "tags": [str(x) for x in (m.get("tags", []) or [])],
         "confidence": str(m.get("confidence", "") or ""),
         "date": str(m.get("date", "") or ""),
+        "group": str(m.get("group", "") or ""),      # 단계 안의 묶음 이름(6단계의 네 묶음 등 — 없어도 된다)
     }
     if card["stage"] not in [s["n"] for s in STAGES]:
-        errs.append("stage 가 1~5 가 아니다")
+        errs.append(f"stage 가 1~{len(STAGES)} 이 아니다")
     if not isinstance(card["order"], int):
         errs.append("order(단계 안 순서, 정수)가 없다")
     if not card["title"]:
@@ -151,6 +160,9 @@ def build_card(path: Path) -> tuple[dict | None, list[str]]:
             errs.append(f"「## {name}」 절이 없거나 비었다")
         if key != "quiz":
             card[key] = text
+    card[RESEARCH[1]] = sec.get(RESEARCH[0], "")
+    if isinstance(card["stage"], int) and card["stage"] >= RESEARCH_FROM and not card[RESEARCH[1]]:
+        errs.append(f"「## {RESEARCH[0]}」 절이 없다({RESEARCH_FROM}단계부터 필수)")
     quiz, qerrs = parse_quiz(sec.get("퀴즈", ""))
     errs += qerrs
     if len(quiz) < QUIZ_MIN:

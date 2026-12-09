@@ -24,7 +24,8 @@ sys.path.insert(0, str(HERE))
 import export_ailab_basics_web as B  # noqa: E402
 import export_ailab_web as A  # noqa: E402
 
-UI_FILES = ("ailab-basics.css", "ailab-basics-app.js", "ailab-labs.js", "ailab-labs-2.js")
+UI_FILES = ("ailab-basics.css", "ailab-basics-app.js", "ailab-labs.js", "ailab-labs-2.js",
+            "ailab-labs-3.js", "ailab-labs-4.js")
 COLOR = re.compile(r"#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(")
 
 
@@ -62,6 +63,17 @@ class Cards(unittest.TestCase):
         self.assertEqual(seen, sorted(seen), "번들은 단계 · 순서대로")
         self.assertTrue(all(c["stage"] in stages for c in self.cards))
         self.assertEqual({c["stage"] for c in self.cards}, stages, "빈 단계가 있다")
+
+    def test_research_section_from_stage_6(self):
+        """6단계(연구의 빈 곳) · 7단계(먼 곳에서 온 아이디어) 카드는 「연구로 잇기」 절을 반드시 가진다."""
+        late = [c for c in self.cards if c["stage"] >= B.RESEARCH_FROM]
+        self.assertGreaterEqual(len(late), 10)
+        for c in late:
+            self.assertTrue(c["research"].strip(), f"{c['id']}: 연구로 잇기 없음")
+            for head in ("이미 이어진 곳", "아직 빈 곳", "연구 질문 예", "내 첫 걸음"):
+                self.assertIn(head, c["research"], f"{c['id']}: 「{head}」 줄이 없다")
+        for c in (c for c in self.cards if c["stage"] >= 7):
+            self.assertIn("검증 안 된 추측", c["research"], f"{c['id']}: 추측은 추측이라고 적는다")
 
     def test_every_lab_is_registered_and_used_once(self):
         keys = B.lab_keys()
@@ -109,10 +121,20 @@ class Shell(unittest.TestCase):
     def test_page_loads_theme_first_and_scripts_in_order(self):
         html = (DOCS / "ailab-basics.html").read_text(encoding="utf-8")
         self.assertLess(html.index("theme.js"), html.index("style.css"))
-        order = ["ailab_basics.js", "ailab-labs.js", "ailab-labs-2.js", "ailab-basics-app.js"]
+        order = ["ailab_basics.js", "ailab-labs.js", "ailab-labs-2.js", "ailab-labs-3.js", "ailab-labs-4.js",
+                 "ailab-basics-app.js"]
         at = [html.index(f'src="{n}') for n in order]
         self.assertEqual(at, sorted(at))
         self.assertIn('id="abRoot"', html)
+
+    def test_research_map_and_memo_are_wired(self):
+        """연구 지도 모음(#research) · 내 메모 · 틀린 문항 다시 풀기가 화면에 이어져 있다."""
+        app = (DOCS / "ailab-basics-app.js").read_text(encoding="utf-8")
+        for needle in ('h === "research"', 'data-go="research"', "medkos_ailab_ideas", "medkos_ailab_branches",
+                       'data-retry="wrong"', "data-memo"):
+            self.assertIn(needle, app, needle)
+        self.assertIn("medkos_ailab_branches", (DOCS / "ailab-labs-4.js").read_text(encoding="utf-8"))
+        self.assertNotIn("26장", app, "카드 수를 글자로 박아 두지 않는다")
 
     def test_door_and_search_links(self):
         self.assertIn('href="ailab-basics.html"', (DOCS / "ailab.html").read_text(encoding="utf-8"))
@@ -129,7 +151,7 @@ class Progress(unittest.TestCase):
         a, b = app.index("/* <basics-progress>"), app.index("/* </basics-progress> */")
         script = app[a:b] + """
         var cards = [{id:"a",stage:1,quiz:[1,2,3]},{id:"b",stage:1,quiz:[1,2,3]},{id:"c",stage:2,quiz:[1,2,3]}];
-        var prog = {a:{read:true,mission:true,quiz:3}, b:{read:true,quiz:1}};
+        var prog = {a:{read:true,mission:true,quiz:3}, b:{read:true,quiz:1,wrong:[0,2]}};
         var s = summary(cards, prog), sh = shuffled(4, function(){ return 0.3; });
         console.log(JSON.stringify({
           stars:[starsOf(prog.a,3), starsOf(prog.b,3), starsOf(undefined,3), starsOf({quiz:2,mission:true},3)],
@@ -147,6 +169,7 @@ class Progress(unittest.TestCase):
         self.assertEqual(out["sum"]["stars"], 4)
         self.assertEqual(out["sum"]["stage"]["1"], {"total": 2, "done": 1})
         self.assertEqual(out["sh"], [0, 1, 2, 3])                 # 섞어도 선지는 그대로 넷
+        self.assertEqual((out["sum"]["wrong"], out["sum"]["wrongAt"]), (2, "b"))   # 틀린 문항 다시 풀기의 입구
 
 
 if __name__ == "__main__":
