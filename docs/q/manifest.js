@@ -109,7 +109,7 @@ window.MEDKOS_BUNDLES = {
   ],
   [
    "q/concepts-gs.js",
-   "e50fd0f5e4"
+   "ce16431d3f"
   ],
   [
    "q/concepts-heme.js",

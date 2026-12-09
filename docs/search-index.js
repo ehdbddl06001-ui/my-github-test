@@ -5,15 +5,15 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4798,
+  "total": 4799,
   "byType": {
    "usmle": 330,
+   "concept": 283,
    "ailab": 66,
    "paper": 1038,
    "kmle": 2096,
    "imaging": 961,
    "genomics": 22,
-   "concept": 282,
    "basic": 3
   },
   "byTopic": {
@@ -29,8 +29,8 @@ window.MEDKOS_INDEX = {
    "Rheumatology": 157,
    "Endocrinology": 143,
    "Orthopedics": 143,
+   "General Surgery": 140,
    "Hematology-Oncology": 140,
-   "General Surgery": 139,
    "Pulmonology": 137,
    "Surgery": 137,
    "Gastroenterology": 136,
@@ -90,7 +90,7 @@ window.MEDKOS_INDEX = {
   },
   "byConfidence": {
    "high": 3369,
-   "medium": 1425,
+   "medium": 1426,
    "low": 4
   },
   "tagCount": 5659
@@ -216,6 +216,20 @@ window.MEDKOS_INDEX = {
    "path": "content/usmle/usmle-2026-0339.md",
    "snippet": "A 19 year old man is undergoing arthroscopic reconstruction of the right anterior cruciate ligament. He has no medical problems, takes no medications, and has never had surgery; he does not know of any problems with anesthesia in his family",
    "text": "Pharmacology Jaw Stiffness at Intubation, Then a Rising End-Tidal Carbon Dioxide and a Temperature of 39.4 °C Forty Minutes Into Knee Surgery in a 19-Year-Old Man malignant-hyperthermia dantrolene ryanodine-receptor succinylcholine volatile-anesthetic USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 478장 Heat-Related Illnesses; Katzung BG, Vanderah TW, eds. Basic & Clinical Pharmacology. McGraw Hill — Skeletal Muscle Relaxants) A 19 year old man is undergoing arthroscopic reconstruction of the right anterior cruciate ligament. He has no medical problems, takes no medications, and has never had surgery; he does not know of any problems with anesthesia in his family. Anesthesia was induced with propofol and succinylcholine and is being maintained with sevoflurane in oxygen. At intubation, the anesthesiologist noted that his jaw was unusually difficult to open. Forty minutes into the operation, end tidal carbon dioxide rises steadily even though the minute ventilation has been doubled, and his heart rate climbs. His forearms and thighs are now rigid. The soda lime canister is hot to the touch. He has received no antipsychotic or antiemetic drugs. His vital signs are shown. Laboratory results are shown. Sevoflurane is stopped, and he is ventilated with 100% oxygen at a high fresh gas flow. Which of the following best describes the mechanism of action of the most appropriate additional drug for this patient's condition? A. Blockade of nicotinic receptors at the motor end plate B. Inhibition of prostaglandin E2 synthesis in the hypothalamus C. Stimulation of dopamine D2 receptors D. Inhibition of calcium release from the sarcoplasmic reticulum E. Stimulation of GABA B receptors in the spinal cord 숙시닐콜린 · 휘발성 마취제 노출 뒤 교근 경직, 분시환기를 올려도 오르는 호기말 이산화탄소, 전신 근육 경직, 고체온, 고칼륨 · 크레아틴 키나아제 상승 → 악성 고열이다. 유발제를 끊고 단트롤렌을 준다. 단트롤렌은 골격근 근소포체의 리아노딘 수용체(RyR1)를 막아 칼슘 유출을 줄인다."
+  },
+  {
+   "id": "cn.gs.refeeding-syndrome.slow-start-phosphate",
+   "type": "concept",
+   "unit": "",
+   "topic": "General Surgery",
+   "subtopic": "재급식 증후군 — 천천히 시작하고 인·칼륨·마그네슘을 본다",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-12-10",
+   "path": "content/concepts/general-surgery/cn.gs.refeeding-syndrome.slow-start-phosphate.md",
+   "snippet": "판단 — 왜 천천히 시작하나 오래 굶어 적응한 몸은 대사율을 낮추고 버틴다. 탄수화물이 갑자기 들어오면 그 적응이 한꺼번에 풀린다 [[harrison 22: 346장 p.2626]]. 그래서 위험한 시기는 영양을 다시 시작한 첫 주이고, 막는 방법은 속도 조절과 전해질 감시다 [[harrison 22: 346장 p.2626]]. 결핍은 시작 전 혈액검사에서 숨어 있다가 세포 안으로 옮겨 가며 드러난다 — 한 번 정상이라고 안심",
+   "text": "General Surgery 재급식 증후군 — 천천히 시작하고 인·칼륨·마그네슘을 본다 재급식 증후군(refeeding syndrome) 판단 — 왜 천천히 시작하나 오래 굶어 적응한 몸은 대사율을 낮추고 버틴다. 탄수화물이 갑자기 들어오면 그 적응이 한꺼번에 풀린다 [[harrison 22: 346장 p.2626]]. 그래서 위험한 시기는 영양을 다시 시작한 첫 주이고, 막는 방법은 속도 조절과 전해질 감시다 [[harrison 22: 346장 p.2626]]. 결핍은 시작 전 혈액검사에서 숨어 있다가 세포 안으로 옮겨 가며 드러난다 — 한 번 정상이라고 안심하지 않는다 [[harrison 22: 346장 p.2624]]. 기전 — 인슐린이 바꾸는 것 탄수화물이 인슐린 분비를 자극한다. 인슐린은 포도당 6 인산 · 글리코겐 합성을 일으켜 인을 써 버리고, 새 세포 합성 · 질소 저류와 함께 칼륨 · 마그네슘도 세포 안으로 들인다. 동시에 콩팥의 나트륨 배설을 줄여 세포외액을 늘리고, 낮아져 있던 대사율을 끌어올려 위축된 좌심실에 일을 더한다 [[harrison 22: 346장 p.2626]]. 선택 — 속도 · 나트륨 · 티아민 · 감시 탄수화물은 적게 시작해 천천히 올리고, 나트륨은 크게 줄인다 — 재급식 부종을 줄인다 [[harrison 22: 346장 p.2626]]. 정맥영양을 시작할 때 포도당은 하루 200 g 을 넘기지 않는다 [[harrison 22: 346장 p.2624]]. 시작 전에 요소 · 크레아티닌 · 전해질 · 포도당 · 마그네슘 · 인 · 칼슘을 재고, 처음 며칠은 자주 다시 잰 뒤 주 2회로 줄인다 [[harrison 22: 346장 p.2624]]. 인 · 칼륨 · 마그네슘이 떨어지면 보충한다 [[harrison 22: 346장 p.2626]]. 권고와 예외 포도당 수액 하나만으로도 급성 티아민 결핍 뇌병증이 생길 수 있다 — 예방할 수 있는 합병증이다 [[harrison 22: 346장 p.2626]]. 위축된 심장을 가진 환자는 좌심부전 · 부정맥이 생길 수 있다 [[harrison 22: 346장 p.2626]]. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 346장 p.2620~2626)"
   },
   {
    "id": "paper-prep-04",
