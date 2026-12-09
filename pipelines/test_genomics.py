@@ -193,7 +193,7 @@ class Rules(unittest.TestCase):
         r = subprocess.run([node, "-e", script], capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(r.returncode, 0, r.stderr)
         out = json.loads(r.stdout)
-        self.assertEqual([(s["turns"], s["mine"], s["draft"]) for s in out["st"]], [[1, True, False], [2, False, True], [0, True, False]])
+        self.assertEqual([[s["turns"], s["mine"], s["draft"]] for s in out["st"]], [[1, True, False], [2, False, True], [0, True, False]])
         self.assertEqual(out["sum"], {"total": 3, "full": 2, "read": 1, "next": "c"})
         self.assertEqual(out["ask"], {"total": 3, "yes": 1, "no": 1})
         self.assertEqual(out["link"], ["https://pubmed.ncbi.nlm.nih.gov/12345678/", "https://arxiv.org/abs/2101.01234", "https://arxiv.org/abs/cond-mat/0106359",
