@@ -1,7 +1,7 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/concepts · content/papers  →  `python pipelines/export_related_web.py`로 재생성
 window.MEDKOS_RELATED = {
- "generated": "2026-12-08",
+ "generated": "2026-12-09",
  "concepts": {
   "cn.allergy.anaphylaxis.im-epinephrine-first": [
    {
@@ -38,6 +38,11 @@ window.MEDKOS_RELATED = {
   ],
   "cn.cardio.aortic-stenosis.valve-replacement-timing": [
    {
+    "id": "paper-2026-1034",
+    "how": "t",
+    "term": "aortic stenosis"
+   },
+   {
     "id": "paper-2026-0885",
     "how": "t",
     "term": "aortic stenosis"
@@ -45,6 +50,11 @@ window.MEDKOS_RELATED = {
   ],
   "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation": [
    {
+    "id": "paper-2026-1033",
+    "how": "t",
+    "term": "atrial fibrillation"
+   },
+   {
     "id": "paper-2026-1028",
     "how": "t",
     "term": "atrial fibrillation"
@@ -76,17 +86,17 @@ window.MEDKOS_RELATED = {
    },
    {
     "id": "paper-2026-0781",
-    "how": "t",
-    "term": "atrial fibrillation"
-   },
-   {
-    "id": "paper-2026-0670",
     "how": "t",
     "term": "atrial fibrillation"
    }
   ],
   "cn.cardio.atrial-fibrillation.hfref-rate-control-drug": [
    {
+    "id": "paper-2026-1033",
+    "how": "t",
+    "term": "atrial fibrillation"
+   },
+   {
     "id": "paper-2026-1028",
     "how": "t",
     "term": "atrial fibrillation"
@@ -118,11 +128,6 @@ window.MEDKOS_RELATED = {
    },
    {
     "id": "paper-2026-0781",
-    "how": "t",
-    "term": "atrial fibrillation"
-   },
-   {
-    "id": "paper-2026-0670",
     "how": "t",
     "term": "atrial fibrillation"
    }
@@ -653,6 +658,13 @@ window.MEDKOS_RELATED = {
     "id": "paper-2026-0391",
     "how": "t",
     "term": "acute kidney injury"
+   }
+  ],
+  "cn.neuro.multiple-sclerosis.dissemination-diagnosis": [
+   {
+    "id": "paper-2026-1035",
+    "how": "t",
+    "term": "multiple sclerosis"
    }
   ],
   "cn.neuro.sah.ct-negative-lumbar-puncture": [
@@ -1693,15 +1705,6 @@ window.MEDKOS_RELATED = {
     "cn.gs.kidney-transplant.rising-creatinine-biopsy"
    ]
   },
-  "paper-2026-0670": {
-   "t": "Pulsed Field Ablation Is Associated With Favorable Outcomes After Atrial Fibrillation Ablation: Insights From the Polish National Ablation Registry (POL-AR)",
-   "j": "Journal of cardiovascular electrophysiology",
-   "d": "2026-09-27",
-   "c": [
-    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
-    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
-   ]
-  },
   "paper-2026-0676": {
    "t": "Simultaneous Versus Staged Surgery for Concomitant Abdominal Aortic Aneurysm and Gastrointestinal Malignancy: A Systematic Review With Meta-Analysis",
    "j": "Journal of endovascular therapy : an official journal of the International Society of Endovascular Specialists",
@@ -2223,6 +2226,31 @@ window.MEDKOS_RELATED = {
    "c": [
     "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism"
    ]
+  },
+  "paper-2026-1033": {
+   "t": "Correction: Feasibility Assessment of Smartphone Camera-Based Atrial Fibrillation Detection Compared With Portable Electrocardiogram: Single-Patient Case Study",
+   "j": "JMIR formative research",
+   "d": "2026-12-08",
+   "c": [
+    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
+    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
+   ]
+  },
+  "paper-2026-1034": {
+   "t": "Sodium-Glucose Cotransporter-2 Inhibitors and Progression of Aortic Stenosis: A Propensity-Weighted Analysis",
+   "j": "Journal of cardiovascular pharmacology",
+   "d": "2026-12-08",
+   "c": [
+    "cn.cardio.aortic-stenosis.valve-replacement-timing"
+   ]
+  },
+  "paper-2026-1035": {
+   "t": "Toward Precision Cell Immunotherapy for Multiple Sclerosis: Manufacturing an Off-the-Shelf Immune Surveillance System",
+   "j": "Neurology(R) neuroimmunology & neuroinflammation",
+   "d": "2027-01",
+   "c": [
+    "cn.neuro.multiple-sclerosis.dissemination-diagnosis"
+   ]
   }
  },
  "titles": {
@@ -2262,6 +2290,7 @@ window.MEDKOS_RELATED = {
   "cn.id.legionella-pneumonia.urinary-antigen-diagnosis": "레지오넬라 폐렴 — 급성 단서가 모이면 소변 항원",
   "cn.neph.adpkd.aneurysm-screening-mra": "다낭신 — 동맥류 가족력이면 증상 없어도 뇌 MRA",
   "cn.neph.aki.atn-vs-prerenal": "급성 세관괴사 vs 신전성 — 세관이 살아 있는가",
+  "cn.neuro.multiple-sclerosis.dissemination-diagnosis": "다발경화증 — 공간·시간 파종을 모두 보여야 진단",
   "cn.neuro.sah.ct-negative-lumbar-puncture": "거미막밑 출혈 — CT 가 정상이면 요추 천자",
   "cn.obgyn.gestational-diabetes.insulin-indication": "임신당뇨병 — 반복 초과면 약물로, 약은 인슐린",
   "cn.obgyn.postpartum-hemorrhage.cause-directed-first-step": "산후 출혈 — 자궁 촉진으로 원인을 가르고 단계를 올린다",

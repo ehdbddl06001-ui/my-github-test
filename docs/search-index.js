@@ -5,14 +5,14 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4783,
+  "total": 4789,
   "byType": {
+   "usmle": 330,
    "ailab": 66,
    "paper": 1038,
    "kmle": 2096,
    "genomics": 22,
    "concept": 282,
-   "usmle": 324,
    "imaging": 952,
    "basic": 3
   },
@@ -20,12 +20,12 @@ window.MEDKOS_INDEX = {
    "Cardiology": 387,
    "Nephrology": 292,
    "Infectious Disease": 265,
-   "Pediatrics": 256,
+   "Pediatrics": 257,
    "Obstetrics & Gynecology": 187,
    "순환기": 173,
    "Psychiatry": 163,
    "Pathology": 161,
-   "Neurology": 159,
+   "Neurology": 160,
    "Rheumatology": 157,
    "Endocrinology": 143,
    "Orthopedics": 143,
@@ -43,7 +43,7 @@ window.MEDKOS_INDEX = {
    "소화기": 56,
    "소아과": 49,
    "AI 기초": 48,
-   "Physiology": 45,
+   "Physiology": 46,
    "감염": 44,
    "혈액·종양": 42,
    "내분비": 41,
@@ -53,13 +53,13 @@ window.MEDKOS_INDEX = {
    "외과": 37,
    "피부과": 36,
    "병리·조직학": 35,
-   "Pharmacology": 33,
+   "Pharmacology": 34,
+   "Microbiology": 29,
    "Biochemistry": 28,
-   "Microbiology": 28,
    "예방의학·역학": 28,
    "Immunology": 26,
    "근골격·류마티스": 25,
-   "Internal Medicine": 22,
+   "Internal Medicine": 23,
    "유전체학": 22,
    "약리": 21,
    "안과": 20,
@@ -89,13 +89,134 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
+   "high": 3360,
    "medium": 1425,
-   "high": 3354,
    "low": 4
   },
-  "tagCount": 5655
+  "tagCount": 5659
  },
  "docs": [
+  {
+   "id": "usmle-2026-0344",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Pediatrics",
+   "subtopic": "Bouts of Screaming With the Knees Drawn Up Every Fifteen Minutes and a Small Stool Streaked With Dark Red Mucus in an 11-Month-Old Boy Who Had a Cold Last Week",
+   "tags": [
+    "intussusception",
+    "enema-reduction",
+    "target-sign",
+    "infant",
+    "pediatric-surgery"
+   ],
+   "source": "USMLE-style / MedKOS (Kliegman RM, St Geme JW, et al. Nelson Textbook of Pediatrics. Elsevier — Intussusception; Harrison's Principles of Internal Medicine, 22e. 341장 Acute Intestinal Obstruction)",
+   "confidence": "high",
+   "date": "2026-12-10",
+   "path": "content/usmle/usmle-2026-0344.md",
+   "snippet": "An 11 month old boy is brought to the emergency department because of episodes of inconsolable crying for 8 hours. Every 15 to 20 minutes he suddenly screams and draws his knees up to his chest for about a minute, then becomes quiet and sle",
+   "text": "Pediatrics Bouts of Screaming With the Knees Drawn Up Every Fifteen Minutes and a Small Stool Streaked With Dark Red Mucus in an 11-Month-Old Boy Who Had a Cold Last Week intussusception enema-reduction target-sign infant pediatric-surgery USMLE-style / MedKOS (Kliegman RM, St Geme JW, et al. Nelson Textbook of Pediatrics. Elsevier — Intussusception; Harrison's Principles of Internal Medicine, 22e. 341장 Acute Intestinal Obstruction) An 11 month old boy is brought to the emergency department because of episodes of inconsolable crying for 8 hours. Every 15 to 20 minutes he suddenly screams and draws his knees up to his chest for about a minute, then becomes quiet and sleepy between episodes. He has vomited twice; the vomitus was milk colored. An hour ago, his diaper contained a small stool mixed with dark red mucus. He had a runny nose and cough last week. He was born at term, has received all recommended vaccines, and has had no previous surgery. His vital signs are shown. He appears tired but rouses easily. Capillary refill time is 3 seconds. The abdomen is soft and not distended, with a vague, sausage shaped fullness in the right upper quadrant; there is no guarding or rebound tenderness. Laboratory and imaging results are shown. A 20 mL/kg bolus of normal saline is given, after which capillary refill time is 2 seconds. Which of the following is the most appropriate next step in management? A. Exploratory laparotomy B. Air enema reduction under fluoroscopy C. CT scan of the abdomen with contrast D. Nasogastric decompression and observation E. Upper gastrointestinal contrast series 주기적인 발작성 울음과 무릎 당김, 그 사이의 기면, 검붉은 점액변, 우상복부 소시지 모양 덩이, 초음파의 동심원 고리 덩이는 회결장 장중첩증이다. 수액 뒤 혈역학이 안정되고 복막염 · 유리 공기가 없으므로 다음 단계는 투시 하 공기 관장 정복이다. 수술은 천공 · 복막염 · 쇼크가 있거나 관장 정복이 실패했을 때다."
+  },
+  {
+   "id": "usmle-2026-0343",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Neurology",
+   "subtopic": "Six Weeks of Daily Headache, Brief Graying of Vision on Standing and Double Vision Looking Left in a 27-Year-Old Woman Taking an Oral Contraceptive",
+   "tags": [
+    "idiopathic-intracranial-hypertension",
+    "papilledema",
+    "cerebral-venous-sinus-thrombosis",
+    "mr-venography",
+    "lumbar-puncture"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 34장 Disorders of the Eye; Harrison's Principles of Internal Medicine, 22e. 17장 Headache)",
+   "confidence": "high",
+   "date": "2026-12-10",
+   "path": "content/usmle/usmle-2026-0343.md",
+   "snippet": "A 27 year old woman comes to the physician because of a 6 week history of daily headaches. The headaches are diffuse, worse when she lies down and in the morning, and are not relieved by ibuprofen. Several times a day her vision grays out f",
+   "text": "Neurology Six Weeks of Daily Headache, Brief Graying of Vision on Standing and Double Vision Looking Left in a 27-Year-Old Woman Taking an Oral Contraceptive idiopathic-intracranial-hypertension papilledema cerebral-venous-sinus-thrombosis mr-venography lumbar-puncture USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 34장 Disorders of the Eye; Harrison's Principles of Internal Medicine, 22e. 17장 Headache) A 27 year old woman comes to the physician because of a 6 week history of daily headaches. The headaches are diffuse, worse when she lies down and in the morning, and are not relieved by ibuprofen. Several times a day her vision grays out for a few seconds when she stands up, and she hears a whooshing sound in time with her pulse. For the past week she has had double vision when looking to the left. She has taken a combined oral contraceptive for 4 years and takes no other medications. She has not had fever, neck stiffness, weight loss, or recent ear infections. Her body mass index is 37 kg/m2. Her vital signs are shown. Funduscopic examination shows bilateral swelling of the optic discs with blurred margins and peripapillary hemorrhages. Visual acuity is 20/25 in both eyes. She cannot fully abduct the left eye. The remainder of the neurologic examination shows no abnormalities; there is no weakness, sensory loss, or ataxia. Laboratory results are shown. Which of the following is the most appropriate next step in management? A. Lumbar puncture with opening pressure B. Oral acetazolamide C. MRI of the brain with MR venography D. Optic nerve sheath fenestration E. Referral to a weight loss program 두통 · 일시적 시력 흐림 · 박동성 이명 · 양측 유두부종 · 외전신경 마비는 두개내압 상승이다. 비만한 가임기 여성이라 특발성 두개내압 항진증이 가장 의심되지만, 진단하려면 먼저 종괴 · 수두증과 정맥동 혈전증(경구피임약 복용)을 영상으로 배제해야 한다. 그래서 다음 단계는 MRI + MR 정맥조영이고, 요추천자 개방압 측정은 그 뒤다."
+  },
+  {
+   "id": "usmle-2026-0342",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Internal Medicine",
+   "subtopic": "Three Days of Palpitations and Breathlessness on Stairs in a 46-Year-Old Woman Who Had Rheumatic Fever as a Child in Guatemala, Whose Tracing Is Shown",
+   "tags": [
+    "atrial-fibrillation",
+    "mitral-stenosis",
+    "rheumatic-heart-disease",
+    "warfarin",
+    "doac-exception",
+    "ecg"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 258장 Atrial Fibrillation; Harrison's Principles of Internal Medicine, 22e. 274장 Mitral Stenosis; Joglar JA, et al. 2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation. Circulation. 2024;149:e1-e156; Connolly SJ, et al. Rivaroxaban in Rheumatic Heart Disease-Associated Atrial Fibrillation (INVICTUS). N Engl J Med. 2022;387:978-988)",
+   "confidence": "high",
+   "date": "2026-12-10",
+   "path": "content/usmle/usmle-2026-0342.md",
+   "snippet": "A 46 year old woman comes to the physician because of a 3 day history of palpitations and shortness of breath when she climbs the stairs to her apartment. She moved to the United States from Guatemala 10 years ago and recalls being treated ",
+   "text": "Internal Medicine Three Days of Palpitations and Breathlessness on Stairs in a 46-Year-Old Woman Who Had Rheumatic Fever as a Child in Guatemala, Whose Tracing Is Shown atrial-fibrillation mitral-stenosis rheumatic-heart-disease warfarin doac-exception ecg USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 258장 Atrial Fibrillation; Harrison's Principles of Internal Medicine, 22e. 274장 Mitral Stenosis; Joglar JA, et al. 2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation. Circulation. 2024;149:e1-e156; Connolly SJ, et al. Rivaroxaban in Rheumatic Heart Disease-Associated Atrial Fibrillation (INVICTUS). N Engl J Med. 2022;387:978-988) A 46 year old woman comes to the physician because of a 3 day history of palpitations and shortness of breath when she climbs the stairs to her apartment. She moved to the United States from Guatemala 10 years ago and recalls being treated for rheumatic fever with joint pain as a child. She has no history of hypertension, diabetes, stroke, or bleeding problems, and she takes no medications. She does not drink alcohol. Her vital signs are shown. A 12 lead ECG rhythm strip is shown. The lungs have faint crackles at both bases. Cardiac examination shows a loud first heart sound and a low pitched diastolic rumble at the apex that follows an early diastolic snap. There is no peripheral edema. Laboratory and echocardiography results are shown. After oral metoprolol, her pulse decreases to 82/min and her breathlessness improves. Which of the following is the most appropriate long term therapy to prevent thromboembolism in this patient? A. Apixaban B. Aspirin C. Dabigatran D. Clopidogrel E. Warfarin 심전도는 심방세동이고, 류마티스열 병력 · 개방음 뒤 확장기 잡음 · 판막 면적 1.1 cm² 는 중등도 이상의 류마티스 승모판 협착이다. 이 환자는 CHA2DS2 VASc 점수와 상관없이 항응고가 필요하고, 직접 경구 항응고제가 아니라 비타민 K 길항제(와파린)를 쓴다 — 류마티스 판막 심방세동에서 와파린이 리바록사반보다 사건이 적었다(INVICTUS)."
+  },
+  {
+   "id": "usmle-2026-0341",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Physiology",
+   "subtopic": "Headache, Nausea and Dizziness That Ease Outdoors in a 34-Year-Old Woman Whose Two Children Have the Same Headache, With a Pulse Oximetry Reading of 99%",
+   "tags": [
+    "carbon-monoxide",
+    "oxygen-content",
+    "pulse-oximetry",
+    "co-oximetry",
+    "tissue-hypoxia"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 42장 Hypoxia and Cyanosis; Harrison's Principles of Internal Medicine, 22e. 470장 Poisoning and Drug Overdose)",
+   "confidence": "high",
+   "date": "2026-12-10",
+   "path": "content/usmle/usmle-2026-0341.md",
+   "snippet": "A 34 year old woman comes to the emergency department in January with her two children because all three have had a dull, throbbing headache since yesterday. She also has nausea and dizziness. The symptoms are worse in the morning and impro",
+   "text": "Physiology Headache, Nausea and Dizziness That Ease Outdoors in a 34-Year-Old Woman Whose Two Children Have the Same Headache, With a Pulse Oximetry Reading of 99% carbon-monoxide oxygen-content pulse-oximetry co-oximetry tissue-hypoxia USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 42장 Hypoxia and Cyanosis; Harrison's Principles of Internal Medicine, 22e. 470장 Poisoning and Drug Overdose) A 34 year old woman comes to the emergency department in January with her two children because all three have had a dull, throbbing headache since yesterday. She also has nausea and dizziness. The symptoms are worse in the morning and improve when she goes outside or to work; her children's headaches eased while they were at school. The family recently began using an old gas furnace in their rented house. She does not smoke and takes no medications. She has no cough, chest pain, or shortness of breath. Her vital signs are shown. She is alert and oriented. Her lungs are clear to auscultation, and cardiac examination shows a regular tachycardia without murmurs. Neurologic examination shows no focal findings. A chest x ray shows no abnormalities. Laboratory results are shown. Which of the following best explains this patient's tissue hypoxia? A. Decreased arterial oxygen content B. Decreased alveolar oxygen tension C. Right to left intrapulmonary shunt D. Rightward shift of the hemoglobin–oxygen curve E. Ventilation–perfusion mismatch 일산화탄소가 헤모글로빈과 결합해(카복시헤모글로빈 27 %) 산소를 실을 자리를 빼앗는다. 동맥혈 산소분압 · 맥박산소측정치는 정상이지만 실제 산소포화도와 동맥혈 산소 함량이 떨어지고, 남은 헤모글로빈은 산소를 덜 내놓는다(왼쪽 이동). 그래서 젖산이 오른다."
+  },
+  {
+   "id": "usmle-2026-0340",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Microbiology",
+   "subtopic": "Fever, Low Blood Pressure and a Rapidly Swelling Leg With Dark Blisters a Day After a Seafood Dinner on the Gulf Coast in a 58-Year-Old Man With Cirrhosis",
+   "tags": [
+    "vibrio-vulnificus",
+    "cirrhosis",
+    "raw-oysters",
+    "hemorrhagic-bullae",
+    "septicemia"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 173장 Cholera and Other Vibrioses; Harrison's Principles of Internal Medicine, 22e. 134장 Infections of the Skin, Muscles, and Soft Tissues)",
+   "confidence": "high",
+   "date": "2026-12-10",
+   "path": "content/usmle/usmle-2026-0340.md",
+   "snippet": "A 58 year old man is brought to the emergency department by his wife because of fever, shaking chills, and severe pain in his left leg that began 10 hours ago. He lives on the Gulf Coast of Texas, and 30 hours ago, on a hot August evening, ",
+   "text": "Microbiology Fever, Low Blood Pressure and a Rapidly Swelling Leg With Dark Blisters a Day After a Seafood Dinner on the Gulf Coast in a 58-Year-Old Man With Cirrhosis vibrio-vulnificus cirrhosis raw-oysters hemorrhagic-bullae septicemia USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 173장 Cholera and Other Vibrioses; Harrison's Principles of Internal Medicine, 22e. 134장 Infections of the Skin, Muscles, and Soft Tissues) A 58 year old man is brought to the emergency department by his wife because of fever, shaking chills, and severe pain in his left leg that began 10 hours ago. He lives on the Gulf Coast of Texas, and 30 hours ago, on a hot August evening, he ate a dozen raw oysters at a seafood restaurant. He has not been swimming, fishing, or wading, has had no cuts or scrapes, and has no pets. He has cirrhosis from long term alcohol use and takes furosemide and spironolactone. He had two loose stools yesterday. His vital signs are shown. He is jaundiced and has spider angiomas and mild ascites. The left lower leg is swollen, red purple, and exquisitely tender from the ankle to the knee, and there are several tense blisters filled with dark, bloody fluid. There is no crepitus, and no wound is found on either leg. Laboratory results are shown. Which of the following is the most likely causal organism? A. Aeromonas hydrophila B. Vibrio vulnificus C. Streptococcus pyogenes D. Clostridium perfringens E. Pasteurella multocida 간경변 환자가 따뜻한 계절에 날굴을 먹은 뒤 하루 만에 패혈성 쇼크와 다리의 출혈성 물집을 보인다. 상처 없이 장으로 들어와 혈류로 퍼진 그람음성 막대균이므로 Vibrio vulnificus 의 원발성 패혈증이다. 간경변(철 과부하 · 문맥압항진)이 가장 큰 위험 인자다."
+  },
+  {
+   "id": "usmle-2026-0339",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Pharmacology",
+   "subtopic": "Jaw Stiffness at Intubation, Then a Rising End-Tidal Carbon Dioxide and a Temperature of 39.4 °C Forty Minutes Into Knee Surgery in a 19-Year-Old Man",
+   "tags": [
+    "malignant-hyperthermia",
+    "dantrolene",
+    "ryanodine-receptor",
+    "succinylcholine",
+    "volatile-anesthetic"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 478장 Heat-Related Illnesses; Katzung BG, Vanderah TW, eds. Basic & Clinical Pharmacology. McGraw Hill — Skeletal Muscle Relaxants)",
+   "confidence": "high",
+   "date": "2026-12-10",
+   "path": "content/usmle/usmle-2026-0339.md",
+   "snippet": "A 19 year old man is undergoing arthroscopic reconstruction of the right anterior cruciate ligament. He has no medical problems, takes no medications, and has never had surgery; he does not know of any problems with anesthesia in his family",
+   "text": "Pharmacology Jaw Stiffness at Intubation, Then a Rising End-Tidal Carbon Dioxide and a Temperature of 39.4 °C Forty Minutes Into Knee Surgery in a 19-Year-Old Man malignant-hyperthermia dantrolene ryanodine-receptor succinylcholine volatile-anesthetic USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 478장 Heat-Related Illnesses; Katzung BG, Vanderah TW, eds. Basic & Clinical Pharmacology. McGraw Hill — Skeletal Muscle Relaxants) A 19 year old man is undergoing arthroscopic reconstruction of the right anterior cruciate ligament. He has no medical problems, takes no medications, and has never had surgery; he does not know of any problems with anesthesia in his family. Anesthesia was induced with propofol and succinylcholine and is being maintained with sevoflurane in oxygen. At intubation, the anesthesiologist noted that his jaw was unusually difficult to open. Forty minutes into the operation, end tidal carbon dioxide rises steadily even though the minute ventilation has been doubled, and his heart rate climbs. His forearms and thighs are now rigid. The soda lime canister is hot to the touch. He has received no antipsychotic or antiemetic drugs. His vital signs are shown. Laboratory results are shown. Sevoflurane is stopped, and he is ventilated with 100% oxygen at a high fresh gas flow. Which of the following best describes the mechanism of action of the most appropriate additional drug for this patient's condition? A. Blockade of nicotinic receptors at the motor end plate B. Inhibition of prostaglandin E2 synthesis in the hypothalamus C. Stimulation of dopamine D2 receptors D. Inhibition of calcium release from the sarcoplasmic reticulum E. Stimulation of GABA B receptors in the spinal cord 숙시닐콜린 · 휘발성 마취제 노출 뒤 교근 경직, 분시환기를 올려도 오르는 호기말 이산화탄소, 전신 근육 경직, 고체온, 고칼륨 · 크레아틴 키나아제 상승 → 악성 고열이다. 유발제를 끊고 단트롤렌을 준다. 단트롤렌은 골격근 근소포체의 리아노딘 수용체(RyR1)를 막아 칼슘 유출을 줄인다."
+  },
   {
    "id": "paper-prep-04",
    "type": "ailab",

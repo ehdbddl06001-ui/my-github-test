@@ -49,7 +49,7 @@ window.MEDKOS_BUNDLES = {
   ],
   [
    "q/usmle-2026-12.js",
-   "fd2372b9aa"
+   "37da6ccf76"
   ]
  ],
  "imaging": [
@@ -189,7 +189,7 @@ window.MEDKOS_BUNDLES = {
   ],
   [
    "q/concepts-rheum.js",
-   "36db2a9b83"
+   "e943dd37b7"
   ],
   [
    "q/concepts-uro.js",
