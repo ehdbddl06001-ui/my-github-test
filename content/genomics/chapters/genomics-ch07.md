@@ -28,6 +28,8 @@ tags: [genomics, eukaryote, nucleosome, chromatin, centromere, telomere, repeats
 - 유전자 가족과 가짜 유전자는 어떻게 생겼는가?
 - 화면의 실험: 「연결수 = 꼬임 + 뒤틀림」 — 고리 DNA 의 연결수를 효소 단추로 바꾸고, 「변화를 꼬임(Tw)이 받는 몫」을 움직여 그 변화가 꼬임과 뒤틀림으로 나뉘는 것을 본다. 화면의 고리는 세균 크기의 가상 DNA 지만, DNA 가 히스톤을 감을 때 생기는 뒤틀림도 같은 식 `Lk = Tw + Wr` 로 센다.
 
+::3d nucleosome
+
 ## 열쇠 낱말
 
 - **뉴클레오솜(nucleosome)**: 히스톤 여덟 개의 심 둘레에 DNA 약 147 염기쌍이 왼쪽으로 두 바퀴 가까이 감긴 염색질의 기본 단위.

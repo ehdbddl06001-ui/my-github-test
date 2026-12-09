@@ -22,7 +22,8 @@ const SHELL = [
   "./papers.html", "./papers-app.js", "./ailab.html", "./ailab-app.js",
   "./ailab-basics.html", "./ailab-basics.css", "./ailab-basics-app.js", "./ailab-labs.js", "./ailab-labs-2.js", "./ailab-labs-3.js", "./ailab-labs-4.js",
   "./atlas3d.html", "./atlas3d.css", "./atlas3d-app.js",
-  "./genomics.html", "./genomics.css", "./genomics-app.js",
+  "./genomics.html", "./genomics.css", "./genomics-app.js", "./genomics-ink.js",
+  "./genomics-figs.js", "./genomics-figs-ch01.js", "./genomics-figs-ch04.js", "./genomics-figs-p12.js", "./genomics-figs-p34.js", "./genomics-3d.js",
   "./search.html", "./search-app.js", "./whatsnew.html", "./whatsnew-app.js",
   "./icons/icon-192.png", "./icons/icon-512.png",
 ];

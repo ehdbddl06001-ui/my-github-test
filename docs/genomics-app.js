@@ -11,6 +11,8 @@
   "use strict";
   var DATA = window.GENOMICS || { book: {}, parts: [], chapters: [], problems: [] };
   var LABS = window.AILAB_LABS;
+  var FIGS = window.GENOMICS_FIGS || { reg: {}, html: function () { return ""; } };
+  var V3D = window.GENOMICS_3D || null;
   var KEY = "medkos_genomics";
   var root = document.getElementById("gxRoot");
   var LAB_NAME = {
@@ -114,10 +116,58 @@
         .replace(/\[(\d+(?:\s*[,–-]\s*\d+)*)\]/g, '<span class="gx-cite" data-cite="$1">[$1]</span>');
     }).join("");
   }
+  /* 문단 머리말 꼬리표 — 「무엇이 문제였나. …」 처럼 시작하는 문단 · 항목은 머리말을 꼬리표로 바꿔 글의 뼈대가 눈에 들어오게 한다 */
+  var LEADS = [["무엇이 문제였나", "q"], ["왜 궁금한가", "q"], ["숫자를 넣어 본다", "num"], ["무엇이 나오면 답인가", "how"], ["내 추측", "guess"], ["검색어", "find"]];
+  /* 그 밖의 묻는 머리말(「어떻게 풀었나.」 「어떻게 세는가.」 「왜 로그인가.」 …)은 모양으로 받는다. 머리말 뒤의 「(가상의 값)」 · 인용 [n] 은 그대로 둔다. */
+  var LEAD_TAIL = "(\\([^)]{1,12}\\))?((?:\\s\\[\\d+\\])*)(?:\\*\\*)?[.:](?:\\*\\*)?\\s*";
+  var LEAD_ASK = new RegExp("^(?:\\*\\*)?((?:어떻게|왜|어디서|언제|무엇을)\\s[가-힣 ]{1,10}[가나까])" + LEAD_TAIL);
+  function lead(raw) {
+    var m = null, kind = "how", k;
+    for (k = 0; k < LEADS.length && !m; k++) {
+      m = new RegExp("^(?:\\*\\*)?(" + LEADS[k][0] + ")" + LEAD_TAIL).exec(raw);
+      if (m) kind = LEADS[k][1];
+    }
+    if (!m) m = LEAD_ASK.exec(raw);
+    if (!m) return null;
+    return { k: kind, html: '<span class="gx-tag gx-tag-' + kind + '">' + esc(m[1]) + (m[2] ? " " + esc(m[2]) : "") + "</span> " + (m[3] ? inline(m[3].trim()) + " " : "") + inline(raw.slice(m[0].length)) };
+  }
+  /* 지시줄 — ::fig 그림 · ::3d 돌려 보는 모형 · ::lab 화면의 실험 · ::video 영상(유튜브 id | 제목 | 만든 곳) */
+  function directive(kind, arg) {
+    var parts = arg.split("|").map(function (x) { return x.trim(); }), key = parts[0];
+    if (kind === "fig") return FIGS.html(key);
+    if (PAPER) return '<p class="gx-pnote">' + (kind === "3d" ? "돌려 보는 모형" : kind === "lab" ? "만져 보는 실험(" + esc(LAB_NAME[key] || key) + ")" : "영상(" + esc(parts[1] || "") + ")") + "은 화면에서 본다.</p>";
+    if (kind === "3d") return '<figure class="gx-fig gx-3d" data-3d="' + esc(key) + '"></figure>';
+    if (kind === "lab") return '<details class="gx-lab gx-lab-in" data-lab-key="' + esc(key) + '"><summary>직접 만져 보기 — ' + esc(LAB_NAME[key] || key) + '</summary><div class="gx-lab-box"></div></details>';
+    if (kind === "video") return '<div class="gx-video" data-video="' + esc(key) + '"><button type="button" class="gx-video-b" data-play="' + esc(key) + '"><span class="gx-video-i">▶</span><span><b>' + esc(parts[1] || "영상") + "</b><small>" + esc(parts[2] || "") + " · YouTube 에서 불러온다(누르면 재생)</small></span></button></div>";
+    return "";
+  }
+  var PAPER = false;   // 필기장 종이에 올릴 때(paper) — 움직이는 것은 빼고 그림은 남긴다
+  /* 「### 소절」 마다 한 덩이로 싼다 — 화면에서는 번호 달린 카드, 필기장에서는 필기가 붙는 덩이(data-bk)가 된다 */
+  function mdSections(text, heads, prefix) {
+    var parts = [], cur = { title: null, lines: [] }, fence = false;
+    String(text || "").split("\n").forEach(function (l) {
+      if (/^\s*```/.test(l)) fence = !fence;
+      var m = !fence && /^###\s+(.*)$/.exec(l);
+      if (m) { parts.push(cur); cur = { title: m[1], lines: [] }; } else cur.lines.push(l);
+    });
+    parts.push(cur);
+    return parts.map(function (p) {
+      var body = md(p.lines.join("\n"));
+      if (p.title == null) return body ? '<div class="gx-pre" data-bk="' + prefix + ':0">' + body + "</div>" : "";
+      var title = p.title.replace(/^\d+\.\s*/, "");
+      heads.push(title);
+      return '<section class="gx-sub" id="' + prefix + "-" + heads.length + '" data-bk="' + esc(prefix + ":" + title.slice(0, 24)) + '"><h4 class="gx-h" data-sub="1"><span class="gx-num">' + heads.length + "</span>" + inline(title) + '</h4><div class="gx-sub-body">' + body + "</div></section>";
+    }).join("");
+  }
+  function tocHtml(heads, prefix) {
+    if (!heads.length) return "";
+    return '<nav class="gx-toc">' + heads.map(function (h, i) { return '<button type="button" class="gx-chip" data-jump="' + prefix + "-" + (i + 1) + '">' + (i + 1) + ". " + inline(h) + "</button>"; }).join("") +
+      '<button type="button" class="gx-chip gx-skim-b" data-skim="1">요점 · 그림만 보기</button></nav>';
+  }
   function md(text, heads) {
     var lines = String(text || "").split("\n"), out = "", i = 0, m;
     function isList(l) { return /^\s*([-*]|\d+\.)\s+/.test(l); }
-    function isBlock(l) { return /^\s*\|/.test(l) || /^#{3,4}\s/.test(l) || /^\s*```/.test(l) || isList(l); }
+    function isBlock(l) { return /^\s*\|/.test(l) || /^#{3,4}\s/.test(l) || /^\s*```/.test(l) || /^::[a-z0-9]+\s/.test(l) || /^>\s?/.test(l) || isList(l); }
     while (i < lines.length) {
       var ln = lines[i];
       if (!ln.trim()) { i++; continue; }
@@ -126,6 +176,13 @@
         while (i < lines.length && !/^\s*```/.test(lines[i])) { code.push(lines[i]); i++; }
         i++;
         out += '<pre class="gx-code"><code>' + esc(code.join("\n")) + "</code></pre>";
+        continue;
+      }
+      if ((m = /^::(fig|3d|lab|video)\s+(.+)$/.exec(ln))) { out += directive(m[1], m[2]); i++; continue; }
+      if (/^>\s?/.test(ln)) {   // 따옴 줄 = 강조 상자(「> **요점**: …」)
+        var quote = [];
+        while (i < lines.length && /^>\s?/.test(lines[i])) { quote.push(inline(lines[i].replace(/^>\s?/, ""))); i++; }
+        out += '<blockquote class="gx-call">' + quote.join("<br />") + "</blockquote>";
         continue;
       }
       if ((m = /^(#{3,4})\s+(.*)$/.exec(ln))) {
@@ -148,7 +205,7 @@
         var ordered = /^\s*\d+\.\s+/.test(ln), re = ordered ? /^\s*\d+\.\s+(.*)$/ : /^\s*[-*]\s+(.*)$/;
         out += ordered ? "<ol>" : "<ul>";
         while (i < lines.length && (m = re.exec(lines[i]))) {
-          var item = inline(m[1]), stop = /^\*\*멈추고 생각하기\*\*/.test(m[1]); i++;
+          var ld = lead(m[1]), item = ld ? ld.html : inline(m[1]), stop = /^\*\*멈추고 생각하기\*\*/.test(m[1]); i++;
           while (i < lines.length && /^\s{2,}\S/.test(lines[i]) && !isBlock(lines[i])) { item += "<br />" + inline(lines[i].trim()); i++; }
           out += (stop ? '<li class="gx-stop">' : "<li>") + item + "</li>";
           var j = i;   // 항목 사이의 빈 줄은 목록을 끊지 않는다(번호가 1 로 돌아가지 않게)
@@ -158,9 +215,10 @@
         out += ordered ? "</ol>" : "</ul>";
         continue;
       }
-      var para = [];
+      var para = [], pl = lead(ln.trim());
+      if (pl) { para.push(pl.html); i++; }
       while (i < lines.length && lines[i].trim() && !isBlock(lines[i])) { para.push(inline(lines[i].trim())); i++; }
-      out += "<p>" + para.join("<br />") + "</p>";
+      out += (pl ? '<p class="gx-p-' + pl.k + '">' : "<p>") + para.join("<br />") + "</p>";
     }
     return out;
   }
@@ -229,7 +287,10 @@
     root.innerHTML = html;
   }
 
-  function topHtml(crumb) { return '<div class="gx-top"><button type="button" data-go="">← 장 지도</button><span class="gx-crumb">' + crumb + "</span></div>"; }
+  function topHtml(crumb, inkId) {
+    return '<div class="gx-top"><button type="button" data-go="">← 장 지도</button><span class="gx-crumb">' + crumb + "</span>" +
+      (inkId ? '<button type="button" class="gx-ink-b" data-ink="' + esc(inkId) + '" hidden>✍ 이 글에 필기</button>' : "") + "</div>";   // 단추는 genomics-ink.js 가 켠다
+  }
   function threadLinks(ids, title) {
     var list = (ids || []).map(problemOf).filter(Boolean);
     if (!list.length) return "";
@@ -238,15 +299,15 @@
 
   function renderChapter(c) {
     var p = load(), r = p.ch[c.id] || {}, part = DATA.parts.filter(function (x) { return x.n === c.part; })[0] || {}, full = c.status === "full", heads = [];
-    var deep = full ? md(c.deep, heads) : "";
-    var html = '<article class="gx-card">' + topHtml(esc(part.n + "부 " + (part.title || ""))) +
+    var deep = full ? mdSections(c.deep, heads, "gx-h") : "";
+    var html = '<article class="gx-card">' + topHtml(esc(part.n + "부 " + (part.title || "")), c.id) +
       "<h2>" + c.chapter + "장 · " + esc(c.title) + '</h2><p class="gx-en">' + esc(c.en) + "</p>" +
       '<div class="gx-pills">' + (full ? pill("깊이 읽기 " + c.minutes + "분", "on") : pill("뼈대 — 깊이 읽기 전")) + pill("신뢰도 " + esc(c.confidence)) + (r.read ? pill("읽음 " + esc(r.read), "ok") : "") + "</div>" +
       '<section class="gx-sec"><h3>한눈에 — 이 장이 답하는 물음</h3><div class="ab-md">' + md(c.glance) + "</div></section>" +
       '<details class="gx-terms"' + (full ? "" : " open") + '><summary>열쇠 낱말</summary><div class="ab-md">' + md(c.terms) + "</div></details>";
     if (full) {
       html += '<section class="gx-sec"><h3>깊이 읽기</h3>' +
-        (heads.length ? '<nav class="gx-toc">' + heads.map(function (h, i) { return '<button type="button" class="gx-chip" data-jump="gx-h-' + (i + 1) + '">' + (i + 1) + ". " + inline(h) + "</button>"; }).join("") + "</nav>" : "") +
+        tocHtml(heads, "gx-h") +
         '<div class="ab-md gx-deep">' + deep + "</div></section>";
     }
     html += labsHtml(c.labs);
@@ -274,13 +335,13 @@
 
   function renderThread(x) {
     var p = load(), st = threadState(x, p.draft[x.id]);
-    var chs = x.chapters.map(chapterOf).filter(Boolean);
-    var html = '<article class="gx-card">' + topHtml("열린 문제 스레드") + "<h2>" + esc(x.title) + "</h2>" +
+    var chs = x.chapters.map(chapterOf).filter(Boolean), kh = [], known = mdSections(x.known, kh, "gx-k");
+    var html = '<article class="gx-card">' + topHtml("열린 문제 스레드", x.id) + "<h2>" + esc(x.title) + "</h2>" +
       '<div class="gx-pills">' + x.area.map(function (a) { return pill(esc(a)); }).join("") + pill("차례 " + st.turns) + pill("문헌 " + x.nrefs) + pill("고친 날 " + esc(x.updated)) +
       (st.mine ? pill("내 차례", "on") : pill("Claude 차례")) + "</div>" +
       (chs.length ? '<div class="gx-links"><span class="muted">닿는 장</span>' + chs.map(function (c) { return '<button type="button" class="gx-link" data-go="' + c.id + '">' + c.chapter + "장 " + esc(c.title) + "</button>"; }).join("") + "</div>" : "") +
       '<section class="gx-sec"><h3>물음</h3><div class="ab-md gx-question">' + md(x.question) + "</div></section>" +
-      '<details class="gx-fold" open><summary>알려진 것 — 확인한 문헌으로</summary><div class="ab-md gx-deep">' + md(x.known) + "</div></details>" +
+      '<details class="gx-fold" open><summary>알려진 것 — 확인한 문헌으로</summary>' + tocHtml(kh, "gx-k") + '<div class="ab-md gx-deep">' + known + "</div></details>" +
       '<details class="gx-fold" open><summary>아직 모르는 것</summary><div class="ab-md gx-deep">' + md(x.unknown) + "</div></details>" +
       labsHtml(x.labs) +
       '<section class="gx-sec"><h3>스레드</h3>' + x.thread.map(function (t) {
@@ -294,9 +355,69 @@
     root.innerHTML = html;
   }
 
+  function renderFigs(pre) {   // #figs — 그림 · 3D 모형을 한곳에(그리는 사람이 확인하는 쪽). #figs/ch04 처럼 쓰면 그 열쇠로 시작하는 것만
+    function hit(k) { return !pre || k.indexOf(pre) === 0; }
+    var html = '<article class="gx-card">' + topHtml("그림 모아 보기") + "<h2>그림 · 모형</h2>";
+    Object.keys(FIGS.reg).filter(hit).forEach(function (k) { html += '<p class="muted gx-small"><code>::fig ' + esc(k) + "</code></p>" + FIGS.html(k); });
+    if (V3D) Object.keys(V3D.reg).filter(hit).forEach(function (k) { html += '<p class="muted gx-small"><code>::3d ' + esc(k) + "</code></p>" + directive("3d", k); });
+    root.innerHTML = html + "</article>";
+  }
+  /* 필기장에 올릴 종이 — box 안에 <article class="gx-paper"> 를 그린다. 바로 아래 자식마다 data-bk(필기가 붙는 덩이의 이름표)가 있다.
+     화면과 같은 글 · 그림이되 단추 · 실험 · 모형 · 영상은 없고, 「스스로 묻기」 는 답 대신 쓸 자리를 둔다. */
+  function paper(box, id) {
+    var c = chapterOf(id), x = problemOf(id), h = "", heads = [];
+    if (!c && !x) return false;
+    function blk(key, title, body) { return '<section class="gx-pblk" data-bk="' + key + '"><h3>' + title + "</h3>" + body + "</section>"; }
+    function bar(key, title) { return '<h3 class="gx-pbar" data-bk="' + key + '">' + title + "</h3>"; }
+    PAPER = true;
+    try {
+      if (c) {
+        h += '<header class="gx-phead" data-bk="head"><h2>' + c.chapter + "장 · " + esc(c.title) + '</h2><p class="gx-en">' + esc(c.en) + "</p></header>" +
+          blk("glance", "한눈에 — 이 장이 답하는 물음", md(c.glance)) + blk("terms", "열쇠 낱말", md(c.terms));
+        if (c.status === "full") {
+          h += bar("deep", "깊이 읽기") + mdSections(c.deep, heads, "deep") + bar("ask", "스스로 묻기 — 답을 써 본다") +
+            c.ask.map(function (q, i) { return '<section class="gx-pask" data-bk="ask:' + i + '"><p><b>' + (i + 1) + ".</b> " + inline(q.q) + '</p><div class="gx-pspace"></div></section>'; }).join("") +
+            blk("bridge", "의학과 닿는 자리", md(c.bridge));
+        }
+        h += blk("open", "열린 물음 — 아직 답이 얇은 자리", md(c.open));
+      } else {
+        h += '<header class="gx-phead" data-bk="head"><h2>' + esc(x.title) + '</h2><p class="gx-en">열린 문제 스레드 · ' + esc(x.updated) + "</p></header>" +
+          blk("question", "물음", md(x.question)) + bar("known", "알려진 것") + mdSections(x.known, heads, "known") + blk("unknown", "아직 모르는 것", md(x.unknown)) + bar("thread", "스레드") +
+          x.thread.map(function (t, i) { return '<section class="gx-pblk gx-pturn" data-bk="turn:' + i + '"><h3>' + esc(t.who) + " · " + esc(t.date) + "</h3>" + md(t.md) + "</section>"; }).join("") +
+          '<section class="gx-pask" data-bk="mine"><p><b>내 차례</b> — 답 · 반론 · 새 물음을 써 본다</p><div class="gx-pspace gx-pspace-l"></div></section>';
+      }
+    } finally { PAPER = false; }
+    box.innerHTML = '<article class="gx-paper ab-md gx-deep">' + h + "</article>";
+    return true;
+  }
+  function titleOf(id) { var c = chapterOf(id), x = problemOf(id); return c ? c.chapter + "장 · " + c.title : x ? x.title : ""; }
+  window.GENOMICS_APP = { paper: paper, title: titleOf, has: function (id) { return !!(chapterOf(id) || problemOf(id)); },
+    ids: function () { return DATA.chapters.concat(DATA.problems).map(function (it) { return it.id; }); } };
+  var spy = null;
+  function afterRender() {
+    if (V3D) [].forEach.call(root.querySelectorAll("[data-3d]"), function (el) { V3D.mount(el, el.getAttribute("data-3d")); });
+    if (spy) { spy.disconnect(); spy = null; }
+    var subs = root.querySelectorAll(".gx-sub[id]");   // 지금 읽는 소절의 목차 칩에 표시
+    if (subs.length && window.IntersectionObserver) {
+      spy = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var chip = root.querySelector('.gx-chip[data-jump="' + e.target.id + '"]');
+          if (!chip) return;
+          [].forEach.call(chip.parentNode.querySelectorAll(".gx-chip.cur"), function (b) { b.classList.remove("cur"); });
+          chip.classList.add("cur");
+          if (chip.parentNode.scrollWidth > chip.parentNode.clientWidth) chip.parentNode.scrollLeft = chip.offsetLeft - 40;
+        });
+      }, { rootMargin: "-20% 0px -65% 0px" });
+      [].forEach.call(subs, function (s) { spy.observe(s); });
+    }
+    try { document.dispatchEvent(new CustomEvent("gx:render")); } catch (e) { /* 옛 브라우저 — 필기 단추만 안 켜진다 */ }
+  }
   function route() {
     var id = decodeURIComponent((location.hash || "").replace(/^#/, "")), c = chapterOf(id), x = problemOf(id);
-    if (c) renderChapter(c); else if (x) renderThread(x); else renderMap();
+    if (V3D) V3D.stop();
+    if (c) renderChapter(c); else if (x) renderThread(x); else if (id.indexOf("figs") === 0) renderFigs(id.slice(5)); else renderMap();
+    afterRender();
     window.scrollTo(0, 0);
   }
   function go(id) { if ((location.hash || "").replace(/^#/, "") === id) route(); else location.hash = id; }
@@ -315,11 +436,23 @@
   }
 
   root.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-go],[data-jump],[data-show],[data-rate],[data-read],[data-copy],[data-starter],[data-cite]");
+    var t = e.target.closest("[data-go],[data-jump],[data-show],[data-rate],[data-read],[data-copy],[data-starter],[data-cite],[data-play],[data-skim],[data-sub]");
     if (!t || !root.contains(t)) return;
     var id = decodeURIComponent((location.hash || "").replace(/^#/, "")), p, el;
     if (t.dataset.go != null) { go(t.dataset.go); return; }
-    if (t.dataset.jump) { el = document.getElementById(t.dataset.jump); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    if (t.dataset.play) {   // 영상은 눌렀을 때만 불러온다(그 전에는 유튜브에 아무것도 보내지 않는다)
+      if (!/^[A-Za-z0-9_-]{11}$/.test(t.dataset.play)) return;
+      t.parentNode.innerHTML = '<iframe class="gx-video-f" src="https://www.youtube-nocookie.com/embed/' + t.dataset.play + '?autoplay=1&rel=0" title="영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+      return;
+    }
+    if (t.dataset.jump) { el = document.getElementById(t.dataset.jump); if (el) { el.classList.add("open"); el.scrollIntoView({ behavior: "smooth", block: "start" }); } return; }
+    if (t.dataset.skim) {   // 요점 · 그림만 — 소절 제목을 누르면 그 소절만 펼친다
+      el = t.closest(".gx-sec, .gx-fold").querySelector(".gx-deep");
+      var on = el.classList.toggle("gx-skim");
+      [].forEach.call(el.querySelectorAll(".gx-sub.open"), function (s) { s.classList.remove("open"); });
+      t.textContent = on ? "전부 펼쳐 읽기" : "요점 · 그림만 보기"; t.classList.toggle("on", on); return;
+    }
+    if (t.dataset.sub) { if (t.closest(".gx-skim")) t.parentNode.classList.toggle("open"); return; }
     if (t.dataset.cite) { el = document.getElementById("gx-ref-" + parseInt(t.dataset.cite, 10)); if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("gx-flash"); setTimeout(function () { el.classList.remove("gx-flash"); }, 1600); } return; }
     if (t.dataset.show != null) { el = t.parentNode.querySelector(".gx-ask-a"); el.hidden = !el.hidden; t.textContent = el.hidden ? "답 보기" : "답 접기"; return; }
     if (t.dataset.rate) {

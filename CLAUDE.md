@@ -226,6 +226,10 @@ merge=medkos-state`) + `pipelines/merge_state.py`(union/최댓값)가 자동 병
   **애플 펜슬 원좌표 직결 · 0프레임 점 출력(같은 날 · v55)** — ① 기본 켬 `rawPen`(애플 펜슬 필터 생략 · 받은 raw 점 끝까지 즉시 잇기) + 프레임 0 `drawActiveDot` ② `PT_GAP = 0.55` · `PRED_CHAIN_MAX = 26` · `TIP_AHEAD_MS = 22` · 최대 4점 곡선 예측 · `minPress = 0.04` · wall-clock `(rvx, rvy)` 속도 추적 ③ 서브픽셀 실측 비율 `dx`/`dy` · `.ink-bar` `ResizeObserver` ④ opt-in `지연 진단(perf)` HUD.
   **자음·모음 시작/끝 위치 밀림 제거(같은 날 · v56)** — ① `a.raw` 모드에서 `hookTrim`·`pointerup` 끝점 스냅 비활성화로 닿고 뗀 원좌표 끝점을 그대로 보존 ② `v > 180 && a.travel > 4 / s` + `0.14` 필압 하한으로 느리거나 짧은 획의 예측 오버슈트·되튕김 차단 ③ `.ink-st`를 `.ink-bar` 우측 아래 `position:absolute; pointer-events:none` 배지로 분리해 상태 문구 변화에 따른 도구줄 리플로 제거.
   **쓱쓱 지우기 완화 · 선 매끄럽게 · 균일 굵기 선택(같은 날 · v57)** — ① `isScribble`(`travel >= 120`, `diag * 3.9`, `dot < -0.72`, `rev >= 4`) 및 `findScribbleHits`(`tol + 2`, 2구간 이상 교차) 강화로 한글 오지움 방지 ② 시작·끝점과 급한 꺾임은 고정하고 중간 잔떨림만 정리하는 `smoothStroke` + `색 · 굵기` 내 `선 매끄럽게(원본/보통/부드럽게)` · `균일 굵기`/`끝 가늘게` 선택 UI.
+  **곁 화면의 글에 필기 — 유전체학(2026-12-09)** — 새 엔진을 만들지 않고 종이만 그 화면이 그린다. `ink.js` 의 `DOCS`(종류 · id 꼴 — `functions/api/ink.js` 의 허용 목록 · `DOC_ID_RE` 와 같이 고친다)에
+  종류를 적고, 그 화면이 `MEDKOS_INK.sources.<종류> = { paper(box, id), title(id), has(id) }` 를 건다(`docs/genomics-ink.js` ← `GENOMICS_APP.paper` · article 바로 아래 자식의 `data-bk` 가 덩이 이름).
+  엔진 안에서는 정리본의 길(`st.kind "concept"` + `st.src`)을 타되 **판을 뜨지 않고**(늘 지금 글 위에 — 스레드는 차례가 뒤에 붙어 자란다) 두 단 · 가림막 · 정독 확인 · 서가는 없다. 저장은 `genomics:<id>` → `ink-data:state/ink_sync/genomics/<id>.json`(암호문만).
+  곁 화면은 `<script src="ink.js" data-ink-host="…">` 로 읽는다 — 거기서는 로그인 화면을 스스로 띄우지 않고 메뉴 줄을 건드리지 않는다. 앱의 「필기 모음」 에는 `genomics.html?ink=1#<id>` 링크로 보인다. 종이 안에 스스로 스크롤하는 상자를 두지 않는 규칙은 같다(`.ink-doc`).
   회귀: `python pipelines/test_ink.py`.
 
 - **번들 조각(2026-12-09)** — 첫 화면이 읽던 통짜 번들 넷(문항 셋 + 정리본, 43 MB)을 조각으로 나눴다: 문항은 만든 달별
@@ -480,6 +484,18 @@ AI 랩 12주 실습 앞에 두는 입문 트랙이다. 의학통계 · 예방의
 - 장과 스레드는 서로 가리킨다(장 `problems` ↔ 스레드 `chapters`). 실험 위젯은 `ailab-labs-4.js` 것을 다시 쓴다(`labs`) — 화면이 올리는 위젯 파일에
   있는 열쇠만. 3분 카드(AI 기초 실험실 7단계)의 `deep:` 이 이 창의 글 id 를 가리키면 카드 끝에 「3분으로 끝내지 않기」 길이 생긴다.
 - 읽음 표시 · 스스로 묻기 결과 · 쓰던 글은 기기의 localStorage(`medkos_genomics`)에만 남는다(동기화 ✗).
+- **읽기만 하는 창이 되지 않게(같은 날 사용자 「읽기만 하면 좀 그렇다 · 그림 · 3D · 영상 · 글만 너무 많다」)** — 글 안에 빈 줄로 띄운 한 줄(지시줄)을 넣는다:
+  `::fig <열쇠>`(직접 그린 도해 — `docs/genomics-figs.js` 가 엔진, 그림은 `genomics-figs-<묶음>.js` 의 `FIG`. **그림 파일을 내려받지 않는다** — 출처 · 저작권 문제가 없고 어두운 화면에서도 맞는다) ·
+  `::3d <열쇠>`(끌어서 돌리는 모형 — `docs/genomics-3d.js` 의 `MODEL`. 라이브러리 없이 캔버스 2D. 초나선 모형은 그림이 아니라 계산이다: 뒤틀림을 가우스 적분으로 재고 꼬임 = 연결수 − 뒤틀림) ·
+  `::lab <열쇠>`(화면의 실험을 그 소절 안에) · `::video <유튜브 id> | <제목> | <채널>`(oEmbed 로 확인한 것만 · **누르기 전에는 유튜브에 아무것도 보내지 않는다**) ·
+  `> **요점**: …`(소절 머리의 요점 상자). 계약: 깊이 읽기 장은 소절마다 요점 + 그림 · 모형 3개 이상, 스레드는 「알려진 것」에 2개 이상(`visual_errors`), 가리키는 열쇠가 있어야 한다(`directive_errors`).
+  색은 클래스로만(`s-acc` · `f-ok` … — 색 값 · `style=` 금지, 시험이 막는다). 밝은 화면에서는 `--tag` 가 `--accent` 와 같은 파랑이라 둘째 계열은 `--fig2`(style.css, `tag` 클래스).
+  그린 그림은 `genomics.html#figs/<열쇠 머리말>` 에서 눈으로 본다(미리보기 창이 가려져 있으면 `chrome --headless=new --screenshot`).
+- **화면 구조** — `###` 소절이 번호 달린 카드(`mdSections`) · 따라다니는 목차 칩(지금 소절 표시) · 「요점 · 그림만 보기」(소절 제목을 누르면 그 소절만 펼친다) ·
+  문단 머리의 「무엇이 문제였나.」 「어떻게 …가.」 「숫자를 넣어 본다.」 「내 추측:」 은 꼬리표(`LEADS` · `LEAD_ASK`)로 바뀐다 — 글은 그 문구로 문단을 시작한다.
+- **필기** — 글 머리의 「✍ 이 글에 필기」 가 필기 엔진(`ink.js` 의 종류 `genomics`, 위 필기 절의 「곁 화면의 글」)을 연다. 종이는 `GENOMICS_APP.paper(box, id)` 가 그린다
+  (화면과 같은 글 · 그림, 실험 · 모형 · 영상은 한 줄 안내, 「스스로 묻기」 · 스레드의 「내 차례」 는 쓸 빈 자리). 필기는 덩이 이름표(`data-bk` — 소절 제목 앞 24자)에 붙으므로
+  **이미 있는 `###` 소절 제목을 바꾸지 않는다**. 연결 파일 `docs/genomics-ink.js`.
 - 글만 고쳤으면 `sw.js` `VERSION` 은 그대로(`genomics.js` 는 자료 번들이라 새로 받는다). 화면 코드를 고쳤으면 `VERSION` 과 `?v=` 를 같이 올린다.
 
 ## ECG 실험은 여기가 아니다 — `ecg-lab` repo (2026-08-17 분리)

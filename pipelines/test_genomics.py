@@ -25,6 +25,7 @@ import export_ailab_basics_web as B  # noqa: E402
 import export_genomics_web as G  # noqa: E402
 
 UI_FILES = ("genomics.css", "genomics-app.js")
+VIS_FILES = tuple(sorted(p.name for p in DOCS.glob("genomics-figs*.js"))) + ("genomics-3d.js",)   # 그림 · 돌려 보는 모형
 COLOR = re.compile(r"#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(")
 
 
@@ -155,6 +156,95 @@ class Shell(unittest.TestCase):
         skill = (ROOT / ".claude" / "skills" / "genomics" / "SKILL.md").read_text(encoding="utf-8")
         for needle in ("### 나 ·", "### Claude ·", "export_genomics_web.py", "PMID"):
             self.assertIn(needle, skill, needle)
+
+
+class Visual(unittest.TestCase):
+    """읽기만 하는 창이 되지 않게(2026-12-09 사용자 피드백) — 그림 · 모형 · 영상 · 필기용 종이."""
+
+    def test_drawings_use_theme_classes_only(self):
+        for name in VIS_FILES:
+            src = (DOCS / name).read_text(encoding="utf-8")
+            self.assertEqual([m.group(0) for m in COLOR.finditer(src)], [], f"{name}: 색을 직접 적었다")
+            self.assertNotIn('style="', src, f"{name}: style 속성 대신 클래스를 쓴다")
+            self.assertEqual(src[:src.index("(function () {")].count("*/"), 1, f"{name}: 머리말 주석이 중간에 닫힌다")
+            node = shutil.which("node")
+            if node:
+                r = subprocess.run([node, "--check", str(DOCS / name)], capture_output=True, text=True, encoding="utf-8")
+                self.assertEqual(r.returncode, 0, f"{name}: {r.stderr}")
+
+    def test_every_drawing_file_is_loaded_and_cached(self):
+        html = (DOCS / "genomics.html").read_text(encoding="utf-8")
+        sw = (DOCS / "sw.js").read_text(encoding="utf-8")
+        ver = re.search(r'VERSION = "medkos-v(\d+)"', sw).group(1)
+        for name in VIS_FILES:
+            self.assertIn(f'src="{name}?v={ver}"', html, name)
+            self.assertIn(f'"./{name}"', sw, f"sw.js SHELL 에 {name}")
+            self.assertLess(html.index(f'src="{name}'), html.index('src="genomics-app.js'), f"{name} 은 화면 코드보다 먼저")
+        for name in VIS_FILES[:-1]:
+            if name != "genomics-figs.js":
+                self.assertLess(html.index('src="genomics-figs.js'), html.index(f'src="{name}'), "그림 엔진이 먼저")
+
+    def test_figure_keys_are_unique_and_every_figure_is_used(self):
+        keys = []
+        for name in VIS_FILES[:-1]:
+            keys += re.findall(r'\bFIG\(\s*"([a-z0-9-]+)"', (DOCS / name).read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(keys), 30)
+        self.assertEqual(sorted(k for k in set(keys) if keys.count(k) > 1), [], "같은 열쇠의 그림이 둘")
+        used = set()
+        for p in (ROOT / "content" / "genomics").rglob("*.md"):
+            used |= set(re.findall(r"^::fig\s+([a-z0-9-]+)", p.read_text(encoding="utf-8"), re.M))
+        self.assertEqual(sorted(set(keys) - used), [], "어느 글에도 안 쓰인 그림")
+        self.assertEqual(sorted(used - set(keys)), [], "없는 그림을 가리킨다")
+
+    def test_text_only_writing_is_rejected(self):
+        figs, models = {"a-fig"}, {"a-model"}
+        self.assertEqual(G.directive_errors("::fig a-fig\n\n::3d a-model\n\n::lab x\n\n::video dQw4w9WgXcQ | 제목 | 채널\n", ["x"], figs, models), [])
+        bad = G.directive_errors("::fig none\n::3d none\n::lab y\n::video short | t | c\n::what x\n```\n::fig in-code\n```\n", ["x"], figs, models)
+        self.assertEqual(len(bad), 5, bad)
+        self.assertTrue(G.visual_errors("full", "### 가\n글\n\n### 나\n> **요점**: 뜻\n글\n", ""))          # 요점 없는 소절 · 그림 없음
+        self.assertEqual(G.visual_errors("full", "### 가\n> **요점**: 뜻\n::fig a\n::fig b\n::3d c\n", ""), [])
+        self.assertEqual(G.visual_errors("outline", "", ""), [])
+        self.assertTrue(G.visual_errors("problem", "", "### 가\n글만\n"))
+        for c in G.build()[0]["chapters"]:
+            if c["status"] == "full":
+                self.assertGreaterEqual(len(re.findall(r"^::(fig|3d)\s", c["deep"], re.M)), 3, c["id"])
+
+    def test_video_is_fetched_only_after_a_tap(self):
+        app = (DOCS / "genomics-app.js").read_text(encoding="utf-8")
+        self.assertEqual(app.count("<iframe"), 1, "영상 틀은 누른 뒤에만 만든다")
+        self.assertIn("youtube-nocookie.com/embed/", app)
+        self.assertIn("data-play", app)
+        self.assertLess(app.index("if (t.dataset.play)"), app.index("<iframe"))
+
+    def test_page_hands_the_ink_engine_a_paper(self):
+        app = (DOCS / "genomics-app.js").read_text(encoding="utf-8")
+        for s in ("window.GENOMICS_APP = { paper: paper", 'data-ink="', '"gx:render"', 'data-bk="', "PAPER = true", "finally { PAPER = false; }"):
+            self.assertIn(s, app, s)
+        self.assertIn("function mdSections(", app)
+        self.assertIn("data-skim", app)           # 요점 · 그림만 보기
+
+    def test_supercoil_model_obeys_linking_number(self):
+        """초나선 모형은 그림이 아니라 계산이다 — 평평한 원은 뒤틀림 0, 8자는 음의 뒤틀림, 연결수가 정수면 띠가 한 바퀴 돌아 제자리로 닫힌다."""
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node 없음")
+        script = "var window = {};\n" + (DOCS / "genomics-3d.js").read_text(encoding="utf-8") + """
+        var M = window.GENOMICS_3D._math, N = 240, out = [];
+        function d(a, b) { return a[0]*b[0] + a[1]*b[1] + a[2]*b[2]; }
+        [0, 0.8, 1].forEach(function (w) {
+          var pts = M.loopCurve(w, N), wr = M.writhe(pts), n = M.ribbonNormals(pts, -1 - wr);
+          out.push([wr, d(n[0], n[N - 1])]);
+        });
+        console.log(JSON.stringify({ out: out, keys: Object.keys(window.GENOMICS_3D.reg) }));
+        """
+        r = subprocess.run([node, "-e", script], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        res = json.loads(r.stdout)
+        self.assertLess(abs(res["out"][0][0]), 0.02)
+        self.assertTrue(-0.95 < res["out"][2][0] < -0.5, res["out"])
+        for wr, close in res["out"]:
+            self.assertGreater(close, 0.97, "띠가 닫히지 않는다 — 연결수 = 꼬임 + 뒤틀림 이 깨졌다")
+        self.assertEqual(sorted(res["keys"]), ["double-helix", "nucleosome", "supercoil", "trefoil"])
 
 
 class Rules(unittest.TestCase):

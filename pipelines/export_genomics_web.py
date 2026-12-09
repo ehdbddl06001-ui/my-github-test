@@ -203,7 +203,60 @@ def lab_keys() -> set[str]:
     return keys
 
 
+DIRECTIVE = re.compile(r"^::([a-z0-9]+)\s+(.+?)\s*$")
+VIDEO_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
+
+
+def js_keys(glob: str, call: str) -> set[str]:
+    keys: set[str] = set()
+    for f in sorted((ROOT / "docs").glob(glob)):
+        keys |= set(re.findall(r"\b" + call + r'\(\s*"([a-z0-9-]+)"', f.read_text(encoding="utf-8")))
+    return keys
+
+
+def directive_errors(body: str, labs: list[str], figs: set[str], models: set[str]) -> list[str]:
+    """글 안의 지시줄(::fig 그림 · ::3d 모형 · ::lab 실험 · ::video 영상)이 가리키는 것이 실제로 있는지 본다."""
+    errs, fence = [], False
+    for ln in body.splitlines():
+        if ln.lstrip().startswith("```"):
+            fence = not fence
+            continue
+        if fence or not ln.startswith("::"):
+            continue
+        m = DIRECTIVE.match(ln)
+        if not m or m.group(1) not in ("fig", "3d", "lab", "video"):
+            errs.append(f"모르는 지시줄: {ln[:40]}")
+            continue
+        kind, parts = m.group(1), [x.strip() for x in m.group(2).split("|")]
+        key = parts[0]
+        if kind == "fig" and key not in figs:
+            errs.append(f"그림 「{key}」 이 없다(docs/genomics-figs*.js 의 FIG)")
+        elif kind == "3d" and key not in models:
+            errs.append(f"3D 모형 「{key}」 이 없다(docs/genomics-3d.js 의 MODEL)")
+        elif kind == "lab" and key not in labs:
+            errs.append(f"::lab {key} — frontmatter labs 에 없는 실험이다")
+        elif kind == "video" and (len(parts) != 3 or not VIDEO_ID.match(key) or not parts[1] or not parts[2]):
+            errs.append(f"::video 는 「유튜브 id(11자) | 제목 | 채널」 이어야 한다: {ln[:50]}")
+    return errs
+
+
+def visual_errors(status: str, deep: str, known: str) -> list[str]:
+    """읽기만 하는 글이 되지 않게(2026-12-09) — 깊이 읽기 장은 소절마다 요점 상자 + 그림 · 모형 3개 이상, 스레드는 「알려진 것」에 2개 이상."""
+    errs = []
+    count = lambda text: len(re.findall(r"^::(?:fig|3d)\s", text, re.M))
+    if status == "full":
+        for sub in re.split(r"^### +", deep, flags=re.M)[1:]:
+            if not re.search(r"^> \*\*요점\*\*", sub, re.M):
+                errs.append(f"깊이 읽기 소절 「{sub.splitlines()[0][:20]}」 에 요점 상자(> **요점**: …)가 없다")
+        if count(deep) < 3:
+            errs.append(f"깊이 읽기에 그림 · 모형(::fig · ::3d)이 {count(deep)}개다 — 3개 이상")
+    if status == "problem" and count(known) < 2:
+        errs.append(f"「알려진 것」 에 그림 · 모형(::fig · ::3d)이 {count(known)}개다 — 2개 이상")
+    return errs
+
+
 def build() -> tuple[dict, list[str]]:
+    figs, models = js_keys("genomics-figs*.js", "FIG"), js_keys("genomics-3d*.js", "MODEL")
     chapters, problems, errs = [], [], []
     for p in sorted(GEN_DIR.rglob("*.md")) if GEN_DIR.exists() else []:
         d = load(p)
@@ -218,6 +271,8 @@ def build() -> tuple[dict, list[str]]:
             errs.append(f"{p.name}: id 와 파일 이름이 다르다")
         item, e = (build_chapter if kind == "chapter" else build_problem)(d)
         errs += [f"{p.name}: {x}" for x in e]
+        errs += [f"{p.name}: {x}" for x in directive_errors(d.body, item.get("labs") or [], figs, models)]
+        errs += [f"{p.name}: {x}" for x in visual_errors(item.get("status") if kind == "chapter" else "problem", item.get("deep") or "", item.get("known") or "")]
         (chapters if kind == "chapter" else problems).append(item)
     chapters.sort(key=lambda c: c.get("chapter") or 0)
     problems.sort(key=lambda p: p["id"])

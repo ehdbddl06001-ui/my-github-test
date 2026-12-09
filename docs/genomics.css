@@ -100,3 +100,80 @@
   .gx-turn.claude{margin-right:0}
   .gx-ch-m{flex:1 1 100%; padding-left:40px}
 }
+
+/* ── 그림 · 모형 · 영상 · 강조 상자 (2026-12-09 가독성 · 시각자료) ── */
+.gx-fig{margin:14px 0; padding:0}
+.gx-fig-box{overflow-x:auto; border-radius:10px}
+.gx-svg{min-width:420px}
+.gx-svg .t-s{font-size:10.5px} .gx-svg .t-l{font-size:14px; font-weight:700}
+.gx-svg .t-ok{fill:var(--ok-ink)} .gx-svg .t-bad{fill:var(--bad-ink)} .gx-svg .t-warn{fill:var(--warn-ink)} .gx-svg .t-tag{fill:var(--fig2)}
+.gx-svg .s-tag{stroke:var(--fig2)} .gx-svg .f-tag{fill:var(--fig2)}
+.gx-svg .f-card{fill:var(--card)} .gx-svg .f-soft{fill:var(--accent-soft)} .gx-svg .f-surface{fill:var(--surface-2)}
+.gx-fig figcaption{margin-top:6px; font-size:.84rem; line-height:1.55; color:var(--muted)}
+.gx-fig figcaption b{color:var(--ink); margin-right:4px}
+.gx-fig-miss figcaption{padding:10px 12px; border:1px dashed var(--line); border-radius:10px}
+.gx-call{margin:10px 0; padding:9px 13px; border-left:3px solid var(--accent); background:var(--accent-soft); border-radius:0 9px 9px 0; line-height:1.65; font-size:.95rem; color:var(--ink)}
+.gx-tag{display:inline-block; font-size:.74rem; font-weight:700; padding:1px 8px; margin-right:4px; border-radius:999px; vertical-align:1px; background:var(--surface-3); color:var(--muted); border:1px solid var(--line); white-space:nowrap}
+.gx-tag-q{background:var(--bad-soft); border-color:var(--bad-border); color:var(--bad-ink)}
+.gx-tag-how{background:var(--accent-soft); border-color:var(--accent-border); color:var(--accent-ink)}
+.gx-tag-num{background:var(--ok-soft); border-color:var(--ok-border); color:var(--ok-ink)}
+.gx-tag-guess{background:var(--warn-soft); border-color:var(--warn); color:var(--warn-ink)}
+.ab-md p.gx-p-num{padding:9px 13px; border-radius:10px; background:var(--ok-soft); border:1px solid var(--ok-border)}
+.ab-md p.gx-p-guess{padding:9px 13px; border-radius:10px; background:var(--warn-soft)}
+.gx-video{margin:12px 0}
+.gx-video-b{display:flex; gap:12px; align-items:center; width:100%; text-align:left; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:var(--surface); color:var(--ink); font:inherit; cursor:pointer}
+.gx-video-b:hover{border-color:var(--accent-border); background:var(--accent-soft)}
+.gx-video-i{flex:none; width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--accent); color:var(--on-accent); font-size:.9rem}
+.gx-video-b b{display:block; font-size:.93rem; line-height:1.4}
+.gx-video-b small{display:block; color:var(--muted); font-size:.8rem; margin-top:2px}
+.gx-video-f{display:block; width:100%; aspect-ratio:16/9; border:0; border-radius:12px; background:var(--surface-3)}
+.gx-lab-in{margin:12px 0}
+
+/* ── 소절 카드 · 따라다니는 목차 · 요점만 보기 ── */
+.gx-toc{position:sticky; top:var(--nav-h, 0px); z-index:3; flex-wrap:nowrap; overflow-x:auto; padding:7px 0; margin:6px 0 2px; background:var(--card); border-bottom:1px solid var(--line); scrollbar-width:thin}
+.gx-fold > .gx-toc{background:var(--surface)}
+.gx-toc .gx-chip{flex:none; white-space:nowrap}
+.gx-chip.cur{background:var(--accent-soft); border-color:var(--accent-border); color:var(--accent-ink); font-weight:700}
+.gx-skim-b{margin-left:auto; position:sticky; right:0; background:var(--card); color:var(--ink); border-color:var(--border-strong)}
+.gx-skim-b.on{background:var(--accent); border-color:var(--accent); color:var(--on-accent)}
+.gx-sub{margin:16px 0 0; padding:4px 16px 12px; border:1px solid var(--line); border-radius:13px; background:var(--surface); scroll-margin-top:calc(var(--nav-h, 0px) + 52px)}
+.gx-fold .gx-sub{background:var(--card)}
+.gx-sub > .gx-h{display:flex; gap:10px; align-items:flex-start; margin:12px 0 2px; font-size:1.04rem; color:var(--ink)}
+.gx-num{flex:none; min-width:26px; height:26px; padding:0 6px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; font-size:.82rem; font-weight:700; background:var(--accent); color:var(--on-accent); margin-top:1px}
+.gx-sub-body > p{max-width:44em}
+.gx-skim .gx-sub > .gx-h{cursor:pointer}
+.gx-skim .gx-sub:not(.open) .gx-sub-body > :not(.gx-call):not(.gx-fig){display:none}
+.gx-skim .gx-sub:not(.open) > .gx-h::after{content:"펼치기"; margin-left:auto; flex:none; font-size:.76rem; font-weight:600; color:var(--muted); padding-top:4px}
+.gx-skim .gx-pre{display:none}
+.gx-top .gx-ink-b{margin-left:auto; font:inherit; font-size:.88rem; font-weight:700; padding:6px 12px; border-radius:999px; border:1px solid var(--accent-border); background:var(--accent-soft); color:var(--accent-ink); cursor:pointer}
+.gx-top .gx-ink-b.has{background:var(--accent); border-color:var(--accent); color:var(--on-accent)}
+/* 필기장 종이 */
+.gx-paper{font-size:15px; line-height:1.75; color:var(--ink)}
+.gx-paper .gx-phead h2{margin:0; font-size:21px; line-height:1.4}
+.gx-paper .gx-pblk, .gx-paper .gx-pask{margin:0; padding:10px 0 6px}
+.gx-paper h3{margin:0 0 4px; font-size:16px; color:var(--accent-ink)}
+.gx-paper .gx-pbar{margin:0; padding:14px 0 4px; font-size:17px; color:var(--ink); border-bottom:2px solid var(--line)}
+.gx-paper .gx-sub{margin:0; padding:8px 0 10px; border:0; border-bottom:1px dashed var(--line); border-radius:0; background:none}
+.gx-paper .gx-pspace{height:150px; border:1px dashed var(--line); border-radius:10px}
+.gx-paper .gx-pspace-l{height:320px}
+.gx-paper .gx-pnote{font-size:13px; color:var(--muted)}
+.gx-paper .gx-svg{min-width:0}
+.gx-paper .gx-sub-body > p{max-width:none}
+
+/* ── 돌려 보는 모형 ── */
+.gx-3d-box{position:relative; border:1px solid var(--border-soft); border-radius:10px; background:var(--card); overflow:hidden}
+.gx-3d-cv{display:block; width:100%; height:300px; touch-action:pan-y; cursor:grab}
+.gx-3d-cv:active{cursor:grabbing}
+.gx-3d-hint{position:absolute; left:10px; bottom:8px; font-size:.74rem; color:var(--muted); pointer-events:none}
+.gx-3d-auto{position:absolute; right:8px; top:8px; font:inherit; font-size:.76rem; padding:3px 10px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--muted); cursor:pointer}
+.gx-3d-ctl{display:flex; gap:8px 18px; flex-wrap:wrap; align-items:center; margin-top:8px; font-size:.86rem; color:var(--ink)}
+.gx-3d-c{display:inline-flex; gap:6px; align-items:center; flex-wrap:wrap}
+.gx-3d-c > span{color:var(--muted)}
+.gx-3d-c input[type=range]{width:180px; accent-color:var(--accent)}
+.gx-3d-c button{font:inherit; font-size:.84rem; padding:3px 11px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer}
+.gx-3d-c button.on{background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:700}
+.gx-3d-read{margin:8px 0 0; padding:7px 12px; border-radius:9px; background:var(--accent-soft); color:var(--ink); font-weight:700; font-size:.95rem; font-variant-numeric:tabular-nums; white-space:pre-wrap}
+.gx-3d-lg{display:flex; gap:4px 14px; flex-wrap:wrap; margin-top:5px}
+.gx-3d-lg > span{display:inline-flex; gap:5px; align-items:center}
+.gx-lg{display:inline-block; width:14px; height:5px; border-radius:3px; background:var(--ink)}
+.gx-lg-acc{background:var(--accent)} .gx-lg-tag{background:var(--fig2)} .gx-lg-ok{background:var(--ok)} .gx-lg-bad{background:var(--bad)} .gx-lg-warn{background:var(--warn)} .gx-lg-mute{background:var(--border-strong)}
