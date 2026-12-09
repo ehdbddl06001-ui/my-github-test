@@ -7,6 +7,7 @@ subtopic: DNA 의 꼬임 — 끊지 않으면 변하지 않는 수
 stage: 7
 order: 1
 lab: dnatopo
+deep: genomics-p01
 group: "위상수학"
 minutes: 5
 level: intermediate

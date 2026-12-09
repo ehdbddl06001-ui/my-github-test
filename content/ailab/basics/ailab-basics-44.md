@@ -7,6 +7,7 @@ subtopic: 정이십면체 껍질 — 바이러스가 고른 수
 stage: 7
 order: 5
 lab: capsid
+deep: genomics-ch09
 group: "기하 · 정수"
 minutes: 5
 level: intermediate

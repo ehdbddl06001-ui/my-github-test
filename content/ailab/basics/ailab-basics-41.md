@@ -7,6 +7,7 @@ subtopic: 한붓그리기 — 조각에서 유전체를 되살리기
 stage: 7
 order: 2
 lab: debruijn
+deep: genomics-p02
 group: "그래프"
 minutes: 5
 level: intermediate
