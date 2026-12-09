@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS AI랩 (의료 AI·코딩 실습)</title>
-<script src="theme.js?v=72"></script>
-<link rel="stylesheet" href="style.css?v=72" />
+<script src="theme.js?v=73"></script>
+<link rel="stylesheet" href="style.css?v=73" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#f3f6fa" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -16,6 +16,12 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
 <style>
   .weekly { border-left: 4px solid var(--accent); }
+  .ab-door { padding: 0; overflow: hidden; }
+  .ab-door-a { display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; text-decoration: none; color: var(--ink); border-left: 4px solid var(--warn); }
+  .ab-door-a:hover { background: var(--accent-soft); }
+  .ab-door-a b { font-size: 1.05em; }
+  .ab-door-a span { color: var(--muted); font-size: .9em; line-height: 1.5; }
+  .ab-door-a .ab-door-p { color: var(--accent-ink); font-weight: 600; }
   .weekly h2 { margin: 0 0 6px; }
   .weekly .goal { font-size: 1.15em; font-weight: 700; }
   .ds-group { margin: 10px 0; }
@@ -105,6 +111,14 @@
   </div>
 </header>
 
+<section class="card ab-door" id="basicsDoor">
+  <a class="ab-door-a" href="ailab-basics.html">
+    <b>🧪 AI 기초 실험실 — 0주차</b>
+    <span>민감도 · ROC 에서 데이터 누설 · 캘리브레이션 · 외부검증, LLM 까지. 카드 한 장 5분, 손으로 움직이는 실험과 세 문제.</span>
+    <span class="ab-door-p" id="basicsDoorP"></span>
+  </a>
+</section>
+
 <div class="subtabs" id="subtabs">
   <button data-panel="progress" class="active">🗓 실습 진도</button>
   <button data-panel="data">📦 오픈 데이터</button>
@@ -145,7 +159,18 @@
 </footer>
 
 <script src="ailab.js"></script>
-<script src="ailab-app.js?v=72"></script>
-<script src="pwa.js?v=72"></script>
+<script src="ailab_basics.js"></script>
+<script>
+/* 기초 실험실 진도 한 줄 — 규칙은 ailab-basics-app.js 와 같다(퀴즈를 2/3 이상 맞힌 카드 = 끝냄) */
+(function () {
+  var D = window.AILAB_BASICS, el = document.getElementById("basicsDoorP");
+  if (!D || !el) return;
+  var p = {}; try { p = (JSON.parse(localStorage.getItem("medkos_ailab_basics") || "{}").cards) || {}; } catch (e) { p = {}; }
+  var done = D.cards.filter(function (c) { var r = p[c.id]; return r && r.quiz != null && r.quiz >= Math.ceil(c.quiz.length * 2 / 3); }).length;
+  el.textContent = done ? "끝낸 카드 " + done + " / " + D.cards.length + " — 이어서 하기 →" : "카드 " + D.cards.length + "장 · 5단계 — 시작하기 →";
+})();
+</script>
+<script src="ailab-app.js?v=73"></script>
+<script src="pwa.js?v=73"></script>
 </body>
 </html>

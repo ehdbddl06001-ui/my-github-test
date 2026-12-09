@@ -439,6 +439,20 @@ merge=medkos-state`) + `pipelines/merge_state.py`(union/최댓값)가 자동 병
 - `/index-db` : 색인 재빌드/검증
 
 
+## AI 기초 실험실 — 0주차 체험 카드 (2026-12-09)
+AI 랩 12주 실습 앞에 두는 입문 트랙이다. 의학통계 · 예방의학(진단검사 · 바이어스 · 표본 크기)과 묶어 읽고, **검증**을 가운데 둔다.
+- 원본 `content/ailab/basics/ailab-basics-NN.md`(`kind: basics` — 규격은 `schemas/frontmatter.md`) → `python pipelines/export_ailab_basics_web.py`
+  → `docs/ailab_basics.js` → 화면 `docs/ailab-basics.html`(`ailab-basics-app.js` · `ailab-basics.css`). 12주 피드(`docs/ailab.js`)에는 싣지 않는다.
+- 카드 한 장 = 한 줄 · 개념 · **실험** · 통계 · 예방의학 연결 · **검증 체크** · 퀴즈 3문항. 다섯 단계(진단검사의 눈 → 모델이 배우는 법 →
+  검증 → 연구 설계의 눈 → 지금의 AI)의 이름과 순서는 내보내기 스크립트의 `STAGES` 가 원본이다.
+- 실험 위젯은 `docs/ailab-labs.js` · `ailab-labs-2.js` 의 `LAB("<열쇠>", {mission, controls, view, done})`. 카드 `lab:` 과 열쇠는 1 : 1 이다
+  (`--check` 와 `test_ailab_basics.py` 가 대조). 위젯의 숫자 · 그림은 **화면 안에서 만든 가상의 값**이고 실제 환자 자료를 싣지 않는다.
+  카드 「실험」 절에는 위젯에 실제로 있는 조절 이름만 적는다 — 위젯을 고치면 그 카드의 절도 같이 고친다.
+- 색은 CSS 클래스(`.s-acc` · `.f-ok` …)로만 — 위젯 · 화면 파일에 색 값을 직접 적지 않는다(시험이 막는다). 미션은 손으로 닿을 수 있는지
+  브라우저에서 확인하고 낸다(기본값에서 이미 달성돼 있거나 어떤 조작으로도 닿지 않는 미션 금지).
+- 진도 · 별은 기기의 localStorage(`medkos_ailab_basics`)에만 남는다. 카드 「끝냄」 = 퀴즈 2/3 이상, 별 셋 = 읽음 · 미션 · 퀴즈 전부 정답.
+- 카드는 `confidence: medium`(원문 대조 전)으로 둔다. 내 실습 수치(MIT-BIH · PTB-XL)는 실행 로그 카드에 있는 값만 쓴다.
+
 ## ECG 실험은 여기가 아니다 — `ecg-lab` repo (2026-08-17 분리)
 논문을 목표로 하는 ECG 부정맥 실험(`mit-bih/`·`experiments/specs/EXP-*`·`research/`·
 quest 노트북)은 **`ehdbddl06001-ui/ecg-lab`** 로 떼어냈다. 여기는 **공부**, 거기는 **연구**다.

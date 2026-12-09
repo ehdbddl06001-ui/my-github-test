@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>MedKOS AI 기초 실험실</title>
+<script src="theme.js?v=73"></script>
+<link rel="stylesheet" href="style.css?v=73" />
+<link rel="stylesheet" href="ailab-basics.css?v=73" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#f3f6fa" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="MedKOS" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html">🧠 퀴즈</a>
+  <a href="index.html?view=shelf" id="navShelf">📖 학습서 필기</a>
+  <a href="index.html?view=basic" id="navBasic">🧬 기초의학</a>
+  <a href="papers.html">📄 논문</a>
+  <a href="ailab.html" class="active">🤖 AI랩</a>
+  <a href="atlas3d.html">🧊 3D 아틀라스</a>
+  <a href="whatsnew.html">🆕 새 자료</a>
+  <a href="search.html">🔍 검색</a>
+</nav>
+
+<header>
+  <div class="head-row">
+    <h1>AI 기초 실험실</h1>
+    <details class="howto"><summary>사용법</summary>
+      <p class="sub">AI 랩 12주 실습 앞에 두는 0주차다. 카드를 누르면 개념 → 실험 → 통계 · 예방의학 연결과 검증 체크 → 퀴즈 순서로 나온다.
+        실험의 그림과 숫자는 모두 화면 안에서 만든 가상의 값이다. 진도와 별은 이 기기에만 저장된다.
+        원본은 <code>content/ailab/basics/</code>, 실험 위젯은 <code>docs/ailab-labs*.js</code>.
+        <a href="ailab.html">← 주간 실습(12주)으로</a></p>
+    </details>
+  </div>
+</header>
+
+<main class="ab-wrap" id="abRoot"></main>
+
+<script src="ailab_basics.js"></script>
+<script src="ailab-labs.js?v=73"></script>
+<script src="ailab-labs-2.js?v=73"></script>
+<script src="ailab-basics-app.js?v=73"></script>
+<script src="pwa.js?v=73"></script>
+</body>
+</html>
