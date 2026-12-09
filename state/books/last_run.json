@@ -1,9 +1,7 @@
 {
- "started": "2026-12-08T16:19:57+09:00",
+ "started": "2026-12-09T15:07:41+09:00",
  "built": [
-  "외과",
-  "산부인과",
-  "이비인후과"
+  "신경과"
  ],
  "skipped": [
   "응급의학과",
@@ -13,6 +11,8 @@
   "순환기내과 2권",
   "내분비내과",
   "안과",
+  "외과",
+  "산부인과",
   "소아청소년과",
   "정신건강의학과",
   "혈액종양내과",
@@ -22,13 +22,13 @@
   "소화기내과",
   "신장내과",
   "생리학",
-  "신경과",
   "예방의학",
   "해부·조직·발생",
   "알레르기내과",
   "생화학·유전",
   "면역학",
   "미생물학",
+  "이비인후과",
   "병리학",
   "약리학",
   "비뇨의학과"
@@ -37,15 +37,12 @@
  "retry": [],
  "previews": [],
  "validation": {
-  "외과": [],
-  "산부인과": [],
-  "이비인후과": []
+  "신경과": []
  },
  "notes": {
-  "외과": [],
-  "산부인과": [],
-  "이비인후과": [
-   "마지막 쪽 내용이 적다(8%)"
+  "신경과": [
+   "배치 탐색 뒤에도 남은 빈 공간: 2쪽 왼쪽 단 아래가 비어 있다(빈 공간 50%)",
+   "배치 탐색 뒤에도 남은 빈 공간: 2쪽 오른쪽 단 아래가 비어 있다(빈 공간 45%)"
   ]
  },
  "concept_errors": [
@@ -531,158 +528,46 @@
   "content/concepts/urology/cn.uro.testis-histology.leydig-lh-target.md: [WARN] 함정 보기 없음: checks 1, 2, 3, 4, 5번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다"
  ],
  "renders": {
-  "외과": 1,
-  "산부인과": 1,
-  "이비인후과": 1
+  "신경과": 1
  },
  "layout_trials": {
-  "외과": {
+  "신경과": {
    "mode": "measure",
-   "tried": 51,
+   "tried": 82,
    "renders": 1,
    "diagram_after_section": {
-    "u-cn-gs-coronary-stent-noncardiac-surgery-dapt-timing": 8,
-    "u-cn-gs-coronary-stent-noncardiac-surgery-dapt-timing#shrink": 1.0,
-    "u-cn-gs-coronary-stent-noncardiac-surgery-dapt-timing#pad": 14,
-    "u-cn-gs-coronary-stent-noncardiac-surgery-dapt-timing#col": false,
-    "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a": 26,
-    "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a#shrink": 1.0,
-    "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a#pad": 0,
-    "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a#col": false
-   }
-  },
-  "산부인과": {
-   "mode": "measure",
-   "tried": 519,
-   "renders": 1,
-   "diagram_after_section": {
-    "u-cn-obgyn-menstrual-cycle-ovulation-confirmation": 10,
-    "u-cn-obgyn-menstrual-cycle-ovulation-confirmation#shrink": 1.0,
-    "u-cn-obgyn-menstrual-cycle-ovulation-confirmation#pad": 0,
-    "u-cn-obgyn-menstrual-cycle-ovulation-confirmation#col": true,
-    "u-cn-obgyn-primary-amenorrhea-absent-uterus-karyotype-differentiation": 9,
-    "u-cn-obgyn-primary-amenorrhea-absent-uterus-karyotype-differentiation#shrink": 0.76,
-    "u-cn-obgyn-primary-amenorrhea-absent-uterus-karyotype-differentiation#pad": 0,
-    "u-cn-obgyn-primary-amenorrhea-absent-uterus-karyotype-differentiation#col": false,
-    "u-cn-obgyn-functional-hypothalamic-amenorrhea-hypoestrogenic-risk": 16,
-    "u-cn-obgyn-functional-hypothalamic-amenorrhea-hypoestrogenic-risk#shrink": 1.0,
-    "u-cn-obgyn-functional-hypothalamic-amenorrhea-hypoestrogenic-risk#pad": 42,
-    "u-cn-obgyn-functional-hypothalamic-amenorrhea-hypoestrogenic-risk#col": false,
-    "u-cn-obgyn-hirsutism-evaluation-tumor-vs-pcos": 9,
-    "u-cn-obgyn-hirsutism-evaluation-tumor-vs-pcos#shrink": 0.88,
-    "u-cn-obgyn-hirsutism-evaluation-tumor-vs-pcos#pad": 0,
-    "u-cn-obgyn-hirsutism-evaluation-tumor-vs-pcos#col": false,
-    "u-cn-obgyn-menopause-hormone-therapy-decision": 2,
-    "u-cn-obgyn-menopause-hormone-therapy-decision#shrink": 1.0,
-    "u-cn-obgyn-menopause-hormone-therapy-decision#pad": 0,
-    "u-cn-obgyn-menopause-hormone-therapy-decision#col": false,
-    "u-cn-obgyn-pregnancy-physiology-normal-vs-abnormal": 13,
-    "u-cn-obgyn-pregnancy-physiology-normal-vs-abnormal#shrink": 1.0,
-    "u-cn-obgyn-pregnancy-physiology-normal-vs-abnormal#pad": 0,
-    "u-cn-obgyn-pregnancy-physiology-normal-vs-abnormal#col": false,
-    "u-cn-obgyn-aneuploidy-screening-positive-screen-diagnostic-test": 12,
-    "u-cn-obgyn-aneuploidy-screening-positive-screen-diagnostic-test#shrink": 1.0,
-    "u-cn-obgyn-aneuploidy-screening-positive-screen-diagnostic-test#pad": 0,
-    "u-cn-obgyn-aneuploidy-screening-positive-screen-diagnostic-test#col": true,
-    "u-cn-obgyn-acute-fatty-liver-of-pregnancy-hellp-differentiation": 2,
-    "u-cn-obgyn-acute-fatty-liver-of-pregnancy-hellp-differentiation#shrink": 1.0,
-    "u-cn-obgyn-acute-fatty-liver-of-pregnancy-hellp-differentiation#pad": 0,
-    "u-cn-obgyn-acute-fatty-liver-of-pregnancy-hellp-differentiation#col": false,
-    "u-cn-obgyn-postpartum-preeclampsia-magnesium-antihypertensive": 12,
-    "u-cn-obgyn-postpartum-preeclampsia-magnesium-antihypertensive#shrink": 1.0,
-    "u-cn-obgyn-postpartum-preeclampsia-magnesium-antihypertensive#pad": 14,
-    "u-cn-obgyn-postpartum-preeclampsia-magnesium-antihypertensive#col": false,
-    "u-cn-obgyn-gestational-diabetes-insulin-indication": 20,
-    "u-cn-obgyn-gestational-diabetes-insulin-indication#shrink": 1.0,
-    "u-cn-obgyn-gestational-diabetes-insulin-indication#pad": 0,
-    "u-cn-obgyn-gestational-diabetes-insulin-indication#col": true,
-    "u-cn-obgyn-preeclampsia-severe-late-preterm-delivery": 9,
-    "u-cn-obgyn-preeclampsia-severe-late-preterm-delivery#shrink": 1.0,
-    "u-cn-obgyn-preeclampsia-severe-late-preterm-delivery#pad": 14,
-    "u-cn-obgyn-preeclampsia-severe-late-preterm-delivery#col": false,
-    "u-cn-obgyn-late-pregnancy-bleeding-previa-vs-abruption": 12,
-    "u-cn-obgyn-late-pregnancy-bleeding-previa-vs-abruption#shrink": 1.0,
-    "u-cn-obgyn-late-pregnancy-bleeding-previa-vs-abruption#pad": 28,
-    "u-cn-obgyn-late-pregnancy-bleeding-previa-vs-abruption#col": false,
-    "u-cn-obgyn-shoulder-dystocia-maneuver-sequence": 7,
-    "u-cn-obgyn-shoulder-dystocia-maneuver-sequence#shrink": 0.88,
-    "u-cn-obgyn-shoulder-dystocia-maneuver-sequence#pad": 0,
-    "u-cn-obgyn-shoulder-dystocia-maneuver-sequence#col": false,
-    "u-cn-obgyn-postpartum-hemorrhage-cause-directed-first-step": 27,
-    "u-cn-obgyn-postpartum-hemorrhage-cause-directed-first-step#shrink": 1.0,
-    "u-cn-obgyn-postpartum-hemorrhage-cause-directed-first-step#pad": 0,
-    "u-cn-obgyn-postpartum-hemorrhage-cause-directed-first-step#col": false,
-    "u-cn-obgyn-vaginitis-ph-microscopy-differentiation": 8,
-    "u-cn-obgyn-vaginitis-ph-microscopy-differentiation#shrink": 1.0,
-    "u-cn-obgyn-vaginitis-ph-microscopy-differentiation#pad": 0,
-    "u-cn-obgyn-vaginitis-ph-microscopy-differentiation#col": false,
-    "u-cn-obgyn-endometriosis-pain-vs-fertility-treatment": 13,
-    "u-cn-obgyn-endometriosis-pain-vs-fertility-treatment#shrink": 0.76,
-    "u-cn-obgyn-endometriosis-pain-vs-fertility-treatment#pad": 0,
-    "u-cn-obgyn-endometriosis-pain-vs-fertility-treatment#col": false,
-    "u-cn-obgyn-ovarian-germ-cell-tumor-tumor-markers": 10,
-    "u-cn-obgyn-ovarian-germ-cell-tumor-tumor-markers#shrink": 1.0,
-    "u-cn-obgyn-ovarian-germ-cell-tumor-tumor-markers#pad": 0,
-    "u-cn-obgyn-ovarian-germ-cell-tumor-tumor-markers#col": true,
-    "u-cn-obgyn-cervix-transformation-zone-squamous-metaplasia": 14,
-    "u-cn-obgyn-cervix-transformation-zone-squamous-metaplasia#shrink": 1.0,
-    "u-cn-obgyn-cervix-transformation-zone-squamous-metaplasia#pad": 14,
-    "u-cn-obgyn-cervix-transformation-zone-squamous-metaplasia#col": false
-   }
-  },
-  "이비인후과": {
-   "mode": "measure",
-   "tried": 45,
-   "renders": 1,
-   "diagram_after_section": {
-    "u-cn-ent-hearing-loss-conductive-vs-sensorineural": 11,
-    "u-cn-ent-hearing-loss-conductive-vs-sensorineural#shrink": 1.0,
-    "u-cn-ent-hearing-loss-conductive-vs-sensorineural#pad": 14,
-    "u-cn-ent-hearing-loss-conductive-vs-sensorineural#col": false,
-    "u-cn-ent-epistaxis-stepwise-control": 8,
-    "u-cn-ent-epistaxis-stepwise-control#shrink": 1.0,
-    "u-cn-ent-epistaxis-stepwise-control#pad": 0,
-    "u-cn-ent-epistaxis-stepwise-control#col": true
+    "u-cn-neuro-sah-ct-negative-lumbar-puncture": 11,
+    "u-cn-neuro-sah-ct-negative-lumbar-puncture#shrink": 1.0,
+    "u-cn-neuro-sah-ct-negative-lumbar-puncture#pad": 0,
+    "u-cn-neuro-sah-ct-negative-lumbar-puncture#col": false,
+    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis": 14,
+    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis#shrink": 1.0,
+    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis#pad": 42,
+    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis#col": false
    }
   }
  },
  "result": "ok",
- "finished": "2026-12-08T16:21:48+09:00",
+ "finished": "2026-12-09T15:08:19+09:00",
  "upload": {
   "result": "ok",
   "items": {
-   "외과": {
-    "file": "MedKOS_학습서_외과.pdf",
+   "신경과": {
+    "file": "MedKOS_학습서_신경과.pdf",
     "status": "uploaded",
-    "id": "1335KMhzaApEdEoziUFPsZh6DBWmEodmN",
+    "id": "13qO71iHo3gubZIEyycClaE5S3p_P4IKM",
     "kept_id": true,
-    "md5": "12a363127237f9040b9ff46a0780b819",
-    "archive": "MedKOS_학습서_외과_v18_2026-12-08.pdf"
-   },
-   "산부인과": {
-    "file": "MedKOS_학습서_산부인과.pdf",
-    "status": "uploaded",
-    "id": "1ZcYVITkpTWEk8WTWSawn_IS-QxbuiTfL",
-    "kept_id": true,
-    "md5": "613fb5a3e1f995d4c9bcdcd884956862",
-    "archive": "MedKOS_학습서_산부인과_v28_2026-12-08.pdf"
-   },
-   "이비인후과": {
-    "file": "MedKOS_학습서_이비인후과.pdf",
-    "status": "uploaded",
-    "id": "1r8u6zkqH-vYJLmkN59WA6d6uVJwfm3FZ",
-    "kept_id": true,
-    "md5": "a3d5c488d9d629fc6883ada655711b3d",
-    "archive": "MedKOS_학습서_이비인후과_v4_2026-12-08.pdf"
+    "md5": "1af7c568c5a7deaffa3a180ce0c4e7bb",
+    "archive": "MedKOS_학습서_신경과_v15_2026-12-09.pdf"
    },
    "__index__": {
     "file": "MedKOS_학습서_전체목차.pdf",
     "status": "uploaded",
     "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
     "kept_id": true,
-    "md5": "05778534bce9ff7060cb07825949fd43"
+    "md5": "eb272c9c25cb51c266ebcd67750863fd"
    }
   },
-  "at": "2026-12-08T16:21:48+09:00"
+  "at": "2026-12-09T15:08:19+09:00"
  }
 }

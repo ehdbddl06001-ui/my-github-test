@@ -2108,11 +2108,11 @@
    ]
   },
   "신경과": {
-   "hash": "c836702f16805615474e",
-   "version": 14,
-   "date": "2026-12-01",
+   "hash": "0501d62a68be949d18f7",
+   "version": 15,
+   "date": "2026-12-09",
    "file": "MedKOS_학습서_신경과.pdf",
-   "pages": 11,
+   "pages": 12,
    "template_version": 13,
    "units": {
     "cn.neuro.acute-vestibular-syndrome.central-signs-mri": {
@@ -2144,13 +2144,19 @@
      "page": 9,
      "concept_hash": "f9d7da4d85c132ba",
      "concept_version": 2
+    },
+    "cn.neuro.myasthenia-gravis.achr-antibody-diagnosis": {
+     "title": "중증근무력증 — 항체로 확진하고 흉선종을 찾는다",
+     "page": 11,
+     "concept_hash": "8a9de6f98d115043",
+     "concept_version": 1
     }
    },
    "drive": {
     "id": "13qO71iHo3gubZIEyycClaE5S3p_P4IKM",
-    "md5": "309b01c0c666092c45460894d2435521",
-    "version": 14,
-    "uploaded": "2026-12-01T19:10:59+09:00"
+    "md5": "1af7c568c5a7deaffa3a180ce0c4e7bb",
+    "version": 15,
+    "uploaded": "2026-12-09T15:08:19+09:00"
    },
    "archive": [
     "MedKOS_학습서_신경과_v1_2026-09-25.pdf",
@@ -2166,10 +2172,11 @@
     "MedKOS_학습서_신경과_v11_2026-11-27.pdf",
     "MedKOS_학습서_신경과_v12_2026-11-29.pdf",
     "MedKOS_학습서_신경과_v13_2026-11-30.pdf",
-    "MedKOS_학습서_신경과_v14_2026-12-01.pdf"
+    "MedKOS_학습서_신경과_v14_2026-12-01.pdf",
+    "MedKOS_학습서_신경과_v15_2026-12-09.pdf"
    ],
    "changes": [
-    "빠진 단원(다른 권으로 이동 등): Three Months of Morning Headaches and a Whooshing Sound in the Ears with Swollen Optic Discs in a Woman Who Gained Weight This Year"
+    "새 단원: 중증근무력증 — 항체로 확진하고 흉선종을 찾는다"
    ]
   },
   "비뇨의학과": {
@@ -3135,13 +3142,13 @@
  },
  "index": {
   "file": "MedKOS_학습서_전체목차.pdf",
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "05778534bce9ff7060cb07825949fd43",
+   "md5": "eb272c9c25cb51c266ebcd67750863fd",
    "version": null,
-   "uploaded": "2026-12-08T16:21:48+09:00"
+   "uploaded": "2026-12-09T15:08:19+09:00"
   }
  },
- "updated": "2026-12-08"
+ "updated": "2026-12-09"
 }
