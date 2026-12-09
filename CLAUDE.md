@@ -468,11 +468,18 @@ AI 랩 12주 실습 앞에 두는 입문 트랙이다. 의학통계 · 예방의
 - 색은 CSS 클래스(`.s-acc` · `.f-ok` …)로만 — 위젯 · 화면 파일에 색 값을 직접 적지 않는다(시험이 막는다). 미션은 손으로 닿을 수 있는지
   브라우저에서 확인하고 낸다(기본값에서 이미 달성돼 있거나 어떤 조작으로도 닿지 않는 미션 금지).
 - 진도 · 별 · 메모는 기기 localStorage(`medkos_ailab_basics` 등)에 남고, 동기화 키(`MEDKOS_SYNC.get()`)가 있으면 `docs/tracks-sync.js`가
-  AI 기초 실험실 · 유전체학 · 논문 메모(`medkos_paper_notes`) · 3D 아틀라스(`medkos_atlas3d_progress`/`meta`)를 AES-256-GCM으로 암호화해
+  AI 기초 실험실 · 유전체학 · 논문 메모(`medkos_paper_notes`) · 3D 아틀라스(`medkos_atlas3d_progress`/`meta`) · 도전! 논문 준비(`medkos_research`)를 AES-256-GCM으로 암호화해
   기존 `/api/ink` (`exam="meta"`, `id="tracks-state"`)에 자동 동기화한다(회귀: `python pipelines/test_tracks_sync.py`).
   카드 「끝냄」 = 퀴즈 2/3 이상, 별 셋 = 읽음 · 미션 · 퀴즈 전부 정답.
   가장 최근에 틀린 문항 번호(`wrong[]`)를 같이 적어 두고 「틀린 문항만 다시」로 푼다(지도 맨 위 단추 · 결과 화면).
 - 카드는 `confidence: medium`(원문 대조 전)으로 둔다. 내 실습 수치(MIT-BIH · PTB-XL)는 실행 로그 카드에 있는 값만 쓴다.
+
+## 도전! 논문 준비 (`kind: paper-prep`, 2026-12-09)
+- 본과 3학년 PK·시험 리듬과 병행해 공개 데이터셋으로 SCI 투고를 준비하는 전용 트랙(`content/ailab/paper-prep/paper-prep-0N.md`, 1 Main ECG + 3 Sub).
+- 내보내기: `python pipelines/export_research_web.py [--check]` → `docs/research.js` → 화면 `docs/research.html` (`research-app.js` · `research.css`). 회귀: `python pipelines/test_research.py`.
+- 12주 피드(`docs/ailab.js`)에는 싣지 않는다(`export_ailab_web.py`가 건너뛴다). `papers.html` 카드의 `🏆 트랙에 담기`가 `medkos_research.papers`로 연결된다.
+- 트랙별 **확정된 결정 vs 아직 고민 중인 쟁점** 보드, **이번 주 15분 미션**, **6단계 마일스톤**, **나 ↔ Claude 연구 대화 스레드**(`### 나 · 날짜` / `### Claude · 날짜`)를 가지며, `/paper-prep` 스킬(`.claude/skills/paper-prep/SKILL.md`)로 왕복한다.
+- 저장소 경계: 트랙 1(ECG) 실험 코드·수치는 `ehdbddl06001-ui/ecg-lab`에 두고, MedKOS에는 가설·결정·스레드·URL만 남긴다.
 
 ## 유전체학 창 — 깊이 읽기 · 열린 문제 스레드 (2026-12-09)
 사용자 지시: 3분 카드는 「쭉 읽으면 끝나는 구조」라 입구로만 둔다. **더 깊게 읽고, 수학 논문 · 실험적인 질문을 알고, 서로 궁금한 것을

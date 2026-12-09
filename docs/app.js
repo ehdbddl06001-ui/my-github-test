@@ -898,6 +898,28 @@ function renderExtTracks() {
     : aDone ? `복습 완료 ${aDone}개 · 이어서 하기 →`
     : "전신 3D 모형 · 임상 병변 · 해부 위치 퀴즈 →";
 
+  let rs = {};
+  try { rs = JSON.parse(localStorage.getItem("medkos_research") || "{}") || {}; } catch (e) { rs = {}; }
+  const rsMeta = rs.meta && typeof rs.meta === "object" ? rs.meta : {};
+  const rsChecks = rs.checks && typeof rs.checks === "object" ? rs.checks : {};
+  const rsPapers = rs.papers && typeof rs.papers === "object" ? rs.papers : {};
+  const rsDone = Number(rsMeta.done != null ? rsMeta.done : Object.keys(rsChecks).filter((k) => rsChecks[k]).length);
+  const rsTotal = Number(rsMeta.total || 0);
+  const rsMissionDone = Number(rsMeta.missionDone || 0), rsMissionTotal = Number(rsMeta.missionTotal || 0);
+  let rsPaperN = Number(rsMeta.paperCount || 0);
+  if (!rsPaperN) {
+    Object.keys(rsPapers).forEach((tid) => {
+      if (rsPapers[tid] && typeof rsPapers[tid] === "object") rsPaperN += Object.keys(rsPapers[tid]).length;
+    });
+  }
+  const rsMainId = rsMeta.mainId || "paper-prep-01";
+  const rsActive = rsMeta.active || rs.active || rsMainId;
+  const rsPct = rsTotal ? Math.round(rsDone / rsTotal * 100) : 0;
+  const rsHref = rsActive ? `research.html#${encodeURIComponent(rsActive)}` : "research.html";
+  const rsSub = rsMissionTotal
+    ? `이번 주 15분 미션 ${rsMissionDone}/${rsMissionTotal} · Main(ECG) →`
+    : "Main(ECG) · Sub 3트랙 · 나↔Claude 연구 스레드 →";
+
   host.innerHTML =
     `<div class="ext-card">` +
       `<a class="ext-card-main" href="${abHref}">` +
@@ -922,6 +944,14 @@ function renderExtTracks() {
         (aTotal ? `<div class="ext-bar"><i style="width:${aPct}%"></i></div>` : "") +
       `</a>` +
       `<div class="ext-badges">${aStar ? `<span class="ext-b">★ ${aStar}</span>` : ""}${aQuizTotal ? `<span class="ext-b">퀴즈 ${aQuizOk}/${aQuizTotal}</span>` : ""}<a class="ext-b link" href="atlas3d.html">전신 탐색</a><a class="ext-b link" href="atlas3d.html#quiz">3D 위치 퀴즈</a></div>` +
+    `</div>` +
+    `<div class="ext-card">` +
+      `<a class="ext-card-main" href="${rsHref}">` +
+        `<div class="ext-card-top"><span>🏆 도전! 논문 준비</span><span class="ext-b${rsTotal && rsDone === rsTotal ? " ok" : ""}">${rsTotal ? `${rsDone}/${rsTotal}` : (rsDone ? `${rsDone} 완료` : "4트랙")}</span></div>` +
+        `<div class="ext-card-sub">${escapeHtml(rsSub)}</div>` +
+        (rsTotal ? `<div class="ext-bar"><i style="width:${rsPct}%"></i></div>` : "") +
+      `</a>` +
+      `<div class="ext-badges">${rsPaperN ? `<span class="ext-b">논문 ${rsPaperN}</span>` : ""}<a class="ext-b on" href="research.html#${encodeURIComponent(rsMainId)}">트랙 1 (ECG)</a><a class="ext-b link" href="research.html">전체 보드</a></div>` +
     `</div>`;
 }
 function startToday() {
