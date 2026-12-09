@@ -1078,8 +1078,13 @@ a.ink-open-btn{display:inline-block; text-decoration:none; padding:7px 12px; bor
 .paper-grid{display:grid; grid-template-columns:minmax(0, 1fr); gap:12px}
 .paper-grid .paper{margin:0; min-width:0}
 .paper-actions{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
-@media (min-width:980px){
-  .ext-tracks{grid-template-columns:repeat(3, minmax(0, 1fr))}
+.paper-track-wrap{display:inline-flex; align-items:center; gap:4px}
+.paper-track-sel{font:inherit; font-size:.82rem; padding:4px 7px; border-radius:8px; border:1px solid var(--line); background:var(--surface); color:var(--ink)}
+@media (min-width:600px){
+  .ext-tracks{grid-template-columns:repeat(2, minmax(0, 1fr))}
+}
+@media (min-width:1160px){
+  .ext-tracks{grid-template-columns:repeat(4, minmax(0, 1fr))}
 }
 @media (min-width:1080px){
   .setup-grid{grid-template-columns:repeat(3, minmax(0, 1fr))}

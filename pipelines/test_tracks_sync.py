@@ -35,7 +35,7 @@ class WiringAndUi(unittest.TestCase):
         self.assertIsNotNone(m)
         ver = m.group(1)
         htmls = ("index.html", "ailab.html", "ailab-basics.html", "atlas3d.html",
-                 "genomics.html", "papers.html", "search.html", "whatsnew.html")
+                 "genomics.html", "papers.html", "research.html", "search.html", "whatsnew.html")
         for name in htmls:
             html = (DOCS / name).read_text(encoding="utf-8")
             vs = re.findall(r'\?v=(\d+)', html)
@@ -49,6 +49,7 @@ class WiringAndUi(unittest.TestCase):
             ("genomics.html", "genomics-app.js", False),
             ("papers.html", "papers-app.js", True),
             ("atlas3d.html", "atlas3d-app.js", True),
+            ("research.html", "research-app.js", True),
         ]
         for page, app, key_before_sync in pages:
             html = (DOCS / page).read_text(encoding="utf-8")
@@ -63,7 +64,7 @@ class WiringAndUi(unittest.TestCase):
 
     def test_p3_links_and_wide_layout_classes_wired(self):
         papers_js = (DOCS / "papers-app.js").read_text(encoding="utf-8")
-        for needle in ("medkos_ailab_branches", "data-to-branch", "data-to-gx", "paper-grid", "MEDKOS_TRACKS_SYNC"):
+        for needle in ("medkos_ailab_branches", "data-to-branch", "data-to-gx", "data-to-research", "paper-grid", "MEDKOS_TRACKS_SYNC"):
             self.assertIn(needle, papers_js, needle)
 
         atlas_js = (DOCS / "atlas3d-app.js").read_text(encoding="utf-8")
@@ -71,7 +72,7 @@ class WiringAndUi(unittest.TestCase):
             self.assertIn(needle, atlas_js, needle)
 
         app_js = (DOCS / "app.js").read_text(encoding="utf-8")
-        for needle in ("medkos_atlas3d_meta", "3D 아틀라스", "MEDKOS_TRACKS_SYNC", "medkos:tracks-sync"):
+        for needle in ("medkos_atlas3d_meta", "3D 아틀라스", "medkos_research", "도전! 논문 준비", "MEDKOS_TRACKS_SYNC", "medkos:tracks-sync"):
             self.assertIn(needle, app_js, needle)
 
         style_css = (DOCS / "style.css").read_text(encoding="utf-8")
@@ -140,6 +141,16 @@ class TracksSyncCore(unittest.TestCase):
       prog: { l1: { star: true, done: false } },
       progT: { l1: "2026-12-09T08:00:00Z" },
       meta: { done: 0, star: 1, total: 20, quizOk: 1, quizTotal: 2, updated: "2026-12-09T08:00:00Z" }
+    },
+    research: {
+      checks: { "paper-prep-01:w:0": true },
+      checksT: { "paper-prep-01:w:0": "2026-12-09T10:00:00Z" },
+      draft: { "paper-prep-01": "A draft" },
+      draftT: { "paper-prep-01": "2026-12-09T10:00:00Z" },
+      papers: { "paper-prep-01": { rp1: { id: "rp1", title: "Paper 1", date: "2026-12-01", note: "n1", added: "2026-12-09T10:00:00Z" } } },
+      paperDel: {},
+      active: "paper-prep-01",
+      meta: { done: 1, total: 22, missionDone: 1, missionTotal: 4, paperCount: 1, mainId: "paper-prep-01", updated: "2026-12-09T10:00:00Z" }
     }
   };
   const devB = {
@@ -173,6 +184,16 @@ class TracksSyncCore(unittest.TestCase):
       prog: { l1: { star: true, done: true }, l2: { star: false, done: true } },
       progT: { l1: "2026-12-09T10:30:00Z", l2: "2026-12-09T10:30:00Z" },
       meta: { done: 2, star: 1, total: 20, quizOk: 3, quizTotal: 4, lastId: "l2", lastTitle: "Test", updated: "2026-12-09T10:30:00Z" }
+    },
+    research: {
+      checks: { "paper-prep-01:m1:0": true },
+      checksT: { "paper-prep-01:m1:0": "2026-12-09T10:30:00Z" },
+      draft: { "paper-prep-01": "older B draft" },
+      draftT: { "paper-prep-01": "2026-12-09T09:00:00Z" },
+      papers: { "paper-prep-02": { rp2: { id: "rp2", title: "Paper 2", date: "2026-12-02", note: "n2", added: "2026-12-09T10:30:00Z" } } },
+      paperDel: { "paper-prep-01": { rp1: "2026-12-09T09:00:00Z" } },
+      active: "paper-prep-02",
+      meta: { done: 2, total: 22, missionDone: 1, missionTotal: 4, paperCount: 2, mainId: "paper-prep-01", updated: "2026-12-09T10:30:00Z" }
     }
   };
 
@@ -200,7 +221,11 @@ class TracksSyncCore(unittest.TestCase):
     papers: Object.keys(ab.papers).sort(),
     paperP1: ab.papers.p1.text,
     atlasDone: ab.atlas.meta.done,
-    atlasL1: ab.atlas.prog.l1
+    atlasL1: ab.atlas.prog.l1,
+    rsChecks: Object.keys(ab.research.checks).sort(),
+    rsDraft: ab.research.draft["paper-prep-01"],
+    rsPapers: [Object.keys(ab.research.papers["paper-prep-01"] || {}), Object.keys(ab.research.papers["paper-prep-02"] || {})],
+    rsActive: ab.research.active
   }));
 })();
 """
@@ -226,6 +251,10 @@ class TracksSyncCore(unittest.TestCase):
         self.assertEqual(out["paperP1"], "keep note")
         self.assertEqual(out["atlasDone"], 2)
         self.assertEqual(out["atlasL1"], {"star": True, "done": True})
+        self.assertEqual(out["rsChecks"], ["paper-prep-01:m1:0", "paper-prep-01:w:0"])
+        self.assertEqual(out["rsDraft"], "A draft")
+        self.assertEqual(out["rsPapers"], [["rp1"], ["rp2"]])
+        self.assertEqual(out["rsActive"], "paper-prep-02")
 
 
 if __name__ == "__main__":

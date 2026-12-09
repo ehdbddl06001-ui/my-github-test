@@ -67,7 +67,7 @@ MedKOS의 모든 `.md` 파일은 최상단에 `---` 로 감싼 YAML frontmatter�
 
 | 필드 | 예시 | 설명 |
 |------|------|------|
-| `kind` | `project` | 카드 성격: `project`(공개 프로젝트 분석)·`roadmap`(커리큘럼)·`weekly`(주간 실습)·`concept`(개념)·`mentor`(클로드와의 논의 노트)·`deepdive`(완료 주차 심화)·`log`(실제 실행 결과 로그)·`quest`(주차 밖 독립 심화 퀘스트)·`basics`(AI 기초 실험실 — 0주차 체험 카드) |
+| `kind` | `project` | 카드 성격: `project`(공개 프로젝트 분석)·`roadmap`(커리큘럼)·`weekly`(주간 실습)·`concept`(개념)·`mentor`(클로드와의 논의 노트)·`deepdive`(완료 주차 심화)·`log`(실제 실행 결과 로그)·`quest`(주차 밖 독립 심화 퀘스트)·`basics`(AI 기초 실험실 — 0주차 체험 카드)·`paper-prep`(도전! 논문 준비 트랙) |
 | `framework` | `Keras 3` | 사용 프레임워크/스택 (Keras·PyTorch·MONAI 등) |
 | `arch` | `3D U-Net` | 모델 구조 이름 (U-Net·ResNet·ViT·Transformer 등) |
 | `modality` | `brain-mri` | 데이터 양식 키 (`brain-mri`·`ecg`·`chest-xray`·`ct`·`path`·`derm`·`fundus`·`tabular`·`text`) |
@@ -174,6 +174,16 @@ repo에 박아두는 것이 목적이다. `content/ailab/logs/ailab-YYYY-NNNN.md
 `step`이 붙는다). 홈페이지 🎯 심화 퀘스트 블록은 그 퀘스트에 귀속된 로그들을 **결과 목록**으로,
 카드의 `next_goal`을 **다음 목표**로 함께 보여준다. → "결과가 쌓이고 다음 목표가 갱신되는" 게
 MedKOS에서 그대로 보인다.
+
+**도전! 논문 준비(`kind: paper-prep`)** — 본과 3학년 PK·시험 리듬과 병행해 공개 데이터셋으로 SCI 투고를 준비하는 전용 트랙.
+`content/ailab/paper-prep/paper-prep-0N.md`, 번들은 `docs/research.js`(`export_research_web.py`), 화면은 `docs/research.html`.
+12주 피드(`docs/ailab.js`)에는 싣지 않는다.
+추가 필드: `track`(1..4) · `priority`(`main`|`sub`) · `stage`(`idea`|`literature`|`protocol`|`experiment`|`writing`|`submitted`) ·
+`pk_rotation` · `repo_target`(`ecg-lab`|`medkos`|`separate`) · `external_repo_url`(선택) · `datasets[]` · `genomics_links[]` ·
+`target_journals[]` · `updated`.
+본문 절 순서: `## 한 줄 가설` · `## 6단계 마일스톤`(`### 1.`~`6.`) · `## 이번 주 15분 미션` · `## 확정된 결정` ·
+`## 아직 고민 중인 쟁점` · `## 연구 대화 스레드`(`### Claude · YYYY-MM-DD` / `### 나 · YYYY-MM-DD`) · `## 연결된 자료`.
+검사: `python pipelines/export_research_web.py --check`.
 
 ## 문제형(`kmle`/`usmle`) 추가 필수 필드
 

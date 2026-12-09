@@ -21,6 +21,7 @@ var MEDKOS_TRACKS_SYNC = (function () {
     papers: "medkos_paper_notes",
     atlas: "medkos_atlas3d_progress",
     atlasMeta: "medkos_atlas3d_meta",
+    research: "medkos_research",
     ts: "medkos_tracks_ts",
     sha: "medkos_tracks_sha"
   };
@@ -40,7 +41,8 @@ var MEDKOS_TRACKS_SYNC = (function () {
       checks: {}, checksT: {},
       genomics: { ch: {}, chT: {}, labs: {}, draft: {}, draftT: {}, copied: {}, meta: null },
       papers: {}, paperDel: {},
-      atlas: { prog: {}, progT: {}, meta: null }
+      atlas: { prog: {}, progT: {}, meta: null },
+      research: { checks: {}, checksT: {}, draft: {}, draftT: {}, papers: {}, paperDel: {}, active: "", meta: null }
     };
   }
   function isObj(x) { return !!x && typeof x === "object" && !Array.isArray(x); }
@@ -175,6 +177,50 @@ var MEDKOS_TRACKS_SYNC = (function () {
         if (t) st.atlas.progT[lid] = t;
       });
       if (isObj(raw.atlas.meta)) st.atlas.meta = Object.assign({}, raw.atlas.meta);
+    }
+
+    if (isObj(raw.research)) {
+      var rs = raw.research;
+      var rCk = isObj(rs.checks) ? rs.checks : {}, rCkT = isObj(rs.checksT) ? rs.checksT : {};
+      Object.keys(rCk).concat(Object.keys(rCkT)).forEach(function (k) {
+        if (st.research.checks[k] !== undefined || st.research.checksT[k] !== undefined) return;
+        if (rCk[k]) st.research.checks[k] = true;
+        if (sStr(rCkT[k])) st.research.checksT[k] = sStr(rCkT[k]);
+      });
+      var rDr = isObj(rs.draft) ? rs.draft : {}, rDrT = isObj(rs.draftT) ? rs.draftT : {};
+      Object.keys(rDr).concat(Object.keys(rDrT)).forEach(function (k) {
+        if (st.research.draft[k] !== undefined || st.research.draftT[k] !== undefined) return;
+        var v = sStr(rDr[k]), t = sStr(rDrT[k]);
+        if (v) st.research.draft[k] = v;
+        if (t) st.research.draftT[k] = t;
+      });
+      var rP = isObj(rs.papers) ? rs.papers : {}, rPD = isObj(rs.paperDel) ? rs.paperDel : {};
+      Object.keys(rPD).forEach(function (tid) {
+        if (!isObj(rPD[tid])) return;
+        var dst = {};
+        Object.keys(rPD[tid]).forEach(function (pid) { if (sStr(rPD[tid][pid])) dst[pid] = sStr(rPD[tid][pid]); });
+        if (Object.keys(dst).length) st.research.paperDel[tid] = dst;
+      });
+      Object.keys(rP).forEach(function (tid) {
+        if (!isObj(rP[tid])) return;
+        var delMap = st.research.paperDel[tid] || {}, dst = {};
+        Object.keys(rP[tid]).forEach(function (pid) {
+          var it = rP[tid][pid];
+          if (!isObj(it)) return;
+          var addT = sStr(it.added);
+          if (delMap[pid] && delMap[pid] > addT) return;
+          dst[pid] = {
+            id: sStr(it.id || pid),
+            title: sStr(it.title || pid),
+            date: sStr(it.date),
+            note: sStr(it.note),
+            added: addT
+          };
+        });
+        if (Object.keys(dst).length) st.research.papers[tid] = dst;
+      });
+      st.research.active = sStr(rs.active);
+      if (isObj(rs.meta)) st.research.meta = Object.assign({}, rs.meta);
     }
     return st;
   }
@@ -332,6 +378,53 @@ var MEDKOS_TRACKS_SYNC = (function () {
       if (p.t) out.atlas.progT[lid] = p.t;
     });
     out.atlas.meta = mergeMeta(A.atlas.meta, B.atlas.meta, ["quizTotal", "done", "star"]);
+
+    // 8. research ([도전! 논문 준비])
+    var rsCkKeys = {};
+    Object.keys(A.research.checks).concat(Object.keys(A.research.checksT), Object.keys(B.research.checks), Object.keys(B.research.checksT)).forEach(function (k) { rsCkKeys[k] = 1; });
+    Object.keys(rsCkKeys).forEach(function (k) {
+      var p = pickByTime(!!A.research.checks[k], A.research.checksT[k], !!B.research.checks[k], B.research.checksT[k], function (x, y) { return !!(x || y); });
+      if (p.v) out.research.checks[k] = true;
+      if (p.t) out.research.checksT[k] = p.t;
+    });
+    var rsDrKeys = {};
+    Object.keys(A.research.draft).concat(Object.keys(A.research.draftT), Object.keys(B.research.draft), Object.keys(B.research.draftT)).forEach(function (k) { rsDrKeys[k] = 1; });
+    Object.keys(rsDrKeys).forEach(function (k) {
+      var p = pickByTime(A.research.draft[k] || "", A.research.draftT[k], B.research.draft[k] || "", B.research.draftT[k], maxStr);
+      if (p.v) out.research.draft[k] = p.v;
+      if (p.t) out.research.draftT[k] = p.t;
+    });
+    var rsTids = {};
+    Object.keys(A.research.papers).concat(Object.keys(A.research.paperDel), Object.keys(B.research.papers), Object.keys(B.research.paperDel)).forEach(function (tid) { rsTids[tid] = 1; });
+    Object.keys(rsTids).forEach(function (tid) {
+      var paMap = A.research.papers[tid] || {}, pbMap = B.research.papers[tid] || {};
+      var daMap = A.research.paperDel[tid] || {}, dbMap = B.research.paperDel[tid] || {};
+      var pids = {}, pOut = {}, dOut = {};
+      Object.keys(paMap).concat(Object.keys(daMap), Object.keys(pbMap), Object.keys(dbMap)).forEach(function (pid) { pids[pid] = 1; });
+      Object.keys(pids).forEach(function (pid) {
+        var dt = maxStr(daMap[pid], dbMap[pid]);
+        if (dt) dOut[pid] = dt;
+        var ia = paMap[pid], ib = pbMap[pid], picked = null;
+        if (ia && ib) {
+          var aa = sStr(ia.added), ab = sStr(ib.added);
+          picked = aa > ab ? ia : ab > aa ? ib : (JSON.stringify(ia) >= JSON.stringify(ib) ? ia : ib);
+        } else {
+          picked = ia || ib || null;
+        }
+        if (picked && !(dt && dt > sStr(picked.added))) {
+          pOut[pid] = { id: sStr(picked.id || pid), title: sStr(picked.title || pid), date: sStr(picked.date), note: sStr(picked.note), added: sStr(picked.added) };
+        }
+      });
+      if (Object.keys(pOut).length) out.research.papers[tid] = pOut;
+      if (Object.keys(dOut).length) out.research.paperDel[tid] = dOut;
+    });
+    out.research.meta = mergeMeta(A.research.meta, B.research.meta, ["done", "missionDone", "paperCount"]);
+    if (out.research.meta && out.research.meta.updated) {
+      var ruA = sStr(A.research.meta && A.research.meta.updated), ruB = sStr(B.research.meta && B.research.meta.updated);
+      out.research.active = ruA > ruB ? A.research.active : ruB > ruA ? B.research.active : maxStr(A.research.active, B.research.active);
+    } else {
+      out.research.active = maxStr(A.research.active, B.research.active);
+    }
     return out;
   }
 
@@ -348,9 +441,13 @@ var MEDKOS_TRACKS_SYNC = (function () {
 
   function countItems(st) {
     st = normState(st);
+    var rsPapers = Object.keys(st.research.papers).reduce(function (acc, tid) {
+      return acc + Object.keys(st.research.papers[tid] || {}).length;
+    }, 0);
     return Object.keys(st.basics.cards).length + Object.keys(st.ideas).length + st.branches.length +
       Object.keys(st.checks).length + Object.keys(st.genomics.ch).length +
-      Object.keys(st.papers).length + Object.keys(st.atlas.prog).length;
+      Object.keys(st.papers).length + Object.keys(st.atlas.prog).length +
+      Object.keys(st.research.checks).length + Object.keys(st.research.draft).length + rsPapers;
   }
 
   function b64(bytes) {
@@ -412,6 +509,9 @@ var MEDKOS_TRACKS_SYNC = (function () {
     if (!isObj(t.draftT)) t.draftT = {};
     if (!isObj(t.paperDel)) t.paperDel = {};
     if (!isObj(t.progT)) t.progT = {};
+    if (!isObj(t.rsChecksT)) t.rsChecksT = {};
+    if (!isObj(t.rsDraftT)) t.rsDraftT = {};
+    if (!isObj(t.rsPaperDel)) t.rsPaperDel = {};
     if (typeof t.u !== "string") t.u = "";
     return t;
   }
@@ -419,7 +519,7 @@ var MEDKOS_TRACKS_SYNC = (function () {
 
   function readLocal() {
     var ts = loadTs();
-    var ab = rJson(KEYS.basics, {}), gx = rJson(KEYS.genomics, {});
+    var ab = rJson(KEYS.basics, {}), gx = rJson(KEYS.genomics, {}), rs = rJson(KEYS.research, {});
     return normState({
       v: 1, u: ts.u,
       basics: { cards: isObj(ab.cards) ? ab.cards : {}, last: sStr(ab.last), meta: isObj(ab.meta) ? ab.meta : null },
@@ -439,7 +539,14 @@ var MEDKOS_TRACKS_SYNC = (function () {
       },
       papers: rJson(KEYS.papers, {}),
       paperDel: ts.paperDel,
-      atlas: { prog: rJson(KEYS.atlas, {}), progT: ts.progT, meta: rJson(KEYS.atlasMeta, null) }
+      atlas: { prog: rJson(KEYS.atlas, {}), progT: ts.progT, meta: rJson(KEYS.atlasMeta, null) },
+      research: {
+        checks: isObj(rs.checks) ? rs.checks : {}, checksT: ts.rsChecksT,
+        draft: isObj(rs.draft) ? rs.draft : {}, draftT: ts.rsDraftT,
+        papers: isObj(rs.papers) ? rs.papers : {}, paperDel: ts.rsPaperDel,
+        active: sStr(rs.active),
+        meta: isObj(rs.meta) ? rs.meta : null
+      }
     });
   }
 
@@ -460,6 +567,15 @@ var MEDKOS_TRACKS_SYNC = (function () {
     wJson(KEYS.atlas, st.atlas.prog);
     if (st.atlas.meta) wJson(KEYS.atlasMeta, st.atlas.meta);
 
+    var rsOut = {
+      checks: st.research.checks,
+      draft: st.research.draft,
+      papers: st.research.papers,
+      active: st.research.active
+    };
+    if (st.research.meta) rsOut.meta = st.research.meta;
+    wJson(KEYS.research, rsOut);
+
     wJson(KEYS.ts, {
       u: st.u,
       ideasT: st.ideasT,
@@ -469,7 +585,10 @@ var MEDKOS_TRACKS_SYNC = (function () {
       chT: st.genomics.chT,
       draftT: st.genomics.draftT,
       paperDel: st.paperDel,
-      progT: st.atlas.progT
+      progT: st.atlas.progT,
+      rsChecksT: st.research.checksT,
+      rsDraftT: st.research.draftT,
+      rsPaperDel: st.research.paperDel
     });
   }
 

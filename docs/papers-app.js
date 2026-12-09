@@ -122,6 +122,30 @@
         }
       }
     });
+    function addPaperToResearch(id, title, date, memo, trackId) {
+      var tid = trackId || "paper-prep-01";
+      var cleanTitle = String(title || id || "").trim();
+      var cleanMemo = String(memo || "").trim().replace(/\s+/g, " ");
+      var now = new Date().toISOString();
+      var st = {};
+      try { st = JSON.parse(localStorage.getItem("medkos_research") || "{}") || {}; } catch (err) { st = {}; }
+      if (!st || typeof st !== "object") st = {};
+      if (!st.checks || typeof st.checks !== "object") st.checks = {};
+      if (!st.draft || typeof st.draft !== "object") st.draft = {};
+      if (!st.papers || typeof st.papers !== "object") st.papers = {};
+      if (!st.papers[tid] || typeof st.papers[tid] !== "object") st.papers[tid] = {};
+      var existed = !!st.papers[tid][id];
+      st.papers[tid][id] = { id: id, title: cleanTitle, date: date || "", note: cleanMemo, added: now };
+      var paperCount = 0;
+      Object.keys(st.papers).forEach(function (k) {
+        if (st.papers[k] && typeof st.papers[k] === "object") paperCount += Object.keys(st.papers[k]).length;
+      });
+      var prevMeta = st.meta && typeof st.meta === "object" ? st.meta : {};
+      st.meta = Object.assign({}, prevMeta, { paperCount: paperCount, updated: now });
+      try { localStorage.setItem("medkos_research", JSON.stringify(st)); } catch (err) {}
+      touchSync("research", { trackId: tid, paperId: id, deleted: false });
+      return { existed: existed, trackId: tid };
+    }
     document.addEventListener("click", function (e) {
       var bBtn = e.target.closest("[data-to-branch]");
       if (bBtn) {
@@ -132,6 +156,20 @@
         var res = addPaperToBranch(bid, bTitle, ta ? ta.value : "");
         var st = box ? box.querySelector("[data-status]") : null;
         if (st) st.innerHTML = (res.added ? "✅ 연구 워크벤치 가지에 담음" : "이미 담긴 가지") + ' · <a href="ailab-basics.html#research">열기 ↗</a>';
+        return;
+      }
+      var rBtn = e.target.closest("[data-to-research]");
+      if (rBtn) {
+        var rid = rBtn.getAttribute("data-to-research") || "";
+        var rTitle = rBtn.getAttribute("data-ptitle") || rid;
+        var rDate = rBtn.getAttribute("data-pdate") || "";
+        var rBox = rBtn.closest(".noteedit");
+        var rTa = rBox ? rBox.querySelector(".noteinput") : null;
+        var rSel = rBox ? rBox.querySelector(".paper-track-sel") : null;
+        var tid = rSel ? rSel.value : "paper-prep-01";
+        var rRes = addPaperToResearch(rid, rTitle, rDate, rTa ? rTa.value : "", tid);
+        var rSt = rBox ? rBox.querySelector("[data-status]") : null;
+        if (rSt) rSt.innerHTML = (rRes.existed ? "🏆 트랙 메모 갱신됨" : "🏆 논문 준비 트랙에 담음") + ' · <a href="research.html#' + esc(rRes.trackId) + '">열기 ↗</a>';
         return;
       }
       var gBtn = e.target.closest("[data-to-gx]");
@@ -200,6 +238,15 @@
       + '<div class="noterow">'
       + '<span class="notestatus muted" data-status="' + esc(p.id) + '"></span>'
       + '<div class="paper-actions">'
+      + '<span class="paper-track-wrap">'
+      + '<select class="paper-track-sel" aria-label="논문 준비 트랙 선택">'
+      + '<option value="paper-prep-01">트랙1 ECG [Main]</option>'
+      + '<option value="paper-prep-02">트랙2 CT/CXR</option>'
+      + '<option value="paper-prep-03">트랙3 외부보정</option>'
+      + '<option value="paper-prep-04">트랙4 유전체</option>'
+      + '</select>'
+      + '<button type="button" data-to-research="' + esc(p.id) + '" data-ptitle="' + esc(p.title || p.id) + '" data-pdate="' + esc(p.date || "") + '">🏆 트랙에 담기</button>'
+      + '</span>'
       + '<button type="button" data-to-branch="' + esc(p.id) + '" data-ptitle="' + esc(p.title || p.id) + '">🧭 연구 가지로 담기</button>'
       + '<button type="button" data-to-gx="' + esc(p.id) + '" data-ptitle="' + esc(p.title || p.id) + '" data-pdate="' + esc(p.date || "") + '">🔬 유전체학 물음으로 복사</button>'
       + '<button class="notecopy" data-id="' + esc(p.id) + '">📋 복사</button>'
