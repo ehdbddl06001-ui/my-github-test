@@ -13,7 +13,7 @@
    경로는 전부 상대경로라 GitHub Pages(/my-github-test/)와 Cloudflare Pages(/) 어디서든 같다. */
 "use strict";
 
-const VERSION = "medkos-v76";   // 올리면 index.html 의 ?v= 도 같은 번호로(test_sync_key 가 본다)
+const VERSION = "medkos-v77";   // 올리면 index.html 의 ?v= 도 같은 번호로(test_sync_key 가 본다)
 const CHUNKS = "medkos-chunks-v1";   // 문항 · 정리본 조각 — VERSION 과 따로 산다
 const DATA_TIMEOUT_MS = 8000;   // 이 시간 안에 네트워크 응답이 없으면 캐시로 먼저 보여 준다
 const SHELL = [
@@ -27,7 +27,7 @@ const SHELL = [
   "./search.html", "./search-app.js", "./whatsnew.html", "./whatsnew-app.js",
   "./icons/icon-192.png", "./icons/icon-512.png",
 ];
-const DATA_RE = /\/(q\/manifest\.js|questions[^/]*\.js|search-index\.js|papers\.js|ailab\.js|ailab_basics\.js|genomics\.js|atlas3d-data\.js|atlas3d-lesions\.js|concepts\.js|related\.js|weights\.js)$/;
+const DATA_RE = /\/(q\/manifest\.js|questions[^/]*\.js|search-index\.js|whatsnew-index\.js|papers\.js|ailab\.js|ailab_basics\.js|genomics\.js|atlas3d-data\.js|atlas3d-lesions\.js|concepts\.js|related\.js|weights\.js)$/;
 const IMMUTABLE_RE = /\/(assets|icons)\//;
 const CHUNK_RE = /\/q\/[^/]+\.js$/;
 

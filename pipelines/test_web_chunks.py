@@ -133,6 +133,20 @@ class Wiring(unittest.TestCase):
         self.assertIn('CHUNK_RE.test(url.pathname) && url.searchParams.has("h")', sw)
         self.assertIn("async function chunkFirst(req)", sw)
 
+    def test_whatsnew_uses_lightweight_index_and_ci_watches_css(self):
+        wn_html = (DOCS / "whatsnew.html").read_text(encoding="utf-8")
+        self.assertIn('<script src="whatsnew-index.js"></script>', wn_html)
+        self.assertNotIn('src="search-index.js"', wn_html)
+        sw = (DOCS / "sw.js").read_text(encoding="utf-8")
+        self.assertIn(r"whatsnew-index\.js|", sw)
+        tests_yml = (ROOT / ".github" / "workflows" / "tests.yml").read_text(encoding="utf-8")
+        self.assertIn('"docs/*.css"', tests_yml)
+        wn_idx = DOCS / "whatsnew-index.js"
+        if wn_idx.exists():
+            text = wn_idx.read_text(encoding="utf-8")
+            self.assertNotIn('"text":', text)
+            self.assertNotIn('"snippet":', text)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)

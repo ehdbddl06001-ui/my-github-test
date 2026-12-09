@@ -5,8 +5,9 @@ GitHub Pages 는 정적이라 SQLite 를 직접 못 쓴다. 그래서 CLI(search
 직접 조회하고, 웹은 이 스크립트가 만든 색인 번들을 브라우저에서 검색한다. 둘 다 원본은
 content/**/*.md 하나다(대칭: export_usmle_web.py / export_papers_web.py).
 
-산출물: docs/search-index.js
-  window.MEDKOS_INDEX = { generated, repo, branch, stats{...}, docs[ {...} ] }
+산출물:
+  docs/search-index.js    — window.MEDKOS_INDEX(통합검색 · 전문 포함)
+  docs/whatsnew-index.js  — window.MEDKOS_WHATSNEW(새 자료 화면 전용 경량 메타 — 본문/snippet 제외)
   각 doc: id, type, unit, topic, subtopic, tags[], source, confidence, date, path, text(검색용)
   unit — 늘 빈 값(해부학 회차 표시에 쓰던 칸 — 2026-11-15 해부학 삭제 뒤 화면 코드와의 약속으로만 남긴다).
 
@@ -24,6 +25,7 @@ from frontmatter import Doc, load
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT_DIR = ROOT / "content"
 OUT = ROOT / "docs" / "search-index.js"
+WHATSNEW_OUT = ROOT / "docs" / "whatsnew-index.js"
 
 REPO = "ehdbddl06001-ui/my-github-test"
 BRANCH = "main"
@@ -69,6 +71,11 @@ def build_record(d: Doc) -> dict:
             m.get("source", ""), clean,
         ])),
     }
+
+
+def build_whatsnew_record(rec: dict) -> dict:
+    """새 자료 화면(whatsnew.html) 전용 경량 레코드 — 검색 본문(text · snippet 등)을 뺀 7개 필드만."""
+    return {k: rec[k] for k in ("id", "type", "date", "topic", "subtopic", "tags", "path")}
 
 
 def build_stats(docs: list[dict]) -> dict:
@@ -120,8 +127,20 @@ def main() -> int:
         "window.MEDKOS_INDEX = " + json.dumps(payload, ensure_ascii=False, indent=1) + ";\n",
         encoding="utf-8",
     )
+    wn_payload = {
+        "generated": payload["generated"],
+        "repo": REPO,
+        "branch": BRANCH,
+        "docs": [build_whatsnew_record(r) for r in docs if r["date"]],
+    }
+    WHATSNEW_OUT.write_text(
+        "// 자동 생성 파일 — 수정하지 마세요.\n"
+        "// 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성\n"
+        "window.MEDKOS_WHATSNEW = " + json.dumps(wn_payload, ensure_ascii=False, separators=(",", ":")) + ";\n",
+        encoding="utf-8",
+    )
     st = payload["stats"]
-    print(f"생성: {OUT.relative_to(ROOT)} ({st['total']}개 문서)  "
+    print(f"생성: {OUT.relative_to(ROOT)} ({st['total']}개 문서) + {WHATSNEW_OUT.relative_to(ROOT)} ({len(wn_payload['docs'])}개)  "
           + ", ".join(f"{k}:{v}" for k, v in sorted(st["byType"].items())))
     return 0
 
