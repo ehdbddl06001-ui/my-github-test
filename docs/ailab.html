@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS AI랩 (의료 AI·코딩 실습)</title>
-<script src="theme.js?v=75"></script>
-<link rel="stylesheet" href="style.css?v=75" />
+<script src="theme.js?v=76"></script>
+<link rel="stylesheet" href="style.css?v=76" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#f3f6fa" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -21,7 +21,25 @@
   .ab-door-a:hover { background: var(--accent-soft); }
   .ab-door-a b { font-size: 1.05em; }
   .ab-door-a span { color: var(--muted); font-size: .9em; line-height: 1.5; }
-  .ab-door-a .ab-door-p { color: var(--accent-ink); font-weight: 600; }
+  .ab-door-a .ab-door-p { color: var(--accent-ink); font-weight: 600; margin-top: 2px; }
+  .ab-door-bar { height: 7px; border-radius: 999px; background: var(--surface-3); overflow: hidden; margin-top: 4px; }
+  .ab-door-bar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+  .ab-door-foot { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 18px 12px; border-top: 1px dashed var(--line); background: var(--surface); border-left: 4px solid var(--warn); }
+  .ab-door-chip { display: inline-flex; align-items: center; gap: 4px; font-size: .82rem; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); text-decoration: none; }
+  .ab-door-chip:hover { border-color: var(--accent); color: var(--accent-ink); }
+  .ab-door-chip.warn { background: var(--bad-soft); border-color: var(--bad-border); color: var(--bad-ink); font-weight: 600; }
+  .wk-summary { margin: 14px 0 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  .wk-summary-top { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; justify-content: space-between; font-size: .92rem; }
+  .wk-prog-bar { height: 7px; border-radius: 999px; background: var(--surface-3); overflow: hidden; margin-top: 7px; }
+  .wk-prog-bar i { display: block; height: 100%; background: var(--ok); border-radius: 999px; }
+  .card-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0 10px; }
+  .card-search { flex: 1 1 240px; min-width: 0; padding: 8px 11px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: .92rem; }
+  .card-count { font-size: .85rem; color: var(--muted); white-space: nowrap; }
+  .code-wrap { position: relative; margin: 8px 0; }
+  .code-wrap pre { margin: 0; padding-top: 34px; }
+  .code-copy { position: absolute; top: 6px; right: 8px; font: inherit; font-size: .78rem; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--muted); cursor: pointer; }
+  .code-copy:hover { border-color: var(--accent); color: var(--accent-ink); }
+  .code-copy.ok { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok-ink); }
   .weekly h2 { margin: 0 0 6px; }
   .weekly .goal { font-size: 1.15em; font-weight: 700; }
   .ds-group { margin: 10px 0; }
@@ -113,11 +131,18 @@
 </header>
 
 <section class="card ab-door" id="basicsDoor">
-  <a class="ab-door-a" href="ailab-basics.html">
+  <a class="ab-door-a" href="ailab-basics.html" id="basicsDoorMain">
     <b>🧪 AI 기초 실험실 — 0주차</b>
     <span>민감도 · ROC 에서 데이터 누설 · 캘리브레이션 · 외부검증, LLM 까지. 뒤 두 단계는 연구의 빈 곳과 수학에서 건너온 아이디어. 카드 한 장 5분, 손으로 움직이는 실험과 세 문제.</span>
+    <span class="ab-door-bar" id="basicsDoorBar" hidden><i></i></span>
     <span class="ab-door-p" id="basicsDoorP"></span>
   </a>
+  <div class="ab-door-foot" id="basicsDoorLinks">
+    <a class="ab-door-chip" href="ailab-basics.html">🗺 전체 지도</a>
+    <a class="ab-door-chip" href="ailab-basics.html#checks">☑ 검증 체크 모음</a>
+    <a class="ab-door-chip" href="ailab-basics.html#research">🧭 연구 워크벤치</a>
+    <a class="ab-door-chip" href="genomics.html">🔬 유전체학 창</a>
+  </div>
 </section>
 
 <div class="subtabs" id="subtabs">
@@ -144,6 +169,10 @@
 <section class="card panel" id="panel-cards" hidden>
   <h2 style="margin-top:0">📚 학습 카드</h2>
   <p class="muted">카드를 펼치면 개요·구조 도식·데이터·코드·<b>지시어 해설</b>·실습 과제가 나옵니다.</p>
+  <div class="card-tools">
+    <input type="search" id="cardSearch" class="card-search" placeholder="카드 제목 · 프레임워크 · 모델 · 데이터셋 · 태그 검색…" />
+    <span class="card-count" id="cardCount"></span>
+  </div>
   <div class="kindfilter" id="kindFilter"></div>
   <div id="cards"></div>
 </section>
@@ -167,11 +196,37 @@
   var D = window.AILAB_BASICS, el = document.getElementById("basicsDoorP");
   if (!D || !el) return;
   var p = {}; try { p = (JSON.parse(localStorage.getItem("medkos_ailab_basics") || "{}").cards) || {}; } catch (e) { p = {}; }
-  var done = D.cards.filter(function (c) { var r = p[c.id]; return r && r.quiz != null && r.quiz >= Math.ceil(c.quiz.length * 2 / 3); }).length;
-  el.textContent = done ? "끝낸 카드 " + done + " / " + D.cards.length + " — 이어서 하기 →" : "카드 " + D.cards.length + "장 · 5단계 — 시작하기 →";
+  var done = 0, stars = 0, wrong = 0, wrongAt = "", nextCard = null;
+  D.cards.forEach(function (c) {
+    var r = p[c.id] || {}, nq = (c.quiz || []).length;
+    var ok = r.quiz != null && r.quiz >= Math.ceil(nq * 2 / 3);
+    stars += (r.read ? 1 : 0) + (r.mission ? 1 : 0) + (nq && r.quiz >= nq ? 1 : 0);
+    if (r.wrong && r.wrong.length) { wrong += r.wrong.length; if (!wrongAt) wrongAt = c.id; }
+    if (ok) done++; else if (!nextCard) nextCard = c;
+  });
+  var stages = (D.stages && D.stages.length) || 7;
+  var bar = document.getElementById("basicsDoorBar");
+  if (bar && D.cards.length) {
+    bar.hidden = false;
+    bar.firstChild.style.width = Math.round(done / D.cards.length * 100) + "%";
+  }
+  var mainLink = document.getElementById("basicsDoorMain");
+  if (mainLink && done && nextCard) mainLink.href = "ailab-basics.html#" + nextCard.id;
+  el.textContent = done
+    ? "끝낸 카드 " + done + " / " + D.cards.length + " · ★ " + stars + " / " + (D.cards.length * 3) +
+      (nextCard ? " — 이어서: " + nextCard.title.split(" — ")[0] + " →" : " — 전부 완료! 다시 보기 →")
+    : "카드 " + D.cards.length + "장 · " + stages + "단계 — 시작하기 →";
+  var links = document.getElementById("basicsDoorLinks");
+  if (links && wrong) {
+    var a = document.createElement("a");
+    a.className = "ab-door-chip warn";
+    a.href = "ailab-basics.html#wrong=" + encodeURIComponent(wrongAt);
+    a.textContent = "틀린 문항 " + wrong + "개 다시 풀기 →";
+    links.appendChild(a);
+  }
 })();
 </script>
-<script src="ailab-app.js?v=75"></script>
-<script src="pwa.js?v=75"></script>
+<script src="ailab-app.js?v=76"></script>
+<script src="pwa.js?v=76"></script>
 </body>
 </html>

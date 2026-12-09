@@ -824,6 +824,75 @@ function renderToday() {
     const k = studyStreak(days, todayStr());
     st.textContent = `오늘 ${k.today}문항 · 최근 7일 ${k.week}문항` + (k.streak > 1 ? ` · ${k.streak}일째 이어 푸는 중` : "");
   }
+  renderExtTracks();
+}
+function renderExtTracks() {
+  const host = $("extTracks");
+  if (!host) return;
+  let ab = {}, gx = {};
+  try { ab = JSON.parse(localStorage.getItem("medkos_ailab_basics") || "{}") || {}; } catch (e) { ab = {}; }
+  try { gx = JSON.parse(localStorage.getItem("medkos_genomics") || "{}") || {}; } catch (e) { gx = {}; }
+
+  const abCards = ab.cards && typeof ab.cards === "object" ? ab.cards : {};
+  const abKeys = Object.keys(abCards);
+  const abMeta = ab.meta && typeof ab.meta === "object" ? ab.meta : null;
+  let abDone = 0, abTotal = 0, abStars = 0, abWrong = 0, abWrongAt = "", abNextId = "", abNextTitle = "";
+  if (abMeta && abMeta.total) {
+    abDone = abMeta.done || 0; abTotal = abMeta.total; abStars = abMeta.stars || 0;
+    abWrong = abMeta.wrong || 0; abWrongAt = abMeta.wrongAt || "";
+    abNextId = abMeta.nextId || ""; abNextTitle = abMeta.nextTitle || "";
+  } else if (abKeys.length) {
+    abKeys.forEach((id) => {
+      const r = abCards[id] || {}, nq = r.n || 3;
+      if (r.quiz != null && r.quiz >= Math.ceil(nq * 2 / 3)) abDone++;
+      abStars += (r.read ? 1 : 0) + (r.mission ? 1 : 0) + (nq && r.quiz >= nq ? 1 : 0);
+      if (r.wrong && r.wrong.length) { abWrong += r.wrong.length; if (!abWrongAt) abWrongAt = id; }
+    });
+    abNextId = ab.last || "";
+  }
+  const abPct = abTotal ? Math.round(abDone / abTotal * 100) : 0;
+  const abHref = abWrong && abWrongAt ? `ailab-basics.html#wrong=${encodeURIComponent(abWrongAt)}`
+    : abNextId ? `ailab-basics.html#${encodeURIComponent(abNextId)}` : "ailab-basics.html";
+  const abSub = abTotal
+    ? (abNextTitle ? `이어서: ${abNextTitle.split(" — ")[0]} →` : `끝낸 카드 ${abDone} / ${abTotal}`)
+    : abKeys.length ? `다룬 카드 ${abKeys.length}장 · 이어서 하기 →`
+    : "7단계 · 손으로 움직이는 개념 실험과 퀴즈 →";
+
+  const gxCh = gx.ch && typeof gx.ch === "object" ? gx.ch : {};
+  const gxMeta = gx.meta && typeof gx.meta === "object" ? gx.meta : null;
+  let gxRead = 0, gxTotal = 0, gxFull = 0, gxMine = 0, gxMineId = "", gxNextId = "", gxNextTitle = "";
+  if (gxMeta && gxMeta.total) {
+    gxRead = gxMeta.read || 0; gxTotal = gxMeta.total; gxFull = gxMeta.full || 0;
+    gxMine = gxMeta.mineCount || 0; gxMineId = gxMeta.mineId || "";
+    gxNextId = gxMeta.nextId || ""; gxNextTitle = gxMeta.nextTitle || "";
+  } else {
+    gxRead = Object.keys(gxCh).filter((k) => gxCh[k] && gxCh[k].read).length;
+  }
+  const gxPct = gxTotal ? Math.round(gxRead / gxTotal * 100) : 0;
+  const gxHref = gxMine && gxMineId ? `genomics.html#${encodeURIComponent(gxMineId)}`
+    : gxNextId ? `genomics.html#${encodeURIComponent(gxNextId)}` : "genomics.html";
+  const gxSub = gxTotal
+    ? (gxNextTitle ? `이어 읽기: ${gxNextTitle} →` : `읽은 장 ${gxRead} / ${gxTotal}`)
+    : gxRead ? `읽은 장 ${gxRead}개 · 이어 읽기 →`
+    : "교과서 18장 지도 · 열린 문제 스레드 · 3D 모형 →";
+
+  host.innerHTML =
+    `<div class="ext-card">` +
+      `<a class="ext-card-main" href="${abHref}">` +
+        `<div class="ext-card-top"><span>🧪 AI 기초 실험실</span><span class="ext-b${abDone && abDone === abTotal ? " ok" : ""}">${abTotal ? `${abDone}/${abTotal}` : "0주차"}</span></div>` +
+        `<div class="ext-card-sub">${escapeHtml(abSub)}</div>` +
+        (abTotal ? `<div class="ext-bar"><i style="width:${abPct}%"></i></div>` : "") +
+      `</a>` +
+      `<div class="ext-badges">${abStars ? `<span class="ext-b">★ ${abStars}</span>` : ""}${abWrong ? `<a class="ext-b warn" href="ailab-basics.html#wrong=${encodeURIComponent(abWrongAt)}">오답 ${abWrong}</a>` : ""}<a class="ext-b link" href="ailab-basics.html#research">연구 워크벤치</a><a class="ext-b link" href="ailab-basics.html#checks">체크</a></div>` +
+    `</div>` +
+    `<div class="ext-card">` +
+      `<a class="ext-card-main" href="${gxHref}">` +
+        `<div class="ext-card-top"><span>🔬 유전체학 창</span><span class="ext-b${gxTotal && gxRead === gxTotal ? " ok" : ""}">${gxTotal ? `${gxRead}/${gxTotal}장` : "18장"}</span></div>` +
+        `<div class="ext-card-sub">${escapeHtml(gxSub)}</div>` +
+        (gxTotal ? `<div class="ext-bar"><i style="width:${gxPct}%"></i></div>` : "") +
+      `</a>` +
+      `<div class="ext-badges">${gxFull ? `<span class="ext-b">깊이 읽기 ${gxFull}</span>` : ""}${gxMine ? `<a class="ext-b on" href="genomics.html#${encodeURIComponent(gxMineId)}">내 차례 ${gxMine}</a>` : ""}<a class="ext-b link" href="genomics.html#glossary">용어 사전</a><a class="ext-b link" href="genomics.html#figs">3D·도해</a></div>` +
+    `</div>`;
 }
 function startToday() {
   $("subject").value = "__ALL__";               // 카드는 과목을 가리지 않는다(과목을 골라 풀려면 아래 학습 구역에서)

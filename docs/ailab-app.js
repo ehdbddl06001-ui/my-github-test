@@ -36,6 +36,40 @@
       return ok;
     });
 
+  function copyText(text, btn) {
+    function mark(ok) {
+      if (!btn) return;
+      btn.textContent = ok ? "복사됨" : "복사 실패";
+      btn.classList.toggle("ok", !!ok);
+      setTimeout(function () { btn.textContent = "코드 복사"; btn.classList.remove("ok"); }, 1400);
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.left = "-999px";
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta); mark(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { mark(true); }, fallback);
+    else fallback();
+  }
+
+  function addCodeCopyButtons(root) {
+    Array.prototype.forEach.call(root.querySelectorAll("pre"), function (pre) {
+      if (pre.closest(".code-wrap") || pre.querySelector("code.language-mermaid")) return;
+      var wrap = el("div", "code-wrap");
+      var btn = el("button", "code-copy", "코드 복사");
+      btn.type = "button";
+      btn.addEventListener("click", function () {
+        var code = pre.querySelector("code");
+        copyText((code || pre).textContent || "", btn);
+      });
+      pre.parentNode.insertBefore(wrap, pre);
+      wrap.appendChild(btn);
+      wrap.appendChild(pre);
+    });
+  }
+
   // 마크다운 → HTML (marked 있으면 사용, 없으면 escape+<pre>)
   function renderMarkdown(container, text) {
     mdReady.then(function (ok) {
@@ -45,6 +79,7 @@
       } else {
         container.innerHTML = "<pre>" + esc(text) + "</pre>";
       }
+      addCodeCopyButtons(container);
     });
   }
 
@@ -82,6 +117,17 @@
     if (!cur.length) return;
     var done = (DATA.progress || {}).done || {};
     var curWeek = (DATA.weekly && DATA.weekly.week) || (DATA.progress || {}).week;
+    var doneCount = cur.filter(function (t) { return String(t.week) in done; }).length;
+    var questActive = (DATA.cards || []).filter(function (c) { return c.kind === "quest" && c.status !== "done"; }).length;
+    var pct = cur.length ? Math.round(doneCount / cur.length * 100) : 0;
+
+    var summary = el("div", "wk-summary");
+    summary.innerHTML =
+      '<div class="wk-summary-top">' +
+      '<span><b>12주 실습 진도</b> · 완료 <b>' + doneCount + " / " + cur.length + "주</b> (" + pct + "%)</span>" +
+      '<span class="muted">퀘스트 ' + questActive + '개 · 학습 카드 ' + (DATA.cards || []).length + '장</span>' +
+      '</div><div class="wk-prog-bar"><i style="width:' + pct + '%"></i></div>';
+    host.appendChild(summary);
 
     var wrap = el("div", "wk-list");
     wrap.appendChild(el("h3", "wk-list-h", "📚 주차별 진도 <span class='muted'>(카드 클릭 → 바로 열림)</span>"));
@@ -270,11 +316,24 @@
 
   function renderCards() {
     var host = document.getElementById("cards");
+    var searchEl = document.getElementById("cardSearch");
+    var countEl = document.getElementById("cardCount");
+    var q = (searchEl ? searchEl.value : "").trim().toLowerCase();
     host.innerHTML = "";
-    var list = (DATA.cards || []).filter(function (c) {
-      return cardKind === "__ALL__" || c.kind === cardKind;
+    var all = DATA.cards || [];
+    var list = all.filter(function (c) {
+      if (cardKind !== "__ALL__" && c.kind !== cardKind) return false;
+      if (q) {
+        var hay = [c.topic, c.subtopic, c.framework, c.arch, c.dataset, c.modality,
+          DATA.modalityLabels[c.modality], (c.tags || []).join(" "), c.id].join(" ").toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
     });
-    if (!list.length) { host.appendChild(el("p", "muted", "해당 종류의 카드가 없습니다.")); return; }
+    if (countEl) {
+      countEl.textContent = (q || cardKind !== "__ALL__") ? (list.length + " / " + all.length + "장") : ("총 " + all.length + "장");
+    }
+    if (!list.length) { host.appendChild(el("p", "muted", "조건에 맞는 카드가 없습니다.")); return; }
     list.forEach(function (c) {
       var det = el("details", "ai-card card");
       det.id = "card-" + c.id;
@@ -357,11 +416,17 @@
   var KIND_KO = { mentor: "🗣 논의", quest: "🎯 퀘스트", roadmap: "🗺 로드맵", deepdive: "🔬 심화", concept: "📘 개념", project: "🔬 프로젝트", weekly: "🗓 주간", log: "🧪 로그" };
   function initKindFilter() {
     var host = document.getElementById("kindFilter");
+    var searchEl = document.getElementById("cardSearch");
+    if (searchEl) searchEl.addEventListener("input", renderCards);
     if (!host) return;
-    var kinds = ["__ALL__"];
-    (DATA.cards || []).forEach(function (c) { if (kinds.indexOf(c.kind) < 0) kinds.push(c.kind); });
+    var kinds = ["__ALL__"], counts = {};
+    (DATA.cards || []).forEach(function (c) {
+      if (kinds.indexOf(c.kind) < 0) kinds.push(c.kind);
+      counts[c.kind] = (counts[c.kind] || 0) + 1;
+    });
     kinds.forEach(function (k) {
-      var b = el("button", k === "__ALL__" ? "active" : null, k === "__ALL__" ? "전체" : (KIND_KO[k] || k));
+      var label = k === "__ALL__" ? "전체 (" + (DATA.cards || []).length + ")" : (KIND_KO[k] || k) + " (" + (counts[k] || 0) + ")";
+      var b = el("button", k === "__ALL__" ? "active" : null, label);
       b.addEventListener("click", function () {
         cardKind = k;
         Array.prototype.forEach.call(host.children, function (x) { x.classList.remove("active"); });
@@ -375,6 +440,8 @@
   // ── 카드로 점프(실습 진도 배너 → 해당 학습 카드 열기) ────────────
   function openCard(cardId) {
     cardKind = "__ALL__";
+    var searchEl = document.getElementById("cardSearch");
+    if (searchEl) searchEl.value = "";
     var host = document.getElementById("kindFilter");
     if (host) Array.prototype.forEach.call(host.children, function (x, i) { x.classList.toggle("active", i === 0); });
     renderCards();

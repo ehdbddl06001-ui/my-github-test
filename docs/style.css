@@ -197,6 +197,22 @@ button.danger{border-color:var(--bad); color:var(--bad-ink)}
 .today-plan{margin:8px 0 10px; color:var(--ink); font-size:.95rem; line-height:1.55}
 .today-actions{display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center}
 .today-actions .primary{font-size:1.02rem; padding:11px 18px}
+.ext-tracks{display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:10px; margin:0 0 14px}
+.ext-card{display:flex; flex-direction:column; gap:6px; padding:11px 13px; border-radius:11px; border:1px solid var(--line); background:var(--surface); color:var(--ink)}
+.ext-card:hover{border-color:var(--accent-border)}
+.ext-card-main{display:flex; flex-direction:column; gap:4px; color:inherit; text-decoration:none}
+.ext-card-main:hover .ext-card-top{color:var(--accent-ink)}
+.ext-card-top{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-weight:700; font-size:.94rem}
+.ext-card-sub{font-size:.83rem; color:var(--muted); line-height:1.45}
+.ext-bar{height:5px; border-radius:999px; background:var(--surface-3); overflow:hidden; margin-top:2px}
+.ext-bar i{display:block; height:100%; background:var(--accent); border-radius:999px}
+.ext-badges{display:flex; gap:5px; flex-wrap:wrap; margin-top:auto}
+.ext-b{font-size:.74rem; padding:1px 8px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--muted); text-decoration:none}
+.ext-b.link{color:var(--accent-ink); border-color:var(--accent-border)}
+.ext-b.link:hover{background:var(--accent-soft)}
+.ext-b.on{background:var(--accent-soft); border-color:var(--accent-border); color:var(--accent-ink); font-weight:600}
+.ext-b.warn{background:var(--bad-soft); border-color:var(--bad-border); color:var(--bad-ink); font-weight:600}
+.ext-b.ok{background:var(--ok-soft); border-color:var(--ok-border); color:var(--ok-ink)}
 .setup-sub{margin:0 0 2px; color:var(--muted); font-size:.82rem; font-weight:600; letter-spacing:.02em}
 .qlistbox{margin:6px 0 4px}
 .qlistbox summary{cursor:pointer; padding:4px 0}

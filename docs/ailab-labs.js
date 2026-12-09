@@ -130,6 +130,8 @@
           (c.chips || []).map(function (t) { return '<button type="button" class="lab-chip" data-chip="' + c.id + '">' + U.esc(t) + "</button>"; }).join("") + "</div>";
       }
     });
+    var hasReset = (def.controls || []).some(function (c) { return c.type === "button" && c.id === "reset"; });
+    if (!hasReset && (def.controls || []).length) ctl += '<button type="button" class="lab-act lab-reset" data-reset="1">↺ 초기화</button>';
     root.innerHTML = '<div class="lab" data-lab="' + key + '">' +
       '<div class="lab-mission' + (done ? " ok" : "") + '"><b>미션</b><span class="lab-mission-t">' + U.esc(def.mission || "") + '</span><span class="lab-mission-s">' + (done ? "달성" : "") + "</span></div>" +
       '<div class="lab-fig"></div><div class="lab-stats"></div><div class="lab-ctl">' + ctl + '</div><p class="lab-note muted"></p></div>';
@@ -164,9 +166,23 @@
       if (t.dataset.tg) { s[t.dataset.tg] = t.checked; render(); }
     });
     box.addEventListener("click", function (e) {
-      var t = e.target.closest("[data-act],[data-v],[data-chip],[data-k]");
+      var t = e.target.closest("[data-act],[data-v],[data-chip],[data-k],[data-reset]");
       if (!t || !box.contains(t)) return;
-      if (t.dataset.act) { var c = ctlOf(t.dataset.act); if (c && c.act) c.act(s, ctx); render(); }
+      if (t.dataset.reset) {
+        (def.controls || []).forEach(function (c) {
+          if (c.type === "button") return;
+          s[c.id] = c.value;
+          if (c.type === "range") { var r = box.querySelector('[data-id="' + c.id + '"]'); if (r) r.value = c.value; }
+          else if (c.type === "toggle") { var tg = box.querySelector('[data-tg="' + c.id + '"]'); if (tg) tg.checked = !!c.value; }
+          else if (c.type === "text") { var tx = box.querySelector('[data-tx="' + c.id + '"]'); if (tx) tx.value = c.value || ""; }
+          else if (c.type === "choice") {
+            var seg = box.querySelector('[data-seg="' + c.id + '"]');
+            if (seg) Array.prototype.forEach.call(seg.children, function (b) { b.classList.toggle("on", b.dataset.v === String(c.value)); });
+          }
+        });
+        if (def.init) def.init(s, ctx);
+        render();
+      } else if (t.dataset.act) { var c = ctlOf(t.dataset.act); if (c && c.act) c.act(s, ctx); render(); }
       else if (t.dataset.v != null && t.parentNode.dataset.seg) {
         var id = t.parentNode.dataset.seg; s[id] = t.dataset.v;
         Array.prototype.forEach.call(t.parentNode.children, function (b) { b.classList.toggle("on", b === t); });
