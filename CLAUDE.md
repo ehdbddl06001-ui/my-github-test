@@ -19,6 +19,7 @@
 | 정리본 그림(심전도·조직·영상) | `/gen-concept` 「[figure]」 — **확실한 라벨만**(전문가 데이터셋 라벨·논문 그림 설명) | `concept_figures.py find/add/want/none/reject/status` · 수확은 exam-builder `opendata demand` |
 | 오픈데이터 영상 문항 | **여기서 만들지 않는다** — 빌더(`exam-builder`)의 `opendata medkos-export`. 하루 세트의 영상 반쪽이라 국시형은 KMLE 덱 · USMLE형은 USMLE 덱에 섞여 나온다(카드 `kmle_topic` · `track` · `weak_point`) | `content/imaging/`, `export_imaging_web.py`, `weak_track.py points --image` |
 | 매일 심전도(🫀 덱) | 여기서 만들지 않는다 — 빌더의 매일 심전도 트랙(`ecg_daily.yaml` · `opendata ecg-plan`, run `일일심전도_<날짜>`). 덱 = 영상 카드 중 `modality: ECG`, 오답은 `wrong_imaging` 공유 | `docs/app.js` `ECG` · `deckWrong()` |
+| 유전체학 창(깊이 읽기 · 열린 문제 스레드) | `/genomics` — 아래 「유전체학 창」. 문헌은 도구로 확인한 것만 | `export_genomics_web.py --check` · `test_genomics.py` · `content/genomics/` |
 | AI·코딩 학습 | `/gen-ailab` `/ai-weekly` `/deepen-week` `/gen-quest` `/ai-mentor` `/ai-debug` | 아래 「실행 로그 루프」 |
 | 커밋 | `python pipelines/publish.py -m "…"` (콘텐츠 = main, 코드 = `--branch claude/…` + PR) | 아래 「커밋 전 필수 순서」 |
 
@@ -81,6 +82,7 @@ GitHub Actions: `books.yml`(학습서, cron 06:30 이지만 **실제 발화는 2
   과별 PDF 학습서가 **같은 원본**을 쓴다(`pipelines/concepts.py`). 계약: `schemas/frontmatter.md` concept.
 - 함정 계열 등록부 → `content/traps/<id>.yaml`(YAML 하나 = 계열 하나 — 문항 `design.trap` 이 가리킨다, `/gen-kmle` 「함정 계열」).
   외부 문항(학교 시험 등) 원문은 넣지 않는다 — 함정의 구조(단서·오답 계열·정답 계열·반대쪽 조건)만.
+- 유전체학 창(genomics) → `content/genomics/chapters/`(장) · `content/genomics/problems/`(열린 문제 스레드)
 - AI·코딩 학습(ailab) → `content/ailab/`  (실습 노트북은 `notebooks/`, Colab+Drive 연동)
 - 오픈데이터 영상 문항(imaging) → `content/imaging/{연도}/` + 영상 `docs/assets/imaging/`.
   · **여기서 직접 만들지 않는다** — exam-builder 의 `opendata medkos-export` 가 세트를 옮긴다
@@ -412,6 +414,7 @@ merge=medkos-state`) + `pipelines/merge_state.py`(union/최댓값)가 자동 병
     (2026-07~08 실측). 지금은 지표 0건·전 주제 실패 시 `exit 1` 로 CI 가 빨개진다.
     회귀: `python pipelines/test_landmark.py`.
   · PMID 목록은 150개씩 배치로 요청한다(한 URL 에 몰면 `HTTP 414`).
+- `/genomics` : 유전체학 창 — 열린 문제 스레드에 차례 잇기(앱에서 복사해 온 글) · 뼈대 장을 깊이 읽기로 쓰기 · 새 스레드 열기
 - `/gen-ailab` : 의료 AI·코딩 학습 카드(공개 프로젝트 분석·도식·지시어 해설) 생성
 - `/ai-weekly` : 이번 주 실습 주제(`datasets.py`)를 받아 카드·Colab 노트북 연결(주간)
 - `/ai-mentor` : 학습(content/ailab·notebooks) 검토 → 심화학습·코드보완·새기능 제안을
@@ -460,6 +463,24 @@ AI 랩 12주 실습 앞에 두는 입문 트랙이다. 의학통계 · 예방의
 - 진도 · 별은 기기의 localStorage(`medkos_ailab_basics`)에만 남는다. 카드 「끝냄」 = 퀴즈 2/3 이상, 별 셋 = 읽음 · 미션 · 퀴즈 전부 정답.
   가장 최근에 틀린 문항 번호(`wrong[]`)를 같이 적어 두고 「틀린 문항만 다시」로 푼다(지도 맨 위 단추 · 결과 화면).
 - 카드는 `confidence: medium`(원문 대조 전)으로 둔다. 내 실습 수치(MIT-BIH · PTB-XL)는 실행 로그 카드에 있는 값만 쓴다.
+
+## 유전체학 창 — 깊이 읽기 · 열린 문제 스레드 (2026-12-09)
+사용자 지시: 3분 카드는 「쭉 읽으면 끝나는 구조」라 입구로만 둔다. **더 깊게 읽고, 수학 논문 · 실험적인 질문을 알고, 서로 궁금한 것을
+던지면서 아직 알려지지 않은 문제를 고민하는 구조**가 이 창이다. 내비에서 3D 아틀라스 옆(`docs/genomics.html`).
+- 원본 `content/genomics/`(`type: genomics`) → `python pipelines/export_genomics_web.py` → `docs/genomics.js` → 화면 `genomics-app.js` · `genomics.css`.
+  계약은 내보내기 스크립트 맨 위 설명글, 요약은 `schemas/frontmatter.md`. 시험 `python pipelines/test_genomics.py`.
+- **장**(`chapters/genomics-chNN.md`, `kind: chapter`) — 교과서 T. A. Brown, *Genomes 5*(2023)의 **장 순서 · 주제 범위만** 뼈대로 쓴다
+  (4부 18장 — `CHAPTERS` 표가 원본). 본문은 새로 쓴다. 교과서 문장 · 그림을 옮기지 않는다. `status: outline`(뼈대 — 한눈에 · 열쇠 낱말 · 열린 물음)
+  또는 `full`(깊이 읽기 4,000자 이상 · 스스로 묻기 5개 이상 · 의학과 닿는 자리 · 더 읽을 것). 요약이 아니라 「왜 그런가」를 따라가는 글이다.
+- **열린 문제 스레드**(`problems/genomics-pNN.md`, `kind: problem`) — 물음 · 알려진 것 · 아직 모르는 것 · **스레드**(`### Claude · 날짜` / `### 나 · 날짜`
+  차례) · 작은 실험 · 문헌. 스레드는 **저장소 파일에서 자란다**: 사용자가 앱의 「내 차례」 칸에 글을 적고 「Claude 에게 보낼 글 복사」로
+  세션에 가져오면, `/genomics` 스킬대로 사용자의 글을 그대로 붙이고 Claude 차례(답 + 되묻는 질문)를 잇는다. Claude 차례는 질문으로 끝낸다.
+- **지어내지 않는다.** 문헌은 도구로 실제 확인한 것만, 줄마다 PMID · DOI · arXiv 번호(없으면 `--check` 오류). 못 찾았으면 「찾지 못했다」,
+  답이 없으면 「모른다」, 추측은 「내 추측:」. `confidence: medium`.
+- 장과 스레드는 서로 가리킨다(장 `problems` ↔ 스레드 `chapters`). 실험 위젯은 `ailab-labs-4.js` 것을 다시 쓴다(`labs`) — 화면이 올리는 위젯 파일에
+  있는 열쇠만. 3분 카드(AI 기초 실험실 7단계)의 `deep:` 이 이 창의 글 id 를 가리키면 카드 끝에 「3분으로 끝내지 않기」 길이 생긴다.
+- 읽음 표시 · 스스로 묻기 결과 · 쓰던 글은 기기의 localStorage(`medkos_genomics`)에만 남는다(동기화 ✗).
+- 글만 고쳤으면 `sw.js` `VERSION` 은 그대로(`genomics.js` 는 자료 번들이라 새로 받는다). 화면 코드를 고쳤으면 `VERSION` 과 `?v=` 를 같이 올린다.
 
 ## ECG 실험은 여기가 아니다 — `ecg-lab` repo (2026-08-17 분리)
 논문을 목표로 하는 ECG 부정맥 실험(`mit-bih/`·`experiments/specs/EXP-*`·`research/`·

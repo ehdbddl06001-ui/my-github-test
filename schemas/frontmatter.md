@@ -96,6 +96,23 @@ MedKOS의 모든 `.md` 파일은 최상단에 `---` 로 감싼 YAML frontmatter�
 `## 연구로 잇기` 는 굵은 머리말 다섯 줄(**이미 이어진 곳** · **아직 빈 곳** · **연구 질문 예** · **필요한 자료 · 도구** · **내 첫 걸음**),
 7단계는 여기에 **내 생각거리 — 검증 안 된 추측** 한 줄을 더한다. 7단계의 `## 통계 · 예방의학 연결` 은 화면에 「의학과 닿는 자리」로 나온다.
 「실험」 절은 위젯에 실제로 있는 조절 이름만 굵게 적는다. 검사: `python pipelines/export_ailab_basics_web.py --check`.
+선택 필드 `deep` — 3분으로 끝내지 않고 더 깊이 읽을 유전체학 창의 글 id(`genomics-chNN` · `genomics-pNN`, 실제로 있어야 한다).
+
+## 유전체학 창(`type: genomics`) — 2026-12-09
+`content/genomics/`. 공통 필수(id · type · topic · date · confidence)에 더해 `kind` 와 `subtopic`(제목). 번들 `docs/genomics.js`
+(`export_genomics_web.py`), 화면 `docs/genomics.html`. 검사: `python pipelines/export_genomics_web.py --check`.
+
+**장(`kind: chapter`)** — `chapters/genomics-chNN.md`. 교과서 T. A. Brown, *Genomes 5*(2023)의 장 순서만 따른다(본문은 새로 쓴다).
+필드: `part`(1~4) · `chapter`(1~18 — 부와 영어 장 제목은 스크립트의 `CHAPTERS` 표와 맞아야 한다) · `status`(`outline` | `full`) ·
+`labs`(화면의 실험 위젯 열쇠 목록) · `problems`(이 장에서 갈라지는 스레드 id 목록) · `minutes`.
+본문 절: `## 한눈에` · `## 열쇠 낱말` · `## 열린 물음`(뼈대도 필수), `full` 이면 더해서 `## 깊이 읽기`(4,000자 이상, `###` 소절) ·
+`## 스스로 묻기`(`### 질문` + 답, 5개 이상) · `## 의학과 닿는 자리` · `## 더 읽을 것`(번호 목록).
+
+**열린 문제 스레드(`kind: problem`)** — `problems/genomics-pNN.md`. 필드: `area`(닿는 수학 · 생물 분야 목록) · `chapters`(닿는 장 id — 그 장의
+`problems` 도 이 스레드를 가리켜야 한다) · `labs` · `status`(`open` | `parked` | `answered`) · `updated`.
+본문 절(이 이름 · 순서): `## 물음` · `## 알려진 것` · `## 아직 모르는 것` · `## 스레드` · `## 작은 실험` · `## 문헌`.
+`## 스레드` 의 차례는 `### Claude · YYYY-MM-DD` 또는 `### 나 · YYYY-MM-DD`(사용자의 글은 고치지 않고 그대로). Claude 가 던진 질문이 하나 이상 있어야 한다.
+`## 문헌` 은 번호 목록 3건 이상이고 줄마다 `PMID …` · `doi:10.…` · `arXiv:…` 가운데 하나가 있어야 한다 — 그 번호로 실제 대조한 것만 싣는다.
 
 **멘토(논의) 노트(`kind: mentor`)** — 클로드와 심화학습·코드보완·새기능을 토론하는 통로.
 `content/ailab/mentor/mentor-YYYY-Www.md`에 쌓이며 섹션 골격은 `## Overview`·`## 심화 학습`·

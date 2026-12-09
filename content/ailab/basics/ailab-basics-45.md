@@ -7,6 +7,7 @@ subtopic: 잭팟 분포 — 내성은 약보다 먼저 있었다
 stage: 7
 order: 6
 lab: luria
+deep: genomics-p04
 group: "확률과정"
 minutes: 5
 level: intermediate

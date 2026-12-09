@@ -7,6 +7,7 @@ subtopic: RNA 접기 — 엇갈리지 않는 짝짓기
 stage: 7
 order: 8
 lab: rnafold
+deep: genomics-p03
 group: "조합론 · 알고리즘"
 minutes: 5
 level: advanced

@@ -1,0 +1,102 @@
+/* genomics.css — 「유전체학」 창(genomics.html). 색은 style.css 의 변수만 쓴다. 실험 위젯 · 본문(.ab-md) 모양은 ailab-basics.css 를 같이 올려 그대로 쓴다. */
+.gx-wrap{max-width:900px; margin:0 auto; padding:0 14px 48px}
+.gx-small{font-size:.82rem; line-height:1.5}
+.gx-en{color:var(--muted); font-size:.82rem; font-weight:400}
+.gx-offscreen{position:fixed; left:-999px; top:0; opacity:0}
+
+.gx-hero{display:flex; gap:16px; align-items:center; flex-wrap:wrap; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin:12px 0}
+.gx-hero-t{flex:1 1 280px; min-width:0}
+.gx-hero-t h2{margin:0 0 4px; font-size:1.15rem; color:var(--ink); line-height:1.35}
+.gx-hero-t p{margin:0; color:var(--muted); font-size:.9rem; line-height:1.55}
+.gx-hero-a{display:flex; flex-direction:column; gap:8px; flex:0 0 auto}
+.gx-hero-a button{white-space:nowrap}
+.gx-pills{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px}
+.gx-pill{font-size:.78rem; padding:2px 9px; border-radius:999px; background:var(--surface-2); border:1px solid var(--line); color:var(--muted); white-space:nowrap}
+.gx-pill b{color:var(--ink)}
+.gx-pill.on{background:var(--accent-soft); border-color:var(--accent-border); color:var(--accent-ink)}
+.gx-pill.ok{background:var(--ok-soft); border-color:var(--ok-border); color:var(--ok-ink)}
+
+.gx-block{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 14px 10px; margin:12px 0}
+.gx-block-h h3{margin:0; font-size:1.02rem; color:var(--ink); line-height:1.4}
+.gx-block-h p{margin:3px 0 8px; color:var(--muted); font-size:.87rem; line-height:1.5}
+.gx-part{display:inline-block; font-size:.76rem; padding:1px 8px; border-radius:999px; background:var(--accent-soft); color:var(--accent-ink); vertical-align:2px}
+
+.gx-thread, .gx-ch{display:flex; width:100%; text-align:left; gap:10px; align-items:center; flex-wrap:wrap; background:var(--surface); border:1px solid var(--line); border-radius:11px; padding:10px 12px; margin:7px 0; color:var(--ink); font:inherit; cursor:pointer}
+.gx-thread:hover, .gx-ch:hover{border-color:var(--accent-border); background:var(--accent-soft)}
+.gx-thread{flex-direction:column; align-items:flex-start; gap:6px}
+.gx-thread-t{font-weight:600; font-size:.96rem; line-height:1.45}
+.gx-thread-m, .gx-ch-m{display:flex; gap:5px; flex-wrap:wrap}
+.gx-ch-n{flex:none; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--surface-3); border:1px solid var(--line); font-size:.86rem; font-weight:600; color:var(--muted)}
+.gx-ch.done .gx-ch-n{background:var(--ok-soft); border-color:var(--ok-border); color:var(--ok-ink)}
+.gx-ch-t{flex:1 1 200px; min-width:0; display:flex; flex-direction:column; gap:1px}
+.gx-ch-t b{font-size:.95rem; font-weight:600; line-height:1.4}
+.gx-new{margin:8px 0 4px}
+.gx-new summary, .gx-terms summary, .gx-fold summary, .gx-lab summary{cursor:pointer; color:var(--accent-ink); font-size:.92rem; font-weight:600; padding:6px 0}
+.gx-new .gx-compose{margin-top:4px}
+
+.gx-card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 18px 18px; margin:12px 0}
+.gx-card h2{margin:10px 0 2px; font-size:1.25rem; color:var(--ink); line-height:1.4}
+.gx-card > .gx-en{margin:0}
+.gx-top{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+.gx-crumb{color:var(--muted); font-size:.84rem}
+.gx-sec{margin-top:20px}
+.gx-sec > h3{margin:0 0 6px; font-size:1.02rem; color:var(--ink); padding-bottom:5px; border-bottom:1px solid var(--line)}
+.gx-terms, .gx-fold{margin-top:14px; border:1px solid var(--line); border-radius:11px; padding:4px 14px; background:var(--surface)}
+.gx-fold[open], .gx-terms[open]{padding-bottom:10px}
+
+.gx-toc{display:flex; gap:6px; flex-wrap:wrap; margin:8px 0 4px}
+.gx-chip{font:inherit; font-size:.8rem; padding:3px 10px; border-radius:999px; background:var(--surface-2); border:1px solid var(--line); color:var(--muted); cursor:pointer; text-align:left}
+.gx-chip:hover{border-color:var(--accent-border); color:var(--accent-ink)}
+.gx-deep{font-size:.97rem; line-height:1.8}
+.gx-deep p{margin:10px 0}
+.gx-h{margin:22px 0 4px; font-size:1.02rem; color:var(--accent-ink); line-height:1.45; scroll-margin-top:12px}
+.gx-deep h5, .ab-md h5{margin:14px 0 2px; font-size:.95rem; color:var(--ink)}
+.ab-md ol{margin:6px 0; padding-left:22px}
+.ab-md a{color:var(--accent-ink)}
+.ab-md li.gx-stop{list-style:none; margin:10px 0 10px -20px; padding:8px 12px; border-left:3px solid var(--warn); background:var(--warn-soft); border-radius:0 8px 8px 0; color:var(--ink)}
+.gx-code{margin:10px 0; padding:10px 12px; border-radius:9px; background:var(--surface-2); border:1px solid var(--line); overflow-x:auto; font-size:.82rem; line-height:1.5}
+.gx-code code{background:none; color:var(--ink); padding:0; font-size:1em; white-space:pre}
+.gx-cite{color:var(--accent-ink); font-size:.82em; cursor:pointer; white-space:nowrap}
+.gx-question{font-size:1rem; line-height:1.75}
+
+.gx-lab{margin:8px 0; border:1px solid var(--line); border-radius:11px; padding:4px 14px; background:var(--surface)}
+.gx-lab[open]{padding-bottom:10px}
+.gx-lab-box{margin-top:6px}
+
+.gx-ask{margin:9px 0; padding:10px 12px; border:1px solid var(--line); border-radius:11px; background:var(--surface)}
+.gx-ask.yes{border-color:var(--ok-border)}
+.gx-ask.no{border-color:var(--warn-border, var(--warn))}
+.gx-ask-q{margin:0 0 6px; line-height:1.6; font-size:.95rem}
+.gx-ask-a{margin-top:8px; padding-top:8px; border-top:1px dashed var(--line)}
+.gx-show{font-size:.84rem}
+.gx-row{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:8px}
+
+.gx-open .ab-md{background:var(--tag-soft); border-radius:10px; padding:4px 14px}
+.gx-links{display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:8px; font-size:.86rem}
+.gx-link{font:inherit; font-size:.86rem; text-align:left; padding:4px 11px; border-radius:9px; background:var(--accent-soft); border:1px solid var(--accent-border); color:var(--accent-ink); cursor:pointer; line-height:1.4}
+
+.gx-turn{margin:10px 0; padding:10px 14px; border-radius:12px; border:1px solid var(--line); background:var(--surface)}
+.gx-turn.me{margin-left:8%; background:var(--accent-soft); border-color:var(--accent-border)}
+.gx-turn.claude{margin-right:4%}
+.gx-turn-h{display:flex; gap:8px; align-items:baseline; font-size:.84rem; color:var(--muted)}
+.gx-turn-h b{color:var(--ink); font-size:.92rem}
+
+.gx-compose textarea{display:block; width:100%; box-sizing:border-box; margin-top:6px; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--ink); font:inherit; font-size:.95rem; line-height:1.6; resize:vertical}
+.gx-compose p{margin:4px 0}
+.gx-starters{display:flex; gap:6px; flex-wrap:wrap; margin-top:6px}
+.gx-copied{font-size:.84rem}
+
+.gx-refs{padding-left:24px}
+.gx-refs li{margin:7px 0; font-size:.9rem; line-height:1.55; scroll-margin-top:60px; border-radius:6px}
+.gx-refs li.gx-flash{background:var(--warn-soft)}
+.gx-nav{display:flex; gap:8px; justify-content:space-between; flex-wrap:wrap; margin-top:22px}
+.gx-foot{margin-top:16px}
+
+@media (max-width:560px){
+  .gx-card{padding:12px 13px 16px}
+  .gx-hero-a{flex-direction:row; flex-wrap:wrap; flex:1 1 100%}
+  .gx-hero-a button{flex:1 1 40%}
+  .gx-turn.me{margin-left:4%}
+  .gx-turn.claude{margin-right:0}
+  .gx-ch-m{flex:1 1 100%; padding-left:40px}
+}

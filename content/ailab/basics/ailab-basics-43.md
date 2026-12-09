@@ -7,6 +7,7 @@ subtopic: 오류를 고치는 부호 — DNA 바코드와 유한체
 stage: 7
 order: 4
 lab: barcode
+deep: genomics-ch04
 group: "부호이론 · 정수론"
 minutes: 5
 level: advanced

@@ -5,8 +5,9 @@ AI 랩의 12주 실습 앞에 두는 0주차 트랙이다(2026-12-09). 카드 �
 검증 체크 + 4지선다 3문항. 원본은 Markdown, 화면은 docs/ailab-basics.html(실험 위젯은 docs/ailab-labs*.js).
 
 카드 계약(frontmatter — 공통 필수 id/type/topic/date/confidence 에 더해):
-  kind: basics · stage(1~5) · order(단계 안 순서) · lab(실험 위젯 열쇠 — docs/ailab-labs*.js 에 등록된 것) ·
+  kind: basics · stage(1~7) · order(단계 안 순서) · lab(실험 위젯 열쇠 — docs/ailab-labs*.js 에 등록된 것) ·
   subtopic(카드 제목) · minutes(읽고 만지는 데 드는 분) · bridge(닿는 과목: 예방의학 · 의학통계 · 내 실습 …)
+  deep(선택 — 3분으로 끝내지 않고 더 깊이 읽을 유전체학 창의 글 id: genomics-chNN · genomics-pNN)
 본문 절(이 이름 그대로, 이 순서):
   ## 한 줄 / ## 개념 / ## 실험 / ## 통계 · 예방의학 연결 / ## 검증 체크 / (## 연구로 잇기 — 6단계부터 필수) / ## 퀴즈
 퀴즈 문항:
@@ -145,7 +146,10 @@ def build_card(path: Path) -> tuple[dict | None, list[str]]:
         "confidence": str(m.get("confidence", "") or ""),
         "date": str(m.get("date", "") or ""),
         "group": str(m.get("group", "") or ""),      # 단계 안의 묶음 이름(6단계의 네 묶음 등 — 없어도 된다)
+        "deep": str(m.get("deep", "") or ""),        # 더 깊이 읽을 곳 — 유전체학 창의 장 · 열린 문제 스레드 id(없어도 된다)
     }
+    if card["deep"] and not list((ROOT / "content" / "genomics").rglob(card["deep"] + ".md")):
+        errs.append(f"deep 「{card['deep']}」 — content/genomics/ 에 그런 글이 없다")
     if card["stage"] not in [s["n"] for s in STAGES]:
         errs.append(f"stage 가 1~{len(STAGES)} 이 아니다")
     if not isinstance(card["order"], int):

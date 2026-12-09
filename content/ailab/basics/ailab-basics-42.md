@@ -7,6 +7,7 @@ subtopic: 쿠폰 모으기 — 몇 번 읽어야 다 읽는가
 stage: 7
 order: 3
 lab: coverage
+deep: genomics-ch04
 group: "확률"
 minutes: 5
 level: intermediate

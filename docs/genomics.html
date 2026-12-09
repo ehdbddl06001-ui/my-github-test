@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>MedKOS 유전체학</title>
+<script src="theme.js?v=75"></script>
+<link rel="stylesheet" href="style.css?v=75" />
+<link rel="stylesheet" href="ailab-basics.css?v=75" />
+<link rel="stylesheet" href="genomics.css?v=75" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#f3f6fa" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="MedKOS" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html">🧠 퀴즈</a>
+  <a href="index.html?view=shelf" id="navShelf">📖 학습서 필기</a>
+  <a href="index.html?view=basic" id="navBasic">🧬 기초의학</a>
+  <a href="papers.html">📄 논문</a>
+  <a href="ailab.html">🤖 AI랩</a>
+  <a href="atlas3d.html">🧊 3D 아틀라스</a>
+  <a href="genomics.html" class="active">🔬 유전체학</a>
+  <a href="whatsnew.html">🆕 새 자료</a>
+  <a href="search.html">🔍 검색</a>
+</nav>
+
+<header>
+  <div class="head-row">
+    <h1>유전체학</h1>
+    <details class="howto"><summary>사용법</summary>
+      <p class="sub">교과서(T. A. Brown, <i>Genomes 5</i>)의 장 순서를 뼈대로 삼은 깊이 읽기와, 아직 답이 없는 문제를 붙잡는 「열린 문제 스레드」가 있다.
+        장은 「깊이 읽기」(20~30분)와 아직 물음만 적어 둔 「뼈대」로 나뉜다. 본문은 교과서를 옮긴 것이 아니라 새로 쓴 것이다.
+        스레드는 내 차례 칸에 글을 적고 「Claude 에게 보낼 글 복사」를 눌러 Claude 세션에 붙여 넣으면, Claude 가 논문을 찾아 답과 되묻는 질문을 덧붙인다.
+        읽음 표시 · 쓰던 글은 이 기기에만 저장된다. 원본은 <code>content/genomics/</code>.
+        짧은 3분 카드는 <a href="ailab-basics.html">AI 기초 실험실</a> 7단계에 있다.</p>
+    </details>
+  </div>
+</header>
+
+<main class="gx-wrap" id="gxRoot"></main>
+
+<script src="genomics.js"></script>
+<script src="ailab-labs.js?v=75"></script>
+<script src="ailab-labs-4.js?v=75"></script>
+<script src="genomics-app.js?v=75"></script>
+<script src="pwa.js?v=75"></script>
+</body>
+</html>

@@ -7,6 +7,7 @@ subtopic: 묶음 검사 — 섞어서 한 번에
 stage: 7
 order: 7
 lab: pooling
+deep: genomics-ch06
 group: "확률 · 조합"
 minutes: 5
 level: intermediate

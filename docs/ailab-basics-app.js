@@ -176,7 +176,8 @@
       });
     } else if (key === "bridge") {
       body.innerHTML = "<h4>" + (c.stage >= 7 ? "의학과 닿는 자리" : "통계 · 예방의학 연결") + "</h4>" + '<div class="ab-md">' + md(c.bridge) + "</div><h4>검증 체크 — 논문이나 내 모델을 볼 때 물을 것</h4>" + '<div class="ab-md ab-check">' + md(c.check) + "</div>" +
-        (c.research ? "<h4>연구로 잇기</h4>" + '<div class="ab-md ab-res">' + md(c.research) + "</div>" + memoHtml(c.id) : "") + navHtml("실험", "퀴즈 풀기");
+        (c.research ? "<h4>연구로 잇기</h4>" + '<div class="ab-md ab-res">' + md(c.research) + "</div>" + memoHtml(c.id) : "") +
+        (c.deep ? '<p class="ab-deep"><a href="genomics.html#' + esc(c.deep) + '">' + (/-p\d+$/.test(c.deep) ? "3분으로 끝내지 않기 — 이 주제의 열린 문제 스레드로 →" : "3분으로 끝내지 않기 — 유전체학 창에서 깊이 읽기 →") + "</a></p>" : "") + navHtml("실험", "퀴즈 풀기");
       if (!r.read) { r.read = true; r.at = today(); save(p); markStep(0); }
     } else {
       renderQuiz(body, c);
