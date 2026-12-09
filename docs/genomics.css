@@ -1,5 +1,5 @@
 /* genomics.css — 「유전체학」 창(genomics.html). 색은 style.css 의 변수만 쓴다. 실험 위젯 · 본문(.ab-md) 모양은 ailab-basics.css 를 같이 올려 그대로 쓴다. */
-.gx-wrap{max-width:900px; margin:0 auto; padding:0 14px 48px}
+.gx-wrap{max-width:1240px; margin:0 auto; padding:0 18px 48px}
 .gx-small{font-size:.82rem; line-height:1.5}
 .gx-en{color:var(--muted); font-size:.82rem; font-weight:400}
 .gx-offscreen{position:fixed; left:-999px; top:0; opacity:0}
@@ -250,3 +250,29 @@
 .gx-gal-tabs{display:flex; gap:6px; flex-wrap:wrap; margin:8px 0}
 .gx-gal-item{margin:12px 0; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--surface)}
 .gx-gal-src{display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:6px; font-size:.8rem; color:var(--muted)}
+
+/* Wide screen workspace & sync controls (v78) */
+.gx-sync-pill{font-size:12px; padding:5px 10px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--muted)}
+.gx-sync-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:6px 0 10px}
+.gx-threads-grid{display:grid; grid-template-columns:minmax(0, 1fr); gap:10px}
+.gx-parts-grid{display:grid; grid-template-columns:minmax(0, 1fr); gap:14px}
+.gx-threads-grid > *, .gx-parts-grid > *{min-width:0}
+@media (min-width:960px){
+  .gx-threads-grid,.gx-parts-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
+}
+.gx-study{display:grid; grid-template-columns:minmax(0, 1fr); gap:16px; align-items:start}
+.gx-aside,.gx-main{min-width:0}
+@media (min-width:1080px){
+  .gx-study{grid-template-columns:250px minmax(0, 1fr); gap:22px}
+  .gx-aside{position:sticky; top:calc(var(--nav-h, 49px) + 12px); max-height:calc(100vh - var(--nav-h, 49px) - 24px); overflow:auto}
+  .gx-aside .gx-toc-wrap{position:static; top:auto; margin:0; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg)}
+  .gx-aside .gx-toc{display:flex; flex-direction:column; align-items:stretch; gap:4px}
+  .gx-aside .gx-toc a{display:block; text-align:left; white-space:normal}
+  .gx-aside .gx-toc-skim{margin-top:6px; align-self:flex-start}
+}
+.gx-paper .gx-study{display:block}
+.gx-paper .gx-aside{display:none}
+@media print{
+  .gx-study{display:block}
+  .gx-aside{display:none}
+}

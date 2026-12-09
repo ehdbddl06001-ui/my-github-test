@@ -10,6 +10,8 @@
   const CAT_LABELS = LDATA.categories || { fracture: '골절', dislocation: '탈구 · 아탈구', vascular: '혈관', lesion: '장기 · 종괴' };
   const BASE = 'assets/atlas3d/', VER = '?v=71&b=' + (A.built || '0');
   const PROGRESS_KEY = 'medkos_atlas3d_progress';
+  const META_KEY = 'medkos_atlas3d_meta';
+  const SYNC = typeof MEDKOS_TRACKS_SYNC === 'object' ? MEDKOS_TRACKS_SYNC : null;
   const POSTURE_LABEL = { standing: '기립', supine: '앙와위(Supine)', lateral: '측와위(Lateral)', prone: '복와위(Prone)' };
   const CLS_DEFAULT_STYLE = {
     artery: { sat: 138, light: 90, hue: 0 },
@@ -231,15 +233,45 @@
     });
   }
 
+  function readAtlasMeta() {
+    try { return JSON.parse(localStorage.getItem(META_KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveAtlasMeta(patch, syncId) {
+    let done = 0, star = 0;
+    LESIONS.forEach(l => {
+      const pr = lesionProg[l.id];
+      if (pr && pr.done) done++;
+      if (pr && pr.star) star++;
+    });
+    const prev = readAtlasMeta();
+    const qOk = Number(prev.quizOk || 0) + (patch && patch.quizDeltaOk ? patch.quizDeltaOk : 0);
+    const qTot = Number(prev.quizTotal || 0) + (patch && patch.quizDeltaTotal ? patch.quizDeltaTotal : 0);
+    const meta = {
+      done,
+      star,
+      total: LESIONS.length,
+      quizOk: qOk,
+      quizTotal: qTot,
+      lastId: (patch && patch.lastId) || prev.lastId || '',
+      lastTitle: (patch && patch.lastTitle) || prev.lastTitle || '',
+      updated: new Date().toISOString(),
+    };
+    try { localStorage.setItem(META_KEY, JSON.stringify(meta)); } catch (e) {}
+    if (SYNC && syncId !== false) SYNC.touch('atlas', syncId ? { id: syncId } : {});
+    return meta;
+  }
   function getProg(id) { return (id && lesionProg[id]) || {}; }
-  function saveProg() { try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(lesionProg)); } catch (e) {} }
+  function saveProg(syncId) {
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(lesionProg)); } catch (e) {}
+    saveAtlasMeta(null, syncId);
+  }
   function toggleProg(id, key) {
     if (!id) return;
     const cur = { ...(lesionProg[id] || {}) };
     cur[key] = !cur[key];
     if (!cur.star && !cur.done) delete lesionProg[id];
     else lesionProg[id] = cur;
-    saveProg();
+    saveProg(id);
     paintLesionSide();
     const l = lesionById.get(id);
     if (l && mode === 'lesions' && lesionId === id) renderLesionPanel(l);
@@ -1436,6 +1468,8 @@
     const box = $('#lesion-panel');
     if (!l) { box.hidden = true; return; }
     box.hidden = false;
+    const prevMeta = readAtlasMeta();
+    if (prevMeta.lastId !== l.id) saveAtlasMeta({ lastId: l.id, lastTitle: l.title }, '');
     const st = resolveLesionState(l);
     const pr = getProg(l.id);
     const media = l.media || [];
@@ -1931,7 +1965,8 @@
     quiz.answered = true;
     quiz.total++;
     const pname = fmtName(p.en, p.ko, p.partId);
-    if ((l.parts || []).includes(p.partId)) {
+    const hit = (l.parts || []).includes(p.partId);
+    if (hit) {
       quiz.ok++;
       quiz.lastVerdict = { cls: 'ok', html: `✅ 정확합니다! <b>${esc(pname)}</b> — ${esc(l.title)}` };
     } else if ((l.riskParts || []).includes(p.partId)) {
@@ -1939,6 +1974,7 @@
     } else {
       quiz.lastVerdict = { cls: 'bad', html: `❌ 선택한 구조물: <b>${esc(pname)}</b> · 정답 부위: <b>${esc((l.partLabels || []).join(', '))}</b> (${esc(l.title)})` };
     }
+    saveAtlasMeta({ quizDeltaOk: hit ? 1 : 0, quizDeltaTotal: 1, lastId: l.id, lastTitle: l.title }, '');
     if (viewer) {
       viewer.setQuizMode(false);
       viewer.highlightLesion(l.parts, l.riskParts, { focus: true, bestView: false });
@@ -2414,6 +2450,16 @@
     }
   }
   applyHash();
+  saveAtlasMeta(null, false);
+  document.addEventListener('medkos:tracks-sync', e => {
+    if (!e || !e.detail || !e.detail.changed) return;
+    let fresh = {};
+    try { fresh = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}') || {}; } catch (err) { fresh = {}; }
+    Object.keys(lesionProg).forEach(k => delete lesionProg[k]);
+    Object.assign(lesionProg, fresh);
+    paintLesionSide();
+    if (mode === 'lesions' && lesionId && lesionById.has(lesionId)) renderLesionPanel(lesionById.get(lesionId));
+  });
   window.addEventListener('hashchange', applyHash);
   window.Atlas3D = {
     open: open3D,

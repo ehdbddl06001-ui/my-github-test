@@ -876,6 +876,28 @@ function renderExtTracks() {
     : gxRead ? `읽은 장 ${gxRead}개 · 이어 읽기 →`
     : "교과서 18장 지도 · 열린 문제 스레드 · 3D 모형 →";
 
+  let aProg = {}, aMeta = {};
+  try { aProg = JSON.parse(localStorage.getItem("medkos_atlas3d_progress") || "{}") || {}; } catch (e) { aProg = {}; }
+  try { aMeta = JSON.parse(localStorage.getItem("medkos_atlas3d_meta") || "{}") || {}; } catch (e) { aMeta = {}; }
+  let aDone = Number(aMeta.done || 0), aStar = Number(aMeta.star || 0);
+  const aTotal = Number(aMeta.total || 0);
+  if (!aTotal && !aDone) {
+    Object.keys(aProg).forEach((k) => {
+      const pr = aProg[k];
+      if (pr && pr.done) aDone++;
+      if (pr && pr.star) aStar++;
+    });
+  }
+  const aQuizOk = Number(aMeta.quizOk || 0), aQuizTotal = Number(aMeta.quizTotal || 0);
+  const aLastId = aMeta.lastId || "", aLastTitle = aMeta.lastTitle || "";
+  const aPct = aTotal ? Math.round(aDone / aTotal * 100) : 0;
+  const aHref = aLastId ? `atlas3d.html#lesion=${encodeURIComponent(aLastId)}` : "atlas3d.html";
+  const aSub = aLastTitle
+    ? `이어서: ${aLastTitle} →`
+    : aTotal ? `병변 학습 ${aDone} / ${aTotal}`
+    : aDone ? `복습 완료 ${aDone}개 · 이어서 하기 →`
+    : "전신 3D 모형 · 임상 병변 · 해부 위치 퀴즈 →";
+
   host.innerHTML =
     `<div class="ext-card">` +
       `<a class="ext-card-main" href="${abHref}">` +
@@ -892,6 +914,14 @@ function renderExtTracks() {
         (gxTotal ? `<div class="ext-bar"><i style="width:${gxPct}%"></i></div>` : "") +
       `</a>` +
       `<div class="ext-badges">${gxFull ? `<span class="ext-b">깊이 읽기 ${gxFull}</span>` : ""}${gxMine ? `<a class="ext-b on" href="genomics.html#${encodeURIComponent(gxMineId)}">내 차례 ${gxMine}</a>` : ""}<a class="ext-b link" href="genomics.html#glossary">용어 사전</a><a class="ext-b link" href="genomics.html#figs">3D·도해</a></div>` +
+    `</div>` +
+    `<div class="ext-card">` +
+      `<a class="ext-card-main" href="${aHref}">` +
+        `<div class="ext-card-top"><span>🧊 3D 아틀라스</span><span class="ext-b${aTotal && aDone === aTotal ? " ok" : ""}">${aTotal ? `${aDone}/${aTotal}` : (aDone ? `${aDone} 완료` : "해부 · 병변 3D")}</span></div>` +
+        `<div class="ext-card-sub">${escapeHtml(aSub)}</div>` +
+        (aTotal ? `<div class="ext-bar"><i style="width:${aPct}%"></i></div>` : "") +
+      `</a>` +
+      `<div class="ext-badges">${aStar ? `<span class="ext-b">★ ${aStar}</span>` : ""}${aQuizTotal ? `<span class="ext-b">퀴즈 ${aQuizOk}/${aQuizTotal}</span>` : ""}<a class="ext-b link" href="atlas3d.html">전신 탐색</a><a class="ext-b link" href="atlas3d.html#quiz">3D 위치 퀴즈</a></div>` +
     `</div>`;
 }
 function startToday() {
@@ -2023,8 +2053,12 @@ function init() {
   };
   if ($("syncBtn")) $("syncBtn").onclick = async () => {
     if (typeof LEARN === "object") await LEARN.syncLearning(false);   // 학습 기록(정리본 큐의 원천)도 함께 보낸다
+    if (typeof MEDKOS_TRACKS_SYNC === "object") MEDKOS_TRACKS_SYNC.sync(true);
     syncAll(false);
   };
+  document.addEventListener("medkos:tracks-sync", (e) => {
+    if (e && e.detail && e.detail.changed) renderExtTracks();
+  });
   if ($("syncKey")) {
     $("syncKey").value = syncKey();
     $("syncKey").onchange = () => onSyncKeyChange($("syncKey").value);

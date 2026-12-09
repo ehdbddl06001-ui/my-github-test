@@ -282,6 +282,7 @@
     Object.keys(groups).forEach(function (m) {
       var g = el("div", "ds-group");
       g.appendChild(el("h3", null, "📁 " + esc(DATA.modalityLabels[m] || m) + " <span class='muted'>(" + m + ")</span>"));
+      var grid = el("div", "ds-grid");
       groups[m].forEach(function (d) {
         var card = el("div", "ds");
         card.innerHTML =
@@ -293,8 +294,9 @@
           '<div class="meta">' + esc(d.task) + ' · ' + esc(d.records || "") + ' · ' + esc(d.license || "") + '</div>' +
           '<div class="meta">' + esc(d.note || "") + '</div>' +
           '<div><a href="' + esc(d.url) + '" target="_blank" rel="noopener">접근 링크 ↗</a></div>';
-        g.appendChild(card);
+        grid.appendChild(card);
       });
+      g.appendChild(grid);
       host.appendChild(g);
     });
   }

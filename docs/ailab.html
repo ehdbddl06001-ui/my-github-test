@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS AI랩 (의료 AI·코딩 실습)</title>
-<script src="theme.js?v=78"></script>
-<link rel="stylesheet" href="style.css?v=78" />
+<script src="theme.js?v=79"></script>
+<link rel="stylesheet" href="style.css?v=79" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#f3f6fa" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -38,6 +38,9 @@
   .code-wrap { position: relative; margin: 8px 0; }
   .code-wrap pre { margin: 0; padding-top: 34px; }
   .code-copy { position: absolute; top: 6px; right: 8px; font: inherit; font-size: .78rem; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--muted); cursor: pointer; }
+  body .subtabs { max-width: var(--page-w, 1240px); }
+  .ds-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 8px; }
+  @media (min-width: 960px) { .ds-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .code-copy:hover { border-color: var(--accent); color: var(--accent-ink); }
   .code-copy.ok { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok-ink); }
   .weekly h2 { margin: 0 0 6px; }
@@ -226,7 +229,7 @@
   }
 })();
 </script>
-<script src="ailab-app.js?v=78"></script>
-<script src="pwa.js?v=78"></script>
+<script src="ailab-app.js?v=79"></script>
+<script src="pwa.js?v=79"></script>
 </body>
 </html>
