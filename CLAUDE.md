@@ -232,11 +232,12 @@ merge=medkos-state`) + `pipelines/merge_state.py`(union/최댓값)가 자동 병
   곁 화면은 `<script src="ink.js" data-ink-host="…">` 로 읽는다 — 거기서는 로그인 화면을 스스로 띄우지 않고 메뉴 줄을 건드리지 않는다. 앱의 「필기 모음」 에는 `genomics.html?ink=1#<id>` 링크로 보인다. 종이 안에 스스로 스크롤하는 상자를 두지 않는 규칙은 같다(`.ink-doc`).
   회귀: `python pipelines/test_ink.py`.
 
-- **번들 조각(2026-12-09)** — 첫 화면이 읽던 통짜 번들 넷(문항 셋 + 정리본, 43 MB)을 조각으로 나눴다: 문항은 만든 달별
+- **번들 조각 · 경량 색인(2026-12-09)** — 첫 화면이 읽던 통짜 번들 넷(문항 셋 + 정리본, 43 MB)을 조각으로 나눴다: 문항은 만든 달별
   `docs/q/<kmle|usmle|imaging>-<YYYY-MM>.js`, 정리본은 과별 `docs/q/concepts-<id 둘째 마디>.js`, 목록 `docs/q/manifest.js`
   (`pipelines/web_chunks.py` — 내보내기 스크립트 넷이 저마다 자기 종류만 쓴다). 지난달 조각은 내용이 그대로라 다시 받지 않는다.
   `index.html` 이 목록을 읽어 `?h=<내용 해시>` 를 붙여 순서대로 싣고(목록에 없는 종류는 옛 통짜 파일로 — 병합 뒤 첫 발행 전까지의 대비),
   `sw.js` 는 조각을 앱 버전과 따로 된 캐시(`CHUNKS`)에 cache-first 로 둔다 — **`VERSION` 을 올려도 조각은 다시 받지 않는다.**
+  `export_search_web.py` 는 통합검색용 `docs/search-index.js` 와 함께 `whatsnew.html` 전용 경량 색인 `docs/whatsnew-index.js`(본문 제외)도 만든다(`v77`).
   조각 · 목록은 파생물이다(손으로 고치지 않는다). 새 종류를 조각으로 바꾸면 `web_chunks.ORDER` · `index.html` 의 목록 · `sw.js` 를 함께.
   회귀: `python pipelines/test_web_chunks.py`.
 - **오늘의 학습 · 과목 이름(2026-12-09)** — 첫 화면 맨 위 카드: 쓸 시간(10 · 20 · 30분 = 8 · 15 · 22문항)만 고르면 복습 예정(덱의 40 % 까지,

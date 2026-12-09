@@ -146,6 +146,8 @@ class Shell(unittest.TestCase):
     def test_search_and_whatsnew_open_the_window(self):
         for name in ("search-app.js", "whatsnew-app.js"):
             self.assertIn('"genomics.html#"', (DOCS / name).read_text(encoding="utf-8"), name)
+        self.assertIn('genomics: "유전체학"', (DOCS / "whatsnew-app.js").read_text(encoding="utf-8"))
+        self.assertIn(".wn-genomics{", (DOCS / "style.css").read_text(encoding="utf-8"))
         self.assertIn("export_genomics_web.py", (HERE / "publish.py").read_text(encoding="utf-8"))
 
     def test_thread_stays_in_the_repo_not_in_the_browser(self):

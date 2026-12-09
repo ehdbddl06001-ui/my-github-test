@@ -364,6 +364,7 @@ mark{background:var(--tag-soft-2); color:var(--ink); border-radius:3px; padding:
 .wn-kmle,.wn-usmle{color:var(--accent-ink); border-color:var(--accent-border)}
 .wn-paper{color:var(--ok-ink); border-color:var(--ok-border)}
 .wn-ailab{color:var(--warn-ink); border-color:var(--warn-border)}
+.wn-genomics{color:var(--tag-ink); border-color:var(--tag-border)}
 /* 회차·부위 배지 — 날짜순 타임라인에서 해부 자료의 소속(2회차 · 등). 누르면 그 회차만 */
 .wn-unit{flex:none; font-size:.72rem; font-weight:700; border-radius:5px; padding:2px 7px;
   background:var(--warn-soft); border:1px solid var(--warn-border); color:var(--warn-ink);
