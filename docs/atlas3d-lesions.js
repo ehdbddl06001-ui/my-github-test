@@ -8541,6 +8541,22 @@ window.ATLAS3D_LESIONS = {
      "license": "CC BY",
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13469638/",
      "auto": false
+    },
+    {
+     "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-0959.png",
+     "modality": "MR",
+     "title": "Neuroradiology — sudden visual complaint in an older man",
+     "findings": "On the DWI (left panel) there is a bright lesion in the medial and inferior occipital lobe on the viewer's left, and the ADC map (right panel) is dark in the same place — restricted diffusion, i.e., an acute infarct. MRI is displayed in radiological convention, so the viewer's left is the patient's right. The medial occipital lobe (calcarine cortex) and inferior temporal-occipital surface are supplied by the posterior cerebral artery, so this is a right PCA infarct. It typically causes a left homonymous hemianopia, often with macular sparing — which matches a vague complaint of vision being 'not right' without weakness.",
+     "look": [],
+     "answer": "Right posterior cerebral artery",
+     "caption": "Brain MRI, axial diffusion-weighted image (left) and ADC map (right) at the same level, radiological convention — no crop or adjustment (public challenge dataset on Zenodo, CC BY 4.0) ※ The source dataset does not disclose age, sex, or history — the age, sex, and clinical scenario in the stem were assigned for this item; the image findings are unchanged",
+     "conceptId": "",
+     "qid": "imaging-2026-0959",
+     "credit": "ISLES 2022 (Zenodo, CC BY 4.0) · strokecase0121",
+     "license": "Creative Commons Attribution 4.0 International",
+     "url": "https://zenodo.org/records/7153326",
+     "auto": true
     }
    ]
   },
@@ -13265,6 +13281,14 @@ window.ATLAS3D_LESIONS = {
    }
   ],
   "imaging-2026-0707": [
+   {
+    "id": "lesion.neuro.stroke-mca-pca",
+    "scene": "brain",
+    "title": "급성 허혈성 뇌졸중 (MCA · 열공 · PCA 뇌경색 MRI)",
+    "category": "vascular"
+   }
+  ],
+  "imaging-2026-0959": [
    {
     "id": "lesion.neuro.stroke-mca-pca",
     "scene": "brain",

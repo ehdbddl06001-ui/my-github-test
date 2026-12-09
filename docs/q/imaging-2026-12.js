@@ -2,6 +2,1204 @@
 // 원본: content/imaging/**/*.md  →  `python pipelines/export_imaging_web.py`로 재생성
 window.IMAGING_QUESTIONS = (window.IMAGING_QUESTIONS || []).concat([
  {
+  "id": "imaging-2026-0962",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "순환기",
+  "kmleTopic": "",
+  "track": "",
+  "weakPoint": "",
+  "subject_file": "순환기",
+  "setSubject": "순환기 — 12유도 심전도 판독",
+  "subtopic": "ECG reading — old chest pain episode in a young woman with diabetes",
+  "type": "ECG reading — old chest pain episode in a young woman with diabetes",
+  "modality": "ECG",
+  "step": "Step 2",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-12-10",
+  "vignette": "A 42-year-old woman comes to the physician for a routine visit. Three months ago she had 2 hours of severe chest pressure with sweating that she attributed to indigestion and did not seek care. She now has no chest pain but becomes short of breath climbing 2 flights of stairs. She has type 2 diabetes mellitus and smokes 1 pack of cigarettes daily. Pulse is 72/min, and blood pressure is 136/84 mm Hg. The lungs are clear. Serum troponin I is within the reference range. An ECG is shown.",
+  "question": "Occlusion of which of the following arteries most likely caused these findings?",
+  "options": [
+   "Posterior descending artery",
+   "Acute marginal artery",
+   "Left anterior descending artery",
+   "Left circumflex artery",
+   "Right coronary artery"
+  ],
+  "answer": 3,
+  "explanationText": "- 정답 핵심: The ECG shows sinus rhythm at about 70/min with <b>QS complexes in V1 and V2</b>, only a <b>small r wave in V3</b>, and tall R waves from V4 onward; there is <b>no acute ST elevation</b>, and troponin is normal. Q waves in the septal-anterior precordial leads after a prolonged episode of chest pressure 3 months earlier indicate a <b>completed (old) anteroseptal myocardial infarction</b>. The interventricular septum and anterior left ventricular wall facing V1–V3 are supplied by the <b>left anterior descending artery</b> and its septal perforators.\n- 원리: <b>Why a Q wave appears</b>: Infarcted myocardium no longer depolarizes, so it becomes an electrical \"window\". An electrode facing it records the activity of the opposite wall moving away — a negative initial deflection (Q or QS). Normally V1–V2 show a small r from left-to-right septal activation; when the septum and anterior wall are dead, that r disappears and QS complexes remain.<br> <b>Why lead groups map to arteries</b>: V1–V2 face the septum, V3–V4 the anterior wall, I/aVL/V5–V6 the lateral wall, and II/III/aVF the inferior wall. The septum and anterior wall are supplied by the LAD (septal and diagonal branches), the lateral wall by the circumflex, and the inferior wall usually by the right coronary artery via the posterior descending artery.<br> <b>Why this matters</b>: Unrecognized (\"silent\" or dismissed) infarctions are common in women and people with diabetes, who may have atypical symptoms or neuropathy. Q waves with new exertional dyspnea call for echocardiography and secondary prevention.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">LAD (answer)</th><th>Right coronary artery (common distractor)</th></tr></thead><tbody> <tr><td>Wall supplied</td><td><b>Septum and anterior wall</b> (anterior 2/3 of septum)</td><td>Inferior wall, right ventricle, posterior 1/3 of septum (if right-dominant)</td></tr> <tr><td>ECG leads with Q/ST change</td><td><b>V1–V4</b></td><td>II, III, aVF (± V1, V4R for RV)</td></tr> <tr><td>Associated findings</td><td>Heart failure, LV apical aneurysm</td><td>Bradycardia, AV block (AV nodal artery)</td></tr> </tbody></table> The leads that show the Q waves, not the symptoms, point to the artery.\n- 오답 이유:\n  - (A) Posterior descending artery occlusion causes an inferior or posterior infarct, seen as inferior Q waves or tall R waves in V1–V2, not QS.\n  - (B) Acute marginal artery occlusion injures the right ventricular free wall, shown in right-sided leads such as V4R rather than V1–V2 QS.\n  - (D) Left circumflex occlusion would give Q waves or ST change in I, aVL, V5 and V6 (lateral leads), which are normal here.\n  - (E) Right coronary occlusion would give Q waves in II, III and aVF (inferior leads), often with bradycardia; the inferior leads are normal here.\n- 함정: Dismissing QS in V1–V2 as normal poor R-wave progression — in a high-risk patient with a past episode of prolonged chest pressure, it marks an old anteroseptal infarct.\n- 학습목표: Recognize pathologic Q waves (QS complexes) in V1–V2 with poor early R-wave progression and no acute ST elevation as a prior anteroseptal infarction and identify the left anterior descending artery as the culprit\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 286: ST-Segment Elevation Myocardial Infarction · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154\n\n## 출처\n- PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 17419 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "The ECG shows sinus rhythm at about 70/min with <b>QS complexes in V1 and V2</b>, only a <b>small r wave in V3</b>, and tall R waves from V4 onward; there is <b>no acute ST elevation</b>, and troponin is normal. Q waves in the septal-anterior precordial leads after a prolonged episode of chest pressure 3 months earlier indicate a <b>completed (old) anteroseptal myocardial infarction</b>. The interventricular septum and anterior left ventricular wall facing V1–V3 are supplied by the <b>left anterior descending artery</b> and its septal perforators."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Why a Q wave appears</b>: Infarcted myocardium no longer depolarizes, so it becomes an electrical \"window\". An electrode facing it records the activity of the opposite wall moving away — a negative initial deflection (Q or QS). Normally V1–V2 show a small r from left-to-right septal activation; when the septum and anterior wall are dead, that r disappears and QS complexes remain.<br> <b>Why lead groups map to arteries</b>: V1–V2 face the septum, V3–V4 the anterior wall, I/aVL/V5–V6 the lateral wall, and II/III/aVF the inferior wall. The septum and anterior wall are supplied by the LAD (septal and diagonal branches), the lateral wall by the circumflex, and the inferior wall usually by the right coronary artery via the posterior descending artery.<br> <b>Why this matters</b>: Unrecognized (\"silent\" or dismissed) infarctions are common in women and people with diabetes, who may have atypical symptoms or neuropathy. Q waves with new exertional dyspnea call for echocardiography and secondary prevention."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">LAD (answer)</th><th>Right coronary artery (common distractor)</th></tr></thead><tbody> <tr><td>Wall supplied</td><td><b>Septum and anterior wall</b> (anterior 2/3 of septum)</td><td>Inferior wall, right ventricle, posterior 1/3 of septum (if right-dominant)</td></tr> <tr><td>ECG leads with Q/ST change</td><td><b>V1–V4</b></td><td>II, III, aVF (± V1, V4R for RV)</td></tr> <tr><td>Associated findings</td><td>Heart failure, LV apical aneurysm</td><td>Bradycardia, AV block (AV nodal artery)</td></tr> </tbody></table> The leads that show the Q waves, not the symptoms, point to the artery."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(A) Posterior descending artery occlusion causes an inferior or posterior infarct, seen as inferior Q waves or tall R waves in V1–V2, not QS.\n(B) Acute marginal artery occlusion injures the right ventricular free wall, shown in right-sided leads such as V4R rather than V1–V2 QS.\n(D) Left circumflex occlusion would give Q waves or ST change in I, aVL, V5 and V6 (lateral leads), which are normal here.\n(E) Right coronary occlusion would give Q waves in II, III and aVF (inferior leads), often with bradycardia; the inferior leads are normal here."
+   },
+   {
+    "k": "함정",
+    "v": "Dismissing QS in V1–V2 as normal poor R-wave progression — in a high-risk patient with a past episode of prolonged chest pressure, it marks an old anteroseptal infarct."
+   },
+   {
+    "k": "학습목표",
+    "v": "Recognize pathologic Q waves (QS complexes) in V1–V2 with poor early R-wave progression and no acute ST elevation as a prior anteroseptal infarction and identify the left anterior descending artery as the culprit"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 286: ST-Segment Elevation Myocardial Infarction · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154 ## 출처 PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 17419 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261209T202137Z_일일심전도_2026-12-10_3units_3q_e8362337",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "V1·V2 의 QS 와 V3 의 작은 r, 급성 ST 상승 없음은 오래된 전중격 경색이고 그 영역은 좌전하행지가 공급한다",
+   "rival": [
+    "E"
+   ],
+   "discriminator": "Q 파가 흉부 V1~V2 에만 있고 II·III·aVF 는 정상이다 — 우관상동맥이면 하벽 유도에 Q 파가 생긴다",
+   "steps": 2,
+   "chain": [
+    "영상: V1·V2 QS, V3 작은 r, V4 부터 큰 R, 급성 ST 상승 없음 + 3개월 전 긴 흉부 압박감 → 오래된 전중격 경색",
+    "중격과 앞벽(V1~V3)은 좌전하행지와 중격 가지가 공급 → 좌전하행지 폐색"
+   ],
+   "key": [
+    {
+     "item": "영상: V1·V2 의 QS, V3 의 작은 r, 하벽·측벽 유도 정상, 급성 ST 상승 없음",
+     "why": "전중격 Q 파 — 위치가 혈관을 가리킨다",
+     "also": []
+    },
+    {
+     "item": "Three months ago she had 2 hours of severe chest pressure with sweating",
+     "why": "놓친 심근경색의 시점",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "Serum troponin I is within the reference range",
+     "why": "지금 진행 중인 급성 경색 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "She has type 2 diabetes mellitus and smokes 1 pack of cigarettes daily",
+     "why": "젊은 여성에서도 관상동맥질환 위험 — 혈관 선택에는 결정적이지 않다",
+     "also": []
+    },
+    {
+     "item": "becomes short of breath climbing 2 flights of stairs",
+     "why": "경색 후 좌심실 기능 저하 가능성 — 다음 평가의 단서",
+     "also": []
+    }
+   ],
+   "summary": "V1·V2 의 QS 와 늦은 R 파 진행은 오래된 전중격 경색이다. 중격과 앞벽은 좌전하행지가 공급한다.",
+   "switch": {
+    "choice": "E",
+    "condition": "Q 파가 II·III·aVF 에 있고 흉부 유도가 정상이었다면 하벽 경색 — 대개 우관상동맥"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0962.png",
+   "caption": "12-lead ECG, 25 mm/s, 10 mm/mV, 3×4 + lead II rhythm strip (PTB-XL, PhysioNet, CC BY 4.0; raw signal, no filtering)",
+   "alt": "ECG 영상"
+  },
+  "attribution": {
+   "dataset": "PTB-XL, a large publicly available electrocardiography dataset",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+   "url": "https://physionet.org/content/ptb-xl/1.0.3/records500/17000/#files-panel",
+   "asset_id": "PTBXL-17419",
+   "text": "PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 17419"
+  },
+  "run_id": "20261209T202137Z_일일심전도_2026-12-10_3units_3q_e8362337",
+  "qid": "Q0003"
+ },
+ {
+  "id": "imaging-2026-0961",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "순환기",
+  "kmleTopic": "Cardiology",
+  "track": "",
+  "weakPoint": "",
+  "subject_file": "순환기",
+  "setSubject": "순환기 — 12유도 심전도 판독",
+  "subtopic": "심전도 처치 — 무릎 인공관절 수술 전 심전도",
+  "type": "심전도 처치 — 무릎 인공관절 수술 전 심전도",
+  "modality": "ECG",
+  "step": "",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-12-10",
+  "vignette": "66세 여자가 무릎 골관절염으로 인공관절치환술을 앞두고 수술 전 검사를 받았다. 흉통, 호흡곤란, 실신, 두근거림은 없고 계단 두 층을 쉬지 않고 오른다. 고혈압으로 로사르탄을 복용한다. 혈압 128/76 mmHg, 맥박 74회/분, 산소포화도 98% 이다. 심잡음은 없고 목정맥 확장·다리 부종도 없다. 혈청 칼륨 4.1 mEq/L, 크레아티닌 0.8 mg/dL 이다. 흉부 X선은 정상이다. 12유도 심전도는 그림과 같다.",
+  "question": "가장 적절한 처치는?",
+  "options": [
+   "수술 전 메토프롤롤 시작",
+   "추가 심장 검사 없이 예정대로 수술",
+   "수술 전 임시 심박조율기 삽입",
+   "수술 전 관상동맥조영술",
+   "수술 연기 후 전기생리검사"
+  ],
+  "answer": 2,
+  "explanationText": "- 정답 핵심: QRS 폭이 <b>0.12초(큰 칸 세 칸의 작은 칸 세 개) 이상</b>으로 넓고, <b>V1·V2 에서 rsR'</b>(늦게 오는 양성 R')가, <b>I·aVL·V5·V6 에서 넓고 끌리는 S</b>가 보인다 — <b>완전 우각차단</b>이다. 우각은 오른심실만 늦게 탈분극시키므로 늦은 성분이 오른쪽(V1)으로 향한다. 증상이 없고 운동 능력이 4 METs 이상(계단 두 층)이며 심부전·판막질환 소견이 없으면 <b>단독 우각차단은 수술 위험을 높이지 않으므로</b> 추가 심장 검사 없이 예정대로 수술한다.\n- 원리: <b>왜 V1 에 R' 가 생기는가</b>: 정상에서는 왼쪽 · 오른쪽 심실이 거의 동시에 탈분극하고 큰 왼심실이 벡터를 지배한다. 우각이 막히면 왼심실이 먼저 정상 속도로 탈분극하고(rS), 그 뒤 흥분이 심근을 타고 천천히 오른심실로 건너가며 <b>마지막 성분이 오른쪽 앞으로</b> 향한다. 그래서 V1 에는 늦은 R', 왼쪽 유도(I·V6)에는 늦고 넓은 S 가 생기고 QRS 가 0.12초 이상으로 넓어진다.<br> <b>왜 수술 전에 아무것도 더 하지 않는가</b>: 수술 전 심장 평가는 활동성 심장 질환(불안정 협심증 · 비보상 심부전 · 심한 판막질환 · 의미 있는 부정맥)과 기능 용량으로 정한다. 단독 우각차단은 전도계의 국소 지연일 뿐 그 자체로 완전 방실차단으로 갑자기 진행하거나 수술 중 심장 사건을 늘리지 않는다. 4 METs 이상을 하는 사람은 부하 검사나 관상동맥조영술도 필요 없다.\n- 비교: <table><thead><tr><th style=\"width:24%\">상황</th><th style=\"width:38%\">단독 우각차단 — 정답(예정대로 수술)</th><th>임시 심박조율기가 필요한 경우</th></tr></thead><tbody> <tr><td>전도 이상</td><td><b>우각차단 하나</b>, PR 정상</td><td>2도 모비츠 2형 · 3도 방실차단, 또는 교대성 각차단</td></tr> <tr><td>증상</td><td><b>없음</b>, 4 METs 이상</td><td>실신 · 어지러움 · 느린 맥</td></tr> <tr><td>진행 위험</td><td>매우 낮다</td><td>수술 · 마취 중 무수축 위험</td></tr> </tbody></table> 「각차단이 있다」가 아니라 「방실 전도가 끊길 근거가 있는가」로 심박조율 여부를 가른다.\n- 오답 이유:\n  - ① 수술 전 메토프롤롤 시작은 이미 베타차단제를 먹고 있거나 허혈 위험이 높아 수술 훨씬 전부터 조절할 수 있다면 고려된다.\n  - ③ 수술 전 임시 심박조율기는 모비츠 2형이나 3도 방실차단, 또는 실신을 동반한 교대성 각차단이 있다면 정답이 된다.\n  - ④ 수술 전 관상동맥조영술은 불안정 협심증이나 비침습 검사에서 고위험 허혈이 확인되었다면 정답이 된다.\n  - ⑤ 수술 연기 후 전기생리검사는 원인 모를 실신과 이섬유 차단이 함께 있어 숨은 고도 방실차단을 찾아야 한다면 정답이 된다.\n- 함정: 넓은 QRS 를 보고 수술 전에 심박조율기나 관상동맥 검사부터 하는 것 — 증상 없는 단독 우각차단은 수술 위험 인자가 아니다.\n- 학습목표: 넓은 QRS 와 V1 의 rsR', 왼쪽 유도의 넓은 S 를 완전 우각차단으로 판독하고, 증상과 구조적 심질환 근거가 없는 단독 우각차단은 수술 전 추가 검사 없이 예정대로 진행함을 안다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Thompson A, Fleischmann KE, Smilowitz NR, et al. 2024 AHA/ACC/ACS/ASNC/HRS/SCA/SCCT/SCMR/SVM Guideline for Perioperative Cardiovascular Management for Noncardiac Surgery. Circulation. 2024;150(19):e351-e442 · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154\n\n## 출처\n- PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 11529 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "QRS 폭이 <b>0.12초(큰 칸 세 칸의 작은 칸 세 개) 이상</b>으로 넓고, <b>V1·V2 에서 rsR'</b>(늦게 오는 양성 R')가, <b>I·aVL·V5·V6 에서 넓고 끌리는 S</b>가 보인다 — <b>완전 우각차단</b>이다. 우각은 오른심실만 늦게 탈분극시키므로 늦은 성분이 오른쪽(V1)으로 향한다. 증상이 없고 운동 능력이 4 METs 이상(계단 두 층)이며 심부전·판막질환 소견이 없으면 <b>단독 우각차단은 수술 위험을 높이지 않으므로</b> 추가 심장 검사 없이 예정대로 수술한다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>왜 V1 에 R' 가 생기는가</b>: 정상에서는 왼쪽 · 오른쪽 심실이 거의 동시에 탈분극하고 큰 왼심실이 벡터를 지배한다. 우각이 막히면 왼심실이 먼저 정상 속도로 탈분극하고(rS), 그 뒤 흥분이 심근을 타고 천천히 오른심실로 건너가며 <b>마지막 성분이 오른쪽 앞으로</b> 향한다. 그래서 V1 에는 늦은 R', 왼쪽 유도(I·V6)에는 늦고 넓은 S 가 생기고 QRS 가 0.12초 이상으로 넓어진다.<br> <b>왜 수술 전에 아무것도 더 하지 않는가</b>: 수술 전 심장 평가는 활동성 심장 질환(불안정 협심증 · 비보상 심부전 · 심한 판막질환 · 의미 있는 부정맥)과 기능 용량으로 정한다. 단독 우각차단은 전도계의 국소 지연일 뿐 그 자체로 완전 방실차단으로 갑자기 진행하거나 수술 중 심장 사건을 늘리지 않는다. 4 METs 이상을 하는 사람은 부하 검사나 관상동맥조영술도 필요 없다."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">상황</th><th style=\"width:38%\">단독 우각차단 — 정답(예정대로 수술)</th><th>임시 심박조율기가 필요한 경우</th></tr></thead><tbody> <tr><td>전도 이상</td><td><b>우각차단 하나</b>, PR 정상</td><td>2도 모비츠 2형 · 3도 방실차단, 또는 교대성 각차단</td></tr> <tr><td>증상</td><td><b>없음</b>, 4 METs 이상</td><td>실신 · 어지러움 · 느린 맥</td></tr> <tr><td>진행 위험</td><td>매우 낮다</td><td>수술 · 마취 중 무수축 위험</td></tr> </tbody></table> 「각차단이 있다」가 아니라 「방실 전도가 끊길 근거가 있는가」로 심박조율 여부를 가른다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "① 수술 전 메토프롤롤 시작은 이미 베타차단제를 먹고 있거나 허혈 위험이 높아 수술 훨씬 전부터 조절할 수 있다면 고려된다.\n③ 수술 전 임시 심박조율기는 모비츠 2형이나 3도 방실차단, 또는 실신을 동반한 교대성 각차단이 있다면 정답이 된다.\n④ 수술 전 관상동맥조영술은 불안정 협심증이나 비침습 검사에서 고위험 허혈이 확인되었다면 정답이 된다.\n⑤ 수술 연기 후 전기생리검사는 원인 모를 실신과 이섬유 차단이 함께 있어 숨은 고도 방실차단을 찾아야 한다면 정답이 된다."
+   },
+   {
+    "k": "함정",
+    "v": "넓은 QRS 를 보고 수술 전에 심박조율기나 관상동맥 검사부터 하는 것 — 증상 없는 단독 우각차단은 수술 위험 인자가 아니다."
+   },
+   {
+    "k": "학습목표",
+    "v": "넓은 QRS 와 V1 의 rsR', 왼쪽 유도의 넓은 S 를 완전 우각차단으로 판독하고, 증상과 구조적 심질환 근거가 없는 단독 우각차단은 수술 전 추가 검사 없이 예정대로 진행함을 안다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 247: Electrocardiography · Thompson A, Fleischmann KE, Smilowitz NR, et al. 2024 AHA/ACC/ACS/ASNC/HRS/SCA/SCCT/SCMR/SVM Guideline for Perioperative Cardiovascular Management for Noncardiac Surgery. Circulation. 2024;150(19):e351-e442 · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154 ## 출처 PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 11529 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261209T202137Z_일일심전도_2026-12-10_3units_3q_e8362337",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "다음 처치",
+   "decision": "QRS 0.12초 이상 · V1 rsR' · 왼쪽 유도의 넓은 S 는 완전 우각차단이고, 증상 없고 4 METs 이상이면 단독 우각차단은 수술 전 추가 검사 없이 수술한다",
+   "rival": [
+    "C"
+   ],
+   "discriminator": "PR 이 정상이고 방실 전도가 끊긴 박동이 없으며 실신이 없다 — 임시 심박조율은 고도 방실차단이나 증상 있는 전도 장애에서",
+   "steps": 3,
+   "chain": [
+    "영상: QRS 0.12초 이상, V1·V2 rsR', I·aVL·V5·V6 의 넓은 S → 완전 우각차단",
+    "PR 정상, 빠지는 박동 없음, 실신 · 심부전 · 판막질환 소견 없음 → 단독 우각차단",
+    "계단 두 층(4 METs 이상), 활동성 심장 질환 없음 → 추가 검사 없이 예정대로 수술"
+   ],
+   "key": [
+    {
+     "item": "영상: QRS 0.12초 이상, V1·V2 의 rsR', I·V6 의 넓은 S",
+     "why": "완전 우각차단",
+     "also": []
+    },
+    {
+     "item": "흉통, 호흡곤란, 실신, 두근거림은 없고",
+     "why": "증상 없음 — 활동성 심장 질환 없음",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "심잡음은 없고 목정맥 확장·다리 부종도 없다",
+     "why": "판막질환 · 심부전 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "계단 두 층을 쉬지 않고 오른다",
+     "why": "기능 용량 4 METs 이상 — 부하 검사 불필요",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "고혈압으로 로사르탄을 복용한다",
+     "why": "수술 위험 판단을 바꾸지 않는다",
+     "also": []
+    }
+   ],
+   "summary": "넓은 QRS 와 V1 rsR' 는 완전 우각차단이다. 증상이 없고 기능 용량이 4 METs 이상이며 다른 전도 장애가 없으면 추가 검사 없이 예정대로 수술한다.",
+   "switch": {
+    "choice": "E",
+    "condition": "원인 모를 실신이 있고 우각차단에 좌전섬유속차단(이섬유 차단)이 함께 있었다면 수술을 미루고 전기생리검사 · 심박조율 평가"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0961.png",
+   "caption": "12유도 심전도, 25 mm/s · 10 mm/mV, 3×4 + II 리듬 스트립 (PTB-XL ECG dataset, PhysioNet, CC BY 4.0 — 원신호 그대로 작도)",
+   "alt": "ECG 영상"
+  },
+  "attribution": {
+   "dataset": "PTB-XL, a large publicly available electrocardiography dataset",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+   "url": "https://physionet.org/content/ptb-xl/1.0.3/records500/11000/#files-panel",
+   "asset_id": "PTBXL-11529",
+   "text": "PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 11529"
+  },
+  "run_id": "20261209T202137Z_일일심전도_2026-12-10_3units_3q_e8362337",
+  "qid": "Q0002"
+ },
+ {
+  "id": "imaging-2026-0960",
+  "exam": "imaging",
+  "style": "kmle_style",
+  "styleLabel": "국시형",
+  "subject": "순환기",
+  "kmleTopic": "Cardiology",
+  "track": "",
+  "weakPoint": "",
+  "subject_file": "순환기",
+  "setSubject": "순환기 — 12유도 심전도 판독",
+  "subtopic": "심전도 판독 — 건강검진에서 심전도 이상을 들은 노인",
+  "type": "심전도 판독 — 건강검진에서 심전도 이상을 들은 노인",
+  "modality": "ECG",
+  "step": "",
+  "difficulty": 3,
+  "difficultyLabel": "중",
+  "created": "2026-12-10",
+  "vignette": "75세 남자가 건강검진에서 심전도 이상이 있다는 말을 듣고 왔다. 어지러움, 실신, 두근거림, 흉통은 없고 매일 30분씩 걷는다. 고혈압으로 암로디핀을 복용하며 베타차단제·디곡신은 복용하지 않는다. 혈압 132/78 mmHg, 맥박 88회/분으로 규칙적이다. 심잡음은 없다. 혈청 칼륨 4.3 mEq/L, 갑상샘자극호르몬 2.0 mIU/L 이다. 12유도 심전도는 그림과 같다.",
+  "question": "심전도 판독으로 가장 적절한 것은?",
+  "options": [
+   "1도 방실차단",
+   "2도 방실차단(모비츠 1형)",
+   "2도 방실차단(모비츠 2형)",
+   "3도 방실차단",
+   "정상 동리듬"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답 핵심: II 리듬 스트립에서 <b>모든 P 파 뒤에 QRS 가 하나씩 따르고</b>(빠지는 박동 없음) 박동수는 약 90회/분이다. P 파 시작에서 QRS 시작까지(PR)가 <b>큰 칸 한 칸을 넘어 약 0.22~0.24초</b>이고 <b>박동마다 같다</b>. QRS 는 좁다. PR 이 0.20초를 넘되 일정하고 모든 P 가 전도되므로 <b>1도 방실차단</b>이다. 증상이 없고 방실결절을 늦추는 약도 없으면 치료 없이 경과를 본다.\n- 원리: <b>PR 간격은 무엇을 재는가</b>: P 파 시작(심방 탈분극 시작)에서 QRS 시작(심실 탈분극 시작)까지로, 심방 안 전도 · <b>방실결절 지연</b> · 히스-퍼킨예 전도를 모두 더한 시간이다. 정상은 0.12~0.20초(작은 칸 3~5개)이고 대부분은 방실결절의 지연이다.<br> <b>1도 「차단」은 사실 지연이다</b>: 모든 심방 흥분이 심실에 도달하지만 늦게 도달한다. 나이에 따른 전도계 섬유화, 미주신경 긴장, 베타차단제 · 비디하이드로피리딘 칼슘통로차단제 · 디곡신, 하벽 경색 등이 방실결절 전도를 늦춘다. 좁은 QRS 와 함께 있으면 지연 부위는 대개 방실결절이라 진행 위험이 낮다.<br> <b>판독 순서</b>: ① P 가 모두 QRS 로 이어지는가(빠지면 2도 이상) ② PR 이 일정한가(점점 길어지면 모비츠 1형) ③ PR 이 0.20초를 넘는가.\n- 비교: <table><thead><tr><th style=\"width:24%\">소견</th><th style=\"width:38%\">1도 방실차단 — 정답</th><th>2도 방실차단(모비츠 1형)</th></tr></thead><tbody> <tr><td>P 와 QRS</td><td><b>모든 P 뒤에 QRS</b></td><td>주기적으로 P 뒤 QRS 하나가 빠짐</td></tr> <tr><td>PR 간격</td><td><b>0.20초 초과, 일정</b></td><td>박동마다 점점 길어지다 빠진 뒤 짧아짐</td></tr> <tr><td>RR 간격</td><td>규칙적</td><td>무리 지어 불규칙(군집 박동)</td></tr> </tbody></table> PR 이 길다는 것만으로는 둘을 가를 수 없다 — 빠지는 QRS 가 있는지, PR 이 변하는지를 리듬 스트립 전체에서 본다.\n- 오답 이유:\n  - ② 2도 방실차단(모비츠 1형)은 PR 이 박동마다 점점 길어지다가 P 파 뒤 QRS 가 하나 빠지는 주기가 리듬 스트립에서 되풀이된다면 정답이 된다.\n  - ③ 2도 방실차단(모비츠 2형)은 PR 이 일정하다가 예고 없이 P 파 뒤 QRS 가 갑자기 빠지고 대개 QRS 가 넓다면 정답이 된다.\n  - ④ 3도 방실차단은 P 파와 QRS 가 서로 관계없이 각자의 속도로 뛰고 심실 박동이 느린 이탈 리듬이라면 정답이 된다.\n  - ⑤ 정상 동리듬은 같은 리듬에서 PR 간격이 0.12~0.20초(작은 칸 다섯 개 이하) 안에 있다면 정답이 된다.\n- 함정: 박동수가 정상이고 리듬이 규칙적이라 정상 동리듬으로 넘기는 것 — PR 을 작은 칸으로 세어 0.20초를 넘는지 확인한다.\n- 학습목표: 모든 P 파 뒤에 QRS 가 따르고 PR 간격만 0.20초를 넘어 일정하게 길어진 리듬을 1도 방실차단으로 판독하고, 2도 방실차단과 구별한다\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 252: The Bradyarrhythmias: Disorders of the Atrioventricular Node · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154\n\n## 출처\n- PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 20889 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "II 리듬 스트립에서 <b>모든 P 파 뒤에 QRS 가 하나씩 따르고</b>(빠지는 박동 없음) 박동수는 약 90회/분이다. P 파 시작에서 QRS 시작까지(PR)가 <b>큰 칸 한 칸을 넘어 약 0.22~0.24초</b>이고 <b>박동마다 같다</b>. QRS 는 좁다. PR 이 0.20초를 넘되 일정하고 모든 P 가 전도되므로 <b>1도 방실차단</b>이다. 증상이 없고 방실결절을 늦추는 약도 없으면 치료 없이 경과를 본다."
+   },
+   {
+    "k": "원리",
+    "v": "<b>PR 간격은 무엇을 재는가</b>: P 파 시작(심방 탈분극 시작)에서 QRS 시작(심실 탈분극 시작)까지로, 심방 안 전도 · <b>방실결절 지연</b> · 히스-퍼킨예 전도를 모두 더한 시간이다. 정상은 0.12~0.20초(작은 칸 3~5개)이고 대부분은 방실결절의 지연이다.<br> <b>1도 「차단」은 사실 지연이다</b>: 모든 심방 흥분이 심실에 도달하지만 늦게 도달한다. 나이에 따른 전도계 섬유화, 미주신경 긴장, 베타차단제 · 비디하이드로피리딘 칼슘통로차단제 · 디곡신, 하벽 경색 등이 방실결절 전도를 늦춘다. 좁은 QRS 와 함께 있으면 지연 부위는 대개 방실결절이라 진행 위험이 낮다.<br> <b>판독 순서</b>: ① P 가 모두 QRS 로 이어지는가(빠지면 2도 이상) ② PR 이 일정한가(점점 길어지면 모비츠 1형) ③ PR 이 0.20초를 넘는가."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">소견</th><th style=\"width:38%\">1도 방실차단 — 정답</th><th>2도 방실차단(모비츠 1형)</th></tr></thead><tbody> <tr><td>P 와 QRS</td><td><b>모든 P 뒤에 QRS</b></td><td>주기적으로 P 뒤 QRS 하나가 빠짐</td></tr> <tr><td>PR 간격</td><td><b>0.20초 초과, 일정</b></td><td>박동마다 점점 길어지다 빠진 뒤 짧아짐</td></tr> <tr><td>RR 간격</td><td>규칙적</td><td>무리 지어 불규칙(군집 박동)</td></tr> </tbody></table> PR 이 길다는 것만으로는 둘을 가를 수 없다 — 빠지는 QRS 가 있는지, PR 이 변하는지를 리듬 스트립 전체에서 본다."
+   },
+   {
+    "k": "오답 이유",
+    "v": "② 2도 방실차단(모비츠 1형)은 PR 이 박동마다 점점 길어지다가 P 파 뒤 QRS 가 하나 빠지는 주기가 리듬 스트립에서 되풀이된다면 정답이 된다.\n③ 2도 방실차단(모비츠 2형)은 PR 이 일정하다가 예고 없이 P 파 뒤 QRS 가 갑자기 빠지고 대개 QRS 가 넓다면 정답이 된다.\n④ 3도 방실차단은 P 파와 QRS 가 서로 관계없이 각자의 속도로 뛰고 심실 박동이 느린 이탈 리듬이라면 정답이 된다.\n⑤ 정상 동리듬은 같은 리듬에서 PR 간격이 0.12~0.20초(작은 칸 다섯 개 이하) 안에 있다면 정답이 된다."
+   },
+   {
+    "k": "함정",
+    "v": "박동수가 정상이고 리듬이 규칙적이라 정상 동리듬으로 넘기는 것 — PR 을 작은 칸으로 세어 0.20초를 넘는지 확인한다."
+   },
+   {
+    "k": "학습목표",
+    "v": "모든 P 파 뒤에 QRS 가 따르고 PR 간격만 0.20초를 넘어 일정하게 길어진 리듬을 1도 방실차단으로 판독하고, 2도 방실차단과 구별한다"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 252: The Bradyarrhythmias: Disorders of the Atrioventricular Node · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154 ## 출처 PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 20889 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261209T202137Z_일일심전도_2026-12-10_3units_3q_e8362337",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "모든 P 뒤에 QRS 가 있고 PR 이 0.20초를 넘되 일정하면 1도 방실차단이다",
+   "rival": [
+    "B"
+   ],
+   "discriminator": "PR 이 박동마다 같고 빠지는 QRS 가 없다 — 모비츠 1형은 PR 이 점점 길어지다 QRS 가 빠진다",
+   "steps": 2,
+   "chain": [
+    "영상: II 리듬 스트립에서 모든 P 뒤에 QRS, 빠지는 박동 없음, 좁은 QRS → 방실 전도는 유지",
+    "PR 약 0.22~0.24초로 0.20초 초과, 박동마다 일정 → 1도 방실차단"
+   ],
+   "key": [
+    {
+     "item": "영상: 모든 P 뒤에 QRS, PR 약 0.22~0.24초로 일정, 빠지는 박동 없음",
+     "why": "1도 방실차단의 정의",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "베타차단제·디곡신은 복용하지 않는다",
+     "why": "약물로 인한 방실결절 지연 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "혈청 칼륨 4.3 mEq/L",
+     "why": "고칼륨혈증에 의한 전도 지연 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "어지러움, 실신, 두근거림, 흉통은 없고",
+     "why": "증상 없음 — 치료 불필요",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "고혈압으로 암로디핀을 복용하며",
+     "why": "디하이드로피리딘 칼슘통로차단제는 방실결절에 거의 작용하지 않는다",
+     "also": []
+    }
+   ],
+   "summary": "모든 P 파가 전도되고 PR 이 0.20초를 넘되 일정하다 — 1도 방실차단이다. 증상과 원인 약이 없으면 경과 관찰한다.",
+   "switch": {
+    "choice": "B",
+    "condition": "리듬 스트립에서 PR 이 박동마다 길어지다 P 뒤 QRS 가 하나 빠지는 주기가 되풀이되었다면 모비츠 1형"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0960.png",
+   "caption": "12유도 심전도, 25 mm/s · 10 mm/mV, 3×4 + II 리듬 스트립 (PTB-XL ECG dataset, PhysioNet, CC BY 4.0 — 원신호 그대로 작도)",
+   "alt": "ECG 영상"
+  },
+  "attribution": {
+   "dataset": "PTB-XL, a large publicly available electrocardiography dataset",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+   "url": "https://physionet.org/content/ptb-xl/1.0.3/records500/20000/#files-panel",
+   "asset_id": "PTBXL-20889",
+   "text": "PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 20889"
+  },
+  "run_id": "20261209T202137Z_일일심전도_2026-12-10_3units_3q_e8362337",
+  "qid": "Q0001"
+ },
+ {
+  "id": "imaging-2026-0959",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "영상의학",
+  "kmleTopic": "",
+  "track": "base",
+  "weakPoint": "",
+  "subject_file": "영상의학",
+  "setSubject": "통합(USMLE 과목 배분 — 하루 세트의 영상 반쪽 6칸)",
+  "subtopic": "Neuroradiology — sudden visual complaint in an older man",
+  "type": "Neuroradiology — sudden visual complaint in an older man",
+  "modality": "MR",
+  "step": "Step 2",
+  "difficulty": 3,
+  "difficultyLabel": "중",
+  "created": "2026-12-10",
+  "vignette": "A 72-year-old man is brought to the emergency department 4 hours after he suddenly said that his vision was 'not right' while reading. He has hypertension and hyperlipidemia. He is alert and oriented. Pulse is 78/min and regular, and blood pressure is 164/90 mm Hg. He has no facial asymmetry and no weakness of the limbs. He is anxious, and formal visual field testing has not yet been done. Fingerstick glucose is 118 mg/dL. Noncontrast CT of the head shows no hemorrhage. MRI of the brain is shown.",
+  "question": "Occlusion of which of the following arteries most likely caused this lesion?",
+  "options": [
+   "Right middle cerebral artery",
+   "Right anterior cerebral artery",
+   "Right anterior choroidal artery",
+   "Right posterior cerebral artery",
+   "Left posterior cerebral artery"
+  ],
+  "answer": 4,
+  "explanationText": "- 정답 핵심: On the <b>DWI (left panel)</b> there is a <b>bright lesion in the medial and inferior occipital lobe on the viewer's left</b>, and the <b>ADC map (right panel)</b> is <b>dark in the same place</b> — restricted diffusion, i.e., an acute infarct. MRI is displayed in radiological convention, so the viewer's left is the <b>patient's right</b>. The medial occipital lobe (calcarine cortex) and inferior temporal-occipital surface are supplied by the <b>posterior cerebral artery</b>, so this is a <b>right PCA infarct</b>. It typically causes a <b>left homonymous hemianopia</b>, often with macular sparing — which matches a vague complaint of vision being 'not right' without weakness.\n- 원리: <b>Why DWI bright + ADC dark means acute</b>: Within minutes of ischemia, Na/K-ATPase failure lets water move into cells (cytotoxic edema), restricting water diffusion. DWI shows restricted diffusion as bright, and the ADC map — which removes T2 effects — confirms it as dark. Old infarcts or T2 \"shine-through\" are bright on DWI but bright on ADC too.<br> <b>Why the side flips</b>: Axial CT and MRI are viewed as if looking up from the patient's feet, so the patient's right appears on the viewer's left. Reading laterality from the label, not from the screen side, avoids the most common error.<br> <b>Why the PCA</b>: The PCAs arise from the basilar tip and supply the occipital lobes, inferomedial temporal lobes and thalamus. The visual cortex lies along the calcarine fissure on the medial surface, so a PCA infarct gives a contralateral homonymous hemianopia; macular sparing reflects collateral supply of the occipital pole from the MCA.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Right PCA (answer)</th><th>Left PCA (laterality trap)</th></tr></thead><tbody> <tr><td>Lesion side on image</td><td><b>Viewer's left = patient's right</b></td><td>Viewer's right = patient's left</td></tr> <tr><td>Visual field defect</td><td><b>Left homonymous hemianopia</b></td><td>Right homonymous hemianopia</td></tr> <tr><td>Other dominant-side signs</td><td>Usually none</td><td>Alexia without agraphia (with splenium involvement)</td></tr> </tbody></table> Same territory, opposite side — the radiological convention decides between them.\n- 오답 이유:\n  - (A) Right MCA infarcts involve the lateral frontal-parietal-temporal cortex and give left face-arm weakness and neglect, absent here.\n  - (B) Right ACA infarcts involve the medial frontal and parietal lobes and give left leg weakness, not an occipital lesion.\n  - (C) Anterior choroidal infarcts involve the posterior limb of the internal capsule and give hemiparesis, not a cortical occipital lesion.\n  - (E) Left PCA occlusion would place the lesion on the viewer's right and cause a right homonymous hemianopia, possibly with alexia.\n- 함정: Reading the lesion as left-sided because it is on the left of the screen — axial MRI follows the radiological convention.\n- 제작 가정: 원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). ISLES 2022 는 영상과 경색 분할만 공개하고 나이·성별·병력이 없다 — 급성 허혈뇌졸중이 흔한 70대 남성과 혈관 위험인자를 가정했다. 답은 영상의 병변 위치(오른쪽 후두엽)로 가린다 (가정한 정보: 72-year-old man · He has hypertension and hyperlipidemia)\n- 학습목표: Localize an acute infarct on DWI/ADC to the right medial occipital lobe (radiological convention) and identify the right posterior cerebral artery as the occluded vessel\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 437: Introduction to Cerebrovascular Diseases · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 438: Ischemic Stroke · Hernandez Petzsche MR, de la Rosa E, Hanning U, et al. ISLES 2022: A multi-center magnetic resonance imaging stroke lesion segmentation dataset. Sci Data. 2022;9(1):762\n\n## 출처\n- ISLES 2022 (Zenodo, CC BY 4.0) · strokecase0121 · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "On the <b>DWI (left panel)</b> there is a <b>bright lesion in the medial and inferior occipital lobe on the viewer's left</b>, and the <b>ADC map (right panel)</b> is <b>dark in the same place</b> — restricted diffusion, i.e., an acute infarct. MRI is displayed in radiological convention, so the viewer's left is the <b>patient's right</b>. The medial occipital lobe (calcarine cortex) and inferior temporal-occipital surface are supplied by the <b>posterior cerebral artery</b>, so this is a <b>right PCA infarct</b>. It typically causes a <b>left homonymous hemianopia</b>, often with macular sparing — which matches a vague complaint of vision being 'not right' without weakness."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Why DWI bright + ADC dark means acute</b>: Within minutes of ischemia, Na/K-ATPase failure lets water move into cells (cytotoxic edema), restricting water diffusion. DWI shows restricted diffusion as bright, and the ADC map — which removes T2 effects — confirms it as dark. Old infarcts or T2 \"shine-through\" are bright on DWI but bright on ADC too.<br> <b>Why the side flips</b>: Axial CT and MRI are viewed as if looking up from the patient's feet, so the patient's right appears on the viewer's left. Reading laterality from the label, not from the screen side, avoids the most common error.<br> <b>Why the PCA</b>: The PCAs arise from the basilar tip and supply the occipital lobes, inferomedial temporal lobes and thalamus. The visual cortex lies along the calcarine fissure on the medial surface, so a PCA infarct gives a contralateral homonymous hemianopia; macular sparing reflects collateral supply of the occipital pole from the MCA."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Right PCA (answer)</th><th>Left PCA (laterality trap)</th></tr></thead><tbody> <tr><td>Lesion side on image</td><td><b>Viewer's left = patient's right</b></td><td>Viewer's right = patient's left</td></tr> <tr><td>Visual field defect</td><td><b>Left homonymous hemianopia</b></td><td>Right homonymous hemianopia</td></tr> <tr><td>Other dominant-side signs</td><td>Usually none</td><td>Alexia without agraphia (with splenium involvement)</td></tr> </tbody></table> Same territory, opposite side — the radiological convention decides between them."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(A) Right MCA infarcts involve the lateral frontal-parietal-temporal cortex and give left face-arm weakness and neglect, absent here.\n(B) Right ACA infarcts involve the medial frontal and parietal lobes and give left leg weakness, not an occipital lesion.\n(C) Anterior choroidal infarcts involve the posterior limb of the internal capsule and give hemiparesis, not a cortical occipital lesion.\n(E) Left PCA occlusion would place the lesion on the viewer's right and cause a right homonymous hemianopia, possibly with alexia."
+   },
+   {
+    "k": "함정",
+    "v": "Reading the lesion as left-sided because it is on the left of the screen — axial MRI follows the radiological convention."
+   },
+   {
+    "k": "제작 가정",
+    "v": "원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). ISLES 2022 는 영상과 경색 분할만 공개하고 나이·성별·병력이 없다 — 급성 허혈뇌졸중이 흔한 70대 남성과 혈관 위험인자를 가정했다. 답은 영상의 병변 위치(오른쪽 후두엽)로 가린다 (가정한 정보: 72-year-old man · He has hypertension and hyperlipidemia)"
+   },
+   {
+    "k": "학습목표",
+    "v": "Localize an acute infarct on DWI/ADC to the right medial occipital lobe (radiological convention) and identify the right posterior cerebral artery as the occluded vessel"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 437: Introduction to Cerebrovascular Diseases · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 438: Ischemic Stroke · Hernandez Petzsche MR, de la Rosa E, Hanning U, et al. ISLES 2022: A multi-center magnetic resonance imaging stroke lesion segmentation dataset. Sci Data. 2022;9(1):762 ## 출처 ISLES 2022 (Zenodo, CC BY 4.0) · strokecase0121 · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261209T201953Z_일일영상_2026-12-10_6units_6q_315303a7",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "DWI 고신호 · ADC 저신호인 급성 경색이 화면 왼쪽(환자 오른쪽) 후두엽 내측에 있으면 오른쪽 뒤대뇌동맥 폐색이다",
+   "rival": [
+    "E"
+   ],
+   "discriminator": "방사선학 관례로 화면 왼쪽은 환자 오른쪽 — 같은 영역이라도 반대쪽이면 왼쪽 뒤대뇌동맥",
+   "steps": 2,
+   "chain": [
+    "영상: 화면 왼쪽 후두엽 내측·아래쪽의 DWI 고신호와 같은 자리 ADC 저신호 → 급성 경색, 방사선학 관례로 환자 오른쪽",
+    "후두엽 내측(새발톱고랑 피질)은 뒤대뇌동맥 영역 → 오른쪽 뒤대뇌동맥 폐색"
+   ],
+   "key": [
+    {
+     "item": "영상: 화면 왼쪽 후두엽 내측·아래쪽 DWI 고신호, 같은 자리 ADC 저신호",
+     "why": "급성 경색의 위치와 방향",
+     "also": []
+    },
+    {
+     "item": "his vision was 'not right'",
+     "why": "시각 피질 침범과 맞는 증상",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "no weakness of the limbs",
+     "why": "중대뇌동맥·전대뇌동맥·속섬유막 경색 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "Noncontrast CT of the head shows no hemorrhage",
+     "why": "출혈성 뇌졸중 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "formal visual field testing has not yet been done",
+     "why": "시야 소견 없이 영상으로 방향을 정하게 하는 설정",
+     "also": []
+    }
+   ],
+   "summary": "DWI 고신호 · ADC 저신호의 급성 경색이 환자 오른쪽 후두엽 내측에 있다. 이 영역은 뒤대뇌동맥이 공급하므로 오른쪽 뒤대뇌동맥 폐색 — 왼쪽 동측반맹이 예상된다.",
+   "switch": {
+    "choice": "A",
+    "condition": "병변이 오른쪽 이마-마루엽 바깥쪽 피질에 있고 왼쪽 얼굴·팔 마비가 있었다면 오른쪽 중대뇌동맥"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0959.png",
+   "caption": "Brain MRI, axial diffusion-weighted image (left) and ADC map (right) at the same level, radiological convention — no crop or adjustment (public challenge dataset on Zenodo, CC BY 4.0) ※ The source dataset does not disclose age, sex, or history — the age, sex, and clinical scenario in the stem were assigned for this item; the image findings are unchanged",
+   "alt": "MR 영상"
+  },
+  "attribution": {
+   "dataset": "ISLES 2022 (급성~아급성 허혈성 뇌졸중 MRI — DWI · ADC · FLAIR + 경색 분할)",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://zenodo.org/records/7153326",
+   "asset_id": "ISLES-strokecase0121",
+   "text": "ISLES 2022 (Zenodo, CC BY 4.0) · strokecase0121"
+  },
+  "run_id": "20261209T201953Z_일일영상_2026-12-10_6units_6q_315303a7",
+  "qid": "Q0006"
+ },
+ {
+  "id": "imaging-2026-0958",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "산부인과",
+  "kmleTopic": "",
+  "track": "base",
+  "weakPoint": "",
+  "subject_file": "산부인과",
+  "setSubject": "통합(USMLE 과목 배분 — 하루 세트의 영상 반쪽 6칸)",
+  "subtopic": "Obstetrics — fetal heart rate tracing in active labor",
+  "type": "Obstetrics — fetal heart rate tracing in active labor",
+  "modality": "CTG",
+  "step": "Step 2",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-12-10",
+  "vignette": "A 30-year-old nulliparous woman at 40 weeks' gestation is in spontaneous active labor; her cervix is dilated 6 cm. Pregnancy has been uncomplicated. She has received no opioids, magnesium sulfate, or oxytocin, and she is afebrile. Pulse is 88/min and blood pressure is 118/72 mm Hg. Membranes ruptured 2 hours ago with clear fluid. The fetal heart rate tracing of the last 10 minutes is shown; the previous 30 minutes looked similar.",
+  "question": "Which of the following is the most appropriate next step in management?",
+  "options": [
+   "Subcutaneous terbutaline",
+   "Fetal scalp stimulation",
+   "Immediate cesarean delivery",
+   "Continue routine monitoring without further evaluation",
+   "Amnioinfusion"
+  ],
+  "answer": 2,
+  "explanationText": "- 정답 핵심: The tracing shows a <b>baseline of about 150–155/min</b> (normal), <b>variability of 5/min or less</b> (minimal), and <b>no accelerations and no decelerations</b>; contractions occur about 4 times in 10 minutes. A normal baseline with <b>minimal variability</b> is <b>Category II</b> — it is not reassuring like Category I, but it is not Category III (absent variability with recurrent decelerations or bradycardia). Because no drug explains the low variability, the next step is to look for evidence of fetal well-being: <b>fetal scalp stimulation</b>. An acceleration after stimulation reliably predicts a scalp pH above 7.20, allowing labor to continue with monitoring.\n- 원리: <b>What variability means</b>: Beat-to-beat fluctuation of fetal heart rate reflects a well-oxygenated brainstem modulating the heart through sympathetic and parasympathetic tone. When the fetus becomes acidemic, this modulation fades, so variability shrinks. But sleep cycles (up to about 40 minutes), opioids and magnesium also reduce it, which is why minimal variability alone is indeterminate.<br> <b>Why scalp stimulation</b>: Touching or rubbing the fetal scalp is a sympathetic stimulus. A fetus that is not acidemic responds with an acceleration (≥ 15/min for ≥ 15 s at term); an acceleration has a strong negative predictive value for acidemia. No response does not prove acidemia but calls for further evaluation and preparation for delivery if the tracing worsens.<br> <b>Why not intervene on the uterus</b>: There are no decelerations to treat and no tachysystole (more than 5 contractions in 10 minutes), so amnioinfusion and tocolysis have no target.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Category II with minimal variability (this tracing)</th><th>Category I (closest wrong option)</th></tr></thead><tbody> <tr><td>Baseline</td><td>110–160/min</td><td>110–160/min</td></tr> <tr><td>Variability</td><td><b>Minimal (≤ 5/min)</b></td><td><b>Moderate (6–25/min)</b></td></tr> <tr><td>Accelerations</td><td>Absent here</td><td>Present or absent</td></tr> <tr><td>Next step</td><td><b>Evaluate — scalp stimulation, review drugs, intrauterine resuscitation</b></td><td>Routine monitoring</td></tr> </tbody></table> Moderate variability is the single best reassuring sign; once it is lost, the tracing leaves Category I even if the baseline is normal.\n- 오답 이유:\n  - (A) Terbutaline treats tachysystole (more than 5 contractions in 10 minutes) with an abnormal tracing; contractions here are not excessive.\n  - (C) Immediate cesarean is for Category III — absent variability with recurrent late or variable decelerations, or bradycardia — not for this tracing.\n  - (D) Routine monitoring alone fits Category I with moderate variability; minimal variability for 40 minutes needs evaluation.\n  - (E) Amnioinfusion treats recurrent variable decelerations from cord compression, which this tracing does not show.\n- 함정: Reading a normal baseline without decelerations as reassuring and ignoring the low variability — or jumping to cesarean before evaluating.\n- 학습목표: Classify an intrapartum tracing with a normal baseline, minimal variability and no accelerations or decelerations as Category II and use fetal scalp stimulation to look for an acceleration that excludes acidemia\n- 근거·출처: American College of Obstetricians and Gynecologists. Practice Bulletin No. 106: Intrapartum fetal heart rate monitoring: nomenclature, interpretation, and general management principles. Obstet Gynecol. 2009;114(1):192-202 · American College of Obstetricians and Gynecologists. Practice Bulletin No. 116: Management of intrapartum fetal heart rate tracings. Obstet Gynecol. 2010;116(5):1232-1240 · Chudáček V, Spilka J, Burša M, et al. Open access intrapartum CTG database. BMC Pregnancy Childbirth. 2014;14:16\n\n## 출처\n- CTU-UHB Intrapartum Cardiotocography Database (PhysioNet, ODC-BY 1.0) · record 1350 · Open Data Commons Attribution License v1.0 · https://opendatacommons.org/licenses/by/1-0/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "The tracing shows a <b>baseline of about 150–155/min</b> (normal), <b>variability of 5/min or less</b> (minimal), and <b>no accelerations and no decelerations</b>; contractions occur about 4 times in 10 minutes. A normal baseline with <b>minimal variability</b> is <b>Category II</b> — it is not reassuring like Category I, but it is not Category III (absent variability with recurrent decelerations or bradycardia). Because no drug explains the low variability, the next step is to look for evidence of fetal well-being: <b>fetal scalp stimulation</b>. An acceleration after stimulation reliably predicts a scalp pH above 7.20, allowing labor to continue with monitoring."
+   },
+   {
+    "k": "원리",
+    "v": "<b>What variability means</b>: Beat-to-beat fluctuation of fetal heart rate reflects a well-oxygenated brainstem modulating the heart through sympathetic and parasympathetic tone. When the fetus becomes acidemic, this modulation fades, so variability shrinks. But sleep cycles (up to about 40 minutes), opioids and magnesium also reduce it, which is why minimal variability alone is indeterminate.<br> <b>Why scalp stimulation</b>: Touching or rubbing the fetal scalp is a sympathetic stimulus. A fetus that is not acidemic responds with an acceleration (≥ 15/min for ≥ 15 s at term); an acceleration has a strong negative predictive value for acidemia. No response does not prove acidemia but calls for further evaluation and preparation for delivery if the tracing worsens.<br> <b>Why not intervene on the uterus</b>: There are no decelerations to treat and no tachysystole (more than 5 contractions in 10 minutes), so amnioinfusion and tocolysis have no target."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Category II with minimal variability (this tracing)</th><th>Category I (closest wrong option)</th></tr></thead><tbody> <tr><td>Baseline</td><td>110–160/min</td><td>110–160/min</td></tr> <tr><td>Variability</td><td><b>Minimal (≤ 5/min)</b></td><td><b>Moderate (6–25/min)</b></td></tr> <tr><td>Accelerations</td><td>Absent here</td><td>Present or absent</td></tr> <tr><td>Next step</td><td><b>Evaluate — scalp stimulation, review drugs, intrauterine resuscitation</b></td><td>Routine monitoring</td></tr> </tbody></table> Moderate variability is the single best reassuring sign; once it is lost, the tracing leaves Category I even if the baseline is normal."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(A) Terbutaline treats tachysystole (more than 5 contractions in 10 minutes) with an abnormal tracing; contractions here are not excessive.\n(C) Immediate cesarean is for Category III — absent variability with recurrent late or variable decelerations, or bradycardia — not for this tracing.\n(D) Routine monitoring alone fits Category I with moderate variability; minimal variability for 40 minutes needs evaluation.\n(E) Amnioinfusion treats recurrent variable decelerations from cord compression, which this tracing does not show."
+   },
+   {
+    "k": "함정",
+    "v": "Reading a normal baseline without decelerations as reassuring and ignoring the low variability — or jumping to cesarean before evaluating."
+   },
+   {
+    "k": "학습목표",
+    "v": "Classify an intrapartum tracing with a normal baseline, minimal variability and no accelerations or decelerations as Category II and use fetal scalp stimulation to look for an acceleration that excludes acidemia"
+   },
+   {
+    "k": "근거·출처",
+    "v": "American College of Obstetricians and Gynecologists. Practice Bulletin No. 106: Intrapartum fetal heart rate monitoring: nomenclature, interpretation, and general management principles. Obstet Gynecol. 2009;114(1):192-202 · American College of Obstetricians and Gynecologists. Practice Bulletin No. 116: Management of intrapartum fetal heart rate tracings. Obstet Gynecol. 2010;116(5):1232-1240 · Chudáček V, Spilka J, Burša M, et al. Open access intrapartum CTG database. BMC Pregnancy Childbirth. 2014;14:16 ## 출처 CTU-UHB Intrapartum Cardiotocography Database (PhysioNet, ODC-BY 1.0) · record 1350 · Open Data Commons Attribution License v1.0 · https://opendatacommons.org/licenses/by/1-0/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261209T201953Z_일일영상_2026-12-10_6units_6q_315303a7",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "다음 처치",
+   "decision": "기저 정상·최소 변이·가속과 감속 없음은 2군이고, 약물 원인이 없으면 태아 두피 자극으로 가속을 확인한다",
+   "rival": [
+    "D"
+   ],
+   "discriminator": "변이가 5회/분 이하로 최소 — 1군은 중등도 변이(6~25회/분)가 있어야 한다",
+   "steps": 2,
+   "chain": [
+    "영상: 기저 약 150~155회/분, 변이 진폭 5회/분 이하, 가속·감속 없음, 수축 10분에 약 4회 → 2군(최소 변이)",
+    "변이를 줄일 약물 없음 → 태아 두피 자극으로 가속 확인(산혈증 배제)"
+   ],
+   "key": [
+    {
+     "item": "영상: 기저 약 150~155회/분, 변이 5회/분 이하, 가속·감속 없음",
+     "why": "2군 — 최소 변이",
+     "also": []
+    },
+    {
+     "item": "the previous 30 minutes looked similar",
+     "why": "잠 주기 한 번보다 길어지는 최소 변이",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "She has received no opioids, magnesium sulfate, or oxytocin",
+     "why": "약물로 인한 변이 감소 가능성을 낮춘다",
+     "also": []
+    },
+    {
+     "item": "she is afebrile",
+     "why": "융모양막염 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "Membranes ruptured 2 hours ago with clear fluid",
+     "why": "태변 착색 없음 — 판단을 크게 바꾸지 않는다",
+     "also": []
+    }
+   ],
+   "summary": "기저는 정상이나 변이가 최소이고 가속·감속이 없어 2군이다. 약물 원인이 없으니 태아 두피 자극으로 가속이 나오는지 본다.",
+   "switch": {
+    "choice": "C",
+    "condition": "변이가 없어지고(소실) 반복되는 만기 감속이 함께 나타났다면 3군 — 소생술 후 즉시 분만"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0958.png",
+   "caption": "Intrapartum fetal heart rate (top) and uterine activity (bottom), minutes 30–40 of the recording; 3 cm/min, vertical lines = 1 min (CTU-UHB Intrapartum Cardiotocography Database, PhysioNet, ODC-BY 1.0; raw 4 Hz data, no smoothing)",
+   "alt": "CTG 영상"
+  },
+  "attribution": {
+   "dataset": "CTU-UHB Intrapartum Cardiotocography Database",
+   "license": "Open Data Commons Attribution License v1.0",
+   "license_url": "https://opendatacommons.org/licenses/by/1-0/",
+   "url": "https://physionet.org/content/ctu-uhb-ctgdb/1.0.0/",
+   "asset_id": "CTU-1350_30m",
+   "text": "CTU-UHB Intrapartum Cardiotocography Database (PhysioNet, ODC-BY 1.0) · record 1350"
+  },
+  "run_id": "20261209T201953Z_일일영상_2026-12-10_6units_6q_315303a7",
+  "qid": "Q0005"
+ },
+ {
+  "id": "imaging-2026-0957",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "소화기",
+  "kmleTopic": "",
+  "track": "weak",
+  "weakPoint": "",
+  "subject_file": "소화기",
+  "setSubject": "통합(USMLE 과목 배분 — 하루 세트의 영상 반쪽 6칸)",
+  "subtopic": "Hepatology — liver masses found on surveillance",
+  "type": "Hepatology — liver masses found on surveillance",
+  "modality": "CT",
+  "step": "Step 2",
+  "difficulty": 5,
+  "difficultyLabel": "최상",
+  "created": "2026-12-10",
+  "vignette": "An 80-year-old man with cirrhosis from metabolic dysfunction-associated steatohepatitis is found to have liver masses on surveillance ultrasonography. He feels well and is fully active. He has never had ascites, encephalopathy, or variceal bleeding. Serum total bilirubin is 1.0 mg/dL, albumin is 3.8 g/dL, and INR is 1.1. Serum alpha-fetoprotein is 1,432 ng/mL. Contrast-enhanced CT of the abdomen is shown; other images show a second 3-cm lesion in the left lobe with the same enhancement pattern, patent portal veins, and no lymphadenopathy. CT of the chest shows no metastases.",
+  "question": "Which of the following is the most appropriate treatment?",
+  "options": [
+   "Atezolizumab and bevacizumab",
+   "Radiofrequency ablation of both lesions",
+   "Transarterial chemoembolization",
+   "Right hepatectomy",
+   "Liver transplantation"
+  ],
+  "answer": 3,
+  "explanationText": "- 정답 핵심: The CT shows a <b>large (about 7 cm), round, heterogeneously enhancing mass with a peripheral rim (capsule) in the posterior right lobe</b> of a liver with a <b>lobulated surface and an enlarged spleen</b> — cirrhosis. In a cirrhotic patient, this appearance with an AFP above 1,000 ng/mL is <b>hepatocellular carcinoma</b>, diagnosable without biopsy. With <b>two lesions in both lobes</b>, preserved liver function (Child-Pugh A), full performance status, <b>no vascular invasion and no extrahepatic spread</b>, this is <b>BCLC stage B (intermediate)</b>, for which <b>transarterial chemoembolization (TACE)</b> is the standard first treatment.\n- 원리: <b>Why TACE works for HCC</b>: Normal liver gets most of its blood from the portal vein, but HCC is fed almost entirely by the hepatic artery (the reason it enhances in the arterial phase and washes out later). Injecting chemotherapy with embolic particles into the tumor's arteries concentrates the drug and starves the tumor while sparing the portal-fed liver.<br> <b>Why staging, not tumor size alone, picks the treatment</b>: BCLC combines tumor burden, liver function and performance status. Curative options need limited disease: resection for a single tumor with no portal hypertension, ablation for up to 3 small (≤ 3 cm) tumors, transplantation within Milan criteria (one ≤ 5 cm or up to 3 ≤ 3 cm). A 7-cm mass plus a second lesion exceeds all of these. Systemic therapy is reserved for vascular invasion, spread beyond the liver, or failure of TACE.<br> <b>Reading the CT</b>: A mosaic, heterogeneous mass with a rim in a nodular liver with splenomegaly is the classic picture; the AFP well above 400 ng/mL adds support.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">TACE (answer, BCLC B)</th><th>Right hepatectomy (closest wrong option)</th></tr></thead><tbody> <tr><td>Tumor burden</td><td><b>Multinodular, confined to the liver</b></td><td>Single tumor (any size) in one lobe</td></tr> <tr><td>Liver</td><td>Child-Pugh A–B7</td><td>Preserved function, <b>no clinically significant portal hypertension</b></td></tr> <tr><td>This patient</td><td>Two lesions in both lobes, no invasion — fits</td><td>Left-lobe lesion left behind; splenomegaly suggests portal hypertension</td></tr> <tr><td>Goal</td><td>Prolong survival (non-curative)</td><td>Cure</td></tr> </tbody></table> A single lesion would have made resection reasonable; disease in both lobes moves the patient to locoregional therapy.\n- 오답 이유:\n  - (A) Atezolizumab-bevacizumab is first-line for BCLC C (portal vein invasion or metastases) or after TACE failure; these are absent here.\n  - (B) Ablation suits up to three tumors no larger than 3 cm; a 7-cm mass cannot be reliably ablated.\n  - (D) Right hepatectomy would suit a single right-lobe tumor without portal hypertension; it leaves the left-lobe lesion and risks liver failure here.\n  - (E) Transplantation needs Milan criteria (one lesion ≤ 5 cm or up to three ≤ 3 cm) and usually age under about 70; this 7-cm tumor at 80 is outside.\n- 함정: Going straight to systemic therapy because the tumor is large or the AFP very high — without vascular invasion or spread the stage is BCLC B, treated with TACE.\n- 학습목표: Recognize a large heterogeneous enhancing mass with a capsule in a cirrhotic liver as hepatocellular carcinoma and choose transarterial chemoembolization for multinodular intermediate-stage (BCLC B) disease\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 87: Tumors of the Liver and Biliary Tree · Reig M, Forner A, Rimola J, et al. BCLC strategy for prognosis prediction and treatment recommendation: The 2022 update. J Hepatol. 2022;76(3):681-693 · Moawad AW, Fuentes D, Morshid A, et al. Multimodality annotated HCC cases with and without advanced imaging segmentation (HCC-TACE-Seg). The Cancer Imaging Archive. 2021. doi:10.7937/TCIA.5FNA-0924\n\n## 출처\n- The Cancer Imaging Archive (CC BY 4.0) · HCC_004 · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "The CT shows a <b>large (about 7 cm), round, heterogeneously enhancing mass with a peripheral rim (capsule) in the posterior right lobe</b> of a liver with a <b>lobulated surface and an enlarged spleen</b> — cirrhosis. In a cirrhotic patient, this appearance with an AFP above 1,000 ng/mL is <b>hepatocellular carcinoma</b>, diagnosable without biopsy. With <b>two lesions in both lobes</b>, preserved liver function (Child-Pugh A), full performance status, <b>no vascular invasion and no extrahepatic spread</b>, this is <b>BCLC stage B (intermediate)</b>, for which <b>transarterial chemoembolization (TACE)</b> is the standard first treatment."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Why TACE works for HCC</b>: Normal liver gets most of its blood from the portal vein, but HCC is fed almost entirely by the hepatic artery (the reason it enhances in the arterial phase and washes out later). Injecting chemotherapy with embolic particles into the tumor's arteries concentrates the drug and starves the tumor while sparing the portal-fed liver.<br> <b>Why staging, not tumor size alone, picks the treatment</b>: BCLC combines tumor burden, liver function and performance status. Curative options need limited disease: resection for a single tumor with no portal hypertension, ablation for up to 3 small (≤ 3 cm) tumors, transplantation within Milan criteria (one ≤ 5 cm or up to 3 ≤ 3 cm). A 7-cm mass plus a second lesion exceeds all of these. Systemic therapy is reserved for vascular invasion, spread beyond the liver, or failure of TACE.<br> <b>Reading the CT</b>: A mosaic, heterogeneous mass with a rim in a nodular liver with splenomegaly is the classic picture; the AFP well above 400 ng/mL adds support."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">TACE (answer, BCLC B)</th><th>Right hepatectomy (closest wrong option)</th></tr></thead><tbody> <tr><td>Tumor burden</td><td><b>Multinodular, confined to the liver</b></td><td>Single tumor (any size) in one lobe</td></tr> <tr><td>Liver</td><td>Child-Pugh A–B7</td><td>Preserved function, <b>no clinically significant portal hypertension</b></td></tr> <tr><td>This patient</td><td>Two lesions in both lobes, no invasion — fits</td><td>Left-lobe lesion left behind; splenomegaly suggests portal hypertension</td></tr> <tr><td>Goal</td><td>Prolong survival (non-curative)</td><td>Cure</td></tr> </tbody></table> A single lesion would have made resection reasonable; disease in both lobes moves the patient to locoregional therapy."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(A) Atezolizumab-bevacizumab is first-line for BCLC C (portal vein invasion or metastases) or after TACE failure; these are absent here.\n(B) Ablation suits up to three tumors no larger than 3 cm; a 7-cm mass cannot be reliably ablated.\n(D) Right hepatectomy would suit a single right-lobe tumor without portal hypertension; it leaves the left-lobe lesion and risks liver failure here.\n(E) Transplantation needs Milan criteria (one lesion ≤ 5 cm or up to three ≤ 3 cm) and usually age under about 70; this 7-cm tumor at 80 is outside."
+   },
+   {
+    "k": "함정",
+    "v": "Going straight to systemic therapy because the tumor is large or the AFP very high — without vascular invasion or spread the stage is BCLC B, treated with TACE."
+   },
+   {
+    "k": "학습목표",
+    "v": "Recognize a large heterogeneous enhancing mass with a capsule in a cirrhotic liver as hepatocellular carcinoma and choose transarterial chemoembolization for multinodular intermediate-stage (BCLC B) disease"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 87: Tumors of the Liver and Biliary Tree · Reig M, Forner A, Rimola J, et al. BCLC strategy for prognosis prediction and treatment recommendation: The 2022 update. J Hepatol. 2022;76(3):681-693 · Moawad AW, Fuentes D, Morshid A, et al. Multimodality annotated HCC cases with and without advanced imaging segmentation (HCC-TACE-Seg). The Cancer Imaging Archive. 2021. doi:10.7937/TCIA.5FNA-0924 ## 출처 The Cancer Imaging Archive (CC BY 4.0) · HCC_004 · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261209T201953Z_일일영상_2026-12-10_6units_6q_315303a7",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "간경변 바탕의 피막 있는 불균질 강조 종괴와 AFP 1,432 는 간세포암이고, 양엽 다결절 · 혈관 침범·간외 전이 없음 · Child-Pugh A 는 BCLC B 라 경동맥화학색전술",
+   "rival": [
+    "D"
+   ],
+   "discriminator": "병변이 양엽에 두 개라 절제로 모두 없앨 수 없고 비장 비대가 문맥압 항진을 시사한다 — 절제는 단일 종양에서",
+   "steps": 3,
+   "chain": [
+    "영상: 간 우엽 뒤쪽 약 7 cm 불균질 강조 종괴와 피막, 울퉁불퉁한 간 표면 · 비장 비대 → 간경변 바탕 간세포암",
+    "양엽 2개 병변, 문맥 개존, 간외 전이 없음, Child-Pugh A, 활동 정상 → BCLC B",
+    "BCLC B → 경동맥화학색전술(TACE)"
+   ],
+   "key": [
+    {
+     "item": "영상: 간 우엽 뒤쪽의 약 7 cm 불균질 강조 종괴와 둘레 피막, 울퉁불퉁한 간 표면 · 큰 비장",
+     "why": "간경변 바탕 간세포암",
+     "also": []
+    },
+    {
+     "item": "alpha-fetoprotein is 1,432 ng/mL",
+     "why": "간세포암을 강하게 지지",
+     "also": []
+    },
+    {
+     "item": "a second 3-cm lesion in the left lobe",
+     "why": "양엽 다결절 — 절제·고주파 소작·이식 범위를 넘는다",
+     "also": []
+    }
+   ],
+   "ruleOut": [],
+   "management": [
+    {
+     "item": "patent portal veins",
+     "why": "혈관 침범 없음 — BCLC C 가 아니다",
+     "also": []
+    },
+    {
+     "item": "CT of the chest shows no metastases",
+     "why": "간외 전이 없음",
+     "also": []
+    },
+    {
+     "item": "total bilirubin is 1.0 mg/dL, albumin is 3.8 g/dL, and INR is 1.1",
+     "why": "Child-Pugh A — TACE 를 견딜 간 기능",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "metabolic dysfunction-associated steatohepatitis",
+     "why": "간경변 원인 — 치료 선택에 영향이 적다",
+     "also": []
+    }
+   ],
+   "summary": "간경변 바탕의 큰 불균질 강조 종괴와 AFP 상승은 간세포암이다. 양엽 다결절이고 혈관 침범·전이가 없으며 간 기능이 보존돼 BCLC B — 경동맥화학색전술을 한다.",
+   "switch": {
+    "choice": "A",
+    "condition": "CT 에서 문맥 종양혈전이나 폐 전이가 보였다면 BCLC C — 아테졸리주맙+베바시주맙"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0957.png",
+   "caption": "Contrast-enhanced abdominal CT, single axial image, soft-tissue window (The Cancer Imaging Archive, CC BY 4.0 — no crop, adjustment, or segmentation overlay)",
+   "alt": "CT 영상"
+  },
+  "attribution": {
+   "dataset": "TCIA HCC-TACE-Seg (간세포암 TACE 전 · 후 다상 조영 CT + 간 · 종양 · 혈관 분할 + 임상 표)",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.14519.5.2.1.1706.8374.285388762605622963541285440661",
+   "asset_id": "TCIA-HCC-004_16071013",
+   "text": "The Cancer Imaging Archive (CC BY 4.0) · HCC_004"
+  },
+  "run_id": "20261209T201953Z_일일영상_2026-12-10_6units_6q_315303a7",
+  "qid": "Q0004"
+ },
+ {
+  "id": "imaging-2026-0956",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "병리·조직학",
+  "kmleTopic": "",
+  "track": "base",
+  "weakPoint": "",
+  "subject_file": "병리·조직학",
+  "setSubject": "통합(USMLE 과목 배분 — 하루 세트의 영상 반쪽 6칸)",
+  "subtopic": "Pathology — peripheral lung mass in a former smoker",
+  "type": "Pathology — peripheral lung mass in a former smoker",
+  "modality": "HISTOLOGY_IHC",
+  "step": "Step 2",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-12-10",
+  "vignette": "A 59-year-old man who quit smoking 10 years ago is evaluated for a 2.5-cm peripheral mass in the right upper lobe found on CT. A CT-guided biopsy shows a gland-forming malignant tumor whose cells are positive for TTF-1 and napsin A. For comparison, a section of normal lung parenchyma immunostained for napsin A is shown. The tumor most likely shares its differentiation with the stained epithelial cells in the alveolar walls.",
+  "question": "Which of the following is the main normal function of these cells?",
+  "options": [
+   "Secretion of surfactant and regeneration of the alveolar lining",
+   "Formation of the thin surface for gas exchange",
+   "Secretion of club cell secretory protein and xenobiotic metabolism",
+   "Secretion of mucus that traps inhaled particles",
+   "Release of serotonin and neuropeptides in response to hypoxia"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답 핵심: In the immunostain, brown staining fills the cytoplasm of <b>plump, rounded-to-cuboidal cells sitting at the corners of the alveolar walls</b>, while the <b>thin, flat cells lining most of the alveolar surface and the vessel walls are negative</b>. This is the distribution of <b>type II pneumocytes</b> (a few free cells in the air spaces are alveolar macrophages, which also contain napsin A). Napsin A is an aspartic protease that processes surfactant protein B in type II cells; together with TTF-1 it marks <b>lung adenocarcinoma</b>, a tumor of this alveolar/terminal-airway lineage. Type II cells <b>secrete surfactant from lamellar bodies</b> and act as <b>stem cells that divide and differentiate into type I cells</b> after injury.\n- 원리: <b>Why the stain picks out type II cells</b>: Napsin A is needed to cleave pro-surfactant protein B into its mature form, so it is concentrated in the cells that make surfactant — type II pneumocytes (and in macrophages that take up surfactant). Type I cells cover about 95% of the alveolar surface but are thin, flat and do not make surfactant, so they stay blue.<br> <b>Why this matters for tumors</b>: Most lung adenocarcinomas recapitulate type II pneumocyte or club cell differentiation, so they keep TTF-1 (the transcription factor driving surfactant genes) and napsin A. A gland-forming lung tumor that is TTF-1 and napsin A positive is therefore a primary lung adenocarcinoma rather than a metastasis.<br> <b>Why surfactant matters</b>: Surfactant lowers surface tension most in small alveoli, preventing collapse at end-expiration (Laplace). After alveolar injury type II cells proliferate and replace lost type I cells — the reason they are called alveolar progenitors.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Type II pneumocyte (answer)</th><th>Type I pneumocyte (closest wrong option)</th></tr></thead><tbody> <tr><td>Shape and position</td><td><b>Cuboidal, at alveolar corners</b>, lamellar bodies</td><td>Squamous, very thin, lines most of the alveolar surface</td></tr> <tr><td>Proportion of surface</td><td>About 5%</td><td>About 95%</td></tr> <tr><td>Main function</td><td><b>Surfactant secretion; progenitor after injury</b></td><td>Gas exchange; cannot divide</td></tr> <tr><td>Napsin A / TTF-1</td><td><b>Positive</b></td><td>Negative</td></tr> </tbody></table> Type I cells are more numerous but are not the cells that stain here, and they cannot regenerate the lining by themselves.\n- 오답 이유:\n  - (B) Gas exchange across a thin surface is the job of type I pneumocytes, the flat cells that are unstained in this section.\n  - (C) Club cell secretory protein and detoxification belong to club cells of terminal bronchioles, which lie in airways rather than alveolar corners.\n  - (D) Mucus secretion is the job of goblet cells in larger airways, the origin of mucinous rather than napsin A-positive tumors.\n  - (E) Serotonin and neuropeptide release is the job of pulmonary neuroendocrine cells, the counterparts of carcinoid and small cell carcinoma.\n- 함정: Choosing gas exchange because it is the best-known alveolar function — that belongs to the unstained type I cells.\n- 학습목표: Recognize napsin A staining of cuboidal cells at alveolar corners (type II pneumocytes) in normal lung and link napsin A/TTF-1-positive lung adenocarcinoma to its normal counterpart, the surfactant-secreting progenitor cell\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 83: Neoplasms of the Lung · Uhlén M, Fagerberg L, Hallström BM, et al. Tissue-based map of the human proteome. Science. 2015;347(6220):1260419\n\n## 출처\n- Human Protein Atlas, NAPSA / Lung (CC BY 4.0), https://images.proteinatlas.org/9591/27119_A_3_4.jpg · Creative Commons Attribution 4.0 International · https://www.proteinatlas.org/about/licence",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "In the immunostain, brown staining fills the cytoplasm of <b>plump, rounded-to-cuboidal cells sitting at the corners of the alveolar walls</b>, while the <b>thin, flat cells lining most of the alveolar surface and the vessel walls are negative</b>. This is the distribution of <b>type II pneumocytes</b> (a few free cells in the air spaces are alveolar macrophages, which also contain napsin A). Napsin A is an aspartic protease that processes surfactant protein B in type II cells; together with TTF-1 it marks <b>lung adenocarcinoma</b>, a tumor of this alveolar/terminal-airway lineage. Type II cells <b>secrete surfactant from lamellar bodies</b> and act as <b>stem cells that divide and differentiate into type I cells</b> after injury."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Why the stain picks out type II cells</b>: Napsin A is needed to cleave pro-surfactant protein B into its mature form, so it is concentrated in the cells that make surfactant — type II pneumocytes (and in macrophages that take up surfactant). Type I cells cover about 95% of the alveolar surface but are thin, flat and do not make surfactant, so they stay blue.<br> <b>Why this matters for tumors</b>: Most lung adenocarcinomas recapitulate type II pneumocyte or club cell differentiation, so they keep TTF-1 (the transcription factor driving surfactant genes) and napsin A. A gland-forming lung tumor that is TTF-1 and napsin A positive is therefore a primary lung adenocarcinoma rather than a metastasis.<br> <b>Why surfactant matters</b>: Surfactant lowers surface tension most in small alveoli, preventing collapse at end-expiration (Laplace). After alveolar injury type II cells proliferate and replace lost type I cells — the reason they are called alveolar progenitors."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Type II pneumocyte (answer)</th><th>Type I pneumocyte (closest wrong option)</th></tr></thead><tbody> <tr><td>Shape and position</td><td><b>Cuboidal, at alveolar corners</b>, lamellar bodies</td><td>Squamous, very thin, lines most of the alveolar surface</td></tr> <tr><td>Proportion of surface</td><td>About 5%</td><td>About 95%</td></tr> <tr><td>Main function</td><td><b>Surfactant secretion; progenitor after injury</b></td><td>Gas exchange; cannot divide</td></tr> <tr><td>Napsin A / TTF-1</td><td><b>Positive</b></td><td>Negative</td></tr> </tbody></table> Type I cells are more numerous but are not the cells that stain here, and they cannot regenerate the lining by themselves."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(B) Gas exchange across a thin surface is the job of type I pneumocytes, the flat cells that are unstained in this section.\n(C) Club cell secretory protein and detoxification belong to club cells of terminal bronchioles, which lie in airways rather than alveolar corners.\n(D) Mucus secretion is the job of goblet cells in larger airways, the origin of mucinous rather than napsin A-positive tumors.\n(E) Serotonin and neuropeptide release is the job of pulmonary neuroendocrine cells, the counterparts of carcinoid and small cell carcinoma."
+   },
+   {
+    "k": "함정",
+    "v": "Choosing gas exchange because it is the best-known alveolar function — that belongs to the unstained type I cells."
+   },
+   {
+    "k": "학습목표",
+    "v": "Recognize napsin A staining of cuboidal cells at alveolar corners (type II pneumocytes) in normal lung and link napsin A/TTF-1-positive lung adenocarcinoma to its normal counterpart, the surfactant-secreting progenitor cell"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 83: Neoplasms of the Lung · Uhlén M, Fagerberg L, Hallström BM, et al. Tissue-based map of the human proteome. Science. 2015;347(6220):1260419 ## 출처 Human Protein Atlas, NAPSA / Lung (CC BY 4.0), https://images.proteinatlas.org/9591/27119_A_3_4.jpg · Creative Commons Attribution 4.0 International · https://www.proteinatlas.org/about/licence"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261209T201953Z_일일영상_2026-12-10_6units_6q_315303a7",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "기전",
+   "decision": "폐포 모서리의 입방 세포만 napsin A 에 염색되면 2형 폐포세포이고, 그 기능은 표면활성제 분비와 폐포 상피 재생이다",
+   "rival": [
+    "B"
+   ],
+   "discriminator": "염색된 세포는 폐포 모서리의 통통한 입방 세포이고 폐포를 덮는 얇은 1형 세포는 음성이다",
+   "steps": 2,
+   "chain": [
+    "영상: 폐포 모서리 입방 세포의 세포질이 갈색, 얇은 1형 세포·혈관 벽 음성 → 2형 폐포세포",
+    "napsin A·TTF-1 양성 선암은 2형 폐포세포 계열 → 그 세포의 기능은 표면활성제 분비와 재생"
+   ],
+   "key": [
+    {
+     "item": "영상: 폐포 모서리 입방 세포의 세포질만 갈색, 얇은 폐포 내면 세포 음성",
+     "why": "2형 폐포세포의 분포",
+     "also": []
+    },
+    {
+     "item": "positive for TTF-1 and napsin A",
+     "why": "폐 선암 — 2형 폐포세포 계열 표지",
+     "also": []
+    },
+    {
+     "item": "gland-forming malignant tumor",
+     "why": "선암",
+     "also": []
+    }
+   ],
+   "ruleOut": [],
+   "management": [],
+   "background": [
+    {
+     "item": "quit smoking 10 years ago",
+     "why": "폐암 위험 — 세포 기능을 고르는 데 결정적이지 않다",
+     "also": []
+    }
+   ],
+   "summary": "napsin A 는 폐포 모서리의 입방 세포(2형 폐포세포)에 염색된다. TTF-1·napsin A 양성 폐 선암은 이 계열이고, 2형 세포는 표면활성제를 분비하고 1형 세포를 재생한다.",
+   "switch": {
+    "choice": "E",
+    "condition": "종양이 synaptophysin·chromogranin 양성의 작은 세포로 이루어졌다면 그 대응 세포는 폐 신경내분비세포"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0956.jpg",
+   "caption": "Immunohistochemistry of a tissue microarray core (DAB brown, hematoxylin counterstain) — resized only, no crop or color correction (Human Protein Atlas, CC BY 4.0)",
+   "alt": "HISTOLOGY_IHC 영상"
+  },
+  "attribution": {
+   "dataset": "Human Protein Atlas (tissue IHC)",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://www.proteinatlas.org/about/licence",
+   "url": "https://www.proteinatlas.org/ENSG00000131400-NAPSA/tissue/Lung",
+   "asset_id": "HPA-NAPSA_27119_A_3_4",
+   "text": "Human Protein Atlas, NAPSA / Lung (CC BY 4.0), https://images.proteinatlas.org/9591/27119_A_3_4.jpg"
+  },
+  "run_id": "20261209T201953Z_일일영상_2026-12-10_6units_6q_315303a7",
+  "qid": "Q0003"
+ },
+ {
+  "id": "imaging-2026-0955",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "순환기",
+  "kmleTopic": "",
+  "track": "weak",
+  "weakPoint": "wp.imjp26b.119",
+  "subject_file": "순환기",
+  "setSubject": "통합(USMLE 과목 배분 — 하루 세트의 영상 반쪽 6칸)",
+  "subtopic": "Cardiology — palpitations in an older man",
+  "type": "Cardiology — palpitations in an older man",
+  "modality": "ECG",
+  "step": "Step 2",
+  "difficulty": 4,
+  "difficultyLabel": "상",
+  "created": "2026-12-10",
+  "vignette": "An 84-year-old man comes to the emergency department because of palpitations and mild exertional dyspnea for 2 days. He has hypertension treated with amlodipine. He has no history of stroke, diabetes mellitus, or heart failure. Pulse is 146/min and regular, and blood pressure is 138/84 mm Hg. The lungs are clear, and there is no murmur. An ECG is shown. After intravenous metoprolol, the pulse decreases to 86/min, but the rhythm persists. Echocardiography shows a left ventricular ejection fraction of 55% with no mitral stenosis. Serum creatinine is 1.0 mg/dL, and TSH is normal. He weighs 74 kg.",
+  "question": "In addition to rate control, which of the following is the most appropriate long-term therapy to prevent stroke?",
+  "options": [
+   "Apixaban",
+   "Aspirin",
+   "Aspirin and clopidogrel",
+   "No antithrombotic therapy",
+   "Enoxaparin for 4 weeks"
+  ],
+  "answer": 1,
+  "explanationText": "- 정답 핵심: The ECG shows a <b>regular narrow-QRS tachycardia at about 145/min</b> with <b>sawtooth atrial waves between the QRS complexes in II, III, aVF and V1, two for every QRS</b> — <b>atrial flutter with 2:1 conduction</b> (atrial rate about 290/min). Atrial flutter carries a thromboembolic risk comparable to atrial fibrillation and is managed with the same <b>CHA2DS2-VASc</b> score. This man scores 3 (age ≥ 75 years = 2, hypertension = 1), so <b>long-term oral anticoagulation</b> is indicated, and with no moderate-to-severe mitral stenosis or mechanical valve a <b>direct oral anticoagulant such as apixaban</b> is preferred over warfarin.\n- 원리: <b>Why a regular rate of 150 should make you think of flutter</b>: The typical flutter circuit runs around the tricuspid annulus at about 300 beats/min. The AV node cannot pass every impulse, so it usually conducts every second one — giving a fixed ventricular rate near 150/min. The flutter waves are partly hidden in the QRS and T waves, so look in the inferior leads and V1, where they form a continuous sawtooth with no isoelectric baseline.<br> <b>Why flutter clots like fibrillation</b>: Although the atria contract in an organized loop, left atrial appendage emptying is poor, and many patients alternate between flutter and fibrillation. Guidelines therefore apply the AF risk score to flutter without modification.<br> <b>Why a DOAC</b>: In nonvalvular AF/flutter, apixaban and other DOACs prevent stroke at least as well as warfarin with less intracranial bleeding and no INR monitoring. Warfarin stays first-line only for moderate-to-severe mitral stenosis or mechanical valves. Aspirin does not adequately prevent cardioembolic stroke.\n- 비교: <table><thead><tr><th style=\"width:26%\">Feature</th><th style=\"width:37%\">Apixaban (answer)</th><th>Aspirin (closest wrong option)</th></tr></thead><tbody> <tr><td>Mechanism</td><td><b>Factor Xa inhibition</b> — prevents fibrin-rich atrial thrombus</td><td>Platelet COX-1 inhibition — weak against stasis thrombus</td></tr> <tr><td>Stroke prevention in AF/flutter</td><td><b>About 2/3 relative reduction</b> (like warfarin)</td><td>Small or no benefit; not recommended for stroke prevention</td></tr> <tr><td>Major bleeding</td><td>Similar to aspirin in older adults (AVERROES)</td><td>Not meaningfully safer</td></tr> <tr><td>When chosen</td><td>CHA2DS2-VASc ≥ 2 (men), no mitral stenosis/mechanical valve</td><td>Coronary or peripheral artery disease, not AF</td></tr> </tbody></table> Advanced age raises both stroke and bleeding risk, but the stroke benefit of anticoagulation grows faster — age alone is not a reason to choose aspirin.\n- 오답 이유:\n  - (B) Aspirin would be chosen for coronary disease without atrial arrhythmia; in flutter with a score of 3 it fails to prevent cardioembolic stroke.\n  - (C) Dual antiplatelet therapy fits a recent coronary stent without AF; for stroke prevention it is inferior to anticoagulation and bleeds as much.\n  - (D) No antithrombotic therapy fits a man with CHA2DS2-VASc 0 (for example, a 50-year-old without risk factors), not this 84-year-old.\n  - (E) Four weeks of enoxaparin covers only the period around cardioversion; this patient's ongoing risk needs indefinite oral anticoagulation.\n- 함정: Treating flutter as lower-risk than fibrillation, or choosing aspirin because the patient is old — the CHA2DS2-VASc rules apply and DOACs are preferred.\n- 학습목표: Recognize atrial flutter with 2:1 conduction (regular narrow-complex tachycardia near 150/min with sawtooth flutter waves) and give long-term anticoagulation with a direct oral anticoagulant according to CHA2DS2-VASc\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 257: Common Atrial Flutter and Macroreentrant and Multifocal Atrial Tachycardias · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 258: Atrial Fibrillation · Joglar JA, Chung MK, Armbruster AL, et al. 2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation. Circulation. 2024;149(1):e1-e156 · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154\n\n## 출처\n- PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 5252 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "The ECG shows a <b>regular narrow-QRS tachycardia at about 145/min</b> with <b>sawtooth atrial waves between the QRS complexes in II, III, aVF and V1, two for every QRS</b> — <b>atrial flutter with 2:1 conduction</b> (atrial rate about 290/min). Atrial flutter carries a thromboembolic risk comparable to atrial fibrillation and is managed with the same <b>CHA2DS2-VASc</b> score. This man scores 3 (age ≥ 75 years = 2, hypertension = 1), so <b>long-term oral anticoagulation</b> is indicated, and with no moderate-to-severe mitral stenosis or mechanical valve a <b>direct oral anticoagulant such as apixaban</b> is preferred over warfarin."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Why a regular rate of 150 should make you think of flutter</b>: The typical flutter circuit runs around the tricuspid annulus at about 300 beats/min. The AV node cannot pass every impulse, so it usually conducts every second one — giving a fixed ventricular rate near 150/min. The flutter waves are partly hidden in the QRS and T waves, so look in the inferior leads and V1, where they form a continuous sawtooth with no isoelectric baseline.<br> <b>Why flutter clots like fibrillation</b>: Although the atria contract in an organized loop, left atrial appendage emptying is poor, and many patients alternate between flutter and fibrillation. Guidelines therefore apply the AF risk score to flutter without modification.<br> <b>Why a DOAC</b>: In nonvalvular AF/flutter, apixaban and other DOACs prevent stroke at least as well as warfarin with less intracranial bleeding and no INR monitoring. Warfarin stays first-line only for moderate-to-severe mitral stenosis or mechanical valves. Aspirin does not adequately prevent cardioembolic stroke."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:26%\">Feature</th><th style=\"width:37%\">Apixaban (answer)</th><th>Aspirin (closest wrong option)</th></tr></thead><tbody> <tr><td>Mechanism</td><td><b>Factor Xa inhibition</b> — prevents fibrin-rich atrial thrombus</td><td>Platelet COX-1 inhibition — weak against stasis thrombus</td></tr> <tr><td>Stroke prevention in AF/flutter</td><td><b>About 2/3 relative reduction</b> (like warfarin)</td><td>Small or no benefit; not recommended for stroke prevention</td></tr> <tr><td>Major bleeding</td><td>Similar to aspirin in older adults (AVERROES)</td><td>Not meaningfully safer</td></tr> <tr><td>When chosen</td><td>CHA2DS2-VASc ≥ 2 (men), no mitral stenosis/mechanical valve</td><td>Coronary or peripheral artery disease, not AF</td></tr> </tbody></table> Advanced age raises both stroke and bleeding risk, but the stroke benefit of anticoagulation grows faster — age alone is not a reason to choose aspirin."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(B) Aspirin would be chosen for coronary disease without atrial arrhythmia; in flutter with a score of 3 it fails to prevent cardioembolic stroke.\n(C) Dual antiplatelet therapy fits a recent coronary stent without AF; for stroke prevention it is inferior to anticoagulation and bleeds as much.\n(D) No antithrombotic therapy fits a man with CHA2DS2-VASc 0 (for example, a 50-year-old without risk factors), not this 84-year-old.\n(E) Four weeks of enoxaparin covers only the period around cardioversion; this patient's ongoing risk needs indefinite oral anticoagulation."
+   },
+   {
+    "k": "함정",
+    "v": "Treating flutter as lower-risk than fibrillation, or choosing aspirin because the patient is old — the CHA2DS2-VASc rules apply and DOACs are preferred."
+   },
+   {
+    "k": "학습목표",
+    "v": "Recognize atrial flutter with 2:1 conduction (regular narrow-complex tachycardia near 150/min with sawtooth flutter waves) and give long-term anticoagulation with a direct oral anticoagulant according to CHA2DS2-VASc"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 257: Common Atrial Flutter and Macroreentrant and Multifocal Atrial Tachycardias · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 258: Atrial Fibrillation · Joglar JA, Chung MK, Armbruster AL, et al. 2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation. Circulation. 2024;149(1):e1-e156 · Wagner P, Strodthoff N, Bousseljot RD, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154 ## 출처 PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 5252 · Creative Commons Attribution 4.0 International · https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261209T201953Z_일일영상_2026-12-10_6units_6q_315303a7",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "치료",
+   "decision": "2:1 전도 심방조동은 심방세동과 같은 CHA2DS2-VASc 로 항응고를 정한다 — 84세 고혈압 남성은 3점이고 승모판 협착이 없어 DOAC(아픽사반)",
+   "rival": [
+    "B"
+   ],
+   "discriminator": "CHA2DS2-VASc 3점(나이 ≥ 75 = 2, 고혈압 = 1) — 아스피린은 심장색전성 뇌졸중을 충분히 막지 못해 권고되지 않는다",
+   "steps": 3,
+   "chain": [
+    "영상: 규칙적인 좁은 QRS 빈맥 약 145회/분, II·III·aVF·V1 의 톱니 모양 조동파가 QRS 마다 두 번 → 2:1 전도 심방조동",
+    "심방조동은 심방세동과 같은 혈전 위험 → CHA2DS2-VASc 3점(나이 2 + 고혈압 1) → 장기 항응고",
+    "승모판 협착·기계 판막 없음 → 와파린보다 DOAC(아픽사반)"
+   ],
+   "key": [
+    {
+     "item": "영상: 규칙적인 좁은 QRS 빈맥 약 145회/분, 하벽 유도·V1 의 톱니 모양 조동파(2:1)",
+     "why": "심방조동 진단",
+     "also": []
+    },
+    {
+     "item": "84-year-old man",
+     "why": "나이 ≥ 75 — CHA2DS2-VASc 2점",
+     "also": []
+    },
+    {
+     "item": "He has hypertension treated with amlodipine",
+     "why": "고혈압 — 1점",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "TSH is normal",
+     "why": "갑상샘기능항진증 유발 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [
+    {
+     "item": "no mitral stenosis",
+     "why": "DOAC 를 쓸 수 있는 조건",
+     "also": []
+    },
+    {
+     "item": "Serum creatinine is 1.0 mg/dL",
+     "why": "아픽사반 감량 기준(크레아티닌 ≥ 1.5)에 해당하지 않는다",
+     "also": []
+    }
+   ],
+   "background": [
+    {
+     "item": "He has no history of stroke, diabetes mellitus, or heart failure",
+     "why": "점수에 더해지지 않는 항목 — 그래도 3점",
+     "also": []
+    }
+   ],
+   "summary": "규칙적인 145회/분 좁은 QRS 빈맥과 톱니 모양 조동파는 2:1 심방조동이다. CHA2DS2-VASc 3점이고 승모판 협착이 없어 아픽사반으로 장기 항응고한다.",
+   "switch": {
+    "choice": "D",
+    "condition": "50세 남성으로 고혈압·당뇨·심부전·혈관질환이 없어 CHA2DS2-VASc 0점이었다면 항혈전제 없이 경과 관찰"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0955.png",
+   "caption": "12-lead ECG, 25 mm/s, 10 mm/mV, 3×4 + lead II rhythm strip (PTB-XL, PhysioNet, CC BY 4.0; raw signal, no filtering)",
+   "alt": "ECG 영상"
+  },
+  "attribution": {
+   "dataset": "PTB-XL, a large publicly available electrocardiography dataset",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://physionet.org/content/ptb-xl/1.0.3/LICENSE.txt",
+   "url": "https://physionet.org/content/ptb-xl/1.0.3/records500/05000/#files-panel",
+   "asset_id": "PTBXL-05252",
+   "text": "PTB-XL ECG dataset v1.0.3 (PhysioNet, CC BY 4.0) · record 5252"
+  },
+  "run_id": "20261209T201953Z_일일영상_2026-12-10_6units_6q_315303a7",
+  "qid": "Q0002"
+ },
+ {
+  "id": "imaging-2026-0954",
+  "exam": "imaging",
+  "style": "usmle_style",
+  "styleLabel": "USMLE형",
+  "subject": "호흡기",
+  "kmleTopic": "",
+  "track": "base",
+  "weakPoint": "",
+  "subject_file": "호흡기",
+  "setSubject": "통합(USMLE 과목 배분 — 하루 세트의 영상 반쪽 6칸)",
+  "subtopic": "Pulmonology — feverish preschooler with fast breathing",
+  "type": "Pulmonology — feverish preschooler with fast breathing",
+  "modality": "DX",
+  "step": "Step 2",
+  "difficulty": 3,
+  "difficultyLabel": "중",
+  "created": "2026-12-10",
+  "vignette": "A 3-year-old boy is admitted to the hospital because of fever, cough, and fast breathing for 3 days. Peripheral intravenous access could not be obtained, so a central venous catheter was placed. The patient has received all routine vaccinations. His temperature is 39.2°C (102.6°F), pulse is 140/min, respirations are 44/min, and oxygen saturation is 93% on room air. He has mild subcostal retractions. Crackles are heard over the left lower posterior chest; there is no wheezing. Leukocyte count is 18,200/mm3. A chest x-ray is shown.",
+  "question": "Further examination over the left lower posterior chest is most likely to show which of the following?",
+  "options": [
+   "Dullness to percussion, decreased tactile fremitus, and absent breath sounds",
+   "Hyperresonance, decreased tactile fremitus, and absent breath sounds",
+   "Resonant percussion, normal fremitus, and diffuse expiratory wheezes",
+   "Dullness with tracheal deviation toward the left and absent breath sounds",
+   "Dullness to percussion, increased tactile fremitus, and bronchial breath sounds"
+  ],
+  "answer": 5,
+  "explanationText": "- 정답 핵심: The radiograph shows a <b>homogeneous air-space opacity in the left lower zone</b> that hides the lower left heart border and the medial left hemidiaphragm, with <b>no volume loss, no mediastinal shift and no meniscus</b>; the right lung is relatively clear. In a febrile child with crackles and leukocytosis this is <b>lobar consolidation (pneumonia)</b>. Consolidated lung is airless but still connected to patent bronchi, so it is <b>dull to percussion</b>, transmits voice vibrations better (<b>increased tactile fremitus</b>, egophony) and conducts the tracheal sound unfiltered (<b>bronchial breath sounds</b>).\n- 원리: <b>Why fremitus goes up in consolidation and down in effusion</b>: Tactile fremitus is the vibration of the voice carried from the larynx down the airways to the chest wall. Air-filled alveoli filter low-frequency sound, so normal lung dampens it. When alveoli fill with exudate but the bronchus stays open, the solid lung transmits vibration better — fremitus and vocal resonance increase and the high-pitched tracheal (bronchial) sound reaches the chest wall.<br> <b>Fluid or air between lung and wall does the opposite</b>: Pleural fluid or a pneumothorax separates the lung from the chest wall and reflects sound, so fremitus and breath sounds fall. Fluid is dull, air is hyperresonant.<br> <b>Reading the film</b>: An opacity that erases a border (silhouette sign) lies in contact with it — lower heart border and medial diaphragm point to the lingula and left lower lobe. A meniscus would suggest effusion; shift toward the lesion would suggest collapse.\n- 비교: <table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Consolidation (answer)</th><th>Pleural effusion (closest wrong option)</th></tr></thead><tbody> <tr><td>X-ray</td><td><b>Air-space opacity, air bronchograms, no meniscus</b></td><td>Dependent opacity with a curved meniscus, blunted angle</td></tr> <tr><td>Percussion</td><td>Dull</td><td>Stony dull</td></tr> <tr><td>Tactile fremitus</td><td><b>Increased</b> — solid lung carries vibration</td><td><b>Decreased</b> — fluid reflects vibration</td></tr> <tr><td>Breath sounds</td><td>Bronchial, egophony</td><td>Decreased or absent</td></tr> </tbody></table> Both are dull; fremitus and the type of breath sound decide between them.\n- 오답 이유:\n  - (A) Dullness with decreased fremitus and absent sounds describes a pleural effusion, which would show a meniscus on the film.\n  - (B) Hyperresonance with absent sounds describes a pneumothorax, which would show a dark space without lung markings, not an opacity.\n  - (C) Resonance with diffuse wheezes fits bronchiolitis or asthma, which give hyperinflation and patchy atelectasis rather than a dense lobe.\n  - (D) Tracheal shift toward the lesion means lobar collapse with volume loss, which this film lacks because the mediastinum is midline.\n- 함정: Choosing the effusion pattern because both are dull — in consolidation the open bronchus makes fremitus increase, not decrease.\n- 제작 가정: 원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). Kermany 소아 흉부 X선은 1~5세 코호트이고 영상별 나이·성별이 공개되지 않는다 — 세균성 폐렴이 흔한 코호트 안의 3세 남아를 가정했다. 답은 X선의 폐경화(부피 감소·메니스커스 없음)로 가린다 (가정한 정보: 3-year-old boy)\n- 학습목표: Recognize lobar consolidation on a pediatric chest radiograph (air-space opacity without volume loss or meniscus) and predict the matching physical findings: dullness, increased tactile fremitus, bronchial breath sounds\n- 근거·출처: Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 131: Pneumonia · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 295: Approach to the Patient with Disease of the Respiratory System · Kermany DS, Goldbaum M, Cai W, et al. Identifying medical diagnoses and treatable diseases by image-based deep learning. Cell. 2018;172(5):1122-1131.e9\n\n## 출처\n- Kermany et al., Mendeley Data v2 (CC BY 4.0) — 축소 · JPEG 재저장 · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/",
+  "explanationItems": [
+   {
+    "k": "정답 핵심",
+    "v": "The radiograph shows a <b>homogeneous air-space opacity in the left lower zone</b> that hides the lower left heart border and the medial left hemidiaphragm, with <b>no volume loss, no mediastinal shift and no meniscus</b>; the right lung is relatively clear. In a febrile child with crackles and leukocytosis this is <b>lobar consolidation (pneumonia)</b>. Consolidated lung is airless but still connected to patent bronchi, so it is <b>dull to percussion</b>, transmits voice vibrations better (<b>increased tactile fremitus</b>, egophony) and conducts the tracheal sound unfiltered (<b>bronchial breath sounds</b>)."
+   },
+   {
+    "k": "원리",
+    "v": "<b>Why fremitus goes up in consolidation and down in effusion</b>: Tactile fremitus is the vibration of the voice carried from the larynx down the airways to the chest wall. Air-filled alveoli filter low-frequency sound, so normal lung dampens it. When alveoli fill with exudate but the bronchus stays open, the solid lung transmits vibration better — fremitus and vocal resonance increase and the high-pitched tracheal (bronchial) sound reaches the chest wall.<br> <b>Fluid or air between lung and wall does the opposite</b>: Pleural fluid or a pneumothorax separates the lung from the chest wall and reflects sound, so fremitus and breath sounds fall. Fluid is dull, air is hyperresonant.<br> <b>Reading the film</b>: An opacity that erases a border (silhouette sign) lies in contact with it — lower heart border and medial diaphragm point to the lingula and left lower lobe. A meniscus would suggest effusion; shift toward the lesion would suggest collapse."
+   },
+   {
+    "k": "비교",
+    "v": "<table><thead><tr><th style=\"width:24%\">Feature</th><th style=\"width:38%\">Consolidation (answer)</th><th>Pleural effusion (closest wrong option)</th></tr></thead><tbody> <tr><td>X-ray</td><td><b>Air-space opacity, air bronchograms, no meniscus</b></td><td>Dependent opacity with a curved meniscus, blunted angle</td></tr> <tr><td>Percussion</td><td>Dull</td><td>Stony dull</td></tr> <tr><td>Tactile fremitus</td><td><b>Increased</b> — solid lung carries vibration</td><td><b>Decreased</b> — fluid reflects vibration</td></tr> <tr><td>Breath sounds</td><td>Bronchial, egophony</td><td>Decreased or absent</td></tr> </tbody></table> Both are dull; fremitus and the type of breath sound decide between them."
+   },
+   {
+    "k": "오답 이유",
+    "v": "(A) Dullness with decreased fremitus and absent sounds describes a pleural effusion, which would show a meniscus on the film.\n(B) Hyperresonance with absent sounds describes a pneumothorax, which would show a dark space without lung markings, not an opacity.\n(C) Resonance with diffuse wheezes fits bronchiolitis or asthma, which give hyperinflation and patchy atelectasis rather than a dense lobe.\n(D) Tracheal shift toward the lesion means lobar collapse with volume loss, which this film lacks because the mediastinum is midline."
+   },
+   {
+    "k": "함정",
+    "v": "Choosing the effusion pattern because both are dull — in consolidation the open bronchus makes fremitus increase, not decrease."
+   },
+   {
+    "k": "제작 가정",
+    "v": "원 자료에 나이·성별이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 임의로 넣었다(영상 소견은 원 자료 그대로). Kermany 소아 흉부 X선은 1~5세 코호트이고 영상별 나이·성별이 공개되지 않는다 — 세균성 폐렴이 흔한 코호트 안의 3세 남아를 가정했다. 답은 X선의 폐경화(부피 감소·메니스커스 없음)로 가린다 (가정한 정보: 3-year-old boy)"
+   },
+   {
+    "k": "학습목표",
+    "v": "Recognize lobar consolidation on a pediatric chest radiograph (air-space opacity without volume loss or meniscus) and predict the matching physical findings: dullness, increased tactile fremitus, bronchial breath sounds"
+   },
+   {
+    "k": "근거·출처",
+    "v": "Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 131: Pneumonia · Loscalzo J, Fauci AS, Kasper DL, et al., eds. Harrison's Principles of Internal Medicine, 22nd ed. McGraw Hill; 2025. Chapter 295: Approach to the Patient with Disease of the Respiratory System · Kermany DS, Goldbaum M, Cai W, et al. Identifying medical diagnoses and treatable diseases by image-based deep learning. Cell. 2018;172(5):1122-1131.e9 ## 출처 Kermany et al., Mendeley Data v2 (CC BY 4.0) — 축소 · JPEG 재저장 · Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261209T201953Z_일일영상_2026-12-10_6units_6q_315303a7",
+  "vitals": [],
+  "labs": [],
+  "appendix": null,
+  "design": {
+   "target": "진단",
+   "decision": "왼쪽 아래 폐야의 균질한 공기공간 음영이 부피 감소·메니스커스 없이 있으면 폐경화이고, 경화 부위는 탁음·촉각진탕 증가·기관지 호흡음을 낸다",
+   "rival": [
+    "A"
+   ],
+   "discriminator": "메니스커스가 없고 공기기관지 음영이 있는 경화 — 흉수라면 메니스커스가 있고 촉각진탕이 줄어든다",
+   "steps": 2,
+   "chain": [
+    "영상: 왼쪽 아래 폐야의 균질한 음영이 심장 왼쪽 아래 경계와 횡격막 안쪽을 가림, 부피 감소·메니스커스 없음 → 폐경화",
+    "경화된 폐는 기관지가 열려 있어 진동을 잘 전달 → 탁음 · 촉각진탕 증가 · 기관지 호흡음"
+   ],
+   "key": [
+    {
+     "item": "영상: 왼쪽 아래 폐야의 균질한 공기공간 음영, 부피 감소·메니스커스 없음",
+     "why": "경화와 흉수·무기폐를 가른다",
+     "also": []
+    },
+    {
+     "item": "Crackles are heard over the left lower posterior chest",
+     "why": "병변 위치와 폐포 안 삼출물",
+     "also": []
+    }
+   ],
+   "ruleOut": [
+    {
+     "item": "there is no wheezing",
+     "why": "세기관지염·천식 가능성을 낮춘다",
+     "also": []
+    }
+   ],
+   "management": [],
+   "background": [
+    {
+     "item": "Leukocyte count is 18,200/mm3",
+     "why": "세균성 감염을 시사하나 신체 소견 선택에는 결정적이지 않다",
+     "also": []
+    },
+    {
+     "item": "a central venous catheter was placed",
+     "why": "사진 속 관의 이유 — 판독과 무관",
+     "also": []
+    }
+   ],
+   "summary": "왼쪽 아래 폐야의 균질한 음영에 부피 감소와 메니스커스가 없어 폐경화다. 경화 부위는 탁음, 촉각진탕 증가, 기관지 호흡음을 낸다.",
+   "switch": {
+    "choice": "A",
+    "condition": "X선에서 메니스커스를 이루는 아래쪽 음영과 늑골횡격막각 둔화가 보였다면 흉수 — 촉각진탕 감소·호흡음 소실"
+   }
+  },
+  "reviewStatus": "unreviewed",
+  "figureImg": {
+   "src": "assets/imaging/imaging-2026-0954.jpg",
+   "caption": "Pediatric frontal chest radiograph; the R marker and the catheter are original — resized only (Mendeley Data, CC BY 4.0 — no crop or adjustment) ※ The source dataset does not disclose age, sex, or history — the age, sex, and clinical scenario in the stem were assigned for this item; the image findings are unchanged",
+   "alt": "DX 영상"
+  },
+  "attribution": {
+   "dataset": "Pediatric chest X-ray — Kermany et al., Cell 2018 (Mendeley rscbjbr9sj v2)",
+   "license": "Creative Commons Attribution 4.0 International",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://data.mendeley.com/public-files/datasets/rscbjbr9sj/files/f12eaf6d-6023-432f-acc9-80c9d7393433/file_downloaded",
+   "asset_id": "KCXR-bacterial_train_person1248_bacteria_3204",
+   "text": "Kermany et al., Mendeley Data v2 (CC BY 4.0) — 축소 · JPEG 재저장"
+  },
+  "run_id": "20261209T201953Z_일일영상_2026-12-10_6units_6q_315303a7",
+  "qid": "Q0001"
+ },
+ {
   "id": "imaging-2026-0953",
   "exam": "imaging",
   "style": "usmle_style",

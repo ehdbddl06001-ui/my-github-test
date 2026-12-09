@@ -5,15 +5,15 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4789,
+  "total": 4798,
   "byType": {
    "usmle": 330,
    "ailab": 66,
    "paper": 1038,
    "kmle": 2096,
+   "imaging": 961,
    "genomics": 22,
    "concept": 282,
-   "imaging": 952,
    "basic": 3
   },
   "byTopic": {
@@ -22,7 +22,7 @@ window.MEDKOS_INDEX = {
    "Infectious Disease": 265,
    "Pediatrics": 257,
    "Obstetrics & Gynecology": 187,
-   "순환기": 173,
+   "순환기": 177,
    "Psychiatry": 163,
    "Pathology": 161,
    "Neurology": 160,
@@ -37,10 +37,10 @@ window.MEDKOS_INDEX = {
    "Dermatology": 134,
    "Ophthalmology": 133,
    "Hematology": 131,
-   "산부인과": 110,
+   "산부인과": 111,
    "Laboratory Medicine": 109,
-   "호흡기": 61,
-   "소화기": 56,
+   "호흡기": 62,
+   "소화기": 57,
    "소아과": 49,
    "AI 기초": 48,
    "Physiology": 46,
@@ -51,8 +51,8 @@ window.MEDKOS_INDEX = {
    "신장·비뇨기": 41,
    "응급·중환자": 41,
    "외과": 37,
+   "병리·조직학": 36,
    "피부과": 36,
-   "병리·조직학": 35,
    "Pharmacology": 34,
    "Microbiology": 29,
    "Biochemistry": 28,
@@ -65,7 +65,7 @@ window.MEDKOS_INDEX = {
    "안과": 20,
    "정신과": 20,
    "이비인후과": 18,
-   "영상의학": 13,
+   "영상의학": 14,
    "Preventive Medicine": 11,
    "Emergency Medicine": 10,
    "Medical Law": 9,
@@ -89,7 +89,7 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3360,
+   "high": 3369,
    "medium": 1425,
    "low": 4
   },
@@ -698,6 +698,177 @@ window.MEDKOS_INDEX = {
    "path": "content/kmle/2026/kmle-2026-2118.md",
    "snippet": "72세 남자가 2주 전부터 일어설 때 어질어질하고 오늘 아침 세수를 하다 잠깐 쓰러졌다가 1분 안에 깨어나 왔다. 쓰러지기 전 가슴 두근거림이나 흉통은 없었고, 깨어난 뒤 혼동이나 혀 깨묾·요실금은 없었다. 고혈압·당뇨병은 없고 복용하는 약은 없다. 최근 고열이나 진드기에 물린 적은 없다. 의식은 명료하고 목정맥에서 때때로 크게 솟는 파동이 보이며, 첫째 심음의 세기가 박동마다 달라진다. 심잡음은 없고 폐는 깨끗하며 신경학적 ",
    "text": "Cardiology Two Weeks of Lightheadedness and a Brief Faint This Morning with a Slow Pulse in a Man in His Early Seventies Taking No Medicines bradyarrhythmia ecg syncope KMLE 2026 / Claude 72세 남자가 2주 전부터 일어설 때 어질어질하고 오늘 아침 세수를 하다 잠깐 쓰러졌다가 1분 안에 깨어나 왔다. 쓰러지기 전 가슴 두근거림이나 흉통은 없었고, 깨어난 뒤 혼동이나 혀 깨묾·요실금은 없었다. 고혈압·당뇨병은 없고 복용하는 약은 없다. 최근 고열이나 진드기에 물린 적은 없다. 의식은 명료하고 목정맥에서 때때로 크게 솟는 파동이 보이며, 첫째 심음의 세기가 박동마다 달라진다. 심잡음은 없고 폐는 깨끗하며 신경학적 결손은 없다. 응급실에서 찍은 리듬 심전도는 그림과 같다. 가장 가능성이 높은 진단은? A. 동기능부전증후군 B. 1도 방실차단 C. 모비츠 1형 방실차단 D. 3도 방실차단 E. 모비츠 2형 방실차단 P파는 규칙적으로 더 빠르게, QRS는 규칙적으로 느리게 뛰며 PR 간격이 일정한 관계 없이 달라진다 — 방실해리를 동반한 3도(완전) 방실차단이다. 목정맥의 큰 파동(대포 a파)과 박동마다 다른 첫째 심음이 같은 해리를 진찰로 보여 준다."
+  },
+  {
+   "id": "imaging-2026-0962",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "ECG reading — old chest pain episode in a young woman with diabetes",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261209T202137Z_일일심전도_2026-12-10_3units_3q_e8362337",
+   "confidence": "high",
+   "date": "2026-12-09",
+   "path": "content/imaging/2026/imaging-2026-0962.md",
+   "snippet": "A 42 year old woman comes to the physician for a routine visit. Three months ago she had 2 hours of severe chest pressure with sweating that she attributed to indigestion and did not seek care. She now has no chest pain but becomes short of",
+   "text": "순환기 ECG reading — old chest pain episode in a young woman with diabetes opendata usmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261209T202137Z_일일심전도_2026-12-10_3units_3q_e8362337 A 42 year old woman comes to the physician for a routine visit. Three months ago she had 2 hours of severe chest pressure with sweating that she attributed to indigestion and did not seek care. She now has no chest pain but becomes short of breath climbing 2 flights of stairs. She has type 2 diabetes mellitus and smokes 1 pack of cigarettes daily. Pulse is 72/min, and blood pressure is 136/84 mm Hg. The lungs are clear. Serum troponin I is within the reference range. An ECG is shown. Occlusion of which of the following arteries most likely caused these findings? A. Posterior descending artery B. Acute marginal artery C. Left anterior descending artery D. Left circumflex artery E. Right coronary artery"
+  },
+  {
+   "id": "imaging-2026-0961",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 처치 — 무릎 인공관절 수술 전 심전도",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261209T202137Z_일일심전도_2026-12-10_3units_3q_e8362337",
+   "confidence": "high",
+   "date": "2026-12-09",
+   "path": "content/imaging/2026/imaging-2026-0961.md",
+   "snippet": "66세 여자가 무릎 골관절염으로 인공관절치환술을 앞두고 수술 전 검사를 받았다. 흉통, 호흡곤란, 실신, 두근거림은 없고 계단 두 층을 쉬지 않고 오른다. 고혈압으로 로사르탄을 복용한다. 혈압 128/76 mmHg, 맥박 74회/분, 산소포화도 98% 이다. 심잡음은 없고 목정맥 확장·다리 부종도 없다. 혈청 칼륨 4.1 mEq/L, 크레아티닌 0.8 mg/dL 이다. 흉부 X선은 정상이다. 12유도 심전도는 그림과 같다. 가",
+   "text": "순환기 심전도 처치 — 무릎 인공관절 수술 전 심전도 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261209T202137Z_일일심전도_2026-12-10_3units_3q_e8362337 66세 여자가 무릎 골관절염으로 인공관절치환술을 앞두고 수술 전 검사를 받았다. 흉통, 호흡곤란, 실신, 두근거림은 없고 계단 두 층을 쉬지 않고 오른다. 고혈압으로 로사르탄을 복용한다. 혈압 128/76 mmHg, 맥박 74회/분, 산소포화도 98% 이다. 심잡음은 없고 목정맥 확장·다리 부종도 없다. 혈청 칼륨 4.1 mEq/L, 크레아티닌 0.8 mg/dL 이다. 흉부 X선은 정상이다. 12유도 심전도는 그림과 같다. 가장 적절한 처치는? A. 수술 전 메토프롤롤 시작 B. 추가 심장 검사 없이 예정대로 수술 C. 수술 전 임시 심박조율기 삽입 D. 수술 전 관상동맥조영술 E. 수술 연기 후 전기생리검사"
+  },
+  {
+   "id": "imaging-2026-0960",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 판독 — 건강검진에서 심전도 이상을 들은 노인",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261209T202137Z_일일심전도_2026-12-10_3units_3q_e8362337",
+   "confidence": "high",
+   "date": "2026-12-09",
+   "path": "content/imaging/2026/imaging-2026-0960.md",
+   "snippet": "75세 남자가 건강검진에서 심전도 이상이 있다는 말을 듣고 왔다. 어지러움, 실신, 두근거림, 흉통은 없고 매일 30분씩 걷는다. 고혈압으로 암로디핀을 복용하며 베타차단제·디곡신은 복용하지 않는다. 혈압 132/78 mmHg, 맥박 88회/분으로 규칙적이다. 심잡음은 없다. 혈청 칼륨 4.3 mEq/L, 갑상샘자극호르몬 2.0 mIU/L 이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 1도 방실",
+   "text": "순환기 심전도 판독 — 건강검진에서 심전도 이상을 들은 노인 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261209T202137Z_일일심전도_2026-12-10_3units_3q_e8362337 75세 남자가 건강검진에서 심전도 이상이 있다는 말을 듣고 왔다. 어지러움, 실신, 두근거림, 흉통은 없고 매일 30분씩 걷는다. 고혈압으로 암로디핀을 복용하며 베타차단제·디곡신은 복용하지 않는다. 혈압 132/78 mmHg, 맥박 88회/분으로 규칙적이다. 심잡음은 없다. 혈청 칼륨 4.3 mEq/L, 갑상샘자극호르몬 2.0 mIU/L 이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 1도 방실차단 B. 2도 방실차단(모비츠 1형) C. 2도 방실차단(모비츠 2형) D. 3도 방실차단 E. 정상 동리듬"
+  },
+  {
+   "id": "imaging-2026-0959",
+   "type": "imaging",
+   "unit": "",
+   "topic": "영상의학",
+   "subtopic": "Neuroradiology — sudden visual complaint in an older man",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "mr",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261209T201953Z_일일영상_2026-12-10_6units_6q_315303a7",
+   "confidence": "high",
+   "date": "2026-12-09",
+   "path": "content/imaging/2026/imaging-2026-0959.md",
+   "snippet": "A 72 year old man is brought to the emergency department 4 hours after he suddenly said that his vision was 'not right' while reading. He has hypertension and hyperlipidemia. He is alert and oriented. Pulse is 78/min and regular, and blood ",
+   "text": "영상의학 Neuroradiology — sudden visual complaint in an older man opendata usmle_style mr image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261209T201953Z_일일영상_2026-12-10_6units_6q_315303a7 A 72 year old man is brought to the emergency department 4 hours after he suddenly said that his vision was 'not right' while reading. He has hypertension and hyperlipidemia. He is alert and oriented. Pulse is 78/min and regular, and blood pressure is 164/90 mm Hg. He has no facial asymmetry and no weakness of the limbs. He is anxious, and formal visual field testing has not yet been done. Fingerstick glucose is 118 mg/dL. Noncontrast CT of the head shows no hemorrhage. MRI of the brain is shown. Occlusion of which of the following arteries most likely caused this lesion? A. Right middle cerebral artery B. Right anterior cerebral artery C. Right anterior choroidal artery D. Right posterior cerebral artery E. Left posterior cerebral artery"
+  },
+  {
+   "id": "imaging-2026-0958",
+   "type": "imaging",
+   "unit": "",
+   "topic": "산부인과",
+   "subtopic": "Obstetrics — fetal heart rate tracing in active labor",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ctg",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261209T201953Z_일일영상_2026-12-10_6units_6q_315303a7",
+   "confidence": "high",
+   "date": "2026-12-09",
+   "path": "content/imaging/2026/imaging-2026-0958.md",
+   "snippet": "A 30 year old nulliparous woman at 40 weeks' gestation is in spontaneous active labor; her cervix is dilated 6 cm. Pregnancy has been uncomplicated. She has received no opioids, magnesium sulfate, or oxytocin, and she is afebrile. Pulse is ",
+   "text": "산부인과 Obstetrics — fetal heart rate tracing in active labor opendata usmle_style ctg image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261209T201953Z_일일영상_2026-12-10_6units_6q_315303a7 A 30 year old nulliparous woman at 40 weeks' gestation is in spontaneous active labor; her cervix is dilated 6 cm. Pregnancy has been uncomplicated. She has received no opioids, magnesium sulfate, or oxytocin, and she is afebrile. Pulse is 88/min and blood pressure is 118/72 mm Hg. Membranes ruptured 2 hours ago with clear fluid. The fetal heart rate tracing of the last 10 minutes is shown; the previous 30 minutes looked similar. Which of the following is the most appropriate next step in management? A. Subcutaneous terbutaline B. Fetal scalp stimulation C. Immediate cesarean delivery D. Continue routine monitoring without further evaluation E. Amnioinfusion"
+  },
+  {
+   "id": "imaging-2026-0957",
+   "type": "imaging",
+   "unit": "",
+   "topic": "소화기",
+   "subtopic": "Hepatology — liver masses found on surveillance",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ct",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261209T201953Z_일일영상_2026-12-10_6units_6q_315303a7",
+   "confidence": "high",
+   "date": "2026-12-09",
+   "path": "content/imaging/2026/imaging-2026-0957.md",
+   "snippet": "An 80 year old man with cirrhosis from metabolic dysfunction associated steatohepatitis is found to have liver masses on surveillance ultrasonography. He feels well and is fully active. He has never had ascites, encephalopathy, or variceal ",
+   "text": "소화기 Hepatology — liver masses found on surveillance opendata usmle_style ct image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261209T201953Z_일일영상_2026-12-10_6units_6q_315303a7 An 80 year old man with cirrhosis from metabolic dysfunction associated steatohepatitis is found to have liver masses on surveillance ultrasonography. He feels well and is fully active. He has never had ascites, encephalopathy, or variceal bleeding. Serum total bilirubin is 1.0 mg/dL, albumin is 3.8 g/dL, and INR is 1.1. Serum alpha fetoprotein is 1,432 ng/mL. Contrast enhanced CT of the abdomen is shown; other images show a second 3 cm lesion in the left lobe with the same enhancement pattern, patent portal veins, and no lymphadenopathy. CT of the chest shows no metastases. Which of the following is the most appropriate treatment? A. Atezolizumab and bevacizumab B. Radiofrequency ablation of both lesions C. Transarterial chemoembolization D. Right hepatectomy E. Liver transplantation"
+  },
+  {
+   "id": "imaging-2026-0956",
+   "type": "imaging",
+   "unit": "",
+   "topic": "병리·조직학",
+   "subtopic": "Pathology — peripheral lung mass in a former smoker",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "histology_ihc",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261209T201953Z_일일영상_2026-12-10_6units_6q_315303a7",
+   "confidence": "high",
+   "date": "2026-12-09",
+   "path": "content/imaging/2026/imaging-2026-0956.md",
+   "snippet": "A 59 year old man who quit smoking 10 years ago is evaluated for a 2.5 cm peripheral mass in the right upper lobe found on CT. A CT guided biopsy shows a gland forming malignant tumor whose cells are positive for TTF 1 and napsin A. For com",
+   "text": "병리·조직학 Pathology — peripheral lung mass in a former smoker opendata usmle_style histology_ihc image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261209T201953Z_일일영상_2026-12-10_6units_6q_315303a7 A 59 year old man who quit smoking 10 years ago is evaluated for a 2.5 cm peripheral mass in the right upper lobe found on CT. A CT guided biopsy shows a gland forming malignant tumor whose cells are positive for TTF 1 and napsin A. For comparison, a section of normal lung parenchyma immunostained for napsin A is shown. The tumor most likely shares its differentiation with the stained epithelial cells in the alveolar walls. Which of the following is the main normal function of these cells? A. Secretion of surfactant and regeneration of the alveolar lining B. Formation of the thin surface for gas exchange C. Secretion of club cell secretory protein and xenobiotic metabolism D. Secretion of mucus that traps inhaled particles E. Release of serotonin and neuropeptides in response to hypoxia"
+  },
+  {
+   "id": "imaging-2026-0955",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "Cardiology — palpitations in an older man",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261209T201953Z_일일영상_2026-12-10_6units_6q_315303a7",
+   "confidence": "high",
+   "date": "2026-12-09",
+   "path": "content/imaging/2026/imaging-2026-0955.md",
+   "snippet": "An 84 year old man comes to the emergency department because of palpitations and mild exertional dyspnea for 2 days. He has hypertension treated with amlodipine. He has no history of stroke, diabetes mellitus, or heart failure. Pulse is 146",
+   "text": "순환기 Cardiology — palpitations in an older man opendata usmle_style ecg image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261209T201953Z_일일영상_2026-12-10_6units_6q_315303a7 An 84 year old man comes to the emergency department because of palpitations and mild exertional dyspnea for 2 days. He has hypertension treated with amlodipine. He has no history of stroke, diabetes mellitus, or heart failure. Pulse is 146/min and regular, and blood pressure is 138/84 mm Hg. The lungs are clear, and there is no murmur. An ECG is shown. After intravenous metoprolol, the pulse decreases to 86/min, but the rhythm persists. Echocardiography shows a left ventricular ejection fraction of 55% with no mitral stenosis. Serum creatinine is 1.0 mg/dL, and TSH is normal. He weighs 74 kg. In addition to rate control, which of the following is the most appropriate long term therapy to prevent stroke? A. Apixaban B. Aspirin C. Aspirin and clopidogrel D. No antithrombotic therapy E. Enoxaparin for 4 weeks"
+  },
+  {
+   "id": "imaging-2026-0954",
+   "type": "imaging",
+   "unit": "",
+   "topic": "호흡기",
+   "subtopic": "Pulmonology — feverish preschooler with fast breathing",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "dx",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261209T201953Z_일일영상_2026-12-10_6units_6q_315303a7",
+   "confidence": "high",
+   "date": "2026-12-09",
+   "path": "content/imaging/2026/imaging-2026-0954.md",
+   "snippet": "A 3 year old boy is admitted to the hospital because of fever, cough, and fast breathing for 3 days. Peripheral intravenous access could not be obtained, so a central venous catheter was placed. The patient has received all routine vaccinat",
+   "text": "호흡기 Pulmonology — feverish preschooler with fast breathing opendata usmle_style dx image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261209T201953Z_일일영상_2026-12-10_6units_6q_315303a7 A 3 year old boy is admitted to the hospital because of fever, cough, and fast breathing for 3 days. Peripheral intravenous access could not be obtained, so a central venous catheter was placed. The patient has received all routine vaccinations. His temperature is 39.2°C (102.6°F), pulse is 140/min, respirations are 44/min, and oxygen saturation is 93% on room air. He has mild subcostal retractions. Crackles are heard over the left lower posterior chest; there is no wheezing. Leukocyte count is 18,200/mm3. A chest x ray is shown. Further examination over the left lower posterior chest is most likely to show which of the following? A. Dullness to percussion, decreased tactile fremitus, and absent breath sounds B. Hyperresonance, decreased tactile fremitus, and absent breath sounds C. Resonant percussion, normal fremitus, and diffuse expiratory wheezes D. Dullness with tracheal deviation toward the left and absent breath sounds E. Dullness to percussion, increased tactile fremitus, and bronchial breath sounds"
   },
   {
    "id": "genomics-p04",
