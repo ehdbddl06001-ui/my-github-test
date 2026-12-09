@@ -22,12 +22,133 @@
     try { return JSON.parse(localStorage.getItem(NOTE_KEY) || "{}"); }
     catch (e) { return {}; }
   }
+  var SYNC = typeof MEDKOS_TRACKS_SYNC === "object" ? MEDKOS_TRACKS_SYNC : null;
+  var BRANCH_KEY = "medkos_ailab_branches";
+  function touchSync(domain, detail) { if (SYNC && domain !== false) SYNC.touch(domain, detail || {}); }
+  function syncPillText() {
+    if (!SYNC) return "";
+    var st = SYNC.status();
+    if (st && st.text) return st.text;
+    if (!st.hasKey) return "동기화 키 미설정";
+    if (st.state === "syncing") return "동기화 중…";
+    if (st.error) return "동기화 주의: " + st.error;
+    if (st.state === "ok") return "클라우드 동기화됨";
+    return "클라우드 동기화 준비";
+  }
+  function updateSyncUi() {
+    var pill = document.getElementById("papersSyncStatus");
+    if (pill) pill.textContent = syncPillText();
+    var btn = document.getElementById("papersSyncBtn");
+    if (btn && SYNC) btn.disabled = SYNC.status().state === "syncing";
+  }
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, done) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (done) done();
+    } catch (e) {}
+  }
+  function addPaperToBranch(id, title, memo) {
+    var cleanTitle = String(title || id || "").trim();
+    var cleanMemo = String(memo || "").trim().replace(/\s+/g, " ");
+    var entry = "[논문] " + cleanTitle + (cleanMemo ? " — " + cleanMemo : "");
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem(BRANCH_KEY) || "[]"); if (!Array.isArray(list)) list = []; } catch (e) { list = []; }
+    if (list.indexOf(entry) < 0) {
+      list.unshift(entry);
+      try { localStorage.setItem(BRANCH_KEY, JSON.stringify(list)); } catch (e) {}
+      touchSync("branches", { added: entry });
+      return { added: true, entry: entry };
+    }
+    return { added: false, entry: entry };
+  }
+  function buildGxPrompt(id, title, date, memo) {
+    var d = new Date();
+    var td = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    var body = (memo || "").trim() || "(핵심 가설·의문을 보충해 주세요)";
+    return "[MedKOS 유전체학 · 새 열린 문제 열기]\n규칙: .claude/skills/genomics/SKILL.md\n\n" +
+      "출발 논문: " + id + " 「" + (title || id) + "」" + (date ? " (" + date + ")" : "") + "\n" +
+      "내가 붙잡고 싶은 물음(" + td + "):\n" + body + "\n\n부탁:\n" +
+      "1. 이미 있는 스레드와 겹치는지 먼저 본다(content/genomics/problems/). 겹치면 그 스레드에 내 차례로 붙인다.\n" +
+      "2. 겹치지 않으면 다음 번호의 스레드 파일을 만든다 — 물음 · 알려진 것 · 아직 모르는 것 · 스레드(내 글을 `### 나 · " + td + "` 로, 이어서 Claude 차례) · 작은 실험 · 문헌.\n" +
+      "3. 문헌은 도구로 실제 확인한 것만 싣는다. 닿는 장의 problems 에도 이 스레드를 건다.\n" +
+      "4. `python pipelines/export_genomics_web.py` 로 내보내고 claude/<작업> 가지 + PR 로 올린다.";
+  }
+
   function saveNote(id, text) {
     var all = loadNotes();
-    if (text && text.trim()) all[id] = { text: text, updated: new Date().toISOString() };
+    var has = !!(text && text.trim());
+    if (has) all[id] = { text: text, updated: new Date().toISOString() };
     else delete all[id];
     localStorage.setItem(NOTE_KEY, JSON.stringify(all));
+    touchSync("papers", { id: id, deleted: !has });
   }
+
+  setTimeout(function () {
+    updateSyncUi();
+    var sBtn = document.getElementById("papersSyncBtn");
+    if (sBtn) sBtn.addEventListener("click", function () {
+      if (!SYNC) return;
+      if (!SYNC.status().hasKey) {
+        var pill = document.getElementById("papersSyncStatus");
+        if (pill) pill.textContent = "홈(⚙ 설정)에서 동기화 키를 먼저 입력하세요";
+        return;
+      }
+      SYNC.sync(true).then(function () { updateSyncUi(); });
+    });
+    document.addEventListener("medkos:tracks-sync", function (e) {
+      updateSyncUi();
+      if (e.detail && e.detail.changed) {
+        var notes = loadNotes();
+        var tas = document.querySelectorAll(".noteinput[data-id]");
+        for (var i = 0; i < tas.length; i++) {
+          var ta = tas[i];
+          if (document.activeElement === ta) continue;
+          var pid = ta.getAttribute("data-id");
+          ta.value = (notes[pid] && notes[pid].text) || "";
+        }
+      }
+    });
+    document.addEventListener("click", function (e) {
+      var bBtn = e.target.closest("[data-to-branch]");
+      if (bBtn) {
+        var bid = bBtn.getAttribute("data-to-branch") || "";
+        var bTitle = bBtn.getAttribute("data-ptitle") || bid;
+        var box = bBtn.closest(".noteedit");
+        var ta = box ? box.querySelector(".noteinput") : null;
+        var res = addPaperToBranch(bid, bTitle, ta ? ta.value : "");
+        var st = box ? box.querySelector("[data-status]") : null;
+        if (st) st.innerHTML = (res.added ? "✅ 연구 워크벤치 가지에 담음" : "이미 담긴 가지") + ' · <a href="ailab-basics.html#research">열기 ↗</a>';
+        return;
+      }
+      var gBtn = e.target.closest("[data-to-gx]");
+      if (gBtn) {
+        var gid = gBtn.getAttribute("data-to-gx") || "";
+        var gTitle = gBtn.getAttribute("data-ptitle") || gid;
+        var gDate = gBtn.getAttribute("data-pdate") || "";
+        var gBox = gBtn.closest(".noteedit");
+        var gTa = gBox ? gBox.querySelector(".noteinput") : null;
+        var msg = buildGxPrompt(gid, gTitle, gDate, gTa ? gTa.value.trim() : "");
+        copyText(msg, function () {
+          var st = gBox ? gBox.querySelector("[data-status]") : null;
+          if (st) st.innerHTML = '📋 유전체학 물음 복사됨 · <a href="genomics.html">열린 문제 ↗</a>';
+        });
+      }
+    });
+  }, 0);
   var NOTES = loadNotes();
 
   // 주제 필터 채우기
@@ -78,8 +199,11 @@
       + 'placeholder="이 논문에 대한 생각·의문·후속 아이디어를 적어두세요…">' + esc(draft) + "</textarea>"
       + '<div class="noterow">'
       + '<span class="notestatus muted" data-status="' + esc(p.id) + '"></span>'
+      + '<div class="paper-actions">'
+      + '<button type="button" data-to-branch="' + esc(p.id) + '" data-ptitle="' + esc(p.title || p.id) + '">🧭 연구 가지로 담기</button>'
+      + '<button type="button" data-to-gx="' + esc(p.id) + '" data-ptitle="' + esc(p.title || p.id) + '" data-pdate="' + esc(p.date || "") + '">🔬 유전체학 물음으로 복사</button>'
       + '<button class="notecopy" data-id="' + esc(p.id) + '">📋 복사</button>'
-      + "</div></div>";
+      + "</div></div></div>";
 
     var details = "<details" + (ONLY ? " open" : "") + "><summary>초록·요약·내 생각</summary>" + body + editor + "</details>";
     // 이 논문의 질환을 다룬 개념 정리본(있을 때만)
@@ -111,14 +235,16 @@
     rows.forEach(function (p) {
       var d = p.date || "";
       if (d !== last) {
+        if (last !== null) html += "</div>";
         html += '<div class="datehead">'
           + '<span class="dhdate">📅 ' + esc(d || "날짜 미상") + "</span>"
           + '<span class="dhcount">' + counts[d] + "편</span>"
-          + '<span class="dhline"></span></div>';
+          + '<span class="dhline"></span></div><div class="paper-grid">';
         last = d;
       }
       html += card(p);
     });
+    if (last !== null) html += "</div>";
     return html;
   }
 
@@ -189,7 +315,7 @@
       + (noteN ? " · 내 노트 " + noteN + "개" : "");
     if (ONLY) countEl.innerHTML = '정리본에서 고른 논문 1편 · <a href="papers.html">전체 논문 보기</a>';
     var bodyHtml = shown.length
-      ? (sortBy === "citations" ? shown.map(card).join("") : groupedHTML(shown))
+      ? (sortBy === "citations" ? '<div class="paper-grid">' + shown.map(card).join("") + "</div>" : groupedHTML(shown))
       : '<div class="empty">조건에 맞는 논문이 없습니다.</div>';
     if (!ONLY && rows.length > visibleLimit) {
       var remain = rows.length - visibleLimit;

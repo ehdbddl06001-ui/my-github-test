@@ -467,7 +467,10 @@ AI 랩 12주 실습 앞에 두는 입문 트랙이다. 의학통계 · 예방의
   카드 「실험」 절에는 위젯에 실제로 있는 조절 이름만 적는다 — 위젯을 고치면 그 카드의 절도 같이 고친다.
 - 색은 CSS 클래스(`.s-acc` · `.f-ok` …)로만 — 위젯 · 화면 파일에 색 값을 직접 적지 않는다(시험이 막는다). 미션은 손으로 닿을 수 있는지
   브라우저에서 확인하고 낸다(기본값에서 이미 달성돼 있거나 어떤 조작으로도 닿지 않는 미션 금지).
-- 진도 · 별은 기기의 localStorage(`medkos_ailab_basics`)에만 남는다. 카드 「끝냄」 = 퀴즈 2/3 이상, 별 셋 = 읽음 · 미션 · 퀴즈 전부 정답.
+- 진도 · 별 · 메모는 기기 localStorage(`medkos_ailab_basics` 등)에 남고, 동기화 키(`MEDKOS_SYNC.get()`)가 있으면 `docs/tracks-sync.js`가
+  AI 기초 실험실 · 유전체학 · 논문 메모(`medkos_paper_notes`) · 3D 아틀라스(`medkos_atlas3d_progress`/`meta`)를 AES-256-GCM으로 암호화해
+  기존 `/api/ink` (`exam="meta"`, `id="tracks-state"`)에 자동 동기화한다(회귀: `python pipelines/test_tracks_sync.py`).
+  카드 「끝냄」 = 퀴즈 2/3 이상, 별 셋 = 읽음 · 미션 · 퀴즈 전부 정답.
   가장 최근에 틀린 문항 번호(`wrong[]`)를 같이 적어 두고 「틀린 문항만 다시」로 푼다(지도 맨 위 단추 · 결과 화면).
 - 카드는 `confidence: medium`(원문 대조 전)으로 둔다. 내 실습 수치(MIT-BIH · PTB-XL)는 실행 로그 카드에 있는 값만 쓴다.
 

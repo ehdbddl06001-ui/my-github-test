@@ -12,6 +12,9 @@
   "use strict";
   var DATA = window.AILAB_BASICS || { stages: [], cards: [] };
   var LABS = window.AILAB_LABS;
+  var SYNC = typeof MEDKOS_TRACKS_SYNC === "object" ? MEDKOS_TRACKS_SYNC : null;
+  function touchSync(dom, det) { if (SYNC && SYNC.touch) SYNC.touch(dom, det); }
+  function syncPillText() { return SYNC ? SYNC.status().text : ""; }
   var KEY = "medkos_ailab_basics";
   var IDEAS = "medkos_ailab_ideas";          // { <카드 id>: 내 메모 } — 이 기기에만
   var BRANCH = "medkos_ailab_branches";      // 「가지 만들기」 실험 + 연구 워크벤치가 담아 둔 짝
@@ -32,14 +35,14 @@
     };
     return p;
   }
-  function save(p) { syncMeta(p); try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { /* 저장 못 해도 화면은 돈다 */ } }
+  function save(p, quiet) { syncMeta(p); try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { /* 저장 못 해도 화면은 돈다 */ } if (!quiet) touchSync("basics"); }
   function rec(p, id) { return p.cards[id] || (p.cards[id] = {}); }
   function memos() { try { return JSON.parse(localStorage.getItem(IDEAS) || "{}") || {}; } catch (e) { return {}; } }
-  function saveMemo(id, text) { var m = memos(); if (text.trim()) m[id] = text; else delete m[id]; try { localStorage.setItem(IDEAS, JSON.stringify(m)); } catch (e) { /* 저장 못 해도 화면은 돈다 */ } }
+  function saveMemo(id, text) { var m = memos(); if (text.trim()) m[id] = text; else delete m[id]; try { localStorage.setItem(IDEAS, JSON.stringify(m)); } catch (e) { /* 저장 못 해도 화면은 돈다 */ } touchSync("ideas", { id: id }); }
   function branches() { try { return JSON.parse(localStorage.getItem(BRANCH) || "[]") || []; } catch (e) { return []; } }
-  function saveBranches(arr) { try { localStorage.setItem(BRANCH, JSON.stringify(arr || [])); } catch (e) { /* 저장 못 해도 화면은 돈다 */ } }
+  function saveBranches(arr, det) { try { localStorage.setItem(BRANCH, JSON.stringify(arr || [])); } catch (e) { /* 저장 못 해도 화면은 돈다 */ } touchSync("branches", det); }
   function loadChecks() { try { return JSON.parse(localStorage.getItem(CHECKS) || "{}") || {}; } catch (e) { return {}; } }
-  function saveChecks(obj) { try { localStorage.setItem(CHECKS, JSON.stringify(obj || {})); } catch (e) { /* 저장 못 해도 화면은 돈다 */ } }
+  function saveChecks(obj, det) { try { localStorage.setItem(CHECKS, JSON.stringify(obj || {})); } catch (e) { /* 저장 못 해도 화면은 돈다 */ } touchSync("checks", det); }
   function today() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 
   /* <basics-progress> — DOM 없이 도는 규칙(test_ailab_basics.py 가 떼어 돌린다) */
@@ -195,10 +198,11 @@
     var inChk = obj.checks && typeof obj.checks === "object" ? obj.checks : {};
     if (mode === "replace") {
       var nextP = inB && inB.cards ? inB : { cards: {} };
-      save(nextP);
+      save(nextP, true);
       try { localStorage.setItem(IDEAS, JSON.stringify(inIdeas)); } catch (e) {}
       saveBranches(inBr);
-      saveChecks(inChk);
+      saveChecks(inChk, { all: true });
+      touchSync("ideas", { all: true });
       return "이 기기 기록을 백업으로 덮어썼다.";
     }
     var curP = load();
@@ -215,7 +219,7 @@
         };
       });
     }
-    save(curP);
+    save(curP, true);
     var m = memos();
     Object.keys(inIdeas).forEach(function (cid) { if (inIdeas[cid] && !m[cid]) m[cid] = inIdeas[cid]; });
     try { localStorage.setItem(IDEAS, JSON.stringify(m)); } catch (e) {}
@@ -224,7 +228,8 @@
     saveBranches(br);
     var chk = loadChecks();
     Object.keys(inChk).forEach(function (k) { if (inChk[k]) chk[k] = true; });
-    saveChecks(chk);
+    saveChecks(chk, { all: true });
+    touchSync("ideas", { all: true });
     return "기존 기록과 백업을 합쳤다.";
   }
   function renderMapStages() {
@@ -260,7 +265,7 @@
   }
   function renderMap() {
     var p = load();
-    if (DATA.cards.length && (!p.meta || p.meta.total !== DATA.cards.length)) save(p);
+    if (DATA.cards.length && (!p.meta || p.meta.total !== DATA.cards.length)) save(p, true);
     var sum = summary(DATA.cards, p.cards), frac = sum.total ? sum.done / sum.total : 0, C = 2 * Math.PI * 34;
     var nextCard = sum.next ? cardOf(sum.next) : null;
     var chkCount = Object.keys(loadChecks()).length;
@@ -271,15 +276,17 @@
     var html = '<section class="ab-hero"><div class="ab-ring"><svg viewBox="0 0 84 84"><circle class="bg" cx="42" cy="42" r="34"/><circle class="fg" cx="42" cy="42" r="34" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - frac)).toFixed(1) + '"/></svg><b>' + sum.done + "/" + sum.total + "</b></div>" +
       '<div class="ab-hero-t"><h2>AI 기초 실험실</h2><p>카드 한 장 5분. 읽고, 손으로 움직여 보고, 의학통계 · 예방의학과 잇고, 세 문제로 확인한다.</p>' +
       '<div class="ab-hero-n"><span class="ab-pill">끝낸 카드 <b>' + sum.done + '</b></span><span class="ab-pill">모은 별 <b>' + sum.stars + "</b> / " + sum.total * 3 + "</span>" +
-      (chkCount ? '<span class="ab-pill">검증 체크 <b>' + chkCount + "</b></span>" : "") + "</div></div>" +
+      (chkCount ? '<span class="ab-pill">검증 체크 <b>' + chkCount + "</b></span>" : "") +
+      (SYNC ? '<span class="ab-pill" id="abSyncStatus">' + esc(syncPillText()) + "</span>" : "") + "</div></div>" +
       '<div class="ab-hero-a">' + (nextCard ? '<button class="primary" data-go="' + nextCard.id + '">' + (sum.done ? "이어서 하기" : "시작하기") + "</button>" : '<button class="primary" data-go="' + (DATA.cards[0] ? DATA.cards[0].id : "") + '">다시 보기</button>') +
       '<button data-go="checks">검증 체크 모아 보기</button><button data-go="research">연구 지도 모아 보기</button>' +
       (sum.wrong ? '<button data-wrong="' + sum.wrongAt + '">틀린 문항 다시 풀기 (' + sum.wrong + ")</button>" : "") +
-      '<button type="button" data-backup-toggle="1">진도 · 메모 백업</button></div></section>';
+      '<button type="button" data-backup-toggle="1">백업 · 동기화</button></div></section>';
 
     if (backupOpen) {
-      html += '<section class="ab-backup-panel" id="abBackupPanel"><h3>진도 · 메모 · 체크 백업 및 복원</h3>' +
-        '<p class="muted">이 기기에만 저장된 AI 기초 실험실 기록(퀴즈 진도 · 별 · 연구 메모 · 담아 둔 가지 · 검증 체크)을 JSON 으로 옮깁니다.</p>' +
+      html += '<section class="ab-backup-panel" id="abBackupPanel"><h3>진도 · 메모 · 체크 클라우드 동기화 및 JSON 백업</h3>' +
+        '<p class="muted">동기화 키가 연결된 기기끼리는 <code>/api/ink</code> 로 암호화(AES-GCM)되어 자동 합쳐집니다. 수동 백업 JSON 도 함께 쓸 수 있습니다.</p>' +
+        (SYNC ? '<div class="ab-backup-row"><button type="button" class="primary" data-sync-now="1">☁ 지금 동기화</button><span class="ab-pill" id="abSyncPanelMsg">' + esc(syncPillText()) + "</span></div>" : "") +
         '<div class="ab-backup-row"><button type="button" data-backup-copy="1">JSON 복사</button><button type="button" data-backup-dl="1">파일 저장 (.json)</button>' +
         '<label class="ab-fchip"><input type="file" id="abBackupFile" accept=".json,application/json" hidden />파일 불러오기</label></div>' +
         '<textarea class="ab-backup-ta" id="abBackupInput" rows="4" placeholder="여기에 백업 JSON 을 붙여 넣은 뒤 아래 복원 방식을 고르세요."></textarea>' +
@@ -466,7 +473,7 @@
     renderResearchList();
   }
   function memoHtml(id) {
-    return '<div class="ab-memo"><label>내 아이디어 메모 — 이 기기에만 저장된다<textarea data-memo="' + id + '" rows="3" placeholder="떠오른 물음 · 해 볼 것 · 찾아볼 낱말">' + esc(memos()[id] || "") + "</textarea></label></div>";
+    return '<div class="ab-memo"><label>내 아이디어 메모 — 자동 저장(동기화 키 설정 시 암호화 동기화)<textarea data-memo="' + id + '" rows="3" placeholder="떠오른 물음 · 해 볼 것 · 찾아볼 낱말">' + esc(memos()[id] || "") + "</textarea></label></div>";
   }
 
   /* ── 카드 ── */
@@ -516,7 +523,7 @@
     if (key === "concept") {
       body.innerHTML = '<div class="ab-md">' + md(c.concept) + "</div>" + navHtml(null, "실험하러 가기");
     } else if (key === "lab") {
-      body.innerHTML = '<div id="abLab"></div><h4>무엇을 볼 것인가</h4><div class="ab-md">' + md(c.labNote) + "</div>" + navHtml("개념", "연결 · 검증");
+      body.innerHTML = '<div class="ab-lab-split"><div id="abLab"></div><div class="ab-lab-guide"><h4>무엇을 볼 것인가</h4><div class="ab-md">' + md(c.labNote) + "</div></div></div>" + navHtml("개념", "연결 · 검증");
       if (LABS) LABS.mount(document.getElementById("abLab"), c.lab, {
         done: !!r.mission, ctx: { cards: DATA.cards },
         onDone: function () { var q = load(); rec(q, id).mission = true; rec(q, id).at = today(); save(q); markStep(1); },
@@ -579,8 +586,15 @@
   }
 
   root.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-go],[data-step],[data-pick],[data-qnext],[data-retry],[data-wrong],[data-copy],[data-copy-md],[data-map-filter],[data-jump-stage],[data-chk],[data-chk-clear],[data-chk-stage],[data-chk-mode],[data-chk-copy],[data-chk-clear-all],[data-res-filter],[data-gx-prompt],[data-branch-add],[data-branch-del],[data-branch-prompt],[data-backup-toggle],[data-backup-copy],[data-backup-dl],[data-backup-apply]");
+    var t = e.target.closest("[data-go],[data-step],[data-pick],[data-qnext],[data-retry],[data-wrong],[data-copy],[data-copy-md],[data-map-filter],[data-jump-stage],[data-chk],[data-chk-clear],[data-chk-stage],[data-chk-mode],[data-chk-copy],[data-chk-clear-all],[data-res-filter],[data-gx-prompt],[data-branch-add],[data-branch-del],[data-branch-prompt],[data-backup-toggle],[data-backup-copy],[data-backup-dl],[data-backup-apply],[data-sync-now]");
     if (!t) return;
+    if (t.dataset.syncNow) {
+      if (SYNC && SYNC.sync) {
+        t.disabled = true;
+        SYNC.sync(true).then(function () { t.disabled = false; renderMap(); });
+      }
+      return;
+    }
     if (t.dataset.backupToggle) { backupOpen = !backupOpen; renderMap(); return; }
     if (t.dataset.backupCopy) {
       copyText(backupPayload(), function (ok) {
@@ -611,7 +625,7 @@
     if (t.dataset.chk) {
       var chks = loadChecks();
       if (chks[t.dataset.chk]) delete chks[t.dataset.chk]; else chks[t.dataset.chk] = true;
-      saveChecks(chks);
+      saveChecks(chks, { key: t.dataset.chk });
       if (cur && cur.step === 2) { var cardChk = document.getElementById("abCardChk"); if (cardChk) cardChk.innerHTML = renderCheckBlock(cur.card.id, cur.card.check); }
       else refreshChecksView();
       return;
@@ -619,7 +633,7 @@
     if (t.dataset.chkClear) {
       var chks2 = loadChecks(), prefix = t.dataset.chkClear + ":";
       Object.keys(chks2).forEach(function (k) { if (k.indexOf(prefix) === 0) delete chks2[k]; });
-      saveChecks(chks2);
+      saveChecks(chks2, { prefix: prefix });
       if (cur && cur.step === 2) { var cChk = document.getElementById("abCardChk"); if (cChk) cChk.innerHTML = renderCheckBlock(cur.card.id, cur.card.check); }
       else refreshChecksView();
       return;
@@ -627,7 +641,7 @@
     if (t.dataset.chkStage != null) { chkStage = +t.dataset.chkStage; renderChecks(); return; }
     if (t.dataset.chkMode) { chkMode = chkMode === t.dataset.chkMode ? "all" : t.dataset.chkMode; renderChecks(); return; }
     if (t.dataset.chkCopy) { copyText(checkedSummaryText(), function (ok) { t.textContent = ok ? "복사했다" : "복사 실패"; }); return; }
-    if (t.dataset.chkClearAll) { saveChecks({}); refreshChecksView(); return; }
+    if (t.dataset.chkClearAll) { saveChecks({}, { clearAll: true }); refreshChecksView(); return; }
     if (t.dataset.resFilter) { resFilter = t.dataset.resFilter; renderResearch(); return; }
     if (t.dataset.gxPrompt) {
       var cid = t.dataset.gxPrompt, rc = cardOf(cid), mm = memos()[cid] || "";
@@ -643,14 +657,14 @@
       if (!val) return;
       var br = branches().slice();
       if (br.indexOf(val) < 0) br.unshift(val);
-      saveBranches(br);
+      saveBranches(br, { added: val });
       renderResearch();
       return;
     }
     if (t.dataset.branchDel != null) {
-      var br2 = branches().slice();
+      var br2 = branches().slice(), rem = br2[+t.dataset.branchDel];
       br2.splice(+t.dataset.branchDel, 1);
-      saveBranches(br2);
+      saveBranches(br2, { removed: rem });
       renderResearch();
       return;
     }
@@ -730,6 +744,13 @@
     else if (h && cardOf(h)) renderCard(h, cur && cur.card.id === h ? cur.step : 0);
     else { cur = null; renderMap(); }
   }
+  document.addEventListener("medkos:tracks-sync", function (e) {
+    var stEl = document.getElementById("abSyncStatus"), pEl = document.getElementById("abSyncPanelMsg");
+    if (stEl) stEl.textContent = syncPillText();
+    if (pEl) pEl.textContent = syncPillText();
+    var ae = document.activeElement;
+    if (e && e.detail && e.detail.changed && !(ae && /^(INPUT|TEXTAREA)$/.test(ae.tagName))) route();
+  });
   window.addEventListener("hashchange", route);
   route();
 })();

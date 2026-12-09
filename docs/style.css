@@ -79,7 +79,7 @@ body::before{content:""; position:fixed; left:0; right:0; top:0; height:var(--sa
 .edge-band{position:fixed; left:0; right:0; top:0; height:max(12px, var(--safe-top)); background:var(--bg); -webkit-background-clip:text; background-clip:text; z-index:1200; pointer-events:none}
 /* 밝은 화면 / 어두운 화면 단추(theme.js 가 메뉴 줄 끝에 넣는다) */
 .nav .theme-toggle{margin-left:auto; flex:none; padding:6px 8px; font-size:.82rem; border-radius:9px; background:var(--card); color:var(--muted)}
-header{max-width:960px; margin:0 auto; padding:12px 18px 4px}
+header{max-width:var(--page-w); margin:0 auto; padding:12px 18px 4px}
 /* 머리 소개글은 접어 둔다 — 제목 옆 「사용법」을 누르면 펼쳐진다(2026-11-24 위쪽 면적 줄이기) */
 header .head-row{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
 header details.howto{flex:1 1 auto; min-width:0}
@@ -97,11 +97,11 @@ h1{margin:0; font-size:1.3rem}
    안전 영역 위쪽은 0px 이라 안전 영역 높이로 만든 띠(.edge-band)는 높이가 0 이었다. 그래서 메뉴 줄 자체를 폭 전체의 붙는 띠로 만든다 —
    안쪽 여백으로 820px 기둥에 맞추고, 아래는 실선 한 줄. 스크롤해도 메뉴가 남는다. */
 /* sticky 로 두었더니(v46) 화면을 오갈 때 흐림이 되살아났다 — 시험에서 확인된 것은 fixed 이므로 fixed 로 두고 본문을 그 높이만큼 내린다(v47). */
-:root{--nav-h:49px}
+:root{--nav-h:49px; --page-w:1240px}
 body:has(.nav){padding-top:calc(var(--safe-top) + var(--nav-h))}
 .nav{position:fixed; top:var(--safe-top); left:0; right:0; z-index:50; background:var(--bg); border-bottom:1px solid var(--line);
   box-sizing:border-box; height:var(--nav-h); align-items:center;
-  margin:0; padding:6px max(18px, calc(50% - 462px)) 6px; display:flex; flex-wrap:nowrap; gap:6px; overflow-x:auto; white-space:nowrap; scrollbar-width:none}
+  margin:0; padding:6px max(18px, calc(50% - 602px)) 6px; display:flex; flex-wrap:nowrap; gap:6px; overflow-x:auto; white-space:nowrap; scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
 .nav a{flex:none}
 .nav a{
@@ -158,7 +158,7 @@ body:has(.nav){padding-top:calc(var(--safe-top) + var(--nav-h))}
 .noterow{display:flex; align-items:center; gap:10px; margin-top:6px}
 .notestatus{flex:1; font-size:.82rem; color:var(--ok)}
 .card{
-  max-width:960px; margin:16px auto; padding:20px; background:var(--card);
+  max-width:var(--page-w); margin:16px auto; padding:20px; background:var(--card);
   border:1px solid var(--line); border-radius:14px;
 }
 .hidden{display:none !important}
@@ -299,7 +299,7 @@ button.danger{border-color:var(--bad); color:var(--bad-ink)}
 .w .wmeta{color:var(--muted); font-size:.85rem; margin:4px 0}
 .w .mine{color:var(--bad-ink)}
 .w .ans{color:var(--ok-ink)}
-footer{max-width:960px; margin:8px auto 40px; padding:0 18px}
+footer{max-width:var(--page-w); margin:8px auto 40px; padding:0 18px}
 .foot-help{border:1px solid var(--border-soft); border-radius:10px; padding:8px 12px; background:var(--surface)}
 .foot-help > summary{cursor:pointer; color:var(--muted); font-size:.84rem; font-weight:600}
 .foot-help .muted{margin:8px 0 0}
@@ -1071,3 +1071,19 @@ a.ink-open-btn{display:inline-block; text-decoration:none; padding:7px 12px; bor
 
 @media (max-width:860px){ .an-kpis{grid-template-columns:repeat(2, minmax(0, 1fr))} .an-split{grid-template-columns:1fr} .sr-toolbar{grid-template-columns:1fr 1fr} .sr-toolbar input[type="search"], .sr-views{grid-column:1 / -1} .setup-grid{grid-template-columns:1fr} }
 @media (max-width:600px){ .slot{grid-template-columns:1fr; gap:2px} .pc{grid-template-columns:1fr} .pc-b{border-left:0; border-top:1px solid var(--border)} .iz-2{grid-template-columns:1fr} .an-row{grid-template-columns:minmax(0, 1fr) 48px auto} .an-rmeter, .an-racc{display:none} .an-days{gap:3px} .sr-toolbar{grid-template-columns:1fr} .sr-item{grid-template-columns:1fr} .sr-iact{justify-content:flex-start} }
+
+/* Wide screen workspace & Paper/Tracks UI (v79) */
+#quiz{max-width:1040px}
+.sync-pill{font-size:.82rem; padding:3px 10px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--muted)}
+.paper-grid{display:grid; grid-template-columns:minmax(0, 1fr); gap:12px}
+.paper-grid .paper{margin:0; min-width:0}
+.paper-actions{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+@media (min-width:980px){
+  .ext-tracks{grid-template-columns:repeat(3, minmax(0, 1fr))}
+}
+@media (min-width:1080px){
+  .setup-grid{grid-template-columns:repeat(3, minmax(0, 1fr))}
+  .sr-items{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .paper-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .paper-grid .paper:has(details[open]){grid-column:1 / -1}
+}

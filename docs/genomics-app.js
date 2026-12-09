@@ -14,6 +14,18 @@
   var FIGS = window.GENOMICS_FIGS || { reg: {}, html: function () { return ""; } };
   var V3D = window.GENOMICS_3D || null;
   var KEY = "medkos_genomics";
+  var SYNC = typeof MEDKOS_TRACKS_SYNC === "object" ? MEDKOS_TRACKS_SYNC : null;
+  function touchSync(domain, detail) { if (SYNC && domain !== false) SYNC.touch(domain || "genomics", detail || {}); }
+  function syncPillText() {
+    if (!SYNC) return "";
+    var st = SYNC.status();
+    if (st && st.text) return st.text;
+    if (!st.hasKey) return "동기화 키 미설정";
+    if (st.state === "syncing") return "클라우드 동기화 중…";
+    if (st.error) return "동기화 주의: " + st.error;
+    if (st.state === "ok") return "클라우드 동기화됨";
+    return "클라우드 동기화 준비";
+  }
   var root = document.getElementById("gxRoot");
   var LAB_NAME = {
     dnatopo: "DNA 고리 — 연결수 = 꼬임 + 뒤틀림", debruijn: "k글자 조각 그래프와 갈림길", coverage: "읽기 깊이와 빈 곳",
@@ -45,7 +57,11 @@
     };
     return p;
   }
-  function save(p) { syncMeta(p); try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { /* 저장 못 해도 화면은 돈다 */ } }
+  function save(p, syncDom, syncDet) {
+    syncMeta(p);
+    try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { /* 저장 못 해도 화면은 돈다 */ }
+    if (syncDom !== false) touchSync(syncDom || "genomics", syncDet);
+  }
   function today() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function chapterOf(id) { return DATA.chapters.filter(function (c) { return c.id === id; })[0]; }
   function problemOf(id) { return DATA.problems.filter(function (p) { return p.id === id; })[0]; }
@@ -338,7 +354,7 @@
     if (!src.ch && !src.draft && !src.labs) return "유전체학 기록 형식이 아니다.";
     if (mode === "replace") {
       var clean = { ch: src.ch || {}, labs: src.labs || {}, draft: src.draft || {}, copied: src.copied || {} };
-      save(clean);
+      save(clean, "genomics", { all: true });
       return "이 기기 기록을 백업으로 덮어썼다.";
     }
     var cur = load();
@@ -354,7 +370,7 @@
     Object.keys(src.copied || {}).forEach(function (k) {
       if (src.copied[k] && (!cur.copied[k] || src.copied[k] > cur.copied[k])) cur.copied[k] = src.copied[k];
     });
-    save(cur);
+    save(cur, "genomics", { all: true });
     return "기존 기록과 백업을 합쳤다.";
   }
 
@@ -381,6 +397,7 @@
     if (threads.length || mapFilter === "all") {
       html += '<section class="gx-block"><div class="gx-block-h"><h3>열린 문제 — 서로 묻고 답하는 스레드</h3>' +
         "<p>알려진 것(확인한 논문) · 아직 모르는 것 · Claude 의 질문 · 내 질문이 한 파일에 쌓인다. 답이 없으면 없다고 적는다.</p></div>";
+      if (threads.length) html += '<div class="gx-threads-grid">';
       threads.forEach(function (x) {
         var st = threadState(x, p.draft[x.id]);
         var prev = threadPreview(x);
@@ -389,12 +406,14 @@
           '<span class="gx-thread-m">' + x.area.map(function (a) { return pill(esc(a)); }).join("") +
           pill("차례 " + st.turns) + pill("문헌 " + x.nrefs) + (st.mine ? pill(st.draft ? "내 차례 — 쓰던 글 있음" : "내 차례", "on") : pill("Claude 차례")) + "</span></button>";
       });
+      if (threads.length) html += "</div>";
       if (!threads.length && q) html += '<p class="muted">검색어에 맞는 열린 문제가 없다.</p>';
       html += '<details class="gx-new"><summary>새 열린 문제 열기</summary>' +
         composeHtml("new", "new", "내가 붙잡고 싶은 물음", "아직 스레드가 없는 물음을 적는다. 한 줄이어도 된다.", "Claude 에게 보낼 글 복사") + "</details></section>";
     }
 
     var anyCh = 0;
+    html += '<div class="gx-parts-grid">';
     DATA.parts.forEach(function (part) {
       var allList = DATA.chapters.filter(function (c) { return c.part === part.n; });
       var readN = allList.filter(function (c) { return (p.ch[c.id] || {}).read; }).length;
@@ -427,6 +446,7 @@
       if (!allList.length) html += '<p class="muted">아직 장이 없다.</p>';
       html += "</section>";
     });
+    html += "</div>";
     if ((q || mapFilter !== "all") && !anyCh && !threads.length) {
       html += '<section class="gx-block"><p class="muted">조건에 맞는 장이나 스레드가 없습니다.</p></section>';
     }
@@ -444,11 +464,14 @@
       (mine.length ? '<button type="button" data-go="' + mine[0].id + '">내 차례인 스레드 ' + mine.length + "</button>" : "") +
       '<button type="button" data-go="glossary">🧭 용어 사전</button>' +
       '<button type="button" data-go="figs">🎨 그림 · 3D · 실험</button>' +
-      '<button type="button" data-gx-backup="1">진도 백업</button></div></section>';
+      '<button type="button" data-gx-backup="1">진도 백업</button>' +
+      (SYNC ? '<button type="button" class="gx-sync-pill" id="gxSyncStatus" data-gx-sync-now="1">' + esc(syncPillText()) + "</button>" : "") +
+      "</div></section>";
 
     if (gxBackupOpen) {
       html += '<section class="gx-backup-panel" id="gxBackupPanel"><h3>유전체학 진도 · 초안 백업 및 복원</h3>' +
         '<p class="muted">이 기기에 저장된 읽은 장 · 스스로 묻기 결과 · 실험 달성 · 스레드 초안을 JSON 으로 옮깁니다.</p>' +
+        (SYNC ? '<div class="gx-sync-row"><span class="muted" id="gxSyncPanelMsg">' + esc(syncPillText()) + '</span> <button type="button" data-gx-sync-now="1">지금 클라우드 동기화</button></div>' : "") +
         '<div class="gx-backup-row"><button type="button" data-gx-bcopy="1">JSON 복사</button><button type="button" data-gx-bdl="1">파일 저장 (.json)</button>' +
         '<label class="gx-fchip"><input type="file" id="gxBackupFile" accept=".json,application/json" hidden />파일 불러오기</label></div>' +
         '<textarea class="gx-backup-ta" id="gxBackupInput" rows="4" placeholder="여기에 백업 JSON 을 붙여 넣은 뒤 아래 복원 방식을 고르세요."></textarea>' +
@@ -497,9 +520,9 @@
       '<section class="gx-sec"><h3>한눈에 — 이 장이 답하는 물음</h3><div class="ab-md">' + md(c.glance) + "</div></section>" +
       '<details class="gx-terms"' + (full ? "" : " open") + '><summary>열쇠 낱말</summary><div class="ab-md">' + termsHtml(c.terms) + "</div></details>";
     if (full) {
-      html += '<section class="gx-sec"><h3>깊이 읽기</h3>' +
-        tocHtml(heads, "gx-h") +
-        '<div class="ab-md gx-deep">' + deep + "</div></section>";
+      html += '<section class="gx-sec"><h3>깊이 읽기</h3><div class="gx-study">' +
+        '<aside class="gx-aside">' + tocHtml(heads, "gx-h") + "</aside>" +
+        '<div class="gx-main ab-md gx-deep">' + deep + "</div></div></section>";
     }
     html += labsHtml(c.labs);
     if (full && c.ask.length) {
@@ -534,7 +557,7 @@
       (st.mine ? pill("내 차례", "on") : pill("Claude 차례")) + "</div>" +
       (chs.length ? '<div class="gx-links"><span class="muted">닿는 장</span>' + chs.map(function (c) { return '<button type="button" class="gx-link" data-go="' + c.id + '">' + c.chapter + "장 " + esc(c.title) + "</button>"; }).join("") + "</div>" : "") +
       '<section class="gx-sec"><h3>물음</h3><div class="ab-md gx-question">' + md(x.question) + "</div></section>" +
-      '<details class="gx-fold" open><summary>알려진 것 — 확인한 문헌으로</summary>' + tocHtml(kh, "gx-k") + '<div class="ab-md gx-deep">' + known + "</div></details>" +
+      '<details class="gx-fold" open><summary>알려진 것 — 확인한 문헌으로</summary><div class="gx-study"><aside class="gx-aside">' + tocHtml(kh, "gx-k") + '</aside><div class="gx-main ab-md gx-deep">' + known + "</div></div></details>" +
       '<details class="gx-fold" open><summary>아직 모르는 것</summary><div class="ab-md gx-deep">' + md(x.unknown) + "</div></details>" +
       labsHtml(x.labs) +
       '<section class="gx-sec"><h3>스레드</h3>' + x.thread.map(function (t) {
@@ -887,7 +910,7 @@
     }
     if (t.dataset.jump) { el = document.getElementById(t.dataset.jump); if (el) { el.classList.add("open"); el.scrollIntoView({ behavior: "smooth", block: "start" }); } return; }
     if (t.dataset.skim) {   // 요점 · 그림만 — 소절 제목을 누르면 그 소절만 펼친다
-      el = t.closest(".gx-sec, .gx-fold").querySelector(".gx-deep");
+      el = t.closest(".gx-study, .gx-sec, .gx-fold").querySelector(".gx-deep");
       var on = el.classList.toggle("gx-skim");
       [].forEach.call(el.querySelectorAll(".gx-sub.open"), function (s) { s.classList.remove("open"); });
       t.textContent = on ? "전부 펼쳐 읽기" : "요점 · 그림만 보기"; t.classList.toggle("on", on); return;
@@ -912,7 +935,7 @@
     if (t.dataset.show != null) { el = t.parentNode.querySelector(".gx-ask-a"); el.hidden = !el.hidden; t.textContent = el.hidden ? "답 보기" : "답 접기"; return; }
     if (t.dataset.rate) {
       p = load(); var r = p.ch[id] || (p.ch[id] = {}); if (!r.ask) r.ask = {};
-      r.ask[t.dataset.i] = t.dataset.rate; save(p);
+      r.ask[t.dataset.i] = t.dataset.rate; save(p, "genomics", { askId: id, askIdx: t.dataset.i });
       el = t.closest(".gx-ask"); el.classList.toggle("yes", t.dataset.rate === "y"); el.classList.toggle("no", t.dataset.rate === "n");
       if (askFilterOnly) el.hidden = !el.classList.contains("no");
       var chObj = chapterOf(id), barHost = document.getElementById("gxAskBar");
@@ -937,7 +960,7 @@
     if (t.dataset.read) {
       p = load(); var rc = p.ch[t.dataset.read] || (p.ch[t.dataset.read] = {});
       if (rc.read) delete rc.read; else rc.read = today();
-      save(p); route(); return;
+      save(p, "genomics", { readId: t.dataset.read }); route(); return;
     }
     if (t.dataset.clearDraft) {
       var dkey = t.dataset.clearDraft, boxC = t.closest(".gx-compose"), taC = boxC ? boxC.querySelector("textarea") : null;
@@ -982,7 +1005,7 @@
     if (!t.dataset || !t.dataset.draft) return;
     var dk = t.dataset.draft, p = load();
     if (t.value.trim()) p.draft[dk] = t.value; else delete p.draft[dk];
-    save(p);
+    save(p, "genomics", { draftKey: dk });
     var comp = t.closest(".gx-compose");
     if (comp) {
       var clr = comp.querySelector("[data-clear-draft]"); if (clr) clr.hidden = !t.value.trim();
@@ -1013,9 +1036,32 @@
     var key = d.dataset.labKey, p = load();
     LABS.mount(d.querySelector(".gx-lab-box"), key, {
       done: !!p.labs[key], ctx: {},
-      onDone: function () { var q = load(); q.labs[key] = true; save(q); }
+      onDone: function () { var q = load(); q.labs[key] = true; save(q, "genomics", {}); }
     });
   }, true);
+  function updateGxSyncUi() {
+    var st = syncPillText();
+    var p = document.getElementById("gxSyncStatus");
+    if (p) p.textContent = st;
+    var m = document.getElementById("gxSyncPanelMsg");
+    if (m) m.textContent = st;
+  }
+  root.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-gx-sync-now]");
+    if (!btn || !SYNC) return;
+    if (!SYNC.status().hasKey) {
+      var m = document.getElementById("gxSyncPanelMsg") || document.getElementById("gxSyncStatus");
+      if (m) m.textContent = "홈(⚙ 설정)에서 동기화 키를 먼저 입력하세요";
+      return;
+    }
+    btn.disabled = true;
+    SYNC.sync(true).then(function () { btn.disabled = false; updateGxSyncUi(); });
+  });
+  document.addEventListener("medkos:tracks-sync", function (e) {
+    updateGxSyncUi();
+    var ae = document.activeElement;
+    if (e && e.detail && e.detail.changed && !(ae && /^(INPUT|TEXTAREA)$/.test(ae.tagName))) route();
+  });
   window.addEventListener("hashchange", route);
   route();
 })();
