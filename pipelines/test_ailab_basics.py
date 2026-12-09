@@ -131,9 +131,11 @@ class Shell(unittest.TestCase):
         """연구 지도 모음(#research) · 내 메모 · 틀린 문항 다시 풀기가 화면에 이어져 있다."""
         app = (DOCS / "ailab-basics-app.js").read_text(encoding="utf-8")
         for needle in ('h === "research"', 'data-go="research"', "medkos_ailab_ideas", "medkos_ailab_branches",
-                       'data-retry="wrong"', "data-memo"):
+                       'data-retry="wrong"', "data-memo", "medkos_ailab_checks", "ab-res-grid", "data-gx-prompt",
+                       "syncMeta", "backupPayload"):
             self.assertIn(needle, app, needle)
         self.assertIn("medkos_ailab_branches", (DOCS / "ailab-labs-4.js").read_text(encoding="utf-8"))
+        self.assertIn("data-reset", (DOCS / "ailab-labs.js").read_text(encoding="utf-8"))
         self.assertNotIn("26장", app, "카드 수를 글자로 박아 두지 않는다")
 
     def test_door_and_search_links(self):

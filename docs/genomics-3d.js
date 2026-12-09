@@ -191,6 +191,11 @@
     v.geo = v.def.build(v.state);
     v.read.textContent = v.geo.read || "";
     v.read.hidden = !v.geo.read;
+    (v.def.controls || []).forEach(function (c) {
+      if (c.type !== "range") return;
+      var out = v.el.querySelector('[data-out="' + c.key + '"]');
+      if (out) out.textContent = c.step < 0.1 ? Number(v.state[c.key]).toFixed(2) : String(v.state[c.key]);
+    });
     kick(v);
   }
 
@@ -200,11 +205,11 @@
     if (el.getAttribute("data-mounted")) return;
     el.setAttribute("data-mounted", "1");
     var ctl = (def.controls || []).map(function (c) {
-      if (c.type === "range") return '<label class="gx-3d-c"><span>' + esc(c.label) + '</span><input type="range" data-k="' + c.key + '" min="' + c.min + '" max="' + c.max + '" step="' + c.step + '" value="' + c.value + '" /></label>';
+      if (c.type === "range") return '<label class="gx-3d-c"><span>' + esc(c.label) + '</span><input type="range" data-k="' + c.key + '" min="' + c.min + '" max="' + c.max + '" step="' + c.step + '" value="' + c.value + '" /><output class="gx-3d-val" data-out="' + c.key + '"></output></label>';
       return '<span class="gx-3d-c"><span>' + esc(c.label) + "</span>" + c.options.map(function (o) { return '<button type="button" data-k="' + c.key + '" data-v="' + o[0] + '"' + (o[0] === c.value ? ' class="on"' : "") + ">" + esc(o[1]) + "</button>"; }).join("") + "</span>";
     }).join("");
     el.innerHTML = '<div class="gx-3d-box"><canvas class="gx-3d-cv" aria-label="' + esc(def.title) + ' — 끌어서 돌리는 모형"></canvas><span class="gx-3d-hint">끌어서 돌린다</span>' +
-      '<button type="button" class="gx-3d-auto" data-auto="1">멈춤</button><i class="gx-3d-probe" hidden></i></div>' +
+      '<span class="gx-3d-btns"><button type="button" class="gx-3d-reset" data-reset-view="1">정면</button><button type="button" class="gx-3d-auto" data-auto="1">멈춤</button></span><i class="gx-3d-probe" hidden></i></div>' +
       (ctl ? '<div class="gx-3d-ctl">' + ctl + "</div>" : "") + '<p class="gx-3d-read" hidden></p>' +
       "<figcaption><b>" + esc(def.title) + "</b> " + esc(def.caption || "") +
       '<span class="gx-3d-lg">' + (def.legend || []).map(function (l) { return '<span><i class="gx-lg gx-lg-' + l[0] + '"></i>' + esc(l[1]) + "</span>"; }).join("") + "</span></figcaption>";
@@ -217,6 +222,7 @@
     function setAuto(on) { v.auto = on; autoB.textContent = on ? "멈춤" : "돌리기"; kick(v); }
     setAuto(v.auto);
     autoB.addEventListener("click", function () { setAuto(!v.auto); });
+    el.querySelector("[data-reset-view]").addEventListener("click", function () { v.yaw = 0.6; v.pitch = 0.28; kick(v); draw(v); });
     v.canvas.addEventListener("pointerdown", function (e) { v.drag = { x: e.clientX, y: e.clientY, id: e.pointerId }; try { v.canvas.setPointerCapture(e.pointerId); } catch (x) { /* 잡지 못해도 돈다 */ } if (v.auto) setAuto(false); kick(v); });
     v.canvas.addEventListener("pointermove", function (e) {
       if (!v.drag || v.drag.id !== e.pointerId) return;

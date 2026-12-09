@@ -222,6 +222,9 @@ class Visual(unittest.TestCase):
             self.assertIn(s, app, s)
         self.assertIn("function mdSections(", app)
         self.assertIn("data-skim", app)           # 요점 · 그림만 보기
+        for s in ("renderGlossary", "gx-cite-pop", "data-code-copy", "data-zoom-fig", "syncMeta", "gxBackupPayload"):
+            self.assertIn(s, app, s)
+        self.assertIn("data-reset-view", (DOCS / "genomics-3d.js").read_text(encoding="utf-8"))
 
     def test_supercoil_model_obeys_linking_number(self):
         """초나선 모형은 그림이 아니라 계산이다 — 평평한 원은 뒤틀림 0, 8자는 음의 뒤틀림, 연결수가 정수면 띠가 한 바퀴 돌아 제자리로 닫힌다."""

@@ -130,11 +130,16 @@ class Wiring(unittest.TestCase):
         learn = (DOCS / "learn.js").read_text(encoding="utf-8")
         self.assertIn("r.status === 401", learn)
 
+    def test_ext_tracks_and_dynamic_stage_count(self):
+        self.assertIn('id="extTracks"', (DOCS / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("renderExtTracks", (DOCS / "app.js").read_text(encoding="utf-8"))
+        self.assertNotIn("5단계", (DOCS / "ailab.html").read_text(encoding="utf-8"))
+
 
 class Theme(unittest.TestCase):
     """밝은 화면(기본) / 어두운 화면 — 2026-11-23 vNext Phase 1. 색은 style.css 맨 위 변수 두 묶음에만 있다."""
 
-    PAGES = ("index.html", "papers.html", "search.html", "whatsnew.html", "ailab.html", "ailab-basics.html", "atlas3d.html")
+    PAGES = ("index.html", "papers.html", "search.html", "whatsnew.html", "ailab.html", "ailab-basics.html", "atlas3d.html", "genomics.html")
 
     def test_pages_load_theme_before_the_stylesheet(self):
         # 스타일보다 먼저 읽어야 첫 그림 전에 html[data-theme] 가 걸린다(어두운 화면을 고른 사람에게 흰 화면이 번쩍이지 않게)
