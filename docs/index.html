@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 대화형 퀴즈 (KMLE · USMLE · 영상)</title>
-<script src="theme.js?v=71"></script>
-<link rel="stylesheet" href="style.css?v=71" />
+<script src="theme.js?v=72"></script>
+<link rel="stylesheet" href="style.css?v=72" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#f3f6fa" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -37,9 +37,23 @@
 
 <!-- 설정 화면 -->
 <section id="setup" class="card">
-  <div class="row">
-    <button id="dueStartBtn" class="primary hidden" title="복습 예정일이 된 학습 목표마다 한 문항 — 종목 선택과 무관하게 모아 풉니다">🔔 오늘 다시 풀 것</button>
+  <div id="todayBox" class="today">
+    <div class="today-head">
+      <h2>오늘의 학습</h2>
+      <div class="chips today-mins" role="group" aria-label="오늘 쓸 시간">
+        <button type="button" class="chip" data-min="10" aria-pressed="false">10분</button>
+        <button type="button" class="chip" data-min="20" aria-pressed="true">20분</button>
+        <button type="button" class="chip" data-min="30" aria-pressed="false">30분</button>
+      </div>
+    </div>
+    <p id="todayPlan" class="today-plan"></p>
+    <div class="today-actions">
+      <button id="todayStartBtn" class="primary">▶ 오늘의 학습</button>
+      <button id="dueStartBtn" class="hidden" title="복습 예정일이 된 학습 목표마다 한 문항 — 종목 선택과 무관하게 모아 풉니다">🔔 복습만 풀기</button>
+      <span id="todayStreak" class="muted small"></span>
+    </div>
   </div>
+  <p class="setup-sub">직접 골라 풀기</p>
   <div class="row deckrow">
     <label id="deckLabel">종목</label>
     <div id="deckChips" class="chips" role="group" aria-labelledby="deckLabel">
@@ -56,6 +70,7 @@
       <label for="mode">학습 구역</label>
       <select id="mode">
         <optgroup label="새로 풀기">
+          <option value="today">오늘의 학습 (복습 → 🎯 약점 · ⚖️ 기본 — 정한 시간만큼)</option>
           <option value="latest" selected>최신 세트 (가장 최근에 만든 문항)</option>
           <option value="unsolved">안 푼 문항 (누적 중 아직 안 푼 것)</option>
           <option value="mix">🎯⚖️ 두 칸 섞어 풀기 (약점 4 : 기본 6 — 안 푼 문항)</option>
@@ -229,21 +244,34 @@
 </footer>
 
 <script src="questions.js"></script>
-<script src="questions_kmle_content.js"></script>
-<script src="questions_usmle.js"></script>
-<script src="questions_imaging.js"></script>
-<script src="concepts.js"></script>
+<script src="q/manifest.js"></script>
+<script>
+/* 문항 · 정리본 번들 — 조각(docs/q/, 문항은 달별 · 정리본은 과별)으로 읽는다(2026-12-09 pipelines/web_chunks.py).
+   주소에 내용 해시(?h=)가 붙어 바뀌지 않은 조각은 다시 받지 않는다(sw.js 가 따로 캐시한다).
+   목록(q/manifest.js)에 없는 종류는 옛 통짜 파일로 읽는다 — 목록이 아직 없거나 못 받았을 때도 앱이 열린다.
+   document.write 를 쓰는 까닭: 뒤따르는 app.js 가 읽기 전에 이 순서대로 다 실행돼야 한다. */
+(function () {
+  var B = window.MEDKOS_BUNDLES || {}, h = "";
+  [["kmle", "questions_kmle_content.js"], ["usmle", "questions_usmle.js"],
+   ["imaging", "questions_imaging.js"], ["concepts", "concepts.js"]].forEach(function (k) {
+    var list = B[k[0]];
+    if (list && list.length) list.forEach(function (f) { h += '<script src="' + f[0] + "?h=" + f[1] + '"><\/script>'; });
+    else h += '<script src="' + k[1] + '"><\/script>';
+  });
+  document.write(h);
+})();
+</script>
 <script src="related.js"></script>
 <script src="weights.js"></script>
 <script src="atlas3d-lesions.js"></script>
 <!-- 앱 코드는 ?v=<sw.js VERSION 번호> 로 부른다(2026-11-02) — GitHub Pages 는 파일마다 10분(max-age=600) 따로 캐시해서
      배포 직후 새 index.html 이 옛 app.js 와 만나 첫 화면이 멈췄다. app.js·learn.js·style.css 등을 고치면 sw.js VERSION 과 함께 올린다. -->
-<script src="zoom.js?v=71"></script>
-<script src="analytics.js?v=71"></script>
-<script src="synckey.js?v=71"></script>
-<script src="learn.js?v=71"></script>
-<script src="app.js?v=71"></script>
-<script src="ink.js?v=71"></script>
-<script src="pwa.js?v=71"></script>
+<script src="zoom.js?v=72"></script>
+<script src="analytics.js?v=72"></script>
+<script src="synckey.js?v=72"></script>
+<script src="learn.js?v=72"></script>
+<script src="app.js?v=72"></script>
+<script src="ink.js?v=72"></script>
+<script src="pwa.js?v=72"></script>
 </body>
 </html>

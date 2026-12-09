@@ -226,6 +226,19 @@ merge=medkos-state`) + `pipelines/merge_state.py`(union/최댓값)가 자동 병
   **쓱쓱 지우기 완화 · 선 매끄럽게 · 균일 굵기 선택(같은 날 · v57)** — ① `isScribble`(`travel >= 120`, `diag * 3.9`, `dot < -0.72`, `rev >= 4`) 및 `findScribbleHits`(`tol + 2`, 2구간 이상 교차) 강화로 한글 오지움 방지 ② 시작·끝점과 급한 꺾임은 고정하고 중간 잔떨림만 정리하는 `smoothStroke` + `색 · 굵기` 내 `선 매끄럽게(원본/보통/부드럽게)` · `균일 굵기`/`끝 가늘게` 선택 UI.
   회귀: `python pipelines/test_ink.py`.
 
+- **번들 조각(2026-12-09)** — 첫 화면이 읽던 통짜 번들 넷(문항 셋 + 정리본, 43 MB)을 조각으로 나눴다: 문항은 만든 달별
+  `docs/q/<kmle|usmle|imaging>-<YYYY-MM>.js`, 정리본은 과별 `docs/q/concepts-<id 둘째 마디>.js`, 목록 `docs/q/manifest.js`
+  (`pipelines/web_chunks.py` — 내보내기 스크립트 넷이 저마다 자기 종류만 쓴다). 지난달 조각은 내용이 그대로라 다시 받지 않는다.
+  `index.html` 이 목록을 읽어 `?h=<내용 해시>` 를 붙여 순서대로 싣고(목록에 없는 종류는 옛 통짜 파일로 — 병합 뒤 첫 발행 전까지의 대비),
+  `sw.js` 는 조각을 앱 버전과 따로 된 캐시(`CHUNKS`)에 cache-first 로 둔다 — **`VERSION` 을 올려도 조각은 다시 받지 않는다.**
+  조각 · 목록은 파생물이다(손으로 고치지 않는다). 새 종류를 조각으로 바꾸면 `web_chunks.ORDER` · `index.html` 의 목록 · `sw.js` 를 함께.
+  회귀: `python pipelines/test_web_chunks.py`.
+- **오늘의 학습 · 과목 이름(2026-12-09)** — 첫 화면 맨 위 카드: 쓸 시간(10 · 20 · 30분 = 8 · 15 · 22문항)만 고르면 복습 예정(덱의 40 % 까지,
+  오래 밀린 순) → 안 푼 문항을 두 칸(약점 4 : 기본 6)으로 엮은 한 덱. 학습 구역 `today`, 규칙은 `app.js` 의 `<today-session>` 덩이
+  (`todayPlan` — DOM 없이 돈다 · `test_weak_track.py` 가 떼어 돌린다). 복습 문항에는 칸(track)을 붙이지 않는다 — 첫 풀이 비교에 섞이지 않게.
+  과목은 열쇠 하나로 묶는다: 글 문항(영어) · 영상 카드(한글 + `kmleTopic`) · 옛 번들(다른 한글) → `subjCanon`(영어 이름, 가중치 · 분석과 같다),
+  화면에는 한글(`SUBJ_KO`). 새 과목 이름이 생기면 `SUBJ_ALIAS` · `SUBJ_KO` 에 넣는다. 저장하는 값(오답 · 학습 기록의 subject)은 그대로 둔다.
+
 ## 두 칸 학습 — 🎯 약점 칸 · ⚖️ 기본 칸 (2026-11-29 사용자 결정)
 - 외부 시험(임상의학종합평가) 결과로 약한 과목 · 판단 단계(`design.target`)에 문항을 더 준다. 가중만 하면 한 과로 쏠리므로
   **약점 40 : 기본 60** 으로 나누고(`weak_weights.yaml` `track_ratio`), 기본 칸은 가중치를 보지 않는다(대조군).

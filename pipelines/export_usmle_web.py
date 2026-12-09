@@ -5,7 +5,8 @@ MedKOS 원칙: Markdown(content/usmle/*.md)이 원본, 웹 번들은 파생물�
 KMLE의 `quiz.py --export`(JSON→docs/questions.js)와 대칭이며, 이쪽은
 frontmatter가 붙은 .md 를 읽어 docs/questions_usmle.js 를 만든다.
 
-산출물: window.USMLE_QUESTIONS (docs/questions_usmle.js)
+산출물: window.USMLE_QUESTIONS — 달별 조각 docs/q/usmle-<YYYY-MM>.js + 목록 docs/q/manifest.js
+  (2026-12-09 web_chunks.py — 옛 통짜 파일 docs/questions_usmle.js 는 조각을 쓴 뒤 지운다)
   각 레코드: id, exam, step, subject, subtopic, type, difficulty,
              vignette, question, options[], answer(1-based), explanationText, source
 
@@ -183,18 +184,13 @@ def load_records() -> list[dict]:
 
 def main() -> int:
     records = load_records()
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    payload = json.dumps(records, ensure_ascii=False, indent=1)
-    OUT.write_text(
-        "// 자동 생성 파일 — 수정하지 마세요.\n"
-        "// 원본: content/usmle/*.md  →  `python pipelines/export_usmle_web.py`로 재생성\n"
-        "window.USMLE_QUESTIONS = " + payload + ";\n",
-        encoding="utf-8",
-    )
+    import web_chunks          # 여기서 읽는다 — 다른 내보내기가 이 모듈의 함수만 빌려 쓸 때는 필요 없다
+    web_chunks.write_array("usmle", "USMLE_QUESTIONS", records,
+                           source="content/usmle/*.md", script="export_usmle_web.py", legacy=OUT)
     steps = {}
     for r in records:
         steps[r["step"]] = steps.get(r["step"], 0) + 1
-    print(f"생성: {OUT.relative_to(ROOT)} ({len(records)}문항)  " + ", ".join(f"{k}:{v}" for k, v in sorted(steps.items())))
+    print(f"생성: {web_chunks.summary('usmle')} ({len(records)}문항)  " + ", ".join(f"{k}:{v}" for k, v in sorted(steps.items())))
     return 0
 
 

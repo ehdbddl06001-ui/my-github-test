@@ -1,6 +1,7 @@
 """export_concepts_web.py — content/concepts/**/*.md 를 웹 앱의 오답 뒤 학습 흐름용 번들로 내보낸다.
 
-산출물: window.MEDKOS_CONCEPTS (docs/concepts.js) = {개념 id: 정리본}
+산출물: window.MEDKOS_CONCEPTS = {개념 id: 정리본} — 과별 조각 docs/q/concepts-<과>.js + 목록 docs/q/manifest.js
+  (2026-12-09 web_chunks.py — 옛 통짜 파일 docs/concepts.js 는 조각을 쓴 뒤 지운다)
   · 본문은 Markdown → HTML 을 여기서 허용 태그만 남겨 정화한다(concepts.sanitize). 앱이 한 번 더 정화한다.
   · 도식은 SVG 문자열이 아니라 **배치(geometry)** 로 싣는다 — 앱이 createElementNS·textContent 로 그려
     콘텐츠 글자가 마크업으로 해석될 길이 없고, 사례 경로·선택한 오답의 갈림 지점을 그 자리에서 표시한다.
@@ -167,13 +168,10 @@ def main() -> int:
     data, errors = build()
     for e in errors:
         print("  ⚠" if "[WARN]" in e else "  ✗", e)
-    OUT.write_text(
-        "// 자동 생성 파일 — 수정하지 마세요.\n"
-        "// 원본: content/concepts/**/*.md  →  `python pipelines/export_concepts_web.py`로 재생성\n"
-        "window.MEDKOS_CONCEPTS = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n",
-        encoding="utf-8", newline="\n",
-    )
-    print(f"생성: {OUT.relative_to(ROOT)} ({len(data)}개 정리본)")
+    import web_chunks
+    web_chunks.write_object("concepts", "MEDKOS_CONCEPTS", data,
+                            source="content/concepts/**/*.md", script="export_concepts_web.py", legacy=OUT)
+    print(f"생성: {web_chunks.summary('concepts')} ({len(data)}개 정리본)")
     return 1 if blocking(errors) else 0
 
 

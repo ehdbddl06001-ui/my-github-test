@@ -7,7 +7,8 @@ export_imaging_web.py — content/imaging/**/*.md(오픈데이터 실제 영상 
 로 옮기고, 이 스크립트가 카드를 `docs/questions_imaging.js` 로 묶어 홈페이지·PWA 의
 「🩻 영상」 덱에 띄운다. export_kmle_web.py / export_usmle_web.py 와 대칭이다.
 
-산출물: window.IMAGING_QUESTIONS (docs/questions_imaging.js)
+산출물: window.IMAGING_QUESTIONS — 달별 조각 docs/q/imaging-<YYYY-MM>.js + 목록 docs/q/manifest.js
+  (2026-12-09 web_chunks.py — 옛 통짜 파일 docs/questions_imaging.js 는 조각을 쓴 뒤 지운다)
   각 레코드: id, exam="imaging", style(kmle_style|usmle_style), subject, subtopic, type,
              difficulty, created, vignette, question, options[], answer(1-based),
              explanationItems[], explanationText, source,
@@ -155,14 +156,16 @@ def write_bundle(records: list[dict], out: Path = OUT) -> None:
 
 
 def main() -> int:
+    import web_chunks
     records = load_records()
-    write_bundle(records)
+    web_chunks.write_array("imaging", "IMAGING_QUESTIONS", records,
+                           source="content/imaging/**/*.md", script="export_imaging_web.py", legacy=OUT)
     by_style: dict[str, int] = {}
     with_img = 0
     for r in records:
         by_style[r["style"]] = by_style.get(r["style"], 0) + 1
         with_img += 1 if r["figureImg"] else 0
-    print(f"생성: {OUT.relative_to(ROOT)} ({len(records)}문항, 영상 {with_img})  "
+    print(f"생성: {web_chunks.summary('imaging')} ({len(records)}문항, 영상 {with_img})  "
           + ", ".join(f"{k}:{v}" for k, v in sorted(by_style.items())))
     return 0
 
