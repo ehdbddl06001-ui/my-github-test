@@ -8,7 +8,8 @@ export_kmle_web.py — content/kmle/**/*.md 를 웹 퀴즈용 JS 번들로 내�
 MedKOS 원칙: Markdown(content/kmle/**/*.md)이 원본, 이 번들은 파생물이다.
 export_usmle_web.py 와 대칭이며 파싱 로직을 재사용한다(step/exam_subject 없음).
 
-산출물: window.KMLE_CONTENT_QUESTIONS (docs/questions_kmle_content.js)
+산출물: window.KMLE_CONTENT_QUESTIONS — 달별 조각 docs/q/kmle-<YYYY-MM>.js + 목록 docs/q/manifest.js
+  (2026-12-09 web_chunks.py — 옛 통짜 파일 docs/questions_kmle_content.js 는 조각을 쓴 뒤 지운다)
   app.js 가 기존 window.KMLE_QUESTIONS(레거시)와 합쳐서 KMLE 덱을 만든다.
 
 사용: python pipelines/export_kmle_web.py
@@ -29,6 +30,7 @@ from export_usmle_web import (
 )
 from question_design import design_record, review_status
 from concepts import learning_fields
+import web_chunks
 
 ROOT = Path(__file__).resolve().parent.parent
 KMLE_DIR = ROOT / "content" / "kmle"
@@ -83,15 +85,9 @@ def load_records() -> list[dict]:
 
 def main() -> int:
     records = load_records()
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    payload = json.dumps(records, ensure_ascii=False, indent=1)
-    OUT.write_text(
-        "// 자동 생성 파일 — 수정하지 마세요.\n"
-        "// 원본: content/kmle/**/*.md  →  `python pipelines/export_kmle_web.py`로 재생성\n"
-        "window.KMLE_CONTENT_QUESTIONS = " + payload + ";\n",
-        encoding="utf-8",
-    )
-    print(f"생성: {OUT.relative_to(ROOT)} ({len(records)}문항)")
+    web_chunks.write_array("kmle", "KMLE_CONTENT_QUESTIONS", records,
+                           source="content/kmle/**/*.md", script="export_kmle_web.py", legacy=OUT)
+    print(f"생성: {web_chunks.summary('kmle')} ({len(records)}문항)")
     return 0
 
 

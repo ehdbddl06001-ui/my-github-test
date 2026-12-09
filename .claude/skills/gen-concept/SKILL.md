@@ -344,6 +344,6 @@ RxNorm(약)·MeSH(약군)에서 정확히 일치해야 verified.json 에 들어�
 ```
 python pipelines/concepts.py                     # 정리본 계약·도식 크기·근거 표시·판형 2 예산·분량·중복 검사(오류 0이어야 함 — 끝줄이 오류 · 경고 수를 센다)
 python pipelines/lint_questions.py <objective 를 붙인 문항들>
-python pipelines/export_concepts_web.py          # docs/concepts.js (publish.py 가 자동 실행하지만 미리 확인)
+python pipelines/export_concepts_web.py          # docs/q/concepts-<과>.js (publish.py 가 자동 실행하지만 미리 확인)
 ```
 정리본을 만들었으면 과별 PDF 학습서는 다음 06:30 KST 실행이 자동으로 반영한다(`.github/workflows/books.yml`).

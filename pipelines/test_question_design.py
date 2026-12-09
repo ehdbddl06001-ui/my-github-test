@@ -73,8 +73,11 @@ class ReviewExamples(unittest.TestCase):
         """검토용 예시는 content/ 밖에 있어 일일 배포·웹 번들에 섞이지 않는다."""
         for p in EXAMPLES:
             self.assertNotIn("content", p.relative_to(ROOT).parts)
-        bundle = (ROOT / "docs" / "questions_kmle_content.js").read_text(encoding="utf-8")
-        self.assertNotIn("review-kmle-", bundle)
+        legacy = ROOT / "docs" / "questions_kmle_content.js"          # 2026-12-09 부터는 달별 조각 docs/q/kmle-*.js
+        files = sorted((ROOT / "docs" / "q").glob("kmle-*.js")) + ([legacy] if legacy.exists() else [])
+        self.assertTrue(files, "KMLE 웹 번들이 없다")
+        for f in files:
+            self.assertNotIn("review-kmle-", f.read_text(encoding="utf-8"), f.name)
 
 
 class FormatChecks(unittest.TestCase):
