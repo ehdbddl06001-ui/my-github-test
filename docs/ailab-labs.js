@@ -82,8 +82,10 @@
     out += S.line(X(t), o.y - 10, X(t), Y(0) + 4, "s-ink w2 dash");
     out += S.text(X(t), o.y - 14, o.tLabel || "임계값", "t b", "middle");
     if (o.labels !== false) {
-      out += S.text(X(o.mu0), Y(U.pdf(0) * w0) - 6, o.l0 || "질환 없음", "t-m", "middle");
-      out += S.text(X(o.mu1), Y(U.pdf(0) * w1) - 6, o.l1 || "질환 있음", "t-a", "middle");
+      var l0 = o.l0 || "질환 없음", l1 = o.l1 || "질환 있음";
+      var near = X(o.mu1) - X(o.mu0) < (l0.length + l1.length) * 6 + 10;      // 두 봉우리가 가까우면 이름표가 겹친다 — 바깥쪽으로 벌린다
+      out += S.text(X(o.mu0) + (near ? 6 : 0), Y(U.pdf(0) * w0) - 6, l0, "t-m", near ? "end" : "middle");
+      out += S.text(X(o.mu1) - (near ? 6 : 0), Y(U.pdf(0) * w1) - 6, l1, "t-a", near ? "start" : "middle");
     }
     return out;
   };
