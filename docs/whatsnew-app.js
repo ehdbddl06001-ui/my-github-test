@@ -39,6 +39,7 @@
     if (d.type === "kmle" || d.type === "usmle" || d.type === "imaging") return "index.html?q=" + id;
     if (d.type === "concept") return "index.html?concept=" + id;
     if (d.type === "paper") return "papers.html?id=" + id;
+    if (d.type === "ailab" && String(d.id).indexOf("ailab-basics-") === 0) return "ailab-basics.html#" + id;
     if (d.type === "ailab") return "ailab.html#card-" + id;
     return "search.html";
   }

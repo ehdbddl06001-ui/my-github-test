@@ -89,6 +89,7 @@
     if (d.type === "kmle" || d.type === "usmle" || d.type === "imaging") return { href: "index.html?q=" + id, label: "🧠 앱에서 풀기 →" };
     if (d.type === "concept") return { href: "index.html?concept=" + id, label: "📖 정리본 열기 →" };
     if (d.type === "paper") return { href: "papers.html?id=" + id, label: "📄 논문 보기 →" };
+    if (d.type === "ailab" && String(d.id).indexOf("ailab-basics-") === 0) return { href: "ailab-basics.html#" + id, label: "🧪 AI 기초 실험실에서 열기 →" };
     if (d.type === "ailab") return { href: "ailab.html#card-" + id, label: "🤖 AI랩 열기 →" };
     if (d.type === "lesion") return { href: "atlas3d.html#lesion=" + id, label: "🧊 3D 병변 보기 →" };
     return null;

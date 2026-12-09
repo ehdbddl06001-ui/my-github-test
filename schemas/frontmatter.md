@@ -67,7 +67,7 @@ MedKOS의 모든 `.md` 파일은 최상단에 `---` 로 감싼 YAML frontmatter�
 
 | 필드 | 예시 | 설명 |
 |------|------|------|
-| `kind` | `project` | 카드 성격: `project`(공개 프로젝트 분석)·`roadmap`(커리큘럼)·`weekly`(주간 실습)·`concept`(개념)·`mentor`(클로드와의 논의 노트)·`deepdive`(완료 주차 심화)·`log`(실제 실행 결과 로그)·`quest`(주차 밖 독립 심화 퀘스트) |
+| `kind` | `project` | 카드 성격: `project`(공개 프로젝트 분석)·`roadmap`(커리큘럼)·`weekly`(주간 실습)·`concept`(개념)·`mentor`(클로드와의 논의 노트)·`deepdive`(완료 주차 심화)·`log`(실제 실행 결과 로그)·`quest`(주차 밖 독립 심화 퀘스트)·`basics`(AI 기초 실험실 — 0주차 체험 카드) |
 | `framework` | `Keras 3` | 사용 프레임워크/스택 (Keras·PyTorch·MONAI 등) |
 | `arch` | `3D U-Net` | 모델 구조 이름 (U-Net·ResNet·ViT·Transformer 등) |
 | `modality` | `brain-mri` | 데이터 양식 키 (`brain-mri`·`ecg`·`chest-xray`·`ct`·`path`·`derm`·`fundus`·`tabular`·`text`) |
@@ -85,6 +85,14 @@ MedKOS의 모든 `.md` 파일은 최상단에 `---` 로 감싼 YAML frontmatter�
 `## Instructions`(지시어/프롬프트가 뭘 시키는지 해설)·`## Exercises`·`## Resources`.
 `confidence`는 공식 문서 기반이면 `high`, 정리·해석이 섞이면 `medium`. 결정론적인 것(주차
 선정·데이터셋 목록)은 `pipelines/datasets.py`가 맡고, 카드는 해석·학습 노트를 담는다.
+
+**AI 기초 실험실 카드(`kind: basics`)** — 12주 실습 앞의 0주차. `content/ailab/basics/ailab-basics-NN.md`, 번들은
+`docs/ailab_basics.js`(`export_ailab_basics_web.py`), 화면은 `docs/ailab-basics.html`. 12주 피드(`docs/ailab.js`)에는 싣지 않는다.
+추가 필드: `stage`(1~5 — 진단검사의 눈 · 모델이 배우는 법 · 검증 · 연구 설계의 눈 · 지금의 AI) · `order`(단계 안 순서) ·
+`lab`(실험 위젯 열쇠 — `docs/ailab-labs*.js` 의 `LAB("<열쇠>", …)` 에 있어야 하고 카드 하나에 하나) · `subtopic`(카드 제목) ·
+`minutes` · `bridge`(닿는 과목 목록). 본문 절은 이 이름 · 순서 그대로: `## 한 줄` · `## 개념` · `## 실험` ·
+`## 통계 · 예방의학 연결` · `## 검증 체크` · `## 퀴즈`(문항 셋 — `### 발문` · `1.`~`4.` · `정답: n` · `해설:`).
+「실험」 절은 위젯에 실제로 있는 조절 이름만 굵게 적는다. 검사: `python pipelines/export_ailab_basics_web.py --check`.
 
 **멘토(논의) 노트(`kind: mentor`)** — 클로드와 심화학습·코드보완·새기능을 토론하는 통로.
 `content/ailab/mentor/mentor-YYYY-Www.md`에 쌓이며 섹션 골격은 `## Overview`·`## 심화 학습`·
