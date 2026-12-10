@@ -67,7 +67,7 @@ MedKOS의 모든 `.md` 파일은 최상단에 `---` 로 감싼 YAML frontmatter�
 
 | 필드 | 예시 | 설명 |
 |------|------|------|
-| `kind` | `project` | 카드 성격: `project`(공개 프로젝트 분석)·`roadmap`(커리큘럼)·`weekly`(주간 실습)·`concept`(개념)·`mentor`(클로드와의 논의 노트)·`deepdive`(완료 주차 심화)·`log`(실제 실행 결과 로그)·`quest`(주차 밖 독립 심화 퀘스트) |
+| `kind` | `project` | 카드 성격: `project`(공개 프로젝트 분석)·`roadmap`(커리큘럼)·`weekly`(주간 실습)·`concept`(개념)·`mentor`(클로드와의 논의 노트)·`deepdive`(완료 주차 심화)·`log`(실제 실행 결과 로그)·`quest`(주차 밖 독립 심화 퀘스트)·`basics`(AI 기초 실험실 — 0주차 체험 카드)·`paper-prep`(도전! 논문 준비 트랙) |
 | `framework` | `Keras 3` | 사용 프레임워크/스택 (Keras·PyTorch·MONAI 등) |
 | `arch` | `3D U-Net` | 모델 구조 이름 (U-Net·ResNet·ViT·Transformer 등) |
 | `modality` | `brain-mri` | 데이터 양식 키 (`brain-mri`·`ecg`·`chest-xray`·`ct`·`path`·`derm`·`fundus`·`tabular`·`text`) |
@@ -85,6 +85,39 @@ MedKOS의 모든 `.md` 파일은 최상단에 `---` 로 감싼 YAML frontmatter�
 `## Instructions`(지시어/프롬프트가 뭘 시키는지 해설)·`## Exercises`·`## Resources`.
 `confidence`는 공식 문서 기반이면 `high`, 정리·해석이 섞이면 `medium`. 결정론적인 것(주차
 선정·데이터셋 목록)은 `pipelines/datasets.py`가 맡고, 카드는 해석·학습 노트를 담는다.
+
+**AI 기초 실험실 카드(`kind: basics`)** — 12주 실습 앞의 0주차. `content/ailab/basics/ailab-basics-NN.md`, 번들은
+`docs/ailab_basics.js`(`export_ailab_basics_web.py`), 화면은 `docs/ailab-basics.html`. 12주 피드(`docs/ailab.js`)에는 싣지 않는다.
+추가 필드: `stage`(1~7 — 진단검사의 눈 · 모델이 배우는 법 · 검증 · 연구 설계의 눈 · 지금의 AI · 연구의 빈 곳 · 먼 곳에서 온 아이디어) ·
+`order`(단계 안 순서) · `group`(선택 — 단계 안의 묶음 이름, 6 · 7단계 카드에 붙인다) ·
+`lab`(실험 위젯 열쇠 — `docs/ailab-labs*.js` 의 `LAB("<열쇠>", …)` 에 있어야 하고 카드 하나에 하나) · `subtopic`(카드 제목) ·
+`minutes` · `bridge`(닿는 과목 목록). 본문 절은 이 이름 · 순서 그대로: `## 한 줄` · `## 개념` · `## 실험` ·
+`## 통계 · 예방의학 연결` · `## 검증 체크` · (`## 연구로 잇기` — 6단계부터 필수) · `## 퀴즈`(문항 셋 — `### 발문` · `1.`~`4.` · `정답: n` · `해설:`).
+`## 연구로 잇기` 는 굵은 머리말 다섯 줄(**이미 이어진 곳** · **아직 빈 곳** · **연구 질문 예** · **필요한 자료 · 도구** · **내 첫 걸음**),
+7단계는 여기에 **내 생각거리 — 검증 안 된 추측** 한 줄을 더한다. 7단계의 `## 통계 · 예방의학 연결` 은 화면에 「의학과 닿는 자리」로 나온다.
+「실험」 절은 위젯에 실제로 있는 조절 이름만 굵게 적는다. 검사: `python pipelines/export_ailab_basics_web.py --check`.
+선택 필드 `deep` — 3분으로 끝내지 않고 더 깊이 읽을 유전체학 창의 글 id(`genomics-chNN` · `genomics-pNN`, 실제로 있어야 한다).
+
+## 유전체학 창(`type: genomics`) — 2026-12-09
+`content/genomics/`. 공통 필수(id · type · topic · date · confidence)에 더해 `kind` 와 `subtopic`(제목). 번들 `docs/genomics.js`
+(`export_genomics_web.py`), 화면 `docs/genomics.html`. 검사: `python pipelines/export_genomics_web.py --check`.
+
+**장(`kind: chapter`)** — `chapters/genomics-chNN.md`. 교과서 T. A. Brown, *Genomes 5*(2023)의 장 순서만 따른다(본문은 새로 쓴다).
+필드: `part`(1~4) · `chapter`(1~18 — 부와 영어 장 제목은 스크립트의 `CHAPTERS` 표와 맞아야 한다) · `status`(`outline` | `full`) ·
+`labs`(화면의 실험 위젯 열쇠 목록) · `problems`(이 장에서 갈라지는 스레드 id 목록) · `minutes`.
+본문 절: `## 한눈에` · `## 열쇠 낱말` · `## 열린 물음`(뼈대도 필수), `full` 이면 더해서 `## 깊이 읽기`(4,000자 이상, `###` 소절) ·
+`## 스스로 묻기`(`### 질문` + 답, 5개 이상) · `## 의학과 닿는 자리` · `## 더 읽을 것`(번호 목록).
+
+**열린 문제 스레드(`kind: problem`)** — `problems/genomics-pNN.md`. 필드: `area`(닿는 수학 · 생물 분야 목록) · `chapters`(닿는 장 id — 그 장의
+`problems` 도 이 스레드를 가리켜야 한다) · `labs` · `status`(`open` | `parked` | `answered`) · `updated`.
+본문 절(이 이름 · 순서): `## 물음` · `## 알려진 것` · `## 아직 모르는 것` · `## 스레드` · `## 작은 실험` · `## 문헌`.
+`## 스레드` 의 차례는 `### Claude · YYYY-MM-DD` 또는 `### 나 · YYYY-MM-DD`(사용자의 글은 고치지 않고 그대로). Claude 가 던진 질문이 하나 이상 있어야 한다.
+`## 문헌` 은 번호 목록 3건 이상이고 줄마다 `PMID …` · `doi:10.…` · `arXiv:…` 가운데 하나가 있어야 한다 — 그 번호로 실제 대조한 것만 싣는다.
+
+**글 안의 지시줄(장 · 스레드 공통, 빈 줄로 띄운 한 줄)** — `::fig <열쇠>`(도해 — `docs/genomics-figs*.js` 의 `FIG`) · `::3d <열쇠>`(돌려 보는 모형 —
+`docs/genomics-3d.js` 의 `MODEL`) · `::lab <열쇠>`(화면의 실험 — frontmatter `labs` 에 있는 것) · `::video <유튜브 id 11자> | <제목> | <채널>`
+(oEmbed 로 확인한 것만 · 누르기 전에는 불러오지 않는다) · `> **요점**: …`(강조 상자). 깊이 읽기 장은 `###` 소절마다 요점 상자와, 장 전체에 그림 · 모형 3개 이상.
+스레드는 `## 알려진 것` 에 그림 · 모형 2개 이상. 가리키는 열쇠가 없으면 `--check` 가 막는다.
 
 **멘토(논의) 노트(`kind: mentor`)** — 클로드와 심화학습·코드보완·새기능을 토론하는 통로.
 `content/ailab/mentor/mentor-YYYY-Www.md`에 쌓이며 섹션 골격은 `## Overview`·`## 심화 학습`·
@@ -141,6 +174,16 @@ repo에 박아두는 것이 목적이다. `content/ailab/logs/ailab-YYYY-NNNN.md
 `step`이 붙는다). 홈페이지 🎯 심화 퀘스트 블록은 그 퀘스트에 귀속된 로그들을 **결과 목록**으로,
 카드의 `next_goal`을 **다음 목표**로 함께 보여준다. → "결과가 쌓이고 다음 목표가 갱신되는" 게
 MedKOS에서 그대로 보인다.
+
+**도전! 논문 준비(`kind: paper-prep`)** — 본과 3학년 PK·시험 리듬과 병행해 공개 데이터셋으로 SCI 투고를 준비하는 전용 트랙.
+`content/ailab/paper-prep/paper-prep-0N.md`, 번들은 `docs/research.js`(`export_research_web.py`), 화면은 `docs/research.html`.
+12주 피드(`docs/ailab.js`)에는 싣지 않는다.
+추가 필드: `track`(1..4) · `priority`(`main`|`sub`) · `stage`(`idea`|`literature`|`protocol`|`experiment`|`writing`|`submitted`) ·
+`pk_rotation` · `repo_target`(`ecg-lab`|`medkos`|`separate`) · `external_repo_url`(선택) · `datasets[]` · `genomics_links[]` ·
+`target_journals[]` · `updated`.
+본문 절 순서: `## 한 줄 가설` · `## 6단계 마일스톤`(`### 1.`~`6.`) · `## 이번 주 15분 미션` · `## 확정된 결정` ·
+`## 아직 고민 중인 쟁점` · `## 연구 대화 스레드`(`### Claude · YYYY-MM-DD` / `### 나 · YYYY-MM-DD`) · `## 연결된 자료`.
+검사: `python pipelines/export_research_web.py --check`.
 
 ## 문제형(`kmle`/`usmle`) 추가 필수 필드
 

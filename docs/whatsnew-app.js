@@ -1,14 +1,14 @@
-// 새 자료 화면 — window.MEDKOS_INDEX(search-index.js)를 만든 날짜순으로 보여주고 앱 내 항목으로 바로 연결한다.
+// 새 자료 화면 — window.MEDKOS_WHATSNEW(whatsnew-index.js, 경량) 또는 window.MEDKOS_INDEX 를 날짜순으로 보여주고 앱 내 항목으로 연결한다.
 (function () {
   "use strict";
-  var DATA = window.MEDKOS_INDEX || {};
+  var DATA = window.MEDKOS_WHATSNEW || window.MEDKOS_INDEX || {};
   var DOCS = (DATA.docs || []).filter(function (d) { return d.date; });
   var SEEN_KEY = "medkos_whatsnew_seen";   // 마지막으로 "여기까지 봤음" 누른 날짜
   var DAY_CAP = 15, expandedDays = {};
 
   var TYPE_LABEL = {
     kmle: "KMLE", usmle: "USMLE", paper: "논문", concept: "정리본",
-    ailab: "AI랩", basic: "기초의학", disease: "질환", drug: "약물", imaging: "영상"
+    ailab: "AI랩", genomics: "유전체학", basic: "기초의학", disease: "질환", drug: "약물", imaging: "영상"
   };
   var REPO = DATA.repo || "";
   var BRANCH = DATA.branch || "main";
@@ -39,7 +39,10 @@
     if (d.type === "kmle" || d.type === "usmle" || d.type === "imaging") return "index.html?q=" + id;
     if (d.type === "concept") return "index.html?concept=" + id;
     if (d.type === "paper") return "papers.html?id=" + id;
+    if (d.type === "ailab" && String(d.id).indexOf("ailab-basics-") === 0) return "ailab-basics.html#" + id;
+    if (d.type === "ailab" && String(d.id).indexOf("paper-prep-") === 0) return "research.html#" + id;
     if (d.type === "ailab") return "ailab.html#card-" + id;
+    if (d.type === "genomics") return "genomics.html#" + id;
     return "search.html";
   }
   function weekday(iso) {

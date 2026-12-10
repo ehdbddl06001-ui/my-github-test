@@ -6,22 +6,31 @@
      늘 하루 전 세트가 보임). 지금은 네트워크가 되면 최신 번들을 바로 쓰고, 느리거나 오프라인이면 캐시.
      서버가 ETag/304 로 답하므로 바뀌지 않은 번들은 실제로 다시 받지 않는다.
    - 영상·아이콘(assets/, icons/)은 cache-first: 내용이 바뀌지 않는 파일이다.
+   - 문항 · 정리본 조각(q/<이름>.js?h=<내용 해시>)도 cache-first — 내용이 바뀌면 목록(q/manifest.js)의 해시가 바뀌어
+     주소가 달라진다. 앱 버전을 올려도 지우지 않는 따로 된 캐시(CHUNKS)에 두어, 배포 때마다 43 MB 를 다시 받지 않는다.
+     목록은 데이터 번들처럼 network-first — 새 문항이 생기면 목록이 바뀌고 「새 자료」 토스트가 뜬다.
    - /api/ (Cloudflare Pages Functions, 오답 동기화)는 캐시하지 않는다.
    경로는 전부 상대경로라 GitHub Pages(/my-github-test/)와 Cloudflare Pages(/) 어디서든 같다. */
 "use strict";
 
-const VERSION = "medkos-v71";   // 올리면 index.html 의 ?v= 도 같은 번호로(test_sync_key 가 본다)
+const VERSION = "medkos-v80";   // 올리면 index.html 의 ?v= 도 같은 번호로(test_sync_key 가 본다)
+const CHUNKS = "medkos-chunks-v1";   // 문항 · 정리본 조각 — VERSION 과 따로 산다
 const DATA_TIMEOUT_MS = 8000;   // 이 시간 안에 네트워크 응답이 없으면 캐시로 먼저 보여 준다
 const SHELL = [
-  "./", "./index.html", "./style.css", "./theme.js", "./app.js", "./ink.js", "./learn.js", "./synckey.js", "./pwa.js", "./manifest.webmanifest",
+  "./", "./index.html", "./style.css", "./theme.js", "./app.js", "./ink.js", "./learn.js", "./synckey.js", "./tracks-sync.js", "./pwa.js", "./manifest.webmanifest",
   "./zoom.js", "./analytics.js",
   "./papers.html", "./papers-app.js", "./ailab.html", "./ailab-app.js",
+  "./research.html", "./research.css", "./research-app.js",
+  "./ailab-basics.html", "./ailab-basics.css", "./ailab-basics-app.js", "./ailab-labs.js", "./ailab-labs-2.js", "./ailab-labs-3.js", "./ailab-labs-4.js",
   "./atlas3d.html", "./atlas3d.css", "./atlas3d-app.js",
+  "./genomics.html", "./genomics.css", "./genomics-app.js", "./genomics-ink.js",
+  "./genomics-figs.js", "./genomics-figs-ch01.js", "./genomics-figs-ch04.js", "./genomics-figs-ch07.js", "./genomics-figs-p12.js", "./genomics-figs-p34.js", "./genomics-3d.js",
   "./search.html", "./search-app.js", "./whatsnew.html", "./whatsnew-app.js",
   "./icons/icon-192.png", "./icons/icon-512.png",
 ];
-const DATA_RE = /\/(questions[^/]*\.js|search-index\.js|papers\.js|ailab\.js|atlas3d-data\.js|atlas3d-lesions\.js|concepts\.js|related\.js|weights\.js)$/;
+const DATA_RE = /\/(q\/manifest\.js|questions[^/]*\.js|search-index\.js|whatsnew-index\.js|papers\.js|ailab\.js|ailab_basics\.js|research\.js|genomics\.js|atlas3d-data\.js|atlas3d-lesions\.js|concepts\.js|related\.js|weights\.js)$/;
 const IMMUTABLE_RE = /\/(assets|icons)\//;
+const CHUNK_RE = /\/q\/[^/]+\.js$/;
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
@@ -34,7 +43,7 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== CHUNKS).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -76,6 +85,27 @@ async function cacheFirst(req) {
   return res;
 }
 
+/* 문항 · 정리본 조각: 해시가 붙은 주소는 내용이 바뀌지 않는다 → 캐시에 있으면 네트워크를 기다리지 않는다.
+   새로 받으면 같은 파일의 옛 해시 것을 지운다. 못 받았는데 옛 것이 있으면 그것으로(오프라인에서 낡은 조각이 빈 화면보다 낫다). */
+async function chunkFirst(req) {
+  const cache = await caches.open(CHUNKS);
+  const hit = await cache.match(req);
+  if (hit) return hit;
+  try {
+    const res = await fetch(req);
+    if (res && res.ok && res.status === 200) {
+      const old = await cache.keys(req, { ignoreSearch: true });
+      await cache.put(req, res.clone());
+      old.forEach((k) => { if (k.url !== req.url) cache.delete(k); });
+    }
+    return res;
+  } catch (err) {
+    const stale = await cache.match(req, { ignoreSearch: true });
+    if (stale) return stale;
+    throw err;
+  }
+}
+
 /* 문항 번들: network-first + 시간 제한.
    네트워크가 제때 답하면 그 응답(최신)을 쓰고 캐시를 갱신한다. 시간 안에 못 오거나 실패하면 캐시를 준다.
    시간 초과 뒤 늦게 도착한 응답도 캐시에 넣고, 캐시와 달라졌으면 페이지에 알려 「새 자료」 토스트를 띄운다. */
@@ -109,6 +139,7 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.includes("/api/")) return;              // 오답 동기화 API — 캐시 금지
   if (DATA_RE.test(url.pathname)) { e.respondWith(networkFirstData(req)); return; }
+  if (CHUNK_RE.test(url.pathname) && url.searchParams.has("h")) { e.respondWith(chunkFirst(req)); return; }
   if (IMMUTABLE_RE.test(url.pathname)) { e.respondWith(cacheFirst(req)); return; }
   e.respondWith(networkFirst(req));
 });

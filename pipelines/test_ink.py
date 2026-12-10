@@ -250,6 +250,27 @@ class Endpoint(unittest.TestCase):
         self.assertTrue(out["ref"].endswith("?ref=ink-data"))
         self.assertEqual(out["none"], [404, True])       # 「필기 없음」은 JSON 404 — 앱이 「서버 없음」과 구별한다
 
+    def test_genomics_notes_are_accepted_only_with_a_chapter_or_thread_id(self):
+        # 2026-12-09 — 유전체학 창의 장 · 열린 문제 스레드 필기. 종류는 허용 목록에, id 는 정해진 꼴만. 저장 자리는 같은 가지의 genomics 폴더.
+        out = run_node(FN % (
+            "out.target=[M.validTarget('genomics','genomics-ch04'),M.validTarget('genomics','genomics-p01'),M.validTarget('genomics','genomics-ch4'),"
+            "M.validTarget('genomics','kmle-2026-1859'),M.validTarget('genomics','genomics-ch04.x'),M.validTarget('genomics',''),M.validTarget('kmle','genomics-ch04')];"
+            "r=await M.onRequestPost({request:req('POST','',{exam:'genomics',id:'cn.a.b',env:envOk},'secret'),env:ENV});out.badPost=r.status;"
+            "r=await M.onRequestGet({request:req('GET','?exam=genomics&id=cn.a.b',null,'secret'),env:ENV});out.badGet=r.status;"
+            "r=await M.onRequestPost({request:req('POST','',{exam:'genomics',id:'genomics-ch04',env:{v:1,s:{x:1}}},'secret'),env:ENV});out.plain=r.status;"
+            "calls=gh((m)=>m==='PUT'?[201,{content:{sha:'g1'}}]:[500,{}]);"
+            "r=await M.onRequestPost({request:req('POST','',{exam:'genomics',id:'genomics-ch04',sha:null,env:envOk,device:'ipad'},'secret'),env:ENV});"
+            "out.ok=r.status;out.path=calls[0].m+' '+calls[0].path;out.branch=calls[0].body.branch;"
+            "out.stored=Object.keys(JSON.parse(Buffer.from(calls[0].body.content,'base64').toString('utf8'))).sort()"), module=True)
+        self.assertEqual(out["target"], [True, True, False, False, False, False, True])
+        self.assertEqual(out["badPost"], 400)
+        self.assertEqual(out["badGet"], 400)
+        self.assertEqual(out["plain"], 400)              # 유전체학 글도 암호문만
+        self.assertEqual(out["ok"], 200)
+        self.assertEqual(out["path"], "PUT contents/state/ink_sync/genomics/genomics-ch04.json")
+        self.assertEqual(out["branch"], "ink-data")
+        self.assertEqual(out["stored"], ["alg", "ct", "iv", "n", "updated", "v", "z"])
+
 
 @unittest.skipUnless(NODE, "node 없음")
 class Login(unittest.TestCase):
@@ -346,7 +367,8 @@ class Wiring(unittest.TestCase):
         self.assertIn("MEDKOS_INK.conceptButton(box, c.id)", learn)
         self.assertIn("load, concept, STATUS, flagsOf, setFlag,", learn)
         self.assertIn('L.setFlag(UI.st.q, "want_note"', ink)            # 맞힌 문항도 정리본 큐로
-        self.assertIn('new Set(["kmle", "usmle", "imaging", "variant", "concept", "meta"])', fn)
+        self.assertIn('new Set(["kmle", "usmle", "imaging", "variant", "concept", "meta", "genomics"])', fn)   # + 유전체학 글(2026-12-09)
+        self.assertIn('const EXAMS = ["kmle", "usmle", "imaging", "variant", "concept"];', ink)   # 앱의 문항 · 정리본 목록은 그대로 — 곁 화면의 글은 DOCS 에 따로
         self.assertIn('replace(/#/g, "--")', ink)                       # 변형 문항 id 의 # 은 파일 이름에 못 쓴다
 
     def test_study_book_writes_on_the_latest_note_and_tells_what_changed(self):
@@ -1039,6 +1061,107 @@ class GoodNotesV57(unittest.TestCase):
             "hitLegs.size >= 2",
         ):
             self.assertIn(token, ink, token)
+
+
+class GenomicsNotes(unittest.TestCase):
+    """유전체학 창의 글 위에 필기(2026-12-09) — 엔진은 그대로, 종이만 그 화면이 그린다(공급자). node 없이 도는 글자 시험."""
+
+    GX_ID = r"/^genomics-(ch|p)\d{2}$/"
+
+    def setUp(self):
+        self.ink = (DOCS / "ink.js").read_text(encoding="utf-8")
+        self.fn = (ROOT / "functions" / "api" / "ink.js").read_text(encoding="utf-8")
+        self.html = (DOCS / "genomics.html").read_text(encoding="utf-8")
+        self.glue = (DOCS / "genomics-ink.js").read_text(encoding="utf-8")
+        self.app = (DOCS / "genomics-app.js").read_text(encoding="utf-8")
+        self.sw = (DOCS / "sw.js").read_text(encoding="utf-8")
+
+    def test_server_allows_genomics_and_only_chapter_or_thread_ids(self):
+        fn = self.fn
+        self.assertIn('"meta", "genomics"])', fn)                                       # 허용 목록
+        self.assertIn("const DOC_ID_RE = { genomics: " + self.GX_ID + " };", fn)        # id 꼴
+        self.assertIn("export function validTarget(exam, id) { return EXAMS.has(exam) && idOk(exam, id); }", fn)   # 올릴 때
+        self.assertIn('if (!idOk(exam, id)) return json({ error: "id 형식" }, 400);', fn)                            # 받을 때
+        self.assertIn("kmle|usmle|imaging|variant|concept|genomics", fn)                # 오류 글
+        self.assertIn("function dirPath(exam) { return `state/ink_sync/${exam}`; }", fn)   # ink-data:state/ink_sync/genomics/<id>.json
+        # 세 곳(서버 · 엔진 · 잇는 파일)의 id 꼴이 같다 — 그 꼴이 엉뚱한 id 를 거절하는지는 여기서 직접 본다
+        self.assertIn("re: " + self.GX_ID + ",", self.ink)
+        self.assertIn("ID_RE = " + self.GX_ID + ";", self.glue)
+        rx = re.compile(self.GX_ID.strip("/"))
+        for good in ("genomics-ch01", "genomics-ch18", "genomics-p01"):
+            self.assertTrue(rx.match(good), good)
+        for bad in ("genomics-ch4", "genomics-ch004", "genomics-x01", "kmle-2026-1859", "cn.a.b", "genomics-ch04/../x", "genomics-ch04.json", ""):
+            self.assertFalse(rx.match(bad), bad)
+
+    def test_genomics_page_loads_the_engine_after_its_app_with_the_cache_version(self):
+        html = self.html
+        ver = re.search(r'const VERSION = "medkos-v(\d+)"', self.sw).group(1)
+        tags = [f'<script src="genomics-app.js?v={ver}"></script>', f'<script src="synckey.js?v={ver}"></script>',
+                f'<script src="ink.js?v={ver}" data-ink-host="genomics"></script>', f'<script src="genomics-ink.js?v={ver}"></script>',
+                f'<script src="pwa.js?v={ver}"></script>']
+        at = [html.find(t) for t in tags]
+        self.assertNotIn(-1, at, tags[at.index(-1)] if -1 in at else "")
+        self.assertEqual(at, sorted(at))                                                # 글 → 키 → 엔진 → 잇는 파일 → pwa
+        for name in ("genomics-ink.js", "ink.js", "synckey.js", "style.css"):           # 오프라인에서도 열리게
+            self.assertIn(f'"./{name}"', self.sw, name)
+        self.assertIn('<link rel="stylesheet" href="style.css?v=', html)                # 필기장 CSS 는 style.css 에 있다
+
+    def test_genomics_page_never_opens_the_login_screen_by_itself(self):
+        ink = self.ink
+        self.assertIn('const HOST = (document.currentScript && document.currentScript.getAttribute("data-ink-host")) || "";', ink)
+        gate = ink[ink.index("function gateIfNeeded() {"):ink.index("function logout() {")]
+        self.assertTrue(gate.split("\n")[1].strip().startswith("if (HOST) return;"), gate[:200])       # 곁 화면에서는 문을 세우지 않는다
+        btns = ink[ink.index("function addButtons() {"):ink.index("  addButtons();\n  gateIfNeeded();")]
+        self.assertTrue(btns.split("\n")[1].strip().startswith("if (HOST) return;"), btns[:200])       # 메뉴 줄도 건드리지 않는다(서가는 앱에만 있다)
+        self.assertIn('const view = HOST ? "" : new URLSearchParams(location.search).get("view");', ink)
+        self.assertNotIn("openLogin", self.glue)                                        # 잇는 파일도 로그인 창을 부르지 않는다
+        self.assertNotIn("gateIfNeeded", self.glue)
+        self.assertIn('<button data-a="key"', ink)                                      # 로그인은 필기장 안의 기존 길로
+
+    def test_note_button_contract_between_the_page_and_the_glue(self):
+        app, glue = self.app, self.glue
+        self.assertIn('class="gx-ink-b" data-ink="', app)                               # 장 · 스레드 머리의 단추(처음에는 숨김)
+        self.assertIn("hidden>✍ 이 글에 필기</button>", app)
+        self.assertIn('document.dispatchEvent(new CustomEvent("gx:render"))', app)      # 화면을 다시 그릴 때마다
+        self.assertIn("window.GENOMICS_APP = { paper: paper, title: titleOf, has:", app)
+        self.assertIn('data-bk="', app)                                                 # 덩이 이름표 — 필기가 붙는 자리
+        self.assertIn('document.addEventListener("gx:render"', glue)
+        self.assertIn('document.addEventListener("medkos:ink", paint);', glue)          # 필기장이 닫히면 획 수를 다시 적는다
+        self.assertIn('"button.gx-ink-b[data-ink]"', glue)
+        self.assertIn("b.hidden = false;", glue)
+        self.assertIn('"✍ 필기 " + n + "획"', glue)
+        self.assertIn('b.classList.toggle("has"', glue)
+        self.assertIn("INK.open(EXAM, id)", glue)
+        self.assertIn("INK.sources[EXAM] = {", glue)
+        self.assertIn('new CustomEvent("medkos:ink")', self.ink)
+        # 앱의 「필기 모음」 은 유전체학 번들이 없어 종이를 못 연다 → 그 화면으로 가는 링크, 그쪽은 ?ink=1 이면 바로 연다
+        self.assertIn('href: (id) => "genomics.html?ink=1#" + id', self.ink)
+        self.assertIn('if (q.get("ink") === "1") {', glue)
+
+    def test_engine_treats_the_text_like_a_note_but_takes_no_snapshot(self):
+        ink = self.ink
+        css = (DOCS / "style.css").read_text(encoding="utf-8")
+        self.assertIn("const docSrc = (exam, id) => (DOCS[exam] && DOCS[exam].re.test(String(id)) && SOURCES[exam]) || null;", ink)
+        self.assertIn('const isC = exam === "concept" || !!src;', ink)                  # 덩이 · 코넬 여백 · 저장은 정리본의 길
+        self.assertIn("live: isC && !src ? liveConcept(id) : null", ink)                # 판을 뜨지 않는다 — ensureSnap 은 live 가 없으면 아무것도 안 한다
+        self.assertIn("if (!st || !rec || st.kind !== \"concept\" || st.old || rec.doc.n || !st.live || !countStrokes(rec.doc)) return false;", ink)
+        self.assertIn("if (st.src) return docInto(st);", ink)
+        self.assertIn("ok = st.src.paper(box, st.id) !== false;", ink)
+        self.assertIn('let k = "g:" + (bk != null && bk !== "" ? bk : "x" + i);', ink)  # 덩이 이름 = 글이 단 이름표
+        self.assertIn('const canCols = st.kind === "concept" && !st.src && cw >= 700;', ink)   # 긴 글은 한 단
+        self.assertIn('if (isC && UI.st.src) { UI.el.querySelector("[data-a=cloze]").hidden = true; rb.hidden = true; }', ink)
+        self.assertIn("if (DOCS[exam] && !src) return;", ink)                           # 공급자가 없는 화면에서는 열지 않는다
+        # 서버가 아직 옛 판(400)이면 그 종류만 기기에 두고, 다른 필기의 동기화는 막지 않는다
+        self.assertIn("if (r.status === 400 && DOCS[exam]) { NET.old[exam] = Date.now(); return null; }", ink)
+        self.assertIn("if (NET.available === false || serverOld(rec.exam)) return \"local\";", ink)
+        # 종이 안에 스스로 스크롤하는 상자를 두지 않는다(Safari 가 종이를 흐리게 굳힌다)
+        self.assertIn(".ink-doc .gx-fig-box{overflow:visible !important}", css)
+        self.assertIn(".ink-doc table{display:table !important; overflow:visible !important; max-width:100%}", css)
+
+    @unittest.skipUnless(NODE, "node 없음")
+    def test_glue_script_parses(self):
+        r = subprocess.run([NODE, "--check", str(DOCS / "genomics-ink.js")], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr[-400:])
 
 
 if __name__ == "__main__":

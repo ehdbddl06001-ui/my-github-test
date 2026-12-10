@@ -25,7 +25,7 @@ description: KMLE 또는 USMLE 시험 문제를 표준 frontmatter가 붙은 .md
   `design.findings[].item` 은 stem 의 **영문 표현 그대로** 인용한다(문항에 있는 정보만 인용할 수 있다).
 - 본문 `## 정답 및 해설`은 `- **키**: 값` 불릿 구조를 유지한다
   (`export_usmle_web.py`가 이 텍스트를 파싱해 웹/CLI 해설로 사용).
-- 생성 후 반드시 `python pipelines/export_usmle_web.py`로 `docs/questions_usmle.js`를
+- 생성 후 반드시 `python pipelines/export_usmle_web.py`로 `docs/q/usmle-*.js`(달별 조각 + 목록)를
   재생성해 같은 커밋에 포함한다(안 하면 개인 페이지에 새 문항이 안 뜬다).
 
 ## 품질 규칙

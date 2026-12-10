@@ -38,7 +38,7 @@
   var TYPE_LABEL = {
     kmle: "KMLE", usmle: "USMLE", imaging: "영상", concept: "정리본",
     paper: "논문", basic: "기초의학", disease: "질환", drug: "약물",
-    ailab: "AI랩", lesion: "3D 병변"
+    ailab: "AI랩", lesion: "3D 병변", genomics: "유전체학"
   };
   var SCOPE_META = {
     lesion: { label: "3D 병변", icon: "🧊" },
@@ -49,15 +49,16 @@
     usmle: { label: "USMLE", icon: "🩺" },
     paper: "paper",
     ailab: { label: "AI랩", icon: "🤖" },
+    genomics: { label: "유전체학", icon: "🔬" },
     disease: { label: "질환", icon: "🏥" },
     drug: { label: "약물", icon: "💊" }
   };
   SCOPE_META.paper = { label: "논문", icon: "📄" };
 
-  var SCOPE_ORDER = ["lesion", "concept", "basic", "kmle", "imaging", "usmle", "paper", "ailab", "disease", "drug"];
+  var SCOPE_ORDER = ["lesion", "concept", "basic", "kmle", "imaging", "usmle", "paper", "ailab", "genomics", "disease", "drug"];
   var PRESETS = {
     all: null,
-    study: ["lesion", "concept", "basic"],
+    study: ["lesion", "concept", "basic", "genomics"],
     questions: ["kmle", "imaging", "usmle"],
     papers: ["paper"],
     ailab: ["ailab"]
@@ -89,7 +90,10 @@
     if (d.type === "kmle" || d.type === "usmle" || d.type === "imaging") return { href: "index.html?q=" + id, label: "🧠 앱에서 풀기 →" };
     if (d.type === "concept") return { href: "index.html?concept=" + id, label: "📖 정리본 열기 →" };
     if (d.type === "paper") return { href: "papers.html?id=" + id, label: "📄 논문 보기 →" };
+    if (d.type === "ailab" && String(d.id).indexOf("ailab-basics-") === 0) return { href: "ailab-basics.html#" + id, label: "🧪 AI 기초 실험실에서 열기 →" };
+    if (d.type === "ailab" && String(d.id).indexOf("paper-prep-") === 0) return { href: "research.html#" + id, label: "🏆 논문 준비에서 열기 →" };
     if (d.type === "ailab") return { href: "ailab.html#card-" + id, label: "🤖 AI랩 열기 →" };
+    if (d.type === "genomics") return { href: "genomics.html#" + id, label: "🔬 유전체학에서 열기 →" };
     if (d.type === "lesion") return { href: "atlas3d.html#lesion=" + id, label: "🧊 3D 병변 보기 →" };
     return null;
   }

@@ -14,7 +14,7 @@ CLAUDE.md 와 .claude/skills/ 가 자동 로드되므로 그걸 따르게만 한
   `recent_topics('usmle', 14)` 로 나온 최근 주제는 제외한다.
 - 저장: content/usmle/{id}.md  (id는 state.next_id('usmle')).
 - 완료 후: `python pipelines/indexer.py --check` → `python pipelines/indexer.py`
-  → `python pipelines/export_usmle_web.py` (docs/questions_usmle.js 재생성).
+  → `python pipelines/export_usmle_web.py` (docs/q/usmle-*.js 조각 재생성).
   새 .md 와 docs 번들은 `python pipelines/publish.py -m "USMLE <날짜>: …"` 로 main 에 올린다(문항은 PR 로 올리지 않는다 — daily-run 7단계).
 --------------------------------------------------------------------
 

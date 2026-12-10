@@ -29,6 +29,10 @@
      (저장소가 공개라서. functions/api/ink.js). 서버는 열지 못하므로 합치기는 기기가 한다: 획 id 의 합집합, 지운 획은 묘비.
    - 키가 없거나 서버가 없는 주소면 이 기기에만 남고, 키가 생기면 그때 올라간다.
 
+   7판 = 곁 화면의 글(2026-12-09 「유전체학 글도 오답노트 · 정리본처럼 쓰게」): 엔진은 그대로 두고 종이만 그 화면이 그린다 —
+   `MEDKOS_INK.sources.<종류>`(공급자)와 종류 표 DOCS. 덩이 · 코넬 여백 · 저장 · 동기화는 정리본과 같은 길이고, 판 뜨기 · 서가 · 가림막은 없다.
+   그 화면(genomics.html)은 스크립트 태그에 `data-ink-host` 를 달아 읽는다 — 거기서는 로그인 화면을 스스로 띄우지 않고 메뉴 줄도 건드리지 않는다.
+
    순수 함수(pack · unpack · mergeDocs · seal · unseal)는 pipelines/test_ink.py 가 node 로 시험한다. */
 var MEDKOS_INK = (function () {
   "use strict";
@@ -810,6 +814,8 @@ var MEDKOS_INK = (function () {
                  penPressure, rdp, detectShape, splitStrokeByCircle, splitStrokeByCapsule, segsNear, pickPrediction, pickPredictedChain, shouldSnapEnd,
                  pointInPoly, strokesInLasso, transformPts, isScribble, smoothStroke, COLORS, HLS, EURO, EURO_PEN, PT_GAP, TIP_AHEAD_MS, PRED_MAX, PRED_CHAIN_MAX };
   if (typeof document === "undefined") return core;          // node 시험 — 아래는 화면이 있을 때만
+  // 곁 화면(유전체학)에서 읽혔다 — <script src="ink.js" data-ink-host="genomics">. 앱(index.html)에서는 빈 값이다.
+  const HOST = (document.currentScript && document.currentScript.getAttribute("data-ink-host")) || "";
 
   /* ───────── 기기 저장소(IndexedDB · 없으면 메모리) ───────── */
   const SNAP_KEY = "medkos_ink_snap";                         // { 정리본 id: 필기본이 뜬 판의 지문 } — 목록에서 「원본 갱신됨」을 바로 보인다
@@ -840,6 +846,21 @@ var MEDKOS_INK = (function () {
   }
   const keyOf = (exam, id) => exam + ":" + id;
   const EXAMS = ["kmle", "usmle", "imaging", "variant", "concept"];      // 문항 넷 + 개념 정리본
+  /* 곁 화면의 글(2026-12-09 유전체학의 장 · 열린 문제 스레드) — 문항 · 정리본과 달리 엔진이 글을 갖고 있지 않다. 그 화면이 공급자를 건다:
+       MEDKOS_INK.sources.genomics = { paper(box, id) → box 안에 <article>(바로 아래 자식마다 data-bk = 덩이 이름표) · title(id) · has(id) }
+     종류와 id 꼴은 여기와 functions/api/ink.js 두 곳에 같이 적는다(서버는 모르는 종류 · 꼴을 400 으로 돌려보낸다).
+     정리본과 다른 점: 판을 떠 두지 않는다(doc.n 없음) — 늘 지금 글 위에 쓰고, 덩이 이름표가 자리를 지킨다(스레드는 차례가 뒤에 붙어 자란다). */
+  const DOCS = {
+    genomics: { re: /^genomics-(ch|p)\d{2}$/, name: "유전체학", href: (id) => "genomics.html?ink=1#" + id,
+                label: (id) => (/-ch\d/.test(id) ? Number(id.slice(-2)) + "장" : "열린 문제 스레드 " + Number(id.slice(-2))) },
+  };
+  const DOC_EXAMS = Object.keys(DOCS), SOURCES = {};
+  const docSrc = (exam, id) => (DOCS[exam] && DOCS[exam].re.test(String(id)) && SOURCES[exam]) || null;
+  function docTitle(exam, id) {
+    const s = SOURCES[exam];
+    try { if (s && typeof s.title === "function" && s.title(id)) return String(s.title(id)); } catch (e) { /* 아래 이름으로 */ }
+    return DOCS[exam].re.test(String(id)) ? DOCS[exam].label(id) : String(id);
+  }
   const fid = (id) => String(id).replace(/#/g, "--");                     // 서버 파일 이름(변형 문항 id 의 # → --)
   const unfid = (exam, f) => (exam === "variant" ? String(f).replace(/--(v\d+)$/, "#$1") : f);
   async function loadRec(exam, id) {
@@ -864,7 +885,9 @@ var MEDKOS_INK = (function () {
   function loadIdx() { try { return JSON.parse(localStorage.getItem(IDX_KEY) || "{}") || {}; } catch (e) { return {}; } }
 
   /* ───────── 동기화(/api/ink) ───────── */
-  const NET = { url: (window.MEDKOS_API_BASE || "") + "api/ink", available: null, remote: {}, remoteAt: {} };
+  const NET = { url: (window.MEDKOS_API_BASE || "") + "api/ink", available: null, remote: {}, remoteAt: {}, old: {} };
+  // 서버 함수가 아직 옛 판이라 이 종류(곁 화면의 글)를 모른다(400) — 그 종류만 기기에 두고 10분 뒤 다시 묻는다. 다른 필기의 동기화는 그대로 돈다.
+  const serverOld = (exam) => Date.now() - (NET.old[exam] || 0) < 600000;
   function pass() {
     if (typeof MEDKOS_SYNC === "object") return MEDKOS_SYNC.get();
     try { return (localStorage.getItem("medkos_sync_key") || "").trim(); } catch (e) { return ""; }
@@ -879,6 +902,7 @@ var MEDKOS_INK = (function () {
     const ct = r.headers.get("content-type") || "";
     if (r.status === 404 && ct.indexOf("json") >= 0) { NET.available = true; return null; }     // 서버는 있고 이 문항 필기가 없다
     if (noServer(r.status)) { NET.available = false; return null; }
+    if (r.status === 400 && DOCS[exam]) { NET.old[exam] = Date.now(); return null; }
     if (!r.ok) throw new Error(r.status === 401 ? "동기화 키가 맞지 않습니다" : "받기 실패 " + r.status);
     NET.available = true;
     return r.json();
@@ -886,10 +910,11 @@ var MEDKOS_INK = (function () {
   // 서버 것을 받아 합치고, 달라진 것이 있으면 올린다. 반환: "ok" | "local"(올릴 수 없음) | "locked"(다른 키) | "error"
   async function syncRec(rec, onMerged) {
     if (!canSync()) return "local";
+    if (serverOld(rec.exam)) return "local";
     try {
       for (let attempt = 0; attempt < 3; attempt++) {
         const remote = await pull(rec.exam, rec.id);
-        if (NET.available === false) return "local";
+        if (NET.available === false || serverOld(rec.exam)) return "local";
         if (remote && remote.sha !== rec.sha) {
           let theirs;
           try { theirs = await unseal(remote.env, pass()); }
@@ -1113,7 +1138,29 @@ var MEDKOS_INK = (function () {
     renderSheet(false);
     UI.scroll.scrollTop = 0;
   }
+  // 곁 화면의 글(유전체학) — 종이는 공급자가 그린다. 정리본과 같은 자리(.ink-cn > article)에 올리고 덩이 이름은 글이 단 이름표(data-bk)를 쓴다.
+  // 판을 뜨지 않고(snapAt "" · form 0) 머리띠 · 가림막도 없다.
+  const DOC_PAPER_HTML = PAPER_HTML.replace(/<span class="ink-ph">[^<]*<\/span>/, `<span class="ink-ph">여기부터 내 필기 — 내 말로 요약 · 떠오른 물음 · 더 찾아볼 것</span>`);
+  function docInto(st) {
+    st.old = false; st.snapAt = ""; st.form = 0;
+    UI.content.innerHTML = `<div class="ink-cn ink-doc"></div>` + DOC_PAPER_HTML + (UI.tool.margin || UI.hasM ? MARGIN_HTML : "");
+    UI.content.classList.remove("cloze");
+    const box = UI.content.querySelector(".ink-cn");
+    let ok = false;
+    try { ok = st.src.paper(box, st.id) !== false; } catch (e) { ok = false; }
+    const art = ok ? box.querySelector("article") : null;
+    if (!art) { box.innerHTML = `<div class="ink-q" data-b="g:none">글을 찾지 못했습니다(${esc(st.id)}) — 필기만 보입니다.</div>`; return; }
+    const seen = {};
+    [].forEach.call(art.children, (el, i) => {
+      const bk = el.getAttribute("data-bk");
+      let k = "g:" + (bk != null && bk !== "" ? bk : "x" + i);
+      while (seen[k]) k += "_";
+      seen[k] = 1;
+      el.setAttribute("data-b", k);
+    });
+  }
   function conceptInto(st) {
+    if (st.src) return docInto(st);
     const L = g("LEARN"), n = UI.rec && UI.rec.doc.n;
     if (st.old && !n) st.old = false;
     const use = st.old ? n.c : (st.live || (n && n.c));
@@ -1444,6 +1491,7 @@ var MEDKOS_INK = (function () {
     on("[data-a=cloze]", UI.cloze);
     const rb = UI.el.querySelector("[data-a=read]"), LR = g("LEARN");
     rb.hidden = !(isC && LR && typeof LR.markRead === "function" && !(UI.st && UI.st.old));
+    if (isC && UI.st.src) { UI.el.querySelector("[data-a=cloze]").hidden = true; rb.hidden = true; }      // 곁 화면의 글 — 가림막 · 정독 기록은 정리본의 것
     if (!rb.hidden) { const n = LR.readCount(UI.st.id); rb.textContent = n ? `정독 ${n}회 · 확인` : "정독 확인"; }
     UI.el.classList.toggle("eng1", !eng2());                        // 이전 엔진 — 형광펜 층을 쓰지 않는다
     // 펜 모드에서는 브라우저가 한 손가락 · 손바닥으로 화면을 넘기지 못하게 한다(넘기기는 bindZoom 의 두 손가락 제스처가 한다)
@@ -1598,6 +1646,7 @@ var MEDKOS_INK = (function () {
      한 번 로그인하면 키가 기기에 남아 다시 묻지 않는다. 이것은 **기록을 맞추는 문**이지 잠금장치가 아니다 — 문항과 앱은 공개 저장소에 있어
      화면을 가려도 막지 못한다. 그래서 「로그인 없이 쓰기」를 둔다(연결이 없을 때 · 비밀번호를 잊었을 때 앱에 갇히지 않게). */
   function gateIfNeeded() {
+    if (HOST) return;                                             // 곁 화면(유전체학)에서는 들어오자마자 로그인 화면을 띄우지 않는다 — 로그인은 필기장의 「보기 ▸ 로그인」
     let skipped = false;
     try { skipped = sessionStorage.getItem(SKIP) === "1"; } catch (e) { /* 저장소 없음 — 띄운다 */ }
     if (pass() || skipped || !subtle || location.protocol === "file:") return;
@@ -1675,7 +1724,7 @@ var MEDKOS_INK = (function () {
     UI.el.querySelector("[data-a=side]").hidden = !wide;
     // 정리본 두 단(2026-11-15 「한 내용이 한 쪽에」) — 절(덩이)의 폭은 한 단일 때와 같고(764), 단 사이를 56 으로 띄워 둘째 단의 덩이가
     // 정확히 820 오른쪽에 온다. 덩이는 단 사이에서 쪼개지지 않는다(CSS break-inside) — 획은 덩이 왼쪽 위 기준이라 어느 쪽으로 보든 같은 자리.
-    const canCols = st.kind === "concept" && cw >= 700;
+    const canCols = st.kind === "concept" && !st.src && cw >= 700;      // 곁 화면의 긴 글(유전체학)은 한 단 — 두 단이면 단 하나가 화면 수십 장 길이가 된다
     const cols = canCols && UI.tool.cols;
     UI.content.classList.toggle("cols", cols);
     UI.el.querySelector("[data-a=cols]").hidden = !canCols;
@@ -3090,12 +3139,13 @@ var MEDKOS_INK = (function () {
     ensureSnap();
     clearTimeout(UI.saveT); UI.saveT = setTimeout(flushLocal, 600);
     clearTimeout(UI.pushT); UI.pushT = setTimeout(pushNow, 30000);
-    status(canSync() ? "저장됨 · 곧 올림" : localWhy());
+    status(canSync() && !serverOld(UI.rec.exam) ? "저장됨 · 곧 올림" : localWhy());
   }
   function localWhy() {
     if (!pass()) return "이 기기에만 저장 — 동기화 키 없음";
     if (!subtle) return "이 기기에만 저장 — 이 주소는 잠그기를 못 함";
     if (NET.available === false) return "이 기기에만 저장 — 이 주소엔 동기화 서버 없음";
+    if (UI.st && serverOld(UI.st.exam)) return "이 기기에 저장 — 서버가 아직 이 글의 필기를 받지 않음(새 판이 배포되면 올림)";
     return "이 기기에 저장 — 연결되면 올림";
   }
   function flushLocal() { clearTimeout(UI.saveT); return UI.rec ? saveRec(UI.rec) : Promise.resolve(); }
@@ -3127,15 +3177,17 @@ var MEDKOS_INK = (function () {
   // opts: chosen(내가 고른 보기) · solve(푸는 중) · quiz(문항 화면에서 열었다 — 「다음 문항」이 보인다) · q(문항 객체)
   async function open(exam, id, opts) {
     opts = opts || {};
+    const src = docSrc(exam, id);                                 // 곁 화면의 글 — 정리본처럼 덩이에 쓴다(kind "concept"), 종이는 공급자가 그린다
+    if (DOCS[exam] && !src) return;                               // 공급자가 없는 화면(앱의 필기 모음) · 꼴이 다른 id — 열지 않는다
     build();
     if (UI.rec) await leave();
-    const isC = exam === "concept";
+    const isC = exam === "concept" || !!src;
     const q = isC ? null : (opts.q || findQuestion(id)), w = isC ? null : wrongEntry(exam, id);
     UI.rec = await loadRec(exam, id);
     if (Number.isInteger(opts.chosen)) UI.rec.doc.c = opts.chosen;
     const chosen = Number.isInteger(opts.chosen) ? opts.chosen : (w && Number.isInteger(w.chosen) ? w.chosen : UI.rec.doc.c);
-    UI.st = { exam, id, kind: isC ? "concept" : "q", q, w, solve: !!opts.solve && !!q, chosen, quiz: !!opts.quiz,
-      live: isC ? liveConcept(id) : null, old: false, list: isC && Array.isArray(opts.list) ? opts.list : null };
+    UI.st = { exam, id, kind: isC ? "concept" : "q", src, q, w, solve: !!opts.solve && !!q, chosen, quiz: !!opts.quiz,
+      live: isC && !src ? liveConcept(id) : null, old: false, list: isC && !src && Array.isArray(opts.list) ? opts.list : null };
     if (ensureSnap()) saveRec(UI.rec);
     UI.undo = []; UI.redo = []; UI.laser = []; UI.zoom = 1; UI.mine = {}; UI.hideOld = UI.st.solve;
     clearSelection(); clearActive(); closeDrawer();
@@ -3167,6 +3219,7 @@ var MEDKOS_INK = (function () {
     });
     const sh = document.getElementById("inkShelf");
     if (sh && !sh.classList.contains("hidden")) renderShelf();
+    try { document.dispatchEvent(new CustomEvent("medkos:ink")); } catch (e) { /* 곁 화면의 필기 단추만 늦게 바뀐다 */ }
   }
   async function close() {
     if (!UI.el || UI.el.classList.contains("hidden")) return;
@@ -3222,6 +3275,7 @@ var MEDKOS_INK = (function () {
      영상 · 변형 문항 칸은 필기가 있을 때만 보인다. */
   const KIND_NAME = { kmle: "KMLE", usmle: "USMLE", imaging: "영상", variant: "변형", concept: "정리본", paper: "논문" };
   const TABS = ["kmle", "usmle", "concept", "paper", "imaging", "variant"], ALWAYS = 4;      // 앞의 넷은 비어 있어도 보인다
+  DOC_EXAMS.forEach((ex) => { KIND_NAME[ex] = DOCS[ex].name; });  // 곁 화면의 글(유전체학) — 필기가 있을 때만 칸이 보이고, 여는 것은 그 화면에서(링크)
   const ALLV = { tab: "", sub: "wrong" };
   function paperNotes() {
     try {
@@ -3244,12 +3298,13 @@ var MEDKOS_INK = (function () {
   function allItems() {
     const idx = loadIdx(), items = {};
     Object.keys(idx).forEach((k) => { items[k] = { n: idx[k] }; });
-    EXAMS.forEach((ex) => Object.keys(NET.remote[ex] || {}).forEach((f) => {
+    EXAMS.concat(DOC_EXAMS).forEach((ex) => Object.keys(NET.remote[ex] || {}).forEach((f) => {
       const k = keyOf(ex, unfid(ex, f));
       (items[k] = items[k] || { n: 0 }).remote = true;
     }));
     return Object.keys(items).map((k) => {
       const i = k.indexOf(":"), ex = k.slice(0, i), id = k.slice(i + 1);
+      if (DOCS[ex]) return { ex, id, n: items[k].n, title: docTitle(ex, id), group: DOCS[ex].name, wrong: false, href: DOCS[ex].re.test(id) ? DOCS[ex].href(id) : "" };
       if (ex === "concept") {
         const c = liveConcept(id);
         return { ex, id, n: items[k].n, title: c ? c.title : id, group: fieldName(c && c.topic), wrong: false };
@@ -3280,7 +3335,7 @@ var MEDKOS_INK = (function () {
     document.body.appendChild(el);                                // 학습서 목록 위에 뜨게 맨 위 층으로
     el.classList.remove("hidden");
     renderAll();
-    EXAMS.forEach((ex) => {
+    EXAMS.concat(DOC_EXAMS).forEach((ex) => {
       const before = JSON.stringify(NET.remote[ex] || {});
       refreshRemote(ex).then((files) => { if (JSON.stringify(files) !== before && !el.classList.contains("hidden")) renderAll(); });
     });
@@ -3290,7 +3345,7 @@ var MEDKOS_INK = (function () {
     if (!el) return;
     const items = allItems(), notes = paperNotes();
     const count = (t) => (t === "paper" ? notes.length : items.filter((x) => x.ex === t).length);
-    const tabs = TABS.filter((t, i) => i < ALWAYS || count(t));
+    const tabs = TABS.concat(DOC_EXAMS).filter((t, i) => i < ALWAYS || count(t));
     if (tabs.indexOf(ALLV.tab) < 0) ALLV.tab = tabs.filter(count)[0] || tabs[0];
     const tab = ALLV.tab, chip = (attr, v, text, on) => `<button type="button" class="chip${on ? " on" : ""}" ${attr}="${v}">${esc(text)}</button>`;
     document.getElementById("inkListCount").textContent = `(${items.length + notes.length}개)`;
@@ -3328,9 +3383,10 @@ var MEDKOS_INK = (function () {
       return;
     }
     rows.sort((a, b) => (a.id < b.id ? 1 : -1));
-    body.innerHTML = rows.length ? grouped(rows, (x) => `<div class="w"><div class="whead">${x.ex === "concept" ? "" : "#" + esc(x.id)}</div>
+    body.innerHTML = rows.length ? grouped(rows, (x) => `<div class="w"><div class="whead">${x.ex === "concept" || DOCS[x.ex] ? "" : "#" + esc(x.id)}</div>
         <div class="wmeta">${esc(x.title)}</div>
-        <button data-open="${esc(x.id)}" data-ex="${esc(x.ex)}" class="ink-open-btn has">✍ 열기${x.n ? ` (${x.n}획)` : " ☁"}</button></div>`)
+        ${x.href ? `<a class="ink-open-btn has" href="${esc(x.href)}">✍ ${esc(DOCS[x.ex].name)}에서 열기${x.n ? ` (${x.n}획)` : " ☁"}</a>`
+          : `<button data-open="${esc(x.id)}" data-ex="${esc(x.ex)}" class="ink-open-btn has">✍ 열기${x.n ? ` (${x.n}획)` : " ☁"}</button>`}</div>`)
       : `<p class="muted">${tab === "concept" ? "필기한 정리본이 없습니다. 「📖 학습서 필기」에서 정리본을 열어 쓰면 여기 모입니다."
         : (tab === "kmle" || tab === "usmle") && items.some((x) => x.ex === tab) ? "이쪽에는 필기한 문항이 없습니다."
         : "필기한 문항이 없습니다. 오답노트의 「✍ 필기」, 문항 화면의 「✍ 펜으로 풀기」에서 쓰면 여기 모입니다."}</p>`;
@@ -3437,6 +3493,7 @@ var MEDKOS_INK = (function () {
   }
   // 문항 화면의 「✍ 펜으로 풀기」 · 첫 화면의 「✍ 필기 모음」 — 앱 껍데기(index.html)를 건드리지 않고 여기서 끼운다.
   function addButtons() {
+    if (HOST) return;                                             // 곁 화면(유전체학) — 문항 · 서가가 없다. 메뉴 줄의 「학습서 필기」는 앱으로 가는 링크 그대로 둔다
     const quit = document.getElementById("quitBtn"), vw = document.getElementById("viewWrongBtn");
     if (quit && !document.getElementById("inkSolveBtn")) {
       const b = document.createElement("button");
@@ -3468,7 +3525,7 @@ var MEDKOS_INK = (function () {
   addButtons();
   gateIfNeeded();
   try {                                                          // 다른 화면의 메뉴 줄에서 넘어왔다(ink = 예전 주소)
-    const view = new URLSearchParams(location.search).get("view");
+    const view = HOST ? "" : new URLSearchParams(location.search).get("view");
     if (view === "shelf" || view === "ink") showShelf();
     if (view === "basic") showShelf("basic");
     if (view === "ink") showAll();
@@ -3477,6 +3534,9 @@ var MEDKOS_INK = (function () {
   window.addEventListener("online", () => { flushAll(); });
   setTimeout(flushAll, 5000);
 
-  return Object.assign(core, { open, close, decorate, flushAll, showAll, showShelf, conceptButton, openFromQuiz, openLogin, loginTry, _net: NET });      // _net = 시험용(서버 유무 판정을 되돌릴 때)
+  // sources = 곁 화면의 공급자를 거는 자리 · count = 이 기기에 있는 획 수 · remote = 다른 기기에서 올린 필기 목록(1분에 한 번) · isOpen = 필기장이 떠 있나
+  return Object.assign(core, { open, close, decorate, flushAll, showAll, showShelf, conceptButton, openFromQuiz, openLogin, loginTry, _net: NET,      // _net = 시험용(서버 유무 판정을 되돌릴 때)
+    sources: SOURCES, host: HOST, count: (exam, id) => loadIdx()[keyOf(exam, id)] || 0, remote: refreshRemote,
+    isOpen: () => !!(UI.el && !UI.el.classList.contains("hidden")) });
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = MEDKOS_INK;

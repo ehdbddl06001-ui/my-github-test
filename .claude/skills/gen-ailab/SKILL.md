@@ -42,3 +42,14 @@ python pipelines/export_search_web.py        # → docs/search-index.js (통합�
 
 ## 커밋 정책
 - `python pipelines/publish.py -m "<메시지>"` 로 올린다(`content/ailab/`·`docs/` 는 콘텐츠 레인 → main).
+
+## AI 기초 실험실 카드(`kind: basics`) — 0주차 (2026-12-09)
+주차 카드와 다른 계약이다. `CLAUDE.md` 「AI 기초 실험실」 절과 `schemas/frontmatter.md` 의 `kind: basics` 를 먼저 읽는다.
+1. id 는 `ailab-basics-NN`(다음 번호 — `next_id` 를 쓰지 않는다), 파일은 `content/ailab/basics/`.
+2. 실험 위젯이 먼저다: 단계에 맞는 파일(`docs/ailab-labs-2.js` = 1~5단계, `-3.js` = 6단계 「연구의 빈 곳」, `-4.js` = 7단계
+   「먼 곳에서 온 아이디어」)에 `LAB("<열쇠>", …)` 를 더하고 미션이 닿는지 미리보기에서 확인한 뒤 카드를 쓴다.
+3. 절 여섯 개를 이름 · 순서 그대로 쓴다. 「통계 · 예방의학 연결」에는 닿는 시험 개념을, 「검증 체크」에는 논문 · 내 모델에 던질 물음을 적는다.
+   6 · 7단계 카드는 「검증 체크」 뒤에 `## 연구로 잇기`(굵은 머리말 다섯 줄, 7단계는 + 「내 생각거리 — 검증 안 된 추측」)를 반드시 넣고
+   `group` 을 붙인다. 「아직 빈 곳」은 단정하지 않는다. 문헌은 저자 · 연도를 확인한 것만(PubMed 등으로 대조) — 지어낸 인용 금지.
+4. `python pipelines/export_ailab_basics_web.py --check` → `python pipelines/export_ailab_basics_web.py` → `python pipelines/test_ailab_basics.py`.
+5. 위젯 · 화면 파일을 고쳤으면 코드 레인이다(`claude/<작업>` 가지 + PR, `sw.js` VERSION 과 `?v=` 올리기). 카드 글만 고쳤으면 콘텐츠 레인이다.

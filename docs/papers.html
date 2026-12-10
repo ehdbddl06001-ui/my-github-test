@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 논문 스크랩</title>
-<script src="theme.js?v=71"></script>
-<link rel="stylesheet" href="style.css?v=71" />
+<script src="theme.js?v=80"></script>
+<link rel="stylesheet" href="style.css?v=80" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#f3f6fa" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -22,7 +22,9 @@
   <a href="index.html?view=basic" id="navBasic">🧬 기초의학</a>
   <a href="papers.html" class="active">📄 논문</a>
   <a href="ailab.html">🤖 AI랩</a>
+  <a href="research.html">🏆 논문 준비</a>
   <a href="atlas3d.html">🧊 3D 아틀라스</a>
+  <a href="genomics.html">🔬 유전체학</a>
   <a href="whatsnew.html">🆕 새 자료</a>
   <a href="search.html">🔍 검색</a>
 </nav>
@@ -51,6 +53,8 @@
     <div class="filters-tools">
       <button id="exportNotesJson" title="apply_notes.py로 카드 My Ideas에 반영">🗒 노트 내보내기(.json)</button>
       <button id="exportNotesMd">📄 미리보기(.md)</button>
+      <button id="papersSyncBtn" type="button" title="지금 클라우드와 동기화">🔄 동기화</button>
+      <span id="papersSyncStatus" class="sync-pill"></span>
     </div>
   </div>
   <p id="count" class="muted" style="margin:8px 0 0"></p>
@@ -71,7 +75,9 @@
 
 <script src="papers.js"></script>
 <script src="related.js"></script>
-<script src="papers-app.js?v=71"></script>
-<script src="pwa.js?v=71"></script>
+<script src="synckey.js?v=80"></script>
+<script src="tracks-sync.js?v=80"></script>
+<script src="papers-app.js?v=80"></script>
+<script src="pwa.js?v=80"></script>
 </body>
 </html>

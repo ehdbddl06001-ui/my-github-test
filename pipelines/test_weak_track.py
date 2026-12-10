@@ -338,6 +338,78 @@ class WebBundle(unittest.TestCase):
             for k, v in py[sec].items():
                 self.assertAlmostEqual(out["lw"][sec][k], v["weight"], delta=0.011, msg=f"{sec}.{k}")
 
+    def test_today_session(self):
+        # 오늘의 학습(2026-12-09) — 복습 예정은 덱의 40 % 까지, 나머지는 두 칸으로 엮은 새 문항. 한쪽이 모자라면 다른 쪽으로 채운다.
+        app = (ROOT / "docs" / "app.js").read_text(encoding="utf-8")
+        html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        a, b = app.index("/* <today-session>"), app.index("/* </today-session> */")
+        block = app[a:b]
+        self.assertNotIn("$(", block)                                       # DOM 없이 도는 덩이
+        self.assertIn('<option value="today">', html)
+        for el in ("todayBox", "todayPlan", "todayStartBtn", "todayStreak", "dueStartBtn"):
+            self.assertIn(f'id="{el}"', html)
+        self.assertIn('if ($("mode").value === "today") {', app)            # buildDeck 이 오늘의 학습 덱을 짠다
+        self.assertIn('mode === "unsolved" || mode === "today" || TRACK_MODES.includes(mode)', app)
+        self.assertIn("if (x.track) deckTrack[x.q.id] = x.track;", app)     # 복습 문항에는 칸을 붙이지 않는다(첫 풀이 비교에 안 섞임)
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node 없음")
+        due = [{"id": f"d{i}"} for i in range(10)]
+        fresh = [{"q": {"id": f"n{i}"}, "track": "weak" if i % 5 in (0, 3) else "base"} for i in range(20)]
+        fresh.insert(1, {"q": {"id": "d0"}, "track": "base"})               # 복습에 든 문항이 새 문항 쪽에도 있으면 한 번만
+        script = (block + ";const due=" + json.dumps(due) + ",fresh=" + json.dumps(fresh) + ";"
+                  "const f=(p)=>p.map(x=>[x.q.id,x.track]);"
+                  "console.log(JSON.stringify({a:f(todayPlan(due,fresh,15)),b:f(todayPlan(due.slice(0,2),fresh,15)),"
+                  "c:f(todayPlan(due,fresh.slice(0,4),15)),d:f(todayPlan([],[],15)),cnt:todayCounts(todayPlan(due,fresh,15)),"
+                  "sizes:TODAY_SIZES,"
+                  "s1:studyStreak(['2026-12-09','2026-12-09','2026-12-08','2026-12-07','2026-12-01'],'2026-12-09'),"
+                  "s2:studyStreak(['2026-12-08','2026-12-07'],'2026-12-09'),s3:studyStreak(['2026-12-06'],'2026-12-09')}));")
+        r = subprocess.run([node, "-e", script], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        out = json.loads(r.stdout)
+        self.assertEqual([x[0] for x in out["a"][:6]], [f"d{i}" for i in range(6)])   # 복습 먼저 · 오래 밀린 순 · 15 의 40 %
+        self.assertEqual(len(out["a"]), 15)
+        self.assertEqual(len({x[0] for x in out["a"]}), 15)                           # 한 문항은 한 번
+        self.assertEqual(out["a"][6], ["n0", "weak"])                                 # 새 문항은 엮은 순서 · 칸 그대로
+        self.assertEqual(out["cnt"]["due"], 6)
+        self.assertEqual(out["cnt"]["weak"] + out["cnt"]["base"], 9)
+        self.assertEqual(sum(1 for x in out["b"] if x[1] == ""), 2)                   # 복습이 적으면 새 문항으로 채운다
+        self.assertEqual(len(out["b"]), 15)
+        self.assertEqual(sum(1 for x in out["c"] if x[1] == ""), 10)                  # 새 문항이 모자라면 복습을 더
+        self.assertEqual(len(out["c"]), 13)                                           # d0 가 겹쳐 새 문항은 3
+        self.assertEqual(out["d"], [])
+        self.assertEqual(out["sizes"], {"10": 8, "20": 15, "30": 22})
+        self.assertEqual(out["s1"], {"today": 2, "week": 4, "streak": 3})
+        self.assertEqual(out["s2"], {"today": 0, "week": 2, "streak": 2})             # 오늘 아직 안 풀었으면 어제까지 이어진 것
+        self.assertEqual(out["s3"], {"today": 0, "week": 1, "streak": 0})
+
+    def test_subject_names_are_unified(self):
+        # 과목 이름 통일(2026-12-09) — 글 문항(영어) · 영상 카드(한글 + kmleTopic) · 옛 번들(다른 한글)이 한 과목 열쇠로 모인다.
+        app = (ROOT / "docs" / "app.js").read_text(encoding="utf-8")
+        a, b = app.index("const SUBJ_ALIAS = {"), app.index("const $ = (id)")
+        self.assertIn("list.filter((q) => subjCanon(q) === subj)", app)      # 과목을 고르면 열쇠로 거른다
+        self.assertIn("o.value = k; o.textContent = `${subjBoth(k)} (${cnt[k]})`;", app)
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node 없음")
+        qs = [{"subject": "Cardiology"}, {"subject": "순환기", "kmleTopic": "Cardiology"}, {"subject": "순환기"},
+              {"subject": "병리·조직학", "kmleTopic": "Other"}, {"subject": "신경과"}, {"subject": "Surgery"},
+              {"subject": "Obstetrics and Gynecology"}, {"subject": "새 과목"}, {}]
+        script = (app[a:b] + ";console.log(JSON.stringify(" + json.dumps(qs, ensure_ascii=False)
+                  + ".map(q=>[subjCanon(q),subjKo(subjCanon(q))])));")
+        r = subprocess.run([node, "-e", script], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        out = json.loads(r.stdout)
+        self.assertEqual(out[0], out[1])
+        self.assertEqual(out[1], out[2])
+        self.assertEqual(out[0], ["Cardiology", "순환기"])
+        self.assertEqual(out[3], ["Pathology", "병리학"])                    # kmleTopic 「Other」는 쓰지 않는다
+        self.assertEqual(out[4], ["Neurology", "신경"])
+        self.assertEqual(out[5], ["General Surgery", "외과"])
+        self.assertEqual(out[6][0], "Obstetrics & Gynecology")
+        self.assertEqual(out[7], ["새 과목", "새 과목"])                      # 표에 없으면 그대로
+        self.assertEqual(out[8], ["Other", "기타"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)

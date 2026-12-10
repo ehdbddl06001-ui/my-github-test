@@ -19,6 +19,7 @@
 | 정리본 그림(심전도·조직·영상) | `/gen-concept` 「[figure]」 — **확실한 라벨만**(전문가 데이터셋 라벨·논문 그림 설명) | `concept_figures.py find/add/want/none/reject/status` · 수확은 exam-builder `opendata demand` |
 | 오픈데이터 영상 문항 | **여기서 만들지 않는다** — 빌더(`exam-builder`)의 `opendata medkos-export`. 하루 세트의 영상 반쪽이라 국시형은 KMLE 덱 · USMLE형은 USMLE 덱에 섞여 나온다(카드 `kmle_topic` · `track` · `weak_point`) | `content/imaging/`, `export_imaging_web.py`, `weak_track.py points --image` |
 | 매일 심전도(🫀 덱) | 여기서 만들지 않는다 — 빌더의 매일 심전도 트랙(`ecg_daily.yaml` · `opendata ecg-plan`, run `일일심전도_<날짜>`). 덱 = 영상 카드 중 `modality: ECG`, 오답은 `wrong_imaging` 공유 | `docs/app.js` `ECG` · `deckWrong()` |
+| 유전체학 창(깊이 읽기 · 열린 문제 스레드) | `/genomics` — 아래 「유전체학 창」. 문헌은 도구로 확인한 것만 | `export_genomics_web.py --check` · `test_genomics.py` · `content/genomics/` |
 | AI·코딩 학습 | `/gen-ailab` `/ai-weekly` `/deepen-week` `/gen-quest` `/ai-mentor` `/ai-debug` | 아래 「실행 로그 루프」 |
 | 커밋 | `python pipelines/publish.py -m "…"` (콘텐츠 = main, 코드 = `--branch claude/…` + PR) | 아래 「커밋 전 필수 순서」 |
 
@@ -81,6 +82,7 @@ GitHub Actions: `books.yml`(학습서, cron 06:30 이지만 **실제 발화는 2
   과별 PDF 학습서가 **같은 원본**을 쓴다(`pipelines/concepts.py`). 계약: `schemas/frontmatter.md` concept.
 - 함정 계열 등록부 → `content/traps/<id>.yaml`(YAML 하나 = 계열 하나 — 문항 `design.trap` 이 가리킨다, `/gen-kmle` 「함정 계열」).
   외부 문항(학교 시험 등) 원문은 넣지 않는다 — 함정의 구조(단서·오답 계열·정답 계열·반대쪽 조건)만.
+- 유전체학 창(genomics) → `content/genomics/chapters/`(장) · `content/genomics/problems/`(열린 문제 스레드)
 - AI·코딩 학습(ailab) → `content/ailab/`  (실습 노트북은 `notebooks/`, Colab+Drive 연동)
 - 오픈데이터 영상 문항(imaging) → `content/imaging/{연도}/` + 영상 `docs/assets/imaging/`.
   · **여기서 직접 만들지 않는다** — exam-builder 의 `opendata medkos-export` 가 세트를 옮긴다
@@ -224,7 +226,26 @@ merge=medkos-state`) + `pipelines/merge_state.py`(union/최댓값)가 자동 병
   **애플 펜슬 원좌표 직결 · 0프레임 점 출력(같은 날 · v55)** — ① 기본 켬 `rawPen`(애플 펜슬 필터 생략 · 받은 raw 점 끝까지 즉시 잇기) + 프레임 0 `drawActiveDot` ② `PT_GAP = 0.55` · `PRED_CHAIN_MAX = 26` · `TIP_AHEAD_MS = 22` · 최대 4점 곡선 예측 · `minPress = 0.04` · wall-clock `(rvx, rvy)` 속도 추적 ③ 서브픽셀 실측 비율 `dx`/`dy` · `.ink-bar` `ResizeObserver` ④ opt-in `지연 진단(perf)` HUD.
   **자음·모음 시작/끝 위치 밀림 제거(같은 날 · v56)** — ① `a.raw` 모드에서 `hookTrim`·`pointerup` 끝점 스냅 비활성화로 닿고 뗀 원좌표 끝점을 그대로 보존 ② `v > 180 && a.travel > 4 / s` + `0.14` 필압 하한으로 느리거나 짧은 획의 예측 오버슈트·되튕김 차단 ③ `.ink-st`를 `.ink-bar` 우측 아래 `position:absolute; pointer-events:none` 배지로 분리해 상태 문구 변화에 따른 도구줄 리플로 제거.
   **쓱쓱 지우기 완화 · 선 매끄럽게 · 균일 굵기 선택(같은 날 · v57)** — ① `isScribble`(`travel >= 120`, `diag * 3.9`, `dot < -0.72`, `rev >= 4`) 및 `findScribbleHits`(`tol + 2`, 2구간 이상 교차) 강화로 한글 오지움 방지 ② 시작·끝점과 급한 꺾임은 고정하고 중간 잔떨림만 정리하는 `smoothStroke` + `색 · 굵기` 내 `선 매끄럽게(원본/보통/부드럽게)` · `균일 굵기`/`끝 가늘게` 선택 UI.
+  **곁 화면의 글에 필기 — 유전체학(2026-12-09)** — 새 엔진을 만들지 않고 종이만 그 화면이 그린다. `ink.js` 의 `DOCS`(종류 · id 꼴 — `functions/api/ink.js` 의 허용 목록 · `DOC_ID_RE` 와 같이 고친다)에
+  종류를 적고, 그 화면이 `MEDKOS_INK.sources.<종류> = { paper(box, id), title(id), has(id) }` 를 건다(`docs/genomics-ink.js` ← `GENOMICS_APP.paper` · article 바로 아래 자식의 `data-bk` 가 덩이 이름).
+  엔진 안에서는 정리본의 길(`st.kind "concept"` + `st.src`)을 타되 **판을 뜨지 않고**(늘 지금 글 위에 — 스레드는 차례가 뒤에 붙어 자란다) 두 단 · 가림막 · 정독 확인 · 서가는 없다. 저장은 `genomics:<id>` → `ink-data:state/ink_sync/genomics/<id>.json`(암호문만).
+  곁 화면은 `<script src="ink.js" data-ink-host="…">` 로 읽는다 — 거기서는 로그인 화면을 스스로 띄우지 않고 메뉴 줄을 건드리지 않는다. 앱의 「필기 모음」 에는 `genomics.html?ink=1#<id>` 링크로 보인다. 종이 안에 스스로 스크롤하는 상자를 두지 않는 규칙은 같다(`.ink-doc`).
   회귀: `python pipelines/test_ink.py`.
+
+- **번들 조각 · 경량 색인(2026-12-09)** — 첫 화면이 읽던 통짜 번들 넷(문항 셋 + 정리본, 43 MB)을 조각으로 나눴다: 문항은 만든 달별
+  `docs/q/<kmle|usmle|imaging>-<YYYY-MM>.js`, 정리본은 과별 `docs/q/concepts-<id 둘째 마디>.js`, 목록 `docs/q/manifest.js`
+  (`pipelines/web_chunks.py` — 내보내기 스크립트 넷이 저마다 자기 종류만 쓴다). 지난달 조각은 내용이 그대로라 다시 받지 않는다.
+  `index.html` 이 목록을 읽어 `?h=<내용 해시>` 를 붙여 순서대로 싣고(목록에 없는 종류는 옛 통짜 파일로 — 병합 뒤 첫 발행 전까지의 대비),
+  `sw.js` 는 조각을 앱 버전과 따로 된 캐시(`CHUNKS`)에 cache-first 로 둔다 — **`VERSION` 을 올려도 조각은 다시 받지 않는다.**
+  `export_search_web.py` 는 통합검색용 `docs/search-index.js` 와 함께 `whatsnew.html` 전용 경량 색인 `docs/whatsnew-index.js`(본문 제외)도 만든다(`v77`).
+  조각 · 목록은 파생물이다(손으로 고치지 않는다). 새 종류를 조각으로 바꾸면 `web_chunks.ORDER` · `index.html` 의 목록 · `sw.js` 를 함께.
+  회귀: `python pipelines/test_web_chunks.py`.
+- **오늘의 학습 · 과목 이름(2026-12-09)** — 첫 화면 맨 위 카드: 쓸 시간(10 · 20 · 30분 = 8 · 15 · 22문항)만 고르면 복습 예정(덱의 40 % 까지,
+  오래 밀린 순) → 안 푼 문항을 두 칸(약점 4 : 기본 6)으로 엮은 한 덱. 학습 구역 `today`, 규칙은 `app.js` 의 `<today-session>` 덩이
+  (`todayPlan` — DOM 없이 돈다 · `test_weak_track.py` 가 떼어 돌린다). 복습 문항에는 칸(track)을 붙이지 않는다 — 첫 풀이 비교에 섞이지 않게.
+  그 바로 아래 `#extTracks`(`renderExtTracks`)가 `medkos_ailab_basics.meta` · `medkos_genomics.meta` 를 읽어 AI 기초 실험실 · 유전체학 진도와 바로가기를 띠로 보여 준다(추가 번들 로드 ✗).
+  과목은 열쇠 하나로 묶는다: 글 문항(영어) · 영상 카드(한글 + `kmleTopic`) · 옛 번들(다른 한글) → `subjCanon`(영어 이름, 가중치 · 분석과 같다),
+  화면에는 한글(`SUBJ_KO`). 새 과목 이름이 생기면 `SUBJ_ALIAS` · `SUBJ_KO` 에 넣는다. 저장하는 값(오답 · 학습 기록의 subject)은 그대로 둔다.
 
 ## 두 칸 학습 — 🎯 약점 칸 · ⚖️ 기본 칸 (2026-11-29 사용자 결정)
 - 외부 시험(임상의학종합평가) 결과로 약한 과목 · 판단 단계(`design.target`)에 문항을 더 준다. 가중만 하면 한 과로 쏠리므로
@@ -399,6 +420,7 @@ merge=medkos-state`) + `pipelines/merge_state.py`(union/최댓값)가 자동 병
     (2026-07~08 실측). 지금은 지표 0건·전 주제 실패 시 `exit 1` 로 CI 가 빨개진다.
     회귀: `python pipelines/test_landmark.py`.
   · PMID 목록은 150개씩 배치로 요청한다(한 URL 에 몰면 `HTTP 414`).
+- `/genomics` : 유전체학 창 — 열린 문제 스레드에 차례 잇기(앱에서 복사해 온 글) · 뼈대 장을 깊이 읽기로 쓰기 · 새 스레드 열기
 - `/gen-ailab` : 의료 AI·코딩 학습 카드(공개 프로젝트 분석·도식·지시어 해설) 생성
 - `/ai-weekly` : 이번 주 실습 주제(`datasets.py`)를 받아 카드·Colab 노트북 연결(주간)
 - `/ai-mentor` : 학습(content/ailab·notebooks) 검토 → 심화학습·코드보완·새기능 제안을
@@ -425,6 +447,70 @@ merge=medkos-state`) + `pipelines/merge_state.py`(union/최댓값)가 자동 병
   로그' 카드(`content/ailab/`)에 쌓아 개인 트러블슈팅 FAQ로 축적
 - `/index-db` : 색인 재빌드/검증
 
+
+## AI 기초 실험실 — 0주차 체험 카드 (2026-12-09)
+AI 랩 12주 실습 앞에 두는 입문 트랙이다. 의학통계 · 예방의학(진단검사 · 바이어스 · 표본 크기)과 묶어 읽고, **검증**을 가운데 둔다.
+- 원본 `content/ailab/basics/ailab-basics-NN.md`(`kind: basics` — 규격은 `schemas/frontmatter.md`) → `python pipelines/export_ailab_basics_web.py`
+  → `docs/ailab_basics.js` → 화면 `docs/ailab-basics.html`(`ailab-basics-app.js` · `ailab-basics.css`). 12주 피드(`docs/ailab.js`)에는 싣지 않는다.
+- 카드 한 장 = 한 줄 · 개념 · **실험** · 통계 · 예방의학 연결 · **검증 체크** · 퀴즈 3문항. 일곱 단계(진단검사의 눈 → 모델이 배우는 법 →
+  검증 → 연구 설계의 눈 → 지금의 AI → **연구의 빈 곳** → **먼 곳에서 온 아이디어**)의 이름과 순서는 내보내기 스크립트의 `STAGES` 가 원본이다.
+- **6 · 7단계는 연구 챕터다(2026-12-09 사용자 지시).** 6단계 = 의료 AI 에서 근거가 아직 얇은 자리(신뢰 · 안전 / 인과 · 역학 방법 /
+  새 모델 · 새 자료 / 연구 실무 — 카드의 `group`), 7단계 = 의학과 멀어 보이는 수학(위상 · 그래프 · 확률 · 부호 · 기하 · 조합)이 유전체 ·
+  바이러스 · 검사에 닿은 자리와 **생각해 볼 가지**. 이 두 단계 카드는 `## 연구로 잇기` 절이 필수다(이미 이어진 곳 · 아직 빈 곳 ·
+  연구 질문 예 · 필요한 자료 · 도구 · 내 첫 걸음, 7단계는 + 「내 생각거리 — 검증 안 된 추측」). 「아직 빈 곳」은 단정하지 않고,
+  추측은 추측이라고 적는다. 여기 적는 문헌은 저자 · 연도를 확인한 것만 쓴다(지어낸 인용 금지).
+- 화면의 「연구 지도 모아 보기」(`#research`)가 그 절들 · 내 메모(`medkos_ailab_ideas`) · 「엉뚱한 짝」 실험이 담은 가지
+  (`medkos_ailab_branches`)를 한곳에 모으고 글 · Markdown · 유전체학 열린 문제 프롬프트로 복사하며 인라인 메모 편집과 가지 추가/삭제를 지원한다(연구 워크벤치).
+- 지도 검색/필터/단계별 진도 바, `## 연구로 잇기` 구조화 카드(`.ab-res-grid`), 클릭 가능한 검증 체크(`medkos_ailab_checks`), 실험 위젯 `↺ 초기화`, 퀴즈 키보드 단축키(1–4/Enter), 오답 카드 연쇄 이동(`#wrong=<id>`), 로컬 진도 · 메모 JSON 백업/복원(`v76`).
+- 실험 위젯은 `docs/ailab-labs.js` · `ailab-labs-2.js`(1~5단계) · `ailab-labs-3.js`(6단계) · `ailab-labs-4.js`(7단계)의 `LAB("<열쇠>", {mission, controls, view, done})`. 카드 `lab:` 과 열쇠는 1 : 1 이다
+  (`--check` 와 `test_ailab_basics.py` 가 대조). 위젯의 숫자 · 그림은 **화면 안에서 만든 가상의 값**이고 실제 환자 자료를 싣지 않는다.
+  카드 「실험」 절에는 위젯에 실제로 있는 조절 이름만 적는다 — 위젯을 고치면 그 카드의 절도 같이 고친다.
+- 색은 CSS 클래스(`.s-acc` · `.f-ok` …)로만 — 위젯 · 화면 파일에 색 값을 직접 적지 않는다(시험이 막는다). 미션은 손으로 닿을 수 있는지
+  브라우저에서 확인하고 낸다(기본값에서 이미 달성돼 있거나 어떤 조작으로도 닿지 않는 미션 금지).
+- 진도 · 별 · 메모는 기기 localStorage(`medkos_ailab_basics` 등)에 남고, 동기화 키(`MEDKOS_SYNC.get()`)가 있으면 `docs/tracks-sync.js`가
+  AI 기초 실험실 · 유전체학 · 논문 메모(`medkos_paper_notes`) · 3D 아틀라스(`medkos_atlas3d_progress`/`meta`) · 도전! 논문 준비(`medkos_research`)를 AES-256-GCM으로 암호화해
+  기존 `/api/ink` (`exam="meta"`, `id="tracks-state"`)에 자동 동기화한다(회귀: `python pipelines/test_tracks_sync.py`).
+  카드 「끝냄」 = 퀴즈 2/3 이상, 별 셋 = 읽음 · 미션 · 퀴즈 전부 정답.
+  가장 최근에 틀린 문항 번호(`wrong[]`)를 같이 적어 두고 「틀린 문항만 다시」로 푼다(지도 맨 위 단추 · 결과 화면).
+- 카드는 `confidence: medium`(원문 대조 전)으로 둔다. 내 실습 수치(MIT-BIH · PTB-XL)는 실행 로그 카드에 있는 값만 쓴다.
+
+## 도전! 논문 준비 (`kind: paper-prep`, 2026-12-09)
+- 본과 3학년 PK·시험 리듬과 병행해 공개 데이터셋으로 SCI 투고를 준비하는 전용 트랙(`content/ailab/paper-prep/paper-prep-0N.md`, 1 Main ECG + 3 Sub).
+- 내보내기: `python pipelines/export_research_web.py [--check]` → `docs/research.js` → 화면 `docs/research.html` (`research-app.js` · `research.css`). 회귀: `python pipelines/test_research.py`.
+- 12주 피드(`docs/ailab.js`)에는 싣지 않는다(`export_ailab_web.py`가 건너뛴다). `papers.html` 카드의 `🏆 트랙에 담기`가 `medkos_research.papers`로 연결된다.
+- 트랙별 **확정된 결정 vs 아직 고민 중인 쟁점** 보드, **이번 주 15분 미션**, **6단계 마일스톤**, **나 ↔ Claude 연구 대화 스레드**(`### 나 · 날짜` / `### Claude · 날짜`)를 가지며, `/paper-prep` 스킬(`.claude/skills/paper-prep/SKILL.md`)로 왕복한다.
+- 저장소 경계: 트랙 1(ECG) 실험 코드·수치는 `ehdbddl06001-ui/ecg-lab`에 두고, MedKOS에는 가설·결정·스레드·URL만 남긴다.
+
+## 유전체학 창 — 깊이 읽기 · 열린 문제 스레드 (2026-12-09)
+사용자 지시: 3분 카드는 「쭉 읽으면 끝나는 구조」라 입구로만 둔다. **더 깊게 읽고, 수학 논문 · 실험적인 질문을 알고, 서로 궁금한 것을
+던지면서 아직 알려지지 않은 문제를 고민하는 구조**가 이 창이다. 내비에서 3D 아틀라스 옆(`docs/genomics.html`).
+- 원본 `content/genomics/`(`type: genomics`) → `python pipelines/export_genomics_web.py` → `docs/genomics.js` → 화면 `genomics-app.js` · `genomics.css`.
+  계약은 내보내기 스크립트 맨 위 설명글, 요약은 `schemas/frontmatter.md`. 시험 `python pipelines/test_genomics.py`.
+- **장**(`chapters/genomics-chNN.md`, `kind: chapter`) — 교과서 T. A. Brown, *Genomes 5*(2023)의 **장 순서 · 주제 범위만** 뼈대로 쓴다
+  (4부 18장 — `CHAPTERS` 표가 원본). 본문은 새로 쓴다. 교과서 문장 · 그림을 옮기지 않는다. `status: outline`(뼈대 — 한눈에 · 열쇠 낱말 · 열린 물음)
+  또는 `full`(깊이 읽기 4,000자 이상 · 스스로 묻기 5개 이상 · 의학과 닿는 자리 · 더 읽을 것). 요약이 아니라 「왜 그런가」를 따라가는 글이다.
+- **열린 문제 스레드**(`problems/genomics-pNN.md`, `kind: problem`) — 물음 · 알려진 것 · 아직 모르는 것 · **스레드**(`### Claude · 날짜` / `### 나 · 날짜`
+  차례) · 작은 실험 · 문헌. 스레드는 **저장소 파일에서 자란다**: 사용자가 앱의 「내 차례」 칸에 글을 적고 「Claude 에게 보낼 글 복사」로
+  세션에 가져오면, `/genomics` 스킬대로 사용자의 글을 그대로 붙이고 Claude 차례(답 + 되묻는 질문)를 잇는다. Claude 차례는 질문으로 끝낸다.
+- **지어내지 않는다.** 문헌은 도구로 실제 확인한 것만, 줄마다 PMID · DOI · arXiv 번호(없으면 `--check` 오류). 못 찾았으면 「찾지 못했다」,
+  답이 없으면 「모른다」, 추측은 「내 추측:」. `confidence: medium`.
+- 장과 스레드는 서로 가리킨다(장 `problems` ↔ 스레드 `chapters`). 실험 위젯은 `ailab-labs-4.js` 것을 다시 쓴다(`labs`) — 화면이 올리는 위젯 파일에
+  있는 열쇠만. 3분 카드(AI 기초 실험실 7단계)의 `deep:` 이 이 창의 글 id 를 가리키면 카드 끝에 「3분으로 끝내지 않기」 길이 생긴다.
+- 읽음 표시 · 스스로 묻기 결과 · 쓰던 글은 기기의 localStorage(`medkos_genomics`)에만 남는다(동기화 ✗).
+- **읽기만 하는 창이 되지 않게(같은 날 사용자 「읽기만 하면 좀 그렇다 · 그림 · 3D · 영상 · 글만 너무 많다」)** — 글 안에 빈 줄로 띄운 한 줄(지시줄)을 넣는다:
+  `::fig <열쇠>`(직접 그린 도해 — `docs/genomics-figs.js` 가 엔진, 그림은 `genomics-figs-<묶음>.js` 의 `FIG`. **그림 파일을 내려받지 않는다** — 출처 · 저작권 문제가 없고 어두운 화면에서도 맞는다) ·
+  `::3d <열쇠>`(끌어서 돌리는 모형 — `docs/genomics-3d.js` 의 `MODEL`. 라이브러리 없이 캔버스 2D. 초나선 모형은 그림이 아니라 계산이다: 뒤틀림을 가우스 적분으로 재고 꼬임 = 연결수 − 뒤틀림) ·
+  `::lab <열쇠>`(화면의 실험을 그 소절 안에) · `::video <유튜브 id> | <제목> | <채널>`(oEmbed 로 확인한 것만 · **누르기 전에는 유튜브에 아무것도 보내지 않는다**) ·
+  `> **요점**: …`(소절 머리의 요점 상자). 계약: 깊이 읽기 장은 소절마다 요점 + 그림 · 모형 3개 이상, 스레드는 「알려진 것」에 2개 이상(`visual_errors`), 가리키는 열쇠가 있어야 한다(`directive_errors`).
+  색은 클래스로만(`s-acc` · `f-ok` … — 색 값 · `style=` 금지, 시험이 막는다). 밝은 화면에서는 `--tag` 가 `--accent` 와 같은 파랑이라 둘째 계열은 `--fig2`(style.css, `tag` 클래스).
+  그린 그림은 `genomics.html#figs/<열쇠 머리말>` 에서 눈으로 본다(미리보기 창이 가려져 있으면 `chrome --headless=new --screenshot`).
+- **화면 구조** — `###` 소절이 번호 달린 카드(`mdSections`) · 따라다니는 목차 칩(지금 소절 표시) + 스크롤 읽기 진도 바 · 「요점 · 그림만 보기」(소절 제목을 누르면 그 소절만 펼친다) ·
+  문단 머리의 「무엇이 문제였나.」 「어떻게 …가.」 「숫자를 넣어 본다.」 「내 추측:」 은 꼬리표(`LEADS` · `LEAD_ASK`)로 바뀐다 — 글은 그 문구로 문단을 시작한다.
+  지도 검색/필터/부 진도 바, 2단 `열쇠 낱말` 카드 + 통합 용어 사전(`#glossary` · 암기 가리기 모드), 시각자료 갤러리(`#figs` · 도해 확대 모달 · 3D 정면 초기화 · 출처 역링크), `[n]` 인용 미리보기 팝오버, `작은 실험` 코드 복사, `스스로 묻기` 집계/필터, 로컬 진도 JSON 백업/복원(`v76`).
+- **필기** — 글 머리의 「✍ 이 글에 필기」 가 필기 엔진(`ink.js` 의 종류 `genomics`, 위 필기 절의 「곁 화면의 글」)을 연다. 종이는 `GENOMICS_APP.paper(box, id)` 가 그린다
+  (화면과 같은 글 · 그림, 실험 · 모형 · 영상은 한 줄 안내, 「스스로 묻기」 · 스레드의 「내 차례」 는 쓸 빈 자리). 필기는 덩이 이름표(`data-bk` — 소절 제목 앞 24자)에 붙으므로
+  **이미 있는 `###` 소절 제목을 바꾸지 않는다**. 연결 파일 `docs/genomics-ink.js`.
+- 글만 고쳤으면 `sw.js` `VERSION` 은 그대로(`genomics.js` 는 자료 번들이라 새로 받는다). 화면 코드를 고쳤으면 `VERSION` 과 `?v=` 를 같이 올린다.
 
 ## ECG 실험은 여기가 아니다 — `ecg-lab` repo (2026-08-17 분리)
 논문을 목표로 하는 ECG 부정맥 실험(`mit-bih/`·`experiments/specs/EXP-*`·`research/`·

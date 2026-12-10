@@ -89,12 +89,12 @@ description: 하루치 MedKOS 콘텐츠를 생성·저장·색인·커밋하는 
      결함을 KMLE·USMLE 공통으로 잡는다(기준: `/gen-kmle` 「정상 소견·배경 정보」·「문항 감사 규칙」).
 
 6. **웹 번들 재생성** — 개인 페이지(docs/)에 새 콘텐츠가 뜨게 하려면 필수.
-   - USMLE를 생성했다면: `python pipelines/export_usmle_web.py` → `docs/questions_usmle.js`
+   - USMLE를 생성했다면: `python pipelines/export_usmle_web.py` → `docs/q/usmle-<YYYY-MM>.js`(달별 조각 + 목록 `docs/q/manifest.js`)
    - **KMLE를 생성했다면(content/kmle SoT): `python pipelines/export_kmle_web.py`**
-     → `docs/questions_kmle_content.js` (인터랙티브 퀴즈에 오늘 문항이 뜨게 함). 웹은
-     이 번들을 레거시 `docs/questions.js`(quiz.py 트랙)와 합쳐서 KMLE 덱을 만든다.
+     → `docs/q/kmle-<YYYY-MM>.js` (인터랙티브 퀴즈에 오늘 문항이 뜨게 함). 웹은
+     이 조각들을 레거시 `docs/questions.js`(quiz.py 트랙)와 합쳐서 KMLE 덱을 만든다.
    - 정리본을 만들었거나 문항에 `objective` 를 붙였다면: `python pipelines/export_concepts_web.py`
-     → `docs/concepts.js` (앱의 오답 뒤 학습 흐름이 그 정리본을 연다)
+     → `docs/q/concepts-<과>.js` (앱의 오답 뒤 학습 흐름이 그 정리본을 연다)
    - **어떤 타입이든**(basic·paper·disease·drug 포함): `python pipelines/export_search_web.py`
      → `docs/search-index.js` (통합검색·대시보드 갱신). 매 실행 항상 재생성한다.
    생성된 번들을 **같은 커밋에 포함**한다.

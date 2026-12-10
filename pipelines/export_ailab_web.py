@@ -108,6 +108,10 @@ def load_cards() -> list[dict]:
     cards = []
     if AILAB_DIR.exists():
         for p in sorted(AILAB_DIR.rglob("*.md")):
+            if p.parent.name == "basics":      # AI 기초 실험실 카드 — export_ailab_basics_web.py 가 따로 낸다
+                continue
+            if p.parent.name == "paper-prep":  # 도전! 논문 준비 카드 — export_research_web.py 가 따로 낸다
+                continue
             c = build_card(p)
             if c:
                 cards.append(c)
