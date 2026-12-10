@@ -1260,6 +1260,91 @@ function figureHtml(q) {
   return "";
 }
 
+/* <answer-signals> 풀이 시간 · 확신도(2026-12-11). 이 덩이는 DOM 을 쓰지 않는다 — test_answer_signals 가 떼어 node 로 돌린다.
+   왜: 답 사건에 맞고 틀림만 있어 「빨리 찍어서 틀렸나 · 오래 고민하다 틀렸나 · 확신하고 틀렸나」를 나중에 가를 수 없었다.
+   지금 안 모은 값은 되살릴 수 없으니 자동(마찰 0)인 시간과, 누르지 않아도 되는 확신도만 더한다.
+   - ms: 문항이 그려진 때부터 채점까지 **화면이 보인 동안만** 센 밀리초(탭이 가려진 시간 제외). 상한 MS_CAP 을 넘으면 상한값 + msCapped.
+     이어 풀기 · 이전/다음으로 돌아온 문항은 돌아온 때부터 다시 센다. 푸는 동안 시계는 보여 주지 않는다.
+   - conf: 보기 위 칩(확신 3 · 반반 2 · 찍음 1)을 누르고 답했을 때만. 안 누르면 필드가 없다(강요 없음). */
+const MS_CAP = 10 * 60 * 1000;
+const CONF_CHIPS = [[3, "확신"], [2, "반반"], [1, "찍음"]];
+function confValid(v) { return Number.isInteger(v) && v >= 1 && v <= 3; }
+// start · end: 같은 시계(performance.now)의 값. hidden: [[가려진 때, 다시 보인 때 | null(아직 가려짐)], …] — 겹쳐도 한 번만 뺀다.
+function visibleMs(start, end, hidden) {
+  if (!(typeof start === "number" && typeof end === "number" && end >= start)) return null;
+  const iv = (hidden || []).map((h) => [Math.max(start, Number(h[0])), Math.min(end, h[1] == null ? end : Number(h[1]))])
+    .filter((h) => h[1] > h[0]).sort((a, b) => a[0] - b[0]);
+  let gone = 0, lo = null, hi = null;
+  iv.forEach(([a, b]) => {
+    if (hi == null || a > hi) { if (hi != null) gone += hi - lo; lo = a; hi = b; } else if (b > hi) hi = b;
+  });
+  if (hi != null) gone += hi - lo;
+  return Math.max(0, Math.round(end - start - gone));
+}
+// 사건에 붙일 필드 — 잴 수 없었으면 빈 객체(필드 없음)
+function answerSignalFields(ms, conf, cap) {
+  const c = cap || MS_CAP;
+  const out = {};
+  if (typeof ms === "number" && ms >= 0 && isFinite(ms)) { if (ms > c) { out.ms = c; out.msCapped = true; } else out.ms = Math.round(ms); }
+  if (confValid(conf)) out.conf = conf;
+  return out;
+}
+/* </answer-signals> */
+
+/* 풀이 시계(DOM 쪽) — 가려진 구간 기록은 페이지에 하나, 문항마다 시작 시각만 둔다. learn.js 의 개념 복습 변형 풀기도 같이 쓴다. */
+const ANSWER_CLOCK = (() => {
+  const now = () => (typeof performance === "object" && performance.now ? performance.now() : Date.now());
+  const hidden = [];
+  let from = document.visibilityState === "hidden" ? now() : null;
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") { if (from == null) from = now(); }
+    else if (from != null) { hidden.push([from, now()]); from = null; if (hidden.length > 400) hidden.splice(0, hidden.length - 400); }
+  });
+  return {
+    now,
+    // 시작 시각 t0 부터 지금까지 보인 시간 → {ms[, msCapped]} (t0 가 없으면 {})
+    fields(t0, conf) {
+      if (typeof t0 !== "number") return answerSignalFields(null, conf);
+      const t = now();
+      return answerSignalFields(visibleMs(t0, t, from != null ? hidden.concat([[from, null]]) : hidden), conf);
+    },
+  };
+})();
+// 지금 문항의 시계 · 고른 확신도. 문항이 (다시) 그려질 때 새로 시작한다.
+const QSIG = { key: "", t0: null, conf: null };
+const CONF_KEY = "medkos_conf_chips";             // "off" = 칩 숨김(기본 켬 — 「동기화 · 오프라인 · 앱 설치 안내」의 스위치)
+function confChipsOn() { try { return localStorage.getItem(CONF_KEY) !== "off"; } catch (e) { return true; } }
+function renderConfRow(q, answered) {
+  let row = $("confRow");
+  if (!row) {
+    row = document.createElement("div");
+    row.id = "confRow"; row.className = "conf-row";
+    row.setAttribute("role", "group"); row.setAttribute("aria-label", "확신도(선택)");
+    $("options").parentNode.insertBefore(row, $("options"));
+  }
+  if (answered || !confChipsOn()) { row.classList.add("hidden"); row.innerHTML = ""; return; }
+  row.classList.remove("hidden");
+  row.innerHTML = `<span class="conf-k">확신도</span>` + CONF_CHIPS.map(([v, t]) =>
+    `<button type="button" class="chip conf-chip" data-conf="${v}" aria-pressed="false">${t}</button>`).join("");
+  row.querySelectorAll("button[data-conf]").forEach((b) => {
+    b.onclick = () => {
+      const v = Number(b.getAttribute("data-conf"));
+      QSIG.conf = QSIG.conf === v ? null : v;          // 같은 칩을 다시 누르면 풀린다
+      row.querySelectorAll("button[data-conf]").forEach((x) => {
+        const on = Number(x.getAttribute("data-conf")) === QSIG.conf;
+        x.setAttribute("aria-pressed", on ? "true" : "false"); x.classList.toggle("on", on);
+      });
+    };
+  });
+}
+// 「동기화 · 오프라인 · 앱 설치 안내」 안의 스위치(index.html #confChipsToggle) — 부팅 순서와 무관하게 여기서 건다
+(() => {
+  const t = document.getElementById("confChipsToggle");
+  if (!t) return;
+  t.checked = confChipsOn();
+  t.onchange = () => { try { localStorage.setItem(CONF_KEY, t.checked ? "on" : "off"); } catch (e) { /* 저장 불가 — 이번 화면만 */ } };
+})();
+
 /* 문항 머리표. subtopic(q.type)은 정답을 말해 버리는 경우가 많아(예: 「… — Oral Vancomycin」, 2026-09-25 감사)
    풀기 전에는 숨기고 채점 뒤에만 보인다. */
 function tagText(q, reveal) {
@@ -1302,6 +1387,11 @@ function renderQuestion() {
     box.appendChild(b);
   });
 
+  // 풀이 시계 · 확신도 칩 — 아직 안 푼 문항만(돌아온 문항은 돌아온 때부터 센다)
+  const answered = answers[pos] != null;
+  QSIG.key = `${pos}:${q.id}`; QSIG.conf = null; QSIG.t0 = answered ? null : ANSWER_CLOCK.now();
+  renderConfRow(q, answered);
+
   const ex = $("explanation");
   ex.classList.add("hidden");
   ex.innerHTML = "";
@@ -1331,6 +1421,10 @@ function grade(chosenIdx, btn) {
   answers[pos] = chosenIdx;
   const q = deck[pos];
   const ok = chosenIdx === q.answer - 1;
+  // 풀이 시간 · 확신도(있을 때만) — 시계는 이 문항이 그려질 때 시작했다
+  const sig = QSIG.key === `${pos}:${q.id}` ? ANSWER_CLOCK.fields(QSIG.t0, QSIG.conf) : {};
+  QSIG.t0 = null;
+  renderConfRow(q, true);
   if (ok) {
     correctCnt++;
   } else {
@@ -1338,8 +1432,8 @@ function grade(chosenIdx, btn) {
     sessionWrong.push(q);
   }
   if (typeof LEARN === "object") {                  // 덧붙이기만 하는 학습 기록
-    if (q.isVariant) LEARN.onVariantAnswer(q, chosenIdx, ok);
-    else LEARN.onAnswer(q, chosenIdx, ok, trackOf(q));
+    if (q.isVariant) LEARN.onVariantAnswer(q, chosenIdx, ok, sig);
+    else LEARN.onAnswer(q, chosenIdx, ok, trackOf(q), sig);
   }
   reorderRest();                                    // 두 칸 덱: 방금 기록으로 가중치가 바뀌면 남은 순서도 바뀐다
   updateReviewBadge();
@@ -1405,13 +1499,17 @@ function renderExplanation(q, chosenIdx, ok) {
   } catch (e) { learnHtml = ""; }             // 학습 흐름 오류가 해설 표시를 막지 않게
   // 변형은 해설이 먼저, 원래 문항·정리본은 그 뒤(오답 흐름 패널이 없다)
   const atlasHtml = atlasLinksHtml(q);
-  el.innerHTML = ok || q.isVariant ? verdict + bodyHtml + attributionHtml(q) + atlasHtml + learnHtml
-                    : verdict + learnHtml + `<div class="expl-head">해설</div>` + bodyHtml + attributionHtml(q) + atlasHtml;
+  // 문항 오류 신고(2026-12-11) — 해설까지 본 뒤 맨 끝. 학습 상태와 무관한 기록이다.
+  let reportHtml = "";
+  try { if (typeof LEARN === "object" && LEARN.reportHtml) reportHtml = LEARN.reportHtml(q); } catch (e) { reportHtml = ""; }
+  el.innerHTML = ok || q.isVariant ? verdict + bodyHtml + attributionHtml(q) + atlasHtml + learnHtml + reportHtml
+                    : verdict + learnHtml + `<div class="expl-head">해설</div>` + bodyHtml + attributionHtml(q) + atlasHtml + reportHtml;
   el.classList.remove("hidden");
   try {
     if (q.isVariant) bindVariantFoot(el, q);
     else if (typeof LEARN === "object") LEARN.bind(el, q, chosenIdx);
   } catch (e) { /* 무시 — 해설은 이미 보인다 */ }
+  try { if (typeof LEARN === "object" && LEARN.bindReport) LEARN.bindReport(el, q); } catch (e) { /* 무시 */ }
 }
 
 // 변형 문제 해설 끝 — 원래 문항(무엇이 바뀌었나 견주기)과 개념 정리본. 풀던 덱을 떠나지 않게 그 자리에서 펼친다.
@@ -1932,9 +2030,16 @@ function renderAnalytics() {
     body.innerHTML = '<p class="muted">분석 모듈(analytics.js)을 불러오지 못했습니다.</p>';
     return;
   }
+  // 소화율 카드용 문항 목록(글 · 영상 한 번씩, 과목 열쇠 = subjCanon)
+  const seenQ = new Set(), questions = [];
+  [KMLE, USMLE, IMAGING].forEach((arr) => arr.forEach((q) => {
+    if (q && q.id && !seenQ.has(q.id)) { seenQ.add(q.id); questions.push({ id: q.id, subj: subjCanon(q), created: q.created || "" }); }
+  }));
   MEDKOS_ANALYTICS.render(body, {
     weights: currentWeights(),
     qmeta: kmleMeta(),
+    questions,
+    subjName: subjBoth,
     onPickSubject: (subj) => {
       setSel(["kmle"]);
       $("mode").value = "unsolved";

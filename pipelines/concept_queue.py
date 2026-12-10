@@ -464,6 +464,12 @@ def main(argv: list[str]) -> int:
           f"오답 목록에서 채운 오답 {q['counts']['from_wrongnote']}건")
     print(f"미대조 표시 보강 대기(verify) {q['counts']['verify']}건 · 표시 {q['counts']['verify_marks']}개 — "
           f"PC 세션 · Actions 전용(루틴은 처리하지 않는다 · 목록은 --verify)")
+    try:                                                # 문항 오류 신고(2026-12-11) — 건수 한 줄만, 목록은 question_reports.py
+        import question_reports
+        print(f"[suspect] 열린 문항 오류 신고 {question_reports.open_count(events)}건 — "
+              f"목록은 `python pipelines/question_reports.py` · 처리 규칙 /gen-kmle 「신고 처리」")
+    except Exception as e:                              # 신고 목록이 큐 출력을 막지 않게
+        print(f"[suspect] 신고 목록을 읽지 못함 — {e}")
     for n in note:
         print(f"  [note] {n['objective']}  오답 {n['wrongs']}회 · 우선순위 {n['priority']} · {n['topic']}/{n['subtopic']} · 문항 {', '.join(n['questions'][:4])}")
     for l in link:

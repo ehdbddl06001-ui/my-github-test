@@ -286,7 +286,7 @@ class WebBundle(unittest.TestCase):
         app = (ROOT / "docs" / "app.js").read_text(encoding="utf-8")
         html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
         learn = (ROOT / "docs" / "learn.js").read_text(encoding="utf-8")
-        self.assertIn("LEARN.onAnswer(q, chosenIdx, ok, trackOf(q))", app)
+        self.assertIn("LEARN.onAnswer(q, chosenIdx, ok, trackOf(q)", app)   # 뒤에 풀이 신호(sig)가 붙는다(2026-12-11)
         g = app.index("function grade(")
         self.assertIn("reorderRest();", app[g:g + 1500])
         self.assertIn('<option value="mix">', html)

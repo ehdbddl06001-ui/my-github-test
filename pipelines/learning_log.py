@@ -13,7 +13,9 @@
   - 복습 필요: 오답·표시가 있고 아직 능동적 후속 확인이 없다.
   - 복습 중: 인출 확인·같은 날 변형 문제·이해 표시 등 후속 활동이 있다.
   - 재확인 완료: 마지막 오답 **다음 날 이후** 같은 목표의 **다른 문항 또는 변형 문제**를 맞혔다. 이후 다시 틀리면 되돌아간다.
-  - 우선순위 = 반복 오답·후속 확인 실패·표시.
+  - 우선순위 = 반복 오답·후속 확인 실패·표시 · 확신한 오답(conf 3 · 한 번에 +2).
+  - 확신도(2026-12-11, 답 사건의 선택 필드 conf): 찍어서 맞힘(conf 1 + 정답) = 「찍었다」 표시(guessed)와 같은 효과.
+  - 문항 오류 신고(flag suspect)는 상태 계산에서 통째로 뺀다 — 목록은 question_reports.py.
 
 다시 풀 날(2026-09-23 사용자 채택 — 「오답 → 변형 문항 → 간격을 두고 다시 출제」, schedule())
   - 틀리면 그날을 기준일로 0단계. 기준일 + steps[단계] 일 **이후에** 같은 목표의 문항(변형 포함)을 맞히면
@@ -44,6 +46,17 @@ REASONS = {
 }
 FLAGS = {"guessed": "찍었다", "not_understood": "해설이 이해되지 않았다", "confused": "반복해서 헷갈린다",
          "want_note": "정리본으로 보고 싶다"}
+# 문항 오류 신고(2026-12-11) — kind "flag" · flag "suspect". 학습 상태(states)에 들어가지 않는다(learn.js 와 같다).
+SUSPECT = "suspect"
+REPORT_WHY = {"answer": "정답이 틀린 것 같다", "options": "보기가 둘 이상 맞거나 모호하다",
+              "explanation": "해설이 문항과 안 맞는다", "typo": "오탈자 · 표기", "other": "기타"}
+CONF = {3: "확신", 2: "반반", 1: "찍음"}
+
+
+def conf_of(e: dict) -> int:
+    """답 사건의 확신도(1 찍음 · 2 반반 · 3 확신) — 없거나 이상한 값은 0. bool 은 받지 않는다(JS Number.isInteger 와 같게)."""
+    v = e.get("conf")
+    return v if isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= 3 else 0
 
 
 def kst_day(t: str) -> str:
@@ -119,6 +132,7 @@ class State:
     memo_t: str = ""
     last_t: str = ""
     active: bool = False                                    # 마지막 오답 뒤 능동적 후속 활동
+    conf_wrong: int = 0                                     # 확신(conf 3)하고 틀린 횟수
     status: str | None = None
     priority: int = 0
 
@@ -132,6 +146,8 @@ def states(events: list[dict], objective_of: dict[str, str] | None = None) -> di
     기록의 objective 는 푼 순간의 값이라, 정리본을 나중에 쓰면 옛 오답이 문항 단위로 떨어져 남는다(2026-09-21)."""
     S: dict[str, State] = {}
     for e in sorted(events, key=lambda e: (str(e.get("t", "")), e.get("eid", ""))):
+        if e.get("kind") == "flag" and e.get("flag") == SUSPECT:
+            continue                      # 문항 오류 신고는 학습 상태에 들어가지 않는다(question_reports.py 가 따로 본다)
         qid = e.get("qid")
         key = e.get("objective") or (objective_of or {}).get(qid) or (f"q:{qid}" if qid else None)
         if not key:
@@ -143,6 +159,11 @@ def states(events: list[dict], objective_of: dict[str, str] | None = None) -> di
             s.qids.append(e["qid"])
         k = e.get("kind")
         if k == "answer":
+            cf = conf_of(e)
+            if e.get("ok") and cf == 1:
+                s.flags["guessed"] = True     # 찍어서 맞힘 = 「찍었다」 표시와 같은 효과
+            if not e.get("ok") and cf == 3:
+                s.conf_wrong += 1             # 확신한 오답 — 잘못 알고 있던 내용일 수 있다(우선순위 가산)
             if not e.get("ok"):
                 s.wrongs += 1
                 if e.get("qid") not in s.wrong_qids:
@@ -201,7 +222,7 @@ def states(events: list[dict], objective_of: dict[str, str] | None = None) -> di
             s.status = "need"
         s.priority = (s.wrongs * 2 + s.follow_fails * 2 + (2 if s.flags.get("confused") else 0)
                       + (1 if s.flags.get("not_understood") else 0) + (1 if s.flags.get("guessed") else 0)
-                      + (-10 if s.status == "done" else 0))
+                      + s.conf_wrong * 2 + (-10 if s.status == "done" else 0))
     return S
 
 
