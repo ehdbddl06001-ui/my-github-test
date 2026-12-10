@@ -55,7 +55,7 @@ window.MEDKOS_BUNDLES = {
  "imaging": [
   [
    "q/imaging-2026-12.js",
-   "8820b34894"
+   "e658a6ffd9"
   ],
   [
    "q/imaging-2026-11.js",

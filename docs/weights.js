@@ -23,7 +23,7 @@ window.MEDKOS_WEIGHTS = {
   "Rheumatology": 1.05,
   "Endocrinology": 1.04,
   "Pediatrics": 0.88,
-  "Dermatology": 0.78,
+  "Dermatology": 0.79,
   "Otorhinolaryngology": 0.83,
   "Hematology": 0.89,
   "Obstetrics & Gynecology": 0.61,
@@ -36,13 +36,13 @@ window.MEDKOS_WEIGHTS = {
   "기전": 0.9,
   "진단": 0.82,
   "예후": 0.87,
-  "감별": 1.25,
+  "감별": 1.24,
   "금기": 1.01
  },
  "source": "2026 2차 임상의학종합평가 (2026-11-27)",
  "live": {
-  "asof": "2026-12-10",
-  "exam_factor": 0.861,
+  "asof": "2026-12-11",
+  "exam_factor": 0.851,
   "medkos_first_attempts": 159,
   "medkos_wrong": 91
  },

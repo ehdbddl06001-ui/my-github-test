@@ -1,7 +1,7 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/atlas/lesions.yaml + content/concepts · content/imaging  →  `python pipelines/export_atlas_lesions.py`로 재생성
 window.ATLAS3D_LESIONS = {
- "generated": "2026-12-09",
+ "generated": "2026-12-10",
  "categories": {
   "fracture": "골절",
   "dislocation": "탈구 · 아탈구",
@@ -3956,6 +3956,22 @@ window.ATLAS3D_LESIONS = {
     },
     {
      "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-0966.png",
+     "modality": "XR_MSK",
+     "title": "류마티스·근골격 — 넘어진 고령 여성의 어깨 골절",
+     "findings": "X선에서 상완골 근위부 외과목 높이의 골절과 바깥아래로 떨어진 대결절 골편이 있고 상완골두는 관절와 안에 있다. 외과목 바로 뒤를 겨드랑신경이 뒤위팔휘돌이동맥과 함께 감싸고 돈다 — 그래서 가장 먼저 어깨 바깥쪽(삼각근 위, 「연대장 배지」 자리) 감각을 확인한다. 통증으로 삼각근 근력은 평가하기 어려워 감각이 먼저다.",
+     "look": [],
+     "answer": "어깨 바깥쪽 피부의 감각 저하",
+     "caption": "어깨 전후면 단순 X선, 원본 그대로 크기 조정만 (figshare, CC BY 4.0 — 크롭·보정 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
+     "conceptId": "",
+     "qid": "imaging-2026-0966",
+     "credit": "FracAtlas (figshare, CC BY 4.0)",
+     "license": "Creative Commons Attribution 4.0 International",
+     "url": "https://figshare.com/articles/dataset/The_dataset/22363012",
+     "auto": true
+    },
+    {
+     "kind": "imaging",
      "src": "assets/imaging/imaging-2026-0941.png",
      "modality": "XR_MSK",
      "title": "류마티스·근골격 — 그네에서 떨어진 어린이의 다리 통증",
@@ -3984,22 +4000,6 @@ window.ATLAS3D_LESIONS = {
      "credit": "CBIS-DDSM, The Cancer Imaging Archive (CC BY 3.0) · P_01425 LEFT CC",
      "license": "Creative Commons Attribution 3.0 Unported",
      "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.9590.100.1.2.327202378213120326229296954042180395555",
-     "auto": true
-    },
-    {
-     "kind": "imaging",
-     "src": "assets/imaging/imaging-2026-0837.png",
-     "modality": "XR_MSK",
-     "title": "류마티스·근골격 — 놀이터에서 넘어진 아이의 전완 변형",
-     "findings": "X선에서 요골과 척골 골간(중하 1/3)에 각각 가로 방향 피질 단절이 있고 원위 성장판이 열려 있다 — 소아의 전완 양골 간부 골절이다. 피부 상처가 없고(폐쇄성) 맥박·감각·운동이 정상이며 수동 신전 시 통증 악화가 없어 구획증후군 소견도 없다. 소아는 골막이 두껍고 재형성(remodeling) 능력이 커서 각 변형이 어느 정도 남아도 자라며 교정되므로, 대부분 진정 하 도수 정복 후 팔꿈치까지 포함한 장상지 석고 고정으로 치료한다.",
-     "look": [],
-     "answer": "진정 하 도수 정복 후 장상지 석고 고정",
-     "caption": "단순 X선, 왼쪽 위 기관 로고와 좌우·촬영 표지는 원본의 것 — 크기 조정만 (figshare, CC BY 4.0 — 크롭·보정 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
-     "conceptId": "",
-     "qid": "imaging-2026-0837",
-     "credit": "FracAtlas (figshare, CC BY 4.0)",
-     "license": "Creative Commons Attribution 4.0 International",
-     "url": "https://figshare.com/articles/dataset/The_dataset/22363012",
      "auto": true
     }
    ]
@@ -12844,12 +12844,6 @@ window.ATLAS3D_LESIONS = {
     "scene": "o3d-upper-limb",
     "title": "소아 아래팔 노뼈·자뼈 골절",
     "category": "fracture"
-   },
-   {
-    "id": "lesion.rheum.wrist-cppd-ra",
-    "scene": "o3d-hand",
-    "title": "손목 삼각섬유연골(TFCC) 석회화 · 류마티스 관절염 변형",
-    "category": "lesion"
    }
   ],
   "imaging-2026-0217": [
@@ -13005,6 +12999,14 @@ window.ATLAS3D_LESIONS = {
    }
   ],
   "imaging-2026-0457": [
+   {
+    "id": "lesion.rheum.wrist-cppd-ra",
+    "scene": "o3d-hand",
+    "title": "손목 삼각섬유연골(TFCC) 석회화 · 류마티스 관절염 변형",
+    "category": "lesion"
+   }
+  ],
+  "imaging-2026-0966": [
    {
     "id": "lesion.rheum.wrist-cppd-ra",
     "scene": "o3d-hand",
