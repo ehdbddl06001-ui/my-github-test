@@ -3,7 +3,7 @@ window.MEDKOS_BUNDLES = {
  "kmle": [
   [
    "q/kmle-2026-12.js",
-   "0bef0f9d0d"
+   "e1541a851b"
   ],
   [
    "q/kmle-2026-11.js",

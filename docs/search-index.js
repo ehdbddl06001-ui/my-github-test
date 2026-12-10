@@ -1,42 +1,42 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-12-09",
+ "generated": "2026-12-10",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4799,
+  "total": 4816,
   "byType": {
+   "kmle": 2112,
    "usmle": 330,
+   "paper": 1039,
    "concept": 283,
    "ailab": 66,
-   "paper": 1038,
-   "kmle": 2096,
    "imaging": 961,
    "genomics": 22,
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 387,
-   "Nephrology": 292,
-   "Infectious Disease": 265,
-   "Pediatrics": 257,
-   "Obstetrics & Gynecology": 187,
+   "Cardiology": 390,
+   "Nephrology": 293,
+   "Infectious Disease": 266,
+   "Pediatrics": 258,
+   "Obstetrics & Gynecology": 189,
    "순환기": 177,
-   "Psychiatry": 163,
+   "Psychiatry": 164,
+   "Neurology": 162,
    "Pathology": 161,
-   "Neurology": 160,
-   "Rheumatology": 157,
-   "Endocrinology": 143,
+   "Rheumatology": 158,
+   "Endocrinology": 144,
    "Orthopedics": 143,
    "General Surgery": 140,
    "Hematology-Oncology": 140,
+   "Gastroenterology": 137,
    "Pulmonology": 137,
    "Surgery": 137,
-   "Gastroenterology": 136,
    "Dermatology": 134,
    "Ophthalmology": 133,
-   "Hematology": 131,
+   "Hematology": 132,
    "산부인과": 111,
    "Laboratory Medicine": 109,
    "호흡기": 62,
@@ -66,9 +66,9 @@ window.MEDKOS_INDEX = {
    "정신과": 20,
    "이비인후과": 18,
    "영상의학": 14,
+   "Medical Law": 11,
    "Preventive Medicine": 11,
    "Emergency Medicine": 10,
-   "Medical Law": 9,
    "Obstetrics and Gynecology": 6,
    "Medical Signal AI": 5,
    "Allergy": 4,
@@ -89,13 +89,301 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3369,
-   "medium": 1426,
+   "high": 3385,
+   "medium": 1427,
    "low": 4
   },
-  "tagCount": 5659
+  "tagCount": 5679
  },
  "docs": [
+  {
+   "id": "kmle-2026-2149",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Medical Law",
+   "subtopic": "Bruises of Different Ages on the Back and Round Burns on the Thigh in a Four-year-old Brought In for a Sore Arm",
+   "tags": [
+    "child-protection",
+    "mandatory-reporting",
+    "physician-duty"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-11",
+   "path": "content/kmle/2026/kmle-2026-2149.md",
+   "snippet": "4세 남아가 어머니와 함께 오른팔이 아프다며 정형외과 의원에 왔다. 어머니는 아이가 어제 소파에서 떨어졌다고 했으나, 아버지는 접수 때 놀이터에서 넘어졌다고 말했다. 단순 방사선 사진에서 오른쪽 위팔뼈 중간에 나선 골절이 있다. 진찰하니 등과 엉덩이에 푸른색·노란색·갈색이 섞인 크고 작은 멍이 여러 개 있고, 왼쪽 허벅지 안쪽에 지름 8 mm 크기의 둥근 화상 흉터가 세 개 있다. 아이는 의사와 눈을 맞추지 않고 어머니가 다가",
+   "text": "Medical Law Bruises of Different Ages on the Back and Round Burns on the Thigh in a Four-year-old Brought In for a Sore Arm child-protection mandatory-reporting physician-duty KMLE 2026 / Claude 4세 남아가 어머니와 함께 오른팔이 아프다며 정형외과 의원에 왔다. 어머니는 아이가 어제 소파에서 떨어졌다고 했으나, 아버지는 접수 때 놀이터에서 넘어졌다고 말했다. 단순 방사선 사진에서 오른쪽 위팔뼈 중간에 나선 골절이 있다. 진찰하니 등과 엉덩이에 푸른색·노란색·갈색이 섞인 크고 작은 멍이 여러 개 있고, 왼쪽 허벅지 안쪽에 지름 8 mm 크기의 둥근 화상 흉터가 세 개 있다. 아이는 의사와 눈을 맞추지 않고 어머니가 다가오면 몸을 움츠린다. 어머니는 이 일로 문제가 커지는 것을 원하지 않는다며 깁스만 해 달라고 한다. 아이의 생명이 당장 위험한 상태는 아니다. 의사의 조치로 옳지 않은 것은? A. 손상 부위 사진 기록 B. 진료기록 상세 기재 C. 수사기관 신고 D. 보호자 뜻대로 신고 보류 E. 보호 위한 입원 권유 의료인은 아동학대처벌법상 신고의무자로, 직무 중 아동학대범죄를 알게 되거나 그 의심이 있으면 시·도, 시·군·구 또는 수사기관에 즉시 신고해야 한다. 확진이나 보호자 동의는 신고 요건이 아니므로 보호자의 반대로 신고를 미루면 안 된다."
+  },
+  {
+   "id": "kmle-2026-2148",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Medical Law",
+   "subtopic": "A Clinic Told by the Health Center Not to Start Using Its Newly Installed CT Scanner",
+   "tags": [
+    "medical-service-act",
+    "medical-equipment",
+    "administrative-procedure"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-11",
+   "path": "content/kmle/2026/kmle-2026-2148.md",
+   "snippet": "내과 의원을 운영하는 원장이 진료실 옆 공간에 컴퓨터단층촬영장치(CT)를 새로 들여왔다. 장치는 식품의약품안전처의 품목허가를 받은 제품이고, 영상의학과 전문의 1명을 비상근으로 두기로 계약했다. 방사선 구역 차폐 공사를 마쳤고, 관할 보건소에 진단용 방사선 발생장치 설치 신고를 하였으며 방사선 관계 종사자의 피폭선량계도 지급하였다. 같은 건물의 다른 의원과 병상을 공동으로 활용하기로 한 합의서도 받아 두었다. 다음 날부터 환자",
+   "text": "Medical Law A Clinic Told by the Health Center Not to Start Using Its Newly Installed CT Scanner medical-service-act medical-equipment administrative-procedure KMLE 2026 / Claude 내과 의원을 운영하는 원장이 진료실 옆 공간에 컴퓨터단층촬영장치(CT)를 새로 들여왔다. 장치는 식품의약품안전처의 품목허가를 받은 제품이고, 영상의학과 전문의 1명을 비상근으로 두기로 계약했다. 방사선 구역 차폐 공사를 마쳤고, 관할 보건소에 진단용 방사선 발생장치 설치 신고를 하였으며 방사선 관계 종사자의 피폭선량계도 지급하였다. 같은 건물의 다른 의원과 병상을 공동으로 활용하기로 한 합의서도 받아 두었다. 다음 날부터 환자 검사를 시작하겠다고 알리자 관할 보건소는 아직 그 CT를 진료에 쓸 수 없다고 하였다. 그 까닭으로 가장 적절한 것은? A. 보건복지부장관 허가 없음 B. 시·도지사 허가 없음 C. 시장·군수·구청장 등록 없음 D. 질병관리청장 신고 없음 E. 원자력안전위원회 허가 없음 CT는 의료법 제38조의 특수의료장비다. 진단용 방사선 발생장치 신고(제37조)와 별도로, 특수의료장비를 설치·운영하려면 보건복지부령에 따라 시장·군수·구청장에게 등록하고 품질관리검사를 받아야 한다."
+  },
+  {
+   "id": "kmle-2026-2147",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Obstetrics & Gynecology",
+   "subtopic": "Back-to-back Painful Contractions Three Hours after a Ripening Insert at Forty-one Weeks in a Woman in Her First Pregnancy",
+   "tags": [
+    "labor-induction",
+    "cervical-ripening",
+    "fetal-heart-rate"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-11",
+   "path": "content/kmle/2026/kmle-2026-2147.md",
+   "snippet": "29세 초산부가 임신 41주 1일에 분만 유도를 위해 입원했다. 자궁경부는 1 cm 열리고 단단하며 비숍 점수는 3점이었다. 디노프로스톤 질삽입제를 넣고 3시간 뒤 배가 쉬지 않고 아프다고 호소한다. 최근 30분 동안 10분마다 6–7회의 수축이 있고, 수축 사이에 자궁이 충분히 이완되지 않는다. 태아심박수는 기저 150회/분, 변이도 보통이며 최근 수축 두 번에 후기하강이 있었다. 질출혈은 없고 양막은 터지지 않았다. 내진에",
+   "text": "Obstetrics & Gynecology Back-to-back Painful Contractions Three Hours after a Ripening Insert at Forty-one Weeks in a Woman in Her First Pregnancy labor-induction cervical-ripening fetal-heart-rate KMLE 2026 / Claude 29세 초산부가 임신 41주 1일에 분만 유도를 위해 입원했다. 자궁경부는 1 cm 열리고 단단하며 비숍 점수는 3점이었다. 디노프로스톤 질삽입제를 넣고 3시간 뒤 배가 쉬지 않고 아프다고 호소한다. 최근 30분 동안 10분마다 6–7회의 수축이 있고, 수축 사이에 자궁이 충분히 이완되지 않는다. 태아심박수는 기저 150회/분, 변이도 보통이며 최근 수축 두 번에 후기하강이 있었다. 질출혈은 없고 양막은 터지지 않았다. 내진에서 자궁경부는 2 cm 열렸다. 산모를 왼쪽으로 눕히고 산소를 주고 있다. 다음으로 해야 할 처치로 가장 적절한 것은? A. 옥시토신 정주 B. 응급 제왕절개 C. 인공 양막파열 D. 질삽입제 제거 E. 황산마그네슘 정주 프로스타글란딘 질삽입제 후 자궁 빈수축(10분에 5회 초과)과 후기하강이 생겼다. 먼저 질삽입제를 빼 약물 노출을 끊고, 왼쪽 눕히기·수액·산소 같은 자궁 내 소생술을 하며 태아심박수를 재평가한다. 호전되지 않으면 자궁수축억제제와 분만 방법을 고려한다."
+  },
+  {
+   "id": "kmle-2026-2146",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Obstetrics & Gynecology",
+   "subtopic": "Three Months of Bloating and Early Fullness with a Fixed Right Pelvic Mass in a Woman Ten Years after Menopause",
+   "tags": [
+    "adnexal-mass",
+    "tumor-marker",
+    "gynecologic-oncology"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-11",
+   "path": "content/kmle/2026/kmle-2026-2146.md",
+   "snippet": "61세 여자가 3개월 전부터 배가 더부룩하고 조금만 먹어도 배가 불러 왔다. 51세에 폐경되었고 그 뒤 질출혈은 없었다. 체중은 2 kg 줄었다. 혼자 장을 보고 등산을 다닐 만큼 활동적이다. 내진에서 오른쪽 부속기에 고정된 단단한 덩이가 만져진다. 질초음파에서 오른쪽 난소에 9 cm 크기의 다방성 낭성 덩이가 있고, 안쪽에 고형 유두 돌기와 풍부한 혈류가 보인다. 자궁내막 두께는 3 mm다. 복부·골반 CT에서 소량의 복수 ",
+   "text": "Obstetrics & Gynecology Three Months of Bloating and Early Fullness with a Fixed Right Pelvic Mass in a Woman Ten Years after Menopause adnexal-mass tumor-marker gynecologic-oncology KMLE 2026 / Claude 61세 여자가 3개월 전부터 배가 더부룩하고 조금만 먹어도 배가 불러 왔다. 51세에 폐경되었고 그 뒤 질출혈은 없었다. 체중은 2 kg 줄었다. 혼자 장을 보고 등산을 다닐 만큼 활동적이다. 내진에서 오른쪽 부속기에 고정된 단단한 덩이가 만져진다. 질초음파에서 오른쪽 난소에 9 cm 크기의 다방성 낭성 덩이가 있고, 안쪽에 고형 유두 돌기와 풍부한 혈류가 보인다. 자궁내막 두께는 3 mm다. 복부·골반 CT에서 소량의 복수 외에 대망 결절이나 간·폐 전이는 보이지 않는다. 대장내시경은 정상이었다. 가장 적절한 치료는? A. 경과 관찰 B. 초음파 유도 생검 C. 병기결정수술 D. 전자궁절제술 E. 선행항암화학요법 폐경 후 여성의 고형 성분·혈류가 풍부한 복합성 부속기 덩이와 CA 125 550 U/mL는 상피성 난소암을 강하게 시사한다. 영상에서 퍼진 병변이 없으므로 개복해 냉동절편으로 확인하고 전자궁절제·양쪽 부속기절제·대망절제·림프절 및 복막 생검을 포함한 병기결정수술을 한다."
+  },
+  {
+   "id": "kmle-2026-2145",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Pediatrics",
+   "subtopic": "Six Days of High Fever with Red Eyes, Cracked Lips and Swollen Red Hands in a Three-year-old Boy",
+   "tags": [
+    "prolonged-fever",
+    "mucocutaneous",
+    "vasculitis"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-11",
+   "path": "content/kmle/2026/kmle-2026-2145.md",
+   "snippet": "3세 남아가 6일째 39 ℃가 넘는 열이 해열제를 먹어도 떨어지지 않아 왔다. 사흘째부터 양쪽 눈이 빨개졌지만 눈곱은 없고, 입술이 붉게 갈라져 피가 맺힌다. 혀가 딸기처럼 붉고 혀유두가 도드라져 있다. 몸통에 경계가 불분명한 붉은 반점이 퍼져 있으며 물집은 없다. 손발이 붉게 붓고 만지면 아파한다. 오른쪽 목에 1.8 cm 림프절이 한 개 만져진다. 편도에 삼출물은 없고 볼 점막에 흰 반점은 없다. 간과 비장은 만져지지 않는",
+   "text": "Pediatrics Six Days of High Fever with Red Eyes, Cracked Lips and Swollen Red Hands in a Three-year-old Boy prolonged-fever mucocutaneous vasculitis KMLE 2026 / Claude 3세 남아가 6일째 39 ℃가 넘는 열이 해열제를 먹어도 떨어지지 않아 왔다. 사흘째부터 양쪽 눈이 빨개졌지만 눈곱은 없고, 입술이 붉게 갈라져 피가 맺힌다. 혀가 딸기처럼 붉고 혀유두가 도드라져 있다. 몸통에 경계가 불분명한 붉은 반점이 퍼져 있으며 물집은 없다. 손발이 붉게 붓고 만지면 아파한다. 오른쪽 목에 1.8 cm 림프절이 한 개 만져진다. 편도에 삼출물은 없고 볼 점막에 흰 반점은 없다. 간과 비장은 만져지지 않는다. 예방접종은 일정대로 모두 맞았다. 어린이집에 같은 증상의 아이는 없다. 가장 가능성이 높은 진단은? A. 성홍열 B. 수족구병 C. 전염성단핵구증 D. 가와사키병 E. 인두결막열 5일 이상의 발열에 양쪽 비삼출성 결막 충혈, 입술·구강 변화, 다형 발진, 손발 부종·발적, 목 림프절 비대가 모두 있어 가와사키병이다. 염증 수치가 높고 사슬알균 항원이 음성이다."
+  },
+  {
+   "id": "kmle-2026-2144",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Psychiatry",
+   "subtopic": "Four Months without a Period and Milky Nipple Discharge in a Woman in Her Mid-twenties Six Months into Treatment for Psychosis",
+   "tags": [
+    "antipsychotic-adverse-effect",
+    "dopamine-pathway",
+    "amenorrhea"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-11",
+   "path": "content/kmle/2026/kmle-2026-2144.md",
+   "snippet": "26세 여자가 넉 달째 월경이 없어 왔다. 6개월 전 조현병으로 진단받아 리스페리돈을 하루 4 mg 먹고 있으며 환청은 거의 사라졌다. 두 달 전부터 브래지어에 젖빛 분비물이 묻어난다. 두통이나 시야 장애는 없다. 손 떨림이나 몸이 뻣뻣한 느낌, 안절부절못함은 없다. 체중은 6개월 동안 2 kg 늘었다. 성관계는 하지 않았다고 한다. 갑상선은 커져 있지 않고 시야 검사는 정상이다. 이 증상을 일으킨 약물 작용의 기전으로 가장 ",
+   "text": "Psychiatry Four Months without a Period and Milky Nipple Discharge in a Woman in Her Mid-twenties Six Months into Treatment for Psychosis antipsychotic-adverse-effect dopamine-pathway amenorrhea KMLE 2026 / Claude 26세 여자가 넉 달째 월경이 없어 왔다. 6개월 전 조현병으로 진단받아 리스페리돈을 하루 4 mg 먹고 있으며 환청은 거의 사라졌다. 두 달 전부터 브래지어에 젖빛 분비물이 묻어난다. 두통이나 시야 장애는 없다. 손 떨림이나 몸이 뻣뻣한 느낌, 안절부절못함은 없다. 체중은 6개월 동안 2 kg 늘었다. 성관계는 하지 않았다고 한다. 갑상선은 커져 있지 않고 시야 검사는 정상이다. 이 증상을 일으킨 약물 작용의 기전으로 가장 적절한 것은? A. 중뇌변연계 D2 차단 B. 흑질선조체 D2 차단 C. 중뇌피질 D2 차단 D. 결절누두 D2 차단 E. 히스타민 H1 차단 도파민은 결절누두 경로를 통해 뇌하수체 전엽의 프로락틴 분비를 억제한다. 리스페리돈이 이 경로의 D2 수용체를 차단하면 억제가 풀려 고프로락틴혈증이 생기고, 무월경과 유즙 분비가 나타난다."
+  },
+  {
+   "id": "kmle-2026-2143",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Neurology",
+   "subtopic": "A Year of Short Shuffling Steps and Urinary Urgency with Large Ventricles on MRI in a Man in His Early Seventies",
+   "tags": [
+    "gait-disorder",
+    "hydrocephalus",
+    "cerebrospinal-fluid"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-11",
+   "path": "content/kmle/2026/kmle-2026-2143.md",
+   "snippet": "72세 남자가 1년 전부터 걸음이 느려지고 발이 바닥에 붙은 듯 잘 떼어지지 않아 왔다. 걸을 때 다리를 넓게 벌리고 보폭이 짧으며, 방향을 바꿀 때 여러 걸음을 뗀다. 6개월 전부터 소변이 급해 화장실에 가기 전에 지리는 일이 생겼고, 약속을 자주 잊고 말이 느려졌다. 손 떨림은 없고 팔의 강직과 운동완만은 뚜렷하지 않다. 레보도파를 3개월 먹었으나 걸음은 나아지지 않았다. 간이정신상태검사는 24점이다. 두부 외상·수막염·뇌",
+   "text": "Neurology A Year of Short Shuffling Steps and Urinary Urgency with Large Ventricles on MRI in a Man in His Early Seventies gait-disorder hydrocephalus cerebrospinal-fluid KMLE 2026 / Claude 72세 남자가 1년 전부터 걸음이 느려지고 발이 바닥에 붙은 듯 잘 떼어지지 않아 왔다. 걸을 때 다리를 넓게 벌리고 보폭이 짧으며, 방향을 바꿀 때 여러 걸음을 뗀다. 6개월 전부터 소변이 급해 화장실에 가기 전에 지리는 일이 생겼고, 약속을 자주 잊고 말이 느려졌다. 손 떨림은 없고 팔의 강직과 운동완만은 뚜렷하지 않다. 레보도파를 3개월 먹었으나 걸음은 나아지지 않았다. 간이정신상태검사는 24점이다. 두부 외상·수막염·뇌출혈을 앓은 적은 없다. 뇌 MRI에서 뇌실이 고르게 커져 있고 실비우스틈은 넓지만 정수리 쪽 고랑은 좁으며, 백질의 허혈 변화는 경미하다. 뇌척수액 단락술의 효과를 예측하기 위해 시행할 검사로 가장 적절한 것은? A. 뇌파검사 B. 요추 배액검사 C. 아밀로이드 PET D. 도파민운반체 SPECT E. 뇌수조조영술 보행 장애·요실금·인지 저하에 뇌실 확장과 정수리 고랑 좁아짐이 있어 정상압수두증이 의심된다. 뇌척수액 30–50 mL를 빼고 걸음이 좋아지는지 보는 요추 배액검사가 단락술 반응을 예측하는 데 가장 널리 쓰인다."
+  },
+  {
+   "id": "kmle-2026-2142",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Neurology",
+   "subtopic": "Two Weeks of Nightly Stabbing Pain around One Eye with Tearing and a Blocked Nostril in a Man in His Early Thirties Who Paces during Attacks",
+   "tags": [
+    "primary-headache",
+    "trigeminal-autonomic-cephalalgia",
+    "acute-treatment"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-11",
+   "path": "content/kmle/2026/kmle-2026-2142.md",
+   "snippet": "32세 남자가 왼쪽 눈 주위를 송곳으로 찌르는 듯한 통증으로 새벽 2시에 응급실에 왔다. 2주 전부터 거의 매일 밤 잠든 지 한두 시간 뒤 같은 통증이 시작되어 40–60분 이어지다 저절로 사라진다. 하루에 한두 번이고 낮에는 아프지 않다. 통증이 오면 왼쪽 눈에서 눈물이 나고 충혈되며 왼쪽 코가 막힌다. 아플 때는 가만히 누워 있지 못하고 방 안을 서성인다. 지난해 봄에도 6주 동안 비슷한 통증이 있다가 사라졌다. 하루 한 ",
+   "text": "Neurology Two Weeks of Nightly Stabbing Pain around One Eye with Tearing and a Blocked Nostril in a Man in His Early Thirties Who Paces during Attacks primary-headache trigeminal-autonomic-cephalalgia acute-treatment KMLE 2026 / Claude 32세 남자가 왼쪽 눈 주위를 송곳으로 찌르는 듯한 통증으로 새벽 2시에 응급실에 왔다. 2주 전부터 거의 매일 밤 잠든 지 한두 시간 뒤 같은 통증이 시작되어 40–60분 이어지다 저절로 사라진다. 하루에 한두 번이고 낮에는 아프지 않다. 통증이 오면 왼쪽 눈에서 눈물이 나고 충혈되며 왼쪽 코가 막힌다. 아플 때는 가만히 누워 있지 못하고 방 안을 서성인다. 지난해 봄에도 6주 동안 비슷한 통증이 있다가 사라졌다. 하루 한 갑을 피우고 다른 병은 없다. 지금 왼쪽 눈꺼풀이 약간 처져 있고 왼쪽 동공이 작으며, 그 밖의 신경학적 검사는 정상이다. 통증은 시작된 지 15분 되었다. 지금 통증을 멈추기 위한 치료로 가장 적절한 것은? A. 고유량 산소 B. 인도메타신 C. 베라파밀 D. 프레드니솔론 E. 아미트립틸린 한쪽 안와 주위의 심한 통증이 40–60분, 하루 1–2번 밤에 반복되며 같은 쪽 자율신경 증상과 안절부절못함이 있어 군발두통이다. 급성 발작은 100 % 산소 고유량(비재호흡 마스크 12–15 L/분) 흡입이나 수마트립탄 피하 주사로 멈춘다."
+  },
+  {
+   "id": "kmle-2026-2141",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Rheumatology",
+   "subtopic": "Three Weeks of New Temple Headaches, Jaw Pain on Chewing and Two Brief Episodes of Dim Vision in One Eye in a Woman in Her Mid-seventies",
+   "tags": [
+    "large-vessel-vasculitis",
+    "vision-threat",
+    "glucocorticoid"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-11",
+   "path": "content/kmle/2026/kmle-2026-2141.md",
+   "snippet": "74세 여자가 3주 전부터 처음 겪는 관자놀이 두통으로 왔다. 머리를 빗을 때 두피가 아프고, 고기를 씹으면 턱이 아파 쉬었다가 다시 씹는다. 아침마다 양쪽 어깨와 엉덩이가 뻣뻣하다. 어제와 오늘 아침 오른눈 앞이 커튼이 내려오듯 10분쯤 어두워졌다가 돌아왔다. 오른쪽 측두동맥이 굵고 누르면 아프며 맥박이 약하게 만져진다. 지금 양쪽 시력과 안저는 정상이고 신경학적 결손은 없다. 당뇨병은 없다. 측두동맥 생검은 다음 주에 잡혔",
+   "text": "Rheumatology Three Weeks of New Temple Headaches, Jaw Pain on Chewing and Two Brief Episodes of Dim Vision in One Eye in a Woman in Her Mid-seventies large-vessel-vasculitis vision-threat glucocorticoid KMLE 2026 / Claude 74세 여자가 3주 전부터 처음 겪는 관자놀이 두통으로 왔다. 머리를 빗을 때 두피가 아프고, 고기를 씹으면 턱이 아파 쉬었다가 다시 씹는다. 아침마다 양쪽 어깨와 엉덩이가 뻣뻣하다. 어제와 오늘 아침 오른눈 앞이 커튼이 내려오듯 10분쯤 어두워졌다가 돌아왔다. 오른쪽 측두동맥이 굵고 누르면 아프며 맥박이 약하게 만져진다. 지금 양쪽 시력과 안저는 정상이고 신경학적 결손은 없다. 당뇨병은 없다. 측두동맥 생검은 다음 주에 잡혔다. 지금 시작할 치료로 가장 적절한 것은? A. 아스피린 경구 투여 B. 메틸프레드니솔론 정주 C. 토실리주맙 피하 주사 D. 메토트렉세이트 경구 투여 E. 프레드니솔론 15 mg 경구 거대세포동맥염이 의심되고 일과성 시력 상실이 반복되어 실명이 임박했다. 생검을 기다리지 않고 고용량 메틸프레드니솔론 정맥 투여로 시작한 뒤 고용량 경구 스테로이드로 잇는다."
+  },
+  {
+   "id": "kmle-2026-2140",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Infectious Disease",
+   "subtopic": "A Day of High Fever and Headache Followed by Confusion and a Weak Right Arm in a Man in His Late Fifties",
+   "tags": [
+    "central-nervous-system-infection",
+    "empiric-antibiotics",
+    "lumbar-puncture"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-11",
+   "path": "content/kmle/2026/kmle-2026-2140.md",
+   "snippet": "58세 남자가 어제부터 열이 나고 머리가 심하게 아프더니 오늘 아침부터 말이 어눌하고 엉뚱한 대답을 해서 가족이 데려왔다. 1주 전 오른쪽 귀가 아파 동네 의원에서 약을 받았다. 당뇨병이 있어 메트포르민을 먹는다. 부르면 눈을 뜨지만 날짜와 장소를 모른다. 목을 앞으로 굽히면 저항이 있고, 오른팔 근력이 4/5로 왼쪽보다 약하다. 피부에 발진이나 점상출혈은 없다. 응급실에 CT 장비는 있으나 앞 환자 검사로 40분 뒤에 가능하",
+   "text": "Infectious Disease A Day of High Fever and Headache Followed by Confusion and a Weak Right Arm in a Man in His Late Fifties central-nervous-system-infection empiric-antibiotics lumbar-puncture KMLE 2026 / Claude 58세 남자가 어제부터 열이 나고 머리가 심하게 아프더니 오늘 아침부터 말이 어눌하고 엉뚱한 대답을 해서 가족이 데려왔다. 1주 전 오른쪽 귀가 아파 동네 의원에서 약을 받았다. 당뇨병이 있어 메트포르민을 먹는다. 부르면 눈을 뜨지만 날짜와 장소를 모른다. 목을 앞으로 굽히면 저항이 있고, 오른팔 근력이 4/5로 왼쪽보다 약하다. 피부에 발진이나 점상출혈은 없다. 응급실에 CT 장비는 있으나 앞 환자 검사로 40분 뒤에 가능하다고 한다. 혈액배양 두 세트를 채취할 수 있다. 지금 해야 할 처치로 가장 적절한 것은? A. 요추천자 후 항생제 투여 B. 뇌 CT 후 요추천자 C. 혈액배양 후 항생제 투여 D. 뇌 MRI 후 요추천자 E. 해열제 투여 후 재평가 세균수막염이 의심되고 국소 신경학적 결손과 의식 변화가 있어 요추천자 전에 영상이 필요하다. 영상을 기다리며 항생제를 늦추지 않는다 — 혈액배양 직후 덱사메타손과 경험적 항생제를 먼저 투여하고, 그 뒤 CT와 요추천자를 시행한다."
+  },
+  {
+   "id": "kmle-2026-2139",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Hematology",
+   "subtopic": "A Very High White Count and a Large Spleen Found on a Health Checkup in a Man in His Late Forties with Early Fullness after Meals",
+   "tags": [
+    "myeloproliferative-neoplasm",
+    "tyrosine-kinase-inhibitor",
+    "leukemia"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-11",
+   "path": "content/kmle/2026/kmle-2026-2139.md",
+   "snippet": "48세 남자가 회사 건강검진에서 백혈구가 많다는 말을 듣고 왔다. 두 달 전부터 밥을 조금만 먹어도 배가 부르고 왼쪽 윗배가 묵직하다. 체중은 3 kg 줄었다. 두통, 시야 흐림, 숨참, 지속 발기는 없다. 비장이 왼쪽 갈비뼈 아래 8 cm 만져지고 간은 만져지지 않으며 림프절은 커져 있지 않다. 피부에 멍이나 점상출혈은 없다. 고혈압·당뇨병은 없고 복용하는 약도 없다. 신장 기능과 요산은 정상이고 심전도와 흉부 X선도 정상이",
+   "text": "Hematology A Very High White Count and a Large Spleen Found on a Health Checkup in a Man in His Late Forties with Early Fullness after Meals myeloproliferative-neoplasm tyrosine-kinase-inhibitor leukemia KMLE 2026 / Claude 48세 남자가 회사 건강검진에서 백혈구가 많다는 말을 듣고 왔다. 두 달 전부터 밥을 조금만 먹어도 배가 부르고 왼쪽 윗배가 묵직하다. 체중은 3 kg 줄었다. 두통, 시야 흐림, 숨참, 지속 발기는 없다. 비장이 왼쪽 갈비뼈 아래 8 cm 만져지고 간은 만져지지 않으며 림프절은 커져 있지 않다. 피부에 멍이나 점상출혈은 없다. 고혈압·당뇨병은 없고 복용하는 약도 없다. 신장 기능과 요산은 정상이고 심전도와 흉부 X선도 정상이다. 형제는 없고 부모는 모두 건강하다. 골수 검사 결과까지 확인하였다. 가장 적절한 치료는? A. 하이드록시우레아 B. 이매티닙 C. 동종조혈모세포이식 D. 인터페론 알파 E. 백혈구성분채집술 필라델피아 염색체 양성 만성골수성백혈병이고 모세포 3 %·호염기구 6 %로 만성기다. 만성기의 1차 치료는 BCR::ABL1 티로신키나제 억제제(이매티닙 등)다."
+  },
+  {
+   "id": "kmle-2026-2138",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Endocrinology",
+   "subtopic": "A Week of Tiredness, Nausea and Dizziness on Standing Two Weeks after Stopping a Daily Asthma Pill in a Woman in Her Early Sixties",
+   "tags": [
+    "adrenal",
+    "glucocorticoid-withdrawal",
+    "hyponatremia"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-11",
+   "path": "content/kmle/2026/kmle-2026-2138.md",
+   "snippet": "62세 여자가 1주 전부터 기운이 없고 입맛이 떨어지며 메스꺼워서 왔다. 일어설 때 어지러워 두 번 주저앉았다. 중증 천식으로 1년 동안 프레드니솔론을 하루 10 mg 먹다가 증상이 좋아져 2주 전 스스로 끊었다. 두통·시야 장애·구토는 없고, 이뇨제나 항우울제는 먹지 않는다. 피부와 잇몸에 색소 침착은 없고, 체모는 정상이며 피부가 건조하지 않다. 혀와 겨드랑이가 약간 말라 있다. 폐에서 쌕쌕거림은 들리지 않고 하지 부종은 ",
+   "text": "Endocrinology A Week of Tiredness, Nausea and Dizziness on Standing Two Weeks after Stopping a Daily Asthma Pill in a Woman in Her Early Sixties adrenal glucocorticoid-withdrawal hyponatremia KMLE 2026 / Claude 62세 여자가 1주 전부터 기운이 없고 입맛이 떨어지며 메스꺼워서 왔다. 일어설 때 어지러워 두 번 주저앉았다. 중증 천식으로 1년 동안 프레드니솔론을 하루 10 mg 먹다가 증상이 좋아져 2주 전 스스로 끊었다. 두통·시야 장애·구토는 없고, 이뇨제나 항우울제는 먹지 않는다. 피부와 잇몸에 색소 침착은 없고, 체모는 정상이며 피부가 건조하지 않다. 혀와 겨드랑이가 약간 말라 있다. 폐에서 쌕쌕거림은 들리지 않고 하지 부종은 없다. 가장 가능성이 높은 진단은? A. 속발성 부신기능저하증 B. 원발성 부신기능저하증 C. 항이뇨호르몬부적절분비증후군 D. 갑상선기능저하증 E. 뇌하수체졸중 장기간 복용한 글루코코르티코이드를 갑자기 끊어 시상하부 뇌하수체 부신 축이 억제된 상태에서 코르티솔이 부족해졌다. 알도스테론은 레닌 안지오텐신계가 유지해 칼륨이 정상이고, ACTH가 높지 않아 색소 침착이 없다."
+  },
+  {
+   "id": "kmle-2026-2137",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Nephrology",
+   "subtopic": "A Week of Coughing Up Blood and Three Days of Dark Scanty Urine in a Smoker in His Mid-twenties",
+   "tags": [
+    "pulmonary-renal-syndrome",
+    "rapidly-progressive-glomerulonephritis",
+    "plasma-exchange"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-11",
+   "path": "content/kmle/2026/kmle-2026-2137.md",
+   "snippet": "26세 남자가 1주 전부터 기침할 때 피가 섞여 나오고 사흘 전부터 소변이 콜라색으로 줄어 왔다. 하루 한 갑을 7년간 피웠다. 관절통·발진·코피·부비동 증상은 없고 최근 목감기를 앓은 적도 없다. 양쪽 폐 아래쪽에서 수포음이 들리며 산소포화도는 실내 공기에서 93 %다. 하지 부종은 경미하고 의식은 명료하다. 흉부 X선에서 양쪽 폐에 경계가 흐린 폐포 음영이 보인다. 하루 소변량은 600 mL다. 메틸프레드니솔론 정맥 투여를",
+   "text": "Nephrology A Week of Coughing Up Blood and Three Days of Dark Scanty Urine in a Smoker in His Mid-twenties pulmonary-renal-syndrome rapidly-progressive-glomerulonephritis plasma-exchange KMLE 2026 / Claude 26세 남자가 1주 전부터 기침할 때 피가 섞여 나오고 사흘 전부터 소변이 콜라색으로 줄어 왔다. 하루 한 갑을 7년간 피웠다. 관절통·발진·코피·부비동 증상은 없고 최근 목감기를 앓은 적도 없다. 양쪽 폐 아래쪽에서 수포음이 들리며 산소포화도는 실내 공기에서 93 %다. 하지 부종은 경미하고 의식은 명료하다. 흉부 X선에서 양쪽 폐에 경계가 흐린 폐포 음영이 보인다. 하루 소변량은 600 mL다. 메틸프레드니솔론 정맥 투여를 시작했다. 함께 시작할 치료로 가장 적절한 것은? A. 혈액투석 B. 정맥 면역글로불린 C. 미코페놀산 D. 에쿨리주맙 E. 혈장교환술 객혈과 급속진행 사구체신염이 함께 있고 항사구체기저막 항체가 양성·ANCA 음성이므로 항사구체기저막 질환이다. 순환 항체를 빠르게 없애는 혈장교환술을 스테로이드·사이클로포스파마이드와 함께 즉시 시작한다."
+  },
+  {
+   "id": "kmle-2026-2136",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Gastroenterology",
+   "subtopic": "Three Weeks of Deepening Yellow Eyes and a Tender Enlarged Liver in a Man in His Mid-forties Who Drinks Daily",
+   "tags": [
+    "alcohol-associated-liver-disease",
+    "severity-score",
+    "corticosteroid"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-11",
+   "path": "content/kmle/2026/kmle-2026-2136.md",
+   "snippet": "46세 남자가 3주 전부터 눈이 점점 노래지고 오른쪽 윗배가 묵직하게 아파서 왔다. 20년 동안 하루 소주 두 병을 마셨고 마지막 음주는 닷새 전이다. 피를 토하거나 검은 변을 본 적은 없다. 공막에 황달이 있고, 간이 오른쪽 갈비뼈 아래 4 cm 만져지며 누르면 아프다. 거미혈관종이 몇 개 있고 복수는 소량이다. 의식은 명료하고 손 떨림은 없다. 혈액배양, 소변배양, 복수 천자 검사(다형핵백혈구 80/μL)와 흉부 X선에서 ",
+   "text": "Gastroenterology Three Weeks of Deepening Yellow Eyes and a Tender Enlarged Liver in a Man in His Mid-forties Who Drinks Daily alcohol-associated-liver-disease severity-score corticosteroid KMLE 2026 / Claude 46세 남자가 3주 전부터 눈이 점점 노래지고 오른쪽 윗배가 묵직하게 아파서 왔다. 20년 동안 하루 소주 두 병을 마셨고 마지막 음주는 닷새 전이다. 피를 토하거나 검은 변을 본 적은 없다. 공막에 황달이 있고, 간이 오른쪽 갈비뼈 아래 4 cm 만져지며 누르면 아프다. 거미혈관종이 몇 개 있고 복수는 소량이다. 의식은 명료하고 손 떨림은 없다. 혈액배양, 소변배양, 복수 천자 검사(다형핵백혈구 80/μL)와 흉부 X선에서 감염의 근거는 찾지 못했다. B형·C형 간염 표지자는 음성이다. 금주를 권하고 영양 공급을 시작했다. 함께 시작할 치료로 가장 적절한 것은? A. 프레드니솔론 B. 우르소데옥시콜산 C. 펜톡시필린 D. 노르플록사신 E. 간이식 Maddrey 판별함수 = 4.6 × (19.5 − 12.0) + 12.4 ≈ 46.9 로 32 이상인 중증 알코올성 간염이다. 감염·위장관 출혈·신부전이 없으므로 프레드니솔론 40 mg/일을 시작하고 7일째 Lille 점수로 반응을 평가한다."
+  },
+  {
+   "id": "kmle-2026-2135",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "A Year of Breathlessness on Stairs with a Widely Split Second Heart Sound in a Woman in Her Mid-thirties",
+   "tags": [
+    "congenital-heart-disease",
+    "shunt",
+    "ecg-12lead"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-11",
+   "path": "content/kmle/2026/kmle-2026-2135.md",
+   "snippet": "34세 여자가 1년 전부터 계단을 두 층 오르면 숨이 차서 왔다. 가끔 가슴이 두근거리지만 흉통이나 실신은 없었다. 어릴 때 심장 질환 진단을 받은 적은 없고 류마티스열을 앓은 적도 없다. 복용하는 약은 없다. 청색증과 곤봉지는 없고 목정맥은 늘어나 있지 않다. 왼쪽 둘째 갈비사이 흉골 옆에서 2/6 등급의 수축기 박출 잡음이 들리고, 둘째 심음이 넓게 갈라져 있으며 들숨과 날숨에 그 간격이 달라지지 않는다. 심첨부에서 확장기",
+   "text": "Cardiology A Year of Breathlessness on Stairs with a Widely Split Second Heart Sound in a Woman in Her Mid-thirties congenital-heart-disease shunt ecg-12lead KMLE 2026 / Claude 34세 여자가 1년 전부터 계단을 두 층 오르면 숨이 차서 왔다. 가끔 가슴이 두근거리지만 흉통이나 실신은 없었다. 어릴 때 심장 질환 진단을 받은 적은 없고 류마티스열을 앓은 적도 없다. 복용하는 약은 없다. 청색증과 곤봉지는 없고 목정맥은 늘어나 있지 않다. 왼쪽 둘째 갈비사이 흉골 옆에서 2/6 등급의 수축기 박출 잡음이 들리고, 둘째 심음이 넓게 갈라져 있으며 들숨과 날숨에 그 간격이 달라지지 않는다. 심첨부에서 확장기 잡음은 들리지 않는다. 흉부 X선에서 폐혈관 음영이 증가해 있고 우심실이 커져 있다. 심전도는 그림과 같다. 가장 가능성이 높은 진단은? A. 승모판협착증 B. 폐동맥판협착증 C. 심실중격결손 D. 동맥관개존 E. 심방중격결손 들숨·날숨에 변하지 않는 넓은 둘째 심음 분열(고정 분열), 폐동맥 쪽 상대적 협착에 의한 수축기 박출 잡음, 폐혈관 음영 증가와 우심실 확대, 우각차단은 심방 수준의 좌→우 단락인 심방중격결손을 가리킨다."
+  },
+  {
+   "id": "kmle-2026-2134",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "Normal Clinic Readings but High Home Readings over a Week in an Office Worker in His Early Fifties with a Thick Heart Wall",
+   "tags": [
+    "blood-pressure-measurement",
+    "home-blood-pressure",
+    "hypertension-phenotype"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-11",
+   "path": "content/kmle/2026/kmle-2026-2134.md",
+   "snippet": "52세 남자가 회사 건강검진에서 심전도상 좌심실 비대가 의심된다는 말을 듣고 왔다. 증상은 없고 흉통·호흡곤란은 없다. 머리가 깨질 듯 아프거나 식은땀과 함께 가슴이 두근거리는 일은 없었다. 하루 반 갑을 20년간 피웠고, 업무 스트레스가 많아 밤늦게까지 일한다. 지난 3년간 검진 때 잰 혈압은 모두 130/80 mmHg 미만이었다. 이번 주 7일 동안 집에서 아침·저녁으로 두 번씩 잰 혈압의 평균은 148/94 mmHg였다.",
+   "text": "Cardiology Normal Clinic Readings but High Home Readings over a Week in an Office Worker in His Early Fifties with a Thick Heart Wall blood-pressure-measurement home-blood-pressure hypertension-phenotype KMLE 2026 / Claude 52세 남자가 회사 건강검진에서 심전도상 좌심실 비대가 의심된다는 말을 듣고 왔다. 증상은 없고 흉통·호흡곤란은 없다. 머리가 깨질 듯 아프거나 식은땀과 함께 가슴이 두근거리는 일은 없었다. 하루 반 갑을 20년간 피웠고, 업무 스트레스가 많아 밤늦게까지 일한다. 지난 3년간 검진 때 잰 혈압은 모두 130/80 mmHg 미만이었다. 이번 주 7일 동안 집에서 아침·저녁으로 두 번씩 잰 혈압의 평균은 148/94 mmHg였다. 진료실에서 5분 쉰 뒤 두 번 잰 혈압의 평균은 활력징후와 같다. 심음은 정상이고 잡음은 없으며 복부 잡음과 하지 부종은 없다. 심초음파에서 좌심실 벽이 두꺼워져 있다. 가장 가능성이 높은 진단은? A. 백의고혈압 B. 크롬친화세포종 C. 원발성 알도스테론증 D. 정상 혈압 E. 가면고혈압 진료실 혈압은 정상인데 가정혈압 평균이 135/85 mmHg 이상이면 가면고혈압이다. 좌심실 비대와 알부민뇨는 진료실 밖에서 혈압이 높게 지속된 표적장기 손상이다."
+  },
   {
    "id": "usmle-2026-0344",
    "type": "usmle",
@@ -216,6 +504,23 @@ window.MEDKOS_INDEX = {
    "path": "content/usmle/usmle-2026-0339.md",
    "snippet": "A 19 year old man is undergoing arthroscopic reconstruction of the right anterior cruciate ligament. He has no medical problems, takes no medications, and has never had surgery; he does not know of any problems with anesthesia in his family",
    "text": "Pharmacology Jaw Stiffness at Intubation, Then a Rising End-Tidal Carbon Dioxide and a Temperature of 39.4 °C Forty Minutes Into Knee Surgery in a 19-Year-Old Man malignant-hyperthermia dantrolene ryanodine-receptor succinylcholine volatile-anesthetic USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 478장 Heat-Related Illnesses; Katzung BG, Vanderah TW, eds. Basic & Clinical Pharmacology. McGraw Hill — Skeletal Muscle Relaxants) A 19 year old man is undergoing arthroscopic reconstruction of the right anterior cruciate ligament. He has no medical problems, takes no medications, and has never had surgery; he does not know of any problems with anesthesia in his family. Anesthesia was induced with propofol and succinylcholine and is being maintained with sevoflurane in oxygen. At intubation, the anesthesiologist noted that his jaw was unusually difficult to open. Forty minutes into the operation, end tidal carbon dioxide rises steadily even though the minute ventilation has been doubled, and his heart rate climbs. His forearms and thighs are now rigid. The soda lime canister is hot to the touch. He has received no antipsychotic or antiemetic drugs. His vital signs are shown. Laboratory results are shown. Sevoflurane is stopped, and he is ventilated with 100% oxygen at a high fresh gas flow. Which of the following best describes the mechanism of action of the most appropriate additional drug for this patient's condition? A. Blockade of nicotinic receptors at the motor end plate B. Inhibition of prostaglandin E2 synthesis in the hypothalamus C. Stimulation of dopamine D2 receptors D. Inhibition of calcium release from the sarcoplasmic reticulum E. Stimulation of GABA B receptors in the spinal cord 숙시닐콜린 · 휘발성 마취제 노출 뒤 교근 경직, 분시환기를 올려도 오르는 호기말 이산화탄소, 전신 근육 경직, 고체온, 고칼륨 · 크레아틴 키나아제 상승 → 악성 고열이다. 유발제를 끊고 단트롤렌을 준다. 단트롤렌은 골격근 근소포체의 리아노딘 수용체(RyR1)를 막아 칼슘 유출을 줄인다."
+  },
+  {
+   "id": "paper-2026-1039",
+   "type": "paper",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Revista portuguesa de cardiologia : orgao oficial da Sociedade Portuguesa de Cardiologia = Portuguese journal of cardiology : an official journal of the Portuguese Society of Cardiology",
+   "confidence": "medium",
+   "date": "2026-12-10",
+   "path": "content/papers/2026/2026-12-10_paper-2026-1039_polymorphisms_in_the_klotho_gene_cause_early_myocardial_infa.md",
+   "snippet": "Title Polymorphisms in the Klotho gene cause early myocardial infarction Authors Merve Çiçekliyurt Meliha, Akgümüş Alkame, Karadeli Ümit, Balun Ahmet Journal / DOI Revista portuguesa de cardiologia : orgao oficial da Sociedade Portuguesa de",
+   "text": "Cardiology scraped pubmed PubMed / Revista portuguesa de cardiologia : orgao oficial da Sociedade Portuguesa de Cardiologia = Portuguese journal of cardiology : an official journal of the Portuguese Society of Cardiology Title Polymorphisms in the Klotho gene cause early myocardial infarction Authors Merve Çiçekliyurt Meliha, Akgümüş Alkame, Karadeli Ümit, Balun Ahmet Journal / DOI Revista portuguesa de cardiologia : orgao oficial da Sociedade Portuguesa de Cardiologia = Portuguese journal of cardiology : an official journal of the Portuguese Society of Cardiology · DOI: 10.1016/j.repc.2026.06.010 · PMID: 43161133 https://pubmed.ncbi.nlm.nih.gov/43161133/ Abstract INTRODUCTION AND OBJECTIVES: Klotho gene polymorphisms are known to be involved in kidney diseases, osteoporosis, neurological diseases, hypertension, and cardiovascular (CV) diseases, such as coronary artery disease. Klotho gene polymorphisms rs9536314 and rs9527025 co segregate and related with a variety of diseases but not investigated in early acute myocardial infarction (MI). In our study, we aimed to investigate the roles of KL rs9536314 and KL rs9527025 polymorphisms in the development of early MI. METHODS: This article is a case control study in a Turkish population. The study performed genotyping using the polymerase chain reaction (PCR) hybridization method on blood samples from 102 volunteers, aged 40 years, and younger, who did not have CV diseases and 102 volunteers who had MI. Genotyping was performed using the real time PCR. Haplotype analyses were performed to evaluate co segregation risk analysis together with odds ratio to evaluate the effects of each SNPs. We investigated the association of KL rs9536314 and rs9527025 polymorphisms with early MI and compared individuals with MI with the control group. RESULTS: The dominant and recessive models identified the KL rs9536314 polymorphism as a risk factor for early age acute MI, whereas the additive model did not show this association (OR dominant: 2.727, 95% CI: [1.40 5.28], p: 0.0029; OR recessive: 5.335, 95% CI: [1.933 14.72], p: 0.0012; OR additive: 3.77, 95% CI: [1.0914 13.03], p: 0.035). Early acute MI risk was significantly decreased among individuals carrying the KL VS haplotype [OR: 1.96 (1.18 3.24), p: 0.01]. CONCLUSION: We concluded that KL rs9536314 polymorphism is a risk factor for early MI and the KL VS haplotype also increased the risk. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
   },
   {
    "id": "cn.gs.refeeding-syndrome.slow-start-phosphate",
