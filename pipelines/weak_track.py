@@ -406,7 +406,9 @@ def load_events(path: Path = EVENTS) -> list[dict]:
 
 
 def track_stats(events: list[dict]) -> dict[str, dict[str, int]]:
-    """칸별 첫 풀이 정답 수 — 문항(qid)마다 처음 푼 기록만 센다(다시 풀기는 학습 효과가 섞인다)."""
+    """칸별 첫 풀이 정답 수 — 문항(qid)마다 처음 푼 기록만 센다(다시 풀기는 학습 효과가 섞인다).
+    weak · base 만 센다 — 오늘의 학습 집중 과목 자리(track "focus", 2026-12-11)는 대조 설계 밖이라 빠진다
+    (live_weights 는 track 을 보지 않으므로 focus 첫 풀이도 가중치에는 들어간다 — test_focus_mode 가 앱과 맞춰 본다)."""
     out = {t: {"n": 0, "ok": 0} for t in TRACKS}
     for e in first_attempts(events):
         t = e.get("track")
