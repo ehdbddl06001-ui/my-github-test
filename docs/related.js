@@ -1,7 +1,7 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/concepts · content/papers  →  `python pipelines/export_related_web.py`로 재생성
 window.MEDKOS_RELATED = {
- "generated": "2026-12-07",
+ "generated": "2026-12-10",
  "concepts": {
   "cn.allergy.anaphylaxis.im-epinephrine-first": [
    {
@@ -429,6 +429,11 @@ window.MEDKOS_RELATED = {
   ],
   "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism": [
    {
+    "id": "paper-2026-1030",
+    "how": "t",
+    "term": "sglt2 inhibitor"
+   },
+   {
     "id": "paper-2026-0964",
     "how": "t",
     "term": "sglt2 inhibitor"
@@ -460,11 +465,6 @@ window.MEDKOS_RELATED = {
    },
    {
     "id": "paper-2026-0214",
-    "how": "t",
-    "term": "sglt2 inhibitor"
-   },
-   {
-    "id": "paper-2026-0198",
     "how": "t",
     "term": "sglt2 inhibitor"
    }
@@ -1215,14 +1215,6 @@ window.MEDKOS_RELATED = {
    "d": "2026-08-12",
    "c": [
     "cn.rheum.osteoarthritis.exercise-weight-loss-first"
-   ]
-  },
-  "paper-2026-0198": {
-   "t": "Immunometabolic Effects of SGLT2 Inhibitors on the Th17/Treg Axis: Mechanisms, Evidence, and Implications for Therapeutic Repurposing",
-   "j": "Molecular biology reports",
-   "d": "2026-08-13",
-   "c": [
-    "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism"
    ]
   },
   "paper-2026-0203": {
@@ -2222,6 +2214,14 @@ window.MEDKOS_RELATED = {
    "c": [
     "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
     "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
+   ]
+  },
+  "paper-2026-1030": {
+   "t": "Perioperative discontinuation of SGLT2 inhibitors and cardiac complications after noncardiac surgery. Response to Br J Anaesth 2026; 137: 1551-2",
+   "j": "British journal of anaesthesia",
+   "d": "2026-12-07",
+   "c": [
+    "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism"
    ]
   }
  },
