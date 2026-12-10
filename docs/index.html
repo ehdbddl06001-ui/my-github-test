@@ -48,12 +48,17 @@
         <button type="button" class="chip" data-min="30" aria-pressed="false">30분</button>
       </div>
     </div>
+    <div id="todayFocus" class="today-focus"></div>
+    <div id="focusEdit" class="focus-edit hidden"></div>
     <p id="todayPlan" class="today-plan"></p>
     <div class="today-actions">
       <button id="todayStartBtn" class="primary">▶ 오늘의 학습</button>
       <button id="dueStartBtn" class="hidden" title="복습 예정일이 된 학습 목표마다 한 문항 — 종목 선택과 무관하게 모아 풉니다">🔔 복습만 풀기</button>
       <span id="todayStreak" class="muted small"></span>
     </div>
+    <label class="today-keep small" title="덱의 10 %(최소 1문항)를 60일 넘게 전에 처음 풀어 맞히고 그 뒤 다시 풀지 않은 문항으로 채웁니다">
+      <input type="checkbox" id="todayKeep"> 오래 전(60일↑) 맞힌 문항도 조금씩 다시 확인
+    </label>
   </div>
   <div id="extTracks" class="ext-tracks" aria-label="AI 기초 실험실과 유전체학 바로가기"></div>
   <p class="setup-sub">직접 골라 풀기</p>

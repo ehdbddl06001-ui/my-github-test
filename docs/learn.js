@@ -876,6 +876,14 @@ const LEARN = (() => {
       const note = container.querySelector(".rt-steps-note");
       if (note) note.textContent = `저장했습니다 — ${s.join("일 · ")}일`;
     };
+    container.querySelectorAll("button[data-steps-preset]").forEach((b) => {
+      b.onclick = () => {
+        const s = setReviewSteps(b.getAttribute("data-steps-preset"));
+        renderReviewList(container, filter);
+        const note = container.querySelector(".rt-steps-note");
+        if (note) note.textContent = `저장했습니다 — ${s.join("일 · ")}일`;
+      };
+    });
     container.querySelectorAll("button[data-rv-open]").forEach((b) => {
       b.onclick = () => {
         const box = b.parentNode.querySelector(".learn-concept");
@@ -887,6 +895,8 @@ const LEARN = (() => {
     container.querySelectorAll("button[data-rv-q]").forEach((b) => { b.onclick = () => openSingleQuestion(b.getAttribute("data-rv-q")); });
   }
 
+  // 복습 간격 묶음 — [값, 이름]. 기본값(DEFAULT_STEPS)은 그대로 1 · 7.
+  const STEP_PRESETS = [["1,7", "기본 1 · 7"], ["1,7,21,60,120", "국시까지 1 · 7 · 21 · 60 · 120"]];
   function dueHtml() {
     const sc = schedule();
     const today = kstDay();
@@ -910,6 +920,14 @@ const LEARN = (() => {
       h += `<details class="learn-others"><summary>앞으로 예정 ${later.length}</summary>`
         + later.map((k) => `<div class="muted small">${escapeHtml(sc[k].due)} · ${escapeHtml(title(k))}</div>`).join("") + `</details>`;
     }
+    // 간격 묶음(2026-12-11) — 기본(사용자 2026-09-23 채택)과 국시까지 가는 긴 간격. 값은 parseSteps 한도(1~365일 · 6단계) 안.
+    const cur = steps.join(",");
+    const preset = STEP_PRESETS.find((p) => p[0] === cur);
+    h += `<div class="rt-presets muted small" role="group" aria-label="복습 간격 묶음">간격 묶음 `
+      + STEP_PRESETS.map((p) => `<button type="button" class="small chip" data-steps-preset="${p[0]}" aria-pressed="${p[0] === cur}">${escapeHtml(p[1])}</button>`).join(" ")
+      + ` <span>${preset ? `지금: ${escapeHtml(preset[1])}` : `지금: 직접 정한 간격(${escapeHtml(steps.join(" · "))})`}</span><br>`
+      + `국시까지 — 맞힐 때마다 21일 · 60일 · 120일 뒤에 한 번 더 나옵니다(틀린 날부터 7개월쯤). 간격을 바꾸면 지난 기록에도 새 간격이 적용되어 `
+      + `이미 끝난 목표가 다시 예정에 오를 수 있습니다(오늘의 학습은 복습을 덱의 40 % 까지만 냅니다).</div>`;
     h += `<div class="rt-steps muted small"><label for="rvSteps">다시 풀 간격(일, 쉼표로)</label> `
       + `<input id="rvSteps" value="${escapeHtml(steps.join(","))}" size="10" inputmode="numeric" /> `
       + `<button type="button" class="small" data-steps-save="1">저장</button> <span class="rt-steps-note"></span><br>`
