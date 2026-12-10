@@ -1,7 +1,7 @@
 {
- "started": "2026-12-09T15:07:41+09:00",
+ "started": "2026-12-10T19:00:42+09:00",
  "built": [
-  "신경과"
+  "외과"
  ],
  "skipped": [
   "응급의학과",
@@ -11,7 +11,6 @@
   "순환기내과 2권",
   "내분비내과",
   "안과",
-  "외과",
   "산부인과",
   "소아청소년과",
   "정신건강의학과",
@@ -22,6 +21,7 @@
   "소화기내과",
   "신장내과",
   "생리학",
+  "신경과",
   "예방의학",
   "해부·조직·발생",
   "알레르기내과",
@@ -37,13 +37,10 @@
  "retry": [],
  "previews": [],
  "validation": {
-  "신경과": []
+  "외과": []
  },
  "notes": {
-  "신경과": [
-   "배치 탐색 뒤에도 남은 빈 공간: 2쪽 왼쪽 단 아래가 비어 있다(빈 공간 50%)",
-   "배치 탐색 뒤에도 남은 빈 공간: 2쪽 오른쪽 단 아래가 비어 있다(빈 공간 45%)"
-  ]
+  "외과": []
  },
  "concept_errors": [
   "content/concepts/allergy/cn.allergy.anaphylaxis.im-epinephrine-first.md: [WARN] 도식 설명: diagram_notes 7줄 > 4 — 도식만으로 전달되지 않는 조건 · 예외만 남기고 기준 목록 · 수치는 표(tables) · criteria 로 옮긴다",
@@ -528,46 +525,50 @@
   "content/concepts/urology/cn.uro.testis-histology.leydig-lh-target.md: [WARN] 함정 보기 없음: checks 1, 2, 3, 4, 5번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다"
  ],
  "renders": {
-  "신경과": 1
+  "외과": 1
  },
  "layout_trials": {
-  "신경과": {
+  "외과": {
    "mode": "measure",
-   "tried": 82,
+   "tried": 71,
    "renders": 1,
    "diagram_after_section": {
-    "u-cn-neuro-sah-ct-negative-lumbar-puncture": 11,
-    "u-cn-neuro-sah-ct-negative-lumbar-puncture#shrink": 1.0,
-    "u-cn-neuro-sah-ct-negative-lumbar-puncture#pad": 0,
-    "u-cn-neuro-sah-ct-negative-lumbar-puncture#col": false,
-    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis": 14,
-    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis#shrink": 1.0,
-    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis#pad": 42,
-    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis#col": false
+    "u-cn-gs-coronary-stent-noncardiac-surgery-dapt-timing": 8,
+    "u-cn-gs-coronary-stent-noncardiac-surgery-dapt-timing#shrink": 1.0,
+    "u-cn-gs-coronary-stent-noncardiac-surgery-dapt-timing#pad": 0,
+    "u-cn-gs-coronary-stent-noncardiac-surgery-dapt-timing#col": true,
+    "u-cn-gs-refeeding-syndrome-slow-start-phosphate": 7,
+    "u-cn-gs-refeeding-syndrome-slow-start-phosphate#shrink": 1.0,
+    "u-cn-gs-refeeding-syndrome-slow-start-phosphate#pad": 14,
+    "u-cn-gs-refeeding-syndrome-slow-start-phosphate#col": false,
+    "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a": 26,
+    "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a#shrink": 1.0,
+    "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a#pad": 0,
+    "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a#col": false
    }
   }
  },
  "result": "ok",
- "finished": "2026-12-09T15:08:19+09:00",
+ "finished": "2026-12-10T19:01:21+09:00",
  "upload": {
   "result": "ok",
   "items": {
-   "신경과": {
-    "file": "MedKOS_학습서_신경과.pdf",
+   "외과": {
+    "file": "MedKOS_학습서_외과.pdf",
     "status": "uploaded",
-    "id": "13qO71iHo3gubZIEyycClaE5S3p_P4IKM",
+    "id": "1335KMhzaApEdEoziUFPsZh6DBWmEodmN",
     "kept_id": true,
-    "md5": "1af7c568c5a7deaffa3a180ce0c4e7bb",
-    "archive": "MedKOS_학습서_신경과_v15_2026-12-09.pdf"
+    "md5": "c50f578e9ffcf55a8db1840ae526354c",
+    "archive": "MedKOS_학습서_외과_v19_2026-12-10.pdf"
    },
    "__index__": {
     "file": "MedKOS_학습서_전체목차.pdf",
     "status": "uploaded",
     "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
     "kept_id": true,
-    "md5": "eb272c9c25cb51c266ebcd67750863fd"
+    "md5": "9b4138c239cd3d5c5458d322cb5715a3"
    }
   },
-  "at": "2026-12-09T15:08:19+09:00"
+  "at": "2026-12-10T19:01:21+09:00"
  }
 }

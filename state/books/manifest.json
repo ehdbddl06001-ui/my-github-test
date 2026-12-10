@@ -859,11 +859,11 @@
    ]
   },
   "외과": {
-   "hash": "f6f63083724138b5cc57",
-   "version": 18,
-   "date": "2026-12-08",
+   "hash": "26d63e6d4c1e30dea108",
+   "version": 19,
+   "date": "2026-12-10",
    "file": "MedKOS_학습서_외과.pdf",
-   "pages": 12,
+   "pages": 13,
    "template_version": 13,
    "units": {
     "cn.gs.coronary-stent-noncardiac-surgery.dapt-timing": {
@@ -872,36 +872,42 @@
      "concept_hash": "4018125726c572a6",
      "concept_version": 1
     },
+    "cn.gs.refeeding-syndrome.slow-start-phosphate": {
+     "title": "재급식 증후군 — 천천히 시작하고 인·칼륨·마그네슘을 본다",
+     "page": 3,
+     "concept_hash": "e639304e8448793e",
+     "concept_version": 1
+    },
     "cn.gs.acute-cholecystitis.grade2-early-lc": {
      "title": "급성 담석 담낭염 — 등급과 수술 위험이 처치를 정한다",
-     "page": 3,
+     "page": 4,
      "concept_hash": "92c7bb892cdd9a38",
      "concept_version": 5
     },
     "cn.gs.papillary-thyroid-carcinoma.surgical-extent-n1a": {
      "title": "유두갑상선암 — 림프절 전이 구역이 수술 범위를 정한다",
-     "page": 6,
+     "page": 7,
      "concept_hash": "6501f1b61c5a5b45",
      "concept_version": 3
     },
     "cn.gs.abdominal-aortic-aneurysm.repair-threshold": {
      "title": "복부대동맥류 — 무증상은 지름·성별, 증상은 크기 무관",
-     "page": 9,
+     "page": 10,
      "concept_hash": "64bbce0afaea6f12",
      "concept_version": 1
     },
     "cn.gs.kidney-transplant.rising-creatinine-biopsy": {
      "title": "신장이식 뒤 크레아티닌 상승 — 초음파 다음 생검",
-     "page": 10,
+     "page": 11,
      "concept_hash": "9ca9033ece883d2b",
      "concept_version": 1
     }
    },
    "drive": {
     "id": "1335KMhzaApEdEoziUFPsZh6DBWmEodmN",
-    "md5": "12a363127237f9040b9ff46a0780b819",
-    "version": 18,
-    "uploaded": "2026-12-08T16:21:48+09:00"
+    "md5": "c50f578e9ffcf55a8db1840ae526354c",
+    "version": 19,
+    "uploaded": "2026-12-10T19:01:21+09:00"
    },
    "archive": [
     "MedKOS_학습서_외과_v1_2026-09-23.pdf",
@@ -921,10 +927,11 @@
     "MedKOS_학습서_외과_v15_2026-12-01.pdf",
     "MedKOS_학습서_외과_v16_2026-12-05.pdf",
     "MedKOS_학습서_외과_v17_2026-12-07.pdf",
-    "MedKOS_학습서_외과_v18_2026-12-08.pdf"
+    "MedKOS_학습서_외과_v18_2026-12-08.pdf",
+    "MedKOS_학습서_외과_v19_2026-12-10.pdf"
    ],
    "changes": [
-    "새 단원: 스텐트 뒤 비심장 수술 — 미루고, aspirin(아스피린)은 둔다"
+    "새 단원: 재급식 증후군 — 천천히 시작하고 인·칼륨·마그네슘을 본다"
    ]
   },
   "산부인과": {
@@ -3142,13 +3149,13 @@
  },
  "index": {
   "file": "MedKOS_학습서_전체목차.pdf",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "eb272c9c25cb51c266ebcd67750863fd",
+   "md5": "9b4138c239cd3d5c5458d322cb5715a3",
    "version": null,
-   "uploaded": "2026-12-09T15:08:19+09:00"
+   "uploaded": "2026-12-10T19:01:21+09:00"
   }
  },
- "updated": "2026-12-09"
+ "updated": "2026-12-10"
 }
