@@ -13,6 +13,7 @@ MedKOS 원칙: Markdown 이 원본, 이 번들은 파생물이다. publish.py �
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -35,12 +36,38 @@ def _source(s: dict) -> dict:
         "year": str(s.get("year", "") or ""), "checkedAt": str(s.get("checked_at", "") or ""), "url": safe_url(url)}
 
 
+# 변형 문제의 보기 순서(2026-12-11). 변형 423개의 정답 자리가 ① 22 · ② 32 · ③ 29 · ④ 10 · ⑤ 5 % 로 쏠려 있었다 —
+# 「④ · ⑤ 는 잘 안 나온다」가 답의 단서가 된다(2026-11-10 점검 때 남겨 둔 것). 원고는 그대로 두고 **번들을 만들 때** 섞는다:
+# 변형 id 가 씨앗이라 같은 변형은 늘 같은 순서이고, 앱의 두 길(변형 덱 · 정리본 안의 변형 풀기)이 같은 번들을 읽어 같은 순서를 본다.
+# 글이 보기 자리를 가리키는 변형(「(B)는 …」 · 「4번」 · 「위 보기 모두」)은 섞지 않는다 — 가리키는 번호가 어긋난다.
+POSITION_REF = re.compile(
+    r"[①②③④⑤]|\([A-Ea-e]\)|[1-5]\s*번|보기\s*[A-E1-5]\b|[A-E]\s*와\s*[A-E]\b|\b[A-E]\s*[,·]\s*[A-E]\b"
+    r"|위\s*(?:의\s*)?(?:보기|항목)|모두\s*(?:해당|옳|맞)|all of the above|none of the above|both [A-E]\b", re.I)
+
+
+def variant_order(vid: str, texts: list[str], n: int) -> list[int]:
+    """보여 줄 순서(원래 자리의 목록). 자리를 가리키는 글이 있거나 보기가 둘 미만이면 그대로."""
+    order = list(range(n))
+    if n < 2 or any(POSITION_REF.search(t or "") for t in texts):
+        return order
+    seed = hashlib.sha256(vid.encode("utf-8")).digest()
+    for i in range(n - 1, 0, -1):                       # Fisher–Yates — 씨앗 바이트를 차례로 쓴다(파이썬 판과 무관하게 같은 결과)
+        j = int.from_bytes(seed[(n - 1 - i) * 4:(n - i) * 4], "big") % (i + 1)
+        order[i], order[j] = order[j], order[i]
+    return order
+
+
 def _variant(cid: str, v: dict) -> dict:
     ans = str(v.get("answer", "A")).strip().upper()[:1]
     opts = [str(o) for o in v.get("choices") or []]
     clean = [o[3:].strip() if len(o) > 2 and o[0] in LETTERS and o[1] in ".)" else o for o in opts]
-    return {"id": f"{cid}#{v.get('id')}", "context": str(v.get("context", "") or ""), "stem": str(v.get("stem", "")),
-            "options": clean, "answer": LETTERS.index(ans) + 1 if ans in LETTERS else 1,
+    answer = LETTERS.index(ans) + 1 if ans in LETTERS else 1
+    vid = f"{cid}#{v.get('id')}"
+    order = variant_order(vid, [str(v.get(k, "") or "") for k in ("stem", "explanation", "changed", "context")] + clean, len(clean))
+    if 1 <= answer <= len(clean):
+        clean, answer = [clean[i] for i in order], order.index(answer - 1) + 1
+    return {"id": vid, "context": str(v.get("context", "") or ""), "stem": str(v.get("stem", "")),
+            "options": clean, "answer": answer,
             "explanation": str(v.get("explanation", "") or ""),
             "of": str(v.get("of", "") or ""), "changed": str(v.get("changed", "") or ""), "flip": bool(v.get("flip"))}
 
