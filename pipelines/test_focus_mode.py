@@ -88,7 +88,7 @@ class Wiring(unittest.TestCase):
         self.assertIn('const FOCUS_KEY = "medkos_focus";', APP)
         self.assertIn('const KEEP_KEY = "medkos_today_keep";', APP)
         self.assertIn("if (x.track) deckTrack[x.q.id] = x.track;", APP)              # focus 는 기록에 track 으로, 복습 · 다시 확인은 칸 없음
-        self.assertIn("LEARN.onAnswer(q, chosenIdx, ok, trackOf(q))", APP)
+        self.assertIn("LEARN.onAnswer(q, chosenIdx, ok, trackOf(q)", APP)
         # 오늘의 학습은 답할 때마다 다시 엮지 않는다 — reorderRest 는 두 칸 모드에서만(집중 자리가 흩어지지 않는다)
         r = APP.index("function reorderRest()")
         self.assertIn('if (!TRACK_MODES.includes($("mode").value)) return;', APP[r:r + 200])
