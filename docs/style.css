@@ -246,6 +246,17 @@ button.danger{border-color:var(--bad); color:var(--bad-ink)}
 .opt.correct{border-color:var(--ok); background:var(--ok-soft)}
 .opt.wrong{border-color:var(--bad); background:var(--bad-soft)}
 .opt:disabled{cursor:default; opacity:1}
+/* 확신도 칩(2026-12-11, 선택) — 보기 바로 위 한 줄. 375px 에서도 접히지 않게 작게 · 장식 없이 글자 라벨만 */
+.conf-row{display:flex; flex-wrap:nowrap; align-items:center; gap:6px; margin:0 0 8px; font-size:.82rem}
+.conf-row .conf-k{color:var(--muted); margin-right:2px; white-space:nowrap}
+.conf-row .conf-chip{min-height:30px; padding:3px 11px; margin:0; font-size:.82rem; white-space:nowrap}
+/* 문항 오류 신고(2026-12-11) — 해설 맨 끝, 접힌 채로 */
+.qreport{margin-top:14px; padding-top:10px; border-top:1px dashed var(--line); font-size:.88rem}
+.qreport summary{cursor:pointer; color:var(--muted)}
+.qreport .qreport-why{display:flex; flex-wrap:wrap}
+.qreport .qreport-note{width:100%; margin:6px 0; box-sizing:border-box; padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); font:inherit}
+.qreport.done .qreport-st{color:var(--warn-ink)}
+.learn-row.conf-wrong .k{color:var(--bad-ink)}
 
 .explanation{margin-top:16px; padding:14px; border-radius:10px; background:var(--surface); border:1px solid var(--line)}
 .verdict{font-weight:700; margin-bottom:8px}
@@ -1006,6 +1017,12 @@ a.ink-open-btn{display:inline-block; text-decoration:none; padding:7px 12px; bor
 .an-v small{font-size:.82rem; font-weight:600; color:var(--accent-ink); margin-left:4px}
 .an-sec{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px 14px; margin-top:12px}
 .an-sec h3{margin:0 0 10px; font-size:.96rem}
+/* 풀이 신호 카드(보정 · 속도 · 소화율, 2026-12-11) — 숫자 표. 좁은 화면에서는 표만 옆으로 밀린다 */
+.an-sig{width:100%; border-collapse:collapse; font-size:.86rem; font-variant-numeric:tabular-nums; display:block; overflow-x:auto}
+.an-sig th, .an-sig td{padding:5px 8px; border-bottom:1px solid var(--border-soft); text-align:right; white-space:nowrap}
+.an-sig th:first-child{text-align:left; font-weight:600; color:var(--ink)}
+.an-sig thead th{color:var(--muted); font-weight:600; font-size:.78rem; text-align:right}
+.an-sig thead th:first-child{text-align:left}
 .an-days{display:grid; grid-template-columns:repeat(14, minmax(0, 1fr)); gap:6px; align-items:end; height:112px; padding-top:8px}
 .an-day{display:flex; flex-direction:column; align-items:center; gap:3px; height:100%}
 .an-dbar-wrap{flex:1; width:100%; display:flex; align-items:flex-end; justify-content:center}

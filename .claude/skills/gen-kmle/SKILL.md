@@ -276,6 +276,19 @@ python pipelines/review_questions.py --date 2026-09-19 --out review.md
 
 - 정리본 자체를 쓸 때는 `/gen-concept`(판형 2)을 따른다.
 
+### 4) 신고 처리 — 앱의 「이 문항이 이상하다」(2026-12-11, PC 세션 · Actions 전용)
+사용자가 채점 뒤 화면에서 남긴 신고(`kind: flag` · `flag: suspect` · `why` · `note` · `qver`)는 `python pipelines/question_reports.py`
+(열린 신고 · `--all` 닫힌 것까지 · `--json`)로 본다. `concept_queue.py` 기본 출력의 `[suspect]` 줄은 건수만이다.
+루틴 컨테이너는 PubMed · 지침 원문을 못 열므로 **루틴은 처리하지 않는다.**
+1. 신고 종류(정답 / 보기 모호 / 해설 불일치 / 오탈자 · 표기 / 기타)와 메모를 읽고, 문항 · 해설을 **해리슨 22판**(`harrison_cite.py --find` ·
+   `outline.py --harrison` 으로 그 장만) · 해당 지침 원문과 대조한다. 대조한 쪽 · 지침 판을 해설 `출처` 에 적는다.
+2. 고친다 → frontmatter `version` 을 1 올린다(그래야 신고가 닫힌다 — 판이 그대로면 고쳐도 열린 채 남는다). 고친 문항도
+   `lint_questions.py` ERROR 0 · `review_status` 는 그대로 `unreviewed`(사람만 reviewed).
+3. **근거 없이 정답을 바꾸지 않는다.** 대조해도 원래 정답이 맞으면 정답은 그대로 두고, 해설에 그 근거(왜 신고한 보기가 아닌가 ·
+   대조한 쪽)를 더해 판을 올린다 — 그래야 같은 의문이 다시 들 때 해설이 답한다. 출처끼리 갈리면 고르지 말고 source/edition/date 를 남기고 `confidence` 를 낮춘다(대원칙).
+4. 고칠 수 없으면(단일 최선의 답이 성립하지 않는데 다시 쓸 근거가 없다) `review_status: needs_revision` 으로 둔다. 지금은 문항을
+   덱에서 **내리는 관례가 없다**(needs_revision 도 앱에 그대로 나온다) — 내릴지는 사용자에게 묻는다.
+
 ### 커밋 전 문항 자가 점검(체크리스트)
 - [ ] `design` 을 **문항보다 먼저** 정했고, 보기가 그 판단을 실제로 가르는가?
 - [ ] 혼동 대안(`rival`)이 실제로 경쟁하고, 구분 소견이 문항 안에 있는가?

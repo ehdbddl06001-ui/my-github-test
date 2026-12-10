@@ -39,6 +39,16 @@ const LEARN = (() => {
     ["confused", "반복해서 헷갈린다"],
     ["want_note", "정리본으로 보고 싶다"],
   ];
+  // 문항 오류 신고(2026-12-11) — 사건은 kind "flag" · flag "suspect"(서버 KINDS 그대로). 학습 상태에 들어가지 않는다.
+  // 저장소 쪽 목록 = pipelines/question_reports.py(종류 이름이 같아야 한다).
+  const SUSPECT = "suspect";
+  const REPORT_WHY = [
+    ["answer", "정답이 틀린 것 같다"],
+    ["options", "보기가 둘 이상 맞거나 모호하다"],
+    ["explanation", "해설이 문항과 안 맞는다"],
+    ["typo", "오탈자 · 표기"],
+    ["other", "기타"],
+  ];
   const KIND_LABEL = { start: "시작", step: "평가·처치", decision: "판단", info: "추가 정보 필요", alert: "위험·이 도식 범위 밖", end: "결론" };
   const STATE_MARK = { path: "★ 이 사례", normal: "★ 정상·음성 확인", abnormal: "★ 이상 소견", unknown: "? 문항에 정보 없음", not_done: "○ 미시행" };
 
@@ -114,9 +124,11 @@ const LEARN = (() => {
       key, objective: key.startsWith("q:") ? null : key, qids: new Set(), wrongs: 0, wrongQids: new Set(),
       lastWrongT: "", lastWrongDay: "", followFails: 0, followOk: 0, applied: false, appliedT: "",
       viewedExpl: false, viewedNote: false, understood: false, later: false, flags: {}, reasons: {}, chosen: [],
-      checksOk: 0, checksMiss: 0, memo: "", lastT: "", active: false,
+      checksOk: 0, checksMiss: 0, memo: "", lastT: "", active: false, confWrong: 0,
     });
     ev.forEach((e) => {
+      // 문항 오류 신고(flag suspect)는 문항에 대한 기록이지 내 학습의 증거가 아니다 — 상태 계산에서 통째로 뺀다(learning_log.py 와 같다)
+      if (e.kind === "flag" && e.flag === SUSPECT) return;
       // 기록의 objective 는 푼 순간의 값이다 — 정리본이 나중에 생긴 문항은 지금의 목표로 모은다(learning_log.py 와 같은 규칙)
       const key = e.objective || (e.qid ? ((qById(e.qid) || {}).objective || "q:" + e.qid) : null);
       if (!key) return;
@@ -124,6 +136,10 @@ const LEARN = (() => {
       s.lastT = e.t > s.lastT ? e.t : s.lastT;
       if (e.qid && e.mode !== "variant") s.qids.add(e.qid);
       if (e.kind === "answer") {
+        // 확신도(2026-12-11, 선택): 찍어서 맞힘 = 「찍었다」 표시와 같은 효과 · 확신한 오답 = 우선순위 가산
+        const cf = Number.isInteger(e.conf) && e.conf >= 1 && e.conf <= 3 ? e.conf : 0;
+        if (e.ok && cf === 1) s.flags.guessed = true;
+        if (!e.ok && cf === 3) s.confWrong++;
         if (!e.ok) {
           s.wrongs++; s.wrongQids.add(e.qid); s.lastWrongT = e.t; s.lastWrongDay = e.day || kstDay(e.t);
           s.applied = false; s.active = false;          // 상태는 마지막 오답 뒤의 활동만 본다
@@ -153,7 +169,7 @@ const LEARN = (() => {
       else if (s.active) s.status = "doing";   // 마지막 오답 뒤 능동적 후속 활동(인출 확인·변형 문제·이해 표시). 열람만으로는 바뀌지 않는다
       else s.status = "need";
       s.priority = s.wrongs * 2 + s.followFails * 2 + (s.flags.confused ? 2 : 0) + (s.flags.not_understood ? 1 : 0)
-        + (s.flags.guessed ? 1 : 0) + (s.status === "done" ? -10 : 0);
+        + (s.flags.guessed ? 1 : 0) + s.confWrong * 2 + (s.status === "done" ? -10 : 0);
     });
     return S;
   }
@@ -231,19 +247,91 @@ const LEARN = (() => {
 
   /* ---------- 채점 훅 ---------- */
   // track: 그 문항이 나온 칸(weak 🎯 약점 · base ⚖️ 기본, 2026-11-29 두 칸 학습) — 다시 풀기 등 칸이 없으면 남기지 않는다
-  function onAnswer(q, chosenIdx, ok, track) {
+  // sig: 풀이 시간 · 확신도(app.js answerSignalFields — {ms, msCapped, conf} 중 잰 것만, 2026-12-11)
+  function signalOf(sig) {
+    const o = {};
+    if (sig && typeof sig.ms === "number" && sig.ms >= 0) { o.ms = Math.round(sig.ms); if (sig.msCapped) o.msCapped = true; }
+    if (sig && Number.isInteger(sig.conf) && sig.conf >= 1 && sig.conf <= 3) o.conf = sig.conf;
+    return o;
+  }
+  function onAnswer(q, chosenIdx, ok, track, sig) {
     const ci = q.answer - 1;
     add(Object.assign({ kind: "answer", qid: q.id, qver: q.qversion || 1, exam: q.exam || q.src || (typeof exam === "function" ? exam() : ""),
       objective: q.objective || null, chosen: letterOf(chosenIdx), correct: letterOf(ci), ok,
-      chosenText: q.options[chosenIdx] || "", answerText: q.options[ci] || "", mode: "deck" }, track ? { track } : {}));
+      chosenText: q.options[chosenIdx] || "", answerText: q.options[ci] || "", mode: "deck" }, track ? { track } : {}, signalOf(sig)));
     add({ kind: "view", what: "explanation", qid: q.id, objective: q.objective || null });
   }
 
   // 퀴즈 덱에서 푼 변형 문제(app.js 변형 덱) — 개념 복습 화면의 변형 풀기(renderVariant)와 같은 기록을 남긴다
-  function onVariantAnswer(q, chosenIdx, ok) {
+  function onVariantAnswer(q, chosenIdx, ok, sig) {
     const ci = q.answer - 1;
-    add({ kind: "answer", mode: "variant", qid: q.id, objective: q.objective, chosen: letterOf(chosenIdx), correct: letterOf(ci), ok,
-      chosenText: q.options[chosenIdx] || "", answerText: q.options[ci] || "", phase: phaseFor(q.objective) });
+    add(Object.assign({ kind: "answer", mode: "variant", qid: q.id, objective: q.objective, chosen: letterOf(chosenIdx), correct: letterOf(ci), ok,
+      chosenText: q.options[chosenIdx] || "", answerText: q.options[ci] || "", phase: phaseFor(q.objective) }, signalOf(sig)));
+  }
+  // 이 문항의 마지막 채점 기록(확신한 오답 문구 · 신고 상자의 「내 답」)
+  function lastAnswer(qid) {
+    let last = null;
+    load().forEach((e) => { if (e && e.kind === "answer" && e.qid === qid && (!last || String(e.t) >= String(last.t))) last = e; });
+    return last;
+  }
+
+  /* ---------- 문항 오류 신고(2026-12-11) ---------- */
+  // 그 문항의 마지막 신고 기록(취소는 on:false 사건 — 고치거나 지우지 않는다)
+  function suspectOf(qid) {
+    let last = null;
+    load().forEach((e) => {
+      if (e && e.kind === "flag" && e.flag === SUSPECT && e.qid === qid
+        && (!last || String(e.t) > String(last.t) || (e.t === last.t && String(e.eid) > String(last.eid)))) last = e;
+    });
+    return last && last.on ? last : null;
+  }
+  function reportHtml(q) {
+    if (!q || !q.id) return "";
+    const cur = suspectOf(q.id);
+    const whyT = (k) => (REPORT_WHY.find((x) => x[0] === k) || [k, k])[1];
+    if (cur) {
+      return `<div class="qreport done" data-qreport="1"><span class="qreport-st">신고함 · ${escapeHtml(whyT(cur.why))}`
+        + (cur.note ? ` — ${escapeHtml(cur.note)}` : "") + ` · ${escapeHtml(cur.day || "")}</span>`
+        + ` <button type="button" class="small" data-qr-cancel="1">신고 취소</button></div>`;
+    }
+    return `<details class="qreport" data-qreport="1"><summary>이 문항이 이상하다(신고)</summary>`
+      + `<div class="learn-sub">무엇이 이상한가요 — 하나를 고르세요. 신고는 복습 목록 · 학습 상태에 영향을 주지 않습니다.</div>`
+      + `<div class="qreport-why">` + REPORT_WHY.map(([k, t]) => `<button type="button" class="chip" data-qr-why="${k}" aria-pressed="false">${escapeHtml(t)}</button>`).join("") + `</div>`
+      + `<input type="text" class="qreport-note" maxlength="200" placeholder="한 줄 메모(선택, 200자)" aria-label="신고 메모" />`
+      + `<div class="row"><button type="button" class="small" data-qr-send="1" disabled>신고하기</button></div></details>`;
+  }
+  function report(q, why, note, on) {
+    // 판: 문항은 번들의 qversion(frontmatter version), 변형은 그 정리본의 version — question_reports.py 가 판이 올라가면 닫는다
+    const qver = q.isVariant ? Number((concept(q.objective) || {}).version) || 1 : q.qversion || 1;
+    const e = { kind: "flag", flag: SUSPECT, on: !!on, qid: q.id, qver, exam: q.exam || q.src || "" };
+    if (on) { e.why = why; const n = String(note || "").trim().slice(0, 200); if (n) e.note = n; }
+    return add(e);
+  }
+  function bindReport(root, q) {
+    const box = root && root.querySelector("[data-qreport]");
+    if (!box) return;
+    const redraw = () => {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = reportHtml(q);
+      const nb = tmp.firstElementChild;
+      if (nb) { box.replaceWith(nb); bindReport(root, q); }
+    };
+    const cancel = box.querySelector("button[data-qr-cancel]");
+    if (cancel) { cancel.onclick = () => { report(q, "", "", false); redraw(); }; return; }
+    let why = "";
+    const send = box.querySelector("button[data-qr-send]");
+    box.querySelectorAll("button[data-qr-why]").forEach((b) => {
+      b.onclick = () => {
+        why = b.getAttribute("data-qr-why");
+        box.querySelectorAll("button[data-qr-why]").forEach((x) => setPressed(x, x === b));
+        send.disabled = false;
+      };
+    });
+    send.onclick = () => {
+      if (!why) return;
+      report(q, why, (box.querySelector(".qreport-note") || {}).value, true);
+      redraw();
+    };
   }
 
   /* ---------- 오답 화면 첫 부분 ---------- */
@@ -259,6 +347,8 @@ const LEARN = (() => {
       + `<div class="learn-h">오답 확인</div>`
       + `<div class="learn-ab"><div class="mine"><span class="k">내 답</span>${label(chosenIdx, q)} ${escapeHtml(q.options[chosenIdx])}</div>`
       + `<div class="ans"><span class="k">정답</span>${label(ci, q)} ${escapeHtml(q.options[ci])}</div></div>`;
+    const la = lastAnswer(q.id);
+    if (la && !la.ok && la.conf === 3) h += `<div class="learn-row conf-wrong"><span class="k">확신한 오답</span>확신하고 고른 답이 틀렸습니다 — 잘못 알고 있던 내용일 수 있습니다. 복습 순서를 앞당깁니다.</div>`;
     if (diff) h += `<div class="learn-row"><span class="k">결정적 차이</span>${escapeHtml(diff)}</div>`;
     if (goal) h += `<div class="learn-row"><span class="k">학습 목표</span>${escapeHtml(goal)}</div>`;
     const sc = schedule()[keyOf(q)];
@@ -809,6 +899,8 @@ const LEARN = (() => {
   }
   function renderVariant(body, c, v) {
     const phase = phaseFor(c.id);
+    const clock = typeof ANSWER_CLOCK === "object" ? ANSWER_CLOCK : null;   // app.js 풀이 시계(없으면 시간 없이 기록)
+    const t0 = clock ? clock.now() : null;
     body.innerHTML = `<div class="var-ctx muted small">${escapeHtml(v.context || "")}</div><p class="vignette">${escapeHtml(v.stem)}</p>`
       + `<div class="var-opts">${v.options.map((o, i) => `<button type="button" class="opt" data-vopt="${i}"><span class="num">${ALPHA[i]}</span>${escapeHtml(o)}</button>`).join("")}</div>`
       + `<div class="var-res" hidden></div>`;
@@ -821,8 +913,8 @@ const LEARN = (() => {
           if (k === v.answer - 1) x.classList.add("correct");
           if (k === i && !ok) x.classList.add("wrong");
         });
-        add({ kind: "answer", mode: "variant", qid: v.id, objective: c.id, chosen: letterOf(i), correct: letterOf(v.answer - 1), ok,
-          chosenText: v.options[i], answerText: v.options[v.answer - 1], phase });
+        add(Object.assign({ kind: "answer", mode: "variant", qid: v.id, objective: c.id, chosen: letterOf(i), correct: letterOf(v.answer - 1), ok,
+          chosenText: v.options[i], answerText: v.options[v.answer - 1], phase }, clock ? signalOf(clock.fields(t0)) : {}));
         const res = body.querySelector(".var-res");
         res.innerHTML = `<div class="verdict ${ok ? "ok" : "bad"}">${ok ? "맞았습니다" : "다릅니다"} · 정답 ${ALPHA[v.answer - 1]}</div>`
           + `<div class="expl-item">${escapeHtml(v.explanation)}</div>`
@@ -978,5 +1070,6 @@ const LEARN = (() => {
 
   return { onAnswer, onVariantAnswer, wrongPanelHtml, flagRowHtml, bind, renderConcept, renderReviewList, exportJson, importJson,
     syncLearning, learnSyncState, states, schedule, dueKeys, pickRetest, reviewSteps, load, concept, STATUS, flagsOf, setFlag,
+    reportHtml, bindReport, suspectOf, REPORT_WHY,
     readCount, markRead, wrongCases, quizOptions };
 })();
