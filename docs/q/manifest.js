@@ -141,7 +141,7 @@ window.MEDKOS_BUNDLES = {
   ],
   [
    "q/concepts-neuro.js",
-   "8e3e10a729"
+   "88e5e679b5"
   ],
   [
    "q/concepts-obgyn.js",
