@@ -250,13 +250,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 안쪽번짐 손상",
     "stem": "22세 여자가 농구를 하다 점프 뒤 착지하면서 오른쪽 발목이 안쪽으로 꺾여 넘어졌다. 바깥쪽 복사뼈 앞쪽이 붓고 멍이 들었으며 누르면 아프다. 절뚝거리지만 네 걸음 이상 걸을 수 있고, 아프지만 발끝으로 설 수 있다. 종아리 뒤쪽 통증이나 힘줄 결손은 없다. 발목 X선에서 골절은 없다. 인대 손상과 불안정성을 확인하기 위해 가장 유용한 이학적 검사는?",
     "options": [
-     "발목 앞당김검사",
+     "발목 바깥번짐 부하검사",
+     "무릎 앞당김검사",
      "종아리 압박검사",
      "무릎 맥머레이검사",
-     "발목 바깥번짐 부하검사",
-     "무릎 앞당김검사"
+     "발목 앞당김검사"
     ],
-    "answer": 1,
+    "answer": 5,
     "explanation": "안쪽번짐 손상 뒤 가쪽 복사 앞 통증·부종은 앞목말종아리인대 손상이 가장 흔하고, 그 불안정은 발목 앞당김검사로 본다. 원래 문항처럼 발을 밀어내는 순간 종아리 뒤쪽 통증·발끝서기 불가·힘줄 결손이 있으면 종아리 압박검사가 답이다 — 손상 기전과 통증 위치가 검사를 가른다. 바깥번짐 부하검사는 안쪽(삼각인대) 쪽이다.",
     "of": "kmle-2026-0576",
     "changed": "손상 기전을 「발을 밀어낼 때 종아리 뒤가 맞은 느낌」에서 「착지하다 발목이 안쪽으로 꺾임」으로, 통증 위치를 가쪽 복사 앞 부종으로 바꾸고 발끝서기는 아파도 가능하게 함 → 가쪽 인대 손상이 되어 답이 「종아리 압박검사」에서 「발목 앞당김검사」로 바뀜",
@@ -267,13 +267,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 테니스 중 종아리 뒤 통증",
     "stem": "52세 여자가 왼쪽 발꿈치 위 약 4 cm 에서 오목하게 들어간 부분이 만져진다며 왔다. 어제 테니스를 치다 앞으로 뛰쳐나가려고 발을 차는 순간 뒤에서 공에 맞은 듯한 느낌과 함께 종아리 뒤가 아팠다고 한다. 지금은 걸을 수는 있지만 왼발로 발끝서기를 하지 못한다. 누운 자세에서는 발목을 약하게 아래로 굽힐 수 있다. 진단을 확인하기 위해 가장 유용한 이학적 검사는?",
     "options": [
-     "무릎 맥머레이검사",
      "종아리 압박검사",
-     "발목 앞당김검사",
+     "무릎 맥머레이검사",
      "발목 바깥번짐 부하검사",
-     "엉덩관절 회전검사"
+     "엉덩관절 회전검사",
+     "발목 앞당김검사"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "운동 종목·나이·제시 순서가 달라도 결정 단서는 같다 — 밀어내는 순간 뒤에서 맞은 듯한 통증, 발끝서기 불가, 힘줄 결손은 아킬레스건 완전파열이다. 누워서 약하게 굽혀지는 것은 다른 발바닥굽힘근 때문이라 파열을 배제하지 못한다. 엎드려 종아리를 쥐어짜 발바닥굽힘이 없는지 확인한다 [[?aaos-2010]].",
     "of": "kmle-2026-0576",
     "changed": "나이·성별(52세 여자)·운동(테니스 서브 뒤 달려 나가기)·병력 제시 순서(결손 촉지를 먼저 제시)를 바꾸고 「밀어낼 때 종아리 뒤 통증·발끝서기 불가·결손」은 그대로 → 답은 여전히 종아리 압박검사",
@@ -1101,13 +1101,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 퀴놀론 복용 중 힘줄 통증",
     "stem": "62세 남자가 이틀 전부터 양쪽 발꿈치 위가 아프고 부어 걷기 힘들다며 왔다. 나흘 전부터 급성 신우신염으로 시프로플록사신을 먹고 있으며 열은 내렸다. 평소 운동은 하지 않았고 뚝 하는 소리나 차인 느낌은 없었다. 진찰에서 양쪽 발꿈치뼈 위 아킬레스힘줄을 따라 붓고 누르면 아프다. 엎드린 자세에서 종아리를 쥐면 양쪽 모두 발바닥굽힘이 일어난다. 소변 배양에서 자란 대장균은 세프트리악손에 감수성이다. 가장 먼저 할 처치는?",
     "options": [
-     "힘줄 주위 스테로이드 주사",
      "시프로플록사신을 끊고 세프트리악손으로 바꾼다",
+     "시프로플록사신을 유지하고 뒤꿈치 깔창을 준다",
      "편심성 종아리 근육 강화 운동 시작",
      "아킬레스힘줄 봉합 수술",
-     "시프로플록사신을 유지하고 뒤꿈치 깔창을 준다"
+     "힘줄 주위 스테로이드 주사"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "퀴놀론 복용 중 생긴 양쪽 아킬레스힘줄 통증은 약물 유발 힘줄병증이다. 의심되면 원인 약을 끊고 가능하면 다시 쓰지 않는다 — 감수성이 있는 다른 계열로 바꾼다 [[harrison-22: 387장 p.2974]]. 연속성이 유지돼 수술 대상이 아니고, 스테로이드 주사는 글루코코르티코이드 자체가 힘줄병증 유발 약군이라 피한다. 약을 그대로 두고 깔창만 주면 파열 위험이 남는다.",
     "of": "kmle-2026-1693",
     "changed": "3주 전 시프로플록사신 복용 → 지금도 복용 중(7일 중 4일째)으로, 묻는 것을 「하지 않아야 할 것」에서 「가장 먼저 할 처치」로 바꿈 → 답이 「스테로이드 주사(금기)」에서 「시프로플록사신 중단·다른 계열로 교체」로 바뀜",
@@ -1118,10 +1118,10 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 축구하는 여자의 발꿈치 위 통증",
     "stem": "34세 여자의 왼쪽 아킬레스힘줄 초음파에서 발꿈치뼈 부착부 위 4 cm 부위가 방추형으로 두껍고 저에코이며 섬유 연속성은 유지되어 있다. 축구 동호회에서 주 3회 뛰며 6주 전부터 아침에 일어나 첫걸음을 디딜 때와 뛰기 시작할 때 발꿈치 위가 아팠다. 한 달 전 급성 부비동염으로 레보플록사신을 10일 먹었다. 뚝 하는 소리는 없었고 종아리를 쥐면 발바닥굽힘이 일어난다. 이 환자에게 하지 않아야 할 것은?",
     "options": [
+     "뒤꿈치를 높이는 신발 깔창",
+     "뛰는 양을 줄이는 활동 조절",
      "단기간 비스테로이드 소염진통제",
      "편심성 종아리 근육 강화 운동",
-     "뛰는 양을 줄이는 활동 조절",
-     "뒤꿈치를 높이는 신발 깔창",
      "힘줄 주위 스테로이드 주사"
     ],
     "answer": 5,
@@ -1959,13 +1959,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 축 하중 뒤 끊어진 고리",
     "stem": "A 24-year-old man is brought to the emergency department after diving headfirst into the shallow end of a swimming pool and striking the top of his head on the bottom. He reports severe upper neck pain. He holds his head in the midline and has no fixed tilt or rotation. Strength, sensation, and reflexes are normal in all extremities. Axial CT at the level of the atlas shows breaks in both the anterior and posterior arches, with both lateral masses displaced outward away from the dens. Which of the following is the most likely diagnosis?",
     "options": [
-     "Atlantoaxial rotatory subluxation",
-     "Jefferson burst fracture of the atlas",
+     "Odontoid fracture",
      "Hangman fracture of the axis",
-     "Atlanto-occipital dissociation",
-     "Odontoid fracture"
+     "Jefferson burst fracture of the atlas",
+     "Atlantoaxial rotatory subluxation",
+     "Atlanto-occipital dissociation"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "An axial load on the vertex followed by a C1 ring broken in more than one place with the lateral masses spread outward is a Jefferson burst fracture. In the original item the ring was continuous but rotated on the dens in a child with a fixed cock-robin posture after a minor fall — rotatory subluxation [[?pmc-aars-2021]]. Changing the mechanism and the ring from 'rotated but intact' to 'broken and spread' is what switches the answer. CT is the preferred study because it shows C1 and C2 fractures better than plain films [[harrison-21: 17장 p.120]]. A hangman fracture involves the C2 pars, and an odontoid fracture involves the dens rather than the C1 ring.",
     "of": "imaging-2026-0433",
     "changed": "상황을 「놀이터 낙상 뒤 고정된 cock-robin 자세의 7세」에서 「얕은 물에 머리부터 다이빙한 성인, 고정 회전 자세 없음」으로, CT 를 「이어진 고리의 회전」에서 「고리 앞뒤 단절·외측괴의 바깥 벌어짐」으로 바꿈 → 답이 회전 아탈구에서 제퍼슨 파열골절로 바뀜",
@@ -1976,13 +1976,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 다른 아이, 반대 방향",
     "stem": "A 9-year-old girl is brought to the clinic 2 days after she landed awkwardly with her neck bent while jumping on a trampoline. Since then her head has been tilted to the left with the chin turned to the right, and attempts to straighten it are painful. She has had no fever or sore throat, and there is no mass in either sternocleidomastoid muscle. Neurologic examination is normal. Axial CT at the level of the atlas shows an intact ring of C1 that is rotated relative to the dens, with the left lateral mass displaced anteriorly. Which of the following is the most likely diagnosis?",
     "options": [
-     "Congenital muscular torticollis",
      "Jefferson burst fracture of the atlas",
      "Atlantoaxial rotatory subluxation",
+     "Congenital muscular torticollis",
      "Atlanto-occipital dissociation",
      "Hangman fracture of the axis"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "A child with a fixed posture after a minor injury — head tilted to one side, chin turned to the other — and an intact C1 ring rotated on the dens has atlantoaxial rotatory subluxation, whichever side is involved; the anteriorly displaced lateral mass is on the side opposite the chin turn [[?pmc-aars-2021]]. The ring is not broken, so this is not a burst fracture. Congenital muscular torticollis presents in infancy with a sternocleidomastoid mass, and atlanto-occipital dissociation and hangman fracture involve other levels after higher-energy injury.",
     "of": "imaging-2026-0433",
     "changed": "나이·성별(7세 남아 → 9세 여아)·유발 상황(철봉 낙상 → 트램펄린에서 목이 꺾임)·기울기 방향(오른쪽 → 왼쪽)·검사 서술 순서를 바꾸고 「고정된 cock-robin 자세 + 이어진 C1 고리의 회전」은 그대로 → 답은 여전히 회전 아탈구",
@@ -2925,13 +2925,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 앞고리가 온전하다",
     "stem": "A 68-year-old woman is brought to the emergency department after she tripped on the sidewalk and struck her chin on a concrete step, forcing her head backward. She reports pain at the back of the upper neck. Pulse is 84/min, and blood pressure is 136/80 mm Hg. She has a laceration under the chin and is wearing a rigid cervical collar. Strength, sensation, and reflexes are normal in all extremities. Axial CT of the upper cervical spine at the level of C1 shows a fracture on each side of the posterior arch; the anterior arch and lateral masses are intact, and the dens is centered. Which of the following mechanisms most likely produced this injury?",
     "options": [
-     "Axial compression transmitted from the vertex through the occipital condyles",
-     "Hyperextension compressing the posterior arch between the occiput and C2",
      "Hyperflexion with compression of the anterior vertebral body",
-     "Lateral flexion with avulsion of the alar ligament from the dens",
-     "Rotational force causing atlantoaxial facet subluxation"
+     "Rotational force causing atlantoaxial facet subluxation",
+     "Hyperextension compressing the posterior arch between the occiput and C2",
+     "Axial compression transmitted from the vertex through the occipital condyles",
+     "Lateral flexion with avulsion of the alar ligament from the dens"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "When only the posterior arch is broken on both sides and the anterior arch is intact, the arch was pinched between the occiput and the C2 spinous process as the head was forced backward — hyperextension [[?rockwood-9]]. In the original item the anterior arch was also broken, which requires an axial load spreading the lateral masses outward (a burst, Jefferson fracture) [[?jefferson-1920]]. Hyperflexion compresses the bodies of lower cervical vertebrae; C1 has no body. Neck immobilization is maintained while the injury is evaluated [[harrison-22: 19장 p.132]].",
     "of": "imaging-2026-0508",
     "changed": "다이빙으로 머리 꼭대기를 부딪침 + 앞·뒤고리 모두 골절 → 넘어지며 턱을 부딪쳐 목이 뒤로 꺾임 + 앞고리 온전, 뒤고리만 양쪽 골절로 바꿈 → 답이 축성 압박에서 과신전으로 바뀜",
@@ -2943,9 +2943,9 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "A 27-year-old woman is brought to the emergency department 40 minutes after she was thrown from a horse and landed on the top of her head. She wore a helmet. She reports severe pain at the base of the skull and holds her head still. She has no medical history. Pulse is 96/min, and blood pressure is 124/76 mm Hg. A rigid cervical collar is in place. Neurologic examination is normal. Axial CT at the level of C1 shows two fractures of the anterior arch and two fractures of the posterior arch, with the lateral masses displaced outward. Which of the following mechanisms most likely produced this injury?",
     "options": [
      "Rotational force causing atlantoaxial facet subluxation",
-     "Hyperflexion with compression of the anterior vertebral body",
-     "Axial compression transmitted from the vertex through the occipital condyles",
      "Hyperextension compressing the posterior arch between the occiput and C2",
+     "Axial compression transmitted from the vertex through the occipital condyles",
+     "Hyperflexion with compression of the anterior vertebral body",
      "Lateral flexion with avulsion of the alar ligament from the dens"
     ],
     "answer": 3,
@@ -3764,13 +3764,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 교통사고 상황, 소견을 글로 바꾼 변형(그림 없음)",
     "stem": "34세 남자가 승용차 운전 중 정면 충돌 사고를 당해 응급실로 이송되었다. 경추 보호대를 한 상태이며 목이 아프고 양손이 저리다고 한다. 의식은 명료하고 질문에 정확히 답한다. 혈압 124/78 mmHg, 맥박 88회/분, 호흡 18회/분이다. 양쪽 손가락 벌림 근력이 약간 떨어져 있고 하지 근력과 항문 괄약근 긴장도는 정상이다. 경추 측면 단순 X선에서 기저와 치돌기 끝의 간격은 정상이고, C5 척추체가 C6 위로 앞쪽으로 척추체 앞뒤 길이의 절반 넘게 미끄러져 있으며 양쪽 관절돌기가 서로 걸려 있다. 가장 적절한 처치는?",
     "options": [
-     "의식이 명료한 상태에서 두개골 집게로 경추 견인을 시작한다",
+     "견인 없이 후두골-경추 유합술을 준비한다",
      "도수 정복 후 연성 경추 보호대로 바꾼다",
-     "보호대를 풀고 굴곡·신전 X선을 찍는다",
+     "의식이 명료한 상태에서 두개골 집게로 경추 견인을 시작한다",
      "고용량 메틸프레드니솔론만 정맥 투여한다",
-     "견인 없이 후두골-경추 유합술을 준비한다"
+     "보호대를 풀고 굴곡·신전 X선을 찍는다"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "이번에는 두개경추 부위가 정상이고 아래 경추에서 척추체가 앞으로 미끄러진 양쪽 관절돌기 탈구다. 방향이 세로 분리가 아니라 앞 미끄러짐이라, 의식이 명료해 신경 변화를 바로 말할 수 있는 환자에서는 두개골 집게 견인으로 걸린 관절돌기를 풀어 정복한다. 원래 문항은 기저-치돌기 간격이 벌어진 세로 분리라 견인이 금기였다. 굴곡·신전 X선과 연성 보호대는 불안정 손상에서 위험하다.",
     "of": "imaging-2026-0575",
     "changed": "기저-치돌기 간격 확대(세로 분리) → C5 척추체가 C6 위로 앞으로 절반 넘게 미끄러진 양쪽 관절돌기 탈구, 의식 명료 ⇒ 정답이 후두골-경추 유합술 준비에서 두개골 집게 견인 정복으로",
@@ -3782,12 +3782,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "45세 남자가 오토바이를 타다 넘어지며 머리부터 땅에 부딪혀 응급실로 이송되었다. 헬멧을 쓰고 있었고 경추 보호대를 한 상태이며 뒷목이 아프다고 한다. 의식은 명료하다. 혈압 130/80 mmHg, 맥박 96회/분, 호흡 18회/분이다. 사지의 근력·감각과 항문 괄약근 긴장도는 정상이다. 경추 측면 단순 X선에서 머리뼈 기저와 치돌기 끝 사이 간격이 정상보다 크게 넓어져 기저가 치돌기보다 훨씬 위에 있고 척추앞 연부조직이 두꺼워져 있다. 아래 경추 정렬은 정상이다. 가장 적절한 처치는?",
     "options": [
      "보호대를 풀고 굴곡·신전 X선을 찍는다",
-     "경추를 엄격히 고정한 채 후두골-경추 유합술을 준비한다",
-     "두개골 집게로 경추 견인을 시작한다",
      "신경 결손이 없으므로 연성 경추 보호대로 바꾸고 퇴원시킨다",
-     "고용량 메틸프레드니솔론을 정맥 투여한다"
+     "경추를 엄격히 고정한 채 후두골-경추 유합술을 준비한다",
+     "고용량 메틸프레드니솔론을 정맥 투여한다",
+     "두개골 집게로 경추 견인을 시작한다"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "사고 기전과 환자가 바뀌었지만 결정 단서는 같다 — 기저-치돌기 간격이 크게 벌어진 세로 분리(두개경추 탈구)와 척추앞 부종. 인대 손상이라 저절로 붙지 않고 견인은 간격을 더 벌린다. 신경 진찰이 정상이어도 불안정 손상이므로 엄격히 고정하고 후두골-경추 유합술을 준비한다. 연성 보호대·굴곡-신전 촬영은 추가 척수 손상을 부른다.",
     "of": "imaging-2026-0575",
     "changed": "21세 여자 조수석 정면 충돌·X선 그림 → 45세 남자 오토바이 추락·소견을 글로 제시 ⇒ 기저-치돌기 간격 확대·척추앞 연부조직 부종·신경 정상이라는 결정 단서는 같아 답은 그대로 견인 없이 고정·유합술",
@@ -4671,13 +4671,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 목표, 다른 조건 — 관절낭 밖 골절",
     "stem": "82세 여자가 넘어진 뒤 왼쪽 엉덩이 통증으로 왔다. X선에서 큰돌기와 작은돌기 사이를 지나는 골절선이 있고 목은 온전하다. 골밀도 T 점수 −3.1 이다. 가장 적절한 수술은?",
     "options": [
-     "반치환술",
-     "전치환술",
-     "골수강내 금속정 또는 활주 고나사 내고정",
      "유관나사 3개 고정",
-     "보존 치료"
+     "골수강내 금속정 또는 활주 고나사 내고정",
+     "보존 치료",
+     "반치환술",
+     "전치환술"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "돌기 사이(관절낭 밖) 골절은 골두 혈류가 보존돼 골다공증이 심해도 내고정이 표준이다. 치환은 관절낭 안 전위 골절의 논리이고, 유관나사는 목 골절의 고정법이며, 보존 치료는 고령의 와상 합병증을 부른다.",
     "of": "",
     "changed": "",
@@ -4688,11 +4688,11 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 목표, 다른 조건 — 젊은 환자의 전위 골절",
     "stem": "28세 남자가 오토바이 사고로 오른쪽 엉덩관절 통증을 호소한다. X선에서 넙다리뼈목의 완전 전위 골절(가든 4형)이다. 다른 손상은 없다. 가장 적절한 치료는?",
     "options": [
-     "반치환술",
-     "전치환술",
-     "응급 정복과 내고정",
+     "2주 뒤 대기 수술",
      "견인 뒤 6주 보존 치료",
-     "2주 뒤 대기 수술"
+     "응급 정복과 내고정",
+     "반치환술",
+     "전치환술"
     ],
     "answer": 3,
     "explanation": "젊은 환자는 인공물 수명이 여생보다 짧아 골두를 살리려 응급 정복·내고정을 한다. 전위 목 골절의 혈류 손상 위험은 같지만 대응이 다르다 — 빨리 정복해 남은 혈류를 지키고, 괴사가 오면 그때 치환을 논의한다.",
@@ -4705,13 +4705,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 80세 낙상 환자, 골절 위치 하나만 관절낭 밖으로 옮긴 변형",
     "stem": "81세 여자가 부엌에서 미끄러져 넘어진 뒤 왼쪽 엉덩이가 아파 일어서지 못해 응급실에 왔다. 넘어지기 전에는 혼자 장을 보러 다녔고 고혈압 약만 먹는다. 왼쪽 다리가 짧아지고 바깥으로 돌아가 있으며 발등동맥 맥박과 발가락 감각·운동은 정상이다. 엉덩관절 X선에서 골절선이 큰돌기에서 작은돌기로 비스듬히 지나고 넙다리뼈목과 골두는 온전하다. 지난해 골밀도 T-점수는 −2.9 였다. 혈색소 11.6 g/dL, 크레아티닌 0.8 mg/dL, 심전도는 정상 동리듬이다. 정형외과는 골수강내 금속정으로 내고정하기로 했다. 이 수술 뒤 고정 실패(골두 안 나사가 밀려 나오는 것)의 위험을 가장 크게 좌우하는 이 환자의 요인은?",
     "options": [
+     "골절선이 관절낭 밖에 있어 정복이 어려운 것",
      "골다공증으로 뼈가 나사를 붙잡는 힘이 약한 것",
      "고령이라 마취·수술 시간을 줄여야 하는 것",
-     "골두로 가는 혈류가 끊겨 불유합·골두괴사가 흔한 것",
-     "골절선이 관절낭 밖에 있어 정복이 어려운 것",
-     "골절이 관절면을 지나 관절염이 곧 생기는 것"
+     "골절이 관절면을 지나 관절염이 곧 생기는 것",
+     "골두로 가는 혈류가 끊겨 불유합·골두괴사가 흔한 것"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "골절선이 돌기 사이(관절낭 밖)로 옮겨 가면 골두로 가는 지지대 혈관이 골절선을 지나지 않아 혈류가 보존된다 — 그래서 골다공증이 있어도 치환이 아니라 내고정을 하고, 불유합·골두괴사는 이 골절의 주된 문제가 아니다. 내고정을 택한 이상 결과를 좌우하는 것은 뼈가 고정물을 붙잡는 힘이며, T-점수 −2.9 의 골다공증이 고정 실패에 기여한다(심한 골다공증은 금속정 선택 같은 「어떻게 고정할지」의 요인이 된다). 관절낭 밖이라는 사실은 정복을 어렵게 하는 이유가 아니라 혈류가 보존되는 이유이고, 돌기 사이 골절은 관절면을 지나지 않는다.",
     "of": "kmle-2026-1094",
     "changed": "골절선이 관절낭 안 넙다리뼈목(가든 4형) → 관절낭 밖 큰돌기·작은돌기 사이(목·골두 온전), 계획이 관절치환에서 골수강내 금속정 내고정으로 ⇒ 골두 혈류가 보존되어, 고정 실패를 좌우하는 주된 요인이 골두 혈류 차단에서 골다공증(나사 고정력)으로",
@@ -4724,9 +4724,9 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "options": [
      "골절이 관절면을 지나 관절염이 곧 생기기 때문",
      "골두로 가는 혈류가 끊겨 불유합·골두괴사가 흔하기 때문",
+     "고령이라 마취·수술 시간을 줄여야 하기 때문",
      "골다공증으로 나사의 고정력이 약하기 때문",
-     "골절선이 관절낭 밖에 있어 정복이 어렵기 때문",
-     "고령이라 마취·수술 시간을 줄여야 하기 때문"
+     "골절선이 관절낭 밖에 있어 정복이 어렵기 때문"
     ],
     "answer": 2,
     "explanation": "나이·성별·쪽·가든 형(3형)·내원 경위가 바뀌었지만 결정 단서는 같다 — 골절선이 관절낭 안 넙다리뼈목이고 골두가 전위되어 안쪽넙다리휘돌이동맥의 지지대 분지가 끊긴다. 그래서 내고정 뒤 불유합·무혈성괴사·재수술이 흔해 고령의 전위 목 골절은 치환술로 바꾼다. 골다공증은 고정 실패에 기여하는 부수 요인일 뿐(같은 골다공증의 돌기 사이 골절은 내고정한다), 골절선은 관절낭 밖이 아니며 관절면을 지나지도 않는다.",
@@ -5673,11 +5673,11 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 골절선이 몸통으로 들어간다",
     "stem": "A 76-year-old woman is brought to the emergency department after she slipped on a wet floor at home and struck her face on a cabinet. She reports pain in the upper neck that worsens when she tries to turn her head. She takes alendronate for osteoporosis. Vital signs are within normal limits. There is tenderness over the upper posterior cervical spine, and neurologic examination of all extremities is normal. A cervical collar is placed. Sagittal and coronal CT reconstructions show a fracture line that begins below the dens and extends down into the cancellous bone of the C2 body, reaching the superior articular facets; the C1 ring is intact. Which of the following is the most likely diagnosis?",
     "options": [
+     "Congenital separate ossicle above C2 (os odontoideum)",
      "Avulsion of the tip of the dens (type I odontoid fracture)",
-     "Fracture through the base of the dens (type II odontoid fracture)",
      "Fracture extending into the C2 vertebral body (type III odontoid fracture)",
-     "Bilateral C2 pars interarticularis fracture (hangman fracture)",
-     "Congenital separate ossicle above C2 (os odontoideum)"
+     "Fracture through the base of the dens (type II odontoid fracture)",
+     "Bilateral C2 pars interarticularis fracture (hangman fracture)"
     ],
     "answer": 3,
     "explanation": "The type of odontoid fracture is set by the level of the fracture line. Here the line runs down into the cancellous C2 body and reaches the superior articular facets, so it is a type III fracture [[?anderson-1974]]. In the original item the line crossed the waist of the dens and stayed out of the body — type II. The mechanism (a low-energy fall in an older adult) is the same for both and does not separate them [[?tintinalli-9]]. CT is preferred because it detects C1 and C2 fractures better than plain films [[harrison-21: 17장 p.120]]. A hangman fracture involves the C2 pars, not the dens.",
@@ -5691,10 +5691,10 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "An 81-year-old woman is brought to the emergency department after missing the last step of a staircase and falling forward onto her face. She has neck pain at the base of the skull and refuses to move her head. She takes levothyroxine and atorvastatin. Blood pressure is 138/78 mm Hg. There is a bruise on the chin and tenderness over the upper posterior cervical spine. Strength, sensation, and reflexes are normal. A cervical collar is placed. Coronal and sagittal CT reconstructions show a fracture line crossing the narrow junction of the dens with the C2 body, with slight posterior displacement of the dens; the line does not enter the C2 vertebral body. Which of the following is the most likely diagnosis?",
     "options": [
      "Fracture through the base of the dens (type II odontoid fracture)",
+     "Congenital separate ossicle above C2 (os odontoideum)",
      "Fracture extending into the C2 vertebral body (type III odontoid fracture)",
      "Bilateral C2 pars interarticularis fracture (hangman fracture)",
-     "Burst fracture of the C1 ring (Jefferson fracture)",
-     "Congenital separate ossicle above C2 (os odontoideum)"
+     "Burst fracture of the C1 ring (Jefferson fracture)"
     ],
     "answer": 1,
     "explanation": "Whatever the patient's sex, age, or exact fall, a fracture line across the waist of the dens that does not enter the cancellous C2 body is a type II odontoid fracture [[?anderson-1974]]. It is typical of low-energy falls in older adults [[?tintinalli-9]], and patients older than 65 warrant cervical imaging after neck trauma [[harrison-21: 17장 p.127]]. A type III fracture would extend into the C2 body; os odontoideum has smooth corticated margins without an acute fracture line; a Jefferson fracture involves the C1 ring.",
@@ -6558,13 +6558,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "골간의 양파 껍질 골막 반응",
     "stem": "13세 남자아이가 2개월 전부터 왼쪽 허벅지 가운데가 아프고 부어서 왔다. 최근 2주 동안 저녁마다 미열이 나고 체중이 2 kg 줄었다. 다친 적은 없다. 왼쪽 넓적다리 가운데에 압통이 있는 단단한 종괴가 만져진다. 혈압 108/66 mmHg, 맥박 92회/분, 호흡 18회/분, 체온 37.8 ℃. 백혈구 10,800/μL, 적혈구 침강 속도 48 mm/시간, 알칼리인산분해효소 240 IU/L. 넓적다리 X선에서 대퇴골 골간 중앙에 좀먹은 듯한 골 파괴와 여러 겹으로 층을 이룬 골막 반응, 큰 연부조직 종괴가 보이고, 병변 안에 골 형성은 없다. 가장 가능성 높은 진단은?",
     "options": [
-     "유잉 육종",
-     "골육종",
      "급성 골수염",
+     "골육종",
+     "골거대세포종",
      "골연골종",
-     "골거대세포종"
+     "유잉 육종"
     ],
-    "answer": 1,
+    "answer": 5,
     "explanation": "원 문항은 골간단의 골 형성 병변 · 햇살 모양 골막 반응 · 코드만 삼각이라 골육종이었다. 여기서는 골간 중앙 · 양파 껍질처럼 층을 이룬 골막 반응 · 큰 연부조직 종괴에 골 형성이 없고 미열 · 체중 감소 · ESR 상승 같은 전신 증상이 있어 유잉 육종이다. 골수염도 열이 날 수 있지만 몇 달에 걸친 종괴와 층상 골막 반응은 종양 쪽이며, 생검으로 확인한다.",
     "of": "kmle-2026-1980",
     "changed": "15세 · 대퇴골 원위 골간단 · 골 형성 · 햇살 모양 → 13세 · 대퇴골 골간 중앙 · 층층이 겹친 양파 껍질 골막 반응 · 큰 연부조직 종괴 · 미열 · ESR 상승, 골 형성 없음 — 유잉 육종이 답이 된다",
@@ -6575,13 +6575,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "경골 근위 골간단 병변의 17세 여자",
     "stem": "17세 여자가 4개월 전부터 오른쪽 무릎 아래가 아프고 부어서 왔다. 처음에는 계단을 오를 때만 아팠으나 지금은 쉬어도 아프고 밤에 깬다. 다친 적은 없고 열은 없다. 오른쪽 경골 위쪽에 단단하고 움직이지 않는 압통성 종괴가 만져진다. 혈압 112/68 mmHg, 맥박 76회/분, 호흡 16회/분, 체온 36.7 ℃. 무릎 X선에서 경골 근위 골간단에 골 파괴와 불규칙한 골 형성이 섞여 있고, 바늘처럼 바깥으로 뻗는 골막 반응과 종괴 가장자리에서 들린 골막이 만든 삼각형 음영이 보인다. 백혈구 6,900/μL, C 반응 단백 0.2 mg/dL, 알칼리인산분해효소 540 IU/L. 가장 가능성 높은 진단은?",
     "options": [
+     "골연골종",
+     "유잉 육종",
      "골거대세포종",
      "급성 골수염",
-     "골육종",
-     "유잉 육종",
-     "골연골종"
+     "골육종"
     ],
-    "answer": 3,
+    "answer": 5,
     "explanation": "성별 · 나이 · 뼈가 달라도 10대 무릎 주위 골간단에 골 파괴와 골 형성이 섞이고 햇살 모양 골막 반응 · 코드만 삼각이 있으며, 염증 수치는 정상이고 알칼리인산분해효소가 높다 — 골육종이다. 골거대세포종은 골단의 용해성 병변이고, 유잉 육종은 골간 · 양파 껍질 골막 반응이다.",
     "of": "kmle-2026-1980",
     "changed": "15세 남자 · 대퇴골 원위 → 17세 여자 · 경골 근위, 운동 뒤 통증으로 시작 → 계단 오를 때 통증, 소견 제시 순서를 바꿈 — 10대 골간단의 골 파괴 + 골 형성 · 햇살 모양 · 코드만 삼각 · ALP 상승은 그대로라 답은 골육종",
@@ -7346,12 +7346,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "A 9-year-old boy is brought to the physician because of left wrist pain that has worsened over 2 weeks. There was no injury. He has had a temperature of 38.9°C (102°F) for 4 days and now refuses to use his hand. Examination shows warmth, swelling, and point tenderness over the dorsal aspect of the distal radius. Sensation and capillary refill in the hand are normal. Serum C-reactive protein concentration is markedly elevated. A lateral radiograph of the wrist shows an ill-defined lytic area in the distal radial metaphysis with periosteal new bone along the dorsal cortex; no fracture line crosses the physis. Which of the following is the most appropriate next step in management?",
     "options": [
      "Short arm cast immobilization for 3 to 4 weeks",
-     "Intravenous cefazolin and bone biopsy",
-     "Closed reduction and percutaneous pinning",
      "Repeat radiograph in 2 weeks",
-     "Skeletal survey for suspected physical abuse"
+     "Skeletal survey for suspected physical abuse",
+     "Intravenous cefazolin and bone biopsy",
+     "Closed reduction and percutaneous pinning"
     ],
-    "answer": 2,
+    "answer": 4,
     "explanation": "Without trauma, with fever, worsening pain, an elevated CRP, and a lytic metaphyseal area, the periosteal new bone now signals infection rather than fracture healing — acute hematogenous osteomyelitis, treated with intravenous antistaphylococcal antibiotics and bone sampling. In the original item, a clear fall, normal CRP, and a fracture line through the physis made the periosteal reaction fracture callus, treated with a cast.",
     "of": "imaging-2026-0576",
     "changed": "분명한 넘어짐·열 없음·CRP 정상·성장판 골절선 → 외상 없음·38.9 °C 발열·CRP 상승·골간단 용해성 병변과 골막 반응 ⇒ 정답이 석고 고정에서 정맥 항생제와 골생검으로",
@@ -7362,11 +7362,11 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾼 글 변형(그림 없음)",
     "stem": "13세 남자가 2주 전 축구를 하다 손을 짚고 넘어진 뒤 오른쪽 손목 통증이 계속되어 왔다. 넘어진 날 동네 의원에서 염좌라는 말을 듣고 압박 붕대를 감았다. 통증은 줄었지만 팔굽혀펴기를 하면 다시 아프다. 열은 없다. 원위 요골 배측, 손목 주름 바로 위에 국소 압통과 약간의 부종이 있고 손의 감각과 모세혈관 재충만은 정상이다. 혈청 C 반응단백은 정상이다. 손목 측면 단순 X선에서 열려 있는 원위 요골 성장판에서 배측 골간단으로 비스듬히 나가는 골절선과 배측 피질을 따라 얇고 매끈한 골막 신생골이 보이며 전위·각형성은 거의 없다. 가장 적절한 처치는?",
     "options": [
-     "손목 MRI 를 찍는다",
      "정맥 세파졸린을 투여하고 골생검을 한다",
+     "신체 학대를 의심해 골격 조사를 한다",
      "도수 정복 후 경피 핀 고정을 한다",
      "단상지 석고로 3~4주 고정한다",
-     "신체 학대를 의심해 골격 조사를 한다"
+     "손목 MRI 를 찍는다"
     ],
     "answer": 4,
     "explanation": "환자와 사고 상황이 바뀌었지만 결정 단서는 같다 — 분명한 외상 2주 뒤, 열 없음·CRP 정상, 성장판을 지나 골간단으로 나가는 골절선(Salter-Harris II)과 매끈한 골막 신생골(가골), 전위 없음. 치유 중인 비전위 골절이라 석고로 고정한다. X선이 이미 진단을 했으므로 MRI 는 치료를 바꾸지 않고, 늦은 정복은 성장판을 더 다치게 한다.",
@@ -8153,13 +8153,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 압통이 성장판 둘레",
     "stem": "13세 남자가 어제 축구를 하다 넘어지며 왼손을 뻗어 바닥을 짚은 뒤 생긴 손목 통증으로 내원하였다. 진찰에서 원위 요골 성장판 둘레에 국소 압통과 경한 부종이 있으나 해부학적 코담배갑에는 압통이 없고, 엄지를 축 방향으로 밀어도 통증이 없다. 변형은 없고 손가락 감각과 모세혈관 재충만 시간은 정상이다. 손목 전후면·측면 X선에서 골절선·전위는 보이지 않고 성장판 폭도 정상이다. 다음 처치로 가장 적절한 것은?",
     "options": [
-     "엄지를 포함한 부목으로 고정하고 10~14일 뒤 주상골을 재촬영한다",
-     "단상지 고정을 하고 1~2주 뒤 다시 평가한다",
-     "관혈적 정복과 내고정을 한다",
      "진통제만 주고 바로 운동에 복귀시킨다",
+     "관혈적 정복과 내고정을 한다",
+     "단상지 고정을 하고 1~2주 뒤 다시 평가한다",
+     "엄지를 포함한 부목으로 고정하고 10~14일 뒤 주상골을 재촬영한다",
      "장상지 석고로 6주 고정한다"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "압통이 코담배갑이 아니라 원위 요골 성장판 둘레에 있고 엄지 압박통도 없다. X선이 정상이어도 성장판 위 국소 압통은 전위 없는 Salter-Harris I 형을 배제하지 못하므로 단상지로 고정하고 1~2주 뒤 다시 본다. 엄지 포함 부목·주상골 재촬영은 코담배갑 압통이 있을 때, 수술은 전위된 골절이 확인됐을 때의 선택이고, 장상지 6주는 과하다. 원래 문항은 압통이 코담배갑에 있어 주상골을 다시 봐야 했다 — 「어디를 누를 때 아픈가」가 답을 가른다.",
     "of": "imaging-2026-0263",
     "changed": "압통 자리를 「코담배갑 압통·엄지 축 방향 압박통」에서 「원위 요골 성장판 둘레 압통·부종, 코담배갑 압통과 엄지 압박통 없음」으로 바꿈 → 주상골이 아니라 Salter-Harris I 형 의심이 되어 답이 「엄지 포함 부목 후 재촬영」에서 「단상지 고정 후 재평가」로 바뀜",
@@ -8170,13 +8170,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 성인, 빙판 낙상",
     "stem": "24세 여자가 2일 전 빙판에서 미끄러지며 왼손을 짚은 뒤 손목 통증이 가라앉지 않아 내원하였다. 손목 전후면·측면과 주상골 사진에서 골절선·전위·연부조직 종창은 보이지 않았다. 진찰에서 엄지를 축 방향으로 밀면 통증이 심해지고, 해부학적 코담배갑에 뚜렷한 압통이 있다. 손가락 감각과 혈류는 정상이고 변형은 없다. 다음 처치로 가장 적절한 것은?",
     "options": [
-     "탄력붕대를 감고 증상이 남을 때만 다시 오게 한다",
-     "관혈적 정복과 내고정을 한다",
      "엄지를 포함한 부목으로 고정하고 10~14일 뒤 재촬영한다",
+     "탄력붕대를 감고 증상이 남을 때만 다시 오게 한다",
      "진통제를 주고 바로 일상 활동을 하게 한다",
-     "단상지 석고를 6주 한다"
+     "단상지 석고를 6주 한다",
+     "관혈적 정복과 내고정을 한다"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "나이·기전·제시 순서가 달라도 결정 단서는 같다 — 손을 짚고 넘어진 뒤 코담배갑 압통과 엄지 축 방향 압박통이 있으면 정상 X선은 주상골 골절을 배제하지 못한다. 엄지까지 고정해 주상골의 움직임을 막고 10~14일 뒤 재촬영하거나 MRI 로 확인한다 [[?campbell-14: Fractures and dislocations of the wrist — scaphoid]]. 탄력붕대·진통제는 압통·압박통이 없는 염좌, 수술은 전위가 확인된 골절의 선택이고, 엄지를 빼고 6주를 고정하는 것은 확인 없이 기간만 정한 처치다.",
     "of": "imaging-2026-0263",
     "changed": "나이·성별(24세 여자)·기전(빙판에서 미끄러짐)·손(왼쪽)·제시 순서를 바꾸고 「손 짚고 넘어짐·코담배갑 압통·엄지 축 방향 압박통·X선 정상」은 그대로 → 답은 여전히 엄지 포함 부목 고정 후 재촬영",
@@ -8187,13 +8187,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — MRI 금기가 없는 환자",
     "stem": "46세 남자가 어제 등산 중 미끄러지며 손목을 뒤로 젖힌 채 오른손을 짚고 넘어진 뒤 손목이 아파 왔다. 기저 질환은 없고 몸에 이식한 기기나 금속, 수술 받은 적이 없다. 엄지를 폈을 때 손목 등쪽 엄지 뿌리에 생기는 오목한 곳을 누르면 아프고, 엄지를 손목 쪽으로 밀어 넣어도 아프다. 손목 부기는 가볍고 변형은 없으며 손 감각과 모세혈관 재충전은 정상이다. 손목 정면·측면·주상골 사위 X선에서 골절선은 보이지 않는다. 다음 주 일정을 정해야 해서 골절 여부를 빨리 알고 싶어 한다. 엄지를 포함한 부목을 대었다. 골절 여부를 확인하기 위해 다음으로 시행할 검사로 가장 적절한 것은?",
     "options": [
-     "손목 MRI",
+     "2주 뒤 X선 재촬영",
+     "손목 초음파",
      "손목 CT",
      "3상 뼈스캔",
-     "2주 뒤 X선 재촬영",
-     "손목 초음파"
+     "손목 MRI"
     ],
-    "answer": 1,
+    "answer": 5,
     "explanation": "코담배갑 압통과 엄지 축 압박통이 있는데 첫 X선이 정상이면 숨은 주상골 골절을 배제하지 못한다. MRI 금기가 없고 빨리 결론을 내야 하므로 숨은 골절에 가장 민감하고 첫날에도 골수 부종으로 골절을 보여 주는 MRI 가 먼저다 [[?acr-hand-wrist-2018]]. 원래 문항은 MRI 불가 심박조율기가 있어 그다음 대안인 CT 가 답이었다 — 금기의 유무가 답을 바꾼다. 초음파는 확인 검사로 확립되지 않았고, 재촬영은 결론까지 2주가 걸린다.",
     "of": "kmle-2026-1729",
     "changed": "병력에서 「MRI 를 찍을 수 없는 심박조율기」를 빼고 이식 기기·금속이 없다고 바꿈 → MRI 금기가 사라져 혼동 대안이던 손목 MRI 가 정답이 됨",
@@ -8204,13 +8204,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 인공와우가 있는 58세 여자",
     "stem": "58세 여자가 오늘 아침 계단에서 미끄러지며 왼손을 짚고 넘어진 뒤 손목이 아파 왔다. 손목 정면·측면·주상골 사위 X선에서 골절선과 전위는 보이지 않는다. 진찰에서 해부학적 코담배갑에 압통이 있고 엄지를 축 방향으로 밀면 통증이 심해진다. 변형은 없고 손 감각과 혈류는 정상이다. 5년 전 양쪽 인공와우 이식을 받았고 이비인후과에서 MRI 를 찍을 수 없는 기종이라고 들었다. 피아노 강사로 이번 주 안에 수업을 계속할 수 있을지 알고 싶어 한다. 엄지를 포함한 부목을 대었다. 골절 여부를 확인하기 위해 다음으로 시행할 검사로 가장 적절한 것은?",
     "options": [
+     "3상 뼈스캔",
+     "손목 초음파",
      "손목 MRI",
      "2주 뒤 X선 재촬영",
-     "손목 초음파",
-     "손목 CT",
-     "3상 뼈스캔"
+     "손목 CT"
     ],
-    "answer": 4,
+    "answer": 5,
     "explanation": "나이·기전·기기 종류가 달라도 결정 단서는 같다 — 손을 짚고 넘어진 뒤 코담배갑 압통과 엄지 축 압박통이 있어 정상 X선으로 주상골 골절을 배제하지 못하고, MRI 를 찍을 수 없으며 빨리 결론을 내야 한다. 그다음 대안인 손목 CT 로 골절선을 확인한다 [[?acr-hand-wrist-2018]]. 초음파는 검사자 의존적이라 확인 검사로 확립되지 않았고, 뼈스캔은 특이도가 낮으며, 재촬영은 2주가 걸린다.",
     "of": "kmle-2026-1729",
     "changed": "나이·성별(58세 여자)·기전(계단에서 넘어짐)·쪽(왼손)·MRI 금기 사유(인공와우 이식, MRI 불가 기종)·제시 순서를 바꾸고 손 짚고 넘어짐·코담배갑 압통·엄지 축 압박통·정상 X선·MRI 금기·빨리 결론을 내야 함은 그대로 → 답은 여전히 손목 CT",
@@ -9344,13 +9344,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 마른 6세 남아의 절뚝거림",
     "stem": "6세 남자가 6주 전부터 오른쪽 허벅지와 무릎이 가끔 아프고 절뚝거린다며 왔다. 다친 기억은 없고 열·발진·체중 감소는 없다. 키와 체중은 모두 또래의 10 백분위이다. 오른쪽 무릎에는 부기·압통이 없고 운동 범위는 정상이다. 오른쪽 엉덩관절의 벌림과 안쪽 돌림이 제한되고 끝에서 아프다. 백혈구 7,200/μL, C반응단백 1.8 mg/L, 적혈구침강속도 8 mm/h이다. 골반 앞뒤 X선에서 오른쪽 넙다리뼈머리가 왼쪽보다 작고 납작하며 음영이 짙고, 뼈끝판의 폭과 뼈끝·목의 정렬은 양쪽이 같다. 가장 가능성이 높은 진단은?",
     "options": [
-     "레그-칼베-페르테스병",
      "일과성 활막염",
      "오스굿-슐라터병",
      "화농성 엉덩관절염",
+     "레그-칼베-페르테스병",
      "대퇴골두골단분리증"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "염증 없이 수주 이어지는 절뚝거림과 안쪽 돌림 제한은 원래 문항과 같지만, 4–8세 마른 아이이고 X선에서 넙다리뼈머리 자체가 작고 납작하며 음영이 짙다 — 넙다리뼈머리의 혈류가 끊긴 페르테스병이다. 뼈끝판 폭과 정렬이 정상이라 뼈끝이 미끄러진 대퇴골두골단분리증이 아니다. 원래 문항은 11세 비만아에서 머리 모양은 정상이고 뼈끝판이 넓고 흐렸다 — 병변의 자리(머리 vs 성장판)가 답을 가른다.",
     "of": "kmle-2026-1730",
     "changed": "나이를 11세에서 6세로, 체형을 비만에서 마르고 작은 아이로, 골반 X선을 「뼈끝판이 넓고 흐림·머리 모양 정상」에서 「넙다리뼈머리가 작고 납작하며 음영 증가·뼈끝판 정렬 정상」으로 바꿈 → 혼동 대안이던 레그-칼베-페르테스병이 정답이 됨",
@@ -9362,12 +9362,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "13세 남자가 학교 체력검사에서 달리기를 하다 절뚝거려 담임교사의 권유로 왔다. 한 달쯤 전부터 왼쪽 무릎 안쪽이 뻐근했다고 한다. 넘어지거나 부딪친 적은 없다. 키 158 cm, 체중 74 kg이다. 체온 36.6 ℃, 백혈구 6,900/μL, C반응단백 1.2 mg/L이다. 왼쪽 무릎은 붓지 않았고 압통이 없으며 무릎 X선은 정상이다. 누운 자세에서 왼쪽 엉덩관절을 굽히면 넓적다리가 바깥으로 돌아가고 안쪽 돌림이 거의 되지 않는다. 골반 앞뒤 X선에서 왼쪽 넙다리뼈머리 뼈끝판이 오른쪽보다 넓고 흐리며, 넙다리뼈머리의 크기·모양과 음영은 양쪽이 같다. 가장 가능성이 높은 진단은?",
     "options": [
      "레그-칼베-페르테스병",
-     "일과성 활막염",
-     "오스굿-슐라터병",
      "화농성 엉덩관절염",
-     "대퇴골두골단분리증"
+     "대퇴골두골단분리증",
+     "일과성 활막염",
+     "오스굿-슐라터병"
     ],
-    "answer": 5,
+    "answer": 3,
     "explanation": "성별·쪽·아픈 자리·내원 경위가 달라도 결정 단서는 같다 — 사춘기 비만아, 외상 없음, 무릎 진찰·X선 정상(엉덩관절 연관통), 굽힐 때 저절로 바깥돌림과 안쪽 돌림 제한, 염증 수치 정상, 머리 모양은 정상이고 뼈끝판이 넓고 흐림 [[?peck-2017]]. 대퇴골두골단분리증이고, 측면 사진으로 미끄러짐을 확인하며 즉시 체중 부하를 멈춘다.",
     "of": "kmle-2026-1730",
     "changed": "성별(남자)·나이(13세)·쪽(왼쪽)·아픈 자리(무릎 안쪽)·내원 경위(학교 체력검사 뒤 담임 권유)·제시 순서를 바꾸고 비만·외상 없음·무릎 진찰 정상·굽힐 때 저절로 바깥돌림·안쪽 돌림 제한·염증 수치 정상·뼈끝판 넓고 흐림은 그대로 → 답은 여전히 대퇴골두골단분리증",
@@ -10350,12 +10350,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "5세 남아가 한 달 전부터 가끔 오른쪽 무릎이 아프다며 절뚝거린다. 다친 적은 없고 열도 없다. 키는 또래보다 작고 마른 편이다. 오른쪽 엉덩관절의 벌림과 안쪽 돌림이 약간 제한되고 끝에서 통증이 있다. 적혈구침강속도·C-반응단백·백혈구는 정상이다. 골반 전후·개구리다리 측면 X선에서 오른쪽 대퇴골두의 음영이 증가하고 약간 편평하며, 골단과 대퇴골 목의 정렬과 성장판 위치는 정상이다. 가장 적절한 치료는?",
     "options": [
      "제자리 나사 고정술",
-     "도수 정복 후 석고 고정",
      "활동 조절·운동범위 유지하며 경과관찰",
+     "도수 정복 후 석고 고정",
      "피부 견인 치료",
      "관절경 활막절제술"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "4–8세 마르고 작은 남아, 염증 지표 정상, 골두 음영 증가·편평화에 골단 정렬이 정상이면 레그-칼베-페르테스병(골두 무혈성괴사)이다. 어린 나이의 초기 병변은 통증 조절과 운동범위 유지를 하며 관찰하는 것이 흔한 선택이고, 나이가 많거나 골두 변형이 심하면 수술(절골술)을 고려한다. 원래 문항은 사춘기 비만아에서 골단이 뒤아래로 미끄러진 SCFE 여서 제자리 고정이 답이었다 — 미끄러짐이 없으니 고정할 대상이 없다.",
     "of": "kmle-2026-0961",
     "changed": "나이를 12세에서 5세로, 체형을 비만에서 마른 체형으로, X선을 「골단이 뒤아래로 미끄러짐」에서 「골두 음영 증가·편평화, 성장판은 정상 위치」로 바꿈 → 레그-칼베-페르테스병 초기이므로 답이 「제자리 나사 고정」에서 「활동 조절·운동범위 유지하며 경과관찰」로 바뀜",
@@ -10366,13 +10366,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 사타구니 통증의 여아",
     "stem": "11세 여아가 2주 전부터 오른쪽 사타구니가 뻐근하고, 체육 시간 뒤 더 아파 다리를 끈다며 왔다. 넘어진 적은 없다. 체질량지수는 연령 97 백분위이다. 걸어서 진료실에 들어왔다. 오른쪽 엉덩관절을 굽히면 허벅지가 바깥으로 돌아가며 안쪽 돌림이 거의 되지 않는다. 체온 36.7 ℃, 적혈구침강속도·C-반응단백·갑상선자극호르몬은 정상이다. 골반 전후 X선에서 대퇴골 목 바깥 가장자리 연장선이 오른쪽 골두를 지나지 않고, 개구리다리 측면상에서 골단이 목에 대해 뒤로 밀려 있다. 가장 적절한 치료는?",
     "options": [
-     "제자리 나사 고정술",
-     "전신마취 하 도수 정복",
-     "목발 보행하며 6주 뒤 재촬영",
      "비스테로이드소염제 후 경과관찰",
-     "피부 견인 치료"
+     "목발 보행하며 6주 뒤 재촬영",
+     "제자리 나사 고정술",
+     "피부 견인 치료",
+     "전신마취 하 도수 정복"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "사춘기 비만아, 외상 없는 통증, 굽힘 시 강제 바깥돌림, 클라인 선 이상과 골단 후방 미끄러짐은 대퇴골두골단분리증이고, 걸을 수 있으니 안정형이다 [[?loder-1993]]. 성별·아픈 자리·경위가 달라도 결정 단서가 같으므로 즉시 체중부하를 막고 정복 없이 제자리 나사 고정한다 [[?peck-2010]]. 정복은 무혈성괴사를 부르고, 목발·소염제로 기다리면 미끄러짐이 진행한다.",
     "of": "kmle-2026-0961",
     "changed": "성별(여아)·나이(11세)·아픈 자리(오른쪽 사타구니)·내원 경위(체육 시간 뒤 악화)·제시 순서를 바꾸고 비만·외상 없음·굽힘 시 바깥돌림·걸을 수 있음·골단 뒤아래 미끄러짐은 그대로 → 답은 여전히 제자리 나사 고정",
@@ -10383,13 +10383,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 감기 뒤 절뚝이는 6세",
     "stem": "6세 남아가 이틀 전부터 왼쪽 무릎 앞쪽이 아프다며 절뚝거려 왔다. 열흘 전 콧물·기침 감기를 앓았다. 다친 적은 없다. 키와 체중은 또래 평균이다. 걸을 수 있고 열은 없다(체온 37.1 ℃). 무릎은 붓지 않았고 압통이 없다. 왼쪽 엉덩관절은 안쪽돌림 끝에서 약간 아프다. 백혈구 7,800/μL, CRP 0.3 mg/dL, 적혈구침강속도 12 mm/h 이다. 골반 앞뒤·개구리자세 측면 X선은 양쪽 모두 정상이고, 초음파에서 왼쪽 엉덩관절에 소량의 삼출이 있다. 가장 적절한 치료는?",
     "options": [
-     "엉덩관절 수상 석고 고정",
-     "도수 정복 후 핀 고정",
-     "안정·소염진통제 후 경과 관찰",
      "정복 없이 제자리 나사 고정",
-     "응급 관절 절개 배농"
+     "안정·소염진통제 후 경과 관찰",
+     "응급 관절 절개 배농",
+     "엉덩관절 수상 석고 고정",
+     "도수 정복 후 핀 고정"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "3–10세 아이의 감기 뒤 급성 절뚝임, 열 없음, 염증 지표 정상, X선 정상과 초음파의 소량 삼출은 일과성 활막염이다 — 수일 안에 저절로 좋아지므로 안정과 소염진통제로 지켜본다. 무릎 연관통은 원래 문항과 같지만 X선에 미끄러짐이 없어 고정할 대상이 없다. 열·체중부하 불가·염증 지표 상승이 있으면 화농성 관절염을 의심해 응급 배농을 한다.",
     "of": "kmle-2026-1186",
     "changed": "나이를 13세에서 6세로, 체형을 비만에서 보통으로, 병력에 「열흘 전 감기」를 더하고, X선을 「뼈끝 뒤아래 미끄러짐」에서 「양쪽 정상」으로, 초음파에 「왼쪽 엉덩관절 소량 삼출」을 넣음 → 미끄러짐이 없는 어린 아이의 일과성 활막염이므로 답이 제자리 나사 고정에서 안정·소염제 후 경과 관찰로 바뀜",
@@ -10400,13 +10400,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 축구 뒤 허벅지 통증",
     "stem": "12세 남자가 한 달 전부터 오른쪽 허벅지 앞쪽이 뻐근했는데 지난 주말 축구 경기 뒤 더 아파 절뚝이며 왔다. 넘어지거나 부딪친 적은 없다. 체질량지수는 연령 98 백분위이다. 목발 없이 걸어서 들어왔다. 체온 36.5 ℃, CRP 0.1 mg/dL 이다. 오른쪽 엉덩관절을 굽히면 넓적다리가 저절로 바깥쪽으로 돌아가고 안쪽돌림이 거의 되지 않는다. 무릎 진찰은 정상이다. 개구리자세 측면 X선에서 오른쪽 넙다리뼈머리 뼈끝이 목에 대해 뒤아래쪽으로 밀려 있다. 가장 적절한 치료는?",
     "options": [
-     "엉덩관절 수상 석고 고정",
-     "도수 정복 후 핀 고정",
      "목발 보행과 경과 관찰",
      "정복 없이 제자리 나사 고정",
+     "도수 정복 후 핀 고정",
+     "엉덩관절 수상 석고 고정",
      "넙다리뼈 전자간 절골술"
     ],
-    "answer": 4,
+    "answer": 2,
     "explanation": "축구 뒤 악화라는 경위, 오른쪽·허벅지라는 겉모습이 달라도 결정 단서(사춘기 비만, 외상 없음, 굽힐 때 강제 바깥돌림, 뼈끝 뒤아래 미끄러짐, 걸을 수 있는 안정형)는 같다 [[?loder-1993]]. 즉시 체중부하를 막고 정복 없이 제자리 나사로 고정한다 [[?peck-2010]]. 석고는 성장판을 고정하지 못하고, 정복은 무혈성괴사를, 관찰은 미끄러짐 진행을 부른다.",
     "of": "kmle-2026-1186",
     "changed": "쪽(오른쪽)·아픈 자리(허벅지 앞쪽)·내원 경위(축구 경기 뒤 악화)·키·체중 제시 방식(체질량지수 백분위)·검사 제시 순서를 바꾸고 사춘기 비만·외상 없음·굽힐 때 강제 바깥돌림·목발 없이 걸을 수 있음·뼈끝 뒤아래 미끄러짐은 그대로 → 답은 여전히 정복 없이 제자리 나사 고정",
@@ -11211,13 +11211,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 삼각근 감각·수축이 사라진 탈구 뒤",
     "stem": "62세 남자가 왼쪽 팔을 옆으로 들어 올리지 못한다며 왔다. 3주 전 계단에서 넘어지며 왼쪽 어깨가 앞쪽으로 빠져 응급실에서 정복하였고 1주 동안 팔걸이를 했다. 통증은 거의 없어졌다. 검사자가 팔을 들어 주면 어깨는 모든 방향으로 끝까지 움직인다. 스스로는 팔을 옆으로 거의 들지 못한다. 팔을 몸통에 붙인 채 바깥으로 돌리는 힘은 양쪽이 같다. 어깨 바깥쪽 삼각근 위 피부의 감각이 왼쪽에서 떨어져 있고, 팔을 들려고 해도 삼각근의 수축이 만져지지 않는다. 손과 아래팔의 감각·근력은 정상이다. 왼쪽 어깨 X선에서 위팔뼈머리는 정상 정렬이고 골절은 없다. 가장 가능성이 높은 원인은?",
     "options": [
-     "회전근개 파열",
      "겨드랑신경 손상",
+     "어깨 재탈구",
      "유착관절낭염",
-     "큰결절 골절",
-     "어깨 재탈구"
+     "회전근개 파열",
+     "큰결절 골절"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "탈구 정복 뒤 X선 정상·수동 운동 정상은 원래 문항과 같지만, 삼각근 위 피부 감각이 떨어지고 삼각근 수축이 만져지지 않는다 — 겨드랑신경 손상이다. 바깥돌림 힘이 보존되어 가시아래근(어깨위신경)은 기능하고, 회전근개 파열을 시사하는 소견이 없다. 원래 문항은 감각·수축이 보존되고 바깥돌림이 약해 회전근개 파열이었다. 다만 둘은 함께 생길 수 있어, 신경이 회복되는데도 거상이 안 되면 힘줄을 다시 본다 [[?neviaser-1988]].",
     "of": "kmle-2026-1759",
     "changed": "삼각근 위 감각 「양쪽 같음」→「왼쪽 저하」, 삼각근 수축 「만져짐」→「만져지지 않음」, 바깥돌림 「뚜렷한 약화」→「양쪽 같음」, 팔 떨어짐 징후 삭제 → 혼동 대안이던 겨드랑신경 손상이 정답이 됨",
@@ -11229,12 +11229,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "58세 여자가 오른쪽 팔로 빨래를 널 수 없다며 왔다. 3주 전 빙판에서 미끄러지며 오른팔을 짚었고 어깨가 앞쪽으로 빠져 응급실에서 정복하였다. 오른쪽 어깨 X선(앞뒤·겨드랑 방향)에서 위팔뼈머리는 관절오목 안에 정상 정렬되어 있고 골절은 없다. 어깨 바깥쪽 삼각근 위 피부의 감각은 양쪽이 같고, 팔을 들려고 하면 삼각근이 수축하는 것이 만져진다. 검사자가 팔을 90도로 들어 주었다가 놓으면 천천히 내리지 못하고 떨어진다. 팔을 몸통에 붙인 채 바깥으로 돌리는 힘이 오른쪽에서 약하다. 검사자가 움직여 주면 어깨는 모든 방향으로 끝까지 움직인다. 손의 감각과 근력은 정상이다. 가장 가능성이 높은 원인은?",
     "options": [
      "유착관절낭염",
-     "큰결절 골절",
-     "회전근개 파열",
+     "어깨 재탈구",
      "겨드랑신경 손상",
-     "어깨 재탈구"
+     "회전근개 파열",
+     "큰결절 골절"
     ],
-    "answer": 3,
+    "answer": 4,
     "explanation": "성별·쪽·다친 경위가 달라도 결정 단서는 같다 — 40세 이상의 앞쪽 탈구 뒤, X선 정상(골절·재탈구 아님), 수동 운동 정상(유착관절낭염 아님), 삼각근 감각·수축 보존(겨드랑신경 손상 아님), 팔 떨어짐 징후와 바깥돌림 약화. 회전근개 파열이며 초음파나 MRI 로 확인한다 [[?rockwood-9]].",
     "of": "kmle-2026-1759",
     "changed": "성별(여자)·나이(58세)·쪽(오른쪽)·다친 경위(빙판에서 넘어짐)·기간(3주)·제시 순서를 바꾸고 X선 정상, 수동 운동 정상, 팔 떨어짐 징후, 바깥돌림 약화, 삼각근 감각·수축 보존은 그대로 → 답은 여전히 회전근개 파열",
@@ -12235,13 +12235,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 양쪽 피질 단절과 각형성",
     "stem": "8세 여아가 1시간 전 트램펄린에서 떨어지며 오른손을 짚은 뒤 손목 통증으로 응급실에 왔다. 오른쪽 손목 등쪽이 부어 있고 계단 모양의 변형이 만져진다. 손가락의 감각·움직임과 요골동맥 맥박, 모세혈관 재충만은 정상이다. 손목 X선에서 원위 요골 골간단의 등쪽·손바닥쪽 피질이 모두 끊기고 원위 골편이 배측으로 뚜렷하게 각형성되어 있으며, 골절선은 성장판에 닿지 않는다. 가장 적절한 치료는?",
     "options": [
-     "제거 가능한 손목 부목으로 3주 고정",
      "탄력 붕대 후 증상에 따라 활동",
-     "도수 정복 후 장상지 석고 고정",
      "손목 MRI 후 치료 결정",
+     "제거 가능한 손목 부목으로 3주 고정",
+     "도수 정복 후 장상지 석고 고정",
      "추가 처치 없이 1주 뒤 재촬영"
     ],
-    "answer": 3,
+    "answer": 4,
     "explanation": "양쪽 피질이 끊기고 골편이 배측으로 각형성된 완전 골간단 골절이며 변형이 만져진다. 정복할 변형이 있으므로 도수 정복 후 석고로 그 위치를 유지한다 [[?rockwood-9: Fractures of the distal radius and ulna]]. 부목·탄력 붕대는 피질이 맞물린 안정 융기 골절의 처치이고, X선이 이미 진단을 주었으니 MRI 는 치료를 바꾸지 않는다. 원래 문항은 반대쪽 피질이 이어진 융기 골절이라 정복할 것이 없었다 — 「피질이 어디까지 끊겼나·각형성이 있나」가 답을 가른다.",
     "of": "imaging-2026-0056",
     "changed": "X선 소견을 「한쪽 피질 융기, 반대쪽 피질 연속, 전위 없음」에서 「요골 골간단 양쪽 피질이 끊기고 원위 골편이 배측으로 뚜렷이 각형성, 손목 등쪽 변형 촉지」로 바꿈 → 안정 융기 골절이 아니라 전위된 완전 골간단 골절이므로 답이 「제거 가능 부목」에서 「도수 정복 후 장상지 석고」로 바뀜",
@@ -12252,13 +12252,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 측면 사진의 배측 융기",
     "stem": "10세 남아가 어제 자전거를 타다 넘어지며 오른손을 짚었고 밤새 손목이 아팠다며 외래에 왔다. 오른쪽 원위 요골 위에 압통과 경한 부종이 있으나 변형은 없고, 손가락의 감각·운동은 정상이다. 손목 측면 X선에서 원위 요골 골간단의 등쪽 피질이 작게 불룩 솟아 있고 손바닥쪽 피질은 이어져 있다. 전위·각형성은 없고 성장판과 골단은 정상이다. 치료로 가장 적절한 것은?",
     "options": [
-     "도수 정복 후 장상지 석고 고정",
      "제거 가능한 손목 부목으로 약 3주 고정",
+     "도수 정복 후 장상지 석고 고정",
      "단상지 석고로 6주 고정 후 추적 X선",
-     "경피 핀 고정",
-     "손목 MRI 로 성장판 평가"
+     "손목 MRI 로 성장판 평가",
+     "경피 핀 고정"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "측면 사진의 배측 피질 융기와 이어진 손바닥쪽 피질, 전위·각형성·성장판 침범 없음은 융기 골절이다. 나이·기전·사진 방향이 달라도 결정 단서는 같다 — 피질이 압축돼 맞물린 안정 골절이라 정복할 것이 없고, 제거 가능한 부목으로 약 3주 고정한다 [[?nelson-21: Common fractures]]. 정복·핀은 전위된 골절, 6주 석고는 정복 위치를 유지해야 하는 골절, MRI 는 X선이 정상인데 성장판 손상이 의심될 때의 선택이다.",
     "of": "imaging-2026-0056",
     "changed": "나이·성별(10세 남아)·기전(자전거에서 넘어짐)·손(오른쪽)·사진 방향(측면에서 배측 피질 융기)과 제시 순서를 바꾸고 「한쪽 피질 융기·반대쪽 피질 연속·전위·각형성·성장판 침범 없음·신경혈관 정상」은 그대로 → 답은 여전히 제거 가능 부목 약 3주",
@@ -13230,13 +13230,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀐다 — 손목 척골관",
     "stem": "42세 남자가 두 달 전부터 오른쪽 넷째·다섯째 손가락이 저리고 젓가락질이 서툴러졌다고 왔다. 주말마다 100 km 넘게 자전거를 타며 손바닥 자쪽으로 핸들을 짚는다. 목 통증은 없다. 진찰에서 새끼손가락과 넷째손가락 자쪽 절반의 손바닥 쪽 감각이 떨어져 있으나 손등 자쪽과 아래팔 안쪽 감각은 정상이다. 첫째 등쪽뼈사이근이 약하고 엄지두덩 근력은 정상이다. 손목 자쪽 콩알뼈 옆을 두드리면 넷째·다섯째 손가락이 찌릿하고, 팔꿈치 안쪽 고랑을 두드리면 증상이 없다. 가장 가능성 높은 것은?",
     "options": [
-     "손목굴증후군",
-     "팔꿈치굴증후군",
      "손목 척골관 증후군",
+     "팔꿈치굴증후군",
      "제8경추 신경근병증",
-     "신경성 흉곽출구증후군"
+     "신경성 흉곽출구증후군",
+     "손목굴증후군"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "척골 영역 저림과 뼈사이근 약화는 같지만 손등 자쪽 감각이 정상이다 — 손목 위에서 갈라지는 등쪽 피부가지가 살아 있으니 병변은 손목이다. 콩알뼈 옆 Tinel 과 손바닥 자쪽을 누르는 자전거가 손목 척골관을 가리킨다. 아래팔 안쪽 감각 정상·목 통증 없음은 C8 뿌리 병변 가능성을 낮춘다.",
     "of": "kmle-2026-1694",
     "changed": "손등 자쪽 감각 저하·팔꿈치 Tinel → 손등 자쪽 감각 정상·콩알뼈 옆 Tinel 양성·장거리 자전거 → 정답이 팔꿈치굴증후군에서 손목 척골관 증후군으로",
@@ -13247,13 +13247,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습을 바꿔도 답은 같다 — 다른 환자·다른 습관",
     "stem": "61세 여자가 넉 달 전부터 왼쪽 새끼손가락이 저리고 최근 단추 채우기가 힘들다고 왔다. 매일 휴대전화를 왼쪽 귀에 오래 대고 통화하고, 잘 때 팔꿈치를 깊이 굽힌다. 목을 움직여도 증상이 변하지 않는다. 진찰에서 새끼손가락 전체, 넷째손가락 자쪽 절반과 손등 자쪽 피부 감각이 떨어져 있다. 아래팔 안쪽 피부 감각과 엄지·검지 감각은 정상이다. 손가락 벌리기 힘이 약하다. 신경전도검사에서 팔꿈치를 가로지르는 척골 운동신경 전도 속도가 느리다. 가장 가능성 높은 것은?",
     "options": [
-     "손목굴증후군",
      "팔꿈치굴증후군",
+     "신경성 흉곽출구증후군",
      "손목 척골관 증후군",
      "제8경추 신경근병증",
-     "신경성 흉곽출구증후군"
+     "손목굴증후군"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "나이·직업·습관은 달라졌지만 결정적 단서는 같다 — 손등 자쪽 감각 저하(손목보다 위), 아래팔 안쪽 감각 정상(뿌리·신경얼기 아님), 팔꿈치를 가로지르는 전도 속도 저하. 팔꿈치굴증후군이다.",
     "of": "kmle-2026-1694",
     "changed": "38세 콜센터 남자 → 61세 여자, 휴대전화를 귀에 오래 대고 팔꿈치를 굽혀 자는 습관, 신경전도검사 추가; 손등 자쪽 저하·아래팔 안쪽 정상은 그대로 → 정답 팔꿈치굴증후군 유지",
@@ -14101,12 +14101,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "27세 남자가 2년 전부터 허리와 엉덩이가 아파 왔다. 새벽에 아파서 깨고 아침에 1시간 넘게 허리가 뻣뻣하며 움직이면 나아진다. 진찰에서 허리 앞굽힘이 제한되고 양쪽 엉치엉덩관절을 누르면 아프다. 다리 근력과 감각은 정상이다. CRP 2.1 mg/dL, HLA-B27 양성이다. 골반 X선에서 양쪽 엉치엉덩관절 가장자리에 경화와 미란이 있다. 지금까지 약을 먹은 적은 없다. 가장 적절한 처치는?",
     "options": [
      "엉치엉덩관절 MRI 촬영 후 치료 결정",
+     "요추 유합술",
      "최대 용량 진통소염제 지속 투여와 운동 치료",
-     "경구 글루코코르티코이드 장기 투여",
      "메토트렉세이트 단독 투여",
-     "요추 유합술"
+     "경구 글루코코르티코이드 장기 투여"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "원래 문항과 달리 X선에서 확실한 엉치엉덩관절염(경화·미란)이 보여 방사선 진행형 축성 척추관절염(강직척추염)으로 진단이 끝난다 — MRI 는 X선이 정상일 때 염증을 찾는 검사라 여기서는 필요 없다. 첫 치료는 운동·물리치료와 최대 용량 진통소염제이고, 4주 뒤에도 활동성이면 TNF 억제제나 IL-17 억제제로 올린다. 메토트렉세이트 같은 전통 항류마티스제는 축성 병변에 효과가 없다.",
     "of": "kmle-2026-1658",
     "changed": "골반 X선 정상 → 양쪽 엉치엉덩관절의 경화·미란(확실한 엉치엉덩관절염), 물음을 다음 처치로 ⇒ 진단이 X선으로 끝나 MRI가 필요 없고, 정답이 엉치엉덩관절 MRI에서 최대 용량 진통소염제로",
@@ -14117,13 +14117,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾼 변형 — 여자, 다른 척추관절염 소견",
     "stem": "31세 여자가 8개월째 엉덩이 깊은 곳과 허리가 아파 왔다. 밤 2시쯤 아파서 깨고 아침 강직이 40분 가며, 오래 앉아 있으면 심해지고 걸으면 나아진다. 3년 전 궤양성 대장염을 진단받았고 왼쪽 발뒤꿈치 아킬레스힘줄 부착부가 붓고 아팠던 적이 있다. 진찰에서 양쪽 엉치엉덩관절 부위에 압통이 있고 신경학적 이상은 없다. HLA-B27 은 양성이고 CRP 는 정상이다. 골반 X선에서 엉치엉덩관절은 정상이다. 다음으로 가장 적절한 검사는?",
     "options": [
-     "1년 뒤 골반 X선 재촬영",
-     "엉치엉덩관절 MRI",
      "요추 CT",
      "전신 뼈스캔",
+     "1년 뒤 골반 X선 재촬영",
+     "엉치엉덩관절 MRI",
      "류마티스인자 검사"
     ],
-    "answer": 2,
+    "answer": 4,
     "explanation": "나이·성별·동반 소견이 바뀌었지만 결정 단서는 같다 — 45세 전 시작한 염증성 허리통증(야간 통증·아침 강직·움직이면 호전)에 척추관절염 소견(염증성 장질환·부착부염·HLA-B27)이 있고 X선은 정상이다. 초기 염증은 MRI 에만 보이므로 엉치엉덩관절 MRI 를 찍는다. CRP 정상은 활동성 환자의 60–70 % 에서 볼 수 있어 배제 근거가 아니고, 여자라는 점은 진단을 늦추는 흔한 이유일 뿐이다.",
     "of": "kmle-2026-1658",
     "changed": "26세 남자·앞포도막염 → 31세 여자·발뒤꿈치 부착부염과 궤양성 대장염, 검사 순서와 표현을 바꿈 ⇒ 염증성 허리통증 + 척추관절염 소견 + 골반 X선 정상이라는 결정 단서는 같아 답은 그대로 엉치엉덩관절 MRI",

@@ -249,10 +249,10 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 기전, 다른 증상 — 배꼽에서 새는 장 내용물",
     "stem": "A 3-week-old boy is brought to the physician because of a persistent moist discharge from the umbilicus since the umbilical cord separated. The discharge is yellow-brown and has a fecal odor. He is feeding well and gaining weight. Examination shows a small red granular lesion at the umbilicus with a tiny central opening from which the discharge can be expressed. Failure of obliteration of which of the following embryologic structures most likely explains these findings?",
     "options": [
-     "Allantois",
      "Ductus venosus",
-     "Left umbilical vein",
      "Umbilical arteries",
+     "Allantois",
+     "Left umbilical vein",
      "Vitelline duct"
     ],
     "answer": 5,

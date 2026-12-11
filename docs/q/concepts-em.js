@@ -466,13 +466,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "Changed cue — hydrostatic (cardiogenic) edema instead of ARDS",
     "stem": "A 63-year-old man comes to the emergency department because of 2 days of progressive shortness of breath; he now has to sleep sitting up. He had an anterior myocardial infarction 3 years ago. He has not had fever or cough. His pulse is 112/min, respirations are 30/min, and blood pressure is 164/98 mm Hg. Oxygen saturation is 86% on room air and 93% on a nonrebreather mask. Jugular venous pressure is elevated, an S3 gallop is heard, crackles are present over both lung fields, and there is pitting edema of both legs. A chest radiograph shows an enlarged cardiac silhouette, bilateral perihilar opacities, and small bilateral pleural effusions. Bedside echocardiography shows a dilated left ventricle with an ejection fraction of 20%. Which of the following is the most appropriate next step in management?",
     "options": [
-     "Intravenous loop diuretic with a vasodilator",
-     "Intubation with a tidal volume of 12 mL/kg predicted body weight",
      "Prone positioning",
+     "Intubation with a tidal volume of 12 mL/kg predicted body weight",
      "Intravenous glucocorticoids",
-     "Inhaled nitric oxide"
+     "Inhaled nitric oxide",
+     "Intravenous loop diuretic with a vasodilator"
     ],
-    "answer": 1,
+    "answer": 5,
     "explanation": "Bilateral opacities with hypoxemia are not specific: here elevated jugular venous pressure, an S3, leg edema, cardiomegaly with effusions and a dilated, poorly contracting left ventricle explain the edema by hydrostatic pressure, so the Berlin requirement that hydrostatic edema is not the primary cause is not met and this is not ARDS [[harrison-21: 301장 p.2226]]. Decongestion with an intravenous loop diuretic and a vasodilator treats the cause [[?acc-aha-hf-2022]]. In the original item the same radiographic pattern came with a normal ventricle, no venous distention and a preceding febrile illness — that is what made lung-protective ventilation the answer. Prone positioning is for severe ARDS, 12 mL/kg is never lung-protective, and glucocorticoids and inhaled nitric oxide do not treat hydrostatic edema.",
     "of": "imaging-2026-0063",
     "changed": "「경정맥 팽대 없음·BNP 낮음·심초음파 좌심실 기능 정상·발열성 호흡기 감염 선행」을 「경정맥 팽대·양측 다리 오목부종·S3·심초음파 좌심실 확장과 박출률 20 %·흉부 사진 심비대와 양측 흉수」로 바꿈 → 부종이 정수압성이라 답이 「폐보호 환기」에서 「정맥 고리 이뇨제+혈관확장제」로 바뀜",
@@ -486,8 +486,8 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
      "Tidal volume based on her actual weight of 92 kg to lower the PaCO2",
      "Reduce PEEP to 5 cm H2O and give intravenous furosemide",
      "Tidal volume of 6 mL/kg predicted body weight with plateau pressure 30 cm H2O or less",
-     "Increase tidal volume to 10 mL/kg predicted body weight until the pH is normal",
-     "High-frequency oscillatory ventilation"
+     "High-frequency oscillatory ventilation",
+     "Increase tidal volume to 10 mL/kg predicted body weight until the pH is normal"
     ],
     "answer": 3,
     "explanation": "Aspiration of gastric contents is a direct cause of ARDS [[harrison-21: 301장 p.2225]]. Onset within a week, new bilateral opacities, a normal ventricle without venous distention, and a PaO2/FiO2 of 80 (72/0.9) on PEEP 12 meet the Berlin definition of severe ARDS [[harrison-21: 301장 p.2226]]. The story changed, but the decisive cues did not, so the answer is still lung-protective ventilation: 6 mL/kg of predicted (not actual) body weight with plateau pressure ≤ 30 cm H2O; the modest hypercapnia is tolerated [[harrison-21: 301장 p.2228–2229]]. Lowering PEEP de-recruits alveoli, and high-frequency oscillation has not been shown to help [[harrison-21: 301장 p.2228]].",
@@ -1414,13 +1414,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "Same patient and poisoning; only the rescue inotrope differs",
     "stem": "A 51-year-old woman is brought to the emergency department 3 hours after taking a large number of propranolol tablets. Her pulse is 38/min and blood pressure is 70/40 mm Hg despite intravenous fluids and atropine. Glucagon is unavailable, so the intensivist starts an intravenous infusion of milrinone, and her cardiac output improves. Which of the following best explains how this drug increases myocardial contractility while beta-adrenergic receptors remain blocked?",
     "options": [
-     "It binds a Gs-coupled receptor distinct from the beta receptor and activates adenylate cyclase",
      "It inhibits phosphodiesterase 3, reducing breakdown of intracellular cAMP",
      "It directly opens L-type calcium channels without any change in second messengers",
      "It displaces propranolol from the beta-1 receptor by competitive agonism",
+     "It binds a Gs-coupled receptor distinct from the beta receptor and activates adenylate cyclase",
      "It inhibits the Na+/K+-ATPase, increasing intracellular sodium and calcium"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Milrinone inhibits phosphodiesterase 3, so cAMP that is still being produced is broken down more slowly; cAMP-PKA signaling rises without using the blocked beta receptor. The single changed clue — the rescue drug is milrinone, not glucagon — turns the original distractor (PDE inhibition) into the answer. Choice A is glucagon's mechanism, E is digoxin's, and D describes a high-dose beta agonist such as isoproterenol rather than milrinone.",
     "of": "usmle-2026-0038",
     "changed": "rescue drug changed from IV glucagon to IV milrinone (same propranolol overdose, same bradycardia/hypotension) → answer shifts from 'own Gs-coupled receptor activates adenylate cyclase' to 'phosphodiesterase inhibition slows cAMP breakdown'",
@@ -1431,13 +1431,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "Different patient and beta blocker; same antidote and same question",
     "stem": "A 67-year-old man is found confused at home by his daughter next to an empty bottle of his metoprolol tablets. In the emergency department his pulse is 34/min with a junctional rhythm and his blood pressure is 76/44 mm Hg. Fluids and atropine produce no response. An intravenous bolus of glucagon is given, and within minutes his heart rate rises to 58/min and blood pressure to 98/60 mm Hg. Which of the following is the primary mechanism of this improvement?",
     "options": [
+     "Glucagon activates its own Gs protein-coupled receptor on cardiac myocytes, stimulating adenylate cyclase and raising cAMP",
      "Glucagon raises blood glucose, and hyperglycemia increases sinoatrial node automaticity",
      "Glucagon competes with metoprolol at the beta-1 receptor and displaces it",
-     "Glucagon activates its own Gs protein-coupled receptor on cardiac myocytes, stimulating adenylate cyclase and raising cAMP",
      "Glucagon blocks phosphodiesterase, preventing degradation of existing cAMP",
      "Glucagon opens myocardial calcium channels directly, bypassing intracellular signaling"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "Glucagon binds its own Gs-coupled receptor, activates adenylate cyclase and increases cAMP, so PKA-mediated calcium entry, chronotropy and inotropy recover even though beta-1 receptors remain occupied by metoprolol. Changing the patient, the drug (cardioselective metoprolol instead of propranolol) and the setting does not change the key clue — glucagon reversing beta-blocker-induced bradycardia — so the answer is the same. Calcium-channel opening happens downstream through PKA, not directly.",
     "of": "usmle-2026-0038",
     "changed": "age, sex, the specific beta blocker (metoprolol), the setting (found at home by family) and answer order changed; glucagon still reverses bradycardia and hypotension → answer unchanged (own Gs-coupled receptor → adenylate cyclase → cAMP)",
@@ -3649,13 +3649,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 의식 명료한 경증 만성 중독",
     "stem": "52세 남자가 일주일 전부터 손이 가늘게 떨리고 속이 메스꺼워 외래에 왔다. 양극성장애로 8년 동안 탄산리튬을 같은 용량으로 복용하고 있고, 한 달 전 고혈압으로 히드로클로로티아지드를 시작했다. 약을 한꺼번에 많이 먹은 적은 없다. 혈압 132/84 mmHg, 맥박 70회/분이다. 의식은 명료하고 말이 또렷하며 보행은 정상이다. 양손에 미세한 자세 진전이 있고 근간대경련·반사항진은 없다. 혈청 리튬 1.8 mEq/L(치료 범위 0.6~1.2), 나트륨 141 mEq/L, 칼륨 4.2 mEq/L, 크레아티닌 0.8 mg/dL 이다. 심전도는 정상이다. 가장 적절한 처치는?",
     "options": [
-     "응급 혈액투석",
-     "리튬·히드로클로로티아지드 중단, 0.9% 식염수 정주 후 농도 추적",
      "활성탄 경구 투여",
-     "푸로세미드 정주로 이뇨 촉진",
-     "리튬 유지하고 프로프라놀롤 추가"
+     "리튬 유지하고 프로프라놀롤 추가",
+     "리튬·히드로클로로티아지드 중단, 0.9% 식염수 정주 후 농도 추적",
+     "응급 혈액투석",
+     "푸로세미드 정주로 이뇨 촉진"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "티아지드 시작 뒤 생긴 만성 리튬 축적이지만 의식이 명료하고 미세 진전·오심만 있으며 콩팥기능이 정상이다. 해리슨의 투석 적응(혼수·경련·뇌병증·중증 신경근 기능 이상)에 해당하지 않으므로 원인약을 끊고 정맥 수액을 주며 농도를 추적한다 [[harrison-21: 459장 p.3595]]. 원래 문항은 기면·근간대경련에 크레아티닌 2.1 이 겹쳐 투석이 답이었다 — 같은 약 상호작용이라도 「신경독성의 정도와 콩팥기능」이 답을 가른다. 활성탄은 리튬을 흡착하지 못하고 [[harrison-21: 459장 p.3588]], 루프 이뇨제는 용적을 줄여 리튬 재흡수를 늘릴 수 있으며 [[?katzung]], 중독 상태에서 리튬을 유지하는 것은 틀리다.",
     "of": "imaging-2026-0072",
     "changed": "리튬 3.4 → 1.8, 거친 진전·근간대경련·기면 → 손의 미세 진전만·의식 명료, 크레아티닌 2.1 → 0.8(정상)로 바꿈 → 중증 신경독성·콩팥기능 저하가 없어 답이 「응급 혈액투석」에서 「원인약 중단 + 0.9% 식염수 정주 후 농도 추적」으로 바뀜",
@@ -6333,10 +6333,10 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    "Psychiatry",
    "Cardiology"
   ],
-  "version": 2,
-  "updated": "2026-12-01",
+  "version": 3,
+  "updated": "2026-12-11",
   "reviewStatus": "unreviewed",
-  "hash": "8d04b5de227270ba",
+  "hash": "7d572f910a25a723",
   "summary": [
    "결론: 약물 과량 + QRS 가 넓어진 빈맥(± 저혈압) → 고장성 탄산수소나트륨 정주가 첫 해독 치료다.",
    "시험 단서: 우울증 환자의 의식 저하 · 동공 산대 · 피부 건조 · 장음 감소 + 넓은 QRS · aVR 말단 R(terminal R in aVR).",
@@ -6495,7 +6495,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
   "pitfalls": [
    {
     "contrast": "탄산수소나트륨 vs 플루마제닐 — 「성분 모를 약물 과량 + 의식 저하면 해독제부터」",
-    "point": "플루마제닐은 벤조디아제핀만 되돌리는 길항제다. 이 환자의 위험은 의식 저하가 아니라 나트륨통로 차단(넓은 QRS · 저혈압)이고, 경련을 일으키는 약(삼환계)을 함께 먹었을 수 있으면 벤조디아제핀의 항경련 효과를 걷어 내 경련을 부를 수 있다 <sup>[2†]</sup>. 심전도가 넓은 QRS 를 보이면 해독제 선택은 탄산수소나트륨이다 <sup>[1 470장 p.3708]</sup>.",
+    "point": "플루마제닐은 벤조디아제핀만 되돌리는 길항제다. 이 환자의 위험은 의식 저하가 아니라 나트륨통로 차단(넓은 QRS · 저혈압)이고, 플루마제닐은 경련을 부를 수 있다 <sup>[2 467장 p.3691]</sup> — 경련을 일으키는 약(삼환계)을 함께 먹었으면 더 위험하다†. 심전도가 넓은 QRS 를 보이면 해독제 선택은 탄산수소나트륨이다 <sup>[1 470장 p.3708]</sup>.",
     "exception": "벤조디아제핀만 먹은 것이 확실하고(심전도 정상) 호흡 억제가 주 문제이며 경련 병력 · 벤조디아제핀 장기 복용이 없으면 고려할 수 있다.",
     "cites": ""
    },
@@ -6535,15 +6535,15 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    {
     "id": "harrison-22-ch467",
     "org": "McGraw Hill",
-    "title": "Harrison's Principles of Internal Medicine, 22nd ed. — Chapter 467 (sedative-hypnotic poisoning)",
+    "title": "Harrison's Principles of Internal Medicine, 22nd ed. — Chapter 467: Opioid-Related Disorders",
     "kind": "textbook",
-    "citation": "Harrison 22e 467장 — 플루마제닐 금기 서술(쪽 미대조)",
-    "checked": "서지만 — 470장 표가 진정수면제 · 오피오이드를 467장으로 넘긴다. 플루마제닐의 경련 위험 서술은 이 실행에서 읽지 못했다",
+    "citation": "Loscalzo J, Fauci AS, Kasper DL, et al (eds). Harrison's Principles of Internal Medicine, 22e. 467장 p.3688–3691",
+    "checked": "본문 대조(드라이브 PDF, 2026-12-11) — 467장은 오피오이드 관련 질환이다. p.3691 날록손 효과가 적으면 벤조디아제핀 동반을 생각하고, 플루마제닐 0.2 mg/분은 빠르게 되돌리지만 경련 · 두개내압 상승을 부를 수 있다. 삼환계 동반 시의 위험은 이 쪽에 따로 적혀 있지 않다",
     "doi": "",
     "pmid": "",
-    "verified": "citation",
+    "verified": "text",
     "year": "2025",
-    "checkedAt": "2026-11-30",
+    "checkedAt": "2026-12-11",
     "url": ""
    }
   ],
@@ -6582,13 +6582,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 심전도가 정상인 진정제 단독 과량",
     "stem": "불면으로 치료받던 29세 여자가 집에서 깊이 잠든 채 발견되어 왔다. 옆에 로라제팜 빈 약통 하나만 있었고 다른 약은 집에 없었다. 혈압 118/72 mmHg, 맥박 78회/분, 호흡 12회/분, 산소포화도 96 %, 체온 36.6 ℃ 이다. 부르면 눈을 떴다가 다시 잠들고 동공은 중간 크기이며 장음은 정상이다. 12유도 심전도는 동리듬, QRS 0.08초이다. 가장 적절한 처치는?",
     "options": [
-     "탄산수소나트륨 정맥 주사",
      "기도 · 호흡 감시하며 보존 치료",
-     "피소스티그민 정맥 주사",
+     "탄산수소나트륨 정맥 주사",
      "아미오다론 정맥 주사",
-     "응급 혈액투석"
+     "응급 혈액투석",
+     "피소스티그민 정맥 주사"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "심전도가 정상이고 항콜린 증상 · 저혈압이 없어 나트륨통로 차단 중독의 근거가 없다. 탄산수소나트륨은 QRS 가 넓어진 막 활성 약물 중독의 치료다 [[harrison-22: 470장 p.3708]]. 호흡이 유지되는 벤조디아제핀 단독 과량은 기도 · 호흡을 지켜보며 보존 치료한다. 원래 문항은 넓은 QRS · aVR 말단 R · 항콜린 증상이 있어 탄산수소나트륨이 답이었다.",
     "of": "imaging-2026-0835",
     "changed": "심전도를 정상(QRS 좁음)으로, 동공 산대 · 피부 건조 · 장음 감소를 빼고, 빈 약통을 「로라제팜」 하나로, 혈압을 정상으로 바꿈 → 나트륨통로 차단이 없는 벤조디아제핀 단독 과량이라 답이 탄산수소나트륨에서 「기도 · 호흡 보조와 관찰」로",
@@ -6599,11 +6599,11 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 만성 통증으로 아미트립틸린을 먹던 남자",
     "stem": "만성 허리 통증으로 아미트립틸린을 복용하던 52세 남자가 술을 마신 뒤 약을 한꺼번에 먹었다며 가족이 데려왔다. 혈압 82/50 mmHg, 맥박 128회/분, 호흡 16회/분, 체온 37.9 ℃ 이다. 기면 상태이고 동공이 커져 있으며 피부와 입안이 말라 있다. 혈청 칼륨 4.3 mEq/L 이다. 12유도 심전도에서 QRS 0.14초의 규칙적 빈맥과 aVR 의 말단 R 파가 보인다. 수액을 주기 시작했다. 다음으로 가장 적절한 처치는?",
     "options": [
-     "프로카인아마이드 정맥 주사",
+     "아데노신 정맥 주사",
      "탄산수소나트륨 정맥 주사",
+     "프로카인아마이드 정맥 주사",
      "플루마제닐 정맥 주사",
-     "피소스티그민 정맥 주사",
-     "아데노신 정맥 주사"
+     "피소스티그민 정맥 주사"
     ],
     "answer": 2,
     "explanation": "약과 사람이 달라도 결정 단서는 같다 — 과량 복용, 항콜린 증상, 넓은 QRS · aVR 말단 R, 저혈압. 나트륨통로 차단 중독이므로 탄산수소나트륨이다 [[harrison-22: 470장 p.3708]]. 프로카인아마이드(Ia 군)는 금기이고, 피소스티그민은 전도 이상이 있으면 금기다 [[harrison-22: 470장 p.3711]].",
@@ -8749,12 +8749,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "58세 남자가 30분 전부터 가슴이 두근거리고 어지러워 응급실에 왔다. 2년 전 전벽 심근경색을 앓았다. 도착 시 묻는 말에 늦게 대답하고 식은땀을 흘린다. 혈압 74/46 mmHg, 맥박 184회/분(목동맥에서 약하게 촉지), 호흡 24회/분, 체온 36.6 ℃. 심전도에서 모양이 일정하고 규칙적인 넓은 QRS 빈맥이 계속된다. 칼륨은 4.2 mmol/L 이다. 가장 먼저 시행할 처치는?",
     "options": [
      "즉시 비동기 전기충격을 시행한다",
-     "정맥 아미오다론을 투여하고 관찰한다",
-     "동기화 심장율동전환을 시행한다",
+     "경피 인공심장박동조율을 시작한다",
      "정맥 아트로핀을 투여한다",
-     "경피 인공심장박동조율을 시작한다"
+     "동기화 심장율동전환을 시행한다",
+     "정맥 아미오다론을 투여하고 관찰한다"
     ],
-    "answer": 3,
+    "answer": 4,
     "explanation": "맥박이 있고 저혈압·의식 저하가 동반된 불안정 단형 심실빈맥이다. QRS 가 일정해 제세동기가 R파를 인식할 수 있으므로 동기화 율동전환으로 취약기 충격을 피한다. 원 문항과 달리 맥박이 있고 조직된 QRS 가 있다는 단서가 답을 바꿨다 — 맥박을 잃거나 다형으로 바뀌면 비동기 제세동이다.",
     "of": "kmle-2026-0554",
     "changed": "무맥·무호흡·QRS 없는 세동파 → 맥박이 있고 의식이 흐린 저혈압 환자의 규칙적인 넓은 QRS 빈맥(단형 심실빈맥) ⇒ 정답이 비동기 제세동에서 동기화 율동전환으로",
@@ -8765,11 +8765,11 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 다른 심정지 — 병원 밖 수영장",
     "stem": "34세 여자가 수영장 탈의실에서 쓰러졌다. 출동한 구급대원이 도착했을 때 불러도 반응이 없고 목동맥 맥박이 없으며 헐떡이는 숨만 가끔 있다. 가슴압박을 시작하고 제세동기 패드를 붙였다. 리듬 화면에는 크기와 모양이 제각각인 불규칙한 파형만 보이고 QRS 를 구분할 수 없다. 체온 36.2 ℃, 혈당 112 mg/dL. 다음으로 할 처치는?",
     "options": [
-     "정맥로를 잡고 에피네프린을 먼저 투여한다",
-     "동기화 모드로 전기충격을 시행한다",
-     "즉시 비동기 전기충격을 시행한다",
      "정맥 아트로핀을 투여한다",
-     "경피 인공심장박동조율을 시작한다"
+     "경피 인공심장박동조율을 시작한다",
+     "즉시 비동기 전기충격을 시행한다",
+     "정맥로를 잡고 에피네프린을 먼저 투여한다",
+     "동기화 모드로 전기충격을 시행한다"
     ],
     "answer": 3,
     "explanation": "환자·장소·발견 경위는 달라도 무반응·무맥·비정상 호흡에 QRS 없는 세동파는 심실세동, 곧 제세동 가능 리듬이다. 즉시 비동기 충격 뒤 곧바로 압박 2분을 한다. 헐떡이는 숨은 정상 호흡이 아니다. 동기화는 인식할 R파가 없어 불가능하고, 에피네프린은 충격 사이의 보조, 아트로핀·조율은 서맥 처치다.",

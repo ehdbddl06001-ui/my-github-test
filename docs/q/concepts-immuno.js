@@ -445,13 +445,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "페니실린 아나필락시스 병력 환자의 탈감작 뒤 치료 중단",
     "stem": "A 34-year-old woman with a history of penicillin-induced anaphylaxis and a positive penicillin skin test has enterococcal endocarditis. She undergoes a multistep intravenous penicillin desensitization and tolerates full-dose therapy without reaction. One week later, therapy is interrupted for 3 days because of a lost intravenous line. Before penicillin is restarted, which of the following is the most appropriate next step?",
     "options": [
-     "Repeat the desensitization protocol",
+     "Switch permanently to a cephalosporin",
      "Restart the full dose with diphenhydramine premedication",
      "Restart the full dose with methylprednisolone premedication",
-     "Restart the full dose because tolerance is now permanent",
-     "Switch permanently to a cephalosporin"
+     "Repeat the desensitization protocol",
+     "Restart the full dose because tolerance is now permanent"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "Desensitization produces only a temporary state of tolerance: escalating low doses engage inhibitory mast cell and basophil pathways that block IgE receptor signaling, and the state lasts only while the drug keeps being given. After a pause of two or more half-lives the patient is again at risk of anaphylaxis, so the protocol must be repeated. Antihistamine or corticosteroid premedication does not protect against anaphylaxis.",
     "of": "",
     "changed": "핵심 변형 — 탈감작 상태가 투약을 멈추면 사라진다는 것을 묻는다",
@@ -684,13 +684,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 보체 정상 + ANCA",
     "stem": "52세 남자가 3주 전부터 생긴 양쪽 하지의 촉지 자반과 관절통으로 왔다. 1년 전부터 만성 부비동염과 코피가 반복되었다. 혈청 C3·C4 는 정상이고 PR3-ANCA 가 양성이며, 소변에 적혈구 원주가 있다. 피부 생검에서 혈관벽의 면역글로불린·보체 침착은 거의 없다. 이 환자의 혈관 손상을 가장 잘 설명하는 기전은?",
     "options": [
-     "항원 과잉에서 생긴 면역복합체의 혈관벽 침착과 보체 활성",
-     "호중구 세포질 항원에 대한 자가항체가 호중구를 활성화해 혈관벽을 손상",
      "IgE 매개 비만세포 탈과립",
      "기저막 Ⅳ형 콜라겐에 대한 항체의 선상 침착",
+     "항원 과잉에서 생긴 면역복합체의 혈관벽 침착과 보체 활성",
+     "호중구 세포질 항원에 대한 자가항체가 호중구를 활성화해 혈관벽을 손상",
      "감작된 T 세포의 지연형 과민반응만으로 생긴 육아종"
     ],
-    "answer": 2,
+    "answer": 4,
     "explanation": "면역복합체 혈관염이라면 벽에 면역글로불린·보체가 쌓이고 보체가 소모된다. 이 환자는 보체가 정상이고 침착이 거의 없으며 PR3-ANCA 가 양성이다 — 호중구 과립 단백에 대한 자가항체가 호중구를 활성화하는 ANCA 혈관염이다 [[harrison-22: 375장 p.2893]]. 보체 소모와 침착이 있었다면 A 가 답이었다.",
     "of": "",
     "changed": "자반·관절통에 저보체 대신 정상 보체와 PR3-ANCA 양성, 상기도 침범을 주었다 → 면역복합체가 아닌 ANCA 매개 기전이 답이 된다",
@@ -919,13 +919,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "곰팡이 건초를 다루는 농부의 반복 발열 · 기침",
     "stem": "A 49-year-old dairy farmer has had recurrent episodes of fever, chills, cough, and dyspnea that begin several hours after he forks moldy hay and subside over 1–2 days. He has never smoked. Expiratory high-resolution CT shows centrilobular nodules, ground-glass opacities, and patchy air trapping. Bronchoalveolar lavage shows 55% lymphocytes. A transbronchial cryobiopsy is performed. Which of the following findings is most likely?",
     "options": [
-     "Well-formed noncaseating granulomas along lymphatics with hilar node involvement",
      "Loose, poorly formed noncaseating granulomas near small airways with lymphocytic infiltrates",
-     "Caseating granulomas containing acid-fast bacilli",
+     "Well-formed noncaseating granulomas along lymphatics with hilar node involvement",
+     "Temporally heterogeneous fibroblastic foci with basal honeycombing",
      "Eosinophil-filled alveoli with Charcot-Leyden crystals",
-     "Temporally heterogeneous fibroblastic foci with basal honeycombing"
+     "Caseating granulomas containing acid-fast bacilli"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Repeated inhalation of small antigen particles (thermophilic actinomycetes in moldy hay) drives a TH1/TH17 response in sensitized individuals, producing bronchiolocentric lymphocytic inflammation with loose, poorly defined noncaseating granulomas; small-airway inflammation explains the air trapping and BAL lymphocytosis. Well-formed granulomas with hilar adenopathy suggest sarcoidosis; fibroblastic foci with basal honeycombing suggest idiopathic pulmonary fibrosis.",
     "of": "",
     "changed": "핵심 변형 — 조직 소견에서 면역 기전(세기관지 중심 림프구 · 느슨한 육아종)을 묻는다",
@@ -1207,12 +1207,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "A 52-year-old woman comes to the transplant clinic 8 months after receiving a living-donor kidney transplant for diabetic nephropathy. The pretransplant crossmatch was negative, and her serum creatinine concentration had been stable at 1.1 mg/dL. She says she ran out of her medications 3 weeks ago and has not refilled them. She has no fever or pain over the graft. Serum creatinine concentration is 1.9 mg/dL, and the tacrolimus trough level is below the target range. Plasma BK virus PCR is negative, and no donor-specific anti-HLA antibodies are detected. Doppler ultrasonography shows normal graft perfusion without hydronephrosis. A biopsy of the graft shows dense interstitial infiltrates of lymphocytes with lymphocytes invading the tubular epithelium; the peritubular capillaries show no C4d staining. Which of the following is the most likely mechanism of this graft dysfunction?",
     "options": [
      "Preformed recipient antibodies against donor antigens present at surgery",
-     "Recipient CD8+ T cells recognizing donor MHC class I on tubular cells",
      "Calcineurin inhibitor–induced constriction of the afferent arterioles",
      "Newly formed recipient antibodies against donor HLA on graft endothelium",
-     "Donor T lymphocytes in the graft reacting against recipient tissue antigens"
+     "Donor T lymphocytes in the graft reacting against recipient tissue antigens",
+     "Recipient CD8+ T cells recognizing donor MHC class I on tubular cells"
     ],
-    "answer": 2,
+    "answer": 5,
     "explanation": "Missed doses again lowered immunosuppression, but the biopsy now shows tubulitis and interstitial lymphocytic infiltration with negative C4d and no donor-specific antibody. This is T cell–mediated rejection: recipient cytotoxic CD8+ T cells recognize donor class I HLA on tubular cells. Without C4d and DSA there is no evidence that antibody and complement drive the injury.",
     "of": "usmle-2026-0237",
     "changed": "모세혈관염·미만성 C4d·공여자 특이 항체 검출 → 세관 상피 안 림프구(세관염)·간질 림프구 침윤, C4d 음성, 공여자 특이 항체 없음 ⇒ 정답이 새 항체의 항체 매개 거부에서 CD8+ T 세포의 T 세포 매개 거부로",
@@ -1223,13 +1223,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾼 변형",
     "stem": "A 34-year-old woman comes to the physician because of a rising serum creatinine concentration found on routine testing. Three years ago she received a living-related kidney transplant from her brother for lupus nephritis; the pretransplant crossmatch was negative, and her creatinine concentration had remained at 0.9 mg/dL. Six months ago, after delivering a healthy child, she stopped taking mycophenolate on her own and has taken tacrolimus irregularly. She has no fever, dysuria or graft tenderness. Serum creatinine concentration is 1.8 mg/dL. Urinalysis shows 1+ protein and no leukocytes. Plasma BK virus PCR is negative. Donor-specific anti-HLA class II antibodies are detected; none were present before transplantation. A graft biopsy shows margination of mononuclear cells and neutrophils in peritubular capillaries and glomeruli with diffuse C4d staining of the peritubular capillaries; tubulitis is minimal and there are no viral inclusions. Which of the following is the most likely mechanism of this graft dysfunction?",
     "options": [
-     "Newly formed recipient antibodies against donor HLA on graft endothelium",
-     "Preformed recipient antibodies against donor antigens present at surgery",
      "Recipient CD8+ T cells recognizing donor MHC class I on tubular cells",
+     "Newly formed recipient antibodies against donor HLA on graft endothelium",
      "Recurrent immune complex deposition from lupus nephritis",
+     "Preformed recipient antibodies against donor antigens present at surgery",
      "Reactivation of latent polyomavirus in tubular epithelium"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Age, sex, donor type and the reason for nonadherence differ, but the deciding clues are the same: negative pretransplant crossmatch with years of stable function, then capillaritis with diffuse peritubular capillary C4d and newly detected donor-specific antibody. Antibodies formed after transplantation bind donor HLA on graft endothelium and activate complement. Minimal tubulitis argues against T cell–mediated rejection, and the negative BK PCR without inclusions argues against BK nephropathy. Pregnancy is also a known sensitizing event.",
     "of": "usmle-2026-0237",
     "changed": "46세 남자·사망자 기증·비용 때문의 저녁 복용 누락 → 34세 여자·생체 기증·임신 뒤 자가 중단, 크레아티닌·생검 소견을 다른 말로 ⇒ 교차시험 음성·늦은 상승·모세혈관염·세관주위 모세혈관 C4d·새 공여자 특이 항체라는 결정 단서는 같아 답은 그대로 항체 매개 거부",

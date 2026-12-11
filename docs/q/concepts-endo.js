@@ -341,11 +341,11 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "다른 환자·다른 경위, 같은 결정적 단서",
     "stem": "36세 남자가 가벼운 낙상 뒤 생긴 척추 압박골절로 정형외과에서 의뢰되었다. 골밀도는 T 점수 −2.8 이다. 계단을 오를 때 허벅지에 힘이 빠지고, 팔다리에 멍이 잘 든다. 진찰에서 복부와 겨드랑이에 폭 1.5 cm 의 보라색 선조가 있고 혈압은 158/98 mmHg, 당화혈색소는 7.1% 이다. 먹거나 바르는 스테로이드는 쓰지 않는다. 다음 중 먼저 시행할 검사로 가장 적절한 것은?",
     "options": [
-     "혈장 ACTH",
-     "뇌하수체 자기공명영상",
-     "심야 타액 코르티솔",
+     "부갑상선호르몬",
      "24시간 소변 메타네프린",
-     "부갑상선호르몬"
+     "심야 타액 코르티솔",
+     "혈장 ACTH",
+     "뇌하수체 자기공명영상"
     ],
     "answer": 3,
     "explanation": "젊은 남자의 골다공증성 골절·근위부 근병증·쉽게 드는 멍·넓은 보라색 선조는 코르티솔 과잉을 시사하고, 외부 스테로이드는 배제되었다. 먼저 선별검사(심야 타액 코르티솔 — 1 mg DST·24시간 소변 유리코르티솔도 가능)로 코르티솔 과잉을 확인한다. ACTH·뇌하수체 MRI 는 확인 뒤 원인 감별 단계이고, 메타네프린은 카테콜아민 과잉 검사다. 겉모습(나이·성별·골절로 발견)이 바뀌어도 결정적 단서가 같아 답이 같다.",
@@ -960,9 +960,9 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    "Nephrology"
   ],
   "version": 3,
-  "updated": "2026-12-04",
+  "updated": "2026-12-11",
   "reviewStatus": "unreviewed",
-  "hash": "fc6158062f5ad8a3",
+  "hash": "2be6966a79ed93f2",
   "summary": [
    "결론: HHS 의 첫 치료는 0.9% 생리식염수 1–3 L(처음 2–3시간) — 인슐린은 그다음, 칼륨 확인 뒤.",
    "시험 단서: 고령 2형·수일~수주 경과·혈당 600–1200·삼투 330–380·pH >7.3·케톤 ±(hyperosmolar state).",
@@ -1057,8 +1057,8 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
      "kind": "맥락",
      "title": "DKA 에서 중탄산염을 고려하는 pH 문턱",
      "exam": "동맥혈 pH &lt;7.0 에서 처음 2시간, pH &gt;7.0 이 될 때까지 <sup>[1 404장 p.3116]</sup>",
-     "other": "문항 kmle-2026-0074 의 보기 설명(distractors.B.when_right)은 「pH 6.9 미만」을 적었고 출처로 ADA 고혈당 위기 지침을 든다 <sup>[2†]</sup>",
-     "why": "지침 판마다 문턱이 다르게 알려져 있으나 이 정리본에서는 ADA 원문을 열어 보지 못해 확인하지 않았다",
+     "other": "문항 kmle-2026-0074 의 보기 설명(distractors.B.when_right)은 「pH 6.9 미만」을 적었고 출처로 ADA 고혈당 위기 지침을 든다 — ADA 2009 합의문은 실제로 성인 pH &lt;6.9 에서 중탄산나트륨 100 mmol 을 2시간에 걸쳐 주고 정맥 pH &gt;7.0 이 될 때까지 반복하라고 권한다 <sup>[2 치료 — 중탄산염]</sup>",
+     "why": "문턱은 ADA 2009 가 6.9, 해리슨 21판이 7.0 으로 출처마다 다르다(2024 개정 합의문은 대조하지 않았다)",
      "onexam": "KMLE · USMLE 모두 「HHS·경한 산증에는 중탄산염을 주지 않는다」가 답이다. 문턱 수치 자체를 묻는 문항이면 출제 출처를 확인한다.",
      "body": ""
     }
@@ -1108,7 +1108,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    {
     "title": "시험 쟁점 — 충돌·맥락·새 근거",
     "deep": false,
-    "html": "<ul>\n<li><strong>Z1 맥락 · DKA 에서 중탄산염을 고려하는 pH 문턱</strong> — 시험 기준: 동맥혈 pH &lt;7.0 에서 처음 2시간, pH &gt;7.0 이 될 때까지 <sup>[1 404장 p.3116]</sup> / 다른 기준: 문항 kmle-2026-0074 의 보기 설명(distractors.B.when_right)은 「pH 6.9 미만」을 적었고 출처로 ADA 고혈당 위기 지침을 든다 <sup>[2†]</sup> / 왜 다른가: 지침 판마다 문턱이 다르게 알려져 있으나 이 정리본에서는 ADA 원문을 열어 보지 못해 확인하지 않았다 / 시험에서는: KMLE · USMLE 모두 「HHS·경한 산증에는 중탄산염을 주지 않는다」가 답이다. 문턱 수치 자체를 묻는 문항이면 출제 출처를 확인한다.</li>\n</ul>",
+    "html": "<ul>\n<li><strong>Z1 맥락 · DKA 에서 중탄산염을 고려하는 pH 문턱</strong> — 시험 기준: 동맥혈 pH &lt;7.0 에서 처음 2시간, pH &gt;7.0 이 될 때까지 <sup>[1 404장 p.3116]</sup> / 다른 기준: 문항 kmle-2026-0074 의 보기 설명(distractors.B.when_right)은 「pH 6.9 미만」을 적었고 출처로 ADA 고혈당 위기 지침을 든다 — ADA 2009 합의문은 실제로 성인 pH &lt;6.9 에서 중탄산나트륨 100 mmol 을 2시간에 걸쳐 주고 정맥 pH &gt;7.0 이 될 때까지 반복하라고 권한다 <sup>[2 치료 — 중탄산염]</sup> / 왜 다른가: 문턱은 ADA 2009 가 6.9, 해리슨 21판이 7.0 으로 출처마다 다르다(2024 개정 합의문은 대조하지 않았다) / 시험에서는: KMLE · USMLE 모두 「HHS·경한 산증에는 중탄산염을 주지 않는다」가 답이다. 문턱 수치 자체를 묻는 문항이면 출제 출처를 확인한다.</li>\n</ul>",
     "issue": true
    },
    {
@@ -1253,12 +1253,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "title": "Hyperglycemic crises in adult patients with diabetes (consensus statement)",
     "kind": "guideline",
     "citation": "Kitabchi AE, et al. Diabetes Care 2009;32(7):1335-1343",
-    "checked": "서지만 — 이 컨테이너에서 doi·PubMed 차단으로 원문 미대조. 문항 출처로 적힌 지침(2024 개정판 존재 여부도 대조하지 않았다)",
+    "checked": "본문 대조(PC, PMC2699725 — 2026-12-11 미대조 표시 보강). 중탄산염 절: pH <6.9 에 대한 전향 무작위 연구는 없으나 심한 산증의 혈관 부작용 때문에 성인 pH <6.9 이면 중탄산나트륨 100 mmol(400 mL 증류수 + KCl 20 mEq)을 200 mL/h 로 2시간, 정맥 pH >7.0 까지; 그 뒤에도 <7.0 이면 2시간마다 반복. 표: HHS 는 대개 pH >7.30·중탄산 >18. 2024 개정 합의문은 대조하지 않았다",
     "doi": "10.2337/dc09-9032",
-    "pmid": "",
-    "verified": "citation",
+    "pmid": "19564476",
+    "verified": "text",
     "year": "2009",
-    "checkedAt": "2026-09-23",
+    "checkedAt": "2026-12-11",
     "url": "https://doi.org/10.2337/dc09-9032"
    }
   ],
@@ -1282,13 +1282,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 HHS 환자, 첫 수액을 마친 뒤의 다음 단계",
     "stem": "76세 여자가 일주일간 다뇨와 기면으로 왔다. 혈당 1,020 mg/dL, 동맥혈 pH 7.36, 혈청 케톤 미량, 혈청 삼투질농도 348 mOsm/kg 이었다. 응급실에서 0.9% 생리식염수 2 L 를 2시간에 걸쳐 맞은 뒤 혈압은 84/52 에서 124/74 mmHg 로, 맥박은 118 에서 92회/분으로 바뀌었고 소변이 시간당 60 mL 나온다. 재검에서 혈당 780 mg/dL, 혈청 칼륨 4.0 mmol/L, 혈청 나트륨 146 mmol/L 이다. 다음으로 시작할 치료로 가장 적절한 것은?",
     "options": [
-     "정맥 속효성 인슐린(0.1 U/kg 후 0.1 U/kg/시간 지속 주입)",
-     "탄산수소나트륨 정주",
-     "5% 포도당액으로 수액을 바꾼다",
      "경구 메트포르민",
+     "탄산수소나트륨 정주",
+     "정맥 속효성 인슐린(0.1 U/kg 후 0.1 U/kg/시간 지속 주입)",
+     "5% 포도당액으로 수액을 바꾼다",
      "칼륨 보충이 끝날 때까지 수액만 유지"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "혈역학이 안정되었고 칼륨이 3.3 mmol/L 이상이므로 이제 정맥 인슐린을 시작한다(0.1 U/kg 볼루스 뒤 0.1 U/kg/시간). 원래 문항에서 인슐린이 오답이었던 이유 — 심한 탈수·저혈압이 아직 교정되지 않았다는 단서 — 가 사라졌다. pH 7.36 이라 중탄산염 적응이 없고, 포도당은 혈당이 200–250 mg/dL 로 내려온 뒤 넣는다. 칼륨이 <3.3 일 때만 인슐린을 보류한다.",
     "of": "kmle-2026-0074",
     "changed": "심한 탈수·저혈압 → 이미 생리식염수 2 L 를 받아 혈압·소변량이 회복되고 칼륨 4.0 으로 바꿈 → 정답이 수액 볼루스에서 정맥 인슐린 시작으로",
@@ -1300,10 +1300,10 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "요양원에 사는 82세 남자가 사흘 전부터 기침과 발열이 있고 물을 거의 마시지 못하다가 오늘 불러도 겨우 눈을 떠 이송되었다. 혀와 겨드랑이가 말라 있다. 혈압 86/54 mmHg, 맥박 118회/분이다. 흉부 X선에서 오른쪽 아래엽 경화가 보인다. 혈청 삼투질농도 356 mOsm/kg, 혈청 케톤 음성, 동맥혈 pH 7.38, 혈당 1,140 mg/dL, 혈청 칼륨 4.5 mmol/L, 혈청 나트륨 139 mmol/L 이다. 다음 중 가장 먼저 시행할 치료는?",
     "options": [
      "0.9% 생리식염수를 빠르게 정주한다",
-     "정맥 인슐린 볼루스를 먼저 준다",
      "탄산수소나트륨을 정주한다",
      "0.45% 식염수에 5% 포도당을 섞어 천천히 준다",
-     "콧줄로 물을 준다"
+     "콧줄로 물을 준다",
+     "정맥 인슐린 볼루스를 먼저 준다"
     ],
     "answer": 1,
     "explanation": "폐렴이 유발한 HHS(극심한 고혈당·고삼투·케톤 음성·pH 정상)에 저혈압·빈맥이 있다. 첫 치료는 0.9% 생리식염수로 혈역학을 안정시키는 것이다(처음 2–3시간 1–3 L). 인슐린은 수액을 시작하고 칼륨을 확인한 뒤, 저장성·포도당 수액은 혈역학 안정·혈당 저하 뒤다. 유발 질환(폐렴) 치료는 함께 시작한다. 나이·성별·유발 질환이 달라도 결정적 단서(탈수·저혈압·케톤 경미한 고삼투)가 같아 답이 같다.",
@@ -2097,12 +2097,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "34세 여자가 반년 전부터 아침을 거르거나 운동한 뒤 식은땀·두근거림이 나고 엉뚱한 말을 하는 일이 반복되어 왔다. 사탕을 먹으면 곧 좋아져 늘 들고 다니며, 그동안 체중이 5 kg 늘었다. 당뇨병이 없고 먹는 약도 없다. 외래 관찰 금식 14시간째 같은 증상이 생겨 채혈했다. 혈당 41 mg/dL, 인슐린 19 μU/mL, C 펩티드 2.4 ng/mL, 프로인슐린 18 pmol/L, 베타-하이드록시뷰티레이트 0.2 mmol/L, 설포닐우레아·글리나이드 혈중 선별 음성, 인슐린 항체 음성. 포도당 정주 뒤 증상이 사라졌다. 저혈당의 원인으로 가장 가능성 높은 것은?",
     "options": [
      "외인성 인슐린 투여",
-     "설포닐우레아 복용",
-     "인슐린종",
+     "부신 기능 저하증",
      "인슐린 자가면역 저혈당",
-     "부신 기능 저하증"
+     "설포닐우레아 복용",
+     "인슐린종"
     ],
-    "answer": 3,
+    "answer": 5,
     "explanation": "휘플 삼징이 있는 공복 저혈당에서 인슐린이 억제되지 않았고 케톤이 낮아 인슐린 매개다. 원 문항과 달리 C 펩티드·프로인슐린이 함께 높아 인슐린이 베타세포에서 나왔으며, 분비촉진제 선별·인슐린 항체가 음성이므로 내인성 고인슐린혈증, 곧 인슐린종이 가장 가능성 높다. 외인성 인슐린이었다면 C 펩티드가 억제되었어야 한다.",
     "of": "kmle-2026-1962",
     "changed": "C 펩티드·프로인슐린 억제 → 둘 다 높음(C 펩티드 2.4 ng/mL, 프로인슐린 18 pmol/L), 분비촉진제 선별 음성 — 내인성 고인슐린혈증이 되어 정답이 외인성 인슐린에서 인슐린종으로 바뀐다",
@@ -2114,12 +2114,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "42세 남자가 집에서 의식이 흐려진 채 발견되어 구급차로 왔다. 아내에 따르면 한 달 사이 비슷한 일이 두 번 있었고 단 음료를 먹으면 곧 깨어났다. 약국에서 일하며 당뇨병이 없고 먹는 약도 없다. 아내는 제1형 당뇨병으로 인슐린을 쓴다. 도착 당시 채혈 결과는 다음과 같다. 설포닐우레아·글리나이드 혈중 선별 음성, 인슐린 항체 음성, C 펩티드 0.1 ng/mL, 프로인슐린 2 pmol/L 미만, 인슐린 85 μU/mL, 베타-하이드록시뷰티레이트 0.1 mmol/L, 혈당 32 mg/dL. 포도당 정주 뒤 5분 만에 깨어났다. 저혈당의 원인으로 가장 가능성 높은 것은?",
     "options": [
      "인슐린종",
-     "외인성 인슐린 투여",
      "설포닐우레아 복용",
+     "외인성 인슐린 투여",
      "인슐린 자가면역 저혈당",
      "부신 기능 저하증"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "인물·직업·가족은 달라도 저혈당 때 인슐린이 높고 케톤이 낮은 인슐린 매개 저혈당이며, C 펩티드·프로인슐린이 억제되어 있으므로 인슐린은 몸 밖에서 들어왔다. 분비촉진제 선별과 인슐린 항체가 음성이어서 설포닐우레아와 인슐린 자가면역 저혈당도 아니다. 인슐린종이라면 C 펩티드·프로인슐린이 함께 올랐어야 한다.",
     "of": "kmle-2026-1962",
     "changed": "29세 여자 간호사·어머니 당뇨 → 42세 남자 약국 직원·아내가 인슐린 사용, 발작 장소와 검사 제시 순서를 바꿈 — 인슐린↑·C 펩티드↓라는 결정적 단서는 그대로라 답은 외인성 인슐린",
@@ -2955,13 +2955,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "발작 없는 고혈압 + 저칼륨혈증",
     "stem": "38세 여자가 1년 전 진단받은 고혈압이 세 가지 약을 먹어도 조절되지 않고, 최근 다리에 힘이 빠지며 쥐가 자주 나서 왔다. 두통 · 두근거림 · 땀이 쏟아지는 발작은 없었다. 이뇨제는 먹지 않는다. 혈압 168/102 mmHg, 맥박 76회/분, 호흡 16회/분, 체온 36.6 ℃. 혈청 나트륨 144 mmol/L, 칼륨 2.9 mmol/L, 중탄산 31 mmol/L, 크레아티닌 0.7 mg/dL, 갑상선 자극 호르몬 1.6 mIU/L. 다음으로 시행할 검사로 가장 적절한 것은?",
     "options": [
-     "혈장 알도스테론-레닌 비",
      "부신 조영증강 CT",
+     "혈장 알도스테론-레닌 비",
      "123I-MIBG 신티그래피",
      "혈장 유리 메타네프린",
      "덱사메타손 억제 검사"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "원 문항은 두통 · 두근거림 · 땀의 발작과 발작성 고혈압이라 카테콜아민 과잉(메타네프린)이 먼저였다. 여기서는 발작이 없고 저항성 고혈압에 이뇨제 없이 생긴 저칼륨혈증 · 대사성 알칼리증이 있어 무기질코르티코이드 과잉, 곧 일차 알도스테론증을 먼저 본다 — 선별은 혈장 알도스테론-레닌 비다. 부신 CT 는 여기서도 생화학 확인 뒤다.",
     "of": "kmle-2026-1961",
     "changed": "두통 · 두근거림 · 땀 발작과 발작성 고혈압 → 발작 없이 지속되는 고혈압 · 저칼륨혈증(2.9) · 근력 약화 — 일차 알도스테론증 선별인 혈장 알도스테론-레닌 비가 답이 된다",
@@ -2972,13 +2972,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "공황장애로 오인되던 52세 남자",
     "stem": "52세 남자가 1년 전부터 계단을 오르거나 소변을 볼 때 갑자기 얼굴이 하얘지고 머리가 터질 듯 아프며 땀이 흐르고 가슴이 뛰는 일이 생겨 정신건강의학과에서 공황장애로 약을 받았으나 나아지지 않아 왔다. 발작은 15분쯤 가고, 그때 잰 혈압은 220/118 mmHg였다. 혈압 148/94 mmHg, 맥박 102회/분, 호흡 16회/분, 체온 36.8 ℃. 혈청 칼륨 4.4 mmol/L, 공복 혈당 124 mg/dL, 갑상선 자극 호르몬 2.1 mIU/L. 다음으로 시행할 검사로 가장 적절한 것은?",
     "options": [
-     "부신 조영증강 MRI",
      "혈장 유리 메타네프린",
      "24시간 소변 바닐릴만델산",
-     "혈장 알도스테론-레닌 비",
-     "18F-DOPA PET"
+     "18F-DOPA PET",
+     "부신 조영증강 MRI",
+     "혈장 알도스테론-레닌 비"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "나이 · 성별 · 유발 상황이 달라도 두통 · 발한 · 두근거림의 발작과 고혈압은 갈색세포종을 가리키고, 갈색세포종은 공황 발작으로 오인되기 쉽다. 먼저 혈장 유리 메타네프린으로 카테콜아민 과잉을 증명하고, 그 뒤에 MRI · PET 로 위치를 찾는다. 바닐릴만델산은 민감도가 낮다.",
     "of": "kmle-2026-1961",
     "changed": "38세 여자 → 52세 남자, 운동 · 배뇨 때 생기는 발작, 공황장애로 치료받던 이력 — 발작성 두통 · 발한 · 두근거림과 고혈압이라는 단서는 그대로라 첫 검사는 혈장 유리 메타네프린",
@@ -4586,13 +4586,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 무증상 원발성 부갑상샘기능항진증, 칼슘이 상한보다 1 mg/dL 이내인 경우",
     "stem": "64세 여자가 건강검진에서 혈청 칼슘이 높다는 말을 듣고 왔다. 증상은 없고 신장결석이나 골절의 병력은 없다. 먹는 약과 칼슘·비타민 D 보충제는 없다. 혈압 124/76 mmHg 이고 진찰 소견은 정상이다. 혈청 칼슘 10.8 mg/dL(참고치 8.6~10.2), 인 2.6 mg/dL, 부갑상샘호르몬 88 pg/mL(참고치 15~65), 25-하이드록시비타민 D 34 ng/mL, 크레아티닌 0.8 mg/dL(eGFR 76 mL/min/1.73 m²)이다. 24시간 소변 칼슘은 190 mg 이고 복부 초음파에서 결석은 없다. 이중에너지 X선 흡수계측법에서 요추 T 점수 -1.7, 대퇴경부 -1.5, 원위 요골 -1.9 이다. 다음 처치로 가장 적절한 것은?",
     "options": [
-     "시나칼세트 투여",
-     "비스포스포네이트 투여",
+     "매년 혈청 칼슘·eGFR, 1~2년마다 골밀도 추적",
      "티아지드 이뇨제 투여",
      "부갑상샘절제술",
-     "매년 혈청 칼슘·eGFR, 1~2년마다 골밀도 추적"
+     "시나칼세트 투여",
+     "비스포스포네이트 투여"
     ],
-    "answer": 5,
+    "answer": 1,
     "explanation": "억제되지 않은 PTH 를 동반한 고칼슘혈증으로 원발성 부갑상샘기능항진증이지만, 칼슘이 상한보다 0.6 mg/dL 높아 칼슘 기준(+1 mg/dL 초과)에 못 미친다. eGFR 76·결석 없음·소변 칼슘 190 mg·T 점수 −2.5 초과·64세로 콩팥·뼈·나이 기준도 없다. 기준이 하나도 없으면 매년 칼슘·eGFR, 1~2년마다 DXA 로 추적하는 것이 받아들여진다. 시나칼세트·비스포스포네이트는 수술 적응이 있는데 수술할 수 없을 때, 티아지드는 칼슘을 더 올린다.",
     "of": "imaging-2026-0767",
     "changed": "혈청 칼슘 11.6 → 10.8 mg/dL(상한 + 0.6) — 다른 기준도 없어 수술 적응이 사라지고 정답이 부갑상샘절제술에서 정기 추적으로 바뀐다",
@@ -4603,10 +4603,10 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "다른 수술의 전 검사에서 고칼슘혈증을 처음 알게 된 경우",
     "stem": "58세 남자가 무릎 인공관절 수술을 앞두고 시행한 혈액검사에서 칼슘이 높아 의뢰되었다. 증상은 없고 신장결석·골절의 병력은 없으며 먹는 약은 없다. 혈압 130/80 mmHg 이고 진찰 소견은 정상이다. 이중에너지 X선 흡수계측법에서 요추 T 점수 -1.4, 대퇴경부 -1.2, 원위 요골 -1.6 이고 복부 초음파에서 결석은 없다. 크레아티닌 0.9 mg/dL(eGFR 88 mL/min/1.73 m²), 24시간 소변 칼슘 240 mg, 25-하이드록시비타민 D 30 ng/mL, 부갑상샘호르몬 104 pg/mL(참고치 15~65), 인 2.3 mg/dL, 혈청 칼슘 11.5 mg/dL(참고치 8.6~10.2)이다. 다음 처치로 가장 적절한 것은?",
     "options": [
-     "6~12개월마다 혈청 칼슘과 골밀도 추적",
-     "부갑상샘절제술",
-     "시나칼세트 투여",
      "비스포스포네이트 투여",
+     "부갑상샘절제술",
+     "6~12개월마다 혈청 칼슘과 골밀도 추적",
+     "시나칼세트 투여",
      "티아지드 이뇨제 투여"
     ],
     "answer": 2,
@@ -5471,12 +5471,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "63세 남자가 대장 내시경을 위해 하루 동안 금식하고 장 정결제를 마신 뒤 물 같은 설사를 스무 번 넘게 하고 기운이 없어 응급실에 왔다. 제2형 당뇨병으로 메트포르민과 엠파글리플로진을 먹어 왔으나 장 정결 사흘 전부터 엠파글리플로진은 끊었다. 혈압 116/72 mmHg, 맥박 102회/분, 호흡 22회/분, 체온 36.6 ℃이다. 혈당 142 mg/dL, 동맥혈 pH 7.29, 중탄산 15 mEq/L, 나트륨 140 mEq/L, 염소 116 mEq/L, 음이온차 9 mEq/L, β-하이드록시뷰티르산 0.4 mmol/L, 젖산 1.2 mmol/L, 크레아티닌 1.1 mg/dL 이다. 이 산증의 기전으로 가장 적절한 것은?",
     "options": [
      "간의 젖산 제거 감소",
+     "간의 포도당신생 억제",
      "장관 중탄산 소실",
      "신세관 수소이온 분비 장애",
-     "인슐린 감소·글루카곤 증가",
-     "간의 포도당신생 억제"
+     "인슐린 감소·글루카곤 증가"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "음이온차가 9 로 정상이고 염소가 116 으로 높은 고염소성 대사산증이며 케톤 · 젖산이 정상이다. 대량 설사로 장액의 중탄산이 빠진 것이 기전이다. 원래 문항에서는 음이온차가 커지고 β-하이드록시뷰티르산이 높아 케톤산증이었지만, 여기서는 그 단서가 없고 SGLT2 억제제도 미리 끊었다. 신세관산증도 음이온차 정상 산증이지만 설사라는 분명한 원인이 있어 먼저가 아니다.",
     "of": "kmle-2026-2059",
     "changed": "β-하이드록시뷰티르산 5.8 → 0.4, 음이온차 24 → 11, 혈청 염소 116 추가 → 정답이 인슐린 감소 · 글루카곤 증가에서 장관 중탄산 소실로",
@@ -5488,12 +5488,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "54세 여자가 복강경 담낭절제술 이틀 뒤 구역으로 거의 먹지 못하다가 숨이 차고 배가 아프다고 했다. 제2형 당뇨병으로 다파글리플로진과 메트포르민을 먹어 왔고 수술 전날까지 다파글리플로진을 먹었다. 혈압 108/66 mmHg, 맥박 112회/분, 호흡 30회/분, 체온 37.0 ℃이며 깊고 빠르게 숨을 쉰다. 젖산 1.6 mmol/L, β-하이드록시뷰티르산 6.2 mmol/L, 혈당 158 mg/dL, 동맥혈 pH 7.12, 중탄산 8 mEq/L, 음이온차 26 mEq/L, 크레아티닌 0.9 mg/dL 이다. 이 환자의 산증 기전으로 가장 적절한 것은?",
     "options": [
      "간의 젖산 제거 감소",
-     "장관 중탄산 소실",
-     "신세관 수소이온 분비 장애",
+     "간의 포도당신생 억제",
      "인슐린 감소·글루카곤 증가",
-     "간의 포도당신생 억제"
+     "신세관 수소이온 분비 장애",
+     "장관 중탄산 소실"
     ],
-    "answer": 4,
+    "answer": 3,
     "explanation": "음이온차 증가 산증에 β-하이드록시뷰티르산이 높고 젖산은 정상이며 혈당은 158 mg/dL 이다. 수술 전날까지 먹은 SGLT2 억제제가 포도당을 소변으로 빼 혈당을 낮게 유지하는 동안, 금식 · 수술 스트레스로 인슐린이 줄고 글루카곤이 늘어 케톤 생성이 일어난 정상혈당 당뇨병케톤산증이다. 환자 · 수술 · 약 이름이 달라도 결정적 단서(SGLT2 억제제 + 금식 + 케톤 상승 음이온차 산증 + 낮은 혈당)가 같아 답이 같다.",
     "of": "kmle-2026-2059",
     "changed": "남자 · 대장 내시경 금식 → 여자 · 담낭절제술 뒤 못 먹음, 약은 다파글리플로진, 검사 제시 순서를 바꿈 — 음이온차 산증 · 케톤 상승 · 혈당 250 미만은 남김 → 정답은 그대로 인슐린 감소 · 글루카곤 증가",
@@ -6084,9 +6084,9 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    "Physiology"
   ],
   "version": 2,
-  "updated": "2026-10-26",
+  "updated": "2026-12-11",
   "reviewStatus": "unreviewed",
-  "hash": "d9d6822ad4ca4af9",
+  "hash": "43e5cc331e09df1e",
   "summary": [
    "결론: 콜로이드 여포를 고리처럼 둘러싼 양성 세포 = 여포세포 → 호르몬 생산의 직접 자극 = 뇌하수체 전엽 TSH.",
    "시험 단서: 갑상샘 IHC(TPO·Tg)에서 여포 테두리가 갈색 + 「염색 세포를 가장 직접 자극하는 것은?」(TSH, follicular cell).",
@@ -6191,25 +6191,25 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    {
     "title": "판단 — 위치가 세포를, 세포가 자극을 정한다",
     "deep": false,
-    "html": "<ul>\n<li>갑상샘에는 내분비 세포가 둘이다. 콜로이드를 둘러싼 <strong>여포세포(follicular cell)</strong> 는 T4·T3 를 만들고, 여포 사이에 흩어진 <strong>C 세포(parafollicular cell)</strong> 는 칼시토닌을 만든다 <sup>[1 382장 p.2926]</sup>.</li>\n<li>TPO 는 여포세포 정단막의 효소라 <sup>[1 382장 p.2927]</sup> 염색이 여포마다 갈색 고리를 그린다 — 그 세포의 수용체는 기저측막의 TSH 수용체(TSH-R)다 <sup>[1 382장 p.2926]</sup>.</li>\n<li>「가장 직접」은 그 세포에 수용체가 있는 호르몬이다. TRH 는 TSH 를 거쳐서만 여포세포에 닿는다 <sup>[1 382장 p.2927]</sup>.</li>\n</ul>",
+    "html": "<ul>\n<li>갑상샘에는 내분비 세포가 둘이다. 콜로이드를 둘러싼 <strong>여포세포(follicular cell)</strong> 는 T4·T3 를 만들고, 여포 사이에 흩어진 <strong>C 세포(parafollicular cell)</strong> 는 칼시토닌을 만든다 <sup>[2 382장 p.2926]</sup>.</li>\n<li>TPO 는 여포세포 정단막의 효소라 <sup>[2 382장 p.2927]</sup> 염색이 여포마다 갈색 고리를 그린다 — 그 세포의 수용체는 기저측막의 TSH 수용체(TSH-R)다 <sup>[2 382장 p.2926]</sup>.</li>\n<li>「가장 직접」은 그 세포에 수용체가 있는 호르몬이다. TRH 는 TSH 를 거쳐서만 여포세포에 닿는다 <sup>[2 382장 p.2927]</sup>.</li>\n</ul>",
     "issue": false
    },
    {
     "title": "기전 — TRH 에서 TSH, TSH 에서 여포세포로",
     "deep": false,
-    "html": "<p>시상하부 TRH 가 뇌하수체 전엽 갑상샘자극세포의 TSH 생산을 자극하고, TSH 가 갑상샘호르몬 합성·분비를 자극한다. 갑상샘호르몬은 TRβ2 를 통해 TRH·TSH 를 누르며, 축의 「설정점」은 TSH 가 정한다 <sup>[1 382장 p.2927]</sup>.</p>\n<ul>\n<li><strong>여포세포 안</strong>: TSH-R 은 7회 막관통 G 단백 결합 수용체로 Gsα → 아데닐산고리화효소 → cAMP 를 올리고 포스포리파제 C 도 활성화한다 <sup>[1 382장 p.2928]</sup>. TSH 가 결합하면 내강의 Tg 가 다시 흡수되고 세포 안에서 분해되어 호르몬이 혈류로 나간다 <sup>[1 382장 p.2926]</sup>.</li>\n<li><strong>수용체 변이가 증명한다</strong>: 기능소실 변이는 갑상샘 형성저하·선천 갑상샘저하증, 기능획득 변이는 자율 기능 결절·가족성 갑상샘항진증을 만든다. 그레이브스병의 갑상샘자극 항체(TSI)도 같은 수용체를 자극한다 <sup>[1 382장 p.2928]</sup>.</li>\n<li><strong>다른 조절자</strong>: IGF-1·EGF·TGF-β 같은 국소 성장인자도 합성에 영향을 주지만 주된 호르몬 조절자는 TSH 다 <sup>[1 382장 p.2928]</sup>.</li>\n</ul>",
+    "html": "<p>시상하부 TRH 가 뇌하수체 전엽 갑상샘자극세포의 TSH 생산을 자극하고, TSH 가 갑상샘호르몬 합성·분비를 자극한다. 갑상샘호르몬은 TRβ2 를 통해 TRH·TSH 를 누르며, 축의 「설정점」은 TSH 가 정한다 <sup>[2 382장 p.2927]</sup>.</p>\n<ul>\n<li><strong>여포세포 안</strong>: TSH-R 은 7회 막관통 G 단백 결합 수용체로 Gsα → 아데닐산고리화효소 → cAMP 를 올리고 포스포리파제 C 도 활성화한다 <sup>[2 382장 p.2928]</sup>. TSH 가 결합하면 내강의 Tg 가 다시 흡수되고 세포 안에서 분해되어 호르몬이 혈류로 나간다 <sup>[2 382장 p.2926]</sup>.</li>\n<li><strong>수용체 변이가 증명한다</strong>: 기능소실 변이는 갑상샘 형성저하·선천 갑상샘저하증, 기능획득 변이는 자율 기능 결절·가족성 갑상샘항진증을 만든다. 그레이브스병의 갑상샘자극 항체(TSI)도 같은 수용체를 자극한다 <sup>[2 382장 p.2928]</sup>.</li>\n<li><strong>다른 조절자</strong>: IGF-1·EGF·TGF-β 같은 국소 성장인자도 합성에 영향을 주지만 주된 호르몬 조절자는 TSH 다 <sup>[2 382장 p.2928]</sup>.</li>\n</ul>",
     "issue": false
    },
    {
     "title": "가르는 소견 — 여포 테두리 vs 여포 사이",
     "deep": false,
-    "html": "<ul>\n<li><strong>여포세포 표지(TPO·Tg)</strong>: 여포를 한 층으로 둘러싼 입방상피가 양성, 여포 사이 간질은 음성. 문항 사진도 이 양상이다(HPA 병리의사 주석: 샘세포 강양성) <sup>[3†]</sup>.</li>\n<li><strong>C 세포 표지(칼시토닌)</strong>: 여포 사이에 하나씩·작은 무리로 흩어진 세포만 양성. C 세포는 샘 위 1/3 과 아래 2/3 경계에 가장 많다 <sup>[1 382장 p.2926]</sup>.</li>\n<li><strong>배경 수치의 한계</strong>: 정상 TSH·칼슘은 판단을 바꾸지 않는다 — 질문은 염색된 세포를 「무엇이」 움직이는지다. 정상 TSH 는 일차 갑상샘 이상을 대개 배제하지만, 시상하부·뇌하수체 병에서는 TSH 가 낮은 T4 에 부적절하게 낮음~정상이어서 TSH 단독으로 기능을 판단하지 않는다 <sup>[1 382장 p.2931]</sup> <sup>[1 382장 p.2932]</sup>.</li>\n</ul>",
+    "html": "<ul>\n<li><strong>여포세포 표지(TPO·Tg)</strong>: 여포를 한 층으로 둘러싼 입방상피가 양성, 여포 사이 간질은 음성. 문항 사진도 이 양상이다(HPA 병리의사 주석: 샘세포 강양성) <sup>[4 갑상샘 조직 요약]</sup>.</li>\n<li><strong>C 세포 표지(칼시토닌)</strong>: 여포 사이에 하나씩·작은 무리로 흩어진 세포만 양성. C 세포는 샘 위 1/3 과 아래 2/3 경계에 가장 많다 <sup>[2 382장 p.2926]</sup>.</li>\n<li><strong>배경 수치의 한계</strong>: 정상 TSH·칼슘은 판단을 바꾸지 않는다 — 질문은 염색된 세포를 「무엇이」 움직이는지다. 정상 TSH 는 일차 갑상샘 이상을 대개 배제하지만, 시상하부·뇌하수체 병에서는 TSH 가 낮은 T4 에 부적절하게 낮음~정상이어서 TSH 단독으로 기능을 판단하지 않는다 <sup>[2 382장 p.2931]</sup> <sup>[2 382장 p.2932]</sup>.</li>\n</ul>",
     "issue": false
    },
    {
     "title": "권고와 예외",
     "deep": false,
-    "html": "<ul>\n<li>「위치 → 세포 → 수용체 → 질문의 단계」 순서로 읽는다: 여포 테두리 = 여포세포 = TSH, 여포 사이 = C 세포 = 칼슘.</li>\n<li>TSH 는 반감기가 약 50분이라 한 번 측정으로 혈중 농도를 평가할 수 있다 <sup>[1 382장 p.2927]</sup>. 바이오틴은 면역측정에서 TSH 를 거짓으로 낮추므로 검사 전 최소 2일 끊는다 <sup>[1 382장 p.2931]</sup>.</li>\n<li>임신 초기 hCG 는 TSH-R 에 약하게 결합해 TSH 를 낮춘다 — 여포세포를 자극할 수 있는 다른 리간드의 예다 <sup>[1 382장 p.2929]</sup>.</li>\n</ul>",
+    "html": "<ul>\n<li>「위치 → 세포 → 수용체 → 질문의 단계」 순서로 읽는다: 여포 테두리 = 여포세포 = TSH, 여포 사이 = C 세포 = 칼슘.</li>\n<li>TSH 는 반감기가 약 50분이라 한 번 측정으로 혈중 농도를 평가할 수 있다 <sup>[2 382장 p.2927]</sup>. 바이오틴은 면역측정에서 TSH 를 거짓으로 낮추므로 검사 전 최소 2일 끊는다 <sup>[2 382장 p.2931]</sup>.</li>\n<li>임신 초기 hCG 는 TSH-R 에 약하게 결합해 TSH 를 낮춘다 — 여포세포를 자극할 수 있는 다른 리간드의 예다 <sup>[2 382장 p.2929]</sup>.</li>\n</ul>",
     "issue": false
    },
    {
@@ -6221,7 +6221,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    {
     "title": "왜 한 장기에 두 축인가",
     "deep": true,
-    "html": "<p>여포세포와 C 세포는 기원이 다르다. 여포세포는 TTF-1·PAX-8 같은 전사인자로 Tg·TPO·NIS·TSH-R 을 함께 켜는 갑상샘 고유 세포이고 <sup>[1 382장 p.2926]</sup>, C 세포는 새후체에서 온 신경능선 세포다 <sup>[1 382장 p.2926]</sup>. 그래서 여포세포는 뇌하수체 축(TSH)의 지배를, C 세포는 혈중 칼슘이라는 다른 신호를 따른다. 사진에서 어느 구획이 양성인지가 곧 어느 축의 질문인지를 알려 준다.</p>",
+    "html": "<p>여포세포와 C 세포는 기원이 다르다. 여포세포는 TTF-1·PAX-8 같은 전사인자로 Tg·TPO·NIS·TSH-R 을 함께 켜는 갑상샘 고유 세포이고 <sup>[2 382장 p.2926]</sup>, C 세포는 새후체에서 온 신경능선 세포다 <sup>[2 382장 p.2926]</sup>. 그래서 여포세포는 뇌하수체 축(TSH)의 지배를, C 세포는 혈중 칼슘이라는 다른 신호를 따른다. 사진에서 어느 구획이 양성인지가 곧 어느 축의 질문인지를 알려 준다.</p>",
     "issue": false
    }
   ],
@@ -6239,16 +6239,16 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
      [
       "여포세포(follicular cell)",
       "콜로이드 여포를 한 층으로 둘러쌈 — 갈색 고리",
-      "TPO(정단막)·Tg <sup>[1 382장 p.2927]</sup>",
-      "TSH — 기저측막 TSH-R(Gs → cAMP) <sup>[1 382장 p.2928]</sup>",
-      "T4·T3 <sup>[1 382장 p.2926]</sup>"
+      "TPO(정단막)·Tg <sup>[2 382장 p.2927]</sup>",
+      "TSH — 기저측막 TSH-R(Gs → cAMP) <sup>[2 382장 p.2928]</sup>",
+      "T4·T3 <sup>[2 382장 p.2926]</sup>"
      ],
      [
       "C 세포(parafollicular cell)",
-      "여포 사이에 하나씩·작은 무리로 흩어짐 <sup>[1 382장 p.2926]</sup>",
+      "여포 사이에 하나씩·작은 무리로 흩어짐 <sup>[2 382장 p.2926]</sup>",
       "칼시토닌",
-      "혈청 칼슘 상승(가스트린도) <sup>[2†]</sup>",
-      "칼시토닌(사람에서 역할 작음) <sup>[1 382장 p.2926]</sup>"
+      "혈청 칼슘 상승(가스트린도) <sup>[1 42장 p.778]</sup>",
+      "칼시토닌(사람에서 역할 작음) <sup>[2 382장 p.2926]</sup>"
      ]
     ],
     "note": "사진 문항 순서: ① 양성 세포가 여포 테두리인지 여포 사이인지 본다 ② 그 세포의 수용체(직접 자극)를 붙인다 ③ 질문이 「가장 직접」인지 「축의 맨 위」인지 확인한다."
@@ -6264,17 +6264,17 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
      [
       "TRH",
       "시상하부",
-      "뇌하수체 전엽 갑상샘자극세포 → TSH <sup>[1 382장 p.2927]</sup>"
+      "뇌하수체 전엽 갑상샘자극세포 → TSH <sup>[2 382장 p.2927]</sup>"
      ],
      [
       "TSH",
-      "뇌하수체 전엽 갑상샘자극세포 <sup>[1 382장 p.2926]</sup>",
-      "갑상샘 여포세포 TSH-R <sup>[1 382장 p.2928]</sup>"
+      "뇌하수체 전엽 갑상샘자극세포 <sup>[2 382장 p.2926]</sup>",
+      "갑상샘 여포세포 TSH-R <sup>[2 382장 p.2928]</sup>"
      ],
      [
       "T4·T3",
       "여포세포",
-      "TRβ2 로 TRH·TSH 음성 되먹임 <sup>[1 382장 p.2927]</sup>"
+      "TRβ2 로 TRH·TSH 음성 되먹임 <sup>[2 382장 p.2927]</sup>"
      ]
     ],
     "note": "「직접」을 묻는 문항에서 정답은 염색된 세포에 수용체가 있는 호르몬이다."
@@ -6283,34 +6283,34 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
   "pitfalls": [
    {
     "contrast": "TRH vs TSH — 「축의 맨 위가 가장 근본」",
-    "point": "TRH 는 뇌하수체 갑상샘자극세포의 TSH 생산을 자극하고, 여포세포를 움직이는 것은 TSH 다 <sup>[1 382장 p.2927]</sup>. 여포세포에 있는 수용체는 TSH-R 이다 <sup>[1 382장 p.2928]</sup> — 「가장 직접」은 한 단계 위가 아니라 그 세포의 수용체로 정한다.",
+    "point": "TRH 는 뇌하수체 갑상샘자극세포의 TSH 생산을 자극하고, 여포세포를 움직이는 것은 TSH 다 <sup>[2 382장 p.2927]</sup>. 여포세포에 있는 수용체는 TSH-R 이다 <sup>[2 382장 p.2928]</sup> — 「가장 직접」은 한 단계 위가 아니라 그 세포의 수용체로 정한다.",
     "exception": "질문이 염색 세포가 아니라 뇌하수체 갑상샘자극세포를 무엇이 자극하는지 묻는다면 TRH 가 답이다.",
     "cites": ""
    },
    {
     "contrast": "여포세포 vs C 세포 — 칼슘 상승",
-    "point": "칼슘 상승에 반응해 칼시토닌을 내는 것은 여포 사이에 흩어진 C 세포다 <sup>[1 382장 p.2926]</sup> <sup>[2†]</sup>. 여포 테두리를 고리처럼 따라가는 염색(TPO)은 여포세포이므로 칼슘은 답이 아니다.",
+    "point": "칼슘 상승에 반응해 칼시토닌을 내는 것은 여포 사이에 흩어진 C 세포다 <sup>[2 382장 p.2926]</sup> <sup>[1 42장 p.778]</sup>. 여포 테두리를 고리처럼 따라가는 염색(TPO)은 여포세포이므로 칼슘은 답이 아니다.",
     "exception": "칼시토닌 염색처럼 여포 사이의 흩어진 세포만 양성이면 혈청 칼슘 상승이 답이 된다.",
     "cites": ""
    },
    {
     "contrast": "가스트린 — C 세포 쪽 자극",
-    "point": "가스트린은 칼시토닌 분비를 늘리는 C 세포 쪽 자극이다 <sup>[2†]</sup>. 여포세포의 갑상샘호르몬 합성과는 연결되지 않는다.",
+    "point": "가스트린은 칼시토닌 분비를 늘리는 C 세포 쪽 자극이다(펜타가스트린이 강한 자극제) <sup>[1 42장 p.778]</sup>. 여포세포의 갑상샘호르몬 합성과는 연결되지 않는다.",
     "exception": "",
     "cites": ""
    },
    {
     "contrast": "ACTH — 다른 샘의 영양호르몬",
-    "point": "ACTH 는 뇌하수체 전엽 호르몬이지만 부신피질을 표적으로 한다 <sup>[2†]</sup>. 같은 전엽 호르몬이라는 것만으로 표적이 같지 않다 — 갑상샘 여포세포의 영양호르몬은 TSH 다 <sup>[1 382장 p.2928]</sup>.",
+    "point": "ACTH 는 뇌하수체 전엽 호르몬이지만 부신피질을 표적으로 한다 <sup>[1 37장 p.669 표 37-1]</sup>. 같은 전엽 호르몬이라는 것만으로 표적이 같지 않다 — 갑상샘 여포세포의 영양호르몬은 TSH 다 <sup>[2 382장 p.2928]</sup>.",
     "exception": "",
     "cites": ""
    }
   ],
   "diagramNotes": [
    "TPO·Tg·NIS 는 모두 여포세포 단백이다 — 어느 표지든 여포 테두리(또는 콜로이드)가 양성이면 여포세포 쪽이다. 단백별 염색 양상은 「갑상샘 IHC — 콜로이드를 채우면 타이로글로불린」 에서 다룬다.",
-   "TSH-R 은 7회 막관통 GPCR 로 Gsα → 아데닐산고리화효소 → cAMP 를 올리고, 포스포리파제 C 도 활성화한다 <sup>[1 382장 p.2928]</sup>.",
-   "TRH 는 TSH 의 주된 양성 조절자이고, 갑상샘호르몬은 TRβ2 로 TRH·TSH 를 누르는 지배적 조절자다 <sup>[1 382장 p.2927]</sup>.",
-   "IGF-1·EGF·TGF-β 등 국소 성장인자도 합성에 영향을 주지만 TSH 가 주된 호르몬 조절자다 <sup>[1 382장 p.2928]</sup>."
+   "TSH-R 은 7회 막관통 GPCR 로 Gsα → 아데닐산고리화효소 → cAMP 를 올리고, 포스포리파제 C 도 활성화한다 <sup>[2 382장 p.2928]</sup>.",
+   "TRH 는 TSH 의 주된 양성 조절자이고, 갑상샘호르몬은 TRβ2 로 TRH·TSH 를 누르는 지배적 조절자다 <sup>[2 382장 p.2927]</sup>.",
+   "IGF-1·EGF·TGF-β 등 국소 성장인자도 합성에 영향을 주지만 TSH 가 주된 호르몬 조절자다 <sup>[2 382장 p.2928]</sup>."
   ],
   "criteria": [
    {
@@ -6330,6 +6330,20 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    }
   ],
   "sources": [
+   {
+    "id": "katzung-14",
+    "org": "McGraw-Hill",
+    "title": "Basic & Clinical Pharmacology, 14th ed. — Ch 37 Hypothalamic & Pituitary Hormones · Ch 40 Gonadal Hormones · Ch 42 Agents That Affect Bone Mineral Homeostasis",
+    "kind": "textbook",
+    "citation": "Katzung BG (ed). Basic & Clinical Pharmacology, 14e. McGraw-Hill; 2018. 37장 p.669 표 37-1 · 42장 p.778",
+    "checked": "본문 대조(PC, 드라이브 PDF — 2026-12-11 미대조 표시 보강). p.669 표 37-1: ACTH(CRH 자극)의 표적은 부신피질, 산물은 코르티솔. p.778: 칼시토닌은 뼈·신장에서 혈청 칼슘·인을 낮추고 파골세포 골흡수를 억제, 펜타가스트린은 고칼슘혈증처럼 칼시토닌 분비의 강한 자극제(가스트린-칼시토닌의 생리적 관계 시사)",
+    "doi": "",
+    "pmid": "",
+    "verified": "text",
+    "year": "2018",
+    "checkedAt": "2026-12-11",
+    "url": ""
+   },
    {
     "id": "harrison-21",
     "org": "McGraw Hill",
@@ -6364,10 +6378,10 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "title": "TPO — tissue expression, Thyroid gland",
     "kind": "other",
     "citation": "",
-    "checked": "문항 영상의 출처 페이지. 풀 기록의 병리의사 주석(Glandular cells: high)만 확인, 페이지는 이 컨테이너에서 열지 않았다",
+    "checked": "누리집 대조(PC, 2026-12-11 미대조 표시 보강) — 갑상샘 요약: 샘세포 High, 「갑상샘 샘세포의 뚜렷한 세포질 발현」, 다른 세포형 염색 서술 없음; 항체 HPA007987 · HPA073226 · CAB009587 모두 샘세포 High",
     "doi": "",
     "pmid": "",
-    "verified": "citation",
+    "verified": "text",
     "year": "2026",
     "checkedAt": "2026-10-26",
     "url": "https://www.proteinatlas.org/ENSG00000115705-TPO/tissue/Thyroid+gland"
@@ -6398,13 +6412,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "A 58-year-old woman undergoes right thyroid lobectomy for a 2-cm follicular nodule. Serum thyroid-stimulating hormone and calcium concentrations are within normal limits. A section of the uninvolved thyroid is stained by immunohistochemistry for a peptide hormone. The follicular epithelium lining the colloid-filled follicles is unstained; positive cells lie singly and in small clusters in the interstitium between follicles. Secretion by the stained cells is most directly stimulated by which of the following?",
     "options": [
      "Thyroid-stimulating hormone from the anterior pituitary",
-     "A rise in serum ionized calcium concentration",
+     "Adrenocorticotropic hormone from the anterior pituitary",
      "Thyrotropin-releasing hormone acting directly on the gland",
      "Parathyroid hormone acting on bone",
-     "Adrenocorticotropic hormone from the anterior pituitary"
+     "A rise in serum ionized calcium concentration"
     ],
-    "answer": 2,
-    "explanation": "Cells scattered between the follicles, with the follicular epithelium negative, are parafollicular C cells, which make calcitonin [[harrison-21: 382장 p.2926]]; their secretion rises with serum calcium [[?guyton-14]]. In the original item the stain outlined each follicle (follicular cells, thyroid peroxidase), so TSH acting on the follicular-cell TSH receptor was the answer [[harrison-21: 382장 p.2928]] — moving the positive cells from the follicle rim to the interstitium is the single change that switches the answer. TRH acts on pituitary thyrotropes, and ACTH targets the adrenal cortex.",
+    "answer": 5,
+    "explanation": "Cells scattered between the follicles, with the follicular epithelium negative, are parafollicular C cells, which make calcitonin [[harrison-21: 382장 p.2926]]; their secretion rises with serum calcium [[katzung-14: 42장 p.778]]. In the original item the stain outlined each follicle (follicular cells, thyroid peroxidase), so TSH acting on the follicular-cell TSH receptor was the answer [[harrison-21: 382장 p.2928]] — moving the positive cells from the follicle rim to the interstitium is the single change that switches the answer. TRH acts on pituitary thyrotropes, and ACTH targets the adrenal cortex.",
     "of": "imaging-2026-0341",
     "changed": "양성 세포를 「콜로이드 여포를 고리처럼 둘러싼 세포(TPO)」에서 「여포 사이 간질에 하나씩·작은 무리로 흩어진 세포(칼시토닌)」로 바꿈 → 직접 자극이 TSH 에서 혈청 칼슘 상승으로 바뀜",
     "flip": true
@@ -6414,13 +6428,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 다른 여포세포 표지",
     "stem": "During parathyroidectomy for a parathyroid adenoma, a small wedge of adjacent normal thyroid is removed from a 45-year-old woman. Immunohistochemistry for thyroglobulin shows strong staining of the single layer of cuboidal cells that line each colloid-filled follicle, with weaker staining of the colloid; cells in the interstitium between follicles are negative. Binding of which of the following to a receptor on the basolateral membrane of the stained cells most directly increases their hormone synthesis?",
     "options": [
-     "Thyrotropin-releasing hormone",
-     "Calcitonin",
-     "Thyroid-stimulating hormone",
      "Parathyroid hormone",
-     "Somatostatin"
+     "Thyrotropin-releasing hormone",
+     "Somatostatin",
+     "Thyroid-stimulating hormone",
+     "Calcitonin"
     ],
-    "answer": 3,
+    "answer": 4,
     "explanation": "The stained cells line the colloid follicles, so they are follicular cells whatever the marker (thyroglobulin or thyroid peroxidase) [[harrison-21: 382장 p.2926]]. TSH binds its Gs-coupled receptor on their basolateral membrane, raising cAMP and driving thyroglobulin reabsorption and hormone release [[harrison-21: 382장 p.2926]] [[harrison-21: 382장 p.2928]]. TRH acts one step higher on pituitary thyrotropes [[harrison-21: 382장 p.2927]]; somatostatin suppresses TSH secretion rather than stimulating the gland [[harrison-21: 382장 p.2927]]; calcitonin is the product of C cells, and PTH acts on bone and kidney.",
     "of": "imaging-2026-0341",
     "changed": "나이·성별·수술 이유(우연 발견 결절 → 갑상샘 주변 부갑상샘 선종 수술 중 생검)·염색 대상(TPO → 타이로글로불린)·물음 표현을 바꾸고 「여포를 둘러싼 세포가 양성」은 그대로 → 답은 여전히 TSH",
@@ -7000,9 +7014,9 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    "Physiology"
   ],
   "version": 3,
-  "updated": "2026-11-26",
+  "updated": "2026-12-11",
   "reviewStatus": "unreviewed",
-  "hash": "72272d9a7ed3ef36",
+  "hash": "2d5ec2554003a91b",
   "summary": [
    "결론: 여포 내강 콜로이드 전체가 균질하게 갈색이면 타이로글로불린(T4·T3 의 골격이자 저장형)이다.",
    "시험 단서: 정상 갑상샘 IHC 사진 + 「염색된 단백질의 기능은?」(thyroglobulin, colloid, TPO).",
@@ -7119,13 +7133,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    {
     "title": "판단 — 왜 타이로글로불린이 먼저인가",
     "deep": false,
-    "html": "<ul>\n<li>기능을 떠올리기 전에 「갈색의 자리」부터 본다 — 내강 / 막의 선 / 점상 세포 / 없음.</li>\n<li>TPO 는 요오드를 붙이는 효소지만 정단막에 박힌 막단백이라 내강 경계의 선으로 남는다 <sup>[1 382장 p.2927]</sup>.</li>\n<li>내강을 균질하게 채우는 것은 그 효소가 작용하는 재료이자 저장형인 Tg 다 <sup>[1 382장 p.2926–2927]</sup>.</li>\n</ul>",
+    "html": "<ul>\n<li>기능을 떠올리기 전에 「갈색의 자리」부터 본다 — 내강 / 막의 선 / 점상 세포 / 없음.</li>\n<li>TPO 는 요오드를 붙이는 효소지만 정단막에 박힌 막단백이라 내강 경계의 선으로 남는다 <sup>[2 382장 p.2927]</sup>.</li>\n<li>내강을 균질하게 채우는 것은 그 효소가 작용하는 재료이자 저장형인 Tg 다 <sup>[2 382장 p.2926–2927]</sup>.</li>\n</ul>",
     "issue": false
    },
    {
     "title": "기전 — 요오드에서 콜로이드의 호르몬까지",
     "deep": false,
-    "html": "<p><strong>정상 구조.</strong> 갑상샘은 여포세포가 한 층으로 둘러싼 둥근 여포들로 이루어지고, 여포 안은 단백질이 풍부한 콜로이드로 차 있다. 콜로이드에는 갑상샘호르몬의 단백 전구체인 Tg 가 대량으로 들어 있다. 여포세포는 극성이 있어 기저측막은 혈류를, 정단막은 여포 내강을 향한다 <sup>[1 382장 p.2926]</sup>.</p>\n<p><strong>합성의 순서.</strong> ① 요오드 들이기 — NIS 가 기저측막에서 혈중 요오드를 세포 안으로 끌어들인다. 요오드가 모자라면 NIS 가 늘고, 넘치면 줄어든다 <sup>[1 382장 p.2927]</sup>. ② 내강으로 — 정단막의 pendrin 이 요오드를 내강으로 내보낸다. ③ 유기화 — 정단막에서 TPO 가 DUOX 가 만든 H₂O₂ 로 요오드를 산화해, 내강으로 분비된 Tg(660 kDa 이량체)의 특정 타이로신 잔기에 붙인다. ④ 짝지음 — 요오드타이로신 둘이 에테르 결합으로 이어져 T4 또는 T3 가 되며, 이 반응도 TPO 가 촉매한다 <sup>[1 382장 p.2927]</sup>. ⑤ 저장과 방출 — 호르몬을 품은 Tg 는 콜로이드로 저장되었다가, TSH 자극으로 세포 안에 다시 흡수되어 리소좀에서 분해되며 T4·T3 를 내놓는다. 짝지어지지 못한 MIT·DIT 의 요오드는 탈할로겐효소가 재활용한다 <sup>[1 382장 p.2926–2928]</sup>.</p>\n<p><strong>어디가 고장 나면.</strong> 선천 갑상샘저하증의 합성 결함은 드물지만 대부분 TPO·Tg 의 열성 돌연변이이며, NIS·pendrin·H₂O₂ 생성 결함도 있다. 호르몬을 못 만들면 TSH 가 올라 큰 갑상샘종이 생긴다 <sup>[1 382장 p.2928]</sup>.</p>\n<p><strong>같은 샘의 다른 세포.</strong> C 세포는 신경능선(후새체) 유래로 샘 전체에 흩어져 있고(윗 1/3 과 아래 2/3 경계에 가장 많다) 칼슘을 낮추는 칼시토닌을 만든다. 사람의 칼슘 항상성에서 역할은 작지만 수질암과 관련돼 중요하다 <sup>[1 382장 p.2926]</sup>.</p>\n<p><strong>혈중 운반.</strong> 분비된 T4·T3 는 TBG·트랜스티레틴·알부민에 붙어 돈다. TBG 는 농도가 낮아도(1–2 mg/dL) 친화도가 높아 결합 호르몬의 약 80 %를 나른다 <sup>[1 382장 p.2929]</sup>. TBG 는 간에서 만들어지는 혈장 단백이다 <sup>[2†]</sup>.</p>",
+    "html": "<p><strong>정상 구조.</strong> 갑상샘은 여포세포가 한 층으로 둘러싼 둥근 여포들로 이루어지고, 여포 안은 단백질이 풍부한 콜로이드로 차 있다. 콜로이드에는 갑상샘호르몬의 단백 전구체인 Tg 가 대량으로 들어 있다. 여포세포는 극성이 있어 기저측막은 혈류를, 정단막은 여포 내강을 향한다 <sup>[2 382장 p.2926]</sup>.</p>\n<p><strong>합성의 순서.</strong> ① 요오드 들이기 — NIS 가 기저측막에서 혈중 요오드를 세포 안으로 끌어들인다. 요오드가 모자라면 NIS 가 늘고, 넘치면 줄어든다 <sup>[2 382장 p.2927]</sup>. ② 내강으로 — 정단막의 pendrin 이 요오드를 내강으로 내보낸다. ③ 유기화 — 정단막에서 TPO 가 DUOX 가 만든 H₂O₂ 로 요오드를 산화해, 내강으로 분비된 Tg(660 kDa 이량체)의 특정 타이로신 잔기에 붙인다. ④ 짝지음 — 요오드타이로신 둘이 에테르 결합으로 이어져 T4 또는 T3 가 되며, 이 반응도 TPO 가 촉매한다 <sup>[2 382장 p.2927]</sup>. ⑤ 저장과 방출 — 호르몬을 품은 Tg 는 콜로이드로 저장되었다가, TSH 자극으로 세포 안에 다시 흡수되어 리소좀에서 분해되며 T4·T3 를 내놓는다. 짝지어지지 못한 MIT·DIT 의 요오드는 탈할로겐효소가 재활용한다 <sup>[2 382장 p.2926–2928]</sup>.</p>\n<p><strong>어디가 고장 나면.</strong> 선천 갑상샘저하증의 합성 결함은 드물지만 대부분 TPO·Tg 의 열성 돌연변이이며, NIS·pendrin·H₂O₂ 생성 결함도 있다. 호르몬을 못 만들면 TSH 가 올라 큰 갑상샘종이 생긴다 <sup>[2 382장 p.2928]</sup>.</p>\n<p><strong>같은 샘의 다른 세포.</strong> C 세포는 신경능선(후새체) 유래로 샘 전체에 흩어져 있고(윗 1/3 과 아래 2/3 경계에 가장 많다) 칼슘을 낮추는 칼시토닌을 만든다. 사람의 칼슘 항상성에서 역할은 작지만 수질암과 관련돼 중요하다 <sup>[2 382장 p.2926]</sup>.</p>\n<p><strong>혈중 운반.</strong> 분비된 T4·T3 는 TBG·트랜스티레틴·알부민에 붙어 돈다. TBG 는 농도가 낮아도(1–2 mg/dL) 친화도가 높아 결합 호르몬의 약 80 %를 나른다 <sup>[2 382장 p.2929]</sup>. TBG 는 간에서 만들어지는 혈장 단백이다 — 에스트로겐이 간에 작용하면 TBG 가 늘어난다 <sup>[1 40장 p.725]</sup>.</p>",
     "issue": false
    },
    {
@@ -7137,7 +7151,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    {
     "title": "선택 — 같은 단백질이 검사·치료로 쓰이는 자리",
     "deep": false,
-    "html": "<p>정상 조직 IHC 판독 외에, 같은 단백질들이 혈청 검사로 쓰이는 자리를 함께 묶는다.</p>\n<ul>\n<li><strong>혈청 Tg</strong>: 주 용도는 분화 갑상샘암 추적 — 전절제·방사성요오드 제거 뒤 항-Tg 항체가 없을 때 &lt;0.2 ng/mL 이어야 하고 측정되면 불완전 제거나 재발이다. 외인성 호르몬 복용을 뺀 모든 갑상샘중독증에서 오르고, 갑상샘염에서는 조직 파괴로 특히 높다 <sup>[1 382장 p.2932]</sup>.</li>\n<li><strong>항-TPO 항체</strong>: 자가면역 갑상샘병 선별의 기본. 항-Tg 항체만 단독 양성인 경우는 드물어 항-TPO 만 재도 된다. 자가면역 갑상샘저하증 거의 전부, Graves 병의 최대 80 %가 양성 <sup>[1 382장 p.2932]</sup>.</li>\n<li><strong>방사성요오드 흡수·스캔</strong>: NIS 가 갑상샘에 선택적으로 많아 가능하다 <sup>[1 382장 p.2927]</sup>.</li>\n<li><strong>TBG</strong>: 에스트로겐·임신으로 늘어 총 T4 를 올린다 — 유리 호르몬 해석이 필요한 이유 <sup>[1 382장 p.2929]</sup>.</li>\n</ul>\n<p>이 목표는 기전·판독이라 직접 치료 선택은 없다. 다만 단백질의 자리가 치료로 이어진다: NIS 가 있어 방사성요오드로 갑상샘기능항진증을 치료하고 갑상샘암을 제거할 수 있으며 <sup>[1 382장 p.2927]</sup>, 제거 뒤에는 Tg 로 반응을 확인·재평가한다(항체 음성 전제) <sup>[1 382장 p.2932]</sup>.</p>",
+    "html": "<p>정상 조직 IHC 판독 외에, 같은 단백질들이 혈청 검사로 쓰이는 자리를 함께 묶는다.</p>\n<ul>\n<li><strong>혈청 Tg</strong>: 주 용도는 분화 갑상샘암 추적 — 전절제·방사성요오드 제거 뒤 항-Tg 항체가 없을 때 &lt;0.2 ng/mL 이어야 하고 측정되면 불완전 제거나 재발이다. 외인성 호르몬 복용을 뺀 모든 갑상샘중독증에서 오르고, 갑상샘염에서는 조직 파괴로 특히 높다 <sup>[2 382장 p.2932]</sup>.</li>\n<li><strong>항-TPO 항체</strong>: 자가면역 갑상샘병 선별의 기본. 항-Tg 항체만 단독 양성인 경우는 드물어 항-TPO 만 재도 된다. 자가면역 갑상샘저하증 거의 전부, Graves 병의 최대 80 %가 양성 <sup>[2 382장 p.2932]</sup>.</li>\n<li><strong>방사성요오드 흡수·스캔</strong>: NIS 가 갑상샘에 선택적으로 많아 가능하다 <sup>[2 382장 p.2927]</sup>.</li>\n<li><strong>TBG</strong>: 에스트로겐·임신으로 늘어 총 T4 를 올린다 — 유리 호르몬 해석이 필요한 이유 <sup>[2 382장 p.2929]</sup>.</li>\n</ul>\n<p>이 목표는 기전·판독이라 직접 치료 선택은 없다. 다만 단백질의 자리가 치료로 이어진다: NIS 가 있어 방사성요오드로 갑상샘기능항진증을 치료하고 갑상샘암을 제거할 수 있으며 <sup>[2 382장 p.2927]</sup>, 제거 뒤에는 Tg 로 반응을 확인·재평가한다(항체 음성 전제) <sup>[2 382장 p.2932]</sup>.</p>",
     "issue": false
    },
    {
@@ -7155,7 +7169,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    {
     "title": "왜 Tg 는 세포 밖에 저장되나",
     "deep": true,
-    "html": "<p>대부분의 호르몬은 만들어진 뒤 곧 분비되지만, 갑상샘은 원료인 요오드의 공급이 불규칙하다. 그래서 호르몬을 이미 품은 거대한 단백질(Tg)을 세포 밖 내강에 몇 주치 쌓아 두고, 필요할 때 TSH 신호로 조금씩 다시 삼켜 분해한다 <sup>[1 382장 p.2926–2928]</sup>. 요오드화가 세포 안이 아니라 내강 쪽 정단막에서 일어나는 것도 이 설계와 맞물린다 — 반응성 요오드와 H₂O₂ 를 세포질에서 떼어 놓는다. 이 구조 때문에 여포가 깨지는 갑상샘염에서는 저장된 Tg 와 호르몬이 한꺼번에 새어 나와 일시적 갑상샘중독증과 Tg 상승이 함께 온다 <sup>[1 382장 p.2932]</sup>.</p>",
+    "html": "<p>대부분의 호르몬은 만들어진 뒤 곧 분비되지만, 갑상샘은 원료인 요오드의 공급이 불규칙하다. 그래서 호르몬을 이미 품은 거대한 단백질(Tg)을 세포 밖 내강에 몇 주치 쌓아 두고, 필요할 때 TSH 신호로 조금씩 다시 삼켜 분해한다 <sup>[2 382장 p.2926–2928]</sup>. 요오드화가 세포 안이 아니라 내강 쪽 정단막에서 일어나는 것도 이 설계와 맞물린다 — 반응성 요오드와 H₂O₂ 를 세포질에서 떼어 놓는다. 이 구조 때문에 여포가 깨지는 갑상샘염에서는 저장된 Tg 와 호르몬이 한꺼번에 새어 나와 일시적 갑상샘중독증과 Tg 상승이 함께 온다 <sup>[2 382장 p.2932]</sup>.</p>",
     "issue": false
    }
   ],
@@ -7172,38 +7186,38 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "rows": [
      [
       "타이로글로불린(Tg)",
-      "여포세포가 합성 → 내강으로 분비, 콜로이드에 저장 <sup>[1 382장 p.2926]</sup>",
+      "여포세포가 합성 → 내강으로 분비, 콜로이드에 저장 <sup>[2 382장 p.2926]</sup>",
       "여포 내강 콜로이드 전체가 균질하게 강양성 + 여포세포질",
-      "타이로신 잔기가 요오드화·짝지음되어 T4·T3 의 골격 <sup>[1 382장 p.2927]</sup>",
-      "분화암 전절제·제거 뒤 재발 표지, 갑상샘염에서 상승 <sup>[1 382장 p.2932]</sup>"
+      "타이로신 잔기가 요오드화·짝지음되어 T4·T3 의 골격 <sup>[2 382장 p.2927]</sup>",
+      "분화암 전절제·제거 뒤 재발 표지, 갑상샘염에서 상승 <sup>[2 382장 p.2932]</sup>"
      ],
      [
       "갑상샘과산화효소(TPO)",
-      "여포세포 정단막 <sup>[1 382장 p.2927]</sup>",
+      "여포세포 정단막 <sup>[2 382장 p.2927]</sup>",
       "내강 쪽 세포 경계를 따라 얇은 선, 콜로이드는 음성",
-      "요오드 산화·유기화, 요오드타이로신 짝지음 <sup>[1 382장 p.2927]</sup>",
-      "자가면역 갑상샘병 항체의 표적 <sup>[1 382장 p.2932]</sup>"
+      "요오드 산화·유기화, 요오드타이로신 짝지음 <sup>[2 382장 p.2927]</sup>",
+      "자가면역 갑상샘병 항체의 표적 <sup>[2 382장 p.2932]</sup>"
      ],
      [
       "나트륨-요오드 공동수송체(NIS)",
-      "여포세포 기저측막 <sup>[1 382장 p.2927]</sup>",
+      "여포세포 기저측막 <sup>[2 382장 p.2927]</sup>",
       "혈관 쪽 세포 경계를 따라 선",
-      "요오드를 세포 안으로 능동 흡수 <sup>[1 382장 p.2927]</sup>",
-      "방사성요오드 스캔·치료·암 제거의 근거 <sup>[1 382장 p.2927]</sup>"
+      "요오드를 세포 안으로 능동 흡수 <sup>[2 382장 p.2927]</sup>",
+      "방사성요오드 스캔·치료·암 제거의 근거 <sup>[2 382장 p.2927]</sup>"
      ],
      [
       "칼시토닌",
-      "여포 사이에 흩어진 C 세포(신경능선 유래) <sup>[1 382장 p.2926]</sup>",
+      "여포 사이에 흩어진 C 세포(신경능선 유래) <sup>[2 382장 p.2926]</sup>",
       "소수 세포의 세포질에 점상, 콜로이드 음성",
-      "혈중 칼슘 저하(사람에서 역할 작음) <sup>[1 382장 p.2926]</sup>",
-      "수질암과 관련 <sup>[1 382장 p.2926]</sup>"
+      "혈중 칼슘 저하(사람에서 역할 작음) <sup>[2 382장 p.2926]</sup>",
+      "수질암과 관련 <sup>[2 382장 p.2926]</sup>"
      ],
      [
       "티록신결합글로불린(TBG)",
-      "혈장 운반단백(간 합성 <sup>[2†]</sup>)",
+      "혈장 운반단백(간 합성 <sup>[1 40장 p.725]</sup>)",
       "갑상샘 조직에 염색 없음",
-      "결합 호르몬의 ~80 % 운반 <sup>[1 382장 p.2929]</sup>",
-      "에스트로겐·임신에서 증가 → 총 T4 상승 <sup>[1 382장 p.2929]</sup>"
+      "결합 호르몬의 ~80 % 운반 <sup>[2 382장 p.2929]</sup>",
+      "에스트로겐·임신에서 증가 → 총 T4 상승 <sup>[2 382장 p.2929]</sup>"
      ]
     ],
     "note": "면역조직화학은 단백질의 「위치」를 보여 준다. 저장 단백(내강) · 막단백(선) · 다른 세포의 산물(점상) · 혈장 단백(없음)의 네 갈래로 먼저 나눈다."
@@ -7243,34 +7257,34 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
   "pitfalls": [
    {
     "contrast": "타이로글로불린 vs 갑상샘과산화효소 — 「갑상샘호르몬 합성의 핵심 = TPO」",
-    "point": "TPO 는 요오드를 산화해 타이로신에 붙이고 짝짓는 효소지만 정단막에 박힌 막단백이라 염색은 세포 경계의 선으로 남는다. 여포 내강(세포 밖)을 균질하게 채우는 단백은 그 효소가 작용하는 재료이자 저장형인 타이로글로불린이다 <sup>[1 382장 p.2926–2927]</sup>. 기능을 떠올리기 전에 염색이 「내강」인지 「막」인지부터 본다.",
+    "point": "TPO 는 요오드를 산화해 타이로신에 붙이고 짝짓는 효소지만 정단막에 박힌 막단백이라 염색은 세포 경계의 선으로 남는다. 여포 내강(세포 밖)을 균질하게 채우는 단백은 그 효소가 작용하는 재료이자 저장형인 타이로글로불린이다 <sup>[2 382장 p.2926–2927]</sup>. 기능을 떠올리기 전에 염색이 「내강」인지 「막」인지부터 본다.",
     "exception": "콜로이드가 비어 있고 내강 쪽 경계만 선으로 갈색이면 TPO 가 맞다.",
     "cites": ""
    },
    {
     "contrast": "NIS vs TPO — 둘 다 막단백, 어느 쪽 막인가",
-    "point": "NIS 는 혈관 쪽 기저측막에서 요오드를 들이고, TPO·pendrin 은 내강 쪽 정단막에서 일한다 <sup>[1 382장 p.2927]</sup>. 선상 염색이 여포의 바깥 둘레인지 안쪽 둘레인지가 둘을 가른다.",
+    "point": "NIS 는 혈관 쪽 기저측막에서 요오드를 들이고, TPO·pendrin 은 내강 쪽 정단막에서 일한다 <sup>[2 382장 p.2927]</sup>. 선상 염색이 여포의 바깥 둘레인지 안쪽 둘레인지가 둘을 가른다.",
     "exception": "저배율 조직 마이크로어레이에서는 두 막을 구별하기 어렵다 — 그럴 때는 문항의 다른 정보(분포·설명)를 쓴다.",
     "cites": ""
    },
    {
     "contrast": "칼시토닌 — 갑상샘에 있지만 여포세포 산물이 아니다",
-    "point": "C 세포는 신경능선 유래로 여포 사이에 흩어져 있어 염색이 점상으로 드문드문 나온다 <sup>[1 382장 p.2926]</sup>. 여포 전체·콜로이드가 물들면 칼시토닌이 아니다.",
+    "point": "C 세포는 신경능선 유래로 여포 사이에 흩어져 있어 염색이 점상으로 드문드문 나온다 <sup>[2 382장 p.2926]</sup>. 여포 전체·콜로이드가 물들면 칼시토닌이 아니다.",
     "exception": "수질암 조직에서는 칼시토닌 양성 세포가 덩어리를 이룬다.",
     "cites": ""
    },
    {
     "contrast": "TBG — 갑상샘호르몬과 결합하지만 갑상샘 단백이 아니다",
-    "point": "TBG 는 혈장에서 T4·T3 를 나르는 운반단백이다 <sup>[1 382장 p.2929]</sup>. 갑상샘 조직에서 합성·저장되지 않아 여포·콜로이드에 염색되지 않는다.",
+    "point": "TBG 는 혈장에서 T4·T3 를 나르는 운반단백이다 <sup>[2 382장 p.2929]</sup>. 갑상샘 조직에서 합성·저장되지 않아 여포·콜로이드에 염색되지 않는다.",
     "exception": "",
     "cites": ""
    }
   ],
   "diagramNotes": [
-   "여포세포질이 함께 물드는 것은 Tg 를 합성·재흡수하는 세포라서다 — 콜로이드 염색이 있으면 세포질 양성은 Tg 판단을 흔들지 않는다 <sup>[1 382장 p.2926]</sup>.",
+   "여포세포질이 함께 물드는 것은 Tg 를 합성·재흡수하는 세포라서다 — 콜로이드 염색이 있으면 세포질 양성은 Tg 판단을 흔들지 않는다 <sup>[2 382장 p.2926]</sup>.",
    "갈색 자리 네 갈래: 콜로이드 전체 균질 / 세포 경계의 선 / 여포 사이 점상 세포 / 모두 음성.",
    "TSH 수치(정상)는 염색 판독을 바꾸지 않는다 — 문항의 배경 정보다.",
-   "pendrin 도 정단막 단백(요오드를 내강으로 내보냄)이라 TPO 와 같은 선상 양상이 나온다 <sup>[1 382장 p.2927]</sup>."
+   "pendrin 도 정단막 단백(요오드를 내강으로 내보냄)이라 TPO 와 같은 선상 양상이 나온다 <sup>[2 382장 p.2927]</sup>."
   ],
   "criteria": [
    {
@@ -7290,6 +7304,20 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    }
   ],
   "sources": [
+   {
+    "id": "katzung-14",
+    "org": "McGraw-Hill",
+    "title": "Basic & Clinical Pharmacology, 14th ed. — Ch 37 Hypothalamic & Pituitary Hormones · Ch 40 Gonadal Hormones · Ch 42 Agents That Affect Bone Mineral Homeostasis",
+    "kind": "textbook",
+    "citation": "Katzung BG (ed). Basic & Clinical Pharmacology, 14e. McGraw-Hill; 2018. 38장 p.688 · 40장 p.725",
+    "checked": "본문 대조(PC, 드라이브 PDF — 2026-12-11 미대조 표시 보강). p.688: T4·T3 는 주로 TBG 에 가역 결합, 유리형은 T4 0.04 %·T3 0.4 %. p.725: 에스트로겐이 간에 작용해 트랜스코르틴·TBG·SHBG·트랜스페린 등 순환 단백이 늘어 총 티록신 등이 오른다(TBG 의 간 생산을 뒷받침). 「간에서 만든다」를 직접 쓴 문장은 아니다",
+    "doi": "",
+    "pmid": "",
+    "verified": "text",
+    "year": "2018",
+    "checkedAt": "2026-12-11",
+    "url": ""
+   },
    {
     "id": "harrison-21",
     "org": "McGraw Hill",
@@ -7357,11 +7385,11 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 점상 분포의 여포 사이 세포",
     "stem": "47세 여자가 갑상샘 왼엽의 3 cm 결절로 왼쪽 갑상샘엽절제술을 받았다. 수술 전 갑상샘기능검사는 정상이었다. 결절에서 떨어진 정상 갑상샘 조직에 한 가지 단백질에 대한 면역조직화학염색을 시행하였다. 여포 내강의 콜로이드는 염색되지 않았고 여포상피도 대부분 음성이었으나, 여포와 여포 사이에 드문드문 흩어진 크고 옅은 세포들의 세포질만 갈색으로 염색되었다. 염색된 단백질의 기능으로 가장 적절한 것은?",
     "options": [
-     "타이로신 잔기가 요오드화되어 갑상샘호르몬의 골격이 된다",
-     "요오드를 산화해 타이로신 잔기에 결합시킨다",
      "나트륨 농도기울기를 이용해 요오드를 세포 안으로 들여온다",
+     "혈장에서 티록신과 결합해 운반한다",
+     "요오드를 산화해 타이로신 잔기에 결합시킨다",
      "혈중 칼슘 농도를 낮춘다",
-     "혈장에서 티록신과 결합해 운반한다"
+     "타이로신 잔기가 요오드화되어 갑상샘호르몬의 골격이 된다"
     ],
     "answer": 4,
     "explanation": "콜로이드와 여포상피가 음성이고 여포 사이에 흩어진 소수 세포만 양성이면 여포세포의 단백이 아니라 C 세포의 산물이다. C 세포는 신경능선에서 유래해 갑상샘 전체에 흩어져 있고 칼슘을 낮추는 호르몬인 칼시토닌을 만든다 [[harrison-21: 382장 p.2926]]. 원래 문항은 콜로이드가 균질하게 물들어 저장 단백인 타이로글로불린이 답이었다 — 같은 조직이라도 「갈색이 어디에 있는가」가 답을 바꾼다. TPO·NIS 는 막을 따라 선으로, TBG 는 갑상샘 조직에 염색되지 않는다.",
@@ -8268,13 +8296,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 2.8 cm 고형 등에코 결절, 그러나 TSH 정상",
     "stem": "51세 여자가 건강검진 초음파에서 갑상선 혹이 발견되어 왔다. 목의 통증, 삼킴곤란, 쉰 목소리는 없고 두근거림이나 체중 변화도 없다. 목에 방사선을 쬔 적이 없고 갑상선암 가족력도 없다. 오른쪽 목에 3 cm 정도의 부드러운 결절이 만져지며 삼킬 때 함께 움직인다. 갑상선 자극 호르몬 1.9 mIU/L(참고치 0.4–4.5), 유리 T4 1.1 ng/dL(0.8–1.8). 초음파에서 오른쪽 엽에 2.8 cm 고형 등에코 결절이 있고 경계가 매끈하며 미세석회화와 경부 림프절 비대는 없다. 다음 단계로 가장 적절한 것은?",
     "options": [
+     "갑상선 핵의학 스캔",
+     "6개월 뒤 초음파 추적 검사",
      "초음파 유도 미세침흡인검사",
      "레보티록신 억제 치료",
-     "갑상선 오른쪽 엽절제술",
-     "갑상선 핵의학 스캔",
-     "6개월 뒤 초음파 추적 검사"
+     "갑상선 오른쪽 엽절제술"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "원 문항과 달리 TSH 가 정상이라 자율 기능 결절을 찾는 스캔은 필요 없다. 의심 소견 없는 고형 등에코 결절은 낮은 의심(K-TIRADS 3)으로 2 cm 를 넘으면(ACR TR3 는 2.5 cm 이상) 미세침흡인검사 대상이고 2.8 cm 이므로 세포검사가 다음 단계다. 세포 진단 없이 수술하거나 레보티록신으로 억제하지 않는다.",
     "of": "kmle-2026-1996",
     "changed": "TSH 0.04 → 1.9 mIU/L(정상), 유리 T4 1.1 ng/dL → 스캔이 필요 없어 크기·초음파 기준(낮은의심 > 2 cm)대로 정답이 핵의학 스캔에서 미세침흡인검사로 바뀐다",
@@ -8285,13 +8313,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "스스로 혹을 만져 온 남자, 같은 TSH 억제 단서",
     "stem": "47세 남자가 면도하다 왼쪽 목에 혹이 만져져서 왔다. 통증과 삼킴곤란은 없다. 최근 손이 조금 떨리지만 체중은 그대로다. 왼쪽 목에 3 cm 남짓의 결절이 만져지고 삼킬 때 함께 움직인다. 눈 돌출은 없다. 초음파에서 왼쪽 엽에 3.2 cm 고형 등에코 결절이 있고 경계가 매끈하며 미세석회화와 림프절 비대는 없다. 유리 T4 1.7 ng/dL(0.8–1.8), 총 T3 175 ng/dL(80–180), 갑상선 자극 호르몬 0.02 mIU/L(0.4–4.5), 갑상선 자극 호르몬 수용체 항체 음성. 다음 단계로 가장 적절한 것은?",
     "options": [
-     "6개월 뒤 초음파 추적 검사",
-     "갑상선 핵의학 스캔",
-     "초음파 유도 미세침흡인검사",
      "갑상선 왼쪽 엽절제술",
-     "메티마졸 투여"
+     "6개월 뒤 초음파 추적 검사",
+     "초음파 유도 미세침흡인검사",
+     "메티마졸 투여",
+     "갑상선 핵의학 스캔"
     ],
-    "answer": 2,
+    "answer": 5,
     "explanation": "환자와 발견 경위는 달라도 TSH 가 억제된 큰 고형 결절이라는 단서는 같다. 자율 기능 결절일 수 있으므로 세포검사 전에 스캔으로 열결절인지 확인한다. 열결절이면 세포검사를 생략하고 기능 항진 치료를 정하며, 냉결절이면 미세침흡인검사를 한다. 유리 T4 가 정상인 준임상 항진이라 지금 바로 항갑상선제를 쓸 단계도 아니다.",
     "of": "kmle-2026-1996",
     "changed": "54세 여자의 검진 발견 → 47세 남자가 스스로 만진 왼쪽 3.2 cm 결절, 검사 제시 순서를 바꿈 — TSH 억제·유리 T4 정상·수용체 항체 음성인 큰 고형 결절이라는 단서는 그대로라 답은 핵의학 스캔",

@@ -259,13 +259,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 바이러스 뒤 심장막염, 삼출이 심장을 누르는 경우",
     "stem": "31세 남자가 열흘 전부터 가슴 한가운데가 찌르듯 아프다가 오늘 숨이 차고 어지러워 응급실에 왔다. 2주 전 감기를 앓았다. 혈압 84/62 mmHg, 맥박 124회/분, 호흡 26회/분, 체온 37.6 ℃. 목정맥이 확장되어 있고 심음이 멀게 들린다. 들숨 때 수축기 혈압이 18 mmHg 떨어진다. 심전도는 동빈맥, 낮은 QRS 전압과 QRS 크기가 박동마다 바뀐다. 심장초음파에서 심장 둘레에 많은 액체가 있고 확장기에 우심실 자유벽이 안쪽으로 꺼진다. 가장 적절한 처치는?",
     "options": [
+     "헤파린·아스피린",
      "이부프로펜·콜히친",
      "심장막천자",
      "프레드니솔론·콜히친",
-     "헤파린·아스피린",
      "관상동맥중재술"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "저혈압 · 목정맥 확장 · 먼 심음(Beck 세 징후), 10 mmHg 넘는 기이맥, 전기 교대, 우심실 확장기 허탈은 심장눌림증이다. 심실 충만이 막혀 박출량이 떨어진 상태라 소염 치료를 기다릴 수 없고 즉시 심장막천자로 액체를 뺀다. 원 문항은 액체가 소량이고 허탈 · 기이맥이 없어 소염제 + 콜히친이 답이었다 — 답을 바꾼 것은 「눌림 소견」이다.",
     "of": "kmle-2026-2054",
     "changed": "들숨 때 혈압 저하 6 mmHg · 허탈 없음 → 저혈압 · 목정맥 확장 · 들숨 때 18 mmHg 저하 · 우심실 확장기 허탈 ⇒ 정답이 소염제 + 콜히친에서 심장막천자로",
@@ -276,13 +276,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 다른 급성 심장막염 — 장염 뒤 젊은 여성",
     "stem": "24세 여자가 사흘 전부터 가슴 왼쪽이 날카롭게 아프고 왼쪽 어깨 위로 뻗친다며 왔다. 2주 전 설사와 미열을 앓다 나았다. 통증은 기침하거나 누우면 심해지고 앉아서 앞으로 숙이면 덜하다. 혈압 116/72 mmHg, 맥박 92회/분, 호흡 18회/분, 체온 37.5 ℃. 숨을 내쉰 채 앞으로 숙인 자세에서 긁는 소리가 들린다. 목정맥은 확장되지 않았다. 심장초음파에서 벽운동은 정상이고 심장 둘레 액체는 없다. 심전도에서 I · II · aVF · V2~V6 에 오목한 ST 올라감과 PR 내려감이 있고, 고감도 트로포닌 I 는 정상, CRP 는 3.1 mg/dL 이다. 가장 적절한 치료는?",
     "options": [
-     "아스피린·콜히친",
-     "심장막천자",
      "헤파린·클로피도그렐",
+     "아스피린·콜히친",
+     "관상동맥중재술",
      "프레드니솔론 단독",
-     "관상동맥중재술"
+     "심장막천자"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "앞선 감염 · 나이 · 성별 · 통증 묘사가 달라도 숙이면 덜한 흉막성 통증, 마찰음, 광범위 오목 ST 올라감과 PR 내려감, 정상 트로포닌 · 벽운동이 급성 심장막염을 가리키고 눌림 소견이 없다. 고용량 아스피린(또는 다른 비스테로이드소염제)에 콜히친을 더한다. 스테로이드는 재발을 늘려 2차이고, 항응고 · 중재술은 관상동맥 질환 치료이며 심장막 출혈 위험이 있다.",
     "of": "kmle-2026-2054",
     "changed": "나이 · 성별 · 앞선 감염(장염) · 통증 묘사 · 검사 제시 순서를 바꾸고, 숙이면 덜한 통증 · 마찰음 · 광범위 ST↑ · PR↓ · 눌림 없음은 남김 ⇒ 답은 그대로 소염제 + 콜히친",
@@ -795,10 +795,10 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    "Emergency Medicine",
    "Thoracic Surgery"
   ],
-  "version": 3,
-  "updated": "2026-09-28",
+  "version": 4,
+  "updated": "2026-12-11",
   "reviewStatus": "unreviewed",
-  "hash": "10f6a275caef5764",
+  "hash": "b6a08d309d8108e7",
   "summary": [
    "결론: 저혈압 없는 급성 대동맥박리의 첫 약물은 정맥 베타차단제(심박 약 60회/분) — 혈관확장제는 그 뒤에 더한다.",
    "시험 단서: 찢어지는 흉통이 등으로 이동 + 양팔 혈압차·새 이완기 잡음 = 급성 대동맥박리(acute aortic dissection).",
@@ -888,9 +888,20 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    }
   ],
   "issues": {
-   "none": true,
+   "none": false,
    "ref": "",
-   "items": []
+   "items": [
+    {
+     "id": "Z1",
+     "kind": "새 근거",
+     "title": "급성 박리의 심박 목표",
+     "exam": "정맥 베타차단제로 심박 60–80, 필요하면 혈관확장제로 수축기 ≤120 <sup>[2 291장 p.2170]</sup> <sup>[3 7.3 Medical Management of AAS]</sup>",
+     "other": "해리슨 21판은 심박 약 60회/분을 적었다 <sup>[1 280장 p.2106]</sup>",
+     "why": "22판 · 2022 지침의 새 목표",
+     "onexam": "「베타차단제 먼저 → 필요하면 혈관확장제」가 답, 수치는 심박 60–80 · 수축기 ≤120.",
+     "body": ""
+    }
+   ]
   },
   "layer": "clinical",
   "discipline": "",
@@ -936,7 +947,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    {
     "title": "시험 쟁점 — 충돌·맥락·새 근거",
     "deep": false,
-    "html": "<ul>\n<li>해당 없음(대조: 해리슨 280장 p.2104~2106) — 첫 약물(정맥 베타차단제)·혈관확장제 단독 금기·A형 수술/B형 약물의 서술은 문항 해설과 맞는다. 2022 ACC/AHA 지침의 세부 목표 수치는 본문 미대조(†).</li>\n</ul>",
+    "html": "<ul>\n<li><strong>Z1 새 근거 · 급성 박리의 심박 목표</strong> — 시험 기준: 정맥 베타차단제로 심박 60–80, 필요하면 혈관확장제로 수축기 ≤120 <sup>[2 291장 p.2170]</sup> <sup>[3 7.3 Medical Management of AAS]</sup> / 다른 기준: 해리슨 21판은 심박 약 60회/분을 적었다 <sup>[1 280장 p.2106]</sup> / 왜 다른가: 22판 · 2022 지침의 새 목표 / 시험에서는: 「베타차단제 먼저 → 필요하면 혈관확장제」가 답, 수치는 심박 60–80 · 수축기 ≤120.</li>\n</ul>",
     "issue": true
    },
    {
@@ -1001,7 +1012,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
      [
       "정맥 베타차단제(에스몰롤·메토프롤롤·프로프라놀롤)",
       "첫 약물 — 심박수·수축력을 낮춰 dP/dt 감소",
-      "심박 약 60회/분. 저혈압이면 쓰지 않는다",
+      "심박 60–80회/분(해리슨 22판 · 2022 지침, 시험 쟁점 Z1) <sup>[2 291장 p.2170]</sup>. 저혈압이면 쓰지 않는다",
       "<sup>[1 280장 p.2106]</sup>"
      ],
      [
@@ -1032,10 +1043,10 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
       "혈전용해제·이중 항혈소판·항응고",
       "쓰지 않는다",
       "벽 안 출혈·파열·심낭 혈종 위험",
-      "<sup>[2†]</sup>"
+      "<sup>[2 286장 p.2120 — 박리 의심은 혈전용해 금기]</sup> · 항혈소판·항응고는 원문 미대조†"
      ]
     ],
-    "note": "통증 조절(마약성 진통제)도 교감 흥분을 줄여 같은 목표에 기여한다 <sup>[2†]</sup>."
+    "note": "통증 조절(마약성 진통제)도 교감 흥분을 줄여 같은 목표에 기여한다 <sup>[3 7.3 Medical Management of AAS]</sup>."
    }
   ],
   "pitfalls": [
@@ -1043,7 +1054,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "contrast": "「급성 흉통 = 관동맥 재관류(혈전용해·항혈소판)」 반사 vs 대동맥박리",
     "point": "혈전용해제·이중 항혈소판제·항응고제는 관동맥 혈전이 원인일 때의 치료다. 박리에서는 가짜 내강·벽 안으로의 출혈을 키우고 파열·심낭 혈종을 조장한다. 흉통 환자에서 재관류 치료 전에 박리 단서(통증의 이동·맥박/혈압 비대칭·이완기 잡음·종격동 확장)를 먼저 걸러야 하는 이유다.",
     "exception": "박리가 관상동맥 입구(주로 우관상동맥)를 침범해 ST 상승이 함께 나올 수 있다 — 이때도 혈전용해가 아니라 수술이 답이다.",
-    "cites": "<sup>[1]</sup> <sup>[2†]</sup>"
+    "cites": "<sup>[1]</sup> <sup>[2]</sup>"
    },
    {
     "contrast": "니트로프루시드(혈관확장제)를 먼저 vs 베타차단제를 먼저",
@@ -1066,7 +1077,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    "니트로프루시드는 베타차단 뒤에만 — 단독 투여 금지(선택 표).",
    "영상 선택 — 안정 시 CT 혈관조영, 불안정 시 경식도 심초음파.",
    "B형의 합병증 = 진행 · 분지 폐쇄 · 파열 임박 · 지속 통증.",
-   "목표 수치(심박 약 60·수축기 ≤120)는 해리슨 기준이다. 지침의 세부 목표는 본문 미대조(†)."
+   "목표 수치는 심박 60–80회/분 · 수축기 &lt;120 mmHg(2022 ACC/AHA 7.3 · 해리슨 22판은 ≤120) <sup>[3 7.3]</sup> <sup>[2 291장 p.2170]</sup>. 해리슨 21판의 「심박 약 60」은 옛 서술이다(시험 쟁점 Z1)."
   ],
   "criteria": [
    {
@@ -1116,17 +1127,31 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "url": ""
    },
    {
+    "id": "harrison-22",
+    "org": "McGraw Hill",
+    "title": "Harrison's Principles of Internal Medicine, 22nd ed. — Chapter 291: Diseases of the Aorta",
+    "kind": "textbook",
+    "citation": "Loscalzo J, Fauci AS, Kasper DL, et al (eds). Harrison's Principles of Internal Medicine, 22e. 291장 p.2165–2172",
+    "checked": "본문 대조(22판 PDF) — p.2170 급성 박리의 약물 치료: 정맥 베타차단제(에스몰롤 등)로 심박 60–80회/분, 필요하면 니트로프루시드 등 혈관확장제로 수축기 ≤120 mmHg, 라베탈롤 가능, 베타차단제를 못 쓰면 베라파밀·딜티아젬; 허혈 없는 심전도가 심근경색과 가르는 데 도움, 드물게 관상동맥 입구 침범. 혈전용해제 금기는 이 쪽에 명시돼 있지 않다. 286장(ST 분절 상승 심근경색) p.2120 — 대동맥박리 의심은 혈전용해제 금기 목록에 있다",
+    "doi": "",
+    "pmid": "",
+    "verified": "text",
+    "year": "2025",
+    "checkedAt": "2026-12-11",
+    "url": ""
+   },
+   {
     "id": "acc-aha-aortic-2022",
     "org": "American College of Cardiology / American Heart Association",
     "title": "2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease",
     "kind": "guideline",
     "citation": "Isselbacher EM, Preventza O, Hamilton Black J 3rd, et al. Circulation 2022;146(24):e334–e482",
-    "checked": "서지만 — 루틴 컨테이너의 네트워크 정책이 ahajournals·PubMed 접근을 막아 권고 본문·수치 목표를 대조하지 못했다",
+    "checked": "본문 대조(2026-12-11, ahajournals 무료 전문 7.3 Medical Management of AAS) — 모든 급성 대동맥 증후군에 즉시 약물 치료(공격적 심박·혈압 조절 + 통증 조절), 통증이 심박·혈압을 올리므로 통증 치료가 조절을 돕는다, 소규모 연구 근거로 심박 60–80 bpm · 수축기 <120 mmHg, 정맥 베타차단제가 주축. 혈전용해제 · 항혈소판 · 항응고를 피하라는 서술은 본문 검색에서 찾지 못했다(그 줄은 미대조로 남김)",
     "doi": "10.1161/CIR.0000000000001106",
     "pmid": "36322642",
-    "verified": "citation",
+    "verified": "text",
     "year": "2022",
-    "checkedAt": "2026-09-23",
+    "checkedAt": "2026-12-11",
     "url": "https://doi.org/10.1161/CIR.0000000000001106"
    }
   ],
@@ -1150,13 +1175,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 흉통, 박리 단서가 없고 재관류가 급한 경우",
     "stem": "60세 남자가 1시간 전 시작된 가슴을 짓누르는 통증으로 섬 지역 보건의료원에 왔다. 통증은 이동하지 않고 왼팔로 뻗친다. 혈압 오른팔 142/84, 왼팔 138/82 mmHg, 맥박 88회/분, 호흡 20회/분, 체온 36.7 ℃. 심잡음은 없고 사지 맥박은 대칭이다. 심전도에서 Ⅱ·Ⅲ·aVF 에 ST 분절 상승이 있다. 흉부 X선의 종격동 폭은 정상이다. 경피적 관동맥중재가 가능한 병원까지 이송에 2시간 이상 걸리며, 출혈 병력이나 최근 수술은 없다. 가장 적절한 처치는?",
     "options": [
-     "정맥 니트로프루시드를 투여한다",
-     "정맥 베타차단제만 투여하고 관찰한다",
      "정맥 혈전용해제를 투여한다",
-     "응급 대동맥 치환술을 의뢰한다",
-     "정맥 수액을 빠르게 투여한다"
+     "정맥 니트로프루시드를 투여한다",
+     "정맥 수액을 빠르게 투여한다",
+     "정맥 베타차단제만 투여하고 관찰한다",
+     "응급 대동맥 치환술을 의뢰한다"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "이동하는 찢어지는 통증·혈압 비대칭·이완기 잡음·종격동 확장 같은 박리 단서가 없고, 허혈 심전도(하벽 ST 상승)가 있으며 제시간에 관동맥중재를 받을 수 없다. 이때는 금기가 없으면 혈전용해가 재관류 수단이다. 원 문항과 같은 흉통이라도 박리 단서가 있으면 혈전용해는 금기이고 베타차단제가 먼저다 — 답을 바꾼 것은 「박리 단서의 유무」다.",
     "of": "kmle-2026-0555",
     "changed": "양팔 혈압차·이완기 잡음·이동성 통증 → 박리 단서 없이 압박성 흉통과 하벽 ST 상승, 경피적 관동맥중재 불가(이송 2시간 이상) ⇒ 정답이 베타차단제에서 혈전용해제로",
@@ -1168,12 +1193,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "71세 여자가 40분 전 갑자기 어깨뼈 사이가 찢어지는 듯 아프다가 통증이 가슴 앞과 배 쪽으로 번져 응급실에 왔다. 오래된 고혈압이 있다. 혈압 왼팔 184/102, 오른팔 150/88 mmHg, 맥박 104회/분, 호흡 22회/분, 체온 36.6 ℃. 흉부 X선에서 상종격동이 넓어져 있다. 심전도는 동빈맥 외에 허혈 소견이 없고 트로포닌은 정상이다. 영상 검사를 준비하는 동안 가장 먼저 투여할 약물은?",
     "options": [
      "정맥 하이드랄라진",
-     "정맥 에스몰롤",
-     "정맥 알테플라제",
+     "정맥 생리식염수 급속 투여",
      "정맥 헤파린",
-     "정맥 생리식염수 급속 투여"
+     "정맥 알테플라제",
+     "정맥 에스몰롤"
     ],
-    "answer": 2,
+    "answer": 5,
     "explanation": "통증의 시작 부위와 환자 특성은 달라도 이동하는 찢어지는 통증·양팔 혈압차·종격동 확장·허혈 없는 심전도가 박리를 가리키고, 혈압이 높다. 첫 약물은 심박수·수축력을 낮추는 정맥 베타차단제(에스몰롤)이고, 혈관확장제(하이드랄라진) 단독은 반사 빈맥으로 박리를 키운다. 혈전용해·항응고·수액 부하는 모두 해롭다.",
     "of": "kmle-2026-0555",
     "changed": "나이·성별·통증 시작 부위(등 먼저)·검사 제시 순서를 바꾸고, 이동성 통증·혈압 비대칭·고혈압은 남김 ⇒ 답은 그대로 정맥 베타차단제",
@@ -4988,11 +5013,11 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 환자 뼈대, 혈역학 불안정 단서를 넣은 글 변형(그림 없음)",
     "stem": "73세 남자가 30분 전부터 갑자기 숨이 차고 가슴을 쥐어짜는 듯 아파 응급실에 왔다. 고혈압으로 암로디핀을 먹고 있다. 혈압 78/50 mmHg, 맥박 158회/분(불규칙), 산소포화도 86 % 이고 양쪽 폐에서 수포음이 들린다. 심전도에서 P파가 보이지 않고 RR 간격이 완전히 불규칙한 좁은 QRS 빈맥이다. 가장 적절한 처치는?",
     "options": [
-     "아픽사반 경구 투여를 시작한다",
-     "아스피린 경구 투여를 시작한다",
-     "즉시 동기화 전기 율동전환을 한다",
+     "디곡신 정맥 주사 후 경과를 본다",
      "경식도 심초음파 후 율동전환을 계획한다",
-     "디곡신 정맥 주사 후 경과를 본다"
+     "즉시 동기화 전기 율동전환을 한다",
+     "아픽사반 경구 투여를 시작한다",
+     "아스피린 경구 투여를 시작한다"
     ],
     "answer": 3,
     "explanation": "리듬은 같은 심방세동이지만 저혈압·폐부종·허혈성 흉통이 있어 혈역학적으로 불안정하다. 이때는 뇌졸중 예방보다 심박출 회복이 먼저라 즉시 동기화 전기 율동전환을 한다. 항응고는 전환과 함께 시작하되, 안정될 때까지 미루지 않는다.",
@@ -5005,13 +5030,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾼 글 변형(그림 없음)",
     "stem": "68세 여자가 건강검진 심전도에서 이상이 있다는 말을 듣고 왔다. 증상은 없고 언제부터인지 모른다. 고혈압으로 약을 먹고 있으며 당뇨병·심부전·뇌졸중 병력은 없다. 혈압 128/76 mmHg, 맥박 82회/분(불규칙)이다. 심초음파에서 판막 이상은 없고 혈청 크레아티닌은 0.8 mg/dL 이다. 심전도에서 P파가 없고 기저선이 잔물결 모양이며 RR 간격이 완전히 불규칙하다. 가장 적절한 처치는?",
     "options": [
+     "즉시 전기 율동전환",
      "아스피린 경구 투여",
      "클로피도그렐 경구 투여",
-     "리바록사반 경구 투여",
-     "즉시 전기 율동전환",
-     "항혈전 치료 없이 1년 뒤 재평가"
+     "항혈전 치료 없이 1년 뒤 재평가",
+     "리바록사반 경구 투여"
     ],
-    "answer": 3,
+    "answer": 5,
     "explanation": "나이·성별·발견 경위가 바뀌었지만 결정 단서는 같다 — 안정한 비판막성 심방세동, 성별 외 위험인자(65~74세·고혈압)가 있다. 경구 항응고제 대상이고 직접 경구 항응고제가 먼저다. 항혈소판제는 예방 효과가 떨어지고, 지속 시간을 모르는 심방세동을 항응고 없이 전환하면 혈전색전 위험이 있다.",
     "of": "imaging-2026-0607",
     "changed": "73세 남자·고혈압 → 68세 여자·당뇨 없음·검진 심전도, 소견을 글로 제시 ⇒ 65~74세 1 + 여성 1 + 고혈압 1 = 3점, 비판막성·안정이라 답은 그대로 직접 경구 항응고제",
@@ -5895,12 +5920,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "71세 남자가 이틀 전부터 가슴이 빠르고 불규칙하게 뛰어서 왔다. 만성 콩팥병으로 신장내과에 다니고, 일주일 전부터 설사를 했다. 의식은 명료하고 폐음은 깨끗하며 부종은 없다. 혈압 132/80 mmHg, 맥박 136회/분(불규칙), 호흡 18회/분. 심전도에서 P파 없이 불규칙한 좁은 QRS 빈맥이 보인다. 칼륨 2.9 mEq/L, 크레아티닌 2.8 mg/dL, 유리 T4 1.1 ng/dL. 심장초음파에서 좌심실 박출률 62 %, 국소 벽운동 이상과 판막 이상은 없다. 심박수 조절을 위해 이 환자에게 투여하면 안 되는 약물은?",
     "options": [
      "메토프롤롤",
-     "디곡신",
-     "딜티아젬",
      "비소프롤롤",
-     "베라파밀"
+     "딜티아젬",
+     "베라파밀",
+     "디곡신"
     ],
-    "answer": 2,
+    "answer": 5,
     "explanation": "박출률이 62 %로 보존되어 있어 딜티아젬·베라파밀의 음성 변력 작용이 문제되지 않고, 베타차단제와 함께 1차 심박수 조절 약이다. 반면 칼륨 2.9 mEq/L 의 저칼륨혈증은 디곡신의 독성을 키우고, 크레아티닌 2.8 mg/dL 의 신기능 저하로 디곡신이 쌓인다 — 이 환자에서 피할 약은 디곡신이다.",
     "of": "kmle-2026-1990",
     "changed": "박출률 30 %·옛 전벽 경색 → 박출률 62 %·구조 이상 없음, 칼륨 4.3·크레아티닌 1.0 → 칼륨 2.9·크레아티닌 2.8 → 칼슘통로차단제는 쓸 수 있고 디곡신이 피해야 할 약이 된다",
@@ -5911,9 +5936,9 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "확장성 심근병증 여자의 빠른 심방세동, 같은 박출률 감소 단서",
     "stem": "58세 여자가 이틀 전부터 두근거림이 있어 왔다. 3년 전 확장성 심근병증을 진단받고 사쿠비트릴·발사르탄과 엠파글리플로진을 먹고 있다. 숨이 차거나 다리가 붓지는 않는다. 혈압 118/70 mmHg, 맥박 128회/분(불규칙), 산소포화도 97 %. 폐음은 깨끗하다. 심전도에서 P파가 없고 RR 간격이 불규칙한 좁은 QRS 빈맥이 보인다. 칼륨 4.5 mEq/L, 크레아티닌 0.8 mg/dL. 심장초음파에서 좌심실 박출률 25 %, 좌심실이 전반적으로 늘어나 있다. 심박수 조절에 사용하면 안 되는 약물은?",
     "options": [
-     "카르베딜롤",
      "디곡신",
      "아미오다론",
+     "카르베딜롤",
      "베라파밀",
      "비소프롤롤"
     ],
@@ -6450,10 +6475,10 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
   "seeAlso": [
    "Emergency Medicine"
   ],
-  "version": 3,
-  "updated": "2026-09-28",
+  "version": 4,
+  "updated": "2026-12-11",
   "reviewStatus": "unreviewed",
-  "hash": "aa9008e1707014be",
+  "hash": "2241b4a4fa32a53e",
   "summary": [
    "결론: 안정한 심방조동이고 시작 시점을 모르면 동율동전환이 아니라 IV 방실결절 차단제로 심박수 조절이 먼저다.",
    "시험 단서: 규칙적 좁은 QRS 빈맥 130–150회/분 + II·III·aVF 음성 톱니파·2:1 전도 = 심방조동(atrial flutter).",
@@ -6602,7 +6627,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    {
     "title": "권고와 예외",
     "deep": false,
-    "html": "<ul>\n<li>불안정하면 항응고를 기다리지 않는다.</li>\n<li>아미오다론은 약물적 전환을 일으킬 수 있으므로, 항응고가 안 된 지속시간 불명 조동에서 「심박수 조절 목적」이라도 전환 위험을 생각해야 한다(이 정리본에서는 원문 미대조 — 검토 항목).</li>\n<li>3주 항응고 대신 경식도 초음파로 좌심방이 혈전을 배제하는 길은 지침 세부로, 이 정리본에서는 원문 미대조다 <sup>[2†]</sup>.</li>\n</ul>",
+    "html": "<ul>\n<li>불안정하면 항응고를 기다리지 않는다.</li>\n<li>아미오다론은 약물적 전환을 일으킬 수 있으므로, 항응고가 안 된 지속시간 불명 조동에서 「심박수 조절 목적」이라도 전환 위험을 생각해야 한다(이 정리본에서는 원문 미대조 — 검토 항목).</li>\n<li>3주 항응고 대신 경식도 초음파(대안으로 지연 조영 심장 CT)로 심장 안 혈전을 배제하고 전환할 수 있고, 어느 쪽이든 전환 뒤 4주 항응고를 잇는다. 혈전이 보이면 전환을 미룬다 <sup>[2 8.2.1 권고 1–3]</sup>.</li>\n</ul>",
     "issue": false
    },
    {
@@ -6664,7 +6689,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
      ],
      [
       "48시간 초과·시점 불명",
-      "전환 전 항응고 <sup>[1 250장 p.1900]</sup> — 3주 또는 경식도 초음파 혈전 배제 <sup>[2†]</sup>",
+      "전환 전 항응고 <sup>[1 250장 p.1900]</sup> — 3주 또는 경식도 초음파 혈전 배제 <sup>[2 8.2.1 권고 1]</sup>",
       "시점을 모르면 48시간 초과로 취급"
      ],
      [
@@ -6750,7 +6775,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "kind": "치료 기준",
     "population": "동율동전환을 계획하는 심방조동",
     "statement": "지속 48시간을 넘으면 전환 전에 항응고, 혈전색전 위험이 높으면(CHA2DS2-VASc) 장기 항응고 — 심방세동과 같은 원칙 [[harrison-21: 250장 p.1900–1901]]",
-    "exceptions": "시작 시점을 모르면 48시간 초과로 취급한다. 3주 항응고 대신 경식도 초음파로 좌심방이 혈전을 배제하는 길은 지침 세부로 이 정리본에서는 원문 미대조 [[?acc-aha-af-2023]]",
+    "exceptions": "시작 시점을 모르면 48시간 초과로 취급한다. 48시간 이상이면 전환 전 최소 3주 치료 용량 항응고, 또는 영상(경식도 초음파, 대안으로 심장 CT)으로 심장 안 혈전을 배제한 뒤 전환하고, 전환 뒤 4주 항응고를 잇는다 [[acc-aha-af-2023: 8.2.1 권고 1–2]]",
     "source": "harrison-21",
     "basis": "current",
     "exams": [
@@ -6780,12 +6805,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "title": "2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation",
     "kind": "guideline",
     "citation": "Joglar JA, et al. Circulation 2024;149:e1–e156",
-    "checked": "서지만 — 이 컨테이너에서 doi·PubMed 접근 차단으로 권고 본문(3주 항응고·TEE 전략)은 대조하지 못했다",
+    "checked": "본문 대조(2026-12-11, ahajournals 무료 전문 8.2.1 Prevention of Thromboembolism in the Setting of Cardioversion — 권고별 설명: 2일 넘은 AF 에서 전환 전 최소 3주 항응고(VKA 또는 DOAC), 심장 안 혈전 배제 영상으로 TEE 와 대안인 지연 조영 심장 CT, 전환 뒤 4주 항응고의 근거(심방 기절 · 조기 재발), 혈전이 보이면 계획된 전환 취소). 권고표 문구 자체는 그림 보기로만 열려 설명 본문으로 대조했다",
     "doi": "10.1161/CIR.0000000000001193",
-    "pmid": "",
-    "verified": "citation",
+    "pmid": "38033089",
+    "verified": "text",
     "year": "2023",
-    "checkedAt": "2026-09-23",
+    "checkedAt": "2026-12-11",
     "url": "https://doi.org/10.1161/CIR.0000000000001193"
    },
    {
@@ -6823,13 +6848,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 혈역학 불안정한 심방조동",
     "stem": "A 66-year-old woman with a history of hypertension is brought to the emergency department with palpitations that began at an uncertain time over the past day. She now reports chest pressure and lightheadedness. Blood pressure is 78/50 mm Hg, pulse is 150/min and regular, and respirations are 24/min. Her skin is cool and clammy, and she is slow to answer questions. An ECG shows a regular narrow-complex tachycardia with negative sawtooth atrial waves in leads II, III, and aVF and 2:1 atrioventricular conduction. Serum potassium is 4.0 mEq/L. Which of the following is the most appropriate next step in management?",
     "options": [
-     "Synchronized electrical cardioversion now",
-     "Intravenous metoprolol for rate control",
      "Intravenous adenosine bolus",
+     "Intravenous metoprolol for rate control",
+     "Intravenous diltiazem infusion",
      "Start anticoagulation and plan cardioversion in 3 weeks",
-     "Intravenous diltiazem infusion"
+     "Synchronized electrical cardioversion now"
     ],
-    "answer": 1,
+    "answer": 5,
     "explanation": "The changed clue is hemodynamic instability: hypotension, chest pressure, altered mentation, and poor perfusion. Unstable atrial flutter is treated with immediate synchronized cardioversion regardless of duration or anticoagulation status [[harrison-21: 250장 p.1900]]. Beta-blockers and diltiazem would worsen hypotension, adenosine only transiently blocks the AV node without terminating the atrial macroreentrant circuit, and waiting 3 weeks is not safe in an unstable patient. In the original case the patient was warm and well perfused, so rate control came first.",
     "of": "usmle-2026-0046",
     "changed": "안정·시작 시점 불명(48시간 초과로 취급) → 수축기 혈압 78 mmHg·흉통·차갑고 축축한 피부로 불안정 ⇒ 정답이 IV 베타차단제 심박수 조절에서 즉시 동기화 전기적 동율동전환으로",
@@ -6841,12 +6866,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "A 64-year-old woman with hypertension and type 2 diabetes is found to have a pulse of 146/min at a routine clinic visit. She has noticed fatigue and occasional fluttering in her chest for 'a few days, maybe longer.' Blood pressure is 124/78 mm Hg, and she has no chest pain, dyspnea at rest, or confusion. Lungs are clear. An ECG shows a regular narrow-complex rhythm with a continuous sawtooth baseline in the inferior leads and two atrial waves for every QRS complex. Electrolytes and TSH are within normal limits. Which of the following is the most appropriate next step in management?",
     "options": [
      "Intravenous adenosine to terminate the rhythm",
+     "Urgent catheter ablation of the cavotricuspid isthmus today",
      "Rate control with an atrioventricular nodal blocking agent",
-     "Electrical cardioversion today without imaging",
      "Oral amiodarone loading for cardioversion this week",
-     "Urgent catheter ablation of the cavotricuspid isthmus today"
+     "Electrical cardioversion today without imaging"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "The deciding clues are unchanged: stable hemodynamics, sawtooth flutter waves with 2:1 conduction, and an onset that cannot be dated within 48 hours. Rate control with a beta-blocker or nondihydropyridine calcium channel blocker comes first, and anticoagulation must be addressed before any rhythm-control attempt [[harrison-21: 250장 p.1900]]. Adenosine cannot terminate a macroreentrant atrial circuit; cardioversion or pharmacologic conversion without anticoagulation risks embolic stroke; ablation is an elective option for recurrent flutter, not an emergency first step.",
     "of": "usmle-2026-0046",
     "changed": "나이·성별(64세 여성)·기저질환(고혈압·당뇨)·내원 경위(정기 진료 중 발견)·제시 순서를 바꾸고, 안정 혈역학·톱니파 2:1 전도·시작 시점 불명은 유지 ⇒ 답은 그대로 심박수 조절",
@@ -9550,13 +9575,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 고령 남성, 소견을 글로 바꾼 변형(그림 없음)",
     "stem": "An 84-year-old man is brought to the emergency department 1 hour after the onset of crushing substernal chest pain with diaphoresis. He has hypertension treated with amlodipine. Blood pressure is 102/64 mm Hg and pulse is 96/min. Crackles are heard at both lung bases. Serum troponin concentration is increased and is higher on repeat measurement 1 hour later. A 12-lead ECG shows sinus rhythm with a QRS duration of 90 ms, ST-segment elevation of 3–4 mm in leads V1 through V4 over upright R waves, and ST-segment depression in leads II, III and aVF. Small q waves are present in leads I and V6. Which of the following is the most likely interpretation of this ECG?",
     "options": [
-     "Left bundle branch block",
      "Acute anterior ST-elevation myocardial infarction",
      "Right bundle branch block",
      "Left ventricular hypertrophy with strain pattern",
+     "Left bundle branch block",
      "Ventricular preexcitation"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "The QRS is narrow (90 ms) and septal q waves are preserved, so there is no bundle branch block to explain the ST changes. ST elevation in V1–V4 with inferior ST depression, ongoing chest pain and a rising troponin indicate acute anterior ST-elevation infarction — here the ST elevation is a primary change, not a secondary change to abnormal depolarization.",
     "of": "imaging-2026-0527",
     "changed": "흉통 없음·트로포닌 정상·QRS 0.14초 V1 QS → 1시간 지속 흉통·트로포닌 상승·QRS 0.09초에 V1~V4 ST 상승과 하벽 ST 하강 ⇒ 정답이 좌각차단에서 급성 전벽 ST 상승 경색으로",
@@ -9567,13 +9592,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾼 글 변형(그림 없음)",
     "stem": "A 72-year-old woman comes to the physician for a preoperative evaluation before elective hip replacement. She has had severe aortic stenosis treated with transcatheter aortic valve replacement 1 year ago. She has no chest pain and walks 1 km daily without symptoms. Blood pressure is 132/78 mm Hg and pulse is 72/min. Serum troponin concentration is within the reference range. A 12-lead ECG shows sinus rhythm with a QRS duration of 150 ms and no pacing spikes. Leads V1 through V3 show deep, wide QS complexes with 2-mm ST-segment elevation, and leads I, aVL and V6 show broad, notched R waves without q waves, with ST-segment depression and T-wave inversion. Which of the following is the most likely interpretation of this ECG?",
     "options": [
-     "Acute anterior ST-elevation myocardial infarction",
-     "Right bundle branch block",
      "Left bundle branch block",
+     "Right bundle branch block",
+     "Acute anterior ST-elevation myocardial infarction",
      "Left ventricular hypertrophy with strain pattern",
      "Ventricular paced rhythm"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "The age, sex and setting differ, but the deciding clues are the same: QRS ≥ 120 ms, deep wide QS in V1–V3 and broad notched R without q in I, aVL and V6. The ST-T changes point opposite to the main QRS deflection, the expected secondary change of LBBB; she has no chest pain and a normal troponin. No pacing spikes precede the QRS, so this is not a paced rhythm. Aortic valve disease, including after transcatheter replacement, is a recognized setting for LBBB.",
     "of": "imaging-2026-0527",
     "changed": "85세 남자·3개월 운동 시 호흡곤란 → 72세 여자·수술 전 검사, 심전도 소견을 글로 제시 ⇒ QRS ≥ 0.12초·V1 넓은 QS 에 반대 방향 ST 상승·V6 q 없는 넓은 R·흉통 없음·트로포닌 정상이라는 결정 단서는 같아 답은 그대로 좌각차단",
@@ -10459,13 +10484,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 수술 전 상황, 소견을 글로 바꾼 변형(그림 없음)",
     "stem": "68세 남자가 담낭절제술을 앞두고 수술 전 검사를 받았다. 증상은 없고 매일 40분씩 걷는다. 고혈압으로 약을 먹고 있다. 혈압 134/82 mmHg, 맥박 72회/분이다. 심잡음은 없고 제2심음은 정상으로 분열된다. 혈청 칼륨 4.3 mEq/L 이다. 12유도 심전도는 동리듬이고 QRS 폭은 0.09초이다. V1 은 작은 r 과 깊은 S 의 rS 모양이고 I·aVL 은 qR, II·III·aVF 는 깊은 S파가 있는 rS 모양이며 전두면 QRS 축은 −60°이다. 심전도 판독으로 가장 적절한 것은?",
     "options": [
+     "좌후섬유속 차단",
+     "완전 좌각차단",
      "우심실 비대",
      "완전 우각차단",
-     "완전 좌각차단",
-     "좌전섬유속 차단",
-     "좌후섬유속 차단"
+     "좌전섬유속 차단"
     ],
-    "answer": 4,
+    "answer": 5,
     "explanation": "QRS 가 0.09초로 넓지 않아 각차단이 아니고, V1 끝이 위로 서는 R′ 도 없다. 축만 −45° 보다 왼쪽(−60°)으로 옮겨 갔으니 좌전섬유속 차단이다. 좌후섬유속 차단은 축이 +110~120° 보다 오른쪽이다.",
     "of": "imaging-2026-0514",
     "changed": "QRS 0.14초·V1 rsR′·I·V6 넓은 S파 → QRS 0.09초·V1 정상 rS·II·III·aVF 깊은 S·축 −60° ⇒ 정답이 완전 우각차단에서 좌전섬유속 차단으로",
@@ -10477,12 +10502,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "54세 여자가 직장 건강검진에서 심전도 이상 소견을 듣고 왔다. 두근거림·호흡곤란·실신은 없고 등산을 즐긴다. 혈압 118/74 mmHg, 맥박 70회/분이다. 제2심음은 넓게 분열되며 들숨에 더 벌어지고 심잡음은 없다. 흉부 X선은 정상이다. 12유도 심전도는 동리듬이고 QRS 폭은 0.13초이다. V1 은 rsR′ 모양으로 끝부분이 위로 넓게 서 있고, I·V5·V6 에는 넓고 둔한 S파가 있다. 전두면 축은 +40°이다. 심전도 판독으로 가장 적절한 것은?",
     "options": [
      "브루가다 1형 양상",
-     "완전 좌각차단",
-     "좌전섬유속 차단",
+     "우심실 비대",
      "완전 우각차단",
-     "우심실 비대"
+     "완전 좌각차단",
+     "좌전섬유속 차단"
     ],
-    "answer": 4,
+    "answer": 3,
     "explanation": "나이·성별·검사 경위가 바뀌었지만 결정 단서는 같다 — QRS ≥ 0.12초, V1 끝이 위로 서는 rsR′, I·V6 넓은 S파. 축은 정상이라 좌전섬유속 차단은 함께 있지 않고, ST 상승이 없어 브루가다 양상도 아니다. S2 분열이 들숨에 더 벌어져 고정 분열(심방중격결손)이 아니다.",
     "of": "imaging-2026-0514",
     "changed": "66세 남자·탈장 수술 전 검사 → 54세 여자·직장 건강검진, 소견을 글로 제시 ⇒ QRS ≥ 0.12초·V1 rsR′·I·V6 넓은 S파라는 결정 단서는 같아 답은 그대로 완전 우각차단",
@@ -10493,13 +10518,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 입사 검진 상황, 소견을 글로 바꾼 변형(그림 없음)",
     "stem": "A 37-year-old man undergoes a preemployment medical examination. He has no symptoms and jogs regularly. He has never had palpitations or syncope, and there is no family history of sudden cardiac death. His pulse is 76/min, and blood pressure is 122/76 mm Hg. Cardiac examination shows wide splitting of the second heart sound that increases with inspiration; there are no murmurs. Serum electrolyte concentrations are within the reference range. A 12-lead ECG shows sinus rhythm with a PR interval of 0.16 seconds, a QRS duration of 0.13 seconds, an rsR′ pattern in lead V1 with a broad terminal R′, broad slurred S waves in leads I and V6, no ST-segment elevation in V1 or V2, and a frontal-plane QRS axis of +60°. Which of the following is the most likely interpretation of this ECG?",
     "options": [
-     "Left anterior fascicular block",
-     "Sinus rhythm with incomplete RBBB",
      "Sinus rhythm with complete RBBB",
+     "Sinus rhythm with incomplete RBBB",
+     "Left anterior fascicular block",
      "Type 1 Brugada pattern",
      "Wolff-Parkinson-White pattern"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "The V1 rsR′ shape is the same as in the original item, but the QRS is now 0.13 seconds with broad S waves in I and V6. A QRS of 120 ms or more with this morphology is complete RBBB; 110 to 120 ms would be incomplete. There is no ST elevation (not Brugada), the PR interval is normal without a delta wave (not WPW), and the axis is normal (no left anterior fascicular block).",
     "of": "imaging-2026-0584",
     "changed": "QRS 0.10초·I·V6 작은 S → QRS 0.13초·I·V6 넓고 둔한 S ⇒ 정답이 불완전 우각차단에서 완전 우각차단으로",
@@ -10510,13 +10535,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾼 글 변형(그림 없음)",
     "stem": "A 24-year-old woman comes for a preparticipation sports examination before joining her university rowing team. She has no symptoms and trains 6 days a week. She has never fainted, and there is no family history of sudden death. She takes no medications. Her pulse is 58/min, and blood pressure is 112/70 mm Hg. Cardiac examination shows physiologic splitting of the second heart sound and no murmurs. A 12-lead ECG shows sinus bradycardia with a PR interval of 0.18 seconds, a QRS duration of 0.10 seconds, an rSr′ pattern in lead V1 with a small, narrow terminal r′, small narrow S waves in leads I and V6, no ST-segment elevation in V1 or V2, and a QRS axis of +75°. Which of the following is the most likely interpretation of this ECG?",
     "options": [
-     "Type 1 Brugada pattern",
      "Sinus rhythm with complete RBBB",
+     "Left posterior fascicular block",
      "Wolff-Parkinson-White pattern",
-     "Sinus rhythm with incomplete RBBB",
-     "Left posterior fascicular block"
+     "Type 1 Brugada pattern",
+     "Sinus rhythm with incomplete RBBB"
     ],
-    "answer": 4,
+    "answer": 5,
     "explanation": "Age, sex, and the reason for the ECG changed, but the deciding findings did not: an rSr′ in V1 with a QRS under 0.12 seconds is incomplete RBBB. Complete RBBB needs a QRS of 120 ms or more. There is no coved ST elevation (Brugada), no short PR or delta wave (WPW), and the axis is not right of +110° (left posterior fascicular block).",
     "of": "imaging-2026-0584",
     "changed": "37세 남자 입사 검진·심전도 그림 → 24세 여자 대학 체육 특기생 검진·소견을 글로 제시 ⇒ V1 rsR′·QRS 0.10초라는 결정 단서는 같아 답은 그대로 불완전 우각차단",
@@ -11698,8 +11723,8 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "디곡신과 무관한 신부전 고칼륨혈증에 서맥·심전도 변화가 온 경우",
     "stem": "68세 남자가 이틀 전 혈액투석을 빠진 뒤 기운이 없고 숨이 차서 왔다. 당뇨병성 신부전으로 주 3회 혈액투석을 받고 있고 디곡신이나 항부정맥제는 먹지 않는다. 혈압 96/58 mmHg, 맥박 44회/분, 호흡 20회/분, 체온 36.5 ℃. 혈청 칼륨 7.6 mmol/L, 크레아티닌 9.8 mg/dL, 혈당 132 mg/dL. 심전도에서 P파가 보이지 않고 QRS가 넓으며 T파가 뾰족하다. 가장 먼저 할 처치는?",
     "options": [
-     "디곡신 특이 항체 절편 정맥 주사",
      "아트로핀 정맥 주사",
+     "디곡신 특이 항체 절편 정맥 주사",
      "칼슘 글루콘산염 정맥 주사",
      "경정맥 임시 심박조율",
      "폴리스티렌 설폰산 나트륨 경구 투여"
@@ -11715,13 +11740,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "다른 상호작용 약으로 생긴 같은 디곡신 중독",
     "stem": "74세 남자가 하루 전부터 어지럽고 몇 번 쓰러질 뻔해서 왔다. 심부전과 심방세동으로 디곡신을 먹고 있고, 닷새 전 폐렴으로 클래리스로마이신을 처방받은 뒤 입맛이 없고 토했으며 주위가 노랗게 보였다. 혈압 84/48 mmHg, 맥박 36회/분, 호흡 18회/분, 체온 37.1 ℃. 혈청 디곡신 3.1 ng/mL(참고치 0.5–2.0), 칼륨 5.9 mmol/L, 크레아티닌 2.0 mg/dL(한 달 전 1.2). 심전도는 P파와 QRS가 따로 뛰는 3도 방실차단이다. 가장 적절한 치료는?",
     "options": [
-     "경정맥 임시 심박조율",
-     "디곡신 특이 항체 절편 정맥 주사",
-     "응급 혈액투석",
      "칼슘 글루콘산염 정맥 주사",
+     "응급 혈액투석",
+     "디곡신 특이 항체 절편 정맥 주사",
+     "경정맥 임시 심박조율",
      "이소프로테레놀 지속 주입"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "인물·상호작용 약은 달라도 디곡신 복용자에게 배설을 줄이는 약(클래리스로마이신)과 신기능 저하가 겹쳐 농도가 오르고, 위장관·시각 증상, 3도 방실차단, 저혈압, 고칼륨혈증이 생긴 디곡신 중독이다. 생명을 위협하는 서맥성 부정맥이므로 항체 절편을 준다. 경정맥 조율은 중독 심근의 흥분성을 높여 불응 때로 남기고, 투석은 디곡신을 거의 빼지 못하며, 칼슘은 원인 치료가 아니다.",
     "of": "kmle-2026-1958",
     "changed": "81세 여자·아미오다론 → 74세 남자·클래리스로마이신 추가, 탈수로 크레아티닌 상승, 증상 제시 순서를 바꿈 — 디곡신 중독의 3도 방실차단·저혈압이라는 결정적 단서는 그대로라 답은 항체 절편",
@@ -18825,10 +18850,10 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
   "seeAlso": [
    "General Surgery"
   ],
-  "version": 2,
-  "updated": "2026-09-28",
+  "version": 3,
+  "updated": "2026-12-11",
   "reviewStatus": "unreviewed",
-  "hash": "a9f83809ac2d6f6e",
+  "hash": "d3708ae304d29abf",
   "summary": [
    "결론: 증상 없고 4 METs 이상, S2 생리적 분열·심잡음 없음이면 불완전 우각차단만으로 검사하지 않고 수술한다.",
    "시험 단서: 수술 전 심전도 V1 rSR′·QRS < 120 ms(incomplete RBBB) + 계단 두 층을 증상 없이 오른다.",
@@ -18906,7 +18931,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
      "kind": "맥락",
      "title": "불완전 우각차단의 QRS 폭",
      "exam": "불완전 차단은 QRS 약 110–120 ms <sup>[1 240장 p.1827]</sup>",
-     "other": "문항 해설은 「rSR′ + QRS &lt; 120 ms」로만 적었다(하한 없음) <sup>[2†]</sup>",
+     "other": "문항 해설은 「rSR′ + QRS &lt; 120 ms」로만 적었다(하한 없음). 2024 수술 전 지침은 불완전 우각차단을 정의하지 않는다 <sup>[2 4.1]</sup>",
      "why": "해리슨은 정상 QRS 상한을 100–110 ms 로 두어 그 위를 불완전 차단으로 부르고, 문항은 완전 차단(≥ 120 ms)과의 경계만 말했다",
      "onexam": "KMLE·USMLE 모두 「V1 rSR′ + QRS &lt; 120 ms = 불완전 우각차단」으로 읽으면 된다 — 답을 가르는 것은 폭이 아니라 동반 소견이다.",
      "body": ""
@@ -18916,9 +18941,9 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
      "kind": "새 근거",
      "title": "수술 전 평가 지침의 판",
      "exam": "해리슨 21판 그림 480-1(2014 ACC/AHA 흐름)의 ≥ 4 METs 규칙 <sup>[1 480장 p.3769–3770]</sup>",
-     "other": "2024 AHA/ACC 지침 <sup>[2†]</sup> — 원문 미대조",
-     "why": "해리슨 21판 뒤에 개정",
-     "onexam": "「증상 없고 계단 두 층 가능 → 검사 없이 수술」은 두 판 모두에서 문항 해설과 같다(개정 세부는 검토 항목).",
+     "other": "2024 AHA/ACC 지침도 4 METs 를 기능 저하의 문턱으로 두고 계단 두 층을 4 METs 넘는 활동으로 보며, 4 METs 이상인 안정 환자는 위험이 낮다고 적는다. 기능 평가에 DASI 설문을 함께 쓴다 <sup>[2 3.2 Functional Capacity Assessment · 4.3 Stress Testing]</sup>",
+     "why": "해리슨 21판 뒤에 개정 — 문턱은 같고 평가 도구가 늘었다",
+     "onexam": "「증상 없고 계단 두 층 가능 → 검사 없이 수술」은 두 판 모두에서 문항 해설과 같다.",
      "body": ""
     }
    ]
@@ -18955,13 +18980,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    {
     "title": "권고와 예외",
     "deep": false,
-    "html": "<ul>\n<li>응급 수술·급성 관상동맥증후군은 이 흐름 밖이다 <sup>[1 480장 p.3770]</sup>.</li>\n<li>해리슨 두 장은 「불완전 우각차단이 그 자체로 수술 전 위험을 높이지 않는다」를 직접 쓰지 않는다 — 이 결론은 운동능력 규칙과 「구조 질환 없는 사람에 흔함」에서 나온다. 2024 AHA/ACC 지침 원문은 열지 못했다[?thompson-2024].</li>\n<li>S2 고정 분열·유출 심잡음의 기전은 이 두 장에서 대조하지 않았다(검토 항목).</li>\n</ul>",
+    "html": "<ul>\n<li>응급 수술·급성 관상동맥증후군은 이 흐름 밖이다 <sup>[1 480장 p.3770]</sup>.</li>\n<li>해리슨 두 장은 「불완전 우각차단이 그 자체로 수술 전 위험을 높이지 않는다」를 직접 쓰지 않는다 — 이 결론은 운동능력 규칙과 「구조 질환 없는 사람에 흔함」에서 나온다. 2024 AHA/ACC 지침도 불완전 우각차단을 따로 다루지 않고, 무증상 환자에서 우연히 발견된 각차단·Q파를 수술 전 관상동맥 재관류의 근거로 삼지 말라고 적는다 <sup>[2 4.1 12-Lead Electrocardiogram]</sup>.</li>\n<li>S2 고정 분열·유출 심잡음의 기전은 이 두 장에서 대조하지 않았다(검토 항목).</li>\n</ul>",
     "issue": false
    },
    {
     "title": "시험 쟁점 — 충돌·맥락·새 근거",
     "deep": false,
-    "html": "<ul>\n<li><strong>Z1 맥락 · 불완전 우각차단의 QRS 폭</strong> — 시험 기준: 불완전 차단은 QRS 약 110–120 ms <sup>[1 240장 p.1827]</sup> / 다른 기준: 문항 해설은 「rSR′ + QRS &lt; 120 ms」로만 적었다(하한 없음) <sup>[2†]</sup> / 왜 다른가: 해리슨은 정상 QRS 상한을 100–110 ms 로 두어 그 위를 불완전 차단으로 부르고, 문항은 완전 차단(≥ 120 ms)과의 경계만 말했다 / 시험에서는: KMLE·USMLE 모두 「V1 rSR′ + QRS &lt; 120 ms = 불완전 우각차단」으로 읽으면 된다 — 답을 가르는 것은 폭이 아니라 동반 소견이다.</li>\n<li><strong>Z2 새 근거 · 수술 전 평가 지침의 판</strong> — 시험 기준: 해리슨 21판 그림 480-1(2014 ACC/AHA 흐름)의 ≥ 4 METs 규칙 <sup>[1 480장 p.3769–3770]</sup> / 다른 기준: 2024 AHA/ACC 지침 <sup>[2†]</sup> — 원문 미대조 / 왜 다른가: 해리슨 21판 뒤에 개정 / 시험에서는: 「증상 없고 계단 두 층 가능 → 검사 없이 수술」은 두 판 모두에서 문항 해설과 같다(개정 세부는 검토 항목).</li>\n</ul>",
+    "html": "<ul>\n<li><strong>Z1 맥락 · 불완전 우각차단의 QRS 폭</strong> — 시험 기준: 불완전 차단은 QRS 약 110–120 ms <sup>[1 240장 p.1827]</sup> / 다른 기준: 문항 해설은 「rSR′ + QRS &lt; 120 ms」로만 적었다(하한 없음). 2024 수술 전 지침은 불완전 우각차단을 정의하지 않는다 <sup>[2 4.1]</sup> / 왜 다른가: 해리슨은 정상 QRS 상한을 100–110 ms 로 두어 그 위를 불완전 차단으로 부르고, 문항은 완전 차단(≥ 120 ms)과의 경계만 말했다 / 시험에서는: KMLE·USMLE 모두 「V1 rSR′ + QRS &lt; 120 ms = 불완전 우각차단」으로 읽으면 된다 — 답을 가르는 것은 폭이 아니라 동반 소견이다.</li>\n<li><strong>Z2 새 근거 · 수술 전 평가 지침의 판</strong> — 시험 기준: 해리슨 21판 그림 480-1(2014 ACC/AHA 흐름)의 ≥ 4 METs 규칙 <sup>[1 480장 p.3769–3770]</sup> / 다른 기준: 2024 AHA/ACC 지침도 4 METs 를 기능 저하의 문턱으로 두고 계단 두 층을 4 METs 넘는 활동으로 보며, 4 METs 이상인 안정 환자는 위험이 낮다고 적는다. 기능 평가에 DASI 설문을 함께 쓴다 <sup>[2 3.2 Functional Capacity Assessment · 4.3 Stress Testing]</sup> / 왜 다른가: 해리슨 21판 뒤에 개정 — 문턱은 같고 평가 도구가 늘었다 / 시험에서는: 「증상 없고 계단 두 층 가능 → 검사 없이 수술」은 두 판 모두에서 문항 해설과 같다.</li>\n</ul>",
     "issue": true
    }
   ],
@@ -19073,12 +19098,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "title": "2024 AHA/ACC/ACS/ASNC/HRS/SCA/SCCT/SCMR/SVM guideline for perioperative cardiovascular management for noncardiac surgery",
     "kind": "guideline",
     "citation": "Thompson A, et al. Circulation 2024;150:e351",
-    "checked": "서지만(원문 미대조 — 이 컨테이너는 출판사·PubMed 를 막는다). 문항 해설 근거 목록에서 옮김. DOI 는 기억으로 적었다(학습서 워크플로가 PMID 를 찾아 확인)",
+    "checked": "본문 대조(2026-12-11, ahajournals 무료 전문) — 3.2 기능 평가: 4 METs 가 기능 저하 문턱, 계단 두 층 = 4 METs 초과, DASI; 4.3: 4 METs 이상 안정 환자는 위험 낮음, 4 METs 미만·불명 + 고위험 수술에서 허혈 의심 시 부하 검사 고려; 4.1 12유도 심전도: 각차단 등은 관찰 연구에서 예후 의미, 무증상 환자의 우연한 Q파 · 각차단은 수술 전 재관류 결정의 근거가 아님. 불완전 우각차단은 본문에 따로 나오지 않는다",
     "doi": "10.1161/CIR.0000000000001285",
-    "pmid": "",
-    "verified": "citation",
+    "pmid": "39316661",
+    "verified": "text",
     "year": "2024",
-    "checkedAt": "2026-09-28",
+    "checkedAt": "2026-12-11",
     "url": "https://doi.org/10.1161/CIR.0000000000001285"
    }
   ],
@@ -19119,13 +19144,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 담낭절제술 전 평가",
     "stem": "A 45-year-old man is referred by his surgeon because the preoperative ECG before elective laparoscopic cholecystectomy was read as abnormal. The ECG shows sinus rhythm at 72/min, an rSR′ complex in V1, a QRS duration of 104 ms, and a narrow slurred S wave in leads I and V6. He jogs 5 km three times a week without chest discomfort, dyspnea, palpitations, or light-headedness. He takes no medications. On examination, the second heart sound splits on inspiration and becomes single on expiration, and there are no murmurs, gallops, or edema. Which of the following is the most appropriate next step in management?",
     "options": [
-     "Transthoracic echocardiography",
      "24-hour ambulatory electrocardiographic monitoring",
      "Dobutamine stress echocardiography",
      "Proceed with surgery without further cardiac testing",
-     "Cardiology referral for electrophysiologic study"
+     "Cardiology referral for electrophysiologic study",
+     "Transthoracic echocardiography"
     ],
-    "answer": 4,
+    "answer": 3,
     "explanation": "The decisive cues are unchanged: an isolated incomplete RBBB, no symptoms, functional capacity well above 4 METs, physiologic S2 splitting, and no murmur. Right bundle branch block is common in people without structural heart disease [[harrison-21: 240장 p.1828]], and patients with ≥ 4 METs proceed to surgery without noninvasive testing [[harrison-21: 480장 p.3769]]. The age, operation, and way exercise capacity is described differ from the original item, but none of them changes the decision.",
     "of": "imaging-2026-0135",
     "changed": "나이·성별(45세 남자)·수술 종류(복강경 담낭절제술)·운동능력 표현(주 3회 조깅)·제시 순서를 바꾸고 「증상 없음 + ≥ 4 METs + 생리적 S2 분열·심잡음 없음 + 불완전 우각차단」은 그대로 → 답은 여전히 추가 검사 없이 수술",
@@ -19982,11 +20007,11 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "Same patient frame, ischemic changes moved to the inferior leads (text, no image)",
     "stem": "A 64-year-old man comes to the emergency department because of crushing substernal chest pain that began 50 minutes ago while he was shoveling snow. He has hypertension and smokes 1 pack of cigarettes daily. His pulse is 52/min and blood pressure is 104/66 mm Hg. A 12-lead ECG shows sinus rhythm with 3-mm ST-segment elevation in leads II, III, and aVF and ST-segment depression in leads I and aVL. The precordial leads show no ST elevation. Which of the following coronary arteries is most likely occluded?",
     "options": [
-     "Left internal mammary artery",
+     "Left main coronary artery",
      "Left anterior descending artery",
      "Left circumflex artery",
      "Right coronary artery",
-     "Left main coronary artery"
+     "Left internal mammary artery"
     ],
     "answer": 4,
     "explanation": "The ischemic changes now sit in II, III, and aVF (inferior wall) with reciprocal depression in I and aVL, and the precordial leads are spared. The inferior wall is usually supplied by the right coronary artery, which in most people also supplies the sinoatrial and atrioventricular nodes — consistent with the bradycardia. Changes centered on V1–V4 would have pointed to the LAD.",
@@ -20001,11 +20026,11 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "options": [
      "Right coronary artery",
      "Posterior descending artery",
-     "Left anterior descending artery",
      "Left circumflex artery",
+     "Left anterior descending artery",
      "Acute marginal artery"
     ],
-    "answer": 3,
+    "answer": 4,
     "explanation": "Age, sex, and presentation changed, but the deciding clue is the same: T-wave inversion centered on the anterior precordial leads with normal inferior leads. Deep T-wave inversions across V1–V4 in a patient with ischemic chest pain typically indicate severe obstruction of the LAD. Inferior-lead changes would point to the right coronary artery; lateral-lead changes (I, aVL, V5, V6) to the circumflex.",
     "of": "imaging-2026-0493",
     "changed": "70-year-old woman with stable exertional angina, image → 58-year-old man whose chest pain resolved 6 hours ago, ECG described in words with deep T-wave inversions in V1–V4 ⇒ inversion centered on the anterior precordial leads is unchanged, so the answer stays LAD",
@@ -21452,10 +21477,10 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    "cn.cardio.qrs-axis.limb-lead-polarity",
    "cn.cardio.complete-rbbb.ecg-recognition"
   ],
-  "version": 2,
-  "updated": "2026-11-15",
+  "version": 3,
+  "updated": "2026-12-11",
   "reviewStatus": "unreviewed",
-  "hash": "05999e16e24074e0",
+  "hash": "f25ab6fdee1a3383",
   "summary": [
    "결론: QRS 가 좁은데 축이 −45° 보다 왼쪽이면 좌각전섬유속차단 — 성인의 심한 좌축편위의 가장 흔한 원인이다.",
    "시험 단서: 무증상 고령·고혈압, 「축 이상」 검진 심전도, I·aVL 양성 + II·III·aVF 깊은 S(left anterior fascicular block).",
@@ -21561,13 +21586,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    {
     "title": "판단 — 왜 좌각전섬유속차단인가",
     "deep": false,
-    "html": "<ul>\n<li><strong>폭부터</strong>: QRS 가 좁다 — 섬유속차단은 폭을 크게 늘리지 않고 축만 옮긴다 <sup>[1 247장 p.1872]</sup>. 120 ms 를 넘으면 각차단을 먼저 본다.</li>\n<li><strong>축의 정도</strong>: I 양성·II·aVF 음성이면 좌축편위이고, −45° 보다 왼쪽이면 좌각전섬유속차단 기준에 든다 <sup>[1 247장 p.1870]</sup> <sup>[1 247장 p.1872]</sup>.</li>\n<li><strong>비대는 따로 확인</strong>: 좌심실비대는 전흉부 전압과 ST-T 로 붙인다 — 축만으로 붙이지 않는다 <sup>[1 247장 p.1871]</sup>.</li>\n<li><strong>경색은 Q파로</strong>: 하벽 유도의 첫 굴절이 Q파면 하벽경색, 작은 r 이면 섬유속차단 쪽이다 <sup>[1 247장 p.1873]</sup> <sup>[2†]</sup>.</li>\n</ul>",
+    "html": "<ul>\n<li><strong>폭부터</strong>: QRS 가 좁다 — 섬유속차단은 폭을 크게 늘리지 않고 축만 옮긴다 <sup>[1 247장 p.1872]</sup>. 120 ms 를 넘으면 각차단을 먼저 본다.</li>\n<li><strong>축의 정도</strong>: I 양성·II·aVF 음성이면 좌축편위이고, −45° 보다 왼쪽이면 좌각전섬유속차단 기준에 든다 <sup>[1 247장 p.1870]</sup> <sup>[1 247장 p.1872]</sup>.</li>\n<li><strong>비대는 따로 확인</strong>: 좌심실비대는 전흉부 전압과 ST-T 로 붙인다 — 축만으로 붙이지 않는다 <sup>[1 247장 p.1871]</sup>.</li>\n<li><strong>경색은 Q파로</strong>: 하벽 유도의 첫 굴절이 Q파면 하벽경색, 작은 r 이면 섬유속차단 쪽이다 <sup>[1 247장 p.1873]</sup>. 권고의 형태 기준은 aVL qR 이다 <sup>[2 LAFB 기준 2]</sup>.</li>\n</ul>",
     "issue": false
    },
    {
     "title": "기전 — 앞 섬유속이 막히면 축이 위로",
     "deep": false,
-    "html": "<p>좌다발가지는 앞·뒤 두 섬유속으로 나뉜다 <sup>[1 247장 p.1868]</sup>. 앞 섬유속은 좌심실의 앞·위쪽 벽을, 뒤 섬유속은 아래·뒤쪽 벽을 먼저 흥분시킨다. 앞 섬유속이 막히면 아래·뒤쪽 벽이 먼저 흥분해 처음 벡터가 잠깐 아래로 향하고(하벽 유도의 작은 r), 앞·위쪽 벽은 심근을 거쳐 늦게 흥분해 주된 벡터가 왼쪽 위로 향한다(하벽 유도의 깊은 S, I·aVL 양성) — 세부 형태는 권고 원문 미대조 <sup>[2†]</sup>. 다발가지 본줄기는 살아 있어 QRS 폭은 크게 늘지 않고 전두면 축만 옮겨 간다 <sup>[1 247장 p.1872]</sup>. 반대로 하벽경색은 하벽의 초기 벡터 자체를 없애 비정상 Q파를 남긴다 <sup>[1 247장 p.1873]</sup>.</p>",
+    "html": "<p>좌다발가지는 앞·뒤 두 섬유속으로 나뉜다 <sup>[1 247장 p.1868]</sup>. 앞 섬유속은 좌심실의 앞·위쪽 벽을, 뒤 섬유속은 아래·뒤쪽 벽을 먼저 흥분시킨다. 앞 섬유속이 막히면 아래·뒤쪽 벽이 먼저 흥분해 처음 벡터가 잠깐 아래로 향하고(하벽 유도의 작은 r), 앞·위쪽 벽은 심근을 거쳐 늦게 흥분해 주된 벡터가 왼쪽 위로 향한다(하벽 유도의 깊은 S, I·aVL 양성) — 권고가 형태 기준으로 드는 것은 aVL qR · aVL R 정점 시간 ≥45 ms 다 <sup>[2 LAFB 기준 2–3]</sup>. 다발가지 본줄기는 살아 있어 QRS 폭은 크게 늘지 않고 전두면 축만 옮겨 간다 <sup>[1 247장 p.1872]</sup>. 반대로 하벽경색은 하벽의 초기 벡터 자체를 없애 비정상 Q파를 남긴다 <sup>[1 247장 p.1873]</sup>.</p>",
     "issue": false
    },
    {
@@ -21601,7 +21626,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
      [
       "좌각전섬유속차단",
       "좁음, −45° 보다 왼쪽 <sup>[1 247장 p.1872]</sup>",
-      "하벽 유도 rS(첫 굴절 작은 r) <sup>[2†]</sup>"
+      "하벽 유도 rS(첫 굴절 작은 r) · aVL qR <sup>[2 LAFB 기준 2 — aVL qR]</sup>"
      ],
      [
       "좌심실비대(strain)",
@@ -21631,7 +21656,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    },
    {
     "contrast": "하벽 유도 음성 = 오래된 하벽경색?",
-    "point": "경색은 비정상 Q파를 남긴다 <sup>[1 247장 p.1873]</sup>. 하벽 유도가 작은 r 로 시작해 깊은 S 로 끝나면(rS) 초기 하벽 벡터가 살아 있는 것이라 섬유속차단 쪽이다 <sup>[2†]</sup>.",
+    "point": "경색은 비정상 Q파를 남긴다 <sup>[1 247장 p.1873]</sup>. 하벽 유도가 작은 r 로 시작해 깊은 S 로 끝나면(rS) 초기 하벽 벡터가 살아 있는 것이라 섬유속차단 쪽이다. 권고의 형태 기준은 하벽 rS 가 아니라 aVL qR · aVL R 정점 시간 ≥45 ms 다 <sup>[2 LAFB 기준 2–3]</sup>.",
     "exception": "",
     "cites": ""
    },
@@ -21645,7 +21670,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
   "diagramNotes": [
    "좌심실비대 전압: SV1 + (RV5 또는 RV6) &gt; 35 mm, 사지유도 RaVL + SV3 &gt; 20 mm(여자)·&gt; 28 mm(남자). 젊은 사람·운동선수는 정상 변이로 전압이 높다 <sup>[1 247장 p.1871]</sup>.",
    "좌심실비대와 좌각전섬유속차단은 함께 있을 수 있다 — 갈래가 하나로 끝나지 않으면 둘 다 적는다.",
-   "aVL 의 qR, 하벽 rS 의 세부 기준은 AHA/ACCF/HRS 2009 권고에 있다(원문 미대조) <sup>[2†]</sup>."
+   "AHA/ACCF/HRS 2009 기준은 축 −45~−90° · aVL qR · aVL R 정점 시간 ≥45 ms · QRS &lt;120 ms 다(하벽 rS 는 목록에 없다) <sup>[2 LAFB 기준]</sup>."
   ],
   "criteria": [
    {
@@ -21654,7 +21679,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "kind": "진단 기준",
     "population": "QRS 폭이 거의 정상인 좌축편위",
     "statement": "섬유속차단은 QRS 폭을 크게 늘리지 않고 전두면 축만 옮긴다. 좌각전섬유속차단은 QRS 축이 −45° 보다 음이고, 성인에서 심한 좌축편위의 가장 흔한 원인이다 [[harrison-22: 247장 p.1872]]",
-    "exceptions": "하벽 유도의 rS·aVL 의 qR 같은 세부 형태 기준은 해리슨 본문에 없다 — AHA/ACCF/HRS 2009 권고(원문 미대조) [[?aha-ivcd-2009]]",
+    "exceptions": "세부 형태 기준은 해리슨 본문에 없다 — AHA/ACCF/HRS 2009 권고는 축 −45~−90° · aVL qR · aVL R 정점 시간 ≥45 ms · QRS <120 ms 를 든다(하벽 rS 는 이 목록에 없다) [[aha-ivcd-2009: Left Anterior Fascicular Block 기준 1–4]]",
     "source": "harrison-22",
     "basis": "current",
     "exams": [
@@ -21697,14 +21722,14 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "org": "American Heart Association / American College of Cardiology Foundation / Heart Rhythm Society",
     "title": "Recommendations for the Standardization and Interpretation of the Electrocardiogram, Part III: Intraventricular Conduction Disturbances",
     "kind": "guideline",
-    "citation": "Surawicz B, Childers R, Deal BJ, Gettes LS. Circulation 2009;119:e235-e240 (문항 해설에 적힌 권고)",
-    "checked": "서지만 — 이 컨테이너에서 원문을 열지 못해 섬유속차단 형태 기준 문구를 대조하지 못했다(url 은 학술지 첫 화면, DOI·PMID 미확인)",
-    "doi": "",
-    "pmid": "",
-    "verified": "citation",
+    "citation": "Surawicz B, Childers R, Deal BJ, Gettes LS. Circulation 2009;119(10):e235-e240",
+    "checked": "본문 대조(2026-12-11, ahajournals 무료 전문 — 「Left Anterior Fascicular Block」: 전두면 축 −45°~−90° · aVL qR · aVL R 정점 시간 ≥45 ms · QRS <120 ms, 선천 심질환의 영아기 좌축편위에는 적용 안 함; 「Left Posterior Fascicular Block」: 성인 축 +90°~+180°(16세까지는 뚜렷한 우측 변화가 기록될 때만) · I·aVL rS · III·aVF qR · QRS <120 ms). 하벽 유도 rS 는 이 권고의 좌각전섬유속차단 기준 목록에 없다",
+    "doi": "10.1161/CIRCULATIONAHA.108.191095",
+    "pmid": "19228822",
+    "verified": "text",
     "year": "2009",
-    "checkedAt": "2026-11-15",
-    "url": "https://www.ahajournals.org/journal/circ"
+    "checkedAt": "2026-12-11",
+    "url": "https://doi.org/10.1161/CIRCULATIONAHA.108.191095"
    }
   ],
   "checks": [
@@ -21727,13 +21752,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 고혈압 고령 여성, 전압·재분극 단서를 넣고 축 이상을 뺀 글 변형(그림 없음)",
     "stem": "A 66-year-old woman comes to the clinic because a screening ECG at a health fair was reported as abnormal. She has had poorly controlled hypertension for 20 years. She has no chest pain, dyspnea, palpitations, or syncope and has never had a myocardial infarction. Her blood pressure is 168/96 mm Hg and pulse is 72/min. A sustained apical impulse is palpated. The ECG shows sinus rhythm, a QRS duration of 100 ms, and a frontal QRS axis of −15°. The S wave in V1 plus the R wave in V5 measures 44 mm, and V5 and V6 show downsloping ST-segment depression with asymmetric T-wave inversion. Leads II, III, and aVF begin with a small r wave. Which of the following is the most likely interpretation of this ECG?",
     "options": [
-     "Left ventricular hypertrophy with strain",
-     "Left anterior fascicular block",
      "Left posterior fascicular block",
      "Left bundle branch block",
-     "Old inferior myocardial infarction"
+     "Left anterior fascicular block",
+     "Old inferior myocardial infarction",
+     "Left ventricular hypertrophy with strain"
     ],
-    "answer": 1,
+    "answer": 5,
     "explanation": "The deciding change is voltage plus repolarization: SV1 + RV5 above 35 mm with downsloping ST depression and asymmetric T inversion in the tall-R leads is left ventricular hypertrophy with the former 'strain' pattern. The axis of −15° is within normal limits, so the criterion for left anterior fascicular block (more negative than −45°) is not met, the QRS is not wide enough for a bundle branch block, and the inferior leads start with r rather than Q.",
     "of": "imaging-2026-0668",
     "changed": "좁은 QRS·심한 좌축편위·전흉부 전압 정상 → SV1 + RV5 = 44 mm, V5·V6 의 하향 경사 ST 하강과 비대칭 T 역위, 축 −15° ⇒ 정답이 좌각전섬유속차단에서 좌심실비대(strain)로",
@@ -21744,13 +21769,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾼 글 변형(그림 없음)",
     "stem": "A 58-year-old man has a preoperative ECG before elective colon surgery. He has type 2 diabetes mellitus and no cardiac symptoms; he walks 3 miles daily without difficulty. His blood pressure is 128/78 mm Hg and pulse is 66/min. The ECG shows sinus rhythm with a QRS duration of 96 ms and a frontal QRS axis of −60°. Lead I and aVL are predominantly positive, while II, III, and aVF each begin with a small r wave followed by a deep S wave. Precordial voltages are normal, and there are no ST-segment or T-wave abnormalities. Which of the following is the most likely interpretation of this ECG?",
     "options": [
-     "Left ventricular hypertrophy with strain",
-     "Left anterior fascicular block",
-     "Left posterior fascicular block",
      "Left bundle branch block",
-     "Old inferior myocardial infarction"
+     "Old inferior myocardial infarction",
+     "Left posterior fascicular block",
+     "Left anterior fascicular block",
+     "Left ventricular hypertrophy with strain"
     ],
-    "answer": 2,
+    "answer": 4,
     "explanation": "The patient and setting changed, but the deciding clues did not: a narrow QRS with an axis more negative than −45°, inferior rS complexes, and no voltage or ST-T criteria for hypertrophy. That is left anterior fascicular block, the most common cause of marked left axis deviation in adults. The preserved initial r in the inferior leads argues against an old inferior infarction.",
     "of": "imaging-2026-0668",
     "changed": "66세 여성·검진 심전도 → 58세 남성·대장 수술 전 심전도, 소견을 글로 제시 ⇒ 좁은 QRS·축 −60°·하벽 rS·전압 정상이라는 결정 단서는 같아 답은 그대로 좌각전섬유속차단",
@@ -22850,13 +22875,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 목표, 다른 맥락 — 베타차단제 복용 중 심정지",
     "stem": "20세 남자가 축구 경기 중 쓰러져 목격자 심폐소생술과 자동제세동기 1회 쇼크 뒤 회복돼 응급실에 왔다. 3년 전 선천 QT연장증후군으로 진단받아 나돌롤을 규칙적으로 복용하고 있다. 혈압 118/72 mmHg, 맥박 58회/분, 호흡 16회/분, 체온 36.8 ℃. 심전도는 동리듬에 QTc 520 ms 이고 칼륨·마그네슘은 정상, 심초음파는 정상이다. 재발 예방을 위해 가장 적절한 것은?",
     "options": [
+     "딜티아젬 추가",
      "나돌롤 증량 후 경과 관찰",
-     "삽입형 제세동기 삽입",
      "아미오다론 추가",
      "메실레틴 추가",
-     "딜티아젬 추가"
+     "삽입형 제세동기 삽입"
     ],
-    "answer": 2,
+    "answer": 5,
     "explanation": "베타차단제를 잘 복용하던 중 심정지가 왔으므로 약물 최적화 단계를 넘어섰다. 심정지 생존자는 ICD 적응이며 베타차단제는 유지한다. 아미오다론은 QT 를 더 늘리고, 메실레틴은 LQT3 보조약이며 운동 유발형에 근거가 없고, 딜티아젬은 기전과 무관하다.",
     "of": "",
     "changed": "",
@@ -22867,13 +22892,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 수면 중 사건, LQT3",
     "stem": "19세 남자가 밤에 자다가 숨을 헐떡이며 몸이 굳는 것을 가족이 두 번 목격해 왔다. 두 번 모두 1분 안에 저절로 깨어났다. 1년 전 선천 QT연장증후군으로 진단받아 프로프라놀롤을 빠짐없이 복용하고 있다. 혈압 116/70 mmHg, 맥박 52회/분. 심전도는 동서맥에 QTc 530 ms 이며 등전위 ST 분절이 길게 이어진 뒤 늦게 나타나는 T파가 보인다. 칼륨·마그네슘·TSH 는 정상이고 심초음파는 정상, 유전자 검사에서 SCN5A 기능획득 변이가 확인되었다. 심정지 병력은 없다. 다음 치료로 가장 적절한 것은?",
     "options": [
-     "메실레틴 추가",
-     "아미오다론 추가",
-     "프로프라놀롤을 소탈롤로 교체",
      "딜티아젬 추가",
-     "프로프라놀롤 중단"
+     "프로프라놀롤 중단",
+     "프로프라놀롤을 소탈롤로 교체",
+     "아미오다론 추가",
+     "메실레틴 추가"
     ],
-    "answer": 1,
+    "answer": 5,
     "explanation": "수면·서맥 중 사건, 늦게 나오는 T파, SCN5A 기능획득 변이는 LQT3 다. 탈분극 뒤에도 새는 late Na⁺ 전류가 고평부를 늘리므로, 이를 막는 메실레틴을 베타차단제에 더하는 것이 기전에 맞는다 [[?esc-va-2022]]. 베타차단제는 끊지 않는다. 아미오다론·소탈롤은 IKr 을 막아 QT 를 더 늘리고, 딜티아젬은 방실결절 약이라 재분극과 무관하다. 원래 문항(수영 중 실신·넓은 T파 = LQT1 양상, 치료 전)에서는 메실레틴이 아니라 베타차단제 시작이 먼저였다.",
     "of": "kmle-2026-1035",
     "changed": "유발 상황을 수영에서 수면 중으로, T파를 긴 등전위 ST 뒤 늦게 나오는 모양으로 바꾸고 SCN5A 변이·베타차단제 복용 중 재발을 더함 → LQT3 이므로 답이 「베타차단제 시작」에서 「메실레틴 추가」로 바뀜",
@@ -22884,13 +22909,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 운동 중 실신한 남학생",
     "stem": "14세 남자가 체육 시간에 달리기를 하다 전조 없이 쓰러져 30초쯤 뒤 스스로 깨어났다. 1년 전에도 축구 중 비슷한 일이 있었다. 형이 17세에 운동 중 급사했다. 복용 약물은 없고 신경학적 진찰은 정상이다. 혈압 112/70 mmHg, 맥박 66회/분. 심초음파는 구조 정상이며 칼륨·마그네슘·칼슘·TSH 도 정상이다. 반복한 12유도 심전도에서 QTc 는 500 ms, 505 ms 이고 기저가 넓은 T파가 보인다. 재발 예방을 위해 시작할 약물로 가장 적절한 것은?",
     "options": [
+     "베라파밀",
      "나돌롤",
      "아미오다론",
-     "소탈롤",
      "메실레틴",
-     "베라파밀"
+     "소탈롤"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "운동 중 전조 없는 반복 실신, 젊은 가족의 급사, 후천 원인이 없는 상태에서 반복 QTc ≥480 ms 는 선천 QT연장증후군이고 넓은 T파·운동 유발은 LQT1 양상이다. 나이·성별·운동 종류가 달라져도 결정 단서(QT 연장 + 교감신경 유발 + 치료 전)가 같으므로 1차는 비선택 베타차단제(나돌롤)다 [[?esc-va-2022]]. 아미오다론·소탈롤은 QT 를 더 늘리고, 메실레틴은 LQT3 에서 베타차단제에 더하는 약이며, 베라파밀은 방실결절 약이라 토르사드를 막지 못한다.",
     "of": "kmle-2026-1035",
     "changed": "나이·성별(14세 남자)·유발 상황(달리기 중)·가족력(형의 급사)·제시 순서를 바꾸고 QTc 연장·후천 원인 없음·치료 전 상태는 그대로 → 답은 여전히 비선택 베타차단제",
@@ -24790,10 +24815,10 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "72세 여자가 확장성 심근병증으로 외래에 왔다. 최근 석 달 사이 집 안에서 화장실까지 걸어가거나 옷을 갈아입을 때 숨이 차서 쉬어야 한다. 의자에 앉아 있거나 누워 있을 때는 숨이 차지 않는다. 석 달 전에는 동네 시장까지 천천히 다녀올 수 있었다. 혈압 112/70 mmHg, 맥박 84회/분이다. 이 환자의 현재 NYHA 기능 등급은?",
     "options": [
      "I 등급",
-     "II 등급",
-     "III 등급",
      "IV 등급",
-     "안정 시 무증상이라 등급을 매길 수 없다"
+     "III 등급",
+     "안정 시 무증상이라 등급을 매길 수 없다",
+     "II 등급"
     ],
     "answer": 3,
     "explanation": "화장실까지 걷기·옷 갈아입기는 일상보다 가벼운 활동이다. 그 활동에서 증상이 나고 안정 시에는 없으므로 III 등급이다. 안정 시 증상이 있어야 IV 이고, 안정 시 무증상은 I~III 의 공통점이라 등급을 가르지 못한다.",
@@ -25649,13 +25674,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 목표의 적용 — 드물게 되풀이되는 심계항진",
     "stem": "34세 여자가 6개월 전부터 한 달에 한두 번, 갑자기 시작해 수 분 지속되는 규칙적인 두근거림으로 왔다. 실신이나 흉통은 없고 관상동맥질환 위험인자도 없다. 진찰과 안정 시 12유도 심전도, 갑상선 기능 검사는 정상이다. 24시간 Holter 검사에서는 증상이 없었고 기록도 정상이었다. 다음으로 할 검사는?",
     "options": [
-     "관상동맥 조영술",
-     "삽입형 루프 기록기",
      "24시간 Holter 재검",
      "운동 부하 심전도",
-     "흉부 CT"
+     "흉부 CT",
+     "삽입형 루프 기록기",
+     "관상동맥 조영술"
     ],
-    "answer": 2,
+    "answer": 4,
     "explanation": "증상이 드물어 Holter 기록 기간에 잡히지 않았다. 드물게 되풀이되는 원인 불명 심계항진에는 삽입형 루프 기록기나 이동형 원격 측정이 유용하다. 운동 심전도는 운동이 유발할 때 고른다.",
     "of": "",
     "changed": "",
@@ -25667,12 +25692,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "A 64-year-old man with a prior myocardial infarction comes to the clinic because of episodes of rapid regular heartbeat over the past 2 weeks. During one episode yesterday he became lightheaded and nearly fainted. His blood pressure is 128/78 mm Hg and pulse is 76/min and regular. A resting ECG shows Q waves in leads II, III, and aVF. Which of the following is the most likely cause of his palpitations?",
     "options": [
      "Panic disorder",
-     "Premature atrial contractions",
-     "Ventricular tachycardia",
      "Caffeine excess",
-     "Thyrotoxicosis"
+     "Premature atrial contractions",
+     "Thyrotoxicosis",
+     "Ventricular tachycardia"
     ],
-    "answer": 3,
+    "answer": 5,
     "explanation": "Known coronary artery disease plus palpitations with near-syncope points to a ventricular arrhythmia, the life-threatening cause that must be pursued first. Sustained regular palpitations fit a tachycardia rather than isolated premature beats.",
     "of": "",
     "changed": "",
@@ -27090,13 +27115,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 증상, 넓은 박동 앞에 조기 P파 단서를 넣은 글 변형(그림 없음)",
     "stem": "39세 여자가 한 달 전부터 가끔 가슴이 덜컥하는 느낌으로 왔다. 흉통·실신은 없고 혈압 116/70 mmHg, 맥박 66회/분으로 가끔 불규칙하다. 혈청 칼륨은 4.2 mEq/L 이다. 12유도 심전도의 리듬 스트립에서 동리듬 사이에 일찍 오는 넓은 QRS 박동이 하나 있다. 그 박동 바로 앞 T파의 끝이 뾰족하게 솟아 다른 T파와 모양이 다르고, 넓은 박동의 QRS 는 V1 에서 rSR′ 모양이다. 심전도 판독으로 가장 적절한 것은?",
     "options": [
-     "간헐적 좌각차단",
-     "비지속성 심실빈맥",
-     "심실 기외수축",
      "변행전도를 동반한 심방 기외수축",
-     "2도 방실차단(Mobitz II형)"
+     "심실 기외수축",
+     "비지속성 심실빈맥",
+     "2도 방실차단(Mobitz II형)",
+     "간헐적 좌각차단"
     ],
-    "answer": 4,
+    "answer": 1,
     "explanation": "넓은 박동이 일찍 온 것은 같지만, 바로 앞 T파 모양이 달라진 것은 그 T파 위에 조기 P파가 겹쳤다는 뜻이다 — 박동은 심방에서 시작했고, 아직 불응기인 우각을 지나지 못해 우각차단 모양(rSR′)으로 넓어졌다. 앞 T파가 다른 T파와 같았다면 숨은 P파가 없어 심실 기외수축이다.",
     "of": "imaging-2026-0491",
     "changed": "넓은 박동 앞 T파가 다른 T파와 같음(숨은 P파 없음)·기이한 QRS → 넓은 박동 바로 앞 T파 끝이 뾰족하게 솟아 다른 T파와 모양이 다르고 QRS 가 전형적 우각차단 모양(rSR′) ⇒ 정답이 심실 기외수축에서 변행전도를 동반한 심방 기외수축으로",
@@ -27108,10 +27133,10 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "23세 남자 대학생이 시험 기간에 에너지음료를 하루 4캔씩 마시면서 심장이 가끔 한 번 건너뛰는 느낌이 들어 왔다. 실신·흉통·운동 시 호흡곤란은 없고 가족 중 돌연사는 없다. 맥박 74회/분으로 가끔 쉬었다 뛴다. 심잡음은 없다. 12유도 심전도의 리듬 스트립에서 동리듬 사이에 예정보다 일찍 오는 박동이 두 번 보인다. 그 박동의 QRS 는 0.14초로 넓고 모양이 기이하며, 앞의 T파는 다른 T파와 모양이 같고, 뒤따르는 T파는 QRS 와 반대 방향이다. 심전도 판독으로 가장 적절한 것은?",
     "options": [
      "심실 기외수축",
-     "간헐적 우각차단",
      "비지속성 심실빈맥",
      "변행전도를 동반한 심방 기외수축",
-     "심실 쌍발"
+     "심실 쌍발",
+     "간헐적 우각차단"
     ],
     "answer": 1,
     "explanation": "나이·성별·유발 요인이 바뀌었지만 결정 단서는 같다 — 일찍 온 넓고 기이한 QRS, 앞 T파 모양이 같아 숨은 조기 P파가 없음, 반대 방향 T파. 따로 떨어진 두 박동이라 쌍발(연속 2개)도 심실빈맥(3개 이상)도 아니다. 구조 이상 단서가 없으면 안심시키고 자극제를 줄인다.",
@@ -27987,11 +28012,11 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 응급실 상황, 소견을 글로 바꾼 변형(그림 없음)",
     "stem": "76세 여자가 2시간 전부터 가슴이 빠르게 뛴다며 응급실에 왔다. 고혈압과 만성 폐쇄성 폐질환으로 치료받고 있다. 흉통은 없고 약간 숨이 차다. 혈압 132/78 mmHg, 호흡 20회/분, 산소포화도 94 % 이다. 맥은 빠르고 규칙적이다. 혈청 칼륨 4.2 mEq/L 이다. 12유도 심전도에서 QRS 폭은 0.08초, 심실 박동수는 150회/분으로 기록 내내 변하지 않으며, II·III·aVF 에서 기준선이 등전위 구간 없이 음성 톱니 모양으로 이어지고 그 톱니의 주기는 300회/분이다. 심전도 판독으로 가장 적절한 것은?",
     "options": [
-     "발작성 상심실빈맥",
-     "동빈맥",
-     "2:1 전도의 심방조동",
      "빠른 심실 반응의 심방세동",
-     "심실빈맥"
+     "발작성 상심실빈맥",
+     "2:1 전도의 심방조동",
+     "심실빈맥",
+     "동빈맥"
     ],
     "answer": 3,
     "explanation": "하벽 유도의 음성 톱니파가 300회/분이고 심실이 그 절반인 150회/분에 고정되어 있으니 2:1 전도의 전형적 심방조동이다. 원래 문항은 박동수가 150 에서 벗어난 170회/분이고 톱니파가 없어 발작성 상심실빈맥이었다. R-R 이 규칙적이라 심방세동이 아니고, QRS 가 좁아 심실빈맥이 아니다.",
@@ -28005,12 +28030,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "28세 남자가 회사 계단을 오르다가 갑자기 가슴이 빠르게 뛰기 시작해 40분 뒤 응급실에 왔다. 고등학생 때부터 비슷한 일이 몇 번 있었는데 숨을 참으면 멎었다고 한다. 목이 두근거리는 느낌이 있다. 혈압 122/74 mmHg, 호흡 18회/분이다. 맥은 빠르고 규칙적이다. 혈청 칼륨 4.0 mEq/L 이다. 12유도 심전도에서 QRS 폭은 0.08초, 심실 박동수는 190회/분으로 규칙적이며, QRS 앞에 P파가 보이지 않고 V1 의 QRS 끝에 작은 r′ 이, II·III·aVF 에 작은 S파가 있다. 기준선에 톱니 모양 파형은 없다. 심전도 판독으로 가장 적절한 것은?",
     "options": [
      "심실빈맥",
-     "2:1 전도의 심방조동",
-     "빠른 심실 반응의 심방세동",
+     "발작성 상심실빈맥",
      "동빈맥",
-     "발작성 상심실빈맥"
+     "2:1 전도의 심방조동",
+     "빠른 심실 반응의 심방세동"
     ],
-    "answer": 5,
+    "answer": 2,
     "explanation": "나이·성별·발생 상황이 바뀌었지만 결정 단서는 같다 — 갑자기 시작한 규칙적 좁은 QRS 빈맥, QRS 앞 P파 없음, 톱니파 없음, 박동수가 150 에 고정되지 않음. V1 끝의 r′ 과 하벽의 작은 S 는 QRS 끝에 숨은 역행 P파로 전형적 방실결절 회귀빈맥의 모습이다. 목 두근거림은 닫힌 삼첨판에 심방이 수축해 생기는 cannon a파다.",
     "of": "imaging-2026-0582",
     "changed": "74세 여자·텔레비전 시청 중·심전도 그림 → 28세 남자·계단을 오르다가·소견을 글로 제시 ⇒ 갑작스런 시작·규칙적 좁은 QRS·P파 없음·톱니파 없음이라는 결정 단서는 같아 답은 그대로 발작성 상심실빈맥",
@@ -29531,10 +29556,10 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    "Pulmonology",
    "Pediatrics"
   ],
-  "version": 5,
-  "updated": "2026-11-27",
+  "version": 6,
+  "updated": "2026-12-11",
   "reviewStatus": "unreviewed",
-  "hash": "9c8e6a59404198bd",
+  "hash": "32cf9111ed2423d0",
   "summary": [
    "결론: 유도 I 음성 + aVF 양성이면 우축편위(+90°~+180°) — 체형이 아니라 두 유도의 QRS 순면적이 축을 정한다.",
    "시험 단서: 사지유도 모양만 주고 축을 묻는다 — I 이 rS(작은 r·깊은 S), III·aVF 가 qR = 우축편위(right axis deviation).",
@@ -29640,7 +29665,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
      "kind": "맥락",
      "title": "좌각후섬유속차단의 축 기준",
      "exam": "우축편위 + 좁은 QRS + 다른 원인 배제 <sup>[2 240장 p.1828]</sup>",
-     "other": "해리슨은 축 문턱을 「+110~+120° 초과」로 적는다 <sup>[2 240장 p.1828]</sup>. 문항 해설이 든 AHA/ACCF/HRS 2009 의 문턱은 원문을 보지 못했다 <sup>[3†]</sup>",
+     "other": "해리슨은 축 문턱을 「+110~+120° 초과」로 적는다 <sup>[2 240장 p.1828]</sup>. AHA/ACCF/HRS 2009 는 성인 축 문턱을 +90~+180° 로 더 낮게 잡는 대신 I·aVL rS · III·aVF qR 형태를 함께 요구한다 <sup>[3 Left Posterior Fascicular Block 기준 1–3]</sup>",
      "why": "섬유속차단은 배제 진단이라 문턱과 형태 기준이 자료마다 조금씩 다르다",
      "onexam": "USMLE 는 「우축편위 + 다른 원인 없음」, KMLE 는 좌각전섬유속차단(좌축편위) 쪽을 더 자주 묻는다.",
      "body": ""
@@ -29687,13 +29712,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    {
     "title": "권고와 예외",
     "deep": false,
-    "html": "<ul>\n<li>사분면은 유도 I 과 aVF 두 개로 정한다. II 는 좌축편위 경계(−30°)를 가를 때만 결정 유도다.</li>\n<li>우축편위는 「소견」이다. 원인(정상 변이·우심실 부하·섬유속차단)은 전극 확인 → 구조 → 정상 변이 → 섬유속차단 순으로 붙인다.</li>\n<li>섬유속차단의 형태 기준(AHA/ACCF/HRS 2009)은 원문 미대조다 <sup>[3†]</sup>.</li>\n</ul>",
+    "html": "<ul>\n<li>사분면은 유도 I 과 aVF 두 개로 정한다. II 는 좌축편위 경계(−30°)를 가를 때만 결정 유도다.</li>\n<li>우축편위는 「소견」이다. 원인(정상 변이·우심실 부하·섬유속차단)은 전극 확인 → 구조 → 정상 변이 → 섬유속차단 순으로 붙인다.</li>\n<li>섬유속차단의 형태 기준(AHA/ACCF/HRS 2009): 좌각전 — 축 −45~−90° · aVL qR · aVL R 정점 시간 ≥45 ms · QRS &lt;120 ms, 좌각후 — 성인 축 +90~+180° · I·aVL rS · III·aVF qR · QRS &lt;120 ms <sup>[3 섬유속차단 기준]</sup>.</li>\n</ul>",
     "issue": false
    },
    {
     "title": "시험 쟁점 — 충돌·맥락·새 근거",
     "deep": false,
-    "html": "<ul>\n<li><strong>Z1 맥락 · 정상축의 오른쪽 경계(+90° 대 +100°)</strong> — 시험 기준: 문항 보기에 적힌 범위(이 문항은 정상 −30°~+90°, 우축편위 +90°~+180°) / 다른 기준: 해리슨은 정상을 −30° 미만~+100° 로, 우축편위를 「+90~+100° 초과」로 적는다 <sup>[2 240장 p.1826]</sup> / 왜 다른가: 경계값은 합의된 한 숫자가 아니라 관례이며, 교과서마다 +90° 또는 +100° 를 쓴다 / 시험에서는: USMLE · KMLE 모두 사분면 문항은 대개 +90° 경계를 쓴다 — 축이 +90°~+100° 사이로 애매하면 보기의 정의를 따른다.</li>\n<li><strong>Z2 맥락 · 좌각후섬유속차단의 축 기준</strong> — 시험 기준: 우축편위 + 좁은 QRS + 다른 원인 배제 <sup>[2 240장 p.1828]</sup> / 다른 기준: 해리슨은 축 문턱을 「+110~+120° 초과」로 적는다 <sup>[2 240장 p.1828]</sup>. 문항 해설이 든 AHA/ACCF/HRS 2009 의 문턱은 원문을 보지 못했다 <sup>[3†]</sup> / 왜 다른가: 섬유속차단은 배제 진단이라 문턱과 형태 기준이 자료마다 조금씩 다르다 / 시험에서는: USMLE 는 「우축편위 + 다른 원인 없음」, KMLE 는 좌각전섬유속차단(좌축편위) 쪽을 더 자주 묻는다.</li>\n</ul>",
+    "html": "<ul>\n<li><strong>Z1 맥락 · 정상축의 오른쪽 경계(+90° 대 +100°)</strong> — 시험 기준: 문항 보기에 적힌 범위(이 문항은 정상 −30°~+90°, 우축편위 +90°~+180°) / 다른 기준: 해리슨은 정상을 −30° 미만~+100° 로, 우축편위를 「+90~+100° 초과」로 적는다 <sup>[2 240장 p.1826]</sup> / 왜 다른가: 경계값은 합의된 한 숫자가 아니라 관례이며, 교과서마다 +90° 또는 +100° 를 쓴다 / 시험에서는: USMLE · KMLE 모두 사분면 문항은 대개 +90° 경계를 쓴다 — 축이 +90°~+100° 사이로 애매하면 보기의 정의를 따른다.</li>\n<li><strong>Z2 맥락 · 좌각후섬유속차단의 축 기준</strong> — 시험 기준: 우축편위 + 좁은 QRS + 다른 원인 배제 <sup>[2 240장 p.1828]</sup> / 다른 기준: 해리슨은 축 문턱을 「+110~+120° 초과」로 적는다 <sup>[2 240장 p.1828]</sup>. AHA/ACCF/HRS 2009 는 성인 축 문턱을 +90~+180° 로 더 낮게 잡는 대신 I·aVL rS · III·aVF qR 형태를 함께 요구한다 <sup>[3 Left Posterior Fascicular Block 기준 1–3]</sup> / 왜 다른가: 섬유속차단은 배제 진단이라 문턱과 형태 기준이 자료마다 조금씩 다르다 / 시험에서는: USMLE 는 「우축편위 + 다른 원인 없음」, KMLE 는 좌각전섬유속차단(좌축편위) 쪽을 더 자주 묻는다.</li>\n</ul>",
     "issue": true
    },
    {
@@ -29850,7 +29875,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "kind": "진단 기준",
     "population": "QRS 폭이 거의 정상인 우축편위",
     "statement": "QRS 축이 +110~+120° 보다 오른쪽. 단독으로는 매우 드물어 우축편위의 다른 원인을 배제해야 한다 [[harrison-21: 240장 p.1828]]",
-    "exceptions": "AHA/ACCF/HRS 2009 권고의 세부 형태 기준(I·aVL rS, III·aVF qR)은 원문 미대조 [[?aha-ivcd-2009]]",
+    "exceptions": "AHA/ACCF/HRS 2009 권고는 성인 축 +90~+180° · I·aVL rS · III·aVF qR · QRS <120 ms 를 함께 요구한다 [[aha-ivcd-2009: Left Posterior Fascicular Block 기준 1–4]]",
     "source": "harrison-21",
     "basis": "current",
     "exams": [
@@ -29892,14 +29917,14 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "org": "American Heart Association / American College of Cardiology Foundation / Heart Rhythm Society",
     "title": "Recommendations for the Standardization and Interpretation of the Electrocardiogram, Part III: Intraventricular Conduction Disturbances",
     "kind": "guideline",
-    "citation": "Surawicz B, Childers R, Deal BJ, Gettes LS. Circulation 2009;119:e235-e240 (문항 해설에 적힌 권고)",
-    "checked": "서지만 — 문항 해설이 근거로 든 권고. 이 컨테이너에서 원문을 열지 못해 섬유속차단 형태 기준 문구를 대조하지 못했다(url 은 학술지 첫 화면, 논문 DOI 미확인)",
-    "doi": "",
-    "pmid": "",
-    "verified": "citation",
+    "citation": "Surawicz B, Childers R, Deal BJ, Gettes LS. Circulation 2009;119(10):e235-e240",
+    "checked": "본문 대조(2026-12-11, ahajournals 무료 전문 — 「Left Anterior Fascicular Block」: 전두면 축 −45°~−90° · aVL qR · aVL R 정점 시간 ≥45 ms · QRS <120 ms, 선천 심질환의 영아기 좌축편위에는 적용 안 함; 「Left Posterior Fascicular Block」: 성인 축 +90°~+180°(16세까지는 뚜렷한 우측 변화가 기록될 때만) · I·aVL rS · III·aVF qR · QRS <120 ms). 하벽 유도 rS 는 이 권고의 좌각전섬유속차단 기준 목록에 없다",
+    "doi": "10.1161/CIRCULATIONAHA.108.191095",
+    "pmid": "19228822",
+    "verified": "text",
     "year": "2009",
-    "checkedAt": "2026-09-23",
-    "url": "https://www.ahajournals.org/journal/circ"
+    "checkedAt": "2026-12-11",
+    "url": "https://doi.org/10.1161/CIRCULATIONAHA.108.191095"
    }
   ],
   "checks": [
@@ -29930,11 +29955,11 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "Changed clue flips the answer — lead I now net positive",
     "stem": "A 23-year-old woman is evaluated before starting college athletics. She has no cardiopulmonary symptoms and takes no medications. She is slender. Blood pressure is 112/70 mm Hg and pulse is 66/min and regular. A 12-lead ECG shows sinus rhythm and a QRS duration of 0.08 s. In lead I the QRS complex is a small q followed by a tall R with a small s (net positive); leads II, III, and aVF each show a dominant R wave. Which of the following best describes the mean QRS axis in the frontal plane?",
     "options": [
-     "Right axis deviation (+90° to +180°)",
-     "Normal axis (−30° to +90°)",
      "Left axis deviation (−30° to −90°)",
+     "Normal axis (−30° to +90°)",
+     "Indeterminate axis (isoelectric in all limb leads)",
      "Extreme (northwest) axis (−90° to −180°)",
-     "Indeterminate axis (isoelectric in all limb leads)"
+     "Right axis deviation (+90° to +180°)"
     ],
     "answer": 2,
     "explanation": "Lead I (0°) and aVF (+90°) are perpendicular, so their polarities place the mean QRS vector in a quadrant. Both are net positive here, which puts the axis between 0° and +90° — a normal axis [[harrison-21: 240장 p.1825]]. In the original item lead I was rS (net negative) with aVF positive, which moves the vector past +90° into right axis deviation; the lean body habitus is the same in both cases and does not decide the axis. Left axis deviation would need a negative lead II and aVF, and an extreme axis would need both I and aVF negative.",
@@ -29947,13 +29972,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "Surface details change, answer stays — adolescent swimmer at school screening",
     "stem": "A 17-year-old boy on his high school swim team has a screening ECG as part of a school sports program. He feels well and has never fainted. Examination shows a lean build and no murmurs. The tracing shows sinus rhythm at 64/min with a QRS duration of 0.08 s. Leads III and aVF show a qR pattern. Lead I shows a small r wave followed by a deeper S wave. Lead II is upright. Which of the following best describes the mean QRS axis in the frontal plane?",
     "options": [
+     "Extreme (northwest) axis (−90° to −180°)",
      "Normal axis (−30° to +90°)",
      "Left axis deviation (−30° to −90°)",
      "Right axis deviation (+90° to +180°)",
-     "Extreme (northwest) axis (−90° to −180°)",
      "Indeterminate axis (isoelectric in all limb leads)"
     ],
-    "answer": 3,
+    "answer": 4,
     "explanation": "Lead I is net negative (r smaller than S) and aVF is net positive, so the mean QRS vector points downward and to the right: +90° to +180°, right axis deviation [[harrison-21: 240장 p.1825]]. The upright lead II does not help, because lead II is positive in both the normal range and right axis deviation. Age, sex, sport, and setting differ from the original item, but the deciding clue — the polarity of leads I and aVF — is the same. Right axis deviation can be a normal variant in young adults, but that is a statement about cause, not about the axis itself [[harrison-21: 240장 p.1826]].",
     "of": "imaging-2026-0011",
     "changed": "나이·성별(17세 남자 고교 수영선수)·내원 경위(학교 검진)·제시 순서를 바꾸고 「유도 I rS(순면적 음성) + III·aVF 양성, 좁은 QRS」는 유지 → 답은 여전히 우축편위",
@@ -29965,12 +29990,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "17세 여자가 학교 건강검진 심전도에서 이상이 있다는 말을 듣고 왔다. 계단을 오르면 숨이 조금 찬다. 먹는 약은 없다. 혈압 110/68 mmHg, 맥박 84회/분. 왼쪽 위 흉골연에서 수축기 박출성 잡음이 들린다. 12유도 심전도에서 QRS 폭은 90 ms 로 좁고, 유도 I 은 rS, II · III · aVF 는 큰 R 이며, V1 은 R 이 S 보다 크고 V1~V2 에 T파 역위가 있다. 심초음파에서 폐동맥판이 좁아져 있고 우심실 벽이 두껍다. 심전도 판독으로 가장 적절한 것은?",
     "options": [
      "좌심실 비대",
-     "좌후속지차단",
+     "우심실 비대",
      "좌전속지차단",
      "우각차단",
-     "우심실 비대"
+     "좌후속지차단"
     ],
-    "answer": 5,
+    "answer": 2,
     "explanation": "원 문항은 좁은 QRS 의 우축편위인데 V1 큰 R 이 없고 심초음파에서 우심실이 정상이라, 흔한 원인을 다 배제한 뒤 좌후속지차단으로 읽었다. 여기서는 같은 우축편위에 V1 R/S > 1 · 우측 흉부 유도 T 역위가 있고 폐동맥판 협착으로 우심실 벽이 두꺼우므로 우심실 비대가 우축편위의 원인이다. QRS 가 좁아 우각차단이 아니다.",
     "of": "imaging-2026-0770",
     "changed": "심초음파 정상 · V1 큰 R 없음 · 심잡음 없음 → 폐동맥판 협착 잡음, V1 R/S > 1 · 우측 흉부 유도 ST-T 변화, 심초음파 우심실 벽 비후 · 우심실 압력 상승 — 같은 우축편위의 원인이 우심실 비대가 된다",
@@ -29981,13 +30006,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "입대 신체검사 심전도의 22세 남자",
     "stem": "22세 남자가 입대 신체검사에서 심전도 이상을 듣고 왔다. 증상은 없고 축구를 즐긴다. 먹는 약은 없다. 키 176 cm, 몸무게 74 kg. 혈압 118/74 mmHg, 맥박 72회/분. 심잡음은 없고 폐 소리는 깨끗하다. 심초음파에서 우심실 크기 · 벽 두께와 폐동맥압은 정상이고 흉부 X선도 정상이다. 전극 위치를 다시 확인하고 찍은 12유도 심전도에서 QRS 폭은 92 ms 이고, 유도 I · aVL 은 rS, II · III · aVF 는 큰 R 이며 V1 은 rS 다. 심전도 판독으로 가장 적절한 것은?",
     "options": [
-     "우각차단",
-     "우심실 비대",
      "좌후속지차단",
+     "우심실 비대",
+     "우각차단",
      "좌전속지차단",
      "좌심실 비대"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "나이 · 성별 · 검사 계기가 달라도 좁은 QRS 의 우축편위(I rS · II · III · aVF 큰 R)이고, V1 큰 R 이 없으며 심초음파 · 흉부 X선이 정상이고 마른 체형이 아니며 전극 뒤바뀜도 배제했다 — 우축편위의 다른 원인이 없으므로 좌후속지차단이다. QRS 가 좁아 각차단이 아니다.",
     "of": "imaging-2026-0770",
     "changed": "17세 여자 · 학교 검진 → 22세 남자 군 입대 신체검사, 키 · 체중 · 검사 제시 순서를 바꿈 — 좁은 QRS 우축편위 · V1 큰 R 없음 · 심초음파 정상 · 마른 체형 아님이라는 단서는 그대로라 답은 좌후속지차단",
@@ -31050,13 +31075,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "하벽 경색 저혈압이지만 폐울혈이 뚜렷한 경우",
     "stem": "71세 여자가 2시간 전 시작된 가슴 통증과 숨참으로 응급실에 왔다. 혈압 86/54 mmHg, 맥박 108회/분, 호흡 28회/분, 산소포화도 88 %(실내 공기). 목정맥은 확장되어 있지 않고 양쪽 폐 아래 절반에서 수포음이 들린다. 12유도 심전도에서 II · III · aVF ST 분절이 상승했고 V4R 은 정상이다. 흉부 X선에서 양쪽 폐부종이 보인다. 심도자실을 준비하고 있다. 이 환자에게 피해야 하는 것은?",
     "options": [
-     "생리식염수 2 L 급속 정맥 주입",
-     "아스피린 씹어 먹기",
-     "클로피도그렐 부하 용량",
      "미분획 헤파린 정맥 주사",
-     "일차 경피적 관상동맥 중재술"
+     "클로피도그렐 부하 용량",
+     "일차 경피적 관상동맥 중재술",
+     "생리식염수 2 L 급속 정맥 주입",
+     "아스피린 씹어 먹기"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "원 문항은 목정맥 확장 · 맑은 폐 · V4R ST 상승으로 우심실 경색이어서 수액이 치료이고 질산염이 금기였다. 여기서는 폐 수포음 · 폐부종 · 저산소증이 좌심 기능 저하를 말하므로 대량 수액은 폐부종을 악화시킨다. 항혈소판제 · 헤파린 · 일차 중재술은 그대로 필요하다.",
     "of": "kmle-2026-1957",
     "changed": "목정맥 확장 · 맑은 폐 · V4R ST 상승 → 양쪽 폐 수포음 · 흉부 X선 폐부종, V4R 정상 — 좌심부전 쪽 저혈압이라 피할 것이 생리식염수 대량 주입이 된다",
@@ -31068,12 +31093,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "59세 여자가 40분 전부터 명치가 짓눌리고 메스꺼워 119로 왔다. 30년 동안 하루 한 갑씩 담배를 피웠다. 혈압 82/50 mmHg, 맥박 54회/분, 호흡 18회/분, 산소포화도 97 %(실내 공기). 오른쪽 가슴 유도 심전도에서 V4R ST 분절이 1.5 mm 상승했고, 12유도 심전도에서는 II · III · aVF ST 분절이 상승했다. 목정맥이 숨을 들이쉴 때 더 부풀고 폐 소리는 깨끗하다. 흉부 X선에 폐울혈이 없다. 아스피린을 먹게 했다. 이 환자에게 투여를 피해야 하는 것은?",
     "options": [
      "생리식염수 정맥 주입",
-     "클로피도그렐 부하 용량",
-     "니트로글리세린 설하 투여",
+     "일차 경피적 관상동맥 중재술",
      "미분획 헤파린 정맥 주사",
-     "일차 경피적 관상동맥 중재술"
+     "클로피도그렐 부하 용량",
+     "니트로글리세린 설하 투여"
     ],
-    "answer": 3,
+    "answer": 5,
     "explanation": "나이 · 성별 · 제시 순서가 달라도 하벽 경색에 V4R ST 상승 · 목정맥 확장(쿠스마울 징후) · 맑은 폐 · 저혈압이 겹친 우심실 경색이다. 우심실 박출이 전부하에 기대므로 정맥을 넓히는 니트로글리세린을 피하고 수액으로 전부하를 지키며 재관류한다.",
     "of": "kmle-2026-1957",
     "changed": "67세 남자 → 59세 여자, 흡연력, 검사 제시 순서를 바꿈 — 하벽 경색 + V4R ST 상승 + 목정맥 확장 + 맑은 폐 + 저혈압은 그대로라 피할 약은 니트로글리세린",
@@ -31820,13 +31845,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 환자 뼈대, 이른 박동 단서를 넣은 글 변형(그림 없음)",
     "stem": "A 28-year-old woman comes to the physician because she has noticed that her pulse seems to skip occasionally while she rests in the evening. She has no chest pain, dyspnea, or syncope. She drinks three cups of coffee daily and takes no medications. Her pulse is 70/min and occasionally irregular; blood pressure is 110/70 mm Hg. Cardiac examination shows no murmurs. Serum electrolyte concentrations and thyroid function are normal. A rhythm strip shows sinus beats with identical upright P waves in lead II, interrupted by single beats that arrive abruptly early; each early beat is preceded by a P wave that is smaller and peaked, unlike the sinus P waves, and is followed by a pause. The QRS complexes are narrow. Which of the following is the most likely diagnosis?",
     "options": [
-     "Atrial fibrillation",
-     "Sinus arrhythmia",
-     "Premature atrial contractions",
      "Second-degree atrioventricular block, Mobitz type I",
-     "Ectopic atrial rhythm"
+     "Sinus arrhythmia",
+     "Atrial fibrillation",
+     "Ectopic atrial rhythm",
+     "Premature atrial contractions"
     ],
-    "answer": 3,
+    "answer": 5,
     "explanation": "The decisive change is the early beat with a P wave of a different shape. Sinus arrhythmia keeps one P-wave shape and changes the interval gradually; an abrupt early atrial beat with a distinct P wave is a premature atrial contraction. An ectopic atrial rhythm would show the different P wave continuously, not as isolated early beats.",
     "of": "imaging-2026-0608",
     "changed": "모든 박동의 P파가 같고 PP 가 서서히 변함 → 동리듬 사이에 모양이 다른(II 에서 낮고 뾰족한) P파를 가진 박동이 갑자기 일찍 오고 뒤에 휴지가 따름 ⇒ 정답이 동부정맥에서 심방 기외수축으로",
@@ -31837,13 +31862,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾼 글 변형(그림 없음)",
     "stem": "A 16-year-old boy who swims competitively is referred after a school screening ECG was read as irregular. He has no palpitations, chest pain, or syncope and takes no medications. His pulse is 56/min and varies slightly; blood pressure is 112/64 mm Hg. Examination shows no murmurs. On the ECG, every narrow QRS complex is preceded by an upright P wave in leads II and aVF with the same shape and a constant PR interval of 0.16 seconds. The P-P interval lengthens and shortens smoothly from 0.9 to 1.2 seconds in a repeating pattern, and no P wave is left without a QRS complex. Which of the following is the most likely diagnosis?",
     "options": [
-     "Sinus arrhythmia",
-     "Premature atrial contractions",
-     "Sinoatrial exit block",
      "Atrial fibrillation",
-     "Second-degree atrioventricular block, Mobitz type I"
+     "Sinus arrhythmia",
+     "Second-degree atrioventricular block, Mobitz type I",
+     "Premature atrial contractions",
+     "Sinoatrial exit block"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Age, sex, and setting changed, but the deciding clues did not: one sinus P-wave shape, a constant PR, and a P-P interval that drifts smoothly by more than 120 ms without dropped P waves or QRS complexes. That is sinus arrhythmia, a normal finding in a fit adolescent, and an asymptomatic patient needs no further cardiac testing.",
     "of": "imaging-2026-0608",
     "changed": "28세 여자·요가 호흡 → 16세 남자 수영 선수·학교 검진 심전도, 소견을 글로 제시 ⇒ 같은 동성 P파·일정한 PR·PP 가 호흡에 따라 서서히 변함이라는 결정 단서는 같아 답은 그대로 동부정맥",
@@ -31854,11 +31879,11 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 젊은 남자의 불규칙한 맥, 증상과 긴 휴지를 넣은 글 변형(그림 없음)",
     "stem": "19세 남자가 입대 신체검사에서 맥박이 불규칙하다는 말을 듣고 왔다. 최근 한 달 사이 앉아 있다가 갑자기 눈앞이 캄캄해지며 쓰러질 뻔한 적이 두 번 있었다. 가족 중 젊은 나이에 갑자기 사망한 사람은 없다. 혈압 116/70 mmHg, 맥박 분당 약 52회로 불규칙하며, 숨쉬기와 관계없이 가끔 멈추는 듯하다. 심잡음은 없다. 혈청 칼륨 4.1 mEq/L, 갑상선자극호르몬은 정상이다. 12유도 심전도에서 보이는 P파는 모두 같은 모양이고 PR 은 일정하지만, 리듬 스트립 중간에 호흡과 무관하게 P파와 QRS 가 함께 없는 2.8초의 휴지가 한 번 있다. 가장 적절한 처치는?",
     "options": [
-     "추가 검사 없이 안심시킨다",
-     "24시간 활동 심전도 검사",
-     "베타차단제 투여",
      "와파린 항응고 치료",
-     "영구 심박조율기 즉시 삽입"
+     "24시간 활동 심전도 검사",
+     "영구 심박조율기 즉시 삽입",
+     "베타차단제 투여",
+     "추가 검사 없이 안심시킨다"
     ],
     "answer": 2,
     "explanation": "바뀐 단서는 실신 전 증상과 호흡과 무관한 긴 휴지다. 이는 정상 동부정맥이 아니라 동결절 기능부전이나 간헐적 전도 장애를 시사하므로, 증상과 리듬의 관련을 활동 심전도로 확인해야 한다. 증상과 서맥의 관련이 확인되기 전에 심박조율기를 넣지 않고, P파가 매번 같으므로 심방세동의 항응고는 해당 없다.",
@@ -31872,12 +31897,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "16세 여자가 학교 건강검진에서 맥이 고르지 않다는 말을 듣고 어머니와 함께 왔다. 수영부에서 매일 훈련하며, 두근거림 · 어지럼 · 실신 · 가슴 통증은 없다. 가족 중 급사한 사람은 없다. 혈압 108/66 mmHg, 맥박 분당 약 58회이며 숨을 들이쉴 때 빨라지고 내쉴 때 느려진다. 심잡음은 없다. 혈청 칼륨과 갑상선 기능은 정상이다. 12유도 심전도에서 모든 좁은 QRS 앞에 II · aVF 에서 위로 선 같은 모양의 P파가 있고 PR 은 0.16초로 일정하며, PP 간격이 0.9초에서 1.2초 사이로 호흡에 맞춰 서서히 늘었다 줄었다 한다. 가장 적절한 처치는?",
     "options": [
      "24시간 활동 심전도 검사",
-     "운동부하 검사",
      "추가 검사 없이 안심시킨다",
-     "베타차단제 투여",
-     "심장 전기생리 검사"
+     "운동부하 검사",
+     "심장 전기생리 검사",
+     "베타차단제 투여"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "나이 · 성별 · 운동 종목 · 검진 경위가 바뀌었지만 결정 단서는 같다 — 증상이 없고, P파 모양이 같고 PR 이 일정하며, PP 차이가 120 ms 를 넘게 호흡에 맞춰 서서히 변한다. 호흡성 동부정맥은 정상 생리이므로 무증상이면 더 검사하지 않고 안심시킨다.",
     "of": "imaging-2026-0903",
     "changed": "18세 남자 · 입대 검진 · 축구 → 16세 여자 · 학교 검진 · 수영부, 심전도 소견을 글로 제시 ⇒ 무증상 · 같은 P파와 일정한 PR · RR 이 호흡 따라 서서히 변함이라는 결정 단서는 같아 답은 그대로 안심",
@@ -36354,13 +36379,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 목표, 단서를 바꿔 답이 바뀌는 변형 — 고위험 실신",
     "stem": "68세 남자가 저녁에 소파에 누워 텔레비전을 보다가 아무 예고 없이 의식을 잃었고, 30초 뒤 저절로 깨어났다고 배우자가 데려왔다. 4년 전 심근경색으로 스텐트를 넣었다. 지금은 증상이 없다. 혈압 124/76 mmHg, 맥박 72회/분, 신경학적 진찰은 정상이고 혈당은 112 mg/dL 이다. 12유도 심전도에서 동율동, 하벽 유도의 병적 Q파가 보인다. 가장 적절한 처치는?",
     "options": [
-     "기립 경사 검사 예약 후 귀가",
      "입원해 심전도 감시와 심초음파",
-     "뇌 CT 후 이상 없으면 귀가",
      "뇌파 검사",
+     "뇌 CT 후 이상 없으면 귀가",
+     "기립 경사 검사 예약 후 귀가",
      "경동맥 초음파"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "누운 자세에서 전구 없이 생긴 실신, 심근경색 과거(구조 심질환), 심전도의 병적 Q파는 모두 고위험 소견이다 — 반흔 관련 심실빈맥 같은 심장성 원인을 찾을 때까지 입원해 감시하고 심기능을 본다. 신경학적 결손이 없으므로 뇌 CT·뇌파·경동맥 초음파는 원인을 찾지 못하고, 기립 경사 검사는 반사성 실신이 의심될 때의 검사다.",
     "of": "",
     "changed": "오래 서 있다 전구 뒤 쓰러진 젊은 여성(저위험) → 누운 채 전구 없이 의식을 잃은 심근경색 과거 환자 ⇒ 정답이 귀가에서 입원·심장 평가로",
@@ -37169,12 +37194,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "19세 남자 대학 농구 선수가 운동 전 검진에서 심잡음이 들려 왔다. 최근 운동 중 어지러운 적이 한 번 있었다. 흉골 좌연 아래쪽에서 3/6도 중기 수축기 잡음이 들리고, 누운 자세에서 일어서면 커지며 쪼그려 앉으면 작아진다. 비구출성 클릭은 없고, 경동맥 맥박 상승은 빠르다. 심전도에서 좌심실 비대 소견이 있다. 가장 가능성 높은 진단은?",
     "options": [
      "대동맥판 협착",
-     "승모판 탈출증",
      "폐쇄성 비후성 심근병증",
+     "승모판 탈출증",
      "심실중격결손",
      "무해성 잡음"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "일어서기(전부하 감소)에 커지고 쪼그려 앉기(전부하·후부하 증가)에 작아지는 수축기 잡음은 HOCM 과 MVP 둘뿐이다. 클릭이 없고 좌심실 비대가 있어 HOCM 이다. 대동맥판 협착은 일어서면 작아지고 경동맥 상승이 늦다.",
     "of": "",
     "changed": "",

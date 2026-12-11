@@ -241,10 +241,10 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    "Pathology",
    "Cardiology"
   ],
-  "version": 3,
-  "updated": "2026-12-03",
+  "version": 4,
+  "updated": "2026-12-11",
   "reviewStatus": "unreviewed",
-  "hash": "d37cee09f4499e89",
+  "hash": "3eadbc82a29ecba9",
   "summary": [
    "결론: 우심부전의 zone 3 손상 = 산소를 가장 늦게 받고 + 역행 정맥압을 가장 먼저 받는 자리.",
    "시험 단서: 우심부전 + 크고 단단한 간·ALP↑ + 생검 중심정맥 주위 울혈·괴사(육두구 간, nutmeg liver).",
@@ -348,19 +348,19 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    {
     "title": "기전 — 혈류 순서에서 zone 3 손상으로",
     "deep": false,
-    "html": "<p><strong>만성 수동 간울혈</strong>은 우심 압력이 오래 높아 간에서 피가 빠져나가지 못하고 고이는 상태다. 이 정리본의 목표는 치료가 아니라 <strong>왜 손상이 중심정맥 주위에 모이는가</strong>다.</p>\n<p><strong>정상 혈류</strong>: 간소엽의 혈액은 문맥삼합에서 간동맥(산소 많은 피)과 문맥(장에서 온 피)으로 들어와 굴모세혈관을 따라 흐르며 간세포에 산소를 내주고, 중심정맥으로 모여 간정맥 → 하대정맥 → 우심방으로 나간다. 그래서 산소는 zone 1 에서 zone 3 으로 갈수록 줄어든다(구역 표) <sup>[2†]</sup>.</p>\n<p><strong>우심부전에서</strong>:</p>\n<ol>\n<li><strong>역행 정맥압</strong>: 우심방·하대정맥의 높은 압력이 간정맥을 거쳐 굴모세혈관까지 전달되어 굴모세혈관이 늘어나고 피가 고인다 <sup>[1 344장 p.2628]</sup>. 중심정맥에 가장 가까운 zone 3 가 가장 먼저, 가장 세게 받는다.</li>\n<li><strong>상대적 허혈</strong>: 심박출이 줄어 간으로 오는 산소 자체가 적고, 고인 피가 흐르지 않아 산소 전달이 더 떨어진다. 원래 산소가 가장 적은 zone 3 가 먼저 한계에 닿는다 <sup>[1 344장 p.2628]</sup>.</li>\n<li><strong>괴사 → 섬유화</strong>: 두 기전이 같은 자리(zone 3)에서 겹쳐 중심소엽 간세포가 괴사하고, 중심정맥 주위 섬유화가 생겨 오래되면 소엽 바깥으로 퍼져 <strong>심장성 간경화(cardiac cirrhosis)</strong> 가 된다 <sup>[1 344장 p.2628]</sup>.</li>\n</ol>",
+    "html": "<p><strong>만성 수동 간울혈</strong>은 우심 압력이 오래 높아 간에서 피가 빠져나가지 못하고 고이는 상태다. 이 정리본의 목표는 치료가 아니라 <strong>왜 손상이 중심정맥 주위에 모이는가</strong>다.</p>\n<p><strong>정상 혈류</strong>: 간소엽의 혈액은 문맥삼합에서 간동맥(산소 많은 피)과 문맥(장에서 온 피)으로 들어와 굴모세혈관을 따라 흐르며 간세포에 산소를 내주고, 중심정맥으로 모여 간정맥 → 하대정맥 → 우심방으로 나간다. 그래서 산소는 zone 1 에서 zone 3 으로 갈수록 줄어든다(구역 표) <sup>[2 p.98, p.637–638]</sup>.</p>\n<p><strong>우심부전에서</strong>:</p>\n<ol>\n<li><strong>역행 정맥압</strong>: 우심방·하대정맥의 높은 압력이 간정맥을 거쳐 굴모세혈관까지 전달되어 굴모세혈관이 늘어나고 피가 고인다 <sup>[1 344장 p.2628]</sup>. 중심정맥에 가장 가까운 zone 3 가 가장 먼저, 가장 세게 받는다.</li>\n<li><strong>상대적 허혈</strong>: 심박출이 줄어 간으로 오는 산소 자체가 적고, 고인 피가 흐르지 않아 산소 전달이 더 떨어진다. 원래 산소가 가장 적은 zone 3 가 먼저 한계에 닿는다 <sup>[1 344장 p.2628]</sup>.</li>\n<li><strong>괴사 → 섬유화</strong>: 두 기전이 같은 자리(zone 3)에서 겹쳐 중심소엽 간세포가 괴사하고, 중심정맥 주위 섬유화가 생겨 오래되면 소엽 바깥으로 퍼져 <strong>심장성 간경화(cardiac cirrhosis)</strong> 가 된다 <sup>[1 344장 p.2628]</sup>.</li>\n</ol>",
     "issue": false
    },
    {
     "title": "가르는 소견 — 분포·생검·검사",
     "deep": false,
-    "html": "<ul>\n<li><strong>육두구 단면</strong>: 울혈된 zone 3(붉음)과 비교적 보존된 zone 1(창백·지방 변화)이 번갈아 보여 「육두구 간(nutmeg liver)」이라 한다 <sup>[2†]</sup>.</li>\n<li><strong>크고 단단한 간</strong>: 울혈로 부은 간, 오래되면 섬유화 <sup>[1 344장 p.2628]</sup>.</li>\n<li><strong>ALP 상승, 아미노전달효소 정상~약간 상승(AST &gt; ALT)</strong>: 만성 울혈의 검사 양상. <strong>정맥류 출혈·간성뇌증 드묾</strong>은 다른 원인의 간경화와 다른 점이다 <sup>[1 344장 p.2628]</sup>.</li>\n<li><strong>목정맥 팽대·삼첨판 역류·부종</strong>: 원인인 우심부전의 소견. 심초음파는 원인 심장 질환을 찾는다.</li>\n<li><strong>진단</strong>: 심장 질환이 뚜렷한 환자에서 ALP 상승과 간 비대가 있으면 대개 진단된다. 간생검의 섬유화 양상은 숙련된 간병리 의사가 알아본다 <sup>[1 344장 p.2628]</sup>.</li>\n<li><strong>감별</strong>(표): 심장성 간병증과 Budd-Chiari 증후군은 모두 zone 3 울혈을 만들지만, Budd-Chiari 는 생검에서 적혈구가 혈관 밖으로 새어 나와 있다 <sup>[1 344장 p.2628]</sup>. 심장 원인(수축성 심낭염·제한성 심근병·중증 울혈성 심부전)은 간후성 문맥고혈압으로 분류된다 <sup>[1 344장 p.2629]</sup>.</li>\n<li><strong>치료</strong>: 원인 심장 질환을 치료한다 <sup>[1 344장 p.2628]</sup>. 우심 압력이 내려가면 울혈이 줄어든다.</li>\n</ul>",
+    "html": "<ul>\n<li><strong>육두구 단면</strong>: 울혈된 zone 3(붉음)과 비교적 보존된 zone 1(창백·지방 변화)이 번갈아 보여 「육두구 간(nutmeg liver)」이라 한다 <sup>[2 p.98, p.667]</sup>.</li>\n<li><strong>크고 단단한 간</strong>: 울혈로 부은 간, 오래되면 섬유화 <sup>[1 344장 p.2628]</sup>.</li>\n<li><strong>ALP 상승, 아미노전달효소 정상~약간 상승(AST &gt; ALT)</strong>: 만성 울혈의 검사 양상. <strong>정맥류 출혈·간성뇌증 드묾</strong>은 다른 원인의 간경화와 다른 점이다 <sup>[1 344장 p.2628]</sup>.</li>\n<li><strong>목정맥 팽대·삼첨판 역류·부종</strong>: 원인인 우심부전의 소견. 심초음파는 원인 심장 질환을 찾는다.</li>\n<li><strong>진단</strong>: 심장 질환이 뚜렷한 환자에서 ALP 상승과 간 비대가 있으면 대개 진단된다. 간생검의 섬유화 양상은 숙련된 간병리 의사가 알아본다 <sup>[1 344장 p.2628]</sup>.</li>\n<li><strong>감별</strong>(표): 심장성 간병증과 Budd-Chiari 증후군은 모두 zone 3 울혈을 만들지만, Budd-Chiari 는 생검에서 적혈구가 혈관 밖으로 새어 나와 있다 <sup>[1 344장 p.2628]</sup>. 심장 원인(수축성 심낭염·제한성 심근병·중증 울혈성 심부전)은 간후성 문맥고혈압으로 분류된다 <sup>[1 344장 p.2629]</sup>.</li>\n<li><strong>치료</strong>: 원인 심장 질환을 치료한다 <sup>[1 344장 p.2628]</sup>. 우심 압력이 내려가면 울혈이 줄어든다.</li>\n</ul>",
     "issue": false
    },
    {
     "title": "권고와 예외",
     "deep": false,
-    "html": "<ul>\n<li>zone 3 손상은 울혈만의 신호가 아니다 — 급성 쇼크(허혈성 간염)와 아세트아미노펜처럼 zone 3 의 대사 효소로 활성화되는 독성도 같은 자리를 다친다 <sup>[2†]</sup>.</li>\n<li>반대로 문맥으로 실려 오는 독소(예: 철)는 zone 1 을 먼저 다친다 <sup>[2†]</sup>.</li>\n</ul>",
+    "html": "<ul>\n<li>zone 3 손상은 울혈만의 신호가 아니다 — 급성 쇼크(허혈성 간염)와 아세트아미노펜처럼 zone 3 의 대사 효소로 활성화되는 독성도 같은 자리를 다친다 <sup>[2 p.652, p.667]</sup>.</li>\n<li>반대로 문맥으로 실려 오는 독소(예: 철)는 zone 1 을 먼저 다친다 <sup>[2†]</sup>.</li>\n</ul>",
     "issue": false
    },
    {
@@ -405,7 +405,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
       "허혈·울혈(우심부전·쇼크), CYP 로 활성화되는 독성(아세트아미노펜)"
      ]
     ],
-    "note": "구역별 산소 기울기와 취약성은 <sup>[2†]</sup>. 울혈·허혈에 의한 중심소엽 괴사는 <sup>[1 344장 p.2628]</sup>."
+    "note": "구역별 산소 기울기와 취약성은 <sup>[2 p.98, p.637–638, p.640]</sup>. 울혈·허혈에 의한 중심소엽 괴사는 <sup>[1 344장 p.2628]</sup>."
    },
    {
     "title": "간 유출 장애의 감별",
@@ -445,27 +445,27 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
   "pitfalls": [
    {
     "contrast": "문맥역 간세포가 보존되니 굴모세혈관에 일방향 밸브가 있다?",
-    "point": "굴모세혈관에 밸브는 없다. 문맥역이 「상대적으로」 보존되는 것은 산소를 먼저 받고 역행 정맥압이 가장 늦게·약하게 닿는 혈류 순서 때문이다. 손상이 중심에서 바깥으로 퍼지는 기울기이지, 경계에서 차단되는 모양이 아니다 — 오래되면 섬유화가 소엽 바깥으로 번진다.",
+    "point": "굴모세혈관에 밸브는 없다. 문맥역이 「상대적으로」 보존되는 것은 산소를 먼저 받고 역행 정맥압이 가장 늦게·약하게 닿는 혈류 순서 때문이다. 살아 있는 문맥 주위와 괴사한 중심 주위의 경계는 뚜렷하게 보일 수 있지만 <sup>[2 p.667]</sup> 그 경계를 만드는 것은 밸브가 아니라 이 순서다 — 오래되면 섬유화가 소엽 바깥으로 번진다.",
     "exception": "",
-    "cites": "<sup>[1]</sup> <sup>[2†]</sup>"
+    "cites": "<sup>[1]</sup> <sup>[2]</sup>"
    },
    {
     "contrast": "중심정맥이 산소 많은 간동맥혈을 받는다?",
     "point": "해부학이 거꾸로다. 간동맥혈은 문맥삼합으로 들어오고, 중심정맥은 소엽을 다 지나 산소가 소모된 혈액을 모아 간정맥으로 내보낸다.",
     "exception": "",
-    "cites": "<sup>[2†]</sup>"
+    "cites": "<sup>[2]</sup>"
    },
    {
     "contrast": "담즙 독성·Kupffer 세포로 설명?",
     "point": "담관은 문맥역으로 모이고 Kupffer 세포는 굴모세혈관 전체에 있다. 우심부전의 zone 3 손상은 저산소 + 울혈이라는 순환 기전이다.",
     "exception": "",
-    "cites": "<sup>[2†]</sup>"
+    "cites": "<sup>[2]</sup>"
    }
   ],
   "diagramNotes": [
    "확인할 것: 심장 소견(목정맥 팽대·삼첨판 역류·우심부전), 쇼크 병력, 약물(아세트아미노펜), 생검의 적혈구 혈관 밖 유출.",
    "만성 수동 간울혈·심장성 간경화의 치료는 원인 심장 질환의 치료다 <sup>[1 344장 p.2628]</sup>.",
-   "zone 3 독성 괴사의 예는 급성 쇼크(허혈성 간염)와 아세트아미노펜 <sup>[2†]</sup>.",
+   "zone 3 독성 괴사의 예는 급성 쇼크(허혈성 간염)와 아세트아미노펜 <sup>[2 p.640, p.667]</sup>.",
    "심장성 간경화에서는 정맥류 출혈·간성뇌증이 드물다 — 다른 간경화와 다른 점 <sup>[1 344장 p.2628]</sup>."
   ],
   "criteria": [
@@ -504,13 +504,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "org": "Elsevier",
     "title": "Robbins Basic Pathology, 10th ed. — The Liver and Gallbladder (hepatic zonation, circulatory disorders)",
     "kind": "textbook",
-    "citation": "Kumar V, Abbas AK, Aster JC (eds). Robbins Basic Pathology, 10e. Elsevier; 2018. 간 소엽 구역과 순환 장애 절",
-    "checked": "서지만 — 이 컨테이너에서 원문을 열지 못했다. 원 문항 출처로 적힌 교과서이며, zone 1→3 산소 기울기·육두구 간 육안 소견은 표준 병리 서술을 기억에 근거해 적었다. 쪽수 미확인",
+    "citation": "Kumar V, Abbas AK, Aster JC (eds). Robbins Basic Pathology, 10e. Elsevier; 2018. 4장 p.98(울혈), 16장 p.637–640 · 652 · 667–668",
+    "checked": "본문 대조(PC, 드라이브 PDF — 2026-12-11 미대조 표시 보강). p.98: 간 울혈에서 중심정맥·굴모세혈관 확장과 중심 간세포 괴사, 문맥 주위 간세포는 간동맥에 가까워 산소가 더 많아 덜 다치고 지방 변화만, 만성 수동 울혈의 육두구 간(붉은 중심 vs 황갈색 주변) · Fig 4.1. p.637–638: 소엽·세엽 모형, 혈류에 따라 zone 1(혈액 공급에 가장 가까움)~zone 3(가장 멂), 굴모세혈관 벽의 Kupffer 세포, 담세관 → 문맥 주위 담세관 → 문맥역 담관(Fig 16.1). p.640 Fig 16.4: 아세트아미노펜 과량의 zone 3 융합 괴사. p.652: 아세트아미노펜의 독성은 CYP 대사산물, 손상은 중심소엽에서 시작. p.667–668: 우심 부전 → 수동 울혈, 좌심부전·쇼크 → 중심소엽 허혈 괴사, 둘이 겹치면 출혈성 중심소엽 괴사(육두구 간), 생존한 문맥 주위와 괴사한 중심 주위 사이 경계가 뚜렷함, 드물게 심장성 경화. 철(문맥으로 오는 독소)의 zone 1 괴사는 이 책에서 찾지 못했다(혈색소증의 철 침착이 문맥 주위에서 시작한다는 서술만 p.657)",
     "doi": "",
     "pmid": "",
-    "verified": "citation",
+    "verified": "text",
     "year": "2018",
-    "checkedAt": "2026-09-23",
+    "checkedAt": "2026-12-11",
     "url": ""
    }
   ],
@@ -536,9 +536,9 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "options": [
      "Periportal hepatocytes receive portal venous blood first and are exposed to the highest concentration of an absorbed toxin",
      "Periportal hepatocytes are the last in the sinusoidal flow to receive oxygen",
+     "Kupffer cells are absent from the periportal sinusoids",
      "Elevated central venous pressure is transmitted first to the portal tracts",
-     "Bile canaliculi converge on the central vein, protecting centrilobular cells",
-     "Kupffer cells are absent from the periportal sinusoids"
+     "Bile canaliculi converge on the central vein, protecting centrilobular cells"
     ],
     "answer": 1,
     "explanation": "Blood enters the lobule at the portal triad, so an ingested toxin carried in portal venous blood reaches zone 1 hepatocytes first and at the highest concentration — iron poisoning classically causes periportal (zone 1) necrosis. In the original item the pattern was centrilobular (zone 3) because zone 3 is last to receive oxygen and first to feel right-heart back-pressure; here the heart is normal and the gradient that matters is the toxin gradient, not the oxygen or pressure gradient. Choice B describes zone 3, not zone 1.",
@@ -551,13 +551,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "Surface change only — constrictive pericarditis instead of tricuspid regurgitation",
     "stem": "A 59-year-old woman who received mediastinal radiation for lymphoma 20 years ago has progressive leg edema, ascites, and a markedly elevated jugular venous pressure that rises on inspiration. The liver is enlarged and firm. Serum alkaline phosphatase is elevated and aminotransferases are mildly increased. A biopsy shows dilated, blood-filled sinusoids with hepatocyte loss around the central veins; hepatocytes near the portal tracts are relatively preserved, and there is no red-cell extravasation into the liver plates. Which of the following best explains the distribution of this injury?",
     "options": [
-     "Kupffer cells cluster around central veins and release cytokines locally",
-     "Bile acids accumulate around central veins because bile ducts drain there",
      "Centrilobular hepatocytes receive the least-oxygenated blood and are first exposed to elevated hepatic venous pressure",
-     "Hepatic arterial blood enters the lobule through the central vein",
-     "A valve between sinusoids and portal tracts blocks pressure transmission"
+     "Kupffer cells cluster around central veins and release cytokines locally",
+     "A valve between sinusoids and portal tracts blocks pressure transmission",
+     "Bile acids accumulate around central veins because bile ducts drain there",
+     "Hepatic arterial blood enters the lobule through the central vein"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "The cause of the high right-sided pressure changed (constrictive pericarditis instead of tricuspid regurgitation), but the clue that decides the answer did not: congestion and necrosis around central veins with portal sparing and no red-cell extravasation (arguing against Budd-Chiari). Zone 3 hepatocytes sit at the end of the sinusoidal flow, so they get the least oxygen, and they are the first to receive the back-pressure transmitted from the IVC and hepatic veins. Kupffer cells are distributed throughout the sinusoids, bile ducts run in portal tracts, arterial blood enters at the portal triad, and there is no sinusoidal valve.",
     "of": "usmle-2026-0037",
     "changed": "age/sex (59-year-old woman), cause of right heart failure (constrictive pericarditis after radiation), and wording changed; centrilobular congestion-necrosis with portal sparing kept → answer still 'last to receive oxygen, first to bear retrograde venous pressure'",
@@ -1382,13 +1382,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 단백질의 정체가 스테로이드 수용체",
     "stem": "A 39-year-old woman has a benign fibroadenoma excised. Adjacent normal breast tissue in the specimen is stained by immunohistochemistry for a ligand-activated nuclear steroid hormone receptor whose physiologic ligand is estradiol and which is also abundant in the endometrium. The photomicrograph shows brown nuclear staining of many luminal epithelial cells lining the ducts and lobules, with unstained myoepithelial cells and stroma. In the pathology report of an invasive breast carcinoma, the result of this stain is used mainly for which of the following?",
     "options": [
-     "Identifying breast or urothelial origin of a metastatic carcinoma of unknown primary",
-     "Estimating the proliferation rate of the tumor",
-     "Predicting benefit from endocrine therapy such as tamoxifen or an aromatase inhibitor",
      "Predicting benefit from trastuzumab",
-     "Demonstrating loss of the myoepithelial layer around invasive tumor"
+     "Demonstrating loss of the myoepithelial layer around invasive tumor",
+     "Identifying breast or urothelial origin of a metastatic carcinoma of unknown primary",
+     "Predicting benefit from endocrine therapy such as tamoxifen or an aromatase inhibitor",
+     "Estimating the proliferation rate of the tumor"
     ],
-    "answer": 3,
+    "answer": 4,
     "explanation": "The stain pattern (luminal nuclei, myoepithelium and stroma negative) is the same as in the original item, but the stem now defines the protein as an estradiol-activated nuclear steroid receptor — estrogen receptor. Its role in breast cancer is predictive: hormone receptor status, together with HER2, determines whether endocrine therapy is used [[harrison-21: 92장 p.720]]. In the original item the protein was a zinc-finger transcription factor shared with urothelium and T cells (GATA3), whose role is lineage. Because the image alone cannot separate the two, the identity given in the stem changes the answer. HER2 is membranous and predicts trastuzumab benefit, Ki-67 marks cycling cells, and myoepithelial markers outline the basal layer [[?robbins-10]].",
     "of": "imaging-2026-0102",
     "changed": "발문의 단백질 정체를 「요로상피·T 세포에도 있는 아연손가락 전사인자」에서 「에스트라디올이 결합해 활성화되는, 자궁내막에도 있는 핵 스테로이드 수용체」로 바꿈 → 표지가 GATA3 에서 ER 로 바뀌어 답이 「전이암의 기원 확인」에서 「내분비 치료 반응 예측」으로 바뀜",
@@ -1399,13 +1399,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 겨드랑이 림프절의 원발 불명 선암",
     "stem": "A 61-year-old woman has a firm 2.5-cm left axillary lymph node. Mammography and breast ultrasound show no mass. Excisional biopsy shows metastatic adenocarcinoma that is negative for estrogen receptor, progesterone receptor, and HER2. The tumor is stained for a zinc-finger transcription factor that is also expressed in urothelium and in T lymphocytes and that, in normal breast, is confined to the nuclei of luminal epithelial cells. The tumor nuclei are strongly positive. This result most directly helps with which of the following?",
     "options": [
-     "Selecting trastuzumab as adjuvant therapy",
      "Confirming that the metastasis is compatible with a breast primary",
      "Showing that the primary tumor is still confined within the basement membrane",
      "Selecting an aromatase inhibitor as adjuvant therapy",
+     "Selecting trastuzumab as adjuvant therapy",
      "Measuring the fraction of tumor cells in the cell cycle"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "The age, tissue (a lymph node metastasis rather than normal breast), and question wording differ, but the decisive clue is unchanged: a zinc-finger transcription factor of luminal breast epithelium shared with urothelium and T cells is GATA3, a lineage marker. Harrison notes that GATA3 is increasingly used in carcinoma of unknown primary when a breast primary is suspected and is especially useful for triple-negative and metaplastic carcinomas, which lack endocrine markers of mammary origin; in women with isolated axillary adenopathy the pathology should be verified as a breast profile, and breast MRI follows negative mammography and ultrasound [[harrison-21: 92장 p.717–720]]. GATA3 positivity does not choose drugs — trastuzumab and aromatase inhibitors depend on HER2 and hormone-receptor status, both negative here [[harrison-21: 92장 p.720]].",
     "of": "imaging-2026-0102",
     "changed": "환자(61세 여성, 겨드랑이 림프절 전이암·유방촬영 음성·ER/HER2 음성)·조직(전이 림프절)·발문 방식(용도 대신 가장 도움이 될 판단)을 바꾸고 「관강형 핵 염색 + 요로상피·T 세포에 발현되는 아연손가락 전사인자」는 그대로 → 답은 여전히 기원(계통) 확인",
@@ -2543,12 +2543,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "A 48-year-old woman comes to the physician because of a 4-month history of pelvic pressure, palpitations, and a 3-kg weight loss. Her pulse is 104/min. Serum thyroid-stimulating hormone concentration is decreased; her thyroid gland is normal on palpation and ultrasonography. Pelvic ultrasonography shows a 7-cm solid left adnexal mass. At surgery, the cut surface of the ovarian mass is solid and brown. Microscopic examination shows that most of the mass consists of thyroid follicles filled with colloid. One area contains an invasive tumor with papillae and nuclei showing grooves and clearing. Which of the following is the most likely type of this malignancy?",
     "options": [
      "Squamous cell carcinoma",
-     "Adenocarcinoma",
-     "Papillary thyroid carcinoma",
+     "Carcinoid tumor",
      "Granulosa cell tumor",
-     "Carcinoid tumor"
+     "Adenocarcinoma",
+     "Papillary thyroid carcinoma"
     ],
-    "answer": 3,
+    "answer": 5,
     "explanation": "This teratoma is made mostly of thyroid tissue — struma ovarii — which can cause hyperthyroidism with a normal cervical thyroid. A malignancy arising in it follows that tissue: papillae with grooved, cleared nuclei mark papillary thyroid carcinoma. In the original item the cyst was filled with hair and bone, so the dominant tissue was keratinizing squamous lining and squamous cell carcinoma was the most likely malignancy.",
     "of": "imaging-2026-0193",
     "changed": "털·뼈가 찬 낭종 → 갑상샘 여포가 대부분인 갈색 고형 종괴(+ 갑상샘기능항진 증상), 결절의 침윤암에 유두 모양 핵 소견 → 답이 편평세포암에서 유두갑상샘암으로 바뀜",
@@ -2559,13 +2559,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 우연히 발견된 큰 유피낭종",
     "stem": "A 58-year-old woman is found to have a left adnexal mass on CT performed after a minor car accident. She has no symptoms. Menopause occurred 7 years ago. Pelvic ultrasonography shows an 11-cm cystic mass with echogenic fat, calcification, and a 3-cm solid nodule in its wall that has enlarged on a repeat scan 3 months later. Serum squamous cell carcinoma antigen concentration is increased. The mass is removed intact. The opened cyst contains sebaceous material and matted hair; microscopic examination of the wall nodule shows an invasive malignant tumor. Which of the following is the most likely type of this malignancy?",
     "options": [
-     "Clear cell carcinoma",
+     "Adenocarcinoma",
+     "Squamous cell carcinoma",
      "Malignant melanoma",
      "Papillary thyroid carcinoma",
-     "Squamous cell carcinoma",
-     "Adenocarcinoma"
+     "Clear cell carcinoma"
     ],
-    "answer": 4,
+    "answer": 2,
     "explanation": "Age, side, how the mass was found, the marker, and the absence of rupture changed, but the decisive clues did not: a postmenopausal woman with a large hair-containing cyst (mature cystic teratoma) and an enlarging solid wall nodule. Malignancy arises from the dominant tissue, the keratinizing squamous lining, so squamous cell carcinoma is most likely; a raised SCC antigen fits but is not needed for the answer. Adenocarcinoma and melanoma are rare transformations, and papillary thyroid carcinoma requires struma ovarii.",
     "of": "imaging-2026-0193",
     "changed": "나이 65 → 58세, 증상(복부 팽만 → 우연한 영상 발견), 왼쪽, 표지자를 CA 125 → SCC 항원, 낭종 파열 없음으로 바꾸고 「털·뼈가 든 큰 낭종 + 벽 결절의 침윤암」은 그대로 → 답은 여전히 편평세포암",
@@ -3219,9 +3219,9 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    "Nephrology"
   ],
   "version": 2,
-  "updated": "2026-09-27",
+  "updated": "2026-12-11",
   "reviewStatus": "unreviewed",
-  "hash": "9e39fadf17930065",
+  "hash": "e80998b59d2f0ffb",
   "summary": [
    "결론: 경피증 신장 위기의 신장 병변은 엽간·궁상 동맥의 동심성 내막 증식(양파 껍질)과 수입 세동맥 섬유소양 괴사다.",
    "시험 단서: 미만성 전신경화증 초기 + 스테로이드 뒤 급성 고혈압·AKI + 분열적혈구(schistocytes), 요침사는 조용하다.",
@@ -3299,8 +3299,8 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
      "id": "Z1",
      "kind": "맥락",
      "title": "사구체신염의 가능성",
-     "exam": "전신경화증 + 급성 고혈압 + 미세혈관병성 용혈 + 조용한 요침사 = 혈관 병변 <sup>[1 360장 p.2782]</sup>",
-     "other": "같은 장이 전신경화증에서 MPO-ANCA 연관 반달체 사구체신염, D-페니실라민 연관 막성 사구체신염을 기술한다 <sup>[1 360장 p.2782]</sup>",
+     "exam": "전신경화증 + 급성 고혈압 + 미세혈관병성 용혈 + 조용한 요침사 = 혈관 병변 <sup>[2 360장 p.2782]</sup>",
+     "other": "같은 장이 전신경화증에서 MPO-ANCA 연관 반달체 사구체신염, D-페니실라민 연관 막성 사구체신염을 기술한다 <sup>[2 360장 p.2782]</sup>",
      "why": "드문 동반 질환이라 맥락(활동성 요침사·ANCA·약물)이 있을 때만",
      "onexam": "USMLE · KMLE 모두 그 단서가 없으면 양파 껍질 병변.",
      "body": ""
@@ -3332,31 +3332,31 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    {
     "title": "기전 — 정상 소동맥에서 양파 껍질로",
     "deep": false,
-    "html": "<p>정상 신장에서는 엽간·궁상 동맥과 수입 세동맥(afferent arteriole)이 사구체 관류를 맞추고, 수입 세동맥 벽의 사구체곁 세포(juxtaglomerular cells)가 관류압이 떨어지면 레닌을 낸다.</p>\n<ul>\n<li>전신경화증(systemic sclerosis)의 기본 병변은 <strong>폐쇄성 혈관병증</strong>이다: 내피 손상 → 근내막 세포(myointimal cells)가 쌓이고 기저막이 두꺼워지며, 내막·중막 비후로 내강이 점차 막힌다 <sup>[1 360장 p.2774]</sup>.</li>\n<li>신장 위기에서는 수입 세동맥의 <strong>급성 섬유소양 괴사</strong>(fibrinoid necrosis)가 먼저 오고, 이어서 <strong>내막 증식이 동심원상으로 겹겹이 쌓인다(양파 껍질, onion-skin)</strong>. 사구체는 염증이 아니라 <strong>허혈성 허탈</strong>을 보인다 <sup>[1 360장 p.2777]</sup>. 중형 신동맥에는 내막 증식과 점액양(myxoid) 변화가 보인다 <sup>[1 360장 p.2782]</sup>.</li>\n<li>좁아진 내강과 혈관 수축 → 신혈류 감소 → <strong>레닌·안지오텐신 II 증가</strong> → 신혈관이 더 수축하는 악순환 → 가속 고혈압 <sup>[1 360장 p.2782]</sup>.</li>\n<li>좁고 손상된 소혈관을 지나며 적혈구가 찢기고(분열적혈구) 혈소판이 소모된다 — 혈전성 미세혈관병증(thrombotic microangiopathy)과 비슷한 그림이다 <sup>[1 360장 p.2777]</sup>.</li>\n</ul>",
+    "html": "<p>정상 신장에서는 엽간·궁상 동맥과 수입 세동맥(afferent arteriole)이 사구체 관류를 맞추고, 수입 세동맥 벽의 사구체곁 세포(juxtaglomerular cells)가 관류압이 떨어지면 레닌을 낸다.</p>\n<ul>\n<li>전신경화증(systemic sclerosis)의 기본 병변은 <strong>폐쇄성 혈관병증</strong>이다: 내피 손상 → 근내막 세포(myointimal cells)가 쌓이고 기저막이 두꺼워지며, 내막·중막 비후로 내강이 점차 막힌다 <sup>[2 360장 p.2774]</sup>.</li>\n<li>신장 위기에서는 수입 세동맥의 <strong>급성 섬유소양 괴사</strong>(fibrinoid necrosis)가 먼저 오고, 이어서 <strong>내막 증식이 동심원상으로 겹겹이 쌓인다(양파 껍질, onion-skin)</strong>. 사구체는 염증이 아니라 <strong>허혈성 허탈</strong>을 보인다 <sup>[2 360장 p.2777]</sup>. 중형 신동맥에는 내막 증식과 점액양(myxoid) 변화가 보인다 <sup>[2 360장 p.2782]</sup>.</li>\n<li>좁아진 내강과 혈관 수축 → 신혈류 감소 → <strong>레닌·안지오텐신 II 증가</strong> → 신혈관이 더 수축하는 악순환 → 가속 고혈압 <sup>[2 360장 p.2782]</sup>.</li>\n<li>좁고 손상된 소혈관을 지나며 적혈구가 찢기고(분열적혈구) 혈소판이 소모된다 — 혈전성 미세혈관병증(thrombotic microangiopathy)과 비슷한 그림이다 <sup>[2 360장 p.2777]</sup>.</li>\n</ul>",
     "issue": false
    },
    {
     "title": "가르는 소견 — 혈관 병인가 사구체 병인가",
     "deep": false,
-    "html": "<ul>\n<li><strong>속도</strong>가 초자양과 과형성을 가른다: 수 일~수 주 만의 악성 범위 고혈압·망막병증·용혈이면 과형성, 수년간 서서히면 초자양 <sup>[2†]</sup>.</li>\n<li><strong>요침사</strong>가 혈관 병과 사구체 병을 가른다: 신장 위기의 요검사는 경한 단백뇨·과립 원주·현미경적 혈뇨 정도다 <sup>[1 360장 p.2782]</sup>. 적혈구 원주·활동성 요침사면 사구체신염을 먼저 생각한다.</li>\n<li>혈압이 정상이라고 배제하지 않는다 — 약 10% 는 정상혈압성 신장 위기이고 예후가 더 나쁘다 <sup>[1 360장 p.2782]</sup>.</li>\n<li>신생검에서 광범위한 혈관 혈전·사구체 허혈성 허탈, 초기 핍뇨·크레아티닌 &gt; 3 mg/dL 은 나쁜 예후 인자다 <sup>[1 360장 p.2782]</sup>.</li>\n</ul>",
+    "html": "<ul>\n<li><strong>속도</strong>가 초자양과 과형성을 가른다: 수 일~수 주 만의 악성 범위 고혈압·망막병증·용혈이면 과형성, 수년간 서서히면 초자양 <sup>[1 10장 p.367–368 · 14장 p.570–571]</sup>.</li>\n<li><strong>요침사</strong>가 혈관 병과 사구체 병을 가른다: 신장 위기의 요검사는 경한 단백뇨·과립 원주·현미경적 혈뇨 정도다 <sup>[2 360장 p.2782]</sup>. 적혈구 원주·활동성 요침사면 사구체신염을 먼저 생각한다.</li>\n<li>혈압이 정상이라고 배제하지 않는다 — 약 10% 는 정상혈압성 신장 위기이고 예후가 더 나쁘다 <sup>[2 360장 p.2782]</sup>.</li>\n<li>신생검에서 광범위한 혈관 혈전·사구체 허혈성 허탈, 초기 핍뇨·크레아티닌 &gt; 3 mg/dL 은 나쁜 예후 인자다 <sup>[2 360장 p.2782]</sup>.</li>\n</ul>",
     "issue": false
    },
    {
     "title": "위험 인자와 치료 — 기전에서 나오는 결론",
     "deep": false,
-    "html": "<ul>\n<li>전신경화증의 15% 미만, 거의 모두 발병 4년 이내. 위험 인자: 미만성·진행성 피부 경화, 남성, 흑인, <strong>항 RNA 중합효소 III 항체</strong>(신장 위기의 최대 50%); 항센트로미어 항체는 보호적 <sup>[1 360장 p.2782]</sup>.</li>\n<li>스테로이드 사용이 신장 위기와 연관된다 <sup>[1 360장 p.2782]</sup>.</li>\n<li>레닌-안지오텐신 악순환이 핵심이므로 <strong>단시간형 ACE 억제제를 적정해 혈압을 빨리 정상화</strong>한다. ACE 억제제 이전의 단기 생존은 10% 미만이었다 <sup>[1 360장 p.2782]</sup> <sup>[1 360장 p.2786]</sup>.</li>\n</ul>",
+    "html": "<ul>\n<li>전신경화증의 15% 미만, 거의 모두 발병 4년 이내. 위험 인자: 미만성·진행성 피부 경화, 남성, 흑인, <strong>항 RNA 중합효소 III 항체</strong>(신장 위기의 최대 50%); 항센트로미어 항체는 보호적 <sup>[2 360장 p.2782]</sup>.</li>\n<li>스테로이드 사용이 신장 위기와 연관된다 <sup>[2 360장 p.2782]</sup>.</li>\n<li>레닌-안지오텐신 악순환이 핵심이므로 <strong>단시간형 ACE 억제제를 적정해 혈압을 빨리 정상화</strong>한다. ACE 억제제 이전의 단기 생존은 10% 미만이었다 <sup>[2 360장 p.2782]</sup> <sup>[2 360장 p.2786]</sup>.</li>\n</ul>",
     "issue": false
    },
    {
     "title": "권고와 예외",
     "deep": false,
-    "html": "<ul>\n<li>고위험 초기 환자는 혈압을 매일 재고, 스테로이드는 꼭 필요할 때만 저용량(&lt; 10 mg/일)으로 쓴다 <sup>[1 360장 p.2782]</sup>.</li>\n<li>혈압이 계속 높으면 ARB·칼슘통로차단제·엔도텔린 수용체 차단제·프로스타사이클린·직접 레닌 억제제를 더하고, 보체 활성 근거로 에쿨리주맙을 고려할 수 있다 <sup>[1 360장 p.2786]</sup>.</li>\n<li>최대 2/3 가 투석이 필요하지만 30–50% 는 투석을 끊는다. 2년 뒤에도 투석이면 신장 이식 — 재발은 드물다 <sup>[1 360장 p.2786]</sup>.</li>\n<li>초자양 세동맥경화의 조직 서술은 해리슨 360장에 없어 Robbins 서지로만 남겼다(검토 항목).</li>\n</ul>",
+    "html": "<ul>\n<li>고위험 초기 환자는 혈압을 매일 재고, 스테로이드는 꼭 필요할 때만 저용량(&lt; 10 mg/일)으로 쓴다 <sup>[2 360장 p.2782]</sup>.</li>\n<li>혈압이 계속 높으면 ARB·칼슘통로차단제·엔도텔린 수용체 차단제·프로스타사이클린·직접 레닌 억제제를 더하고, 보체 활성 근거로 에쿨리주맙을 고려할 수 있다 <sup>[2 360장 p.2786]</sup>.</li>\n<li>최대 2/3 가 투석이 필요하지만 30–50% 는 투석을 끊는다. 2년 뒤에도 투석이면 신장 이식 — 재발은 드물다 <sup>[2 360장 p.2786]</sup>.</li>\n<li>초자양 세동맥경화의 조직 서술은 해리슨 360장에 없어 Robbins 서지로만 남겼다(검토 항목).</li>\n</ul>",
     "issue": false
    },
    {
     "title": "시험 쟁점 — 충돌·맥락·새 근거",
     "deep": false,
-    "html": "<ul>\n<li><strong>Z1 맥락 · 사구체신염의 가능성</strong> — 시험 기준: 전신경화증 + 급성 고혈압 + 미세혈관병성 용혈 + 조용한 요침사 = 혈관 병변 <sup>[1 360장 p.2782]</sup> / 다른 기준: 같은 장이 전신경화증에서 MPO-ANCA 연관 반달체 사구체신염, D-페니실라민 연관 막성 사구체신염을 기술한다 <sup>[1 360장 p.2782]</sup> / 왜 다른가: 드문 동반 질환이라 맥락(활동성 요침사·ANCA·약물)이 있을 때만 / 시험에서는: USMLE · KMLE 모두 그 단서가 없으면 양파 껍질 병변.</li>\n</ul>",
+    "html": "<ul>\n<li><strong>Z1 맥락 · 사구체신염의 가능성</strong> — 시험 기준: 전신경화증 + 급성 고혈압 + 미세혈관병성 용혈 + 조용한 요침사 = 혈관 병변 <sup>[2 360장 p.2782]</sup> / 다른 기준: 같은 장이 전신경화증에서 MPO-ANCA 연관 반달체 사구체신염, D-페니실라민 연관 막성 사구체신염을 기술한다 <sup>[2 360장 p.2782]</sup> / 왜 다른가: 드문 동반 질환이라 맥락(활동성 요침사·ANCA·약물)이 있을 때만 / 시험에서는: USMLE · KMLE 모두 그 단서가 없으면 양파 껍질 병변.</li>\n</ul>",
     "issue": true
    }
   ],
@@ -3372,20 +3372,20 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "rows": [
      [
       "과형성 세동맥경화(양파 껍질)",
-      "소동맥 내막의 동심성·층판상 증식, 점액양 변화 ± 수입 세동맥 섬유소양 괴사 <sup>[1 360장 p.2777]</sup>",
+      "소동맥 내막의 동심성·층판상 증식, 점액양 변화 ± 수입 세동맥 섬유소양 괴사 <sup>[2 360장 p.2777]</sup>",
       "경피증 신장 위기·악성 고혈압 — 수 일~수 주",
-      "경한 단백뇨·과립 원주·현미경적 혈뇨, 분열적혈구·혈소판감소 <sup>[1 360장 p.2782]</sup>"
+      "경한 단백뇨·과립 원주·현미경적 혈뇨, 분열적혈구·혈소판감소 <sup>[2 360장 p.2782]</sup>"
      ],
      [
       "초자양 세동맥경화",
-      "세동맥 벽의 균질한 분홍색 초자양 비후 <sup>[2†]</sup>",
+      "세동맥 벽의 균질한 분홍색 초자양 비후 <sup>[1 10장 p.367]</sup>",
       "수년간의 경도 고혈압·당뇨·노화",
       "서서히 떨어지는 신기능, 용혈 없음"
      ],
      [
       "반달체 사구체신염",
       "보우만 주머니의 세포성 반달체",
-      "항GBM·ANCA·면역복합체 — SSc 에서는 MPO-ANCA 와 연관 <sup>[1 360장 p.2782]</sup>",
+      "항GBM·ANCA·면역복합체 — SSc 에서는 MPO-ANCA 와 연관 <sup>[2 360장 p.2782]</sup>",
       "적혈구 원주·활동성 요침사"
      ],
      [
@@ -3403,25 +3403,25 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "contrast": "반달체(crescents) vs 소동맥 내막 증식",
     "point": "급성 신손상에 혈뇨가 있어도 적혈구 원주 없는 조용한 요침사 + 미세혈관병성 용혈 + 악성 고혈압이면 병변은 혈관이다. 반달체는 보우만 주머니의 세포 증식으로, 급속진행 사구체신염의 활동성 요침사(적혈구 원주)와 짝을 이룬다.",
     "exception": "전신경화증에서도 MPO-ANCA 와 연관된 반달체 사구체신염이 드물게 보고된다 — 그때는 요침사가 활동성이고 고혈압·용혈이 앞서지 않는다.",
-    "cites": "<sup>[1 360장 p.2782]</sup>"
+    "cites": "<sup>[2 360장 p.2782]</sup>"
    },
    {
     "contrast": "초자양 vs 과형성 세동맥경화",
     "point": "둘 다 고혈압의 신장 소혈관 병변이지만 속도가 다르다. 초자양은 혈장 단백이 벽에 스며 균질한 분홍색으로 두꺼워지는 만성 병변(경도 고혈압·당뇨·노화), 과형성은 수 일~수 주의 악성 고혈압에서 평활근·점액양 기질이 겹겹이 쌓이는 급성 병변이다.",
     "exception": "",
-    "cites": "<sup>[2†]</sup>"
+    "cites": "<sup>[1]</sup>"
    },
    {
     "contrast": "상피하 침착·IgA 침착 — 면역복합체 신염?",
     "point": "면역 침착 병변은 사구체 질환이다. 경피증 신장 위기는 면역복합체가 아니라 혈관 폐쇄로 생기며, 정상 C3·적은 단백뇨는 막성 신병증·감염 후 사구체신염·IgA 신병증과 맞지 않는다.",
     "exception": "D-페니실라민으로 치료받은 전신경화증 환자에서는 막성 사구체신염이 생길 수 있다.",
-    "cites": "<sup>[1 360장 p.2782]</sup>"
+    "cites": "<sup>[2 360장 p.2782]</sup>"
    }
   ],
   "diagramNotes": [
-   "약 10% 는 혈압이 정상 범위로 온다(정상혈압성 신장 위기) — 혈압이 정상이어도 분열적혈구·혈소판감소·AKI 면 신장 위기를 배제하지 않는다 <sup>[1 360장 p.2782]</sup>.",
-   "신장 위기의 요검사도 경한 단백뇨·현미경적 혈뇨는 있을 수 있다 — 가르는 것은 적혈구 원주·활동성 요침사의 유무다 <sup>[1 360장 p.2782]</sup>.",
-   "TTP 와 비슷해 보일 수 있다 — 신생검과 ADAMTS13 활성이 가른다 <sup>[1 360장 p.2782]</sup>."
+   "약 10% 는 혈압이 정상 범위로 온다(정상혈압성 신장 위기) — 혈압이 정상이어도 분열적혈구·혈소판감소·AKI 면 신장 위기를 배제하지 않는다 <sup>[2 360장 p.2782]</sup>.",
+   "신장 위기의 요검사도 경한 단백뇨·현미경적 혈뇨는 있을 수 있다 — 가르는 것은 적혈구 원주·활동성 요침사의 유무다 <sup>[2 360장 p.2782]</sup>.",
+   "TTP 와 비슷해 보일 수 있다 — 신생검과 ADAMTS13 활성이 가른다 <sup>[2 360장 p.2782]</sup>."
   ],
   "criteria": [
    {
@@ -3441,6 +3441,20 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    }
   ],
   "sources": [
+   {
+    "id": "robbins-basic-10",
+    "org": "Elsevier",
+    "title": "Robbins Basic Pathology, 10th ed. — Ch 10 Blood Vessels (hypertensive vascular disease) · Ch 14 Kidney (malignant hypertension)",
+    "kind": "textbook",
+    "citation": "Kumar V, Abbas AK, Aster JC (eds). Robbins Basic Pathology, 10e. Elsevier; 2018. p.367–368, 570–571",
+    "checked": "본문 대조(PC, 드라이브 PDF — 2026-12-11 미대조 표시 보강). p.367: 초자양 세동맥경화는 양성 고혈압과 연관, 세동맥 벽의 균질한 분홍색 초자양 비후·구조 소실·내강 협착; p.368(그림 10.5): 과형성 세동맥경화는 중증 고혈압에 전형적, 평활근세포·중복된 기저막의 동심성 「양파 껍질」 비후; p.570–571: 악성 고혈압에서 급성 손상 뒤 내막 세포 증식으로 양파 껍질 병변(과형성 세동맥경화)·섬유소양 괴사, 미세혈관병 용혈성 빈혈. 원래 인용한 Robbins & Cotran(Pathologic Basis) 대신 기본판(Basic)으로 대조했다",
+    "doi": "",
+    "pmid": "",
+    "verified": "text",
+    "year": "2018",
+    "checkedAt": "2026-12-11",
+    "url": ""
+   },
    {
     "id": "harrison-21",
     "org": "McGraw Hill",
@@ -3509,11 +3523,11 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "options": [
      "Crescents of proliferating cells in Bowman space",
      "Mesangial deposits of IgA-containing immune complexes",
-     "Homogeneous hyaline thickening of arteriolar walls",
      "Concentric laminated intimal thickening of small arteries",
-     "Granulomatous inflammation of medium-sized arteries"
+     "Granulomatous inflammation of medium-sized arteries",
+     "Homogeneous hyaline thickening of arteriolar walls"
     ],
-    "answer": 4,
+    "answer": 3,
     "explanation": "성별·나이·유발 요인(스테로이드 대신 항 RNA 중합효소 III 항체와 빠르게 진행하는 초기 미만성 피부 경화)·내원 경위(경련)가 바뀌었지만 결정적 단서 — 수 주 만의 악성 범위 고혈압 + 분열적혈구·혈소판감소 + 적혈구 원주 없는 조용한 요침사·정상 보체 — 는 그대로다. 경피증 신장 위기이고 병변은 소동맥의 동심성 층판상 내막 증식(양파 껍질)이다. 초자양 비후는 수년간의 경도 고혈압 병변, 반달체·IgA 침착은 사구체신염이다.",
     "of": "usmle-2026-0170",
     "changed": "age/sex (38-year-old man), trigger (no steroid; anti-RNA polymerase III positive, early diffuse disease), presentation (seizure, dyspnea) changed; abrupt malignant-range BP + schistocytes + bland sediment kept → answer still concentric intimal thickening",
@@ -4406,13 +4420,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 갈색 세포가 종양 자체",
     "stem": "A 68-year-old man comes to the physician because of painless enlargement of both testes over 2 months. He has had no fever. Examination shows firm, nontender masses in both testes. Serum alpha-fetoprotein and beta-hCG concentrations are within the reference ranges; lactate dehydrogenase is increased. A right radical inguinal orchiectomy is performed. Microscopic examination shows large atypical cells with irregular nuclei infiltrating diffusely between seminiferous tubules. On immunohistochemical staining for CD20, these large atypical cells show strong membranous positivity. Which of the following is the most likely diagnosis?",
     "options": [
-     "Seminoma",
      "Diffuse large B-cell lymphoma",
      "Embryonal carcinoma",
-     "Yolk sac tumor",
-     "Leydig cell tumor"
+     "Leydig cell tumor",
+     "Seminoma",
+     "Yolk sac tumor"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Here the stained cells are the tumor itself: large atypical cells filling the interstitium stain for the B-cell marker CD20. Together with age 68 and bilateral involvement, this is diffuse large B-cell lymphoma. Harrison lists non-Hodgkin lymphoma among testicular non-germ cell tumors, most common in men over 50 [[harrison-21: 88장 p.694]]. In the original item the brown cells were small reactive T cells along septa and the unstained clear-cell sheets were the tumor — seminoma. Normal AFP and hCG do not help separate lymphoma from seminoma, because most seminomas also have normal markers [[harrison-21: 88장 p.690]].",
     "of": "imaging-2026-0112",
     "changed": "나이 39세 → 68세, 한쪽 → 양쪽 고환 종괴, 염색을 CD3 → CD20 으로 바꾸고 갈색 세포가 작은 격막 림프구가 아니라 크고 이형성인 종양세포 판 자체 → 답이 정상피종에서 미만성 거대 B 세포 림프종으로 바뀜",
@@ -4423,13 +4437,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 우연히 발견된 왼쪽 고환 종괴",
     "stem": "A 33-year-old man notices a firm lump in his left testis while examining himself after a minor sports injury. Ultrasonography shows a solid, homogeneous hypoechoic intratesticular mass. A left radical inguinal orchiectomy is performed. Sections show sheets of large uniform cells with clear cytoplasm and central nuclei separated by thin fibrous septa. Immunohistochemical staining for CD3 highlights small lymphocytes clustered along the septa; the large clear cells are negative. Serum alpha-fetoprotein concentration measured before surgery was within the reference range, and beta-hCG was 8 mIU/mL (slightly increased). Which of the following is the most likely diagnosis?",
     "options": [
-     "Choriocarcinoma",
      "Yolk sac tumor",
-     "Seminoma",
+     "Embryonal carcinoma",
+     "Choriocarcinoma",
      "Peripheral T-cell lymphoma",
-     "Embryonal carcinoma"
+     "Seminoma"
     ],
-    "answer": 3,
+    "answer": 5,
     "explanation": "Age, side, how the mass was found, and the order of information changed, but the decisive clues did not: the tumor is the unstained population of uniform clear cells in sheets, and the CD3-positive cells are small reactive T lymphocytes along the septa — the host response of seminoma [[?robbins-10]]. A normal AFP is expected, because seminomas never secrete AFP, and a slight hCG rise comes from syncytiotrophoblastic cells [[harrison-21: 88장 p.690]]. A T-cell lymphoma would show large atypical CD3-positive tumor cells rather than small septal lymphocytes around a CD3-negative tumor; choriocarcinoma has very high hCG, and yolk sac tumor raises AFP.",
     "of": "imaging-2026-0112",
     "changed": "나이 39 → 33세, 증상 경위(외상 후 우연히 발견), 종괴 쪽(왼쪽), 발문 순서(병리 먼저, 표지자 뒤), hCG 값만 바꾸고 「음성인 균일한 맑은 세포 판 + 격막의 CD3 양성 작은 림프구 + AFP 정상」은 그대로 → 답은 여전히 정상피종",
@@ -5213,13 +5227,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 임신 중 아픈 자궁 종괴",
     "stem": "31세 임신부가 임신 20주에 시작된 하복부 통증과 미열로 왔다. 체온 37.8 °C 이다. 초음파에서 자궁 근층에 7 cm 종괴가 있고 내부에 낭성 변화가 있다. 진통제로 증상이 가라앉았고, 분만 뒤 6주에 잰 종괴는 5 cm 로 줄었다. 증상이 되풀이되어 종괴절제술을 하였다. 엇갈리는 다발로 배열한 방추형 세포 종양이며, 넓은 출혈·괴사 구역과 살아 있는 종양 사이에 육아조직과 유리질화 띠가 끼어 있다. 핵 이형성은 없고 유사분열은 고배율 10시야당 3개다. 진단은?",
     "options": [
-     "평활근육종",
+     "악성 잠재성 불명 평활근 종양",
      "세포성 평활근종",
+     "평활근육종",
      "적색변성을 동반한 평활근종",
-     "저등급 자궁내막 간질육종",
-     "악성 잠재성 불명 평활근 종양"
+     "저등급 자궁내막 간질육종"
     ],
-    "answer": 3,
+    "answer": 4,
     "explanation": "괴사가 있어도 그 사이에 육아조직·유리질화 띠가 낀 경색형이고, 핵 이형성이 없으며 유사분열도 적다 — 악성 기준을 하나도 충족하지 않는다. 임신 중 통증·미열과 분만 뒤 크기 감소는 적색변성(출혈성 경색)에 맞는다. 원래 문항은 핵 이형성이 뚜렷하고 유사분열이 18/10 HPF 에 종양세포 괴사까지 있어 기준 셋을 모두 충족한 평활근육종이었다.",
     "of": "imaging-2026-0342",
     "changed": "핵 이형성 뚜렷·유사분열 18/10 HPF·분만 뒤 재성장 → 핵 이형성 없음·유사분열 3/10 HPF·괴사와 종양 사이 유리질화 띠·분만 뒤 크기 감소 → 답이 평활근육종에서 적색변성 평활근종으로 바뀜",
@@ -5230,13 +5244,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 임신과 무관한 자궁 종괴",
     "stem": "49세 여자가 6개월 동안 늘어난 월경량과 하복부 팽만으로 왔다. 1년 전 건강검진 초음파에서 4 cm 였던 자궁 근층 종괴가 이번에는 10 cm 다. 혈색소 9.8 g/dL 이다. 자궁절제술을 하였다. 종괴는 엇갈리는 다발로 배열한 세포 밀도 높은 방추형 세포로 되어 있고, 살아 있는 종양에서 괴사 구역으로 갑자기 넘어가며 괴사 안에 이형 핵의 윤곽이 남아 있다. 핵 이형성이 미만성으로 뚜렷하고 유사분열은 고배율 10시야당 14개다. 진단은?",
     "options": [
-     "세포성 평활근종",
+     "저등급 자궁내막 간질육종",
+     "지방평활근종",
      "평활근육종",
      "적색변성을 동반한 평활근종",
-     "저등급 자궁내막 간질육종",
-     "지방평활근종"
+     "세포성 평활근종"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "나이·증상·임신 여부·제시 방식이 바뀌었지만 결정적 단서는 같다 — 종양세포 괴사, 미만성 뚜렷한 핵 이형성, 유사분열 ≥ 10/10 HPF 로 세 기준을 모두 충족하므로 평활근육종이다. 세포 밀도가 높다는 점에 끌려 세포성 평활근종을 고르면 안 된다 — 세포성 평활근종에는 이형성·종양세포 괴사가 없다.",
     "of": "imaging-2026-0342",
     "changed": "임신 중 성장 → 폐경 전후 과다 월경과 6개월 새 커진 종괴, 나이 35 → 49세, 그림 대신 조직 소견을 글로 — 「종양세포 괴사·핵 이형성 뚜렷·유사분열 ≥ 10/10 HPF」는 그대로 → 답은 여전히 평활근육종",
@@ -5952,13 +5966,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "막성 신병증 환자의 갑작스러운 호흡곤란과 신정맥 혈전",
     "stem": "A 52-year-old man with biopsy-proven membranous nephropathy has had nephrotic-range proteinuria and a serum albumin of 1.9 g/dL for 4 months. He presents with sudden pleuritic chest pain and dyspnea. CT pulmonary angiography shows a segmental pulmonary embolus, and the same study shows a filling defect in the left renal vein. He has had no surgery, trauma, or immobilization. Which of the following best explains the venous thromboses in this patient?",
     "options": [
+     "Hyperviscosity from a monoclonal paraprotein",
      "Endothelial injury from an endovascular procedure",
      "Venous stasis from retroperitoneal compression",
-     "A hypercoagulable state from the nephrotic syndrome",
      "Arterial embolism from a cardiac source",
-     "Hyperviscosity from a monoclonal paraprotein"
+     "A hypercoagulable state from the nephrotic syndrome"
     ],
-    "answer": 3,
+    "answer": 5,
     "explanation": "Venous thrombosis arises from endothelial damage, venous stasis, or hypercoagulability. Nephrotic syndrome, particularly membranous nephropathy, is a hypercoagulable cause of renal vein thrombosis, and because hypercoagulability acts on the whole venous system, membranous nephropathy has the highest reported rates of renal vein thrombosis, pulmonary embolism, and deep-vein thrombosis together. He has no procedure or retroperitoneal process, and a renal vein filling defect is venous, not arterial.",
     "of": "",
     "changed": "핵심 변형 — 신증후군 신정맥 혈전이 과응고 기전임을 묻는다",

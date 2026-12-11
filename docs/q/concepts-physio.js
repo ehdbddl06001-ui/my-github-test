@@ -524,13 +524,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 정상 음이온 차 산증, 원인과 소변 소견을 바꾼 변형",
     "stem": "A 63-year-old man comes to the physician because of fatigue and low back pain for 4 months. He has not had vomiting or diarrhea and takes no medications. Examination shows tenderness over the lumbar spine. Serum studies show sodium 138 mEq/L, potassium 3.1 mEq/L, chloride 113 mEq/L, bicarbonate 16 mEq/L, glucose 94 mg/dL, phosphorus 1.9 mg/dL and creatinine 1.1 mg/dL. Arterial pH is 7.32. Urinalysis shows pH 5.1 and 2+ glucose, and urine amino acids are increased. Serum protein electrophoresis shows a monoclonal spike, and urine immunofixation shows free κ light chains. An x-ray of the abdomen shows no renal calcifications. Which of the following best explains his acid-base disturbance?",
     "options": [
-     "Decreased bicarbonate reabsorption in the proximal tubule",
-     "Impaired hydrogen ion secretion by α-intercalated cells of the collecting duct",
      "Reduced aldosterone effect on the cortical collecting duct",
      "Loss of bicarbonate from the gastrointestinal tract",
+     "Decreased bicarbonate reabsorption in the proximal tubule",
+     "Impaired hydrogen ion secretion by α-intercalated cells of the collecting duct",
      "Accumulation of unmeasured organic acids in the plasma"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "The anion gap is normal (138 − 113 − 16 = 9). With bicarbonate already low, he can acidify the urine to pH 5.1, so distal H+ secretion is intact. Glucosuria with a normal serum glucose, hypophosphatemia and aminoaciduria indicate generalized proximal tubular dysfunction (Fanconi syndrome) from light chains — proximal (type 2) RTA with reduced bicarbonate reabsorption. Potassium is low, so this is not type 4.",
     "of": "usmle-2026-0236",
     "changed": "결석·신수질 석회화·쇼그렌병·산혈증에도 소변 pH 6.6·포도당뇨 없음 → 다발골수종 경쇄·정상 혈당의 포도당뇨·저인산혈증·아미노산뇨·산혈증에서 소변 pH 5.1 ⇒ 정답이 원위 H+ 분비 장애에서 근위 중탄산 재흡수 감소로",
@@ -541,13 +541,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾼 변형",
     "stem": "A 29-year-old woman is being treated in the hospital for disseminated cryptococcal infection. On day 12 of amphotericin B therapy, she reports leg weakness. She has not had vomiting or diarrhea. Serum studies show sodium 140 mEq/L, potassium 2.8 mEq/L, chloride 116 mEq/L, bicarbonate 16 mEq/L, glucose 101 mg/dL, phosphorus 3.4 mg/dL and creatinine 1.0 mg/dL. Arterial pH is 7.32. Urine studies show pH 6.4, sodium 50 mEq/L, potassium 35 mEq/L, chloride 55 mEq/L, and no glucose. Which of the following best explains her acid-base disturbance?",
     "options": [
-     "Loss of bicarbonate from the gastrointestinal tract",
      "Reduced aldosterone effect on the cortical collecting duct",
-     "Decreased bicarbonate reabsorption in the proximal tubule",
+     "Accumulation of unmeasured organic acids in the plasma",
      "Impaired hydrogen ion secretion by α-intercalated cells of the collecting duct",
-     "Accumulation of unmeasured organic acids in the plasma"
+     "Decreased bicarbonate reabsorption in the proximal tubule",
+     "Loss of bicarbonate from the gastrointestinal tract"
     ],
-    "answer": 4,
+    "answer": 3,
     "explanation": "The cause and patient differ, but the deciding clues are the same: normal anion gap (140 − 116 − 16 = 8), positive urine anion gap (50 + 35 − 55 = +30, low ammonium), urine pH above 5.5 despite acidemia, and hypokalemia. This is distal (type 1) RTA; amphotericin B is a recognized drug cause. No glucosuria and a normal phosphorus argue against proximal RTA, and the low potassium argues against type 4.",
     "of": "usmle-2026-0236",
     "changed": "41세 여자·쇼그렌병·결석 → 29세 여자·암포테리신 B 치료 중, 결석 대신 신석회화만, 수치를 바꿈 ⇒ 정상 음이온 차·소변 음이온 차 양수·산혈증에도 소변 pH > 5.5·저칼륨이라는 결정 단서는 같아 답은 그대로 원위 H+ 분비 장애",
@@ -558,13 +558,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 저칼륨 정상 음이온 차 산증, 원인이 설사인 경우",
     "stem": "38세 여자가 3주 전부터 하루 6~8번 묽은 설사를 하고 2주 전부터 팔다리에 힘이 없어서 왔다. 열은 없고 이뇨제나 완하제는 먹지 않는다. 혈압 104/66 mmHg, 맥박 96회/분, 호흡 20회/분, 체온 36.8 ℃. 혈청 나트륨 137 mmol/L, 칼륨 2.8 mmol/L, 염소 113 mmol/L, 중탄산염 14 mmol/L, 동맥혈 pH 7.28, 혈당 90 mg/dL, 인 3.2 mg/dL. 소변 pH 6.2, 소변 나트륨 · 칼륨 · 염소는 각각 28 · 20 · 70 mmol/L 이고 소변 포도당은 음성이다. 신장 초음파는 정상이다. 산-염기 장애의 원인으로 가장 가능성 높은 것은?",
     "options": [
-     "2형(근위) 신세뇨관 산증",
-     "1형(원위) 신세뇨관 산증",
-     "4형 신세뇨관 산증",
      "설사에 의한 산증",
-     "탄산탈수효소 억제제에 의한 산증"
+     "4형 신세뇨관 산증",
+     "2형(근위) 신세뇨관 산증",
+     "탄산탈수효소 억제제에 의한 산증",
+     "1형(원위) 신세뇨관 산증"
     ],
-    "answer": 4,
+    "answer": 1,
     "explanation": "음이온 차는 137 − 113 − 14 = 10 으로 정상이다. 원 문항은 소변 음이온 차가 양수(+20)라 콩팥의 암모늄 배설 장애(원위형)였지만, 여기서는 28 + 20 − 70 = −22 로 음수다 — 콩팥이 암모늄을 많이 내보내고 있으니 산 배설은 정상이고 중탄산이 장으로 빠진 것이다. 설사에서도 산혈증 · 저칼륨이 암모니아 생성을 늘려 소변 pH 가 6 을 넘을 수 있으므로 소변 pH 만으로 원위형이라 하지 않는다. 신석회화도 없다.",
     "of": "kmle-2026-1972",
     "changed": "소변 음이온 차 +20·설사 없음 → 3주째 하루 6~8번 묽은 설사, 소변 음이온 차 −22 — 암모늄 배설이 늘어난 장관 중탄산 소실이 되어 정답이 설사에 의한 산증으로 바뀐다(소변 pH 6.2 는 그대로 높다)",
@@ -575,13 +575,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "반복 신결석으로 온 여자",
     "stem": "35세 여자가 2년 동안 세 번째 요로결석으로 왼쪽 옆구리가 아파서 왔다. 설사 · 구토는 없고 복용하는 약은 없다. 혈압 116/74 mmHg, 맥박 80회/분, 호흡 18회/분, 체온 36.7 ℃. 혈청 나트륨 140 mmol/L, 칼륨 3.0 mmol/L, 염소 115 mmol/L, 중탄산염 16 mmol/L, 동맥혈 pH 7.31, 혈당 88 mg/dL, 인 3.6 mg/dL. 소변 pH 6.6, 소변 나트륨 · 칼륨 · 염소는 각각 45 · 32 · 52 mmol/L, 소변 포도당 음성. 복부 CT 에서 양쪽 신장 수질에 석회화와 왼쪽 요관 결석이 보인다. 가장 가능성 높은 진단은?",
     "options": [
-     "설사에 의한 산증",
-     "4형 신세뇨관 산증",
      "1형(원위) 신세뇨관 산증",
+     "설사에 의한 산증",
      "2형(근위) 신세뇨관 산증",
+     "4형 신세뇨관 산증",
      "탄산탈수효소 억제제에 의한 산증"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "환자와 내원 이유가 달라도 단서는 같다 — 음이온 차 140 − 115 − 16 = 9(정상), 소변 음이온 차 45 + 32 − 52 = +25(암모늄 배설 낮음), 산혈증에도 소변 pH 6.6, 저칼륨, 신수질 석회화 · 반복 결석(저구연산뇨 · 고칼슘뇨, 알칼리 소변에서 인산칼슘 침착). 1형(원위) 신세뇨관 산증이다. 포도당뇨 · 저인산이 없어 근위형이 아니고 칼륨이 낮아 4형이 아니며 설사 · 약물이 없다.",
     "of": "kmle-2026-1972",
     "changed": "44세 여자·쇼그렌·근위부 근력 저하 → 35세 여자·반복 신결석·리튬 등 약물 없음·수치 바꿈 — 정상 음이온 차, 소변 음이온 차 양수, 산혈증에도 소변 pH > 5.5, 저칼륨, 신석회화라는 결정 단서가 그대로라 답은 1형(원위)",
@@ -1404,13 +1404,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "Clue changed so the answer changes — NSAID instead of ACE inhibitor",
     "stem": "A 76-year-old woman with chronic heart failure on stable doses of furosemide and metoprolol takes ibuprofen 800 mg three times daily for 10 days for knee osteoarthritis. Her serum creatinine rises from 1.1 to 2.6 mg/dL. Urinalysis shows no casts, protein, or blood. Renal ultrasound shows normal-sized kidneys without hydronephrosis, and Doppler shows no renal artery stenosis. Which of the following best explains the decline in her glomerular filtration rate?",
     "options": [
+     "Acute thrombosis of the main renal artery",
      "Loss of angiotensin II-mediated efferent arteriolar constriction",
-     "Loss of prostaglandin-mediated afferent arteriolar dilation, reducing glomerular capillary pressure",
-     "Immune complex deposition in the glomerular basement membrane",
      "Obstruction of the renal tubules by drug crystals",
-     "Acute thrombosis of the main renal artery"
+     "Loss of prostaglandin-mediated afferent arteriolar dilation, reducing glomerular capillary pressure",
+     "Immune complex deposition in the glomerular basement membrane"
     ],
-    "answer": 2,
+    "answer": 4,
     "explanation": "In a volume-contracted kidney (heart failure plus loop diuretic), prostaglandins dilate the afferent arteriole to preserve glomerular perfusion. NSAIDs block prostaglandin synthesis, the afferent arteriole narrows, glomerular capillary pressure falls, and GFR drops. No ACE inhibitor or ARB is involved and there is no renal artery stenosis, so the efferent (angiotensin II) mechanism of the original item does not apply. A bland urinalysis argues against glomerulonephritis and crystal nephropathy.",
     "of": "usmle-2026-0039",
     "changed": "Replaced lisinopril in bilateral renal artery stenosis with high-dose ibuprofen in a patient with volume-contracted heart failure (no ACE inhibitor started) → the GFR fall now comes from loss of prostaglandin-mediated afferent dilation, so the answer moves from 'loss of angiotensin II efferent constriction' to 'afferent arteriolar constriction'",
@@ -1421,13 +1421,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "Surface changed, answer the same — enalapril after flash pulmonary edema",
     "stem": "A 69-year-old woman returns for follow-up 10 days after being started on enalapril. She was recently hospitalized for sudden pulmonary edema with a blood pressure of 188/104 mm Hg, and CT angiography during that admission showed 80% stenosis of both renal arteries. Her serum creatinine was 1.2 mg/dL before enalapril and is now 3.1 mg/dL; potassium is 4.8 mEq/L. Urinalysis is bland. Which of the following best explains the change in her renal function?",
     "options": [
-     "Enalapril-induced acute interstitial nephritis",
-     "Direct afferent arteriolar constriction by enalapril",
-     "Removal of angiotensin II-mediated efferent arteriolar constriction that had maintained glomerular filtration pressure",
      "Cholesterol emboli released from the stenotic segments",
-     "Enalapril-induced thrombosis of both renal arteries"
+     "Direct afferent arteriolar constriction by enalapril",
+     "Enalapril-induced acute interstitial nephritis",
+     "Enalapril-induced thrombosis of both renal arteries",
+     "Removal of angiotensin II-mediated efferent arteriolar constriction that had maintained glomerular filtration pressure"
     ],
-    "answer": 3,
+    "answer": 5,
     "explanation": "The key facts are unchanged: bilateral renal artery stenosis lowers renal perfusion pressure, so GFR depends on angiotensin II constricting the efferent arteriole. An ACE inhibitor removes that support, glomerular capillary pressure falls, and creatinine rises sharply within days [[harrison-21: 278장 p.2088–2090]]. ACE inhibitors do not constrict the afferent arteriole; a bland urinalysis and the timing argue against interstitial nephritis, and atheroemboli typically follow an angiographic procedure rather than drug initiation.",
     "of": "usmle-2026-0039",
     "changed": "Changed age/sex (69-year-old woman), drug name (enalapril instead of lisinopril), presentation (routine follow-up after a flash pulmonary edema admission), and order of facts; kept bilateral renal artery stenosis + new ACE inhibitor + sharp creatinine rise with normal potassium → answer is still loss of angiotensin II efferent constriction",
@@ -2199,13 +2199,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "폐색전증 쇼크의 수액 반응을 기전으로 묻는 변형",
     "stem": "62세 여자가 수술 뒤 5일째 갑자기 숨이 차고 어지러워 CT 폐동맥조영에서 양쪽 주폐동맥의 큰 색전이 확인되었다. 혈압 84/56 mmHg, 맥박 124회/분, 목정맥이 늘어나 있다. 심초음파에서 우심실이 크게 늘어나고 심실중격이 좌심실 쪽으로 밀려 좌심실이 작고 D자 모양이다. 생리식염수 2 L 를 빠르게 주었더니 혈압이 76/50 mmHg 로 더 떨어졌다. 수액 뒤 혈압이 더 떨어진 기전으로 가장 적절한 것은?",
     "options": [
-     "우심실 확장 · 중격 이동이 심해져 좌심실 충만이 줄었다",
-     "좌심실 후부하가 올라 박출량이 줄었다",
      "혈액이 희석되어 산소 운반이 줄었다",
-     "폐부종으로 저산소증이 심해졌다",
-     "미주신경 반사로 맥박이 느려졌다"
+     "미주신경 반사로 맥박이 느려졌다",
+     "좌심실 후부하가 올라 박출량이 줄었다",
+     "우심실 확장 · 중격 이동이 심해져 좌심실 충만이 줄었다",
+     "폐부종으로 저산소증이 심해졌다"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "압력 과부하로 늘어난 우심실에 용적을 더하면 벽 긴장과 우심실 허혈이 커지고, 같은 심막 안에서 중격이 좌심실 쪽으로 더 밀려 좌심실 이완기 충만이 줄어 박출량과 혈압이 떨어진다. 그래서 폐색전증 쇼크의 수액은 약 500 mL 로 제한하고 노르에피네프린으로 체혈압을 올린다.",
     "of": "",
     "changed": "기전 확인 문항 — 우심실 압력 과부하에서 좌심실 충만이 줄어드는 고리를 묻는다",
@@ -2458,13 +2458,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "건강한 젊은이에게 아트로핀을 준 뒤의 심박수",
     "stem": "A 22-year-old man volunteers for a physiology study. He is healthy and runs 30 km per week. His resting pulse is 52/min and regular, and his ECG shows sinus rhythm with identical P waves and a constant PR interval. After intravenous propranolol and then atropine are given to block both autonomic inputs to the heart, his heart rate rises to 104/min while the P waves keep the same shape. Which of the following best explains his resting heart rate before the drugs?",
     "options": [
-     "Predominant parasympathetic slowing of sinoatrial node phase 4 depolarization",
-     "Reduced fast sodium current during sinoatrial node phase 0",
-     "Shift of the pacemaker to the atrioventricular node",
      "Intrinsic sinoatrial node disease with fibrosis",
+     "Predominant parasympathetic slowing of sinoatrial node phase 4 depolarization",
+     "Shift of the pacemaker to the atrioventricular node",
+     "Reduced fast sodium current during sinoatrial node phase 0",
      "Increased sympathetic tone with downregulated beta receptors"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "With both autonomic inputs blocked, the sinoatrial node fires at its intrinsic rate of about 100–110/min. A resting rate far below that reflects tonic vagal slowing of phase 4 depolarization, which is pronounced in young, well-conditioned people. Sinoatrial node upstroke depends on slow calcium current, not fast sodium channels, and the unchanged P waves exclude a junctional pacemaker.",
     "of": "",
     "changed": "핵심 변형 — 자율신경 차단 뒤의 심박수로 쉴 때 부교감 우세를 묻는다",
@@ -2931,11 +2931,11 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "방사성 요오드 스캔의 원리",
     "stem": "갑상선 기능 항진증으로 123I 섭취 스캔을 하려는 환자에게 검사 원리를 설명하려 한다. 투여한 방사성 요오드가 침샘 · 수유 중 유방 같은 몇 곳을 빼면 거의 갑상샘에만 모이는 것은 여포세포의 어느 단백질 때문인가?",
     "options": [
-     "갑상샘 과산화효소",
-     "바닥쪽 막의 나트륨-요오드 공동수송체",
      "꼭대기 막의 펜드린",
-     "타이로글로불린",
-     "요오드티로신 탈요오드효소"
+     "바닥쪽 막의 나트륨-요오드 공동수송체",
+     "요오드티로신 탈요오드효소",
+     "갑상샘 과산화효소",
+     "타이로글로불린"
     ],
     "answer": 2,
     "explanation": "요오드 섭취는 여포세포 바닥쪽 막의 나트륨-요오드 공동수송체(NIS)가 맡고, NIS 는 갑상샘에 가장 많고 침샘 · 수유 중 유방 · 태반에만 조금 있다 — 그래서 방사성 요오드로 스캔 · 치료를 할 수 있다. TPO 는 꼭대기 막에서 요오드를 붙이는 효소, 펜드린은 요오드를 여포 안으로 내보내는 통로, 타이로글로불린은 요오드가 붙는 단백질이다.",
@@ -3164,13 +3164,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — V1 QS·V6 R",
     "stem": "68세 남자가 고혈압으로 추적 중 찍은 12유도 심전도에서 동리듬, QRS 폭 150 ms 이다. V1 은 넓고 깊은 QS 파이고, I·V6 는 중격 q 파 없이 넓은 R 파이며 T 파는 QRS 와 반대 방향이다. 이 QRS 모양을 가장 잘 설명하는 것은?",
     "options": [
-     "우심실이 마지막에 홀로 탈분극해 끝부분 벡터가 오른쪽·앞으로 향한다",
      "중격이 오른쪽에서 왼쪽으로 탈분극하고 좌심실이 늦게 깨어 주 벡터가 왼쪽·뒤로 향한다",
-     "방실결절 전도가 느려져 심실 탈분극 전체가 지연된다",
      "좌전섬유속만 막혀 전두면 축이 왼쪽으로 치우친다",
-     "심근 허혈로 활동전위가 짧아져 T 파가 뒤집힌다"
+     "심근 허혈로 활동전위가 짧아져 T 파가 뒤집힌다",
+     "방실결절 전도가 느려져 심실 탈분극 전체가 지연된다",
+     "우심실이 마지막에 홀로 탈분극해 끝부분 벡터가 오른쪽·앞으로 향한다"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "좌각차단은 중격 탈분극부터 오른→왼으로 거꾸로 일어나 V6 의 중격 q 파가 사라지고, 좌심실이 늦게 깨어 주 벡터가 왼쪽·뒤로 향한다 — V1 넓은 QS, V6 넓은 R [[harrison-22: 247장 p.1871]]. T 파가 QRS 와 반대인 것은 바뀐 탈분극 순서를 따르는 이차 변화다 [[harrison-22: 247장 p.1872]]. V1 rSR′ 이었다면 A(우각차단)가 답이었다. 방실결절 지연은 PR 을 늘리지 QRS 를 넓히지 않고, 좌전섬유속 차단은 QRS 가 넓지 않다.",
     "of": "",
     "changed": "V1 rSR′·V6 넓은 S 대신 V1 넓은 QS·V6 넓은 R(중격 q 없음)을 주었다 → 늦게 깨는 심실이 우심실에서 좌심실로 바뀌어 답이 좌각차단의 기전이 된다",
@@ -3392,13 +3392,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 폐울혈이 있는 좌심부전",
     "stem": "64세 남자가 2시간 전부터 가슴이 조이고 숨이 차서 왔다. 혈압 148/92 mmHg, 맥박 104회/분, 산소포화도 89 % 이다. 양쪽 폐 아래쪽에 수포음이 들리고 목정맥은 약간 확장되어 있다. 심전도에서 V1~V4 의 ST 분절이 올라가 있고 흉부 X선에서 폐울혈이 보인다. 이 환자에게 정맥 내 니트로글리세린이 증상을 덜어 주는 주된 혈역학 기전은?",
     "options": [
-     "정맥 용량을 늘려 좌심실 전부하와 폐모세혈관 압력을 낮춘다",
+     "방실결절 전도를 늦춰 이완기 충만 시간을 늘린다",
      "심근 칼슘 유입을 늘려 수축력을 높인다",
+     "정맥 용량을 늘려 좌심실 전부하와 폐모세혈관 압력을 낮춘다",
      "동방결절을 억제해 심박수를 늦춘다",
-     "순환 혈액량을 늘려 박출량을 높인다",
-     "방실결절 전도를 늦춰 이완기 충만 시간을 늘린다"
+     "순환 혈액량을 늘려 박출량을 높인다"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "이 환자는 폐 수포음 · 폐울혈로 좌심 충만 압력이 이미 높다. 니트로글리세린은 정맥을 넓혀 전부하를 낮추고 산소 요구를 줄인다 [[harrison-22: 286장 p.2118]]. 원래 상황처럼 하벽 경색 · 저혈압 · 맑은 폐의 우심실 경색이었다면 다친 우심실이 전부하에 기대므로 같은 작용이 혈압을 무너뜨려 질산염을 피한다 [[harrison-22: 286장 p.2118]] — 같은 약이 전부하의 위치에 따라 이득도 해도 된다.",
     "of": "",
     "changed": "하벽 경색 · 목정맥 확장 · 맑은 폐 대신 전벽 경색 · 폐 수포음 · 산소포화도 저하 · 혈압 정상을 주었다 → 좌심 충만 압력이 이미 높아 전부하를 줄이는 것이 이득이 되고, 정답이 「정맥을 넓혀 전부하를 줄인다」로 바뀐다",
@@ -3622,13 +3622,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 소리 · 감정 방아쇠",
     "stem": "17세 여자가 새벽에 휴대전화 알람 소리에 깬 직후 쓰러졌다가 1분 만에 깨어났다. 전에도 크게 놀랐을 때 비슷한 일이 있었다. 복용 약은 없고 혈청 칼륨·마그네슘은 정상이다. 12유도 심전도에서 QTc 는 510 ms 이고 T 파는 낮고 갈라져 있다. 이 환자에서 기능이 줄어든 것으로 가장 가능성이 높은 것은?",
     "options": [
-     "3기 재분극의 느린 지연 정류 칼륨 전류(IKs)",
-     "3기 재분극의 빠른 지연 정류 칼륨 전류(IKr)",
-     "0기 나트륨 전류의 비활성화",
      "4기 내향 정류 칼륨 전류(IK1)",
-     "1기 일과성 외향 칼륨 전류(Ito)"
+     "1기 일과성 외향 칼륨 전류(Ito)",
+     "3기 재분극의 느린 지연 정류 칼륨 전류(IKs)",
+     "0기 나트륨 전류의 비활성화",
+     "3기 재분극의 빠른 지연 정류 칼륨 전류(IKr)"
     ],
-    "answer": 2,
+    "answer": 5,
     "explanation": "갑작스러운 소리·감정에 사건이 나는 것은 LQT2 이고, KCNH2 변이로 IKr 이 줄어 3기 재분극이 늦어진다 [[harrison-22: 262장 p.1970]]. 운동·수영 중이었다면 IKs(KCNQ1, LQT1 — A), 수면 중이었다면 나트륨 전류 비활성화 지연(SCN5A, LQT3)이 답이다. 나트륨 전류는 비활성화가 늦어지는 것이지 기능이 줄어든 것이 아니어서 C 는 방향이 반대다. IK1 은 안정 막전위를, Ito 는 1기를 정하고 Ito 이상은 브루가다 증후군 쪽이다.",
     "of": "",
     "changed": "운동 중 실신 대신 새벽 알람 소리에 놀라 쓰러진 병력과 T 파가 낮고 갈라진 모양을 주었다 → 깎인 전류가 IKs 에서 IKr 로 바뀌어 답이 KCNH2(IKr) 가 된다",
@@ -3867,13 +3867,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "급성 지속성 어지럼, 머리 충동 검사 정상",
     "stem": "A 67-year-old man with hypertension and diabetes has had constant vertigo, nausea, and unsteadiness since he woke up 6 hours ago. He cannot sit without support. Nystagmus beats to the left on left gaze and to the right on right gaze. When the examiner rapidly rotates his head about 20 degrees to either side while he fixates on the examiner's nose, his eyes stay on the target without any corrective saccade. Hearing is normal. Which of the following best explains the head impulse finding?",
     "options": [
+     "Otoconia displaced into the posterior semicircular canal",
      "Loss of tonic firing of the left vestibular nerve",
      "Loss of tonic firing of both vestibular nerves",
-     "An intact labyrinth-to-vestibular-nerve limb of the vestibulo-ocular reflex",
-     "Otoconia displaced into the posterior semicircular canal",
-     "Endolymphatic hydrops of one labyrinth"
+     "Endolymphatic hydrops of one labyrinth",
+     "An intact labyrinth-to-vestibular-nerve limb of the vestibulo-ocular reflex"
     ],
-    "answer": 3,
+    "answer": 5,
     "explanation": "A normal head impulse test means the peripheral limb of the vestibulo-ocular reflex (labyrinth and vestibular nerve) is working on both sides; a unilateral or bilateral nerve loss would produce catch-up saccades. Together with direction-changing gaze-evoked nystagmus and inability to sit, this points to a cerebellar or brainstem lesion. BPPV and Ménière's disease cause episodic, not constant, vertigo.",
     "of": "",
     "changed": "핵심 변형 — 지속성 어지럼에서 정상 머리 충동 검사가 뜻하는 반사 고리의 자리를 묻는다",

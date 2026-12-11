@@ -303,13 +303,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 유방암 치료 전 기저 검사, 표적이 HER2 가 아니라 에스트로겐 수용체",
     "stem": "A 63-year-old woman comes for follow-up 4 weeks after lumpectomy and sentinel lymph node biopsy for a 1.8-cm invasive ductal carcinoma of the right breast. Her last menstrual period was 11 years ago. Pathology showed negative margins and no nodal metastases. The tumor is estrogen receptor-positive and progesterone receptor-positive, and HER2 immunohistochemistry is 1+. She will begin radiation therapy followed by 5 years of letrozole. Which of the following is the most appropriate test to obtain before starting the endocrine therapy?",
     "options": [
-     "Pulmonary function testing",
      "Audiometry",
-     "Ophthalmologic examination",
+     "Echocardiography",
      "Bone densitometry",
-     "Echocardiography"
+     "Ophthalmologic examination",
+     "Pulmonary function testing"
     ],
-    "answer": 4,
+    "answer": 3,
     "explanation": "HER2 1+ is negative, so trastuzumab is not indicated and there is no reason for baseline cardiac monitoring. The planned drug is an aromatase inhibitor, which depletes estrogen and causes or worsens osteoporosis and fractures; bone density should be checked at baseline and more often than in average postmenopausal women.",
     "of": "imaging-2026-0205",
     "changed": "24세·ER/PR 음성·HER2 3+·표적 항체 계획 → 63세 폐경 후·ER/PR 양성·HER2 음성(IHC 1+)·수술 후 레트로졸 계획 ⇒ 정답이 심초음파에서 골밀도 검사로",
@@ -321,12 +321,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "A 41-year-old woman is referred after a screening mammogram showed a 2.5-cm spiculated mass in the left breast. She has hypothyroidism treated with levothyroxine and no other medical problems. Pulse is 72/min and blood pressure is 118/74 mm Hg. Core needle biopsy shows invasive ductal carcinoma; the tumor is estrogen receptor-negative, progesterone receptor-negative, and HER2 3+ by immunohistochemistry. Neoadjuvant paclitaxel with trastuzumab and pertuzumab is planned. Which of the following is the most appropriate test to obtain before starting treatment?",
     "options": [
      "Bone densitometry",
-     "Pulmonary function testing",
-     "Echocardiography",
      "Audiometry",
-     "Ophthalmologic examination"
+     "Ophthalmologic examination",
+     "Pulmonary function testing",
+     "Echocardiography"
     ],
-    "answer": 3,
+    "answer": 5,
     "explanation": "The decisive cues are unchanged: HER2 3+ is positive without FISH, and anti-HER2 antibodies are planned. Trastuzumab can cause cardiac muscle dysfunction, so baseline echocardiography is required and is repeated every 3 months during therapy. Age, presentation, and hypothyroidism do not change the organ at risk.",
     "of": "imaging-2026-0205",
     "changed": "24세 여자·유방 종괴로 내원·HER2 를 그림으로 제시 → 41세 여자·검진 유방촬영 이상·HER2 를 IHC 3+ 로 글로 제시, 계획을 트라스투주맙+퍼투주맙으로 명시 ⇒ 답은 그대로 심초음파",

@@ -336,13 +336,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 벌 쏘임, 기도·순환 침범 단서를 모두 뺀 변형",
     "stem": "25세 여자가 30분 전 팔을 벌에 쏘인 뒤 쏘인 자리 주변과 같은 쪽 팔에 가려운 두드러기가 생겨 왔다. 입술·혀 부기, 목이 조이는 느낌, 쉰 목소리, 숨참, 어지러움, 복통은 없다. 혈압 124/78 mmHg, 맥박 84회/분, 호흡 14회/분, 산소포화도 99 %. 호흡음은 깨끗하고 천명은 없다. 두드러기는 팔에만 있고 증상은 지난 20분간 번지지 않았다. 가장 적절한 처치는?",
     "options": [
-     "경구 항히스타민제 투여 후 관찰",
-     "대퇴 앞가쪽 근육주사 에피네프린",
      "정맥 에피네프린 지속 주입",
      "기관 삽관",
-     "고용량 정맥 글루코코르티코이드 단독"
+     "경구 항히스타민제 투여 후 관찰",
+     "고용량 정맥 글루코코르티코이드 단독",
+     "대퇴 앞가쪽 근육주사 에피네프린"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "같은 벌 쏘임이지만 원래 문항의 결정 단서인 기도(천명·호흡곤란)와 순환(저혈압) 침범이 없다. 피부에 국한되고 번지지 않는 두드러기는 아나필락시스가 아니므로 항히스타민제로 가려움·두드러기를 다루고 진행 여부를 관찰한다. 기도·순환 증상이 새로 생기면 그 순간 근육주사 에피네프린으로 넘어간다.",
     "of": "kmle-2026-0096",
     "changed": "천명·호흡곤란·혈압 80/50 → 호흡음 정상·혈압 124/78·산소포화도 99 %, 20분 전 쏘인 자리 주변과 팔에만 두드러기 ⇒ 아나필락시스가 아니라 피부에 국한된 반응이 되어 정답이 근육주사 에피네프린에서 경구 항히스타민제로",
@@ -353,11 +353,11 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾼 변형 — 노출 직후 순환·기도 침범이라는 결정 단서는 같다",
     "stem": "58세 남자가 폐렴으로 입원해 세프트리악손 정맥 주사를 시작하고 5분 뒤 어지럽고 목소리가 쉬며 목이 조인다고 한다. 혈압 76/44 mmHg, 맥박 132회/분, 산소포화도 91 %. 흡기 시 그렁거리는 소리가 들리고 얼굴과 가슴이 붉게 달아올라 있으며 배가 쥐어짜듯 아프다고 한다. 항생제 주입은 이미 중단했다. 다음으로 가장 먼저 할 것은?",
     "options": [
-     "정맥 디펜히드라민",
+     "분무 알부테롤 단독",
      "정맥 메틸프레드니솔론",
      "환자를 눕히고 에피네프린 근육주사",
-     "분무 알부테롤 단독",
-     "혈청 트립타제 측정 후 결과에 따라 치료"
+     "혈청 트립타제 측정 후 결과에 따라 치료",
+     "정맥 디펜히드라민"
     ],
     "answer": 3,
     "explanation": "나이·성별·유발 물질(벌 대신 항생제)·증상 제시 순서가 바뀌었지만 결정 단서는 같다 — 노출 수 분 안에 저혈압·후두 침범(쉰 목소리·그렁거림)·피부·위장관 증상이 함께 왔다. 아나필락시스의 첫 치료는 눕힌 뒤 에피네프린 근육주사이고 필요하면 5–20분 간격으로 반복하며 수액을 더한다. 항히스타민제·스테로이드·알부테롤은 안정 뒤 보조이며, 트립타제는 진단 기록에 쓸 뿐 치료를 기다리게 하지 않는다.",
@@ -1162,13 +1162,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — T세포까지 없는 영아",
     "stem": "A 4-month-old boy is evaluated for failure to thrive, chronic diarrhea, and persistent oral thrush since 2 months of age. He is now tachypneic and hypoxemic, and bronchoalveolar lavage shows Pneumocystis jirovecii. Chest x-ray shows diffuse interstitial infiltrates, no thymic shadow, and flaring of the costochondral junctions. Laboratory studies show an absolute lymphocyte count of 300/mm3; CD3+ T cells, CD19+ B cells, and CD56+ NK cells are all markedly reduced. Serum IgG, IgA, and IgM are low. The neutrophil count and total complement activity are normal. Which of the following best describes the mechanism underlying this infant's disease?",
     "options": [
-     "Accumulation of toxic purine metabolites that kills lymphocyte precursors",
      "Arrest of B-cell maturation at the pre-B stage from a defective tyrosine kinase",
-     "Defective CD40 ligand preventing immunoglobulin class switching",
      "Absent NADPH oxidase activity in phagocytes",
+     "Accumulation of toxic purine metabolites that kills lymphocyte precursors",
+     "Defective CD40 ligand preventing immunoglobulin class switching",
      "Deficiency of the terminal complement components C5 through C9"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "The changed clue is the loss of T and NK cells with opportunistic infection (Pneumocystis, thrush), failure to thrive, and skeletal changes at the costochondral junctions. Adenosine deaminase deficiency lets adenosine and deoxyadenosine metabolites accumulate and kill lymphocyte progenitors, removing T, B, and NK cells, and can cause bone dysplasia [[harrison-21: 351장 p.2713]]. A BTK defect removes only B cells, so T-cell-dependent opportunistic infections would not be expected. CD40L deficiency preserves B-cell numbers, and NADPH oxidase or terminal complement defects leave lymphocytes and immunoglobulins normal.",
     "of": "usmle-2026-0043",
     "changed": "T세포 정상·피막 세균 감염만 → CD3+ T세포·NK 세포 모두 감소, 주폐포자충 폐렴·지속 아구창·만성 설사·성장부진, 늑연골 접합부 이상 ⇒ 정답이 BTK 결함(pre-B 정지)에서 ADA 결핍에 의한 림프구 발달 전반 정지로",
@@ -1179,13 +1179,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 외래 면역 평가로 온 걸음마기 남아",
     "stem": "A 14-month-old boy is referred for immunologic evaluation after his third serious bacterial infection. He was healthy until 7 months of age and has since had Haemophilus influenzae pneumonia and Streptococcus pneumoniae bacteremia, each responding to antibiotics. His maternal uncle died of recurrent pneumonia in childhood. Growth is normal and there has been no thrush or diarrhea. Serum IgG, IgA, and IgM are all markedly decreased. Flow cytometry shows CD19+ B cells below 1% with normal CD3+, CD4+, and CD8+ T-cell counts. Neutrophil count and CH50 are normal. Which of the following best describes the mechanism of this child's immunodeficiency?",
     "options": [
-     "Failure of lymphocyte precursors due to purine metabolite toxicity",
-     "Absent CD40 ligand on activated helper T cells",
      "Block in B-cell development at the pre-B stage due to a defective kinase",
-     "Defective phagocyte respiratory burst",
-     "Impaired assembly of the membrane attack complex"
+     "Absent CD40 ligand on activated helper T cells",
+     "Failure of lymphocyte precursors due to purine metabolite toxicity",
+     "Impaired assembly of the membrane attack complex",
+     "Defective phagocyte respiratory burst"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "The deciding clues are unchanged: a boy with an affected maternal uncle (X-linked pattern), onset after maternal IgG waned, infections limited to encapsulated bacteria, all immunoglobulin classes low, B cells below 1%, and normal T cells. This is X-linked agammaglobulinemia, in which defective BTK blocks the pre-B to B transition [[harrison-21: 351장 p.2716]]. Normal T cells and no opportunistic infections argue against SCID; low IgM argues against CD40L deficiency; normal neutrophil and complement studies argue against CGD and terminal complement deficiency.",
     "of": "usmle-2026-0043",
     "changed": "나이(14개월)·첫 감염(헤모필루스 폐렴 뒤 폐렴구균 균혈증)·내원 경위(외래 면역 평가)·제시 순서를 바꾸고, 남아·6개월 이후 발병·피막 세균·전 클래스 Ig 저하·B세포 부재·T세포 정상은 유지 ⇒ 답은 그대로 BTK 결함",

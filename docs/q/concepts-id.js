@@ -328,13 +328,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 알레르기·최근 시프로플록사신 병력에 신우신염 단서를 더한 변형",
     "stem": "28세 여자가 사흘 전부터 소변이 잦고 따갑더니 어제부터 오한과 함께 열이 나고 오른쪽 옆구리가 아파 왔다. 두 번 토해 물도 잘 넘기지 못한다. 두 달 전 비슷한 증상에 시프로플록사신을 사흘 먹었고, 예전에 코트리목사졸을 먹고 두드러기가 났다. 혈압 112/70 mmHg, 맥박 104회/분, 호흡 18회/분, 체온 38.9 ℃. 오른쪽 늑골척추각 압통이 있다. 소변 아질산염 양성, 백혈구 50–100/HPF, 소변 hCG 음성이다. 소변·혈액 배양을 보냈다. 경험적 치료로 가장 적절한 것은?",
     "options": [
-     "경구 시프로플록사신",
-     "경구 트리메토프림-설파메톡사졸",
      "세프트리악손 정주",
+     "경구 시프로플록사신",
+     "포스포마이신 3 g 1회",
      "경구 니트로푸란토인",
-     "포스포마이신 3 g 1회"
+     "경구 트리메토프림-설파메톡사졸"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "열·옆구리 통증·늑골척추각 압통이 있어 신우신염이고, 구토로 경구 치료가 어려워 입원해 정주로 시작한다. 패혈증이 없으면 3세대 세팔로스포린이 국내 추천 정주 약이다. 포스포마이신·니트로푸란토인은 콩팥 조직 농도가 낮아 신우신염에 쓰지 않고, 설파제 알레르기와 최근 시프로플록사신 사용은 B·A를 지운다.",
     "of": "kmle-2026-2076",
     "changed": "열·옆구리 통증·늑골척추각 압통 없음 → 체온 38.9 ℃, 오른쪽 옆구리 통증·늑골척추각 압통, 구토로 약을 못 먹음 ⇒ 단순 방광염이 아니라 입원할 신우신염이 되어 정답이 포스포마이신에서 세프트리악손 정주로",
@@ -346,9 +346,9 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "35세 여자가 하루 전부터 아랫배가 묵직하고 소변을 볼 때 끝에 찌릿하며 30분마다 화장실에 간다고 왔다. 석 달 전 부비동염으로 레보플록사신을 7일 먹었고, 설파제가 든 약을 먹고 입술이 부은 적이 있다. 열은 없고 옆구리 통증·질 분비물도 없다. 혈압 120/76 mmHg, 맥박 76회/분, 체온 36.8 ℃. 치골 위 압통이 있고 늑골척추각 압통은 없다. 소변 백혈구 에스테라제·아질산염 양성, 소변 hCG 음성, 크레아티닌 0.7 mg/dL 이다. 경험적 치료로 가장 적절한 것은?",
     "options": [
      "레보플록사신 3일",
-     "트리메토프림-설파메톡사졸 3일",
      "아목시실린 5일",
      "세프트리악손 근육주사 1회",
+     "트리메토프림-설파메톡사졸 3일",
      "포스포마이신 3 g 1회"
     ],
     "answer": 5,
@@ -1182,8 +1182,8 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
      "Bartonella henselae",
      "Human herpesvirus 8",
      "Mycobacterium avium complex",
-     "Bartonella quintana",
-     "Epstein-Barr virus"
+     "Epstein-Barr virus",
+     "Bartonella quintana"
     ],
     "answer": 2,
     "explanation": "고양이 노출·발열·CD4 38 은 그대로지만, 조직이 방추세포 다발 + 틈새 모양 혈관 공간 + 적혈구 유출이고 호중구·은염색 간균이 없으며 LANA 가 양성이다 — HHV-8 의 카포시육종이다. 고양이 노출은 조직 소견을 이기지 못한다. 경구개 병변도 카포시육종에 흔한 부위다.",
@@ -1196,13 +1196,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습을 바꾼 같은 판단 — 응급실, 여성, 다리 병변, 영상의 간 병변",
     "stem": "A 46-year-old woman with untreated HIV infection is brought to the emergency department because of fever, chills and night sweats for 3 weeks. She feeds several stray cats near her home. Examination shows a dozen friable, bright red papules 3 to 10 mm in diameter on both legs; one is ulcerated and bleeding. Her CD4+ T-lymphocyte count is 27/mm³ and serum alkaline phosphatase is 290 U/L. Abdominal CT shows multiple small hypodense lesions throughout the liver. Biopsy of a papule shows lobular clusters of small blood vessels lined by enlarged endothelial cells, a neutrophil-predominant infiltrate and granular amphophilic material. Spindle cell fascicles are absent. A Warthin-Starry stain shows clumps of small bacilli; Ziehl-Neelsen staining is negative. Which of the following is the most likely causal organism?",
     "options": [
-     "Mycobacterium avium complex",
-     "Bartonella henselae",
-     "Human herpesvirus 8",
      "Histoplasma capsulatum",
-     "Bartonella bacilliformis"
+     "Bartonella bacilliformis",
+     "Human herpesvirus 8",
+     "Mycobacterium avium complex",
+     "Bartonella henselae"
     ],
-    "answer": 2,
+    "answer": 5,
     "explanation": "다리 병변·여성·응급실·CT 간 저음영으로 겉모습은 바뀌었지만 결정적 단서 — 호중구 우세 소엽상 혈관 증식 + 은염색 간균, 방추세포 없음, 항산성 음성 — 가 그대로라 세균성 혈관종증이다. 간 병변(자반증)과 고양이 노출은 B. henselae 를 가리킨다. B. bacilliformis 는 안데스 모래파리 매개로 여행력이 없다.",
     "of": "usmle-2026-0171",
     "changed": "나이·성별·부위·내원 경위·간 소견 제시(촉진 → CT 저음영)를 바꾸고 조직(호중구·은염색 간균·방추세포 없음·항산성 음성)과 고양이 노출은 남김 → 정답 그대로 B. henselae",
@@ -2011,13 +2011,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — COVID-19 입원 중 세균 동반 감염",
     "stem": "A 46-year-old man is admitted to the hospital because of fever, cough, and shortness of breath for 6 days. A nasopharyngeal swab is positive for SARS-CoV-2 by RT-PCR. He is treated with dexamethasone and 2 L/min of oxygen by nasal cannula. Over the next 36 hours, his oxygen requirement increases to 6 L/min, and he begins coughing up rust-colored purulent sputum. Temperature is 39.2°C (102.6°F), pulse is 112/min, and respirations are 26/min. Bronchial breath sounds are heard over the right lower lung field. Leukocyte count is 18,500/mm3 with 88% neutrophils. Serum procalcitonin concentration is 6.2 ng/mL. A chest x-ray shows dense consolidation of the right lower lobe with air bronchograms. Sputum Gram stain shows many neutrophils and gram-positive diplococci. In addition to continuing dexamethasone, which of the following is the most appropriate next step in pharmacotherapy?",
     "options": [
-     "Tocilizumab",
      "Ceftriaxone and azithromycin",
+     "Tocilizumab",
      "High-dose intravenous methylprednisolone",
      "COVID-19 convalescent plasma",
      "Ivermectin"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Lobar consolidation with purulent sputum, neutrophilic leukocytosis, a high procalcitonin, and gram-positive diplococci point to a bacterial (pneumococcal) superinfection, so antibiotics come first. Tocilizumab is avoided while an active bacterial infection is untreated. In the original item, both lower zones were hazy, procalcitonin was low, and the worsening was driven by inflammation — so tocilizumab was added instead.",
     "of": "imaging-2026-0344",
     "changed": "양쪽 하폐야 간유리 음영·프로칼시토닌 0.1 → 오른쪽 아래엽 엽성 경화·녹슨 화농성 객담·백혈구 18,500·프로칼시토닌 6.2 → 답이 토실리주맙에서 세균 동반 폐렴 치료(세프트리악손+아지트로마이신)로 바뀜",
@@ -2028,13 +2028,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 고령 남성, 비침습 환기",
     "stem": "A 63-year-old man with hypertension is hospitalized on day 8 of a SARS-CoV-2 infection with fever and dyspnea. Dexamethasone and supplemental oxygen were started on admission 2 days ago. Since then his oxygen needs have escalated, and he now requires noninvasive positive-pressure ventilation with an FiO2 of 0.7 to maintain oxygen saturation at 92%. Temperature is 38.4°C (101.1°F), pulse is 104/min, and blood pressure is 138/82 mm Hg. Diffuse crackles are heard bilaterally. Leukocyte count is 6800/mm3, absolute neutrophil count is 5100/mm3, and serum C-reactive protein concentration is 19 mg/dL (N <0.5). Serum procalcitonin concentration is 0.08 ng/mL, and serum ALT activity is 41 U/L. Chest x-ray shows bilateral peripheral hazy opacities. Blood and sputum cultures show no growth to date. In addition to continuing dexamethasone, which of the following is the most appropriate next step in pharmacotherapy?",
     "options": [
-     "Pulse-dose intravenous methylprednisolone",
-     "Hydroxychloroquine",
+     "COVID-19 convalescent plasma",
      "Tocilizumab",
+     "Hydroxychloroquine",
      "Piperacillin-tazobactam and vancomycin",
-     "COVID-19 convalescent plasma"
+     "Pulse-dose intravenous methylprednisolone"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "Age, sex, the level of respiratory support, and the CRP value changed, but the decisive clues did not: rapid worsening despite dexamethasone, a markedly high CRP, and no sign of bacterial infection (low procalcitonin, negative cultures, normal neutrophils and ALT). Adding the IL-6 receptor blocker tocilizumab to dexamethasone is the step with mortality benefit; pulse steroids add no benefit, and convalescent plasma is limited to early disease or impaired humoral immunity.",
     "of": "imaging-2026-0344",
     "changed": "40세 여자 → 63세 남자, 고유량 산소 → 비침습 환기, CRP 14 → 19 mg/dL, 렘데시비르 언급 삭제 — 「덱사메타손 중 빠른 악화 + 높은 CRP + 세균 감염 징후 없음」은 그대로 → 답은 여전히 토실리주맙",
@@ -2753,13 +2753,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "급성 열 · 의식 변화 · 측두엽 병변",
     "stem": "34세 남자가 이틀 전부터 39 ℃ 의 열이 나고 말을 엉뚱하게 하며 오늘 아침 전신 경련을 한 번 해서 왔다. 1년 전 HIV 감염을 진단받고 항레트로바이러스 치료를 잘 받고 있다. 사람과 장소를 헷갈리고 목은 약간 뻣뻣하다. 혈압 132/84 mmHg, 맥박 108회/분, 호흡 20회/분, 체온 39.2 ℃. CD4 림프구 620/μL. 뇌척수액 개방압 18 cmH2O, 백혈구 120/μL(림프구 85 %), 적혈구 240/μL, 단백 88 mg/dL, 포도당 62 mg/dL(같은 때 혈당 104). 뇌 MRI 에서 왼쪽 측두엽 안쪽에 T2 고신호가 있다. 진단을 위해 가장 적절한 뇌척수액 검사는?",
     "options": [
-     "매독 VDRL 검사",
+     "단순포진 바이러스 PCR",
+     "크립토코쿠스 항원 검사",
      "결핵균 핵산 증폭 검사",
      "아데노신 탈아미노효소 활성",
-     "크립토코쿠스 항원 검사",
-     "단순포진 바이러스 PCR"
+     "매독 VDRL 검사"
     ],
-    "answer": 5,
+    "answer": 1,
     "explanation": "원 문항은 CD4 42 의 아급성 두통에 매우 높은 개방압 · 적은 세포라 크립토코쿠스 항원이 답이었다. 여기서는 면역이 회복된(CD4 620) 환자의 이틀 사이 급성 열 · 의식 · 행동 변화 · 경련과 측두엽 MRI 신호, 뇌척수액 적혈구 · 림프구 증가가 있어 HSV 뇌염을 먼저 확인한다 — 뇌척수액 HSV PCR.",
     "of": "kmle-2026-1969",
     "changed": "3주의 아급성 두통 · 의식 명료 · 개방압 34 · 세포 18 · CD4 42 → 이틀 사이 고열 · 혼돈 · 이상한 행동 · 경련, 뇌척수액 적혈구 · 림프구 120, MRI 측두엽 신호, CD4 620 — 단순포진 바이러스 뇌염이라 HSV PCR 이 답이 된다",
@@ -2771,12 +2771,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "45세 여자가 한 달 전부터 머리가 점점 아프고 2주 전부터 앞이 뿌옇게 보이며 자주 토해서 왔다. 체중이 6 kg 줄었다. 의식은 명료하고 국소 신경학적 이상은 없으며 목은 뻣뻣하지 않다. 혈압 118/76 mmHg, 맥박 88회/분, 호흡 16회/분, 체온 37.6 ℃. 이번에 한 HIV 항원 · 항체 검사가 양성이고 CD4 림프구는 28/μL 이다. 뇌 CT 는 정상이다. 뇌척수액 개방압 38 cmH2O, 백혈구 6/μL(림프구 70 %), 단백 58 mg/dL, 포도당 44 mg/dL(같은 때 혈당 98), 그람 염색에서 균이 보이지 않는다. 진단을 위해 가장 적절한 뇌척수액 검사는?",
     "options": [
      "단순포진 바이러스 PCR",
-     "크립토코쿠스 항원 검사",
      "결핵균 핵산 증폭 검사",
-     "매독 VDRL 검사",
-     "아데노신 탈아미노효소 활성"
+     "아데노신 탈아미노효소 활성",
+     "크립토코쿠스 항원 검사",
+     "매독 VDRL 검사"
     ],
-    "answer": 2,
+    "answer": 4,
     "explanation": "성별 · 나이 · HIV 를 안 시점이 달라도 CD4 < 100 의 몇 주 된 두통, 수막 자극 징후 없음, 매우 높은 개방압(시야 흐림 · 구토 = 두개내압 상승)과 아주 적은 세포는 크립토코쿠스 수막염이다. 그람 염색 음성은 배제 근거가 아니다 — 민감 · 특이한 뇌척수액 크립토코쿠스 항원으로 진단한다.",
     "of": "kmle-2026-1969",
     "changed": "38세 남자 → 45세 여자, 진단을 모르던 HIV(혈청 검사 양성), 흐려 보임 · 구역 강조, 검사 순서를 바꿈 — CD4 < 100 · 몇 주의 두통 · 높은 개방압 · 적은 세포라는 단서는 그대로라 답은 크립토코쿠스 항원",
@@ -3430,13 +3430,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 가지 치는 그람 양성 실, 그러나 구강·경부 국소 감염",
     "stem": "A 46-year-old man comes to the physician because of a painless, slowly enlarging swelling at the angle of his left jaw for 2 months. Three months ago he had a left lower molar extracted. He has no fever and takes no medications; he has no history of transplantation, corticosteroid use, or HIV infection. Examination shows a firm, woody, nontender mass over the left mandibular angle with two small sinus tracts draining thick pus containing pale yellow grains. Chest x-ray is normal. Gram stain of the crushed grains shows branching gram-positive filaments; a modified acid-fast stain using weak acid decolorization is negative. Further laboratory testing of this organism is most likely to show which of the following?",
     "options": [
-     "Strictly anaerobic growth, with yellow granules in the pus",
-     "Retention of carbol fuchsin after decolorization with a weak acid",
      "A thick polysaccharide capsule outlined by India ink",
+     "Retention of carbol fuchsin after decolorization with acid-alcohol, with serpentine cords",
+     "Retention of carbol fuchsin after decolorization with a weak acid",
      "Septate hyphae that branch at acute angles on silver stain",
-     "Retention of carbol fuchsin after decolorization with acid-alcohol, with serpentine cords"
+     "Strictly anaerobic growth, with yellow granules in the pus"
     ],
-    "answer": 1,
+    "answer": 5,
     "explanation": "The changed clues are the host and site: an immunocompetent man with a woody cervicofacial mass and draining sinuses after a dental extraction, with yellow grains and branching gram-positive filaments that are NOT acid-fast even with weak acid. This is cervicofacial actinomycosis, an anaerobic, non-acid-fast organism of the oral flora. Nocardia would retain stain after weak-acid decolorization and typically disseminates from the lung in immunocompromised hosts [[harrison-22: 179장 p.1358, p.1360]]; capsule, septate hyphae, and acid-alcohol fastness point to Cryptococcus, Aspergillus, and Mycobacterium tuberculosis.",
     "of": "usmle-2026-0291",
     "changed": "이식 환자의 폐 → 뇌 파종 → 면역 정상인 남자의 발치 뒤 턱 덩이·누공·노란 알갱이, 약산 탈색에 염색이 빠짐 ⇒ 정답이 부분 항산성에서 혐기성 성장·노란 알갱이(방선균)로",
@@ -3447,13 +3447,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "심장이식 환자의 피하 농양에서 먼저 균을 본 경우",
     "stem": "A 61-year-old man comes to the physician because of a tender lump on his right forearm for 10 days and a dull headache for 1 week. Fourteen months ago he received a heart transplant; he takes tacrolimus, mycophenolate mofetil, and prednisone, which was increased 2 months ago for an episode of rejection. He has had a low-grade fever and a mild cough. Temperature is 38.1 C. There is a 3-cm fluctuant, erythematous subcutaneous nodule on the right forearm without a history of trauma. Neurologic examination shows mild right-sided weakness. CT of the chest shows two nodules in the left lung, one with a cavity, and MRI of the brain shows a multiloculated ring-enhancing lesion in the left parietal lobe. Gram stain of pus aspirated from the forearm nodule shows thin, beaded, branching gram-positive filaments. Serum galactomannan and cryptococcal antigen are negative. Further laboratory testing of this organism is most likely to show which of the following?",
     "options": [
-     "Strictly anaerobic growth, with sulfur granules in the pus",
+     "Retention of carbol fuchsin after acid-alcohol decolorization, with cord formation",
+     "Broad, ribbon-like hyphae with right-angle branching",
      "Encapsulated budding yeast on mucicarmine stain",
      "Retention of carbol fuchsin after decolorization with a weak acid",
-     "Broad, ribbon-like hyphae with right-angle branching",
-     "Retention of carbol fuchsin after acid-alcohol decolorization, with cord formation"
+     "Strictly anaerobic growth, with sulfur granules in the pus"
     ],
-    "answer": 3,
+    "answer": 4,
     "explanation": "The deciding clues are unchanged: augmented immunosuppression after transplantation, a cavitating lung nodule, a multiloculated brain abscess, and a subcutaneous abscess — the lung, CNS, and skin are the classic sites of disseminated nocardiosis — with thin, beaded, branching gram-positive filaments [[harrison-22: 179장 p.1359, p.1360]]. Nocardia contains mycolic acids and is acid-fast only with weak-acid decolorization [[harrison-22: 179장 p.1358, p.1360]]. Actinomyces is anaerobic and non-acid-fast, Cryptococcus is an encapsulated yeast, Mucorales form broad ribbon-like hyphae, and M. tuberculosis is acid-alcohol fast and does not branch.",
     "of": "usmle-2026-0291",
     "changed": "54세 신장이식 여성 → 61세 심장이식 남성, 폐 증상보다 팔의 피하 농양과 두통을 먼저 제시, 그람 염색 검체를 기관지폐포세척액에서 피하 농양 흡인액으로 — 면역억제 + 폐 결절 + 뇌 병변 + 가지 치는 그람 양성 실이라는 결정적 단서는 그대로라 답은 부분 항산성",
@@ -4120,13 +4120,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 보리코나졸 예방 중 돌파 감염",
     "stem": "A 52-year-old woman receiving consolidation chemotherapy for acute myeloid leukemia has been profoundly neutropenic for 18 days while taking voriconazole prophylaxis. She develops fever, pleuritic chest pain, hemoptysis, and nasal congestion with a dark lesion on the nasal turbinate. CT of the chest shows more than ten nodules, some with surrounding ground glass, and a small left pleural effusion; sinus CT shows ethmoid opacification. Serum galactomannan is negative on two occasions. A transbronchial biopsy shows vessel thrombosis with tissue necrosis. Which characteristic of the responsible organism is most likely to be seen on the biopsy?",
     "options": [
-     "Narrow septate hyphae branching at acute angles",
-     "Wide, ribbon-like, pauciseptate hyphae branching at right angles",
      "Encapsulated budding yeast with a thick polysaccharide capsule",
      "Budding yeast with pseudohyphae forming germ tubes",
-     "Small intracellular yeast within alveolar macrophages"
+     "Small intracellular yeast within alveolar macrophages",
+     "Wide, ribbon-like, pauciseptate hyphae branching at right angles",
+     "Narrow septate hyphae branching at acute angles"
     ],
-    "answer": 2,
+    "answer": 4,
     "explanation": "The changed clues are breakthrough infection on voriconazole prophylaxis, negative galactomannan, many nodules with pleural effusion, and concomitant sinus disease — features that make mucormycosis more likely than aspergillosis in a patient with cancer [[harrison-21: 218장 p.1682–1683]]. Mucorales form wide (6–30 µm), ribbon-like, aseptate hyphae branching at right angles that invade vessels and cause necrosis and hemoptysis [[harrison-21: 218장 p.1683]]. Narrow septate hyphae branching at acute angles describe Aspergillus, which releases galactomannan and is covered by voriconazole. The distinction matters because the first-line treatment of mucormycosis is a lipid polyene, not voriconazole.",
     "of": "usmle-2026-0027",
     "changed": "갈락토만난 양성 → 보리코나졸 예방 중 발생·갈락토만난 음성·결절 10개 이상·흉막 삼출·동반 부비동염, 생검에서 넓은 리본형 무격벽 직각 분지 균사 ⇒ 정답이 격벽성 예각 분지 균사(아스페르길루스)에서 넓은 무격벽 균사(털곰팡이)로",
@@ -4137,13 +4137,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 조혈모세포이식 전처치 뒤",
     "stem": "A 34-year-old woman is in the hospital after conditioning chemotherapy for allogeneic hematopoietic stem cell transplantation for acute lymphoblastic leukemia. Her absolute neutrophil count has been below 100/mm3 for 16 days. Despite cefepime and vancomycin, she has persistent fever, and on day 17 she reports sharp right-sided chest pain, followed the next day by blood-streaked sputum. CT of the chest shows two nodules with a surrounding rim of ground-glass attenuation. Serum galactomannan is positive. Which property of the causative organism best explains her hemoptysis and imaging findings?",
     "options": [
-     "Vessel invasion by narrow septate hyphae with acute-angle branching",
-     "A thick polysaccharide capsule that blocks phagocytosis by macrophages",
-     "Germ-tube-forming yeast that spreads along mucosal surfaces",
      "Dimorphic yeast that survives within alveolar macrophages",
-     "A heat-labile exotoxin that inhibits host protein synthesis"
+     "A heat-labile exotoxin that inhibits host protein synthesis",
+     "A thick polysaccharide capsule that blocks phagocytosis by macrophages",
+     "Vessel invasion by narrow septate hyphae with acute-angle branching",
+     "Germ-tube-forming yeast that spreads along mucosal surfaces"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "The deciding clues are unchanged: prolonged profound neutropenia, fever unresponsive to antibacterials, pleuritic pain with hemoptysis, halo nodules, and a positive galactomannan. Aspergillus hyphae are narrow, septate, and branch at about 45 degrees; in neutropenic hosts they invade vessels and cause hemorrhagic infarction, which appears as the ground-glass halo around a nodule [[harrison-21: 217장 p.1679–1680]]. Galactomannan is an Aspergillus cell-wall antigen. A capsule describes Cryptococcus, germ-tube yeast describes Candida albicans, and intracellular dimorphic yeast describes Histoplasma.",
     "of": "usmle-2026-0027",
     "changed": "나이·성별(34세 여성)·기저질환(동종 조혈모세포이식 전처치 뒤 호중구감소)·주 증상 순서(흉통 먼저, 객혈 나중)를 바꾸고, 장기 호중구감소·halo 결절·갈락토만난 양성·객혈은 유지 ⇒ 답은 그대로 격벽성 예각 분지 균사의 혈관 침습",
@@ -5160,13 +5160,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 수주의 경과와 상엽 공동",
     "stem": "A 58-year-old man who works as a guard at a correctional facility presents with an 8-week history of productive cough, two episodes of blood-streaked sputum, drenching night sweats, and a 6-kg weight loss. He has had low-grade evening fevers but no diarrhea. Chest x-ray shows a right upper lobe infiltrate with a thick-walled cavity. Sputum Gram stain shows many neutrophils but no predominant organism, and a routine culture on standard blood agar shows only normal flora after 48 hours. Serum sodium is 139 mEq/L, and liver enzymes are normal. Which of the following is the most appropriate next diagnostic test?",
     "options": [
+     "Cold agglutinin titer",
      "Urinary antigen test for Legionella pneumophila serogroup 1",
      "Sputum acid-fast bacillus smear and mycobacterial culture",
-     "Cold agglutinin titer",
-     "Serum beta-D-glucan assay",
-     "Repeat sputum culture on standard blood agar"
+     "Repeat sputum culture on standard blood agar",
+     "Serum beta-D-glucan assay"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "The changed clues are the time course and pattern: weeks of cough with hemoptysis, night sweats, weight loss, an occupational tuberculosis exposure, and an upper-lobe cavity. These point to pulmonary tuberculosis, so sputum AFB smear and mycobacterial culture (with nucleic acid amplification) come first. Legionella causes an acute illness over days with water-source exposure, diarrhea, hyponatremia, and transaminitis — none are present here [[harrison-21: 159장 p.1253]]. Cold agglutinins are nonspecific, beta-D-glucan targets invasive fungal infection in immunocompromised hosts, and repeating a standard culture will not grow mycobacteria.",
     "of": "usmle-2026-0045",
     "changed": "3일의 급성 고열·설사·저나트륨·호텔 온수 욕조 노출 → 8주의 기침·객혈·야간발한·체중감소, 교정시설 근무, 우상엽 공동·정상 나트륨 ⇒ 정답이 소변 레지오넬라 항원에서 객담 AFB 도말·배양으로",
@@ -5177,13 +5177,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 크루즈 여행 뒤 폐렴과 혼돈",
     "stem": "A 67-year-old woman is brought to the emergency department 4 days after returning from a cruise during which she used the ship's spa pool daily. Her husband reports that she has had fever to 40 C, loose stools, and new confusion for 2 days, followed by a cough. She smokes 1 pack per day. Chest x-ray shows a left lower lobe consolidation. Serum sodium is 127 mEq/L, AST is 88 U/L, and ALT is 71 U/L. A sputum Gram stain shows abundant neutrophils without visible bacteria, and a sputum culture on routine media has no growth at 2 days. Which of the following is the most appropriate test to confirm the most likely diagnosis?",
     "options": [
-     "Serum galactomannan assay",
-     "Sputum acid-fast bacillus smear",
-     "Legionella urinary antigen test",
      "Cold agglutinin titer",
-     "Rapid streptococcal antigen test of the throat"
+     "Legionella urinary antigen test",
+     "Serum galactomannan assay",
+     "Rapid streptococcal antigen test of the throat",
+     "Sputum acid-fast bacillus smear"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "The deciding clues are unchanged: an acute pneumonia after aerosolized warm-water exposure, with diarrhea, neurologic symptoms, hyponatremia, elevated transaminases, and neutrophils without organisms on a sputum that does not grow on routine media [[harrison-21: 159장 p.1251, p.1253]]. The urinary antigen test is the fastest confirmatory test, although it detects only serogroup 1 and a negative result should prompt PCR or BCYE culture [[harrison-21: 159장 p.1255]]. The acute course argues against tuberculosis, galactomannan is for invasive aspergillosis, and cold agglutinins are nonspecific.",
     "of": "usmle-2026-0045",
     "changed": "나이·성별(67세 여성)·노출원(크루즈선 스파)·동반 증상(혼돈)·제시 순서를 바꾸고, 급성 고열·설사·저나트륨·간효소 상승·그람염색 무균·일반 배지 음성은 유지 ⇒ 답은 그대로 소변 항원",
@@ -6013,13 +6013,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 조기 잠복 매독·페니실린 아나필락시스 병력, 임신하지 않은 경우",
     "stem": "29세 여자가 직장 건강검진에서 매독 검사가 양성이라고 해서 왔다. 증상은 없고 발진이나 생식기 궤양을 겪은 적이 없다. 1년 전 검진의 RPR 은 비반응성이었다. 피부·점막 병변, 림프절 비대, 신경학적 이상은 없다. 8년 전 페니실린 주사 직후 온몸 두드러기와 목이 조이는 느낌으로 에피네프린 치료를 받았다. 혈압 118/72 mmHg, 맥박 76회/분, 호흡 14회/분, 체온 36.5 ℃. 검사 결과: RPR 1:16(반응성), TPPA 양성, HIV 항원·항체 음성, 소변 hCG 음성. 가장 적절한 치료는?",
     "options": [
-     "독시사이클린 경구 14일",
-     "아지스로마이신 경구 1회",
      "벤자틴 페니실린 G 근주",
      "세프트리악손 근주 1회",
-     "6개월 뒤 RPR 재검"
+     "독시사이클린 경구 14일",
+     "6개월 뒤 RPR 재검",
+     "아지스로마이신 경구 1회"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "1년 안에 양전된 증상 없는 매독이라 조기 잠복 매독이다. 임신하지 않은 성인의 페니실린 알레르기 대안은 독시사이클린 100 mg 하루 두 번 2주다. 원 문항은 임신이라 페니실린만 권고되어 탈감작이 답이었다 — 임신 여부 하나가 답을 바꾼다. 아나필락시스 병력이 있는데 탈감작 없이 페니실린을 그대로 맞히면 안 되고, 세프트리악손 1회·아지스로마이신은 매독 권고 요법이 아니다.",
     "of": "kmle-2026-1970",
     "changed": "임신 16주 → 임신하지 않은 여자(소변 hCG 음성) — 임신이 아니므로 페니실린 알레르기 대안인 독시사이클린 14일이 정답이 된다",
@@ -6031,9 +6031,9 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "33세 임신 28주 여자가 재검한 매독 검사가 양성이라는 말을 듣고 왔다. 임신 10주 검사에서는 RPR 이 비반응성이었다. 증상은 없고 진찰에서 발진·궤양·림프절 비대·신경학적 이상은 없다. 대학생 때 아목시실린을 먹고 30분 만에 입술과 눈꺼풀이 부어오르고 혈압이 떨어져 응급실에서 치료받았다. 혈압 116/70 mmHg, 맥박 88회/분, 체온 36.7 ℃. 검사 결과: TPPA 양성, RPR 1:64(반응성), HIV 음성. 태아 초음파는 정상이다. 가장 적절한 치료는?",
     "options": [
      "세프트리악손 근주 10일",
-     "독시사이클린 경구 14일",
-     "탈감작 뒤 벤자틴 페니실린 G 근주",
      "분만 뒤 벤자틴 페니실린 G 근주",
+     "탈감작 뒤 벤자틴 페니실린 G 근주",
+     "독시사이클린 경구 14일",
      "에리트로마이신 경구 14일"
     ],
     "answer": 3,
@@ -6882,13 +6882,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 국내 열성 질환 감별 뼈대, 계절 · 딱지 · 열 양상만 바꾼 변형",
     "stem": "58세 여자가 엿새 동안 열이 나고 머리가 아프다며 11월 초에 왔다. 열은 하루 종일 38~39 ℃로 계속되고 내려가지 않는다. 10월 말 경기도 야산에서 사흘 동안 밤을 주웠다. 해외여행을 한 적은 없다. 기침·설사·소변 이상은 없다. 혈압 116/70 mmHg, 맥박 98회/분, 호흡 18회/분, 체온 39.0 ℃. 결막 충혈은 없고 장딴지 압통도 없다. 왼쪽 사타구니에 지름 6 mm 의 검은 딱지가 있고 그 둘레가 붉으며, 몸통에 붉은 반점구진 발진이 퍼져 있다. 비장은 만져지지 않는다. 혈색소 13.0 g/dL, 백혈구 5,200/μL, 혈소판 98,000/μL, AST/ALT 86/74 U/L, 크레아티닌 0.8 mg/dL, 소변 단백 음성이다. 가장 가능성이 높은 진단은?",
     "options": [
-     "쯔쯔가무시증",
-     "신증후군출혈열",
-     "렙토스피라증",
      "삼일열 말라리아",
-     "장티푸스"
+     "렙토스피라증",
+     "신증후군출혈열",
+     "장티푸스",
+     "쯔쯔가무시증"
     ],
-    "answer": 1,
+    "answer": 5,
     "explanation": "가을 야산 활동 뒤 검은 딱지(가피)와 몸통 발진, 주기 없이 지속되는 열은 쯔쯔가무시증이다. 말라리아는 발진이 없고 열이 하루걸러 발작처럼 오르내리며, 단백뇨·크레아티닌이 정상이라 신증후군출혈열, 결막 충혈·장딴지 압통이 없어 렙토스피라증도 멀다.",
     "of": "kmle-2026-2091",
     "changed": "8월 밤낚시·딱지 없음 → 10월 말 밤 줍기 뒤 사타구니의 검은 딱지와 몸통 반점구진 발진, 열이 지속됨 ⇒ 정답이 삼일열 말라리아에서 쯔쯔가무시증으로",
@@ -6899,11 +6899,11 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾼 변형",
     "stem": "21세 남자 병사가 나흘 전부터 열이 오르내린다며 7월에 군 병원에 왔다. 강원 북부 접경 지역 부대에서 한 달째 야간 경계 근무를 서고 있다. 첫날과 셋째 날 오후에 이가 부딪칠 만큼 떨리다가 열이 40 ℃까지 오르고, 몇 시간 뒤 옷이 젖도록 땀을 흘리며 열이 내렸다. 둘째 날과 넷째 날에는 열이 없었다. 해외에 나간 적은 없다. 혈압 120/74 mmHg, 맥박 92회/분, 호흡 16회/분, 체온 37.2 ℃. 피부에 딱지나 발진은 없고 결막 충혈·장딴지 압통도 없다. 왼쪽 갈비뼈 아래에서 비장 끝이 만져진다. 혈색소 12.8 g/dL, 백혈구 3,900/μL, 혈소판 71,000/μL, 총빌리루빈 1.5 mg/dL, 크레아티닌 0.8 mg/dL, 소변 단백 음성이다. 가장 가능성이 높은 진단은?",
     "options": [
-     "신증후군출혈열",
-     "삼일열 말라리아",
      "쯔쯔가무시증",
-     "장티푸스",
-     "렙토스피라증"
+     "삼일열 말라리아",
+     "렙토스피라증",
+     "신증후군출혈열",
+     "장티푸스"
     ],
     "answer": 2,
     "explanation": "나이 · 직업 · 지역 · 노출 방식이 바뀌었지만 결정 단서는 같다 — 여름 접경 지역 야간 노출, 하루걸러 오는 오한-고열-발한, 비장비대 · 혈소판감소 · 경한 빈혈, 딱지 · 발진 · 단백뇨 없음. 삼일열 말라리아이고 혈액 도말로 확인한다.",

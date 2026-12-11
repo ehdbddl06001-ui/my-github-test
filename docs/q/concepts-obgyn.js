@@ -334,13 +334,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 용혈과 중증 고혈압",
     "stem": "A 31-year-old primigravid woman at 34 weeks' gestation comes to the emergency department because of epigastric and right upper quadrant pain and nausea for 1 day. She has had a mild headache since this morning. Her pregnancy had been uncomplicated, and her blood pressure was 118/74 mm Hg 2 weeks ago. Temperature is 36.9°C, pulse is 96/min, respirations are 18/min, and blood pressure is 168/110 mm Hg on two readings 15 minutes apart. She is alert and not jaundiced. There is right upper quadrant tenderness. The fetal heart rate is 145/min. Laboratory studies show hemoglobin 9.8 g/dL, leukocyte count 12,000/mm³, platelet count 72,000/mm³, AST 210 U/L, ALT 180 U/L, total bilirubin 1.6 mg/dL, glucose 94 mg/dL, INR 1.0, fibrinogen 420 mg/dL, creatinine 0.9 mg/dL, and LDH 900 U/L. Urine dipstick shows 3+ protein. A peripheral blood smear shows schistocytes. Which of the following is the most likely diagnosis?",
     "options": [
-     "Acute fatty liver of pregnancy",
-     "Intrahepatic cholestasis of pregnancy",
-     "HELLP syndrome",
      "Acute viral hepatitis",
-     "Thrombotic thrombocytopenic purpura"
+     "HELLP syndrome",
+     "Thrombotic thrombocytopenic purpura",
+     "Acute fatty liver of pregnancy",
+     "Intrahepatic cholestasis of pregnancy"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "중증 범위 혈압(≥160/110)·단백뇨 3+ 의 전자간증 위에 분열적혈구·LDH 900(용혈), 혈소판 72,000, AST/ALT 상승이 겹쳤다 = HELLP 증후군. 혈당·INR·섬유소원이 정상이라 간 합성 기능은 보존돼 있어 AFLP 가 아니다. TTP 도 분열적혈구가 있지만 중증 고혈압·단백뇨와 3분기 간효소 상승의 조합은 HELLP 쪽이다. 원래 문항은 용혈이 없고 간부전이 앞섰다 — 간부전 대 용혈이 답을 바꾼다.",
     "of": "usmle-2026-0175",
     "changed": "혈압 138/86·요단백 미량·분열적혈구 없음·LDH 420·혈당 52·INR 1.9·섬유소원 110 을 혈압 168/110·요단백 3+·분열적혈구 있음·LDH 900·혈당·INR·섬유소원 정상으로 바꿈 → 간부전 없이 용혈+중증 전자간증이 중심이므로 답이 급성 임신 지방간에서 HELLP 증후군으로 바뀜",
@@ -2319,13 +2319,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 변형대 편평상피의 성숙이 무너졌다",
     "stem": "A 31-year-old woman undergoes colposcopy after a Papanicolaou smear showed a high-grade squamous intraepithelial lesion; testing for high-risk human papillomavirus is positive. A biopsy is taken at the transformation zone. The section shows stratified squamous epithelium overlying residual endocervical glands. Throughout most of the epithelial thickness, the cells have enlarged hyperchromatic nuclei with irregular contours, polarity is lost, and mitotic figures are present in the upper two-thirds of the epithelium. Which of the following best describes the process in this squamous epithelium?",
     "options": [
-     "Squamous metaplasia",
-     "Squamous dysplasia",
+     "Hyperkeratosis",
      "Reserve cell hyperplasia",
+     "Squamous dysplasia",
      "Microglandular hyperplasia",
-     "Hyperkeratosis"
+     "Squamous metaplasia"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Squamous epithelium at the transformation zone with nuclear atypia, loss of polarity and mitoses above the basal layer is dysplasia (cervical intraepithelial neoplasia), an HPV-driven clonal disorder of maturation [[?robbins-10]]. In the original item the question concerned the orderly, physiological replacement of everted columnar epithelium, so the answer was squamous metaplasia; here the single changed clue — disordered maturation with atypia — turns the answer to dysplasia. Metaplasia and reserve cell hyperplasia preserve orderly maturation without atypia [[?iarc-colpo-2003]]; microglandular hyperplasia is a glandular change and hyperkeratosis is a surface keratin layer.",
     "of": "imaging-2026-0049",
     "changed": "변형대 편평상피의 소견을 「바닥에서 표면으로 질서 있게 성숙, 핵 균일」에서 「핵 커짐·과염색·극성 소실, 상피 위쪽 2/3 까지 유사분열」로 바꿈 → 답이 편평상피화생에서 편평상피 이형성으로 바뀜",
@@ -2336,13 +2336,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 젊은 여성의 자궁경부 외번",
     "stem": "A 19-year-old woman taking combined oral contraceptives has a red, velvety area surrounding the external os on speculum examination. Colposcopy shows the squamocolumnar junction well out on the ectocervix. A biopsy from the edge of the red area shows mucin-secreting columnar epithelium at the surface; beneath it, several layers of small, uniform basal-type cells are maturing toward the surface into polygonal squamous cells. Nuclei are small and regular, and mitoses are confined to the basal layer. Which of the following best describes the process occurring in this epithelium?",
     "options": [
+     "Microglandular hyperplasia",
+     "Squamous metaplasia",
      "Squamous dysplasia",
      "Hyperkeratosis",
-     "Cervical endometriosis",
-     "Squamous metaplasia",
-     "Microglandular hyperplasia"
+     "Cervical endometriosis"
     ],
-    "answer": 4,
+    "answer": 2,
     "explanation": "Everted endocervical columnar epithelium exposed to the acidic vaginal environment is replaced by squamous epithelium when the subcolumnar reserve cells proliferate and mature into squamous cells — squamous metaplasia, a physiological process at the transformation zone [[?iarc-colpo-2003]] [[?robbins-10]]. Age, contraceptive use and the H&E description differ from the original item, but the decisive clue is unchanged: columnar epithelium being replaced by orderly maturing squamous cells without atypia. Dysplasia would show nuclear atypia and loss of maturation; microglandular hyperplasia is crowding of endocervical glands; endometriosis requires endometrial glands with endometrial stroma; hyperkeratosis is a keratin layer on existing squamous epithelium.",
     "of": "imaging-2026-0049",
     "changed": "나이(19세)·임상 상황(경구피임약 복용 중 질확대경에서 자궁경부 외번)·제시 순서·염색(점액 면역조직화학 → H&E 기술)을 바꾸고 「뒤집혀 나온 원주상피 밑 예비세포가 질서 있게 편평상피로 성숙, 이형성 없음」은 그대로 → 답은 여전히 편평상피화생",
@@ -5148,11 +5148,11 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 에스트로겐이 있는 무배란",
     "stem": "A 24-year-old woman comes to the physician because she has had only two menstrual periods in the past year. She has had acne and increasing hair growth on her upper lip and chin for 3 years. Her BMI is 32 kg/m2. Urine hCG is negative. Serum TSH and prolactin concentrations are within the reference ranges. Serum LH concentration is increased, and FSH concentration is within the reference range. After a 10-day course of oral medroxyprogesterone, she has vaginal bleeding. Without treatment, this patient is at greatest long-term risk for which of the following?",
     "options": [
-     "Stress fractures from decreased bone mineral density",
-     "Endometrial hyperplasia",
      "Galactorrhea",
-     "Premature ovarian insufficiency",
-     "Venous thromboembolism"
+     "Endometrial hyperplasia",
+     "Venous thromboembolism",
+     "Stress fractures from decreased bone mineral density",
+     "Premature ovarian insufficiency"
     ],
     "answer": 2,
     "explanation": "Withdrawal bleeding after a progestin shows an estrogen-primed endometrium, and with hyperandrogenism and an increased LH this is anovulatory polycystic ovary syndrome. Without ovulation there is no progesterone to oppose estrogen, so the endometrium keeps proliferating; PCOS carries a two- to sixfold increased risk of endometrial hyperplasia and cancer, prevented with periodic progestin [[harrison-21: 393장 p.3036]]. In the original item there was no withdrawal bleeding and gonadotropins were low-normal — estrogen was absent, so bone loss was the risk. Galactorrhea needs hyperprolactinemia, ovarian insufficiency would show a high FSH, and venous thromboembolism rises with exogenous estrogen or pregnancy, not with the disorder itself.",
@@ -5165,11 +5165,11 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 청소년 발레 무용수",
     "stem": "A 17-year-old ballet dancer is brought to the physician by her mother because she has not had a menstrual period for 6 months. Menarche was at age 13 years, and her periods were regular until she began training 25 hours a week. She has lost 5 kg over the past year. Her BMI is 16.8 kg/m2. There is no acne or hirsutism, and there is no nipple discharge. Urine hCG is negative. Serum TSH and prolactin concentrations are within the reference ranges; FSH and LH concentrations are low, and estradiol concentration is decreased. She has no bleeding after a course of oral progestin. Which of the following complications is this patient most likely to develop if the condition persists?",
     "options": [
-     "Endometrial carcinoma",
+     "Pituitary macroadenoma",
      "Venous thromboembolism",
      "Stress fracture",
-     "Pituitary macroadenoma",
-     "Ovarian hyperstimulation"
+     "Ovarian hyperstimulation",
+     "Endometrial carcinoma"
     ],
     "answer": 3,
     "explanation": "Energy deficit from heavy training and weight loss has suppressed hypothalamic GnRH secretion: estrogen is low with low-to-normal gonadotropins and normal prolactin, and the absent withdrawal bleed confirms an unprimed endometrium [[harrison-21: 393장 p.3035]]. Chronic hypoestrogenism removes the brake on bone resorption during the years when peak bone mass should be accrued, so decreased bone density and stress fractures follow [[harrison-21: 393장 p.3036]]. The age, sport and wording differ from the original, but the deciding clues are the same. Endometrial carcinoma needs unopposed estrogen, thromboembolism rises with estrogen excess, a macroadenoma would usually raise prolactin or cause headache or visual loss, and hyperstimulation is a complication of gonadotropin treatment.",
@@ -6312,13 +6312,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 목표, 다른 양상 — 1단계(75 g) 진단 + 식후 고혈당만 반복 + 경구제 요청",
     "stem": "29세 여자(임신 1회 출산 0회)가 임신 28주에 왔다. 임신 26주 75 g 경구 포도당부하검사에서 공복 88 · 1시간 192 · 2시간 160 mg/dL 로 임신당뇨병을 진단받고 2주간 영양 상담대로 탄수화물을 나눠 먹으며 매일 30분 걷고 식단 일지를 쓰고 있다. 최근 1주 자가 혈당은 공복 84–90 mg/dL, 식후 1시간 152–168 mg/dL 로 7일 중 6일 식후 목표를 넘었다. 체중은 2주간 0.5 kg 늘었고 소변 케톤은 음성이다. 태아 추정 체중은 65백분위다. 환자는 주사가 무서워 먹는 약을 원한다고 한다. 가장 적절한 처치는?",
     "options": [
-     "식단을 재조정하고 2주 더 관찰한다",
-     "메트포르민을 시작한다",
+     "글리부리드를 시작한다",
      "식전 속효 인슐린을 시작한다",
+     "식단을 재조정하고 2주 더 관찰한다",
      "취침 전 NPH 인슐린을 시작한다",
-     "글리부리드를 시작한다"
+     "메트포르민을 시작한다"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "순응이 좋은 2주 요법 뒤에도 식후 1시간 혈당이 목표(≤ 140)를 반복해 넘어 약물 시작 기준을 충족했다. 임신 중 1차 약물은 인슐린이며, 공복은 목표 안이고 식후만 높으므로 식전 속효·초속효 인슐린으로 맞춘다(취침 전 NPH 는 공복 고혈당의 처방). 주사에 대한 두려움은 교육·상담으로 먼저 다루고, 메트포르민은 상담 뒤에도 거부하거나 투여가 불가능할 때의 대안이며 글리부리드는 권하지 않는다. 식단 재조정 2주 연장은 이미 순응이 좋은 상태에서 초과가 반복되므로 지연이다.",
     "of": "",
     "changed": "",
@@ -6330,10 +6330,10 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "32세 여자(임신 2회 출산 1회)가 임신 28주에 정기 산전 진찰을 위해 왔다. 26주 100 g 경구 포도당부하검사에서 기준 이상이 3개로 임신당뇨병을 진단받아 2주 전부터 탄수화물을 나눠 먹고 매일 30분씩 걸으며 하루 4회 자가 혈당을 잰다. 최근 1주 자가 혈당은 공복 82–92 mg/dL 이고, 식후 1시간은 대부분 110–135 mg/dL 이지만 저녁을 외식한 이틀만 146, 152 mg/dL 였다. 체중은 2주간 0.4 kg 늘었고 소변 케톤은 음성이며 태아 추정 체중은 55백분위다. 가장 적절한 처치는?",
     "options": [
      "외식 때의 탄수화물 구성을 조정하고 1–2주 뒤 혈당 기록을 다시 본다",
+     "식전 속효 인슐린을 시작한다",
      "메트포르민을 시작한다",
      "취침 전 NPH 인슐린을 시작한다",
-     "글리부리드를 시작한다",
-     "식전 속효 인슐린을 시작한다"
+     "글리부리드를 시작한다"
     ],
     "answer": 1,
     "explanation": "공복 혈당은 목표(< 95 mg/dL) 안이고, 식후 초과는 외식한 이틀에 국한된 간헐적 초과라 「충실한 요법에도 반복 초과」라는 약물 시작 기준에 이르지 않았다 [[?acog-pb190]]. 원인이 식단에서 보이므로 그 부분을 조정하고 1–2주 뒤 기록을 다시 본다. 원래 문항은 공복 평균 101 mg/dL 로 공복 고혈당이 지속돼 — 식이로 교정되기 어려운 간 포도당 생성의 문제라 — 인슐린이 답이었다. 경구제는 인슐린을 쓸 수 없을 때의 대안이고, 약물이 필요해지면 그때도 1차는 인슐린이다.",
@@ -6346,11 +6346,11 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 첫 임신의 고령 임신부",
     "stem": "36세 여자(임신 1회 출산 0회)가 임신 29주에 자가 혈당 기록지를 가지고 왔다. 최근 1주 공복 혈당은 97–106 mg/dL 이고 식후 1시간 혈당은 118–134 mg/dL 이다. 27주에 100 g 경구 포도당부하검사에서 공복·1시간·2시간 값이 기준을 넘어 임신당뇨병을 진단받았고, 이후 2주 동안 영양사가 짜 준 식단을 지키며 매일 실내 자전거를 30분 탄다. 체중은 2주간 0.3 kg 늘었고 소변 케톤은 음성이다. 주사 치료에 대한 거부감은 없다. 가장 적절한 처치는?",
     "options": [
-     "메트포르민을 시작한다",
-     "인슐린을 시작한다",
-     "식이요법을 2주 더 유지한다",
      "운동을 하루 1시간으로 늘린다",
-     "글리부리드를 시작한다"
+     "인슐린을 시작한다",
+     "메트포르민을 시작한다",
+     "글리부리드를 시작한다",
+     "식이요법을 2주 더 유지한다"
     ],
     "answer": 2,
     "explanation": "나이·산과력·운동 종류가 달라도 결정 단서는 같다 — 2주간 충실한 영양·운동 요법(체중 증가 적정, 케톤 음성)에도 공복 혈당이 목표(< 95 mg/dL)를 반복해 넘는다. 공복 고혈당은 식이·운동 연장으로 잘 내려가지 않아 약물로 올리고, 임신 중 1차 약물은 태반을 유의하게 통과하지 않는 인슐린이다(공복 고혈당이므로 취침 전 기저 인슐린) [[?acog-pb190]] [[?ada-2024-s15]]. 메트포르민·글리부리드는 인슐린을 거부하거나 쓸 수 없을 때의 대안인데 그런 사유가 없다.",
@@ -7263,13 +7263,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 상피성 난소암",
     "stem": "63세 여자가 2개월 전부터 배가 불러 오고 조금만 먹어도 배가 부르다며 병원에 왔다. 12년 전 폐경되었고 질 출혈은 없었다. 배가 팽만되어 있고 이동탁음이 있다. 질초음파에서 자궁내막 두께는 3 mm이고 양쪽 난소에 고형 부분이 섞인 복합 종괴가 있으며 복수가 많다. 수술로 떼어 낸 난소 종괴의 조직 절편(H&E 염색)에서 유두 모양 구조, 동심원 층의 석회화 소체, 핵 이형성이 심한 세포가 보인다. 수술과 항암치료 뒤 재발 감시에 가장 유용한 혈청 표지자는?",
     "options": [
-     "인히빈 B",
-     "CA-125",
      "α-태아단백",
      "β-hCG",
-     "암배아항원"
+     "암배아항원",
+     "인히빈 B",
+     "CA-125"
     ],
-    "answer": 2,
+    "answer": 5,
     "explanation": "유두 구조·사종체·심한 핵 이형성은 체강 상피에서 나온 고등급 장액성 암이다. 복수·양쪽 종괴도 상피성 암의 복막 전파와 맞는다. 상피성 난소암은 CA-125 를 분비하고, 재발 때 CA-125 가 먼저 오른다. 원래 문항은 폐경 후 출혈·자궁내막 선암(에스트로겐 과다)과 Call-Exner 소체가 있는 과립막세포종이라 과립막세포가 분비하는 인히빈 B 가 답이었다.",
     "of": "imaging-2026-0412",
     "changed": "에스트로겐 징후(폐경 후 출혈·자궁내막 선암) 삭제, 복부 팽만·복수·양쪽 복합 종괴로, 조직을 Call-Exner 소체 → 유두 구조·사종체·심한 핵 이형성으로 → 답이 인히빈 B 에서 CA-125 로 바뀜",
@@ -7281,12 +7281,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "57세 여자가 건강검진 초음파에서 자궁내막이 두껍다는 말을 듣고 병원에 왔다. 7년 전 폐경되었고 최근 한 달 동안 점상 질 출혈이 두 번 있었다. 호르몬제나 건강보조식품을 먹은 적이 없다. 질초음파에서 자궁내막 두께는 12 mm이고 왼쪽 난소에 6 cm 고형 종괴가 있다. 자궁내막 생검에서 비정형 자궁내막 증식증이 나왔다. 수술로 떼어 낸 난소 종괴의 조직 절편(H&E 염색)에서 작고 균일한 세포가 판상으로 자라고, 호산성 물질을 둘러싼 작은 소포 모양 배열과 세로로 홈이 팬 핵이 보인다. 수술 뒤 재발 감시에 가장 유용한 혈청 표지자는?",
     "options": [
      "CA-125",
+     "β-hCG",
      "암배아항원",
-     "인히빈 B",
      "α-태아단백",
-     "β-hCG"
+     "인히빈 B"
     ],
-    "answer": 3,
+    "answer": 5,
     "explanation": "나이·발견 경위·종괴 쪽과 크기·자궁내막 병변의 단계가 바뀌었지만, 외인성 에스트로겐 없이 폐경 후 자궁내막이 자극되고 고형 난소 종괴의 조직에 Call-Exner 소체와 핵 홈이 있다는 결정적 단서는 그대로다 — 성인형 과립막세포종이다. 과립막세포가 분비하는 인히빈 B 로 재발을 감시한다. CA-125 는 상피성 암, AFP·β-hCG 는 생식세포 종양의 표지자다.",
     "of": "imaging-2026-0412",
     "changed": "나이 65 → 57세, 내원 경위(반복 출혈 → 건강검진 초음파의 자궁내막 비후 뒤 점상 출혈), 왼쪽, 종괴 크기 9 → 6 cm, 자궁내막 생검을 선암 → 비정형 증식증으로 바꾸고 「폐경 후 에스트로겐 과다 + 고형 종괴 + Call-Exner 소체·핵 홈」은 그대로 → 답은 여전히 인히빈 B",
@@ -8980,13 +8980,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 피부과에서 의뢰된 여드름·다모증",
     "stem": "19세 여자가 여드름 치료를 받던 피부과에서 털이 많아 호르몬 검사가 필요하다며 의뢰되었다. 15세 무렵부터 윗입술과 가슴 사이, 배꼽 아래에 굵은 털이 천천히 늘었다. 초경은 11세였고 월경은 두세 달에 한 번이다. 이모도 털이 많고 아이를 갖기 어려웠다고 한다. 키 158 cm, 체중 67 kg이다. 목소리 변화·음핵 비대·유즙 분비는 없다. 혈압은 118/74 mmHg이고 자주색 선조는 없다. 골반 초음파에서 양쪽 난소에 작은 난포가 20개 넘게 있다. 난포기 아침 17-수산화프로게스테론 16 ng/mL(< 2), 총 테스토스테론 85 ng/dL(15–70), DHEA-S 320 μg/dL(65–380), 프로락틴 14 ng/mL, 갑상선자극호르몬 1.5 mIU/L이다. 가장 가능성 높은 진단은?",
     "options": [
-     "다낭난소증후군",
-     "비고전형 선천부신과형성",
-     "남성호르몬 분비 부신 종양",
      "쿠싱증후군",
-     "갑상선기능저하증"
+     "남성호르몬 분비 부신 종양",
+     "갑상선기능저하증",
+     "비고전형 선천부신과형성",
+     "다낭난소증후군"
     ],
-    "answer": 2,
+    "answer": 4,
     "explanation": "나이·체형·내원 경위가 달라도 결정 단서는 같다 — 사춘기부터 서서히 진행한 고안드로겐 상태, 남성화 없음, 테스토스테론 약간 상승·DHEA-S 정상, 그리고 아침 17-OHP 16 ng/mL 상승. 불임·다모증 가족력도 비고전형 CAH 쪽 단서다 [[harrison-22: 406장 p.3138]]. 다낭성 난소 모양과 과체중은 다낭난소증후군을 떠올리게 하지만 17-OHP 가 높아 배제 진단이 성립하지 않는다.",
     "of": "kmle-2026-1755",
     "changed": "나이(19세)·내원 경위(여드름 치료 중 피부과 의뢰)·체형(BMI 27)·제시 순서를 바꾸고, 사춘기부터 희발월경·서서히 는 다모증·남성화 없음·테스토스테론 약간 상승·다낭성 난소·아침 17-OHP 크게 상승은 그대로 → 답은 여전히 비고전형 선천부신과형성",
@@ -9932,13 +9932,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 비어 있는 자궁과 부속기 덩이",
     "stem": "29세 여성이 마지막 월경 7주 뒤 소량의 질출혈과 오른쪽 아랫배 통증으로 왔다. 혈압 112/70 mmHg, 맥박 96회/분, 호흡 18회/분, 체온 36.8 ℃. 자궁은 임신주수보다 작고 오른쪽 부속기에 압통이 있다. 혈청 β-hCG 는 2,600 mIU/mL 이다. 질식 초음파에서 자궁 안은 비어 있고 오른쪽 난소 옆에 3 cm 크기의 덩이가 보이며 더글러스와에 소량의 액체가 있다. 가장 가능성이 높은 진단은?",
     "options": [
-     "정상임신",
-     "절박유산",
      "자궁외임신",
      "쌍둥이임신",
-     "포상기태"
+     "절박유산",
+     "포상기태",
+     "정상임신"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "β-hCG 가 질식 초음파 판별 수준을 넘었는데 자궁 안이 비어 있고, 부속기 덩이·복강 내 액체·편측 통증이 있으므로 자궁외임신이다 [[?williams-26]]. 원래 문항은 자궁이 크고 자궁 안이 다낭성 덩이로 차 있으며 β-hCG 가 매우 높아 포상기태였다 — 세 소견의 방향이 반대로 바뀌면 답도 바뀐다. 절박유산·정상임신은 자궁 안에 태낭·태아가 보여야 하고, 쌍둥이임신은 태아가 둘 보인다.",
     "of": "kmle-2026-0089",
     "changed": "「자궁이 주수보다 큼, 자궁 안 포도송이 소견, β-hCG 매우 높음」을 「자궁이 주수보다 작음, 자궁 안 비어 있음, β-hCG 2,600 mIU/mL, 오른쪽 부속기 덩이·더글러스와 액체, 오른쪽 아랫배 통증」으로 바꿈 → 답이 「포상기태」에서 「자궁외임신」으로 바뀜",
@@ -9949,13 +9949,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 고령 경산부",
     "stem": "41세 경산부가 응급실에 왔다. 혈청 β-hCG 는 280,000 mIU/mL 이고, 질식 초음파에서 자궁 안에 태아나 태낭 없이 크기가 제각각인 작은 낭들이 모인 덩이가 자궁강을 채우고 있다. 마지막 월경은 10주 전이었고, 2주 전부터 갈색 질출혈이 있으며 물도 못 마실 만큼 토해 왔다. 혈압 132/84 mmHg, 맥박 102회/분, 호흡 18회/분, 체온 36.9 ℃. 자궁저부는 배꼽 높이에서 만져진다. 가장 가능성이 높은 진단은?",
     "options": [
+     "절박유산",
+     "쌍둥이임신",
      "계류유산",
      "자궁외임신",
-     "쌍둥이임신",
-     "포상기태",
-     "절박유산"
+     "포상기태"
     ],
-    "answer": 4,
+    "answer": 5,
     "explanation": "임신 10주인데 자궁저부가 배꼽 높이로 주수보다 크고, 자궁 안이 태아 없는 다낭성 덩이로 차 있으며, β-hCG 가 주수에 비해 매우 높고 심한 입덧이 있다 — 포상기태(완전기태)다 [[?williams-26]]. 나이·경산·응급실 내원·검사를 먼저 제시한 순서가 달라도 세 결정 단서는 같다(고령은 오히려 위험 요인이다). 자궁외임신은 자궁 안이 비고 β-hCG 가 낮으며, 쌍둥이임신은 태아가 둘 보이고, 계류유산·절박유산은 태낭이 보이며 β-hCG 가 이렇게 높지 않다.",
     "of": "kmle-2026-0089",
     "changed": "나이(41세)·내원 경위(분만 경험 있는 여성의 응급실 방문)·제시 순서(검사 먼저)·수치 표기(β-hCG 280,000 mIU/mL)를 바꾸고 「주수보다 큰 자궁·태아 없는 자궁 안 다낭성 덩이·매우 높은 β-hCG·심한 입덧」은 그대로 → 답은 여전히 포상기태",
@@ -11010,13 +11010,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 기저선만 정상 범위로",
     "stem": "A 26-year-old woman, gravida 1, para 0, at 40 weeks' gestation is in active labor with continuous external fetal monitoring. Her temperature is 37.0°C (98.6°F). Over a 10-minute window, the fetal heart rate baseline is 140/min with an amplitude of fluctuation of about 10/min. Two rises of 20/min lasting about 30 seconds each are seen. Contractions occur every 3 minutes, and none is followed by a fall in heart rate. Which of the following best describes this tracing according to the NICHD three-tier system?",
     "options": [
+     "Category II because of minimal variability",
+     "Category III because of a sinusoidal pattern",
      "Category I",
      "Category II because of fetal tachycardia",
-     "Category II because of minimal variability",
-     "Category III because of recurrent variable decelerations",
-     "Category III because of a sinusoidal pattern"
+     "Category III because of recurrent variable decelerations"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Baseline 140/min lies within 110–160/min, fluctuation of about 10/min is moderate variability (6–25/min), the rises meet the acceleration definition (≥15/min for ≥15 s after 32 weeks), and there are no late or variable decelerations — every Category I condition is met [[?nichd-2008]]. In the original item the baseline sat above 160/min; that single element moved an otherwise reassuring tracing into Category II. Variability here is not minimal (≤5/min), and there are no decelerations or regular sine waves.",
     "of": "imaging-2026-0032",
     "changed": "기저선 「160/분 선 위(≈163)」를 「140/분 안팎」으로 바꾸고 나머지(중등도 변이도·가속·감속 없음)는 그대로 → 기저선 조건이 채워져 답이 「범주 II 빈맥」에서 「범주 I」로 바뀜",
@@ -11027,13 +11027,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 발열 산모의 빈맥",
     "stem": "A 31-year-old woman, gravida 3, para 2, at 39 weeks' gestation has had ruptured membranes for 20 hours and is now in labor. Her temperature is 38.4°C (101.1°F). Continuous external fetal monitoring over 10 minutes shows a baseline of 170/min with fluctuations of 10–15/min and one rise of 18/min lasting 25 seconds. Contractions occur every 4 minutes without any associated fall in fetal heart rate. Which of the following best describes this tracing according to the NICHD three-tier system?",
     "options": [
-     "Category I: normal baseline with moderate variability",
-     "Category II: fetal tachycardia with moderate variability and no decelerations",
-     "Category II: minimal variability with recurrent late decelerations",
      "Category III: absent variability with fetal tachycardia",
-     "Category III: sinusoidal pattern"
+     "Category III: sinusoidal pattern",
+     "Category II: fetal tachycardia with moderate variability and no decelerations",
+     "Category I: normal baseline with moderate variability",
+     "Category II: minimal variability with recurrent late decelerations"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "A baseline above 160/min for the 10-minute window is fetal tachycardia, which excludes Category I; variability of 10–15/min is moderate and there are no decelerations, so nothing places it in Category III [[?nichd-2008]]. The fever, prolonged rupture of membranes and multiparity change the story, not the reading — the likely cause (intra-amniotic infection) is sought and treated while monitoring continues. Minimal variability requires amplitude ≤5/min, and Category III requires absent variability with recurrent decelerations or bradycardia, or a sinusoidal pattern.",
     "of": "imaging-2026-0032",
     "changed": "산모 나이·경산 여부·양막 파열·산모 발열(38.4 ℃)을 새로 넣고 기저선 수치를 170/분으로 바꿨지만 「기저 >160 · 변이도 중등도 · 감속 없음」은 그대로 → 답은 여전히 「범주 II 빈맥(변이도 중등도, 감속 없음)」",
@@ -11044,13 +11044,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 지연임신 진통 중 반복 후기감속",
     "stem": "30세 초산부가 임신 42주 1일에 규칙적인 진통으로 입원하였다. 자궁경부는 5 cm 개대되었고 양막은 파열되지 않았다. 옥시토신은 투여하지 않았다. 지속 전자태아감시에서 기저 태아심박동은 145회/분, 변이도는 8~12회/분이다. 최근 20분 동안 3분 간격의 자궁수축 7회 가운데 5회에서 수축 정점이 지난 뒤 완만하게 시작해 수축이 끝난 뒤 회복되는 감속(최저 125회/분)이 보인다. 산모 혈압은 100/60 mmHg 이고 반듯이 누워 있다. 가장 먼저 할 조치는?",
     "options": [
-     "지속 감시하며 진통 경과 관찰",
+     "옥시토신으로 진통 촉진",
+     "응급 제왕절개술",
      "산소 투여와 좌측와위, 수액 투여",
      "양수주입",
-     "응급 제왕절개술",
-     "옥시토신으로 진통 촉진"
+     "지속 감시하며 진통 경과 관찰"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "수축 정점 뒤에 최저점이 오는 완만한 감속이 수축의 절반 이상에 동반되면 반복 후기감속이다. 변이도는 중등도로 유지되어 범주 III 이 아니라 범주 II 이며, 자궁태반 관류를 높이는 자궁내 소생술(측와위로 대정맥 압박 해소·수액·산소)이 첫 대응이다 [[?acog-pb116]]. 원래 문항은 반복 감속이 없는 범주 I 이라 경과 관찰이 답이었다. 양수주입은 양막 파열 뒤 반복 가변감속의 대응이고, 응급 제왕절개는 변이도 소실이 겹치거나 소생술에도 악화될 때, 옥시토신은 관류를 더 줄이므로 금한다.",
     "of": "imaging-2026-0048",
     "changed": "기록을 「기저 140~145·변이도 중등도·가속·반복 감속 없음」에서 「기저 145·변이도 중등도·대부분의 수축 정점 뒤 완만한 감속 반복」으로 바꿈 → 범주 II(반복 후기감속)라 답이 「지속 감시하며 경과 관찰」에서 「산소 투여와 좌측와위(자궁내 소생술)」로 바뀜",
@@ -11061,13 +11061,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 양막 파열·조기감속이 있는 범주 I",
     "stem": "24세 초산부가 임신 39주 2일에 진통으로 입원하였다. 2시간 전 양막이 자연 파열되었고 양수는 맑다. 자궁경부는 7 cm 개대되었다. 지속 전자태아감시에서 기저 태아심박동은 130회/분, 변이도는 10~15회/분이다. 자궁수축이 시작될 때 함께 완만하게 떨어져 수축 정점에 최저점(118회/분)을 이루고 수축이 끝나면 기저선으로 돌아오는 감속이 대부분의 수축에서 보인다. 급격한 하강이나 수축 정점 뒤에 최저점이 오는 감속은 없다. 가장 적절한 조치는?",
     "options": [
-     "양수주입",
-     "산소 투여와 좌측와위",
-     "지속 감시하며 진통 경과 관찰",
      "태아 두피 혈액 pH 검사",
-     "응급 제왕절개술"
+     "응급 제왕절개술",
+     "양수주입",
+     "지속 감시하며 진통 경과 관찰",
+     "산소 투여와 좌측와위"
     ],
-    "answer": 3,
+    "answer": 4,
     "explanation": "수축과 거울처럼 겹치는 완만한 감속은 조기감속으로, 태아 머리 압박에 의한 미주신경 반응이며 범주 I 에 허용된다. 기저 130회/분·변이도 중등도·후기·가변감속 없음이므로 범주 I 이고 일상 감시하며 진통을 지켜본다 [[?nichd-2008]]. 양막이 파열되었더라도 반복 가변감속이 없으면 양수주입의 적응이 아니고, 교정할 이상이 없어 소생술·침습 검사·응급 분만도 필요 없다.",
     "of": "imaging-2026-0048",
     "changed": "지연임신·경산부를 「39주 초산부·양막 파열(맑은 양수)」로, 가속 대신 「수축과 겹치는 조기감속」을 넣고 「기저 정상·변이도 중등도·후기·가변감속 없음」은 그대로 → 범주 I 이라 답은 여전히 「지속 감시하며 진통 경과 관찰」",
@@ -14719,10 +14719,10 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 에스트로겐 징후가 있는 고형 종괴",
     "stem": "24세 여자가 석 달 전부터 월경과 월경 사이에 질 출혈이 잦고 아랫배가 묵직하다며 왔다. 이전에는 월경이 28일 주기로 규칙적이었다. 여드름·다모·목소리 변화는 없고 성경험은 있으나 소변 임신반응은 음성이다. 진찰에서 골반에 단단하고 압통 없는 종괴가 만져진다. 질초음파에서 오른쪽 난소에서 기원한 9 cm 고형 종괴가 있고 자궁내막 두께는 18 mm이며 복수는 없다. 수술 전 시행할 혈액검사로 가장 적절한 것은?",
     "options": [
-     "알파태아단백·β-hCG·LDH",
      "CA-125·HE4",
-     "CEA·CA19-9",
+     "알파태아단백·β-hCG·LDH",
      "테스토스테론·DHEA-S",
+     "CEA·CA19-9",
      "인히빈 B·에스트라디올"
     ],
     "answer": 5,
@@ -14736,13 +14736,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 응급실에서 발견",
     "stem": "20세 여자가 일주일 전부터 아랫배가 뻐근하게 아파 응급실에 왔다. 한 달 사이 배가 부쩍 나왔다고 한다. 월경은 30일 주기로 규칙적이고 마지막 월경은 10일 전이었다. 여드름·다모·목소리 변화는 없다. 소변 임신반응은 음성이다. 복부 CT 에서 오른쪽 난소에서 기원한 11 cm 고형 종괴가 있고 조영 증강이 뚜렷하며 석회화·지방은 없고 복수는 없다. 반대쪽 난소는 정상이다. 수술 전 시행할 혈액검사로 가장 적절한 것은?",
     "options": [
-     "CA-125·HE4",
-     "인히빈 B·에스트라디올",
      "알파태아단백·β-hCG·LDH",
+     "인히빈 B·에스트라디올",
+     "CA-125·HE4",
      "CEA·CA19-9",
      "테스토스테론·DHEA-S"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "나이·내원 경위·종괴 쪽과 크기·영상 검사가 바뀌었지만, 젊은 여성의 빠르게 커진 한쪽 고형 종괴이고 호르몬 징후가 없다는 결정적 단서는 그대로다 — 악성 생식세포종양을 먼저 생각해 AFP·β-hCG·LDH 를 잰다. 석회화·지방이 없어 양성 기형종 쪽도 아니다.",
     "of": "kmle-2026-1690",
     "changed": "나이 17 → 20세, 내원 경위(배가 불러 옴 → 아랫배 통증으로 응급실), 종괴 쪽 왼쪽 → 오른쪽·크기 14 → 11 cm, 영상 CT 로 — 「젊은 나이 + 빠르게 커진 한쪽 고형 종괴 + 호르몬 징후 없음」은 그대로 → 답은 여전히 AFP·β-hCG·LDH",
@@ -15416,10 +15416,10 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
   "seeAlso": [
    "Endocrinology"
   ],
-  "version": 4,
-  "updated": "2026-10-07",
+  "version": 5,
+  "updated": "2026-12-11",
   "reviewStatus": "unreviewed",
-  "hash": "1cb909b218723ac8",
+  "hash": "929241710d0d257d",
   "summary": [
    "결론: 정액·난관이 정상이고 생활습관 교정을 이미 했으면 경구 배란 유도 — 국제 지침은 레트로졸 1차, 클로미펜은 대안.",
    "시험 단서: 희발월경·고안드로겐·다낭성 난소 + 낮은 황체기 프로게스테론(anovulatory infertility, PCOS), 체중 감량에도 그대로.",
@@ -15515,9 +15515,9 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
      "id": "Z1",
      "kind": "충돌",
      "title": "레트로졸과 클로미펜 중 1차",
-     "exam": "레트로졸 1차, 클로미펜 대안 <sup>[2†]</sup>",
+     "exam": "레트로졸 1차, 클로미펜 대안 <sup>[2 권고 5.3.1 · 5.4.5.1]</sup>",
      "other": "두 약을 나란히 1차로 적고 우열을 두지 않는다 <sup>[1 396장 p.3052]</sup>",
-     "why": "국제 지침은 PPCOS II 무작위 비교(생아 출생률·다태)를 반영했고, 해리슨은 경구 배란 유도제를 한 묶음으로 서술한다 <sup>[3†]</sup>",
+     "why": "국제 지침은 PPCOS II 등 무작위 비교(배란율·생아 출생률)를 반영했고, 해리슨은 경구 배란 유도제를 한 묶음으로 서술한다 <sup>[3 결과]</sup>",
      "onexam": "KMLE · USMLE 모두 「1차 배란 유도제」를 물으면 레트로졸, 「경구 배란 유도제」면 둘 다 맞다.",
      "body": ""
     }
@@ -15537,13 +15537,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    {
     "title": "판단 — 왜 경구 배란 유도(레트로졸)가 먼저인가",
     "deep": false,
-    "html": "<ul>\n<li>치료 단계는 부부 평가가 정한다 — 배란(황체기 프로게스테론)·난관(자궁난관조영술)·정액검사 세 축이 정상이어야 「무배란 단독」이다 <sup>[1 396장 p.3050]</sup>.</li>\n<li>무배란 단독이고 교정 가능한 것(갑상선기능저하·고프로락틴혈증·비만)을 이미 다뤘다면, 다음은 경구 배란 유도제다 — 60–80 % 가 반응한다 <sup>[1 396장 p.3052]</sup>.</li>\n<li>경구 약 가운데 국제 다낭성 난소 증후군 지침은 레트로졸을 1차, 클로미펜을 대안으로 둔다 <sup>[2†]</sup> <sup>[3†]</sup>.</li>\n<li>메트포르민은 배란을 「더 잘 되게」 하는 보조 약이고, 생식샘자극호르몬·체외수정은 경구 약 실패 뒤(또는 난관·남성 요인 동반 시)의 단계다.</li>\n</ul>",
+    "html": "<ul>\n<li>치료 단계는 부부 평가가 정한다 — 배란(황체기 프로게스테론)·난관(자궁난관조영술)·정액검사 세 축이 정상이어야 「무배란 단독」이다 <sup>[1 396장 p.3050]</sup>.</li>\n<li>무배란 단독이고 교정 가능한 것(갑상선기능저하·고프로락틴혈증·비만)을 이미 다뤘다면, 다음은 경구 배란 유도제다 — 60–80 % 가 반응한다 <sup>[1 396장 p.3052]</sup>.</li>\n<li>경구 약 가운데 국제 다낭성 난소 증후군 지침은 레트로졸을 1차, 클로미펜을 대안으로 둔다 <sup>[2 권고 5.3.1 · 5.4.5.1]</sup> <sup>[3 결과]</sup>.</li>\n<li>메트포르민은 배란을 「더 잘 되게」 하는 보조 약이고, 생식샘자극호르몬·체외수정은 경구 약 실패 뒤(또는 난관·남성 요인 동반 시)의 단계다.</li>\n</ul>",
     "issue": false
    },
    {
     "title": "기전 — FSH 신호가 멈춘 곳과 약이 푸는 곳",
     "deep": false,
-    "html": "<p>정상 배란은 난포기의 FSH 상승이 우성 난포를 고르고, 에스트로겐이 충분히 오르면 LH 급증이 배란을 일으키며, 황체가 프로게스테론을 만드는 순서다. 다낭성 난소 증후군(polycystic ovary syndrome)에서는 LH 우세·고안드로겐·인슐린 저항이 겹쳐 작은 난포는 많이 자라지만 우성 난포가 선택되지 않아 배란이 멈춘다 — 그래서 월경이 드물고 황체기 프로게스테론이 오르지 않는다.</p>\n<p>경구 배란 유도제는 이 「FSH 신호」를 되살린다. 클로미펜은 시상하부가 에스트로겐을 못 보게 해 GnRH·FSH 를 올리고, 레트로졸은 아로마타제를 막아 에스트로겐 자체를 낮춰 같은 되먹임을 푼다 <sup>[1 396장 p.3052]</sup>. 차이는 <strong>작용 뒤에 남는 것</strong>이다 — 클로미펜은 반감기가 길고 항에스트로겐 작용이 자궁내막·경관점액에도 미치지만, 레트로졸은 에스트로겐 수용체를 건드리지 않는다. 이것이 레트로졸에서 생아 출생률이 더 높고 다태가 적게 나온 이유로 설명된다 <sup>[3†]</sup>. 메트포르민은 인슐린 저항을 낮춰 난소의 안드로겐 생산을 줄이는 간접 경로다 <sup>[1 396장 p.3052]</sup>.</p>",
+    "html": "<p>정상 배란은 난포기의 FSH 상승이 우성 난포를 고르고, 에스트로겐이 충분히 오르면 LH 급증이 배란을 일으키며, 황체가 프로게스테론을 만드는 순서다. 다낭성 난소 증후군(polycystic ovary syndrome)에서는 LH 우세·고안드로겐·인슐린 저항이 겹쳐 작은 난포는 많이 자라지만 우성 난포가 선택되지 않아 배란이 멈춘다 — 그래서 월경이 드물고 황체기 프로게스테론이 오르지 않는다.</p>\n<p>경구 배란 유도제는 이 「FSH 신호」를 되살린다. 클로미펜은 시상하부가 에스트로겐을 못 보게 해 GnRH·FSH 를 올리고, 레트로졸은 아로마타제를 막아 에스트로겐 자체를 낮춰 같은 되먹임을 푼다 <sup>[1 396장 p.3052]</sup>. 차이는 <strong>작용 뒤에 남는 것</strong>이다 — 클로미펜은 반감기가 길고 항에스트로겐 작용이 자궁내막·경관점액에도 미치지만, 레트로졸은 에스트로겐 수용체를 건드리지 않는다. 흔히 이것으로 레트로졸의 높은 생아 출생률을 설명하지만, PPCOS II 에서는 레트로졸 쪽 자궁내막 두께 증가가 오히려 더 작았고 쌍태 임신 차이도 유의하지 않았다 — 결과(생아 출생률 27.5 % vs 19.1 %)는 확실하지만 그 기전은 이 시험으로 확정되지 않았다 <sup>[3 결과 · 고찰]</sup>. 메트포르민은 인슐린 저항을 낮춰 난소의 안드로겐 생산을 줄이는 간접 경로다 <sup>[1 396장 p.3052]</sup>.</p>",
     "issue": false
    },
    {
@@ -15561,19 +15561,19 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    {
     "title": "권고와 예외",
     "deep": false,
-    "html": "<ul>\n<li>클로미펜은 틀린 약이 아니다 — 레트로졸을 쓸 수 없을 때의 1차다.</li>\n<li>메트포르민은 보조다. 혈당이 정상이고 임신이 목표이면 단독으로 고르지 않는다.</li>\n<li>난관·심한 남성 요인이 함께 있으면 배란 유도 단계를 건너 체외수정으로 간다 — 무배란만 고쳐도 수정이 안 일어난다.</li>\n<li>레트로졸의 국내 허가 범위(배란 유도 적응 여부)는 이 정리본에서 확인하지 못했다(검토 항목).</li>\n<li>국제 지침·PPCOS II 는 원문을 열지 못해 서지만 남겼다 — <code>[[?출처]]</code> 표시가 그 뜻이다.</li>\n</ul>",
+    "html": "<ul>\n<li>클로미펜은 틀린 약이 아니다 — 레트로졸을 쓸 수 없을 때의 1차다.</li>\n<li>메트포르민은 보조다. 혈당이 정상이고 임신이 목표이면 단독으로 고르지 않는다.</li>\n<li>난관·심한 남성 요인이 함께 있으면 배란 유도 단계를 건너 체외수정으로 간다 — 무배란만 고쳐도 수정이 안 일어난다.</li>\n<li>레트로졸의 국내 허가 범위(배란 유도 적응 여부)는 이 정리본에서 확인하지 못했다(검토 항목).</li>\n<li>국제 지침(2023 동시 게재본)과 PPCOS II 는 2026-12-11 원문으로 대조했다 — 다태 감소는 PPCOS II 에서 유의하지 않았다.</li>\n</ul>",
     "issue": false
    },
    {
     "title": "시험 쟁점 — 충돌·맥락·새 근거",
     "deep": false,
-    "html": "<ul>\n<li><strong>Z1 충돌 · 레트로졸과 클로미펜 중 1차</strong> — 시험 기준: 레트로졸 1차, 클로미펜 대안 <sup>[2†]</sup> / 다른 기준: 두 약을 나란히 1차로 적고 우열을 두지 않는다 <sup>[1 396장 p.3052]</sup> / 왜 다른가: 국제 지침은 PPCOS II 무작위 비교(생아 출생률·다태)를 반영했고, 해리슨은 경구 배란 유도제를 한 묶음으로 서술한다 <sup>[3†]</sup> / 시험에서는: KMLE · USMLE 모두 「1차 배란 유도제」를 물으면 레트로졸, 「경구 배란 유도제」면 둘 다 맞다.</li>\n</ul>",
+    "html": "<ul>\n<li><strong>Z1 충돌 · 레트로졸과 클로미펜 중 1차</strong> — 시험 기준: 레트로졸 1차, 클로미펜 대안 <sup>[2 권고 5.3.1 · 5.4.5.1]</sup> / 다른 기준: 두 약을 나란히 1차로 적고 우열을 두지 않는다 <sup>[1 396장 p.3052]</sup> / 왜 다른가: 국제 지침은 PPCOS II 등 무작위 비교(배란율·생아 출생률)를 반영했고, 해리슨은 경구 배란 유도제를 한 묶음으로 서술한다 <sup>[3 결과]</sup> / 시험에서는: KMLE · USMLE 모두 「1차 배란 유도제」를 물으면 레트로졸, 「경구 배란 유도제」면 둘 다 맞다.</li>\n</ul>",
     "issue": true
    },
    {
     "title": "왜 클로미펜보다 레트로졸에서 생아 출생률이 높은가",
     "deep": true,
-    "html": "<p>둘 다 시상하부 되먹임을 풀어 FSH 를 올리지만, 클로미펜은 에스트로겐 수용체에 오래 붙어 자궁내막을 얇게 하고 경관점액을 줄이며 여러 난포를 한꺼번에 키우기 쉽다. 레트로졸은 에스트로겐을 잠깐 낮췄다가 난포가 자라며 에스트로겐이 오르면 정상 되먹임이 돌아와 대개 한 개의 우성 난포로 끝난다 — 착상 환경이 보존되고 다태가 적은 이유다. 이 기전 설명은 교과서적 추론이고, 수치 근거(생아율·다태율)는 PPCOS II 원문 대조 뒤에 채운다 <sup>[3†]</sup>.</p>",
+    "html": "<p>둘 다 시상하부 되먹임을 풀어 FSH 를 올리지만, 클로미펜은 에스트로겐 수용체에 오래 붙어 자궁내막을 얇게 하고 경관점액을 줄이며 여러 난포를 한꺼번에 키우기 쉽다. 레트로졸은 에스트로겐을 잠깐 낮췄다가 난포가 자라며 에스트로겐이 오르면 정상 되먹임이 돌아와 대개 한 개의 우성 난포로 끝난다는 것이 흔히 드는 설명이다. 그러나 PPCOS II 에서는 레트로졸 쪽 자궁내막 두께 증가가 더 작았고(저자도 예상과 다르다고 적었다) 쌍태 임신(3.4 % vs 7.4 %)은 유의한 차이가 없었다 — 「착상 환경 보존 · 다태 감소」는 이 시험이 뒷받침하지 않는 추론이고, 확실한 것은 배란율(61.7 % vs 48.3 %)과 생아 출생률(27.5 % vs 19.1 %)의 차이다 <sup>[3 결과 · 고찰]</sup>.</p>",
     "issue": false
    }
   ],
@@ -15597,7 +15597,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
       "1",
       "경구 배란 유도제 — 레트로졸(국제 지침 1차) 또는 클로미펜",
       "정액·난관 정상, 다른 내분비 원인 교정",
-      "해리슨은 둘을 나란히 1차로 둔다 <sup>[1 396장 p.3052]</sup>; 국제 지침은 레트로졸 우선 <sup>[2†]</sup>"
+      "해리슨은 둘을 나란히 1차로 둔다 <sup>[1 396장 p.3052]</sup>; 국제 지침은 레트로졸 우선 <sup>[2 권고 5.3.1]</sup>"
      ],
      [
       "1+",
@@ -15632,7 +15632,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
      [
       "레트로졸",
       "아로마타제 억제 → 에스트로겐 저하 → FSH 상승(항에스트로겐 작용 없음)",
-      "1차(국제 지침) <sup>[2†]</sup>",
+      "1차(국제 지침) <sup>[2 권고 5.3.1]</sup>",
       "국내 허가 범위·오프라벨 여부는 확인 항목"
      ],
      [
@@ -15654,7 +15654,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
   "pitfalls": [
    {
     "contrast": "클로미펜 vs 레트로졸 — 「오래 쓴 1차 약이니 클로미펜」",
-    "point": "해리슨은 레트로졸과 클로미펜을 나란히 무배란 불임의 1차 경구 약으로 적고 우열을 두지 않는다 <sup>[1 396장 p.3052]</sup>. 그러나 국제 다낭성 난소 증후군 지침(2018·2023)은 무작위 비교(PPCOS II)에서 생아 출생률이 높고 다태가 적었던 레트로졸을 1차로, 클로미펜을 대안으로 둔다 <sup>[2†]</sup> <sup>[3†]</sup>. 「1차 약」을 묻는 최근 문항은 이 지침을 따른다.",
+    "point": "해리슨은 레트로졸과 클로미펜을 나란히 무배란 불임의 1차 경구 약으로 적고 우열을 두지 않는다 <sup>[1 396장 p.3052]</sup>. 그러나 국제 다낭성 난소 증후군 지침(2018·2023)은 무작위 비교(PPCOS II 등)에서 배란율·생아 출생률이 높았던 레트로졸을 1차로, 클로미펜을 대안으로 둔다 <sup>[2 권고 5.3.1 · 5.4.5.1]</sup> <sup>[3 결과]</sup>. 쌍태 임신 차이는 PPCOS II 에서 유의하지 않았다 <sup>[3 결과]</sup>. 「1차 약」을 묻는 최근 문항은 이 지침을 따른다.",
     "exception": "레트로졸을 쓸 수 없거나(허가·접근성) 환자가 거부하면 클로미펜(±메트포르민)이 정당한 1차 대안이다.",
     "cites": ""
    },
@@ -15713,7 +15713,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "name": "레트로졸을 클로미펜보다 앞세우는 근거",
     "kind": "치료 권고",
     "population": "다낭성 난소 증후군 무배란 불임",
-    "statement": "국제 다낭성 난소 증후군 지침(2018·2023)은 레트로졸을 1차 배란 유도제로 권고한다. PPCOS II 무작위 비교에서 레트로졸이 클로미펜보다 누적 생아 출생률이 높았다 [[?pcos-intl-2023]] [[?ppcos2-2014]]",
+    "statement": "국제 다낭성 난소 증후군 지침(2018·2023)은 레트로졸을 1차 배란 유도제로 권고한다. PPCOS II 무작위 비교에서 레트로졸이 클로미펜보다 누적 생아 출생률이 높았다(27.5 % vs 19.1 %) [[pcos-intl-2023: 권고 5.3.1 · 5.4.5.1]] [[ppcos2-2014: 결과]]",
     "exceptions": "해리슨은 두 약을 나란히 1차로 적고 우열을 두지 않는다 [[harrison-21: 396장 p.3052]]. 레트로졸을 쓸 수 없는 상황(허가·접근성)에서는 클로미펜이 대안이다",
     "source": "pcos-intl-2023",
     "basis": "current",
@@ -15771,13 +15771,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "org": "Monash University / ESHRE / ASRM",
     "title": "International Evidence-based Guideline for the Assessment and Management of Polycystic Ovary Syndrome 2023",
     "kind": "guideline",
-    "citation": "",
-    "checked": "서지만 확인(원문 미대조 — 검토 항목). 이 컨테이너는 PubMed·doi 접근이 막혀 레트로졸 1차 권고 문구·권고 번호를 대조하지 못했다",
-    "doi": "",
-    "pmid": "",
-    "verified": "citation",
+    "citation": "Teede HJ, Tay CT, Laven JJE, et al. Recommendations From the 2023 International Evidence-based Guideline for the Assessment and Management of Polycystic Ovary Syndrome. J Clin Endocrinol Metab 2023;108(10):2447-2469 (Fertil Steril · Hum Reprod · Eur J Endocrinol 동시 게재)",
+    "checked": "본문 대조(PC, PMC10505534 동시 게재본 — 2026-12-11 미대조 표시 보강). 권고 5.3.1 EBR: 다른 불임 요인이 없는 무배란 PCOS 불임 여성의 배란 유도 1차 약물 치료는 레트로졸; 5.3.2 PP: 레트로졸이 허가되지 않은 곳에서는 다른 배란 유도제; 5.4.5.1 EBR: 배란·임상 임신·생아 출생을 높이려면 클로미펜보다 레트로졸; 요약: 레트로졸이 1차, 클로미펜(+메트포르민) 병용, 생식샘자극호르몬·난소 수술은 주로 2차",
+    "doi": "10.1210/clinem/dgad463",
+    "pmid": "37580314",
+    "verified": "text",
     "year": "2023",
-    "checkedAt": "2026-09-23",
+    "checkedAt": "2026-12-11",
     "url": "https://www.monash.edu/medicine/mchri/pcos"
    },
    {
@@ -15786,12 +15786,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "title": "Letrozole versus Clomiphene for Infertility in the Polycystic Ovary Syndrome (PPCOS II)",
     "kind": "trial",
     "citation": "Legro RS, Brzyski RG, Diamond MP, et al. N Engl J Med 2014;371(2):119-129",
-    "checked": "서지만 확인(원문 미대조 — 검토 항목). 생아 출생률 수치(레트로졸 27.5 % vs 클로미펜 19.1 %)는 기억에 의존해 본문에 적지 않았다",
+    "checked": "본문 대조(PC, PMC4175743 저자 원고 — 2026-12-11 미대조 표시 보강). 750명 1:1, 최대 5주기. 누적 생아 출생 레트로졸 27.5 % vs 클로미펜 19.1 %(율비 1.44, 95 % CI 1.10–1.87), 누적 배란 61.7 % vs 48.3 %, 유산·쌍태 임신(3.4 % vs 7.4 %)은 유의한 차이 없음. 서론은 단일 난포·더 생리적인 자궁내막 자극을 「기대되는 장점」으로 들었으나, 결과에서 레트로졸은 자궁내막 두께 증가가 더 작고 황체기 중기 에스트라디올이 더 낮았다(고찰: 예상과 달리 더 얇은 자궁내막)",
     "doi": "10.1056/NEJMoa1313517",
-    "pmid": "",
-    "verified": "citation",
+    "pmid": "25006718",
+    "verified": "text",
     "year": "2014",
-    "checkedAt": "2026-09-23",
+    "checkedAt": "2026-12-11",
     "url": "https://doi.org/10.1056/NEJMoa1313517"
    }
   ],
@@ -15823,13 +15823,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 목표, 다른 조건 — 경구 약 3주기 무반응",
     "stem": "31세 여자가 다낭성 난소 증후군에 의한 무배란 불임으로 레트로졸을 3주기 동안 최대 용량까지 올려 썼으나 초음파와 황체기 프로게스테론에서 배란이 확인되지 않았다. 정액검사와 자궁난관조영술은 정상이고, 갑상선기능과 프로락틴도 정상이다. 다음 단계로 가장 적절한 것은?",
     "options": [
-     "클로미펜으로 바꿔 6주기 더 쓴다",
      "메트포르민 단독으로 바꾼다",
      "저용량 생식샘자극호르몬 주사로 배란을 유도한다",
-     "즉시 체외수정을 한다",
-     "6개월 체중 감량 뒤 재평가한다"
+     "클로미펜으로 바꿔 6주기 더 쓴다",
+     "6개월 체중 감량 뒤 재평가한다",
+     "즉시 체외수정을 한다"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "경구 배란 유도제에 반응이 없는 무배란 불임의 다음 단계는 저용량 주사 생식샘자극호르몬으로 단일 난포 성장을 유도하는 것이다. 체외수정은 그다음이거나 난관·남성 요인이 있을 때이고, 메트포르민 단독은 배란 유도제가 아니다.",
     "of": "",
     "changed": "",
@@ -15840,13 +15840,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 목표, 다른 조건 — 난관 요인 동반",
     "stem": "33세 여자가 2년간 임신이 되지 않아 왔다. 월경은 2–3개월에 한 번 불규칙하고 다모증이 있으며 황체기 프로게스테론이 낮다. 골반염을 두 번 앓은 병력이 있고 자궁난관조영술에서 양쪽 난관이 막혀 있으며 왼쪽 수난관이 보인다. 남편 정액검사는 정상이다. 가장 적절한 치료는?",
     "options": [
-     "레트로졸로 배란 유도",
      "클로미펜과 메트포르민 병용",
-     "저용량 생식샘자극호르몬 주사",
      "난관 재건 수술 뒤 자연 임신 시도",
-     "수난관 절제 뒤 체외수정"
+     "수난관 절제 뒤 체외수정",
+     "레트로졸로 배란 유도",
+     "저용량 생식샘자극호르몬 주사"
     ],
-    "answer": 5,
+    "answer": 3,
     "explanation": "무배란이 있어도 양쪽 난관이 막혀 있으면 배란을 유도해도 수정이 일어날 수 없다. 난관 요인에서는 체외수정이 성공률이 가장 높고, 감염성 난관 폐쇄·수난관의 재건은 성공률이 낮고 자궁외임신 위험이 커 권하지 않으며, 수난관을 절제하면 체외수정 성공률이 올라간다.",
     "of": "",
     "changed": "",
@@ -15857,13 +15857,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 심한 남성 요인 동반",
     "stem": "29세 여자가 2년간 피임 없이 규칙적으로 부부관계를 했으나 임신이 되지 않아 왔다. 초경 이후 월경이 2–4개월에 한 번 있고 턱에 굵은 털이 난다. 6개월간 식이·운동으로 체중을 5 kg 줄였으나 월경 주기는 그대로다. 황체기 프로게스테론은 0.9 ng/mL, 총 테스토스테론은 약간 높고, 질 초음파에서 양쪽 난소에 작은 난포가 각 15개 이상 보인다. TSH·프로락틴은 정상이고 자궁난관조영술에서 양쪽 난관이 잘 통과한다. 남편의 정액검사를 두 번 반복했는데 두 번 모두 정자 수 200만/mL, 운동성 12 % 였다. 임신을 위해 가장 적절한 치료는?",
     "options": [
-     "레트로졸 투여",
      "클로미펜 투여",
      "메트포르민 단독 투여",
      "저용량 생식샘자극호르몬 주사",
-     "체외수정(세포질내 정자 주입)"
+     "체외수정(세포질내 정자 주입)",
+     "레트로졸 투여"
     ],
-    "answer": 5,
+    "answer": 4,
     "explanation": "여성 쪽은 원래 문항과 같은 다낭성 난소 증후군 무배란이지만, 반복 정액검사에서 심한 정자 감소·운동성 저하가 있어 남성 요인이 함께 있다. 불임 평가는 부부 모두를 끝낸 뒤 단계를 정하며, 체외수정은 앞 단계가 실패했을 때뿐 아니라 난관·남성 요인이 함께 있을 때의 선택이다 [[harrison-21: 396장 p.3052]]. 배란 유도제(레트로졸·클로미펜·생식샘자극호르몬)는 배란만 해결할 뿐 정자 요인을 넘지 못한다. 원래 문항은 정액·난관이 정상이라 경구 배란 유도(레트로졸)가 1차였다.",
     "of": "kmle-2026-1090",
     "changed": "남편 정액검사를 정상에서 「정자 수 200만/mL·운동성 12 %」의 심한 남성 요인으로 바꿈 → 배란만 유도해서는 수정이 어렵고 남성 요인이 함께 있으므로 답이 「레트로졸」에서 「체외수정(세포질내 정자 주입)」으로 바뀜",
@@ -15881,7 +15881,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
      "체중을 더 줄일 때까지 치료를 미룬다"
     ],
     "answer": 2,
-    "explanation": "희발월경·고안드로겐 증상·다낭성 난소 형태로 다낭성 난소 증후군이고, 황체기 프로게스테론이 낮아 무배란 불임이다. 나이·증상 표현이 달라도 결정 단서는 같다 — 정액·난관이 정상이고 생활습관 교정을 이미 했으므로 경구 배란 유도 단계이며, 국제 지침은 생아 출생률이 높고 다태가 적은 레트로졸을 1차로 권고한다 [[?pcos-intl-2023]] [[harrison-21: 396장 p.3052]]. 메트포르민은 2차 보조 약, 생식샘자극호르몬·체외수정은 경구 약 실패 뒤의 단계다.",
+    "explanation": "희발월경·고안드로겐 증상·다낭성 난소 형태로 다낭성 난소 증후군이고, 황체기 프로게스테론이 낮아 무배란 불임이다. 나이·증상 표현이 달라도 결정 단서는 같다 — 정액·난관이 정상이고 생활습관 교정을 이미 했으므로 경구 배란 유도 단계이며, 국제 지침은 생아 출생률이 높은 레트로졸을 1차로 권고한다 [[pcos-intl-2023: 권고 5.3.1]] [[harrison-21: 396장 p.3052]]. 메트포르민은 2차 보조 약, 생식샘자극호르몬·체외수정은 경구 약 실패 뒤의 단계다.",
     "of": "kmle-2026-1090",
     "changed": "나이(26세)·고안드로겐 표현(여드름·다모증)·생활습관 교정 방식·검사 제시 순서를 바꾸고 「무배란 + 정액·난관 정상 + 체중 감량 이미 시행」은 그대로 → 답은 여전히 레트로졸",
     "flip": false
@@ -17790,13 +17790,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 자세 의존 두통의 산후 산모",
     "stem": "29세 여자가 4일 전부터 머리가 아프다며 왔다. 5일 전 40주에 경막외 마취로 질식분만을 했고, 마취 때 바늘을 두 번 넣었다고 한다. 두통은 뒤통수와 목 쪽이 무겁게 아프며 앉거나 서면 15분 안에 심해지고 누우면 거의 사라진다. 2일 동안 수액·카페인·아세트아미노펜을 써도 일어설 수 없을 만큼 아프다. 시각 증상은 없고 편두통 병력도 없다. 혈압 118/74 mmHg(15분 뒤 116/72 mmHg), 맥박 76회/분, 체온 36.7 ℃이다. 의식은 명료하고 목 경직·국소 신경학적 이상은 없으며 천자 부위는 깨끗하다. 다리 부종은 없다. 혈소판 210,000/μL, AST/ALT 22/18 U/L, 소변 단백/크레아티닌 비 0.08 mg/mg이다. 가장 적절한 처치는?",
     "options": [
+     "아세트아미노펜 복용 후 귀가",
      "경막외 혈액 봉합술",
      "수마트립탄 피하 주사",
-     "아세트아미노펜 복용 후 귀가",
      "푸로세미드 정주 후 관찰",
      "황산마그네슘과 라베탈롤 정주"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "서거나 앉으면 심해지고 누우면 좋아지는 자세 의존 두통, 정상 혈압, 단백뇨·시각 증상 없음 — 경막 천자 후 두통이다. 보존 치료에 반응하지 않아 경막외 혈액 봉합술을 한다 [[?acog-222]]. 원래 문항은 두통이 자세와 무관하고 혈압이 중증 범위(166/112)에 단백뇨가 있어 산후 전자간증이었다 — 자세 의존성과 혈압이 답을 가른다.",
     "of": "kmle-2026-1754",
     "changed": "두통을 「자세와 무관」에서 「앉거나 서면 15분 안에 심해지고 누우면 거의 사라짐」으로, 혈압을 166/112 에서 118/74 로, 단백뇨·시각 증상·부종을 없앰, 보존 치료 2일 실패 추가 → 혼동 대안이던 경막외 혈액 봉합술이 정답",
@@ -17808,12 +17808,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "36세 여자가 산후조리원에서 혈압이 높다며 의뢰되었다. 3일 전 38주에 척추 마취로 제왕절개를 했다. 오늘 아침부터 이마 쪽이 쿵쿵 울리듯 아프고 눈앞이 흐려지며 반짝이는 점이 보인다. 누워 있어도 똑같이 아프고 이부프로펜을 먹어도 나아지지 않았다. 임신 중 혈압과 소변 검사는 정상이었고 편두통 병력은 없다. 혈압 168/110 mmHg(15분 뒤 170/112 mmHg), 맥박 92회/분, 체온 36.8 ℃이다. 의식은 명료하고 목 경직·국소 신경학적 이상은 없다. 수술 상처는 깨끗하다. 혈소판 165,000/μL, AST/ALT 35/30 U/L, 크레아티닌 0.8 mg/dL, 소변 단백/크레아티닌 비 0.6 mg/mg이다. 가장 적절한 처치는?",
     "options": [
      "경막외 혈액 봉합술",
-     "수마트립탄 피하 주사",
-     "이부프로펜 증량 후 귀가",
+     "황산마그네슘과 라베탈롤 정주",
      "푸로세미드 정주 후 관찰",
-     "황산마그네슘과 라베탈롤 정주"
+     "수마트립탄 피하 주사",
+     "이부프로펜 증량 후 귀가"
     ],
-    "answer": 5,
+    "answer": 2,
     "explanation": "분만 방식·마취·내원 경위가 달라도 결정 단서는 같다 — 분만 뒤 15분 간격 두 번 ≥160/110, 단백뇨, 진통제에 반응 없는 자세 무관 두통과 시각 증상 [[harrison-22: 491장 p.3899]]. 산후 전자간증의 중증 소견이라 정맥 라베탈롤로 혈압을 낮추고 [[harrison-22: 491장 p.3899]] 황산마그네슘으로 경련을 예방한다 [[?acog-222]]. 척추 마취도 경막 천자 후 두통을 일으킬 수 있지만 자세와 무관하고 혈압이 높아 해당하지 않는다.",
     "of": "kmle-2026-1754",
     "changed": "나이(36세)·분만 방식(제왕절개, 척추 마취)·산후 일수(3일)·내원 경위(산후조리원 간호사가 혈압을 재고 의뢰)·두통 양상 표현을 바꾸고, 자세 무관 두통·시각 증상·15분 간격 두 번 중증 범위 혈압·단백뇨·임신 중 정상 혈압은 그대로 → 답은 여전히 황산마그네슘과 정맥 라베탈롤",
@@ -18561,13 +18561,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 중증 범위 혈압, 그러나 31주이고 증상·검사 이상이 없는 경우",
     "stem": "28세 초산부가 임신 31주 1일에 정기 산전진찰에서 혈압이 높아 3차 병원에 입원하였다. 이전 진찰에서 혈압은 정상이었다. 혈압 162/110 mmHg 이고 15분 뒤 다시 재도 160/110 mmHg 였다. 두통·시야 이상·명치 통증은 없다. 소변 단백/크레아티닌 비는 0.6 이다. 혈소판 214,000/mm³, AST 24 U/L, ALT 20 U/L, 크레아티닌 0.6 mg/dL 이다. 정맥 라베탈롤 투여 후 혈압은 146/94 mmHg 로 유지된다. 태아 심박동 감시는 반응성이고 초음파에서 태아 크기와 양수량은 주수에 맞다. 다음 처치로 가장 적절한 것은?",
     "options": [
-     "외래에서 주 2회 혈압과 검사실 추적",
      "즉시 제왕절개 분만",
-     "황산마그네슘 투여 후 유도분만",
+     "외래에서 주 2회 혈압과 검사실 추적",
+     "베타메타손 투여 후 34주까지 입원 기대요법",
      "37주까지 기대요법",
-     "베타메타손 투여 후 34주까지 입원 기대요법"
+     "황산마그네슘 투여 후 유도분만"
     ],
-    "answer": 5,
+    "answer": 3,
     "explanation": "중증 범위 혈압이 있어 중증 양상 전자간증이지만 31주이고, 증상·검사 이상이 없으며 혈압이 약에 조절되고 태아도 안정적이다. 34주 미만에서 산모·태아가 안정적이면 3차 병원에서 베타메타손으로 태아 폐 성숙을 돕고 34주까지 기대요법을 고려한다. 원 문항은 35주에 두통·시야 증상까지 있어 기다릴 이유가 없었다. 37주까지 기다리는 것은 중증 양상이 없을 때이고, 기대요법 중 증상·검사 이상이 생기면 그때 분만한다.",
     "of": "imaging-2026-0763",
     "changed": "35주 2일 → 31주 1일, 두통·시야 증상 없음, 강압제 뒤 혈압 조절·검사 정상·태아 안정, 3차 병원 입원 → 34주 미만 안정이라 정답이 바로 분만에서 베타메타손 후 기대요법으로 바뀐다",
@@ -18578,13 +18578,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "명치 통증으로 온 경산부, 같은 주수 이후 중증 양상",
     "stem": "37세 경산부가 임신 36주 0일에 저녁부터 계속되는 명치 통증으로 응급실에 왔다. 첫 임신은 정상 분만했고 이번 임신 중 혈압은 정상이었다. 태아 심박동 감시는 반응성이다. 혈소판 152,000/mm³, AST 41 U/L, ALT 36 U/L, 크레아티닌 0.8 mg/dL, 소변 단백/크레아티닌 비 1.1 이다. 혈압 166/108 mmHg, 15분 뒤 168/112 mmHg 이고 진통제에도 통증이 줄지 않는다. 정맥 하이드랄라진을 투여하였다. 다음 처치로 가장 적절한 것은?",
     "options": [
-     "베타메타손 투여 후 48시간 기다린 뒤 분만",
-     "37주까지 입원하여 기대요법",
      "디아제팜 투여 후 기대요법",
      "황산마그네슘 투여 후 분만",
+     "37주까지 입원하여 기대요법",
+     "베타메타손 투여 후 48시간 기다린 뒤 분만",
      "외래에서 주 2회 혈압과 검사실 추적"
     ],
-    "answer": 4,
+    "answer": 2,
     "explanation": "환자와 증상은 달라도 20주 뒤 새 고혈압·단백뇨에 15분 간격 두 번 중증 범위 혈압과 진통제에 반응 없는 명치 통증이 있어 중증 양상 전자간증이고, 36주로 34주 이후다. 분만이 결정적 치료이므로 황산마그네슘으로 경련을 예방하며 분만한다. 34주 이후에는 스테로이드를 기다리지 않고, 37주 기대요법은 중증 양상이 없을 때다.",
     "of": "imaging-2026-0763",
     "changed": "31세 초산부 → 37세 경산부, 두통·시야 증상 → 심한 명치 통증, 35주 2일 → 36주 0일, 검사 제시 순서를 바꿈 — 34주 이후 중증 양상이라는 결정적 단서는 그대로라 답은 황산마그네슘 후 분만",
