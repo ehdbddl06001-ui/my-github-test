@@ -1348,6 +1348,90 @@ function answerSignalFields(ms, conf, cap) {
 }
 /* </answer-signals> */
 
+/* <quick-keys> 문항 화면 키보드(2026-12-11 UI-A). 이 덩이는 DOM 을 쓰지 않는다 — test_quick_controls 가 떼어 node(또는 크롬)로 돌린다.
+   왜: 기록의 96 % 가 PC 인데 문항 화면에 단축키가 없었다. 보기 고르기 = 채점(보기를 누를 때와 같은 동작)이고 새 동작은 만들지 않는다.
+   ev: { key, code, ctrl, alt, meta, shift, composing, repeat }
+   st: { quiz(문항 화면이 보임), blocked(입력 칸 초점 · 필기장 · 겹침 창), focusBtn(단추 · 링크 · 접힘 머리에 초점 — Enter 는 그쪽 몫),
+         graded, nOpts, hasPrev, canNext(다음 단추가 보임 = 채점 뒤), chips(확신도 칩이 보임) }
+   돌려주는 것: "pick:<0부터>" · "next" · "prev" · "conf:<3|2|1>" · "help" · ""(아무것도 안 함).
+   Q · W · E 는 code(KeyQ …)로 본다 — 한글 자판에서는 key 가 「ㅂ · ㅈ · ㄷ」이다. 숫자는 숫자줄(Digit) · 숫자패드(Numpad) 둘 다. */
+const QK_CONF = { KeyQ: 3, KeyW: 2, KeyE: 1 };
+function quickKey(ev, st) {
+  if (!ev || !st || !st.quiz || st.blocked) return "";
+  if (ev.ctrl || ev.alt || ev.meta || ev.composing || ev.key === "Process") return "";
+  if (ev.repeat) return "";                                   // 누르고 있어도 한 번만(Enter 를 누른 채로 덱을 넘기지 않게)
+  const key = String(ev.key || ""), code = String(ev.code || "");
+  if (key === "?" || (code === "Slash" && ev.shift)) return "help";
+  if (ev.shift) return "";
+  const m = /^(?:Digit|Numpad)([1-9])$/.exec(code) || (/^[1-9]$/.test(key) ? [key, key] : null);
+  if (m) {
+    const i = Number(m[1]) - 1;
+    return !st.graded && i < Math.min(5, st.nOpts || 0) ? "pick:" + i : "";
+  }
+  if (key === "Enter" || code === "NumpadEnter") return st.canNext && !st.focusBtn ? "next" : "";
+  if (key === "ArrowRight") return st.canNext ? "next" : "";
+  if (key === "ArrowLeft") return st.hasPrev ? "prev" : "";
+  if (QK_CONF[code] && st.chips && !st.graded) return "conf:" + QK_CONF[code];
+  return "";
+}
+/* </quick-keys> */
+
+/* <deck-summary> 덱 끝 요약(2026-12-11 UI-A). 이 덩이도 DOM 을 쓰지 않는다 — test_quick_controls 가 떼어 돌린다.
+   items: 덱의 문항 순서대로 [{ qid, objective, answered, ok }]
+   events: 학습 기록(LEARN.load() — 읽기만). 문항마다 **마지막** 답 사건의 ms · conf 를 쓴다(방금 이 덱에서 남긴 것).
+   schedule: LEARN.schedule() — { 목표: { due } }(읽기만). today: "YYYY-MM-DD"(KST).
+   돌려주는 것: { n, ok, wrong, msSum, msN, groups:[{ objective, qids }](목표 없는 오답은 objective null 한 묶음 · 맨 뒤),
+                 confWrong:[qid], tomorrow(내일까지 예정 — 이미 밀린 것 포함), week(7일 안 — 내일 것 포함) } */
+function dayPlus(day, n) {
+  const d = new Date(String(day) + "T00:00:00Z");
+  if (isNaN(d.getTime())) return "";
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+function deckSummary(items, events, schedule, today) {
+  const list = Array.isArray(items) ? items : [];
+  const want = {};
+  list.forEach((it) => { if (it && it.answered && it.qid) want[it.qid] = true; });
+  const last = {};
+  (Array.isArray(events) ? events : []).forEach((e) => {
+    if (!e || e.kind !== "answer" || !want[e.qid]) return;
+    const p = last[e.qid];
+    if (!p || String(e.t) >= String(p.t)) last[e.qid] = e;
+  });
+  const out = { n: 0, ok: 0, wrong: 0, msSum: 0, msN: 0, groups: [], confWrong: [], tomorrow: 0, week: 0 };
+  const byObj = {}, order = [], none = [];
+  list.forEach((it) => {
+    if (!it || !it.answered) return;
+    out.n++;
+    const e = last[it.qid];
+    if (e && typeof e.ms === "number" && e.ms >= 0 && isFinite(e.ms)) { out.msSum += e.ms; out.msN++; }
+    if (it.ok) { out.ok++; return; }
+    out.wrong++;
+    if (e && e.conf === 3 && !e.ok) out.confWrong.push(it.qid);
+    if (it.objective) {
+      if (!byObj[it.objective]) { byObj[it.objective] = []; order.push(it.objective); }
+      if (byObj[it.objective].indexOf(it.qid) < 0) byObj[it.objective].push(it.qid);
+    } else if (none.indexOf(it.qid) < 0) none.push(it.qid);
+  });
+  order.forEach((o) => out.groups.push({ objective: o, qids: byObj[o] }));
+  if (none.length) out.groups.push({ objective: null, qids: none });
+  const t1 = dayPlus(today, 1), t7 = dayPlus(today, 7);
+  Object.keys(schedule || {}).forEach((k) => {
+    const due = schedule[k] && schedule[k].due;
+    if (!due) return;
+    if (t1 && due <= t1) out.tomorrow++;
+    if (t7 && due <= t7) out.week++;
+  });
+  return out;
+}
+// 걸린 시간 글자 — 「12분 30초」 · 1분 안이면 「45초」
+function fmtDur(ms) {
+  const s = Math.round(Math.max(0, Number(ms) || 0) / 1000);
+  const m = Math.floor(s / 60), r = s % 60;
+  return m ? (r ? `${m}분 ${r}초` : `${m}분`) : `${r}초`;
+}
+/* </deck-summary> */
+
 /* 풀이 시계(DOM 쪽) — 가려진 구간 기록은 페이지에 하나, 문항마다 시작 시각만 둔다. learn.js 의 개념 복습 변형 풀기도 같이 쓴다. */
 const ANSWER_CLOCK = (() => {
   const now = () => (typeof performance === "object" && performance.now ? performance.now() : Date.now());
@@ -1453,7 +1537,11 @@ function renderQuestion() {
   ex.classList.add("hidden");
   ex.innerHTML = "";
   hide($("nextBtn"));
-  $("prevBtn").classList.toggle("hidden", pos === 0);
+  // 아래 고정 줄(2026-12-11 UI-A) — 채점 전에는 「다음」이 흐린 자리표(건너뛰기는 원래 없다). #nextBtn 의 hidden 은 필기장(ink.js next)이 본다
+  if ($("nextGhost")) { $("nextGhost").textContent = pos >= deck.length - 1 ? "결과 보기 ▶" : "다음 문항 ▶"; show($("nextGhost")); }
+  $("prevBtn").disabled = pos === 0;
+  if ($("qbCount")) $("qbCount").textContent = `${pos + 1} / ${deck.length}`;
+  if ($("qbFill")) $("qbFill").style.width = `${Math.round(((pos + (answered ? 1 : 0)) / Math.max(1, deck.length)) * 100)}%`;
   // 이미 답한 문항이면 채점 상태로 복원(뒤로가기·이어풀기 시)
   if (answers[pos] != null) showGraded(answers[pos]);
 }
@@ -1469,8 +1557,10 @@ function showGraded(chosenIdx) {
   });
   renderExplanation(q, chosenIdx, chosenIdx === correctIdx);
   const nb = $("nextBtn");
-  nb.textContent = pos >= deck.length - 1 ? "결과 보기 →" : "다음 문항 →";
+  nb.textContent = pos >= deck.length - 1 ? "결과 보기 ▶" : "다음 문항 ▶";
   show(nb);
+  if ($("nextGhost")) hide($("nextGhost"));
+  if ($("qbFill")) $("qbFill").style.width = `${Math.round(((pos + 1) / Math.max(1, deck.length)) * 100)}%`;
 }
 
 function grade(chosenIdx, btn) {
@@ -1852,6 +1942,87 @@ function pauseQuiz() {
   refreshResume();
 }
 
+/* ---------- 문항 화면 키보드(2026-12-11 UI-A) — 판단은 <quick-keys> 덩이, 여기서는 상태를 읽고 기존 단추를 누른다 ---------- */
+// 겹침 창: 그림 확대 · 필기장(펜으로 풀기 · 학습서 필기 · 필기 모음) · 로그인 · 좁은 화면 「더보기」 · 열린 dialog
+const QK_OVERLAYS = ".zoom:not(.hidden), .ink-ov:not(.hidden), .ink-list:not(.hidden), .ink-login:not(.hidden), .more-sheet:not(.hidden), dialog[open]";
+function quickKeyState() {
+  const quiz = $("quiz");
+  const a = document.activeElement;
+  const tag = (a && a.tagName) || "";
+  const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || !!(a && a.isContentEditable);
+  const b = document.body;
+  const overlay = !!(b && (b.classList.contains("ink-open") || b.classList.contains("noscroll"))) || !!document.querySelector(QK_OVERLAYS);
+  const row = $("confRow");
+  return {
+    quiz: !!(quiz && !quiz.classList.contains("hidden") && deck.length && deck[pos]),
+    blocked: typing || overlay,
+    focusBtn: !!(a && a !== b && /^(BUTTON|A|SUMMARY)$/.test(tag) && a.id !== "nextBtn"),
+    graded: answers[pos] != null,
+    nOpts: $("options") ? $("options").children.length : 0,
+    hasPrev: pos > 0,
+    canNext: !!($("nextBtn") && !$("nextBtn").classList.contains("hidden")),
+    chips: !!(row && !row.classList.contains("hidden") && row.querySelector("button[data-conf]")),
+  };
+}
+function onQuickKey(e) {
+  const act = quickKey({ key: e.key, code: e.code, ctrl: e.ctrlKey, alt: e.altKey, meta: e.metaKey, shift: e.shiftKey,
+    composing: e.isComposing || e.keyCode === 229, repeat: e.repeat }, quickKeyState());
+  if (!act) return;
+  e.preventDefault();
+  if (act.indexOf("pick:") === 0) {
+    const btn = $("options").children[Number(act.slice(5))];
+    if (btn && !btn.disabled) btn.click();                    // 보기를 누른 것과 같다(grade)
+  } else if (act === "next") $("nextBtn").click();
+  else if (act === "prev") prevQuestion();
+  else if (act.indexOf("conf:") === 0) {
+    const c = $("confRow").querySelector(`button[data-conf="${act.slice(5)}"]`);
+    if (c) c.click();                                         // 같은 키 다시 = 해제(칩의 동작 그대로)
+  } else if (act === "help") {
+    const d = $("qkHelp");
+    if (d) d.open = !d.open;
+  }
+}
+
+/* ---------- 좁은 화면 아래 탭(2026-12-11 UI-A) — 640px 이하에서만 보인다(style.css). 문항을 푸는 동안은 숨기고 아래 고정 줄만 ---------- */
+function showHome() {
+  ["quiz", "result", "wrongbook", "review", "analytics"].forEach((s) => { if ($(s)) hide($(s)); });
+  show($("setup")); onModeChange(); updateWrongCount(); refreshResume(); updateReviewBadge();
+  window.scrollTo(0, 0);
+}
+function closeMore() { const m = $("moreSheet"); if (m) hide(m); const t = $("tabMore"); if (t) t.setAttribute("aria-expanded", "false"); }
+function openMore() {
+  const m = $("moreSheet"), list = $("moreList");
+  if (!m || !list) return;
+  // 맨 위 메뉴 줄에서 아래 탭에 없는 것을 그대로 옮겨 온다 — 누르면 원래 항목을 누른다(필기장이 건 처리 · 화면 밝기 단추 그대로)
+  const inTab = { "index.html": 1, "index.html?view=shelf": 1 };
+  list.innerHTML = "";
+  document.querySelectorAll(".nav > a, .nav > button").forEach((o) => {
+    if (o.tagName === "A" && inTab[o.getAttribute("href")]) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "more-item"; b.textContent = o.textContent;
+    b.onclick = () => { closeMore(); o.click(); };
+    list.appendChild(b);
+  });
+  const w = document.createElement("button");
+  w.type = "button"; w.className = "more-item"; w.textContent = "오답노트";
+  w.onclick = () => { closeMore(); ["result", "review", "analytics"].forEach((s) => { if ($(s)) hide($(s)); }); renderWrongbook(); };
+  list.insertBefore(w, list.firstChild);
+  show(m);
+  const t = $("tabMore"); if (t) t.setAttribute("aria-expanded", "true");
+}
+function bindTabbar() {
+  const bar = $("tabbar");
+  if (!bar) return;
+  const go = (id, fn) => { const el = $(id); if (el) el.addEventListener("click", (e) => { e.preventDefault(); closeMore(); fn(); }); };
+  go("tabQuiz", showHome);
+  go("tabReview", () => renderReview());
+  go("tabShelf", () => { const n = $("navShelf"); if (n) n.click(); });
+  go("tabAnalytics", () => renderAnalytics());
+  if ($("tabMore")) $("tabMore").onclick = () => { if ($("moreSheet").classList.contains("hidden")) openMore(); else closeMore(); };
+  if ($("moreSheet")) $("moreSheet").addEventListener("click", (e) => { if (e.target === $("moreSheet")) closeMore(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMore(); });
+}
+
 /* ---------- 영상 확대(핀치·드래그·더블탭) ---------- */
 const ZOOM = { scale: 1, x: 0, y: 0, pointers: new Map(), startDist: 0, startScale: 1, last: null, lastTap: 0 };
 function zoomEl() {
@@ -1999,27 +2170,47 @@ function finish() {
   clearProgress();
   hide($("quiz"));
   show($("result"));
-  const graded = correctCnt + sessionWrong.length;
-  const rate = graded ? Math.round((correctCnt / graded) * 100) : 0;
-  let tail = "";
-  if ($("mode").value === "today") {              // 오늘의 학습을 끝냈다 — 아직 남은 복습이 있으면 알려 준다
-    let left = 0;
-    try { left = dueList().length; } catch (e) { left = 0; }
-    tail = " — 오늘의 학습을 마쳤습니다." + (left ? ` 남은 복습 ${left}개는 다음 학습에서 이어집니다.` : "");
-  }
-  $("score").textContent = `채점 ${graded}문항 · 정답 ${correctCnt} · 오답 ${sessionWrong.length} · 정답률 ${rate}%` + tail;
-  const wl = $("wrongList");
-  if (sessionWrong.length === 0) {
-    wl.innerHTML = `<p class="muted">이번 세션 오답이 없습니다. 👏</p>`;
-  } else {
-    wl.innerHTML = `<h3>이번 세션 오답 (오답노트에 저장됨)</h3>` +
-      sessionWrong.map((q) => `<div class="w">
-        <div class="whead">[${escapeHtml(subjKo(subjCanon(q)))}] #${q.id}</div>
-        <div class="wmeta">${escapeHtml(q.question)}</div>
-        <div class="ans">정답 ${label(q.answer - 1, q)} ${escapeHtml(q.options[q.answer - 1])}</div>
-      </div>`).join("");
-  }
+  renderSummary();
   window.scrollTo(0, 0);
+}
+
+/* 덱 끝 요약(2026-12-11 UI-A) — 집계는 <deck-summary> 덩이. 사실만 적는다(칭찬 · 훈계 문구 · 이모지 없음). */
+function renderSummary() {
+  const items = deck.map((q, i) => ({ qid: q.id, objective: q.objective || null, answered: answers[i] != null, ok: answers[i] === q.answer - 1 }));
+  let events = [], sched = {};
+  try { if (typeof LEARN === "object") { events = LEARN.load() || []; sched = LEARN.schedule() || {}; } } catch (e) { events = []; sched = {}; }
+  const S = deckSummary(items, events, sched, todayStr());
+  const byId = {};
+  deck.forEach((q) => { byId[q.id] = q; });
+  const rate = S.n ? Math.round((S.ok / S.n) * 100) : 0;
+  const time = S.msN ? ` · 걸린 시간 ${fmtDur(S.msSum)}${S.msN < S.n ? ` (시간 기록 ${S.msN}문항)` : ""}` : "";
+  const skipped = deck.length - S.n;
+  $("score").textContent = `정답 ${S.ok} / ${S.n} (${rate}%)${time}` + (skipped > 0 ? ` · 안 푼 문항 ${skipped}` : "");
+  const qLine = (q) => `<div class="sum-q"><span class="muted">[${escapeHtml(subjKo(subjCanon(q)))}] #${escapeHtml(q.id)}</span> ${escapeHtml(String(q.question || "").trim().slice(0, 110))}`
+    + `<div class="ans">정답 ${label(q.answer - 1, q)} ${escapeHtml(q.options[q.answer - 1] || "")}</div></div>`;
+  let h = `<p class="sum-sched">복습 예정: 내일까지 <b>${S.tomorrow}</b>개 · 이번 주(7일 안) <b>${S.week}</b>개</p>`;
+  if (S.confWrong.length) {
+    h += `<p class="sum-conf"><b>확신하고 틀린 문항 ${S.confWrong.length}</b> — `
+      + S.confWrong.map((id) => { const q = byId[id]; return `#${escapeHtml(id)}${q ? ` ${escapeHtml(subjKo(subjCanon(q)))}` : ""}`; }).join(" · ") + `</p>`;
+  }
+  if (!S.wrong) {
+    h += `<p class="muted">이번 덱 오답 없음</p>`;
+  } else {
+    h += `<h3>틀린 문항 — 학습 목표별 (오답노트에 저장됨)</h3>`;
+    h += S.groups.map((g) => {
+      const c = g.objective && typeof LEARN === "object" && LEARN.concept ? LEARN.concept(g.objective) : null;
+      const title = c ? c.title : g.objective ? g.objective : "학습 목표(정리본) 없음";
+      const btn = c ? `<button type="button" class="small" data-sum-concept="${escapeHtml(g.objective)}">바로 복습</button>` : "";
+      return `<div class="w sum-g"><div class="sum-gh"><span class="whead">${escapeHtml(title)}</span>`
+        + `<span class="muted small">${g.qids.length}문항</span>${btn}</div>`
+        + g.qids.map((id) => byId[id]).filter(Boolean).map(qLine).join("") + `</div>`;
+    }).join("");
+  }
+  const wl = $("wrongList");
+  wl.innerHTML = h;
+  wl.querySelectorAll("button[data-sum-concept]").forEach((b) => {
+    b.onclick = () => { hide($("result")); renderReview(b.getAttribute("data-sum-concept")); };   // 개념 복습 화면의 그 정리본(기존 길)
+  });
 }
 
 /* ---------- 단일 문항(학습서 링크 ?q=<id> · 복습 목록) ---------- */
@@ -2049,6 +2240,8 @@ function updateReviewBadge() {
   let n = 0;
   try { n = LEARN.dueKeys().length; } catch (e) { n = 0; }
   b.textContent = n ? `개념 복습 · 오늘 다시 풀 것 ${n}` : "개념 복습";
+  const tb = $("tabReviewN");                       // 좁은 화면 아래 탭의 배지
+  if (tb) { tb.textContent = n > 99 ? "99+" : String(n); tb.classList.toggle("hidden", !n); }
   // 첫 화면 맨 위의 「오늘 다시 풀 것 N개 풀기」 — 예정일이 된 것이 있을 때만 보인다
   const d = $("dueStartBtn");
   if (d) {
@@ -2449,7 +2642,10 @@ function init() {
   $("quitBtn").onclick = pauseQuiz;
   $("restartBtn").onclick = () => { hide($("result")); show($("setup")); onModeChange(); updateWrongCount(); refreshResume(); };
   refreshResume();
-  $("reviewBtn").onclick = () => { $("mode").value = "review"; hide($("result")); startQuiz(); };
+  if ($("reviewBtn")) $("reviewBtn").onclick = () => { $("mode").value = "review"; hide($("result")); startQuiz(); };
+  if ($("todayAgainBtn")) $("todayAgainBtn").onclick = startToday;   // 같은 분량(고른 시간)의 새 덱
+  document.addEventListener("keydown", onQuickKey);
+  bindTabbar();
   if ($("dueStartBtn")) $("dueStartBtn").onclick = () => { $("mode").value = "due"; onModeChange(); startQuiz(); };
   if ($("todayStartBtn")) $("todayStartBtn").onclick = startToday;
   if ($("todayBox")) $("todayBox").querySelectorAll("button[data-min]").forEach((b) => {
