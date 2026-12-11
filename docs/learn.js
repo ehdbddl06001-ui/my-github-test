@@ -329,7 +329,7 @@ const LEARN = (() => {
     return `<details class="qreport" data-qreport="1"><summary>이 문항이 이상하다(신고)</summary>`
       + `<div class="learn-sub">무엇이 이상한가요 — 하나를 고르세요. 신고는 복습 목록 · 학습 상태에 영향을 주지 않습니다.</div>`
       + `<div class="qreport-why">` + REPORT_WHY.map(([k, t]) => `<button type="button" class="chip" data-qr-why="${k}" aria-pressed="false">${escapeHtml(t)}</button>`).join("") + `</div>`
-      + `<input type="text" class="qreport-note" maxlength="200" placeholder="한 줄 메모(선택, 200자)" aria-label="신고 메모" />`
+      + `<input type="text" class="qreport-note" maxlength="200" placeholder="한 줄 메모(선택, 200자 · 저장소에 남으니 개인정보는 쓰지 않기)" aria-label="신고 메모" />`
       + `<div class="row"><button type="button" class="small" data-qr-send="1" disabled>신고하기</button></div></details>`;
   }
   function report(q, why, note, on) {
