@@ -8,7 +8,7 @@ var API_BASE = window.MEDKOS_API_BASE = /\.github\.io$/.test(location.hostname) 
 
    원칙
    - 답을 내기 전에는 아무것도 보이지 않는다(app.js 의 grade 뒤에만 불린다).
-   - 학습 기록은 **덧붙이기만** 한다(medkos_learning_events). 고치거나 지우지 않는다 — 상태는 기록에서 계산한다.
+   - 학습 기록은 **덧붙이기만** 한다(learn-store.js — IndexedDB · 옛 localStorage medkos_learning_events 는 이전 뒤 비움). 고치거나 지우지 않는다 — 상태는 기록에서 계산한다.
    - 열람은 학습의 증거가 아니다. 해설 열람 · 정리본 읽음 · 이해 표시 · 이후 적용 성공을 따로 센다.
      「재확인 완료」는 **다음 날 이후** 같은 목표의 다른 문항·변형 문제를 맞혔을 때만.
    - 우선순위는 반복 오답과 후속 확인 실패로 정한다. 「다시 풀 날」(schedule — 2026-09-23 사용자 채택)은 틀린 날 +1일·+7일이
@@ -39,42 +39,80 @@ const LEARN = (() => {
     ["confused", "반복해서 헷갈린다"],
     ["want_note", "정리본으로 보고 싶다"],
   ];
+  // 문항 오류 신고(2026-12-11) — 사건은 kind "flag" · flag "suspect"(서버 KINDS 그대로). 학습 상태에 들어가지 않는다.
+  // 저장소 쪽 목록 = pipelines/question_reports.py(종류 이름이 같아야 한다).
+  const SUSPECT = "suspect";
+  const REPORT_WHY = [
+    ["answer", "정답이 틀린 것 같다"],
+    ["options", "보기가 둘 이상 맞거나 모호하다"],
+    ["explanation", "해설이 문항과 안 맞는다"],
+    ["typo", "오탈자 · 표기"],
+    ["other", "기타"],
+  ];
   const KIND_LABEL = { start: "시작", step: "평가·처치", decision: "판단", info: "추가 정보 필요", alert: "위험·이 도식 범위 밖", end: "결론" };
   const STATE_MARK = { path: "★ 이 사례", normal: "★ 정상·음성 확인", abnormal: "★ 이상 소견", unknown: "? 문항에 정보 없음", not_done: "○ 미시행" };
 
-  /* ---------- 기록(덧붙이기만) ---------- */
-  function load() {
-    try { const a = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(a) ? a : []; }
-    catch (e) { return []; }
+  /* ---------- 기록(덧붙이기만) ----------
+     저장은 docs/learn-store.js(IndexedDB + 메모리 캐시 · 2026-12-11)가 한다. load() 는 그 캐시 배열을 그대로 돌려준다 —
+     호출마다 parse 하지 않으므로 **받은 배열을 고치지 않는다**(정렬 · 추가가 필요하면 slice() 한 사본에). 저장소가 없는 곳
+     (learn.js 만 읽는 시험 · 옛 쪽)에서는 아래 STORE_LITE 가 예전처럼 localStorage 배열 하나를 쓴다. */
+  const STORE = (typeof window === "object" && window && window.MEDKOS_LEARN_STORE) || storeLite();
+  function storeLite() {
+    let list = null;
+    const get = () => {
+      if (!list) { try { const a = JSON.parse(localStorage.getItem(KEY) || "[]"); list = Array.isArray(a) ? a : []; } catch (e) { list = []; } }
+      return list;
+    };
+    const put = () => { try { localStorage.setItem(KEY, JSON.stringify(list)); return true; } catch (e) { return false; } };
+    return {
+      lite: true, ready: Promise.resolve(), isReady: () => true, events: get, seen: () => ({}), markSent: () => {}, on: () => {},
+      status: () => ({ mode: "local", error: "", loaded: true, count: get().length, unsent: get().length }),
+      add: (e) => { get().push(e); return put(); },
+      merge: (incoming) => {
+        const l = get(), seen = new Set(l.map((e) => e.eid));
+        let n = 0;
+        (Array.isArray(incoming) ? incoming : []).forEach((e) => {
+          if (e && typeof e === "object" && typeof e.eid === "string" && !seen.has(e.eid) && typeof e.kind === "string") { l.push(e); seen.add(e.eid); n++; }
+        });
+        if (n) { l.sort((a, b) => String(a.t).localeCompare(String(b.t))); put(); }
+        return n;
+      },
+      pending: async () => get().slice(),
+      pickBatch: (p) => ({ events: p, periods: [], more: false }),
+    };
   }
-  function save(list) {
-    try { localStorage.setItem(KEY, JSON.stringify(list)); return true; }
-    catch (e) { return false; }
+  function load() { return STORE.events(); }
+  /* 계산 캐시(2026-12-11) — 기록은 덧붙이기만 하므로 저장소 판(사건이 늘 때만 +1)이 같으면 states() · schedule() 결과도 같다.
+     예전에는 복습 예정 목표마다 기록 전체를 두 번씩 훑어(pickRetest) 사건 12만 건에서 첫 화면이 26초였다(헤드리스 크롬 실측).
+     **돌려받은 값은 읽기만 한다**(고치면 다음 호출이 그 값을 본다). 문항 · 정리본 번들이 나중에 더 실리면 invalidate() 를 부른다
+     (기록의 목표를 지금 번들로 다시 읽기 때문). 저장소에 판이 없는 곳(storeLite — vm 시험)은 캐시하지 않는다. */
+  const MEMO = {};
+  let MEMO_EPOCH = 0;
+  function memo(name, extra, fn) {
+    if (typeof STORE.version !== "function") return fn();
+    const k = MEMO_EPOCH + ":" + STORE.version() + ":" + load().length + ":" + extra;
+    const m = MEMO[name];
+    if (m && m.k === k) return m.v;
+    const v = fn();
+    MEMO[name] = { k, v };
+    return v;
   }
+  function invalidate() { MEMO_EPOCH += 1; }
   function device() { return (typeof SYNC === "object" && SYNC.device) || "web"; }
   function add(ev) {
-    const list = load();
     const e = Object.assign({}, ev, {
       eid: `${device()}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
       t: new Date().toISOString(), day: kstDay(), device: device(),
     });
-    list.push(e);
-    save(list);
-    scheduleLearnSync();
+    STORE.add(e);
+    // 답 하나마다 보내지 않는다 — 마지막 사건 뒤 조용히 IDLE_SYNC 지나면(덱 끝 · 나가기 · 화면 가림은 바로)
+    scheduleLearnSync(IDLE_SYNC);
     return e;
   }
-  // 다른 기기·내보낸 파일과 합칠 때: eid 합집합(기존 기록은 그대로)
-  function mergeEvents(incoming) {
-    const list = load();
-    const seen = new Set(list.map((e) => e.eid));
-    let n = 0;
-    (Array.isArray(incoming) ? incoming : []).forEach((e) => {
-      if (e && typeof e === "object" && typeof e.eid === "string" && !seen.has(e.eid) && typeof e.kind === "string") {
-        list.push(e); seen.add(e.eid); n++;
-      }
-    });
-    list.sort((a, b) => String(a.t).localeCompare(String(b.t)));
-    save(list);
+  // 다른 기기·내보낸 파일과 합칠 때: eid 합집합(기존 기록은 그대로). source "import" 는 서버에 보낼 것으로 표시한다.
+  function mergeEvents(incoming, source) {
+    const n = STORE.merge(incoming, { source: source || "import" });
+    if (n && source !== "server") scheduleLearnSync(IDLE_SYNC);
     return n;
   }
   function kstDay(t) { return new Date((t ? Date.parse(t) : Date.now()) + 9 * 3600 * 1000).toISOString().slice(0, 10); }
@@ -107,16 +145,19 @@ const LEARN = (() => {
   function letterOf(i) { return "ABCDE"[i] || ""; }
 
   /* ---------- 상태 계산(기록에서만) ---------- */
-  function states() {
+  function states() { return memo("states", "", computeStates); }
+  function computeStates() {
     const ev = load();
     const S = {};
     const get = (key) => (S[key] = S[key] || {
       key, objective: key.startsWith("q:") ? null : key, qids: new Set(), wrongs: 0, wrongQids: new Set(),
       lastWrongT: "", lastWrongDay: "", followFails: 0, followOk: 0, applied: false, appliedT: "",
       viewedExpl: false, viewedNote: false, understood: false, later: false, flags: {}, reasons: {}, chosen: [],
-      checksOk: 0, checksMiss: 0, memo: "", lastT: "", active: false,
+      checksOk: 0, checksMiss: 0, memo: "", lastT: "", active: false, confWrong: 0,
     });
     ev.forEach((e) => {
+      // 문항 오류 신고(flag suspect)는 문항에 대한 기록이지 내 학습의 증거가 아니다 — 상태 계산에서 통째로 뺀다(learning_log.py 와 같다)
+      if (e.kind === "flag" && e.flag === SUSPECT) return;
       // 기록의 objective 는 푼 순간의 값이다 — 정리본이 나중에 생긴 문항은 지금의 목표로 모은다(learning_log.py 와 같은 규칙)
       const key = e.objective || (e.qid ? ((qById(e.qid) || {}).objective || "q:" + e.qid) : null);
       if (!key) return;
@@ -124,6 +165,10 @@ const LEARN = (() => {
       s.lastT = e.t > s.lastT ? e.t : s.lastT;
       if (e.qid && e.mode !== "variant") s.qids.add(e.qid);
       if (e.kind === "answer") {
+        // 확신도(2026-12-11, 선택): 찍어서 맞힘 = 「찍었다」 표시와 같은 효과 · 확신한 오답 = 우선순위 가산
+        const cf = Number.isInteger(e.conf) && e.conf >= 1 && e.conf <= 3 ? e.conf : 0;
+        if (e.ok && cf === 1) s.flags.guessed = true;
+        if (!e.ok && cf === 3) s.confWrong++;
         if (!e.ok) {
           s.wrongs++; s.wrongQids.add(e.qid); s.lastWrongT = e.t; s.lastWrongDay = e.day || kstDay(e.t);
           s.applied = false; s.active = false;          // 상태는 마지막 오답 뒤의 활동만 본다
@@ -153,7 +198,7 @@ const LEARN = (() => {
       else if (s.active) s.status = "doing";   // 마지막 오답 뒤 능동적 후속 활동(인출 확인·변형 문제·이해 표시). 열람만으로는 바뀌지 않는다
       else s.status = "need";
       s.priority = s.wrongs * 2 + s.followFails * 2 + (s.flags.confused ? 2 : 0) + (s.flags.not_understood ? 1 : 0)
-        + (s.flags.guessed ? 1 : 0) + (s.status === "done" ? -10 : 0);
+        + (s.flags.guessed ? 1 : 0) + s.confWrong * 2 + (s.status === "done" ? -10 : 0);
     });
     return S;
   }
@@ -183,6 +228,9 @@ const LEARN = (() => {
   }
   function schedule(steps) {
     const st = steps ? parseSteps(steps) : reviewSteps();
+    return memo("schedule", st.join(","), () => computeSchedule(st));
+  }
+  function computeSchedule(st) {
     const out = {};
     load().slice().sort((a, b) => String(a.t).localeCompare(String(b.t)) || String(a.eid).localeCompare(String(b.eid))).forEach((e) => {
       if (e.kind !== "answer") return;
@@ -207,7 +255,7 @@ const LEARN = (() => {
   function pickRetest(key) {
     const s = states()[key];
     if (!s) return null;
-    const done = new Set(load().filter((e) => e.kind === "answer").map((e) => e.qid));
+    const done = memo("answered", "", () => new Set(load().filter((e) => e.kind === "answer").map((e) => e.qid)));
     const c = concept(s.objective);
     const vs = (c && c.variants) || [];
     const fresh = vs.filter((v) => !done.has(v.id));
@@ -231,19 +279,91 @@ const LEARN = (() => {
 
   /* ---------- 채점 훅 ---------- */
   // track: 그 문항이 나온 칸(weak 🎯 약점 · base ⚖️ 기본, 2026-11-29 두 칸 학습) — 다시 풀기 등 칸이 없으면 남기지 않는다
-  function onAnswer(q, chosenIdx, ok, track) {
+  // sig: 풀이 시간 · 확신도(app.js answerSignalFields — {ms, msCapped, conf} 중 잰 것만, 2026-12-11)
+  function signalOf(sig) {
+    const o = {};
+    if (sig && typeof sig.ms === "number" && sig.ms >= 0) { o.ms = Math.round(sig.ms); if (sig.msCapped) o.msCapped = true; }
+    if (sig && Number.isInteger(sig.conf) && sig.conf >= 1 && sig.conf <= 3) o.conf = sig.conf;
+    return o;
+  }
+  function onAnswer(q, chosenIdx, ok, track, sig) {
     const ci = q.answer - 1;
     add(Object.assign({ kind: "answer", qid: q.id, qver: q.qversion || 1, exam: q.exam || q.src || (typeof exam === "function" ? exam() : ""),
       objective: q.objective || null, chosen: letterOf(chosenIdx), correct: letterOf(ci), ok,
-      chosenText: q.options[chosenIdx] || "", answerText: q.options[ci] || "", mode: "deck" }, track ? { track } : {}));
+      chosenText: q.options[chosenIdx] || "", answerText: q.options[ci] || "", mode: "deck" }, track ? { track } : {}, signalOf(sig)));
     add({ kind: "view", what: "explanation", qid: q.id, objective: q.objective || null });
   }
 
   // 퀴즈 덱에서 푼 변형 문제(app.js 변형 덱) — 개념 복습 화면의 변형 풀기(renderVariant)와 같은 기록을 남긴다
-  function onVariantAnswer(q, chosenIdx, ok) {
+  function onVariantAnswer(q, chosenIdx, ok, sig) {
     const ci = q.answer - 1;
-    add({ kind: "answer", mode: "variant", qid: q.id, objective: q.objective, chosen: letterOf(chosenIdx), correct: letterOf(ci), ok,
-      chosenText: q.options[chosenIdx] || "", answerText: q.options[ci] || "", phase: phaseFor(q.objective) });
+    add(Object.assign({ kind: "answer", mode: "variant", qid: q.id, objective: q.objective, chosen: letterOf(chosenIdx), correct: letterOf(ci), ok,
+      chosenText: q.options[chosenIdx] || "", answerText: q.options[ci] || "", phase: phaseFor(q.objective) }, signalOf(sig)));
+  }
+  // 이 문항의 마지막 채점 기록(확신한 오답 문구 · 신고 상자의 「내 답」)
+  function lastAnswer(qid) {
+    let last = null;
+    load().forEach((e) => { if (e && e.kind === "answer" && e.qid === qid && (!last || String(e.t) >= String(last.t))) last = e; });
+    return last;
+  }
+
+  /* ---------- 문항 오류 신고(2026-12-11) ---------- */
+  // 그 문항의 마지막 신고 기록(취소는 on:false 사건 — 고치거나 지우지 않는다)
+  function suspectOf(qid) {
+    let last = null;
+    load().forEach((e) => {
+      if (e && e.kind === "flag" && e.flag === SUSPECT && e.qid === qid
+        && (!last || String(e.t) > String(last.t) || (e.t === last.t && String(e.eid) > String(last.eid)))) last = e;
+    });
+    return last && last.on ? last : null;
+  }
+  function reportHtml(q) {
+    if (!q || !q.id) return "";
+    const cur = suspectOf(q.id);
+    const whyT = (k) => (REPORT_WHY.find((x) => x[0] === k) || [k, k])[1];
+    if (cur) {
+      return `<div class="qreport done" data-qreport="1"><span class="qreport-st">신고함 · ${escapeHtml(whyT(cur.why))}`
+        + (cur.note ? ` — ${escapeHtml(cur.note)}` : "") + ` · ${escapeHtml(cur.day || "")}</span>`
+        + ` <button type="button" class="small" data-qr-cancel="1">신고 취소</button></div>`;
+    }
+    return `<details class="qreport" data-qreport="1"><summary>이 문항이 이상하다(신고)</summary>`
+      + `<div class="learn-sub">무엇이 이상한가요 — 하나를 고르세요. 신고는 복습 목록 · 학습 상태에 영향을 주지 않습니다.</div>`
+      + `<div class="qreport-why">` + REPORT_WHY.map(([k, t]) => `<button type="button" class="chip" data-qr-why="${k}" aria-pressed="false">${escapeHtml(t)}</button>`).join("") + `</div>`
+      + `<input type="text" class="qreport-note" maxlength="200" placeholder="한 줄 메모(선택, 200자 · 저장소에 남으니 개인정보는 쓰지 않기)" aria-label="신고 메모" />`
+      + `<div class="row"><button type="button" class="small" data-qr-send="1" disabled>신고하기</button></div></details>`;
+  }
+  function report(q, why, note, on) {
+    // 판: 문항은 번들의 qversion(frontmatter version), 변형은 그 정리본의 version — question_reports.py 가 판이 올라가면 닫는다
+    const qver = q.isVariant ? Number((concept(q.objective) || {}).version) || 1 : q.qversion || 1;
+    const e = { kind: "flag", flag: SUSPECT, on: !!on, qid: q.id, qver, exam: q.exam || q.src || "" };
+    if (on) { e.why = why; const n = String(note || "").trim().slice(0, 200); if (n) e.note = n; }
+    return add(e);
+  }
+  function bindReport(root, q) {
+    const box = root && root.querySelector("[data-qreport]");
+    if (!box) return;
+    const redraw = () => {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = reportHtml(q);
+      const nb = tmp.firstElementChild;
+      if (nb) { box.replaceWith(nb); bindReport(root, q); }
+    };
+    const cancel = box.querySelector("button[data-qr-cancel]");
+    if (cancel) { cancel.onclick = () => { report(q, "", "", false); redraw(); }; return; }
+    let why = "";
+    const send = box.querySelector("button[data-qr-send]");
+    box.querySelectorAll("button[data-qr-why]").forEach((b) => {
+      b.onclick = () => {
+        why = b.getAttribute("data-qr-why");
+        box.querySelectorAll("button[data-qr-why]").forEach((x) => setPressed(x, x === b));
+        send.disabled = false;
+      };
+    });
+    send.onclick = () => {
+      if (!why) return;
+      report(q, why, (box.querySelector(".qreport-note") || {}).value, true);
+      redraw();
+    };
   }
 
   /* ---------- 오답 화면 첫 부분 ---------- */
@@ -259,6 +379,8 @@ const LEARN = (() => {
       + `<div class="learn-h">오답 확인</div>`
       + `<div class="learn-ab"><div class="mine"><span class="k">내 답</span>${label(chosenIdx, q)} ${escapeHtml(q.options[chosenIdx])}</div>`
       + `<div class="ans"><span class="k">정답</span>${label(ci, q)} ${escapeHtml(q.options[ci])}</div></div>`;
+    const la = lastAnswer(q.id);
+    if (la && !la.ok && la.conf === 3) h += `<div class="learn-row conf-wrong"><span class="k">확신한 오답</span>확신하고 고른 답이 틀렸습니다 — 잘못 알고 있던 내용일 수 있습니다. 복습 순서를 앞당깁니다.</div>`;
     if (diff) h += `<div class="learn-row"><span class="k">결정적 차이</span>${escapeHtml(diff)}</div>`;
     if (goal) h += `<div class="learn-row"><span class="k">학습 목표</span>${escapeHtml(goal)}</div>`;
     const sc = schedule()[keyOf(q)];
@@ -809,6 +931,8 @@ const LEARN = (() => {
   }
   function renderVariant(body, c, v) {
     const phase = phaseFor(c.id);
+    const clock = typeof ANSWER_CLOCK === "object" ? ANSWER_CLOCK : null;   // app.js 풀이 시계(없으면 시간 없이 기록)
+    const t0 = clock ? clock.now() : null;
     body.innerHTML = `<div class="var-ctx muted small">${escapeHtml(v.context || "")}</div><p class="vignette">${escapeHtml(v.stem)}</p>`
       + `<div class="var-opts">${v.options.map((o, i) => `<button type="button" class="opt" data-vopt="${i}"><span class="num">${ALPHA[i]}</span>${escapeHtml(o)}</button>`).join("")}</div>`
       + `<div class="var-res" hidden></div>`;
@@ -821,8 +945,8 @@ const LEARN = (() => {
           if (k === v.answer - 1) x.classList.add("correct");
           if (k === i && !ok) x.classList.add("wrong");
         });
-        add({ kind: "answer", mode: "variant", qid: v.id, objective: c.id, chosen: letterOf(i), correct: letterOf(v.answer - 1), ok,
-          chosenText: v.options[i], answerText: v.options[v.answer - 1], phase });
+        add(Object.assign({ kind: "answer", mode: "variant", qid: v.id, objective: c.id, chosen: letterOf(i), correct: letterOf(v.answer - 1), ok,
+          chosenText: v.options[i], answerText: v.options[v.answer - 1], phase }, clock ? signalOf(clock.fields(t0)) : {}));
         const res = body.querySelector(".var-res");
         res.innerHTML = `<div class="verdict ${ok ? "ok" : "bad"}">${ok ? "맞았습니다" : "다릅니다"} · 정답 ${ALPHA[v.answer - 1]}</div>`
           + `<div class="expl-item">${escapeHtml(v.explanation)}</div>`
@@ -876,6 +1000,14 @@ const LEARN = (() => {
       const note = container.querySelector(".rt-steps-note");
       if (note) note.textContent = `저장했습니다 — ${s.join("일 · ")}일`;
     };
+    container.querySelectorAll("button[data-steps-preset]").forEach((b) => {
+      b.onclick = () => {
+        const s = setReviewSteps(b.getAttribute("data-steps-preset"));
+        renderReviewList(container, filter);
+        const note = container.querySelector(".rt-steps-note");
+        if (note) note.textContent = `저장했습니다 — ${s.join("일 · ")}일`;
+      };
+    });
     container.querySelectorAll("button[data-rv-open]").forEach((b) => {
       b.onclick = () => {
         const box = b.parentNode.querySelector(".learn-concept");
@@ -887,6 +1019,8 @@ const LEARN = (() => {
     container.querySelectorAll("button[data-rv-q]").forEach((b) => { b.onclick = () => openSingleQuestion(b.getAttribute("data-rv-q")); });
   }
 
+  // 복습 간격 묶음 — [값, 이름]. 기본값(DEFAULT_STEPS)은 그대로 1 · 7.
+  const STEP_PRESETS = [["1,7", "기본 1 · 7"], ["1,7,21,60,120", "국시까지 1 · 7 · 21 · 60 · 120"]];
   function dueHtml() {
     const sc = schedule();
     const today = kstDay();
@@ -910,6 +1044,14 @@ const LEARN = (() => {
       h += `<details class="learn-others"><summary>앞으로 예정 ${later.length}</summary>`
         + later.map((k) => `<div class="muted small">${escapeHtml(sc[k].due)} · ${escapeHtml(title(k))}</div>`).join("") + `</details>`;
     }
+    // 간격 묶음(2026-12-11) — 기본(사용자 2026-09-23 채택)과 국시까지 가는 긴 간격. 값은 parseSteps 한도(1~365일 · 6단계) 안.
+    const cur = steps.join(",");
+    const preset = STEP_PRESETS.find((p) => p[0] === cur);
+    h += `<div class="rt-presets muted small" role="group" aria-label="복습 간격 묶음">간격 묶음 `
+      + STEP_PRESETS.map((p) => `<button type="button" class="small chip" data-steps-preset="${p[0]}" aria-pressed="${p[0] === cur}">${escapeHtml(p[1])}</button>`).join(" ")
+      + ` <span>${preset ? `지금: ${escapeHtml(preset[1])}` : `지금: 직접 정한 간격(${escapeHtml(steps.join(" · "))})`}</span><br>`
+      + `국시까지 — 맞힐 때마다 21일 · 60일 · 120일 뒤에 한 번 더 나옵니다(틀린 날부터 7개월쯤). 간격을 바꾸면 지난 기록에도 새 간격이 적용되어 `
+      + `이미 끝난 목표가 다시 예정에 오를 수 있습니다(오늘의 학습은 복습을 덱의 40 % 까지만 냅니다).</div>`;
     h += `<div class="rt-steps muted small"><label for="rvSteps">다시 풀 간격(일, 쉼표로)</label> `
       + `<input id="rvSteps" value="${escapeHtml(steps.join(","))}" size="10" inputmode="numeric" /> `
       + `<button type="button" class="small" data-steps-save="1">저장</button> <span class="rt-steps-note"></span><br>`
@@ -928,7 +1070,7 @@ const LEARN = (() => {
     r.onload = () => {
       try {
         const data = JSON.parse(String(r.result || "{}"));
-        done(mergeEvents(Array.isArray(data) ? data : data.events));
+        done(mergeEvents(Array.isArray(data) ? data : data.events, "import"));
       } catch (e) { done(-1); }
     };
     r.readAsText(file);
@@ -941,42 +1083,91 @@ const LEARN = (() => {
   // 핸드폰 앱은 하루 종일 백그라운드에 살아 있어서 그날 기록이 통째로 저장소에 안 올라갔다.
   // 이제 「함수가 없는 호스트」(404·405·501·JSON 아님)만 포기하고, 나머지 실패는 간격을 늘려 다시 시도하며
   // 앱으로 돌아올 때·온라인이 될 때·「지금 동기화」를 누를 때도 보낸다. 서버는 eid 합집합이라 여러 번 보내도 안전하다.
+  // 2026-12-11 — **묶어서 · 바뀐 것만**: 예전에는 사건 2.5초 뒤마다 기록 전체를 보내고 서버가 전체를 커밋 · 전체를 돌려줬다
+  // (30일 main 커밋 740개 중 학습 기록 177개 · 본문 4 MB 상한이면 1만 2천 건쯤에서 영구 413). 이제
+  //   보내는 것 = 아직 서버에 없는 사건(learn-store 의 「안 보냄」 표시)만, 오래된 것부터 조각 4개 · 약 0.9 MB 까지씩
+  //   보내는 때 = 덱 끝 · 나가기(app.js → syncSoon) · 화면이 가려질 때(keepalive — 본문 64 KB 상한 안) · 앱을 켤 때 ·
+  //               마지막 사건 뒤 IDLE_SYNC 조용할 때 · 「지금 동기화」 — 답 하나마다 보내지 않는다
+  //   받는 것 = 서버 조각(state/learning_sync/events-<기간>.json) 가운데 이 기기가 마지막에 합친 sha(seen)와 다른 것만,
+  //             많으면 more 로 나눠서(새 기기). 옛 서버(배포 전)가 { events: 전체 } 로 답해도 그대로 합친다.
+  const IDLE_SYNC = 75 * 1000;
+  const KEEPALIVE_MAX = 60000;          // keepalive 요청 본문 상한(브라우저 64 KiB)보다 조금 작게
   let syncTimer = null;
-  const LSYNC = { url: API_BASE + "api/learning", available: null, busy: false, fails: 0, lastOk: "", lastError: "", needsKey: false };
+  const LSYNC = { url: API_BASE + "api/learning", available: null, busy: false, again: false, fails: 0, lastOk: "", lastError: "", needsKey: false };
   function scheduleLearnSync(delay) {
-    if (LSYNC.available === false) return;
+    if (LSYNC.available === false || typeof setTimeout !== "function") return;
     clearTimeout(syncTimer);
-    syncTimer = setTimeout(() => syncLearning(true), delay == null ? 2500 : delay);
+    syncTimer = setTimeout(() => syncLearning(true), delay == null ? IDLE_SYNC : delay);
   }
-  async function syncLearning(quiet) {
-    if (LSYNC.busy || LSYNC.available === false || typeof fetch !== "function") return LSYNC;
+  // 덱을 끝냈을 때 · 나가기 — 곧 보낸다
+  function syncSoon() { scheduleLearnSync(300); }
+  // 보낸 묶음 가운데 서버가 받았다고 한 조각(stored)의 사건 — 「안 보냄」 표시를 지울 것
+  function sentOf(batch, data) {
+    if (!data || data.v !== 2) return batch.events.map((e) => e.eid);        // 옛 서버: 받은 것을 전부 합쳐 커밋했다
+    const stored = new Set(Array.isArray(data.stored) ? data.stored : []);
+    const per = STORE.periodOf || (() => "");
+    return batch.events.filter((e) => stored.has(per(e))).map((e) => e.eid);
+  }
+  async function syncLearning(quiet, opts) {
+    const o = opts || {};
+    if (LSYNC.available === false || typeof fetch !== "function") return LSYNC;
+    if (LSYNC.busy) { LSYNC.again = true; return LSYNC; }
     LSYNC.busy = true;
     try {
+      await Promise.race([STORE.ready, new Promise((r) => (typeof setTimeout === "function" ? setTimeout(r, 4000) : r()))]);
       const headers = Object.assign({ "content-type": "application/json" }, typeof syncHeaders === "function" ? syncHeaders() : {});
-      const r = await fetch(LSYNC.url, { method: "POST", headers, body: JSON.stringify({ device: device(), events: load() }) });
-      if (r.status === 404 || r.status === 405 || r.status === 501) { LSYNC.available = false; return LSYNC; }  // 함수 없는 호스트
-      // 키 없음·틀림은 다시 보내도 같다 — 재시도하지 않고 표시만 한다. 키가 바뀌면 app.js 가 syncLearning 을 다시 부른다(2026-09-23).
-      if (r.status === 401) { LSYNC.needsKey = true; LSYNC.lastError = "동기화 키 필요"; return LSYNC; }
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      if (!/json/.test(r.headers.get("content-type") || "")) { LSYNC.available = false; return LSYNC; }
-      LSYNC.available = true; LSYNC.fails = 0; LSYNC.lastError = ""; LSYNC.needsKey = false;
-      LSYNC.lastOk = new Date().toTimeString().slice(0, 5);
-      const data = await r.json();
-      if (data && Array.isArray(data.events)) mergeEvents(data.events);
+      for (let round = 0; round < 40; round++) {
+        const pend = await STORE.pending();
+        const batch = STORE.pickBatch(pend, o.keepalive ? { maxEvents: 150, maxBytes: KEEPALIVE_MAX - 8000, maxPeriods: 2 } : {});
+        const body = JSON.stringify({ v: 2, device: device(), events: batch.events, seen: STORE.seen() });
+        const init = { method: "POST", headers, body };
+        if (o.keepalive && body.length < KEEPALIVE_MAX) init.keepalive = true;
+        const r = await fetch(LSYNC.url, init);
+        if (r.status === 404 || r.status === 405 || r.status === 501) { LSYNC.available = false; return LSYNC; }  // 함수 없는 호스트
+        // 키 없음·틀림은 다시 보내도 같다 — 재시도하지 않고 표시만 한다. 키가 바뀌면 app.js 가 syncLearning 을 다시 부른다(2026-09-23).
+        if (r.status === 401) { LSYNC.needsKey = true; LSYNC.lastError = "동기화 키 필요"; return LSYNC; }
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        if (!/json/.test(r.headers.get("content-type") || "")) { LSYNC.available = false; return LSYNC; }
+        LSYNC.available = true; LSYNC.fails = 0; LSYNC.lastError = ""; LSYNC.needsKey = false;
+        LSYNC.lastOk = new Date().toTimeString().slice(0, 5);
+        const data = await r.json();
+        STORE.markSent(sentOf(batch, data));
+        if (data && data.v === 2) {
+          Object.keys(data.chunks || {}).forEach((k) => {
+            const c = data.chunks[k] || {};
+            const evs = c.data && Array.isArray(c.data.events) ? c.data.events : [];
+            STORE.merge(evs, { source: "server", seen: typeof c.sha === "string" ? { [k]: c.sha } : null });
+          });
+        } else if (data && Array.isArray(data.events)) mergeEvents(data.events, "server");
+        if (o.keepalive) break;                                  // 화면이 가려지는 중 — 한 번만
+        if (!(data && data.more) && !batch.more) break;
+      }
     } catch (e) {
       LSYNC.fails += 1;
       LSYNC.lastError = String((e && e.message) || e);
       scheduleLearnSync(Math.min(10 * 60 * 1000, 20000 * Math.pow(2, LSYNC.fails - 1)));   // 20초·40초·80초 … 최대 10분
-    } finally { LSYNC.busy = false; }
+    } finally {
+      LSYNC.busy = false;
+      if (LSYNC.again) { LSYNC.again = false; scheduleLearnSync(1000); }
+    }
     return LSYNC;
   }
-  function learnSyncState() { return { available: LSYNC.available, fails: LSYNC.fails, lastOk: LSYNC.lastOk, lastError: LSYNC.lastError, needsKey: LSYNC.needsKey, count: load().length }; }
-  if (typeof document !== "undefined") {
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) scheduleLearnSync(500); });
+  function learnSyncState() {
+    const st = STORE.status();
+    return { available: LSYNC.available, fails: LSYNC.fails, lastOk: LSYNC.lastOk, lastError: LSYNC.lastError, needsKey: LSYNC.needsKey,
+      count: load().length, unsent: st.unsent, saveError: st.error, storeMode: st.mode };
+  }
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) scheduleLearnSync(500);                                // 돌아오면 다른 기기 것을 받는다
+      else if (STORE.status().unsent) syncLearning(true, { keepalive: true });      // 가려지면 안 보낸 것만 바로(작은 본문)
+    });
     window.addEventListener("online", () => scheduleLearnSync(500));
   }
 
-  return { onAnswer, onVariantAnswer, wrongPanelHtml, flagRowHtml, bind, renderConcept, renderReviewList, exportJson, importJson,
+  return { syncSoon, ready: STORE.ready, store: STORE, invalidate,        // 저장 · 동기화(2026-12-11) — ready = 기기 저장소가 열림(app.js 부팅이 기다린다)
+    onAnswer, onVariantAnswer, wrongPanelHtml, flagRowHtml, bind, renderConcept, renderReviewList, exportJson, importJson,
     syncLearning, learnSyncState, states, schedule, dueKeys, pickRetest, reviewSteps, load, concept, STATUS, flagsOf, setFlag,
+    reportHtml, bindReport, suspectOf, REPORT_WHY,
     readCount, markRead, wrongCases, quizOptions };
 })();

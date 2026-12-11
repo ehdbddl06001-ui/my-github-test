@@ -4,8 +4,8 @@ type: concept
 topic: Emergency Medicine
 see_also: [Pharmacology, Psychiatry, Cardiology]
 date: 2026-11-30
-updated: 2026-12-01
-version: 2
+updated: 2026-12-11
+version: 3
 roots: [cn.pharm.sodium-channel-blockade.qrs-widening]
 outline: h459            # 기본틀 슬롯 — 해리슨 21판 459장 Poisoning and Drug Overdose(22판 470장)
 confidence: medium
@@ -23,7 +23,7 @@ summary:
   - "쓰지 않는 약: Ia · Ic · III 군 항부정맥제(아미오다론 등), 플루마제닐, 전도 장애가 있을 때의 피소스티그민."
 pitfalls:
   - contrast: "탄산수소나트륨 vs 플루마제닐 — 「성분 모를 약물 과량 + 의식 저하면 해독제부터」"
-    point: "플루마제닐은 벤조디아제핀만 되돌리는 길항제다. 이 환자의 위험은 의식 저하가 아니라 나트륨통로 차단(넓은 QRS · 저혈압)이고, 경련을 일으키는 약(삼환계)을 함께 먹었을 수 있으면 벤조디아제핀의 항경련 효과를 걷어 내 경련을 부를 수 있다 [[?harrison-22-ch467]]. 심전도가 넓은 QRS 를 보이면 해독제 선택은 탄산수소나트륨이다 [[harrison-22: 470장 p.3708]]."
+    point: "플루마제닐은 벤조디아제핀만 되돌리는 길항제다. 이 환자의 위험은 의식 저하가 아니라 나트륨통로 차단(넓은 QRS · 저혈압)이고, 플루마제닐은 경련을 부를 수 있다 [[harrison-22-ch467: 467장 p.3691]] — 경련을 일으키는 약(삼환계)을 함께 먹었으면 더 위험하다†. 심전도가 넓은 QRS 를 보이면 해독제 선택은 탄산수소나트륨이다 [[harrison-22: 470장 p.3708]]."
     exception: "벤조디아제핀만 먹은 것이 확실하고(심전도 정상) 호흡 억제가 주 문제이며 경련 병력 · 벤조디아제핀 장기 복용이 없으면 고려할 수 있다."
     covers: ["imaging-2026-0835:C"]
   - contrast: "탄산수소나트륨 vs 아미오다론 — 「넓은 QRS 빈맥 = 심실빈맥 치료」"
@@ -88,13 +88,13 @@ sources:
     verified: text
   - id: harrison-22-ch467
     org: "McGraw Hill"
-    title: "Harrison's Principles of Internal Medicine, 22nd ed. — Chapter 467 (sedative-hypnotic poisoning)"
+    title: "Harrison's Principles of Internal Medicine, 22nd ed. — Chapter 467: Opioid-Related Disorders"
     kind: textbook
     year: 2025
-    citation: "Harrison 22e 467장 — 플루마제닐 금기 서술(쪽 미대조)"
-    checked_at: 2026-11-30
-    checked: "서지만 — 470장 표가 진정수면제 · 오피오이드를 467장으로 넘긴다. 플루마제닐의 경련 위험 서술은 이 실행에서 읽지 못했다"
-    verified: citation
+    citation: "Loscalzo J, Fauci AS, Kasper DL, et al (eds). Harrison's Principles of Internal Medicine, 22e. 467장 p.3688–3691"
+    checked_at: 2026-12-11
+    checked: "본문 대조(드라이브 PDF, 2026-12-11) — 467장은 오피오이드 관련 질환이다. p.3691 날록손 효과가 적으면 벤조디아제핀 동반을 생각하고, 플루마제닐 0.2 mg/분은 빠르게 되돌리지만 경련 · 두개내압 상승을 부를 수 있다. 삼환계 동반 시의 위험은 이 쪽에 따로 적혀 있지 않다"
+    verified: text
 variants:
   - id: v1
     of: imaging-2026-0835

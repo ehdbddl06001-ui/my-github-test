@@ -4,8 +4,8 @@ type: concept
 topic: Rheumatology
 see_also: [Ophthalmology, Dermatology, Gastroenterology]
 date: 2026-10-14
-updated: 2026-10-28
-version: 2
+updated: 2026-12-11
+version: 3
 outline: h364            # 해리슨 21판 364장 Behçet Syndrome
 confidence: medium
 review_status: unreviewed
@@ -115,9 +115,10 @@ sources:
     year: 2014
     citation: "Davatchi F, et al. J Eur Acad Dermatol Venereol 2014;28(3):338-347"
     doi: "10.1111/jdv.12107"
-    checked_at: 2026-10-14
-    checked: "서지만 — 연결 문항 kmle-2026-1344 의 부록이 인용한다. 루틴 컨테이너가 PubMed·doi 를 막아 원문·PMID 를 확인하지 못했다. DOI·권호는 기억으로 적었다 — 학습서 워크플로가 DOI 로 PMID 를 찾아 확인한다"
-    verified: citation
+    pmid: "23441863"
+    checked_at: 2026-12-11
+    checked: "초록 대조(PubMed 23441863, 2026-12-11) — 눈 병변 · 구강궤양 · 생식기궤양 각 2점, 피부 · 중추신경 · 혈관 각 1점, 바늘 반응 시행 시 1점, 4점 이상이면 분류; 검증 세트 민감도 94.8 %(ISG 85.0 %), 특이도 90.5 %(ISG 96.0 %)"
+    verified: abstract
 variants:
   - id: v1
     of: kmle-2026-1601
@@ -166,4 +167,4 @@ figures_none: 임상 소견의 조합으로 진단 — 대표 사진(구강·생
 - 아프레밀라스트는 미국·일본에서 베체트병 구강궤양에 승인되었다 [[harrison-21: 364장 p.2818]].
 
 ## 시험 쟁점 — 충돌·맥락·새 근거
-- **Z1 충돌 · ISG(1990) 기준 vs ICBD(2014) 점수 기준** — 시험 기준: 재발 구강궤양 필수 + 넷 중 둘(ISG) [[harrison-21: 364장 p.2817]] / 다른 기준: ICBD 는 항목별 점수를 더하는 방식이라 구강궤양이 필수가 아니라고 알려져 있으나 원문을 대조하지 못했다 [[?icbd-2014]] / 왜 다른가: ICBD 는 민감도를 높이려 개정한 기준이다(원문 미대조) / 시험에서는: KMLE · USMLE 모두 재발 구강궤양에 생식기궤양·눈·피부·바늘 반응이 더해진 증례로 낸다 — 두 기준이 같은 답을 준다.
+- **Z1 충돌 · ISG(1990) 기준 vs ICBD(2014) 점수 기준** — 시험 기준: 재발 구강궤양 필수 + 넷 중 둘(ISG) [[harrison-21: 364장 p.2817]] / 다른 기준: ICBD 는 눈 · 구강궤양 · 생식기궤양 각 2점, 피부 · 중추신경 · 혈관 · 바늘 반응 각 1점을 더해 4점 이상이면 분류해 구강궤양이 필수가 아니다 [[icbd-2014: 초록]] / 왜 다른가: ISG 기준의 낮은 민감도를 높이려 개정했다(검증 민감도 94.8 % 대 85.0 %, 특이도 90.5 % 대 96.0 %) [[icbd-2014: 초록]] / 시험에서는: KMLE · USMLE 모두 재발 구강궤양에 생식기궤양·눈·피부·바늘 반응이 더해진 증례로 낸다 — 두 기준이 같은 답을 준다.

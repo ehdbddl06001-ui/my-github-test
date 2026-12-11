@@ -32,6 +32,8 @@
 
   function loadEvents() {
     if (typeof LEARN === "object" && typeof LEARN.load === "function") return LEARN.load();
+    // learn.js 가 없는 쪽(search.html) — 같은 저장소(learn-store.js · IndexedDB)의 캐시. 옛 localStorage 는 이전 전 기기만
+    if (window.MEDKOS_LEARN_STORE && typeof window.MEDKOS_LEARN_STORE.events === "function") return window.MEDKOS_LEARN_STORE.events();
     try {
       const a = JSON.parse(localStorage.getItem("medkos_learning_events") || "[]");
       return Array.isArray(a) ? a : [];
@@ -174,6 +176,12 @@
     const totalFirst = mergedFirst.length;
     const okFirst = mergedFirst.filter((e) => e.ok).length;
 
+    // 풀이 신호(2026-12-11): 보정 · 속도는 이 기기 기록(확신도 · 시간은 서버 첫 풀이 목록에 없다), 소화율은 서버 ∪ 기기
+    const qlist = Array.isArray(opts.questions) ? opts.questions : questionsFallback();
+    const calib = calibrationStats(local);
+    const pace = paceStats(local);
+    const digest = qlist ? digestStats(qlist, server.concat(local), today, 28) : null;
+
     return {
       today,
       weights: liveW,
@@ -185,7 +193,169 @@
       days14,
       review,
       wrong,
+      calib,
+      pace,
+      digest,
     };
+  }
+
+  /* <answer-signals-stats> 풀이 신호 집계(2026-12-11) — 보정(확신도) · 속도 · 소화율. 이 덩이는 DOM 을 쓰지 않는다 —
+     test_answer_signals 가 떼어 node 로 돌린다. 판정 규칙은 item_stats.py 의 [conf] · [pace] 와 같다:
+     칸(확신도 하나 · 종목 하나)마다 SIG_MIN 문항 미만이면 수치 대신 「판정 보류」(학습자 1명 — 작은 묶음은 통계가 아니다).
+     - 보정: 확신도를 고른 답 사건 전부(다시 풀기 · 변형 포함 — 그때마다의 판단이라서).
+     - 속도: 종목(kmle · usmle · imaging)마다 ms 가 있는 답. 상한(msCapped)은 중앙값에서 빼고 따로 센다.
+       빠른 오답 = 그 종목 내 중앙값의 절반 이하, 느린 오답 = 두 배 이상.
+     - 소화율: 문항 목록(id · subj · created) × 첫 풀이(변형 제외). 최근 days 일의 하루 평균과 같은 기간 새로 쌓인 문항. */
+  const SIG_MIN = 20;
+  const SIG_EXAMS = [["kmle", "KMLE"], ["usmle", "USMLE"], ["imaging", "영상"]];
+  function sigDay(e) { return (e && e.day) || (e && e.t ? new Date(Date.parse(e.t) + 9 * 3600 * 1000).toISOString().slice(0, 10) : ""); }
+  function sigAddDays(day, n) {
+    const d = new Date(String(day) + "T00:00:00Z");
+    if (isNaN(d.getTime())) return "";
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  }
+  function sigConf(e) { return Number.isInteger(e.conf) && e.conf >= 1 && e.conf <= 3 ? e.conf : 0; }
+  // 답 사건만 · 같은 답(문항 + 시각 — 서버 첫 풀이 목록에는 eid 가 없다)은 한 번 · 시간순
+  function sigAnswers(events) {
+    const seen = new Set();
+    return (events || []).filter((e) => {
+      if (!e || e.kind !== "answer" || !e.qid) return false;
+      const k = e.t ? `${e.qid}|${e.t}` : (e.eid ? `eid|${e.eid}` : "");
+      if (k) { if (seen.has(k)) return false; seen.add(k); }
+      return true;
+    }).sort((a, b) => String(a.t || "").localeCompare(String(b.t || "")) || String(a.eid || "").localeCompare(String(b.eid || "")));
+  }
+  function sigMedian(xs) {
+    if (!xs.length) return null;
+    const s = xs.slice().sort((a, b) => a - b), m = s.length >> 1;
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  }
+  const sigRate = (ok, n) => (n ? Math.round((ok * 1000) / n) / 1000 : null);
+  const sigSec = (ms) => (ms == null ? null : Math.round(ms / 100) / 10);
+  function calibrationStats(events) {
+    const rows = [3, 2, 1].map((c) => ({ conf: c, n: 0, ok: 0 }));
+    let none = 0;
+    sigAnswers(events).forEach((e) => {
+      const c = sigConf(e);
+      if (!c) { none++; return; }
+      const r = rows[3 - c];
+      r.n++; if (e.ok) r.ok++;
+    });
+    rows.forEach((r) => { r.enough = r.n >= SIG_MIN; r.acc = r.enough ? sigRate(r.ok, r.n) : null; });
+    return { rows, none, min: SIG_MIN };
+  }
+  function paceStats(events) {
+    const by = {};
+    SIG_EXAMS.forEach(([ex]) => { by[ex] = { all: [], ok: [], bad: [], capped: 0 }; });
+    sigAnswers(events).forEach((e) => {
+      const b = by[e.exam];
+      if (!b || typeof e.ms !== "number" || !(e.ms >= 0)) return;
+      if (e.msCapped) { b.capped++; return; }
+      b.all.push(e.ms); (e.ok ? b.ok : b.bad).push(e.ms);
+    });
+    return SIG_EXAMS.map(([ex, label]) => {
+      const b = by[ex], n = b.all.length, enough = n >= SIG_MIN, med = sigMedian(b.all);
+      return {
+        exam: ex, label, n, capped: b.capped, wrong: b.bad.length, enough,
+        medianSec: enough ? sigSec(med) : null,
+        okSec: enough ? sigSec(sigMedian(b.ok)) : null,
+        wrongSec: enough ? sigSec(sigMedian(b.bad)) : null,
+        fastWrong: enough ? b.bad.filter((x) => x <= med / 2).length : null,
+        slowWrong: enough ? b.bad.filter((x) => x >= med * 2).length : null,
+      };
+    });
+  }
+  // questions: [{id, subj(영어 과목 열쇠), created}] · events: 답 사건(서버 첫 풀이 ∪ 기기 기록) · today: KST 날짜
+  function digestStats(questions, events, today, days) {
+    const D = days || 28;
+    const from = sigAddDays(today, -(D - 1));
+    const qs = {};
+    (questions || []).forEach((q) => { if (q && q.id && !qs[q.id]) qs[q.id] = q; });
+    const subj = {};
+    const row = (s) => subj[s] || (subj[s] = { subj: s, total: 0, solved: 0, ok: 0 });
+    Object.values(qs).forEach((q) => { row(q.subj || "Other").total++; });
+    const first = {};
+    let recentAll = 0;
+    sigAnswers(events).forEach((e) => {
+      if (e.mode === "variant" || !qs[e.qid]) return;
+      const d = sigDay(e);
+      if (d >= from && d <= today) recentAll++;
+      if (!first[e.qid]) first[e.qid] = e;
+    });
+    let recentFirst = 0;
+    Object.values(first).forEach((e) => {
+      const r = row(qs[e.qid].subj || "Other");
+      r.solved++; if (e.ok) r.ok++;
+      const d = sigDay(e);
+      if (d >= from && d <= today) recentFirst++;
+    });
+    const rows = Object.values(subj).map((r) => Object.assign(r, {
+      unsolved: r.total - r.solved, enough: r.solved >= SIG_MIN, acc: r.solved >= SIG_MIN ? sigRate(r.ok, r.solved) : null,
+    })).sort((a, b) => b.unsolved - a.unsolved || a.subj.localeCompare(b.subj));
+    const total = rows.reduce((a, r) => a + r.total, 0), solved = rows.reduce((a, r) => a + r.solved, 0);
+    const newQ = Object.values(qs).filter((q) => q.created && q.created >= from && q.created <= today).length;
+    const allPerDay = Math.round((recentAll / D) * 10) / 10;
+    const unsolved = total - solved;
+    const eta = digestEta(unsolved, recentFirst, newQ, D);
+    return { days: D, from, today, rows, total, solved, unsolved, recentFirst, recentAll, perDay: eta.perDay, allPerDay, newQ,
+      newPerDay: eta.newPerDay, weeks: eta.weeks, more: eta.more, min: SIG_MIN };
+  }
+  // 남은 기간 식(소화율 카드 · 주간 리포트 weekly.js 가 같이 쓴다) — 안 푼 수 · D일 동안 처음 푼 수 · 같은 D일에 새로 쌓인 수.
+  // weeks = 지금 속도로 안 푼 문항을 다 푸는 데 걸리는 주(처음 푼 것이 0 이면 null) · more = 그동안 새로 더 쌓일 수 ·
+  // stuck = 새로 쌓이는 속도가 처음 푸는 속도 이상(안 푼 문항이 줄지 않는다)
+  function digestEta(unsolved, recentFirst, newQ, D) {
+    const perDay = Math.round((recentFirst / D) * 10) / 10, newPerDay = Math.round((newQ / D) * 10) / 10;
+    const weeks = recentFirst > 0 ? Math.round((unsolved / (recentFirst / D) / 7) * 10) / 10 : null;
+    const more = weeks != null ? Math.round((newQ / D) * weeks * 7) : null;
+    return { perDay, newPerDay, weeks, more, stuck: newPerDay >= perDay };
+  }
+  /* </answer-signals-stats> */
+
+  // 소화율에 쓸 문항 목록 — 앱(index.html)은 opts.questions 로 넘긴다(subjCanon 규칙). 대시보드(search.html)는 검색 색인에서.
+  function questionsFallback() {
+    const idx = window.MEDKOS_INDEX;
+    if (!idx || !Array.isArray(idx.docs)) return null;
+    const ko2en = {};
+    Object.keys(TOPIC_KO).forEach((k) => { ko2en[TOPIC_KO[k]] = k; });
+    return idx.docs.filter((d) => d && d.id && (d.type === "kmle" || d.type === "usmle" || d.type === "imaging"))
+      .map((d) => ({ id: d.id, subj: (typeof subjCanonRaw === "function" ? subjCanonRaw(d.topic, "") : (ko2en[d.topic] || d.topic || "Other")), created: d.date || "" }));
+  }
+
+  function signalCardsHtml(st, subjName) {
+    const pctS = (x) => (x == null ? "" : `${Math.round(x * 100)}%`);
+    const hold = `<span class="muted">판정 보류</span>`;
+    const C = st.calib;
+    const calRows = C.rows.map((r) => `<tr><th>${["", "찍음", "반반", "확신"][r.conf]}</th><td>${r.n}</td>`
+      + `<td>${r.enough ? `${r.ok}/${r.n} · ${pctS(r.acc)}` : hold}</td></tr>`).join("");
+    const calHtml = `<table class="an-sig"><thead><tr><th>확신도</th><th>답</th><th>정답률</th></tr></thead><tbody>${calRows}</tbody></table>`
+      + `<p class="muted small">칸마다 ${C.min}문항 이상일 때만 정답률을 냅니다. 확신도를 고르지 않은 답 ${C.none}개는 세지 않습니다.</p>`;
+    const paceRows = st.pace.map((p) => `<tr><th>${esc(p.label)}</th><td>${p.n}</td>`
+      + (p.enough
+        ? `<td>${p.medianSec}초</td><td>${p.okSec == null ? "-" : p.okSec + "초"}</td><td>${p.wrongSec == null ? "-" : p.wrongSec + "초"}</td><td>${p.fastWrong} / ${p.slowWrong}</td>`
+        : `<td colspan="4">${hold}</td>`) + `</tr>`).join("");
+    const capped = st.pace.reduce((a, p) => a + p.capped, 0);
+    const paceHtml = `<table class="an-sig"><thead><tr><th>종목</th><th>답</th><th>중앙값</th><th>맞힘</th><th>틀림</th><th>빠른/느린 오답</th></tr></thead><tbody>${paceRows}</tbody></table>`
+      + `<p class="muted small">화면이 보이는 동안만 잰 시간입니다. 빠른 오답 = 그 종목 내 중앙값의 절반 이하, 느린 오답 = 두 배 이상. 종목마다 ${st.calib.min}문항 이상일 때만 냅니다.`
+      + (capped ? ` 10분을 넘겨 상한으로 기록된 답 ${capped}개는 중앙값에서 뺐습니다.` : "") + `</p>`;
+    const G = st.digest;
+    let digHtml;
+    if (!G) digHtml = `<p class="muted small">문항 목록을 불러오지 못해 소화율을 계산하지 않습니다.</p>`;
+    else {
+      const dRows = G.rows.map((r) => `<tr><th>${esc(subjName(r.subj))}</th><td>${r.solved}/${r.total}</td><td>${r.unsolved}</td>`
+        + `<td>${r.enough ? `${r.ok}/${r.solved} · ${pctS(r.acc)}` : (r.solved ? `${r.ok}/${r.solved}` : "-")}</td></tr>`).join("");
+      const eta = G.weeks == null
+        ? `최근 ${G.days}일에 처음 푼 문항이 없어 남은 기간은 계산하지 않습니다.`
+        : `지금 속도면 안 푼 ${G.unsolved}문항에 약 ${G.weeks}주(그동안 새로 약 ${G.more}문항이 더 쌓임).`
+          + (G.newPerDay >= G.perDay ? " 새로 쌓이는 속도가 처음 푸는 속도 이상이라 안 푼 문항 수는 줄지 않습니다." : "");
+      digHtml = `<p class="small">전체 ${G.solved}/${G.total}문항을 풀었고 안 푼 문항은 ${G.unsolved}개입니다. `
+        + `최근 ${G.days}일 하루 평균 풀이 ${G.allPerDay}문항(처음 푼 문항 ${G.perDay}) · 같은 기간 새로 쌓인 문항 ${G.newQ}개(하루 ${G.newPerDay}). ${eta}</p>`
+        + `<table class="an-sig"><thead><tr><th>과목</th><th>푼 수/전체</th><th>안 푼 수</th><th>첫 풀이 정답</th></tr></thead><tbody>${dRows}</tbody></table>`
+        + `<p class="muted small">첫 풀이 정답률(%)은 과목마다 ${G.min}문항 이상 풀었을 때만 냅니다.</p>`;
+    }
+    return `<div class="an-sec"><h3>확신도별 정답률(보정)</h3>${calHtml}</div>`
+      + `<div class="an-sec"><h3>풀이 속도</h3>${paceHtml}</div>`
+      + `<div class="an-sec"><h3>소화율</h3>${digHtml}</div>`;
   }
 
   function weightTier(w) {
@@ -296,6 +466,7 @@
           <p class="muted small" style="margin-top:8px">가중치 1.00 = 평균. 1.12↑ 는 상대적으로 취약해 약점 칸에 더 자주 배정됩니다.</p>
         </div>
       </div>
+      ${signalCardsHtml(st, typeof opts.subjName === "function" ? opts.subjName : (s) => (TOPIC_KO[s] ? `${TOPIC_KO[s]} (${s})` : s))}
     `;
 
     if (typeof opts.onPickSubject === "function") {
@@ -305,5 +476,5 @@
     }
   }
 
-  window.MEDKOS_ANALYTICS = { render, compute, TOPIC_KO };
+  window.MEDKOS_ANALYTICS = { render, compute, TOPIC_KO, calibrationStats, paceStats, digestStats, digestEta };
 })();

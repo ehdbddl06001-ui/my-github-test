@@ -211,13 +211,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "벤조디아제핀 두 번 뒤 계속되는 경련에서 더할 약의 기전",
     "stem": "32세 여자가 전신 강직·간대 경련으로 응급실에 왔다. 경련은 12분째 계속되고 있고, 로라제팜 4 mg을 5분 간격으로 두 번 정맥 주사했으나 멈추지 않았다. 혈당은 104 mg/dL이고 기도와 산소 공급은 유지되고 있다. 다음에 정맥으로 줄 약 가운데 로라제팜과 작용 표적이 다른 것은?",
     "options": [
+     "페노바르비탈",
+     "레비티라세탐",
      "디아제팜",
      "미다졸람",
-     "레비티라세탐",
-     "페노바르비탈",
      "클로나제팜"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "로라제팜 · 디아제팜 · 미다졸람 · 클로나제팜은 모두 벤조디아제핀이고 페노바르비탈도 GABA 수용체 기능을 키우는 약이라, 로라제팜과 같은 고리를 누른다. 레비티라세탐은 시냅스 소포 방출을 조절하는 다른 표적의 약이다 — 해리슨의 약물 단계에서도 벤조디아제핀 다음은 레비티라세탐 · 페니토인 · 발프로산 같은 정맥 항경련제다.",
     "of": "",
     "changed": "임상 단계 고르기 → 같은 단계의 약이 왜 듣는지 기전으로 묻기 — 벤조디아제핀 실패 뒤 다른 표적의 약이 답이다",
@@ -459,13 +459,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 기전 — 약물 상호작용으로 쌓인 콜히친",
     "stem": "A 68-year-old man with gout and chronic kidney disease (eGFR 38 mL/min/1.73 m²) takes colchicine 0.6 mg twice daily for flare prophylaxis after starting allopurinol. Five days after he begins clarithromycin for pneumonia, he develops profuse diarrhea, vomiting, and muscle weakness; his white cell count falls to 2,100/μL. Which of the following best explains this presentation?",
     "options": [
-     "Allopurinol hypersensitivity syndrome",
      "Clostridioides difficile colitis from the antibiotic",
      "Reduced colchicine clearance through P-glycoprotein and CYP3A4 inhibition",
      "Rapid urate lowering causing a gout flare",
-     "Clarithromycin-induced QT prolongation"
+     "Clarithromycin-induced QT prolongation",
+     "Allopurinol hypersensitivity syndrome"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "Colchicine is cleared by P-glycoprotein and CYP3A4 in the liver, gut, and kidney; clarithromycin inhibits both, and chronic kidney disease further lowers clearance, so colchicine accumulates. Its microtubule block then hits rapidly dividing cells — gut epithelium (diarrhea, vomiting) and marrow (leukopenia) — and muscle. Allopurinol hypersensitivity presents with rash, fever, and organ injury; C. difficile does not explain leukopenia and weakness; a gout flare causes joint inflammation, not cytopenia.",
     "of": "",
     "changed": "",
@@ -943,13 +943,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "리튬을 먹던 환자에서 이뇨제 시작 뒤 생긴 독성의 기전",
     "stem": "A 58-year-old woman with bipolar disorder has taken lithium at a stable dose for 6 years with serum levels of 0.6–0.8 mEq/L. Three weeks ago hydrochlorothiazide was started for hypertension. She now has a coarse tremor, unsteady gait, and slurred speech. Her serum lithium level is 2.1 mEq/L, sodium is 136 mEq/L, and creatinine is 1.1 mg/dL. Which of the following best explains the rise in her lithium level?",
     "options": [
-     "Inhibition of hepatic lithium metabolism",
      "Displacement of lithium from plasma protein binding sites",
      "Increased proximal tubular reabsorption of lithium along with sodium after volume contraction",
      "Increased gastrointestinal absorption of lithium",
-     "Increased secretion of lithium by the distal tubule"
+     "Increased secretion of lithium by the distal tubule",
+     "Inhibition of hepatic lithium metabolism"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "Lithium is not metabolized or protein bound and leaves the body almost entirely through the kidney. The thiazide blocks distal sodium reabsorption; the resulting volume contraction makes the proximal tubule reabsorb more sodium, and lithium follows sodium along the same pathway, so lithium clearance falls and the level rises over weeks. Hepatic metabolism and protein displacement do not apply to lithium, and absorption is already nearly complete.",
     "of": "",
     "changed": "핵심 변형 — 리튬 축적의 콩팥 기전(근위세뇨관 나트륨 연동 재흡수)을 묻는다",
@@ -978,9 +978,9 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    "Ophthalmology"
   ],
   "version": 1,
-  "updated": "2026-11-10",
+  "updated": "2026-12-11",
   "reviewStatus": "unreviewed",
-  "hash": "9bcc62fa3267ff6c",
+  "hash": "2dee4d8eaab2157c",
   "summary": [
    "결론: 포메피졸(fomepizole)은 알코올 탈수소효소(ADH)를 경쟁 억제해 메탄올이 포름산이 되는 첫 단계를 막는다.",
    "시험 단서: 밀주·워셔액 뒤 늦게 온 「눈보라」 시야·시신경 유두 충혈 + 음이온 차·삼투압 차 모두 큰 산증(osmolal gap).",
@@ -1074,8 +1074,8 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
      "id": "Z1",
      "kind": "맥락",
      "title": "에탄올을 해독제로 쓰는가",
-     "exam": "포메피졸이 1차, 에탄올은 포메피졸이 없을 때 <sup>[1 58장 p.371]</sup>",
-     "other": "해리슨 표 470-4 는 「에탄올 또는 포메피졸」로 나란히 적는다 <sup>[1 470장 p.3714]</sup>",
+     "exam": "포메피졸이 1차, 에탄올은 포메피졸이 없을 때 <sup>[2 58장 p.371]</sup>",
+     "other": "해리슨 표 470-4 는 「에탄올 또는 포메피졸」로 나란히 적는다 <sup>[2 470장 p.3714]</sup>",
      "why": "같은 원리(ADH 경쟁)이고 에탄올은 의식 저하·혈중 농도 조절이 어렵다는 차이를 58장이 적는다",
      "onexam": "USMLE·KMLE 모두 「가장 적절한 해독제」는 포메피졸, 기전은 둘 다 ADH 경쟁 억제.",
      "body": ""
@@ -1096,37 +1096,37 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    {
     "title": "판단 — 왜 ADH 억제가 해독제인가",
     "deep": false,
-    "html": "<ul>\n<li>메탄올 자체는 에탄올처럼 중추신경을 누를 뿐이고, 산증과 망막 독성은 대사물 <strong>포름산</strong>이 만든다 <sup>[1 470장 p.3714]</sup>.</li>\n<li>포메피졸과 에탄올은 <strong>알코올 탈수소효소(alcohol dehydrogenase, ADH)</strong> 를 두고 메탄올과 경쟁해 그 첫 단계를 막는다 <sup>[1 58장 p.371]</sup> — 포름알데히드도 포름산도 생기지 않는다.</li>\n<li>삼투압 차가 크다 = 아직 대사되지 않은 모 알코올이 많다 = 막으면 앞으로 생길 독을 막는다.</li>\n<li>엽산·폴린산(대사 촉진)·탄산수소나트륨(산증 교정)은 보조 치료다 <sup>[1 470장 p.3714]</sup> — 표 「메탄올 대사의 단계와 약의 자리」.</li>\n</ul>",
+    "html": "<ul>\n<li>메탄올 자체는 에탄올처럼 중추신경을 누를 뿐이고, 산증과 망막 독성은 대사물 <strong>포름산</strong>이 만든다 <sup>[2 470장 p.3714]</sup>.</li>\n<li>포메피졸과 에탄올은 <strong>알코올 탈수소효소(alcohol dehydrogenase, ADH)</strong> 를 두고 메탄올과 경쟁해 그 첫 단계를 막는다 <sup>[2 58장 p.371]</sup> — 포름알데히드도 포름산도 생기지 않는다.</li>\n<li>삼투압 차가 크다 = 아직 대사되지 않은 모 알코올이 많다 = 막으면 앞으로 생길 독을 막는다.</li>\n<li>엽산·폴린산(대사 촉진)·탄산수소나트륨(산증 교정)은 보조 치료다 <sup>[2 470장 p.3714]</sup> — 표 「메탄올 대사의 단계와 약의 자리」.</li>\n</ul>",
     "issue": false
    },
    {
     "title": "기전 — 메탄올에서 포름산으로",
     "deep": false,
-    "html": "<p>메탄올(분자량 32)은 흡수되면 혈장 삼투압을 올린다 — 그래서 삼투압 차가 음이온 차보다 먼저 나타난다 <sup>[1 58장 p.371]</sup>. 간의 ADH 가 메탄올을 포름알데히드로, 알데히드 탈수소효소가 포름산으로 바꾼다 <sup>[2†]</sup>. 해리슨은 포름알데히드와 포름산이 시신경·중추신경을 심하게 손상한다고 적는다 <sup>[1 58장 p.371]</sup>. 포름산은 미토콘드리아 호흡(시토크롬 c 산화효소)을 억제해 대사 요구가 큰 시신경·망막을 먼저 망가뜨리고 <sup>[2†]</sup>, 젖산·케톤산이 더해져 산증이 깊어진다 <sup>[1 58장 p.371]</sup>. 포름산은 엽산 의존 경로로 CO2 가 되는데 사람에서는 이 경로가 느려 쌓인다 <sup>[2†]</sup> — 폴린산·엽산이 「대사를 돕는」 이유다 <sup>[1 470장 p.3714]</sup>.</p>",
+    "html": "<p>메탄올(분자량 32)은 흡수되면 혈장 삼투압을 올린다 — 그래서 삼투압 차가 음이온 차보다 먼저 나타난다 <sup>[2 58장 p.371]</sup>. 간의 ADH 가 메탄올을 포름알데히드로, 알데히드 탈수소효소가 포름산으로 바꾼다 <sup>[1 23장 p.405]</sup>. 해리슨은 포름알데히드와 포름산이 시신경·중추신경을 심하게 손상한다고 적는다 <sup>[2 58장 p.371]</sup>. 포름산은 미토콘드리아 호흡(시토크롬 c 산화효소)을 억제해 대사 요구가 큰 시신경·망막을 먼저 망가뜨리고 <sup>[3†]</sup>, 젖산·케톤산이 더해져 산증이 깊어진다 <sup>[2 58장 p.371]</sup>. 포름산은 엽산 의존 경로로 CO2 가 되는데 사람에서는 이 경로가 느려 쌓인다 <sup>[3†]</sup> — 폴린산·엽산이 「대사를 돕는」 이유다 <sup>[2 470장 p.3714]</sup>.</p>",
     "issue": false
    },
    {
     "title": "가르는 소견 — 메탄올이라는 근거와 시점",
     "deep": false,
-    "html": "<ul>\n<li>초기: 에탄올 유사 중독·구역·구토와 삼투압 차. 늦게: 음이온 차 산증, 시야 흐림·점·실명, 망막 부종·충혈 <sup>[1 470장 p.3714]</sup>. 섭취 뒤 수 시간~하루 늦게 증상이 오는 것은 독이 대사물이기 때문이다.</li>\n<li>높은 음이온 차 + 삼투압 차 → 에틸렌글리콜·메탄올을 강하게 시사 <sup>[1 58장 p.371]</sup>. 에틸렌글리콜은 옥살산칼슘 결정뇨·신부전, 메탄올은 시야·망막 이상이 가른다 <sup>[1 470장 p.3714]</sup>. 아이소프로필 알코올은 삼투압 차만 있고 음이온 차 산증이 없다 <sup>[1 58장 p.371]</sup>.</li>\n<li>음성 결과의 한계: 삼투압 차는 시간이 지나면 줄어든다 — 늦게 온 환자에서 차가 작아도 메탄올을 배제하지 못한다. 에탄올이 함께 있으면 차의 일부를 에탄올이 설명한다.</li>\n</ul>",
+    "html": "<ul>\n<li>초기: 에탄올 유사 중독·구역·구토와 삼투압 차. 늦게: 음이온 차 산증, 시야 흐림·점·실명, 망막 부종·충혈 <sup>[2 470장 p.3714]</sup>. 섭취 뒤 수 시간~하루 늦게 증상이 오는 것은 독이 대사물이기 때문이다.</li>\n<li>높은 음이온 차 + 삼투압 차 → 에틸렌글리콜·메탄올을 강하게 시사 <sup>[2 58장 p.371]</sup>. 에틸렌글리콜은 옥살산칼슘 결정뇨·신부전, 메탄올은 시야·망막 이상이 가른다 <sup>[2 470장 p.3714]</sup>. 아이소프로필 알코올은 삼투압 차만 있고 음이온 차 산증이 없다 <sup>[2 58장 p.371]</sup>.</li>\n<li>음성 결과의 한계: 삼투압 차는 시간이 지나면 줄어든다 — 늦게 온 환자에서 차가 작아도 메탄올을 배제하지 못한다. 에탄올이 함께 있으면 차의 일부를 에탄올이 설명한다.</li>\n</ul>",
     "issue": false
    },
    {
     "title": "선택 — 해독제·보조·투석",
     "deep": false,
-    "html": "<ul>\n<li>해독제: 포메피졸이 1차, 에탄올은 없을 때 <sup>[1 58장 p.371]</sup>. 적응 기준은 표 대신 기준 「포메피졸·에탄올 적응」.</li>\n<li>보조: 탄산수소나트륨, 고용량 폴린산·엽산, 최근 섭취면 위 흡인 <sup>[1 470장 p.3714]</sup>.</li>\n<li>투석: 지속 산증·호전 없음·신기능 저하, 또는 메탄올 &gt; 50 mg/dL 로 제거를 앞당길 때 <sup>[1 470장 p.3714]</sup>. 포메피졸은 메탄올을 없애지 않고 대사만 멈추므로, 남은 메탄올·포름산을 치우는 것은 투석이다.</li>\n<li>재평가: pH·음이온 차·삼투압 차의 추이, 시력. 포메피졸은 pH 정상 또는 삼투압 차 &lt; 10 까지 <sup>[1 58장 p.371]</sup>.</li>\n</ul>",
+    "html": "<ul>\n<li>해독제: 포메피졸이 1차, 에탄올은 없을 때 <sup>[2 58장 p.371]</sup>. 적응 기준은 표 대신 기준 「포메피졸·에탄올 적응」.</li>\n<li>보조: 탄산수소나트륨, 고용량 폴린산·엽산, 최근 섭취면 위 흡인 <sup>[2 470장 p.3714]</sup>.</li>\n<li>투석: 지속 산증·호전 없음·신기능 저하, 또는 메탄올 &gt; 50 mg/dL 로 제거를 앞당길 때 <sup>[2 470장 p.3714]</sup>. 포메피졸은 메탄올을 없애지 않고 대사만 멈추므로, 남은 메탄올·포름산을 치우는 것은 투석이다.</li>\n<li>재평가: pH·음이온 차·삼투압 차의 추이, 시력. 포메피졸은 pH 정상 또는 삼투압 차 &lt; 10 까지 <sup>[2 58장 p.371]</sup>.</li>\n</ul>",
     "issue": false
    },
    {
     "title": "권고와 예외",
     "deep": false,
-    "html": "<ul>\n<li>삼투압 차와 음이온 차가 모두 크면 농도를 기다리지 않는다 <sup>[1 58장 p.371]</sup>.</li>\n<li>ALDH 단계·엽산 의존 포름산 산화·시토크롬 c 산화효소 억제는 해리슨 두 장에 없다 — 독성학 교과서 근거이며 원문 미대조(검토 항목).</li>\n</ul>",
+    "html": "<ul>\n<li>삼투압 차와 음이온 차가 모두 크면 농도를 기다리지 않는다 <sup>[2 58장 p.371]</sup>.</li>\n<li>ALDH 단계·엽산 의존 포름산 산화·시토크롬 c 산화효소 억제는 해리슨 두 장에 없다 — 독성학 교과서 근거이며 원문 미대조(검토 항목).</li>\n</ul>",
     "issue": false
    },
    {
     "title": "시험 쟁점 — 충돌·맥락·새 근거",
     "deep": false,
-    "html": "<ul>\n<li><strong>Z1 맥락 · 에탄올을 해독제로 쓰는가</strong> — 시험 기준: 포메피졸이 1차, 에탄올은 포메피졸이 없을 때 <sup>[1 58장 p.371]</sup> / 다른 기준: 해리슨 표 470-4 는 「에탄올 또는 포메피졸」로 나란히 적는다 <sup>[1 470장 p.3714]</sup> / 왜 다른가: 같은 원리(ADH 경쟁)이고 에탄올은 의식 저하·혈중 농도 조절이 어렵다는 차이를 58장이 적는다 / 시험에서는: USMLE·KMLE 모두 「가장 적절한 해독제」는 포메피졸, 기전은 둘 다 ADH 경쟁 억제.</li>\n</ul>",
+    "html": "<ul>\n<li><strong>Z1 맥락 · 에탄올을 해독제로 쓰는가</strong> — 시험 기준: 포메피졸이 1차, 에탄올은 포메피졸이 없을 때 <sup>[2 58장 p.371]</sup> / 다른 기준: 해리슨 표 470-4 는 「에탄올 또는 포메피졸」로 나란히 적는다 <sup>[2 470장 p.3714]</sup> / 왜 다른가: 같은 원리(ADH 경쟁)이고 에탄올은 의식 저하·혈중 농도 조절이 어렵다는 차이를 58장이 적는다 / 시험에서는: USMLE·KMLE 모두 「가장 적절한 해독제」는 포메피졸, 기전은 둘 다 ADH 경쟁 억제.</li>\n</ul>",
     "issue": true
    }
   ],
@@ -1142,26 +1142,26 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "rows": [
      [
       "메탄올 → 포름알데히드",
-      "알코올 탈수소효소(ADH) <sup>[1 58장 p.371]</sup>",
-      "포메피졸·에탄올 — 경쟁 억제 <sup>[1 58장 p.371]</sup>",
+      "알코올 탈수소효소(ADH) <sup>[2 58장 p.371]</sup>",
+      "포메피졸·에탄올 — 경쟁 억제 <sup>[2 58장 p.371]</sup>",
       "해독제 — 독성 대사물 생성 차단"
      ],
      [
       "포름알데히드 → 포름산",
-      "알데히드 탈수소효소(ALDH) <sup>[2†]</sup>",
+      "알데히드 탈수소효소(ALDH) <sup>[1 23장 p.405 그림 23-3]</sup>",
       "(디설피람이 막는 자리)",
       "해독 아님 — 막으면 포름알데히드가 쌓인다"
      ],
      [
       "포름산 → CO2",
-      "엽산 의존 산화 <sup>[2†]</sup>",
-      "고용량 폴린산·엽산 <sup>[1 470장 p.3714]</sup>",
+      "엽산 의존 산화 <sup>[1 23장 p.405 그림 23-3]</sup>",
+      "고용량 폴린산·엽산 <sup>[2 470장 p.3714]</sup>",
       "보조 — 대사를 돕는다"
      ],
      [
       "포름산의 독성",
-      "산증·망막/시신경 독성 <sup>[1 470장 p.3714]</sup>",
-      "탄산수소나트륨·혈액투석 <sup>[1 470장 p.3714]</sup>",
+      "산증·망막/시신경 독성 <sup>[2 470장 p.3714]</sup>",
+      "탄산수소나트륨·혈액투석 <sup>[2 470장 p.3714]</sup>",
       "산증 교정·메탄올과 포름산 제거"
      ]
     ],
@@ -1171,28 +1171,28 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
   "pitfalls": [
    {
     "contrast": "엽산·폴린산(포름산 산화 촉진) vs 포메피졸(ADH 억제) — 독이 포름산이니 그걸 없애는 약이 해독제?",
-    "point": "해리슨은 고용량 폴린산·엽산을 「대사를 돕는」 보조 치료로, 포메피졸·에탄올을 따로 적는다 <sup>[1 470장 p.3714]</sup>. 포메피졸은 ADH 를 두고 메탄올과 경쟁해 포름산이 생기는 것 자체를 막는다 <sup>[1 58장 p.371]</sup>. 삼투압 차가 남아 있으면 아직 대사되지 않은 메탄올이 많다는 뜻이라 첫 단계를 막는 쪽이 해독의 중심이다.",
-    "exception": "포메피졸이 이미 들어간 뒤 「포름산 제거를 돕는 보조 약물의 기전」을 묻는다면 엽산 의존 경로로 포름산을 CO2 로 산화시키는 것이 답이다 <sup>[2†]</sup>.",
-    "cites": "<sup>[1 470장 p.3714]</sup> <sup>[1 58장 p.371]</sup>"
+    "point": "해리슨은 고용량 폴린산·엽산을 「대사를 돕는」 보조 치료로, 포메피졸·에탄올을 따로 적는다 <sup>[2 470장 p.3714]</sup>. 포메피졸은 ADH 를 두고 메탄올과 경쟁해 포름산이 생기는 것 자체를 막는다 <sup>[2 58장 p.371]</sup>. 삼투압 차가 남아 있으면 아직 대사되지 않은 메탄올이 많다는 뜻이라 첫 단계를 막는 쪽이 해독의 중심이다.",
+    "exception": "포메피졸이 이미 들어간 뒤 「포름산 제거를 돕는 보조 약물의 기전」을 묻는다면 엽산 의존 경로로 포름산을 CO2 로 산화시키는 것이 답이다 <sup>[1 23장 p.405]</sup>.",
+    "cites": "<sup>[2 470장 p.3714]</sup> <sup>[2 58장 p.371]</sup>"
    },
    {
     "contrast": "알데히드 탈수소효소(ALDH) 억제 — 같은 경로의 효소를 막으면 해독?",
-    "point": "메탄올 → (ADH) 포름알데히드 → (ALDH) 포름산. 둘째 효소를 막으면(디설피람의 작용점) 포름알데히드가 쌓일 뿐이다. 해리슨도 포름알데히드와 포름산을 모두 독성 대사물로 적는다 <sup>[1 58장 p.371]</sup> — 첫 단계를 막아야 둘 다 줄어든다.",
+    "point": "메탄올 → (ADH) 포름알데히드 → (ALDH) 포름산. 둘째 효소를 막으면(디설피람의 작용점) 포름알데히드가 쌓일 뿐이다. 해리슨도 포름알데히드와 포름산을 모두 독성 대사물로 적는다 <sup>[2 58장 p.371]</sup> — 첫 단계를 막아야 둘 다 줄어든다.",
     "exception": "",
-    "cites": "<sup>[1 58장 p.371]</sup>"
+    "cites": "<sup>[2 58장 p.371]</sup>"
    },
    {
     "contrast": "삼투압 차가 정상이면 독성 알코올이 아니다?",
-    "point": "삼투압 차는 모 알코올을 반영해 먼저 오르고, 대사가 진행되면 줄면서 음이온 차가 커진다 <sup>[1 58장 p.371]</sup>. 늦게 온 환자에서 차가 작아도 메탄올을 배제하지 못한다 — 그때는 포메피졸의 이득이 줄고 투석의 몫이 커진다.",
+    "point": "삼투압 차는 모 알코올을 반영해 먼저 오르고, 대사가 진행되면 줄면서 음이온 차가 커진다 <sup>[2 58장 p.371]</sup>. 늦게 온 환자에서 차가 작아도 메탄올을 배제하지 못한다 — 그때는 포메피졸의 이득이 줄고 투석의 몫이 커진다.",
     "exception": "",
-    "cites": "<sup>[1 58장 p.371]</sup>"
+    "cites": "<sup>[2 58장 p.371]</sup>"
    }
   ],
   "diagramNotes": [
-   "삼투압 차 = 측정 삼투압 − (2Na + BUN/2.8 + 포도당/18) <sup>[1 58장 p.371]</sup>. 10 넘으면 저분자 용질을 시사한다 <sup>[1 470장 p.3705]</sup> — 에탄올도 차를 만들므로 에탄올 농도를 함께 본다.",
-   "삼투압 차와 음이온 차가 함께 크면 농도 결과를 기다리지 않고 포메피졸을 시작한다 <sup>[1 58장 p.371]</sup>.",
-   "메탄올 치료의 보조: 탄산수소나트륨(산증 교정), 고용량 폴린산·엽산(대사 촉진), 최근 섭취면 위 흡인 <sup>[1 470장 p.3714]</sup>.",
-   "포메피졸 용량: 부하 15 mg/kg 정주 뒤 10 mg/kg 12시간마다, pH 정상 또는 삼투압 차 &lt; 10 까지 — 해리슨은 에틸렌글리콜 절에 적고 메탄올은 같다고 한다 <sup>[1 58장 p.371]</sup>."
+   "삼투압 차 = 측정 삼투압 − (2Na + BUN/2.8 + 포도당/18) <sup>[2 58장 p.371]</sup>. 10 넘으면 저분자 용질을 시사한다 <sup>[2 470장 p.3705]</sup> — 에탄올도 차를 만들므로 에탄올 농도를 함께 본다.",
+   "삼투압 차와 음이온 차가 함께 크면 농도 결과를 기다리지 않고 포메피졸을 시작한다 <sup>[2 58장 p.371]</sup>.",
+   "메탄올 치료의 보조: 탄산수소나트륨(산증 교정), 고용량 폴린산·엽산(대사 촉진), 최근 섭취면 위 흡인 <sup>[2 470장 p.3714]</sup>.",
+   "포메피졸 용량: 부하 15 mg/kg 정주 뒤 10 mg/kg 12시간마다, pH 정상 또는 삼투압 차 &lt; 10 까지 — 해리슨은 에틸렌글리콜 절에 적고 메탄올은 같다고 한다 <sup>[2 58장 p.371]</sup>."
   ],
   "criteria": [
    {
@@ -1225,6 +1225,20 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    }
   ],
   "sources": [
+   {
+    "id": "katzung-14",
+    "org": "McGraw-Hill",
+    "title": "Basic & Clinical Pharmacology, 14th ed. — Chapter 23: The Alcohols",
+    "kind": "textbook",
+    "citation": "Katzung BG (ed). Basic & Clinical Pharmacology, 14e. McGraw-Hill; 2018. 23장 p.405",
+    "checked": "본문 대조(PC, 드라이브 PDF — 2026-12-11 미대조 표시 보강). p.405 그림 23-3: 메탄올 →(알코올 탈수소효소) 포름알데히드 →(알데히드 탈수소효소) 포름산 →(엽산 의존 경로) CO2, 포메피졸·에탄올이 알코올 탈수소효소를 막음; 본문: 사람의 특이한 감수성은 포름산·포름알데히드 대사 때문, 독성 대사물로의 전환이 느려 6–30시간 지연, 시각 장애·음이온 차 산증, 엽산 의존계가 포름산을 CO2 로 산화하므로 폴린산·엽산을 흔히 주지만 임상 시험으로 충분히 검증되지 않음. 포름산의 시토크롬 c 산화효소 억제는 이 쪽에 없다",
+    "doi": "",
+    "pmid": "",
+    "verified": "text",
+    "year": "2018",
+    "checkedAt": "2026-12-11",
+    "url": ""
+   },
    {
     "id": "harrison-22",
     "org": "McGraw Hill",
@@ -2192,13 +2206,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 기전 — 결절 전도를 늦추는 이온",
     "stem": "A 68-year-old woman with atrial fibrillation and a ventricular rate of 132/min is given intravenous diltiazem, and her ventricular rate falls to 96/min. Her blood pressure is 124/76 mm Hg. Echocardiography shows a left ventricular ejection fraction of 60%. The drug most likely slowed her ventricular rate by reducing which of the following in atrioventricular nodal cells?",
     "options": [
-     "Calcium-mediated phase 0 depolarization",
      "Fast sodium-mediated phase 0 depolarization",
-     "Delayed rectifier potassium current during phase 3",
      "Activity of the Na+/K+-ATPase",
-     "Funny (If) current through HCN channels"
+     "Calcium-mediated phase 0 depolarization",
+     "Funny (If) current through HCN channels",
+     "Delayed rectifier potassium current during phase 3"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "In sinoatrial and atrioventricular nodal cells the action potential upstroke is carried by calcium rather than sodium current. Diltiazem, a cardioselective (class IV) calcium channel blocker, slows this upstroke and therefore atrioventricular conduction, lowering the ventricular rate in atrial fibrillation. The same L-type calcium current supports the ventricular plateau, so the drug also lowers contractility — tolerated here because the ejection fraction is preserved. Fast sodium current drives the upstroke of atrial and ventricular myocytes, not nodal cells; Na+/K+-ATPase is the target of digoxin.",
     "of": "",
     "changed": "",
@@ -2478,10 +2492,10 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    "Pharmacology",
    "Gastroenterology"
   ],
-  "version": 1,
-  "updated": "2026-09-25",
+  "version": 2,
+  "updated": "2026-12-11",
   "reviewStatus": "unreviewed",
-  "hash": "70d9a8be6d32a3cd",
+  "hash": "ac681578a1943832",
   "summary": [
    "결론: 티오퓨린을 오래 안정적으로 쓰던 사람이 요산 강하제 추가 뒤 범혈구감소면 알로푸리놀의 크산틴 산화효소 억제다.",
    "시험 단서: 아자티오프린(azathioprine)·6-MP 수년 안정 + 통풍약 추가 수주 뒤 발열·호중구감소 + 요산 저하.",
@@ -2575,8 +2589,8 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
      "id": "Z1",
      "kind": "맥락",
      "title": "「통풍 예방약」이 가리키는 약",
-     "exam": "요산이 떨어진 매일 약 = 요산 강하제, 그중 알로푸리놀이 1차 <sup>[1 372장 p.2865]</sup>",
-     "other": "요산 강하제를 시작할 때 발작 예방으로 콜히친 0.6 mg 1–2회/일이나 나프록센 250 mg bid 를 매일 쓴다 <sup>[1 372장 p.2865]</sup>",
+     "exam": "요산이 떨어진 매일 약 = 요산 강하제, 그중 알로푸리놀이 1차 <sup>[2 372장 p.2865]</sup>",
+     "other": "요산 강하제를 시작할 때 발작 예방으로 콜히친 0.6 mg 1–2회/일이나 나프록센 250 mg bid 를 매일 쓴다 <sup>[2 372장 p.2865]</sup>",
      "why": "「발작 예방」에는 요산 강하와 항염증 예방 두 뜻이 있다",
      "onexam": "KMLE · USMLE 모두 요산 추이·신기능·병용약으로 가른다. 나프록센을 「예방에 쓰지 않는 약」으로 외우지 않는다.",
      "body": ""
@@ -2585,7 +2599,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
      "id": "Z2",
      "kind": "새 근거",
      "title": "상호작용의 근거 위치",
-     "exam": "알로푸리놀 + 티오퓨린 = 감량 필요 <sup>[2†]</sup>",
+     "exam": "알로푸리놀 + 티오퓨린 = 감량 필요 <sup>[3 약물 상호작용]</sup>",
      "other": "해리슨 21판은 통풍 장(372장 p.2862–2867)과 염증성 장질환 장(326장 p.2483–2484) 모두에서 이 상호작용을 다루지 않고 TPMT 만 적는다",
      "why": "약물 상호작용은 약리 교과서·허가사항의 영역이다",
      "onexam": "KMLE · USMLE 모두 표준 약리 사실로 출제된다.",
@@ -2607,31 +2621,31 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    {
     "title": "기전 — 6-MP 의 세 갈래와 막힌 출구",
     "deep": false,
-    "html": "<p>아자티오프린은 흡수 뒤 빠르게 6-메르캅토퓨린(6-MP)으로 바뀐다 <sup>[1 326장 p.2483]</sup>. 6-MP 는 세 갈래로 나뉜다(표).</p>\n<ul>\n<li><strong>활성 쪽(HGPRT)</strong>: 6-티오구아닌 뉴클레오타이드(6-TGN)가 되어 DNA 에 끼어들고 퓨린 합성을 막는다 — 분열이 빠른 림프구와 골수 전구세포가 멈추는 것이 면역억제이자 골수 억제다.</li>\n<li><strong>불활성 출구 두 개</strong>: TPMT 의 메틸화와 크산틴 산화효소(xanthine oxidase)의 산화. 출구가 좁아지면 같은 용량에서도 더 많은 6-MP 가 활성 쪽으로 흘러간다.</li>\n<li>TPMT 결핍·이형접합에서 활성 6-티오구아닌이 쌓여 독성이 커지는 것 <sup>[1 326장 p.2484]</sup>과 같은 원리로, <strong>알로푸리놀이 크산틴 산화효소 출구를 막아도</strong> 6-TGN 이 쌓인다 <sup>[2†]</sup>. 알로푸리놀이 요산을 낮추는 바로 그 작용(크산틴 산화효소 억제 <sup>[1 372장 p.2865]</sup>)이 상호작용의 원인이다.</li>\n<li>결과는 용량을 몇 배로 올린 것과 같은 골수 억제 — 호중구감소로 발열·인후염·구내염, 혈소판감소로 출혈이 온다. 골수 억제는 용량 의존적이고 늦게 오기도 한다 <sup>[1 326장 p.2484]</sup>.</li>\n</ul>",
+    "html": "<p>아자티오프린은 흡수 뒤 빠르게 6-메르캅토퓨린(6-MP)으로 바뀐다 <sup>[2 326장 p.2483]</sup>. 6-MP 는 세 갈래로 나뉜다(표).</p>\n<ul>\n<li><strong>활성 쪽(HGPRT)</strong>: 6-티오구아닌 뉴클레오타이드(6-TGN)가 되어 DNA 에 끼어들고 퓨린 합성을 막는다 — 분열이 빠른 림프구와 골수 전구세포가 멈추는 것이 면역억제이자 골수 억제다.</li>\n<li><strong>불활성 출구 두 개</strong>: TPMT 의 메틸화와 크산틴 산화효소(xanthine oxidase)의 산화. 출구가 좁아지면 같은 용량에서도 더 많은 6-MP 가 활성 쪽으로 흘러간다.</li>\n<li>TPMT 결핍·이형접합에서 활성 6-티오구아닌이 쌓여 독성이 커지는 것 <sup>[2 326장 p.2484]</sup>과 같은 원리로, <strong>알로푸리놀이 크산틴 산화효소 출구를 막아도</strong> 6-MP 가 6-티오요산으로 불활성화되지 못해 <sup>[3 임상약리]</sup> 활성 대사물(6-TGN) 쪽으로 더 흐른다. 알로푸리놀이 요산을 낮추는 바로 그 작용(크산틴 산화효소 억제 <sup>[2 372장 p.2865]</sup>)이 상호작용의 원인이다.</li>\n<li>결과는 용량을 몇 배로 올린 것과 같은 골수 억제 — 호중구감소로 발열·인후염·구내염, 혈소판감소로 출혈이 온다. 골수 억제는 용량 의존적이고 늦게 오기도 한다 <sup>[2 326장 p.2484]</sup>.</li>\n</ul>",
     "issue": false
    },
    {
     "title": "가르는 소견 — 어느 통풍약인가",
     "deep": false,
-    "html": "<ul>\n<li><strong>시간 관계</strong>: 같은 용량으로 오래 안정 → 새 약 수주 뒤 감소. TPMT 결핍에 의한 독성은 대개 시작 초기에 오므로, 늦게 새로 생긴 억제는 새 약을 먼저 찾는다.</li>\n<li><strong>요산</strong>: 새 약 뒤 요산이 떨어졌으면 요산 강하제다. 그중 6-MP 출구를 막는 것은 크산틴 산화효소 억제제(알로푸리놀·페북소스타트)뿐이다 — 프로베네시드는 배설을 늘릴 뿐이다 <sup>[1 372장 p.2865]</sup>.</li>\n<li><strong>콜히친의 조건</strong>: 콜히친도 매일 예방약으로 쓰이지만 쌓이려면 신질환이나 P-당단백·CYP3A4 억제제가 있어야 한다 <sup>[1 372장 p.2864]</sup>. 크레아티닌 정상·억제제 없음·요산 저하는 콜히친 쪽을 약하게 만든다.</li>\n<li>정상 TPMT 는 이 상호작용을 배제하지 않는다 — 다른 출구의 이야기다.</li>\n</ul>",
+    "html": "<ul>\n<li><strong>시간 관계</strong>: 같은 용량으로 오래 안정 → 새 약 수주 뒤 감소. TPMT 결핍에 의한 독성은 대개 시작 초기에 오므로, 늦게 새로 생긴 억제는 새 약을 먼저 찾는다.</li>\n<li><strong>요산</strong>: 새 약 뒤 요산이 떨어졌으면 요산 강하제다. 그중 6-MP 출구를 막는 것은 크산틴 산화효소 억제제(알로푸리놀·페북소스타트)뿐이다 — 프로베네시드는 배설을 늘릴 뿐이다 <sup>[2 372장 p.2865]</sup>.</li>\n<li><strong>콜히친의 조건</strong>: 콜히친도 매일 예방약으로 쓰이지만 쌓이려면 신질환이나 P-당단백·CYP3A4 억제제가 있어야 한다 <sup>[2 372장 p.2864]</sup>. 크레아티닌 정상·억제제 없음·요산 저하는 콜히친 쪽을 약하게 만든다.</li>\n<li>정상 TPMT 는 이 상호작용을 배제하지 않는다 — 다른 출구의 이야기다.</li>\n</ul>",
     "issue": false
    },
    {
     "title": "선택 — 함께 써야 할 때",
     "deep": false,
-    "html": "<ul>\n<li>알로푸리놀이 꼭 필요하면 아자티오프린·6-MP 를 평소의 1/3~1/4 로 줄이고 혈구를 자주 본다 <sup>[2†]</sup>.</li>\n<li>요산만 낮추면 되는데 감량·감시가 어렵다면 6-MP 대사와 무관한 요산 배설제(프로베네시드 — 신기능이 좋을 때)를 생각할 수 있다 <sup>[1 372장 p.2865]</sup>.</li>\n<li>이미 범혈구감소·호중구감소성 발열이 왔다면 두 약을 멈추고 발열성 호중구감소증으로 처치한다.</li>\n</ul>",
+    "html": "<ul>\n<li>알로푸리놀이 꼭 필요하면 아자티오프린·6-MP 를 평소의 1/3~1/4 로 줄이고(알로푸리놀 300–600 mg/일 병용 기준) 이후 용량은 치료 반응과 독성으로 조정한다 <sup>[3 경고 · 약물 상호작용]</sup>.</li>\n<li>요산만 낮추면 되는데 감량·감시가 어렵다면 6-MP 대사와 무관한 요산 배설제(프로베네시드 — 신기능이 좋을 때)를 생각할 수 있다 <sup>[2 372장 p.2865]</sup>.</li>\n<li>이미 범혈구감소·호중구감소성 발열이 왔다면 두 약을 멈추고 발열성 호중구감소증으로 처치한다.</li>\n</ul>",
     "issue": false
    },
    {
     "title": "권고와 예외",
     "deep": false,
-    "html": "<ul>\n<li>티오퓨린 복용 중에는 용량과 무관하게 혈구·간기능을 정기적으로 본다 <sup>[1 326장 p.2484]</sup>. 통풍약을 새로 시작할 때 기저 혈구를 재는 것도 같은 이유다 <sup>[1 372장 p.2864]</sup>.</li>\n<li>감량 비율(1/3~1/4)과 페북소스타트 병용 금기 표시는 허가사항 원문을 대조하지 못했다(검토 항목).</li>\n<li>NUDT15 결핍도 활성 대사물이 쌓이는 쪽이다 <sup>[3†]</sup> — 동아시아인에서 중요하다는 점은 원문 미대조.</li>\n</ul>",
+    "html": "<ul>\n<li>티오퓨린 복용 중에는 용량과 무관하게 혈구·간기능을 정기적으로 본다 <sup>[2 326장 p.2484]</sup>. 통풍약을 새로 시작할 때 기저 혈구를 재는 것도 같은 이유다 <sup>[2 372장 p.2864]</sup>.</li>\n<li>감량 비율(1/3~1/4)과 페북소스타트 병용 금기 표시는 허가사항 원문을 대조하지 못했다(검토 항목).</li>\n<li>NUDT15 결핍도 활성 대사물이 쌓이는 쪽이다 — NUDT15 는 세포독성 TGTP 를 비독성 TGMP 로 바꾸는 효소라 결핍이면 DNA 에 끼어드는 티오구아닌이 늘어난다 <sup>[4 서론 · 유전자]</sup>. 동아시아인에서 NUDT15 저대사형이 약 50명에 1명으로, 유럽인의 TPMT 저대사형보다 흔하다 <sup>[4 권고]</sup>.</li>\n</ul>",
     "issue": false
    },
    {
     "title": "시험 쟁점 — 충돌·맥락·새 근거",
     "deep": false,
-    "html": "<ul>\n<li><strong>Z1 맥락 · 「통풍 예방약」이 가리키는 약</strong> — 시험 기준: 요산이 떨어진 매일 약 = 요산 강하제, 그중 알로푸리놀이 1차 <sup>[1 372장 p.2865]</sup> / 다른 기준: 요산 강하제를 시작할 때 발작 예방으로 콜히친 0.6 mg 1–2회/일이나 나프록센 250 mg bid 를 매일 쓴다 <sup>[1 372장 p.2865]</sup> / 왜 다른가: 「발작 예방」에는 요산 강하와 항염증 예방 두 뜻이 있다 / 시험에서는: KMLE · USMLE 모두 요산 추이·신기능·병용약으로 가른다. 나프록센을 「예방에 쓰지 않는 약」으로 외우지 않는다.</li>\n<li><strong>Z2 새 근거 · 상호작용의 근거 위치</strong> — 시험 기준: 알로푸리놀 + 티오퓨린 = 감량 필요 <sup>[2†]</sup> / 다른 기준: 해리슨 21판은 통풍 장(372장 p.2862–2867)과 염증성 장질환 장(326장 p.2483–2484) 모두에서 이 상호작용을 다루지 않고 TPMT 만 적는다 / 왜 다른가: 약물 상호작용은 약리 교과서·허가사항의 영역이다 / 시험에서는: KMLE · USMLE 모두 표준 약리 사실로 출제된다.</li>\n</ul>",
+    "html": "<ul>\n<li><strong>Z1 맥락 · 「통풍 예방약」이 가리키는 약</strong> — 시험 기준: 요산이 떨어진 매일 약 = 요산 강하제, 그중 알로푸리놀이 1차 <sup>[2 372장 p.2865]</sup> / 다른 기준: 요산 강하제를 시작할 때 발작 예방으로 콜히친 0.6 mg 1–2회/일이나 나프록센 250 mg bid 를 매일 쓴다 <sup>[2 372장 p.2865]</sup> / 왜 다른가: 「발작 예방」에는 요산 강하와 항염증 예방 두 뜻이 있다 / 시험에서는: KMLE · USMLE 모두 요산 추이·신기능·병용약으로 가른다. 나프록센을 「예방에 쓰지 않는 약」으로 외우지 않는다.</li>\n<li><strong>Z2 새 근거 · 상호작용의 근거 위치</strong> — 시험 기준: 알로푸리놀 + 티오퓨린 = 감량 필요 <sup>[3 약물 상호작용]</sup> / 다른 기준: 해리슨 21판은 통풍 장(372장 p.2862–2867)과 염증성 장질환 장(326장 p.2483–2484) 모두에서 이 상호작용을 다루지 않고 TPMT 만 적는다 / 왜 다른가: 약물 상호작용은 약리 교과서·허가사항의 영역이다 / 시험에서는: KMLE · USMLE 모두 표준 약리 사실로 출제된다.</li>\n</ul>",
     "issue": true
    }
   ],
@@ -2654,14 +2668,14 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
      [
       "TPMT",
       "6-메틸메르캅토퓨린",
-      "불활성 <sup>[1 326장 p.2484]</sup>",
-      "결핍·이형접합이면 6-TGN 이 쌓인다 <sup>[1 326장 p.2484]</sup>"
+      "불활성 <sup>[2 326장 p.2484]</sup>",
+      "결핍·이형접합이면 6-TGN 이 쌓인다 <sup>[2 326장 p.2484]</sup>"
      ],
      [
       "크산틴 산화효소(xanthine oxidase)",
       "6-티오요산",
       "불활성",
-      "알로푸리놀·페북소스타트가 막으면 6-TGN 이 쌓인다 <sup>[2†]</sup>"
+      "알로푸리놀이 막으면 불활성화가 줄어 필요 용량이 최대 75 % 줄어든다 <sup>[3 임상약리]</sup> — 페북소스타트도 같은 효소를 막는다"
      ]
     ],
     "note": ""
@@ -2677,25 +2691,25 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "rows": [
      [
       "알로푸리놀·페북소스타트",
-      "크산틴 산화효소 억제 <sup>[1 372장 p.2865]</sup>",
+      "크산틴 산화효소 억제 <sup>[2 372장 p.2865]</sup>",
       "낮춘다",
       "6-MP 불활성화 차단 → 골수 억제"
      ],
      [
       "프로베네시드",
-      "요산 배설 촉진 <sup>[1 372장 p.2865]</sup>",
+      "요산 배설 촉진 <sup>[2 372장 p.2865]</sup>",
       "낮춘다",
       "6-MP 대사와 무관"
      ],
      [
       "콜히친",
-      "항염증 — P-당단백·CYP3A4 로 제거 <sup>[1 372장 p.2864]</sup>",
+      "항염증 — P-당단백·CYP3A4 로 제거 <sup>[2 372장 p.2864]</sup>",
       "그대로",
       "무관. 신부전·억제제 병용 시 자체 독성"
      ],
      [
       "나프록센·프레드니손",
-      "항염증 <sup>[1 372장 p.2864]</sup>",
+      "항염증 <sup>[2 372장 p.2864]</sup>",
       "그대로",
       "무관. 프레드니손은 백혈구를 늘린다"
      ]
@@ -2706,21 +2720,21 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
   "pitfalls": [
    {
     "contrast": "프로베네시드 vs 알로푸리놀 — 둘 다 요산을 낮추는데?",
-    "point": "요산 저하는 두 약이 모두 설명한다. 골수 억제를 설명하려면 6-MP 를 불활성화하는 효소가 막혀야 하는데, 프로베네시드는 요세관 요산 재흡수를 막아 배설을 늘리는 약이라 크산틴 산화효소·TPMT 를 건드리지 않는다. 해리슨도 프로베네시드를 알로푸리놀과 함께 쓸 수 있는 요산 배설제로 적는다 <sup>[1 372장 p.2865]</sup>.",
-    "exception": "프로베네시드는 신세관 분비를 막아 메토트렉세이트 같은 다른 약을 쌓을 수 있다 — 상대가 티오퓨린이 아니면 판단이 달라진다 <sup>[2†]</sup>.",
-    "cites": "<sup>[1 372장 p.2865]</sup>"
+    "point": "요산 저하는 두 약이 모두 설명한다. 골수 억제를 설명하려면 6-MP 를 불활성화하는 효소가 막혀야 하는데, 프로베네시드는 요세관 요산 재흡수를 막아 배설을 늘리는 약이라 크산틴 산화효소·TPMT 를 건드리지 않는다. 해리슨도 프로베네시드를 알로푸리놀과 함께 쓸 수 있는 요산 배설제로 적는다 <sup>[2 372장 p.2865]</sup>.",
+    "exception": "프로베네시드는 신세관 분비를 막아 메토트렉세이트 같은 다른 약을 쌓을 수 있다 — 상대가 티오퓨린이 아니면 판단이 달라진다 <sup>[1 66장 p.1171 표 66-1]</sup>.",
+    "cites": "<sup>[2 372장 p.2865]</sup>"
    },
    {
     "contrast": "콜히친 — 매일 먹는 통풍 예방약이고 골수도 억제하는데?",
-    "point": "콜히친은 P-당단백(P-glycoprotein)과 CYP3A4 로 제거되므로 신기능 저하나 클라리트로마이신 같은 억제제가 있을 때 쌓인다 <sup>[1 372장 p.2864]</sup>. 신기능이 정상이고 억제제가 없으며 요산이 떨어졌다면 새 약은 요산 강하제 쪽이다. 콜히친은 요산을 낮추지 않는다.",
+    "point": "콜히친은 P-당단백(P-glycoprotein)과 CYP3A4 로 제거되므로 신기능 저하나 클라리트로마이신 같은 억제제가 있을 때 쌓인다 <sup>[2 372장 p.2864]</sup>. 신기능이 정상이고 억제제가 없으며 요산이 떨어졌다면 새 약은 요산 강하제 쪽이다. 콜히친은 요산을 낮추지 않는다.",
     "exception": "",
-    "cites": "<sup>[1 372장 p.2864]</sup>"
+    "cites": "<sup>[2 372장 p.2864]</sup>"
    },
    {
     "contrast": "나프록센 — 통풍 예방으로 매일 쓰일 수 있는데?",
-    "point": "요산 강하제를 시작할 때 발작 예방으로 나프록센 250 mg 하루 2번을 쓰기도 한다 <sup>[1 372장 p.2865]</sup>. 그러나 요산을 낮추지 않고 6-MP 대사와 무관하며, 세 계열이 모두 떨어지는 골수 억제는 드물다.",
+    "point": "요산 강하제를 시작할 때 발작 예방으로 나프록센 250 mg 하루 2번을 쓰기도 한다 <sup>[2 372장 p.2865]</sup>. 그러나 요산을 낮추지 않고 6-MP 대사와 무관하며, 세 계열이 모두 떨어지는 골수 억제는 드물다.",
     "exception": "",
-    "cites": "<sup>[1 372장 p.2865]</sup>"
+    "cites": "<sup>[2 372장 p.2865]</sup>"
    },
    {
     "contrast": "프레드니손 — 면역억제제니까 혈구도 줄이나?",
@@ -2733,7 +2747,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    "요산이 새 약 뒤 떨어졌다면 그 약은 요산 강하제다 — 그중 6-MP 대사를 막는 것은 크산틴 산화효소 억제제뿐이다(프로베네시드는 배설 촉진).",
    "TPMT 활성이 정상이어도 크산틴 산화효소 경로가 막히면 활성 6-TGN 이 쌓인다 — 정상 TPMT 는 상호작용을 배제하지 않는다.",
    "TPMT 결핍에 의한 골수 억제는 대개 투약 초기에 오고, 몇 년 안정 뒤 새로 생긴 억제는 새 약·용량 변화를 먼저 찾는다.",
-   "콜히친 축적은 신부전·P-당단백/CYP3A4 억제제(클라리트로마이신 등)가 있을 때 의심한다 <sup>[1 372장 p.2864]</sup>."
+   "콜히친 축적은 신부전·P-당단백/CYP3A4 억제제(클라리트로마이신 등)가 있을 때 의심한다 <sup>[2 372장 p.2864]</sup>."
   ],
   "criteria": [
    {
@@ -2767,6 +2781,20 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
   ],
   "sources": [
    {
+    "id": "katzung-14",
+    "org": "McGraw-Hill",
+    "title": "Basic & Clinical Pharmacology, 14th ed. — Chapter 66: Important Drug Interactions & Their Mechanisms",
+    "kind": "textbook",
+    "citation": "Katzung BG (ed). Basic & Clinical Pharmacology, 14e. McGraw-Hill; 2018. 66장 p.1171 표 66-1",
+    "checked": "본문 대조(PC, 드라이브 PDF) — p.1171 표 66-1 프로베네시드: 능동 세관 분비되는 약(특히 약산)의 신장 배설 방해, 메토트렉세이트 신배설 감소로 독성 가능, 페니실린 배설 감소",
+    "doi": "",
+    "pmid": "",
+    "verified": "text",
+    "year": "2018",
+    "checkedAt": "2026-12-11",
+    "url": ""
+   },
+   {
     "id": "harrison-21",
     "org": "McGraw Hill",
     "title": "Harrison's Principles of Internal Medicine, 21st ed. — Chapter 372: Gout and Other Crystal-Associated Arthropathies; Chapter 326: Inflammatory Bowel Disease",
@@ -2786,13 +2814,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "title": "Allopurinol (Zyloprim) prescribing information — Drug interactions: mercaptopurine and azathioprine",
     "kind": "other",
     "citation": "",
-    "checked": "기억·서지만 — 컨테이너에서 원문을 열지 못했다. 병용 시 아자티오프린·6-MP 를 평소의 1/3~1/4 로 감량한다는 문구와 판 연도는 대조하지 않았다",
+    "checked": "본문 대조(PC, DailyMed ZYLOPRIM 라벨 setid 342832b5…, 2009-12 판 — 2026-12-11 미대조 표시 보강). 임상약리: 크산틴 산화효소가 머캅토퓨린을 6-티오요산으로 산화해 불활성화하고, 알로푸리놀이 이를 막아 머캅토퓨린 필요 용량이 최대 75 % 줄 수 있다. 경고·약물 상호작용: 알로푸리놀 300–600 mg/일 병용 시 머캅토퓨린·아자티오프린을 평소의 약 1/3~1/4 로 감량, 이후 치료 반응·독성으로 조정. 6-TGN 이라는 말과 혈구 감시 문구는 라벨에 없다. 라벨 연도는 2009(year 2023 은 옛 기억값)",
     "doi": "",
     "pmid": "",
-    "verified": "citation",
-    "year": "2023",
-    "checkedAt": "2026-09-25",
-    "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=allopurinol"
+    "verified": "text",
+    "year": "2009",
+    "checkedAt": "2026-12-11",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=342832b5-1a32-4bea-bc49-ab0fd152154e"
    },
    {
     "id": "cpic-2019",
@@ -2800,12 +2828,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "title": "CPIC Guideline for Thiopurine Dosing Based on TPMT and NUDT15 Genotypes: 2018 Update",
     "kind": "guideline",
     "citation": "Clin Pharmacol Ther 2019;105(5):1095-1105",
-    "checked": "서지만(기억) — PubMed·doi.org 가 막혀 원문·PMID 를 확인하지 못했다. NUDT15 결핍도 활성 대사물 축적 위험이라는 서술의 근거로만 든다",
+    "checked": "본문 대조(PC, PMC6576267 — 2026-12-11 미대조 표시 보강). NUDT15 는 세포독성 TGTP → 비독성 TGMP, 결핍이면 DNA-TG 증가·독성; 기능 소실 대립유전자는 표준 용량에서 독성 위험이 크다; NUDT15 저대사형은 동아시아계 약 50명에 1명으로 유럽인의 TPMT 저대사형보다 흔해 아시아인 유전형 검사가 특히 의미 있다",
     "doi": "10.1002/cpt.1304",
-    "pmid": "",
-    "verified": "citation",
+    "pmid": "30447069",
+    "verified": "text",
     "year": "2019",
-    "checkedAt": "2026-09-25",
+    "checkedAt": "2026-12-11",
     "url": "https://doi.org/10.1002/cpt.1304"
    }
   ],
@@ -2830,12 +2858,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "A 67-year-old man is brought to the emergency department because of profuse watery diarrhea and vomiting for 4 days followed by difficulty climbing stairs and rising from a chair. He has chronic kidney disease and Crohn disease that has been in remission with azathioprine at the same dose for 3 years; his blood counts were normal 2 months ago. Six weeks ago he was started on a daily medication to prevent recurrent gout attacks, and 10 days ago he began a course of clarithromycin for community-acquired pneumonia. Temperature is 37.9°C, pulse 104/min, and blood pressure 104/66 mm Hg. There is symmetric proximal muscle weakness. Laboratory studies show hemoglobin 9.4 g/dL, leukocyte count 2,100/mm3, platelet count 88,000/mm3, creatinine 3.1 mg/dL (baseline 2.8 mg/dL), creatine kinase 1,650 U/L, and serum uric acid 8.9 mg/dL (8.7 mg/dL six weeks ago). Which of the following drugs is the most likely cause of this patient's current condition?",
     "options": [
      "Allopurinol",
+     "Naproxen",
      "Probenecid",
      "Prednisone",
-     "Colchicine",
-     "Naproxen"
+     "Colchicine"
     ],
-    "answer": 4,
+    "answer": 5,
     "explanation": "바뀐 단서는 신부전(크레아티닌 3.1), CYP3A4·P-당단백 억제제인 클라리트로마이신 병용, 설사가 먼저 오고 근병증(근위부 약화·CK 상승)이 뒤따른 경과, 그리고 요산이 그대로라는 점이다. 콜히친은 P-당단백과 CYP3A4 로 제거되므로 신질환이나 클라리트로마이신이 있으면 쌓인다(해리슨 372장 p.2864). 요산이 떨어지지 않았으니 새 예방약은 요산 강하제가 아니다 — 알로푸리놀(크산틴 산화효소 억제로 6-MP 축적)·프로베네시드는 맞지 않는다. 프레드니손은 골수를 억제하지 않고, 나프록센은 이 경과를 설명하지 못한다.",
     "of": "usmle-2026-0172",
     "changed": "크레아티닌 0.9·요산 저하·설사·근력 약화 없음 → 크레아티닌 3.1·클라리트로마이신 10일 병용·심한 설사 뒤 근력 약화·요산 8.9 그대로 ⇒ 정답이 알로푸리놀에서 콜히친으로",
@@ -2846,13 +2874,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습을 바꿔도 답은 그대로인 변형 — 다른 병·다른 티오퓨린·다른 증상",
     "stem": "A 61-year-old woman comes to the physician because of gum bleeding, easy bruising, and fatigue for 1 week. Her serum uric acid was 9.4 mg/dL two months ago and is now 4.6 mg/dL. She has autoimmune hepatitis that has been controlled for 4 years with prednisone 5 mg daily and mercaptopurine at an unchanged dose, with normal blood counts at every visit; thiopurine methyltransferase activity was normal before mercaptopurine was started. After two gout attacks this year, a new daily medication was added 6 weeks ago to keep her from having further attacks. Temperature is 37.2°C. There are petechiae on both legs. Hemoglobin is 9.1 g/dL, leukocyte count 1,600/mm3 with an absolute neutrophil count of 400/mm3, and platelet count 41,000/mm3. Creatinine and liver enzymes are within normal limits. Which of the following drugs is the most likely cause of this patient's current condition?",
     "options": [
-     "Colchicine",
      "Allopurinol",
-     "Probenecid",
+     "Colchicine",
+     "Prednisone",
      "Indomethacin",
-     "Prednisone"
+     "Probenecid"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "겉모습(성별·기저 질환·아자티오프린 대신 6-MP·출혈 증상·요산을 먼저 제시)은 바뀌었지만 결정적 단서는 그대로다 — 오래 안정적이던 티오퓨린 + 새 통풍 예방약 수주 뒤 세 계열 감소 + 요산 저하 + 정상 TPMT·신기능. 알로푸리놀이 크산틴 산화효소를 막아 6-MP 가 활성 6-TGN 쪽으로 몰렸다. 프로베네시드도 요산을 낮추지만 6-MP 대사를 막지 않고, 콜히친은 신기능 정상이면 쌓일 조건이 약하며 요산을 낮추지 않는다. 프레드니손은 4년간 같은 용량이었다.",
     "of": "usmle-2026-0172",
     "changed": "52세 남자·크론병·아자티오프린·인후통/구내염 → 61세 여자·자가면역 간염·6-MP 직접 복용·잇몸 출혈과 점상출혈, 요산 저하는 먼저 제시 ⇒ 답은 그대로 알로푸리놀",

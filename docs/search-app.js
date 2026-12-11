@@ -233,6 +233,11 @@
   function renderDashboard() {
     if (window.MEDKOS_ANALYTICS && $("dashAnalytics")) {
       window.MEDKOS_ANALYTICS.render($("dashAnalytics"));
+      // 학습 기록이 IndexedDB 에서 아직 안 올라왔으면(learn-store.js) 올라온 뒤 한 번 더 그린다
+      var LS = window.MEDKOS_LEARN_STORE;
+      if (LS && LS.on && LS.isReady && !LS.isReady()) {
+        LS.on(function (what) { if (what === "loaded") window.MEDKOS_ANALYTICS.render($("dashAnalytics")); });
+      }
     }
     var totalAll = (STATS.total || (IDX.docs || []).length) + LESION_DOCS.length;
     $("dashTotal").textContent = "· 총 " + totalAll + "개";

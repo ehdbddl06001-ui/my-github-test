@@ -241,13 +241,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 기전, 다른 뼈 — 대퇴 목 골절 뒤 골두 무혈성 괴사",
     "stem": "A 34-year-old man is brought to the emergency department after a motorcycle collision. Radiographs show a displaced fracture through the subcapital region of the right femoral neck. He undergoes fixation the same day. Fourteen months later he reports progressive groin pain on walking. Radiographs now show patchy sclerosis and flattening of the superior femoral head. Injury to which of the following vessels at the time of the fracture most likely explains this complication?",
     "options": [
-     "Artery of the ligamentum teres",
+     "Superior gluteal artery",
      "Lateral femoral circumflex artery",
-     "Medial femoral circumflex artery",
+     "Artery of the ligamentum teres",
      "Obturator artery",
-     "Superior gluteal artery"
+     "Medial femoral circumflex artery"
     ],
-    "answer": 3,
+    "answer": 5,
     "explanation": "The adult femoral head is supplied mainly by retinacular branches of the medial femoral circumflex artery that run up along the posterosuperior surface of the femoral neck. A displaced subcapital neck fracture tears these vessels, and with little collateral supply the head undergoes avascular necrosis, which appears months later as patchy sclerosis and collapse. The artery of the ligamentum teres (a branch of the obturator artery) supplies only a small part of the head after childhood, and the lateral circumflex and superior gluteal arteries contribute little to the head itself.",
     "of": "",
     "changed": "",
@@ -507,13 +507,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 기전, 다른 겉모습 — X선이 정상인 아이의 손목 손상",
     "stem": "10세 남자아이가 축구를 하다 오른손을 짚고 넘어져 손목이 아프다고 2시간 뒤 왔다. 손목이 약간 부어 있고 원위 요골 성장판 바로 위를 누르면 아파하며, 해부학적 코담배갑 압통은 없다. 손목 앞뒤 · 옆 X선은 정상이고 성장판 넓이도 반대쪽과 같다. 가장 가능성 높은 손상은?",
     "options": [
-     "손목 인대 염좌",
+     "주상골 허리 골절",
      "원위 요골 융기 골절",
-     "원위 요골 생나무 골절",
      "Salter-Harris I 형 원위 요골 골절",
-     "주상골 허리 골절"
+     "손목 인대 염좌",
+     "원위 요골 생나무 골절"
     ],
-    "answer": 4,
+    "answer": 3,
     "explanation": "아이의 성장판은 연골이라 둘레 인대 · 관절주머니보다 약해, 같은 힘에 인대가 늘어나기 전에 성장판이 벌어진다. 벌어짐이 크지 않으면 X선이 정상이므로 성장판 위의 국소 압통이 Salter-Harris I 형의 단서다. 융기 · 생나무 골절은 X선에 피질 융기 · 단절이 보여야 하고, 코담배갑 압통이 없어 주상골 골절 가능성은 낮다. 인대 염좌는 아이에서 성장판 손상을 배제한 뒤에 붙이는 진단이다.",
     "of": "",
     "changed": "",

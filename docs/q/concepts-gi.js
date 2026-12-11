@@ -302,10 +302,10 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "A 34-year-old man is brought to the emergency department by his partner, who found empty packets of an over-the-counter analgesic 6 hours after he took them during an argument. He has mild nausea. Vital signs, examination, serum aminotransferases, and INR are normal. A serum drug level drawn at 4 hours is above the treatment line on the nomogram, and intravenous N-acetylcysteine is started. This drug prevents hepatocellular necrosis primarily by which of the following mechanisms?",
     "options": [
      "Adsorbing unabsorbed drug remaining in the stomach",
-     "Blocking the cytochrome P450 isoenzyme that oxidizes the drug",
+     "Inducing sulfotransferase enzymes to increase sulfate conjugation",
      "Accelerating renal excretion of the unchanged parent drug",
      "Supplying sulfhydryl groups that restore hepatic glutathione, which conjugates the reactive metabolite NAPQI",
-     "Inducing sulfotransferase enzymes to increase sulfate conjugation"
+     "Blocking the cytochrome P450 isoenzyme that oxidizes the drug"
     ],
     "answer": 4,
     "explanation": "N-acetylcysteine supplies sulfhydryl donor groups that replete glutathione, which detoxifies NAPQI to mercapturic acid before it binds covalently to hepatocyte proteins. Changing the patient, the setting and the time (6 rather than 10 hours) does not change the key clue — a level above the treatment line with NAC started — so the mechanism answer is the same. Normal aminotransferases early do not exclude injury, which appears 24–48 hours later.",
@@ -1106,10 +1106,10 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "26세 여자가 3개월간 하루 6~8번의 피 섞인 묽은 변과 뒤무직, 아랫배 쥐어짜는 통증으로 왔다. 체중은 2 kg 줄었다. 항문 주위는 정상이다. 대장내시경에서 직장부터 하행결장까지 끊김 없이 이어지는 미만성 발적·과립상 점막이 보이고 건드리면 쉽게 피가 난다. 말단회장은 정상이다. 생검에서 움샘 농양과 움샘 구조 변형이 보이고 육아종은 없다. 대변 배양과 아메바 검사는 음성이다. 가장 가능성이 높은 진단은?",
     "options": [
      "궤양성대장염",
-     "크론병",
-     "과민성장증후군",
      "장결핵",
-     "아메바성 대장염"
+     "아메바성 대장염",
+     "과민성장증후군",
+     "크론병"
     ],
     "answer": 1,
     "explanation": "직장부터 근위로 연속된 점막 국한 염증, 혈성 설사·뒤무직, 회장 정상, 육아종 없음은 궤양성대장염이다 [[harrison-21: 326장 p.2474–2475]]. 원래 문항처럼 말단회장 침범·건너뛰는 궤양·조약돌 점막·비건락성 육아종이 있으면 크론병이다 — 분포와 조직이 답을 가른다. 감염 검사 음성으로 아메바성 대장염을 낮춘다.",
@@ -1122,13 +1122,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 항문 누공으로 온 청소년",
     "stem": "17세 여자가 반복되는 항문 주위 고름과 1년간 7 kg 의 체중감소로 왔다. 가끔 오른쪽 아랫배가 아프고 피 없는 묽은 변을 본다. 항문 주위에 누공 구멍이 두 개 있다. CT 장조영술에서 말단회장 벽이 두꺼워지고, 대장내시경에서는 말단회장과 상행결장에 세로 궤양이 있으며 그 사이 직장·S결장은 정상이다. 생검에서 괴사 없는 육아종이 보이고, 인터페론감마 분비검사는 음성이다. 가장 가능성이 높은 진단은?",
     "options": [
-     "장결핵",
-     "궤양성대장염",
      "크론병",
+     "궤양성대장염",
      "과민성장증후군",
-     "예르시니아 장염"
+     "예르시니아 장염",
+     "장결핵"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "주소가 항문 누공과 체중감소로 바뀌었어도 결정 단서는 같다 — 말단회장 침범, 정상 점막을 사이에 둔 건너뛰는 병변, 직장 보존, 비건락성 육아종, 항문 주위 병변은 크론병이다 [[harrison-21: 326장 p.2474–2475]]. 장결핵은 건락성 육아종이 특징이고 결핵 검사가 음성이다. 궤양성대장염은 직장부터 연속되며 누공을 만들지 않는다.",
     "of": "kmle-2026-0071",
     "changed": "나이·성별(17세 여자)·주소(체중감소·성장 둔화와 항문 주위 누공을 먼저 제시)·검사 순서(CT 장조영 뒤 내시경)를 바꾸고 「말단회장·건너뛰는 병변·비건락성 육아종」은 그대로 → 답은 여전히 크론병",
@@ -2024,12 +2024,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "61세 여자가 알코올 간경변으로 복수가 있어 이뇨제를 먹던 중 열과 가벼운 복부 불편감으로 입원했다. 입원 때 복수 다형핵 백혈구 1,200/μL, 총단백 0.7 g/dL, 포도당 118 mg/dL, 젖산탈수소효소 120 IU/L(혈청 정상 상한 250), 그람 염색에서 그람 음성 막대균 한 종류가 보여 세포탁심과 알부민을 시작했다. 48시간이 지났지만 체온 38.2 ℃ 로 열이 남아 있고 복부 압통은 그대로이며 혈압 104/62 mmHg, 맥박 96회/분이다. 다음으로 시행할 검사로 가장 적절한 것은?",
     "options": [
      "복수 세포진 검사",
-     "복수 재천자",
      "상부 위장관 내시경",
-     "복수 결핵균 PCR",
-     "간 생검"
+     "복수 재천자",
+     "간 생검",
+     "복수 결핵균 PCR"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "단백이 낮고 포도당·LDH 가 정상이며 한 균만 보여 입원 때는 전형적 자발성 세균 복막염이었고, 원 문항처럼 즉시 CT 로 천공을 찾을 단서가 없었다. 그러나 48시간 치료에도 좋아지지 않으면 재천자로 호중구가 충분히 줄었는지 보아 치료 실패와 이차성 복막염 가능성을 다시 판단한다.",
     "of": "kmle-2026-1964",
     "changed": "이차성 기준·여러 균 → 단백 0.7 g/dL·포도당 정상·그람 음성 막대균 한 종류의 전형적 자발성 복막염에 48시간 치료 뒤 열·호중구가 그대로 — 정답이 복부 CT 에서 48시간 뒤 복수 재천자로 바뀐다",
@@ -2040,13 +2040,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "다른 인물·다른 첫 증상의 같은 이차성 복막염",
     "stem": "66세 여자가 하루 전부터 말이 어눌하고 헛소리를 해서 가족이 데려왔다. 알코올 간경변으로 복수가 있어 이뇨제를 먹는다. 체온 38.6 ℃, 혈압 98/60 mmHg, 맥박 112회/분이고, 배가 불러 있으며 누르면 전체적으로 아파한다. 진단적 복수천자를 하고 정맥 항생제를 시작했다. 복수 그람 염색에서 그람 음성 막대균·그람 양성 알균이 함께 보이고, 복수 젖산탈수소효소 540 IU/L(혈청 정상 상한 250), 포도당 28 mg/dL, 총단백 2.2 g/dL, 다형핵 백혈구 6,100/μL 이다. 다음으로 시행할 검사로 가장 적절한 것은?",
     "options": [
-     "복부 조영증강 CT",
-     "48시간 뒤 복수 재천자",
      "뇌 자기공명영상",
+     "복부 조영증강 CT",
+     "혈청 암모니아 측정",
      "복수 세포진 검사",
-     "혈청 암모니아 측정"
+     "48시간 뒤 복수 재천자"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "혼돈으로 왔지만 열·복부 압통과 복수 호중구 6,100/μL 는 세균 복막염이고, 단백 > 1 g/dL·포도당 < 50 mg/dL·LDH 상승에 여러 균까지 보여 이차성 복막염이다. 혼돈은 감염이 부른 간성뇌증으로 설명된다. 천공·농양을 찾아 수술 여부를 정해야 하므로 즉시 복부 CT 를 찍고 외과에 알린다.",
     "of": "kmle-2026-1964",
     "changed": "58세 남자·B형 간염 간경변 → 66세 여자·알코올 간경변, 복통이 먼저가 아니라 혼돈으로 내원, 검사 제시 순서를 바꿈 — 이차성 기준과 여러 균이라는 결정적 단서는 그대로라 답은 복부 CT",

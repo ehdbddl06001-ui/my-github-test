@@ -11,10 +11,10 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
   "seeAlso": [
    "Oncology"
   ],
-  "version": 2,
-  "updated": "2026-11-26",
+  "version": 3,
+  "updated": "2026-12-11",
   "reviewStatus": "unreviewed",
-  "hash": "d7fea5d683791f1f",
+  "hash": "0df92e60ba29ec96",
   "summary": [
    "결론: 급성 전골수구 백혈병이 의심되면 PML-RARA 확진 전에 올-트랜스 레티노산(ATRA)을 바로 시작한다.",
    "시험 단서: 잇몸 출혈·멍 + 범혈구감소, 아우어 소체 다발(faggot cell)의 전골수구, 섬유소원 저하·D-이합체 상승.",
@@ -124,7 +124,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    {
     "title": "판단 — 왜 확진 전에 ATRA 인가",
     "deep": false,
-    "html": "<ul>\n<li>급성 전골수구 백혈병(APL)의 출혈 합병증은 DIC 에서 오고, 위장관·폐·두개내 출혈로 죽을 수 있다 <sup>[1 109장 p.828]</sup>. 그래서 응급은 백혈병 세포 수가 아니라 응고병증이다.</li>\n<li>ATRA 는 PML-RARA 로 멈춘 분화를 풀어 DIC 를 줄인다 <sup>[1 109장 p.834]</sup>. 유전자 결과는 며칠 걸리므로 형태와 DIC 로 의심되면 먼저 시작한다 <sup>[2†]</sup>.</li>\n<li>혈소판·동결침전제제 보충은 「대신」이 아니라 「함께」다 — 원인을 끄는 약과 빠진 재료를 채우는 처치가 짝을 이룬다.</li>\n</ul>",
+    "html": "<ul>\n<li>급성 전골수구 백혈병(APL)의 출혈 합병증은 DIC 에서 오고, 위장관·폐·두개내 출혈로 죽을 수 있다 <sup>[1 109장 p.828]</sup>. 그래서 응급은 백혈병 세포 수가 아니라 응고병증이다.</li>\n<li>ATRA 는 PML-RARA 로 멈춘 분화를 풀어 DIC 를 줄인다 <sup>[1 109장 p.834]</sup>. 유전자 결과는 며칠 걸리므로 형태와 DIC 로 의심되면 먼저 시작한다 <sup>[2 Initiation of ATRA]</sup>.</li>\n<li>혈소판·동결침전제제 보충은 「대신」이 아니라 「함께」다 — 원인을 끄는 약과 빠진 재료를 채우는 처치가 짝을 이룬다.</li>\n</ul>",
     "issue": false
    },
    {
@@ -148,7 +148,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    {
     "title": "권고와 예외",
     "deep": false,
-    "html": "<ul>\n<li>치료 뒤 PML-RARA PCR 로 추적한다 — 신호가 사라지면 장기 무병 생존, 남거나 다시 나오면 재발을 예고한다 <sup>[1 109장 p.834]</sup>.</li>\n<li>첫 관해에서 동종 이식의 자리는 없다 — 다른 AML 의 위험도별 공고 치료와 다르다 <sup>[2†]</sup>.</li>\n</ul>",
+    "html": "<ul>\n<li>치료 뒤 PML-RARA PCR 로 추적한다 — 신호가 사라지면 장기 무병 생존, 남거나 다시 나오면 재발을 예고한다 <sup>[1 109장 p.834]</sup>.</li>\n<li>첫 관해의 공고 치료는 ATRA·ATO(또는 화학요법)이고, 이식은 공고 뒤 분자 지속·재발에서 검토한다 — 다른 AML 의 위험도별 공고 치료와 다르다 <sup>[2 공고 · Management after consolidation]</sup>.</li>\n</ul>",
     "issue": false
    },
    {
@@ -172,7 +172,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
       "의심 단계",
       "형태 + DIC, 유전자 결과 대기",
       "ATRA 즉시 + 혈소판·동결침전제제",
-      "<sup>[1 109장 p.834]</sup> <sup>[2†]</sup>"
+      "<sup>[1 109장 p.834]</sup> <sup>[2 의심 환자 접근 — 권고 1]</sup>"
      ],
      [
       "저위험",
@@ -194,7 +194,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    {
     "contrast": "「백혈병 = 이식」 vs 응급은 응고병증",
     "point": "동종 조혈모세포이식은 관해 뒤 재발 위험이 높은 다른 급성 골수성 백혈병의 공고 치료다. 급성 전골수구 백혈병은 ATRA·비소 삼산화물로 약 85 % 가 장기 생존하는 가장 잘 낫는 아형이라 첫 관해 이식의 자리가 없고, 지금 사람을 죽이는 것은 DIC 출혈이다.",
-    "exception": "재발해 두 번째 관해를 얻은 환자에서는 이식을 검토한다 <sup>[2†]</sup>.",
+    "exception": "재발해 두 번째 관해를 얻은 환자에서는 이식을 검토한다 <sup>[2 재발 치료 — 2차 관해는 이식(자가 우선) 등 강화]</sup>.",
     "cites": "<sup>[1]</sup> <sup>[2†]</sup>"
    },
    {
@@ -211,8 +211,8 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    }
   ],
   "diagramNotes": [
-   "PML-RARA 결과(수일)를 기다리지 않는다 — 형태와 DIC 로 의심되면 ATRA 부터 <sup>[2†]</sup>.",
-   "보충 목표(지침): 혈소판 &gt; 30,000–50,000/μL, 섬유소원 &gt; 100–150 mg/dL <sup>[2†]</sup>.",
+   "PML-RARA 결과(수일)를 기다리지 않는다 — 형태와 DIC 로 의심되면 ATRA 부터 <sup>[2 Initiation of ATRA]</sup>.",
+   "보충 목표(지침): 혈소판 &gt; 30,000–50,000/μL, 섬유소원 &gt; 100–150 mg/dL <sup>[2 응고병증 관리 권고]</sup>.",
    "ATRA 시작 뒤 3주 안의 발열·호흡곤란·폐침윤·체액 저류는 분화 증후군 — 스테로이드, 중증이면 ATRA 를 잠시 멈춘다."
   ],
   "criteria": [],
@@ -237,12 +237,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "title": "Management of acute promyelocytic leukemia: updated recommendations from an expert panel of the European LeukemiaNet",
     "kind": "guideline",
     "citation": "Sanz MA, Fenaux P, Tallman MS, et al. Blood 2019;133(15):1630–1643",
-    "checked": "서지만 — 루틴 컨테이너가 PubMed·저널 사이트를 막아 원문 미대조. 의심 즉시 ATRA 시작, 혈소판·섬유소원 보충 목표, 항섬유소용해제·헤파린 비권고, 첫 관해 이식 비적응은 기억에 근거하며 사람 대조가 필요하다. 서지·권호·DOI 도 기억이다(학습서 워크플로가 DOI 로 PMID 를 찾는다)",
+    "checked": "본문 대조(2026-12-11, PMC 전문) — 의심되면 의학적 응급으로 즉시 입원, 의심 시점에 ATRA 즉시 시작(Ib–A; 유전·분자 결과가 뒷받침하지 않으면 중단), 의심 즉시 섬유소원/동결침전제제 · 혈소판 · 신선동결혈장 수혈로 섬유소원 >100–150 mg/dL · 혈소판 >30–50×10⁹/L · INR 유지; 공고는 ATRA+ATO 또는 화학요법, 공고 뒤 분자 지속·분자 재발은 이식을 포함한 추가 치료, 2차 관해는 이식(자가 우선) 또는 화학요법으로 강화",
     "doi": "10.1182/blood-2019-01-894980",
-    "pmid": "",
-    "verified": "citation",
+    "pmid": "30803991",
+    "verified": "text",
     "year": "2019",
-    "checkedAt": "2026-11-24",
+    "checkedAt": "2026-12-11",
     "url": "https://doi.org/10.1182/blood-2019-01-894980"
    }
   ],
@@ -262,13 +262,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 출혈·범혈구감소, 그러나 DIC 가 없고 림프모구인 경우",
     "stem": "24세 남자가 2주 전부터 피곤하고 팔다리에 멍이 잘 들어서 왔다. 체온 37.8 ℃, 맥박 98회/분. 목에 1–2 cm 림프절이 여러 개 만져지고 비장이 늑골 아래 2 cm 만져진다. 백혈구 38,000/μL(모세포 80 %), 혈색소 8.6 g/dL, 혈소판 31,000/μL, PT(INR) 1.1, aPTT 31초, 섬유소원 290 mg/dL. 말초혈액 도말에서 세포질이 적고 과립과 아우어 소체가 없는 모세포가 대부분이다. 유세포 분석에서 CD19·CD10·TdT 양성, MPO 음성이다. 가장 적절한 치료는?",
     "options": [
+     "동결침전제제 투여",
      "올-트랜스 레티노산 경구",
      "비소 삼산화물 정맥 주사",
      "스테로이드를 포함한 다제 관해 유도 항암 치료",
-     "동결침전제제 투여",
      "동종 조혈모세포이식 의뢰"
     ],
-    "answer": 3,
+    "answer": 4,
     "explanation": "원 문항과 달리 아우어 소체가 없고 CD19·CD10·TdT 양성·MPO 음성이라 B세포 급성 림프모구 백혈병이며, 섬유소원·PT 가 정상이라 DIC 도 없다. ATRA·비소 삼산화물은 PML-RARA 를 겨누는 약이라 자리가 없고, 스테로이드를 포함한 다제 관해 유도가 답이다. 섬유소원이 정상이라 동결침전제제가 필요 없고, 이식은 관해 뒤 위험도에 따라 정한다.",
     "of": "kmle-2026-1968",
     "changed": "도말이 단조로운 모세포(아우어 소체 없음)·섬유소원 정상, 유세포 CD19·CD10·TdT 양성 → 급성 림프모구 백혈병이라 ATRA 의 자리가 없고, 정답이 ATRA 에서 다제 관해 유도 항암 치료로 바뀐다",
@@ -279,13 +279,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "코피·혈뇨로 온 남자, 같은 형태·DIC 단서",
     "stem": "35세 남자가 3일 동안 멎지 않는 코피와 붉은 소변으로 응급실에 왔다. 몸통에 반상 출혈이 흩어져 있다. 혈압 118/74 mmHg, 맥박 108회/분, 체온 37.2 ℃. 섬유소원 70 mg/dL, D-이합체 15 μg/mL FEU, PT(INR) 1.9, 백혈구 3,200/μL, 혈색소 7.9 g/dL, 혈소판 18,000/μL. 말초혈액 도말에서 거친 과립이 가득하고 핵이 두 엽으로 접힌 세포가 많으며, 일부 세포에 아우어 소체가 다발로 모여 있다. 골수 검사와 PML-RARA 검사 결과는 4일 뒤에 나온다. 혈소판과 동결침전제제를 주고 있다. 지금 함께 시작할 치료로 가장 적절한 것은?",
     "options": [
-     "트라넥삼산 정맥 주사",
-     "올-트랜스 레티노산 경구",
+     "시타라빈 단독 투여",
      "저분자량 헤파린 피하 주사",
-     "결과 확인 뒤 치료 결정",
-     "시타라빈 단독 투여"
+     "올-트랜스 레티노산 경구",
+     "트라넥삼산 정맥 주사",
+     "결과 확인 뒤 치료 결정"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "환자와 출혈 부위는 달라도 아우어 소체 다발을 가진 비정상 전골수구, 섬유소원 70 mg/dL 의 DIC, 유전자 결과 대기라는 단서는 같다. 조기 사망은 DIC 출혈이므로 확진을 기다리지 않고 ATRA 를 시작한다. 백혈구 3,200/μL 라 저위험군이며, 트라넥삼산·헤파린은 이득이 증명되지 않았고 세포독성 약만 먼저 쓰면 DIC 가 악화한다.",
     "of": "kmle-2026-1968",
     "changed": "42세 여자의 잇몸 출혈 → 산후가 아닌 35세 남자의 코피·혈뇨, 검사 제시 순서·수치를 바꿈 — 아우어 소체 다발 전골수구 + 섬유소원 저하 DIC + 유전자 결과 대기라는 결정적 단서는 그대로라 답은 ATRA 즉시",
@@ -966,13 +966,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 무증상 소구성 빈혈, 그러나 철 지표가 정상인 경우",
     "stem": "A 63-year-old man comes to the physician for follow-up after a routine blood count showed anemia. He feels well and exercises regularly. He has had no black stools, visible blood in the stool, or weight loss. He eats a mixed diet, takes no medications, and had a normal colonoscopy 2 years ago. His parents emigrated from southern Italy, and his brother has 'mild anemia that never needed treatment.' Vital signs are within normal limits, and examination shows no pallor or splenomegaly. Laboratory studies show a hemoglobin of 11.9 g/dL, mean corpuscular volume of 64 μm3, red blood cell count of 6.1 million/mm3, red cell distribution width of 13.1%, serum ferritin of 140 ng/mL, and transferrin saturation of 32%. A peripheral smear shows microcytic, hypochromic cells with target cells. Which of the following is the most appropriate next step in evaluation?",
     "options": [
+     "Oral ferrous sulfate and repeat complete blood count in 3 months",
+     "Bone marrow aspiration with iron stain",
      "Colonoscopy and upper endoscopy",
      "Hemoglobin electrophoresis",
-     "Oral ferrous sulfate and repeat complete blood count in 3 months",
-     "Fecal immunochemical test",
-     "Bone marrow aspiration with iron stain"
+     "Fecal immunochemical test"
     ],
-    "answer": 2,
+    "answer": 4,
     "explanation": "The changed clue is the iron panel: ferritin and transferrin saturation are normal, RDW is normal, and the red cell count is high despite marked microcytosis — the pattern of thalassemia trait rather than iron deficiency [[harrison-22: 102장 p.767]]. Without iron deficiency there is no blood loss to trace, so endoscopy and stool testing are not indicated (his colonoscopy is also recent), and iron would only add to normal stores. Hemoglobin electrophoresis characterizes the trait; a bone marrow iron stain is unnecessary when serum iron studies are clear.",
     "of": "usmle-2026-0293",
     "changed": "ferritin 6·트랜스페린 포화도 5 %·RDW 증가 → ferritin 140·포화도 32 %·RDW 정상·적혈구 수 6.1백만(철결핍이 아님) ⇒ 정답이 양방향 내시경에서 혈색소 전기영동으로",
@@ -983,13 +983,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "FIT 음성을 가지고 온 폐경 여성",
     "stem": "A 58-year-old woman comes to the physician because of 2 months of fatigue and a craving to chew ice. Her last menstrual period was 6 years ago, and she has had no postmenopausal vaginal bleeding. She eats meat and fish regularly. She has had no abdominal pain, change in bowel habits, black stools, or blood in the stool. A fecal immunochemical test she completed 1 month ago at a health fair was negative. She takes no aspirin, nonsteroidal anti-inflammatory drugs, or anticoagulants. The conjunctivae are pale, and the abdomen is soft without masses. Pelvic examination is normal. Laboratory studies show a hemoglobin of 9.4 g/dL, mean corpuscular volume of 70 μm3, red cell distribution width of 18.5%, platelet count of 470,000/mm3, serum ferritin of 5 ng/mL, and transferrin saturation of 4%. Which of the following is the most appropriate next step in evaluation?",
     "options": [
+     "Transvaginal ultrasonography",
      "Repeat fecal immunochemical test in 1 year",
-     "Hemoglobin electrophoresis",
-     "Colonoscopy and upper endoscopy",
      "Oral ferrous sulfate and repeat complete blood count in 3 months",
-     "Transvaginal ultrasonography"
+     "Colonoscopy and upper endoscopy",
+     "Hemoglobin electrophoresis"
     ],
-    "answer": 3,
+    "answer": 4,
     "explanation": "The deciding clues are unchanged: a low ferritin and transferrin saturation with a high RDW prove iron deficiency, and in a postmenopausal woman with no menstrual or dietary explanation the source is presumed gastrointestinal [[harrison-22: 102장 p.765]]. A negative screening FIT does not exclude an intermittently bleeding colon cancer or an upper GI lesion, so both colonoscopy and upper endoscopy are needed while iron is started. Electrophoresis does not address a proven iron deficiency, and there is no postmenopausal bleeding to prompt pelvic imaging.",
     "of": "usmle-2026-0293",
     "changed": "63세 남자의 운동 시 호흡곤란 → 58세 폐경 여성의 얼음 씹기(pagophagia)·피로, FIT 음성 결과를 먼저 제시, 가족력 대신 채식 아닌 식사 — ferritin 낮은 철결핍 + 남성·폐경 여성이라는 결정적 단서는 그대로라 답은 양방향 내시경",
@@ -1753,11 +1753,11 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 월경과다 철결핍, 그러나 흉통·저혈압이 생긴 경우",
     "stem": "46세 여자가 오늘 아침 계단을 오르다 가슴을 쥐어짜는 통증과 함께 잠깐 정신을 잃어 응급실에 왔다. 자궁근종으로 2년 전부터 월경량이 많았고, 이번 월경은 5일째 패드를 한 시간마다 갈 만큼 많다. 경구 철분제는 위장관 부작용으로 먹지 못했다. 혈압 84/50 mmHg, 맥박 128회/분, 결막이 창백하다. 혈색소 6.1 g/dL, 평균적혈구용적 66 fL, 페리틴 3 ng/mL. 심전도에서 V4–V6 의 ST 분절 하강이 보인다. 지금 빈혈 치료로 가장 적절한 것은?",
     "options": [
-     "경구 철분제 재개",
-     "농축적혈구 수혈",
      "정맥 철분 주사",
+     "농축적혈구 수혈",
      "적혈구생성인자 주사",
-     "엽산과 비타민 B12 보충"
+     "엽산과 비타민 B12 보충",
+     "경구 철분제 재개"
     ],
     "answer": 2,
     "explanation": "원인은 같은 월경과다 철결핍이지만 흉통·실신·저혈압·빈맥과 ST 하강이 있어 산소 운반이 지금 부족한 혈역학 불안정 상태다. 철결핍빈혈도 혈역학 불안정·빠른 악화가 있으면 수혈한다. 정맥 철분은 혈색소를 며칠~몇 주에 걸쳐 올리므로 지금의 허혈을 풀지 못하고, 안정된 뒤 이어서 준다.",
@@ -1770,13 +1770,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "자궁선근증 수술을 앞둔 다른 여자, 같은 결정적 단서",
     "stem": "39세 여자가 한 달 전부터 어지럽고 쉽게 지쳐서 왔다. 자궁선근증으로 월경량이 많아 4주 뒤 자궁절제술이 잡혀 있다. 두 달 전 처방받은 경구 철분제는 설사와 구역으로 일주일 만에 끊었고, 액상 철분제로 바꿨어도 같은 증상으로 먹지 못했다. 혈압 122/76 mmHg, 맥박 88회/분. 흉통·실신은 없고 심장 질환은 없다. 혈색소 8.4 g/dL, 평균적혈구용적 70 fL, 트랜스페린 포화도 5 %, 페리틴 6 ng/mL, 크레아티닌 0.6 mg/dL. 수술 전 빈혈 치료로 가장 적절한 것은?",
     "options": [
+     "엽산 보충",
+     "적혈구생성인자 주사",
      "경구 철분제 용량을 늘려 재개",
      "농축적혈구 2단위 수혈",
-     "정맥 철분 주사",
-     "적혈구생성인자 주사",
-     "엽산 보충"
+     "정맥 철분 주사"
     ],
-    "answer": 3,
+    "answer": 5,
     "explanation": "환자·질환·검사 값은 달라도 철결핍빈혈 + 두 경구 제제 모두 불내성 + 출혈 지속 + 6주 안의 수술 + 안정된 활력이라는 단서가 같다. 정맥 철분은 경구 불내성과 수술 전 빠른 교정에 쓰고, 수술이 6주 안이면 정맥 경로를 우선한다. 안정적이라 수혈하지 않고, 철이 없는데 적혈구생성인자는 반응하지 않는다.",
     "of": "kmle-2026-2000",
     "changed": "45세 여자·근종절제술 6주 뒤·속쓰림 → 39세 여자·자궁선근증 자궁절제술 4주 뒤·설사와 구역, 검사 수치·제시 순서를 바꿈 — 경구 불내성 + 출혈 지속 + 임박한 수술 + 안정된 활력이라는 단서는 그대로라 답은 정맥 철분",
@@ -2464,13 +2464,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "잠두 섭취 뒤 급성 용혈",
     "stem": "24세 남자가 이틀 전 잠두(누에콩) 요리를 먹은 뒤부터 기운이 없고 허리가 아프며 소변이 콜라색이 되어 왔다. 예전에 비슷한 일은 없었다. 공막에 황달이 있다. 혈압 116/70 mmHg, 맥박 108회/분, 호흡 18회/분, 체온 36.9 ℃. 혈색소 7.6 g/dL, 망상적혈구 6.2 %, 백혈구 7,800/μL, 혈소판 245,000/μL, 젖산탈수소효소 1,120 IU/L, 간접 빌리루빈 3.1 mg/dL, 합토글로빈 < 10 mg/dL, 직접 항글로불린 검사 음성. 말초혈액 도말에서 가장자리가 떨어져 나간 적혈구와 혈색소가 한쪽으로 몰린 적혈구가 보인다. 회복 뒤 진단을 위해 가장 적절한 검사는?",
     "options": [
+     "혈색소 전기영동",
      "말초혈액 유세포분석",
-     "골수 흡인 · 생검",
-     "삼투압 취약성 검사",
      "포도당-6-인산 탈수소효소 활성",
-     "혈색소 전기영동"
+     "골수 흡인 · 생검",
+     "삼투압 취약성 검사"
     ],
-    "answer": 4,
+    "answer": 3,
     "explanation": "원 문항은 만성 혈관 내 용혈에 범혈구감소와 간정맥 혈전이 겹쳐 PNH(유세포분석)였다. 여기서는 잠두라는 산화 유발 요인 뒤의 급성 용혈이고, 백혈구 · 혈소판이 정상이며 혈전이 없고, 도말에 물린 세포 · 반쪽 유령 세포가 있어 G6PD 결핍이다. 급성기에는 젊은 적혈구가 많아 효소 활성이 정상으로 나올 수 있어 회복 뒤 잰다.",
     "of": "kmle-2026-1967",
     "changed": "3개월의 아침 혈색소뇨 · 범혈구감소 · 간정맥 혈전 → 지중해 출신 남성이 잠두를 먹은 이틀 뒤 생긴 급성 용혈 · 물린 세포, 백혈구 · 혈소판 정상, 혈전 없음 — G6PD 결핍이라 (급성기 뒤) G6PD 활성 검사가 답이 된다",
@@ -2481,13 +2481,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "장간막 정맥 혈전이 있는 27세 여자",
     "stem": "27세 여자가 반년 동안 배가 쥐어짜듯 아픈 일이 되풀이되다 1주 전 다른 병원 CT 에서 장간막 정맥 혈전을 진단받아 항응고제를 시작했다. 요즘 숨이 차고 피곤하며, 아침 첫 소변이 진한 갈색일 때가 있다. 약물 복용력 · 수혈력 · 가족력은 없다. 혈압 110/68 mmHg, 맥박 102회/분, 호흡 18회/분, 체온 36.6 ℃. 결막이 창백하다. 직접 항글로불린 검사 음성, 혈색소 7.9 g/dL, 망상적혈구 5.1 %, 백혈구 2,900/μL, 혈소판 86,000/μL, 젖산탈수소효소 1,980 IU/L, 합토글로빈 < 10 mg/dL, 소변 헤모시데린 양성. 말초혈액 도말에 파편적혈구 · 구상적혈구가 없다. 진단을 위해 가장 적절한 검사는?",
     "options": [
-     "혈색소 전기영동",
-     "삼투압 취약성 검사",
-     "골수 흡인 · 생검",
      "말초혈액 유세포분석",
-     "포도당-6-인산 탈수소효소 활성"
+     "삼투압 취약성 검사",
+     "혈색소 전기영동",
+     "포도당-6-인산 탈수소효소 활성",
+     "골수 흡인 · 생검"
     ],
-    "answer": 4,
+    "answer": 1,
     "explanation": "성별 · 나이 · 혈전 자리가 달라도 항글로불린 음성 혈관 내 용혈(헤모시데린뇨 · 합토글로빈 소실) · 범혈구감소 · 배 안 정맥 혈전이 겹치면 PNH 다. 반복 복통도 배 안 정맥 혈전이나 혈관 내 용혈에 따른 산화질소 고갈로 올 수 있다. CD55 · CD59 결손 세포를 말초혈액 유세포분석으로 확인한다.",
     "of": "kmle-2026-1967",
     "changed": "31세 남자 간정맥 혈전 → 27세 여자 반복 복통과 장간막 정맥 혈전, 검사 제시를 바꿈 — 항글로불린 음성 혈관 내 용혈 · 범혈구감소 · 특이 부위 혈전이라는 단서는 그대로라 답은 유세포분석",
@@ -2983,7 +2983,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
   "version": 2,
   "updated": "2026-12-01",
   "reviewStatus": "unreviewed",
-  "hash": "9553292e474a279e",
+  "hash": "0a7fc2cb8a8f7867",
   "summary": [
    "결론: 미세혈관병성 용혈 + 혈소판감소 + 정상 PT · aPTT → TTP 로 보고 즉시 혈장교환(+ 글루코코르티코이드).",
    "시험 단서: 도말의 분열적혈구(schistocytes) · LDH 상승 · 합토글로빈 소실 · 직접 항글로불린 음성 + 신경 증상 · 발열.",
@@ -3209,12 +3209,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "title": "ISTH guidelines for treatment of thrombotic thrombocytopenic purpura",
     "kind": "guideline",
     "citation": "Zheng XL, Vesely SK, Cataland SR, et al. J Thromb Haemost 2020;18(10):2496-2502 (문항 해설에 적힌 서지)",
-    "checked": "서지만 — 혈소판 수혈 회피 서술의 근거로 둔다. 이 컨테이너는 PubMed · doi 를 막아 원문을 대조하지 못했다(PMID · DOI 미확인, url 은 학술지 첫 화면)",
-    "doi": "",
-    "pmid": "",
+    "checked": "2026-12-11 PMC 전문 확인 — 이 치료 지침의 권고(혈장교환 · 스테로이드 · 리툭시맙 · 카플라시주맙 등)에는 혈소판 수혈에 관한 권고가 없다. 해리슨 22판 120장 p.925 TTP 치료 절에도 없다. 혈소판 수혈 회피 서술은 다른 출처가 필요해 [[?isth-ttp-2020]] 표시를 남긴다",
+    "doi": "10.1111/jth.15010",
+    "pmid": "32914526",
     "verified": "citation",
     "year": "2020",
-    "checkedAt": "2026-11-30",
+    "checkedAt": "2026-12-11",
     "url": "https://www.jthjournal.org/"
    }
   ],
@@ -3253,11 +3253,11 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 용혈 없는 고립 혈소판감소",
     "stem": "26세 여자가 사흘 전부터 다리에 붉은 점이 생기고 오늘 잇몸에서 피가 나서 왔다. 열은 없고 의식은 명료하다. 혈압 118/74 mmHg, 맥박 82회/분, 체온 36.7 ℃ 이다. 혈색소 13.1 g/dL, 백혈구 6,800/mm³, 혈소판 8,000/mm³, 망상적혈구 1 %, 젖산탈수소효소 180 U/L, 크레아티닌 0.7 mg/dL 이다. PT · aPTT 는 정상이다. 말초혈액도말에서 적혈구 모양은 정상이고 혈소판 수가 줄었으며 큰 혈소판이 보인다. 가장 적절한 치료는?",
     "options": [
-     "혈장교환",
+     "비장절제술",
      "글루코코르티코이드",
-     "헤파린 정맥 주사",
      "혈액투석",
-     "비장절제술"
+     "혈장교환",
+     "헤파린 정맥 주사"
     ],
     "answer": 2,
     "explanation": "분열적혈구 · 용혈 소견이 없고 혈소판만 줄어 미세혈관병성 용혈이 아니다 — TTP 의 근거가 사라졌다 [[harrison-22: 120장 p.924]]. 점막 출혈이 있는 고립 혈소판감소는 면역혈소판감소증의 첫 치료(글루코코르티코이드 ± 면역글로불린)로 간다. 원래 문항은 분열적혈구 · 용혈 · 신경 증상이 있어 혈장교환이 답이었다. 비장절제는 첫 치료가 아니다.",
@@ -3270,13 +3270,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 국소 신경 증상으로 온 남자",
     "stem": "45세 남자가 오늘 아침 갑자기 오른팔이 저리고 머리가 아파 왔다. 이틀 전부터 미열과 피로가 있었고 설사는 없었다. 혈압 138/86 mmHg, 맥박 98회/분, 체온 37.8 ℃ 이다. 혈색소 9.0 g/dL, 혈소판 18,000/mm³, 망상적혈구 5 %, 젖산탈수소효소 980 U/L, 합토글로빈 측정 하한 미만, 크레아티닌 1.2 mg/dL 이다. PT · aPTT 는 정상이고 직접 항글로불린 검사는 음성이다. 말초혈액도말에 분열적혈구가 많다. 뇌 CT 에 출혈은 없다. ADAMTS13 활성도 검사를 보냈다. 가장 적절한 치료는?",
     "options": [
-     "혈소판 수혈",
-     "혈장교환",
-     "헤파린 정맥 주사",
      "정맥 면역글로불린",
-     "조직 플라스미노겐 활성제"
+     "헤파린 정맥 주사",
+     "조직 플라스미노겐 활성제",
+     "혈장교환",
+     "혈소판 수혈"
     ],
-    "answer": 2,
+    "answer": 4,
     "explanation": "사람과 신경 증상의 모양이 달라도 결정 단서는 같다 — 분열적혈구 · 용혈 · 혈소판감소, 정상 PT · aPTT, 음성 직접 항글로불린. TTP 로 보고 ADAMTS13 결과 전에 혈장교환을 시작한다 [[harrison-22: 120장 p.925]]. 출혈이 없으므로 혈소판 수혈은 하지 않는다 [[?isth-ttp-2020]].",
     "of": "imaging-2026-0838",
     "changed": "나이 · 성별(45세 남자) · 증상(신경 증상 → 갑작스러운 한쪽 팔 저림과 두통) · 내원 경위를 바꾸고 분열적혈구 · 혈소판감소 · 용혈 · 정상 PT · aPTT · 음성 직접 항글로불린은 유지 → 답은 여전히 혈장교환",

@@ -13,9 +13,9 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    "Pathology"
   ],
   "version": 3,
-  "updated": "2026-10-15",
+  "updated": "2026-12-11",
   "reviewStatus": "unreviewed",
-  "hash": "642094aaec4df66e",
+  "hash": "3034046935f1911b",
   "summary": [
    "결론: 세정관 사이 간질의 양성 세포 = 간질(Leydig)세포 = LH 의 표적, 관 안 기저막 위 = 세르톨리세포 = FSH 의 표적.",
    "시험 단서: 고환 면역염색에서 관 안은 음성, 관 사이 다각형 세포 무리만 양성(Leydig cell) + 「주된 표적 호르몬은?」.",
@@ -133,7 +133,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    {
     "title": "가르는 소견 — 사진의 위치와 호르몬 양상",
     "deep": false,
-    "html": "<ul>\n<li><strong>간질세포 표지(INSL3·스테로이드 합성 효소)로 염색한 사진</strong>: 세정관 안(생식세포·세르톨리세포)은 음성, 관 사이 결합조직의 다각형 세포 무리만 양성이다. INSL3 는 간질세포가 만드는 펩타이드라 이 양상이 나온다 <sup>[1 391장 p.3006]</sup> <sup>[2†]</sup>. 「관 안이 비었다」는 음성 소견도 세르톨리세포를 배제하는 근거다.</li>\n<li><strong>세르톨리세포를 보는 사진</strong>: 양성 세포가 세정관 기저막 위에 서서 생식세포 사이로 뻗고, 간질은 음성이다.</li>\n<li><strong>프롤락틴</strong>: 고프롤락틴혈증은 성선자극호르몬이 낮은 시상하부·뇌하수체 원인이다 <sup>[1 391장 p.3012]</sup> — 간질세포를 직접 자극하는 영양호르몬이 아니다.</li>\n<li><strong>호르몬 검사</strong>: 테스토스테론이 낮을 때 LH 가 높으면 일차(고환), 낮거나 부적절하게 정상이면 이차 <sup>[1 391장 p.3010]</sup>. 세정관만 다치면 인히빈 B 가 줄어 FSH 만 선택적으로 오른다 <sup>[1 391장 p.3009]</sup>. 양측 고환절제는 일차 고환 부전의 원인이다 — 원래 문항의 환자는 수술 뒤 LH 가 오른다 <sup>[1 391장 p.3020]</sup>.</li>\n<li><strong>정상·한 번 값의 한계</strong>: LH 는 1–3시간마다 박동하므로 한 번 값에 기대지 말고 반복 측정한다 <sup>[1 391장 p.3010]</sup>.</li>\n</ul>",
+    "html": "<ul>\n<li><strong>간질세포 표지(INSL3·스테로이드 합성 효소)로 염색한 사진</strong>: 세정관 안(생식세포·세르톨리세포)은 음성, 관 사이 결합조직의 다각형 세포 무리만 양성이다. INSL3 는 간질세포가 만드는 펩타이드라 이 양상이 나온다 <sup>[1 391장 p.3006]</sup> <sup>[2 고환 세포형 주석]</sup>. 「관 안이 비었다」는 음성 소견도 세르톨리세포를 배제하는 근거다.</li>\n<li><strong>세르톨리세포를 보는 사진</strong>: 양성 세포가 세정관 기저막 위에 서서 생식세포 사이로 뻗고, 간질은 음성이다.</li>\n<li><strong>프롤락틴</strong>: 고프롤락틴혈증은 성선자극호르몬이 낮은 시상하부·뇌하수체 원인이다 <sup>[1 391장 p.3012]</sup> — 간질세포를 직접 자극하는 영양호르몬이 아니다.</li>\n<li><strong>호르몬 검사</strong>: 테스토스테론이 낮을 때 LH 가 높으면 일차(고환), 낮거나 부적절하게 정상이면 이차 <sup>[1 391장 p.3010]</sup>. 세정관만 다치면 인히빈 B 가 줄어 FSH 만 선택적으로 오른다 <sup>[1 391장 p.3009]</sup>. 양측 고환절제는 일차 고환 부전의 원인이다 — 원래 문항의 환자는 수술 뒤 LH 가 오른다 <sup>[1 391장 p.3020]</sup>.</li>\n<li><strong>정상·한 번 값의 한계</strong>: LH 는 1–3시간마다 박동하므로 한 번 값에 기대지 말고 반복 측정한다 <sup>[1 391장 p.3010]</sup>.</li>\n</ul>",
     "issue": false
    },
    {
@@ -286,12 +286,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "title": "INSL3 — tissue expression, Testis",
     "kind": "other",
     "citation": "",
-    "checked": "문항 영상의 출처 페이지. 이 컨테이너에서 접속이 막혀 주석(간질세포 강양성·세정관 세포 음성)을 직접 대조하지 못했다 — 문항 해설의 인용만 확인",
+    "checked": "누리집 대조(PC, 2026-12-11 미대조 표시 보강) — 항체 HPA028615. 고환 세포형 주석: 간질세포 High, 세르톨리세포·정원세포·정모세포(전세사기·태사기)·정자세포·세관 주위 세포 모두 Not detected. 요약 「고환 간질세포의 선택적 세포질 발현」",
     "doi": "",
     "pmid": "",
-    "verified": "citation",
+    "verified": "text",
     "year": "2026",
-    "checkedAt": "2026-09-23",
+    "checkedAt": "2026-12-11",
     "url": "https://www.proteinatlas.org/ENSG00000248099-INSL3/tissue/Testis"
    }
   ],
@@ -323,13 +323,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 양성 세포가 세정관 안에 있다",
     "stem": "A 34-year-old man with 2 years of infertility undergoes testicular biopsy. Semen analysis showed reduced sperm concentration. The section is stained by immunohistochemistry for a protein expressed by a single testicular cell type. The positive cells are tall, irregular cells that rest on the basement membrane of the seminiferous tubules and extend cytoplasmic processes toward the lumen, surrounding developing germ cells; the interstitial tissue between the tubules is negative. The positive cells are the principal target of which of the following hormones?",
     "options": [
-     "Luteinizing hormone",
-     "Follicle-stimulating hormone",
      "Prolactin",
+     "Anti-Müllerian hormone",
      "Gonadotropin-releasing hormone",
-     "Anti-Müllerian hormone"
+     "Follicle-stimulating hormone",
+     "Luteinizing hormone"
     ],
-    "answer": 2,
+    "answer": 4,
     "explanation": "Cells that sit on the tubular basement membrane and surround germ cells inside the seminiferous tubules are Sertoli cells, and FSH acts on the Sertoli cell to regulate spermatogenesis and inhibin B production [[harrison-21: 391장 p.3007]]. In the original item the positive cells lay between the tubules (Leydig cells), so the answer was LH; moving the positive cells into the tubule is the single change that switches the answer. LH acts primarily on Leydig cells, GnRH acts on the pituitary, and AMH is secreted by Sertoli cells rather than acting on them [[harrison-21: 391장 p.3006]].",
     "of": "imaging-2026-0004",
     "changed": "양성 세포의 위치를 「세정관 사이 간질의 무리」에서 「세정관 안 기저막 위에서 생식세포를 둘러싸는 키 큰 세포」로 바꿈 → 표적 호르몬이 LH 에서 FSH 로 바뀜",
@@ -340,13 +340,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 다른 표지로 염색한 간질세포",
     "stem": "During varicocele repair, a small testicular biopsy is taken from a 27-year-old man. The specimen is stained by immunohistochemistry for the side-chain cleavage enzyme (CYP11A1) that converts cholesterol to pregnenolone. Germ cells and all cells inside the seminiferous tubules are unstained. Strong cytoplasmic staining is present in clusters of polygonal cells in the connective tissue between the tubules. Which of the following hormones is the principal physiologic stimulus of the stained cells?",
     "options": [
-     "Follicle-stimulating hormone",
-     "Inhibin B",
+     "Anti-Müllerian hormone",
      "Luteinizing hormone",
-     "Prolactin",
-     "Anti-Müllerian hormone"
+     "Inhibin B",
+     "Follicle-stimulating hormone",
+     "Prolactin"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "Clusters of cells between the tubules with the tubules themselves negative are Leydig cells — the location decides the cell, whatever the marker. In Leydig cells, CYP11A1 forms pregnenolone within the mitochondrion as part of testosterone synthesis, and LH acting on its G protein–coupled receptor drives this pathway through cAMP and StAR [[harrison-21: 391장 p.3007]]. FSH targets Sertoli cells inside the tubules; inhibin B and AMH are Sertoli-cell products, not hormones acting on Leydig cells; prolactin lowers testosterone only indirectly through suppression of gonadotropins [[harrison-21: 391장 p.3012]].",
     "of": "imaging-2026-0004",
     "changed": "나이·수술 이유(전립선암 고환절제 → 정계정맥류 수술 중 생검)·염색 대상(펩타이드 호르몬 → 스테로이드 합성 효소)·제시 순서를 바꾸고 「관 안 음성, 관 사이 무리 양성」은 그대로 → 답은 여전히 LH",

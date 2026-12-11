@@ -21,7 +21,7 @@ python pipelines/concept_queue.py --limit <오늘 상한>
   바꾼 서술만 해리슨으로 대조한다. 정리본이 쌓일수록 대부분의 오답은 이 가벼운 손질이 된다.
 - `[root]` — 새로 틀린 **임상** 목표의 정리본에 기초 뿌리(`roots`)도 「없음」(`roots_none`)도 없다 → 아래 「`[root]` — 기초 뿌리」.
   줄 끝에 「상위 20 소급」이 붙은 것은 옛 오답이지만 반복 오답 상위 20개라 예외로 올라온 것이다(2026-11-23) — 처리는 같다.
-- 오답은 학습 기록(`state/learning_sync/events.json`)과 **오답 목록(`state/wrong_sync/*.json`)** 두 곳에서 온다(2026-09-23).
+- 오답은 학습 기록(`state/learning_sync/` 기간 조각 `events-*.json` + 옛 `events.json` — 읽기는 `learning_log.load_all()`)과 **오답 목록(`state/wrong_sync/*.json`)** 두 곳에서 온다(2026-09-23).
   학습 흐름(2026-09-18) 전의 오답은 오답 목록에만 있고, 대개 학습 목표가 없어 `[link]` 로 나온다 — 목표부터 붙인다.
 - `[krdiff]` — 정리본 슬롯에 국내 지침 ↔ 해리슨 22판 차이 항목(`content/outline/kr_vs_harrison/`)이 있는데 아직 반영(`kr_diffs`)도
   제외(`kr_diffs_skip`) 표시도 없다(note·link·touch 가 비었을 때만 나온다 · 오답이 걸린 정리본 먼저) → 아래 「국내 vs 해리슨(`[krdiff]`)」.

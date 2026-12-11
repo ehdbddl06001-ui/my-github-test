@@ -327,6 +327,30 @@ function renderSyncBanner() {
     "넣는 즉시 지금까지의 기록이 모두 올라갑니다.";
   el.classList.remove("hidden");
 }
+/* 학습 기록을 기기에 저장하지 못하면(저장 공간 부족 · IndexedDB 막힘 — docs/learn-store.js) 첫 화면에 크게 알린다(2026-12-11).
+   예전에는 localStorage 가 차면 저장 실패를 삼켜 기록이 조용히 사라질 길이었다. */
+function renderStoreWarn() {
+  const at = $("setup");
+  if (!at || typeof LEARN !== "object" || !LEARN.learnSyncState) return;
+  const err = LEARN.learnSyncState().saveError;
+  let el = $("learnStoreWarn");
+  if (!err) { if (el) el.classList.add("hidden"); return; }
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "learnStoreWarn";
+    el.className = "syncwarn";
+    el.setAttribute("role", "alert");
+    const p = document.createElement("p");
+    const b = document.createElement("button");
+    b.className = "small";
+    b.textContent = "학습 기록 내보내기";
+    b.onclick = () => LEARN.exportJson();
+    el.appendChild(p); el.appendChild(b);
+    at.insertBefore(el, at.firstChild);
+  }
+  el.querySelector("p").textContent = "⚠ " + err;
+  el.classList.remove("hidden");
+}
 function describeAuth() {
   const el = $("syncAuthInfo");
   if (!el) return;
@@ -378,10 +402,35 @@ function setSyncStatus(text, cls) {
   el.textContent = text;
   el.className = "muted sync " + (cls || "");
 }
-function scheduleSync() {
+/* 오답노트를 묶어서 보낸다(2026-12-11) — 예전에는 오답 하나마다 2.5초 뒤 보내 서버가 그때마다 main 에 커밋했다
+   (30일 오답 관련 커밋 252개 · 답 약 130개 — 커밋마다 Pages 빌드와 wrong-sync.yml 이 돈다). 이제 마지막 변경 뒤
+   WRONG_IDLE 조용하거나 · 덱 끝 · 나가기(syncSoon) · 화면이 가려질 때(flushOnHide) · 「지금 동기화」에 보낸다. */
+const WRONG_IDLE = 75 * 1000;
+function scheduleSync(delay) {
   if (SYNC.available === false || location.protocol === "file:") return;
+  SYNC.dirty = true;
   clearTimeout(SYNC.timer);
-  SYNC.timer = setTimeout(() => syncAll(true), 2500);
+  SYNC.timer = setTimeout(() => syncAll(true), delay == null ? WRONG_IDLE : delay);
+}
+// 덱을 끝냈을 때 · 나가기 — 안 보낸 오답 · 학습 기록을 곧 보낸다
+function syncSoon() {
+  if (SYNC.dirty) scheduleSync(300);
+  if (typeof LEARN === "object" && LEARN.syncSoon) LEARN.syncSoon();
+}
+// 화면이 가려질 때 — 아직 안 보낸 오답이 있으면 keepalive 로 바로(본문이 64 KB 를 넘으면 보통 요청 — 닫히면 다음에 켤 때 보낸다)
+function flushOnHide() {
+  if (!SYNC.dirty || SYNC.available === false || location.protocol === "file:" || typeof fetch !== "function") return;
+  clearTimeout(SYNC.timer);
+  SYNC.dirty = false;
+  SYNC_EXAMS.forEach((e) => {
+    const items = loadWrong(e), removed = loadRemoved(e);
+    if (!Object.keys(items).length && !Object.keys(removed).length) return;
+    const body = JSON.stringify({ exam: e, device: SYNC.device, items, removed });
+    fetch(SYNC.url, { method: "POST", headers: syncHeaders(), body, keepalive: body.length < 60000 })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => { if (data && data.items) { saveWrong(data.items, e); saveRemoved(data.removed || {}, e); } })
+      .catch(() => { SYNC.dirty = true; });
+  });
 }
 // 현재 덱과 영상 오답을 함께 동기화한다(영상 문항은 어느 덱에서 풀어도 wrong_imaging 에 쌓이므로).
 // 상태 줄은 마지막 덱이 아니라 **덱별 개수를 모아** 한 줄로 적는다 — 예전에는 늘 뒤에 도는 영상 결과만 남아
@@ -393,19 +442,26 @@ async function syncAll(quiet) {
   const list = SYNC_EXAMS.filter((e) => mine.indexOf(e) >= 0 || e === "imaging"
     || Object.keys(loadWrong(e)).length || Object.keys(loadRemoved(e)).length);
   if (!quiet) setSyncStatus("☁ 동기화 중…");
+  clearTimeout(SYNC.timer);
+  const wasDirty = SYNC.dirty;
+  SYNC.dirty = false;
   const parts = [];
   for (const e of list) {
     const n = await syncNow(e, true);
     if (SYNC.available === false) return;
-    if (n === null) return;                       // 실패 — 그 메시지를 그대로 둔다
+    if (n === null) { SYNC.dirty = SYNC.dirty || wasDirty; renderStoreWarn(); return; }   // 실패 — 그 메시지를 그대로 둔다
     parts.push(`${examName(e)} ${n}개`);
   }
   const t = new Date().toTimeString().slice(0, 5);
   // 학습 기록(정리본 큐가 읽는 것)은 따로 전송된다 — 실패 중이면 상태 줄에 드러낸다
   const ls = typeof LEARN === "object" && LEARN.learnSyncState ? LEARN.learnSyncState() : null;
-  const learnNote = !ls || ls.available === false ? ""
-    : ls.fails ? ` · 학습 기록 전송 실패 ${ls.fails}회(자동 재시도)` : ls.lastOk ? ` · 학습 기록 ${ls.count}건 ${ls.lastOk}` : "";
-  setSyncStatus(`☁ 오답 ${parts.join(" · ")} 동기화됨 · ${t}${learnNote}`, ls && ls.fails ? "bad" : "ok");
+  const learnNote = !ls ? ""
+    : ls.saveError ? " · ⚠ 학습 기록을 저장하지 못했습니다 — 「학습 기록 내보내기」"
+    : ls.available === false ? ""
+    : ls.fails ? ` · 학습 기록 전송 실패 ${ls.fails}회(자동 재시도)`
+    : ls.lastOk ? ` · 학습 기록 ${ls.count}건${ls.unsent ? `(안 보냄 ${ls.unsent})` : ""} ${ls.lastOk}` : "";
+  setSyncStatus(`☁ 오답 ${parts.join(" · ")} 동기화됨 · ${t}${learnNote}`, ls && (ls.fails || ls.saveError) ? "bad" : "ok");
+  renderStoreWarn();
   if (!$("setup").classList.contains("hidden")) onModeChange();   // 다른 기기의 오답이 들어왔으면 수를 다시 센다
 }
 // 반환: 동기화된 오답 수(실패·서버 없음이면 null)
@@ -751,23 +807,124 @@ function trackStatsText() {
    약점 칸 첫 풀이 0건 — 2026-12-09 집계). 그래서 「지금 쓸 수 있는 시간」만 고르면 한 덱으로 엮는다:
    ① 복습 예정 문항을 오래 밀린 것부터 — 덱의 40 % 까지(밀린 복습이 새 문항을 다 밀어내지 않게)
    ② 나머지는 안 푼 문항을 두 칸(🎯 약점 4 : ⚖️ 기본 6)으로. 한쪽이 모자라면 다른 쪽으로 채운다.
-   분량은 한 문항에 해설 읽기까지 80초쯤으로 잡았다(10분 8 · 20분 15 · 30분 22). */
+   분량은 한 문항에 해설 읽기까지 80초쯤으로 잡았다(10분 8 · 20분 15 · 30분 22).
+   집중 과목(2026-12-11 — 본3·4 실습은 과를 몇 주씩 돌고, 겨울에는 호흡기 계절학기): 기기 설정 medkos_focus 의 기간 가운데 오늘(KST)이
+   들어가는 것(시작 · 끝 날 포함)이 「지금 집중」이다. 새 문항 자리의 절반(TODAY_FOCUS_SHARE)을 그 과목의 안 푼 문항으로 채우고
+   (칸 track "focus" — 두 칸 비교에는 안 들어가고 가중치 갱신에는 첫 풀이로 들어간다), 나머지는 두 칸 엮기 그대로.
+   기간이 겹치면 둘 다 집중이다 — 집중 자리를 과목마다 번갈아 채운다(roundRobin). 집중 과목 문항이 모자라면 두 칸이 채운다.
+   오래 전 맞힌 것 다시 확인(켰을 때만, medkos_today_keep): 덱의 10 %(최소 1)를 60일 넘게 전에 첫 풀이로 맞히고 그 뒤 다시 풀지 않은
+   문항으로 — 자리는 복습 다음, 칸은 붙이지 않는다(복습과 같이 첫 풀이 비교에 섞이지 않게). */
 const TODAY_SIZES = { 10: 8, 20: 15, 30: 22 };
 const TODAY_DUE_SHARE = 0.4;
-// due: 복습 문항(오래 밀린 순) · fresh: 두 칸으로 엮은 안 푼 문항 [{q, track}] · n: 덱 크기 → [{q, track}] (복습은 track "")
-function todayPlan(due, fresh, n) {
+const TODAY_FOCUS_SHARE = 0.5;   // 복습 · 다시 확인 뒤 남은 새 문항 자리 중 집중 과목 몫
+const TODAY_KEEP_SHARE = 0.1;    // 오래 전 맞힌 것 다시 확인(켰을 때) — 덱의 몫, 최소 1문항
+const TODAY_KEEP_DAYS = 60;      // 첫 풀이가 이 날수보다 오래된 것만
+// due: 복습 문항(오래 밀린 순) · fresh: 두 칸으로 엮은 안 푼 문항 [{q, track}] · n: 덱 크기
+// opt.focus: 집중 과목의 안 푼 문항(쓸 순서) · opt.keep: 다시 확인할 문항(오래된 순)
+// → [{q, track, slot}] — slot due · keep · focus · weak · base. 복습 · 다시 확인은 track "".
+function todayPlan(due, fresh, n, opt) {
+  const o = opt || {};
   const dueIds = new Set(due.map((q) => q.id));
   const rest = fresh.filter((x) => !dueIds.has(x.q.id));
-  const wantDue = Math.min(due.length, Math.max(Math.ceil(n * TODAY_DUE_SHARE), n - rest.length));
-  const out = due.slice(0, wantDue).map((q) => ({ q, track: "" }));
-  for (let i = 0; i < rest.length && out.length < n; i++) out.push(rest[i]);
+  const keep = (o.keep || []).filter((q) => !dueIds.has(q.id));
+  const focus = (o.focus || []).filter((q) => !dueIds.has(q.id));
+  const restIds = new Set();
+  rest.forEach((x) => restIds.add(x.q.id)); keep.forEach((q) => restIds.add(q.id)); focus.forEach((q) => restIds.add(q.id));
+  const wantDue = Math.min(due.length, Math.max(Math.ceil(n * TODAY_DUE_SHARE), n - restIds.size));
+  const out = due.slice(0, wantDue).map((q) => ({ q, track: "", slot: "due" }));
+  const used = new Set(out.map((x) => x.q.id));
+  const take = (x) => { used.add(x.q.id); out.push(x); };
+  if (keep.length) {
+    const wantKeep = Math.min(n - out.length, Math.max(1, Math.round(n * TODAY_KEEP_SHARE)));
+    for (let i = 0, k = 0; i < keep.length && k < wantKeep; i++) {
+      if (!used.has(keep[i].id)) { take({ q: keep[i], track: "", slot: "keep" }); k++; }
+    }
+  }
+  const N = n - out.length;
+  const fpool = focus.filter((q) => !used.has(q.id));
+  const wantFocus = Math.min(fpool.length, Math.round(N * TODAY_FOCUS_SHARE));
+  const F = fpool.slice(0, wantFocus), X = fpool.slice(wantFocus);
+  const fIds = new Set(F.map((q) => q.id));
+  const R = rest.filter((x) => !fIds.has(x.q.id));
+  let fi = 0, ri = 0, xi = 0, got = 0;
+  const nextR = () => { while (ri < R.length && used.has(R[ri].q.id)) ri++; return ri < R.length ? R[ri++] : null; };
+  const nextX = () => { while (xi < X.length && used.has(X[xi].id)) xi++; return xi < X.length ? X[xi++] : null; };
+  for (let p = 0; p < N; p++) {                 // 집중 몫을 새 문항 자리에 고르게 흩는다(앞에 몰리지 않게)
+    const wantF = Math.floor((p + 1) * wantFocus / N + 0.5);
+    let x = null;
+    if (fi < F.length && got < wantF) x = { q: F[fi++], track: "focus", slot: "focus" };
+    if (!x) { const r = nextR(); if (r) x = Object.assign({}, r, { slot: r.track === "weak" ? "weak" : "base" }); }
+    if (!x && fi < F.length) x = { q: F[fi++], track: "focus", slot: "focus" };
+    if (!x) { const q = nextX(); if (q) x = { q, track: "focus", slot: "focus" }; }   // 두 칸이 바닥나면 집중 과목을 더
+    if (!x) break;
+    if (x.slot === "focus") got++;
+    take(x);
+  }
   return out;
 }
-// {due, weak, base} — 카드 · 안내 글에 쓰는 구성
+// {due, keep, focus, weak, base} — 카드 · 안내 글에 쓰는 구성
 function todayCounts(plan) {
-  const c = { due: 0, weak: 0, base: 0 };
-  plan.forEach((x) => { c[x.track === "weak" ? "weak" : x.track === "base" ? "base" : "due"]++; });
+  const c = { due: 0, keep: 0, focus: 0, weak: 0, base: 0 };
+  plan.forEach((x) => {
+    const s = x.slot || (x.track === "weak" ? "weak" : x.track === "base" ? "base" : x.track === "focus" ? "focus" : "due");
+    c[s] = (c[s] || 0) + 1;
+  });
   return c;
+}
+// 집중 기간 — 기기 설정(JSON)을 고른 꼴로. 날짜가 틀리거나 시작 > 끝인 것은 버린다. 시작일 → 끝일 순.
+const FOCUS_DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+function focusPeriods(raw) {
+  const arr = Array.isArray(raw) ? raw : raw && Array.isArray(raw.periods) ? raw.periods : [];
+  return arr.filter((p) => p && typeof p.subject === "string" && p.subject && FOCUS_DAY_RE.test(String(p.from || ""))
+      && FOCUS_DAY_RE.test(String(p.to || "")) && p.from <= p.to)
+    .map((p) => ({ id: String(p.id || p.subject + "|" + p.from), subject: p.subject, from: p.from, to: p.to,
+      label: String(p.label || "").slice(0, 40) }))
+    .sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : a.to < b.to ? -1 : a.to > b.to ? 1 : 0));
+}
+// 오늘이 든 기간(시작 · 끝 날 포함) · 앞으로 올 기간
+function focusNow(periods, today) { return periods.filter((p) => p.from <= today && today <= p.to); }
+function focusLater(periods, today) { return periods.filter((p) => p.from > today); }
+// 지금 집중하는 과목(열쇠) — 겹치면 둘 다, 시작이 이른 기간의 과목부터
+function focusSubjects(periods, today) {
+  const out = [];
+  focusNow(periods, today).forEach((p) => { if (out.indexOf(p.subject) < 0) out.push(p.subject); });
+  return out;
+}
+// 여러 목록을 한 문항씩 번갈아(같은 문항은 한 번)
+function roundRobin(lists) {
+  const out = [], seen = new Set();
+  for (let i = 0, took = true; took; i++) {
+    took = false;
+    lists.forEach((l) => { if (i < l.length) { took = true; if (!seen.has(l[i].id)) { seen.add(l[i].id); out.push(l[i]); } } });
+  }
+  return out;
+}
+// 오래 전 맞힌 것 — 채점 기록이 그 하나뿐이고(다시 푼 적 없음) 맞혔고, 그날이 오늘보다 days 일 넘게 전인 문항 id. 오래된 순.
+// 변형(id 에 「#」)은 복습 흐름의 것이라 뺀다.
+function keepPicks(events, today, days) {
+  const by = {};
+  events.forEach((e) => {
+    if (!e || e.kind !== "answer" || !e.qid || String(e.qid).indexOf("#") >= 0) return;
+    (by[e.qid] || (by[e.qid] = [])).push(e);
+  });
+  const cut = new Date(Date.parse(today) - days * 864e5).toISOString().slice(0, 10);
+  return Object.keys(by)
+    .map((id) => { const a = by[id]; return a.length === 1 && a[0].ok ? [a[0].day || String(a[0].t || "").slice(0, 10), id] : null; })
+    .filter((x) => x && x[0] && x[0] < cut)
+    .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0))
+    .map((x) => x[1]);
+}
+// 한 과목의 첫 풀이 정답 — subjOf: 문항 id → 과목 열쇠(모르는 문항은 "")
+function subjectFirst(events, subjOf, subj) {
+  const seen = new Set(), r = { n: 0, ok: 0 };
+  events.filter((e) => e && e.kind === "answer" && e.qid)
+    .sort((a, b) => ((a.t || "") < (b.t || "") ? -1 : (a.t || "") > (b.t || "") ? 1 : 0))
+    .forEach((e) => {
+      if (seen.has(e.qid)) return;
+      seen.add(e.qid);
+      if (subjOf(e.qid) === subj) { r.n++; if (e.ok) r.ok++; }
+    });
+  return r;
 }
 // 채점한 날(KST) 목록에서 오늘 · 이번 주(최근 7일) 문항 수와 이어진 날 수. 오늘 아직 안 풀었으면 어제까지 이어진 것을 센다.
 function studyStreak(days, today) {
@@ -788,13 +945,50 @@ function todayMinutes() {
   try { v = +localStorage.getItem(TODAY_KEY) || 20; } catch (e) { v = 20; }
   return TODAY_SIZES[v] ? v : 20;
 }
+/* 집중 과목 일정 · 다시 확인 스위치 — 이 기기의 설정(동기화하지 않는다).
+   medkos_focus = {"v":1,"periods":[{"id","subject"(subjCanon 열쇠),"from","to"(YYYY-MM-DD, 둘 다 포함),"label"}]}
+   medkos_today_keep = "1"(켬) · 없거나 다른 값이면 끔 */
+const FOCUS_KEY = "medkos_focus";
+const KEEP_KEY = "medkos_today_keep";
+function loadFocus() {
+  try { return focusPeriods(JSON.parse(localStorage.getItem(FOCUS_KEY) || "null")); } catch (e) { return []; }
+}
+function saveFocus(periods) {
+  try { localStorage.setItem(FOCUS_KEY, JSON.stringify({ v: 1, periods: focusPeriods(periods) })); } catch (e) { /* 저장 불가 — 이번 화면만 */ }
+}
+function keepOn() { try { return localStorage.getItem(KEEP_KEY) === "1"; } catch (e) { return false; } }
+// 다시 확인할 문항 — 고른 종목에 있는 것만, 오래된 순
+function keepList() {
+  if (typeof LEARN !== "object" || !LEARN.load) return [];
+  const byId = {};
+  baseList().forEach((q) => { byId[q.id] = q; });
+  return keepPicks(LEARN.load(), todayStr(), TODAY_KEEP_DAYS).map((id) => byId[id]).filter(Boolean);
+}
+// 문항 id → 과목 열쇠(모든 덱) — 집중 과목 첫 풀이 정답을 셀 때
+let QSUBJ = null;
+function qSubj(id) {
+  if (!QSUBJ) {
+    QSUBJ = {};
+    [].concat(KMLE, USMLE, IMAGING).forEach((q) => { if (q && q.id && !QSUBJ[q.id]) QSUBJ[q.id] = subjCanon(q); });
+  }
+  return QSUBJ[id] || "";
+}
+// 집중 자리의 순서 — 과목마다 약점 칸과 같은 가중 순서(약점 판단 지점 문항이 앞쪽에 많다) → 사진 문항 고르게, 과목이 둘 이상이면 번갈아
+function focusOrder(list, subs, W, day) {
+  return roundRobin(subs.map((s) => spreadFigures(weakOrder(list.filter((q) => subjCanon(q) === s), W, day))));
+}
 // 오늘의 학습 덱 — list: 안 푼 문항(고른 종목 · 과목). 새 문항 쪽은 「두 칸 섞어 풀기」와 같은 순서다.
 function todayDeck(list, solved) {
   const day = todayStr(), s = solved || solvedIds();
   const all = [].concat(KMLE, USMLE, IMAGING, VARIANT);
-  const weak = spreadFigures(weakOrder(list, currentWeights(), day));
+  const W = currentWeights();
+  const weak = spreadFigures(weakOrder(list, W, day));
   const fresh = mixTracks(weak, balanceBySubject(list, solvedBySubject(all, s), day), 0);
-  return todayPlan(dueList(), fresh, TODAY_SIZES[todayMinutes()]);
+  const subs = focusSubjects(loadFocus(), day);
+  return todayPlan(dueList(), fresh, TODAY_SIZES[todayMinutes()], {
+    focus: subs.length ? focusOrder(list, subs, W, day) : [],
+    keep: keepOn() ? keepList() : [],
+  });
 }
 // 첫 화면 카드 — 학습 구역 · 과목을 무엇으로 두었든 고른 종목의 안 푼 문항 전체에서 짠다
 function todayCardDeck(solved) {
@@ -811,7 +1005,14 @@ function renderToday() {
   const c = todayCounts(plan);
   const parts = [];
   if (c.due) parts.push(`복습 ${c.due}` + (dueAll > c.due ? `(밀린 ${dueAll}개 중 오래된 것부터)` : ""));
-  if (c.weak + c.base) parts.push(`새 문항 ${c.weak + c.base}(🎯 약점 ${c.weak} · ⚖️ 기본 ${c.base})`);
+  if (c.keep) parts.push(`다시 확인 ${c.keep}`);
+  if (c.focus + c.weak + c.base) {
+    const subs = focusSubjects(loadFocus(), todayStr()).map(subjKo).join(" · ");
+    parts.push(`새 문항 ${c.focus + c.weak + c.base}(` + (c.focus ? `집중 ${subs} ${c.focus} · ` : "") + `🎯 약점 ${c.weak} · ⚖️ 기본 ${c.base})`);
+  }
+  renderTodayFocus();
+  const kp = $("todayKeep");
+  if (kp) kp.checked = keepOn();
   $("todayPlan").textContent = plan.length
     ? `${parts.join(" + ")} = ${plan.length}문항 · 새 문항은 ${examName()}의 안 푼 것에서 고릅니다.`
     : "오늘 풀 문항이 없습니다 — 고른 종목을 다 풀었고 복습 예정도 없습니다.";
@@ -824,7 +1025,88 @@ function renderToday() {
     const k = studyStreak(days, todayStr());
     st.textContent = `오늘 ${k.today}문항 · 최근 7일 ${k.week}문항` + (k.streak > 1 ? ` · ${k.streak}일째 이어 푸는 중` : "");
   }
+  if (window.MEDKOS_WEEKLY) MEDKOS_WEEKLY.homeLine($("todayBox"));   // 이번 주 한 줄 + 주간 리포트 열기(weekly.js)
   renderExtTracks();
+}
+// 「12월 21일」
+function dayKo(d) { const p = String(d || "").split("-"); return p.length === 3 ? `${+p[1]}월 ${+p[2]}일` : String(d || ""); }
+function addDayStr(d, n) { return new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10); }
+function focusName(p) { return p.label || subjKo(p.subject); }
+// 카드의 집중 과목 줄 — 지금 집중(이름표 · 끝나는 날 · 안 푼 수 · 첫 풀이 정답) 또는 한 줄 권유 + 「일정」
+function renderTodayFocus() {
+  const host = $("todayFocus");
+  if (!host) return;
+  const day = todayStr(), periods = loadFocus(), now = focusNow(periods, day), later = focusLater(periods, day);
+  let h = "";
+  if (now.length) {
+    const solved = solvedIds(), base = baseList(), ev = typeof LEARN === "object" && LEARN.load ? LEARN.load() : [];
+    h = now.map((p) => {
+      const u = base.filter((q) => !solved.has(q.id) && subjCanon(q) === p.subject).length;
+      const f = subjectFirst(ev, qSubj, p.subject);
+      const ko = subjKo(p.subject);
+      return `<div class="tf-row"><span class="tf-k">지금 집중</span> <b>${escapeHtml(focusName(p))}</b>`
+        + (p.label ? ` <span class="muted">(${escapeHtml(ko)})</span>` : "")
+        + ` · ${escapeHtml(dayKo(p.to))}까지 · 안 푼 ${u} · 첫 풀이 정답 ${f.ok}/${f.n}`
+        + (u ? ` <a href="#" class="tf-go" data-focus-go="${escapeHtml(p.subject)}">안 푼 ${escapeHtml(ko)} 문항만 풀기</a>` : "")
+        + `</div>`;
+    }).join("");
+  } else {
+    h = `<div class="tf-row muted">실습 · 계절학기 과목을 정하면 오늘의 학습이 그 과목을 더 냅니다.`
+      + (later.length ? ` 다음 일정: ${escapeHtml(focusName(later[0]))} ${escapeHtml(dayKo(later[0].from))}부터.` : "") + `</div>`;
+  }
+  host.innerHTML = `<div class="tf-main">${h}</div><button type="button" class="small tf-edit" id="focusEditBtn" aria-expanded="${FOCUS_EDIT_OPEN}">일정</button>`;
+  $("focusEditBtn").onclick = () => { FOCUS_EDIT_OPEN = !FOCUS_EDIT_OPEN; renderFocusEdit(); renderTodayFocus(); };
+  host.querySelectorAll("a[data-focus-go]").forEach((a) => {
+    a.onclick = (e) => { e.preventDefault(); startFocusUnsolved(a.getAttribute("data-focus-go")); };
+  });
+}
+// 집중 과목의 안 푼 문항만 — 지금 있는 「안 푼 문항」 + 과목 고르기 그대로
+function startFocusUnsolved(subj) {
+  $("mode").value = "unsolved";
+  onModeChange();
+  if ([...$("subject").options].some((o) => o.value === subj)) $("subject").value = subj;
+  startQuiz();
+}
+let FOCUS_EDIT_OPEN = false;
+// 일정 편집 칸 — 과목 · 시작 · 끝 · 이름표 → 추가, 지금 · 앞으로 올 기간 목록(삭제), 지난 기간 지우기
+function renderFocusEdit() {
+  const box = $("focusEdit");
+  if (!box) return;
+  box.classList.toggle("hidden", !FOCUS_EDIT_OPEN);
+  if (!FOCUS_EDIT_OPEN) { box.innerHTML = ""; return; }
+  const day = todayStr(), periods = loadFocus();
+  const cnt = {};
+  unionLists([KMLE, USMLE, IMAGING]).forEach((q) => { const k = subjCanon(q); cnt[k] = (cnt[k] || 0) + 1; });
+  const subs = Object.keys(cnt).filter((k) => k !== "Other").sort((a, b) => subjKo(a).localeCompare(subjKo(b), "ko"));
+  const cur = periods.filter((p) => p.to >= day), past = periods.length - cur.length;
+  box.innerHTML = `<div class="fe-form">`
+    + `<label>과목 <select id="feSubj">${subs.map((k) => `<option value="${escapeHtml(k)}">${escapeHtml(subjKo(k))}</option>`).join("")}</select></label>`
+    + `<label>시작 <input type="date" id="feFrom" value="${day}"></label>`
+    + `<label>끝 <input type="date" id="feTo" value="${addDayStr(day, 13)}"></label>`
+    + `<label class="fe-label">이름표 <input id="feLabel" maxlength="40" placeholder="예: 호흡기 계절학기"></label>`
+    + `<button type="button" class="small primary" id="feAdd">추가</button></div>`
+    + `<p class="fe-msg muted small" id="feMsg">기간 안에서는 새 문항의 절반을 그 과목에서 냅니다(복습 · 두 칸은 그대로). 기간이 겹치면 두 과목을 번갈아 냅니다.</p>`
+    + (cur.length ? `<ul class="fe-list">` + cur.map((p) => `<li><span>${p.from <= day ? "<b>지금</b> · " : ""}${escapeHtml(focusName(p))}`
+        + (p.label ? ` (${escapeHtml(subjKo(p.subject))})` : "") + ` · ${escapeHtml(dayKo(p.from))} ~ ${escapeHtml(dayKo(p.to))}</span>`
+        + ` <button type="button" class="small" data-fe-del="${escapeHtml(p.id)}">삭제</button></li>`).join("") + `</ul>`
+      : `<p class="muted small">정한 일정이 없습니다.</p>`)
+    + `<div class="fe-foot">` + (past ? `<button type="button" class="small" id="fePast">지난 기간 ${past}개 지우기</button>` : "")
+    + `<button type="button" class="small" id="feClose">닫기</button></div>`;
+  const sub = $("feSubj");
+  if (subs.indexOf("Pulmonology") >= 0) sub.value = "Pulmonology";
+  const changed = () => { renderFocusEdit(); onModeChange(); };
+  $("feAdd").onclick = () => {
+    const from = $("feFrom").value, to = $("feTo").value;
+    if (!FOCUS_DAY_RE.test(from) || !FOCUS_DAY_RE.test(to) || from > to) { $("feMsg").textContent = "시작 · 끝 날을 확인하세요(시작이 끝보다 늦을 수 없습니다)."; return; }
+    if (to < day) { $("feMsg").textContent = "이미 지난 기간입니다."; return; }
+    saveFocus(periods.concat([{ id: "f" + Date.now().toString(36), subject: sub.value, from, to, label: $("feLabel").value.trim() }]));
+    changed();
+  };
+  box.querySelectorAll("button[data-fe-del]").forEach((b) => {
+    b.onclick = () => { const id = b.getAttribute("data-fe-del"); saveFocus(periods.filter((p) => p.id !== id)); changed(); };
+  });
+  if ($("fePast")) $("fePast").onclick = () => { saveFocus(cur); changed(); };
+  $("feClose").onclick = () => { FOCUS_EDIT_OPEN = false; renderFocusEdit(); renderTodayFocus(); };
 }
 function renderExtTracks() {
   const host = $("extTracks");
@@ -1035,6 +1317,175 @@ function figureHtml(q) {
   return "";
 }
 
+/* <answer-signals> 풀이 시간 · 확신도(2026-12-11). 이 덩이는 DOM 을 쓰지 않는다 — test_answer_signals 가 떼어 node 로 돌린다.
+   왜: 답 사건에 맞고 틀림만 있어 「빨리 찍어서 틀렸나 · 오래 고민하다 틀렸나 · 확신하고 틀렸나」를 나중에 가를 수 없었다.
+   지금 안 모은 값은 되살릴 수 없으니 자동(마찰 0)인 시간과, 누르지 않아도 되는 확신도만 더한다.
+   - ms: 문항이 그려진 때부터 채점까지 **화면이 보인 동안만** 센 밀리초(탭이 가려진 시간 제외). 상한 MS_CAP 을 넘으면 상한값 + msCapped.
+     이어 풀기 · 이전/다음으로 돌아온 문항은 돌아온 때부터 다시 센다. 푸는 동안 시계는 보여 주지 않는다.
+   - conf: 보기 위 칩(확신 3 · 반반 2 · 찍음 1)을 누르고 답했을 때만. 안 누르면 필드가 없다(강요 없음). */
+const MS_CAP = 10 * 60 * 1000;
+const CONF_CHIPS = [[3, "확신"], [2, "반반"], [1, "찍음"]];
+function confValid(v) { return Number.isInteger(v) && v >= 1 && v <= 3; }
+// start · end: 같은 시계(performance.now)의 값. hidden: [[가려진 때, 다시 보인 때 | null(아직 가려짐)], …] — 겹쳐도 한 번만 뺀다.
+function visibleMs(start, end, hidden) {
+  if (!(typeof start === "number" && typeof end === "number" && end >= start)) return null;
+  const iv = (hidden || []).map((h) => [Math.max(start, Number(h[0])), Math.min(end, h[1] == null ? end : Number(h[1]))])
+    .filter((h) => h[1] > h[0]).sort((a, b) => a[0] - b[0]);
+  let gone = 0, lo = null, hi = null;
+  iv.forEach(([a, b]) => {
+    if (hi == null || a > hi) { if (hi != null) gone += hi - lo; lo = a; hi = b; } else if (b > hi) hi = b;
+  });
+  if (hi != null) gone += hi - lo;
+  return Math.max(0, Math.round(end - start - gone));
+}
+// 사건에 붙일 필드 — 잴 수 없었으면 빈 객체(필드 없음)
+function answerSignalFields(ms, conf, cap) {
+  const c = cap || MS_CAP;
+  const out = {};
+  if (typeof ms === "number" && ms >= 0 && isFinite(ms)) { if (ms > c) { out.ms = c; out.msCapped = true; } else out.ms = Math.round(ms); }
+  if (confValid(conf)) out.conf = conf;
+  return out;
+}
+/* </answer-signals> */
+
+/* <quick-keys> 문항 화면 키보드(2026-12-11 UI-A). 이 덩이는 DOM 을 쓰지 않는다 — test_quick_controls 가 떼어 node(또는 크롬)로 돌린다.
+   왜: 기록의 96 % 가 PC 인데 문항 화면에 단축키가 없었다. 보기 고르기 = 채점(보기를 누를 때와 같은 동작)이고 새 동작은 만들지 않는다.
+   ev: { key, code, ctrl, alt, meta, shift, composing, repeat }
+   st: { quiz(문항 화면이 보임), blocked(입력 칸 초점 · 필기장 · 겹침 창), focusBtn(단추 · 링크 · 접힘 머리에 초점 — Enter 는 그쪽 몫),
+         graded, nOpts, hasPrev, canNext(다음 단추가 보임 = 채점 뒤), chips(확신도 칩이 보임) }
+   돌려주는 것: "pick:<0부터>" · "next" · "prev" · "conf:<3|2|1>" · "help" · ""(아무것도 안 함).
+   Q · W · E 는 code(KeyQ …)로 본다 — 한글 자판에서는 key 가 「ㅂ · ㅈ · ㄷ」이다. 숫자는 숫자줄(Digit) · 숫자패드(Numpad) 둘 다. */
+const QK_CONF = { KeyQ: 3, KeyW: 2, KeyE: 1 };
+function quickKey(ev, st) {
+  if (!ev || !st || !st.quiz || st.blocked) return "";
+  if (ev.ctrl || ev.alt || ev.meta || ev.composing || ev.key === "Process") return "";
+  if (ev.repeat) return "";                                   // 누르고 있어도 한 번만(Enter 를 누른 채로 덱을 넘기지 않게)
+  const key = String(ev.key || ""), code = String(ev.code || "");
+  if (key === "?" || (code === "Slash" && ev.shift)) return "help";
+  if (ev.shift) return "";
+  const m = /^(?:Digit|Numpad)([1-9])$/.exec(code) || (/^[1-9]$/.test(key) ? [key, key] : null);
+  if (m) {
+    const i = Number(m[1]) - 1;
+    return !st.graded && i < Math.min(5, st.nOpts || 0) ? "pick:" + i : "";
+  }
+  if (key === "Enter" || code === "NumpadEnter") return st.canNext && !st.focusBtn ? "next" : "";
+  if (key === "ArrowRight") return st.canNext ? "next" : "";
+  if (key === "ArrowLeft") return st.hasPrev ? "prev" : "";
+  if (QK_CONF[code] && st.chips && !st.graded) return "conf:" + QK_CONF[code];
+  return "";
+}
+/* </quick-keys> */
+
+/* <deck-summary> 덱 끝 요약(2026-12-11 UI-A). 이 덩이도 DOM 을 쓰지 않는다 — test_quick_controls 가 떼어 돌린다.
+   items: 덱의 문항 순서대로 [{ qid, objective, answered, ok }]
+   events: 학습 기록(LEARN.load() — 읽기만). 문항마다 **마지막** 답 사건의 ms · conf 를 쓴다(방금 이 덱에서 남긴 것).
+   schedule: LEARN.schedule() — { 목표: { due } }(읽기만). today: "YYYY-MM-DD"(KST).
+   돌려주는 것: { n, ok, wrong, msSum, msN, groups:[{ objective, qids }](목표 없는 오답은 objective null 한 묶음 · 맨 뒤),
+                 confWrong:[qid], tomorrow(내일까지 예정 — 이미 밀린 것 포함), week(7일 안 — 내일 것 포함) } */
+function dayPlus(day, n) {
+  const d = new Date(String(day) + "T00:00:00Z");
+  if (isNaN(d.getTime())) return "";
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+function deckSummary(items, events, schedule, today) {
+  const list = Array.isArray(items) ? items : [];
+  const want = {};
+  list.forEach((it) => { if (it && it.answered && it.qid) want[it.qid] = true; });
+  const last = {};
+  (Array.isArray(events) ? events : []).forEach((e) => {
+    if (!e || e.kind !== "answer" || !want[e.qid]) return;
+    const p = last[e.qid];
+    if (!p || String(e.t) >= String(p.t)) last[e.qid] = e;
+  });
+  const out = { n: 0, ok: 0, wrong: 0, msSum: 0, msN: 0, groups: [], confWrong: [], tomorrow: 0, week: 0 };
+  const byObj = {}, order = [], none = [];
+  list.forEach((it) => {
+    if (!it || !it.answered) return;
+    out.n++;
+    const e = last[it.qid];
+    if (e && typeof e.ms === "number" && e.ms >= 0 && isFinite(e.ms)) { out.msSum += e.ms; out.msN++; }
+    if (it.ok) { out.ok++; return; }
+    out.wrong++;
+    if (e && e.conf === 3 && !e.ok) out.confWrong.push(it.qid);
+    if (it.objective) {
+      if (!byObj[it.objective]) { byObj[it.objective] = []; order.push(it.objective); }
+      if (byObj[it.objective].indexOf(it.qid) < 0) byObj[it.objective].push(it.qid);
+    } else if (none.indexOf(it.qid) < 0) none.push(it.qid);
+  });
+  order.forEach((o) => out.groups.push({ objective: o, qids: byObj[o] }));
+  if (none.length) out.groups.push({ objective: null, qids: none });
+  const t1 = dayPlus(today, 1), t7 = dayPlus(today, 7);
+  Object.keys(schedule || {}).forEach((k) => {
+    const due = schedule[k] && schedule[k].due;
+    if (!due) return;
+    if (t1 && due <= t1) out.tomorrow++;
+    if (t7 && due <= t7) out.week++;
+  });
+  return out;
+}
+// 걸린 시간 글자 — 「12분 30초」 · 1분 안이면 「45초」
+function fmtDur(ms) {
+  const s = Math.round(Math.max(0, Number(ms) || 0) / 1000);
+  const m = Math.floor(s / 60), r = s % 60;
+  return m ? (r ? `${m}분 ${r}초` : `${m}분`) : `${r}초`;
+}
+/* </deck-summary> */
+
+/* 풀이 시계(DOM 쪽) — 가려진 구간 기록은 페이지에 하나, 문항마다 시작 시각만 둔다. learn.js 의 개념 복습 변형 풀기도 같이 쓴다. */
+const ANSWER_CLOCK = (() => {
+  const now = () => (typeof performance === "object" && performance.now ? performance.now() : Date.now());
+  const hidden = [];
+  let from = document.visibilityState === "hidden" ? now() : null;
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") { if (from == null) from = now(); }
+    else if (from != null) { hidden.push([from, now()]); from = null; if (hidden.length > 400) hidden.splice(0, hidden.length - 400); }
+  });
+  return {
+    now,
+    // 시작 시각 t0 부터 지금까지 보인 시간 → {ms[, msCapped]} (t0 가 없으면 {})
+    fields(t0, conf) {
+      if (typeof t0 !== "number") return answerSignalFields(null, conf);
+      const t = now();
+      return answerSignalFields(visibleMs(t0, t, from != null ? hidden.concat([[from, null]]) : hidden), conf);
+    },
+  };
+})();
+// 지금 문항의 시계 · 고른 확신도. 문항이 (다시) 그려질 때 새로 시작한다.
+const QSIG = { key: "", t0: null, conf: null };
+const CONF_KEY = "medkos_conf_chips";             // "off" = 칩 숨김(기본 켬 — 「동기화 · 오프라인 · 앱 설치 안내」의 스위치)
+function confChipsOn() { try { return localStorage.getItem(CONF_KEY) !== "off"; } catch (e) { return true; } }
+function renderConfRow(q, answered) {
+  let row = $("confRow");
+  if (!row) {
+    row = document.createElement("div");
+    row.id = "confRow"; row.className = "conf-row";
+    row.setAttribute("role", "group"); row.setAttribute("aria-label", "확신도(선택)");
+    $("options").parentNode.insertBefore(row, $("options"));
+  }
+  if (answered || !confChipsOn()) { row.classList.add("hidden"); row.innerHTML = ""; return; }
+  row.classList.remove("hidden");
+  row.innerHTML = `<span class="conf-k">확신도</span>` + CONF_CHIPS.map(([v, t]) =>
+    `<button type="button" class="chip conf-chip" data-conf="${v}" aria-pressed="false">${t}</button>`).join("");
+  row.querySelectorAll("button[data-conf]").forEach((b) => {
+    b.onclick = () => {
+      const v = Number(b.getAttribute("data-conf"));
+      QSIG.conf = QSIG.conf === v ? null : v;          // 같은 칩을 다시 누르면 풀린다
+      row.querySelectorAll("button[data-conf]").forEach((x) => {
+        const on = Number(x.getAttribute("data-conf")) === QSIG.conf;
+        x.setAttribute("aria-pressed", on ? "true" : "false"); x.classList.toggle("on", on);
+      });
+    };
+  });
+}
+// 「동기화 · 오프라인 · 앱 설치 안내」 안의 스위치(index.html #confChipsToggle) — 부팅 순서와 무관하게 여기서 건다
+(() => {
+  const t = document.getElementById("confChipsToggle");
+  if (!t) return;
+  t.checked = confChipsOn();
+  t.onchange = () => { try { localStorage.setItem(CONF_KEY, t.checked ? "on" : "off"); } catch (e) { /* 저장 불가 — 이번 화면만 */ } };
+})();
+
 /* 문항 머리표. subtopic(q.type)은 정답을 말해 버리는 경우가 많아(예: 「… — Oral Vancomycin」, 2026-09-25 감사)
    풀기 전에는 숨기고 채점 뒤에만 보인다. */
 function tagText(q, reveal) {
@@ -1077,11 +1528,20 @@ function renderQuestion() {
     box.appendChild(b);
   });
 
+  // 풀이 시계 · 확신도 칩 — 아직 안 푼 문항만(돌아온 문항은 돌아온 때부터 센다)
+  const answered = answers[pos] != null;
+  QSIG.key = `${pos}:${q.id}`; QSIG.conf = null; QSIG.t0 = answered ? null : ANSWER_CLOCK.now();
+  renderConfRow(q, answered);
+
   const ex = $("explanation");
   ex.classList.add("hidden");
   ex.innerHTML = "";
   hide($("nextBtn"));
-  $("prevBtn").classList.toggle("hidden", pos === 0);
+  // 아래 고정 줄(2026-12-11 UI-A) — 채점 전에는 「다음」이 흐린 자리표(건너뛰기는 원래 없다). #nextBtn 의 hidden 은 필기장(ink.js next)이 본다
+  if ($("nextGhost")) { $("nextGhost").textContent = pos >= deck.length - 1 ? "결과 보기 ▶" : "다음 문항 ▶"; show($("nextGhost")); }
+  $("prevBtn").disabled = pos === 0;
+  if ($("qbCount")) $("qbCount").textContent = `${pos + 1} / ${deck.length}`;
+  if ($("qbFill")) $("qbFill").style.width = `${Math.round(((pos + (answered ? 1 : 0)) / Math.max(1, deck.length)) * 100)}%`;
   // 이미 답한 문항이면 채점 상태로 복원(뒤로가기·이어풀기 시)
   if (answers[pos] != null) showGraded(answers[pos]);
 }
@@ -1097,8 +1557,10 @@ function showGraded(chosenIdx) {
   });
   renderExplanation(q, chosenIdx, chosenIdx === correctIdx);
   const nb = $("nextBtn");
-  nb.textContent = pos >= deck.length - 1 ? "결과 보기 →" : "다음 문항 →";
+  nb.textContent = pos >= deck.length - 1 ? "결과 보기 ▶" : "다음 문항 ▶";
   show(nb);
+  if ($("nextGhost")) hide($("nextGhost"));
+  if ($("qbFill")) $("qbFill").style.width = `${Math.round(((pos + 1) / Math.max(1, deck.length)) * 100)}%`;
 }
 
 function grade(chosenIdx, btn) {
@@ -1106,6 +1568,10 @@ function grade(chosenIdx, btn) {
   answers[pos] = chosenIdx;
   const q = deck[pos];
   const ok = chosenIdx === q.answer - 1;
+  // 풀이 시간 · 확신도(있을 때만) — 시계는 이 문항이 그려질 때 시작했다
+  const sig = QSIG.key === `${pos}:${q.id}` ? ANSWER_CLOCK.fields(QSIG.t0, QSIG.conf) : {};
+  QSIG.t0 = null;
+  renderConfRow(q, true);
   if (ok) {
     correctCnt++;
   } else {
@@ -1113,8 +1579,8 @@ function grade(chosenIdx, btn) {
     sessionWrong.push(q);
   }
   if (typeof LEARN === "object") {                  // 덧붙이기만 하는 학습 기록
-    if (q.isVariant) LEARN.onVariantAnswer(q, chosenIdx, ok);
-    else LEARN.onAnswer(q, chosenIdx, ok, trackOf(q));
+    if (q.isVariant) LEARN.onVariantAnswer(q, chosenIdx, ok, sig);
+    else LEARN.onAnswer(q, chosenIdx, ok, trackOf(q), sig);
   }
   reorderRest();                                    // 두 칸 덱: 방금 기록으로 가중치가 바뀌면 남은 순서도 바뀐다
   updateReviewBadge();
@@ -1180,13 +1646,17 @@ function renderExplanation(q, chosenIdx, ok) {
   } catch (e) { learnHtml = ""; }             // 학습 흐름 오류가 해설 표시를 막지 않게
   // 변형은 해설이 먼저, 원래 문항·정리본은 그 뒤(오답 흐름 패널이 없다)
   const atlasHtml = atlasLinksHtml(q);
-  el.innerHTML = ok || q.isVariant ? verdict + bodyHtml + attributionHtml(q) + atlasHtml + learnHtml
-                    : verdict + learnHtml + `<div class="expl-head">해설</div>` + bodyHtml + attributionHtml(q) + atlasHtml;
+  // 문항 오류 신고(2026-12-11) — 해설까지 본 뒤 맨 끝. 학습 상태와 무관한 기록이다.
+  let reportHtml = "";
+  try { if (typeof LEARN === "object" && LEARN.reportHtml) reportHtml = LEARN.reportHtml(q); } catch (e) { reportHtml = ""; }
+  el.innerHTML = ok || q.isVariant ? verdict + bodyHtml + attributionHtml(q) + atlasHtml + learnHtml + reportHtml
+                    : verdict + learnHtml + `<div class="expl-head">해설</div>` + bodyHtml + attributionHtml(q) + atlasHtml + reportHtml;
   el.classList.remove("hidden");
   try {
     if (q.isVariant) bindVariantFoot(el, q);
     else if (typeof LEARN === "object") LEARN.bind(el, q, chosenIdx);
   } catch (e) { /* 무시 — 해설은 이미 보인다 */ }
+  try { if (typeof LEARN === "object" && LEARN.bindReport) LEARN.bindReport(el, q); } catch (e) { /* 무시 */ }
 }
 
 // 변형 문제 해설 끝 — 원래 문항(무엇이 바뀌었나 견주기)과 개념 정리본. 풀던 덱을 떠나지 않게 그 자리에서 펼친다.
@@ -1464,11 +1934,93 @@ function prevQuestion() {
 
 // 나가기 = 진행 저장 후 설정으로(나중에 '이어서 풀기'로 복귀). 완료(finish)와 구분.
 function pauseQuiz() {
+  syncSoon();                   // 나가기 — 모아 둔 오답 · 학습 기록을 곧 보낸다
   saveProgress();
   hide($("quiz"));
   show($("setup"));
   onModeChange();               // 방금 푼 문항이 「안 푼 문항」 수에서 빠지게
   refreshResume();
+}
+
+/* ---------- 문항 화면 키보드(2026-12-11 UI-A) — 판단은 <quick-keys> 덩이, 여기서는 상태를 읽고 기존 단추를 누른다 ---------- */
+// 겹침 창: 그림 확대 · 필기장(펜으로 풀기 · 학습서 필기 · 필기 모음) · 로그인 · 좁은 화면 「더보기」 · 열린 dialog
+const QK_OVERLAYS = ".zoom:not(.hidden), .ink-ov:not(.hidden), .ink-list:not(.hidden), .ink-login:not(.hidden), .more-sheet:not(.hidden), dialog[open]";
+function quickKeyState() {
+  const quiz = $("quiz");
+  const a = document.activeElement;
+  const tag = (a && a.tagName) || "";
+  const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || !!(a && a.isContentEditable);
+  const b = document.body;
+  const overlay = !!(b && (b.classList.contains("ink-open") || b.classList.contains("noscroll"))) || !!document.querySelector(QK_OVERLAYS);
+  const row = $("confRow");
+  return {
+    quiz: !!(quiz && !quiz.classList.contains("hidden") && deck.length && deck[pos]),
+    blocked: typing || overlay,
+    focusBtn: !!(a && a !== b && /^(BUTTON|A|SUMMARY)$/.test(tag) && a.id !== "nextBtn"),
+    graded: answers[pos] != null,
+    nOpts: $("options") ? $("options").children.length : 0,
+    hasPrev: pos > 0,
+    canNext: !!($("nextBtn") && !$("nextBtn").classList.contains("hidden")),
+    chips: !!(row && !row.classList.contains("hidden") && row.querySelector("button[data-conf]")),
+  };
+}
+function onQuickKey(e) {
+  const act = quickKey({ key: e.key, code: e.code, ctrl: e.ctrlKey, alt: e.altKey, meta: e.metaKey, shift: e.shiftKey,
+    composing: e.isComposing || e.keyCode === 229, repeat: e.repeat }, quickKeyState());
+  if (!act) return;
+  e.preventDefault();
+  if (act.indexOf("pick:") === 0) {
+    const btn = $("options").children[Number(act.slice(5))];
+    if (btn && !btn.disabled) btn.click();                    // 보기를 누른 것과 같다(grade)
+  } else if (act === "next") $("nextBtn").click();
+  else if (act === "prev") prevQuestion();
+  else if (act.indexOf("conf:") === 0) {
+    const c = $("confRow").querySelector(`button[data-conf="${act.slice(5)}"]`);
+    if (c) c.click();                                         // 같은 키 다시 = 해제(칩의 동작 그대로)
+  } else if (act === "help") {
+    const d = $("qkHelp");
+    if (d) d.open = !d.open;
+  }
+}
+
+/* ---------- 좁은 화면 아래 탭(2026-12-11 UI-A) — 640px 이하에서만 보인다(style.css). 문항을 푸는 동안은 숨기고 아래 고정 줄만 ---------- */
+function showHome() {
+  ["quiz", "result", "wrongbook", "review", "analytics"].forEach((s) => { if ($(s)) hide($(s)); });
+  show($("setup")); onModeChange(); updateWrongCount(); refreshResume(); updateReviewBadge();
+  window.scrollTo(0, 0);
+}
+function closeMore() { const m = $("moreSheet"); if (m) hide(m); const t = $("tabMore"); if (t) t.setAttribute("aria-expanded", "false"); }
+function openMore() {
+  const m = $("moreSheet"), list = $("moreList");
+  if (!m || !list) return;
+  // 맨 위 메뉴 줄에서 아래 탭에 없는 것을 그대로 옮겨 온다 — 누르면 원래 항목을 누른다(필기장이 건 처리 · 화면 밝기 단추 그대로)
+  const inTab = { "index.html": 1, "index.html?view=shelf": 1 };
+  list.innerHTML = "";
+  document.querySelectorAll(".nav > a, .nav > button").forEach((o) => {
+    if (o.tagName === "A" && inTab[o.getAttribute("href")]) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "more-item"; b.textContent = o.textContent;
+    b.onclick = () => { closeMore(); o.click(); };
+    list.appendChild(b);
+  });
+  const w = document.createElement("button");
+  w.type = "button"; w.className = "more-item"; w.textContent = "오답노트";
+  w.onclick = () => { closeMore(); ["result", "review", "analytics"].forEach((s) => { if ($(s)) hide($(s)); }); renderWrongbook(); };
+  list.insertBefore(w, list.firstChild);
+  show(m);
+  const t = $("tabMore"); if (t) t.setAttribute("aria-expanded", "true");
+}
+function bindTabbar() {
+  const bar = $("tabbar");
+  if (!bar) return;
+  const go = (id, fn) => { const el = $(id); if (el) el.addEventListener("click", (e) => { e.preventDefault(); closeMore(); fn(); }); };
+  go("tabQuiz", showHome);
+  go("tabReview", () => renderReview());
+  go("tabShelf", () => { const n = $("navShelf"); if (n) n.click(); });
+  go("tabAnalytics", () => renderAnalytics());
+  if ($("tabMore")) $("tabMore").onclick = () => { if ($("moreSheet").classList.contains("hidden")) openMore(); else closeMore(); };
+  if ($("moreSheet")) $("moreSheet").addEventListener("click", (e) => { if (e.target === $("moreSheet")) closeMore(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMore(); });
 }
 
 /* ---------- 영상 확대(핀치·드래그·더블탭) ---------- */
@@ -1614,30 +2166,51 @@ function resumeQuiz() {
 }
 
 function finish() {
+  syncSoon();                   // 덱 끝 — 모아 둔 오답 · 학습 기록을 곧 보낸다
   clearProgress();
   hide($("quiz"));
   show($("result"));
-  const graded = correctCnt + sessionWrong.length;
-  const rate = graded ? Math.round((correctCnt / graded) * 100) : 0;
-  let tail = "";
-  if ($("mode").value === "today") {              // 오늘의 학습을 끝냈다 — 아직 남은 복습이 있으면 알려 준다
-    let left = 0;
-    try { left = dueList().length; } catch (e) { left = 0; }
-    tail = " — 오늘의 학습을 마쳤습니다." + (left ? ` 남은 복습 ${left}개는 다음 학습에서 이어집니다.` : "");
-  }
-  $("score").textContent = `채점 ${graded}문항 · 정답 ${correctCnt} · 오답 ${sessionWrong.length} · 정답률 ${rate}%` + tail;
-  const wl = $("wrongList");
-  if (sessionWrong.length === 0) {
-    wl.innerHTML = `<p class="muted">이번 세션 오답이 없습니다. 👏</p>`;
-  } else {
-    wl.innerHTML = `<h3>이번 세션 오답 (오답노트에 저장됨)</h3>` +
-      sessionWrong.map((q) => `<div class="w">
-        <div class="whead">[${escapeHtml(subjKo(subjCanon(q)))}] #${q.id}</div>
-        <div class="wmeta">${escapeHtml(q.question)}</div>
-        <div class="ans">정답 ${label(q.answer - 1, q)} ${escapeHtml(q.options[q.answer - 1])}</div>
-      </div>`).join("");
-  }
+  renderSummary();
   window.scrollTo(0, 0);
+}
+
+/* 덱 끝 요약(2026-12-11 UI-A) — 집계는 <deck-summary> 덩이. 사실만 적는다(칭찬 · 훈계 문구 · 이모지 없음). */
+function renderSummary() {
+  const items = deck.map((q, i) => ({ qid: q.id, objective: q.objective || null, answered: answers[i] != null, ok: answers[i] === q.answer - 1 }));
+  let events = [], sched = {};
+  try { if (typeof LEARN === "object") { events = LEARN.load() || []; sched = LEARN.schedule() || {}; } } catch (e) { events = []; sched = {}; }
+  const S = deckSummary(items, events, sched, todayStr());
+  const byId = {};
+  deck.forEach((q) => { byId[q.id] = q; });
+  const rate = S.n ? Math.round((S.ok / S.n) * 100) : 0;
+  const time = S.msN ? ` · 걸린 시간 ${fmtDur(S.msSum)}${S.msN < S.n ? ` (시간 기록 ${S.msN}문항)` : ""}` : "";
+  const skipped = deck.length - S.n;
+  $("score").textContent = `정답 ${S.ok} / ${S.n} (${rate}%)${time}` + (skipped > 0 ? ` · 안 푼 문항 ${skipped}` : "");
+  const qLine = (q) => `<div class="sum-q"><span class="muted">[${escapeHtml(subjKo(subjCanon(q)))}] #${escapeHtml(q.id)}</span> ${escapeHtml(String(q.question || "").trim().slice(0, 110))}`
+    + `<div class="ans">정답 ${label(q.answer - 1, q)} ${escapeHtml(q.options[q.answer - 1] || "")}</div></div>`;
+  let h = `<p class="sum-sched">복습 예정: 내일까지 <b>${S.tomorrow}</b>개 · 이번 주(7일 안) <b>${S.week}</b>개</p>`;
+  if (S.confWrong.length) {
+    h += `<p class="sum-conf"><b>확신하고 틀린 문항 ${S.confWrong.length}</b> — `
+      + S.confWrong.map((id) => { const q = byId[id]; return `#${escapeHtml(id)}${q ? ` ${escapeHtml(subjKo(subjCanon(q)))}` : ""}`; }).join(" · ") + `</p>`;
+  }
+  if (!S.wrong) {
+    h += `<p class="muted">이번 덱 오답 없음</p>`;
+  } else {
+    h += `<h3>틀린 문항 — 학습 목표별 (오답노트에 저장됨)</h3>`;
+    h += S.groups.map((g) => {
+      const c = g.objective && typeof LEARN === "object" && LEARN.concept ? LEARN.concept(g.objective) : null;
+      const title = c ? c.title : g.objective ? g.objective : "학습 목표(정리본) 없음";
+      const btn = c ? `<button type="button" class="small" data-sum-concept="${escapeHtml(g.objective)}">바로 복습</button>` : "";
+      return `<div class="w sum-g"><div class="sum-gh"><span class="whead">${escapeHtml(title)}</span>`
+        + `<span class="muted small">${g.qids.length}문항</span>${btn}</div>`
+        + g.qids.map((id) => byId[id]).filter(Boolean).map(qLine).join("") + `</div>`;
+    }).join("");
+  }
+  const wl = $("wrongList");
+  wl.innerHTML = h;
+  wl.querySelectorAll("button[data-sum-concept]").forEach((b) => {
+    b.onclick = () => { hide($("result")); renderReview(b.getAttribute("data-sum-concept")); };   // 개념 복습 화면의 그 정리본(기존 길)
+  });
 }
 
 /* ---------- 단일 문항(학습서 링크 ?q=<id> · 복습 목록) ---------- */
@@ -1667,6 +2240,8 @@ function updateReviewBadge() {
   let n = 0;
   try { n = LEARN.dueKeys().length; } catch (e) { n = 0; }
   b.textContent = n ? `개념 복습 · 오늘 다시 풀 것 ${n}` : "개념 복습";
+  const tb = $("tabReviewN");                       // 좁은 화면 아래 탭의 배지
+  if (tb) { tb.textContent = n > 99 ? "99+" : String(n); tb.classList.toggle("hidden", !n); }
   // 첫 화면 맨 위의 「오늘 다시 풀 것 N개 풀기」 — 예정일이 된 것이 있을 때만 보인다
   const d = $("dueStartBtn");
   if (d) {
@@ -1701,15 +2276,23 @@ function matchSubjectOption(subj) {
 function renderAnalytics() {
   ["setup", "quiz", "result", "wrongbook", "review"].forEach((s) => { if ($(s)) hide($(s)); });
   show($("analytics"));
+  if (window.MEDKOS_WEEKLY) MEDKOS_WEEKLY.mount();   // 주간 리포트(weekly.js) — 맨 위 한 구역
   const body = $("anBody");
   if (!body) return;
   if (typeof MEDKOS_ANALYTICS !== "object" || !MEDKOS_ANALYTICS.render) {
     body.innerHTML = '<p class="muted">분석 모듈(analytics.js)을 불러오지 못했습니다.</p>';
     return;
   }
+  // 소화율 카드용 문항 목록(글 · 영상 한 번씩, 과목 열쇠 = subjCanon)
+  const seenQ = new Set(), questions = [];
+  [KMLE, USMLE, IMAGING].forEach((arr) => arr.forEach((q) => {
+    if (q && q.id && !seenQ.has(q.id)) { seenQ.add(q.id); questions.push({ id: q.id, subj: subjCanon(q), created: q.created || "" }); }
+  }));
   MEDKOS_ANALYTICS.render(body, {
     weights: currentWeights(),
     qmeta: kmleMeta(),
+    questions,
+    subjName: subjBoth,
     onPickSubject: (subj) => {
       setSel(["kmle"]);
       $("mode").value = "unsolved";
@@ -1925,8 +2508,10 @@ function onModeChange() {
     let plan = [];
     try { plan = todayDeck(currentList(ctx), ctx.solved); } catch (e) { plan = []; }
     const c = todayCounts(plan);
-    hint = `오늘의 학습 ${plan.length}문항(약 ${todayMinutes()}분) — 복습 ${c.due} · 🎯 약점 ${c.weak} · ⚖️ 기본 ${c.base}. `
-      + `복습은 예정일이 된 것을 오래 밀린 순으로 덱의 40 % 까지, 나머지는 ${names} 안 푼 ${n}개에서 두 칸으로 엮습니다. `
+    hint = `오늘의 학습 ${plan.length}문항(약 ${todayMinutes()}분) — 복습 ${c.due}` + (c.keep ? ` · 다시 확인 ${c.keep}` : "")
+      + (c.focus ? ` · 집중 ${c.focus}` : "") + ` · 🎯 약점 ${c.weak} · ⚖️ 기본 ${c.base}. `
+      + `복습은 예정일이 된 것을 오래 밀린 순으로 덱의 40 % 까지, 나머지는 ${names} 안 푼 ${n}개에서 두 칸으로 엮습니다`
+      + (c.focus ? "(새 문항 자리의 절반은 지금 집중하는 과목에서)" : "") + ". "
       + "분량은 위 카드의 10 · 20 · 30분으로 바꿉니다. 순서가 설계라 「문항 순서 섞기」는 적용하지 않습니다.";
   } else if (TRACK_MODES.includes(mode)) {
     const W = window.MEDKOS_WEIGHTS;
@@ -2057,7 +2642,10 @@ function init() {
   $("quitBtn").onclick = pauseQuiz;
   $("restartBtn").onclick = () => { hide($("result")); show($("setup")); onModeChange(); updateWrongCount(); refreshResume(); };
   refreshResume();
-  $("reviewBtn").onclick = () => { $("mode").value = "review"; hide($("result")); startQuiz(); };
+  if ($("reviewBtn")) $("reviewBtn").onclick = () => { $("mode").value = "review"; hide($("result")); startQuiz(); };
+  if ($("todayAgainBtn")) $("todayAgainBtn").onclick = startToday;   // 같은 분량(고른 시간)의 새 덱
+  document.addEventListener("keydown", onQuickKey);
+  bindTabbar();
   if ($("dueStartBtn")) $("dueStartBtn").onclick = () => { $("mode").value = "due"; onModeChange(); startQuiz(); };
   if ($("todayStartBtn")) $("todayStartBtn").onclick = startToday;
   if ($("todayBox")) $("todayBox").querySelectorAll("button[data-min]").forEach((b) => {
@@ -2066,6 +2654,12 @@ function init() {
       onModeChange();
     };
   });
+  if ($("todayKeep")) $("todayKeep").onchange = () => {
+    try {
+      if ($("todayKeep").checked) localStorage.setItem(KEEP_KEY, "1"); else localStorage.removeItem(KEEP_KEY);
+    } catch (e) { /* 저장 불가 — 이번 화면만 */ }
+    onModeChange();
+  };
   $("backBtn").onclick = () => { hide($("wrongbook")); show($("setup")); onModeChange(); updateWrongCount(); };
   $("exportMdBtn").onclick = exportMarkdown;
   $("exportCsvBtn").onclick = exportCsv;
@@ -2104,7 +2698,20 @@ function init() {
   updateWrongCount();
   window.addEventListener("online", () => { if (SYNC.available !== false) syncAll(true); });
   // 핸드폰 앱은 닫히지 않고 백그라운드에서 돌아온다 — 돌아올 때마다 한 번 맞춘다(2026-09-22)
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && SYNC.available !== false) syncAll(true); });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { flushOnHide(); return; }                // 가려지면 모아 둔 오답만 바로
+    if (SYNC.available !== false) syncAll(true);
+  });
+  // 학습 기록 저장소(learn-store.js)가 늦게 열리거나(첫 그림 뒤) 저장에 실패하면 — 수를 다시 세고 경고를 띄운다
+  document.addEventListener("medkos:learn-store", (ev) => {
+    renderStoreWarn();
+    const w = ev && ev.detail && ev.detail.what;
+    if ((w === "loaded" || w === "merge") && $("setup") && !$("setup").classList.contains("hidden")) {
+      clearTimeout(SYNC.redraw);
+      SYNC.redraw = setTimeout(() => { onModeChange(); updateReviewBadge(); }, 200);
+    }
+  });
+  renderStoreWarn();
   if ($("reviewOpenBtn")) $("reviewOpenBtn").onclick = () => renderReview();
   if ($("rvBackBtn")) $("rvBackBtn").onclick = () => { hide($("review")); show($("setup")); onModeChange(); updateReviewBadge(); };
   if ($("analyticsOpenBtn")) $("analyticsOpenBtn").onclick = () => renderAnalytics();
@@ -2159,11 +2766,22 @@ function recoverFromBrokenStart(err) {
   const at = $("setup") || document.body;
   at.insertBefore(box, at.firstChild);
 }
+/* 부팅 순서(2026-12-11): 학습 기록이 IndexedDB 로 옮겨 가서(learn-store.js) 첫 그림 전에 그것을 기다린다 —
+   안 기다리면 「안 푼 문항」 · 복습 예정 수가 빈 기록으로 한 번 그려진다. 저장소가 늦으면 BOOT_WAIT 뒤 있는 것으로 그리고,
+   열리면 medkos:learn-store 사건으로 다시 센다(init 의 듣기). */
+const BOOT_WAIT = 4000;
+function whenLearnReady() {
+  const r = typeof LEARN === "object" && LEARN.ready && typeof LEARN.ready.then === "function" ? LEARN.ready : null;
+  if (!r) return Promise.resolve();
+  return Promise.race([r, new Promise((res) => setTimeout(res, BOOT_WAIT))]).catch(() => {});
+}
 document.addEventListener("DOMContentLoaded", () => {
-  try {
-    init();
-    try { sessionStorage.removeItem(RELOAD_ONCE); } catch (e) { /* 무시 */ }
-  } catch (err) {
-    recoverFromBrokenStart(err);
-  }
+  whenLearnReady().then(() => {
+    try {
+      init();
+      try { sessionStorage.removeItem(RELOAD_ONCE); } catch (e) { /* 무시 */ }
+    } catch (err) {
+      recoverFromBrokenStart(err);
+    }
+  });
 });

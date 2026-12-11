@@ -161,7 +161,8 @@ def ecg_svg(rhythm: str = "sinus", rate: float | None = None,
         grid.append(f'<line x1="0" y1="{y:.0f}" x2="{w_px}" y2="{y:.0f}" class="{cls}"/>')
         y += minor
 
-    cap = label or f"{rhythm} · {int(rate)} bpm · 25 mm/s, 10 mm/mV"
+    # 기본 캡션에 리듬 이름 · 심박수를 적지 않는다 — 채점 전에 답이 보였다(2026-12-11 블라인드 검증에서 발견)
+    cap = label or "25 mm/s, 10 mm/mV"
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w_px} {h_px + 18}" '
         f'width="{w_px}" height="{h_px + 18}" role="img" aria-label="ECG {cap}">'

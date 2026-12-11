@@ -13,12 +13,12 @@
    경로는 전부 상대경로라 GitHub Pages(/my-github-test/)와 Cloudflare Pages(/) 어디서든 같다. */
 "use strict";
 
-const VERSION = "medkos-v80";   // 올리면 index.html 의 ?v= 도 같은 번호로(test_sync_key 가 본다)
+const VERSION = "medkos-v81";   // 올리면 index.html 의 ?v= 도 같은 번호로(test_sync_key 가 본다)
 const CHUNKS = "medkos-chunks-v1";   // 문항 · 정리본 조각 — VERSION 과 따로 산다
 const DATA_TIMEOUT_MS = 8000;   // 이 시간 안에 네트워크 응답이 없으면 캐시로 먼저 보여 준다
 const SHELL = [
-  "./", "./index.html", "./style.css", "./theme.js", "./app.js", "./ink.js", "./learn.js", "./synckey.js", "./tracks-sync.js", "./pwa.js", "./manifest.webmanifest",
-  "./zoom.js", "./analytics.js",
+  "./", "./index.html", "./style.css", "./theme.js", "./app.js", "./ink.js", "./learn.js", "./learn-store.js", "./synckey.js", "./tracks-sync.js", "./pwa.js", "./manifest.webmanifest",
+  "./zoom.js", "./analytics.js", "./weekly.js",
   "./papers.html", "./papers-app.js", "./ailab.html", "./ailab-app.js",
   "./research.html", "./research.css", "./research-app.js",
   "./ailab-basics.html", "./ailab-basics.css", "./ailab-basics-app.js", "./ailab-labs.js", "./ailab-labs-2.js", "./ailab-labs-3.js", "./ailab-labs-4.js",

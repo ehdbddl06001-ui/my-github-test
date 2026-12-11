@@ -2,7 +2,7 @@
 // 원본: content/ailab/paper-prep/*.md
 //   → `python pipelines/export_research_web.py`로 재생성
 window.MEDKOS_RESEARCH = {
- "generated": "2026-12-10",
+ "generated": "2026-12-11",
  "stageOrder": [
   "idea",
   "literature",

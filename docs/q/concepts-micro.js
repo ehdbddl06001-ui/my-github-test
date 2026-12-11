@@ -211,11 +211,11 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "신장이식 뒤 몇 주의 두통과 세포가 적은 뇌척수액",
     "stem": "A 58-year-old man who received a kidney transplant 2 years ago and takes tacrolimus and prednisone has had headache and low-grade fever for 3 weeks. He is alert and has no focal deficits. Lumbar puncture shows an opening pressure of 32 cm H2O, 18 white cells/μL (mostly mononuclear), elevated protein, and low glucose. India ink preparation is negative. A latex agglutination test on the cerebrospinal fluid is strongly positive. Which of the following is detected by this test?",
     "options": [
-     "Antibody against fungal heat shock protein",
+     "Melanin pigment produced by the organism",
      "Capsular polysaccharide shed by the organism",
-     "Galactomannan from the fungal cell wall",
      "Fungal DNA amplified by polymerase reaction",
-     "Melanin pigment produced by the organism"
+     "Galactomannan from the fungal cell wall",
+     "Antibody against fungal heat shock protein"
     ],
     "answer": 2,
     "explanation": "Cryptococcal antigen assays detect capsular polysaccharide that the yeast sheds in large amounts into tissue and body fluids; because the shed antigen is abundant, the test is sensitive even when India ink is negative from a low fungal burden. The same polysaccharide suppresses local immune responses, which is why the CSF cell count is low. Galactomannan is an Aspergillus antigen; melanin is a virulence factor but not the measured antigen.",
@@ -449,13 +449,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "장기이식 환자의 공동 폐 결절에서 나온 가지 치는 균",
     "stem": "A 54-year-old man who received a kidney transplant 8 months ago has had fever and a productive cough for 3 weeks. Chest CT shows a cavitating nodule in the right upper lobe. Bronchoalveolar lavage fluid shows thin, beaded, branching gram-positive filaments. The filaments retain carbol fuchsin when decolorized with 1% sulfuric acid but lose it with acid-alcohol. Which of the following cell wall features best explains this staining pattern?",
     "options": [
-     "A thick peptidoglycan layer without lipid",
-     "Mycolic acids with shorter carbon chains than those of mycobacteria",
-     "A polysaccharide capsule that excludes the dye",
      "An outer membrane containing lipopolysaccharide",
+     "A thick peptidoglycan layer without lipid",
+     "A polysaccharide capsule that excludes the dye",
+     "Mycolic acids with shorter carbon chains than those of mycobacteria",
      "Absence of a cell wall"
     ],
-    "answer": 2,
+    "answer": 4,
     "explanation": "Nocardia has mycolic acids in its cell wall, but they are shorter (45–65 carbons) than those of mycobacteria, so the organism holds the dye only when a weak acid is used for decolorization (weakly acid-fast). Mycobacteria resist strong acid-alcohol; Actinomyces has peptidoglycan without mycolic acids and is not acid-fast; a capsule, LPS outer membrane, or absent cell wall does not produce acid-fastness.",
     "of": "",
     "changed": "핵심 변형 — 약산 탈색에서만 붉게 남는 염색 결과의 세포벽 기전을 묻는다",
@@ -710,10 +710,10 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "A 24-year-old man comes to the physician because of recurrent fever. Seven months ago, while serving near the northern border of South Korea, he had paroxysms of chills, high fever, and drenching sweats every other day; a thin blood smear showed enlarged red cells containing amoeboid trophozoites with fine red stippling, and he was treated with chloroquine alone, after which the smear became negative. He has not left his current city since then. For the past 5 days he has again had chills and fever every 48 hours. His spleen is palpable and his platelet count is 82,000/mm3. A blood smear shows the same organism. Which of the following best explains this episode?",
     "options": [
      "Activation of dormant parasite forms in hepatocytes",
-     "Chloroquine-resistant parasites persisting in red cells",
      "Gametocytes remaining in the peripheral blood",
-     "Merozoites sequestered in the splenic red pulp",
-     "Reinfection from a new mosquito bite"
+     "Reinfection from a new mosquito bite",
+     "Chloroquine-resistant parasites persisting in red cells",
+     "Merozoites sequestered in the splenic red pulp"
     ],
     "answer": 1,
     "explanation": "P. vivax leaves dormant liver forms (hypnozoites) that can stay inert for weeks to more than a year and then cause relapse. Chloroquine clears only the blood stage, so radical cure requires primaquine after G6PD testing. Gametocytes do not cause fever paroxysms, and reinfection is unlikely without new exposure in a transmission season.",

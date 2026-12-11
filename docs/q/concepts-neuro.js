@@ -246,11 +246,11 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "Same acute vestibular syndrome with peripheral bedside signs and no vascular risk factors",
     "stem": "A 41-year-old woman comes to the emergency department 14 hours after the sudden onset of continuous room-spinning vertigo that began when she woke up. The vertigo is present even when she lies still and is worse with head movement; she has vomited four times. She had a sore throat and runny nose 10 days ago. She has no headache, hearing loss, tinnitus, ear fullness, double vision, or difficulty speaking or swallowing. She has no history of migraine and takes no medications. Temperature is 37.0°C (98.6°F), pulse is 88/min, and blood pressure is 124/78 mm Hg. There is horizontal nystagmus that beats to the left in all directions of gaze and decreases when she fixates on a target. When her head is turned rapidly to the right while she looks at the examiner's nose, her eyes move with the head and then make a leftward corrective movement back to the target; head turns to the left are normal. Alternate cover testing shows no vertical refixation. Hearing, facial movements, limb strength, sensation, and finger-to-nose testing are normal. She can sit unaided and walks with a wide-based, unsteady gait. Which of the following is the most likely diagnosis?",
     "options": [
-     "Benign paroxysmal positional vertigo",
+     "Vestibular migraine",
      "Vestibular neuritis",
-     "Cerebellar infarction",
      "Ménière disease",
-     "Vestibular migraine"
+     "Benign paroxysmal positional vertigo",
+     "Cerebellar infarction"
     ],
     "answer": 2,
     "explanation": "This is still an acute vestibular syndrome (continuous vertigo for hours), but every bedside sign is now peripheral: an abnormal head impulse test to the right (corrective saccade), unidirectional nystagmus that is suppressed by fixation, no skew deviation, and she can sit unaided. In the original item the normal head impulse test, direction-changing nystagmus, and inability to sit pointed to a central lesion. Positional vertigo lasts under a minute, Ménière disease brings aural symptoms, and vestibular migraine needs a migraine history.",
@@ -263,11 +263,11 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "Acute vestibular syndrome with a normal head impulse test in a patient with atrial fibrillation",
     "stem": "A 72-year-old woman is brought to the emergency department 6 hours after she awoke with severe, constant dizziness and vomiting. She says the room has been spinning without pause even while she lies still. She has atrial fibrillation and stopped taking her anticoagulant 2 weeks ago. She has no headache, hearing loss, tinnitus, or ear fullness. Pulse is 104/min and irregularly irregular; blood pressure is 158/88 mm Hg. Rapid head turns to either side while she looks at the examiner's nose produce no corrective eye movement. Alternate cover testing shows the left eye moving down to refixate. There is a horizontal right-beating nystagmus. Speech, facial sensation, and limb strength are normal, and heel-to-shin testing is normal bilaterally. She cannot stand without support. A noncontrast CT of the head is normal. Which of the following is the most likely diagnosis?",
     "options": [
-     "Vestibular neuritis",
-     "Benign paroxysmal positional vertigo",
      "Ménière disease",
+     "Vestibular neuritis",
+     "Labyrinthitis",
      "Cerebellar infarction",
-     "Labyrinthitis"
+     "Benign paroxysmal positional vertigo"
     ],
     "answer": 4,
     "explanation": "Continuous vertigo for hours is an acute vestibular syndrome. A normal head impulse test in this setting argues against a peripheral lesion, and the vertical refixation on cover testing (skew deviation) and inability to stand are central signs. With atrial fibrillation off anticoagulation, a cardioembolic cerebellar infarction is most likely; normal heel-to-shin testing and a normal CT do not exclude it, so brain MRI with diffusion-weighted imaging follows. Unidirectional nystagmus alone does not make it peripheral when the head impulse test is normal.",
@@ -751,9 +751,9 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    "Radiology"
   ],
   "version": 2,
-  "updated": "2026-09-27",
+  "updated": "2026-12-11",
   "reviewStatus": "unreviewed",
-  "hash": "5b471f266cc85db6",
+  "hash": "5e8924ab5ad254c2",
   "summary": [
    "결론: 수주 진행 결손 + 뇌 실질 안 종괴 효과 + 두꺼운 불규칙 고리 조영·중심 괴사 = 교모세포종.",
    "시험 단서: 60~70대, 두통·경련·편마비가 수주에 걸쳐 악화, 발열 없음, 몸통 CT 원발암 없음(ring-enhancing mass).",
@@ -849,8 +849,8 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
      "id": "Z1",
      "kind": "새 근거",
      "title": "「교모세포종」의 정의",
-     "exam": "교모세포종은 IDH 돌연변이가 없는(IDH-wildtype) 등급 4 성상세포 종양으로 한정된다 — 해리슨 21판은 「다음 WHO 개정에서 그렇게 바뀐다」고 적는다 <sup>[1 90장 p.704]</sup>",
-     "other": "2021 WHO 분류(CNS5)가 이를 시행 — IDH 돌연변이 등급 4 는 「성상세포종, IDH-mutant, 등급 4」 <sup>[3†]</sup>",
+     "exam": "교모세포종은 IDH 돌연변이가 없는(IDH-wildtype) 등급 4 성상세포 종양으로 한정된다 — 해리슨 21판은 「다음 WHO 개정에서 그렇게 바뀐다」고 적는다 <sup>[2 90장 p.704]</sup>",
+     "other": "2021 WHO 분류(CNS5)가 이를 시행 — IDH 돌연변이 등급 4 는 「성상세포종, IDH-mutant, 등급 4」(예전 IDH-mutant 교모세포종) — 해리슨 22판이 2021 WHO 분류로 이렇게 적는다 <sup>[1 95장 p.717–718]</sup>",
      "why": "해리슨 21판 집필이 WHO 2021 발표 전후라 예고형으로 서술",
      "onexam": "KMLE·USMLE 모두 영상·임상 진단은 「glioblastoma」, 분자 분류를 물으면 IDH-wildtype 이 교모세포종이다.",
      "body": ""
@@ -863,7 +863,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
      "other": "",
      "why": "",
      "onexam": "",
-     "body": "농양·경막밑혈종·뇌경색의 영상 소견(벽 두께, 확산 제한, 초승달 모양, 이랑 조영)은 해리슨 90장에 없어 대조하지 못했다 — <sup>[2†]</sup> 로 남긴다."
+     "body": "농양(뇌실 쪽이 얇은 피막, 확산 제한)은 해리슨 22판 145장 p.1136, 만성 경막밑혈종(볼록면의 초승달 모양 혈종)은 454장 p.3572 로 대조했다. 뇌경색의 아급성기 이랑 조영은 해리슨에서 찾지 못했다 — <sup>[3†]</sup> 로 남긴다."
     }
    ]
   },
@@ -881,31 +881,31 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    {
     "title": "판단 — 왜 교모세포종이 먼저인가",
     "deep": false,
-    "html": "<ul>\n<li><strong>자리</strong>: 뇌 실질 안에서 고랑을 지우고 같은 쪽 측뇌실을 누른다 → 축내 종괴. 머리뼈 안쪽을 따라가는 초승달 저류가 없으므로 경막밑혈종이 아니다.</li>\n<li><strong>시간</strong>: 편측 증상이 아급성으로 진행한다 — 뇌종양의 전형적 경과다 <sup>[1 90장 p.701]</sup>. 분~시간 만에 최대가 되는 뇌경색과 다르다.</li>\n<li><strong>조영 모양</strong>: 중심 괴사를 둘러싼 고리 조영 + 주위 부종은 교모세포종의 전형 <sup>[1 90장 p.704]</sup>. 두껍고 불규칙한 벽, 발열 없음은 농양보다 종양 쪽이다.</li>\n<li><strong>나머지 배제</strong>: 몸통 CT 에 원발암이 없어 단발 전이 가능성이 낮고, 면역이 정상이며 조영이 균질하지 않아 림프종보다 교모세포종이다.</li>\n</ul>",
+    "html": "<ul>\n<li><strong>자리</strong>: 뇌 실질 안에서 고랑을 지우고 같은 쪽 측뇌실을 누른다 → 축내 종괴. 머리뼈 안쪽을 따라가는 초승달 저류가 없으므로 경막밑혈종이 아니다.</li>\n<li><strong>시간</strong>: 편측 증상이 아급성으로 진행한다 — 뇌종양의 전형적 경과다 <sup>[2 90장 p.701]</sup>. 분~시간 만에 최대가 되는 뇌경색과 다르다.</li>\n<li><strong>조영 모양</strong>: 중심 괴사를 둘러싼 고리 조영 + 주위 부종은 교모세포종의 전형 <sup>[2 90장 p.704]</sup>. 두껍고 불규칙한 벽, 발열 없음은 농양보다 종양 쪽이다.</li>\n<li><strong>나머지 배제</strong>: 몸통 CT 에 원발암이 없어 단발 전이 가능성이 낮고, 면역이 정상이며 조영이 균질하지 않아 림프종보다 교모세포종이다.</li>\n</ul>",
     "issue": false
    },
    {
     "title": "기전 — 새는 신생혈관과 중심 괴사",
     "deep": false,
-    "html": "<p>교모세포종은 혈액 공급을 앞질러 자란다. 종양이 만든 비정상 신생혈관은 혈액뇌장벽이 깨져 있어 가돌리늄이 새어 나오므로 살아 있는 종양 가장자리가 두껍고 울퉁불퉁한 고리로 조영된다. 가운데는 산소가 모자라 괴사하므로 조영되지 않는다. 종양은 주변 백질로 침윤하고 혈관성 부종이 겹쳐 T1 저신호·T2/FLAIR 고신호가 넓게 퍼지며, 이 고신호 부위에도 침윤한 종양 세포가 있다 <sup>[1 90장 p.704]</sup>. 이 부피가 고랑을 지우고 뇌실을 눌러 두통(아침에 심한 경우가 있음)·경련·국소 결손을 만든다 <sup>[1 90장 p.701]</sup>.</p>",
+    "html": "<p>교모세포종은 혈액 공급을 앞질러 자란다. 종양이 만든 비정상 신생혈관은 혈액뇌장벽이 깨져 있어 가돌리늄이 새어 나오므로 살아 있는 종양 가장자리가 두껍고 울퉁불퉁한 고리로 조영된다. 가운데는 산소가 모자라 괴사하므로 조영되지 않는다. 종양은 주변 백질로 침윤하고 혈관성 부종이 겹쳐 T1 저신호·T2/FLAIR 고신호가 넓게 퍼지며, 이 고신호 부위에도 침윤한 종양 세포가 있다 <sup>[2 90장 p.704]</sup>. 이 부피가 고랑을 지우고 뇌실을 눌러 두통(아침에 심한 경우가 있음)·경련·국소 결손을 만든다 <sup>[2 90장 p.701]</sup>.</p>",
     "issue": false
    },
    {
     "title": "가르는 소견 — 자리·시간·조영 모양",
     "deep": false,
-    "html": "<ul>\n<li>조영 전 T1 한 장만으로도 <strong>축내 vs 축외</strong>와 <strong>종괴 효과</strong>는 읽을 수 있다. 조영 모양·확산강조영상(diffusion-weighted imaging, DWI)은 축내 병변 사이를 가른다.</li>\n<li>고리 조영은 비특이적이다 — 전이·농양·탈수초·방사선 괴사도 비슷하게 보일 수 있어 임상 맥락(발열, 원발암, 면역 상태)과 함께 읽는다 <sup>[1 90장 p.708]</sup>.</li>\n<li>수막종은 경막에 붙어 조영되고 뇌를 누르지만 침윤하지 않는다 — 축외 종괴다 <sup>[1 90장 p.701]</sup>.</li>\n</ul>",
+    "html": "<ul>\n<li>조영 전 T1 한 장만으로도 <strong>축내 vs 축외</strong>와 <strong>종괴 효과</strong>는 읽을 수 있다. 조영 모양·확산강조영상(diffusion-weighted imaging, DWI)은 축내 병변 사이를 가른다.</li>\n<li>고리 조영은 비특이적이다 — 전이·농양·탈수초·방사선 괴사도 비슷하게 보일 수 있어 임상 맥락(발열, 원발암, 면역 상태)과 함께 읽는다 <sup>[2 90장 p.708]</sup>.</li>\n<li>수막종은 경막에 붙어 조영되고 뇌를 누르지만 침윤하지 않는다 — 축외 종괴다 <sup>[2 90장 p.701]</sup>.</li>\n</ul>",
     "issue": false
    },
    {
     "title": "권고와 예외",
     "deep": false,
-    "html": "<ul>\n<li>조영 MRI 가 우선이고 CT 는 MRI 를 못 하는 환자에게 남긴다 <sup>[1 90장 p.701]</sup>.</li>\n<li>부종으로 인한 증상은 덱사메타손이 빠르게 줄인다. 다만 림프종이 의심되면 생검 전에는 보류한다 <sup>[1 90장 p.702]</sup> <sup>[1 90장 p.705]</sup>.</li>\n<li>경련이 있었던 환자는 항경련제를 쓰고, 경련이 없던 환자에게 장기 예방 투여는 하지 않는다 <sup>[1 90장 p.702]</sup>.</li>\n<li>확진은 조직 검사다. 치료는 최대 안전 절제 뒤 방사선(60 Gy/30회)과 테모졸로마이드 병용, 이어서 보조 테모졸로마이드 6개월이고, 중앙 생존은 14.6~18개월이다 <sup>[1 90장 p.704]</sup>. 65~70세 넘는 고령은 40 Gy/3주 단기 분할 + 테모졸로마이드도 쓴다 <sup>[1 90장 p.704]</sup>.</li>\n</ul>",
+    "html": "<ul>\n<li>조영 MRI 가 우선이고 CT 는 MRI 를 못 하는 환자에게 남긴다 <sup>[2 90장 p.701]</sup>.</li>\n<li>부종으로 인한 증상은 덱사메타손이 빠르게 줄인다. 다만 림프종이 의심되면 생검 전에는 보류한다 <sup>[2 90장 p.702]</sup> <sup>[2 90장 p.705]</sup>.</li>\n<li>경련이 있었던 환자는 항경련제를 쓰고, 경련이 없던 환자에게 장기 예방 투여는 하지 않는다 <sup>[2 90장 p.702]</sup>.</li>\n<li>확진은 조직 검사다. 치료는 최대 안전 절제 뒤 방사선(60 Gy/30회)과 테모졸로마이드 병용, 이어서 보조 테모졸로마이드 6개월이고, 중앙 생존은 14.6~18개월이다 <sup>[2 90장 p.704]</sup>. 65~70세 넘는 고령은 40 Gy/3주 단기 분할 + 테모졸로마이드도 쓴다 <sup>[2 90장 p.704]</sup>.</li>\n</ul>",
     "issue": false
    },
    {
     "title": "시험 쟁점 — 충돌·맥락·새 근거",
     "deep": false,
-    "html": "<ul>\n<li><strong>Z1 새 근거 · 「교모세포종」의 정의</strong> — 시험 기준: 교모세포종은 IDH 돌연변이가 없는(IDH-wildtype) 등급 4 성상세포 종양으로 한정된다 — 해리슨 21판은 「다음 WHO 개정에서 그렇게 바뀐다」고 적는다 <sup>[1 90장 p.704]</sup> / 다른 기준: 2021 WHO 분류(CNS5)가 이를 시행 — IDH 돌연변이 등급 4 는 「성상세포종, IDH-mutant, 등급 4」 <sup>[3†]</sup> / 왜 다른가: 해리슨 21판 집필이 WHO 2021 발표 전후라 예고형으로 서술 / 시험에서는: KMLE·USMLE 모두 영상·임상 진단은 「glioblastoma」, 분자 분류를 물으면 IDH-wildtype 이 교모세포종이다.</li>\n<li>농양·경막밑혈종·뇌경색의 영상 소견(벽 두께, 확산 제한, 초승달 모양, 이랑 조영)은 해리슨 90장에 없어 대조하지 못했다 — <sup>[2†]</sup> 로 남긴다.</li>\n</ul>",
+    "html": "<ul>\n<li><strong>Z1 새 근거 · 「교모세포종」의 정의</strong> — 시험 기준: 교모세포종은 IDH 돌연변이가 없는(IDH-wildtype) 등급 4 성상세포 종양으로 한정된다 — 해리슨 21판은 「다음 WHO 개정에서 그렇게 바뀐다」고 적는다 <sup>[2 90장 p.704]</sup> / 다른 기준: 2021 WHO 분류(CNS5)가 이를 시행 — IDH 돌연변이 등급 4 는 「성상세포종, IDH-mutant, 등급 4」(예전 IDH-mutant 교모세포종) — 해리슨 22판이 2021 WHO 분류로 이렇게 적는다 <sup>[1 95장 p.717–718]</sup> / 왜 다른가: 해리슨 21판 집필이 WHO 2021 발표 전후라 예고형으로 서술 / 시험에서는: KMLE·USMLE 모두 영상·임상 진단은 「glioblastoma」, 분자 분류를 물으면 IDH-wildtype 이 교모세포종이다.</li>\n<li>농양(뇌실 쪽이 얇은 피막, 확산 제한)은 해리슨 22판 145장 p.1136, 만성 경막밑혈종(볼록면의 초승달 모양 혈종)은 454장 p.3572 로 대조했다. 뇌경색의 아급성기 이랑 조영은 해리슨에서 찾지 못했다 — <sup>[3†]</sup> 로 남긴다.</li>\n</ul>",
     "issue": true
    }
   ],
@@ -920,32 +920,32 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "rows": [
      [
       "교모세포종(glioblastoma)",
-      "축내, 두꺼운 불규칙 고리 조영 + 중심 괴사 + 주위 부종, T2/FLAIR 고신호에 침윤 세포 <sup>[1 90장 p.704]</sup>",
-      "60~70대, 두통·경련·국소 결손 <sup>[1 90장 p.704]</sup>"
+      "축내, 두꺼운 불규칙 고리 조영 + 중심 괴사 + 주위 부종, T2/FLAIR 고신호에 침윤 세포 <sup>[2 90장 p.704]</sup>",
+      "60~70대, 두통·경련·국소 결손 <sup>[2 90장 p.704]</sup>"
      ],
      [
       "만성 경막밑혈종(chronic subdural hematoma)",
-      "초승달 모양 축외 저류, 머리뼈 안쪽을 따라감 <sup>[2†]</sup>",
+      "초승달 모양 축외 저류, 머리뼈 안쪽을 따라감 <sup>[1 454장 p.3572]</sup>",
       "고령, 가벼운 머리 외상 뒤 수주 진행"
      ],
      [
       "뇌경색(ischemic infarction)",
-      "동맥 영역에 맞음, 아급성기 이랑 모양 조영 <sup>[2†]</sup>",
+      "동맥 영역에 맞음, 아급성기 이랑 모양 조영 <sup>[3†]</sup>",
       "분~시간 만에 최대 결손"
      ],
      [
       "뇌농양(pyogenic abscess)",
-      "얇고 매끈한 고리, 중심 확산 제한 <sup>[2†]</sup>",
+      "얇고 매끈한 고리(뇌실 쪽이 더 얇음), 중심 확산 제한 <sup>[1 145장 p.1136]</sup>",
       "발열, 부비동·치아 감염, 심내막염"
      ],
      [
       "원발 중추신경계 림프종(PCNSL)",
-      "조밀한 균질 조영, 뇌실 주위·뇌량·바닥핵 <sup>[1 90장 p.705]</sup>",
-      "면역 정상은 고령(중앙 60세), 면역저하에서 다발 <sup>[1 90장 p.705]</sup>"
+      "조밀한 균질 조영, 뇌실 주위·뇌량·바닥핵 <sup>[2 90장 p.705]</sup>",
+      "면역 정상은 고령(중앙 60세), 면역저하에서 다발 <sup>[2 90장 p.705]</sup>"
      ],
      [
       "뇌 전이(brain metastasis)",
-      "회백질 경계, 경계 뚜렷, 고리 또는 균질 조영, 영상만으로는 비특이적 <sup>[1 90장 p.708]</sup>",
+      "회백질 경계, 경계 뚜렷, 고리 또는 균질 조영, 영상만으로는 비특이적 <sup>[2 90장 p.708]</sup>",
       "원발암(폐가 가장 흔함) — 몸통 영상으로 찾는다"
      ]
     ],
@@ -957,7 +957,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "contrast": "만성 경막밑혈종 vs 축내 종괴",
     "point": "둘 다 고령에서 수주 진행 편마비·인지 저하를 낸다. 경막밑혈종은 머리뼈 안쪽을 따라가는 초승달 모양의 축외 저류이고, 종양은 뇌 실질 안에서 고랑을 지우고 같은 쪽 뇌실을 누른다.",
     "exception": "영상에 초승달 저류가 보이면 병력과 무관하게 경막밑혈종이 먼저다.",
-    "cites": "<sup>[1 90장 p.701]</sup> <sup>[2†]</sup>"
+    "cites": "<sup>[2 90장 p.701]</sup> <sup>[1 454장 p.3572]</sup>"
    },
    {
     "contrast": "편마비 + 중대뇌동맥 영역 병변 = 뇌경색?",
@@ -975,12 +975,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "contrast": "고령의 악성 축내 종괴 = 림프종?",
     "point": "면역이 정상인 원발 중추신경계 림프종은 뇌실 주위·뇌량·바닥핵에서 조밀하게 균질 조영된다. 중심 괴사를 둘러싼 고리는 교모세포종 쪽이다.",
     "exception": "",
-    "cites": "<sup>[1 90장 p.705]</sup>"
+    "cites": "<sup>[2 90장 p.705]</sup>"
    }
   ],
   "diagramNotes": [
-   "고리 조영은 전이·농양·탈수초 병변·방사선 괴사에서도 보인다 — 몸통 CT 로 원발암을 찾아 전이를 줄이고, 발열·감염원으로 농양을 줄인다 <sup>[1 90장 p.708]</sup>.",
-   "림프종이 의심되면 정위 생검 전에 스테로이드를 보류한다 — 림프종 세포를 녹여 진단 조직이 안 나올 수 있다 <sup>[1 90장 p.705]</sup>.",
+   "고리 조영은 전이·농양·탈수초 병변·방사선 괴사에서도 보인다 — 몸통 CT 로 원발암을 찾아 전이를 줄이고, 발열·감염원으로 농양을 줄인다 <sup>[2 90장 p.708]</sup>.",
+   "림프종이 의심되면 정위 생검 전에 스테로이드를 보류한다 — 림프종 세포를 녹여 진단 조직이 안 나올 수 있다 <sup>[2 90장 p.705]</sup>.",
    "뇌경색도 아급성기에 조영되지만 이랑 모양이고 동맥 영역에 맞는다 — 수주 동안 뇌실을 누르는 두꺼운 고리는 아니다."
   ],
   "criteria": [
@@ -1000,6 +1000,20 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    }
   ],
   "sources": [
+   {
+    "id": "harrison-22",
+    "org": "McGraw Hill",
+    "title": "Harrison's Principles of Internal Medicine, 22nd ed. — Ch 95 Primary and Metastatic Tumors of the Nervous System · Ch 145 Brain Abscess and Empyema · Ch 454 Concussion and Other Traumatic Brain Injuries",
+    "kind": "textbook",
+    "citation": "Loscalzo J, Fauci AS, Kasper DL, et al (eds). Harrison's Principles of Internal Medicine, 22e. 95장 p.717–718 · 145장 p.1136 · 454장 p.3572",
+    "checked": "본문 대조(PC, 22판 PDF — 2026-12-11 미대조 표시 보강). 95장 p.717–718: 2021 WHO 분류는 분자·조직 통합 진단, 고등급 IDH-mutant 성상세포종에 등급 3 과 등급 4(예전 IDH-mutant 교모세포종), CDKN2A/B 동형 결실은 IDH-mutant 성상세포종을 등급 4 로. 145장 p.1136: 피막은 뇌실 쪽보다 피질 쪽에서 더 잘 발달, 피막 형성기에 고리 조영, 확산강조영상에서 농양강이 확산 제한(ADC 저신호)으로 종양과 감별. 454장 p.3572: 만성 경막밑혈종은 반구 볼록면의 초승달 모양 혈종, 고령·경미한 외상. 뇌경색의 이랑 조영은 찾지 못했다",
+    "doi": "",
+    "pmid": "",
+    "verified": "text",
+    "year": "2025",
+    "checkedAt": "2026-12-11",
+    "url": ""
+   },
    {
     "id": "harrison-21",
     "org": "McGraw Hill",
@@ -1063,14 +1077,14 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "Changed clue flips the answer — thin smooth ring, fever, dental source",
     "stem": "A 58-year-old man is brought to the emergency department because of worsening headache and weakness of his right arm over the past 10 days. Three weeks ago he had a lower molar extracted for a painful abscess. He has not been immunosuppressed. His temperature is 38.4°C. Examination shows mild right hemiparesis. Chest, abdomen, and pelvic CT shows no mass. MRI of the brain shows a left frontal intra-axial lesion with surrounding edema and effacement of the adjacent sulci. After gadolinium, the lesion has a thin, smooth rim of enhancement that is thinnest on its ventricular side, and the center shows marked restricted diffusion. Which of the following is the most likely diagnosis?",
     "options": [
+     "Chronic subdural hematoma",
+     "Primary CNS lymphoma",
      "Glioblastoma",
      "Pyogenic brain abscess",
-     "Primary CNS lymphoma",
-     "Chronic subdural hematoma",
      "Acute ischemic infarction"
     ],
-    "answer": 2,
-    "explanation": "The lesion is still intra-axial with mass effect, but three findings now point to infection: fever after a recent dental abscess, a thin smooth rim (thinnest toward the ventricle), and restricted diffusion in the center, which reflects viscous pus [[?osborn-brain]]. Ring enhancement alone does not separate tumor from abscess — Harrison notes that similar-appearing lesions occur with brain abscesses [[harrison-21: 90장 p.708]]. In the original item the ring was thick and irregular around necrosis in an afebrile older man, which favors glioblastoma. Lymphoma enhances densely and homogeneously, and a subdural hematoma is an extra-axial crescent.",
+    "answer": 4,
+    "explanation": "The lesion is still intra-axial with mass effect, but three findings now point to infection: fever after a recent dental abscess, a thin smooth rim (thinnest toward the ventricle), and restricted diffusion in the center, which reflects viscous pus [[harrison-22: 145장 p.1136]]. Ring enhancement alone does not separate tumor from abscess — Harrison notes that similar-appearing lesions occur with brain abscesses [[harrison-21: 90장 p.708]]. In the original item the ring was thick and irregular around necrosis in an afebrile older man, which favors glioblastoma. Lymphoma enhances densely and homogeneously, and a subdural hematoma is an extra-axial crescent.",
     "of": "imaging-2026-0115",
     "changed": "발열·최근 치아 감염을 더하고 고리를 「두꺼운 불규칙」에서 「얇고 매끈, 중심 확산 제한」으로 바꿈 → 답이 교모세포종에서 화농성 뇌농양으로",
     "flip": true
@@ -1080,13 +1094,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "Surface details change, answer stays — aphasia and personality change in an older woman",
     "stem": "A 66-year-old woman is brought to the physician by her daughter, who has noticed over the past 6 weeks that she has become irritable, has trouble finding words, and drops objects from her right hand. She has had headaches on waking for a month. She has no fever and takes no immunosuppressive drugs. Examination shows a nonfluent aphasia and mild right hand weakness. Mammography and CT of the chest, abdomen, and pelvis are normal. MRI of the brain shows a left temporal intra-axial mass with surrounding T2/FLAIR hyperintensity and compression of the left lateral ventricle; there is no extra-axial collection. After gadolinium, the mass has a thick, irregular rim of enhancement around a central nonenhancing area. Which of the following is the most likely diagnosis?",
     "options": [
-     "Chronic subdural hematoma",
-     "Primary CNS lymphoma",
      "Glioblastoma",
      "Pyogenic brain abscess",
-     "Acute ischemic infarction"
+     "Primary CNS lymphoma",
+     "Acute ischemic infarction",
+     "Chronic subdural hematoma"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "The deciding clues are unchanged from the original item: weeks of progressive deficit in an older adult, an intra-axial mass with mass effect, a thick irregular ring around central necrosis, no fever, and no primary cancer on body imaging. Glioblastoma typically presents in the sixth and seventh decades with headache, seizures, or focal deficits and appears as a ring-enhancing mass with central necrosis and surrounding edema [[harrison-21: 90장 p.704]]. Aphasia and personality change replace hemiparesis only because the lesion is in the dominant temporal lobe. There is no extra-axial crescent, the course is too slow for infarction, lymphoma would enhance homogeneously, and there is no infectious setting for abscess.",
     "of": "imaging-2026-0115",
     "changed": "성별(여자)·나이(66세)·주증상(언어장애·오른쪽 약화, 가족이 성격 변화를 알아챔)·병변 쪽(왼쪽 측두엽)·제시 순서를 바꾸고 「수주 진행, 발열 없음, 축내 종괴 효과, 두꺼운 불규칙 고리 + 중심 괴사, 원발암 없음」은 유지 → 답은 여전히 교모세포종",
@@ -1904,10 +1918,10 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
   "seeAlso": [
    "Emergency Medicine"
   ],
-  "version": 2,
-  "updated": "2026-10-05",
+  "version": 3,
+  "updated": "2026-12-11",
   "reviewStatus": "unreviewed",
-  "hash": "f9d7da4d85c132ba",
+  "hash": "524bb3933416d9b1",
   "summary": [
    "결론: 첫 처치는 감시 병상 입원 + 연속 폐활량(FVC)·최대흡기압 측정 — IVIG·혈장교환은 그 안에서 가능한 한 빨리.",
    "시험 단서: 감염 1–3주 뒤 수일간 오르는 대칭성 이완마비 + 건반사 소실(Guillain-Barré syndrome) ± 얼굴·연수 약화.",
@@ -2044,7 +2058,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    {
     "title": "선택 — 첫 몇 시간의 순서",
     "deep": false,
-    "html": "<ul>\n<li><strong>감시</strong>: 악화기에는 대부분 중환자 병상에서 폐활량, 심장 리듬, 혈압, 영양, 심부정맥혈전 예방, 흉부 물리치료를 챙기고, 삽관 2주 뒤 기관절개를 고려한다 <sup>[1 447장 p.3504]</sup>. 폐활량 &lt; 20 mL/kg 이나 빠른 하강, 흡기압 약화는 선택적 삽관을 고려할 신호다 <sup>[2†]</sup>.</li>\n<li><strong>면역치료</strong>: IVIG(2 g/kg 을 5일에 나눠) 또는 혈장교환(40–50 mL/kg 씩 7–10일에 4–5회)은 효과가 같고 병용은 더 낫지 않다. 인공호흡 필요를 거의 절반(27 → 14 %)으로 줄이고 1년 완전 회복을 55 → 68 % 로 늘린다. 첫 운동 증상 뒤 약 2주가 지나 정체기에 이르렀으면 대개 적응이 없다 <sup>[1 447장 p.3504]</sup>.</li>\n<li><strong>스테로이드 없음</strong>: 길랑-바레에는 효과가 없다 <sup>[1 447장 p.3506]</sup>.</li>\n<li><strong>재평가</strong>: 한 치료에 뚜렷한 호전이 없다고 다른 치료로 바꾸는 근거는 없다. 약 85 % 가 몇 달~1년 안에 기능을 회복하고, 최적 환경의 사망률은 5 % 미만이며 사망은 주로 폐 합병증 때문이다 <sup>[1 447장 p.3504]</sup>.</li>\n</ul>",
+    "html": "<ul>\n<li><strong>감시</strong>: 악화기에는 대부분 중환자 병상에서 폐활량, 심장 리듬, 혈압, 영양, 심부정맥혈전 예방, 흉부 물리치료를 챙기고, 삽관 2주 뒤 기관절개를 고려한다 <sup>[1 447장 p.3504]</sup>. 폐활량 &lt; 20 mL/kg 이나 빠른 하강, 흡기압 약화는 선택적 삽관을 고려할 신호다 <sup>[2† 초록 결과]</sup>.</li>\n<li><strong>면역치료</strong>: IVIG(2 g/kg 을 5일에 나눠) 또는 혈장교환(40–50 mL/kg 씩 7–10일에 4–5회)은 효과가 같고 병용은 더 낫지 않다. 인공호흡 필요를 거의 절반(27 → 14 %)으로 줄이고 1년 완전 회복을 55 → 68 % 로 늘린다. 첫 운동 증상 뒤 약 2주가 지나 정체기에 이르렀으면 대개 적응이 없다 <sup>[1 447장 p.3504]</sup>.</li>\n<li><strong>스테로이드 없음</strong>: 길랑-바레에는 효과가 없다 <sup>[1 447장 p.3506]</sup>.</li>\n<li><strong>재평가</strong>: 한 치료에 뚜렷한 호전이 없다고 다른 치료로 바꾸는 근거는 없다. 약 85 % 가 몇 달~1년 안에 기능을 회복하고, 최적 환경의 사망률은 5 % 미만이며 사망은 주로 폐 합병증 때문이다 <sup>[1 447장 p.3504]</sup>.</li>\n</ul>",
     "issue": false
    },
    {
@@ -2097,8 +2111,8 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
      [
       "추세 악화 시",
       "선택적 삽관",
-      "응급 삽관보다 안전하다",
-      "<sup>[2†]</sup>"
+      "호흡부전 진행 위험 지표로 중환자실 입원·선택적 삽관 준비를 정한다",
+      "<sup>[2† 초록 결론]</sup>"
      ]
     ],
     "note": "「무엇이 먼저인가」 문항에서 감시가 앞서는 이유는 면역치료가 덜 중요해서가 아니라, 면역치료의 효과가 며칠~몇 주 뒤에 나타나는 동안 환자를 지켜 주는 것이 감시이기 때문이다."
@@ -2193,10 +2207,10 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
   ],
   "diagramNotes": [
    "활력징후·산소포화도만으로 판단하지 않는다 — 포화도는 환기 실패의 늦은 지표라 폐활량·흡기압을 직접, 반복해 잰다.",
-   "「위험」= 폐활량 &lt; 20 mL/kg 또는 빠른 하강, 분비물 처리 불가 <sup>[2†]</sup>.",
+   "「위험」= 폐활량 &lt; 20 mL/kg 또는 30 % 넘는 하강, 빠른 진행·연수 기능 이상·양측 안면 마비·자율신경 이상 <sup>[2† 초록 결과]</sup>.",
    "감시 병상에서는 자율신경(혈압 급변·부정맥)도 함께 본다 — 근력저하가 가벼워도 온다 <sup>[1 447장 p.3501]</sup>.",
    "정체기의 가벼운 환자도 보존 치료 여부는 입원 관찰 뒤 판단한다.",
-   "폐활량 20 mL/kg 등 삽관 수치는 해리슨이 제시하지 않으며 원문 미대조 출처의 것이다 <sup>[2†]</sup>.",
+   "폐활량 20 mL/kg 등 삽관 수치는 해리슨이 제시하지 않으며 Lawn 2001 후향 연구(114명)의 초록에서 확인한 값이다 <sup>[2† 초록 결과]</sup>.",
    "빠른 진행·첫 주의 얼굴·연수 약화·입원 때 심한 근력저하는 인공호흡 위험을 높인다 <sup>[1 447장 p.3501]</sup> — 수치가 괜찮아도 이 경우 감시 간격을 좁힌다.",
    "면역치료는 첫 운동 증상 뒤 약 2주 안에 의미가 있다 <sup>[1 447장 p.3504]</sup>.",
    "스테로이드는 어느 갈래에도 없다 <sup>[1 447장 p.3506]</sup>."
@@ -2249,7 +2263,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "name": "삽관을 고려하는 호흡 수치(「20/30/40」)",
     "kind": "치료 기준",
     "population": "연속 호흡 측정 중인 길랑-바레",
-    "statement": "폐활량 < 20 mL/kg, 최대흡기압이 −30 cmH2O 보다 약함, 최대호기압 < 40 cmH2O, 또는 빠르게 떨어지는 추세면 선택적 삽관을 고려한다 [[?lawn-2001]]",
+    "statement": "폐활량 < 20 mL/kg, 최대흡기압이 −30 cmH2O 보다 약함, 최대호기압 < 40 cmH2O, 또는 폐활량·최대흡기압·최대호기압이 30 % 넘게 떨어지면 호흡부전으로 진행할 위험이 커 선택적 삽관을 준비한다 [[lawn-2001: 초록 결과·결론]]",
     "exceptions": "해리슨 447장은 폐활량 감시를 적을 뿐 삽관 역치 수치를 제시하지 않는다 — 수치는 원문을 대조하지 못한 출처의 것이다(검토 항목)",
     "source": "lawn-2001",
     "basis": "current",
@@ -2294,12 +2308,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "title": "Anticipating mechanical ventilation in Guillain-Barré syndrome",
     "kind": "other",
     "citation": "Lawn ND, Fletcher DD, Henderson RD, Wolter TD, Wijdicks EF. Arch Neurol 2001;58(6):893-898",
-    "checked": "서지만 확인(원문 미대조 — 검토 항목). 이 컨테이너는 PubMed·doi 접근이 막혀 「20/30/40」 수치를 원문과 대조하지 못했다",
+    "checked": "PubMed 초록 대조(PC, 2026-12-11 미대조 표시 보강). 중증 GBS 114명 후향 연구(기계환기 60 vs 비환기 54). 기계환기로 갈 가능성이 높은 소견: 빠른 진행·연수 기능 이상·양측 안면 마비·자율신경 이상. 호흡부전 진행과 연관: 폐활량 < 20 mL/kg, 최대흡기압 < 30 cmH2O, 최대호기압 < 40 cmH2O, 또는 셋 중 하나가 30 % 넘게 감소. 결론: 연속 측정으로 위험군을 가려 중환자실 입원·선택적 삽관 준비에 쓴다. 「응급 삽관보다 안전」·「분비물 처리 불가」 문구는 초록에 없어 고쳤다",
     "doi": "",
-    "pmid": "",
-    "verified": "citation",
+    "pmid": "11405803",
+    "verified": "abstract",
     "year": "2001",
-    "checkedAt": "2026-09-23",
+    "checkedAt": "2026-12-11",
     "url": "https://jamanetwork.com/journals/jamaneurology"
    }
   ],
@@ -2331,13 +2345,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "단서를 바꿔 답이 바뀌는 변형 — 감시가 이미 갖춰진 환자",
     "stem": "A 41-year-old man was admitted to the intensive care unit 6 hours ago with 4 days of ascending, symmetric weakness that began after an upper respiratory infection. He now cannot walk without assistance. Deep tendon reflexes are absent. Forced vital capacity has been measured every 4 hours and is stable at 38 mL/kg; negative inspiratory force is -48 cm H2O. He handles his secretions without difficulty. Cerebrospinal fluid analysis shows protein 72 mg/dL with 2 cells/µL. Blood pressure and cardiac rhythm have remained stable on telemetry. Which of the following is the most appropriate next step in management?",
     "options": [
+     "Elective endotracheal intubation now",
      "Oral prednisone taper",
      "Intravenous immunoglobulin, 2 g/kg divided over 5 days",
-     "Elective endotracheal intubation now",
      "Repeat nerve conduction studies in 2 weeks before deciding on therapy",
      "Discharge with outpatient physical therapy"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Monitoring is already in place and respiratory function is safe, so the next step is disease-modifying immunotherapy: IVIG (or plasma exchange, equally effective) should be started as soon as possible in a patient who is still progressing and cannot walk. Glucocorticoids do not help GBS, intubation is not indicated with an FVC of 38 mL/kg and strong NIF, and waiting for repeat studies loses the treatment window. In the original item the patient had just arrived and the order of steps was the question — monitoring first.",
     "of": "usmle-2026-0041",
     "changed": "환자를 「응급실 도착 직후」에서 「이미 중환자실에 입원해 연속 폐활량 측정 중이며 수치가 안정적이지만 걸을 수 없음」으로 바꿈 → 감시가 이미 갖춰졌으므로 답이 「입원·폐활량 감시」에서 「IVIG 시작」으로 바뀜",
@@ -2349,12 +2363,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "A 58-year-old man is brought to the emergency department by his wife because he has had difficulty climbing stairs for 2 days and today cannot button his shirt. He also notices that he cannot whistle and that liquids occasionally come back through his nose. Ten days ago he had a sore throat and cough that resolved. Examination shows bilateral facial weakness, symmetric weakness of all four limbs that is worse in the legs, and absent reflexes. Temperature is 36.9°C, pulse 92/min, respirations 16/min, blood pressure 132/80 mm Hg, and oxygen saturation 98% on room air. Which of the following is the most appropriate next step in management?",
     "options": [
      "Obtain nerve conduction studies before deciding on admission",
-     "Intravenous methylprednisolone for 5 days",
      "Admit to a monitored unit for serial forced vital capacity and negative inspiratory force measurements",
+     "Intravenous methylprednisolone for 5 days",
      "Outpatient MRI of the spine and neurology follow-up in 1 week",
      "Give one dose of intravenous immunoglobulin in the emergency department and discharge home"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "Rapidly ascending areflexic weakness with bilateral facial and bulbar involvement after an infection is Guillain-Barré syndrome. Rapid progression and early facial/bulbar weakness predict the need for ventilation, so normal oxygen saturation and vital signs do not make him safe; the first step is admission with serial FVC/NIF monitoring, with IVIG or plasma exchange started promptly within that setting. Steroids are ineffective, and nerve studies can be normal early and must not delay monitoring.",
     "of": "usmle-2026-0041",
     "changed": "나이·성별(58세 남자), 선행 감염(설사 → 상기도 감염), 첫 증상(발 저림 → 양측 얼굴 약화 동반)을 바꾸고 「빠른 상행 진행 + 건반사 소실 + 연수 침범 + 활력징후 안정 + 응급실 첫 대면」은 그대로 → 답은 여전히 입원·연속 폐활량 감시",
@@ -2994,13 +3008,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 특발두개내압상승, 약을 먹는데도 시력이 빠르게 떨어진 경우",
     "stem": "29세 여자가 두 달 전 특발두개내압상승으로 진단받아 체중 감량과 아세타졸아마이드를 시작했는데, 최근 2주 사이 눈앞이 뿌옇게 흐려져 다시 왔다. 체질량지수는 35 kg/m²이다. 혈압 124/80 mmHg, 맥박 78회/분, 호흡 14회/분, 체온 36.5 ℃. 의식은 명료하고 팔다리 신경학적 이상은 없다. 안저검사에서 양쪽 시신경유두가 심하게 부어 있고 유두 주위 출혈이 있다. 교정시력은 오른쪽 0.2, 왼쪽 0.3 으로 2주 전 1.0 에서 떨어졌고, 시야검사에서 양쪽 주변 시야가 뚜렷이 좁아졌다. 뇌 MRI 와 MR 정맥조영은 정상이다. 가장 적절한 치료는?",
     "options": [
-     "아세타졸아마이드 증량",
-     "요추복강 단락술",
+     "경과 관찰",
      "프레드니솔론",
      "수마트립탄",
-     "경과 관찰"
+     "요추복강 단락술",
+     "아세타졸아마이드 증량"
     ],
-    "answer": 2,
+    "answer": 4,
     "explanation": "원 문항은 시력이 보존되어 약물이 답이었지만, 여기서는 약을 먹는데도 시력과 시야가 빠르게 떨어진다. 시력 손실이 심하거나 진행하면 실명을 막기 위해 지체 없이 단락술(요추복강 선호)을 한다. 약 증량으로 기다리는 동안 시신경이 위축될 수 있고, 스테로이드 · 트립탄은 원인을 다스리지 못한다.",
     "of": "kmle-2026-2063",
     "changed": "교정시력 1.0 · 맹점 확대뿐 → 2주 사이 교정시력 0.2/0.3 으로 떨어지고 주변 시야가 좁아짐, 아세타졸아마이드 복용 중 — 시력이 위협받아 약물이 아니라 단락술이 답이 된다",
@@ -3011,11 +3025,11 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "복시로 온 비만한 여자, 시력은 보존",
     "stem": "34세 여자가 한 달 전부터 머리 전체가 아프고 멀리 볼 때 물체가 옆으로 두 개로 보인다며 왔다. 최근 2년 동안 체중이 15 kg 늘어 체질량지수가 36 kg/m²이다. 복용하는 약은 없다. 혈압 130/84 mmHg, 맥박 80회/분, 호흡 16회/분, 체온 36.7 ℃. 의식은 명료하고 왼쪽 눈의 바깥쪽 움직임이 약간 제한된 것 외에 신경학적 이상은 없다. 뇌 MRI 와 MR 정맥조영은 정상이다. 옆으로 누운 자세의 요추천자에서 개방압 32 cmH2O, 뇌척수액 백혈구 2/μL, 단백 25 mg/dL, 포도당 60 mg/dL 이다. 안저검사에서 양쪽 시신경유두 부종이 있고, 교정시력은 양쪽 1.0, 시야검사에서는 맹점이 커진 것 외에 결손이 없다. 가장 적절한 치료는?",
     "options": [
+     "수마트립탄",
      "시신경초 개창술",
-     "만니톨",
      "아세타졸아마이드",
      "프레드니솔론",
-     "수마트립탄"
+     "만니톨"
     ],
     "answer": 3,
     "explanation": "나이 · 주소(복시) · 제시 순서는 달라도 영상이 정상이고 성분이 정상인 뇌척수액에 개방압만 높은 특발두개내압상승이며, 시력이 보존되어 있다는 결정적 단서는 같다. 외전신경 마비는 두개내압 상승의 국소화 가치 없는 징후다. 체중 감량과 아세타졸아마이드로 뇌척수액 생성을 줄이고 시야를 추적한다 — 수술은 시력 손실이 심하거나 진행할 때다.",
@@ -3531,9 +3545,9 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    "Ophthalmology"
   ],
   "version": 3,
-  "updated": "2026-10-06",
+  "updated": "2026-12-11",
   "reviewStatus": "unreviewed",
-  "hash": "e3862a69a9cbef20",
+  "hash": "58a476b5459d76d9",
   "summary": [
    "결론: 중추신경 병변이 공간(네 부위 중 두 곳)과 시간(증강·비증강 동시 또는 새 병변)으로 흩어지면 다발경화증.",
    "시험 단서: 20–40세 여성, 눈 움직일 때 아픈 한쪽 시력저하(시신경염, optic neuritis) + MRI 뇌실주위·척수 T2 병변.",
@@ -3651,7 +3665,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    {
     "title": "가르는 소견 — 어디에, 어떻게",
     "deep": false,
-    "html": "<p>해리슨은 시신경척수염, 전신홍반루푸스·쇼그렌·혈관염, 사르코이드증, 라임병·매독·HTLV, 비타민 B12 결핍, 허혈성 시신경병증, 척수 동정맥루 등을 감별 목록에 올린다 <sup>[1 444장 p.3468]</sup>. 시험 보기는 <strong>어디에</strong>(중추·말초·접합부·운동신경세포)와 <strong>어떻게</strong>(재발–완화·단상·변동·진행) 두 축으로 지운다(표). 시신경척수염은 긴(세 분절 이상) 척수 병변, 심한 양측 시신경염, AQP4 항체로 가른다 <sup>[3†]</sup>.</p>\n<ul>\n<li><strong>음성 결과의 한계</strong>: MRI 한 번에 파종이 다 안 보이면 「다발경화증이 아니다」가 아니라 「아직 증명되지 않았다」 — 추적 MRI 를 한다.</li>\n</ul>",
+    "html": "<p>해리슨은 시신경척수염, 전신홍반루푸스·쇼그렌·혈관염, 사르코이드증, 라임병·매독·HTLV, 비타민 B12 결핍, 허혈성 시신경병증, 척수 동정맥루 등을 감별 목록에 올린다 <sup>[1 444장 p.3468]</sup>. 시험 보기는 <strong>어디에</strong>(중추·말초·접합부·운동신경세포)와 <strong>어떻게</strong>(재발–완화·단상·변동·진행) 두 축으로 지운다(표). 시신경척수염은 긴(세 분절 이상) 척수 병변, 심한 양측 시신경염, AQP4 항체로 가른다 <sup>[3 서론 · 임상 특징]</sup>.</p>\n<ul>\n<li><strong>음성 결과의 한계</strong>: MRI 한 번에 파종이 다 안 보이면 「다발경화증이 아니다」가 아니라 「아직 증명되지 않았다」 — 추적 MRI 를 한다.</li>\n</ul>",
     "issue": false
    },
    {
@@ -3663,7 +3677,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    {
     "title": "시험 쟁점 — 충돌·맥락·새 근거",
     "deep": false,
-    "html": "<ul>\n<li>해당 없음(대조: 해리슨 444장 p.3462~3468). 올리고클론띠가 시간 파종을 대신하는 2017 개정 조항은 원문 미대조라 시험 기준으로 쓰지 않았다 <sup>[2†]</sup>.</li>\n</ul>",
+    "html": "<ul>\n<li>해당 없음(대조: 해리슨 444장 p.3462~3468). 올리고클론띠가 시간 파종을 대신하는 2017 개정 조항은 초록으로 확인했지만 해리슨 대조 범위 밖이라 본문 기준에는 넣지 않았다 <sup>[2† 초록]</sup>.</li>\n</ul>",
     "issue": true
    },
    {
@@ -3693,7 +3707,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
       "시신경척수염",
       "시신경·척수(긴 병변)·맨아래 뇌간",
       "재발, 발작이 심함",
-      "세 척추 분절 이상 척수 병변, 양측·심한 시신경염, AQP4 항체 <sup>[3†]</sup>"
+      "세 척추 분절 이상 척수 병변, 양측·심한 시신경염, AQP4 항체 <sup>[3 서론 · 임상 특징]</sup>"
      ],
      [
       "길랑-바레 증후군",
@@ -3726,7 +3740,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
    },
    {
     "contrast": "다발경화증 vs 시신경척수염 — 「시신경염 + 척수 병변」",
-    "point": "시신경척수염도 시신경과 척수를 침범하고 재발한다. 가르는 것은 병변의 모양(세 분절 이상 긴 척수 병변 vs 짧고 비대칭인 다발경화증 병변)과 시신경염의 정도(양측·심함), 그리고 AQP4 항체다 <sup>[3†]</sup>. 해리슨도 시신경척수염을 다발경화증 감별 목록에 올린다 <sup>[1 444장 p.3468]</sup>.",
+    "point": "시신경척수염도 시신경과 척수를 침범하고 재발한다. 가르는 것은 병변의 모양(세 분절 이상 긴 척수 병변 vs 짧고 비대칭인 다발경화증 병변)과 시신경염의 정도(양측·심함), 그리고 AQP4 항체다 <sup>[3 서론 · 임상 특징 · MRI]</sup>. 해리슨도 시신경척수염을 다발경화증 감별 목록에 올린다 <sup>[1 444장 p.3468]</sup>.",
     "exception": "뇌실주위·피질근처에 흩어진 짧은 병변과 재발–완화 경과는 다발경화증 쪽이다.",
     "cites": ""
    },
@@ -3779,7 +3793,7 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "kind": "진단 기준",
     "population": "발작 1회의 환자(임상 단독 증후군 포함)",
     "statement": "무증상 조영증강 병변과 비증강 병변이 어느 때든 동시에 있거나, 기준 MRI 와 시점 관계없이 추적 MRI 에서 새 T2·증강 병변이 보이거나, 두 번째 임상 발작을 기다린다 [[harrison-21: 444장 p.3466]]",
-    "exceptions": "뇌척수액 올리고클론띠가 시간적 파종을 대신할 수 있다는 2017 개정 문구는 원문을 대조하지 못했다 [[?thompson-2018]]",
+    "exceptions": "2017 개정: 전형적 임상독립증후군에서 임상·MRI 로 공간 파종이 확인되면 뇌척수액 특이 올리고클론띠로 다발경화증을 진단할 수 있다(시간 파종을 대신) [[thompson-2018: 초록]]",
     "source": "harrison-21",
     "basis": "current",
     "exams": [
@@ -3809,12 +3823,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "title": "Diagnosis of multiple sclerosis: 2017 revisions of the McDonald criteria",
     "kind": "guideline",
     "citation": "Thompson AJ, Banwell BL, Barkhof F, et al. Lancet Neurol 2018;17(2):162-173",
-    "checked": "서지만 확인(원문 미대조 — 검토 항목). 해리슨 표 444-3 이 이 기준을 옮겨 싣고 있어 공간·시간 파종 문구는 해리슨으로 대조했다. 올리고클론띠 대체 조항은 원문 미대조",
+    "checked": "PubMed 초록 대조(PC, 2026-12-11 미대조 표시 보강) — 전형적 임상독립증후군 + 임상·MRI 공간 파종이면 CSF 특이 올리고클론띠로 진단 가능, 증상 병변도 공간·시간 파종에 셈, 피질 병변도 공간 파종에 셈. 해리슨 표 444-3 이 이 기준을 옮겨 싣고 있어 공간·시간 파종 문구는 해리슨으로 대조했다. 2024 개정판(Lancet Neurol 2025, PMID 40975101)이 나와 있으나 대조하지 않았다",
     "doi": "",
-    "pmid": "",
-    "verified": "citation",
+    "pmid": "29275977",
+    "verified": "abstract",
     "year": "2018",
-    "checkedAt": "2026-09-23",
+    "checkedAt": "2026-12-11",
     "url": "https://www.thelancet.com/journals/laneur"
    },
    {
@@ -3823,12 +3837,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "title": "International consensus diagnostic criteria for neuromyelitis optica spectrum disorders",
     "kind": "consensus",
     "citation": "Wingerchuk DM, Banwell B, Bennett JL, et al. Neurology 2015;85(2):177-189",
-    "checked": "서지만 확인(원문 미대조 — 검토 항목). 해리슨 444장은 시신경척수염을 감별 표에 올리고 자세한 내용은 445장으로 넘긴다 — 긴 척수 병변·AQP4 항체 특징은 이 출처로 남겼고 대조하지 못했다",
+    "checked": "본문 대조(PC, PMC4515040 — 2026-12-11 미대조 표시 보강). 서론: MRI 에서 3 척추 분절 이상 긴 횡단척수염(LETM), AQP4-IgG; 임상 특징: 동시 양측·시신경 교차 침범·수평 시야 결손·심한 잔존 시력 저하(20/200 이하) 시신경염이 NMOSD 를 시사, 완전 척수 증후군; MRI: 양측·뒤쪽 우세·긴 시신경 병변이 NMOSD 시사, 이른 촬영·관해기에는 3 분절 미만일 수 있음. 해리슨 444장은 시신경척수염을 감별 표에 올리고 자세한 내용은 445장으로 넘긴다",
     "doi": "",
-    "pmid": "",
-    "verified": "citation",
+    "pmid": "26092914",
+    "verified": "text",
     "year": "2015",
-    "checkedAt": "2026-09-23",
+    "checkedAt": "2026-12-11",
     "url": "https://n.neurology.org"
    }
   ],
@@ -3858,9 +3872,9 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "options": [
      "다발경화증",
      "길랑-바레증후군",
+     "근위축성측삭경화증",
      "중증근무력증",
-     "시신경척수염",
-     "근위축성측삭경화증"
+     "시신경척수염"
     ],
     "answer": 2,
     "explanation": "선행 감염 뒤 수일에 걸쳐 오르는 대칭성 이완마비와 건반사 소실, 세포 증가 없는 단백 상승(단백–세포 해리), 정상 뇌·척수 MRI 는 말초신경 탈수초인 길랑-바레증후군이다. 원래 문항은 시신경염과 뇌실주위·척수 병변이 시간·공간적으로 흩어져 있어 중추신경 질환(다발경화증)이었다 — 병변이 어디에 있는가가 답을 바꾼다.",
@@ -3873,13 +3887,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "겉모습만 바꾸고 답은 같은 변형 — 복시로 온 남자",
     "stem": "33세 남자가 1주 전부터 오른쪽을 볼 때 물체가 둘로 보인다며 왔다. 1년 전 왼쪽 눈이 눈을 움직일 때 아프면서 흐리게 보였다가 두 달 만에 저절로 좋아진 적이 있다. 오른쪽을 볼 때 왼쪽 눈이 안쪽으로 들어가지 않고 오른쪽 눈에 안진이 생긴다. 무릎반사는 양쪽 모두 항진되어 있다. 뇌 MRI 에서 뇌실주위 백질과 뇌교에 T2 고신호 병변이 있으며, 그중 뇌교 병변만 조영증강된다. 가장 가능성이 높은 진단은?",
     "options": [
-     "중증근무력증",
+     "길랑-바레증후군",
+     "근위축성측삭경화증",
      "시신경척수염",
      "다발경화증",
-     "길랑-바레증후군",
-     "근위축성측삭경화증"
+     "중증근무력증"
     ],
-    "answer": 3,
+    "answer": 4,
     "explanation": "핵간안근마비(내측세로다발 병변)와 과거 시신경염, 반사 항진은 중추신경 병변이다. 뇌실주위·천막하(뇌교) 두 부위에 병변이 있어 공간적 파종을, 증강·비증강 병변의 동시 존재로 시간적 파종을 보인다 — 다발경화증이다. 환자의 성별·증상 종류가 달라도 결정 단서(중추 병변의 시간·공간 파종)는 같다.",
     "of": "kmle-2026-0083",
     "changed": "성별·나이(33세 남자)와 증상 종류(시신경염 → 핵간안근마비에 의한 복시, 과거 발작은 한쪽 시력저하), MRI 파종 근거(시간 파종을 조영증강·비증강 병변 동시 존재로)를 바꾸고 「중추신경 병변이 시간·공간으로 흩어짐」은 그대로 → 답은 여전히 다발경화증",
@@ -4651,13 +4665,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "항AChR 항체로 확진된 40대 — 다음은 흉부 CT 로 흉선종 찾기",
     "stem": "47세 남자가 석 달 전부터 저녁이 되면 오른쪽 눈꺼풀이 처지고 물체가 둘로 보인다고 해서 왔다. 고기를 오래 씹으면 턱이 피곤해지고 쉬면 나아진다. 혈압 128/78 mmHg, 맥박 72회/분, 호흡 16회/분, 체온 36.7 ℃. 위를 1분 동안 보게 하자 눈꺼풀이 더 처졌고, 처진 눈꺼풀에 얼음을 2분 대자 3 mm 올라갔다. 동공 반사, 건반사, 감각은 정상이다. 혈청 항아세틸콜린수용체 항체가 양성이고 갑상선 기능은 정상이다. 다음 검사로 가장 적절한 것은?",
     "options": [
-     "흉부 CT",
      "뇌척수액 검사",
+     "흉부 CT",
+     "혈청 크레아틴키나제",
      "근육 생검",
-     "고빈도 반복신경자극",
-     "혈청 크레아틴키나제"
+     "고빈도 반복신경자극"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "피로성 안검하수 · 복시, 얼음 검사 양성, 항AChR 항체 양성으로 중증근무력증이 확진됐다. 환자의 10~15 % 에 흉선종이 있고 40세가 넘어 커진 흉선은 흉선종을 강하게 의심하므로 진단 때 흉부 CT(또는 MRI)를 찍는다 — 흉선종이면 절제한다. 고빈도 자극은 건반사 저하 · 자율신경 증상이 있는 LEMS · 보툴리눔을 가를 때, 근생검 · 크레아틴키나제는 근병증 쪽이고, 뇌척수액은 길랑-바레 쪽 검사다.",
     "of": "",
     "changed": "",
@@ -6414,13 +6428,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 벼락두통, CT 가 출혈을 보여 준 경우",
     "stem": "46세 여자가 6시간 전 계단을 오르다 갑자기 뒤통수를 세게 맞은 듯한 두통이 시작되어 왔다. 몇 초 만에 가장 심해졌고 두 번 토했다. 평소 두통은 거의 없다. 혈압 152/90 mmHg, 맥박 88회/분, 호흡 16회/분, 체온 36.9 ℃. 의식은 명료하고 국소 신경학적 이상은 없으며 목 경직이 있다. 비조영 뇌 CT 에서 기저수조와 왼쪽 실비우스 틈새에 고음영이 보이고, 종괴와 수두증은 없다. 혈소판과 INR 은 정상이다. 다음으로 시행할 검사로 가장 적절한 것은?",
     "options": [
-     "하루 뒤 뇌 CT 재촬영",
-     "뇌 CT 혈관조영",
-     "경동맥 이중 초음파",
      "뇌 확산강조 MRI",
-     "요추 천자 뇌척수액 검사"
+     "경동맥 이중 초음파",
+     "뇌 CT 혈관조영",
+     "요추 천자 뇌척수액 검사",
+     "하루 뒤 뇌 CT 재촬영"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "원 문항은 CT 가 정상이라 출혈을 확인하려고 요추 천자를 했지만, 여기서는 CT 가 이미 거미막밑 혈액을 보여 준다. 출혈이 확인되면 다음 일은 터진 동맥류의 위치를 찾는 것 — 4혈관 도관 혈관조영 또는 그 대안인 CT 혈관조영이고, 그 결과로 조기 코일·클립을 정한다. 요추 천자는 이미 아는 사실을 다시 확인할 뿐이고, 재촬영 · 확산강조 MRI · 경동맥 초음파는 동맥류를 찾지 못한다.",
     "of": "kmle-2026-1974",
     "changed": "CT 정상 → 비조영 CT 에서 기저수조와 왼쪽 실비우스 틈새에 고음영, 종괴·수두증 없음 — 출혈이 이미 확인돼 요추 천자가 필요 없고 동맥류를 찾는 혈관 영상이 답이 된다",
@@ -6431,13 +6445,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "운동 중 벼락두통, 하루 가까이 지나 온 남자",
     "stem": "54세 남자가 어제 저녁 헬스장에서 역기를 들어 올리는 순간 머리가 터질 듯 아프기 시작해 다음 날 왔다. 두통은 수 초 만에 가장 심해졌고 지금까지 겪은 어떤 두통보다 심했으며, 집에서 한 번 토했다. 평소 고혈압 약을 먹는다. 혈압 148/92 mmHg, 맥박 80회/분, 호흡 16회/분, 체온 36.7 ℃. 의식은 명료하고 국소 신경학적 이상은 없다. 혈소판 245,000/μL, INR 1.0. 두통 시작 20시간 뒤 찍은 비조영 뇌 CT 에서 출혈 · 종괴 · 수두증은 보이지 않는다. 다음으로 시행할 검사로 가장 적절한 것은?",
     "options": [
-     "요추 천자 뇌척수액 검사",
      "뇌 확산강조 MRI",
      "수면 박탈 뇌파 검사",
+     "요추 천자 뇌척수액 검사",
      "하루 뒤 뇌 CT 재촬영",
      "경동맥 이중 초음파"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "인물과 상황은 달라도 수 초 만에 최고에 이른 생애 최악의 두통(벼락두통)에 구토가 있고, 발병 뒤 한참 지나 찍은 CT 가 정상이며 종괴 · 수두증 · 출혈 경향이 없다는 결정적 단서는 같다. CT 는 시간이 갈수록 혈액을 놓치므로 요추 천자로 적혈구와 황색변색을 확인한다 — 20시간이면 황색변색이 이미 생겼을 시간이다. 재촬영은 더 안 보이고 기다리는 동안 재출혈 위험이 있으며, 확산강조 MRI 는 허혈을 보는 검사다.",
     "of": "kmle-2026-1974",
     "changed": "41세 여자·성관계 중 → 54세 남자·역기를 들다가, 20시간 뒤 내원, 검사 순서를 바꿈 — 6시간 넘어 찍은 CT 가 정상이고 종괴·수두증·출혈 경향이 없다는 결정적 단서는 그대로라 답은 요추 천자로 같다",
@@ -7183,13 +7197,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "2차 항경련제까지 실패한 불응성 경련",
     "stem": "45세 남자가 집에서 전신 경련을 시작해 응급실에 왔다. 뇌전증으로 약을 먹는데 최근 약을 걸렀다. 응급실에서 로라제팜 4 mg 을 5분 간격으로 두 번 정맥 주사했고, 이어 레비티라세탐 60 mg/kg 을 정맥으로 부하했으나 경련이 시작된 지 50분이 지난 지금도 양쪽 팔다리의 강직 · 간대 경련이 계속된다. 혈압 168/96 mmHg, 맥박 124회/분, 호흡 24회/분, 체온 38.2 ℃, 산소포화도 90 %(비재호흡 마스크). 모세혈관 혈당 118 mg/dL, 나트륨 139 mmol/L. 다음 처치로 가장 적절한 것은?",
     "options": [
-     "기관 삽관과 미다졸람 지속 주입",
+     "50 % 포도당 정맥 주사",
      "로라제팜 세 번째 정맥 주사",
      "레비티라세탐 추가 정맥 주사",
-     "50 % 포도당 정맥 주사",
-     "뇌 MRI 촬영"
+     "뇌 MRI 촬영",
+     "기관 삽관과 미다졸람 지속 주입"
     ],
-    "answer": 1,
+    "answer": 5,
     "explanation": "원 문항은 벤조디아제핀만 두 번 실패한 확립 단계라 2차 항경련제가 답이었다. 여기서는 2차 항경련제까지 실패하고 경련이 30분을 넘은 불응성 단계여서, 기도를 지키며 미다졸람 · 프로포폴 같은 마취제를 지속 주입하고 뇌파로 감시한다. 같은 약의 반복은 효과가 적고, 혈당은 정상이다.",
     "of": "kmle-2026-1973",
     "changed": "로라제팜 두 번 뒤 계속되는 경련 → 로라제팜 두 번에 이어 레비티라세탐 부하 뒤에도 30분 넘게 계속되는 경련 — 불응성 단계라 기관 삽관 + 마취제 지속 주입이 답이 된다",
@@ -7200,13 +7214,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "뇌수술 병력의 62세 여자, 벤조디아제핀 두 번 실패",
     "stem": "62세 여자가 거실에서 쓰러져 전신 경련을 해 구급차로 왔다. 2년 전 뇌수막종 수술을 받았다. 구급대원이 미다졸람 10 mg 을 근육 주사했고, 응급실 도착 뒤 로라제팜 4 mg 을 정맥 주사했으나 경련이 시작된 지 20분이 지나도록 양쪽 팔다리의 강직 · 간대 경련이 계속된다. 산소를 주고 있고 정맥로가 있다. 혈압 158/92 mmHg, 맥박 112회/분, 호흡 20회/분, 체온 37.6 ℃, 산소포화도 95 %(비재호흡 마스크). 모세혈관 혈당 128 mg/dL, 나트륨 140 mmol/L. 다음 처치로 가장 적절한 것은?",
     "options": [
+     "로라제팜 추가 정맥 주사",
+     "50 % 포도당 정맥 주사",
      "뇌 CT 촬영",
      "프로포폴 지속 주입과 기관 삽관",
-     "로라제팜 추가 정맥 주사",
-     "발프로산 정맥 주사",
-     "50 % 포도당 정맥 주사"
+     "발프로산 정맥 주사"
     ],
-    "answer": 4,
+    "answer": 5,
     "explanation": "환자 · 원인 · 벤조디아제핀 경로가 달라도 충분량의 벤조디아제핀을 두 번 주고도 경련이 계속되는 확립된 뇌전증 지속상태이고 혈당은 정상이다. 다음은 2차 정맥 항경련제(발프로산 · 레비티라세탐 · 포스페니토인) 부하다. 원인을 찾는 영상은 경련을 멈추는 치료를 미루지 않으며, 마취제는 2차 약까지 실패한 뒤다.",
     "of": "kmle-2026-1973",
     "changed": "45세 남자 · 약 거름 → 62세 여자 · 뇌수막종 수술 뒤 경련, 미다졸람 근육 주사 + 로라제팜 정맥 주사로 표현 바꿈 — 벤조디아제핀 충분량 2회 실패 · 혈당 정상이라는 단서는 그대로라 답은 2차 항경련제 정맥 부하",

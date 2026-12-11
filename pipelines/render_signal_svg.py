@@ -74,7 +74,7 @@ def svg_from_asset(asset_path: str | Path, lead: str | None = None,
     if not leads:
         return ""
     name = lead if lead in leads else next(iter(leads))
-    cap = label or f'{data.get("record","")} · {name} · {data.get("fs")}Hz · 실데이터'
+    cap = label or f'{name} · {data.get("fs")}Hz · 실데이터'
     return signal_svg(leads[name], float(data.get("fs", 250)),
                       seconds or data.get("seconds"), cap)
 
@@ -153,5 +153,5 @@ def svg12_from_asset(asset_path: str | Path, sec_per_cell: float = 2.5,
     leads = data.get("leads", {})
     if not leads:
         return ""
-    cap = label or f'{data.get("record","")} · 12-lead · {data.get("fs")}Hz · 실데이터(오픈 DB)'
+    cap = label or f'12-lead · {data.get("fs")}Hz · 실데이터(오픈 DB)'
     return twelve_lead_svg(leads, float(data.get("fs", 100)), sec_per_cell, cap)

@@ -1,6 +1,6 @@
 # 과별 누적 PDF 학습서 → Google Drive (매일)
 #
-# 순서: 드라이브 수신함의 학습 기록(.json) 가져오기 → state/learning_sync/events.json 에 합치기(덧붙이기만)
+# 순서: 드라이브 수신함의 학습 기록(.json) 가져오기 → state/learning_sync/ 기간 조각(events-<YYYY-MM-a|b|c>.json)에 합치기(덧붙이기만)
 #       → 출처 개정 확인(check_sources.py) → 바뀐 책만 PDF 생성·검증(build_books.py)
 #       → 검증을 통과한 책만 드라이브 최신본 갱신(같은 파일 ID) + archive/ 날짜·버전 사본 → 기록 커밋.
 # 바뀐 것이 없으면 아무것도 만들지 않는다. 한 책이 실패하면 그 책의 이전 PDF 는 그대로 두고

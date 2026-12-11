@@ -426,13 +426,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "같은 기전 — 혈당은 정상인데 케톤이 쌓이는 조건",
     "stem": "제2형 당뇨병으로 다파글리플로진을 먹는 58세 여자가 장염으로 사흘 동안 거의 먹지 못하다가 숨이 차서 왔다. 혈당 168 mg/dL, 동맥혈 pH 7.18, 중탄산 10 mEq/L, 음이온차 23 mEq/L, β-하이드록시뷰티르산 5.1 mmol/L, 젖산 1.3 mmol/L 이다. 이 환자의 간에서 케톤 생성을 늘린 가장 직접적인 호르몬 변화는?",
     "options": [
-     "인슐린/글루카곤 비 감소",
-     "인슐린/글루카곤 비 증가",
-     "갑상샘호르몬 증가",
      "알도스테론 증가",
-     "부갑상샘호르몬 증가"
+     "부갑상샘호르몬 증가",
+     "인슐린/글루카곤 비 감소",
+     "갑상샘호르몬 증가",
+     "인슐린/글루카곤 비 증가"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "금식과 SGLT2 억제제의 소변 포도당 배설로 혈당이 낮게 유지되어 인슐린 분비가 줄고 글루카곤이 늘었다. 낮은 인슐린/글루카곤 비가 지방세포의 지방 분해를 풀고 간의 지방산 산화 · 케톤 생성을 켠다. 혈당이 168 mg/dL 라도 케톤 생성의 스위치는 혈당이 아니라 이 비다. 비가 높아지면 오히려 케톤 생성이 억제된다.",
     "of": "",
     "changed": "",
@@ -764,13 +764,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "Same fasting hypoglycemia with hepatomegaly, but ketosis is intact",
     "stem": "A 3-year-old boy is evaluated for morning irritability and sweating that resolve after breakfast. He is at the 5th percentile for height. Temperature is 36.8°C, pulse 110/min, respirations 24/min, and blood pressure 96/60 mm Hg. The liver edge is palpable 5 cm below the right costal margin; the spleen is not palpable. After an overnight fast, serum glucose is 54 mg/dL and urine ketones are strongly positive. Serum lactate, uric acid, and creatine kinase are within normal limits; AST and ALT are mildly elevated. Plasma acylcarnitine profile is normal. Deficiency of which of the following enzymes is the most likely cause?",
     "options": [
-     "Carnitine palmitoyltransferase I",
      "Glucose-6-phosphatase",
-     "Liver glycogen phosphorylase",
+     "Carnitine palmitoyltransferase I",
      "HMG-CoA lyase",
-     "Medium-chain acyl-CoA dehydrogenase"
+     "Medium-chain acyl-CoA dehydrogenase",
+     "Liver glycogen phosphorylase"
     ],
-    "answer": 3,
+    "answer": 5,
     "explanation": "Fasting hypoglycemia with hepatomegaly and growth delay but appropriately brisk ketosis, normal lactate, and a normal acylcarnitine profile indicates impaired hepatic glycogen breakdown with intact fatty acid oxidation — liver glycogen phosphorylase deficiency (Hers disease). In the original item the decisive clue was the absence of ketones with a C8 elevation, which places the block in beta-oxidation (MCAD). Glucose-6-phosphatase deficiency would add lactic acidosis and hyperuricemia; CPT I, HMG-CoA lyase, and MCAD deficiencies all prevent ketosis.",
     "of": "usmle-2026-0104",
     "changed": "urine ketones negative + C8 elevation → urine ketones strongly positive, normal acylcarnitine profile, milder hypoglycemia with prominent hepatomegaly and short stature ⇒ answer changes from MCAD to liver glycogen phosphorylase",
@@ -782,9 +782,9 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "A 22-month-old girl has a generalized seizure at home. For the past 36 hours she has had ear pain and fever and has eaten very little. Her 4-year-old brother died suddenly in his sleep at 16 months of age. Temperature is 38.4°C, pulse 150/min, respirations 34/min, and blood pressure 90/54 mm Hg. The liver is palpable 3 cm below the costal margin, and the right tympanic membrane is bulging. Plasma acylcarnitine analysis shows a marked increase in octanoylcarnitine with smaller increases in hexanoyl- and decenoylcarnitine. Serum glucose is 29 mg/dL, plasma free fatty acids are elevated, lactate is 1.5 mmol/L, and urine ketones are negative. Impaired activity of which of the following enzymes is the most likely cause?",
     "options": [
      "Carnitine palmitoyltransferase I",
-     "Glucose-6-phosphatase",
      "Liver glycogen phosphorylase",
      "HMG-CoA lyase",
+     "Glucose-6-phosphatase",
      "Medium-chain acyl-CoA dehydrogenase"
     ],
     "answer": 5,
@@ -799,12 +799,12 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "stem": "A 10-month-old boy is brought to the emergency department because of lethargy after 2 days of vomiting with a viral illness. Temperature is 37.9°C, pulse 160/min, respirations 44/min and deep, and blood pressure 88/52 mm Hg. Serum glucose is 31 mg/dL, bicarbonate 11 mEq/L, and ammonia mildly elevated; urine ketones are negative. Plasma free fatty acids are elevated and lactate is 2.4 mmol/L. Plasma acylcarnitine analysis shows elevated 3-hydroxyisovalerylcarnitine (C5-OH) with a normal octanoylcarnitine (C8) level, and urine organic acids show a large peak of 3-hydroxy-3-methylglutaric acid. Which of the following best explains the absence of ketosis in this child?",
     "options": [
      "Impaired carnitine palmitoyltransferase-1 activity prevents long-chain fatty acids from entering the mitochondria",
-     "Deficient glucose-6-phosphatase activity prevents the final step of glycogenolysis and gluconeogenesis",
      "Deficient pyruvate dehydrogenase activity prevents conversion of pyruvate to acetyl-CoA",
      "Deficient medium-chain acyl-CoA dehydrogenase activity blocks beta-oxidation of medium-chain fatty acids, limiting the acetyl-CoA available for ketogenesis",
-     "Deficient HMG-CoA lyase activity blocks the terminal step of ketone body synthesis"
+     "Deficient HMG-CoA lyase activity blocks the terminal step of ketone body synthesis",
+     "Deficient glucose-6-phosphatase activity prevents the final step of glycogenolysis and gluconeogenesis"
     ],
-    "answer": 5,
+    "answer": 4,
     "explanation": "Beta-oxidation is intact here — C8 is normal — so acetyl-CoA is produced but cannot be turned into acetoacetate. HMG-CoA lyase is also the last step of leucine breakdown, which explains the C5-OH acylcarnitine, urinary 3-hydroxy-3-methylglutaric acid, and metabolic acidosis. In the original item the C8 elevation was the clue that placed the block upstream, in medium-chain beta-oxidation (MCAD).",
     "of": "usmle-2026-0044",
     "changed": "C8 elevation → C5-OH acylcarnitine and urinary 3-hydroxy-3-methylglutaric acid with metabolic acidosis ⇒ answer changes from MCAD to HMG-CoA lyase",
@@ -815,13 +815,13 @@ window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, {
     "context": "Same mechanism question in a different fasting setting",
     "stem": "A 2-year-old boy is kept fasting for 16 hours before a scheduled dental procedure under anesthesia because of an operating room delay. He becomes pale, sweaty, and difficult to rouse. Temperature is 36.6°C, pulse 142/min, respirations 28/min, and blood pressure 94/58 mm Hg. Serum glucose is 36 mg/dL, plasma free fatty acids are 2.4 mmol/L, lactate is 1.2 mmol/L, and serum insulin is undetectable. Urine ketones are trace. A plasma acylcarnitine profile shows a prominent increase in octanoylcarnitine. Which of the following best explains why this child is not ketotic?",
     "options": [
+     "Deficient medium-chain acyl-CoA dehydrogenase activity blocks beta-oxidation of medium-chain fatty acids, limiting the acetyl-CoA available for ketogenesis",
      "Impaired carnitine palmitoyltransferase-1 activity prevents long-chain fatty acids from entering the mitochondria",
      "Deficient glucose-6-phosphatase activity prevents the final step of glycogenolysis and gluconeogenesis",
-     "Deficient pyruvate dehydrogenase activity prevents conversion of pyruvate to acetyl-CoA",
-     "Deficient medium-chain acyl-CoA dehydrogenase activity blocks beta-oxidation of medium-chain fatty acids, limiting the acetyl-CoA available for ketogenesis",
-     "Deficient HMG-CoA lyase activity blocks the terminal step of ketone body synthesis"
+     "Deficient HMG-CoA lyase activity blocks the terminal step of ketone body synthesis",
+     "Deficient pyruvate dehydrogenase activity prevents conversion of pyruvate to acetyl-CoA"
     ],
-    "answer": 4,
+    "answer": 1,
     "explanation": "Undetectable insulin and high free fatty acids show that lipolysis is working; normal lactate argues against a gluconeogenic block. The octanoylcarnitine (C8) rise localizes the defect to medium-chain beta-oxidation, so the liver lacks acetyl-CoA for ketogenesis — MCAD deficiency. HMG-CoA lyase deficiency would leave C8 normal and raise C5-OH; CPT I deficiency would not generate medium-chain acylcarnitines.",
     "of": "usmle-2026-0044",
     "changed": "age, sex, trigger (prolonged fast before a procedure instead of febrile illness), and presentation changed; hypoketotic hypoglycemia, high free fatty acids, normal lactate, and C8 elevation kept ⇒ answer still MCAD",

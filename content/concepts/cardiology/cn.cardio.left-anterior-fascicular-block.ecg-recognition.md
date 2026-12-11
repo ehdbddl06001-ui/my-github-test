@@ -4,8 +4,8 @@ type: concept
 topic: Cardiology
 see_also: [cn.cardio.qrs-axis.limb-lead-polarity, cn.cardio.complete-rbbb.ecg-recognition]
 date: 2026-11-15
-updated: 2026-11-15
-version: 2
+updated: 2026-12-11
+version: 3
 outline: h240            # 해리슨 21판 240장 Electrocardiography → 22판 247장
 confidence: medium
 review_status: unreviewed
@@ -27,7 +27,7 @@ criteria:
     kind: 진단 기준
     population: "QRS 폭이 거의 정상인 좌축편위"
     statement: "섬유속차단은 QRS 폭을 크게 늘리지 않고 전두면 축만 옮긴다. 좌각전섬유속차단은 QRS 축이 −45° 보다 음이고, 성인에서 심한 좌축편위의 가장 흔한 원인이다 [[harrison-22: 247장 p.1872]]"
-    exceptions: "하벽 유도의 rS·aVL 의 qR 같은 세부 형태 기준은 해리슨 본문에 없다 — AHA/ACCF/HRS 2009 권고(원문 미대조) [[?aha-ivcd-2009]]"
+    exceptions: "세부 형태 기준은 해리슨 본문에 없다 — AHA/ACCF/HRS 2009 권고는 축 −45~−90° · aVL qR · aVL R 정점 시간 ≥45 ms · QRS <120 ms 를 든다(하벽 rS 는 이 목록에 없다) [[aha-ivcd-2009: Left Anterior Fascicular Block 기준 1–4]]"
     source: harrison-22
     basis: current
     exams: [usmle, kmle]
@@ -55,11 +55,13 @@ sources:
     title: "Recommendations for the Standardization and Interpretation of the Electrocardiogram, Part III: Intraventricular Conduction Disturbances"
     kind: guideline
     year: 2009
-    citation: "Surawicz B, Childers R, Deal BJ, Gettes LS. Circulation 2009;119:e235-e240 (문항 해설에 적힌 권고)"
-    url: "https://www.ahajournals.org/journal/circ"
-    checked_at: 2026-11-15
-    checked: "서지만 — 이 컨테이너에서 원문을 열지 못해 섬유속차단 형태 기준 문구를 대조하지 못했다(url 은 학술지 첫 화면, DOI·PMID 미확인)"
-    verified: citation
+    citation: "Surawicz B, Childers R, Deal BJ, Gettes LS. Circulation 2009;119(10):e235-e240"
+    url: "https://doi.org/10.1161/CIRCULATIONAHA.108.191095"
+    doi: "10.1161/CIRCULATIONAHA.108.191095"
+    pmid: "19228822"
+    checked_at: 2026-12-11
+    checked: "본문 대조(2026-12-11, ahajournals 무료 전문 — 「Left Anterior Fascicular Block」: 전두면 축 −45°~−90° · aVL qR · aVL R 정점 시간 ≥45 ms · QRS <120 ms, 선천 심질환의 영아기 좌축편위에는 적용 안 함; 「Left Posterior Fascicular Block」: 성인 축 +90°~+180°(16세까지는 뚜렷한 우측 변화가 기록될 때만) · I·aVL rS · III·aVF qR · QRS <120 ms). 하벽 유도 rS 는 이 권고의 좌각전섬유속차단 기준 목록에 없다"
+    verified: text
 tables:
   - id: lad-ddx
     title: "좌축편위 — 무엇이 가르나"
@@ -68,7 +70,7 @@ tables:
     section: "가르는 소견 — 축 다음에 볼 곳"
     columns: ["판독", "QRS 폭·축", "가르는 소견"]
     rows:
-      - ["좌각전섬유속차단", "좁음, −45° 보다 왼쪽 [[harrison-22: 247장 p.1872]]", "하벽 유도 rS(첫 굴절 작은 r) [[?aha-ivcd-2009]]"]
+      - ["좌각전섬유속차단", "좁음, −45° 보다 왼쪽 [[harrison-22: 247장 p.1872]]", "하벽 유도 rS(첫 굴절 작은 r) · aVL qR [[aha-ivcd-2009: LAFB 기준 2 — aVL qR]]"]
       - ["좌심실비대(strain)", "좁거나 약간 넓음, 축은 다양", "SV1 + RV5/6 > 35 mm, 높은 R 유도 ST 하강·T 역위 [[harrison-22: 247장 p.1871]]"]
       - ["하벽경색(오래된)", "좁음, 좌축 쪽일 수 있음 [[harrison-22: 247장 p.1870]]", "II·III·aVF 비정상 Q파 [[harrison-22: 247장 p.1873]]"]
       - ["좌각차단", "≥ 120 ms", "넓은 QRS — 섬유속차단은 폭을 크게 늘리지 않는다 [[harrison-22: 247장 p.1872]]"]
@@ -78,7 +80,7 @@ pitfalls:
     exception: "둘은 함께 있을 수 있다 — 전압 기준과 ST-T 변화가 있으면 좌심실비대를 따로 붙인다 [[harrison-22: 247장 p.1871]]."
     covers: ["imaging-2026-0668:A"]
   - contrast: "하벽 유도 음성 = 오래된 하벽경색?"
-    point: "경색은 비정상 Q파를 남긴다 [[harrison-22: 247장 p.1873]]. 하벽 유도가 작은 r 로 시작해 깊은 S 로 끝나면(rS) 초기 하벽 벡터가 살아 있는 것이라 섬유속차단 쪽이다 [[?aha-ivcd-2009]]."
+    point: "경색은 비정상 Q파를 남긴다 [[harrison-22: 247장 p.1873]]. 하벽 유도가 작은 r 로 시작해 깊은 S 로 끝나면(rS) 초기 하벽 벡터가 살아 있는 것이라 섬유속차단 쪽이다. 권고의 형태 기준은 하벽 rS 가 아니라 aVL qR · aVL R 정점 시간 ≥45 ms 다 [[aha-ivcd-2009: LAFB 기준 2–3]]."
   - contrast: "좌축편위면 모두 좌각전섬유속차단?"
     point: "−30°~−45° 는 좌축편위이지만 섬유속차단 기준(−45° 초과)에 못 미친다. 정상 변이·좌심실비대·하벽경색도 좌축편위를 만든다 [[harrison-22: 247장 p.1870]]."
 diagram:
@@ -109,7 +111,7 @@ diagram:
 diagram_notes:
   - "좌심실비대 전압: SV1 + (RV5 또는 RV6) > 35 mm, 사지유도 RaVL + SV3 > 20 mm(여자)·> 28 mm(남자). 젊은 사람·운동선수는 정상 변이로 전압이 높다 [[harrison-22: 247장 p.1871]]."
   - "좌심실비대와 좌각전섬유속차단은 함께 있을 수 있다 — 갈래가 하나로 끝나지 않으면 둘 다 적는다."
-  - "aVL 의 qR, 하벽 rS 의 세부 기준은 AHA/ACCF/HRS 2009 권고에 있다(원문 미대조) [[?aha-ivcd-2009]]."
+  - "AHA/ACCF/HRS 2009 기준은 축 −45~−90° · aVL qR · aVL R 정점 시간 ≥45 ms · QRS <120 ms 다(하벽 rS 는 목록에 없다) [[aha-ivcd-2009: LAFB 기준]]."
 checks:
   - q: "좌각전섬유속차단의 축 기준과 QRS 폭은?"
     a: "축 −45° 보다 왼쪽, QRS 폭은 크게 늘지 않는다(좁다)."
@@ -164,10 +166,10 @@ figures:
 - **폭부터**: QRS 가 좁다 — 섬유속차단은 폭을 크게 늘리지 않고 축만 옮긴다 [[harrison-22: 247장 p.1872]]. 120 ms 를 넘으면 각차단을 먼저 본다.
 - **축의 정도**: I 양성·II·aVF 음성이면 좌축편위이고, −45° 보다 왼쪽이면 좌각전섬유속차단 기준에 든다 [[harrison-22: 247장 p.1870]] [[harrison-22: 247장 p.1872]].
 - **비대는 따로 확인**: 좌심실비대는 전흉부 전압과 ST-T 로 붙인다 — 축만으로 붙이지 않는다 [[harrison-22: 247장 p.1871]].
-- **경색은 Q파로**: 하벽 유도의 첫 굴절이 Q파면 하벽경색, 작은 r 이면 섬유속차단 쪽이다 [[harrison-22: 247장 p.1873]] [[?aha-ivcd-2009]].
+- **경색은 Q파로**: 하벽 유도의 첫 굴절이 Q파면 하벽경색, 작은 r 이면 섬유속차단 쪽이다 [[harrison-22: 247장 p.1873]]. 권고의 형태 기준은 aVL qR 이다 [[aha-ivcd-2009: LAFB 기준 2]].
 
 ## 기전 — 앞 섬유속이 막히면 축이 위로
-좌다발가지는 앞·뒤 두 섬유속으로 나뉜다 [[harrison-22: 247장 p.1868]]. 앞 섬유속은 좌심실의 앞·위쪽 벽을, 뒤 섬유속은 아래·뒤쪽 벽을 먼저 흥분시킨다. 앞 섬유속이 막히면 아래·뒤쪽 벽이 먼저 흥분해 처음 벡터가 잠깐 아래로 향하고(하벽 유도의 작은 r), 앞·위쪽 벽은 심근을 거쳐 늦게 흥분해 주된 벡터가 왼쪽 위로 향한다(하벽 유도의 깊은 S, I·aVL 양성) — 세부 형태는 권고 원문 미대조 [[?aha-ivcd-2009]]. 다발가지 본줄기는 살아 있어 QRS 폭은 크게 늘지 않고 전두면 축만 옮겨 간다 [[harrison-22: 247장 p.1872]]. 반대로 하벽경색은 하벽의 초기 벡터 자체를 없애 비정상 Q파를 남긴다 [[harrison-22: 247장 p.1873]].
+좌다발가지는 앞·뒤 두 섬유속으로 나뉜다 [[harrison-22: 247장 p.1868]]. 앞 섬유속은 좌심실의 앞·위쪽 벽을, 뒤 섬유속은 아래·뒤쪽 벽을 먼저 흥분시킨다. 앞 섬유속이 막히면 아래·뒤쪽 벽이 먼저 흥분해 처음 벡터가 잠깐 아래로 향하고(하벽 유도의 작은 r), 앞·위쪽 벽은 심근을 거쳐 늦게 흥분해 주된 벡터가 왼쪽 위로 향한다(하벽 유도의 깊은 S, I·aVL 양성) — 권고가 형태 기준으로 드는 것은 aVL qR · aVL R 정점 시간 ≥45 ms 다 [[aha-ivcd-2009: LAFB 기준 2–3]]. 다발가지 본줄기는 살아 있어 QRS 폭은 크게 늘지 않고 전두면 축만 옮겨 간다 [[harrison-22: 247장 p.1872]]. 반대로 하벽경색은 하벽의 초기 벡터 자체를 없애 비정상 Q파를 남긴다 [[harrison-22: 247장 p.1873]].
 
 ## 가르는 소견 — 축 다음에 볼 곳
 - 좌축편위 자체는 정상 변이·좌심실비대·좌각전섬유속차단·하벽경색 모두에서 생긴다 [[harrison-22: 247장 p.1870]] — 그래서 축 다음에 폭·첫 굴절·전압·ST-T 를 차례로 본다.

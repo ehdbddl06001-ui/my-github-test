@@ -51,10 +51,10 @@
 우선순위 = 반복 오답·후속 확인 실패·표시(learning_log 의 priority)를 그대로 쓴다.
 
 오답의 원천은 둘이다(2026-09-23).
-  학습 기록  state/learning_sync/events.json — 2026-09-18 학습 흐름이 생긴 뒤의 풀이만 있다.
+  학습 기록  state/learning_sync/(기간 조각 events-*.json + 옛 events.json — learning_log.load_all) — 2026-09-18 학습 흐름이 생긴 뒤의 풀이만 있다.
   오답 목록  state/wrong_sync/<exam>.json   — 앱 오답노트(기기에서 동기화). 그 전의 오답도 여기 남아 있다.
 학습 기록에 **오답으로 남지 않은** 문항만 오답 목록에서 채운다(`wrongnote_events`). 실제 풀이가 있으면 그 기록이
-우선이다. 채운 사건은 큐 계산에만 쓰고 events.json 에 쓰지 않는다(사용자 기록을 지어내지 않는다).
+우선이다. 채운 사건은 큐 계산에만 쓰고 학습 기록 파일에 쓰지 않는다(사용자 기록을 지어내지 않는다).
 
 사용:
   python pipelines/concept_queue.py                 # 큐 출력 + state/concept_queue.json 갱신
@@ -426,7 +426,7 @@ def _gaps(concepts: dict, questions: dict, S: dict, books_cfg: dict | None = Non
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--events", help="학습 기록 파일(기본: state/learning_sync/events.json + 수신함)")
+    ap.add_argument("--events", help="학습 기록 파일 또는 폴더(기본: state/learning_sync/ 조각 + 옛 events.json + 수신함)")
     ap.add_argument("--limit", type=int, default=0, help="오늘 처리할 상위 N개만 출력(0=전부)")
     ap.add_argument("--json", action="store_true", help="사람이 읽는 줄 대신 JSON 만")
     ap.add_argument("--wrong-sync", help="오답 목록 폴더(기본: state/wrong_sync)")
@@ -435,10 +435,10 @@ def main(argv: list[str]) -> int:
                     help="미대조 표시 보강 목록 [verify] 도 찍는다(PC 세션 · Actions 전용 — 루틴은 원문을 못 연다)")
     a = ap.parse_args(argv)
     if a.events:
-        events = ll.read_events(Path(a.events))
+        events = ll.load_events_arg(a.events)
     else:
         ll.sync_inbox()
-        events = ll.read_events(ll.SYNC_FILE)
+        events = ll.load_all()
     q = build(events, None if a.no_wrongnote else load_wrong_notes(Path(a.wrong_sync) if a.wrong_sync else WRONG_SYNC))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(q, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
@@ -464,6 +464,12 @@ def main(argv: list[str]) -> int:
           f"오답 목록에서 채운 오답 {q['counts']['from_wrongnote']}건")
     print(f"미대조 표시 보강 대기(verify) {q['counts']['verify']}건 · 표시 {q['counts']['verify_marks']}개 — "
           f"PC 세션 · Actions 전용(루틴은 처리하지 않는다 · 목록은 --verify)")
+    try:                                                # 문항 오류 신고(2026-12-11) — 건수 한 줄만, 목록은 question_reports.py
+        import question_reports
+        print(f"[suspect] 열린 문항 오류 신고 {question_reports.open_count(events)}건 — "
+              f"목록은 `python pipelines/question_reports.py` · 처리 규칙 /gen-kmle 「신고 처리」")
+    except Exception as e:                              # 신고 목록이 큐 출력을 막지 않게
+        print(f"[suspect] 신고 목록을 읽지 못함 — {e}")
     for n in note:
         print(f"  [note] {n['objective']}  오답 {n['wrongs']}회 · 우선순위 {n['priority']} · {n['topic']}/{n['subtopic']} · 문항 {', '.join(n['questions'][:4])}")
     for l in link:

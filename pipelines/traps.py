@@ -40,7 +40,7 @@ from question_design import question_text_pool
 
 ROOT = Path(__file__).resolve().parent.parent
 TRAP_DIR = ROOT / "content" / "traps"
-EVENTS = ROOT / "state" / "learning_sync" / "events.json"
+EVENTS = ROOT / "state" / "learning_sync"      # 학습 기록 폴더(기간 조각 + 옛 events.json) — 읽기는 learning_log.load_events_arg
 
 ID_RE = re.compile(r"^tr\.[a-z0-9-]+\.[a-z0-9-]+$")
 OBJ_RE = re.compile(r"^cn\.[a-z0-9-]+\.[a-z0-9-]+\.[a-z0-9-]+$")
@@ -493,9 +493,10 @@ def trap_matches(text: str, choices: list[str], entries: dict[str, dict]) -> lis
 
 def solve_records(path: Path = EVENTS) -> dict[str, list[tuple[str, bool]]]:
     """{문항: [(날짜, 맞음)]} — 저장소에 동기화된 학습 기록만(기기에만 있는 풀이는 모른다)."""
+    import learning_log as ll
     try:
-        ev = json.loads(path.read_text(encoding="utf-8")).get("events") or []
-    except (OSError, ValueError, AttributeError):
+        ev = ll.load_events_arg(str(path))
+    except (OSError, ValueError):
         return {}
     out: dict[str, list[tuple[str, bool]]] = collections.defaultdict(list)
     for x in ev:

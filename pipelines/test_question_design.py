@@ -253,5 +253,36 @@ class QualityRules0925(unittest.TestCase):
         self.assertNotIn("usmle-labs-korean", self.codes(d))
 
 
+class QualityRules1211(unittest.TestCase):
+    """2026-12-11 블라인드 검증에서 나온 규칙 — 쉼표로 쪼개진 검사값 · 묻는 말 없는 발문."""
+
+    def _doc(self, **meta):
+        from frontmatter import Doc
+        base = {"type": "kmle", "date": "2026-12-11", "id": "kmle-2026-9998", "topic": "t", "subtopic": "급성 관상동맥 증후군",
+                "stem": "58세 남자가 30분 전부터 시작한 가슴 통증으로 응급실에 왔다. 식은땀을 흘린다. 가장 적절한 처치는?",
+                "choices": ["A. 가", "B. 나", "C. 다", "D. 라", "E. 마"], "answer": "A"}
+        base.update(meta)
+        return Doc(path=Path("x.md"), body="", meta=base)
+
+    def codes(self, d):
+        return [f.code for f in lint_doc(d)]
+
+    def test_comma_split_lab_is_error(self):
+        # `{name: 트로포닌 I, value: 1,840 ng/L, ref: < 34}` 를 YAML 이 읽으면 이렇게 된다
+        broken = [{"name": "고감도 트로포닌 I", "value": 1, "840 ng/L": None, "ref": "< 34"}]
+        self.assertIn("lab-broken-item", self.codes(self._doc(labs=broken)))
+        self.assertIn("lab-broken-item", self.codes(self._doc(vitals=[{"name": "맥박", "value": None}])))
+        good = [{"name": "고감도 트로포닌 I", "value": "1,840 ng/L", "ref": "< 34"}, {"name": "혈색소", "value": "13.2 g/dL"}]
+        self.assertNotIn("lab-broken-item", self.codes(self._doc(labs=good, vitals=[{"name": "맥박", "value": "96회/분"}])))
+
+    def test_stem_must_end_with_a_question(self):
+        self.assertNotIn("stem-no-question", self.codes(self._doc()))
+        no_q = "58세 남자가 30분 전부터 시작한 가슴 통증으로 응급실에 왔다. 식은땀을 흘리고 심전도에서 ST 분절이 올라가 있다."
+        self.assertIn("stem-no-question", self.codes(self._doc(stem=no_q)))
+        self.assertNotIn("stem-no-question", self.codes(self._doc(stem="x")))   # 픽스처용 짧은 글은 보지 않는다
+        en = "A 58-year-old man comes to the emergency department. Which of the following is the most appropriate next step?"
+        self.assertNotIn("stem-no-question", self.codes(self._doc(type="usmle", id="usmle-2026-9998", stem=en)))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

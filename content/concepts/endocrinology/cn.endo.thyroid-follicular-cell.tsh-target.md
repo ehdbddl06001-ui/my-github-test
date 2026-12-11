@@ -4,7 +4,7 @@ type: concept
 topic: Endocrinology
 see_also: [Pathology, Physiology]
 date: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-11
 version: 2
 outline: h382            # 해리슨 21판 382장 Thyroid Gland Physiology and Testing(내분비내과 책)
 confidence: medium
@@ -33,6 +33,15 @@ criteria:
     basis: current
     exams: [usmle, kmle]
 sources:
+  - id: katzung-14
+    org: "McGraw-Hill"
+    title: "Basic & Clinical Pharmacology, 14th ed. — Ch 37 Hypothalamic & Pituitary Hormones · Ch 40 Gonadal Hormones · Ch 42 Agents That Affect Bone Mineral Homeostasis"
+    kind: textbook
+    year: 2018
+    citation: "Katzung BG (ed). Basic & Clinical Pharmacology, 14e. McGraw-Hill; 2018. 37장 p.669 표 37-1 · 42장 p.778"
+    checked_at: 2026-12-11
+    checked: "본문 대조(PC, 드라이브 PDF — 2026-12-11 미대조 표시 보강). p.669 표 37-1: ACTH(CRH 자극)의 표적은 부신피질, 산물은 코르티솔. p.778: 칼시토닌은 뼈·신장에서 혈청 칼슘·인을 낮추고 파골세포 골흡수를 억제, 펜타가스트린은 고칼슘혈증처럼 칼시토닌 분비의 강한 자극제(가스트린-칼시토닌의 생리적 관계 시사)"
+    verified: text
   - id: harrison-21
     org: "McGraw Hill"
     title: "Harrison's Principles of Internal Medicine, 21st ed. — Chapter 382: Thyroid Gland Physiology and Testing"
@@ -58,8 +67,8 @@ sources:
     year: 2026
     url: "https://www.proteinatlas.org/ENSG00000115705-TPO/tissue/Thyroid+gland"
     checked_at: 2026-10-26
-    checked: "문항 영상의 출처 페이지. 풀 기록의 병리의사 주석(Glandular cells: high)만 확인, 페이지는 이 컨테이너에서 열지 않았다"
-    verified: citation
+    checked: "누리집 대조(PC, 2026-12-11 미대조 표시 보강) — 갑상샘 요약: 샘세포 High, 「갑상샘 샘세포의 뚜렷한 세포질 발현」, 다른 세포형 염색 서술 없음; 항체 HPA007987 · HPA073226 · CAB009587 모두 샘세포 High"
+    verified: text
 tables:
   - id: thyroid-two-cells
     title: "갑상샘의 두 내분비 세포 — 어디에 있고, 무엇이 직접 움직이나"
@@ -69,7 +78,7 @@ tables:
     columns: ["세포", "위치(사진에서)", "표지", "직접 자극", "산물"]
     rows:
       - ["여포세포(follicular cell)", "콜로이드 여포를 한 층으로 둘러쌈 — 갈색 고리", "TPO(정단막)·Tg [[harrison-21: 382장 p.2927]]", "TSH — 기저측막 TSH-R(Gs → cAMP) [[harrison-21: 382장 p.2928]]", "T4·T3 [[harrison-21: 382장 p.2926]]"]
-      - ["C 세포(parafollicular cell)", "여포 사이에 하나씩·작은 무리로 흩어짐 [[harrison-21: 382장 p.2926]]", "칼시토닌", "혈청 칼슘 상승(가스트린도) [[?guyton-14]]", "칼시토닌(사람에서 역할 작음) [[harrison-21: 382장 p.2926]]"]
+      - ["C 세포(parafollicular cell)", "여포 사이에 하나씩·작은 무리로 흩어짐 [[harrison-21: 382장 p.2926]]", "칼시토닌", "혈청 칼슘 상승(가스트린도) [[katzung-14: 42장 p.778]]", "칼시토닌(사람에서 역할 작음) [[harrison-21: 382장 p.2926]]"]
     note: "사진 문항 순서: ① 양성 세포가 여포 테두리인지 여포 사이인지 본다 ② 그 세포의 수용체(직접 자극)를 붙인다 ③ 질문이 「가장 직접」인지 「축의 맨 위」인지 확인한다."
   - id: thyroid-axis-levels
     title: "축의 단계 — 누가 누구에게 작용하나"
@@ -88,14 +97,14 @@ pitfalls:
     exception: "질문이 염색 세포가 아니라 뇌하수체 갑상샘자극세포를 무엇이 자극하는지 묻는다면 TRH 가 답이다."
     covers: ["imaging-2026-0341:B"]
   - contrast: "여포세포 vs C 세포 — 칼슘 상승"
-    point: "칼슘 상승에 반응해 칼시토닌을 내는 것은 여포 사이에 흩어진 C 세포다 [[harrison-21: 382장 p.2926]] [[?guyton-14]]. 여포 테두리를 고리처럼 따라가는 염색(TPO)은 여포세포이므로 칼슘은 답이 아니다."
+    point: "칼슘 상승에 반응해 칼시토닌을 내는 것은 여포 사이에 흩어진 C 세포다 [[harrison-21: 382장 p.2926]] [[katzung-14: 42장 p.778]]. 여포 테두리를 고리처럼 따라가는 염색(TPO)은 여포세포이므로 칼슘은 답이 아니다."
     exception: "칼시토닌 염색처럼 여포 사이의 흩어진 세포만 양성이면 혈청 칼슘 상승이 답이 된다."
     covers: ["imaging-2026-0341:E"]
   - contrast: "가스트린 — C 세포 쪽 자극"
-    point: "가스트린은 칼시토닌 분비를 늘리는 C 세포 쪽 자극이다 [[?guyton-14]]. 여포세포의 갑상샘호르몬 합성과는 연결되지 않는다."
+    point: "가스트린은 칼시토닌 분비를 늘리는 C 세포 쪽 자극이다(펜타가스트린이 강한 자극제) [[katzung-14: 42장 p.778]]. 여포세포의 갑상샘호르몬 합성과는 연결되지 않는다."
     covers: ["imaging-2026-0341:A"]
   - contrast: "ACTH — 다른 샘의 영양호르몬"
-    point: "ACTH 는 뇌하수체 전엽 호르몬이지만 부신피질을 표적으로 한다 [[?guyton-14]]. 같은 전엽 호르몬이라는 것만으로 표적이 같지 않다 — 갑상샘 여포세포의 영양호르몬은 TSH 다 [[harrison-21: 382장 p.2928]]."
+    point: "ACTH 는 뇌하수체 전엽 호르몬이지만 부신피질을 표적으로 한다 [[katzung-14: 37장 p.669 표 37-1]]. 같은 전엽 호르몬이라는 것만으로 표적이 같지 않다 — 갑상샘 여포세포의 영양호르몬은 TSH 다 [[harrison-21: 382장 p.2928]]."
     covers: ["imaging-2026-0341:C"]
 diagram:
   title: "갑상샘 조직 사진 — 염색 세포와 직접 자극"
@@ -143,7 +152,7 @@ variants:
     stem: "A 58-year-old woman undergoes right thyroid lobectomy for a 2-cm follicular nodule. Serum thyroid-stimulating hormone and calcium concentrations are within normal limits. A section of the uninvolved thyroid is stained by immunohistochemistry for a peptide hormone. The follicular epithelium lining the colloid-filled follicles is unstained; positive cells lie singly and in small clusters in the interstitium between follicles. Secretion by the stained cells is most directly stimulated by which of the following?"
     choices: ["A. Thyroid-stimulating hormone from the anterior pituitary", "B. A rise in serum ionized calcium concentration", "C. Thyrotropin-releasing hormone acting directly on the gland", "D. Parathyroid hormone acting on bone", "E. Adrenocorticotropic hormone from the anterior pituitary"]
     answer: "B"
-    explanation: "Cells scattered between the follicles, with the follicular epithelium negative, are parafollicular C cells, which make calcitonin [[harrison-21: 382장 p.2926]]; their secretion rises with serum calcium [[?guyton-14]]. In the original item the stain outlined each follicle (follicular cells, thyroid peroxidase), so TSH acting on the follicular-cell TSH receptor was the answer [[harrison-21: 382장 p.2928]] — moving the positive cells from the follicle rim to the interstitium is the single change that switches the answer. TRH acts on pituitary thyrotropes, and ACTH targets the adrenal cortex."
+    explanation: "Cells scattered between the follicles, with the follicular epithelium negative, are parafollicular C cells, which make calcitonin [[harrison-21: 382장 p.2926]]; their secretion rises with serum calcium [[katzung-14: 42장 p.778]]. In the original item the stain outlined each follicle (follicular cells, thyroid peroxidase), so TSH acting on the follicular-cell TSH receptor was the answer [[harrison-21: 382장 p.2928]] — moving the positive cells from the follicle rim to the interstitium is the single change that switches the answer. TRH acts on pituitary thyrotropes, and ACTH targets the adrenal cortex."
     kind: application
   - id: v2
     of: imaging-2026-0341
@@ -189,7 +198,7 @@ figures:
 - **다른 조절자**: IGF-1·EGF·TGF-β 같은 국소 성장인자도 합성에 영향을 주지만 주된 호르몬 조절자는 TSH 다 [[harrison-21: 382장 p.2928]].
 
 ## 가르는 소견 — 여포 테두리 vs 여포 사이
-- **여포세포 표지(TPO·Tg)**: 여포를 한 층으로 둘러싼 입방상피가 양성, 여포 사이 간질은 음성. 문항 사진도 이 양상이다(HPA 병리의사 주석: 샘세포 강양성) [[?hpa-tpo]].
+- **여포세포 표지(TPO·Tg)**: 여포를 한 층으로 둘러싼 입방상피가 양성, 여포 사이 간질은 음성. 문항 사진도 이 양상이다(HPA 병리의사 주석: 샘세포 강양성) [[hpa-tpo: 갑상샘 조직 요약]].
 - **C 세포 표지(칼시토닌)**: 여포 사이에 하나씩·작은 무리로 흩어진 세포만 양성. C 세포는 샘 위 1/3 과 아래 2/3 경계에 가장 많다 [[harrison-21: 382장 p.2926]].
 - **배경 수치의 한계**: 정상 TSH·칼슘은 판단을 바꾸지 않는다 — 질문은 염색된 세포를 「무엇이」 움직이는지다. 정상 TSH 는 일차 갑상샘 이상을 대개 배제하지만, 시상하부·뇌하수체 병에서는 TSH 가 낮은 T4 에 부적절하게 낮음~정상이어서 TSH 단독으로 기능을 판단하지 않는다 [[harrison-21: 382장 p.2931]] [[harrison-21: 382장 p.2932]].
 

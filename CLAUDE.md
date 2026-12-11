@@ -46,6 +46,8 @@ GitHub Actions: `books.yml`(학습서, cron 06:30 이지만 **실제 발화는 2
 | `python pipelines/test_content.py` | 실제 정리본·문항 전수(계약·도식 크기) | books.yml 에서 따로 — 실패해도 다른 책은 만든 뒤 작업을 실패로 알림 |
 | `python pipelines/test_question_design.py` | 출제 설계·린트 규칙 | 코드 변경 시 |
 | `python pipelines/traps.py check` | 함정 계열 등록부(패턴·출처)·`design.trap` 표시 문항 | 등록부를 고쳤을 때(publish.py 가 자동) |
+| `python pipelines/blind_check.py report` | 정답 키 블라인드 대조(답을 가린 묶음을 새 모델 세션이 풀어 키와 맞춤 — 불일치 · 모호만 해리슨 22판 · 지침으로 판정) | PC 세션, 루틴 밖 |
+| `python pipelines/question_reports.py` | 앱의 「이 문항이 이상하다」 신고 목록(열림/닫힘) | PC 세션 — 처리 규칙은 `/gen-kmle` 「신고 처리」 |
 
 코드 시험이 실제 콘텐츠를 읽게 만들지 않는다 — 루틴이 쓴 정리본 하나가 모든 책을 멈춘다(2026-09-23·24 실패).
 
@@ -246,6 +248,66 @@ merge=medkos-state`) + `pipelines/merge_state.py`(union/최댓값)가 자동 병
   그 바로 아래 `#extTracks`(`renderExtTracks`)가 `medkos_ailab_basics.meta` · `medkos_genomics.meta` 를 읽어 AI 기초 실험실 · 유전체학 진도와 바로가기를 띠로 보여 준다(추가 번들 로드 ✗).
   과목은 열쇠 하나로 묶는다: 글 문항(영어) · 영상 카드(한글 + `kmleTopic`) · 옛 번들(다른 한글) → `subjCanon`(영어 이름, 가중치 · 분석과 같다),
   화면에는 한글(`SUBJ_KO`). 새 과목 이름이 생기면 `SUBJ_ALIAS` · `SUBJ_KO` 에 넣는다. 저장하는 값(오답 · 학습 기록의 subject)은 그대로 둔다.
+- **집중 과목 · 오래 전 맞힌 것 다시 확인 · 간격 묶음(2026-12-11)** — 본3·4 실습(과를 몇 주씩)과 계절학기에 맞춰, 「오늘의 학습」
+  카드의 「일정」에서 기간(과목 = `subjCanon` 열쇠 · 시작 · 끝 · 이름표)을 정한다(`localStorage.medkos_focus` = `{v:1, periods:[…]}`, 이 기기만).
+  오늘(KST)이 든 기간(시작 · 끝 날 포함)이 「지금 집중」이고, 겹치면 둘 다 — 집중 몫을 과목마다 번갈아 낸다. 덱 = 복습(40 % 까지 그대로) →
+  (켰을 때) 다시 확인 → 새 문항. 새 문항 자리의 절반(`TODAY_FOCUS_SHARE`)이 집중 과목의 안 푼 문항(과목마다 약점 칸 가중 순서 → 사진 고르게)이고
+  나머지는 두 칸 엮기, 집중 몫은 새 문항 자리에 고르게 흩는다. 한쪽이 모자라면 다른 쪽이 채운다. 집중 자리의 답 사건은 `track: "focus"` —
+  **두 칸 비교(`trackStats` · `track_stats` · analytics)에는 안 들어가고 가중치(`liveWeights` · `live_weights`)에는 첫 풀이로 들어간다**.
+  「오래 전 맞힌 것 다시 확인」(`medkos_today_keep = "1"`, 기본 끔): 덱의 10 %(최소 1)를 60일 넘게 전에 첫 풀이로 맞히고 그 뒤 다시 풀지 않은
+  문항(오래된 순, 변형 제외)으로 — 자리는 복습 다음 · 칸 없음. 규칙은 모두 `<today-session>` 덩이(`todayPlan(due, fresh, n, {focus, keep})`).
+  개념 복습의 간격 편집 자리에 묶음 「기본 1 · 7」 / 「국시까지 1 · 7 · 21 · 60 · 120」(`learn.js STEP_PRESETS`) — **기본값은 1 · 7 그대로**.
+  간격을 바꾸면 지난 기록에도 소급되어 끝난 목표가 다시 예정에 오른다. 파이썬 `learning_log.schedule()` 은 기기 간격을 모른다(늘 1 · 7 —
+  `concept_queue` `[variant]` 의 예정일 정렬만 어긋난다). 회귀: `python pipelines/test_focus_mode.py`(PC 에서 JS 까지 보려면 `MEDKOS_JS_CHROME=1`).
+- **학습 기록 저장 · 동기화(2026-12-11)** — 기기의 원본은 IndexedDB `medkos-learning`(`docs/learn-store.js`, KST 날짜 덩이 행)이고 화면은 메모리
+  캐시 `LEARN.load()` 를 **읽기만** 한다(제자리 정렬 · 수정 금지 — 필요하면 `.slice()`). `LEARN.states()` · `schedule()` 결과도 저장소 판
+  (`LEARN.store.version()`)으로 캐시된 값이라 **읽기만**; 문항 · 정리본 번들을 나중에 더 실으면 `LEARN.invalidate()`. 확정 안 된 사건은
+  localStorage 꼬리 `medkos_learning_wal` 에 두고 다음 부팅에 합친다. 옛 `medkos_learning_events` 는 IndexedDB 에 다 들어간 것을 확인한 뒤에만
+  비운다. IndexedDB 가 없으면 예전처럼 localStorage 배열. 어디에도 못 쓰면 첫 화면 띠 · 동기화 줄에 「학습 기록 내보내기」 경고 — **조용히
+  버리는 길을 만들지 않는다.** 동기화는 **안 보낸 것만 묶어서**: 덱 끝 · 나가기 · 화면이 가려질 때(keepalive) · 켤 때 · 75초 조용할 때
+  (오답노트도 같은 박자 — 답 하나마다 커밋하지 않는다). 서버(`functions/api/learning.js`)는 `state/learning_sync/events-<YYYY-MM-a|b|c>.json`
+  10일 조각(KST 1~10 · 11~20 · 21~)에 **덧붙이기만** 하고, 응답은 기기가 보낸 `seen` sha 와 다른 조각만(`more` 로 나눔), 옛 앱(전체를 보내는
+  프로토콜)도 받는다. 커밋 글머리 `[CF-Pages-Skip]`(state 만 바꾸는 커밋은 Pages 빌드 생략). 조각 열쇠 규칙은 learn-store.js `periodOf` ·
+  learning.js · learning_log.py `chunk_key` 셋이 같아야 한다(`test_learning_store.py`). **파이썬에서 기록은 반드시 `learning_log.load_all()` 로
+  읽는다**(조각 + 옛 `events.json`, eid 중복 제거) — 파일을 직접 열지 않는다. 옛 한 파일은 `python pipelines/learning_log.py migrate [--apply]`
+  (무손실 검증 뒤 삭제 — 병합 뒤 PC 에서 한 번).
+- **풀이 신호 · 문항 오류 신고(2026-12-11)** — 지금 안 모은 값은 되살릴 수 없어 답 사건에 둘을 더했다. ① `ms` = 문항이 그려진 때부터 채점까지
+  **화면이 보인 동안만** 센 밀리초(10분 넘으면 `ms:600000` + `msCapped`, 푸는 동안 시계는 보여 주지 않는다). 규칙은 `app.js` 의
+  `<answer-signals>` 덩이. ② `conf` = 보기 위 칩 「확신 3 / 반반 2 / 찍음 1」을 누르고 답했을 때만(안 누르면 필드 없음 — 강요하지 않는다,
+  설정 스위치 `medkos_conf_chips`). 찍어서 맞힘 = 「찍었다」 표시와 같은 효과, 확신한 오답 = 우선순위 +2 — `learn.js states()` 와
+  `learning_log.states()` 가 같은 규칙. ③ 해설 끝 「이 문항이 이상하다(신고)」 = `kind:flag · flag:suspect · why · note(200자) · qver`,
+  취소는 `on:false` 사건. **학습 상태에 들어가지 않는다.** 메모는 학습 기록과 함께 저장소(공개)에 커밋된다. 목록 `question_reports.py`
+  (열림 = 마지막 신고가 on 이고 판 `version` 이 그대로 · reviewed 아님), 큐에는 `[suspect]` 건수 한 줄, 처리 규칙 `/gen-kmle` 「신고 처리」
+  (고치면 판을 올린다 · 근거 없이 정답을 바꾸지 않는다). 분석 카드 셋(확신도별 정답률 · 종목별 풀이 속도 · 과목별 소화율) =
+  `analytics.js` 의 `<answer-signals-stats>` 덩이 = `item_stats.py` 의 `[conf]` · `[pace]`(20문항 미만은 판정 보류). 연구용 표
+  `python pipelines/learning_export.py --out <저장소 밖>.csv`(행 = 답 하나) — 결과 파일은 커밋하지 않는다. 회귀: `test_answer_signals.py`.
+- **변형 문제 보기 순서 · 심전도 캡션(2026-12-11)** — 변형 문제는 번들을 만들 때 보기 순서를 섞는다(`export_concepts_web.variant_order` —
+  변형 id 로 씨앗 고정 · 「①」 「위 보기 모두」처럼 자리를 가리키는 글이 있으면 그대로). 원고의 정답 자리가 ④ 10 % · ⑤ 5 % 로 쏠려 있었다.
+  심전도 그림의 기본 캡션에는 **리듬 이름 · 심박수 · 기록 이름을 적지 않는다**(`gen_ecg_svg.py` · `render_signal_svg.py` — 채점 전에 답이
+  보였다). `figure.label` 을 줄 때도 진단이 드러나는 말을 쓰지 않는다.
+- **정답 블라인드 대조(2026-12-11)** — `blind_check.py select`(틀린 문항 전부 + 안 푼 문항 과목별 표본, 씨앗 고정) → `dump`(채점 전 화면
+  정보만 · 저장소 밖 임시 폴더) → **정답을 본 적 없는 새 하위 에이전트**가 풀어 JSON → `record` → 불일치 · 모호만
+  `judge <id> --cls key|stem|expl|solver|hold`(원문을 확인한 것만, 못 보면 hold). 기록 `state/blind_checks.json`(지문값이 바뀌면 재검증 대상).
+  출제자와 같은 모델 계열의 일치는 독립 검증이 아니다 — 첫 실행(229문항 전부 일치)에서 결함을 잡은 것은 풀이자의 메모(검사표 깨짐 ·
+  묻는 말 없음)였다. 풀이자에게 메모를 반드시 받는다. 회귀: `test_blind_check.py`.
+- **빠른 풀이 조작(2026-12-11)** — 기록의 96 %가 PC 인데 단축키가 없고 「다음 문항」이 긴 해설 맨 아래에 있었다. 문항 화면 키보드:
+  `1`~`5` 보기 고르기(= 채점) · 채점 뒤 `Enter`/`→` 다음 · `←` 이전 · `Q`/`W`/`E` 확신 · 반반 · 찍음(`code` 로 본다 — 한글 자판에서는
+  `key` 가 ㅂ · ㅈ · ㄷ) · `?` 안내. 판단은 `app.js` `/* <quick-keys> */` 덩이(`quickKey` — DOM 없음). 입력 칸 · IME 조합 · Ctrl/Alt/Meta ·
+  필기장(`body.ink-open`) · 그림 확대(`noscroll`) · 로그인 · 서가 · 더보기 창에서는 듣지 않는다(필기장 안 1~7 단축키와 겹치지 않게).
+  문항 화면 맨 아래 **고정 줄**(`.quiz-nav#quizBar` — 진행 · 이전 · 펜으로 풀기 · 나가기 · 다음, 채점 전엔 흐린 `#nextGhost`).
+  `#nextBtn` 의 `hidden` 과 `#quitBtn` 자리는 필기장(ink.js)이 보므로 **id · hidden 방식을 바꾸지 않는다.** 덱 끝은 `renderSummary`:
+  정답 n/N · 걸린 시간(`ms` 합) · 내일/7일 안 복습 예정(`schedule`) · 확신하고 틀린 것 · 목표별 오답 + 「바로 복습」(`renderReview(objective)`).
+  집계는 `/* <deck-summary> */` 덩이(`deckSummary` — 기록은 읽기만). 640px 이하에서는 `index.html` 아래 탭(퀴즈 · 개념 복습 · 학습서 필기 ·
+  분석 · 더보기)이 보이고 문항을 푸는 동안은 숨는다. 설치 단추 · 토스트는 `--bottom-ui` 만큼 올라간다. 맨 위 메뉴 줄은 그대로 둔다
+  (아이패드 맨 위 흐림 규칙). 회귀: `python pipelines/test_quick_controls.py`.
+- **주간 리포트(2026-12-11)** — 「📊 학습·약점 분석」 맨 위 구역(`#wkBox`) + 첫 화면 「오늘의 학습」 카드 끝 한 줄(`#wkLine`). 한 주(KST 월~일)를
+  사실로만 보인다(권유 · 칭찬 · 목표 문구 ✗): 한 일(처음 · 다시 · 변형 · 정답률은 20문항 이상만 % · 시간은 `ms` 있는 답만) · 지난주 비교(정답률
+  차이는 두 주 모두 20↑일 때만) · 소화(문항 `created` 기준 · 남은 기간 = analytics `digestEta`) · 복습(learn.js `schedule()`/`states()` 규칙을
+  기록에서 다시 짚어 주 시작 · 끝 모습 — 간격은 기기 설정) · 과목(집중 기간 과목 맨 위) · 확신도 · 속도(자료 있을 때만) · 다음 주에 걸린 것(3줄) ·
+  마크다운 복사. 집계 = `docs/weekly.js` `/* <weekly-stats> */` 덩이(DOM 없음) = `pipelines/weekly_report.py`(표준 출력 · 파일 안 씀) —
+  **한쪽을 고치면 다른 쪽도.** app.js 는 `MEDKOS_WEEKLY.mount()`(renderAnalytics) · `homeLine()`(renderToday) 두 줄만 부른다.
+  `search.html` 대시보드에는 두지 않는다(문항 번들이 없어 목표 · 과목 열쇠가 앱과 달라진다). 첫 화면 집중 줄의 「안 푼 n」은 고른 종목 기준,
+  리포트는 모든 종목 기준이라 두 수가 다를 수 있다. 회귀: `python pipelines/test_weekly_report.py`.
 
 ## 두 칸 학습 — 🎯 약점 칸 · ⚖️ 기본 칸 (2026-11-29 사용자 결정)
 - 외부 시험(임상의학종합평가) 결과로 약한 과목 · 판단 단계(`design.target`)에 문항을 더 준다. 가중만 하면 한 과로 쏠리므로

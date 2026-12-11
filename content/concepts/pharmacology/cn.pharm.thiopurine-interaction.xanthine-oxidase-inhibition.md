@@ -4,8 +4,8 @@ type: concept
 topic: Rheumatology
 see_also: [Pharmacology, Gastroenterology]
 date: 2026-09-25
-updated: 2026-09-25
-version: 1
+updated: 2026-12-11
+version: 2
 outline: h372            # 기본틀 슬롯 — 해리슨 372장(통풍)의 요산 강하제 자리
 discipline: pharmacology      # 학문 꼬리표 — 학문별 책 목차의 「다른 책에 실린 단원」에 적힌다(2026-11-21)
 confidence: medium
@@ -25,7 +25,7 @@ summary:
 pitfalls:
   - contrast: "프로베네시드 vs 알로푸리놀 — 둘 다 요산을 낮추는데?"
     point: "요산 저하는 두 약이 모두 설명한다. 골수 억제를 설명하려면 6-MP 를 불활성화하는 효소가 막혀야 하는데, 프로베네시드는 요세관 요산 재흡수를 막아 배설을 늘리는 약이라 크산틴 산화효소·TPMT 를 건드리지 않는다. 해리슨도 프로베네시드를 알로푸리놀과 함께 쓸 수 있는 요산 배설제로 적는다 [[harrison-21: 372장 p.2865]]."
-    exception: "프로베네시드는 신세관 분비를 막아 메토트렉세이트 같은 다른 약을 쌓을 수 있다 — 상대가 티오퓨린이 아니면 판단이 달라진다 [[?allopurinol-label]]."
+    exception: "프로베네시드는 신세관 분비를 막아 메토트렉세이트 같은 다른 약을 쌓을 수 있다 — 상대가 티오퓨린이 아니면 판단이 달라진다 [[katzung-14: 66장 p.1171 표 66-1]]."
     cites: ["harrison-21: 372장 p.2865"]
     covers: ["usmle-2026-0172:A"]
   - contrast: "콜히친 — 매일 먹는 통풍 예방약이고 골수도 억제하는데?"
@@ -49,7 +49,7 @@ tables:
     rows:
       - ["HGPRT", "6-티오구아닌 뉴클레오타이드(6-TGN)", "활성 — 골수 억제·면역억제의 본체", "—"]
       - ["TPMT", "6-메틸메르캅토퓨린", "불활성 [[harrison-21: 326장 p.2484]]", "결핍·이형접합이면 6-TGN 이 쌓인다 [[harrison-21: 326장 p.2484]]"]
-      - ["크산틴 산화효소(xanthine oxidase)", "6-티오요산", "불활성", "알로푸리놀·페북소스타트가 막으면 6-TGN 이 쌓인다 [[?allopurinol-label]]"]
+      - ["크산틴 산화효소(xanthine oxidase)", "6-티오요산", "불활성", "알로푸리놀이 막으면 불활성화가 줄어 필요 용량이 최대 75 % 줄어든다 [[allopurinol-label: 임상약리]] — 페북소스타트도 같은 효소를 막는다"]
   - id: gout-drugs
     section: "가르는 소견 — 어느 통풍약인가"
     title: "통풍약과 티오퓨린 골수 억제"
@@ -81,6 +81,15 @@ criteria:
     basis: current
     exams: [usmle, kmle]
 sources:
+  - id: katzung-14
+    org: "McGraw-Hill"
+    title: "Basic & Clinical Pharmacology, 14th ed. — Chapter 66: Important Drug Interactions & Their Mechanisms"
+    kind: textbook
+    year: 2018
+    citation: "Katzung BG (ed). Basic & Clinical Pharmacology, 14e. McGraw-Hill; 2018. 66장 p.1171 표 66-1"
+    checked_at: 2026-12-11
+    checked: "본문 대조(PC, 드라이브 PDF) — p.1171 표 66-1 프로베네시드: 능동 세관 분비되는 약(특히 약산)의 신장 배설 방해, 메토트렉세이트 신배설 감소로 독성 가능, 페니실린 배설 감소"
+    verified: text
   - id: harrison-21
     org: "McGraw Hill"
     title: "Harrison's Principles of Internal Medicine, 21st ed. — Chapter 372: Gout and Other Crystal-Associated Arthropathies; Chapter 326: Inflammatory Bowel Disease"
@@ -94,11 +103,11 @@ sources:
     org: "U.S. FDA / DailyMed"
     title: "Allopurinol (Zyloprim) prescribing information — Drug interactions: mercaptopurine and azathioprine"
     kind: other
-    year: 2023
-    url: "https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=allopurinol"
-    checked_at: 2026-09-25
-    checked: "기억·서지만 — 컨테이너에서 원문을 열지 못했다. 병용 시 아자티오프린·6-MP 를 평소의 1/3~1/4 로 감량한다는 문구와 판 연도는 대조하지 않았다"
-    verified: citation
+    year: 2009
+    url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=342832b5-1a32-4bea-bc49-ab0fd152154e"
+    checked_at: 2026-12-11
+    checked: "본문 대조(PC, DailyMed ZYLOPRIM 라벨 setid 342832b5…, 2009-12 판 — 2026-12-11 미대조 표시 보강). 임상약리: 크산틴 산화효소가 머캅토퓨린을 6-티오요산으로 산화해 불활성화하고, 알로푸리놀이 이를 막아 머캅토퓨린 필요 용량이 최대 75 % 줄 수 있다. 경고·약물 상호작용: 알로푸리놀 300–600 mg/일 병용 시 머캅토퓨린·아자티오프린을 평소의 약 1/3~1/4 로 감량, 이후 치료 반응·독성으로 조정. 6-TGN 이라는 말과 혈구 감시 문구는 라벨에 없다. 라벨 연도는 2009(year 2023 은 옛 기억값)"
+    verified: text
   - id: cpic-2019
     org: "Clinical Pharmacogenetics Implementation Consortium (Relling MV et al.)"
     title: "CPIC Guideline for Thiopurine Dosing Based on TPMT and NUDT15 Genotypes: 2018 Update"
@@ -107,9 +116,10 @@ sources:
     citation: "Clin Pharmacol Ther 2019;105(5):1095-1105"
     doi: "10.1002/cpt.1304"
     url: "https://doi.org/10.1002/cpt.1304"
-    checked_at: 2026-09-25
-    checked: "서지만(기억) — PubMed·doi.org 가 막혀 원문·PMID 를 확인하지 못했다. NUDT15 결핍도 활성 대사물 축적 위험이라는 서술의 근거로만 든다"
-    verified: citation
+    pmid: "30447069"
+    checked_at: 2026-12-11
+    checked: "본문 대조(PC, PMC6576267 — 2026-12-11 미대조 표시 보강). NUDT15 는 세포독성 TGTP → 비독성 TGMP, 결핍이면 DNA-TG 증가·독성; 기능 소실 대립유전자는 표준 용량에서 독성 위험이 크다; NUDT15 저대사형은 동아시아계 약 50명에 1명으로 유럽인의 TPMT 저대사형보다 흔해 아시아인 유전형 검사가 특히 의미 있다"
+    verified: text
 diagram:
   title: "티오퓨린 복용자의 새 골수 억제 — 원인 약 찾기"
   nodes:
@@ -173,7 +183,7 @@ figures_none: 약물 대사 경로(기전)가 핵심 — 도식이 맞다
 아자티오프린은 흡수 뒤 빠르게 6-메르캅토퓨린(6-MP)으로 바뀐다 [[harrison-21: 326장 p.2483]]. 6-MP 는 세 갈래로 나뉜다(표).
 - **활성 쪽(HGPRT)**: 6-티오구아닌 뉴클레오타이드(6-TGN)가 되어 DNA 에 끼어들고 퓨린 합성을 막는다 — 분열이 빠른 림프구와 골수 전구세포가 멈추는 것이 면역억제이자 골수 억제다.
 - **불활성 출구 두 개**: TPMT 의 메틸화와 크산틴 산화효소(xanthine oxidase)의 산화. 출구가 좁아지면 같은 용량에서도 더 많은 6-MP 가 활성 쪽으로 흘러간다.
-- TPMT 결핍·이형접합에서 활성 6-티오구아닌이 쌓여 독성이 커지는 것 [[harrison-21: 326장 p.2484]]과 같은 원리로, **알로푸리놀이 크산틴 산화효소 출구를 막아도** 6-TGN 이 쌓인다 [[?allopurinol-label]]. 알로푸리놀이 요산을 낮추는 바로 그 작용(크산틴 산화효소 억제 [[harrison-21: 372장 p.2865]])이 상호작용의 원인이다.
+- TPMT 결핍·이형접합에서 활성 6-티오구아닌이 쌓여 독성이 커지는 것 [[harrison-21: 326장 p.2484]]과 같은 원리로, **알로푸리놀이 크산틴 산화효소 출구를 막아도** 6-MP 가 6-티오요산으로 불활성화되지 못해 [[allopurinol-label: 임상약리]] 활성 대사물(6-TGN) 쪽으로 더 흐른다. 알로푸리놀이 요산을 낮추는 바로 그 작용(크산틴 산화효소 억제 [[harrison-21: 372장 p.2865]])이 상호작용의 원인이다.
 - 결과는 용량을 몇 배로 올린 것과 같은 골수 억제 — 호중구감소로 발열·인후염·구내염, 혈소판감소로 출혈이 온다. 골수 억제는 용량 의존적이고 늦게 오기도 한다 [[harrison-21: 326장 p.2484]].
 
 ## 가르는 소견 — 어느 통풍약인가
@@ -183,15 +193,15 @@ figures_none: 약물 대사 경로(기전)가 핵심 — 도식이 맞다
 - 정상 TPMT 는 이 상호작용을 배제하지 않는다 — 다른 출구의 이야기다.
 
 ## 선택 — 함께 써야 할 때
-- 알로푸리놀이 꼭 필요하면 아자티오프린·6-MP 를 평소의 1/3~1/4 로 줄이고 혈구를 자주 본다 [[?allopurinol-label]].
+- 알로푸리놀이 꼭 필요하면 아자티오프린·6-MP 를 평소의 1/3~1/4 로 줄이고(알로푸리놀 300–600 mg/일 병용 기준) 이후 용량은 치료 반응과 독성으로 조정한다 [[allopurinol-label: 경고 · 약물 상호작용]].
 - 요산만 낮추면 되는데 감량·감시가 어렵다면 6-MP 대사와 무관한 요산 배설제(프로베네시드 — 신기능이 좋을 때)를 생각할 수 있다 [[harrison-21: 372장 p.2865]].
 - 이미 범혈구감소·호중구감소성 발열이 왔다면 두 약을 멈추고 발열성 호중구감소증으로 처치한다.
 
 ## 권고와 예외
 - 티오퓨린 복용 중에는 용량과 무관하게 혈구·간기능을 정기적으로 본다 [[harrison-21: 326장 p.2484]]. 통풍약을 새로 시작할 때 기저 혈구를 재는 것도 같은 이유다 [[harrison-21: 372장 p.2864]].
 - 감량 비율(1/3~1/4)과 페북소스타트 병용 금기 표시는 허가사항 원문을 대조하지 못했다(검토 항목).
-- NUDT15 결핍도 활성 대사물이 쌓이는 쪽이다 [[?cpic-2019]] — 동아시아인에서 중요하다는 점은 원문 미대조.
+- NUDT15 결핍도 활성 대사물이 쌓이는 쪽이다 — NUDT15 는 세포독성 TGTP 를 비독성 TGMP 로 바꾸는 효소라 결핍이면 DNA 에 끼어드는 티오구아닌이 늘어난다 [[cpic-2019: 서론 · 유전자]]. 동아시아인에서 NUDT15 저대사형이 약 50명에 1명으로, 유럽인의 TPMT 저대사형보다 흔하다 [[cpic-2019: 권고]].
 
 ## 시험 쟁점 — 충돌·맥락·새 근거
 - **Z1 맥락 · 「통풍 예방약」이 가리키는 약** — 시험 기준: 요산이 떨어진 매일 약 = 요산 강하제, 그중 알로푸리놀이 1차 [[harrison-21: 372장 p.2865]] / 다른 기준: 요산 강하제를 시작할 때 발작 예방으로 콜히친 0.6 mg 1–2회/일이나 나프록센 250 mg bid 를 매일 쓴다 [[harrison-21: 372장 p.2865]] / 왜 다른가: 「발작 예방」에는 요산 강하와 항염증 예방 두 뜻이 있다 / 시험에서는: KMLE · USMLE 모두 요산 추이·신기능·병용약으로 가른다. 나프록센을 「예방에 쓰지 않는 약」으로 외우지 않는다.
-- **Z2 새 근거 · 상호작용의 근거 위치** — 시험 기준: 알로푸리놀 + 티오퓨린 = 감량 필요 [[?allopurinol-label]] / 다른 기준: 해리슨 21판은 통풍 장(372장 p.2862–2867)과 염증성 장질환 장(326장 p.2483–2484) 모두에서 이 상호작용을 다루지 않고 TPMT 만 적는다 / 왜 다른가: 약물 상호작용은 약리 교과서·허가사항의 영역이다 / 시험에서는: KMLE · USMLE 모두 표준 약리 사실로 출제된다.
+- **Z2 새 근거 · 상호작용의 근거 위치** — 시험 기준: 알로푸리놀 + 티오퓨린 = 감량 필요 [[allopurinol-label: 약물 상호작용]] / 다른 기준: 해리슨 21판은 통풍 장(372장 p.2862–2867)과 염증성 장질환 장(326장 p.2483–2484) 모두에서 이 상호작용을 다루지 않고 TPMT 만 적는다 / 왜 다른가: 약물 상호작용은 약리 교과서·허가사항의 영역이다 / 시험에서는: KMLE · USMLE 모두 표준 약리 사실로 출제된다.

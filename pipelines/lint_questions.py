@@ -133,6 +133,29 @@ def lint_doc(d: Doc) -> list[Finding]:
             "WARN", "no-lab-ref",
             "labs에 참고치(ref)가 없다. 참고치를 줘야 학습자가 정상·이상을 스스로 가린다."))
 
+    # 3-b) 검사표 · 활력징후 항목이 깨졌다 (ERROR) — YAML 흐름 표기 `{name: …, value: 1,840 ng/L}` 의 쉼표가 값을 쪼개
+    #      값 「1」 + 엉뚱한 키 「840 ng/L」가 된다. 2026-12-11 블라인드 검증: 7문항이 만든 날부터 그렇게 깨져
+    #      「트로포닌 1」처럼 정상값으로 보였다. 천 단위 쉼표가 든 값 · 참고치는 따옴표로 감싼다.
+    for fld in ("labs", "vitals"):
+        for l in (m.get(fld) or []):
+            if not isinstance(l, dict):
+                continue
+            extra = [str(k) for k in l if k not in ("name", "value", "ref")]
+            if extra or l.get("name") in (None, "") or l.get("value") in (None, ""):
+                findings.append(Finding(
+                    "ERROR", "lab-broken-item",
+                    f"{fld} 항목 '{l.get('name')}' 이 깨졌다(값 {l.get('value')!r}"
+                    + (f" · 엉뚱한 키 {extra[:2]}" if extra else "") + ") — 천 단위 쉼표가 든 값 · 참고치는 "
+                    "따옴표로 감싼다(`value: \"1,840 ng/L\"`). 흐름 표기 `{…}` 안의 쉼표는 항목을 쪼갠다."))
+                break
+
+    # 3-c) 묻는 말 없는 발문 (ERROR) — 증례만 있고 「…은?」이 빠진 문항이 2026-08-21 에 넷 나갔다(같은 검증에서 발견).
+    tail = stem.strip()[-60:]
+    if len(stem.strip()) >= 40 and "?" not in tail and "？" not in tail:
+        findings.append(Finding(
+            "ERROR", "stem-no-question",
+            "발문이 묻는 말로 끝나지 않는다 — 마지막 문장에 무엇을 묻는지(「가장 적절한 처치는?」)를 적는다."))
+
     # 4) 검사 소견을 stem 산문이 그대로 복창 (WARN) — 구조화 자료와 중복.
     for l in labs:
         if not isinstance(l, dict):
