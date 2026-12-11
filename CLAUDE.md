@@ -638,6 +638,7 @@ AI 랩 12주 실습 앞에 두는 입문 트랙이다. 의학통계 · 예방의
 - Colab 노트북 `notebooks/structbio_colabfold.ipynb`(서열 → 구조 → 들이기) · `structbio_rfdiffusion_intro.ipynb`(설계 입문).
   **공개 단백질만** MMseqs2 공개 서버에 올린다(MSA 를 남의 서버에서 받는다).
 - 주간 `.github/workflows/structbio-sync.yml`(수 21:00 UTC / 목 06:00 KST) — 받기 → `--check` → 번들 → 성좌 → main 커밋. `pages.yml` 이 이어 받아 배포한다.
+- 3D 칸은 리본 그림이다(2026-12-12): 나선 = 감긴 띠 · 가닥 = 화살표 · 고리 = 가는 관. 띠의 방향은 Cα 만으로 잡는다(`structbio-3d.js` `<sb3d-core>` 의 `ribbon` — 캐시에 카보닐 산소가 없다). 명암 · 안개 색도 `--sb-shade` · `--sb-light` · `--surface` 를 `color-mix` 로 섞어 읽는다(색 값을 적지 않는다). pLDDT 50 미만은 가늘고 옅게, 「풀린 구간 숨기기」 단추(`setLow`)로 뺄 수 있다. z-버퍼가 없어 띠끼리 꿰뚫는 자리는 앞뒤가 어긋날 수 있다 — 고치려면 WebGL 로 가야 한다.
 - 시험 `python pipelines/test_structbio.py`(고정 픽스처 — 실제 `content/` 를 훑지 않는다). 화면 코드를 고쳤으면 `sw.js` `VERSION` 과 모든 HTML 의 `?v=` 를 같이 올린다.
 
 ## ECG 실험은 여기가 아니다 — `ecg-lab` repo (2026-08-17 분리)

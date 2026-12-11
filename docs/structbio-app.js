@@ -72,7 +72,7 @@
     try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { /* 저장 공간이 없으면 이 기기에서만 못 적는다 */ }
     if (SYNC) SYNC.touch("structbio", detail || {});
   }
-  var ST = { tab: "learn", id: "", mode: "plddt", view: "", q: "", tool: "", seq: "", pae: null, marks: [] };
+  var ST = { tab: "learn", id: "", mode: "plddt", view: "", q: "", tool: "", seq: "", pae: null, marks: [], low: false };
 
   /* ───────── 작은 마크다운(글은 이미 저장소에서 검증된 꼴) ───────── */
   function inline(s) {
@@ -297,7 +297,8 @@
     if (view || !V3D) return view;
     var cv = document.getElementById("sbCanvas");
     if (!cv) return null;
-    view = V3D.create(cv, { onSelect: showRes, onHover: function (r) { if (!r) return; hud(r); } });
+    view = V3D.create(cv, { onSelect: showRes, onHover: function (r) { if (!r) return; hud(r); },
+                             onLow: function (l) { ST.low = l.hide; paintSide(""); } });
     return view;
   }
   function fetchAsset(key) {
@@ -319,6 +320,7 @@
       if (!v) return;
       v.setData(b);
       v.setMode(ST.mode);
+      if (ST.low) v.setLow(true);
       ST.pae = b.paeGrid || null;
       paintSide("");
       drawPae();
@@ -370,7 +372,14 @@
       (a.source === "afdb" ? '<p class="sb-note">예측 모델이다 — 리간드 · 이온 · 복합체가 없다.</p>' : "") +
       (msg ? '<p class="sb-note">' + esc(msg) + "</p>" : "");
     var leg = document.getElementById("sbLegend");
-    if (leg) leg.innerHTML = legendHtml();
+    if (leg) leg.innerHTML = legendHtml() + lowBtn();
+  }
+  // pLDDT 50 미만 구간을 숨기는 단추 — 그런 잔기가 있는 구조(예측 모델)에서만 나온다. 숨기면 남은 중심부가 화면을 채운다.
+  function lowBtn() {
+    var l = view && view.low ? view.low() : null;
+    if (!l || !l.n) return "";
+    return '<button type="button" class="sb-b sb-low' + (l.hide ? " on" : "") + '" id="sbLow" aria-pressed="' + (l.hide ? "true" : "false") +
+      '" title="pLDDT 50 미만은 모양으로 읽지 않는 구간이다">' + (l.hide ? "풀린 구간 " + l.n + " 잔기 숨김" : "풀린 구간 숨기기") + "</button>";
   }
   function legendHtml() {
     if (ST.mode === "ss") return '<b><i class="sb-sw h"></i>α-나선</b><b><i class="sb-sw e"></i>β-가닥</b><b><i class="sb-sw c"></i>고리</b><b><i class="sb-sw lig"></i>리간드</b>';
@@ -706,9 +715,10 @@
   function go(id) { if ((location.hash || "").replace(/^#/, "") === id) route(); else location.hash = id; }
 
   root.addEventListener("click", function (e) {
-    var t = e.target.closest ? e.target.closest("[data-tab],[data-view],[data-read],[data-mark],[data-prompt],[data-goal],[data-seqof],#sbSeqGo,#sbNoteSave,#sbCmdCopy,#sbReset") : null;
+    var t = e.target.closest ? e.target.closest("[data-tab],[data-view],[data-read],[data-mark],[data-prompt],[data-goal],[data-seqof],#sbSeqGo,#sbNoteSave,#sbCmdCopy,#sbReset,#sbLow") : null;
     if (!t) return;
-    if (t.id === "sbReset") { if (view) view.reset(); return; }   // 자판이 없는 기기에는 0 키 대신 이 단추뿐이다
+    if (t.id === "sbReset") { if (view) view.reset(); return; }
+    if (t.id === "sbLow") { if (view && view.setLow) { ST.low = view.setLow(!view.low().hide); paintSide(""); } return; }   // 자판이 없는 기기에는 0 키 대신 이 단추뿐이다
     if (t.dataset.tab) { ST.tab = t.dataset.tab; ST.id = ""; if (location.hash) location.hash = t.dataset.tab; else render(); return; }
     if (t.dataset.view) { openView(t.dataset.view); return; }
     if (t.dataset.read) {

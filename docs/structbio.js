@@ -1,7 +1,7 @@
 // 자동 생성 — 손으로 고치지 않는다.
 // 원본: content/structbio/**  +  docs/assets/structbio/*.json  →  `python pipelines/export_structbio_web.py`로 재생성
 window.MEDKOS_STRUCTBIO = {
- "generated": "2026-12-11",
+ "generated": "2026-12-12",
  "stats": {
   "modules": 6,
   "full": 3,

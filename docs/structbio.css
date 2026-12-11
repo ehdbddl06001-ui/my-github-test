@@ -119,3 +119,4 @@
 
 /* 자판이 없는 기기를 위한 되돌리기 — 손가락으로 누를 만한 크기 */
 .sb-reset{min-width:36px; min-height:34px; padding:4px 9px; font-size:15px; line-height:1.1}
+.sb-low{margin-left:auto; padding:3px 9px; font-size:11.5px; min-height:28px}

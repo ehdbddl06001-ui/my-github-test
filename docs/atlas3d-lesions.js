@@ -1,7 +1,7 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/atlas/lesions.yaml + content/concepts · content/imaging  →  `python pipelines/export_atlas_lesions.py`로 재생성
 window.ATLAS3D_LESIONS = {
- "generated": "2026-12-11",
+ "generated": "2026-12-12",
  "categories": {
   "fracture": "골절",
   "dislocation": "탈구 · 아탈구",
