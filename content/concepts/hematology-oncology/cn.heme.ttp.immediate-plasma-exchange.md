@@ -105,8 +105,11 @@ sources:
     year: 2020
     citation: "Zheng XL, Vesely SK, Cataland SR, et al. J Thromb Haemost 2020;18(10):2496-2502 (문항 해설에 적힌 서지)"
     url: "https://www.jthjournal.org/"
-    checked_at: 2026-11-30
-    checked: "서지만 — 혈소판 수혈 회피 서술의 근거로 둔다. 이 컨테이너는 PubMed · doi 를 막아 원문을 대조하지 못했다(PMID · DOI 미확인, url 은 학술지 첫 화면)"
+    doi: "10.1111/jth.15010"
+    pmid: "32914526"
+    pmcid: "PMC8091490"
+    checked_at: 2026-12-11
+    checked: "2026-12-11 PMC 전문 확인 — 이 치료 지침의 권고(혈장교환 · 스테로이드 · 리툭시맙 · 카플라시주맙 등)에는 혈소판 수혈에 관한 권고가 없다. 해리슨 22판 120장 p.925 TTP 치료 절에도 없다. 혈소판 수혈 회피 서술은 다른 출처가 필요해 [[?isth-ttp-2020]] 표시를 남긴다"
     verified: citation
 variants:
   - id: v1

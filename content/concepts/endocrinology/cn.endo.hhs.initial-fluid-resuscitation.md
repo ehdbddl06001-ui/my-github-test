@@ -4,7 +4,7 @@ type: concept
 topic: Endocrinology
 see_also: [Emergency Medicine, Nephrology]
 date: 2026-09-23
-updated: 2026-12-04
+updated: 2026-12-11
 version: 3
 outline: h404            # 기본틀 슬롯(content/outline/subjects.yaml)
 confidence: medium
@@ -82,9 +82,10 @@ sources:
     citation: "Kitabchi AE, et al. Diabetes Care 2009;32(7):1335-1343"
     doi: "10.2337/dc09-9032"
     url: "https://doi.org/10.2337/dc09-9032"
-    checked_at: 2026-09-23
-    checked: "서지만 — 이 컨테이너에서 doi·PubMed 차단으로 원문 미대조. 문항 출처로 적힌 지침(2024 개정판 존재 여부도 대조하지 않았다)"
-    verified: citation
+    checked_at: 2026-12-11
+    pmid: "19564476"
+    checked: "본문 대조(PC, PMC2699725 — 2026-12-11 미대조 표시 보강). 중탄산염 절: pH <6.9 에 대한 전향 무작위 연구는 없으나 심한 산증의 혈관 부작용 때문에 성인 pH <6.9 이면 중탄산나트륨 100 mmol(400 mL 증류수 + KCl 20 mEq)을 200 mL/h 로 2시간, 정맥 pH >7.0 까지; 그 뒤에도 <7.0 이면 2시간마다 반복. 표: HHS 는 대개 pH >7.30·중탄산 >18. 2024 개정 합의문은 대조하지 않았다"
+    verified: text
 diagram:
   title: "고혈당 위기 — 첫 30분의 순서"
   nodes:
@@ -186,7 +187,7 @@ DKA 와의 차이는 표. pH 가 정상 하한을 조금 밑돈다는 것만으�
 - 중탄산염은 HHS 에서 적응이 없다. DKA 에서도 일상적으로 쓰지 않는다 [[harrison-21: 404장 p.3116]].
 
 ## 시험 쟁점 — 충돌·맥락·새 근거
-- **Z1 맥락 · DKA 에서 중탄산염을 고려하는 pH 문턱** — 시험 기준: 동맥혈 pH <7.0 에서 처음 2시간, pH >7.0 이 될 때까지 [[harrison-21: 404장 p.3116]] / 다른 기준: 문항 kmle-2026-0074 의 보기 설명(distractors.B.when_right)은 「pH 6.9 미만」을 적었고 출처로 ADA 고혈당 위기 지침을 든다 [[?ada-hyperglycemic-crises]] / 왜 다른가: 지침 판마다 문턱이 다르게 알려져 있으나 이 정리본에서는 ADA 원문을 열어 보지 못해 확인하지 않았다 / 시험에서는: KMLE · USMLE 모두 「HHS·경한 산증에는 중탄산염을 주지 않는다」가 답이다. 문턱 수치 자체를 묻는 문항이면 출제 출처를 확인한다.
+- **Z1 맥락 · DKA 에서 중탄산염을 고려하는 pH 문턱** — 시험 기준: 동맥혈 pH <7.0 에서 처음 2시간, pH >7.0 이 될 때까지 [[harrison-21: 404장 p.3116]] / 다른 기준: 문항 kmle-2026-0074 의 보기 설명(distractors.B.when_right)은 「pH 6.9 미만」을 적었고 출처로 ADA 고혈당 위기 지침을 든다 — ADA 2009 합의문은 실제로 성인 pH <6.9 에서 중탄산나트륨 100 mmol 을 2시간에 걸쳐 주고 정맥 pH >7.0 이 될 때까지 반복하라고 권한다 [[ada-hyperglycemic-crises: 치료 — 중탄산염]] / 왜 다른가: 문턱은 ADA 2009 가 6.9, 해리슨 21판이 7.0 으로 출처마다 다르다(2024 개정 합의문은 대조하지 않았다) / 시험에서는: KMLE · USMLE 모두 「HHS·경한 산증에는 중탄산염을 주지 않는다」가 답이다. 문턱 수치 자체를 묻는 문항이면 출제 출처를 확인한다.
 
 ## (심화) 왜 HHS 의 탈수가 DKA 보다 깊은가
 DKA 는 케톤산증의 구역·구토·복통·호흡곤란이 하루 안에 병원으로 오게 만든다. HHS 는 그런 경고 증상이 없어 수일~수주 동안 삼투성 이뇨가 이어지고, 대개 스스로 물을 마시기 어려운 사람에게 생긴다. 그래서 같은 「고혈당 위기」라도 HHS 의 치료 중심은 수액이고, 인슐린은 그다음이다.

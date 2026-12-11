@@ -4,7 +4,7 @@ type: concept
 topic: Rheumatology
 see_also: [Pathology, Nephrology]
 date: 2026-09-25
-updated: 2026-09-27
+updated: 2026-12-11
 version: 2
 outline: h360            # 해리슨 21판 360장 Systemic Sclerosis — Renal Crisis 절(류마티스내과 책)
 discipline: pathology      # 학문 꼬리표 — 학문별 책 목차의 「다른 책에 실린 단원」에 적힌다(2026-11-21)
@@ -29,7 +29,7 @@ pitfalls:
     covers: ["usmle-2026-0170:C"]
   - contrast: "초자양 vs 과형성 세동맥경화"
     point: "둘 다 고혈압의 신장 소혈관 병변이지만 속도가 다르다. 초자양은 혈장 단백이 벽에 스며 균질한 분홍색으로 두꺼워지는 만성 병변(경도 고혈압·당뇨·노화), 과형성은 수 일~수 주의 악성 고혈압에서 평활근·점액양 기질이 겹겹이 쌓이는 급성 병변이다."
-    cites: ["?robbins-10"]
+    cites: ["robbins-basic-10"]
     covers: ["usmle-2026-0170:A"]
   - contrast: "상피하 침착·IgA 침착 — 면역복합체 신염?"
     point: "면역 침착 병변은 사구체 질환이다. 경피증 신장 위기는 면역복합체가 아니라 혈관 폐쇄로 생기며, 정상 C3·적은 단백뇨는 막성 신병증·감염 후 사구체신염·IgA 신병증과 맞지 않는다."
@@ -45,7 +45,7 @@ tables:
     columns: ["병변", "조직 소견", "임상 맥락", "요침사·혈액"]
     rows:
       - ["과형성 세동맥경화(양파 껍질)", "소동맥 내막의 동심성·층판상 증식, 점액양 변화 ± 수입 세동맥 섬유소양 괴사 [[harrison-21: 360장 p.2777]]", "경피증 신장 위기·악성 고혈압 — 수 일~수 주", "경한 단백뇨·과립 원주·현미경적 혈뇨, 분열적혈구·혈소판감소 [[harrison-21: 360장 p.2782]]"]
-      - ["초자양 세동맥경화", "세동맥 벽의 균질한 분홍색 초자양 비후 [[?robbins-10]]", "수년간의 경도 고혈압·당뇨·노화", "서서히 떨어지는 신기능, 용혈 없음"]
+      - ["초자양 세동맥경화", "세동맥 벽의 균질한 분홍색 초자양 비후 [[robbins-basic-10: 10장 p.367]]", "수년간의 경도 고혈압·당뇨·노화", "서서히 떨어지는 신기능, 용혈 없음"]
       - ["반달체 사구체신염", "보우만 주머니의 세포성 반달체", "항GBM·ANCA·면역복합체 — SSc 에서는 MPO-ANCA 와 연관 [[harrison-21: 360장 p.2782]]", "적혈구 원주·활동성 요침사"]
       - ["막성 신병증 · IgA 신병증", "상피하 침착 · 사구체간질 IgA 침착", "신증후군 · 점막 감염 직후 혈뇨", "단백뇨 많음 · 육안적 혈뇨"]
 criteria:
@@ -60,6 +60,15 @@ criteria:
     basis: current
     exams: [usmle, kmle]
 sources:
+  - id: robbins-basic-10
+    org: "Elsevier"
+    title: "Robbins Basic Pathology, 10th ed. — Ch 10 Blood Vessels (hypertensive vascular disease) · Ch 14 Kidney (malignant hypertension)"
+    kind: textbook
+    year: 2018
+    citation: "Kumar V, Abbas AK, Aster JC (eds). Robbins Basic Pathology, 10e. Elsevier; 2018. p.367–368, 570–571"
+    checked_at: 2026-12-11
+    checked: "본문 대조(PC, 드라이브 PDF — 2026-12-11 미대조 표시 보강). p.367: 초자양 세동맥경화는 양성 고혈압과 연관, 세동맥 벽의 균질한 분홍색 초자양 비후·구조 소실·내강 협착; p.368(그림 10.5): 과형성 세동맥경화는 중증 고혈압에 전형적, 평활근세포·중복된 기저막의 동심성 「양파 껍질」 비후; p.570–571: 악성 고혈압에서 급성 손상 뒤 내막 세포 증식으로 양파 껍질 병변(과형성 세동맥경화)·섬유소양 괴사, 미세혈관병 용혈성 빈혈. 원래 인용한 Robbins & Cotran(Pathologic Basis) 대신 기본판(Basic)으로 대조했다"
+    verified: text
   - id: harrison-21
     org: "McGraw Hill"
     title: "Harrison's Principles of Internal Medicine, 21st ed. — Chapter 360: Systemic Sclerosis (Scleroderma) and Related Disorders"
@@ -170,7 +179,7 @@ figures:
 - 좁고 손상된 소혈관을 지나며 적혈구가 찢기고(분열적혈구) 혈소판이 소모된다 — 혈전성 미세혈관병증(thrombotic microangiopathy)과 비슷한 그림이다 [[harrison-21: 360장 p.2777]].
 
 ## 가르는 소견 — 혈관 병인가 사구체 병인가
-- **속도**가 초자양과 과형성을 가른다: 수 일~수 주 만의 악성 범위 고혈압·망막병증·용혈이면 과형성, 수년간 서서히면 초자양 [[?robbins-10]].
+- **속도**가 초자양과 과형성을 가른다: 수 일~수 주 만의 악성 범위 고혈압·망막병증·용혈이면 과형성, 수년간 서서히면 초자양 [[robbins-basic-10: 10장 p.367–368 · 14장 p.570–571]].
 - **요침사**가 혈관 병과 사구체 병을 가른다: 신장 위기의 요검사는 경한 단백뇨·과립 원주·현미경적 혈뇨 정도다 [[harrison-21: 360장 p.2782]]. 적혈구 원주·활동성 요침사면 사구체신염을 먼저 생각한다.
 - 혈압이 정상이라고 배제하지 않는다 — 약 10% 는 정상혈압성 신장 위기이고 예후가 더 나쁘다 [[harrison-21: 360장 p.2782]].
 - 신생검에서 광범위한 혈관 혈전·사구체 허혈성 허탈, 초기 핍뇨·크레아티닌 > 3 mg/dL 은 나쁜 예후 인자다 [[harrison-21: 360장 p.2782]].

@@ -4,8 +4,8 @@ type: concept
 topic: Rheumatology
 see_also: [Hematology, Obstetrics]
 date: 2026-09-23
-updated: 2026-10-14
-version: 2
+updated: 2026-12-11
+version: 3
 outline: h357            # 기본틀 슬롯(content/outline/subjects.yaml)
 confidence: medium
 review_status: unreviewed
@@ -80,9 +80,9 @@ sources:
     citation: "Barbhaiya M, Zuily S, Naden R, et al. Arthritis Rheumatol 2023;75(10):1687–1702"
     doi: "10.1002/art.42624"
     pmid: "37635643"   # 2026-09-25 PubMed esearch 로 DOI 확인·제목 일치
-    checked_at: 2026-09-23
-    checked: "서지만 — 루틴 컨테이너에서 doi·PubMed 접근이 막혀 본문을 대조하지 못했다. 가중 점수 방식이라는 서술만 기억에 근거하며 사람 대조가 필요하다"
-    verified: citation
+    checked_at: 2026-12-11
+    checked: "초록 대조(PubMed 37635643, 2026-12-11) — 진입 기준: 항인지질항체 관련 임상 기준 3년 안에 항인지질항체 양성 1회 이상; 임상 6영역(정맥 혈전 · 동맥 혈전 · 미세혈관 · 산과 · 심장판막 · 혈액)과 검사 2영역(루푸스 항응고인자 · 고상 ELISA aCL/aβ2GPI)의 가중 점수(항목당 1–7점), 임상 · 검사 각각 3점 이상이면 분류; 검증에서 특이도 99 % 대 86 %(2006 Sapporo), 민감도 84 % 대 99 %"
+    verified: abstract
 variants:
   - id: v1
     of: kmle-2026-0080
@@ -167,4 +167,4 @@ figures_none: 임상·항체 기준으로 진단 — 영상 소견이 없다
 고전적 항체가 음성이어도 APS 가 강하게 의심되면 항포스파티딜세린/프로트롬빈 항체가 도움이 될 수 있다(혈청음성 APS).
 
 ## 시험 쟁점 — 충돌·맥락·새 근거
-- **Z1 새 근거 · 2023 ACR/EULAR 분류 기준** — 시험 기준: 임상 기준 1개 + 검사 기준 1개(12주 간격 2회)의 이분법 [[harrison-21: 357장 p.2750]] / 다른 기준: 2023 ACR/EULAR 분류 기준은 영역별 가중 점수 방식으로 바뀌었다고 알려져 있으나 원문을 대조하지 못했다 [[?barbhaiya-2023]] / 왜 다른가: 해리슨 21판(2022) 이후 발표된 분류(연구용) 기준이다 / 시험에서는: KMLE · USMLE 모두 「혈전 또는 임신 이환 + 12주 간격 두 번 양성인 항인지질항체」로 답한다.
+- **Z1 새 근거 · 2023 ACR/EULAR 분류 기준** — 시험 기준: 임상 기준 1개 + 검사 기준 1개(12주 간격 2회)의 이분법 [[harrison-21: 357장 p.2750]] / 다른 기준: 2023 ACR/EULAR 분류 기준은 진입 기준(임상 기준 3년 안 항인지질항체 양성 1회 이상) 뒤 임상 6영역·검사 2영역의 가중 점수를 더해 임상·검사 각각 3점 이상이면 분류한다 [[barbhaiya-2023: 초록]] / 왜 다른가: 해리슨 21판(2022) 이후 발표된 분류(연구용) 기준이다 / 시험에서는: KMLE · USMLE 모두 「혈전 또는 임신 이환 + 12주 간격 두 번 양성인 항인지질항체」로 답한다.

@@ -4,8 +4,8 @@ type: concept
 topic: Hematology
 see_also: [Oncology]
 date: 2026-11-24
-updated: 2026-11-26
-version: 2
+updated: 2026-12-11
+version: 3
 outline: h104            # 해리슨 21판 104장 Acute Myeloid Leukemia → 22판 109장
 roots: [cn.path.apl-pml-rara.differentiation-block-dic]
 confidence: medium
@@ -25,7 +25,7 @@ summary:
 pitfalls:
   - contrast: "「백혈병 = 이식」 vs 응급은 응고병증"
     point: "동종 조혈모세포이식은 관해 뒤 재발 위험이 높은 다른 급성 골수성 백혈병의 공고 치료다. 급성 전골수구 백혈병은 ATRA·비소 삼산화물로 약 85 % 가 장기 생존하는 가장 잘 낫는 아형이라 첫 관해 이식의 자리가 없고, 지금 사람을 죽이는 것은 DIC 출혈이다."
-    exception: "재발해 두 번째 관해를 얻은 환자에서는 이식을 검토한다 [[?eln-apl-2019]]."
+    exception: "재발해 두 번째 관해를 얻은 환자에서는 이식을 검토한다 [[eln-apl-2019: 재발 치료 — 2차 관해는 이식(자가 우선) 등 강화]]."
     cites: ["harrison-22", "?eln-apl-2019"]
     covers: ["kmle-2026-1968:E"]
   - contrast: "시타라빈·다우노루비신 유도 vs 분화 유도"
@@ -45,7 +45,7 @@ tables:
     span: full
     columns: ["구분", "기준", "유도", "근거"]
     rows:
-      - ["의심 단계", "형태 + DIC, 유전자 결과 대기", "ATRA 즉시 + 혈소판·동결침전제제", "[[harrison-22: 109장 p.834]] [[?eln-apl-2019]]"]
+      - ["의심 단계", "형태 + DIC, 유전자 결과 대기", "ATRA 즉시 + 혈소판·동결침전제제", "[[harrison-22: 109장 p.834]] [[eln-apl-2019: 의심 환자 접근 — 권고 1]]"]
       - ["저위험", "백혈구 ≤ 10,000/μL", "ATRA + 비소 삼산화물(항암제 없이)", "[[harrison-22: 109장 p.834]]"]
       - ["고위험", "백혈구 > 10,000/μL", "ATRA + 세포독성 항암제로 즉시 세포 감소", "[[harrison-22: 109장 p.834]]"]
     note: "치료 뒤에는 PML-RARA PCR 로 잔존 질환을 본다 — 신호가 남거나 다시 나오면 재발을 예고한다 [[harrison-22: 109장 p.834]]."
@@ -69,8 +69,8 @@ diagram:
     - {from: wbc, to: low, label: "아니다"}
     - {from: wbc, to: high, label: "그렇다"}
 diagram_notes:
-  - "PML-RARA 결과(수일)를 기다리지 않는다 — 형태와 DIC 로 의심되면 ATRA 부터 [[?eln-apl-2019]]."
-  - "보충 목표(지침): 혈소판 > 30,000–50,000/μL, 섬유소원 > 100–150 mg/dL [[?eln-apl-2019]]."
+  - "PML-RARA 결과(수일)를 기다리지 않는다 — 형태와 DIC 로 의심되면 ATRA 부터 [[eln-apl-2019: Initiation of ATRA]]."
+  - "보충 목표(지침): 혈소판 > 30,000–50,000/μL, 섬유소원 > 100–150 mg/dL [[eln-apl-2019: 응고병증 관리 권고]]."
   - "ATRA 시작 뒤 3주 안의 발열·호흡곤란·폐침윤·체액 저류는 분화 증후군 — 스테로이드, 중증이면 ATRA 를 잠시 멈춘다."
 checks:
   - q: "급성 전골수구 백혈병에서 확진 전에 ATRA 를 시작하는 이유는?"
@@ -115,9 +115,12 @@ sources:
     year: 2019
     citation: "Sanz MA, Fenaux P, Tallman MS, et al. Blood 2019;133(15):1630–1643"
     doi: "10.1182/blood-2019-01-894980"
-    checked_at: 2026-11-24
-    checked: "서지만 — 루틴 컨테이너가 PubMed·저널 사이트를 막아 원문 미대조. 의심 즉시 ATRA 시작, 혈소판·섬유소원 보충 목표, 항섬유소용해제·헤파린 비권고, 첫 관해 이식 비적응은 기억에 근거하며 사람 대조가 필요하다. 서지·권호·DOI 도 기억이다(학습서 워크플로가 DOI 로 PMID 를 찾는다)"
-    verified: citation
+    pmid: "30803991"
+    pmcid: "PMC6509567"
+    url: "https://doi.org/10.1182/blood-2019-01-894980"
+    checked_at: 2026-12-11
+    checked: "본문 대조(2026-12-11, PMC 전문) — 의심되면 의학적 응급으로 즉시 입원, 의심 시점에 ATRA 즉시 시작(Ib–A; 유전·분자 결과가 뒷받침하지 않으면 중단), 의심 즉시 섬유소원/동결침전제제 · 혈소판 · 신선동결혈장 수혈로 섬유소원 >100–150 mg/dL · 혈소판 >30–50×10⁹/L · INR 유지; 공고는 ATRA+ATO 또는 화학요법, 공고 뒤 분자 지속·분자 재발은 이식을 포함한 추가 치료, 2차 관해는 이식(자가 우선) 또는 화학요법으로 강화"
+    verified: text
 figures:
 - id: f1
   file: docs/assets/figures/pmc-pmc13722898_figure1.jpg
@@ -141,7 +144,7 @@ figures:
 
 ## 판단 — 왜 확진 전에 ATRA 인가
 - 급성 전골수구 백혈병(APL)의 출혈 합병증은 DIC 에서 오고, 위장관·폐·두개내 출혈로 죽을 수 있다 [[harrison-22: 109장 p.828]]. 그래서 응급은 백혈병 세포 수가 아니라 응고병증이다.
-- ATRA 는 PML-RARA 로 멈춘 분화를 풀어 DIC 를 줄인다 [[harrison-22: 109장 p.834]]. 유전자 결과는 며칠 걸리므로 형태와 DIC 로 의심되면 먼저 시작한다 [[?eln-apl-2019]].
+- ATRA 는 PML-RARA 로 멈춘 분화를 풀어 DIC 를 줄인다 [[harrison-22: 109장 p.834]]. 유전자 결과는 며칠 걸리므로 형태와 DIC 로 의심되면 먼저 시작한다 [[eln-apl-2019: Initiation of ATRA]].
 - 혈소판·동결침전제제 보충은 「대신」이 아니라 「함께」다 — 원인을 끄는 약과 빠진 재료를 채우는 처치가 짝을 이룬다.
 
 ## 기전 — 분화가 멈춘 전골수구가 응고를 켠다
@@ -161,7 +164,7 @@ t(15;17) 이 만드는 PML-RARA 는 레티노산 수용체(RARA)를 망가뜨려
 
 ## 권고와 예외
 - 치료 뒤 PML-RARA PCR 로 추적한다 — 신호가 사라지면 장기 무병 생존, 남거나 다시 나오면 재발을 예고한다 [[harrison-22: 109장 p.834]].
-- 첫 관해에서 동종 이식의 자리는 없다 — 다른 AML 의 위험도별 공고 치료와 다르다 [[?eln-apl-2019]].
+- 첫 관해의 공고 치료는 ATRA·ATO(또는 화학요법)이고, 이식은 공고 뒤 분자 지속·재발에서 검토한다 — 다른 AML 의 위험도별 공고 치료와 다르다 [[eln-apl-2019: 공고 · Management after consolidation]].
 
 ## 시험 쟁점 — 충돌·맥락·새 근거
 - 해당 없음(대조: 해리슨 22판 109장 p.826~834 — 해리슨과 어긋난 서술 없음. 확진 전 시작·수혈 목표·항섬유소용해제는 해리슨이 다루지 않아 ELN 지침 서지만, 원문 미대조)

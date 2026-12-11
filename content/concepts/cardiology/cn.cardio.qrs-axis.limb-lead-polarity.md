@@ -4,8 +4,8 @@ type: concept
 topic: Cardiology
 see_also: [Pulmonology, Pediatrics]
 date: 2026-09-23
-updated: 2026-11-27
-version: 5
+updated: 2026-12-11
+version: 6
 outline: h240            # 기본틀 슬롯(content/outline/subjects.yaml) — 해리슨 240장 Electrocardiography
 roots: [cn.physio.ventricular-activation.bundle-branch-block]
 confidence: medium
@@ -37,7 +37,7 @@ criteria:
     kind: 진단 기준
     population: "QRS 폭이 거의 정상인 우축편위"
     statement: "QRS 축이 +110~+120° 보다 오른쪽. 단독으로는 매우 드물어 우축편위의 다른 원인을 배제해야 한다 [[harrison-21: 240장 p.1828]]"
-    exceptions: "AHA/ACCF/HRS 2009 권고의 세부 형태 기준(I·aVL rS, III·aVF qR)은 원문 미대조 [[?aha-ivcd-2009]]"
+    exceptions: "AHA/ACCF/HRS 2009 권고는 성인 축 +90~+180° · I·aVL rS · III·aVF qR · QRS <120 ms 를 함께 요구한다 [[aha-ivcd-2009: Left Posterior Fascicular Block 기준 1–4]]"
     source: harrison-21
     basis: current
     exams: [usmle]
@@ -65,11 +65,13 @@ sources:
     title: "Recommendations for the Standardization and Interpretation of the Electrocardiogram, Part III: Intraventricular Conduction Disturbances"
     kind: guideline
     year: 2009
-    citation: "Surawicz B, Childers R, Deal BJ, Gettes LS. Circulation 2009;119:e235-e240 (문항 해설에 적힌 권고)"
-    url: "https://www.ahajournals.org/journal/circ"
-    checked_at: 2026-09-23
-    checked: "서지만 — 문항 해설이 근거로 든 권고. 이 컨테이너에서 원문을 열지 못해 섬유속차단 형태 기준 문구를 대조하지 못했다(url 은 학술지 첫 화면, 논문 DOI 미확인)"
-    verified: citation
+    citation: "Surawicz B, Childers R, Deal BJ, Gettes LS. Circulation 2009;119(10):e235-e240"
+    url: "https://doi.org/10.1161/CIRCULATIONAHA.108.191095"
+    doi: "10.1161/CIRCULATIONAHA.108.191095"
+    pmid: "19228822"
+    checked_at: 2026-12-11
+    checked: "본문 대조(2026-12-11, ahajournals 무료 전문 — 「Left Anterior Fascicular Block」: 전두면 축 −45°~−90° · aVL qR · aVL R 정점 시간 ≥45 ms · QRS <120 ms, 선천 심질환의 영아기 좌축편위에는 적용 안 함; 「Left Posterior Fascicular Block」: 성인 축 +90°~+180°(16세까지는 뚜렷한 우측 변화가 기록될 때만) · I·aVL rS · III·aVF qR · QRS <120 ms). 하벽 유도 rS 는 이 권고의 좌각전섬유속차단 기준 목록에 없다"
+    verified: text
 tables:
   - id: axis-quadrants
     title: "유도 I · aVF 극성으로 정하는 축의 사분면"
@@ -273,11 +275,11 @@ figures:
 ## 권고와 예외
 - 사분면은 유도 I 과 aVF 두 개로 정한다. II 는 좌축편위 경계(−30°)를 가를 때만 결정 유도다.
 - 우축편위는 「소견」이다. 원인(정상 변이·우심실 부하·섬유속차단)은 전극 확인 → 구조 → 정상 변이 → 섬유속차단 순으로 붙인다.
-- 섬유속차단의 형태 기준(AHA/ACCF/HRS 2009)은 원문 미대조다 [[?aha-ivcd-2009]].
+- 섬유속차단의 형태 기준(AHA/ACCF/HRS 2009): 좌각전 — 축 −45~−90° · aVL qR · aVL R 정점 시간 ≥45 ms · QRS <120 ms, 좌각후 — 성인 축 +90~+180° · I·aVL rS · III·aVF qR · QRS <120 ms [[aha-ivcd-2009: 섬유속차단 기준]].
 
 ## 시험 쟁점 — 충돌·맥락·새 근거
 - **Z1 맥락 · 정상축의 오른쪽 경계(+90° 대 +100°)** — 시험 기준: 문항 보기에 적힌 범위(이 문항은 정상 −30°~+90°, 우축편위 +90°~+180°) / 다른 기준: 해리슨은 정상을 −30° 미만~+100° 로, 우축편위를 「+90~+100° 초과」로 적는다 [[harrison-21: 240장 p.1826]] / 왜 다른가: 경계값은 합의된 한 숫자가 아니라 관례이며, 교과서마다 +90° 또는 +100° 를 쓴다 / 시험에서는: USMLE · KMLE 모두 사분면 문항은 대개 +90° 경계를 쓴다 — 축이 +90°~+100° 사이로 애매하면 보기의 정의를 따른다.
-- **Z2 맥락 · 좌각후섬유속차단의 축 기준** — 시험 기준: 우축편위 + 좁은 QRS + 다른 원인 배제 [[harrison-21: 240장 p.1828]] / 다른 기준: 해리슨은 축 문턱을 「+110~+120° 초과」로 적는다 [[harrison-21: 240장 p.1828]]. 문항 해설이 든 AHA/ACCF/HRS 2009 의 문턱은 원문을 보지 못했다 [[?aha-ivcd-2009]] / 왜 다른가: 섬유속차단은 배제 진단이라 문턱과 형태 기준이 자료마다 조금씩 다르다 / 시험에서는: USMLE 는 「우축편위 + 다른 원인 없음」, KMLE 는 좌각전섬유속차단(좌축편위) 쪽을 더 자주 묻는다.
+- **Z2 맥락 · 좌각후섬유속차단의 축 기준** — 시험 기준: 우축편위 + 좁은 QRS + 다른 원인 배제 [[harrison-21: 240장 p.1828]] / 다른 기준: 해리슨은 축 문턱을 「+110~+120° 초과」로 적는다 [[harrison-21: 240장 p.1828]]. AHA/ACCF/HRS 2009 는 성인 축 문턱을 +90~+180° 로 더 낮게 잡는 대신 I·aVL rS · III·aVF qR 형태를 함께 요구한다 [[aha-ivcd-2009: Left Posterior Fascicular Block 기준 1–3]] / 왜 다른가: 섬유속차단은 배제 진단이라 문턱과 형태 기준이 자료마다 조금씩 다르다 / 시험에서는: USMLE 는 「우축편위 + 다른 원인 없음」, KMLE 는 좌각전섬유속차단(좌축편위) 쪽을 더 자주 묻는다.
 
 ## (심화) 왜 두 유도로 충분한가
 전두면은 평면이라 벡터 하나는 직교하는 두 성분으로 정해진다. 유도 I 은 좌우 성분을, aVF 는 위아래 성분을 잰다. 부호 두 개로 사분면이, 크기의 비로 각도가 나온다 — 예를 들어 I 의 순면적이 작은 음성이고 aVF 가 크게 양성이면 벡터는 +90° 를 조금 넘은 곳(+100°~+120°)에 있다. 유도 III(+120°)이 가장 크게 양성이라면 벡터는 +120° 가까이 있다. 해리슨의 육축 도해가 이 계산의 지도다 [[harrison-21: 240장 p.1825]].
