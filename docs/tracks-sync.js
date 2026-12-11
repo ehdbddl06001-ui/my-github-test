@@ -23,6 +23,7 @@ var MEDKOS_TRACKS_SYNC = (function () {
     atlasMeta: "medkos_atlas3d_meta",
     research: "medkos_research",
     constellation: "medkos_constellation",
+    structbio: "medkos_structbio",
     ts: "medkos_tracks_ts",
     sha: "medkos_tracks_sha"
   };
@@ -44,7 +45,8 @@ var MEDKOS_TRACKS_SYNC = (function () {
       papers: {}, paperDel: {},
       atlas: { prog: {}, progT: {}, meta: null },
       research: { checks: {}, checksT: {}, draft: {}, draftT: {}, papers: {}, paperDel: {}, active: "", meta: null },
-      constellation: { br: {}, brDel: {} }
+      constellation: { br: {}, brDel: {} },
+      structbio: { read: {}, marks: {}, notes: {}, notesT: {}, last: "", meta: null }
     };
   }
   function isObj(x) { return !!x && typeof x === "object" && !Array.isArray(x); }
@@ -236,6 +238,22 @@ var MEDKOS_TRACKS_SYNC = (function () {
         if (st.constellation.brDel[k] && st.constellation.brDel[k] > at) return;
         st.constellation.br[k] = { n: sStr(b.n), l: sStr(b.l), t: sStr(b.t), at: at };
       });
+    }
+
+    // 구조화학 — 읽음 · 북매(값이 표시한 날짜다) + 메모(글마다 하나, 적은 때로 늦은 쪽을 고른다)
+    if (isObj(raw.structbio)) {
+      ["read", "marks"].forEach(function (f) {
+        var src = isObj(raw.structbio[f]) ? raw.structbio[f] : {};
+        Object.keys(src).forEach(function (k) { if (sStr(src[k])) st.structbio[f][k] = sStr(src[k]); });
+      });
+      var sbN = isObj(raw.structbio.notes) ? raw.structbio.notes : {}, sbT = isObj(raw.structbio.notesT) ? raw.structbio.notesT : {};
+      Object.keys(sbN).forEach(function (k) {
+        if (!sStr(sbN[k]).trim()) return;
+        st.structbio.notes[k] = sStr(sbN[k]);
+        st.structbio.notesT[k] = sStr(sbT[k]);
+      });
+      st.structbio.last = sStr(raw.structbio.last);
+      if (isObj(raw.structbio.meta)) st.structbio.meta = Object.assign({}, raw.structbio.meta);
     }
     return st;
   }
@@ -458,6 +476,22 @@ var MEDKOS_TRACKS_SYNC = (function () {
         out.constellation.br[id] = { n: sStr(picked.n), l: sStr(picked.l), t: sStr(picked.t), at: sStr(picked.at) };
       }
     });
+
+    // 10. structbio (읽음 · 북매는 늦은 날짜로 합친다 — 켠 것만 번진다 · 메모는 늦게 적은 쪽)
+    ["read", "marks"].forEach(function (f) {
+      var ids = {};
+      Object.keys(A.structbio[f]).concat(Object.keys(B.structbio[f])).forEach(function (k) { ids[k] = 1; });
+      Object.keys(ids).forEach(function (k) { out.structbio[f][k] = maxStr(A.structbio[f][k], B.structbio[f][k]); });
+    });
+    var sbIds = {};
+    Object.keys(A.structbio.notes).concat(Object.keys(B.structbio.notes)).forEach(function (k) { sbIds[k] = 1; });
+    Object.keys(sbIds).forEach(function (k) {
+      var pick = pickByTime(A.structbio.notes[k], A.structbio.notesT[k], B.structbio.notes[k], B.structbio.notesT[k],
+                            function (x, y) { return sStr(x) >= sStr(y) ? x : y; });
+      if (sStr(pick.v).trim()) { out.structbio.notes[k] = sStr(pick.v); out.structbio.notesT[k] = sStr(pick.t); }
+    });
+    out.structbio.last = maxStr(A.structbio.last, B.structbio.last);
+    out.structbio.meta = mergeMeta(A.structbio.meta, B.structbio.meta, ["read"]);
     return out;
   }
 
@@ -481,7 +515,8 @@ var MEDKOS_TRACKS_SYNC = (function () {
       Object.keys(st.checks).length + Object.keys(st.genomics.ch).length +
       Object.keys(st.papers).length + Object.keys(st.atlas.prog).length +
       Object.keys(st.research.checks).length + Object.keys(st.research.draft).length + rsPapers +
-      Object.keys(st.constellation.br).length;
+      Object.keys(st.constellation.br).length +
+      Object.keys(st.structbio.read).length + Object.keys(st.structbio.notes).length;
   }
 
   function b64(bytes) {
@@ -554,6 +589,7 @@ var MEDKOS_TRACKS_SYNC = (function () {
   function readLocal() {
     var ts = loadTs();
     var ab = rJson(KEYS.basics, {}), gx = rJson(KEYS.genomics, {}), rs = rJson(KEYS.research, {}), cz = rJson(KEYS.constellation, {});
+    var sb = rJson(KEYS.structbio, {});
     return normState({
       v: 1, u: ts.u,
       basics: { cards: isObj(ab.cards) ? ab.cards : {}, last: sStr(ab.last), meta: isObj(ab.meta) ? ab.meta : null },
@@ -581,7 +617,10 @@ var MEDKOS_TRACKS_SYNC = (function () {
         active: sStr(rs.active),
         meta: isObj(rs.meta) ? rs.meta : null
       },
-      constellation: { br: isObj(cz.br) ? cz.br : {}, brDel: isObj(cz.del) ? cz.del : {} }
+      constellation: { br: isObj(cz.br) ? cz.br : {}, brDel: isObj(cz.del) ? cz.del : {} },
+      structbio: { read: isObj(sb.read) ? sb.read : {}, marks: isObj(sb.marks) ? sb.marks : {},
+                   notes: isObj(sb.notes) ? sb.notes : {}, notesT: isObj(sb.notesT) ? sb.notesT : {}, last: sStr(sb.last),
+                   meta: isObj(sb.meta) ? sb.meta : null }
     });
   }
 
@@ -612,6 +651,12 @@ var MEDKOS_TRACKS_SYNC = (function () {
     wJson(KEYS.research, rsOut);
     if (Object.keys(st.constellation.br).length || Object.keys(st.constellation.brDel).length || rJson(KEYS.constellation, null)) {
       wJson(KEYS.constellation, { v: 1, br: st.constellation.br, del: st.constellation.brDel });
+    }
+    if (Object.keys(st.structbio.read).length || Object.keys(st.structbio.notes).length || Object.keys(st.structbio.marks).length || rJson(KEYS.structbio, null)) {
+      var sbOut = { v: 1, read: st.structbio.read, marks: st.structbio.marks,
+                    notes: st.structbio.notes, notesT: st.structbio.notesT, last: st.structbio.last };
+      if (st.structbio.meta) sbOut.meta = st.structbio.meta;
+      wJson(KEYS.structbio, sbOut);
     }
 
     wJson(KEYS.ts, {

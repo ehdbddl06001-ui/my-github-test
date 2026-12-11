@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>MedKOS 구조화학</title>
+<script src="theme.js?v=84"></script>
+<link rel="stylesheet" href="style.css?v=84" />
+<link rel="stylesheet" href="structbio.css?v=84" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#f3f6fa" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="MedKOS" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html">🧠 퀴즈</a>
+  <a href="index.html?view=shelf" id="navShelf">📖 학습서 필기</a>
+  <a href="index.html?view=basic" id="navBasic">🧬 기초의학</a>
+  <a href="papers.html">📄 논문</a>
+  <a href="ailab.html">🤖 AI랩</a>
+  <a href="research.html">🏆 논문 준비</a>
+  <a href="atlas3d.html">🧊 3D 아틀라스</a>
+  <a href="genomics.html">🔬 유전체학</a>
+  <a href="structbio.html" class="active">🧬 구조화학</a>
+  <a href="constellation.html">🌌 지식 성좌</a>
+  <a href="whatsnew.html">🆕 새 자료</a>
+  <a href="search.html">🔍 검색</a>
+</nav>
+
+<header>
+  <div class="head-row">
+    <h1>구조화학 · 분자 3D 랩</h1>
+    <details class="howto"><summary>사용법</summary>
+      <p class="sub">단백질 구조 예측(AlphaFold · RoseTTAFold · ESMFold · RFdiffusion)을 <b>기하 · 대수의 눈으로 배우고</b>,
+        받은 구조를 <b>직접 돌려 보고</b>, 내가 Colab 에서 돌린 결과를 저장소로 <b>들여 쌓는다</b>.</p>
+      <p class="sub">📚 학습 — 6단계 모듈. 완성본은 「스스로 묻기」에 답이 접혀 있다(먼저 써 본 뒤 펼친다).
+        🧪 케이스 — 실제 약물 내성 변이를 실험 구조로 본다. 🛠 실전 — 서열을 넣어 도구를 고르고 Colab 으로 넘어간다.
+        🗂 내 실행 — 들인 결과의 지표와 스레드.</p>
+      <p class="sub">3D 칸: 끌어서 돌리고, 휠 · 두 손가락으로 확대, 잔기를 누르면 pLDDT · 2차 구조 · 소수성 · 리간드까지의 거리가 나온다.
+        자판으로도 된다(화살표 돌리기 · + − 확대 · 0 처음으로). 색은 위의 「색」에서 바꾼다.
+        PAE 열 지도의 칸을 누르면 그 두 구간을 3D 에서 굵게 보여 준다.</p>
+      <p class="sub"><b>숫자는 손으로 적지 않는다.</b> pLDDT · PAE · pTM 은 <code>pipelines/fetch_structbio.py</code> ·
+        <code>pipelines/ingest_structbio_run.py</code> 가 받은 파일에서 셈해 적고, <code>export_structbio_web.py --check</code> 가 카드와 캐시를 대조한다.</p>
+    </details>
+  </div>
+</header>
+
+<main class="sb-wrap" id="sbRoot"></main>
+
+<script src="structbio.js"></script>
+<script src="synckey.js?v=84"></script>
+<script src="tracks-sync.js?v=84"></script>
+<script src="structbio-3d.js?v=84"></script>
+<script src="structbio-app.js?v=84"></script>
+<script src="ink.js?v=84" data-ink-host="structbio"></script>
+<script src="structbio-ink.js?v=84"></script>
+<script src="pwa.js?v=84"></script>
+</body>
+</html>

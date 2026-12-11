@@ -1,0 +1,95 @@
+# 구조생물학 표적 등록부 — pipelines/fetch_structbio.py 가 읽어 AlphaFold DB · RCSB PDB 에서 구조를 받아
+# docs/assets/structbio/<key>.json(가벼운 3D 캐시)을 만든다. 매주 목요일 06:00 KST 에 Actions(structbio-sync.yml)가 돈다.
+#
+# 적는 규칙
+#   uniprot   UniProt 번호. AlphaFold DB 의 AF-<uniprot>-F1(대표 서열) 모델을 받는다.
+#   pdb_ids   실험 구조. RCSB 에서 제목 · 방법 · 해상도 · 대표 문헌을 받아 캐시에 싣는다. 첫 항목이 대표.
+#             (여기에 없는 PDB 번호는 케이스 카드에 쓸 수 없다 — export_structbio_web.py --check 가 막는다)
+#   structures  좌표까지 캐시에 담을 실험 구조(사슬 하나 + 리간드). 번호는 수집기가 UniProt 서열과 맞춰 스스로 옮긴다.
+#   sites     res = UniProt 서열 번호, aa = 그 자리의 잔기 한 글자. 수집기가 받은 서열과 다르면 그 표적을 쓰지 않는다
+#             (기억으로 적은 번호가 틀렸을 때 걸러 내는 장치). kind = mutation | active | pocket | motif
+#   concepts  저장소에 실제로 있는 정리본 id 만. 없으면 빈 목록.
+targets:
+  abl1:
+    name: ABL1 tyrosine kinase(티로신 키나아제)
+    gene: ABL1
+    uniprot: P00519
+    pdb_ids: [2HYY, 3IK3, 5MO4]
+    structures:
+      - {pdb: 2HYY, chain: A, ligands: [STI], label: "야생형 키나아제 도메인 + imatinib(이매티닙)"}
+      - {pdb: 3IK3, chain: A, ligands: [0LI], label: "T315I 변이 + ponatinib(포나티닙)"}
+    ligand_names: {STI: "imatinib(이매티닙)", 0LI: "ponatinib(포나티닙)"}
+    sites:
+      - {res: 315, aa: T, kind: mutation, label: "문지기 잔기(gatekeeper) T315 — T315I 내성"}
+      - {res: 253, aa: Y, kind: mutation, label: "P-고리 Y253 — 내성 변이 자리"}
+      - {res: 255, aa: E, kind: mutation, label: "P-고리 E255 — 내성 변이 자리"}
+      - {res: 271, aa: K, kind: active, label: "촉매 라이신 K271(β3 가닥)"}
+      - {res: 286, aa: E, kind: active, label: "αC 나선 글루탐산 E286"}
+      - {res: 318, aa: M, kind: pocket, label: "경첩(hinge) M318"}
+      - {res: 381, aa: D, kind: motif, label: "DFG 모티프의 D381"}
+    concepts: []
+  egfr:
+    name: EGFR(표피성장인자 수용체)
+    gene: EGFR
+    uniprot: P00533
+    pdb_ids: [4ZAU, 1M17, 2ITY, 2JIT]
+    structures:
+      - {pdb: 4ZAU, chain: A, ligands: [YY3], label: "야생형 키나아제 도메인 + osimertinib(오시머티닙, AZD9291)"}
+    ligand_names: {YY3: "osimertinib(오시머티닙)"}
+    sites:
+      - {res: 858, aa: L, kind: mutation, label: "L858 — L858R 활성화 변이"}
+      - {res: 790, aa: T, kind: mutation, label: "문지기 잔기 T790 — T790M 내성"}
+      - {res: 797, aa: C, kind: pocket, label: "C797 — 공유결합 억제제가 붙는 시스테인(C797S 내성)"}
+      - {res: 745, aa: K, kind: active, label: "촉매 라이신 K745"}
+      - {res: 719, aa: G, kind: mutation, label: "P-고리 G719 — G719X 변이"}
+      - {res: 746, aa: E, kind: mutation, label: "E746 — 엑손 19 결실(E746–A750)의 시작"}
+      - {res: 855, aa: D, kind: motif, label: "DFG 모티프의 D855"}
+    concepts: []
+  hbb:
+    name: Hemoglobin subunit beta(헤모글로빈 β 사슬)
+    gene: HBB
+    uniprot: P68871
+    pdb_ids: [2HHB, 2HBS, 1HHO]
+    structures:
+      - {pdb: 2HHB, chain: B, ligands: [HEM], label: "탈산소 헤모글로빈의 β 사슬 + heme(헴)"}
+    ligand_names: {HEM: "heme(헴)"}
+    sites:
+      - {res: 7, aa: E, kind: mutation, label: "E7 — HbS(p.Glu7Val, 옛 번호 β6)"}
+      - {res: 27, aa: E, kind: mutation, label: "E27 — HbE(p.Glu27Lys, 옛 번호 β26)"}
+      - {res: 64, aa: H, kind: active, label: "원위 히스티딘 H64(옛 번호 β63)"}
+      - {res: 93, aa: H, kind: active, label: "근위 히스티딘 H93(옛 번호 β92) — 헴 철에 배위"}
+      - {res: 83, aa: K, kind: pocket, label: "K83(옛 번호 β82) — 2,3-BPG 결합 자리"}
+    concepts: [cn.pulm.methemoglobinemia.mechanism]
+  kras:
+    name: KRAS GTPase
+    gene: KRAS
+    uniprot: P01116
+    pdb_ids: [4OBE, 6OIM, 4LUC]
+    structures:
+      - {pdb: 4OBE, chain: A, ligands: [GDP], label: "야생형 + GDP"}
+      - {pdb: 6OIM, chain: A, ligands: [MOV, GDP], label: "G12C 변이 + sotorasib(소토라십, AMG 510) + GDP"}
+    ligand_names: {MOV: "sotorasib(소토라십)", GDP: "GDP"}
+    sites:
+      - {res: 12, aa: G, kind: mutation, label: "G12 — G12C · G12D · G12V 변이"}
+      - {res: 13, aa: G, kind: mutation, label: "G13 — G13D 변이"}
+      - {res: 61, aa: Q, kind: mutation, label: "Q61 — Q61H 등(스위치 II)"}
+      - {res: 35, aa: T, kind: active, label: "T35(스위치 I)"}
+      - {res: 95, aa: H, kind: pocket, label: "H95 — 스위치 II 주머니 옆 홈"}
+      - {res: 96, aa: Y, kind: pocket, label: "Y96 — 스위치 II 주머니"}
+      - {res: 99, aa: Q, kind: pocket, label: "Q99 — 스위치 II 주머니"}
+    concepts: []
+  pcsk9:
+    name: PCSK9
+    gene: PCSK9
+    uniprot: Q8NBP7
+    pdb_ids: [2P4E, 3BPS, 3GCW]
+    structures: []
+    sites:
+      - {res: 186, aa: D, kind: active, label: "촉매 삼잔기 D186"}
+      - {res: 226, aa: H, kind: active, label: "촉매 삼잔기 H226"}
+      - {res: 386, aa: S, kind: active, label: "촉매 삼잔기 S386"}
+      - {res: 152, aa: Q, kind: motif, label: "Q152 — 자가 절단 자리(Q152↓S153)"}
+      - {res: 46, aa: R, kind: mutation, label: "R46 — R46L(기능 소실)"}
+      - {res: 127, aa: S, kind: mutation, label: "S127 — S127R(기능 획득)"}
+      - {res: 374, aa: D, kind: mutation, label: "D374 — D374Y(기능 획득)"}
+    concepts: []

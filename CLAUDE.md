@@ -21,6 +21,7 @@
 | 매일 심전도(🫀 덱) | 여기서 만들지 않는다 — 빌더의 매일 심전도 트랙(`ecg_daily.yaml` · `opendata ecg-plan`, run `일일심전도_<날짜>`). 덱 = 영상 카드 중 `modality: ECG`, 오답은 `wrong_imaging` 공유 | `docs/app.js` `ECG` · `deckWrong()` |
 | 유전체학 창(깊이 읽기 · 열린 문제 스레드) | `/genomics` — 아래 「유전체학 창」. 문헌은 도구로 확인한 것만 | `export_genomics_web.py --check` · `test_genomics.py` · `content/genomics/` |
 | 🌌 지식 성좌 · 추론 마인드맵 | `/reasoning-map` — 아래 「3D 지식 성좌」. 저장소에 있는 id 만 · 사실과 가설 분리 | `export_constellation_web.py --check` · `test_constellation.py` · `content/reasoning/` |
+| 🧬 구조화학(AlphaFold · 분자 3D) | `/structbio` — 아래 「구조생물학 · 분자 3D 랩」. **지표는 캐시에서 셈한 것만** | `export_structbio_web.py --check` · `test_structbio.py` · `content/structbio/` |
 | AI·코딩 학습 | `/gen-ailab` `/ai-weekly` `/deepen-week` `/gen-quest` `/ai-mentor` `/ai-debug` | 아래 「실행 로그 루프」 |
 | 커밋 | `python pipelines/publish.py -m "…"` (콘텐츠 = main, 코드 = `--branch claude/…` + PR) | 아래 「커밋 전 필수 순서」 |
 
@@ -31,10 +32,12 @@
 | USMLE 콘텐츠 생성 | 화·목 05:00 | Step 1·2 각 6문항(과목마다 1개, 2026-11-03~) | `prompts/routine_usmle.md` |
 | 오답 정리본 06:00·18:00 | 매일 | 정리본 큐 전부(50분 예산, `[root]` 새 기초 정리본은 실행당 2개) → `[figure]` → `[restyle]` → `[gap]` | `prompts/routine_concepts.md` |
 | 3D 추론 마인드맵 주간 확장 | 일 07:00(프롬프트만 준비 — 루틴 등록은 사용자가) | 저장소 자료만으로 추론 마인드맵 1건(`/reasoning-map`) | `prompts/routine_reasoning.md` |
+| 구조화학 주간 확장 | 토 07:00(프롬프트만 준비 — 루틴 등록은 사용자가) | 뼈대 모듈 1개를 깊이 읽기로 또는 케이스 1건(`/structbio`) | `prompts/routine_structbio.md` |
 | 오픈데이터 영상 반쪽 | 매일 05:00 | 월·수·금 국시형 영상 16 · 화·목 USMLE형 영상 6(따로 된 「영상 세트」 없음, 2026-11-29~) · 매일 심전도 3(🫀, 주말 포함) — exam-builder → MedKOS 내보내기 | exam-builder 저장소 |
 
 GitHub Actions: `books.yml`(학습서, cron 06:30 이지만 **실제 발화는 2시간 넘게 늦다** — 09-23·24 모두 08:50 무렵),
 `wrong-sync.yml`(오답 동기화), `drive-sync.yml`, `scrape-papers.yml`·`landmark-papers.yml`, `pages.yml`.
+`structbio-sync.yml`(구조 캐시 주간 재수집 — 수 21:00 UTC / 목 06:00 KST).
 `tests.yml`(2026-11-10) — **PR 마다 코드 시험**(books.yml 관문 묶음 + `test_question_design.py`·`test_state.py`·`indexer.py --check`). 실제 콘텐츠 전수 검사는 넣지 않는다.
 루틴 컨테이너는 **PubMed·doi.org·NCBI 를 막는다**(출처 원문 대조·PMID 찾기는 PC 세션이나 Actions 가 한다).
 
@@ -88,6 +91,8 @@ GitHub Actions: `books.yml`(학습서, cron 06:30 이지만 **실제 발화는 2
   외부 문항(학교 시험 등) 원문은 넣지 않는다 — 함정의 구조(단서·오답 계열·정답 계열·반대쪽 조건)만.
 - 유전체학 창(genomics) → `content/genomics/chapters/`(장) · `content/genomics/problems/`(열린 문제 스레드)
 - 추론 마인드맵(reasoning) → `content/reasoning/rs-YYYY-NNNN.md`(`state.next_id('reasoning')`)
+- 구조화학(structbio) → `content/structbio/modules/sb-mod-NN.md` · `cases/sb-case-NN.md` · `runs/sb-run-YYYY-NNNN.md`,
+  표적 등록부 `content/structbio/targets.yaml`, 구조 캐시 `docs/assets/structbio/*.json`(받아 오는 것 — 손으로 고치지 않는다)
 - AI·코딩 학습(ailab) → `content/ailab/`  (실습 노트북은 `notebooks/`, Colab+Drive 연동)
 - 오픈데이터 영상 문항(imaging) → `content/imaging/{연도}/` + 영상 `docs/assets/imaging/`.
   · **여기서 직접 만들지 않는다** — exam-builder 의 `opendata medkos-export` 가 세트를 옮긴다
@@ -498,6 +503,7 @@ merge=medkos-state`) + `pipelines/merge_state.py`(union/최댓값)가 자동 병
   · PMID 목록은 150개씩 배치로 요청한다(한 URL 에 몰면 `HTTP 414`).
 - `/genomics` : 유전체학 창 — 열린 문제 스레드에 차례 잇기(앱에서 복사해 온 글) · 뼈대 장을 깊이 읽기로 쓰기 · 새 스레드 열기
 - `/reasoning-map` : 지식 성좌의 추론 마인드맵 카드 — 여섯 수학 렌즈로 넓히기 · 스레드 잇기(앱에서 복사해 온 「[MedKOS 추론 마인드맵 …]」 글)
+- `/structbio` : 구조화학 — 학습 모듈 · 임상 케이스 쓰기 · 실행 로그 읽기(앱에서 복사해 온 「[MedKOS 구조생물학 …]」 글). 지표는 캐시에서 셈한 것만
 - `/gen-ailab` : 의료 AI·코딩 학습 카드(공개 프로젝트 분석·도식·지시어 해설) 생성
 - `/ai-weekly` : 이번 주 실습 주제(`datasets.py`)를 받아 카드·Colab 노트북 연결(주간)
 - `/ai-mentor` : 학습(content/ailab·notebooks) 검토 → 심화학습·코드보완·새기능 제안을
@@ -608,6 +614,31 @@ AI 랩 12주 실습 앞에 두는 입문 트랙이다. 의학통계 · 예방의
 - **내 추론 가지** — 노드에 붙이는 한 줄 가설. `localStorage.medkos_constellation`(`{ br: { id: { n, l, t, at } }, del }`) → `tracks-sync.js` 의 `constellation` 영역이
   암호화해 맞춘다(늦게 적은 쪽 + 묘비, 교환 · 멱등). 「내 차례」에 쓰던 글은 기기에만(`medkos_constellation_draft`).
 - 시험 `python pipelines/test_constellation.py`(고정 픽스처 — 실제 `content/` 를 훑지 않는다). 카드만 고쳤으면 `sw.js` `VERSION` 은 그대로, 화면 코드를 고쳤으면 `VERSION` 과 `?v=` 를 같이 올린다.
+
+## 🧬 구조생물학 · 분자 3D 랩 (2026-12-11)
+단백질 구조 예측(AlphaFold2 · 3 · RoseTTAFold · ESMFold · RFdiffusion)을 **기하 · 대수의 눈으로 배우고**, 받은 구조를 돌려 보고,
+내가 Colab 에서 돌린 결과를 저장소에 쌓는다. 내비에서 유전체학 옆(`docs/structbio.html`).
+- **지표는 손으로 적지 않는다.** pLDDT · PAE · pTM · 해상도 · 거리는 `pipelines/fetch_structbio.py`(AlphaFold DB + RCSB) ·
+  `pipelines/ingest_structbio_run.py`(내 실행) 가 받은 파일에서 셈해 캐시 `docs/assets/structbio/<열쇠>.json` 에 넣고,
+  카드에 적힌 값은 `export_structbio_web.py --check` 가 **캐시와 대조**한다. 어긋나면 오류 — 카드를 고치는 쪽이다.
+- 받아 오기 `python pipelines/fetch_structbio.py [--only <열쇠>] [--fixture <폴더>] [--dry-run] [--strict]`.
+  실패한 표적은 `::warning::` 만 남기고 **기존 캐시를 그대로 둔다**(빈 파일로 덮지 않는다). 전부 실패하면 `exit 1`.
+  표적 등록부는 `content/structbio/targets.yaml` — 늘릴 때는 UniProt · PDB · 부위만 적으면 된다(`sites` 의 잔기 글자는 UniProt 서열 기준).
+- 번들 `python pipelines/export_structbio_web.py [--check]` → `docs/structbio.js`(`window.MEDKOS_STRUCTBIO = { generated, stats, modules, cases, runs, targets, assets, lenses }`).
+  좌표 · pLDDT · PAE 는 번들에 넣지 않고 **구조를 열 때만** 캐시에서 받는다(화면이 무거워지지 않게). publish.py `BUNDLES` 에서 성좌 **바로 앞**.
+- **6단계 학습 모듈** `content/structbio/modules/sb-mod-NN.md`(1 기하 · 2 공진화 · 3 대칭 · 4 모델 · 5 판독 · 6 임상) ·
+  **임상 케이스** `cases/sb-case-NN.md`(실제 내성 변이를 실험 구조로) · **실행 로그** `runs/sb-run-YYYY-NNNN.md`(스크립트가 만든다).
+  `status: outline | full` — `full` 은 「스스로 묻기」 질문 3개 이상 + 문헌 2편 이상. 뼈대라고 표시된 것이 거짓 완성보다 낫다. 쓰는 법은 `/structbio`.
+- **화면** — 엔진 `structbio-3d.js`(라이브러리 없이 캔버스 2D: Cα 백본 스플라인 · 끌기 회전 · 휠/핀치 · 잔기 누르기 · 깊이 안개,
+  색 네 가지 pLDDT 4단계 · 2차 구조 · 소수성(Kyte-Doolittle, PMID 7108955) · 부위·변이),
+  앱 `structbio-app.js`: 📚 학습 · 케이스 · 🛠 실전 워크벤치(서열 → 길이 · 분자량 · 순전하 · 소수성 → 도구 추천 → Colab) · 🗂 내 실행.
+  본문의 `::view <열쇠>` 는 3D 단추, `::lab rama|se3|pae|bench` 는 만지는 위젯(Ramachandran · SE(3) 불변량 · PAE · 워크벤치).
+  필기는 `structbio-ink.js` 가 `docs/ink.js` 엔진에 붙인다(`data-ink-host="structbio"` · 서버 `functions/api/ink.js` 의 `EXAMS` · `DOC_ID_RE`).
+- **진도 · 북매 · 메모** `localStorage.medkos_structbio` → `tracks-sync.js` 의 `structbio` 영역이 암호화해 맞춘다(읽음 · 북매는 늦은 날짜로 합치고 켠 것만 번진다, 메모는 늦게 적은 쪽).
+- Colab 노트북 `notebooks/structbio_colabfold.ipynb`(서열 → 구조 → 들이기) · `structbio_rfdiffusion_intro.ipynb`(설계 입문).
+  **공개 단백질만** MMseqs2 공개 서버에 올린다(MSA 를 남의 서버에서 받는다).
+- 주간 `.github/workflows/structbio-sync.yml`(수 21:00 UTC / 목 06:00 KST) — 받기 → `--check` → 번들 → 성좌 → main 커밋. `pages.yml` 이 이어 받아 배포한다.
+- 시험 `python pipelines/test_structbio.py`(고정 픽스처 — 실제 `content/` 를 훑지 않는다). 화면 코드를 고쳤으면 `sw.js` `VERSION` 과 모든 HTML 의 `?v=` 를 같이 올린다.
 
 ## ECG 실험은 여기가 아니다 — `ecg-lab` repo (2026-08-17 분리)
 논문을 목표로 하는 ECG 부정맥 실험(`mit-bih/`·`experiments/specs/EXP-*`·`research/`·

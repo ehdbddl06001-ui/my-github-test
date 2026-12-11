@@ -367,7 +367,7 @@ class Wiring(unittest.TestCase):
         self.assertIn("MEDKOS_INK.conceptButton(box, c.id)", learn)
         self.assertIn("load, concept, STATUS, flagsOf, setFlag,", learn)
         self.assertIn('L.setFlag(UI.st.q, "want_note"', ink)            # 맞힌 문항도 정리본 큐로
-        self.assertIn('new Set(["kmle", "usmle", "imaging", "variant", "concept", "meta", "genomics"])', fn)   # + 유전체학 글(2026-12-09)
+        self.assertIn('new Set(["kmle", "usmle", "imaging", "variant", "concept", "meta", "genomics", "structbio"])', fn)   # + 유전체학 글(2026-12-09)
         self.assertIn('const EXAMS = ["kmle", "usmle", "imaging", "variant", "concept"];', ink)   # 앱의 문항 · 정리본 목록은 그대로 — 곁 화면의 글은 DOCS 에 따로
         self.assertIn('replace(/#/g, "--")', ink)                       # 변형 문항 id 의 # 은 파일 이름에 못 쓴다
 
@@ -1078,11 +1078,11 @@ class GenomicsNotes(unittest.TestCase):
 
     def test_server_allows_genomics_and_only_chapter_or_thread_ids(self):
         fn = self.fn
-        self.assertIn('"meta", "genomics"])', fn)                                       # 허용 목록
-        self.assertIn("const DOC_ID_RE = { genomics: " + self.GX_ID + " };", fn)        # id 꼴
+        self.assertIn('"meta", "genomics", "structbio"])', fn)                          # 허용 목록(2026-12-11 구조화학 추가)
+        self.assertIn("const DOC_ID_RE = { genomics: " + self.GX_ID + ", structbio: ", fn)   # id 꼴
         self.assertIn("export function validTarget(exam, id) { return EXAMS.has(exam) && idOk(exam, id); }", fn)   # 올릴 때
         self.assertIn('if (!idOk(exam, id)) return json({ error: "id 형식" }, 400);', fn)                            # 받을 때
-        self.assertIn("kmle|usmle|imaging|variant|concept|genomics", fn)                # 오류 글
+        self.assertIn("kmle|usmle|imaging|variant|concept|genomics|structbio", fn)      # 오류 글
         self.assertIn("function dirPath(exam) { return `state/ink_sync/${exam}`; }", fn)   # ink-data:state/ink_sync/genomics/<id>.json
         # 세 곳(서버 · 엔진 · 잇는 파일)의 id 꼴이 같다 — 그 꼴이 엉뚱한 id 를 거절하는지는 여기서 직접 본다
         self.assertIn("re: " + self.GX_ID + ",", self.ink)

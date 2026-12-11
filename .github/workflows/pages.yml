@@ -9,7 +9,7 @@ on:
   # 매일 논문 스크랩(scrape-papers.yml)이 봇 커밋으로 docs/papers.js 를 바꿔도 push 트리거는
   # 발동하지 않으므로, 그 워크플로가 끝나면 이어받아 배포한다.
   workflow_run:
-    workflows: ["Scrape papers (daily)", "Landmark papers (weekly)"]
+    workflows: ["Scrape papers (daily)", "Landmark papers (weekly)", "StructBio sync (weekly)"]
     types: [completed]
   workflow_dispatch:
 
