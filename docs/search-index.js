@@ -1,19 +1,19 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-12-12",
+ "generated": "2026-12-11",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4848,
+  "total": 4852,
   "byType": {
+   "concept": 285,
    "structbio": 8,
    "reasoning": 2,
    "paper": 1041,
    "kmle": 2112,
-   "concept": 284,
+   "imaging": 983,
    "usmle": 330,
-   "imaging": 980,
    "ailab": 66,
    "genomics": 22,
    "basic": 3
@@ -24,14 +24,14 @@ window.MEDKOS_INDEX = {
    "Infectious Disease": 267,
    "Pediatrics": 258,
    "Obstetrics & Gynecology": 189,
-   "순환기": 181,
+   "순환기": 184,
    "Psychiatry": 164,
    "Neurology": 163,
    "Pathology": 162,
    "Rheumatology": 158,
    "Endocrinology": 144,
    "Orthopedics": 143,
-   "General Surgery": 140,
+   "General Surgery": 141,
    "Hematology-Oncology": 140,
    "Gastroenterology": 137,
    "Pulmonology": 137,
@@ -92,13 +92,27 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "medium": 1440,
-   "high": 3404,
+   "medium": 1441,
+   "high": 3407,
    "low": 4
   },
   "tagCount": 5716
  },
  "docs": [
+  {
+   "id": "cn.gs.surgical-site-infection.prevention-bundle",
+   "type": "concept",
+   "unit": "",
+   "topic": "General Surgery",
+   "subtopic": "수술 부위 감염 — 항생제는 절개 1시간 안, 끝나면 끊는다",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-12-12",
+   "path": "content/concepts/general-surgery/cn.gs.surgical-site-infection.prevention-bundle.md",
+   "snippet": "판단 — 왜 「1시간 안 · 수술 끝나면 중단」인가 예방 항생제가 막는 것은 수술 중에 상처로 들어오는 균이다 — 절개 시점에 조직에 있어야 하므로 절개 전 1시간 안에 준다 [[harrison 22: 147장 p.1148]]. 상처가 닫히면 예방할 오염이 더 생기지 않는다. 그래서 수술이 끝나면 바로 끊는다 [[harrison 22: 147장 p.1148]]. 다른 곳에 활동성 감염이 있으면 예정 수술 전에 먼저 치료한다 —",
+   "text": "General Surgery 수술 부위 감염 — 항생제는 절개 1시간 안, 끝나면 끊는다 수술 부위 감염 예방(surgical site infection prevention) 판단 — 왜 「1시간 안 · 수술 끝나면 중단」인가 예방 항생제가 막는 것은 수술 중에 상처로 들어오는 균이다 — 절개 시점에 조직에 있어야 하므로 절개 전 1시간 안에 준다 [[harrison 22: 147장 p.1148]]. 상처가 닫히면 예방할 오염이 더 생기지 않는다. 그래서 수술이 끝나면 바로 끊는다 [[harrison 22: 147장 p.1148]]. 다른 곳에 활동성 감염이 있으면 예정 수술 전에 먼저 치료한다 — 조절되지 않은 감염은 수술 후 감염을 늘린다 [[harrison 22: 147장 p.1147]] [[harrison 22: 147장 p.1148]]. 선택 — 근거 묶음의 항목 수술 부위 감염 예방은 수술 전 체크리스트로 한꺼번에 챙기는 근거 기반 묶음(bundle)이다 [[harrison 22: 147장 p.1147]]. 피부: 가능하면 클로르헥시딘 알코올(chlorhexidine alcohol)로 소독하고, 털은 꼭 필요할 때만 클리퍼(clipper)로 깎는다 — 면도는 피부에 미세 상처를 낸다 [[harrison 22: 147장 p.1148]]. 사람 · 공간: 머리 · 입 · 코를 덮는 복장과 소독제 손 위생, 수술실 무균과 출입 최소화 [[harrison 22: 147장 p.1148]]. 권고와 예외 응급 수술, 외상 · 방사선으로 상한 조직, 몸 다른 곳의 조절되지 않은 감염, 영양불량, 항암치료처럼 상처 치유를 해치는 상황에서는 수술 후 감염이 더 잦다 — 예정 수술이면 고칠 수 있는 것부터 고친다 [[harrison 22: 147장 p.1147]]. 예방 항생제의 약 선택과 긴 수술의 재투여 기준은 이 근거(해리슨 147장)에 없다 — 이 정리본에서는 다루지 않는다. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 147장 p.1147~1148)"
+  },
   {
    "id": "sb-mod-06",
    "type": "structbio",
@@ -623,6 +637,63 @@ window.MEDKOS_INDEX = {
    "path": "content/kmle/2026/kmle-2026-2134.md",
    "snippet": "52세 남자가 회사 건강검진에서 심전도상 좌심실 비대가 의심된다는 말을 듣고 왔다. 증상은 없고 흉통·호흡곤란은 없다. 머리가 깨질 듯 아프거나 식은땀과 함께 가슴이 두근거리는 일은 없었다. 하루 반 갑을 20년간 피웠고, 업무 스트레스가 많아 밤늦게까지 일한다. 지난 3년간 검진 때 잰 혈압은 모두 130/80 mmHg 미만이었다. 이번 주 7일 동안 집에서 아침·저녁으로 두 번씩 잰 혈압의 평균은 148/94 mmHg였다.",
    "text": "Cardiology Normal Clinic Readings but High Home Readings over a Week in an Office Worker in His Early Fifties with a Thick Heart Wall blood-pressure-measurement home-blood-pressure hypertension-phenotype KMLE 2026 / Claude 52세 남자가 회사 건강검진에서 심전도상 좌심실 비대가 의심된다는 말을 듣고 왔다. 증상은 없고 흉통·호흡곤란은 없다. 머리가 깨질 듯 아프거나 식은땀과 함께 가슴이 두근거리는 일은 없었다. 하루 반 갑을 20년간 피웠고, 업무 스트레스가 많아 밤늦게까지 일한다. 지난 3년간 검진 때 잰 혈압은 모두 130/80 mmHg 미만이었다. 이번 주 7일 동안 집에서 아침·저녁으로 두 번씩 잰 혈압의 평균은 148/94 mmHg였다. 진료실에서 5분 쉰 뒤 두 번 잰 혈압의 평균은 활력징후와 같다. 심음은 정상이고 잡음은 없으며 복부 잡음과 하지 부종은 없다. 심초음파에서 좌심실 벽이 두꺼워져 있다. 가장 가능성이 높은 진단은? A. 백의고혈압 B. 크롬친화세포종 C. 원발성 알도스테론증 D. 정상 혈압 E. 가면고혈압 진료실 혈압은 정상인데 가정혈압 평균이 135/85 mmHg 이상이면 가면고혈압이다. 좌심실 비대와 알부민뇨는 진료실 밖에서 혈압이 높게 지속된 표적장기 손상이다."
+  },
+  {
+   "id": "imaging-2026-0984",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "ECG reading — a febrile older woman with a fast regular pulse",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261211T201442Z_일일심전도_2026-12-12_3units_3q_b4058270",
+   "confidence": "high",
+   "date": "2026-12-11",
+   "path": "content/imaging/2026/imaging-2026-0984.md",
+   "snippet": "A 65 year old woman comes to the emergency department because of fever, chills, and right flank pain for 2 days. She has no chest pain or palpitations. Temperature is 38.7°C (101.7°F), pulse is 106/min and regular, respirations are 18/min, ",
+   "text": "순환기 ECG reading — a febrile older woman with a fast regular pulse opendata usmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261211T201442Z_일일심전도_2026-12-12_3units_3q_b4058270 A 65 year old woman comes to the emergency department because of fever, chills, and right flank pain for 2 days. She has no chest pain or palpitations. Temperature is 38.7°C (101.7°F), pulse is 106/min and regular, respirations are 18/min, and blood pressure is 124/72 mm Hg. There is right costovertebral angle tenderness. Urinalysis shows numerous leukocytes. Serum potassium concentration is 4.0 mEq/L. An ECG is shown. Which of the following is the most likely diagnosis? A. Multifocal atrial tachycardia B. Sinus tachycardia C. Focal atrial tachycardia D. Atrial flutter with 2:1 conduction E. Atrioventricular nodal reentrant tachycardia"
+  },
+  {
+   "id": "imaging-2026-0983",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 처치 — 숨이 차는 고혈압 고령 남성의 P 파",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261211T201442Z_일일심전도_2026-12-12_3units_3q_b4058270",
+   "confidence": "high",
+   "date": "2026-12-11",
+   "path": "content/imaging/2026/imaging-2026-0983.md",
+   "snippet": "75세 남자가 6개월 전부터 계단을 두 층 오르면 숨이 차서 왔다. 흉통 · 실신 · 두근거림은 없다. 15년 전부터 고혈압으로 약을 먹고 있다. 혈압 146/84 mmHg, 맥박 66회/분 규칙적, 호흡 16회/분, 산소포화도 96 % 이다. 심잡음은 뚜렷하지 않고 폐 소리는 깨끗하며 다리 부종은 없다. 혈색소 13.8 g/dL, 혈청 크레아티닌 1.0 mg/dL 이다. 12유도 심전도는 그림과 같다. 다음 단계로 가장 적절",
+   "text": "순환기 심전도 처치 — 숨이 차는 고혈압 고령 남성의 P 파 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261211T201442Z_일일심전도_2026-12-12_3units_3q_b4058270 75세 남자가 6개월 전부터 계단을 두 층 오르면 숨이 차서 왔다. 흉통 · 실신 · 두근거림은 없다. 15년 전부터 고혈압으로 약을 먹고 있다. 혈압 146/84 mmHg, 맥박 66회/분 규칙적, 호흡 16회/분, 산소포화도 96 % 이다. 심잡음은 뚜렷하지 않고 폐 소리는 깨끗하며 다리 부종은 없다. 혈색소 13.8 g/dL, 혈청 크레아티닌 1.0 mg/dL 이다. 12유도 심전도는 그림과 같다. 다음 단계로 가장 적절한 것은? A. 관상동맥 조영술 B. 디곡신 투여 C. 경흉부 심초음파 D. 24시간 활동 심전도 E. 와파린 투여"
+  },
+  {
+   "id": "imaging-2026-0982",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 판독 — 건강검진에서 심전도 이상을 들은 젊은 남성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261211T201442Z_일일심전도_2026-12-12_3units_3q_b4058270",
+   "confidence": "high",
+   "date": "2026-12-11",
+   "path": "content/imaging/2026/imaging-2026-0982.md",
+   "snippet": "35세 남자가 회사 건강검진에서 심전도 이상이 있다는 말을 듣고 왔다. 증상은 없고 일주일에 세 번 달리기를 한다. 과거력과 가족력에 특이 사항이 없다. 키 167 cm, 몸무게 70 kg 이다. 혈압 118/74 mmHg, 맥박 58회/분이다. 심잡음은 들리지 않고 폐 소리는 깨끗하다. 12유도 심전도는 그림과 같다. 이 심전도의 판독으로 가장 적절한 것은? A. 정상 변이 B. 좌심실비대 C. 우심실비대 D. 급성 심낭염 ",
+   "text": "순환기 심전도 판독 — 건강검진에서 심전도 이상을 들은 젊은 남성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261211T201442Z_일일심전도_2026-12-12_3units_3q_b4058270 35세 남자가 회사 건강검진에서 심전도 이상이 있다는 말을 듣고 왔다. 증상은 없고 일주일에 세 번 달리기를 한다. 과거력과 가족력에 특이 사항이 없다. 키 167 cm, 몸무게 70 kg 이다. 혈압 118/74 mmHg, 맥박 58회/분이다. 심잡음은 들리지 않고 폐 소리는 깨끗하다. 12유도 심전도는 그림과 같다. 이 심전도의 판독으로 가장 적절한 것은? A. 정상 변이 B. 좌심실비대 C. 우심실비대 D. 급성 심낭염 E. 좌각차단"
   },
   {
    "id": "cn.neuro.myotonic-dystrophy.dm1-recognition-dna-test",

@@ -176,7 +176,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 "usmle/2026-0021":["q/usmle-b-2026-0021.js","77fabb1a3f",96343]
 }},
 "imaging":{"head":[
-["q/imaging-h-2026-12.js","30b27bb181",66747],
+["q/imaging-h-2026-12.js","6b8420b706",68277],
 ["q/imaging-h-2026-11.js","5a72f581cd",177600],
 ["q/imaging-h-2026-10.js","423569dad9",156503],
 ["q/imaging-h-2026-09.js","8991d3c66b",87117]
@@ -242,7 +242,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 "imaging/2026-0058":["q/imaging-b-2026-0058.js","7d6a2a6036",131990],
 "imaging/2026-0059":["q/imaging-b-2026-0059.js","141cba1e8d",119485],
 "imaging/2026-0060":["q/imaging-b-2026-0060.js","2a8ffb96bd",118639],
-"imaging/2026-0061":["q/imaging-b-2026-0061.js","d80237bf9c",42167]
+"imaging/2026-0061":["q/imaging-b-2026-0061.js","397283f0ec",65429]
 }},
 "concepts":{"head":[
 ["q/concepts-h-allergy.js","4f82dc4bd7",3732],
@@ -254,7 +254,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 ["q/concepts-h-em.js","0f1b137e41",18541],
 ["q/concepts-h-endo.js","ca39e1df52",22182],
 ["q/concepts-h-gi.js","214121c869",5885],
-["q/concepts-h-gs.js","085f163d20",20473],
+["q/concepts-h-gs.js","ae83f76698",22069],
 ["q/concepts-h-heme.js","2d3dc05eee",10197],
 ["q/concepts-h-onc.js","34a3045364",1929],
 ["q/concepts-h-histo.js","5e2b32a22f",2278],
@@ -367,6 +367,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 "concepts/gs_kidney-transplant":["q/concepts-b-gs_kidney-transplant.js","ca8fca6cc6",19792],
 "concepts/gs_papillary-thyroid-carcinoma":["q/concepts-b-gs_papillary-thyroid-carcinoma.js","3314eb36a8",40549],
 "concepts/gs_refeeding-syndrome":["q/concepts-b-gs_refeeding-syndrome.js","f755aeb99c",16147],
+"concepts/gs_surgical-site-infection":["q/concepts-b-gs_surgical-site-infection.js","13521f47ff",15101],
 "concepts/heme_apl":["q/concepts-b-heme_apl.js","8cc60c4d39",21350],
 "concepts/heme_iron-deficiency-anemia":["q/concepts-b-heme_iron-deficiency-anemia.js","f2f4716ee5",35820],
 "concepts/heme_pnh":["q/concepts-b-heme_pnh.js","7832b58642",17411],
@@ -536,7 +537,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 "concepts/rheum_familial-mediterranean-fever":["q/concepts-b-rheum_familial-mediterranean-fever.js","c49a46a273",22908],
 "concepts/rheum_fibromyalgia":["q/concepts-b-rheum_fibromyalgia.js","14fc79d15b",22603],
 "concepts/rheum_giant-cell-arteritis":["q/concepts-b-rheum_giant-cell-arteritis.js","1e8762bdc9",27532],
-"concepts/rheum_gout":["q/concepts-b-rheum_gout.js","0eb850d529",25488],
+"concepts/rheum_gout":["q/concepts-b-rheum_gout.js","96b978b52a",25487],
 "concepts/rheum_hemochromatosis-arthropathy":["q/concepts-b-rheum_hemochromatosis-arthropathy.js","f289c58e6e",20380],
 "concepts/rheum_iga-vasculitis":["q/concepts-b-rheum_iga-vasculitis.js","5708fc9e20",24568],
 "concepts/rheum_igg4-related-disease":["q/concepts-b-rheum_igg4-related-disease.js","0de77dc4e9",21034],
