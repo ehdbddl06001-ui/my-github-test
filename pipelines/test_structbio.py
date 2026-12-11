@@ -730,7 +730,8 @@ class Wiring(unittest.TestCase):
     def test_new_color_tokens_live_only_in_the_token_blocks(self):
         css = (DOCS / "style.css").read_text(encoding="utf-8")
         for tok in ("--sb-pl-vh", "--sb-pl-h", "--sb-pl-l", "--sb-pl-vl", "--sb-ss-helix", "--sb-ss-sheet",
-                    "--sb-ss-loop", "--sb-hydro-lo", "--sb-hydro-hi", "--sb-site", "--sb-site-mut", "--sb-ligand", "--sb-mark"):
+                    "--sb-ss-loop", "--sb-hydro-lo", "--sb-hydro-hi", "--sb-site", "--sb-site-mut", "--sb-ligand", "--sb-mark",
+                    "--sb-shade", "--sb-light"):
             self.assertIn(tok + ":", css, f"style.css 에 {tok} 가 없다")
             self.assertEqual(css.count(tok + ":"), 2, f"{tok} 는 밝은 · 어두운 두 블록에 하나씩이어야 한다")
         light = css[css.index(":root, .ink-sheet{"):css.index('html[data-theme="dark"]{')]
@@ -738,6 +739,26 @@ class Wiring(unittest.TestCase):
         dark = dark[:dark.index("}")]
         self.assertIn("--sb-pl-vh:", light)
         self.assertIn("--sb-pl-vh:", dark)
+
+    def test_ribbon_viewer_is_wired(self):
+        """리본 그림(2026-12-12): 뷰어가 면으로 칠하고, 낮은 신뢰 구간을 숨기는 단추가 화면에 이어져 있다."""
+        v3d = (DOCS / "structbio-3d.js").read_text(encoding="utf-8")
+        app = (DOCS / "structbio-app.js").read_text(encoding="utf-8")
+        core = v3d[v3d.index("/* <sb3d-core>"):v3d.index("/* </sb3d-core> */")]
+        for fn in ("function ribbon(", "function chainPieces(", "function qMat("):
+            self.assertIn(fn, core, f"{fn} 는 node 에서 시험하는 순수 계산 구역에 있어야 한다")
+        self.assertIn("ribbon: ribbon", v3d, "_core 로 내보내야 시험 · 화면이 같은 함수를 쓴다")
+        self.assertIn("setLow: setLow, low: low", v3d)
+        self.assertIn("ctx.fill()", v3d, "띠는 선이 아니라 면으로 칠한다")
+        # 예전 방식(조각마다 투명도) 은 둥근 이음매가 두 번 칠해져 얼룩이 졌다 — 되돌아오지 않게 막는다
+        self.assertNotIn("ctx.globalAlpha = 1 - 0.55 * t", v3d)
+        self.assertIn("var(--sb-shade)", v3d)
+        self.assertIn("var(--sb-light)", v3d)
+        self.assertIn('id="sbLow"', app)
+        self.assertIn("aria-pressed", app)
+        self.assertIn("#sbLow", app, "숨김 단추가 눌림 처리에 등록돼 있어야 한다")
+        self.assertIn("view.setLow(", app)
+        self.assertIn("lowBtn()", app)
 
     def test_ink_allow_lists_are_in_step(self):
         ink = (DOCS / "ink.js").read_text(encoding="utf-8")
@@ -871,6 +892,69 @@ console.log(JSON.stringify({
         self.assertEqual(out["idx"], 1)
         self.assertEqual(out["near"], 2.0)
         self.assertGreater(out["kdWin"][0], out["kdWin"][-1], "소수성 구간이 친수성 구간보다 높다")
+
+    def test_ribbon_geometry(self):
+        """Cα 만으로 만든 띠: 나선은 원통에 감긴 테이프, 가닥은 한쪽으로 누운 화살표, 고리는 관."""
+        src = (DOCS / "structbio-3d.js").read_text(encoding="utf-8")
+        core = src[src.index("/* <sb3d-core>"):src.index("/* </sb3d-core> */")]
+        out = self._node(core + r"""
+const dot3 = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+// 이상적인 α-나선: 반지름 2.3 Å · 잔기당 100° · 1.5 Å 오름
+const helix = []; for (let k = 0; k < 14; k++) { const a = k * 100 * Math.PI / 180; helix.push([2.3*Math.cos(a), 2.3*Math.sin(a), 1.5*k]); }
+const hs = ribbon(helix, "H".repeat(14), 4);
+const mid = hs.filter(s => s.i >= 4 && s.i <= 9);
+// 지그재그 가닥(xy 평면) — 앞뒤 한 잔기는 고리
+const strand = []; for (let k = 0; k < 9; k++) strand.push([3.3*k, k % 2 ? 0.9 : -0.9, 0]);
+const es = ribbon(strand, "CEEEEEEEC", 4);
+const em = es.filter(s => s.i >= 2 && s.i <= 5);
+const dups = []; for (let k = 0; k + 1 < es.length; k++) if (dist(es[k].p, es[k+1].p) < 1e-9) dups.push([+es[k].hw.toFixed(2), +es[k+1].hw.toFixed(2)]);
+const gap = [[0,0,0],[3.8,0,0],[7.6,0,0],[40,0,0],[43.8,0,0],[47.6,0,0]];
+const gs = ribbon(gap, "CCCCCC", 4, [0,0,0,0,1,0]);
+const q = qNorm([0.3,-0.5,0.2,0.7]), M = qMat(q), v = [1.5,-2,0.7], r1 = qRot(q, v);
+const r2 = [M[0]*v[0]+M[1]*v[1]+M[2]*v[2], M[3]*v[0]+M[4]*v[1]+M[5]*v[2], M[6]*v[0]+M[7]*v[1]+M[8]*v[2]];
+console.log(JSON.stringify({
+  helixCount: hs.length,
+  helixHw: [...new Set(mid.map(s => +s.hw.toFixed(3)))],
+  helixAxialN: Math.max(...mid.map(s => Math.abs(s.n[2]))),
+  helixOrtho: Math.max(...mid.map(s => Math.abs(dot3(s.n, s.sd)))),
+  helixOuter: mid.every(s => s.o * dot3(s.n, [s.p[0], s.p[1], 0]) > 0),
+  helixO: [...new Set(hs.map(s => s.o))],
+  cuts: hs.filter(s => s.cut).length, lastCut: hs[hs.length-1].cut,
+  strandSide: [...new Set(em.map(s => Math.abs(s.sd[2]) > 0.95 ? Math.sign(s.sd[2]) : 0))],
+  strandFlat: Math.max(...em.map(s => Math.abs(s.p[1]))),
+  strandMaxHw: Math.max(...es.map(s => s.hw)), head: RB.head, shaft: RB.sheet,
+  tipHw: Math.min(...es.filter(s => s.i === 7).map(s => s.hw)),
+  strandO: [...new Set(es.map(s => s.o))],
+  dups: dups,
+  loopHw: [...new Set(ribbon(strand, "CCCCCCCCC", 4).map(s => s.hw))],
+  pieces: chainPieces(gap), piecesHide: chainPieces(gap, [0,1,0,0,0,0]),
+  hideI: [...new Set(gs.map(s => s.i))], hideCuts: gs.filter(s => s.cut).length,
+  qMatErr: Math.max(...r1.map((x, k) => Math.abs(x - r2[k]))),
+  empty: ribbon([], "", 4).length, single: ribbon([[0,0,0]], "C", 4).length
+}));
+""")
+        self.assertEqual(out["helixCount"], 13 * 4 + 1, "잔기 사이마다 4 토막 + 마지막 단면")
+        self.assertEqual(out["helixHw"], [1.5], "나선 한가운데는 반폭이 일정하다")
+        self.assertLess(out["helixAxialN"], 0.15, "나선 띠의 면은 바깥(반지름 방향)을 본다 — 축 방향 성분이 거의 없다")
+        self.assertLess(out["helixOrtho"], 1e-6, "면의 법선은 띠 방향과 수직이다")
+        self.assertTrue(out["helixOuter"], "o 는 법선이 나선 바깥을 보는지를 맞게 알려 준다")
+        self.assertEqual(out["helixO"], [1])
+        self.assertEqual(out["cuts"], 1)
+        self.assertTrue(out["lastCut"], "사슬의 마지막 단면 뒤로는 잇지 않는다")
+        self.assertEqual(len(out["strandSide"]), 1, "가닥의 띠 방향이 잔기마다 뒤집히지 않는다")
+        self.assertIn(out["strandSide"][0], (1, -1), "지그재그 평면에 수직으로 눕는다")
+        self.assertLess(out["strandFlat"], 0.2, "가닥은 지그재그(±0.9 Å)를 펴서 그린다")
+        self.assertEqual(out["strandMaxHw"], out["head"], "화살촉 밑변이 가장 넓다")
+        self.assertEqual(out["tipHw"], 0, "화살촉 끝은 한 점이다")
+        self.assertEqual(out["dups"], [[out["shaft"], out["head"]]], "밑변에는 같은 자리에 몸통 · 촉 너비 단면이 둘")
+        self.assertEqual(out["strandO"], [0], "가닥에는 안팎이 없다")
+        self.assertEqual(out["loopHw"], [0], "고리는 너비 0 — 가는 관으로 그린다")
+        self.assertEqual(out["pieces"], [[0, 2], [3, 5]], "40 Å 떨어진 자리에서 끊는다")
+        self.assertEqual(out["piecesHide"], [[0, 0], [2, 2], [3, 5]], "숨긴 잔기에서도 끊는다")
+        self.assertEqual(out["hideI"], [0, 1, 2], "숨긴 잔기와 홀로 남은 잔기는 그리지 않는다")
+        self.assertEqual(out["hideCuts"], 1)
+        self.assertLess(out["qMatErr"], 1e-9, "qMat 은 qRot 과 같은 회전이다")
+        self.assertEqual([out["empty"], out["single"]], [0, 0])
 
     def test_tracks_sync_structbio_domain(self):
         src = (DOCS / "tracks-sync.js").read_text(encoding="utf-8")
