@@ -295,12 +295,20 @@
     })).sort((a, b) => b.unsolved - a.unsolved || a.subj.localeCompare(b.subj));
     const total = rows.reduce((a, r) => a + r.total, 0), solved = rows.reduce((a, r) => a + r.solved, 0);
     const newQ = Object.values(qs).filter((q) => q.created && q.created >= from && q.created <= today).length;
-    const perDay = Math.round((recentFirst / D) * 10) / 10, allPerDay = Math.round((recentAll / D) * 10) / 10;
-    const newPerDay = Math.round((newQ / D) * 10) / 10;
+    const allPerDay = Math.round((recentAll / D) * 10) / 10;
     const unsolved = total - solved;
+    const eta = digestEta(unsolved, recentFirst, newQ, D);
+    return { days: D, from, today, rows, total, solved, unsolved, recentFirst, recentAll, perDay: eta.perDay, allPerDay, newQ,
+      newPerDay: eta.newPerDay, weeks: eta.weeks, more: eta.more, min: SIG_MIN };
+  }
+  // 남은 기간 식(소화율 카드 · 주간 리포트 weekly.js 가 같이 쓴다) — 안 푼 수 · D일 동안 처음 푼 수 · 같은 D일에 새로 쌓인 수.
+  // weeks = 지금 속도로 안 푼 문항을 다 푸는 데 걸리는 주(처음 푼 것이 0 이면 null) · more = 그동안 새로 더 쌓일 수 ·
+  // stuck = 새로 쌓이는 속도가 처음 푸는 속도 이상(안 푼 문항이 줄지 않는다)
+  function digestEta(unsolved, recentFirst, newQ, D) {
+    const perDay = Math.round((recentFirst / D) * 10) / 10, newPerDay = Math.round((newQ / D) * 10) / 10;
     const weeks = recentFirst > 0 ? Math.round((unsolved / (recentFirst / D) / 7) * 10) / 10 : null;
     const more = weeks != null ? Math.round((newQ / D) * weeks * 7) : null;
-    return { days: D, from, today, rows, total, solved, unsolved, recentFirst, recentAll, perDay, allPerDay, newQ, newPerDay, weeks, more, min: SIG_MIN };
+    return { perDay, newPerDay, weeks, more, stuck: newPerDay >= perDay };
   }
   /* </answer-signals-stats> */
 
@@ -468,5 +476,5 @@
     }
   }
 
-  window.MEDKOS_ANALYTICS = { render, compute, TOPIC_KO, calibrationStats, paceStats, digestStats };
+  window.MEDKOS_ANALYTICS = { render, compute, TOPIC_KO, calibrationStats, paceStats, digestStats, digestEta };
 })();

@@ -1068,6 +1068,25 @@ a.ink-open-btn{display:inline-block; text-decoration:none; padding:7px 12px; bor
 .an-go-link{display:inline-block; padding:3px 8px; border:1px solid var(--accent-border); background:var(--accent-soft); color:var(--accent-ink); border-radius:6px; text-decoration:none; font-size:.78rem; white-space:nowrap}
 .an-go-link:hover{background:var(--accent-soft-2)}
 .an-trow{display:grid; grid-template-columns:minmax(0, 1.1fr) minmax(60px, 1fr) 48px; gap:8px; align-items:center; font-size:.85rem}
+/* ── 주간 리포트(docs/weekly.js, 2026-12-11) — 분석 화면 맨 위 #wkBox · 첫 화면 한 줄 #wkLine. 막대 · 표 · 칸은 an-* 를 그대로 쓴다 ── */
+.wk{margin:12px 0 4px; padding:12px 14px; border:1px solid var(--accent-border); border-radius:12px; background:var(--accent-soft)}
+.wk .an-kpi, .wk .an-sec{background:var(--card)}
+.wk-head{display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; justify-content:space-between; margin-bottom:10px}
+.wk-head h3{margin:0; font-size:1.02rem}
+.wk-nav{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.wk-days{grid-template-columns:repeat(7, minmax(0, 1fr)); height:96px; margin-bottom:4px}
+.wk-grid{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; margin-top:12px}
+.wk-grid .an-sec{margin-top:0}
+.wk-grid .wk-wide{grid-column:1 / -1}
+.wk .an-sig{display:table}
+.wk .an-sig th, .wk .an-sig td{white-space:normal; word-break:keep-all}
+.wk-focus{display:inline-block; padding:0 6px; border-radius:999px; background:var(--accent-soft-2); color:var(--accent-ink); font-size:.74rem; font-weight:600}
+.wk-list{margin:6px 0 0; padding-left:18px; font-size:.88rem; line-height:1.55}
+.wk-list a{color:var(--accent-ink)}
+.wk-line{margin:8px 0 0}
+.wk-line a{color:var(--accent-ink); white-space:nowrap}
+@media (max-width:860px){ .wk-grid{grid-template-columns:1fr} }
+@media (max-width:600px){ .wk{padding:10px} .wk .an-kpis{grid-template-columns:repeat(2, minmax(0, 1fr))} }
 
 /* ── 정리본 · 퀴즈 해설 3D 아틀라스 연동 링크 ── */
 .cn-atlas, .atlas-links{margin-top:12px; padding:10px 12px; background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:8px; display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px}
