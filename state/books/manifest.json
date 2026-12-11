@@ -295,9 +295,9 @@
    "retired": "2026-11-24"
   },
   "피부과": {
-   "hash": "67cbd7200100696d5371",
-   "version": 18,
-   "date": "2026-11-24",
+   "hash": "e92cb59b7633844a5c3b",
+   "version": 19,
+   "date": "2026-12-11",
    "file": "MedKOS_학습서_피부과.pdf",
    "pages": 17,
    "template_version": 13,
@@ -323,19 +323,19 @@
     "cn.derm.erythema-nodosum.underlying-cause-workup": {
      "title": "결절홍반 — 정강이 압통 결절은 원인 검사가 먼저",
      "page": 7,
-     "concept_hash": "817db24b4502cb85",
-     "concept_version": 3
+     "concept_hash": "710a907041508dc6",
+     "concept_version": 4
     },
     "cn.derm.sweet-syndrome.diagnosis": {
      "title": "스위트증후군 — 열과 아픈 부은 판, 진피 호중구",
      "page": 9,
-     "concept_hash": "c684f167bb3c76e6",
-     "concept_version": 2
+     "concept_hash": "8554c460777be4ca",
+     "concept_version": 3
     },
     "cn.derm.scabies.treat-with-contacts": {
      "title": "옴 — 증상 없는 접촉자까지 동시에 살충제로",
      "page": 12,
-     "concept_hash": "f952cfb87c7ab5a6",
+     "concept_hash": "f2137ab130521778",
      "concept_version": 3
     },
     "cn.derm.regressing-pigmented-lesion.biopsy-first": {
@@ -347,9 +347,9 @@
    },
    "drive": {
     "id": "1br_DBTd3bQT2i9WEQ_5bhd2TZq5HPPgQ",
-    "md5": "7012201f8752880920f7bb9f91b702fc",
-    "version": 18,
-    "uploaded": "2026-11-24T14:41:22+09:00"
+    "md5": "d6eec069d57a7d036025883f0a725d02",
+    "version": 19,
+    "uploaded": "2026-12-11T20:17:10+09:00"
    },
    "archive": [
     "MedKOS_학습서_피부과_v1_2026-09-22.pdf",
@@ -369,9 +369,14 @@
     "MedKOS_학습서_피부과_v15_2026-11-09.pdf",
     "MedKOS_학습서_피부과_v16_2026-11-11.pdf",
     "MedKOS_학습서_피부과_v17_2026-11-20.pdf",
-    "MedKOS_학습서_피부과_v18_2026-11-24.pdf"
+    "MedKOS_학습서_피부과_v18_2026-11-24.pdf",
+    "MedKOS_학습서_피부과_v19_2026-12-11.pdf"
    ],
-   "changes": []
+   "changes": [
+    "내용 갱신: 결절홍반 — 정강이 압통 결절은 원인 검사가 먼저 (정리본 v3 → v4)",
+    "내용 갱신: 스위트증후군 — 열과 아픈 부은 판, 진피 호중구 (정리본 v2 → v3)",
+    "내용 수정: 옴 — 증상 없는 접촉자까지 동시에 살충제로"
+   ]
   },
   "신장내과": {
    "hash": "27f48d1c403fab29fb68",
@@ -527,9 +532,9 @@
    ]
   },
   "소아청소년과": {
-   "hash": "dd5117474125b0d0b6a6",
-   "version": 20,
-   "date": "2026-11-30",
+   "hash": "e5fe54451192a95c811f",
+   "version": 21,
+   "date": "2026-12-11",
    "file": "MedKOS_학습서_소아청소년과.pdf",
    "pages": 20,
    "template_version": 13,
@@ -543,18 +548,18 @@
     "cn.peds.pertussis.infant-macrolide-choice": {
      "title": "영아 백일해 — 약은 macrolide(마크롤라이드), 어린 영아는 azithromycin(아지스로마이신)",
      "page": 3,
-     "concept_hash": "58e6e6074e18e1d7",
+     "concept_hash": "c674aa9060800489",
      "concept_version": 1
     },
     "cn.peds.kawasaki.acute-ivig": {
      "title": "가와사키병 급성기 — 면역글로불린이 중심, aspirin(아스피린)은 보조",
-     "page": 5,
+     "page": 4,
      "concept_hash": "48e5771f5bda5924",
      "concept_version": 3
     },
     "cn.peds.rheumatic-fever.secondary-prophylaxis": {
      "title": "급성 류마티스열 — 급성기 뒤엔 벤자틴 4주마다 재발 예방",
-     "page": 7,
+     "page": 6,
      "concept_hash": "e3c2cca8af9ef72e",
      "concept_version": 3
     },
@@ -579,8 +584,8 @@
     "cn.peds.stec-hus.supportive-no-antibiotics": {
      "title": "STEC 용혈요독증후군 — 지지치료, 항생제·혈장교환은 안 한다",
      "page": 14,
-     "concept_hash": "919c1b19a1963a52",
-     "concept_version": 3
+     "concept_hash": "c1435376552851cf",
+     "concept_version": 4
     },
     "cn.peds.febrile-uti.imaging-workup": {
      "title": "영아 첫 열성 요로감염 — 영상은 초음파부터, VCUG 는 조건부",
@@ -597,9 +602,9 @@
    },
    "drive": {
     "id": "1LS7tpD1YghoS8oXL3bHjGwtp0umENFev",
-    "md5": "038c2c5494ca21a724597a5851231765",
-    "version": 20,
-    "uploaded": "2026-11-30T12:02:14+09:00"
+    "md5": "3ef829a133f64e99e59209be587c508b",
+    "version": 21,
+    "uploaded": "2026-12-11T20:17:10+09:00"
    },
    "archive": [
     "MedKOS_학습서_소아청소년과_v1_2026-09-22.pdf",
@@ -621,16 +626,18 @@
     "MedKOS_학습서_소아청소년과_v17_2026-11-20.pdf",
     "MedKOS_학습서_소아청소년과_v18_2026-11-24.pdf",
     "MedKOS_학습서_소아청소년과_v19_2026-11-26.pdf",
-    "MedKOS_학습서_소아청소년과_v20_2026-11-30.pdf"
+    "MedKOS_학습서_소아청소년과_v20_2026-11-30.pdf",
+    "MedKOS_학습서_소아청소년과_v21_2026-12-11.pdf"
    ],
    "changes": [
-    "내용 수정: 메켈 게실 — 통증 없는 다량 혈변이면 과테크네튬산염 스캔"
+    "내용 수정: 영아 백일해 — 약은 macrolide(마크롤라이드), 어린 영아는 azithromycin(아지스로마이신)",
+    "내용 갱신: STEC 용혈요독증후군 — 지지치료, 항생제·혈장교환은 안 한다 (정리본 v3 → v4)"
    ]
   },
   "안과": {
-   "hash": "a18738ca228452300a67",
-   "version": 22,
-   "date": "2026-12-01",
+   "hash": "e7632ab46271c0027dae",
+   "version": 23,
+   "date": "2026-12-11",
    "file": "MedKOS_학습서_안과.pdf",
    "pages": 17,
    "template_version": 13,
@@ -650,8 +657,8 @@
     "cn.ophth.crao.arteritic-workup": {
      "title": "망막중심동맥폐쇄 — 50세 이상은 동맥염부터 가린다",
      "page": 6,
-     "concept_hash": "d4640372e89b6ffd",
-     "concept_version": 4
+     "concept_hash": "d2ab33215ce15daf",
+     "concept_version": 5
     },
     "cn.ophth.neovascular-amd.anti-vegf": {
      "title": "습성 황반변성 — 출혈·액체면 바로 VEGF 억제제",
@@ -661,9 +668,9 @@
     },
     "cn.ophth.chemical-burn.immediate-irrigation": {
      "title": "안구 화학화상 — 검사보다 세척이 먼저",
-     "page": 11,
-     "concept_hash": "9b74781b3d476ea0",
-     "concept_version": 2
+     "page": 10,
+     "concept_hash": "ede35f2323ba8546",
+     "concept_version": 3
     },
     "cn.neuro.idiopathic-intracranial-hypertension.acetazolamide": {
      "title": "특발두개내압상승 — 시력이 남으면 acetazolamide(아세타졸아마이드)",
@@ -686,9 +693,9 @@
    },
    "drive": {
     "id": "1HMJrh-xHhGTmpwSB3quvZA7vY-KBH8Fm",
-    "md5": "652619055058562fcc9f19997119e5ab",
-    "version": 22,
-    "uploaded": "2026-12-01T19:10:59+09:00"
+    "md5": "3a6538fe7269043ae9646860e1483997",
+    "version": 23,
+    "uploaded": "2026-12-11T20:17:10+09:00"
    },
    "archive": [
     "MedKOS_학습서_안과_v1_2026-09-23.pdf",
@@ -712,10 +719,12 @@
     "MedKOS_학습서_안과_v19_2026-11-16.pdf",
     "MedKOS_학습서_안과_v20_2026-11-20.pdf",
     "MedKOS_학습서_안과_v21_2026-11-24.pdf",
-    "MedKOS_학습서_안과_v22_2026-12-01.pdf"
+    "MedKOS_학습서_안과_v22_2026-12-01.pdf",
+    "MedKOS_학습서_안과_v23_2026-12-11.pdf"
    ],
    "changes": [
-    "새 단원: 특발두개내압상승 — 시력이 남으면 acetazolamide(아세타졸아마이드)"
+    "내용 갱신: 망막중심동맥폐쇄 — 50세 이상은 동맥염부터 가린다 (정리본 v4 → v5)",
+    "내용 갱신: 안구 화학화상 — 검사보다 세척이 먼저 (정리본 v2 → v3)"
    ]
   },
   "정형외과": {
@@ -859,9 +868,9 @@
    ]
   },
   "외과": {
-   "hash": "26d63e6d4c1e30dea108",
-   "version": 19,
-   "date": "2026-12-10",
+   "hash": "d4a2e78a4ee77c513984",
+   "version": 20,
+   "date": "2026-12-11",
    "file": "MedKOS_학습서_외과.pdf",
    "pages": 13,
    "template_version": 13,
@@ -881,8 +890,8 @@
     "cn.gs.acute-cholecystitis.grade2-early-lc": {
      "title": "급성 담석 담낭염 — 등급과 수술 위험이 처치를 정한다",
      "page": 4,
-     "concept_hash": "92c7bb892cdd9a38",
-     "concept_version": 5
+     "concept_hash": "429b2e39524fbfc2",
+     "concept_version": 6
     },
     "cn.gs.papillary-thyroid-carcinoma.surgical-extent-n1a": {
      "title": "유두갑상선암 — 림프절 전이 구역이 수술 범위를 정한다",
@@ -905,9 +914,9 @@
    },
    "drive": {
     "id": "1335KMhzaApEdEoziUFPsZh6DBWmEodmN",
-    "md5": "c50f578e9ffcf55a8db1840ae526354c",
-    "version": 19,
-    "uploaded": "2026-12-10T19:01:21+09:00"
+    "md5": "20360d989c4803bf24f86c72c2d4ad43",
+    "version": 20,
+    "uploaded": "2026-12-11T20:17:10+09:00"
    },
    "archive": [
     "MedKOS_학습서_외과_v1_2026-09-23.pdf",
@@ -928,16 +937,17 @@
     "MedKOS_학습서_외과_v16_2026-12-05.pdf",
     "MedKOS_학습서_외과_v17_2026-12-07.pdf",
     "MedKOS_학습서_외과_v18_2026-12-08.pdf",
-    "MedKOS_학습서_외과_v19_2026-12-10.pdf"
+    "MedKOS_학습서_외과_v19_2026-12-10.pdf",
+    "MedKOS_학습서_외과_v20_2026-12-11.pdf"
    ],
    "changes": [
-    "새 단원: 재급식 증후군 — 천천히 시작하고 인·칼륨·마그네슘을 본다"
+    "내용 갱신: 급성 담석 담낭염 — 등급과 수술 위험이 처치를 정한다 (정리본 v5 → v6)"
    ]
   },
   "산부인과": {
-   "hash": "87b86a5c6c4c5820b763",
-   "version": 28,
-   "date": "2026-12-08",
+   "hash": "f90bf922ecc3a0fff1a7",
+   "version": 29,
+   "date": "2026-12-11",
    "file": "MedKOS_학습서_산부인과.pdf",
    "pages": 55,
    "template_version": 13,
@@ -975,8 +985,8 @@
     "cn.obgyn.pcos-infertility.ovulation-induction": {
      "title": "다낭성 난소 증후군 불임 — letrozole(레트로졸)부터 단계로 올린다",
      "page": 11,
-     "concept_hash": "1cb909b218723ac8",
-     "concept_version": 4
+     "concept_hash": "929241710d0d257d",
+     "concept_version": 5
     },
     "cn.obgyn.menopause.hormone-therapy-decision": {
      "title": "폐경 호르몬 치료 — 증상·나이·금기로 정한다",
@@ -1107,9 +1117,9 @@
    },
    "drive": {
     "id": "1ZcYVITkpTWEk8WTWSawn_IS-QxbuiTfL",
-    "md5": "613fb5a3e1f995d4c9bcdcd884956862",
-    "version": 28,
-    "uploaded": "2026-12-08T16:21:48+09:00"
+    "md5": "4d5a81df70ab45b59e8dd66d9ad9fb1b",
+    "version": 29,
+    "uploaded": "2026-12-11T20:17:10+09:00"
    },
    "archive": [
     "MedKOS_학습서_산부인과_v1_2026-09-23.pdf",
@@ -1139,9 +1149,12 @@
     "MedKOS_학습서_산부인과_v25_2026-11-29.pdf",
     "MedKOS_학습서_산부인과_v26_2026-12-04.pdf",
     "MedKOS_학습서_산부인과_v27_2026-12-05.pdf",
-    "MedKOS_학습서_산부인과_v28_2026-12-08.pdf"
+    "MedKOS_학습서_산부인과_v28_2026-12-08.pdf",
+    "MedKOS_학습서_산부인과_v29_2026-12-11.pdf"
    ],
-   "changes": []
+   "changes": [
+    "내용 갱신: 다낭성 난소 증후군 불임 — letrozole(레트로졸)부터 단계로 올린다 (정리본 v4 → v5)"
+   ]
   },
   "정신건강의학과": {
    "hash": "b3a30939a2d6c300f8e0",
@@ -1215,11 +1228,11 @@
    ]
   },
   "류마티스내과": {
-   "hash": "3ef0d747b51a1c2ba090",
-   "version": 40,
-   "date": "2026-11-24",
+   "hash": "170b0fab8d047d911682",
+   "version": 41,
+   "date": "2026-12-11",
    "file": "MedKOS_학습서_류마티스내과.pdf",
-   "pages": 59,
+   "pages": 60,
    "template_version": 13,
    "units": {
     "cn.rheum.autoimmunity.autoantibody-injury-mechanism": {
@@ -1237,14 +1250,14 @@
     "cn.rheum.sle.mild-disease-hydroxychloroquine": {
      "title": "전신홍반루푸스 — 치료 강도는 장기 침범이 정한다",
      "page": 5,
-     "concept_hash": "4bdda9c492a1addd",
-     "concept_version": 2
+     "concept_hash": "b83e6170f9c688d0",
+     "concept_version": 3
     },
     "cn.rheum.antiphospholipid-syndrome.diagnosis-criteria": {
      "title": "항인지질항체증후군 — 혈전·임신 이환에 지속 항체",
      "page": 8,
-     "concept_hash": "f692b5ff2c9aacac",
-     "concept_version": 2
+     "concept_hash": "bda33bd6bc1fcb11",
+     "concept_version": 3
     },
     "cn.rheum.rheumatoid-arthritis.methotrexate-anchor": {
      "title": "류마티스관절염 — 첫 DMARD 는 methotrexate(메토트렉세이트), 안 되면 병용",
@@ -1254,7 +1267,7 @@
     },
     "cn.rheum.methotrexate-toxicity.leucovorin-rescue": {
      "title": "methotrexate(메토트렉세이트) 독성 — leucovorin(류코보린)이 효소 차단을 우회한다",
-     "page": 12,
+     "page": 11,
      "concept_hash": "fc70fff2cac58586",
      "concept_version": 1
     },
@@ -1267,7 +1280,7 @@
     "cn.path.scleroderma-renal-crisis.hyperplastic-arteriolosclerosis": {
      "title": "경피증 신장 위기 — 병변은 사구체가 아닌 소동맥",
      "page": 15,
-     "concept_hash": "9e39fadf17930065",
+     "concept_hash": "e80998b59d2f0ffb",
      "concept_version": 2
     },
     "cn.rheum.scleroderma-renal-crisis.ace-inhibitor": {
@@ -1285,8 +1298,8 @@
     "cn.rheum.axial-spa.nsaid-failure-biologic": {
      "title": "축성 척추관절염 — NSAID 둘 실패 뒤엔 TNF·IL-17 억제제",
      "page": 20,
-     "concept_hash": "1924d396b0fdfb26",
-     "concept_version": 3
+     "concept_hash": "aafbd733df4f3b73",
+     "concept_version": 4
     },
     "cn.ortho.axial-spondyloarthritis.sacroiliac-mri": {
      "title": "축성 척추관절염 — X선 정상이면 엉치엉덩관절 MRI",
@@ -1297,7 +1310,7 @@
     "cn.rheum.cryoglobulinemic-vasculitis.hcv-daa": {
      "title": "HCV 크리오글로불린혈증 혈관염 — 먼저 바이러스를 없앤다",
      "page": 24,
-     "concept_hash": "77fb2ea8c225d4a8",
+     "concept_hash": "2349c88a4801ee7c",
      "concept_version": 3
     },
     "cn.rheum.iga-vasculitis.diagnosis": {
@@ -1309,8 +1322,8 @@
     "cn.rheum.giant-cell-arteritis.steroids-before-biopsy": {
      "title": "거대세포동맥염 — 의심되면 생검 전에 스테로이드부터",
      "page": 29,
-     "concept_hash": "36db8f06087016bc",
-     "concept_version": 2
+     "concept_hash": "a3032d837afa610f",
+     "concept_version": 3
     },
     "cn.rheum.polyarteritis-nodosa.tissue-diagnosis": {
      "title": "결절다발동맥염 — 확진은 증상 있는 침범 조직의 생검",
@@ -1327,14 +1340,14 @@
     "cn.rheum.behcet.clinical-diagnosis": {
      "title": "베체트병 — 재발 구강궤양에 둘을 더해 임상으로 진단",
      "page": 34,
-     "concept_hash": "99114229c6440e61",
-     "concept_version": 2
+     "concept_hash": "c37133117ebe9723",
+     "concept_version": 3
     },
     "cn.rheum.dermatomyositis.malignancy-screening": {
      "title": "성인 피부근염 — 진단 뒤 다음 검사는 암 선별",
      "page": 36,
-     "concept_hash": "53f95bec856a6034",
-     "concept_version": 1
+     "concept_hash": "ecc6201e65d06ba0",
+     "concept_version": 2
     },
     "cn.rheum.relapsing-polychondritis.clinical-diagnosis": {
      "title": "재발성 다발연골염 — 귓불을 남기는 귀 연골염",
@@ -1374,46 +1387,46 @@
     },
     "cn.rheum.cppd.crystal-diagnosis": {
      "title": "가성통풍 — 약한 양성 복굴절 마름모 결정",
-     "page": 49,
+     "page": 50,
      "concept_hash": "b80334e0828d60e6",
      "concept_version": 2
     },
     "cn.rheum.gout.hla-b5801-before-allopurinol": {
      "title": "통풍 — allopurinol(알로푸리놀) 전 HLA-B*58:01 검사",
      "page": 51,
-     "concept_hash": "1c3a85b4be944c24",
-     "concept_version": 1
+     "concept_hash": "703dee9959456602",
+     "concept_version": 2
     },
     "cn.pharm.thiopurine-interaction.xanthine-oxidase-inhibition": {
      "title": "티오퓨린 + allopurinol(알로푸리놀) — 막힌 불활성 출구",
-     "page": 52,
-     "concept_hash": "70d9a8be6d32a3cd",
-     "concept_version": 1
+     "page": 53,
+     "concept_hash": "ac681578a1943832",
+     "concept_version": 2
     },
     "cn.rheum.fibromyalgia.exercise-first-treatment": {
      "title": "섬유근육통 — 운동이 먼저, 약은 증상 영역에 맞춘다",
-     "page": 54,
+     "page": 55,
      "concept_hash": "aff66350ed093694",
      "concept_version": 1
     },
     "cn.rheum.hemochromatosis-arthropathy.iron-studies": {
      "title": "혈색소증 관절병증 — 2·3번째 MCP 면 철 검사",
-     "page": 56,
+     "page": 57,
      "concept_hash": "5bc6f8cdb190f91d",
      "concept_version": 1
     },
     "cn.rheum.painful-shoulder.capsulitis-vs-rotator-cuff": {
      "title": "아픈 어깨 — 수동 운동까지 막히면 유착관절낭염",
-     "page": 58,
+     "page": 59,
      "concept_hash": "1a3d6fb8ae2a3664",
      "concept_version": 1
     }
    },
    "drive": {
     "id": "1bMn7YS1TkXeRY1yabdpincLBViYOsmjN",
-    "md5": "ff87d50ee35e7005c5aead32c69a5f32",
-    "version": 40,
-    "uploaded": "2026-11-24T14:41:22+09:00"
+    "md5": "ee5d15a788488af39440d874a2af5339",
+    "version": 41,
+    "uploaded": "2026-12-11T20:17:10+09:00"
    },
    "archive": [
     "MedKOS_학습서_류마티스내과_v1_2026-09-23.pdf",
@@ -1455,12 +1468,20 @@
     "MedKOS_학습서_류마티스내과_v37_2026-11-10.pdf",
     "MedKOS_학습서_류마티스내과_v38_2026-11-16.pdf",
     "MedKOS_학습서_류마티스내과_v39_2026-11-20.pdf",
-    "MedKOS_학습서_류마티스내과_v40_2026-11-24.pdf"
+    "MedKOS_학습서_류마티스내과_v40_2026-11-24.pdf",
+    "MedKOS_학습서_류마티스내과_v41_2026-12-11.pdf"
    ],
    "changes": [
+    "내용 갱신: 전신홍반루푸스 — 치료 강도는 장기 침범이 정한다 (정리본 v2 → v3)",
+    "내용 갱신: 항인지질항체증후군 — 혈전·임신 이환에 지속 항체 (정리본 v2 → v3)",
     "내용 수정: 경피증 신장 위기 — 병변은 사구체가 아닌 소동맥",
+    "내용 갱신: 축성 척추관절염 — NSAID 둘 실패 뒤엔 TNF·IL-17 억제제 (정리본 v3 → v4)",
     "내용 수정: HCV 크리오글로불린혈증 혈관염 — 먼저 바이러스를 없앤다",
-    "내용 수정: 티오퓨린 + allopurinol(알로푸리놀) — 막힌 불활성 출구"
+    "내용 갱신: 거대세포동맥염 — 의심되면 생검 전에 스테로이드부터 (정리본 v2 → v3)",
+    "내용 갱신: 베체트병 — 재발 구강궤양에 둘을 더해 임상으로 진단 (정리본 v2 → v3)",
+    "내용 갱신: 성인 피부근염 — 진단 뒤 다음 검사는 암 선별 (정리본 v1 → v2)",
+    "내용 갱신: 통풍 — allopurinol(알로푸리놀) 전 HLA-B*58:01 검사 (정리본 v1 → v2)",
+    "내용 갱신: 티오퓨린 + allopurinol(알로푸리놀) — 막힌 불활성 출구 (정리본 v1 → v2)"
    ]
   },
   "호흡기내과": {
@@ -1548,9 +1569,9 @@
    ]
   },
   "응급의학과": {
-   "hash": "859dbf6be73e7de670d2",
-   "version": 14,
-   "date": "2026-12-01",
+   "hash": "73bbbd25c5cc50870d28",
+   "version": 15,
+   "date": "2026-12-11",
    "file": "MedKOS_학습서_응급의학과.pdf",
    "pages": 25,
    "template_version": 13,
@@ -1588,7 +1609,7 @@
     "cn.pharm.methanol-poisoning.fomepizole-mechanism": {
      "title": "메탄올 중독 — 해독제는 첫 효소 ADH 를 막는다",
      "page": 15,
-     "concept_hash": "9bcc62fa3267ff6c",
+     "concept_hash": "2dee4d8eaab2157c",
      "concept_version": 1
     },
     "cn.em.beta-blocker-overdose.glucagon-mechanism": {
@@ -1600,8 +1621,8 @@
     "cn.em.tca-overdose.sodium-bicarbonate": {
      "title": "삼환계 항우울제 중독 — 넓은 QRS 는 sodium bicarbonate(탄산수소나트륨)",
      "page": 19,
-     "concept_hash": "8d04b5de227270ba",
-     "concept_version": 2
+     "concept_hash": "7d572f910a25a723",
+     "concept_version": 3
     },
     "cn.em.trauma-primary-survey.next-priority-intervention": {
      "title": "다발 외상 — 막힌 칸부터, 대량 외출혈은 먼저",
@@ -1618,9 +1639,9 @@
    },
    "drive": {
     "id": "1S7N9djypAYSmyZfPYF_aLoSKUw8qRa87",
-    "md5": "3f4f763bc9e95d1aa19a17cbd98aed6d",
-    "version": 14,
-    "uploaded": "2026-12-01T19:10:59+09:00"
+    "md5": "87731298395c5159a9c6553b9a909d38",
+    "version": 15,
+    "uploaded": "2026-12-11T20:17:10+09:00"
    },
    "archive": [
     "MedKOS_학습서_응급의학과_v1_2026-09-25.pdf",
@@ -1636,16 +1657,18 @@
     "MedKOS_학습서_응급의학과_v11_2026-11-20.pdf",
     "MedKOS_학습서_응급의학과_v12_2026-11-24.pdf",
     "MedKOS_학습서_응급의학과_v13_2026-11-25.pdf",
-    "MedKOS_학습서_응급의학과_v14_2026-12-01.pdf"
+    "MedKOS_학습서_응급의학과_v14_2026-12-01.pdf",
+    "MedKOS_학습서_응급의학과_v15_2026-12-11.pdf"
    ],
    "changes": [
-    "새 단원: 삼환계 항우울제 중독 — 넓은 QRS 는 sodium bicarbonate(탄산수소나트륨)"
+    "내용 수정: 메탄올 중독 — 해독제는 첫 효소 ADH 를 막는다",
+    "내용 갱신: 삼환계 항우울제 중독 — 넓은 QRS 는 sodium bicarbonate(탄산수소나트륨) (정리본 v2 → v3)"
    ]
   },
   "내분비내과": {
-   "hash": "d7f9337b8009561edca9",
-   "version": 20,
-   "date": "2026-12-04",
+   "hash": "48f80d6ee32ffc834c8e",
+   "version": 21,
+   "date": "2026-12-11",
    "file": "MedKOS_학습서_내분비내과.pdf",
    "pages": 21,
    "template_version": 13,
@@ -1653,13 +1676,13 @@
     "cn.endo.thyroid-hormone-synthesis.thyroglobulin-colloid-localization": {
      "title": "갑상샘 IHC — 콜로이드를 채우면 타이로글로불린",
      "page": 2,
-     "concept_hash": "72272d9a7ed3ef36",
+     "concept_hash": "2d5ec2554003a91b",
      "concept_version": 3
     },
     "cn.endo.thyroid-follicular-cell.tsh-target": {
      "title": "갑상샘 여포세포 — 염색 세포를 직접 움직이는 것은 TSH",
      "page": 5,
-     "concept_hash": "d9d6822ad4ca4af9",
+     "concept_hash": "43e5cc331e09df1e",
      "concept_version": 2
     },
     "cn.endo.thyroid-nodule.low-tsh-scan-first": {
@@ -1689,7 +1712,7 @@
     "cn.endo.hhs.initial-fluid-resuscitation": {
      "title": "HHS — 첫 치료는 인슐린이 아니라 등장식염수",
      "page": 14,
-     "concept_hash": "fc6158062f5ad8a3",
+     "concept_hash": "2be6966a79ed93f2",
      "concept_version": 3
     },
     "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism": {
@@ -1713,9 +1736,9 @@
    },
    "drive": {
     "id": "1U11Wq5DUj1tmgEpmmngQzH4YpOQ99JjM",
-    "md5": "05a3f9d1fda648adf8185de3035e18e8",
-    "version": 20,
-    "uploaded": "2026-12-04T19:54:07+09:00"
+    "md5": "79b0a016a522c6e3d95c5e6a2c40384f",
+    "version": 21,
+    "uploaded": "2026-12-11T20:17:10+09:00"
    },
    "archive": [
     "MedKOS_학습서_내분비내과_v1_2026-09-25.pdf",
@@ -1737,18 +1760,21 @@
     "MedKOS_학습서_내분비내과_v17_2026-11-30.pdf",
     "MedKOS_학습서_내분비내과_v18_2026-12-01.pdf",
     "MedKOS_학습서_내분비내과_v19_2026-12-04.pdf",
-    "MedKOS_학습서_내분비내과_v20_2026-12-04.pdf"
+    "MedKOS_학습서_내분비내과_v20_2026-12-04.pdf",
+    "MedKOS_학습서_내분비내과_v21_2026-12-11.pdf"
    ],
    "changes": [
-    "내용 갱신: HHS — 첫 치료는 인슐린이 아니라 등장식염수 (정리본 v2 → v3)"
+    "내용 수정: 갑상샘 IHC — 콜로이드를 채우면 타이로글로불린",
+    "내용 수정: 갑상샘 여포세포 — 염색 세포를 직접 움직이는 것은 TSH",
+    "내용 수정: HHS — 첫 치료는 인슐린이 아니라 등장식염수"
    ]
   },
   "혈액종양내과": {
-   "hash": "3130e188d427bf07218b",
-   "version": 15,
-   "date": "2026-12-03",
+   "hash": "3eaa1639c0d4fb78a5eb",
+   "version": 16,
+   "date": "2026-12-11",
    "file": "MedKOS_학습서_혈액종양내과.pdf",
-   "pages": 17,
+   "pages": 18,
    "template_version": 13,
    "units": {
     "cn.onc.her2-breast-cancer.trastuzumab-baseline-echo": {
@@ -1766,7 +1792,7 @@
     "cn.neuro.glioblastoma.ring-enhancing-diagnosis": {
      "title": "교모세포종 — 축내 종괴 + 두꺼운 고리 조영",
      "page": 6,
-     "concept_hash": "5b471f266cc85db6",
+     "concept_hash": "5e8924ab5ad254c2",
      "concept_version": 2
     },
     "cn.path.ihc-lineage-markers.gata3-breast-urothelial-origin": {
@@ -1777,46 +1803,46 @@
     },
     "cn.heme.iron-deficiency-anemia.bidirectional-endoscopy": {
      "title": "철결핍 빈혈 — 남성은 위·대장 내시경을 함께",
-     "page": 10,
+     "page": 11,
      "concept_hash": "42c16c6ec988c36c",
      "concept_version": 1
     },
     "cn.heme.iron-deficiency-anemia.iv-iron-indication": {
      "title": "철결핍빈혈 — 경구 불내성·수술 임박이면 정맥 철분",
-     "page": 11,
+     "page": 12,
      "concept_hash": "94820a1299db7d26",
      "concept_version": 1
     },
     "cn.heme.pnh.flow-cytometry-diagnosis": {
      "title": "PNH — 용혈 · 혈구감소 · 혈전이면 유세포분석",
-     "page": 13,
+     "page": 14,
      "concept_hash": "7dc3737c33d17086",
      "concept_version": 1
     },
     "cn.heme.apl.immediate-atra": {
      "title": "급성 전골수구 백혈병 — 의심되면 확진 전 ATRA",
-     "page": 14,
-     "concept_hash": "d7fea5d683791f1f",
-     "concept_version": 2
+     "page": 15,
+     "concept_hash": "0df92e60ba29ec96",
+     "concept_version": 3
     },
     "cn.heme.ttp.immediate-plasma-exchange": {
      "title": "혈전성 혈소판감소자색반병 — 결과 전에 혈장교환",
-     "page": 15,
-     "concept_hash": "9553292e474a279e",
+     "page": 16,
+     "concept_hash": "0a7fc2cb8a8f7867",
      "concept_version": 2
     },
     "cn.hem.vitamin-k-deficiency.factor-v-vs-vii": {
      "title": "Oozing at a Central Line Site and Blood in the Urine in the Third Week of Hospital Antibiotics in a Man in His Early Sixties Who Barely Ate after Surgery",
-     "page": 17,
+     "page": 18,
      "concept_hash": null,
      "concept_version": null
     }
    },
    "drive": {
     "id": "1deFd_j5r6G_Z3gOUIDyMxTTPxDRastUS",
-    "md5": "09e36647e41c6398649cd5c8788e3b6b",
-    "version": 15,
-    "uploaded": "2026-12-03T02:03:34+09:00"
+    "md5": "48954cf8373a717f7ebe545e58ffa4d2",
+    "version": 16,
+    "uploaded": "2026-12-11T20:17:10+09:00"
    },
    "archive": [
     "MedKOS_학습서_혈액종양내과_v1_2026-09-25.pdf",
@@ -1833,10 +1859,13 @@
     "MedKOS_학습서_혈액종양내과_v12_2026-11-26.pdf",
     "MedKOS_학습서_혈액종양내과_v13_2026-11-27.pdf",
     "MedKOS_학습서_혈액종양내과_v14_2026-12-01.pdf",
-    "MedKOS_학습서_혈액종양내과_v15_2026-12-03.pdf"
+    "MedKOS_학습서_혈액종양내과_v15_2026-12-03.pdf",
+    "MedKOS_학습서_혈액종양내과_v16_2026-12-11.pdf"
    ],
    "changes": [
-    "새 단원: Oozing at a Central Line Site and Blood in the Urine in the Third Week of Hospital Antibiotics in a Man in His Early Sixties Who Barely Ate after Surgery"
+    "내용 수정: 교모세포종 — 축내 종괴 + 두꺼운 고리 조영",
+    "내용 갱신: 급성 전골수구 백혈병 — 의심되면 확진 전 ATRA (정리본 v2 → v3)",
+    "내용 수정: 혈전성 혈소판감소자색반병 — 결과 전에 혈장교환"
    ]
   },
   "알레르기내과": {
@@ -1919,9 +1948,9 @@
    "retired": "2026-11-24"
   },
   "감염내과": {
-   "hash": "e49975bc31025675475b",
-   "version": 24,
-   "date": "2026-12-07",
+   "hash": "f3cdf56e4c1a7949d093",
+   "version": 25,
+   "date": "2026-12-11",
    "file": "MedKOS_학습서_감염내과.pdf",
    "pages": 20,
    "template_version": 13,
@@ -1941,7 +1970,7 @@
     "cn.derm.ssss.antistaphylococcal-therapy": {
      "title": "포도알균 열상피부증후군 — 스테로이드 말고 균을 친다",
      "page": 6,
-     "concept_hash": "ba0ad13482d85bd2",
+     "concept_hash": "3a5c12b7afd066d4",
      "concept_version": 3
     },
     "cn.id.legionella-pneumonia.urinary-antigen-diagnosis": {
@@ -1995,9 +2024,9 @@
    },
    "drive": {
     "id": "17y_t3MJ8FEmptH1TKsbhSbqOS8o6o0II",
-    "md5": "94fba9e7101167ea50bfd6ffaa9d7504",
-    "version": 24,
-    "uploaded": "2026-12-07T11:51:04+09:00"
+    "md5": "7e85c780901006a2529a0cd168bedfe0",
+    "version": 25,
+    "uploaded": "2026-12-11T20:17:10+09:00"
    },
    "archive": [
     "MedKOS_학습서_감염내과_v1_2026-09-25.pdf",
@@ -2023,16 +2052,17 @@
     "MedKOS_학습서_감염내과_v21_2026-12-04.pdf",
     "MedKOS_학습서_감염내과_v22_2026-12-05.pdf",
     "MedKOS_학습서_감염내과_v23_2026-12-06.pdf",
-    "MedKOS_학습서_감염내과_v24_2026-12-07.pdf"
+    "MedKOS_학습서_감염내과_v24_2026-12-07.pdf",
+    "MedKOS_학습서_감염내과_v25_2026-12-11.pdf"
    ],
    "changes": [
-    "내용 갱신: 삼일열 말라리아 — 접경 여름 노출 + 48시간 주기 열 (정리본 v1 → v2)"
+    "내용 수정: 포도알균 열상피부증후군 — 스테로이드 말고 균을 친다"
    ]
   },
   "소화기내과": {
-   "hash": "7f73c9ee80287f8f1d0a",
-   "version": 21,
-   "date": "2026-12-04",
+   "hash": "6096dfff0977007d0077",
+   "version": 22,
+   "date": "2026-12-11",
    "file": "MedKOS_학습서_소화기내과.pdf",
    "pages": 14,
    "template_version": 13,
@@ -2052,8 +2082,8 @@
     "cn.gs.diverticular-abscess.percutaneous-drainage": {
      "title": "게실 농양 — 큰 농양·안정이면 경피 배농",
      "page": 5,
-     "concept_hash": "dd08285d0193dc56",
-     "concept_version": 2
+     "concept_hash": "fc7c7d29037501a0",
+     "concept_version": 3
     },
     "cn.gi.acetaminophen-toxicity.nac-mechanism": {
      "title": "acetaminophen(아세트아미노펜) 중독 — NAC 는 글루타티온을 다시 채운다",
@@ -2070,8 +2100,8 @@
     "cn.path.hepatic-congestion.zone3-mechanism": {
      "title": "육두구 간 — 중심정맥 주위(zone 3)가 먼저 다치는 이유",
      "page": 10,
-     "concept_hash": "d37cee09f4499e89",
-     "concept_version": 3
+     "concept_hash": "3eadbc82a29ecba9",
+     "concept_version": 4
     },
     "cn.gs.acute-pancreatitis.biliary-etiology-ultrasound": {
      "title": "급성 췌장염 — 원인 찾기의 첫 영상은 복부 초음파",
@@ -2082,9 +2112,9 @@
    },
    "drive": {
     "id": "1SqztTnF-UsEVLXq8-YDs1IDw3swDVXIW",
-    "md5": "66eadd5b11e53848d6faa79babc11103",
-    "version": 21,
-    "uploaded": "2026-12-04T19:54:07+09:00"
+    "md5": "f5ee23b40fcc09e2377383ae41adea71",
+    "version": 22,
+    "uploaded": "2026-12-11T20:17:10+09:00"
    },
    "archive": [
     "MedKOS_학습서_소화기내과_v1_2026-09-25.pdf",
@@ -2107,19 +2137,20 @@
     "MedKOS_학습서_소화기내과_v18_2026-11-25.pdf",
     "MedKOS_학습서_소화기내과_v19_2026-11-30.pdf",
     "MedKOS_학습서_소화기내과_v20_2026-12-04.pdf",
-    "MedKOS_학습서_소화기내과_v21_2026-12-04.pdf"
+    "MedKOS_학습서_소화기내과_v21_2026-12-04.pdf",
+    "MedKOS_학습서_소화기내과_v22_2026-12-11.pdf"
    ],
    "changes": [
-    "내용 갱신: 쿠싱 궤양 — 뇌손상이 미주신경으로 위산을 늘린다 (정리본 v1 → v2)",
-    "내용 갱신: 급성 췌장염 — 원인 찾기의 첫 영상은 복부 초음파 (정리본 v1 → v2)"
+    "내용 갱신: 게실 농양 — 큰 농양·안정이면 경피 배농 (정리본 v2 → v3)",
+    "내용 갱신: 육두구 간 — 중심정맥 주위(zone 3)가 먼저 다치는 이유 (정리본 v3 → v4)"
    ]
   },
   "신경과": {
-   "hash": "0501d62a68be949d18f7",
-   "version": 15,
-   "date": "2026-12-09",
+   "hash": "eb9cf551699187a16564",
+   "version": 16,
+   "date": "2026-12-11",
    "file": "MedKOS_학습서_신경과.pdf",
-   "pages": 12,
+   "pages": 14,
    "template_version": 13,
    "units": {
     "cn.neuro.acute-vestibular-syndrome.central-signs-mri": {
@@ -2143,27 +2174,33 @@
     "cn.neuro.multiple-sclerosis.dissemination-diagnosis": {
      "title": "다발경화증 — 공간·시간 파종을 모두 보여야 진단",
      "page": 6,
-     "concept_hash": "e3862a69a9cbef20",
+     "concept_hash": "58a476b5459d76d9",
      "concept_version": 3
     },
     "cn.neuro.guillain-barre.respiratory-monitoring-first": {
      "title": "길랑-바레 — 활력이 안정해도 입원·폐활량 감시가 먼저",
      "page": 9,
-     "concept_hash": "f9d7da4d85c132ba",
-     "concept_version": 2
+     "concept_hash": "524bb3933416d9b1",
+     "concept_version": 3
     },
     "cn.neuro.myasthenia-gravis.achr-antibody-diagnosis": {
      "title": "중증근무력증 — 항체로 확진하고 흉선종을 찾는다",
      "page": 11,
      "concept_hash": "8a9de6f98d115043",
      "concept_version": 1
+    },
+    "cn.neuro.myotonic-dystrophy.dm1-recognition-dna-test": {
+     "title": "근긴장디스트로피 1형 — 유전자 검사로 확진, 심전도로 전도 장애",
+     "page": 13,
+     "concept_hash": "db6d4ea770a2634c",
+     "concept_version": 1
     }
    },
    "drive": {
     "id": "13qO71iHo3gubZIEyycClaE5S3p_P4IKM",
-    "md5": "1af7c568c5a7deaffa3a180ce0c4e7bb",
-    "version": 15,
-    "uploaded": "2026-12-09T15:08:19+09:00"
+    "md5": "cd33e38e6feb2680f3e2c4ff433a1024",
+    "version": 16,
+    "uploaded": "2026-12-11T20:17:10+09:00"
    },
    "archive": [
     "MedKOS_학습서_신경과_v1_2026-09-25.pdf",
@@ -2180,16 +2217,19 @@
     "MedKOS_학습서_신경과_v12_2026-11-29.pdf",
     "MedKOS_학습서_신경과_v13_2026-11-30.pdf",
     "MedKOS_학습서_신경과_v14_2026-12-01.pdf",
-    "MedKOS_학습서_신경과_v15_2026-12-09.pdf"
+    "MedKOS_학습서_신경과_v15_2026-12-09.pdf",
+    "MedKOS_학습서_신경과_v16_2026-12-11.pdf"
    ],
    "changes": [
-    "새 단원: 중증근무력증 — 항체로 확진하고 흉선종을 찾는다"
+    "내용 수정: 다발경화증 — 공간·시간 파종을 모두 보여야 진단",
+    "내용 갱신: 길랑-바레 — 활력이 안정해도 입원·폐활량 감시가 먼저 (정리본 v2 → v3)",
+    "새 단원: 근긴장디스트로피 1형 — 유전자 검사로 확진, 심전도로 전도 장애"
    ]
   },
   "비뇨의학과": {
-   "hash": "0091641cb40d8b452e0e",
-   "version": 7,
-   "date": "2026-11-24",
+   "hash": "f30039d4e50d4163b888",
+   "version": 8,
+   "date": "2026-12-11",
    "file": "MedKOS_학습서_비뇨의학과.pdf",
    "pages": 4,
    "template_version": 13,
@@ -2197,15 +2237,15 @@
     "cn.uro.testis-histology.leydig-lh-target": {
      "title": "고환 조직 — 관 사이 간질세포는 LH, 관 안 세르톨리는 FSH",
      "page": 2,
-     "concept_hash": "642094aaec4df66e",
+     "concept_hash": "3034046935f1911b",
      "concept_version": 3
     }
    },
    "drive": {
     "id": "1RV2zyMBw8OO3rtrSfsIgW0Fm1Whmiu6T",
-    "md5": "8d72e9b213a8c568b8d3f940cbff977d",
-    "version": 7,
-    "uploaded": "2026-11-24T14:41:22+09:00"
+    "md5": "777226687b32a51fe040d5066860c0bb",
+    "version": 8,
+    "uploaded": "2026-12-11T20:17:10+09:00"
    },
    "archive": [
     "MedKOS_학습서_비뇨의학과_v1_2026-09-25.pdf",
@@ -2214,9 +2254,12 @@
     "MedKOS_학습서_비뇨의학과_v4_2026-09-28.pdf",
     "MedKOS_학습서_비뇨의학과_v5_2026-10-16.pdf",
     "MedKOS_학습서_비뇨의학과_v6_2026-11-20.pdf",
-    "MedKOS_학습서_비뇨의학과_v7_2026-11-24.pdf"
+    "MedKOS_학습서_비뇨의학과_v7_2026-11-24.pdf",
+    "MedKOS_학습서_비뇨의학과_v8_2026-12-11.pdf"
    ],
-   "changes": []
+   "changes": [
+    "내용 수정: 고환 조직 — 관 사이 간질세포는 LH, 관 안 세르톨리는 FSH"
+   ]
   },
   "Obstetrics and Gynecology": {
    "hash": "ec2904169d3b2f5989b6",
@@ -2398,9 +2441,9 @@
    ]
   },
   "순환기내과 1권": {
-   "hash": "a04e94e6cc30ecd8737e",
-   "version": 8,
-   "date": "2026-12-06",
+   "hash": "e91df1f7b10651f99ce5",
+   "version": 9,
+   "date": "2026-12-11",
    "file": "MedKOS_학습서_순환기내과_1권.pdf",
    "pages": 76,
    "template_version": 13,
@@ -2456,8 +2499,8 @@
     "cn.cardio.incomplete-rbbb.preop-proceed-surgery": {
      "title": "수술 전 불완전 우각차단 — 증상·운동능력이 검사를 정한다",
      "page": 14,
-     "concept_hash": "a9f83809ac2d6f6e",
-     "concept_version": 2
+     "concept_hash": "d3708ae304d29abf",
+     "concept_version": 3
     },
     "cn.cardio.complete-rbbb.ecg-recognition": {
      "title": "완전 우각차단 — 넓은 QRS·V1 rsR′·V6 넓은 S",
@@ -2474,14 +2517,14 @@
     "cn.cardio.left-anterior-fascicular-block.ecg-recognition": {
      "title": "좌각전섬유속차단 — 좁은 QRS 의 심한 좌축편위",
      "page": 20,
-     "concept_hash": "05999e16e24074e0",
-     "concept_version": 2
+     "concept_hash": "f25ab6fdee1a3383",
+     "concept_version": 3
     },
     "cn.cardio.qrs-axis.limb-lead-polarity": {
      "title": "평균 QRS 전기축 — I·aVF 극성으로 사분면을 정한다",
-     "page": 21,
-     "concept_hash": "9c8e6a59404198bd",
-     "concept_version": 5
+     "page": 22,
+     "concept_hash": "32cf9111ed2423d0",
+     "concept_version": 6
     },
     "cn.cardio.ischemic-ecg-localization.culprit-artery": {
      "title": "허혈 심전도 위치 — 유도로 책임 혈관을 고른다",
@@ -2552,8 +2595,8 @@
     "cn.cardio.atrial-flutter.stable-rate-control-first": {
      "title": "심방조동 — 안정하면 심박수 조절이 먼저다",
      "page": 43,
-     "concept_hash": "aa9008e1707014be",
-     "concept_version": 3
+     "concept_hash": "2241b4a4fa32a53e",
+     "concept_version": 4
     },
     "cn.cardio.atrial-fibrillation.hfref-rate-control-drug": {
      "title": "심방세동 + 박출률 감소 — diltiazem(딜티아젬)·verapamil(베라파밀)은 금기",
@@ -2648,9 +2691,9 @@
    },
    "drive": {
     "id": "1-IBpnsVO5zKQ0mRKWPlbVZE2u2aK_BVT",
-    "md5": "5fa6807cf1079d86c9084a5250c04d7e",
-    "version": 8,
-    "uploaded": "2026-12-06T11:40:38+09:00"
+    "md5": "d3c685962d759bb5b7e40a0b690e7588",
+    "version": 9,
+    "uploaded": "2026-12-11T20:17:10+09:00"
    },
    "archive": [
     "MedKOS_학습서_순환기내과_1권_v1_2026-11-24.pdf",
@@ -2660,16 +2703,20 @@
     "MedKOS_학습서_순환기내과_1권_v5_2026-11-30.pdf",
     "MedKOS_학습서_순환기내과_1권_v6_2026-12-01.pdf",
     "MedKOS_학습서_순환기내과_1권_v7_2026-12-04.pdf",
-    "MedKOS_학습서_순환기내과_1권_v8_2026-12-06.pdf"
+    "MedKOS_학습서_순환기내과_1권_v8_2026-12-06.pdf",
+    "MedKOS_학습서_순환기내과_1권_v9_2026-12-11.pdf"
    ],
    "changes": [
-    "내용 갱신: 동부정맥 — 같은 P파, 서서히 변하는 PP (정리본 v2 → v3)"
+    "내용 갱신: 수술 전 불완전 우각차단 — 증상·운동능력이 검사를 정한다 (정리본 v2 → v3)",
+    "내용 갱신: 좌각전섬유속차단 — 좁은 QRS 의 심한 좌축편위 (정리본 v2 → v3)",
+    "내용 갱신: 평균 QRS 전기축 — I·aVF 극성으로 사분면을 정한다 (정리본 v5 → v6)",
+    "내용 갱신: 심방조동 — 안정하면 심박수 조절이 먼저다 (정리본 v3 → v4)"
    ]
   },
   "순환기내과 2권": {
-   "hash": "0e1cd16e3641d0743325",
-   "version": 8,
-   "date": "2026-12-04",
+   "hash": "07ade0bef0e49573595e",
+   "version": 9,
+   "date": "2026-12-11",
    "file": "MedKOS_학습서_순환기내과_2권.pdf",
    "pages": 14,
    "template_version": 13,
@@ -2695,21 +2742,21 @@
     "cn.cardio.aortic-dissection.impulse-control-first": {
      "title": "급성 대동맥박리 — 혈압보다 심박수·수축력을 먼저",
      "page": 9,
-     "concept_hash": "10f6a275caef5764",
-     "concept_version": 3
+     "concept_hash": "b6a08d309d8108e7",
+     "concept_version": 4
     },
     "cn.pulm.pulmonary-arterial-hypertension.rhc-confirmation": {
      "title": "폐동맥고혈압 — 확진은 우심도자술, 심초음파는 선별",
      "page": 12,
-     "concept_hash": "9b72a39bd6fda6ef",
-     "concept_version": 2
+     "concept_hash": "afaa4e02ccc2b70c",
+     "concept_version": 3
     }
    },
    "drive": {
     "id": "1aDYsZNEVp6f-PXTJzQK4tjPPpgeHk2zJ",
-    "md5": "aee43f091cc7df56d7abf3d53ccb1758",
-    "version": 8,
-    "uploaded": "2026-12-04T06:14:41+09:00"
+    "md5": "5a1b4f52e069de3341c2825ba1bc7530",
+    "version": 9,
+    "uploaded": "2026-12-11T20:17:10+09:00"
    },
    "archive": [
     "MedKOS_학습서_순환기내과_2권_v1_2026-11-24.pdf",
@@ -2719,10 +2766,12 @@
     "MedKOS_학습서_순환기내과_2권_v5_2026-11-30.pdf",
     "MedKOS_학습서_순환기내과_2권_v6_2026-12-01.pdf",
     "MedKOS_학습서_순환기내과_2권_v7_2026-12-03.pdf",
-    "MedKOS_학습서_순환기내과_2권_v8_2026-12-04.pdf"
+    "MedKOS_학습서_순환기내과_2권_v8_2026-12-04.pdf",
+    "MedKOS_학습서_순환기내과_2권_v9_2026-12-11.pdf"
    ],
    "changes": [
-    "내용 갱신: 우심실 경색 — 전부하에 기대니 질산염을 피한다 (정리본 v1 → v2)"
+    "내용 갱신: 급성 대동맥박리 — 혈압보다 심박수·수축력을 먼저 (정리본 v3 → v4)",
+    "내용 갱신: 폐동맥고혈압 — 확진은 우심도자술, 심초음파는 선별 (정리본 v2 → v3)"
    ]
   },
   "내과 총론": {
@@ -3149,13 +3198,13 @@
  },
  "index": {
   "file": "MedKOS_학습서_전체목차.pdf",
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "9b4138c239cd3d5c5458d322cb5715a3",
+   "md5": "7636e7b4ddf1421998007a6c2a757e56",
    "version": null,
-   "uploaded": "2026-12-10T19:01:21+09:00"
+   "uploaded": "2026-12-11T20:17:10+09:00"
   }
  },
- "updated": "2026-12-10"
+ "updated": "2026-12-11"
 }
