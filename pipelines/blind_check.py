@@ -43,12 +43,12 @@ from typing import Any, Iterable
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from frontmatter import load  # noqa: E402
-from learning_log import read_events  # noqa: E402  (읽기 함수만 쓴다)
+from learning_log import load_events_arg  # noqa: E402  (읽기 함수만 쓴다)
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 STORE = ROOT / "state" / "blind_checks.json"
-EVENTS = ROOT / "state" / "learning_sync" / "events.json"
+EVENTS = ROOT / "state" / "learning_sync"      # 학습 기록 폴더(기간 조각 events-*.json + 옛 events.json) — 파일 하나를 줘도 읽는다
 WRONG_DIR = ROOT / "state" / "wrong_sync"
 TEXT_EXAMS = ("kmle", "usmle")
 LETTERS = "ABCDE"
@@ -144,7 +144,7 @@ def history(events_path: Path = EVENTS, wrong_dir: Path = WRONG_DIR) -> tuple[se
     """(틀린 적 있는 문항 id, 푼 적 있는 문항 id). 학습 기록 · 오답노트는 고치지 않는다."""
     wrong: set[str] = set()
     seen: set[str] = set()
-    for e in read_events(events_path):
+    for e in load_events_arg(str(events_path)):
         if e.get("kind") != "answer" or e.get("mode") == "variant":
             continue
         q = str(e.get("qid") or "")

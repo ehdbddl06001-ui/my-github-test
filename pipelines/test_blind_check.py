@@ -157,6 +157,22 @@ def test_dump_writes_batches_without_secrets() -> None:
         assert n == 7
 
 
+def test_history_reads_period_chunks() -> None:
+    """옛 events.json 이 조각으로 옮겨진 뒤(2026-12-11 migrate)에도 틀린 문항을 찾는다 — 폴더를 주면 조각을 읽는다."""
+    import learning_log as ll
+    with tempfile.TemporaryDirectory() as d:
+        sync = Path(d) / "learning_sync"
+        sync.mkdir()
+        ll.write_to_chunks([
+            {"eid": "c1", "kind": "answer", "t": "2099-01-03T00:00:00Z", "day": "2099-01-03", "qid": "kmle-2099-0011", "ok": False},
+            {"eid": "c2", "kind": "answer", "t": "2099-01-25T00:00:00Z", "day": "2099-01-25", "qid": "kmle-2099-0012", "ok": True},
+        ], sync)
+        assert not (sync / "events.json").exists() and len(list(sync.glob("events-*.json"))) == 2
+        wrong, seen = bc.history(sync, Path(d) / "none")
+        assert wrong == {"kmle-2099-0011"}, wrong
+        assert seen == {"kmle-2099-0011", "kmle-2099-0012"}, seen
+
+
 def test_history_reads_events_and_wrong_notes() -> None:
     with tempfile.TemporaryDirectory() as d:
         ev = Path(d) / "events.json"
