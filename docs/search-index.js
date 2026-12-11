@@ -5,14 +5,14 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4851,
+  "total": 4852,
   "byType": {
+   "concept": 285,
    "structbio": 8,
    "reasoning": 2,
    "paper": 1041,
    "kmle": 2112,
    "imaging": 983,
-   "concept": 284,
    "usmle": 330,
    "ailab": 66,
    "genomics": 22,
@@ -31,7 +31,7 @@ window.MEDKOS_INDEX = {
    "Rheumatology": 158,
    "Endocrinology": 144,
    "Orthopedics": 143,
-   "General Surgery": 140,
+   "General Surgery": 141,
    "Hematology-Oncology": 140,
    "Gastroenterology": 137,
    "Pulmonology": 137,
@@ -92,13 +92,27 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "medium": 1440,
+   "medium": 1441,
    "high": 3407,
    "low": 4
   },
   "tagCount": 5716
  },
  "docs": [
+  {
+   "id": "cn.gs.surgical-site-infection.prevention-bundle",
+   "type": "concept",
+   "unit": "",
+   "topic": "General Surgery",
+   "subtopic": "수술 부위 감염 — 항생제는 절개 1시간 안, 끝나면 끊는다",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-12-12",
+   "path": "content/concepts/general-surgery/cn.gs.surgical-site-infection.prevention-bundle.md",
+   "snippet": "판단 — 왜 「1시간 안 · 수술 끝나면 중단」인가 예방 항생제가 막는 것은 수술 중에 상처로 들어오는 균이다 — 절개 시점에 조직에 있어야 하므로 절개 전 1시간 안에 준다 [[harrison 22: 147장 p.1148]]. 상처가 닫히면 예방할 오염이 더 생기지 않는다. 그래서 수술이 끝나면 바로 끊는다 [[harrison 22: 147장 p.1148]]. 다른 곳에 활동성 감염이 있으면 예정 수술 전에 먼저 치료한다 —",
+   "text": "General Surgery 수술 부위 감염 — 항생제는 절개 1시간 안, 끝나면 끊는다 수술 부위 감염 예방(surgical site infection prevention) 판단 — 왜 「1시간 안 · 수술 끝나면 중단」인가 예방 항생제가 막는 것은 수술 중에 상처로 들어오는 균이다 — 절개 시점에 조직에 있어야 하므로 절개 전 1시간 안에 준다 [[harrison 22: 147장 p.1148]]. 상처가 닫히면 예방할 오염이 더 생기지 않는다. 그래서 수술이 끝나면 바로 끊는다 [[harrison 22: 147장 p.1148]]. 다른 곳에 활동성 감염이 있으면 예정 수술 전에 먼저 치료한다 — 조절되지 않은 감염은 수술 후 감염을 늘린다 [[harrison 22: 147장 p.1147]] [[harrison 22: 147장 p.1148]]. 선택 — 근거 묶음의 항목 수술 부위 감염 예방은 수술 전 체크리스트로 한꺼번에 챙기는 근거 기반 묶음(bundle)이다 [[harrison 22: 147장 p.1147]]. 피부: 가능하면 클로르헥시딘 알코올(chlorhexidine alcohol)로 소독하고, 털은 꼭 필요할 때만 클리퍼(clipper)로 깎는다 — 면도는 피부에 미세 상처를 낸다 [[harrison 22: 147장 p.1148]]. 사람 · 공간: 머리 · 입 · 코를 덮는 복장과 소독제 손 위생, 수술실 무균과 출입 최소화 [[harrison 22: 147장 p.1148]]. 권고와 예외 응급 수술, 외상 · 방사선으로 상한 조직, 몸 다른 곳의 조절되지 않은 감염, 영양불량, 항암치료처럼 상처 치유를 해치는 상황에서는 수술 후 감염이 더 잦다 — 예정 수술이면 고칠 수 있는 것부터 고친다 [[harrison 22: 147장 p.1147]]. 예방 항생제의 약 선택과 긴 수술의 재투여 기준은 이 근거(해리슨 147장)에 없다 — 이 정리본에서는 다루지 않는다. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 147장 p.1147~1148)"
+  },
   {
    "id": "sb-mod-06",
    "type": "structbio",
