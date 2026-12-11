@@ -1,0 +1,8 @@
+{"format":"medkos-learning-events/1","period":"2026-10-b","events":[
+{"kind":"answer","qid":"imaging-2026-0344","qver":1,"exam":"imaging","objective":null,"chosen":"D","correct":"A","ok":false,"chosenText":"COVID-19 convalescent plasma","answerText":"Tocilizumab","mode":"deck","eid":"pc-haprn5-mvch7dr4-0rusi","t":"2026-10-17T14:12:34.528Z","day":"2026-10-17","device":"pc-haprn5"},
+{"kind":"view","what":"explanation","qid":"imaging-2026-0344","objective":null,"eid":"pc-haprn5-mvch7dr5-m29xt","t":"2026-10-17T14:12:34.529Z","day":"2026-10-17","device":"pc-haprn5"},
+{"kind":"answer","qid":"imaging-2026-0343","qver":1,"exam":"imaging","objective":null,"chosen":"A","correct":"A","ok":true,"chosenText":"혀를 내밀면 오른쪽으로 치우친다.","answerText":"혀를 내밀면 오른쪽으로 치우친다.","mode":"deck","eid":"pc-haprn5-mvch8ghc-emq4n","t":"2026-10-17T14:13:24.720Z","day":"2026-10-17","device":"pc-haprn5"},
+{"kind":"view","what":"explanation","qid":"imaging-2026-0343","objective":null,"eid":"pc-haprn5-mvch8ghd-rm1id","t":"2026-10-17T14:13:24.721Z","day":"2026-10-17","device":"pc-haprn5"},
+{"kind":"answer","qid":"imaging-2026-0342","qver":1,"exam":"imaging","objective":null,"chosen":"E","correct":"C","ok":false,"chosenText":"세포성 평활근종","answerText":"평활근육종","mode":"deck","eid":"pc-haprn5-mvchaau8-sp3uw","t":"2026-10-17T14:14:50.720Z","day":"2026-10-17","device":"pc-haprn5"},
+{"kind":"view","what":"explanation","qid":"imaging-2026-0342","objective":null,"eid":"pc-haprn5-mvchaau9-nh4wx","t":"2026-10-17T14:14:50.721Z","day":"2026-10-17","device":"pc-haprn5"}
+]}
