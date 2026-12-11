@@ -327,6 +327,30 @@ function renderSyncBanner() {
     "넣는 즉시 지금까지의 기록이 모두 올라갑니다.";
   el.classList.remove("hidden");
 }
+/* 학습 기록을 기기에 저장하지 못하면(저장 공간 부족 · IndexedDB 막힘 — docs/learn-store.js) 첫 화면에 크게 알린다(2026-12-11).
+   예전에는 localStorage 가 차면 저장 실패를 삼켜 기록이 조용히 사라질 길이었다. */
+function renderStoreWarn() {
+  const at = $("setup");
+  if (!at || typeof LEARN !== "object" || !LEARN.learnSyncState) return;
+  const err = LEARN.learnSyncState().saveError;
+  let el = $("learnStoreWarn");
+  if (!err) { if (el) el.classList.add("hidden"); return; }
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "learnStoreWarn";
+    el.className = "syncwarn";
+    el.setAttribute("role", "alert");
+    const p = document.createElement("p");
+    const b = document.createElement("button");
+    b.className = "small";
+    b.textContent = "학습 기록 내보내기";
+    b.onclick = () => LEARN.exportJson();
+    el.appendChild(p); el.appendChild(b);
+    at.insertBefore(el, at.firstChild);
+  }
+  el.querySelector("p").textContent = "⚠ " + err;
+  el.classList.remove("hidden");
+}
 function describeAuth() {
   const el = $("syncAuthInfo");
   if (!el) return;
@@ -378,10 +402,35 @@ function setSyncStatus(text, cls) {
   el.textContent = text;
   el.className = "muted sync " + (cls || "");
 }
-function scheduleSync() {
+/* 오답노트를 묶어서 보낸다(2026-12-11) — 예전에는 오답 하나마다 2.5초 뒤 보내 서버가 그때마다 main 에 커밋했다
+   (30일 오답 관련 커밋 252개 · 답 약 130개 — 커밋마다 Pages 빌드와 wrong-sync.yml 이 돈다). 이제 마지막 변경 뒤
+   WRONG_IDLE 조용하거나 · 덱 끝 · 나가기(syncSoon) · 화면이 가려질 때(flushOnHide) · 「지금 동기화」에 보낸다. */
+const WRONG_IDLE = 75 * 1000;
+function scheduleSync(delay) {
   if (SYNC.available === false || location.protocol === "file:") return;
+  SYNC.dirty = true;
   clearTimeout(SYNC.timer);
-  SYNC.timer = setTimeout(() => syncAll(true), 2500);
+  SYNC.timer = setTimeout(() => syncAll(true), delay == null ? WRONG_IDLE : delay);
+}
+// 덱을 끝냈을 때 · 나가기 — 안 보낸 오답 · 학습 기록을 곧 보낸다
+function syncSoon() {
+  if (SYNC.dirty) scheduleSync(300);
+  if (typeof LEARN === "object" && LEARN.syncSoon) LEARN.syncSoon();
+}
+// 화면이 가려질 때 — 아직 안 보낸 오답이 있으면 keepalive 로 바로(본문이 64 KB 를 넘으면 보통 요청 — 닫히면 다음에 켤 때 보낸다)
+function flushOnHide() {
+  if (!SYNC.dirty || SYNC.available === false || location.protocol === "file:" || typeof fetch !== "function") return;
+  clearTimeout(SYNC.timer);
+  SYNC.dirty = false;
+  SYNC_EXAMS.forEach((e) => {
+    const items = loadWrong(e), removed = loadRemoved(e);
+    if (!Object.keys(items).length && !Object.keys(removed).length) return;
+    const body = JSON.stringify({ exam: e, device: SYNC.device, items, removed });
+    fetch(SYNC.url, { method: "POST", headers: syncHeaders(), body, keepalive: body.length < 60000 })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => { if (data && data.items) { saveWrong(data.items, e); saveRemoved(data.removed || {}, e); } })
+      .catch(() => { SYNC.dirty = true; });
+  });
 }
 // 현재 덱과 영상 오답을 함께 동기화한다(영상 문항은 어느 덱에서 풀어도 wrong_imaging 에 쌓이므로).
 // 상태 줄은 마지막 덱이 아니라 **덱별 개수를 모아** 한 줄로 적는다 — 예전에는 늘 뒤에 도는 영상 결과만 남아
@@ -393,19 +442,26 @@ async function syncAll(quiet) {
   const list = SYNC_EXAMS.filter((e) => mine.indexOf(e) >= 0 || e === "imaging"
     || Object.keys(loadWrong(e)).length || Object.keys(loadRemoved(e)).length);
   if (!quiet) setSyncStatus("☁ 동기화 중…");
+  clearTimeout(SYNC.timer);
+  const wasDirty = SYNC.dirty;
+  SYNC.dirty = false;
   const parts = [];
   for (const e of list) {
     const n = await syncNow(e, true);
     if (SYNC.available === false) return;
-    if (n === null) return;                       // 실패 — 그 메시지를 그대로 둔다
+    if (n === null) { SYNC.dirty = SYNC.dirty || wasDirty; renderStoreWarn(); return; }   // 실패 — 그 메시지를 그대로 둔다
     parts.push(`${examName(e)} ${n}개`);
   }
   const t = new Date().toTimeString().slice(0, 5);
   // 학습 기록(정리본 큐가 읽는 것)은 따로 전송된다 — 실패 중이면 상태 줄에 드러낸다
   const ls = typeof LEARN === "object" && LEARN.learnSyncState ? LEARN.learnSyncState() : null;
-  const learnNote = !ls || ls.available === false ? ""
-    : ls.fails ? ` · 학습 기록 전송 실패 ${ls.fails}회(자동 재시도)` : ls.lastOk ? ` · 학습 기록 ${ls.count}건 ${ls.lastOk}` : "";
-  setSyncStatus(`☁ 오답 ${parts.join(" · ")} 동기화됨 · ${t}${learnNote}`, ls && ls.fails ? "bad" : "ok");
+  const learnNote = !ls ? ""
+    : ls.saveError ? " · ⚠ 학습 기록을 저장하지 못했습니다 — 「학습 기록 내보내기」"
+    : ls.available === false ? ""
+    : ls.fails ? ` · 학습 기록 전송 실패 ${ls.fails}회(자동 재시도)`
+    : ls.lastOk ? ` · 학습 기록 ${ls.count}건${ls.unsent ? `(안 보냄 ${ls.unsent})` : ""} ${ls.lastOk}` : "";
+  setSyncStatus(`☁ 오답 ${parts.join(" · ")} 동기화됨 · ${t}${learnNote}`, ls && (ls.fails || ls.saveError) ? "bad" : "ok");
+  renderStoreWarn();
   if (!$("setup").classList.contains("hidden")) onModeChange();   // 다른 기기의 오답이 들어왔으면 수를 다시 센다
 }
 // 반환: 동기화된 오답 수(실패·서버 없음이면 null)
@@ -1464,6 +1520,7 @@ function prevQuestion() {
 
 // 나가기 = 진행 저장 후 설정으로(나중에 '이어서 풀기'로 복귀). 완료(finish)와 구분.
 function pauseQuiz() {
+  syncSoon();                   // 나가기 — 모아 둔 오답 · 학습 기록을 곧 보낸다
   saveProgress();
   hide($("quiz"));
   show($("setup"));
@@ -1614,6 +1671,7 @@ function resumeQuiz() {
 }
 
 function finish() {
+  syncSoon();                   // 덱 끝 — 모아 둔 오답 · 학습 기록을 곧 보낸다
   clearProgress();
   hide($("quiz"));
   show($("result"));
@@ -2104,7 +2162,20 @@ function init() {
   updateWrongCount();
   window.addEventListener("online", () => { if (SYNC.available !== false) syncAll(true); });
   // 핸드폰 앱은 닫히지 않고 백그라운드에서 돌아온다 — 돌아올 때마다 한 번 맞춘다(2026-09-22)
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && SYNC.available !== false) syncAll(true); });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { flushOnHide(); return; }                // 가려지면 모아 둔 오답만 바로
+    if (SYNC.available !== false) syncAll(true);
+  });
+  // 학습 기록 저장소(learn-store.js)가 늦게 열리거나(첫 그림 뒤) 저장에 실패하면 — 수를 다시 세고 경고를 띄운다
+  document.addEventListener("medkos:learn-store", (ev) => {
+    renderStoreWarn();
+    const w = ev && ev.detail && ev.detail.what;
+    if ((w === "loaded" || w === "merge") && $("setup") && !$("setup").classList.contains("hidden")) {
+      clearTimeout(SYNC.redraw);
+      SYNC.redraw = setTimeout(() => { onModeChange(); updateReviewBadge(); }, 200);
+    }
+  });
+  renderStoreWarn();
   if ($("reviewOpenBtn")) $("reviewOpenBtn").onclick = () => renderReview();
   if ($("rvBackBtn")) $("rvBackBtn").onclick = () => { hide($("review")); show($("setup")); onModeChange(); updateReviewBadge(); };
   if ($("analyticsOpenBtn")) $("analyticsOpenBtn").onclick = () => renderAnalytics();
@@ -2159,11 +2230,22 @@ function recoverFromBrokenStart(err) {
   const at = $("setup") || document.body;
   at.insertBefore(box, at.firstChild);
 }
+/* 부팅 순서(2026-12-11): 학습 기록이 IndexedDB 로 옮겨 가서(learn-store.js) 첫 그림 전에 그것을 기다린다 —
+   안 기다리면 「안 푼 문항」 · 복습 예정 수가 빈 기록으로 한 번 그려진다. 저장소가 늦으면 BOOT_WAIT 뒤 있는 것으로 그리고,
+   열리면 medkos:learn-store 사건으로 다시 센다(init 의 듣기). */
+const BOOT_WAIT = 4000;
+function whenLearnReady() {
+  const r = typeof LEARN === "object" && LEARN.ready && typeof LEARN.ready.then === "function" ? LEARN.ready : null;
+  if (!r) return Promise.resolve();
+  return Promise.race([r, new Promise((res) => setTimeout(res, BOOT_WAIT))]).catch(() => {});
+}
 document.addEventListener("DOMContentLoaded", () => {
-  try {
-    init();
-    try { sessionStorage.removeItem(RELOAD_ONCE); } catch (e) { /* 무시 */ }
-  } catch (err) {
-    recoverFromBrokenStart(err);
-  }
+  whenLearnReady().then(() => {
+    try {
+      init();
+      try { sessionStorage.removeItem(RELOAD_ONCE); } catch (e) { /* 무시 */ }
+    } catch (err) {
+      recoverFromBrokenStart(err);
+    }
+  });
 });

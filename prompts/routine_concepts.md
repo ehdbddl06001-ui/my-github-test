@@ -9,7 +9,7 @@ Claude Routine `trig_01DzVed7kjfo6hLqyLQf1vaJ`(cron `0 9,21 * * *` UTC, 모델 c
 
 왜 따로 있나: KMLE 루틴(월·수·금)·USMLE 루틴(화·목)도 같은 큐를 조금씩 처리하지만 주말 공백이 있고, 하루 수십 문항을 풀면 오답도 늘어난다. 이 루틴은 매일 두 번 큐를 비운다. 큐가 이미 비어 있으면 중복으로 쓰지 않는다.
 
-0. 저장소 확보: `ls CLAUDE.md` 가 실패하면 `cd ~ && git clone https://github.com/ehdbddl06001-ui/my-github-test && cd my-github-test`(GITHUB_TOKEN 주입됨). 있으면 `git fetch origin main && git checkout main && git pull --ff-only origin main` — 폰 동기화 기록(state/learning_sync/events.json)이 main 에 있다. 그림 풀은 나란히 받은 exam-builder 다(`ls ../exam-builder/open_assets/pool_manifest.jsonl` — 있으면 `git -C ../exam-builder pull --ff-only`, 없으면 `[figure]` 는 assess 만 나온다).
+0. 저장소 확보: `ls CLAUDE.md` 가 실패하면 `cd ~ && git clone https://github.com/ehdbddl06001-ui/my-github-test && cd my-github-test`(GITHUB_TOKEN 주입됨). 있으면 `git fetch origin main && git checkout main && git pull --ff-only origin main` — 폰 동기화 기록(state/learning_sync/ 기간 조각 events-*.json — 읽기는 learning_log.load_all)이 main 에 있다. 그림 풀은 나란히 받은 exam-builder 다(`ls ../exam-builder/open_assets/pool_manifest.jsonl` — 있으면 `git -C ../exam-builder pull --ff-only`, 없으면 `[figure]` 는 assess 만 나온다).
 1. 시작 시각을 적어 둔다: `TZ=Asia/Seoul date +%F\ %H:%M`. 항상 `PYTHONIOENCODING=utf-8 PYTHONUTF8=1`. 먼저 `pip install -q -r requirements.txt`. 그리고 `.claude/skills/gen-concept/SKILL.md` 를 **처음부터 끝까지 읽는다**(판형 2·[restyle]·[variant]·[dist] 규칙이 거기 있다).
 2. `python pipelines/concept_queue.py --limit 30`. 처리 순서는 [note]·[link] → [touch] → [root] → [variant] → [dist] → [figure] → [krdiff] → [restyle] → [gap].
    - **[verify] 는 루틴이 처리하지 않는다**(2026-11-23) — 출력의 「미대조 표시 보강 대기(verify) N건」 한 줄은 PC 세션 · Actions 몫이다(이 컨테이너는 PubMed · 지침 원문을 못 연다). `--verify` 를 붙이지 않고, 그 건수를 「남은 큐」에 넣지 않는다.

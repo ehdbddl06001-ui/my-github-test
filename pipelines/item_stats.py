@@ -22,7 +22,6 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from pathlib import Path
 
 import learning_log as ll
 from concepts import load_questions
@@ -99,11 +98,11 @@ def build(events: list[dict], questions: dict[str, dict]) -> dict:
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--events", help="학습 기록 파일(기본 state/learning_sync/events.json)")
+    ap.add_argument("--events", help="학습 기록 파일 또는 폴더(기본 state/learning_sync/ — 조각 + 옛 events.json)")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--brief", action="store_true", help="루틴용 요약 세 줄")
     a = ap.parse_args(argv)
-    events = ll.read_events(Path(a.events) if a.events else ll.SYNC_FILE)
+    events = ll.load_events_arg(a.events)
     r = build(events, load_questions())
     if a.json:
         print(json.dumps(r, ensure_ascii=False, indent=1))

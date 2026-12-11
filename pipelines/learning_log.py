@@ -3,8 +3,11 @@
 내용 상태(content/concepts — 정리본의 목표·출처·버전)와 **학습자 상태**(이 파일)를 섞지 않는다.
 
 기록 원본
-  - 브라우저 localStorage `medkos_learning_events` (docs/learn.js) — 덧붙이기만 한다.
-  - `state/learning_sync/events.json` — Cloudflare 함수(/api/learning)나 이 스크립트가 합친 결과(사용자 데이터라 커밋).
+  - 기기: docs/learn-store.js(IndexedDB · 2026-12-11 전에는 localStorage `medkos_learning_events`) — 덧붙이기만 한다.
+  - 저장소: `state/learning_sync/events-<YYYY-MM-a|b|c>.json` 기간 조각(KST 1~10 · 11~20 · 21~말일, 날을 못 읽으면 `events-undated.json`)
+    — Cloudflare 함수(/api/learning)나 이 스크립트가 합친 결과(사용자 데이터라 커밋). 옛 한 파일 `events.json` 도 있으면 함께 읽는다
+    (병합 뒤 `python pipelines/learning_log.py migrate --apply` 가 조각으로 옮기고 지운다). **읽는 길은 load_all() 하나다** —
+    조각 · 옛 파일을 eid 로 합쳐 시간순으로 준다. 조각 열쇠(chunk_key)는 learn-store.js · functions/api/learning.js 의 periodOf 와 같다.
   - `state/learning_inbox/*.json` — 앱의 「학습 기록 내보내기」 파일(드라이브 수신함에서 books.yml 이 가져옴).
 병합은 사건 id(eid) 합집합이다. **기존 기록을 고치거나 지우지 않는다**(되풀이해도 결과가 같다 — 멱등).
 
@@ -25,6 +28,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
@@ -32,7 +36,8 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
-SYNC_FILE = ROOT / "state" / "learning_sync" / "events.json"
+SYNC_DIR = ROOT / "state" / "learning_sync"
+SYNC_FILE = SYNC_DIR / "events.json"          # 옛 한 파일(읽기만 — migrate 가 조각으로 옮긴다). 새 코드는 load_all() 을 쓴다
 INBOX = ROOT / "state" / "learning_inbox"
 FORMAT = "medkos-learning-events/1"
 KINDS = {"answer", "view", "check", "understood", "later", "flag", "reason", "memo"}
@@ -81,16 +86,172 @@ def merge(base: list[dict], *incoming: list[dict]) -> tuple[list[dict], int]:
     return out, n
 
 
-def sync_inbox(sync_file: Path = SYNC_FILE, inbox: Path = INBOX) -> int:
-    """수신함 파일들을 events.json 에 합친다. 수신함 파일은 지우지 않는다(드라이브 원본도 건드리지 않음)."""
-    base = read_events(sync_file) if sync_file.exists() else []
+# ── 기간 조각(2026-12-11) — functions/api/learning.js · docs/learn-store.js 와 같은 규칙 ─────────────────────
+_DAY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_NAME_RE = re.compile(r"^events-(\d{4}-\d{2}-[abc]|undated)\.json$")
+
+
+def day_of(e: Any) -> str:
+    """사건의 날 — 앱이 KST 로 적은 day, 없으면 t 의 앞 10자(시간대 계산 없음 — 세 언어가 같게)."""
+    if not isinstance(e, dict):
+        return ""
+    d = e.get("day")
+    if isinstance(d, str) and _DAY_RE.fullmatch(d):
+        return d
+    t = e.get("t")
+    t = t[:10] if isinstance(t, str) else ""
+    return t if _DAY_RE.fullmatch(t) else ""
+
+
+def chunk_key(e: Any) -> str:
+    """조각 열쇠 「YYYY-MM-a|b|c」(1~10일 · 11~20일 · 21일~), 날을 못 읽으면 "undated"."""
+    d = day_of(e)
+    if not d:
+        return "undated"
+    dd = int(d[8:10])
+    return d[:7] + "-" + ("a" if dd <= 10 else "b" if dd <= 20 else "c")
+
+
+def chunk_path(key: str, sync_dir: Path = SYNC_DIR) -> Path:
+    return sync_dir / f"events-{key}.json"
+
+
+def chunk_files(sync_dir: Path = SYNC_DIR) -> list[Path]:
+    """조각 파일(이름순). 옛 events.json 은 넣지 않는다."""
+    if not sync_dir.is_dir():
+        return []
+    return sorted(p for p in sync_dir.iterdir() if p.is_file() and _NAME_RE.fullmatch(p.name))
+
+
+def _line(e: dict) -> str:
+    return json.dumps(e, ensure_ascii=False, separators=(",", ":"))
+
+
+def render_chunk(key: str, events: list[dict]) -> str:
+    """조각 파일 글 — 사건 하나 = 한 줄(서버 renderChunk 와 같은 모양 · 끝에 덧붙이기 쉽다)."""
+    return (f'{{"format":"{FORMAT}","period":{json.dumps(key)},"events":[\n'
+            + ",\n".join(_line(e) for e in events) + "\n]}\n")
+
+
+def append_to_chunk(key: str, text: str, incoming: list[dict]) -> tuple[str, list[dict]]:
+    """조각 글에 새 사건(그 글에 없는 eid)만 덧붙인다 — 서버 appendToChunk 와 같다. 기존 줄은 그대로 둔다."""
+    have = set(re.findall(r'"eid":"((?:[^"\\]|\\.)*)"', text or ""))
+    have = {json.loads(f'"{x}"') if "\\" in x else x for x in have}
+    add = []
+    for e in incoming:
+        if e["eid"] not in have:
+            have.add(e["eid"]); add.append(e)
+    if not add:
+        return text, []
+    if not text:
+        return render_chunk(key, add), add
+    at = text.rfind("\n]}")
+    head = text[:at] if at >= 0 else ""
+    if at >= 0 and re.search(r'"events":\[\n?$|\}$', head):
+        empty = re.search(r"\[\n?$", head) is not None
+        body = ",\n".join(_line(e) for e in add)
+        sep = ("" if head.endswith("\n") else "\n") if empty else ",\n"
+        return head + sep + body + text[at:], add
+    try:
+        d = json.loads(text)
+        old = d if isinstance(d, list) else d.get("events") if isinstance(d, dict) else None
+    except ValueError:
+        old = None
+    if not isinstance(old, list):
+        raise ValueError(f"조각 {key} 의 모양을 읽지 못했습니다 — 덮어쓰지 않습니다")
+    return render_chunk(key, old + add), add
+
+
+def load_chunks(sync_dir: Path = SYNC_DIR) -> list[dict]:
+    """조각만(옛 events.json 제외) — eid 합집합 · 시간순."""
+    out, _ = merge([], *[read_events(p) for p in chunk_files(sync_dir)])
+    return out
+
+
+def load_all(sync_dir: Path = SYNC_DIR) -> list[dict]:
+    """**학습 기록을 읽는 길 하나** — 기간 조각 + 옛 events.json(있으면)을 eid 로 합쳐 (t, eid) 순으로.
+    옛 파일만 · 옛 파일 + 조각 · 조각만 세 경우 모두 같은 결과 모양이고 eid 가 겹치지 않는다."""
+    legacy = sync_dir / "events.json"
+    lists = ([read_events(legacy)] if legacy.exists() else []) + [read_events(p) for p in chunk_files(sync_dir)]
+    out, _ = merge([], *lists)
+    return out
+
+
+def load_events_arg(arg: str | None) -> list[dict]:
+    """명령의 --events 값 — 비우면 load_all(), 폴더면 그 폴더의 조각 + 옛 파일, 파일이면 그 파일."""
+    if not arg:
+        return load_all()
+    p = Path(arg)
+    return load_all(p) if p.is_dir() else read_events(p)
+
+
+def write_to_chunks(events: list[dict], sync_dir: Path = SYNC_DIR, against: set[str] | None = None) -> dict[str, int]:
+    """사건을 조각 파일에 덧붙인다(그 조각에 없는 eid 만 · against 에 있는 eid 도 건너뜀). 반환 {열쇠: 붙인 수}."""
+    groups: dict[str, list[dict]] = {}
+    for e in events:
+        if valid(e) and not (against and e["eid"] in against):
+            groups.setdefault(chunk_key(e), []).append(e)
+    done: dict[str, int] = {}
+    for key in sorted(groups):
+        p = chunk_path(key, sync_dir)
+        text = p.read_text(encoding="utf-8") if p.exists() else ""
+        new, add = append_to_chunk(key, text, groups[key])
+        if add:
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(new, encoding="utf-8", newline="\n")
+            done[key] = len(add)
+    return done
+
+
+def sync_inbox(sync_dir: Path = SYNC_DIR, inbox: Path = INBOX) -> int:
+    """수신함 파일들을 기간 조각에 합친다(이미 어느 파일에든 있는 eid 는 건너뜀). 수신함 파일은 지우지 않는다(드라이브 원본도 건드리지 않음).
+    옛 events.json 은 고치지 않는다."""
+    if sync_dir.suffix == ".json":            # 옛 호출(파일 경로) — 그 폴더로
+        sync_dir = sync_dir.parent
     files = sorted(inbox.glob("*.json")) if inbox.exists() else []
-    merged, n = merge(base, *[read_events(p) for p in files])
-    if n or not sync_file.exists():
-        sync_file.parent.mkdir(parents=True, exist_ok=True)
-        sync_file.write_text(json.dumps({"format": FORMAT, "events": merged}, ensure_ascii=False, indent=0),
-                             encoding="utf-8", newline="\n")
-    return n
+    if not files:
+        return 0
+    have = {e["eid"] for e in load_all(sync_dir)}
+    incoming, _ = merge([], *[read_events(p) for p in files])
+    return sum(write_to_chunks(incoming, sync_dir, against=have).values())
+
+
+def migrate(sync_dir: Path = SYNC_DIR, apply: bool = False) -> dict:
+    """옛 events.json → 기간 조각(무손실). apply 가 아니면 계획만. apply 면 조각에 덧붙인 뒤 **조각만으로 읽은 eid 집합 · 건수가
+    옮기기 전 전체(옛 파일 + 조각)와 같을 때만** 옛 파일을 지운다. 되풀이해도 같다(이미 옮긴 eid 는 건너뜀)."""
+    legacy = sync_dir / "events.json"
+    if not legacy.exists():
+        return {"legacy": 0, "result": "옛 파일 없음 — 할 일 없음"}
+    try:
+        raw = json.loads(legacy.read_text(encoding="utf-8"))
+        raw = raw if isinstance(raw, list) else raw.get("events") or []
+    except (OSError, ValueError, AttributeError) as e:
+        return {"legacy": -1, "result": f"옛 파일을 읽지 못함: {e} — 지우지 않음"}
+    ev = read_events(legacy)
+    before = load_all(sync_dir)
+    in_chunks = {e["eid"] for e in load_chunks(sync_dir)}
+    plan: dict[str, int] = {}
+    for e in ev:
+        if e["eid"] not in in_chunks:
+            k = chunk_key(e)
+            plan[k] = plan.get(k, 0) + 1
+    out = {"legacy": len(raw), "legacy_valid": len(ev), "before": len(before), "plan": plan}
+    if len(raw) != len(ev):
+        out["result"] = f"옛 파일에 읽을 수 없는 사건 {len(raw) - len(ev)}건 — 손으로 확인 전에는 지우지 않음"
+        return out
+    if not apply:
+        out["result"] = "계획만(--apply 로 실행)"
+        return out
+    out["written"] = write_to_chunks(ev, sync_dir, against=in_chunks)
+    after = load_chunks(sync_dir)
+    a_ids, b_ids = [e["eid"] for e in after], [e["eid"] for e in before]
+    if set(a_ids) != set(b_ids) or len(a_ids) != len(b_ids) or len(set(a_ids)) != len(a_ids):
+        out["result"] = f"검증 실패(조각 {len(a_ids)} · 전체 {len(b_ids)}) — 옛 파일을 지우지 않음"
+        return out
+    legacy.unlink()
+    out["after"] = len(after)
+    out["result"] = "옮김 · 검증 통과(eid 집합 · 건수 같음) · 옛 events.json 지움"
+    return out
 
 
 @dataclass
@@ -255,8 +416,12 @@ def schedule(events: list[dict], objective_of: dict[str, str] | None = None,
 
 
 def main(argv: list[str]) -> int:
+    if argv[:1] == ["migrate"]:
+        r = migrate(apply="--apply" in argv[1:])
+        print(json.dumps(r, ensure_ascii=False, indent=1))
+        return 0 if not str(r.get("result", "")).startswith(("검증 실패", "옛 파일을 읽지")) else 1
     n = sync_inbox()
-    evs = read_events(SYNC_FILE)
+    evs = load_all()
     S = states(evs)
     print(f"수신함 병합 +{n}건 · 전체 {len(evs)}건 · 복습 대상 {sum(1 for s in S.values() if s.status)}개")
     for s in sorted(S.values(), key=lambda s: -s.priority):

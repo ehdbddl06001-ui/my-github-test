@@ -75,7 +75,9 @@ async function writeState(env, exam, data, sha, device) {
   const branch = env.GITHUB_BRANCH || "main";
   const url = `https://api.github.com/repos/${repo}/contents/${filePath(exam)}`;
   const payload = {
-    message: `오답 동기화: ${exam} (${Object.keys(data.items).length}개 · ${device || "web"})`,
+    // [CF-Pages-Skip] = Cloudflare Pages 빌드 생략(2026-12-11) — 이 커밋은 state/wrong_sync/ 만 바꿔 배포물(docs/ · functions/)이 같다.
+    // wrong-sync.yml(Actions)은 이 글머리와 무관하게 돈다.
+    message: `[CF-Pages-Skip] 오답 동기화: ${exam} (${Object.keys(data.items).length}개 · ${device || "web"})`,
     content: b64encodeUtf8(JSON.stringify(data, null, 1)),
     branch,
   };

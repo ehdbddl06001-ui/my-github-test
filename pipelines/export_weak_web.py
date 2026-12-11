@@ -1,7 +1,7 @@
 """
 export_weak_web.py — 가중치 → docs/weights.js (앱 「🎯 약점 칸」이 읽는다).
 
-가중치 = pipelines/weak_weights.yaml(시험 집계) + 내 MedKOS 첫 풀이(state/learning_sync/events.json)를
+가중치 = pipelines/weak_weights.yaml(시험 집계) + 내 MedKOS 첫 풀이(state/learning_sync/ 학습 기록 — learning_log.load_all)를
 weak_track.live_weights 로 합친 것. 집계 숫자만 싣는다 — 시험 문항 · 문항별 정답은 이 저장소에 없다.
 도는 곳: publish.py 번들(루틴 게시 때) · .github/workflows/weak-weights.yml(학습 기록이 들어올 때 · 매일 새벽).
 """
@@ -33,7 +33,7 @@ def payload(cfg: dict, answers: list | None = None) -> dict:
         "clip": [float(x) for x in (cfg.get("clip") or (0.5, 2.0))],
         "halfLife": HALF_LIFE_DAYS,
         # 서버에 모인 KMLE 첫 풀이 [qid, 맞음 1/틀림 0, 날짜, 시각] — 앱이 이 기기 기록과 qid 로 합친다(같은 문항을 두 번 세지 않게).
-        # state/learning_sync/events.json 에 이미 있는 기록의 일부다(새로 드러나는 정보 없음).
+        # state/learning_sync/ 학습 기록에 이미 있는 기록의 일부다(새로 드러나는 정보 없음).
         "medkos": answers or [],
     }
 

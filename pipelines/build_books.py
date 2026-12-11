@@ -1608,7 +1608,7 @@ def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--only")
-    ap.add_argument("--events", help="학습 기록 파일(기본: state/learning_sync/events.json + 수신함)")
+    ap.add_argument("--events", help="학습 기록 파일 또는 폴더(기본: state/learning_sync/ 조각 + 옛 events.json + 수신함)")
     ap.add_argument("--state-dir", default=str(STATE_DIR))
     ap.add_argument("--out")
     ap.add_argument("--preview", action="store_true")
@@ -1619,12 +1619,12 @@ def main(argv: list[str]) -> int:
     a = ap.parse_args(argv)
     cfg = load_config()
     if a.events:
-        events = ll.read_events(Path(a.events))
+        events = ll.load_events_arg(a.events)
     else:
         import drive_books                     # 드라이브 수신함(앱에서 내보낸 기록) → state/learning_inbox → 병합
         print("수신함:", drive_books.pull_inbox(cfg, ll.INBOX))
         ll.sync_inbox()
-        events = ll.read_events(ll.SYNC_FILE)
+        events = ll.load_all()
     out_dir = Path(a.out) if a.out else ROOT / cfg.get("out_dir", "build/books")
     state_dir = Path(a.state_dir)
     run = build(cfg, events, state_dir, out_dir, force=a.force, only=a.only, want_preview=a.preview, fail_on=a.fail_on,
