@@ -1,6 +1,6 @@
 # 내 풀이로 약점 가중치 갱신 → docs/weights.js (2026-11-29 사용자 요청)
 #
-# 앱이 학습 기록(/api/learning)을 state/learning_sync/events.json 에 커밋하면 곧바로, 그리고 매일 04:40 KST 에
+# 앱이 학습 기록(/api/learning)을 state/learning_sync/ 기간 조각(events-<기간>.json)에 커밋하면 곧바로, 그리고 매일 04:40 KST 에
 # (시험 근거 · 오래된 기록의 무게가 날마다 줄어서) 가중치를 다시 계산한다. 시험 집계(pipelines/weak_weights.yaml)
 # + MedKOS 첫 풀이를 합친다 — 규칙은 pipelines/weak_track.py live_weights. 봇 커밋은 docs/weights.js 만 바꾸므로
 # paths 필터에 다시 걸리지 않는다. 05:00 KMLE 루틴의 배분(weak_track.py plan)도 같은 계산을 쓴다.

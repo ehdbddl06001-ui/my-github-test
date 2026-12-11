@@ -36,7 +36,7 @@ WEIGHTS = ROOT / "pipelines" / "weak_weights.yaml"
 POINTS_DIR = ROOT / "content" / "weak_points"
 KMLE_DIR = ROOT / "content" / "kmle"
 IMAGING_DIR = ROOT / "content" / "imaging"
-EVENTS = ROOT / "state" / "learning_sync" / "events.json"
+EVENTS = ROOT / "state" / "learning_sync"      # 학습 기록 폴더(기간 조각 + 옛 events.json) — 읽기는 learning_log.load_all
 
 TRACKS = ("weak", "base")
 MIN_COMPARE = 20          # 두 칸 모두 첫 풀이가 이만큼 쌓여야 비교한다(item_stats 의 묶음 기준과 같다)
@@ -399,6 +399,11 @@ def plan_text(total: int, day: str, cfg: dict | None = None) -> str:
 
 
 def load_events(path: Path = EVENTS) -> list[dict]:
+    """학습 기록 — 폴더면 learning_log.load_all(조각 + 옛 파일, eid 합집합), 파일이면 그 파일(시험 · --events)."""
+    import learning_log as ll
+    path = Path(path)
+    if path.is_dir():
+        return ll.load_all(path)
     if not path.exists():
         return []
     d = json.loads(path.read_text(encoding="utf-8"))

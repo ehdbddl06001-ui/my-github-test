@@ -8,7 +8,7 @@ var API_BASE = window.MEDKOS_API_BASE = /\.github\.io$/.test(location.hostname) 
 
    원칙
    - 답을 내기 전에는 아무것도 보이지 않는다(app.js 의 grade 뒤에만 불린다).
-   - 학습 기록은 **덧붙이기만** 한다(medkos_learning_events). 고치거나 지우지 않는다 — 상태는 기록에서 계산한다.
+   - 학습 기록은 **덧붙이기만** 한다(learn-store.js — IndexedDB · 옛 localStorage medkos_learning_events 는 이전 뒤 비움). 고치거나 지우지 않는다 — 상태는 기록에서 계산한다.
    - 열람은 학습의 증거가 아니다. 해설 열람 · 정리본 읽음 · 이해 표시 · 이후 적용 성공을 따로 센다.
      「재확인 완료」는 **다음 날 이후** 같은 목표의 다른 문항·변형 문제를 맞혔을 때만.
    - 우선순위는 반복 오답과 후속 확인 실패로 정한다. 「다시 풀 날」(schedule — 2026-09-23 사용자 채택)은 틀린 날 +1일·+7일이
@@ -52,39 +52,67 @@ const LEARN = (() => {
   const KIND_LABEL = { start: "시작", step: "평가·처치", decision: "판단", info: "추가 정보 필요", alert: "위험·이 도식 범위 밖", end: "결론" };
   const STATE_MARK = { path: "★ 이 사례", normal: "★ 정상·음성 확인", abnormal: "★ 이상 소견", unknown: "? 문항에 정보 없음", not_done: "○ 미시행" };
 
-  /* ---------- 기록(덧붙이기만) ---------- */
-  function load() {
-    try { const a = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(a) ? a : []; }
-    catch (e) { return []; }
+  /* ---------- 기록(덧붙이기만) ----------
+     저장은 docs/learn-store.js(IndexedDB + 메모리 캐시 · 2026-12-11)가 한다. load() 는 그 캐시 배열을 그대로 돌려준다 —
+     호출마다 parse 하지 않으므로 **받은 배열을 고치지 않는다**(정렬 · 추가가 필요하면 slice() 한 사본에). 저장소가 없는 곳
+     (learn.js 만 읽는 시험 · 옛 쪽)에서는 아래 STORE_LITE 가 예전처럼 localStorage 배열 하나를 쓴다. */
+  const STORE = (typeof window === "object" && window && window.MEDKOS_LEARN_STORE) || storeLite();
+  function storeLite() {
+    let list = null;
+    const get = () => {
+      if (!list) { try { const a = JSON.parse(localStorage.getItem(KEY) || "[]"); list = Array.isArray(a) ? a : []; } catch (e) { list = []; } }
+      return list;
+    };
+    const put = () => { try { localStorage.setItem(KEY, JSON.stringify(list)); return true; } catch (e) { return false; } };
+    return {
+      lite: true, ready: Promise.resolve(), isReady: () => true, events: get, seen: () => ({}), markSent: () => {}, on: () => {},
+      status: () => ({ mode: "local", error: "", loaded: true, count: get().length, unsent: get().length }),
+      add: (e) => { get().push(e); return put(); },
+      merge: (incoming) => {
+        const l = get(), seen = new Set(l.map((e) => e.eid));
+        let n = 0;
+        (Array.isArray(incoming) ? incoming : []).forEach((e) => {
+          if (e && typeof e === "object" && typeof e.eid === "string" && !seen.has(e.eid) && typeof e.kind === "string") { l.push(e); seen.add(e.eid); n++; }
+        });
+        if (n) { l.sort((a, b) => String(a.t).localeCompare(String(b.t))); put(); }
+        return n;
+      },
+      pending: async () => get().slice(),
+      pickBatch: (p) => ({ events: p, periods: [], more: false }),
+    };
   }
-  function save(list) {
-    try { localStorage.setItem(KEY, JSON.stringify(list)); return true; }
-    catch (e) { return false; }
+  function load() { return STORE.events(); }
+  /* 계산 캐시(2026-12-11) — 기록은 덧붙이기만 하므로 저장소 판(사건이 늘 때만 +1)이 같으면 states() · schedule() 결과도 같다.
+     예전에는 복습 예정 목표마다 기록 전체를 두 번씩 훑어(pickRetest) 사건 12만 건에서 첫 화면이 26초였다(헤드리스 크롬 실측).
+     **돌려받은 값은 읽기만 한다**(고치면 다음 호출이 그 값을 본다). 문항 · 정리본 번들이 나중에 더 실리면 invalidate() 를 부른다
+     (기록의 목표를 지금 번들로 다시 읽기 때문). 저장소에 판이 없는 곳(storeLite — vm 시험)은 캐시하지 않는다. */
+  const MEMO = {};
+  let MEMO_EPOCH = 0;
+  function memo(name, extra, fn) {
+    if (typeof STORE.version !== "function") return fn();
+    const k = MEMO_EPOCH + ":" + STORE.version() + ":" + load().length + ":" + extra;
+    const m = MEMO[name];
+    if (m && m.k === k) return m.v;
+    const v = fn();
+    MEMO[name] = { k, v };
+    return v;
   }
+  function invalidate() { MEMO_EPOCH += 1; }
   function device() { return (typeof SYNC === "object" && SYNC.device) || "web"; }
   function add(ev) {
-    const list = load();
     const e = Object.assign({}, ev, {
       eid: `${device()}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
       t: new Date().toISOString(), day: kstDay(), device: device(),
     });
-    list.push(e);
-    save(list);
-    scheduleLearnSync();
+    STORE.add(e);
+    // 답 하나마다 보내지 않는다 — 마지막 사건 뒤 조용히 IDLE_SYNC 지나면(덱 끝 · 나가기 · 화면 가림은 바로)
+    scheduleLearnSync(IDLE_SYNC);
     return e;
   }
-  // 다른 기기·내보낸 파일과 합칠 때: eid 합집합(기존 기록은 그대로)
-  function mergeEvents(incoming) {
-    const list = load();
-    const seen = new Set(list.map((e) => e.eid));
-    let n = 0;
-    (Array.isArray(incoming) ? incoming : []).forEach((e) => {
-      if (e && typeof e === "object" && typeof e.eid === "string" && !seen.has(e.eid) && typeof e.kind === "string") {
-        list.push(e); seen.add(e.eid); n++;
-      }
-    });
-    list.sort((a, b) => String(a.t).localeCompare(String(b.t)));
-    save(list);
+  // 다른 기기·내보낸 파일과 합칠 때: eid 합집합(기존 기록은 그대로). source "import" 는 서버에 보낼 것으로 표시한다.
+  function mergeEvents(incoming, source) {
+    const n = STORE.merge(incoming, { source: source || "import" });
+    if (n && source !== "server") scheduleLearnSync(IDLE_SYNC);
     return n;
   }
   function kstDay(t) { return new Date((t ? Date.parse(t) : Date.now()) + 9 * 3600 * 1000).toISOString().slice(0, 10); }
@@ -117,7 +145,8 @@ const LEARN = (() => {
   function letterOf(i) { return "ABCDE"[i] || ""; }
 
   /* ---------- 상태 계산(기록에서만) ---------- */
-  function states() {
+  function states() { return memo("states", "", computeStates); }
+  function computeStates() {
     const ev = load();
     const S = {};
     const get = (key) => (S[key] = S[key] || {
@@ -199,6 +228,9 @@ const LEARN = (() => {
   }
   function schedule(steps) {
     const st = steps ? parseSteps(steps) : reviewSteps();
+    return memo("schedule", st.join(","), () => computeSchedule(st));
+  }
+  function computeSchedule(st) {
     const out = {};
     load().slice().sort((a, b) => String(a.t).localeCompare(String(b.t)) || String(a.eid).localeCompare(String(b.eid))).forEach((e) => {
       if (e.kind !== "answer") return;
@@ -223,7 +255,7 @@ const LEARN = (() => {
   function pickRetest(key) {
     const s = states()[key];
     if (!s) return null;
-    const done = new Set(load().filter((e) => e.kind === "answer").map((e) => e.qid));
+    const done = memo("answered", "", () => new Set(load().filter((e) => e.kind === "answer").map((e) => e.qid)));
     const c = concept(s.objective);
     const vs = (c && c.variants) || [];
     const fresh = vs.filter((v) => !done.has(v.id));
@@ -1038,7 +1070,7 @@ const LEARN = (() => {
     r.onload = () => {
       try {
         const data = JSON.parse(String(r.result || "{}"));
-        done(mergeEvents(Array.isArray(data) ? data : data.events));
+        done(mergeEvents(Array.isArray(data) ? data : data.events, "import"));
       } catch (e) { done(-1); }
     };
     r.readAsText(file);
@@ -1051,42 +1083,90 @@ const LEARN = (() => {
   // 핸드폰 앱은 하루 종일 백그라운드에 살아 있어서 그날 기록이 통째로 저장소에 안 올라갔다.
   // 이제 「함수가 없는 호스트」(404·405·501·JSON 아님)만 포기하고, 나머지 실패는 간격을 늘려 다시 시도하며
   // 앱으로 돌아올 때·온라인이 될 때·「지금 동기화」를 누를 때도 보낸다. 서버는 eid 합집합이라 여러 번 보내도 안전하다.
+  // 2026-12-11 — **묶어서 · 바뀐 것만**: 예전에는 사건 2.5초 뒤마다 기록 전체를 보내고 서버가 전체를 커밋 · 전체를 돌려줬다
+  // (30일 main 커밋 740개 중 학습 기록 177개 · 본문 4 MB 상한이면 1만 2천 건쯤에서 영구 413). 이제
+  //   보내는 것 = 아직 서버에 없는 사건(learn-store 의 「안 보냄」 표시)만, 오래된 것부터 조각 4개 · 약 0.9 MB 까지씩
+  //   보내는 때 = 덱 끝 · 나가기(app.js → syncSoon) · 화면이 가려질 때(keepalive — 본문 64 KB 상한 안) · 앱을 켤 때 ·
+  //               마지막 사건 뒤 IDLE_SYNC 조용할 때 · 「지금 동기화」 — 답 하나마다 보내지 않는다
+  //   받는 것 = 서버 조각(state/learning_sync/events-<기간>.json) 가운데 이 기기가 마지막에 합친 sha(seen)와 다른 것만,
+  //             많으면 more 로 나눠서(새 기기). 옛 서버(배포 전)가 { events: 전체 } 로 답해도 그대로 합친다.
+  const IDLE_SYNC = 75 * 1000;
+  const KEEPALIVE_MAX = 60000;          // keepalive 요청 본문 상한(브라우저 64 KiB)보다 조금 작게
   let syncTimer = null;
-  const LSYNC = { url: API_BASE + "api/learning", available: null, busy: false, fails: 0, lastOk: "", lastError: "", needsKey: false };
+  const LSYNC = { url: API_BASE + "api/learning", available: null, busy: false, again: false, fails: 0, lastOk: "", lastError: "", needsKey: false };
   function scheduleLearnSync(delay) {
-    if (LSYNC.available === false) return;
+    if (LSYNC.available === false || typeof setTimeout !== "function") return;
     clearTimeout(syncTimer);
-    syncTimer = setTimeout(() => syncLearning(true), delay == null ? 2500 : delay);
+    syncTimer = setTimeout(() => syncLearning(true), delay == null ? IDLE_SYNC : delay);
   }
-  async function syncLearning(quiet) {
-    if (LSYNC.busy || LSYNC.available === false || typeof fetch !== "function") return LSYNC;
+  // 덱을 끝냈을 때 · 나가기 — 곧 보낸다
+  function syncSoon() { scheduleLearnSync(300); }
+  // 보낸 묶음 가운데 서버가 받았다고 한 조각(stored)의 사건 — 「안 보냄」 표시를 지울 것
+  function sentOf(batch, data) {
+    if (!data || data.v !== 2) return batch.events.map((e) => e.eid);        // 옛 서버: 받은 것을 전부 합쳐 커밋했다
+    const stored = new Set(Array.isArray(data.stored) ? data.stored : []);
+    const per = STORE.periodOf || (() => "");
+    return batch.events.filter((e) => stored.has(per(e))).map((e) => e.eid);
+  }
+  async function syncLearning(quiet, opts) {
+    const o = opts || {};
+    if (LSYNC.available === false || typeof fetch !== "function") return LSYNC;
+    if (LSYNC.busy) { LSYNC.again = true; return LSYNC; }
     LSYNC.busy = true;
     try {
+      await Promise.race([STORE.ready, new Promise((r) => (typeof setTimeout === "function" ? setTimeout(r, 4000) : r()))]);
       const headers = Object.assign({ "content-type": "application/json" }, typeof syncHeaders === "function" ? syncHeaders() : {});
-      const r = await fetch(LSYNC.url, { method: "POST", headers, body: JSON.stringify({ device: device(), events: load() }) });
-      if (r.status === 404 || r.status === 405 || r.status === 501) { LSYNC.available = false; return LSYNC; }  // 함수 없는 호스트
-      // 키 없음·틀림은 다시 보내도 같다 — 재시도하지 않고 표시만 한다. 키가 바뀌면 app.js 가 syncLearning 을 다시 부른다(2026-09-23).
-      if (r.status === 401) { LSYNC.needsKey = true; LSYNC.lastError = "동기화 키 필요"; return LSYNC; }
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      if (!/json/.test(r.headers.get("content-type") || "")) { LSYNC.available = false; return LSYNC; }
-      LSYNC.available = true; LSYNC.fails = 0; LSYNC.lastError = ""; LSYNC.needsKey = false;
-      LSYNC.lastOk = new Date().toTimeString().slice(0, 5);
-      const data = await r.json();
-      if (data && Array.isArray(data.events)) mergeEvents(data.events);
+      for (let round = 0; round < 40; round++) {
+        const pend = await STORE.pending();
+        const batch = STORE.pickBatch(pend, o.keepalive ? { maxEvents: 150, maxBytes: KEEPALIVE_MAX - 8000, maxPeriods: 2 } : {});
+        const body = JSON.stringify({ v: 2, device: device(), events: batch.events, seen: STORE.seen() });
+        const init = { method: "POST", headers, body };
+        if (o.keepalive && body.length < KEEPALIVE_MAX) init.keepalive = true;
+        const r = await fetch(LSYNC.url, init);
+        if (r.status === 404 || r.status === 405 || r.status === 501) { LSYNC.available = false; return LSYNC; }  // 함수 없는 호스트
+        // 키 없음·틀림은 다시 보내도 같다 — 재시도하지 않고 표시만 한다. 키가 바뀌면 app.js 가 syncLearning 을 다시 부른다(2026-09-23).
+        if (r.status === 401) { LSYNC.needsKey = true; LSYNC.lastError = "동기화 키 필요"; return LSYNC; }
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        if (!/json/.test(r.headers.get("content-type") || "")) { LSYNC.available = false; return LSYNC; }
+        LSYNC.available = true; LSYNC.fails = 0; LSYNC.lastError = ""; LSYNC.needsKey = false;
+        LSYNC.lastOk = new Date().toTimeString().slice(0, 5);
+        const data = await r.json();
+        STORE.markSent(sentOf(batch, data));
+        if (data && data.v === 2) {
+          Object.keys(data.chunks || {}).forEach((k) => {
+            const c = data.chunks[k] || {};
+            const evs = c.data && Array.isArray(c.data.events) ? c.data.events : [];
+            STORE.merge(evs, { source: "server", seen: typeof c.sha === "string" ? { [k]: c.sha } : null });
+          });
+        } else if (data && Array.isArray(data.events)) mergeEvents(data.events, "server");
+        if (o.keepalive) break;                                  // 화면이 가려지는 중 — 한 번만
+        if (!(data && data.more) && !batch.more) break;
+      }
     } catch (e) {
       LSYNC.fails += 1;
       LSYNC.lastError = String((e && e.message) || e);
       scheduleLearnSync(Math.min(10 * 60 * 1000, 20000 * Math.pow(2, LSYNC.fails - 1)));   // 20초·40초·80초 … 최대 10분
-    } finally { LSYNC.busy = false; }
+    } finally {
+      LSYNC.busy = false;
+      if (LSYNC.again) { LSYNC.again = false; scheduleLearnSync(1000); }
+    }
     return LSYNC;
   }
-  function learnSyncState() { return { available: LSYNC.available, fails: LSYNC.fails, lastOk: LSYNC.lastOk, lastError: LSYNC.lastError, needsKey: LSYNC.needsKey, count: load().length }; }
-  if (typeof document !== "undefined") {
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) scheduleLearnSync(500); });
+  function learnSyncState() {
+    const st = STORE.status();
+    return { available: LSYNC.available, fails: LSYNC.fails, lastOk: LSYNC.lastOk, lastError: LSYNC.lastError, needsKey: LSYNC.needsKey,
+      count: load().length, unsent: st.unsent, saveError: st.error, storeMode: st.mode };
+  }
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) scheduleLearnSync(500);                                // 돌아오면 다른 기기 것을 받는다
+      else if (STORE.status().unsent) syncLearning(true, { keepalive: true });      // 가려지면 안 보낸 것만 바로(작은 본문)
+    });
     window.addEventListener("online", () => scheduleLearnSync(500));
   }
 
-  return { onAnswer, onVariantAnswer, wrongPanelHtml, flagRowHtml, bind, renderConcept, renderReviewList, exportJson, importJson,
+  return { syncSoon, ready: STORE.ready, store: STORE, invalidate,        // 저장 · 동기화(2026-12-11) — ready = 기기 저장소가 열림(app.js 부팅이 기다린다)
+    onAnswer, onVariantAnswer, wrongPanelHtml, flagRowHtml, bind, renderConcept, renderReviewList, exportJson, importJson,
     syncLearning, learnSyncState, states, schedule, dueKeys, pickRetest, reviewSteps, load, concept, STATUS, flagsOf, setFlag,
     reportHtml, bindReport, suspectOf, REPORT_WHY,
     readCount, markRead, wrongCases, quizOptions };

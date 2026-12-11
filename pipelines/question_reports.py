@@ -117,17 +117,17 @@ def build(events: list[dict], find=_find, meta_of=_meta) -> list[dict]:
 
 def open_count(events: list[dict] | None = None) -> int:
     """concept_queue.py 기본 출력의 건수 한 줄용."""
-    evs = events if events is not None else ll.read_events(ll.SYNC_FILE)
+    evs = events if events is not None else ll.load_all()
     return sum(1 for r in build(evs) if r["status"] == "open")
 
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--events", help="학습 기록 파일(기본 state/learning_sync/events.json)")
+    ap.add_argument("--events", help="학습 기록 파일 또는 폴더(기본 state/learning_sync/ — 조각 + 옛 events.json)")
     ap.add_argument("--all", action="store_true", help="닫힌 신고까지")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
-    events = ll.read_events(Path(a.events) if a.events else ll.SYNC_FILE)
+    events = ll.load_events_arg(a.events)
     rows = build(events)
     shown = rows if a.all else [r for r in rows if r["status"] == "open"]
     if a.json:

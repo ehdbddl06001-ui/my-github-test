@@ -127,10 +127,10 @@ def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", required=True, help="CSV 경로(저장소에 커밋하지 않는다)")
     ap.add_argument("--events", action="append", default=[], help="더 합칠 학습 기록 파일(여러 번 가능)")
-    ap.add_argument("--no-sync", action="store_true", help="state/learning_sync/events.json 을 읽지 않는다(--events 만)")
+    ap.add_argument("--no-sync", action="store_true", help="state/learning_sync/(조각 + 옛 events.json)를 읽지 않는다(--events 만)")
     a = ap.parse_args(argv)
-    base = [] if a.no_sync else ll.read_events(ll.SYNC_FILE)
-    events, _ = ll.merge(base, *[ll.read_events(Path(p)) for p in a.events])
+    base = [] if a.no_sync else ll.load_all()
+    events, _ = ll.merge(base, *[ll.load_events_arg(p) for p in a.events])
     from concepts import load_questions
     table = rows(events, load_questions())
     write_csv(Path(a.out), table)

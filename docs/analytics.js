@@ -32,6 +32,8 @@
 
   function loadEvents() {
     if (typeof LEARN === "object" && typeof LEARN.load === "function") return LEARN.load();
+    // learn.js 가 없는 쪽(search.html) — 같은 저장소(learn-store.js · IndexedDB)의 캐시. 옛 localStorage 는 이전 전 기기만
+    if (window.MEDKOS_LEARN_STORE && typeof window.MEDKOS_LEARN_STORE.events === "function") return window.MEDKOS_LEARN_STORE.events();
     try {
       const a = JSON.parse(localStorage.getItem("medkos_learning_events") || "[]");
       return Array.isArray(a) ? a : [];
