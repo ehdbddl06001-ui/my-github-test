@@ -94,6 +94,7 @@
     if (d.type === "ailab" && String(d.id).indexOf("paper-prep-") === 0) return { href: "research.html#" + id, label: "🏆 논문 준비에서 열기 →" };
     if (d.type === "ailab") return { href: "ailab.html#card-" + id, label: "🤖 AI랩 열기 →" };
     if (d.type === "genomics") return { href: "genomics.html#" + id, label: "🔬 유전체학에서 열기 →" };
+    if (d.type === "reasoning") return { href: "constellation.html#node=" + id, label: "🌌 지식 성좌에서 열기 →" };
     if (d.type === "lesion") return { href: "atlas3d.html#lesion=" + id, label: "🧊 3D 병변 보기 →" };
     return null;
   }

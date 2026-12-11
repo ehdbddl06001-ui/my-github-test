@@ -1,0 +1,89 @@
+/* constellation.css — 「🌌 지식 성좌 · 추론 마인드맵」 화면 (2026-12-11)
+   색은 style.css 의 변수만 쓴다(여기에 색 값을 적지 않는다). 캔버스의 색도 constellation-3d.js 가 같은 변수에서 읽는다. */
+.cz-wrap{max-width:min(1680px, 100%); margin:0 auto; padding:0 18px 40px; display:grid; grid-template-columns:minmax(0, 1fr) 400px; gap:14px; align-items:start}
+.cz-bar{grid-column:1 / -1; display:flex; flex-direction:column; gap:8px}
+.cz-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+.cz-modes{display:inline-flex; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--card)}
+.cz-modes button{border:0; border-radius:0; background:transparent; padding:9px 14px; font-size:.92rem; color:var(--muted); min-height:40px}
+.cz-modes button + button{border-left:1px solid var(--line)}
+.cz-modes button[aria-selected="true"]{background:var(--accent); color:var(--on-accent); font-weight:600}
+.cz-q{flex:1 1 220px; min-width:160px; min-height:40px; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); font:inherit}
+.cz-q:focus, .cz-add input:focus, .cz-free input:focus, .cz-my textarea:focus{outline:2px solid var(--accent); outline-offset:1px}
+.cz-tog, .cz-chip{min-height:36px; padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--muted); font-size:.86rem}
+.cz-tog[aria-pressed="true"]{background:var(--accent-soft-2); border-color:var(--accent); color:var(--ink); font-weight:600}
+.cz-chip{display:inline-flex; align-items:center; gap:6px; min-height:32px; padding:4px 10px; font-size:.82rem; color:var(--ink)}
+.cz-chip[aria-pressed="false"]{opacity:.45; text-decoration:line-through}
+.cz-n{color:var(--muted); font-size:.8em; font-weight:400; font-variant-numeric:tabular-nums}
+.cz-key{margin-left:auto; color:var(--muted); font-size:.8rem; display:inline-flex; align-items:center; gap:6px}
+.cz-line{display:inline-block; width:26px; height:0; border-top:2px solid var(--muted); vertical-align:middle}
+.cz-line.hyp{border-top:2px dashed var(--warn)}
+.cz-free{display:inline-flex; align-items:center; gap:8px; color:var(--muted); font-size:.86rem}
+.cz-free input{min-height:36px; width:min(320px, 56vw); padding:6px 10px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); font:inherit}
+.cz-hint{color:var(--muted); font-size:.82rem}
+
+.cz-stage{position:relative; height:min(74vh, 780px); min-height:420px; border:1px solid var(--line); border-radius:14px; background:var(--card); overflow:hidden}
+.cz-stage canvas{position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:grab; display:block}
+.cz-stage canvas:active{cursor:grabbing}
+.cz-stage canvas:focus-visible{outline:2px solid var(--accent); outline-offset:-2px}
+.cz-hud{position:absolute; left:12px; right:12px; bottom:9px; color:var(--muted); font-size:.76rem; pointer-events:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+.cz-side{position:sticky; top:calc(var(--safe-top, 0px) + var(--nav-h, 49px) + 10px); max-height:calc(100vh - var(--nav-h, 49px) - 30px); overflow:auto; border:1px solid var(--line); border-radius:14px; background:var(--card); padding:14px 16px; overscroll-behavior:contain}
+.cz-side h2{font-size:1.08rem; line-height:1.4; margin:6px 0 6px}
+.cz-side h3{font-size:.9rem; margin:16px 0 6px; color:var(--ink); display:flex; align-items:center; gap:6px}
+.cz-side p{margin:0 0 8px; line-height:1.6; font-size:.92rem}
+.cz-kind{display:flex; align-items:center; gap:6px; color:var(--muted); font-size:.82rem; flex-wrap:wrap}
+.cz-meta, .cz-why, .cz-sync, .cz-copied{color:var(--muted); font-size:.82rem}
+.cz-id code{font-size:.78rem; color:var(--muted); background:var(--surface); padding:1px 6px; border-radius:6px; word-break:break-all}
+.cz-tags{display:flex; flex-wrap:wrap; gap:4px}
+.cz-tags span{font-size:.76rem; color:var(--tag-ink); background:var(--tag-soft); border:1px solid var(--tag-border); border-radius:999px; padding:1px 8px}
+.cz-badge{font-size:.72rem; font-weight:600; border:1px solid var(--warn-border); background:var(--warn-soft); color:var(--warn-ink); border-radius:999px; padding:1px 8px}
+.cz-badge.hyp{border-style:dashed}
+.cz-actions{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0 4px}
+.cz-actions button, .cz-btn{min-height:36px; padding:6px 12px; font-size:.86rem; border-radius:10px}
+.cz-btn{display:inline-flex; align-items:center; border:1px solid var(--accent-border); background:var(--accent-soft); color:var(--accent-ink); text-decoration:none; font-weight:600}
+.cz-edges, .cz-mine, .cz-hyps{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px}
+.cz-edges li{display:flex; flex-direction:column; gap:1px; padding:6px 8px; border:1px solid var(--border-soft); border-radius:10px; background:var(--surface)}
+.cz-go{display:flex; align-items:flex-start; gap:7px; text-align:left; border:0; background:transparent; padding:0; color:var(--ink); font-size:.88rem; line-height:1.45; min-height:0; cursor:pointer}
+.cz-go:hover{color:var(--accent-ink); text-decoration:underline}
+.cz-go .cz-dot{margin-top:.42em}
+.cz-why{padding-left:16px; line-height:1.45}
+.cz-ref{display:inline; border:0; border-bottom:1px dashed var(--accent-border); border-radius:0; background:transparent; padding:0; color:var(--accent-ink); font:inherit; min-height:0; cursor:pointer}
+.cz-dot{flex:none; display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--muted)}
+.cz-dot[data-c="acc"]{background:var(--accent)}
+.cz-dot[data-c="ok"]{background:var(--ok)}
+.cz-dot[data-c="bad"]{background:var(--bad)}
+.cz-dot[data-c="warn"]{background:var(--warn)}
+.cz-dot[data-c="fig2"]{background:var(--fig2)}
+.cz-dot[data-c="ink"]{background:var(--ink)}
+.cz-dot[data-c="teal"]{background:color-mix(in srgb, var(--ok) 55%, var(--accent))}
+.cz-dot[data-c="paper"]{background:color-mix(in srgb, var(--muted) 62%, var(--card))}
+.cz-dot[data-c="rose"]{background:color-mix(in srgb, var(--bad) 60%, var(--fig2))}
+.cz-mine li, .cz-hyps li{font-size:.88rem; line-height:1.5; padding:6px 8px; border:1px dashed var(--warn-border); border-radius:10px; background:var(--warn-soft)}
+.cz-x{border:0; background:transparent; color:var(--muted); padding:0 4px; min-height:0; font-size:.86rem; cursor:pointer}
+.cz-add{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.cz-add select{min-height:36px}
+.cz-add input{flex:1 1 180px; min-height:36px; padding:6px 10px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); font:inherit}
+.cz-add button{min-height:36px; font-size:.86rem}
+.cz-card{margin-top:10px; padding-top:4px; border-top:1px solid var(--border-soft)}
+.cz-card ul, .cz-card ol{margin:0 0 8px; padding-left:20px; font-size:.9rem; line-height:1.6}
+.cz-card .cz-hyps{padding-left:0}
+.cz-lens{border:1px solid var(--border-soft); border-radius:10px; padding:6px 10px; margin:0 0 6px; background:var(--surface)}
+.cz-lens > summary{cursor:pointer; font-weight:600; font-size:.9rem}
+.cz-turn{border-left:3px solid var(--accent-border); padding:4px 0 4px 10px; margin:0 0 8px}
+.cz-turn.me{border-left-color:var(--ok-border)}
+.cz-who{color:var(--muted); font-size:.78rem; font-weight:600; margin-bottom:2px}
+.cz-my{display:flex; flex-direction:column; gap:4px; color:var(--muted); font-size:.82rem; margin-top:8px}
+.cz-my textarea{width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); font:inherit; line-height:1.5; resize:vertical}
+.cz-sync{margin:14px 0 0; padding-top:8px; border-top:1px solid var(--border-soft)}
+.cz-empty{grid-column:1 / -1; color:var(--muted); padding:24px 0}
+.cz-clip{position:fixed; left:-9999px; top:0; opacity:0}
+
+@media (max-width: 1080px){
+  .cz-wrap{grid-template-columns:1fr; padding:0 12px 32px}
+  .cz-stage{height:58vh; min-height:340px}
+  .cz-side{position:static; max-height:none}
+  .cz-key{margin-left:0}
+}
+@media (min-width: 1500px){
+  .cz-wrap{grid-template-columns:minmax(0, 1fr) 460px}
+}

@@ -1,4 +1,4 @@
-/* tracks-sync.js — AI 기초 실험실 · 유전체학 · 논문 메모 · 3D 아틀라스 진도 암호화 자동 동기화 (2026-12-09)
+/* tracks-sync.js — AI 기초 실험실 · 유전체학 · 논문 메모 · 3D 아틀라스 진도 · 지식 성좌의 내 추론 가지 암호화 자동 동기화 (2026-12-09 · 12-11)
 
    왜: 시험 오답(/api/wrong)·학습 이력(/api/learning)·필기(/api/ink)는 기기 간 동기화가 되지만,
        AI 기초 실험실 · 유전체학 · 논문 메모 · 3D 아틀라스 진도는 각 브라우저(localStorage)에만 남았다.
@@ -22,6 +22,7 @@ var MEDKOS_TRACKS_SYNC = (function () {
     atlas: "medkos_atlas3d_progress",
     atlasMeta: "medkos_atlas3d_meta",
     research: "medkos_research",
+    constellation: "medkos_constellation",
     ts: "medkos_tracks_ts",
     sha: "medkos_tracks_sha"
   };
@@ -42,7 +43,8 @@ var MEDKOS_TRACKS_SYNC = (function () {
       genomics: { ch: {}, chT: {}, labs: {}, draft: {}, draftT: {}, copied: {}, meta: null },
       papers: {}, paperDel: {},
       atlas: { prog: {}, progT: {}, meta: null },
-      research: { checks: {}, checksT: {}, draft: {}, draftT: {}, papers: {}, paperDel: {}, active: "", meta: null }
+      research: { checks: {}, checksT: {}, draft: {}, draftT: {}, papers: {}, paperDel: {}, active: "", meta: null },
+      constellation: { br: {}, brDel: {} }
     };
   }
   function isObj(x) { return !!x && typeof x === "object" && !Array.isArray(x); }
@@ -221,6 +223,19 @@ var MEDKOS_TRACKS_SYNC = (function () {
       });
       st.research.active = sStr(rs.active);
       if (isObj(rs.meta)) st.research.meta = Object.assign({}, rs.meta);
+    }
+
+    // 지식 성좌 — 내 추론 가지 { n: 노드 id, l: 렌즈, t: 한 줄 가설, at: 적은 때 } + 지운 때(묘비)
+    if (isObj(raw.constellation)) {
+      var czBr = isObj(raw.constellation.br) ? raw.constellation.br : {}, czDel = isObj(raw.constellation.brDel) ? raw.constellation.brDel : {};
+      Object.keys(czDel).forEach(function (k) { if (sStr(czDel[k])) st.constellation.brDel[k] = sStr(czDel[k]); });
+      Object.keys(czBr).forEach(function (k) {
+        var b = czBr[k];
+        if (!isObj(b) || !sStr(b.t).trim() || !sStr(b.n)) return;
+        var at = sStr(b.at);
+        if (st.constellation.brDel[k] && st.constellation.brDel[k] > at) return;
+        st.constellation.br[k] = { n: sStr(b.n), l: sStr(b.l), t: sStr(b.t), at: at };
+      });
     }
     return st;
   }
@@ -425,6 +440,24 @@ var MEDKOS_TRACKS_SYNC = (function () {
     } else {
       out.research.active = maxStr(A.research.active, B.research.active);
     }
+
+    // 9. constellation (내 추론 가지 — 늦게 적은 쪽 + 묘비)
+    var czIds = {};
+    Object.keys(A.constellation.br).concat(Object.keys(A.constellation.brDel), Object.keys(B.constellation.br), Object.keys(B.constellation.brDel)).forEach(function (k) { czIds[k] = 1; });
+    Object.keys(czIds).forEach(function (id) {
+      var dt = maxStr(A.constellation.brDel[id], B.constellation.brDel[id]);
+      if (dt) out.constellation.brDel[id] = dt;
+      var ba = A.constellation.br[id], bb = B.constellation.br[id], picked = null;
+      if (ba && bb) {
+        var ta = sStr(ba.at), tb = sStr(bb.at);
+        picked = ta > tb ? ba : tb > ta ? bb : (JSON.stringify(ba) >= JSON.stringify(bb) ? ba : bb);
+      } else {
+        picked = ba || bb || null;
+      }
+      if (picked && !(dt && dt > sStr(picked.at))) {
+        out.constellation.br[id] = { n: sStr(picked.n), l: sStr(picked.l), t: sStr(picked.t), at: sStr(picked.at) };
+      }
+    });
     return out;
   }
 
@@ -447,7 +480,8 @@ var MEDKOS_TRACKS_SYNC = (function () {
     return Object.keys(st.basics.cards).length + Object.keys(st.ideas).length + st.branches.length +
       Object.keys(st.checks).length + Object.keys(st.genomics.ch).length +
       Object.keys(st.papers).length + Object.keys(st.atlas.prog).length +
-      Object.keys(st.research.checks).length + Object.keys(st.research.draft).length + rsPapers;
+      Object.keys(st.research.checks).length + Object.keys(st.research.draft).length + rsPapers +
+      Object.keys(st.constellation.br).length;
   }
 
   function b64(bytes) {
@@ -519,7 +553,7 @@ var MEDKOS_TRACKS_SYNC = (function () {
 
   function readLocal() {
     var ts = loadTs();
-    var ab = rJson(KEYS.basics, {}), gx = rJson(KEYS.genomics, {}), rs = rJson(KEYS.research, {});
+    var ab = rJson(KEYS.basics, {}), gx = rJson(KEYS.genomics, {}), rs = rJson(KEYS.research, {}), cz = rJson(KEYS.constellation, {});
     return normState({
       v: 1, u: ts.u,
       basics: { cards: isObj(ab.cards) ? ab.cards : {}, last: sStr(ab.last), meta: isObj(ab.meta) ? ab.meta : null },
@@ -546,7 +580,8 @@ var MEDKOS_TRACKS_SYNC = (function () {
         papers: isObj(rs.papers) ? rs.papers : {}, paperDel: ts.rsPaperDel,
         active: sStr(rs.active),
         meta: isObj(rs.meta) ? rs.meta : null
-      }
+      },
+      constellation: { br: isObj(cz.br) ? cz.br : {}, brDel: isObj(cz.del) ? cz.del : {} }
     });
   }
 
@@ -575,6 +610,9 @@ var MEDKOS_TRACKS_SYNC = (function () {
     };
     if (st.research.meta) rsOut.meta = st.research.meta;
     wJson(KEYS.research, rsOut);
+    if (Object.keys(st.constellation.br).length || Object.keys(st.constellation.brDel).length || rJson(KEYS.constellation, null)) {
+      wJson(KEYS.constellation, { v: 1, br: st.constellation.br, del: st.constellation.brDel });
+    }
 
     wJson(KEYS.ts, {
       u: st.u,

@@ -1,0 +1,406 @@
+/* constellation-3d.js — 「지식 성좌」의 3D 엔진 (2026-12-11)
+
+   라이브러리 없이 캔버스 2D 에 직접 그린다(genomics-3d.js 와 같은 생각 — 점을 돌려 투영하고 먼 것부터 그린다).
+   끌기 = 회전, 휠 · 두 손가락 벌리기 = 확대, Shift+끌기 · 오른쪽 끌기 · 두 손가락 끌기 = 이동, 누르기 = 고르기, 두 번 누르기 = 그 점으로.
+   깊이에 따라 흐려지고(안개), 고른 점의 한 걸음 · 두 걸음 이웃만 밝게 남긴다. 가설 선은 점선이다.
+   색은 CSS 변수에서 읽는다 — 이 파일에 색 값을 적지 않는다.
+
+   MEDKOS_CZ3D.create(canvas, { onSelect(i), onHover(i) }) → view
+     view.setData(nodes, edges)      nodes [{ r, c, shape, label, big }]   edges [{ a, b, hyp }]   (a · b 는 nodes 의 순번)
+     view.setLayout(pos, on, how)    pos [[x,y,z]…]  on [bool…]  how { animate, fit, q }
+     view.setGuides([{ pts, closed, label, at }])   view.select(i)   view.setMatches({i:1}|null)   view.focus(i)   view.reset() */
+var MEDKOS_CZ3D = (function () {
+  "use strict";
+
+  /* <cz3d-core> — DOM 없이 도는 순수 계산(test_constellation.py 가 떼어 시험한다) */
+  function qMul(a, b) {
+    return [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1],
+            a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0],
+            a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3],
+            a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+  }
+  function qAxis(ax, ang) { var s = Math.sin(ang / 2); return [ax[0] * s, ax[1] * s, ax[2] * s, Math.cos(ang / 2)]; }
+  function qNorm(q) {
+    var l = Math.sqrt(q[0] * q[0] + q[1] * q[1] + q[2] * q[2] + q[3] * q[3]) || 1;
+    return [q[0] / l, q[1] / l, q[2] / l, q[3] / l];
+  }
+  /* 벡터 v 를 사원수 q 로 돌린다: v + w·t + q×t, t = 2 q×v */
+  function qRot(q, v) {
+    var x = q[0], y = q[1], z = q[2], w = q[3];
+    var tx = 2 * (y * v[2] - z * v[1]), ty = 2 * (z * v[0] - x * v[2]), tz = 2 * (x * v[1] - y * v[0]);
+    return [v[0] + w * tx + (y * tz - z * ty), v[1] + w * ty + (z * tx - x * tz), v[2] + w * tz + (x * ty - y * tx)];
+  }
+  /* 두 방향 사이를 곧게 잇고 길이를 1 로 — 카메라가 옮겨 갈 때 쓴다(가까운 쪽으로 돈다) */
+  function qLerp(a, b, t) {
+    var d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3], s = d < 0 ? -1 : 1;
+    return qNorm([a[0] + (b[0] * s - a[0]) * t, a[1] + (b[1] * s - a[1]) * t, a[2] + (b[2] * s - a[2]) * t, a[3] + (b[3] * s - a[3]) * t]);
+  }
+  function ease(t) { return t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t); }
+  /* 세계 좌표 → 화면. cam { q, c, dist, f, zoom, pan }. 카메라 바로 앞 · 뒤의 점은 null */
+  function project(p, cam, w, h) {
+    var v = qRot(cam.q, [p[0] - cam.c[0], p[1] - cam.c[1], p[2] - cam.c[2]]);
+    var d = cam.dist - v[2];
+    if (d < cam.dist * 0.08) return null;
+    var s = cam.f / d * cam.zoom;
+    return { x: w / 2 + cam.pan[0] + v[0] * s, y: h / 2 + cam.pan[1] - v[1] * s, s: s, d: d };
+  }
+  /* 깊이 안개 — 가까우면 1, 멀면 0.28 */
+  function fog(d, near, far) {
+    var t = (d - near) / ((far - near) || 1);
+    t = t < 0 ? 0 : t > 1 ? 1 : t;
+    return 1 - 0.72 * t;
+  }
+  /* 화면의 점 (x, y) 에 닿는 것 가운데 가장 앞의 것. items [{ x, y, r, d, i }] → i 또는 -1 */
+  function hitTest(items, x, y, slack) {
+    var best = -1, bestD = Infinity, k, it, dx, dy, rr;
+    for (k = 0; k < items.length; k++) {
+      it = items[k];
+      if (!it) continue;
+      dx = it.x - x; dy = it.y - y; rr = it.r + slack;
+      if (dx * dx + dy * dy <= rr * rr && it.d < bestD) { best = it.i; bestD = it.d; }
+    }
+    return best;
+  }
+  /* 너비 우선으로 max 걸음까지 — { 순번: 걸음 수 } */
+  function hops(adj, start, max) {
+    var dist = {}, q = [start], h = 0, u, ns, k;
+    dist[start] = 0;
+    while (h < q.length) {
+      u = q[h++];
+      if (dist[u] >= max) continue;
+      ns = adj[u] || [];
+      for (k = 0; k < ns.length; k++) if (dist[ns[k]] === undefined) { dist[ns[k]] = dist[u] + 1; q.push(ns[k]); }
+    }
+    return dist;
+  }
+  /* </cz3d-core> */
+
+  /* 색 이름 → style.css 변수(섞은 색은 color-mix 로) */
+  var COLORS = {
+    bg: "var(--card)", ink: "var(--ink)", mute: "var(--muted)", line: "var(--border-strong)",
+    acc: "var(--accent)", ok: "var(--ok)", bad: "var(--bad)", warn: "var(--warn)", fig2: "var(--fig2)",
+    teal: "color-mix(in srgb, var(--ok) 55%, var(--accent))",
+    paper: "color-mix(in srgb, var(--muted) 62%, var(--card))",
+    rose: "color-mix(in srgb, var(--bad) 60%, var(--fig2))"
+  };
+
+  function create(canvas, opt) {
+    opt = opt || {};
+    var ctx = canvas.getContext("2d"), host = canvas.parentNode;
+    var probe = document.createElement("span");
+    probe.style.display = "none";
+    host.appendChild(probe);
+    var pal = {}, font = "sans-serif";
+    var N = [], Ed = [], adj = [], guides = [];
+    var cur = [], from = [], to = [], on = [], tw = null;
+    var cam = { q: [0, 0, 0, 1], c: [0, 0, 0], dist: 560, f: 560, zoom: 1, pan: [0, 0] }, camTw = null, homeQ = [0, 0, 0, 1];
+    var W = 300, H = 300, dpr = 1, R = 160;
+    var sel = -1, hover = -1, dist = null, matches = null;
+    var raf = 0, scr = [];
+    var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+    function readPalette() {
+      Object.keys(COLORS).forEach(function (k) { probe.style.color = COLORS[k]; pal[k] = getComputedStyle(probe).color; });
+      font = getComputedStyle(document.body).fontFamily || "sans-serif";
+    }
+    function request() { if (!raf) raf = requestAnimationFrame(draw); }
+    function fitZoom() { return Math.min(W, H) / 2 / (R * 1.12); }
+    function resize() {
+      var r = host.getBoundingClientRect(), first = W === 300 && H === 300 && !canvas.dataset.sized;
+      W = Math.max(200, Math.round(r.width)); H = Math.max(200, Math.round(r.height));
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      canvas.dataset.sized = "1";
+      if (first) cam.zoom = fitZoom();
+      request();
+    }
+
+    function shape(kind, x, y, r) {
+      ctx.beginPath();
+      if (kind === "diamond") {
+        ctx.moveTo(x, y - r * 1.25); ctx.lineTo(x + r * 1.25, y); ctx.lineTo(x, y + r * 1.25); ctx.lineTo(x - r * 1.25, y); ctx.closePath(); ctx.fill();
+      } else if (kind === "square") {
+        ctx.rect(x - r, y - r, r * 2, r * 2); ctx.fill();
+      } else if (kind === "ring") {
+        ctx.arc(x, y, r, 0, Math.PI * 2); ctx.lineWidth = Math.max(1.4, r * 0.34); ctx.strokeStyle = ctx.fillStyle; ctx.stroke();
+        ctx.beginPath(); ctx.arc(x, y, Math.max(1, r * 0.36), 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+        if (kind === "star") {                         // 랜드마크 — 바깥 테
+          ctx.beginPath(); ctx.arc(x, y, r + 2.2, 0, Math.PI * 2); ctx.lineWidth = 1; ctx.strokeStyle = pal.warn; ctx.stroke();
+        }
+      }
+    }
+    var boxes = [];                                       // 이번 장면에 이미 놓은 이름표 자리 — 겹치면 건너뛴다
+    function label(text, x, y, size, bold, alpha, color, center, force) {
+      ctx.font = (bold ? "600 " : "") + size + "px " + font;
+      var w = ctx.measureText(text).width, x0 = center ? x - w / 2 : x, y0 = y - size * 0.62, k, b;
+      if (!force) {
+        for (k = 0; k < boxes.length; k++) {
+          b = boxes[k];
+          if (x0 < b[0] + b[2] + 3 && x0 + w + 3 > b[0] && y0 < b[1] + b[3] + 1 && y0 + size * 1.24 + 1 > b[1]) return;
+        }
+      }
+      boxes.push([x0, y0, w, size * 1.24]);
+      ctx.globalAlpha = alpha; ctx.textAlign = center ? "center" : "left";
+      ctx.lineJoin = "round"; ctx.lineWidth = 3.2; ctx.strokeStyle = pal.bg;
+      ctx.strokeText(text, x, y); ctx.fillStyle = color || pal.ink; ctx.fillText(text, x, y);
+    }
+
+    function draw() {
+      raf = 0;
+      var now = performance.now(), moving = false, i, k, t;
+      if (tw) {
+        t = ease((now - tw.t0) / tw.ms);
+        for (i = 0; i < cur.length; i++) {
+          cur[i] = [from[i][0] + (to[i][0] - from[i][0]) * t, from[i][1] + (to[i][1] - from[i][1]) * t, from[i][2] + (to[i][2] - from[i][2]) * t];
+        }
+        if (t >= 1) tw = null; else moving = true;
+      }
+      if (camTw) {
+        t = ease((now - camTw.t0) / camTw.ms);
+        var A = camTw.a, B = camTw.b;
+        cam.c = [A.c[0] + (B.c[0] - A.c[0]) * t, A.c[1] + (B.c[1] - A.c[1]) * t, A.c[2] + (B.c[2] - A.c[2]) * t];
+        cam.zoom = A.zoom + (B.zoom - A.zoom) * t;
+        cam.pan = [A.pan[0] + (B.pan[0] - A.pan[0]) * t, A.pan[1] + (B.pan[1] - A.pan[1]) * t];
+        cam.q = qLerp(A.q, B.q, t);
+        if (t >= 1) camTw = null; else moving = true;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      var near = cam.dist - R, far = cam.dist + R;
+      scr.length = N.length;
+      for (i = 0; i < N.length; i++) scr[i] = on[i] ? project(cur[i], cam, W, H) : null;
+      var hasSel = sel >= 0 && !!dist && on[sel];
+
+      // 길잡이 선(층의 테 · 렌즈 축)
+      ctx.setLineDash([]);
+      for (k = 0; k < guides.length; k++) {
+        var g = guides[k], pts = g.pts || [], prev = null, first = null, p;
+        ctx.globalAlpha = 0.5; ctx.strokeStyle = pal.line; ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (i = 0; i < pts.length; i++) {
+          p = project(pts[i], cam, W, H);
+          if (!p) { prev = null; continue; }
+          if (prev) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y);
+          if (!first) first = p;
+          prev = p;
+        }
+        if (g.closed && first && prev) ctx.lineTo(first.x, first.y);
+        ctx.stroke();
+      }
+
+      // 엣지
+      for (k = 0; k < Ed.length; k++) {
+        var e = Ed[k], a = scr[e.a], b = scr[e.b];
+        if (!a || !b) continue;
+        var al = e.hyp ? 0.5 : 0.2, lw = e.hyp ? 1.1 : 0.8;
+        if (hasSel) {
+          var da = dist[e.a], db = dist[e.b];
+          if (e.a === sel || e.b === sel) { al = 0.95; lw = 1.8; }
+          else if (da !== undefined && db !== undefined) al = 0.3;
+          else al = 0.035;
+        } else if (matches) {
+          al = matches[e.a] && matches[e.b] ? 0.5 : 0.04;
+        }
+        ctx.globalAlpha = al * fog((a.d + b.d) / 2, near, far);
+        ctx.strokeStyle = e.hyp ? pal.warn : pal.mute;
+        ctx.lineWidth = lw;
+        ctx.setLineDash(e.hyp ? [5, 4] : []);
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+      ctx.setLineDash([]);
+
+      // 노드(먼 것부터)
+      var order = [];
+      for (i = 0; i < N.length; i++) if (scr[i]) order.push(i);
+      order.sort(function (x, y) { return scr[y].d - scr[x].d; });
+      for (k = 0; k < order.length; k++) {
+        i = order[k];
+        var n = N[i], s = scr[i], rr = Math.max(n.big ? 3.2 : 1.5, n.r * s.s), na = fog(s.d, near, far), strong = true;
+        if (hasSel) strong = dist[i] !== undefined; else if (matches) strong = !!matches[i];
+        if (!strong) na *= 0.14; else if (hasSel && dist[i] === 2) na *= 0.62;
+        s.r = rr; s.i = i;
+        ctx.globalAlpha = na;
+        ctx.fillStyle = pal[n.c] || pal.mute;
+        shape(n.shape, s.x, s.y, rr);
+        if (i === sel || i === hover) {
+          ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(s.x, s.y, rr + (i === sel ? 4.5 : 3), 0, Math.PI * 2);
+          ctx.lineWidth = i === sel ? 2 : 1.2; ctx.strokeStyle = pal.acc; ctx.stroke();
+        }
+      }
+
+      // 이름표 — 길잡이 · 큰 점 · 고른 점과 한 걸음 이웃 · 찾은 점
+      ctx.textBaseline = "middle";
+      boxes.length = 0;
+      var want = [], seen = {}, cap = 0;
+      function push(j, size, bold) { if (j >= 0 && scr[j] && !seen[j]) { seen[j] = 1; want.push([j, size, bold]); } }
+      push(sel, 13, true); push(hover, 12, true);
+      for (i = 0; i < N.length; i++) if (N[i].big) push(i, 12, true);
+      if (hasSel) {
+        for (k = order.length - 1; k >= 0 && cap < 16; k--) if (dist[order[k]] === 1 && !seen[order[k]]) { push(order[k], 11, false); cap++; }
+      } else if (matches) {
+        for (k = order.length - 1; k >= 0 && cap < 10; k--) if (matches[order[k]] && !seen[order[k]]) { push(order[k], 11, false); cap++; }
+      }
+      for (k = 0; k < want.length; k++) {                  // 고른 점 → 가리킨 점 → 큰 점 → 이웃 순으로 자리를 잡는다
+        i = want[k][0];
+        if (!N[i].label) continue;
+        label(N[i].label, scr[i].x + scr[i].r + 5, scr[i].y, want[k][1], want[k][2], 1, null, false, i === sel || i === hover);
+      }
+      for (k = 0; k < guides.length; k++) {
+        if (!guides[k].label || !guides[k].at) continue;
+        var gp = project(guides[k].at, cam, W, H);
+        if (gp) label(guides[k].label, gp.x, gp.y, 11, false, hasSel ? 0.45 : 0.85, pal.mute, true, false);
+      }
+      ctx.textAlign = "left";
+      ctx.globalAlpha = 1;
+      if (moving) request();
+    }
+
+    /* ── 조작 ── */
+    function at(e) { var r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+    function pick(x, y, slack) { return hitTest(scr, x, y, slack); }
+    function zoomAt(k, x, y) {
+      var z = Math.min(fitZoom() * 40, Math.max(fitZoom() * 0.35, cam.zoom * k)), f = z / cam.zoom;
+      cam.pan = [(x - W / 2) - ((x - W / 2) - cam.pan[0]) * f, (y - H / 2) - ((y - H / 2) - cam.pan[1]) * f];
+      cam.zoom = z;
+    }
+    function rotate(dx, dy) { cam.q = qNorm(qMul(qMul(qAxis([0, 1, 0], dx), qAxis([1, 0, 0], dy)), cam.q)); }
+    var ptr = {}, drag = null, pinch = null;
+    function ptrIds() { return Object.keys(ptr); }
+    canvas.addEventListener("pointerdown", function (e) {
+      var p = at(e);
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* 일부 브라우저 */ }
+      ptr[e.pointerId] = p;
+      camTw = null;
+      var ids = ptrIds();
+      if (ids.length === 2) {
+        var a = ptr[ids[0]], b = ptr[ids[1]];
+        pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, mx: (a[0] + b[0]) / 2, my: (a[1] + b[1]) / 2 };
+        drag = null;
+      } else if (ids.length === 1) {
+        drag = { x: p[0], y: p[1], moved: 0, pan: e.button === 2 || e.shiftKey, t: performance.now(), touch: e.pointerType === "touch" };
+      }
+    });
+    canvas.addEventListener("pointermove", function (e) {
+      var p = at(e);
+      if (ptr[e.pointerId] === undefined) {                    // 누르지 않은 마우스 — 가리킨 점
+        var h = pick(p[0], p[1], 4);
+        if (h !== hover) { hover = h; canvas.style.cursor = h >= 0 ? "pointer" : "grab"; if (opt.onHover) opt.onHover(h); request(); }
+        return;
+      }
+      ptr[e.pointerId] = p;
+      var ids = ptrIds();
+      if (pinch && ids.length === 2) {
+        var a = ptr[ids[0]], b = ptr[ids[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+        zoomAt(d / pinch.d, mx, my);
+        cam.pan = [cam.pan[0] + mx - pinch.mx, cam.pan[1] + my - pinch.my];
+        pinch = { d: d, mx: mx, my: my };
+        request();
+      } else if (drag) {
+        var dx = p[0] - drag.x, dy = p[1] - drag.y;
+        drag.x = p[0]; drag.y = p[1]; drag.moved += Math.abs(dx) + Math.abs(dy);
+        if (drag.pan) cam.pan = [cam.pan[0] + dx, cam.pan[1] + dy]; else rotate(dx * 0.006, dy * 0.006);
+        request();
+      }
+    });
+    function release(e) {
+      var was = drag, had = ptr[e.pointerId] !== undefined;
+      delete ptr[e.pointerId];
+      if (ptrIds().length < 2) pinch = null;
+      if (!ptrIds().length) drag = null;
+      if (had && was && e.type === "pointerup" && was.moved < 7 && performance.now() - was.t < 600) {
+        var p = at(e), h = pick(p[0], p[1], was.touch ? 12 : 5);
+        if (opt.onSelect) opt.onSelect(h);
+      }
+    }
+    canvas.addEventListener("pointerup", release);
+    canvas.addEventListener("pointercancel", release);
+    canvas.addEventListener("pointerleave", function () { if (hover !== -1 && !drag) { hover = -1; request(); if (opt.onHover) opt.onHover(-1); } });
+    canvas.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    canvas.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      var p = at(e);
+      camTw = null;
+      zoomAt(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016)), p[0], p[1]);
+      request();
+    }, { passive: false });
+    canvas.addEventListener("dblclick", function (e) { var p = at(e), h = pick(p[0], p[1], 5); if (h >= 0) focus(h); });
+    canvas.addEventListener("keydown", function (e) {
+      var k = e.key, used = true;
+      if (k === "ArrowLeft") rotate(-0.12, 0); else if (k === "ArrowRight") rotate(0.12, 0);
+      else if (k === "ArrowUp") rotate(0, -0.12); else if (k === "ArrowDown") rotate(0, 0.12);
+      else if (k === "+" || k === "=") zoomAt(1.2, W / 2, H / 2); else if (k === "-") zoomAt(1 / 1.2, W / 2, H / 2);
+      else if (k === "0") reset(); else if (k === "Escape") { if (opt.onSelect) opt.onSelect(-1); }
+      else used = false;
+      if (used) { e.preventDefault(); camTw = null; request(); }
+    });
+
+    /* ── 바깥에서 쓰는 것 ── */
+    function camTo(target, ms) {
+      var b = { c: target.c || cam.c, zoom: target.zoom || cam.zoom, pan: target.pan || cam.pan, q: target.q || cam.q };
+      if (reduce || !ms) { cam.c = b.c; cam.zoom = b.zoom; cam.pan = b.pan; cam.q = b.q; camTw = null; }
+      else camTw = { t0: performance.now(), ms: ms, a: { c: cam.c, zoom: cam.zoom, pan: cam.pan, q: cam.q }, b: b };
+      request();
+    }
+    function focus(i) {
+      if (i < 0 || !to[i]) return;
+      camTo({ c: to[i].slice(), pan: [0, 0], zoom: Math.max(cam.zoom, fitZoom() * 2.4) }, 520);
+    }
+    function reset() { camTo({ c: [0, 0, 0], pan: [0, 0], zoom: fitZoom(), q: homeQ }, 420); }
+    function setData(nodes, edges) {
+      N = nodes; Ed = edges; adj = [];
+      var i;
+      for (i = 0; i < N.length; i++) adj.push([]);
+      for (i = 0; i < Ed.length; i++) { adj[Ed[i].a].push(Ed[i].b); adj[Ed[i].b].push(Ed[i].a); }
+      cur = []; to = []; on = []; from = [];
+      for (i = 0; i < N.length; i++) { cur.push([0, 0, 0]); to.push([0, 0, 0]); on.push(false); }
+      sel = -1; hover = -1; dist = null;
+    }
+    function setLayout(pos, vis, how) {
+      how = how || {};
+      var i, r2 = 0, d;
+      from = cur.map(function (p) { return p.slice(); });
+      for (i = 0; i < N.length; i++) {
+        to[i] = pos[i] || [0, 0, 0];
+        if (vis[i] && !on[i]) from[i] = to[i].slice();          // 새로 보이는 점은 제자리에서 나타난다
+        on[i] = !!vis[i];
+        if (on[i]) { d = to[i][0] * to[i][0] + to[i][1] * to[i][1] + to[i][2] * to[i][2]; if (d > r2) r2 = d; }
+      }
+      R = Math.max(40, Math.sqrt(r2));
+      if (how.q) homeQ = how.q;
+      if (reduce || !how.animate) { cur = to.map(function (p) { return p.slice(); }); tw = null; }
+      else tw = { t0: performance.now(), ms: 700 };
+      if (how.fit) camTo({ c: [0, 0, 0], pan: [0, 0], zoom: fitZoom(), q: how.q || cam.q }, how.animate ? 700 : 0);
+      if (sel >= 0) dist = hops(visibleAdj(), sel, 2);
+      request();
+    }
+    /* 보이는 점끼리의 이웃만 — 가려 둔 점을 건너 이어지지 않게 */
+    function visibleAdj() {
+      return adj.map(function (ns, i) { return on[i] ? ns.filter(function (j) { return on[j]; }) : []; });
+    }
+    function select(i) {
+      sel = i >= 0 && i < N.length ? i : -1;
+      dist = sel >= 0 ? hops(visibleAdj(), sel, 2) : null;
+      request();
+    }
+
+    readPalette();
+    if (typeof ResizeObserver === "function") new ResizeObserver(resize).observe(host); else window.addEventListener("resize", resize);
+    if (typeof MutationObserver === "function") {
+      new MutationObserver(function () { readPalette(); request(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    }
+    resize();
+
+    return {
+      setData: setData, setLayout: setLayout, select: select, focus: focus, reset: reset,
+      setGuides: function (g) { guides = g || []; request(); },
+      setMatches: function (m) { matches = m; request(); },
+      redraw: request,
+      isOn: function (i) { return !!on[i]; },
+      neighbors: function (i) { return i >= 0 ? hops(visibleAdj(), i, 2) : {}; }
+    };
+  }
+
+  return { create: create, _core: { qMul: qMul, qAxis: qAxis, qNorm: qNorm, qRot: qRot, qLerp: qLerp, ease: ease, project: project, fog: fog, hitTest: hitTest, hops: hops } };
+})();

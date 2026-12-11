@@ -75,17 +75,17 @@ window.MEDKOS_RELATED = {
     "term": "atrial fibrillation"
    },
    {
+    "id": "paper-2026-1040",
+    "how": "t",
+    "term": "atrial fibrillation"
+   },
+   {
     "id": "paper-2026-0868",
     "how": "t",
     "term": "atrial fibrillation"
    },
    {
     "id": "paper-2026-0876",
-    "how": "t",
-    "term": "atrial fibrillation"
-   },
-   {
-    "id": "paper-2026-0781",
     "how": "t",
     "term": "atrial fibrillation"
    }
@@ -117,17 +117,17 @@ window.MEDKOS_RELATED = {
     "term": "atrial fibrillation"
    },
    {
+    "id": "paper-2026-1040",
+    "how": "t",
+    "term": "atrial fibrillation"
+   },
+   {
     "id": "paper-2026-0868",
     "how": "t",
     "term": "atrial fibrillation"
    },
    {
     "id": "paper-2026-0876",
-    "how": "t",
-    "term": "atrial fibrillation"
-   },
-   {
-    "id": "paper-2026-0781",
     "how": "t",
     "term": "atrial fibrillation"
    }
@@ -390,6 +390,11 @@ window.MEDKOS_RELATED = {
    }
   ],
   "cn.em.shock.type-differentiation-first-step": [
+   {
+    "id": "paper-2026-1040",
+    "how": "t",
+    "term": "obstructive"
+   },
    {
     "id": "paper-2026-0758",
     "how": "t",
@@ -1843,15 +1848,6 @@ window.MEDKOS_RELATED = {
     "cn.rheum.osteoarthritis.exercise-weight-loss-first"
    ]
   },
-  "paper-2026-0781": {
-   "t": "Rivaroxaban Is No Better Than Aspirin After Catheter Ablation for Atrial Fibrillation at Least 1 Year Earlier",
-   "j": "American family physician",
-   "d": "2026-10",
-   "c": [
-    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
-    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
-   ]
-  },
   "paper-2026-0799": {
    "t": "Key safety outcomes of SGLT2 inhibitors versus DPP-4 inhibitors in general and vulnerable participants with T2DM: A target trial emulation study",
    "j": "Diabetic medicine : a journal of the British Diabetic Association",
@@ -2250,6 +2246,16 @@ window.MEDKOS_RELATED = {
    "d": "2027-01",
    "c": [
     "cn.neuro.multiple-sclerosis.dissemination-diagnosis"
+   ]
+  },
+  "paper-2026-1040": {
+   "t": "Clinical Characteristics of Patients With Obstructive Sleep Apnea and Atrial Fibrillation: A Retrospective Study Focusing on Sleep Parameters and Comorbidities",
+   "j": "Journal of rhinology : official journal of the Korean Rhinologic Society",
+   "d": "2026-11",
+   "c": [
+    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
+    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug",
+    "cn.em.shock.type-differentiation-first-step"
    ]
   }
  },

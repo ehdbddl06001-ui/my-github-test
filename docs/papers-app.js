@@ -249,6 +249,7 @@
       + '</span>'
       + '<button type="button" data-to-branch="' + esc(p.id) + '" data-ptitle="' + esc(p.title || p.id) + '">🧭 연구 가지로 담기</button>'
       + '<button type="button" data-to-gx="' + esc(p.id) + '" data-ptitle="' + esc(p.title || p.id) + '" data-pdate="' + esc(p.date || "") + '">🔬 유전체학 물음으로 복사</button>'
+      + '<a class="paper-cz" href="constellation.html#node=' + encodeURIComponent(p.id) + '">🌌 성좌에서 보기</a>'
       + '<button class="notecopy" data-id="' + esc(p.id) + '">📋 복사</button>'
       + "</div></div></div>";
 

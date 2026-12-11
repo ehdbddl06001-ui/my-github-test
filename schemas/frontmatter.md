@@ -9,7 +9,7 @@ MedKOS의 모든 `.md` 파일은 최상단에 `---` 로 감싼 YAML frontmatter�
 | 필드 | 예시 | 설명 |
 |------|------|------|
 | `id` | `kmle-2026-0142` | 전역 고유. `state.py`의 `next_id()`로 발급 |
-| `type` | `kmle` | `kmle`/`usmle`/`basic`/`paper`/`disease`/`drug`/`ailab`/`imaging`/`concept` 중 하나 |
+| `type` | `kmle` | `kmle`/`usmle`/`basic`/`paper`/`disease`/`drug`/`ailab`/`imaging`/`concept`/`genomics`/`reasoning` 중 하나 |
 | `topic` | `Cardiology` | 대주제(검색·연결의 기준) |
 | `date` | `2026-07-02` | 생성일(ISO 8601) |
 | `confidence` | `high` | `high`/`medium`/`low` — 출처 신뢰도 |
@@ -184,6 +184,33 @@ MedKOS에서 그대로 보인다.
 본문 절 순서: `## 한 줄 가설` · `## 6단계 마일스톤`(`### 1.`~`6.`) · `## 이번 주 15분 미션` · `## 확정된 결정` ·
 `## 아직 고민 중인 쟁점` · `## 연구 대화 스레드`(`### Claude · YYYY-MM-DD` / `### 나 · YYYY-MM-DD`) · `## 연결된 자료`.
 검사: `python pipelines/export_research_web.py --check`.
+
+## 추론 마인드맵 (reasoning)
+`content/reasoning/rs-YYYY-NNNN.md` — 「🌌 3D 지식 성좌」의 추론 마인드맵 카드(2026-12-11). 한 주제를 여섯 수학 렌즈로 넓혀 보고,
+저장소의 논문 · 정리본과 **근거가 있는 연결**과 **아직 검증하지 않은 추측**을 따로 적는다. id 는 `state.next_id('reasoning')`.
+번들 `docs/constellation.js`(`export_constellation_web.py`), 화면 `docs/constellation.html`. 검사: `python pipelines/export_constellation_web.py --check`.
+
+| 필드 | 예시 | 설명 |
+|------|------|------|
+| `type` · `kind` | `reasoning` · `map` | 고정 |
+| `subtopic` | `"부정맥은 회로다 — …"` | 주제명(화면의 제목) |
+| `seed_ids` | `[cn.cardio.….…, paper-2026-0510]` | 출발점이 된 문서 id — **저장소에 실제로 있는 것만**(논문 · 정리본 · 유전체학 · AI 기초 · 논문 준비) |
+| `lenses` | `[topology, dynamics, geometry]` | 쓴 렌즈 둘 이상: `geometry` `algebra` `topology` `graph` `prob_info` `dynamics` — 본문의 렌즈 소절과 같아야 한다 |
+| `status` | `exploring` | `exploring`(넓히는 중) · `synthesized`(한 번 묶었다) · `parked`(잠시 둠) |
+| `updated` | `2026-12-11` | 마지막으로 손본 날 |
+| `confidence` | `medium` | 모델은 `high` 를 찍지 않는다. `review_status: reviewed` 도 사람만 |
+
+본문 절(이 이름 · 이 순서):
+- `## 중심 물음`
+- `## 6대 렌즈 확장` — `### 기하학` · `### 대수학` · `### 위상수학` · `### 그래프·네트워크` · `### 확률·정보이론` · `### 동역학·제어` 가운데 둘 이상.
+  소절 안에 적은 문서 id 는 그 렌즈와 「가설」 선으로 이어진다.
+- `## 논문·개념 연결 근거` — 저장소 문서 id 와 그 문서가 실제로 말하는 것만. 새 PMID · DOI · arXiv 를 지어내지 않는다
+  (본문의 `PMID …` 는 저장소 논문 카드에 있는 번호여야 `--check` 를 지난다).
+- `## 검증 안 된 추측(가설 가지)` — 한 줄에 하나, `- **[렌즈 이름]** 추측 …`. 화면에서 점선 + 「가설」 표시.
+- `## 스레드` — `### 나 · YYYY-MM-DD` / `### Claude · YYYY-MM-DD` 차례(사용자의 글은 고치지 않는다). Claude 차례는 사용자가 답할 질문 1~2개로 끝난다.
+
+사실 엣지와 가설 엣지는 번들에서도 섞지 않는다(`kind: fact | hypothesis`). 사실 엣지는 저장소에 적힌 관계와 글자 · 통계 근거
+(공유 핵심어 · 유사도)만으로 만들고, 이 카드가 세운 연결은 모두 가설이다.
 
 ## 문제형(`kmle`/`usmle`) 추가 필수 필드
 

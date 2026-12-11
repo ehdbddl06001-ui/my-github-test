@@ -50,8 +50,10 @@ AILAB_PROGRESS_FILE = STATE_DIR / "ailab_progress.json"
 TYPE_DIR = {
     "kmle": "kmle", "usmle": "usmle", "basic": "basic", "paper": "papers",
     "disease": "diseases", "drug": "drugs", "ailab": "ailab",
-    "imaging": "imaging", "genomics": "genomics",
+    "imaging": "imaging", "genomics": "genomics", "reasoning": "reasoning",
 }
+# 타입 → id 머리말(기본은 타입 이름 그대로). 추론 마인드맵은 `rs-YYYY-NNNN`(2026-12-11).
+ID_PREFIX = {"reasoning": "rs"}
 
 
 def _read(path: Path) -> dict:
@@ -74,7 +76,7 @@ def _type_dir(doc_type: str) -> Path:
 
 def _max_content_id(doc_type: str, year: int) -> int:
     """content 안 해당 타입-연도의 최대 일련번호(없으면 0). id 는 frontmatter 가 진실."""
-    prefix = f"{doc_type}-{year}-"
+    prefix = f"{ID_PREFIX.get(doc_type, doc_type)}-{year}-"
     pat = re.compile(rf'^id:\s*["\']?{re.escape(prefix)}0*(\d+)', re.MULTILINE)
     best = 0
     d = _type_dir(doc_type)
@@ -95,7 +97,7 @@ def next_id(doc_type: str, year: int | None = None) -> str:
     n = max(floor, int(cache.get(key, 0))) + 1
     cache[key] = n
     _write(ID_CACHE, cache)
-    return f"{doc_type}-{year}-{n:04d}"
+    return f"{ID_PREFIX.get(doc_type, doc_type)}-{year}-{n:04d}"
 
 
 def recent_topics(doc_type: str, days: int = 14) -> list[str]:

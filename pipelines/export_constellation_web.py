@@ -1,0 +1,820 @@
+#!/usr/bin/env python3
+"""export_constellation_web.py — 「🌌 3D 지식 성좌 · 수학적 추론 마인드맵」 번들을 만든다(결정론, 2026-12-11).
+
+왜: 논문 · 정리본 · 기초 기전 · 유전체학 · 수학 카드가 화면마다 따로 놀았다. 한 공간에 놓고, 무엇이 무엇과 왜 이어지는지를
+    근거와 함께 보이고, 여섯 수학 렌즈(기하학 · 대수학 · 위상수학 · 그래프 · 확률/정보 · 동역학)로 주제를 넓혀 본다.
+
+노드(본문 · 초록은 싣지 않는다 — 번들 < 2 MB):
+  { id, kind, title, topic, sub, year, citations, landmark, tags, x, y, z, layer, cluster, url }
+  kind   lens(여섯 렌즈) · math(AI 기초 실험실 카드) · basic(기초 정리본) · genomics · structbio · concept · paper · prep · reasoning
+  layer  0 수학 · 추론 렌즈   1 기초의학 · 유전체 · 구조   2 임상 정리본   3 논문   4 논문 준비 · 추론 마인드맵
+
+엣지 — 사실(fact)과 가설(hypothesis)을 섞지 않는다:
+  fact        저장소에 적힌 관계와 글자 · 통계 근거뿐이다(의미 판단 ✗).
+              related  정리본 ↔ 논문(export_related_web.py 가 만든 docs/related.js — 제목 · 초록에 용어)
+              root     임상 정리본 → 기초 정리본(roots)
+              chapter  유전체학 장 ↔ 열린 문제 스레드
+              link     논문 준비 genomics_links · 3분 카드 deep · 구조생물학 concepts
+              lens     카드에 적힌 분야(group · area) → 렌즈 대응표
+              sim      논문 ↔ 논문 — 영어 제목 + 초록의 TF-IDF 코사인(표준 라이브러리만). 임계 0.22 이상 · 논문마다 위 4편 ·
+                       겹치는 핵심어 2개 이상. why = 공유 핵심어 3~4개 + 반올림한 점수.
+  hypothesis  추론 마인드맵(content/reasoning/*.md)이 세운 연결 — 화면에서 점선 + 「가설」.
+              seed     seed_ids(출발점)        lens    카드가 쓴 렌즈      lens-ref  렌즈 소절이 언급한 문서
+              branch   「검증 안 된 추측(가설 가지)」 한 줄      lexicon  논문 제목에 렌즈 낱말(글자 일치일 뿐)
+
+좌표: 고정 씨앗(SEED)의 해시와 + − × ÷ √ 만 쓰는 힘 배치 — 같은 입력이면 같은 좌표다. 방향 = 주제(클러스터), 반지름 = layer.
+
+추론 마인드맵 계약(--check 가 본다): schemas/frontmatter.md 「추론 마인드맵 (reasoning)」.
+
+산출물: docs/constellation.js   window.MEDKOS_CONSTELLATION = { generated, stats, lenses, clusters, nodes, edges, maps }
+사용: python pipelines/export_constellation_web.py [--check]
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import re
+import sys
+from datetime import date
+from pathlib import Path
+
+from frontmatter import load
+
+ROOT = Path(__file__).resolve().parent.parent
+CONTENT = ROOT / "content"
+OUT = ROOT / "docs" / "constellation.js"
+RELATED_JS = ROOT / "docs" / "related.js"
+SEED = 20261211
+
+# ── 렌즈 ────────────────────────────────────────────────────────────────────────────
+# head = 카드의 `### 소제목`, area = 카드에 적힌 분야 이름(group · area)에 이 글자가 있으면 그 렌즈,
+# terms = 논문 제목에서 찾는 낱말(글자 일치 — 가설 엣지 lexicon). 흔한 말(model · network 하나만)은 넣지 않는다.
+LENSES = [
+    {"key": "geometry", "ko": "기하학", "head": "기하학", "blurb": "모양 · 거리 · 곡률 · 좌표계",
+     "area": ["기하"], "terms": ["geometry", "geometric", "curvature", "morphometry", "morphometric", "shape analysis", "manifold"]},
+    {"key": "algebra", "ko": "대수학", "head": "대수학", "blurb": "대칭 · 군 · 선형 구조 · 부호",
+     "area": ["대수", "정수론", "유한체", "부호"], "terms": ["algebraic", "matrix factorization", "tensor", "symmetry", "eigen", "linear algebra"]},
+    {"key": "topology", "ko": "위상수학", "head": "위상수학", "blurb": "끊지 않으면 변하지 않는 것 · 구멍 · 매듭",
+     "area": ["위상", "매듭"], "terms": ["topology", "topological", "persistent homology", "knot", "supercoiling"]},
+    {"key": "graph", "ko": "그래프·네트워크", "head": "그래프·네트워크", "blurb": "점과 선 · 경로 · 군집 · 흐름",
+     "area": ["그래프", "네트워크", "조합"], "terms": ["graph", "network analysis", "network meta-analysis", "phylogenetic", "phylogeny", "clonal lineages", "transmission network"]},
+    {"key": "prob_info", "ko": "확률·정보이론", "head": "확률·정보이론", "blurb": "불확실성 · 분포 · 엔트로피 · 추정",
+     "area": ["확률", "정보", "분지"], "terms": ["bayesian", "entropy", "stochastic", "probabilistic", "markov", "information theory", "conformal"]},
+    {"key": "dynamics", "ko": "동역학·제어", "head": "동역학·제어", "blurb": "시간에 따른 변화 · 안정성 · 되먹임",
+     "area": ["동역학", "제어", "미분방정식"], "terms": ["dynamics", "dynamical", "oscillation", "oscillations", "kinetics", "feedback control", "time-kill", "bifurcation"]},
+]
+LENS_KEYS = [l["key"] for l in LENSES]
+LENS_BY_HEAD = {l["head"]: l["key"] for l in LENSES}
+LENS_NAME = {l["key"]: l["ko"] for l in LENSES}
+# 렌즈 여섯 개는 한가운데 정팔면체의 꼭짓점에 놓는다.
+LENS_AXIS = {"geometry": (1, 0, 0), "algebra": (-1, 0, 0), "topology": (0, 1, 0), "graph": (0, -1, 0), "prob_info": (0, 0, 1), "dynamics": (0, 0, -1)}
+
+LAYER_NAME = ["수학 · 추론 렌즈", "기초의학 · 유전체 · 구조", "임상 정리본", "논문", "연구 · 추론"]
+LAYER_R = [34.0, 62.0, 88.0, 116.0, 144.0]          # 반지름 = 추상화 층
+LENS_R = 20.0
+KIND_LAYER = {"lens": 0, "math": 0, "basic": 1, "genomics": 1, "structbio": 1, "concept": 2, "paper": 3, "prep": 4, "reasoning": 4}
+KIND_NAME = {"lens": "추론 렌즈", "math": "AI 기초 · 수학", "basic": "기초 정리본", "genomics": "유전체학", "structbio": "구조생물학",
+             "concept": "임상 정리본", "paper": "논문", "prep": "논문 준비", "reasoning": "추론 마인드맵"}
+
+# ── 추론 마인드맵 계약 ──────────────────────────────────────────────────────────────
+RS_ID = re.compile(r"^rs-\d{4}-\d{4}$")
+RS_SECTIONS = ["중심 물음", "6대 렌즈 확장", "논문·개념 연결 근거", "검증 안 된 추측(가설 가지)", "스레드"]
+RS_STATUS = ("exploring", "synthesized", "parked")
+SPEAKERS = ("Claude", "나")
+TURN = re.compile(r"^### +(\S+) +· +(\d{4}-\d{2}-\d{2})\s*$")
+BRANCH = re.compile(r"^- +\*\*\[([^\]]+)\]\*\*\s*(.+)$")
+DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+# 본문이 가리키는 MedKOS 문서 id — 저장소에 실제로 있어야 한다.
+DOC_ID = re.compile(
+    r"(?<![A-Za-z0-9.-])(paper-\d{4}-\d{4}|cn\.[a-z0-9-]+\.[a-z0-9-]+\.[a-z0-9-]+|genomics-(?:ch|p)\d{2}|ailab-basics-\d{2}|"
+    r"paper-prep-\d{2}|ailab-\d{4}-\d{4}|rs-\d{4}-\d{4}|sb-(?:mod|case)-\d{2}|sb-run-\d{4}-\d{4})(?![A-Za-z0-9])")
+PMID = re.compile(r"PMID[:\s]*(\d{5,9})", re.I)
+
+# ── 논문 ↔ 논문(TF-IDF) ─────────────────────────────────────────────────────────────
+SIM_MIN = 0.22          # 코사인 임계
+SIM_TOP_K = 4           # 논문마다 위 K편
+SIM_SHARED_MIN = 2      # 겹치는 핵심어(두 낱말 구가 있으면 그 낱말 하나짜리는 세지 않는다)
+TITLE_WEIGHT = 3        # 제목의 낱말은 세 번 센다
+MAX_TERMS = 60          # 논문마다 무거운 낱말 60개까지
+DF_MAX_FRAC, DF_MAX_FLOOR = 0.12, 3   # 너무 흔한 낱말은 뺀다(논문의 12 % 넘게 나오면)
+WORD = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
+STOP = set("""
+a about above after again against all also although am among an and any are as at be because been before being below between both
+but by can could did do does doing down during each either et al few for from further had has have having he her here hers him his how
+however i if in into is it its itself may me might more most much must my no nor not of off on once one only or other our out over
+own per same she should since so some such than that the their them then there these they this those through to too two under until
+up upon us very was we were what when where whereas which while who whom why will with within without would you your
+""".split()) | set("""
+aim aims background conclusion conclusions context design discussion findings importance interpretation introduction materials
+measures method methods objective objectives outcome outcomes participants purpose result results setting significance summary
+study studies trial trials patient patients clinical treatment treatments therapy disease diseases associated association associations
+risk risks group groups using used use data analysis analyses compared comparison significantly significant among including included
+year years month months day days rate rates higher lower high low increased decreased increase decrease effect effects total mean
+median review reviews randomized controlled evidence case cases report reports research based approach approaches level levels
+respectively overall performed evaluated evaluate assessed assess investigated investigate identified identify observed showed shown
+show demonstrated suggest suggests suggesting reported remains remain well new novel potential role first second three four five six
+ci hr or95 ratio odds confidence interval intervals versus vs non pubmed abstract article articles author authors doi pmid published
+publication journal copyright rights reserved elsevier wiley springer statement task force committee society association college
+american european heart endorsed developed collaboration guideline guidelines recommendations update focused practice executive
+management diagnosis prevention 2023 2024 2025 2026 age aged adult adults men women male female population cohort follow-up followup
+baseline primary secondary endpoint endpoints multivariate multivariable univariate regression model models adjusted
+""".split())
+LENS_GENERIC = {"network", "model", "dynamic", "information", "graphical"}   # 이 낱말 하나로는 렌즈를 잇지 않는다
+LEXICON_MAX = 24        # 렌즈마다 글자 일치 가설은 24편까지(랜드마크 · 인용 · 최신순)
+
+# ── 배치 ────────────────────────────────────────────────────────────────────────────
+GOLDEN = math.pi * (3.0 - math.sqrt(5.0))
+ITERS = 24
+DISC_MIN, DISC_GAIN, DISC_MAX = 5.0, 2.1, 34.0
+RADIAL_JITTER = 9.0
+
+
+# ═══════════════════════════════════════════════════════════════════════════════════
+# 글 가르기
+# ═══════════════════════════════════════════════════════════════════════════════════
+def split_sections(body: str) -> tuple[list[str], dict[str, str]]:
+    """`## 제목` 으로 가른다(순서도 돌려준다). 코드 덩이 안의 `## ` 은 제목이 아니다."""
+    order: list[str] = []
+    out: dict[str, str] = {}
+    name, buf, fence = None, [], False
+    for line in re.sub(r"<!--.*?-->", "", body, flags=re.DOTALL).splitlines():
+        if line.strip().startswith("```"):
+            fence = not fence
+        if line.startswith("## ") and not fence:
+            if name is not None:
+                out[name] = "\n".join(buf).strip()
+            name, buf = line[3:].strip(), []
+            order.append(name)
+        elif name is not None:
+            buf.append(line)
+    if name is not None:
+        out[name] = "\n".join(buf).strip()
+    return order, out
+
+
+def _head(text: str) -> str:
+    return re.sub(r"\s*·\s*", "·", text.strip())
+
+
+def parse_lens_sections(text: str) -> tuple[dict[str, str], list[str]]:
+    """「6대 렌즈 확장」 안의 `### 렌즈 이름` 소절 → {렌즈 열쇠: 글}."""
+    out: dict[str, str] = {}
+    errs: list[str] = []
+    key, buf = None, []
+
+    def flush() -> None:
+        if key is not None:
+            out[key] = "\n".join(buf).strip()
+
+    for line in text.splitlines():
+        if line.startswith("### "):
+            flush()
+            head = _head(line[4:])
+            key, buf = LENS_BY_HEAD.get(head), []
+            if key is None:
+                errs.append(f"렌즈 소제목 「{line[4:].strip()}」 — 허용: {' / '.join(LENS_BY_HEAD)}")
+            elif key in out:
+                errs.append(f"렌즈 소제목 중복: {head}")
+        elif key is not None:
+            buf.append(line)
+    flush()
+    return out, errs
+
+
+def lens_key(name: str) -> str | None:
+    name = _head(name)
+    if name in LENS_KEYS:
+        return name
+    return LENS_BY_HEAD.get(name)
+
+
+def parse_branches(text: str) -> tuple[list[dict], list[str]]:
+    """「검증 안 된 추측(가설 가지)」 — `- **[렌즈]** 가설 …` 한 줄이 가지 하나(이어지는 들여쓴 줄은 붙인다)."""
+    out: list[dict] = []
+    errs: list[str] = []
+    for line in text.splitlines():
+        if not line.strip():
+            continue
+        m = BRANCH.match(line)
+        if m:
+            k = lens_key(m.group(1))
+            if k is None:
+                errs.append(f"가설 가지의 렌즈 「{m.group(1)}」 — 허용: {' / '.join(LENS_BY_HEAD)}")
+                continue
+            out.append({"lens": k, "text": m.group(2).strip()})
+        elif line.startswith("- "):
+            errs.append(f"가설 가지는 `- **[렌즈]** …` 로 시작한다: {line[:40]}")
+        elif out and line[:1] in (" ", "\t"):
+            out[-1]["text"] += " " + line.strip()
+    return out, errs
+
+
+def parse_thread(text: str) -> tuple[list[dict], list[str]]:
+    turns: list[dict] = []
+    errs: list[str] = []
+    cur = None
+    for line in text.splitlines():
+        if line.startswith("### "):
+            m = TURN.match(line)
+            if not m or m.group(1) not in SPEAKERS:
+                errs.append(f"스레드 차례 형식: `### Claude · YYYY-MM-DD` 또는 `### 나 · YYYY-MM-DD` — {line[:50]}")
+                cur = None
+                continue
+            cur = {"who": "claude" if m.group(1) == "Claude" else "me", "date": m.group(2), "md": ""}
+            turns.append(cur)
+        elif cur is not None:
+            cur["md"] += line + "\n"
+    for t in turns:
+        t["md"] = t["md"].strip()
+    return turns, errs
+
+
+def build_map(meta: dict, body: str, name: str, known: set[str], pmids: set[str]) -> tuple[dict, list[str]]:
+    """추론 마인드맵 카드 하나 → (화면용 묶음, 오류). known = 저장소에 있는 문서 id, pmids = 저장소 논문의 PMID."""
+    errs: list[str] = []
+    rid = str(meta.get("id", ""))
+    if not RS_ID.match(rid):
+        errs.append(f"id 「{rid}」 — rs-YYYY-NNNN (state.next_id('reasoning'))")
+    if name and Path(name).stem != rid:
+        errs.append(f"파일 이름과 id 가 다르다: {name}")
+    if meta.get("type") != "reasoning" or meta.get("kind") != "map":
+        errs.append("type: reasoning · kind: map 이어야 한다")
+    title = str(meta.get("subtopic") or "").strip()
+    if not title:
+        errs.append("subtopic(주제명) 누락")
+    status = meta.get("status")
+    if status not in RS_STATUS:
+        errs.append(f"status 「{status}」 — 허용: {' / '.join(RS_STATUS)}")
+    if not DATE.match(str(meta.get("updated", ""))):
+        errs.append("updated: YYYY-MM-DD 누락")
+    if meta.get("confidence") == "high":
+        errs.append("confidence: high 는 모델이 찍지 않는다(medium)")
+    if meta.get("review_status") == "reviewed":
+        errs.append("review_status: reviewed 는 사람만 표시한다")
+    seeds = [str(s) for s in (meta.get("seed_ids") or [])]
+    if not seeds:
+        errs.append("seed_ids 가 비었다")
+    for s in seeds:
+        if s not in known:
+            errs.append(f"seed_ids 의 「{s}」 — 저장소에 없는 id")
+    lenses = [str(l) for l in (meta.get("lenses") or [])]
+    for l in lenses:
+        if l not in LENS_KEYS:
+            errs.append(f"lenses 의 「{l}」 — 허용: {', '.join(LENS_KEYS)}")
+    if len(set(lenses)) < 2:
+        errs.append("lenses 는 둘 이상")
+
+    order, sec = split_sections(body)
+    missing = [s for s in RS_SECTIONS if not sec.get(s)]
+    if missing:
+        errs.append("본문 절 누락 · 빈 절: " + ", ".join(f"## {s}" for s in missing))
+    elif [s for s in order if s in RS_SECTIONS] != RS_SECTIONS:
+        errs.append("본문 절 순서: " + " → ".join(RS_SECTIONS))
+    lens_text, e = parse_lens_sections(sec.get("6대 렌즈 확장", ""))
+    errs += e
+    if len(lens_text) < 2:
+        errs.append("「6대 렌즈 확장」 에 렌즈 소절(### …)이 둘 이상 있어야 한다")
+    if set(lens_text) != set(l for l in lenses if l in LENS_KEYS):
+        errs.append(f"lenses({sorted(set(lenses))}) 와 렌즈 소절({sorted(lens_text)})이 다르다")
+    for k, t in lens_text.items():
+        if not t:
+            errs.append(f"렌즈 소절 「{LENS_NAME[k]}」 이 비었다")
+    branches, e = parse_branches(sec.get("검증 안 된 추측(가설 가지)", ""))
+    errs += e
+    if not branches:
+        errs.append("「검증 안 된 추측(가설 가지)」 에 `- **[렌즈]** …` 가지가 하나 이상 있어야 한다")
+    turns, e = parse_thread(sec.get("스레드", ""))
+    errs += e
+    if not turns:
+        errs.append("「스레드」 에 차례가 없다")
+    if turns and not any(t["who"] == "claude" and re.search(r"[?？]", t["md"]) for t in turns):
+        errs.append("「스레드」 의 Claude 차례에 사용자가 답할 질문(물음표)이 있어야 한다")
+
+    evidence = sec.get("논문·개념 연결 근거", "")
+    if evidence and not DOC_ID.search(evidence):
+        errs.append("「논문·개념 연결 근거」 에 저장소 문서 id 가 하나도 없다")
+    for ref in sorted(set(DOC_ID.findall(body))):
+        if ref not in known and ref != rid:
+            errs.append(f"본문이 가리키는 「{ref}」 — 저장소에 없는 id")
+    for p in sorted(set(PMID.findall(body))):
+        if p not in pmids:
+            errs.append(f"PMID {p} — 저장소 논문 카드에 없는 번호(확인한 것만 적는다)")
+
+    refs_by_lens = {k: sorted(set(DOC_ID.findall(t))) for k, t in lens_text.items()}
+    return {
+        "id": rid, "title": title, "status": status or "", "updated": str(meta.get("updated", "")), "date": str(meta.get("date", "")),
+        "lenses": [l for l in LENS_KEYS if l in lens_text], "seeds": seeds,
+        "question": sec.get("중심 물음", ""), "lensText": {k: lens_text[k] for k in LENS_KEYS if k in lens_text},
+        "evidence": evidence, "branches": branches, "thread": turns,
+        "_refs": refs_by_lens, "_tags": [str(t) for t in (meta.get("tags") or [])],
+    }, errs
+
+
+# ═══════════════════════════════════════════════════════════════════════════════════
+# 논문 ↔ 논문 — TF-IDF 코사인(표준 라이브러리만)
+# ═══════════════════════════════════════════════════════════════════════════════════
+def term_counts(title: str, abstract: str) -> dict[str, int]:
+    """낱말 하나 + 이웃한 두 낱말 구. 불용어를 사이에 둔 두 낱말은 구로 잇지 않는다."""
+    counts: dict[str, int] = {}
+    for text, w in ((title, TITLE_WEIGHT), (abstract, 1)):
+        prev = None
+        for t in WORD.findall(str(text).lower()):
+            if len(t) < 3 or t in STOP:
+                prev = None
+                continue
+            counts[t] = counts.get(t, 0) + w
+            if prev:
+                counts[prev + " " + t] = counts.get(prev + " " + t, 0) + w
+            prev = t
+    return counts
+
+
+def tfidf_vectors(papers: list[dict]) -> list[dict[str, float]]:
+    """논문마다 길이 1 로 맞춘 {낱말: 무게}. 한 편에만 나오는 낱말 · 너무 흔한 낱말은 뺀다."""
+    n = len(papers)
+    counts = [term_counts(p.get("title", ""), p.get("abstract", "")) for p in papers]
+    df: dict[str, int] = {}
+    for c in counts:
+        for t in c:
+            df[t] = df.get(t, 0) + 1
+    df_max = max(DF_MAX_FRAC * n, DF_MAX_FLOOR)
+    vecs: list[dict[str, float]] = []
+    for c in counts:
+        w: dict[str, float] = {}
+        for t in sorted(c):
+            d = df[t]
+            if d < 2 or d > df_max:
+                continue
+            w[t] = (1.0 + math.log(c[t])) * (math.log((n + 1.0) / (d + 1.0)) + 1.0)
+        if len(w) > MAX_TERMS:
+            keep = sorted(w, key=lambda t: (-w[t], t))[:MAX_TERMS]
+            w = {t: w[t] for t in sorted(keep)}
+        norm = math.sqrt(sum(v * v for v in w.values()))
+        vecs.append({t: v / norm for t, v in w.items()} if norm > 0 else {})
+    return vecs
+
+
+def shared_terms(a: dict[str, float], b: dict[str, float]) -> list[str]:
+    """두 논문이 함께 가진 핵심어 — 무게의 곱이 큰 순. 두 낱말 구가 있으면 그 안의 낱말 하나짜리는 뺀다."""
+    shared = [t for t in a if t in b]
+    inside = {w for t in shared if " " in t for w in t.split(" ")}
+    kept = [t for t in shared if " " in t or t not in inside]
+    return sorted(kept, key=lambda t: (-(a[t] * b[t]), t))
+
+
+def similar_papers(papers: list[dict]) -> list[dict]:
+    """논문 ↔ 논문 사실 엣지. 의미를 읽지 않는다 — 글자가 겹친 낱말과 그 통계만 남긴다."""
+    ids = [p["id"] for p in papers]
+    vecs = tfidf_vectors(papers)
+    inv: dict[str, list[tuple[int, float]]] = {}
+    for i, v in enumerate(vecs):
+        for t, w in v.items():
+            inv.setdefault(t, []).append((i, w))
+    picked: dict[tuple[int, int], float] = {}
+    for i, v in enumerate(vecs):
+        acc: dict[int, float] = {}
+        for t, w in v.items():
+            for j, wj in inv[t]:
+                if j != i:
+                    acc[j] = acc.get(j, 0.0) + w * wj
+        cands = []
+        for j, s in acc.items():
+            s = round(s, 4)
+            if s >= SIM_MIN and len(shared_terms(v, vecs[j])) >= SIM_SHARED_MIN:
+                cands.append((-s, ids[j], j))
+        cands.sort()
+        for neg, _, j in cands[:SIM_TOP_K]:
+            picked[(min(i, j), max(i, j))] = -neg
+    edges = []
+    for (i, j), s in sorted(picked.items(), key=lambda kv: (ids[kv[0][0]], ids[kv[0][1]])):
+        terms = shared_terms(vecs[i], vecs[j])[:4]
+        score = round(s, 2)
+        a, b = sorted((ids[i], ids[j]))
+        edges.append({"a": a, "b": b, "kind": "fact", "rel": "sim", "terms": terms, "score": score,
+                      "why": "공유 핵심어 " + " · ".join(terms) + f" (유사도 {score:.2f})"})
+    return edges
+
+
+# ═══════════════════════════════════════════════════════════════════════════════════
+# 결정론 배치
+# ═══════════════════════════════════════════════════════════════════════════════════
+def h01(*parts) -> float:
+    """고정 씨앗 해시 → [0, 1). 순서 · 플랫폼과 무관하다."""
+    h = hashlib.sha256("|".join(str(p) for p in (SEED,) + parts).encode("utf-8")).digest()
+    return int.from_bytes(h[:6], "big") / float(1 << 48)
+
+
+def _norm(v):
+    l = math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) or 1.0
+    return (v[0] / l, v[1] / l, v[2] / l)
+
+
+def _cross(a, b):
+    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+
+
+def cluster_dirs(keys: list[str]) -> dict[str, tuple[float, float, float]]:
+    """클러스터마다 구면 위 방향 하나(피보나치 격자 — 이름순). 삼각함수 값은 바로 반올림해 플랫폼 차이를 지운다."""
+    out = {}
+    n = len(keys)
+    for i, k in enumerate(sorted(keys)):
+        z = 1.0 - 2.0 * (i + 0.5) / n
+        r = math.sqrt(max(0.0, 1.0 - z * z))
+        a = i * GOLDEN
+        out[k] = _norm((round(r * math.cos(a), 6), round(r * math.sin(a), 6), round(z, 6)))
+    return out
+
+
+def tangent_basis(d):
+    a = (0.0, 0.0, 1.0) if abs(d[2]) < 0.9 else (1.0, 0.0, 0.0)
+    e1 = _norm(_cross(a, d))
+    return e1, _cross(d, e1)
+
+
+def layout_disc(ids: list[str], layer_of: dict[str, int], links: list[tuple[str, str]]) -> dict[str, tuple[float, float]]:
+    """클러스터 하나를 단위 원판에 편다. 처음 자리 = 해바라기 나선(해시 순서), 그 뒤 같은 층끼리 밀고 이어진 것끼리 당긴다.
+    + − × ÷ √ 만 쓴다(나선의 cos · sin 은 6자리로 반올림) — 같은 입력이면 같은 자리."""
+    n = len(ids)
+    if n == 1:
+        return {ids[0]: (0.0, 0.0)}
+    order = sorted(ids, key=lambda i: (h01("ord", i), i))
+    pos: dict[str, list[float]] = {}
+    for rank, i in enumerate(order):
+        r = math.sqrt((rank + 0.5) / n)
+        a = rank * GOLDEN
+        pos[i] = [round(r * math.cos(a), 6), round(r * math.sin(a), 6)]
+    groups: dict[int, list[str]] = {}
+    for i in sorted(ids):
+        groups.setdefault(layer_of[i], []).append(i)
+    pairs = sorted({tuple(sorted(p)) for p in links if p[0] in pos and p[1] in pos and p[0] != p[1]})
+    for it in range(ITERS):
+        temp = 0.10 * (1.0 - it / ITERS) + 0.004
+        disp = {i: [0.0, 0.0] for i in pos}
+        for g in groups.values():
+            m = len(g)
+            if m < 2:
+                continue
+            k = 0.85 / math.sqrt(m)
+            cut = 9.0 * k * k
+            for x in range(m):
+                pa, da = pos[g[x]], disp[g[x]]
+                for y in range(x + 1, m):
+                    pb = pos[g[y]]
+                    dx, dy = pa[0] - pb[0], pa[1] - pb[1]
+                    d2 = dx * dx + dy * dy
+                    if d2 > cut:
+                        continue
+                    f = k * k / (d2 + 1e-6)
+                    da[0] += dx * f
+                    da[1] += dy * f
+                    db = disp[g[y]]
+                    db[0] -= dx * f
+                    db[1] -= dy * f
+        for a, b in pairs:
+            pa, pb = pos[a], pos[b]
+            dx, dy = pa[0] - pb[0], pa[1] - pb[1]
+            f = 0.35
+            disp[a][0] -= dx * f
+            disp[a][1] -= dy * f
+            disp[b][0] += dx * f
+            disp[b][1] += dy * f
+        for i in pos:
+            dx, dy = disp[i][0] - pos[i][0] * 0.06, disp[i][1] - pos[i][1] * 0.06
+            d = math.sqrt(dx * dx + dy * dy)
+            if d > temp:
+                dx, dy = dx / d * temp, dy / d * temp
+            pos[i][0] += dx
+            pos[i][1] += dy
+    rmax = max(math.sqrt(p[0] * p[0] + p[1] * p[1]) for p in pos.values()) or 1.0
+    return {i: (pos[i][0] / rmax, pos[i][1] / rmax) for i in pos}
+
+
+def place(nodes: list[dict], edges: list[dict]) -> list[dict]:
+    """노드마다 (x, y, z) 를 채우고 클러스터 목록을 돌려준다. 방향 = 클러스터, 반지름 = layer."""
+    by_cluster: dict[str, list[dict]] = {}
+    for nd in nodes:
+        by_cluster.setdefault(nd["cluster"], []).append(nd)
+    dirs = cluster_dirs([c for c in by_cluster if c != "lens"])
+    cluster_of = {nd["id"]: nd["cluster"] for nd in nodes}
+    layer_of = {nd["id"]: nd["layer"] for nd in nodes}
+    links: dict[str, list[tuple[str, str]]] = {}
+    for e in edges:
+        if e["kind"] == "fact" and cluster_of.get(e["a"]) == cluster_of.get(e["b"]):
+            links.setdefault(cluster_of[e["a"]], []).append((e["a"], e["b"]))
+    clusters = []
+    for c in sorted(by_cluster):
+        members = sorted(by_cluster[c], key=lambda nd: nd["id"])
+        if c == "lens":
+            for nd in members:
+                if nd["kind"] == "lens":
+                    ax = LENS_AXIS[nd["id"].split(":", 1)[1]]
+                    nd["x"], nd["y"], nd["z"] = (round(ax[0] * LENS_R, 2), round(ax[1] * LENS_R, 2), round(ax[2] * LENS_R, 2))
+                else:                                  # 렌즈에 붙은 수학 카드 — 그 렌즈 축 둘레
+                    ax = LENS_AXIS[nd["_lens"]]
+                    e1, e2 = tangent_basis(ax)
+                    u, v = (h01("u", nd["id"]) - 0.5) * 22.0, (h01("v", nd["id"]) - 0.5) * 22.0
+                    r = LAYER_R[0] - 6.0 + h01("r", nd["id"]) * 10.0
+                    nd["x"], nd["y"], nd["z"] = (round(ax[k] * r + e1[k] * u + e2[k] * v, 2) for k in range(3))
+            clusters.append({"id": c, "label": "추론 렌즈 · 수학 카드", "x": 0.0, "y": 0.0, "z": 0.0, "n": len(members)})
+            continue
+        d = dirs[c]
+        e1, e2 = tangent_basis(d)
+        uv = layout_disc([nd["id"] for nd in members], layer_of, links.get(c, []))
+        per_layer: dict[int, int] = {}
+        for nd in members:
+            per_layer[nd["layer"]] = per_layer.get(nd["layer"], 0) + 1
+        for nd in members:
+            disc = min(DISC_MAX, DISC_MIN + DISC_GAIN * math.sqrt(per_layer[nd["layer"]]))
+            r = LAYER_R[nd["layer"]] + (h01("rad", nd["id"]) - 0.5) * RADIAL_JITTER
+            u, v = uv[nd["id"]]
+            nd["x"], nd["y"], nd["z"] = (round(d[k] * r + (e1[k] * u + e2[k] * v) * disc, 2) for k in range(3))
+        top = max(per_layer)
+        clusters.append({"id": c, "label": members[0]["_clabel"], "x": round(d[0] * (LAYER_R[top] + 16), 2),
+                         "y": round(d[1] * (LAYER_R[top] + 16), 2), "z": round(d[2] * (LAYER_R[top] + 16), 2), "n": len(members)})
+    return clusters
+
+
+# ═══════════════════════════════════════════════════════════════════════════════════
+# 원본 읽기 → 그래프
+# ═══════════════════════════════════════════════════════════════════════════════════
+def _metas(folder: Path, pattern: str = "*.md") -> list[tuple[dict, str, str]]:
+    out = []
+    for p in sorted(folder.rglob(pattern)) if folder.exists() else []:
+        d = load(p)
+        if d.meta.get("id"):
+            out.append((dict(d.meta), d.body, p.name))
+    return out
+
+
+def load_sources() -> dict:
+    """저장소의 원본을 읽는다. 시험은 이 함수를 쓰지 않고 build() 에 고정 픽스처를 준다."""
+    from export_papers_web import load_records
+    papers = load_records()
+    concepts = {str(m["id"]): m for m, _, _ in _metas(CONTENT / "concepts") if m.get("type") == "concept"}
+    return {
+        "papers": papers,
+        "concepts": concepts,
+        "genomics": [m for m, _, _ in _metas(CONTENT / "genomics")],
+        "basics": [m for m, _, _ in _metas(CONTENT / "ailab" / "basics")],
+        "prep": [m for m, _, _ in _metas(CONTENT / "ailab" / "paper-prep")],
+        "structbio": [m for m, _, _ in _metas(CONTENT / "structbio")],
+        "reasoning": [{"meta": m, "body": b, "name": n} for m, b, n in _metas(CONTENT / "reasoning")],
+        "related": load_related(),
+    }
+
+
+def load_related() -> dict:
+    """정리본 ↔ 논문 표. export_related_web.py 가 바로 앞 단계에서 쓴 docs/related.js 를 읽는다 — 같은 규칙을 한 번 더 돌리면
+    50초가 든다(논문 × 정리본 × 용어 정규식). 파일이 없거나 깨졌으면 그 규칙으로 직접 계산한다."""
+    mark = "window.MEDKOS_RELATED = "
+    if RELATED_JS.exists():
+        text = RELATED_JS.read_text(encoding="utf-8")
+        i = text.find(mark)
+        if i >= 0:
+            try:
+                return json.loads(text[i + len(mark):].rstrip().rstrip(";"))
+            except ValueError:
+                pass
+    from export_related_web import build as build_related
+    return build_related()
+
+
+def _short(text: str, n: int) -> str:
+    text = re.sub(r"\s+", " ", str(text or "")).strip()
+    return text if len(text) <= n else text[: n - 1].rstrip() + "…"
+
+
+def _tags(meta: dict) -> list[str]:
+    drop = {"scraped", "pubmed", "landmark", "paper-prep"}
+    return [str(t) for t in (meta.get("tags") or []) if str(t) not in drop][:6]
+
+
+def area_lenses(label: str) -> list[str]:
+    """카드에 적힌 분야 이름(group · area) → 렌즈 열쇠(대응표 LENSES[].area)."""
+    return [l["key"] for l in LENSES if any(a in label for a in l["area"])]
+
+
+def lexicon_hits(title: str) -> dict[str, str]:
+    """논문 제목에 든 렌즈 낱말 → {렌즈: 낱말}. 낱말 경계로만, 대소문자 무시."""
+    low = " " + re.sub(r"[^a-z0-9-]+", " ", str(title).lower()) + " "
+    out = {}
+    for l in LENSES:
+        for t in l["terms"]:
+            if t not in LENS_GENERIC and f" {t} " in low:
+                out[l["key"]] = t
+                break
+    return out
+
+
+def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
+    """원본 묶음 → (번들, 오류). 파일을 읽지 않는다."""
+    errors: list[str] = []
+    nodes: list[dict] = []
+    edges: list[dict] = []
+    seen: set[str] = set()
+
+    def node(nid, kind, title, topic, sub, cluster, clabel, url, year=None, citations=None, landmark=False, tags=None, **extra):
+        if nid in seen:
+            errors.append(f"id 중복: {nid}")
+            return
+        seen.add(nid)
+        nodes.append({"id": nid, "kind": kind, "title": _short(title, 150), "topic": str(topic or ""), "sub": _short(sub, 60),
+                      "year": year, "citations": citations, "landmark": bool(landmark), "tags": tags or [],
+                      "x": 0.0, "y": 0.0, "z": 0.0, "layer": KIND_LAYER[kind], "cluster": cluster, "url": url, "_clabel": clabel, **extra})
+
+    def edge(a, b, kind, rel, why, **extra):
+        edges.append({"a": a, "b": b, "kind": kind, "rel": rel, "why": why, **extra})
+
+    # 렌즈
+    for l in LENSES:
+        node("lens:" + l["key"], "lens", l["ko"], "추론 렌즈", l["blurb"], "lens", "", "constellation.html#lens=" + l["key"])
+
+    # 논문
+    papers = sorted(src.get("papers") or [], key=lambda p: p["id"])
+    for p in papers:
+        yr = str(p.get("pubdate") or p.get("date") or "")[:4]
+        topic = str(p.get("topic") or "기타")
+        node(p["id"], "paper", p.get("title") or p["id"], topic, p.get("journal", ""), "t:" + topic, topic, "papers.html?id=" + p["id"],
+             year=int(yr) if yr.isdigit() else None, citations=p.get("citations") if isinstance(p.get("citations"), int) else None,
+             landmark=p.get("landmark"), tags=_tags(p))
+
+    # 정리본(임상 · 기초)
+    concepts = src.get("concepts") or {}
+    for cid in sorted(concepts):
+        c = concepts[cid]
+        topic = str(c.get("topic") or "기타")
+        kind = "basic" if c.get("layer") == "basic" else "concept"
+        node(cid, kind, c.get("title") or cid, topic, c.get("objective_kind") or c.get("condition") or "", "t:" + topic, topic,
+             "index.html?concept=" + cid, year=int(str(c.get("date"))[:4]) if str(c.get("date", ""))[:4].isdigit() else None, tags=_tags(c))
+
+    # 유전체학
+    for g in sorted(src.get("genomics") or [], key=lambda m: str(m["id"])):
+        gid = str(g["id"])
+        sub = ("장 " + str(g.get("chapter", "")) if g.get("kind") == "chapter" else "열린 문제 스레드") + (" · " + str(g.get("status")) if g.get("status") else "")
+        node(gid, "genomics", g.get("subtopic") or gid, "유전체학", sub, "t:유전체학", "유전체학", "genomics.html#" + gid, tags=_tags(g))
+
+    # AI 기초 실험실(수학 카드) — 분야가 렌즈에 닿으면 그 렌즈 둘레에 놓는다
+    for b in sorted(src.get("basics") or [], key=lambda m: str(m["id"])):
+        bid = str(b["id"])
+        hits = area_lenses(str(b.get("group") or "")) if b.get("stage") == 7 else []
+        sub = f"{b.get('stage', '')}단계" + (" · " + str(b.get("group")) if b.get("group") else "")
+        extra = {"_lens": hits[0]} if hits else {}
+        node(bid, "math", b.get("subtopic") or bid, "AI 기초", sub, "lens" if hits else "k:math", "AI 기초 실험실", "ailab-basics.html#" + bid, tags=_tags(b), **extra)
+
+    # 논문 준비
+    for t in sorted(src.get("prep") or [], key=lambda m: str(m["id"])):
+        tid = str(t["id"])
+        node(tid, "prep", t.get("subtopic") or tid, "논문 준비", "트랙 " + str(t.get("track", "")), "k:prep", "논문 준비", "research.html#" + tid, tags=_tags(t))
+
+    # 구조생물학(있을 때)
+    for s in sorted(src.get("structbio") or [], key=lambda m: str(m["id"])):
+        sid = str(s["id"])
+        node(sid, "structbio", s.get("subtopic") or sid, "구조생물학", str(s.get("kind") or ""), "k:structbio", "구조생물학", "structbio.html#" + sid, tags=_tags(s))
+
+    # 추론 마인드맵
+    pmids = {str(p.get("pmid")) for p in papers if p.get("pmid")}
+    known = set(seen)
+    rs_docs = sorted(src.get("reasoning") or [], key=lambda d: str(d["meta"].get("id", "")))
+    known |= {str(d["meta"].get("id", "")) for d in rs_docs}
+    maps = []
+    for d in rs_docs:
+        m, errs = build_map(d["meta"], d["body"], d.get("name", ""), known, pmids)
+        errors += [f"{d.get('name') or m['id']}: {e}" for e in errs]
+        node(m["id"], "reasoning", m["title"] or m["id"], "추론 마인드맵", m["status"], "k:reasoning", "추론 마인드맵",
+             "constellation.html#node=" + m["id"], year=int(m["date"][:4]) if m["date"][:4].isdigit() else None, tags=m.pop("_tags"))
+        maps.append(m)
+
+    ids = set(seen)
+
+    # ── 사실 엣지 ──
+    for cid, rows in sorted(((src.get("related") or {}).get("concepts") or {}).items()):
+        for r in rows:
+            if cid in ids and r["id"] in ids:
+                where = "제목" if r.get("how") == "t" else "초록"
+                edge(cid, r["id"], "fact", "related", f"논문 {where}에 용어 「{r.get('term', '')}」")
+    for cid in sorted(concepts):
+        for root in concepts[cid].get("roots") or []:
+            if str(root) in ids:
+                edge(cid, str(root), "fact", "root", "임상 정리본의 기초 뿌리(roots)")
+    for g in src.get("genomics") or []:
+        gid = str(g["id"])
+        for ch in g.get("chapters") or []:                       # 스레드 → 장(장의 problems 는 같은 선의 반대쪽이라 한 번만)
+            if str(ch) in ids:
+                edge(str(ch), gid, "fact", "chapter", "유전체학 장 ↔ 열린 문제 스레드")
+    for b in src.get("basics") or []:
+        bid = str(b["id"])
+        if b.get("deep") and str(b["deep"]) in ids:
+            edge(bid, str(b["deep"]), "fact", "link", "3분 카드의 이어 읽기(deep)")
+        if b.get("stage") == 7:
+            for k in area_lenses(str(b.get("group") or "")):
+                edge(bid, "lens:" + k, "fact", "lens", f"카드에 적힌 분야 「{b.get('group')}」")
+    for g in src.get("genomics") or []:
+        label = " · ".join(str(a) for a in (g.get("area") or []))
+        for k in area_lenses(label):
+            edge(str(g["id"]), "lens:" + k, "fact", "lens", f"스레드에 적힌 분야 「{label}」")
+    for t in src.get("prep") or []:
+        for gid in t.get("genomics_links") or []:
+            if str(gid) in ids:
+                edge(str(t["id"]), str(gid), "fact", "link", "논문 준비 트랙의 genomics_links")
+    for s in src.get("structbio") or []:
+        for cid in s.get("concepts") or []:
+            if str(cid) in ids:
+                edge(str(s["id"]), str(cid), "fact", "link", "구조생물학 카드의 concepts")
+    edges += similar_papers(papers)
+
+    # ── 가설 엣지(추론 마인드맵) ──
+    for m in maps:
+        for s in m["seeds"]:
+            if s in ids:
+                edge(m["id"], s, "hypothesis", "seed", "추론 마인드맵의 출발점(seed_ids)")
+        for k in m["lenses"]:
+            edge(m["id"], "lens:" + k, "hypothesis", "lens", f"이 마인드맵이 쓴 렌즈 — {LENS_NAME[k]}")
+        for k, refs in sorted(m.pop("_refs").items()):
+            for ref in refs:
+                if ref in ids and ref != m["id"]:
+                    edge(ref, "lens:" + k, "hypothesis", "lens-ref", f"{m['id']} 의 {LENS_NAME[k]} 확장에서 언급")
+        for br in m["branches"]:
+            edge(m["id"], "lens:" + br["lens"], "hypothesis", "branch", "가설 가지: " + _short(br["text"], 150))
+    # 제목에 렌즈 낱말 — 글자 일치일 뿐이라 가설로 둔다(렌즈마다 랜드마크 · 인용 · 최신순 LEXICON_MAX 편)
+    lex: dict[str, list] = {}
+    for p in papers:
+        for k, term in lexicon_hits(p.get("title", "")).items():
+            lex.setdefault(k, []).append((not p.get("landmark"), -(p.get("citations") or 0), str(p.get("pubdate") or ""), p["id"], term))
+    for k in sorted(lex):
+        rows = sorted(lex[k], key=lambda r: r[3])
+        rows = sorted(rows, key=lambda r: r[2], reverse=True)          # 최신순(안정 정렬)
+        rows = sorted(rows, key=lambda r: (r[0], r[1]))                # 랜드마크 먼저 · 인용 많은 순
+        for _, _, _, pid, term in rows[:LEXICON_MAX]:
+            edge(pid, "lens:" + k, "hypothesis", "lexicon", f"제목에 낱말 「{term}」 — 글자 일치일 뿐(의미 판단 아님)")
+
+    # 엣지 정리 — 끝점이 있어야 하고, 같은 선은 한 번만
+    uniq: dict[tuple, dict] = {}
+    for e in edges:
+        if e["a"] not in ids or e["b"] not in ids:
+            errors.append(f"엣지 끝점이 없다: {e['a']} — {e['b']} ({e['rel']})")
+            continue
+        if e["a"] == e["b"]:
+            continue
+        uniq.setdefault((e["kind"], e["rel"], e["a"], e["b"]), e)
+    edges = [uniq[k] for k in sorted(uniq)]
+
+    clusters = place(nodes, edges)
+    for nd in nodes:
+        if not all(math.isfinite(nd[k]) for k in ("x", "y", "z")):
+            errors.append(f"좌표가 유한하지 않다: {nd['id']}")
+        for k in [k for k in nd if k.startswith("_")]:
+            del nd[k]
+    by_kind: dict[str, int] = {}
+    for nd in nodes:
+        by_kind[nd["kind"]] = by_kind.get(nd["kind"], 0) + 1
+    by_rel: dict[str, int] = {}
+    for e in edges:
+        by_rel[e["rel"]] = by_rel.get(e["rel"], 0) + 1
+    data = {
+        "generated": today or date.today().isoformat(),
+        "stats": {"nodes": len(nodes), "edges": len(edges), "fact": sum(e["kind"] == "fact" for e in edges),
+                  "hypothesis": sum(e["kind"] == "hypothesis" for e in edges), "kinds": dict(sorted(by_kind.items())), "rels": dict(sorted(by_rel.items()))},
+        "lenses": [{"key": l["key"], "ko": l["ko"], "blurb": l["blurb"], "axis": list(LENS_AXIS[l["key"]])} for l in LENSES],
+        "layers": LAYER_NAME, "kinds": KIND_NAME,
+        "clusters": clusters, "nodes": nodes, "edges": edges, "maps": maps,
+    }
+    return data, errors
+
+
+def dump(data: dict) -> str:
+    """한 줄에 레코드 하나 — git 차이가 바뀐 줄만 나오게."""
+    def rows(items):
+        return "[\n" + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in items) + "\n]"
+    head = {k: v for k, v in data.items() if k not in ("nodes", "edges", "maps", "clusters")}
+    body = json.dumps(head, ensure_ascii=False, separators=(",", ":"))[:-1]
+    return ("// 자동 생성 파일 — 수정하지 마세요.\n"
+            "// 원본: content/{papers,concepts,genomics,ailab,reasoning,structbio}  →  `python pipelines/export_constellation_web.py`로 재생성\n"
+            "window.MEDKOS_CONSTELLATION = " + body
+            + ',\n"clusters":' + rows(data["clusters"]) + ',\n"nodes":' + rows(data["nodes"])
+            + ',\n"edges":' + rows(data["edges"]) + ',\n"maps":' + rows(data["maps"]) + "};\n")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true", help="검증만(번들을 쓰지 않는다)")
+    args = ap.parse_args()
+    data, errors = build(load_sources())
+    if errors:
+        for e in errors:
+            print(f"[FAIL] {e}")
+        print(f"\n지식 성좌 검증 실패 {len(errors)}건")
+        return 1
+    s = data["stats"]
+    if args.check:
+        print(f"지식 성좌 검증 통과 (노드 {s['nodes']} · 사실 {s['fact']} · 가설 {s['hypothesis']} · 추론 마인드맵 {len(data['maps'])})")
+        return 0
+    text = dump(data)
+    OUT.write_text(text, encoding="utf-8", newline="\n")
+    print(f"생성: {OUT.relative_to(ROOT)} (노드 {s['nodes']} · 사실 엣지 {s['fact']} · 가설 엣지 {s['hypothesis']} · {len(text.encode('utf-8')) / 1e6:.2f} MB)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
