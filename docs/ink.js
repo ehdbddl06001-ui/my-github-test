@@ -1408,6 +1408,7 @@ var MEDKOS_INK = (function () {
   function openDrawer(id) {
     const L = g("LEARN"), body = UI.drawer.querySelector(".ink-drawer-b");
     if (!L || !liveConcept(id)) return status("기초 정리본을 찾지 못했습니다", "bad");
+    if (typeof MEDKOS_LAZY === "object" && !MEDKOS_LAZY.conceptReady(id)) { status("기초 정리본 불러오는 중…"); MEDKOS_LAZY.ensureConcept(id).then(() => { status(""); openDrawer(id); }, () => status("기초 정리본을 불러오지 못했습니다 — 온라인에서 다시 시도하세요", "bad")); return; }
     UI.drawer.setAttribute("data-id", id);
     L.renderConcept(body, id, null, null, null);
     body.querySelectorAll("details").forEach((d) => { d.open = true; });
@@ -3179,6 +3180,8 @@ var MEDKOS_INK = (function () {
     opts = opts || {};
     const src = docSrc(exam, id);                                 // 곁 화면의 글 — 정리본처럼 덩이에 쓴다(kind "concept"), 종이는 공급자가 그린다
     if (DOCS[exam] && !src) return;                               // 공급자가 없는 화면(앱의 필기 모음) · 꼴이 다른 id — 열지 않는다
+    // 문항 · 정리본 본문 조각(bundles.js)을 먼저 받는다 — 종이 배치와 정리본 판 뜨기(ensureSnap)는 본문이 다 있어야 맞다
+    if (!src && typeof MEDKOS_LAZY === "object") { try { await MEDKOS_LAZY.ensureDoc(exam === "concept" ? { concept: id } : (opts.q || findQuestion(id))); } catch (e) { alert("본문을 불러오지 못해 필기장을 열 수 없습니다" + (navigator.onLine === false ? " — 오프라인이고 이 기기에 아직 받아 두지 않은 문항 · 정리본입니다." : " — 잠시 뒤 다시 시도하세요.")); return; } }
     build();
     if (UI.rec) await leave();
     const isC = exam === "concept" || !!src;

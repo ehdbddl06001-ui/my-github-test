@@ -242,6 +242,17 @@ merge=medkos-state`) + `pipelines/merge_state.py`(union/최댓값)가 자동 병
   `export_search_web.py` 는 통합검색용 `docs/search-index.js` 와 함께 `whatsnew.html` 전용 경량 색인 `docs/whatsnew-index.js`(본문 제외)도 만든다(`v77`).
   조각 · 목록은 파생물이다(손으로 고치지 않는다). 새 종류를 조각으로 바꾸면 `web_chunks.ORDER` · `index.html` 의 목록 · `sw.js` 를 함께.
   회귀: `python pipelines/test_web_chunks.py`.
+- **머리/몸 지연 로딩(2026-12-11)** — 앱을 켤 때마다 문항 · 정리본 JS 44 MB 를 다 읽었고 한 달에 약 10 MB 씩 늘었다. `web_chunks.py` 가
+  레코드를 **머리**(`q/<kind>-h-<달>.js` · `q/concepts-h-<과>.js` — 첫 화면 · 덱 · 복습 · 분석이 쓰는 필드 + 몸 열쇠 `_b`)와
+  **몸**(`q/<kind>-b-<연도>-<번호÷16>.js` · `q/concepts-b-<과>_<주제>.js` — 발문 · 보기 · 해설 · design · 그림 · 정리본 절)으로 나눈다.
+  `index.html` 은 머리만 읽고(첫 화면 44 MB → 약 1.9 MB · JS 힙 75 → 6 MB), `docs/bundles.js`(`MEDKOS_LAZY`)가 문항 · 정리본 · 필기를
+  열 때 몸을 받아 **같은 객체에** 덧입힌다(불러오는 중 → 실패 상자 + 다시 시도 — 조용히 빈 화면이 되는 길을 만들지 않는다).
+  기다리는 곳: app.js `renderQuestion` 첫 줄(`readyQ`) · learn.js `renderConcept`/`renderVariant` · ink.js `open`/`openDrawer`.
+  첫 화면 뒤 한가할 때 나머지 조각을 파싱 없이 `medkos-chunks-v1` 에 채운다(오프라인 유지 · 데이터 절약/2g 기기는 「지금 받기/나중에」).
+  `explanationItems` 가 있으면 중복인 `explanationText` 는 싣지 않는다. `manifest.js` 는 옛 앱용 `MEDKOS_BUNDLES`(머리+몸 전부)와
+  `MEDKOS_BODY` 대체를 함께 실어 전환기에 옛 앱이 전부 읽는다. **새 필드를 첫 화면 · 덱 구성 · 복습 · 분석에서 쓰게 되면
+  `web_chunks.py` 의 `QUESTION_BODY` · `CONCEPT_BODY`(몸으로 가는 목록)에서 빼야 한다** — 아니면 본문을 받기 전까지 그 필드가 없다.
+  몸 묶음은 id 번호 16개씩 고정이라 새 문항이 와도 마지막 묶음과 그 달 머리만 바뀐다. 회귀: `python pipelines/test_lazy_bundles.py`.
 - **오늘의 학습 · 과목 이름(2026-12-09)** — 첫 화면 맨 위 카드: 쓸 시간(10 · 20 · 30분 = 8 · 15 · 22문항)만 고르면 복습 예정(덱의 40 % 까지,
   오래 밀린 순) → 안 푼 문항을 두 칸(약점 4 : 기본 6)으로 엮은 한 덱. 학습 구역 `today`, 규칙은 `app.js` 의 `<today-session>` 덩이
   (`todayPlan` — DOM 없이 돈다 · `test_weak_track.py` 가 떼어 돌린다). 복습 문항에는 칸(track)을 붙이지 않는다 — 첫 풀이 비교에 섞이지 않게.

@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 대화형 퀴즈 (KMLE · USMLE · 영상)</title>
-<script src="theme.js?v=81"></script>
-<link rel="stylesheet" href="style.css?v=81" />
+<script src="theme.js?v=82"></script>
+<link rel="stylesheet" href="style.css?v=82" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#f3f6fa" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -282,17 +282,21 @@
 </footer>
 
 <script src="questions.js"></script>
+<script src="bundles.js?v=82"></script>
 <script src="q/manifest.js"></script>
 <script>
 /* 문항 · 정리본 번들 — 조각(docs/q/, 문항은 달별 · 정리본은 과별)으로 읽는다(2026-12-09 pipelines/web_chunks.py).
    주소에 내용 해시(?h=)가 붙어 바뀌지 않은 조각은 다시 받지 않는다(sw.js 가 따로 캐시한다).
-   목록(q/manifest.js)에 없는 종류는 옛 통짜 파일로 읽는다 — 목록이 아직 없거나 못 받았을 때도 앱이 열린다.
+   2026-12-11(「UI-C」): 목록이 새 꼴(MEDKOS_LAZY_BUNDLES)이면 머리 조각만 싣는다 — 발문 · 보기 · 해설이 든 몸 조각은
+   그 문항을 그릴 때 bundles.js 가 받는다. 옛 꼴(MEDKOS_BUNDLES 만)이면 예전처럼 다 싣는다.
+   목록에 없는 종류는 옛 통짜 파일로 읽는다 — 목록이 아직 없거나 못 받았을 때도 앱이 열린다.
    document.write 를 쓰는 까닭: 뒤따르는 app.js 가 읽기 전에 이 순서대로 다 실행돼야 한다. */
 (function () {
-  var B = window.MEDKOS_BUNDLES || {}, h = "";
+  // bundles.js 를 못 읽었으면(몸을 받을 길이 없다) 새 목록이라도 머리 + 몸을 다 싣는다(MEDKOS_BUNDLES = 옛 앱과 같은 길)
+  var L = typeof MEDKOS_LAZY === "object" ? window.MEDKOS_LAZY_BUNDLES : null, B = window.MEDKOS_BUNDLES || {}, h = "";
   [["kmle", "questions_kmle_content.js"], ["usmle", "questions_usmle.js"],
    ["imaging", "questions_imaging.js"], ["concepts", "concepts.js"]].forEach(function (k) {
-    var list = B[k[0]];
+    var list = L && L[k[0]] ? L[k[0]].head : B[k[0]];
     if (list && list.length) list.forEach(function (f) { h += '<script src="' + f[0] + "?h=" + f[1] + '"><\/script>'; });
     else h += '<script src="' + k[1] + '"><\/script>';
   });
@@ -304,15 +308,15 @@
 <script src="atlas3d-lesions.js"></script>
 <!-- 앱 코드는 ?v=<sw.js VERSION 번호> 로 부른다(2026-11-02) — GitHub Pages 는 파일마다 10분(max-age=600) 따로 캐시해서
      배포 직후 새 index.html 이 옛 app.js 와 만나 첫 화면이 멈췄다. app.js·learn.js·style.css 등을 고치면 sw.js VERSION 과 함께 올린다. -->
-<script src="zoom.js?v=81"></script>
-<script src="analytics.js?v=81"></script>
-<script src="weekly.js?v=81"></script>
-<script src="synckey.js?v=81"></script>
-<script src="tracks-sync.js?v=81"></script>
-<script src="learn-store.js?v=81"></script>
-<script src="learn.js?v=81"></script>
-<script src="app.js?v=81"></script>
-<script src="ink.js?v=81"></script>
-<script src="pwa.js?v=81"></script>
+<script src="zoom.js?v=82"></script>
+<script src="analytics.js?v=82"></script>
+<script src="weekly.js?v=82"></script>
+<script src="synckey.js?v=82"></script>
+<script src="tracks-sync.js?v=82"></script>
+<script src="learn-store.js?v=82"></script>
+<script src="learn.js?v=82"></script>
+<script src="app.js?v=82"></script>
+<script src="ink.js?v=82"></script>
+<script src="pwa.js?v=82"></script>
 </body>
 </html>
