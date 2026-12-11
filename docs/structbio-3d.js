@@ -381,14 +381,22 @@ var MEDKOS_SB3D = (function () {
       cam.zoom = Math.max(0.4, Math.min(8, cam.zoom * (e.deltaY < 0 ? 1.12 : 0.89)));
       draw();
     }, { passive: false });
+    // 손가락 두 개가 닿는 순간 한 손가락 회전을 접는다 — iOS 는 핀치 중에도 첫 손가락의 pointermove 를 계속 보내서,
+    // 막지 않으면 확대하는 동안 분자가 같이 돌고 손을 뗄 때 잔기가 집히기까지 한다.
+    canvas.addEventListener("touchstart", function (e) {
+      if (e.touches.length >= 2) { drag = null; pinch = null; }
+    }, { passive: true });
     canvas.addEventListener("touchmove", function (e) {
-      if (e.touches.length !== 2) return;
+      if (e.touches.length !== 2) { if (e.touches.length > 2) drag = null; return; }
       e.preventDefault();
       var d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
       if (pinch) { cam.zoom = Math.max(0.4, Math.min(8, cam.zoom * d / pinch)); draw(); }
       pinch = d;
     }, { passive: false });
-    canvas.addEventListener("touchend", function () { pinch = null; });
+    canvas.addEventListener("touchend", function (e) {
+      pinch = null;
+      if (e.touches.length) drag = null;     // 아직 손가락이 남았으면 이어지는 이동은 회전도 선택도 아니다
+    });
     canvas.addEventListener("keydown", function (e) {
       var step = 0.09, k = e.key;
       if (k === "ArrowLeft") cam.q = qNorm(qMul(qAxis([0, 1, 0], -step), cam.q));
