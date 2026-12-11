@@ -2,6 +2,69 @@
 // 원본: content/papers/**/*.md  →  `python pipelines/export_papers_web.py`로 재생성
 window.PAPERS = [
  {
+  "id": "paper-2026-1041",
+  "topic": "Pathology",
+  "subtopic": "",
+  "title": "Complicated Rhinolithiasis: A Systematic Review",
+  "authors": [
+   "Runtuwene Joshua",
+   "Kairupan Tara Sefanya"
+  ],
+  "journal": "Journal of rhinology : official journal of the Korean Rhinologic Society",
+  "doi": "10.18787/jr.2026.00031",
+  "pmid": "43166897",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43166897/",
+  "pubdate": "2026-11",
+  "date": "2026-12-11",
+  "tags": [
+   "scraped",
+   "pubmed"
+  ],
+  "confidence": "medium",
+  "landmark": false,
+  "citations": null,
+  "rcr": null,
+  "nihPercentile": null,
+  "abstract": "Although rhinolithiasis is often localized, complicated cases may cause clinically significant pathology in surrounding tissues or adjacent structures, affecting diagnosis and management. This systematic review described the clinical spectrum, anatomical involvement, diagnostic evaluation, and management of complicated rhinolithiasis in published cases. Five databases were searched through September 4, 2026. Eligible studies described confirmed rhinolithiasis with objectively documented pathology or anatomical abnormalities attributable to the rhinolith; findings were synthesized descriptively. The synthesis included 84 patients. The most frequent symptoms were nasal discharge (82.1%) and obstruction (75.0%), followed by fetor (38.1%), headache (35.7%), and epistaxis (31.0%). Complication features comprised inflammatory change (84.5%), infection (53.6%), structural alteration (41.7%), destruction (13.1%), and fistula or perforation (8.3%). These frequencies characterize included complicated cases, not rhinolithiasis overall. Involvement extended to the paranasal sinuses in 56.0% and oral or maxillofacial structures in 8.3%. Among cases with reported diagnostic data, evaluation included computed tomography in 72/83 (86.7%), nasal endoscopy in 66/83 (79.5%), and histopathology or microbiology in 20/83 (24.1%). Endoscopic removal was performed in 72/83 (86.7%) cases with a reported operative approach, and fragmentation in 12/16 (75.0%) cases with reported fragmentation status. Among 31 cases with reported symptom outcomes, 23 (74.2%) had resolution and 8 (25.8%) improvement without complete resolution. Five of seven (71.4%) rhinolith-attributable defects persisted. The pathological consequences of complicated rhinolithiasis overlap. Defining associated pathology and disease extent is important for assessing severity and planning treatment.",
+  "whyMustRead": "",
+  "summary": "",
+  "clinicalImpact": "",
+  "myIdeas": ""
+ },
+ {
+  "id": "paper-2026-1040",
+  "topic": "Cardiology",
+  "subtopic": "",
+  "title": "Clinical Characteristics of Patients With Obstructive Sleep Apnea and Atrial Fibrillation: A Retrospective Study Focusing on Sleep Parameters and Comorbidities",
+  "authors": [
+   "Chung Jaein",
+   "Kim Min-Su",
+   "Lee Sangmin",
+   "Namkung Chaerin",
+   "Kim Yong Min"
+  ],
+  "journal": "Journal of rhinology : official journal of the Korean Rhinologic Society",
+  "doi": "10.18787/jr.2026.00052",
+  "pmid": "43166900",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43166900/",
+  "pubdate": "2026-11",
+  "date": "2026-12-11",
+  "tags": [
+   "scraped",
+   "pubmed"
+  ],
+  "confidence": "medium",
+  "landmark": false,
+  "citations": null,
+  "rcr": null,
+  "nihPercentile": null,
+  "abstract": "**BACKGROUND AND OBJECTIVES:** This study compared polysomnography (PSG) findings in patients with obstructive sleep apnea (OSA) with and without atrial fibrillation (AF) and examined age-related correlations in sleep parameters in the two groups.\n\n**METHODS:** Of 784 patients who underwent PSG between 2018 and 2024 and were initially screened, 98 patients with AF (AF+) were matched by age and sex to 98 controls without AF (AF-). The groups were compared in terms of demographic characteristics, comorbidities, and detailed PSG parameters, including the apnea-hypopnea index (AHI), oxygen saturation, arousal index (ArI), sleep architecture, and positional indices. Analyses also examined subgroups defined by OSA severity and correlations between age and PSG parameters.\n\n**RESULTS:** Several PSG parameters were less favorable in the AF- group, both overall and in subgroups defined by OSA severity. The AF+ group had a higher prevalence of positional OSA and milder OSA overall. Age-related trends differed between groups: the duration of oxygen saturation below 90% correlated positively with age in the AF+ group and negatively with age in the AF- group. ArI correlated significantly and positively with age only in the AF+ group.\n\n**CONCLUSION:** PSG characteristics differed between patients with and without AF, including positional dependence and age-related patterns of nocturnal hypoxemia and sleep fragmentation. These findings suggest that PSG parameters other than AHI may help assess OSA in patients with AF.",
+  "whyMustRead": "",
+  "summary": "",
+  "clinicalImpact": "",
+  "myIdeas": ""
+ },
+ {
   "id": "paper-2026-1039",
   "topic": "Cardiology",
   "subtopic": "",
