@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 대화형 퀴즈 (KMLE · USMLE · 영상)</title>
-<script src="theme.js?v=81"></script>
-<link rel="stylesheet" href="style.css?v=81" />
+<script src="theme.js?v=82"></script>
+<link rel="stylesheet" href="style.css?v=82" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#f3f6fa" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -175,26 +175,42 @@
     <span id="progress" class="badge"></span>
     <span id="typeTag" class="tag"></span>
     <span id="subjTag" class="subj"></span>
+    <details id="qkHelp" class="qk-help"><summary title="단축키 (? 키로 열고 닫기)">단축키</summary>
+      <div class="qk-body">
+        <div><kbd>1</kbd>–<kbd>5</kbd> 보기 고르기(= 채점)</div>
+        <div><kbd>Enter</kbd> 또는 <kbd>→</kbd> 다음 문항(채점 뒤)</div>
+        <div><kbd>←</kbd> 이전 문항</div>
+        <div><kbd>Q</kbd> 확신 · <kbd>W</kbd> 반반 · <kbd>E</kbd> 찍음 (다시 누르면 해제)</div>
+        <div><kbd>?</kbd> 이 안내 열고 닫기</div>
+        <div class="muted small">입력 칸에 쓰는 중 · 필기장 · 그림 확대가 열려 있을 때는 듣지 않습니다.</div>
+      </div>
+    </details>
   </div>
   <p id="vignette" class="vignette"></p>
   <div id="clindata"></div>
   <p id="question" class="question"></p>
   <div id="options"></div>
   <div id="explanation" class="explanation hidden"></div>
-  <div class="quiz-nav">
-    <button id="prevBtn" class="hidden">← 이전</button>
-    <button id="nextBtn" class="primary hidden">다음 문항 →</button>
-    <button id="quitBtn">나가기 (저장)</button>
+  <!-- 아래 고정 줄(2026-12-11) — 해설이 길어도 스크롤 없이 「다음」을 누른다. 단추 id 는 필기장(ink.js)이 쓴다(펜으로 풀기는 quitBtn 앞에 끼운다) -->
+  <div class="quiz-nav" id="quizBar">
+    <div class="qb-prog" aria-hidden="true"><span id="qbCount" class="qb-count"></span><span class="qb-track"><i id="qbFill"></i></span></div>
+    <div class="qb-btns">
+      <button id="prevBtn" title="이전 문항 (←)"><span aria-hidden="true">←</span><span class="qb-long"> 이전</span></button>
+      <button id="quitBtn" title="진행을 저장하고 처음 화면으로">나가기<span class="qb-long"> (저장)</span></button>
+      <button id="nextGhost" class="primary qb-next" disabled title="보기를 고르면 다음으로 넘어갈 수 있습니다">다음 문항 ▶</button>
+      <button id="nextBtn" class="primary qb-next hidden" title="다음 문항 (Enter · →)">다음 문항 ▶</button>
+    </div>
   </div>
 </section>
 
-<!-- 결과 화면 -->
+<!-- 결과 화면 — 덱 끝 요약(2026-12-11) -->
 <section id="result" class="card hidden">
-  <h2>결과 요약</h2>
+  <h2>이번 덱 요약</h2>
   <p id="score" class="score"></p>
   <div id="wrongList"></div>
   <div class="row">
-    <button id="restartBtn" class="primary">처음으로</button>
+    <button id="todayAgainBtn" class="primary">▶ 오늘의 학습 한 번 더</button>
+    <button id="restartBtn">처음으로</button>
     <button id="reviewBtn">오답만 다시 풀기</button>
   </div>
 </section>
@@ -237,6 +253,18 @@
   <div id="anBody"></div>
 </section>
 
+<!-- 좁은 화면 아래 탭(2026-12-11) — 640px 이하에서만 보인다 · 문항을 푸는 동안은 숨는다(style.css). 넓은 화면 메뉴는 맨 위 줄 그대로 -->
+<nav id="tabbar" class="tabbar" aria-label="자주 쓰는 화면">
+  <a href="index.html" id="tabQuiz" data-tab="quiz"><span class="tb-i" aria-hidden="true">🧠</span>퀴즈</a>
+  <a href="index.html" id="tabReview" data-tab="review"><span class="tb-i" aria-hidden="true">🗂</span>개념 복습<span id="tabReviewN" class="tb-n hidden"></span></a>
+  <a href="index.html?view=shelf" id="tabShelf" data-tab="shelf"><span class="tb-i" aria-hidden="true">📖</span>학습서 필기</a>
+  <a href="index.html?view=analytics" id="tabAnalytics" data-tab="analytics"><span class="tb-i" aria-hidden="true">📊</span>분석</a>
+  <button type="button" id="tabMore" aria-haspopup="true" aria-expanded="false"><span class="tb-i" aria-hidden="true">☰</span>더보기</button>
+</nav>
+<div id="moreSheet" class="more-sheet hidden" role="dialog" aria-label="더보기">
+  <div class="more-panel"><div id="moreList" class="more-list"></div></div>
+</div>
+
 <footer>
   <details class="foot-help">
     <summary>동기화 · 오프라인 · 앱 설치 안내</summary>
@@ -254,7 +282,7 @@
 </footer>
 
 <script src="questions.js"></script>
-<script src="bundles.js?v=81"></script>
+<script src="bundles.js?v=82"></script>
 <script src="q/manifest.js"></script>
 <script>
 /* 문항 · 정리본 번들 — 조각(docs/q/, 문항은 달별 · 정리본은 과별)으로 읽는다(2026-12-09 pipelines/web_chunks.py).
@@ -280,14 +308,15 @@
 <script src="atlas3d-lesions.js"></script>
 <!-- 앱 코드는 ?v=<sw.js VERSION 번호> 로 부른다(2026-11-02) — GitHub Pages 는 파일마다 10분(max-age=600) 따로 캐시해서
      배포 직후 새 index.html 이 옛 app.js 와 만나 첫 화면이 멈췄다. app.js·learn.js·style.css 등을 고치면 sw.js VERSION 과 함께 올린다. -->
-<script src="zoom.js?v=81"></script>
-<script src="analytics.js?v=81"></script>
-<script src="synckey.js?v=81"></script>
-<script src="tracks-sync.js?v=81"></script>
-<script src="learn-store.js?v=81"></script>
-<script src="learn.js?v=81"></script>
-<script src="app.js?v=81"></script>
-<script src="ink.js?v=81"></script>
-<script src="pwa.js?v=81"></script>
+<script src="zoom.js?v=82"></script>
+<script src="analytics.js?v=82"></script>
+<script src="weekly.js?v=82"></script>
+<script src="synckey.js?v=82"></script>
+<script src="tracks-sync.js?v=82"></script>
+<script src="learn-store.js?v=82"></script>
+<script src="learn.js?v=82"></script>
+<script src="app.js?v=82"></script>
+<script src="ink.js?v=82"></script>
+<script src="pwa.js?v=82"></script>
 </body>
 </html>

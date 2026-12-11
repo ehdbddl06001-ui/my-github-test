@@ -242,6 +242,17 @@ merge=medkos-state`) + `pipelines/merge_state.py`(union/최댓값)가 자동 병
   `export_search_web.py` 는 통합검색용 `docs/search-index.js` 와 함께 `whatsnew.html` 전용 경량 색인 `docs/whatsnew-index.js`(본문 제외)도 만든다(`v77`).
   조각 · 목록은 파생물이다(손으로 고치지 않는다). 새 종류를 조각으로 바꾸면 `web_chunks.ORDER` · `index.html` 의 목록 · `sw.js` 를 함께.
   회귀: `python pipelines/test_web_chunks.py`.
+- **머리/몸 지연 로딩(2026-12-11)** — 앱을 켤 때마다 문항 · 정리본 JS 44 MB 를 다 읽었고 한 달에 약 10 MB 씩 늘었다. `web_chunks.py` 가
+  레코드를 **머리**(`q/<kind>-h-<달>.js` · `q/concepts-h-<과>.js` — 첫 화면 · 덱 · 복습 · 분석이 쓰는 필드 + 몸 열쇠 `_b`)와
+  **몸**(`q/<kind>-b-<연도>-<번호÷16>.js` · `q/concepts-b-<과>_<주제>.js` — 발문 · 보기 · 해설 · design · 그림 · 정리본 절)으로 나눈다.
+  `index.html` 은 머리만 읽고(첫 화면 44 MB → 약 1.9 MB · JS 힙 75 → 6 MB), `docs/bundles.js`(`MEDKOS_LAZY`)가 문항 · 정리본 · 필기를
+  열 때 몸을 받아 **같은 객체에** 덧입힌다(불러오는 중 → 실패 상자 + 다시 시도 — 조용히 빈 화면이 되는 길을 만들지 않는다).
+  기다리는 곳: app.js `renderQuestion` 첫 줄(`readyQ`) · learn.js `renderConcept`/`renderVariant` · ink.js `open`/`openDrawer`.
+  첫 화면 뒤 한가할 때 나머지 조각을 파싱 없이 `medkos-chunks-v1` 에 채운다(오프라인 유지 · 데이터 절약/2g 기기는 「지금 받기/나중에」).
+  `explanationItems` 가 있으면 중복인 `explanationText` 는 싣지 않는다. `manifest.js` 는 옛 앱용 `MEDKOS_BUNDLES`(머리+몸 전부)와
+  `MEDKOS_BODY` 대체를 함께 실어 전환기에 옛 앱이 전부 읽는다. **새 필드를 첫 화면 · 덱 구성 · 복습 · 분석에서 쓰게 되면
+  `web_chunks.py` 의 `QUESTION_BODY` · `CONCEPT_BODY`(몸으로 가는 목록)에서 빼야 한다** — 아니면 본문을 받기 전까지 그 필드가 없다.
+  몸 묶음은 id 번호 16개씩 고정이라 새 문항이 와도 마지막 묶음과 그 달 머리만 바뀐다. 회귀: `python pipelines/test_lazy_bundles.py`.
 - **오늘의 학습 · 과목 이름(2026-12-09)** — 첫 화면 맨 위 카드: 쓸 시간(10 · 20 · 30분 = 8 · 15 · 22문항)만 고르면 복습 예정(덱의 40 % 까지,
   오래 밀린 순) → 안 푼 문항을 두 칸(약점 4 : 기본 6)으로 엮은 한 덱. 학습 구역 `today`, 규칙은 `app.js` 의 `<today-session>` 덩이
   (`todayPlan` — DOM 없이 돈다 · `test_weak_track.py` 가 떼어 돌린다). 복습 문항에는 칸(track)을 붙이지 않는다 — 첫 풀이 비교에 섞이지 않게.
@@ -290,6 +301,24 @@ merge=medkos-state`) + `pipelines/merge_state.py`(union/최댓값)가 자동 병
   `judge <id> --cls key|stem|expl|solver|hold`(원문을 확인한 것만, 못 보면 hold). 기록 `state/blind_checks.json`(지문값이 바뀌면 재검증 대상).
   출제자와 같은 모델 계열의 일치는 독립 검증이 아니다 — 첫 실행(229문항 전부 일치)에서 결함을 잡은 것은 풀이자의 메모(검사표 깨짐 ·
   묻는 말 없음)였다. 풀이자에게 메모를 반드시 받는다. 회귀: `test_blind_check.py`.
+- **빠른 풀이 조작(2026-12-11)** — 기록의 96 %가 PC 인데 단축키가 없고 「다음 문항」이 긴 해설 맨 아래에 있었다. 문항 화면 키보드:
+  `1`~`5` 보기 고르기(= 채점) · 채점 뒤 `Enter`/`→` 다음 · `←` 이전 · `Q`/`W`/`E` 확신 · 반반 · 찍음(`code` 로 본다 — 한글 자판에서는
+  `key` 가 ㅂ · ㅈ · ㄷ) · `?` 안내. 판단은 `app.js` `/* <quick-keys> */` 덩이(`quickKey` — DOM 없음). 입력 칸 · IME 조합 · Ctrl/Alt/Meta ·
+  필기장(`body.ink-open`) · 그림 확대(`noscroll`) · 로그인 · 서가 · 더보기 창에서는 듣지 않는다(필기장 안 1~7 단축키와 겹치지 않게).
+  문항 화면 맨 아래 **고정 줄**(`.quiz-nav#quizBar` — 진행 · 이전 · 펜으로 풀기 · 나가기 · 다음, 채점 전엔 흐린 `#nextGhost`).
+  `#nextBtn` 의 `hidden` 과 `#quitBtn` 자리는 필기장(ink.js)이 보므로 **id · hidden 방식을 바꾸지 않는다.** 덱 끝은 `renderSummary`:
+  정답 n/N · 걸린 시간(`ms` 합) · 내일/7일 안 복습 예정(`schedule`) · 확신하고 틀린 것 · 목표별 오답 + 「바로 복습」(`renderReview(objective)`).
+  집계는 `/* <deck-summary> */` 덩이(`deckSummary` — 기록은 읽기만). 640px 이하에서는 `index.html` 아래 탭(퀴즈 · 개념 복습 · 학습서 필기 ·
+  분석 · 더보기)이 보이고 문항을 푸는 동안은 숨는다. 설치 단추 · 토스트는 `--bottom-ui` 만큼 올라간다. 맨 위 메뉴 줄은 그대로 둔다
+  (아이패드 맨 위 흐림 규칙). 회귀: `python pipelines/test_quick_controls.py`.
+- **주간 리포트(2026-12-11)** — 「📊 학습·약점 분석」 맨 위 구역(`#wkBox`) + 첫 화면 「오늘의 학습」 카드 끝 한 줄(`#wkLine`). 한 주(KST 월~일)를
+  사실로만 보인다(권유 · 칭찬 · 목표 문구 ✗): 한 일(처음 · 다시 · 변형 · 정답률은 20문항 이상만 % · 시간은 `ms` 있는 답만) · 지난주 비교(정답률
+  차이는 두 주 모두 20↑일 때만) · 소화(문항 `created` 기준 · 남은 기간 = analytics `digestEta`) · 복습(learn.js `schedule()`/`states()` 규칙을
+  기록에서 다시 짚어 주 시작 · 끝 모습 — 간격은 기기 설정) · 과목(집중 기간 과목 맨 위) · 확신도 · 속도(자료 있을 때만) · 다음 주에 걸린 것(3줄) ·
+  마크다운 복사. 집계 = `docs/weekly.js` `/* <weekly-stats> */` 덩이(DOM 없음) = `pipelines/weekly_report.py`(표준 출력 · 파일 안 씀) —
+  **한쪽을 고치면 다른 쪽도.** app.js 는 `MEDKOS_WEEKLY.mount()`(renderAnalytics) · `homeLine()`(renderToday) 두 줄만 부른다.
+  `search.html` 대시보드에는 두지 않는다(문항 번들이 없어 목표 · 과목 열쇠가 앱과 달라진다). 첫 화면 집중 줄의 「안 푼 n」은 고른 종목 기준,
+  리포트는 모든 종목 기준이라 두 수가 다를 수 있다. 회귀: `python pipelines/test_weekly_report.py`.
 
 ## 두 칸 학습 — 🎯 약점 칸 · ⚖️ 기본 칸 (2026-11-29 사용자 결정)
 - 외부 시험(임상의학종합평가) 결과로 약한 과목 · 판단 단계(`design.target`)에 문항을 더 준다. 가중만 하면 한 과로 쏠리므로
