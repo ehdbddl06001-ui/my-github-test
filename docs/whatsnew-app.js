@@ -43,6 +43,7 @@
     if (d.type === "ailab" && String(d.id).indexOf("paper-prep-") === 0) return "research.html#" + id;
     if (d.type === "ailab") return "ailab.html#card-" + id;
     if (d.type === "genomics") return "genomics.html#" + id;
+    if (d.type === "reasoning") return "constellation.html#node=" + id;
     return "search.html";
   }
   function weekday(iso) {

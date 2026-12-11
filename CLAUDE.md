@@ -20,6 +20,7 @@
 | 오픈데이터 영상 문항 | **여기서 만들지 않는다** — 빌더(`exam-builder`)의 `opendata medkos-export`. 하루 세트의 영상 반쪽이라 국시형은 KMLE 덱 · USMLE형은 USMLE 덱에 섞여 나온다(카드 `kmle_topic` · `track` · `weak_point`) | `content/imaging/`, `export_imaging_web.py`, `weak_track.py points --image` |
 | 매일 심전도(🫀 덱) | 여기서 만들지 않는다 — 빌더의 매일 심전도 트랙(`ecg_daily.yaml` · `opendata ecg-plan`, run `일일심전도_<날짜>`). 덱 = 영상 카드 중 `modality: ECG`, 오답은 `wrong_imaging` 공유 | `docs/app.js` `ECG` · `deckWrong()` |
 | 유전체학 창(깊이 읽기 · 열린 문제 스레드) | `/genomics` — 아래 「유전체학 창」. 문헌은 도구로 확인한 것만 | `export_genomics_web.py --check` · `test_genomics.py` · `content/genomics/` |
+| 🌌 지식 성좌 · 추론 마인드맵 | `/reasoning-map` — 아래 「3D 지식 성좌」. 저장소에 있는 id 만 · 사실과 가설 분리 | `export_constellation_web.py --check` · `test_constellation.py` · `content/reasoning/` |
 | AI·코딩 학습 | `/gen-ailab` `/ai-weekly` `/deepen-week` `/gen-quest` `/ai-mentor` `/ai-debug` | 아래 「실행 로그 루프」 |
 | 커밋 | `python pipelines/publish.py -m "…"` (콘텐츠 = main, 코드 = `--branch claude/…` + PR) | 아래 「커밋 전 필수 순서」 |
 
@@ -29,6 +30,7 @@
 | 매일 하루 KMLE 문항 제작 | 월·수·금 05:00 | **글 16**(`weak_track.py plan --total 16` — 기본 10 · 약점 6) + 정리본 큐 조금. 하루 32의 **영상 16**은 아래 영상 루틴 | `prompts/routine_kmle.md`(얇음 → `/daily-run`) |
 | USMLE 콘텐츠 생성 | 화·목 05:00 | Step 1·2 각 6문항(과목마다 1개, 2026-11-03~) | `prompts/routine_usmle.md` |
 | 오답 정리본 06:00·18:00 | 매일 | 정리본 큐 전부(50분 예산, `[root]` 새 기초 정리본은 실행당 2개) → `[figure]` → `[restyle]` → `[gap]` | `prompts/routine_concepts.md` |
+| 3D 추론 마인드맵 주간 확장 | 일 07:00(프롬프트만 준비 — 루틴 등록은 사용자가) | 저장소 자료만으로 추론 마인드맵 1건(`/reasoning-map`) | `prompts/routine_reasoning.md` |
 | 오픈데이터 영상 반쪽 | 매일 05:00 | 월·수·금 국시형 영상 16 · 화·목 USMLE형 영상 6(따로 된 「영상 세트」 없음, 2026-11-29~) · 매일 심전도 3(🫀, 주말 포함) — exam-builder → MedKOS 내보내기 | exam-builder 저장소 |
 
 GitHub Actions: `books.yml`(학습서, cron 06:30 이지만 **실제 발화는 2시간 넘게 늦다** — 09-23·24 모두 08:50 무렵),
@@ -85,6 +87,7 @@ GitHub Actions: `books.yml`(학습서, cron 06:30 이지만 **실제 발화는 2
 - 함정 계열 등록부 → `content/traps/<id>.yaml`(YAML 하나 = 계열 하나 — 문항 `design.trap` 이 가리킨다, `/gen-kmle` 「함정 계열」).
   외부 문항(학교 시험 등) 원문은 넣지 않는다 — 함정의 구조(단서·오답 계열·정답 계열·반대쪽 조건)만.
 - 유전체학 창(genomics) → `content/genomics/chapters/`(장) · `content/genomics/problems/`(열린 문제 스레드)
+- 추론 마인드맵(reasoning) → `content/reasoning/rs-YYYY-NNNN.md`(`state.next_id('reasoning')`)
 - AI·코딩 학습(ailab) → `content/ailab/`  (실습 노트북은 `notebooks/`, Colab+Drive 연동)
 - 오픈데이터 영상 문항(imaging) → `content/imaging/{연도}/` + 영상 `docs/assets/imaging/`.
   · **여기서 직접 만들지 않는다** — exam-builder 의 `opendata medkos-export` 가 세트를 옮긴다
@@ -494,6 +497,7 @@ merge=medkos-state`) + `pipelines/merge_state.py`(union/최댓값)가 자동 병
     회귀: `python pipelines/test_landmark.py`.
   · PMID 목록은 150개씩 배치로 요청한다(한 URL 에 몰면 `HTTP 414`).
 - `/genomics` : 유전체학 창 — 열린 문제 스레드에 차례 잇기(앱에서 복사해 온 글) · 뼈대 장을 깊이 읽기로 쓰기 · 새 스레드 열기
+- `/reasoning-map` : 지식 성좌의 추론 마인드맵 카드 — 여섯 수학 렌즈로 넓히기 · 스레드 잇기(앱에서 복사해 온 「[MedKOS 추론 마인드맵 …]」 글)
 - `/gen-ailab` : 의료 AI·코딩 학습 카드(공개 프로젝트 분석·도식·지시어 해설) 생성
 - `/ai-weekly` : 이번 주 실습 주제(`datasets.py`)를 받아 카드·Colab 노트북 연결(주간)
 - `/ai-mentor` : 학습(content/ailab·notebooks) 검토 → 심화학습·코드보완·새기능 제안을
@@ -584,6 +588,26 @@ AI 랩 12주 실습 앞에 두는 입문 트랙이다. 의학통계 · 예방의
   (화면과 같은 글 · 그림, 실험 · 모형 · 영상은 한 줄 안내, 「스스로 묻기」 · 스레드의 「내 차례」 는 쓸 빈 자리). 필기는 덩이 이름표(`data-bk` — 소절 제목 앞 24자)에 붙으므로
   **이미 있는 `###` 소절 제목을 바꾸지 않는다**. 연결 파일 `docs/genomics-ink.js`.
 - 글만 고쳤으면 `sw.js` `VERSION` 은 그대로(`genomics.js` 는 자료 번들이라 새로 받는다). 화면 코드를 고쳤으면 `VERSION` 과 `?v=` 를 같이 올린다.
+
+## 🌌 3D 지식 성좌 · 추론 마인드맵 (2026-12-11)
+논문 · 정리본 · 기초 기전 · 유전체학 · 수학 카드를 한 3D 공간에 놓고, 무엇이 무엇과 **왜** 이어지는지를 근거와 함께 본다. 내비에서 유전체학 옆(`docs/constellation.html`).
+- 번들 `python pipelines/export_constellation_web.py [--check]` → `docs/constellation.js`(`window.MEDKOS_CONSTELLATION = { generated, stats, lenses, layers, kinds, clusters, nodes, edges, maps }`).
+  본문 · 초록은 싣지 않는다(0.75 MB). publish.py `BUNDLES` 에서 `export_related_web.py` **바로 뒤**(정리본 ↔ 논문 표는 그 단계가 쓴 `docs/related.js` 를 읽는다 — 같은 규칙을 두 번 돌리면 50초).
+  논문 스크랩 · 랜드마크 워크플로도 논문 번들 뒤에 related → constellation 을 다시 만든다.
+- **층(layer)** 0 수학 · 추론 렌즈 → 1 기초의학 · 유전체 · 구조 → 2 임상 정리본 → 3 논문 → 4 논문 준비 · 추론 마인드맵. 좌표는 고정 씨앗 해시와 + − × ÷ √ 만 쓰는
+  결정론 배치다(방향 = 주제 묶음, 반지름 = 층) — 같은 입력이면 같은 좌표.
+- **사실 엣지와 가설 엣지를 섞지 않는다**(`kind: fact | hypothesis`). 사실 = 저장소에 적힌 관계(`related` · `roots` · 장 ↔ 스레드 · `genomics_links` · `deep` · 카드에 적힌 분야 → 렌즈)와
+  논문 ↔ 논문 TF-IDF 코사인(표준 라이브러리만 · 임계 0.22 · 논문마다 위 4편 · `why` = 공유 핵심어 + 점수). 의미 판단은 하지 않는다.
+  가설 = 추론 마인드맵 카드가 세운 연결(출발점 · 렌즈 · 가설 가지)과 제목의 렌즈 낱말 일치 — 화면에서 점선 + 「가설」.
+- **추론 마인드맵 카드** `content/reasoning/rs-YYYY-NNNN.md`(`type: reasoning` · `kind: map`) — 계약은 `schemas/frontmatter.md`, 쓰는 법은 `/reasoning-map`.
+  여섯 렌즈: `geometry` `algebra` `topology` `graph` `prob_info` `dynamics`. 저장소에 실제로 있는 id 만 근거로 쓰고(없는 id · 저장소에 없는 PMID 는 `--check` 오류),
+  `confidence: medium`, Claude 차례는 질문 1~2개로 끝낸다.
+- **화면** — 엔진 `constellation-3d.js`(라이브러리 없이 캔버스 2D: 끌기 회전 · 휠/핀치 확대 · 이동 · 깊이 안개 · 누르기 · 한 걸음/두 걸음 이웃 강조),
+  앱 `constellation-app.js`: 🌌 지식 성좌 · 🪜 추상화 사다리(높이 = 층) · 🧭 추론 마인드맵(고른 노드나 자유 주제를 가운데, 여섯 렌즈가 축).
+  딥링크 `constellation.html#node=<id>`(논문 카드의 「🌌 성좌에서 보기」). 색은 `style.css` 변수만(시험이 색 값을 막는다).
+- **내 추론 가지** — 노드에 붙이는 한 줄 가설. `localStorage.medkos_constellation`(`{ br: { id: { n, l, t, at } }, del }`) → `tracks-sync.js` 의 `constellation` 영역이
+  암호화해 맞춘다(늦게 적은 쪽 + 묘비, 교환 · 멱등). 「내 차례」에 쓰던 글은 기기에만(`medkos_constellation_draft`).
+- 시험 `python pipelines/test_constellation.py`(고정 픽스처 — 실제 `content/` 를 훑지 않는다). 카드만 고쳤으면 `sw.js` `VERSION` 은 그대로, 화면 코드를 고쳤으면 `VERSION` 과 `?v=` 를 같이 올린다.
 
 ## ECG 실험은 여기가 아니다 — `ecg-lab` repo (2026-08-17 분리)
 논문을 목표로 하는 ECG 부정맥 실험(`mit-bih/`·`experiments/specs/EXP-*`·`research/`·

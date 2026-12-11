@@ -5,27 +5,28 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4836,
+  "total": 4840,
   "byType": {
+   "reasoning": 2,
+   "paper": 1041,
    "kmle": 2112,
    "concept": 284,
    "usmle": 330,
-   "paper": 1039,
    "imaging": 980,
    "ailab": 66,
    "genomics": 22,
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 390,
+   "Cardiology": 392,
    "Nephrology": 293,
-   "Infectious Disease": 266,
+   "Infectious Disease": 267,
    "Pediatrics": 258,
    "Obstetrics & Gynecology": 189,
    "순환기": 181,
    "Psychiatry": 164,
    "Neurology": 163,
-   "Pathology": 161,
+   "Pathology": 162,
    "Rheumatology": 158,
    "Endocrinology": 144,
    "Orthopedics": 143,
@@ -89,13 +90,89 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
+   "medium": 1432,
    "high": 3404,
-   "medium": 1428,
    "low": 4
   },
-  "tagCount": 5679
+  "tagCount": 5684
  },
  "docs": [
+  {
+   "id": "rs-2026-0002",
+   "type": "reasoning",
+   "unit": "",
+   "topic": "Infectious Disease",
+   "subtopic": "항균제 내성은 어떻게 퍼지는가 — 그래프 · 확률 · 대수로 읽기",
+   "tags": [
+    "antimicrobial-resistance",
+    "plasmid",
+    "clonal-spread",
+    "luria-delbruck",
+    "graph",
+    "algebra"
+   ],
+   "source": "MedKOS 논문 카드(초록 기준) · 유전체학 스레드 · AI 기초 카드에서 「논문·개념 연결 근거」에 적은 것만. 수학 쪽 해석은 검증 전 가설",
+   "confidence": "medium",
+   "date": "2026-12-11",
+   "path": "content/reasoning/rs-2026-0002.md",
+   "snippet": "중심 물음 내성은 두 길로 퍼진다. 내성을 가진 균이 불어나는 길(클론)과, 내성 유전자가 균에서 균으로 건너가는 길(플라스미드 · 이동 유전 요소)이다. 병원에서 내성균이 늘 때 어느 길인지를 무엇으로 가르는가. 그리고 치료를 시작하는 날 내성은 이미 있는가. 6대 렌즈 확장 대수학 paper 2026 0861 은 그람음성균의 내성 기전을 넷으로 적는다. 약이 덜 들어온다, 퍼낸다, 표적을 바꾼다, 효소로 약을 부순다(β 락",
+   "text": "Infectious Disease 항균제 내성은 어떻게 퍼지는가 — 그래프 · 확률 · 대수로 읽기 antimicrobial-resistance plasmid clonal-spread luria-delbruck graph algebra MedKOS 논문 카드(초록 기준) · 유전체학 스레드 · AI 기초 카드에서 「논문·개념 연결 근거」에 적은 것만. 수학 쪽 해석은 검증 전 가설 중심 물음 내성은 두 길로 퍼진다. 내성을 가진 균이 불어나는 길(클론)과, 내성 유전자가 균에서 균으로 건너가는 길(플라스미드 · 이동 유전 요소)이다. 병원에서 내성균이 늘 때 어느 길인지를 무엇으로 가르는가. 그리고 치료를 시작하는 날 내성은 이미 있는가. 6대 렌즈 확장 대수학 paper 2026 0861 은 그람음성균의 내성 기전을 넷으로 적는다. 약이 덜 들어온다, 퍼낸다, 표적을 바꾼다, 효소로 약을 부순다(β 락타메이스). 균 하나의 내성은 이 넷을 어떻게 겹쳤는가다. 균주를 「유전자가 있다 / 없다」의 벡터로 적으면, 플라스미드 하나를 얻는 일은 벡터에 한 묶음을 더하는 연산이다. paper 2026 1004 : 다제내성 요로병원성 대장균 ST131:H30 세 균주는 평균 염기 일치도가 99.9 % 를 넘었고, 차이는 주로 부속 유전체 영역에 있었다. 세 균주 모두 IncF 플라스미드 레플리콘과 여러 삽입서열 계열을 가졌다. 핵심 유전체가 같다고 놓으면 남는 것이 부속 유전체다. 3분 카드 ailab basics 43 (오류를 고치는 부호)의 눈으로 보면, 균주 사이의 거리는 두 벡터가 다른 자리의 수다. 그래프·네트워크 두 겹의 그래프가 겹쳐 있다. 세로는 균의 계통(나무), 가로는 유전자가 건너간 길(나무를 가로지르는 변)이다. paper 2026 0678 : 이스라엘 감시 자료(2008~2023)의 카바페넴분해효소 생성 Kluyvera. 유전자의 확산은 IncC 와 Rep A 형 플라스미드가 이끌었고, 퍼짐은 일부만 클론성이었다. 유행과 산발 사례가 함께 있었다. paper 2026 0663 : TMP SMX 내성 Stenotrophomonas maltophilia 두 균주가 같은 PFGE 유전형이었고, 똑같은 19,361 bp 이동 요소 연관 내성 영역을 가졌다. paper 2026 0146 : 브라질의 Enterococcus 를 사람 · 동물 · 식품 · 환경 네 맥락에서 모은 범위 고찰(133편). 내성 유전자와 클론 계통을 한 지도에 놓았다. 가로 변이 많으면 계통은 나무가 아니라 그물이 된다. 유전체학 스레드 genomics p02 (범유전체 그래프)가 다루는 자료구조와 같은 문제다. 확률·정보이론 3분 카드 ailab basics 45 : 내성 변이는 약을 만나기 전에 무작위로 생겨 있고, 증거는 평균이 아니라 분산이었다(분산 ÷ 평균이 1 보다 훨씬 크다). 유전체학 스레드 genomics p04 : 치료를 시작하는 날 내성 세포가 하나라도 있을 확률을 묻는다. 그 확률이 1 에 가까우면 처음부터 함께 쓰는 쪽이 유리하다는 논리로 이어진다. paper 2026 0484 : 파지 K 를 MRSA USA300 위에서 실험 진화시켜 살균력이 높아진 변이(KJ25)를 얻었다. 선택이 무엇을 골라내는지를 실험실에서 되풀이해 본 예다. 논문·개념 연결 근거 paper 2026 0861 (PMID 42950203) — 그람음성균 내성 종설. 이동 유전 요소가 확산을 앞당긴다, 기전 넷. paper 2026 1004 (PMID 43107543) — ST131:H30 세 균주, 일치도 99.9 % 초과, 차이는 부속 영역, IncF 플라스미드. paper 2026 0678 (PMID 42804664) — 카바페넴분해효소 생성 Kluyvera, 플라스미드(IncC · Rep A)가 이끈 확산, 일부 클론성. paper 2026 0663 (PMID 42798368) — 같은 PFGE 유전형 두 균주의 동일한 이동 요소 연관 내성 영역. paper 2026 0146 (PMID 42545643) — 브라질 Enterococcus 의 내성 유전자 · 클론 계통, 범위 고찰 133편. paper 2026 0484 (PMID 42640217) — 파지 K 의 실험 진화. genomics p04 — 내성과 종양 진화의 확률 스레드. genomics p02 — 범유전체 그래프 스레드. ailab basics 45 — 잭팟 분포(요동 시험). ailab basics 43 — 오류를 고치는 부호. 검증 안 된 추측(가설 가지) [그래프·네트워크] 병원 감시 자료에서 클론 유행(세로)과 플라스미드 유행(가로)을 그래프 모양만으로 가를 수 있을까. 같은 내성 유전자가 여러 균종에 걸쳐 나오면 가로, 한 계통에 몰리면 세로라는 단순한 기준부터. [확률·정보이론] 병동별 내성균 분리 건수의 분산 ÷ 평균이 요동 시험처럼 「일찍 시작된 전파」의 신호가 될까. 포아송보다 얼마나 퍼져야 유행으로 볼지는 정해 본 적이 없다. [대수학] 내성 기전 넷을 생성원으로 놓으면, 병용 요법은 「균이 가진 조합으로는 닿지 못하는 표적」을 찾는 문제로 적을 수 있을까. 스레드 Claude · 2026 12 11 대수 렌즈는 균 하나를 벡터로 적고, 그래프 렌즈는 균과 유전자가 움직인 길을 그리고, 확률 렌즈는 그 길이 치료보다 먼저 났는지를 묻습니다. 가설 가지 셋은 저장소의 어떤 자료로도 아직 확인하지 않았습니다. 1. 「같은 병동에 같은 내성균이 잇달아 나왔다」는 문항을 만난다면, 클론인지 플라스미드인지를 가르려고 어떤 검사 결과를 먼저 보고 싶나요? 2. 세 가설 가운데 공개 자료로 먼저 재 볼 만한 것은 어느 것인가요?"
+  },
+  {
+   "id": "rs-2026-0001",
+   "type": "reasoning",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "부정맥은 회로다 — 심전도 리듬을 위상 · 동역학 · 기하로 읽기",
+   "tags": [
+    "arrhythmia",
+    "reentry",
+    "ecg",
+    "topology",
+    "dynamics",
+    "geometry"
+   ],
+   "source": "MedKOS 정리본 · 논문 카드(초록 기준)에서 「논문·개념 연결 근거」에 적은 것만. 수학 쪽 해석은 검증 전 가설",
+   "confidence": "medium",
+   "date": "2026-12-11",
+   "path": "content/reasoning/rs-2026-0001.md",
+   "snippet": "중심 물음 회귀(reentry) 빈맥은 끊기지 않고 도는 길이다. 심전도 한 줄의 리듬에서 그 길의 길이(기하), 닫힌 고리가 있는지(위상), 도는 일이 유지되는지(동역학)를 얼마나 읽어 낼 수 있는가. 셋 가운데 무엇이 치료(절제 · 약)를 정하는가. 6대 렌즈 확장 기하학 정리본 cn.cardio.arrhythmia mechanism.automaticity triggered reentry 의 한 줄이 출발점이다. 회귀는 회",
+   "text": "Cardiology 부정맥은 회로다 — 심전도 리듬을 위상 · 동역학 · 기하로 읽기 arrhythmia reentry ecg topology dynamics geometry MedKOS 정리본 · 논문 카드(초록 기준)에서 「논문·개념 연결 근거」에 적은 것만. 수학 쪽 해석은 검증 전 가설 중심 물음 회귀(reentry) 빈맥은 끊기지 않고 도는 길이다. 심전도 한 줄의 리듬에서 그 길의 길이(기하), 닫힌 고리가 있는지(위상), 도는 일이 유지되는지(동역학)를 얼마나 읽어 낼 수 있는가. 셋 가운데 무엇이 치료(절제 · 약)를 정하는가. 6대 렌즈 확장 기하학 정리본 cn.cardio.arrhythmia mechanism.automaticity triggered reentry 의 한 줄이 출발점이다. 회귀는 회로 길이가 파장(전도속도 × 불응기)보다 길 때 유지된다. 두 길이를 견주는 문제다. 회로 길이는 조직 위의 거리이고, 파장은 흥분이 불응기 동안 나아간 거리다. 같은 해부학적 고리라도 전도가 느려지면 파장이 짧아져 고리 안에 흥분 간극이 생긴다. 기초 정리본 cn.pharm.sodium channel blockade.qrs widening 은 빠른 Na 통로를 막으면 0기가 늦어 QRS 가 넓어진다고 적는다. QRS 폭은 심실을 다 지나는 데 걸린 시간이므로, 체표에서 읽는 전도속도의 그림자다. 넓혀 본 생각(가설): 섬유화는 거리를 「전도 시간」으로 다시 재게 만든다. paper 2026 0499 는 심장 MRI T1 mapping 의 세포외 용적(ECV)과 새 심방세동의 관련을 본 코호트다. 조직의 재질이 전기적 거리를 바꾼다는 그림과 나란히 놓을 수 있다. 위상수학 해부학적 회귀는 장애물(흉터 · 판막륜 · 정맥 입구) 둘레를 도는 닫힌 고리다. 장애물은 흥분이 지나지 못하는 「구멍」이고, 파는 그 구멍을 한 바퀴 감는다. 감긴 횟수는 파를 조금씩 밀거나 늦춰서는 0 이 되지 않는다. 고리를 끊어야 한다. 절제선이 구멍과 다른 경계를 이어 고리를 못 닫게 하는 까닭이다. 3분 카드 ailab basics 40 (끊지 않으면 변하지 않는 수)과 같은 생각이다. paper 2026 0510 : 펄스장 절제로 폐정맥을 격리한 뒤 재발한 심방빈맥에서, 지도를 그릴 수 있었던 빈맥은 모두 큰 회귀(macro reentrant) 회로였고 폐정맥과 직접 닿아 있지 않았다(초록). 정리본은 기능적 회귀(심방세동 · 심실세동)가 고정 회로가 없어 절제로 잘 끊기지 않는다고 적는다. 고정된 구멍이 없으면 끊을 선도 정해지지 않는다. 동역학·제어 정리본의 세 기전을 계의 말로 옮긴다. 자동능은 스스로 도는 진동자, 촉발 활동은 한 번의 흥분이 다음 흥분을 부르는 후탈분극, 회귀는 공간에 퍼진 되먹임 고리다. 흥분 간극은 고리가 계속 돌 여유다. 정리본은 전도만 늦추는 약(Na 통로 차단제)이 간극을 넓혀 회귀를 부를 수 있다고 적는다. 넣은 입력이 계를 더 불안정하게 만드는 예다. paper 2026 0873 : 수복한 팔로 네징후 성인 41명에게 기외자극 네 개까지 주는 심실 자극 프로토콜을 썼다. 섭동을 주고 응답을 보아 숨은 회로를 드러내는 검사다. cn.cardio.long qt syndrome.first line drug : 재분극이 늦으면 조기 후탈분극이 생긴다. 리듬이 무너지기 전에 재분극 시간이 먼저 늘어난다. 논문·개념 연결 근거 cn.cardio.arrhythmia mechanism.automaticity triggered reentry — 빈맥의 세 기전. 회귀의 조건(일방향 차단 + 느린 전도, 회로 파장), 해부학적 회귀와 기능적 회귀의 치료 차이. cn.pharm.sodium channel blockade.qrs widening — 빠른 Na 통로 차단 → 0기 지연 → QRS 넓어짐. cn.cardio.long qt syndrome.first line drug — 선천 QT 연장증후군의 1차 약은 비선택 베타차단제. paper 2026 0510 (PMID 42669175) — 펄스장 절제 뒤 재시술 60명. 심방빈맥 재발군 34명(57 %), 지도화한 빈맥은 모두 큰 회귀 회로. paper 2026 0873 (PMID 42956186) — 수복한 팔로 네징후 성인 41명, 기외자극 네 개 심실 자극 프로토콜의 예후 검증. paper 2026 0499 (PMID 42659630) — MESA 1,261명, T1 mapping ECV 와 새 심방세동. paper prep 01 — 웨어러블 심전도 트랙. 가설 가지를 실험으로 옮길 자리. 검증 안 된 추측(가설 가지) [위상수학] 체표 심전도만으로 「고정된 고리가 있다 / 없다」(해부학적 회귀 대 기능적 회귀)를 가르는 불변량이 있을까. 후보: RR 간격을 지연 좌표로 펼친 점 구름에서 고리의 수를 세는 것. [동역학·제어] 빈맥이 시작되기 직전에 RR 간격의 요동과 자기상관이 커지는가(임계점 앞의 느려짐). 그렇다면 웨어러블 심전도의 「판단 보류」 기준에 넣을 수 있다. [기하학] 섬유화가 늘린 것은 해부학적 길이가 아니라 전도 시간으로 잰 거리이고, 그 거리가 파장을 넘는 순간 회로가 선다. paper 2026 0499 는 심실 ECV 와 심방세동의 관련만 보았으므로 이 줄은 건너뛴 추측이다. 스레드 Claude · 2026 12 11 세 렌즈가 같은 정리본 한 줄(회로 파장)에서 갈라졌습니다. 기하는 두 길이를 재고, 위상은 고리가 닫혔는지를 보고, 동역학은 그 고리가 버티는지를 봅니다. 위의 가설 가지 셋은 아직 어떤 자료로도 확인하지 않았습니다. 1. 정리본에서 배운 빈맥(심방조동 · AVNRT · AVRT · 심방세동)을 「고정된 구멍이 있는가」로 나누면, 절제가 잘 듣는 것과 안 듣는 것이 그대로 갈리나요? 어긋나는 예가 떠오르면 적어 주세요. 2. 웨어러블 심전도 트랙에서 먼저 재 보고 싶은 것은 RR 요동(동역학)과 고리 세기(위상) 가운데 어느 쪽인가요?"
+  },
+  {
+   "id": "paper-2026-1041",
+   "type": "paper",
+   "unit": "",
+   "topic": "Pathology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Journal of rhinology : official journal of the Korean Rhinologic Society",
+   "confidence": "medium",
+   "date": "2026-12-11",
+   "path": "content/papers/2026/2026-12-11_paper-2026-1041_complicated_rhinolithiasis_a_systematic_review.md",
+   "snippet": "Title Complicated Rhinolithiasis: A Systematic Review Authors Runtuwene Joshua, Kairupan Tara Sefanya Journal / DOI Journal of rhinology : official journal of the Korean Rhinologic Society · DOI: 10.18787/jr.2026.00031 · PMID: 43166897 http",
+   "text": "Pathology scraped pubmed PubMed / Journal of rhinology : official journal of the Korean Rhinologic Society Title Complicated Rhinolithiasis: A Systematic Review Authors Runtuwene Joshua, Kairupan Tara Sefanya Journal / DOI Journal of rhinology : official journal of the Korean Rhinologic Society · DOI: 10.18787/jr.2026.00031 · PMID: 43166897 https://pubmed.ncbi.nlm.nih.gov/43166897/ Abstract Although rhinolithiasis is often localized, complicated cases may cause clinically significant pathology in surrounding tissues or adjacent structures, affecting diagnosis and management. This systematic review described the clinical spectrum, anatomical involvement, diagnostic evaluation, and management of complicated rhinolithiasis in published cases. Five databases were searched through September 4, 2026. Eligible studies described confirmed rhinolithiasis with objectively documented pathology or anatomical abnormalities attributable to the rhinolith; findings were synthesized descriptively. The synthesis included 84 patients. The most frequent symptoms were nasal discharge (82.1%) and obstruction (75.0%), followed by fetor (38.1%), headache (35.7%), and epistaxis (31.0%). Complication features comprised inflammatory change (84.5%), infection (53.6%), structural alteration (41.7%), destruction (13.1%), and fistula or perforation (8.3%). These frequencies characterize included complicated cases, not rhinolithiasis overall. Involvement extended to the paranasal sinuses in 56.0% and oral or maxillofacial structures in 8.3%. Among cases with reported diagnostic data, evaluation included computed tomography in 72/83 (86.7%), nasal endoscopy in 66/83 (79.5%), and histopathology or microbiology in 20/83 (24.1%). Endoscopic removal was performed in 72/83 (86.7%) cases with a reported operative approach, and fragmentation in 12/16 (75.0%) cases with reported fragmentation status. Among 31 cases with reported symptom outcomes, 23 (74.2%) had resolution and 8 (25.8%) improvement without complete resolution. Five of seven (71.4%) rhinolith attributable defects persisted. The pathological consequences of complicated rhinolithiasis overlap. Defining associated pathology and disease extent is important for assessing severity and planning treatment. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1040",
+   "type": "paper",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Journal of rhinology : official journal of the Korean Rhinologic Society",
+   "confidence": "medium",
+   "date": "2026-12-11",
+   "path": "content/papers/2026/2026-12-11_paper-2026-1040_clinical_characteristics_of_patients_with_obstructive_sleep_.md",
+   "snippet": "Title Clinical Characteristics of Patients With Obstructive Sleep Apnea and Atrial Fibrillation: A Retrospective Study Focusing on Sleep Parameters and Comorbidities Authors Chung Jaein, Kim Min Su, Lee Sangmin, Namkung Chaerin, Kim Yong Mi",
+   "text": "Cardiology scraped pubmed PubMed / Journal of rhinology : official journal of the Korean Rhinologic Society Title Clinical Characteristics of Patients With Obstructive Sleep Apnea and Atrial Fibrillation: A Retrospective Study Focusing on Sleep Parameters and Comorbidities Authors Chung Jaein, Kim Min Su, Lee Sangmin, Namkung Chaerin, Kim Yong Min Journal / DOI Journal of rhinology : official journal of the Korean Rhinologic Society · DOI: 10.18787/jr.2026.00052 · PMID: 43166900 https://pubmed.ncbi.nlm.nih.gov/43166900/ Abstract BACKGROUND AND OBJECTIVES: This study compared polysomnography (PSG) findings in patients with obstructive sleep apnea (OSA) with and without atrial fibrillation (AF) and examined age related correlations in sleep parameters in the two groups. METHODS: Of 784 patients who underwent PSG between 2018 and 2024 and were initially screened, 98 patients with AF (AF+) were matched by age and sex to 98 controls without AF (AF ). The groups were compared in terms of demographic characteristics, comorbidities, and detailed PSG parameters, including the apnea hypopnea index (AHI), oxygen saturation, arousal index (ArI), sleep architecture, and positional indices. Analyses also examined subgroups defined by OSA severity and correlations between age and PSG parameters. RESULTS: Several PSG parameters were less favorable in the AF group, both overall and in subgroups defined by OSA severity. The AF+ group had a higher prevalence of positional OSA and milder OSA overall. Age related trends differed between groups: the duration of oxygen saturation below 90% correlated positively with age in the AF+ group and negatively with age in the AF group. ArI correlated significantly and positively with age only in the AF+ group. CONCLUSION: PSG characteristics differed between patients with and without AF, including positional dependence and age related patterns of nocturnal hypoxemia and sleep fragmentation. These findings suggest that PSG parameters other than AHI may help assess OSA in patients with AF. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
   {
    "id": "kmle-2026-2149",
    "type": "kmle",

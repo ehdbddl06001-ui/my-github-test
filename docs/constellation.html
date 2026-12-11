@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>MedKOS 지식 성좌</title>
+<script src="theme.js?v=83"></script>
+<link rel="stylesheet" href="style.css?v=83" />
+<link rel="stylesheet" href="constellation.css?v=83" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#f3f6fa" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="MedKOS" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html">🧠 퀴즈</a>
+  <a href="index.html?view=shelf" id="navShelf">📖 학습서 필기</a>
+  <a href="index.html?view=basic" id="navBasic">🧬 기초의학</a>
+  <a href="papers.html">📄 논문</a>
+  <a href="ailab.html">🤖 AI랩</a>
+  <a href="research.html">🏆 논문 준비</a>
+  <a href="atlas3d.html">🧊 3D 아틀라스</a>
+  <a href="genomics.html">🔬 유전체학</a>
+  <a href="constellation.html" class="active">🌌 지식 성좌</a>
+  <a href="whatsnew.html">🆕 새 자료</a>
+  <a href="search.html">🔍 검색</a>
+</nav>
+
+<header>
+  <div class="head-row">
+    <h1>지식 성좌</h1>
+    <details class="howto"><summary>사용법</summary>
+      <p class="sub">논문 · 정리본 · 기초 기전 · 유전체학 · 수학 카드를 한 공간에 놓았다. 방향은 주제, 가운데에서 먼 정도는 추상화 층(0 수학 · 추론 렌즈 → 4 연구 · 추론)이다.
+        끌면 돌고, 휠이나 두 손가락으로 확대하고, Shift+끌기(또는 두 손가락 끌기)로 옮긴다. 점을 누르면 오른쪽에 무엇과 왜 이어지는지가 나온다.
+        실선은 저장소에 적힌 관계와 글자 · 통계 근거(사실)이고, 점선은 추론 마인드맵이 세운 연결(가설)이다.
+        「추상화 사다리」는 층을 높이로 세우고, 「추론 마인드맵」은 고른 노드나 자유 주제를 가운데에 두고 여섯 렌즈(기하학 · 대수학 · 위상수학 · 그래프·네트워크 · 확률·정보이론 · 동역학·제어)를 축으로 편다.
+        「+ 내 추론 가지 추가」로 한 줄 가설을 붙이면 동기화 키가 있는 기기끼리 암호화해 맞춘다. 원본은 <code>content/reasoning/</code>.</p>
+    </details>
+  </div>
+</header>
+
+<main class="cz-wrap" id="czRoot">
+  <div class="cz-bar" id="czBar"></div>
+  <div class="cz-stage">
+    <canvas id="czCanvas" tabindex="0" role="img" aria-label="지식 성좌 3D 보기 — 화살표로 돌리고 + − 로 확대한다. 노드 목록은 옆 칸의 찾기에서 고른다."></canvas>
+    <div class="cz-hud" id="czHud" aria-hidden="true"></div>
+  </div>
+  <aside class="cz-side" id="czSide" aria-live="polite"></aside>
+</main>
+
+<script src="constellation.js"></script>
+<script src="synckey.js?v=83"></script>
+<script src="tracks-sync.js?v=83"></script>
+<script src="constellation-3d.js?v=83"></script>
+<script src="constellation-app.js?v=83"></script>
+<script src="pwa.js?v=83"></script>
+</body>
+</html>

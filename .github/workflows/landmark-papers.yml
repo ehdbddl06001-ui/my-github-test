@@ -87,12 +87,18 @@ jobs:
       - name: Rebuild web bundle (docs/papers.js)
         run: python pipelines/export_papers_web.py
 
+      # 새 논문이 들어오면 정리본 ↔ 논문 표와 지식 성좌(논문 ↔ 논문 유사도 · 좌표)도 같이 다시 만든다.
+      - name: Rebuild related + constellation bundles
+        run: |
+          python pipelines/export_related_web.py
+          python pipelines/export_constellation_web.py
+
       - name: Commit new landmark papers
         run: |
           git config user.name  "medkos-bot"
           git config user.email "medkos-bot@users.noreply.github.com"
           # 상태 파일(seen_papers 등)은 content 파생물로 전환되어 삭제·gitignore 됨 — content와 번들만 커밋
-          git add content/papers docs/papers.js
+          git add content/papers docs/papers.js docs/related.js docs/constellation.js
           if git diff --cached --quiet; then
             echo "새 랜드마크 논문 없음 — 커밋 생략"
           else

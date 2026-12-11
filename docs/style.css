@@ -1195,6 +1195,8 @@ a.ink-open-btn{display:inline-block; text-decoration:none; padding:7px 12px; bor
 .paper-grid{display:grid; grid-template-columns:minmax(0, 1fr); gap:12px}
 .paper-grid .paper{margin:0; min-width:0}
 .paper-actions{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.paper-cz{display:inline-flex; align-items:center; min-height:36px; padding:6px 12px; border:1px solid var(--line); border-radius:10px; background:var(--btn); color:var(--ink); text-decoration:none; font-size:.9rem}
+.paper-cz:hover{border-color:var(--accent)}
 .paper-track-wrap{display:inline-flex; align-items:center; gap:4px}
 .paper-track-sel{font:inherit; font-size:.82rem; padding:4px 7px; border-radius:8px; border:1px solid var(--line); background:var(--surface); color:var(--ink)}
 @media (min-width:600px){
