@@ -24,7 +24,7 @@ window.MEDKOS_WEIGHTS = {
   "Endocrinology": 1.04,
   "Pediatrics": 0.88,
   "Dermatology": 0.79,
-  "Otorhinolaryngology": 0.83,
+  "Otorhinolaryngology": 0.84,
   "Hematology": 0.89,
   "Obstetrics & Gynecology": 0.61,
   "Preventive Medicine": 0.56
@@ -41,8 +41,8 @@ window.MEDKOS_WEIGHTS = {
  },
  "source": "2026 2차 임상의학종합평가 (2026-11-27)",
  "live": {
-  "asof": "2026-12-11",
-  "exam_factor": 0.851,
+  "asof": "2026-12-12",
+  "exam_factor": 0.841,
   "medkos_first_attempts": 159,
   "medkos_wrong": 91
  },
