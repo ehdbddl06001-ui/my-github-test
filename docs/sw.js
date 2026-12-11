@@ -6,7 +6,9 @@
      늘 하루 전 세트가 보임). 지금은 네트워크가 되면 최신 번들을 바로 쓰고, 느리거나 오프라인이면 캐시.
      서버가 ETag/304 로 답하므로 바뀌지 않은 번들은 실제로 다시 받지 않는다.
    - 영상·아이콘(assets/, icons/)은 cache-first: 내용이 바뀌지 않는 파일이다.
-   - 문항 · 정리본 조각(q/<이름>.js?h=<내용 해시>)도 cache-first — 내용이 바뀌면 목록(q/manifest.js)의 해시가 바뀌어
+   - 문항 · 정리본 조각(q/<이름>.js?h=<내용 해시>)도 cache-first. 2026-12-11 부터 머리(<kind>-h-*.js — 첫 화면)와
+     몸(<kind>-b-*.js — 그 문항을 열 때 bundles.js 가 받는다, 첫 화면이 뜬 뒤 한가할 때 bundles.js 가 파싱 없이 미리 채운다)로 나뉜다.
+     조각 캐시 — 내용이 바뀌면 목록(q/manifest.js)의 해시가 바뀌어
      주소가 달라진다. 앱 버전을 올려도 지우지 않는 따로 된 캐시(CHUNKS)에 두어, 배포 때마다 43 MB 를 다시 받지 않는다.
      목록은 데이터 번들처럼 network-first — 새 문항이 생기면 목록이 바뀌고 「새 자료」 토스트가 뜬다.
    - /api/ (Cloudflare Pages Functions, 오답 동기화)는 캐시하지 않는다.
@@ -17,7 +19,7 @@ const VERSION = "medkos-v81";   // 올리면 index.html 의 ?v= 도 같은 번�
 const CHUNKS = "medkos-chunks-v1";   // 문항 · 정리본 조각 — VERSION 과 따로 산다
 const DATA_TIMEOUT_MS = 8000;   // 이 시간 안에 네트워크 응답이 없으면 캐시로 먼저 보여 준다
 const SHELL = [
-  "./", "./index.html", "./style.css", "./theme.js", "./app.js", "./ink.js", "./learn.js", "./learn-store.js", "./synckey.js", "./tracks-sync.js", "./pwa.js", "./manifest.webmanifest",
+  "./", "./index.html", "./style.css", "./theme.js", "./app.js", "./bundles.js", "./ink.js", "./learn.js", "./learn-store.js", "./synckey.js", "./tracks-sync.js", "./pwa.js", "./manifest.webmanifest",
   "./zoom.js", "./analytics.js",
   "./papers.html", "./papers-app.js", "./ailab.html", "./ailab-app.js",
   "./research.html", "./research.css", "./research-app.js",
@@ -31,6 +33,7 @@ const SHELL = [
 const DATA_RE = /\/(q\/manifest\.js|questions[^/]*\.js|search-index\.js|whatsnew-index\.js|papers\.js|ailab\.js|ailab_basics\.js|research\.js|genomics\.js|atlas3d-data\.js|atlas3d-lesions\.js|concepts\.js|related\.js|weights\.js)$/;
 const IMMUTABLE_RE = /\/(assets|icons)\//;
 const CHUNK_RE = /\/q\/[^/]+\.js$/;
+const MANIFEST_RE = /\/q\/manifest\.js$/;
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
@@ -113,7 +116,9 @@ async function networkFirstData(req) {
   const cache = await caches.open(VERSION);
   const hit = await cache.match(req);
   let timer = null;
-  const update = fetch(req).then(async (res) => {
+  // 목록(q/manifest.js)은 HTTP 캐시(GitHub Pages max-age 600)를 거치지 않고 서버에 확인한다 — 새 index.html 이 10분 묵은
+  // 옛 목록을 만나 지운 조각을 찾지 않게(2026-12-11 머리/몸 조각 전환).
+  const update = fetch(req, MANIFEST_RE.test(new URL(req.url).pathname) ? { cache: "no-cache" } : undefined).then(async (res) => {
     if (!res || !res.ok) return null;
     const fresh = res.clone();
     if (hit) {

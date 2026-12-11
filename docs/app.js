@@ -41,21 +41,39 @@ const VARIANT = (() => {
   Object.keys(C).forEach((cid) => {
     const c = C[cid];
     (c && Array.isArray(c.variants) ? c.variants : []).forEach((v) => {
-      if (!v || !v.id || !Array.isArray(v.options) || !v.options.length || !v.answer) return;
+      // 머리 조각(2026-12-11 bundles.js)의 변형에는 보기 대신 보기 수(n)만 있다 — 줄기 · 보기 · 해설은 정리본 몸이 오면 fillVariant 가 채운다
+      const n = v && Array.isArray(v.options) ? v.options.length : (v && v.n) || 0;
+      if (!v || !v.id || !n || !v.answer) return;
       const of = byId[v.of] || null;
-      const cite = (t) => String(t || "").replace(/\[\[([^\]]+)\]\]/g, "(출처 $1)");   // 원본의 [[출처]] 표기를 읽을 수 있게
-      const items = [{ k: "정답 근거", v: cite(v.explanation) }];
-      if (v.changed) items.push({ k: v.flip ? "바뀐 단서 → 답이 바뀜" : "바뀐 겉모습 → 답은 그대로", v: cite(v.changed) });
-      out.push({
+      out.push(fillVariant({
         id: v.id, src: "variant", isVariant: true, objective: c.id || cid, conceptTitle: c.title || "",
         subject: (of && of.subject) || c.topic || "기타", created: c.updated || "",
-        vignette: v.stem || "", question: "", options: v.options, answer: v.answer,
-        of: v.of || "", ofQ: of, context: v.context || "", explanationItems: items.filter((it) => it.v),
-      });
+        question: "", answer: v.answer, of: v.of || "", ofQ: of,
+      }, v));
     });
   });
   return out;
 })();
+// 변형 문항의 본문(줄기 · 보기 · 해설) — 정리본 몸에서. 몸이 아직 없으면(머리만) 그대로 둔다.
+function fillVariant(item, v) {
+  if (!v || !Array.isArray(v.options)) return item;
+  const cite = (t) => String(t || "").replace(/\[\[([^\]]+)\]\]/g, "(출처 $1)");   // 원본의 [[출처]] 표기를 읽을 수 있게
+  const items = [{ k: "정답 근거", v: cite(v.explanation) }];
+  if (v.changed) items.push({ k: v.flip ? "바뀐 단서 → 답이 바뀜" : "바뀐 겉모습 → 답은 그대로", v: cite(v.changed) });
+  return Object.assign(item, { vignette: v.stem || "", options: v.options, context: v.context || "", explanationItems: items.filter((it) => it.v) });
+}
+// 정리본 몸 조각이 오면 그 정리본의 변형 문항을 채운다(덱이 들고 있는 같은 객체에)
+if (typeof MEDKOS_LAZY === "object") {
+  MEDKOS_LAZY.onBody((key, ids, g) => {
+    if (g !== "MEDKOS_CONCEPTS") return;
+    const got = new Set(ids), C = window.MEDKOS_CONCEPTS || {};
+    VARIANT.forEach((q) => {
+      if (!got.has(q.objective)) return;
+      const v = ((C[q.objective] || {}).variants || []).find((x) => x && x.id === q.id);
+      if (v) fillVariant(q, v);
+    });
+  });
+}
 const EXAM_NAME = { kmle: "KMLE", usmle: "USMLE", imaging: "영상", ecg: "심전도", variant: "변형" };
 // 종목(덱). 덱끼리 겹치는 문항(영상 세트의 국시형 등)은 여러 덱을 골라도 한 번만 낸다.
 const DECKS = { kmle: KMLE, usmle: USMLE, imaging: IMAGING, ecg: ECG, variant: VARIANT };
@@ -1421,6 +1439,7 @@ function renderQuestion() {
   $("progress").textContent = `${pos + 1} / ${deck.length}`;
   $("typeTag").textContent = tagText(q, answers[pos] != null);
   $("subjTag").textContent = subjKo(subjCanon(q));
+  if (typeof MEDKOS_LAZY === "object" && !MEDKOS_LAZY.readyQ(deck, pos, renderQuestion)) return;   // 본문 조각을 받는 중(bundles.js) — 받으면 다시 그린다
   $("vignette").textContent = (q.vignette || "").trim();
   $("vignette").classList.toggle("hidden", !(q.vignette || "").trim());
   $("clindata").innerHTML = figureHtml(q) + dataBox(q);
@@ -2015,7 +2034,7 @@ function finish() {
       sessionWrong.map((q) => `<div class="w">
         <div class="whead">[${escapeHtml(subjKo(subjCanon(q)))}] #${q.id}</div>
         <div class="wmeta">${escapeHtml(q.question)}</div>
-        <div class="ans">정답 ${label(q.answer - 1, q)} ${escapeHtml(q.options[q.answer - 1])}</div>
+        <div class="ans">정답 ${label(q.answer - 1, q)} ${escapeHtml((q.options || [])[q.answer - 1])}</div>
       </div>`).join("");
   }
   window.scrollTo(0, 0);
@@ -2367,7 +2386,7 @@ function renderQList(list, ctx) {
   ol.className = "qlist";
   list.slice(0, QLIST_MAX).forEach((q) => {
     const st = ctx.wrong.has(q.id) ? ["w", "오답"] : ctx.solved.has(q.id) ? ["s", "푼 것"] : ["u", "안 품"];
-    const text = String(q.vignette || q.question || "").replace(/\s+/g, " ").trim();
+    const text = String(q.vignette || q.question || q.conceptTitle || "").replace(/\s+/g, " ").trim();   // 본문 조각 전에는 발문(question)
     const li = document.createElement("li");
     const b = document.createElement("button");
     b.type = "button";

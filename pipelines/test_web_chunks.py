@@ -44,40 +44,40 @@ class Chunks(unittest.TestCase):
         return wc.write_array("kmle", "KMLE_CONTENT_QUESTIONS", recs, source="x", script="x.py", qdir=self.q, **kw)
 
     def test_array_is_split_by_month_in_first_seen_order(self):
-        entries = self.write(_recs())
-        self.assertEqual([e[0] for e in entries], ["q/kmle-2026-12.js", "q/kmle-2026-11.js", "q/kmle-undated.js"])
-        self.assertEqual(wc.read_manifest(self.q)["kmle"], entries)
-        body = (self.q / "kmle-2026-11.js").read_text(encoding="utf-8")
+        entries = self.write(_recs())["head"]                                       # 머리 조각(2026-12-11 — 몸은 test_lazy_bundles)
+        self.assertEqual([e[0] for e in entries], ["q/kmle-h-2026-12.js", "q/kmle-h-2026-11.js", "q/kmle-h-undated.js"])
+        self.assertEqual(wc.read_manifest(self.q)["kmle"]["head"], entries)
+        body = (self.q / "kmle-h-2026-11.js").read_text(encoding="utf-8")
         self.assertIn("window.KMLE_CONTENT_QUESTIONS = (window.KMLE_CONTENT_QUESTIONS || []).concat(", body)
         self.assertIn('"k3"', body)
         self.assertIn('"k1"', body)
         self.assertNotIn('"k2"', body)
 
     def test_unchanged_month_keeps_its_hash_and_file(self):
-        before = dict(self.write(_recs()))
-        mtime = (self.q / "kmle-2026-11.js").stat().st_mtime_ns
-        after = dict(self.write([{"id": "k6", "created": "2026-12-03"}] + _recs()))
-        self.assertEqual(before["q/kmle-2026-11.js"], after["q/kmle-2026-11.js"])     # 지난달은 그대로 → 다시 받지 않는다
-        self.assertNotEqual(before["q/kmle-2026-12.js"], after["q/kmle-2026-12.js"])  # 이번 달만 새 주소
-        self.assertEqual((self.q / "kmle-2026-11.js").stat().st_mtime_ns, mtime)      # 파일도 다시 쓰지 않는다
+        before = {e[0]: e[1] for e in self.write(_recs())["head"]}
+        mtime = (self.q / "kmle-h-2026-11.js").stat().st_mtime_ns
+        after = {e[0]: e[1] for e in self.write([{"id": "k6", "created": "2026-12-03"}] + _recs())["head"]}
+        self.assertEqual(before["q/kmle-h-2026-11.js"], after["q/kmle-h-2026-11.js"])     # 지난달은 그대로 → 다시 받지 않는다
+        self.assertNotEqual(before["q/kmle-h-2026-12.js"], after["q/kmle-h-2026-12.js"])  # 이번 달만 새 주소
+        self.assertEqual((self.q / "kmle-h-2026-11.js").stat().st_mtime_ns, mtime)      # 파일도 다시 쓰지 않는다
 
     def test_stale_chunks_are_removed_and_other_kinds_survive(self):
         self.write(_recs())
         wc.write_array("usmle", "USMLE_QUESTIONS", [{"id": "u1", "created": "2026-10-01"}], source="x", script="x.py", qdir=self.q)
         self.write([r for r in _recs() if r["created"].startswith("2026-12")])
-        self.assertFalse((self.q / "kmle-2026-11.js").exists())
-        self.assertFalse((self.q / "kmle-undated.js").exists())
-        self.assertTrue((self.q / "usmle-2026-10.js").exists())                       # 다른 종류의 조각은 건드리지 않는다
+        self.assertFalse((self.q / "kmle-h-2026-11.js").exists())
+        self.assertFalse((self.q / "kmle-h-undated.js").exists())
+        self.assertTrue((self.q / "usmle-h-2026-10.js").exists())                     # 다른 종류의 조각은 건드리지 않는다
         m = wc.read_manifest(self.q)
         self.assertEqual(list(m), ["kmle", "usmle"])                                  # 읽는 순서는 ORDER
-        self.assertEqual(len(m["kmle"]), 1)
+        self.assertEqual(len(m["kmle"]["head"]), 1)
 
     def test_legacy_bundle_is_removed_only_after_chunks_exist(self):
         legacy = self.tmp / "docs" / "questions_kmle_content.js"
         legacy.parent.mkdir(parents=True)
         legacy.write_text("window.KMLE_CONTENT_QUESTIONS = [];\n", encoding="utf-8")
         with self.assertRaises(ValueError):                                           # 조각을 못 쓰면 옛 파일은 남는다
-            wc._write("kmle", [("../bad", "x")], self.q, legacy)
+            wc._write("kmle", [("../bad", "x")], [], self.q, legacy)
         self.assertTrue(legacy.exists())
         self.write(_recs(), legacy=legacy)
         self.assertFalse(legacy.exists())
@@ -85,10 +85,10 @@ class Chunks(unittest.TestCase):
     def test_object_is_split_by_id_prefix(self):
         data = {"cn.cardio.a.x": {"id": "cn.cardio.a.x"}, "cn.cardio.b.y": {"id": "cn.cardio.b.y"},
                 "cn.neph.c.z": {"id": "cn.neph.c.z"}, "odd": {"id": "odd"}}
-        entries = wc.write_object("concepts", "MEDKOS_CONCEPTS", data, source="x", script="x.py", qdir=self.q)
+        entries = wc.write_object("concepts", "MEDKOS_CONCEPTS", data, source="x", script="x.py", qdir=self.q)["head"]
         self.assertEqual([e[0] for e in entries],
-                         ["q/concepts-cardio.js", "q/concepts-neph.js", "q/concepts-misc.js"])
-        body = (self.q / "concepts-cardio.js").read_text(encoding="utf-8")
+                         ["q/concepts-h-cardio.js", "q/concepts-h-neph.js", "q/concepts-h-misc.js"])
+        body = (self.q / "concepts-h-cardio.js").read_text(encoding="utf-8")
         self.assertIn("window.MEDKOS_CONCEPTS = Object.assign(window.MEDKOS_CONCEPTS || {}, ", body)
 
     def test_chunks_rebuild_the_same_list_in_a_browser_like_run(self):
@@ -99,7 +99,8 @@ class Chunks(unittest.TestCase):
         self.write(recs)
         data = {"cn.cardio.a.x": {"id": "cn.cardio.a.x"}, "cn.neph.c.z": {"id": "cn.neph.c.z"}}
         wc.write_object("concepts", "MEDKOS_CONCEPTS", data, source="x", script="x.py", qdir=self.q)
-        script = ("const window = {};" + wc.read_chunks("kmle", self.q) + wc.read_chunks("concepts", self.q)
+        script = ("const window = globalThis;" + (self.q / "manifest.js").read_text(encoding="utf-8")
+                  + wc.read_chunks("kmle", self.q) + wc.read_chunks("concepts", self.q)
                   + "console.log(JSON.stringify({q: window.KMLE_CONTENT_QUESTIONS, c: window.MEDKOS_CONCEPTS}));")
         r = subprocess.run([node, "-e", script], capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(r.returncode, 0, r.stderr)

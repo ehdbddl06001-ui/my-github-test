@@ -462,6 +462,8 @@ const LEARN = (() => {
   // over = 필기장(ink.js)이 넘기는 「내 필기본」의 고정 사본 — 원본이 고쳐진 뒤에도 내가 쓴 판을 그대로 그린다.
   // opts.form — 1 = 판형 12 전의 모양. 필기장(ink.js)이 그 모양일 때 써 둔 필기가 글자와 어긋나지 않게 고른다. 기본은 2(판형 12 · 2026-11-23).
   function renderConcept(box, cid, q, chosenIdx, over, opts) {
+    // 정리본 본문 조각이 아직 없으면(첫 화면은 머리만 싣는다 — bundles.js) 받는 동안 「불러오는 중」, 받으면 다시 그린다
+    if (!over && typeof MEDKOS_LAZY === "object" && !MEDKOS_LAZY.conceptReady(cid)) { MEDKOS_LAZY.waitConcept(box, cid, () => renderConcept(box, cid, q, chosenIdx, over, opts)); return; }
     const c = over || concept(cid);
     if (!c) { box.innerHTML = `<p class="muted">개념 정리본을 찾지 못했습니다(${escapeHtml(cid)}).</p>`; return; }
     add({ kind: "view", what: "note", objective: cid, qid: q ? q.id : null });
@@ -930,6 +932,9 @@ const LEARN = (() => {
     });
   }
   function renderVariant(body, c, v) {
+    // 변형의 줄기 · 보기는 정리본 몸 조각에 있다(bundles.js) — 없으면 받고 다시. 몸이 오면 변형 목록이 새 객체라 id 로 다시 찾는다.
+    if (typeof MEDKOS_LAZY === "object" && !MEDKOS_LAZY.conceptReady(c.id)) { MEDKOS_LAZY.waitConcept(body, c.id, () => renderVariant(body, concept(c.id) || c, v)); return; }
+    v = ((c.variants || []).find((x) => x && v && x.id === v.id)) || v;
     const phase = phaseFor(c.id);
     const clock = typeof ANSWER_CLOCK === "object" ? ANSWER_CLOCK : null;   // app.js 풀이 시계(없으면 시간 없이 기록)
     const t0 = clock ? clock.now() : null;
