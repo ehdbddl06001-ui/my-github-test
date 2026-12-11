@@ -23,9 +23,11 @@ except ImportError:  # pragma: no cover
 REQUIRED_COMMON = ["id", "type", "topic", "date", "confidence"]
 # 문제형(kmle/usmle) 문서에 추가로 필수인 필드
 REQUIRED_QUESTION = ["stem", "choices", "answer"]
-VALID_TYPES = {"kmle", "usmle", "basic", "paper", "disease", "drug", "ailab", "imaging", "concept", "genomics", "reasoning"}
+VALID_TYPES = {"kmle", "usmle", "basic", "paper", "disease", "drug", "ailab", "imaging", "concept", "genomics", "reasoning", "structbio"}
 # reasoning = 「3D 지식 성좌 · 추론 마인드맵」(content/reasoning/rs-YYYY-NNNN.md, kind: map).
 #   세부 계약은 pipelines/export_constellation_web.py 가 본다.
+# structbio = 「🧬 구조화학 · 분자 3D 랩」(content/structbio/) — 학습 모듈(kind: module) · 임상 케이스(kind: case) · 내 실행 로그(kind: run).
+#   세부 계약은 pipelines/export_structbio_web.py 가 본다(카드의 지표 ↔ 구조 캐시 대조 포함).
 # genomics = 「유전체학」 창(content/genomics/) — 교과서 장(kind: chapter)과 열린 문제 스레드(kind: problem).
 #   세부 계약은 pipelines/export_genomics_web.py 가 본다.
 # concept = 학습 목표 단위 개념 정리본(content/concepts/). 세부 계약은 pipelines/concepts.py 가 본다.

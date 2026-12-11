@@ -64,6 +64,9 @@ TOPICS: dict[str, str] = {
     # 외과
     "Surgery": '("surgical"[Title/Abstract] OR "postoperative"[Title/Abstract]) '
                'AND ("outcome"[Title/Abstract] OR "complication"[Title/Abstract])',
+    # 구조생물학(2026-12-11 — 「구조화학」 창의 학습 모듈 · 케이스가 기대는 분야)
+    "Structural Biology": '("AlphaFold"[Title/Abstract] OR "RoseTTAFold"[Title/Abstract] '
+                          'OR "protein structure prediction"[Title/Abstract] OR "de novo protein design"[Title/Abstract])',
 }
 
 UA = "MedKOS-paper-scraper/1.0 (https://github.com/ehdbddl06001-ui/my-github-test)"

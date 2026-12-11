@@ -1,0 +1,919 @@
+#!/usr/bin/env python3
+"""test_structbio.py — 「🧬 구조화학 · 분자 3D 랩」 회귀 시험.
+
+보는 것(고정 픽스처 — 실제 content/ · docs/assets/ 를 훑지 않는다):
+  1. 구조 파일 읽기: mmCIF · PDB 에서 Cα · 서열 · 리간드 · 2차 구조, PAE 32×32 줄이기, pLDDT 통계, 부위 번호 맞추기.
+  2. 받아 오기 안전장치: --fixture 로 오프라인 수집, **실패해도 기존 캐시를 덮지 않는다**, 전부 실패하면 exit 1.
+  3. 들이기 결정론: 같은 입력 → 같은 카드 · 캐시. RFdiffusion 엔 pLDDT 를 적지 않는다. 지표를 손으로 못 적게.
+  4. 계약: 카드의 지표 ↔ 캐시 대조 · 빠진 절 · confidence high · 없는 정리본 id · 등록부에 없는 PDB · 가짜 문헌 줄.
+  5. 화면 배선: theme.js → style.css 순서 · sw.js VERSION/SHELL/DATA_RE · 모든 화면의 탭 · 색 값 금지 · 필기 허용 목록 · publish/워크플로.
+  6. tracks-sync.js 의 structbio 영역 병합(교환 · 멱등 · 결합)과 3D 엔진의 순수 계산(node).
+node 가 없으면(PC) JS 실행 시험은 건너뛰고 Actions(tests.yml)에서 돈다.
+"""
+from __future__ import annotations
+
+import copy
+import json
+import re
+import shutil
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+DOCS = ROOT / "docs"
+sys.path.insert(0, str(HERE))
+
+import export_structbio_web as E  # noqa: E402
+import fetch_structbio as F  # noqa: E402
+import ingest_structbio_run as I  # noqa: E402
+
+COLOR = re.compile(r"#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(")
+UI_FILES = ("structbio.css", "structbio-3d.js", "structbio-app.js", "structbio-ink.js")
+NAV_PAGES = ("index.html", "papers.html", "search.html", "whatsnew.html", "ailab.html", "research.html",
+             "ailab-basics.html", "atlas3d.html", "genomics.html", "constellation.html", "structbio.html")
+
+# ───────── 고정 픽스처 ─────────
+# 세 잔기짜리 장난감 PDB. 좌표는 손으로 고른 값이다(실제 단백질이 아니다 — 읽기 규칙만 본다).
+PDB_TEXT = """\
+HEADER    TEST
+ATOM      1  N   GLY A   1       0.000   0.000   0.000  1.00 90.00           N
+ATOM      2  CA  GLY A   1       1.000   0.000   0.000  1.00 90.00           C
+ATOM      3  C   GLY A   1       2.000   0.000   0.000  1.00 90.00           C
+ATOM      4  CA  ALA A   2       4.800   0.600   0.000  1.00 70.00           C
+ATOM      5  CA  THR A   3       8.600   1.200   0.000  1.00 40.00           C
+ATOM      6  CA  GLY B   1      30.000   0.000   0.000  1.00 20.00           C
+HETATM    7  C1  STI A 401       5.000   3.000   0.000  1.00 30.00           C
+HETATM    8  O   HOH A 501      99.000  99.000  99.000  1.00 10.00           O
+END
+"""
+
+CIF_TEXT = """\
+data_TEST
+loop_
+_struct_conf.conf_type_id
+_struct_conf.beg_auth_asym_id
+_struct_conf.beg_auth_seq_id
+_struct_conf.end_auth_asym_id
+_struct_conf.end_auth_seq_id
+HELX_RH_AL_P A 1 A 2
+STRN A 3 A 3
+loop_
+_atom_site.group_PDB
+_atom_site.label_atom_id
+_atom_site.label_comp_id
+_atom_site.label_asym_id
+_atom_site.auth_asym_id
+_atom_site.auth_seq_id
+_atom_site.type_symbol
+_atom_site.B_iso_or_equiv
+_atom_site.Cartn_x
+_atom_site.Cartn_y
+_atom_site.Cartn_z
+ATOM CA GLY A A 1 C 92.00 0.000 0.000 0.000
+ATOM CA ALA A A 2 C 71.00 3.800 0.000 0.000
+ATOM CA THR A A 3 C 40.00 7.600 0.000 0.000
+HETATM C1 STI A A 401 C 30.00 4.000 2.000 0.000
+"""
+
+
+def cache(key: str, **kw):
+    """캐시 한 벌 — load_assets 가 보는 칸만 채운다."""
+    n = kw.pop("n", 3)
+    b = {"key": key, "source": "afdb", "name": "장난감 단백질", "n": n, "seq": "GAT"[:n] or "G" * n,
+         "ca": [[float(i) * 3.8, 0.0, 0.0] for i in range(n)], "ss": "HHC"[:n] or "C" * n,
+         "plddt": [92.0, 71.0, 40.0][:n], "meanPlddt": round(sum([92.0, 71.0, 40.0][:n]) / n, 2),
+         "res": list(range(1, n + 1)), "sites": [], "ligands": [], "structures": [], "pdb": [], "diffs": [],
+         "fetchedAt": "2026-12-11"}
+    b.update(kw)
+    return b
+
+
+def write_assets(folder: Path, *bundles):
+    folder.mkdir(parents=True, exist_ok=True)
+    for b in bundles:
+        (folder / f"{b['key']}.json").write_text(json.dumps(b, ensure_ascii=False), encoding="utf-8")
+    return E.load_assets(folder)
+
+
+TARGET = {"key": "toy", "name": "장난감", "gene": "TOY", "uniprot": "P00001", "pdb_ids": ["1ABC", "2ABC"],
+          "structures": [], "ligand_names": {}, "sites": [], "concepts": []}
+
+MOD_BODY = """
+## 한눈에
+
+장난감 모듈이다. 구조를 하나 띄워 본다.
+
+::view toy
+
+## 수학·기하 직관
+
+두 잔기 사이 거리는 늘 3.8 Å 쯤이다.
+
+::lab rama
+
+## 아키텍처·원리
+
+되풀이해 고친다.
+
+## 판독·검증 체크
+
+pLDDT 가 70 아래면 모양으로 읽지 않는다.
+
+## 의학·약리학 연결
+
+약이 붙는 자리를 본다.
+
+## 스스로 묻기
+
+### 질문 1
+
+pLDDT 가 높은데 PAE 가 큰 경우는 무엇인가.
+
+**답**: 조각마다는 확실하고 조각끼리의 배치는 모른다는 뜻이다.
+
+### 질문 2
+
+MSA 가 얕으면 무엇이 흔들리는가.
+
+**답**: 공진화 신호가 얇아 접촉 예측의 바탕이 약해진다.
+
+### 질문 3
+
+예측 구조로 말할 수 없는 것은.
+
+**답**: 리간드 · 이온이 붙은 상태, 그리고 변이의 임상 영향.
+
+## 문헌
+
+1. Jumper J, et al. Highly accurate protein structure prediction with AlphaFold. Nature 2021. PMID 34265844.
+2. Kyte J, Doolittle RF. A simple method for displaying the hydropathic character of a protein. J Mol Biol 1982. PMID 7108955.
+"""
+
+CASE_BODY = """
+## 임상·약리 맥락
+
+장난감 케이스다.
+
+## 구조적 기전
+
+| 구조 | 잔기 | 거리 |
+|---|---|---|
+| 1ABC | T3 | 4.0 Å |
+
+## 변이·결합 포켓 해석
+
+주머니가 좁아진다.
+
+## AlphaFold·실험 구조 한계
+
+예측엔 리간드가 없다.
+
+## 문헌
+
+1. Jumper J, et al. Nature 2021. PMID 34265844.
+2. Kyte J, Doolittle RF. J Mol Biol 1982. PMID 7108955.
+"""
+
+RUN_BODY = """
+## 실행 설정
+
+ColabFold 로 돌렸다.
+
+## 실측 지표
+
+평균 pLDDT 67.67.
+
+## 구조 관찰
+
+앞쪽이 확실하고 뒤쪽이 흐리다.
+
+## 스레드
+
+### Claude · 2026-12-11
+
+낮은 구간이 꼬리에 몰려 있다.
+"""
+
+
+def mod_meta(**kw):
+    m = {"id": "sb-mod-01", "type": "structbio", "kind": "module", "stage": 1, "stage_name": "기하",
+         "topic": "Structural Biology", "subtopic": "장난감 모듈", "status": "full",
+         "math_lenses": ["geometry"], "labs": ["rama"], "minutes": 20, "date": "2026-12-11",
+         "updated": "2026-12-11", "confidence": "medium", "source": "장난감", "tags": ["structbio"]}
+    m.update(kw)
+    return m
+
+
+def case_meta(**kw):
+    m = {"id": "sb-case-01", "type": "structbio", "kind": "case", "topic": "Structural Biology",
+         "subtopic": "장난감 케이스", "target_key": "toy", "gene": "TOY", "uniprot": "P00001",
+         "mutations": ["T3I"], "drugs": ["imatinib"], "pdb_ids": ["1ABC"], "concepts": [],
+         "date": "2026-12-11", "updated": "2026-12-11", "confidence": "medium", "source": "장난감", "tags": ["structbio"]}
+    m.update(kw)
+    return m
+
+
+def run_meta(**kw):
+    m = {"id": "sb-run-2026-0001", "type": "structbio", "kind": "run", "topic": "Structural Biology",
+         "subtopic": "장난감 실행", "tool": "colabfold", "target": "장난감", "seq_len": 3,
+         "mean_plddt": 67.67, "ptm": None, "iptm": None, "date": "2026-12-11", "updated": "2026-12-11",
+         "confidence": "low", "source": "내 실행", "tags": ["structbio"]}
+    m.update(kw)
+    return m
+
+
+def full_docs():
+    """6단계를 다 채운 모듈 묶음 + 케이스 + 실행 로그."""
+    docs = []
+    for s in range(1, 7):
+        docs.append((mod_meta(id=f"sb-mod-0{s}", stage=s, stage_name=E.STAGE_NAME[s],
+                              status="full" if s == 1 else "outline",
+                              labs=["rama"] if s == 1 else []), MOD_BODY, f"sb-mod-0{s}.md"))
+    docs.append((case_meta(), CASE_BODY, "sb-case-01.md"))
+    return docs
+
+
+def build(docs, assets=None, targets=None, concepts=None, known=None):
+    return E.build(assets=assets if assets is not None else {"toy": None}, targets=targets or [TARGET],
+                   docs=docs, concepts=concepts if concepts is not None else set(),
+                   known=known if known is not None else set(), today="2026-12-11")
+
+
+class Parsing(unittest.TestCase):
+    def test_pdb_reading(self):
+        tr = F.parse_pdb(PDB_TEXT, "A", ("STI",))
+        self.assertEqual(tr["seq"], "GAT")
+        self.assertEqual(tr["nums"], [1, 2, 3], "사슬 A 만 · Cα 만 · 번호 순")
+        self.assertEqual(len(tr["ca"]), 3)
+        self.assertAlmostEqual(tr["ca"][1][0], 4.8, places=3)
+        self.assertEqual(sorted(tr["ligands"]), ["STI"], "물(HOH)은 리간드가 아니다")
+        self.assertEqual(len(tr["ligands"]["STI"]), 1)
+        self.assertEqual(tr["b"], [90.0, 70.0, 40.0], "B 칸을 그대로 읽는다(pLDDT 로 쓰일 값)")
+        self.assertEqual(tr["ssSource"], "ca-geometry", "PDB 에 HELIX · SHEET 기록이 없으면 기하로 어림한다")
+
+    def test_cif_reading_and_secondary_structure(self):
+        tr = F.parse_cif(CIF_TEXT, "A", ("STI",))
+        self.assertEqual(tr["seq"], "GAT")
+        self.assertEqual(tr["ss"], "HHE", "_struct_conf 의 나선 · 가닥을 쓴다")
+        self.assertEqual(tr["ssSource"], "file")
+        self.assertEqual(sorted(tr["ligands"]), ["STI"])
+        self.assertEqual(tr["b"], [92.0, 71.0, 40.0])
+        same = F.parse_structure(CIF_TEXT, "x.cif", "A", ("STI",))
+        self.assertEqual(same["seq"], tr["seq"])
+        self.assertEqual(F.parse_structure(PDB_TEXT, "x.pdb", "A")["seq"], "GAT", "확장자로 형식을 가린다")
+
+    def test_ss_from_ca_is_same_length_and_only_known_letters(self):
+        ca = [[i * 3.8, 0.0, 0.0] for i in range(12)]
+        ss = F.ss_from_ca(ca)
+        self.assertEqual(len(ss), 12)
+        self.assertEqual(set(ss) - set("HEC"), set())
+
+    def test_pae_downsample_keeps_size_squared_and_range(self):
+        mat = [[abs(i - j) * 0.5 for j in range(64)] for i in range(64)]
+        g = F.downsample_pae(mat, 32)
+        self.assertEqual(g["size"], 32)
+        self.assertEqual(g["n"], 64)
+        self.assertEqual(len(g["values"]), 32 * 32)
+        self.assertLess(g["values"][0], g["values"][31], "대각선에서 멀어지면 커진다")
+        self.assertGreaterEqual(g["max"], max(g["values"]))
+        self.assertLess(g["mean"], g["max"])
+        small = F.downsample_pae([[1.0, 2.0], [2.0, 1.0]], 32)
+        self.assertEqual(small["size"], 2, "잔기보다 잘게 쪼개지 않는다")
+        self.assertEqual(len(small["values"]), 4)
+
+    def test_pae_reader_accepts_both_shapes(self):
+        flat, mx = F.parse_pae([{"predicted_aligned_error": [[0.0, 1.0], [1.0, 0.0]], "max_predicted_aligned_error": 31.75}])
+        self.assertEqual(flat, [[0.0, 1.0], [1.0, 0.0]])
+        self.assertEqual(mx, 31.75)
+        direct, _ = F.parse_pae({"pae": [[0.0, 2.0], [2.0, 0.0]]})
+        self.assertEqual(direct[0][1], 2.0)
+        with self.assertRaises(F.FetchError):
+            F.parse_pae({"nothing": 1})      # 없으면 빈 값으로 넘기지 않고 멈춘다
+
+    def test_plddt_stats_bands(self):
+        st = F.plddt_stats([95.0, 80.0, 60.0, 10.0])
+        self.assertAlmostEqual(st["meanPlddt"], 61.25, places=2)
+        self.assertEqual(st["plddtFrac"], {"vh": 0.25, "h": 0.25, "l": 0.25, "vl": 0.25})
+
+    def test_site_letters_are_checked_against_the_sequence(self):
+        seq = "MGATTGA"
+        ok = F.check_sites([{"res": 3, "aa": "A", "kind": "active", "label": "장난감 부위"}], seq, "toy")
+        self.assertEqual(ok[0]["res"], 3)
+        with self.assertRaises(F.FetchError):
+            F.check_sites([{"res": 3, "aa": "W", "kind": "active", "label": "틀린 글자"}], seq, "toy")
+        with self.assertRaises(F.FetchError):
+            F.check_sites([{"res": 99, "aa": "A", "kind": "active", "label": "밖"}], seq, "toy")
+        with self.assertRaises(F.FetchError):
+            F.check_sites([{"res": 3, "aa": "A", "kind": "장난", "label": "모르는 종류"}], seq, "toy")
+
+    def test_offset_moves_experimental_numbers_onto_uniprot(self):
+        ref = "MGATTGAKLV"
+        off, ident = F.infer_offset([41, 42, 43], "ATT", ref)
+        self.assertEqual(off, -38, "41번이 UniProt 3번이면 덧셈값은 −38")
+        self.assertEqual(ident, 1.0)
+        self.assertLess(F.infer_offset([1, 2, 3], "WWW", ref)[1], 0.5, "안 겹치면 낮은 일치율로 알린다")
+
+    def test_bundle_has_no_runaway_size(self):
+        tr = F.parse_pdb(PDB_TEXT, "A", ("STI",))
+        b = F.make_bundle("toy", tr, plddt=[90.0, 70.0, 40.0],
+                          pae=[[0.0, 1.0, 2.0], [1.0, 0.0, 1.0], [2.0, 1.0, 0.0]],
+                          extra={"source": "afdb", "fetchedAt": "2026-12-11"})
+        self.assertEqual(b["key"], "toy")
+        self.assertEqual(b["n"], 3)
+        self.assertEqual(b["meanPlddt"], 66.67)
+        self.assertEqual(b["plddt"], [90, 70, 40])
+        self.assertEqual(b["paeGrid"]["size"], 3)
+        self.assertLess(len(json.dumps(b, ensure_ascii=False).encode()), F.MAX_BYTES,
+                        "한 캐시 파일은 40 KB 미만이어야 한다(화면이 그때그때 받는다)")
+        self.assertTrue(all(len(q) == 3 for q in b["ca"]))
+        self.assertAlmostEqual(sum(p[0] for p in b["ca"]), 0.0, places=1, msg="무게중심이 원점")
+        no = F.make_bundle("toy", tr, plddt=None, pae=None, extra={})
+        self.assertIsNone(no["meanPlddt"])
+        self.assertIsNone(no["plddt"])
+        self.assertIsNone(no["paeGrid"], "없는 지표는 null — 지어내지 않는다")
+
+
+class Fetching(unittest.TestCase):
+    """오프라인 픽스처(--fixture)로 수집 길을 그대로 지난다. 네트워크를 쓰지 않는다."""
+
+    SEQ = "GAT"
+
+    def _fixture(self, tmp: Path, *, uniprot="P00001", pdb="1ABC", broken=False):
+        (tmp / "afdb").mkdir(parents=True, exist_ok=True)
+        (tmp / "rcsb").mkdir(parents=True, exist_ok=True)
+        if broken:
+            return
+        (tmp / "afdb" / f"{uniprot}.json").write_text(json.dumps([{
+            "entryId": f"AF-{uniprot}-F1", "uniprotAccession": uniprot, "uniprotDescription": "장난감 단백질",
+            "organismScientificName": "Homo sapiens", "latestVersion": 6, "modelCreatedDate": "2024-06-01",
+            "globalMetricValue": 67.67, "sequence": self.SEQ, "gene": "TOY",
+            "cifUrl": "https://alphafold.ebi.ac.uk/files/model.cif",
+            "paeDocUrl": "https://alphafold.ebi.ac.uk/files/pae.json",
+        }]), encoding="utf-8")
+        (tmp / "afdb" / "model.cif").write_text(CIF_TEXT, encoding="utf-8")
+        (tmp / "afdb" / "pae.json").write_text(json.dumps(
+            [{"predicted_aligned_error": [[0.0, 1.0, 2.0], [1.0, 0.0, 1.0], [2.0, 1.0, 0.0]],
+              "max_predicted_aligned_error": 31.75}]), encoding="utf-8")
+        (tmp / "rcsb" / f"{pdb}.json").write_text(json.dumps(
+            {"rcsb_id": pdb, "struct": {"title": "장난감 실험 구조"},
+             "exptl": [{"method": "X-RAY DIFFRACTION"}],
+             "rcsb_entry_info": {"resolution_combined": [2.1]},
+             "rcsb_accession_info": {"initial_release_date": "2005-01-01T00:00:00Z"}}), encoding="utf-8")
+        (tmp / "rcsb" / f"{pdb}.cif").write_text(CIF_TEXT, encoding="utf-8")
+
+    def _targets(self, tmp: Path, pdb="1ABC"):
+        y = tmp / "targets.yaml"
+        y.write_text(
+            "targets:\n"
+            "  toy:\n"
+            "    name: 장난감\n"
+            "    gene: TOY\n"
+            "    uniprot: P00001\n"
+            f"    pdb_ids: [{pdb}]\n"
+            "    ligand_names:\n"
+            "      STI: imatinib(이매티닙)\n"
+            "    structures:\n"
+            f"      - pdb: {pdb}\n"
+            "        chain: A\n"
+            "        ligands: [STI]\n"
+            "        label: 장난감 실험 구조\n"
+            "    sites:\n"
+            "      - res: 3\n"
+            "        aa: T\n"
+            "        kind: active\n"
+            "        label: 장난감 활성 부위\n", encoding="utf-8")
+        return y
+
+    def _cli(self, tmp: Path, out: Path, *extra):
+        cmd = [sys.executable, str(HERE / "fetch_structbio.py"), "--fixture", str(tmp),
+               "--targets", str(self._targets(tmp)), "--out", str(out), "--date", "2026-12-11", *extra]
+        env = {"PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
+        import os
+        e = dict(os.environ)
+        e.update(env)
+        return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", env=e)
+
+    def test_offline_fixture_writes_cache(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            tmp = Path(d)
+            self._fixture(tmp)
+            out = tmp / "out"
+            r = self._cli(tmp, out)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertEqual({p.stem for p in out.glob("*.json")}, {"toy", "toy-1abc"})
+            b = json.loads((out / "toy.json").read_text(encoding="utf-8"))
+            self.assertEqual(b["n"], 3)
+            self.assertEqual(b["meanPlddt"], 67.67)
+            self.assertEqual(b["source"], "afdb")
+            self.assertEqual(b["version"], 6)
+            self.assertEqual([s["pdb"] for s in b["structures"]], ["1ABC"])
+            self.assertEqual(b["sites"][0]["res"], 3)
+            self.assertEqual(b["paeGrid"]["size"], 3)
+            exp = json.loads((out / "toy-1abc.json").read_text(encoding="utf-8"))
+            self.assertEqual(exp["source"], "rcsb")
+            self.assertEqual(exp["resolution"], 2.1)
+            self.assertEqual(exp["method"], "X-RAY DIFFRACTION")
+            self.assertIsNone(exp["plddt"], "실험 구조엔 pLDDT 가 없다")
+            self.assertEqual(exp["ligands"][0]["name"], "imatinib(이매티닙)")
+            got, errs = E.load_assets(out)
+            self.assertEqual(errs, [], f"받아 온 캐시가 제 계약을 깬다: {errs}")
+            self.assertEqual(set(got), {"toy", "toy-1abc"})
+
+    def test_failure_keeps_the_old_cache(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            tmp = Path(d)
+            out = tmp / "out"
+            out.mkdir()
+            old = cache("toy", label="지난주에 받은 것")
+            (out / "toy.json").write_text(json.dumps(old, ensure_ascii=False), encoding="utf-8")
+            self._fixture(tmp, broken=True)        # 받을 수 없는 상태
+            r = self._cli(tmp, out)
+            self.assertEqual(r.returncode, 1, "전부 실패하면 exit 1 — 「바뀐 것 없음」으로 위장하지 않는다")
+            self.assertIn("::warning::", r.stdout)
+            kept = json.loads((out / "toy.json").read_text(encoding="utf-8"))
+            self.assertEqual(kept["label"], "지난주에 받은 것", "실패했는데 기존 캐시를 덮었다")
+
+    def test_dry_run_writes_nothing(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            tmp = Path(d)
+            self._fixture(tmp)
+            out = tmp / "out"
+            r = self._cli(tmp, out, "--dry-run")
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertFalse(list(out.glob("*.json")) if out.exists() else [], "--dry-run 은 파일을 쓰지 않는다")
+
+    def test_registry_mistakes_fail_the_target_not_the_file(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            tmp = Path(d)
+            self._fixture(tmp)
+            y = self._targets(tmp)
+            y.write_text(y.read_text(encoding="utf-8").replace("aa: T", "aa: W"), encoding="utf-8")   # 틀린 잔기 글자
+            out = tmp / "out"
+            cmd = [sys.executable, str(HERE / "fetch_structbio.py"), "--fixture", str(tmp), "--targets", str(y),
+                   "--out", str(out), "--date", "2026-12-11"]
+            import os
+            e = dict(os.environ)
+            e.update({"PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"})
+            r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", env=e)
+            self.assertEqual(r.returncode, 1)
+            self.assertFalse(list(out.glob("*.json")) if out.exists() else [], "틀린 등록부로 캐시를 쓰지 않는다")
+
+    def test_unchanged_structure_is_not_rewritten(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "toy.json"
+            p.write_text(json.dumps(cache("toy", fetchedAt="2026-12-04"), ensure_ascii=False), encoding="utf-8")
+            self.assertTrue(F.same_but_date(p, cache("toy", fetchedAt="2026-12-11")),
+                            "날짜만 다르면 같은 것으로 본다(빈 커밋 방지)")
+            self.assertFalse(F.same_but_date(p, cache("toy", fetchedAt="2026-12-11", meanPlddt=80.0)))
+
+
+class Ingesting(unittest.TestCase):
+    SCORES = {"plddt": [92.0, 71.0, 40.0], "ptm": 0.81,
+              "pae": [[0.0, 1.0, 2.0], [1.0, 0.0, 1.0], [2.0, 1.0, 0.0]]}
+
+    def _build(self, **kw):
+        args = dict(run_id="sb-run-2026-0001", tool="colabfold", target="장난감 단백질",
+                    structure_name="toy.pdb", structure_text=PDB_TEXT, scores=self.SCORES,
+                    scores_name="toy_scores.json", date="2026-12-11", chain="A")
+        args.update(kw)
+        return I.build(**args)
+
+    def test_card_and_cache_are_deterministic(self):
+        b1, c1 = self._build()
+        b2, c2 = self._build()
+        self.assertEqual(json.dumps(b1, ensure_ascii=False, sort_keys=True),
+                         json.dumps(b2, ensure_ascii=False, sort_keys=True))
+        self.assertEqual(c1, c2, "같은 입력이면 카드도 글자까지 같아야 한다")
+
+    def test_metrics_come_from_the_file(self):
+        b, card = self._build()
+        self.assertEqual(b["key"], "run-sb-run-2026-0001")
+        self.assertEqual(b["n"], 3)
+        self.assertEqual(b["meanPlddt"], 67.67)
+        self.assertEqual(b["ptm"], 0.81)
+        self.assertEqual(b["source"], "run")
+        self.assertIn("mean_plddt: 67.67", card)
+        self.assertIn("seq_len: 3", card)
+        self.assertIn("ptm: 0.81", card)
+        self.assertNotIn("confidence: high", card)
+        self.assertNotIn("review_status: reviewed", card)
+        for sec in E.RUN_SECTIONS:
+            self.assertIn(f"## {sec}", card)
+
+    def test_card_passes_the_contract_with_its_own_cache(self):
+        import tempfile
+        b, card = self._build()
+        meta, body = E.parse_front(card, "sb-run-2026-0001.md", [])
+        self.assertTrue(meta, "스크립트가 쓴 카드의 frontmatter 를 읽지 못한다")
+        with tempfile.TemporaryDirectory() as d:
+            assets, errs = write_assets(Path(d), cache("toy"), b)
+            self.assertEqual(errs, [], errs)
+            _, errs = E.build(docs=full_docs() + [(meta, body, "sb-run-2026-0001.md")], targets=[TARGET],
+                              assets=assets, concepts=set(), known=set(), today="2026-12-11")
+            self.assertEqual(errs, [], f"스크립트가 쓴 카드가 제 검사를 통과하지 못한다: {errs}")
+
+    def test_rfdiffusion_gets_no_plddt(self):
+        b, card = self._build(tool="rfdiffusion", scores=None, scores_name="")
+        self.assertIsNone(b.get("plddt"), "설계 뼈대의 B-factor 칸은 pLDDT 가 아니다")
+        self.assertIsNone(b.get("meanPlddt"))
+        self.assertIn("mean_plddt: null", card)
+        self.assertIn("rfdiffusion", card)
+
+    def test_pae_of_wrong_size_is_dropped_not_guessed(self):
+        b, card = self._build(scores={"plddt": [92.0, 71.0, 40.0], "ptm": 0.81},
+                              pae_obj={"pae": [[0.0, 1.0], [1.0, 0.0]]}, pae_name="pae.json")
+        self.assertIsNone(b.get("paeGrid"), "사슬 길이와 다른 PAE 는 버린다")
+
+    def test_low_segments_are_read_from_values(self):
+        segs = I.low_segments([95.0, 94.0, 40.0, 38.0, 39.0, 41.0, 39.0, 93.0], cut=50.0, min_len=5)
+        self.assertEqual(segs, [(3, 7)], "50 이하가 다섯 잔기 넘게 이어지는 구간만")
+        self.assertEqual(I.low_segments([95.0, 94.0, 10.0, 10.0], cut=50.0, min_len=5), [], "짧은 토막은 세지 않는다")
+
+    def test_next_run_id_counts_the_folder(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            runs = Path(d)
+            self.assertEqual(I.next_run_id(2026, runs), "sb-run-2026-0001")
+            (runs / "sb-run-2026-0001.md").write_text("id: sb-run-2026-0001\n", encoding="utf-8")
+            (runs / "sb-run-2026-0007.md").write_text("id: sb-run-2026-0007\n", encoding="utf-8")
+            self.assertEqual(I.next_run_id(2026, runs), "sb-run-2026-0008")
+            self.assertEqual(I.next_run_id(2027, runs), "sb-run-2027-0001")
+
+
+class Contract(unittest.TestCase):
+    """카드 ↔ 캐시 계약. 넘긴 픽스처만 본다(실제 content/ 를 읽지 않는다)."""
+
+    def setUp(self):
+        import tempfile
+        self._tmp = tempfile.TemporaryDirectory()
+        self.folder = Path(self._tmp.name)
+        self.assets, errs = write_assets(self.folder, cache("toy"))
+        self.assertEqual(errs, [], errs)
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def _errs(self, docs=None, **kw):
+        kw.setdefault("assets", self.assets)
+        _, errs = E.build(docs=docs if docs is not None else full_docs(), targets=kw.pop("targets", [TARGET]),
+                          assets=kw.pop("assets"), concepts=kw.pop("concepts", set()),
+                          known=kw.pop("known", set()), today="2026-12-11")
+        return errs
+
+    def test_good_fixture_passes(self):
+        data, errs = E.build(docs=full_docs(), targets=[TARGET], assets=self.assets, concepts=set(), known=set(), today="2026-12-11")
+        self.assertEqual(errs, [], errs)
+        self.assertEqual(data["stats"]["modules"], 6)
+        self.assertEqual(data["stats"]["full"], 1)
+        self.assertEqual(data["stats"]["cases"], 1)
+        self.assertEqual([m["stage"] for m in data["modules"]], [1, 2, 3, 4, 5, 6])
+        self.assertEqual(data["modules"][0]["views"], ["toy"])
+        self.assertEqual(data["modules"][0]["asks"], 3)
+        self.assertEqual(data["generated"], "2026-12-11")
+        self.assertEqual(data["lenses"], list(E.LENSES))
+
+    def test_missing_stage_is_an_error(self):
+        docs = [d for d in full_docs() if d[0].get("stage") != 4]
+        errs = self._errs(docs)
+        self.assertTrue(any("4단계" in e for e in errs), errs)
+
+    def test_missing_section_is_an_error(self):
+        body = MOD_BODY.replace("## 판독·검증 체크", "## 판독 체크")
+        docs = full_docs()
+        docs[0] = (mod_meta(), body, "sb-mod-01.md")
+        self.assertTrue(any("본문 절 누락" in e for e in self._errs(docs)))
+
+    def test_model_may_not_claim_high_confidence(self):
+        docs = full_docs()
+        docs[0] = (mod_meta(confidence="high"), MOD_BODY, "sb-mod-01.md")
+        self.assertTrue(any("confidence" in e for e in self._errs(docs)))
+        docs[0] = (mod_meta(review_status="reviewed"), MOD_BODY, "sb-mod-01.md")
+        self.assertTrue(any("review" in e.lower() for e in self._errs(docs)))
+
+    def test_full_needs_three_asks_and_two_refs(self):
+        thin = MOD_BODY.split("### 질문 2")[0] + "\n## 문헌\n\n1. Jumper J, et al. Nature 2021. PMID 34265844.\n"
+        docs = full_docs()
+        docs[0] = (mod_meta(), thin, "sb-mod-01.md")
+        errs = self._errs(docs)
+        self.assertTrue(any("스스로 묻기" in e for e in errs), errs)
+        self.assertTrue(any("문헌" in e for e in errs), errs)
+
+    def test_reference_line_needs_a_real_id(self):
+        body = MOD_BODY.replace("PMID 7108955.", "믿어 달라.")
+        docs = full_docs()
+        docs[0] = (mod_meta(), body, "sb-mod-01.md")
+        self.assertTrue(any("PMID" in e for e in self._errs(docs)))
+
+    def test_stage_and_lens_names_are_fixed(self):
+        docs = full_docs()
+        docs[0] = (mod_meta(stage=2), MOD_BODY, "sb-mod-01.md")
+        self.assertTrue(any("stage" in e for e in self._errs(docs)))
+        docs[0] = (mod_meta(math_lenses=["beauty"]), MOD_BODY, "sb-mod-01.md")
+        self.assertTrue(any("math_lenses" in e for e in self._errs(docs)))
+        docs[0] = (mod_meta(labs=["wobble"]), MOD_BODY, "sb-mod-01.md")
+        self.assertTrue(any("labs" in e for e in self._errs(docs)))
+
+    def test_view_and_lab_must_exist(self):
+        docs = full_docs()
+        docs[0] = (mod_meta(), MOD_BODY.replace("::view toy", "::view nosuch"), "sb-mod-01.md")
+        self.assertTrue(any("nosuch" in e for e in self._errs(docs)))
+        docs[0] = (mod_meta(), MOD_BODY.replace("::lab rama", "::lab magic"), "sb-mod-01.md")
+        self.assertTrue(any("magic" in e for e in self._errs(docs)))
+
+    def test_case_pdb_must_be_in_the_registry(self):
+        docs = full_docs()
+        docs[-1] = (case_meta(pdb_ids=["9ZZZ"]), CASE_BODY, "sb-case-01.md")
+        self.assertTrue(any("9ZZZ" in e for e in self._errs(docs)))
+        docs[-1] = (case_meta(target_key="ghost"), CASE_BODY, "sb-case-01.md")
+        self.assertTrue(any("ghost" in e for e in self._errs(docs)))
+
+    def test_concepts_must_exist_in_the_repo(self):
+        docs = full_docs()
+        docs[-1] = (case_meta(concepts=["cn.ghost.nothing.here"]), CASE_BODY, "sb-case-01.md")
+        self.assertTrue(any("cn.ghost" in e for e in self._errs(docs)))
+        ok = self._errs(docs, concepts={"cn.ghost.nothing.here"})
+        self.assertEqual(ok, [], ok)
+
+    def test_run_metrics_must_match_the_cache(self):
+        assets, _ = write_assets(self.folder, cache("toy"), cache("run-sb-run-2026-0001"))
+        docs = full_docs() + [(run_meta(), RUN_BODY, "sb-run-2026-0001.md")]
+        errs = self._errs(docs, assets=assets)
+        self.assertEqual(errs, [], errs)
+        bad = full_docs() + [(run_meta(mean_plddt=95.0), RUN_BODY, "sb-run-2026-0001.md")]
+        errs = self._errs(bad, assets=assets)
+        self.assertTrue(any("mean_plddt" in e and "캐시" in e for e in errs), errs)
+        missing = full_docs() + [(run_meta(), RUN_BODY, "sb-run-2026-0001.md")]
+        errs = self._errs(missing, assets=self.assets)
+        self.assertTrue(any("구조 캐시" in e for e in errs), errs)
+
+    def test_cache_self_consistency(self):
+        _, errs = write_assets(self.folder / "a", cache("toy", n=3, seq="GA"))
+        self.assertTrue(any("길이" in e for e in errs), errs)
+        _, errs = write_assets(self.folder / "b", cache("toy", plddt=[92.0, 71.0, 400.0]))
+        self.assertTrue(any("pLDDT" in e for e in errs), errs)
+        _, errs = write_assets(self.folder / "c", cache("toy", meanPlddt=10.0))
+        self.assertTrue(any("meanPlddt" in e for e in errs), errs)
+        _, errs = write_assets(self.folder / "d", cache("toy", ca=[[0, 0, 0], [1, 1, 1], [2, 2, "x"]]))
+        self.assertTrue(any("수가 아닌" in e for e in errs), errs)
+        _, errs = write_assets(self.folder / "e", cache("toy", paeGrid={"size": 3, "n": 3, "max": 31.75, "mean": 1.0, "values": [0, 1]}))
+        self.assertTrue(any("PAE" in e for e in errs), errs)
+
+    def test_mutation_site_letter_must_be_declared_in_diffs(self):
+        # 변이 구조는 그 자리의 글자가 등록부(UniProt)와 다르다 — diffs 에 적혀 있을 때만 정상이다.
+        site = [{"res": 3, "aa": "T", "kind": "mutation", "label": "T3I"}]
+        _, errs = write_assets(self.folder / "f", cache("toy", seq="GAI", sites=site))
+        self.assertTrue(any("T3" in e for e in errs), errs)
+        _, errs = write_assets(self.folder / "g", cache("toy", seq="GAI", sites=site, diffs=["T3I"]))
+        self.assertEqual(errs, [], errs)
+
+    def test_target_without_cache_is_reported(self):
+        errs = self._errs(assets={})
+        self.assertTrue(any("구조 캐시" in e and "toy" in e for e in errs), errs)
+
+    def test_bundle_carries_no_coordinates(self):
+        data, _ = E.build(docs=full_docs(), targets=[TARGET], assets=self.assets, concepts=set(), known=set(), today="2026-12-11")
+        s = json.dumps(data, ensure_ascii=False)
+        self.assertNotIn('"ca"', s, "좌표는 번들이 아니라 캐시에서 그때그때 받는다")
+        self.assertNotIn('"plddt"', s)
+        self.assertIn('"meanPlddt"', s)
+
+
+class Wiring(unittest.TestCase):
+    def test_page_loads_theme_before_style_and_versions_match(self):
+        html = (DOCS / "structbio.html").read_text(encoding="utf-8")
+        self.assertLess(html.index("theme.js"), html.index("style.css"), "theme.js 가 style.css 보다 앞이어야 한다(깜빡임)")
+        ver = re.search(r'const VERSION = "medkos-v(\d+)"', (DOCS / "sw.js").read_text(encoding="utf-8")).group(1)
+        found = set(re.findall(r"\?v=(\d+)", html))
+        self.assertEqual(found, {ver}, f"?v= 가 sw.js VERSION({ver})과 다르다: {sorted(found)}")
+        order = [html.index(x) for x in ("structbio.js", "synckey.js", "tracks-sync.js", "structbio-3d.js",
+                                         "structbio-app.js", 'ink.js?v=', "structbio-ink.js", "pwa.js")]
+        self.assertEqual(order, sorted(order), "읽는 순서가 어긋났다")
+        self.assertIn('data-ink-host="structbio"', html)
+        self.assertIn('id="sbRoot"', html)
+
+    def test_service_worker_lists_the_page_and_streams_the_bundle(self):
+        sw = (DOCS / "sw.js").read_text(encoding="utf-8")
+        for f in ("./structbio.html", "./structbio.css", "./structbio-3d.js", "./structbio-app.js", "./structbio-ink.js"):
+            self.assertIn(f, sw, f"sw.js SHELL 에 {f} 가 없다")
+        self.assertNotIn("./structbio.js", sw, "데이터 번들은 SHELL 이 아니라 DATA_RE(네트워크 먼저)로 다룬다")
+        m = re.search(r"const DATA_RE = /(.+?)/;", sw)
+        self.assertTrue(re.search(m.group(1), "/medkos/docs/structbio.js"), "DATA_RE 가 structbio.js 를 잡지 못한다")
+
+    def test_nav_tab_on_every_page_right_after_genomics(self):
+        for name in NAV_PAGES:
+            html = (DOCS / name).read_text(encoding="utf-8")
+            self.assertIn('href="structbio.html"', html, f"{name} 에 구조화학 탭이 없다")
+            tabs = re.findall(r'<a href="([^"]+)"[^>]*>', html[html.index("<nav"):html.index("</nav>")])
+            self.assertIn("structbio.html", tabs, name)
+            self.assertEqual(tabs[tabs.index("structbio.html") - 1], "genomics.html",
+                             f"{name}: 구조화학 탭은 유전체학 바로 뒤여야 한다")
+
+    def test_no_literal_colors_in_ui_files(self):
+        tokens = set(re.findall(r"--[a-z0-9-]+", (DOCS / "style.css").read_text(encoding="utf-8")))
+        for name in UI_FILES:
+            src = (DOCS / name).read_text(encoding="utf-8")
+            body = re.sub(r"/\*.*?\*/", "", src, flags=re.S)
+            body = "\n".join(l for l in body.splitlines() if not l.strip().startswith("//"))
+            hits = [h for h in COLOR.findall(body)]
+            self.assertEqual(hits, [], f"{name}: 색 값을 직접 적었다 — style.css 변수만 쓴다 ({hits[:4]})")
+            for v in set(re.findall(r"var\((--[a-z0-9-]+)", src)):
+                self.assertIn(v, tokens, f"{name}: style.css 에 없는 변수 {v}")
+
+    def test_new_color_tokens_live_only_in_the_token_blocks(self):
+        css = (DOCS / "style.css").read_text(encoding="utf-8")
+        for tok in ("--sb-pl-vh", "--sb-pl-h", "--sb-pl-l", "--sb-pl-vl", "--sb-ss-helix", "--sb-ss-sheet",
+                    "--sb-ss-loop", "--sb-hydro-lo", "--sb-hydro-hi", "--sb-site", "--sb-site-mut", "--sb-ligand", "--sb-mark"):
+            self.assertIn(tok + ":", css, f"style.css 에 {tok} 가 없다")
+            self.assertEqual(css.count(tok + ":"), 2, f"{tok} 는 밝은 · 어두운 두 블록에 하나씩이어야 한다")
+        light = css[css.index(":root, .ink-sheet{"):css.index('html[data-theme="dark"]{')]
+        dark = css[css.index('html[data-theme="dark"]{'):]
+        dark = dark[:dark.index("}")]
+        self.assertIn("--sb-pl-vh:", light)
+        self.assertIn("--sb-pl-vh:", dark)
+
+    def test_ink_allow_lists_are_in_step(self):
+        ink = (DOCS / "ink.js").read_text(encoding="utf-8")
+        self.assertIn("structbio:", ink)
+        self.assertIn('structbio.html?ink=1#', ink)
+        srv = (ROOT / "functions" / "api" / "ink.js").read_text(encoding="utf-8")
+        self.assertIn('"structbio"', srv, "서버의 EXAMS 에 structbio 가 없다")
+        self.assertIn("structbio: /^sb-(mod|case)-", srv, "서버의 DOC_ID_RE 에 id 꼴이 없다")
+        side = (DOCS / "structbio-ink.js").read_text(encoding="utf-8")
+        self.assertIn('EXAM = "structbio"', side)
+        self.assertIn("STRUCTBIO_APP", side)
+        app = (DOCS / "structbio-app.js").read_text(encoding="utf-8")
+        for fn in ("paper:", "title:", "has:", "ids:"):
+            self.assertIn(fn, app, f"structbio-app.js 가 필기 공급자에 {fn} 를 내주지 않는다")
+        self.assertIn('data-bk="', app, "필기 종이의 덩이 이름표(data-bk)가 없다")
+
+    def test_sync_domain_is_wired(self):
+        src = (DOCS / "tracks-sync.js").read_text(encoding="utf-8")
+        self.assertIn('structbio: "medkos_structbio"', src)
+        self.assertIn("structbio: { read: {}, marks: {}, notes: {}, notesT: {}", src)
+        self.assertIn("st.structbio.notes[k]", src)
+        app = (DOCS / "structbio-app.js").read_text(encoding="utf-8")
+        self.assertIn('SYNC.touch("structbio"', app)
+        self.assertIn("out.structbio.meta = mergeMeta(", src, "홈 화면이 읽는 요약도 기기 사이에서 합쳐야 한다")
+        self.assertIn("function syncMeta(p)", app)
+
+    def test_home_shortcut_reads_only_the_summary(self):
+        home = (DOCS / "app.js").read_text(encoding="utf-8")
+        self.assertIn('localStorage.getItem("medkos_structbio")', home, "홈 바로가기 칸이 없다")
+        self.assertIn("🧬 구조화학 랩", home)
+        self.assertIn("structbio.html#bench", home)
+        self.assertNotIn("structbio.js", home, "홈에서 90 KB 번들을 받으면 안 된다 — 요약만 읽는다")
+        self.assertNotIn('"./structbio.js"', (DOCS / "index.html").read_text(encoding="utf-8"))
+
+    def test_publish_and_workflows(self):
+        pub = (ROOT / "pipelines" / "publish.py").read_text(encoding="utf-8")
+        self.assertIn("export_structbio_web.py", pub)
+        self.assertLess(pub.index("export_structbio_web.py"), pub.index("export_constellation_web.py"),
+                        "성좌 번들보다 먼저 돌아야 한다(성좌가 구조 카드를 읽는다)")
+        tests = (ROOT / ".github" / "workflows" / "tests.yml").read_text(encoding="utf-8")
+        self.assertIn("test_structbio.py", tests)
+        wf = (ROOT / ".github" / "workflows" / "structbio-sync.yml").read_text(encoding="utf-8")
+        for need in ("cron:", "workflow_dispatch", "fetch_structbio.py", "export_structbio_web.py --check",
+                     "export_constellation_web.py", "indexer.py --check", "test_structbio.py",
+                     "docs/assets/structbio", "RCLONE_CONF_BASE64"):
+            self.assertIn(need, wf, f"structbio-sync.yml 에 {need} 가 없다")
+        self.assertIn("StructBio sync (weekly)", (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8"))
+        self.assertIn("name: StructBio sync (weekly)", wf)
+
+    def test_skill_rules_and_docs(self):
+        skill = (ROOT / ".claude" / "skills" / "structbio" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("name: structbio", skill)
+        for need in ("fetch_structbio.py", "ingest_structbio_run.py", "export_structbio_web.py --check",
+                     "targets.yaml", "confidence"):
+            self.assertIn(need, skill, f"SKILL.md 에 {need} 가 없다")
+        claude = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
+        self.assertIn("/structbio", claude)
+        self.assertIn("structbio-sync.yml", claude)
+        self.assertIn("content/structbio/", claude)
+        topics = (ROOT / "pipelines" / "scrape_papers.py").read_text(encoding="utf-8")
+        self.assertIn('"Structural Biology"', topics)
+        self.assertIn("AlphaFold", topics)
+
+    def test_notebooks_are_valid_and_listed(self):
+        for name in ("structbio_colabfold.ipynb", "structbio_rfdiffusion_intro.ipynb"):
+            p = ROOT / "notebooks" / name
+            nb = json.loads(p.read_text(encoding="utf-8"))
+            self.assertEqual(nb["nbformat"], 4, name)
+            self.assertIn("cells", nb)
+            self.assertTrue(nb["cells"], name)
+            self.assertIn(name, (ROOT / "notebooks" / "README.md").read_text(encoding="utf-8"))
+            text = json.dumps(nb, ensure_ascii=False)
+            self.assertIn("MyDrive/MedKOS/structbio", text, f"{name}: Drive 자리를 알려 주지 않는다")
+            self.assertIn("ingest_structbio_run.py", text, f"{name}: 들이는 명령이 없다")
+
+    def test_constellation_reads_structbio(self):
+        src = (ROOT / "pipelines" / "export_constellation_web.py").read_text(encoding="utf-8")
+        self.assertIn("structbio", src, "지식 성좌가 구조 카드를 읽지 않는다")
+        self.assertIn("sb-", src)
+
+
+class JsCores(unittest.TestCase):
+    def _node(self, script: str) -> dict:
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node 없음")
+        r = subprocess.run([node, "-e", script], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return json.loads(r.stdout)
+
+    def test_viewer_pure_math(self):
+        src = (DOCS / "structbio-3d.js").read_text(encoding="utf-8")
+        core = src[src.index("/* <sb3d-core>"):src.index("/* </sb3d-core> */")]
+        out = self._node(core + r"""
+const ca = [[0,0,0],[3.8,0,0],[7.6,0,0],[11.4,0,0],[40,0,0]];
+const cam = { q: qNorm([0,0,0,1]), c: [0,0,0], dist: 300, f: 520, zoom: 1, pan: [0,0] };
+const p = project([0,0,0], cam, 800, 600);
+const behind = project([0,0,-600], cam, 800, 600);   // 카메라는 −z 쪽에 있다
+const q = qNorm(qMul(qAxis([0,1,0], Math.PI/2), [0,0,0,1]));
+const path = smoothPath(ca, 4);
+const picks = [{x:10,y:10,d:300,r:4},{x:50,y:50,d:200,r:4}];
+console.log(JSON.stringify({
+  center: { x: p.x, y: p.y },
+  behind: behind,
+  spun: qRot(q, [0,0,1]).map(v => Math.round(v*1000)/1000),
+  d01: Math.round(dist(ca[0], ca[1])*100)/100,
+  bbox: bbox(ca).r,
+  splineMid: spline(ca[0], ca[1], ca[2], ca[3], 0.5).map(v => Math.round(v*100)/100),
+  pathLen: path.length,
+  pathBreak: path.filter(s => s.i === 3).length,
+  bands: [95,80,60,10,null].map(plddtBand),
+  kd: [hydro("I"), hydro("R"), hydro("X")],
+  kdWin: hydroWindow("IIIIRRRR", 3).map(v => Math.round(v*100)/100),
+  hit: nearest(picks, 49, 51, 2),
+  miss: nearest(picks, 400, 400, 2),
+  idx: idxOfRes([10,11,12], 11),
+  near: minDistTo(ca, 1, [[3.8, 2.0, 0.0]])
+}));
+""")
+        self.assertEqual(out["center"], {"x": 400, "y": 300}, "회전 없는 카메라에서 원점은 화면 가운데")
+        self.assertIsNone(out["behind"], "카메라 뒤의 점은 그리지 않는다")
+        self.assertEqual(out["spun"], [1, 0, 0], "y 축 90° 회전으로 z → x")
+        self.assertEqual(out["d01"], 3.8)
+        self.assertEqual(out["bands"], [0, 1, 2, 3, -1])
+        self.assertEqual(out["kd"][:2], [4.5, -4.5])
+        self.assertIsNone(out["kd"][2], "아미노산이 아닌 글자엔 값을 주지 않는다")
+        self.assertEqual(out["splineMid"], [5.7, 0, 0], "곧은 사슬이면 스플라인도 곧다")
+        self.assertEqual(out["pathBreak"], 1, "사슬이 끊긴 자리(40 Å)는 꿰지 않는다")
+        self.assertEqual(out["hit"], 1)
+        self.assertEqual(out["miss"], -1)
+        self.assertEqual(out["idx"], 1)
+        self.assertEqual(out["near"], 2.0)
+        self.assertGreater(out["kdWin"][0], out["kdWin"][-1], "소수성 구간이 친수성 구간보다 높다")
+
+    def test_tracks_sync_structbio_domain(self):
+        src = (DOCS / "tracks-sync.js").read_text(encoding="utf-8")
+        core = src[src.index("/* <tracks-sync-core>"):src.index("/* </tracks-sync-core> */")]
+        out = self._node(
+            "if (typeof globalThis.crypto === 'undefined') { globalThis.crypto = require('crypto').webcrypto; }\n" + core + r"""
+(async () => {
+  const A = { v: 1, u: "2026-12-11T03:00:00Z",
+    structbio: { read: { "sb-mod-01": "2026-12-10" }, marks: { "sb-case-01": "2026-12-10" },
+      notes: { "sb-mod-01": "처음 적은 메모", "sb-mod-02": "빈 메모는 사라진다" },
+      notesT: { "sb-mod-01": "2026-12-11T01:00:00Z", "sb-mod-02": "2026-12-11T01:00:00Z" }, last: "sb-mod-01" } };
+  A.structbio.notes["sb-mod-02"] = "   ";
+  const B = { v: 1, u: "2026-12-11T06:00:00Z",
+    structbio: { read: { "sb-mod-01": "2026-12-11", "sb-mod-03": "2026-12-11" }, marks: {},
+      notes: { "sb-mod-01": "다른 기기에서 고친 메모" },
+      notesT: { "sb-mod-01": "2026-12-11T05:00:00Z" }, last: "sb-mod-03" } };
+  const OLD = { v: 1, u: "2026-12-01T00:00:00Z", ideas: { c9: "구조화학이 없던 때의 상태" }, ideasT: { c9: "2026-12-01T00:00:00Z" } };
+  const ab = mergeTracks(A, B), ba = mergeTracks(B, A);
+  const env = await seal(ab, "k"), back = await unseal(env, "k");
+  console.log(JSON.stringify({
+    commute: sameState(ab, ba), idempotent: sameState(mergeTracks(ab, ab), ab), absorb: sameState(mergeTracks(ab, A), ab),
+    assoc: sameState(mergeTracks(mergeTracks(A, B), OLD), mergeTracks(A, mergeTracks(B, OLD))),
+    read: ab.structbio.read, marks: ab.structbio.marks, note: ab.structbio.notes["sb-mod-01"],
+    noteIds: Object.keys(ab.structbio.notes).sort(), last: ab.structbio.last,
+    oldOk: sameState(mergeTracks(OLD, {}), OLD), oldHasDomain: JSON.stringify(normState(OLD).structbio),
+    count: countItems(ab) - countItems(Object.assign({}, ab, { structbio: undefined })),
+    roundtrip: sameState(back, ab), leak: JSON.stringify(env).indexOf("고친 메모") >= 0
+  }));
+})();
+""")
+        self.assertTrue(out["commute"] and out["idempotent"] and out["absorb"] and out["assoc"])
+        self.assertEqual(out["read"], {"sb-mod-01": "2026-12-11", "sb-mod-03": "2026-12-11"}, "읽음은 늦은 날짜로 합친다")
+        self.assertEqual(out["marks"], {"sb-case-01": "2026-12-10"})
+        self.assertEqual(out["note"], "다른 기기에서 고친 메모", "메모는 늦게 적은 쪽")
+        self.assertEqual(out["noteIds"], ["sb-mod-01"], "빈 메모는 남지 않는다")
+        self.assertEqual(out["last"], "sb-mod-03")
+        self.assertTrue(out["oldOk"], "구조화학이 없던 옛 상태와 100 % 호환")
+        self.assertEqual(json.loads(out["oldHasDomain"]),
+                         {"read": {}, "marks": {}, "notes": {}, "notesT": {}, "last": "", "meta": None})
+        self.assertEqual(out["count"], 3, "읽음 2 + 메모 1")
+        self.assertTrue(out["roundtrip"])
+        self.assertFalse(out["leak"], "암호문에 글이 새어 나온다")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

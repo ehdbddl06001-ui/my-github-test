@@ -848,11 +848,14 @@ var MEDKOS_INK = (function () {
   const EXAMS = ["kmle", "usmle", "imaging", "variant", "concept"];      // 문항 넷 + 개념 정리본
   /* 곁 화면의 글(2026-12-09 유전체학의 장 · 열린 문제 스레드) — 문항 · 정리본과 달리 엔진이 글을 갖고 있지 않다. 그 화면이 공급자를 건다:
        MEDKOS_INK.sources.genomics = { paper(box, id) → box 안에 <article>(바로 아래 자식마다 data-bk = 덩이 이름표) · title(id) · has(id) }
+       같은 자리에 2026-12-11 구조화학(structbio)이 붙었다 — 공급자는 docs/structbio-ink.js
      종류와 id 꼴은 여기와 functions/api/ink.js 두 곳에 같이 적는다(서버는 모르는 종류 · 꼴을 400 으로 돌려보낸다).
      정리본과 다른 점: 판을 떠 두지 않는다(doc.n 없음) — 늘 지금 글 위에 쓰고, 덩이 이름표가 자리를 지킨다(스레드는 차례가 뒤에 붙어 자란다). */
   const DOCS = {
     genomics: { re: /^genomics-(ch|p)\d{2}$/, name: "유전체학", href: (id) => "genomics.html?ink=1#" + id,
                 label: (id) => (/-ch\d/.test(id) ? Number(id.slice(-2)) + "장" : "열린 문제 스레드 " + Number(id.slice(-2))) },
+    structbio: { re: /^sb-(mod|case)-\d{2}$|^sb-run-\d{4}-\d{4}$/, name: "구조화학", href: (id) => "structbio.html?ink=1#" + id,
+                 label: (id) => (/^sb-mod/.test(id) ? Number(id.slice(-2)) + "단계 학습 모듈" : /^sb-case/.test(id) ? "임상 케이스 " + Number(id.slice(-2)) : "실행 로그 " + id.slice(7)) },
   };
   const DOC_EXAMS = Object.keys(DOCS), SOURCES = {};
   const docSrc = (exam, id) => (DOCS[exam] && DOCS[exam].re.test(String(id)) && SOURCES[exam]) || null;

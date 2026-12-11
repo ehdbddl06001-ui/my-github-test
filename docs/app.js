@@ -1129,9 +1129,10 @@ function renderFocusEdit() {
 function renderExtTracks() {
   const host = $("extTracks");
   if (!host) return;
-  let ab = {}, gx = {};
+  let ab = {}, gx = {}, sb = {};
   try { ab = JSON.parse(localStorage.getItem("medkos_ailab_basics") || "{}") || {}; } catch (e) { ab = {}; }
   try { gx = JSON.parse(localStorage.getItem("medkos_genomics") || "{}") || {}; } catch (e) { gx = {}; }
+  try { sb = JSON.parse(localStorage.getItem("medkos_structbio") || "{}") || {}; } catch (e) { sb = {}; }
 
   const abCards = ab.cards && typeof ab.cards === "object" ? ab.cards : {};
   const abKeys = Object.keys(abCards);
@@ -1168,6 +1169,17 @@ function renderExtTracks() {
   } else {
     gxRead = Object.keys(gxCh).filter((k) => gxCh[k] && gxCh[k].read).length;
   }
+  // 구조화학 — 홈에서는 90 KB 번들을 받지 않는다. structbio-app.js 가 적어 둔 요약만 읽는다(한 번도 안 열었으면 고정 글).
+  const sbMeta = sb.meta && typeof sb.meta === "object" ? sb.meta : null;
+  const sbRead = sbMeta ? (sbMeta.read || 0) : Object.keys(sb.read || {}).length;
+  const sbTotal = sbMeta ? (sbMeta.total || 0) : 0;
+  const sbPct = sbTotal ? Math.round(sbRead / sbTotal * 100) : 0;
+  const sbNextId = sbMeta ? (sbMeta.nextId || "") : "";
+  const sbHref = sbNextId ? `structbio.html#${encodeURIComponent(sbNextId)}` : "structbio.html";
+  const sbSub = sbTotal
+    ? (sbMeta.nextTitle ? `이어 읽기: ${sbMeta.nextTitle} →` : `읽은 글 ${sbRead} / ${sbTotal}`)
+    : "AlphaFold 를 기하로 읽고 · 구조를 돌려 보고 · 내가 돌린 예측을 쌓는다 →";
+
   const gxPct = gxTotal ? Math.round(gxRead / gxTotal * 100) : 0;
   const gxHref = gxMine && gxMineId ? `genomics.html#${encodeURIComponent(gxMineId)}`
     : gxNextId ? `genomics.html#${encodeURIComponent(gxNextId)}` : "genomics.html";
@@ -1236,6 +1248,14 @@ function renderExtTracks() {
         (gxTotal ? `<div class="ext-bar"><i style="width:${gxPct}%"></i></div>` : "") +
       `</a>` +
       `<div class="ext-badges">${gxFull ? `<span class="ext-b">깊이 읽기 ${gxFull}</span>` : ""}${gxMine ? `<a class="ext-b on" href="genomics.html#${encodeURIComponent(gxMineId)}">내 차례 ${gxMine}</a>` : ""}<a class="ext-b link" href="genomics.html#glossary">용어 사전</a><a class="ext-b link" href="genomics.html#figs">3D·도해</a></div>` +
+    `</div>` +
+    `<div class="ext-card">` +
+      `<a class="ext-card-main" href="${sbHref}">` +
+        `<div class="ext-card-top"><span>🧬 구조화학 랩</span><span class="ext-b${sbTotal && sbRead === sbTotal ? " ok" : ""}">${sbTotal ? `${sbRead}/${sbTotal}` : "6단계"}</span></div>` +
+        `<div class="ext-card-sub">${escapeHtml(sbSub)}</div>` +
+        (sbTotal ? `<div class="ext-bar"><i style="width:${sbPct}%"></i></div>` : "") +
+      `</a>` +
+      `<div class="ext-badges">${sbMeta && sbMeta.runs ? `<span class="ext-b">내 실행 ${sbMeta.runs}</span>` : ""}${sbMeta && sbMeta.notes ? `<span class="ext-b">메모 ${sbMeta.notes}</span>` : ""}<a class="ext-b link" href="structbio.html#bench">실전 워크벤치</a><a class="ext-b link" href="structbio.html#runs">내 실행</a></div>` +
     `</div>` +
     `<div class="ext-card">` +
       `<a class="ext-card-main" href="${aHref}">` +

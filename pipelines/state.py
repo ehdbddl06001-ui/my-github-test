@@ -50,10 +50,11 @@ AILAB_PROGRESS_FILE = STATE_DIR / "ailab_progress.json"
 TYPE_DIR = {
     "kmle": "kmle", "usmle": "usmle", "basic": "basic", "paper": "papers",
     "disease": "diseases", "drug": "drugs", "ailab": "ailab",
-    "imaging": "imaging", "genomics": "genomics", "reasoning": "reasoning",
+    "imaging": "imaging", "genomics": "genomics", "reasoning": "reasoning", "structbio": "structbio",
 }
 # 타입 → id 머리말(기본은 타입 이름 그대로). 추론 마인드맵은 `rs-YYYY-NNNN`(2026-12-11).
-ID_PREFIX = {"reasoning": "rs"}
+# 구조화학의 실행 로그는 `sb-run-YYYY-NNNN` — 모듈 · 케이스는 번호를 손으로 매긴다(sb-mod-NN · sb-case-NN).
+ID_PREFIX = {"reasoning": "rs", "structbio": "sb-run"}
 
 
 def _read(path: Path) -> dict:

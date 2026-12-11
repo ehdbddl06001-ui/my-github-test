@@ -14,6 +14,7 @@
  * 환경변수는 /api/wrong 과 같다(GITHUB_TOKEN 필수 · GITHUB_REPO · SYNC_KEY) + INK_BRANCH(선택, 기본 "ink-data").
  *
  * 2026-12-09 — 「유전체학」 창의 장 · 열린 문제 스레드에도 쓴다: exam = genomics, id = genomics-chNN | genomics-pNN 꼴만 받는다
+ * 2026-12-11 — 「구조화학」 창의 학습 모듈 · 케이스 · 실행 로그: exam = structbio, id = sb-mod-NN | sb-case-NN | sb-run-YYYY-NNNN
  * (`state/ink_sync/genomics/<id>.json`). 받는 것은 여전히 암호문뿐이다.
  *
  * 프로토콜(JSON):
@@ -23,9 +24,9 @@
  *        → 200 { exam, id, sha }  |  409 { conflict: true }(sha 가 낡음 — 다시 받아 합쳐서 재시도)
  * env(봉투) = { v:1, alg:"A256GCM", z:0|1, iv:"<base64>", ct:"<base64>", n:<획 수>, updated:"<iso>" } */
 
-const EXAMS = new Set(["kmle", "usmle", "imaging", "variant", "concept", "meta", "genomics"]);   // 문항 넷 + 개념 정리본 + meta(로그인 확인용 암호문 login-check) + 유전체학 글
+const EXAMS = new Set(["kmle", "usmle", "imaging", "variant", "concept", "meta", "genomics", "structbio"]);   // 문항 넷 + 개념 정리본 + meta(로그인 확인용 암호문 login-check) + 곁 화면 글(유전체학 · 구조화학)
 const ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/;
-const DOC_ID_RE = { genomics: /^genomics-(ch|p)\d{2}$/ };   // 곁 화면의 글 — id 꼴이 정해져 있다(docs/ink.js 의 DOCS 와 같게)
+const DOC_ID_RE = { genomics: /^genomics-(ch|p)\d{2}$/, structbio: /^sb-(mod|case)-\d{2}$|^sb-run-\d{4}-\d{4}$/ };   // 곁 화면의 글 — id 꼴이 정해져 있다(docs/ink.js 의 DOCS 와 같게)
 const idOk = (exam, id) => ID_RE.test(String(id || "")) && (!DOC_ID_RE[exam] || DOC_ID_RE[exam].test(String(id)));
 const B64_RE = /^[A-Za-z0-9+/]+={0,2}$/;
 const MAX_BODY = 1536 * 1024;                       // 봉투 한 장 상한(GitHub contents API 여유 안)
@@ -104,7 +105,7 @@ export async function onRequestGet({ request, env }) {
   if (!authorized(request, env)) return json({ error: "X-Sync-Key 불일치" }, 401);
   const p = new URL(request.url).searchParams;
   const exam = p.get("exam") || "", id = p.get("id") || "";
-  if (!EXAMS.has(exam)) return json({ error: "exam 은 kmle|usmle|imaging|variant|concept|genomics" }, 400);
+  if (!EXAMS.has(exam)) return json({ error: "exam 은 kmle|usmle|imaging|variant|concept|genomics|structbio" }, 400);
   const br = encodeURIComponent(branchOf(env));
   try {
     if (!id) {                                                    // 목록 — 어느 문항에 필기가 있고 어느 판인지

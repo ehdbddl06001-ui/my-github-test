@@ -25,6 +25,8 @@ GitHub 경로를 Colab이 직접 연다:
 - 1주차 ECG 1D-CNN: https://colab.research.google.com/github/ehdbddl06001-ui/my-github-test/blob/main/notebooks/week01_ecg_1dcnn.ipynb
 - **2주차 PTB-XL 1D-ResNet**: https://colab.research.google.com/github/ehdbddl06001-ui/my-github-test/blob/main/notebooks/week02_ptbxl_resnet1d.ipynb
 - 뇌종양 3D 분할: https://colab.research.google.com/github/ehdbddl06001-ui/my-github-test/blob/main/notebooks/ailab_brain_tumor_segmentation.ipynb
+- **구조화학 ColabFold**: https://colab.research.google.com/github/ehdbddl06001-ui/my-github-test/blob/main/notebooks/structbio_colabfold.ipynb
+- 구조화학 설계 입문: https://colab.research.google.com/github/ehdbddl06001-ui/my-github-test/blob/main/notebooks/structbio_rfdiffusion_intro.ipynb
 
 ## 노트북
 | 파일 | 용도 |
@@ -33,6 +35,8 @@ GitHub 경로를 Colab이 직접 연다:
 | `week01_ecg_1dcnn.ipynb` | 1주차 MIT-BIH 1D-CNN 부정맥 분류(카드 `ailab-2026-0005`와 짝) |
 | `week02_ptbxl_resnet1d.ipynb` | 2주차 PTB-XL 12유도 1D-ResNet 다중라벨 진단(카드 `ailab-2026-0012`와 짝) |
 | `ailab_brain_tumor_segmentation.ipynb` | Keras 3D U-Net 뇌종양 분할 실습(카드 `ailab-2026-0002`와 짝) |
+| `structbio_colabfold.ipynb` | 구조화학 · ColabFold 로 서열 → 구조 예측 후 저장소로 들이기(`sb-mod-02` · `sb-mod-05` 와 짝) |
+| `structbio_rfdiffusion_intro.ipynb` | 구조화학 · 단백질 설계(RFdiffusion → ProteinMPNN → 재접기) 입문(`sb-mod-03` · `sb-mod-04` 와 짝) |
 
 ## 오픈소스 원본 코드 받기
 분석 대상 공개 저장소(예: PTB-XL 벤치마크)는 GPL 등 라이선스 전염을 피해 **repo에 넣지 않고

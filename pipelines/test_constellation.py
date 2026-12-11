@@ -300,9 +300,11 @@ class Wiring(unittest.TestCase):
         self.assertNotIn('"./constellation.js"', sw, "자료 번들은 껍데기 목록이 아니라 DATA_RE(network-first)로")
 
     def test_tab_on_every_page_right_after_genomics(self):
+        # 2026-12-11 구조화학 탭이 유전체학 바로 뒤에 들어왔다 — 유전체학 → 구조화학 → 성좌 사슬로 본다.
         for name in NAV_PAGES:
             html = (DOCS / name).read_text(encoding="utf-8")
-            self.assertRegex(html, r'genomics\.html"[^\n]*\n\s*<a href="constellation\.html"[^>]*>🌌 지식 성좌</a>', name)
+            self.assertRegex(html, r'genomics\.html"[^\n]*\n\s*<a href="structbio\.html"[^>]*>[^\n]*\n\s*'
+                                   r'<a href="constellation\.html"[^>]*>🌌 지식 성좌</a>', name)
         self.assertIn('<a href="constellation.html" class="active">', (DOCS / "constellation.html").read_text(encoding="utf-8"))
 
     def test_links_into_the_constellation(self):

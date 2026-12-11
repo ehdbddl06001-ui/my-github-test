@@ -1,0 +1,118 @@
+/* structbio.css — 「🧬 구조화학」 창(2026-12-11). 색은 style.css 변수만 쓴다(여기에 색 값을 적지 않는다). */
+
+.sb-wrap{max-width:var(--page-w); margin:0 auto; padding:10px 14px 60px}
+.sb-bar{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:0 0 10px}
+.sb-tab{border:1px solid var(--border); background:var(--btn); color:var(--ink); border-radius:999px;
+  padding:6px 12px; font-size:13.5px; font-weight:600; cursor:pointer}
+.sb-tab.on{background:var(--accent); color:var(--on-accent); border-color:var(--accent)}
+.sb-sp{flex:1 1 auto}
+.sb-in{border:1px solid var(--border); background:var(--card); color:var(--ink); border-radius:8px; padding:6px 10px; font-size:13.5px}
+.sb-in:focus{outline:2px solid var(--accent-border); outline-offset:1px}
+.sb-sel{border:1px solid var(--border); background:var(--card); color:var(--ink); border-radius:8px; padding:6px 8px; font-size:13px}
+.sb-b{border:1px solid var(--border); background:var(--btn); color:var(--ink); border-radius:8px; padding:6px 11px; font-size:13px; font-weight:600; cursor:pointer}
+.sb-b:hover{border-color:var(--accent-border)}
+.sb-b.pri{background:var(--accent); color:var(--on-accent); border-color:var(--accent)}
+.sb-b.on{background:var(--accent-soft); border-color:var(--accent-border); color:var(--accent-ink)}
+.sb-note{color:var(--muted); font-size:12.5px; line-height:1.6}
+
+/* 두 칸 — 왼쪽 글 · 오른쪽 3D */
+.sb-split{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,440px); gap:14px; align-items:start}
+.sb-card{background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px}
+.sb-card+.sb-card{margin-top:12px}
+.sb-side{position:sticky; top:calc(var(--nav-h) + 8px); display:flex; flex-direction:column; gap:10px}
+
+/* 3D 무대 */
+.sb-stage{position:relative; background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden}
+.sb-stage canvas{display:block; width:100%; height:min(58vh, 460px); touch-action:none; cursor:grab}
+.sb-stage canvas:active{cursor:grabbing}
+.sb-stage canvas:focus-visible{outline:2px solid var(--accent); outline-offset:-2px}
+.sb-hud{position:absolute; left:8px; bottom:8px; right:8px; display:flex; flex-wrap:wrap; gap:4px 8px;
+  font-size:11.5px; color:var(--muted); background:var(--card); border:1px solid var(--border-soft);
+  border-radius:8px; padding:5px 8px; pointer-events:none}
+.sb-legend{display:flex; flex-wrap:wrap; gap:3px 10px; font-size:11.5px; color:var(--muted)}
+.sb-legend b{display:inline-flex; align-items:center; gap:4px; font-weight:600; color:var(--ink)}
+.sb-sw{width:11px; height:11px; border-radius:3px; display:inline-block; border:1px solid var(--border)}
+.sb-sw.pl0{background:var(--sb-pl-vh)} .sb-sw.pl1{background:var(--sb-pl-h)}
+.sb-sw.pl2{background:var(--sb-pl-l)} .sb-sw.pl3{background:var(--sb-pl-vl)}
+.sb-sw.h{background:var(--sb-ss-helix)} .sb-sw.e{background:var(--sb-ss-sheet)} .sb-sw.c{background:var(--sb-ss-loop)}
+.sb-sw.lo{background:var(--sb-hydro-lo)} .sb-sw.hi{background:var(--sb-hydro-hi)}
+.sb-sw.site{background:var(--sb-site)} .sb-sw.mut{background:var(--sb-site-mut)} .sb-sw.lig{background:var(--sb-ligand)}
+
+/* 잔기 알림판 */
+.sb-res{font-size:13px; line-height:1.7}
+.sb-res dt{color:var(--muted); font-size:12px}
+.sb-res dd{margin:0 0 6px; color:var(--ink)}
+.sb-kv{display:grid; grid-template-columns:auto 1fr; gap:2px 10px; font-size:13px; line-height:1.65}
+.sb-kv dt{color:var(--muted)}
+.sb-kv dd{margin:0; color:var(--ink)}
+
+/* PAE 열 지도 */
+.sb-pae{display:block; width:100%; max-width:320px; margin:0 auto; image-rendering:pixelated;
+  border:1px solid var(--border); border-radius:6px; background:var(--surface-2); cursor:crosshair}
+.sb-paeax{display:flex; justify-content:space-between; font-size:11px; color:var(--muted); max-width:320px; margin:2px auto 0}
+
+/* 소수성 · pLDDT 그래프 */
+.sb-track{display:block; width:100%; height:62px; border:1px solid var(--border-soft); border-radius:6px; background:var(--surface-2); cursor:crosshair}
+
+/* Ramachandran · SE(3) 위젯 */
+.sb-lab{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin:10px 0}
+.sb-lab h4{margin:0 0 6px; font-size:14.5px}
+.sb-labrow{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; font-size:13px; color:var(--ink)}
+.sb-labrow label{display:inline-flex; align-items:center; gap:6px}
+.sb-labrow input[type=range]{width:160px; accent-color:var(--accent)}
+.sb-rama{display:block; width:100%; max-width:300px; border:1px solid var(--border); border-radius:6px; background:var(--card); cursor:crosshair}
+.sb-mono{font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12px; color:var(--ink);
+  background:var(--surface-2); border:1px solid var(--border-soft); border-radius:6px; padding:8px 10px; overflow-x:auto; white-space:pre}
+
+/* 목록 · 칩 */
+.sb-list{list-style:none; margin:0; padding:0}
+.sb-list li{border-top:1px solid var(--border-soft); padding:9px 0}
+.sb-list li:first-child{border-top:0}
+.sb-item{display:flex; flex-wrap:wrap; gap:6px 10px; align-items:baseline}
+.sb-item a{color:var(--accent-ink); font-weight:600; text-decoration:none}
+.sb-item a:hover{text-decoration:underline}
+.sb-chip{display:inline-block; border:1px solid var(--tag-border); background:var(--tag-soft); color:var(--tag-ink);
+  border-radius:999px; padding:1px 8px; font-size:11.5px; font-weight:600}
+.sb-chip.ok{border-color:var(--ok-border); background:var(--ok-soft); color:var(--ok-ink)}
+.sb-chip.warn{border-color:var(--warn-border); background:var(--warn-soft); color:var(--warn-ink)}
+.sb-chip.bad{border-color:var(--bad-border); background:var(--bad-soft); color:var(--bad-ink)}
+
+/* 글 */
+.sb-doc{font-size:14.5px; line-height:1.78; color:var(--ink)}
+.sb-doc h2{font-size:17px; margin:18px 0 6px}
+.sb-doc h3{font-size:15.5px; margin:14px 0 4px}
+.sb-doc h4{font-size:14.5px; margin:12px 0 4px}
+.sb-doc p{margin:0 0 8px}
+.sb-doc ul,.sb-doc ol{margin:0 0 8px; padding-left:20px}
+.sb-doc li{margin:0 0 3px}
+.sb-doc code{background:var(--surface-2); border:1px solid var(--border-soft); border-radius:4px; padding:0 4px; font-size:13px}
+.sb-doc table{border-collapse:collapse; width:100%; margin:0 0 10px; font-size:13.5px; display:table; overflow:visible}
+.sb-doc th,.sb-doc td{border:1px solid var(--border); padding:5px 8px; text-align:left; vertical-align:top}
+.sb-doc th{background:var(--surface-2); font-weight:600}
+.sb-doc blockquote{margin:0 0 10px; padding:8px 12px; border-left:3px solid var(--prin-line); background:var(--prin-bg); border-radius:0 6px 6px 0}
+.sb-doc a{color:var(--accent-ink)}
+.sb-doc .sb-ask{background:var(--surface); border:1px solid var(--border-soft); border-radius:8px; padding:8px 12px; margin:0 0 8px}
+.sb-doc .sb-ask p{margin:0 0 4px}
+.sb-doc details{border:1px solid var(--border-soft); border-radius:8px; padding:6px 10px; margin:0 0 8px; background:var(--surface)}
+.sb-doc details summary{cursor:pointer; font-weight:600; font-size:13.5px}
+.sb-doc .sb-ref{font-size:13px; color:var(--muted)}
+.sb-head{display:flex; flex-wrap:wrap; gap:6px 10px; align-items:baseline; margin:0 0 6px}
+.sb-head h2{margin:0}
+.sb-crumb{font-size:12.5px; color:var(--muted)}
+.sb-ta{width:100%; min-height:90px; border:1px solid var(--border); border-radius:8px; background:var(--card);
+  color:var(--ink); padding:8px 10px; font-size:14px; line-height:1.65; resize:vertical}
+
+/* 아이패드 가로(1024)에서도 글 옆에 구조를 두려고 꺾는 자리를 900 으로 잡았다 — 그 아래에서만 한 단으로 내린다. */
+@media (max-width: 1180px){
+  .sb-split{grid-template-columns:minmax(0,1fr) minmax(0,360px); gap:10px}
+}
+@media (max-width: 900px){
+  .sb-split{grid-template-columns:minmax(0,1fr)}
+  .sb-side{position:static}
+  .sb-stage canvas{height:min(52vh, 380px)}
+}
+@media (max-width: 560px){
+  .sb-wrap{padding:8px 10px 60px}
+  .sb-card{padding:11px 12px}
+  .sb-doc{font-size:14px}
+}

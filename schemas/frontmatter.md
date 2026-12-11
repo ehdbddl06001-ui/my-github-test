@@ -223,6 +223,29 @@ MedKOS에서 그대로 보인다.
 
 문제형 선택 필드: `explanation`(해설), `difficulty`(1~5 정수).
 
+## 구조화학 (structbio)
+`content/structbio/` — 「🧬 구조화학 · 분자 3D 랩」(2026-12-11). 세 가지가 같은 타입을 쓴다:
+`modules/sb-mod-NN.md`(6단계 학습 모듈 · `kind: module`) · `cases/sb-case-NN.md`(임상 케이스 · `kind: case`) ·
+`runs/sb-run-YYYY-NNNN.md`(내 실행 로그 · `kind: run` — **스크립트가 쓴다**).
+번들 `docs/structbio.js`(`export_structbio_web.py`), 화면 `docs/structbio.html`. 검사: `python pipelines/export_structbio_web.py --check`.
+
+공통 필수: `id` · `type: structbio` · `kind` · `topic` · `subtopic` · `date` · `updated` · `confidence`(`low` | `medium` — **`high` 금지**) · `source` · `tags`.
+
+| kind | 추가 필수 | 선택 | 본문 절(이 이름 · 이 순서) |
+|---|---|---|---|
+| `module` | `stage`(1~6, id 의 번호와 같아야 한다) · `stage_name` · `status`(`outline` \| `full`) · `math_lenses`(`geometry` `algebra` `topology` `graph` `prob_info` `dynamics` 중) | `minutes` · `labs`(`rama` `se3` `pae` `viewer` `bench`) · `views` · `concepts` | `한눈에` · `수학·기하 직관` · `아키텍처·원리` · `판독·검증 체크` · `의학·약리학 연결` · `스스로 묻기` · `문헌` |
+| `case` | `target_key`(`targets.yaml` 의 열쇠) | `gene` · `uniprot` · `mutations` · `drugs` · `pdb_ids`(등록부에 있는 것만) · `concepts` · `views` | `임상·약리 맥락` · `구조적 기전` · `변이·결합 포켓 해석` · `AlphaFold·실험 구조 한계` · `문헌` |
+| `run` | `tool`(`colabfold` \| `af3` \| `rosettafold` \| `rfdiffusion` \| `esmfold`) · `target` · `seq_len` · `mean_plddt` · `ptm` | `iptm` · `target_key` · `notebook` · `status` | `실행 설정` · `실측 지표` · `구조 관찰` · `스레드` |
+
+규칙
+- **지표를 손으로 적지 않는다.** `seq_len` · `mean_plddt` · `ptm` · `iptm` 은 구조 캐시(`docs/assets/structbio/run-<id>.json`)의 값과
+  같아야 한다(`--check` 가 대조한다). 캐시는 `fetch_structbio.py` · `ingest_structbio_run.py` 가 받은 파일에서 셈해 만든다.
+- `status: full` 이면 「스스로 묻기」에 `### 질문 N` 이 3개 이상 · 각 질문에 `**답**` · 「문헌」에 번호 매긴 줄 2건 이상.
+  `outline` 은 1건 이상. 문헌 줄에는 `PMID` · `DOI` · `arXiv` 번호가 있어야 한다(도구로 확인한 것만).
+- 본문에서 쓸 수 있는 두 줄: `::view <캐시 열쇠>`(3D 로 보기 — 캐시가 있어야 한다) · `::lab rama|se3|pae|viewer|bench`.
+- `concepts` 의 id 는 `content/concepts` 에 실제로 있어야 하고, 백틱으로 감싼 문서 id 는 저장소에 있는 것만(없으면 오류).
+- 6단계가 다 있어야 한다(한 단계라도 비면 오류). 뼈대는 `outline` 로 표시한다 — 거짓 완성보다 낫다.
+
 ## USMLE(`usmle`) 추가 필수 필드
 
 웹/CLI 퀴즈에서 Step·과목으로 나눠 풀 수 있도록 아래 두 필드를 반드시 넣는다.
