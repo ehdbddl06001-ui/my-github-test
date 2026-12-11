@@ -4,7 +4,7 @@ type: concept
 topic: Infectious Disease
 see_also: [Dermatology, Pediatrics]
 date: 2026-09-23
-updated: 2026-10-01
+updated: 2026-12-11
 version: 3
 outline: h147           # 기본틀 슬롯(content/outline/subjects.yaml) — 해리슨 147장 포도알균 감염
 confidence: medium
@@ -128,6 +128,15 @@ variants:
     explanation: "배꼽 감염 병소, 발열, 문지르면 얇게 벗겨지는 피부(니콜스키 양성), 점막 보존은 신생아 SSSS 다. 병소가 입 주위든 배꼽이든 결정 단서는 같다 — 표피박리독소를 내는 포도알균을 정맥 항생제(옥사실린·나프실린, 대안 1세대 세팔로스포린)로 치료하고 수분 손실을 보충한다 [[harrison-21: 147장 p.1184–1185]]. 스테로이드는 원인 치료가 아니다."
     kind: application
 sources:
+  - id: harrison-22
+    org: "McGraw Hill"
+    title: "Harrison's Principles of Internal Medicine, 22nd ed. — Chapter 62: Immunologically Mediated Skin Diseases · Chapter 152: Staphylococcal Infections"
+    kind: textbook
+    year: 2025
+    citation: "Loscalzo J, Fauci AS, Kasper DL, et al (eds). Harrison's Principles of Internal Medicine, 22e. 62장 p.410 · 152장 p.1198, 1201"
+    checked_at: 2026-12-11
+    checked: "본문 대조(PC, 22판 PDF — 2026-12-11 미대조 표시 보강). 62장 p.410: 낙엽천포창은 Dsg1 자가항체로 표피 얕은 층에 물집, 구강 점막의 Dsg1 은 Dsg3 동시 발현이 보상해 병변 분포를 설명. 152장 p.1198: 박탈독소 ETA·ETB 는 피부 얕은 층의 데스모솜 카데린을 자르는 세린 단백분해효소; p.1201: SSSS 는 주로 신생아·소아, 국소 감염 뒤, 체액 손실. 혈액배양 음성 빈도는 이 장에 없다"
+    verified: text
   - id: harrison-21
     org: "McGraw Hill"
     title: "Harrison's Principles of Internal Medicine, 21st ed. — Chapter 147: Staphylococcal Infections"
@@ -181,7 +190,7 @@ figures:
 - 점막 보존과 새 약물 노출 없음이 SJS/TEN 을 밀어낸다.
 
 ## 기전 — 데스모솜 접착에서 과립층 분리로
-정상 표피의 각질형성세포는 데스모솜으로 서로 붙어 있다. 표피 위층에서는 데스모글레인 1 이 이 접착을 맡는다 [[?ladhani-1999]]. 표피박리독소 ETA·ETB 는 세린 단백분해효소로 표층의 데스모솜 카데린을 잘라 **과립층 높이**에서 표피를 가른다 [[harrison-21: 147장 p.1181]]. 점막 상피는 위층 접착을 데스모글레인 1 에 덜 의존하므로 대개 보존된다 [[?ladhani-1999]]. 주로 신생아와 어린 소아에게 생기며 [[harrison-21: 147장 p.1184]], 독소에 대한 항체가 아직 없고 독소 배설이 적기 때문으로 설명된다 — 항독소 항체가 SSSS 를 막는다는 근거가 있다 [[harrison-21: 147장 p.1180]].
+정상 표피의 각질형성세포는 데스모솜으로 서로 붙어 있다. 표피 위층에서는 데스모글레인 1 이 이 접착을 맡는다 [[harrison-22: 62장 p.410]]. 표피박리독소 ETA·ETB 는 세린 단백분해효소로 표층의 데스모솜 카데린을 잘라 **과립층 높이**에서 표피를 가른다 [[harrison-21: 147장 p.1181]]. 점막 상피는 위층 접착을 데스모글레인 1 에 덜 의존하므로 대개 보존된다 [[harrison-22: 62장 p.410]]. 주로 신생아와 어린 소아에게 생기며 [[harrison-21: 147장 p.1184]], 독소에 대한 항체가 아직 없고 독소 배설이 적기 때문으로 설명된다 — 항독소 항체가 SSSS 를 막는다는 근거가 있다 [[harrison-21: 147장 p.1180]].
 - 독소가 퍼짐 → 발열·보챔·전신 홍반, 피부가 아프다.
 - 과립층 분리 → 얇은 수포가 살짝 눌러도 터지고 벗겨진다(니콜스키 양성) [[harrison-21: 147장 p.1184]].
 - 넓게 벗겨지면 피부 장벽이 없어져 **수분 손실**이 크고 [[harrison-21: 147장 p.1184]] 체온도 잃기 쉽다.

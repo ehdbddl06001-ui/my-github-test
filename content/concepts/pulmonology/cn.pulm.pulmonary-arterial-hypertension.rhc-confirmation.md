@@ -4,8 +4,8 @@ type: concept
 topic: Cardiology
 see_also: [Pulmonology]
 date: 2026-09-23
-updated: 2026-10-13
-version: 2
+updated: 2026-12-11
+version: 3
 outline: h283            # 해리슨 21판 283장 Pulmonary Hypertension(순환기내과 책)
 confidence: medium
 review_status: unreviewed
@@ -43,6 +43,15 @@ criteria:
     basis: current
     exams: [usmle]
 sources:
+  - id: harrison-22
+    org: "McGraw Hill"
+    title: "Harrison's Principles of Internal Medicine, 22nd ed. — Chapter 294: Pulmonary Hypertension"
+    kind: textbook
+    year: 2025
+    citation: "Loscalzo J, Fauci AS, Kasper DL, et al (eds). Harrison's Principles of Internal Medicine, 22e. 294장 p.2185–2197"
+    checked_at: 2026-12-11
+    checked: "본문 대조(드라이브 PDF) — p.2185 PH 진단 mPAP 가 ≥25 에서 >20 mmHg 로, PAH · 전모세혈관 PH 의 PVR 이 ≥3 에서 >2 WU 로 낮아졌다, 조기 발견을 위한 조정"
+    verified: text
   - id: harrison-21
     org: "McGraw Hill"
     title: "Harrison's Principles of Internal Medicine, 21st ed. — Chapter 283: Pulmonary Hypertension"
@@ -169,7 +178,7 @@ figures_none: 확진 검사(우심도자) 선택 문제 — 영상 소견은 선
 - 확진 뒤 치료: 혈관반응성 양성(< 5 %)이면 고용량 칼슘통로차단제, 나머지는 위험도에 따라 병용 경구 약물(저·중간 위험) 또는 정맥 제제를 포함한 병용(고위험), 필요하면 폐이식. 반응은 증상·기능 등급·보행 거리·우심 기능으로 재평가한다 [[harrison-21: 283장 p.2128]].
 
 ## 시험 쟁점 — 충돌·맥락·새 근거
-- **Z1 새 근거 · 진단 수치** — 시험 기준: 평균 폐동맥압 > 20 mmHg, 쐐기압 ≤ 15 mmHg, 폐혈관저항 ≥ 3 WU [[harrison-21: 283장 p.2125]] / 다른 기준: 예전 교과서·기출은 평균 폐동맥압 ≥ 25 mmHg 를 썼고 [[harrison-21: 283장 p.2121]], 2022 ESC/ERS 지침은 폐혈관저항 기준을 > 2 WU 로 더 낮췄다 [[?esc-ers-ph-2022]] / 왜 다른가: 조기 진단을 위해 정상 상한에 맞춰 기준을 낮추는 흐름 / 시험에서는: 「무엇으로 확진하나」는 모든 판에서 우심도자술로 같다. 숫자를 묻는 문항이면 출제 판을 확인하고, 해리슨 21판 기준(> 20 · ≤ 15 · ≥ 3)을 안전한 답으로 둔다.
+- **Z1 새 근거 · 진단 수치** — 시험 기준: 평균 폐동맥압 > 20 mmHg, 쐐기압 ≤ 15 mmHg, 폐혈관저항 ≥ 3 WU [[harrison-21: 283장 p.2125]] / 다른 기준: 예전 교과서·기출은 평균 폐동맥압 ≥ 25 mmHg 를 썼고 [[harrison-21: 283장 p.2121]], 해리슨 22판은 전모세혈관 폐고혈압의 폐혈관저항 기준이 > 2 WU 로 더 낮아졌다고 적는다 [[harrison-22: 294장 p.2185]] / 왜 다른가: 조기 진단을 위한 조정이다 [[harrison-22: 294장 p.2185]] / 시험에서는: 「무엇으로 확진하나」는 모든 판에서 우심도자술로 같다. 숫자를 묻는 문항이면 출제 판을 확인하고, 해리슨 21판 기준(> 20 · ≤ 15 · ≥ 3)을 안전한 답으로 둔다.
 
 ## (심화) 왜 쐐기압이 분류의 열쇠인가
 폐동맥 쐐기압은 풍선으로 폐동맥 가지를 막았을 때 그 너머 좌심방 압력을 반영한다. 쐐기압이 높으면 폐동맥압 상승이 좌심에서 거꾸로 전달된 것(후모세혈관)이고, 쐐기압은 정상인데 폐혈관저항(= 평균 폐동맥압과 쐐기압의 차이 ÷ 심박출)이 높으면 병이 폐혈관 자체에 있다(전모세혈관). 이 구분은 심초음파로 추정할 수 없고, 치료가 정반대라(PAH 약은 좌심질환 폐고혈압에 근거가 없다 [[harrison-21: 283장 p.2128]]) 도자술이 필요하다.

@@ -4,7 +4,7 @@ type: concept
 topic: Hematology-Oncology
 see_also: [Neurology, Radiology]
 date: 2026-09-26
-updated: 2026-09-27
+updated: 2026-12-11
 version: 2
 outline: h90            # 해리슨 21판 90장 Primary and Metastatic Tumors of the Nervous System(혈액종양내과 책)
 confidence: medium
@@ -25,7 +25,7 @@ pitfalls:
   - contrast: "만성 경막밑혈종 vs 축내 종괴"
     point: "둘 다 고령에서 수주 진행 편마비·인지 저하를 낸다. 경막밑혈종은 머리뼈 안쪽을 따라가는 초승달 모양의 축외 저류이고, 종양은 뇌 실질 안에서 고랑을 지우고 같은 쪽 뇌실을 누른다."
     exception: "영상에 초승달 저류가 보이면 병력과 무관하게 경막밑혈종이 먼저다."
-    cites: ["harrison-21: 90장 p.701", "?osborn-brain"]
+    cites: ["harrison-21: 90장 p.701", "harrison-22: 454장 p.3572"]
     covers: ["imaging-2026-0115:D"]
   - contrast: "편마비 + 중대뇌동맥 영역 병변 = 뇌경색?"
     point: "뇌경색은 분~시간 만에 결손이 최대가 된다. 수주에 걸쳐 진행하고 뇌실을 누르며 고리로 조영되면 종괴다."
@@ -43,9 +43,9 @@ tables:
     columns: ["질환", "가르는 소견", "임상 맥락"]
     rows:
       - ["교모세포종(glioblastoma)", "축내, 두꺼운 불규칙 고리 조영 + 중심 괴사 + 주위 부종, T2/FLAIR 고신호에 침윤 세포 [[harrison-21: 90장 p.704]]", "60~70대, 두통·경련·국소 결손 [[harrison-21: 90장 p.704]]"]
-      - ["만성 경막밑혈종(chronic subdural hematoma)", "초승달 모양 축외 저류, 머리뼈 안쪽을 따라감 [[?osborn-brain]]", "고령, 가벼운 머리 외상 뒤 수주 진행"]
+      - ["만성 경막밑혈종(chronic subdural hematoma)", "초승달 모양 축외 저류, 머리뼈 안쪽을 따라감 [[harrison-22: 454장 p.3572]]", "고령, 가벼운 머리 외상 뒤 수주 진행"]
       - ["뇌경색(ischemic infarction)", "동맥 영역에 맞음, 아급성기 이랑 모양 조영 [[?osborn-brain]]", "분~시간 만에 최대 결손"]
-      - ["뇌농양(pyogenic abscess)", "얇고 매끈한 고리, 중심 확산 제한 [[?osborn-brain]]", "발열, 부비동·치아 감염, 심내막염"]
+      - ["뇌농양(pyogenic abscess)", "얇고 매끈한 고리(뇌실 쪽이 더 얇음), 중심 확산 제한 [[harrison-22: 145장 p.1136]]", "발열, 부비동·치아 감염, 심내막염"]
       - ["원발 중추신경계 림프종(PCNSL)", "조밀한 균질 조영, 뇌실 주위·뇌량·바닥핵 [[harrison-21: 90장 p.705]]", "면역 정상은 고령(중앙 60세), 면역저하에서 다발 [[harrison-21: 90장 p.705]]"]
       - ["뇌 전이(brain metastasis)", "회백질 경계, 경계 뚜렷, 고리 또는 균질 조영, 영상만으로는 비특이적 [[harrison-21: 90장 p.708]]", "원발암(폐가 가장 흔함) — 몸통 영상으로 찾는다"]
 criteria:
@@ -59,6 +59,15 @@ criteria:
     basis: current
     exams: [usmle, kmle]
 sources:
+  - id: harrison-22
+    org: "McGraw Hill"
+    title: "Harrison's Principles of Internal Medicine, 22nd ed. — Ch 95 Primary and Metastatic Tumors of the Nervous System · Ch 145 Brain Abscess and Empyema · Ch 454 Concussion and Other Traumatic Brain Injuries"
+    kind: textbook
+    year: 2025
+    citation: "Loscalzo J, Fauci AS, Kasper DL, et al (eds). Harrison's Principles of Internal Medicine, 22e. 95장 p.717–718 · 145장 p.1136 · 454장 p.3572"
+    checked_at: 2026-12-11
+    checked: "본문 대조(PC, 22판 PDF — 2026-12-11 미대조 표시 보강). 95장 p.717–718: 2021 WHO 분류는 분자·조직 통합 진단, 고등급 IDH-mutant 성상세포종에 등급 3 과 등급 4(예전 IDH-mutant 교모세포종), CDKN2A/B 동형 결실은 IDH-mutant 성상세포종을 등급 4 로. 145장 p.1136: 피막은 뇌실 쪽보다 피질 쪽에서 더 잘 발달, 피막 형성기에 고리 조영, 확산강조영상에서 농양강이 확산 제한(ADC 저신호)으로 종양과 감별. 454장 p.3572: 만성 경막밑혈종은 반구 볼록면의 초승달 모양 혈종, 고령·경미한 외상. 뇌경색의 이랑 조영은 찾지 못했다"
+    verified: text
   - id: harrison-21
     org: "McGraw Hill"
     title: "Harrison's Principles of Internal Medicine, 21st ed. — Chapter 90: Primary and Metastatic Tumors of the Nervous System"
@@ -137,7 +146,7 @@ variants:
     stem: "A 58-year-old man is brought to the emergency department because of worsening headache and weakness of his right arm over the past 10 days. Three weeks ago he had a lower molar extracted for a painful abscess. He has not been immunosuppressed. His temperature is 38.4°C. Examination shows mild right hemiparesis. Chest, abdomen, and pelvic CT shows no mass. MRI of the brain shows a left frontal intra-axial lesion with surrounding edema and effacement of the adjacent sulci. After gadolinium, the lesion has a thin, smooth rim of enhancement that is thinnest on its ventricular side, and the center shows marked restricted diffusion. Which of the following is the most likely diagnosis?"
     choices: ["A. Glioblastoma", "B. Pyogenic brain abscess", "C. Primary CNS lymphoma", "D. Chronic subdural hematoma", "E. Acute ischemic infarction"]
     answer: "B"
-    explanation: "The lesion is still intra-axial with mass effect, but three findings now point to infection: fever after a recent dental abscess, a thin smooth rim (thinnest toward the ventricle), and restricted diffusion in the center, which reflects viscous pus [[?osborn-brain]]. Ring enhancement alone does not separate tumor from abscess — Harrison notes that similar-appearing lesions occur with brain abscesses [[harrison-21: 90장 p.708]]. In the original item the ring was thick and irregular around necrosis in an afebrile older man, which favors glioblastoma. Lymphoma enhances densely and homogeneously, and a subdural hematoma is an extra-axial crescent."
+    explanation: "The lesion is still intra-axial with mass effect, but three findings now point to infection: fever after a recent dental abscess, a thin smooth rim (thinnest toward the ventricle), and restricted diffusion in the center, which reflects viscous pus [[harrison-22: 145장 p.1136]]. Ring enhancement alone does not separate tumor from abscess — Harrison notes that similar-appearing lesions occur with brain abscesses [[harrison-21: 90장 p.708]]. In the original item the ring was thick and irregular around necrosis in an afebrile older man, which favors glioblastoma. Lymphoma enhances densely and homogeneously, and a subdural hematoma is an extra-axial crescent."
     kind: application
   - id: v2
     of: imaging-2026-0115
@@ -191,5 +200,5 @@ figures:
 - 확진은 조직 검사다. 치료는 최대 안전 절제 뒤 방사선(60 Gy/30회)과 테모졸로마이드 병용, 이어서 보조 테모졸로마이드 6개월이고, 중앙 생존은 14.6~18개월이다 [[harrison-21: 90장 p.704]]. 65~70세 넘는 고령은 40 Gy/3주 단기 분할 + 테모졸로마이드도 쓴다 [[harrison-21: 90장 p.704]].
 
 ## 시험 쟁점 — 충돌·맥락·새 근거
-- **Z1 새 근거 · 「교모세포종」의 정의** — 시험 기준: 교모세포종은 IDH 돌연변이가 없는(IDH-wildtype) 등급 4 성상세포 종양으로 한정된다 — 해리슨 21판은 「다음 WHO 개정에서 그렇게 바뀐다」고 적는다 [[harrison-21: 90장 p.704]] / 다른 기준: 2021 WHO 분류(CNS5)가 이를 시행 — IDH 돌연변이 등급 4 는 「성상세포종, IDH-mutant, 등급 4」 [[?louis-2021]] / 왜 다른가: 해리슨 21판 집필이 WHO 2021 발표 전후라 예고형으로 서술 / 시험에서는: KMLE·USMLE 모두 영상·임상 진단은 「glioblastoma」, 분자 분류를 물으면 IDH-wildtype 이 교모세포종이다.
-- 농양·경막밑혈종·뇌경색의 영상 소견(벽 두께, 확산 제한, 초승달 모양, 이랑 조영)은 해리슨 90장에 없어 대조하지 못했다 — [[?osborn-brain]] 로 남긴다.
+- **Z1 새 근거 · 「교모세포종」의 정의** — 시험 기준: 교모세포종은 IDH 돌연변이가 없는(IDH-wildtype) 등급 4 성상세포 종양으로 한정된다 — 해리슨 21판은 「다음 WHO 개정에서 그렇게 바뀐다」고 적는다 [[harrison-21: 90장 p.704]] / 다른 기준: 2021 WHO 분류(CNS5)가 이를 시행 — IDH 돌연변이 등급 4 는 「성상세포종, IDH-mutant, 등급 4」(예전 IDH-mutant 교모세포종) — 해리슨 22판이 2021 WHO 분류로 이렇게 적는다 [[harrison-22: 95장 p.717–718]] / 왜 다른가: 해리슨 21판 집필이 WHO 2021 발표 전후라 예고형으로 서술 / 시험에서는: KMLE·USMLE 모두 영상·임상 진단은 「glioblastoma」, 분자 분류를 물으면 IDH-wildtype 이 교모세포종이다.
+- 농양(뇌실 쪽이 얇은 피막, 확산 제한)은 해리슨 22판 145장 p.1136, 만성 경막밑혈종(볼록면의 초승달 모양 혈종)은 454장 p.3572 로 대조했다. 뇌경색의 아급성기 이랑 조영은 해리슨에서 찾지 못했다 — [[?osborn-brain]] 로 남긴다.

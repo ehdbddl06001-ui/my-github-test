@@ -4,7 +4,7 @@ type: concept
 topic: Endocrinology
 see_also: [Pathology, Physiology]
 date: 2026-09-23
-updated: 2026-11-26
+updated: 2026-12-11
 roots: [cn.physio.thyroid-hormone-synthesis.tsh-follicle]
 version: 3
 outline: h382            # 해리슨 21판 382장 Thyroid Gland Physiology and Testing(내분비내과 책)
@@ -34,6 +34,15 @@ criteria:
     basis: current
     exams: [kmle, usmle]
 sources:
+  - id: katzung-14
+    org: "McGraw-Hill"
+    title: "Basic & Clinical Pharmacology, 14th ed. — Ch 37 Hypothalamic & Pituitary Hormones · Ch 40 Gonadal Hormones · Ch 42 Agents That Affect Bone Mineral Homeostasis"
+    kind: textbook
+    year: 2018
+    citation: "Katzung BG (ed). Basic & Clinical Pharmacology, 14e. McGraw-Hill; 2018. 38장 p.688 · 40장 p.725"
+    checked_at: 2026-12-11
+    checked: "본문 대조(PC, 드라이브 PDF — 2026-12-11 미대조 표시 보강). p.688: T4·T3 는 주로 TBG 에 가역 결합, 유리형은 T4 0.04 %·T3 0.4 %. p.725: 에스트로겐이 간에 작용해 트랜스코르틴·TBG·SHBG·트랜스페린 등 순환 단백이 늘어 총 티록신 등이 오른다(TBG 의 간 생산을 뒷받침). 「간에서 만든다」를 직접 쓴 문장은 아니다"
+    verified: text
   - id: harrison-21
     org: "McGraw Hill"
     title: "Harrison's Principles of Internal Medicine, 21st ed. — Chapter 382: Thyroid Gland Physiology and Testing"
@@ -73,7 +82,7 @@ tables:
       - ["갑상샘과산화효소(TPO)", "여포세포 정단막 [[harrison-21: 382장 p.2927]]", "내강 쪽 세포 경계를 따라 얇은 선, 콜로이드는 음성", "요오드 산화·유기화, 요오드타이로신 짝지음 [[harrison-21: 382장 p.2927]]", "자가면역 갑상샘병 항체의 표적 [[harrison-21: 382장 p.2932]]"]
       - ["나트륨-요오드 공동수송체(NIS)", "여포세포 기저측막 [[harrison-21: 382장 p.2927]]", "혈관 쪽 세포 경계를 따라 선", "요오드를 세포 안으로 능동 흡수 [[harrison-21: 382장 p.2927]]", "방사성요오드 스캔·치료·암 제거의 근거 [[harrison-21: 382장 p.2927]]"]
       - ["칼시토닌", "여포 사이에 흩어진 C 세포(신경능선 유래) [[harrison-21: 382장 p.2926]]", "소수 세포의 세포질에 점상, 콜로이드 음성", "혈중 칼슘 저하(사람에서 역할 작음) [[harrison-21: 382장 p.2926]]", "수질암과 관련 [[harrison-21: 382장 p.2926]]"]
-      - ["티록신결합글로불린(TBG)", "혈장 운반단백(간 합성 [[?guyton-14]])", "갑상샘 조직에 염색 없음", "결합 호르몬의 ~80 % 운반 [[harrison-21: 382장 p.2929]]", "에스트로겐·임신에서 증가 → 총 T4 상승 [[harrison-21: 382장 p.2929]]"]
+      - ["티록신결합글로불린(TBG)", "혈장 운반단백(간 합성 [[katzung-14: 40장 p.725]])", "갑상샘 조직에 염색 없음", "결합 호르몬의 ~80 % 운반 [[harrison-21: 382장 p.2929]]", "에스트로겐·임신에서 증가 → 총 T4 상승 [[harrison-21: 382장 p.2929]]"]
     note: "면역조직화학은 단백질의 「위치」를 보여 준다. 저장 단백(내강) · 막단백(선) · 다른 세포의 산물(점상) · 혈장 단백(없음)의 네 갈래로 먼저 나눈다."
   - id: tg-vs-tpo
     title: "타이로글로불린 vs 갑상샘과산화효소 — 같은 정단막 쪽에서 일하지만"
@@ -194,7 +203,7 @@ figures:
 
 **같은 샘의 다른 세포.** C 세포는 신경능선(후새체) 유래로 샘 전체에 흩어져 있고(윗 1/3 과 아래 2/3 경계에 가장 많다) 칼슘을 낮추는 칼시토닌을 만든다. 사람의 칼슘 항상성에서 역할은 작지만 수질암과 관련돼 중요하다 [[harrison-21: 382장 p.2926]].
 
-**혈중 운반.** 분비된 T4·T3 는 TBG·트랜스티레틴·알부민에 붙어 돈다. TBG 는 농도가 낮아도(1–2 mg/dL) 친화도가 높아 결합 호르몬의 약 80 %를 나른다 [[harrison-21: 382장 p.2929]]. TBG 는 간에서 만들어지는 혈장 단백이다 [[?guyton-14]].
+**혈중 운반.** 분비된 T4·T3 는 TBG·트랜스티레틴·알부민에 붙어 돈다. TBG 는 농도가 낮아도(1–2 mg/dL) 친화도가 높아 결합 호르몬의 약 80 %를 나른다 [[harrison-21: 382장 p.2929]]. TBG 는 간에서 만들어지는 혈장 단백이다 — 에스트로겐이 간에 작용하면 TBG 가 늘어난다 [[katzung-14: 40장 p.725]].
 
 ## 가르는 소견 — 갈색이 놓인 자리
 면역조직화학은 항체가 단백질이 **있는 자리**에 갈색(DAB)을 남기고, 헤마톡실린이 핵을 파랗게 물들인다. 그래서 단백질의 위치 = 염색 양상이다.

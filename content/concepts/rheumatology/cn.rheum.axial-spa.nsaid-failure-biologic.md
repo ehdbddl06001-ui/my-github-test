@@ -4,8 +4,8 @@ type: concept
 topic: Rheumatology
 see_also: [Ophthalmology, Gastroenterology]
 date: 2026-09-23
-updated: 2026-10-14
-version: 3
+updated: 2026-12-11
+version: 4
 outline: h362            # 해리슨 21판 362장 Spondyloarthritis
 confidence: medium
 review_status: unreviewed
@@ -76,9 +76,10 @@ sources:
     citation: "Ramiro S, Nikiphorou E, Sepriano A, et al. Ann Rheum Dis 2023;82(1):19-34"
     doi: "10.1136/ard-2022-223296"
     url: "https://doi.org/10.1136/ard-2022-223296"
-    checked_at: 2026-09-23
-    checked: "서지만 확인(원문 미대조 — 이 컨테이너는 PubMed·doi 접근 차단). NSAID 시도 기간·ASDAS 문턱 수치는 대조하지 못했다"
-    verified: citation
+    pmid: "36270658"
+    checked_at: 2026-12-11
+    checked: "초록 대조(PubMed 36270658) — 권고 9: ASDAS ≥2.1, NSAID 두 가지 이상 실패, CRP 상승 · 천장관절 MRI 염증 · 방사선 천장관절염 중 하나가 있으면 bDMARD(TNF · IL-17 억제제) 또는 tsDMARD(JAK 억제제), 현재 관행은 TNF · IL-17 억제제로 시작; 권고 10 재발 포도막염 · IBD 는 TNF 단클론항체, 건선은 IL-17 억제제. NSAID 시도 기간은 초록에 없고 본문(ard.bmj.com)은 접근이 막혀 보지 못했다"
+    verified: abstract
 tables:
   - id: axspa-drug-roles
     title: "축성 척추관절염 — 약마다 맡는 자리"
@@ -132,7 +133,7 @@ diagram_notes:
   - "말초관절염 갈래의 설파살라진은 축성 증상에는 효과가 없다 [[harrison-21: 362장 p.2796]]."
   - "생물학제는 동반 질환으로 고른다 — 포도막염·염증성 장질환이면 단클론 TNF 억제제(에타너셉트는 포도막염 보고, IL-17A 는 장질환 무효) [[harrison-21: 362장 p.2796]]."
   - "메토트렉세이트·경구 스테로이드는 어느 갈래에도 없다 — 축성 증상에 이득이 확인되지 않았다 [[harrison-21: 362장 p.2796]]."
-  - "JAK 억제제(토파시티닙·우파다시티닙)도 임상시험에서 효과를 보였다 [[harrison-21: 362장 p.2796]]. 지침상 위치는 원문 미대조 [[?asas-eular-2022]]."
+  - "JAK 억제제(토파시티닙·우파다시티닙)도 임상시험에서 효과를 보였다 [[harrison-21: 362장 p.2796]]. ASAS-EULAR 2022 는 JAK 억제제를 생물학제와 같은 권고 9 의 자리에 두되, 현재 관행은 TNF·IL-17 억제제부터 시작이라고 적는다 [[asas-eular-2022: 초록 · 권고 9]]."
   - "첫 TNF 억제제에 반응했다가 효과를 잃은 경우에는 두 번째 TNF 억제제가 효과적일 수 있다(원발 실패보다) [[harrison-21: 362장 p.2795]]."
 checks:
   - q: "축성 척추관절염에서 생물학제로 넘어가는 조건은?"
@@ -213,7 +214,7 @@ figures:
 
 ## 권고와 예외
 - 생물학제 금기: 활동성 감염, 다발경화증, 혈액암·루푸스 병력 [[harrison-21: 362장 p.2795]].
-- NSAID 시도 기간·활동성 점수 문턱(ASDAS 등)은 지침 원문을 대조하지 못했다 [[?asas-eular-2022]].
+- ASAS-EULAR 2022 권고 9 의 문턱: ASDAS ≥2.1 + NSAID 두 가지 이상 실패 + CRP 상승 · 천장관절 MRI 염증 · 방사선 천장관절염 중 하나 [[asas-eular-2022: 초록 · 권고 9]].
 
 ## 시험 쟁점 — 충돌·맥락·새 근거
 - 해당 없음(대조: 해리슨 362장 p.2791~2796)

@@ -4,8 +4,8 @@ type: concept
 topic: Dermatology
 see_also: [Rheumatology, Infectious Disease, Gastroenterology]
 date: 2026-09-23
-updated: 2026-09-29
-version: 3
+updated: 2026-12-11
+version: 4
 outline: h58            # 기본틀 슬롯(content/outline/subjects.yaml)
 confidence: medium
 review_status: unreviewed
@@ -20,12 +20,12 @@ summary:
   - "시험 단서: 양 정강이 앞의 아프고 붉은 결절, 궤양·흉터 없음, 발열·관절통 ± (erythema nodosum)."
   - "왜: 병변 안에 균·종양이 없는 반응성 격막성 지방층염(septal panniculitis)이라 원인이 병의 본체다."
   - "원인: 연쇄구균·상기도 감염, 사르코이드증, 염증성 장질환, 약물(경구피임약·설폰아마이드·페니실린), 결핵."
-  - "치료는 원인 치료 + 안정·다리 올리기·NSAID. 감염·결핵 배제 전 전신 스테로이드는 쓰지 않는다."
+  - "치료는 원인 치료 + 안정·병변 자극 피하기·NSAID. 감염·결핵 배제 전 전신 스테로이드는 쓰지 않는다."
 pitfalls:
   - contrast: "「붉고 아픈 피부 결절 = 국소 스테로이드」 vs 결절홍반"
     point: "결절홍반은 피부 병이라기보다 전신 질환의 신호다. 병변을 가라앉히는 국소 치료는 원인을 찾는 일을 대신하지 못하고, 깊은 지방층 병변이라 국소제의 효과도 제한적이다. 치료는 원인 검사 뒤 원인 치료와 NSAID·안정이다."
     exception: "원인 검사를 마친 뒤 증상 완화를 위한 보조 요법은 가능하다 — 단독 치료가 아닐 뿐이다."
-    cites: ["harrison-21", "?schwartz-2007"]
+    cites: ["harrison-21", "schwartz-2007"]
     covers: ["kmle-2026-0169:D"]
   - contrast: "결절홍반 vs 경결홍반(결절성 혈관염)"
     point: "결절홍반은 정강이, 궤양·흉터 없이 낫는다. 경결홍반은 종아리에 흔하고 궤양이 생기거나 흉터가 남으며 결핵균 DNA 와 관련된다 [[harrison-21: 58장 p.397]]."
@@ -39,7 +39,7 @@ criteria:
     kind: 진료 원칙
     population: "결절홍반으로 판단된 환자"
     statement: "원인 질환 없이도 발열·권태·백혈구 증가·관절통이 있을 수 있으나 기저 질환 가능성은 배제해야 한다. 흔한 연관은 연쇄구균 감염·상기도 바이러스 감염·사르코이드증·염증성 장질환과 약물(경구피임약·설폰아마이드·페니실린 등) [[harrison-21: 58장 p.397]]"
-    exceptions: "원인을 끝내 못 찾는 특발성도 흔하다 — 검사를 했는데 음성이면 대증치료로 경과를 본다 [[?schwartz-2007]]"
+    exceptions: "원인을 끝내 못 찾는 특발성도 흔하다(최대 55 %) — 검사를 했는데 음성이면 대증치료로 경과를 본다 [[schwartz-2007: 표 2 · 치료]]"
     source: harrison-21
     basis: current
     exams: [kmle, usmle]
@@ -75,7 +75,7 @@ diagram:
     - {id: ev, kind: alert, text: "경결홍반 의심 — 깊은 생검·결핵 검사"}
     - {id: workup, kind: step, text: "결절홍반 → 원인 검사(표)"}
     - {id: cause, kind: decision, text: "원인을 찾았나?"}
-    - {id: treat, kind: end, text: "원인 치료 + 안정·다리 올리기·NSAID"}
+    - {id: treat, kind: end, text: "원인 치료 + 안정·자극 피하기·NSAID"}
     - {id: idio, kind: end, text: "특발성 — 대증치료로 경과 관찰"}
   edges:
     - {from: start, to: site}
@@ -136,9 +136,10 @@ sources:
     year: 2007
     citation: "Am Fam Physician 2007;75(5):695-700"
     pmid: "17375516"
-    checked_at: 2026-09-23
-    checked: "서지만 — 이 컨테이너에서 PubMed·원문 접근이 막혀 대조하지 못함(특발성 비율·대증치료 서술은 미대조)"
-    verified: citation
+    url: "https://www.aafp.org/pubs/afp/issues/2007/0301/p695.html"
+    checked_at: 2026-12-11
+    checked: "본문 대조(PC, AAFP 누리집 본문 — 2026-12-11 미대조 표시 보강). 표 2: 특발성 최대 55 %, 본문 「대개 특발성」; 치료: 가장 중요한 것은 기저 질환 치료, 안정·병변 자극 피하기, 통증은 NSAID(크론병 연관이면 악화 우려로 피함), 요오드화칼륨, 전신 스테로이드는 감염·패혈증 위험·악성 종양을 배제한 뒤; 경과: 저절로 끝나며 완전히 낫기까지 약 1–2개월, 위축·흉터 없음. 다리 올리기는 이 글에 없다"
+    verified: text
 figures:
 - id: f1
   file: docs/assets/figures/pmc-pmc13181270_figure1.jpg
@@ -177,11 +178,11 @@ figures:
 
 ## 선택 — 원인을 찾는 검사
 - 원인 무리별로 먼저 할 검사를 고른다(표). 흉부 X선은 사르코이드증(양측 폐문 림프절)과 결핵을 찾는다.
-- 원인을 치료하고(연쇄구균이면 항생제, 약물이면 중단), 병변에는 안정·다리 올리기·NSAID 등 대증치료를 한다 [[?schwartz-2007]]. 결절은 대개 수주에 걸쳐 저절로 가라앉는다.
-- 결핵·감염을 배제하기 전 전신 스테로이드는 쓰지 않는다.
+- 원인을 치료하고(연쇄구균이면 항생제, 약물이면 중단), 병변에는 안정·자극 피하기·NSAID 등 대증치료를 한다(크론병에 동반되면 NSAID 는 피한다) [[schwartz-2007: 치료]]. 결절은 대개 저절로 가라앉지만 완전히 낫기까지 1~2개월 걸리고 흉터는 남기지 않는다 [[schwartz-2007: 치료]].
+- 결핵·감염(패혈증 위험)·악성 종양을 배제하기 전 전신 스테로이드는 쓰지 않는다 [[schwartz-2007: 치료]].
 
 ## 권고와 예외
-- 원인 검사를 해도 원인을 못 찾는 특발성이 적지 않다 [[?schwartz-2007]] — 음성이면 대증치료로 경과를 본다.
+- 원인 검사를 해도 원인을 못 찾는 특발성이 적지 않다(최대 55 %) [[schwartz-2007: 표 2]] — 음성이면 대증치료로 경과를 본다.
 - 국소 스테로이드는 원인 검사를 대신하지 않는다.
 
 ## 시험 쟁점 — 충돌·맥락·새 근거
