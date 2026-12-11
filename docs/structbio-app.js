@@ -2,7 +2,7 @@
 
    네 칸: 📚 학습(6단계 모듈) · 🧪 임상 케이스 · 🛠 실전(워크벤치) · 🗂 내 실행 로그.
    글은 docs/structbio.js(window.MEDKOS_STRUCTBIO)에서, 3D 좌표는 docs/assets/structbio/<열쇠>.json 에서 그때그때 받는다.
-   진도 · 북매 · 메모는 localStorage.medkos_structbio 에 두고 tracks-sync.js 의 structbio 영역이 암호화해 기기 사이를 맞춘다.
+   진도 · 책갈피 · 메모는 localStorage.medkos_structbio 에 두고 tracks-sync.js 의 structbio 영역이 암호화해 기기 사이를 맞춘다.
    필기는 structbio-ink.js 가 잇는다(이 파일은 단추를 숨겨서 그려 두고 data-bk 로 덩이 이름표를 붙인다).
    색은 style.css 변수만 쓴다. 읽는 순서: structbio.js → synckey.js → tracks-sync.js → structbio-3d.js → 이 파일 → ink.js → structbio-ink.js → pwa.js */
 (function () {
@@ -566,7 +566,7 @@
       (d.updated ? " · " + esc(d.updated) : "") + "</span></div>" +
       '<p class="sb-labrow"><button type="button" class="sb-b' + (p.read[d.id] ? " on" : "") + '" data-read="' + esc(d.id) + '">' +
       (p.read[d.id] ? "✔ 읽음" : "읽음으로 표시") + "</button>" +
-      '<button type="button" class="sb-b' + (p.marks[d.id] ? " on" : "") + '" data-mark="' + esc(d.id) + '">' + (p.marks[d.id] ? "★ 북매" : "☆ 북매") + "</button>" +
+      '<button type="button" class="sb-b' + (p.marks[d.id] ? " on" : "") + '" data-mark="' + esc(d.id) + '">' + (p.marks[d.id] ? "★ 책갈피" : "☆ 책갈피") + "</button>" +
       '<button type="button" class="sb-b sb-ink-b" data-ink="' + esc(d.id) + '" hidden>✍ 이 글에 필기</button>' +
       '<button type="button" class="sb-b" data-prompt="' + esc(d.id) + '">🤖 Claude에게 구조 해석 질문 복사</button>' +
       '<button type="button" class="sb-b" data-tab="learn">← 목록</button></p>';
@@ -652,7 +652,7 @@
     }).join("") + '<span class="sb-sp"></span>' +
       '<label class="sb-note" for="sbMode">색</label><select class="sb-sel" id="sbMode">' +
       Object.keys(MODE_KO).map(function (m) { return '<option value="' + m + '"' + (ST.mode === m ? " selected" : "") + ">" + MODE_KO[m] + "</option>"; }).join("") +
-      "</select></div>";
+      '</select><button type="button" class="sb-b sb-reset" id="sbReset" title="처음 각도로" aria-label="구조를 처음 각도로">↺</button></div>';
     var left = d ? renderDoc(d) : ST.tab === "bench" ? renderBench() : ST.tab === "runs" ? renderRuns() : renderLearn();
     var side = '<aside class="sb-side" id="sbSide">' +
       '<div class="sb-stage"><canvas id="sbCanvas" tabindex="0" role="img" aria-label="단백질 3D 구조 — 끌어 돌리고 휠로 확대, 잔기를 누르면 설명"></canvas>' +
@@ -706,8 +706,9 @@
   function go(id) { if ((location.hash || "").replace(/^#/, "") === id) route(); else location.hash = id; }
 
   root.addEventListener("click", function (e) {
-    var t = e.target.closest ? e.target.closest("[data-tab],[data-view],[data-read],[data-mark],[data-prompt],[data-goal],[data-seqof],#sbSeqGo,#sbNoteSave,#sbCmdCopy") : null;
+    var t = e.target.closest ? e.target.closest("[data-tab],[data-view],[data-read],[data-mark],[data-prompt],[data-goal],[data-seqof],#sbSeqGo,#sbNoteSave,#sbCmdCopy,#sbReset") : null;
     if (!t) return;
+    if (t.id === "sbReset") { if (view) view.reset(); return; }   // 자판이 없는 기기에는 0 키 대신 이 단추뿐이다
     if (t.dataset.tab) { ST.tab = t.dataset.tab; ST.id = ""; if (location.hash) location.hash = t.dataset.tab; else render(); return; }
     if (t.dataset.view) { openView(t.dataset.view); return; }
     if (t.dataset.read) {

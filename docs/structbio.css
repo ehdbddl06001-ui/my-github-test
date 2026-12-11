@@ -116,3 +116,6 @@
   .sb-card{padding:11px 12px}
   .sb-doc{font-size:14px}
 }
+
+/* 자판이 없는 기기를 위한 되돌리기 — 손가락으로 누를 만한 크기 */
+.sb-reset{min-width:36px; min-height:34px; padding:4px 9px; font-size:15px; line-height:1.1}

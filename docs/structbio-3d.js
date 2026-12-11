@@ -345,7 +345,8 @@ var MEDKOS_SB3D = (function () {
       return [e.clientX - r.left, e.clientY - r.top];
     }
     canvas.addEventListener("pointerdown", function (e) {
-      canvas.setPointerCapture(e.pointerId);
+      // 붙잡기가 안 되는 기기 · 상황이 있다. 거기서도 끌기는 되어야 하므로 실패를 삼킨다.
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* 붙잡기 없이도 돈다 */ }
       drag = { p: at(e), id: e.pointerId, moved: 0, pan: e.shiftKey || e.button === 2 };
     });
     canvas.addEventListener("pointermove", function (e) {
