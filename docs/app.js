@@ -1025,6 +1025,7 @@ function renderToday() {
     const k = studyStreak(days, todayStr());
     st.textContent = `오늘 ${k.today}문항 · 최근 7일 ${k.week}문항` + (k.streak > 1 ? ` · ${k.streak}일째 이어 푸는 중` : "");
   }
+  if (window.MEDKOS_WEEKLY) MEDKOS_WEEKLY.homeLine($("todayBox"));   // 이번 주 한 줄 + 주간 리포트 열기(weekly.js)
   renderExtTracks();
 }
 // 「12월 21일」
@@ -2082,6 +2083,7 @@ function matchSubjectOption(subj) {
 function renderAnalytics() {
   ["setup", "quiz", "result", "wrongbook", "review"].forEach((s) => { if ($(s)) hide($(s)); });
   show($("analytics"));
+  if (window.MEDKOS_WEEKLY) MEDKOS_WEEKLY.mount();   // 주간 리포트(weekly.js) — 맨 위 한 구역
   const body = $("anBody");
   if (!body) return;
   if (typeof MEDKOS_ANALYTICS !== "object" || !MEDKOS_ANALYTICS.render) {

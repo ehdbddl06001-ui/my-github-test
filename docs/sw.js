@@ -18,7 +18,7 @@ const CHUNKS = "medkos-chunks-v1";   // 문항 · 정리본 조각 — VERSION �
 const DATA_TIMEOUT_MS = 8000;   // 이 시간 안에 네트워크 응답이 없으면 캐시로 먼저 보여 준다
 const SHELL = [
   "./", "./index.html", "./style.css", "./theme.js", "./app.js", "./ink.js", "./learn.js", "./learn-store.js", "./synckey.js", "./tracks-sync.js", "./pwa.js", "./manifest.webmanifest",
-  "./zoom.js", "./analytics.js",
+  "./zoom.js", "./analytics.js", "./weekly.js",
   "./papers.html", "./papers-app.js", "./ailab.html", "./ailab-app.js",
   "./research.html", "./research.css", "./research-app.js",
   "./ailab-basics.html", "./ailab-basics.css", "./ailab-basics-app.js", "./ailab-labs.js", "./ailab-labs-2.js", "./ailab-labs-3.js", "./ailab-labs-4.js",
