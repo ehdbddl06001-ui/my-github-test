@@ -30,13 +30,15 @@
   (D.lenses || []).forEach(function (l) { LENS[l.key] = l; LENS_KEYS.push(l.key); });
   var MAPS = {};
   (D.maps || []).forEach(function (m) { MAPS[m.id] = m; });
-  var MODES = [["sky", "🌌 지식 성좌"], ["ladder", "🪜 추상화 사다리"], ["mind", "🧭 추론 마인드맵"]];
+  var MODES = [["sky", "🌌 지식 성좌"], ["struct", "🧲 원리·구조 거리"], ["ladder", "🪜 추상화 사다리"], ["mind", "🧭 추론 마인드맵"]];
+  var layoutFor = MEDKOS_CZ_LAYOUT.layoutCache(), structure = null;
   var Q = E._core, R = MEDKOS_CZ_RESEARCH, HALF = Math.PI / 2;
   var catalog = new Map(D.nodes.map(function (n) { return [n.id, n]; }));
   var allFacts = R.factIndex(D, null), facts = allFacts;
   var VIEW_Q = { sky: Q.qMul(Q.qAxis([1, 0, 0], 0.32), Q.qAxis([0, 1, 0], -0.5)), ladder: Q.qAxis([1, 0, 0], 0.28 - HALF), mind: Q.qMul(Q.qAxis([1, 0, 0], 0.42), Q.qAxis([0, 1, 0], -0.62)) };
 
-  var ST = { scope: "research", expand: false, isolated: false, year: null, design: "all", mode: "sky", core: false, night: false, drawer: false, expanded: new Set(), sel: "", center: "", topic: "", star: false, mine: false, wrong: false, q: "", kinds: {}, draft: {},
+  VIEW_Q.struct = Q.qMul(Q.qAxis([1, 0, 0], 0.48), Q.qAxis([0, 1, 0], -0.72));
+  var ST = { scope: "research", expand: false, principle:false, isolated: false, year: null, design: "all", mode: "sky", core: false, night: false, drawer: false, expanded: new Set(), sel: "", center: "", topic: "", star: false, mine: false, wrong: false, q: "", kinds: {}, draft: {},
              ask: "", path: null, pathFact: true, pathLens: false };
   KIND_ORDER.forEach(function (k) { ST.kinds[k] = true; });
 
@@ -218,16 +220,18 @@
       var hyp = e.kind === "hypothesis";
       padj[e.a].push({ to: e.b, e: k, hyp: hyp }); padj[e.b].push({ to: e.a, e: k, hyp: hyp });
     });
-    M = { nodes: nodes, idx: idx, edges: edges, adj: adj, padj: padj };
+    // 번들의 tier는 모든 가설을 포함한다. 화면에서는 선택한 범위의 차수만 반영한다.
+    var core = nodes.map(function (n, i) { return n.kind !== "paper" || !!n.landmark || adj[i].length >= 2; });
+    M = { nodes: nodes, idx: idx, edges: edges, adj: adj, padj: padj, core:core };
     if (crossGraph && !cross.hidden) renderCross();
     if (ST.sel && idx[ST.sel] === undefined) { ST.sel = ""; lastMode = ""; }
     if (ST.center && idx[ST.center] === undefined) ST.center = "";
-    view.setData(nodes.map(function (n) {
+    view.setData(nodes.map(function (n, i) {
       var r = KIND_R[n.kind] || 2;
       if (n.kind === "paper" && n.citations) r += Math.min(1.6, Math.log(1 + n.citations) / 5);
-      return { r: r, debut: ST.year != null && n.kind === "paper" && n.year === ST.year, core: n.tier === "core", c: KIND_COLOR[n.kind] || "mute", shape: n.kind === "paper" && n.landmark ? "star" : (KIND_SHAPE[n.kind] || "dot"),
+      return { r: r, debut: ST.year != null && n.kind === "paper" && n.year === ST.year, core: core[i], c: KIND_COLOR[n.kind] || "mute", shape: n.kind === "paper" && n.landmark ? "star" : (KIND_SHAPE[n.kind] || "dot"),
                label: short(n.title, 30), big: ST.expand && (n.kind === "lens" || n.kind === "free") };
-    }), edges.map(function (e) { return { a: e.a, b: e.b, hyp: e.kind === "hypothesis" }; }));
+    }), edges.map(function (e) { return { a:e.a, b:e.b, hyp:e.kind === "hypothesis", principle:e.rel === "principle" }; }));
   }
   function nodeOf(id) { var i = M.idx[id]; return i === undefined ? null : M.nodes[i]; }
 
@@ -261,7 +265,7 @@
     return [p[0] / h * r * LADDER_R, p[1] / h * r * LADDER_R, z];
   }
   var REF_ID = /paper-\d{4}-\d{4}|cn\.[a-z0-9-]+\.[a-z0-9-]+\.[a-z0-9-]+|genomics-(?:ch|p)\d{2}|ailab-basics-\d{2}|paper-prep-\d{2}|rs-\d{4}-\d{4}|sb-(?:mod|case)-\d{2}|sb-run-\d{4}-\d{4}/g;
-  /* 어떤 노드가 어느 렌즈에 닿아 있는가 — 렌즈 꼭짓점과 이어진 엣지(math_lenses · 7단계 수학 카드 · 렌즈 낱말 · 본문의 렌즈 언급). */
+  /* 현재 범위에서 렌즈 꼭짓점에 직접 닿는 선만 본다. */
   function lensesOf(i) {
     var out = [];
     (M.adj[i] || []).forEach(function (k) {
@@ -349,13 +353,13 @@
   }
   function passes(n, mineIds, nearby) {
     if (n.id === ST.sel) return true;
-    if (n.kind === "lens" && ST.expand) return true;
+    if (n.kind === "lens" && (ST.expand || ST.mode === "struct")) return true;
     if (!ST.kinds[n.kind]) return false;
     if (n.kind === "hyp") return ST.sel === n._map;          // 카드의 가설 가지는 그 카드를 골랐을 때만
     if (ST.topic && n.topic !== ST.topic && n.kind !== "mine" && n.kind !== "free") return false;
     if (ST.star && n.kind === "paper" && !n.landmark) return false;
     if (ST.mine && !mineIds[n.id]) return false;
-    if (ST.core && n.tier === "ambient" && !nearby.has(n.id) && !mineIds[n.id]) return false;
+    if (ST.core && !M.core[M.idx[n.id]] && !nearby.has(n.id) && !mineIds[n.id]) return false;
     if (ST.wrong && !WZ.show.has(n.id)) return false;            // 「오답 · 복습 지도」 — 약점 단원과 그 뿌리 · 논문 · 구조화학만
     return true;
   }
@@ -651,7 +655,7 @@
           html += "</li>";
         });
         html += "</ol>";
-        if (ST.mode === "mind") html += '<p class="cz-why">길은 「지식 성좌」 · 「추상화 사다리」 보기에서 밝게 보인다.</p>';
+        if (ST.mode === "mind") html += '<p class="cz-why">길은 지식 성좌, 원리·구조 거리, 추상화 사다리에서 강조됩니다.</p>';
       }
       html += '<div class="cz-actions">' + (PATH.none ? "" : '<button type="button" id="czAddPath">' + (ST.path.cross ? "+ 교차 근거 바구니 담기" : "+ 경로 전체 담기") + '</button>') +
         '<button type="button" data-act="pathclear">길 지우기</button></div>';
@@ -673,6 +677,20 @@
     for (i = 0; i < 48; i++) pts.push([Math.cos(Math.PI * 2 * i / 48) * r, Math.sin(Math.PI * 2 * i / 48) * r, z]);
     return pts;
   }
+  function structuralPositions(on, pos, guides) {
+    // 연대기·설계는 rebuild에서, 주제·종류·노트·경로는 apply에서 걸러진다.
+    var nodes = M.nodes.filter(function (_, i) { return on[i]; }), edges = [];
+    M.edges.forEach(function (e) {
+      if (on[e.a] && on[e.b]) edges.push({ a:M.nodes[e.a].id, b:M.nodes[e.b].id, rel:e.rel, kind:e.kind });
+    });
+    var layout = layoutFor(nodes, edges, D.lenses);
+    nodes.forEach(function (n) { pos[M.idx[n.id]] = layout.positions.get(n.id); });
+    D.lenses.forEach(function (lens) {
+      var pole = layout.positions.get("lens:" + lens.key);
+      if (pole) guides.push({ pts:[[0,0,0],pole], label:lens.ko, at:pole.map(function (x) { return x * 1.13; }), pole:true });
+    });
+    return layout;
+  }
   function apply(animate, keepBar) {
     var pos = [], on = [], guides = [], mineIds = ST.scope === "research" ? myNoteIds() : {}, fit = ST.mode !== lastMode;
     computePath();
@@ -693,7 +711,11 @@
       });
       M.nodes.forEach(function (n, i) { on[i] = passes(n, mineIds, nearby); pos[i] = ST.mode === "ladder" ? ladderPos(n) : skyPos(n); });
       if (PATH && !PATH.none) PATH.nodes.forEach(function (i) { on[i] = true; });   // 길 위의 점은 거르기와 상관없이 보인다
-      if (ST.mode === "ladder") {
+      if (ST.mode === "struct") {
+        var active = structuralPositions(on, pos, guides);
+        if (active !== structure) fit = true;
+        structure = active;
+      } else if (ST.mode === "ladder") {
         (D.layers || []).forEach(function (name, l) {
           if (!M.nodes.some(function (n, i) { return on[i] && n.layer === l; })) return;
           var z = (l - 2) * LADDER_GAP;
@@ -706,7 +728,7 @@
     }
     view.setNight(ST.night);
     view.setGuides(guides);
-    view.setLayout(pos, on, { animate: animate, fit: fit, q: VIEW_Q[ST.mode] });
+    view.setLayout(pos, on, { animate: animate, fit: fit, q: VIEW_Q[ST.mode], struct:ST.mode === "struct" });
     lastMode = ST.mode;
     view.setMatches(map);
     if (ST.scope === "study" && WZ.loaded) view.setMarks(wrongMarks());
@@ -729,7 +751,10 @@
     persistRoute();
   }
   function persistRoute() {
-    var h = "#scope=" + ST.scope + (ST.expand ? "&layer=expand" : "") + (ST.design === "all" ? "" : "&design=" + ST.design) + (ST.year != null ? "&year=" + ST.year : "") + (ST.sel ? "&node=" + encodeURIComponent(ST.sel) : "");
+    var h = "#scope=" + ST.scope + (ST.expand ? "&layer=expand" : ST.principle ? "&layer=principle" : "") +
+      (ST.mode === "sky" ? "" : "&mode=" + ST.mode) + (ST.isolated ? "&isolated=1" : "") +
+      (ST.design === "all" ? "" : "&design=" + ST.design) + (ST.year != null ? "&year=" + ST.year : "") +
+      (ST.sel ? "&node=" + encodeURIComponent(ST.sel) : "");
     try { history.replaceState(null, "", location.pathname + location.search + h); } catch (e) { /* file:// */ }
   }
   var hud = document.getElementById("czHud"), HUD_HELP = "끌기 회전 · 휠/두 손가락 확대 · Shift+끌기 이동 · 두 번 누르면 그 점으로";
@@ -765,6 +790,7 @@
     if (lab.open) lab.close();
     document.getElementById("czTools").hidden = scope !== "research";
     ST.expand = scope === "research" && expand;
+    ST.principle = false;
     ST.mode = "sky"; ST.center = ST.sel = ST.topic = ST.ask = ST.q = "";
     ST.isolated = ST.star = ST.mine = ST.core = ST.wrong = ST.drawer = false;
     ST.path = null; ST.pathFact = true; ST.pathLens = false;
@@ -780,10 +806,12 @@
       switchSpace(t.dataset.scope, false);
       rebuild(); select("", false);
     } else if (t.dataset.layer) {
-      var id = ST.sel, design = ST.design, isolated = ST.isolated;
-      switchSpace("research", t.dataset.layer === "expand");
-      ST.design = design; ST.isolated = isolated;
-      rebuild(); select(id, false);
+      stopTime();
+      ST.principle = t.dataset.layer === "principle" && !ST.principle;
+      ST.expand = t.dataset.layer === "expand";
+      ST.path = null; ST.pathFact = true; ST.pathLens = false;
+      if (ST.mode === "mind" && !ST.expand) ST.mode = "sky";
+      rebuild(); select(ST.sel, false);
     }
   });
   function topics() {
@@ -801,10 +829,14 @@
     var study = ST.scope === "study", counts = {};
     spaces.querySelectorAll("[data-scope]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.scope === ST.scope)); });
     document.getElementById("czLayers").hidden = study;
-    spaces.querySelectorAll("[data-layer]").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.layer === "expand") === ST.expand)); });
+    var layer = ST.expand ? "expand" : ST.principle ? "principle" : "verified";
+    spaces.querySelectorAll("[data-layer]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.layer === layer)); });
     M.nodes.forEach(function (n) { counts[n.kind] = (counts[n.kind] || 0) + 1; });
     var html = '<div class="cz-row cz-commands"><div class="cz-modes" role="tablist" aria-label="보기">';
-    MODES.forEach(function (m) { if (!ST.expand && m[0] === "mind") return; html += '<button type="button" role="tab" data-mode="' + m[0] + '" aria-selected="' + (ST.mode === m[0]) + '">' + commandLabel(m[1]) + "</button>"; });
+    MODES.forEach(function (m) {
+      if ((!ST.expand && m[0] === "mind") || (study && m[0] === "struct")) return;
+      html += '<button type="button" role="tab" data-mode="' + m[0] + '" title="' + m[1] + '" aria-selected="' + (ST.mode === m[0]) + '">' + commandLabel(m[1]) + "</button>";
+    });
     html += '</div><input type="search" id="czQ" class="cz-q" placeholder="/  제목 · id · 태그" value="' + esc(ST.q) + '" aria-label="노드 찾기" />';
     if (study) {
       html += '<button type="button" class="cz-tog" data-tog="wrong" aria-pressed="' + ST.wrong + '">' +
@@ -829,11 +861,12 @@
       }).join("") + '</div>';
     html += '<div class="cz-row cz-kinds" aria-label="종류">';
     KIND_ORDER.forEach(function (k) {
-      if (!counts[k] || (k === "lens" && ST.expand)) return;
+      if (!counts[k] || (k === "lens" && (ST.expand || ST.mode === "struct"))) return;
       html += '<button type="button" class="cz-chip" data-kind="' + k + '" aria-pressed="' + !!ST.kinds[k] + '"><span class="cz-dot" data-c="' + KIND_COLOR[k] + '"></span>' + esc(KIND_NAME[k] || k) + ' <span class="cz-n">' + counts[k] + "</span></button>";
     });
     html += '<span class="cz-key"><span class="cz-line"></span>사실' +
       (ST.expand ? ' <span class="cz-line hyp"></span>가설' : "") +
+      (ST.expand || ST.principle ? ' <span class="cz-line hyp cz-principle"></span>정량 원리 가설' : "") +
       (study ? ' <span class="cz-ring one"></span>오답 · 복습 <span class="cz-ring two"></span>확신한 오답' : "") + '</span></div></div>';
     if (ST.wrong && WZ.loaded && !WZ.weak.length) html += '<div class="cz-row"><span class="cz-badge">' + (WZ.answers ? "지금 켤 오답 · 복습 단원이 없다" : NO_LOG) + "</span></div>";
     if (ST.mode === "mind") {
@@ -874,7 +907,11 @@
   bar.addEventListener("click", function (e) {
     var t = e.target.closest("button");
     if (!t) return;
-    if (t.dataset.mode) { ST.mode = t.dataset.mode; if (ST.mode === "mind" && ST.sel) ST.center = ST.sel; apply(true); }
+    if (t.dataset.mode) {
+      ST.mode = t.dataset.mode;
+      if (ST.mode === "mind" && ST.sel) ST.center = ST.sel;
+      apply(true); persistRoute();
+    }
     else if (t.dataset.tog === "drawer") {
       ST.drawer = !ST.drawer; renderBar(); bar.querySelector("[data-tog=drawer]").focus();
     } else if (t.dataset.design) {
@@ -1142,7 +1179,7 @@
       basket.close();
       if (!nodeOf(id)) {
         ST.year = null; ST.design = "all";
-        if (card.kind === "prep" || card.kind === "lab" || card.kind === "reasoning") ST.expand = true;
+        if (card.kind === "prep" || card.kind === "lab" || card.kind === "reasoning") { ST.expand = true; ST.principle = false; }
         if (card.kind === "paper") ST.isolated = true;
         rebuild();
       }
@@ -1263,8 +1300,9 @@
       var cross = [], links = 0;
       M.adj[i].forEach(function (k) {
         var e = M.edges[k], other = M.nodes[e.a === i ? e.b : e.a];
+        if (e.kind !== "fact") return;
         if (other.cluster !== n.cluster) cross.push(other.cluster);
-        if (["concept", "basic", "reasoning"].includes(other.kind)) links++;
+        if (other.kind === "concept" || other.kind === "basic") links++;
       });
       if (new Set(cross).size >= 2) bridges.push({ id:n.id, cross:cross.length });
       if (n.kind !== "paper" || !n.topic) return;
@@ -1280,15 +1318,14 @@
       '<p class="cz-meta">현재 범위 · 노드 ' + M.nodes.length + '개 · 사실 연결 ' + M.edges.filter(function (e) { return e.kind === "fact"; }).length + '개</p>';
     var visible = M.nodes.filter(function (n, i) { return n.kind === "paper" && view.isOn(i); });
     html += pyramid(visible) + routeExample();
-    if (holes.length) html += '<h3>🕳 지식의 빈자리 Top 3</h3><p class="cz-meta">정리본' +
-      (ST.expand ? '이나 추론 카드와' : '과') + ' 직접 연결되지 않은 논문이 많은 주제</p>' +
+    if (holes.length) html += '<h3>🕳 지식의 빈자리 Top 3</h3><p class="cz-meta">정리본과 직접 연결된 사실 근거가 없는 논문이 많은 주제</p>' +
       holes.slice(0,3).map(function (t) {
         return '<button data-hole="' + esc(t.topic) + '"><b>' + esc(t.topic) + '</b><small>논문 ' + t.papers +
           '편 · 연결 ' + t.links + '건 · 미연결 ' + t.uncovered + '편</small></button>';
       }).join("");
     if (bridges.length) html += '<h3>🌉 교량 허브 Top 5</h3>' + bridges.slice(0,5).map(function (b) {
       return '<button data-go="' + esc(b.id) + '"><b>' + esc(short(nodeOf(b.id).title, 44)) +
-        '</b><small>다른 묶음과 연결 ' + b.cross + '건</small></button>';
+        '</b><small>다른 묶음과 사실 연결 ' + b.cross + '건</small></button>';
     }).join("");
     return html + "</div>";
   }
@@ -1301,6 +1338,36 @@
       return '<details class="cz-group" open><summary>' + R.groupNames[i] + ' <span class="cz-n">' + items.length +
         '</span></summary>' + edgeList(items) + '</details>';
     }).join("");
+  }
+  function proximityHtml(n, connections) {
+    var html = '<section class="cz-near"><h3>🧲 3D 구조적 최근접 이웃 (다른 과목·학문)</h3>';
+    if (!structure.adj.get(n.id).size) {
+      return html + '<p class="cz-meta">' + (n.kind === "lens" ? "연결이 없는 고정 렌즈 축입니다." :
+        "활성 그래프에서 연결이 없어 외곽 고립층에 배치됨") + '</p></section>';
+    }
+    var rows = MEDKOS_CZ_LAYOUT.nearestCross(structure,n.id);
+    if (!rows.length) return html + '<p class="cz-meta">현재 필터에 다른 과목의 노드가 없습니다.</p></section>';
+    return html + '<p class="cz-meta">거리 값은 현재 3D 배치의 상대 단위입니다. 가까운 위치만으로 의학적 관계를 판단할 수 없습니다.</p>' +
+      '<ol>' + rows.map(function (row) {
+        var path = row.path, other = nodeOf(row.id), reason = "두 걸음 안의 공통 연결 없음", badge = "";
+        if (path) {
+          var via = nodeOf(path.via);
+          if (via) {
+            reason = (path.lens ? "공유 렌즈 · " : "공유 이웃 · ") + short(via.title, 44);
+          } else {
+            var direct = (path.hyp ? connections.hyp : connections.fact).find(function (r) {
+              return r.o.id === other.id && r.rel === path.steps[0].rel;
+            });
+            reason = "직접 연결" + (direct && direct.why ? " · " + direct.why : "");
+          }
+          var principle = path.steps.some(function (e) { return e.rel === "principle"; });
+          badge = path.hyp ? '<span class="cz-badge hyp' + (principle ? ' cz-principle' : '') + '">' +
+            (principle ? "정량 원리 가설" : "가설 포함") + '</span>' : '<span class="cz-fact">사실</span>';
+        }
+        return '<li><button type="button" data-go="' + esc(other.id) + '"><span class="cz-distance">' + row.distance.toFixed(1) +
+          '</span><span><small>' + esc(other.topic || KIND_NAME[other.kind]) + '</small><strong>' + esc(short(other.title,70)) +
+          '</strong><small>' + badge + esc(reason) + '</small></span></button></li>';
+      }).join("") + '</ol></section>';
   }
   function renderSide(hits) {
     if (!side) return;
@@ -1317,13 +1384,18 @@
         html += '<section class="cz-intro"><h2>시험 복습</h2><p class="cz-meta">임상 정리본과 기초 기전, 약점에서 한 걸음으로 이어진 논문과 구조 케이스</p>' +
           (WZ.loaded ? wrongSummary() : '<p>풀이 기록을 읽고 있습니다.</p>');
       } else {
+        if (ST.mode === "struct") html += '<section class="cz-near"><h3>🧲 원리·구조 거리</h3>' +
+          '<p>여섯 수학 렌즈를 기준으로 서로 연결된 카드들이 모입니다. 점을 고르면 다른 과목에서 가까운 카드와 연결 근거를 볼 수 있습니다.</p>' +
+          '<p class="cz-meta">연결이 없는 카드는 외곽에 둡니다. 필터와 연도에 따라 거리가 달라집니다.</p></section>';
+        if (ST.expand || ST.principle) html += '<p class="cz-meta"><span class="cz-badge hyp cz-principle">정량 원리</span> ' +
+          '점선은 용어에서 찾은 모델링 가설입니다. 인과관계를 뜻하지 않습니다.</p>';
         if (ST.year != null && !ST.isolated && !M.nodes.some(function (card) { return card.kind === "paper"; })) {
           html += '<p class="cz-meta">이 시점까지 연결된 논문이 없습니다. 「고립 논문 포함」을 켜면 연결이 없는 논문도 보입니다.</p>';
         }
         html += recommendations();
         html += '<section class="cz-intro"><h3>연결 읽는 법</h3>' +
           '<p class="cz-meta">실선은 저장소의 문서 참조나 용어·통계 일치입니다. 논문 사이의 유사도만으로 인과관계를 판단할 수 없습니다.</p>' +
-          (ST.expand ? '<p><span class="cz-line hyp"></span> 점선은 검증 전 가설입니다.</p>' : "");
+          (ST.expand || ST.principle ? '<p><span class="cz-line hyp"></span> 점선은 검증 전 가설입니다.</p>' : "");
       }
       if (ST.expand && (D.maps || []).length) {
         html += '<h3>추론 마인드맵 카드</h3><ul class="cz-edges">' + D.maps.map(function (m) {
@@ -1369,15 +1441,22 @@
       if (!study && n.id === "lens:prob_info") html += '<button type="button" class="cz-btn" data-act="lab" aria-haspopup="dialog">⚖️ 임상 추론 랩</button>';
       if (!study && catalog.has(n.id)) html += '<div class="cz-actions"><button type="button" id="czAddNode" class="primary">+ 근거 바구니 담기</button></div>';
       if (!study) html += '<p class="cz-meta" id="czBasketStatus" role="status"></p>';
+      var rows = edgeRows(n.id);
+      if (ST.mode === "struct") html += proximityHtml(n, rows);
+      var principles = rows.hyp.filter(function (r) { return r.rel === "principle"; });
+      if (principles.length) {
+        html += '<details class="cz-group cz-principles" open><summary><span class="cz-badge hyp cz-principle">정량 원리</span> ' +
+          '가설 연결 <span class="cz-n">' + principles.length + '</span></summary>' + edgeList(principles) + '</details>';
+        rows.hyp = rows.hyp.filter(function (r) { return r.rel !== "principle"; });
+      }
       if (study && WZ.loaded && (n.kind === "concept" || n.kind === "basic")) html += wrongHtml(n);
       if (ST.expand && MAPS[n.id]) html += mapReader(MAPS[n.id]);
       if (ST.expand) html += askHtml(n);
       if (ST.path && !study) html += pathHtml(n);
       if (!study) html += guideHtml(n) + evidenceHtml(n);
-      var rows = edgeRows(n.id);
       html += '<h3>사실 연결 <span class="cz-n">' + rows.fact.length + "</span></h3>" +
         (study ? edgeList(rows.fact) : groupsHtml(n, rows.fact));
-      if (ST.expand) html += '<h3>가설 연결 <span class="cz-badge hyp">가설</span> <span class="cz-n">' + rows.hyp.length + "</span></h3>" + (rows.hyp.length ? edgeList(rows.hyp) : '<p class="cz-why">이 노드에 닿은 추론 가지가 없다.</p>');
+      if (ST.expand) html += '<h3>' + (principles.length ? "그 밖의 가설 연결" : "가설 연결") + ' <span class="cz-badge hyp">가설</span> <span class="cz-n">' + rows.hyp.length + "</span></h3>" + (rows.hyp.length ? edgeList(rows.hyp) : '<p class="cz-why">이 노드에 닿은 추론 가지가 없다.</p>');
       if (ST.expand && n.kind !== "mine" && n.kind !== "hyp") {
         var mine = branchesOf(n.id);
         html += '<h3>내 추론 가지 <span class="cz-n">' + mine.length + "</span></h3>";
@@ -1490,7 +1569,8 @@
     }
     if (t.dataset.hole) {
       ST.topic = t.dataset.hole; ST.core = ST.star = ST.mine = ST.wrong = false;
-      ST.mode = "sky"; ST.q = ""; ST.drawer = true;
+      if (ST.mode === "mind") ST.mode = "sky";
+      ST.q = ""; ST.drawer = true;
       KIND_ORDER.forEach(function (k) { ST.kinds[k] = true; });
       select("", false); view.reset();
     } else if (t.dataset.act === "expand") {
@@ -1523,7 +1603,7 @@
     } else if (t.dataset.act === "focus" && ST.sel) {
       view.focus(M.idx[ST.sel]);
     } else if (t.dataset.act === "mind" && ST.sel) {
-      ST.mode = "mind"; ST.center = ST.sel; apply(true);
+      ST.mode = "mind"; ST.center = ST.sel; apply(true); persistRoute();
     } else if (t.dataset.act === "copy" && ST.sel) {
       copy(promptFor(nodeOf(ST.sel)), function (ok) {
         var el = document.getElementById("czCopied");
@@ -1545,8 +1625,12 @@
     if (scope === "research" && Object.keys(designs).includes(params.get("design"))) ST.design = params.get("design");
     var cutoff = Number(params.get("year"));
     ST.year = scope === "research" && range && Number.isInteger(cutoff) && cutoff >= range.min && cutoff <= range.max ? cutoff : null;
-    if (mode === "ladder") ST.mode = mode;
-    if (ST.expand && (mode === "mind" || MAPS[id] || id.startsWith("free:"))) { ST.mode = "mind"; ST.center = id; }
+    if (scope === "research") {
+      ST.principle = !ST.expand && params.get("layer") === "principle";
+      ST.isolated = params.get("isolated") === "1";
+    }
+    if (mode === "ladder" || (scope === "research" && mode === "struct")) ST.mode = mode;
+    else if (ST.expand && (mode === "mind" || MAPS[id] || id.startsWith("free:"))) { ST.mode = "mind"; ST.center = id; }
     // 예전 논문 카드 링크로 들어온 경우에만 해당 고립 논문도 바로 연다.
     rebuild();
     if (scope === "research" && card && card.kind === "paper" && facts.by.has(id) && !nodeOf(id)) {
@@ -1582,7 +1666,7 @@
     if (typeof STORE.on === "function") STORE.on(done);
   }
 
-  var openLab = MEDKOS_CZ_BAYES.mount(document.getElementById("czLab"), catalog.get("paper-prep-01"));
+  var openLab = MEDKOS_CZ_BAYES.mount(document.getElementById("czLab"), catalog.get("paper-prep-01"), catalog);
   function launchLab() {
     if (ST.scope === "research") { stopTime(); openLab(); }
   }

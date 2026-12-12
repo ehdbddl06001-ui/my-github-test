@@ -5,12 +5,12 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4857,
+  "total": 4859,
   "byType": {
    "structbio": 11,
    "reasoning": 4,
+   "paper": 1043,
    "concept": 285,
-   "paper": 1041,
    "kmle": 2112,
    "imaging": 983,
    "usmle": 330,
@@ -19,7 +19,7 @@ window.MEDKOS_INDEX = {
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 393,
+   "Cardiology": 394,
    "Nephrology": 293,
    "Infectious Disease": 267,
    "Pediatrics": 258,
@@ -68,9 +68,9 @@ window.MEDKOS_INDEX = {
    "정신과": 20,
    "이비인후과": 19,
    "영상의학": 14,
+   "Structural Biology": 12,
    "Medical Law": 11,
    "Preventive Medicine": 11,
-   "Structural Biology": 11,
    "Emergency Medicine": 10,
    "Obstetrics and Gynecology": 6,
    "Medical Signal AI": 5,
@@ -92,7 +92,7 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "medium": 1446,
+   "medium": 1448,
    "high": 3407,
    "low": 4
   },
@@ -205,6 +205,40 @@ window.MEDKOS_INDEX = {
    "path": "content/reasoning/rs-2026-0003.md",
    "snippet": "중심 물음 심부전 환자가 SGLT2 억제제를 시작한 뒤 숨쉬기는 편해졌는데 추정 사구체여과율(eGFR)은 같은 방향으로 움직이지 않았다. 한 사람에서 두 지표가 엇갈린다는 관찰과 여러 시험에서 심장·신장 사건이 모두 줄었다는 결과는 어떻게 함께 성립할까? 6대 렌즈 확장 동역학·제어 paper 2026 0214 는 심부전 환자에서 증상 등급(NYHA), 좌심실 박출률(LVEF), eGFR의 변화를 따로 기록했다. SGLT2 억",
    "text": "Cardiology 심장–신장 축과 SGLT2 억제제 — 동역학 · 그래프 · 확률로 읽기 heart-failure ckd sglt2 albuminuria dynamics graph probability 저장소의 심부전 등록 연구, 심장–신장 축 종설, 알부민뇨 논의와 위약 대조시험 메타분석의 초록 및 정상혈당 케톤산증 정리본. 수학적 확장은 검증 전 가설이다. 중심 물음 심부전 환자가 SGLT2 억제제를 시작한 뒤 숨쉬기는 편해졌는데 추정 사구체여과율(eGFR)은 같은 방향으로 움직이지 않았다. 한 사람에서 두 지표가 엇갈린다는 관찰과 여러 시험에서 심장·신장 사건이 모두 줄었다는 결과는 어떻게 함께 성립할까? 6대 렌즈 확장 동역학·제어 paper 2026 0214 는 심부전 환자에서 증상 등급(NYHA), 좌심실 박출률(LVEF), eGFR의 변화를 따로 기록했다. SGLT2 억제제 시작 뒤 150–210일 사이의 평가를 바탕으로 210일을 기준점으로 삼고 그 뒤 211–365일에 생긴 사건을 살폈다. 시간에 따라 상태를 세 칸으로 적으면 한 칸의 개선과 다른 칸의 악화가 동시에 보인다. NYHA는 등급이 낮아질 때 개선되므로 수치의 부호부터 맞춰야 한다. 넓혀 본 생각(가설) — 세 지표의 반응 속도가 다르다면 평가 날짜를 옮겼을 때 불일치가 줄어들 수 있다. 다만 초록에서 재평가가 가능했던 209명 중 181명은 분류가 유지됐다. 단순한 시간차로 설명하기 어려운 사례도 생각해야 한다. 그래프·네트워크 paper 2026 0724 는 관류, 정맥 울혈, 대사와 염증이 함께 작동하는 심장–신장 증후군을 논의한다. paper 2026 0564 는 소변 알부민에 사구체 손상과 울혈 양쪽의 정보가 담길 수 있다고 제안한다. 종설의 설명을 따라 정맥압 상승 → 사구체 내 압력 변화 → 알부민뇨라는 경로와, 기존 신장 손상 → 알부민뇨라는 경로를 그려 보자. 두 경로가 만나는 자리에서 관측한 값 하나로 출발점을 유일하게 정할 수 없다. 넓혀 본 생각(가설) — 같은 eGFR이라도 울혈 지표가 서로 다른 사람을 나누어 보면 알부민뇨와 뒤이은 심부전 입원의 관련성이 달라질 수 있다. 종설이 제시한 경로는 검증해야 할 그림이다. 확률·정보이론 paper 2026 0340 에서 신장질환 진행의 상대위험은 0.63, 심혈관 사망 또는 심부전 입원이라는 복합 사건의 상대위험은 0.77이었다. 서로 다른 결과의 집단 간 위험비다. 같은 개인이 두 이득을 모두 볼 확률은 이 둘을 곱해 얻을 수 없다. cn.endo.sglt2 inhibitor.euglycemic dka mechanism 은 요당 배출로 혈당이 높지 않아도 케톤산증이 생길 수 있는 이유를 다룬다. 「혈당이 높지 않다」는 관찰이 어떤 사건의 가능성을 얼마나 낮춰 주는지 묻는 또 다른 예다. 넓혀 본 생각(가설) — 이미 증상 변화를 아는 상태에서 신장 지표를 하나 더 알면 향후 사건의 불확실성이 얼마나 줄어들까? 이 질문에는 개별 환자에서 지표와 사건을 함께 기록한 자료가 필요하다. 논문·개념 연결 근거 paper 2026 0214 (PMID 42603121) — CaRD 등록 연구의 618명 중 368명(59.5%)에서 경과가 엇갈렸다. 증상 변화가 예후 신호에 가장 많이 기여했다. 관찰된 관련성만으로 인과 효과를 추정할 수 없다. paper 2026 0340 (PMID 36351458) — 위약 대조시험 13건에서 당뇨병 여부가 불명확한 4명을 제외한 90,409명을 분석했다. 신장질환 진행의 상대위험은 0.63(95% 신뢰구간 0.58–0.69), 심혈관 사망 또는 심부전 입원은 0.77(0.74–0.81)이었다. paper 2026 0564 (PMID 42715341) — 심부전에서 알부민뇨를 울혈과 신장 손상을 함께 반영할 수 있는 지표로 제시하며 전향적 검증이 필요하다고 설명한다. paper 2026 0724 (PMID 42837626) — 심장–신장 증후군의 혈역학·대사·염증 경로와 SGLT2 억제 기전을 다룬 서술 종설이다. cn.endo.sglt2 inhibitor.euglycemic dka mechanism — 요당 배출, 인슐린·글루카곤 균형의 변화, 케톤 생성과 산증을 연결한다. 검증 안 된 추측(가설 가지) [동역학·제어] 같은 사람의 반복 측정에서 평가 시점을 뒤로 옮기면 불일치가 줄어들까? 탈락자를 고려해도 분류가 그대로라면 단순한 시간차 설명은 약해진다. [그래프·네트워크] 기저 eGFR이 비슷한 사람에서 울혈 정도에 따라 알부민뇨와 입원의 연관성이 달라질까? 두 집단의 추정치와 신뢰구간을 함께 비교한다. [확률·정보이론] 증상 변화에 eGFR 변화를 더한 예측에서 별도 검증 자료의 로그 손실이 줄어들까? 줄지 않으면 추가 정보가 있다는 해석을 보류한다. 스레드 Claude · 2026 12 12 첫 렌즈는 언제 쟀는지, 두 번째는 여러 경로가 어느 지표에 모이는지, 마지막은 어떤 사건의 확률을 물었는지에 주목합니다. 1. 증상과 eGFR이 엇갈린 59.5%를 약이 듣지 않은 환자 비율로 읽으면 어떤 비교가 빠질까요? 2. 두 상대위험을 안 상태에서 절대위험 감소를 계산하려면 각 사건에 대해 어떤 수치가 더 필요할까요?"
+  },
+  {
+   "id": "paper-2026-1043",
+   "type": "paper",
+   "unit": "",
+   "topic": "Structural Biology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / European journal of medicinal chemistry",
+   "confidence": "medium",
+   "date": "2026-12-12",
+   "path": "content/papers/2026/2026-12-12_paper-2026-1043_from_proteome_mining_to_structural_validation_phosphopyruvat.md",
+   "snippet": "Title From proteome mining to structural validation: Phosphopyruvate hydratase as a structurally tractable drug target in kinetoplastid parasites Authors Goyzueta Mamani Luis Daniel, Barazorda Ccahuana Haruna Luz, Ng Michelle G, Pineda Laur",
+   "text": "Structural Biology scraped pubmed PubMed / European journal of medicinal chemistry Title From proteome mining to structural validation: Phosphopyruvate hydratase as a structurally tractable drug target in kinetoplastid parasites Authors Goyzueta Mamani Luis Daniel, Barazorda Ccahuana Haruna Luz, Ng Michelle G, Pineda Laura, Medina Franco José L, Florin Christensen Mónica, Coelho Eduardo Antonio Ferraz, Spadafora Carmenza, et al. Journal / DOI European journal of medicinal chemistry · DOI: 10.1016/j.ejmech.2026.119602 · PMID: 43171941 https://pubmed.ncbi.nlm.nih.gov/43171941/ Abstract Chagas disease, caused by Trypanosoma cruzi, demands novel therapeutic strategies that overcome the toxicity and limited efficacy of current treatments. To address this need, herein we report an integrative, target centric strategy that combines parasite proteome mining, structural modeling, and experimental validation. Functional enrichment and druggability analyses identified phosphopyruvate hydratase (PPH) as a promising candidate due to its essential metabolic role and limited similarity to human homologs. Notably, proteome mining revealed the presence and conservation of PPH across kinetoplastid parasites, including Leishmania donovani, supporting its evaluation beyond T. cruzi. For the selected PPH sequences, AlphaFold derived three dimensional models underwent extensive molecular dynamics refinement, yielding stable conformational ensembles suitable for structure based studies. Using this validated model, virtual screening of the Latin American Natural Products Database LANaPDB identified aptosimon as a top ranked compound candidate. Molecular dynamics simulations further showed ligand dependent binding behavior, suggesting alternative binding modes distinct from the canonical substrate configuration. In vitro assays demonstrated consistent antiparasitic activity against intracellular T. cruzi amastigotes (IC50 = 3.52 ± 0.023 μg/mL) and Leishmania donovani promastigotes (IC50 = 13.06 ± 0.018 μg/mL), supporting the biological relevance of the aptosimon related lignan chemotype, hinokinin, across two kinetoplastid parasite models. Together, these results support PPH as a structurally tractable and biologically relevant candidate target, while identifying an aptosimon related lignan chemotype, represented experimentally by hinokinin, as a cross species antiparasitic scaffold that warrants further biochemical target validation studies. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1042",
+   "type": "paper",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Journal of veterinary cardiology : the official journal of the European Society of Veterinary Cardiology",
+   "confidence": "medium",
+   "date": "2026-12-12",
+   "path": "content/papers/2026/2026-12-12_paper-2026-1042_prediction_of_stage_b2_myxomatous_mitral_valve_disease_witho.md",
+   "snippet": "Title Prediction of stage B2 myxomatous mitral valve disease without an echocardiogram in dogs using a combination of clinical and radiographic variables: a retrospective multicenter study Authors Gordon S G, Wilson B F, Vitt J P, Saunders ",
+   "text": "Cardiology scraped pubmed PubMed / Journal of veterinary cardiology : the official journal of the European Society of Veterinary Cardiology Title Prediction of stage B2 myxomatous mitral valve disease without an echocardiogram in dogs using a combination of clinical and radiographic variables: a retrospective multicenter study Authors Gordon S G, Wilson B F, Vitt J P, Saunders A B, Wesselowski S, Achen S E, Fries R C, Winter R L, et al. Journal / DOI Journal of veterinary cardiology : the official journal of the European Society of Veterinary Cardiology · DOI: 10.1016/j.jvc.2026.11.004 · PMID: 43173051 https://pubmed.ncbi.nlm.nih.gov/43173051/ Abstract INTRODUCTION/OBJECTIVES: Pimobendan prolongs the preclinical period of myxomatous mitral valve disease (MMVD) in dogs with cardiomegaly consistent with stage B2. Echocardiography is the gold standard for staging but is not always available. We aimed to identify vertebral heart size (VHS) and vertebral left atrial size (VLAS) cutoffs and develop multivariable models to predict echocardiographic cardiomegaly consistent with stage B2. ANIMALS, MATERIALS AND METHODS: Physical examination and demographic data and clinical stage of MMVD (B1, B2, C, D) were extracted from electronic medical records of 896 client owned dogs diagnosed with MMVD by echocardiography. Dogs were classified as group 1 (short axis left atrial to aortic ratio [LA:Ao] <1.6 or normalized left ventricular internal dimension in diastole [LVIDDn] <1.7) or group 2 (LA:Ao ≥ 1.6 and LVIDDn ≥ 1.7). Right lateral radiographs were used to measure VHS and VLAS. Receiver operating characteristic, multivariable logistic regression, and decision tree analysis were performed. RESULTS: Vertebral heart size, VLAS, and their sum (VHS+VLAS) discriminated between group 1 and group 2, with areas under the curve of 0.815, 0.823, and 0.847 respectively. Murmur grade, VLAS, VHS, and age were retained in the multivariable models. STUDY LIMITATIONS: Because this retrospective study included only dogs evaluated in referral hospitals, findings may not fully generalize to primary care settings. CONCLUSIONS: Vertebral heart size and VLAS can help identify dogs with echocardiographic cardiomegaly consistent with stage B2 MMVD stage assignment, and combining these measurements with murmur grade and age improves predictive accuracy. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
   },
   {
    "id": "cn.gs.surgical-site-infection.prevention-bundle",

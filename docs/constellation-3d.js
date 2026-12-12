@@ -121,7 +121,7 @@ var MEDKOS_CZ3D = (function () {
     probe.style.display = "none";
     host.appendChild(probe);
     var pal = {}, font = "sans-serif";
-    var N = [], Ed = [], adj = [], guides = [];
+    var N = [], Ed = [], adj = [], guides = [], structural = false;
     var cur = [], from = [], to = [], on = [], tw = null;
     var cam = { q: [0, 0, 0, 1], c: [0, 0, 0], dist: 560, f: 560, zoom: 1, pan: [0, 0] }, camTw = null, homeQ = [0, 0, 0, 1];
     var W = 300, H = 300, dpr = 1, R = 160;
@@ -223,7 +223,7 @@ var MEDKOS_CZ3D = (function () {
       ctx.setLineDash([]);
       for (k = 0; k < guides.length; k++) {
         var g = guides[k], pts = g.pts || [], prev = null, first = null, p;
-        ctx.globalAlpha = 0.5; ctx.strokeStyle = pal.line; ctx.lineWidth = 1;
+        ctx.globalAlpha = g.pole ? 0.38 : 0.5; ctx.strokeStyle = g.pole ? pal.fig2 : pal.line; ctx.lineWidth = 1;
         ctx.beginPath();
         for (i = 0; i < pts.length; i++) {
           p = project(pts[i], cam, W, H);
@@ -253,9 +253,9 @@ var MEDKOS_CZ3D = (function () {
         var onPath = path && path.e[k];
         if (path && !onPath) al = Math.min(al, 0.06);
         ctx.globalAlpha = onPath ? 1 : al * fog((a.d + b.d) / 2, near, far);
-        ctx.strokeStyle = onPath ? pal.acc : e.hyp ? pal.warn : pal.mute;
+        ctx.strokeStyle = onPath ? pal.acc : e.principle ? pal.fig2 : e.hyp ? pal.warn : pal.mute;
         ctx.lineWidth = onPath ? 2.8 : lw;
-        ctx.setLineDash(e.hyp ? [5, 4] : []);
+        ctx.setLineDash(e.principle ? [2, 4] : e.hyp ? [5, 4] : []);
         ctx.beginPath(); ctx.moveTo(a.x, a.y);
         if (onPath || e.hyp || e.a === sel || e.b === sel) {
           var bend = (k % 2 ? -1 : 1) * (e.hyp ? 0.16 : 0.09);
@@ -346,7 +346,7 @@ var MEDKOS_CZ3D = (function () {
       function push(j, size, bold) { if (j >= 0 && scr[j] && !seen[j]) { seen[j] = 1; want.push([j, size, bold]); } }
       push(sel, 13, true); push(hover, 12, true);
       if (path) for (i = 0; i < path.list.length; i++) push(path.list[i], 12, true);
-      for (i = 0; i < N.length; i++) if (N[i].big) push(i, 12, true);
+      for (i = 0; i < N.length; i++) if (N[i].big && !structural) push(i, 12, true);
       if (hasSel) {
         for (k = order.length - 1; k >= 0 && cap < 16; k--) if (dist[order[k]] === 1 && !seen[order[k]]) { push(order[k], 11, false); cap++; }
       } else if (matches) {
@@ -360,7 +360,8 @@ var MEDKOS_CZ3D = (function () {
       for (k = 0; k < guides.length; k++) {
         if (!guides[k].label || !guides[k].at) continue;
         var gp = project(guides[k].at, cam, W, H);
-        if (gp) label(guides[k].label, gp.x, gp.y, 11, false, hasSel ? 0.45 : 0.85, pal.mute, true, false);
+        var pole = guides[k].pole;
+        if (gp) label(guides[k].label, gp.x, gp.y, pole ? 12 : 11, !!pole, hasSel ? 0.55 : 0.9, pole ? pal.ink : pal.mute, true, false);
       }
       ctx.textAlign = "left";
       ctx.globalAlpha = 1;
@@ -490,6 +491,7 @@ var MEDKOS_CZ3D = (function () {
     }
     function setLayout(pos, vis, how) {
       how = how || {};
+      structural = !!how.struct;
       var i, r2 = 0, d;
       from = cur.map(function (p) { return p.slice(); });
       for (i = 0; i < N.length; i++) {

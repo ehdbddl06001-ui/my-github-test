@@ -25,6 +25,7 @@
   hypothesis  추론 마인드맵(content/reasoning/*.md)이 세운 연결 — 화면에서 점선 + 「가설」.
               seed     seed_ids(출발점)        lens    카드가 쓴 렌즈      lens-ref  렌즈 소절이 언급한 문서
               branch   「검증 안 된 추측(가설 가지)」 한 줄      lexicon  논문 제목에 렌즈 낱말(글자 일치일 뿐)
+              principle  정량·생물물리 표지가 제안하는 모델링 관점(인과 아님)
 
 좌표: 고정 씨앗(SEED)의 해시와 + − × ÷ √ 만 쓰는 힘 배치 — 같은 입력이면 같은 좌표다. 방향 = 주제(클러스터), 반지름 = layer.
 
@@ -44,6 +45,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
+from concepts import math_lens_errors
 from frontmatter import load
 from paper_evidence import authors_short, evidence_fields, study_design
 
@@ -155,6 +157,72 @@ baseline primary secondary endpoint endpoints multivariate multivariable univari
 """.split())
 LENS_GENERIC = {"network", "model", "dynamic", "information", "graphical"}   # 이 낱말 하나로는 렌즈를 잇지 않는다
 LEXICON_MAX = 24        # 렌즈마다 글자 일치 가설은 24편까지(랜드마크 · 인용 · 최신순)
+
+# 렌즈별 태그 우선순위. 주제 일반어, 카드 번호, 단계 자체로는 분류하지 않는다.
+BASICS_LENS_TAGS = {
+    "algebra": ("gradient-descent", "logistic-regression", "regularization", "convolution", "embedding",
+                "pca", "attention", "transformer", "linear-probing", "confusion-matrix"),
+    "geometry": ("embedding", "pca", "cosine-similarity", "clustering", "receptive-field", "roc",
+                 "radon-transform", "threshold"),
+    "dynamics": ("gradient-descent", "post-deployment-monitoring", "concept-drift", "covariate-shift",
+                 "control-chart", "continuous-monitoring", "sir-model", "reaction-diffusion"),
+    "graph": ("confounding", "confounding-by-indication", "simpson-paradox", "rag", "retrieval"),
+    "topology": ("topology", "linking-number", "supercoiling"),
+    "prob_info": (
+        "sensitivity", "specificity", "ppv", "npv", "bayes", "likelihood-ratio", "roc", "auroc",
+        "class-imbalance", "logistic-regression", "bias-variance", "cross-validation", "independence",
+        "bootstrap", "confidence-interval", "p-value", "calibration", "brier-score", "dataset-shift",
+        "verification-bias", "confounding", "sample-size", "net-benefit", "decision-curve", "llm",
+        "selective-prediction", "conformal-prediction", "uncertainty", "fairness", "parallel-serial-testing",
+        "confounding-by-indication", "propensity-score", "missing-data", "kappa", "censoring",
+        "survival-analysis", "llm-evaluation", "wearable", "seed-variance",
+        "tripod-ai",  # 예측모형의 표본·검증·보정 보고
+    ),
+}
+METHOD_TAGS = frozenset({
+    "conformal-prediction", "selective-prediction", "calibration", "domain-shift", "subgroup-fairness",
+    "inter-rater", "ptb-xl", "uncertainty", "luria-delbruck", "rna-folding", "distillation", "abstention",
+    "bootstrap", "propensity-score", "survival-analysis", "brier-score", "decision-curve", "cross-validation",
+})
+
+PRINCIPLE_MAX = 40
+PRINCIPLE_TERMS = {
+    "dynamics": (
+        "pharmacokinetics", "pharmacokinetic", "pharmacodynamics", "pharmacodynamic", "compartmental model",
+        "half-life", "homeostasis", "feedback loop", "negative feedback", "positive feedback", "autoregulation",
+        "reentry", "reentrant", "action potential", "depolarization", "repolarization", "pressure-volume",
+        "hemodynamics", "hemodynamic", "enzyme kinetics", "receptor kinetics", "michaelis-menten",
+        "tubuloglomerular", "circadian rhythm", "약동학", "약력학", "반감기", "항상성", "음성 되먹임",
+        "양성 되먹임", "자가조절", "활동전위", "탈분극", "재분극", "혈역학", "세뇨관 사구체 되먹임",
+    ),
+    "geometry": (
+        "wall stress", "shear stress", "laplace", "poiseuille", "ventricular remodeling", "vascular remodeling",
+        "strain imaging", "morphometry", "binding pocket", "allosteric", "conformational change", "finite element",
+        "biomechanics", "biomechanical", "stereochemistry", "전단 응력", "벽 응력", "라플라스", "결합 주머니",
+    ),
+    "prob_info": (
+        "likelihood ratio", "pretest probability", "brier score", "conformal prediction", "selective prediction",
+        "decision curve", "net benefit", "kaplan-meier", "cox proportional", "competing risks", "propensity score",
+        "mendelian randomization", "mendelian randomisation", "target trial emulation", "causal inference",
+        "diagnostic accuracy", "roc curve", "auroc", "branching process", "clonal evolution", "polygenic risk",
+        "false discovery", "mutual information", "우도비", "검사 전 확률", "사전확률", "사후확률", "성향 점수",
+    ),
+    "graph": (
+        "protein-protein interaction", "signaling pathway", "signalling pathway", "metabolic pathway",
+        "gene regulatory network", "transmission network", "phylogenetic", "phylogeny", "clonal spread",
+        "contact tracing", "neural circuit", "functional connectivity", "co-expression", "graph neural network",
+        "신호전달 경로", "대사 경로", "접촉자 추적", "신경 회로",
+    ),
+    "topology": (
+        "supercoiling", "topoisomerase", "linking number", "chromatin loop", "loop extrusion", "persistent homology",
+        "reentrant circuit", "spiral wave", "scroll wave", "phase singularity", "초나선", "위상이성질화효소",
+    ),
+    "algebra": (
+        "matrix factorization", "principal component", "dimensionality reduction", "eigenvalue", "icosahedral",
+        "chirality", "enantiomer", "linear mixed", "latent class", "factor analysis", "행렬 분해", "주성분 분석",
+        "차원 축소", "거울상 이성질체",
+    ),
+}
 
 # ── 배치 ────────────────────────────────────────────────────────────────────────────
 GOLDEN = math.pi * (3.0 - math.sqrt(5.0))
@@ -543,6 +611,27 @@ def place(nodes: list[dict], edges: list[dict]) -> list[dict]:
     clusters = []
     for c in sorted(by_cluster):
         members = sorted(by_cluster[c], key=lambda nd: nd["id"])
+        if c == "k:math":
+            # 기존 과목별 방향과 7단계 좌표를 보존한다. 새로 분류된 카드는 축별로 균일 면적 원판에 놓는다.
+            discs = {}
+            for nd in members:
+                if nd.get("_lens"):
+                    discs.setdefault(nd["_lens"], []).append(nd)
+            for key, cards in discs.items():
+                ax = LENS_AXIS[key]
+                e1, e2 = tangent_basis(ax)
+                for i, nd in enumerate(cards):
+                    theta = i * GOLDEN
+                    radius = 22 * math.sqrt((i + 0.5) / len(cards))
+                    along = LAYER_R[0] + 5 + (i % 3 - 1) * 3
+                    u, v = radius * math.cos(theta), radius * math.sin(theta)
+                    nd["x"], nd["y"], nd["z"] = (round(ax[k] * along + e1[k] * u + e2[k] * v, 2) for k in range(3))
+            if discs:
+                unplaced = [nd for nd in members if not nd.get("_lens")]
+                if not unplaced:
+                    clusters.append({"id": c, "label": "", "x": 0.0, "y": 0.0, "z": 0.0, "n": len(members)})
+                    continue
+                members = unplaced
         if c == "lens":
             for nd in members:
                 if nd["kind"] == "lens":
@@ -571,7 +660,7 @@ def place(nodes: list[dict], edges: list[dict]) -> list[dict]:
             nd["x"], nd["y"], nd["z"] = (round(d[k] * r + (e1[k] * u + e2[k] * v) * disc, 2) for k in range(3))
         top = max(per_layer)
         clusters.append({"id": c, "label": members[0]["_clabel"], "x": round(d[0] * (LAYER_R[top] + 16), 2),
-                         "y": round(d[1] * (LAYER_R[top] + 16), 2), "z": round(d[2] * (LAYER_R[top] + 16), 2), "n": len(members)})
+                         "y": round(d[1] * (LAYER_R[top] + 16), 2), "z": round(d[2] * (LAYER_R[top] + 16), 2), "n": len(by_cluster[c])})
     return clusters
 
 
@@ -640,6 +729,89 @@ def _tags(meta: dict) -> list[str]:
 def area_lenses(label: str) -> list[str]:
     """카드에 적힌 분야 이름(group · area) → 렌즈 열쇠(대응표 LENSES[].area)."""
     return [l["key"] for l in LENSES if any(a in label for a in l["area"])]
+
+
+def tag_lookup(card: dict) -> dict[str, str]:
+    return {t.casefold(): t for t in sorted(str(v).strip() for v in (card.get("tags") or []))}
+
+
+def basics_lenses(card: dict) -> dict[str, str]:
+    """분야를 명시한 7단계는 기존 분류를 유지한다. 그 밖에는 태그를 원문 그대로 인용한다."""
+    group = str(card.get("group") or "")
+    area = area_lenses(group) if card.get("stage") == 7 else []
+    if area:
+        return {k: f"카드에 적힌 분야 「{group}」" for k in area[:2]}
+    tags = tag_lookup(card)
+    matches = []
+    for key, terms in BASICS_LENS_TAGS.items():
+        for rank, term in enumerate(terms):
+            if term in tags:
+                matches.append((rank, key, tags[term]))
+                break
+    return {key: f"AI 기초 카드 태그 「{tag}」 → {LENS_NAME[key]}" for _, key, tag in sorted(matches)[:2]}
+
+
+# 영문·한글 용어는 하나의 구절 안에서만 찾는다. 태그·요약 항목을 이어 붙여 표현을 만들지 않는다.
+_SEP = r"[\s‐‑‒–—-]+"
+_PRINCIPLE = {
+    key: re.compile(r"(?<!\w)(?:" + "|".join(_SEP.join(map(re.escape, re.split(_SEP, t)))
+                                             for t in sorted(terms, key=lambda s: (-len(s), s))) +
+                    r")(?=$|[^\w]|(?:은|는|이|가|와|과|에|의|을|를|으로|에서|로)(?!\w))", re.I)
+    for key, terms in PRINCIPLE_TERMS.items()
+}
+
+
+def principle_hits(text: str, minimum: int = 1) -> dict[str, str]:
+    """초록은 같은 용어가 두 번 이상 나와야 한다. 서로 다른 표지의 횟수를 합치지 않는다."""
+    hits = {}
+    # 한 구절이 두 렌즈의 표지를 함께 포함할 수 있다(reentrant / reentrant circuit).
+    for key, pattern in _PRINCIPLE.items():
+        counts = {}
+        for match in pattern.finditer(str(text or "")):
+            term = re.sub(_SEP, "-", match.group().casefold())
+            counts[term] = counts.get(term, 0) + 1
+            if counts[term] == minimum:
+                hits[key] = match.group()
+                break
+    return hits
+
+
+def principle_edges(papers: list[dict], concepts: dict, existing: list[dict]) -> list[dict]:
+    blocked = {(e["a"], e["b"]) for e in existing if e["kind"] == "fact" or e["rel"] == "lexicon"}
+    out = []
+
+    def add(nid, key, term, where):
+        lens = "lens:" + key
+        if (nid, lens) in blocked or (lens, nid) in blocked:
+            return
+        blocked.add((nid, lens))
+        out.append({"a": nid, "b": lens, "kind": "hypothesis", "rel": "principle",
+                    "why": f"정량·생물물리 원리 표지 「{term}」 ({where} 일치 · 모델링 관점, 인과 아님)"})
+
+    ranked = {k: [] for k in LENS_KEYS}
+    for p in papers:
+        pid = p["id"]
+        title = principle_hits(p.get("title"))
+        hits = principle_hits(p.get("abstract"), 2)
+        hits.update(title)
+        for key, term in hits.items():
+            lens = "lens:" + key
+            if (pid, lens) not in blocked and (lens, pid) not in blocked:
+                ranked[key].append((key not in title, not p.get("landmark"), -(p.get("citations") or 0),
+                                    str(p.get("pubdate") or ""), pid, term))
+    for key, rows in ranked.items():
+        rows.sort(key=lambda r: r[4])
+        rows.sort(key=lambda r: r[3], reverse=True)
+        rows.sort(key=lambda r: r[:3])
+        for abstract, _, _, _, pid, term in rows[:PRINCIPLE_MAX]:
+            add(pid, key, term, "논문 초록 2회 이상" if abstract else "논문 제목")
+    for cid, card in sorted(concepts.items()):
+        for field, label in (("title", "제목"), ("condition", "질환명"), ("tags", "태그"), ("summary", "요약")):
+            value = card.get(field)
+            for part in sorted(map(str, value)) if isinstance(value, list) else [value]:
+                for key, term in principle_hits(part).items():
+                    add(cid, key, term, "정리본 " + label)
+    return out
 
 
 def lexicon_hits(title: str) -> dict[str, str]:
@@ -969,10 +1141,13 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
     # AI 기초 실험실(수학 카드) — 분야가 렌즈에 닿으면 그 렌즈 둘레에 놓는다
     for b in sorted(src.get("basics") or [], key=lambda m: str(m["id"])):
         bid = str(b["id"])
-        hits = area_lenses(str(b.get("group") or "")) if b.get("stage") == 7 else []
+        hits = basics_lenses(b)
+        central = b.get("stage") == 7 and area_lenses(str(b.get("group") or ""))
         sub = f"{b.get('stage', '')}단계" + (" · " + str(b.get("group")) if b.get("group") else "")
-        extra = {"_lens": hits[0]} if hits else {}
-        node(bid, "math", b.get("subtopic") or bid, "AI 기초", sub, "lens" if hits else "k:math", "AI 기초 실험실", "ailab-basics.html#" + bid, tags=_tags(b), **extra)
+        extra = {"_lens": next(iter(hits))} if hits else {}
+        node(bid, "math", b.get("subtopic") or bid, "AI 기초", sub, "lens" if central else "k:math", "AI 기초 실험실", "ailab-basics.html#" + bid, tags=_tags(b), **extra)
+        for key, why in hits.items():
+            edge(bid, "lens:" + key, "fact", "lens", why)
 
     # 논문 준비
     for t in sorted(src.get("prep") or [], key=lambda m: str(m["id"])):
@@ -1007,6 +1182,11 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
                 where = "제목" if r.get("how") == "t" else "초록"
                 edge(cid, r["id"], "fact", "related", f"논문 {where}에 용어 「{r.get('term', '')}」")
     for cid in sorted(concepts):
+        invalid = math_lens_errors(concepts[cid])
+        errors.extend(f"{cid}: {msg}" for msg in invalid)
+        if not invalid:
+            for key in sorted(set(concepts[cid].get("math_lenses", []))):
+                edge(cid, "lens:" + key, "fact", "lens", "정리본의 수학·원리 렌즈(math_lenses)")
         for root in concepts[cid].get("roots") or []:
             if str(root) in ids:
                 edge(cid, str(root), "fact", "root", "임상 정리본의 기초 뿌리(roots)")
@@ -1019,9 +1199,10 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
         bid = str(b["id"])
         if b.get("deep") and str(b["deep"]) in ids:
             edge(bid, str(b["deep"]), "fact", "link", "3분 카드의 이어 읽기(deep)")
-        if b.get("stage") == 7:
-            for k in area_lenses(str(b.get("group") or "")):
-                edge(bid, "lens:" + k, "fact", "lens", f"카드에 적힌 분야 「{b.get('group')}」")
+        for track in src.get("prep") or []:
+            shared = METHOD_TAGS.intersection(tag_lookup(b), tag_lookup(track))
+            if shared:
+                edge(bid, track["id"], "fact", "link", "AI 기초와 논문 준비의 공통 방법론 태그 「" + " · ".join(sorted(shared)) + "」")
     for g in src.get("genomics") or []:
         label = " · ".join(str(a) for a in (g.get("area") or []))
         for k in area_lenses(label):
@@ -1094,6 +1275,7 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
         rows = sorted(rows, key=lambda r: (r[0], r[1]))                # 랜드마크 먼저 · 인용 많은 순
         for _, _, _, pid, term in rows[:LEXICON_MAX]:
             edge(pid, "lens:" + k, "hypothesis", "lexicon", f"제목에 낱말 「{term}」 — 글자 일치일 뿐(의미 판단 아님)")
+    edges += principle_edges(papers, concepts, edges)
 
     # 엣지 정리 — 끝점이 있어야 하고, 같은 선은 한 번만
     uniq: dict[tuple, dict] = {}
