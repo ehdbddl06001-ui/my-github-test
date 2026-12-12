@@ -274,7 +274,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 ["q/concepts-h-prev.js","5ad9e78c51",15528],
 ["q/concepts-h-psy.js","256c7a72dc",13277],
 ["q/concepts-h-pulm.js","ed33eb3b0e",22312],
-["q/concepts-h-rheum.js","7150fb08f6",48414],
+["q/concepts-h-rheum.js","dfc7646faa",48414],
 ["q/concepts-h-uro.js","2273f01a2a",2412]
 ],"body":{
 "concepts/allergy_anaphylaxis":["q/concepts-b-allergy_anaphylaxis.js","6cbcb01048",24220],
