@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 지식 성좌</title>
-<script src="theme.js?v=88"></script>
-<link rel="stylesheet" href="style.css?v=88" />
-<link rel="stylesheet" href="constellation.css?v=88" />
+<script src="theme.js?v=89"></script>
+<link rel="stylesheet" href="style.css?v=89" />
+<link rel="stylesheet" href="constellation.css?v=89" />
 <link rel="manifest" href="manifest.webmanifest" />
-<meta name="theme-color" content="#f3f6fa" />
+<meta name="theme-color" content="" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="MedKOS" />
@@ -39,7 +39,8 @@
       <p class="sub">의학 · 연구 지식망에서는 문서 사이에 기록된 관계를 봅니다. 실선은 문서 참조나 용어·통계 일치를 뜻하며, 임상 효과나 인과성을 보장하지 않습니다.
         수학 추론을 켜면 여섯 렌즈로 마인드맵을 펼치고 점선으로 표시한 가설과 내 추론 가지를 볼 수 있습니다.</p>
       <p class="sub">연대기에서 발행 연도 상한을 조절합니다. 자동 재생은 논문이나 연결이 추가되는 해로 이동합니다. 막대 높이는 전체 논문 수의 제곱근에 비례하며, 발행연도 미상 논문은 전체 연도에서만 보입니다. 별은 랜드마크를 뜻합니다.
-        카드를 두 개 이상 담으면 바구니에서 연구 브리핑을 복사할 수 있습니다.</p>
+        근거 수준 필터는 논문에 명시된 설계 문구로 좁힙니다. 교차 분야 탐색에서 두 과목의 사실 연결을 비교할 수 있습니다.</p>
+      <p class="sub">임상 추론 랩은 가상 값으로 두 검사의 결과와 결정 임계치를 비교합니다. 카드를 두 개 이상 담으면 바구니에서 연구 브리핑을 복사할 수 있습니다.</p>
       <p class="sub">끌어서 회전하고 휠이나 두 손가락으로 확대합니다. Shift와 함께 끌면 이동합니다. / 로 검색하고 필터에서 종류와 주제를 고릅니다.</p>
     </details>
   </div>
@@ -55,6 +56,10 @@
       <button type="button" data-layer="verified" aria-pressed="true">📌 확정 근거만</button>
       <button type="button" data-layer="expand" aria-pressed="false">🧭 수학 추론 · 가설 확장</button>
     </div>
+    <div class="cz-tools" id="czTools">
+      <button type="button" class="cz-btn" id="czCrossBtn" aria-controls="czCross" aria-expanded="false">🔀 교차 분야 탐색</button>
+      <button type="button" class="cz-btn" id="czLabBtn" aria-haspopup="dialog">⚖️ 임상 추론 랩</button>
+    </div>
     <button id="czBasketBtn" class="cz-btn" type="button" aria-haspopup="dialog">🧺 근거 바구니 <span id="czCount">0</span></button>
   </div>
   <div class="cz-bar" id="czBar"></div>
@@ -69,6 +74,59 @@
     <button id="czPlay" type="button">▶ 시간 흐름 재생</button>
     <button id="czAllYears" type="button">전체 연도</button>
   </section>
+  <section id="czCross" aria-label="교차 분야 탐색" hidden>
+    <div class="cz-cross-pick">
+      <strong>🔀 교차 분야 탐색</strong>
+      <select id="czDomainA" aria-label="첫 분야"></select><span>×</span><select id="czDomainB" aria-label="둘째 분야"></select>
+      <button class="cz-x" type="button" id="czCrossClose" aria-label="교차 분야 탐색 닫기">✕</button>
+    </div>
+    <div id="czPairs" class="cz-row"></div>
+    <p class="cz-meta" id="czCrossNote" role="status"></p>
+    <div id="czCrossResults"></div>
+  </section>
+  <dialog id="czLab" aria-labelledby="czLabTitle">
+    <form method="dialog" class="cz-basket-head">
+      <h2 id="czLabTitle">⚖️ 임상 추론 랩</h2>
+      <button class="cz-x" aria-label="임상 추론 랩 닫기">✕</button>
+    </form>
+    <p class="bz-warning">교육용 가상 파라미터 — 실제 환자·임상 처방 기준 아님</p>
+    <div id="bzPresets" class="bz-pick" role="group" aria-label="가상 시나리오"></div>
+    <div class="bz-intro"><strong id="bzCase"></strong><a id="bzTrack" hidden>ECG 선택적 기권 연구 트랙 ↗</a></div>
+    <div class="bz-flow" role="status" aria-live="polite"></div>
+    <div class="bz-grid">
+      <section class="bz-controls">
+        <h3>가상 시뮬레이션 값(실제 환자 자료 아님)</h3>
+        <div class="bz-pick" id="bzPriors" role="group" aria-label="사전확률 예시"></div>
+        <div id="bzInputs"></div>
+        <details class="bz-costs">
+          <summary>이득·손실과 추가 검사 가정 조절</summary>
+          <div id="bzUtilities"></div>
+          <p>같은 단위의 상대 효용을 사용합니다. 추가 검사는 위 두 검사와 별개인 가상의 확인 검사입니다.</p>
+        </details>
+        <p class="bz-note">두 결과는 질병 유무가 주어지면 서로 독립이라고 가정합니다. 실제 연속 검사는 서로 관련될 수 있어 계산값을 환자에게 적용할 수 없습니다.</p>
+      </section>
+      <section class="bz-plots">
+        <div class="bz-legend"><span>① 1차 검사</span><span>② 2차 검사</span></div>
+        <div class="bz-charts">
+          <figure><figcaption>Fagan 노모그램</figcaption><canvas id="bzFagan" role="img"></canvas></figure>
+          <figure><figcaption>사전확률별 사후확률</figcaption><canvas id="bzCurve" role="img"></canvas></figure>
+        </div>
+        <p id="bzPPV"></p>
+        <section class="bz-policy">
+          <h3>가상 결정 구간 <strong id="bzZone"></strong></h3>
+          <canvas id="bzBar" role="img"></canvas>
+          <div class="bz-legend"><span>치료 보류</span><span>추가검사 · 선택적 기권</span><span>즉시 치료</span></div>
+          <p id="bzLimits"></p>
+        </section>
+        <details class="bz-method">
+          <summary>우도비·정보이득·결정 임계치 읽는 법</summary>
+          <p>사후 오즈는 사전 오즈에 해당 결과의 우도비(LR)를 곱한 값입니다. 왼쪽 축의 사전확률과 가운데 축의 LR을 이으면 오른쪽에서 사후확률을 읽을 수 있습니다. ①의 사후확률이 ②의 사전확률입니다.</p>
+          <p>기대 정보이득은 검사 전 엔트로피에서 양성·음성 결과의 확률로 가중한 검사 후 엔트로피를 뺀 값입니다. 2차 정보이득은 관찰한 1차 결과를 반영합니다.</p>
+          <p>Pauker–Kassirer 모형에서 치료 보류의 효용은 0입니다. 즉시 치료는 pB − (1−p)H, 추가 검사 후 양성일 때 치료는 pSeB − (1−p)(1−Sp)H − C입니다. p는 현재 확률, B는 이득, H는 손실, C는 비용, Se와 Sp는 추가 검사의 민감도와 특이도입니다. 검사로 이득을 얻는 구간이 없으면 두 임계치가 합쳐집니다.</p>
+        </details>
+      </section>
+    </div>
+  </dialog>
   <dialog id="czBasket" aria-labelledby="czBasketTitle">
     <form method="dialog" class="cz-basket-head"><h2 id="czBasketTitle">🧺 연구 근거 바구니</h2>
       <button type="submit" aria-label="바구니 닫기">✕</button></form>
@@ -93,13 +151,14 @@
 </main>
 
 <script src="constellation.js"></script>
-<script src="learn-store.js?v=88"></script>
-<script src="synckey.js?v=88"></script>
-<script src="tracks-sync.js?v=88"></script>
-<script src="studio-motion.js?v=88"></script>
-<script src="constellation-3d.js?v=88"></script>
-<script src="constellation-research.js?v=88"></script>
-<script src="constellation-app.js?v=88"></script>
-<script src="pwa.js?v=88"></script>
+<script src="learn-store.js?v=89"></script>
+<script src="synckey.js?v=89"></script>
+<script src="tracks-sync.js?v=89"></script>
+<script src="studio-motion.js?v=89"></script>
+<script src="constellation-3d.js?v=89"></script>
+<script src="constellation-research.js?v=89"></script>
+<script src="constellation-bayes.js?v=89"></script>
+<script src="constellation-app.js?v=89"></script>
+<script src="pwa.js?v=89"></script>
 </body>
 </html>

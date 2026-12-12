@@ -466,7 +466,8 @@ var MEDKOS_CZ3D = (function () {
       camTo({ c: to[i].slice(), pan: [0, 0], zoom: Math.max(cam.zoom, fitZoom() * 2.4) }, 520);
     }
     function framePath(indices) {
-      if (!indices.length) return;
+      // 연도·설계 전환 중 사라진 경로는 프레이밍하지 않는다. 새 레이아웃의 점만 쓴다.
+      if (!indices.length || indices.some(function (i) { return !to[i] || !on[i]; })) return;
       var center = [0, 0, 0], radius = 0;
       indices.forEach(function (i) {
         for (var k = 0; k < 3; k++) center[k] += to[i][k] / indices.length;
@@ -474,7 +475,8 @@ var MEDKOS_CZ3D = (function () {
       indices.forEach(function (i) {
         radius = Math.max(radius, Math.hypot(to[i][0]-center[0], to[i][1]-center[1], to[i][2]-center[2]));
       });
-      camTo({ c:center, pan:[0,0], zoom:Math.min(fitZoom() * 6, Math.min(W,H) * 0.34 / Math.max(1,radius)) }, 460);
+      var span = Math.min(W,H) * (indices.length > 2 ? 0.32 : 0.36);
+      camTo({ c:center, pan:[0,0], zoom:Math.min(fitZoom() * 6, span / Math.max(1,radius)) }, 460);
     }
     function reset() { camTo({ c: [0, 0, 0], pan: [0, 0], zoom: fitZoom(), q: homeQ }, 420); }
     function setData(nodes, edges) {
