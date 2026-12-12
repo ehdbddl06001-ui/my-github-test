@@ -12,7 +12,7 @@ window.MEDKOS_WEIGHTS = {
   "Nephrology": 1.12,
   "Psychiatry": 1.07,
   "Gastroenterology": 1.01,
-  "Urology": 1.1,
+  "Urology": 1.09,
   "Emergency Medicine": 1.15,
   "General Surgery": 1.04,
   "Pulmonology": 1.03,
@@ -26,7 +26,7 @@ window.MEDKOS_WEIGHTS = {
   "Dermatology": 0.79,
   "Otorhinolaryngology": 0.84,
   "Hematology": 0.89,
-  "Obstetrics & Gynecology": 0.61,
+  "Obstetrics & Gynecology": 0.62,
   "Preventive Medicine": 0.56
  },
  "targets": {
@@ -41,8 +41,8 @@ window.MEDKOS_WEIGHTS = {
  },
  "source": "2026 2차 임상의학종합평가 (2026-11-27)",
  "live": {
-  "asof": "2026-12-12",
-  "exam_factor": 0.841,
+  "asof": "2026-12-13",
+  "exam_factor": 0.831,
   "medkos_first_attempts": 159,
   "medkos_wrong": 91
  },

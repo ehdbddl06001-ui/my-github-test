@@ -5,14 +5,14 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4859,
+  "total": 4862,
   "byType": {
    "structbio": 11,
    "reasoning": 4,
    "paper": 1043,
+   "imaging": 986,
    "concept": 285,
    "kmle": 2112,
-   "imaging": 983,
    "usmle": 330,
    "ailab": 66,
    "genomics": 22,
@@ -24,7 +24,7 @@ window.MEDKOS_INDEX = {
    "Infectious Disease": 267,
    "Pediatrics": 258,
    "Obstetrics & Gynecology": 189,
-   "순환기": 184,
+   "순환기": 187,
    "Psychiatry": 164,
    "Neurology": 163,
    "Pathology": 162,
@@ -93,7 +93,7 @@ window.MEDKOS_INDEX = {
   },
   "byConfidence": {
    "medium": 1448,
-   "high": 3407,
+   "high": 3410,
    "low": 4
   },
   "tagCount": 5731
@@ -239,6 +239,63 @@ window.MEDKOS_INDEX = {
    "path": "content/papers/2026/2026-12-12_paper-2026-1042_prediction_of_stage_b2_myxomatous_mitral_valve_disease_witho.md",
    "snippet": "Title Prediction of stage B2 myxomatous mitral valve disease without an echocardiogram in dogs using a combination of clinical and radiographic variables: a retrospective multicenter study Authors Gordon S G, Wilson B F, Vitt J P, Saunders ",
    "text": "Cardiology scraped pubmed PubMed / Journal of veterinary cardiology : the official journal of the European Society of Veterinary Cardiology Title Prediction of stage B2 myxomatous mitral valve disease without an echocardiogram in dogs using a combination of clinical and radiographic variables: a retrospective multicenter study Authors Gordon S G, Wilson B F, Vitt J P, Saunders A B, Wesselowski S, Achen S E, Fries R C, Winter R L, et al. Journal / DOI Journal of veterinary cardiology : the official journal of the European Society of Veterinary Cardiology · DOI: 10.1016/j.jvc.2026.11.004 · PMID: 43173051 https://pubmed.ncbi.nlm.nih.gov/43173051/ Abstract INTRODUCTION/OBJECTIVES: Pimobendan prolongs the preclinical period of myxomatous mitral valve disease (MMVD) in dogs with cardiomegaly consistent with stage B2. Echocardiography is the gold standard for staging but is not always available. We aimed to identify vertebral heart size (VHS) and vertebral left atrial size (VLAS) cutoffs and develop multivariable models to predict echocardiographic cardiomegaly consistent with stage B2. ANIMALS, MATERIALS AND METHODS: Physical examination and demographic data and clinical stage of MMVD (B1, B2, C, D) were extracted from electronic medical records of 896 client owned dogs diagnosed with MMVD by echocardiography. Dogs were classified as group 1 (short axis left atrial to aortic ratio [LA:Ao] <1.6 or normalized left ventricular internal dimension in diastole [LVIDDn] <1.7) or group 2 (LA:Ao ≥ 1.6 and LVIDDn ≥ 1.7). Right lateral radiographs were used to measure VHS and VLAS. Receiver operating characteristic, multivariable logistic regression, and decision tree analysis were performed. RESULTS: Vertebral heart size, VLAS, and their sum (VHS+VLAS) discriminated between group 1 and group 2, with areas under the curve of 0.815, 0.823, and 0.847 respectively. Murmur grade, VLAS, VHS, and age were retained in the multivariable models. STUDY LIMITATIONS: Because this retrospective study included only dogs evaluated in referral hospitals, findings may not fully generalize to primary care settings. CONCLUSIONS: Vertebral heart size and VLAS can help identify dogs with echocardiographic cardiomegaly consistent with stage B2 MMVD stage assignment, and combining these measurements with murmur grade and age improves predictive accuracy. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "imaging-2026-0987",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "ECG reading — sudden palpitations in a middle-aged woman",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261212T201346Z_일일심전도_2026-12-13_3units_3q_3c03f12f",
+   "confidence": "high",
+   "date": "2026-12-12",
+   "path": "content/imaging/2026/imaging-2026-0987.md",
+   "snippet": "A 55 year old woman comes to the emergency department because of a pounding heartbeat that began suddenly 30 minutes ago while she was carrying groceries upstairs. She has had two similar episodes in the past year that stopped abruptly on t",
+   "text": "순환기 ECG reading — sudden palpitations in a middle-aged woman opendata usmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261212T201346Z_일일심전도_2026-12-13_3units_3q_3c03f12f A 55 year old woman comes to the emergency department because of a pounding heartbeat that began suddenly 30 minutes ago while she was carrying groceries upstairs. She has had two similar episodes in the past year that stopped abruptly on their own after a few minutes. She feels mildly lightheaded but has no chest pain or shortness of breath. She takes no medications. Pulse is 170/min and regular, respirations are 18/min, and blood pressure is 118/76 mm Hg. Oxygen saturation is 98% on room air. The lungs are clear. An ECG is shown. Which of the following is the most likely diagnosis? A. Ventricular tachycardia B. Paroxysmal supraventricular tachycardia C. Sinus tachycardia D. Atrial flutter with 2:1 conduction E. Atrial fibrillation with rapid ventricular response"
+  },
+  {
+   "id": "imaging-2026-0986",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 처치 — 건강검진에서 축 이상을 들은 무증상 여성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261212T201346Z_일일심전도_2026-12-13_3units_3q_3c03f12f",
+   "confidence": "high",
+   "date": "2026-12-12",
+   "path": "content/imaging/2026/imaging-2026-0986.md",
+   "snippet": "63세 여자가 건강검진 심전도에서 축 이상이 있다는 말을 듣고 왔다. 어지럼 · 실신 · 흉통 · 호흡곤란은 없다. 고혈압으로 약을 먹고 있다. 혈압 128/80 mmHg, 맥박 70회/분 규칙적이다. 심잡음은 들리지 않고 폐 소리는 깨끗하다. 혈청 칼륨 4.2 mEq/L 이다. 경흉부 심초음파에서 좌심실 박출률은 62 % 이고 판막 이상은 없다. 12유도 심전도는 그림과 같다. 다음 처치로 가장 적절한 것은? A. 임시 경정",
+   "text": "순환기 심전도 처치 — 건강검진에서 축 이상을 들은 무증상 여성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261212T201346Z_일일심전도_2026-12-13_3units_3q_3c03f12f 63세 여자가 건강검진 심전도에서 축 이상이 있다는 말을 듣고 왔다. 어지럼 · 실신 · 흉통 · 호흡곤란은 없다. 고혈압으로 약을 먹고 있다. 혈압 128/80 mmHg, 맥박 70회/분 규칙적이다. 심잡음은 들리지 않고 폐 소리는 깨끗하다. 혈청 칼륨 4.2 mEq/L 이다. 경흉부 심초음파에서 좌심실 박출률은 62 % 이고 판막 이상은 없다. 12유도 심전도는 그림과 같다. 다음 처치로 가장 적절한 것은? A. 임시 경정맥 심박조율 B. 아미오다론 투여 C. 경과 관찰 D. 영구 심박동기 삽입 E. 아트로핀 정맥 주사"
+  },
+  {
+   "id": "imaging-2026-0985",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 판독 — 두 달 전 흉통을 참고 넘긴 고령 남성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261212T201346Z_일일심전도_2026-12-13_3units_3q_3c03f12f",
+   "confidence": "high",
+   "date": "2026-12-12",
+   "path": "content/imaging/2026/imaging-2026-0985.md",
+   "snippet": "66세 남자가 두 달 전 하루 동안 가슴을 짓누르는 통증이 있었으나 참고 지냈다며 왔다. 지금은 흉통이 없고 평지를 걸을 때 숨이 차지 않는다. 고혈압과 당뇨병으로 약을 먹고 있고 30갑년 흡연자다. 혈압 132/78 mmHg, 맥박 52회/분, 호흡 16회/분이다. 심잡음은 들리지 않고 폐 소리는 깨끗하다. 고감도 트로포닌은 참고치 이내다. 12유도 심전도는 그림과 같다. 이 심전도의 판독으로 가장 적절한 것은? A. 오래된",
+   "text": "순환기 심전도 판독 — 두 달 전 흉통을 참고 넘긴 고령 남성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261212T201346Z_일일심전도_2026-12-13_3units_3q_3c03f12f 66세 남자가 두 달 전 하루 동안 가슴을 짓누르는 통증이 있었으나 참고 지냈다며 왔다. 지금은 흉통이 없고 평지를 걸을 때 숨이 차지 않는다. 고혈압과 당뇨병으로 약을 먹고 있고 30갑년 흡연자다. 혈압 132/78 mmHg, 맥박 52회/분, 호흡 16회/분이다. 심잡음은 들리지 않고 폐 소리는 깨끗하다. 고감도 트로포닌은 참고치 이내다. 12유도 심전도는 그림과 같다. 이 심전도의 판독으로 가장 적절한 것은? A. 오래된 하측벽 심근경색 B. 급성 하벽 ST 분절 상승 심근경색 C. 오래된 전중격 심근경색 D. 좌심실비대 E. 급성 심낭염"
   },
   {
    "id": "cn.gs.surgical-site-infection.prevention-bundle",
