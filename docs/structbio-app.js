@@ -3,6 +3,8 @@
    네 칸: 📚 학습(6단계 모듈) · 🧪 임상 케이스 · 🛠 실전(워크벤치) · 🗂 내 실행 로그.
    글은 docs/structbio.js(window.MEDKOS_STRUCTBIO)에서, 3D 좌표는 docs/assets/structbio/<열쇠>.json 에서 그때그때 받는다.
    진도 · 책갈피 · 메모는 localStorage.medkos_structbio 에 두고 tracks-sync.js 의 structbio 영역이 암호화해 기기 사이를 맞춘다.
+   겹쳐 보기(2026-12-12): 글의 `::compare <기준> <비교>` 단추나 옆 칸의 「⧉」 단추로 같은 표적의 두 구조를 Cα 강체 정렬해 겹친다.
+   위젯: rama · se3 · tri(간접 상관 · 삼각 부등식) · diff(확산 잡음 걷어 내기) · pae · bench.
    필기는 structbio-ink.js 가 잇는다(이 파일은 단추를 숨겨서 그려 두고 data-bk 로 덩이 이름표를 붙인다).
    색은 style.css 변수만 쓴다. 읽는 순서: structbio.js → synckey.js → tracks-sync.js → structbio-3d.js → 이 파일 → ink.js → structbio-ink.js → pwa.js */
 (function () {
@@ -17,7 +19,7 @@
   var TOOL_NAME = { colabfold: "ColabFold", af3: "AlphaFold Server", rosettafold: "RoseTTAFold", rfdiffusion: "RFdiffusion", esmfold: "ESMFold" };
   var LENS_KO = { geometry: "기하학", algebra: "대수학", topology: "위상수학", graph: "그래프·네트워크", prob_info: "확률·정보이론", dynamics: "동역학·제어" };
   var KIND_KO = { mutation: "변이", active: "활성 부위", pocket: "결합 주머니", motif: "모티프" };
-  var MODE_KO = { plddt: "pLDDT 신뢰도", ss: "2차 구조", hydro: "소수성", sites: "부위 · 변이" };
+  var MODE_KO = { plddt: "pLDDT 신뢰도", ss: "2차 구조", hydro: "소수성", sites: "부위 · 변이", diff: "편차(겹쳐 보기)" };
   var NB = { colabfold: "notebooks/structbio_colabfold.ipynb", rfdiffusion: "notebooks/structbio_rfdiffusion_intro.ipynb" };
   var COLAB = "https://colab.research.google.com/github/ehdbddl06001-ui/my-github-test/blob/main/";
   var RULES = "규칙: .claude/skills/structbio/SKILL.md";
@@ -72,7 +74,8 @@
     try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { /* 저장 공간이 없으면 이 기기에서만 못 적는다 */ }
     if (SYNC) SYNC.touch("structbio", detail || {});
   }
-  var ST = { tab: "learn", id: "", mode: "plddt", view: "", q: "", tool: "", seq: "", pae: null, marks: [], low: false };
+  var ST = { tab: "learn", id: "", mode: "plddt", modePrev: "plddt", view: "", q: "", tool: "", seq: "", pae: null, marks: [], low: false,
+             cmp: null };     // cmp = 겹쳐 보는 중이면 { ref, mov, fit }
 
   /* ───────── 작은 마크다운(글은 이미 저장소에서 검증된 꼴) ───────── */
   function inline(s) {
@@ -95,6 +98,11 @@
       if (!ln.trim() || /^<!--/.test(ln.trim())) { i++; continue; }
       if ((m = /^::(view|lab)\s+(\S+)\s*$/.exec(ln.trim()))) {
         out += m[1] === "view" ? viewBox(m[2]) : labBox(m[2]);
+        i++;
+        continue;
+      }
+      if ((m = /^::compare\s+(\S+)\s+(\S+)\s*$/.exec(ln.trim()))) {
+        out += compareBox(m[1], m[2]);
         i++;
         continue;
       }
@@ -164,6 +172,8 @@
     if (PAPER) return '<p class="sb-ref">[실험 위젯 ' + esc(kind) + " — 화면에서 만져 본다]</p>";
     if (kind === "rama") return ramaHtml();
     if (kind === "se3") return se3Html();
+    if (kind === "tri") return triHtml();
+    if (kind === "diff") return diffHtml();
     if (kind === "pae") return '<p class="sb-ref">📊 PAE 열 지도는 오른쪽 3D 칸 아래에 있다(구조를 하나 띄우면 나온다).</p>';
     if (kind === "bench") return '<p class="sb-ref">🛠 <button type="button" class="sb-b" data-tab="bench">실전 워크벤치 열기</button></p>';
     return "";
@@ -291,6 +301,279 @@
       (mir ? "   ← 부호가 뒤집혔다(거울)" : "   ← 같다");
   }
 
+  /* ───────── 위젯 공통 — 캔버스를 화면 배율에 맞춘다 ───────── */
+  function labCtx(cv, w, h) {
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    var ctx = cv.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    return ctx;
+  }
+
+  /* ───────── 간접 상관 · 삼각 부등식 위젯(2단계) ─────────
+     ① 세 잔기 A · B · C 를 두 상태(±1) 변수로 놓고 직접 결합 J 를 준 뒤, 여덟 경우를 다 더해 「관측되는 상관」 ⟨s_X s_Y⟩ 를 정확히 셈한다.
+        A–C 직접 결합이 0 이어도 상관은 tanh(J_AB)·tanh(J_BC) 만큼 남는다 — 공변이 통계가 접촉을 과하게 부르는 이유다.
+     ② 세 점의 거리는 |d(i,k) − d(k,j)| ≤ d(i,j) ≤ d(i,k) + d(k,j) 를 벗어날 수 없다 — distogram 막대에서 그 밖의 칸을 지우고 다시 1 로 맞춘다. */
+  function triHtml() {
+    return '<div class="sb-lab" data-lab="tri"><h4>간접 상관과 삼각 부등식 — 세 잔기로 본다</h4>' +
+      '<p class="sb-note"><b>① 간접 상관</b> — A · B · C 세 잔기의 「직접 결합」을 정하면, 서열 정렬에서 「관측되는 상관」이 얼마가 되는지 그 자리에서 셈한다.</p>' +
+      '<div class="sb-labrow"><label>A–B 직접 결합 <input type="range" id="triAB" min="0" max="20" value="12" step="1"></label>' +
+      '<label>B–C 직접 결합 <input type="range" id="triBC" min="0" max="20" value="12" step="1"></label>' +
+      '<label>A–C 직접 결합 <input type="range" id="triAC" min="0" max="20" value="0" step="1"></label></div>' +
+      '<canvas class="sb-labcv" id="triCv1" aria-label="세 잔기의 직접 결합과 관측 상관"></canvas>' +
+      '<p class="sb-note" id="triOut1"></p>' +
+      '<p class="sb-note"><b>② 삼각 부등식</b> — 두 거리 d(i, k) · d(k, j) 가 정해지면 d(i, j) 가 있을 수 있는 구간이 정해진다. 그 밖의 distogram 칸은 지운다.</p>' +
+      '<div class="sb-labrow"><label>d(i, k) Å <input type="range" id="triIK" min="2" max="20" value="6" step="1"></label>' +
+      '<label>d(k, j) Å <input type="range" id="triKJ" min="2" max="20" value="5" step="1"></label>' +
+      '<label>d(i, j) 봉우리 Å <input type="range" id="triMu" min="3" max="21" value="15" step="1"></label></div>' +
+      '<canvas class="sb-labcv" id="triCv2" aria-label="distogram 막대와 삼각 부등식이 허락하는 구간"></canvas>' +
+      '<p class="sb-note" id="triOut2"></p>' +
+      '<p class="sb-note">장난감 모형이다. ①은 두 상태 변수 셋의 정확한 합이고(실제 DCA 는 20 글자 · 수백 자리에서 같은 일을 근사로 한다), ' +
+      "②는 제약이 무엇을 지우는지만 보여 준다 — AlphaFold 는 칸을 지우는 규칙을 쓰지 않고, 삼각 갱신 · 삼각 주의가 이 일관성을 배우도록 구조를 짰다.</p></div>";
+  }
+  function triCorr(jab, jbc, jac) {           // 여덟 상태를 다 더한 ⟨s_A s_B⟩ · ⟨s_B s_C⟩ · ⟨s_A s_C⟩
+    var Z = 0, ab = 0, bc = 0, ac = 0;
+    for (var m = 0; m < 8; m++) {
+      var a = m & 1 ? 1 : -1, b = m & 2 ? 1 : -1, c = m & 4 ? 1 : -1;
+      var wgt = Math.exp(jab * a * b + jbc * b * c + jac * a * c);
+      Z += wgt; ab += wgt * a * b; bc += wgt * b * c; ac += wgt * a * c;
+    }
+    return { ab: ab / Z, bc: bc / Z, ac: ac / Z };
+  }
+  var TRI_BINS = 10, TRI_W = 2, TRI_MIN = 2;  // distogram 칸: 2–4 · 4–6 · … · 20–22 Å
+  function triGram(mu, lo, hi) {              // { raw[], ok[], kept, post[] } — 봉우리 mu · 표준편차 3 Å 의 막대, 허락 구간 [lo, hi]
+    var raw = [], ok = [], sum = 0, kept = 0, k;
+    for (k = 0; k < TRI_BINS; k++) {
+      var mid = TRI_MIN + (k + 0.5) * TRI_W, v = Math.exp(-(mid - mu) * (mid - mu) / 18);
+      raw.push(v); sum += v;
+    }
+    for (k = 0; k < TRI_BINS; k++) {
+      raw[k] /= sum;
+      var a = TRI_MIN + k * TRI_W, b = a + TRI_W;
+      ok.push(b > lo && a < hi ? 1 : 0);      // 칸이 허락 구간과 조금이라도 겹치면 남긴다
+      if (ok[k]) kept += raw[k];
+    }
+    return { raw: raw, ok: ok, kept: kept, post: raw.map(function (v2, q) { return ok[q] && kept > 0 ? v2 / kept : 0; }) };
+  }
+  function drawTri() {
+    var c1 = document.getElementById("triCv1"), c2 = document.getElementById("triCv2");
+    if (!c1 || !c2) return;
+    function val(id) { return +document.getElementById(id).value; }
+    var ink = cssVar("--ink"), mut = cssVar("--muted"), acc = cssVar("--accent"), line = cssVar("--border"), bad = cssVar("--bad"), soft = cssVar("--accent-soft-2");
+    // ① 간접 상관
+    var jab = val("triAB") / 10, jbc = val("triBC") / 10, jac = val("triAC") / 10, co = triCorr(jab, jbc, jac);
+    var W1 = c1.clientWidth || 320, H1 = 150, ctx = labCtx(c1, W1, H1);
+    var P = { A: [46, 118], B: [100, 30], C: [154, 118] };
+    function edge(p, q, j, corr, dash) {
+      ctx.strokeStyle = j > 0 ? acc : mut;
+      ctx.lineWidth = j > 0 ? 1 + 3.2 * j : 1;
+      ctx.setLineDash(j > 0 ? [] : dash);
+      ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = ink;
+      ctx.font = "600 11px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(corr.toFixed(2), (p[0] + q[0]) / 2 + (p[1] === q[1] ? 0 : p[0] < q[0] ? -17 : 17), (p[1] + q[1]) / 2 + (p[1] === q[1] ? 15 : 0));
+    }
+    edge(P.A, P.B, jab, co.ab, [4, 4]); edge(P.C, P.B, jbc, co.bc, [4, 4]); edge(P.A, P.C, jac, co.ac, [4, 4]);
+    ["A", "B", "C"].forEach(function (k) {
+      ctx.fillStyle = cssVar("--card"); ctx.strokeStyle = ink; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(P[k][0], P[k][1], 12, 0, 6.2832); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = ink; ctx.font = "700 12px system-ui, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(k, P[k][0], P[k][1] + 4);
+    });
+    var bx = 196, bwid = Math.max(60, W1 - bx - 12), rowsT = [["A–B", co.ab, jab], ["B–C", co.bc, jbc], ["A–C", co.ac, jac]];
+    ctx.textAlign = "left";
+    rowsT.forEach(function (r, i) {
+      var y = 24 + i * 42;
+      ctx.fillStyle = ink; ctx.font = "600 11px system-ui, sans-serif";
+      ctx.fillText(r[0], bx, y - 5);
+      ctx.fillStyle = line; ctx.fillRect(bx, y, bwid, 9); ctx.fillRect(bx, y + 12, bwid, 9);
+      ctx.fillStyle = mut; ctx.fillRect(bx, y, bwid * Math.min(1, Math.abs(r[1])), 9);            // 관측 상관
+      ctx.fillStyle = acc; ctx.fillRect(bx, y + 12, bwid * Math.min(1, Math.tanh(r[2])), 9);      // 직접 결합(tanh J — 그 결합만 있을 때의 상관)
+    });
+    var o1 = document.getElementById("triOut1");
+    if (o1) {
+      o1.innerHTML = "선 굵기 = 직접 결합(점선은 0) · 숫자 = 관측 상관 · 막대 위 회색 = 관측 상관, 아래 색 = 직접 결합만의 몫(tanh J).<br />" +
+        "A–C: 관측 상관 <b>" + co.ac.toFixed(2) + "</b> · 직접 결합 " + jac.toFixed(1) + " — " +
+        (jac === 0 ? (co.ac > 0.05 ? "직접 닿지 않는데 B 를 거쳐 상관이 생겼다(tanh " + jab.toFixed(1) + " × tanh " + jbc.toFixed(1) + " = " + (Math.tanh(jab) * Math.tanh(jbc)).toFixed(2) + "). " +
+          '<span class="sb-chip warn">간접 상관</span> 상관만 보고 접촉이라 부르면 틀린다.' : "A–B 나 B–C 결합이 약해 간접 상관도 거의 없다.")
+          : "직접 결합만의 몫은 " + Math.tanh(jac).toFixed(2) + " 인데 B 를 거친 길이 더해져 " + co.ac.toFixed(2) + " 로 보인다. 직접 결합을 되찾으려면 셋을 한꺼번에 풀어야 한다.");
+    }
+    // ② 삼각 부등식
+    var dik = val("triIK"), dkj = val("triKJ"), mu = val("triMu"), lo = Math.abs(dik - dkj), hi = dik + dkj, g = triGram(mu, lo, hi);
+    var W2 = c2.clientWidth || 320, H2 = 140, c = labCtx(c2, W2, H2), padL = 8, base = H2 - 18, bw2 = (W2 - padL * 2) / TRI_BINS;
+    var peak = Math.max.apply(null, g.raw.concat(g.post)), k;
+    function xAt(d) { return padL + (d - TRI_MIN) / (TRI_BINS * TRI_W) * (W2 - padL * 2); }
+    var x0 = Math.max(padL, xAt(lo)), x1 = Math.min(W2 - padL, xAt(hi));
+    if (x1 > x0) { c.globalAlpha = 0.55; c.fillStyle = soft; c.fillRect(x0, 6, x1 - x0, base - 6); c.globalAlpha = 1; }
+    for (k = 0; k < TRI_BINS; k++) {
+      var x = padL + k * bw2, hRaw = g.raw[k] / peak * (base - 12), hPost = g.post[k] / peak * (base - 12);
+      c.fillStyle = g.ok[k] ? acc : line;
+      c.fillRect(x + 2, base - hRaw, bw2 - 4, hRaw);
+      if (!g.ok[k] && hRaw > 3) {             // 지워진 칸 — 빗금 하나
+        c.strokeStyle = bad; c.lineWidth = 1.4;
+        c.beginPath(); c.moveTo(x + 3, base - hRaw); c.lineTo(x + bw2 - 3, base); c.stroke();
+      }
+      if (g.ok[k]) { c.strokeStyle = ink; c.lineWidth = 1.2; c.strokeRect(x + 2, base - hPost, bw2 - 4, hPost); }
+      c.fillStyle = mut; c.font = "10px system-ui, sans-serif"; c.textAlign = "center";
+      c.fillText(String(TRI_MIN + k * TRI_W), x, H2 - 5);
+    }
+    c.fillText(String(TRI_MIN + TRI_BINS * TRI_W), W2 - padL, H2 - 5);
+    var o2 = document.getElementById("triOut2");
+    if (o2) {
+      var top0 = g.raw.indexOf(Math.max.apply(null, g.raw)), top1 = g.post.indexOf(Math.max.apply(null, g.post));
+      function binKo(q) { return (TRI_MIN + q * TRI_W) + "–" + (TRI_MIN + (q + 1) * TRI_W) + " Å"; }
+      o2.innerHTML = "허락되는 d(i, j): <b>" + lo.toFixed(0) + "–" + hi.toFixed(0) + " Å</b>(옅은 띠) · 지워진 확률 " + Math.round((1 - g.kept) * 100) + " % · " +
+        "채운 막대 = 원래 distogram, 테두리 = 남은 칸을 다시 1 로 맞춘 것. 봉우리 " + binKo(top0) + (top1 !== top0 ? " → " + binKo(top1) : " 그대로") + ". " +
+        (1 - g.kept > 0.5 ? '<span class="sb-chip bad">봉우리가 불가능한 자리</span> 세 거리 가운데 적어도 하나가 틀렸다는 신호다.' :
+          1 - g.kept > 0.05 ? '<span class="sb-chip warn">꼬리가 잘렸다</span>' : '<span class="sb-chip ok">세 거리가 서로 맞는다</span>');
+    }
+  }
+
+  /* ───────── 확산 위젯(4단계) ─────────
+     「배운 분포」 = 가닥 두 줄은 같고 꼬리 고리의 각도만 다른 2D 뼈대 7개. 분포가 점 7개라 잡음 제거기(사후 평균 E[x0 | x_t])를
+     식으로 정확히 쓸 수 있다: w_k ∝ exp(−‖x_t − cos(πt/2)·m_k‖² / 2 sin²(πt/2)). 순수 잡음(t = 1)에서 결정론적 DDIM 걸음 50번으로
+     t = 0 까지 걷어 낸다. 시드(처음 잡음)가 다르면 다른 고리 각도로 굳는다 — 생성 모델이 「하나의 답」이 아니라 앙상블을 내는 이유. */
+  var DF = { seed: 1, done: [], timer: 0, modes: null, STEPS: 50, ANG: [-48, -32, -16, 0, 16, 32, 48] };
+  function diffHtml() {
+    return '<div class="sb-lab" data-lab="diff"><h4>확산 — 잡음에서 뼈대를 걷어 낸다</h4>' +
+      '<div class="sb-labrow"><label>걷어 낸 만큼 <input type="range" id="dfT" min="0" max="100" value="0" step="2"></label>' +
+      '<button type="button" class="sb-b" id="dfPlay">▶ 걷어 내기</button>' +
+      '<button type="button" class="sb-b" id="dfSeed">🎲 다른 시드</button>' +
+      '<button type="button" class="sb-b" id="dfClear">겹친 결과 지우기</button></div>' +
+      '<canvas class="sb-labcv" id="dfCv" aria-label="잡음이 걷히며 2D 뼈대가 드러나는 과정"></canvas>' +
+      '<p class="sb-note" id="dfOut"></p>' +
+      '<p class="sb-note">왼쪽 끝 t = 1(순수 가우시안 잡음) → 오른쪽 끝 t = 0(뼈대). 굵은 선이 지금 표본, 옅은 선이 앞서 끝까지 걷어 낸 다른 시드의 결과다. ' +
+      "아래 막대 7개는 「지금 표본이 일곱 고리 각도 가운데 어느 쪽으로 기울었나」(사후 확률)다 — 처음에는 고르다가 t 가 줄면서 하나로 쏠린다.</p>" +
+      '<p class="sb-note">장난감 모형이다. 배운 분포가 2D 뼈대 7개뿐이라 잡음 제거기를 식으로 정확히 쓴다. RFdiffusion · AlphaFold 3 에서는 그 자리를 ' +
+      "신경망이 채우고, 3D 틀(회전 + 위치)이나 원자 좌표 위에서 같은 일을 한다.</p></div>";
+  }
+  function dfRand(seed) {                      // mulberry32 — 시드가 같으면 늘 같은 잡음
+    var a = (seed * 2654435761) >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function dfModes() {
+    if (DF.modes) return DF.modes;
+    var core = [], k;
+    for (k = 0; k < 8; k++) core.push([-3.5 + k, -1.1 + (k % 2 ? 0.32 : -0.32)]);       // 아래 가닥
+    core.push([4.5, 0]);                                                                 // 꺾이는 자리
+    for (k = 0; k < 8; k++) core.push([3.5 - k, 1.1 + (k % 2 ? -0.32 : 0.32)]);         // 위 가닥
+    var hinge = core[core.length - 1], raw = DF.ANG.map(function (deg) {
+      var pts = core.map(function (p) { return p.slice(); });
+      for (k = 1; k <= 6; k++) {                                                         // 꼬리 고리 — 경첩에서 각도만큼 돈다(끝으로 갈수록 조금 더 휜다)
+        var th = (90 + deg * (0.75 + 0.05 * k)) * Math.PI / 180;
+        pts.push([hinge[0] + Math.cos(th) * k * 0.9, hinge[1] + Math.sin(th) * k * 0.9]);
+      }
+      return pts;
+    });
+    var n = raw[0].length, cx = 0, cy = 0, ss = 0;
+    raw.forEach(function (pts) { pts.forEach(function (p) { cx += p[0]; cy += p[1]; }); });
+    cx /= n * raw.length; cy /= n * raw.length;
+    raw.forEach(function (pts) { pts.forEach(function (p) { ss += (p[0] - cx) * (p[0] - cx) + (p[1] - cy) * (p[1] - cy); }); });
+    var sc = 1 / Math.sqrt(ss / (2 * n * raw.length));                                   // 좌표 하나의 제곱평균이 1 이 되게
+    DF.modes = raw.map(function (pts) {
+      var flat = [];
+      pts.forEach(function (p) { flat.push((p[0] - cx) * sc, (p[1] - cy) * sc); });
+      return flat;
+    });
+    return DF.modes;
+  }
+  function dfPost(x, t) {                      // 사후 확률 w 와 사후 평균 x0 = Σ w_k m_k
+    var M = dfModes(), c = Math.cos(Math.PI * t / 2), s2 = Math.max(1e-6, Math.pow(Math.sin(Math.PI * t / 2), 2));
+    var lw = M.map(function (m) {
+      var d2 = 0;
+      for (var i = 0; i < m.length; i++) { var d = x[i] - c * m[i]; d2 += d * d; }
+      return -d2 / (2 * s2);
+    });
+    var mx = Math.max.apply(null, lw), w = lw.map(function (v) { return Math.exp(v - mx); }), sum = w.reduce(function (a, b) { return a + b; }, 0);
+    w = w.map(function (v) { return v / sum; });
+    var x0 = x.map(function () { return 0; });
+    M.forEach(function (m, k) { for (var i = 0; i < m.length; i++) x0[i] += w[k] * m[i]; });
+    return { w: w, x0: x0 };
+  }
+  function dfSample(seed, upto) {              // 걸음 upto(0 … STEPS)까지 걷어 낸 표본 { x, w, t }
+    var dim = dfModes()[0].length, rnd = dfRand(seed), x = [], i;
+    for (i = 0; i < dim; i++) {                // Box-Muller
+      var u = Math.max(1e-12, rnd()), v = rnd();
+      x.push(Math.sqrt(-2 * Math.log(u)) * Math.cos(6.283185307179586 * v));
+    }
+    var t = 1;
+    for (var s = 0; s < upto; s++) {
+      var tn = 1 - (s + 1) / DF.STEPS, r = dfPost(x, t);
+      var c = Math.cos(Math.PI * t / 2), sn = Math.sin(Math.PI * t / 2), cn = Math.cos(Math.PI * tn / 2), snn = Math.sin(Math.PI * tn / 2);
+      for (i = 0; i < dim; i++) { var e = (x[i] - c * r.x0[i]) / sn; x[i] = cn * r.x0[i] + snn * e; }
+      t = tn;
+    }
+    return { x: x, w: dfPost(x, Math.max(t, 0.02)).w, t: t };
+  }
+  function drawDiff() {
+    var cv = document.getElementById("dfCv"), sl = document.getElementById("dfT");
+    if (!cv || !sl) return;
+    var upto = Math.round(+sl.value / 100 * DF.STEPS), smp = dfSample(DF.seed, upto);
+    var W = cv.clientWidth || 320, H = 230, ctx = labCtx(cv, W, H), sc = Math.min(W / 7.4, 36), ox = W / 2, oy = (H - 34) / 2 + 4;
+    var ink = cssVar("--ink"), mut = cssVar("--muted"), acc = cssVar("--accent"), line = cssVar("--border");
+    function path(x, color, width, alpha, dots) {
+      ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineJoin = "round";
+      ctx.beginPath();
+      for (var i = 0; i < x.length; i += 2) {
+        var px = ox + x[i] * sc, py = oy - x[i + 1] * sc;
+        if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+      }
+      ctx.stroke();
+      if (dots) {
+        ctx.fillStyle = color;
+        for (var j = 0; j < x.length; j += 2) { ctx.beginPath(); ctx.arc(ox + x[j] * sc, oy - x[j + 1] * sc, 2.4, 0, 6.2832); ctx.fill(); }
+      }
+      ctx.globalAlpha = 1;
+    }
+    DF.done.forEach(function (d) { if (d.seed !== DF.seed || upto < DF.STEPS) path(d.x, mut, 1.2, 0.55, false); });
+    path(smp.x, acc, 2, 1, true);
+    var bw = 16, bx = W - 8 - DF.ANG.length * bw, by = H - 6, best = smp.w.indexOf(Math.max.apply(null, smp.w));
+    smp.w.forEach(function (w, k) {
+      ctx.fillStyle = line; ctx.fillRect(bx + k * bw + 2, by - 26, bw - 4, 26);
+      ctx.fillStyle = k === best ? acc : mut; ctx.fillRect(bx + k * bw + 2, by - 26 * w, bw - 4, 26 * w);
+    });
+    ctx.fillStyle = mut; ctx.font = "10px system-ui, sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("고리 각도 " + DF.ANG[0] + "° … +" + DF.ANG[DF.ANG.length - 1] + "°", bx - 96, by - 2);
+    if (upto >= DF.STEPS && !DF.done.some(function (d) { return d.seed === DF.seed; })) {
+      DF.done.push({ seed: DF.seed, x: smp.x.slice(), mode: best });
+      if (DF.done.length > 8) DF.done.shift();
+    }
+    var out = document.getElementById("dfOut");
+    if (out) {
+      var kinds = {};
+      DF.done.forEach(function (d) { kinds[d.mode] = 1; });
+      out.innerHTML = "시드 " + DF.seed + " · t = <b>" + smp.t.toFixed(2) + "</b> · 잡음 크기 sin(πt/2) = " + Math.sin(Math.PI * smp.t / 2).toFixed(2) +
+        " · 가장 유력한 고리 각도 " + (DF.ANG[best] > 0 ? "+" : "") + DF.ANG[best] + "°(확률 " + smp.w[best].toFixed(2) + ")" +
+        (upto >= DF.STEPS ? " — 굳었다." : "") +
+        (DF.done.length > 1 ? "<br />끝까지 걷어 낸 시드 " + DF.done.length + "개 → 서로 다른 고리 각도 " + Object.keys(kinds).length + "가지. 가닥 두 줄은 늘 같고 고리만 갈린다." : "");
+    }
+  }
+  function dfStop() { if (DF.timer) { clearInterval(DF.timer); DF.timer = 0; } var b = document.getElementById("dfPlay"); if (b) b.textContent = "▶ 걷어 내기"; }
+  function dfPlay() {
+    var sl = document.getElementById("dfT");
+    if (!sl) return;
+    if (DF.timer) { dfStop(); return; }
+    if (+sl.value >= 100) sl.value = 0;
+    var b = document.getElementById("dfPlay");
+    if (b) b.textContent = "■ 멈춤";
+    DF.timer = setInterval(function () {
+      var s2 = document.getElementById("dfT");
+      if (!s2) { dfStop(); return; }          // 다른 글로 넘어갔다
+      s2.value = Math.min(100, +s2.value + 2);
+      drawDiff();
+      if (+s2.value >= 100) dfStop();
+    }, 70);
+  }
+
   /* ───────── 3D 칸 ───────── */
   var view = null, cache = {};
   function ensureView() {
@@ -310,6 +593,7 @@
   function openView(key) {
     var meta = asset(key);
     if (!meta) return;
+    endCompare();
     ST.view = key;
     ST.marks = [];
     var side = document.getElementById("sbSide");
@@ -334,6 +618,7 @@
       (r.plddt != null ? "<span>pLDDT " + r.plddt + "</span>" : "") +
       "<span>" + (r.ss === "H" ? "α-나선" : r.ss === "E" ? "β-가닥" : "고리") + "</span>" +
       (r.hydro != null ? "<span>KD " + r.hydro.toFixed(1) + "</span>" : "") +
+      (r.dev != null ? "<span>Δd " + r.dev.toFixed(1) + " Å</span>" : "") +
       (r.site ? "<span>" + esc(r.site.label) + "</span>" : "") +
       r.ligands.slice(0, 2).map(function (l) { return "<span>" + esc(l.name) + " " + l.dist + " Å</span>"; }).join("");
   }
@@ -348,6 +633,10 @@
     }
     if (r.hydro != null) rows.push(["소수성(KD)", r.hydro.toFixed(1) + (r.hydro > 0 ? " · 소수성" : " · 친수성")]);
     if (r.site) rows.push(["부위", esc(r.site.label) + " (" + (KIND_KO[r.site.kind] || r.site.kind) + ")"]);
+    if (ST.cmp && ST.cmp.fit) {
+      rows.push(["기준과의 Cα 편차", r.dev != null ? r.dev.toFixed(2) + " Å — " + BAND_KO[V3D._core.diffBand(r.dev)] + " 구간"
+                                                   : "짝이 없다(기준 구조에 이 번호의 잔기가 없다)"]);
+    }
     r.ligands.forEach(function (l) { rows.push([esc(l.name) + " 까지", l.dist + " Å (Cα 기준 최소)"]); });
     box.innerHTML = '<dl class="sb-kv">' + rows.map(function (kv) { return "<dt>" + kv[0] + "</dt><dd>" + kv[1] + "</dd>"; }).join("") + "</dl>" +
       (r.ligands.length ? '<p class="sb-note">거리는 Cα 기준이다 — 곁사슬 원자와의 접촉은 이 값으로 말하지 않는다.</p>' : "");
@@ -370,9 +659,18 @@
       (a.ligands.length ? '<p class="sb-note">리간드: ' + a.ligands.map(function (l) { return esc(l.name) + " (" + l.atoms + " 원자)"; }).join(" · ") + "</p>" : "") +
       (a.diffs && a.diffs.length ? '<p class="sb-note">UniProt 서열과 다른 잔기: ' + a.diffs.map(esc).join(" · ") + "</p>" : "") +
       (a.source === "afdb" ? '<p class="sb-note">예측 모델이다 — 리간드 · 이온 · 복합체가 없다.</p>' : "") +
+      pairHtml() +
       (msg ? '<p class="sb-note">' + esc(msg) + "</p>" : "");
     var leg = document.getElementById("sbLegend");
     if (leg) leg.innerHTML = legendHtml() + lowBtn();
+    var selM = document.getElementById("sbMode");
+    if (selM) selM.innerHTML = modeOptions();
+    paintCmp();
+  }
+  function modeOptions() {                    // 「편차」 색은 겹쳐 보는 동안에만 고를 수 있다
+    return Object.keys(MODE_KO).filter(function (m) { return m !== "diff" || ST.cmp; }).map(function (m) {
+      return '<option value="' + m + '"' + (ST.mode === m ? " selected" : "") + ">" + MODE_KO[m] + "</option>";
+    }).join("");
   }
   // pLDDT 50 미만 구간을 숨기는 단추 — 그런 잔기가 있는 구조(예측 모델)에서만 나온다. 숨기면 남은 중심부가 화면을 채운다.
   function lowBtn() {
@@ -382,6 +680,12 @@
       '" title="pLDDT 50 미만은 모양으로 읽지 않는 구간이다">' + (l.hide ? "풀린 구간 " + l.n + " 잔기 숨김" : "풀린 구간 숨기기") + "</button>";
   }
   function legendHtml() {
+    var gh = ST.cmp ? '<b><i class="sb-sw gh"></i>기준 구조</b><b><i class="sb-sw ring"></i>기준의 리간드</b>' : "";
+    if (ST.mode === "diff") return '<b><i class="sb-sw d0"></i>&lt; 1 Å</b><b><i class="sb-sw d1"></i>1–2.5</b><b><i class="sb-sw d2"></i>2.5–5</b><b><i class="sb-sw d3"></i>&gt; 5 Å</b><span>Cα 편차</span>' + gh + '<b><i class="sb-sw lig"></i>리간드</b>';
+    if (gh) return legendCore() + gh;
+    return legendCore();
+  }
+  function legendCore() {
     if (ST.mode === "ss") return '<b><i class="sb-sw h"></i>α-나선</b><b><i class="sb-sw e"></i>β-가닥</b><b><i class="sb-sw c"></i>고리</b><b><i class="sb-sw lig"></i>리간드</b>';
     if (ST.mode === "hydro") return '<b><i class="sb-sw lo"></i>친수성 −4.5</b><b><i class="sb-sw hi"></i>소수성 +4.5</b><span>Kyte-Doolittle</span>';
     if (ST.mode === "sites") return '<b><i class="sb-sw mut"></i>변이</b><b><i class="sb-sw site"></i>활성 · 주머니</b><b><i class="sb-sw lig"></i>리간드</b>';
@@ -429,6 +733,7 @@
   function drawTrack(b) {
     var cv = document.getElementById("sbTrack");
     if (!cv) return;
+    cv.classList.remove("cmp");
     var w = cv.clientWidth || 320, h = 62, dpr = Math.min(2, window.devicePixelRatio || 1);
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     var ctx = cv.getContext("2d");
@@ -456,6 +761,203 @@
       var r = cv.getBoundingClientRect(), i = Math.round((e.clientX - r.left) / r.width * (b.n - 1));
       var num2 = (b.res || [])[i] != null ? b.res[i] : i + 1;
       if (view && view.select(num2)) showRes(view.info(i));
+    };
+  }
+
+  /* ───────── 겹쳐 보기 — 두 구조의 Cα 강체 정렬 ─────────
+     기준 구조(Ref)는 옅은 고스트로 두고, 비교 구조(Mov)를 번호가 같은 Cα 끼리 한 번의 회전 + 이동으로 겹친다(structbio-3d.js 의
+     matchResidues · kabschAlign). 비교 구조의 리간드도 같은 (q, t) 로 옮긴다. 수치는 전부 캐시의 좌표에서 그 자리에서 셈한다 —
+     글에 적어 두지 않는다. 짝은 「같은 표적의 임의 두 캐시」: 예측 ↔ 실험, 실험 ↔ 실험, 내 실행 ↔ 예측 · 실험. */
+  var CMP_MIN = 3, BAND_KO = ["< 1 Å", "1–2.5 Å", "2.5–5 Å", "> 5 Å"];
+  function targetOf(a) { return a ? (a.source === "afdb" ? a.key : a.target || "") : ""; }
+  function shortOf(a) { return !a ? "" : a.source === "afdb" ? "AlphaFold 예측" : a.source === "rcsb" ? (a.pdbId || a.key) : "내 실행 " + (a.run || a.key); }
+  function tagOf(a) { return !a ? "" : a.source === "rcsb" ? (a.pdbId || a.key) + (a.label ? " " + a.label : "") : shortOf(a); }
+  function siblings(key) {
+    var t = targetOf(asset(key));
+    if (!t) return [];
+    return Object.keys(DATA.assets || {}).filter(function (k) { return k !== key && targetOf(DATA.assets[k]) === t; });
+  }
+  function compareBox(ka, kb) {
+    var a = asset(ka), b = asset(kb);
+    if (!a || !b) return "";
+    if (PAPER) return '<p class="sb-ref">[3D 겹쳐 보기 ' + esc(ka) + " vs " + esc(kb) + " — 화면에서 비교]</p>";
+    return '<p class="sb-ref">🧬 <button type="button" class="sb-b" data-cmp="' + esc(ka + "|" + kb) + '">겹쳐 보기 — ' +
+      esc(shortOf(a)) + " ↔ " + esc(shortOf(b)) + "</button> · 기준(옅게) " + esc(tagOf(a)) + " · 편차 색 " + esc(tagOf(b)) + "</p>";
+  }
+  function endCompare() {
+    if (!ST.cmp) return;
+    ST.cmp = null;
+    if (ST.mode === "diff") ST.mode = ST.modePrev || "plddt";
+  }
+  // 겹친 결과 — 화면에 그릴 자료와 인스펙터가 읽을 수치. 순수 계산이라 두 캐시만 있으면 된다.
+  function fitPair(R, Mv) {
+    var C = V3D._core, m = C.matchResidues(R, Mv);
+    if (m.res.length < CMP_MIN) return null;
+    var fit = C.kabschAlign(m.ia.map(function (i) { return R.ca[i]; }), m.ib.map(function (j) { return Mv.ca[j]; }));
+    var dev = Mv.ca.map(function () { return null; }), k;
+    for (k = 0; k < m.ib.length; k++) dev[m.ib[k]] = fit.perRes[k];
+    var lo = Infinity, hi = -Infinity;
+    m.res.forEach(function (r) { if (r < lo) lo = r; if (r > hi) hi = r; });
+    var rn = C.resNums(R), hide = new Uint8Array(R.ca.length), shown = 0;     // 기준 구조는 짝이 있는 구간만 그린다(긴 풀린 꼬리가 화면을 덮지 않게)
+    rn.forEach(function (num, i) { if (num < lo || num > hi) hide[i] = 1; else shown++; });
+    var st = C.diffStats(fit.perRes, 5), bands = [0, 0, 0, 0];
+    fit.perRes.forEach(function (d) { bands[C.diffBand(d)]++; });
+    var plOf = R.plddt && R.plddt.length ? "ref" : Mv.plddt && Mv.plddt.length ? "mov" : "";
+    var pl = plOf ? m.res.map(function (_, q) { return plOf === "ref" ? R.plddt[m.ia[q]] : Mv.plddt[m.ib[q]]; }) : null;
+    var seqDiff = [], sure = [];
+    for (k = 0; k < m.res.length; k++) {
+      var ra = (R.seq || "")[m.ia[k]], ma = (Mv.seq || "")[m.ib[k]];
+      if (ra && ma && ra !== ma) seqDiff.push(ra + m.res[k] + ma);
+      if (pl && pl[k] != null && pl[k] >= 70 && fit.perRes[k] > C.DIFF_CUTS[1]) sure.push({ res: m.res[k], aa: ma || "", d: fit.perRes[k], pl: pl[k] });
+    }
+    sure.sort(function (x, y) { return y.d - x.d || x.res - y.res; });
+    return {
+      data: { n: Mv.n, seq: Mv.seq, ca: Mv.ca.map(function (p) { return C.applyFit(fit, p); }), ss: Mv.ss, plddt: Mv.plddt || null, res: Mv.res,
+              sites: Mv.sites || [], dev: dev,
+              ligands: (Mv.ligands || []).map(function (l) { return { comp: l.comp, name: l.name, atoms: (l.atoms || []).map(function (p) { return C.applyFit(fit, p); }) }; }),
+              ghost: { ca: R.ca, ss: R.ss || "", hide: hide, ligands: R.ligands || [] } },
+      n: m.res.length, lo: lo, hi: hi, res: m.res, ib: m.ib, per: fit.perRes, rmsd: fit.rmsd, median: st.median, max: st.max, bands: bands,
+      top: st.top.map(function (q) { return { res: m.res[q], aa: (Mv.seq || "")[m.ib[q]] || "", d: fit.perRes[q] }; }),
+      pl: pl, plOf: plOf, sure: sure, seqDiff: seqDiff, refShown: shown, refN: R.ca.length
+    };
+  }
+  function openCompare(refKey, movKey, keepMode) {   // keepMode = 화면을 다시 그리는 중(고른 색 방식을 그대로 둔다)
+    var ra = asset(refKey), ma = asset(movKey);
+    if (!ra || !ma || !V3D || refKey === movKey) return;
+    if (ST.mode !== "diff") ST.modePrev = ST.mode;
+    ST.view = movKey;
+    ST.marks = [];
+    ST.cmp = { ref: refKey, mov: movKey, fit: null };
+    var side = document.getElementById("sbSide");
+    if (side) side.setAttribute("data-key", movKey);
+    paintSide("두 구조를 받는 중…");
+    Promise.all([fetchAsset(refKey), fetchAsset(movKey)]).then(function (two) {
+      if (!ST.cmp || ST.cmp.ref !== refKey || ST.cmp.mov !== movKey) return;       // 그 사이 다른 것을 열었다
+      var f = fitPair(two[0], two[1]), v = ensureView();
+      if (!f || !v) {
+        endCompare();
+        openView(movKey);
+        if (!f) paintSide("번호가 같은 잔기가 " + CMP_MIN + "개가 안 돼 겹칠 수 없다.");
+        return;
+      }
+      ST.cmp.fit = f;
+      if (!keepMode) ST.mode = "diff";
+      ST.pae = null;
+      v.setData(f.data);
+      v.setMode(ST.mode);
+      if (ST.low) v.setLow(true);
+      paintSide("");
+      drawPae();
+      drawCmpTrack();
+    }, function () {
+      endCompare();
+      paintSide("구조 파일을 받지 못했다(오프라인이면 한 번 연 구조만 열린다).");
+    });
+  }
+  function cmpHtml() {
+    var c = ST.cmp, f = c && c.fit;
+    if (!f) return "";
+    var ra = asset(c.ref), ma = asset(c.mov);
+    var rows = [["기준 — 옅은 리본", esc(tagOf(ra)) + (f.refShown < f.refN ? " · 잔기 " + f.lo + "–" + f.hi + " 만 그렸다(" + f.refShown + "/" + f.refN + ")" : "")],
+                ["겹친 구조 — 편차 색", esc(tagOf(ma))],
+                ["Cα RMSD", "<b>" + num(f.rmsd, 2) + " Å</b>"],
+                ["짝지은 잔기", f.n + "개 · 번호 " + f.lo + "–" + f.hi],
+                ["편차 중앙값 · 최대", num(f.median, 2) + " Å · " + num(f.max, 2) + " Å"],
+                ["편차 분포", f.bands.map(function (b, i) { return '<i class="sb-sw d' + i + '"></i> ' + BAND_KO[i] + " " + b; }).join(" · ")]];
+    if (f.seqDiff.length) rows.push(["서열이 다른 자리", f.seqDiff.slice(0, 8).map(esc).join(" · ") + (f.seqDiff.length > 8 ? " … 외 " + (f.seqDiff.length - 8) : "")]);
+    var html = "<h3>겹쳐 보기 — Cα 강체 정렬</h3>" +
+      '<dl class="sb-kv">' + rows.map(function (kv) { return "<dt>" + kv[0] + "</dt><dd>" + kv[1] + "</dd>"; }).join("") + "</dl>" +
+      '<p class="sb-note">가장 벌어진 잔기 — 누르면 그 자리로 간다</p><p class="sb-labrow sb-top">' + f.top.map(function (t) {
+        return '<button type="button" class="sb-b" data-focus="' + t.res + '">' + esc(t.aa + t.res) + " · " + num(t.d, 1) + " Å</button>";
+      }).join("") + "</p>";
+    if (f.pl) {
+      html += '<p class="sb-note">pLDDT 70 이상인데 ' + V3D._core.DIFF_CUTS[1] + " Å 넘게 벌어진 잔기 " + f.sure.length + "개" +
+        (f.sure.length ? " — 예측은 자신했지만 이 실험 구조와 갈라지는 자리다(리간드 · 변이 · 결정 환경을 먼저 의심한다)" : "") + "</p>" +
+        (f.sure.length ? '<p class="sb-labrow sb-top">' + f.sure.slice(0, 5).map(function (t) {
+          return '<button type="button" class="sb-b" data-focus="' + t.res + '">' + esc(t.aa + t.res) + " · " + num(t.d, 1) + " Å · pLDDT " + num(t.pl, 0) + "</button>";
+        }).join("") + "</p>" : "");
+    }
+    html += '<p class="sb-labrow"><button type="button" class="sb-b" id="sbCmpSwap">기준 ↔ 비교 바꾸기</button>' +
+      '<button type="button" class="sb-b" id="sbCmpEnd">겹쳐 보기 끝</button></p>' +
+      '<p class="sb-note">번호가 같은 Cα ' + f.n + "개를 한 번의 회전 + 이동으로 맞췄다(Horn 의 단위 사원수 해 — 거울상으로 뒤집지 않는다). " +
+      "전체를 한꺼번에 맞춘 값이라, 크게 움직인 고리가 있으면 나머지의 편차도 조금 커진다. 곁사슬 · 리간드 원자는 맞추는 데 쓰지 않았다. " +
+      "빈 고리 = 기준 구조의 리간드 · 찬 공 = 겹친 구조의 리간드.</p>";
+    return html;
+  }
+  function paintCmp() {
+    var box = document.getElementById("sbCmp");
+    if (!box) return;
+    var html = cmpHtml();
+    box.hidden = !html;
+    box.innerHTML = html;
+  }
+  function pairHtml() {                       // 같은 표적의 다른 캐시를 지금 구조(겹쳐 보는 중이면 그 기준)에 겹친다
+    if (!V3D) return "";
+    var base = ST.cmp ? ST.cmp.ref : ST.view;
+    var list = siblings(base).filter(function (k) { return !ST.cmp || k !== ST.cmp.mov; });
+    if (!list.length) return "";
+    return '<p class="sb-note">' + esc(shortOf(asset(base))) + " 에 겹쳐 볼 같은 표적의 구조</p><p class=\"sb-labrow sb-top\">" + list.map(function (k) {
+      var a = asset(k);
+      return '<button type="button" class="sb-b" data-cmp="' + esc(base + "|" + k) + '" title="' + esc(tagOf(a)) + '">⧉ ' + esc(shortOf(a)) + "</button>";
+    }).join("") + "</p>";
+  }
+  function focusRes(numRes) {
+    var f = ST.cmp && ST.cmp.fit;
+    if (!view || !view.focus || !view.focus(numRes)) return;
+    var i = f ? f.data.res.indexOf(numRes) : -1;
+    if (i >= 0) showRes(view.info(i));
+  }
+  // 「편차 Δd vs pLDDT」 이중 트랙 — 막대 = 잔기별 Cα 편차(색 = 편차 구간), 선 = AlphaFold 쪽의 pLDDT(둘 중 하나가 예측일 때만).
+  function drawCmpTrack() {
+    var cv = document.getElementById("sbTrack"), f = ST.cmp && ST.cmp.fit;
+    if (!cv || !f) return;
+    cv.classList.add("cmp");
+    var w = cv.clientWidth || 320, h = cv.clientHeight || 96, dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    var ctx = cv.getContext("2d"), C = V3D._core;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    var span = Math.max(1, f.hi - f.lo), top = Math.max(C.DIFF_CUTS[2] + 1, Math.ceil(f.max)), base = h - 5, full = h - 12;
+    var cols = [cssVar("--sb-diff-0"), cssVar("--sb-diff-1"), cssVar("--sb-diff-2"), cssVar("--sb-diff-3")];
+    var bw = Math.max(1, (w - 2) / (span + 1)), k;
+    function xOf(r) { return 1 + (r - f.lo) / (span + 1) * (w - 2); }
+    ctx.strokeStyle = cssVar("--border");
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 3]);
+    C.DIFF_CUTS.forEach(function (cut) {      // 편차 구간의 경계 1 · 2.5 · 5 Å
+      var y = base - cut / top * full;
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    });
+    ctx.setLineDash([]);
+    for (k = 0; k < f.per.length; k++) {
+      var bh = Math.max(1, Math.min(1, f.per[k] / top) * full);
+      ctx.fillStyle = cols[C.diffBand(f.per[k])];
+      ctx.fillRect(xOf(f.res[k]), base - bh, Math.max(1, bw - 0.3), bh);
+    }
+    if (f.pl) {
+      ctx.strokeStyle = cssVar("--ink");
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      var pen = false;
+      for (k = 0; k < f.pl.length; k++) {
+        if (f.pl[k] == null) { pen = false; continue; }
+        var x = xOf(f.res[k]) + bw / 2, y2 = base - f.pl[k] / 100 * full;
+        if (pen && f.res[k] - f.res[k - 1] === 1) ctx.lineTo(x, y2); else ctx.moveTo(x, y2);
+        pen = true;
+      }
+      ctx.stroke();
+    }
+    var lab = document.getElementById("sbTrackLab");
+    if (lab) {
+      lab.innerHTML = "막대 Cα 편차 Δd(0~" + top + " Å · 점선 1 · 2.5 · 5 Å) · " +
+        (f.pl ? "선 AlphaFold pLDDT(0~100, " + (f.plOf === "ref" ? "기준" : "겹친") + " 구조) — 선이 높은데 막대가 솟은 곳이 예측과 실험이 갈라지는 자리"
+              : "두 구조 모두 pLDDT 가 없어(실험 구조 · 설계 뼈대) 선은 없다") +
+        " · 가로 잔기 " + f.lo + "–" + f.hi;
+    }
+    cv.onclick = function (e) {
+      var r = cv.getBoundingClientRect(), want = f.lo + (e.clientX - r.left) / r.width * (span + 1) - 0.5, best = -1;
+      for (var q = 0; q < f.res.length; q++) if (best < 0 || Math.abs(f.res[q] - want) < Math.abs(f.res[best] - want)) best = q;
+      if (best >= 0 && view && view.select(f.res[best])) showRes(view.info(f.ib[best]));
     };
   }
 
@@ -632,6 +1134,13 @@
       if (a.sites && a.sites.length) L.push("표시된 부위: " + a.sites.map(function (s) { return s.aa + s.res + "(" + (KIND_KO[s.kind] || s.kind) + ")"; }).join(" · "));
       if (ST.marks.length === 2) L.push("PAE 에서 고른 두 구간: " + ST.marks[0].from + "–" + ST.marks[0].to + " vs " + ST.marks[1].from + "–" + ST.marks[1].to);
     }
+    var cf = ST.cmp && ST.cmp.fit;
+    if (cf) {
+      L.push("겹쳐 보는 중: 기준 " + tagOf(asset(ST.cmp.ref)) + " ← " + tagOf(asset(ST.cmp.mov)) + " · Cα RMSD " + num(cf.rmsd, 2) + " Å(번호가 같은 잔기 " + cf.n +
+        "개 · " + cf.lo + "–" + cf.hi + ") · 편차 중앙값 " + num(cf.median, 2) + " Å · 최대 " + num(cf.max, 2) + " Å");
+      L.push("가장 벌어진 잔기: " + cf.top.map(function (t) { return t.aa + t.res + " " + num(t.d, 1) + " Å"; }).join(" · ") +
+        " (화면이 캐시 좌표에서 셈한 값 — Cα 만 썼다)");
+    }
     var p = load();
     if (p.notes[d.id]) L.push("", "### 나 · " + (p.notesT[d.id] || today()), p.notes[d.id]);
     L.push("", "묻고 싶은 것:", "- ", "", "지켜 줄 것: pLDDT · PAE · pTM · PDB · UniProt · PMID 를 지어내지 않는다. 저장소의 캐시 · 카드에 있는 값만 쓰고, 없으면 「없다」고 적는다.");
@@ -660,13 +1169,14 @@
       return '<button type="button" class="sb-tab' + (!d && ST.tab === t[0] ? " on" : "") + '" data-tab="' + t[0] + '">' + t[1] + "</button>";
     }).join("") + '<span class="sb-sp"></span>' +
       '<label class="sb-note" for="sbMode">색</label><select class="sb-sel" id="sbMode">' +
-      Object.keys(MODE_KO).map(function (m) { return '<option value="' + m + '"' + (ST.mode === m ? " selected" : "") + ">" + MODE_KO[m] + "</option>"; }).join("") +
+      modeOptions() +
       '</select><button type="button" class="sb-b sb-reset" id="sbReset" title="처음 각도로" aria-label="구조를 처음 각도로">↺</button></div>';
     var left = d ? renderDoc(d) : ST.tab === "bench" ? renderBench() : ST.tab === "runs" ? renderRuns() : renderLearn();
     var side = '<aside class="sb-side" id="sbSide">' +
       '<div class="sb-stage"><canvas id="sbCanvas" tabindex="0" role="img" aria-label="단백질 3D 구조 — 끌어 돌리고 휠로 확대, 잔기를 누르면 설명"></canvas>' +
       '<div class="sb-hud" id="sbHud"></div></div>' +
       '<div class="sb-legend" id="sbLegend">' + legendHtml() + "</div>" +
+      '<div class="sb-card sb-cmp" id="sbCmp" hidden></div>' +
       '<div class="sb-card" id="sbMeta"></div>' +
       '<div class="sb-card" id="sbRes"><p class="sb-note">잔기를 누르면 여기에 나온다.</p></div>' +
       '<div class="sb-card" id="sbPaeWrap" hidden><h3>PAE — 두 구간의 상대 위치</h3>' +
@@ -676,14 +1186,18 @@
       "</aside>";
     root.innerHTML = bar + '<div class="sb-split"><div>' + left + "</div>" + side + "</div>";
     view = null;
+    dfStop();
     paintSide("");
-    if (ST.view) openView(ST.view);
+    if (ST.cmp) openCompare(ST.cmp.ref, ST.cmp.mov, true);
+    else if (ST.view) openView(ST.view);
     else {
       var first = d && d.views && d.views.length ? d.views[0] : (d && d.kind === "run" ? d.asset : (DATA.targets[0] || {}).key);
       if (first && asset(first)) openView(first);
     }
     if (document.getElementById("raCv")) drawRama();
     if (document.getElementById("s3out")) drawSe3();
+    if (document.getElementById("triCv1")) drawTri();
+    if (document.getElementById("dfCv")) drawDiff();
     if (document.getElementById("sbBenchTrack")) benchTrack();
     document.dispatchEvent(new CustomEvent("sb:render"));
   }
@@ -701,6 +1215,7 @@
     if (h && doc(h)) {
       ST.id = h;
       ST.view = "";
+      endCompare();
       var d = doc(h);
       var p = load();
       p.last = h;
@@ -715,8 +1230,15 @@
   function go(id) { if ((location.hash || "").replace(/^#/, "") === id) route(); else location.hash = id; }
 
   root.addEventListener("click", function (e) {
-    var t = e.target.closest ? e.target.closest("[data-tab],[data-view],[data-read],[data-mark],[data-prompt],[data-goal],[data-seqof],#sbSeqGo,#sbNoteSave,#sbCmdCopy,#sbReset,#sbLow") : null;
+    var t = e.target.closest ? e.target.closest("[data-tab],[data-view],[data-cmp],[data-focus],[data-read],[data-mark],[data-prompt],[data-goal],[data-seqof],#sbSeqGo,#sbNoteSave,#sbCmdCopy,#sbReset,#sbLow,#sbCmpSwap,#sbCmpEnd,#dfPlay,#dfSeed,#dfClear") : null;
     if (!t) return;
+    if (t.dataset.cmp) { var pair = t.dataset.cmp.split("|"); openCompare(pair[0], pair[1]); return; }
+    if (t.dataset.focus) { focusRes(+t.dataset.focus); return; }
+    if (t.id === "sbCmpSwap") { if (ST.cmp) openCompare(ST.cmp.mov, ST.cmp.ref); return; }
+    if (t.id === "sbCmpEnd") { if (ST.cmp) openView(ST.cmp.mov); return; }
+    if (t.id === "dfPlay") { dfPlay(); return; }
+    if (t.id === "dfSeed") { dfStop(); DF.seed++; var dsl = document.getElementById("dfT"); if (dsl && +dsl.value < 100) dsl.value = 0; drawDiff(); return; }
+    if (t.id === "dfClear") { DF.done = []; drawDiff(); return; }
     if (t.id === "sbReset") { if (view) view.reset(); return; }
     if (t.id === "sbLow") { if (view && view.setLow) { ST.low = view.setLow(!view.low().hide); paintSide(""); } return; }   // 자판이 없는 기기에는 0 키 대신 이 단추뿐이다
     if (t.dataset.tab) { ST.tab = t.dataset.tab; ST.id = ""; if (location.hash) location.hash = t.dataset.tab; else render(); return; }
@@ -765,13 +1287,15 @@
     }
   });
   root.addEventListener("change", function (e) {
-    if (e.target.id === "sbMode") { ST.mode = e.target.value; if (view) view.setMode(ST.mode); paintSide(""); }
+    if (e.target.id === "sbMode") { ST.mode = e.target.value; if (ST.mode !== "diff") ST.modePrev = ST.mode; if (view) view.setMode(ST.mode); paintSide(""); }
     else if (e.target.id === "raGly") drawRama();
     else if (e.target.id === "s3m") drawSe3();
   });
   root.addEventListener("input", function (e) {
     if (/^ra(Phi|Psi)$/.test(e.target.id)) drawRama();
     else if (/^s3[at]$/.test(e.target.id)) drawSe3();
+    else if (/^tri(AB|BC|AC|IK|KJ|Mu)$/.test(e.target.id)) drawTri();
+    else if (e.target.id === "dfT") { dfStop(); drawDiff(); }
   });
   root.addEventListener("click", function (e) { if (e.target.id === "sbPae") paeClick(e); });
   window.addEventListener("hashchange", route);

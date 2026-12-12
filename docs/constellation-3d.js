@@ -8,7 +8,9 @@
    MEDKOS_CZ3D.create(canvas, { onSelect(i), onHover(i) }) → view
      view.setData(nodes, edges)      nodes [{ r, c, shape, label, big }]   edges [{ a, b, hyp }]   (a · b 는 nodes 의 순번)
      view.setLayout(pos, on, how)    pos [[x,y,z]…]  on [bool…]  how { animate, fit, q }
-     view.setGuides([{ pts, closed, label, at }])   view.select(i)   view.setMatches({i:1}|null)   view.focus(i)   view.reset() */
+     view.setGuides([{ pts, closed, label, at }])   view.select(i)   view.setMatches({i:1}|null)   view.focus(i)   view.reset()
+     view.setMarks({ i: { c, ring, badge } }|null)   오답 · 복습 후광(ring 1 = 한 겹 · 2 = 두 겹, badge = 옆에 적을 수)
+     view.setPath({ nodes: [i…], edges: [k…] }|null)  두 점을 잇는 길 — 그 점 · 선만 밝게(2026-12-12) */
 var MEDKOS_CZ3D = (function () {
   "use strict";
 
@@ -73,6 +75,34 @@ var MEDKOS_CZ3D = (function () {
     }
     return dist;
   }
+  /* 두 점을 잇는 가장 짧은 길(너비 우선). adj[i] = [{ to, e, hyp }…] — to 이웃 순번 · e 엣지 순번 · hyp 가설 선인가.
+     opts.factOnly 면 가설 선을 타지 않는다(저장소 근거만으로 이어지는 길). opts.block = { 순번: 1 } 은 지나가지 않을 점(끝점이면 닿을 수는 있다).
+     → { nodes: [순번…], edges: [엣지 순번…] }, 길이 없으면 null. 길이가 같은 길이 여럿이면 adj 에 먼저 적힌 이웃을 탄다(결정론). */
+  function shortestPath(adj, start, end, opts) {
+    opts = opts || {};
+    if (start == null || end == null || start < 0 || end < 0 || !adj[start] || !adj[end]) return null;
+    if (start === end) return { nodes: [start], edges: [] };
+    var prev = {}, via = {}, q = [start], h = 0, u, ns, k, nb;
+    prev[start] = -1;
+    while (h < q.length) {
+      u = q[h++];
+      ns = adj[u] || [];
+      for (k = 0; k < ns.length; k++) {
+        nb = ns[k];
+        if (opts.factOnly && nb.hyp) continue;
+        if (prev[nb.to] !== undefined) continue;
+        if (opts.block && opts.block[nb.to] && nb.to !== end) continue;
+        prev[nb.to] = u; via[nb.to] = nb.e;
+        if (nb.to === end) {
+          var nodes = [end], edges = [], at = end;
+          while (prev[at] !== -1) { edges.push(via[at]); at = prev[at]; nodes.push(at); }
+          return { nodes: nodes.reverse(), edges: edges.reverse() };
+        }
+        q.push(nb.to);
+      }
+    }
+    return null;
+  }
   /* </cz3d-core> */
 
   /* 색 이름 → style.css 변수(섞은 색은 color-mix 로) */
@@ -95,7 +125,7 @@ var MEDKOS_CZ3D = (function () {
     var cur = [], from = [], to = [], on = [], tw = null;
     var cam = { q: [0, 0, 0, 1], c: [0, 0, 0], dist: 560, f: 560, zoom: 1, pan: [0, 0] }, camTw = null, homeQ = [0, 0, 0, 1];
     var W = 300, H = 300, dpr = 1, R = 160;
-    var sel = -1, hover = -1, dist = null, matches = null;
+    var sel = -1, hover = -1, dist = null, matches = null, marks = null, path = null;
     var raf = 0, scr = [];
     var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
@@ -203,9 +233,11 @@ var MEDKOS_CZ3D = (function () {
         } else if (matches) {
           al = matches[e.a] && matches[e.b] ? 0.5 : 0.04;
         }
-        ctx.globalAlpha = al * fog((a.d + b.d) / 2, near, far);
-        ctx.strokeStyle = e.hyp ? pal.warn : pal.mute;
-        ctx.lineWidth = lw;
+        var onPath = path && path.e[k];
+        if (path && !onPath) al = Math.min(al, 0.06);
+        ctx.globalAlpha = onPath ? 1 : al * fog((a.d + b.d) / 2, near, far);
+        ctx.strokeStyle = onPath ? pal.acc : e.hyp ? pal.warn : pal.mute;
+        ctx.lineWidth = onPath ? 2.8 : lw;
         ctx.setLineDash(e.hyp ? [5, 4] : []);
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
       }
@@ -219,11 +251,32 @@ var MEDKOS_CZ3D = (function () {
         i = order[k];
         var n = N[i], s = scr[i], rr = Math.max(n.big ? 3.2 : 1.5, n.r * s.s), na = fog(s.d, near, far), strong = true;
         if (hasSel) strong = dist[i] !== undefined; else if (matches) strong = !!matches[i];
-        if (!strong) na *= 0.14; else if (hasSel && dist[i] === 2) na *= 0.62;
+        var inPath = path && path.n[i];
+        if (path) strong = !!inPath || i === sel;
+        if (inPath) na = 1; else if (!strong) na *= 0.14; else if (hasSel && dist[i] === 2) na *= 0.62;
         s.r = rr; s.i = i;
         ctx.globalAlpha = na;
         ctx.fillStyle = pal[n.c] || pal.mute;
         shape(n.shape, s.x, s.y, rr);
+        var mk = marks && marks[i];
+        if (mk) {                                         // 오답 · 복습 후광 — 한 겹(오답 · 복습 도래) · 두 겹(확신한 오답), 옆의 수 = 받치는 오답 단원
+          ctx.globalAlpha = strong ? 1 : 0.32;
+          ctx.strokeStyle = pal[mk.c] || pal.bad; ctx.lineWidth = 1.7;
+          ctx.beginPath(); ctx.arc(s.x, s.y, rr + 3.4, 0, Math.PI * 2); ctx.stroke();
+          if (mk.ring === 2) { ctx.beginPath(); ctx.arc(s.x, s.y, rr + 6.8, 0, Math.PI * 2); ctx.stroke(); }
+          if (mk.badge) {
+            var bx = s.x + rr + 6, by = s.y - rr - 6;
+            ctx.fillStyle = pal[mk.c] || pal.bad;
+            ctx.beginPath(); ctx.arc(bx, by, 6.5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = pal.bg; ctx.font = "600 9px " + font; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillText(String(mk.badge), bx, by + 0.5);
+            ctx.textAlign = "left";
+          }
+        }
+        if (inPath && i !== sel) {
+          ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(s.x, s.y, rr + 3.6, 0, Math.PI * 2);
+          ctx.lineWidth = 1.8; ctx.strokeStyle = pal.acc; ctx.stroke();
+        }
         if (i === sel || i === hover) {
           ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(s.x, s.y, rr + (i === sel ? 4.5 : 3), 0, Math.PI * 2);
           ctx.lineWidth = i === sel ? 2 : 1.2; ctx.strokeStyle = pal.acc; ctx.stroke();
@@ -236,6 +289,7 @@ var MEDKOS_CZ3D = (function () {
       var want = [], seen = {}, cap = 0;
       function push(j, size, bold) { if (j >= 0 && scr[j] && !seen[j]) { seen[j] = 1; want.push([j, size, bold]); } }
       push(sel, 13, true); push(hover, 12, true);
+      if (path) for (i = 0; i < path.list.length; i++) push(path.list[i], 12, true);
       for (i = 0; i < N.length; i++) if (N[i].big) push(i, 12, true);
       if (hasSel) {
         for (k = order.length - 1; k >= 0 && cap < 16; k--) if (dist[order[k]] === 1 && !seen[order[k]]) { push(order[k], 11, false); cap++; }
@@ -245,7 +299,7 @@ var MEDKOS_CZ3D = (function () {
       for (k = 0; k < want.length; k++) {                  // 고른 점 → 가리킨 점 → 큰 점 → 이웃 순으로 자리를 잡는다
         i = want[k][0];
         if (!N[i].label) continue;
-        label(N[i].label, scr[i].x + scr[i].r + 5, scr[i].y, want[k][1], want[k][2], 1, null, false, i === sel || i === hover);
+        label(N[i].label, scr[i].x + scr[i].r + 5, scr[i].y, want[k][1], want[k][2], 1, null, false, i === sel || i === hover || !!(path && path.n[i]));
       }
       for (k = 0; k < guides.length; k++) {
         if (!guides[k].label || !guides[k].at) continue;
@@ -355,7 +409,7 @@ var MEDKOS_CZ3D = (function () {
       for (i = 0; i < Ed.length; i++) { adj[Ed[i].a].push(Ed[i].b); adj[Ed[i].b].push(Ed[i].a); }
       cur = []; to = []; on = []; from = [];
       for (i = 0; i < N.length; i++) { cur.push([0, 0, 0]); to.push([0, 0, 0]); on.push(false); }
-      sel = -1; hover = -1; dist = null;
+      sel = -1; hover = -1; dist = null; marks = null; path = null;
     }
     function setLayout(pos, vis, how) {
       how = how || {};
@@ -396,11 +450,21 @@ var MEDKOS_CZ3D = (function () {
       setData: setData, setLayout: setLayout, select: select, focus: focus, reset: reset,
       setGuides: function (g) { guides = g || []; request(); },
       setMatches: function (m) { matches = m; request(); },
+      setMarks: function (m) { marks = m || null; request(); },
+      setPath: function (p) {
+        path = null;
+        if (p && p.nodes && p.nodes.length) {
+          path = { n: {}, e: {}, list: p.nodes.slice() };
+          p.nodes.forEach(function (i) { path.n[i] = 1; });
+          (p.edges || []).forEach(function (k) { path.e[k] = 1; });
+        }
+        request();
+      },
       redraw: request,
       isOn: function (i) { return !!on[i]; },
       neighbors: function (i) { return i >= 0 ? hops(visibleAdj(), i, 2) : {}; }
     };
   }
 
-  return { create: create, _core: { qMul: qMul, qAxis: qAxis, qNorm: qNorm, qRot: qRot, qLerp: qLerp, ease: ease, project: project, fog: fog, hitTest: hitTest, hops: hops } };
+  return { create: create, _core: { qMul: qMul, qAxis: qAxis, qNorm: qNorm, qRot: qRot, qLerp: qLerp, ease: ease, project: project, fog: fog, hitTest: hitTest, hops: hops, shortestPath: shortestPath } };
 })();

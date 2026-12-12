@@ -628,6 +628,41 @@ class Contract(unittest.TestCase):
         docs[0] = (mod_meta(), MOD_BODY.replace("::lab rama", "::lab magic"), "sb-mod-01.md")
         self.assertTrue(any("magic" in e for e in self._errs(docs)))
 
+    def _compare(self, line: str, assets):
+        docs = full_docs()
+        docs[0] = (mod_meta(), MOD_BODY + "\n" + line + "\n", "sb-mod-01.md")
+        return E.build(docs=docs, targets=[TARGET], assets=assets, concepts=set(), known=set(), today="2026-12-11")
+
+    def test_compare_needs_two_structures_that_can_be_superposed(self):
+        """::compare — 번호가 같은 잔기로 겹칠 수 있는 쌍만 통과한다(2026-12-12)."""
+        exp = dict(source="rcsb", target="toy", plddt=None, meanPlddt=None)
+        assets, errs = write_assets(self.folder, cache("toy"), cache("toy-x", **exp),
+                                    cache("toy-far", res=[11, 12, 13], **exp),
+                                    cache("toy-two", res=[3, 4, 5], **exp),
+                                    cache("other-x", **dict(exp, target="other")))
+        self.assertEqual(errs, [], errs)
+        self.assertEqual(assets["toy"]["spans"], [[1, 3]])
+        self.assertEqual(assets["toy-far"]["spans"], [[11, 13]])
+        data, errs = self._compare("::compare toy toy-x\n::compare toy toy-x", assets)
+        self.assertEqual(errs, [], errs)
+        self.assertEqual(data["modules"][0]["compares"], [["toy", "toy-x"]], "같은 쌍은 한 번만")
+        self.assertEqual(data["modules"][1]["compares"], [])
+        for line, need in (("::compare toy nosuch", "nosuch.json 이 없다"),          # 없는 열쇠
+                           ("::compare toy toy-far", "0개뿐"),                        # 겹치는 잔기 0개
+                           ("::compare toy toy-two", "1개뿐"),                        # 점 3개가 안 된다
+                           ("::compare toy other-x", "표적이 다르다"),
+                           ("::compare toy toy", "같은 구조끼리"),
+                           ("::compare toy", "꼴이어야 한다"),
+                           ("::compare toy toy-x toy-far", "꼴이어야 한다")):
+            _, errs = self._compare(line, assets)
+            self.assertTrue(any(need in e for e in errs), f"{line} → {errs}")
+
+    def test_residue_spans(self):
+        self.assertEqual(E.res_spans([1, 2, 3, 7, 8, 10]), [[1, 3], [7, 8], [10, 10]])
+        self.assertEqual(E.res_spans([]), [])
+        _, errs = write_assets(self.folder / "dup", cache("toy", res=[1, 1, 2]))
+        self.assertTrue(any("res(잔기 번호)" in e for e in errs), errs)
+
     def test_case_pdb_must_be_in_the_registry(self):
         docs = full_docs()
         docs[-1] = (case_meta(pdb_ids=["9ZZZ"]), CASE_BODY, "sb-case-01.md")
@@ -759,6 +794,31 @@ class Wiring(unittest.TestCase):
         self.assertIn("#sbLow", app, "숨김 단추가 눌림 처리에 등록돼 있어야 한다")
         self.assertIn("view.setLow(", app)
         self.assertIn("lowBtn()", app)
+
+    def test_compare_and_new_labs_are_wired(self):
+        """겹쳐 보기(Kabsch–Horn) · ::lab tri · ::lab diff (2026-12-12)."""
+        self.assertIn("tri", E.LABS)
+        self.assertIn("diff", E.LABS)
+        v3d = (DOCS / "structbio-3d.js").read_text(encoding="utf-8")
+        app = (DOCS / "structbio-app.js").read_text(encoding="utf-8")
+        core = v3d[v3d.index("/* <sb3d-core>"):v3d.index("/* </sb3d-core> */")]
+        for fn in ("function matchResidues(", "function jacobiEig(", "function kabschAlign(", "function applyFit(",
+                   "function diffBand(", "function diffStats("):
+            self.assertIn(fn, core, f"{fn} 는 node 에서 시험하는 순수 계산 구역에 있어야 한다")
+        for name in ("matchResidues", "kabschAlign", "diffBand", "diffStats"):
+            self.assertIn(f"{name}: {name}", v3d, "_core 로 내보내야 시험 · 화면이 같은 함수를 쓴다")
+        for need in ('if (kind === "tri") return triHtml();', 'if (kind === "diff") return diffHtml();',
+                     "compareBox(", 'data-cmp="', "C.matchResidues(", "C.kabschAlign(", 'id="sbCmpSwap"', 'id="sbCmpEnd"',
+                     "[3D 겹쳐 보기 "):
+            self.assertIn(need, app)
+        css = (DOCS / "style.css").read_text(encoding="utf-8")
+        for i in range(4):
+            tok = f"--sb-diff-{i}"
+            self.assertEqual(css.count(tok + ":"), 2, f"{tok} 는 밝은 · 어두운 두 블록에 하나씩이어야 한다")
+            self.assertIn(f"var({tok})", v3d)
+        skill = (ROOT / ".claude" / "skills" / "structbio" / "SKILL.md").read_text(encoding="utf-8")
+        for need in ("::compare", "::lab tri", "::lab diff"):
+            self.assertIn(need, skill, f"SKILL.md 에 {need} 가 없다")
 
     def test_ink_allow_lists_are_in_step(self):
         ink = (DOCS / "ink.js").read_text(encoding="utf-8")
@@ -955,6 +1015,65 @@ console.log(JSON.stringify({
         self.assertEqual(out["hideCuts"], 1)
         self.assertLess(out["qMatErr"], 1e-9, "qMat 은 qRot 과 같은 회전이다")
         self.assertEqual([out["empty"], out["single"]], [0, 0])
+
+    def test_superposition_math(self):
+        """Kabsch–Horn 정렬: 임의의 회전 + 이동을 되찾고, 거울상으로 뒤집어 맞추지 않으며, 번호가 같은 잔기끼리만 짝짓는다."""
+        src = (DOCS / "structbio-3d.js").read_text(encoding="utf-8")
+        core = src[src.index("/* <sb3d-core>"):src.index("/* </sb3d-core> */")]
+        out = self._node(core + r"""
+function rng(seed) { var s = seed >>> 0; return function () { s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+var R = rng(20261212), pts = [], i, k;
+for (i = 0; i < 40; i++) pts.push([R() * 40 - 20, R() * 40 - 20, R() * 40 - 20]);
+var worstRes = 0, worstRms = 0, worstBack = 0, worstQ = 0;
+for (k = 0; k < 25; k++) {
+  var q = qNorm([R() - 0.5, R() - 0.5, R() - 0.5, R() - 0.5]), t = [R() * 100 - 50, R() * 100 - 50, R() * 100 - 50];
+  if (q[3] < 0) q = [-q[0], -q[1], -q[2], -q[3]];
+  var ref = pts.map(function (p) { var v = qRot(q, p); return [v[0] + t[0], v[1] + t[1], v[2] + t[2]]; });
+  var fit = kabschAlign(ref, pts);
+  worstRms = Math.max(worstRms, fit.rmsd);
+  fit.perRes.forEach(function (d) { worstRes = Math.max(worstRes, d); });
+  for (i = 0; i < 4; i++) worstQ = Math.max(worstQ, Math.abs(fit.q[i] - q[i]));
+  for (i = 0; i < 3; i++) worstQ = Math.max(worstQ, Math.abs(fit.t[i] - t[i]));
+  pts.forEach(function (p, j) { worstBack = Math.max(worstBack, dist(applyFit(fit, p), ref[j])); });
+}
+var mirror = pts.map(function (p) { return [-p[0], p[1], p[2]]; }), mf = kabschAlign(pts, mirror), m = qMat(mf.q);
+var det = m[0] * (m[4] * m[8] - m[5] * m[7]) - m[1] * (m[3] * m[8] - m[5] * m[6]) + m[2] * (m[3] * m[7] - m[4] * m[6]);
+var bent = pts.map(function (p) { return p.slice(); });
+bent[7] = [bent[7][0] + 6, bent[7][1], bent[7][2]];
+var bf = kabschAlign(pts, bent), st = diffStats(bf.perRes, 3);
+var A = { ca: [[0, 0, 0], [1, 0, 0], [2, 0, 0], [3, 0, 0]], res: [10, 11, 13, 14] };
+var B = { ca: [[9, 9, 9], [0, 0, 0], [1, 0, 0], [3, 0, 0], [4, 0, 0]], res: [9, 10, 11, 14, 15] };
+var e4 = jacobiEig([[2, 1, 0, 0], [1, 2, 0, 0], [0, 0, 3, 0], [0, 0, 0, -1]]).val.slice().sort(function (x, y) { return x - y; });
+console.log(JSON.stringify({
+  worstRes: worstRes, worstRms: worstRms, worstBack: worstBack, worstQ: worstQ,
+  det: det, qlen: Math.sqrt(mf.q[0] * mf.q[0] + mf.q[1] * mf.q[1] + mf.q[2] * mf.q[2] + mf.q[3] * mf.q[3]), mirrorRmsd: mf.rmsd,
+  top: st.top[0], topDev: st.max, others: bf.perRes.filter(function (d, j) { return j !== 7 && d > 1.5; }).length,
+  match: matchResidues(A, B), noRes: matchResidues({ ca: [[0, 0, 0], [1, 1, 1]] }, { ca: [[0, 0, 0]] }),
+  none: matchResidues(A, { ca: [[0, 0, 0]], res: [99] }).res.length,
+  empty: kabschAlign([], []), eig: e4.map(function (x) { return Math.round(x * 1e9) / 1e9; }),
+  bands: [0.5, 1.0, 2.49, 2.5, 5.0, 5.01, null].map(diffBand),
+  stats: diffStats([0.2, 3.0, 0.4, 9.0], 2), statsEmpty: diffStats([], 5)
+}));
+""")
+        self.assertLess(out["worstRes"], 1e-4, "잔기별 복원 오차(Å)")
+        self.assertLess(out["worstRms"], 1e-4)
+        self.assertLess(out["worstBack"], 1e-4, "applyFit 로 옮긴 점이 기준에 닿는다")
+        self.assertLess(out["worstQ"], 1e-6, "회전 사원수 · 이동 벡터를 그대로 되찾는다")
+        self.assertAlmostEqual(out["det"], 1.0, places=9, msg="거울상이 들어와도 회전은 순수 회전(det = +1)")
+        self.assertAlmostEqual(out["qlen"], 1.0, places=12)
+        self.assertGreater(out["mirrorRmsd"], 1.0, "거울상은 겹쳐지지 않는다 — RMSD 가 0 으로 떨어지면 뒤집어 맞춘 것이다")
+        self.assertEqual(out["top"], 7, "혼자 움직인 잔기가 편차 1 위")
+        self.assertGreater(out["topDev"], 4.0)
+        self.assertEqual(out["others"], 0, "나머지 잔기는 제자리")
+        self.assertEqual(out["match"], {"res": [10, 11, 14], "ia": [0, 1, 3], "ib": [1, 2, 3]}, "번호가 같은 잔기만 — 빠진 13 · 15 는 건너뛴다")
+        self.assertEqual(out["noRes"], {"res": [1], "ia": [0], "ib": [0]}, "res 가 없으면 1 부터 센다")
+        self.assertEqual(out["none"], 0)
+        self.assertEqual(out["empty"]["n"], 0)
+        self.assertIsNone(out["empty"]["rmsd"])
+        self.assertEqual(out["eig"], [-1, 1, 3, 3])
+        self.assertEqual(out["bands"], [0, 1, 1, 2, 2, 3, -1], "< 1 · 1–2.5 · 2.5–5 · > 5 Å")
+        self.assertEqual(out["stats"], {"n": 4, "median": 1.7, "max": 9.0, "top": [3, 1]})
+        self.assertEqual(out["statsEmpty"], {"n": 0, "median": None, "max": None, "top": []})
 
     def test_tracks_sync_structbio_domain(self):
         src = (DOCS / "tracks-sync.js").read_text(encoding="utf-8")

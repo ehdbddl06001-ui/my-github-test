@@ -38,6 +38,22 @@
 .cz-tags span{font-size:.76rem; color:var(--tag-ink); background:var(--tag-soft); border:1px solid var(--tag-border); border-radius:999px; padding:1px 8px}
 .cz-badge{font-size:.72rem; font-weight:600; border:1px solid var(--warn-border); background:var(--warn-soft); color:var(--warn-ink); border-radius:999px; padding:1px 8px}
 .cz-badge.hyp{border-style:dashed}
+.cz-badge.bad{border-color:var(--bad); color:var(--bad); background:color-mix(in srgb, var(--bad) 10%, var(--card))}
+.cz-ring{display:inline-block; width:11px; height:11px; border-radius:50%; border:2px solid var(--bad); vertical-align:middle; box-sizing:border-box}
+.cz-ring.two{box-shadow:0 0 0 2px var(--card), 0 0 0 4px var(--bad); margin:0 4px}
+.cz-asks{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 8px}
+.cz-ask{min-height:34px; padding:4px 10px; font-size:.84rem; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink)}
+.cz-ask[aria-expanded="true"]{background:var(--accent-soft-2); border-color:var(--accent); font-weight:600}
+.cz-askq{list-style:none; margin:0 0 8px; padding:0; display:flex; flex-direction:column; gap:6px}
+.cz-askq li{font-size:.9rem; line-height:1.55; padding:8px 10px; border:1px dashed var(--warn-border); border-radius:10px; background:var(--warn-soft)}
+.cz-askq button{display:block; margin-top:6px; min-height:34px; font-size:.82rem}
+.cz-path{margin:0 0 8px; padding-left:22px; display:flex; flex-direction:column; gap:4px; font-size:.9rem}
+.cz-hop{display:block; color:var(--muted); font-size:.82rem; line-height:1.45; padding:2px 0 2px 16px}
+.cz-pathq{display:flex; flex-direction:column; gap:4px; color:var(--muted); font-size:.82rem; margin:6px 0}
+.cz-pathq input{min-height:36px; padding:6px 10px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); font:inherit}
+.cz-pathq input:focus{outline:2px solid var(--accent); outline-offset:1px}
+.cz-pathopt{display:flex; flex-wrap:wrap; gap:4px 14px; color:var(--muted); font-size:.82rem; margin:0 0 6px}
+.cz-pathopt label{display:inline-flex; align-items:center; gap:5px; min-height:30px}
 .cz-actions{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0 4px}
 .cz-actions button, .cz-btn{min-height:36px; padding:6px 12px; font-size:.86rem; border-radius:10px}
 .cz-btn{display:inline-flex; align-items:center; border:1px solid var(--accent-border); background:var(--accent-soft); color:var(--accent-ink); text-decoration:none; font-weight:600}
