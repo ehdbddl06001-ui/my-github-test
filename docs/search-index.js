@@ -5,13 +5,13 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4862,
+  "total": 4863,
   "byType": {
+   "concept": 286,
    "structbio": 11,
    "reasoning": 4,
    "paper": 1043,
    "imaging": 986,
-   "concept": 285,
    "kmle": 2112,
    "usmle": 330,
    "ailab": 66,
@@ -33,7 +33,7 @@ window.MEDKOS_INDEX = {
    "Orthopedics": 143,
    "General Surgery": 141,
    "Hematology-Oncology": 141,
-   "Gastroenterology": 137,
+   "Gastroenterology": 138,
    "Pulmonology": 137,
    "Surgery": 137,
    "Dermatology": 134,
@@ -92,13 +92,27 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "medium": 1448,
+   "medium": 1449,
    "high": 3410,
    "low": 4
   },
   "tagCount": 5731
  },
  "docs": [
+  {
+   "id": "cn.gi.dysphagia.localize-first-test",
+   "type": "concept",
+   "unit": "",
+   "topic": "Gastroenterology",
+   "subtopic": "연하곤란 — 위치를 먼저 가르고 식도형은 내시경",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-12-13",
+   "path": "content/concepts/gastroenterology/cn.gi.dysphagia.localize-first-test.md",
+   "snippet": "판단 — 왜 위치부터 가르고 식도형은 내시경인가 구인두 단계(pharyngeal phase)는 1초도 안 걸린다. 그래서 정지 영상이나 내시경으로는 기능 이상이 안 보이고, 여러 점도의 음식을 삼키며 찍는 빠른 투시 촬영(비디오 투시 연하검사, videofluoroscopic swallow study)이 첫 검사다 [[harrison 22: 47장 p.294]] [[harrison 22: 47장 p.296]]. 식도 연하곤란의",
+   "text": "Gastroenterology 연하곤란 — 위치를 먼저 가르고 식도형은 내시경 연하곤란(dysphagia) 판단 — 왜 위치부터 가르고 식도형은 내시경인가 구인두 단계(pharyngeal phase)는 1초도 안 걸린다. 그래서 정지 영상이나 내시경으로는 기능 이상이 안 보이고, 여러 점도의 음식을 삼키며 찍는 빠른 투시 촬영(비디오 투시 연하검사, videofluoroscopic swallow study)이 첫 검사다 [[harrison 22: 47장 p.294]] [[harrison 22: 47장 p.296]]. 식도 연하곤란의 흔한 원인(쉐츠키 링 · 위식도 역류 · 호산구식도염)은 모두 내시경이나 조직에서 이상이 보이고, 필요하면 그 자리에서 확장술까지 한다 — 바륨 조영보다 점막을 잘 보고 떼어 볼 수 있다 [[harrison 22: 47장 p.296]]. 운동 장애가 의심돼도 내시경이 먼저다. 종양 · 염증이 이차성으로 이완불능증 · 식도 경련 양상을 만들 수 있기 때문이고, 식도 내압검사(esophageal manometry)는 그 뒤 확진용이다 [[harrison 22: 47장 p.296]]. 가르는 소견 — 위치 · 음식 종류 · 경과 사레 · 코 역류 · 삼키기 시작이 어려움은 구인두형의 표지다. 쉰 목소리가 먼저면 후두 병변, 연하곤란 뒤에 오면 종양의 되돌이후두신경 침범을 생각한다 [[harrison 22: 47장 p.295]]. 고형식 연하곤란은 내강이 13 mm 미만으로 좁아지면 흔해지고, 둘레 전체를 좁히는 병변일수록 증상이 잘 생긴다 [[harrison 22: 47장 p.294]]. 수년간 그대로인 간헐적 고형식 연하곤란은 양성(쉐츠키 링 · 호산구식도염), 몇 주~몇 달 사이 심해지면 종양 쪽이다 [[harrison 22: 47장 p.295]]. 기전 — 구조적 막힘과 운동(추진) 장애 음식이 지나가려면 덩이 크기, 내강 지름, 연동, 삼킬 때 상부 · 하부 식도 괄약근의 이완이 모두 맞아야 한다. 덩이가 크거나 내강이 좁으면 구조적(structural), 연동 · 괄약근 이완 이상이면 추진성(propulsive, motor) 연하곤란이다 [[harrison 22: 47장 p.293]]. 구조적 막힘은 덩이가 클 때만 걸리므로 고형식에만, 운동 장애는 덩이 크기와 무관하므로 액체까지 처음부터 걸린다 [[harrison 22: 47장 p.295]]. 이완불능증(achalasia)은 연동 소실 + 하부 식도 괄약근 이완 실패, 원위 식도 경련은 괄약근 정상 · 몸통만 무질서, 경피증은 수축 소실 + 괄약근 약화(역류 → 소화성 협착)다 [[harrison 22: 47장 p.293]] [[harrison 22: 47장 p.295]]. 권고와 예외 뇌졸중 뒤 연하곤란은 대개 몇 주 안에 저절로 좋아진다. 구인두형 치료의 중심은 연하 치료사의 자세 · 기법 교육과 음식 점도 조절이고, 심하고 오래가면 위루술을 고려한다 — 위루관도 침 · 역류물 흡인은 막지 못한다 [[harrison 22: 47장 p.296]]. 바륨 조영은 미세하거나 복잡한 협착, 수술 뒤 식도, 게실, 식도 주위 탈장에서 보조로 쓴다 [[harrison 22: 47장 p.296]]. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 47장 p.293~296)"
+  },
   {
    "id": "sb-case-05",
    "type": "structbio",

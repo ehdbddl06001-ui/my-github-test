@@ -490,6 +490,13 @@ window.MEDKOS_RELATED = {
     "term": "crohn disease"
    }
   ],
+  "cn.gi.dysphagia.localize-first-test": [
+   {
+    "id": "paper-2026-0029",
+    "how": "a",
+    "term": "dysphagia"
+   }
+  ],
   "cn.gs.abdominal-aortic-aneurysm.repair-threshold": [
    {
     "id": "paper-2026-0676",
@@ -853,6 +860,14 @@ window.MEDKOS_RELATED = {
    "d": "2026-07-05",
    "c": [
     "cn.cardio.hypertrophic-cardiomyopathy.obstruction-management"
+   ]
+  },
+  "paper-2026-0029": {
+   "t": "Postoperative complications after injection laryngoplasty for minor laryngeal clefts",
+   "j": "International journal of pediatric otorhinolaryngology",
+   "d": "2026-07-02",
+   "c": [
+    "cn.gi.dysphagia.localize-first-test"
    ]
   },
   "paper-2026-0031": {
@@ -1823,6 +1838,7 @@ window.MEDKOS_RELATED = {
   "cn.ent.adult-neck-mass.malignancy-workup": "성인 목덩이 — 악성 위험이면 영상·세침흡인 먼저",
   "cn.ent.hearing-loss.conductive-vs-sensorineural": "난청 — 음차·청력검사로 전음성과 감각신경성 가르기",
   "cn.gi.crohn-disease.distribution-histology-diagnosis": "크론병 — 분포·깊이·육아종으로 궤양성대장염과 가르기",
+  "cn.gi.dysphagia.localize-first-test": "연하곤란 — 위치를 먼저 가르고 식도형은 내시경",
   "cn.gs.abdominal-aortic-aneurysm.repair-threshold": "복부대동맥류 — 무증상은 지름·성별, 증상은 크기 무관",
   "cn.gs.acute-cholecystitis.grade2-early-lc": "급성 담석 담낭염 — 등급과 수술 위험이 처치를 정한다",
   "cn.gs.acute-pancreatitis.biliary-etiology-ultrasound": "급성 췌장염 — 원인 찾기의 첫 영상은 복부 초음파",
