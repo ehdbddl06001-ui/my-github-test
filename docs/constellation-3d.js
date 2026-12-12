@@ -301,6 +301,13 @@ var MEDKOS_CZ3D = (function () {
         ctx.globalAlpha = na;
         ctx.fillStyle = pal[n.c] || pal.mute;
         shape(n.shape, s.x, s.y, rr);
+        if (n.debut) {
+          // 연도 상한에서 추가된 논문. 재생을 멈춰도 읽히는 고정 테를 쓴다.
+          ctx.globalAlpha = strong ? 0.8 : 0.25;
+          ctx.strokeStyle = n.shape === "star" ? pal.warn : pal.acc;
+          ctx.lineWidth = n.shape === "star" ? 2.3 : 1.3;
+          ctx.beginPath(); ctx.arc(s.x, s.y, rr + 4, 0, Math.PI * 2); ctx.stroke();
+        }
         if (mk) {                                         // 오답 · 복습 후광 — 한 겹(오답 · 복습 도래) · 두 겹(확신한 오답), 옆의 수 = 받치는 오답 단원
           ctx.globalAlpha = strong ? 1 : 0.32;
           ctx.strokeStyle = pal[mk.c] || pal.bad; ctx.lineWidth = 1.7;
@@ -458,6 +465,17 @@ var MEDKOS_CZ3D = (function () {
       if (i < 0 || !to[i]) return;
       camTo({ c: to[i].slice(), pan: [0, 0], zoom: Math.max(cam.zoom, fitZoom() * 2.4) }, 520);
     }
+    function framePath(indices) {
+      if (!indices.length) return;
+      var center = [0, 0, 0], radius = 0;
+      indices.forEach(function (i) {
+        for (var k = 0; k < 3; k++) center[k] += to[i][k] / indices.length;
+      });
+      indices.forEach(function (i) {
+        radius = Math.max(radius, Math.hypot(to[i][0]-center[0], to[i][1]-center[1], to[i][2]-center[2]));
+      });
+      camTo({ c:center, pan:[0,0], zoom:Math.min(fitZoom() * 6, Math.min(W,H) * 0.34 / Math.max(1,radius)) }, 460);
+    }
     function reset() { camTo({ c: [0, 0, 0], pan: [0, 0], zoom: fitZoom(), q: homeQ }, 420); }
     function setData(nodes, edges) {
       N = nodes; Ed = edges; adj = [];
@@ -505,7 +523,7 @@ var MEDKOS_CZ3D = (function () {
     resize();
 
     return {
-      setData: setData, setLayout: setLayout, select: select, focus: focus, reset: reset,
+      setData: setData, setLayout: setLayout, select: select, focus: focus, framePath: framePath, reset: reset,
       setNight: function (on) {
         if (host.classList.contains("is-night") === on) return;
         host.classList.toggle("is-night", on); readPalette(); request();

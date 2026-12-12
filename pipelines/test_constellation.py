@@ -31,7 +31,7 @@ sys.path.insert(0, str(HERE))
 import export_constellation_web as C  # noqa: E402
 
 COLOR = re.compile(r"#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(")
-UI_FILES = ("constellation.css", "constellation-3d.js", "constellation-app.js")
+UI_FILES = ("constellation.css", "constellation-3d.js", "constellation-research.js", "constellation-app.js")
 NAV_PAGES = ("index.html", "papers.html", "search.html", "whatsnew.html", "ailab.html", "research.html",
              "ailab-basics.html", "atlas3d.html", "genomics.html", "constellation.html", "structbio.html")
 
@@ -479,6 +479,166 @@ class StructbioLinks(unittest.TestCase):
         self.assertEqual(C.shared_terms(a, b), ["zeta", "adhd symptoms", "inattention"])
 
 
+class ResearchAtlas(unittest.TestCase):
+    """실제 콘텐츠·브라우저·학습 기록에 의존하지 않는 작은 그래프."""
+
+    def test_publication_year_is_not_scrape_year(self):
+        src = fixture()
+        p, q = src["papers"][:2]
+        p.update(pubdate="", title=p["title"] * 4)
+        q.update(pubdate="2005-04")
+        bundle, errors = C.build(src, today="2026-12-11")
+        self.assertFalse(errors)
+        by = {n["id"]: n for n in bundle["nodes"]}
+        self.assertIsNone(by[p["id"]]["year"])
+        self.assertEqual(by[q["id"]]["year"], 2005)
+        for key in ("title", "date", "pmid"):
+            self.assertEqual(by[p["id"]][key], p[key])
+        self.assertEqual(by[p["id"]]["doi"], "")
+
+    def check_js(self, checks):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node 없음")
+        src = (DOCS / "constellation-research.js").read_text(encoding="utf-8")
+        self.assertNotRegex(src, r"\b(?:document|window|localStorage)\b")
+        setup = r"""
+const assert = require("node:assert/strict"), R = MEDKOS_CZ_RESEARCH;
+const card = (id, kind, attrs) => ({id, kind, title:id, ...attrs});
+const edge = (a,b,rel,why=rel,kind="fact") => ({a,b,rel,why,kind});
+const data = {nodes:[
+  card("c","concept"), card("b","basic"), card("s","structbio",{sub:"case"}),
+  card("g","genomics"), card("m","math"), card("l","lens"), card("t","prep"),
+  card("p","paper",{year:2001,landmark:true,citations:0,date:"2026-12-10"}),
+  card("q","paper",{year:2011}), card("u","paper",{year:null}),
+  card("alone","paper",{year:1999}), card("h","paper",{year:2010}),
+  card("r","reasoning"), card("branch","hyp"), card("mine","mine"), card("free","free")
+], edges:[
+  edge("c","b","root"), edge("s","c","link"), edge("s","g","link"),
+  edge("b","m","link"), edge("m","l","lens"), edge("g","t","link"),
+  edge("c","u","related","undated"), edge("p","c","related","term"), edge("p","q","sim","shared words"),
+  edge("c","h","seed","speculative","hypothesis"), edge("c","r","seed","idea","hypothesis")
+]};
+const original = JSON.stringify(data), all = R.factIndex(data, null);
+const ids = graph => graph.nodes.map(n=>n.id);
+"""
+        script = src + "\n" + setup + checks + "\nassert.equal(JSON.stringify(data),original);"
+        r = subprocess.run([node, "-"], input=script, capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_scopes_and_layers_filter_the_graph_before_rendering(self):
+        self.check_js("""
+const state = {scope:"research"};
+const v = R.projectGraph(data, state);
+assert.deepEqual(ids(v), ["c","b","s","g","m","l","p","q","u"]);
+assert(v.edges.every(e=>e.kind==="fact" && ids(v).includes(e.a) && ids(v).includes(e.b)));
+assert.deepEqual(ids(R.projectGraph(data,{...state,isolated:true})),ids(v).concat("alone","h"));
+const expanded = R.projectGraph(data,{...state,expand:true});
+assert.deepEqual(ids(expanded), ids(data).filter(id=>id!=="alone"));
+assert(expanded.edges.some(e=>e.kind==="hypothesis"));
+const review = R.studyNeighbors(data, ["c"]);
+const study = R.projectGraph(data, {scope:"study",expand:true,isolated:true,year:1999}, review);
+assert.deepEqual(ids(study), ["c","b","s","p","u"]);
+assert(study.edges.every(e=>e.kind==="fact" && e.rel!=="sim"));
+assert.deepEqual(ids(R.projectGraph(data,{scope:"study"},new Set())),["c","b"]);
+""")
+
+    def test_year_cutoff_and_unique_paper_chronology(self):
+        self.check_js("""
+assert.deepEqual(R.yearRange(data.nodes),{min:1999,max:2011});
+assert.equal(R.yearRange([all.by.get("c"),all.by.get("u")]),null);
+assert.deepEqual(R.playbackYears(data,{}),[2001,2011]);
+assert.deepEqual(R.playbackYears(data,{isolated:true}),[1999,2001,2010,2011]);
+assert.deepEqual(R.playbackYears(data,{expand:true}),[2001,2010,2011]);
+assert.deepEqual(R.playbackYears({...data,edges:[edge("p","q","sim"),edge("p","u","sim")]},{}),[2011]);
+const early = R.projectGraph(data,{scope:"research",year:2001});
+assert.deepEqual(ids(early), ["c","b","s","g","m","l","p"]);
+assert(!early.edges.some(e=>e.rel==="sim"));
+const extra = R.factIndex({...data,edges:data.edges.concat(edge("c","p","related","second"))});
+const rows = R.chronology(extra,"c");
+assert.deepEqual(rows.map(r=>r.node.id),["p","u"]);
+assert.deepEqual(rows[0].reasons,["term","second"]);
+assert.match(R.paperInfo(rows[0].node), /2001년.*랜드마크.*인용 0회/);
+assert.match(R.paperInfo(rows[1].node), /발행연도 미상.*인용 수 미상/);
+assert.deepEqual(R.chronology(R.factIndex(data,2000),"c"),[]);
+""")
+
+    def test_coverage_is_unique_two_hop_facts_only(self):
+        self.check_js("""
+assert.deepEqual(R.coverage(all,["c"]),[2,1,0,3,1]);
+assert.deepEqual(R.coverage(R.factIndex(data,2001),["c","c"]),[2,1,0,1,1]);
+assert.deepEqual(R.coverage(all,["c","s"]),[1,1,0,3,2]);
+assert.deepEqual(R.coverage(all,["alone"]),[0,0,0,0,0]);
+assert.deepEqual(R.coverage(all,["h"]),[0,0,0,0,0]);
+assert.equal(R.gaps([1,1,0,1,0]),"임상 정리본 · 수학·AI/연구 트랙");
+""")
+
+    def test_basket_paths_are_atomic_and_deduplicated(self):
+        self.check_js("""
+assert.deepEqual(R.cleanBasket(["p","gone","p","b"],all.by),["p","b"]);
+assert.deepEqual(R.cleanBasket({},all.by),[]);
+assert.deepEqual(R.addBasket(["p"], ["p","c","b"],all.by),{ids:["p","c","b"],added:2});
+assert(R.addBasket([], ["p","unknown"], all.by).error);
+const ten = R.cleanBasket(ids(data),all.by);
+assert.equal(ten.length,10);
+assert(R.addBasket(ten.slice(0,9),ten.slice(9).concat("alone"),all.by).error);
+assert.equal(ten.length,10);
+""")
+
+    def test_transfer_preserves_existing_notes_and_drafts(self):
+        self.check_js("""
+const old = {id:"q",note:"메모",added:"before"}, track = all.by.get("t");
+const state = {papers:{t:{q:old},other:{u:{id:"u"}}},active:"other",draft:{t:"초안"},meta:{label:"보관"}};
+const cards = ["c","q","p","p"].map(id=>all.by.get(id));
+const out = R.transfer(state,track,cards,"now");
+assert.deepEqual(out.added,["p"]);
+assert.deepEqual(out.state.papers.t.p,{id:"p",title:"p",date:"2026-12-10",note:"",added:"now"});
+assert.deepEqual(out.state.papers.t.q,old);
+assert.deepEqual(out.state.meta,{label:"보관",paperCount:3,updated:"now"});
+assert.equal(out.state.active,"other");
+assert.deepEqual(out.state.draft,{t:"초안"});
+assert.equal(state.papers.t.p,undefined);
+assert.equal(R.transfer(out.state,track,cards,"later").state,out.state);
+assert.equal(R.transfer({papers:{t:[]}},track,cards,"now"),null);
+assert.equal(R.transfer(state,all.by.get("p"),cards,"now"),null);
+""")
+
+    def test_briefing_only_lists_selected_facts_and_dates_in_order(self):
+        self.check_js("""
+const msg = R.briefing(all,["q","c","h","p"]);
+assert.match(msg,/사실 연결 2건/);
+assert.match(msg,/\\[sim\\] shared words/);
+assert.match(msg,/\\[related\\] term/);
+assert.doesNotMatch(msg,/speculative|undated|PMID|DOI/);
+assert.match(msg,/2001년[\\s\\S]*2010년[\\s\\S]*2011년/);
+assert.match(msg,/바구니 안에 없는 층 — 분자·구조\\/유전체 · 기초 기전 · 수학·AI\\/연구 트랙/);
+assert.match(msg,/한두 걸음 더 따라가도 비어 있는 층 — 없음/);
+""")
+
+    def test_medical_paths_use_only_available_sim_steps_and_recorded_reasons(self):
+        self.check_js("""
+assert.deepEqual(R.medicalPaths(all,"q").map(p=>p.ids),[["q","p","c"]]);
+assert.deepEqual(R.medicalPaths(all,"q")[0].steps.map(e=>e.why),["shared words","term"]);
+assert.deepEqual(R.medicalPaths(R.factIndex(data,2010),"q"),[]);
+for (const key of ["h","alone","b"]) assert.deepEqual(R.medicalPaths(all,key),[]);
+const blocked = {...data,edges:data.edges.concat(edge("alone","l","lens"),
+  edge("l","c","lens"),edge("alone","p","link"),edge("alone","q","sim","guess","hypothesis"))};
+assert.deepEqual(R.medicalPaths(R.factIndex(blocked),"alone"),[]);
+""")
+
+    def test_medical_paths_shortest_distinct_targets_and_stable_ties(self):
+        self.check_js("""
+const edges = data.edges.concat(edge("q","u","sim"),edge("p","u","sim"),edge("q","s","link"),
+  edge("u","s","link"),edge("u","g","link"),edge("q","b","related"));
+const find = edges => R.medicalPaths(R.factIndex({nodes:data.nodes,edges}),"q").map(p=>p.ids);
+assert.deepEqual(find(edges),[["q","b"],["q","s"],["q","p","c"]]);
+assert.deepEqual(find(edges.slice().reverse()),find(edges));
+const viaLater = {...data,edges:[edge("p","q","sim"),edge("q","s","related")]};
+assert.equal(R.medicalPaths(R.factIndex(viaLater),"p").length,1);
+assert.deepEqual(R.medicalPaths(R.factIndex(viaLater,2005),"p"),[]);
+""")
+
+
 class Wiring(unittest.TestCase):
     def test_reasoning_type_and_id_prefix(self):
         import frontmatter
@@ -497,7 +657,8 @@ class Wiring(unittest.TestCase):
         s = re.search(r'<link rel="stylesheet" href="style\.css', html)
         self.assertTrue(t and s and t.start() < s.start(), "theme.js 는 style.css 보다 먼저")
         self.assertEqual(set(re.findall(r"\?v=(\d+)", html)), {ver})
-        order = [html.index(f'src="{name}') for name in ("constellation.js", "learn-store.js", "synckey.js", "tracks-sync.js", "constellation-3d.js", "constellation-app.js", "pwa.js")]
+        order = [html.index(f'src="{name}') for name in ("constellation.js", "learn-store.js", "synckey.js", "tracks-sync.js",
+                                                         "constellation-3d.js", "constellation-research.js", "constellation-app.js", "pwa.js")]
         self.assertEqual(order, sorted(order))
         self.assertIn(f'<script src="learn-store.js?v={ver}"></script>', html, "학습 기록(읽기 전용)은 앱과 같은 판으로 받는다")
         self.assertIn('"./learn-store.js"', sw)
@@ -505,7 +666,7 @@ class Wiring(unittest.TestCase):
 
     def test_service_worker_knows_the_page(self):
         sw = (DOCS / "sw.js").read_text(encoding="utf-8")
-        for name in ("constellation.html", "constellation.css", "constellation-3d.js", "constellation-app.js"):
+        for name in ("constellation.html", *UI_FILES):
             self.assertIn(f'"./{name}"', sw)
         data_re = re.search(r"const DATA_RE = /(.+)/;", sw).group(1)
         self.assertIn(r"constellation\.js", data_re)
