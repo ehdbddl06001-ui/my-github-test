@@ -597,19 +597,20 @@ AI 랩 12주 실습 앞에 두는 입문 트랙이다. 의학통계 · 예방의
 
 ## 🌌 3D 지식 성좌 · 추론 마인드맵 (2026-12-11)
 논문 · 정리본 · 기초 기전 · 유전체학 · 수학 카드를 한 3D 공간에 놓고, 무엇이 무엇과 **왜** 이어지는지를 근거와 함께 본다. 내비에서 유전체학 옆(`docs/constellation.html`).
-- 번들 `python pipelines/export_constellation_web.py [--check]` → `docs/constellation.js`(`window.MEDKOS_CONSTELLATION = { generated, stats, lenses, layers, kinds, clusters, nodes, edges, maps }`).
-  본문 · 초록은 싣지 않는다(0.75 MB). publish.py `BUNDLES` 에서 `export_related_web.py` **바로 뒤**(정리본 ↔ 논문 표는 그 단계가 쓴 `docs/related.js` 를 읽는다 — 같은 규칙을 두 번 돌리면 50초).
+- 번들 `python pipelines/export_constellation_web.py [--check]` → `docs/constellation.js`(`window.MEDKOS_CONSTELLATION = { generated, stats, lenses, layers, kinds, clusters, nodes, edges, maps, discoveries }`).
+  본문 · 초록은 싣지 않는다(성좌 번들 상한 2.5 MB). publish.py `BUNDLES` 에서 `export_related_web.py` **바로 뒤**(정리본 ↔ 논문 표는 그 단계가 쓴 `docs/related.js` 를 읽는다 — 같은 규칙을 두 번 돌리면 50초).
   논문 스크랩 · 랜드마크 워크플로도 논문 번들 뒤에 related → constellation 을 다시 만든다.
-- **층(layer)** 0 수학 · 추론 렌즈 → 1 기초의학 · 유전체 · 구조 → 2 임상 정리본 → 3 논문 → 4 논문 준비 · 추론 마인드맵. 좌표는 고정 씨앗 해시와 + − × ÷ √ 만 쓰는
+- **층(layer)** 0 수학 · 추론 렌즈 → 1 기초의학 · 유전체 · 구조 → 2 임상 정리본 → 3 논문 → 4 논문 준비 · 추론 마인드맵. 좌표는 고정 씨앗 해시와 묶음 크기의 로그 가중치를 쓰는
   결정론 배치다(방향 = 주제 묶음, 반지름 = 층) — 같은 입력이면 같은 좌표.
 - **사실 엣지와 가설 엣지를 섞지 않는다**(`kind: fact | hypothesis`). 사실 = 저장소에 적힌 관계(`related` · `roots` · 장 ↔ 스레드 · `genomics_links` · `deep` · 카드에 적힌 분야 → 렌즈)와
-  논문 ↔ 논문 TF-IDF 코사인(표준 라이브러리만 · 임계 0.22 · 논문마다 위 4편 · `why` = 공유 핵심어 + 점수). 의미 판단은 하지 않는다.
+  논문 ↔ 논문 TF-IDF 코사인(표준 라이브러리만 · 임계 0.18 · 공유 핵심어 2개 이상 · 논문마다 위 4편 · `why` = 공유 핵심어 + 점수). 의미 판단은 하지 않는다.
   가설 = 추론 마인드맵 카드가 세운 연결(출발점 · 렌즈 · 가설 가지)과 제목의 렌즈 낱말 일치 — 화면에서 점선 + 「가설」.
 - **추론 마인드맵 카드** `content/reasoning/rs-YYYY-NNNN.md`(`type: reasoning` · `kind: map`) — 계약은 `schemas/frontmatter.md`, 쓰는 법은 `/reasoning-map`.
   여섯 렌즈: `geometry` `algebra` `topology` `graph` `prob_info` `dynamics`. 저장소에 실제로 있는 id 만 근거로 쓰고(없는 id · 저장소에 없는 PMID 는 `--check` 오류),
   `confidence: medium`, Claude 차례는 질문 1~2개로 끝낸다.
 - **화면** — 엔진 `constellation-3d.js`(라이브러리 없이 캔버스 2D: 끌기 회전 · 휠/핀치 확대 · 이동 · 깊이 안개 · 누르기 · 한 걸음/두 걸음 이웃 강조),
   앱 `constellation-app.js`: 🌌 지식 성좌 · 🪜 추상화 사다리(높이 = 층) · 🧭 추론 마인드맵(고른 노드나 자유 주제를 가운데, 여섯 렌즈가 축).
+  기본은 핵심 성좌(`tier`, `deg`)이며 전체 보기로 전환할 수 있다. 오늘의 추천은 `discoveries`와 기기 복습 기록을 쓰고 마인드맵은 2차 가지까지 펼친다.
   딥링크 `constellation.html#node=<id>`(논문 카드의 「🌌 성좌에서 보기」). 색은 `style.css` 변수만(시험이 색 값을 막는다).
 - **주제 이름 하나로**(2026-12-12) — `TOPIC_CANON`(`Obstetrics and Gynecology` → `Obstetrics & Gynecology` · `General Surgery` → `Surgery` ·
   `Hematology` · `Oncology` → `Hematology-Oncology`)이 논문 · 정리본의 주제를 한 묶음으로 모은다. 구조화학 카드는 `math_lenses` → 렌즈,
@@ -638,6 +639,7 @@ AI 랩 12주 실습 앞에 두는 입문 트랙이다. 의학통계 · 예방의
   표적 등록부는 `content/structbio/targets.yaml` — 늘릴 때는 UniProt · PDB · 부위만 적으면 된다(`sites` 의 잔기 글자는 UniProt 서열 기준).
 - 번들 `python pipelines/export_structbio_web.py [--check]` → `docs/structbio.js`(`window.MEDKOS_STRUCTBIO = { generated, stats, modules, cases, runs, targets, assets, lenses }`).
   좌표 · pLDDT · PAE 는 번들에 넣지 않고 **구조를 열 때만** 캐시에서 받는다(화면이 무거워지지 않게). publish.py `BUNDLES` 에서 성좌 **바로 앞**.
+- **3D 스튜디오**는 Cα 거리와 리간드 원자 반경 6.5 Å 안의 Cα를 표시한다. 실전 탭의 UniProt/PDB 조회는 결과를 메모리에만 두고 등록용 `targets.yaml` 조각을 제공한다.
 - **6단계 학습 모듈** `content/structbio/modules/sb-mod-NN.md`(1 기하 · 2 공진화 · 3 대칭 · 4 모델 · 5 판독 · 6 임상) ·
   **임상 케이스** `cases/sb-case-NN.md`(실제 내성 변이를 실험 구조로) · **실행 로그** `runs/sb-run-YYYY-NNNN.md`(스크립트가 만든다).
   `status: outline | full` — `full` 은 「스스로 묻기」 질문 3개 이상 + 문헌 2편 이상. 뼈대라고 표시된 것이 거짓 완성보다 낫다. 쓰는 법은 `/structbio`.

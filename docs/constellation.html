@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 지식 성좌</title>
-<script src="theme.js?v=86"></script>
-<link rel="stylesheet" href="style.css?v=86" />
-<link rel="stylesheet" href="constellation.css?v=86" />
+<script src="theme.js?v=87"></script>
+<link rel="stylesheet" href="style.css?v=87" />
+<link rel="stylesheet" href="constellation.css?v=87" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#f3f6fa" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -37,6 +37,7 @@
     <h1>지식 성좌</h1>
     <details class="howto"><summary>사용법</summary>
       <p class="sub">논문 · 정리본 · 기초 기전 · 유전체학 · 수학 카드를 한 공간에 놓았다. 방향은 주제, 가운데에서 먼 정도는 추상화 층(0 수학 · 추론 렌즈 → 4 연구 · 추론)이다.
+        처음에는 연결이 적은 일반 논문을 접는다. ✨를 누르면 전체를 보고, / 로 검색하고, 🎛에서 종류와 주제를 고를 수 있다.
         끌면 돌고, 휠이나 두 손가락으로 확대하고, Shift+끌기(또는 두 손가락 끌기)로 옮긴다. 점을 누르면 오른쪽에 무엇과 왜 이어지는지가 나온다.
         실선은 저장소에 적힌 관계와 글자 · 통계 근거(사실)이고, 점선은 추론 마인드맵이 세운 연결(가설)이다.
         「추상화 사다리」는 층을 높이로 세우고, 「추론 마인드맵」은 고른 노드나 자유 주제를 가운데에 두고 여섯 렌즈(기하학 · 대수학 · 위상수학 · 그래프·네트워크 · 확률·정보이론 · 동역학·제어)를 축으로 편다.
@@ -49,17 +50,19 @@
   <div class="cz-bar" id="czBar"></div>
   <div class="cz-stage">
     <canvas id="czCanvas" tabindex="0" role="img" aria-label="지식 성좌 3D 보기 — 화살표로 돌리고 + − 로 확대한다. 노드 목록은 옆 칸의 찾기에서 고른다."></canvas>
+    <div class="cz-tip" id="czTip" aria-hidden="true" hidden></div>
     <div class="cz-hud" id="czHud" aria-hidden="true"></div>
   </div>
   <aside class="cz-side" id="czSide" aria-live="polite"></aside>
 </main>
 
 <script src="constellation.js"></script>
-<script src="learn-store.js?v=86"></script>
-<script src="synckey.js?v=86"></script>
-<script src="tracks-sync.js?v=86"></script>
-<script src="constellation-3d.js?v=86"></script>
-<script src="constellation-app.js?v=86"></script>
-<script src="pwa.js?v=86"></script>
+<script src="learn-store.js?v=87"></script>
+<script src="synckey.js?v=87"></script>
+<script src="tracks-sync.js?v=87"></script>
+<script src="studio-motion.js?v=87"></script>
+<script src="constellation-3d.js?v=87"></script>
+<script src="constellation-app.js?v=87"></script>
+<script src="pwa.js?v=87"></script>
 </body>
 </html>

@@ -312,11 +312,225 @@ var MEDKOS_SB3D = (function () {
     var asc = perRes.slice().sort(function (x, y) { return x - y; });
     return { n: n, median: n % 2 ? asc[(n - 1) / 2] : (asc[n / 2 - 1] + asc[n / 2]) / 2, max: perRes[idx[0]], top: idx.slice(0, top || 5) };
   }
+  // 좌표와 같은 순서의 인덱스로 셈한다. 경계는 반올림하기 전에 판정한다.
+  function nearestLigand(point, ligands) {
+    var best = null;
+    (ligands || []).forEach(function (l) {
+      l.atoms.forEach(function (p) {
+        var d = dist(point, p);
+        if (!best || d < best.distance) best = { atom: p, comp: l.comp, distance: d };
+      });
+    });
+    return best;
+  }
+  function pocketIndices(ca, ligands, radius) {
+    var out = [];
+    ca.forEach(function (p, i) {
+      var hit = nearestLigand(p, ligands);
+      if (hit && hit.distance <= (radius == null ? 6.5 : radius)) out.push(i);
+    });
+    return out;
+  }
+  function measurePair(ca, a, b, ligands) {
+    if (!ca[a]) return null;
+    var hit = b === "ligand" ? nearestLigand(ca[a], ligands) : null;
+    var end = hit ? hit.atom : ca[b];
+    if (!end) return null;
+    return { start: ca[a], end: end, distance: dist(ca[a], end), comp: hit && hit.comp };
+  }
+
+  // 평균 결합 길이(Å)와 각도(°)를 고정한 교육용 모형. 실제 구조의 좌표와 섞지 않는다.
+  function dipeptide(phi, psi) {
+    var rad = Math.PI / 180;
+    function next(a, b, c, len, angle, torsion) {
+      var u = vunit(vsub(c, b)), z = vunit(vcross(vsub(b, a), u)), y = vcross(z, u);
+      var lateral = qRot(qAxis(u, torsion * rad), y);
+      return c.map(function (v, i) {
+        return v + len * (-Math.cos(angle * rad) * u[i] + Math.sin(angle * rad) * lateral[i]);
+      });
+    }
+    var prev = [1.33 * Math.cos(121.7 * rad), 1.33 * Math.sin(121.7 * rad), 0];
+    var n = [0, 0, 0], ca = [1.46, 0, 0];
+    var carbon = next(prev, n, ca, 1.525, 111.2, phi);
+    var pts = [prev, n, ca, carbon, next(n, ca, carbon, 1.33, 116.2, psi)];
+    var closest = null;
+    for (var i = 0; i < 2; i++) for (var j = i + 3; j < 5; j++) {
+      var d = dist(pts[i], pts[j]);
+      if (!closest || d < closest.distance) closest = { a: i, b: j, distance: d };
+    }
+    return { points: pts, closest: closest };
+  }
+  // 첫 모형 · 한 사슬. 예측이라는 출처를 확인하기 전에는 B 값을 pLDDT로 해석하지 않는다.
+  var amino = { ALA:"A", ARG:"R", ASN:"N", ASP:"D", CYS:"C", GLN:"Q", GLU:"E", GLY:"G", HIS:"H", ILE:"I",
+                LEU:"L", LYS:"K", MET:"M", PHE:"F", PRO:"P", SER:"S", THR:"T", TRP:"W", TYR:"Y", VAL:"V",
+                MSE:"M", SEC:"U", PYL:"O" };
+
+  function ssFromCa(ca) {
+    var mark = ca.map(function () { return "C"; });
+    for (var i = 0; i + 4 < ca.length; i++) {
+      var d2 = dist(ca[i], ca[i+2]), d3 = dist(ca[i], ca[i+3]), d4 = dist(ca[i], ca[i+4]);
+      if (d2 >= 4.9 && d2 <= 6.1 && d3 >= 4.3 && d3 <= 6 && d4 >= 5.4 && d4 <= 7) mark.fill("H", i, i+5);
+      else if (d2 >= 6 && d2 <= 7.4 && d3 >= 8.8 && d3 <= 11 && d4 >= 11 && d4 <= 14) {
+        for (var k = i; k <= i+4; k++) if (mark[k] !== "H") mark[k] = "E";
+      }
+    }
+    return mark.join("").replace(/H+|E+/g, function (s) {
+      return s.length >= (s[0] === "H" ? 4 : 3) ? s : "C".repeat(s.length);
+    });
+  }
+  function numberOrNull(s) {
+    return s != null && String(s).trim() && Number.isFinite(Number(s)) ? Number(s) : null;
+  }
+  function traceBuilder(chain) {
+    var ca = [], res = [], insertions = [], b = [], seq = [], seen = new Set(), ranges = [], hetero = new Map();
+    function atom(group, ch, alt, comp, name, num, ins, x, y, z, value, element) {
+      if (alt && ![".", "?", "A", "1"].includes(alt)) return;
+      var ligand = group === "HETATM" && !amino[comp];
+      if (ligand) {
+        if (!comp || /^(HOH|DOD|WAT)$/.test(comp) || element === "H" || element === "D") return;
+      } else if (name !== "CA" || !amino[comp] || !/^-?\d+$/.test(num)) return;
+      var p = [x,y,z].map(numberOrNull);
+      if (p.includes(null)) return;
+      if (!ligand && !chain) chain = ch;
+      if (ch !== chain) return;
+      if (ligand) {
+        if (!hetero.has(comp)) hetero.set(comp, { comp: comp, name: comp, atoms: [] });
+        hetero.get(comp).atoms.push(p);
+        return;
+      }
+      var key = num + ":" + (ins || "");
+      if (seen.has(key)) return;
+      seen.add(key);
+      ca.push(p); res.push(Number(num)); insertions.push(ins || ""); seq.push(amino[comp]); b.push(numberOrNull(value));
+    }
+    function range(ch, start, end, kind) {
+      if (kind && /^-?\d+$/.test(start) && /^-?\d+$/.test(end)) ranges.push({ ch:ch, start:+start, end:+end, kind:kind });
+    }
+    function finish() {
+      if (!ca.length) throw new Error("선택한 사슬에 읽을 수 있는 단백질 Cα가 없습니다.");
+      var spans = ranges.filter(function (s) { return s.ch === chain; });
+      var ss = spans.length ? res.map(function (n) {
+        var span = spans.find(function (s) { return n >= s.start && n <= s.end; });
+        return span ? span.kind : "C";
+      }).join("") : ssFromCa(ca);
+      return { n:ca.length, chain:chain, ca:ca, res:res, insertions:insertions, seq:seq.join(""), b:b, ss:ss,
+               ssSource:spans.length ? "file" : "ca-geometry", ligands:Array.from(hetero.values()), sites:[] };
+    }
+    return { atom:atom, range:range, finish:finish };
+  }
+  function parsePdbLite(text, chain) {
+    var trace = traceBuilder(chain);
+    for (var line of text.split(/\r?\n/)) {
+      var rec = line.slice(0, 6).trim();
+      if (rec === "ENDMDL") break;
+      if (rec === "HELIX" || rec === "SHEET") {
+        var h = rec === "HELIX";
+        trace.range(line[h ? 19 : 21], line.slice(h ? 21 : 22, h ? 25 : 26).trim(), line.slice(33,37).trim(), h ? "H" : "E");
+      } else if ((rec === "ATOM" || rec === "HETATM") && line.length >= 54) {
+        trace.atom(rec, line[21], line[16].trim(), line.slice(17,20).trim(), line.slice(12,16).trim(),
+          line.slice(22,26).trim(), line[26].trim(), line.slice(30,38), line.slice(38,46), line.slice(46,54),
+          line.slice(60,66), line.slice(76,78).trim());
+      }
+    }
+    return trace.finish();
+  }
+
+  // 열 순서 · 줄 경계와 무관하게 한 행씩 읽는다. 주석과 여러 줄 텍스트는 좌표로 읽지 않는다.
+  function* cifTokens(text) {
+    var multiline = false;
+    for (var line of text.split(/\r?\n/)) {
+      if (line[0] === ";") { multiline = !multiline; if (!multiline) yield "?"; continue; }
+      if (multiline) continue;
+      var pattern = /'(.*?)'(?=\s|$)|"(.*?)"(?=\s|$)|\S+/g, m;
+      while ((m = pattern.exec(line))) {
+        if (m[0][0] === "#") break;
+        yield m[0];
+      }
+    }
+  }
+  function cifValue(token) {
+    if (!token || token === "." || token === "?") return "";
+    return /^['"]/.test(token) ? token.slice(1, -1) : token;
+  }
+  function parseCifLite(text, chain) {
+    var trace = traceBuilder(chain), model, refs = new Map(), alignments = [];
+    function row(table, v) {
+      if (table === "_atom_site") {
+        if (model == null) model = v.pdbx_PDB_model_num || "1";
+        if ((v.pdbx_PDB_model_num || "1") !== model) return;
+        trace.atom(v.group_PDB, v.auth_asym_id || v.label_asym_id, v.label_alt_id, v.auth_comp_id || v.label_comp_id,
+          v.label_atom_id || v.auth_atom_id, v.auth_seq_id || v.label_seq_id, v.pdbx_PDB_ins_code,
+          v.Cartn_x, v.Cartn_y, v.Cartn_z, v.B_iso_or_equiv, v.type_symbol);
+      } else if (table === "_struct_conf" || table === "_struct_sheet_range") {
+        var kind = table === "_struct_sheet_range" || /^STRN/.test(v.conf_type_id) ? "E" : /^HELX/.test(v.conf_type_id) ? "H" : "";
+        trace.range(v.beg_auth_asym_id || v.beg_label_asym_id, v.beg_auth_seq_id || v.beg_label_seq_id,
+                    v.end_auth_seq_id || v.end_label_seq_id, kind);
+      } else if (table === "_struct_ref" && v.db_name === "UNP") {
+        refs.set(v.id, v.pdbx_db_accession);
+      } else if (table === "_struct_ref_seq") alignments.push(v);
+    }
+    var iter = cifTokens(text), token = iter.next().value;
+    var singles = new Map();
+    while (token != null) {
+      var loop = token === "loop_";
+      if (loop) token = iter.next().value;
+      if (!token || !token.startsWith("_")) { token = iter.next().value; continue; }
+      var table = token.split(".")[0], columns = [];
+      var keep = /^_(atom_site|struct_conf|struct_sheet_range|struct_ref|struct_ref_seq)$/.test(table);
+      do {
+        columns.push(token.split(".")[1]);
+        token = iter.next().value;
+      } while (loop && token && token.startsWith("_"));
+      if (!loop) {
+        if (!singles.has(table)) singles.set(table, Object.create(null));
+        if (keep) singles.get(table)[columns[0]] = cifValue(token);
+        token = iter.next().value;
+        continue;
+      }
+      while (token != null && !/^(?:_|loop_$|stop_$|data_)/.test(token)) {
+        var values = keep && Object.create(null);
+        for (var col = 0; col < columns.length; col++) {
+          if (token == null || token === "loop_") throw new Error("mmCIF 행이 도중에 끊겼습니다.");
+          if (keep) values[columns[col]] = cifValue(token);
+          token = iter.next().value;
+        }
+        if (keep) row(table, values);
+      }
+    }
+    singles.forEach(function (v, table) { row(table, v); });
+    var data = trace.finish(), ids = new Set();
+    alignments.forEach(function (v) {
+      var id = refs.get(v.ref_id);
+      if (id && (v.pdbx_strand_id || "").split(/\s*,\s*/).includes(data.chain)) ids.add(id);
+    });
+    if (ids.size === 1) data.uniprot = Array.from(ids)[0];
+    return data;
+  }
+  function paeGrid(obj, n) {
+    if (Array.isArray(obj) && !Array.isArray(obj[0])) obj = obj[0];
+    var mat = obj && (obj.predicted_aligned_error || obj.pae || obj);
+    if (!Array.isArray(mat) || mat.length !== n || mat.some(function (r) { return !Array.isArray(r) || r.length !== n; }))
+      throw new Error("PAE 행렬과 구조의 길이가 다릅니다.");
+    var size = Math.min(32, n), values = [], max = 0, sum = 0;
+    function cut(i) { return Math.floor(i * n / size); }
+    for (var a = 0; a < size; a++) for (var b = 0; b < size; b++) {
+      var count = 0, total = 0;
+      for (var i = cut(a); i < cut(a+1); i++) for (var j = cut(b); j < cut(b+1); j++) {
+        var val = mat[i][j];
+        if (!Number.isFinite(val) || val < 0) throw new Error("PAE 값 오류");
+        total += val; max = Math.max(max, val); count++;
+      }
+      values.push(total/count); sum += total;
+    }
+    return { n:n, size:size, max:max, mean:sum/(n*n), values:values };
+  }
   /* </sb3d-core> */
 
   var CORE = { KD: KD, hydro: hydro, hydroNorm: hydroNorm, hydroWindow: hydroWindow, plddtBand: plddtBand,
                qAxis: qAxis, qMul: qMul, qNorm: qNorm, qRot: qRot, qMat: qMat, dist: dist, bbox: bbox, project: project,
                spline: spline, smoothPath: smoothPath, nearest: nearest, idxOfRes: idxOfRes, minDistTo: minDistTo,
+               parsePdbLite: parsePdbLite, parseCifLite: parseCifLite, paeGrid: paeGrid,
+               pocketIndices: pocketIndices, measurePair: measurePair, dipeptide: dipeptide,
                RB: RB, chainPieces: chainPieces, ribbon: ribbon,
                resNums: resNums, matchResidues: matchResidues, jacobiEig: jacobiEig, kabschAlign: kabschAlign, applyFit: applyFit,
                DIFF_CUTS: DIFF_CUTS, diffBand: diffBand, diffStats: diffStats };
@@ -330,13 +544,13 @@ var MEDKOS_SB3D = (function () {
     hydro0: "var(--sb-hydro-lo)", hydro1: "var(--sb-hydro-hi)",
     site: "var(--sb-site)", siteMut: "var(--sb-site-mut)", lig: "var(--sb-ligand)",
     df0: "var(--sb-diff-0)", df1: "var(--sb-diff-1)", df2: "var(--sb-diff-2)", df3: "var(--sb-diff-3)", ghost: "var(--muted)",
-    dim: "var(--surface-2)", ink: "var(--ink)", muted: "var(--muted)", card: "var(--card)", border: "var(--border)",
+    ruler: "var(--warn)", pocket: "var(--ok)", dim: "var(--surface-2)", ink: "var(--ink)", muted: "var(--muted)", card: "var(--card)", border: "var(--border)",
     accent: "var(--accent)", onAccent: "var(--on-accent)", mark: "var(--sb-mark)", stage: "var(--surface)"
   };
-  function readColors() {
+  function readColors(host) {
     var probe = document.createElement("span");
     probe.style.cssText = "position:absolute;left:-9999px;width:0;height:0";
-    document.body.appendChild(probe);
+    host.appendChild(probe);
     var out = {};
     Object.keys(VARS).forEach(function (k) {
       probe.style.color = "";
@@ -346,7 +560,7 @@ var MEDKOS_SB3D = (function () {
       var clear = nums.length > 3 && Number(nums[3]) === 0;     // 투명하게 나오면 변수가 없는 것이다
       out[k] = v && !clear ? v : getComputedStyle(document.documentElement).color;
     });
-    document.body.removeChild(probe);
+    probe.remove();
     return out;
   }
   // 명암 · 그러데이션: 색 셈을 이 파일에서 하지 않고 CSS 의 color-mix 로 섞어 탐침으로 읽는다(색 값을 적지 않기 위해).
@@ -379,11 +593,15 @@ var MEDKOS_SB3D = (function () {
   function create(canvas, opts) {
     opts = opts || {};
     var ctx = canvas.getContext("2d");
-    var COL = readColors();
+    var host = canvas.parentElement, COL = readColors(host);
+    var spin = studioMotion(function (x, y) {
+      cam.q = qNorm(qMul(qMul(qAxis([0, 1, 0], x), qAxis([1, 0, 0], y)), cam.q));
+    }, draw);
+    var tween = null, ruler = null, pocket = new Set();
     var TBL = {};                               // 밑색 키 → 명암 표(처음 쓸 때 만든다 · 테마가 바뀌면 비운다)
     var probe = document.createElement("span");
     probe.style.cssText = "position:absolute;left:-9999px;width:0;height:0";
-    document.body.appendChild(probe);
+    host.appendChild(probe);
     var D = { n: 0, seq: "", ca: [], ss: "", plddt: null, res: [], sites: [], ligands: [], dev: null, ghost: null };
     var mode = "plddt";                         // plddt | ss | hydro | sites | diff(겹쳐 보기의 잔기별 편차)
     var cam = { q: qNorm([0.08, 0.22, 0, 0.97]), c: [0, 0, 0], dist: 300, f: 520, zoom: 1, pan: [0, 0] };
@@ -398,11 +616,11 @@ var MEDKOS_SB3D = (function () {
     function setData(d) {
       D = { n: d.n || (d.ca || []).length, seq: d.seq || "", ca: d.ca || [], ss: d.ss || "", plddt: d.plddt || null,
             res: d.res && d.res.length === (d.ca || []).length ? d.res : (d.ca || []).map(function (_, i) { return i + 1; }),
-            sites: d.sites || [], ligands: d.ligands || [],
+            insertions: d.insertions || [], sites: d.sites || [], ligands: d.ligands || [],
             // 겹쳐 보기 — dev = 잔기별 Cα 편차(Å, 짝이 없으면 null), ghost = 기준 구조 { ca, ss, hide, ligands }
             dev: d.dev && d.dev.length === (d.ca || []).length ? d.dev : null,
             ghost: d.ghost && d.ghost.ca && d.ghost.ca.length ? d.ghost : null };
-      sel = -1; hover = -1; marks = [];
+      sel = -1; hover = -1; marks = []; ruler = null; pocket.clear(); lowHide = false;
       rebuild();
       reset();
     }
@@ -462,6 +680,7 @@ var MEDKOS_SB3D = (function () {
     }
     function setMode(m) { mode = m; resKeys(); draw(); }
     function setLow(hide) {                     // 낮은 신뢰 구간을 숨기거나 되살린다 — 돌려 둔 각도는 그대로, 남은 것에 맞춰 다시 채운다
+      spin.stop(); tween = null;
       lowHide = !!hide;
       rebuild();
       if (sel >= 0 && hidden && hidden[sel]) sel = -1;
@@ -474,6 +693,7 @@ var MEDKOS_SB3D = (function () {
     }
     function low() { return { n: lowN, hide: !!hidden }; }
     function reset() {
+      spin.stop(); tween = null;
       cam.q = qNorm([0.08, 0.22, 0, 0.97]);
       cam.c = fit.c.slice();
       cam.zoom = 1;
@@ -481,8 +701,10 @@ var MEDKOS_SB3D = (function () {
       cam.dist = Math.max(120, fit.r * 3.2);
       draw();
     }
-    function select(num) {
-      var k = D.res.indexOf(num);
+    function residueCode(i) { return D.insertions[i] ? D.res[i] + D.insertions[i] : D.res[i]; }
+    function select(num) { return selectIndex(D.res.indexOf(num)); }
+    function selectIndex(k) {
+      if (!Number.isInteger(k) || k >= D.n || k < 0) k = -1;
       if (k >= 0 && hidden && hidden[k]) {      // 숨긴 구간의 잔기를 부르면 숨김을 푼다 — 없는 자리를 가리키지 않게
         setLow(false);
         if (opts.onLow) opts.onLow(low());
@@ -491,13 +713,58 @@ var MEDKOS_SB3D = (function () {
       draw();
       return k >= 0;
     }
-    function focus(num) {                       // 그 잔기를 가운데로 당겨 온다(겹쳐 보기의 「가장 벌어진 잔기」 단추)
-      if (!select(num)) return false;
-      cam.c = D.ca[sel].slice();
-      cam.pan = [0, 0];
-      cam.zoom = Math.max(cam.zoom, 2.4);
+    function framePoint(center, zoom, rotate) {
+      spin.stop();
+      // 현재 시선에서 바깥쪽 잔기가 앞으로 오도록 최단 회전을 고른다.
+      var v = rotate && vunit(qRot(cam.q, vsub(center, fit.c))), q = cam.q;
+      if (v) {
+        var axis = vunit(vcross(v, [0, 0, -1])) || [0, 1, 0];
+        q = qNorm(qMul(qAxis(axis, Math.acos(Math.max(-1, Math.min(1, -v[2])))), cam.q));
+      }
+      tween = { start: performance.now(), c: cam.c, q: cam.q, pan: cam.pan, zoom: cam.zoom,
+                center: center, target: q, scale: zoom };
       draw();
+    }
+    function animateFocus() {
+      var a = tween, u = spin.reduced() ? 1 : Math.min(1, (performance.now() - a.start) / 440);
+      var t = u * u * (3 - 2 * u);
+      cam.c = a.c.map(function (x, i) { return x + t * (a.center[i] - x); });
+      cam.pan = a.pan.map(function (x) { return x * (1 - t); });
+      cam.q = qNorm(a.q.map(function (x, i) { return x + t * (a.target[i] - x); }));
+      cam.zoom = a.zoom + t * (a.scale - a.zoom);
+      if (u === 1) tween = null; else draw();
+    }
+    function focus(num) { return focusIndex(D.res.indexOf(num)); }
+    function focusIndex(i) {
+      if (!selectIndex(i)) return false;
+      framePoint(D.ca[sel], Math.max(cam.zoom, 2.4), true);
       return true;
+    }
+    function setMeasure(a, b) {
+      ruler = measurePair(D.ca, a, b, D.ligands);
+      if (ruler) {
+        var box = bbox([ruler.start, ruler.end]);
+        framePoint(box.c, Math.min(Math.max(cam.zoom, 2), fit.r * 0.8 / box.r), false);
+      }
+      draw();
+      return ruler;
+    }
+    function setPocket(on) {
+      pocket = new Set(on ? pocketIndices(D.ca, D.ligands) : []);
+      draw();
+      return Array.from(pocket).map(info);
+    }
+    function drawMeasure() {
+      var a = project(ruler.start, cam, W, H), b = project(ruler.end, cam, W, H);
+      if (!a || !b) return;
+      ctx.save(); ctx.lineWidth = 2.5; ctx.strokeStyle = COL.ruler;
+      ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      ctx.setLineDash([]);
+      [a, b].forEach(function (p) {
+        ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, Math.PI * 2); ctx.stroke();
+      });
+      label({ x: (a.x + b.x) / 2 - 36, y: (a.y + b.y) / 2 + 35 }, ruler.distance.toFixed(2) + " Å");
+      ctx.restore();
     }
     function setMarks(list) {                   // PAE 에서 고른 두 구간 [{from,to}…]
       marks = (list || []).filter(function (m) { return m && m.from != null && m.to != null; });
@@ -506,8 +773,8 @@ var MEDKOS_SB3D = (function () {
     function resize() {
       DPR = Math.min(2, window.devicePixelRatio || 1);
       var r = canvas.getBoundingClientRect();
-      W = Math.max(200, Math.round(r.width));
-      H = Math.max(160, Math.round(r.height));
+      W = Math.max(1, Math.round(r.width));
+      H = Math.max(1, Math.round(r.height));
       canvas.width = Math.round(W * DPR);
       canvas.height = Math.round(H * DPR);
       draw();
@@ -548,13 +815,15 @@ var MEDKOS_SB3D = (function () {
 
     function paint() {
       if (!W) resize();
+      if (tween) animateFocus();
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       ctx.clearRect(0, 0, W, H);
       if (!D.n) return;
+      cam.f = Math.min(W, H) * 0.42 * cam.dist / Math.max(5, fit.r);
       var M = qMat(cam.q), cx = cam.c[0], cy = cam.c[1], cz = cam.c[2];
       quick = NP > QUICK_AT && !!((drag && drag.moved > 0) || pinch != null);
       var hw = W / 2, hh = H / 2, fz = cam.f * cam.zoom, px0 = cam.pan[0], py0 = cam.pan[1], k, i;
-      for (i = 0; i < D.n; i++) wide[i] = i === sel || marked(i) ? 1 : 0;
+      for (i = 0; i < D.n; i++) wide[i] = i === sel || pocket.has(i) || marked(i) ? 1 : 0;
 
       // ① 단면을 화면으로 — 중심, 그리고 띠라면 양쪽 가장자리
       for (k = 0; k < NV; k++) {
@@ -624,10 +893,15 @@ var MEDKOS_SB3D = (function () {
         var pr = project(D.ca[i], cam, W, H);
         picks.push(pr ? { x: pr.x, y: pr.y, d: pr.d, r: Math.max(4, 6 * pr.s / 2), i: i } : null);
         if (!pr) continue;
-        if (site || isSel || isHover) pin(pr, site, isSel, isHover, i);
+        if (pocket.has(i)) {
+          ctx.lineWidth = 2.5; ctx.strokeStyle = COL.pocket;
+          ctx.beginPath(); ctx.arc(pr.x, pr.y, 8, 0, Math.PI * 2); ctx.stroke();
+        }
+        if (site || isSel || isHover || NP === 0) pin(pr, site, isSel, isHover, i);
       }
-      if (sel >= 0 && picks[sel]) label(picks[sel], (D.seq[sel] || "?") + D.res[sel] + (siteAt(sel) ? " · " + siteAt(sel).label : ""));
-      else if (hover >= 0 && picks[hover]) label(picks[hover], (D.seq[hover] || "?") + D.res[hover]);
+      if (sel >= 0 && picks[sel]) label(picks[sel], (D.seq[sel] || "?") + residueCode(sel) + (siteAt(sel) ? " · " + siteAt(sel).label : ""));
+      else if (hover >= 0 && picks[hover]) label(picks[hover], (D.seq[hover] || "?") + residueCode(hover));
+      if (ruler) drawMeasure();
     }
     // 조각 하나 — 띠(나선 · 가닥)는 면으로 칠하고 가장자리에 선을 긋는다. 고리는 가는 관이다.
     function piece(pk, M) {
@@ -708,7 +982,7 @@ var MEDKOS_SB3D = (function () {
       if (site && !isSel && pr.s > 1.1) {
         ctx.fillStyle = COL.muted;
         ctx.font = "600 10px system-ui, sans-serif";
-        ctx.fillText((D.seq[i] || "") + D.res[i], pr.x + r + 3, pr.y + 3);
+        ctx.fillText((D.seq[i] || "") + residueCode(i), pr.x + r + 3, pr.y + 3);
       }
     }
     function label(pr, text) {
@@ -726,7 +1000,11 @@ var MEDKOS_SB3D = (function () {
     }
 
     /* ───────── 손 · 자판 ───────── */
-    var drag = null, pinch = null;
+    var drag = null, pinch = null, pointers = new Map(), cooldown = 0;
+    function span() {
+      var pair = Array.from(pointers.values());
+      return Math.max(1, Math.hypot(pair[0][0] - pair[1][0], pair[0][1] - pair[1][1]));
+    }
     function at(e) {
       var r = canvas.getBoundingClientRect();
       return [e.clientX - r.left, e.clientY - r.top];
@@ -734,11 +1012,23 @@ var MEDKOS_SB3D = (function () {
     canvas.addEventListener("pointerdown", function (e) {
       // 붙잡기가 안 되는 기기 · 상황이 있다. 거기서도 끌기는 되어야 하므로 실패를 삼킨다.
       try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* 붙잡기 없이도 돈다 */ }
+      spin.stop(); tween = null;
+      pointers.set(e.pointerId, at(e));
+      if (pointers.size > 1) {
+        pinch = span(); drag = null; hover = -1; return;
+      }
       drag = { p: at(e), id: e.pointerId, moved: 0, pan: e.shiftKey || e.button === 2 };
     });
     canvas.addEventListener("pointermove", function (e) {
       var p = at(e);
+      if (pointers.has(e.pointerId)) pointers.set(e.pointerId, p);
+      if (pinch != null && pointers.size >= 2) {
+        var current = span();
+        cam.zoom = Math.max(0.4, Math.min(8, cam.zoom * current / pinch));
+        pinch = current; draw(); return;
+      }
       if (!drag) {
+        if (e.pointerType === "touch") return;
         var k = nearest(picks, p[0], p[1], 4);
         if (k !== hover) { hover = k; draw(); if (opts.onHover) opts.onHover(k >= 0 ? info(k) : null); }
         return;
@@ -747,12 +1037,22 @@ var MEDKOS_SB3D = (function () {
       drag.moved += Math.abs(dx) + Math.abs(dy);
       if (drag.pan) { cam.pan[0] += dx; cam.pan[1] += dy; }
       else {
-        cam.q = qNorm(qMul(qMul(qAxis([0, 1, 0], dx * 0.009), qAxis([1, 0, 0], dy * 0.009)), cam.q));
+        spin.drag(dx * 0.009, dy * 0.009);
       }
       drag.p = p;
       draw();
     });
     function up(e) {
+      if (!pointers.delete(e.pointerId)) return;
+      if (pinch != null || pointers.size) {
+        cooldown = performance.now() + 300;
+        pinch = pointers.size >= 2 ? span() : null;
+        drag = null; draw(); return;
+      }
+      if (e.type !== "pointerup" || (e.pointerType === "touch" && performance.now() < cooldown)) {
+        drag = null; draw(); return;
+      }
+      if (drag && !drag.pan && drag.moved >= 6) spin.release();
       if (drag && drag.moved < 6) {
         var p = at(e), k = nearest(picks, p[0], p[1], 6);
         sel = k;
@@ -762,31 +1062,17 @@ var MEDKOS_SB3D = (function () {
       draw();                                 // 돌리는 동안 가볍게 그렸으면 여기서 온전히 다시 그린다
     }
     canvas.addEventListener("pointerup", up);
-    canvas.addEventListener("pointercancel", function () { drag = null; draw(); });
+    canvas.addEventListener("pointercancel", up);
+    canvas.addEventListener("lostpointercapture", up);
     canvas.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     canvas.addEventListener("wheel", function (e) {
       e.preventDefault();
+      spin.stop(); tween = null;
       cam.zoom = Math.max(0.4, Math.min(8, cam.zoom * (e.deltaY < 0 ? 1.12 : 0.89)));
       draw();
     }, { passive: false });
-    // 손가락 두 개가 닿는 순간 한 손가락 회전을 접는다 — iOS 는 핀치 중에도 첫 손가락의 pointermove 를 계속 보내서,
-    // 막지 않으면 확대하는 동안 분자가 같이 돌고 손을 뗄 때 잔기가 집히기까지 한다.
-    canvas.addEventListener("touchstart", function (e) {
-      if (e.touches.length >= 2) { drag = null; pinch = null; }
-    }, { passive: true });
-    canvas.addEventListener("touchmove", function (e) {
-      if (e.touches.length !== 2) { if (e.touches.length > 2) drag = null; return; }
-      e.preventDefault();
-      var d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-      if (pinch) { cam.zoom = Math.max(0.4, Math.min(8, cam.zoom * d / pinch)); draw(); }
-      pinch = d;
-    }, { passive: false });
-    canvas.addEventListener("touchend", function (e) {
-      pinch = null;
-      if (e.touches.length) drag = null;     // 아직 손가락이 남았으면 이어지는 이동은 회전도 선택도 아니다
-      draw();
-    });
     canvas.addEventListener("keydown", function (e) {
+      spin.stop(); tween = null;
       var step = 0.09, k = e.key;
       if (k === "ArrowLeft") cam.q = qNorm(qMul(qAxis([0, 1, 0], -step), cam.q));
       else if (k === "ArrowRight") cam.q = qNorm(qMul(qAxis([0, 1, 0], step), cam.q));
@@ -802,7 +1088,7 @@ var MEDKOS_SB3D = (function () {
     });
 
     function info(i) {
-      var out = { i: i, res: D.res[i], aa: D.seq[i] || "", ss: D.ss[i] || "C",
+      var out = { i: i, res: residueCode(i), aa: D.seq[i] || "", ss: D.ss[i] || "C",
                   plddt: D.plddt ? D.plddt[i] : null, hydro: hydro(D.seq[i]), site: siteAt(i), ligands: [],
                   dev: D.dev ? D.dev[i] : null };
       D.ligands.forEach(function (l) {
@@ -813,13 +1099,21 @@ var MEDKOS_SB3D = (function () {
       return out;
     }
 
-    if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
-    else window.addEventListener("resize", resize);
-    new MutationObserver(function () { COL = readColors(); TBL = {}; draw(); })
-      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    function recolor() { COL = readColors(host); TBL = {}; draw(); }
+    var ro = window.ResizeObserver && new ResizeObserver(resize);
+    if (ro) ro.observe(canvas);
+    window.addEventListener("resize", resize);
+    var mo = new MutationObserver(recolor);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    function destroy() {
+      spin.stop(); cancelAnimationFrame(raf); mo.disconnect(); probe.remove();
+      if (ro) ro.disconnect();
+      window.removeEventListener("resize", resize);
+    }
     resize();
 
-    return { setData: setData, setMode: setMode, select: select, setMarks: setMarks, reset: reset, redraw: draw,
+    return { setData: setData, setMode: setMode, select: select, selectIndex: selectIndex, focusIndex: focusIndex, setMarks: setMarks, reset: reset, redraw: draw,
+             setMeasure: setMeasure, setPocket: setPocket, recolor: recolor, destroy: destroy, resize: resize,
              info: info, mode: function () { return mode; }, setLow: setLow, low: low, focus: focus };
   }
 

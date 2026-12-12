@@ -905,9 +905,76 @@ class JsCores(unittest.TestCase):
         node = shutil.which("node")
         if not node:
             self.skipTest("node 없음")
-        r = subprocess.run([node, "-e", script], capture_output=True, text=True, encoding="utf-8")
+        r = subprocess.run([node, "-"], input=script, capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(r.returncode, 0, r.stderr)
         return json.loads(r.stdout)
+
+    def run_core(self, script):
+        src = (DOCS / "structbio-3d.js").read_text(encoding="utf-8")
+        core = src[src.index("/* <sb3d-core>"):src.index("/* </sb3d-core> */")]
+        return self._node(core + "\nconst pdb=" + json.dumps(PDB_TEXT) + ", cif=" + json.dumps(CIF_TEXT) + ";\n" + script)
+
+    def test_live_traces_match_pipeline(self):
+        data = self.run_core(r"""
+const result = [parsePdbLite(pdb, 'A'), parsePdbLite(pdb,'B'), parseCifLite(cif,'A')];
+try { parseCifLite(cif,'B'); } catch (e) { result.push('missing'); }
+console.log(JSON.stringify(result));
+""")
+        self.assertEqual(data.pop(), "missing")
+        for got, expected in zip(data, [F.parse_pdb(PDB_TEXT, "A", ("STI",)), F.parse_pdb(PDB_TEXT, "B"),
+                                        F.parse_cif(CIF_TEXT, "A", ("STI",))], strict=True):
+            for field in ("chain", "seq", "ca", "ss", "ssSource", "b"):
+                self.assertEqual(got[field], expected[field], field)
+            self.assertEqual(got["res"], expected["nums"])
+            self.assertEqual({l["comp"]: l["atoms"] for l in got["ligands"]}, expected["ligands"])
+
+    def test_cif_insertions_models_and_reference(self):
+        result = self.run_core(r"""
+const rows = cif.replace("_atom_site.Cartn_z", "_atom_site.Cartn_z\n_atom_site.pdbx_PDB_ins_code\n_atom_site.pdbx_PDB_model_num")
+  .replace(/^(ATOM|HETATM).+$/gm, line => line + " . 1")
+  .replace("ATOM CA ALA A A 2", "ATOM CA ALA A A 1").replace("3.800 0.000 0.000 . 1", "3.800 0.000 0.000 A 1")
+  .replace("0.000 . 1\nHETATM", "0.000 . 2\nHETATM");
+const model = parseCifLite(rows + [
+  "_struct_ref.id 1", "_struct_ref.db_name UNP", "_struct_ref.pdbx_db_accession P04637",
+  "_struct_ref_seq.ref_id 1", "_struct_ref_seq.pdbx_strand_id 'A,B'"
+].join("\n"));
+console.log(JSON.stringify([model.seq,model.res,model.insertions,model.uniprot]));
+""")
+        self.assertEqual(result, ["GA", [1, 1], ["", "A"], "P04637"])
+
+    def test_measure_and_pocket(self):
+        out = self.run_core("""
+const {ca,ligands} = parsePdbLite(pdb);
+console.log(JSON.stringify([measurePair(ca,0,1).distance,measurePair(ca,0,"ligand",ligands),
+  pocketIndices(ca,ligands,5), pocketIndices(ca,ligands,4.999), pocketIndices(ca,[]), measurePair(ca,1,"ligand",[])]));
+""")
+        self.assertAlmostEqual(out[0], (3.8**2 + 0.6**2)**0.5)
+        self.assertEqual(out[1]["distance"], 5)
+        self.assertEqual(out[1]["comp"], "STI")
+        self.assertEqual(out[2:], [[0, 1, 2], [1, 2], [], None])
+
+    def test_dihedral_rotation_keeps_bonds(self):
+        poses = self.run_core("""
+console.log(JSON.stringify([dipeptide(-60,-45),dipeptide(60,-45),dipeptide(60,90),dipeptide(0,0)]));
+""")
+        a, b, c, close = [p["points"] for p in poses]
+        self.assertEqual(a[:3], b[:3])
+        self.assertNotEqual(a[3], b[3])
+        self.assertEqual(b[:4], c[:4])
+        self.assertNotEqual(b[4], c[4])
+        self.assertLess(poses[3]["closest"]["distance"], 3)
+        for points in (a, b, c, close):
+            for p, q, length in zip(points[:-1], points[1:], [1.33, 1.46, 1.525, 1.33], strict=True):
+                self.assertAlmostEqual(sum((x-y)**2 for x, y in zip(p, q)), length**2)
+
+    def test_live_pae_preserves_orientation_and_checks_length(self):
+        out = self.run_core("""
+const rows = [[0,1],[3,0]], g = paeGrid([{predicted_aligned_error:rows}],2);
+let rejected = false;
+try { paeGrid(rows,3); } catch (e) { rejected = true; }
+console.log(JSON.stringify([g,rejected]));
+""")
+        self.assertEqual(out, [F.downsample_pae([[0, 1], [3, 0]]), True])
 
     def test_viewer_pure_math(self):
         src = (DOCS / "structbio-3d.js").read_text(encoding="utf-8")
