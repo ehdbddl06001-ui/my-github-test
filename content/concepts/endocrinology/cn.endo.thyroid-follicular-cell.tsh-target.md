@@ -8,6 +8,7 @@ updated: 2026-12-11
 version: 2
 outline: h382            # 해리슨 21판 382장 Thyroid Gland Physiology and Testing(내분비내과 책)
 confidence: medium
+roots: [cn.physio.thyroid-hormone-synthesis.tsh-follicle]
 review_status: unreviewed
 note_form: 2            # 판형 2(2026-09-25)
 title: "갑상샘 여포세포 — 염색 세포를 직접 움직이는 것은 TSH"

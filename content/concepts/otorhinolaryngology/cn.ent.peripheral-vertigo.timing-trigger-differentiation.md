@@ -8,6 +8,7 @@ updated: 2026-11-20
 version: 1
 outline: ent.vertigo   # 기본틀 슬롯 — 이비인후과 손 슬롯 「말초성 어지럼 — 이석증·메니에르·전정신경염」
 confidence: medium
+roots: [cn.physio.vestibulo-ocular-reflex.head-impulse]
 review_status: unreviewed
 note_form: 2            # 판형 2 — 기본틀 빈 슬롯으로 쓴 정리본(오답 연결 없음)
 title: "말초성 어지럼 — 시간·유발·청각 증상과 HINTS"

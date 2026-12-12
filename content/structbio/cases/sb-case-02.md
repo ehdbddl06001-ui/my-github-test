@@ -14,6 +14,8 @@ concepts: []
 date: 2026-12-11
 updated: 2026-12-12
 confidence: medium
+review_status: unreviewed
+genomics_links: [genomics-ch01, genomics-p04]
 source: "문헌 5편(PubMed 로 번호 대조) + RCSB · AlphaFold DB 캐시(docs/assets/structbio/kras*.json, 2026-12-11 수집). 거리 · pLDDT · 겹쳐 보기(Kabsch–Horn) 수치는 화면과 같은 함수로 그 캐시에서 셈했다"
 tags: [structbio, kras, g12c, covalent, switch-ii, undruggable]
 ---

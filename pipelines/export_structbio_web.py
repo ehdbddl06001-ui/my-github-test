@@ -181,6 +181,39 @@ def _links(body: str, name: str, known: set[str], errs: list[str]) -> list[str]:
     return sorted(set(out))
 
 
+def _genomics_links(meta: dict, name: str, known: set[str], errs: list[str]) -> list[str]:
+    refs = meta.get("genomics_links", [])
+    if not isinstance(refs, list):
+        errs.append(f"{name}: genomics_links 는 장 · 열린 문제 id 목록이어야 한다")
+        return []
+    out = []
+    for gid in refs:
+        if not isinstance(gid, str) or not re.fullmatch(r"genomics-(?:ch|p)\d{2}", gid) or gid not in known:
+            errs.append(f"{name}: genomics_links 에 없는 장 · 열린 문제 「{gid}」")
+        elif gid not in out:
+            out.append(gid)
+    return out
+
+
+def _pdb_refs(text: str, name: str, ids: list[str], asset: dict, errs: list[str]) -> None:
+    """PDB 대표 문헌이라고 명시한 행만 캐시와 대조한다. 다른 논문은 일반 문헌 규칙을 따른다."""
+    records = {r["id"]: r for r in asset.get("pdb", [])}
+    for line in text.splitlines():
+        m = re.match(r"^\s*\d+\.\s+RCSB PDB ([A-Za-z0-9]{4})\b", line)
+        if not m:
+            continue
+        pdb = m[1].upper()
+        if pdb not in ids or pdb not in records:
+            errs.append(f"{name}: PDB {pdb} 대표 문헌이 카드나 캐시에 없다")
+            continue
+        record = records[pdb]
+        for key, pattern in (("pmid", r"PMID[:\s]+(\d+)"), ("doi", r"doi:\s*(\S+)")):
+            found = re.search(pattern, line, re.I)
+            expected = str(record.get(key) or "")
+            if (found[1].rstrip(".") if found else "").casefold() != expected.casefold():
+                errs.append(f"{name}: PDB {pdb} 대표 문헌의 {key}가 캐시와 다르다")
+
+
 def load_assets(folder: Path = ASSETS) -> tuple[dict[str, Any], list[str]]:
     """구조 캐시를 읽고 그 자체의 정합성을 본다. 글이 쓰는 요약만 돌려준다(좌표는 화면이 따로 받는다)."""
     errs: list[str] = []
@@ -316,6 +349,7 @@ def build(assets: dict[str, Any] | None = None, targets: list[dict[str, Any]] | 
         views = _views(body, did or name, assets, errs)
         compares = _compares(body, did or name, assets, errs)
         links = _links(body, did or name, known, errs)
+        genomics = _genomics_links(meta, did or name, known, errs)
         if kind == "module":
             m = MOD_ID.match(did)
             if not m:
@@ -345,6 +379,7 @@ def build(assets: dict[str, Any] | None = None, targets: list[dict[str, Any]] | 
                 errs.append(f"{did}: full 인데 「스스로 묻기」에 답이 없다")
             modules.append({"id": did, "kind": "module", "stage": stage, "stageName": STAGE_NAME.get(stage, ""), "status": status,
                             "subtopic": str(meta.get("subtopic") or did), "lenses": lenses, "labs": labs, "minutes": meta.get("minutes"),
+                            "genomicsLinks": genomics,
                             "updated": str(meta.get("updated") or meta.get("date") or ""), "views": views, "compares": compares, "links": links,
                             "asks": len(asks), "refs": len(refs), "sections": {k: sec.get(k, "") for k in MOD_SECTIONS}})
         elif kind == "case":
@@ -365,9 +400,11 @@ def build(assets: dict[str, Any] | None = None, targets: list[dict[str, Any]] | 
                 if cid not in concepts:
                     errs.append(f"{did}: concepts 의 「{cid}」 가 content/concepts 에 없다")
             check_refs(sec["문헌"], did, 2, errs)
+            pdb_ids = [str(p).upper() for p in (meta.get("pdb_ids") or [])]
+            _pdb_refs(sec["문헌"], did, pdb_ids, assets.get(key, {}), errs)
             cases.append({"id": did, "kind": "case", "subtopic": str(meta.get("subtopic") or did), "gene": str(meta.get("gene") or ""),
                           "uniprot": str(meta.get("uniprot") or ""), "targetKey": key or None,
-                          "pdbIds": [str(p).upper() for p in (meta.get("pdb_ids") or [])],
+                          "pdbIds": pdb_ids, "genomicsLinks": genomics,
                           "mutations": [str(x) for x in (meta.get("mutations") or [])], "drugs": [str(x) for x in (meta.get("drugs") or [])],
                           "concepts": [str(c) for c in (meta.get("concepts") or [])], "updated": str(meta.get("updated") or meta.get("date") or ""),
                           "views": views, "compares": compares, "links": links, "sections": {k: sec.get(k, "") for k in CASE_SECTIONS}})

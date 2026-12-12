@@ -81,6 +81,9 @@
   function inline(s) {
     return String(s).split("`").map(function (seg, i) {
       if (i % 2) {
+        if (/^paper-\d{4}-\d{4}$/.test(seg)) {
+          return '<a href="papers.html?id=' + encodeURIComponent(seg) + '"><code>' + esc(seg) + "</code></a>";
+        }
         var d = doc(seg);
         return d ? '<a href="#' + esc(seg) + '"><code>' + esc(seg) + "</code></a>" : "<code>" + esc(seg) + "</code>";
       }
@@ -1371,6 +1374,12 @@
         (d.concepts.length ? "<dt>정리본</dt><dd>" + d.concepts.map(function (c) {
           return '<a href="index.html?concept=' + encodeURIComponent(c) + '"><code>' + esc(c) + "</code></a>";
         }).join(" · ") + "</dd>" : "") + "</dl>";
+    }
+    if (d.genomicsLinks && d.genomicsLinks.length) {
+      html += '<p class="sb-labrow"><b>유전체학에서 이어 읽기</b>' + d.genomicsLinks.map(function (id) {
+        var n = Number(id.slice(-2)), title = id.indexOf("genomics-ch") === 0 ? n + "장" : "열린 문제 " + n;
+        return '<a class="sb-b" href="genomics.html#' + encodeURIComponent(id) + '">' + esc(title) + ' ↗</a>';
+      }).join("") + '</p>';
     }
     html += "</div>";
     secs.forEach(function (s) {

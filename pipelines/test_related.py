@@ -44,6 +44,13 @@ class Terms(unittest.TestCase):
             self.assertEqual(rel.concept_terms("fixture", {"condition": f"({term})"}), [term])
             self.assertEqual(rel.match([term], term, ""), ("t", term))
 
+    def test_typographic_hyphens_keep_only_specific_phrases(self):
+        for term in ("case‑based", "cross–sectional", "randomised‐controlled trial"):
+            self.assertFalse(rel.concept_terms("fixture", {"condition": f"({term})"}))
+            self.assertIsNone(rel.match([term], term, ""))
+        self.assertEqual(rel.match(["acute kidney injury"], "Acute kidney‑injury", ""),
+                         ("t", "acute kidney injury"))
+
     def test_title_match_links_and_abstract_needs_repeats(self):
         terms = ["atrial fibrillation"]
         self.assertEqual(rel.match(terms, "Postoperative Atrial Fibrillation after CABG", ""), ("t", "atrial fibrillation"))

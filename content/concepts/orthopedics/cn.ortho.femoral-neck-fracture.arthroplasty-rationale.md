@@ -8,6 +8,7 @@ updated: 2026-10-08
 version: 4
 outline: ortho.lower-limb            # 기본틀 슬롯(content/outline/subjects.yaml) — 정형외과 손 슬롯 「하지 골절과 탈구」(해리슨 대조 대상 아님)
 confidence: medium
+roots: [cn.anat.bone-blood-supply.retrograde-avn]
 review_status: unreviewed
 note_form: 2            # 판형 2(2026-09-25) — 결론·시험 단서·왜 → 혼동 → 표·도식 → 목표에 맞춘 본문
 title: "넙다리뼈목 골절 — 고령 전위면 치환, 이유는 골두 혈류"

@@ -8,6 +8,7 @@ updated: 2026-11-20
 version: 1
 outline: h303            # 기본틀 슬롯(content/outline/subjects.yaml) — 해리슨 21판 303장 → 22판 314장 Approach to the Patient with Shock(응급의학과 책)
 confidence: medium
+roots: [cn.physio.ventricular-preload.frank-starling]
 review_status: unreviewed
 note_form: 2             # 판형 2(2026-09-25) — 기본틀 빈 슬롯으로 쓴 정리본(오답 연결 없음)
 title: "쇼크 — 사지 온도·목정맥·폐음으로 유형 가르기"
