@@ -126,6 +126,7 @@ header .howto summary,.cz-wrap :is(button,select,summary,.cz-btn){min-width:36px
 .cz-side,.cz-ins{overflow-wrap:anywhere}
 @media(max-width:1080px){
   .cz-wrap{grid-template-columns:minmax(0,1fr)}
+  .cz-commands{position:relative}
   .cz-caption{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
   .cz-commands button{padding:5px; font-size:1rem}
   .cz-commands .cz-q{min-width:80px}
@@ -372,4 +373,37 @@ body:has(#czLab[open]){overflow:hidden}
   .bz-pick button{padding-inline:6px}
   .bz-policy{padding:9px}
   .bz-policy .bz-legend{font-size:.71rem}
+}
+/* 원리·구조 거리와 정량 원리 가설 */
+.cz-line.cz-principle{border-color:var(--fig2); border-top-style:dotted}
+.cz-badge.cz-principle{color:var(--ink); border-color:var(--fig2); background:color-mix(in srgb,var(--fig2) 10%,var(--card))}
+.cz-near{margin:12px 0; border:1px solid var(--border); border-radius:14px; padding:12px; background:var(--surface)}
+.cz-near h3{margin:0; line-height:1.5; font-size:.93rem; word-break:keep-all}
+.cz-near p{font-size:.86rem; line-height:1.55; margin:6px 0}
+.cz-near ol{list-style:none; margin:0; padding:0}
+.cz-near li{border-top:1px solid var(--border-soft)}
+.cz-near li button{display:grid; grid-template-columns:3.4em minmax(0,1fr); width:100%; gap:5px; align-items:start; background:transparent; color:var(--ink); border:0; text-align:left; font-size:.85rem; padding:8px 2px}
+.cz-near li button:hover,.cz-near li button:focus-visible{background:var(--accent-soft)}
+.cz-distance{color:var(--accent-ink); font-variant-numeric:tabular-nums; font-weight:700; line-height:1.6}
+.cz-near strong,.cz-near small{display:block; line-height:1.5; overflow-wrap:anywhere; white-space:normal}
+.cz-near strong{margin:2px 0; font-weight:600}
+.cz-near small{font-size:.77rem; color:var(--muted)}
+.cz-near .cz-badge,.cz-near .cz-fact{display:inline-block; margin-right:5px}
+.cz-fact{color:var(--accent-ink); font-weight:600}
+.cz-principles{margin:10px 0}
+.bz-basics{display:flex; flex-wrap:wrap; gap:6px; margin-block:12px}
+.bz-basics a{font-size:.8rem; color:var(--accent-ink); padding:6px 9px; border-radius:8px; background:var(--accent-soft); text-decoration:none}
+.bz-basics a:hover{text-decoration:underline}
+@media(max-width:620px){
+  #czLayers{grid-column:1/-1; min-width:0}
+  #czLayers button{white-space:normal; word-break:keep-all; padding-inline:2px}
+  #czLayers [data-layer="expand"]{flex:1.4}
+  .cz-spaces #czTools{grid-column:1; grid-row:3}
+  .cz-spaces #czBasketBtn{grid-column:2; grid-row:3}
+  .cz-spaces #czTools button{padding-inline:3px; font-size:.76rem}
+}
+@media(max-width:360px){
+  .cz-commands{flex-wrap:wrap}
+  .cz-commands .cz-modes{margin-right:auto}
+  .cz-commands .cz-q{order:1; flex-basis:100%}
 }

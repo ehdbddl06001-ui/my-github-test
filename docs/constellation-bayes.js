@@ -168,8 +168,16 @@ var MEDKOS_CZ_BAYES = (function () {
     { name:"패혈증·내성균", title:"패혈증 · 다제내성균 가능성과 경험적 항생제 선택의 불확실성",
       priors:[["낮은 유병률",6],["높은 유병률",35]], tests:["내성균 위험 선별","신속 분자진단"], values:[75,68,94,94], utility:[12,7,0.48] }
   ];
-  function mount(dialog, track) {
+  function mount(dialog, track, catalog) {
     function el(id) { return dialog.querySelector("#bz"+id); }
+    if (catalog) ["02", "05", "15", "20", "27", "36"].forEach(function (num) {
+      var card = catalog.get("ailab-basics-" + num);
+      if (!card || !card.url) return;
+      var link = document.createElement("a");
+      link.href = card.url;
+      link.textContent = num + " · " + card.title.split(" — ")[0];
+      el("Basics").appendChild(link);
+    });
     var selected, model, results;
     var zones = {"no-treat":"치료 보류", "test-or-abstain":"추가검사 · 선택적 기권", treat:"즉시 치료"};
     function button(key,value,label,on) {

@@ -47,6 +47,7 @@ MODEL_NAMES = re.compile(r"(claude|gpt|gemini|llama|model|모델|\bai\b)", re.IG
 # 기초 뿌리(2026-11-21 사용자 결정) — 임상 정리본(판단)은 `roots` 로 기초 정리본(기전)을 가리킨다.
 # 기초 정리본은 **기전 단위**라 임상 정리본 여러 개가 하나를 함께 가리킨다(문항마다 하나씩 만들지 않는다).
 LAYERS = ("clinical", "basic")
+MATH_LENSES = ("geometry", "algebra", "topology", "graph", "prob_info", "dynamics")
 SYSTEMS = ("cardiovascular", "respiratory", "renal", "gastrointestinal", "hepatobiliary", "endocrine-metabolic",
            "reproductive", "hematologic", "immune", "nervous", "musculoskeletal", "skin", "special-senses",
            "multisystem", "cell-molecular")
@@ -282,8 +283,15 @@ def root_supports(concepts: dict[str, dict]) -> dict[str, list[str]]:
     return out
 
 
+def math_lens_errors(meta: dict[str, Any]) -> list[str]:
+    keys = meta.get("math_lenses", [])
+    if not isinstance(keys, list) or any(key not in MATH_LENSES for key in keys):
+        return [f"math_lenses 는 {', '.join(MATH_LENSES)} 중에서 고른 목록이어야 한다"]
+    return []
+
+
 def validate_concept(meta: dict[str, Any], path: Path | None = None) -> list[str]:
-    errs: list[str] = []
+    errs = math_lens_errors(meta)
     cid = str(meta.get("id", ""))
     if not ID_RE.match(cid):
         errs.append(f"concept id '{cid}' 형식 오류 — cn.<과>.<주제>.<학습목표> (소문자·숫자·하이픈)")

@@ -438,7 +438,8 @@ id 는 `cn.<과>.<주제>.<학습목표>`(파일 이름 = id). 같은 질환이�
 필수: `title` · `objective` · `objective_kind`(design.target 과 같은 목록) · `condition` · `version`(내용을 바꾸면 올림) ·
 `review_status`(reviewed 는 사람의 `reviewed_by`·`review_note` — 모델 이름이면 거부) · `summary`(빠른 요약 목록) ·
 `exams`(kmle/usmle) · `sources`(각 `id·org·title·year·checked_at·checked` + https url/doi/pmid).
-선택: `criteria`(각 `id·name·kind·population·statement·exceptions·source(=sources.id)·basis(current|past_exam)·exams`) ·
+선택: `math_lenses`(기초·임상 공통, 명시적인 수학·원리 분류 목록. `geometry` · `algebra` · `topology` · `graph` · `prob_info` · `dynamics` 중 선택) ·
+`criteria`(각 `id·name·kind·population·statement·exceptions·source(=sources.id)·basis(current|past_exam)·exams`) ·
 `diagram`(`pipelines/decision_diagram.py` 규격 — 세로·판단 노드 갈래 2개 이상·라벨 필수·「추가 정보 필요」 노드 필수) ·
 `note_form`(2 = 판형 2, 2026-09-25 — 있으면 `concepts.py` 가 모양 예산을 WARN 으로 본다: summary 3~5줄·「결론:」「시험 단서:」 머리말·한 줄 ≤110자, title ≤40자, 도식 노드 판단 ≤30·나머지 ≤40자, 라벨 ≤14자; 규칙 `/gen-concept`) ·
 `checks`(인출 확인 `{q, a}` + 선택 `d`: 30초 퀴즈 함정 보기 1~3개 — 이 정리본 다른 질문의 답과 겹치면 ERROR) · `variants`(변형 문제 — 일반 덱에 섞이지 않는다. 오답에서 나온 변형은 `of: <틀린 문항 id>` ·

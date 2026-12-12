@@ -31,7 +31,7 @@ sys.path.insert(0, str(HERE))
 import export_constellation_web as C  # noqa: E402
 
 COLOR = re.compile(r"#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(")
-UI_FILES = ("constellation.css", "constellation-3d.js", "constellation-research.js", "research-basket.js",
+UI_FILES = ("constellation.css", "constellation-3d.js", "constellation-layout.js", "constellation-research.js", "research-basket.js",
             "constellation-bayes.js", "constellation-app.js")
 NAV_PAGES = ("index.html", "papers.html", "search.html", "whatsnew.html", "ailab.html", "research.html",
              "ailab-basics.html", "atlas3d.html", "genomics.html", "constellation.html", "structbio.html")
@@ -153,6 +153,82 @@ class Similarity(unittest.TestCase):
         self.assertNotIn("results", counts)
         self.assertNotIn("ablation atrium", counts, "불용어를 사이에 둔 두 낱말은 구로 잇지 않는다")
         self.assertEqual(counts["ablation"], C.TITLE_WEIGHT + 1)
+
+
+class MathBridges(unittest.TestCase):
+    def test_explicit_method_and_lens_tags(self):
+        tags = ["PPV", "gradient-descent", "bootstrap", "confounding", "embedding", "selective-prediction"]
+        basics = [dict(id=f"b{i}", stage=i, tags=[t, "unrelated"]) for i, t in enumerate(tags, 1)]
+        basics.extend([dict(id="b7", stage=7, group="가지 만들기", tags=["sir-model", "radon-transform"]),
+                       dict(id="empty", stage=4), dict(id="vague", stage=2, tags=["ecg", "model"])])
+        source = dict(basics=basics, prep=[dict(id="t", tags=["ecg", "selective-prediction"])])
+        data, errors = C.build(source, today="2026-12-12")
+        self.assertFalse(errors)
+        edges = data["edges"]
+        self.assertTrue(all(e["kind"] == "fact" for e in edges))
+        for i, key in enumerate(("prob_info", "algebra", "prob_info", "graph", "geometry", "prob_info", "dynamics"), 1):
+            lenses = {e["b"]: e["why"] for e in edges if e["a"] == f"b{i}" and e["rel"] == "lens"}
+            self.assertLessEqual(len(lenses), 2)
+            self.assertIn(basics[i-1]["tags"][0], lenses["lens:" + key])
+        self.assertEqual({n["id"] for n in data["nodes"] if n["kind"] == "math" and not n["deg"]}, {"empty", "vague"})
+        links = [e for e in edges if e["rel"] == "link"]
+        self.assertEqual([(e["a"], e["b"]) for e in links], [("b6", "t")])
+        self.assertIn("selective-prediction", links[0]["why"])
+        basics.reverse()
+        for b in basics:
+            b.get("tags", []).reverse()
+        again, _ = C.build(source)
+        self.assertEqual(again["edges"], edges)
+        self.assertEqual([(n["x"], n["y"], n["z"]) for n in data["nodes"]],
+                         [(n["x"], n["y"], n["z"]) for n in again["nodes"]])
+
+    def test_concept_lenses_are_optional_and_validated(self):
+        import concepts
+        self.assertEqual(tuple(C.LENS_KEYS), concepts.MATH_LENSES)
+        for invalid in ("graph", ["bad"], None, [1], [["graph"]]):
+            meta = {"math_lenses": invalid}
+            self.assertTrue(any("math_lenses" in s and not s.startswith("[WARN]") for s in concepts.validate_concept(meta)))
+            self.assertTrue(C.build({"concepts": {"a": meta}})[1])
+        self.assertFalse(concepts.math_lens_errors({}))
+        cards = {"a": dict(title="Wall stress", math_lenses=["geometry", "geometry"]),
+                 "b": dict(layer="basic", tags=["pharmacokinetics"], math_lenses=["dynamics"])}
+        data, errors = C.build({"concepts": cards})
+        self.assertFalse(errors)
+        self.assertEqual([(e["a"], e["b"], e["rel"], e["kind"]) for e in data["edges"]],
+                         [("a", "lens:geometry", "lens", "fact"), ("b", "lens:dynamics", "lens", "fact")])
+
+    def test_principle_uses_full_phrases_and_never_implies_causation(self):
+        cards = {"a": dict(title="Wall stress"), "b": dict(layer="basic", summary=["탈분극이 시작된다"]),
+                 "c": dict(tags=["protein-protein-interaction"]), "d": dict(condition="reentrant circuit"),
+                 "empty": dict(tags=["wall", "stress"], summary=["blood pressure", "heart rate"])}
+        papers = [dict(id="p", title="Pharmacokinetics", abstract=""),
+                  dict(id="q", title="Mendelian randomization"),
+                  dict(id="r", title="Clinical model", abstract="Blood pressure and heart rate, wall stress"),
+                  dict(id="s", title="Results", abstract="Wall stress and WALL-STRESS"),
+                  dict(id="t", title="Bayesian diagnostic accuracy"),
+                  dict(id="u", title="Nonpharmacokinetics and flow", abstract="Wall stress with morphometry")]
+        data, errors = C.build(dict(papers=papers, concepts=cards))
+        self.assertFalse(errors)
+        principles = [e for e in data["edges"] if e["rel"] == "principle"]
+        self.assertTrue(all(e["kind"] == "hypothesis" and "모델링 관점, 인과 아님" in e["why"] for e in principles))
+        self.assertEqual({(e["a"], e["b"]) for e in principles}, {
+            ("a","lens:geometry"), ("b","lens:dynamics"), ("c","lens:graph"), ("d","lens:topology"),
+            ("d","lens:dynamics"), ("p","lens:dynamics"), ("q","lens:prob_info"), ("s","lens:geometry")})
+        self.assertEqual([e["rel"] for e in data["edges"] if e["a"] == "t" and e["b"] == "lens:prob_info"], ["lexicon"])
+        self.assertFalse(C.principle_hits("model rate analysis network score risk pressure flow level change"))
+
+    def test_principle_ranking_and_cap(self):
+        papers = [dict(id=f"p{i:02}", title="Wall stress", pubdate="2023", citations=1) for i in range(44)]
+        papers.extend([dict(id="a", title="", abstract="Wall stress; wall stress", landmark=True, citations=999),
+                       dict(id="landmark", title="Wall stress", landmark=True),
+                       dict(id="cited", title="Wall stress", citations=101),
+                       dict(id="new", title="Wall stress", pubdate="2025", citations=1)])
+        blocked = [dict(a="lens:geometry", b="p00", kind="fact", rel="lens")]
+        edges = C.principle_edges(papers, {}, blocked)
+        self.assertEqual(edges, C.principle_edges(papers[::-1], {}, blocked))
+        self.assertEqual(len(edges), 40)
+        self.assertEqual([e["a"] for e in edges[:4]], ["landmark", "cited", "new", "p01"])
+        self.assertEqual(edges[-1]["a"], "p37")
 
 
 class Layout(unittest.TestCase):
@@ -728,6 +804,23 @@ assert(study.edges.every(e=>e.kind==="fact" && e.rel!=="sim"));
 assert.deepEqual(ids(R.projectGraph(data,{scope:"study"},new Set())),["c","b"]);
 """)
 
+    def test_principle_layer_never_changes_the_fact_index(self):
+        self.check_js("""
+const g = {...data, edges:data.edges.concat(edge("alone","l","principle","term","hypothesis"))};
+const state = {scope:"research",principle:true};
+const mid = R.projectGraph(g, state);
+assert(mid.edges.some(e=>e.rel==="principle"));
+assert(mid.edges.every(e=>e.kind==="fact" || e.rel==="principle"));
+assert(R.projectGraph(g,{scope:"research",expand:true}).edges.some(e=>e.rel==="principle"));
+assert(!ids(R.projectGraph(g,{scope:"research"})).includes("alone"));
+assert(!ids(R.projectGraph(g,{...state,year:1998})).includes("alone"));
+assert(!ids(R.projectGraph(g,{...state,design:"rct"})).includes("alone"));
+assert(R.playbackYears(g,state).includes(1999));
+assert(!R.playbackYears(g,{}).includes(1999));
+assert(!R.factIndex(mid).adj.get("alone").length);
+assert(R.projectGraph(g,{...state,scope:"study"},new Set(["alone","l"])).edges.every(e=>e.kind==="fact"));
+""")
+
     def test_year_cutoff_and_unique_paper_chronology(self):
         self.check_js("""
 assert.deepEqual(R.yearRange(data.nodes),{min:1999,max:2011});
@@ -1020,6 +1113,48 @@ class JsCores(unittest.TestCase):
         r = subprocess.run([node, "-e", script], capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(r.returncode, 0, r.stderr)
         return json.loads(r.stdout)
+
+    def test_structural_layout_determinism_proximity_and_cache(self):
+        src = (DOCS / "constellation-layout.js").read_text(encoding="utf-8")
+        core = src[src.index("/* <cz-struct-layout> */"):src.index("/* </cz-struct-layout> */")]
+        self.assertNotRegex(core, r"\b(?:document|window|localStorage|Math\.random)\b")
+        self._node(core + r"""
+const assert = require("node:assert/strict");
+const lenses = ["geometry","algebra","topology","graph","prob_info","dynamics"].map((key,i)=>
+  ({key, axis:[0,1,2].map(k=>k===Math.floor(i/2)?(i%2?-1:1):0)}));
+const nodes = lenses.map(l=>({id:"lens:"+l.key,kind:"lens",topic:"math",cluster:"lens"}));
+for(const [id,topic,cluster,x] of [["a","heart","aa",100],["b","renal","bb",-100],
+    ["c","heart","cc",2],["d","neuro","aa",3],["e","skin","ee",4],["f","lung","ff",5],
+    ["g","bone","gg",6],["h","pain","hh",7],["free","spare","ss",0]])
+  nodes.push({id,topic,cluster,x,y:0,z:0});
+const edges = nodes.slice(6,-1).map(n=>({a:n.id,b:"lens:geometry",rel:n.id==="b"?"principle":"lens",
+   kind:n.id==="b"?"hypothesis":"fact"}));
+const original=JSON.stringify([nodes,edges,lenses]);
+const one = structLayout(nodes,edges,lenses);
+const reversed = [nodes.slice().reverse(),edges.slice().reverse(),lenses.slice().reverse()];
+assert.deepEqual([...one.positions],[...structLayout(...reversed).positions]);
+assert.deepEqual([...one.positions],[...structLayout(nodes,edges,lenses).positions]);
+assert.equal(JSON.stringify([nodes,edges,lenses]),original);
+for(const p of one.positions.values()) assert(p.every(Number.isFinite));
+for(const l of lenses) assert.deepEqual(one.positions.get("lens:"+l.key), l.axis.map(x=>82*x));
+const distance=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
+const sky = id=>{const n=nodes.find(n=>n.id===id);return [n.x,n.y,n.z]};
+assert(distance(one.positions.get("a"),one.positions.get("b")) < distance(sky("a"),sky("b"))/3);
+assert(Math.hypot(...one.positions.get("free"))>110);
+assert.deepEqual(nearestCross(one,"free"),[]);
+const rows = nearestCross(one,"a",20);
+assert.equal(nearestCross(one,"a").length,5);
+assert(rows.every((r,i)=>!["a","c","d"].includes(r.id) && (!i || r.distance>=rows[i-1].distance)));
+const path = rows.find(r=>r.id==="b").path;
+assert(path.hyp && path.lens && path.via==="lens:geometry");
+assert(!rows.find(r=>r.id==="e").path.hyp);
+const cache = layoutCache(), first = cache(nodes,edges,lenses);
+assert.equal(first,cache(...reversed));
+assert.notEqual(first,cache(nodes,edges.slice(1),lenses));
+assert.notEqual(first,cache(nodes.slice(1),edges,lenses));
+assert.equal(structLayout([],[],[]).positions.size,0);
+console.log("{}");
+""")
 
     def test_tracks_sync_constellation_domain(self):
         src = (DOCS / "tracks-sync.js").read_text(encoding="utf-8")

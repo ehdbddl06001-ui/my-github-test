@@ -46,6 +46,7 @@ var MEDKOS_CZ_RESEARCH = (function () {
   }
   function projectGraph(data, state, review) {
     var study = state.scope === "study", expand = !study && state.expand;
+    var principle = !study && state.principle;
     var ids = new Set(), linked = new Set();
     data.nodes.forEach(function (n) {
       if (study) {
@@ -56,14 +57,14 @@ var MEDKOS_CZ_RESEARCH = (function () {
     });
     var edges = data.edges.filter(function (e) {
       if (!ids.has(e.a) || !ids.has(e.b)) return false;
-      if (e.kind !== "fact" && !expand) return false;
+      if (e.kind !== "fact" && !expand && !(principle && e.kind === "hypothesis" && e.rel === "principle")) return false;
       if (study && e.rel === "sim") return false;
       linked.add(e.a); linked.add(e.b);
       return true;
     });
     var nodes = data.nodes.filter(function (n) {
       if (!ids.has(n.id)) return false;
-      // 확정 보기에서는 linked에 사실 연결만, 가설 확장에서는 명시된 추론 연결도 담긴다.
+      // 선택한 범위의 선만 고립 여부를 결정한다. 원리 다리는 사실 색인에 포함하지 않는다.
       return n.kind !== "paper" || study || state.isolated || linked.has(n.id);
     });
     return { nodes: nodes, edges: edges };
@@ -75,7 +76,7 @@ var MEDKOS_CZ_RESEARCH = (function () {
   }
   // 논문 사이의 선은 두 논문이 모두 발표된 해부터 그릴 수 있다.
   function playbackYears(data, state) {
-    var graph = projectGraph(data, { scope:"research", expand:state.expand, isolated:state.isolated, design:state.design });
+    var graph = projectGraph(data, { scope:"research", expand:state.expand, principle:state.principle, isolated:state.isolated, design:state.design });
     var dates = new Map(), years = new Set();
     graph.nodes.forEach(function (n) {
       if (n.kind !== "paper") return;
