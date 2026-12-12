@@ -45,7 +45,7 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function byId(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
   function doc(id) { return byId(DATA.modules, id) || byId(DATA.cases, id) || byId(DATA.runs, id); }
-  function asset(key) { return (DATA.assets || {})[key] || null; }
+  function asset(key) { return key === LIVE_KEY ? live && live.meta : (DATA.assets || {})[key] || null; }
   function today() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function num(v, nd) { return v == null ? "—" : (typeof v === "number" ? v.toFixed(nd == null ? 2 : nd) : String(v)); }
 
@@ -185,12 +185,14 @@
       '<div class="sb-labrow"><label>φ <input type="range" id="raPhi" min="-180" max="180" value="-60" step="5"></label>' +
       '<label>ψ <input type="range" id="raPsi" min="-180" max="180" value="-45" step="5"></label>' +
       '<label><input type="checkbox" id="raGly"> 글리신(곁사슬 없음)</label></div>' +
-      '<canvas class="sb-rama" id="raCv" width="300" height="300" aria-label="Ramachandran 지도"></canvas>' +
+      '<div class="sb-angles"><canvas class="sb-rama" id="raCv" width="300" height="300" aria-label="Ramachandran 지도"></canvas>' +
+      '<canvas id="raModel" class="sb-rama" aria-label="φ · ψ에 따른 다이펩타이드 뼈대 모형"></canvas></div>' +
+      '<p class="sb-note">3D는 결합 길이와 각도를 고정한 교육용 뼈대입니다. 결합 세 개 이상 떨어진 원자가 3 Å보다 가까우면 점선으로 표시합니다.</p>' +
       '<p class="sb-note" id="raOut"></p>' +
       '<p class="sb-note">가로 φ · 세로 ψ. 왼쪽 끝과 오른쪽 끝은 같은 자리다(토러스) — 점을 끝으로 끌면 반대편에서 이어진다. ' +
-      '색이 짙은 곳이 원자가 부딪히지 않는 자리(단단한 공 모형으로 그 자리에서 셈한 어림이다).</p></div>';
+      '짙은 곳은 흔한 각도 주변입니다. 왼쪽 지도는 분포의 근사이며 오른쪽은 곁사슬을 뺀 모형입니다.</p></div>';
   }
-  // 단단한 공 어림: 두 중심(α · β)에서 멀어질수록 금지. 글리신은 왼손 영역까지 넓다.
+  // 각도 분포 어림: 두 중심(α · β)에서 멀어질수록 금지. 글리신은 왼손 영역까지 넓다.
   function ramaOk(phi, psi, gly) {
     function near(p0, s0, q0, s1) {
       var dp = wrap(phi - p0) / s0, dq = wrap(psi - q0) / s1;
@@ -239,13 +241,78 @@
     ctx.strokeStyle = ink;
     ctx.lineWidth = 1.5;
     ctx.stroke();
+    animatePeptide(V3D._core.dipeptide(phi, psi));
     var v2 = ramaOk(phi, psi, gly);
     var out = document.getElementById("raOut");
     if (out) {
       out.innerHTML = "φ " + phi + "° · ψ " + psi + "° — " + esc(ramaKind(phi, psi)) + " · " +
-        (v2 > 0.5 ? '<span class="sb-chip ok">넉넉히 허용</span>' : v2 > 0.12 ? '<span class="sb-chip warn">빠듯한 자리</span>' : '<span class="sb-chip bad">입체 충돌</span>') +
+        (v2 > 0.5 ? '<span class="sb-chip ok">넉넉히 허용</span>' : v2 > 0.12 ? '<span class="sb-chip warn">빠듯한 자리</span>' : '<span class="sb-chip bad">드문 각도</span>') +
         (gly ? " · 글리신" : "");
     }
+  }
+
+  // 같은 직교 투영으로 평면 · 결합 · 원자와 기저 벡터를 그린다.
+  function miniScene(cv, w, h, points, names, axes, contact) {
+    var ctx = labCtx(cv, w, h), ink = cssVar("--ink"), accent = cssVar("--accent"), danger = cssVar("--bad");
+    var pts = points.map(function (p) { return { x: w / 2 + p[0], y: h / 2 - p[1], z: p[2] }; });
+    function segment(a, b, color, thick) {
+      ctx.strokeStyle = color; ctx.lineWidth = thick; ctx.beginPath();
+      ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+    ctx.font = "600 13px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    if (!axes) {
+      [0, 2].forEach(function (i) {
+        ctx.fillStyle = cssVar(i ? "--fig2" : "--accent"); ctx.globalAlpha = 0.22;
+        ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y);
+        ctx.lineTo(pts[i+1].x, pts[i+1].y); ctx.lineTo(pts[i+2].x, pts[i+2].y); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+    }
+    for (var i = 1; i < pts.length; i++) segment(pts[i-1], pts[i], cssVar("--muted"), 4);
+    if (axes) axes.forEach(function (vec, k) {
+      var a = pts[0], b = { x: a.x + vec[0], y: a.y - vec[1] };
+      var col = [accent, cssVar("--ok"), danger][k], theta = Math.atan2(-vec[1], vec[0]);
+      segment(a, b, col, 2.5);
+      [-0.45, 0.45].forEach(function (delta) {
+        segment(b, { x: b.x - 9 * Math.cos(theta + delta), y: b.y - 9 * Math.sin(theta + delta) }, col, 2.5);
+      });
+      ctx.fillStyle = col; ctx.fillText(["e₁", "e₂", "e₃"][k], b.x, b.y - 12);
+    });
+    pts.map(function (p, i) { return i; }).sort(function (i, j) { return pts[j].z - pts[i].z; }).forEach(function (i) {
+      var p = pts[i], r = (axes ? 8 : 14) * (1 - p.z / 600);
+      var fill = ctx.createRadialGradient(p.x-r/3, p.y-r/3, 0, p.x, p.y, r);
+      fill.addColorStop(0, cssVar("--sb-light")); fill.addColorStop(0.55, names[i] === "N" ? accent : cssVar("--fig2"));
+      fill.addColorStop(1, cssVar("--sb-shade"));
+      ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = ink; ctx.fillText(names[i], p.x, p.y + r + 11);
+    });
+    if (contact && contact.distance < 3) {
+      ctx.setLineDash([4, 3]); segment(pts[contact.a], pts[contact.b], danger, 3);
+      ctx.fillStyle = danger; ctx.fillText("근접 주의 · " + contact.distance.toFixed(2) + " Å", w/2, 16);
+    }
+  }
+  var peptideFrame = 0;
+  function animatePeptide(model) {
+    cancelAnimationFrame(peptideFrame);
+    var cv = document.getElementById("raModel"), C = V3D._core, box = C.bbox(model.points);
+    var motion = window.matchMedia("(prefers-reduced-motion: reduce)"), last = -Infinity;
+    function paint(now) {
+      if (!cv.isConnected) return;
+      if (now - last >= 40 && !document.body.classList.contains("sb-open")) {
+        var bounds = cv.getBoundingClientRect();
+        if (!motion.matches && (bounds.bottom < 0 || bounds.top > innerHeight)) {
+          peptideFrame = requestAnimationFrame(paint); return;
+        }
+        var q = C.qMul(C.qAxis([1, 0, 0], 0.45), C.qAxis([0, 1, 0], motion.matches ? 0.5 : now / 4200));
+        var pts = model.points.map(function (p) {
+          return C.qRot(q, p.map(function (v, k) { return (v - box.c[k]) * 100 / box.r; }));
+        });
+        miniScene(cv, 300, 300, pts, ["C", "N", "Cα", "C", "N"], null, model.closest);
+        last = now;
+      }
+      if (!motion.matches) peptideFrame = requestAnimationFrame(paint);
+    }
+    paint(performance.now());
   }
 
   /* ───────── SE(3) 위젯 ───────── */
@@ -254,8 +321,9 @@
       '<div class="sb-labrow"><label>회전 <input type="range" id="s3a" min="0" max="180" value="37" step="1"></label>' +
       '<label>이동 Å <input type="range" id="s3t" min="0" max="30" value="12" step="1"></label>' +
       '<label><input type="checkbox" id="s3m"> 거울(det = −1)</label></div>' +
-      '<div class="sb-mono" id="s3out"></div>' +
-      '<p class="sb-note">세 잔기의 Cα 를 임의로 돌리고 옮긴다. <b>좌표</b>는 바뀌고, <b>거리 행렬</b>과 <b>틀에서 본 좌표</b>는 그대로다. ' +
+      '<canvas id="s3model" class="sb-frame" aria-label="네 잔기와 1번의 로컬 기저"></canvas>' +
+      '<p id="s3hand" class="sb-note"></p><div class="sb-mono" id="s3out"></div>' +
+      '<p class="sb-note">네 잔기의 Cα 를 임의로 돌리고 옮긴다. <b>좌표</b>는 바뀌고, <b>거리 행렬</b>과 <b>틀에서 본 좌표</b>는 그대로다. ' +
       '거울을 켜면 거리는 그대로인데 틀에서 본 좌표의 부호가 뒤집힌다 — 거리만으로는 손 방향을 구별할 수 없다.</p></div>';
   }
   function drawSe3() {
@@ -269,8 +337,8 @@
       var v = C.qRot(q, mir ? [p[0], p[1], -p[2]] : p);
       return [v[0] + t, v[1] + t * 0.4, v[2] - t * 0.2];
     });
-    function frameOf(pts) {              // 잔기 1(가운데)의 틀 — 세 점으로 직교축
-      var o = pts[1], e1 = norm(sub(pts[2], o)), u = sub(pts[0], o);
+    function frameOf(pts) {              // 잔기 1의 틀 — 세 점으로 직교축
+      var o = pts[0], e1 = norm(sub(pts[1], o)), u = sub(pts[2], o);
       var e2 = norm(sub(u, scale(e1, dot(u, e1)))), e3 = cross(e1, e2);
       return { o: o, R: [e1, e2, e3] };
     }
@@ -293,11 +361,25 @@
       }
       return s.join("\n");
     }
+    // 변환한 원래 틀(왼손 가능)과 매번 외적으로 다시 만든 오른손 틀을 구별한다.
+    var camera = C.qAxis([5, 8, 3], 0.99);
+    function toScreen(v) { return C.qRot(camera, v); }
+    var axes = frameOf(P).R.map(function (v) {
+      return scale(toScreen(C.qRot(q, [v[0], v[1], mir ? -v[2] : v[2]])), 78);
+    });
+    var projected = Q.map(function (p) {
+      // 고정된 시야 안에서 상대적인 이동과 4개 점의 간격을 함께 읽도록 카메라가 일부 따라간다.
+      return toScreen([(p[0] - t) * 11 + (t - 15) * 5, (p[1] - t * 0.4) * 11 + (t - 15) * 1.6,
+                       (p[2] + t * 0.2) * 11 - (t - 15)]);
+    });
+    miniScene(document.getElementById("s3model"), 420, 300, projected, ["1", "2", "3", "4"], axes);
+    document.getElementById("s3hand").textContent = (mir ? "왼손 틀 · det = −1" : "오른손 틀 · det = +1") +
+      " · 화살표는 처음 틀을 통째로 변환한 결과입니다. 아래 좌표는 세 점에서 오른손 틀을 다시 만들어 계산합니다.";
     box.textContent =
-      "원래 3번 Cα 좌표   : " + fmt(P[3]) + "\n" +
+      "원래 4번 Cα 좌표   : " + fmt(P[3]) + "\n" +
       "움직인 뒤 좌표     : " + fmt(Q[3]) + "   ← 바뀐다\n\n" +
       "원래 거리 행렬\n" + dm(P) + "\n\n움직인 뒤 거리 행렬\n" + dm(Q) + "   ← 같다" + (mir ? "(거울이어도 같다)" : "") + "\n\n" +
-      "1번 틀에서 본 3번 : 원래 " + fmt(inFrame(P, 3)) + "\n                    뒤   " + fmt(inFrame(Q, 3)) +
+      "1번 틀에서 본 4번 : 원래 " + fmt(inFrame(P, 3)) + "\n                    뒤   " + fmt(inFrame(Q, 3)) +
       (mir ? "   ← 부호가 뒤집혔다(거울)" : "   ← 같다");
   }
 
@@ -575,16 +657,97 @@
   }
 
   /* ───────── 3D 칸 ───────── */
-  var view = null, cache = {};
+  var view = null, cache = {}, activeData = null, night = false;
+  var measuring = false, firstPoint = null;
+  function studio(on) {
+    var side = document.getElementById("sbSide"), btn = document.getElementById("sbStudio");
+    side.classList.toggle("sb-large", on);
+    root.querySelector(on ? ".sb-tools" : ".sb-bar").appendChild(document.getElementById("sbColors"));
+    root.querySelector(".sb-bar").inert = on;
+    side.previousElementSibling.inert = on;
+    side.setAttribute("role", on ? "dialog" : "complementary");
+    if (on) side.setAttribute("aria-modal", "true"); else side.removeAttribute("aria-modal");
+    document.body.classList.toggle("sb-open", on);
+    btn.setAttribute("aria-pressed", String(on));
+    btn.textContent = on ? "✕ 닫기" : "⛶ 스튜디오";
+    side.scrollTop = 0;
+    btn.focus({ preventScroll: true });
+    if (view) {
+      view.resize();
+      if (ST.cmp && ST.cmp.fit) drawCmpTrack(); else if (activeData) drawTrack(activeData);
+    }
+  }
+  document.addEventListener("keydown", function (e) {
+    if (!document.body.classList.contains("sb-open")) return;
+    if (e.key === "Escape") { e.stopPropagation(); studio(false); }
+    if (e.key === "Tab") {
+      var items = Array.from(document.getElementById("sbSide").querySelectorAll("button, select, input, [tabindex]"))
+        .filter(function (el) { return !el.disabled && el.getClientRects().length; });
+      var start = items[0], end = items[items.length - 1];
+      if (e.target === (e.shiftKey ? start : end)) {
+        e.preventDefault(); (e.shiftKey ? end : start).focus();
+      }
+    }
+  }, true);
+  function setStructure(v, data) {
+    activeData = data;
+    v.setData(data);
+    measuring = false; firstPoint = null;
+    var hasLigand = (data.ligands || []).some(function (l) { return l.atoms.length; });
+    document.getElementById("sbMeasure").setAttribute("aria-pressed", "false");
+    var button = document.getElementById("sbPocket");
+    button.hidden = !hasLigand; button.setAttribute("aria-pressed", "false");
+    document.getElementById("sbPocketList").hidden = true;
+    document.getElementById("sbReadout").hidden = true;
+    document.getElementById("sbHud").textContent = "잔기 선택 · 끌어서 회전 · 휠 또는 핀치로 확대";
+    showRes(null);
+  }
+  function measureStart(on) {
+    firstPoint = null; measuring = on;
+    view.setMeasure(null, null);
+    document.getElementById("sbMeasure").setAttribute("aria-pressed", String(on));
+    var box = document.getElementById("sbReadout");
+    box.hidden = !on;
+    box.textContent = "첫 번째 잔기를 선택하세요 (Cα 기준).";
+  }
+  function finishMeasure(other) {
+    var r = view.setMeasure(firstPoint.i, other ? other.i : "ligand");
+    if (!r) return;
+    var box = document.getElementById("sbReadout");
+    box.textContent = firstPoint.aa + firstPoint.res + " ↔ " + (other ? other.aa + other.res : r.comp + " 최근접 원자") +
+      " · " + r.distance.toFixed(2) + " Å (Cα 기준)";
+    firstPoint = null;
+  }
+  function pickResidue(r) {
+    showRes(r);
+    if (!r) return;
+    hud(r);
+    if (!measuring) { view.focusIndex(r.i); return; }
+    if (firstPoint) { finishMeasure(r); return; }
+    firstPoint = r;
+    view.setMeasure(null, null);
+    var box = document.getElementById("sbReadout");
+    box.textContent = r.aa + r.res + " → 다른 잔기를 선택하세요. ";
+    if (r.ligands.length) box.insertAdjacentHTML("beforeend", '<button class="sb-b" id="sbNearest">가장 가까운 리간드 원자</button>');
+  }
+  function togglePocket(btn) {
+    var on = btn.getAttribute("aria-pressed") !== "true";
+    var rows = view.setPocket(on), box = document.getElementById("sbPocketList");
+    btn.setAttribute("aria-pressed", String(on));
+    box.hidden = !on;
+    box.innerHTML = '<p class="sb-note">리간드 원자에서 Cα까지 6.5 Å 이내 · ' + rows.length + '개</p>' +
+      rows.map(function (r) { return '<button class="sb-b" data-res-index="' + r.i + '">' + esc(r.aa + r.res) + '</button>'; }).join(" ");
+  }
   function ensureView() {
     if (view || !V3D) return view;
     var cv = document.getElementById("sbCanvas");
     if (!cv) return null;
-    view = V3D.create(cv, { onSelect: showRes, onHover: function (r) { if (!r) return; hud(r); },
+    view = V3D.create(cv, { onSelect: pickResidue, onHover: function (r) { if (!r) return; hud(r); },
                              onLow: function (l) { ST.low = l.hide; paintSide(""); } });
     return view;
   }
   function fetchAsset(key) {
+    if (key === LIVE_KEY && live) return Promise.resolve(live.data);
     if (cache[key]) return Promise.resolve(cache[key]);
     return fetch("assets/structbio/" + encodeURIComponent(key) + ".json", { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -593,6 +756,7 @@
   function openView(key) {
     var meta = asset(key);
     if (!meta) return;
+    cancelLive();
     endCompare();
     ST.view = key;
     ST.marks = [];
@@ -600,16 +764,18 @@
     if (side) side.setAttribute("data-key", key);
     paintSide("받는 중…");
     fetchAsset(key).then(function (b) {
+      if (ST.view !== key || ST.cmp || !side.isConnected) return;
       var v = ensureView();
       if (!v) return;
-      v.setData(b);
+      setStructure(v, b);
+      if (ST.mode === "plddt" && !b.plddt) ST.mode = "ss";
       v.setMode(ST.mode);
       if (ST.low) v.setLow(true);
       ST.pae = b.paeGrid || null;
       paintSide("");
       drawPae();
       drawTrack(b);
-    }, function () { paintSide("구조 파일을 받지 못했다(오프라인이면 한 번 연 구조만 열린다)."); });
+    }, function () { if (ST.view === key && !ST.cmp && side.isConnected) paintSide("구조 파일을 받지 못했다(오프라인이면 한 번 연 구조만 열린다)."); });
   }
   function hud(r) {
     var el = document.getElementById("sbHud");
@@ -627,6 +793,7 @@
     if (!box) return;
     if (!r) { box.innerHTML = '<p class="sb-note">잔기를 누르면 여기에 나온다.</p>'; return; }
     var rows = [["잔기", esc(r.aa + r.res)], ["2차 구조", r.ss === "H" ? "α-나선" : r.ss === "E" ? "β-가닥" : "고리 · 그 밖"]];
+    if (activeData && activeData.bfac && activeData.bfac[r.i] != null) rows.push(["B-factor", num(activeData.bfac[r.i]) + " Å²"]);
     if (r.plddt != null) {
       var band = V3D._core.plddtBand(r.plddt), ko = ["매우 높음(>90)", "높음(70~90)", "낮음(50~70)", "매우 낮음(<50)"][band];
       rows.push(["pLDDT", r.plddt + " — " + ko + (band >= 2 ? " · 모양으로 읽지 않는다" : "")]);
@@ -659,7 +826,10 @@
       (a.ligands.length ? '<p class="sb-note">리간드: ' + a.ligands.map(function (l) { return esc(l.name) + " (" + l.atoms + " 원자)"; }).join(" · ") + "</p>" : "") +
       (a.diffs && a.diffs.length ? '<p class="sb-note">UniProt 서열과 다른 잔기: ' + a.diffs.map(esc).join(" · ") + "</p>" : "") +
       (a.source === "afdb" ? '<p class="sb-note">예측 모델이다 — 리간드 · 이온 · 복합체가 없다.</p>' : "") +
-      pairHtml() +
+      (ST.view === LIVE_KEY ? snippetControl() : "") +
+      (activeData && activeData.sites || []).map(function (s) {
+        return '<button class="sb-b" data-focus="' + s.res + '">' + esc(s.label || s.aa + s.res) + '</button>';
+      }).join(" ") + pairHtml() +
       (msg ? '<p class="sb-note">' + esc(msg) + "</p>" : "");
     var leg = document.getElementById("sbLegend");
     if (leg) leg.innerHTML = legendHtml() + lowBtn();
@@ -668,7 +838,7 @@
     paintCmp();
   }
   function modeOptions() {                    // 「편차」 색은 겹쳐 보는 동안에만 고를 수 있다
-    return Object.keys(MODE_KO).filter(function (m) { return m !== "diff" || ST.cmp; }).map(function (m) {
+    return Object.keys(MODE_KO).filter(function (m) { return (m !== "diff" || ST.cmp) && (m !== "plddt" || !activeData || activeData.plddt); }).map(function (m) {
       return '<option value="' + m + '"' + (ST.mode === m ? " selected" : "") + ">" + MODE_KO[m] + "</option>";
     }).join("");
   }
@@ -730,8 +900,8 @@
         " 3D 에서 두 구간이 굵게 표시됐다.";
     }
   }
-  function drawTrack(b) {
-    var cv = document.getElementById("sbTrack");
+  function drawTrack(b, bench) {
+    var cv = document.getElementById(bench ? "sbBenchTrack" : "sbTrack");
     if (!cv) return;
     cv.classList.remove("cmp");
     var w = cv.clientWidth || 320, h = 62, dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -755,12 +925,12 @@
     }
     line(kd, mut, 1);
     line(series, acc, 1.6);
-    var lab = document.getElementById("sbTrackLab");
-    if (lab) lab.innerHTML = (series ? "굵은 선 pLDDT(0~100) · " : "") + "얇은 선 Kyte-Doolittle 소수성(창 9) — 왼쪽이 1번 잔기";
+    var lab = document.getElementById(bench ? "sbBenchLab" : "sbTrackLab");
+    if (lab) lab.innerHTML = (series ? "굵은 선 pLDDT(0~100) · " : "") + "얇은 선 Kyte-Doolittle 소수성(창 9) — 왼쪽이 사슬의 첫 잔기";
+    if (bench) return;
     cv.onclick = function (e) {
       var r = cv.getBoundingClientRect(), i = Math.round((e.clientX - r.left) / r.width * (b.n - 1));
-      var num2 = (b.res || [])[i] != null ? b.res[i] : i + 1;
-      if (view && view.select(num2)) showRes(view.info(i));
+      focusIndex(i);
     };
   }
 
@@ -824,6 +994,7 @@
   function openCompare(refKey, movKey, keepMode) {   // keepMode = 화면을 다시 그리는 중(고른 색 방식을 그대로 둔다)
     var ra = asset(refKey), ma = asset(movKey);
     if (!ra || !ma || !V3D || refKey === movKey) return;
+    cancelLive();
     if (ST.mode !== "diff") ST.modePrev = ST.mode;
     ST.view = movKey;
     ST.marks = [];
@@ -843,13 +1014,14 @@
       ST.cmp.fit = f;
       if (!keepMode) ST.mode = "diff";
       ST.pae = null;
-      v.setData(f.data);
+      setStructure(v, f.data);
       v.setMode(ST.mode);
       if (ST.low) v.setLow(true);
       paintSide("");
       drawPae();
       drawCmpTrack();
     }, function () {
+      if (!ST.cmp || ST.cmp.ref !== refKey || ST.cmp.mov !== movKey) return;
       endCompare();
       paintSide("구조 파일을 받지 못했다(오프라인이면 한 번 연 구조만 열린다).");
     });
@@ -901,11 +1073,11 @@
       return '<button type="button" class="sb-b" data-cmp="' + esc(base + "|" + k) + '" title="' + esc(tagOf(a)) + '">⧉ ' + esc(shortOf(a)) + "</button>";
     }).join("") + "</p>";
   }
+  function focusIndex(i) {
+    if (view && activeData && view.selectIndex(i)) pickResidue(view.info(i));
+  }
   function focusRes(numRes) {
-    var f = ST.cmp && ST.cmp.fit;
-    if (!view || !view.focus || !view.focus(numRes)) return;
-    var i = f ? f.data.res.indexOf(numRes) : -1;
-    if (i >= 0) showRes(view.info(i));
+    if (activeData) focusIndex(V3D._core.resNums(activeData).indexOf(numRes));
   }
   // 「편차 Δd vs pLDDT」 이중 트랙 — 막대 = 잔기별 Cα 편차(색 = 편차 구간), 선 = AlphaFold 쪽의 pLDDT(둘 중 하나가 예측일 때만).
   function drawCmpTrack() {
@@ -957,7 +1129,7 @@
     cv.onclick = function (e) {
       var r = cv.getBoundingClientRect(), want = f.lo + (e.clientX - r.left) / r.width * (span + 1) - 0.5, best = -1;
       for (var q = 0; q < f.res.length; q++) if (best < 0 || Math.abs(f.res[q] - want) < Math.abs(f.res[best] - want)) best = q;
-      if (best >= 0 && view && view.select(f.res[best])) showRes(view.info(f.ib[best]));
+      if (best >= 0) focusRes(f.res[best]);
     };
   }
 
@@ -989,6 +1161,108 @@
     return ["RFdiffusion 으로 뼈대 → ProteinMPNN 으로 서열 → 다른 모델로 다시 접어 확인",
             "뼈대 PDB 의 B-factor 칸은 pLDDT 가 아니다 — 들일 때 읽지 않는다"];
   }
+  // 라이브 구조는 탭의 메모리 한 칸만 사용한다. 저장소 캐시와 학습 기록에는 쓰지 않는다.
+  var LIVE_KEY = "live:structure", live = null, pending = null;
+  var UNIPROT = /^(?:[OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9](?:[A-Z][A-Z0-9]{2}[0-9]){1,2})$/;
+  function liveForm() {
+    return '<section class="sb-card sb-live"><h2>🌐 UniProt / PDB 번호로 바로 3D 열기</h2>' +
+      '<form id="sbLookup"><label>구조 번호<input id="sbAcc" class="sb-in" placeholder="P04637 또는 1TUP" required maxlength="10" autocomplete="off"></label>' +
+      '<label>사슬 (선택)<input id="sbChain" class="sb-in" maxlength="4" placeholder="자동"></label>' +
+      '<button class="sb-b pri">3D 열기</button></form>' +
+      '<p role="status" id="sbStatus" class="sb-note">공개 DB에서 한 사슬을 읽습니다. 결과는 이 화면에서만 유지됩니다.</p>' +
+      '<details><summary>저장된 구조 열기 · 오프라인</summary><div class="sb-labrow">' +
+      Object.keys(DATA.assets || {}).map(function (key) {
+        var a = asset(key);
+        return '<button type="button" class="sb-b" data-view="' + esc(key) + '">' + esc(a.pdbId && a.source === "rcsb" ? a.pdbId : a.uniprot || key) + '</button>';
+      }).join("") + "</div></details></section>";
+  }
+  function cancelLive() {
+    if (pending) pending.abort();
+    pending = null;
+  }
+  async function receive(url, json, signal) {
+    var u = new URL(url);
+    if (!["https://alphafold.ebi.ac.uk", "https://files.rcsb.org"].includes(u.origin)) throw new Error("공개 DB 주소를 확인할 수 없습니다.");
+    var response = await fetch(u.href, { signal:signal, credentials:"omit", cache:"no-store" });
+    if (!response.ok) throw new Error(response.status === 404 ? "해당 번호의 구조가 없습니다." : "공개 DB 응답 오류 (" + response.status + ")");
+    return json ? response.json() : response.text();
+  }
+  async function lookup(id, chain, signal) {
+    var C = V3D._core, data;
+    if (UNIPROT.test(id)) {
+      var list = await receive("https://alphafold.ebi.ac.uk/api/prediction/" + id, true, signal);
+      var entry = Array.isArray(list) && list.find(function (v) { return v.entryId === "AF-" + id + "-F1"; });
+      if (!entry || !entry.cifUrl) throw new Error("이 UniProt 번호의 대표 모델이 없습니다.");
+      data = C.parseCifLite(await receive(entry.cifUrl, false, signal), chain);
+      var seq = entry.sequence || entry.uniprotSequence;
+      if ((seq && data.seq !== seq) || data.res.some(function (num, i) { return num !== i+1; }))
+        throw new Error("서열과 모델의 잔기 번호가 일치하지 않습니다.");
+      if (data.b.some(function (v) { return v == null || v < 0 || v > 100; })) throw new Error("pLDDT 자료가 불완전합니다.");
+      data.source = "afdb"; data.uniprot = id; data.plddt = data.b;
+      data.meanPlddt = data.b.reduce(function (s,v) { return s+v; }, 0) / data.n;
+      if (entry.paeDocUrl) {
+        try { data.paeGrid = C.paeGrid(await receive(entry.paeDocUrl, true, signal), data.n); }
+        catch (err) { if (signal.aborted) throw err; } // 불완전한 PAE는 표시하지 않는다.
+      }
+    } else {
+      data = C.parseCifLite(await receive("https://files.rcsb.org/download/" + id + ".cif", false, signal), chain);
+      data.source = "rcsb"; data.pdbId = id; data.bfac = data.b;
+    }
+    var meta = { key:LIVE_KEY, label:id + " · 라이브", n:data.n, chain:data.chain, source:data.source, pdbId:data.pdbId,
+      uniprot:data.uniprot, meanPlddt:data.meanPlddt, pae:data.paeGrid,
+      ligands:data.ligands.map(function (l) { return { name:l.comp, atoms:l.atoms.length }; }) };
+    return { meta:meta, data:data };
+  }
+  root.addEventListener("submit", async function (e) {
+    if (e.target.id !== "sbLookup") return;
+    e.preventDefault();
+    var id = document.getElementById("sbAcc").value.trim().toUpperCase(), chain = document.getElementById("sbChain").value.trim();
+    var status = document.getElementById("sbStatus");
+    cancelLive();
+    if (!UNIPROT.test(id) && !/^[0-9][A-Z0-9]{3}$/.test(id)) {
+      status.textContent = "UniProt 번호 또는 숫자로 시작하는 네 자리 PDB 번호를 확인하세요."; return;
+    }
+    var controller = pending = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, 30000);
+    status.textContent = id + " · 구조를 불러오는 중…";
+    try {
+      var result = await lookup(id, chain, controller.signal);
+      if (pending !== controller || !status.isConnected) return;
+      pending = null; live = result;
+      ST.mode = result.data.plddt ? "plddt" : "ss";
+      openView(LIVE_KEY);
+      status.textContent = id + " · " + result.data.n + "개 잔기 로드 완료" +
+        (result.data.plddt && !result.data.paeGrid ? " · PAE 자료를 확인할 수 없어 생략했습니다." : "");
+      document.getElementById("sbSide").scrollIntoView({ block:"nearest" });
+    } catch (err) {
+      if (pending !== controller) return;
+      status.textContent = (err.name === "AbortError" ? "조회 시간이 초과되었습니다." :
+        err instanceof TypeError ? "네트워크 또는 CORS로 공개 DB에 연결할 수 없습니다." : err.message) +
+        " 기존 구조를 유지합니다. 저장된 구조를 이용해 보세요.";
+    } finally {
+      clearTimeout(timer);
+      if (pending === controller) pending = null;
+    }
+  });
+  function snippetControl() {
+    var d = live.data;
+    return '<p class="sb-note">실제 수집은 등록 후 이루어집니다. 기존 표적과 중복되지 않는지 확인하세요.</p>' +
+      (!UNIPROT.test(d.uniprot || "") ? '<label class="sb-note">이 사슬의 UniProt 번호 확인 <input class="sb-in" id="sbMapping" maxlength="10"></label>' : "") +
+      '<button class="sb-b" id="sbSnippet">📋 targets.yaml 영구 등록 스니펫 복사</button><p class="sb-note" id="sbCopyStatus" role="status"></p>';
+  }
+  root.addEventListener("click", function (e) {
+    if (e.target.id !== "sbSnippet" || !live) return;
+    var d = live.data, input = document.getElementById("sbMapping"), status = document.getElementById("sbCopyStatus");
+    var uni = input ? input.value.trim().toUpperCase() : d.uniprot;
+    if (!UNIPROT.test(uni)) { status.textContent = "수집에 필요한 UniProt 번호를 확인하세요."; return; }
+    var key = d.pdbId ? "pdb" + d.pdbId.toLowerCase() : uni.toLowerCase();
+    var snippet = "  " + key + ":\n    name: " + uni + "\n    uniprot: " + uni + "\n    pdb_ids: " +
+      JSON.stringify(d.pdbId ? [d.pdbId] : []) + "\n    structures: " +
+      JSON.stringify(d.pdbId ? [{ pdb:d.pdbId, chain:d.chain, ligands:d.ligands.map(function (l) { return l.comp; }) }] : []) +
+      "\n    sites: []\n    concepts: []\n";
+    copy(snippet, function () { status.textContent = "복사했습니다. targets 아래에 붙여 넣으세요."; });
+  });
+
   function renderBench() {
     var p = load();
     var seq = ST.seq || "";
@@ -1000,7 +1274,7 @@
     var cmd = "python pipelines/ingest_structbio_run.py --tool " + tool + ' --target "<무엇을 예측했는가>" \\\n' +
       "  --structure <받은 파일>." + (tool === "af3" ? "cif" : "pdb") + " --scores <점수>.json" + (tool === "rfdiffusion" ? "" : " \\\n  --pae <pae>.json") +
       "\npython pipelines/export_structbio_web.py --check";
-    return '<div class="sb-card"><div class="sb-head"><h2>🛠 실전 워크벤치</h2><span class="sb-crumb">서열을 넣고 → 도구를 고르고 → 돌린 결과를 저장소로 들인다</span></div>' +
+    return liveForm() + '<div class="sb-card"><div class="sb-head"><h2>🛠 실전 워크벤치</h2><span class="sb-crumb">서열을 넣고 → 도구를 고르고 → 돌린 결과를 저장소로 들인다</span></div>' +
       '<p class="sb-note">여기서 구조를 예측하지 않는다(브라우저에서 돌릴 수 없다). 예측은 Colab 에서 하고, 결과는 스크립트로 들인다 — 숫자를 손으로 적지 않게.</p>' +
       '<p><label class="sb-note" for="sbSeq">FASTA 또는 아미노산 한 글자 서열</label>' +
       '<textarea class="sb-ta" id="sbSeq" placeholder=">내 단백질&#10;MVLSPADKTNVKAAW…">' + esc(seq) + "</textarea></p>" +
@@ -1168,13 +1442,20 @@
     var bar = '<div class="sb-bar">' + tabs.map(function (t) {
       return '<button type="button" class="sb-tab' + (!d && ST.tab === t[0] ? " on" : "") + '" data-tab="' + t[0] + '">' + t[1] + "</button>";
     }).join("") + '<span class="sb-sp"></span>' +
-      '<label class="sb-note" for="sbMode">색</label><select class="sb-sel" id="sbMode">' +
+      '<span id="sbColors"><label class="sb-note" for="sbMode">색</label><select class="sb-sel" id="sbMode">' +
       modeOptions() +
-      '</select><button type="button" class="sb-b sb-reset" id="sbReset" title="처음 각도로" aria-label="구조를 처음 각도로">↺</button></div>';
+      '</select><button type="button" class="sb-b sb-reset" id="sbReset" title="처음 각도로" aria-label="구조를 처음 각도로">↺</button></span></div>';
     var left = d ? renderDoc(d) : ST.tab === "bench" ? renderBench() : ST.tab === "runs" ? renderRuns() : renderLearn();
-    var side = '<aside class="sb-side" id="sbSide">' +
-      '<div class="sb-stage"><canvas id="sbCanvas" tabindex="0" role="img" aria-label="단백질 3D 구조 — 끌어 돌리고 휠로 확대, 잔기를 누르면 설명"></canvas>' +
+    var side = '<aside class="sb-side" id="sbSide" aria-label="3D 구조 스튜디오">' +
+      '<div class="sb-tools">' +
+      '<button class="sb-b" id="sbStudio" aria-pressed="false" title="스튜디오 크게 보기 (Esc로 닫기)">⛶ 스튜디오</button>' +
+      '<button class="sb-b" id="sbNight" aria-pressed="' + night + '">🌃 다크 무대</button>' +
+      '<button class="sb-b" id="sbMeasure" aria-pressed="false">📏 거리 재기</button>' +
+      '<button class="sb-b" id="sbPocket" aria-pressed="false" hidden>🎯 포켓 강조</button></div>' +
+      '<div class="sb-stage' + (night ? " is-night" : "") + '"><canvas id="sbCanvas" tabindex="0" role="img" aria-label="단백질 3D 구조 — 끌어 돌리고 휠로 확대, 잔기를 누르면 설명"></canvas>' +
       '<div class="sb-hud" id="sbHud"></div></div>' +
+      '<div class="sb-details"><div id="sbReadout" class="sb-readout" role="status" hidden></div>' +
+      '<div id="sbPocketList" class="sb-pocket" hidden></div>' +
       '<div class="sb-legend" id="sbLegend">' + legendHtml() + "</div>" +
       '<div class="sb-card sb-cmp" id="sbCmp" hidden></div>' +
       '<div class="sb-card" id="sbMeta"></div>' +
@@ -1183,7 +1464,11 @@
       '<canvas class="sb-pae" id="sbPae" aria-label="PAE 열 지도 — 칸을 누르면 3D 에서 두 구간을 강조한다"></canvas>' +
       '<div class="sb-paeax" id="sbPaeAx"></div><p class="sb-note" id="sbPaeOut">칸을 누르면 그 두 구간을 3D 에서 굵게 보여 준다.</p></div>' +
       '<div class="sb-card"><h3>잔기별 지표</h3><canvas class="sb-track" id="sbTrack"></canvas><p class="sb-note" id="sbTrackLab"></p></div>' +
-      "</aside>";
+      "</div></aside>";
+    cancelLive();
+    if (view) view.destroy();
+    activeData = null;
+    document.body.classList.remove("sb-open");
     root.innerHTML = bar + '<div class="sb-split"><div>' + left + "</div>" + side + "</div>";
     view = null;
     dfStop();
@@ -1206,7 +1491,7 @@
     if (!cv || !V3D) return;
     var a = analyze(cleanSeq(ST.seq), 7.4);
     if (!a.n) return;
-    drawTrack({ n: a.n, seq: a.seq, plddt: null, res: null });
+    drawTrack({ n: a.n, seq: a.seq, plddt: null, res: null }, true);
   }
   function route() {
     var p0 = load();                       // 처음 열었을 때도 홈 화면이 쓸 요약을 적어 둔다
@@ -1230,9 +1515,21 @@
   function go(id) { if ((location.hash || "").replace(/^#/, "") === id) route(); else location.hash = id; }
 
   root.addEventListener("click", function (e) {
-    var t = e.target.closest ? e.target.closest("[data-tab],[data-view],[data-cmp],[data-focus],[data-read],[data-mark],[data-prompt],[data-goal],[data-seqof],#sbSeqGo,#sbNoteSave,#sbCmdCopy,#sbReset,#sbLow,#sbCmpSwap,#sbCmpEnd,#dfPlay,#dfSeed,#dfClear") : null;
+    var t = e.target.closest ? e.target.closest("[data-tab],[data-view],[data-cmp],[data-focus],[data-res-index],[data-read],[data-mark],[data-prompt],[data-goal],[data-seqof],#sbStudio,#sbNight,#sbMeasure,#sbNearest,#sbPocket,#sbSeqGo,#sbNoteSave,#sbCmdCopy,#sbReset,#sbLow,#sbCmpSwap,#sbCmpEnd,#dfPlay,#dfSeed,#dfClear") : null;
     if (!t) return;
+    if (t.id === "sbStudio") { studio(t.getAttribute("aria-pressed") !== "true"); return; }
+    if (t.id === "sbNight") {
+      night = !night;
+      t.setAttribute("aria-pressed", String(night));
+      root.querySelector(".sb-stage").classList.toggle("is-night", night);
+      if (view) view.recolor();
+      return;
+    }
+    if (t.id === "sbMeasure" && view) { measureStart(!measuring); return; }
+    if (t.id === "sbNearest" && firstPoint) { finishMeasure(null); return; }
+    if (t.id === "sbPocket" && view) { togglePocket(t); return; }
     if (t.dataset.cmp) { var pair = t.dataset.cmp.split("|"); openCompare(pair[0], pair[1]); return; }
+    if (t.dataset.resIndex) { focusIndex(+t.dataset.resIndex); return; }
     if (t.dataset.focus) { focusRes(+t.dataset.focus); return; }
     if (t.id === "sbCmpSwap") { if (ST.cmp) openCompare(ST.cmp.mov, ST.cmp.ref); return; }
     if (t.id === "sbCmpEnd") { if (ST.cmp) openView(ST.cmp.mov); return; }
@@ -1242,7 +1539,11 @@
     if (t.id === "sbReset") { if (view) view.reset(); return; }
     if (t.id === "sbLow") { if (view && view.setLow) { ST.low = view.setLow(!view.low().hide); paintSide(""); } return; }   // 자판이 없는 기기에는 0 키 대신 이 단추뿐이다
     if (t.dataset.tab) { ST.tab = t.dataset.tab; ST.id = ""; if (location.hash) location.hash = t.dataset.tab; else render(); return; }
-    if (t.dataset.view) { openView(t.dataset.view); return; }
+    if (t.dataset.view) {
+      openView(t.dataset.view);
+      if (matchMedia("(max-width:900px)").matches) document.getElementById("sbSide").scrollIntoView({block:"start"});
+      return;
+    }
     if (t.dataset.read) {
       var p = load();
       if (p.read[t.dataset.read]) delete p.read[t.dataset.read]; else p.read[t.dataset.read] = today();

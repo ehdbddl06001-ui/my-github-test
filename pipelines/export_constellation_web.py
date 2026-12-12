@@ -5,7 +5,7 @@
     근거와 함께 보이고, 여섯 수학 렌즈(기하학 · 대수학 · 위상수학 · 그래프 · 확률/정보 · 동역학)로 주제를 넓혀 본다.
 
 노드(본문 · 초록은 싣지 않는다 — 번들 < 2 MB):
-  { id, kind, title, topic, sub, year, citations, landmark, tags, x, y, z, layer, cluster, url }
+  { id, kind, title, topic, sub, year, citations, landmark, tags, x, y, z, layer, cluster, url, deg, tier }
   kind   lens(여섯 렌즈) · math(AI 기초 실험실 카드) · basic(기초 정리본) · genomics · structbio · concept · paper · prep · reasoning
   layer  0 수학 · 추론 렌즈   1 기초의학 · 유전체 · 구조   2 임상 정리본   3 논문   4 논문 준비 · 추론 마인드맵
 
@@ -13,11 +13,12 @@
   fact        저장소에 적힌 관계와 글자 · 통계 근거뿐이다(의미 판단 ✗).
               related  정리본 ↔ 논문(export_related_web.py 가 만든 docs/related.js — 제목 · 초록에 용어)
               root     임상 정리본 → 기초 정리본(roots)
+              same-disease · shared-root  임상 정리본끼리 같은 질환 슬러그 · 같은 기초 뿌리
               chapter  유전체학 장 ↔ 열린 문제 스레드
               link     논문 준비 genomics_links · 3분 카드 deep · 구조생물학 concepts · 구조생물학 본문이 가리키는 문서 · 같은 표적
               lens     카드에 적힌 분야(group · area) → 렌즈 대응표 · 구조생물학 모듈의 math_lenses
               related  (구조생물학 케이스 ↔ 논문도) 논문 제목 · 초록에 케이스의 약 이름 — export_related_web.py 와 같은 기준
-              sim      논문 ↔ 논문 — 영어 제목 + 초록의 TF-IDF 코사인(표준 라이브러리만). 임계 0.22 이상 · 논문마다 위 4편 ·
+              sim      논문 ↔ 논문 — 영어 제목 + 초록의 TF-IDF 코사인(표준 라이브러리만). 임계 0.18 이상 · 논문마다 위 4편 ·
                        겹치는 핵심어 2개 이상. why = 공유 핵심어 3~4개 + 반올림한 점수.
   hypothesis  추론 마인드맵(content/reasoning/*.md)이 세운 연결 — 화면에서 점선 + 「가설」.
               seed     seed_ids(출발점)        lens    카드가 쓴 렌즈      lens-ref  렌즈 소절이 언급한 문서
@@ -27,7 +28,7 @@
 
 추론 마인드맵 계약(--check 가 본다): schemas/frontmatter.md 「추론 마인드맵 (reasoning)」.
 
-산출물: docs/constellation.js   window.MEDKOS_CONSTELLATION = { generated, stats, lenses, clusters, nodes, edges, maps }
+산출물: docs/constellation.js   window.MEDKOS_CONSTELLATION = { generated, stats, lenses, clusters, nodes, edges, maps, discoveries }
 사용: python pipelines/export_constellation_web.py [--check]
 """
 from __future__ import annotations
@@ -121,13 +122,13 @@ DOC_ID = re.compile(
 PMID = re.compile(r"PMID[:\s]*(\d{5,9})", re.I)
 
 # ── 논문 ↔ 논문(TF-IDF) ─────────────────────────────────────────────────────────────
-SIM_MIN = 0.22          # 코사인 임계
+SIM_MIN = 0.18          # 코사인 임계
 SIM_TOP_K = 4           # 논문마다 위 K편
 SIM_SHARED_MIN = 2      # 겹치는 핵심어(두 낱말 구가 있으면 그 낱말 하나짜리는 세지 않는다)
 TITLE_WEIGHT = 3        # 제목의 낱말은 세 번 센다
 MAX_TERMS = 60          # 논문마다 무거운 낱말 60개까지
 DF_MAX_FRAC, DF_MAX_FLOOR = 0.12, 3   # 너무 흔한 낱말은 뺀다(논문의 12 % 넘게 나오면)
-WORD = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
+WORD = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", re.I | re.ASCII)
 STOP = set("""
 a about above after again against all also although am among an and any are as at be because been before being below between both
 but by can could did do does doing down during each either et al few for from further had has have having he her here hers him his how
@@ -348,8 +349,11 @@ def term_counts(title: str, abstract: str) -> dict[str, int]:
     counts: dict[str, int] = {}
     for text, w in ((title, TITLE_WEIGHT), (abstract, 1)):
         prev = None
-        for t in WORD.findall(str(text).lower()):
-            if len(t) < 3 or t in STOP:
+        for raw in WORD.findall(str(text)):
+            t = raw.lower()
+            # 대소문자를 접기 전에 표적 약어(ER 등)를 구별한다. STUDY 같은 대문자 소제목은 거른다.
+            acronym = raw.isupper() and len(raw) >= 2
+            if t in STOP or (len(t) < 3 and not acronym):
                 prev = None
                 continue
             counts[t] = counts.get(t, 0) + w
@@ -556,7 +560,9 @@ def place(nodes: list[dict], edges: list[dict]) -> list[dict]:
         for nd in members:
             per_layer[nd["layer"]] = per_layer.get(nd["layer"], 0) + 1
         for nd in members:
+            # 대형 묶음도 반지름 상한에 똑같이 뭉치지 않도록 접평면의 각도 여백을 늘린다.
             disc = min(DISC_MAX, DISC_MIN + DISC_GAIN * math.sqrt(per_layer[nd["layer"]]))
+            disc *= 1 + 0.085 * math.log1p(len(members))
             r = LAYER_R[nd["layer"]] + (h01("rad", nd["id"]) - 0.5) * RADIAL_JITTER
             u, v = uv[nd["id"]]
             nd["x"], nd["y"], nd["z"] = (round(d[k] * r + (e1[k] * u + e2[k] * v) * disc, 2) for k in range(3))
@@ -699,6 +705,59 @@ def structbio_paper_edges(cases: list[dict], papers: list[dict], skip: set[tuple
     return out
 
 
+def clinical_edges(concepts: dict) -> list[dict]:
+    """작은 묶음은 모든 쌍, 6개가 넘으면 id 순 첫 단원에서 뻗는 별 모양으로 제한한다."""
+    groups = {}
+    for cid, c in sorted(concepts.items()):
+        if c.get("layer") == "basic":
+            continue
+        parts = cid.split(".")
+        if len(parts) >= 4 and parts[0] == "cn" and parts[2]:
+            groups.setdefault(("same-disease", parts[2]), []).append(cid)
+        for root in sorted(set(c.get("roots") or [])):
+            if concepts.get(root, {}).get("layer") == "basic":
+                groups.setdefault(("shared-root", root), []).append(cid)
+    evidence = {}
+    for (rel, key), members in sorted(groups.items()):
+        label = "같은 질환 단원" if rel == "same-disease" else "공통 기초 뿌리"
+        for i, a in enumerate(members if len(members) <= 6 else members[:1]):
+            for b in members[i + 1:]:
+                evidence.setdefault((a, b, rel), []).append(f"{label} 「{key}」")
+    return [{"a": a, "b": b, "kind": "fact", "rel": rel, "why": " · ".join(why)}
+            for (a, b, rel), why in evidence.items()]
+
+
+def discoveries(nodes: list[dict], edges: list[dict]) -> dict:
+    """차수는 중복 제거한 선 수. 빈자리는 정리본·추론과 직접 이어지지 않은 논문 수로 순위를 낸다."""
+    by_id = {n["id"]: n for n in nodes}
+    links = {i: [] for i in by_id}
+    for e in edges:
+        links[e["a"]].append(by_id[e["b"]])
+        links[e["b"]].append(by_id[e["a"]])
+    topics, bridges = {}, []
+    for i, n in by_id.items():
+        adjacent = links[i]
+        n["deg"] = len(adjacent)
+        ambient = n["kind"] == "paper" and not n["landmark"] and n["deg"] < 2
+        n["tier"] = "ambient" if ambient else "core"
+        cross = [o for o in adjacent if o["cluster"] != n["cluster"]]
+        if len({o["cluster"] for o in cross}) >= 2:
+            bridges.append({"id": i, "cross": len(cross)})
+        if n["kind"] == "paper":
+            topic = topics.setdefault(n["topic"], {"topic": n["topic"], "papers": 0, "links": 0, "uncovered": 0})
+            count = sum(o["kind"] in ("concept", "basic", "reasoning") for o in adjacent)
+            topic["papers"] += 1
+            topic["links"] += count
+            topic["uncovered"] += int(not count)
+    holes = [t for t in topics.values() if t["uncovered"]]
+    holes.sort(key=lambda t: (-t["uncovered"], t["links"], t["topic"]))
+    bridges.sort(key=lambda b: (-b["cross"], b["id"]))
+    isolated = sum(n["deg"] == 0 for n in nodes)
+    return {"holes": holes[:3], "bridges": bridges[:5],
+            "isolatedStats": {"total": len(nodes), "connected": len(nodes) - isolated, "isolated": isolated,
+                              "core": sum(n["tier"] == "core" for n in nodes)}}
+
+
 def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
     """원본 묶음 → (번들, 오류). 파일을 읽지 않는다."""
     errors: list[str] = []
@@ -780,6 +839,7 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
     ids = set(seen)
 
     # ── 사실 엣지 ──
+    edges += clinical_edges(concepts)
     for cid, rows in sorted(((src.get("related") or {}).get("concepts") or {}).items()):
         for r in rows:
             if cid in ids and r["id"] in ids:
@@ -810,11 +870,14 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
             if str(gid) in ids:
                 edge(str(t["id"]), str(gid), "fact", "link", "논문 준비 트랙의 genomics_links")
     sb_docs = sorted(src.get("structbio") or [], key=lambda m: str(m["id"]))
+    genomic_ids = {str(g["id"]) for g in src.get("genomics") or []}
     sb_ids = {str(s["id"]) for s in sb_docs}
     sb_pairs: dict[tuple[str, str], list[str]] = {}      # 구조생물학 문서끼리는 한 쌍에 선 하나(근거를 모은다)
     sb_cited: set[tuple[str, str]] = set()
     for s in sb_docs:
         sid = str(s["id"])
+        for gid in sorted(genomic_ids.intersection(s.get("genomics_links") or [])):
+            edge(sid, gid, "fact", "link", "구조화학 카드의 genomics_links")
         for cid in s.get("concepts") or []:
             if str(cid) in ids:
                 edge(sid, str(cid), "fact", "link", "구조생물학 카드의 concepts")
@@ -903,6 +966,7 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
                   "hypothesis": sum(e["kind"] == "hypothesis" for e in edges), "kinds": dict(sorted(by_kind.items())), "rels": dict(sorted(by_rel.items()))},
         "lenses": [{"key": l["key"], "ko": l["ko"], "blurb": l["blurb"], "axis": list(LENS_AXIS[l["key"]])} for l in LENSES],
         "layers": LAYER_NAME, "kinds": KIND_NAME,
+        "discoveries": discoveries(nodes, edges),
         "clusters": clusters, "nodes": nodes, "edges": edges, "maps": maps,
     }
     return data, errors

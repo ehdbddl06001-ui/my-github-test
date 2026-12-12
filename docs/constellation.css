@@ -103,3 +103,36 @@
 @media (min-width: 1500px){
   .cz-wrap{grid-template-columns:minmax(0, 1fr) 460px}
 }
+
+/* 검색과 보기 전환은 한 줄에 두고 좁은 화면에서는 가로로 넘긴다. */
+.cz-bar,.cz-stage,.cz-side{min-width:0}
+.cz-commands{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:thin; padding:3px; gap:6px}
+.cz-commands > :not(input){flex:none; white-space:nowrap}
+.cz-commands button{font-size:.85rem; padding:7px 10px; min-height:38px}
+.cz-commands .cz-q{min-width:140px; width:100%; font-size:1rem}
+.cz-commands [aria-expanded=true]{background:var(--accent-soft); color:var(--accent-ink)}
+.cz-drawer{padding:12px; border:1px solid var(--border); border-radius:14px; background:var(--card); max-height:40vh; overflow:auto; overscroll-behavior:contain}
+.cz-kinds{margin-top:8px}
+.cz-tip{position:absolute; width:min(260px,80%); border:1px solid var(--border); padding:12px 14px; font-size:.8rem; line-height:1.5; color:var(--muted); background:var(--card); box-shadow:var(--shadow); border-radius:12px; pointer-events:none; overflow-wrap:anywhere}
+.cz-tip strong{display:block; margin:6px 0; font-size:.92rem; color:var(--ink)}
+.cz-rec{padding-bottom:14px; margin-bottom:12px; border-bottom:1px solid var(--border)}
+.cz-rec > button{display:flex; align-items:baseline; justify-content:space-between; gap:4px 10px; flex-wrap:wrap; text-align:left; padding:8px 10px; width:100%; border:1px solid var(--border-soft); border-radius:10px; background:var(--surface); color:var(--ink); margin:5px 0; font-size:.86rem; line-height:1.45}
+.cz-rec > button:hover,.cz-rec > button:focus-visible{border-color:var(--accent); background:var(--accent-soft)}
+.cz-rec small{color:var(--muted); font-size:.76rem; font-variant-numeric:tabular-nums}
+header .howto summary,.cz-wrap :is(button,select,summary,.cz-btn){min-width:36px; min-height:36px}
+.cz-wrap summary{line-height:36px}
+.cz-bar{max-width:100%}
+.cz-wrap .cz-free{flex-wrap:wrap}
+.cz-side,.cz-ins{overflow-wrap:anywhere}
+@media(max-width:1080px){
+  .cz-wrap{grid-template-columns:minmax(0,1fr)}
+  .cz-caption{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+  .cz-commands button{padding:5px; font-size:1rem}
+  .cz-commands .cz-q{min-width:80px}
+}
+@media(max-width:480px){
+  .cz-commands{gap:3px; padding-inline:0}
+  .cz-commands .cz-q{min-width:68px; padding-inline:6px}
+  .cz-commands .cz-q:focus{min-width:160px}
+  .cz-commands .cz-n{display:none}
+}

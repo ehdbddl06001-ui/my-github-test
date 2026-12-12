@@ -107,7 +107,7 @@ var MEDKOS_CZ3D = (function () {
 
   /* 색 이름 → style.css 변수(섞은 색은 color-mix 로) */
   var COLORS = {
-    bg: "var(--card)", ink: "var(--ink)", mute: "var(--muted)", line: "var(--border-strong)",
+    clear: "var(--stage-clear)", bg: "var(--card)", ink: "var(--ink)", mute: "var(--muted)", line: "var(--border-strong)",
     acc: "var(--accent)", ok: "var(--ok)", bad: "var(--bad)", warn: "var(--warn)", fig2: "var(--fig2)",
     teal: "color-mix(in srgb, var(--ok) 55%, var(--accent))",
     paper: "color-mix(in srgb, var(--muted) 62%, var(--card))",
@@ -129,6 +129,7 @@ var MEDKOS_CZ3D = (function () {
     var raf = 0, scr = [];
     var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
+    var spin = studioMotion(rotate, request);
     function readPalette() {
       Object.keys(COLORS).forEach(function (k) { probe.style.color = COLORS[k]; pal[k] = getComputedStyle(probe).color; });
       font = getComputedStyle(document.body).fontFamily || "sans-serif";
@@ -136,12 +137,22 @@ var MEDKOS_CZ3D = (function () {
     function request() { if (!raf) raf = requestAnimationFrame(draw); }
     function fitZoom() { return Math.min(W, H) / 2 / (R * 1.12); }
     function resize() {
-      var r = host.getBoundingClientRect(), first = W === 300 && H === 300 && !canvas.dataset.sized;
-      W = Math.max(200, Math.round(r.width)); H = Math.max(200, Math.round(r.height));
+      var r = canvas.getBoundingClientRect(), previous = fitZoom();
+      W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
       dpr = Math.min(2, window.devicePixelRatio || 1);
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      // 회전·확대 중 가로세로가 바뀌어도 같은 시점과 화면 대비 확대 비율을 유지한다.
+      var factor = fitZoom() / previous;
+      function scale(c) {
+        c.zoom *= factor;
+        c.pan = [c.pan[0] * factor, c.pan[1] * factor];
+      }
+      if (!canvas.dataset.sized) cam.zoom = fitZoom();
+      else {
+        scale(cam);
+        if (camTw) { scale(camTw.a); scale(camTw.b); }
+      }
       canvas.dataset.sized = "1";
-      if (first) cam.zoom = fitZoom();
       request();
     }
 
@@ -165,6 +176,11 @@ var MEDKOS_CZ3D = (function () {
     function label(text, x, y, size, bold, alpha, color, center, force) {
       ctx.font = (bold ? "600 " : "") + size + "px " + font;
       var w = ctx.measureText(text).width, x0 = center ? x - w / 2 : x, y0 = y - size * 0.62, k, b;
+      if (!center && x >= 0 && x <= W && x0 + w > W - 5) {
+        if (x - w > 22) x0 = x = x - w - 22;
+        else if (force) { x0 = x = Math.max(5, W - w - 5); y += size + 7; y0 += size + 7; }
+        else return;
+      }
       if (!force) {
         for (k = 0; k < boxes.length; k++) {
           b = boxes[k];
@@ -221,6 +237,7 @@ var MEDKOS_CZ3D = (function () {
       }
 
       // 엣지
+      var pulses = [];
       for (k = 0; k < Ed.length; k++) {
         var e = Ed[k], a = scr[e.a], b = scr[e.b];
         if (!a || !b) continue;
@@ -239,7 +256,24 @@ var MEDKOS_CZ3D = (function () {
         ctx.strokeStyle = onPath ? pal.acc : e.hyp ? pal.warn : pal.mute;
         ctx.lineWidth = onPath ? 2.8 : lw;
         ctx.setLineDash(e.hyp ? [5, 4] : []);
-        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(a.x, a.y);
+        if (onPath || e.hyp || e.a === sel || e.b === sel) {
+          var bend = (k % 2 ? -1 : 1) * (e.hyp ? 0.16 : 0.09);
+          if (onPath) {
+            var len = Math.hypot(b.x - a.x, b.y - a.y);
+            if (len) bend = Math.sign(bend) * Math.max(Math.abs(bend), 24 / len);
+          }
+          var cx = (a.x + b.x) / 2 - (b.y - a.y) * bend, cy = (a.y + b.y) / 2 + (b.x - a.x) * bend;
+          ctx.quadraticCurveTo(cx, cy, b.x, b.y); ctx.stroke();
+          if (onPath && !reduce) {
+            // 양 끝을 잇는 순서는 저장된 엣지 방향과 다를 수 있다.
+            var pulse = (now / 1600) % 1;
+            if (path.e[k] < 0) pulse = 1 - pulse;
+            var u = 1 - pulse;
+            pulses.push([u*u*a.x + 2*u*pulse*cx + pulse*pulse*b.x, u*u*a.y + 2*u*pulse*cy + pulse*pulse*b.y]);
+            moving = true;
+          }
+        } else { ctx.lineTo(b.x, b.y); ctx.stroke(); }
       }
       ctx.setLineDash([]);
 
@@ -255,10 +289,18 @@ var MEDKOS_CZ3D = (function () {
         if (path) strong = !!inPath || i === sel;
         if (inPath) na = 1; else if (!strong) na *= 0.14; else if (hasSel && dist[i] === 2) na *= 0.62;
         s.r = rr; s.i = i;
+        var mk = marks && marks[i];
+        if (strong && (n.core || i === sel || mk)) {
+          var radius = rr + (mk || i === sel ? 16 : 6);
+          var glow = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, radius);
+          glow.addColorStop(0, pal[mk ? mk.c : n.c] || pal.acc);
+          glow.addColorStop(1, pal.clear);
+          ctx.globalAlpha = na * (mk || i === sel ? 0.64 : 0.28);
+          ctx.fillStyle = glow; ctx.fillRect(s.x-radius, s.y-radius, radius*2, radius*2);
+        }
         ctx.globalAlpha = na;
         ctx.fillStyle = pal[n.c] || pal.mute;
         shape(n.shape, s.x, s.y, rr);
-        var mk = marks && marks[i];
         if (mk) {                                         // 오답 · 복습 후광 — 한 겹(오답 · 복습 도래) · 두 겹(확신한 오답), 옆의 수 = 받치는 오답 단원
           ctx.globalAlpha = strong ? 1 : 0.32;
           ctx.strokeStyle = pal[mk.c] || pal.bad; ctx.lineWidth = 1.7;
@@ -281,6 +323,13 @@ var MEDKOS_CZ3D = (function () {
           ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(s.x, s.y, rr + (i === sel ? 4.5 : 3), 0, Math.PI * 2);
           ctx.lineWidth = i === sel ? 2 : 1.2; ctx.strokeStyle = pal.acc; ctx.stroke();
         }
+      }
+
+      // 짧은 경로에서도 방향 점이 두 노드의 테에 가리지 않도록 마지막에 올린다.
+      ctx.globalAlpha = 1; ctx.fillStyle = pal.ink; ctx.strokeStyle = pal.bg; ctx.lineWidth = 1;
+      for (k = 0; k < pulses.length; k++) {
+        ctx.beginPath(); ctx.arc(pulses[k][0], pulses[k][1], 3, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
       }
 
       // 이름표 — 길잡이 · 큰 점 · 고른 점과 한 걸음 이웃 · 찾은 점
@@ -320,10 +369,13 @@ var MEDKOS_CZ3D = (function () {
       cam.zoom = z;
     }
     function rotate(dx, dy) { cam.q = qNorm(qMul(qMul(qAxis([0, 1, 0], dx), qAxis([1, 0, 0], dy)), cam.q)); }
-    var ptr = {}, drag = null, pinch = null;
+    var ptr = {}, drag = null, pinch = null, cooldown = 0;
     function ptrIds() { return Object.keys(ptr); }
     canvas.addEventListener("pointerdown", function (e) {
       var p = at(e);
+      spin.stop();
+      if (opt.onHover) opt.onHover(-1);
+      hover = -1;
       try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* 일부 브라우저 */ }
       ptr[e.pointerId] = p;
       camTw = null;
@@ -340,7 +392,8 @@ var MEDKOS_CZ3D = (function () {
       var p = at(e);
       if (ptr[e.pointerId] === undefined) {                    // 누르지 않은 마우스 — 가리킨 점
         var h = pick(p[0], p[1], 4);
-        if (h !== hover) { hover = h; canvas.style.cursor = h >= 0 ? "pointer" : "grab"; if (opt.onHover) opt.onHover(h); request(); }
+        if (h !== hover) { hover = h; canvas.style.cursor = h >= 0 ? "pointer" : "grab"; request(); }
+        if (opt.onHover) opt.onHover(h, p);
         return;
       }
       ptr[e.pointerId] = p;
@@ -354,22 +407,25 @@ var MEDKOS_CZ3D = (function () {
       } else if (drag) {
         var dx = p[0] - drag.x, dy = p[1] - drag.y;
         drag.x = p[0]; drag.y = p[1]; drag.moved += Math.abs(dx) + Math.abs(dy);
-        if (drag.pan) cam.pan = [cam.pan[0] + dx, cam.pan[1] + dy]; else rotate(dx * 0.006, dy * 0.006);
+        if (drag.pan) cam.pan = [cam.pan[0] + dx, cam.pan[1] + dy]; else spin.drag(dx * 0.006, dy * 0.006);
         request();
       }
     });
     function release(e) {
       var was = drag, had = ptr[e.pointerId] !== undefined;
       delete ptr[e.pointerId];
+      if (pinch) cooldown = performance.now() + 300;
       if (ptrIds().length < 2) pinch = null;
       if (!ptrIds().length) drag = null;
-      if (had && was && e.type === "pointerup" && was.moved < 7 && performance.now() - was.t < 600) {
+      if (had && was && !was.pan && was.moved >= 7 && e.type === "pointerup") spin.release();
+      if (had && was && e.type === "pointerup" && was.moved < 7 && (!was.touch || performance.now() >= cooldown) && performance.now() - was.t < 600) {
         var p = at(e), h = pick(p[0], p[1], was.touch ? 12 : 5);
         if (opt.onSelect) opt.onSelect(h);
       }
     }
     canvas.addEventListener("pointerup", release);
     canvas.addEventListener("pointercancel", release);
+    canvas.addEventListener("lostpointercapture", release);
     canvas.addEventListener("pointerleave", function () { if (hover !== -1 && !drag) { hover = -1; request(); if (opt.onHover) opt.onHover(-1); } });
     canvas.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     canvas.addEventListener("wheel", function (e) {
@@ -392,6 +448,7 @@ var MEDKOS_CZ3D = (function () {
 
     /* ── 바깥에서 쓰는 것 ── */
     function camTo(target, ms) {
+      spin.stop();
       var b = { c: target.c || cam.c, zoom: target.zoom || cam.zoom, pan: target.pan || cam.pan, q: target.q || cam.q };
       if (reduce || !ms) { cam.c = b.c; cam.zoom = b.zoom; cam.pan = b.pan; cam.q = b.q; camTw = null; }
       else camTw = { t0: performance.now(), ms: ms, a: { c: cam.c, zoom: cam.zoom, pan: cam.pan, q: cam.q }, b: b };
@@ -440,7 +497,8 @@ var MEDKOS_CZ3D = (function () {
     }
 
     readPalette();
-    if (typeof ResizeObserver === "function") new ResizeObserver(resize).observe(host); else window.addEventListener("resize", resize);
+    if (typeof ResizeObserver === "function") new ResizeObserver(resize).observe(canvas);
+    window.addEventListener("resize", resize);
     if (typeof MutationObserver === "function") {
       new MutationObserver(function () { readPalette(); request(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     }
@@ -448,6 +506,10 @@ var MEDKOS_CZ3D = (function () {
 
     return {
       setData: setData, setLayout: setLayout, select: select, focus: focus, reset: reset,
+      setNight: function (on) {
+        if (host.classList.contains("is-night") === on) return;
+        host.classList.toggle("is-night", on); readPalette(); request();
+      },
       setGuides: function (g) { guides = g || []; request(); },
       setMatches: function (m) { matches = m; request(); },
       setMarks: function (m) { marks = m || null; request(); },
@@ -456,7 +518,7 @@ var MEDKOS_CZ3D = (function () {
         if (p && p.nodes && p.nodes.length) {
           path = { n: {}, e: {}, list: p.nodes.slice() };
           p.nodes.forEach(function (i) { path.n[i] = 1; });
-          (p.edges || []).forEach(function (k) { path.e[k] = 1; });
+          (p.edges || []).forEach(function (k, j) { path.e[k] = Ed[k].a === p.nodes[j] ? 1 : -1; });
         }
         request();
       },

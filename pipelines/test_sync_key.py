@@ -153,6 +153,16 @@ class Theme(unittest.TestCase):
         self.assertIn(f'theme.js?v={ver}"', index)
         self.assertIn('"./theme.js"', (DOCS / "sw.js").read_text(encoding="utf-8"))          # 오프라인에서도 테마가 걸린다
 
+    def test_all_versioned_assets_and_studio_helper(self):
+        sw = (DOCS / "sw.js").read_text(encoding="utf-8")
+        ver = re.search(r'const VERSION = "medkos-v(\d+)"', sw).group(1)
+        self.assertIn('"./studio-motion.js"', sw)
+        for page in self.PAGES:
+            html = (DOCS / page).read_text(encoding="utf-8")
+            self.assertEqual(set(re.findall(r"\?v=(\d+)", html)), {ver}, page)
+            if page in ("structbio.html", "constellation.html"):
+                self.assertLess(html.index("studio-motion.js?v=" + ver), html.index("-3d.js?v=" + ver))
+
     def test_light_is_the_default_and_dark_is_opt_in(self):
         js = (DOCS / "theme.js").read_text(encoding="utf-8")
         self.assertIn('var KEY = "medkos_theme";', js)

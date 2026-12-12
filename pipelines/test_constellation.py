@@ -194,8 +194,8 @@ class Layout(unittest.TestCase):
         text = C.dump(data)
         mark = "window.MEDKOS_CONSTELLATION = "
         back = json.loads(text[text.index(mark) + len(mark):].rstrip().rstrip(";"))
-        self.assertEqual(sorted(back), ["clusters", "edges", "generated", "kinds", "layers", "lenses", "maps", "nodes", "stats"])
-        self.assertEqual(set(back["nodes"][0]), {"id", "kind", "title", "topic", "sub", "year", "citations", "landmark", "tags", "x", "y", "z", "layer", "cluster", "url"})
+        self.assertEqual(sorted(back), ["clusters", "discoveries", "edges", "generated", "kinds", "layers", "lenses", "maps", "nodes", "stats"])
+        self.assertEqual(set(back["nodes"][0]), {"id", "kind", "title", "topic", "sub", "year", "citations", "landmark", "tags", "x", "y", "z", "layer", "cluster", "url", "deg", "tier"})
         self.assertNotIn("abstract", text)
         self.assertEqual(back["stats"]["nodes"], len(back["nodes"]))
         self.assertEqual(back["stats"]["fact"] + back["stats"]["hypothesis"], len(back["edges"]))
@@ -345,6 +345,53 @@ def sb_fixture() -> dict:
         {"id": "sb-run-2026-0001", "type": "structbio", "kind": "run", "subtopic": "내 실행", "target_key": "abl1", "_body": "`sb-case-01` 의 서열을 다시 돌렸다."},
     ]
     return src
+
+
+class Discoveries(unittest.TestCase):
+    def test_tiers_and_cross_cluster_ranking(self):
+        nodes = [{"id": i, "cluster": group, "kind": kind, "topic": group, "landmark": i == "star"}
+                 for i, group, kind in [("p", "X", "paper"), ("lone", "X", "paper"), ("one", "Y", "paper"),
+                                        ("star", "Y", "paper"), ("map", "Z", "reasoning"), ("note", "Y", "concept")]]
+        edges = [{"a": "p", "b": "map", "kind": "hypothesis"}, {"a": "p", "b": "note", "kind": "fact"},
+                 {"a": "p", "b": "one", "kind": "fact"}]
+        d = C.discoveries(nodes, edges)
+        self.assertEqual([(n["deg"], n["tier"]) for n in nodes],
+                         [(3, "core"), (0, "ambient"), (1, "ambient"), (0, "core"), (1, "core"), (1, "core")])
+        self.assertEqual(d["isolatedStats"], dict(total=6, connected=4, isolated=2, core=4))
+        self.assertEqual(d["bridges"], [{"id": "p", "cross": 3}])
+        self.assertEqual(d["holes"], [dict(topic="Y", papers=2, links=0, uncovered=2),
+                                      dict(topic="X", papers=2, links=2, uncovered=1)])
+        self.assertEqual(d, C.discoveries(nodes[::-1], edges[::-1]))
+        C.discoveries(nodes, edges[:2])
+        self.assertEqual((nodes[0]["deg"], nodes[0]["tier"]), (2, "core"))
+
+    def test_clinical_reasons(self):
+        root = "cn.physio.ventricular-activation.bundle-branch-block"
+        concepts = {root: {"layer": "basic"},
+                    "cn.cardio.complete-rbbb.ecg-recognition": {"roots": [root]},
+                    "cn.cardio.qrs-axis.limb-lead-polarity": {"roots": [root]},
+                    "cn.cardio.heart-failure.hfref-gdmt-selection": {},
+                    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis": {}}
+        graph, errs = C.build({"concepts": concepts})
+        self.assertEqual(errs, [])
+        reasons = {e["rel"]: e["why"] for e in graph["edges"] if e["kind"] == "fact"}
+        self.assertEqual(reasons["same-disease"], "같은 질환 단원 「heart-failure」")
+        self.assertEqual(reasons["shared-root"], f"공통 기초 뿌리 「{root}」")
+
+    def test_explicit_links_only_and_acronyms(self):
+        src = sb_fixture()
+        src["structbio"][0].update(genomics_links=["genomics-ch17", "genomics-ch99"], _body="genomics-ch17 · genomics-p04")
+        graph, errs = C.build(src)
+        self.assertEqual(errs, [])
+        links = [e for e in graph["edges"] if e["a"] == "sb-mod-03" and e["b"].startswith("genomics-")]
+        self.assertEqual([e["b"] for e in links], ["genomics-ch17", "genomics-p04"])
+        self.assertTrue(all(e["kind"] == "fact" and e["rel"] == "link" and e["why"] for e in links))
+        terms = C.term_counts("ABL1 KRAS SGLT2 ER", "STUDY CASE")
+        self.assertTrue({"abl1", "kras", "sglt2", "er"} <= terms.keys())
+        self.assertFalse({"study", "case"} & terms.keys())
+        self.assertTrue(0.17 <= C.SIM_MIN <= 0.18)
+        self.assertEqual(C.SIM_TOP_K, 4)
+        self.assertGreaterEqual(C.SIM_SHARED_MIN, 2)
 
 
 class StructbioLinks(unittest.TestCase):

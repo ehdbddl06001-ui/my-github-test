@@ -5,6 +5,9 @@
    종이 위에서 형광펜 · 펜 색이 돋보이게. 밝은 판에서 --tag · --prin · --cmp · --triage 가 모두 그 톤으로 모인다.
    필기 종이(.ink-sheet)는 앱이 어두워도 늘 밝은 변수를 쓴다. */
 :root, .ink-sheet{
+  --cz-stage-dark:#08132a; --stage-ink:#edf6ff; --stage-muted:#a7bcda; --stage-accent:#72c5ff;
+  --stage-ok:#58e2b6; --stage-warn:#ffc35b; --stage-bad:#ff8079; --stage-violet:#c2a7ff;
+  --stage-line:#395073; --stage-clear:transparent;
   --fig2:#6f4bd8;   /* 도해 · 모형의 둘째 계열(유전체학 창 2026-12-09) */
   /* 구조화학 3D(2026-12-11) — pLDDT 4단계 · 2차 구조 · 소수성 · 부위. 뷰어 · CSS 는 이 변수만 쓴다 */
   --sb-pl-vh:#1d57a8; --sb-pl-h:#4b93d8; --sb-pl-l:#d9a521; --sb-pl-vl:#d9731f;
@@ -39,6 +42,9 @@
   --statusbar:#f3f6fa;       /* 설치한 앱의 상태 막대 띠 — 상태 막대 글자색은 앱의 화면 모드가 아니라 **기기**의 밝기 모드를 따르므로 아래 @media 로 맞춘다 */
 }
 html[data-theme="dark"]{
+  --cz-stage-dark:#08132a; --stage-ink:#edf6ff; --stage-muted:#a7bcda; --stage-accent:#72c5ff;
+  --stage-ok:#58e2b6; --stage-warn:#ffc35b; --stage-bad:#ff8079; --stage-violet:#c2a7ff;
+  --stage-line:#395073; --stage-clear:transparent;
   --fig2:#a78bfa;
   --sb-pl-vh:#7cb8ff; --sb-pl-h:#4b93d8; --sb-pl-l:#eab308; --sb-pl-vl:#f08b3c;
   --sb-ss-helix:#ff9b7a; --sb-ss-sheet:#6fd3e6; --sb-ss-loop:#8f9eb2;
@@ -73,6 +79,14 @@ html[data-theme="dark"]{
    맨 위 도구줄을 가렸다. 상태 막대가 있을 때만(안전 영역 > 0) 더 내린다. 브라우저에서는 0 그대로다.
    2026-11-24 — 맨 위 회색 띠가 넓어 보여 여유분을 16px → 4px 로 줄였다(도구줄이 다시 가려지면 이 값을 올린다). */
 :root{--safe-top:calc(env(safe-area-inset-top) + min(4px, calc(env(safe-area-inset-top) * 0.6)))}
+/* 3D 무대만 야간 팔레트를 쓴다. */
+.cz-stage.is-night, .sb-stage.is-night{
+  --surface:var(--cz-stage-dark); --card:var(--cz-stage-dark); --ink:var(--stage-ink);
+  --accent:var(--stage-accent); --muted:var(--stage-muted); --warn:var(--stage-warn);
+  --ok:var(--stage-ok); --bad:var(--stage-bad); --fig2:var(--stage-violet);
+  --border:var(--stage-line); --border-strong:var(--stage-line);
+  background:radial-gradient(ellipse at 48% 42%,color-mix(in srgb,var(--stage-line) 30%,var(--cz-stage-dark)),var(--cz-stage-dark) 74%);
+}
 *{box-sizing:border-box}
 body{
   margin:0; background:var(--bg); color:var(--ink);

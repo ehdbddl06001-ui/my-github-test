@@ -132,3 +132,52 @@
 /* 자판이 없는 기기를 위한 되돌리기 — 손가락으로 누를 만한 크기 */
 .sb-reset{min-width:36px; min-height:34px; padding:4px 9px; font-size:15px; line-height:1.1}
 .sb-low{margin-left:auto; padding:3px 9px; font-size:11.5px; min-height:28px}
+
+/* 실험실과 구조 무대 */
+.sb-angles{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:12px 0}
+.sb-angles canvas{aspect-ratio:1; align-self:center; justify-self:center; cursor:default}
+.sb-frame{display:block; width:100%; max-width:420px; margin:8px auto; border-radius:10px; background:var(--card)}
+.sb-tools,.sb-pocket{display:flex; gap:5px; flex-wrap:wrap; align-items:center}
+.sb-tools .sb-b{padding:6px 8px}
+.sb-tools [aria-pressed=true]{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-ink)}
+.sb-readout,.sb-pocket{padding:10px 12px; border:1px solid var(--accent-border); border-radius:10px; background:var(--accent-soft); font-size:.88rem}
+.sb-pocket p{width:100%; margin:0}
+.sb-pocket[hidden],.sb-tools [hidden]{display:none}
+.sb-pocket{max-height:180px; overflow:auto; overscroll-behavior:contain}
+.sb-open{overflow:hidden}
+.sb-side.sb-large{position:fixed; inset:0; z-index:2000; padding:16px; background:var(--bg); display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(290px,28%); grid-template-rows:auto 1fr; align-items:start;
+  overflow:hidden; overscroll-behavior:contain}
+.sb-large .sb-tools{grid-column:1/-1}
+.sb-large .sb-stage{height:100%; min-height:0}
+.sb-large .sb-stage canvas{height:100%}
+.sb-details{display:flex; flex-direction:column; gap:10px; min-width:0}
+.sb-details > *{flex-shrink:0}
+#sbColors{display:flex; align-items:center; gap:6px}
+.sb-large #sbColors{margin-left:auto}
+.sb-large .sb-details{max-height:100%; overflow:auto; overscroll-behavior:contain; padding-right:4px}
+.sb-details .sb-card+.sb-card{margin-top:0}
+@media(max-width:760px){
+  .sb-side.sb-large{grid-template-columns:minmax(0,1fr); grid-template-rows:auto 50dvh auto; overflow:auto; padding:10px}
+  .sb-large .sb-tools{position:sticky; top:0; background:var(--bg); z-index:2}
+  .sb-large .sb-details{overflow:visible; max-height:none}
+}
+.sb-live{background:linear-gradient(130deg,var(--accent-soft),var(--card) 65%)}
+.sb-live form{display:flex; align-items:end; gap:10px; flex-wrap:wrap; margin:12px 0}
+.sb-live label{display:grid; gap:4px; color:var(--muted); font-size:.82rem}
+.sb-live label:first-child{flex:1 1 170px}
+.sb-live input{min-width:0; width:100%; min-height:38px; font-size:1rem}
+.sb-live #sbChain{width:90px}
+.sb-live summary{color:var(--accent-ink); font-size:.88rem; cursor:pointer; padding:6px 0}
+header .howto summary,.sb-wrap :is(button,select,summary,.sb-chip){min-height:36px; min-width:36px}
+.sb-wrap .sb-chip{display:inline-flex; align-items:center; justify-content:center}
+.sb-split > *{min-width:0; overflow-wrap:anywhere}
+.sb-labrow label{min-height:36px}
+.sb-side{min-width:0; scroll-margin-top:calc(var(--nav-h, 50px) + 8px)}
+@media(max-width:560px){
+  .sb-live h2{font-size:1.05rem; margin:4px 0}
+  .sb-bar #sbColors{width:100%}
+  #sbColors .sb-sel{flex:1; width:auto}
+  .sb-tools .sb-b{padding:5px 6px}
+  .sb-tools{gap:4px}
+}
