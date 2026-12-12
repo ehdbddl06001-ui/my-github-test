@@ -379,9 +379,9 @@
    ]
   },
   "신장내과": {
-   "hash": "27f48d1c403fab29fb68",
-   "version": 18,
-   "date": "2026-11-28",
+   "hash": "4f0a449b42b004eacb77",
+   "version": 19,
+   "date": "2026-12-12",
    "file": "MedKOS_학습서_신장내과.pdf",
    "pages": 39,
    "template_version": 13,
@@ -479,7 +479,7 @@
     "cn.neph.renal-artery-stenosis.diagnosis-clues": {
      "title": "신동맥 협착 — ACE 억제제 뒤 크레아티닌 상승이 단서",
      "page": 33,
-     "concept_hash": "783eb1ea2d4b4a08",
+     "concept_hash": "a806ef25baa22865",
      "concept_version": 1
     },
     "cn.neph.uric-acid-stone.urinary-alkalinization": {
@@ -503,9 +503,9 @@
    },
    "drive": {
     "id": "1a1VPX8qpDc8QPrQzO853yoZlPwJrfaaf",
-    "md5": "77c54448fed0dbf3c2ddbfab8e56fb77",
-    "version": 18,
-    "uploaded": "2026-11-28T12:33:30+09:00"
+    "md5": "60a6e5773aeb0f0fc0d43106ad5494e4",
+    "version": 19,
+    "uploaded": "2026-12-12T20:33:40+09:00"
    },
    "archive": [
     "MedKOS_학습서_신장내과_v1_2026-09-22.pdf",
@@ -525,10 +525,11 @@
     "MedKOS_학습서_신장내과_v15_2026-11-25.pdf",
     "MedKOS_학습서_신장내과_v16_2026-11-26.pdf",
     "MedKOS_학습서_신장내과_v17_2026-11-27.pdf",
-    "MedKOS_학습서_신장내과_v18_2026-11-28.pdf"
+    "MedKOS_학습서_신장내과_v18_2026-11-28.pdf",
+    "MedKOS_학습서_신장내과_v19_2026-12-12.pdf"
    ],
    "changes": [
-    "내용 수정: 막성 신병증 — 갑작스러운 옆구리 통증 · 혈뇨면 신정맥 혈전"
+    "내용 수정: 신동맥 협착 — ACE 억제제 뒤 크레아티닌 상승이 단서"
    ]
   },
   "소아청소년과": {
@@ -728,9 +729,9 @@
    ]
   },
   "정형외과": {
-   "hash": "4a37203f41a167a8a819",
-   "version": 29,
-   "date": "2026-12-01",
+   "hash": "2bf1784c297f26c052b2",
+   "version": 30,
+   "date": "2026-12-12",
    "file": "MedKOS_학습서_정형외과.pdf",
    "pages": 29,
    "template_version": 13,
@@ -756,7 +757,7 @@
     "cn.ortho.femoral-neck-fracture.arthroplasty-rationale": {
      "title": "넙다리뼈목 골절 — 고령 전위면 치환, 이유는 골두 혈류",
      "page": 7,
-     "concept_hash": "ffd2be60f94fba93",
+     "concept_hash": "97a8ef0fb42e2dec",
      "concept_version": 4
     },
     "cn.ortho.atlas-burst-fracture.mechanism": {
@@ -798,7 +799,7 @@
     "cn.ortho.salter-harris-ii.healing-callus-cast": {
      "title": "놓친 Salter-Harris II — 골막 신생골은 가골, 석고 고정",
      "page": 20,
-     "concept_hash": "7b2e868f3b44f464",
+     "concept_hash": "646c430dccbf5b6a",
      "concept_version": 2
     },
     "cn.ortho.scfe.adolescent-limp-diagnosis": {
@@ -828,9 +829,9 @@
    },
    "drive": {
     "id": "12qBQstdqUqgLRlJBJ2XqW8W79x6Vbyth",
-    "md5": "dc60b3d931390668d7da24170c8ecc11",
-    "version": 29,
-    "uploaded": "2026-12-01T19:10:59+09:00"
+    "md5": "e4e97acbae817f3028ca8caad90b647a",
+    "version": 30,
+    "uploaded": "2026-12-12T20:33:40+09:00"
    },
    "archive": [
     "MedKOS_학습서_정형외과_v1_2026-09-23.pdf",
@@ -861,18 +862,20 @@
     "MedKOS_학습서_정형외과_v26_2026-11-28.pdf",
     "MedKOS_학습서_정형외과_v27_2026-11-29.pdf",
     "MedKOS_학습서_정형외과_v28_2026-11-30.pdf",
-    "MedKOS_학습서_정형외과_v29_2026-12-01.pdf"
+    "MedKOS_학습서_정형외과_v29_2026-12-01.pdf",
+    "MedKOS_학습서_정형외과_v30_2026-12-12.pdf"
    ],
    "changes": [
-    "내용 수정: 골육종 — 청소년 골간단의 햇살 모양 골막 반응"
+    "내용 수정: 넙다리뼈목 골절 — 고령 전위면 치환, 이유는 골두 혈류",
+    "내용 수정: 놓친 Salter-Harris II — 골막 신생골은 가골, 석고 고정"
    ]
   },
   "외과": {
-   "hash": "d4a2e78a4ee77c513984",
-   "version": 20,
-   "date": "2026-12-11",
+   "hash": "453e2b75d53c98a8460f",
+   "version": 21,
+   "date": "2026-12-12",
    "file": "MedKOS_학습서_외과.pdf",
-   "pages": 13,
+   "pages": 14,
    "template_version": 13,
    "units": {
     "cn.gs.coronary-stent-noncardiac-surgery.dapt-timing": {
@@ -887,36 +890,42 @@
      "concept_hash": "e639304e8448793e",
      "concept_version": 1
     },
+    "cn.gs.surgical-site-infection.prevention-bundle": {
+     "title": "수술 부위 감염 — 항생제는 절개 1시간 안, 끝나면 끊는다",
+     "page": 4,
+     "concept_hash": "784fdfb1cf340804",
+     "concept_version": 1
+    },
     "cn.gs.acute-cholecystitis.grade2-early-lc": {
      "title": "급성 담석 담낭염 — 등급과 수술 위험이 처치를 정한다",
-     "page": 4,
+     "page": 5,
      "concept_hash": "429b2e39524fbfc2",
      "concept_version": 6
     },
     "cn.gs.papillary-thyroid-carcinoma.surgical-extent-n1a": {
      "title": "유두갑상선암 — 림프절 전이 구역이 수술 범위를 정한다",
-     "page": 7,
+     "page": 8,
      "concept_hash": "6501f1b61c5a5b45",
      "concept_version": 3
     },
     "cn.gs.abdominal-aortic-aneurysm.repair-threshold": {
      "title": "복부대동맥류 — 무증상은 지름·성별, 증상은 크기 무관",
-     "page": 10,
+     "page": 11,
      "concept_hash": "64bbce0afaea6f12",
      "concept_version": 1
     },
     "cn.gs.kidney-transplant.rising-creatinine-biopsy": {
      "title": "신장이식 뒤 크레아티닌 상승 — 초음파 다음 생검",
-     "page": 11,
+     "page": 12,
      "concept_hash": "9ca9033ece883d2b",
      "concept_version": 1
     }
    },
    "drive": {
     "id": "1335KMhzaApEdEoziUFPsZh6DBWmEodmN",
-    "md5": "20360d989c4803bf24f86c72c2d4ad43",
-    "version": 20,
-    "uploaded": "2026-12-11T20:17:10+09:00"
+    "md5": "8fca8bc1d0ea8ecb6667cd54e19eb487",
+    "version": 21,
+    "uploaded": "2026-12-12T20:33:40+09:00"
    },
    "archive": [
     "MedKOS_학습서_외과_v1_2026-09-23.pdf",
@@ -938,16 +947,17 @@
     "MedKOS_학습서_외과_v17_2026-12-07.pdf",
     "MedKOS_학습서_외과_v18_2026-12-08.pdf",
     "MedKOS_학습서_외과_v19_2026-12-10.pdf",
-    "MedKOS_학습서_외과_v20_2026-12-11.pdf"
+    "MedKOS_학습서_외과_v20_2026-12-11.pdf",
+    "MedKOS_학습서_외과_v21_2026-12-12.pdf"
    ],
    "changes": [
-    "내용 갱신: 급성 담석 담낭염 — 등급과 수술 위험이 처치를 정한다 (정리본 v5 → v6)"
+    "새 단원: 수술 부위 감염 — 항생제는 절개 1시간 안, 끝나면 끊는다"
    ]
   },
   "산부인과": {
-   "hash": "f90bf922ecc3a0fff1a7",
-   "version": 29,
-   "date": "2026-12-11",
+   "hash": "f75886377a1d60266f42",
+   "version": 30,
+   "date": "2026-12-12",
    "file": "MedKOS_학습서_산부인과.pdf",
    "pages": 55,
    "template_version": 13,
@@ -1117,9 +1127,9 @@
    },
    "drive": {
     "id": "1ZcYVITkpTWEk8WTWSawn_IS-QxbuiTfL",
-    "md5": "4d5a81df70ab45b59e8dd66d9ad9fb1b",
-    "version": 29,
-    "uploaded": "2026-12-11T20:17:10+09:00"
+    "md5": "55975c2f17a838eb3d9c7791ded49527",
+    "version": 30,
+    "uploaded": "2026-12-12T20:33:40+09:00"
    },
    "archive": [
     "MedKOS_학습서_산부인과_v1_2026-09-23.pdf",
@@ -1150,11 +1160,10 @@
     "MedKOS_학습서_산부인과_v26_2026-12-04.pdf",
     "MedKOS_학습서_산부인과_v27_2026-12-05.pdf",
     "MedKOS_학습서_산부인과_v28_2026-12-08.pdf",
-    "MedKOS_학습서_산부인과_v29_2026-12-11.pdf"
+    "MedKOS_학습서_산부인과_v29_2026-12-11.pdf",
+    "MedKOS_학습서_산부인과_v30_2026-12-12.pdf"
    ],
-   "changes": [
-    "내용 갱신: 다낭성 난소 증후군 불임 — letrozole(레트로졸)부터 단계로 올린다 (정리본 v4 → v5)"
-   ]
+   "changes": []
   },
   "정신건강의학과": {
    "hash": "b3a30939a2d6c300f8e0",
@@ -1228,9 +1237,9 @@
    ]
   },
   "류마티스내과": {
-   "hash": "170b0fab8d047d911682",
-   "version": 41,
-   "date": "2026-12-11",
+   "hash": "2fc80f5e9ecafe596b46",
+   "version": 42,
+   "date": "2026-12-12",
    "file": "MedKOS_학습서_류마티스내과.pdf",
    "pages": 60,
    "template_version": 13,
@@ -1370,7 +1379,7 @@
     "cn.rheum.familial-mediterranean-fever.daily-colchicine": {
      "title": "가족성 지중해열 — 매일 colchicine(콜히친)이 아밀로이드증을 막는다",
      "page": 43,
-     "concept_hash": "241d318742721993",
+     "concept_hash": "4af02b6f9395652c",
      "concept_version": 1
     },
     "cn.rheum.acute-monoarthritis.synovial-fluid-first": {
@@ -1394,7 +1403,7 @@
     "cn.rheum.gout.hla-b5801-before-allopurinol": {
      "title": "통풍 — allopurinol(알로푸리놀) 전 HLA-B*58:01 검사",
      "page": 51,
-     "concept_hash": "703dee9959456602",
+     "concept_hash": "2619995bf26c74df",
      "concept_version": 2
     },
     "cn.pharm.thiopurine-interaction.xanthine-oxidase-inhibition": {
@@ -1424,9 +1433,9 @@
    },
    "drive": {
     "id": "1bMn7YS1TkXeRY1yabdpincLBViYOsmjN",
-    "md5": "ee5d15a788488af39440d874a2af5339",
-    "version": 41,
-    "uploaded": "2026-12-11T20:17:10+09:00"
+    "md5": "d4c398c1a77081e9e584cc7b530f4182",
+    "version": 42,
+    "uploaded": "2026-12-12T20:33:40+09:00"
    },
    "archive": [
     "MedKOS_학습서_류마티스내과_v1_2026-09-23.pdf",
@@ -1469,25 +1478,18 @@
     "MedKOS_학습서_류마티스내과_v38_2026-11-16.pdf",
     "MedKOS_학습서_류마티스내과_v39_2026-11-20.pdf",
     "MedKOS_학습서_류마티스내과_v40_2026-11-24.pdf",
-    "MedKOS_학습서_류마티스내과_v41_2026-12-11.pdf"
+    "MedKOS_학습서_류마티스내과_v41_2026-12-11.pdf",
+    "MedKOS_학습서_류마티스내과_v42_2026-12-12.pdf"
    ],
    "changes": [
-    "내용 갱신: 전신홍반루푸스 — 치료 강도는 장기 침범이 정한다 (정리본 v2 → v3)",
-    "내용 갱신: 항인지질항체증후군 — 혈전·임신 이환에 지속 항체 (정리본 v2 → v3)",
-    "내용 수정: 경피증 신장 위기 — 병변은 사구체가 아닌 소동맥",
-    "내용 갱신: 축성 척추관절염 — NSAID 둘 실패 뒤엔 TNF·IL-17 억제제 (정리본 v3 → v4)",
-    "내용 수정: HCV 크리오글로불린혈증 혈관염 — 먼저 바이러스를 없앤다",
-    "내용 갱신: 거대세포동맥염 — 의심되면 생검 전에 스테로이드부터 (정리본 v2 → v3)",
-    "내용 갱신: 베체트병 — 재발 구강궤양에 둘을 더해 임상으로 진단 (정리본 v2 → v3)",
-    "내용 갱신: 성인 피부근염 — 진단 뒤 다음 검사는 암 선별 (정리본 v1 → v2)",
-    "내용 갱신: 통풍 — allopurinol(알로푸리놀) 전 HLA-B*58:01 검사 (정리본 v1 → v2)",
-    "내용 갱신: 티오퓨린 + allopurinol(알로푸리놀) — 막힌 불활성 출구 (정리본 v1 → v2)"
+    "내용 수정: 가족성 지중해열 — 매일 colchicine(콜히친)이 아밀로이드증을 막는다",
+    "내용 수정: 통풍 — allopurinol(알로푸리놀) 전 HLA-B*58:01 검사"
    ]
   },
   "호흡기내과": {
-   "hash": "07f0345249246b0b7357",
-   "version": 21,
-   "date": "2026-12-04",
+   "hash": "a31a6d9c6f2d9f7d1c0e",
+   "version": 22,
+   "date": "2026-12-12",
    "file": "MedKOS_학습서_호흡기내과.pdf",
    "pages": 12,
    "template_version": 13,
@@ -1501,7 +1503,7 @@
     "cn.pulm.hypoxemia.hypoventilation-normal-aa-gradient": {
      "title": "저산소혈증 — 폐포-동맥 차가 정상이면 저환기다",
      "page": 2,
-     "concept_hash": "e99b9437fc0fb4db",
+     "concept_hash": "1d051b0062841ea4",
      "concept_version": 1
     },
     "cn.pulm.chest-ct-anatomy.diaphragm-level-structures": {
@@ -1537,9 +1539,9 @@
    },
    "drive": {
     "id": "1kfbGXSybqpdUuWUkM5tpLZdukpx0hXzV",
-    "md5": "c3494d6a30c2708fc7a2a5960e594443",
-    "version": 21,
-    "uploaded": "2026-12-04T06:14:41+09:00"
+    "md5": "a0157a292dbdb6fd159fc9a35b9cbd94",
+    "version": 22,
+    "uploaded": "2026-12-12T20:33:40+09:00"
    },
    "archive": [
     "MedKOS_학습서_호흡기내과_v1_2026-09-23.pdf",
@@ -1562,16 +1564,17 @@
     "MedKOS_학습서_호흡기내과_v18_2026-11-26.pdf",
     "MedKOS_학습서_호흡기내과_v19_2026-11-27.pdf",
     "MedKOS_학습서_호흡기내과_v20_2026-11-28.pdf",
-    "MedKOS_학습서_호흡기내과_v21_2026-12-04.pdf"
+    "MedKOS_학습서_호흡기내과_v21_2026-12-04.pdf",
+    "MedKOS_학습서_호흡기내과_v22_2026-12-12.pdf"
    ],
    "changes": [
-    "내용 갱신: COPD 악화 고탄산 호흡부전 — 금기 없으면 NIPPV 먼저 (정리본 v2 → v3)"
+    "내용 수정: 저산소혈증 — 폐포-동맥 차가 정상이면 저환기다"
    ]
   },
   "응급의학과": {
-   "hash": "73bbbd25c5cc50870d28",
-   "version": 15,
-   "date": "2026-12-11",
+   "hash": "5d0a63daa1ae0da8ba54",
+   "version": 16,
+   "date": "2026-12-12",
    "file": "MedKOS_학습서_응급의학과.pdf",
    "pages": 25,
    "template_version": 13,
@@ -1579,13 +1582,13 @@
     "cn.em.ards.lung-protective-ventilation": {
      "title": "급성호흡곤란증후군 — 심장 원인 배제 뒤 첫 처치는 폐보호 환기",
      "page": 2,
-     "concept_hash": "392616f4d7aab47b",
+     "concept_hash": "e350b044ba636446",
      "concept_version": 3
     },
     "cn.em.shock.type-differentiation-first-step": {
      "title": "쇼크 — 사지 온도·목정맥·폐음으로 유형 가르기",
      "page": 5,
-     "concept_hash": "7947bc66945b599d",
+     "concept_hash": "123e7e6a66093d81",
      "concept_version": 1
     },
     "cn.em.sepsis.initial-resuscitation-bundle": {
@@ -1639,9 +1642,9 @@
    },
    "drive": {
     "id": "1S7N9djypAYSmyZfPYF_aLoSKUw8qRa87",
-    "md5": "87731298395c5159a9c6553b9a909d38",
-    "version": 15,
-    "uploaded": "2026-12-11T20:17:10+09:00"
+    "md5": "a1ae305a2d852c989ef8c925922f05a7",
+    "version": 16,
+    "uploaded": "2026-12-12T20:33:40+09:00"
    },
    "archive": [
     "MedKOS_학습서_응급의학과_v1_2026-09-25.pdf",
@@ -1658,17 +1661,18 @@
     "MedKOS_학습서_응급의학과_v12_2026-11-24.pdf",
     "MedKOS_학습서_응급의학과_v13_2026-11-25.pdf",
     "MedKOS_학습서_응급의학과_v14_2026-12-01.pdf",
-    "MedKOS_학습서_응급의학과_v15_2026-12-11.pdf"
+    "MedKOS_학습서_응급의학과_v15_2026-12-11.pdf",
+    "MedKOS_학습서_응급의학과_v16_2026-12-12.pdf"
    ],
    "changes": [
-    "내용 수정: 메탄올 중독 — 해독제는 첫 효소 ADH 를 막는다",
-    "내용 갱신: 삼환계 항우울제 중독 — 넓은 QRS 는 sodium bicarbonate(탄산수소나트륨) (정리본 v2 → v3)"
+    "내용 수정: 급성호흡곤란증후군 — 심장 원인 배제 뒤 첫 처치는 폐보호 환기",
+    "내용 수정: 쇼크 — 사지 온도·목정맥·폐음으로 유형 가르기"
    ]
   },
   "내분비내과": {
-   "hash": "48f80d6ee32ffc834c8e",
-   "version": 21,
-   "date": "2026-12-11",
+   "hash": "650310fdfbbccff4637f",
+   "version": 22,
+   "date": "2026-12-12",
    "file": "MedKOS_학습서_내분비내과.pdf",
    "pages": 21,
    "template_version": 13,
@@ -1682,7 +1686,7 @@
     "cn.endo.thyroid-follicular-cell.tsh-target": {
      "title": "갑상샘 여포세포 — 염색 세포를 직접 움직이는 것은 TSH",
      "page": 5,
-     "concept_hash": "43e5cc331e09df1e",
+     "concept_hash": "0c83128d2501ddb1",
      "concept_version": 2
     },
     "cn.endo.thyroid-nodule.low-tsh-scan-first": {
@@ -1736,9 +1740,9 @@
    },
    "drive": {
     "id": "1U11Wq5DUj1tmgEpmmngQzH4YpOQ99JjM",
-    "md5": "79b0a016a522c6e3d95c5e6a2c40384f",
-    "version": 21,
-    "uploaded": "2026-12-11T20:17:10+09:00"
+    "md5": "5dabdc0a294d60450a45b55dc8101ccd",
+    "version": 22,
+    "uploaded": "2026-12-12T20:33:40+09:00"
    },
    "archive": [
     "MedKOS_학습서_내분비내과_v1_2026-09-25.pdf",
@@ -1761,12 +1765,11 @@
     "MedKOS_학습서_내분비내과_v18_2026-12-01.pdf",
     "MedKOS_학습서_내분비내과_v19_2026-12-04.pdf",
     "MedKOS_학습서_내분비내과_v20_2026-12-04.pdf",
-    "MedKOS_학습서_내분비내과_v21_2026-12-11.pdf"
+    "MedKOS_학습서_내분비내과_v21_2026-12-11.pdf",
+    "MedKOS_학습서_내분비내과_v22_2026-12-12.pdf"
    ],
    "changes": [
-    "내용 수정: 갑상샘 IHC — 콜로이드를 채우면 타이로글로불린",
-    "내용 수정: 갑상샘 여포세포 — 염색 세포를 직접 움직이는 것은 TSH",
-    "내용 수정: HHS — 첫 치료는 인슐린이 아니라 등장식염수"
+    "내용 수정: 갑상샘 여포세포 — 염색 세포를 직접 움직이는 것은 TSH"
    ]
   },
   "혈액종양내과": {
@@ -2319,9 +2322,9 @@
    "retired": "2026-11-16"
   },
   "이비인후과": {
-   "hash": "ae597be5e59510ea6ddd",
-   "version": 4,
-   "date": "2026-12-08",
+   "hash": "a4f841884b12862125f8",
+   "version": 5,
+   "date": "2026-12-12",
    "file": "MedKOS_학습서_이비인후과.pdf",
    "pages": 10,
    "template_version": 13,
@@ -2335,7 +2338,7 @@
     "cn.ent.peripheral-vertigo.timing-trigger-differentiation": {
      "title": "말초성 어지럼 — 시간·유발·청각 증상과 HINTS",
      "page": 4,
-     "concept_hash": "3ed8f9d6b7b6b977",
+     "concept_hash": "772932f9841ac3f0",
      "concept_version": 1
     },
     "cn.ent.epistaxis.stepwise-control": {
@@ -2353,17 +2356,20 @@
    },
    "drive": {
     "id": "1r8u6zkqH-vYJLmkN59WA6d6uVJwfm3FZ",
-    "md5": "a3d5c488d9d629fc6883ada655711b3d",
-    "version": 4,
-    "uploaded": "2026-12-08T16:21:48+09:00"
+    "md5": "a8f0095e8becee6b52b4ae96f7686bff",
+    "version": 5,
+    "uploaded": "2026-12-12T20:33:40+09:00"
    },
    "archive": [
     "MedKOS_학습서_이비인후과_v1_2026-11-20.pdf",
     "MedKOS_학습서_이비인후과_v2_2026-11-24.pdf",
     "MedKOS_학습서_이비인후과_v3_2026-12-07.pdf",
-    "MedKOS_학습서_이비인후과_v4_2026-12-08.pdf"
+    "MedKOS_학습서_이비인후과_v4_2026-12-08.pdf",
+    "MedKOS_학습서_이비인후과_v5_2026-12-12.pdf"
    ],
-   "changes": []
+   "changes": [
+    "내용 수정: 말초성 어지럼 — 시간·유발·청각 증상과 HINTS"
+   ]
   },
   "예방의학": {
    "hash": "344fc188780d96ab7e3e",
@@ -2714,9 +2720,9 @@
    ]
   },
   "순환기내과 2권": {
-   "hash": "07ade0bef0e49573595e",
-   "version": 9,
-   "date": "2026-12-11",
+   "hash": "db2f505190e047ec157f",
+   "version": 10,
+   "date": "2026-12-12",
    "file": "MedKOS_학습서_순환기내과_2권.pdf",
    "pages": 14,
    "template_version": 13,
@@ -2730,7 +2736,7 @@
     "cn.pulm.pulmonary-embolism.high-risk-reperfusion": {
      "title": "고위험 폐색전증 — 쇼크면 금기 확인 뒤 전신 혈전용해",
      "page": 3,
-     "concept_hash": "fdf45435edd0d884",
+     "concept_hash": "3fd720c9c8b4f682",
      "concept_version": 4
     },
     "cn.pulm.pulmonary-embolism.intermediate-high-risk-management": {
@@ -2754,9 +2760,9 @@
    },
    "drive": {
     "id": "1aDYsZNEVp6f-PXTJzQK4tjPPpgeHk2zJ",
-    "md5": "5a1b4f52e069de3341c2825ba1bc7530",
-    "version": 9,
-    "uploaded": "2026-12-11T20:17:10+09:00"
+    "md5": "ecd30566d383ab766806b2e6bb3a89bf",
+    "version": 10,
+    "uploaded": "2026-12-12T20:33:40+09:00"
    },
    "archive": [
     "MedKOS_학습서_순환기내과_2권_v1_2026-11-24.pdf",
@@ -2767,11 +2773,11 @@
     "MedKOS_학습서_순환기내과_2권_v6_2026-12-01.pdf",
     "MedKOS_학습서_순환기내과_2권_v7_2026-12-03.pdf",
     "MedKOS_학습서_순환기내과_2권_v8_2026-12-04.pdf",
-    "MedKOS_학습서_순환기내과_2권_v9_2026-12-11.pdf"
+    "MedKOS_학습서_순환기내과_2권_v9_2026-12-11.pdf",
+    "MedKOS_학습서_순환기내과_2권_v10_2026-12-12.pdf"
    ],
    "changes": [
-    "내용 갱신: 급성 대동맥박리 — 혈압보다 심박수·수축력을 먼저 (정리본 v3 → v4)",
-    "내용 갱신: 폐동맥고혈압 — 확진은 우심도자술, 심초음파는 선별 (정리본 v2 → v3)"
+    "내용 수정: 고위험 폐색전증 — 쇼크면 금기 확인 뒤 전신 혈전용해"
    ]
   },
   "내과 총론": {
@@ -2802,9 +2808,9 @@
    "retired": "2026-11-25"
   },
   "생리학": {
-   "hash": "97e4db26458768714eb1",
-   "version": 8,
-   "date": "2026-12-06",
+   "hash": "7ae73c809c6bac96dd22",
+   "version": 9,
+   "date": "2026-12-12",
    "file": "MedKOS_학습서_생리학.pdf",
    "pages": 11,
    "template_version": 13,
@@ -2890,9 +2896,9 @@
    },
    "drive": {
     "id": "1Wcq74rVUr__S67NRSD1KABELuwUPWJ_S",
-    "md5": "bb3701f1aec25de7901f73c8a9edd14b",
-    "version": 8,
-    "uploaded": "2026-12-06T11:40:38+09:00"
+    "md5": "f631f50c5d6859ec5cee4d08dc7e4ef5",
+    "version": 9,
+    "uploaded": "2026-12-12T20:33:40+09:00"
    },
    "archive": [
     "MedKOS_학습서_생리학_v1_2026-11-24.pdf",
@@ -2902,11 +2908,10 @@
     "MedKOS_학습서_생리학_v5_2026-11-29.pdf",
     "MedKOS_학습서_생리학_v6_2026-12-01.pdf",
     "MedKOS_학습서_생리학_v7_2026-12-03.pdf",
-    "MedKOS_학습서_생리학_v8_2026-12-06.pdf"
+    "MedKOS_학습서_생리학_v8_2026-12-06.pdf",
+    "MedKOS_학습서_생리학_v9_2026-12-12.pdf"
    ],
-   "changes": [
-    "새 단원: 동결절 자동능 — 미주신경이 평소 속도를 늦춘다"
-   ]
+   "changes": []
   },
   "미생물학": {
    "hash": "730d34bd46810f297233",
@@ -3043,9 +3048,9 @@
    ]
   },
   "해부·조직·발생": {
-   "hash": "b1c4c6fa9a7471d519a1",
-   "version": 4,
-   "date": "2026-12-07",
+   "hash": "355d1876691d6737ba46",
+   "version": 5,
+   "date": "2026-12-12",
    "file": "MedKOS_학습서_해부_조직_발생.pdf",
    "pages": 5,
    "template_version": 13,
@@ -3077,24 +3082,23 @@
    },
    "drive": {
     "id": "1QxrKKGvngsOWjSXA1F3R6l5xQqRK7RS7",
-    "md5": "d71069c97706bd1c6a392181e3f60b45",
-    "version": 4,
-    "uploaded": "2026-12-07T11:51:04+09:00"
+    "md5": "f01b803343a0322cc32fcffaa6626f05",
+    "version": 5,
+    "uploaded": "2026-12-12T20:33:40+09:00"
    },
    "archive": [
     "MedKOS_학습서_해부_조직_발생_v1_2026-11-25.pdf",
     "MedKOS_학습서_해부_조직_발생_v2_2026-11-30.pdf",
     "MedKOS_학습서_해부_조직_발생_v3_2026-12-06.pdf",
-    "MedKOS_학습서_해부_조직_발생_v4_2026-12-07.pdf"
+    "MedKOS_학습서_해부_조직_발생_v4_2026-12-07.pdf",
+    "MedKOS_학습서_해부_조직_발생_v5_2026-12-12.pdf"
    ],
-   "changes": [
-    "내용 갱신: 성장판 — 골절선은 비대층을, 성장은 증식층이 (정리본 v1 → v2)"
-   ]
+   "changes": []
   },
   "약리학": {
-   "hash": "31eb5c78499d7a518879",
-   "version": 4,
-   "date": "2026-12-01",
+   "hash": "351c515dd4dc086302eb",
+   "version": 5,
+   "date": "2026-12-12",
    "file": "MedKOS_학습서_약리학.pdf",
    "pages": 6,
    "template_version": 13,
@@ -3138,20 +3142,18 @@
    },
    "drive": {
     "id": "1008BrKTmm_gZRRBxNP7FHHlrhUNSmMDL",
-    "md5": "d45e1acb700b0fcfcef7d1d1c0d61fe0",
-    "version": 4,
-    "uploaded": "2026-12-01T19:10:59+09:00"
+    "md5": "cf1a00063a877c8cf7ac9f9a0ef7169f",
+    "version": 5,
+    "uploaded": "2026-12-12T20:33:40+09:00"
    },
    "archive": [
     "MedKOS_학습서_약리학_v1_2026-11-25.pdf",
     "MedKOS_학습서_약리학_v2_2026-11-26.pdf",
     "MedKOS_학습서_약리학_v3_2026-11-29.pdf",
-    "MedKOS_학습서_약리학_v4_2026-12-01.pdf"
+    "MedKOS_학습서_약리학_v4_2026-12-01.pdf",
+    "MedKOS_학습서_약리학_v5_2026-12-12.pdf"
    ],
-   "changes": [
-    "새 단원: colchicine(콜히친) — 호중구가 염증 자리로 못 가게 한다",
-    "새 단원: 빠른 나트륨통로 차단 — 0기가 늦어 QRS 가 넓어진다"
-   ]
+   "changes": []
   },
   "병리학": {
    "hash": "553792a28ea247794cce",
@@ -3198,13 +3200,13 @@
  },
  "index": {
   "file": "MedKOS_학습서_전체목차.pdf",
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "7636e7b4ddf1421998007a6c2a757e56",
+   "md5": "8e468257a82b2de1ab57c0916d1ff302",
    "version": null,
-   "uploaded": "2026-12-11T20:17:10+09:00"
+   "uploaded": "2026-12-12T20:33:40+09:00"
   }
  },
- "updated": "2026-12-11"
+ "updated": "2026-12-12"
 }

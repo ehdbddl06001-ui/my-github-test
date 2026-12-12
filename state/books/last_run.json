@@ -1,68 +1,59 @@
 {
- "started": "2026-12-11T20:08:42+09:00",
+ "started": "2026-12-12T20:27:33+09:00",
  "built": [
   "응급의학과",
-  "피부과",
-  "순환기내과 1권",
+  "정형외과",
   "순환기내과 2권",
   "내분비내과",
-  "안과",
   "외과",
   "산부인과",
-  "소아청소년과",
-  "혈액종양내과",
   "류마티스내과",
-  "감염내과",
-  "소화기내과",
-  "신경과",
-  "비뇨의학과"
- ],
- "skipped": [
-  "정형외과",
-  "정신건강의학과",
   "호흡기내과",
   "신장내과",
   "생리학",
-  "예방의학",
   "해부·조직·발생",
+  "이비인후과",
+  "약리학"
+ ],
+ "skipped": [
+  "피부과",
+  "순환기내과 1권",
+  "안과",
+  "소아청소년과",
+  "정신건강의학과",
+  "혈액종양내과",
+  "감염내과",
+  "소화기내과",
+  "신경과",
+  "예방의학",
   "알레르기내과",
   "생화학·유전",
   "면역학",
   "미생물학",
-  "이비인후과",
   "병리학",
-  "약리학"
+  "비뇨의학과"
  ],
  "failed": {},
  "retry": [],
  "previews": [],
  "validation": {
   "응급의학과": [],
-  "피부과": [],
-  "순환기내과 1권": [],
+  "정형외과": [],
   "순환기내과 2권": [],
   "내분비내과": [],
-  "안과": [],
   "외과": [],
   "산부인과": [],
-  "소아청소년과": [],
-  "혈액종양내과": [],
   "류마티스내과": [],
-  "감염내과": [],
-  "소화기내과": [],
-  "신경과": [],
-  "비뇨의학과": []
+  "호흡기내과": [],
+  "신장내과": [],
+  "생리학": [],
+  "해부·조직·발생": [],
+  "이비인후과": [],
+  "약리학": []
  },
  "notes": {
   "응급의학과": [],
-  "피부과": [
-   "마지막 쪽 내용이 적다(8%)"
-  ],
-  "순환기내과 1권": [
-   "배치 탐색 뒤에도 남은 빈 공간: 26쪽 왼쪽 단 아래가 비어 있다(빈 공간 44%)",
-   "배치 탐색 뒤에도 남은 빈 공간: 26쪽 오른쪽 단 아래가 비어 있다(빈 공간 44%)",
-   "배치 탐색 뒤에도 남은 빈 공간: 27쪽 왼쪽 단 아래가 비어 있다(빈 공간 35%)"
-  ],
+  "정형외과": [],
   "순환기내과 2권": [],
   "내분비내과": [
    "마지막 쪽 내용이 적다(5%)",
@@ -72,35 +63,29 @@
    "배치 탐색 뒤에도 남은 빈 공간: 10쪽 왼쪽 단 아래가 비어 있다(빈 공간 38%)",
    "배치 탐색 뒤에도 남은 빈 공간: 10쪽 오른쪽 단 아래가 비어 있다(빈 공간 37%)"
   ],
-  "안과": [
-   "배치 탐색 뒤에도 남은 빈 공간: 11쪽 왼쪽 단 아래가 비어 있다(빈 공간 45%)",
-   "배치 탐색 뒤에도 남은 빈 공간: 11쪽 오른쪽 단 아래가 비어 있다(빈 공간 45%)"
-  ],
   "외과": [],
   "산부인과": [
    "배치 탐색 뒤에도 남은 빈 공간: 13쪽 왼쪽 단 아래가 비어 있다(빈 공간 45%)",
    "배치 탐색 뒤에도 남은 빈 공간: 13쪽 오른쪽 단 아래가 비어 있다(빈 공간 44%)"
   ],
-  "소아청소년과": [
-   "배치 탐색 뒤에도 남은 빈 공간: 2쪽 오른쪽 단 아래가 비어 있다(빈 공간 31%)"
-  ],
-  "혈액종양내과": [
-   "배치 탐색 뒤에도 남은 빈 공간: 4쪽 오른쪽 단 아래가 비어 있다(빈 공간 31%)"
-  ],
   "류마티스내과": [
    "배치 탐색 뒤에도 남은 빈 공간: 16쪽 두 단 도식 위 좁은 띠(7%) — 좌우로 오가며 읽힌다"
   ],
-  "감염내과": [],
-  "소화기내과": [
-   "마지막 쪽 내용이 적다(1%)"
+  "호흡기내과": [
+   "마지막 쪽 내용이 적다(10%)"
   ],
-  "신경과": [
-   "배치 탐색 뒤에도 남은 빈 공간: 2쪽 왼쪽 단 아래가 비어 있다(빈 공간 50%)",
-   "배치 탐색 뒤에도 남은 빈 공간: 2쪽 오른쪽 단 아래가 비어 있다(빈 공간 45%)",
-   "배치 탐색 뒤에도 남은 빈 공간: 7쪽 왼쪽 단 아래가 비어 있다(빈 공간 30%)",
-   "배치 탐색 뒤에도 남은 빈 공간: 7쪽 오른쪽 단 아래가 비어 있다(빈 공간 45%)"
+  "신장내과": [
+   "배치 탐색 뒤에도 남은 빈 공간: 27쪽 오른쪽 단 아래가 비어 있다(빈 공간 45%)",
+   "배치 탐색 뒤에도 남은 빈 공간: 34쪽 두 단 도식 아래 좁은 띠(빈 공간 아님, 18%) — 좌우로 오가며 읽힌다"
   ],
-  "비뇨의학과": []
+  "생리학": [],
+  "해부·조직·발생": [],
+  "이비인후과": [
+   "마지막 쪽 내용이 적다(8%)"
+  ],
+  "약리학": [
+   "마지막 쪽 내용이 적다(3%)"
+  ]
  },
  "concept_errors": [
   "content/concepts/allergy/cn.allergy.anaphylaxis.im-epinephrine-first.md: [WARN] 도식 설명: diagram_notes 7줄 > 4 — 도식만으로 전달되지 않는 조건 · 예외만 남기고 기준 목록 · 수치는 표(tables) · criteria 로 옮긴다",
@@ -582,20 +567,18 @@
  ],
  "renders": {
   "응급의학과": 1,
-  "피부과": 1,
-  "순환기내과 1권": 4,
+  "정형외과": 1,
   "순환기내과 2권": 1,
   "내분비내과": 1,
-  "안과": 1,
   "외과": 1,
   "산부인과": 1,
-  "소아청소년과": 1,
-  "혈액종양내과": 7,
   "류마티스내과": 1,
-  "감염내과": 1,
-  "소화기내과": 1,
-  "신경과": 1,
-  "비뇨의학과": 1
+  "호흡기내과": 1,
+  "신장내과": 8,
+  "생리학": 1,
+  "해부·조직·발생": 1,
+  "이비인후과": 1,
+  "약리학": 1
  },
  "layout_trials": {
   "응급의학과": {
@@ -630,110 +613,37 @@
     "u-cn-em-trauma-primary-survey-next-priority-intervention#col": false
    }
   },
-  "피부과": {
+  "정형외과": {
    "mode": "measure",
-   "tried": 125,
+   "tried": 294,
    "renders": 1,
    "diagram_after_section": {
-    "u-cn-derm-seborrheic-keratosis-dermoscopy-keratinocyte-origin": 11,
-    "u-cn-derm-seborrheic-keratosis-dermoscopy-keratinocyte-origin#shrink": 1.0,
-    "u-cn-derm-seborrheic-keratosis-dermoscopy-keratinocyte-origin#pad": 0,
-    "u-cn-derm-seborrheic-keratosis-dermoscopy-keratinocyte-origin#col": true,
-    "u-cn-derm-plaque-psoriasis-systemic-choice-pregnancy-planning#fig:f1": 14,
-    "u-cn-derm-plaque-psoriasis-systemic-choice-pregnancy-planning": 25,
-    "u-cn-derm-plaque-psoriasis-systemic-choice-pregnancy-planning#shrink": 1.0,
-    "u-cn-derm-plaque-psoriasis-systemic-choice-pregnancy-planning#pad": 0,
-    "u-cn-derm-plaque-psoriasis-systemic-choice-pregnancy-planning#col": false,
-    "u-cn-derm-sweet-syndrome-diagnosis": 11,
-    "u-cn-derm-sweet-syndrome-diagnosis#shrink": 1.0,
-    "u-cn-derm-sweet-syndrome-diagnosis#pad": 14,
-    "u-cn-derm-sweet-syndrome-diagnosis#col": false,
-    "u-cn-derm-scabies-treat-with-contacts": 13,
-    "u-cn-derm-scabies-treat-with-contacts#shrink": 1.0,
-    "u-cn-derm-scabies-treat-with-contacts#pad": 14,
-    "u-cn-derm-scabies-treat-with-contacts#col": false
+    "u-cn-ortho-shoulder-dislocation-older-rotator-cuff-tear": 14,
+    "u-cn-ortho-shoulder-dislocation-older-rotator-cuff-tear#shrink": 1.0,
+    "u-cn-ortho-shoulder-dislocation-older-rotator-cuff-tear#pad": 0,
+    "u-cn-ortho-shoulder-dislocation-older-rotator-cuff-tear#col": false,
+    "u-cn-ortho-ulnar-neuropathy-localization": 13,
+    "u-cn-ortho-ulnar-neuropathy-localization#shrink": 1.0,
+    "u-cn-ortho-ulnar-neuropathy-localization#pad": 0,
+    "u-cn-ortho-ulnar-neuropathy-localization#col": false,
+    "u-cn-ortho-femoral-neck-fracture-arthroplasty-rationale": 20,
+    "u-cn-ortho-femoral-neck-fracture-arthroplasty-rationale#shrink": 0.76,
+    "u-cn-ortho-femoral-neck-fracture-arthroplasty-rationale#pad": 0,
+    "u-cn-ortho-femoral-neck-fracture-arthroplasty-rationale#col": false,
+    "u-cn-ortho-craniocervical-dislocation-no-traction-fusion": 9,
+    "u-cn-ortho-craniocervical-dislocation-no-traction-fusion#shrink": 1.0,
+    "u-cn-ortho-craniocervical-dislocation-no-traction-fusion#pad": 0,
+    "u-cn-ortho-craniocervical-dislocation-no-traction-fusion#col": true,
+    "u-cn-ortho-odontoid-fracture-diagnosis": 7,
+    "u-cn-ortho-odontoid-fracture-diagnosis#shrink": 1.0,
+    "u-cn-ortho-odontoid-fracture-diagnosis#pad": 0,
+    "u-cn-ortho-odontoid-fracture-diagnosis#col": false,
+    "u-cn-ortho-salter-harris-ii-healing-callus-cast": 9,
+    "u-cn-ortho-salter-harris-ii-healing-callus-cast#shrink": 1.0,
+    "u-cn-ortho-salter-harris-ii-healing-callus-cast#pad": 42,
+    "u-cn-ortho-salter-harris-ii-healing-callus-cast#col": false,
+    "u-cn-ortho-torus-fracture-splint-no-reduction#fig:f1": 12
    }
-  },
-  "순환기내과 1권": {
-   "mode": "measure",
-   "tried": 792,
-   "renders": 4,
-   "diagram_after_section": {
-    "u-cn-cardio-syncope-high-risk-admit": 15,
-    "u-cn-cardio-syncope-high-risk-admit#shrink": 1.0,
-    "u-cn-cardio-syncope-high-risk-admit#pad": 42,
-    "u-cn-cardio-syncope-high-risk-admit#col": false,
-    "u-cn-cardio-edema-generalized-cause": 9,
-    "u-cn-cardio-edema-generalized-cause#shrink": 1.0,
-    "u-cn-cardio-edema-generalized-cause#pad": 14,
-    "u-cn-cardio-edema-generalized-cause#col": false,
-    "u-cn-cardio-nyha-class-functional-assessment": 12,
-    "u-cn-cardio-nyha-class-functional-assessment#shrink": 1.0,
-    "u-cn-cardio-nyha-class-functional-assessment#pad": 0,
-    "u-cn-cardio-nyha-class-functional-assessment#col": true,
-    "u-cn-cardio-complete-rbbb-ecg-recognition#fig:f2": 8,
-    "u-cn-cardio-complete-lbbb-discordant-st-not-stemi": 4,
-    "u-cn-cardio-complete-lbbb-discordant-st-not-stemi#shrink": 1.0,
-    "u-cn-cardio-complete-lbbb-discordant-st-not-stemi#pad": 0,
-    "u-cn-cardio-complete-lbbb-discordant-st-not-stemi#col": false,
-    "u-cn-cardio-left-anterior-fascicular-block-ecg-recognition": 11,
-    "u-cn-cardio-left-anterior-fascicular-block-ecg-recognition#shrink": 1.0,
-    "u-cn-cardio-left-anterior-fascicular-block-ecg-recognition#pad": 42,
-    "u-cn-cardio-left-anterior-fascicular-block-ecg-recognition#col": false,
-    "u-cn-cardio-cardiac-mri-lge-pattern-etiology": 5,
-    "u-cn-cardio-cardiac-mri-lge-pattern-etiology#shrink": 1.0,
-    "u-cn-cardio-cardiac-mri-lge-pattern-etiology#pad": 0,
-    "u-cn-cardio-cardiac-mri-lge-pattern-etiology#col": false,
-    "u-cn-cardio-pericardial-restrictive-hemodynamics-catheter-differential": 14,
-    "u-cn-cardio-pericardial-restrictive-hemodynamics-catheter-differential#shrink": 0.88,
-    "u-cn-cardio-pericardial-restrictive-hemodynamics-catheter-differential#pad": 0,
-    "u-cn-cardio-pericardial-restrictive-hemodynamics-catheter-differential#col": false,
-    "u-cn-cardio-digoxin-toxicity-digoxin-fab": 13,
-    "u-cn-cardio-digoxin-toxicity-digoxin-fab#shrink": 1.0,
-    "u-cn-cardio-digoxin-toxicity-digoxin-fab#pad": 0,
-    "u-cn-cardio-digoxin-toxicity-digoxin-fab#col": false,
-    "u-cn-cardio-svt-av-nodal-blockade-response": 12,
-    "u-cn-cardio-svt-av-nodal-blockade-response#shrink": 1.0,
-    "u-cn-cardio-svt-av-nodal-blockade-response#pad": 28,
-    "u-cn-cardio-svt-av-nodal-blockade-response#col": false,
-    "u-cn-cardio-psvt-narrow-regular-tachycardia-ecg#figscale:f1": 0.85,
-    "u-cn-cardio-psvt-narrow-regular-tachycardia-ecg": 11,
-    "u-cn-cardio-psvt-narrow-regular-tachycardia-ecg#shrink": 1.0,
-    "u-cn-cardio-psvt-narrow-regular-tachycardia-ecg#pad": 28,
-    "u-cn-cardio-psvt-narrow-regular-tachycardia-ecg#col": false,
-    "u-cn-cardio-atrial-flutter-stable-rate-control-first": 16,
-    "u-cn-cardio-atrial-flutter-stable-rate-control-first#shrink": 1.0,
-    "u-cn-cardio-atrial-flutter-stable-rate-control-first#pad": 0,
-    "u-cn-cardio-atrial-flutter-stable-rate-control-first#col": false,
-    "u-cn-cardio-atrial-fibrillation-doac-nonvalvular-anticoagulation": 8,
-    "u-cn-cardio-atrial-fibrillation-doac-nonvalvular-anticoagulation#shrink": 1.0,
-    "u-cn-cardio-atrial-fibrillation-doac-nonvalvular-anticoagulation#pad": 14,
-    "u-cn-cardio-atrial-fibrillation-doac-nonvalvular-anticoagulation#col": false,
-    "u-cn-cardio-premature-ventricular-complex-ecg-recognition#figscale:f1": 0.75,
-    "u-cn-cardio-sustained-vt-wide-complex-tachycardia-management": 15,
-    "u-cn-cardio-sustained-vt-wide-complex-tachycardia-management#shrink": 1.0,
-    "u-cn-cardio-sustained-vt-wide-complex-tachycardia-management#pad": 0,
-    "u-cn-cardio-sustained-vt-wide-complex-tachycardia-management#col": false,
-    "u-cn-cardio-electrical-storm-substrate-directed-stabilization": 9,
-    "u-cn-cardio-electrical-storm-substrate-directed-stabilization#shrink": 0.76,
-    "u-cn-cardio-electrical-storm-substrate-directed-stabilization#pad": 0,
-    "u-cn-cardio-electrical-storm-substrate-directed-stabilization#col": false,
-    "u-cn-cardio-heart-failure-natriuretic-peptide-echo-diagnosis": 19,
-    "u-cn-cardio-heart-failure-natriuretic-peptide-echo-diagnosis#shrink": 1.0,
-    "u-cn-cardio-heart-failure-natriuretic-peptide-echo-diagnosis#pad": 14,
-    "u-cn-cardio-heart-failure-natriuretic-peptide-echo-diagnosis#col": false,
-    "u-cn-cardio-heart-failure-hfref-gdmt-selection": 8,
-    "u-cn-cardio-heart-failure-hfref-gdmt-selection#shrink": 0.76,
-    "u-cn-cardio-heart-failure-hfref-gdmt-selection#pad": 0,
-    "u-cn-cardio-heart-failure-hfref-gdmt-selection#col": false,
-    "u-cn-cardio-aortic-regurgitation-surgery-timing": 11,
-    "u-cn-cardio-aortic-regurgitation-surgery-timing#shrink": 0.76,
-    "u-cn-cardio-aortic-regurgitation-surgery-timing#pad": 0,
-    "u-cn-cardio-aortic-regurgitation-surgery-timing#col": false
-   },
-   "unpredicted": [
-    "62쪽 두 단 도식 아래 좁은 띠(빈 공간 아님, 8%) — 좌우로 오가며 읽힌다"
-   ]
   },
   "순환기내과 2권": {
    "mode": "measure",
@@ -789,41 +699,9 @@
     "u-cn-endo-hhs-initial-fluid-resuscitation#col": false
    }
   },
-  "안과": {
-   "mode": "measure",
-   "tried": 181,
-   "renders": 1,
-   "diagram_after_section": {
-    "u-cn-ophth-postop-endophthalmitis-tap-inject-vs-vitrectomy#fig:f1": 10,
-    "u-cn-ophth-postop-endophthalmitis-tap-inject-vs-vitrectomy": 23,
-    "u-cn-ophth-postop-endophthalmitis-tap-inject-vs-vitrectomy#shrink": 1.0,
-    "u-cn-ophth-postop-endophthalmitis-tap-inject-vs-vitrectomy#pad": 0,
-    "u-cn-ophth-postop-endophthalmitis-tap-inject-vs-vitrectomy#col": false,
-    "u-cn-ophth-crao-arteritic-workup": 14,
-    "u-cn-ophth-crao-arteritic-workup#shrink": 1.0,
-    "u-cn-ophth-crao-arteritic-workup#pad": 42,
-    "u-cn-ophth-crao-arteritic-workup#col": false,
-    "u-cn-ophth-neovascular-amd-anti-vegf": 17,
-    "u-cn-ophth-neovascular-amd-anti-vegf#shrink": 1.0,
-    "u-cn-ophth-neovascular-amd-anti-vegf#pad": 0,
-    "u-cn-ophth-neovascular-amd-anti-vegf#col": true,
-    "u-cn-ophth-chemical-burn-immediate-irrigation": 18,
-    "u-cn-ophth-chemical-burn-immediate-irrigation#shrink": 1.0,
-    "u-cn-ophth-chemical-burn-immediate-irrigation#pad": 0,
-    "u-cn-ophth-chemical-burn-immediate-irrigation#col": false,
-    "u-cn-ophth-normal-tension-glaucoma-visual-field": 12,
-    "u-cn-ophth-normal-tension-glaucoma-visual-field#shrink": 1.0,
-    "u-cn-ophth-normal-tension-glaucoma-visual-field#pad": 0,
-    "u-cn-ophth-normal-tension-glaucoma-visual-field#col": true,
-    "u-cn-ophth-crvo-neovascular-glaucoma-risk": 11,
-    "u-cn-ophth-crvo-neovascular-glaucoma-risk#shrink": 1.0,
-    "u-cn-ophth-crvo-neovascular-glaucoma-risk#pad": 0,
-    "u-cn-ophth-crvo-neovascular-glaucoma-risk#col": true
-   }
-  },
   "외과": {
    "mode": "measure",
-   "tried": 71,
+   "tried": 81,
    "renders": 1,
    "diagram_after_section": {
     "u-cn-gs-coronary-stent-noncardiac-surgery-dapt-timing": 8,
@@ -923,67 +801,6 @@
     "u-cn-obgyn-cervix-transformation-zone-squamous-metaplasia#col": false
    }
   },
-  "소아청소년과": {
-   "mode": "measure",
-   "tried": 173,
-   "renders": 1,
-   "diagram_after_section": {
-    "u-cn-peds-biliary-atresia-cholestasis-workup": 15,
-    "u-cn-peds-biliary-atresia-cholestasis-workup#shrink": 1.0,
-    "u-cn-peds-biliary-atresia-cholestasis-workup#pad": 0,
-    "u-cn-peds-biliary-atresia-cholestasis-workup#col": true,
-    "u-cn-peds-pertussis-infant-macrolide-choice": 10,
-    "u-cn-peds-pertussis-infant-macrolide-choice#shrink": 1.0,
-    "u-cn-peds-pertussis-infant-macrolide-choice#pad": 0,
-    "u-cn-peds-pertussis-infant-macrolide-choice#col": true,
-    "u-cn-peds-kawasaki-acute-ivig": 14,
-    "u-cn-peds-kawasaki-acute-ivig#shrink": 1.0,
-    "u-cn-peds-kawasaki-acute-ivig#pad": 0,
-    "u-cn-peds-kawasaki-acute-ivig#col": true,
-    "u-cn-peds-rheumatic-fever-acute-eradication": 19,
-    "u-cn-peds-rheumatic-fever-acute-eradication#shrink": 1.0,
-    "u-cn-peds-rheumatic-fever-acute-eradication#pad": 0,
-    "u-cn-peds-rheumatic-fever-acute-eradication#col": false,
-    "u-cn-peds-pyloric-stenosis-preop-resuscitation#fig:f1": 10,
-    "u-cn-peds-pyloric-stenosis-preop-resuscitation": 13,
-    "u-cn-peds-pyloric-stenosis-preop-resuscitation#shrink": 1.0,
-    "u-cn-peds-pyloric-stenosis-preop-resuscitation#pad": 0,
-    "u-cn-peds-pyloric-stenosis-preop-resuscitation#col": true,
-    "u-cn-peds-stec-hus-supportive-no-antibiotics": 14,
-    "u-cn-peds-stec-hus-supportive-no-antibiotics#shrink": 0.76,
-    "u-cn-peds-stec-hus-supportive-no-antibiotics#pad": 0,
-    "u-cn-peds-stec-hus-supportive-no-antibiotics#col": false
-   }
-  },
-  "혈액종양내과": {
-   "mode": "measure",
-   "tried": 182,
-   "renders": 7,
-   "diagram_after_section": {
-    "u-cn-onc-her2-breast-cancer-trastuzumab-baseline-echo": 13,
-    "u-cn-onc-her2-breast-cancer-trastuzumab-baseline-echo#shrink": 1.0,
-    "u-cn-onc-her2-breast-cancer-trastuzumab-baseline-echo#pad": 0,
-    "u-cn-onc-her2-breast-cancer-trastuzumab-baseline-echo#col": true,
-    "u-cn-path-testicular-tumor-ihc-seminoma-septal-lymphocytes": 9,
-    "u-cn-path-testicular-tumor-ihc-seminoma-septal-lymphocytes#shrink": 1.0,
-    "u-cn-path-testicular-tumor-ihc-seminoma-septal-lymphocytes#pad": 0,
-    "u-cn-path-testicular-tumor-ihc-seminoma-septal-lymphocytes#col": false,
-    "u-cn-path-ihc-lineage-markers-gata3-breast-urothelial-origin#fig:f1": 8,
-    "u-cn-heme-apl-immediate-atra": 10,
-    "u-cn-heme-apl-immediate-atra#shrink": 0.88,
-    "u-cn-heme-apl-immediate-atra#pad": 0,
-    "u-cn-heme-apl-immediate-atra#col": false,
-    "u-cn-neuro-glioblastoma-ring-enhancing-diagnosis": 10,
-    "u-cn-neuro-glioblastoma-ring-enhancing-diagnosis#shrink": 1.0,
-    "u-cn-neuro-glioblastoma-ring-enhancing-diagnosis#pad": 14,
-    "u-cn-neuro-glioblastoma-ring-enhancing-diagnosis#col": false
-   },
-   "unpredicted": [
-    "7쪽 두 단 도식 아래 좁은 띠(빈 공간 아님, 11%) — 좌우로 오가며 읽힌다",
-    "9쪽 왼쪽 단 아래가 비어 있다(빈 공간 37%)",
-    "9쪽 오른쪽 단 아래가 비어 있다(빈 공간 36%)"
-   ]
-  },
   "류마티스내과": {
    "mode": "measure",
    "tried": 641,
@@ -1039,89 +856,99 @@
     "u-cn-rheum-hemochromatosis-arthropathy-iron-studies#col": false
    }
   },
-  "감염내과": {
+  "호흡기내과": {
    "mode": "measure",
-   "tried": 170,
+   "tried": 61,
    "renders": 1,
    "diagram_after_section": {
-    "u-cn-pulm-community-acquired-pneumonia-curb65-site-of-care": 13,
-    "u-cn-pulm-community-acquired-pneumonia-curb65-site-of-care#shrink": 1.0,
-    "u-cn-pulm-community-acquired-pneumonia-curb65-site-of-care#pad": 28,
-    "u-cn-pulm-community-acquired-pneumonia-curb65-site-of-care#col": false,
-    "u-cn-derm-ssss-antistaphylococcal-therapy": 15,
-    "u-cn-derm-ssss-antistaphylococcal-therapy#shrink": 1.0,
-    "u-cn-derm-ssss-antistaphylococcal-therapy#pad": 0,
-    "u-cn-derm-ssss-antistaphylococcal-therapy#col": false,
-    "u-cn-id-legionella-pneumonia-urinary-antigen-diagnosis": 18,
-    "u-cn-id-legionella-pneumonia-urinary-antigen-diagnosis#shrink": 1.0,
-    "u-cn-id-legionella-pneumonia-urinary-antigen-diagnosis#pad": 0,
-    "u-cn-id-legionella-pneumonia-urinary-antigen-diagnosis#col": true,
-    "u-cn-id-bacillary-angiomatosis-kaposi-differentiation": 13,
-    "u-cn-id-bacillary-angiomatosis-kaposi-differentiation#shrink": 1.0,
-    "u-cn-id-bacillary-angiomatosis-kaposi-differentiation#pad": 0,
-    "u-cn-id-bacillary-angiomatosis-kaposi-differentiation#col": false,
-    "u-cn-id-syphilis-pregnancy-penicillin-desensitization": 9,
-    "u-cn-id-syphilis-pregnancy-penicillin-desensitization#shrink": 1.0,
-    "u-cn-id-syphilis-pregnancy-penicillin-desensitization#pad": 0,
-    "u-cn-id-syphilis-pregnancy-penicillin-desensitization#col": false,
-    "u-cn-id-cryptococcal-meningitis-csf-antigen": 9,
-    "u-cn-id-cryptococcal-meningitis-csf-antigen#shrink": 0.88,
-    "u-cn-id-cryptococcal-meningitis-csf-antigen#pad": 0,
-    "u-cn-id-cryptococcal-meningitis-csf-antigen#col": false
+    "u-cn-pulm-methemoglobinemia-mechanism": 10,
+    "u-cn-pulm-methemoglobinemia-mechanism#shrink": 1.0,
+    "u-cn-pulm-methemoglobinemia-mechanism#pad": 0,
+    "u-cn-pulm-methemoglobinemia-mechanism#col": true,
+    "u-cn-pulm-hypoxemia-hypoventilation-normal-aa-gradient": 12,
+    "u-cn-pulm-hypoxemia-hypoventilation-normal-aa-gradient#shrink": 0.88,
+    "u-cn-pulm-hypoxemia-hypoventilation-normal-aa-gradient#pad": 0,
+    "u-cn-pulm-hypoxemia-hypoventilation-normal-aa-gradient#col": false,
+    "u-cn-pulm-hypersensitivity-pneumonitis-exposure-bal-diagnosis": 9,
+    "u-cn-pulm-hypersensitivity-pneumonitis-exposure-bal-diagnosis#shrink": 1.0,
+    "u-cn-pulm-hypersensitivity-pneumonitis-exposure-bal-diagnosis#pad": 28,
+    "u-cn-pulm-hypersensitivity-pneumonitis-exposure-bal-diagnosis#col": false
    }
   },
-  "소화기내과": {
+  "신장내과": {
    "mode": "measure",
-   "tried": 87,
-   "renders": 1,
+   "tried": 401,
+   "renders": 8,
    "diagram_after_section": {
-    "u-cn-gi-crohn-disease-distribution-histology-diagnosis": 12,
-    "u-cn-gi-crohn-disease-distribution-histology-diagnosis#shrink": 1.0,
-    "u-cn-gi-crohn-disease-distribution-histology-diagnosis#pad": 28,
-    "u-cn-gi-crohn-disease-distribution-histology-diagnosis#col": false,
-    "u-cn-gs-diverticular-abscess-percutaneous-drainage": 13,
-    "u-cn-gs-diverticular-abscess-percutaneous-drainage#shrink": 1.0,
-    "u-cn-gs-diverticular-abscess-percutaneous-drainage#pad": 0,
-    "u-cn-gs-diverticular-abscess-percutaneous-drainage#col": false,
-    "u-cn-gi-secondary-bacterial-peritonitis-ascitic-criteria-ct": 12,
-    "u-cn-gi-secondary-bacterial-peritonitis-ascitic-criteria-ct#shrink": 0.88,
-    "u-cn-gi-secondary-bacterial-peritonitis-ascitic-criteria-ct#pad": 0,
-    "u-cn-gi-secondary-bacterial-peritonitis-ascitic-criteria-ct#col": false
-   }
+    "u-cn-neph-hyperkalemia-first-step": 38,
+    "u-cn-neph-hyperkalemia-first-step#shrink": 1.0,
+    "u-cn-neph-hyperkalemia-first-step#pad": 0,
+    "u-cn-neph-hyperkalemia-first-step#col": false,
+    "u-cn-neph-gitelman-syndrome-ncc-defect-hypocalciuria": 11,
+    "u-cn-neph-gitelman-syndrome-ncc-defect-hypocalciuria#shrink": 1.0,
+    "u-cn-neph-gitelman-syndrome-ncc-defect-hypocalciuria#pad": 14,
+    "u-cn-neph-gitelman-syndrome-ncc-defect-hypocalciuria#col": false,
+    "u-cn-neph-metabolic-alkalosis-urine-chloride": 14,
+    "u-cn-neph-metabolic-alkalosis-urine-chloride#shrink": 1.0,
+    "u-cn-neph-metabolic-alkalosis-urine-chloride#pad": 0,
+    "u-cn-neph-metabolic-alkalosis-urine-chloride#col": false,
+    "u-cn-physio-distal-rta-alpha-intercalated-h-secretion": 10,
+    "u-cn-physio-distal-rta-alpha-intercalated-h-secretion#shrink": 0.88,
+    "u-cn-physio-distal-rta-alpha-intercalated-h-secretion#pad": 0,
+    "u-cn-physio-distal-rta-alpha-intercalated-h-secretion#col": false,
+    "u-cn-neph-uremic-pericarditis-urgent-dialysis": 13,
+    "u-cn-neph-uremic-pericarditis-urgent-dialysis#shrink": 0.88,
+    "u-cn-neph-uremic-pericarditis-urgent-dialysis#pad": 0,
+    "u-cn-neph-uremic-pericarditis-urgent-dialysis#col": false,
+    "u-cn-immuno-kidney-transplant-rejection-antibody-mediated-c4d": 11,
+    "u-cn-immuno-kidney-transplant-rejection-antibody-mediated-c4d#shrink": 1.0,
+    "u-cn-immuno-kidney-transplant-rejection-antibody-mediated-c4d#pad": 0,
+    "u-cn-immuno-kidney-transplant-rejection-antibody-mediated-c4d#col": true,
+    "u-cn-neph-iga-nephropathy-synpharyngitic-hematuria": 17,
+    "u-cn-neph-iga-nephropathy-synpharyngitic-hematuria#shrink": 1.0,
+    "u-cn-neph-iga-nephropathy-synpharyngitic-hematuria#pad": 0,
+    "u-cn-neph-iga-nephropathy-synpharyngitic-hematuria#col": false,
+    "u-cn-neph-poststreptococcal-gn-latency-complement-diagnosis#fig:f1": 5,
+    "u-cn-neph-poststreptococcal-gn-latency-complement-diagnosis": 8,
+    "u-cn-neph-poststreptococcal-gn-latency-complement-diagnosis#shrink": 1.0,
+    "u-cn-neph-poststreptococcal-gn-latency-complement-diagnosis#pad": 0,
+    "u-cn-neph-poststreptococcal-gn-latency-complement-diagnosis#col": false,
+    "u-cn-neph-adpkd-aneurysm-screening-mra": 13,
+    "u-cn-neph-adpkd-aneurysm-screening-mra#shrink": 1.0,
+    "u-cn-neph-adpkd-aneurysm-screening-mra#pad": 0,
+    "u-cn-neph-adpkd-aneurysm-screening-mra#col": true,
+    "u-cn-neph-renal-artery-stenosis-diagnosis-clues": 17,
+    "u-cn-neph-renal-artery-stenosis-diagnosis-clues#shrink": 0.76,
+    "u-cn-neph-renal-artery-stenosis-diagnosis-clues#pad": 0,
+    "u-cn-neph-renal-artery-stenosis-diagnosis-clues#col": false,
+    "u-cn-neph-uric-acid-stone-urinary-alkalinization": 13,
+    "u-cn-neph-uric-acid-stone-urinary-alkalinization#shrink": 1.0,
+    "u-cn-neph-uric-acid-stone-urinary-alkalinization#pad": 14,
+    "u-cn-neph-uric-acid-stone-urinary-alkalinization#col": false
+   },
+   "unpredicted": [
+    "11쪽 두 단 도식 아래 좁은 띠(빈 공간 아님, 19%) — 좌우로 오가며 읽힌다",
+    "11쪽 고립된 제목: '5. '"
+   ]
   },
-  "신경과": {
+  "이비인후과": {
    "mode": "measure",
-   "tried": 120,
+   "tried": 45,
    "renders": 1,
    "diagram_after_section": {
-    "u-cn-neuro-sah-ct-negative-lumbar-puncture": 11,
-    "u-cn-neuro-sah-ct-negative-lumbar-puncture#shrink": 1.0,
-    "u-cn-neuro-sah-ct-negative-lumbar-puncture#pad": 0,
-    "u-cn-neuro-sah-ct-negative-lumbar-puncture#col": false,
-    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis": 9,
-    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis#shrink": 1.0,
-    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis#pad": 0,
-    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis#col": false,
-    "u-cn-neuro-myasthenia-gravis-achr-antibody-diagnosis": 14,
-    "u-cn-neuro-myasthenia-gravis-achr-antibody-diagnosis#shrink": 1.0,
-    "u-cn-neuro-myasthenia-gravis-achr-antibody-diagnosis#pad": 0,
-    "u-cn-neuro-myasthenia-gravis-achr-antibody-diagnosis#col": false
-   }
-  },
-  "비뇨의학과": {
-   "mode": "measure",
-   "tried": 5,
-   "renders": 1,
-   "diagram_after_section": {
-    "u-cn-uro-testis-histology-leydig-lh-target": 12,
-    "u-cn-uro-testis-histology-leydig-lh-target#shrink": 1.0,
-    "u-cn-uro-testis-histology-leydig-lh-target#pad": 14,
-    "u-cn-uro-testis-histology-leydig-lh-target#col": false
+    "u-cn-ent-hearing-loss-conductive-vs-sensorineural": 11,
+    "u-cn-ent-hearing-loss-conductive-vs-sensorineural#shrink": 1.0,
+    "u-cn-ent-hearing-loss-conductive-vs-sensorineural#pad": 14,
+    "u-cn-ent-hearing-loss-conductive-vs-sensorineural#col": false,
+    "u-cn-ent-epistaxis-stepwise-control": 8,
+    "u-cn-ent-epistaxis-stepwise-control#shrink": 1.0,
+    "u-cn-ent-epistaxis-stepwise-control#pad": 0,
+    "u-cn-ent-epistaxis-stepwise-control#col": true
    }
   }
  },
  "result": "ok",
- "finished": "2026-12-11T20:17:10+09:00",
+ "finished": "2026-12-12T20:33:40+09:00",
  "upload": {
   "result": "ok",
   "items": {
@@ -1130,129 +957,113 @@
     "status": "uploaded",
     "id": "1S7N9djypAYSmyZfPYF_aLoSKUw8qRa87",
     "kept_id": true,
-    "md5": "87731298395c5159a9c6553b9a909d38",
-    "archive": "MedKOS_학습서_응급의학과_v15_2026-12-11.pdf"
+    "md5": "a1ae305a2d852c989ef8c925922f05a7",
+    "archive": "MedKOS_학습서_응급의학과_v16_2026-12-12.pdf"
    },
-   "피부과": {
-    "file": "MedKOS_학습서_피부과.pdf",
+   "정형외과": {
+    "file": "MedKOS_학습서_정형외과.pdf",
     "status": "uploaded",
-    "id": "1br_DBTd3bQT2i9WEQ_5bhd2TZq5HPPgQ",
+    "id": "12qBQstdqUqgLRlJBJ2XqW8W79x6Vbyth",
     "kept_id": true,
-    "md5": "d6eec069d57a7d036025883f0a725d02",
-    "archive": "MedKOS_학습서_피부과_v19_2026-12-11.pdf"
-   },
-   "순환기내과 1권": {
-    "file": "MedKOS_학습서_순환기내과_1권.pdf",
-    "status": "uploaded",
-    "id": "1-IBpnsVO5zKQ0mRKWPlbVZE2u2aK_BVT",
-    "kept_id": true,
-    "md5": "d3c685962d759bb5b7e40a0b690e7588",
-    "archive": "MedKOS_학습서_순환기내과_1권_v9_2026-12-11.pdf"
+    "md5": "e4e97acbae817f3028ca8caad90b647a",
+    "archive": "MedKOS_학습서_정형외과_v30_2026-12-12.pdf"
    },
    "순환기내과 2권": {
     "file": "MedKOS_학습서_순환기내과_2권.pdf",
     "status": "uploaded",
     "id": "1aDYsZNEVp6f-PXTJzQK4tjPPpgeHk2zJ",
     "kept_id": true,
-    "md5": "5a1b4f52e069de3341c2825ba1bc7530",
-    "archive": "MedKOS_학습서_순환기내과_2권_v9_2026-12-11.pdf"
+    "md5": "ecd30566d383ab766806b2e6bb3a89bf",
+    "archive": "MedKOS_학습서_순환기내과_2권_v10_2026-12-12.pdf"
    },
    "내분비내과": {
     "file": "MedKOS_학습서_내분비내과.pdf",
     "status": "uploaded",
     "id": "1U11Wq5DUj1tmgEpmmngQzH4YpOQ99JjM",
     "kept_id": true,
-    "md5": "79b0a016a522c6e3d95c5e6a2c40384f",
-    "archive": "MedKOS_학습서_내분비내과_v21_2026-12-11.pdf"
-   },
-   "안과": {
-    "file": "MedKOS_학습서_안과.pdf",
-    "status": "uploaded",
-    "id": "1HMJrh-xHhGTmpwSB3quvZA7vY-KBH8Fm",
-    "kept_id": true,
-    "md5": "3a6538fe7269043ae9646860e1483997",
-    "archive": "MedKOS_학습서_안과_v23_2026-12-11.pdf"
+    "md5": "5dabdc0a294d60450a45b55dc8101ccd",
+    "archive": "MedKOS_학습서_내분비내과_v22_2026-12-12.pdf"
    },
    "외과": {
     "file": "MedKOS_학습서_외과.pdf",
     "status": "uploaded",
     "id": "1335KMhzaApEdEoziUFPsZh6DBWmEodmN",
     "kept_id": true,
-    "md5": "20360d989c4803bf24f86c72c2d4ad43",
-    "archive": "MedKOS_학습서_외과_v20_2026-12-11.pdf"
+    "md5": "8fca8bc1d0ea8ecb6667cd54e19eb487",
+    "archive": "MedKOS_학습서_외과_v21_2026-12-12.pdf"
    },
    "산부인과": {
     "file": "MedKOS_학습서_산부인과.pdf",
     "status": "uploaded",
     "id": "1ZcYVITkpTWEk8WTWSawn_IS-QxbuiTfL",
     "kept_id": true,
-    "md5": "4d5a81df70ab45b59e8dd66d9ad9fb1b",
-    "archive": "MedKOS_학습서_산부인과_v29_2026-12-11.pdf"
-   },
-   "소아청소년과": {
-    "file": "MedKOS_학습서_소아청소년과.pdf",
-    "status": "uploaded",
-    "id": "1LS7tpD1YghoS8oXL3bHjGwtp0umENFev",
-    "kept_id": true,
-    "md5": "3ef829a133f64e99e59209be587c508b",
-    "archive": "MedKOS_학습서_소아청소년과_v21_2026-12-11.pdf"
-   },
-   "혈액종양내과": {
-    "file": "MedKOS_학습서_혈액종양내과.pdf",
-    "status": "uploaded",
-    "id": "1deFd_j5r6G_Z3gOUIDyMxTTPxDRastUS",
-    "kept_id": true,
-    "md5": "48954cf8373a717f7ebe545e58ffa4d2",
-    "archive": "MedKOS_학습서_혈액종양내과_v16_2026-12-11.pdf"
+    "md5": "55975c2f17a838eb3d9c7791ded49527",
+    "archive": "MedKOS_학습서_산부인과_v30_2026-12-12.pdf"
    },
    "류마티스내과": {
     "file": "MedKOS_학습서_류마티스내과.pdf",
     "status": "uploaded",
     "id": "1bMn7YS1TkXeRY1yabdpincLBViYOsmjN",
     "kept_id": true,
-    "md5": "ee5d15a788488af39440d874a2af5339",
-    "archive": "MedKOS_학습서_류마티스내과_v41_2026-12-11.pdf"
+    "md5": "d4c398c1a77081e9e584cc7b530f4182",
+    "archive": "MedKOS_학습서_류마티스내과_v42_2026-12-12.pdf"
    },
-   "감염내과": {
-    "file": "MedKOS_학습서_감염내과.pdf",
+   "호흡기내과": {
+    "file": "MedKOS_학습서_호흡기내과.pdf",
     "status": "uploaded",
-    "id": "17y_t3MJ8FEmptH1TKsbhSbqOS8o6o0II",
+    "id": "1kfbGXSybqpdUuWUkM5tpLZdukpx0hXzV",
     "kept_id": true,
-    "md5": "7e85c780901006a2529a0cd168bedfe0",
-    "archive": "MedKOS_학습서_감염내과_v25_2026-12-11.pdf"
+    "md5": "a0157a292dbdb6fd159fc9a35b9cbd94",
+    "archive": "MedKOS_학습서_호흡기내과_v22_2026-12-12.pdf"
    },
-   "소화기내과": {
-    "file": "MedKOS_학습서_소화기내과.pdf",
+   "신장내과": {
+    "file": "MedKOS_학습서_신장내과.pdf",
     "status": "uploaded",
-    "id": "1SqztTnF-UsEVLXq8-YDs1IDw3swDVXIW",
+    "id": "1a1VPX8qpDc8QPrQzO853yoZlPwJrfaaf",
     "kept_id": true,
-    "md5": "f5ee23b40fcc09e2377383ae41adea71",
-    "archive": "MedKOS_학습서_소화기내과_v22_2026-12-11.pdf"
+    "md5": "60a6e5773aeb0f0fc0d43106ad5494e4",
+    "archive": "MedKOS_학습서_신장내과_v19_2026-12-12.pdf"
    },
-   "신경과": {
-    "file": "MedKOS_학습서_신경과.pdf",
+   "생리학": {
+    "file": "MedKOS_학습서_생리학.pdf",
     "status": "uploaded",
-    "id": "13qO71iHo3gubZIEyycClaE5S3p_P4IKM",
+    "id": "1Wcq74rVUr__S67NRSD1KABELuwUPWJ_S",
     "kept_id": true,
-    "md5": "cd33e38e6feb2680f3e2c4ff433a1024",
-    "archive": "MedKOS_학습서_신경과_v16_2026-12-11.pdf"
+    "md5": "f631f50c5d6859ec5cee4d08dc7e4ef5",
+    "archive": "MedKOS_학습서_생리학_v9_2026-12-12.pdf"
    },
-   "비뇨의학과": {
-    "file": "MedKOS_학습서_비뇨의학과.pdf",
+   "해부·조직·발생": {
+    "file": "MedKOS_학습서_해부_조직_발생.pdf",
     "status": "uploaded",
-    "id": "1RV2zyMBw8OO3rtrSfsIgW0Fm1Whmiu6T",
+    "id": "1QxrKKGvngsOWjSXA1F3R6l5xQqRK7RS7",
     "kept_id": true,
-    "md5": "777226687b32a51fe040d5066860c0bb",
-    "archive": "MedKOS_학습서_비뇨의학과_v8_2026-12-11.pdf"
+    "md5": "f01b803343a0322cc32fcffaa6626f05",
+    "archive": "MedKOS_학습서_해부_조직_발생_v5_2026-12-12.pdf"
+   },
+   "이비인후과": {
+    "file": "MedKOS_학습서_이비인후과.pdf",
+    "status": "uploaded",
+    "id": "1r8u6zkqH-vYJLmkN59WA6d6uVJwfm3FZ",
+    "kept_id": true,
+    "md5": "a8f0095e8becee6b52b4ae96f7686bff",
+    "archive": "MedKOS_학습서_이비인후과_v5_2026-12-12.pdf"
+   },
+   "약리학": {
+    "file": "MedKOS_학습서_약리학.pdf",
+    "status": "uploaded",
+    "id": "1008BrKTmm_gZRRBxNP7FHHlrhUNSmMDL",
+    "kept_id": true,
+    "md5": "cf1a00063a877c8cf7ac9f9a0ef7169f",
+    "archive": "MedKOS_학습서_약리학_v5_2026-12-12.pdf"
    },
    "__index__": {
     "file": "MedKOS_학습서_전체목차.pdf",
     "status": "uploaded",
     "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
     "kept_id": true,
-    "md5": "7636e7b4ddf1421998007a6c2a757e56"
+    "md5": "8e468257a82b2de1ab57c0916d1ff302"
    }
   },
-  "at": "2026-12-11T20:17:10+09:00"
+  "at": "2026-12-12T20:33:40+09:00"
  }
 }
