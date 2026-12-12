@@ -610,8 +610,11 @@ AI 랩 12주 실습 앞에 두는 입문 트랙이다. 의학통계 · 예방의
   `confidence: medium`, Claude 차례는 질문 1~2개로 끝낸다.
 - **화면** — 엔진 `constellation-3d.js`(라이브러리 없이 캔버스 2D: 끌기 회전 · 휠/핀치 확대 · 이동 · 깊이 안개 · 누르기 · 한 걸음/두 걸음 이웃 강조),
   앱 `constellation-app.js`: 🌌 지식 성좌 · 🪜 추상화 사다리(높이 = 층) · 🧭 추론 마인드맵(고른 노드나 자유 주제를 가운데, 여섯 렌즈가 축).
-  기본은 핵심 성좌(`tier`, `deg`)이며 전체 보기로 전환할 수 있다. 오늘의 추천은 `discoveries`와 기기 복습 기록을 쓰고 마인드맵은 2차 가지까지 펼친다.
+  기본 `#scope=research`는 사실 연결과 연결된 논문만 보인다. 고립 논문은 별도 토글로, 추론 마인드맵과 가설은 확장 층에서 연다.
+  `#scope=study`에서만 복습 기록을 읽고 임상·기초와 약점 단원에 직접 연결된 논문·구조 케이스를 보인다.
   딥링크 `constellation.html#node=<id>`(논문 카드의 「🌌 성좌에서 보기」). 색은 `style.css` 변수만(시험이 색 값을 막는다).
+- **연구 근거** — `constellation-research.js`는 연대기(발행 연도 미상은 전체에서만), 사실 연결 한두 걸음의 5층 집계, 유사 논문을 거쳐 의학 카드까지 가는 최단 경로를 계산한다.
+  `medkos_research_basket`에는 저장소 카드 id를 10개까지 담는다. 브리핑에는 담은 카드 사이의 사실 연결만 싣고, 논문 전송은 기존 `medkos_research.papers`와 연구 동기화를 쓴다.
 - **주제 이름 하나로**(2026-12-12) — `TOPIC_CANON`(`Obstetrics and Gynecology` → `Obstetrics & Gynecology` · `General Surgery` → `Surgery` ·
   `Hematology` · `Oncology` → `Hematology-Oncology`)이 논문 · 정리본의 주제를 한 묶음으로 모은다. 구조화학 카드는 `math_lenses` → 렌즈,
   `concepts[]` → 정리본, 본문의 문서 id · 같은 표적 → 서로, 케이스의 표적 · 약 용어가 초록에 있는 논문(보수적 · 8편까지)으로 잇는다 — 모두 사실 엣지.

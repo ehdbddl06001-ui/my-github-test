@@ -6,6 +6,7 @@
 
 노드(본문 · 초록은 싣지 않는다 — 번들 < 2 MB):
   { id, kind, title, topic, sub, year, citations, landmark, tags, x, y, z, layer, cluster, url, deg, tier }
+  논문은 트랙 전송·출처 확인용 date(스크랩 날짜), pmid, doi도 싣는다. year는 발행 연도만 쓴다.
   kind   lens(여섯 렌즈) · math(AI 기초 실험실 카드) · basic(기초 정리본) · genomics · structbio · concept · paper · prep · reasoning
   layer  0 수학 · 추론 렌즈   1 기초의학 · 유전체 · 구조   2 임상 정리본   3 논문   4 논문 준비 · 추론 마인드맵
 
@@ -770,7 +771,7 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
             errors.append(f"id 중복: {nid}")
             return
         seen.add(nid)
-        nodes.append({"id": nid, "kind": kind, "title": _short(title, 150), "topic": str(topic or ""), "sub": _short(sub, 60),
+        nodes.append({"id": nid, "kind": kind, "title": str(title) if kind == "paper" else _short(title, 150), "topic": str(topic or ""), "sub": _short(sub, 60),
                       "year": year, "citations": citations, "landmark": bool(landmark), "tags": tags or [],
                       "x": 0.0, "y": 0.0, "z": 0.0, "layer": KIND_LAYER[kind], "cluster": cluster, "url": url, "_clabel": clabel, **extra})
 
@@ -784,10 +785,12 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
     # 논문
     papers = sorted(src.get("papers") or [], key=lambda p: p["id"])
     for p in papers:
-        yr = str(p.get("pubdate") or p.get("date") or "")[:4]
+        # 스크랩 날짜가 발표 연도를 대신하면 과거 근거가 최신 논문처럼 표시된다.
+        yr = str(p.get("pubdate") or "")[:4]
         topic = canon_topic(p.get("topic"))
         node(p["id"], "paper", p.get("title") or p["id"], topic, p.get("journal", ""), "t:" + topic, topic, "papers.html?id=" + p["id"],
-             year=int(yr) if yr.isdigit() else None, citations=p.get("citations") if isinstance(p.get("citations"), int) else None,
+             date=str(p.get("date") or ""), pmid=str(p.get("pmid") or ""), doi=str(p.get("doi") or ""),
+             year=int(yr) if re.fullmatch(r"[1-9][0-9]{3}", yr) else None, citations=p.get("citations") if isinstance(p.get("citations"), int) else None,
              landmark=p.get("landmark"), tags=_tags(p))
 
     # 정리본(임상 · 기초)

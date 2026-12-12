@@ -136,3 +136,108 @@ header .howto summary,.cz-wrap :is(button,select,summary,.cz-btn){min-width:36px
   .cz-commands .cz-q:focus{min-width:160px}
   .cz-commands .cz-n{display:none}
 }
+
+/* 공간에 따라 자료와 도구를 함께 전환한다. */
+.cz-spaces{grid-column:1/-1; display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px}
+.cz-switch{display:flex; padding:3px; gap:3px; border:1px solid var(--border); border-radius:13px; background:var(--surface-2)}
+.cz-switch[hidden],.cz-wrap [hidden]{display:none}
+.cz-switch button{padding:6px 14px; background:transparent; border:1px solid transparent; font-size:.9rem; font-weight:600; border-radius:10px; color:var(--muted)}
+.cz-switch [aria-pressed=true]{background:var(--accent); color:var(--on-accent)}
+#czLayers [aria-pressed=true]{background:var(--card); border-color:var(--accent-border); color:var(--accent-ink)}
+.cz-group{border-top:1px solid var(--border-soft); padding:4px 0}
+.cz-group summary{font-size:.87rem; font-weight:600; cursor:pointer}
+.cz-group .cz-n{margin-left:4px; font-variant-numeric:tabular-nums}
+.cz-side .cz-meta,.cz-side .cz-why{font-size:.82rem; color:var(--muted)}
+.cz-wrap{row-gap:9px}
+.cz-commands{padding:0}
+@media(max-width:860px){
+  .cz-spaces{gap:5px}
+  .cz-switch{flex:1 1 100%; min-width:0}
+  .cz-switch button{flex:1; padding:5px 3px; font-size:clamp(.73rem,3.3vw,.9rem); white-space:nowrap}
+}
+
+/* 연대기와 중개의학 프로파일 */
+#czBasketBtn{margin-left:auto; gap:8px}
+#czCount{font-size:.8rem; font-variant-numeric:tabular-nums}
+.cz-time{grid-column:1/-1; display:flex; align-items:center; gap:12px; padding:6px 12px; border:1px solid var(--line); border-radius:14px; background:var(--card); font-size:.83rem; font-variant-numeric:tabular-nums}
+.cz-time label{font-weight:600}
+.cz-time output{display:inline-block; color:var(--accent-ink); min-width:6em; margin-left:5px}
+.cz-time button,.cz-transfer button{font-size:.82rem; padding:6px 10px}
+#czPlay{min-width:9.5em}
+#czNew,.cz-scrub{color:var(--muted); font-size:.8rem}
+.cz-scrub{flex:1; min-width:0; display:flex; gap:6px; align-items:center}
+.cz-scrub div{flex:1; min-width:0; position:relative; height:42px}
+#czBars{position:absolute; width:calc(100% - 12px); height:26px; top:0; left:6px; opacity:.75}
+#czYear{position:absolute; width:100%; height:36px; bottom:-9px; margin:0; cursor:pointer; accent-color:var(--accent); background:transparent; padding:0; border:0}
+.cz-years ol{max-height:280px; overflow:auto; padding-right:4px}
+.cz-years li{border-left:3px solid var(--accent-border)}
+.cz-years li b{font-size:.76rem; color:var(--accent-ink)}
+.cz-years .cz-go{display:block; width:100%; overflow-wrap:anywhere}
+.cz-profile{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; margin:8px 0}
+.cz-profile div{padding:8px 1px; border-radius:7px; display:grid; align-content:start; gap:3px; text-align:center; font-size:.72rem; line-height:1.4; word-break:keep-all}
+.cz-profile b{font-size:.96rem; line-height:20px; font-variant-numeric:tabular-nums}
+.cz-profile .has{color:var(--accent-ink); background:var(--accent-soft); border-top:4px solid var(--accent)}
+.cz-profile .gap{color:var(--muted); background:var(--surface-2); border-top:4px dashed var(--border-strong)}
+.cz-profile .gap b{font-size:.7rem}
+#czBasketStatus:empty{display:none}
+
+/* 저장소 카드만 담는 로컬 바구니 */
+#czBasket{color:var(--ink); background:var(--card); width:min(560px,94vw); max-height:88vh; max-height:88dvh; border:1px solid var(--border); box-shadow:var(--shadow); padding:18px; border-radius:18px; overscroll-behavior:contain}
+#czBasket::backdrop{background:color-mix(in srgb,var(--cz-stage-dark) 54%,transparent)}
+body:has(#czBasket[open]){overflow:hidden}
+.cz-basket-head,.cz-basket-list li,.cz-transfer{display:flex; gap:8px; justify-content:space-between; align-items:center}
+.cz-basket-head h2{margin:0; font-size:1.1rem}
+#czBasket h3{font-size:.9rem; margin:10px 0 0}
+.cz-basket-list{padding:0; margin:0; max-height:32vh; overflow:auto}
+.cz-basket-list li{border-top:1px solid var(--border-soft); padding:6px 0}
+.cz-basket-list .cz-go{overflow-wrap:anywhere; width:100%; display:block}
+.cz-transfer{flex-wrap:wrap; margin:15px 0; justify-content:flex-start}
+.cz-transfer label{font-weight:600; font-size:.9rem}
+#czTrack,#czBrief,#czManual{width:100%; max-width:100%; font-size:.88rem}
+#czManual{min-height:150px}
+#czBasket button:disabled{opacity:.6}
+@media(max-width:980px){
+  .cz-time{flex-wrap:wrap; gap:2px 6px; padding:5px 9px}
+  .cz-scrub{order:1; flex:1 1 100%}
+  #czNew{margin-left:auto}
+  .cz-time output{min-width:0}
+  .cz-time button{font-size:.78rem; padding:4px 6px}
+}
+@media(max-width:860px){
+  .cz-spaces .cz-switch:first-child{flex:1 1 auto}
+  #czLayers{order:1}
+  #czBasketBtn{font-size:.76rem; padding:5px 7px}
+  #czCount{font-size:.73rem}
+}
+@media(max-width:620px){
+  .cz-spaces{display:grid; grid-template-columns:minmax(0,1fr) auto}
+  .cz-spaces .cz-switch:first-child{grid-column:1/-1}
+  #czLayers{order:0}
+  #czBasketBtn{font-size:0; gap:0}
+  #czBasketBtn::before{content:"🧺"; font-size:.9rem}
+  #czCount{font-size:.72rem}
+  #czNew{order:2; margin:0 auto 0 0}
+  .cz-time button{order:2}
+  #czPlay{min-width:0}
+  .cz-time label{width:100%}
+  .cz-time output{float:right}
+  .cz-scrub div{height:34px}
+  #czBars{height:18px}
+  #czBasket{padding:12px}
+  .cz-profile .gap b{font-size:.63rem}
+  .cz-profile div{font-size:.65rem}
+  .cz-stage{height:49vh; min-height:300px}
+}
+@media(max-width:375px){
+  .cz-switch button{font-size:.68rem}
+  #czBasketBtn{padding-inline:3px}
+}
+
+.cz-guide{padding:10px 12px; border:1px solid var(--accent-border); border-radius:12px; background:var(--accent-soft); margin:12px 0}
+.cz-side .cz-guide h3{margin:0 0 6px; color:var(--accent-ink)}
+.cz-guide button{display:grid; gap:4px; text-align:left; width:100%; padding:9px; background:var(--card); color:var(--ink); border:1px solid var(--border); border-radius:9px; line-height:1.45; font-size:.86rem}
+.cz-guide button+button{margin-top:6px}
+.cz-guide button:hover{border-color:var(--accent)}
+.cz-guide span,.cz-guide small{font-size:.76rem; color:var(--muted)}
+.cz-guide small{color:var(--accent-ink)}
+.cz-guide strong{font-weight:600}
