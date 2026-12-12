@@ -10,8 +10,10 @@ math_lenses: [geometry, topology]
 labs: [rama, viewer]
 minutes: 25
 date: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 confidence: medium
+review_status: unreviewed
+genomics_links: [genomics-ch13]
 source: "문헌 4편(PubMed 로 번호 대조) + AlphaFold DB · RCSB 캐시(docs/assets/structbio, 2026-12-11 수집)"
 tags: [structbio, ramachandran, dihedral, contact-map]
 ---

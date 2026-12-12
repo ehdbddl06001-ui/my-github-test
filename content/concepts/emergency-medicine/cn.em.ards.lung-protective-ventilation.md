@@ -8,6 +8,7 @@ updated: 2026-10-01
 version: 3
 outline: h301            # 기본틀 슬롯(content/outline/subjects.yaml) — 해리슨 21판 301장 Acute Respiratory Distress Syndrome(응급의학과 책)
 confidence: medium
+roots: [cn.physio.hypoxemia.shunt-oxygen-unresponsive]
 review_status: unreviewed
 note_form: 2             # 판형 2(2026-09-25)
 title: "급성호흡곤란증후군 — 심장 원인 배제 뒤 첫 처치는 폐보호 환기"

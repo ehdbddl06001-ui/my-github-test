@@ -677,6 +677,33 @@ class Contract(unittest.TestCase):
         ok = self._errs(docs, concepts={"cn.ghost.nothing.here"})
         self.assertEqual(ok, [], ok)
 
+    def test_genomics_links_use_only_known_chapters_and_threads(self):
+        docs = full_docs()
+        docs[0][0]["genomics_links"] = ["genomics-ch01", "genomics-ch01"]
+        docs[-1][0]["genomics_links"] = ["genomics-p04"]
+        known = {"genomics-ch01", "genomics-p04", "sb-case-01"}
+        data, errs = E.build(self.assets, [TARGET], docs, set(), known)
+        self.assertFalse(errs)
+        self.assertEqual(data["modules"][0]["genomicsLinks"], ["genomics-ch01"])
+        self.assertEqual(data["cases"][0]["genomicsLinks"], ["genomics-p04"])
+        for bad in ("genomics-p04", ["genomics-p99"], ["sb-case-01"]):
+            docs[-1][0]["genomics_links"] = bad
+            self.assertTrue(any("genomics_links" in e for e in self._errs(docs, known=known)))
+
+    def test_pdb_reference_must_match_both_identifiers_in_cache(self):
+        # 캐시와 서지 연결만 검사한다. 고정 문헌을 장난감 표적의 메타데이터로 사용한다.
+        self.assets["toy"]["pdb"] = [{"id": "1ABC", "pmid": "26522274", "doi": "10.1016/j.jsb.2015.10.018"}]
+        line = "3. RCSB PDB 1ABC. 대표 문헌 PMID 26522274 · doi:10.1016/j.jsb.2015.10.018"
+        for row, expected in [(line, ""), (line.replace("1ABC", "2ABC"), "2ABC"),
+                              (line.replace("26522274", "7108955"), "pmid"),
+                              (line.replace("10.1016/j.jsb.2015.10.018", "10.1038/nsmb1235"), "doi")]:
+            docs = full_docs()
+            docs[-1] = (case_meta(), CASE_BODY + row, "sb-case-01.md")
+            errors = self._errs(docs)
+            self.assertEqual(len(errors), int(bool(expected)), errors)
+            if expected:
+                self.assertIn(expected, errors[0])
+
     def test_run_metrics_must_match_the_cache(self):
         assets, _ = write_assets(self.folder, cache("toy"), cache("run-sb-run-2026-0001"))
         docs = full_docs() + [(run_meta(), RUN_BODY, "sb-run-2026-0001.md")]

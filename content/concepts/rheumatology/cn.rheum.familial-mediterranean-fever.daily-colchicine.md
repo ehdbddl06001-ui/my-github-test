@@ -8,6 +8,7 @@ updated: 2026-10-21
 version: 1
 outline: h369            # 해리슨 21판 369장 Familial Mediterranean Fever and Other Hereditary Autoinflammatory Diseases
 confidence: medium
+roots: [cn.pharm.colchicine.microtubule-neutrophil]
 review_status: unreviewed
 note_form: 2            # 판형 2(2026-09-25)
 title: "가족성 지중해열 — 매일 콜히친이 아밀로이드증을 막는다"

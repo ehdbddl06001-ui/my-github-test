@@ -12,6 +12,8 @@ minutes: 30
 date: 2026-12-11
 updated: 2026-12-12
 confidence: medium
+review_status: unreviewed
+genomics_links: [genomics-ch13]
 source: "문헌 8편(PubMed 로 번호 대조). 확산의 잡음 일정 · 사후 평균 식은 교과서 수준의 정의를 그대로 계산한 것이고(위젯 `::lab diff` 가 같은 식을 쓴다), 모델의 성능 · 설계 주장은 각 논문이 말하는 범위 안에서만 적었다. 겹쳐 보기 숫자는 docs/assets/structbio 캐시에서 셈했다"
 tags: [structbio, alphafold, rosettafold, esmfold, rfdiffusion, diffusion]
 ---

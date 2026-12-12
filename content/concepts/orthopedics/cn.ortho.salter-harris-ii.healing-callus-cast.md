@@ -8,6 +8,7 @@ updated: 2026-11-09
 version: 2
 outline: ortho.pediatric         # 정형외과 손 슬롯 「소아 정형 — 성장판 손상·고관절 이형성」(해리슨 대조 대상 아님)
 confidence: medium
+roots: [cn.histo.growth-plate.hypertrophic-zone-fracture-plane, cn.anat.pediatric-bone.periosteum-physis-fracture-pattern]
 review_status: unreviewed
 note_form: 2
 title: "놓친 Salter-Harris II — 골막 신생골은 가골, 석고 고정"

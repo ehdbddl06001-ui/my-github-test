@@ -12,6 +12,8 @@ minutes: 30
 date: 2026-12-11
 updated: 2026-12-12
 confidence: medium
+review_status: unreviewed
+genomics_links: [genomics-ch17, genomics-p04]
 source: "문헌 8편(PubMed 로 번호 대조). 거리 · pLDDT · 겹쳐 보기 숫자는 docs/assets/structbio 캐시에서 셈했고, 기전 · 임상 주장은 각 논문이 말하는 범위 안에서만 적었다. 변이 해석의 임상 판단은 사람이 한다"
 tags: [structbio, alphamissense, drug-resistance, pocket, protein-design, covalent]
 ---
@@ -118,7 +120,7 @@ ABL1 의 미리스토일 주머니가 그 예다. 활성 부위가 아닌 자리
 
 ## 의학·약리학 연결
 
-- **분자 표적 치료의 내성** — 케이스 카드 둘이 실제 숫자로 되어 있다: `sb-case-01`(ABL1 T315I), `sb-case-02`(KRAS G12C). 임상에서 내성이 생겼을 때 **어느 자리의 변이인가**에 따라 다음 약이 갈린다.
+- **분자 표적 치료의 내성** — `sb-case-01`(ABL1 T315I)과 `sb-case-03`(EGFR T790M·C797S)에서 내성 자리를 비교하고, `sb-case-02`(KRAS G12C)에서 치환으로 약의 표적이 생기는 경우를 살펴본다.
 - **같은 유전자, 다른 변이, 다른 약** — KRAS G12C 에는 공유결합 억제제가 되지만 G12D · Q61H 에는 그 전략을 쓸 수 없다. 「KRAS 억제제」를 한 덩어리로 말할 수 없는 까닭이다 [4].
 - **세대 교체도 같은 구조 논리다** — EGFR 에서 1세대 → T790M 내성 → 그 문지기를 겨냥한 osimertinib → **C797S** 내성으로 이어진다 [7]. 약이 붙는 방식이 바뀔 때마다 내성이 생기는 자리도 바뀐다.
 - **유전자 변이 보고서의 VUS(의미 불명 변이)** 를 읽을 때 구조는 보조 근거다. 점수가 「병원성 가능」이어도 [2] 임상 판단은 사람이 한다.

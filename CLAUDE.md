@@ -617,6 +617,7 @@ AI 랩 12주 실습 앞에 두는 입문 트랙이다. 의학통계 · 예방의
   3D 아틀라스 병변을 여섯 번째 축으로 집계한다. 유전체·병변·연구 트랙의 용어와 구조 케이스의 유전자·변이 조합은 실제 출처와 함께 연결한다.
   **근거 피라미드**는 제목·초록의 설계 표지를 보여 준다. **교차 분야 브릿지**는 연도·설계 범위 안의 직접 연결, 공통 교량, 세 걸음 이내 최단 사실 경로를 찾는다.
   **임상 추론 랩**(`constellation-bayes.js`)은 교육용 가상 값과 조건부 독립 가정으로 두 단계 사후확률과 Pauker–Kassirer 임계치를 비교한다.
+  심장–신장 축과 표적항암제 내성 마인드맵은 확장 층에서 연다. 논문·정리본의 관찰과 렌즈로 확장한 가설을 구분한다.
   `medkos_research_basket`에는 저장소 카드 id를 10개까지 담는다. 브리핑에는 담은 카드 사이의 사실 연결만 싣고, 논문 전송은 기존 `medkos_research.papers`와 연구 동기화를 쓴다.
 - **주제 이름 하나로**(2026-12-12) — `TOPIC_CANON`(`Obstetrics and Gynecology` → `Obstetrics & Gynecology` · `General Surgery` → `Surgery` ·
   `Hematology` · `Oncology` → `Hematology-Oncology`)이 논문 · 정리본의 주제를 한 묶음으로 모은다. 구조화학 카드는 `math_lenses` → 렌즈,
@@ -646,6 +647,8 @@ AI 랩 12주 실습 앞에 두는 입문 트랙이다. 의학통계 · 예방의
 - 번들 `python pipelines/export_structbio_web.py [--check]` → `docs/structbio.js`(`window.MEDKOS_STRUCTBIO = { generated, stats, modules, cases, runs, targets, assets, lenses }`).
   좌표 · pLDDT · PAE 는 번들에 넣지 않고 **구조를 열 때만** 캐시에서 받는다(화면이 무거워지지 않게). publish.py `BUNDLES` 에서 성좌 **바로 앞**.
 - **3D 스튜디오**는 Cα 거리와 리간드 원자 반경 6.5 Å 안의 Cα를 표시한다. 실전 탭의 UniProt/PDB 조회는 결과를 메모리에만 두고 등록용 `targets.yaml` 조각을 제공한다.
+- EGFR·HBB 케이스는 예측과 실험 구조의 공통 Cα를 비교하고 PCSK9은 예측 좌표와 구간별 PAE만 읽는다. `genomics_links`로 관련 장과 열린 문제를 연다.
+  `--check`가 유전체학 id와 `RCSB PDB <번호>`로 시작하는 번호 매긴 대표 문헌의 PMID·DOI를 각각 저장소와 캐시에 대조한다.
 - **6단계 학습 모듈** `content/structbio/modules/sb-mod-NN.md`(1 기하 · 2 공진화 · 3 대칭 · 4 모델 · 5 판독 · 6 임상) ·
   **임상 케이스** `cases/sb-case-NN.md`(실제 내성 변이를 실험 구조로) · **실행 로그** `runs/sb-run-YYYY-NNNN.md`(스크립트가 만든다).
   `status: outline | full` — `full` 은 「스스로 묻기」 질문 3개 이상 + 문헌 2편 이상. 뼈대라고 표시된 것이 거짓 완성보다 낫다. 쓰는 법은 `/structbio`.
@@ -656,7 +659,7 @@ AI 랩 12주 실습 앞에 두는 입문 트랙이다. 의학통계 · 예방의
   간접 상관과 삼각 부등식 · 확산 잡음 제거).
 - **겹쳐 보기**(2026-12-12) — `::compare <기준> <비교>` 또는 구조 옆의 ⧉ 단추. `<sb3d-core>` 의 `matchResidues`(번호가 같은 잔기만 짝) →
   `kabschAlign`(Horn 1987 사원수 해 — 4×4 대칭 행렬의 가장 큰 고유벡터 · Jacobi · 늘 순수 회전이라 거울상으로 맞추지 않는다)로 비교 구조를 기준에 얹는다.
-  RMSD · 잔기별 Cα 편차 · Top 5 는 **화면이 캐시 좌표에서 그 자리에서 셈한다**(카드에 적지 않는다). 편차 색 4단계 `--sb-diff-0…3`(< 1 · 1–2.5 · 2.5–5 · > 5 Å).
+  RMSD · 잔기별 Cα 편차 · Top 5 는 **화면이 캐시 좌표에서 그 자리에서 셈한다**(카드에 인용할 때는 같은 캐시로 계산해 대조한다). 편차 색 4단계 `--sb-diff-0…3`(< 1 · 1–2.5 · 2.5–5 · > 5 Å).
   `export_structbio_web.py --check` 는 쌍이 겹칠 수 있는지만 본다(두 캐시 · 같은 표적 · 번호가 같은 잔기 3개 이상).
   필기는 `structbio-ink.js` 가 `docs/ink.js` 엔진에 붙인다(`data-ink-host="structbio"` · 서버 `functions/api/ink.js` 의 `EXAMS` · `DOC_ID_RE`).
 - **진도 · 북매 · 메모** `localStorage.medkos_structbio` → `tracks-sync.js` 의 `structbio` 영역이 암호화해 맞춘다(읽음 · 북매는 늦은 날짜로 합치고 켠 것만 번진다, 메모는 늦게 적은 쪽).

@@ -8,6 +8,7 @@ updated: 2026-12-02
 version: 4
 outline: h279            # 해리슨 21판 279장 Deep-Venous Thrombosis and Pulmonary Thromboembolism(순환기내과 책)
 confidence: medium
+roots: [cn.physio.right-ventricle.afterload-interdependence]
 review_status: unreviewed
 note_form: 2            # 판형 2(2026-09-25) — 결론·시험 단서·왜 → 혼동 → 표·도식 → 목표에 맞춘 본문
 title: "고위험 폐색전증 — 쇼크면 금기 확인 뒤 전신 혈전용해"

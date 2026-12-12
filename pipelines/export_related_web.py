@@ -58,7 +58,7 @@ STOP_TAIL = {"of", "and", "the", "in", "for", "with", "to", "vs", "versus", "or"
 
 
 def _clean(term: str) -> str:
-    return re.sub(r"\s+", " ", term.replace("-", " ")).strip().lower()
+    return re.sub(r"[\s‐‑‒–—−-]+", " ", term).strip().lower()
 
 
 @lru_cache(maxsize=2048)
@@ -106,7 +106,7 @@ def _pattern(term: str) -> re.Pattern:
     if term.isupper():                                             # 약어는 대소문자를 가린다
         return re.compile(r"(?<![A-Za-z0-9])" + re.escape(term) + r"(?![A-Za-z0-9])")
     words = [re.escape(w) for w in term.split()]
-    body = r"[\s\-]+".join(words)
+    body = r"[\s‐‑‒–—−-]+".join(words)
     return re.compile(r"(?<![a-z0-9])" + body + r"(?:s|es)?(?![a-z0-9])", re.I)
 
 

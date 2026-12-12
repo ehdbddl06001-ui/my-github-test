@@ -12,6 +12,8 @@ minutes: 30
 date: 2026-12-11
 updated: 2026-12-12
 confidence: medium
+review_status: unreviewed
+genomics_links: [genomics-ch05, genomics-ch18]
 source: "문헌 6편(PubMed 로 번호 대조). 상호정보량 · 세 스핀 모형 · 삼각 부등식 셈은 교과서 수준의 정의를 그대로 계산한 것이고(위젯 `::lab tri` 가 같은 식을 쓴다), 모델 설명은 각 논문이 말하는 범위 안에서만 적었다. pLDDT 숫자는 docs/assets/structbio 캐시에서 셈했다"
 tags: [structbio, msa, coevolution, distogram, evoformer, dca]
 ---

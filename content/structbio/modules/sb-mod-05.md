@@ -10,8 +10,10 @@ math_lenses: [prob_info, geometry]
 labs: [viewer, pae]
 minutes: 30
 date: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 confidence: medium
+review_status: unreviewed
+genomics_links: [genomics-ch13]
 source: "문헌 8편(PubMed 로 번호 대조) + AlphaFold DB v6 모델 5개의 캐시(docs/assets/structbio, 2026-12-11 수집). 본문의 pLDDT · PAE 값은 모두 그 캐시에서 셈했다"
 tags: [structbio, plddt, pae, ptm, confidence]
 ---
@@ -88,7 +90,7 @@ TM-score 는 두 구조의 전체 접힘이 얼마나 같은지를 0~1 로 재�
 ### 중요한 잔기가 낮은 곳에 있을 때 — EGFR L858, PCSK9 R46
 
 - EGFR 의 L858 은 폐암에서 가장 흔한 활성화 변이 자리 가운데 하나다. 이 모델에서 L858 의 pLDDT 는 51 이다. 바로 뒤 861~869번은 50 이하로 이어진다. 활성화 고리 — 상태에 따라 모양이 바뀌는 구간이다.
-- PCSK9 의 R46 은 pLDDT 35 다. 1~59번이 통째로 50 이하다. 실험 구조 2P4E 에서도 이 사슬은 61번부터 보인다(캐시의 2P4E 사슬 P: 61~152번).
+- PCSK9 의 R46 은 pLDDT 35 다. 1~59번이 통째로 50 이하다. `sb-case-05`에서 이 구간의 PAE를 확인해 보자. 2P4E는 캐시에 서지 정보만 있어 실험 좌표와 비교할 수 없다.
 
 두 경우 모두 「임상에서 중요한 잔기」가 「구조로 읽을 수 없는 구간」에 있다. 모델이 틀린 것이 아니라, 그 자리가 하나의 모양으로 있지 않다는 정보일 수 있다 [3, 5].
 

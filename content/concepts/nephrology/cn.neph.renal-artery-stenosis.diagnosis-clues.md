@@ -8,6 +8,7 @@ updated: 2026-11-21
 version: 1
 outline: h317           # 기본틀 슬롯(content/outline/subjects.yaml) — 22판은 289장 Renovascular Disease 에서 다룬다
 confidence: medium
+roots: [cn.physio.glomerular-hemodynamics.ace-inhibitor-bilateral-ras]
 review_status: unreviewed
 note_form: 2            # 판형 2(2026-09-25)
 title: "신동맥 협착 — ACE 억제제 뒤 크레아티닌 상승이 단서"

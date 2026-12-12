@@ -8,6 +8,7 @@ updated: 2026-11-10
 version: 1
 outline: h285
 confidence: medium
+roots: [cn.physio.hypoxemia.shunt-oxygen-unresponsive]
 review_status: unreviewed
 note_form: 2
 title: "저산소혈증 — 폐포-동맥 차가 정상이면 저환기다"
