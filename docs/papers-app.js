@@ -16,6 +16,7 @@
   var listEl = $("list"), countEl = $("count");
   var searchEl = $("search"), topicEl = $("topicFilter"), notesOnlyEl = $("notesOnly");
   var landmarkOnlyEl = $("landmarkOnly"), sortByEl = $("sortBy");
+  var studyEl = $("studyFilter"), refreshBasket = MEDKOS_BASKET.bind(listEl, PAPERS);
 
   // ── 노트 저장소(localStorage) ────────────────────────────────
   function loadNotes() {
@@ -200,7 +201,7 @@
 
   function esc(s) {
     return String(s == null ? "" : s)
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
   function section(title, text) {
     if (!text) return "";
@@ -264,14 +265,16 @@
     var link = p.url
       ? '<a class="plink" href="' + esc(p.url) + '" target="_blank" rel="noopener">PubMed 원문 →</a>' : "";
 
+    var label = studyEl.querySelector('[value="' + MEDKOS_CZ_RESEARCH.designOf(p) + '"]').textContent;
     return '<article class="paper">'
-      + '<div class="ptop"><span class="pill">' + esc(p.topic || "?") + "</span>" + landmarkBadge + dateBadge + conf + noteBadge + "</div>"
+      + '<div class="ptop"><span class="pill">' + esc(p.topic || "?") + "</span>" + landmarkBadge + dateBadge + conf + noteBadge
+      + '<span class="pill" title="' + esc(p.studyCue || "설계 표지 없음") + '">' + label + '</span></div>'
       + '<div class="ptitle">' + esc(p.title) + "</div>"
       + (meta.length ? '<div class="pmeta">' + meta.join(" · ") + "</div>" : "")
       + (authors ? '<div class="pauthors">' + esc(authors) + "</div>" : "")
       + related
       + details
-      + (link ? '<div style="margin-top:8px">' + link + "</div>" : "")
+      + '<div class="paper-actions"><button type="button" data-evidence="' + esc(p.id) + '"></button><small role="status"></small>' + link + '</div>'
       + "</article>";
   }
 
@@ -335,6 +338,7 @@
     var sortBy = sortByEl.value;
     var rows = PAPERS.filter(function (p) {
       if (ONLY) return p.id === ONLY;
+      if (studyEl.value && MEDKOS_CZ_RESEARCH.designOf(p) !== studyEl.value) return false;
       if (topic !== "__ALL__" && p.topic !== topic) return false;
       if (landmarkOnly && !p.landmark) return false;
       if (notesOnly && !(NOTES[p.id] && NOTES[p.id].text)) return false;
@@ -374,6 +378,7 @@
         + "</div>";
     }
     listEl.innerHTML = bodyHtml;
+    refreshBasket();
     var moreB = $("papersMoreBtn"), allB = $("papersAllBtn");
     if (moreB) moreB.addEventListener("click", function () { visibleLimit += PAGE_SIZE; render(); });
     if (allB) allB.addEventListener("click", function () { visibleLimit = rows.length; render(); });
@@ -414,6 +419,7 @@
   function resetAndRender() { visibleLimit = PAGE_SIZE; render(); }
   searchEl.addEventListener("input", resetAndRender);
   topicEl.addEventListener("change", resetAndRender);
+  studyEl.addEventListener("change", resetAndRender);
   notesOnlyEl.addEventListener("change", resetAndRender);
   landmarkOnlyEl.addEventListener("change", resetAndRender);
   sortByEl.addEventListener("change", resetAndRender);

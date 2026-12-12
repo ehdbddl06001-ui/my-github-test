@@ -197,6 +197,17 @@ body:has(#czBasket[open]){overflow:hidden}
 #czTrack,#czBrief,#czManual{width:100%; max-width:100%; font-size:.88rem}
 #czManual{min-height:150px}
 #czBasket button:disabled{opacity:.6}
+#czBasket:has(#czComparison:not([hidden])){width:min(960px,94vw)}
+#czBasket .cz-basket-head{position:sticky; top:0; background:var(--card); z-index:2; padding:6px 0}
+.cz-table{max-height:30vh; overflow:auto; border:1px solid var(--border); border-radius:10px}
+#czPreview{border-collapse:collapse; font-size:.8rem; text-align:left; width:100%; min-width:780px; table-layout:fixed}
+#czPreview :is(th,td){padding:8px; vertical-align:top; border-bottom:1px solid var(--border-soft); overflow-wrap:anywhere}
+#czPreview th{background:var(--surface); position:sticky; top:0}
+#czPreview th:first-child{width:4em}
+#czPreview th:nth-child(2){width:27%}
+#czPreview th:last-child{width:17%}
+.cz-exports{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0}
+.cz-exports button{flex:1 1 auto; font-size:.84rem}
 @media(max-width:980px){
   .cz-time{flex-wrap:wrap; gap:2px 6px; padding:5px 9px}
   .cz-scrub{order:1; flex:1 1 100%}

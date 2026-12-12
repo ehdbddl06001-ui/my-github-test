@@ -941,6 +941,61 @@ class JsCores(unittest.TestCase):
         core = src[src.index("/* <sb3d-core>"):src.index("/* </sb3d-core> */")]
         return self._node(core + "\nconst pdb=" + json.dumps(PDB_TEXT) + ", cif=" + json.dumps(CIF_TEXT) + ";\n" + script)
 
+    def test_contact_counts_bins_and_neighbors(self):
+        self.run_core(r"""
+const assert = require("node:assert/strict");
+const ca = [0,3,8,20].map(x=>[x,0,0]), res = [5,6,11,12];
+const grid = contactMatrix(ca, undefined, 2);
+assert.equal(grid.size, 2);
+assert.equal(grid.contactCount, 3);
+assert.deepEqual(grid.bins, [[0,1],[2,3]]);
+const [a,b,c,d] = grid.cells;
+assert.equal(a.pairs,1); assert.equal(a.contacts,1);
+assert.equal(d.contacts,0); assert.equal(d.distance,12);
+assert.equal(b.value,0.5); assert.equal(b.distance,5);
+assert.deepEqual([b.i,b.j,c.i,c.j], [1,2,2,1]);
+assert.equal(contactMatrix(ca, 7.99, 4).contactCount, 2);
+assert.deepEqual(neighbors8A(ca, res, 0).map(n=>[n.res,n.longRange,n.distance]), [[6,false,3],[11,true,8]]);
+assert.equal(neighbors8A(ca, res, 0, 7.99).length,1);
+assert.deepEqual(contactMatrix([],8,40).cells, []);
+assert.equal(contactMatrix([[0,0,0]]).contactCount,0);
+console.log("{}");
+""")
+
+    def test_delta_grid_matches_by_residue_and_preserves_sign(self):
+        self.run_core(r"""
+const assert = require("node:assert/strict");
+const model = (res,x) => ({res,ca:x.map(v=>[v,0,0])});
+const a = model([1,3,4,9],[0,2,7,12]), b = model([2,3,4,8,9],[200,10,17,300,19]);
+const g = diffContactMatrix(a.ca,b.ca,matchResidues(a,b),3);
+assert.deepEqual(g.binOf,[-1,0,1,-1,2]);
+assert.deepEqual([g.cells[1].i,g.cells[1].j,g.cells[1].reference,g.cells[1].distance],[1,2,5,7]);
+assert.equal(g.cells[1].delta,2); assert.equal(g.cells[3].delta,2); assert.equal(g.cells[5].delta,-3);
+assert.equal(diffContactMatrix(b.ca,a.ca,matchResidues(b,a),1).cells[0].delta,3);
+const moved = {res:a.res, ca:a.ca.map(p=>[3,4-p[0],7])};
+assert(diffContactMatrix(a.ca,moved.ca,matchResidues(a,moved),2).cells.every(c=>c.delta===0));
+console.log("{}");
+""")
+
+    def test_mutation_profile_is_physical_only(self):
+        self.run_core(r"""
+const assert = require("node:assert/strict");
+const t = mutationProfile("T","I",5,3.21);
+assert.deepEqual([t.deltaVolume,t.deltaHydro,t.deltaCharge,t.neighborCount,t.ligandDist],[50.6,5.2,0,5,3.21]);
+assert.match(t.hbondChange,/공여 소실.*수용 소실/);
+assert.equal(mutationProfile("E","V").deltaCharge,1);
+assert.equal(mutationProfile("C","S").ligandDist,null);
+assert.match(mutationProfile("C","S").structuralNotes.join(" "),/시스테인 소실/);
+assert.match(mutationProfile("G","P").structuralNotes.join(" "),/프롤린.*글리신/);
+assert.equal(mutationProfile("X","G"),null);
+assert.equal(Object.keys(KD).length,20);
+for (const a of Object.keys(KD)) for (const b of Object.keys(KD)) {
+  const f = mutationProfile(a,b), r = mutationProfile(b,a);
+  for (const k of ["deltaVolume","deltaHydro","deltaCharge"]) assert.equal(f[k]+r[k],0);
+}
+console.log("{}");
+""")
+
     def test_live_traces_match_pipeline(self):
         data = self.run_core(r"""
 const result = [parsePdbLite(pdb, 'A'), parsePdbLite(pdb,'B'), parseCifLite(cif,'A')];

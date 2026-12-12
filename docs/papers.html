@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 논문 스크랩</title>
-<script src="theme.js?v=90"></script>
-<link rel="stylesheet" href="style.css?v=90" />
+<script src="theme.js?v=91"></script>
+<link rel="stylesheet" href="style.css?v=91" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#f3f6fa" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -44,6 +44,12 @@
   <div class="filters">
     <input type="search" id="search" placeholder="제목·저널·초록·저자 검색…" />
     <select id="topicFilter"><option value="__ALL__">전체 주제</option></select>
+    <select id="studyFilter" aria-label="연구 설계" title="제목·초록에 나온 설계 표지로 분류">
+      <option value="">전체 설계</option><option value="guideline">가이드라인</option>
+      <option value="meta">메타</option><option value="rct">RCT</option>
+      <option value="cohort">코호트</option><option value="preclinical">전임상</option>
+      <option value="review">종설</option><option value="other">미분류</option>
+    </select>
     <select id="sortBy" title="정렬 기준">
       <option value="date">최신순</option>
       <option value="citations">인용 많은순</option>
@@ -52,6 +58,7 @@
   <div class="filters-sub">
     <label><input type="checkbox" id="landmarkOnly" /> ⭐ 고인용 논문만</label>
     <label><input type="checkbox" id="notesOnly" /> 📝 내 노트만</label>
+    <a class="paper-cz" href="constellation.html#basket=open">🧺 바구니 열기 (<span id="basketCount">0/10</span>)</a>
     <div class="filters-tools">
       <button id="exportNotesJson" title="apply_notes.py로 카드 My Ideas에 반영">🗒 노트 내보내기(.json)</button>
       <button id="exportNotesMd">📄 미리보기(.md)</button>
@@ -77,9 +84,11 @@
 
 <script src="papers.js"></script>
 <script src="related.js"></script>
-<script src="synckey.js?v=90"></script>
-<script src="tracks-sync.js?v=90"></script>
-<script src="papers-app.js?v=90"></script>
-<script src="pwa.js?v=90"></script>
+<script src="synckey.js?v=91"></script>
+<script src="tracks-sync.js?v=91"></script>
+<script src="constellation-research.js?v=91"></script>
+<script src="research-basket.js?v=91"></script>
+<script src="papers-app.js?v=91"></script>
+<script src="pwa.js?v=91"></script>
 </body>
 </html>

@@ -15,6 +15,7 @@
   var KEY = "medkos_structbio";
   var root = document.getElementById("sbRoot");
   if (!root) return;
+  var refreshBasket = MEDKOS_BASKET.bind(root, DATA.modules.concat(DATA.cases));
 
   var TOOL_NAME = { colabfold: "ColabFold", af3: "AlphaFold Server", rosettafold: "RoseTTAFold", rfdiffusion: "RFdiffusion", esmfold: "ESMFold" };
   var LENS_KO = { geometry: "기하학", algebra: "대수학", topology: "위상수학", graph: "그래프·네트워크", prob_info: "확률·정보이론", dynamics: "동역학·제어" };
@@ -662,6 +663,7 @@
   /* ───────── 3D 칸 ───────── */
   var view = null, cache = {}, activeData = null, night = false;
   var measuring = false, firstPoint = null;
+  var contact = null, mapRow = -1, mapCol = -1;
   function studio(on) {
     var side = document.getElementById("sbSide"), btn = document.getElementById("sbStudio");
     side.classList.toggle("sb-large", on);
@@ -704,9 +706,11 @@
     document.getElementById("sbReadout").hidden = true;
     document.getElementById("sbHud").textContent = "잔기 선택 · 끌어서 회전 · 휠 또는 핀치로 확대";
     showRes(null);
+    initContact(data, ST.cmp && ST.cmp.fit);
   }
   function measureStart(on) {
     firstPoint = null; measuring = on;
+    clearContact();
     view.setMeasure(null, null);
     document.getElementById("sbMeasure").setAttribute("aria-pressed", String(on));
     var box = document.getElementById("sbReadout");
@@ -719,11 +723,14 @@
     var box = document.getElementById("sbReadout");
     box.textContent = firstPoint.aa + firstPoint.res + " ↔ " + (other ? other.aa + other.res : r.comp + " 최근접 원자") +
       " · " + r.distance.toFixed(2) + " Å (Cα 기준)";
+    if (other) highlightContact(firstPoint, other);
     firstPoint = null;
   }
   function pickResidue(r) {
     showRes(r);
     if (!r) return;
+    if (!measuring) measureStart(false);
+    highlightContact(r, r);
     hud(r);
     if (!measuring) { view.focusIndex(r.i); return; }
     if (firstPoint) { finishMeasure(r); return; }
@@ -794,6 +801,9 @@
   function showRes(r) {
     var box = document.getElementById("sbRes");
     if (!box) return;
+    var inspect = document.getElementById("sbInspect");
+    inspect.hidden = !r;
+    if (r) inspect.textContent = r.aa + r.res + " · 잔기 정보 ↓";
     if (!r) { box.innerHTML = '<p class="sb-note">잔기를 누르면 여기에 나온다.</p>'; return; }
     var rows = [["잔기", esc(r.aa + r.res)], ["2차 구조", r.ss === "H" ? "α-나선" : r.ss === "E" ? "β-가닥" : "고리 · 그 밖"]];
     if (activeData && activeData.bfac && activeData.bfac[r.i] != null) rows.push(["B-factor", num(activeData.bfac[r.i]) + " Å²"]);
@@ -809,7 +819,44 @@
     }
     r.ligands.forEach(function (l) { rows.push([esc(l.name) + " 까지", l.dist + " Å (Cα 기준 최소)"]); });
     box.innerHTML = '<dl class="sb-kv">' + rows.map(function (kv) { return "<dt>" + kv[0] + "</dt><dd>" + kv[1] + "</dd>"; }).join("") + "</dl>" +
-      (r.ligands.length ? '<p class="sb-note">거리는 Cα 기준이다 — 곁사슬 원자와의 접촉은 이 값으로 말하지 않는다.</p>' : "");
+      (r.ligands.length ? '<p class="sb-note">거리는 Cα 기준이다 — 곁사슬 원자와의 접촉은 이 값으로 말하지 않는다.</p>' : "") +
+      mutationControl(r);
+  }
+  function mutationControl(r) {
+    var codes = Object.keys(V3D._core.KD).sort();
+    if (!codes.includes(r.aa)) return '<p class="sb-note">표준 아미노산에서만 치환을 비교합니다.</p>';
+    var prefix = r.aa + r.res, variants = new Set();
+    DATA.cases.forEach(function (c) {
+      if (c.targetKey === targetOf(asset(ST.view))) c.mutations.forEach(function (v) { variants.add(v); });
+    });
+    if (r.site) ((r.site.label || "").match(/[A-Z]\d+[A-Z]\b/g) || []).forEach(function (v) { variants.add(v); });
+    var chips = Array.from(variants).filter(function (v) {
+      return v.slice(0, -1) === prefix && codes.includes(v.slice(-1));
+    }).map(function (v) {
+      return '<button class="sb-b" type="button" data-mutate="' + v.slice(-1) + '">' + esc(v) + '</button>';
+    });
+    return '<div class="sb-mutation"><h3>🧬 가상 치환 비교</h3><div class="sb-labrow">' +
+      '<label>' + esc(prefix) + ' → <select class="sb-sel" id="sbMut" aria-label="치환할 아미노산" data-index="' + r.i + '">' +
+      '<option value="" disabled selected>아미노산 선택</option>' + codes.map(function (aa) {
+        return '<option value="' + aa + '">' + aa + (aa === r.aa ? " (현재)" : "") + '</option>';
+      }).join("") + '</select></label>' + chips.join("") + '</div><div id="sbProfile" role="status"></div>' +
+      '<p class="sb-note">순수 측쇄 물리화학 변화량(실제 ΔΔG·결합력·병원성은 실험 또는 전문 예측기 확인 필요)</p></div>';
+  }
+  function signed(v, digits) { return (v > 0 ? "+" : "") + num(v, digits); }
+  function updateMutation(select) {
+    var C = V3D._core, idx = +select.dataset.index, r = view.info(idx), ca = activeData.ca;
+    var near = C.neighbors8A(ca, activeData.res, idx).filter(function (n) { return n.longRange; });
+    var ligand = C.nearestLigand(ca[idx], activeData.ligands);
+    var p = C.mutationProfile(r.aa, select.value, near.length, ligand && ligand.distance);
+    if (!p) return;
+    var metrics = [["Δ부피", signed(p.deltaVolume, 1) + " Å³"], ["Δ소수성", signed(p.deltaHydro, 1)],
+      ["Δ전하", signed(p.deltaCharge, 0)], ["수소결합 변화", p.hbondChange], ["8 Å 장거리 이웃", p.neighborCount + "개"],
+      ["리간드 최소 거리", ligand ? ligand.comp + " · " + num(p.ligandDist) + " Å" : "—"]];
+    document.getElementById("sbProfile").innerHTML = '<dl class="sb-metrics">' + metrics.map(function (row) {
+      return '<div><dt>' + esc(row[0]) + '</dt><dd>' + esc(row[1]) + '</dd></div>';
+    }).join("") + '</dl>' + (p.structuralNotes.length ? '<p>' + p.structuralNotes.map(esc).join(" · ") + '</p>' : "") +
+      '<p class="sb-note">Zamyatnin 부피 · Kyte–Doolittle 지수 · pH 7.4 대표 전하. 수소결합은 공여·수용 가능성입니다. ' +
+      '이웃(서열 간격 ≥ 4)과 리간드 거리는 치환 전 구조의 Cα 기준입니다.</p>';
   }
   function paintSide(msg) {
     var a = asset(ST.view), box = document.getElementById("sbMeta");
@@ -864,6 +911,97 @@
     if (ST.mode === "sites") return '<b><i class="sb-sw mut"></i>변이</b><b><i class="sb-sw site"></i>활성 · 주머니</b><b><i class="sb-sw lig"></i>리간드</b>';
     return '<b><i class="sb-sw pl0"></i>&gt;90</b><b><i class="sb-sw pl1"></i>70~90</b><b><i class="sb-sw pl2"></i>50~70</b><b><i class="sb-sw pl3"></i>&lt;50</b><span>pLDDT</span>';
   }
+  function initContact(data, fit) {
+    var C = V3D._core, n = fit ? fit.n : data.ca.length;
+    var wrap = document.getElementById("sbContactWrap");
+    wrap.hidden = n < 2;
+    contact = null; mapRow = mapCol = -1;
+    if (wrap.hidden) return;
+    // 대각선 칸도 서로 다른 두 잔기를 잴 수 있도록 구간당 최소 두 개를 둔다.
+    var size = Math.min(40, Math.floor(n / 2));
+    contact = fit ? C.diffContactMatrix(data.ghost.ca, data.ca, fit, size) : C.contactMatrix(data.ca, 8, size);
+    document.getElementById("sbContactTitle").textContent = fit ? "Δ거리 지도" : "접촉 지도 (8 Å)";
+    document.getElementById("sbContactLegend").innerHTML = fit ?
+      '공통 잔기 ' + n + '개 · 비교 − 기준. 구간별 절댓값이 가장 큰 Δ거리입니다. ' +
+      '<b class="sb-closer">가까워짐 (−)</b> · <b class="sb-farther">벌어짐 (+)</b> · ±5 Å에서 색이 포화됩니다.' :
+      'Cα 간 8 Å 이내 ' + contact.contactCount.toLocaleString("ko-KR") +
+      '쌍 · 짙을수록 구간 내 접촉 비율이 높습니다. 대표 쌍은 두 구간에서 가장 가까운 잔기입니다.';
+    var bins = contact.bins, last = bins[size - 1];
+    document.getElementById("sbContactAxis").innerHTML = '<span>' + esc(view.info(bins[0][0]).res) + '</span><span>두 축 모두 잔기 순서 · ' +
+      size + ' × ' + size + '</span><span>' + esc(view.info(last[last.length - 1]).res) + '</span>';
+    document.getElementById("sbContactOut").textContent = "";
+    drawContact();
+  }
+  function drawContact() {
+    if (!contact) return;
+    var cv = document.getElementById("sbContact"), ctx = cv.getContext("2d"), s = contact.size, step = Math.ceil(640 / s);
+    cv.width = cv.height = s * step;
+    ctx.fillStyle = cssVar("--surface-3");
+    ctx.fillRect(0, 0, cv.width, cv.height);
+    var blue = cssVar("--sb-diff-0"), red = cssVar("--sb-diff-3");
+    contact.cells.forEach(function (cell, k) {
+      if (!cell || !cell.value) return;
+      ctx.fillStyle = contact.diff && cell.value > 0 ? red : blue;
+      ctx.globalAlpha = contact.diff ? Math.min(1, Math.abs(cell.value) / 5) : Math.pow(cell.value, 0.35);
+      ctx.fillRect(k % s * step, Math.floor(k / s) * step, step, step);
+    });
+    ctx.globalAlpha = 1;
+    if (mapRow < 0 || mapCol < 0) return;
+    ctx.strokeStyle = cssVar("--ink"); ctx.lineWidth = 2;
+    ctx.strokeRect(1, mapRow * step + 1, cv.width - 2, step - 2);
+    ctx.strokeRect(mapCol * step + 1, 1, step - 2, cv.height - 2);
+    ctx.strokeStyle = cssVar("--warn"); ctx.lineWidth = 5;
+    ctx.strokeRect(mapCol * step + 2, mapRow * step + 2, step - 4, step - 4);
+  }
+  function clearContact() {
+    ST.marks = []; view.setMarks(ST.marks);
+    if (mapRow < 0 && mapCol < 0) return;
+    mapRow = mapCol = -1;
+    document.getElementById("sbContactOut").textContent = "";
+    drawContact();
+  }
+  function highlightContact(a, b) {
+    if (!contact) return;
+    mapRow = contact.binOf[a.i]; mapCol = contact.binOf[b.i];
+    document.getElementById("sbContactOut").textContent = mapRow < 0 || mapCol < 0 ? "공통 잔기 구간 밖입니다." :
+      a.aa + a.res + (a.i === b.i ? " · 행과 열에 선택한 잔기를 표시했습니다." : " ↔ " + b.aa + b.res);
+    drawContact();
+  }
+  function selectContact(row, col) {
+    if (!contact || !view) return;
+    var cell = contact.cells[row * contact.size + col];
+    if (!cell) return;
+    measureStart(false);
+    mapRow = row; mapCol = col;
+    var i = cell.i, j = cell.j, nums = V3D._core.resNums(activeData);
+    // 숨겨 둔 저신뢰 구간에 속하더라도 양 끝점을 화면에 복원한다.
+    view.selectIndex(j); view.selectIndex(i);
+    var a = view.info(i), b = view.info(j), ruler = view.setMeasure(i, j);
+    ST.marks = [i, j].map(function (idx) { return { from:nums[idx], to:nums[idx] }; });
+    view.setMarks(ST.marks);
+    showRes(a); hud(a);
+    var msg = a.aa + a.res + " ↔ " + b.aa + b.res + " · " + num(ruler.distance) + " Å · 서열 간격 " + Math.abs(nums[i] - nums[j]) +
+      (contact.diff ? " · 기준 " + num(cell.reference) + " Å · ΔD " + signed(cell.delta, 2) + " Å" :
+        " · 구간 접촉 " + cell.contacts + "/" + cell.pairs + "쌍");
+    var out = document.getElementById("sbReadout");
+    out.hidden = false; out.textContent = msg;
+    document.getElementById("sbContactOut").textContent = msg;
+    drawContact();
+  }
+  root.addEventListener("keydown", function (e) {
+    if (e.target.id !== "sbContact" || !contact) return;
+    var arrow = { ArrowUp:[-1,0], ArrowDown:[1,0], ArrowLeft:[0,-1], ArrowRight:[0,1] }[e.key];
+    if (!arrow && e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault();
+    function clamp(x) { return Math.max(0, Math.min(x, contact.size - 1)); }
+    if (!arrow) { selectContact(clamp(mapRow), clamp(mapCol)); return; }
+    mapRow = clamp(clamp(mapRow) + arrow[0]); mapCol = clamp(clamp(mapCol) + arrow[1]);
+    var cell = contact.cells[mapRow * contact.size + mapCol];
+    document.getElementById("sbContactOut").textContent = "대표 잔기 " + view.info(cell.i).res + " ↔ " + view.info(cell.j).res;
+    drawContact();
+  });
+  new MutationObserver(function () { drawContact(); if (activeData) drawPae(); })
+    .observe(document.documentElement, { attributes:true, attributeFilter:["data-theme"] });
   function drawPae() {
     var cv = document.getElementById("sbPae"), wrap = document.getElementById("sbPaeWrap");
     if (!cv || !wrap) return;
@@ -893,6 +1031,7 @@
     if (a < 0 || b < 0 || a >= g.size || b >= g.size) return;
     var per = g.n / g.size;
     var one = { from: Math.round(a * per) + 1, to: Math.round((a + 1) * per) }, two = { from: Math.round(b * per) + 1, to: Math.round((b + 1) * per) };
+    measureStart(false);
     ST.marks = [one, two];
     if (view) view.setMarks(ST.marks);
     var out = document.getElementById("sbPaeOut");
@@ -989,7 +1128,7 @@
               sites: Mv.sites || [], dev: dev,
               ligands: (Mv.ligands || []).map(function (l) { return { comp: l.comp, name: l.name, atoms: (l.atoms || []).map(function (p) { return C.applyFit(fit, p); }) }; }),
               ghost: { ca: R.ca, ss: R.ss || "", hide: hide, ligands: R.ligands || [] } },
-      n: m.res.length, lo: lo, hi: hi, res: m.res, ib: m.ib, per: fit.perRes, rmsd: fit.rmsd, median: st.median, max: st.max, bands: bands,
+      n: m.res.length, lo: lo, hi: hi, res: m.res, ia: m.ia, ib: m.ib, per: fit.perRes, rmsd: fit.rmsd, median: st.median, max: st.max, bands: bands,
       top: st.top.map(function (q) { return { res: m.res[q], aa: (Mv.seq || "")[m.ib[q]] || "", d: fit.perRes[q] }; }),
       pl: pl, plOf: plOf, sure: sure, seqDiff: seqDiff, refShown: shown, refN: R.ca.length
     };
@@ -1304,6 +1443,28 @@
 
   /* ───────── 글 칸 ───────── */
   function stageChip(m) { return '<span class="sb-chip' + (m.status === "full" ? " ok" : "") + '">' + (m.status === "full" ? "완성" : "뼈대") + "</span>"; }
+  function targetMatrix() {
+    var rows = DATA.cases.map(function (c) {
+      var t = DATA.targets.find(function (target) { return target.key === c.targetKey; }) || {};
+      var af = asset(t.key), pair = af && af.structures.find(function (s) { return asset(s.asset.replace(/\.json$/, "")); });
+      var key = pair && pair.asset.replace(/\.json$/, ""), exp = key && asset(key);
+      var pdb = af && (af.pdb || []).find(function (p) { return p.id === (pair ? pair.pdb : af.pdbId); });
+      var resolution = exp && exp.resolution != null ? exp.resolution : pdb && pdb.resolution;
+      var name = pair ? pair.pdb : pdb ? pdb.id : (c.pdbIds || [])[0];
+      return '<tr><th scope="row"><a href="#' + esc(c.id) + '" title="' + esc(c.subtopic) + '">' + esc(c.gene || t.gene || c.id) +
+        ' 읽기</a><br><small>' + esc(t.uniprot || c.uniprot || "—") + '</small></th><td>' + (c.mutations.map(esc).join(" · ") || "—") +
+        '</td><td>' + (c.drugs.map(esc).join(", ") || "—") + '</td><td>' + esc(name || "—") + '<br>' +
+        (resolution != null ? num(resolution, 2) + " Å" : "—") + '</td><td>' + (af && af.meanPlddt != null ? num(af.meanPlddt, 1) : "—") +
+        '</td><td>' + c.concepts.length + ' / ' + (c.genomicsLinks || []).length + '</td><td>' +
+        (af ? '<button type="button" class="sb-b" data-view="' + esc(t.key) + '">3D</button>' : "—") +
+        (exp ? ' <button type="button" class="sb-b" data-cmp="' + esc(t.key + "|" + key) + '">겹쳐 보기</button>' : "") + '</td></tr>';
+    });
+    return '<div class="sb-card"><h2>📊 표적·구조약리 비교 매트릭스</h2>' +
+      '<p class="sb-note">대표 PDB의 해상도와 AlphaFold 평균 신뢰도(pLDDT)입니다. 실험 좌표가 저장된 표적은 두 구조를 겹쳐 볼 수 있습니다.</p>' +
+      '<div class="sb-matrix" tabindex="0" role="region" aria-label="표적별 구조 비교"><table><thead><tr>' +
+      '<th>유전자<br>UniProt</th><th>등록 변이</th><th>약물</th><th>대표 PDB</th><th>pLDDT</th><th>정리본 / 유전체</th><th>구조</th>' +
+      '</tr></thead><tbody>' + rows.join("") + '</tbody></table></div></div>';
+  }
   function renderLearn() {
     var p = load();
     var out = '<div class="sb-card"><div class="sb-head"><h2>📚 6단계 학습 모듈</h2><span class="sb-crumb">기하 → 공진화 → 대칭 → 모델 → 판독 → 임상</span></div><ul class="sb-list">';
@@ -1319,6 +1480,7 @@
         (c.gene ? '<span class="sb-chip">' + esc(c.gene) + "</span>" : "") +
         c.mutations.map(function (x) { return '<span class="sb-chip bad">' + esc(x) + "</span>"; }).join("") + "</div></li>";
     }).join("") + "</ul></div>";
+    out += targetMatrix();
     out += '<div class="sb-card"><h2>🧬 표적 등록부</h2><p class="sb-note">매주 목요일 06:00 KST 에 Actions 가 AlphaFold DB · RCSB 에서 구조를 다시 받는다.</p><ul class="sb-list">' +
       (DATA.targets || []).map(function (t) {
         var a = asset(t.key);
@@ -1354,6 +1516,9 @@
       (d.updated ? " · " + esc(d.updated) : "") + "</span></div>" +
       '<p class="sb-labrow"><button type="button" class="sb-b' + (p.read[d.id] ? " on" : "") + '" data-read="' + esc(d.id) + '">' +
       (p.read[d.id] ? "✔ 읽음" : "읽음으로 표시") + "</button>" +
+      (d.kind === "case" || d.kind === "module" ?
+        '<a class="sb-b" href="constellation.html#node=' + encodeURIComponent(d.id) + '">🌌 성좌에서 보기</a>' +
+        '<button class="sb-b" type="button" data-evidence="' + esc(d.id) + '"></button><small role="status"></small>' : "") +
       '<button type="button" class="sb-b' + (p.marks[d.id] ? " on" : "") + '" data-mark="' + esc(d.id) + '">' + (p.marks[d.id] ? "★ 책갈피" : "☆ 책갈피") + "</button>" +
       '<button type="button" class="sb-b sb-ink-b" data-ink="' + esc(d.id) + '" hidden>✍ 이 글에 필기</button>' +
       '<button type="button" class="sb-b" data-prompt="' + esc(d.id) + '">🤖 Claude에게 구조 해석 질문 복사</button>' +
@@ -1460,6 +1625,7 @@
       '<button class="sb-b" id="sbStudio" aria-pressed="false" title="스튜디오 크게 보기 (Esc로 닫기)">⛶ 스튜디오</button>' +
       '<button class="sb-b" id="sbNight" aria-pressed="' + night + '">🌃 다크 무대</button>' +
       '<button class="sb-b" id="sbMeasure" aria-pressed="false">📏 거리 재기</button>' +
+      '<button class="sb-b" id="sbInspect" aria-controls="sbRes" hidden>잔기 정보 ↓</button>' +
       '<button class="sb-b" id="sbPocket" aria-pressed="false" hidden>🎯 포켓 강조</button></div>' +
       '<div class="sb-stage' + (night ? " is-night" : "") + '"><canvas id="sbCanvas" tabindex="0" role="img" aria-label="단백질 3D 구조 — 끌어 돌리고 휠로 확대, 잔기를 누르면 설명"></canvas>' +
       '<div class="sb-hud" id="sbHud"></div></div>' +
@@ -1468,17 +1634,25 @@
       '<div class="sb-legend" id="sbLegend">' + legendHtml() + "</div>" +
       '<div class="sb-card sb-cmp" id="sbCmp" hidden></div>' +
       '<div class="sb-card" id="sbMeta"></div>' +
-      '<div class="sb-card" id="sbRes"><p class="sb-note">잔기를 누르면 여기에 나온다.</p></div>' +
+      '<div class="sb-card" id="sbContactWrap" hidden><h3 id="sbContactTitle"></h3>' +
+      '<p class="sb-note" id="sbContactLegend"></p>' +
+      '<canvas class="sb-pae" id="sbContact" tabindex="0" aria-labelledby="sbContactTitle" aria-describedby="sbContactHelp"></canvas>' +
+      '<div class="sb-paeax" id="sbContactAxis"></div>' +
+      '<p class="sb-note" id="sbContactHelp">칸을 누르거나 방향키로 옮겨 Enter를 누르면 대표 쌍을 3D에서 측정합니다.</p>' +
+      '<p id="sbContactOut" role="status"></p></div>' +
       '<div class="sb-card" id="sbPaeWrap" hidden><h3>PAE — 두 구간의 상대 위치</h3>' +
       '<canvas class="sb-pae" id="sbPae" aria-label="PAE 열 지도 — 칸을 누르면 3D 에서 두 구간을 강조한다"></canvas>' +
       '<div class="sb-paeax" id="sbPaeAx"></div><p class="sb-note" id="sbPaeOut">칸을 누르면 그 두 구간을 3D 에서 굵게 보여 준다.</p></div>' +
       '<div class="sb-card"><h3>잔기별 지표</h3><canvas class="sb-track" id="sbTrack"></canvas><p class="sb-note" id="sbTrackLab"></p></div>' +
+      '<div class="sb-card" id="sbRes"><p class="sb-note">잔기를 누르면 여기에 나온다.</p></div>' +
       "</div></aside>";
     cancelLive();
     if (view) view.destroy();
     activeData = null;
+    contact = null;
     document.body.classList.remove("sb-open");
     root.innerHTML = bar + '<div class="sb-split"><div>' + left + "</div>" + side + "</div>";
+    refreshBasket();
     view = null;
     dfStop();
     paintSide("");
@@ -1537,7 +1711,11 @@
     if (t.id === "sbMeasure" && view) { measureStart(!measuring); return; }
     if (t.id === "sbNearest" && firstPoint) { finishMeasure(null); return; }
     if (t.id === "sbPocket" && view) { togglePocket(t); return; }
-    if (t.dataset.cmp) { var pair = t.dataset.cmp.split("|"); openCompare(pair[0], pair[1]); return; }
+    if (t.dataset.cmp) {
+      var pair = t.dataset.cmp.split("|"); openCompare(pair[0], pair[1]);
+      if (matchMedia("(max-width:900px)").matches) document.getElementById("sbSide").scrollIntoView({block:"start"});
+      return;
+    }
     if (t.dataset.resIndex) { focusIndex(+t.dataset.resIndex); return; }
     if (t.dataset.focus) { focusRes(+t.dataset.focus); return; }
     if (t.id === "sbCmpSwap") { if (ST.cmp) openCompare(ST.cmp.mov, ST.cmp.ref); return; }
@@ -1597,6 +1775,7 @@
     }
   });
   root.addEventListener("change", function (e) {
+    if (e.target.id === "sbMut") { updateMutation(e.target); return; }
     if (e.target.id === "sbMode") { ST.mode = e.target.value; if (ST.mode !== "diff") ST.modePrev = ST.mode; if (view) view.setMode(ST.mode); paintSide(""); }
     else if (e.target.id === "raGly") drawRama();
     else if (e.target.id === "s3m") drawSe3();
@@ -1607,7 +1786,24 @@
     else if (/^tri(AB|BC|AC|IK|KJ|Mu)$/.test(e.target.id)) drawTri();
     else if (e.target.id === "dfT") { dfStop(); drawDiff(); }
   });
-  root.addEventListener("click", function (e) { if (e.target.id === "sbPae") paeClick(e); });
+  root.addEventListener("click", function (e) {
+    if (e.target.id === "sbInspect") {
+      document.getElementById("sbRes").scrollIntoView({block:"nearest"});
+      var control = document.getElementById("sbMut");
+      if (control) control.focus({preventScroll:true});
+    }
+    if (e.target.id === "sbPae") paeClick(e);
+    if (e.target.id === "sbContact" && contact) {
+      var r = e.target.getBoundingClientRect();
+      function bin(f) { return Math.min(contact.size - 1, Math.max(0, Math.floor(f * contact.size))); }
+      selectContact(bin((e.clientY - r.top) / r.height), bin((e.clientX - r.left) / r.width));
+    }
+    if (e.target.dataset.mutate) {
+      var select = document.getElementById("sbMut");
+      select.value = e.target.dataset.mutate;
+      updateMutation(select);
+    }
+  });
   window.addEventListener("hashchange", route);
   document.addEventListener("medkos:tracks-sync", function () { render(); });
 

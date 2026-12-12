@@ -151,7 +151,7 @@ var MEDKOS_CZ_RESEARCH = (function () {
   var limit = 10;
   function cleanBasket(raw, catalog) {
     return Array.from(new Set(Array.isArray(raw) ? raw : [])).filter(function (id) {
-      return catalog.has(id);
+      return typeof id === "string" && !!id.trim() && (!catalog || catalog.has(id));
     }).slice(0, limit);
   }
   function addBasket(current, ids, catalog) {
@@ -160,7 +160,60 @@ var MEDKOS_CZ_RESEARCH = (function () {
     if (merged.length > limit) return { error:"바구니는 10개까지 담을 수 있습니다. 경로에서 필요한 카드만 골라 주세요." };
     return { ids:merged, added:merged.length - current.length };
   }
+  function toggleBasket(current, id, catalog) {
+    if (current.includes(id)) return { ids:current.filter(function (key) { return key !== id; }) };
+    return addBasket(current, [id], catalog);
+  }
   function isMap(x) { return !!x && typeof x === "object" && !Array.isArray(x); }
+  function papersByYear(cards) {
+    return cards.filter(function (n) { return n.kind === "paper"; }).sort(byYear);
+  }
+  function line(s) { return s == null ? "" : String(s).replace(/[\r\n]+/g, " ").trim(); }
+  function comparisonRows(cards) {
+    var header = ["연도", "연구(저자·제목)", "저널", "설계", "표본(발췌)", "핵심 수치(발췌)", "PMID/DOI"];
+    return [header].concat(papersByYear(cards).map(function (p) {
+      var design = designOf(p), ids = [p.pmid && "PMID " + p.pmid, p.doi && "DOI " + p.doi];
+      return [p.year, [p.authorsShort, p.title].filter(Boolean).join(" · "), p.sub,
+        design !== "other" ? studyLabels[design] : "", p.sampleCue, p.statCue, ids.filter(Boolean).join(" / ")]
+        .map(function (value) { return line(value) || "—"; });
+    }));
+  }
+  function comparisonTableMd(cards) {
+    var rows = comparisonRows(cards);
+    if (rows.length === 1) return "";
+    rows.splice(1, 0, rows[0].map(function () { return "---"; }));
+    return rows.map(function (cells) {
+      return "| " + cells.map(function (s) {
+        return s.replace(/[\\|]/g, "\\$&").replace(/<(?=[A-Za-z/!])/g, "&lt;");
+      }).join(" | ") + " |";
+    }).join("\n");
+  }
+  function citationsVancouver(cards) {
+    function sentence(s) { return s && !/[.!?]$/.test(s) ? s + "." : s; }
+    return papersByYear(cards).map(function (p, i) {
+      return [i + 1 + ".", sentence(line(p.authorsShort)), sentence(line(p.title)), sentence(line(p.sub)),
+        sentence(line(p.year)), p.doi && "doi: " + line(p.doi) + ".", p.pmid && "PMID: " + line(p.pmid) + "."]
+        .filter(Boolean).join(" ");
+    }).join("\n");
+  }
+  function citationsBibtex(cards) {
+    function tex(s) {
+      return line(s).replace(/[\\{}$&#%_~^]/g, function (ch) {
+        return ({ "\\":"\\textbackslash{}", "~":"\\textasciitilde{}", "^":"\\textasciicircum{}" })[ch] || "\\" + ch;
+      });
+    }
+    return papersByYear(cards).map(function (p) {
+      var author = line(p.authorsShort), more = / et al\.$/.test(author);
+      var fields = {
+        author:author && "{" + tex(author.replace(/ et al\.$/, "")) + "}" + (more ? " and others" : ""),
+        title:p.title && "{" + tex(p.title) + "}", journal:tex(p.sub), year:tex(p.year), doi:tex(p.doi), pmid:tex(p.pmid)
+      };
+      return "@article{" + p.id.replace(/[^a-zA-Z0-9_]/g, "_") + ",\n" +
+        Object.keys(fields).filter(function (k) { return fields[k]; }).map(function (k) {
+          return "  " + k + " = {" + fields[k] + "}";
+        }).join(",\n") + "\n}";
+    }).join("\n\n");
+  }
   function transfer(state, track, cards, now) {
     if (!track || track.kind !== "prep" || !isMap(state) || (state.papers != null && !isMap(state.papers))) return null;
     var tid = track.id, papers = Object.assign({}, state.papers);
@@ -185,7 +238,7 @@ var MEDKOS_CZ_RESEARCH = (function () {
   function briefing(index, ids) {
     var cards = cleanBasket(ids, index.by).map(function (id) { return index.by.get(id); });
     var selected = new Set(cards.map(function (n) { return n.id; }));
-    var papers = cards.filter(function (n) { return n.kind === "paper"; }).sort(byYear);
+    var papers = papersByYear(cards);
     var lines = ["[MedKOS 다중 근거 연구 브리핑]", "선택한 카드 " + cards.length + "개"];
     cards.forEach(function (n) {
       lines.push("- [" + n.id + "] " + n.title + (n.kind === "reasoning" ? " (검증 전 추론)" : ""));
@@ -299,8 +352,10 @@ var MEDKOS_CZ_RESEARCH = (function () {
   }
   /* </cz-research-core> */
   return { crossBridge:crossBridge, specialDomains:specialDomains, studyLabels:studyLabels, designOf:designOf, studyCounts:studyCounts,
+           comparisonRows:comparisonRows, comparisonTableMd:comparisonTableMd,
+           citationsVancouver:citationsVancouver, citationsBibtex:citationsBibtex,
            medicalKinds:medicalKinds, medicalPaths:medicalPaths, yearRange:yearRange, playbackYears:playbackYears, factIndex:factIndex, coverage:coverage, chronology:chronology, paperInfo:paperInfo,
-           cleanBasket:cleanBasket, addBasket:addBasket, transfer:transfer, briefing:briefing, gaps:gaps, layerCounts:layerCounts,
+           cleanBasket:cleanBasket, addBasket:addBasket, toggleBasket:toggleBasket, transfer:transfer, briefing:briefing, gaps:gaps, layerCounts:layerCounts,
            projectGraph: projectGraph, studyNeighbors: studyNeighbors, edgeGroup: edgeGroup,
            groupNames: groupNames, layerNames: layerNames, byYear: byYear };
 })();

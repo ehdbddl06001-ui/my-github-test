@@ -149,7 +149,7 @@
   }
   function saveLocal(st, touchDetail) {
     st.meta = computeMeta(st);
-    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { return null; }
     if (SYNC && SYNC.touch && touchDetail !== false) SYNC.touch("research", touchDetail || {});
     return st;
   }
@@ -324,6 +324,60 @@
     root.innerHTML = html;
   }
 
+  // 바구니에 논문이 있을 때만 경량 성좌 번들을 읽는다. 오프라인에서 피드만 방문한 경우 논문 캐시도 활용한다.
+  var basketLoading = false, basketIndex;
+  function basketPapers() {
+    return MEDKOS_BASKET.ids().map(function (pid) { return basketIndex && basketIndex.get(pid); }).filter(Boolean);
+  }
+  function showImport() {
+    var button = document.getElementById("rsImport");
+    if (!button) return;
+    button.hidden = true;
+    if (!MEDKOS_BASKET.ids().some(function (pid) { return /^paper-\d/.test(pid); })) return;
+    if (basketIndex) {
+      var n = basketPapers().length;
+      button.hidden = !n;
+      button.textContent = "🧺 성좌 바구니 논문 " + n + "편 가져오기";
+    } else if (!basketLoading) {
+      basketLoading = true;
+      function fetchCards(file) {
+        var script = document.createElement("script");
+        script.src = file;
+        script.onload = function () {
+          var nodes = window.MEDKOS_CONSTELLATION ? window.MEDKOS_CONSTELLATION.nodes :
+            window.PAPERS.map(function (p) { return { id:p.id, title:p.title, date:p.date, kind:"paper" }; });
+          basketIndex = new Map(nodes.filter(function (p) { return p.kind === "paper"; }).map(function (p) { return [p.id, p]; }));
+          basketLoading = false;
+          showImport();
+        };
+        script.onerror = function () {
+          if (file === "constellation.js") { fetchCards("papers.js"); return; }
+          basketLoading = false;
+          var status = document.getElementById("rsImportStatus");
+          if (status) status.textContent = "바구니의 논문 정보를 불러올 수 없습니다. 연결되면 다시 시도합니다.";
+        };
+        document.head.appendChild(script);
+      }
+      fetchCards("constellation.js");
+    }
+  }
+  function importPapers(id) {
+    var change;
+    try {
+      var state = JSON.parse(localStorage.getItem(KEY) || "{}");
+      change = MEDKOS_CZ_RESEARCH.transfer(state, { kind:"prep", id:id }, basketPapers(), new Date().toISOString());
+      if (!change || (change.added.length && !saveLocal(change.state, false))) throw new Error();
+    } catch (e) {
+      document.getElementById("rsImportStatus").textContent = "트랙을 읽거나 저장하지 못했습니다.";
+      return;
+    }
+    if (SYNC && SYNC.touch) change.added.forEach(function (pid) {
+      SYNC.touch("research", { trackId:id, paperId:pid, deleted:false });
+    });
+    if (change.added.length) renderDetail(id);
+    document.getElementById("rsImportStatus").textContent = change.added.length ?
+      "논문 " + change.added.length + "편을 추가했습니다." : "새로 가져올 논문이 없습니다. 기존 메모를 유지합니다.";
+  }
   function renderDetail(id) {
     var tr = trackOf(id);
     if (!tr) { location.hash = ""; return; }
@@ -340,6 +394,7 @@
     var topBar = '<div class="rs-topbar">' +
       '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center">' +
         '<button type="button" data-rs-go="">← 4트랙 보드</button>' +
+        '<a class="rs-pill" href="constellation.html#node=' + encodeURIComponent(id) + '">🌌 성좌에서 연구 지형 보기</a>' +
         '<div class="rs-tabs">' + (DATA.tracks || []).map(function (x) {
           return '<button type="button" class="rs-tab' + (x.id === id ? " on" : "") + '" data-rs-go="' + esc(x.id) + '">트랙 ' + x.track + (x.priority === "main" ? " ⭐" : "") + "</button>";
         }).join("") + "</div>" +
@@ -433,6 +488,7 @@
 
     var savedHtml = '<section class="rs-box"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px">' +
       '<h3 style="margin:0">📎 담은 논문 (' + savedIds.length + ')</h3><a class="rs-pill" href="papers.html" style="text-decoration:none">📄 논문 피드에서 추가 →</a></div>' +
+      '<button type="button" id="rsImport" data-track="' + esc(id) + '" hidden></button><div id="rsImportStatus" class="muted" role="status"></div>' +
       (savedIds.length
         ? '<div class="rs-saved-list">' + savedIds.map(function (pid) {
             var it = savedMap[pid];
@@ -448,6 +504,7 @@
       '<h3 style="margin:14px 0 6px; font-size:.94rem">🔗 연결된 자료</h3><div class="rs-res-links">' + mdBlock(tr.resources) + "</div></section>";
 
     root.innerHTML = topBar + headCard + '<div class="rs-detail"><div class="rs-main">' + boardCard + threadHtml + '</div><aside class="rs-side">' + missionsHtml + msHtml + savedHtml + "</aside></div>";
+    showImport();
   }
 
   function route() {
@@ -458,6 +515,7 @@
 
   if (root) {
     root.addEventListener("click", function (e) {
+      if (e.target.id === "rsImport") { importPapers(e.target.dataset.track); return; }
       var go = e.target.closest("[data-rs-go]");
       if (go) {
         var target = go.getAttribute("data-rs-go") || "";
@@ -587,6 +645,8 @@
   });
 
   if (root) {
+    MEDKOS_BASKET.observe(showImport);
+    window.addEventListener("online", showImport);
     window.addEventListener("hashchange", route);
     route();
   }

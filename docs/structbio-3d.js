@@ -339,6 +339,90 @@ var MEDKOS_SB3D = (function () {
     return { start: ca[a], end: end, distance: dist(ca[a], end), comp: hit && hit.comp };
   }
 
+  // 상삼각의 서로 다른 쌍만 한 번씩 센다. 전체 n² 배열 대신 칸마다 실제 대표 쌍 하나를 보관한다.
+  // i,j는 항상 화면에 그린 구조(겹칠 때 Mov)의 인덱스다. 행과 열을 바꾸면 i와 j도 바뀐다.
+  function pairGrid(ca, indices, gridSize, cutoff, refCa, refIndices) {
+    var n = indices.length, size = Math.min(n, Math.max(1, Math.floor(gridSize || 40)));
+    var cells = new Array(size * size).fill(null), bins = [], count = 0;
+    var binOf = ca.map(function () { return -1; });
+    indices.forEach(function (i, k) {
+      var bin = Math.floor(k * size / n);
+      binOf[i] = bin;
+      if (!bins[bin]) bins[bin] = [];
+      bins[bin].push(i);
+    });
+    for (var u = 0; u < n; u++) {
+      var i = indices[u];
+      for (var v = u + 1; v < n; v++) {
+        var j = indices[v], at = binOf[i] * size + binOf[j], d = dist(ca[i], ca[j]);
+        var ref = refCa ? dist(refCa[refIndices[u]], refCa[refIndices[v]]) : null;
+        var delta = refCa ? d - ref : null;
+        var cell = cells[at];
+        if (!cell) cell = cells[at] = { pairs:0, contacts:0 };
+        cell.pairs++;
+        if (d <= cutoff) { cell.contacts++; count++; }
+        // 접촉 지도는 최단 거리 쌍, 차이 지도는 절대 변화가 가장 큰 쌍(부호 유지).
+        if (cell.pairs === 1 || (refCa ? Math.abs(delta) > Math.abs(cell.delta) : d < cell.distance)) {
+          cell.i = i; cell.j = j; cell.distance = d; cell.reference = ref; cell.delta = delta;
+        }
+      }
+    }
+    cells.forEach(function (cell, k) {
+      if (!cell) return;
+      var row = Math.floor(k / size), col = k % size;
+      if (row > col) return;
+      cell.value = refCa ? cell.delta : cell.contacts / cell.pairs;
+      if (row < col) cells[col * size + row] = Object.assign({}, cell, { i:cell.j, j:cell.i });
+    });
+    return { size:size, bins:bins, binOf:binOf, cells:cells, contactCount:count, cutoff:cutoff, diff:!!refCa };
+  }
+  function contactMatrix(ca, cutoff, gridSize) {
+    return pairGrid(ca, ca.map(function (_, i) { return i; }), gridSize, cutoff == null ? 8 : cutoff);
+  }
+  function diffContactMatrix(refCa, movCa, matchedPairs, gridSize) {
+    return pairGrid(movCa, matchedPairs.ib, gridSize, 8, refCa, matchedPairs.ia);
+  }
+  function neighbors8A(ca, res, idx, cutoff) {
+    if (!ca[idx]) return [];
+    var nums = resNums({ ca:ca, res:res }), list = [];
+    ca.forEach(function (point, j) {
+      if (j === idx) return;
+      var d = dist(ca[idx], point), gap = Math.abs(nums[j] - nums[idx]);
+      if (d <= (cutoff == null ? 8 : cutoff)) list.push({ i:j, res:nums[j], distance:d, gap:gap, longRange:gap >= 4 });
+    });
+    return list.sort(function (a,b) { return a.distance - b.distance || a.i - b.i; });
+  }
+
+  // Zamyatnin 아미노산 부피(Å³). 같은 주사슬 항은 차에서 상쇄된다.
+  var VOLUME = { A:88.6, R:173.4, N:114.1, D:111.1, C:108.5, Q:143.8, E:138.4, G:60.1, H:153.2, I:166.7,
+                 L:166.7, K:168.6, M:162.9, F:189.9, P:112.7, S:89.0, T:116.1, W:227.8, Y:193.6, V:140.0 };
+  // pH 7.4의 대표 이온화 상태(히스티딘 중성). 측쇄 N/O의 공여·수용 능력과 약한 티올 공여만 분류.
+  function sideChain(aa) {
+    return { charge:"KR".includes(aa) ? 1 : "DE".includes(aa) ? -1 : 0,
+             donor:"RKNQHSTYWC".includes(aa), acceptor:"DENQHSTY".includes(aa), aromatic:"FWHY".includes(aa) };
+  }
+  function mutationProfile(wtAa, mutAa, neighborCount, ligandDist) {
+    var wt = String(wtAa).toUpperCase(), mut = String(mutAa).toUpperCase();
+    if (VOLUME[wt] == null || VOLUME[mut] == null) return null;
+    var a = sideChain(wt), b = sideChain(mut), notes = [], bonds = [];
+    var volume = Math.round((VOLUME[mut] - VOLUME[wt]) * 10) / 10;
+    var hydroDelta = Math.round((KD[mut] - KD[wt]) * 10) / 10;
+    if (a.donor !== b.donor) bonds.push("공여 " + (b.donor ? "추가" : "소실"));
+    if (a.acceptor !== b.acceptor) bonds.push("수용 " + (b.acceptor ? "추가" : "소실"));
+    if (Math.abs(volume) >= 40) notes.push("측쇄 부피 크게 " + (volume > 0 ? "증가" : "감소") + " (40 Å³ 이상)");
+    if (a.aromatic !== b.aromatic) notes.push("방향족 고리 " + (b.aromatic ? "추가" : "소실"));
+    if (wt !== mut) {
+      if (wt === "C" || mut === "C") notes.push("공유결합 가능 시스테인 " + (mut === "C" ? "추가" : "소실"));
+      if (wt === "P" || mut === "P") notes.push("프롤린 고리의 주사슬 회전 제약 " + (mut === "P" ? "추가" : "소실"));
+      if (wt === "G" || mut === "G") notes.push("글리신의 작은 측쇄와 유연성 " + (mut === "G" ? "추가" : "소실"));
+      if (wt === "H" || mut === "H") notes.push("히스티딘 전하는 주변 환경에 따라 다름");
+    }
+    return { deltaVolume:volume, deltaHydro:hydroDelta, deltaCharge:b.charge - a.charge,
+             hbondChange:bonds.join(" · ") || "변화 없음", structuralNotes:notes,
+             neighborCount:Number.isInteger(neighborCount) ? neighborCount : null,
+             ligandDist:Number.isFinite(ligandDist) ? ligandDist : null };
+  }
+
   // 평균 결합 길이(Å)와 각도(°)를 고정한 교육용 모형. 실제 구조의 좌표와 섞지 않는다.
   function dipeptide(phi, psi) {
     var rad = Math.PI / 180;
@@ -531,6 +615,8 @@ var MEDKOS_SB3D = (function () {
                spline: spline, smoothPath: smoothPath, nearest: nearest, idxOfRes: idxOfRes, minDistTo: minDistTo,
                parsePdbLite: parsePdbLite, parseCifLite: parseCifLite, paeGrid: paeGrid,
                pocketIndices: pocketIndices, measurePair: measurePair, dipeptide: dipeptide,
+               contactMatrix: contactMatrix, diffContactMatrix: diffContactMatrix, neighbors8A: neighbors8A,
+               mutationProfile: mutationProfile, nearestLigand: nearestLigand,
                RB: RB, chainPieces: chainPieces, ribbon: ribbon,
                resNums: resNums, matchResidues: matchResidues, jacobiEig: jacobiEig, kabschAlign: kabschAlign, applyFit: applyFit,
                DIFF_CUTS: DIFF_CUTS, diffBand: diffBand, diffStats: diffStats };

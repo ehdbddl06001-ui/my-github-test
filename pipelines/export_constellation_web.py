@@ -45,6 +45,7 @@ from datetime import date
 from pathlib import Path
 
 from frontmatter import load
+from paper_evidence import authors_short, evidence_fields, study_design
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
@@ -653,26 +654,6 @@ def lexicon_hits(title: str) -> dict[str, str]:
     return out
 
 
-# 명시된 설계 표지만 기록한다. 제목과 초록 경계에서 합성한 구문은 금지한다.
-STUDY_CUES = [(name, re.compile(r"\b(?:" + pattern + r")\b", re.I)) for name, pattern in (
-    ("guideline", r"guidelines?|consensus statements?|practice recommendations?"),
-    ("meta", r"meta[\s‐‑–-]?analys(?:is|es)|systematic reviews?"),
-    ("rct", r"(?<!non-)(?<!non )randomi[sz]ed(?:[\s‐‑–-]+controlled)?|"
-            r"phase[\s-]+(?:2|3|ii|iii)(?: clinical)? trials?|clinical trials?"),
-    ("cohort", r"cohorts?|prospective|retrospective|registr(?:y|ies)|case[\s‐‑–-]+control|cross[\s‐‑–-]+sectional"),
-    ("preclinical", r"mice|murine|in[\s-]+vitro|organoids?|xenografts?|cell lines?|rat models?"),
-    ("review", r"reviews?"),
-)]
-
-
-def study_design(title: str, abstract: str) -> tuple[str, str]:
-    for name, pattern in STUDY_CUES:
-        for text in (title, abstract):
-            if m := pattern.search(text or ""):
-                return name, m.group()
-    return "other", ""
-
-
 def medical_summary(value) -> str:
     """정리본 summary의 첫 두 문장. 목록 경계와 소수점(예: 0.5)을 보존한다."""
     parts = value if isinstance(value, list) else [value]
@@ -937,7 +918,7 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
             errors.append(f"id 중복: {nid}")
             return
         seen.add(nid)
-        nodes.append({"id": nid, "kind": kind, "title": str(title) if kind == "paper" else _short(title, 150), "topic": str(topic or ""), "sub": _short(sub, 60),
+        nodes.append({"id": nid, "kind": kind, "title": str(title) if kind == "paper" else _short(title, 150), "topic": str(topic or ""), "sub": str(sub or "") if kind == "paper" else _short(sub, 60),
                       "year": year, "citations": citations, "landmark": bool(landmark), "tags": tags or [],
                       "x": 0.0, "y": 0.0, "z": 0.0, "layer": KIND_LAYER[kind], "cluster": cluster, "url": url, "_clabel": clabel, **extra})
 
@@ -954,11 +935,11 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
         # 스크랩 날짜가 발표 연도를 대신하면 과거 근거가 최신 논문처럼 표시된다.
         yr = str(p.get("pubdate") or "")[:4]
         topic = canon_topic(p.get("topic"))
-        study, cue = study_design(p.get("title"), p.get("abstract"))
         node(p["id"], "paper", p.get("title") or p["id"], topic, p.get("journal", ""), "t:" + topic, topic, "papers.html?id=" + p["id"],
              date=str(p.get("date") or ""), pmid=str(p.get("pmid") or ""), doi=str(p.get("doi") or ""),
              year=int(yr) if re.fullmatch(r"[1-9][0-9]{3}", yr) else None, citations=p.get("citations") if isinstance(p.get("citations"), int) else None,
-             landmark=p.get("landmark"), tags=_tags(p), studyType=study, studyCue=cue)
+             landmark=p.get("landmark"), tags=_tags(p), authorsShort=authors_short(p.get("authors")),
+             **evidence_fields(p.get("title"), p.get("abstract")))
 
     # 정리본(임상 · 기초)
     concepts = src.get("concepts") or {}
