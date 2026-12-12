@@ -242,7 +242,8 @@ MedKOS에서 그대로 보인다.
   같아야 한다(`--check` 가 대조한다). 캐시는 `fetch_structbio.py` · `ingest_structbio_run.py` 가 받은 파일에서 셈해 만든다.
 - `status: full` 이면 「스스로 묻기」에 `### 질문 N` 이 3개 이상 · 각 질문에 `**답**` · 「문헌」에 번호 매긴 줄 2건 이상.
   `outline` 은 1건 이상. 문헌 줄에는 `PMID` · `DOI` · `arXiv` 번호가 있어야 한다(도구로 확인한 것만).
-- 본문에서 쓸 수 있는 두 줄: `::view <캐시 열쇠>`(3D 로 보기 — 캐시가 있어야 한다) · `::lab rama|se3|pae|viewer|bench`.
+- 본문에서 쓸 수 있는 세 줄: `::view <캐시 열쇠>`(3D 로 보기 — 캐시가 있어야 한다) · `::lab rama|se3|pae|viewer|bench|tri|diff` ·
+  `::compare <기준 열쇠> <비교 열쇠>`(겹쳐 보기 — 두 캐시가 다 있고 · 표적이 같고 · 번호가 같은 잔기가 3개 이상. 아니면 오류).
 - `concepts` 의 id 는 `content/concepts` 에 실제로 있어야 하고, 백틱으로 감싼 문서 id 는 저장소에 있는 것만(없으면 오류).
 - 6단계가 다 있어야 한다(한 단계라도 비면 오류). 뼈대는 `outline` 로 표시한다 — 거짓 완성보다 낫다.
 

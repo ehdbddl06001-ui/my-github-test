@@ -611,6 +611,18 @@ AI 랩 12주 실습 앞에 두는 입문 트랙이다. 의학통계 · 예방의
 - **화면** — 엔진 `constellation-3d.js`(라이브러리 없이 캔버스 2D: 끌기 회전 · 휠/핀치 확대 · 이동 · 깊이 안개 · 누르기 · 한 걸음/두 걸음 이웃 강조),
   앱 `constellation-app.js`: 🌌 지식 성좌 · 🪜 추상화 사다리(높이 = 층) · 🧭 추론 마인드맵(고른 노드나 자유 주제를 가운데, 여섯 렌즈가 축).
   딥링크 `constellation.html#node=<id>`(논문 카드의 「🌌 성좌에서 보기」). 색은 `style.css` 변수만(시험이 색 값을 막는다).
+- **주제 이름 하나로**(2026-12-12) — `TOPIC_CANON`(`Obstetrics and Gynecology` → `Obstetrics & Gynecology` · `General Surgery` → `Surgery` ·
+  `Hematology` · `Oncology` → `Hematology-Oncology`)이 논문 · 정리본의 주제를 한 묶음으로 모은다. 구조화학 카드는 `math_lenses` → 렌즈,
+  `concepts[]` → 정리본, 본문의 문서 id · 같은 표적 → 서로, 케이스의 표적 · 약 용어가 초록에 있는 논문(보수적 · 8편까지)으로 잇는다 — 모두 사실 엣지.
+- **오답 · 복습 점등**(2026-12-12) — `constellation.html` 이 `learn-store.js` 를 받아 학습 기록을 **읽기만** 한다(`events()` 를 고치거나 제자리 정렬하지 않는다).
+  `<cz-wrong-core>`(`constellation-app.js` — node 로 떼어 시험)가 `learn.js` 와 같은 규칙으로 목표별 `wrong` · `confWrong`(conf 3 으로 틀림) ·
+  `due`(`medkos_review_steps`, 기본 1 · 7일) · `needsReview`(다음 날 이후 다른 문항으로 맞힌 기록이 없다)를 셈한다. 임상 단원은 후광 한 겹,
+  확신한 오답은 두 겹(색은 `--bad` · `--warn` 만). `roots` 엣지를 타고 기초 기전에 「받치는 오답 단원 수」가 번진다(`wzRootHeat`).
+  위 막대 「🔥 오답·복습 지도」= 약점 단원 + 한 걸음의 기초 뿌리 · 관련 논문 · 구조화학 카드만. 목표(`objective`)가 적힌 풀이만 센다 — 기록이 없으면 안내 배지.
+- **마인드맵 렌즈 축 · 길 잇기**(2026-12-12) — 어떤 노드를 가운데 놓아도 한 걸음 · 두 걸음 안의 「렌즈에 닿은 노드」가 그 렌즈 축에 놓인다.
+  자유 주제(`free:`)는 제목 · 태그 · 주제의 낱말이 겹치는 노드를 문맥 이웃(가설 점선 — 글자 일치일 뿐)으로 띄운다. 렌즈마다 물음 둘(`LENS_ASK`, 모두 열둘)이
+  「이 물음으로 가지 추가」로 가지 입력칸에 들어간다. 「🔗 다른 노드와 길 잇기」= `<cz3d-core>` `shortestPath(adj, start, end, { factOnly, block })`(너비 우선 ·
+  렌즈 꼭짓점은 기본으로 거치지 않는다) — 길 위의 점 · 선을 밝히고 걸음마다 `why` 를 적는다.
 - **내 추론 가지** — 노드에 붙이는 한 줄 가설. `localStorage.medkos_constellation`(`{ br: { id: { n, l, t, at } }, del }`) → `tracks-sync.js` 의 `constellation` 영역이
   암호화해 맞춘다(늦게 적은 쪽 + 묘비, 교환 · 멱등). 「내 차례」에 쓰던 글은 기기에만(`medkos_constellation_draft`).
 - 시험 `python pipelines/test_constellation.py`(고정 픽스처 — 실제 `content/` 를 훑지 않는다). 카드만 고쳤으면 `sw.js` `VERSION` 은 그대로, 화면 코드를 고쳤으면 `VERSION` 과 `?v=` 를 같이 올린다.
@@ -632,7 +644,12 @@ AI 랩 12주 실습 앞에 두는 입문 트랙이다. 의학통계 · 예방의
 - **화면** — 엔진 `structbio-3d.js`(라이브러리 없이 캔버스 2D: Cα 백본 스플라인 · 끌기 회전 · 휠/핀치 · 잔기 누르기 · 깊이 안개,
   색 네 가지 pLDDT 4단계 · 2차 구조 · 소수성(Kyte-Doolittle, PMID 7108955) · 부위·변이),
   앱 `structbio-app.js`: 📚 학습 · 케이스 · 🛠 실전 워크벤치(서열 → 길이 · 분자량 · 순전하 · 소수성 → 도구 추천 → Colab) · 🗂 내 실행.
-  본문의 `::view <열쇠>` 는 3D 단추, `::lab rama|se3|pae|bench` 는 만지는 위젯(Ramachandran · SE(3) 불변량 · PAE · 워크벤치).
+  본문의 `::view <열쇠>` 는 3D 단추, `::lab rama|se3|pae|bench|tri|diff` 는 만지는 위젯(Ramachandran · SE(3) 불변량 · PAE · 워크벤치 ·
+  간접 상관과 삼각 부등식 · 확산 잡음 제거).
+- **겹쳐 보기**(2026-12-12) — `::compare <기준> <비교>` 또는 구조 옆의 ⧉ 단추. `<sb3d-core>` 의 `matchResidues`(번호가 같은 잔기만 짝) →
+  `kabschAlign`(Horn 1987 사원수 해 — 4×4 대칭 행렬의 가장 큰 고유벡터 · Jacobi · 늘 순수 회전이라 거울상으로 맞추지 않는다)로 비교 구조를 기준에 얹는다.
+  RMSD · 잔기별 Cα 편차 · Top 5 는 **화면이 캐시 좌표에서 그 자리에서 셈한다**(카드에 적지 않는다). 편차 색 4단계 `--sb-diff-0…3`(< 1 · 1–2.5 · 2.5–5 · > 5 Å).
+  `export_structbio_web.py --check` 는 쌍이 겹칠 수 있는지만 본다(두 캐시 · 같은 표적 · 번호가 같은 잔기 3개 이상).
   필기는 `structbio-ink.js` 가 `docs/ink.js` 엔진에 붙인다(`data-ink-host="structbio"` · 서버 `functions/api/ink.js` 의 `EXAMS` · `DOC_ID_RE`).
 - **진도 · 북매 · 메모** `localStorage.medkos_structbio` → `tracks-sync.js` 의 `structbio` 영역이 암호화해 맞춘다(읽음 · 북매는 늦은 날짜로 합치고 켠 것만 번진다, 메모는 늦게 적은 쪽).
 - Colab 노트북 `notebooks/structbio_colabfold.ipynb`(서열 → 구조 → 들이기) · `structbio_rfdiffusion_intro.ipynb`(설계 입문).

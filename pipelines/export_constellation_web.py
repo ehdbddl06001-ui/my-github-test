@@ -14,8 +14,9 @@
               related  정리본 ↔ 논문(export_related_web.py 가 만든 docs/related.js — 제목 · 초록에 용어)
               root     임상 정리본 → 기초 정리본(roots)
               chapter  유전체학 장 ↔ 열린 문제 스레드
-              link     논문 준비 genomics_links · 3분 카드 deep · 구조생물학 concepts
-              lens     카드에 적힌 분야(group · area) → 렌즈 대응표
+              link     논문 준비 genomics_links · 3분 카드 deep · 구조생물학 concepts · 구조생물학 본문이 가리키는 문서 · 같은 표적
+              lens     카드에 적힌 분야(group · area) → 렌즈 대응표 · 구조생물학 모듈의 math_lenses
+              related  (구조생물학 케이스 ↔ 논문도) 논문 제목 · 초록에 케이스의 약 이름 — export_related_web.py 와 같은 기준
               sim      논문 ↔ 논문 — 영어 제목 + 초록의 TF-IDF 코사인(표준 라이브러리만). 임계 0.22 이상 · 논문마다 위 4편 ·
                        겹치는 핵심어 2개 이상. why = 공유 핵심어 3~4개 + 반올림한 점수.
   hypothesis  추론 마인드맵(content/reasoning/*.md)이 세운 연결 — 화면에서 점선 + 「가설」.
@@ -77,6 +78,33 @@ LENS_R = 20.0
 KIND_LAYER = {"lens": 0, "math": 0, "basic": 1, "genomics": 1, "structbio": 1, "concept": 2, "paper": 3, "prep": 4, "reasoning": 4}
 KIND_NAME = {"lens": "추론 렌즈", "math": "AI 기초 · 수학", "basic": "기초 정리본", "genomics": "유전체학", "structbio": "구조생물학",
              "concept": "임상 정리본", "paper": "논문", "prep": "논문 준비", "reasoning": "추론 마인드맵"}
+
+# ── 주제 이름 통일 ──────────────────────────────────────────────────────────────────
+# 같은 과가 이름만 달라 성좌의 방향이 갈렸다(2026-12-12 실측: Hematology 5 · Hematology-Oncology 138 · Oncology 3,
+# Obstetrics & Gynecology 21 · Obstetrics and Gynecology 6, General Surgery 7 · Surgery 110).
+# 오른쪽 이름은 앱(docs/app.js SUBJ_ALIAS)과 가중치 표(pipelines/weak_weights.yaml topics)가 쓰는 과목 이름이다 —
+# test_constellation.py 가 SUBJ_ALIAS 의 모든 줄이 여기서도 같은 곳으로 가는지 본다. Oncology 는 논문 수집 주제에만 있어 여기서 더한다.
+TOPIC_CANON = {
+    "순환기": "Cardiology", "호흡기": "Pulmonology", "소화기": "Gastroenterology", "신장": "Nephrology", "신장·비뇨기": "Nephrology",
+    "내분비": "Endocrinology", "혈액종양": "Hematology", "혈액·종양": "Hematology", "Hematology-Oncology": "Hematology", "Oncology": "Hematology",
+    "감염": "Infectious Disease", "류마티스": "Rheumatology", "근골격·류마티스": "Orthopedics", "알레르기": "Allergy",
+    "신경": "Neurology", "신경과": "Neurology", "정신과": "Psychiatry", "정신건강의학과": "Psychiatry",
+    "소아과": "Pediatrics", "소아청소년과": "Pediatrics", "산부인과": "Obstetrics & Gynecology", "Obstetrics and Gynecology": "Obstetrics & Gynecology",
+    "외과": "General Surgery", "Surgery": "General Surgery", "안과": "Ophthalmology", "피부과": "Dermatology", "이비인후과": "Otorhinolaryngology",
+    "응급·중환자": "Emergency Medicine", "예방의학·역학": "Preventive Medicine", "의료관계법규": "Medical Law",
+    "병리·조직학": "Pathology", "약리": "Pharmacology", "영상의학": "Radiology", "기타마이너": "Other", "의학총론": "General Principles",
+}
+
+
+def canon_topic(topic) -> str:
+    """카드에 적힌 주제 → 성좌가 쓰는 과목 이름 하나. 표에 없는 이름은 공백만 다듬어 그대로 둔다(뜻을 짐작하지 않는다)."""
+    t = re.sub(r"\s+", " ", str(topic or "")).strip()
+    return TOPIC_CANON.get(t, t) or "기타"
+
+
+# ── 구조생물학 케이스 ↔ 논문 ────────────────────────────────────────────────────────
+SB_MAX_PER_CASE = 8                                   # 케이스마다 논문 8편까지(제목 일치 먼저 · 최신순) — export_related_web.py 와 같다
+SB_ABBR = re.compile(r"[A-Z0-9]{3,10}")               # 유전자 · 변이 · PDB 번호 같은 짧은 약어
 
 # ── 추론 마인드맵 계약 ──────────────────────────────────────────────────────────────
 RS_ID = re.compile(r"^rs-\d{4}-\d{4}$")
@@ -349,7 +377,7 @@ def tfidf_vectors(papers: list[dict]) -> list[dict[str, float]]:
                 continue
             w[t] = (1.0 + math.log(c[t])) * (math.log((n + 1.0) / (d + 1.0)) + 1.0)
         if len(w) > MAX_TERMS:
-            keep = sorted(w, key=lambda t: (-w[t], t))[:MAX_TERMS]
+            keep = sorted(w, key=lambda t: (-round(w[t], 9), t))[:MAX_TERMS]
             w = {t: w[t] for t in sorted(keep)}
         norm = math.sqrt(sum(v * v for v in w.values()))
         vecs.append({t: v / norm for t, v in w.items()} if norm > 0 else {})
@@ -361,7 +389,9 @@ def shared_terms(a: dict[str, float], b: dict[str, float]) -> list[str]:
     shared = [t for t in a if t in b]
     inside = {w for t in shared if " " in t for w in t.split(" ")}
     kept = [t for t in shared if " " in t or t not in inside]
-    return sorted(kept, key=lambda t: (-(a[t] * b[t]), t))
+    # 무게의 곱은 9자리로 끊어 견준다 — log 의 끝자리가 플랫폼마다 달라 사실상 같은 두 낱말의 순서가 PC 와 Actions 에서
+    # 뒤집혔다(2026-12-12 실측: 같은 입력인데 넷째 핵심어가 inattention ↔ adhd symptoms). 같으면 이름순.
+    return sorted(kept, key=lambda t: (-round(a[t] * b[t], 9), t))
 
 
 def similar_papers(papers: list[dict]) -> list[dict]:
@@ -559,7 +589,7 @@ def load_sources() -> dict:
         "genomics": [m for m, _, _ in _metas(CONTENT / "genomics")],
         "basics": [m for m, _, _ in _metas(CONTENT / "ailab" / "basics")],
         "prep": [m for m, _, _ in _metas(CONTENT / "ailab" / "paper-prep")],
-        "structbio": [m for m, _, _ in _metas(CONTENT / "structbio")],
+        "structbio": [dict(m, _body=b) for m, b, _ in _metas(CONTENT / "structbio")],
         "reasoning": [{"meta": m, "body": b, "name": n} for m, b, n in _metas(CONTENT / "reasoning")],
         "related": load_related(),
     }
@@ -608,6 +638,67 @@ def lexicon_hits(title: str) -> dict[str, str]:
     return out
 
 
+def case_terms(meta: dict) -> tuple[list[str], list[str]]:
+    """구조생물학 케이스 → (풀어쓴 이름, 짧은 약어).
+    풀어쓴 이름 = `drugs` 의 괄호 앞 영어 성분명(5자 이상). 짧은 약어 = `gene` · `mutations` · `pdb_ids`(대문자 · 숫자 3~10자)."""
+    names: list[str] = []
+    for d in meta.get("drugs") or []:
+        m = re.match(r"\s*([A-Za-z][A-Za-z0-9 \-]*[A-Za-z0-9])", str(d))
+        t = re.sub(r"\s+", " ", m.group(1).replace("-", " ")).strip().lower() if m else ""
+        if len(t) >= 5 and t not in names:
+            names.append(t)
+    abbr: list[str] = []
+    for x in [meta.get("gene")] + list(meta.get("mutations") or []) + list(meta.get("pdb_ids") or []):
+        x = str(x or "").strip()
+        if SB_ABBR.fullmatch(x) and re.search(r"[A-Z]", x) and x not in abbr:
+            abbr.append(x)
+    return sorted(names, key=lambda t: (-len(t), t)), abbr
+
+
+def case_paper_match(names: list[str], abbr: list[str], title: str, abstract: str) -> tuple[str, str] | None:
+    """(how, term) — export_related_web.match 와 같은 기준이다.
+    · 약 이름이 **제목**에 낱말 경계로 있으면 't'. 제목에 없고 **초록**에 여러 번(두 낱말 이름 2번 · 한 낱말 이름 3번 이상)이면 'a'.
+    · 짧은 약어(KRAS · G12C · 2HYY)는 뜻이 여럿이거나 너무 흔해 혼자서는 잇지 않는다 — 그 케이스의 약 이름이 글 어딘가에
+      한 번은 나오고, 약어가 제목에 있을 때만 't'."""
+    from export_related_web import TITLE_TAIL, _pattern
+    head = TITLE_TAIL.sub("", title) or title
+    both = title + " " + abstract
+    for t in names:
+        if _pattern(t).search(head):
+            return "t", t
+    if any(_pattern(t).search(both) for t in names):
+        for t in abbr:
+            if _pattern(t).search(head):
+                return "t", t
+    for t in names:
+        if len(_pattern(t).findall(abstract)) >= (2 if " " in t else 3):
+            return "a", t
+    return None
+
+
+def structbio_paper_edges(cases: list[dict], papers: list[dict], skip: set[tuple[str, str]]) -> list[dict]:
+    """케이스 ↔ 논문 사실 엣지. skip = 본문이 이미 가리킨 (케이스, 논문) — 같은 둘을 두 번 잇지 않는다."""
+    out: list[dict] = []
+    for c in sorted(cases, key=lambda m: str(m["id"])):
+        names, abbr = case_terms(c)
+        if not names:
+            continue                                   # 풀어쓴 이름이 없으면 약어만으로는 잇지 않는다
+        rows = []
+        for p in papers:
+            if (str(c["id"]), p["id"]) in skip:
+                continue
+            m = case_paper_match(names, abbr, str(p.get("title", "")), str(p.get("abstract", "")))
+            if m:
+                rows.append((m[0] != "t", str(p.get("pubdate") or p.get("date") or ""), p["id"], m))
+        rows.sort(key=lambda r: r[2])
+        rows.sort(key=lambda r: r[1], reverse=True)    # 최신순(안정 정렬)
+        rows.sort(key=lambda r: r[0])                  # 제목 일치 먼저
+        for _, _, pid, (how, term) in rows[:SB_MAX_PER_CASE]:
+            where = "제목" if how == "t" else "초록"
+            out.append({"a": str(c["id"]), "b": pid, "kind": "fact", "rel": "related", "why": f"논문 {where}에 표적·약 용어 「{term}」"})
+    return out
+
+
 def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
     """원본 묶음 → (번들, 오류). 파일을 읽지 않는다."""
     errors: list[str] = []
@@ -635,7 +726,7 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
     papers = sorted(src.get("papers") or [], key=lambda p: p["id"])
     for p in papers:
         yr = str(p.get("pubdate") or p.get("date") or "")[:4]
-        topic = str(p.get("topic") or "기타")
+        topic = canon_topic(p.get("topic"))
         node(p["id"], "paper", p.get("title") or p["id"], topic, p.get("journal", ""), "t:" + topic, topic, "papers.html?id=" + p["id"],
              year=int(yr) if yr.isdigit() else None, citations=p.get("citations") if isinstance(p.get("citations"), int) else None,
              landmark=p.get("landmark"), tags=_tags(p))
@@ -644,7 +735,7 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
     concepts = src.get("concepts") or {}
     for cid in sorted(concepts):
         c = concepts[cid]
-        topic = str(c.get("topic") or "기타")
+        topic = canon_topic(c.get("topic"))
         kind = "basic" if c.get("layer") == "basic" else "concept"
         node(cid, kind, c.get("title") or cid, topic, c.get("objective_kind") or c.get("condition") or "", "t:" + topic, topic,
              "index.html?concept=" + cid, year=int(str(c.get("date"))[:4]) if str(c.get("date", ""))[:4].isdigit() else None, tags=_tags(c))
@@ -718,10 +809,44 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
         for gid in t.get("genomics_links") or []:
             if str(gid) in ids:
                 edge(str(t["id"]), str(gid), "fact", "link", "논문 준비 트랙의 genomics_links")
-    for s in src.get("structbio") or []:
+    sb_docs = sorted(src.get("structbio") or [], key=lambda m: str(m["id"]))
+    sb_ids = {str(s["id"]) for s in sb_docs}
+    sb_pairs: dict[tuple[str, str], list[str]] = {}      # 구조생물학 문서끼리는 한 쌍에 선 하나(근거를 모은다)
+    sb_cited: set[tuple[str, str]] = set()
+    for s in sb_docs:
+        sid = str(s["id"])
         for cid in s.get("concepts") or []:
             if str(cid) in ids:
-                edge(str(s["id"]), str(cid), "fact", "link", "구조생물학 카드의 concepts")
+                edge(sid, str(cid), "fact", "link", "구조생물학 카드의 concepts")
+        for k in s.get("math_lenses") or []:              # 모듈 ↔ 렌즈
+            if str(k) in LENS_KEYS:
+                edge(sid, "lens:" + str(k), "fact", "lens", "구조화학 모듈의 수학 렌즈")
+        for ref in sorted(set(DOC_ID.findall(str(s.get("_body") or "")))):   # 본문이 가리키는 문서(저장소에 있는 것만)
+            if ref == sid or ref not in ids:
+                continue
+            if ref in sb_ids:
+                sb_pairs.setdefault(tuple(sorted((sid, ref))), []).append("본문의 교차 참조")
+            else:
+                sb_cited.add((sid, ref))
+                edge(sid, ref, "fact", "link", "구조화학 본문이 가리키는 문서")
+    by_target: dict[str, list[str]] = {}
+    for s in sb_docs:
+        if s.get("target_key"):
+            by_target.setdefault(str(s["target_key"]), []).append(str(s["id"]))
+    for key in sorted(by_target):                         # 같은 표적 — 그 표적의 첫 케이스(없으면 첫 문서)에 모은다
+        members = sorted(by_target[key])
+        cases_ = [m for m in members if m.startswith("sb-case-")]
+        anchor = (cases_ or members)[0]
+        for m in members:
+            if m != anchor:
+                sb_pairs.setdefault(tuple(sorted((anchor, m))), []).append(f"같은 표적 「{key}」")
+    for (a, b) in sorted(sb_pairs):
+        why = []
+        for w in sb_pairs[(a, b)]:
+            if w not in why:
+                why.append(w)
+        edge(a, b, "fact", "link", "구조화학 " + " · ".join(why))
+    edges += structbio_paper_edges([s for s in sb_docs if s.get("kind") == "case"], papers, sb_cited)
     edges += similar_papers(papers)
 
     # ── 가설 엣지(추론 마인드맵) ──

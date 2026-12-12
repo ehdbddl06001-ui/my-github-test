@@ -7,6 +7,7 @@
   3. 사실 엣지와 가설 엣지가 섞이지 않는가 · 추론 마인드맵 계약 위반(없는 id · 저장소에 없는 PMID · 빠진 절 · confidence high)을 막는가.
   4. 화면 배선: theme.js → style.css 순서 · sw.js VERSION/SHELL/DATA_RE · 모든 화면의 탭 · 색 값 금지 · publish/워크플로 연결.
   5. tracks-sync.js 의 constellation 영역 병합(교환 · 멱등 · 묘비 · 옛 상태 호환)과 3D 엔진의 순수 계산(node).
+  6. (2026-12-12) 주제 이름 통일(canon_topic — 앱 SUBJ_ALIAS 와 같은 곳으로) · 구조화학 ↔ 렌즈/문서/논문 사실 엣지.
 node 가 없으면(PC) JS 실행 시험은 건너뛰고 Actions(tests.yml)에서 돈다.
 """
 from __future__ import annotations
@@ -32,7 +33,7 @@ import export_constellation_web as C  # noqa: E402
 COLOR = re.compile(r"#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(")
 UI_FILES = ("constellation.css", "constellation-3d.js", "constellation-app.js")
 NAV_PAGES = ("index.html", "papers.html", "search.html", "whatsnew.html", "ailab.html", "research.html",
-             "ailab-basics.html", "atlas3d.html", "genomics.html", "constellation.html")
+             "ailab-basics.html", "atlas3d.html", "genomics.html", "constellation.html", "structbio.html")
 
 
 def paper(pid, topic, title, abstract, pmid, **kw):
@@ -269,6 +270,168 @@ class FactVsHypothesis(unittest.TestCase):
         self.assertTrue(any("id 「" in e for e in self._errs(meta=rs_meta(id="reasoning-1"))))
 
 
+class TopicCanon(unittest.TestCase):
+    """같은 과가 이름만 달라 성좌의 방향이 갈리던 것(2026-12-12 실측) — 한 이름으로 모은다."""
+
+    def test_split_names_meet(self):
+        self.assertEqual(C.canon_topic("Obstetrics and Gynecology"), C.canon_topic("Obstetrics & Gynecology"))
+        self.assertEqual(C.canon_topic("General Surgery"), C.canon_topic("Surgery"))
+        self.assertEqual({C.canon_topic(t) for t in ("Hematology", "Hematology-Oncology", "Oncology")}, {"Hematology"})
+        self.assertEqual(C.canon_topic("  Infectious   Disease "), "Infectious Disease")
+        self.assertEqual(C.canon_topic("Laboratory Medicine"), "Laboratory Medicine", "표에 없는 이름은 그대로 둔다")
+        self.assertEqual((C.canon_topic(""), C.canon_topic(None)), ("기타", "기타"))
+
+    def test_follows_the_app_alias_table(self):
+        app = (DOCS / "app.js").read_text(encoding="utf-8")
+        block = app[app.index("const SUBJ_ALIAS = {"):]
+        pairs = re.findall(r'"([^"]+)":\s*"([^"]+)"', block[:block.index("};")])
+        self.assertGreater(len(pairs), 25)
+        for k, v in pairs:
+            self.assertEqual(C.canon_topic(k), v, f"SUBJ_ALIAS 의 「{k}」 가 성좌에서는 다른 곳으로 간다")
+        for v in {v for _, v in pairs}:
+            self.assertEqual(C.canon_topic(v), v, f"통일된 이름 「{v}」 이 다시 바뀐다")
+
+    def test_weight_table_names_are_fixed_points(self):
+        import yaml
+        topics = yaml.safe_load((HERE / "weak_weights.yaml").read_text(encoding="utf-8"))["topics"]
+        self.assertGreater(len(topics), 15)
+        for t in topics:
+            self.assertEqual(C.canon_topic(t), t, t)
+
+    def test_papers_and_concepts_share_one_cluster(self):
+        src = fixture()
+        src["papers"] += [
+            paper("paper-2026-0011", "Hematology-Oncology", "Imatinib in chronic myeloid leukemia", "Chronic myeloid leukemia.", "40000011"),
+            paper("paper-2026-0012", "Oncology", "Lung cancer staging", "Lung cancer staging.", "40000012"),
+            paper("paper-2026-0013", "Surgery", "Appendectomy timing", "Appendectomy.", "40000013"),
+        ]
+        src["concepts"].update({
+            "cn.heme.cml.tki": {"id": "cn.heme.cml.tki", "type": "concept", "topic": "Hematology", "title": "CML", "date": "2026-11-09"},
+            "cn.gs.appendicitis.timing": {"id": "cn.gs.appendicitis.timing", "type": "concept", "topic": "General Surgery", "title": "충수염", "date": "2026-11-09"},
+            "cn.obgyn.a.b": {"id": "cn.obgyn.a.b", "type": "concept", "topic": "Obstetrics and Gynecology", "title": "가", "date": "2026-11-09"},
+            "cn.obgyn.c.d": {"id": "cn.obgyn.c.d", "type": "concept", "topic": "Obstetrics & Gynecology", "title": "나", "date": "2026-11-09"},
+        })
+        data, errs = C.build(src, today="2026-12-12")
+        self.assertEqual(errs, [])
+        by = {n["id"]: n for n in data["nodes"]}
+        self.assertEqual({by[i]["cluster"] for i in ("paper-2026-0011", "paper-2026-0012", "cn.heme.cml.tki")}, {"t:Hematology"})
+        self.assertEqual({by[i]["cluster"] for i in ("paper-2026-0013", "cn.gs.appendicitis.timing")}, {"t:General Surgery"})
+        self.assertEqual({by[i]["cluster"] for i in ("cn.obgyn.a.b", "cn.obgyn.c.d")}, {"t:Obstetrics & Gynecology"})
+        self.assertEqual(by["paper-2026-0012"]["topic"], "Hematology")
+        ids = {c["id"] for c in data["clusters"]}
+        self.assertFalse(ids & {"t:Oncology", "t:Hematology-Oncology", "t:Surgery", "t:Obstetrics and Gynecology"}, ids)
+        self.assertEqual({c["id"]: c["label"] for c in data["clusters"]}["t:Hematology"], "Hematology")
+
+
+def sb_fixture() -> dict:
+    src = fixture()
+    src["papers"] += [
+        paper("paper-2026-0101", "Hematology-Oncology", "Ponatinib after imatinib failure in chronic myeloid leukemia", "Third-generation inhibitor.", "40000101"),
+        paper("paper-2026-0102", "Hematology-Oncology", "Kinase domain mutations in chronic myeloid leukemia",
+              "Imatinib resistance was common. Patients on imatinib relapsed. After imatinib, a switch was made.", "40000102"),
+        paper("paper-2026-0103", "Oncology", "ABL1 signalling in fibroblasts", "No drug is named in this abstract.", "40000103"),
+        paper("paper-2026-0104", "Oncology", "BCR-ABL1 T315I and outcomes of salvage therapy", "All patients had received imatinib before.", "40000104", pubdate="2026-11-01"),
+        paper("paper-2026-0105", "Oncology", "Tyrosine kinase inhibitors in daily practice", "Imatinib was used first. Imatinib was stopped.", "40000105"),
+        paper("paper-2026-0106", "Oncology", "KRAS G12C in lung adenocarcinoma", "KRAS G12C is frequent.", "40000106"),
+    ]
+    src["structbio"] = [
+        {"id": "sb-mod-03", "type": "structbio", "kind": "module", "subtopic": "대칭과 등변성", "math_lenses": ["algebra", "geometry", "chemistry"],
+         "_body": "여기서는 아무 문서도 가리키지 않는다."},
+        {"id": "sb-case-01", "type": "structbio", "kind": "case", "subtopic": "ABL1 T315I", "gene": "ABL1", "target_key": "abl1", "pdb_ids": ["2HYY", "3IK3"],
+         "mutations": ["T315I"], "drugs": ["imatinib(이매티닙)", "ponatinib(포나티닙)"], "concepts": ["cn.id.cre.carbapenemase", "cn.none.not.here"],
+         "_body": "모듈 `sb-mod-03` 에서 본 것. 근거 `paper-2026-0101`. 없는 문서 `sb-mod-09`, 자기 자신 `sb-case-01`, 내 실행 `sb-run-2026-0001`."},
+        {"id": "sb-case-02", "type": "structbio", "kind": "case", "subtopic": "KRAS G12C", "gene": "KRAS", "target_key": "kras", "pdb_ids": ["6OIM"],
+         "mutations": ["G12C"], "drugs": [], "_body": ""},
+        {"id": "sb-run-2026-0001", "type": "structbio", "kind": "run", "subtopic": "내 실행", "target_key": "abl1", "_body": "`sb-case-01` 의 서열을 다시 돌렸다."},
+    ]
+    return src
+
+
+class StructbioLinks(unittest.TestCase):
+    """구조화학 ↔ 성좌(2026-12-12) — 모듈 ↔ 렌즈 · 본문 교차 참조/같은 표적 · 케이스 ↔ 논문. 모두 저장소에 적힌 글자에서만 나온 사실 엣지다."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data, cls.errs = C.build(sb_fixture(), today="2026-12-12")
+        cls.sb = [e for e in cls.data["edges"] if e["a"].startswith("sb-") or e["b"].startswith("sb-")]
+        cls.keys = {(e["rel"], e["a"], e["b"]) for e in cls.sb}
+        cls.why = {(e["rel"], e["a"], e["b"]): e["why"] for e in cls.sb}
+
+    def test_all_fact_and_no_errors(self):
+        self.assertEqual(self.errs, [])
+        self.assertTrue(self.sb)
+        self.assertEqual({e["kind"] for e in self.sb}, {"fact"})
+        self.assertFalse(any("sb-mod-09" in (e["a"], e["b"]) or "cn.none.not.here" in (e["a"], e["b"]) for e in self.sb), "저장소에 없는 id 는 잇지 않는다")
+
+    def test_module_lenses(self):
+        self.assertIn(("lens", "sb-mod-03", "lens:algebra"), self.keys)
+        self.assertIn(("lens", "sb-mod-03", "lens:geometry"), self.keys)
+        self.assertEqual(self.why[("lens", "sb-mod-03", "lens:algebra")], "구조화학 모듈의 수학 렌즈")
+        self.assertEqual(sum(k[0] == "lens" and k[1] == "sb-mod-03" for k in self.keys), 2, "허용 밖 렌즈 이름(chemistry)은 버린다")
+
+    def test_cross_references_and_same_target(self):
+        self.assertIn(("link", "sb-case-01", "sb-mod-03"), self.keys)
+        self.assertEqual(self.why[("link", "sb-case-01", "sb-mod-03")], "구조화학 본문의 교차 참조")
+        pair = [e for e in self.sb if {e["a"], e["b"]} == {"sb-case-01", "sb-run-2026-0001"}]
+        self.assertEqual(len(pair), 1, "서로 가리키고 표적도 같아도 선은 하나")
+        self.assertEqual(pair[0]["why"], "구조화학 본문의 교차 참조 · 같은 표적 「abl1」")
+        self.assertFalse(any({e["a"], e["b"]} == {"sb-case-01", "sb-case-02"} for e in self.sb), "표적이 다르면 잇지 않는다")
+        self.assertIn(("link", "sb-case-01", "cn.id.cre.carbapenemase"), self.keys)
+        self.assertEqual(self.why[("link", "sb-case-01", "cn.id.cre.carbapenemase")], "구조생물학 카드의 concepts")
+
+    def test_case_to_paper_is_conservative(self):
+        rel = {k[2]: self.why[k] for k in self.keys if k[0] == "related" and k[1] == "sb-case-01"}
+        self.assertEqual(rel.get("paper-2026-0102"), "논문 초록에 표적·약 용어 「imatinib」", "한 낱말 약 이름은 초록에 3번 이상")
+        self.assertEqual(rel.get("paper-2026-0104"), "논문 제목에 표적·약 용어 「ABL1」", "약어는 제목에서, 약 이름이 글 어딘가에 있을 때만")
+        self.assertNotIn("paper-2026-0103", rel, "약어만 있는 논문은 잇지 않는다")
+        self.assertNotIn("paper-2026-0105", rel, "한 낱말 약 이름이 초록에 2번뿐이면 잇지 않는다")
+        self.assertNotIn("paper-2026-0101", rel, "본문이 이미 가리킨 논문은 link 하나로 둔다")
+        self.assertEqual(self.why[("link", "sb-case-01", "paper-2026-0101")], "구조화학 본문이 가리키는 문서")
+        self.assertFalse(any(k[0] == "related" and k[1] == "sb-case-02" for k in self.keys), "약 이름이 없는 케이스는 유전자 · 변이 약어만으로 잇지 않는다")
+
+    def test_terms_and_match_rules(self):
+        names, abbr = C.case_terms({"gene": "KRAS", "mutations": ["G12C", "g12d"], "pdb_ids": ["6OIM"],
+                                    "drugs": ["sotorasib(소토라십, AMG 510)", "MRTX849", "abc(짧다)", "Trastuzumab deruxtecan(트라스투주맙 데룩스테칸)"]})
+        self.assertEqual(names, ["trastuzumab deruxtecan", "sotorasib", "mrtx849"])
+        self.assertEqual(abbr, ["KRAS", "G12C", "6OIM"])
+        m = C.case_paper_match
+        self.assertEqual(m(["sotorasib"], ["KRAS"], "Sotorasib for lung cancer", ""), ("t", "sotorasib"))
+        self.assertIsNone(m(["sotorasib"], ["KRAS"], "KRAS in lung cancer", "nothing"))
+        self.assertEqual(m(["sotorasib"], ["KRAS"], "KRAS in lung cancer", "treated with sotorasib"), ("t", "KRAS"))
+        self.assertIsNone(m(["sotorasib"], ["KRAS"], "Krasnodar cohort", "treated with sotorasib"), "약어는 대소문자 · 낱말 경계를 지킨다")
+        self.assertEqual(m(["trastuzumab deruxtecan"], [], "HER2 therapy", "Trastuzumab deruxtecan was given. Trastuzumab-deruxtecan again."),
+                         ("a", "trastuzumab deruxtecan"))
+
+    def test_cap_and_order(self):
+        src = sb_fixture()
+        src["structbio"][2]["drugs"] = ["sotorasib(소토라십)"]
+        for i in range(10):
+            src["papers"].append(paper(f"paper-2026-02{i:02d}", "Oncology", f"Sotorasib trial number {i}", "Abstract.", f"400002{i:02d}", pubdate=f"2026-0{i % 9 + 1}-01"))
+        src["papers"].append(paper("paper-2026-0299", "Oncology", "Covalent inhibitors", "Sotorasib once. Sotorasib twice. Sotorasib thrice.", "40000299", pubdate="2026-12-01"))
+        data, errs = C.build(src, today="2026-12-12")
+        self.assertEqual(errs, [])
+        got = [e["b"] for e in data["edges"] if e["rel"] == "related" and e["a"] == "sb-case-02"]
+        self.assertEqual(len(got), C.SB_MAX_PER_CASE)
+        self.assertNotIn("paper-2026-0299", got, "제목 일치가 초록 일치보다 먼저 찬다")
+
+    def test_order_free(self):
+        src = sb_fixture()
+        rnd = random.Random(11)
+        rnd.shuffle(src["papers"])
+        rnd.shuffle(src["structbio"])
+        other, errs = C.build(src, today="2026-12-12")
+        self.assertEqual(errs, [])
+        self.assertEqual(self.data["edges"], other["edges"])
+        pos = lambda d: {n["id"]: (n["x"], n["y"], n["z"]) for n in d["nodes"]}   # noqa: E731
+        self.assertEqual(pos(self.data), pos(other))
+
+    def test_shared_terms_ignore_float_noise(self):
+        # log 의 끝자리가 플랫폼마다 달라 사실상 같은 두 낱말의 순서가 PC 와 Actions 에서 뒤집혔다 — 9자리로 끊고 이름순.
+        a = {"adhd symptoms": 0.2, "inattention": 0.2000000000001, "zeta": 0.5}
+        b = {"adhd symptoms": 0.3, "inattention": 0.3, "zeta": 0.5}
+        self.assertEqual(C.shared_terms(a, b), ["zeta", "adhd symptoms", "inattention"])
+
+
 class Wiring(unittest.TestCase):
     def test_reasoning_type_and_id_prefix(self):
         import frontmatter
@@ -287,8 +450,10 @@ class Wiring(unittest.TestCase):
         s = re.search(r'<link rel="stylesheet" href="style\.css', html)
         self.assertTrue(t and s and t.start() < s.start(), "theme.js 는 style.css 보다 먼저")
         self.assertEqual(set(re.findall(r"\?v=(\d+)", html)), {ver})
-        order = [html.index(f'src="{name}') for name in ("constellation.js", "synckey.js", "tracks-sync.js", "constellation-3d.js", "constellation-app.js", "pwa.js")]
+        order = [html.index(f'src="{name}') for name in ("constellation.js", "learn-store.js", "synckey.js", "tracks-sync.js", "constellation-3d.js", "constellation-app.js", "pwa.js")]
         self.assertEqual(order, sorted(order))
+        self.assertIn(f'<script src="learn-store.js?v={ver}"></script>', html, "학습 기록(읽기 전용)은 앱과 같은 판으로 받는다")
+        self.assertIn('"./learn-store.js"', sw)
         self.assertNotRegex(html, r'(?:src|href)="/', "docs 는 상대경로만 쓴다")
 
     def test_service_worker_knows_the_page(self):
@@ -314,6 +479,39 @@ class Wiring(unittest.TestCase):
         app = (DOCS / "constellation-app.js").read_text(encoding="utf-8")
         self.assertIn("[MedKOS 추론 마인드맵 · ", app)
         self.assertIn('SYNC.touch("constellation"', app)
+
+    def test_wrong_map_reads_the_log_without_writing(self):
+        """오답 · 복습 점등(2026-12-12): 학습 기록은 읽기만 하고, 계산은 떼어 시험할 수 있는 순수 구역에 있다."""
+        app = (DOCS / "constellation-app.js").read_text(encoding="utf-8")
+        core = app[app.index("/* <cz-wrong-core>"):app.index("/* </cz-wrong-core> */")]
+        for fn in ("function wzSteps(", "function wzStats(", "function wzRootHeat(", "function wzWeak("):
+            self.assertIn(fn, core)
+        for banned in ("document", "localStorage", "window", "STORE"):
+            self.assertNotRegex(core.split("*/", 1)[1], r"\b" + banned + r"\b", f"순수 구역이 {banned} 를 건드린다")
+        for write in ("STORE.add(", "STORE.merge(", "STORE.markSent(", ".events().sort(", ".events().push(", ".events().splice("):
+            self.assertNotIn(write, app, "성좌는 학습 기록을 고치지 않는다")
+        for need in ("STORE.events()", "STORE.ready", 'data-tog="wrong"', "🔥 오답·복습 지도", "퀴즈 탭에서 기록을 동기화하면 오답 성좌가 켜집니다",
+                     'index.html?concept=', 'index.html?view=shelf', "🧠 이 개념 복습/변형 풀기", "✍ 학습서 필기", "view.setMarks("):
+            self.assertIn(need, app)
+        eng = (DOCS / "constellation-3d.js").read_text(encoding="utf-8")
+        self.assertIn("setMarks: function", eng)
+        self.assertIn("mk.ring === 2", eng, "확신한 오답은 두 겹")
+
+    def test_mind_lens_axes_and_paths_are_wired(self):
+        """마인드맵 렌즈 축 · 렌즈별 물음 열둘 · 길 잇기(2026-12-12)."""
+        app = (DOCS / "constellation-app.js").read_text(encoding="utf-8")
+        block = app[app.index("var LENS_ASK = {"):app.index("function askText(")]
+        asks = re.findall(r"^\s*([a-z_]+): \[(.*?)\]", block, re.S | re.M)
+        self.assertEqual([k for k, _ in asks], ["geometry", "algebra", "topology", "graph", "prob_info", "dynamics"])
+        for key, body in asks:
+            self.assertEqual(body.count("{t}"), 2, f"{key}: 물음은 둘, 가운데 노드의 제목이 들어간다")
+        for need in ("function lensesOf(", "MIND.axis[k] = inner.concat(far)", "freeContext(n.title, D.nodes)", "이 물음으로 가지 추가",
+                     "🔗 다른 노드와 길 잇기", "Q.shortestPath(M.padj", "factOnly: ST.pathFact", "view.setPath("):
+            self.assertIn(need, app)
+        eng = (DOCS / "constellation-3d.js").read_text(encoding="utf-8")
+        core = eng[eng.index("/* <cz3d-core>"):eng.index("/* </cz3d-core> */")]
+        self.assertIn("function shortestPath(adj, start, end, opts)", core)
+        self.assertIn("shortestPath: shortestPath", eng)
 
     def test_no_literal_colors(self):
         for name in UI_FILES:
@@ -422,6 +620,86 @@ console.log(JSON.stringify({
         self.assertEqual(out["hops"], {"0": 0, "1": 1, "2": 2})
         self.assertEqual(out["hit"], 2, "겹치면 앞의 것")
         self.assertEqual(out["miss"], -1)
+
+    def test_shortest_path(self):
+        """두 노드 사이의 가장 짧은 길 — 사실 연결만 탈 수도, 가설까지 탈 수도 있다."""
+        src = (DOCS / "constellation-3d.js").read_text(encoding="utf-8")
+        core = src[src.index("/* <cz3d-core>"):src.index("/* </cz3d-core> */")]
+        out = self._node(core + r"""
+function mk(pairs, n) {
+  var a = [], i;
+  for (i = 0; i < n; i++) a.push([]);
+  pairs.forEach(function (p, k) { a[p[0]].push({ to: p[1], e: k, hyp: !!p[2] }); a[p[1]].push({ to: p[0], e: k, hyp: !!p[2] }); });
+  return a;
+}
+// 0 —1— 2 —3 은 사실 연결(세 걸음), 0 ··4·· 3 은 가설 연결(두 걸음), 5 — 6 은 따로 떨어진 섬
+var adj = mk([[0, 1], [1, 2], [2, 3], [0, 4, 1], [4, 3, 1], [5, 6]], 7);
+console.log(JSON.stringify({
+  fact: shortestPath(adj, 0, 3, { factOnly: true }), any: shortestPath(adj, 0, 3, {}), back: shortestPath(adj, 3, 0),
+  same: shortestPath(adj, 2, 2), none: shortestPath(adj, 0, 5), bad: shortestPath(adj, 0, 99), neg: shortestPath(adj, -1, 3),
+  block: shortestPath(adj, 0, 3, { block: { 4: 1 } }), blockEnd: shortestPath(adj, 0, 4, { block: { 4: 1 } }),
+  factNone: shortestPath(adj, 0, 4, { factOnly: true })
+}));
+""")
+        self.assertEqual(out["fact"], {"nodes": [0, 1, 2, 3], "edges": [0, 1, 2]})
+        self.assertEqual(out["any"], {"nodes": [0, 4, 3], "edges": [3, 4]}, "가설 가지를 타면 더 짧다")
+        self.assertEqual(out["back"], {"nodes": [3, 4, 0], "edges": [4, 3]})
+        self.assertEqual(out["same"], {"nodes": [2], "edges": []})
+        self.assertIsNone(out["none"], "이어지지 않으면 null")
+        self.assertIsNone(out["bad"])
+        self.assertIsNone(out["neg"])
+        self.assertEqual(out["block"], {"nodes": [0, 1, 2, 3], "edges": [0, 1, 2]}, "막은 점은 거치지 않는다")
+        self.assertEqual(out["blockEnd"], {"nodes": [0, 4], "edges": [3]}, "막은 점이라도 도착점이면 닿는다")
+        self.assertIsNone(out["factNone"], "가설 가지로만 닿는 점은 사실 연결만으로는 못 간다")
+
+    def test_wrong_core_and_root_heat(self):
+        """오답 · 복습 지표와 기초 뿌리로 번지기 — learn.js 와 같은 규칙, 기록 배열은 건드리지 않는다."""
+        src = (DOCS / "constellation-app.js").read_text(encoding="utf-8")
+        core = src[src.index("/* <cz-wrong-core>"):src.index("/* </cz-wrong-core> */")]
+        out = self._node(core + r"""
+var ev = [
+  { kind: "answer", objective: "cn.a.x.four", qid: "q4", ok: false, conf: 2, t: "2026-12-10T16:00:00Z", eid: "e6" },          // KST 로는 12-11
+  { kind: "answer", objective: "cn.a.x.one", qid: "q1", ok: true, conf: 2, t: "2026-12-02T03:00:00Z", day: "2026-12-02", eid: "e2" },   // 같은 문항 — 해소가 아니다
+  { kind: "answer", objective: "cn.a.x.one", qid: "q1", ok: false, conf: 3, t: "2026-12-01T03:00:00Z", day: "2026-12-01", eid: "e1" },
+  { kind: "answer", objective: "cn.a.x.two", qid: "q2", ok: false, conf: 1, t: "2026-12-01T03:00:00Z", day: "2026-12-01", eid: "e3" },
+  { kind: "answer", objective: "cn.a.x.two", qid: "q9", ok: true, conf: 2, t: "2026-12-03T03:00:00Z", day: "2026-12-03", eid: "e4" },   // 다음 날 이후 · 다른 문항 — 해소
+  { kind: "answer", objective: "cn.a.x.three", qid: "q3", ok: true, conf: 3, t: "2026-12-01T03:00:00Z", day: "2026-12-01", eid: "e5" },
+  { kind: "answer", objective: "cn.a.x.five", qid: "q5", ok: false, conf: 3, t: "2026-12-01T03:00:00Z", day: "2026-12-01", eid: "e7" },
+  { kind: "answer", objective: "cn.a.x.five", qid: "q5", ok: true, mode: "variant", t: "2026-12-02T03:00:00Z", day: "2026-12-02", eid: "e8" },   // 변형으로 맞힘 — 해소
+  { kind: "answer", objective: "cn.a.x.five", qid: "q6", ok: true, t: "2026-12-09T03:00:00Z", day: "2026-12-09", eid: "e9" },           // 둘째 간격도 통과 — 복습 끝
+  { kind: "flag", objective: "cn.a.x.one", flag: "suspect", t: "2026-12-01T04:00:00Z" },
+  { kind: "answer", qid: "q7", ok: false, t: "2026-12-01T05:00:00Z" },                                                          // 목표가 없는 풀이는 세지 않는다
+  { kind: "answer", objective: "q:q8", qid: "q8", ok: false, t: "2026-12-01T05:00:00Z" }
+];
+var frozen = JSON.stringify(ev);
+var st = wzStats(ev, { today: "2026-12-12", steps: "1,7" });
+var heat = wzRootHeat(st, [["cn.a.x.one", "cn.b.r.alpha"], ["cn.a.x.four", "cn.b.r.alpha"], ["cn.a.x.two", "cn.b.r.beta"],
+                           ["cn.a.x.three", "cn.b.r.alpha"], ["cn.a.x.one", "cn.b.r.alpha"], ["cn.a.x.five", "cn.b.r.gamma"], ["cn.none", "cn.b.r.alpha"]]);
+var long = wzStats(ev, { today: "2026-12-12", steps: "30" });
+console.log(JSON.stringify({
+  st: st, heat: heat, untouched: JSON.stringify(ev) === frozen, keys: Object.keys(st).sort(),
+  weak: Object.keys(st).filter(function (k) { return wzWeak(st[k]); }).sort(), longDue: long["cn.a.x.one"].dueDay + "|" + long["cn.a.x.one"].due,
+  steps: [wzSteps("3,10,30"), wzSteps("x"), wzSteps(null), wzSteps("0,5"), wzSteps("1,2,3,4,5,6,7"), wzSteps([2, 9])],
+  empty: wzStats([], {}), heatEmpty: wzRootHeat({}, [["cn.a", "cn.b"]]), nul: wzStats(null, null)
+}));
+""")
+        self.assertTrue(out["untouched"], "기록 배열은 읽기만 한다(정렬은 복사본에)")
+        self.assertEqual(out["keys"], ["cn.a.x.five", "cn.a.x.four", "cn.a.x.one", "cn.a.x.three", "cn.a.x.two"])
+        one, two, three, four, five = (out["st"]["cn.a.x." + k] for k in ("one", "two", "three", "four", "five"))
+        self.assertEqual((one["wrong"], one["confWrong"], one["answers"]), (1, 1, 2), "conf 3 으로 틀린 것 = 확신한 오답")
+        self.assertTrue(one["needsReview"], "같은 문항을 다시 맞힌 것은 해소가 아니다")
+        self.assertEqual((one["stage"], one["dueDay"], one["due"]), (1, "2026-12-09", True), "하루 뒤 맞힘 → 7일 뒤가 다시 풀 날")
+        self.assertEqual((two["wrong"], two["confWrong"], two["needsReview"]), (1, 0, False), "다음 날 이후 다른 문항으로 맞히면 해소")
+        self.assertEqual((two["dueDay"], two["due"]), ("2026-12-10", True), "해소됐어도 간격 복습은 남는다")
+        self.assertEqual((three["wrong"], three["needsReview"], three["due"]), (0, False, False), "틀린 적 없는 단원은 켜지 않는다")
+        self.assertEqual((four["lastWrongDay"], four["dueDay"], four["due"], four["needsReview"]), ("2026-12-11", "2026-12-12", True, True), "날짜는 KST")
+        self.assertEqual((five["wrong"], five["confWrong"], five["needsReview"], five["dueDay"], five["due"], five["stage"]), (1, 1, False, "", False, 2), "간격을 다 통과하면 끝")
+        self.assertEqual(out["weak"], ["cn.a.x.four", "cn.a.x.one", "cn.a.x.two"])
+        self.assertEqual(out["heat"], {"cn.b.r.alpha": {"n": 2, "from": ["cn.a.x.four", "cn.a.x.one"]},
+                                       "cn.b.r.beta": {"n": 1, "from": ["cn.a.x.two"]}}, "약점 단원만 뿌리로 번진다 · 같은 엣지는 한 번만")
+        self.assertEqual(out["longDue"], "2026-12-31|false", "간격 설정(medkos_review_steps)을 따른다")
+        self.assertEqual(out["steps"], [[3, 10, 30], [1, 7], [1, 7], [1, 7], [1, 2, 3, 4, 5, 6], [2, 9]])
+        self.assertEqual((out["empty"], out["heatEmpty"], out["nul"]), ({}, {}, {}))
 
 
 if __name__ == "__main__":

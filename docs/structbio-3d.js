@@ -10,11 +10,15 @@
      · pLDDT 50 미만 구간은 가늘고 옅게 — 모양으로 읽지 않는 자리가 중심부를 가리지 않게. setLow(true) 로 숨길 수도 있다.
      · 색 네 가지: ① pLDDT 4단계 ② 2차 구조(나선 · 가닥 · 고리) ③ 소수성(Kyte-Doolittle [1]) ④ 부위 · 변이 핀.
      · 리간드 원자는 작은 공으로. 고른 잔기 · PAE 로 고른 두 구간은 굵게 · 핀으로.
+     · 겹쳐 보기(2026-12-12): 번호가 같은 Cα 끼리 Horn 의 단위 사원수 해 [2] 로 강체 정렬한다(<sb3d-core> 의 matchResidues ·
+       kabschAlign). 기준 구조는 옅은 고스트, 옮겨 온 구조는 잔기별 Cα 편차 4단계 색(< 1 · 1–2.5 · 2.5–5 · > 5 Å).
+       기준 구조의 리간드는 빈 고리, 옮겨 온 구조의 리간드는 찬 공으로 그려 가른다.
    입력(화면이 주는 것) — { n, seq, ca:[[x,y,z]…], ss:"HEC…", plddt:[…]|null, res:[…], sites:[{res,aa,kind,label}], ligands:[{comp,name,atoms:[[x,y,z]…]}] }
    색은 docs/style.css 의 변수에서 읽는다(이 파일에 색 값을 적지 않는다 — test_structbio.py 가 막는다).
 
-   순수 계산(<sb3d-core>)은 node 에서 그대로 시험한다: 투영 · 회전 · 스플라인 · 리본 기하 · 소수성 · pLDDT 구간 · 거리 · 잔기 찾기.
-   [1] Kyte J, Doolittle RF. J Mol Biol 1982. PMID 7108955 */
+   순수 계산(<sb3d-core>)은 node 에서 그대로 시험한다: 투영 · 회전 · 스플라인 · 리본 기하 · 소수성 · pLDDT 구간 · 거리 · 잔기 찾기 · 강체 정렬.
+   [1] Kyte J, Doolittle RF. J Mol Biol 1982. PMID 7108955
+   [2] Horn BKP. Closed-form solution of absolute orientation using unit quaternions. J Opt Soc Am A 1987;4:629. doi:10.1364/JOSAA.4.000629 */
 var MEDKOS_SB3D = (function () {
   "use strict";
 
@@ -225,12 +229,97 @@ var MEDKOS_SB3D = (function () {
     });
     return out;
   }
+
+  /* ── 두 구조 겹치기 ──
+     Σ|R·m + t − r|² 를 가장 작게 하는 회전 R · 이동 t 를 닫힌 꼴로 구한다(Horn 1987).
+       ① 두 점 묶음의 무게중심을 뺀다  ② 교차 공분산 S(3×3) 로 대칭 행렬 N(4×4) 을 짠다
+       ③ N 의 가장 큰 고윳값의 고유벡터가 곧 회전의 단위 사원수다 — 단위 사원수는 언제나 순수 회전(det = +1)이라
+          거울상으로 뒤집어 맞추는 일이 없다(SVD 로 풀면 det 부호를 따로 고쳐야 한다).
+     고유벡터는 Jacobi 회전으로 구한다(대칭 행렬이라 늘 수렴한다 · 라이브러리 없이 + − × ÷ √ 만). */
+  function resNums(a) {
+    var ca = a.ca || [];
+    return a.res && a.res.length === ca.length ? a.res : ca.map(function (_, i) { return i + 1; });
+  }
+  // 번호가 같은 잔기끼리만 짝짓는다 — 한쪽에 빠진 잔기(풀린 고리)가 있어도 밀리지 않는다. { res, ia, ib }
+  function matchResidues(A, B) {
+    var ra = resNums(A), rb = resNums(B), at = {}, seen = {}, out = { res: [], ia: [], ib: [] }, i;
+    for (i = 0; i < rb.length; i++) if (at[rb[i]] === undefined) at[rb[i]] = i;
+    for (i = 0; i < ra.length; i++) {
+      var j = at[ra[i]];
+      if (j === undefined || seen[ra[i]]) continue;
+      seen[ra[i]] = 1;
+      out.res.push(ra[i]); out.ia.push(i); out.ib.push(j);
+    }
+    return out;
+  }
+  function jacobiEig(A) {                     // 대칭 행렬 → { val, vec } (vec 의 열이 고유벡터)
+    var n = A.length, a = A.map(function (r) { return r.slice(); }), V = [], p, q, k;
+    for (p = 0; p < n; p++) { V.push([]); for (q = 0; q < n; q++) V[p].push(p === q ? 1 : 0); }
+    for (var sweep = 0; sweep < 60; sweep++) {
+      var off = 0, tot = 0;
+      for (p = 0; p < n; p++) for (q = 0; q < n; q++) { tot += a[p][q] * a[p][q]; if (p !== q) off += a[p][q] * a[p][q]; }
+      if (off <= 1e-28 * tot || tot === 0) break;
+      for (p = 0; p < n - 1; p++) {
+        for (q = p + 1; q < n; q++) {
+          if (a[p][q] === 0) continue;
+          var th = (a[q][q] - a[p][p]) / (2 * a[p][q]);
+          var t = (th >= 0 ? 1 : -1) / (Math.abs(th) + Math.sqrt(th * th + 1));
+          var c = 1 / Math.sqrt(t * t + 1), sn = t * c, x, y;
+          for (k = 0; k < n; k++) { x = a[k][p]; y = a[k][q]; a[k][p] = c * x - sn * y; a[k][q] = sn * x + c * y; }
+          for (k = 0; k < n; k++) { x = a[p][k]; y = a[q][k]; a[p][k] = c * x - sn * y; a[q][k] = sn * x + c * y; }
+          for (k = 0; k < n; k++) { x = V[k][p]; y = V[k][q]; V[k][p] = c * x - sn * y; V[k][q] = sn * x + c * y; }
+        }
+      }
+    }
+    return { val: a.map(function (r, i) { return r[i]; }), vec: V };
+  }
+  // mov 를 ref 에 겹친다(같은 차례의 점끼리 짝). { q, t, rmsd, aligned, perRes, n } — 옮긴 점 = qRot(q, m) + t
+  function kabschAlign(ref, mov) {
+    var n = Math.min(ref.length, mov.length), i, k;
+    if (!n) return { q: [0, 0, 0, 1], t: [0, 0, 0], rmsd: null, aligned: [], perRes: [], n: 0 };
+    var cr = [0, 0, 0], cm = [0, 0, 0];
+    for (i = 0; i < n; i++) for (k = 0; k < 3; k++) { cr[k] += ref[i][k] / n; cm[k] += mov[i][k] / n; }
+    var S = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+    for (i = 0; i < n; i++) {
+      for (k = 0; k < 3; k++) {
+        var mk = mov[i][k] - cm[k];
+        S[k][0] += mk * (ref[i][0] - cr[0]); S[k][1] += mk * (ref[i][1] - cr[1]); S[k][2] += mk * (ref[i][2] - cr[2]);
+      }
+    }
+    var N = [[S[0][0] + S[1][1] + S[2][2], S[1][2] - S[2][1], S[2][0] - S[0][2], S[0][1] - S[1][0]],
+             [S[1][2] - S[2][1], S[0][0] - S[1][1] - S[2][2], S[0][1] + S[1][0], S[2][0] + S[0][2]],
+             [S[2][0] - S[0][2], S[0][1] + S[1][0], -S[0][0] + S[1][1] - S[2][2], S[1][2] + S[2][1]],
+             [S[0][1] - S[1][0], S[2][0] + S[0][2], S[1][2] + S[2][1], -S[0][0] - S[1][1] + S[2][2]]];
+    var e = jacobiEig(N), best = 0;
+    for (k = 1; k < 4; k++) if (e.val[k] > e.val[best]) best = k;
+    var q = qNorm([e.vec[1][best], e.vec[2][best], e.vec[3][best], e.vec[0][best]]);    // Horn 은 (w, x, y, z), 여기는 [x, y, z, w]
+    if (q[3] < 0) q = [-q[0], -q[1], -q[2], -q[3]];                                     // 같은 회전의 두 부호 중 하나로 고정
+    var rc = qRot(q, cm), t = [cr[0] - rc[0], cr[1] - rc[1], cr[2] - rc[2]];
+    var aligned = [], perRes = [], sum = 0;
+    for (i = 0; i < n; i++) {
+      var v = qRot(q, mov[i]), a = [v[0] + t[0], v[1] + t[1], v[2] + t[2]], d = dist(a, ref[i]);
+      aligned.push(a); perRes.push(d); sum += d * d;
+    }
+    return { q: q, t: t, rmsd: Math.sqrt(sum / n), aligned: aligned, perRes: perRes, n: n };
+  }
+  function applyFit(fit, p) { var v = qRot(fit.q, p); return [v[0] + fit.t[0], v[1] + fit.t[1], v[2] + fit.t[2]]; }
+  var DIFF_CUTS = [1.0, 2.5, 5.0];             // 편차 구간(Å) — 0: < 1 · 1: 1–2.5 · 2: 2.5–5 · 3: > 5(딱 5.0 은 2)
+  function diffBand(d) { return d == null ? -1 : d < DIFF_CUTS[0] ? 0 : d < DIFF_CUTS[1] ? 1 : d <= DIFF_CUTS[2] ? 2 : 3; }
+  function diffStats(perRes, top) {            // { n, median, max, top: [큰 순서의 자리 번호…] }
+    var n = perRes.length, idx = perRes.map(function (_, i) { return i; });
+    if (!n) return { n: 0, median: null, max: null, top: [] };
+    idx.sort(function (x, y) { return perRes[y] - perRes[x] || x - y; });
+    var asc = perRes.slice().sort(function (x, y) { return x - y; });
+    return { n: n, median: n % 2 ? asc[(n - 1) / 2] : (asc[n / 2 - 1] + asc[n / 2]) / 2, max: perRes[idx[0]], top: idx.slice(0, top || 5) };
+  }
   /* </sb3d-core> */
 
   var CORE = { KD: KD, hydro: hydro, hydroNorm: hydroNorm, hydroWindow: hydroWindow, plddtBand: plddtBand,
                qAxis: qAxis, qMul: qMul, qNorm: qNorm, qRot: qRot, qMat: qMat, dist: dist, bbox: bbox, project: project,
                spline: spline, smoothPath: smoothPath, nearest: nearest, idxOfRes: idxOfRes, minDistTo: minDistTo,
-               RB: RB, chainPieces: chainPieces, ribbon: ribbon };
+               RB: RB, chainPieces: chainPieces, ribbon: ribbon,
+               resNums: resNums, matchResidues: matchResidues, jacobiEig: jacobiEig, kabschAlign: kabschAlign, applyFit: applyFit,
+               DIFF_CUTS: DIFF_CUTS, diffBand: diffBand, diffStats: diffStats };
 
   if (typeof document === "undefined") return { _core: CORE };     // node 시험
 
@@ -240,6 +329,7 @@ var MEDKOS_SB3D = (function () {
     ssH: "var(--sb-ss-helix)", ssE: "var(--sb-ss-sheet)", ssC: "var(--sb-ss-loop)",
     hydro0: "var(--sb-hydro-lo)", hydro1: "var(--sb-hydro-hi)",
     site: "var(--sb-site)", siteMut: "var(--sb-site-mut)", lig: "var(--sb-ligand)",
+    df0: "var(--sb-diff-0)", df1: "var(--sb-diff-1)", df2: "var(--sb-diff-2)", df3: "var(--sb-diff-3)", ghost: "var(--muted)",
     dim: "var(--surface-2)", ink: "var(--ink)", muted: "var(--muted)", card: "var(--card)", border: "var(--border)",
     accent: "var(--accent)", onAccent: "var(--on-accent)", mark: "var(--sb-mark)", stage: "var(--surface)"
   };
@@ -294,20 +384,24 @@ var MEDKOS_SB3D = (function () {
     var probe = document.createElement("span");
     probe.style.cssText = "position:absolute;left:-9999px;width:0;height:0";
     document.body.appendChild(probe);
-    var D = { n: 0, seq: "", ca: [], ss: "", plddt: null, res: [], sites: [], ligands: [] };
-    var mode = "plddt";                         // plddt | ss | hydro | sites
+    var D = { n: 0, seq: "", ca: [], ss: "", plddt: null, res: [], sites: [], ligands: [], dev: null, ghost: null };
+    var mode = "plddt";                         // plddt | ss | hydro | sites | diff(겹쳐 보기의 잔기별 편차)
     var cam = { q: qNorm([0.08, 0.22, 0, 0.97]), c: [0, 0, 0], dist: 300, f: 520, zoom: 1, pan: [0, 0] };
     var fit = { c: [0, 0, 0], r: 60 };
     var sel = -1, hover = -1, marks = [], picks = [], raf = 0, W = 0, H = 0, DPR = 1;
     var lowHide = false, hidden = null, lowN = 0;   // pLDDT 50 미만 구간: 늘 가늘고 옅게, 숨기면 아예 뺀다
     // 그릴 것 — 단면(NV)마다 중심 · 띠 방향 · 반폭 · 잔기, 조각(NP)마다 앞 단면 · 종류 · 면 법선 · 나선 안팎
     var NV = 0, VP, VSD, VH, VI, VX, VY, VS, VD, VOK, LX, LY, RX, RY;
-    var NP = 0, PA, PT, PN, PO, PD, ord = [], keys = [], thin = null, wide = null;
+    var NP = 0, PA, PT, PN, PO, PD, PG, VG, ord = [], keys = [], thin = null, wide = null;
+    var GHOST_A = 0.36;                         // 기준 구조(고스트)의 투명도
 
     function setData(d) {
       D = { n: d.n || (d.ca || []).length, seq: d.seq || "", ca: d.ca || [], ss: d.ss || "", plddt: d.plddt || null,
             res: d.res && d.res.length === (d.ca || []).length ? d.res : (d.ca || []).map(function (_, i) { return i + 1; }),
-            sites: d.sites || [], ligands: d.ligands || [] };
+            sites: d.sites || [], ligands: d.ligands || [],
+            // 겹쳐 보기 — dev = 잔기별 Cα 편차(Å, 짝이 없으면 null), ghost = 기준 구조 { ca, ss, hide, ligands }
+            dev: d.dev && d.dev.length === (d.ca || []).length ? d.dev : null,
+            ghost: d.ghost && d.ghost.ca && d.ghost.ca.length ? d.ghost : null };
       sel = -1; hover = -1; marks = [];
       rebuild();
       reset();
@@ -317,32 +411,41 @@ var MEDKOS_SB3D = (function () {
       thin = new Uint8Array(n); wide = new Uint8Array(n); lowN = 0;
       if (D.plddt) for (i = 0; i < n; i++) if (D.plddt[i] != null && D.plddt[i] < 50) { thin[i] = 1; lowN++; }
       hidden = lowHide && lowN && n - lowN >= 2 ? thin : null;
-      var secs = ribbon(D.ca, D.ss, n > 900 ? 4 : n > 400 ? 6 : 8, hidden);     // 잔기당 토막 — 큰 단백질은 줄인다
+      var per = n > 900 ? 4 : n > 400 ? 6 : 8;  // 잔기당 토막 — 큰 단백질은 줄인다
+      var secs = ribbon(D.ca, D.ss, per, hidden), nMain = secs.length;
+      if (D.ghost) secs = secs.concat(ribbon(D.ghost.ca, D.ghost.ss || "", per, D.ghost.hide || null));   // 끝 단면마다 cut 이라 서로 이어지지 않는다
       NV = secs.length;
       VP = new Float32Array(NV * 3); VSD = new Float32Array(NV * 3); VH = new Float32Array(NV); VI = new Int32Array(NV);
       VX = new Float32Array(NV); VY = new Float32Array(NV); VS = new Float32Array(NV); VD = new Float32Array(NV); VOK = new Uint8Array(NV);
       LX = new Float32Array(NV); LY = new Float32Array(NV); RX = new Float32Array(NV); RY = new Float32Array(NV);
+      VG = new Uint8Array(NV);
       for (k = 0; k < NV; k++) {
         var sc = secs[k];
+        VG[k] = k >= nMain ? 1 : 0;
         VP[k * 3] = sc.p[0]; VP[k * 3 + 1] = sc.p[1]; VP[k * 3 + 2] = sc.p[2];
         VSD[k * 3] = sc.sd[0]; VSD[k * 3 + 1] = sc.sd[1]; VSD[k * 3 + 2] = sc.sd[2];
         VH[k] = sc.hw; VI[k] = sc.i;
       }
-      var pa = [], pt = [], pn = [], po = [];
+      var pa = [], pt = [], pn = [], po = [], pg = [];
       for (k = 0; k + 1 < NV; k++) {
         var a = secs[k], b = secs[k + 1];
         if (a.cut) continue;
         var flat = a.hw > 0.02 || b.hw > 0.02;
         // 띠는 면의 법선, 관은 관이 뻗는 방향 — 둘 다 그릴 때 빛과의 각도로 밝기를 정한다
         var nn = flat ? vunit([a.n[0] + b.n[0], a.n[1] + b.n[1], a.n[2] + b.n[2]]) || a.n : vunit(vsub(b.p, a.p)) || a.n;
-        pa.push(k); pt.push(flat ? 1 : 0); pn.push(nn[0], nn[1], nn[2]); po.push(a.o || b.o);
+        pa.push(k); pt.push(flat ? 1 : 0); pn.push(nn[0], nn[1], nn[2]); po.push(a.o || b.o); pg.push(VG[k]);
       }
       NP = pa.length;
       PA = Int32Array.from(pa); PT = Uint8Array.from(pt); PN = Float32Array.from(pn); PO = Int8Array.from(po); PD = new Float32Array(NP);
+      PG = Uint8Array.from(pg);
       ord = pa.map(function (_, j) { return j; });
       var all = [];
       for (i = 0; i < n; i++) if (!hidden || !hidden[i]) all.push(D.ca[i]);
       D.ligands.forEach(function (l) { all = all.concat(l.atoms || []); });
+      if (D.ghost) {
+        D.ghost.ca.forEach(function (p, gi) { if (!D.ghost.hide || !D.ghost.hide[gi]) all.push(p); });
+        (D.ghost.ligands || []).forEach(function (l) { all = all.concat(l.atoms || []); });
+      }
       fit = bbox(all.length ? all : D.ca);
       resKeys();
     }
@@ -388,6 +491,14 @@ var MEDKOS_SB3D = (function () {
       draw();
       return k >= 0;
     }
+    function focus(num) {                       // 그 잔기를 가운데로 당겨 온다(겹쳐 보기의 「가장 벌어진 잔기」 단추)
+      if (!select(num)) return false;
+      cam.c = D.ca[sel].slice();
+      cam.pan = [0, 0];
+      cam.zoom = Math.max(cam.zoom, 2.4);
+      draw();
+      return true;
+    }
     function setMarks(list) {                   // PAE 에서 고른 두 구간 [{from,to}…]
       marks = (list || []).filter(function (m) { return m && m.from != null && m.to != null; });
       draw();
@@ -404,6 +515,10 @@ var MEDKOS_SB3D = (function () {
     function draw() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; paint(); }); }
 
     function keyAt(i) {                         // 잔기의 밑색 키 — 명암 표(TBL)를 이 키로 찾는다
+      if (mode === "diff") {                    // 짝이 없는 잔기(기준 구조에 그 번호가 없다)는 옅은 바탕색
+        var db = diffBand(D.dev ? D.dev[i] : null);
+        return db < 0 ? "dim" : "df" + db;
+      }
       if (mode === "ss") return D.ss[i] === "H" ? "ssH" : D.ss[i] === "E" ? "ssE" : "ssC";
       if (mode === "hydro") {
         var t = hydroNorm(D.seq[i]);
@@ -451,7 +566,7 @@ var MEDKOS_SB3D = (function () {
         VX[k] = hw + rx * sc + px0; VY[k] = hh - ry * sc + py0;
         var h = VH[k];
         if (h > 0) {
-          if (wide[VI[k]]) h *= 1.45;
+          if (!VG[k] && wide[VI[k]]) h *= 1.45;
           var sx = VSD[o3], sy = VSD[o3 + 1], sz = VSD[o3 + 2];
           var ax = (M[0] * sx + M[1] * sy + M[2] * sz) * h, ay = (M[3] * sx + M[4] * sy + M[5] * sz) * h, az = (M[6] * sx + M[7] * sy + M[8] * sz) * h;
           var sl = fz / Math.max(1, d + az), sr = fz / Math.max(1, d - az);
@@ -467,7 +582,13 @@ var MEDKOS_SB3D = (function () {
       D.ligands.forEach(function (l, li) {
         (l.atoms || []).forEach(function (p) {
           var pr = project(p, cam, W, H);
-          if (pr) lig.push({ x: pr.x, y: pr.y, s: pr.s, d: pr.d, li: li });
+          if (pr) lig.push({ x: pr.x, y: pr.y, s: pr.s, d: pr.d, li: li, g: 0 });
+        });
+      });
+      if (D.ghost) (D.ghost.ligands || []).forEach(function (l, li) {
+        (l.atoms || []).forEach(function (p) {
+          var pr = project(p, cam, W, H);
+          if (pr) lig.push({ x: pr.x, y: pr.y, s: pr.s, d: pr.d, li: li, g: 1 });
         });
       });
       lig.sort(function (p, q) { return q.d - p.d; });
@@ -510,10 +631,29 @@ var MEDKOS_SB3D = (function () {
     }
     // 조각 하나 — 띠(나선 · 가닥)는 면으로 칠하고 가장자리에 선을 긋는다. 고리는 가는 관이다.
     function piece(pk, M) {
-      var a = PA[pk], b = a + 1, ri = VI[a], tb = table(keys[ri]);
+      var a = PA[pk], b = a + 1, ri = VI[a], ghost = PG[pk], tb = table(ghost ? "ghost" : keys[ri]);
       var n3 = pk * 3, nx = PN[n3], ny = PN[n3 + 1], nz = PN[n3 + 2];
       var rnx = M[0] * nx + M[1] * ny + M[2] * nz, rny = M[3] * nx + M[4] * ny + M[5] * nz, rnz = M[6] * nx + M[7] * ny + M[8] * nz;
       var cosL = rnx * LIGHT[0] + rny * LIGHT[1] + rnz * LIGHT[2];
+      if (ghost) {                              // 기준 구조 — 비치게, 선 없이. 조각끼리 겹치지 않게 끝을 자른다(겹치면 두 번 칠해져 얼룩진다)
+        ctx.globalAlpha = GHOST_A;
+        ctx.beginPath();
+        if (PT[pk]) {
+          ctx.moveTo(LX[a], LY[a]); ctx.lineTo(LX[b], LY[b]); ctx.lineTo(RX[b], RY[b]); ctx.lineTo(RX[a], RY[a]);
+          ctx.closePath();
+          ctx.fillStyle = tb[Math.round((0.42 + 0.4 * Math.abs(cosL)) * (SHADES - 1))];
+          ctx.fill();
+        } else {
+          ctx.moveTo(VX[a], VY[a]); ctx.lineTo(VX[b], VY[b]);
+          ctx.lineCap = "butt";
+          ctx.strokeStyle = tb[4];
+          ctx.lineWidth = Math.max(1.1, 2 * RB.tube * VS[a]);
+          ctx.stroke();
+          ctx.lineCap = "round";
+        }
+        ctx.globalAlpha = 1;
+        return;
+      }
       if (PT[pk]) {
         var lit = 0.36 + 0.64 * Math.abs(cosL);   // 띠는 두께가 없다 — 양면을 같이 비춘다
         if (PO[pk] * rnz > 0) lit *= 0.72;      // 나선의 안쪽 면이 보이는 중이다 — 한 단 어둡게(감긴 방향이 읽힌다)
@@ -543,10 +683,17 @@ var MEDKOS_SB3D = (function () {
         ctx.stroke();
       }
     }
-    function dot(p) {
-      ctx.fillStyle = COL.lig;
+    function dot(p) {                           // 리간드 원자 — 보는 구조는 찬 공, 기준 구조(고스트)는 빈 고리
+      var r = Math.max(1.6, 2.6 * p.s / 2.2);
       ctx.beginPath();
-      ctx.arc(p.x, p.y, Math.max(1.6, 2.6 * p.s / 2.2), 0, 6.2832);
+      ctx.arc(p.x, p.y, r, 0, 6.2832);
+      if (p.g) {
+        ctx.strokeStyle = COL.lig;
+        ctx.lineWidth = Math.max(1, r * 0.45);
+        ctx.stroke();
+        return;
+      }
+      ctx.fillStyle = COL.lig;
       ctx.fill();
     }
     function pin(pr, site, isSel, isHover, i) {
@@ -656,7 +803,8 @@ var MEDKOS_SB3D = (function () {
 
     function info(i) {
       var out = { i: i, res: D.res[i], aa: D.seq[i] || "", ss: D.ss[i] || "C",
-                  plddt: D.plddt ? D.plddt[i] : null, hydro: hydro(D.seq[i]), site: siteAt(i), ligands: [] };
+                  plddt: D.plddt ? D.plddt[i] : null, hydro: hydro(D.seq[i]), site: siteAt(i), ligands: [],
+                  dev: D.dev ? D.dev[i] : null };
       D.ligands.forEach(function (l) {
         var d = minDistTo(D.ca, i, l.atoms);
         if (d !== null) out.ligands.push({ comp: l.comp, name: l.name || l.comp, dist: d });
@@ -672,7 +820,7 @@ var MEDKOS_SB3D = (function () {
     resize();
 
     return { setData: setData, setMode: setMode, select: select, setMarks: setMarks, reset: reset, redraw: draw,
-             info: info, mode: function () { return mode; }, setLow: setLow, low: low };
+             info: info, mode: function () { return mode; }, setLow: setLow, low: low, focus: focus };
   }
 
   return { create: create, _core: CORE, KD: KD };

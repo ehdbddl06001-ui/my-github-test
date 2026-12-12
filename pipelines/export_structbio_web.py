@@ -9,6 +9,8 @@
   · 문헌 줄마다 PMID · DOI · arXiv 번호가 있는가(export_genomics_web.py 와 같은 규칙 — 번호 없이 적은 문헌은 싣지 않는다)
   · 케이스 · 실행 로그가 가리키는 것이 실제로 있는가: `concepts[]` = content/concepts 의 id, `target_key` = targets.yaml 의 key,
     `pdb_ids` = 그 표적의 등록부에 적힌 번호, `::view <열쇠>` = docs/assets/structbio 의 캐시
+  · `::compare <기준> <비교>`(겹쳐 보기): 두 캐시가 모두 있고, 같은 표적이고, 번호가 같은 잔기가 3개 이상인가
+    (화면이 그 Cα 들로 강체 정렬한다 — 짝이 없으면 겹칠 수 없다)
   · 실행 로그의 지표(mean_plddt · ptm · iptm · seq_len)가 캐시의 값과 **같은가** — 카드의 숫자를 손으로 고치면 여기서 멈춘다
   · 캐시 자체: 좌표 개수 = 서열 길이 = pLDDT 길이, 값이 유한한가, pLDDT 가 0~100 인가, 부위의 잔기 글자가 서열과 같은가
   · 모델이 찍지 못하는 것: confidence: high · review_status: reviewed
@@ -42,6 +44,9 @@ RUN_ID = re.compile(r"^sb-run-\d{4}-\d{4}$")
 REF_ID = re.compile(r"PMID[:\s]*\d+|doi:\s*10\.\d{4,}|arXiv:\s*(\d{4}\.\d{4,5}|[a-z-]+(\.[A-Z]{2})?/\d{7})", re.I)
 VIEW_RE = re.compile(r"^::view\s+([A-Za-z0-9][A-Za-z0-9-]*)\s*$", re.M)
 LAB_RE = re.compile(r"^::lab\s+([a-z0-9]+)\s*$", re.M)
+COMPARE_RE = re.compile(r"^::compare\b[ \t]*(.*?)[ \t]*$", re.M)
+KEY_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]*$")
+COMPARE_MIN = 3     # 강체 정렬에 필요한 가장 적은 짝(점 3개 — 그보다 적으면 회전이 정해지지 않는다)
 DOC_ID = re.compile(r"`(cn\.[a-z0-9.-]+|genomics-(?:ch|p)\d{2}|ailab-basics-\d+|paper-(?:prep-)?\d*[0-9a-z-]*|rs-\d{4}-\d{4}|sb-(?:mod|case)-\d{2}|sb-run-\d{4}-\d{4})`")
 TURN_RE = re.compile(r"^###\s+(나|Claude)\s+·\s+(\d{4}-\d{2}-\d{2})\s*$")
 
@@ -49,7 +54,7 @@ MOD_SECTIONS = ["한눈에", "수학·기하 직관", "아키텍처·원리", "�
 CASE_SECTIONS = ["임상·약리 맥락", "구조적 기전", "변이·결합 포켓 해석", "AlphaFold·실험 구조 한계", "문헌"]
 RUN_SECTIONS = ["실행 설정", "실측 지표", "구조 관찰", "스레드"]
 LENSES = ("geometry", "algebra", "topology", "graph", "prob_info", "dynamics")
-LABS = ("rama", "se3", "pae", "viewer", "bench")
+LABS = ("rama", "se3", "pae", "viewer", "bench", "tri", "diff")
 TOOLS = ("colabfold", "af3", "rosettafold", "rfdiffusion", "esmfold")
 STAGE_NAME = {1: "단백질 3D 기하학", 2: "공진화에서 거리로", 3: "대칭과 대수", 4: "세대별 모델", 5: "신뢰도 판독", 6: "임상·약리 응용"}
 
@@ -115,6 +120,59 @@ def _views(body: str, name: str, assets: dict[str, Any], errs: list[str]) -> lis
     return out
 
 
+def res_spans(res: list[int]) -> list[list[int]]:
+    """잔기 번호 → 이어진 구간 [[첫, 끝], …]. 번들에는 이 요약만 싣는다(번호를 다 싣지 않는다)."""
+    out: list[list[int]] = []
+    for r in sorted(set(int(x) for x in res)):
+        if out and r == out[-1][1] + 1:
+            out[-1][1] = r
+        else:
+            out.append([r, r])
+    return out
+
+
+def _res_set(asset: dict[str, Any]) -> set[int]:
+    spans = asset.get("spans")
+    if spans is None:
+        return set(range(1, int(asset.get("n") or 0) + 1))
+    return {r for a, b in spans for r in range(int(a), int(b) + 1)}
+
+
+def _target_of(asset: dict[str, Any]) -> str:
+    """그 캐시가 어느 표적의 것인가 — AlphaFold DB 캐시는 열쇠가 곧 표적이고, 실험 구조 · 내 실행은 target 에 적혀 있다."""
+    return str(asset.get("key") or "") if asset.get("source") == "afdb" else str(asset.get("target") or "")
+
+
+def _compares(body: str, name: str, assets: dict[str, Any], errs: list[str]) -> list[list[str]]:
+    """`::compare <기준> <비교>` — 화면이 번호가 같은 Cα 로 강체 정렬해 겹쳐 보여 준다. 겹칠 수 없는 쌍은 여기서 멈춘다."""
+    out: list[list[str]] = []
+    for raw in COMPARE_RE.findall(body):
+        keys = raw.split()
+        if len(keys) != 2 or not all(KEY_RE.match(k) for k in keys):
+            errs.append(f"{name}: ::compare {raw} — `::compare <기준 열쇠> <비교 열쇠>` 꼴이어야 한다")
+            continue
+        a, b = keys
+        if a == b:
+            errs.append(f"{name}: ::compare {a} {b} — 같은 구조끼리는 겹쳐 볼 것이 없다")
+            continue
+        miss = [k for k in keys if k not in assets]
+        if miss:
+            for k in miss:
+                errs.append(f"{name}: ::compare {a} {b} — docs/assets/structbio/{k}.json 이 없다")
+            continue
+        ta, tb = _target_of(assets[a]), _target_of(assets[b])
+        if ta and tb and ta != tb:
+            errs.append(f"{name}: ::compare {a} {b} — 표적이 다르다({ta} · {tb}). 잔기 번호가 같아도 같은 자리가 아니다")
+            continue
+        shared = len(_res_set(assets[a]) & _res_set(assets[b]))
+        if shared < COMPARE_MIN:
+            errs.append(f"{name}: ::compare {a} {b} — 번호가 같은 잔기가 {shared}개뿐이다({COMPARE_MIN}개 이상이어야 겹친다)")
+            continue
+        if [a, b] not in out:
+            out.append([a, b])
+    return out
+
+
 def _links(body: str, name: str, known: set[str], errs: list[str]) -> list[str]:
     out = []
     for doc in DOC_ID.findall(body):
@@ -163,7 +221,11 @@ def load_assets(folder: Path = ASSETS) -> tuple[dict[str, Any], list[str]]:
         pg = b.get("paeGrid")
         if pg is not None and len(pg.get("values") or []) != pg.get("size", 0) ** 2:
             errs.append(f"{p.name}: PAE 칸 수가 size² 이 아니다")
-        out[name] = {"key": name, "n": n, "source": b.get("source"), "label": b.get("label") or b.get("name") or "",
+        res = b.get("res")
+        if res is not None and (len(res) != n or any(not isinstance(r, int) for r in res) or len(set(res)) != n):
+            errs.append(f"{p.name}: res(잔기 번호)가 서로 다른 정수 {n}개가 아니다")
+            continue
+        out[name] = {"key": name, "n": n, "spans": res_spans(res if res is not None else range(1, n + 1)), "source": b.get("source"), "label": b.get("label") or b.get("name") or "",
                      "gene": b.get("gene") or "", "uniprot": b.get("uniprot"), "pdbId": b.get("pdbId"), "target": b.get("target"),
                      "tool": b.get("tool"), "chain": b.get("chain"), "meanPlddt": b.get("meanPlddt"), "ptm": b.get("ptm"),
                      "iptm": b.get("iptm"), "resolution": b.get("resolution"), "method": b.get("method"), "fetchedAt": b.get("fetchedAt"),
@@ -252,6 +314,7 @@ def build(assets: dict[str, Any] | None = None, targets: list[dict[str, Any]] | 
         sec = split_sections(body)
         _no_model_claims(meta, did or name, errs)
         views = _views(body, did or name, assets, errs)
+        compares = _compares(body, did or name, assets, errs)
         links = _links(body, did or name, known, errs)
         if kind == "module":
             m = MOD_ID.match(did)
@@ -282,7 +345,7 @@ def build(assets: dict[str, Any] | None = None, targets: list[dict[str, Any]] | 
                 errs.append(f"{did}: full 인데 「스스로 묻기」에 답이 없다")
             modules.append({"id": did, "kind": "module", "stage": stage, "stageName": STAGE_NAME.get(stage, ""), "status": status,
                             "subtopic": str(meta.get("subtopic") or did), "lenses": lenses, "labs": labs, "minutes": meta.get("minutes"),
-                            "updated": str(meta.get("updated") or meta.get("date") or ""), "views": views, "links": links,
+                            "updated": str(meta.get("updated") or meta.get("date") or ""), "views": views, "compares": compares, "links": links,
                             "asks": len(asks), "refs": len(refs), "sections": {k: sec.get(k, "") for k in MOD_SECTIONS}})
         elif kind == "case":
             if not CASE_ID.match(did):
@@ -307,7 +370,7 @@ def build(assets: dict[str, Any] | None = None, targets: list[dict[str, Any]] | 
                           "pdbIds": [str(p).upper() for p in (meta.get("pdb_ids") or [])],
                           "mutations": [str(x) for x in (meta.get("mutations") or [])], "drugs": [str(x) for x in (meta.get("drugs") or [])],
                           "concepts": [str(c) for c in (meta.get("concepts") or [])], "updated": str(meta.get("updated") or meta.get("date") or ""),
-                          "views": views, "links": links, "sections": {k: sec.get(k, "") for k in CASE_SECTIONS}})
+                          "views": views, "compares": compares, "links": links, "sections": {k: sec.get(k, "") for k in CASE_SECTIONS}})
         elif kind == "run":
             if not RUN_ID.match(did):
                 errs.append(f"{name}: id 「{did}」 — sb-run-YYYY-NNNN")
@@ -336,8 +399,8 @@ def build(assets: dict[str, Any] | None = None, targets: list[dict[str, Any]] | 
                          "target": str(meta.get("target") or ""), "targetKey": key or None, "seqLen": meta.get("seq_len"),
                          "meanPlddt": meta.get("mean_plddt"), "ptm": meta.get("ptm"), "iptm": meta.get("iptm"),
                          "notebook": meta.get("notebook"), "asset": f"run-{did}", "status": str(meta.get("status") or ""),
-                         "updated": str(meta.get("updated") or meta.get("date") or ""), "thread": thread, "views": views, "links": links,
-                         "sections": {k: sec.get(k, "") for k in RUN_SECTIONS}})
+                         "updated": str(meta.get("updated") or meta.get("date") or ""), "thread": thread, "views": views,
+                         "compares": compares, "links": links, "sections": {k: sec.get(k, "") for k in RUN_SECTIONS}})
         else:
             errs.append(f"{name}: kind 「{kind}」 — module | case | run")
 
