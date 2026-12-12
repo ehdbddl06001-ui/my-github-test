@@ -1,5 +1,7 @@
 {"format":"medkos-learning-events/1","period":"2026-12-b","events":[
 {"kind":"view","what":"note","objective":"cn.cardio.arrhythmia-mechanism.automaticity-triggered-reentry","qid":null,"eid":"pc-haprn5-mxj1u6i6-0hxf6","t":"2026-12-11T13:56:12.270Z","day":"2026-12-11","device":"pc-haprn5"},
 {"kind":"view","what":"note","objective":"cn.rheum.dermatomyositis.malignancy-screening","qid":null,"eid":"pc-haprn5-mxj1xlfz-9nf1k","t":"2026-12-11T13:58:51.599Z","day":"2026-12-11","device":"pc-haprn5"},
-{"kind":"view","what":"note","objective":"cn.ortho.salter-harris-ii.healing-callus-cast","qid":null,"eid":"pc-haprn5-mxk90txn-qb4fm","t":"2026-12-12T10:05:06.059Z","day":"2026-12-12","device":"pc-haprn5"}
+{"kind":"view","what":"note","objective":"cn.ortho.salter-harris-ii.healing-callus-cast","qid":null,"eid":"pc-haprn5-mxk90txn-qb4fm","t":"2026-12-12T10:05:06.059Z","day":"2026-12-12","device":"pc-haprn5"},
+{"kind":"view","what":"note","objective":"cn.rheum.sjogren.sicca-workup","qid":null,"eid":"pc-haprn5-mxk92rxq-f46tf","t":"2026-12-12T10:06:36.782Z","day":"2026-12-12","device":"pc-haprn5"},
+{"kind":"view","what":"note","objective":"cn.rheum.sjogren.sicca-workup","qid":null,"eid":"pc-haprn5-mxk93zuy-sh2ua","t":"2026-12-12T10:07:33.706Z","day":"2026-12-12","device":"pc-haprn5"}
 ]}
