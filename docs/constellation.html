@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 지식 성좌</title>
-<script src="theme.js?v=90"></script>
-<link rel="stylesheet" href="style.css?v=90" />
-<link rel="stylesheet" href="constellation.css?v=90" />
+<script src="theme.js?v=91"></script>
+<link rel="stylesheet" href="style.css?v=91" />
+<link rel="stylesheet" href="constellation.css?v=91" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -132,6 +132,16 @@
       <button type="submit" aria-label="바구니 닫기">✕</button></form>
     <p class="cz-meta">이 기기에 최대 10개까지 보관합니다. 연대기 필터와 관계없이 담은 카드를 모두 사용합니다.</p>
     <div id="czItems"></div>
+    <section id="czComparison" hidden>
+      <h3>선행연구 비교표</h3>
+      <p class="cz-meta">설계는 제목·초록의 표지로 분류했습니다. 발췌는 일부 집단이나 지표일 수 있습니다. 인용 전 원문을 확인하세요.</p>
+      <div class="cz-table" tabindex="0" role="region" aria-label="연도순 논문 비교"><table id="czPreview"></table></div>
+      <div class="cz-exports">
+        <button type="button" data-export="md">📊 비교표(Markdown) 복사</button>
+        <button type="button" data-export="vancouver">📚 참고문헌(Vancouver) 복사</button>
+        <button type="button" data-export="bibtex">🔖 BibTeX 복사</button>
+      </div>
+    </section>
     <div class="cz-transfer">
       <label for="czTrack">🏆 논문 준비 트랙</label>
       <select id="czTrack"></select>
@@ -140,7 +150,7 @@
     </div>
     <button type="button" class="primary" id="czBrief">📋 다중 근거 연구 브리핑 프롬프트 복사</button>
     <p id="czResult" class="cz-meta" role="status"></p>
-    <textarea id="czManual" aria-label="직접 복사할 브리핑" readonly hidden></textarea>
+    <textarea id="czManual" aria-label="직접 복사할 텍스트" readonly hidden></textarea>
   </dialog>
   <div class="cz-stage">
     <canvas id="czCanvas" tabindex="0" role="img" aria-label="지식 성좌 3D 보기 — 화살표로 돌리고 + − 로 확대한다. 노드 목록은 옆 칸의 찾기에서 고른다."></canvas>
@@ -151,14 +161,15 @@
 </main>
 
 <script src="constellation.js"></script>
-<script src="learn-store.js?v=90"></script>
-<script src="synckey.js?v=90"></script>
-<script src="tracks-sync.js?v=90"></script>
-<script src="studio-motion.js?v=90"></script>
-<script src="constellation-3d.js?v=90"></script>
-<script src="constellation-research.js?v=90"></script>
-<script src="constellation-bayes.js?v=90"></script>
-<script src="constellation-app.js?v=90"></script>
-<script src="pwa.js?v=90"></script>
+<script src="learn-store.js?v=91"></script>
+<script src="synckey.js?v=91"></script>
+<script src="tracks-sync.js?v=91"></script>
+<script src="studio-motion.js?v=91"></script>
+<script src="constellation-3d.js?v=91"></script>
+<script src="constellation-research.js?v=91"></script>
+<script src="research-basket.js?v=91"></script>
+<script src="constellation-bayes.js?v=91"></script>
+<script src="constellation-app.js?v=91"></script>
+<script src="pwa.js?v=91"></script>
 </body>
 </html>

@@ -19,6 +19,16 @@
 .sb-split{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,440px); gap:14px; align-items:start}
 .sb-card{background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px}
 .sb-card+.sb-card{margin-top:12px}
+.sb-matrix{overflow:auto; font-size:.8rem}
+.sb-matrix table{width:100%; border-collapse:collapse; text-align:left}
+.sb-matrix :is(th,td){padding:9px 6px; border-bottom:1px solid var(--border-soft); word-break:keep-all}
+.sb-matrix thead{background:var(--surface); color:var(--muted)}
+.sb-matrix a{color:var(--accent-ink)}
+.sb-matrix tbody th{position:sticky; left:0; background:var(--card); border-right:1px solid var(--border-soft)}
+.sb-matrix th,.sb-matrix button{white-space:nowrap}
+.sb-matrix td:nth-child(3){min-width:10em; overflow-wrap:anywhere}
+.sb-matrix td:last-child{min-width:7em}
+.sb-matrix button{margin:2px 0}
 .sb-side{position:sticky; top:calc(var(--nav-h) + 8px); display:flex; flex-direction:column; gap:10px}
 
 /* 3D 무대 */
@@ -63,6 +73,23 @@
 /* 소수성 · pLDDT 그래프 */
 .sb-track{display:block; width:100%; height:62px; border:1px solid var(--border-soft); border-radius:6px; background:var(--surface-2); cursor:crosshair}
 .sb-track.cmp{height:96px}
+#sbContact{cursor:crosshair}
+#sbContactOut{font-size:.86rem; font-weight:650; font-variant-numeric:tabular-nums}
+#sbContactOut:empty{display:none}
+.sb-closer{color:var(--sb-diff-0)}
+.sb-farther{color:var(--sb-diff-3)}
+.sb-mutation{font-size:.84rem; border-top:1px solid var(--border); margin-top:12px; padding-top:12px}
+.sb-mutation .sb-labrow label{white-space:nowrap}
+.sb-metrics{display:grid; grid-template-columns:repeat(auto-fit,minmax(100px,1fr)); gap:6px}
+.sb-metrics>div{background:var(--surface-2); padding:9px; border-radius:9px}
+.sb-metrics dt{font-size:.76rem; color:var(--muted)}
+.sb-metrics dd{margin:4px 0 0; font-weight:650; font-variant-numeric:tabular-nums}
+@media(min-width:901px) and (min-height:640px){
+  .sb-side:not(.sb-large){max-height:calc(100dvh - var(--nav-h,50px) - 22px)}
+  .sb-side:not(.sb-large) .sb-details{overflow:auto; padding-right:4px}
+  .sb-side:not(.sb-large) .sb-stage canvas{height:min(42vh, 420px)}
+  .sb-side:not(.sb-large) .sb-stage{flex-shrink:0}
+}
 
 /* Ramachandran · SE(3) 위젯 */
 .sb-lab{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin:10px 0}

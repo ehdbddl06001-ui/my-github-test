@@ -618,6 +618,9 @@ AI 랩 12주 실습 앞에 두는 입문 트랙이다. 의학통계 · 예방의
   **근거 피라미드**는 제목·초록의 설계 표지를 보여 준다. **교차 분야 브릿지**는 연도·설계 범위 안의 직접 연결, 공통 교량, 세 걸음 이내 최단 사실 경로를 찾는다.
   **임상 추론 랩**(`constellation-bayes.js`)은 교육용 가상 값과 조건부 독립 가정으로 두 단계 사후확률과 Pauker–Kassirer 임계치를 비교한다.
   심장–신장 축과 표적항암제 내성 마인드맵은 확장 층에서 연다. 논문·정리본의 관찰과 렌즈로 확장한 가설을 구분한다.
+  논문 피드·구조화학·성좌에서 바구니를 공유한다. 논문 준비 트랙은 기존 메모를 보존하고 새 논문만 가져온다.
+  `#basket=open`에서 연도순 비교표와 Vancouver·BibTeX를 복사한다. `paper_evidence.py`는 제목·초록의 설계 표지와 초록에 명시된 표본·통계만 발췌한다.
+  구조화학은 표적 비교표, Cα 접촉·Δ거리 지도와 3D 측정을 연결한다. 가상 치환은 측쇄 물성 차이만 보여 주며 병원성을 판정하지 않는다.
   `medkos_research_basket`에는 저장소 카드 id를 10개까지 담는다. 브리핑에는 담은 카드 사이의 사실 연결만 싣고, 논문 전송은 기존 `medkos_research.papers`와 연구 동기화를 쓴다.
 - **주제 이름 하나로**(2026-12-12) — `TOPIC_CANON`(`Obstetrics and Gynecology` → `Obstetrics & Gynecology` · `General Surgery` → `Surgery` ·
   `Hematology` · `Oncology` → `Hematology-Oncology`)이 논문 · 정리본의 주제를 한 묶음으로 모은다. 구조화학 카드는 `math_lenses` → 렌즈,

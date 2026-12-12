@@ -1064,11 +1064,11 @@
   }
 
   /* ── 바구니만 별도 로컬 저장. 논문을 보낸 뒤에는 기존 연구 트랙 동기화를 쓴다. ── */
-  var BASKET_KEY = "medkos_research_basket", RESEARCH_KEY = "medkos_research";
+  var RESEARCH_KEY = "medkos_research";
   var basket = document.getElementById("czBasket"), basketButton = document.getElementById("czBasketBtn");
   var trackSelect = document.getElementById("czTrack"), result = document.getElementById("czResult");
   var manual = document.getElementById("czManual"), tracks = D.nodes.filter(function (n) { return n.kind === "prep"; });
-  function basketIds() { return R.cleanBasket(rJson(BASKET_KEY, []), catalog); }
+  function basketIds() { return MEDKOS_BASKET.ids(catalog); }
   function basketCards() { return basketIds().map(function (id) { return catalog.get(id); }); }
   function syncBasket() {
     basketButton.hidden = ST.scope !== "research";
@@ -1082,8 +1082,7 @@
     }
   }
   function saveBasket(ids) {
-    try { localStorage.setItem(BASKET_KEY, JSON.stringify(ids)); }
-    catch (err) { return false; }
+    if (!MEDKOS_BASKET.save(ids)) return false;
     syncBasket();
     return true;
   }
@@ -1099,6 +1098,12 @@
   function renderBasket() {
     var cards = basketCards(), n = cards.filter(function (card) { return card.kind === "paper"; }).length;
     result.textContent = ""; manual.hidden = true; manual.value = "";
+    document.getElementById("czComparison").hidden = !n;
+    var rows = R.comparisonRows(cards);
+    document.getElementById("czPreview").innerHTML = n ?
+      '<thead><tr><th scope="col">' + rows[0].map(esc).join('</th><th scope="col">') + '</th></tr></thead><tbody>' +
+      rows.slice(1).map(function (row) { return "<tr><td>" + row.map(esc).join("</td><td>") + "</td></tr>"; }).join("") +
+      "</tbody>" : "";
     document.getElementById("czItems").innerHTML = cards.length ?
       '<ol class="cz-basket-list">' + cards.map(function (card) {
         return '<li><div><span class="cz-meta">' + (card.kind === "paper" ? R.paperInfo(card) : esc(KIND_NAME[card.kind])) +
@@ -1116,14 +1121,15 @@
     var tr = catalog.get(trackSelect.value);
     document.getElementById("czTrackLink").href = tr ? tr.url : "research.html";
   }
-  basketButton.addEventListener("click", function () {
+  function openBasket() {
     stopTime();
     var state = rJson(RESEARCH_KEY, {}), last = trackSelect.value || state.active;
     trackSelect.innerHTML = tracks.map(function (tr) {
       return '<option value="' + esc(tr.id) + '"' + (tr.id === last ? " selected" : "") + '>' + esc(tr.title) + '</option>';
     }).join("");
-    trackLink(); renderBasket(); basket.showModal();
-  });
+    trackLink(); renderBasket(); basket.showModal(); basket.scrollTop = 0;
+  }
+  basketButton.addEventListener("click", openBasket);
   trackSelect.addEventListener("change", function () { result.textContent = ""; trackLink(); });
   basket.addEventListener("click", function (e) {
     var t = e.target.closest("button");
@@ -1156,19 +1162,19 @@
       if (SYNC && SYNC.touch) change.added.forEach(function (pid) {
         SYNC.touch("research", { trackId:tr.id, paperId:pid, deleted:false });
       });
-    } else if (t.id === "czBrief") {
-      var ids = basketIds();
-      if (ids.length < 2) { renderBasket(); return; }
-      var text = R.briefing(allFacts, ids);
+    } else if (t.id === "czBrief" || t.dataset.export) {
+      var ids = basketIds(), formats = { md:R.comparisonTableMd, vancouver:R.citationsVancouver, bibtex:R.citationsBibtex };
+      var text = t.dataset.export ? formats[t.dataset.export](basketCards()) : ids.length >= 2 && R.briefing(allFacts, ids);
+      if (!text) { renderBasket(); return; }
       copy(text, function (ok) {
-        result.textContent = ok ? "브리핑을 복사했습니다. GPT 또는 Claude에 붙여 넣으세요." : "아래 글을 선택해 복사하세요.";
+        result.textContent = ok ? (t.dataset.export ? "복사했습니다." : "브리핑을 복사했습니다. GPT 또는 Claude에 붙여 넣으세요.") : "아래 글을 선택해 복사하세요.";
         manual.hidden = ok;
         if (!ok) { manual.value = text; manual.focus(); manual.select(); }
       });
     }
   });
-  window.addEventListener("storage", function (e) {
-    if (!e.key || e.key === BASKET_KEY) { syncBasket(); if (basket.open) renderBasket(); }
+  MEDKOS_BASKET.observe(function () {
+    syncBasket(); if (basket.open) renderBasket();
   });
 
   /* ── 교차 분야 탐색: 현재 레이어·연도·설계의 사실망에서만 찾는다. ── */
@@ -1436,7 +1442,13 @@
       ta.remove();
       done(ok);
     }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, fallback); else fallback();
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+        return;
+      }
+    } catch (e) { /* 브라우저 정책에 따라 비동기 호출 전에 거절될 수 있다. */ }
+    fallback();
   }
   side.addEventListener("input", function (e) {
     if (e.target.id === "czPathQ") { var box = document.getElementById("czPathHits"); if (box) box.innerHTML = pathHits(e.target.value); return; }
@@ -1544,6 +1556,7 @@
     if (scope === "study" && !WZ.loaded && !ST.sel && card) pendingReview = id;
     apply(false);
     if (ST.sel && ST.mode !== "mind") view.focus(M.idx[ST.sel]);
+    if (scope === "research" && params.get("basket") === "open") openBasket();
   }
   document.addEventListener("medkos:tracks-sync", function (e) {
     var el = document.getElementById("czSync");

@@ -16,6 +16,7 @@ import json
 from pathlib import Path
 
 from frontmatter import load
+from paper_evidence import evidence_fields
 
 ROOT = Path(__file__).resolve().parent.parent
 PAPERS_DIR = ROOT / "content" / "papers"
@@ -45,11 +46,13 @@ def build_record(path: Path) -> dict | None:
         print(f"[SKIP] {path.name}: {d.errors}")
         return None
     m = d.meta
+    title = section(d.body, "Title") or m.get("topic", "")
+    abstract = section(d.body, "Abstract")
     return {
         "id": d.id,
         "topic": m.get("topic", ""),
         "subtopic": m.get("subtopic", ""),
-        "title": section(d.body, "Title") or m.get("topic", ""),
+        "title": title,
         "authors": m.get("authors", []) or [],
         "journal": m.get("journal", "") or "",
         "doi": m.get("doi", "") or "",
@@ -64,7 +67,8 @@ def build_record(path: Path) -> dict | None:
         "citations": m.get("citations"),
         "rcr": m.get("rcr"),
         "nihPercentile": m.get("nih_percentile"),
-        "abstract": section(d.body, "Abstract"),
+        "abstract": abstract,
+        **evidence_fields(title, abstract),
         "whyMustRead": section(d.body, "Why must-read"),
         "summary": section(d.body, "Summary"),
         "clinicalImpact": section(d.body, "Clinical Impact"),

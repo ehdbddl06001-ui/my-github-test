@@ -31,7 +31,8 @@ sys.path.insert(0, str(HERE))
 import export_constellation_web as C  # noqa: E402
 
 COLOR = re.compile(r"#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(")
-UI_FILES = ("constellation.css", "constellation-3d.js", "constellation-research.js", "constellation-bayes.js", "constellation-app.js")
+UI_FILES = ("constellation.css", "constellation-3d.js", "constellation-research.js", "research-basket.js",
+            "constellation-bayes.js", "constellation-app.js")
 NAV_PAGES = ("index.html", "papers.html", "search.html", "whatsnew.html", "ailab.html", "research.html",
              "ailab-basics.html", "atlas3d.html", "genomics.html", "constellation.html", "structbio.html")
 
@@ -554,6 +555,67 @@ class MedicalDepth(unittest.TestCase):
 class ResearchAtlas(unittest.TestCase):
     """실제 콘텐츠·브라우저·학습 기록에 의존하지 않는 작은 그래프."""
 
+    def test_paper_excerpts_are_literal_and_shared(self):
+        from paper_evidence import evidence_fields, authors_short
+        src = fixture()
+        p = src["papers"][0]
+        p.update(authors=["Jumper John", "Smith Jane"], journal="Long journal " * 6,
+                 title="A randomized controlled trial", abstract="267 patients (n = 1,261). HR 0.78, p < 0.001")
+        data, errors = C.build(src, today="2026-12-12")
+        self.assertFalse(errors)
+        node = next(n for n in data["nodes"] if n["id"] == p["id"])
+        self.assertEqual(node["sub"], p["journal"])
+        self.assertEqual(node["authorsShort"], "Jumper J et al.")
+        self.assertEqual(authors_short([]), "")
+        self.assertEqual(authors_short(["Trial Group"]), "Trial Group")
+        fields = evidence_fields(p["title"], p["abstract"])
+        self.assertEqual(fields, dict(studyType="rct", studyCue="randomized controlled",
+                                      sampleCue="n = 1,261", statCue="HR 0.78"))
+        for k, v in fields.items():
+            self.assertEqual(node[k], v)
+        for text, sample, stat in (("267 patients, AUC 0.91", "267 patients", "AUC 0.91"),
+                                   ("n = 312 (p < 0.001)", "n = 312", "p < 0.001"),
+                                   ("in 2021 or 2022, 0.5 patients/day", "", ""),
+                                   ("40 patient-years, P = .043", "", "P = .043"),
+                                   ("n = 1.5; RR 0·67", "", "RR 0·67"), ("", "", "")):
+            cues = evidence_fields("n = 200 HR 0.8", text)
+            self.assertEqual((cues["sampleCue"], cues["statCue"]), (sample, stat))
+
+    def test_basket_comparison_and_citations(self):
+        self.check_js(r"""
+const p = card("paper-2026-0001","paper",{year:2010,sub:"J & J",title:"A | B\n100% {x}",
+  authorsShort:"Jumper J et al.",sampleCue:"n = 1,261",statCue:"p < 0.001",studyType:"rct",doi:"a_b",pmid:"42"});
+const q = card("q","paper",{title:"Unknown",date:"2026-12-12"});
+const mixed = [q, card("hidden","structbio"), p, card("y","paper",{year:2001})];
+const before = JSON.stringify(mixed);
+const md = R.comparisonTableMd(mixed), van = R.citationsVancouver(mixed), bib = R.citationsBibtex(mixed);
+for (const out of [md, van, bib]) {
+  assert(out.indexOf("2001") < out.indexOf("2010") && out.indexOf("2010") < out.indexOf("Unknown"));
+  assert(!/hidden|undefined|null|2026-12-12/.test(out));
+}
+assert(md.includes("A \\| B 100% {x} | J & J | RCT | n = 1,261 | p < 0.001 | PMID 42 / DOI a_b"));
+assert(md.endsWith("| — | Unknown | — | — | — | — | — |"));
+assert(van.includes("2. Jumper J et al. A | B 100% {x}. J & J. 2010. doi: a_b. PMID: 42."));
+assert(van.endsWith("3. Unknown."));
+assert(bib.includes("@article{paper_2026_0001,") && bib.includes("100\\% \\{x\\}") && bib.includes("J \\& J"));
+assert(bib.includes("author = {{Jumper J} and others}") && bib.includes("pmid = {42}"));
+assert(!bib.split("@article{q,")[1].includes("year"));
+assert.equal(JSON.stringify(mixed), before);
+for (const render of [R.comparisonTableMd, R.citationsVancouver, R.citationsBibtex])
+  assert.equal(render([card("b","concept")]), "");
+""")
+
+    def test_cross_page_toggle_preserves_ids_and_limits(self):
+        self.check_js(r"""
+const catalog = new Set(["p"]), other = Array.from({length:9},(_,i)=>"s"+i);
+const clean = R.cleanBasket(["", "s0", null, ...other]);
+assert.deepEqual(clean, other);
+assert.deepEqual(R.toggleBasket(clean, "p", catalog).ids, [...other,"p"]);
+assert.deepEqual(R.toggleBasket([...other,"p"], "p", catalog).ids, other);
+assert(R.toggleBasket([...other,"q"], "p", catalog).error);
+assert(R.toggleBasket([], "unregistered", catalog).error);
+""")
+
     def test_publication_year_is_not_scrape_year(self):
         src = fixture()
         p, q = src["papers"][:2]
@@ -866,6 +928,15 @@ class Wiring(unittest.TestCase):
         data_re = re.search(r"const DATA_RE = /(.+)/;", sw).group(1)
         self.assertIn(r"constellation\.js", data_re)
         self.assertNotIn('"./constellation.js"', sw, "자료 번들은 껍데기 목록이 아니라 DATA_RE(network-first)로")
+
+    def test_shared_basket_script_order_and_version(self):
+        sw = (DOCS / "sw.js").read_text(encoding="utf-8")
+        version = re.search(r'const VERSION = "medkos-v(\d+)"', sw).group(1)
+        for page in ("papers", "structbio", "research", "constellation"):
+            html = (DOCS / (page + ".html")).read_text(encoding="utf-8")
+            scripts = ["constellation-research", "research-basket", page + "-app"]
+            offsets = [html.index(f'src="{s}.js?v={version}"') for s in scripts]
+            self.assertEqual(offsets, sorted(offsets))
 
     def test_tab_on_every_page_right_after_genomics(self):
         # 2026-12-11 구조화학 탭이 유전체학 바로 뒤에 들어왔다 — 유전체학 → 구조화학 → 성좌 사슬로 본다.
