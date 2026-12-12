@@ -4,15 +4,16 @@
 왜: 논문 · 정리본 · 기초 기전 · 유전체학 · 수학 카드가 화면마다 따로 놀았다. 한 공간에 놓고, 무엇이 무엇과 왜 이어지는지를
     근거와 함께 보이고, 여섯 수학 렌즈(기하학 · 대수학 · 위상수학 · 그래프 · 확률/정보 · 동역학)로 주제를 넓혀 본다.
 
-노드(본문 · 초록은 싣지 않는다 — 번들 < 2 MB):
+노드(본문 · 초록은 싣지 않는다 — 번들 2.5 MB 이내):
   { id, kind, title, topic, sub, year, citations, landmark, tags, x, y, z, layer, cluster, url, deg, tier }
   논문은 트랙 전송·출처 확인용 date(스크랩 날짜), pmid, doi도 싣는다. year는 발행 연도만 쓴다.
-  kind   lens(여섯 렌즈) · math(AI 기초 실험실 카드) · basic(기초 정리본) · genomics · structbio · concept · paper · prep · reasoning
+  kind   lens(여섯 렌즈) · math(AI 기초 실험실 카드) · basic(기초 정리본) · genomics · structbio · concept · atlas · paper · prep · lab · reasoning
   layer  0 수학 · 추론 렌즈   1 기초의학 · 유전체 · 구조   2 임상 정리본   3 논문   4 논문 준비 · 추론 마인드맵
 
 엣지 — 사실(fact)과 가설(hypothesis)을 섞지 않는다:
   fact        저장소에 적힌 관계와 글자 · 통계 근거뿐이다(의미 판단 ✗).
-              related  정리본 ↔ 논문(export_related_web.py 가 만든 docs/related.js — 제목 · 초록에 용어)
+              variant  구조 케이스의 유전자와 변이가 논문에 함께 명시됨
+              related  유전체·병변·연구 용어 또는 정리본 ↔ 논문(export_related_web.py 가 만든 docs/related.js — 제목 · 초록에 용어)
               root     임상 정리본 → 기초 정리본(roots)
               same-disease · shared-root  임상 정리본끼리 같은 질환 슬러그 · 같은 기초 뿌리
               chapter  유전체학 장 ↔ 열린 문제 스레드
@@ -77,9 +78,9 @@ LENS_AXIS = {"geometry": (1, 0, 0), "algebra": (-1, 0, 0), "topology": (0, 1, 0)
 LAYER_NAME = ["수학 · 추론 렌즈", "기초의학 · 유전체 · 구조", "임상 정리본", "논문", "연구 · 추론"]
 LAYER_R = [34.0, 62.0, 88.0, 116.0, 144.0]          # 반지름 = 추상화 층
 LENS_R = 20.0
-KIND_LAYER = {"lens": 0, "math": 0, "basic": 1, "genomics": 1, "structbio": 1, "concept": 2, "paper": 3, "prep": 4, "reasoning": 4}
+KIND_LAYER = {"lens": 0, "math": 0, "basic": 1, "genomics": 1, "structbio": 1, "concept": 2, "atlas": 2, "paper": 3, "prep": 4, "lab": 4, "reasoning": 4}
 KIND_NAME = {"lens": "추론 렌즈", "math": "AI 기초 · 수학", "basic": "기초 정리본", "genomics": "유전체학", "structbio": "구조생물학",
-             "concept": "임상 정리본", "paper": "논문", "prep": "논문 준비", "reasoning": "추론 마인드맵"}
+             "concept": "임상 정리본", "atlas": "3D 해부·병변", "paper": "논문", "lab": "AI랩 카드", "prep": "논문 준비", "reasoning": "추론 마인드맵"}
 
 # ── 주제 이름 통일 ──────────────────────────────────────────────────────────────────
 # 같은 과가 이름만 달라 성좌의 방향이 갈렸다(2026-12-12 실측: Hematology 5 · Hematology-Oncology 138 · Oncology 3,
@@ -588,14 +589,21 @@ def _metas(folder: Path, pattern: str = "*.md") -> list[tuple[dict, str, str]]:
 def load_sources() -> dict:
     """저장소의 원본을 읽는다. 시험은 이 함수를 쓰지 않고 build() 에 고정 픽스처를 준다."""
     from export_papers_web import load_records
+    from export_atlas_lesions import load_lesions_yaml
     papers = load_records()
+    prep = [dict(m, _body=b) for m, b, _ in _metas(CONTENT / "ailab" / "paper-prep")]
+    cited = {ref for t in prep for ref in DOC_ID.findall(t["_body"])}
+    cited.update(ref for t in prep for ref in (t.get("related") or []))
+    lab = [m for m, _, _ in _metas(CONTENT / "ailab", "ailab-????-????.md")
+           if m["id"] in cited and m.get("type") == "ailab"]
     concepts = {str(m["id"]): m for m, _, _ in _metas(CONTENT / "concepts") if m.get("type") == "concept"}
     return {
         "papers": papers,
         "concepts": concepts,
-        "genomics": [m for m, _, _ in _metas(CONTENT / "genomics")],
+        "genomics": [dict(m, _body=b) for m, b, _ in _metas(CONTENT / "genomics")],
+        "atlas": load_lesions_yaml(),
         "basics": [m for m, _, _ in _metas(CONTENT / "ailab" / "basics")],
-        "prep": [m for m, _, _ in _metas(CONTENT / "ailab" / "paper-prep")],
+        "prep": prep, "lab": lab,
         "structbio": [dict(m, _body=b) for m, b, _ in _metas(CONTENT / "structbio")],
         "reasoning": [{"meta": m, "body": b, "name": n} for m, b, n in _metas(CONTENT / "reasoning")],
         "related": load_related(),
@@ -645,6 +653,151 @@ def lexicon_hits(title: str) -> dict[str, str]:
     return out
 
 
+# 명시된 설계 표지만 기록한다. 제목과 초록 경계에서 합성한 구문은 금지한다.
+STUDY_CUES = [(name, re.compile(r"\b(?:" + pattern + r")\b", re.I)) for name, pattern in (
+    ("guideline", r"guidelines?|consensus statements?|practice recommendations?"),
+    ("meta", r"meta[\s‐‑–-]?analys(?:is|es)|systematic reviews?"),
+    ("rct", r"(?<!non-)(?<!non )randomi[sz]ed(?:[\s‐‑–-]+controlled)?|"
+            r"phase[\s-]+(?:2|3|ii|iii)(?: clinical)? trials?|clinical trials?"),
+    ("cohort", r"cohorts?|prospective|retrospective|registr(?:y|ies)|case[\s‐‑–-]+control|cross[\s‐‑–-]+sectional"),
+    ("preclinical", r"mice|murine|in[\s-]+vitro|organoids?|xenografts?|cell lines?|rat models?"),
+    ("review", r"reviews?"),
+)]
+
+
+def study_design(title: str, abstract: str) -> tuple[str, str]:
+    for name, pattern in STUDY_CUES:
+        for text in (title, abstract):
+            if m := pattern.search(text or ""):
+                return name, m.group()
+    return "other", ""
+
+
+def medical_summary(value) -> str:
+    """정리본 summary의 첫 두 문장. 목록 경계와 소수점(예: 0.5)을 보존한다."""
+    parts = value if isinstance(value, list) else [value]
+    sentences = [s for part in parts if part for s in re.split(r"(?<=[.!?。])\s+", str(part).strip()) if s]
+    return _short(" ".join(sentences[:2]), 180)
+
+
+# 학술어의 허용 목록은 검색어 후보일 뿐, 실제 카드와 논문 양쪽에 적힌 것만 쓴다.
+GENOME_TERMS = (
+    "alternative splicing", "genetic code", "double helix", "whole exome", "whole genome sequencing",
+    "genome wide association", "clonal evolution", "dna repair", "mismatch repair", "dna methylation",
+    "long read sequencing", "copy number variation", "single nucleotide polymorphism", "drug resistance",
+    "tumor evolution", "rna folding", "rna sequencing", "loop extrusion", "synonymous variant",
+    "proteoform", "pangenome", "supercoiling", "chromatin", "methylation", "plasmid", "crispr", "ribosome",
+    "polygenic", "transcriptome", "proteome", "proteomics", "exome", "epigenetics", "nucleosome",
+    "histone", "telomerase", "topoisomerase", "transposon", "microsatellite", "pseudogene",
+    "bacteriophage", "operon", "microrna", "mirna", "lncrna", "gwas", "ribosnitch", "pseudoknot",
+)
+TRACK_TERMS = {
+    "ecg": ("ecg", "electrocardiogram", "electrocardiography", "electrocardiographic"),
+    "electrocardiogram": ("electrocardiogram", "ecg"), "ptb-xl": ("ptb xl",),
+    "conformal-prediction": ("conformal prediction", "conformal selective prediction", "conformal"),
+    "conformal": ("conformal",), "selective-prediction": ("selective prediction",),
+    "domain-shift": ("domain shift",), "inter-rater": ("inter rater",), "lidc-idri": ("lidc idri",),
+    "chexpert": ("chexpert",), "mimic-iv": ("mimic iv",), "ham10000": ("ham10000",),
+    "subgroup-fairness": ("subgroup fairness",), "rna-folding": ("rna folding",),
+    "luria-delbruck": ("luria delbruck",),
+}
+
+
+def genomics_terms(card: dict) -> list[str]:
+    from export_related_web import _pattern
+    text = " ".join([str(card.get(k) or "") for k in ("subtopic", "title", "_body")] +
+                    [str(t) for t in (card.get("tags") or [])])
+    return [term for term in GENOME_TERMS if _pattern(term).search(text)]
+
+
+def lesion_terms(card: dict) -> list[str]:
+    """영문 병변명 단위로 자른다. 괄호 속 기관명·약어, 병기·촬영법 단독은 쓰지 않는다."""
+    name = re.sub(r"\([^()]*\)", " ", str(card.get("en") or ""))
+    terms = set()
+    for phrase in re.split(r"[,/&;—]|\band\b", name):
+        text = re.sub(r"\s+", " ", phrase.replace("-", " ")).lower().strip()
+        text = re.sub(r" (?:mri|lge|staging|deformity|on ctpa)$", "", text)
+        if text in {"glioblastoma", "sacroiliitis", "papilledema", "fibroadenoma", "endophthalmitis",
+                    "hemopneumothorax", "chondrocalcinosis"} or (
+                len(text.split()) >= 2 and re.search(
+                    r"\b(?:fracture|dislocation|subluxation|scoliosis|herniation|carcinoma|cancer|epiglottitis|"
+                    r"tamponade|stroke|aneurysm|occlusion|dissection|embolism|rupture|retinopathy|sclerosis|"
+                    r"injury|spondyloarthritis|arthritis|cholecystitis|leiomyoma|teratoma|mole|abscess|"
+                    r"papilloma|nodule|tumor|paralysis|epiphysis)\b", text)):
+            terms.add(text)
+    return sorted(terms, key=lambda t: (-len(t), t))
+
+
+def ranked_hits(rows: list, limit: int) -> list:
+    """제목, 발행일 내림차순, id 순. 입력 순서를 바꿔도 같은 논문을 고른다."""
+    rows.sort(key=lambda r: r[2])
+    rows.sort(key=lambda r: r[1], reverse=True)
+    rows.sort(key=lambda r: r[0])
+    return rows[:limit]
+
+
+def anchor_edges(src: dict, papers: list[dict], ids: set[str]) -> list[dict]:
+    from export_related_web import match, _pattern
+    out = []
+    concepts = src.get("concepts") or {}
+    pids = {p["id"] for p in papers}
+    lab_ids = {m["id"] for m in (src.get("lab") or [])}
+
+    def link(a, b, why, rel="link"):
+        out.append({"a": a, "b": b, "kind": "fact", "rel": rel, "why": why})
+
+    def literature(nid, label, terms, limit, skip=(), *, allow_ecg=False):
+        if not terms or limit <= 0:
+            return
+        rows = []
+        for p in papers:
+            if p["id"] in skip:
+                continue
+            title, abstract = str(p.get("title") or ""), str(p.get("abstract") or "")
+            hit = match(terms, title, abstract, allow_ecg=allow_ecg)
+            if hit:
+                rows.append((hit[0] != "t", str(p.get("pubdate") or ""), p["id"], hit))
+        for _, _, pid, (how, term) in ranked_hits(rows, limit):
+            where = "제목" if how == "t" else "초록"
+            link(nid, pid, f"논문 {where}에 {label} 「{term}」", "related")
+
+    for g in src.get("genomics") or []:
+        literature(g["id"], "유전체학 용어", genomics_terms(g), 6)
+    for lesion in src.get("atlas") or []:
+        for cid in sorted(set(lesion.get("concepts") or []) & concepts.keys()):
+            link(lesion["id"], cid, "3D 아틀라스 병변의 concepts에 명시된 정리본")
+        literature(lesion["id"], "아틀라스 병변명", lesion_terms(lesion), 6)
+    for t in src.get("prep") or []:
+        tid = t["id"]
+        cited = (set(DOC_ID.findall(str(t.get("_body") or ""))) & ids) - {tid}
+        linked = set(t.get("genomics_links") or []) & ids
+        for gid in sorted(linked):
+            link(tid, gid, "논문 준비 트랙의 genomics_links")
+        for ref in sorted(cited - linked - pids):
+            link(tid, ref, "논문 준비 트랙 본문이 가리키는 문서")
+        for ref in sorted((set(t.get("related") or []) & lab_ids) - cited):
+            link(tid, ref, "논문 준비 트랙의 related에 명시된 AI랩 카드")
+        direct = sorted(cited & pids)[:8]
+        for pid in direct:
+            link(tid, pid, "논문 준비 트랙 본문이 가리키는 논문")
+        keys = list(t.get("tags") or []) + list(t.get("datasets") or [])
+        terms = sorted({term for k in keys for term in TRACK_TERMS.get(str(k).lower(), ())}, key=lambda x: (-len(x), x))
+        if not terms:
+            continue
+        literature(tid, "연구 트랙 용어", terms, 8 - len(direct), direct, allow_ecg=True)
+        for cid, card in concepts.items():
+            if cid in cited:
+                continue
+            # 정리본 본문 전체의 우연한 언급은 제외한다.
+            text = " ".join([str(card.get(k) or "") for k in ("title", "condition")] + list(map(str, card.get("tags") or [])))
+            term = next((s for s in terms if _pattern(s).search(text)), None)
+            if "ecg" in terms and "심전도" in text:
+                term = "심전도 (ECG)"
+            if term:
+                link(tid, cid, f"정리본 제목·질환명·태그에 연구 트랙 용어 「{term}」")
+    return out
+
+
 def case_terms(meta: dict) -> tuple[list[str], list[str]]:
     """구조생물학 케이스 → (풀어쓴 이름, 짧은 약어).
     풀어쓴 이름 = `drugs` 의 괄호 앞 영어 성분명(5자 이상). 짧은 약어 = `gene` · `mutations` · `pdb_ids`(대문자 · 숫자 3~10자)."""
@@ -666,7 +819,8 @@ def case_paper_match(names: list[str], abbr: list[str], title: str, abstract: st
     """(how, term) — export_related_web.match 와 같은 기준이다.
     · 약 이름이 **제목**에 낱말 경계로 있으면 't'. 제목에 없고 **초록**에 여러 번(두 낱말 이름 2번 · 한 낱말 이름 3번 이상)이면 'a'.
     · 짧은 약어(KRAS · G12C · 2HYY)는 뜻이 여럿이거나 너무 흔해 혼자서는 잇지 않는다 — 그 케이스의 약 이름이 글 어딘가에
-      한 번은 나오고, 약어가 제목에 있을 때만 't'."""
+      한 번은 나오고, 약어가 제목에 있을 때만 't'.
+    · 별도로 유전자와 그 변이가 같은 구절에 있을 때는 약물명 없이도 variant로 분리한다."""
     from export_related_web import TITLE_TAIL, _pattern
     head = TITLE_TAIL.sub("", title) or title
     both = title + " " + abstract
@@ -677,6 +831,16 @@ def case_paper_match(names: list[str], abbr: list[str], title: str, abstract: st
         for t in abbr:
             if _pattern(t).search(head):
                 return "t", t
+    if abbr and re.fullmatch(r"[A-Z][A-Z0-9]{2,9}", abbr[0]):
+        for how, text in (("t", head), ("a", abstract)):
+            for mutation in abbr[1:]:
+                if not re.fullmatch(r"[A-Z][1-9][0-9]*[A-Z]", mutation):
+                    continue
+                # 서로 다른 유전자 목록에서 변이를 잘못 가져오지 않도록 두 표지 사이의 말을 제한한다.
+                gene = re.escape(abbr[0])
+                if re.search(rf"(?<![A-Za-z0-9]){gene}[\s:/(–^-]+(?:mutations?,?\s+(?:comprising|including)\s+)?(?:p\.)?"
+                             rf"{mutation}(?![A-Za-z0-9])", text):
+                    return how, f"{abbr[0]} {mutation}"
     for t in names:
         if len(_pattern(t).findall(abstract)) >= (2 if " " in t else 3):
             return "a", t
@@ -688,21 +852,23 @@ def structbio_paper_edges(cases: list[dict], papers: list[dict], skip: set[tuple
     out: list[dict] = []
     for c in sorted(cases, key=lambda m: str(m["id"])):
         names, abbr = case_terms(c)
-        if not names:
-            continue                                   # 풀어쓴 이름이 없으면 약어만으로는 잇지 않는다
+        if not names and not (c.get("gene") and c.get("mutations")):
+            continue
         rows = []
         for p in papers:
             if (str(c["id"]), p["id"]) in skip:
                 continue
             m = case_paper_match(names, abbr, str(p.get("title", "")), str(p.get("abstract", "")))
             if m:
-                rows.append((m[0] != "t", str(p.get("pubdate") or p.get("date") or ""), p["id"], m))
-        rows.sort(key=lambda r: r[2])
-        rows.sort(key=lambda r: r[1], reverse=True)    # 최신순(안정 정렬)
-        rows.sort(key=lambda r: r[0])                  # 제목 일치 먼저
-        for _, _, pid, (how, term) in rows[:SB_MAX_PER_CASE]:
+                # 같은 위치에서 직접 약물명이 확인된 기존 문헌을 먼저 보존한다.
+                priority = (m[0] != "t", m[1] not in names and m[1] not in abbr)
+                rows.append((priority, str(p.get("pubdate") or p.get("date") or ""), p["id"], m))
+        for _, _, pid, (how, term) in ranked_hits(rows, SB_MAX_PER_CASE):
             where = "제목" if how == "t" else "초록"
-            out.append({"a": str(c["id"]), "b": pid, "kind": "fact", "rel": "related", "why": f"논문 {where}에 표적·약 용어 「{term}」"})
+            variant = term not in names and term not in abbr
+            label = "유전자·변이 조합" if variant else "표적·약 용어"
+            out.append({"a": str(c["id"]), "b": pid, "kind": "fact", "rel": "variant" if variant else "related",
+                        "why": f"논문 {where}에 {label} 「{term}」"})
     return out
 
 
@@ -788,10 +954,11 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
         # 스크랩 날짜가 발표 연도를 대신하면 과거 근거가 최신 논문처럼 표시된다.
         yr = str(p.get("pubdate") or "")[:4]
         topic = canon_topic(p.get("topic"))
+        study, cue = study_design(p.get("title"), p.get("abstract"))
         node(p["id"], "paper", p.get("title") or p["id"], topic, p.get("journal", ""), "t:" + topic, topic, "papers.html?id=" + p["id"],
              date=str(p.get("date") or ""), pmid=str(p.get("pmid") or ""), doi=str(p.get("doi") or ""),
              year=int(yr) if re.fullmatch(r"[1-9][0-9]{3}", yr) else None, citations=p.get("citations") if isinstance(p.get("citations"), int) else None,
-             landmark=p.get("landmark"), tags=_tags(p))
+             landmark=p.get("landmark"), tags=_tags(p), studyType=study, studyCue=cue)
 
     # 정리본(임상 · 기초)
     concepts = src.get("concepts") or {}
@@ -800,7 +967,17 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
         topic = canon_topic(c.get("topic"))
         kind = "basic" if c.get("layer") == "basic" else "concept"
         node(cid, kind, c.get("title") or cid, topic, c.get("objective_kind") or c.get("condition") or "", "t:" + topic, topic,
-             "index.html?concept=" + cid, year=int(str(c.get("date"))[:4]) if str(c.get("date", ""))[:4].isdigit() else None, tags=_tags(c))
+             "index.html?concept=" + cid, year=int(str(c.get("date"))[:4]) if str(c.get("date", ""))[:4].isdigit() else None, tags=_tags(c),
+             summary=medical_summary(c.get("summary")))
+
+    for lesion in sorted(src.get("atlas") or [], key=lambda item: item["id"]):
+        lid = lesion["id"]
+        node(lid, "atlas", lesion["title"], "3D 해부·병변", lesion.get("area"), "k:atlas", "3D 해부·병변",
+             "atlas3d.html#lesion=" + lid, tags=[str(lesion.get("en") or "")], summary=_short(lesion.get("summary"), 180))
+
+    for card in sorted(src.get("lab") or [], key=lambda item: item["id"]):
+        node(card["id"], "lab", card.get("subtopic") or card["id"], "AI랩", card.get("kind"), "k:prep", "논문 준비",
+             "ailab.html#card-" + card["id"], tags=_tags(card))
 
     # 유전체학
     for g in sorted(src.get("genomics") or [], key=lambda m: str(m["id"])):
@@ -868,10 +1045,7 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
         label = " · ".join(str(a) for a in (g.get("area") or []))
         for k in area_lenses(label):
             edge(str(g["id"]), "lens:" + k, "fact", "lens", f"스레드에 적힌 분야 「{label}」")
-    for t in src.get("prep") or []:
-        for gid in t.get("genomics_links") or []:
-            if str(gid) in ids:
-                edge(str(t["id"]), str(gid), "fact", "link", "논문 준비 트랙의 genomics_links")
+    edges += anchor_edges(src, papers, ids)
     sb_docs = sorted(src.get("structbio") or [], key=lambda m: str(m["id"]))
     genomic_ids = {str(g["id"]) for g in src.get("genomics") or []}
     sb_ids = {str(s["id"]) for s in sb_docs}
@@ -982,7 +1156,7 @@ def dump(data: dict) -> str:
     head = {k: v for k, v in data.items() if k not in ("nodes", "edges", "maps", "clusters")}
     body = json.dumps(head, ensure_ascii=False, separators=(",", ":"))[:-1]
     return ("// 자동 생성 파일 — 수정하지 마세요.\n"
-            "// 원본: content/{papers,concepts,genomics,ailab,reasoning,structbio}  →  `python pipelines/export_constellation_web.py`로 재생성\n"
+            "// 원본: content/{papers,concepts,genomics,ailab,reasoning,structbio,atlas}  →  `python pipelines/export_constellation_web.py`로 재생성\n"
             "window.MEDKOS_CONSTELLATION = " + body
             + ',\n"clusters":' + rows(data["clusters"]) + ',\n"nodes":' + rows(data["nodes"])
             + ',\n"edges":' + rows(data["edges"]) + ',\n"maps":' + rows(data["maps"]) + "};\n")
@@ -999,10 +1173,13 @@ def main() -> int:
         print(f"\n지식 성좌 검증 실패 {len(errors)}건")
         return 1
     s = data["stats"]
+    text = dump(data)
+    if len(text.encode("utf-8")) > 2_500_000:
+        print("[FAIL] 성좌 번들이 2.5 MB를 넘습니다.")
+        return 1
     if args.check:
         print(f"지식 성좌 검증 통과 (노드 {s['nodes']} · 사실 {s['fact']} · 가설 {s['hypothesis']} · 추론 마인드맵 {len(data['maps'])})")
         return 0
-    text = dump(data)
     OUT.write_text(text, encoding="utf-8", newline="\n")
     print(f"생성: {OUT.relative_to(ROOT)} (노드 {s['nodes']} · 사실 엣지 {s['fact']} · 가설 엣지 {s['hypothesis']} · {len(text.encode('utf-8')) / 1e6:.2f} MB)")
     return 0

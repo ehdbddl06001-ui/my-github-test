@@ -22,6 +22,7 @@ from __future__ import annotations
 import json
 import re
 from datetime import date
+from functools import lru_cache
 from pathlib import Path
 
 from concepts import load_concepts
@@ -38,6 +39,18 @@ GENERIC = {
     "screening", "diagnosis", "treatment", "therapy", "management", "evaluation", "anatomy", "physiology", "mechanism",
     "epidemiology", "classification", "ecg", "imaging", "pregnancy", "surgery", "children", "elderly", "drug", "drugs",
     "edema", "anemia", "sepsis", "stroke", "obesity", "hypertension", "diabetes", "pneumonia",
+    # 구 전체가 아래 용어일 때만 제외한다. acute kidney injury, obstructive shock 등은 남긴다.
+    "mixed", "obstructive", "restrictive", "cardiogenic", "central", "peripheral", "acute", "chronic",
+    "primary", "secondary", "severe", "mild", "moderate", "partial", "complete", "generalized", "localized",
+    "sensitivity", "specificity", "prevalence", "incidence", "outbreak", "case based", "diagnostic test",
+    "predictive value", "positive predictive value", "negative predictive value", "likelihood ratio",
+    "risk difference", "confounding", "validity", "study design", "hypothesis testing", "association measures",
+    "statistical test selection", "measures of frequency and association", "case fatality rate", "bias",
+    "relative risk", "risk ratio", "odds ratio", "hazard ratio", "confidence interval", "risk factor",
+    "cohort", "cohort study", "prospective", "retrospective", "case control", "case report", "case series",
+    "cross sectional", "cross sectional study", "observational", "observational study", "registry", "trial",
+    "randomized", "randomised", "randomized controlled trial", "randomised controlled trial", "rct",
+    "clinical trial", "systematic review", "meta analysis", "review", "guideline", "statistical significance",
 }
 # 제목에서 이 뒤는 발행 기관 · 문서 종류다 — 주제가 아니다
 TITLE_TAIL = re.compile(r"[:.]?\s*\b(?:an? (?:scientific |policy |clinical )?(?:statement|report|guideline|consensus)\b[^.]*? (?:for|from|of|by) |from the (?:American|European|Committee|Council|Society)\b|developed in collaboration with\b).*$", re.I | re.S)
@@ -48,13 +61,21 @@ def _clean(term: str) -> str:
     return re.sub(r"\s+", " ", term.replace("-", " ")).strip().lower()
 
 
+@lru_cache(maxsize=2048)
+def is_generic(term: str) -> bool:
+    normalized = _clean(term)
+    return normalized in GENERIC or normalized.removesuffix("s") in GENERIC or bool(re.fullmatch(
+        r"(?:(?:prospective|retrospective|randomi[sz]ed|controlled|clinical|observational|cohort|cross sectional|case control) )+"
+        r"(?:study|studies|trial|trials|design|analysis)", normalized))
+
+
 def concept_terms(cid: str, c: dict) -> list[str]:
     """정리본 하나의 영어 용어(소문자 구, 약어는 원래 대문자 그대로) — 긴 것부터."""
     out: list[str] = []
 
     def add(t: str) -> None:
         t = t.strip(" .·—-")
-        if not t or t in out:
+        if not t or t in out or is_generic(t):
             return
         out.append(t)
 
@@ -80,6 +101,7 @@ def concept_terms(cid: str, c: dict) -> list[str]:
     return sorted(out, key=lambda t: (-len(t), t))
 
 
+@lru_cache(maxsize=2048)
 def _pattern(term: str) -> re.Pattern:
     if term.isupper():                                             # 약어는 대소문자를 가린다
         return re.compile(r"(?<![A-Za-z0-9])" + re.escape(term) + r"(?![A-Za-z0-9])")
@@ -88,8 +110,11 @@ def _pattern(term: str) -> re.Pattern:
     return re.compile(r"(?<![a-z0-9])" + body + r"(?:s|es)?(?![a-z0-9])", re.I)
 
 
-def match(terms: list[str], title: str, abstract: str) -> tuple[str, str] | None:
+def match(terms: list[str], title: str, abstract: str, *, allow_ecg: bool = False) -> tuple[str, str] | None:
     """(how, term) — how: 't' = 제목에 용어 · 'a' = 초록에 여러 번. 없으면 None."""
+    terms = [t for t in terms if not is_generic(t) or (allow_ecg and t == 'ecg')]
+    if not terms:
+        return None
     head = TITLE_TAIL.sub("", title) or title
     both = title + " " + abstract
     phrases = [t for t in terms if not t.isupper()]

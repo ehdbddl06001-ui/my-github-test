@@ -173,8 +173,9 @@ header .howto summary,.cz-wrap :is(button,select,summary,.cz-btn){min-width:36px
 .cz-years li{border-left:3px solid var(--accent-border)}
 .cz-years li b{font-size:.76rem; color:var(--accent-ink)}
 .cz-years .cz-go{display:block; width:100%; overflow-wrap:anywhere}
-.cz-profile{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; margin:8px 0}
+.cz-profile{display:grid; grid-template-columns:repeat(auto-fit,minmax(14%,1fr)); gap:4px; margin:8px 0}
 .cz-profile div{padding:8px 1px; border-radius:7px; display:grid; align-content:start; gap:3px; text-align:center; font-size:.72rem; line-height:1.4; word-break:keep-all}
+.cz-summary{border-left:3px solid var(--accent); padding:10px 12px; background:var(--accent-soft); border-radius:0 9px 9px 0; line-height:1.65; font-size:.91rem}
 .cz-profile b{font-size:.96rem; line-height:20px; font-variant-numeric:tabular-nums}
 .cz-profile .has{color:var(--accent-ink); background:var(--accent-soft); border-top:4px solid var(--accent)}
 .cz-profile .gap{color:var(--muted); background:var(--surface-2); border-top:4px dashed var(--border-strong)}
@@ -241,3 +242,123 @@ body:has(#czBasket[open]){overflow:hidden}
 .cz-guide span,.cz-guide small{font-size:.76rem; color:var(--muted)}
 .cz-guide small{color:var(--accent-ink)}
 .cz-guide strong{font-weight:600}
+
+.cz-designs{margin:10px 0; font-size:.83rem}
+.cz-design{display:inline-block; font-size:.72rem; font-weight:650; padding:2px 7px; border:1px solid var(--accent-border); background:var(--accent-soft); color:var(--accent-ink); border-radius:7px}
+.cz-design[data-study=other]{border-color:var(--border); background:var(--surface); color:var(--muted)}
+.cz-pyramid{margin:10px 0; padding:11px 12px; background:var(--surface); border:1px solid var(--border-soft); border-radius:12px; font-size:.79rem; font-variant-numeric:tabular-nums}
+.cz-side .cz-pyramid h3{margin:0 0 7px; display:flex; align-items:baseline; justify-content:space-between}
+.cz-pyramid div{display:grid; grid-template-columns:7.5em minmax(0,1fr) 2.3em; align-items:center; margin:4px 0}
+.cz-pyramid b{text-align:right}
+.cz-pyramid meter{width:100%; height:11px; appearance:none; border:none; border-radius:8px; background:var(--surface-3); color:var(--accent)}
+.cz-pyramid meter::-webkit-meter-bar{background:var(--surface-3); border:none; height:100%}
+.cz-pyramid meter::-webkit-meter-optimum-value{background:var(--accent); border-radius:8px}
+.cz-pyramid meter::-moz-meter-bar{background:var(--accent); border-radius:8px}
+.cz-pyramid div:nth-of-type(-n+2) meter::-webkit-meter-optimum-value{background:var(--fig2)}
+.cz-pyramid p,.cz-pyramid small{font-size:.76rem; line-height:1.5; color:var(--muted); margin:6px 0 0}
+@media(max-width:480px){
+  .cz-profile{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cz-profile div{padding:4px; font-size:.75rem}
+}
+
+.cz-tools,.cz-cross-pick{display:flex; align-items:center; gap:6px}
+.cz-tools{margin-left:auto}
+.cz-tools .cz-btn,#czBasketBtn{font-size:.84rem}
+.cz-spaces #czBasketBtn{margin-left:0}
+#czCross{grid-column:1/-1; padding:12px 14px; background:var(--card); border:1px solid var(--accent-border); border-radius:14px; min-width:0}
+.cz-cross-pick select{min-width:0; width:min(240px,32%); padding:6px 9px; font-size:.9rem}
+.cz-cross-pick .cz-x{margin-left:auto}
+#czPairs{margin-top:8px}
+#czPairs button{font-size:.78rem}
+#czCrossNote{margin:8px 0 0; color:var(--muted); font-size:.82rem}
+#czCrossResults{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+#czCrossResults h3{font-size:.87rem; margin:5px 0; display:flex; align-items:center; min-height:36px; gap:5px}
+#czCrossResults #czVia{margin-left:auto; display:block; font-size:.74rem; padding:4px 10px}
+#czCrossResults #czVia[aria-pressed=true]{color:var(--accent-ink); border-color:var(--accent); background:var(--accent-soft)}
+#czCrossResults section>div{display:grid; align-content:start; max-height:202px; overflow:auto; overscroll-behavior:contain; gap:5px}
+#czCrossResults button{display:grid; text-align:left; padding:7px 10px; gap:3px; color:var(--ink); background:var(--surface); border:1px solid var(--border); border-radius:9px; font-size:.81rem; overflow-wrap:anywhere; line-height:1.4}
+#czCrossResults small{font-size:.76rem; color:var(--muted)}
+#czCrossResults button:hover,#czCrossResults button:focus-visible{border-color:var(--accent); background:var(--accent-soft)}
+@media(max-width:1120px){
+  .cz-spaces{gap:5px}
+  .cz-switch button{padding-inline:7px}
+  .cz-tools button,#czBasketBtn{padding-inline:7px}
+}
+@media(max-width:860px){
+  .cz-tools{margin-left:0; order:2; flex:1 0 100%}
+  .cz-tools .cz-btn{flex:1}
+  #czCrossResults{grid-template-columns:minmax(0,1fr); gap:3px}
+  #czCrossResults section>div{max-height:145px}
+  .cz-cross-pick{display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto}
+  .cz-cross-pick strong{grid-column:1/4}
+  .cz-cross-pick select{width:100%; grid-row:2; font-size:.8rem}
+  .cz-cross-pick span{grid-row:2}
+  .cz-cross-pick select:last-of-type{grid-column:3/5}
+  #czPairs{overflow:auto; flex-wrap:nowrap}
+  #czPairs button{flex:none}
+}
+@media(max-width:620px){
+  .cz-tools{grid-column:1/-1}
+  .cz-spaces #czBasketBtn{font-size:0}
+}
+
+/* 교육용 베이즈 추론 실험 */
+#czLab{width:min(1120px,96vw); max-width:none; max-height:94vh; max-height:94dvh; padding:0 20px 18px; overflow:auto; overscroll-behavior:contain; border:1px solid var(--border); border-radius:18px; box-shadow:var(--shadow); background:var(--card); color:var(--ink); font-size:.86rem; font-variant-numeric:tabular-nums}
+#czLab::backdrop{background:color-mix(in srgb,var(--cz-stage-dark) 55%,transparent)}
+body:has(#czLab[open]){overflow:hidden}
+#czLab .cz-basket-head{position:sticky; top:0; padding:10px 0 5px; background:var(--card); z-index:2}
+#czLab .bz-warning{margin:0 0 10px; font-size:.85rem; color:var(--warn); font-weight:650}
+#czLab h3{font-size:.89rem; line-height:1.5; margin:0 0 8px}
+#czLab summary{font-size:.83rem; cursor:pointer; font-weight:600}
+.bz-pick{display:flex; flex-wrap:wrap; gap:5px}
+.bz-pick button{font-weight:550; font-size:.8rem; line-height:1.3; padding:6px 10px; background:var(--surface); color:var(--muted); border:1px solid var(--border); border-radius:9px}
+.bz-pick button[aria-pressed=true]{color:var(--accent-ink); background:var(--accent-soft); border-color:var(--accent)}
+#bzPresets button{flex:1; font-size:.88rem}
+#bzPresets button[aria-pressed=true]{background:var(--accent); color:var(--on-accent)}
+.bz-intro,.bz-test,.bz-policy h3{display:flex; gap:4px 12px; justify-content:space-between; align-items:center; flex-wrap:wrap}
+.bz-intro{margin:10px 0; line-height:1.5}
+.bz-intro a{color:var(--accent-ink); font-size:.81rem}
+.bz-flow{display:flex; align-items:center; justify-content:space-evenly; gap:6px; padding:10px 8px; border-radius:10px; background:var(--surface-2); color:var(--muted)}
+.bz-flow span{display:flex; gap:12px; align-items:center}
+.bz-flow b{color:var(--ink); font-size:1.3rem; line-height:1.2}
+.bz-flow span:nth-child(3) b,.bz-legend span:first-child{color:var(--accent-ink)}
+.bz-flow span:last-child b,.bz-legend span:last-child,.bz-policy strong{color:var(--fig2)}
+.bz-grid{margin-top:12px; display:grid; grid-template-columns:minmax(335px,34%) minmax(0,1fr); gap:20px}
+.bz-controls label{display:grid; grid-template-columns:6.2em minmax(0,1fr) 4em; align-items:center; column-gap:8px; font-size:.81rem}
+.bz-controls output{text-align:right; font-weight:650; grid-column:3; color:var(--accent-ink)}
+.bz-controls input[type=range]{width:100%; margin:0; padding:0; min-height:36px; grid-column:2; grid-row:1; accent-color:var(--accent); background:transparent; border:none; cursor:pointer}
+.bz-controls section,.bz-controls details{border-top:1px solid var(--border); padding-top:5px; margin-top:3px}
+.bz-controls .bz-test button{padding-inline:9px}
+#czLab .bz-gain{margin:1px 0 8px; color:var(--accent-ink); font-size:.8rem}
+.bz-controls p,.bz-plots p,.bz-legend{font-size:.8rem; line-height:1.55; margin:4px 0; color:var(--muted)}
+.bz-charts{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+.bz-charts figure,.bz-policy{padding:10px 9px; background:var(--surface); border:1px solid var(--border); border-radius:12px; margin:0}
+.bz-charts figcaption{text-align:center; font-size:.87rem; font-weight:650}
+.bz-legend{display:flex; justify-content:center; flex-wrap:wrap; gap:4px 18px; font-weight:650}
+.bz-plots canvas{width:100%; height:215px; display:block}
+#bzPPV{margin:8px 0; color:var(--ink); line-height:1.6}
+.bz-policy{padding:10px 14px}
+#bzBar{height:44px}
+.bz-policy .bz-legend{justify-content:space-between; gap:4px}
+.bz-policy .bz-legend span:first-child{color:var(--ok)}
+.bz-policy .bz-legend span:nth-child(2){color:var(--warn)}
+.bz-policy .bz-legend span:last-child{color:var(--bad)}
+#bzLimits{text-align:center}
+@media(max-width:970px){
+  .bz-grid{grid-template-columns:minmax(0,1fr); gap:8px}
+  #czLab{max-width:740px}
+  .bz-flow{position:sticky; top:51px; z-index:1; border:1px solid var(--border)}
+}
+@media(max-width:640px){
+  #czLab{padding:0 10px 12px; width:96vw}
+  #bzPresets,.bz-charts{display:grid}
+  #bzPresets{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bz-charts{grid-template-columns:minmax(0,1fr)}
+  #bzPresets button{font-size:.79rem; padding-inline:3px}
+  .bz-flow{padding:5px 0; gap:1px; font-size:.74rem}
+  .bz-flow span{flex-direction:column; gap:3px}
+  .bz-flow b{font-size:1rem}
+  .bz-pick button{padding-inline:6px}
+  .bz-policy{padding:9px}
+  .bz-policy .bz-legend{font-size:.71rem}
+}

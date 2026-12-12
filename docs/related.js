@@ -389,33 +389,6 @@ window.MEDKOS_RELATED = {
     "term": "septic shock"
    }
   ],
-  "cn.em.shock.type-differentiation-first-step": [
-   {
-    "id": "paper-2026-1040",
-    "how": "t",
-    "term": "obstructive"
-   },
-   {
-    "id": "paper-2026-0758",
-    "how": "t",
-    "term": "cardiogenic"
-   },
-   {
-    "id": "paper-2026-0998",
-    "how": "t",
-    "term": "obstructive"
-   },
-   {
-    "id": "paper-2026-0425",
-    "how": "t",
-    "term": "obstructive"
-   },
-   {
-    "id": "paper-2026-0436",
-    "how": "a",
-    "term": "obstructive"
-   }
-  ],
   "cn.endo.hypoglycemia.c-peptide-differential": [
    {
     "id": "paper-2026-0942",
@@ -495,31 +468,6 @@ window.MEDKOS_RELATED = {
   ],
   "cn.ent.hearing-loss.conductive-vs-sensorineural": [
    {
-    "id": "paper-2026-1008",
-    "how": "t",
-    "term": "mixed"
-   },
-   {
-    "id": "paper-2026-1003",
-    "how": "t",
-    "term": "mixed"
-   },
-   {
-    "id": "paper-2026-0814",
-    "how": "t",
-    "term": "mixed"
-   },
-   {
-    "id": "paper-2026-0740",
-    "how": "t",
-    "term": "mixed"
-   },
-   {
-    "id": "paper-2026-0534",
-    "how": "t",
-    "term": "mixed"
-   },
-   {
     "id": "paper-2026-0512",
     "how": "t",
     "term": "hearing loss"
@@ -530,9 +478,9 @@ window.MEDKOS_RELATED = {
     "term": "hearing loss"
    },
    {
-    "id": "paper-2026-0065",
-    "how": "t",
-    "term": "mixed"
+    "id": "paper-2026-0588",
+    "how": "a",
+    "term": "hearing loss"
    }
   ],
   "cn.gi.crohn-disease.distribution-histology-diagnosis": [
@@ -764,166 +712,11 @@ window.MEDKOS_RELATED = {
     "term": "ventricular activation"
    }
   ],
-  "cn.prev.association-measures.rr-or-ar-selection": [
-   {
-    "id": "paper-2026-0629",
-    "how": "t",
-    "term": "incidence"
-   },
-   {
-    "id": "paper-2026-0159",
-    "how": "t",
-    "term": "incidence"
-   },
-   {
-    "id": "paper-2026-0043",
-    "how": "t",
-    "term": "prevalence"
-   },
-   {
-    "id": "paper-2026-0035",
-    "how": "t",
-    "term": "prevalence"
-   },
-   {
-    "id": "paper-2026-0051",
-    "how": "t",
-    "term": "prevalence"
-   },
-   {
-    "id": "paper-2026-0302",
-    "how": "t",
-    "term": "incidence"
-   },
-   {
-    "id": "paper-2026-0385",
-    "how": "t",
-    "term": "prevalence"
-   },
-   {
-    "id": "paper-2026-0300",
-    "how": "t",
-    "term": "incidence"
-   }
-  ],
-  "cn.prev.diagnostic-test.predictive-value-prevalence-cutoff": [
-   {
-    "id": "paper-2026-0821",
-    "how": "t",
-    "term": "sensitivity"
-   },
-   {
-    "id": "paper-2026-0870",
-    "how": "t",
-    "term": "sensitivity"
-   },
-   {
-    "id": "paper-2026-0150",
-    "how": "t",
-    "term": "sensitivity"
-   },
-   {
-    "id": "paper-2026-0096",
-    "how": "t",
-    "term": "specificity"
-   },
-   {
-    "id": "paper-2026-0054",
-    "how": "t",
-    "term": "specificity"
-   },
-   {
-    "id": "paper-2026-0928",
-    "how": "t",
-    "term": "sensitivity"
-   },
-   {
-    "id": "paper-2026-0335",
-    "how": "t",
-    "term": "diagnostic test"
-   },
-   {
-    "id": "paper-2026-0997",
-    "how": "a",
-    "term": "predictive value"
-   }
-  ],
   "cn.prev.occupational-disease.exposure-to-disease-matching": [
    {
     "id": "paper-2026-0847",
     "how": "a",
     "term": "pneumoconiosis"
-   }
-  ],
-  "cn.prev.outbreak-investigation.epidemic-curve-and-steps": [
-   {
-    "id": "paper-2026-0205",
-    "how": "t",
-    "term": "outbreak"
-   },
-   {
-    "id": "paper-2026-0678",
-    "how": "a",
-    "term": "outbreak"
-   }
-  ],
-  "cn.prev.provider-payment.incentive-comparison": [
-   {
-    "id": "paper-2026-0930",
-    "how": "t",
-    "term": "case based"
-   },
-   {
-    "id": "paper-2026-0448",
-    "how": "t",
-    "term": "case based"
-   },
-   {
-    "id": "paper-2026-0739",
-    "how": "a",
-    "term": "case based"
-   }
-  ],
-  "cn.prev.study-design.design-and-bias-identification": [
-   {
-    "id": "paper-2026-0901",
-    "how": "t",
-    "term": "cross sectional"
-   },
-   {
-    "id": "paper-2026-0714",
-    "how": "t",
-    "term": "randomized controlled trial"
-   },
-   {
-    "id": "paper-2026-0995",
-    "how": "t",
-    "term": "cross sectional"
-   },
-   {
-    "id": "paper-2026-0993",
-    "how": "t",
-    "term": "randomized controlled trial"
-   },
-   {
-    "id": "paper-2026-0961",
-    "how": "t",
-    "term": "randomized controlled trial"
-   },
-   {
-    "id": "paper-2026-0960",
-    "how": "t",
-    "term": "randomized controlled trial"
-   },
-   {
-    "id": "paper-2026-0957",
-    "how": "t",
-    "term": "randomized controlled trial"
-   },
-   {
-    "id": "paper-2026-0929",
-    "how": "t",
-    "term": "cohort"
    }
   ],
   "cn.psy.ptsd.duration-vs-acute-stress": [
@@ -1070,22 +863,6 @@ window.MEDKOS_RELATED = {
     "cn.neph.aki.atn-vs-prerenal"
    ]
   },
-  "paper-2026-0035": {
-   "t": "Prevalence and Factors Associated With Anxiety and Depression in Individuals With Chronic Atrial Fibrillation: A Cross-Sectional Study in Brazil",
-   "j": "The Journal of cardiovascular nursing",
-   "d": "2026-07-07",
-   "c": [
-    "cn.prev.association-measures.rr-or-ar-selection"
-   ]
-  },
-  "paper-2026-0043": {
-   "t": "Trends and Prevalence of Chronic Kidney Disease in the United States",
-   "j": "The New England journal of medicine",
-   "d": "2026-07-09",
-   "c": [
-    "cn.prev.association-measures.rr-or-ar-selection"
-   ]
-  },
   "paper-2026-0045": {
    "t": "Mast cell-derived IL-13 as a driver of Crohn disease-associated intestinal fibrosis",
    "j": "Inflammatory bowel diseases",
@@ -1094,30 +871,13 @@ window.MEDKOS_RELATED = {
     "cn.gi.crohn-disease.distribution-histology-diagnosis"
    ]
   },
-  "paper-2026-0051": {
-   "t": "Obesity prevalence varies markedly by definition: multiple cross-sectional and prospective studies",
-   "j": "Nutrition research (New York, N.Y.)",
-   "d": "2026-06-16",
-   "c": [
-    "cn.prev.association-measures.rr-or-ar-selection"
-   ]
-  },
   "paper-2026-0054": {
    "t": "Assessing D-dimer test specificity for pulmonary embolism diagnosis in emergency departments",
    "j": "Clinics (Sao Paulo, Brazil)",
    "d": "2026-07-09",
    "c": [
-    "cn.prev.diagnostic-test.predictive-value-prevalence-cutoff",
     "cn.pulm.pulmonary-embolism.high-risk-reperfusion",
     "cn.pulm.pulmonary-embolism.intermediate-high-risk-management"
-   ]
-  },
-  "paper-2026-0065": {
-   "t": "The CRUMB study: closed-loop response to unannounced mixed and carbohydrates-rich breakfasts. A randomized controlled crossover pilot-study in a cohort of adolescents with type 1 diabetes",
-   "j": "Endocrine",
-   "d": "2026-07-10",
-   "c": [
-    "cn.ent.hearing-loss.conductive-vs-sensorineural"
    ]
   },
   "paper-2026-0093": {
@@ -1126,14 +886,6 @@ window.MEDKOS_RELATED = {
    "d": "2026-06",
    "c": [
     "cn.cardio.cvd-epidemiology.transition-risk-burden"
-   ]
-  },
-  "paper-2026-0096": {
-   "t": "Specificity of the Occlusion Myocardial Infarction-Trained PMcardio \"Queen of Hearts\" AI-ECG in Inflammatory Myopericardial Syndromes",
-   "j": "JACC. Advances",
-   "d": "2026-07-23",
-   "c": [
-    "cn.prev.diagnostic-test.predictive-value-prevalence-cutoff"
    ]
   },
   "paper-2026-0100": {
@@ -1184,22 +936,6 @@ window.MEDKOS_RELATED = {
     "cn.cardio.cardiac-mri-lge.pattern-etiology"
    ]
   },
-  "paper-2026-0150": {
-   "t": "Diagnostic performance with sensitivity/specificity optimized computer-aided detection to detect common abnormalities in chest radiography",
-   "j": "Japanese journal of radiology",
-   "d": "2026-08-03",
-   "c": [
-    "cn.prev.diagnostic-test.predictive-value-prevalence-cutoff"
-   ]
-  },
-  "paper-2026-0159": {
-   "t": "An update on biofilms in acute and chronic wounds: Incidence, clinical evidence, diagnosis, prevention, and treatment",
-   "j": "Journal of internal medicine",
-   "d": "2026-08-07",
-   "c": [
-    "cn.prev.association-measures.rr-or-ar-selection"
-   ]
-  },
   "paper-2026-0174": {
    "t": "Gallstones and acute cholecystitis in CKD and dialysis: an underrecognized biliary burden in nephrology",
    "j": "Clinical and experimental nephrology",
@@ -1240,14 +976,6 @@ window.MEDKOS_RELATED = {
    "d": "2026-08-13",
    "c": [
     "cn.ortho.femoral-neck-fracture.arthroplasty-rationale"
-   ]
-  },
-  "paper-2026-0205": {
-   "t": "Investigation of an outbreak of Shigella sonnei bla CTX-M-3 among men in England, 2025-26, using long- and short-read whole-genome sequencing",
-   "j": "Microbial genomics",
-   "d": "2026-08",
-   "c": [
-    "cn.prev.outbreak-investigation.epidemic-curve-and-steps"
    ]
   },
   "paper-2026-0207": {
@@ -1347,22 +1075,6 @@ window.MEDKOS_RELATED = {
     "cn.cardio.cvd-epidemiology.transition-risk-burden"
    ]
   },
-  "paper-2026-0300": {
-   "t": "Mutation incidence and coincidence in non small-cell lung cancer: meta-analyses by ethnicity and histology (mutMap)",
-   "j": "Annals of oncology : official journal of the European Society for Medical Oncology",
-   "d": "2013-09",
-   "c": [
-    "cn.prev.association-measures.rr-or-ar-selection"
-   ]
-  },
-  "paper-2026-0302": {
-   "t": "Incidence and mortality of hospital- and ICU-treated sepsis: results from an updated and expanded systematic review and meta-analysis",
-   "j": "Intensive care medicine",
-   "d": "2020-08",
-   "c": [
-    "cn.prev.association-measures.rr-or-ar-selection"
-   ]
-  },
   "paper-2026-0311": {
    "t": "Mortality in sepsis and septic shock in Europe, North America and Australia between 2009 and 2019- results from a systematic review and meta-analysis",
    "j": "Critical care (London, England)",
@@ -1386,14 +1098,6 @@ window.MEDKOS_RELATED = {
    "d": "2016-01",
    "c": [
     "cn.rheum.rheumatoid-arthritis.methotrexate-anchor"
-   ]
-  },
-  "paper-2026-0335": {
-   "t": "Procalcitonin as a diagnostic test for sepsis in critically ill adults and after surgery or trauma: a systematic review and meta-analysis",
-   "j": "Critical care medicine",
-   "d": "2006-07",
-   "c": [
-    "cn.prev.diagnostic-test.predictive-value-prevalence-cutoff"
    ]
   },
   "paper-2026-0347": {
@@ -1452,14 +1156,6 @@ window.MEDKOS_RELATED = {
     "cn.id.invasive-aspergillosis.angioinvasion-mechanism"
    ]
   },
-  "paper-2026-0385": {
-   "t": "Global Prevalence of Chronic Kidney Disease - A Systematic Review and Meta-Analysis",
-   "j": "PloS one",
-   "d": "2016",
-   "c": [
-    "cn.prev.association-measures.rr-or-ar-selection"
-   ]
-  },
   "paper-2026-0390": {
    "t": "Guidelines for the management of aneurysmal subarachnoid hemorrhage: a guideline for healthcare professionals from the American Heart Association/american Stroke Association",
    "j": "Stroke",
@@ -1502,22 +1198,6 @@ window.MEDKOS_RELATED = {
     "cn.neph.adpkd.aneurysm-screening-mra"
    ]
   },
-  "paper-2026-0425": {
-   "t": "Efficacy of fluticasone nasal spray for pediatric obstructive sleep apnea",
-   "j": "The Journal of pediatrics",
-   "d": "2001-06",
-   "c": [
-    "cn.em.shock.type-differentiation-first-step"
-   ]
-  },
-  "paper-2026-0436": {
-   "t": "Clinical Practice Guideline: Tonsillectomy in Children (Update)",
-   "j": "Otolaryngology--head and neck surgery : official journal of American Academy of Otolaryngology-Head and Neck Surgery",
-   "d": "2019-02",
-   "c": [
-    "cn.em.shock.type-differentiation-first-step"
-   ]
-  },
   "paper-2026-0441": {
    "t": "Non-Invasive Methods for Identifying Electrical Responders to Conduction System Pacing Cardiac Resynchronization Therapy",
    "j": "Pacing and clinical electrophysiology : PACE",
@@ -1540,14 +1220,6 @@ window.MEDKOS_RELATED = {
    "d": "2026-12",
    "c": [
     "cn.obgyn.vaginitis.ph-microscopy-differentiation"
-   ]
-  },
-  "paper-2026-0448": {
-   "t": "Barriers and Facilitators to the Implementation of Holistic Care Within an International Medical Center: A Case-Based Qualitative Study",
-   "j": "Journal of primary care & community health",
-   "d": "2026",
-   "c": [
-    "cn.prev.provider-payment.incentive-comparison"
    ]
   },
   "paper-2026-0461": {
@@ -1614,14 +1286,6 @@ window.MEDKOS_RELATED = {
     "cn.endo.thyroid-nodule.low-tsh-scan-first"
    ]
   },
-  "paper-2026-0534": {
-   "t": "Patient-Centered Summarization Framework for AI Clinical Summarization: Mixed Methods Study",
-   "j": "Journal of medical Internet research",
-   "d": "2026-09-03",
-   "c": [
-    "cn.ent.hearing-loss.conductive-vs-sensorineural"
-   ]
-  },
   "paper-2026-0536": {
    "t": "Nonalcoholic Steatohepatitis (NASH) and Nonalcoholic Fatty Liver Disease (NALFD) in Pregnancy: A Narrative Review",
    "j": "Obstetrical & gynecological survey",
@@ -1662,6 +1326,14 @@ window.MEDKOS_RELATED = {
     "cn.ent.hearing-loss.conductive-vs-sensorineural"
    ]
   },
+  "paper-2026-0588": {
+   "t": "Audiological Profile of Adult Patients Awaiting Kidney and Liver Transplantation",
+   "j": "The journal of international advanced otology",
+   "d": "2026-08-10",
+   "c": [
+    "cn.ent.hearing-loss.conductive-vs-sensorineural"
+   ]
+  },
   "paper-2026-0595": {
    "t": "SGLT2 Inhibitor Empagliflozin Reduces Circulating Monocyte-Platelet Aggregates: A Pilot Study",
    "j": "Circulation",
@@ -1684,14 +1356,6 @@ window.MEDKOS_RELATED = {
    "d": "2026-10-13",
    "c": [
     "cn.path.virchow-triad.renal-vein-thrombosis"
-   ]
-  },
-  "paper-2026-0629": {
-   "t": "Comparative Incidence of Urinary Tract Infections in Diabetic Women Treated with Dapagliflozin Versus Empagliflozin: A Double-Blind Randomized Clinical Trial",
-   "j": "International journal of endocrinology and metabolism",
-   "d": "2026-10-31",
-   "c": [
-    "cn.prev.association-measures.rr-or-ar-selection"
    ]
   },
   "paper-2026-0639": {
@@ -1718,14 +1382,6 @@ window.MEDKOS_RELATED = {
     "cn.gs.abdominal-aortic-aneurysm.repair-threshold"
    ]
   },
-  "paper-2026-0678": {
-   "t": "Carbapenemase-producing Kluyvera spp.: epidemiology of an evolving species",
-   "j": "The Journal of infectious diseases",
-   "d": "2026-09-28",
-   "c": [
-    "cn.prev.outbreak-investigation.epidemic-curve-and-steps"
-   ]
-  },
   "paper-2026-0682": {
    "t": "Adjunctive screening and risk stratification performance of neutrophil-to-lymphocyte ratio for gestational diabetes mellitus: A systematic review and meta-analysis",
    "j": "Biomolecules & biomedicine",
@@ -1749,14 +1405,6 @@ window.MEDKOS_RELATED = {
    "c": [
     "cn.biochem.ketogenesis.insulin-glucagon-ratio",
     "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism"
-   ]
-  },
-  "paper-2026-0714": {
-   "t": "Parallel Parent-Child Mindfulness Intervention for Migrant Families' Adaptation: A Randomized Controlled Trial",
-   "j": "Family process",
-   "d": "2026-12",
-   "c": [
-    "cn.prev.study-design.design-and-bias-identification"
    ]
   },
   "paper-2026-0716": {
@@ -1792,22 +1440,6 @@ window.MEDKOS_RELATED = {
     "cn.ortho.femoral-neck-fracture.arthroplasty-rationale"
    ]
   },
-  "paper-2026-0739": {
-   "t": "A Clinical Decision Support System for AF Thromboprophylaxis: Its Impact on Residents' Learning and Confidence in Clinical Decision-Making",
-   "j": "Journal of evaluation in clinical practice",
-   "d": "2026-10",
-   "c": [
-    "cn.prev.provider-payment.incentive-comparison"
-   ]
-  },
-  "paper-2026-0740": {
-   "t": "Nurse-Led and Nurse-Involved Antimicrobial Stewardship in Hospitals and Primary Care: Protocol for a Mixed Methods Systematic Review and Meta-Analysis With Gulf Cooperation Council and Middle East and North Africa Subgroup Analysis",
-   "j": "JMIR research protocols",
-   "d": "2026-10-08",
-   "c": [
-    "cn.ent.hearing-loss.conductive-vs-sensorineural"
-   ]
-  },
   "paper-2026-0745": {
    "t": "Kartagener syndrome with pulmonary mycetoma and recurrent thromboembolism: A case report",
    "j": "Medicine",
@@ -1832,14 +1464,6 @@ window.MEDKOS_RELATED = {
     "cn.rheum.sjogren.sicca-workup"
    ]
   },
-  "paper-2026-0758": {
-   "t": "Acute Effects of Impella 5.5 on Biventricular Filling and Pressure-Volume Area in Patients With Heart Failure Associated Cardiogenic Shock",
-   "j": "ASAIO journal (American Society for Artificial Internal Organs : 1992)",
-   "d": "2026-10-12",
-   "c": [
-    "cn.em.shock.type-differentiation-first-step"
-   ]
-  },
   "paper-2026-0774": {
    "t": "The Impact of Hip Osteoarthritis on Patient Reported Outcomes Following Lumbar Fusion",
    "j": "Global spine journal",
@@ -1856,14 +1480,6 @@ window.MEDKOS_RELATED = {
     "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism"
    ]
   },
-  "paper-2026-0814": {
-   "t": "Mixed Presentation of Hyperglycemic Hyperosmolar State and Diabetic Ketoacidosis in a Pediatric Patient: a Case Report and Literature Review",
-   "j": "Journal of clinical research in pediatric endocrinology",
-   "d": "2026-10-16",
-   "c": [
-    "cn.ent.hearing-loss.conductive-vs-sensorineural"
-   ]
-  },
   "paper-2026-0819": {
    "t": "Equity Gaps in Sex, Racial, and Ethnic Inclusion in United States Heart Transplant Trials",
    "j": "Clinical transplantation",
@@ -1878,14 +1494,6 @@ window.MEDKOS_RELATED = {
    "d": "2026-10-21",
    "c": [
     "cn.em.sepsis.initial-resuscitation-bundle"
-   ]
-  },
-  "paper-2026-0821": {
-   "t": "High-Sensitivity Cardiac Troponin T and I Discordance in Patients Receiving Immune Checkpoint Inhibitors",
-   "j": "JACC. CardioOncology",
-   "d": "2026-10",
-   "c": [
-    "cn.prev.diagnostic-test.predictive-value-prevalence-cutoff"
    ]
   },
   "paper-2026-0824": {
@@ -1954,14 +1562,6 @@ window.MEDKOS_RELATED = {
     "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
    ]
   },
-  "paper-2026-0870": {
-   "t": "Effect of canagliflozin on insulin sensitivity in insulin-dysregulated horses as assessed by euglycemic hyperinsulinemic clamp: a randomized, placebo-controlled trial",
-   "j": "Journal of veterinary internal medicine",
-   "d": "2026-09-01",
-   "c": [
-    "cn.prev.diagnostic-test.predictive-value-prevalence-cutoff"
-   ]
-  },
   "paper-2026-0876": {
    "t": "Long-Term Clinical Outcomes of Left Atrial Appendage Closure Versus Oral Anticoagulation in Atrial Fibrillation: An Updated Meta-Analysis and Trial Sequential Analysis",
    "j": "Critical pathways in cardiology",
@@ -1996,14 +1596,6 @@ window.MEDKOS_RELATED = {
     "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
    ]
   },
-  "paper-2026-0901": {
-   "t": "Diagnostic Accuracy and Clinical Decision-Making Among Greek Physiotherapists in Direct Access Practice: A Cross-Sectional Clinical Vignette Study",
-   "j": "Musculoskeletal care",
-   "d": "2026-12",
-   "c": [
-    "cn.prev.study-design.design-and-bias-identification"
-   ]
-  },
   "paper-2026-0903": {
    "t": "Reduced apelin expression and atrial fibrosis in postoperative atrial fibrillation following coronary artery bypass grafting",
    "j": "Biomolecules & biomedicine",
@@ -2018,16 +1610,7 @@ window.MEDKOS_RELATED = {
    "j": "PloS one",
    "d": "2026",
    "c": [
-    "cn.em.ards.lung-protective-ventilation",
-    "cn.prev.diagnostic-test.predictive-value-prevalence-cutoff"
-   ]
-  },
-  "paper-2026-0929": {
-   "t": "Second Cancer Risk in Female Survivors of Hodgkin Lymphoma: A National Cohort Analysis Across Treatment Eras",
-   "j": "Journal of clinical oncology : official journal of the American Society of Clinical Oncology",
-   "d": "2026-11-12",
-   "c": [
-    "cn.prev.study-design.design-and-bias-identification"
+    "cn.em.ards.lung-protective-ventilation"
    ]
   },
   "paper-2026-0930": {
@@ -2035,8 +1618,7 @@ window.MEDKOS_RELATED = {
    "j": "The American surgeon",
    "d": "2026-11-12",
    "c": [
-    "cn.biochem.catecholamine-tumor.metanephrine-leak",
-    "cn.prev.provider-payment.incentive-comparison"
+    "cn.biochem.catecholamine-tumor.metanephrine-leak"
    ]
   },
   "paper-2026-0940": {
@@ -2063,30 +1645,6 @@ window.MEDKOS_RELATED = {
    "c": [
     "cn.cardio.heart-failure.hfref-gdmt-selection",
     "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"
-   ]
-  },
-  "paper-2026-0957": {
-   "t": "Gamified Self-Care Mobile App for Lifestyle Support in Children With Leukemia: Development and Randomized Controlled Trial",
-   "j": "Journal of participatory medicine",
-   "d": "2026-11-19",
-   "c": [
-    "cn.prev.study-design.design-and-bias-identification"
-   ]
-  },
-  "paper-2026-0960": {
-   "t": "Examining the Effectiveness of a Dual Executive Function Training Package: Protocol for a Randomized Controlled Trial",
-   "j": "JMIR research protocols",
-   "d": "2026-11-19",
-   "c": [
-    "cn.prev.study-design.design-and-bias-identification"
-   ]
-  },
-  "paper-2026-0961": {
-   "t": "A mHealth-Based Vestibular Rehabilitation Program for Postoperative Vestibular Dysfunction in Patients With Vestibular Schwannoma: Randomized Controlled Trial",
-   "j": "Journal of medical Internet research",
-   "d": "2026-11-19",
-   "c": [
-    "cn.prev.study-design.design-and-bias-identification"
    ]
   },
   "paper-2026-0964": {
@@ -2131,8 +1689,7 @@ window.MEDKOS_RELATED = {
    "j": "Nutrients",
    "d": "2026-11-19",
    "c": [
-    "cn.neph.aki.atn-vs-prerenal",
-    "cn.prev.study-design.design-and-bias-identification"
+    "cn.neph.aki.atn-vs-prerenal"
    ]
   },
   "paper-2026-0995": {
@@ -2141,16 +1698,7 @@ window.MEDKOS_RELATED = {
    "d": "2026-11-27",
    "c": [
     "cn.cardio.heart-failure.hfref-gdmt-selection",
-    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis",
-    "cn.prev.study-design.design-and-bias-identification"
-   ]
-  },
-  "paper-2026-0997": {
-   "t": "Diagnostic accuracy of Cxbladder Monitor compared with surveillance cystoscopy in low- and intermediate-risk non-muscle-invasive bladder cancer: an exploratory prospective pilot study at two hospitals",
-   "j": "International urology and nephrology",
-   "d": "2026-11-27",
-   "c": [
-    "cn.prev.diagnostic-test.predictive-value-prevalence-cutoff"
+    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"
    ]
   },
   "paper-2026-0998": {
@@ -2158,7 +1706,6 @@ window.MEDKOS_RELATED = {
    "j": "Cureus",
    "d": "2026-10",
    "c": [
-    "cn.em.shock.type-differentiation-first-step",
     "cn.obgyn.postpartum-hemorrhage.cause-directed-first-step"
    ]
   },
@@ -2168,8 +1715,7 @@ window.MEDKOS_RELATED = {
    "d": "2026-11-30",
    "c": [
     "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
-    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug",
-    "cn.ent.hearing-loss.conductive-vs-sensorineural"
+    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
    ]
   },
   "paper-2026-1005": {
@@ -2178,14 +1724,6 @@ window.MEDKOS_RELATED = {
    "d": "2026-11-29",
    "c": [
     "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism"
-   ]
-  },
-  "paper-2026-1008": {
-   "t": "Patient Perceptions and Clinical Outcomes of Teledermatology Services: A Mixed Methods Assessment of Satisfaction, Diagnostic Accuracy, and Access Barriers in Rural Communities",
-   "j": "Annals of African medicine",
-   "d": "2026-11-30",
-   "c": [
-    "cn.ent.hearing-loss.conductive-vs-sensorineural"
    ]
   },
   "paper-2026-1018": {
@@ -2254,8 +1792,7 @@ window.MEDKOS_RELATED = {
    "d": "2026-11",
    "c": [
     "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
-    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug",
-    "cn.em.shock.type-differentiation-first-step"
+    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
    ]
   }
  },
@@ -2278,7 +1815,6 @@ window.MEDKOS_RELATED = {
   "cn.em.ards.lung-protective-ventilation": "급성호흡곤란증후군 — 심장 원인 배제 뒤 첫 처치는 폐보호 환기",
   "cn.em.burn.fluid-resuscitation-and-airway": "화상 — 2도 이상만 세어 수액, 소변으로 조절",
   "cn.em.sepsis.initial-resuscitation-bundle": "패혈 쇼크 — 첫 한 시간: 배양·항생제·수액·승압제",
-  "cn.em.shock.type-differentiation-first-step": "쇼크 — 사지 온도·목정맥·폐음으로 유형 가르기",
   "cn.endo.hypoglycemia.c-peptide-differential": "고인슐린 저혈당 — C 펩티드가 내인성과 외인성을 가른다",
   "cn.endo.pheochromocytoma.biochemical-diagnosis": "갈색세포종 — 영상보다 메타네프린이 먼저",
   "cn.endo.pheochromocytoma.preoperative-alpha-blockade": "갈색세포종 수술 전 — 알파차단 먼저, 베타는 나중",
@@ -2308,12 +1844,7 @@ window.MEDKOS_RELATED = {
   "cn.physio.insulin-secretion.c-peptide-cosecretion": "인슐린 분비 — 프로인슐린이 잘려 C 펩티드와 함께 나온다",
   "cn.physio.right-ventricle.afterload-interdependence": "우심실 후부하 — 늘어난 우심실이 좌심실을 누른다",
   "cn.physio.ventricular-activation.bundle-branch-block": "심실 탈분극 순서 — 늦게 깨는 쪽으로 QRS 끝이 향한다",
-  "cn.prev.association-measures.rr-or-ar-selection": "역학 지표 — 설계가 쓸 수 있는 지표를 정한다",
-  "cn.prev.diagnostic-test.predictive-value-prevalence-cutoff": "검사 타당도 — 유병률은 예측도만, 기준점은 둘 다",
   "cn.prev.occupational-disease.exposure-to-disease-matching": "직업성 질환 — 노출 물질과 소견을 짝짓는다",
-  "cn.prev.outbreak-investigation.epidemic-curve-and-steps": "집단 발병 — 유행 곡선으로 전파 양식을 읽는다",
-  "cn.prev.provider-payment.incentive-comparison": "진료비 지불 제도 — 무엇에 돈을 주면 무엇이 느나",
-  "cn.prev.study-design.design-and-bias-identification": "연구 설계 — 뽑는 방식이 비뚤림을 정한다",
   "cn.psy.ptsd.duration-vs-acute-stress": "외상후스트레스장애 — 같은 증상군을 「한 달」로 가른다",
   "cn.pulm.hypoxemia.hypoventilation-normal-aa-gradient": "저산소혈증 — 폐포-동맥 차가 정상이면 저환기다",
   "cn.pulm.pulmonary-embolism.high-risk-reperfusion": "고위험 폐색전증 — 쇼크면 금기 확인 뒤 전신 혈전용해",

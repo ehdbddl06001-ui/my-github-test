@@ -31,7 +31,7 @@ sys.path.insert(0, str(HERE))
 import export_constellation_web as C  # noqa: E402
 
 COLOR = re.compile(r"#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(")
-UI_FILES = ("constellation.css", "constellation-3d.js", "constellation-research.js", "constellation-app.js")
+UI_FILES = ("constellation.css", "constellation-3d.js", "constellation-research.js", "constellation-bayes.js", "constellation-app.js")
 NAV_PAGES = ("index.html", "papers.html", "search.html", "whatsnew.html", "ailab.html", "research.html",
              "ailab-basics.html", "atlas3d.html", "genomics.html", "constellation.html", "structbio.html")
 
@@ -479,6 +479,78 @@ class StructbioLinks(unittest.TestCase):
         self.assertEqual(C.shared_terms(a, b), ["zeta", "adhd symptoms", "inattention"])
 
 
+class MedicalDepth(unittest.TestCase):
+    def test_medical_summary_is_short_and_never_uses_the_body(self):
+        self.assertEqual(C.medical_summary(["처음 0.5 단위.", "둘째.", "셋째."]), "처음 0.5 단위. 둘째.")
+        self.assertEqual(C.medical_summary("하나. 둘! 셋."), "하나. 둘!")
+        self.assertEqual(len(C.medical_summary("가" * 192)), 180)
+        self.assertEqual(C.medical_summary(None), "")
+
+    def test_explicit_study_cues_preserve_text_and_priority(self):
+        for title, abstract, expected in (
+            ("Review", "Consensus statement on screening", ("guideline", "Consensus statement")),
+            ("Cohort", "Systematic Review of clinical trials", ("meta", "Systematic Review")),
+            ("Meta-analysis", "practice recommendations", ("guideline", "practice recommendations")),
+            ("phase 3 trial", "mice", ("rct", "phase 3 trial")),
+            ("Randomised controlled trial", "", ("rct", "Randomised controlled")),
+            ("Cross-sectional study", "cell lines", ("cohort", "Cross-sectional")),
+            ("Review", "murine models", ("preclinical", "murine")),
+            ("A review", "", ("review", "review")),
+            ("systematic", "review", ("review", "review")),
+            ("reviewer; non-randomized", "no design marker", ("other", "")),
+        ):
+            with self.subTest(title=title):
+                self.assertEqual(C.study_design(title, abstract), expected)
+
+    def test_gene_and_mutation_must_be_paired(self):
+        match = C.case_paper_match
+        for gene, mutation in (("KRAS", "G12C"), ("EGFR", "T790M"), ("ABL1", "T315I")):
+            self.assertEqual(match([], [gene, mutation], gene + "-" + mutation, ""), ("t", gene + " " + mutation))
+        self.assertEqual(match([], ["KRAS", "G12D"], "", "KRAS mutations, comprising p.G12D"), ("a", "KRAS G12D"))
+        for title, abstract in (("KRAS", "G12D"), ("KRAS G12C", ""), ("KRAS. EGFR G12D", ""),
+                                ("KRAS G12DX", ""), ("KRAS 6OIM", "")):
+            self.assertIsNone(match([], ["KRAS", "G12D", "6OIM"], title, abstract))
+        data, _ = C.build(sb_fixture(), today="2026-12-12")
+        self.assertEqual([e["why"] for e in data["edges"] if e["rel"] == "variant"], ["논문 제목에 유전자·변이 조합 「KRAS G12C」"])
+
+    def test_atlas_references_track_citations_and_specific_genome_terms(self):
+        src = fixture()
+        concept = next(iter(src["concepts"]))
+        src["concepts"][concept].update(summary=["요약."], tags=["ecg"])
+        src["atlas"] = [{"id":"lesion", "title":"병변", "en":"Scaphoid fracture (wrist)", "concepts":[concept, "missing"]}]
+        src["genomics"][0].update(tags=["plasmid", "study", "network"], _body="alternative splicing")
+        prep = src["prep"][0]
+        src["lab"] = [{"id":"lab", "kind":"roadmap"}]
+        prep.update(tags=["ecg"], related=["lab", "missing"], _body=concept + " " + src["papers"][0]["id"])
+        src["papers"] += [
+            {"id":"p", "title":"ECG and scaphoid fractures", "abstract":"Alternative splicing. Alternative splicing."},
+            {"id":"noise", "title":"Study network: wrist", "abstract":"One plasmid. Two plasmids."},
+        ]
+        data, errs = C.build(src, today="2026-12-12")
+        self.assertFalse(errs)
+        by = {n["id"]:n for n in data["nodes"]}
+        self.assertEqual(by[concept]["summary"], "요약.")
+        self.assertEqual((by["lesion"]["kind"], by["lesion"]["layer"], by["lesion"]["url"]),
+                         ("atlas", 2, "atlas3d.html#lesion=lesion"))
+        pairs = {(e["a"],e["b"]):e["why"] for e in data["edges"] if e["kind"] == "fact" and e["rel"] != "sim"}
+        self.assertIn(("lesion",concept), pairs)
+        self.assertIn("scaphoid fracture", pairs["lesion","p"])
+        self.assertIn("초록", pairs[src["genomics"][0]["id"],"p"])
+        self.assertIn("ecg", pairs[prep["id"],"p"])
+        self.assertIn("본문", pairs[prep["id"],concept])
+        self.assertIn("related", pairs[prep["id"],"lab"])
+        self.assertIn((prep["id"],src["papers"][0]["id"]), pairs)
+        self.assertFalse(any("noise" in pair for pair in pairs))
+
+    def test_anchor_caps_and_stable_order(self):
+        cards = {"genomics":[{"id":"genome", "tags":["plasmid"]}], "prep":[{"id":"track", "tags":["ecg"]}]}
+        papers = [{"id":str(i), "title":"Plasmid and ECG", "pubdate":"2020"} for i in range(12)]
+        first = C.anchor_edges(cards, papers, set())
+        self.assertEqual(first, C.anchor_edges(cards, papers[::-1], set()))
+        self.assertEqual(sum(e["a"] == "genome" for e in first), 6)
+        self.assertEqual(sum(e["a"] == "track" for e in first), 8)
+
+
 class ResearchAtlas(unittest.TestCase):
     """실제 콘텐츠·브라우저·학습 기록에 의존하지 않는 작은 그래프."""
 
@@ -525,6 +597,57 @@ const ids = graph => graph.nodes.map(n=>n.id);
         script = src + "\n" + setup + checks + "\nassert.equal(JSON.stringify(data),original);"
         r = subprocess.run([node, "-"], input=script, capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_atlas_axis_preserves_first_five_and_becomes_a_medical_target(self):
+        self.check_js("""
+const atlas = {...data, nodes:data.nodes.concat(card("lesion","atlas")),
+  edges:data.edges.concat(edge("lesion","c","link"),edge("lesion","h","related"))};
+const index = R.factIndex(atlas);
+assert.deepEqual(R.coverage(index,["h"]),[0,0,1,0,0,1]);
+assert.deepEqual(R.medicalPaths(index,"h")[0].ids,["h","lesion"]);
+assert(ids(R.projectGraph(atlas,{scope:"research"})).includes("lesion"));
+assert(!ids(R.projectGraph(atlas,{scope:"study"},new Set())).includes("lesion"));
+assert.match(R.briefing(index,["c","p"]), /3D 해부·병변/);
+""")
+
+    def test_study_design_filter_applies_to_graph_index_paths_and_brief(self):
+        self.check_js("""
+const typed = {...data,nodes:data.nodes.map(n=>n.id==="p" ? {...n,studyType:"rct",studyCue:"clinical trial"} : n)};
+const graph = R.projectGraph(typed,{scope:"research",design:"rct"});
+assert.deepEqual(ids(graph),["c","b","s","g","m","l","p"]);
+assert.deepEqual(R.studyCounts(graph.nodes),{guideline:0,meta:0,rct:1,cohort:0,preclinical:0,review:0,other:0});
+assert.deepEqual(R.playbackYears(typed,{design:"rct"}),[2001]);
+const idx = R.factIndex(typed,null,"rct");
+assert.deepEqual(R.chronology(idx,"c").map(r=>r.node.id),["p"]);
+assert.deepEqual(R.medicalPaths(idx,"q"),[]);
+assert.match(R.briefing(idx,["p","c"]),/rct.*clinical trial/);
+assert(!R.factIndex(typed,1999,"rct").by.has("p"));
+""")
+
+    def test_cross_bridge_fact_bounds_hubs_and_shortest_ties(self):
+        self.check_js("""
+const group = (id,topic)=>card(id,"concept",{topic});
+const mix = {nodes:[group("a","A"),group("b","B"),group("c","B"),group("d","B"),group("far","B"),
+    group("x","X"),group("y","X"),group("z","X"),card("tomorrow","paper",{year:2025})],
+  edges:[edge("b","a","link"),edge("a","x","link"),edge("a","y","link"),
+    edge("x","c","link"),edge("y","c","link"),edge("x","z","link"),edge("z","d","link"),
+    edge("d","far","link"),edge("a","far","seed","guess","hypothesis"),
+    edge("a","tomorrow","related"),edge("tomorrow","far","related")]};
+const find = d=>R.crossBridge(R.factIndex(d,2020),"A","B");
+const out = find(mix);
+assert.deepEqual(out.direct.map(r=>r.ids),[["a","b"]]);
+assert.deepEqual(out.hubs.map(r=>r.id),["x","y"]);
+assert.deepEqual(out.paths.map(r=>r.ids),[["a","b"],["a","x","c"],["a","x","z","d"]]);
+assert.deepEqual(out,find({nodes:mix.nodes.slice().reverse(),edges:mix.edges.slice().reverse()}));
+assert(R.crossBridge(R.factIndex(mix),"A","B").paths.some(r=>r.ids.includes("tomorrow")));
+assert.deepEqual(R.crossBridge(R.factIndex(mix),"A","A"),{direct:[],hubs:[],paths:[],via:[]});
+assert.deepEqual(out.via.map(r=>r.ids),[["a","x","c"],["a","x","z","d"]]);
+assert.deepEqual(R.crossBridge(all,"구조생물학","유전체학").paths[0].ids,["s","g"]);
+const many = {nodes:[group("a","A")], edges:[]};
+for (let i=8;i>0;i--) { many.nodes.push(group("b"+i,"B")); many.edges.push(edge("a","b"+i,"link")); }
+assert.equal(find(many).direct.length,8);
+assert.deepEqual(find(many).paths.map(r=>r.ids[1]),["b1","b2","b3","b4","b5"]);
+""")
 
     def test_scopes_and_layers_filter_the_graph_before_rendering(self):
         self.check_js("""
@@ -639,6 +762,78 @@ assert.deepEqual(R.medicalPaths(R.factIndex(viaLater,2005),"p"),[]);
 """)
 
 
+class BayesLab(unittest.TestCase):
+    def check_js(self, assertions):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node 없음")
+        src = (DOCS / "constellation-bayes.js").read_text(encoding="utf-8")
+        core = src.split("/* <cz-bayes-core> */")[1].split("/* </cz-bayes-core> */")[0]
+        self.assertNotRegex(core, r"\b(?:document|window|localStorage)\b")
+        script = core + """
+const assert = require("node:assert/strict");
+const near = (a,b) => assert(Math.abs(a-b)<1e-10, a+" != "+b);
+""" + assertions
+        r = subprocess.run([node, "-"], input=script, capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_likelihood_and_ppv_prevalence(self):
+        self.check_js("""
+const {lrPos,lrNeg}=likelihoodRatios(.9,.95);
+near(lrPos,18); near(lrNeg,.1/.95);
+near(bayesUpdate(.01,lrPos),.009/(.009+.0495));
+near(bayesUpdate(.12,lrPos),.108/(.108+.044));
+assert(bayesUpdate(.01,lrPos)<bayesUpdate(.12,lrPos));
+near(bayesUpdate(.2,Infinity),1); near(bayesUpdate(.2,0),0);
+assert.equal(bayesUpdate(0,Infinity),null);
+assert.equal(bayesUpdate(1,0),null);
+assert.equal(likelihoodRatios(0,1).lrPos,null);
+assert.throws(()=>likelihoodRatios(1.1,.5),RangeError);
+assert.throws(()=>bayesUpdate(.1,-2),RangeError);
+""")
+
+    def test_entropy_and_expected_information_gain(self):
+        self.check_js("""
+near(entropyBits(0),0); near(entropyBits(1),0); near(entropyBits(.5),1);
+near(infoGainBits(.3,.3,.3,.4,.6),0);
+near(infoGainBits(.3,1,0,1,1),entropyBits(.3));
+near(infoGainBits(.5,.9,.1,.9,.9),1-entropyBits(.1));
+near(infoGainBits(.5,null,.5,0,1),0);
+near(infoGainBits(.2,.5,1/17,.8,.8),entropyBits(.2)-.32-.68*entropyBits(1/17));
+""")
+
+    def test_sequential_results_match_joint_probabilities(self):
+        self.check_js("""
+const a={sens:.95,spec:.9}, b={sens:.8,spec:.97};
+for (let i of [true,false]) for(let j of [true,false]) {
+  const u=sequentialUpdate(.12,a,i,b,j);
+  const disease=.12*(i ? .95:.05), healthy=.88*(i ? .1:.9);
+  near(u.post1,disease/(disease+healthy));
+  const joint=disease*(j ? .8:.2);
+  near(u.post2,joint/(joint+healthy*(j ? .03:.97)));
+}
+assert.equal(sequentialUpdate(.1,{sens:0,spec:1},"+",b,"-").post2,null);
+""")
+
+    def test_thresholds_agree_with_expected_utility(self):
+        self.check_js("""
+const perfect=decisionThresholds(8,4,1);
+near(perfect.tTest,1/8); near(perfect.tTreat,.75);
+const lost=decisionThresholds(8,4,6,.5,.9,.9);
+near(lost.tTest,1/3); near(lost.tTreat,1/3);
+assert.equal(lost.zone,"treat");
+for (const [se,sp,c] of [[.91,.88,.2],[.7,.7,1.5],[.5,.5,0],[1,1,0],[.99,.57,.5]]) {
+  for (let i=0;i<=100;i++) {
+    const p=i/100,t=decisionThresholds(8,4,c,p,se,sp);
+    const u={"no-treat":0,"test-or-abstain":p*8*se-(1-p)*4*(1-sp)-c,treat:p*8-(1-p)*4};
+    assert(0<=t.tTest && t.tTest<=t.tTreat && t.tTreat<=1);
+    near(u[t.zone],Math.max(...Object.values(u)));
+  }
+}
+assert.throws(()=>decisionThresholds(1,1,-1),RangeError);
+""")
+
+
 class Wiring(unittest.TestCase):
     def test_reasoning_type_and_id_prefix(self):
         import frontmatter
@@ -658,7 +853,7 @@ class Wiring(unittest.TestCase):
         self.assertTrue(t and s and t.start() < s.start(), "theme.js 는 style.css 보다 먼저")
         self.assertEqual(set(re.findall(r"\?v=(\d+)", html)), {ver})
         order = [html.index(f'src="{name}') for name in ("constellation.js", "learn-store.js", "synckey.js", "tracks-sync.js",
-                                                         "constellation-3d.js", "constellation-research.js", "constellation-app.js", "pwa.js")]
+                                                         "constellation-3d.js", "constellation-research.js", "constellation-bayes.js", "constellation-app.js", "pwa.js")]
         self.assertEqual(order, sorted(order))
         self.assertIn(f'<script src="learn-store.js?v={ver}"></script>', html, "학습 기록(읽기 전용)은 앱과 같은 판으로 받는다")
         self.assertIn('"./learn-store.js"', sw)

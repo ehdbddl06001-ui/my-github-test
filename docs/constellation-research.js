@@ -2,9 +2,10 @@
 var MEDKOS_CZ_RESEARCH = (function () {
   "use strict";
   /* <cz-research-core> */
-  var layerNames = ["분자·구조/유전체", "기초 기전", "임상 정리본", "근거 논문", "수학·AI/연구 트랙"];
-  var layerIndex = { structbio: 0, genomics: 0, basic: 1, concept: 2, paper: 3, math: 4, prep: 4 };
-  var groupNames = ["정리본 ↔ 논문", "기초 기전 뿌리", "유전체·구조생물학", "유사 논문", "수학·추론", "임상 단원"];
+  var layerNames = ["분자·구조/유전체", "기초 기전", "임상 정리본", "근거 논문", "수학·AI/연구 트랙", "3D 해부·병변"];
+  var medicalKinds = ["concept", "basic", "genomics", "structbio", "atlas"];
+  var layerIndex = { structbio: 0, genomics: 0, basic: 1, concept: 2, paper: 3, math: 4, prep: 4, lab: 4, atlas: 5 };
+  var groupNames = ["정리본 ↔ 논문", "기초 기전 뿌리", "유전체·구조생물학", "유사 논문", "수학·추론", "임상 단원", "3D 해부·병변"];
   function byId(a, b) { return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; }
   function byYear(a, b) { return (a.year || Infinity) - (b.year || Infinity) || byId(a, b); }
   function edgeGroup(a, b, rel) {
@@ -13,14 +14,25 @@ var MEDKOS_CZ_RESEARCH = (function () {
     if (rel === "same-disease") return 5;
     if (rel === "lens") return 4;
     var kinds = [a.kind, b.kind];
+    if (kinds.includes("atlas")) return 6;
     if (kinds.includes("structbio") || kinds.includes("genomics")) return 2;
     if (kinds.includes("paper") && (kinds.includes("concept") || kinds.includes("basic"))) return 0;
     return 4;
   }
 
   // 전체 그래프를 먼저 자른다. 검색·인스펙터·최단 경로·3D가 같은 노드와 선을 쓴다.
-  function inYear(n, year) {
-    return n.kind !== "paper" || year == null || (Number.isInteger(n.year) && n.year <= year);
+  var studyLabels = { guideline:"Guideline", meta:"Meta", rct:"RCT", cohort:"Cohort", preclinical:"Preclinical", review:"Review", other:"미분류" };
+  function designOf(n) {
+    return Object.prototype.hasOwnProperty.call(studyLabels, n.studyType) ? n.studyType : "other";
+  }
+  function studyCounts(nodes) {
+    var counts = { guideline:0, meta:0, rct:0, cohort:0, preclinical:0, review:0, other:0 };
+    nodes.forEach(function (n) { if (n.kind === "paper") counts[designOf(n)]++; });
+    return counts;
+  }
+  function inYear(n, year, design) {
+    return n.kind !== "paper" || ((!design || design === "all" || design === designOf(n)) &&
+      (year == null || (Number.isInteger(n.year) && n.year <= year)));
   }
   function studyNeighbors(data, weakIds) {
     var weak = new Set(weakIds), ids = new Set(weakIds);
@@ -38,7 +50,7 @@ var MEDKOS_CZ_RESEARCH = (function () {
     data.nodes.forEach(function (n) {
       if (study) {
         if (n.kind === "concept" || n.kind === "basic" || review.has(n.id)) ids.add(n.id);
-      } else if (inYear(n, state.year) && (expand || (layerIndex[n.kind] != null && n.kind !== "prep") || n.kind === "lens")) {
+      } else if (inYear(n, state.year, state.design) && (expand || (layerIndex[n.kind] != null && n.kind !== "prep" && n.kind !== "lab") || n.kind === "lens")) {
         ids.add(n.id);
       }
     });
@@ -63,7 +75,7 @@ var MEDKOS_CZ_RESEARCH = (function () {
   }
   // 논문 사이의 선은 두 논문이 모두 발표된 해부터 그릴 수 있다.
   function playbackYears(data, state) {
-    var graph = projectGraph(data, { scope:"research", expand:state.expand, isolated:state.isolated });
+    var graph = projectGraph(data, { scope:"research", expand:state.expand, isolated:state.isolated, design:state.design });
     var dates = new Map(), years = new Set();
     graph.nodes.forEach(function (n) {
       if (n.kind !== "paper") return;
@@ -77,11 +89,12 @@ var MEDKOS_CZ_RESEARCH = (function () {
     });
     return Array.from(years).sort(function (a, b) { return a - b; });
   }
-  function factIndex(data, year) {
-    var by = new Map(), adj = new Map();
+  function factIndex(data, year, design) {
+    var by = new Map(), adj = new Map(), hasAtlas = false;
     data.nodes.forEach(function (n) {
-      if (!inYear(n, year)) return;
+      if (!inYear(n, year, design)) return;
       by.set(n.id, n);
+      if (n.kind === "atlas") hasAtlas = true;
       adj.set(n.id, []);
     });
     var edges = data.edges.filter(function (e) {
@@ -90,10 +103,12 @@ var MEDKOS_CZ_RESEARCH = (function () {
       adj.get(e.b).push({ node:by.get(e.a), edge:e });
       return true;
     });
-    return { by:by, adj:adj, edges:edges };
+    return { by:by, adj:adj, edges:edges, hasAtlas:hasAtlas };
   }
-  function layerCounts(nodes) {
-    var counts = layerNames.map(function () { return 0; });
+  // 기존 다섯 축의 순번은 고정한다. 병변이 있는 번들에서만 여섯 번째 축을 연다.
+  function layerCounts(nodes, hasAtlas) {
+    var counts = [0, 0, 0, 0, 0];
+    if (hasAtlas || nodes.some(function (n) { return n.kind === "atlas"; })) counts.push(0);
     nodes.forEach(function (n) {
       var i = layerIndex[n.kind];
       if (i != null) counts[i]++;
@@ -115,7 +130,7 @@ var MEDKOS_CZ_RESEARCH = (function () {
       });
       frontier = next;
     }
-    return layerCounts(found);
+    return layerCounts(found, index.hasAtlas);
   }
   function chronology(index, id) {
     var papers = new Map();
@@ -165,7 +180,7 @@ var MEDKOS_CZ_RESEARCH = (function () {
     return { state:Object.assign({ checks:{}, draft:{}, active:"" }, state, { papers:papers, meta:meta }), added:added };
   }
   function gaps(counts) {
-    return layerNames.filter(function (_, i) { return !counts[i]; }).join(" · ") || "없음";
+    return layerNames.slice(0, counts.length).filter(function (_, i) { return !counts[i]; }).join(" · ") || "없음";
   }
   function briefing(index, ids) {
     var cards = cleanBasket(ids, index.by).map(function (id) { return index.by.get(id); });
@@ -180,13 +195,15 @@ var MEDKOS_CZ_RESEARCH = (function () {
     edges.forEach(function (e) { lines.push("- " + e.a + " ↔ " + e.b + " [" + e.rel + "] " + e.why); });
     lines.push("", "발행 연도순 논문 근거 " + papers.length + "편");
     papers.forEach(function (p) {
-      lines.push("- " + paperInfo(p) + " · " + p.id + " · " + p.title +
+      lines.push("- " + paperInfo(p) + " · 설계 표지 " + designOf(p) + (p.studyCue ? " («" + p.studyCue + "»)" : "") +
+        " · " + p.id + " · " + p.title +
         (p.pmid ? " · PMID " + p.pmid : "") + (p.doi ? " · DOI " + p.doi : ""));
     });
-    var counts = layerCounts(cards), near = coverage(index, Array.from(selected));
+    var counts = layerCounts(cards, index.hasAtlas), near = coverage(index, Array.from(selected));
     lines.push("", "바구니 안에 없는 층 — " + gaps(counts),
       "사실 연결을 한두 걸음 더 따라가도 비어 있는 층 — " + gaps(counts.map(function (n,i) { return n + near[i]; })),
       "", "위 카드와 연결 근거를 바탕으로 검증 가능한 연구 질문 하나, 필요한 비교군과 평가 지표, 추가로 검토할 자료를 제안해 주세요.",
+      "설계 표지는 제목·초록의 표현만으로 분류했습니다. 실제 연구 설계와 근거의 질은 원문에서 확인하세요.",
       "제목·초록의 유사성은 문헌 탐색 단서입니다. 임상 결과 또는 인과관계로 해석하지 마세요.",
       "확인된 사실과 가설을 구분하고 원문 검토가 필요한 부분을 표시하세요. 없는 식별자나 수치를 만들지 마세요.");
     return lines.join("\n");
@@ -204,7 +221,7 @@ var MEDKOS_CZ_RESEARCH = (function () {
         var link = links[j], n = link.node;
         if (prev.has(n.id)) continue;
         if (n.kind === "paper" && link.edge.rel === "sim") queue.push(n.id);
-        else if (["concept","basic","genomics","structbio"].includes(n.kind)) targets.push(n.id);
+        else if (medicalKinds.includes(n.kind)) targets.push(n.id);
         else continue;
         prev.set(n.id, { id:current, edge:link.edge });
       }
@@ -218,8 +235,71 @@ var MEDKOS_CZ_RESEARCH = (function () {
       return { ids:ids.reverse(), steps:steps.reverse() };
     });
   }
+  var specialDomains = { "구조생물학":"structbio", "유전체학":"genomics", "3D 해부·병변":"atlas", "AI 기초":"math" };
+  function matchesDomain(node, domain) {
+    if (typeof domain === "function") return domain(node);
+    var kind = specialDomains[domain];
+    return kind ? node.kind === kind : node.topic === domain || node.kind === domain;
+  }
+  function crossBridge(index, filterA, filterB) {
+    var result = { direct:[], hubs:[], paths:[], via:[] };
+    if (!filterA || !filterB || filterA === filterB) return result;
+    var a = new Set(), b = new Set(), adj = new Map();
+    index.by.forEach(function (n) {
+      if (matchesDomain(n, filterA)) a.add(n.id);
+      if (matchesDomain(n, filterB)) b.add(n.id);
+    });
+    if (!a.size || !b.size) return result;
+    function compare(x,y) { return x < y ? -1 : x > y ? 1 : 0; }
+    function order(x,y) {
+      return x.steps.length - y.steps.length || compare(x.ids.join("|"), y.ids.join("|")) ||
+        compare(x.steps[0].rel, y.steps[0].rel) || compare(x.steps[0].why, y.steps[0].why);
+    }
+    index.adj.forEach(function (links, id) {
+      var sorted = links.slice().sort(function (x,y) {
+        return byId(x.node,y.node) || compare(x.edge.rel,y.edge.rel) || compare(x.edge.why,y.edge.why);
+      });
+      adj.set(id, sorted);
+      var left = new Map(), right = new Map();
+      sorted.forEach(function (l) {
+        var key = l.node.id;
+        if (a.has(key) && !left.has(key)) left.set(key,l.edge);
+        if (b.has(key) && !right.has(key)) right.set(key,l.edge);
+        if (a.has(id) && b.has(key)) result.direct.push({ ids:[id,key], steps:[l.edge] });
+      });
+      if (!left.size || !right.size) return;
+      var x = left.keys().next().value;
+      var y = Array.from(right.keys()).find(function (k) { return k !== x; });
+      if (y == null) return;
+      result.hubs.push({ id:id, left:left.size, right:right.size, ids:[x,id,y], steps:[left.get(x),right.get(y)] });
+    });
+    result.direct.sort(order);
+    result.hubs.sort(function (x,y) { return (y.left+y.right)-(x.left+x.right) || byId(x,y); });
+
+    // 출발점마다 너비 우선 탐색. 각 도착점의 첫 경로만 남겨 중복·순환을 피한다.
+    a.forEach(function (start) {
+      var seen = new Set([start]), queue = [{ ids:[start], steps:[] }];
+      for (var i = 0; i < queue.length; i++) {
+        var path = queue[i];
+        adj.get(path.ids[path.ids.length-1]).forEach(function (link) {
+          var id = link.node.id;
+          if (seen.has(id)) return;
+          seen.add(id);
+          var next = { ids:path.ids.concat(id), steps:path.steps.concat(link.edge) };
+          if (b.has(id)) result.paths.push(next);
+          if (next.steps.length < 3) queue.push(next);
+        });
+      }
+    });
+    result.paths.sort(order);
+    // 직접 연결이 많을 때도 다른 출발·도착 쌍의 두세 걸음짜리 최단 경로를 살펴볼 수 있다.
+    result.via = result.paths.filter(function (p) { return p.steps.length > 1; }).slice(0,5);
+    result.paths = result.paths.slice(0,5);
+    return result;
+  }
   /* </cz-research-core> */
-  return { medicalPaths:medicalPaths, yearRange:yearRange, playbackYears:playbackYears, factIndex:factIndex, coverage:coverage, chronology:chronology, paperInfo:paperInfo,
+  return { crossBridge:crossBridge, specialDomains:specialDomains, studyLabels:studyLabels, designOf:designOf, studyCounts:studyCounts,
+           medicalKinds:medicalKinds, medicalPaths:medicalPaths, yearRange:yearRange, playbackYears:playbackYears, factIndex:factIndex, coverage:coverage, chronology:chronology, paperInfo:paperInfo,
            cleanBasket:cleanBasket, addBasket:addBasket, transfer:transfer, briefing:briefing, gaps:gaps, layerCounts:layerCounts,
            projectGraph: projectGraph, studyNeighbors: studyNeighbors, edgeGroup: edgeGroup,
            groupNames: groupNames, layerNames: layerNames, byYear: byYear };

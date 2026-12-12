@@ -32,6 +32,18 @@ class Terms(unittest.TestCase):
         self.assertIn("late gadolinium enhancement", t)
         self.assertEqual(rel.concept_terms("cn.cardio.edema.generalized-cause", {"condition": "전신 부종(generalized edema)"}), ["generalized edema"])   # 흔한 한 낱말은 안 쓴다
 
+    def test_generic_descriptors_and_designs_cannot_make_a_link(self):
+        for term in ("mixed", "obstructive", "restrictive", "central", "peripheral", "acute", "chronic",
+                     "primary", "secondary", "case-based", "sensitivity", "specificity", "prevalence",
+                     "incidence", "cohort", "cross sectional", "randomized controlled trial", "RCT",
+                     "diagnostic test", "predictive value", "retrospective cohort study"):
+            with self.subTest(term=term):
+                self.assertEqual(rel.concept_terms("fixture", {"condition": f"({term})"}), [])
+                self.assertIsNone(rel.match([term], term, (term + " ") * 4))
+        for term in ("mixed hearing loss", "obstructive shock", "acute kidney injury", "primary aldosteronism"):
+            self.assertEqual(rel.concept_terms("fixture", {"condition": f"({term})"}), [term])
+            self.assertEqual(rel.match([term], term, ""), ("t", term))
+
     def test_title_match_links_and_abstract_needs_repeats(self):
         terms = ["atrial fibrillation"]
         self.assertEqual(rel.match(terms, "Postoperative Atrial Fibrillation after CABG", ""), ("t", "atrial fibrillation"))

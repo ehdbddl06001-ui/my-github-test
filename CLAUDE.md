@@ -614,6 +614,9 @@ AI 랩 12주 실습 앞에 두는 입문 트랙이다. 의학통계 · 예방의
   `#scope=study`에서만 복습 기록을 읽고 임상·기초와 약점 단원에 직접 연결된 논문·구조 케이스를 보인다.
   딥링크 `constellation.html#node=<id>`(논문 카드의 「🌌 성좌에서 보기」). 색은 `style.css` 변수만(시험이 색 값을 막는다).
 - **연구 근거** — `constellation-research.js`는 연대기(발행 연도 미상은 전체에서만), 사실 연결 한두 걸음의 5층 집계, 유사 논문을 거쳐 의학 카드까지 가는 최단 경로를 계산한다.
+  3D 아틀라스 병변을 여섯 번째 축으로 집계한다. 유전체·병변·연구 트랙의 용어와 구조 케이스의 유전자·변이 조합은 실제 출처와 함께 연결한다.
+  **근거 피라미드**는 제목·초록의 설계 표지를 보여 준다. **교차 분야 브릿지**는 연도·설계 범위 안의 직접 연결, 공통 교량, 세 걸음 이내 최단 사실 경로를 찾는다.
+  **임상 추론 랩**(`constellation-bayes.js`)은 교육용 가상 값과 조건부 독립 가정으로 두 단계 사후확률과 Pauker–Kassirer 임계치를 비교한다.
   `medkos_research_basket`에는 저장소 카드 id를 10개까지 담는다. 브리핑에는 담은 카드 사이의 사실 연결만 싣고, 논문 전송은 기존 `medkos_research.papers`와 연구 동기화를 쓴다.
 - **주제 이름 하나로**(2026-12-12) — `TOPIC_CANON`(`Obstetrics and Gynecology` → `Obstetrics & Gynecology` · `General Surgery` → `Surgery` ·
   `Hematology` · `Oncology` → `Hematology-Oncology`)이 논문 · 정리본의 주제를 한 묶음으로 모은다. 구조화학 카드는 `math_lenses` → 렌즈,
