@@ -57,7 +57,7 @@ var MEDKOS_CZ_RESEARCH = (function () {
     });
     var edges = data.edges.filter(function (e) {
       if (!ids.has(e.a) || !ids.has(e.b)) return false;
-      if (e.kind !== "fact" && !expand && !(principle && e.kind === "hypothesis" && e.rel === "principle")) return false;
+      if (e.kind !== "fact" && !(e.kind === "hypothesis" && (expand || (principle && e.rel === "principle")))) return false;
       if (study && e.rel === "sim") return false;
       linked.add(e.a); linked.add(e.b);
       return true;
@@ -91,7 +91,7 @@ var MEDKOS_CZ_RESEARCH = (function () {
     return Array.from(years).sort(function (a, b) { return a - b; });
   }
   function factIndex(data, year, design) {
-    var by = new Map(), adj = new Map(), hasAtlas = false;
+    var by = new Map(), adj = new Map(), hypAdj = new Map(), hasAtlas = false;
     data.nodes.forEach(function (n) {
       if (!inYear(n, year, design)) return;
       by.set(n.id, n);
@@ -99,13 +99,154 @@ var MEDKOS_CZ_RESEARCH = (function () {
       adj.set(n.id, []);
     });
     var edges = data.edges.filter(function (e) {
-      if (e.kind !== "fact" || !by.has(e.a) || !by.has(e.b)) return false;
-      adj.get(e.a).push({ node:by.get(e.b), edge:e });
-      adj.get(e.b).push({ node:by.get(e.a), edge:e });
-      return true;
+      if (!by.has(e.a) || !by.has(e.b)) return false;
+      var target = e.kind === "fact" ? adj : e.kind === "hypothesis" ? hypAdj : null;
+      if (!target) return false;
+      if (!target.has(e.a)) target.set(e.a, []);
+      if (!target.has(e.b)) target.set(e.b, []);
+      target.get(e.a).push({ node:by.get(e.b), edge:e });
+      target.get(e.b).push({ node:by.get(e.a), edge:e });
+      return target === adj;
     });
-    return { by:by, adj:adj, edges:edges, hasAtlas:hasAtlas };
+    return { by:by, adj:adj, edges:edges, hasAtlas:hasAtlas, hypAdj:hypAdj };
   }
+  var chainNames = ["수학·정량 원리", "분자·구조·유전체", "기초 기전", "임상·해부", "근거 논문"];
+  var chainLayer = { lens:0, math:0, structbio:1, genomics:1, basic:2, concept:3, atlas:3, paper:4 };
+  var designRank = ["guideline","meta","rct","cohort","preclinical","review","other"];
+  function compareText(a,b) { return a < b ? -1 : a > b ? 1 : 0; }
+  function routeOrder(a,b) {
+    return Number(a.hyp)-Number(b.hyp) || a.hops-b.hops || compareText(a.key,b.key);
+  }
+  // 두 걸음 안에서 사실 경로를 우선한다. 층은 발견한 자료의 분류이며 인접한 층끼리의 인과를 뜻하지 않는다.
+  function translationalChain(index, startId, opts) {
+    var layers = chainNames.map(function (name) { return { name:name, items:[] }; });
+    if (!index.by.has(startId)) return layers;
+    var start = { id:startId, node:index.by.get(startId), ids:[startId], steps:[], hops:0,
+                  hyp:false, principle:false, key:"" };
+    var best = new Map([[startId,start]]), queue = [start];
+    for (var head = 0; head < queue.length; head++) {
+      var row = queue[head];
+      if (row.hops >= 2) continue;
+      var links = index.adj.get(row.id) || [];
+      if (opts && opts.includeHyp && index.hypAdj) links = links.concat(index.hypAdj.get(row.id) || []);
+      links.forEach(function (link) {
+        var node = link.node, e = link.edge;
+        if (row.ids.includes(node.id) || (e.kind !== "fact" && !(opts && opts.includeHyp && e.kind === "hypothesis"))) return;
+        var path = { id:node.id, node:node, ids:row.ids.concat(node.id), steps:row.steps.concat(e),
+          hops:row.hops+1, hyp:row.hyp || e.kind === "hypothesis", principle:row.principle || e.rel === "principle",
+          key:row.key + JSON.stringify([node.id,e.kind,e.rel,e.why,e.a,e.b]) };
+        if (!best.has(node.id) || routeOrder(path,best.get(node.id)) < 0) best.set(node.id,path);
+        if (path.hops < 2) queue.push(path);
+      });
+    }
+    best.forEach(function (path) {
+      var layer = layers[chainLayer[path.node.kind]];
+      if (layer) layer.items.push(path);
+    });
+    layers.forEach(function (layer,i) {
+      layer.items.sort(function (a,b) {
+        return Number(a.hyp)-Number(b.hyp) ||
+          (i === 4 ? designRank.indexOf(designOf(a.node))-designRank.indexOf(designOf(b.node)) : 0) ||
+          a.hops-b.hops || byId(a,b);
+      });
+    });
+    return layers;
+  }
+  function lensSpecialties(graph, lenses) {
+    var index = factIndex(graph);
+    return lenses.slice().sort(function (a,b) { return compareText(a.key,b.key); }).map(function (lens) {
+      var groups = new Map(), id = "lens:" + lens.key, count = 0, hyp = 0;
+      translationalChain(index,id,{ includeHyp:true }).slice(1).forEach(function (layer) {
+        layer.items.forEach(function (path) {
+          var topic = path.node.topic;
+          if (!topic) return;
+          var item = groups.get(topic) || { topic:topic, fact:0, hypothesis:0, count:0 };
+          item.count++; count++;
+          if (path.hyp) { item.hypothesis++; hyp++; } else item.fact++;
+          groups.set(topic,item);
+        });
+      });
+      var topics = Array.from(groups.values()).sort(function (a,b) { return b.count-a.count || compareText(a.topic,b.topic); });
+      return { id:id, name:lens.ko, count:count, fact:count-hyp, hypothesis:hyp, topics:topics };
+    });
+  }
+
+  // 정리본에서 명시한 한두 걸음만 사용한다. 유사도·단순 렌즈 일치·가설로 경로를 만들지 않는다.
+  function learningTransferPaths(index, startId, posMap) {
+    var start = index.by.get(startId), result = { paths:[], hubByTopic:[] };
+    if (!start || !["basic","concept"].includes(start.kind)) return result;
+    function adjacent(id, kind, rel) {
+      var unique = new Map();
+      (index.adj.get(id) || []).forEach(function (link) {
+        var e = link.edge, prev = unique.get(link.node.id);
+        if (link.node.kind !== kind || e.kind !== "fact" || e.rel !== rel) return;
+        if (!prev || (compareText(e.why,prev.edge.why) || compareText(e.a,prev.edge.a)) < 0) unique.set(link.node.id,link);
+      });
+      return Array.from(unique.values()).sort(function (a,b) { return byId(a.node,b.node); });
+    }
+    function distanceTo(id) {
+      if (!posMap) return null;
+      var a = posMap.get(startId), b = posMap.get(id);
+      var d = a && b ? Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]) : null;
+      return Number.isFinite(d) ? d : null;
+    }
+    function route(node,ids,steps) {
+      return { id:node.id, title:node.title, topic:node.topic, ids:ids, steps:steps,
+               hops:steps.length, distance:distanceTo(node.id) };
+    }
+    if (start.kind === "basic") {
+      var groups = new Map();
+      adjacent(startId,"concept","root").forEach(function (link) {
+        var n = link.node;
+        if (!groups.has(n.topic)) groups.set(n.topic,[]);
+        groups.get(n.topic).push(route(n,[startId,n.id],[link.edge]));
+      });
+      groups.forEach(function (items,topic) {
+        items.sort(function (a,b) { return (a.distance ?? Number.MAX_VALUE)-(b.distance ?? Number.MAX_VALUE) || byId(a,b); });
+        result.hubByTopic.push({ topic:topic, items:items });
+      });
+      result.hubByTopic.sort(function (a,b) { return b.items.length-a.items.length || compareText(a.topic,b.topic); });
+      return result;
+    }
+    var targets = new Map();
+    function target(node) {
+      if (node.topic === start.topic || node.id === startId) return null;
+      if (!targets.has(node.id)) targets.set(node.id,{ node:node, direct:null, roots:[], papers:[] });
+      return targets.get(node.id);
+    }
+    adjacent(startId,"concept","link").forEach(function (link) {
+      var t = target(link.node);
+      if (t) t.direct = route(t.node,[startId,t.node.id],[link.edge]);
+    });
+    function via(kind,rel,field) {
+      adjacent(startId,kind,rel).forEach(function (first) {
+        var mid = first.node, links = adjacent(mid.id,"concept",rel);
+        links.forEach(function (next) {
+          var t = target(next.node);
+          if (t) t[field].push({ mid:mid, weight:1/Math.log2(2+links.length),
+            route:route(t.node,[startId,mid.id,t.node.id],[first.edge,next.edge]) });
+        });
+      });
+    }
+    via("basic","root","roots");
+    via("paper","related","papers");
+    var lenses = new Set(adjacent(startId,"lens","lens").map(function (l) { return l.node.id; }));
+    targets.forEach(function (t) {
+      var shared = adjacent(t.node.id,"lens","lens").filter(function (l) { return lenses.has(l.node.id); });
+      var score = (t.direct ? 2 : 0) + t.roots.reduce(function (sum,r) { return sum+r.weight; },0) +
+                  .5 * t.papers.length + .25 * shared.length;
+      t.roots.sort(function (a,b) { return b.weight-a.weight || byId(a.mid,b.mid); });
+      // 가장 짧은 직접 경로, 가장 특이한 기초 뿌리, 공유 논문 순으로 실제 강조할 길을 고른다.
+      var best = t.direct || (t.roots[0] || t.papers[0]).route;
+      var bonus = best.distance == null ? 0 : .25 / (1+best.distance/40);
+      result.paths.push(Object.assign(best,{ score:Math.round((score+bonus)*1e6)/1e6, seeAlso:!!t.direct,
+        viaRoots:t.roots.map(function (r) { return r.mid; }), sharedPapers:t.papers.length,
+        sharedLenses:shared.map(function (l) { return l.node.id.slice(5); }) }));
+    });
+    result.paths.sort(function (a,b) { return b.score-a.score || a.hops-b.hops || byId(a,b); });
+    return result;
+  }
+
   // 기존 다섯 축의 순번은 고정한다. 병변이 있는 번들에서만 여섯 번째 축을 연다.
   function layerCounts(nodes, hasAtlas) {
     var counts = [0, 0, 0, 0, 0];
@@ -352,7 +493,8 @@ var MEDKOS_CZ_RESEARCH = (function () {
     return result;
   }
   /* </cz-research-core> */
-  return { crossBridge:crossBridge, specialDomains:specialDomains, studyLabels:studyLabels, designOf:designOf, studyCounts:studyCounts,
+  return { learningTransferPaths:learningTransferPaths, translationalChain:translationalChain, lensSpecialties:lensSpecialties,
+           crossBridge:crossBridge, specialDomains:specialDomains, studyLabels:studyLabels, designOf:designOf, studyCounts:studyCounts,
            comparisonRows:comparisonRows, comparisonTableMd:comparisonTableMd,
            citationsVancouver:citationsVancouver, citationsBibtex:citationsBibtex,
            medicalKinds:medicalKinds, medicalPaths:medicalPaths, yearRange:yearRange, playbackYears:playbackYears, factIndex:factIndex, coverage:coverage, chronology:chronology, paperInfo:paperInfo,

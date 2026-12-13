@@ -231,6 +231,120 @@ class MathBridges(unittest.TestCase):
         self.assertEqual(edges[-1]["a"], "p37")
 
 
+class ConceptTransfer(unittest.TestCase):
+    def setUp(self):
+        self.cards = {cid: dict(id=cid, title=cid, topic=topic, errors=[], sections=[], hash=cid)
+                      for cid, topic in (("a","X"),("b","Y"),("c","Z"),("d","X"),("e","Z"),("f","Y"),("h","Y"),
+                                         ("rare","M"),("common","M"),("new","M"))}
+        for key in ("rare", "common", "new"):
+            self.cards[key]["layer"] = "basic"
+        self.cards["a"].update(roots=["common","rare"], see_also=["e","e","Cardiology"], math_lenses=["graph"])
+        self.cards["e"].update(see_also=["a"], math_lenses=["graph"])
+        self.cards["h"].update(math_lenses=["graph"])
+        self.cards["b"]["roots"] = ["rare"]
+        self.cards["c"]["roots"] = ["common"]
+        self.cards["d"]["roots"] = ["common"]
+        self.related = {"concepts": {cid: [{"id":"p"}] for cid in ("a","e","f")}}
+
+    def test_missing_and_self_links_are_blocking(self):
+        import concepts as notes
+        import export_concepts_web as web
+        self.assertFalse(notes.see_also_link_errors(self.cards))
+        self.cards["a"]["see_also"] = ["a", "cn.any.unwritten.goal", "Emergency Medicine"]
+        errors = notes.see_also_link_errors(self.cards)["a"]
+        self.assertEqual(len(web.blocking(errors)), 2)
+        self.assertTrue(any("자기" in e for e in errors))
+        self.assertTrue(any("cn.any.unwritten.goal" in e for e in errors))
+        self.assertIn("bad", notes.see_also_link_errors({"bad":{"see_also":"cn.x.y.z"}}))
+        from concept_links import see_also_pairs
+        malformed = {"a": {"see_also": "b"}, "b": {"see_also": 3}}
+        self.assertEqual(see_also_pairs(malformed), [])
+        self.assertIn("오류 2건", notes.audit_report(malformed))
+
+    def test_see_also_pairs_are_unique_facts(self):
+        data, errors = C.build(dict(concepts=self.cards))
+        self.assertFalse(errors)
+        links = [e for e in data["edges"] if e["why"] == "정리본의 관련 단원(see_also)"]
+        self.assertEqual(links, [dict(a="a",b="e",rel="link",kind="fact",why="정리본의 관련 단원(see_also)")])
+        original, _ = C.build(dict(concepts={cid: dict(c, see_also=[]) for cid, c in self.cards.items()}))
+        def sky(bundle):
+            return {n["id"]: (n["x"], n["y"], n["z"]) for n in bundle["nodes"]}
+        self.assertEqual(sky(data), sky(original))
+
+    def test_transfer_cap_reverse_links_and_ties(self):
+        from concept_links import ConceptLinks
+        cards = {"start": dict(topic="X")}
+        for i in range(12):
+            cards[f"c{i:02}"] = dict(topic="Y", see_also=["start"])
+        expected = [f"c{i:02}" for i in range(10)]
+        for items in (cards, dict(reversed(list(cards.items())))):
+            paths = ConceptLinks(items, {}).fields("start")["crossTransfer"]
+            self.assertEqual([row["id"] for row in paths], expected)
+            self.assertTrue(all(row["hops"] == 1 and row["seeAlso"] for row in paths))
+
+    def test_cross_transfer_fields_in_lazy_web_bundle(self):
+        from unittest.mock import patch
+        import export_concepts_web as web
+        import web_chunks
+        with patch.object(web,"load_concepts",return_value=(self.cards, [])), \
+             patch.object(web,"load_questions",return_value={}), patch.object(web.ol,"load",return_value=({}, [])), \
+             patch.object(web,"read_related",return_value=self.related):
+            built, errors = web.build()
+        self.assertFalse(errors)
+        rows = built["a"]["crossTransfer"]
+        self.assertEqual([r["id"] for r in rows], ["e", "b", "f", "c"])
+        self.assertEqual(rows[0]["score"], 2.75)
+        self.assertTrue(rows[0]["seeAlso"])
+        self.assertEqual(rows[0]["hops"], 1)
+        self.assertEqual(rows[0]["sharedLenses"], ["graph"])
+        self.assertEqual(built["e"]["crossTransfer"][0]["id"], "a")
+        self.assertGreater(rows[1]["score"], rows[-1]["score"])
+        self.assertEqual(rows[1]["viaRoots"][0]["id"], "rare")
+        self.assertEqual(rows[2]["sharedPapers"], 1)
+        self.assertEqual(built["h"]["crossTransfer"], [])
+        self.assertEqual([(g["topic"], len(g["items"])) for g in built["common"]["supportsByTopic"]], [("X",2),("Z",1)])
+        head, body = web_chunks.split_concept(built["a"])
+        self.assertNotIn("crossTransfer",head)
+        self.assertEqual(body["crossTransfer"],rows)
+
+    def test_audit_and_suggest_commands_use_only_fixed_inputs(self):
+        import concepts as notes
+        from unittest.mock import patch
+        from contextlib import redirect_stdout
+        from io import StringIO
+        def run(args):
+            stream = StringIO()
+            with patch.object(notes, "load_concepts", return_value=(self.cards, [])), \
+                 patch.object(notes, "read_related", return_value=self.related), redirect_stdout(stream):
+                status = notes.main(args)
+            return status, stream.getvalue()
+        sentence = "중복을 검사하기에 충분히 길게 쓴 가상의 문장입니다."
+        self.cards["a"].update(title="sharedmarker", _body="## 판단\n"+sentence+" [[?abc]] †",
+                               summary=[sentence], errors=["[WARN] warning","broken"],
+                               review_status="needs_revision", checks=[{}],
+                               sources=[dict(id="harrison-22",verified="text"),dict(id="abc",verified="citation")])
+        status, report = run(["--audit","a"])
+        self.assertEqual(status,1)
+        for phrase in ("ERROR broken","WARN warning","[[?…]] 1건","† 1건","verified != text 출처 1개",
+                       "해리슨 본문 대조 1/1","needs_revision","중복 1건","variants 보유 0개","checks 보유 1개",
+                       "roots","see_also","math_lenses"):
+            self.assertIn(phrase,report)
+        self.cards["a"]["errors"] = []
+        self.cards["new"]["tags"] = ["sharedmarker"]
+        self.cards["f"]["condition"] = "sharedmarker"
+        args = ["--suggest-links","a","--top","1"]
+        status, first = run(args)
+        self.assertEqual(status,0)
+        self.assertIn("자동 후보일 뿐 확정 근거가 아님 — 원문·교과서 대조 후 의학적으로 타당한 것만 채택",first)
+        self.assertIn("[candidate] new ",first)
+        self.assertIn("[candidate] f ",first)
+        self.assertIn("공유 논문 p",first)
+        self.assertEqual(first.count("[candidate]"),2)
+        self.cards = dict(reversed(list(self.cards.items())))
+        self.assertEqual(run(args)[1],first)
+        self.assertIn("정리본 감사",run(["--audit"])[1])
+
+
 class Layout(unittest.TestCase):
     def test_coordinates_reproducible_and_finite(self):
         a, ea = C.build(fixture(), today="2026-12-11")
@@ -804,6 +918,54 @@ assert(study.edges.every(e=>e.kind==="fact" && e.rel!=="sim"));
 assert.deepEqual(ids(R.projectGraph(data,{scope:"study"},new Set())),["c","b"]);
 """)
 
+    def test_vertical_layers_disjoint_evidence_and_lens_topics(self):
+        self.check_js("""
+const g = {nodes:[card("lens:x","lens"),card("a","basic",{topic:"A"}),card("b","concept",{topic:"B"}),
+  card("s","genomics",{topic:"G"}),card("v","atlas",{topic:"A"}),card("w","paper",{topic:"A",studyType:"rct"}),
+  card("z","paper",{topic:"A",studyType:"guideline"}),card("guess","concept",{topic:"C"}),card("other","concept",{topic:"D"})],
+  edges:[edge("lens:x","a","lens"),edge("a","b","root"),edge("a","s","link"),edge("b","v","link"),
+         edge("w","a","related"),edge("z","b","related"),edge("a","guess","principle","term","hypothesis"),
+         edge("a","w","seed","a guess","hypothesis"),edge("a","other","link","candidate","candidate")]};
+function check(x) {
+  const f=R.factIndex(x), full=R.translationalChain(f,"a",{includeHyp:true});
+  assert.deepEqual(R.translationalChain(f,"a").map(l=>l.items.map(i=>i.id)),[["lens:x"],["s"],["a"],["b","v"],["z","w"]]);
+  assert(full[3].items.find(i=>i.id==="guess").principle);
+  assert(full[4].items.every(i=>!i.hyp));
+  assert(!R.projectGraph(x,{scope:"research",expand:true}).edges.some(e=>e.kind==="candidate"));
+  const lenses=R.lensSpecialties(x,[{key:"x",ko:"X"},{key:"y",ko:"Y"}]);
+  assert.equal(lenses[0].count,5);
+  assert.deepEqual(lenses[0].topics.map(t=>[t.topic,t.fact,t.hypothesis]),[["A",2,0],["B",1,0],["C",0,1],["G",1,0]]);
+  assert.equal(lenses[1].count,0);
+  return [full,lenses];
+}
+assert.deepEqual(check(g),check({nodes:g.nodes.slice().reverse(),edges:g.edges.slice().reverse()}));
+assert(R.translationalChain(all,"absent").every(l=>!l.items.length));
+""")
+
+    def test_transfer_paths_idf_direct_paper_and_distance(self):
+        self.check_js("""
+const notes=[["a","X"],["b","Y"],["c","Z"],["d","X"],["e","W"],["f","F"],["g","G"],["h","H"],["i","I"]];
+const g={nodes:notes.map(([id,topic])=>card(id,"concept",{topic})).concat(
+    card("rare","basic"),card("common","basic"),card("p","paper"),card("q","paper"),card("lens:x","lens")),
+  edges:[edge("a","rare","root"),edge("rare","b","root"),edge("a","common","root"),edge("c","common","root"),
+    edge("d","common","root"),edge("a","e","link"),edge("e","a","link"),edge("p","a","related"),
+    edge("p","e","related"),edge("a","q","related"),edge("q","f","related"),edge("q","g","related"),
+    edge("a","lens:x","lens"),edge("lens:x","e","lens"),edge("lens:x","h","lens"),
+    edge("a","i","link","guess","hypothesis"),edge("p","i","related","term","hypothesis")]};
+const index=R.factIndex(g), get=(idx,pos)=>R.learningTransferPaths(idx,"a",pos).paths;
+const rows=get(index);
+assert.deepEqual(rows.map(x=>x.id),["e","b","f","g","c"]);
+assert.equal(rows[0].score,2.75);assert.deepEqual(rows[0].ids,["a","e"]);
+assert.equal(rows[1].score,.5);assert(rows[1].score>rows[4].score);
+assert.deepEqual(rows[2].ids,["a","q","f"]);
+const pos=new Map([["a",[0,0,0]],["g",[0,3,4]],["f",[50,0,0]]]);
+const ranked=get(index,pos);assert.equal(ranked[1].id,"g");assert.equal(ranked[1].distance,5);
+assert.deepEqual(ranked,get(R.factIndex({nodes:g.nodes.slice().reverse(),edges:g.edges.slice().reverse()}),pos));
+const hub=R.learningTransferPaths(index,"common").hubByTopic;
+assert.deepEqual(hub.map(r=>[r.topic,r.items.map(n=>n.id)]),[["X",["a","d"]],["Z",["c"]]]);
+assert(!R.learningTransferPaths(index,"missing").paths.length);
+""")
+
     def test_principle_layer_never_changes_the_fact_index(self):
         self.check_js("""
 const g = {...data, edges:data.edges.concat(edge("alone","l","principle","term","hypothesis"))};
@@ -1136,11 +1298,20 @@ assert.deepEqual([...one.positions],[...structLayout(...reversed).positions]);
 assert.deepEqual([...one.positions],[...structLayout(nodes,edges,lenses).positions]);
 assert.equal(JSON.stringify([nodes,edges,lenses]),original);
 for(const p of one.positions.values()) assert(p.every(Number.isFinite));
-for(const l of lenses) assert.deepEqual(one.positions.get("lens:"+l.key), l.axis.map(x=>82*x));
+assert.equal(POLE,175); assert.equal(BOUND,215); assert.equal(HALO,260);
+for(const l of lenses) assert.deepEqual(one.positions.get("lens:"+l.key), l.axis.map(x=>POLE*x));
 const distance=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
 const sky = id=>{const n=nodes.find(n=>n.id===id);return [n.x,n.y,n.z]};
 assert(distance(one.positions.get("a"),one.positions.get("b")) < distance(sky("a"),sky("b"))/3);
-assert(Math.hypot(...one.positions.get("free"))>110);
+assert(Math.abs(Math.hypot(...one.positions.get("free"))-HALO)<1e-6);
+const fan=Array.from({length:24},(_,i)=>({id:"fan"+i}));
+const star=structLayout(fan.concat(nodes.slice(0,6)),fan.map(n=>({a:n.id,b:"lens:geometry",rel:"lens",kind:"fact"})),lenses);
+const pts=fan.map(n=>star.positions.get(n.id));
+assert(pts.every(p=>Math.hypot(...p)>POLE/2&&Math.hypot(...p)<=BOUND+1e-6));
+assert(pts.reduce((s,p)=>s+Math.min(...pts.filter(q=>p!==q).map(q=>distance(p,q))),0)/pts.length>=12);
+const pairs=Array.from({length:120},(_,i)=>({id:"pair"+i}));
+const cloud=structLayout(pairs,pairs.slice(0,60).map((n,i)=>({a:n.id,b:pairs[i+60].id,rel:"sim",kind:"fact"})),lenses);
+assert([...cloud.positions.values()].filter(p=>Math.hypot(...p)<POLE/4).length<24);
 assert.deepEqual(nearestCross(one,"free"),[]);
 const rows = nearestCross(one,"a",20);
 assert.equal(nearestCross(one,"a").length,5);

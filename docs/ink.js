@@ -1300,6 +1300,7 @@ var MEDKOS_INK = (function () {
           <div class="ink-pal-r"><button data-a="engine" data-v="2">새 엔진</button><button data-a="engine" data-v="1" title="새 엔진에서 선이 이상하거나 글자가 흐리면 이쪽으로 — 저장된 필기는 두 엔진에서 똑같이 열린다">이전 엔진</button></div>
         </div>
         <div class="ink-pal ink-menu" data-pop="menu" hidden>
+          <details class="ink-transfer" hidden><summary>🌉 과목 간 학습 전달</summary><div></div></details>
           <div class="ink-pal-h">확대</div>
           <div class="ink-pal-r"><button data-a="zout" aria-label="작게">−</button><button data-a="zin" aria-label="크게">＋</button>
             <button data-a="zfit" title="화면 폭에 맞춤 — 두 손가락을 벌리고 오므려 확대 · 축소한다">⤢ 맞춤</button></div>
@@ -1522,6 +1523,16 @@ var MEDKOS_INK = (function () {
     if (a === "pal" || a === "menu") {
       const me = a === "pal" ? UI.pal : UI.menu, other = a === "pal" ? UI.menu : UI.pal;
       other.hidden = true; me.hidden = !me.hidden;
+      // 종이 블록을 늘리거나 필기 좌표를 바꾸지 않고 최신 정리본의 연결을 별도 메뉴로 제공한다.
+      if (a === "menu" && !me.hidden) {
+        const panel = me.querySelector(".ink-transfer");
+        const card = UI.st.kind === "concept" && !UI.st.old && liveConcept(UI.st.id);
+        const html = card && typeof conceptTransferHtml === "function" ? conceptTransferHtml(card) : "";
+        panel.open = false;
+        panel.hidden = !html;
+        panel.querySelector("div").innerHTML = html;
+        panel.querySelectorAll("a").forEach((link) => { link.target = "_blank"; link.rel = "noopener"; });
+      }
       return;
     }
     const keepOpen = ["color", "w", "hlc", "hlstraight", "hlonly", "esize", "emode", "scribble", "smooth", "paper", "zin", "zout"].indexOf(a) >= 0;

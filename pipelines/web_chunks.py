@@ -52,6 +52,7 @@ QUESTION_BODY = frozenset({
 # 머리에 남기는 몸 필드의 조각 — 약점 칸 가중(design.target · app.js weakScore · kmleMeta)과 사진 유무(figureImg.src · hasFigure)
 HEAD_PARTS = {"design": ("target",), "figureImg": ("src",)}
 CONCEPT_BODY = frozenset({
+    "crossTransfer", "supportsByTopic", "mathLenses",
     "sections", "geo", "slots", "sources", "steps", "pitfalls", "tables", "criteria", "summary", "issues",
     "diagramNotes", "figures", "examPoints", "checklists", "variants",
 })

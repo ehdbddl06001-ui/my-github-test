@@ -46,6 +46,7 @@ from datetime import date
 from pathlib import Path
 
 from concepts import math_lens_errors
+from concept_links import TOPIC_CANON, canon_topic, read_related, see_also_pairs
 from frontmatter import load
 from paper_evidence import authors_short, evidence_fields, study_design
 
@@ -84,29 +85,6 @@ LENS_R = 20.0
 KIND_LAYER = {"lens": 0, "math": 0, "basic": 1, "genomics": 1, "structbio": 1, "concept": 2, "atlas": 2, "paper": 3, "prep": 4, "lab": 4, "reasoning": 4}
 KIND_NAME = {"lens": "추론 렌즈", "math": "AI 기초 · 수학", "basic": "기초 정리본", "genomics": "유전체학", "structbio": "구조생물학",
              "concept": "임상 정리본", "atlas": "3D 해부·병변", "paper": "논문", "lab": "AI랩 카드", "prep": "논문 준비", "reasoning": "추론 마인드맵"}
-
-# ── 주제 이름 통일 ──────────────────────────────────────────────────────────────────
-# 같은 과가 이름만 달라 성좌의 방향이 갈렸다(2026-12-12 실측: Hematology 5 · Hematology-Oncology 138 · Oncology 3,
-# Obstetrics & Gynecology 21 · Obstetrics and Gynecology 6, General Surgery 7 · Surgery 110).
-# 오른쪽 이름은 앱(docs/app.js SUBJ_ALIAS)과 가중치 표(pipelines/weak_weights.yaml topics)가 쓰는 과목 이름이다 —
-# test_constellation.py 가 SUBJ_ALIAS 의 모든 줄이 여기서도 같은 곳으로 가는지 본다. Oncology 는 논문 수집 주제에만 있어 여기서 더한다.
-TOPIC_CANON = {
-    "순환기": "Cardiology", "호흡기": "Pulmonology", "소화기": "Gastroenterology", "신장": "Nephrology", "신장·비뇨기": "Nephrology",
-    "내분비": "Endocrinology", "혈액종양": "Hematology", "혈액·종양": "Hematology", "Hematology-Oncology": "Hematology", "Oncology": "Hematology",
-    "감염": "Infectious Disease", "류마티스": "Rheumatology", "근골격·류마티스": "Orthopedics", "알레르기": "Allergy",
-    "신경": "Neurology", "신경과": "Neurology", "정신과": "Psychiatry", "정신건강의학과": "Psychiatry",
-    "소아과": "Pediatrics", "소아청소년과": "Pediatrics", "산부인과": "Obstetrics & Gynecology", "Obstetrics and Gynecology": "Obstetrics & Gynecology",
-    "외과": "General Surgery", "Surgery": "General Surgery", "안과": "Ophthalmology", "피부과": "Dermatology", "이비인후과": "Otorhinolaryngology",
-    "응급·중환자": "Emergency Medicine", "예방의학·역학": "Preventive Medicine", "의료관계법규": "Medical Law",
-    "병리·조직학": "Pathology", "약리": "Pharmacology", "영상의학": "Radiology", "기타마이너": "Other", "의학총론": "General Principles",
-}
-
-
-def canon_topic(topic) -> str:
-    """카드에 적힌 주제 → 성좌가 쓰는 과목 이름 하나. 표에 없는 이름은 공백만 다듬어 그대로 둔다(뜻을 짐작하지 않는다)."""
-    t = re.sub(r"\s+", " ", str(topic or "")).strip()
-    return TOPIC_CANON.get(t, t) or "기타"
-
 
 # ── 구조생물학 케이스 ↔ 논문 ────────────────────────────────────────────────────────
 SB_MAX_PER_CASE = 8                                   # 케이스마다 논문 8편까지(제목 일치 먼저 · 최신순) — export_related_web.py 와 같다
@@ -703,15 +681,10 @@ def load_sources() -> dict:
 def load_related() -> dict:
     """정리본 ↔ 논문 표. export_related_web.py 가 바로 앞 단계에서 쓴 docs/related.js 를 읽는다 — 같은 규칙을 한 번 더 돌리면
     50초가 든다(논문 × 정리본 × 용어 정규식). 파일이 없거나 깨졌으면 그 규칙으로 직접 계산한다."""
-    mark = "window.MEDKOS_RELATED = "
-    if RELATED_JS.exists():
-        text = RELATED_JS.read_text(encoding="utf-8")
-        i = text.find(mark)
-        if i >= 0:
-            try:
-                return json.loads(text[i + len(mark):].rstrip().rstrip(";"))
-            except ValueError:
-                pass
+    try:
+        return read_related(RELATED_JS)
+    except (OSError, ValueError):
+        pass
     from export_related_web import build as build_related
     return build_related()
 
@@ -1181,6 +1154,9 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
             if cid in ids and r["id"] in ids:
                 where = "제목" if r.get("how") == "t" else "초록"
                 edge(cid, r["id"], "fact", "related", f"논문 {where}에 용어 「{r.get('term', '')}」")
+    transfer_pairs = set(see_also_pairs(concepts))
+    for first, second in sorted(transfer_pairs):
+        edge(first, second, "fact", "link", "정리본의 관련 단원(see_also)")
     for cid in sorted(concepts):
         invalid = math_lens_errors(concepts[cid])
         errors.extend(f"{cid}: {msg}" for msg in invalid)
@@ -1288,7 +1264,8 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
         uniq.setdefault((e["kind"], e["rel"], e["a"], e["b"]), e)
     edges = [uniq[k] for k in sorted(uniq)]
 
-    clusters = place(nodes, edges)
+    # 새 단원 다리는 구조 배치와 길 찾기에 쓴다. sky의 기존 과목 원판과 사다리 방향은 유지한다.
+    clusters = place(nodes, [e for e in edges if e["rel"] != "link" or (e["a"], e["b"]) not in transfer_pairs])
     for nd in nodes:
         if not all(math.isfinite(nd[k]) for k in ("x", "y", "z")):
             errors.append(f"좌표가 유한하지 않다: {nd['id']}")

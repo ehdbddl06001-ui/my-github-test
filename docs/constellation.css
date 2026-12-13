@@ -25,6 +25,10 @@
 .cz-stage canvas{position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:grab; display:block}
 .cz-stage canvas:active{cursor:grabbing}
 .cz-stage canvas:focus-visible{outline:2px solid var(--accent); outline-offset:-2px}
+.cz-camera{position:absolute; top:9px; right:9px; display:flex; gap:2px; padding:3px; background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow)}
+.cz-camera button{border:0; color:var(--ink); background:transparent; padding:0 7px; font-size:1.12rem; border-radius:8px}
+.cz-camera #czSpacing{font-size:.8rem; font-weight:600; font-variant-numeric:tabular-nums}
+.cz-camera button:hover,.cz-camera button[aria-pressed=true]{background:var(--accent-soft); color:var(--accent-ink)}
 .cz-hud{position:absolute; left:12px; right:12px; bottom:9px; color:var(--muted); font-size:.76rem; pointer-events:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 
 .cz-side{position:sticky; top:calc(var(--safe-top, 0px) + var(--nav-h, 49px) + 10px); max-height:calc(100vh - var(--nav-h, 49px) - 30px); overflow:auto; border:1px solid var(--line); border-radius:14px; background:var(--card); padding:14px 16px; overscroll-behavior:contain}
@@ -407,3 +411,22 @@ body:has(#czLab[open]){overflow:hidden}
   .cz-commands .cz-modes{margin-right:auto}
   .cz-commands .cz-q{order:1; flex-basis:100%}
 }
+/* 현재 그래프의 수직 사슬과 과목 간 전달 경로 */
+.cz-links{padding:13px; border:1px solid var(--border); border-radius:14px; margin:12px 0; background:var(--card)}
+.cz-links h3{font-size:.96rem; margin:0 0 8px; line-height:1.5; word-break:keep-all}
+.cz-links h4{font-size:.85rem; margin:10px 0 4px; color:var(--accent-ink)}
+.cz-links small,.cz-links summary{display:block; color:var(--muted); font-size:.79rem; line-height:1.55; overflow-wrap:anywhere}
+.cz-links summary{cursor:pointer; display:list-item}
+.cz-links button:not(.cz-btn){display:block; width:100%; color:var(--ink); text-align:left; line-height:1.5; padding:8px; border:0; border-radius:8px; margin-block:3px; background:var(--surface-2); font-size:.84rem; white-space:normal; overflow-wrap:anywhere}
+.cz-links button:not(.cz-btn):hover,.cz-links button:not(.cz-btn):focus-visible{background:var(--accent-soft)}
+.cz-links button small{margin-top:4px}
+.cz-chain ol{padding:0 0 0 16px; margin:8px; list-style:none; border-left:1px solid var(--accent-border)}
+.cz-chain li{position:relative}
+.cz-chain li::before{content:""; position:absolute; top:5px; left:-21px; background:var(--accent); width:9px; height:9px; border-radius:50%}
+.cz-chain strong{font-size:.8rem}
+.cz-chain .cz-btn{font-size:.82rem; white-space:normal}
+.cz-specialties button span{float:right; color:var(--muted); font-size:.76rem}
+.cz-specialties button em{color:var(--fig2); font-style:normal}
+.cz-specialties button small{clear:both}
+.cz-learning-paths{border-color:var(--accent-border)}
+.cz-learning-paths button b{display:block; color:var(--accent-ink); font-size:.79rem}

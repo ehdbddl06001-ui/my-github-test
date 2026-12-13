@@ -23,6 +23,7 @@ from pathlib import Path
 import decision_diagram as dd
 import note_parts as parts
 import outline as ol
+from concept_links import ConceptLinks, link_values, read_related
 from concepts import LETTERS, linked_questions, load_concepts, load_questions, render_cites, root_supports, safe_url
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -143,6 +144,7 @@ def build() -> tuple[dict, list[str]]:
     order = parts.outline_order(ol.load()[0])       # 서가를 기본틀(해리슨 서술 순서)로 늘어놓는다
     series = parts.series(concepts)
     supports = root_supports(concepts)
+    transfer = ConceptLinks(concepts, read_related())
     out = {}
     for cid, c in concepts.items():
         spec = c.get("diagram")
@@ -150,7 +152,7 @@ def build() -> tuple[dict, list[str]]:
         out[cid] = {
             "id": cid, "title": str(c.get("title", "")), "objective": str(c.get("objective", "")),
             "objectiveKind": str(c.get("objective_kind", "")), "condition": str(c.get("condition", "")),
-            "topic": str(c.get("topic", "")), "seeAlso": [str(x) for x in c.get("see_also") or []],
+            "topic": str(c.get("topic", "")), "seeAlso": link_values(c, "see_also"),
             "version": c.get("version"), "updated": str(c.get("updated", c.get("date", "")) or ""),
             "reviewStatus": str(c.get("review_status", "unreviewed")), "hash": c["hash"],
             "summary": [str(x) for x in c.get("summary") or []],
@@ -162,6 +164,7 @@ def build() -> tuple[dict, list[str]]:
             "layer": "basic" if c.get("layer") == "basic" else "clinical", "discipline": str(c.get("discipline") or ""),
             "roots": [str(x) for x in c.get("roots") or []], "rootsNone": str(c.get("roots_none") or ""),
             "rootSupports": supports.get(cid, []),
+            **transfer.fields(cid),
             "outline": slot, "order": order[slot][1] if slot in order else None,
             "series": series.get(cid, []),
             "examPoints": _exam_points(c), "checklists": _checklists(c),

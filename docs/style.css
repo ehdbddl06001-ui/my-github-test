@@ -1095,6 +1095,17 @@ a.ink-open-btn{display:inline-block; text-decoration:none; padding:7px 12px; bor
 .concept.f2 .crit{background:var(--surface)}
 .concept.f2 .crit-h{color:var(--accent-ink)}
 .cn-supports ul{margin:4px 0; padding-left:1.2em}
+.cn-transfer{margin-block:18px; padding:14px; border-radius:14px; border:1px solid var(--accent-border); background:var(--card); overflow-wrap:anywhere}
+.cn-transfer h3{margin:0 0 9px; color:var(--ink); font-size:1rem; line-height:1.55; word-break:keep-all}
+.cn-transfer-item{display:grid; gap:5px; border-top:1px solid var(--border-soft); padding:10px 0}
+.cn-transfer-item b{font-size:.8rem; color:var(--muted)}
+.cn-transfer-item span{display:inline-block; font-size:.79rem; padding:3px 8px; border-radius:8px; background:var(--surface-2); margin:2px 5px 2px 0}
+.cn-transfer a{line-height:1.6; color:var(--accent-ink); text-underline-offset:3px}
+.cn-transfer-map{font-size:.86rem; font-weight:600}
+.ink-transfer summary{cursor:pointer; color:var(--accent-ink); font-weight:600; padding-block:8px}
+.ink-transfer .cn-transfer{margin:0 0 10px; padding:10px; white-space:normal}
+@media screen{.cn-transfer + .cn-supports{display:none}}
+@media print{.cn-transfer{display:none}}
 /* 가림막 — 30초 구술 체크의 답(.tape) · 암기 가림막(굵은 글자). 한 가지 슬레이트 색, 열면 네이비 밑줄 */
 .ck-tape{display:none; margin-top:4px}
 .ink-cn .ck-tape{display:block}
