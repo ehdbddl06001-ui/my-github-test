@@ -528,7 +528,10 @@ const LEARN = (() => {
       h += `<details class="cn-part"><summary>기준·권고 (${c.criteria.length})</summary>` + c.criteria.map((cr) => criterionHtml(c, cr)).join("") + `</details>`;
     }
     if (f2) h += issuesHtml(c);
-    h += checksHtml(c, f2) + variantsHtml(c) + (f2 ? supportsHtml(c) : "") + atlasHtml(c) + selfHtml(c) + papersHtml(c) + sourcesHtml(c) + `</article>`;
+    // 필기 사본과 필기장에서는 기존 블록과 좌표를 유지한다.
+    const transfer = !over && !box.closest(".ink-sheet") && typeof conceptTransferHtml === "function" ? conceptTransferHtml(c) : "";
+    h += checksHtml(c, f2) + variantsHtml(c) + transfer + (f2 ? supportsHtml(c) : "") +
+      atlasHtml(c) + selfHtml(c) + papersHtml(c) + sourcesHtml(c) + `</article>`;
     box.innerHTML = h;
     drawDiagram(box.querySelector(".dia-box"), c, dq, splitNode, L ? label(chosenIdx, q) : "", box.querySelector(".dia-text"));
     bindConcept(box, c);

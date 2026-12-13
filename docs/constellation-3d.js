@@ -52,14 +52,17 @@ var MEDKOS_CZ3D = (function () {
     t = t < 0 ? 0 : t > 1 ? 1 : t;
     return 1 - 0.72 * t;
   }
-  /* 화면의 점 (x, y) 에 닿는 것 가운데 가장 앞의 것. items [{ x, y, r, d, i }] → i 또는 -1 */
+  /* 누른 곳에 중심이 가장 가까운 점, 동률이면 가장 앞의 점. 터치 여백이 이웃을 가리지 않게 한다. */
   function hitTest(items, x, y, slack) {
-    var best = -1, bestD = Infinity, k, it, dx, dy, rr;
+    var best = -1, bestD = Infinity, closest = Infinity, k, it, dx, dy, rr;
     for (k = 0; k < items.length; k++) {
       it = items[k];
       if (!it) continue;
       dx = it.x - x; dy = it.y - y; rr = it.r + slack;
-      if (dx * dx + dy * dy <= rr * rr && it.d < bestD) { best = it.i; bestD = it.d; }
+      var d2 = dx * dx + dy * dy;
+      if (d2 <= rr * rr && (d2 < closest || (d2 === closest && it.d < bestD))) {
+        closest = d2; best = it.i; bestD = it.d;
+      }
     }
     return best;
   }
@@ -124,7 +127,7 @@ var MEDKOS_CZ3D = (function () {
     var N = [], Ed = [], adj = [], guides = [], structural = false;
     var cur = [], from = [], to = [], on = [], tw = null;
     var cam = { q: [0, 0, 0, 1], c: [0, 0, 0], dist: 560, f: 560, zoom: 1, pan: [0, 0] }, camTw = null, homeQ = [0, 0, 0, 1];
-    var W = 300, H = 300, dpr = 1, R = 160;
+    var W = 300, H = 300, dpr = 1, R = 160, fitR = R;
     var sel = -1, hover = -1, dist = null, matches = null, marks = null, path = null;
     var raf = 0, scr = [];
     var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -135,7 +138,7 @@ var MEDKOS_CZ3D = (function () {
       font = getComputedStyle(document.body).fontFamily || "sans-serif";
     }
     function request() { if (!raf) raf = requestAnimationFrame(draw); }
-    function fitZoom() { return Math.min(W, H) / 2 / (R * 1.12); }
+    function fitZoom() { return Math.min(W, H) / 2 / (fitR * 1.12); }
     function resize() {
       var r = canvas.getBoundingClientRect(), previous = fitZoom();
       W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
@@ -283,7 +286,9 @@ var MEDKOS_CZ3D = (function () {
       order.sort(function (x, y) { return scr[y].d - scr[x].d; });
       for (k = 0; k < order.length; k++) {
         i = order[k];
-        var n = N[i], s = scr[i], rr = Math.max(n.big ? 3.2 : 1.5, n.r * s.s), na = fog(s.d, near, far), strong = true;
+        var n = N[i], s = scr[i], size = s.s;
+        if (structural && size > 2) size = 2 + 2 * (1 - Math.exp(-(size-2)/5));
+        var rr = Math.max(n.big ? 3.2 : 1.5, n.r * size), na = fog(s.d, near, far), strong = true;
         if (hasSel) strong = dist[i] !== undefined; else if (matches) strong = !!matches[i];
         var inPath = path && path.n[i];
         if (path) strong = !!inPath || i === sel;
@@ -372,6 +377,7 @@ var MEDKOS_CZ3D = (function () {
     function at(e) { var r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
     function pick(x, y, slack) { return hitTest(scr, x, y, slack); }
     function zoomAt(k, x, y) {
+      camTw = null;
       var z = Math.min(fitZoom() * 40, Math.max(fitZoom() * 0.35, cam.zoom * k)), f = z / cam.zoom;
       cam.pan = [(x - W / 2) - ((x - W / 2) - cam.pan[0]) * f, (y - H / 2) - ((y - H / 2) - cam.pan[1]) * f];
       cam.zoom = z;
@@ -399,7 +405,7 @@ var MEDKOS_CZ3D = (function () {
     canvas.addEventListener("pointermove", function (e) {
       var p = at(e);
       if (ptr[e.pointerId] === undefined) {                    // 누르지 않은 마우스 — 가리킨 점
-        var h = pick(p[0], p[1], 4);
+        var h = pick(p[0], p[1], 7);
         if (h !== hover) { hover = h; canvas.style.cursor = h >= 0 ? "pointer" : "grab"; request(); }
         if (opt.onHover) opt.onHover(h, p);
         return;
@@ -427,7 +433,7 @@ var MEDKOS_CZ3D = (function () {
       if (!ptrIds().length) drag = null;
       if (had && was && !was.pan && was.moved >= 7 && e.type === "pointerup") spin.release();
       if (had && was && e.type === "pointerup" && was.moved < 7 && (!was.touch || performance.now() >= cooldown) && performance.now() - was.t < 600) {
-        var p = at(e), h = pick(p[0], p[1], was.touch ? 12 : 5);
+        var p = at(e), h = pick(p[0], p[1], was.touch ? 14 : 7);
         if (opt.onSelect) opt.onSelect(h);
       }
     }
@@ -443,7 +449,7 @@ var MEDKOS_CZ3D = (function () {
       zoomAt(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016)), p[0], p[1]);
       request();
     }, { passive: false });
-    canvas.addEventListener("dblclick", function (e) { var p = at(e), h = pick(p[0], p[1], 5); if (h >= 0) focus(h); });
+    canvas.addEventListener("dblclick", function (e) { var p = at(e), h = pick(p[0], p[1], 7); if (h >= 0) focus(h); });
     canvas.addEventListener("keydown", function (e) {
       var k = e.key, used = true;
       if (k === "ArrowLeft") rotate(-0.12, 0); else if (k === "ArrowRight") rotate(0.12, 0);
@@ -451,7 +457,7 @@ var MEDKOS_CZ3D = (function () {
       else if (k === "+" || k === "=") zoomAt(1.2, W / 2, H / 2); else if (k === "-") zoomAt(1 / 1.2, W / 2, H / 2);
       else if (k === "0") reset(); else if (k === "Escape") { if (opt.onSelect) opt.onSelect(-1); }
       else used = false;
-      if (used) { e.preventDefault(); camTw = null; request(); }
+      if (used) { e.preventDefault(); if (k.indexOf("Arrow") === 0) camTw = null; request(); }
     });
 
     /* ── 바깥에서 쓰는 것 ── */
@@ -501,6 +507,9 @@ var MEDKOS_CZ3D = (function () {
         if (on[i]) { d = to[i][0] * to[i][0] + to[i][1] * to[i][1] + to[i][2] * to[i][2]; if (d > r2) r2 = d; }
       }
       R = Math.max(40, Math.sqrt(r2));
+      // 안개는 외곽층까지, 초기 시점은 구조의 양극까지 담는다.
+      fitR = structural && how.fitR > 0 ? how.fitR : R;
+      cam.f = cam.dist = Math.max(560, R * 3.1);
       if (how.q) homeQ = how.q;
       if (reduce || !how.animate) { cur = to.map(function (p) { return p.slice(); }); tw = null; }
       else tw = { t0: performance.now(), ms: 700 };
@@ -528,6 +537,7 @@ var MEDKOS_CZ3D = (function () {
 
     return {
       setData: setData, setLayout: setLayout, select: select, focus: focus, framePath: framePath, reset: reset,
+      zoom: function (factor) { spin.stop(); zoomAt(factor, W/2, H/2); request(); },
       setNight: function (on) {
         if (host.classList.contains("is-night") === on) return;
         host.classList.toggle("is-night", on); readPalette(); request();

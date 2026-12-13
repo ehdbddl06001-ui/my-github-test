@@ -2,9 +2,9 @@
 id: cn.cardio.complete-av-block.permanent-pacemaker
 type: concept
 topic: Cardiology
-see_also: [cn.cardio.sinus-node-dysfunction.symptom-correlated-pacing, cn.cardio.lyme-carditis.heart-block-management]
+see_also: [cn.cardio.sinus-node-dysfunction.symptom-correlated-pacing]
 date: 2026-11-11
-updated: 2026-11-11
+updated: 2026-12-12
 version: 1
 outline: h245
 confidence: medium

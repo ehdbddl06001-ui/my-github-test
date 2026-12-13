@@ -2290,6 +2290,31 @@ function updateReviewBadge() {
     d.classList.toggle("hidden", !m);
   }
 }
+function conceptTransferHtml(c) {
+  const basic = c.layer === "basic", rows = (basic ? c.supportsByTopic : c.crossTransfer) || [];
+  if (!rows.length) return "";
+  const note = (x) => `<a href="?concept=${encodeURIComponent(x.id)}">${escapeHtml(x.title)}</a>`;
+  const href = "constellation.html#scope=research&mode=struct&node=" + encodeURIComponent(c.id);
+  let body;
+  if (basic) {
+    body = rows.map((g) => `<div class="cn-transfer-item"><b>${escapeHtml(g.topic)} · ${g.items.length}개</b>`
+      + g.items.map(note).join("") + "</div>").join("") +
+      `<a class="cn-transfer-map" href="${href}">🌌 성좌에서 허브 보기 →</a>`;
+  } else {
+    body = rows.map((r) => {
+      const chips = r.viaRoots.map((root) => "공통 기초 " + root.title);
+      if (r.seeAlso) chips.push("관련 단원 직접 연결");
+      if (r.sharedPapers) chips.push("공유 논문 " + r.sharedPapers + "편");
+      if (r.sharedLenses.length) chips.push("공유 렌즈 " + r.sharedLenses.length + "개");
+      chips.push(r.hops + "걸음");
+      return `<div class="cn-transfer-item"><b>${escapeHtml(r.topic)} · 관련도 ${r.score.toFixed(2)}</b>` + note(r) +
+        `<div>${chips.map((s) => `<span>${escapeHtml(s)}</span>`).join("")}</div>` +
+        `<a class="cn-transfer-map" href="${href}&transfer=${encodeURIComponent(r.id)}">🌌 성좌에서 전달 경로 보기 →</a></div>`;
+    }).join("");
+  }
+  return `<section class="cn-transfer"><h3>🌉 관련도·기초 기전으로 이어지는 다른 과목</h3>` + body + "</section>";
+}
+
 function renderReview(openConcept) {
   ["setup", "quiz", "result", "wrongbook", "analytics"].forEach((s) => { if ($(s)) hide($(s)); });
   show($("review"));

@@ -13,6 +13,7 @@
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import html
 import re
@@ -22,6 +23,7 @@ from pathlib import Path
 from typing import Any
 
 import decision_diagram as dd
+from concept_links import MATH_LENSES, link_values, read_related, suggest_links
 from frontmatter import load, QUESTION_TYPES
 from question_design import TARGETS
 
@@ -47,7 +49,6 @@ MODEL_NAMES = re.compile(r"(claude|gpt|gemini|llama|model|모델|\bai\b)", re.IG
 # 기초 뿌리(2026-11-21 사용자 결정) — 임상 정리본(판단)은 `roots` 로 기초 정리본(기전)을 가리킨다.
 # 기초 정리본은 **기전 단위**라 임상 정리본 여러 개가 하나를 함께 가리킨다(문항마다 하나씩 만들지 않는다).
 LAYERS = ("clinical", "basic")
-MATH_LENSES = ("geometry", "algebra", "topology", "graph", "prob_info", "dynamics")
 SYSTEMS = ("cardiovascular", "respiratory", "renal", "gastrointestinal", "hepatobiliary", "endocrine-metabolic",
            "reproductive", "hematologic", "immune", "nervous", "musculoskeletal", "skin", "special-senses",
            "multisystem", "cell-molecular")
@@ -271,6 +272,28 @@ def root_link_errors(concepts: dict[str, dict]) -> dict[str, list[str]]:
                 out.setdefault(cid, []).append(f"roots '{r}' 정리본이 없다 — 먼저 그 기초 정리본을 쓴다")
             elif not is_basic(t):
                 out.setdefault(cid, []).append(f"roots '{r}' 는 기초 정리본(layer: basic)이 아니다")
+    return out
+
+
+def see_also_link_errors(concepts: dict[str, dict]) -> dict[str, list[str]]:
+    """기존 과목명 표기는 보존한다. 단원 참조는 실재하는 다른 정리본이어야 한다."""
+    out = {}
+    topics = {c.get("topic") for c in concepts.values() if c.get("topic")}
+    for cid, card in sorted(concepts.items()):
+        links = card.get("see_also", [])
+        if not isinstance(links, list):
+            out[cid] = ["see_also 는 과목명 또는 정리본 id 목록이어야 한다"]
+            continue
+        if any(not isinstance(ref, str) for ref in links):
+            out.setdefault(cid, []).append("see_also 의 과목명과 정리본 id는 문자열이어야 한다")
+        for ref in sorted({key for key in links if isinstance(key, str)}):
+            if ref == cid:
+                out.setdefault(cid, []).append(f"see_also '{ref}' 자기 자신을 참조한다")
+            elif ref not in concepts:
+                # 기존 자료에는 다른 책에만 있는 영문 과목명도 있다. cn.* 및 잘못된 id를 이름으로 넘기지 않는다.
+                if "." not in ref and (ref in topics or re.fullmatch(r"[A-Z가-힣][A-Za-z가-힣 &/·-]+", ref)):
+                    continue
+                out.setdefault(cid, []).append(f"see_also '{ref}' 정리본이 없다")
     return out
 
 
@@ -764,7 +787,7 @@ def content_hash(path: Path) -> str:
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:16]
 
 
-def load_concepts(root: Path = CONCEPT_DIR) -> tuple[dict[str, dict], list[str]]:
+def load_concepts(root: Path = CONCEPT_DIR, *, keep_body: bool = False) -> tuple[dict[str, dict], list[str]]:
     """{id: concept} 와 오류 목록. 오류가 있는 정리본도 버리지 않고 `errors` 를 달아 둔다(화면이 깨지지 않게)."""
     out: dict[str, dict] = {}
     errors: list[str] = []
@@ -780,6 +803,8 @@ def load_concepts(root: Path = CONCEPT_DIR) -> tuple[dict[str, dict], list[str]]
         c["path"] = str(p.relative_to(ROOT)).replace("\\", "/")
         c["hash"] = content_hash(p)
         c["sections"] = sections(d.body)
+        if keep_body:
+            c["_body"] = d.body
         c["errors"] = errs
         try:
             c["geo"] = dd.layout(m["diagram"]) if m.get("diagram") else None
@@ -788,9 +813,10 @@ def load_concepts(root: Path = CONCEPT_DIR) -> tuple[dict[str, dict], list[str]]
             errs.append(f"diagram: {e}")
         errors += [f"{c['path']}: {e}" for e in errs]
         out[cid] = c
-    for cid, es in root_link_errors(out).items():              # 정리본 사이 — roots 가 가리키는 기초 정리본
-        out[cid]["errors"] += es
-        errors += [f"{out[cid]['path']}: {e}" for e in es]
+    for check in (root_link_errors, see_also_link_errors):
+        for cid, es in check(out).items():
+            out[cid]["errors"] += es
+            errors += [f"{out[cid]['path']}: {e}" for e in es]
     return out, errors
 
 
@@ -842,10 +868,88 @@ def learning_fields(meta: dict[str, Any]) -> dict[str, Any]:
     return {k: v for k, v in out.items() if v and not (k == "qversion" and v == 1)}
 
 
-if __name__ == "__main__":
-    import sys
-    cs, errs = load_concepts()
-    if "--basic" in sys.argv[1:]:
+CANDIDATE_NOTICE = "자동 후보일 뿐 확정 근거가 아님 — 원문·교과서 대조 후 의학적으로 타당한 것만 채택"
+
+
+def audit_card(c: dict) -> dict:
+    marks = unverified_marks(c)
+    sources = [s for s in c.get("sources") or [] if isinstance(s, dict)]
+    return {
+        "errors": [e for e in c.get("errors", []) if "[WARN]" not in e],
+        "warnings": [e for e in c.get("errors", []) if "[WARN]" in e],
+        "claims": marks["claims"], "dagger": marks["dagger"],
+        "unread": sum(s.get("verified") != "text" for s in sources),
+        "harrison": any(str(s.get("id", "")).startswith("harrison") and s.get("verified") == "text" for s in sources),
+        "variants": bool(c.get("variants")), "checks": bool(c.get("checks")),
+        "duplicates": len(summary_repeats(c)), "review": c.get("review_status") or "미지정",
+    }
+
+
+def audit_report(cards: dict, cid: str = "") -> str:
+    ids = [cid] if cid else sorted(cards)
+    rows = {key: audit_card(cards[key]) for key in ids}
+    hard = sum(len(row["errors"]) for row in rows.values())
+    warn = sum(len(row["warnings"]) for row in rows.values())
+    lines = [f"정리본 감사 · {len(rows)}개 · ERROR {hard}건 · WARN {warn}건"]
+    if cid:
+        row = rows[cid]
+        lines.append(f"{cid} · {cards[cid].get('title', '')} · review_status {row['review']}")
+        lines += ["ERROR " + s for s in row["errors"]] + ["WARN " + s.removeprefix("[WARN] ") for s in row["warnings"]]
+    else:
+        from collections import Counter
+        lines.append("review_status " + " · ".join(f"{k} {v}개" for k, v in sorted(Counter(r["review"] for r in rows.values()).items())))
+        lines.extend(f"ERROR {key} {e}" for key, row in rows.items() for e in row["errors"])
+    counts = {k: sum(row[k] for row in rows.values()) for k in
+              ("claims", "dagger", "unread", "harrison", "duplicates", "variants", "checks")}
+    lines += [f"미대조 [[?…]] {counts['claims']}건 · † {counts['dagger']}건 · verified != text 출처 {counts['unread']}개",
+              f"해리슨 본문 대조 {counts['harrison']}/{len(rows)} · 본문↔summary 중복 {counts['duplicates']}건",
+              f"variants 보유 {counts['variants']}개 · checks 보유 {counts['checks']}개"]
+    for field in ("roots", "see_also", "math_lenses"):
+        refs = [v for key in ids for v in link_values(cards[key], field)] if not cid else cards[cid].get(field)
+        if cid:
+            lines.append(f"{field} {refs or '없음'}")
+        elif field == "see_also":
+            lines.append(f"see_also 단원 참조 {sum(str(v) in cards for v in refs)}개 · 오류 {sum(map(len, see_also_link_errors(cards).values()))}건")
+        else:
+            lines.append(f"{field} {len(refs)}개")
+    return "\n".join(lines)
+
+
+def link_report(cards: dict, cid: str, related: dict, top: int) -> str:
+    lines = [cid, CANDIDATE_NOTICE]
+    groups = suggest_links(cards, cid, related, top)
+    for key, title in (("basic", "공용 기초 기전"), ("see_also", "다른 과목 임상 정리본 see_also")):
+        lines.append(f"\n{title} 추천 후보 Top {top}")
+        if not groups[key]:
+            lines.append("겹치는 근거가 있는 미연결 후보 없음")
+        for r in groups[key]:
+            lines.append(f"[candidate] {r['id']} · {r['topic']} · {r['title']} · 점수 {r['score']:.4f} · TF-IDF {r['cosine']:.4f}")
+            lines.append("  " + " · ".join(name + " " + (", ".join(r[field]) or "없음") for name, field in
+                                          (("핵심어", "keywords"), ("공유 기초", "roots"), ("공유 논문", "papers"), ("공유 렌즈", "lenses"))))
+    return "\n".join(lines)
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="정리본 검증 · 내용 감사 · 링크 후보")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--basic", action="store_true")
+    mode.add_argument("--audit", nargs="?", const="", metavar="ID", help="전체 요약 또는 지정한 정리본 감사")
+    mode.add_argument("--suggest-links", metavar="ID", help="검토할 기초·다른 과목 후보")
+    parser.add_argument("--top", type=int, default=5)
+    args = parser.parse_args(argv)
+    if args.top < 1:
+        parser.error("--top 은 양수여야 합니다")
+    cs, errs = load_concepts(keep_body=args.audit is not None or args.suggest_links is not None)
+    cid = args.audit if args.audit is not None else args.suggest_links
+    if cid and cid not in cs:
+        parser.error(f"정리본이 없습니다 — {cid}")
+    if args.audit is not None:
+        print(audit_report(cs, cid))
+        return int(any("[WARN]" not in e for e in (cs[cid]["errors"] if cid else errs)))
+    if args.suggest_links:
+        print(link_report(cs, cid, read_related(), args.top))
+        return int(any("[WARN]" not in e for e in errs))
+    if args.basic:
         # 기초 정리본 목록 — [root] 를 처리할 때 「같은 기전의 기초 정리본이 이미 있는가」를 여기서 먼저 본다
         sup = root_supports(cs)
         rows = sorted((str(c.get("discipline")), str(c.get("system")), cid) for cid, c in cs.items() if is_basic(c))
@@ -853,7 +957,7 @@ if __name__ == "__main__":
             c = cs[cid]
             print(f"{disc:13} {system:20} {cid}  「{c.get('title')}」  교과서 {c.get('textbook_check')} · 받치는 임상 정리본 {len(sup.get(cid, []))}")
         print(f"기초 정리본 {len(rows)}개")
-        sys.exit(0)
+        return 0
     qs = load_questions()
     links = linked_questions(qs)
     for cid, c in cs.items():
@@ -869,4 +973,8 @@ if __name__ == "__main__":
     kinds = {k: sum(1 for e in errs if polish_kind(e) == k) for k in POLISH_KINDS}
     print(f"오류 {len(hard)}건 · 경고 {len(errs) - len(hard)}건(그중 " + " · ".join(f"{k} {n}" for k, n in kinds.items())
           + ") — 경고는 커밋을 막지 않는다")
-    sys.exit(1 if hard else 0)
+    return int(bool(hard))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
