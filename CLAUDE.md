@@ -30,7 +30,7 @@
 |---|---|---|---|
 | 매일 하루 KMLE 문항 제작 | 월·수·금 05:00 | **글 16**(`weak_track.py plan --total 16` — 기본 10 · 약점 6) + 정리본 큐 조금. 하루 32의 **영상 16**은 아래 영상 루틴 | `prompts/routine_kmle.md`(얇음 → `/daily-run`) |
 | USMLE 콘텐츠 생성 | 화·목 05:00 | Step 1·2 각 6문항(과목마다 1개, 2026-11-03~) | `prompts/routine_usmle.md` |
-| 오답 정리본 06:00·18:00 | 매일 | 정리본 큐 전부(50분 예산, `[root]` 새 기초 정리본은 실행당 2개) → `[figure]` → `[restyle]` → `[gap]` | `prompts/routine_concepts.md` |
+| 오답 정리본 06:00·18:00 | 매일 | 정리본 큐 전부(50분 예산, `[root]` 새 기초 정리본은 실행당 2개) → `[figure]` → `[restyle]` → `[gap]`. 쓴 정리본마다 `--suggest-links` 후보를 대조해 `roots` · 교차 `see_also` 채택, 게시 전 자기감사(`--audit` + 수치 · 미대조 · 일관성) | `prompts/routine_concepts.md` |
 | 3D 추론 마인드맵 주간 확장 | 일 07:00(프롬프트만 준비 — 루틴 등록은 사용자가) | 저장소 자료만으로 추론 마인드맵 1건(`/reasoning-map`) | `prompts/routine_reasoning.md` |
 | 구조화학 주간 확장 | 토 07:00(프롬프트만 준비 — 루틴 등록은 사용자가) | 뼈대 모듈 1개를 깊이 읽기로 또는 케이스 1건(`/structbio`) | `prompts/routine_structbio.md` |
 | 오픈데이터 영상 반쪽 | 매일 05:00 | 월·수·금 국시형 영상 16 · 화·목 USMLE형 영상 6(따로 된 「영상 세트」 없음, 2026-11-29~) · 매일 심전도 3(🫀, 주말 포함) — exam-builder → MedKOS 내보내기 | exam-builder 저장소 |
