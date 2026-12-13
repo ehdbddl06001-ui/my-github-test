@@ -2063,61 +2063,67 @@
    ]
   },
   "소화기내과": {
-   "hash": "6096dfff0977007d0077",
-   "version": 22,
-   "date": "2026-12-11",
+   "hash": "54755c30fa8c7346e026",
+   "version": 23,
+   "date": "2026-12-13",
    "file": "MedKOS_학습서_소화기내과.pdf",
-   "pages": 14,
+   "pages": 15,
    "template_version": 13,
    "units": {
+    "cn.gi.dysphagia.localize-first-test": {
+     "title": "연하곤란 — 위치를 먼저 가르고 식도형은 내시경",
+     "page": 2,
+     "concept_hash": "755e0c5b765c6737",
+     "concept_version": 1
+    },
     "cn.gs.cushing-ulcer.vagal-acid-mechanism": {
      "title": "쿠싱 궤양 — 뇌손상이 미주신경으로 위산을 늘린다",
-     "page": 2,
+     "page": 3,
      "concept_hash": "2f20fa71244c93b3",
      "concept_version": 2
     },
     "cn.gi.crohn-disease.distribution-histology-diagnosis": {
      "title": "크론병 — 분포·깊이·육아종으로 궤양성대장염과 가르기",
-     "page": 3,
+     "page": 4,
      "concept_hash": "30745f0fd1c75272",
      "concept_version": 4
     },
     "cn.gs.diverticular-abscess.percutaneous-drainage": {
      "title": "게실 농양 — 큰 농양·안정이면 경피 배농",
-     "page": 5,
+     "page": 6,
      "concept_hash": "fc7c7d29037501a0",
      "concept_version": 3
     },
     "cn.gi.acetaminophen-toxicity.nac-mechanism": {
      "title": "acetaminophen(아세트아미노펜) 중독 — NAC 는 글루타티온을 다시 채운다",
-     "page": 7,
+     "page": 8,
      "concept_hash": "3902073767b85dbb",
      "concept_version": 2
     },
     "cn.gi.secondary-bacterial-peritonitis.ascitic-criteria-ct": {
      "title": "간경변 복막염 — 복수가 이차성을 말하면 바로 CT",
-     "page": 9,
+     "page": 10,
      "concept_hash": "229368dfc8f6c311",
      "concept_version": 2
     },
     "cn.path.hepatic-congestion.zone3-mechanism": {
      "title": "육두구 간 — 중심정맥 주위(zone 3)가 먼저 다치는 이유",
-     "page": 10,
+     "page": 11,
      "concept_hash": "3eadbc82a29ecba9",
      "concept_version": 4
     },
     "cn.gs.acute-pancreatitis.biliary-etiology-ultrasound": {
      "title": "급성 췌장염 — 원인 찾기의 첫 영상은 복부 초음파",
-     "page": 12,
+     "page": 13,
      "concept_hash": "f0bcf4c75a01de86",
      "concept_version": 2
     }
    },
    "drive": {
     "id": "1SqztTnF-UsEVLXq8-YDs1IDw3swDVXIW",
-    "md5": "f5ee23b40fcc09e2377383ae41adea71",
-    "version": 22,
-    "uploaded": "2026-12-11T20:17:10+09:00"
+    "md5": "adfddbb7d95890ee931f30490c076844",
+    "version": 23,
+    "uploaded": "2026-12-13T18:22:04+09:00"
    },
    "archive": [
     "MedKOS_학습서_소화기내과_v1_2026-09-25.pdf",
@@ -2141,11 +2147,11 @@
     "MedKOS_학습서_소화기내과_v19_2026-11-30.pdf",
     "MedKOS_학습서_소화기내과_v20_2026-12-04.pdf",
     "MedKOS_학습서_소화기내과_v21_2026-12-04.pdf",
-    "MedKOS_학습서_소화기내과_v22_2026-12-11.pdf"
+    "MedKOS_학습서_소화기내과_v22_2026-12-11.pdf",
+    "MedKOS_학습서_소화기내과_v23_2026-12-13.pdf"
    ],
    "changes": [
-    "내용 갱신: 게실 농양 — 큰 농양·안정이면 경피 배농 (정리본 v2 → v3)",
-    "내용 갱신: 육두구 간 — 중심정맥 주위(zone 3)가 먼저 다치는 이유 (정리본 v3 → v4)"
+    "새 단원: 연하곤란 — 위치를 먼저 가르고 식도형은 내시경"
    ]
   },
   "신경과": {
@@ -2447,9 +2453,9 @@
    ]
   },
   "순환기내과 1권": {
-   "hash": "e91df1f7b10651f99ce5",
-   "version": 9,
-   "date": "2026-12-11",
+   "hash": "df26aa7516de58edc5f4",
+   "version": 10,
+   "date": "2026-12-13",
    "file": "MedKOS_학습서_순환기내과_1권.pdf",
    "pages": 76,
    "template_version": 13,
@@ -2571,7 +2577,7 @@
     "cn.cardio.complete-av-block.permanent-pacemaker": {
      "title": "완전 방실차단 — 되돌릴 원인 없으면 영구 조율",
      "page": 34,
-     "concept_hash": "b675c7e79f0a68e2",
+     "concept_hash": "634ed72f1dc05803",
      "concept_version": 1
     },
     "cn.cardio.svt.av-nodal-blockade-response": {
@@ -2697,9 +2703,9 @@
    },
    "drive": {
     "id": "1-IBpnsVO5zKQ0mRKWPlbVZE2u2aK_BVT",
-    "md5": "d3c685962d759bb5b7e40a0b690e7588",
-    "version": 9,
-    "uploaded": "2026-12-11T20:17:10+09:00"
+    "md5": "e5409727bea4a952d5fd2aff0870695c",
+    "version": 10,
+    "uploaded": "2026-12-13T18:22:04+09:00"
    },
    "archive": [
     "MedKOS_학습서_순환기내과_1권_v1_2026-11-24.pdf",
@@ -2710,13 +2716,11 @@
     "MedKOS_학습서_순환기내과_1권_v6_2026-12-01.pdf",
     "MedKOS_학습서_순환기내과_1권_v7_2026-12-04.pdf",
     "MedKOS_학습서_순환기내과_1권_v8_2026-12-06.pdf",
-    "MedKOS_학습서_순환기내과_1권_v9_2026-12-11.pdf"
+    "MedKOS_학습서_순환기내과_1권_v9_2026-12-11.pdf",
+    "MedKOS_학습서_순환기내과_1권_v10_2026-12-13.pdf"
    ],
    "changes": [
-    "내용 갱신: 수술 전 불완전 우각차단 — 증상·운동능력이 검사를 정한다 (정리본 v2 → v3)",
-    "내용 갱신: 좌각전섬유속차단 — 좁은 QRS 의 심한 좌축편위 (정리본 v2 → v3)",
-    "내용 갱신: 평균 QRS 전기축 — I·aVF 극성으로 사분면을 정한다 (정리본 v5 → v6)",
-    "내용 갱신: 심방조동 — 안정하면 심박수 조절이 먼저다 (정리본 v3 → v4)"
+    "내용 수정: 완전 방실차단 — 되돌릴 원인 없으면 영구 조율"
    ]
   },
   "순환기내과 2권": {
@@ -3200,13 +3204,13 @@
  },
  "index": {
   "file": "MedKOS_학습서_전체목차.pdf",
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "8e468257a82b2de1ab57c0916d1ff302",
+   "md5": "8966f48eb3253cbc32df81adff94a477",
    "version": null,
-   "uploaded": "2026-12-12T20:33:40+09:00"
+   "uploaded": "2026-12-13T18:22:04+09:00"
   }
  },
- "updated": "2026-12-12"
+ "updated": "2026-12-13"
 }
