@@ -161,6 +161,11 @@ window.MEDKOS_RELATED = {
     "term": "cardiovascular disease"
    },
    {
+    "id": "paper-2026-1044",
+    "how": "t",
+    "term": "cardiovascular disease"
+   },
+   {
     "id": "paper-2026-0354",
     "how": "t",
     "term": "cardiovascular disease"
@@ -182,11 +187,6 @@ window.MEDKOS_RELATED = {
    },
    {
     "id": "paper-2026-0985",
-    "how": "a",
-    "term": "cardiovascular disease"
-   },
-   {
-    "id": "paper-2026-0093",
     "how": "a",
     "term": "cardiovascular disease"
    }
@@ -893,14 +893,6 @@ window.MEDKOS_RELATED = {
    "c": [
     "cn.pulm.pulmonary-embolism.high-risk-reperfusion",
     "cn.pulm.pulmonary-embolism.intermediate-high-risk-management"
-   ]
-  },
-  "paper-2026-0093": {
-   "t": "Cardiorenal Protective Effects of Finerenone in Patients with Type 2 Diabetes Mellitus",
-   "j": "Archives of internal medicine research",
-   "d": "2026-06",
-   "c": [
-    "cn.cardio.cvd-epidemiology.transition-risk-burden"
    ]
   },
   "paper-2026-0100": {
@@ -1808,6 +1800,14 @@ window.MEDKOS_RELATED = {
    "c": [
     "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
     "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
+   ]
+  },
+  "paper-2026-1044": {
+   "t": "Revisiting Stress Granules in Cardiovascular Disease: Mechanistic Insights and Therapeutic Potential",
+   "j": "BioFactors (Oxford, England)",
+   "d": "2026",
+   "c": [
+    "cn.cardio.cvd-epidemiology.transition-risk-burden"
    ]
   }
  },
