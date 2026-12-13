@@ -12072,6 +12072,22 @@ window.ATLAS3D_LESIONS = {
     },
     {
      "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-0988.png",
+     "modality": "CT",
+     "title": "신장·비뇨 — 옆구리 통증과 혈뇨가 있는 고령 남성의 복부 CT",
+     "findings": "CT 에서 환자 왼쪽 신장 피질에서 바깥으로 튀어나온 약 6 cm 고형 종괴가 있다. 조영제로 불균질하게 강하게 증강되고 가운데에 괴사로 보이는 저음영이 있으며 지방 음영이 없다. 신동(콩팥굴) 중심이 아니라 실질에서 생긴 종괴다. 흡연 남성의 육안적 혈뇨 · 옆구리 통증 · 체중 감소와 함께 신세포암(가장 흔한 조직형은 투명세포암)에 맞는다.",
+     "look": [],
+     "answer": "신세포암",
+     "caption": "조영증강 복부 CT, 동맥기 축상 단면 1장, 연부조직 창, 화면 왼쪽 = 환자 오른쪽 (TCIA, CC BY 3.0 — 크롭·보정·분할 표시 없음)",
+     "conceptId": "",
+     "qid": "imaging-2026-0988",
+     "credit": "The Cancer Imaging Archive (CC BY 3.0) · KiTS-00113",
+     "license": "Creative Commons Attribution 3.0 Unported",
+     "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.14519.5.2.1.6919.4624.111142386261645667677799925469",
+     "auto": true
+    },
+    {
+     "kind": "imaging",
      "src": "assets/imaging/imaging-2026-0918.png",
      "modality": "CT",
      "title": "신장·비뇨 — 우연히 발견된 신장 종괴",
@@ -12100,22 +12116,6 @@ window.ATLAS3D_LESIONS = {
      "credit": "The Cancer Imaging Archive (CC BY 3.0) · KiTS-00025",
      "license": "Creative Commons Attribution 3.0 Unported",
      "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.14519.5.2.1.6919.4624.861198396301824930873153074749",
-     "auto": true
-    },
-    {
-     "kind": "imaging",
-     "src": "assets/imaging/imaging-2026-0789.png",
-     "modality": "CT",
-     "title": "신장·비뇨 — 옆구리 통증과 높은 혈색소의 기전",
-     "findings": "CT 에서 오른쪽 콩팥에서 생겨 신실질을 밀어내는 약 13 cm 의 큰 종괴가 있다 — 옆구리 통증·혈뇨와 함께 신세포암으로 보아야 한다. 여자에서 혈색소 18.1 g/dL 인데 에리스로포이에틴이 높고 산소포화도는 정상이며 백혈구·혈소판과 비장이 정상이다. 저산소 자극 없이 에리스로포이에틴이 높으므로 종양이 에리스로포이에틴을 만드는 부종양 적혈구증가증이다.",
-     "look": [],
-     "answer": "종양의 에리스로포이에틴 분비",
-     "caption": "조영증강 복부 CT, 동맥기 축상 단면 1장, 연부조직 창, 표준 표시 방향 (TCIA, CC BY 3.0 — 크롭·보정·분할 표시 없음)",
-     "conceptId": "",
-     "qid": "imaging-2026-0789",
-     "credit": "The Cancer Imaging Archive (CC BY 3.0) · KiTS-00056",
-     "license": "Creative Commons Attribution 3.0 Unported",
-     "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.14519.5.2.1.6919.4624.492444591845205280171152909620",
      "auto": true
     }
    ]
@@ -13742,6 +13742,14 @@ window.ATLAS3D_LESIONS = {
     "category": "lesion"
    }
   ],
+  "imaging-2026-0988": [
+   {
+    "id": "lesion.uro.kidney-rcc-trauma",
+    "scene": "zanat-abdomen",
+    "title": "신세포암(RCC) 극별 · 신정맥/IVC 혈전 TNM 3D & 복부대동맥류",
+    "category": "lesion"
+   }
+  ],
   "imaging-2026-0918": [
    {
     "id": "lesion.uro.kidney-rcc-trauma",
@@ -13751,14 +13759,6 @@ window.ATLAS3D_LESIONS = {
    }
   ],
   "imaging-2026-0817": [
-   {
-    "id": "lesion.uro.kidney-rcc-trauma",
-    "scene": "zanat-abdomen",
-    "title": "신세포암(RCC) 극별 · 신정맥/IVC 혈전 TNM 3D & 복부대동맥류",
-    "category": "lesion"
-   }
-  ],
-  "imaging-2026-0789": [
    {
     "id": "lesion.uro.kidney-rcc-trauma",
     "scene": "zanat-abdomen",
