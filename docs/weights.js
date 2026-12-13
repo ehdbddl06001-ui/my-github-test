@@ -33,7 +33,7 @@ window.MEDKOS_WEIGHTS = {
   "치료": 1.15,
   "다음 처치": 0.99,
   "검사 선택": 1.01,
-  "기전": 0.9,
+  "기전": 0.91,
   "진단": 0.82,
   "예후": 0.87,
   "감별": 1.24,
@@ -41,8 +41,8 @@ window.MEDKOS_WEIGHTS = {
  },
  "source": "2026 2차 임상의학종합평가 (2026-11-27)",
  "live": {
-  "asof": "2026-12-13",
-  "exam_factor": 0.831,
+  "asof": "2026-12-14",
+  "exam_factor": 0.822,
   "medkos_first_attempts": 159,
   "medkos_wrong": 91
  },

@@ -2,7 +2,7 @@
 // 새 앱(docs/bundles.js): 머리(head)만 첫 화면에 싣고 몸(body)은 그 문항 · 정리본을 열 때 받는다.
 window.MEDKOS_LAZY_BUNDLES = {
 "kmle":{"head":[
-["q/kmle-h-2026-12.js","bca0a4ff9d",29336],
+["q/kmle-h-2026-12.js","d4f2aee3ed",35229],
 ["q/kmle-h-2026-11.js","975b97d8b4",144656],
 ["q/kmle-h-2026-10.js","e82869e58f",148606],
 ["q/kmle-h-2026-09.js","93d8bb9a36",135604],
@@ -142,7 +142,8 @@ window.MEDKOS_LAZY_BUNDLES = {
 "kmle/2026-0131":["q/kmle-b-2026-0131.js","d730a470df",122687],
 "kmle/2026-0132":["q/kmle-b-2026-0132.js","946e778f47",115209],
 "kmle/2026-0133":["q/kmle-b-2026-0133.js","05e9ea7a63",147612],
-"kmle/2026-0134":["q/kmle-b-2026-0134.js","8bd514e928",30739]
+"kmle/2026-0134":["q/kmle-b-2026-0134.js","20d3893024",111908],
+"kmle/2026-0135":["q/kmle-b-2026-0135.js","2d65fd13df",38249]
 }},
 "usmle":{"head":[
 ["q/usmle-h-2026-07.js","9eaa6af3d0",22507],
@@ -261,7 +262,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 ["q/concepts-h-immuno.js","f0687b8be8",8975],
 ["q/concepts-h-id.js","70e16d052e",17959],
 ["q/concepts-h-micro.js","39cb453df0",5088],
-["q/concepts-h-neph.js","e55be8df13",28869],
+["q/concepts-h-neph.js","93226c0be0",28886],
 ["q/concepts-h-neuro.js","86d24f1e8c",18367],
 ["q/concepts-h-obgyn.js","767b0acd77",48512],
 ["q/concepts-h-ophth.js","d3f599ec98",14570],
@@ -271,10 +272,10 @@ window.MEDKOS_LAZY_BUNDLES = {
 ["q/concepts-h-peds.js","00e2b6e84e",21583],
 ["q/concepts-h-pharm.js","3d5b910c82",13959],
 ["q/concepts-h-physio.js","328fa1360c",23758],
-["q/concepts-h-prev.js","5ad9e78c51",15528],
+["q/concepts-h-prev.js","0f984be1aa",15544],
 ["q/concepts-h-psy.js","256c7a72dc",13277],
-["q/concepts-h-pulm.js","80043ef514",22412],
-["q/concepts-h-rheum.js","a6325ef43f",48458],
+["q/concepts-h-pulm.js","af5e6d856d",22429],
+["q/concepts-h-rheum.js","001d0c5a3a",48475],
 ["q/concepts-h-uro.js","2273f01a2a",2412]
 ],"body":{
 "concepts/allergy_anaphylaxis":["q/concepts-b-allergy_anaphylaxis.js","b207545099",24255],

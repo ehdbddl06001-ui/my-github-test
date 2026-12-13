@@ -5,42 +5,42 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4863,
+  "total": 4885,
   "byType": {
+   "kmle": 2128,
+   "paper": 1049,
    "concept": 286,
    "structbio": 11,
    "reasoning": 4,
-   "paper": 1043,
    "imaging": 986,
-   "kmle": 2112,
    "usmle": 330,
    "ailab": 66,
    "genomics": 22,
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 394,
-   "Nephrology": 293,
-   "Infectious Disease": 267,
-   "Pediatrics": 258,
-   "Obstetrics & Gynecology": 189,
+   "Cardiology": 396,
+   "Nephrology": 295,
+   "Infectious Disease": 269,
+   "Pediatrics": 259,
+   "Obstetrics & Gynecology": 190,
    "순환기": 187,
    "Psychiatry": 164,
    "Neurology": 163,
    "Pathology": 162,
    "Rheumatology": 158,
-   "Endocrinology": 144,
+   "Endocrinology": 145,
    "Orthopedics": 143,
-   "General Surgery": 141,
-   "Hematology-Oncology": 141,
-   "Gastroenterology": 138,
-   "Pulmonology": 137,
+   "General Surgery": 142,
+   "Hematology-Oncology": 142,
+   "Gastroenterology": 139,
+   "Pulmonology": 139,
    "Surgery": 137,
-   "Dermatology": 134,
-   "Ophthalmology": 133,
-   "Hematology": 132,
+   "Dermatology": 135,
+   "Ophthalmology": 134,
+   "Hematology": 133,
    "산부인과": 113,
-   "Laboratory Medicine": 109,
+   "Laboratory Medicine": 110,
    "호흡기": 64,
    "소화기": 58,
    "소아과": 50,
@@ -68,9 +68,9 @@ window.MEDKOS_INDEX = {
    "정신과": 20,
    "이비인후과": 19,
    "영상의학": 14,
-   "Structural Biology": 12,
-   "Medical Law": 11,
-   "Preventive Medicine": 11,
+   "Medical Law": 13,
+   "Structural Biology": 13,
+   "Preventive Medicine": 12,
    "Emergency Medicine": 10,
    "Obstetrics and Gynecology": 6,
    "Medical Signal AI": 5,
@@ -92,13 +92,403 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "medium": 1449,
-   "high": 3410,
+   "high": 3423,
+   "medium": 1458,
    "low": 4
   },
-  "tagCount": 5731
+  "tagCount": 5748
  },
  "docs": [
+  {
+   "id": "kmle-2026-2166",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Preventive Medicine",
+   "subtopic": "The Same Rapid Test Used in a Community Screening Program and Then in a Clinic Where One in Ten Patients Has the Disease",
+   "tags": [
+    "diagnostic-test",
+    "predictive-value",
+    "prevalence"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-14",
+   "path": "content/kmle/2026/kmle-2026-2166.md",
+   "snippet": "어떤 감염병의 신속항원검사를 표준 검사와 비교한 연구에서 민감도는 90 %, 특이도는 90 %였다. 보건소가 증상이 없는 주민을 대상으로 이 검사를 선별검사로 쓰자 유병률이 1 %인 그 집단에서 양성 판정을 받은 사람 가운데 실제 환자는 약 8 %에 그쳤다. 그러자 이 검사를 발열·기침으로 내원한 환자를 보는 호흡기 진료소에서 쓰기로 하였다. 그 진료소에 오는 환자의 유병률은 표준 검사로 확인했을 때 10 %이고, 검사의 민감",
+   "text": "Preventive Medicine The Same Rapid Test Used in a Community Screening Program and Then in a Clinic Where One in Ten Patients Has the Disease diagnostic-test predictive-value prevalence KMLE 2026 / Claude 어떤 감염병의 신속항원검사를 표준 검사와 비교한 연구에서 민감도는 90 %, 특이도는 90 %였다. 보건소가 증상이 없는 주민을 대상으로 이 검사를 선별검사로 쓰자 유병률이 1 %인 그 집단에서 양성 판정을 받은 사람 가운데 실제 환자는 약 8 %에 그쳤다. 그러자 이 검사를 발열·기침으로 내원한 환자를 보는 호흡기 진료소에서 쓰기로 하였다. 그 진료소에 오는 환자의 유병률은 표준 검사로 확인했을 때 10 %이고, 검사의 민감도·특이도는 같다고 한다. 이 진료소에서 이 검사로 양성 판정을 받은 환자가 실제로 그 감염병에 걸렸을 확률은 약 얼마인가? A. 8 % B. 33 % C. 50 % D. 90 % E. 99 % 유병률 10 %인 1,000명에서 환자 100명 중 90명이 참양성, 비환자 900명 중 90명이 위양성이다. 양성예측도 = 90 / (90 + 90) = 50 %."
+  },
+  {
+   "id": "kmle-2026-2165",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Medical Law",
+   "subtopic": "A Man in His Mid-thirties Brought by Police at One in the Morning after Standing on a Bridge Railing with No Family Reachable",
+   "tags": [
+    "mental-health-act",
+    "involuntary-admission",
+    "psychiatric-emergency"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-14",
+   "path": "content/kmle/2026/kmle-2026-2165.md",
+   "snippet": "34세 남자가 새벽 1시에 경찰관과 함께 응급실에 왔다. 한강 다리 난간 위에 서서 뛰어내리겠다고 소리치다 경찰에게 붙잡혔다. 2주 전부터 '죽어야 한다'고 말하는 목소리가 들린다고 하며, 진찰하는 동안에도 기회가 되면 다시 뛰어내리겠다고 말한다. 입원은 원하지 않는다며 집에 가겠다고 한다. 술이나 약물을 먹은 흔적은 없고 몸에 다친 곳도 없다. 혼자 살고 있으며 부모는 해외에 있어 연락이 닿지 않고 다른 가족은 없다. 정신건",
+   "text": "Medical Law A Man in His Mid-thirties Brought by Police at One in the Morning after Standing on a Bridge Railing with No Family Reachable mental-health-act involuntary-admission psychiatric-emergency KMLE 2026 / Claude 34세 남자가 새벽 1시에 경찰관과 함께 응급실에 왔다. 한강 다리 난간 위에 서서 뛰어내리겠다고 소리치다 경찰에게 붙잡혔다. 2주 전부터 '죽어야 한다'고 말하는 목소리가 들린다고 하며, 진찰하는 동안에도 기회가 되면 다시 뛰어내리겠다고 말한다. 입원은 원하지 않는다며 집에 가겠다고 한다. 술이나 약물을 먹은 흔적은 없고 몸에 다친 곳도 없다. 혼자 살고 있으며 부모는 해외에 있어 연락이 닿지 않고 다른 가족은 없다. 정신건강의학과 전문의는 자해 위험이 매우 크고 지금 당장 입원시키지 않으면 위험하다고 판단하였다. 경찰관도 입원에 동의하였다. 지금 할 수 있는 입원 형태로 가장 적절한 것은? A. 자의입원 B. 동의입원 C. 보호의무자에 의한 입원 D. 응급입원 E. 행정입원 자해 위험이 크고 급박해 다른 입원 절차를 밟을 시간이 없으므로, 의사와 경찰관의 동의를 받아 3일(공휴일 제외) 이내의 응급입원을 의뢰한다."
+  },
+  {
+   "id": "kmle-2026-2164",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Medical Law",
+   "subtopic": "A Hospital Told It Cannot Yet Open at Its New Building after Moving across the Same City",
+   "tags": [
+    "medical-service-act",
+    "hospital-establishment",
+    "administrative-procedure"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "medium",
+   "date": "2026-12-14",
+   "path": "content/kmle/2026/kmle-2026-2164.md",
+   "snippet": "광역시 한 구에서 120병상 규모의 병원을 운영하는 의료법인이 같은 시의 다른 구에 새 건물을 지어 병원을 옮기기로 하였다. 새 건물은 건축물 사용승인을 받았고 시설 기준을 갖추었으며, 진료과목과 병상 수는 지금과 같게 유지할 계획이다. 법인 이사회의 의결을 거쳤고, 새 건물이 있는 구의 보건소에 이전 사실을 알리는 서류도 냈다. 건강보험심사평가원에는 이전 뒤 요양기관 현황 변경을 신고할 예정이다. 이전 날짜를 공지하자 관할 ",
+   "text": "Medical Law A Hospital Told It Cannot Yet Open at Its New Building after Moving across the Same City medical-service-act hospital-establishment administrative-procedure KMLE 2026 / Claude 광역시 한 구에서 120병상 규모의 병원을 운영하는 의료법인이 같은 시의 다른 구에 새 건물을 지어 병원을 옮기기로 하였다. 새 건물은 건축물 사용승인을 받았고 시설 기준을 갖추었으며, 진료과목과 병상 수는 지금과 같게 유지할 계획이다. 법인 이사회의 의결을 거쳤고, 새 건물이 있는 구의 보건소에 이전 사실을 알리는 서류도 냈다. 건강보험심사평가원에는 이전 뒤 요양기관 현황 변경을 신고할 예정이다. 이전 날짜를 공지하자 관할 행정기관은 아직 새 건물에서 진료를 시작할 수 없다고 하였다. 그 까닭으로 가장 적절한 것은? A. 보건복지부장관 허가 없음 B. 시장·군수·구청장 신고 없음 C. 시·도지사 허가 없음 D. 시장·군수·구청장 허가 없음 E. 건강보험심사평가원 신고 없음 병원급 의료기관은 시·도지사의 허가로 개설하고(의료법 제33조 제4항), 개설 장소를 옮기거나 중요사항을 바꿀 때에도 같은 절차를 따른다(제33조 제5항). 보건소에 알리는 것만으로는 이전 허가가 되지 않는다."
+  },
+  {
+   "id": "kmle-2026-2163",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Ophthalmology",
+   "subtopic": "Severe Left Eye Pain, Halos and Vomiting after a Film in a Dark Cinema in a Farsighted Woman in Her Early Sixties",
+   "tags": [
+    "acute-angle-closure",
+    "intraocular-pressure",
+    "laser-procedure"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-14",
+   "path": "content/kmle/2026/kmle-2026-2163.md",
+   "snippet": "63세 여자가 어젯밤 어두운 영화관에서 영화를 본 뒤 왼쪽 눈이 심하게 아프고 머리가 아프며 여러 차례 토해 응급실에 왔다. 불빛 주위로 무지개 같은 둥근 테가 보였다고 한다. 젊을 때부터 원시로 안경을 써 왔다. 왼쪽 눈 시력은 0.1이고 결막이 충혈되어 있으며 각막이 뿌옇다. 왼쪽 동공은 중간 크기로 커져 빛에 반응하지 않는다. 안압은 왼쪽 56 mmHg, 오른쪽 17 mmHg이다. 오른쪽 눈도 앞방이 얕다. 응급실에서 티",
+   "text": "Ophthalmology Severe Left Eye Pain, Halos and Vomiting after a Film in a Dark Cinema in a Farsighted Woman in Her Early Sixties acute-angle-closure intraocular-pressure laser-procedure KMLE 2026 / Claude 63세 여자가 어젯밤 어두운 영화관에서 영화를 본 뒤 왼쪽 눈이 심하게 아프고 머리가 아프며 여러 차례 토해 응급실에 왔다. 불빛 주위로 무지개 같은 둥근 테가 보였다고 한다. 젊을 때부터 원시로 안경을 써 왔다. 왼쪽 눈 시력은 0.1이고 결막이 충혈되어 있으며 각막이 뿌옇다. 왼쪽 동공은 중간 크기로 커져 빛에 반응하지 않는다. 안압은 왼쪽 56 mmHg, 오른쪽 17 mmHg이다. 오른쪽 눈도 앞방이 얕다. 응급실에서 티몰롤·브리모니딘·필로카르핀을 점안하고 아세타졸아마이드를 먹인 뒤 만니톨을 정맥 주사했다. 3시간 뒤 왼쪽 안압은 18 mmHg로 내려갔고 각막이 맑아졌으며 통증도 가라앉았다. 다음 처치로 가장 적절한 것은? A. 국소 스테로이드 점안 후 관찰 B. 레이저 홍채절개술 C. 섬유주절제술 D. 산동제 점안 E. 유리체절제술 급성 폐쇄각 녹내장 발작을 약물로 가라앉혔으므로, 동공 차단을 풀어 재발을 막는 레이저 홍채절개술을 한다. 앞방이 얕은 반대쪽 눈도 예방적으로 시행한다."
+  },
+  {
+   "id": "kmle-2026-2162",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Dermatology",
+   "subtopic": "Tense Itchy Blisters on Red Raised Patches of the Thighs and Forearms in a Woman in Her Late Seventies with Normal Mouth Lining",
+   "tags": [
+    "autoimmune-blistering",
+    "direct-immunofluorescence",
+    "basement-membrane"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-14",
+   "path": "content/kmle/2026/kmle-2026-2162.md",
+   "snippet": "78세 여자가 2개월 전부터 온몸이 가렵고 3주 전부터 물집이 생겨 왔다. 처음에는 허벅지 안쪽과 아랫배에 두드러기 같은 붉은 판이 생겼고, 그 위에 1~3 cm 크기의 팽팽한 물집이 돋았다. 물집은 잘 터지지 않고 투명한 액체가 차 있으며 일부는 피가 섞여 있다. 팔 안쪽에도 같은 병변이 있다. 입안·눈·생식기 점막에는 병변이 없다. 물집 옆 정상 피부를 문질러도 표피가 벗겨지지 않는다. 당뇨병과 고혈압으로 3년째 같은 약을",
+   "text": "Dermatology Tense Itchy Blisters on Red Raised Patches of the Thighs and Forearms in a Woman in Her Late Seventies with Normal Mouth Lining autoimmune-blistering direct-immunofluorescence basement-membrane KMLE 2026 / Claude 78세 여자가 2개월 전부터 온몸이 가렵고 3주 전부터 물집이 생겨 왔다. 처음에는 허벅지 안쪽과 아랫배에 두드러기 같은 붉은 판이 생겼고, 그 위에 1~3 cm 크기의 팽팽한 물집이 돋았다. 물집은 잘 터지지 않고 투명한 액체가 차 있으며 일부는 피가 섞여 있다. 팔 안쪽에도 같은 병변이 있다. 입안·눈·생식기 점막에는 병변이 없다. 물집 옆 정상 피부를 문질러도 표피가 벗겨지지 않는다. 당뇨병과 고혈압으로 3년째 같은 약을 먹고 있다. 열은 없다. 물집 가장자리 피부 조직검사에서 표피 아래에 물집이 있고 호산구가 많이 침윤해 있다. 직접면역형광검사에서 기저막을 따라 IgG와 C3가 선 모양으로 침착해 있다. 1 M 식염수로 분리한 피부를 이용한 간접면역형광검사에서 환자 혈청의 IgG가 물집의 지붕(표피 쪽)에 결합한다. 이 물집의 형성 기전으로 가장 적절한 것은? A. 데스모글레인 3 자가항체 B. 데스모글레인 1 자가항체 C. 제7형 콜라겐 자가항체 D. 표피 트랜스글루타미나아제 IgA E. 반데스모좀 BP180 자가항체 노인의 두드러기 같은 판 위 팽팽한 물집, 점막 침범 없음, 표피하 물집·호산구, 기저막 선 모양 IgG·C3, 식염수 분리 피부의 지붕 결합 → 반데스모좀 단백(BP180·BP230)에 대한 자가항체."
+  },
+  {
+   "id": "kmle-2026-2161",
+   "type": "kmle",
+   "unit": "",
+   "topic": "General Surgery",
+   "subtopic": "A Smooth Bulge under Normal Stomach Lining Found on a Checkup Endoscopy in a Man in His Late Fifties without Symptoms",
+   "tags": [
+    "gastric-subepithelial-tumor",
+    "gastrointestinal-stromal-tumor",
+    "surgical-resection"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-14",
+   "path": "content/kmle/2026/kmle-2026-2161.md",
+   "snippet": "57세 남자가 건강검진 위내시경에서 위 체부 큰굽이에 점막하 종양이 보여 왔다. 증상은 없고 흑색변·체중 감소도 없다. 내시경에서 종양 위 점막은 매끈하고 궤양이 없다. 내시경 초음파에서 종양은 고유근층에서 생긴 4.5 cm 크기의 저에코 덩이이고, 내시경 초음파 유도 세침흡인에서 방추세포가 보이며 면역조직화학 염색에서 KIT(CD117) 양성이다. 복부 CT에서 종양은 위 바깥쪽으로 자라 있고 경계가 분명하며 주위 장기 침범",
+   "text": "General Surgery A Smooth Bulge under Normal Stomach Lining Found on a Checkup Endoscopy in a Man in His Late Fifties without Symptoms gastric-subepithelial-tumor gastrointestinal-stromal-tumor surgical-resection KMLE 2026 / Claude 57세 남자가 건강검진 위내시경에서 위 체부 큰굽이에 점막하 종양이 보여 왔다. 증상은 없고 흑색변·체중 감소도 없다. 내시경에서 종양 위 점막은 매끈하고 궤양이 없다. 내시경 초음파에서 종양은 고유근층에서 생긴 4.5 cm 크기의 저에코 덩이이고, 내시경 초음파 유도 세침흡인에서 방추세포가 보이며 면역조직화학 염색에서 KIT(CD117) 양성이다. 복부 CT에서 종양은 위 바깥쪽으로 자라 있고 경계가 분명하며 주위 장기 침범, 커진 림프절, 간 전이, 복막 결절은 없다. 혈색소는 정상이다. 고혈압 외에 다른 병은 없고 전신 상태가 좋다. 가장 적절한 치료는? A. 위 쐐기절제술 B. 종양 적출술 C. 위전절제술과 D2 림프절절제 D. 이매티닙 투여 E. 내시경 추적 관찰 KIT 양성 방추세포의 4.5 cm 위 위장관 간질 종양은 국소 절제가 가능하므로 음성 절제연을 얻는 쐐기절제술을 하고, 림프절 전이가 드물어 림프절절제는 하지 않는다."
+  },
+  {
+   "id": "kmle-2026-2160",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Obstetrics & Gynecology",
+   "subtopic": "Heavy Bleeding Continuing after a Complete Placenta Twenty Minutes after a First Vaginal Birth in a Woman with High Blood Pressure of Late Pregnancy",
+   "tags": [
+    "postpartum-hemorrhage",
+    "uterotonic",
+    "preeclampsia"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-14",
+   "path": "content/kmle/2026/kmle-2026-2160.md",
+   "snippet": "31세 초산부가 임신 39주에 18시간 진통 끝에 질식분만으로 3.6 kg 아기를 낳았다. 임신 38주에 중증 소견이 없는 전자간증을 진단받았다. 태반은 10분 전 저절로 완전히 나왔고 빠진 조각은 없다. 그 뒤로 질출혈이 계속되어 지금까지 약 900 mL가 나왔다. 분만 뒤 자궁수축제는 아직 투여하지 않았다. 산모는 어지럽다고 하지만 의식은 명료하다. 자궁저부는 배꼽보다 위에서 물렁하게 만져지고, 자궁저부 마사지를 하면 잠시",
+   "text": "Obstetrics & Gynecology Heavy Bleeding Continuing after a Complete Placenta Twenty Minutes after a First Vaginal Birth in a Woman with High Blood Pressure of Late Pregnancy postpartum-hemorrhage uterotonic preeclampsia KMLE 2026 / Claude 31세 초산부가 임신 39주에 18시간 진통 끝에 질식분만으로 3.6 kg 아기를 낳았다. 임신 38주에 중증 소견이 없는 전자간증을 진단받았다. 태반은 10분 전 저절로 완전히 나왔고 빠진 조각은 없다. 그 뒤로 질출혈이 계속되어 지금까지 약 900 mL가 나왔다. 분만 뒤 자궁수축제는 아직 투여하지 않았다. 산모는 어지럽다고 하지만 의식은 명료하다. 자궁저부는 배꼽보다 위에서 물렁하게 만져지고, 자궁저부 마사지를 하면 잠시 단단해졌다가 다시 물러진다. 자궁경부와 질을 살펴보니 열상은 없다. 천식은 앓은 적이 없다. 마사지를 계속하면서 할 다음 치료로 가장 적절한 것은? A. 옥시토신 정맥 주입 B. 메틸에르고노빈 근육 주사 C. 자궁동맥 색전술 D. 자궁적출술 E. 자궁내 풍선 압박 태반이 완전하고 열상이 없는데 자궁이 물렁해 이완성 자궁에 의한 분만 후 출혈이다. 첫 자궁수축제는 옥시토신이고, 전자간증(혈압 150/98)이 있어 메틸에르고노빈은 피한다."
+  },
+  {
+   "id": "kmle-2026-2159",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Pediatrics",
+   "subtopic": "Four Days of Raised Spots on the Legs and Buttocks with Belly Pain and Swollen Ankles Two Weeks after a Cold in a Six-year-old Boy",
+   "tags": [
+    "palpable-purpura",
+    "small-vessel-vasculitis",
+    "pediatric-rash"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-14",
+   "path": "content/kmle/2026/kmle-2026-2159.md",
+   "snippet": "6세 남아가 4일 전부터 다리와 엉덩이에 붉은 반점이 생겨 왔다. 2주 전 콧물·기침 감기를 앓았다. 이틀 전부터 배꼽 주위가 때때로 쥐어짜듯 아프다가 가라앉고, 어제부터 양쪽 발목과 무릎이 붓고 아파 걷기를 싫어한다. 토하거나 피를 토한 적은 없고 대변 색은 정상이다. 아이는 잘 놀고 깨어 있으며 처져 보이지 않는다. 엉덩이와 양쪽 다리 뒤쪽에 1~5 mm 크기의 붉은 자주색 반점이 대칭으로 퍼져 있고 손가락으로 만지면 약간",
+   "text": "Pediatrics Four Days of Raised Spots on the Legs and Buttocks with Belly Pain and Swollen Ankles Two Weeks after a Cold in a Six-year-old Boy palpable-purpura small-vessel-vasculitis pediatric-rash KMLE 2026 / Claude 6세 남아가 4일 전부터 다리와 엉덩이에 붉은 반점이 생겨 왔다. 2주 전 콧물·기침 감기를 앓았다. 이틀 전부터 배꼽 주위가 때때로 쥐어짜듯 아프다가 가라앉고, 어제부터 양쪽 발목과 무릎이 붓고 아파 걷기를 싫어한다. 토하거나 피를 토한 적은 없고 대변 색은 정상이다. 아이는 잘 놀고 깨어 있으며 처져 보이지 않는다. 엉덩이와 양쪽 다리 뒤쪽에 1~5 mm 크기의 붉은 자주색 반점이 대칭으로 퍼져 있고 손가락으로 만지면 약간 솟아 있으며 눌러도 색이 없어지지 않는다. 얼굴·몸통에는 없다. 발목이 붓고 따뜻하나 붉지는 않다. 배는 부드럽고 덩이는 만져지지 않는다. 간·비장·림프절은 커져 있지 않다. 소변 검사에서 적혈구 5~10/고배율 시야, 단백 1+이다. 혈액 검사 결과는 표와 같다. 가장 가능성이 높은 진단은? A. 면역혈소판감소증 B. 수막알균혈증 C. IgA 혈관염 D. 급성 림프모구백혈병 E. 용혈요독증후군 혈소판·응고가 정상인 촉지 자반이 엉덩이·다리에 대칭으로 있고 복통·관절통·혈뇨를 동반한 소아 → IgA 혈관염."
+  },
+  {
+   "id": "kmle-2026-2158",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Infectious Disease",
+   "subtopic": "Three Days of High Fever, Cough and Watery Diarrhea after a Hot Spring Hotel Stay in a Smoker in His Late Fifties",
+   "tags": [
+    "community-acquired-pneumonia",
+    "atypical-pathogen",
+    "empiric-antibiotics"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-14",
+   "path": "content/kmle/2026/kmle-2026-2158.md",
+   "snippet": "58세 남자가 3일 전부터 39 ℃가 넘는 열과 기침, 숨참이 있어 왔다. 같은 날부터 하루 4~5번 묽은 변을 보고 머리가 아프다. 열흘 전 가족과 온천 호텔에 사흘 묵었다. 30년 동안 하루 한 갑씩 담배를 피웠고 다른 병은 없으며, 최근 3개월 동안 항생제를 먹은 적이 없다. 의식은 명료하다. 오른쪽 아래 폐에서 수포음이 들린다. 배는 부드럽고 압통이 없다. 가슴 X선에서 오른쪽 아래엽에 경화가 있다. 객담 그람 염색에서",
+   "text": "Infectious Disease Three Days of High Fever, Cough and Watery Diarrhea after a Hot Spring Hotel Stay in a Smoker in His Late Fifties community-acquired-pneumonia atypical-pathogen empiric-antibiotics KMLE 2026 / Claude 58세 남자가 3일 전부터 39 ℃가 넘는 열과 기침, 숨참이 있어 왔다. 같은 날부터 하루 4~5번 묽은 변을 보고 머리가 아프다. 열흘 전 가족과 온천 호텔에 사흘 묵었다. 30년 동안 하루 한 갑씩 담배를 피웠고 다른 병은 없으며, 최근 3개월 동안 항생제를 먹은 적이 없다. 의식은 명료하다. 오른쪽 아래 폐에서 수포음이 들린다. 배는 부드럽고 압통이 없다. 가슴 X선에서 오른쪽 아래엽에 경화가 있다. 객담 그람 염색에서 중성구는 많으나 세균은 거의 보이지 않는다. 소변 항원 검사 결과는 아직 나오지 않았다. 일반 병동에 입원시켰다. 혈액 검사 결과는 표와 같다. 경험적 항생제로 가장 적절한 것은? A. 세프트라이악손 B. 아목시실린·클라불란산 C. 시프로플록사신 D. 반코마이신 E. 레보플록사신 온천 노출 뒤 고열·설사·두통, 저나트륨혈증, 간효소 상승, 그람 염색에서 세균이 거의 없는 폐렴 → 레지오넬라를 덮어야 한다. 단독 약 중에서는 폐렴구균과 레지오넬라를 함께 덮는 호흡기 퀴놀론(레보플록사신)이 맞다."
+  },
+  {
+   "id": "kmle-2026-2157",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Hematology",
+   "subtopic": "Mild Anemia with Very Small Red Cells That Did Not Improve after Three Months of Iron Pills in a Healthy Woman in Her Mid-twenties",
+   "tags": [
+    "microcytic-anemia",
+    "thalassemia-trait",
+    "hemoglobin-analysis"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-14",
+   "path": "content/kmle/2026/kmle-2026-2157.md",
+   "snippet": "26세 여자가 회사 건강검진에서 빈혈이 있다는 말을 듣고 왔다. 증상은 없다. 석 달 전 다른 의원에서도 빈혈을 들어 철분제를 매일 먹었으나 수치는 그대로였다. 월경은 28일 주기로 4일 동안 하고 양이 많지 않다. 소화불량·흑색변은 없고 채식을 하지 않는다. 아버지도 건강검진 때마다 가벼운 빈혈이 있다는 말을 들었다고 한다. 결막이 약간 창백하고 황달은 없으며, 간·비장은 만져지지 않는다. 혈액 검사 결과는 표와 같다. 말초",
+   "text": "Hematology Mild Anemia with Very Small Red Cells That Did Not Improve after Three Months of Iron Pills in a Healthy Woman in Her Mid-twenties microcytic-anemia thalassemia-trait hemoglobin-analysis KMLE 2026 / Claude 26세 여자가 회사 건강검진에서 빈혈이 있다는 말을 듣고 왔다. 증상은 없다. 석 달 전 다른 의원에서도 빈혈을 들어 철분제를 매일 먹었으나 수치는 그대로였다. 월경은 28일 주기로 4일 동안 하고 양이 많지 않다. 소화불량·흑색변은 없고 채식을 하지 않는다. 아버지도 건강검진 때마다 가벼운 빈혈이 있다는 말을 들었다고 한다. 결막이 약간 창백하고 황달은 없으며, 간·비장은 만져지지 않는다. 혈액 검사 결과는 표와 같다. 말초혈액도말에서 소적혈구·저색소성 적혈구와 표적 적혈구가 보인다. 원인을 확인하기 위해 시행할 검사로 가장 적절한 것은? A. 골수 흡인 철염색 B. 위내시경 C. 직접 항글로불린 검사 D. 혈중 납 농도 E. 혈색소 전기영동 소적혈구가 심한데 적혈구 수가 많고 적혈구분포폭·페리틴이 정상이며 가족력이 있어 지중해빈혈 보인자를 의심한다 → 혈색소 전기영동으로 HbA2 등을 확인한다."
+  },
+  {
+   "id": "kmle-2026-2156",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Endocrinology",
+   "subtopic": "New Back Pain with Two Collapsed Spinal Bones in a Woman in Her Late Sixties Who Had a Heart Attack Eight Months Ago",
+   "tags": [
+    "osteoporosis",
+    "vertebral-fracture",
+    "anabolic-therapy"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "medium",
+   "date": "2026-12-14",
+   "path": "content/kmle/2026/kmle-2026-2156.md",
+   "snippet": "69세 여자가 2주 전 화분을 들다가 허리가 갑자기 아파 왔다. 51세에 폐경되었고 키가 젊을 때보다 4 cm 줄었다. 8개월 전 급성 심근경색으로 관상동맥 스텐트를 넣었고 아스피린·클로피도그렐·스타틴을 먹고 있다. 골다공증 약을 먹은 적은 없다. 암이나 방사선 치료를 받은 적은 없다. 허리 X선에서 12번 등뼈와 1번 허리뼈에 새 압박골절이 있다. 이중에너지 X선 흡수계측에서 허리뼈 T 점수 3.6, 대퇴골 목 T 점수 3.",
+   "text": "Endocrinology New Back Pain with Two Collapsed Spinal Bones in a Woman in Her Late Sixties Who Had a Heart Attack Eight Months Ago osteoporosis vertebral-fracture anabolic-therapy KMLE 2026 / Claude 69세 여자가 2주 전 화분을 들다가 허리가 갑자기 아파 왔다. 51세에 폐경되었고 키가 젊을 때보다 4 cm 줄었다. 8개월 전 급성 심근경색으로 관상동맥 스텐트를 넣었고 아스피린·클로피도그렐·스타틴을 먹고 있다. 골다공증 약을 먹은 적은 없다. 암이나 방사선 치료를 받은 적은 없다. 허리 X선에서 12번 등뼈와 1번 허리뼈에 새 압박골절이 있다. 이중에너지 X선 흡수계측에서 허리뼈 T 점수 3.6, 대퇴골 목 T 점수 3.1이다. 신경학적 결손은 없다. 혈액 검사 결과는 표와 같다. 가장 적절한 치료는? A. 알렌드로네이트 B. 로모소주맙 C. 랄록시펜 D. 테리파라타이드 E. 칼시토닌 척추 골절이 여럿이고 T 점수 3.6인 초고위험 골다공증이라 골형성 촉진제를 먼저 쓴다. 1년 안의 심근경색으로 로모소주맙은 피하고, 칼슘·알칼리성 인산분해효소 정상·방사선 치료력 없음을 확인해 테리파라타이드를 쓴다."
+  },
+  {
+   "id": "kmle-2026-2155",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Nephrology",
+   "subtopic": "Three Days of Diarrhea and Weakness in a Man in His Late Sixties with Diabetes and Heart Failure Taking Two Kidney-affecting Heart Pills",
+   "tags": [
+    "hyperkalemia",
+    "acute-kidney-injury",
+    "raas-inhibitor"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-14",
+   "path": "content/kmle/2026/kmle-2026-2155.md",
+   "snippet": "67세 남자가 3일 전부터 하루 6~7번 묽은 변을 보고 거의 먹지 못하다가 오늘 아침부터 온몸에 힘이 빠져 응급실에 왔다. 당뇨병과 심부전으로 메트포르민, 리시노프릴, 스피로노락톤을 먹고 있고, 석 달 전 크레아티닌은 1.6 mg/dL였다. 흉통이나 두근거림은 없다고 한다. 의식은 명료하고 혀와 입안이 말라 있다. 폐는 깨끗하고 하지 부종은 없다. 양쪽 다리 근력은 4/5로 약간 떨어져 있고 감각은 정상이다. 배는 부드럽고 ",
+   "text": "Nephrology Three Days of Diarrhea and Weakness in a Man in His Late Sixties with Diabetes and Heart Failure Taking Two Kidney-affecting Heart Pills hyperkalemia acute-kidney-injury raas-inhibitor KMLE 2026 / Claude 67세 남자가 3일 전부터 하루 6~7번 묽은 변을 보고 거의 먹지 못하다가 오늘 아침부터 온몸에 힘이 빠져 응급실에 왔다. 당뇨병과 심부전으로 메트포르민, 리시노프릴, 스피로노락톤을 먹고 있고, 석 달 전 크레아티닌은 1.6 mg/dL였다. 흉통이나 두근거림은 없다고 한다. 의식은 명료하고 혀와 입안이 말라 있다. 폐는 깨끗하고 하지 부종은 없다. 양쪽 다리 근력은 4/5로 약간 떨어져 있고 감각은 정상이다. 배는 부드럽고 압통이 없으며 방광은 만져지지 않는다. 혈액 검사 결과는 표와 같다. 가장 먼저 시행할 검사는? A. 신장 초음파 B. 12유도 심전도 C. 혈청 삼투질 농도 D. 소변 칼륨·크레아티닌 E. 동맥혈가스분석 칼륨 6.6 mEq/L에 근력 저하·서맥이 있어 심장 독성 위험이 있으므로, 원인 검사보다 먼저 12유도 심전도로 칼슘 투여가 필요한지 본다."
+  },
+  {
+   "id": "kmle-2026-2154",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Gastroenterology",
+   "subtopic": "Sudden Chest Pain Spreading to the Back after a Night of Heavy Drinking and Repeated Retching in a Man in His Mid-forties",
+   "tags": [
+    "esophageal-perforation",
+    "chest-pain",
+    "differential-diagnosis"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-14",
+   "path": "content/kmle/2026/kmle-2026-2154.md",
+   "snippet": "44세 남자가 4시간 전 가슴 한가운데가 찢어지듯 아프기 시작해 응급실에 왔다. 어젯밤 소주 3병을 마신 뒤 새벽에 여러 차례 세게 헛구역질과 구토를 했고, 마지막으로 토한 직후부터 통증이 등과 왼쪽 어깨로 뻗친다. 침을 삼키면 통증이 심해진다. 토물에 피는 없었다. 고혈압·당뇨병은 없고 담배는 피우지 않는다. 목 아래 복장뼈 위쪽 패임을 누르면 눈 밟는 듯한 느낌이 손에 전해진다. 양팔 혈압 차이는 없고 심잡음은 없다. 왼쪽",
+   "text": "Gastroenterology Sudden Chest Pain Spreading to the Back after a Night of Heavy Drinking and Repeated Retching in a Man in His Mid-forties esophageal-perforation chest-pain differential-diagnosis KMLE 2026 / Claude 44세 남자가 4시간 전 가슴 한가운데가 찢어지듯 아프기 시작해 응급실에 왔다. 어젯밤 소주 3병을 마신 뒤 새벽에 여러 차례 세게 헛구역질과 구토를 했고, 마지막으로 토한 직후부터 통증이 등과 왼쪽 어깨로 뻗친다. 침을 삼키면 통증이 심해진다. 토물에 피는 없었다. 고혈압·당뇨병은 없고 담배는 피우지 않는다. 목 아래 복장뼈 위쪽 패임을 누르면 눈 밟는 듯한 느낌이 손에 전해진다. 양팔 혈압 차이는 없고 심잡음은 없다. 왼쪽 폐 아래쪽 호흡음이 약간 감소해 있다. 배는 부드럽고 명치에 가벼운 압통만 있다. 12유도 심전도는 동빈맥 외에 ST 변화가 없다. 가슴 X선에서 종격동을 따라 가는 공기 띠와 왼쪽 소량 흉막삼출이 보인다. 가장 가능성이 높은 진단은? A. 급성 심근경색 B. 대동맥 박리 C. 급성 췌장염 D. 식도 파열 E. 식도위 접합부 점막 열상 심한 구토 직후의 흉통, 목의 피하기종·종격동 공기, 왼쪽 흉막삼출, 발열 → 구토 뒤 식도 전층 파열."
+  },
+  {
+   "id": "kmle-2026-2153",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Pulmonology",
+   "subtopic": "Four Months of Fever and Dry Cough Starting Hours after Cleaning a Loft in a Woman in Her Early Fifties Who Keeps Forty Pigeons",
+   "tags": [
+    "interstitial-lung-disease",
+    "antigen-exposure",
+    "hrct"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-14",
+   "path": "content/kmle/2026/kmle-2026-2153.md",
+   "snippet": "52세 여자가 4개월 전부터 열과 마른기침이 되풀이되어 왔다. 마당에서 비둘기 40마리를 키우는데, 주말에 비둘기장을 청소하면 4~6시간 뒤 오한·열·마른기침·숨참이 생기고 하루 이틀 지나면 가라앉는다. 지난달부터는 계단을 오를 때도 숨이 차다. 담배는 피우지 않고 천식·알레르기 비염을 앓은 적이 없으며, 증상이 없는 날 쌕쌕거림은 없다. 두 차례 받은 항생제 치료 뒤에도 같은 증상이 되풀이되었다. 양쪽 폐 아래쪽에서 들숨 끝",
+   "text": "Pulmonology Four Months of Fever and Dry Cough Starting Hours after Cleaning a Loft in a Woman in Her Early Fifties Who Keeps Forty Pigeons interstitial-lung-disease antigen-exposure hrct KMLE 2026 / Claude 52세 여자가 4개월 전부터 열과 마른기침이 되풀이되어 왔다. 마당에서 비둘기 40마리를 키우는데, 주말에 비둘기장을 청소하면 4~6시간 뒤 오한·열·마른기침·숨참이 생기고 하루 이틀 지나면 가라앉는다. 지난달부터는 계단을 오를 때도 숨이 차다. 담배는 피우지 않고 천식·알레르기 비염을 앓은 적이 없으며, 증상이 없는 날 쌕쌕거림은 없다. 두 차례 받은 항생제 치료 뒤에도 같은 증상이 되풀이되었다. 양쪽 폐 아래쪽에서 들숨 끝에 가는 수포음이 들리고 쌕쌕거림은 없으며 손가락 곤봉증은 없다. 고해상도 흉부 CT에서 양쪽 폐 위·중간 부분에 경계가 흐린 소엽중심성 간유리 결절이 퍼져 있고 날숨에서 모자이크 감쇠와 공기 걸림이 보이며 종격동 림프절 비대는 없다. 가장 가능성이 높은 진단은? A. 비정형 폐렴 B. 과민성 폐렴 C. 기관지 천식 D. 사르코이드증 E. 만성 호산구성 폐렴 비둘기장 청소 뒤 몇 시간 만에 되풀이되는 발열·기침·호흡곤란, 소엽중심성 간유리 결절과 공기 걸림, 정상 호산구 → 과민성 폐렴."
+  },
+  {
+   "id": "kmle-2026-2152",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Pulmonology",
+   "subtopic": "Sudden Right Chest Pain and Breathlessness at Rest with Quiet Breath Sounds on One Side in a Tall Thin Smoker in His Early Twenties",
+   "tags": [
+    "spontaneous-pneumothorax",
+    "chest-tube",
+    "pleural-disease"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "medium",
+   "date": "2026-12-14",
+   "path": "content/kmle/2026/kmle-2026-2152.md",
+   "snippet": "23세 남자가 6시간 전 책상에 앉아 있다가 갑자기 오른쪽 가슴이 찌르듯 아프고 숨이 차서 응급실에 왔다. 다친 적은 없다. 키 185 cm, 체중 62 kg이며 5년 동안 하루 한 갑씩 담배를 피웠다. 전에 폐 질환을 앓은 적은 없고 이번이 처음이다. 말은 문장으로 할 수 있으나 숨이 차 중간에 쉰다. 기관은 정중앙에 있고 목정맥은 늘어나 있지 않다. 오른쪽 가슴의 호흡음이 감소하고 타진에서 과공명음이 난다. 가슴 X선에서 ",
+   "text": "Pulmonology Sudden Right Chest Pain and Breathlessness at Rest with Quiet Breath Sounds on One Side in a Tall Thin Smoker in His Early Twenties spontaneous-pneumothorax chest-tube pleural-disease KMLE 2026 / Claude 23세 남자가 6시간 전 책상에 앉아 있다가 갑자기 오른쪽 가슴이 찌르듯 아프고 숨이 차서 응급실에 왔다. 다친 적은 없다. 키 185 cm, 체중 62 kg이며 5년 동안 하루 한 갑씩 담배를 피웠다. 전에 폐 질환을 앓은 적은 없고 이번이 처음이다. 말은 문장으로 할 수 있으나 숨이 차 중간에 쉰다. 기관은 정중앙에 있고 목정맥은 늘어나 있지 않다. 오른쪽 가슴의 호흡음이 감소하고 타진에서 과공명음이 난다. 가슴 X선에서 오른쪽 폐문 높이에서 폐 가장자리와 가슴벽 사이가 3.5 cm 떨어져 있고 종격동 이동은 없다. 가장 적절한 치료는? A. 산소 투여 후 관찰 B. 외래 추적 관찰 C. 흉관 삽입술 D. 흉강경 기포절제술 E. 제2늑간 바늘 감압 처음 생긴 일차 자발기흉이지만 크고(폐문 높이 3.5 cm) 빈맥·빈호흡·저산소가 있어 관찰만으로는 부족하며 배액이 필요하다. 긴장성 기흉의 징후는 없으므로 흉관을 넣는다."
+  },
+  {
+   "id": "kmle-2026-2151",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "Six Hours of Pounding Heartbeat Then Confusion and Cold Sweaty Skin in a Man in His Mid-seventies with Only High Blood Pressure",
+   "tags": [
+    "atrial-fibrillation",
+    "hemodynamic-instability",
+    "cardioversion"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-14",
+   "path": "content/kmle/2026/kmle-2026-2151.md",
+   "snippet": "74세 남자가 6시간 전부터 가슴이 심하게 두근거리고 어지러워 응급실에 왔다. 오는 동안 숨이 점점 차졌고, 가족은 한 시간 전부터 말을 느리게 하고 엉뚱한 대답을 한다고 한다. 고혈압으로 암로디핀을 먹고 있으며 항응고제나 다른 약은 먹지 않는다. 흉통은 없었다. 진찰에서 오늘 날짜를 대지 못하고, 피부는 차고 축축하다. 목정맥이 약간 늘어나 있고 양쪽 폐 아래쪽에서 수포음이 들린다. 심잡음은 없고 팔다리 근력은 대칭이다. 모",
+   "text": "Cardiology Six Hours of Pounding Heartbeat Then Confusion and Cold Sweaty Skin in a Man in His Mid-seventies with Only High Blood Pressure atrial-fibrillation hemodynamic-instability cardioversion KMLE 2026 / Claude 74세 남자가 6시간 전부터 가슴이 심하게 두근거리고 어지러워 응급실에 왔다. 오는 동안 숨이 점점 차졌고, 가족은 한 시간 전부터 말을 느리게 하고 엉뚱한 대답을 한다고 한다. 고혈압으로 암로디핀을 먹고 있으며 항응고제나 다른 약은 먹지 않는다. 흉통은 없었다. 진찰에서 오늘 날짜를 대지 못하고, 피부는 차고 축축하다. 목정맥이 약간 늘어나 있고 양쪽 폐 아래쪽에서 수포음이 들린다. 심잡음은 없고 팔다리 근력은 대칭이다. 모니터 리듬 심전도는 그림과 같다. 가장 적절한 치료는? A. 동기화 심율동전환 B. 아미오다론 정맥 주사 C. 딜티아젬 정맥 주사 D. 에스몰롤 정맥 주사 E. 디곡신 정맥 주사 빠른 심실 반응을 동반한 심방세동이 저혈압·의식 변화·폐부종을 일으킨 불안정 상태이므로 약물로 심박수를 늦추기보다 즉시 동기화 심율동전환을 한다."
+  },
+  {
+   "id": "paper-2026-1049",
+   "type": "paper",
+   "unit": "",
+   "topic": "Structural Biology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Research square",
+   "confidence": "medium",
+   "date": "2026-12-13",
+   "path": "content/papers/2026/2026-12-13_paper-2026-1049_biallelic_borcs7_truncation_in_childhood_neurodegeneration_w.md",
+   "snippet": "Title Biallelic BORCS7 truncation in childhood neurodegeneration with impaired lysosome positioning Authors Cirak Sebahattin, Mamontova Evgeniya, Atigbire Paul, Daimagüler Hülya Sevcan, Ardicli Didem, Orhan Diclehan, Keren Kaplan Tal, Willi",
+   "text": "Structural Biology scraped pubmed PubMed / Research square Title Biallelic BORCS7 truncation in childhood neurodegeneration with impaired lysosome positioning Authors Cirak Sebahattin, Mamontova Evgeniya, Atigbire Paul, Daimagüler Hülya Sevcan, Ardicli Didem, Orhan Diclehan, Keren Kaplan Tal, Williamson Chad D, et al. Journal / DOI Research square · DOI: 10.21203/rs.3.rs 11967562/v1 · PMID: 43177955 https://pubmed.ncbi.nlm.nih.gov/43177955/ Abstract BORC directs lysosomes to the cell periphery and into axons. We describe a recessive form of childhood neurodegeneration associated with a truncation that removes the last 24 residues of BORCS7. We examined the child, reviewed his serial brain imaging and muscle histopathology, and tested segregation of the variant in his parents. Cell assays measured lysosome positioning, and recombinant purifications assessed subunit recovery. We compared the wild type and truncated complexes using AlphaFold 3 and six 20 ns molecular dynamics simulations, mapped endosomal crosslinks to the deleted segment, and compared the child's phenotype with those of other BORC disorders. The boy developed hypotonia in infancy, followed by profound developmental impairment, refractory epilepsy, microcephaly, visual impairment and spastic quadriparesis. Early MRI showed a small cerebellum and pons. Serial imaging documented progressive cerebral and white matter volume loss and mild additional cerebellar atrophy. He was homozygous for BORCS7 c.247C T, p.(Gln83Ter), and both parents were heterozygous. In three paired transfections of BORCS7 knockout HeLa cells, the peripheral LAMP1 fraction was higher with full length BORCS7 than with BORCS7(1 82) at the expression levels achieved. Truncated BORCS7 was less abundant than full length BORCS7 in HEK293T cells and was recovered in smaller amounts from recombinant complexes. Structural models placed the deleted segment alongside BORCS5 and BLOC1S2. In published data from human endosomes, a crosslink joined BORCS7 Lys106 in this segment to BORCS5 Lys189. Segregation of p.Gln83Ter in this family and the lysosome positioning results in knockout cells support BORCS7 related childhood neurodegeneration as an autosomal recessive disorder of organelle transport. Mice carrying a distinct recessive Borcs7 truncation develop dystrophic axonopathy, providing independent genetic evidence for a role of Borcs7 in axonal maintenance. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1048",
+   "type": "paper",
+   "unit": "",
+   "topic": "Laboratory Medicine",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Sensors (Basel, Switzerland)",
+   "confidence": "medium",
+   "date": "2026-12-13",
+   "path": "content/papers/2026/2026-12-13_paper-2026-1048_feature_isolation_and_composite_weighting_based_partial_doma.md",
+   "snippet": "Title Feature Isolation and Composite Weighting Based Partial Domain Adaptation Fault Diagnosis Method for Rotating Machinery Authors Dong Yunjia, Feng Xiaoen, Lei Mingjia, Li Yuqing Journal / DOI Sensors (Basel, Switzerland) · DOI: 10.3390",
+   "text": "Laboratory Medicine scraped pubmed PubMed / Sensors (Basel, Switzerland) Title Feature Isolation and Composite Weighting Based Partial Domain Adaptation Fault Diagnosis Method for Rotating Machinery Authors Dong Yunjia, Feng Xiaoen, Lei Mingjia, Li Yuqing Journal / DOI Sensors (Basel, Switzerland) · DOI: 10.3390/s26237724 · PMID: 43177309 https://pubmed.ncbi.nlm.nih.gov/43177309/ Abstract Partial domain adaptation (PDA) fault diagnosis for rotating machinery has gained growing attention, where target domain measured signals contain only partial source domain fault types. Mainstream weighting based PDA diagnosis methods cannot explicitly separate shared and private classes in the feature space, causing feature confusion and ambiguous identification boundaries. To address this issue, this paper proposes to separate the shared classes and the private classes in the feature space by designing a plug and play feature norm constraint, and a novel PDA fault diagnosis method based on feature isolation and composite weighting is established. Specifically, the feature norm constraint expects the shared and private classes to have different feature norms so that they can be located in different regions of the feature space geometrically. Furthermore, a composite weighting scheme that accounts for both domain level and feature level similarities is designed to facilitate accurate domain adaptation and robust feature isolation. The effectiveness of the proposed method is validated through two public laboratory gearbox benchmark datasets covering gear, bearing, and shaft health states. It achieves a statistically significant 8.35% improvement in diagnostic accuracy in Case I and comparable diagnostic accuracy to the strongest baseline in Case II, with lower rates of misclassification to shared or private classes. Further analysis demonstrates that the proposed method can distinctly separate shared and private features as expected and align shared class features across domains accurately. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1047",
+   "type": "paper",
+   "unit": "",
+   "topic": "Hematology-Oncology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Journal of orthopaedic surgery (Hong Kong)",
+   "confidence": "medium",
+   "date": "2026-12-13",
+   "path": "content/papers/2026/2026-12-13_paper-2026-1047_fracture_sites_and_orthopaedic_management_in_multiple_myelom.md",
+   "snippet": "Title Fracture sites and orthopaedic management in multiple myeloma: A single centre retrospective study Authors Hayakawa Katsuya, Amikura Takahito, Fujita Megumi, Ikezawa Hiroko, Inokuchi Wataru Journal / DOI Journal of orthopaedic surgery",
+   "text": "Hematology-Oncology scraped pubmed PubMed / Journal of orthopaedic surgery (Hong Kong) Title Fracture sites and orthopaedic management in multiple myeloma: A single centre retrospective study Authors Hayakawa Katsuya, Amikura Takahito, Fujita Megumi, Ikezawa Hiroko, Inokuchi Wataru Journal / DOI Journal of orthopaedic surgery (Hong Kong) · DOI: 10.1177/10225536261517065 · PMID: 43177893 https://pubmed.ncbi.nlm.nih.gov/43177893/ Abstract PurposeTo describe the skeletal distribution of fractures and impending fractures in patients with multiple myeloma (MM) and the local treatment recorded at each site.MethodsWe reviewed patients treated for MM at one centre between February 2018 and March 2023 who had a fracture related registration and a documented skeletal site. Two orthopaedic surgeons independently counted fractured vertebrae on available images. One assessed fracture cause on MRI. Sites and treatments were counted per patient.ResultsAmong 56 patients (median age 73.5 years), 53 (94.6%) had vertebral fractures, including two registered only for a limb lesion. MRI assessment attributed vertebral fractures to myeloma in 47 patients and to osteoporosis in six. Of the 47, 32 had at least three myeloma related fractured vertebrae. Agreement on 1 2 versus ≥3 fractured vertebrae of any cause was 83.3% (40/48, κ = 0.67). Spinal support was documented in 32/53 patients with vertebral fractures (60.4%). Three patients had received radiotherapy, with palliative spinal fields confirmed in two. One patient underwent two level balloon kyphoplasty during the study period. Seven patients had long bone or clavicular lesions. Two completed femoral fractures and one impending femoral fracture were treated with intramedullary nailing. The four fractures of the humerus, clavicle or radius were managed nonoperatively.ConclusionIn this fracture selected cohort, spinal image review revealed multilevel involvement even in patients registered only for a limb lesion. Spinal support was the most frequent local treatment, and femoral stabilisation included one impending fracture. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1046",
+   "type": "paper",
+   "unit": "",
+   "topic": "Nephrology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Journal of diabetes investigation",
+   "confidence": "medium",
+   "date": "2026-12-13",
+   "path": "content/papers/2026/2026-12-13_paper-2026-1046_real_world_characteristics_and_laboratory_trajectories_in_pa.md",
+   "snippet": "Title Real world characteristics and laboratory trajectories in patients with chronic kidney disease and type 2 diabetes initiating finerenone in Japan: J DREAMS database study Authors Ohsugi Mitsuru, Bouchi Ryotaro, Yoshikawa Ryan Kanae, O",
+   "text": "Nephrology scraped pubmed PubMed / Journal of diabetes investigation Title Real world characteristics and laboratory trajectories in patients with chronic kidney disease and type 2 diabetes initiating finerenone in Japan: J DREAMS database study Authors Ohsugi Mitsuru, Bouchi Ryotaro, Yoshikawa Ryan Kanae, Okami Suguru, Yamashita Satoshi, Ueki Kohjiro Journal / DOI Journal of diabetes investigation · DOI: 10.1111/jdi.70517 · PMID: 43177896 https://pubmed.ncbi.nlm.nih.gov/43177896/ Abstract Using Japan Diabetes compREhensive database project based on an Advanced electronic Medical record System (J DREAMS) database, we characterized patients with chronic kidney disease (CKD) and Type 2 diabetes mellitus (T2DM) initiating finerenone and described long term laboratory trajectories using linear mixed effects models. Finerenone initiators (n = 671) frequently had complications and advanced stage renal disease, and used sodium glucose cotransporter 2 inhibitors, glucagon like peptide 1 receptor agonists, and renin angiotensin system inhibitors. In 578 finerenone initiators excluding patients with end stage kidney disease, non diabetic kidney disease, or estimated glomerular filtration rate (eGFR) ≥90 mL/min/1.73 m2, pre post initiation difference in eGFR slope was 1.30 mL/min/1.73 m2/year (95% confidence interval: 0.56, 2.04). The ratio of urinary albumin to creatinine ratio relative to the initiation decreased at 12 months (change: 0.200 [ 0.387, 0.013]). Post initiation, the mean serum potassium increased by <0.2 mmol/L. Finerenone constituted multilayered therapy in patients with comorbidities and advanced renal impairment. Laboratory trajectories resembled those in clinical trials, albeit without causality related inferences. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1045",
+   "type": "paper",
+   "unit": "",
+   "topic": "Infectious Disease",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / PHAGE (New Rochelle, N.Y.)",
+   "confidence": "medium",
+   "date": "2026-12-13",
+   "path": "content/papers/2026/2026-12-13_paper-2026-1045_bacteriophages_at_the_renal_allograft_infection_interface_wh.md",
+   "snippet": "Title Bacteriophages at the Renal Allograft Infection Interface: Where We Are and Where We Are Headed Authors Chancharoenthana Wiwat, Kamolratanakul Supitcha, Traitanon Opas, Leelahavanichkul Asada, Tasanarong Adis Journal / DOI PHAGE (New ",
+   "text": "Infectious Disease scraped pubmed PubMed / PHAGE (New Rochelle, N.Y.) Title Bacteriophages at the Renal Allograft Infection Interface: Where We Are and Where We Are Headed Authors Chancharoenthana Wiwat, Kamolratanakul Supitcha, Traitanon Opas, Leelahavanichkul Asada, Tasanarong Adis Journal / DOI PHAGE (New Rochelle, N.Y.) · DOI: 10.1177/26416549261492864 · PMID: 43177950 https://pubmed.ncbi.nlm.nih.gov/43177950/ Abstract Recurrent urinary tract infections (rUTIs) increasingly due to multidrug resistant organisms affect up to half of kidney transplant recipients (KTRs) in the first year and are associated with eGFR decline, rejection, and reduced graft survival. Bacteriophages (phages) offer targeted, microbiome sparing activity with biofilm penetration and antibiotic synergy that directly address transplant specific challenges. In this narrative review (search through May 2025), we synthesize evidence spanning clinical reports, mechanistic work, and the emerging regulatory framework. Case series and compassionate use cohorts show feasibility and safety of personalized phage therapy, with clinical improvement in 77% and microbiological eradication in 61% of difficult infections; randomized data outside transplantation support safety but emphasize the need for pathogen matching. Route selection is pivotal: intravesical delivery achieves high local titers with low systemic immunogenicity for bladder dominant disease, whereas intravenous phage is suited to bacteremia/upper tract infection. Regulatory momentum includes the European Pharmacopoeia general chapter 5.31 (2024) and an actively recruiting randomized KTR trial (NCT06409819). To transition from promise to practice, forthcoming trials should preplan phage antibiotic synergy, integrate immunogenicity monitoring for prolonged IV use, and adopt graft centric endpoints (UTI free and antibiotic free days, eGFR slope, and rejection). Phages represent a rational, repeatable adjunct to protect allograft function amid escalating antimicrobial resistance and deserve rigorous evaluation in KTRs. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1044",
+   "type": "paper",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / BioFactors (Oxford, England)",
+   "confidence": "medium",
+   "date": "2026-12-13",
+   "path": "content/papers/2026/2026-12-13_paper-2026-1044_revisiting_stress_granules_in_cardiovascular_disease_mechani.md",
+   "snippet": "Title Revisiting Stress Granules in Cardiovascular Disease: Mechanistic Insights and Therapeutic Potential Authors Li Xuan, Xi Ruoyao, Yu Yi, Qian Lu, Yang Jing, Xiong Yuyan Journal / DOI BioFactors (Oxford, England) · DOI: 10.1002/biof.701",
+   "text": "Cardiology scraped pubmed PubMed / BioFactors (Oxford, England) Title Revisiting Stress Granules in Cardiovascular Disease: Mechanistic Insights and Therapeutic Potential Authors Li Xuan, Xi Ruoyao, Yu Yi, Qian Lu, Yang Jing, Xiong Yuyan Journal / DOI BioFactors (Oxford, England) · DOI: 10.1002/biof.70183 · PMID: 43177882 https://pubmed.ncbi.nlm.nih.gov/43177882/ Abstract Stress granules (SGs) are dynamic, membraneless cytoplasmic ribonucleoprotein condensates that assemble rapidly in response to various cellular stresses. Under physiological stress conditions, SGs generally serve cytoprotective roles by regulating mRNA triage, maintaining proteostasis, and modulating key signaling pathways. However, accumulating evidence suggests that dysregulated SG dynamics are associated with the pathogenesis of cardiovascular diseases (CVDs), although the underlying causal mechanisms remain incompletely understood. In the cardiovascular system, SGs are formed in cardiomyocytes, endothelial cells, vascular smooth muscle cells, fibroblasts, and macrophages in response to oxidative stress, hypoxia, and inflammation, which are key pathophysiological features of ischemia reperfusion injury, atherosclerosis, heart failure, diabetic vascular complications, myocardial infarction, stroke, and pulmonary hypertension. Notably, SGs exhibit context dependent, cell type specific, and stage specific functions. During acute stress, SGs promote cell survival by suppressing apoptosis, attenuating inflammation, buffering oxidative stress, and preserving mitochondrial function and angiogenic capacity. In contrast, persistent, or aberrant SG assembly has been associated with maladaptive remodeling, chronic inflammation, cellular senescence, defective efferocytosis, and atherosclerotic plaque progression. This review provides an updated overview of the molecular mechanisms governing SG biogenesis and function, and highlights their roles in regulating key cellular processes, including apoptosis, oxidative stress, inflammation, mitochondrial dysfunction, and angiogenesis in cardiovascular contexts. Importantly, we critically evaluate the current evidence, distinguish findings supported by cardiovascular studies from those extrapolated from other biological systems, and discuss the limitations and translational implications of existing research. Finally, we address current translational challenges, including the difficulty of distinguishing adaptive from pathological SGs, the context dependent effects of SG modulation, and the limited availability of human cardiovascular evidence, and discuss future perspectives for SG targeted interventions in CVDs. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
   {
    "id": "cn.gi.dysphagia.localize-first-test",
    "type": "concept",
