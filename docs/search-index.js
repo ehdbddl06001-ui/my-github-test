@@ -5,12 +5,12 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4904,
+  "total": 4905,
   "byType": {
    "kmle": 2128,
+   "concept": 287,
    "paper": 1049,
    "imaging": 1005,
-   "concept": 286,
    "structbio": 11,
    "reasoning": 4,
    "usmle": 330,
@@ -25,8 +25,8 @@ window.MEDKOS_INDEX = {
    "Pediatrics": 259,
    "순환기": 191,
    "Obstetrics & Gynecology": 190,
+   "Neurology": 164,
    "Psychiatry": 164,
-   "Neurology": 163,
    "Pathology": 162,
    "Rheumatology": 158,
    "Endocrinology": 145,
@@ -93,7 +93,7 @@ window.MEDKOS_INDEX = {
   },
   "byConfidence": {
    "high": 3442,
-   "medium": 1458,
+   "medium": 1459,
    "low": 4
   },
   "tagCount": 5748
@@ -386,6 +386,20 @@ window.MEDKOS_INDEX = {
    "path": "content/kmle/2026/kmle-2026-2151.md",
    "snippet": "74세 남자가 6시간 전부터 가슴이 심하게 두근거리고 어지러워 응급실에 왔다. 오는 동안 숨이 점점 차졌고, 가족은 한 시간 전부터 말을 느리게 하고 엉뚱한 대답을 한다고 한다. 고혈압으로 암로디핀을 먹고 있으며 항응고제나 다른 약은 먹지 않는다. 흉통은 없었다. 진찰에서 오늘 날짜를 대지 못하고, 피부는 차고 축축하다. 목정맥이 약간 늘어나 있고 양쪽 폐 아래쪽에서 수포음이 들린다. 심잡음은 없고 팔다리 근력은 대칭이다. 모",
    "text": "Cardiology Six Hours of Pounding Heartbeat Then Confusion and Cold Sweaty Skin in a Man in His Mid-seventies with Only High Blood Pressure atrial-fibrillation hemodynamic-instability cardioversion KMLE 2026 / Claude 74세 남자가 6시간 전부터 가슴이 심하게 두근거리고 어지러워 응급실에 왔다. 오는 동안 숨이 점점 차졌고, 가족은 한 시간 전부터 말을 느리게 하고 엉뚱한 대답을 한다고 한다. 고혈압으로 암로디핀을 먹고 있으며 항응고제나 다른 약은 먹지 않는다. 흉통은 없었다. 진찰에서 오늘 날짜를 대지 못하고, 피부는 차고 축축하다. 목정맥이 약간 늘어나 있고 양쪽 폐 아래쪽에서 수포음이 들린다. 심잡음은 없고 팔다리 근력은 대칭이다. 모니터 리듬 심전도는 그림과 같다. 가장 적절한 치료는? A. 동기화 심율동전환 B. 아미오다론 정맥 주사 C. 딜티아젬 정맥 주사 D. 에스몰롤 정맥 주사 E. 디곡신 정맥 주사 빠른 심실 반응을 동반한 심방세동이 저혈압·의식 변화·폐부종을 일으킨 불안정 상태이므로 약물로 심박수를 늦추기보다 즉시 동기화 심율동전환을 한다."
+  },
+  {
+   "id": "cn.neuro.me-cfs.pem-iom-diagnosis",
+   "type": "concept",
+   "unit": "",
+   "topic": "Neurology",
+   "subtopic": "ME/CFS — 활동 뒤 악화가 진단의 중심이다",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-12-14",
+   "path": "content/concepts/neurology/cn.neuro.me-cfs.pem-iom-diagnosis.md",
+   "snippet": "판단 — 왜 증상 양상으로 진단하는가 근육통성 뇌척수염/만성피로증후군(myalgic encephalomyelitis/chronic fatigue syndrome, ME/CFS)에는 간단한 진단 검사가 없다. 면역 · 자율신경 · 시상하부 뇌하수체 부신 축 · 뇌 영상에서 보고된 변화는 일관되지 않아 진단에 쓰지 못한다 [[harrison 22: 461장 p.3649]]. 그래서 여러 증례 정의에 공통으로 들어 있던 세 증상 —",
+   "text": "Neurology ME/CFS — 활동 뒤 악화가 진단의 중심이다 근육통성 뇌척수염/만성피로증후군(myalgic encephalomyelitis/chronic fatigue syndrome, ME/CFS) 판단 — 왜 증상 양상으로 진단하는가 근육통성 뇌척수염/만성피로증후군(myalgic encephalomyelitis/chronic fatigue syndrome, ME/CFS)에는 간단한 진단 검사가 없다. 면역 · 자율신경 · 시상하부 뇌하수체 부신 축 · 뇌 영상에서 보고된 변화는 일관되지 않아 진단에 쓰지 못한다 [[harrison 22: 461장 p.3649]]. 그래서 여러 증례 정의에 공통으로 들어 있던 세 증상 — 병 전 활동을 못 하게 하는 피로, 수면 문제, 활동 뒤 악화(postexertional malaise, PEM) — 을 뼈대로 한 2015년 미국의학원(Institute of Medicine) 기준을 쓴다 [[harrison 22: 461장 p.3649]]. 활동 뒤 악화는 병 전에는 문제없던 신체 · 정서 · 정신 활동이 일으키는 증상의 재발이고, 하루 넘게 때로는 몇 주 이어진다. 지속되는 피로와 함께 이 병의 특징(hallmark)이다 [[harrison 22: 461장 p.3649]]. 가르는 소견 — 병력에서 찾는 것 활동 뒤 악화는 환자가 활동과 재발의 관계를 알아채지 못해 놓치기 쉽다. 병 전과 견준 지금의 활동량, 병 전만큼 움직이면 어떻게 되는지, 회복에 얼마나 걸리는지를 묻는다. 진료실에서는 멀쩡해 보이다가 진료에 든 무리로 뒤에 재발하기도 한다 [[harrison 22: 461장 p.3650]]. 인지 장애는 생각 · 집중이 어렵다는 호소(흔히 「머리에 안개가 낀 듯」)이고, 기립못견딤(orthostatic intolerance)을 보려고 진찰에 기립빈맥증후군(postural orthostatic tachycardia syndrome)의 기대어 서기 검사(lean test)를 넣는다 [[harrison 22: 461장 p.3650]]. 발병은 하루~일주일 사이 갑자기일 수도 서서히일 수도 있다. 감염이 계기로 꼽히기도 하지만 계기를 모르는 일도 잦다 [[harrison 22: 461장 p.3650]]. 기준 밖 증상(부종 없는 관절통 · 근육통 · 새 두통 · 인후통 · 압통 있는 림프절 · 빛 · 소리 과민 · 술을 못 견딤)이 흔해 환자마다 모습이 다르다 [[harrison 22: 461장 p.3650]]. 선택 — 진단 뒤의 관리 승인된 치료약은 없지만, 진단을 받고 가장 힘든 증상을 겨냥한 개별 계획을 세우는 것만으로 도움이 된다. 수면 장애와 통증은 비약물 요법이나 약으로 나아질 수 있다 [[harrison 22: 461장 p.3650]]. 약은 보통보다 낮은 용량에서 시작해 천천히 올린다 — 이 환자들은 약에 더 민감하다고 보고된다. 마약성 진통제는 피한다 [[harrison 22: 461장 p.3650]]. 아시클로버 · 플루드로코르티손 · 모다피닐 · 정맥 면역글로불린은 대조 시험에서 뚜렷한 이득이 확립되지 않았고, 리툭시맙은 큰 이중눈가림 시험에서 효과가 없었다 [[harrison 22: 461장 p.3650]]. 권고와 예외 대부분 얼마간 좋아진 뒤 안정되지만 병 전 기능으로 돌아가는 일은 드물다. 기능이 계속 떨어지면 다른 병을 평가하고, 정해진 간격으로 다시 본다 [[harrison 22: 461장 p.3651]]. 상담은 환자와 가족이 만성 질환에 적응하도록 돕고, 물리 · 작업치료사는 힘을 아끼는 방법과 필요한 보조 수단(오래 걷거나 서야 할 때의 휠체어 등)을 찾아 준다 [[harrison 22: 461장 p.3651]]. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 461장 p.3649~3651)"
   },
   {
    "id": "paper-2026-1049",
