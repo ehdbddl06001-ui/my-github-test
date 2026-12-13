@@ -5,11 +5,11 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4901,
+  "total": 4904,
   "byType": {
    "kmle": 2128,
    "paper": 1049,
-   "imaging": 1002,
+   "imaging": 1005,
    "concept": 286,
    "structbio": 11,
    "reasoning": 4,
@@ -23,8 +23,8 @@ window.MEDKOS_INDEX = {
    "Nephrology": 295,
    "Infectious Disease": 269,
    "Pediatrics": 259,
+   "순환기": 191,
    "Obstetrics & Gynecology": 190,
-   "순환기": 188,
    "Psychiatry": 164,
    "Neurology": 163,
    "Pathology": 162,
@@ -92,7 +92,7 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3439,
+   "high": 3442,
    "medium": 1458,
    "low": 4
   },
@@ -488,6 +488,63 @@ window.MEDKOS_INDEX = {
    "path": "content/papers/2026/2026-12-13_paper-2026-1044_revisiting_stress_granules_in_cardiovascular_disease_mechani.md",
    "snippet": "Title Revisiting Stress Granules in Cardiovascular Disease: Mechanistic Insights and Therapeutic Potential Authors Li Xuan, Xi Ruoyao, Yu Yi, Qian Lu, Yang Jing, Xiong Yuyan Journal / DOI BioFactors (Oxford, England) · DOI: 10.1002/biof.701",
    "text": "Cardiology scraped pubmed PubMed / BioFactors (Oxford, England) Title Revisiting Stress Granules in Cardiovascular Disease: Mechanistic Insights and Therapeutic Potential Authors Li Xuan, Xi Ruoyao, Yu Yi, Qian Lu, Yang Jing, Xiong Yuyan Journal / DOI BioFactors (Oxford, England) · DOI: 10.1002/biof.70183 · PMID: 43177882 https://pubmed.ncbi.nlm.nih.gov/43177882/ Abstract Stress granules (SGs) are dynamic, membraneless cytoplasmic ribonucleoprotein condensates that assemble rapidly in response to various cellular stresses. Under physiological stress conditions, SGs generally serve cytoprotective roles by regulating mRNA triage, maintaining proteostasis, and modulating key signaling pathways. However, accumulating evidence suggests that dysregulated SG dynamics are associated with the pathogenesis of cardiovascular diseases (CVDs), although the underlying causal mechanisms remain incompletely understood. In the cardiovascular system, SGs are formed in cardiomyocytes, endothelial cells, vascular smooth muscle cells, fibroblasts, and macrophages in response to oxidative stress, hypoxia, and inflammation, which are key pathophysiological features of ischemia reperfusion injury, atherosclerosis, heart failure, diabetic vascular complications, myocardial infarction, stroke, and pulmonary hypertension. Notably, SGs exhibit context dependent, cell type specific, and stage specific functions. During acute stress, SGs promote cell survival by suppressing apoptosis, attenuating inflammation, buffering oxidative stress, and preserving mitochondrial function and angiogenic capacity. In contrast, persistent, or aberrant SG assembly has been associated with maladaptive remodeling, chronic inflammation, cellular senescence, defective efferocytosis, and atherosclerotic plaque progression. This review provides an updated overview of the molecular mechanisms governing SG biogenesis and function, and highlights their roles in regulating key cellular processes, including apoptosis, oxidative stress, inflammation, mitochondrial dysfunction, and angiogenesis in cardiovascular contexts. Importantly, we critically evaluate the current evidence, distinguish findings supported by cardiovascular studies from those extrapolated from other biological systems, and discuss the limitations and translational implications of existing research. Finally, we address current translational challenges, including the difficulty of distinguishing adaptive from pathological SGs, the context dependent effects of SG modulation, and the limited availability of human cardiovascular evidence, and discuss future perspectives for SG targeted interventions in CVDs. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "imaging-2026-1006",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "ECG reading — long-standing untreated hypertension",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261213T203333Z_일일심전도_2026-12-14_3units_3q_b00a64e5",
+   "confidence": "high",
+   "date": "2026-12-13",
+   "path": "content/imaging/2026/imaging-2026-1006.md",
+   "snippet": "A 57 year old man comes to the physician for a routine examination. He has had high blood pressure for at least 10 years but stopped taking his medication 5 years ago. He has no chest pain or shortness of breath. He does not smoke. His bloo",
+   "text": "순환기 ECG reading — long-standing untreated hypertension opendata usmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261213T203333Z_일일심전도_2026-12-14_3units_3q_b00a64e5 A 57 year old man comes to the physician for a routine examination. He has had high blood pressure for at least 10 years but stopped taking his medication 5 years ago. He has no chest pain or shortness of breath. He does not smoke. His blood pressure is 172/104 mm Hg and pulse is 66/min. The apical impulse is sustained but not displaced. Serum potassium is 4.4 mEq/L. A 12 lead ECG is shown. Which of the following is the most likely finding on echocardiography? A. Concentric thickening of the left ventricular wall B. Dilated left ventricle with reduced ejection fraction C. Thickened right ventricular free wall D. Asymmetric septal thickening with outflow obstruction E. Large pericardial effusion"
+  },
+  {
+   "id": "imaging-2026-1005",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 처치 — 가끔 가슴이 덜컥하는 고령 여성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261213T203333Z_일일심전도_2026-12-14_3units_3q_b00a64e5",
+   "confidence": "high",
+   "date": "2026-12-13",
+   "path": "content/imaging/2026/imaging-2026-1005.md",
+   "snippet": "83세 여자가 몇 주 전부터 가끔 가슴이 덜컥 내려앉는 느낌이 있어 왔다. 어지럼 · 실신 · 가슴 통증 · 숨참은 없고 일상생활에 불편하지 않다고 한다. 고혈압으로 약을 먹고 있다. 혈압 134/78 mmHg 이다. 혈청 칼륨 4.3 mmol/L, 마그네슘 2.1 mg/dL, 갑상선자극호르몬은 정상이다. 심장초음파에서 좌심실 박출률 62 % 이고 벽운동 이상과 판막 질환은 없다. 24시간 홀터 감시에서 심실 기외수축은 전체 ",
+   "text": "순환기 심전도 처치 — 가끔 가슴이 덜컥하는 고령 여성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261213T203333Z_일일심전도_2026-12-14_3units_3q_b00a64e5 83세 여자가 몇 주 전부터 가끔 가슴이 덜컥 내려앉는 느낌이 있어 왔다. 어지럼 · 실신 · 가슴 통증 · 숨참은 없고 일상생활에 불편하지 않다고 한다. 고혈압으로 약을 먹고 있다. 혈압 134/78 mmHg 이다. 혈청 칼륨 4.3 mmol/L, 마그네슘 2.1 mg/dL, 갑상선자극호르몬은 정상이다. 심장초음파에서 좌심실 박출률 62 % 이고 벽운동 이상과 판막 질환은 없다. 24시간 홀터 감시에서 심실 기외수축은 전체 박동의 4 % 였고 연속된 심실빈맥은 없었다. 12유도 심전도는 그림과 같다. 가장 적절한 처치는? A. 영구 심박조율기 삽입 B. 약물 없이 경과 관찰 C. 아미오다론 경구 D. 플레카이나이드 경구 E. 전극도자절제술"
+  },
+  {
+   "id": "imaging-2026-1004",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 판독 — 이틀 전 가슴 통증이 있었던 고령 남성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261213T203333Z_일일심전도_2026-12-14_3units_3q_b00a64e5",
+   "confidence": "high",
+   "date": "2026-12-13",
+   "path": "content/imaging/2026/imaging-2026-1004.md",
+   "snippet": "87세 남자가 이틀 전 아침 20분 동안 가슴을 조이는 통증이 있었다가 저절로 나아 왔다. 지금은 아프지 않다. 고혈압과 이상지질혈증으로 약을 먹고 있다. 혈압 146/82 mmHg, 맥박 72회/분, 산소포화도 96 % 이다. 심음은 규칙적이고 잡음은 없다. 혈청 칼륨 4.2 mmol/L 이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 우심실 비대 B. 고칼륨혈증 C. 전중격 허혈성 T파 역위",
+   "text": "순환기 심전도 판독 — 이틀 전 가슴 통증이 있었던 고령 남성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261213T203333Z_일일심전도_2026-12-14_3units_3q_b00a64e5 87세 남자가 이틀 전 아침 20분 동안 가슴을 조이는 통증이 있었다가 저절로 나아 왔다. 지금은 아프지 않다. 고혈압과 이상지질혈증으로 약을 먹고 있다. 혈압 146/82 mmHg, 맥박 72회/분, 산소포화도 96 % 이다. 심음은 규칙적이고 잡음은 없다. 혈청 칼륨 4.2 mmol/L 이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 우심실 비대 B. 고칼륨혈증 C. 전중격 허혈성 T파 역위 D. 급성 전벽 ST분절상승 심근경색 E. 완전 좌각차단"
   },
   {
    "id": "imaging-2026-1003",
