@@ -1,7 +1,7 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/concepts · content/papers  →  `python pipelines/export_related_web.py`로 재생성
 window.MEDKOS_RELATED = {
- "generated": "2026-12-13",
+ "generated": "2026-12-14",
  "concepts": {
   "cn.allergy.anaphylaxis.im-epinephrine-first": [
    {
@@ -151,6 +151,11 @@ window.MEDKOS_RELATED = {
   ],
   "cn.cardio.cvd-epidemiology.transition-risk-burden": [
    {
+    "id": "paper-2026-1050",
+    "how": "t",
+    "term": "cardiovascular disease"
+   },
+   {
     "id": "paper-2026-0852",
     "how": "t",
     "term": "cardiovascular disease"
@@ -182,11 +187,6 @@ window.MEDKOS_RELATED = {
    },
    {
     "id": "paper-2026-0889",
-    "how": "a",
-    "term": "cardiovascular disease"
-   },
-   {
-    "id": "paper-2026-0985",
     "how": "a",
     "term": "cardiovascular disease"
    }
@@ -1673,14 +1673,6 @@ window.MEDKOS_RELATED = {
     "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"
    ]
   },
-  "paper-2026-0985": {
-   "t": "Artificial intelligence for breast arterial calcification detection on mammography: A systematic review of diagnostic accuracy",
-   "j": "PLOS digital health",
-   "d": "2026-11",
-   "c": [
-    "cn.cardio.cvd-epidemiology.transition-risk-burden"
-   ]
-  },
   "paper-2026-0988": {
    "t": "TSG-01 in the treatment of chronic heart failure in patients with coronary artery disease: A prospective clinical phase IIa trial",
    "j": "Canadian journal of physiology and pharmacology",
@@ -1806,6 +1798,14 @@ window.MEDKOS_RELATED = {
    "t": "Revisiting Stress Granules in Cardiovascular Disease: Mechanistic Insights and Therapeutic Potential",
    "j": "BioFactors (Oxford, England)",
    "d": "2026",
+   "c": [
+    "cn.cardio.cvd-epidemiology.transition-risk-burden"
+   ]
+  },
+  "paper-2026-1050": {
+   "t": "Depot-Specific Associations of Ectopic Fat Deposition With Mortality and Cardiovascular Disease",
+   "j": "Diabetes, obesity & metabolism",
+   "d": "2026-12-13",
    "c": [
     "cn.cardio.cvd-epidemiology.transition-risk-burden"
    ]
