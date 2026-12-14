@@ -1,17 +1,17 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-12-15",
+ "generated": "2026-12-14",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4934,
+  "total": 4935,
   "byType": {
    "usmle": 342,
    "imaging": 1014,
+   "concept": 288,
    "paper": 1057,
    "kmle": 2128,
-   "concept": 287,
    "structbio": 11,
    "reasoning": 4,
    "ailab": 66,
@@ -30,9 +30,9 @@ window.MEDKOS_INDEX = {
    "Pathology": 164,
    "Rheumatology": 158,
    "Endocrinology": 145,
+   "General Surgery": 143,
    "Hematology-Oncology": 143,
    "Orthopedics": 143,
-   "General Surgery": 142,
    "Gastroenterology": 139,
    "Pulmonology": 139,
    "Surgery": 139,
@@ -93,7 +93,7 @@ window.MEDKOS_INDEX = {
   },
   "byConfidence": {
    "high": 3463,
-   "medium": 1467,
+   "medium": 1468,
    "low": 4
   },
   "tagCount": 5765
@@ -509,6 +509,20 @@ window.MEDKOS_INDEX = {
    "path": "content/imaging/2026/imaging-2026-1007.md",
    "snippet": "An 18 month old boy is brought to the emergency department because of cough, wheezing, and poor feeding for 2 days. Three days ago he developed rhinorrhea and nasal congestion; his older sister at day care had a cold last week. The patient ",
    "text": "호흡기 Pulmonology — wheezing toddler after a cold opendata usmle_style dx image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261214T201916Z_일일영상_2026-12-15_6units_6q_b2541bb4 An 18 month old boy is brought to the emergency department because of cough, wheezing, and poor feeding for 2 days. Three days ago he developed rhinorrhea and nasal congestion; his older sister at day care had a cold last week. The patient was born at term and has no history of wheezing. His temperature is 38.1°C (100.6°F), pulse is 148/min, respirations are 46/min, and oxygen saturation is 94% on room air. He has copious nasal secretions, mild subcostal retractions, and diffuse fine crackles with expiratory wheezes bilaterally. Capillary refill is 2 seconds, and he has wet diapers. A chest x ray is shown. Which of the following is the most appropriate next step in management? A. Nebulized albuterol every 4 hours B. Oral dexamethasone C. Intravenous ceftriaxone D. Nasal suctioning and supportive care E. Oral amoxicillin"
+  },
+  {
+   "id": "cn.gs.acute-abdomen.orderly-approach-analgesia-ct",
+   "type": "concept",
+   "unit": "",
+   "topic": "General Surgery",
+   "subtopic": "급성 복통 — 대량 출혈만 바로 수술, 나머진 순서대로",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-12-15",
+   "path": "content/concepts/general-surgery/cn.gs.acute-abdomen.orderly-approach-analgesia-ct.md",
+   "snippet": "판단 — 왜 「순서대로」가 먼저인가 아무리 아파 보여도 순서 있는 접근을 버려야 할 만큼 급한 복부 질환은 드물다. 예외는 대량 복강 내 출혈뿐이고, 그 판단에는 몇 분이면 된다 [[harrison 22: 16장 p.112]]. 통증의 세기는 바탕 질환의 중함과 꼭 비례하지 않는다 — 가장 뚜렷한 「급성 복증」이 수술이 필요 없을 수 있고, 가벼운 통증이 수술 대상일 수 있다 [[harrison 22: 16장 p.110]]. ",
+   "text": "General Surgery 급성 복통 — 대량 출혈만 바로 수술, 나머진 순서대로 급성 복통(acute abdominal pain) 판단 — 왜 「순서대로」가 먼저인가 아무리 아파 보여도 순서 있는 접근을 버려야 할 만큼 급한 복부 질환은 드물다. 예외는 대량 복강 내 출혈뿐이고, 그 판단에는 몇 분이면 된다 [[harrison 22: 16장 p.112]]. 통증의 세기는 바탕 질환의 중함과 꼭 비례하지 않는다 — 가장 뚜렷한 「급성 복증」이 수술이 필요 없을 수 있고, 가벼운 통증이 수술 대상일 수 있다 [[harrison 22: 16장 p.110]]. 통증의 위치도 감별을 좁혀 주지만, 병력에서 사건이 일어난 시간 순서가 위치보다 더 중요할 때가 많다 [[harrison 22: 16장 p.112]]. 여자 환자는 정확한 월경력이 필수다. 임신 중에는 장기 위치가 달라지고 백혈구 증가가 생리적 변화일 수 있다 [[harrison 22: 16장 p.112]]. 가르는 소견 — 통증 양상이 말하는 기전 복막 자극의 세기는 닿은 물질의 종류 · 양 · 속도에 달렸다. 적은 양의 무균 산성 위액이 같은 양의 중성 대변보다 훨씬 아프고, 세균 오염은 균이 불어나기 전까지 통증이 약하다 [[harrison 22: 16장 p.110]]. 반동압통(rebound tenderness)은 깊이 누른 손을 갑자기 떼어 확인하지 않는다 — 부드러운 타진이나 기침으로 같은 정보를 더 정확히 얻는다 [[harrison 22: 16장 p.112]]. 골반 복막염은 복부 소견이 거의 없을 수 있어 골반 · 직장 진찰이 필수다. 여기서만 압통이 있어도 천공 충수염 · 게실염 · 난소 낭종 꼬임 같은 수술 적응증일 수 있다 [[harrison 22: 16장 p.112]]. 정상 · 음성 결과의 한계: 정상 장음과 정상 백혈구 수는 교액 · 천공을 배제하지 못한다 [[harrison 22: 16장 p.112]]. 선택 — 검사는 무엇을 말해 주고 무엇을 못 하나 혈액검사는 드문 예외 말고는 진단을 확정하지 못한다. 빈혈은 병력과 합치면 백혈구 수보다 도움이 될 수 있다 [[harrison 22: 16장 p.112]] [[harrison 22: 16장 p.113]]. 혈청 아밀라아제(amylase)는 천공 궤양 · 교액성 장폐색 · 급성 담낭염에서도 올라 수술 필요를 넣지도 빼지도 못한다 [[harrison 22: 16장 p.113]]. 초음파는 커진 담낭 · 담석 · 커진 난소 · 난관 임신을 찾는 데 쓸모가 있다. 복강경(laparoscopy)은 골반 질환 · 급성 충수염 진단에 도움이 되고 원인을 그 자리에서 해결할 수 있다 [[harrison 22: 16장 p.113]]. 대장 폐쇄가 조금이라도 의심되면 경구 바륨을 피한다. 천공이 없는 대장 폐쇄 의심에는 조영 관장이 진단적일 수 있다 [[harrison 22: 16장 p.113]]. 권고와 예외 당뇨병 케톤산증에서 대사 이상을 교정해도 복통이 곧 풀리지 않으면 밑에 깔린 기질 질환을 의심한다 — 급성 충수염 · 장폐색이 케톤산증을 일으킬 수 있다 [[harrison 22: 16장 p.111]]. 면역억제 · 고령 환자는 정상 반응이 없거나 가려져 있다. 항암치료 뒤 골수 억제 환자의 복통 · 발열에서는 호중구감소 장염(typhlitis)을 생각하고 반복 진찰로 수술 필요를 본다 [[harrison 22: 16장 p.111]]. 질환별 수술 적응증과 수액 · 항생제는 이 근거(해리슨 16장)에 없다 — 이 정리본에서는 다루지 않는다. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 16장 p.109~113)"
   },
   {
    "id": "paper-2026-1057",

@@ -1,7 +1,7 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/concepts · content/papers  →  `python pipelines/export_related_web.py`로 재생성
 window.MEDKOS_RELATED = {
- "generated": "2026-12-15",
+ "generated": "2026-12-14",
  "concepts": {
   "cn.allergy.anaphylaxis.im-epinephrine-first": [
    {
@@ -504,6 +504,13 @@ window.MEDKOS_RELATED = {
     "term": "abdominal aortic aneurysm"
    }
   ],
+  "cn.gs.acute-abdomen.orderly-approach-analgesia-ct": [
+   {
+    "id": "paper-2026-0060",
+    "how": "t",
+    "term": "acute abdomen"
+   }
+  ],
   "cn.gs.acute-cholecystitis.grade2-early-lc": [
    {
     "id": "paper-2026-0174",
@@ -893,6 +900,14 @@ window.MEDKOS_RELATED = {
    "c": [
     "cn.pulm.pulmonary-embolism.high-risk-reperfusion",
     "cn.pulm.pulmonary-embolism.intermediate-high-risk-management"
+   ]
+  },
+  "paper-2026-0060": {
+   "t": "Patterns and Outcomes of Surgically Treated Non-traumatic Acute Abdomen in a Teaching Hospital in Nigeria: A 10-Year Retrospective Study",
+   "j": "Cureus",
+   "d": "2026-06",
+   "c": [
+    "cn.gs.acute-abdomen.orderly-approach-analgesia-ct"
    ]
   },
   "paper-2026-0100": {
@@ -1840,6 +1855,7 @@ window.MEDKOS_RELATED = {
   "cn.gi.crohn-disease.distribution-histology-diagnosis": "크론병 — 분포·깊이·육아종으로 궤양성대장염과 가르기",
   "cn.gi.dysphagia.localize-first-test": "연하곤란 — 위치를 먼저 가르고 식도형은 내시경",
   "cn.gs.abdominal-aortic-aneurysm.repair-threshold": "복부대동맥류 — 무증상은 지름·성별, 증상은 크기 무관",
+  "cn.gs.acute-abdomen.orderly-approach-analgesia-ct": "급성 복통 — 대량 출혈만 바로 수술, 나머진 순서대로",
   "cn.gs.acute-cholecystitis.grade2-early-lc": "급성 담석 담낭염 — 등급과 수술 위험이 처치를 정한다",
   "cn.gs.acute-pancreatitis.biliary-etiology-ultrasound": "급성 췌장염 — 원인 찾기의 첫 영상은 복부 초음파",
   "cn.gs.kidney-transplant.rising-creatinine-biopsy": "신장이식 뒤 크레아티닌 상승 — 초음파 다음 생검",

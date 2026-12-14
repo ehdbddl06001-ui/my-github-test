@@ -1,7 +1,7 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/genomics/**/*.md  →  `python pipelines/export_genomics_web.py`로 재생성
 window.GENOMICS = {
- "generated": "2026-12-15",
+ "generated": "2026-12-14",
  "book": {
   "title": "Genomes 5",
   "author": "T. A. Brown",
