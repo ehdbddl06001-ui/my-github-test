@@ -1,51 +1,51 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-12-13",
+ "generated": "2026-12-14",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4905,
+  "total": 4925,
   "byType": {
+   "usmle": 342,
+   "paper": 1057,
    "kmle": 2128,
    "concept": 287,
-   "paper": 1049,
    "imaging": 1005,
    "structbio": 11,
    "reasoning": 4,
-   "usmle": 330,
    "ailab": 66,
    "genomics": 22,
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 396,
+   "Cardiology": 397,
    "Nephrology": 295,
-   "Infectious Disease": 269,
-   "Pediatrics": 259,
+   "Infectious Disease": 270,
+   "Pediatrics": 261,
+   "Obstetrics & Gynecology": 191,
    "순환기": 191,
-   "Obstetrics & Gynecology": 190,
-   "Neurology": 164,
-   "Psychiatry": 164,
-   "Pathology": 162,
+   "Neurology": 165,
+   "Psychiatry": 165,
+   "Pathology": 164,
    "Rheumatology": 158,
    "Endocrinology": 145,
+   "Hematology-Oncology": 143,
    "Orthopedics": 143,
    "General Surgery": 142,
-   "Hematology-Oncology": 142,
    "Gastroenterology": 139,
    "Pulmonology": 139,
-   "Surgery": 137,
+   "Surgery": 139,
    "Dermatology": 135,
    "Ophthalmology": 134,
    "Hematology": 133,
    "산부인과": 115,
-   "Laboratory Medicine": 110,
+   "Laboratory Medicine": 111,
    "호흡기": 66,
    "소화기": 59,
    "소아과": 51,
    "AI 기초": 48,
-   "Physiology": 46,
+   "Physiology": 47,
    "감염": 46,
    "혈액·종양": 44,
    "신경": 43,
@@ -55,21 +55,21 @@ window.MEDKOS_INDEX = {
    "외과": 39,
    "피부과": 38,
    "병리·조직학": 36,
-   "Pharmacology": 34,
-   "Microbiology": 29,
-   "Biochemistry": 28,
+   "Pharmacology": 35,
+   "Microbiology": 30,
+   "Biochemistry": 29,
    "예방의학·역학": 28,
+   "Immunology": 27,
    "근골격·류마티스": 27,
-   "Immunology": 26,
-   "Internal Medicine": 23,
+   "Internal Medicine": 24,
    "유전체학": 22,
    "약리": 21,
    "안과": 20,
    "이비인후과": 20,
    "정신과": 20,
+   "Structural Biology": 14,
    "영상의학": 14,
    "Medical Law": 13,
-   "Structural Biology": 13,
    "Preventive Medicine": 12,
    "Emergency Medicine": 10,
    "Obstetrics and Gynecology": 6,
@@ -92,13 +92,389 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3442,
-   "medium": 1459,
+   "high": 3454,
+   "medium": 1467,
    "low": 4
   },
-  "tagCount": 5748
+  "tagCount": 5765
  },
  "docs": [
+  {
+   "id": "usmle-2026-0356",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Psychiatry",
+   "subtopic": "Stiff Limbs, Drenching Sweat and a Temperature of 40.1 °C Four Days Into Inpatient Treatment for a First Psychotic Episode in a 24-Year-Old Man",
+   "tags": [
+    "neuroleptic-malignant-syndrome",
+    "haloperidol",
+    "serotonin-syndrome-differential",
+    "hyperthermia",
+    "rigidity"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 463장 Psychiatric Disorders; Harrison's Principles of Internal Medicine, 22e. 478장 Heat-Related Illnesses; Gurrera RJ, et al. An international consensus study of neuroleptic malignant syndrome diagnostic criteria using the Delphi method. J Clin Psychiatry. 2011;72:1222-1228)",
+   "confidence": "high",
+   "date": "2026-12-15",
+   "path": "content/usmle/usmle-2026-0356.md",
+   "snippet": "A 24 year old man who was admitted to the psychiatric unit 4 days ago for a first episode of psychosis is evaluated because of fever and confusion. On admission, he had auditory hallucinations and paranoid delusions; intramuscular haloperid",
+   "text": "Psychiatry Stiff Limbs, Drenching Sweat and a Temperature of 40.1 °C Four Days Into Inpatient Treatment for a First Psychotic Episode in a 24-Year-Old Man neuroleptic-malignant-syndrome haloperidol serotonin-syndrome-differential hyperthermia rigidity USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 463장 Psychiatric Disorders; Harrison's Principles of Internal Medicine, 22e. 478장 Heat-Related Illnesses; Gurrera RJ, et al. An international consensus study of neuroleptic malignant syndrome diagnostic criteria using the Delphi method. J Clin Psychiatry. 2011;72:1222-1228) A 24 year old man who was admitted to the psychiatric unit 4 days ago for a first episode of psychosis is evaluated because of fever and confusion. On admission, he had auditory hallucinations and paranoid delusions; intramuscular haloperidol was begun, and the dose was increased on each of the following 2 days because of agitation. Over the past 36 hours, he has become progressively less responsive and has stopped eating. He has received no other medications except acetaminophen today. He has no history of substance use, and he had no surgical procedures or anesthesia during this admission. His vital signs are shown. He is diaphoretic and mute and does not follow commands. The pupils are 4 mm and reactive to light. There is diffuse, uniform resistance to passive movement of all extremities throughout the range of motion. Deep tendon reflexes are 1+ and symmetric; there is no clonus. Bowel sounds are normal. Laboratory results are shown. Which of the following is the most likely diagnosis? A. Serotonin syndrome B. Malignant hyperthermia C. Neuroleptic malignant syndrome D. Anticholinergic toxicity E. Sympathomimetic toxicity 도파민 차단제(haloperidol)를 빠르게 올린 뒤 1~3일에 걸쳐 의식 변화 · 고열 · 납관 같은 전신 강직 · 자율신경 불안정(빈맥 · 변동하는 혈압 · 발한) · 크게 오른 CK 가 생겼다 — 신경이완제 악성 증후군이다. 세로토닌 증후군은 세로토닌 약 노출 뒤 수 시간 안에 생기고 클론누스 · 반사 항진 · 설사가 특징인데, 이 환자는 반사가 낮고 클론누스가 없으며 세로토닌 약을 먹지 않았다."
+  },
+  {
+   "id": "usmle-2026-0355",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Obstetrics & Gynecology",
+   "subtopic": "Painless Bright Red Bleeding That Soaked a Pad at 32 Weeks in a 31-Year-Old With Two Previous Cesarean Deliveries Who Missed Her Mid-Pregnancy Scan",
+   "tags": [
+    "placenta-previa",
+    "third-trimester-bleeding",
+    "digital-exam-contraindicated",
+    "transabdominal-ultrasound"
+   ],
+   "source": "USMLE-style / MedKOS (Cunningham FG, et al. Williams Obstetrics. McGraw Hill — Obstetrical Hemorrhage: Placenta Previa; American College of Obstetricians and Gynecologists. Obstetric Care Consensus No. 7: Placenta Accreta Spectrum. Obstet Gynecol. 2018;132:e259-e275)",
+   "confidence": "high",
+   "date": "2026-12-15",
+   "path": "content/usmle/usmle-2026-0355.md",
+   "snippet": "A 31 year old woman, gravida 3, para 2, at 32 weeks' gestation comes to the labor and delivery unit 1 hour after she noticed bright red vaginal bleeding that soaked one pad. The bleeding started while she was resting and has since slowed to",
+   "text": "Obstetrics & Gynecology Painless Bright Red Bleeding That Soaked a Pad at 32 Weeks in a 31-Year-Old With Two Previous Cesarean Deliveries Who Missed Her Mid-Pregnancy Scan placenta-previa third-trimester-bleeding digital-exam-contraindicated transabdominal-ultrasound USMLE-style / MedKOS (Cunningham FG, et al. Williams Obstetrics. McGraw Hill — Obstetrical Hemorrhage: Placenta Previa; American College of Obstetricians and Gynecologists. Obstetric Care Consensus No. 7: Placenta Accreta Spectrum. Obstet Gynecol. 2018;132:e259-e275) A 31 year old woman, gravida 3, para 2, at 32 weeks' gestation comes to the labor and delivery unit 1 hour after she noticed bright red vaginal bleeding that soaked one pad. The bleeding started while she was resting and has since slowed to spotting. She has no abdominal pain, contractions, or leakage of fluid, and she reports normal fetal movement. She has not had intercourse or trauma. Both previous deliveries were by cesarean section. She moved to the area at 18 weeks' gestation and has not had an ultrasound examination during this pregnancy. Her blood pressure has been normal at all visits. Her vital signs are shown. The abdomen is soft and nontender; the uterus is nontender between palpations, and no contractions are felt. A small amount of dark red blood is on the perineal pad. Laboratory results and a fetal heart rate tracing are shown. Intravenous access is obtained, and blood is sent for crossmatch. Which of the following is the most appropriate next step in management? A. Digital cervical examination B. Pelvic magnetic resonance imaging C. Oxytocin induction of labor D. Emergency cesarean delivery E. Transabdominal ultrasonography 통증 · 자궁 압통 · 수축 없이 갑자기 생긴 선홍색 출혈이고 제왕절개 두 번의 병력이 있어 전치태반을 먼저 의심한다. 산모 · 태아가 안정적이고 32주이므로 즉시 분만할 이유가 없다. 전치태반을 배제하기 전에는 손가락 내진이 대량 출혈을 일으킬 수 있어 금기이므로, 먼저 초음파(경복부, 필요하면 경질)로 태반 위치를 확인한다."
+  },
+  {
+   "id": "usmle-2026-0354",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Pediatrics",
+   "subtopic": "Six Days of High Fever, Red Eyes Without Discharge, Cracked Lips and Puffy Hands in a 3-Year-Old Boy Whose Rapid Strep Test Is Negative",
+   "tags": [
+    "kawasaki-disease",
+    "ivig",
+    "aspirin",
+    "coronary-aneurysm",
+    "fever"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 375장 The Vasculitis Syndromes; McCrindle BW, et al. Diagnosis, treatment, and long-term management of Kawasaki disease: a scientific statement for health professionals from the American Heart Association. Circulation. 2017;135:e927-e999)",
+   "confidence": "high",
+   "date": "2026-12-15",
+   "path": "content/usmle/usmle-2026-0354.md",
+   "snippet": "A 3 year old boy is brought to the physician because of fever up to 40.0 °C (104 °F) for 6 days that has not responded to acetaminophen or ibuprofen. His parents report that he has been very irritable, and both of his eyes became red 4 days",
+   "text": "Pediatrics Six Days of High Fever, Red Eyes Without Discharge, Cracked Lips and Puffy Hands in a 3-Year-Old Boy Whose Rapid Strep Test Is Negative kawasaki-disease ivig aspirin coronary-aneurysm fever USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 375장 The Vasculitis Syndromes; McCrindle BW, et al. Diagnosis, treatment, and long-term management of Kawasaki disease: a scientific statement for health professionals from the American Heart Association. Circulation. 2017;135:e927-e999) A 3 year old boy is brought to the physician because of fever up to 40.0 °C (104 °F) for 6 days that has not responded to acetaminophen or ibuprofen. His parents report that he has been very irritable, and both of his eyes became red 4 days ago. Over the past 2 days, he has developed a rash on his trunk and his hands have become swollen. He attends day care, where several children have had colds. He has received all recommended vaccinations and has no known drug allergies. His vital signs are shown. He is fussy but consolable. There is bilateral conjunctival injection without exudate that spares the area around the iris. The lips are red, dry, and cracked, and the tongue is red with prominent papillae. There is no tonsillar exudate. A single, nontender, 2 cm lymph node is palpable in the right anterior cervical chain. A blanching, maculopapular rash is present over the trunk and groin. The hands and feet are diffusely swollen and red. There is no meningismus or hepatosplenomegaly. Laboratory and imaging results are shown. A throat culture is pending. Which of the following is the most appropriate pharmacotherapy? A. Oral amoxicillin and ibuprofen B. Intravenous immune globulin and aspirin C. Oral prednisolone and aspirin D. Intravenous ceftriaxone and vancomycin E. Oral ibuprofen and observation 5일 이상의 열에 주요 소견 다섯 가지 — 삼출물 없이 홍채 둘레를 비켜 가는 결막 충혈, 입술 · 혀 변화, 다형 발진, 손발 부종 · 홍반, 한쪽 1.5 cm 이상 경부 림프절 — 가 있어 가와사키병이다. 관상동맥이 아직 정상이어도 발열 10일 이내에 정맥 면역글로불린과 아스피린으로 치료해야 관상동맥류를 줄일 수 있다."
+  },
+  {
+   "id": "usmle-2026-0353",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Neurology",
+   "subtopic": "Two Days of Burning Urination in a 36-Year-Old Woman With Generalized Myasthenia Gravis Who Broke Out in Hives the Last Time She Took an Antibiotic",
+   "tags": [
+    "myasthenia-gravis",
+    "drug-exacerbation",
+    "fluoroquinolone",
+    "aminoglycoside",
+    "acute-cystitis",
+    "nitrofurantoin"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 459장 Myasthenia Gravis and Other Diseases of the Neuromuscular Junction; Harrison's Principles of Internal Medicine, 22e. 140장 Urinary Tract Infections: Cystitis, Prostatitis, and Pyelonephritis; Gupta K, et al. International clinical practice guidelines for the treatment of acute uncomplicated cystitis and pyelonephritis in women. Clin Infect Dis. 2011;52:e103-e120)",
+   "confidence": "high",
+   "date": "2026-12-15",
+   "path": "content/usmle/usmle-2026-0353.md",
+   "snippet": "A 36 year old woman comes to the physician because of 2 days of burning on urination, urinary frequency, and urgency. She has had no fever, chills, flank pain, nausea, or vaginal discharge. She has generalized myasthenia gravis diagnosed 3 ",
+   "text": "Neurology Two Days of Burning Urination in a 36-Year-Old Woman With Generalized Myasthenia Gravis Who Broke Out in Hives the Last Time She Took an Antibiotic myasthenia-gravis drug-exacerbation fluoroquinolone aminoglycoside acute-cystitis nitrofurantoin USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 459장 Myasthenia Gravis and Other Diseases of the Neuromuscular Junction; Harrison's Principles of Internal Medicine, 22e. 140장 Urinary Tract Infections: Cystitis, Prostatitis, and Pyelonephritis; Gupta K, et al. International clinical practice guidelines for the treatment of acute uncomplicated cystitis and pyelonephritis in women. Clin Infect Dis. 2011;52:e103-e120) A 36 year old woman comes to the physician because of 2 days of burning on urination, urinary frequency, and urgency. She has had no fever, chills, flank pain, nausea, or vaginal discharge. She has generalized myasthenia gravis diagnosed 3 years ago that has been well controlled with pyridostigmine and azathioprine; her last exacerbation was 18 months ago. She developed hives after taking trimethoprim sulfamethoxazole 2 years ago. She has had one urinary tract infection in the past year. She is sexually active with one male partner and uses an intrauterine device. Her vital signs are shown. There is no ptosis or diplopia with sustained upgaze. Neck flexion and limb strength are normal. There is mild suprapubic tenderness and no costovertebral angle tenderness. Laboratory results are shown. Which of the following is the most appropriate pharmacotherapy? A. Ciprofloxacin B. Gentamicin C. Nitrofurantoin D. Trimethoprim sulfamethoxazole E. Amoxicillin 열 · 옆구리 통증이 없는 단순 방광염이다. 첫 선택 가운데 TMP SMX 는 두드러기 병력으로 피하고, 플루오로퀴놀론 · 아미노글리코사이드는 신경근 접합부 전달을 떨어뜨려 중증근무력증을 악화시키므로 피한다. 신기능이 정상이고 임신이 아니므로 nitrofurantoin 5일 요법이 가장 적절하다."
+  },
+  {
+   "id": "usmle-2026-0352",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Surgery",
+   "subtopic": "Sudden Tearing Chest Pain After a Night of Heavy Drinking and Repeated Retching, With Crackling Skin Above the Collarbones, in a 48-Year-Old Man",
+   "tags": [
+    "boerhaave-syndrome",
+    "esophageal-perforation",
+    "pneumomediastinum",
+    "water-soluble-contrast",
+    "esophagography"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 334장 Diseases of the Esophagus; Brunicardi FC, et al. Schwartz's Principles of Surgery. McGraw Hill — Esophagus: Esophageal Perforation)",
+   "confidence": "high",
+   "date": "2026-12-15",
+   "path": "content/usmle/usmle-2026-0352.md",
+   "snippet": "A 48 year old man is brought to the emergency department 3 hours after the sudden onset of severe pain in the lower chest and upper back. He drank heavily at a party last night and woke this morning with nausea; the pain began during an epi",
+   "text": "Surgery Sudden Tearing Chest Pain After a Night of Heavy Drinking and Repeated Retching, With Crackling Skin Above the Collarbones, in a 48-Year-Old Man boerhaave-syndrome esophageal-perforation pneumomediastinum water-soluble-contrast esophagography USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 334장 Diseases of the Esophagus; Brunicardi FC, et al. Schwartz's Principles of Surgery. McGraw Hill — Esophagus: Esophageal Perforation) A 48 year old man is brought to the emergency department 3 hours after the sudden onset of severe pain in the lower chest and upper back. He drank heavily at a party last night and woke this morning with nausea; the pain began during an episode of forceful retching after several bouts of vomiting. The vomitus was not bloody. He has had no previous chest pain. He has hypertension treated with amlodipine and drinks 4 to 6 beers daily. His vital signs are shown. He is sitting upright and appears uncomfortable. Oxygen saturation is 95% on room air. There is crepitus to palpation over the supraclavicular areas and the base of the neck. Breath sounds are decreased at the left base. Heart sounds are normal without a rub or murmur. Radial pulses and blood pressures are equal in both arms. The abdomen is soft with mild epigastric tenderness and no guarding. Laboratory, electrocardiographic, and x ray results are shown. Intravenous fluids, broad spectrum antibiotics, and analgesics are begun, and the patient is kept on nothing by mouth. Which of the following is the most appropriate next step to confirm the diagnosis? A. Upper endoscopy B. Barium swallow C. Coronary angiography D. Transthoracic echocardiography E. Water soluble contrast esophagography 심한 구토 뒤 갑작스러운 하부 흉통, 목 아래 피하기종, 종격동 공기 · 좌측 흉수, 정상 심전도 · 트로포닌 — 자발 식도 파열(Boerhaave)이 의심된다. 혈역학적으로 안정적이므로 진단 확인을 위해 수용성 조영제 식도 조영술을 한다. 바륨은 새어 나가면 종격동염을 악화시키므로 수용성 조영 검사가 음성일 때 보완으로 쓰고, 내시경은 공기 주입으로 천공을 키울 수 있어 첫 검사가 아니다."
+  },
+  {
+   "id": "usmle-2026-0351",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Internal Medicine",
+   "subtopic": "Forty Minutes of Pounding Heartbeat and Lightheadedness in a 66-Year-Old Man With a Heart Attack Three Years Ago, Whose Tracing Is Shown",
+   "tags": [
+    "ventricular-tachycardia",
+    "wide-complex-tachycardia",
+    "amiodarone",
+    "verapamil-contraindication",
+    "ecg"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 261장 Sustained Ventricular Tachycardia; Panchal AR, et al. Part 3: Adult Basic and Advanced Life Support: 2020 American Heart Association Guidelines for CPR and ECC. Circulation. 2020;142:S366-S468; Al-Khatib SM, et al. 2017 AHA/ACC/HRS Guideline for Management of Patients With Ventricular Arrhythmias and the Prevention of Sudden Cardiac Death. Circulation. 2018;138:e272-e391)",
+   "confidence": "high",
+   "date": "2026-12-15",
+   "path": "content/usmle/usmle-2026-0351.md",
+   "snippet": "A 66 year old man comes to the emergency department because of a pounding heartbeat and lightheadedness that began suddenly 40 minutes ago while he was watching television. He has no chest pain or shortness of breath and has not lost consci",
+   "text": "Internal Medicine Forty Minutes of Pounding Heartbeat and Lightheadedness in a 66-Year-Old Man With a Heart Attack Three Years Ago, Whose Tracing Is Shown ventricular-tachycardia wide-complex-tachycardia amiodarone verapamil-contraindication ecg USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 261장 Sustained Ventricular Tachycardia; Panchal AR, et al. Part 3: Adult Basic and Advanced Life Support: 2020 American Heart Association Guidelines for CPR and ECC. Circulation. 2020;142:S366-S468; Al-Khatib SM, et al. 2017 AHA/ACC/HRS Guideline for Management of Patients With Ventricular Arrhythmias and the Prevention of Sudden Cardiac Death. Circulation. 2018;138:e272-e391) A 66 year old man comes to the emergency department because of a pounding heartbeat and lightheadedness that began suddenly 40 minutes ago while he was watching television. He has no chest pain or shortness of breath and has not lost consciousness. He had an anterior myocardial infarction treated with a stent 3 years ago. He has hypertension and hyperlipidemia. Current medications are aspirin, atorvastatin, metoprolol, and lisinopril. He has never had a similar episode. His vital signs are shown. He is alert and fully oriented and answers questions clearly. Oxygen saturation is 97% on room air. The skin is warm, and capillary refill is less than 2 seconds. Jugular venous pressure is normal. The lungs are clear to auscultation. A rhythm strip is shown; the QRS complexes are 0.16 seconds in duration with a uniform morphology. Laboratory results and previous imaging are shown. Which of the following is the most appropriate next step in management? A. Intravenous amiodarone B. Intravenous verapamil C. Unsynchronized defibrillation D. Carotid sinus massage E. Intravenous magnesium sulfate 심근경색 병력 · 좌심실 박출률 35 % 환자의 넓고 규칙적인 단형 빈맥은 다른 근거가 없는 한 심실빈맥으로 다룬다. 혈압이 유지되고 의식이 또렷하며 폐부종 · 쇼크가 없어 혈역학적으로 안정적이므로 전기 충격이 아니라 정맥 항부정맥제(amiodarone)를 쓴다. verapamil 은 심실빈맥에서 저혈압 · 심정지를 일으킬 수 있어 금기이고, 맥박이 있는 단형 빈맥에 비동기 제세동은 쓰지 않는다."
+  },
+  {
+   "id": "usmle-2026-0350",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Physiology",
+   "subtopic": "Leg Cramps, Craving for Salty Food and a Potassium of 2.8 in a 24-Year-Old Woman With a Low-Normal Blood Pressure Who Denies Vomiting and Takes No Pills",
+   "tags": [
+    "gitelman-syndrome",
+    "ncc",
+    "hypokalemic-metabolic-alkalosis",
+    "hypocalciuria",
+    "hypomagnesemia"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 56장 Fluid and Electrolyte Disturbances; Harrison's Principles of Internal Medicine, 22e. 327장 Polycystic Kidney Disease and Other Inherited Disorders of Tubule Growth and Development; Blanchard A, et al. Gitelman syndrome: consensus and guidance from a KDIGO Controversies Conference. Kidney Int. 2017;91:24-33)",
+   "confidence": "high",
+   "date": "2026-12-15",
+   "path": "content/usmle/usmle-2026-0350.md",
+   "snippet": "A 24 year old woman comes to the physician because of muscle cramps in her legs and fatigue for 6 months. She also reports a craving for salty snacks and occasional tingling around her mouth. She has had no vomiting or diarrhea and does not",
+   "text": "Physiology Leg Cramps, Craving for Salty Food and a Potassium of 2.8 in a 24-Year-Old Woman With a Low-Normal Blood Pressure Who Denies Vomiting and Takes No Pills gitelman-syndrome ncc hypokalemic-metabolic-alkalosis hypocalciuria hypomagnesemia USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 56장 Fluid and Electrolyte Disturbances; Harrison's Principles of Internal Medicine, 22e. 327장 Polycystic Kidney Disease and Other Inherited Disorders of Tubule Growth and Development; Blanchard A, et al. Gitelman syndrome: consensus and guidance from a KDIGO Controversies Conference. Kidney Int. 2017;91:24-33) A 24 year old woman comes to the physician because of muscle cramps in her legs and fatigue for 6 months. She also reports a craving for salty snacks and occasional tingling around her mouth. She has had no vomiting or diarrhea and does not use laxatives, diuretics, or herbal products; she takes no medications. Her body mass index is 22 kg/m2, and her weight has been stable. She runs 5 km three times weekly. Her vital signs are shown. Examination shows no edema. Muscle strength is normal, and deep tendon reflexes are 2+ and symmetric. Laboratory results are shown. A loss of function defect in which of the following is the most likely cause of these findings? A. Na+ K+ 2Cl− cotransporter of the thick ascending limb B. Epithelial Na+ channel of the collecting duct C. Na+/H+ exchanger of the proximal tubule D. Na+ Cl− cotransporter of the distal convoluted tubule E. H+ ATPase of α intercalated cells 정상~낮은 혈압의 저칼륨 대사성 알칼리증에서 소변 염소가 높으니 위장관이 아니라 콩팥으로 염분이 새고, 이뇨제 선별 검사가 음성이므로 유전 세관병증이다. 칼슘뇨가 낮고 마그네슘이 낮은 것은 원위 곡세관의 Na⁺ Cl⁻ 공동수송체(NCC) 기능 상실 — Gitelman 증후군 — 이다. 헨레 고리 두꺼운 오름다리의 NKCC2 이상(Bartter)은 칼슘뇨가 늘어난다."
+  },
+  {
+   "id": "usmle-2026-0349",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Pathology",
+   "subtopic": "Knuckle Pain, a New Diagnosis of Diabetes and Skin That Has Grown Darker Without Sun Exposure in a 54-Year-Old Man With Mildly Raised Liver Enzymes",
+   "tags": [
+    "hereditary-hemochromatosis",
+    "hfe",
+    "hepcidin",
+    "liver-biopsy",
+    "iron-overload"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 426장 Hemochromatosis; Kumar V, Abbas AK, Aster JC. Robbins and Cotran Pathologic Basis of Disease. Elsevier — Liver and Gallbladder: Hemochromatosis)",
+   "confidence": "high",
+   "date": "2026-12-15",
+   "path": "content/usmle/usmle-2026-0349.md",
+   "snippet": "A 54 year old man comes to the physician because of 1 year of aching in both hands and decreased libido. Three months ago, type 2 diabetes mellitus was diagnosed, and metformin was started. His wife says that his skin has become darker over",
+   "text": "Pathology Knuckle Pain, a New Diagnosis of Diabetes and Skin That Has Grown Darker Without Sun Exposure in a 54-Year-Old Man With Mildly Raised Liver Enzymes hereditary-hemochromatosis hfe hepcidin liver-biopsy iron-overload USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 426장 Hemochromatosis; Kumar V, Abbas AK, Aster JC. Robbins and Cotran Pathologic Basis of Disease. Elsevier — Liver and Gallbladder: Hemochromatosis) A 54 year old man comes to the physician because of 1 year of aching in both hands and decreased libido. Three months ago, type 2 diabetes mellitus was diagnosed, and metformin was started. His wife says that his skin has become darker over the past 2 years, although he works indoors. He has never received a blood transfusion and has no history of anemia. He drinks two beers on weekends and does not use illicit drugs. His father died of liver cancer at the age of 63 years. His vital signs are shown. The skin is diffusely gray brown, including unexposed areas. The second and third metacarpophalangeal joints of both hands are tender and mildly swollen. The liver edge is palpable 3 cm below the right costal margin and is firm and nontender. Testes are small. X rays of the hands show joint space narrowing and hook like osteophytes of the second and third metacarpal heads. Laboratory results are shown. A liver biopsy is performed. Which of the following is most likely to be seen on this biopsy specimen? A. Iron granules mainly within Kupffer cells B. Iron granules mainly within periportal hepatocytes C. PAS positive, diastase resistant hepatocyte globules D. Mallory Denk bodies with neutrophil infiltrates E. Copper granules mainly within periportal hepatocytes 철 포화도 82 % · 페리틴 2,150 은 철 과부하다. 수혈 · 빈혈이 없고 간 · 관절(2~3번째 손허리손가락관절 갈고리 뼈곁돌기) · 췌장 · 생식샘 · 피부가 함께 침범됐으며 아버지가 간암으로 사망했다 — 유전 혈색소증이다. HFE 이상으로 헵시딘이 부족해 장의 철 흡수가 늘고, 늘어난 철은 문맥 주위(1구역) 간세포 안에 먼저 쌓인다. 수혈성 · 이차성 과부하는 쿠퍼세포 등 대식세포에 먼저 쌓인다."
+  },
+  {
+   "id": "usmle-2026-0348",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Microbiology",
+   "subtopic": "Lingering Fatigue Two Months After an Episode of Jaundice and Dark Urine in a 32-Year-Old Man With New Male Partners and No Hepatitis Vaccines",
+   "tags": [
+    "hepatitis-b",
+    "serology",
+    "window-period",
+    "anti-hbc-igm",
+    "acute-hepatitis"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 350장 Acute Viral Hepatitis; Terrault NA, et al. Update on prevention, diagnosis, and treatment of chronic hepatitis B: AASLD 2018 hepatitis B guidance. Hepatology. 2018;67:1560-1599)",
+   "confidence": "high",
+   "date": "2026-12-15",
+   "path": "content/usmle/usmle-2026-0348.md",
+   "snippet": "A 32 year old man comes to the physician because of fatigue that has persisted for 2 months. Eight weeks ago, he was seen at an urgent care center for 1 week of nausea, right upper abdominal discomfort, dark urine, and yellow eyes; viral he",
+   "text": "Microbiology Lingering Fatigue Two Months After an Episode of Jaundice and Dark Urine in a 32-Year-Old Man With New Male Partners and No Hepatitis Vaccines hepatitis-b serology window-period anti-hbc-igm acute-hepatitis USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 350장 Acute Viral Hepatitis; Terrault NA, et al. Update on prevention, diagnosis, and treatment of chronic hepatitis B: AASLD 2018 hepatitis B guidance. Hepatology. 2018;67:1560-1599) A 32 year old man comes to the physician because of fatigue that has persisted for 2 months. Eight weeks ago, he was seen at an urgent care center for 1 week of nausea, right upper abdominal discomfort, dark urine, and yellow eyes; viral hepatitis serologies were not obtained at that time. His nausea and jaundice resolved over the next 3 weeks. He has had four new male sexual partners in the past 6 months and uses condoms inconsistently. He does not use injection drugs and drinks alcohol rarely. He has never received a hepatitis A or hepatitis B vaccine. He takes no medications or supplements. His vital signs are shown. There is no scleral icterus. The liver edge is palpable 1 cm below the right costal margin and is nontender. There is no splenomegaly or ascites. Laboratory results are shown. These serologic findings are most consistent with which of the following? A. Chronic hepatitis B infection B. Immunity from hepatitis B vaccination C. Resolved past hepatitis B infection D. Early acute hepatitis B infection E. Window period of acute hepatitis B HBsAg 와 anti HBs 가 모두 음성인데 IgM anti HBc 가 양성이다 — 표면 항원은 사라졌지만 표면 항체가 아직 나오지 않은 급성 B형 간염의 창(window) 시기다. 8주 전 급성 간염 경과, 낮아지는 ALT 와 맞는다. 이 시기에는 IgM anti HBc 만이 최근 감염의 증거다."
+  },
+  {
+   "id": "usmle-2026-0347",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Biochemistry",
+   "subtopic": "Lenses That Slipped Downward in Both Eyes and a Calf Clot After a Sprained Ankle in a Tall 14-Year-Old Boy in a Special Education Class",
+   "tags": [
+    "homocystinuria",
+    "cystathionine-beta-synthase",
+    "ectopia-lentis",
+    "marfan-differential",
+    "thrombosis"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 431장 Inherited Disorders of Amino Acid Metabolism in Adults; Harrison's Principles of Internal Medicine, 22e. 425장 Heritable Disorders of Connective Tissue; Morris AA, et al. Guidelines for the diagnosis and management of cystathionine beta-synthase deficiency. J Inherit Metab Dis. 2017;40:49-74)",
+   "confidence": "high",
+   "date": "2026-12-15",
+   "path": "content/usmle/usmle-2026-0347.md",
+   "snippet": "A 14 year old boy is referred by an ophthalmologist after examination for worsening vision showed that both lenses are displaced downward and inward. Two weeks ago, he developed pain and swelling of the right calf 5 days after spraining his",
+   "text": "Biochemistry Lenses That Slipped Downward in Both Eyes and a Calf Clot After a Sprained Ankle in a Tall 14-Year-Old Boy in a Special Education Class homocystinuria cystathionine-beta-synthase ectopia-lentis marfan-differential thrombosis USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 431장 Inherited Disorders of Amino Acid Metabolism in Adults; Harrison's Principles of Internal Medicine, 22e. 425장 Heritable Disorders of Connective Tissue; Morris AA, et al. Guidelines for the diagnosis and management of cystathionine beta-synthase deficiency. J Inherit Metab Dis. 2017;40:49-74) A 14 year old boy is referred by an ophthalmologist after examination for worsening vision showed that both lenses are displaced downward and inward. Two weeks ago, he developed pain and swelling of the right calf 5 days after spraining his ankle; anticoagulation was started. He has been in a special education class since the third grade because of learning difficulties. He was born at term after an uncomplicated pregnancy. His parents are first cousins and are healthy. He takes no other medications. His vital signs are shown. He is at the 98th percentile for height and the 40th percentile for weight. His arm span exceeds his height. Examination shows fair hair, pectus excavatum, and mild thoracic scoliosis. The joints are not hypermobile, and the skin is not hyperextensible. Cardiac auscultation shows no murmurs or clicks. Laboratory and imaging results are shown. A defect in which of the following proteins is the most likely cause of this patient's condition? A. Fibrillin 1 B. Methylmalonyl CoA mutase C. Cystathionine β synthase D. Lysyl hydroxylase E. Phenylalanine hydroxylase 큰 키 · 긴 팔다리 · 오목가슴은 마르판증후군과 겹치지만, 수정체가 아래 · 안쪽으로 빠졌고 학습 장애가 있으며 젊은 나이에 정맥 혈전이 생겼고 대동맥 뿌리가 정상이다 — 고호모시스테인뇨증(cystathionine β synthase 결핍)이다. 근친 부모는 상염색체 열성 유전과 맞는다. 마르판증후군의 수정체 탈구는 대개 위 · 바깥쪽이고 지능 · 혈전과 무관하다."
+  },
+  {
+   "id": "usmle-2026-0346",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Immunology",
+   "subtopic": "A Second Bout of Meningococcal Meningitis Five Years After the First in a 19-Year-Old College Student Whose Older Brother Had Meningococcal Bacteremia",
+   "tags": [
+    "complement-deficiency",
+    "membrane-attack-complex",
+    "neisseria-meningitidis",
+    "ch50",
+    "ah50"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 362장 Primary Immune Deficiency Diseases; Harrison's Principles of Internal Medicine, 22e. 160장 Meningococcal Infections; Abbas AK, Lichtman AH, Pillai S. Cellular and Molecular Immunology. Elsevier — The Complement System)",
+   "confidence": "high",
+   "date": "2026-12-15",
+   "path": "content/usmle/usmle-2026-0346.md",
+   "snippet": "A 19 year old man comes to the clinic for follow up 4 weeks after discharge from the hospital, where he was treated for meningitis. Blood and cerebrospinal fluid cultures grew Neisseria meningitidis serogroup Y. He had meningococcal meningi",
+   "text": "Immunology A Second Bout of Meningococcal Meningitis Five Years After the First in a 19-Year-Old College Student Whose Older Brother Had Meningococcal Bacteremia complement-deficiency membrane-attack-complex neisseria-meningitidis ch50 ah50 USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 362장 Primary Immune Deficiency Diseases; Harrison's Principles of Internal Medicine, 22e. 160장 Meningococcal Infections; Abbas AK, Lichtman AH, Pillai S. Cellular and Molecular Immunology. Elsevier — The Complement System) A 19 year old man comes to the clinic for follow up 4 weeks after discharge from the hospital, where he was treated for meningitis. Blood and cerebrospinal fluid cultures grew Neisseria meningitidis serogroup Y. He had meningococcal meningitis at the age of 14 years and recovered fully. He received the quadrivalent meningococcal conjugate vaccine at the age of 11 years. He has had no pneumonia, sinus or ear infections requiring antibiotics, skin abscesses, joint pain, or rashes. His older brother had meningococcal bacteremia at the age of 17 years. He is a college student and lives in a dormitory. His vital signs are shown. He is at the 50th percentile for height and weight. Physical examination shows no abnormalities. Laboratory results obtained today are shown. A deficiency of which of the following is the most likely underlying cause of his infections? A. C8 B. C3 C. C2 D. C1 esterase inhibitor E. Bruton tyrosine kinase 다른 감염 없이 수막알균 감염만 반복되고 형제도 같은 감염을 앓았다면 말단 보체(C5~C9, 막공격복합체) 결핍을 먼저 생각한다. CH50 와 AH50 가 모두 측정되지 않는데 C3 · C4 는 정상이므로, 고전 · 대체 경로가 함께 쓰는 뒤쪽(C5~C9) 성분이 빠진 것이다 — 보기 중에서는 C8 이다."
+  },
+  {
+   "id": "usmle-2026-0345",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Pharmacology",
+   "subtopic": "A Platelet Count That Fell From 242,000 to 96,000 and a Swollen Calf on Hospital Day 8 in a 68-Year-Old Man With Diabetic Kidney Disease",
+   "tags": [
+    "heparin-induced-thrombocytopenia",
+    "argatroban",
+    "direct-thrombin-inhibitor",
+    "renal-impairment",
+    "anticoagulation"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 120장 Disorders of Platelets and Vessel Wall; Harrison's Principles of Internal Medicine, 22e. 123장 Antiplatelet, Anticoagulant, and Fibrinolytic Drugs; Cuker A, et al. American Society of Hematology 2018 guidelines for management of venous thromboembolism: heparin-induced thrombocytopenia. Blood Adv. 2018;2:3360-3392)",
+   "confidence": "high",
+   "date": "2026-12-15",
+   "path": "content/usmle/usmle-2026-0345.md",
+   "snippet": "A 68 year old man is evaluated on hospital day 8 because of new swelling and aching of the left calf. He was admitted for community acquired pneumonia, which has responded to intravenous antibiotics, and he has received subcutaneous unfract",
+   "text": "Pharmacology A Platelet Count That Fell From 242,000 to 96,000 and a Swollen Calf on Hospital Day 8 in a 68-Year-Old Man With Diabetic Kidney Disease heparin-induced-thrombocytopenia argatroban direct-thrombin-inhibitor renal-impairment anticoagulation USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 120장 Disorders of Platelets and Vessel Wall; Harrison's Principles of Internal Medicine, 22e. 123장 Antiplatelet, Anticoagulant, and Fibrinolytic Drugs; Cuker A, et al. American Society of Hematology 2018 guidelines for management of venous thromboembolism: heparin-induced thrombocytopenia. Blood Adv. 2018;2:3360-3392) A 68 year old man is evaluated on hospital day 8 because of new swelling and aching of the left calf. He was admitted for community acquired pneumonia, which has responded to intravenous antibiotics, and he has received subcutaneous unfractionated heparin twice daily since admission for thromboembolism prophylaxis. He has type 2 diabetes mellitus and chronic kidney disease attributed to diabetes. He has never received heparin before this admission. He weighs 78 kg. His vital signs are shown. The left calf is 3 cm larger in circumference than the right and is mildly tender; distal pulses are normal. There are no petechiae, bruises, or bleeding from intravenous sites. Laboratory and imaging results are shown. Heparin is discontinued. Which of the following is the most appropriate anticoagulant at this time? A. Enoxaparin B. Warfarin C. Fondaparinux D. Argatroban E. Dabigatran 헤파린 시작 5~10일째 혈소판이 절반 이하로 떨어지고 새 정맥 혈전이 생겼으며 항 PF4/헤파린 항체가 강양성이다 — 혈전을 동반한 헤파린 유발 혈소판감소증(HIT)이다. 헤파린을 끊는 것만으로는 부족하고 비헤파린 항응고제를 바로 시작해야 한다. 크레아티닌 청소율이 약 25 mL/min 이라 신장으로 배설되는 fondaparinux · dabigatran 은 피하고, 간에서 대사되는 직접 트롬빈 억제제 argatroban 을 쓴다. 와파린은 혈소판이 회복된 뒤에 겹쳐 시작한다."
+  },
+  {
+   "id": "paper-2026-1057",
+   "type": "paper",
+   "unit": "",
+   "topic": "Structural Biology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / PRX life",
+   "confidence": "medium",
+   "date": "2026-12-14",
+   "path": "content/papers/2026/2026-12-14_paper-2026-1057_adapting_co_folding_models_for_structure_based_protein_prote.md",
+   "snippet": "Title Adapting Co Folding Models for Structure Based Protein Protein Docking Through Flow Matching Authors Xu Da, Chu Lee Shin, Gray Jeffrey J Journal / DOI PRX life · DOI: 10.1103/zfn9 18y7 · PMID: 43179090 https://pubmed.ncbi.nlm.nih.gov/",
+   "text": "Structural Biology scraped pubmed PubMed / PRX life Title Adapting Co Folding Models for Structure Based Protein Protein Docking Through Flow Matching Authors Xu Da, Chu Lee Shin, Gray Jeffrey J Journal / DOI PRX life · DOI: 10.1103/zfn9 18y7 · PMID: 43179090 https://pubmed.ncbi.nlm.nih.gov/43179090/ Abstract Co folding models like AlphaFold have revolutionized protein complex structure prediction, yet their reliance on multiple sequence alignments (MSAs) limits their applicability on challenging targets such as antibody antigen complexes. An alternative approach, structure based protein protein docking, predicts the bound complex structure from the unbound monomer structures without requiring MSAs. In this work, we propose a novel method to adapt co folding models for structure based protein protein docking by replacing their template module with a docking module, followed by training end to end with a flow matching objective. We apply our method to AlphaFold Multimer (AF M) using the OpenFold implementation and transform it into a generative docking model, which we name AF2Dock. We evaluate AF2Dock and various baseline methods on the PINDER AF2 benchmark and an antibody/nanobody test set. When using non holo inputs, AF2Dock shows competitive performance compared to other structure based docking methods and, in the case of nanobody complexes, outperforms all other docking methods tested here. Although AF2Dock underperforms co folding AF M and AF3 in success rates when using non holo inputs, it produces orthogonal predictions and successfully identifies correct structures for targets where co folding models fail. Ablation studies confirm that full parameter fine tuning of the AF M components is critical for performance and reveal that, surprisingly, the inclusion of ESM embeddings can hinder success rates in certain cases such as nanobody complexes. The code is available at https://github.com/Graylab/AF2Dock. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1056",
+   "type": "paper",
+   "unit": "",
+   "topic": "Surgery",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Korean journal of ophthalmology : KJO",
+   "confidence": "medium",
+   "date": "2026-12-14",
+   "path": "content/papers/2026/2026-12-14_paper-2026-1056_programmed_optical_zone_diameter_in_small_incision_lenticule.md",
+   "snippet": "Title Programmed Optical Zone Diameter in Small Incision Lenticule Extraction: A Systematic Review Authors Cho Sung Won, Kim Jinchul Journal / DOI Korean journal of ophthalmology : KJO · DOI: 10.3341/kjo.2026.0190 · PMID: 43181249 https://p",
+   "text": "Surgery scraped pubmed PubMed / Korean journal of ophthalmology : KJO Title Programmed Optical Zone Diameter in Small Incision Lenticule Extraction: A Systematic Review Authors Cho Sung Won, Kim Jinchul Journal / DOI Korean journal of ophthalmology : KJO · DOI: 10.3341/kjo.2026.0190 · PMID: 43181249 https://pubmed.ncbi.nlm.nih.gov/43181249/ Abstract Programmed optical zone (OZ) diameter is a surgeon selected parameter in small incision lenticule extraction (SMILE), but its associations with clinical outcomes have not been systematically appraised. This systematic review searched PubMed, Embase and the Cochrane Central Register of Controlled Trials through November 27, 2026, with supplementary title, abstract and full text searches of Europe PMC and citation checking, for human studies of myopic SMILE or SMILE PRO that compared programmed OZ diameters or reported OZ as an outcome predictor. Risk of bias (ROBINS I) and certainty (GRADE) were assessed. Because of confounding by indication and incompatible outcome measures, findings were synthesized without meta analysis (SWiM). Thirty one observational studies (34 reports) were included, among them one preprint and two reports assessed from abstracts alone; none randomized OZ. Larger OZs were associated with less residual myopia in one matched cohort; residual astigmatism findings were inconsistent (greater with smaller OZs in two cohorts from one surgical group, no detectable association in three, lower with the smaller OZ in one unadjusted comparison). At 1 to 3 months, corneal total higher order aberrations were lower with larger OZs in all six contrasts from five studies, and objective halo size was smaller with larger lenticule diameters in one study; contrast sensitivity, night vision and early visual acuity findings were inconsistent, and achieved zone findings were definition dependent and did not establish a fixed relation to programmed diameter. Smaller OZs were associated with greater residual stromal thickness, but biomechanical and posterior surface measures showed no consistent association with OZ and did not establish a safety threshold; no OZ effect on regression after stabilization or on ectasia could be estimated. Several analyses included both eyes without modeling inter eye dependence, so reported significance warrants caution. Certainty was very low for all rated outcomes. Current evidence defines neither an optimal diameter nor a validated nomogram adjustment. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1055",
+   "type": "paper",
+   "unit": "",
+   "topic": "Pediatrics",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / BMJ open",
+   "confidence": "medium",
+   "date": "2026-12-14",
+   "path": "content/papers/2026/2026-12-14_paper-2026-1055_two_arm_parallel_group_active_controlled_randomised_controll.md",
+   "snippet": "Title Two arm, parallel group, active controlled randomised controlled trial evaluating task oriented training versus group circuit training in children with spastic quadriplegic cerebral palsy: protocol Authors Fatima Noor, Rauf Wardah, Ha",
+   "text": "Pediatrics scraped pubmed PubMed / BMJ open Title Two arm, parallel group, active controlled randomised controlled trial evaluating task oriented training versus group circuit training in children with spastic quadriplegic cerebral palsy: protocol Authors Fatima Noor, Rauf Wardah, Hanif Muhammad Kamran Journal / DOI BMJ open · DOI: 10.1136/bmjopen 2026 122423 · PMID: 43172744 https://pubmed.ncbi.nlm.nih.gov/43172744/ Abstract INTRODUCTION: Cerebral palsy (CP) is the most common cause of physical disability in childhood. Task oriented training (TOT) and group circuit training (GCT) are widely used but rarely compared directly, and almost no evidence exists for children with spastic quadriplegic CP who walk with or without mobility aids. This trial will compare the effects of TOT and GCT, each added to a standardised dose of conventional physical therapy (CPT), on gross motor capacity and on capability in everyday activities in children with spastic quadriplegic CP classified at Gross Motor Function Classification System (GMFCS) levels II III. METHODS AND ANALYSIS: This is a two arm, parallel group, assessor blinded, active controlled randomised controlled trial at the University of Lahore Teaching Hospital, Pakistan. 36 children aged 7 12 years will be randomly allocated (1:1) to CPT plus individualised, goal directed TOT or to CPT plus GCT. Both groups will receive 45 minute sessions, five times per week for 16 weeks (80 sessions), with session duration and CPT content matched between groups. The primary outcomes, assessed at baseline and at 16 weeks by an assessor blinded to group allocation, are the 88 item Gross Motor Function Measure total score and the Activities Scale for Kids Capability version total score. Intention to treat analysis of covariance, adjusted for baseline score and GMFCS level, will estimate between group differences, with a fixed sequence procedure across the two primary outcomes. ETHICS AND DISSEMINATION: The trial was approved by the Institutional Research Ethics Board of the University of Lahore (UOL/IREB/25/15/03/31). Written informed consent will be obtained from a parent or legal guardian and assent from each child before enrolment. Results will be disseminated through peer reviewed publication, conference presentations, the trial registry and a plain language summary for participating families. TRIAL REGISTRATION NUMBER: NCT07420244. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1054",
+   "type": "paper",
+   "unit": "",
+   "topic": "Laboratory Medicine",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Epilepsy & behavior : E&B",
+   "confidence": "medium",
+   "date": "2026-12-14",
+   "path": "content/papers/2026/2026-12-14_paper-2026-1054_the_trace_of_a_diagnosis_diagnostic_repair_after_misdiagnosi.md",
+   "snippet": "Title The trace of a diagnosis: diagnostic repair after misdiagnosis in epilepsy Authors Di Gennaro Giancarlo, Tomasini Andrea Journal / DOI Epilepsy & behavior : E&B · DOI: 10.1016/j.yebeh.2026.111426 · PMID: 43181406 https://pubmed.ncbi.n",
+   "text": "Laboratory Medicine scraped pubmed PubMed / Epilepsy & behavior : E&B Title The trace of a diagnosis: diagnostic repair after misdiagnosis in epilepsy Authors Di Gennaro Giancarlo, Tomasini Andrea Journal / DOI Epilepsy & behavior : E&B · DOI: 10.1016/j.yebeh.2026.111426 · PMID: 43181406 https://pubmed.ncbi.nlm.nih.gov/43181406/ Abstract Misdiagnosis of epilepsy may have consequences that persist long after the diagnostic label has been corrected. Patients with functional/dissociative seizures (FDS) or other nonepileptic paroxysmal events may receive antiseizure medications for years and may eventually be considered to have drug resistant epilepsy despite never having had epilepsy. We propose the concept of diagnostic dissociation to describe the gap between the current diagnostic understanding of a disorder and the embodied, clinical, therapeutic, psychological, and biographical reality generated by a previous diagnosis. Drawing cautiously on Jacques Derrida's notion of the trace as a broad conceptual heuristic, we suggest that a diagnosis may cease to be valid as a classification while remaining operative through the differential marks left by its consequences. Integrating insights from illness phenomenology, narrative medicine, and clinical frameworks for undiagnosing neurological disorders, we further propose diagnostic repair as a multidisciplinary process extending beyond diagnostic correction to include narrative reconstruction of the diagnostic trajectory, reassessment of treatment, correction of medical records, and attention to psychological and biographical consequences. Diagnostic accuracy is therefore necessary, but correcting an erroneous diagnosis may not be sufficient to address what that diagnosis has left behind. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1053",
+   "type": "paper",
+   "unit": "",
+   "topic": "Pathology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Physica medica : PM : an international journal devoted to the applications of physics to medicine and biology : official journal of the Italian Association of Biomedical Physics (AIFB)",
+   "confidence": "medium",
+   "date": "2026-12-14",
+   "path": "content/papers/2026/2026-12-14_paper-2026-1053_vetr_ai_a_unified_framework_for_model_agnostic_whole_slide_i.md",
+   "snippet": "Title Vetr AI: A unified framework for model agnostic whole slide image analysis Authors Palazzo Gabriele, Ricciardi Giuseppe, Ubeira Gabellini Maria Giulia, Scarfò Federico, Doglioni Claudio, Fiorino Claudio Journal / DOI Physica medica : ",
+   "text": "Pathology scraped pubmed PubMed / Physica medica : PM : an international journal devoted to the applications of physics to medicine and biology : official journal of the Italian Association of Biomedical Physics (AIFB) Title Vetr AI: A unified framework for model agnostic whole slide image analysis Authors Palazzo Gabriele, Ricciardi Giuseppe, Ubeira Gabellini Maria Giulia, Scarfò Federico, Doglioni Claudio, Fiorino Claudio Journal / DOI Physica medica : PM : an international journal devoted to the applications of physics to medicine and biology : official journal of the Italian Association of Biomedical Physics (AIFB) · DOI: 10.1016/j.ejmp.2026.107355 · PMID: 43181194 https://pubmed.ncbi.nlm.nih.gov/43181194/ Abstract INTRODUCTION: Most deep learning tools for digital pathology are closed source or tied to a single model architecture, limiting methodological experimentation and quality assurance (QA) potential. We present Vetr AI, an open source, model agnostic framework for end to end whole slide image (WSI) analysis. METHODS: Vetr AI decouples slide level processing (tiling, spatial aggregation, evaluation) from model specific logic, allowing interchangeable detection and segmentation models using a common interface. We evaluated it using the public PANDA dataset (∼10000 prostate biopsy WSIs) and an internal cohort on three scenarios: tissue segmentation, a demonstration of multi class tumour segmentation, and interoperability with existing WSI libraries. For tissue segmentation, a fine tuned YOLO11s seg model was compared with SAM, MedSAM and SAM2, run with and without box prompts; performance was quantified with the Dice Similarity Coefficient (DSC) and paired Wilcoxon signed rank tests. RESULTS: For tissue segmentation, YOLO achieved the highest median DSC (0.92) on a 92 slide in domain subset, with prompted SAM2 close behind (0.91) and MedSAM worst (0.81; all p<0.001). On out of domain internal slides the two step advantage emerged: fine tuning YOLO on 20 slides raised median DSC from 0.72 to 0.83 and SAM2 refinement reached 0.89. For tumour segmentation, the same interface showed multi class support (benign, tumour) rather than segmentation accuracy. For library interoperability, the full pipeline ran on a single 16GB mid range GPU, with segmentations passed directly to LazySlide, which could not execute deep learning segmentation using the same GPU. Model weights can be loaded from Hugging Face or locally. CONCLUSIONS: Vetr AI provides a transparent, lightweight foundation for WSI analysis and QA, interoperable with QuPath via GeoJSON. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1052",
+   "type": "paper",
+   "unit": "",
+   "topic": "Hematology-Oncology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Best practice & research. Clinical rheumatology",
+   "confidence": "medium",
+   "date": "2026-12-14",
+   "path": "content/papers/2026/2026-12-14_paper-2026-1052_cell_therapies_and_t_cell_engagers_for_inflammatory_myopathi.md",
+   "snippet": "Title Cell therapies and T cell engagers for inflammatory myopathies: rationale, current evidence, and future directions Authors Cheng Karen, Marasco Emiliano, Petrone Maria Isabella, Wendebourg Maria Janina, Nicolai Rebecca Journal / DOI B",
+   "text": "Hematology-Oncology scraped pubmed PubMed / Best practice & research. Clinical rheumatology Title Cell therapies and T cell engagers for inflammatory myopathies: rationale, current evidence, and future directions Authors Cheng Karen, Marasco Emiliano, Petrone Maria Isabella, Wendebourg Maria Janina, Nicolai Rebecca Journal / DOI Best practice & research. Clinical rheumatology · DOI: 10.1016/j.berh.2026.102224 · PMID: 43181408 https://pubmed.ncbi.nlm.nih.gov/43181408/ Abstract Inflammatory myopathies or myositis are autoimmune diseases in which persistent activity, treatment toxicity and organ damage remain major challenges despite conventional immunosuppression. Cellular immunotherapies offer the prospect of more durable immune modulation. This review examines the biological rationale and clinical evidence for chimeric antigen receptor (CAR) cell therapies and T cell engagers (TCEs) in myositis. Early reports of CD19 and B cell maturation antigen (BCMA) directed CAR T cell therapy describe clinical improvement and treatment free remission in patients with anti synthetase syndrome (ASyS), dermatomyositis (DM) and immune mediated necrotizing myopathy (IMNM), although responses may vary across subtypes and long term outcomes remain uncertain. TCEs offer an off the shelf alternative, with preliminary evidence of efficacy in refractory disease. We also explore allogeneic and in vivo CAR platforms, non CAR strategies, hematopoietic stem cell transplantation and mesenchymal stromal cell therapies. Key challenges include toxicity, infection risk, patient selection, relapse and long term safety. Collaborative studies and registries are essential to establish optimal targets, identify responders and define durable clinical benefits. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1051",
+   "type": "paper",
+   "unit": "",
+   "topic": "Infectious Disease",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / International journal of infectious diseases : IJID : official publication of the International Society for Infectious Diseases",
+   "confidence": "medium",
+   "date": "2026-12-14",
+   "path": "content/papers/2026/2026-12-14_paper-2026-1051_probiotic_associated_alkalihalobacillus_clausii_bacteremia_i.md",
+   "snippet": "Title Probiotic Associated Alkalihalobacillus clausii Bacteremia in a Previously Healthy Child: Comparative Whole Genome Sequencing and Review of the Pediatric Literature Authors Kodalak Merve, Gayretli Aydin Zeynep Gökçe, Özgül Postuk Gülb",
+   "text": "Infectious Disease scraped pubmed PubMed / International journal of infectious diseases : IJID : official publication of the International Society for Infectious Diseases Title Probiotic Associated Alkalihalobacillus clausii Bacteremia in a Previously Healthy Child: Comparative Whole Genome Sequencing and Review of the Pediatric Literature Authors Kodalak Merve, Gayretli Aydin Zeynep Gökçe, Özgül Postuk Gülben, Kayki Aksoy Nurdan, Çakiroğlu Ümran, Küçükali Aysun, Özkaya Esra Journal / DOI International journal of infectious diseases : IJID : official publication of the International Society for Infectious Diseases · DOI: 10.1016/j.ijid.2026.109360 · PMID: 43181311 https://pubmed.ncbi.nlm.nih.gov/43181311/ Abstract A 22 month old girl with no known underlying disease was hospitalized for fever without an identifiable focus. Empirical ceftriaxone therapy was initiated, and the patient remained afebrile during follow up. Forty eight hours after admission, she developed suspected antibiotic associated diarrhea, prompting administration of a probiotic containing Alkalihalobacillus clausii (2 × 10⁹ spores/5 mL; one vial daily). Fever recurred approximately seven hours after the first dose, and A. clausii was isolated from blood cultures collected on three consecutive days. The probiotic was administered for a total of three days and discontinued following the first positive blood culture result. The isolate was susceptible to vancomycin, and intravenous vancomycin therapy was initiated. Immunological investigations were normal. The patient recovered and was discharged after 10 days of vancomycin therapy. To investigate the potential source of bacteremia, isolates recovered from the blood cultures and probiotic preparation underwent whole genome sequencing (WGS). The isolates exhibited 100.000% average nucleotide identity (ANI), with no single nucleotide polymorphism (SNP) or insertion/deletion differences detected. Antimicrobial resistance determinants were concordant. These findings demonstrated that the isolates were genomically indistinguishable. In conclusion, probiotic associated bacteremia should be considered in children who develop unexplained fever or clinical deterioration during probiotic use, even in the absence of identifiable risk factors. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1050",
+   "type": "paper",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Diabetes, obesity & metabolism",
+   "confidence": "medium",
+   "date": "2026-12-14",
+   "path": "content/papers/2026/2026-12-14_paper-2026-1050_depot_specific_associations_of_ectopic_fat_deposition_with_m.md",
+   "snippet": "Title Depot Specific Associations of Ectopic Fat Deposition With Mortality and Cardiovascular Disease Authors Li Jiang, Li Jie, Sun Ying, Tan Xiao, Lu Yingli, Wang Ningjian Journal / DOI Diabetes, obesity & metabolism · DOI: 10.1111/dom.716",
+   "text": "Cardiology scraped pubmed PubMed / Diabetes, obesity & metabolism Title Depot Specific Associations of Ectopic Fat Deposition With Mortality and Cardiovascular Disease Authors Li Jiang, Li Jie, Sun Ying, Tan Xiao, Lu Yingli, Wang Ningjian Journal / DOI Diabetes, obesity & metabolism · DOI: 10.1111/dom.71680 · PMID: 43181460 https://pubmed.ncbi.nlm.nih.gov/43181460/ Abstract BACKGROUND: Ectopic fat deposition in non adipose tissues, such as the liver, pancreas and skeletal muscle, has emerged as a potential contributor to cardiovascular disease (CVD) risk. However, longitudinal evidence on site specific associations remains limited. We aimed to elucidate ectopic fat deposition associations with adverse cardiovascular outcomes, including mortality, atherosclerotic CVD (ASCVD), heart failure (HF) and atrial fibrillation (AF). METHODS: In this prospective cohort study, we included 49 351 community dwelling UK Biobank participants without prevalent CVD at the time of magnetic resonance imaging (MRI) (mean age, 64.3 years [SD, 7.7]; 54.1% female). After excluding participants with missing depot specific measurements, 27 001, 26 244 and 49 173 participants were included in the analyses of liver proton density fat fraction (PDFF), pancreas PDFF and thigh intramuscular fat infiltration (IMFI), respectively. Cox regression models were used to assess associations with all cause mortality, CVD mortality, ASCVD, HF and AF. RESULTS: Liver PDFF showed no significant associations with cardiovascular outcomes, whereas pancreas PDFF was nominally associated with ASCVD (hazard ratio [HR] 1.09, 95% confidence interval [CI] 1.00 1.18, per 1 SD increase). Each 1 SD increase in anterior thigh IMFI was associated with higher risks of all cause mortality (1.26, 1.17 1.37), ASCVD (1.09, 1.02 1.17), HF (1.37, 1.19 1.59) and AF (1.25, 1.14 1.36). Similarly, each 1 SD increase in posterior thigh IMFI was associated with higher risks of all cause mortality (1.25, 1.16 1.36), HF (1.28, 1.10 1.49) and AF (1.20, 1.10 1.31). CONCLUSIONS: Thigh IMFI was consistently associated with increased risks of all cause mortality, HF and AF, with an additional association between anterior thigh IMFI and ASCVD. Pancreas PDFF showed a modest association with ASCVD. These findings highlight depot specific associations of ectopic fat deposition and support the potential role of skeletal muscle fat infiltration as a biomarker of mortality and CVD risk. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
   {
    "id": "kmle-2026-2166",
    "type": "kmle",

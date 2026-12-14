@@ -151,7 +151,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 ["q/usmle-h-2026-09.js","60c9cbea06",18786],
 ["q/usmle-h-2026-10.js","0f323413a6",22147],
 ["q/usmle-h-2026-11.js","7dd25ba7b9",26876],
-["q/usmle-h-2026-12.js","77d72c4c2a",16971]
+["q/usmle-h-2026-12.js","eceb85e8f3",21829]
 ],"body":{
 "usmle/2026-0000":["q/usmle-b-2026-0000.js","c33db6cd45",26865],
 "usmle/2026-0001":["q/usmle-b-2026-0001.js","db4b0dd6f6",37127],
@@ -174,7 +174,8 @@ window.MEDKOS_LAZY_BUNDLES = {
 "usmle/2026-0018":["q/usmle-b-2026-0018.js","fa5fff18f0",182190],
 "usmle/2026-0019":["q/usmle-b-2026-0019.js","fc1d904815",179813],
 "usmle/2026-0020":["q/usmle-b-2026-0020.js","70b83a0d17",167447],
-"usmle/2026-0021":["q/usmle-b-2026-0021.js","77fabb1a3f",96343]
+"usmle/2026-0021":["q/usmle-b-2026-0021.js","3c917b9af8",178775],
+"usmle/2026-0022":["q/usmle-b-2026-0022.js","a921e4aca1",40067]
 }},
 "imaging":{"head":[
 ["q/imaging-h-2026-12.js","52842341c2",79000],
