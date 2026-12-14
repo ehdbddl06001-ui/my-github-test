@@ -1,17 +1,17 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-12-14",
+ "generated": "2026-12-15",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4925,
+  "total": 4934,
   "byType": {
    "usmle": 342,
+   "imaging": 1014,
    "paper": 1057,
    "kmle": 2128,
    "concept": 287,
-   "imaging": 1005,
    "structbio": 11,
    "reasoning": 4,
    "ailab": 66,
@@ -23,8 +23,8 @@ window.MEDKOS_INDEX = {
    "Nephrology": 295,
    "Infectious Disease": 270,
    "Pediatrics": 261,
+   "순환기": 195,
    "Obstetrics & Gynecology": 191,
-   "순환기": 191,
    "Neurology": 165,
    "Psychiatry": 165,
    "Pathology": 164,
@@ -39,22 +39,22 @@ window.MEDKOS_INDEX = {
    "Dermatology": 135,
    "Ophthalmology": 134,
    "Hematology": 133,
-   "산부인과": 115,
+   "산부인과": 116,
    "Laboratory Medicine": 111,
-   "호흡기": 66,
-   "소화기": 59,
+   "호흡기": 67,
+   "소화기": 60,
    "소아과": 51,
    "AI 기초": 48,
    "Physiology": 47,
    "감염": 46,
+   "응급·중환자": 44,
    "혈액·종양": 44,
    "신경": 43,
-   "응급·중환자": 43,
    "내분비": 42,
    "신장·비뇨기": 42,
    "외과": 39,
    "피부과": 38,
-   "병리·조직학": 36,
+   "병리·조직학": 37,
    "Pharmacology": 35,
    "Microbiology": 30,
    "Biochemistry": 29,
@@ -92,7 +92,7 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3454,
+   "high": 3463,
    "medium": 1467,
    "low": 4
   },
@@ -338,6 +338,177 @@ window.MEDKOS_INDEX = {
    "path": "content/usmle/usmle-2026-0345.md",
    "snippet": "A 68 year old man is evaluated on hospital day 8 because of new swelling and aching of the left calf. He was admitted for community acquired pneumonia, which has responded to intravenous antibiotics, and he has received subcutaneous unfract",
    "text": "Pharmacology A Platelet Count That Fell From 242,000 to 96,000 and a Swollen Calf on Hospital Day 8 in a 68-Year-Old Man With Diabetic Kidney Disease heparin-induced-thrombocytopenia argatroban direct-thrombin-inhibitor renal-impairment anticoagulation USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 120장 Disorders of Platelets and Vessel Wall; Harrison's Principles of Internal Medicine, 22e. 123장 Antiplatelet, Anticoagulant, and Fibrinolytic Drugs; Cuker A, et al. American Society of Hematology 2018 guidelines for management of venous thromboembolism: heparin-induced thrombocytopenia. Blood Adv. 2018;2:3360-3392) A 68 year old man is evaluated on hospital day 8 because of new swelling and aching of the left calf. He was admitted for community acquired pneumonia, which has responded to intravenous antibiotics, and he has received subcutaneous unfractionated heparin twice daily since admission for thromboembolism prophylaxis. He has type 2 diabetes mellitus and chronic kidney disease attributed to diabetes. He has never received heparin before this admission. He weighs 78 kg. His vital signs are shown. The left calf is 3 cm larger in circumference than the right and is mildly tender; distal pulses are normal. There are no petechiae, bruises, or bleeding from intravenous sites. Laboratory and imaging results are shown. Heparin is discontinued. Which of the following is the most appropriate anticoagulant at this time? A. Enoxaparin B. Warfarin C. Fondaparinux D. Argatroban E. Dabigatran 헤파린 시작 5~10일째 혈소판이 절반 이하로 떨어지고 새 정맥 혈전이 생겼으며 항 PF4/헤파린 항체가 강양성이다 — 혈전을 동반한 헤파린 유발 혈소판감소증(HIT)이다. 헤파린을 끊는 것만으로는 부족하고 비헤파린 항응고제를 바로 시작해야 한다. 크레아티닌 청소율이 약 25 mL/min 이라 신장으로 배설되는 fondaparinux · dabigatran 은 피하고, 간에서 대사되는 직접 트롬빈 억제제 argatroban 을 쓴다. 와파린은 혈소판이 회복된 뒤에 겹쳐 시작한다."
+  },
+  {
+   "id": "imaging-2026-1015",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "ECG reading — preoperative ECG in an older woman",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261214T202140Z_일일심전도_2026-12-15_3units_3q_f7fec78a",
+   "confidence": "high",
+   "date": "2026-12-15",
+   "path": "content/imaging/2026/imaging-2026-1015.md",
+   "snippet": "A 72 year old woman comes for preoperative evaluation before elective cataract surgery. She has hypertension and type 2 diabetes mellitus. Eight years ago she was hospitalized for 'severe indigestion' lasting a day, but no tests were done. ",
+   "text": "순환기 ECG reading — preoperative ECG in an older woman opendata usmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261214T202140Z_일일심전도_2026-12-15_3units_3q_f7fec78a A 72 year old woman comes for preoperative evaluation before elective cataract surgery. She has hypertension and type 2 diabetes mellitus. Eight years ago she was hospitalized for 'severe indigestion' lasting a day, but no tests were done. She now has no chest pain and walks 2 km daily without dyspnea. She is 167 cm (5 ft 6 in) tall and weighs 51 kg (112 lb). Pulse is 62/min, and blood pressure is 134/76 mm Hg. The heart sounds are normal, and the lungs are clear. Serum troponin I is within the reference range. An ECG is shown. Occlusion of which of the following arteries most likely caused the abnormality on this ECG? A. Posterior descending artery B. Left anterior descending artery C. Left circumflex artery D. Right coronary artery E. Left main coronary artery"
+  },
+  {
+   "id": "imaging-2026-1014",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 처치 — 가끔 가슴이 덜컥하는 중년 남성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261214T202140Z_일일심전도_2026-12-15_3units_3q_f7fec78a",
+   "confidence": "high",
+   "date": "2026-12-15",
+   "path": "content/imaging/2026/imaging-2026-1014.md",
+   "snippet": "57세 남자가 두 달 전부터 하루에 몇 번 가슴이 「덜컥」 하고 한 박자 쉬는 느낌이 있어 왔다. 어지럼 · 실신 · 호흡곤란은 없고 운동할 때 오히려 덜하다. 커피를 하루 5잔 마시고 주 3회 술을 마신다. 키 170 cm, 몸무게 86 kg 이다. 혈압 132/84 mmHg, 맥박 66회/분이고 가끔 불규칙하다. 심음에 잡음은 없다. 심장초음파에서 좌심실 박출률 62 %, 판막 이상과 좌심방 확장은 없다. 혈청 칼륨 4.3",
+   "text": "순환기 심전도 처치 — 가끔 가슴이 덜컥하는 중년 남성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261214T202140Z_일일심전도_2026-12-15_3units_3q_f7fec78a 57세 남자가 두 달 전부터 하루에 몇 번 가슴이 「덜컥」 하고 한 박자 쉬는 느낌이 있어 왔다. 어지럼 · 실신 · 호흡곤란은 없고 운동할 때 오히려 덜하다. 커피를 하루 5잔 마시고 주 3회 술을 마신다. 키 170 cm, 몸무게 86 kg 이다. 혈압 132/84 mmHg, 맥박 66회/분이고 가끔 불규칙하다. 심음에 잡음은 없다. 심장초음파에서 좌심실 박출률 62 %, 판막 이상과 좌심방 확장은 없다. 혈청 칼륨 4.3 mmol/L, 갑상선자극호르몬 2.1 mIU/L 이다. 12유도 심전도는 그림과 같다. 가장 적절한 처치는? A. 카페인 · 음주를 줄이도록 하고 경과 관찰 B. 아미오다론 경구 투여 C. 와파린 경구 투여 D. 전기적 심율동전환 E. 고주파 도자절제술"
+  },
+  {
+   "id": "imaging-2026-1013",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 판독 — 건강검진 중 두근거림을 말한 중년 여성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261214T202140Z_일일심전도_2026-12-15_3units_3q_f7fec78a",
+   "confidence": "high",
+   "date": "2026-12-15",
+   "path": "content/imaging/2026/imaging-2026-1013.md",
+   "snippet": "54세 여자가 건강검진에서 한 달 전부터 가끔 심장이 빨리 뛰는 느낌이 몇 분씩 있다가 저절로 멎는다고 말했다. 커피를 하루 4잔 마신다. 어지럼 · 실신 · 가슴 통증은 없다. 혈압 124/78 mmHg, 맥박 62회/분, 산소포화도 98 % 이다. 심음은 규칙적이고 잡음은 없다. 혈색소 13.2 g/dL, 혈청 갑상선자극호르몬 1.8 mIU/L 이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A.",
+   "text": "순환기 심전도 판독 — 건강검진 중 두근거림을 말한 중년 여성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261214T202140Z_일일심전도_2026-12-15_3units_3q_f7fec78a 54세 여자가 건강검진에서 한 달 전부터 가끔 심장이 빨리 뛰는 느낌이 몇 분씩 있다가 저절로 멎는다고 말했다. 커피를 하루 4잔 마신다. 어지럼 · 실신 · 가슴 통증은 없다. 혈압 124/78 mmHg, 맥박 62회/분, 산소포화도 98 % 이다. 심음은 규칙적이고 잡음은 없다. 혈색소 13.2 g/dL, 혈청 갑상선자극호르몬 1.8 mIU/L 이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 우심실 비대 B. 전벽 허혈성 T파 역위 C. 정상 심전도 D. 1도 방실차단 E. 좌전속차단"
+  },
+  {
+   "id": "imaging-2026-1012",
+   "type": "imaging",
+   "unit": "",
+   "topic": "응급·중환자",
+   "subtopic": "Emergency medicine — shoulder injury after a fall",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "xr_msk",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261214T201916Z_일일영상_2026-12-15_6units_6q_b2541bb4",
+   "confidence": "high",
+   "date": "2026-12-15",
+   "path": "content/imaging/2026/imaging-2026-1012.md",
+   "snippet": "A 70 year old woman is brought to the emergency department 1 hour after she tripped on a rug at home and fell onto her outstretched right arm. She holds the arm against her chest because of severe shoulder pain. She has osteoporosis and tak",
+   "text": "응급·중환자 Emergency medicine — shoulder injury after a fall opendata usmle_style xr_msk image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261214T201916Z_일일영상_2026-12-15_6units_6q_b2541bb4 A 70 year old woman is brought to the emergency department 1 hour after she tripped on a rug at home and fell onto her outstretched right arm. She holds the arm against her chest because of severe shoulder pain. She has osteoporosis and takes calcium and vitamin D. She did not hit her head and has no other pain. Pulse is 92/min, and blood pressure is 146/84 mm Hg. There is swelling and bruising over the proximal arm. Radial pulse is 2+, and capillary refill in the fingers is normal. Wrist extension and finger abduction are full. An x ray of the right shoulder is shown. Before any manipulation, which of the following examination findings is most important to document? A. Strength of shoulder shrug B. Sensation over the lateral aspect of the shoulder C. Sensation over the dorsal first web space D. Sensation over the palmar tip of the index finger E. Strength of elbow flexion"
+  },
+  {
+   "id": "imaging-2026-1011",
+   "type": "imaging",
+   "unit": "",
+   "topic": "산부인과",
+   "subtopic": "Obstetrics — fetal heart rate tracing in labor",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ctg",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261214T201916Z_일일영상_2026-12-15_6units_6q_b2541bb4",
+   "confidence": "high",
+   "date": "2026-12-15",
+   "path": "content/imaging/2026/imaging-2026-1011.md",
+   "snippet": "A 27 year old nulliparous woman at 41 weeks' gestation is admitted in spontaneous labor; her cervix is dilated 4 cm. Pregnancy has been uncomplicated. She has received no medications. She is afebrile, pulse is 84/min, and blood pressure is ",
+   "text": "산부인과 Obstetrics — fetal heart rate tracing in labor opendata usmle_style ctg image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261214T201916Z_일일영상_2026-12-15_6units_6q_b2541bb4 A 27 year old nulliparous woman at 41 weeks' gestation is admitted in spontaneous labor; her cervix is dilated 4 cm. Pregnancy has been uncomplicated. She has received no medications. She is afebrile, pulse is 84/min, and blood pressure is 122/76 mm Hg. Membranes are intact. Continuous external fetal heart rate monitoring is begun. Ten minutes of the tracing are shown. Which of the following best describes this fetal heart rate tracing? A. Category I: normal baseline, moderate variability, accelerations, no decelerations B. Category II: normal baseline with minimal variability C. Category II: recurrent variable decelerations D. Category III: absent variability with recurrent late decelerations E. Category III: sinusoidal pattern"
+  },
+  {
+   "id": "imaging-2026-1010",
+   "type": "imaging",
+   "unit": "",
+   "topic": "소화기",
+   "subtopic": "Gastroenterology — abdominal pain after gallbladder surgery",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "fluoro",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261214T201916Z_일일영상_2026-12-15_6units_6q_b2541bb4",
+   "confidence": "high",
+   "date": "2026-12-15",
+   "path": "content/imaging/2026/imaging-2026-1010.md",
+   "snippet": "An 84 year old woman has abdominal pain and bilious fluid in her surgical drain 4 days after laparoscopic cholecystectomy for acute calculous cholecystitis. The drain has put out about 300 mL of bile colored fluid daily. Her temperature is ",
+   "text": "소화기 Gastroenterology — abdominal pain after gallbladder surgery opendata usmle_style fluoro image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261214T201916Z_일일영상_2026-12-15_6units_6q_b2541bb4 An 84 year old woman has abdominal pain and bilious fluid in her surgical drain 4 days after laparoscopic cholecystectomy for acute calculous cholecystitis. The drain has put out about 300 mL of bile colored fluid daily. Her temperature is 37.6°C (99.7°F), pulse is 92/min, and blood pressure is 128/74 mm Hg. The abdomen is mildly tender in the right upper quadrant without rebound. Leukocyte count is 10,800/mm3, total bilirubin is 1.4 mg/dL, and alkaline phosphatase is 160 U/L. Ultrasonography shows a small fluid collection in the gallbladder fossa that is drained by the surgical drain; the common bile duct is not dilated. Endoscopic retrograde cholangiopancreatography is performed; a cholangiogram is shown. Which of the following is the most appropriate management during this procedure? A. Percutaneous transhepatic biliary drainage B. Hepaticojejunostomy C. Biliary sphincterotomy and plastic stent placement D. Nasogastric decompression and observation only E. Immediate relaparotomy with bile duct repair"
+  },
+  {
+   "id": "imaging-2026-1009",
+   "type": "imaging",
+   "unit": "",
+   "topic": "병리·조직학",
+   "subtopic": "Pathology — massive proteinuria in a newborn",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "histology_ihc",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261214T201916Z_일일영상_2026-12-15_6units_6q_b2541bb4",
+   "confidence": "high",
+   "date": "2026-12-15",
+   "path": "content/imaging/2026/imaging-2026-1009.md",
+   "snippet": "A 5 day old boy born at 36 weeks' gestation is evaluated for generalized edema. His mother's pregnancy was notable for an elevated maternal serum alpha fetoprotein, and the placenta weighed more than 25% of the birth weight. His parents are",
+   "text": "병리·조직학 Pathology — massive proteinuria in a newborn opendata usmle_style histology_ihc image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261214T201916Z_일일영상_2026-12-15_6units_6q_b2541bb4 A 5 day old boy born at 36 weeks' gestation is evaluated for generalized edema. His mother's pregnancy was notable for an elevated maternal serum alpha fetoprotein, and the placenta weighed more than 25% of the birth weight. His parents are of Finnish descent. Blood pressure is normal. Urinalysis shows 4+ protein and no blood; the urine protein to creatinine ratio is 25 mg/mg. Serum albumin is 1.2 g/dL. Serum C3 and C4 concentrations are normal. Genetic testing shows biallelic loss of function variants in a gene whose protein product is shown in an immunostained section of normal kidney from a 16 year old boy. This protein is normally a component of which of the following structures? A. Slit diaphragm between podocyte foot processes B. Type IV collagen network of the glomerular basement membrane C. Fenestrated glomerular capillary endothelium D. Brush border of proximal tubule cells E. Extracellular matrix of the mesangium"
+  },
+  {
+   "id": "imaging-2026-1008",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "Cardiology — dyspnea despite medical therapy",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261214T201916Z_일일영상_2026-12-15_6units_6q_b2541bb4",
+   "confidence": "high",
+   "date": "2026-12-15",
+   "path": "content/imaging/2026/imaging-2026-1008.md",
+   "snippet": "A 76 year old man comes to the clinic because of shortness of breath when walking about 50 meters on level ground. Ischemic cardiomyopathy was diagnosed 1 year ago, and he has taken maximally tolerated doses of sacubitril valsartan, metopro",
+   "text": "순환기 Cardiology — dyspnea despite medical therapy opendata usmle_style ecg image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261214T201916Z_일일영상_2026-12-15_6units_6q_b2541bb4 A 76 year old man comes to the clinic because of shortness of breath when walking about 50 meters on level ground. Ischemic cardiomyopathy was diagnosed 1 year ago, and he has taken maximally tolerated doses of sacubitril valsartan, metoprolol succinate, spironolactone, and dapagliflozin for the past 6 months. He has no syncope. He is 166 cm (5 ft 5 in) tall and weighs 67 kg (148 lb). Pulse is 60/min and regular, and blood pressure is 108/66 mm Hg. There is no jugular venous distention, and the lungs are clear. There is mild ankle edema. Serum potassium is 4.6 mEq/L, and creatinine is 1.2 mg/dL. Echocardiography shows a left ventricular ejection fraction of 28%. An ECG is shown. Which of the following is the most appropriate next step in management? A. Single chamber implantable cardioverter defibrillator B. Dual chamber pacemaker C. Addition of digoxin D. Addition of ivabradine E. Cardiac resynchronization therapy with a defibrillator"
+  },
+  {
+   "id": "imaging-2026-1007",
+   "type": "imaging",
+   "unit": "",
+   "topic": "호흡기",
+   "subtopic": "Pulmonology — wheezing toddler after a cold",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "dx",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261214T201916Z_일일영상_2026-12-15_6units_6q_b2541bb4",
+   "confidence": "high",
+   "date": "2026-12-15",
+   "path": "content/imaging/2026/imaging-2026-1007.md",
+   "snippet": "An 18 month old boy is brought to the emergency department because of cough, wheezing, and poor feeding for 2 days. Three days ago he developed rhinorrhea and nasal congestion; his older sister at day care had a cold last week. The patient ",
+   "text": "호흡기 Pulmonology — wheezing toddler after a cold opendata usmle_style dx image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261214T201916Z_일일영상_2026-12-15_6units_6q_b2541bb4 An 18 month old boy is brought to the emergency department because of cough, wheezing, and poor feeding for 2 days. Three days ago he developed rhinorrhea and nasal congestion; his older sister at day care had a cold last week. The patient was born at term and has no history of wheezing. His temperature is 38.1°C (100.6°F), pulse is 148/min, respirations are 46/min, and oxygen saturation is 94% on room air. He has copious nasal secretions, mild subcostal retractions, and diffuse fine crackles with expiratory wheezes bilaterally. Capillary refill is 2 seconds, and he has wet diapers. A chest x ray is shown. Which of the following is the most appropriate next step in management? A. Nebulized albuterol every 4 hours B. Oral dexamethasone C. Intravenous ceftriaxone D. Nasal suctioning and supportive care E. Oral amoxicillin"
   },
   {
    "id": "paper-2026-1057",

@@ -1,7 +1,7 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/atlas/lesions.yaml + content/concepts · content/imaging  →  `python pipelines/export_atlas_lesions.py`로 재생성
 window.ATLAS3D_LESIONS = {
- "generated": "2026-12-14",
+ "generated": "2026-12-15",
  "categories": {
   "fracture": "골절",
   "dislocation": "탈구 · 아탈구",
@@ -12214,6 +12214,22 @@ window.ATLAS3D_LESIONS = {
      "license": "CC BY",
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12331415/",
      "auto": false
+    },
+    {
+     "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-1010.png",
+     "modality": "FLUORO",
+     "title": "Gastroenterology — abdominal pain after gallbladder surgery",
+     "findings": "The cholangiogram shows contrast filling the intrahepatic ducts and an irregular collection of contrast outside the duct outline below the hilum, near the gallbladder fossa, with a surgical drain in the right upper quadrant — contrast extravasation, i.e., a bile leak. After cholecystectomy the usual source is the cystic duct stump or a duct of Luschka. She is stable, the collection is already drained and the duct is not transected, so the leak is treated endoscopically: biliary sphincterotomy and a transpapillary plastic stent abolish the pressure gradient across the sphincter of Oddi so bile flows into the duodenum instead of out of the leak; most leaks close within a few weeks.",
+     "look": [],
+     "answer": "Biliary sphincterotomy and plastic stent placement",
+     "caption": "Single fluoroscopic image during endoscopic retrograde cholangiopancreatography; the area outside the circular field is masked in the original (MIQR-CC, CC BY 4.0 — no adjustment or annotation)",
+     "conceptId": "",
+     "qid": "imaging-2026-1010",
+     "credit": "MIQR-CC Dataset (Andrade AJ, Martins M, et al., figshare 31079236, CC BY 4.0)",
+     "license": "Creative Commons Attribution 4.0 International",
+     "url": "https://figshare.com/articles/dataset/MIQR-CC_Dataset/31079236",
+     "auto": true
     }
    ]
   },
@@ -13767,6 +13783,14 @@ window.ATLAS3D_LESIONS = {
    }
   ],
   "imaging-2026-0272": [
+   {
+    "id": "lesion.uro.bladder-rupture",
+    "scene": "hra-male-pelvis",
+    "title": "복강내 방광 파열 (방광천장 파열 CT)",
+    "category": "lesion"
+   }
+  ],
+  "imaging-2026-1010": [
    {
     "id": "lesion.uro.bladder-rupture",
     "scene": "hra-male-pelvis",

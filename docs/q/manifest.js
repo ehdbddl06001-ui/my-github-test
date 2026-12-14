@@ -178,7 +178,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 "usmle/2026-0022":["q/usmle-b-2026-0022.js","a921e4aca1",40067]
 }},
 "imaging":{"head":[
-["q/imaging-h-2026-12.js","52842341c2",79000],
+["q/imaging-h-2026-12.js","ebbda26bc1",83828],
 ["q/imaging-h-2026-11.js","5a72f581cd",177600],
 ["q/imaging-h-2026-10.js","423569dad9",156503],
 ["q/imaging-h-2026-09.js","8991d3c66b",87117]
@@ -245,7 +245,8 @@ window.MEDKOS_LAZY_BUNDLES = {
 "imaging/2026-0059":["q/imaging-b-2026-0059.js","141cba1e8d",119485],
 "imaging/2026-0060":["q/imaging-b-2026-0060.js","2a8ffb96bd",118639],
 "imaging/2026-0061":["q/imaging-b-2026-0061.js","1ee3e227f0",121277],
-"imaging/2026-0062":["q/imaging-b-2026-0062.js","198db26713",108922]
+"imaging/2026-0062":["q/imaging-b-2026-0062.js","ec05a9fed3",118027],
+"imaging/2026-0063":["q/imaging-b-2026-0063.js","fcd4838bf4",61916]
 }},
 "concepts":{"head":[
 ["q/concepts-h-allergy.js","4f82dc4bd7",3732],
