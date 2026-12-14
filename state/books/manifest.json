@@ -2155,11 +2155,11 @@
    ]
   },
   "신경과": {
-   "hash": "eb9cf551699187a16564",
-   "version": 16,
-   "date": "2026-12-11",
+   "hash": "b5d984fa6dd5792e8668",
+   "version": 17,
+   "date": "2026-12-14",
    "file": "MedKOS_학습서_신경과.pdf",
-   "pages": 14,
+   "pages": 16,
    "template_version": 13,
    "units": {
     "cn.neuro.acute-vestibular-syndrome.central-signs-mri": {
@@ -2203,13 +2203,19 @@
      "page": 13,
      "concept_hash": "db6d4ea770a2634c",
      "concept_version": 1
+    },
+    "cn.neuro.me-cfs.pem-iom-diagnosis": {
+     "title": "ME/CFS — 활동 뒤 악화가 진단의 중심이다",
+     "page": 14,
+     "concept_hash": "9ad5b21c0f4be594",
+     "concept_version": 1
     }
    },
    "drive": {
     "id": "13qO71iHo3gubZIEyycClaE5S3p_P4IKM",
-    "md5": "cd33e38e6feb2680f3e2c4ff433a1024",
-    "version": 16,
-    "uploaded": "2026-12-11T20:17:10+09:00"
+    "md5": "5dd02803efa0a7c3604b81ac1f84ef39",
+    "version": 17,
+    "uploaded": "2026-12-14T18:43:11+09:00"
    },
    "archive": [
     "MedKOS_학습서_신경과_v1_2026-09-25.pdf",
@@ -2227,12 +2233,11 @@
     "MedKOS_학습서_신경과_v13_2026-11-30.pdf",
     "MedKOS_학습서_신경과_v14_2026-12-01.pdf",
     "MedKOS_학습서_신경과_v15_2026-12-09.pdf",
-    "MedKOS_학습서_신경과_v16_2026-12-11.pdf"
+    "MedKOS_학습서_신경과_v16_2026-12-11.pdf",
+    "MedKOS_학습서_신경과_v17_2026-12-14.pdf"
    ],
    "changes": [
-    "내용 수정: 다발경화증 — 공간·시간 파종을 모두 보여야 진단",
-    "내용 갱신: 길랑-바레 — 활력이 안정해도 입원·폐활량 감시가 먼저 (정리본 v2 → v3)",
-    "새 단원: 근긴장디스트로피 1형 — 유전자 검사로 확진, 심전도로 전도 장애"
+    "새 단원: ME/CFS — 활동 뒤 악화가 진단의 중심이다"
    ]
   },
   "비뇨의학과": {
@@ -3204,13 +3209,13 @@
  },
  "index": {
   "file": "MedKOS_학습서_전체목차.pdf",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "8966f48eb3253cbc32df81adff94a477",
+   "md5": "5f3dbc1f7b712805f33d63c58b448b3e",
    "version": null,
-   "uploaded": "2026-12-13T18:22:04+09:00"
+   "uploaded": "2026-12-14T18:43:11+09:00"
   }
  },
- "updated": "2026-12-13"
+ "updated": "2026-12-14"
 }
