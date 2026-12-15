@@ -871,11 +871,11 @@
    ]
   },
   "외과": {
-   "hash": "453e2b75d53c98a8460f",
-   "version": 21,
-   "date": "2026-12-12",
+   "hash": "f4640df8ab36a7aca430",
+   "version": 22,
+   "date": "2026-12-16",
    "file": "MedKOS_학습서_외과.pdf",
-   "pages": 14,
+   "pages": 16,
    "template_version": 13,
    "units": {
     "cn.gs.coronary-stent-noncardiac-surgery.dapt-timing": {
@@ -896,36 +896,42 @@
      "concept_hash": "784fdfb1cf340804",
      "concept_version": 1
     },
+    "cn.gs.acute-abdomen.orderly-approach-analgesia-ct": {
+     "title": "급성 복통 — 대량 출혈만 바로 수술, 나머진 순서대로",
+     "page": 5,
+     "concept_hash": "930ac533e3567c74",
+     "concept_version": 1
+    },
     "cn.gs.acute-cholecystitis.grade2-early-lc": {
      "title": "급성 담석 담낭염 — 등급과 수술 위험이 처치를 정한다",
-     "page": 5,
+     "page": 7,
      "concept_hash": "429b2e39524fbfc2",
      "concept_version": 6
     },
     "cn.gs.papillary-thyroid-carcinoma.surgical-extent-n1a": {
      "title": "유두갑상선암 — 림프절 전이 구역이 수술 범위를 정한다",
-     "page": 8,
+     "page": 10,
      "concept_hash": "6501f1b61c5a5b45",
      "concept_version": 3
     },
     "cn.gs.abdominal-aortic-aneurysm.repair-threshold": {
      "title": "복부대동맥류 — 무증상은 지름·성별, 증상은 크기 무관",
-     "page": 11,
+     "page": 13,
      "concept_hash": "64bbce0afaea6f12",
      "concept_version": 1
     },
     "cn.gs.kidney-transplant.rising-creatinine-biopsy": {
      "title": "신장이식 뒤 크레아티닌 상승 — 초음파 다음 생검",
-     "page": 12,
+     "page": 14,
      "concept_hash": "9ca9033ece883d2b",
      "concept_version": 1
     }
    },
    "drive": {
     "id": "1335KMhzaApEdEoziUFPsZh6DBWmEodmN",
-    "md5": "8fca8bc1d0ea8ecb6667cd54e19eb487",
-    "version": 21,
-    "uploaded": "2026-12-12T20:33:40+09:00"
+    "md5": "eb1bb2a07e48ba458e6b5afd1809dae3",
+    "version": 22,
+    "uploaded": "2026-12-16T00:44:55+09:00"
    },
    "archive": [
     "MedKOS_학습서_외과_v1_2026-09-23.pdf",
@@ -948,10 +954,11 @@
     "MedKOS_학습서_외과_v18_2026-12-08.pdf",
     "MedKOS_학습서_외과_v19_2026-12-10.pdf",
     "MedKOS_학습서_외과_v20_2026-12-11.pdf",
-    "MedKOS_학습서_외과_v21_2026-12-12.pdf"
+    "MedKOS_학습서_외과_v21_2026-12-12.pdf",
+    "MedKOS_학습서_외과_v22_2026-12-16.pdf"
    ],
    "changes": [
-    "새 단원: 수술 부위 감염 — 항생제는 절개 1시간 안, 끝나면 끊는다"
+    "새 단원: 급성 복통 — 대량 출혈만 바로 수술, 나머진 순서대로"
    ]
   },
   "산부인과": {
@@ -3209,13 +3216,13 @@
  },
  "index": {
   "file": "MedKOS_학습서_전체목차.pdf",
-  "date": "2026-12-14",
+  "date": "2026-12-16",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "5f3dbc1f7b712805f33d63c58b448b3e",
+   "md5": "506b0ecf88cc988d56c626c995639c91",
    "version": null,
-   "uploaded": "2026-12-14T18:43:11+09:00"
+   "uploaded": "2026-12-16T00:44:55+09:00"
   }
  },
- "updated": "2026-12-14"
+ "updated": "2026-12-16"
 }

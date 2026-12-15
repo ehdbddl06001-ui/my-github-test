@@ -1,7 +1,7 @@
 {
- "started": "2026-12-14T18:42:46+09:00",
+ "started": "2026-12-16T00:44:32+09:00",
  "built": [
-  "신경과"
+  "외과"
  ],
  "skipped": [
   "응급의학과",
@@ -11,7 +11,6 @@
   "순환기내과 2권",
   "내분비내과",
   "안과",
-  "외과",
   "산부인과",
   "소아청소년과",
   "정신건강의학과",
@@ -22,6 +21,7 @@
   "소화기내과",
   "신장내과",
   "생리학",
+  "신경과",
   "예방의학",
   "해부·조직·발생",
   "알레르기내과",
@@ -37,15 +37,10 @@
  "retry": [],
  "previews": [],
  "validation": {
-  "신경과": []
+  "외과": []
  },
  "notes": {
-  "신경과": [
-   "배치 탐색 뒤에도 남은 빈 공간: 2쪽 왼쪽 단 아래가 비어 있다(빈 공간 50%)",
-   "배치 탐색 뒤에도 남은 빈 공간: 2쪽 오른쪽 단 아래가 비어 있다(빈 공간 45%)",
-   "배치 탐색 뒤에도 남은 빈 공간: 7쪽 왼쪽 단 아래가 비어 있다(빈 공간 30%)",
-   "배치 탐색 뒤에도 남은 빈 공간: 7쪽 오른쪽 단 아래가 비어 있다(빈 공간 45%)"
-  ]
+  "외과": []
  },
  "concept_errors": [
   "content/concepts/allergy/cn.allergy.anaphylaxis.im-epinephrine-first.md: [WARN] 도식 설명: diagram_notes 7줄 > 4 — 도식만으로 전달되지 않는 조건 · 예외만 남기고 기준 목록 · 수치는 표(tables) · criteria 로 옮긴다",
@@ -526,50 +521,50 @@
   "content/concepts/urology/cn.uro.testis-histology.leydig-lh-target.md: [WARN] 함정 보기 없음: checks 1, 2, 3, 4, 5번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다"
  ],
  "renders": {
-  "신경과": 1
+  "외과": 1
  },
  "layout_trials": {
-  "신경과": {
+  "외과": {
    "mode": "measure",
-   "tried": 120,
+   "tried": 101,
    "renders": 1,
    "diagram_after_section": {
-    "u-cn-neuro-sah-ct-negative-lumbar-puncture": 11,
-    "u-cn-neuro-sah-ct-negative-lumbar-puncture#shrink": 1.0,
-    "u-cn-neuro-sah-ct-negative-lumbar-puncture#pad": 0,
-    "u-cn-neuro-sah-ct-negative-lumbar-puncture#col": false,
-    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis": 9,
-    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis#shrink": 1.0,
-    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis#pad": 0,
-    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis#col": false,
-    "u-cn-neuro-myasthenia-gravis-achr-antibody-diagnosis": 14,
-    "u-cn-neuro-myasthenia-gravis-achr-antibody-diagnosis#shrink": 1.0,
-    "u-cn-neuro-myasthenia-gravis-achr-antibody-diagnosis#pad": 0,
-    "u-cn-neuro-myasthenia-gravis-achr-antibody-diagnosis#col": false
+    "u-cn-gs-coronary-stent-noncardiac-surgery-dapt-timing": 15,
+    "u-cn-gs-coronary-stent-noncardiac-surgery-dapt-timing#shrink": 1.0,
+    "u-cn-gs-coronary-stent-noncardiac-surgery-dapt-timing#pad": 0,
+    "u-cn-gs-coronary-stent-noncardiac-surgery-dapt-timing#col": false,
+    "u-cn-gs-acute-abdomen-orderly-approach-analgesia-ct": 7,
+    "u-cn-gs-acute-abdomen-orderly-approach-analgesia-ct#shrink": 1.0,
+    "u-cn-gs-acute-abdomen-orderly-approach-analgesia-ct#pad": 42,
+    "u-cn-gs-acute-abdomen-orderly-approach-analgesia-ct#col": false,
+    "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a": 26,
+    "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a#shrink": 1.0,
+    "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a#pad": 0,
+    "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a#col": false
    }
   }
  },
  "result": "ok",
- "finished": "2026-12-14T18:43:11+09:00",
+ "finished": "2026-12-16T00:44:55+09:00",
  "upload": {
   "result": "ok",
   "items": {
-   "신경과": {
-    "file": "MedKOS_학습서_신경과.pdf",
+   "외과": {
+    "file": "MedKOS_학습서_외과.pdf",
     "status": "uploaded",
-    "id": "13qO71iHo3gubZIEyycClaE5S3p_P4IKM",
+    "id": "1335KMhzaApEdEoziUFPsZh6DBWmEodmN",
     "kept_id": true,
-    "md5": "5dd02803efa0a7c3604b81ac1f84ef39",
-    "archive": "MedKOS_학습서_신경과_v17_2026-12-14.pdf"
+    "md5": "eb1bb2a07e48ba458e6b5afd1809dae3",
+    "archive": "MedKOS_학습서_외과_v22_2026-12-16.pdf"
    },
    "__index__": {
     "file": "MedKOS_학습서_전체목차.pdf",
     "status": "uploaded",
     "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
     "kept_id": true,
-    "md5": "5f3dbc1f7b712805f33d63c58b448b3e"
+    "md5": "506b0ecf88cc988d56c626c995639c91"
    }
   },
-  "at": "2026-12-14T18:43:11+09:00"
+  "at": "2026-12-16T00:44:55+09:00"
  }
 }
