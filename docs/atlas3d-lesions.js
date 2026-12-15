@@ -9099,6 +9099,22 @@ window.ATLAS3D_LESIONS = {
     },
     {
      "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-1017.jpg",
+     "modality": "OCT",
+     "title": "안과 — 갑자기 직선이 휘어 보이는 노인의 황반 OCT",
+     "findings": "OCT 에서 중심와 아래 망막색소상피가 둥글게 들려 있고(색소상피 박리) 그 위에 고반사의 망막하 물질과 망막 안의 작은 낭성 액체가 있다 — 맥락막에서 자라 들어온 새 혈관이 새는 맥락막 신생혈관(습성 연령관련 황반변성)이다. 갑자기 생긴 변시증 · 시력 저하가 맞는다. 치료는 유리체강 내 항VEGF 주사로, 빨리 시작할수록 시력을 지킨다.",
+     "look": [],
+     "answer": "유리체강 내 항VEGF 주사",
+     "caption": "황반 빛간섭단층촬영(OCT) 수평 단면 1장, 원본 그대로 (Kermany et al. 2018, Mendeley Data, CC BY 4.0 — 크롭·보정 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
+     "conceptId": "",
+     "qid": "imaging-2026-1017",
+     "credit": "Kermany et al., Mendeley Data v2 (CC BY 4.0) — JPEG 재저장",
+     "license": "Creative Commons Attribution 4.0 International",
+     "url": "https://data.mendeley.com/public-files/datasets/rscbjbr9sj/files/5699a1d8-d1b6-45db-bb92-b61051445347/file_downloaded",
+     "auto": true
+    },
+    {
+     "kind": "imaging",
      "src": "assets/imaging/imaging-2026-0909.jpg",
      "modality": "OCT",
      "title": "안과 — 고령 여성의 서서히 흐려지는 중심 시력",
@@ -13387,6 +13403,14 @@ window.ATLAS3D_LESIONS = {
    }
   ],
   "imaging-2026-0727": [
+   {
+    "id": "lesion.ophth.retinal-vascular-disc",
+    "scene": "hra-eye",
+    "title": "망막혈관폐쇄(CRAO · CRVO) · 유두부종 · 당뇨망막병증 · 황반변성",
+    "category": "vascular"
+   }
+  ],
+  "imaging-2026-1017": [
    {
     "id": "lesion.ophth.retinal-vascular-disc",
     "scene": "hra-eye",
