@@ -222,6 +222,8 @@ figures_wanted:
 figures_rejected:
 - asset: PMC-PMC13485508_Figure1
   reason: 연구 흐름도 — 초음파 사진이 아니다
+- asset: PMC-PMC13863446_Figure2
+  reason: 임신 20주 골반 시상면 T2 MRI(화살표·계측선 포함) — 요청한 난소 초음파가 아니고 난포의 가장자리 배열이 보이지 않는다
 ---
 
 ## 판단 — 왜 경구 배란 유도(레트로졸)가 먼저인가

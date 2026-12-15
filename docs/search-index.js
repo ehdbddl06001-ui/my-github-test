@@ -5,13 +5,13 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4980,
+  "total": 4981,
   "byType": {
    "kmle": 2144,
    "imaging": 1033,
+   "concept": 289,
    "usmle": 342,
    "paper": 1067,
-   "concept": 288,
    "structbio": 11,
    "reasoning": 4,
    "ailab": 66,
@@ -34,8 +34,8 @@ window.MEDKOS_INDEX = {
    "Hematology-Oncology": 144,
    "Orthopedics": 143,
    "Pulmonology": 141,
+   "Gastroenterology": 140,
    "Surgery": 140,
-   "Gastroenterology": 139,
    "Dermatology": 136,
    "Hematology": 134,
    "Ophthalmology": 134,
@@ -93,7 +93,7 @@ window.MEDKOS_INDEX = {
   },
   "byConfidence": {
    "high": 3497,
-   "medium": 1479,
+   "medium": 1480,
    "low": 4
   },
   "tagCount": 5783
@@ -740,6 +740,20 @@ window.MEDKOS_INDEX = {
    "path": "content/imaging/2026/imaging-2026-1016.md",
    "snippet": "70세 남자가 등에 생긴 피부 병변으로 왔다. 1년 전쯤 작은 분홍색 뾰루지로 시작해 천천히 커졌고, 최근 석 달 동안 옷에 쓸리면 피가 나고 딱지가 앉았다가 떨어지기를 되풀이했다. 아프거나 가렵지는 않다. 젊었을 때 농사일로 햇빛에 많이 노출되었다. 진찰에서 등 위쪽에 지름 약 1.5 cm 의 단단한 병변이 있고, 겨드랑이 · 목 림프절은 만져지지 않는다. 병변의 사진은 그림과 같다. 가장 가능성이 높은 진단은? A. 편평세",
    "text": "피부과 피부 — 등에 천천히 커진 피가 나는 분홍 결절 opendata kmle_style clinical_photo image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261215T202606Z_일일영상_2026-12-16_16units_16q_2d0b5eaf 70세 남자가 등에 생긴 피부 병변으로 왔다. 1년 전쯤 작은 분홍색 뾰루지로 시작해 천천히 커졌고, 최근 석 달 동안 옷에 쓸리면 피가 나고 딱지가 앉았다가 떨어지기를 되풀이했다. 아프거나 가렵지는 않다. 젊었을 때 농사일로 햇빛에 많이 노출되었다. 진찰에서 등 위쪽에 지름 약 1.5 cm 의 단단한 병변이 있고, 겨드랑이 · 목 림프절은 만져지지 않는다. 병변의 사진은 그림과 같다. 가장 가능성이 높은 진단은? A. 편평세포암 B. 무색소 흑색종 C. 지루각화증 D. 화농육아종 E. 기저세포암"
+  },
+  {
+   "id": "cn.gi.nausea-vomiting.antiemetic-by-pathway",
+   "type": "concept",
+   "unit": "",
+   "topic": "Gastroenterology",
+   "subtopic": "구역·구토 — 자극 경로에 맞춰 항구토제를 고른다",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-12-16",
+   "path": "content/concepts/gastroenterology/cn.gi.nausea-vomiting.antiemetic-by-pathway.md",
+   "snippet": "판단 — 왜 경로부터 가르는가 항구토제는 대부분 중추에 작용하지만 계열마다 듣는 원인이 다르게 검증되어 있다. 그래서 「무엇이 구토를 일으켰나」가 곧 「어느 수용체를 막을까」를 정한다 [[harrison 22: 48장 p.298]]. 치료의 첫걸음은 약이 아니라 고칠 수 있는 이상을 고치는 것이다 — 원인으로 보이는 약은 끊거나 줄이고, 저칼륨혈증 · 대사성 알칼리증이 있으면 전해질을 보충한다 [[harrison 22: 48장",
+   "text": "Gastroenterology 구역·구토 — 자극 경로에 맞춰 항구토제를 고른다 구역 · 구토(nausea and vomiting) 판단 — 왜 경로부터 가르는가 항구토제는 대부분 중추에 작용하지만 계열마다 듣는 원인이 다르게 검증되어 있다. 그래서 「무엇이 구토를 일으켰나」가 곧 「어느 수용체를 막을까」를 정한다 [[harrison 22: 48장 p.298]]. 치료의 첫걸음은 약이 아니라 고칠 수 있는 이상을 고치는 것이다 — 원인으로 보이는 약은 끊거나 줄이고, 저칼륨혈증 · 대사성 알칼리증이 있으면 전해질을 보충한다 [[harrison 22: 48장 p.298]]. 위마비(gastroparesis)는 구토 중추가 아니라 위 배출 지연이 문제라 위 배출을 촉진하는 약을 쓴다 [[harrison 22: 48장 p.299]]. 기전 — 구토 자극이 들어오는 길 구토는 뇌간의 핵들이 조정하고, 자극은 여러 자리에서 들어온다. 멀미 · 속귀 질환은 미로 경로(전정의 M1 · H1), 위 자극 물질과 시스플라틴 같은 세포독성 약은 미주 구심신경(5 HT3)을 탄다 [[harrison 22: 48장 p.297]]. 숨뇌의 맨아래구역(area postrema)은 혈액으로 오는 자극 — 구토 유발 약 · 세균 독소 · 요독 · 케톤산증 — 에 반응해 화학수용체 유발대(chemoreceptor trigger zone)라 불리며, 5 HT3 · M1 · H1 · D2 경로가 지난다 [[harrison 22: 48장 p.297]]. 중추의 NK1 수용체는 구역과 구토 모두를 매개한다 [[harrison 22: 48장 p.297]]. 선택 — 경로에 맞는 약 위마비를 의심할 단서는 식후 한 시간 안의 구토, 며칠 전 음식이 섞인 토물, 진탕음(succussion splash)이다. 위내시경으로 궤양 · 종양을 배제하고(위마비면 음식 잔류), 방사성 표지 식사의 위 신티그래피(gastric scintigraphy)로 배출 지연을 확인한다 [[harrison 22: 48장 p.298]]. 위마비에서는 저잔사 · 작은 입자 식사가 효과가 오래가고, 당뇨병 위마비는 혈당 조절을 최적화한다 [[harrison 22: 48장 p.298]]. 혈액뇌장벽을 넘는 도파민 길항제는 불안 · 기분 변화 · 운동장애 · 고프로락틴혈증(젖분비 · 성기능 장애)을 일으킬 수 있다 [[harrison 22: 48장 p.299]]. QTc 연장 환자에서 부정맥 위험을 높이는 약이 있어, 일부 약은 심전도 추적을 권한다 [[harrison 22: 48장 p.299]]. 권고와 예외 임신 구역: 항구토제의 기형 유발 연구는 결과가 엇갈려 조심해서 쓴다. 메클리진 · 독실아민 · 프로클로르페라진 · 온단세트론의 효과는 제한적이고, 일부 산과 의사는 피리독신 · 지압 · 생강을 권한다 [[harrison 22: 48장 p.300]]. 대마 과다구토 증후군(cannabinoid hyperemesis syndrome)은 1년 넘게 주 4일 이상 많은 양의 대마를 쓴 사람의 주기적 구토로, 6개월 이상 끊으면 사라진다. 급성기에는 통상의 항구토제가 덜 듣고 할로페리돌 · 캡사이신 크림 · 벤조디아제핀이 도움이 될 수 있다 [[harrison 22: 48장 p.298]] [[harrison 22: 48장 p.300]]. 돔페리돈은 미국에서는 구할 수 없다 [[harrison 22: 48장 p.299]]. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 48장 p.297~300)"
   },
   {
    "id": "usmle-2026-0356",
