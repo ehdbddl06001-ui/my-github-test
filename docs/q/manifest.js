@@ -2,7 +2,7 @@
 // 새 앱(docs/bundles.js): 머리(head)만 첫 화면에 싣고 몸(body)은 그 문항 · 정리본을 열 때 받는다.
 window.MEDKOS_LAZY_BUNDLES = {
 "kmle":{"head":[
-["q/kmle-h-2026-12.js","d4f2aee3ed",35229],
+["q/kmle-h-2026-12.js","3e61dfe695",40913],
 ["q/kmle-h-2026-11.js","975b97d8b4",144656],
 ["q/kmle-h-2026-10.js","e82869e58f",148606],
 ["q/kmle-h-2026-09.js","93d8bb9a36",135604],
@@ -143,7 +143,8 @@ window.MEDKOS_LAZY_BUNDLES = {
 "kmle/2026-0132":["q/kmle-b-2026-0132.js","946e778f47",115209],
 "kmle/2026-0133":["q/kmle-b-2026-0133.js","05e9ea7a63",147612],
 "kmle/2026-0134":["q/kmle-b-2026-0134.js","20d3893024",111908],
-"kmle/2026-0135":["q/kmle-b-2026-0135.js","2d65fd13df",38249]
+"kmle/2026-0135":["q/kmle-b-2026-0135.js","698d15e6ae",115897],
+"kmle/2026-0136":["q/kmle-b-2026-0136.js","b9aac74edc",44100]
 }},
 "usmle":{"head":[
 ["q/usmle-h-2026-07.js","9eaa6af3d0",22507],
@@ -255,7 +256,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 ["q/concepts-h-cardio.js","f6f850b88d",75719],
 ["q/concepts-h-derm.js","87ea3eed1a",15809],
 ["q/concepts-h-embryo.js","00315af3be",2114],
-["q/concepts-h-em.js","28b8e26f07",18634],
+["q/concepts-h-em.js","b60e5603d5",18651],
 ["q/concepts-h-endo.js","b2d3c7ace9",22232],
 ["q/concepts-h-gi.js","1848a3fbe6",7416],
 ["q/concepts-h-gs.js","df7f90a211",24047],
@@ -265,9 +266,9 @@ window.MEDKOS_LAZY_BUNDLES = {
 ["q/concepts-h-immuno.js","f0687b8be8",8975],
 ["q/concepts-h-id.js","70e16d052e",17959],
 ["q/concepts-h-micro.js","39cb453df0",5088],
-["q/concepts-h-neph.js","93226c0be0",28886],
+["q/concepts-h-neph.js","e4b737f999",28903],
 ["q/concepts-h-neuro.js","0dc27a3cde",20325],
-["q/concepts-h-obgyn.js","767b0acd77",48512],
+["q/concepts-h-obgyn.js","5f21fb49d9",48528],
 ["q/concepts-h-ophth.js","d3f599ec98",14570],
 ["q/concepts-h-ortho.js","dd30ae3ad7",32920],
 ["q/concepts-h-ent.js","96729ace6b",7761],

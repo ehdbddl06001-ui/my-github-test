@@ -1,17 +1,17 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-12-14",
+ "generated": "2026-12-15",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4935,
+  "total": 4961,
   "byType": {
+   "kmle": 2144,
    "usmle": 342,
+   "paper": 1067,
    "imaging": 1014,
    "concept": 288,
-   "paper": 1057,
-   "kmle": 2128,
    "structbio": 11,
    "reasoning": 4,
    "ailab": 66,
@@ -19,28 +19,28 @@ window.MEDKOS_INDEX = {
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 397,
-   "Nephrology": 295,
-   "Infectious Disease": 270,
-   "Pediatrics": 261,
+   "Cardiology": 401,
+   "Nephrology": 296,
+   "Infectious Disease": 271,
+   "Pediatrics": 263,
    "순환기": 195,
-   "Obstetrics & Gynecology": 191,
-   "Neurology": 165,
-   "Psychiatry": 165,
-   "Pathology": 164,
+   "Obstetrics & Gynecology": 193,
+   "Neurology": 166,
+   "Psychiatry": 166,
+   "Pathology": 165,
    "Rheumatology": 158,
    "Endocrinology": 145,
-   "General Surgery": 143,
-   "Hematology-Oncology": 143,
+   "General Surgery": 144,
+   "Hematology-Oncology": 144,
    "Orthopedics": 143,
+   "Pulmonology": 141,
+   "Surgery": 140,
    "Gastroenterology": 139,
-   "Pulmonology": 139,
-   "Surgery": 139,
-   "Dermatology": 135,
+   "Dermatology": 136,
+   "Hematology": 134,
    "Ophthalmology": 134,
-   "Hematology": 133,
    "산부인과": 116,
-   "Laboratory Medicine": 111,
+   "Laboratory Medicine": 112,
    "호흡기": 67,
    "소화기": 60,
    "소아과": 51,
@@ -67,10 +67,10 @@ window.MEDKOS_INDEX = {
    "안과": 20,
    "이비인후과": 20,
    "정신과": 20,
-   "Structural Biology": 14,
+   "Structural Biology": 17,
+   "Medical Law": 14,
    "영상의학": 14,
-   "Medical Law": 13,
-   "Preventive Medicine": 12,
+   "Preventive Medicine": 13,
    "Emergency Medicine": 10,
    "Obstetrics and Gynecology": 6,
    "Medical Signal AI": 5,
@@ -92,13 +92,302 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3463,
-   "medium": 1468,
+   "high": 3478,
+   "medium": 1479,
    "low": 4
   },
-  "tagCount": 5765
+  "tagCount": 5783
  },
  "docs": [
+  {
+   "id": "kmle-2026-2183",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Preventive Medicine",
+   "subtopic": "An Association between Coffee and Pancreatic Cancer That Changes When the Analysis Is Split by Smoking",
+   "tags": [
+    "epidemiology",
+    "bias",
+    "stratified-analysis"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/kmle/2026/kmle-2026-2183.md",
+   "snippet": "한 연구팀이 췌장암 환자 300명과 같은 병원에 다른 병으로 입원한 대조군 300명을 모아 하루 3잔 이상의 커피 섭취와 췌장암의 관련성을 분석하였다. 커피 섭취 여부는 면담 전에 입원 당시 영양 평가 기록에서 미리 확인하였다. 전체 자료에서 커피 섭취의 교차비는 2.1(95 % 신뢰구간 1.5–2.9)이었다. 흡연자는 비흡연자보다 커피를 더 많이 마셨고, 커피와 관계없이 흡연은 췌장암 위험을 높였다. 흡연 여부로 나누어 분석",
+   "text": "Preventive Medicine An Association between Coffee and Pancreatic Cancer That Changes When the Analysis Is Split by Smoking epidemiology bias stratified-analysis KMLE 2026 / Claude 한 연구팀이 췌장암 환자 300명과 같은 병원에 다른 병으로 입원한 대조군 300명을 모아 하루 3잔 이상의 커피 섭취와 췌장암의 관련성을 분석하였다. 커피 섭취 여부는 면담 전에 입원 당시 영양 평가 기록에서 미리 확인하였다. 전체 자료에서 커피 섭취의 교차비는 2.1(95 % 신뢰구간 1.5–2.9)이었다. 흡연자는 비흡연자보다 커피를 더 많이 마셨고, 커피와 관계없이 흡연은 췌장암 위험을 높였다. 흡연 여부로 나누어 분석하자 흡연자에서 교차비는 1.1(0.7–1.7), 비흡연자에서 교차비는 1.0(0.6–1.6)이었고, 흡연을 보정한 통합 교차비는 1.05였다. 전체 자료의 교차비와 층별 교차비의 차이를 가장 잘 설명하는 것은? A. 선택 바이어스 B. 회상 바이어스 C. 교란 D. 효과 변경 E. 우연 층별 추정치가 서로 비슷하면서 전체 추정치와 다르고, 층 변수가 노출·결과 모두와 관련되면 교란이다."
+  },
+  {
+   "id": "kmle-2026-2182",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Medical Law",
+   "subtopic": "A Daughter Asking for Her Bedridden Mother's Usual Prescription at a Neighborhood Clinic",
+   "tags": [
+    "medical-service-act",
+    "prescription",
+    "proxy-receipt"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "medium",
+   "date": "2026-12-16",
+   "path": "content/kmle/2026/kmle-2026-2182.md",
+   "snippet": "동네 의원에서 5년째 고혈압과 2형 당뇨병으로 진료를 받던 78세 여자가 1년 전 뇌경색으로 오른쪽 몸을 쓰지 못하게 되어 집에서 누워 지낸다. 그 뒤로도 이 의원에서 같은 상병으로 같은 약을 처방받아 왔고, 지난달까지 석 달마다 보호자와 함께 휠체어로 내원하여 의사가 직접 진찰하였다. 최근 욕창 치료로 외출이 더 어려워졌다. 환자의 딸이 오늘 혼자 의원에 와서 어머니의 상태가 평소와 같다며 같은 약의 처방전을 받아 가겠다고 ",
+   "text": "Medical Law A Daughter Asking for Her Bedridden Mother's Usual Prescription at a Neighborhood Clinic medical-service-act prescription proxy-receipt KMLE 2026 / Claude 동네 의원에서 5년째 고혈압과 2형 당뇨병으로 진료를 받던 78세 여자가 1년 전 뇌경색으로 오른쪽 몸을 쓰지 못하게 되어 집에서 누워 지낸다. 그 뒤로도 이 의원에서 같은 상병으로 같은 약을 처방받아 왔고, 지난달까지 석 달마다 보호자와 함께 휠체어로 내원하여 의사가 직접 진찰하였다. 최근 욕창 치료로 외출이 더 어려워졌다. 환자의 딸이 오늘 혼자 의원에 와서 어머니의 상태가 평소와 같다며 같은 약의 처방전을 받아 가겠다고 한다. 딸은 신분증과 가족관계증명서를 가져왔다. 의사는 진료기록을 확인하고 지금까지의 처방을 그대로 이어도 환자와 약에 대한 안전성에 문제가 없다고 판단하였다. 의사가 할 조치로 가장 적절한 것은? A. 교부 거부 후 환자 내원 요청 B. 보건소장 승인 뒤 딸에게 교부 C. 의사 방문 진료 뒤에만 교부 D. 약국에 처방전 직접 송부 E. 딸에게 처방전 교부 거동이 현저히 곤란하고 같은 상병에 장기간 같은 처방이 이어지며 의사가 안전성을 인정하면 직계비속 등 대리수령자에게 처방전을 교부할 수 있다(의료법 제17조의2)."
+  },
+  {
+   "id": "kmle-2026-2181",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Dermatology",
+   "subtopic": "Two Months of Itchy Flat Purple Bumps on the Wrists and Ankles with White Streaks inside the Cheeks in a Woman in Her Mid-forties",
+   "tags": [
+    "papulosquamous-disease",
+    "oral-mucosa",
+    "pruritus"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/kmle/2026/kmle-2026-2181.md",
+   "snippet": "45세 여자가 두 달 전부터 손목과 발목에 가려운 발진이 생겨 왔다. 처음에는 손목 안쪽에 몇 개였으나 점점 늘었고, 긁은 자리를 따라 줄지어 새로 생기기도 하였다. 진찰에서 손목 굽힘 쪽과 발목에 지름 2~5 mm의 보랏빛 납작한 구진이 모여 있다. 구진은 경계가 각지고 윗면이 반들거리며, 표면에 가는 흰 그물 모양의 줄이 보인다. 비늘은 거의 없다. 양쪽 볼 점막 안쪽에 흰 레이스 모양의 줄무늬가 있고 통증은 없다. 손발바",
+   "text": "Dermatology Two Months of Itchy Flat Purple Bumps on the Wrists and Ankles with White Streaks inside the Cheeks in a Woman in Her Mid-forties papulosquamous-disease oral-mucosa pruritus KMLE 2026 / Claude 45세 여자가 두 달 전부터 손목과 발목에 가려운 발진이 생겨 왔다. 처음에는 손목 안쪽에 몇 개였으나 점점 늘었고, 긁은 자리를 따라 줄지어 새로 생기기도 하였다. 진찰에서 손목 굽힘 쪽과 발목에 지름 2~5 mm의 보랏빛 납작한 구진이 모여 있다. 구진은 경계가 각지고 윗면이 반들거리며, 표면에 가는 흰 그물 모양의 줄이 보인다. 비늘은 거의 없다. 양쪽 볼 점막 안쪽에 흰 레이스 모양의 줄무늬가 있고 통증은 없다. 손발바닥, 두피, 팔꿈치·무릎의 폄 쪽에는 병변이 없다. 손발톱은 정상이다. 최근 새로 먹은 약은 없고 발열이나 림프절 비대는 없다. RPR 검사는 음성이다. 가장 가능성이 높은 진단은? A. 건선 B. 장미색 비강진 C. 만성 단순태선 D. 편평태선 E. 이차 매독 가려운 보랏빛 다각형 납작 구진, 표면의 흰 그물 줄, 볼 점막의 흰 레이스 줄무늬는 편평태선이다."
+  },
+  {
+   "id": "kmle-2026-2180",
+   "type": "kmle",
+   "unit": "",
+   "topic": "General Surgery",
+   "subtopic": "A Day of a Painful Groin Lump That Will Not Go Back with Vomiting in a Thin Woman in Her Late Seventies",
+   "tags": [
+    "groin-hernia",
+    "bowel-obstruction",
+    "incarceration"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/kmle/2026/kmle-2026-2180.md",
+   "snippet": "78세 여자가 하루 전부터 오른쪽 사타구니에 아픈 혹이 생겨 왔다. 혹은 누워도 들어가지 않고, 오늘 새벽부터 배가 쥐어짜듯 아프고 세 번 토하였으며 어제부터 방귀가 나오지 않는다. 몇 달 전부터 오래 서 있으면 같은 자리에 작은 혹이 나왔다가 누우면 사라졌다고 한다. 키 152 cm, 몸무게 41 kg이다. 배 수술을 받은 적은 없다. 진찰에서 배가 약간 불러 있고 장음이 높고 잦다. 오른쪽 서혜인대 아래, 치골결절의 바깥쪽",
+   "text": "General Surgery A Day of a Painful Groin Lump That Will Not Go Back with Vomiting in a Thin Woman in Her Late Seventies groin-hernia bowel-obstruction incarceration KMLE 2026 / Claude 78세 여자가 하루 전부터 오른쪽 사타구니에 아픈 혹이 생겨 왔다. 혹은 누워도 들어가지 않고, 오늘 새벽부터 배가 쥐어짜듯 아프고 세 번 토하였으며 어제부터 방귀가 나오지 않는다. 몇 달 전부터 오래 서 있으면 같은 자리에 작은 혹이 나왔다가 누우면 사라졌다고 한다. 키 152 cm, 몸무게 41 kg이다. 배 수술을 받은 적은 없다. 진찰에서 배가 약간 불러 있고 장음이 높고 잦다. 오른쪽 서혜인대 아래, 치골결절의 바깥쪽 아래에 지름 3 cm의 단단하고 압통이 있는 덩이가 만져지며 손으로 밀어 넣어지지 않는다. 덩이에서 박동은 느껴지지 않고 덩이 위 피부는 약간 붉다. 오른쪽 다리와 발에 상처나 염증은 없다. 복부 X선 사진에서 소장이 늘어나 있고 공기 액체 층이 여러 개 보인다. 가장 가능성이 높은 진단은? A. 간접 서혜부 탈장 B. 직접 서혜부 탈장 C. 서혜부 림프절염 D. 대퇴동맥류 E. 대퇴 탈장 서혜인대 아래·치골결절 바깥쪽 아래의 감돈된 사타구니 혹과 소장 폐색은 대퇴 탈장이며, 감돈·교액이 잦아 응급 수술한다."
+  },
+  {
+   "id": "kmle-2026-2179",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Obstetrics & Gynecology",
+   "subtopic": "Periods Only Four Times a Year, Acne and Dark Hair on the Chin since Her Late Teens in a Woman in Her Mid-twenties",
+   "tags": [
+    "oligomenorrhea",
+    "hyperandrogenism",
+    "ovulatory-dysfunction"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/kmle/2026/kmle-2026-2179.md",
+   "snippet": "25세 여자가 월경이 드물어 왔다. 초경은 13세였고 18세 무렵부터 월경이 두세 달에 한 번, 1년에 네 번쯤 있다. 같은 무렵부터 얼굴과 등에 여드름이 나고 턱과 윗입술에 굵고 검은 털이 자라 2주마다 뽑는다. 몇 달 사이에 털이 갑자기 늘거나 목소리가 굵어지지는 않았다. 젖 분비, 두통, 시야 이상은 없다. 먹는 약은 없다. 키 162 cm, 몸무게 72 kg이다. 진찰에서 목뒤와 겨드랑이 피부가 검고 두꺼우며, 음핵 비",
+   "text": "Obstetrics & Gynecology Periods Only Four Times a Year, Acne and Dark Hair on the Chin since Her Late Teens in a Woman in Her Mid-twenties oligomenorrhea hyperandrogenism ovulatory-dysfunction KMLE 2026 / Claude 25세 여자가 월경이 드물어 왔다. 초경은 13세였고 18세 무렵부터 월경이 두세 달에 한 번, 1년에 네 번쯤 있다. 같은 무렵부터 얼굴과 등에 여드름이 나고 턱과 윗입술에 굵고 검은 털이 자라 2주마다 뽑는다. 몇 달 사이에 털이 갑자기 늘거나 목소리가 굵어지지는 않았다. 젖 분비, 두통, 시야 이상은 없다. 먹는 약은 없다. 키 162 cm, 몸무게 72 kg이다. 진찰에서 목뒤와 겨드랑이 피부가 검고 두꺼우며, 음핵 비대와 복부 덩이는 없다. 둥근 얼굴, 배의 보라색 선조, 근위부 근력 저하는 없다. 질초음파에서 양쪽 난소에 2~9 mm 난포가 각각 20개 넘게 보이고 난소 덩이는 없다. 가장 가능성이 높은 진단은? A. 비고전형 선천부신과형성 B. 다낭난소증후군 C. 고프로락틴혈증 D. 쿠싱증후군 E. 안드로겐 분비 난소종양 희발월경·고안드로겐증·다낭성 난소 가운데 둘 이상이 있고 선천부신과형성·고프로락틴혈증·갑상선 질환·종양을 배제하면 다낭난소증후군이다."
+  },
+  {
+   "id": "kmle-2026-2178",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Obstetrics & Gynecology",
+   "subtopic": "A Small Baby on Ultrasound with a Reassuring Heart Tracing at Thirty-nine Weeks in a Woman in Her First Pregnancy",
+   "tags": [
+    "fetal-growth-restriction",
+    "term-pregnancy",
+    "labor-induction"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/kmle/2026/kmle-2026-2178.md",
+   "snippet": "30세 초산부가 임신 39주 0일에 정기 진찰을 받으러 왔다. 임신 경과 중 특별한 문제는 없었으나 이번에 잰 자궁저 높이가 34 cm로 지난번과 같아 초음파를 하였다. 추정 태아 체중은 2,280 g으로 3백분위 미만이고, 양수지수는 9 cm, 제대동맥 도플러의 확장기 혈류는 정상이다. 태아는 머리태위이고 태아 기형은 보이지 않는다. 비수축검사는 반응성이다. 임신 12주 초음파로 재태 주수를 확인하였다. 담배와 술은 하지 않",
+   "text": "Obstetrics & Gynecology A Small Baby on Ultrasound with a Reassuring Heart Tracing at Thirty-nine Weeks in a Woman in Her First Pregnancy fetal-growth-restriction term-pregnancy labor-induction KMLE 2026 / Claude 30세 초산부가 임신 39주 0일에 정기 진찰을 받으러 왔다. 임신 경과 중 특별한 문제는 없었으나 이번에 잰 자궁저 높이가 34 cm로 지난번과 같아 초음파를 하였다. 추정 태아 체중은 2,280 g으로 3백분위 미만이고, 양수지수는 9 cm, 제대동맥 도플러의 확장기 혈류는 정상이다. 태아는 머리태위이고 태아 기형은 보이지 않는다. 비수축검사는 반응성이다. 임신 12주 초음파로 재태 주수를 확인하였다. 담배와 술은 하지 않으며 고혈압, 당뇨병은 없다. 태동은 평소와 같다. 질 출혈과 진통은 없고 양막은 파수되지 않았다. 내진에서 자궁경부는 2 cm 열리고 50 % 소실되었으며 태아 머리 위치는 −1이다. 다음으로 가장 적절한 처치는? A. 1주 뒤 초음파 재검 B. 41주까지 대기 관찰 C. 제왕절개술 D. 분만 유도 E. 베타메타손 투여 만삭(37주 이상)의 3백분위 미만 태아성장제한은 분만 대상이고, 태아 감시가 안심되면 지속 감시 아래 분만 유도로 질식분만을 시도한다."
+  },
+  {
+   "id": "kmle-2026-2177",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Pediatrics",
+   "subtopic": "Jitteriness Two Hours after Birth in a Large Term Boy Whose Mother Had Poorly Controlled Sugar during Pregnancy",
+   "tags": [
+    "neonatal-hypoglycemia",
+    "infant-of-diabetic-mother",
+    "macrosomia"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/kmle/2026/kmle-2026-2177.md",
+   "snippet": "임신 39주에 질식분만으로 태어난 남아가 생후 2시간에 손발을 떨고 젖을 잘 빨지 못하여 신생아실에서 진찰받았다. 어머니는 32세로 임신 26주에 임신당뇨병을 진단받았으나 식이조절을 잘 지키지 못했고 혈당을 거의 재지 않았다. 출생 체중은 4,450 g(재태 주수에 비해 97백분위 초과)이고 1분, 5분 아프가 점수는 8점, 9점이었다. 출생 직후 어깨 걸림은 없었다. 진찰에서 얼굴이 둥글고 붉으며 피부색은 분홍빛이다. 대천문",
+   "text": "Pediatrics Jitteriness Two Hours after Birth in a Large Term Boy Whose Mother Had Poorly Controlled Sugar during Pregnancy neonatal-hypoglycemia infant-of-diabetic-mother macrosomia KMLE 2026 / Claude 임신 39주에 질식분만으로 태어난 남아가 생후 2시간에 손발을 떨고 젖을 잘 빨지 못하여 신생아실에서 진찰받았다. 어머니는 32세로 임신 26주에 임신당뇨병을 진단받았으나 식이조절을 잘 지키지 못했고 혈당을 거의 재지 않았다. 출생 체중은 4,450 g(재태 주수에 비해 97백분위 초과)이고 1분, 5분 아프가 점수는 8점, 9점이었다. 출생 직후 어깨 걸림은 없었다. 진찰에서 얼굴이 둥글고 붉으며 피부색은 분홍빛이다. 대천문은 평평하고 근긴장은 정상이며 심잡음은 없다. 신생아 반사는 모두 나온다. 이 신생아의 상태를 일으킨 기전으로 가장 적절한 것은? A. 간 글리코젠 저장 부족 B. 태아 고인슐린혈증 C. 부신피질 기능 저하 D. 성장호르몬 결핍 E. 저체온에 의한 포도당 소모 증가 당뇨병 어머니 아기의 저혈당은 태아기 고혈당에 따른 베타세포 과형성과 고인슐린혈증이 출생 뒤에도 이어지기 때문이다."
+  },
+  {
+   "id": "kmle-2026-2176",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Psychiatry",
+   "subtopic": "Three Months of Restlessness, Poor Sleep and Weight Loss despite a Good Appetite in a Woman in Her Mid-thirties Referred for Worry",
+   "tags": [
+    "anxiety",
+    "secondary-causes",
+    "thyroid"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/kmle/2026/kmle-2026-2176.md",
+   "snippet": "34세 여자가 3개월 전부터 안절부절못하고 사소한 일에도 걱정이 많아져 내과에서 불안장애를 의심받고 의뢰되었다. 밤에 쉽게 잠들지 못하고 자주 깨며, 하루 종일 가슴이 두근거린다. 입맛은 오히려 좋아졌는데 몸무게가 4 kg 줄었고, 남들보다 더위를 타며 하루에 두세 번 묽은 변을 본다. 증상은 발작처럼 몇 분 만에 왔다가 사라지는 것이 아니라 하루 내내 이어진다. 과거에 우울이나 불안으로 치료받은 적은 없고 카페인 음료는 하루",
+   "text": "Psychiatry Three Months of Restlessness, Poor Sleep and Weight Loss despite a Good Appetite in a Woman in Her Mid-thirties Referred for Worry anxiety secondary-causes thyroid KMLE 2026 / Claude 34세 여자가 3개월 전부터 안절부절못하고 사소한 일에도 걱정이 많아져 내과에서 불안장애를 의심받고 의뢰되었다. 밤에 쉽게 잠들지 못하고 자주 깨며, 하루 종일 가슴이 두근거린다. 입맛은 오히려 좋아졌는데 몸무게가 4 kg 줄었고, 남들보다 더위를 타며 하루에 두세 번 묽은 변을 본다. 증상은 발작처럼 몇 분 만에 왔다가 사라지는 것이 아니라 하루 내내 이어진다. 과거에 우울이나 불안으로 치료받은 적은 없고 카페인 음료는 하루 한 잔이며 복용하는 약은 없다. 진찰에서 피부는 따뜻하고 촉촉하며, 손을 앞으로 뻗으면 가늘게 떨리고 목 앞쪽이 고르게 약간 커져 있다. 정신상태검사에서 불안해 보이지만 지남력과 사고 내용은 정상이다. 진단을 위해 먼저 해야 할 검사로 가장 적절한 것은? A. 뇌파검사 B. 뇌 자기공명영상 C. 갑상선 기능검사 D. 소변 메타네프린 E. 소변 약물 선별검사 새로 생긴 불안에 대사 항진 증상과 갑상선 비대가 있으면 정신과 진단에 앞서 갑상선 기능검사로 갑상선 중독증을 확인한다."
+  },
+  {
+   "id": "kmle-2026-2175",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Neurology",
+   "subtopic": "Two Years of Dozing Off in Lectures and Dream-like Images on Falling Asleep in a University Student in His Early Twenties Who Sleeps Seven and a Half Hours",
+   "tags": [
+    "hypersomnolence",
+    "sleep-study",
+    "multiple-sleep-latency-test"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/kmle/2026/kmle-2026-2175.md",
+   "snippet": "22세 남자 대학생이 2년 전부터 낮에 참을 수 없이 졸려 왔다. 강의 중이나 식사 뒤, 친구와 대화하다가도 갑자기 잠이 들고, 15분쯤 자고 나면 잠시 개운하다. 잠들 무렵 누군가 방에 들어오는 것 같은 생생한 장면을 보는 일이 한 달에 몇 번 있다. 웃거나 놀랄 때 힘이 빠지는 일은 없다. 수면 일기에서 2주 동안 매일 밤 11시 반에 자서 아침 7시에 일어났다. 코골이는 심하지 않다고 룸메이트가 말한다. 약은 먹지 않고 ",
+   "text": "Neurology Two Years of Dozing Off in Lectures and Dream-like Images on Falling Asleep in a University Student in His Early Twenties Who Sleeps Seven and a Half Hours hypersomnolence sleep-study multiple-sleep-latency-test KMLE 2026 / Claude 22세 남자 대학생이 2년 전부터 낮에 참을 수 없이 졸려 왔다. 강의 중이나 식사 뒤, 친구와 대화하다가도 갑자기 잠이 들고, 15분쯤 자고 나면 잠시 개운하다. 잠들 무렵 누군가 방에 들어오는 것 같은 생생한 장면을 보는 일이 한 달에 몇 번 있다. 웃거나 놀랄 때 힘이 빠지는 일은 없다. 수면 일기에서 2주 동안 매일 밤 11시 반에 자서 아침 7시에 일어났다. 코골이는 심하지 않다고 룸메이트가 말한다. 약은 먹지 않고 술은 거의 마시지 않으며 우울감은 없다. 키 175 cm, 몸무게 66 kg이다. 신경학적 진찰은 정상이다. 수면다원검사 다음 날 다중수면잠복기검사를 하였다. 가장 가능성이 높은 진단은? A. 폐쇄수면무호흡증 B. 특발성 과다수면증 C. 수면부족 증후군 D. 기면증 E. 주기성 사지운동증 충분한 수면에도 과다졸림이 있고 다중수면잠복기검사에서 평균 수면잠복기 ≤ 8분과 수면개시 렘수면 ≥ 2회이면 기면증이다."
+  },
+  {
+   "id": "kmle-2026-2174",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Hematology",
+   "subtopic": "A Week of Tiny Red Spots on the Shins and Bleeding Gums When Brushing in a Woman in Her Early Thirties",
+   "tags": [
+    "immune-thrombocytopenia",
+    "thrombocytopenia",
+    "corticosteroid"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/kmle/2026/kmle-2026-2174.md",
+   "snippet": "31세 여자가 일주일 전부터 정강이에 좁쌀 같은 붉은 점이 생기고 이를 닦을 때 잇몸에서 피가 나서 왔다. 코피는 없고 월경량은 평소와 같다. 흑색변, 혈뇨, 두통은 없다. 3주 전 감기를 앓았고 먹는 약이나 건강보조식품은 없다. 체중 감소, 발열, 관절통은 없다. 진찰에서 양쪽 정강이에 누르면 없어지지 않는 점상출혈이 흩어져 있고 입안 점막에 작은 출혈 반점이 두세 개 있다. 림프절과 간·비장은 만져지지 않는다. 신경학적 진",
+   "text": "Hematology A Week of Tiny Red Spots on the Shins and Bleeding Gums When Brushing in a Woman in Her Early Thirties immune-thrombocytopenia thrombocytopenia corticosteroid KMLE 2026 / Claude 31세 여자가 일주일 전부터 정강이에 좁쌀 같은 붉은 점이 생기고 이를 닦을 때 잇몸에서 피가 나서 왔다. 코피는 없고 월경량은 평소와 같다. 흑색변, 혈뇨, 두통은 없다. 3주 전 감기를 앓았고 먹는 약이나 건강보조식품은 없다. 체중 감소, 발열, 관절통은 없다. 진찰에서 양쪽 정강이에 누르면 없어지지 않는 점상출혈이 흩어져 있고 입안 점막에 작은 출혈 반점이 두세 개 있다. 림프절과 간·비장은 만져지지 않는다. 신경학적 진찰은 정상이다. 가장 적절한 치료는? A. 혈소판 수혈 B. 정맥 면역글로불린 C. 경구 프레드니솔론 D. 비장절제술 E. 경과 관찰 생명을 위협하는 출혈이 없고 혈소판이 30,000/μL 미만인 새로 진단된 성인 면역 혈소판감소증은 코르티코스테로이드로 치료를 시작한다."
+  },
+  {
+   "id": "kmle-2026-2173",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Nephrology",
+   "subtopic": "Cola-colored Urine the Day after a Sore Throat for the Second Time This Year in a University Student in His Early Twenties",
+   "tags": [
+    "glomerulonephritis",
+    "hematuria",
+    "complement"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/kmle/2026/kmle-2026-2173.md",
+   "snippet": "22세 남자 대학생이 콜라색 소변을 보아 왔다. 어제 아침부터 목이 아프고 미열이 났는데 오늘 아침 소변 색이 짙은 갈색으로 변하였다. 6개월 전에도 감기에 걸린 다음 날 같은 색의 소변을 보았다가 사흘 만에 저절로 맑아진 적이 있다. 옆구리 통증, 배뇨통, 관절통, 발진은 없고 얼굴과 다리가 붓지도 않았다. 가족 중 콩팥병이나 혈뇨, 청력 저하가 있는 사람은 없고 본인의 청력도 정상이다. 진찰에서 인두가 약간 붉고 편도 삼출",
+   "text": "Nephrology Cola-colored Urine the Day after a Sore Throat for the Second Time This Year in a University Student in His Early Twenties glomerulonephritis hematuria complement KMLE 2026 / Claude 22세 남자 대학생이 콜라색 소변을 보아 왔다. 어제 아침부터 목이 아프고 미열이 났는데 오늘 아침 소변 색이 짙은 갈색으로 변하였다. 6개월 전에도 감기에 걸린 다음 날 같은 색의 소변을 보았다가 사흘 만에 저절로 맑아진 적이 있다. 옆구리 통증, 배뇨통, 관절통, 발진은 없고 얼굴과 다리가 붓지도 않았다. 가족 중 콩팥병이나 혈뇨, 청력 저하가 있는 사람은 없고 본인의 청력도 정상이다. 진찰에서 인두가 약간 붉고 편도 삼출물은 없으며 부종은 없다. 가장 가능성이 높은 진단은? A. 사슬알균 감염후 사구체신염 B. 얇은 바닥막병 C. IgA 신병증 D. 막증식 사구체신염 E. 알포트 증후군 상기도 감염과 동시에(1~2일 안) 되풀이되는 육안 혈뇨와 정상 보체는 IgA 신병증을 가리키며, 확진은 콩팥 생검의 메산지움 IgA 침착이다."
+  },
+  {
+   "id": "kmle-2026-2172",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Pulmonology",
+   "subtopic": "Two Flare-ups in a Year Including One Admission in a Former Smoker in His Late Sixties Already on Two Long-acting Inhalers",
+   "tags": [
+    "copd",
+    "exacerbation-prevention",
+    "inhaled-corticosteroid"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/kmle/2026/kmle-2026-2172.md",
+   "snippet": "68세 남자가 만성 폐쇄성 폐질환으로 정기 진료를 받으러 왔다. 40갑년 흡연 뒤 8년 전에 끊었다. 1년 전부터 장시간 작용 무스카린 길항제와 장시간 작용 베타2 작용제 복합 흡입제를 하루 한 번 쓰고 있으며, 오늘 확인한 흡입 방법은 정확하고 빠뜨리지 않고 쓴다고 한다. 지난 1년 동안 가래가 늘고 숨이 차서 두 번 악화되었고, 그중 한 번은 5일간 입원하였다. 평소에는 평지를 빨리 걸으면 숨이 차는 정도이다. 폐렴구균·인",
+   "text": "Pulmonology Two Flare-ups in a Year Including One Admission in a Former Smoker in His Late Sixties Already on Two Long-acting Inhalers copd exacerbation-prevention inhaled-corticosteroid KMLE 2026 / Claude 68세 남자가 만성 폐쇄성 폐질환으로 정기 진료를 받으러 왔다. 40갑년 흡연 뒤 8년 전에 끊었다. 1년 전부터 장시간 작용 무스카린 길항제와 장시간 작용 베타2 작용제 복합 흡입제를 하루 한 번 쓰고 있으며, 오늘 확인한 흡입 방법은 정확하고 빠뜨리지 않고 쓴다고 한다. 지난 1년 동안 가래가 늘고 숨이 차서 두 번 악화되었고, 그중 한 번은 5일간 입원하였다. 평소에는 평지를 빨리 걸으면 숨이 차는 정도이다. 폐렴구균·인플루엔자 예방접종을 마쳤다. 고혈압 외에 다른 병은 없다. 진찰에서 호흡음이 약간 감소되어 있고 쌕쌕거림은 없다. 가장 적절한 치료는? A. 흡입 코르티코스테로이드 추가 B. 로플루밀라스트 추가 C. 아지트로마이신 장기 투여 D. 경구 프레드니솔론 유지 E. 테오필린 추가 이중 장시간 기관지확장제에도 악화가 잦은 만성 폐쇄성 폐질환에서 혈중 호산구가 300/μL 이상이면 흡입 코르티코스테로이드를 더해 세 가지 흡입제로 올린다."
+  },
+  {
+   "id": "kmle-2026-2171",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Pulmonology",
+   "subtopic": "Ten Years of a Daily Cup of Thick Sputum and Repeated Streaks of Blood in a Woman in Her Late Forties Who Had a Severe Lung Infection as a Child",
+   "tags": [
+    "bronchiectasis",
+    "chronic-sputum",
+    "hemoptysis"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/kmle/2026/kmle-2026-2171.md",
+   "snippet": "48세 여자가 10년 전부터 매일 아침 누런 가래를 한 컵 가까이 뱉고, 1년에 서너 번 가래에 피가 섞여 나와 왔다. 감기에 걸리면 가래가 더 늘고 숨이 차서 항생제를 먹으면 나아지기를 되풀이하였다. 여섯 살 때 홍역을 앓은 뒤 심한 폐렴으로 한 달 동안 입원한 적이 있다. 담배는 피운 적이 없고 먼지 많은 일을 한 적도 없다. 체중 감소와 밤에 땀나는 일은 없다. 진찰에서 양쪽 아래 폐야에서 기침하면 달라지는 굵은 수포음과",
+   "text": "Pulmonology Ten Years of a Daily Cup of Thick Sputum and Repeated Streaks of Blood in a Woman in Her Late Forties Who Had a Severe Lung Infection as a Child bronchiectasis chronic-sputum hemoptysis KMLE 2026 / Claude 48세 여자가 10년 전부터 매일 아침 누런 가래를 한 컵 가까이 뱉고, 1년에 서너 번 가래에 피가 섞여 나와 왔다. 감기에 걸리면 가래가 더 늘고 숨이 차서 항생제를 먹으면 나아지기를 되풀이하였다. 여섯 살 때 홍역을 앓은 뒤 심한 폐렴으로 한 달 동안 입원한 적이 있다. 담배는 피운 적이 없고 먼지 많은 일을 한 적도 없다. 체중 감소와 밤에 땀나는 일은 없다. 진찰에서 양쪽 아래 폐야에서 기침하면 달라지는 굵은 수포음과 약한 쌕쌕거림이 들린다. 손가락 끝은 둥글게 굵어지지 않았다. 가슴 X선 사진에서 양쪽 아래 폐야에 기관지 음영이 늘어나 보이고 덩이나 공동은 없다. 가장 가능성이 높은 진단은? A. 특발성 폐섬유증 B. 기관지확장증 C. 만성 폐쇄성 폐질환 D. 폐결핵 E. 기관지 천식 소아기 중증 폐감염 뒤 매일 다량의 화농성 가래, 반복 혈담, 아래 폐야 굵은 수포음은 기관지확장증을 가리키며 고해상도 CT로 확진한다."
+  },
+  {
+   "id": "kmle-2026-2170",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "Sudden Collapse on the Ward the Day after a Stent for a Heart Attack in a Man in His Mid-sixties",
+   "tags": [
+    "cardiac-arrest",
+    "ventricular-fibrillation",
+    "defibrillation",
+    "ecg"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/kmle/2026/kmle-2026-2170.md",
+   "snippet": "65세 남자가 어제 하벽 ST분절상승 심근경색으로 관상동맥 스텐트를 넣고 심장내과 병동에서 심전도 감시 중이다. 아침 회진 30분 전까지 혈압 124/76 mmHg, 맥박 78회/분이었고 가슴 통증은 없었다. 화장실에서 돌아와 침대에 앉다가 갑자기 쓰러졌다. 불러도 반응이 없고 숨을 쉬지 않으며 경동맥 맥박이 만져지지 않는다. 간호사가 바로 가슴압박을 시작하였고 제세동기 겸 감시기가 연결되어 있다. 정맥로는 확보되어 있다. 가",
+   "text": "Cardiology Sudden Collapse on the Ward the Day after a Stent for a Heart Attack in a Man in His Mid-sixties cardiac-arrest ventricular-fibrillation defibrillation ecg KMLE 2026 / Claude 65세 남자가 어제 하벽 ST분절상승 심근경색으로 관상동맥 스텐트를 넣고 심장내과 병동에서 심전도 감시 중이다. 아침 회진 30분 전까지 혈압 124/76 mmHg, 맥박 78회/분이었고 가슴 통증은 없었다. 화장실에서 돌아와 침대에 앉다가 갑자기 쓰러졌다. 불러도 반응이 없고 숨을 쉬지 않으며 경동맥 맥박이 만져지지 않는다. 간호사가 바로 가슴압박을 시작하였고 제세동기 겸 감시기가 연결되어 있다. 정맥로는 확보되어 있다. 가슴압박을 잠시 멈추고 확인한 감시기 리듬은 그림과 같다. 다음으로 가장 적절한 처치는? A. 비동기 제세동 B. 동기화 심율동전환 C. 에피네프린 정맥주사 D. 아미오다론 정맥주사 E. 경피 심박조율 목격된 심실세동 심정지는 즉시 비동기 제세동이 첫 처치이고, 충격 뒤 바로 2분간 가슴압박을 이어 간다."
+  },
+  {
+   "id": "kmle-2026-2169",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "Four Months of Chest Pressure on Brisk Walking in a Man in His Late Sixties with Chronic Lung Disease, Weak Kidneys and Leg Pain When Walking Far",
+   "tags": [
+    "stable-angina",
+    "stress-testing",
+    "dobutamine-echocardiography"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/kmle/2026/kmle-2026-2169.md",
+   "snippet": "68세 남자가 4개월 전부터 빨리 걸으면 가슴 한가운데가 눌리는 느낌이 들어 왔다. 증상은 3~5분 쉬면 사라지고 최근에 더 잦아지거나 쉴 때 생긴 적은 없다. 15년 전부터 만성 폐쇄성 폐질환으로 흡입제를 쓰며 지난겨울에도 쌕쌕거림이 심해져 입원했다. 2형 당뇨병과 만성 콩팥병으로 치료 중이다. 2년 전 요추관 협착증을 진단받았고 200 m쯤 걸으면 양쪽 엉덩이와 다리가 저리고 아파 앉아 쉬어야 한다. 진찰에서 호기 끝에 약",
+   "text": "Cardiology Four Months of Chest Pressure on Brisk Walking in a Man in His Late Sixties with Chronic Lung Disease, Weak Kidneys and Leg Pain When Walking Far stable-angina stress-testing dobutamine-echocardiography KMLE 2026 / Claude 68세 남자가 4개월 전부터 빨리 걸으면 가슴 한가운데가 눌리는 느낌이 들어 왔다. 증상은 3~5분 쉬면 사라지고 최근에 더 잦아지거나 쉴 때 생긴 적은 없다. 15년 전부터 만성 폐쇄성 폐질환으로 흡입제를 쓰며 지난겨울에도 쌕쌕거림이 심해져 입원했다. 2형 당뇨병과 만성 콩팥병으로 치료 중이다. 2년 전 요추관 협착증을 진단받았고 200 m쯤 걸으면 양쪽 엉덩이와 다리가 저리고 아파 앉아 쉬어야 한다. 진찰에서 호기 끝에 약한 쌕쌕거림이 들리고 심잡음은 없으며 발등동맥은 양쪽 모두 잘 만져진다. 안정 시 심전도는 동리듬이고 ST 분절·T파 이상과 각차단은 없다. 심초음파에서 좌심실 박출률은 60 %이고 국소 벽운동 이상은 없다. 진단을 위한 검사로 가장 적절한 것은? A. 도부타민 부하 심초음파 B. 운동부하 심전도 C. 관상동맥 CT 혈관조영술 D. 아데노신 부하 심근관류 SPECT E. 24시간 활동 심전도 운동을 못 하는 안정형 협심증 의심 환자에서 아데노신(기관지 질환)과 조영제(신기능 저하)를 피하면 도부타민 부하 심초음파가 적절하다."
+  },
+  {
+   "id": "kmle-2026-2168",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "High Readings at Three Visits and Protein in the Urine on Two Tests in an Office Worker in His Mid-fifties Who Stopped One Pill for a Dry Cough",
+   "tags": [
+    "hypertension",
+    "albuminuria",
+    "renin-angiotensin-blockade"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/kmle/2026/kmle-2026-2168.md",
+   "snippet": "55세 남자가 혈압 때문에 왔다. 3개월 전 건강검진에서 혈압이 높다는 말을 듣고 한 달 간격으로 세 번 쟀는데 모두 150/95 mmHg 안팎이었다. 첫 방문 때 다른 의원에서 에날라프릴을 처방받았으나 2주 뒤부터 밤마다 마른기침이 나서 스스로 끊었고, 끊은 지 열흘 만에 기침이 사라졌다. 두통, 가슴 통증, 숨참은 없다. 하루 소금 섭취를 줄이고 주 3회 걷기를 시작했으며 담배는 피우지 않는다. 키 172 cm, 몸무게 7",
+   "text": "Cardiology High Readings at Three Visits and Protein in the Urine on Two Tests in an Office Worker in His Mid-fifties Who Stopped One Pill for a Dry Cough hypertension albuminuria renin-angiotensin-blockade KMLE 2026 / Claude 55세 남자가 혈압 때문에 왔다. 3개월 전 건강검진에서 혈압이 높다는 말을 듣고 한 달 간격으로 세 번 쟀는데 모두 150/95 mmHg 안팎이었다. 첫 방문 때 다른 의원에서 에날라프릴을 처방받았으나 2주 뒤부터 밤마다 마른기침이 나서 스스로 끊었고, 끊은 지 열흘 만에 기침이 사라졌다. 두통, 가슴 통증, 숨참은 없다. 하루 소금 섭취를 줄이고 주 3회 걷기를 시작했으며 담배는 피우지 않는다. 키 172 cm, 몸무게 76 kg이다. 진찰에서 심잡음과 복부 혈관잡음은 없고 다리 부종도 없다. 심전도와 가슴 X선 사진은 정상이다. 가장 적절한 약물은? A. 암로디핀 B. 히드로클로로티아지드 C. 스피로놀락톤 D. 아테놀롤 E. 발사르탄 알부민뇨를 동반한 고혈압은 사구체 내압을 낮춰 알부민뇨를 줄이는 레닌 안지오텐신계 차단제를 첫 약으로 쓰고, ACE 억제제 기침이 있었으므로 ARB를 쓴다."
+  },
   {
    "id": "usmle-2026-0356",
    "type": "usmle",
@@ -338,6 +627,178 @@ window.MEDKOS_INDEX = {
    "path": "content/usmle/usmle-2026-0345.md",
    "snippet": "A 68 year old man is evaluated on hospital day 8 because of new swelling and aching of the left calf. He was admitted for community acquired pneumonia, which has responded to intravenous antibiotics, and he has received subcutaneous unfract",
    "text": "Pharmacology A Platelet Count That Fell From 242,000 to 96,000 and a Swollen Calf on Hospital Day 8 in a 68-Year-Old Man With Diabetic Kidney Disease heparin-induced-thrombocytopenia argatroban direct-thrombin-inhibitor renal-impairment anticoagulation USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 120장 Disorders of Platelets and Vessel Wall; Harrison's Principles of Internal Medicine, 22e. 123장 Antiplatelet, Anticoagulant, and Fibrinolytic Drugs; Cuker A, et al. American Society of Hematology 2018 guidelines for management of venous thromboembolism: heparin-induced thrombocytopenia. Blood Adv. 2018;2:3360-3392) A 68 year old man is evaluated on hospital day 8 because of new swelling and aching of the left calf. He was admitted for community acquired pneumonia, which has responded to intravenous antibiotics, and he has received subcutaneous unfractionated heparin twice daily since admission for thromboembolism prophylaxis. He has type 2 diabetes mellitus and chronic kidney disease attributed to diabetes. He has never received heparin before this admission. He weighs 78 kg. His vital signs are shown. The left calf is 3 cm larger in circumference than the right and is mildly tender; distal pulses are normal. There are no petechiae, bruises, or bleeding from intravenous sites. Laboratory and imaging results are shown. Heparin is discontinued. Which of the following is the most appropriate anticoagulant at this time? A. Enoxaparin B. Warfarin C. Fondaparinux D. Argatroban E. Dabigatran 헤파린 시작 5~10일째 혈소판이 절반 이하로 떨어지고 새 정맥 혈전이 생겼으며 항 PF4/헤파린 항체가 강양성이다 — 혈전을 동반한 헤파린 유발 혈소판감소증(HIT)이다. 헤파린을 끊는 것만으로는 부족하고 비헤파린 항응고제를 바로 시작해야 한다. 크레아티닌 청소율이 약 25 mL/min 이라 신장으로 배설되는 fondaparinux · dabigatran 은 피하고, 간에서 대사되는 직접 트롬빈 억제제 argatroban 을 쓴다. 와파린은 혈소판이 회복된 뒤에 겹쳐 시작한다."
+  },
+  {
+   "id": "paper-2026-1067",
+   "type": "paper",
+   "unit": "",
+   "topic": "Structural Biology",
+   "subtopic": "",
+   "tags": [
+    "landmark",
+    "highly-cited",
+    "pubmed"
+   ],
+   "source": "PubMed / Nature",
+   "confidence": "medium",
+   "date": "2026-12-15",
+   "path": "content/papers/2026/2026-12-15_paper-2026-1067_landmark_the_coming_of_age_of_de_novo_protein_design.md",
+   "snippet": "Title The coming of age of de novo protein design Authors Huang Po Ssu, Boyken Scott E, Baker David Journal / DOI Nature · DOI: 10.1038/nature19946 · PMID: 27629638 https://pubmed.ncbi.nlm.nih.gov/27629638/ Why must read 파트(Structural Biolo",
+   "text": "Structural Biology landmark highly-cited pubmed PubMed / Nature Title The coming of age of de novo protein design Authors Huang Po Ssu, Boyken Scott E, Baker David Journal / DOI Nature · DOI: 10.1038/nature19946 · PMID: 27629638 https://pubmed.ncbi.nlm.nih.gov/27629638/ Why must read 파트(Structural Biology) 내 고인용 랜드마크로 선정. 피인용 1019회 · RCR 34.36 (분야평균=1.0) · NIH 상위 백분위 99.7. (인용지표 출처: NIH iCite. 인용수는 시간에 따라 변하므로 재수집 시 갱신될 수 있음.) Abstract There are 20(200) possible amino acid sequences for a 200 residue protein, of which the natural evolutionary process has sampled only an infinitesimal subset. De novo protein design explores the full sequence space, guided by the physical principles that underlie protein folding. Computational methodology has advanced to the point that a wide range of structures can be designed from scratch with atomic level accuracy. Almost all protein engineering so far has involved the modification of naturally occurring proteins; it should now be possible to design new functional proteins from the ground up to tackle current challenges in biomedicine and nanotechnology. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1066",
+   "type": "paper",
+   "unit": "",
+   "topic": "Structural Biology",
+   "subtopic": "",
+   "tags": [
+    "landmark",
+    "highly-cited",
+    "pubmed"
+   ],
+   "source": "PubMed / Annual review of physical chemistry",
+   "confidence": "medium",
+   "date": "2026-12-15",
+   "path": "content/papers/2026/2026-12-15_paper-2026-1066_landmark_theory_of_protein_folding_the_energy_landscape_perspective.md",
+   "snippet": "Title Theory of protein folding: the energy landscape perspective Authors Onuchic J N, Luthey Schulten Z, Wolynes P G Journal / DOI Annual review of physical chemistry · PMID: 9348663 https://pubmed.ncbi.nlm.nih.gov/9348663/ Why must read 파",
+   "text": "Structural Biology landmark highly-cited pubmed PubMed / Annual review of physical chemistry Title Theory of protein folding: the energy landscape perspective Authors Onuchic J N, Luthey Schulten Z, Wolynes P G Journal / DOI Annual review of physical chemistry · PMID: 9348663 https://pubmed.ncbi.nlm.nih.gov/9348663/ Why must read 파트(Structural Biology) 내 고인용 랜드마크로 선정. 피인용 1527회 · RCR 34.12 (분야평균=1.0) · NIH 상위 백분위 99.7. (인용지표 출처: NIH iCite. 인용수는 시간에 따라 변하므로 재수집 시 갱신될 수 있음.) Abstract The energy landscape theory of protein folding is a statistical description of a protein's potential surface. It assumes that folding occurs through organizing an ensemble of structures rather than through only a few uniquely defined structural intermediates. It suggests that the most realistic model of a protein is a minimally frustrated heteropolymer with a rugged funnel like landscape biased toward the native structure. This statistical description has been developed using tools from the statistical mechanics of disordered systems, polymers, and phase transitions of finite systems. We review here its analytical background and contrast the phenomena in homopolymers, random heteropolymers, and protein like heteropolymers that are kinetically and thermodynamically capable of folding. The connection between these statistical concepts and the results of minimalist models used in computer simulations is discussed. The review concludes with a brief discussion of how the theory helps in the interpretation of results from fast folding experiments and in the practical task of protein structure prediction. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1065",
+   "type": "paper",
+   "unit": "",
+   "topic": "Structural Biology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / IUBMB life",
+   "confidence": "medium",
+   "date": "2026-12-15",
+   "path": "content/papers/2026/2026-12-15_paper-2026-1065_structure_guided_design_of_competitive_peptides_targeting_th.md",
+   "snippet": "Title Structure Guided Design of Competitive Peptides Targeting the GLP1R ABHD17A Interface to Preserve GLP1R Palmitoylation Authors Shen Yifen, Shen Yihang Journal / DOI IUBMB life · DOI: 10.1002/iub.70162 · PMID: 43188410 https://pubmed.n",
+   "text": "Structural Biology scraped pubmed PubMed / IUBMB life Title Structure Guided Design of Competitive Peptides Targeting the GLP1R ABHD17A Interface to Preserve GLP1R Palmitoylation Authors Shen Yifen, Shen Yihang Journal / DOI IUBMB life · DOI: 10.1002/iub.70162 · PMID: 43188410 https://pubmed.ncbi.nlm.nih.gov/43188410/ Abstract Protein palmitoylation is a dynamic post translational modification that regulates membrane association, stability, and signaling of numerous proteins, yet strategies to selectively preserve receptor palmitoylation remain limited. Here, we develop a structure guided peptide engineering strategy to interfere with ABHD17A mediated depalmitoylation of glucagon like peptide 1 receptor (GLP1R). Structural modeling of membrane embedded GLP1R and AlphaFold based ABHD17A analysis revealed a membrane proximal substrate recognition interface centered on the ABHD17A 222 233 loop, where the GLP1R C terminal palmitoylation associated region is predicted to engage. Guided by this structural framework, we systematically optimized GLP1R derived peptides through sequence truncation, residue level perturbation, and C438 side chain substitution. Integrated docking analysis identified minimal and optimized peptide candidates, which were further evaluated by molecular dynamics simulations to assess dynamic interface stability. Among these candidates, S444A L15 and C438S L15 exhibited enhanced preservation of the predicted ABHD17A recognition interface. Biophysical binding assays demonstrated direct and sequence dependent interaction between optimized peptides and ABHD17A, while competition experiments confirmed their ability to interfere with GLP1R derived substrate recognition. In vitro depalmitoylation assays further showed that lead peptides effectively protected palmitoylated GLP1R derived substrates from ABHD17A mediated deacylation. Collectively, our study establishes a substrate directed inhibition strategy for preserving receptor palmitoylation and provides a framework for developing selective modulators of palmitoylation homeostasis by targeting depalmitoylase substrate recognition interfaces. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1064",
+   "type": "paper",
+   "unit": "",
+   "topic": "Surgery",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Anesthesiology research and practice",
+   "confidence": "medium",
+   "date": "2026-12-15",
+   "path": "content/papers/2026/2026-12-15_paper-2026-1064_dexmedetomidine_as_an_adjuvant_to_bupivacaine_in_scalp_block.md",
+   "snippet": "Title Dexmedetomidine as an Adjuvant to Bupivacaine in Scalp Block Versus Bupivacaine Alone for Intraoperative Mean Arterial Pressure Stability in Adult Patients Undergoing Craniotomy Authors Youssef Azza M, Samir Ghada M, ElSayed Yara Sami",
+   "text": "Surgery scraped pubmed PubMed / Anesthesiology research and practice Title Dexmedetomidine as an Adjuvant to Bupivacaine in Scalp Block Versus Bupivacaine Alone for Intraoperative Mean Arterial Pressure Stability in Adult Patients Undergoing Craniotomy Authors Youssef Azza M, Samir Ghada M, ElSayed Yara Samir Gharib, Mohamed Mohamed Salah Mahmoud Journal / DOI Anesthesiology research and practice · DOI: 10.1155/anrp/8658575 · PMID: 43189942 https://pubmed.ncbi.nlm.nih.gov/43189942/ Abstract BACKGROUND: Scalp block (SB) attenuates nociceptive responses during craniotomy, but bupivacaine may provide limited analgesic duration. This study evaluated whether adding dexmedetomidine improved intraoperative hemodynamic stability and postoperative analgesia. METHODS: In this prospective, randomized, double blind trial, 36 adults undergoing elective craniotomy received SB with 20 mL of 0.25% bupivacaine alone (SB, n = 18) or bupivacaine plus dexmedetomidine 1 μg/kg (SD, n = 18). The primary outcome was MAP stability. Secondary outcomes included heart rate (HR), postoperative VAS scores, first rescue analgesia time, 24 h morphine consumption, and surgeon satisfaction. RESULTS: Baseline HR and MAP were comparable. Compared with SB, SD produced lower HR before Mayfield insertion (95.61 ± 9.51 vs. 107.61 ± 11.67 beats/min), 5 min afterward (88.50 ± 9.10 vs. 98.39 ± 10.59), and at the surgery end (85.83 ± 8.93 vs. 96.06 ± 10.54). Corresponding MAP values were also lower (73.89 ± 4.65 vs. 79.22 ± 4.87 mmHg; 72.83 ± 3.99 vs. 81.94 ± 5.44; and 73.44 ± 3.47 vs. 80.28 ± 4.52). VAS scores were lower in SD at PACU admission (3 [2 4] vs. 6 [5 6]) and 24 h (6 [6 7] vs. 9 [9 10]). First rescue analgesia time was longer (13.33 ± 6.36 vs. 4.22 ± 1.80 h), morphine consumption was lower (4.50 ± 2.79 vs. 10.00 ± 2.50 mg), and good/excellent surgeon satisfaction was more frequent (72.2% vs. 16.7%). CONCLUSIONS: Dexmedetomidine added to bupivacaine attenuates the hemodynamic response to skull pin insertion during elective craniotomy, prolonged analgesia, reduced pain and morphine use, and increased surgeon satisfaction. Trial Registration: ClinicalTrials.gov Identifier: NCT06951256. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1063",
+   "type": "paper",
+   "unit": "",
+   "topic": "Pediatrics",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / BMC psychiatry",
+   "confidence": "medium",
+   "date": "2026-12-15",
+   "path": "content/papers/2026/2026-12-15_paper-2026-1063_the_efficacy_of_eye_movement_desensitization_and_reprocessin.md",
+   "snippet": "Title The efficacy of eye movement desensitization and reprocessing on aggression and self esteem in children with attention deficit/hyperactivity disorder: a randomized controlled trial Authors Alizadeh Nasrin, Behnammoghadam Mohammad, Kar",
+   "text": "Pediatrics scraped pubmed PubMed / BMC psychiatry Title The efficacy of eye movement desensitization and reprocessing on aggression and self esteem in children with attention deficit/hyperactivity disorder: a randomized controlled trial Authors Alizadeh Nasrin, Behnammoghadam Mohammad, Karimi Zohreh, Malekzadeh Mohammad, Roustaei Narges, Hoseinpour Hafez Mohamad Journal / DOI BMC psychiatry · DOI: 10.1186/s12888 026 08655 0 · PMID: 43173405 https://pubmed.ncbi.nlm.nih.gov/43173405/ Abstract BACKGROUND: Attention Deficit/Hyperactivity Disorder (ADHD) is the most common neurodevelopmental and psychological disorder in children. Reducing aggression and enhancing self esteem are key approaches to helping these children adapt to their challenges. One potentially effective therapeutic intervention in this context is Eye Movement Desensitization and Reprocessing (EMDR). Therefore, this study aimed to determine the impact of EMDR on aggression and self esteem in children with ADHD. METHODS: This randomized controlled trial was conducted on all children with ADHD referred to specialized psychiatry and psychology clinics in Yasuj city in 2024 2025. A total of 62 eligible children with ADHD were selected via convenience sampling and randomly assigned, using block randomization, to either an intervention and control group. Data were collected before and after the intervention using a demographic information form, the Williams Aggression Questionnaire, and the Rosenberg Self Esteem Scale. The intervention consisted of 6 sessions, each lasting 30 45 min. The collected data were analyzed using SPSS version 25 software and statistical tests including chi square, independent t test, paired t test, Wilcoxon, and Mann Whitney U test. RESULTS: Before the intervention, there was no significant difference between the intervention and control groups in the mean total aggression score (intervention: 92.06 ± 9.84 vs. control: 90.97 ± 5.92) and the mean self esteem score (intervention: 22.87 ± 2.84 vs. control: 22.22 ± 2.96) among children with ADHD (P 0.05). However, after the intervention, a significant difference was observed in the mean total aggression score between the intervention (54.58 ± 9.41) and control (90.64 ± 8.88) groups, as well as in the mean self esteem score between the intervention (32.38 ± 3.26) and control (22.29 ± 3.02) groups (P < 0.0 01). CONCLUSION: The EMDR intervention significantly reduced aggression and enhanced self esteem in children with ADHD. Given the positive results of this study, EMDR can be utilized as an effective measure to improve aggression and self esteem in these children and provides a foundation for further research on the impact of EMDR. TRIAL REGISTRATION: Iranian Registry of Clinical Trials (IRCT): IRCT20250318065124N1. Registered 9 May 2025, retrospectively registered. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1062",
+   "type": "paper",
+   "unit": "",
+   "topic": "Laboratory Medicine",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Pregnancy (Hoboken, N.J.)",
+   "confidence": "medium",
+   "date": "2026-12-15",
+   "path": "content/papers/2026/2026-12-15_paper-2026-1062_noninvasive_point_of_care_hemoglobin_testing_in_an_obstetric.md",
+   "snippet": "Title Noninvasive point of care hemoglobin testing in an obstetric population Authors Litman Ethan A, Chelsea Nadiha Noor, Datta Shreetoma S, Macharia Annaliz, Mori Karen, Lefevre Isabelle, Hacker Michele, Gupta Megha Journal / DOI Pregnanc",
+   "text": "Laboratory Medicine scraped pubmed PubMed / Pregnancy (Hoboken, N.J.) Title Noninvasive point of care hemoglobin testing in an obstetric population Authors Litman Ethan A, Chelsea Nadiha Noor, Datta Shreetoma S, Macharia Annaliz, Mori Karen, Lefevre Isabelle, Hacker Michele, Gupta Megha Journal / DOI Pregnancy (Hoboken, N.J.) · DOI: 10.1002/pmf2.70516 · PMID: 43189934 https://pubmed.ncbi.nlm.nih.gov/43189934/ Abstract OBJECTIVE: Maternal anemia is common, frequently undiagnosed, and a major contributor to severe maternal morbidity; yet, screening depends on invasive venipuncture. We sought to prospectively compare the accuracy of a noninvasive, point of care total hemoglobin device (SpHb®) against gold standard venipuncture among pregnant patients in routine prenatal care. METHODS: Pregnant patients ≥18 years undergoing routine venipuncture were enrolled across all trimesters. At the same visit, SpHb® was measured with the Masimo Rad 67® Pulse CO Oximeter® once on each hand, and the mean was used for analysis. Bland Altman analysis quantified bias and 95% limits of agreement, and receiver operating characteristic curves estimated the area under the curve (AUC) for anemia detection overall and by trimester, with optimal cutoffs derived from the Youden index. This study was approved by the institutional review board and registered at clinicaltrials.gov. RESULTS: Among 124 participants (38 first, 40 second, 46 third trimester), SpHb® overestimated venipuncture hemoglobin by a mean of 1.5 g/dL (95% confidence interval [CI], 1.3 1.7), with 95% limits of agreement of 0.6 to +3.6 g/dL; bias was independent of hemoglobin magnitude (r = 0.04, p = 0.64). Overestimation increased across first, second, and third trimesters (0.8, 1.6, and 2.0 g/dL, respectively) and was smaller in lighter than in medium or darker skin tones. The AUC for anemia detection was 0.77 (95% CI, 0.66 0.88) overall, 0.86 in the first trimester, 0.95 in the second, and 0.77 in the third. CONCLUSION: Noninvasive point of care SpHb® systematically overestimated venipuncture hemoglobin in an ambulatory obstetric population, with accuracy varying by trimester and skin tone. Due to these limitations, further clinical investigation is warranted to assess the device's accuracy and clinical utility. Determination of antepartum anemia should not be based on the results of this device alone. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1061",
+   "type": "paper",
+   "unit": "",
+   "topic": "Pathology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Beilstein journal of nanotechnology",
+   "confidence": "medium",
+   "date": "2026-12-15",
+   "path": "content/papers/2026/2026-12-15_paper-2026-1061_linking_doxorubicin_nanoformulation_properties_to_hepatic_re.md",
+   "snippet": "Title Linking doxorubicin nanoformulation properties to hepatic redox, inflammatory, and spatial metabolomic responses in rats Authors Gojanović Rajić Anamaria, Kalčec Nikolina, Debeljak Željko, Peranić Nikolina, Ćurlin Marija, Ujević Ana, ",
+   "text": "Pathology scraped pubmed PubMed / Beilstein journal of nanotechnology Title Linking doxorubicin nanoformulation properties to hepatic redox, inflammatory, and spatial metabolomic responses in rats Authors Gojanović Rajić Anamaria, Kalčec Nikolina, Debeljak Željko, Peranić Nikolina, Ćurlin Marija, Ujević Ana, Mandić Dario, Günday Türeli Nazende, et al. Journal / DOI Beilstein journal of nanotechnology · DOI: 10.3762/bjnano.17.120 · PMID: 43189958 https://pubmed.ncbi.nlm.nih.gov/43189958/ Abstract Doxorubicin (DOX) is a highly effective anthracycline anticancer agent, yet its clinical utility is limited by cumulative off target toxicity. Nanocarrier based formulations of DOX may alter off target tissue responses, but the relationship between formulation characteristics and hepatic effects remains insufficiently understood. This study investigated formulation associated hepatic molecular signatures following repeated administration of conventional DOX (ConvDOX), non PEGylated liposomal DOX (LipoDOX), and poly(lactic co glycolic acid) based DOX nanoparticles (PLGADOX) in male and female Wistar Han rats. Formulation characterization, including particle size, surface charge, drug encapsulation, and in vitro release of PLGADOX, was integrated with matrix assisted laser desorption/ionization mass spectrometry imaging (MALDI MSI) of endogenous hepatic metabolites. Oxidative stress measurements, inflammatory gene expression analysis, and blinded histopathology provided complementary biological endpoints. PLGADOX exhibited reproducible physicochemical characteristics and gradual DOX release under in vitro sink conditions. MALDI MSI revealed formulation and sex associated differences in the spatial distribution of selected polyamines and lipids, including spermine, lysophosphatidylcholines, and acylcarnitines. Biochemical analyses demonstrated formulation dependent differences in dihydroethidium and glutathione associated fluorescence, whereas fluorescence of 2',7' dichlorofluorescin diacetate showed no significant formulation effect. Cytokine mRNA responses were gene and sex dependent, with ConvDOX generally producing more pronounced transcriptional changes than the nanoformulations. Histopathological alterations were minimal, without evidence of overt structural hepatotoxicity. Although PLGADOX showed lower responses for selected endpoints, the absence of hepatic pharmacokinetic data precludes attribution to differences in tissue exposure, cellular uptake, or drug release. Overall, this study demonstrates the utility of integrating MALDI MSI based spatial molecular profiling with physicochemical characterization and complementary biological endpoints to identify formulation associated hepatic response signatures during preclinical evaluation of DOX nanocarrier. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1060",
+   "type": "paper",
+   "unit": "",
+   "topic": "Hematology-Oncology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / ACS medicinal chemistry letters",
+   "confidence": "medium",
+   "date": "2026-12-15",
+   "path": "content/papers/2026/2026-12-15_paper-2026-1060_correction_to_discovery_of_the_u2af1_uhm_inhibitor_that_poss.md",
+   "snippet": "Title Correction to \"Discovery of the U2AF1 UHM Inhibitor That Possesses Anti Leukemia Activity In Vitro\" Authors Patil Amol D, Kazemi Sabzvar Mona, Yuan Xinrui, Collier Daniel M, Yang Chao Yie Journal / DOI ACS medicinal chemistry letters ",
+   "text": "Hematology-Oncology scraped pubmed PubMed / ACS medicinal chemistry letters Title Correction to \"Discovery of the U2AF1 UHM Inhibitor That Possesses Anti Leukemia Activity In Vitro\" Authors Patil Amol D, Kazemi Sabzvar Mona, Yuan Xinrui, Collier Daniel M, Yang Chao Yie Journal / DOI ACS medicinal chemistry letters · DOI: 10.1021/acsmedchemlett.6c00588 · PMID: 43189921 https://pubmed.ncbi.nlm.nih.gov/43189921/ Abstract [This corrects the article DOI: 10.1021/acsmedchemlett.5c00424.]. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1059",
+   "type": "paper",
+   "unit": "",
+   "topic": "Infectious Disease",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Journal of surgical case reports",
+   "confidence": "medium",
+   "date": "2026-12-15",
+   "path": "content/papers/2026/2026-12-15_paper-2026-1059_a_nail_in_the_appendix_a_rare_cause_of_streptococcus_interme.md",
+   "snippet": "Title A nail in the appendix: a rare cause of Streptococcus intermedius pyogenic liver abscess with delayed surgical resolution Authors Patel Devangi, Hijji Talal, Shalhoub Mishary, Fata Paola Journal / DOI Journal of surgical case reports ",
+   "text": "Infectious Disease scraped pubmed PubMed / Journal of surgical case reports Title A nail in the appendix: a rare cause of Streptococcus intermedius pyogenic liver abscess with delayed surgical resolution Authors Patel Devangi, Hijji Talal, Shalhoub Mishary, Fata Paola Journal / DOI Journal of surgical case reports · DOI: 10.1093/jscr/rjag755 · PMID: 43189868 https://pubmed.ncbi.nlm.nih.gov/43189868/ Abstract While most ingested foreign bodies pass harmlessly through the gastrointestinal tract, some may become lodged and lead to unexpected complications. We present a rare case in which a nail embedded in the appendix plausibly led to the development of a pyogenic liver abscess. A 58 year old man was admitted in 2021 with right lower quadrant pain and fever. Imaging revealed a liver abscess and a metallic object within the appendix. The abscess was drained and treated with antibiotics. The patient presented 4 years later with a repeat abscess. An interval appendectomy was subsequently performed. At surgery, a 5 cm nail was found in a fibrotic, elongated appendix. The patient recovered well postoperatively. When a sharp appendiceal foreign body is identified in the setting of cryptogenic pyogenic liver abscess, definitive removal should be considered after sepsis control, even in the absence of overt appendicitis. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1058",
+   "type": "paper",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / ACS medicinal chemistry letters",
+   "confidence": "medium",
+   "date": "2026-12-15",
+   "path": "content/papers/2026/2026-12-15_paper-2026-1058_the_discovery_of_ulacamten_a_cardiac_myosin_inhibitor_for_th.md",
+   "snippet": "Title The Discovery of Ulacamten, a Cardiac Myosin Inhibitor for the Treatment of Heart Failure with Preserved Ejection Fraction Authors Ashcraft Luke W, Chuang Chihyuan, Garcia Alfredo, Vander Wal Mark, Chandra Aroop, Ho Justin, Cremin Pea",
+   "text": "Cardiology scraped pubmed PubMed / ACS medicinal chemistry letters Title The Discovery of Ulacamten, a Cardiac Myosin Inhibitor for the Treatment of Heart Failure with Preserved Ejection Fraction Authors Ashcraft Luke W, Chuang Chihyuan, Garcia Alfredo, Vander Wal Mark, Chandra Aroop, Ho Justin, Cremin Peadar, Zamora Jeanelle, et al. Journal / DOI ACS medicinal chemistry letters · DOI: 10.1021/acsmedchemlett.6c00580 · PMID: 43189953 https://pubmed.ncbi.nlm.nih.gov/43189953/ Abstract Cardiac myosin inhibition is an emerging and innovative modality for the treatment of heart diseases associated with supranormal myocardial contractility. The discovery of ulacamten, an oral allosteric cardiac myosin inhibitor with a different binding site compared to the FDA approved cardiac myosin inhibitors mavacamten and aficamten, is reported here. Ulacamten resulted from the optimization of a diketopiperazine screening hit with a differentiated biochemical phenotype from mavacamten and aficamten. Ulacamten reduces left ventricular fractional shortening in healthy Sprague Dawley rats and obese ZSF1 rats, and the human half life from a Phase 1 study was determined to be 14 17 h with steady state being reached in 1 week. Ulacamten is currently being studied in a Phase II clinical trial (AMBER HFpEF, NCT06793371) in symptomatic HFpEF patients with ejection fractions ≥60%. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
   },
   {
    "id": "imaging-2026-1015",
