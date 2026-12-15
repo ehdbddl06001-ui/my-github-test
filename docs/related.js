@@ -1,7 +1,7 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/concepts · content/papers  →  `python pipelines/export_related_web.py`로 재생성
 window.MEDKOS_RELATED = {
- "generated": "2026-12-14",
+ "generated": "2026-12-15",
  "concepts": {
   "cn.allergy.anaphylaxis.im-epinephrine-first": [
    {
@@ -193,6 +193,11 @@ window.MEDKOS_RELATED = {
   ],
   "cn.cardio.heart-failure.hfref-gdmt-selection": [
    {
+    "id": "paper-2026-1058",
+    "how": "t",
+    "term": "heart failure"
+   },
+   {
     "id": "paper-2026-1021",
     "how": "t",
     "term": "heart failure"
@@ -224,17 +229,17 @@ window.MEDKOS_RELATED = {
    },
    {
     "id": "paper-2026-0955",
-    "how": "t",
-    "term": "heart failure"
-   },
-   {
-    "id": "paper-2026-0940",
     "how": "t",
     "term": "heart failure"
    }
   ],
   "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis": [
    {
+    "id": "paper-2026-1058",
+    "how": "t",
+    "term": "heart failure"
+   },
+   {
     "id": "paper-2026-1021",
     "how": "t",
     "term": "heart failure"
@@ -266,11 +271,6 @@ window.MEDKOS_RELATED = {
    },
    {
     "id": "paper-2026-0955",
-    "how": "t",
-    "term": "heart failure"
-   },
-   {
-    "id": "paper-2026-0940",
     "how": "t",
     "term": "heart failure"
    }
@@ -1643,15 +1643,6 @@ window.MEDKOS_RELATED = {
     "cn.biochem.catecholamine-tumor.metanephrine-leak"
    ]
   },
-  "paper-2026-0940": {
-   "t": "Centrality of the periphery: Small muscle mass to bypass O2 transport limitations and maximize the benefits of exercise training in heart failure",
-   "j": "Experimental physiology",
-   "d": "2026-11-15",
-   "c": [
-    "cn.cardio.heart-failure.hfref-gdmt-selection",
-    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"
-   ]
-  },
   "paper-2026-0942": {
    "t": "Childhood insulinoma after years of recurrent hypoglycemia: the role of GLP-1 receptor imaging",
    "j": "Journal of pediatric endocrinology & metabolism : JPEM",
@@ -1823,6 +1814,15 @@ window.MEDKOS_RELATED = {
    "d": "2026-12-13",
    "c": [
     "cn.cardio.cvd-epidemiology.transition-risk-burden"
+   ]
+  },
+  "paper-2026-1058": {
+   "t": "The Discovery of Ulacamten, a Cardiac Myosin Inhibitor for the Treatment of Heart Failure with Preserved Ejection Fraction",
+   "j": "ACS medicinal chemistry letters",
+   "d": "2026-12-10",
+   "c": [
+    "cn.cardio.heart-failure.hfref-gdmt-selection",
+    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"
    ]
   }
  },
