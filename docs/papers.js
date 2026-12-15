@@ -2,6 +2,78 @@
 // 원본: content/papers/**/*.md  →  `python pipelines/export_papers_web.py`로 재생성
 window.PAPERS = [
  {
+  "id": "paper-2026-1067",
+  "topic": "Structural Biology",
+  "subtopic": "",
+  "title": "The coming of age of de novo protein design",
+  "authors": [
+   "Huang Po-Ssu",
+   "Boyken Scott E",
+   "Baker David"
+  ],
+  "journal": "Nature",
+  "doi": "10.1038/nature19946",
+  "pmid": "27629638",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27629638/",
+  "pubdate": "2016-09-15",
+  "date": "2026-12-15",
+  "tags": [
+   "landmark",
+   "highly-cited",
+   "pubmed"
+  ],
+  "confidence": "medium",
+  "landmark": true,
+  "citations": 1019,
+  "rcr": 34.36,
+  "nihPercentile": 99.7,
+  "abstract": "There are 20(200) possible amino-acid sequences for a 200-residue protein, of which the natural evolutionary process has sampled only an infinitesimal subset. De novo protein design explores the full sequence space, guided by the physical principles that underlie protein folding. Computational methodology has advanced to the point that a wide range of structures can be designed from scratch with atomic-level accuracy. Almost all protein engineering so far has involved the modification of naturally occurring proteins; it should now be possible to design new functional proteins from the ground up to tackle current challenges in biomedicine and nanotechnology.",
+  "studyType": "other",
+  "studyCue": "",
+  "sampleCue": "",
+  "statCue": "",
+  "whyMustRead": "파트(Structural Biology) 내 고인용 랜드마크로 선정. 피인용 1019회 · RCR 34.36 (분야평균=1.0) · NIH 상위 백분위 99.7.\n(인용지표 출처: NIH iCite. 인용수는 시간에 따라 변하므로 재수집 시 갱신될 수 있음.)",
+  "summary": "",
+  "clinicalImpact": "",
+  "myIdeas": ""
+ },
+ {
+  "id": "paper-2026-1066",
+  "topic": "Structural Biology",
+  "subtopic": "",
+  "title": "Theory of protein folding: the energy landscape perspective",
+  "authors": [
+   "Onuchic J N",
+   "Luthey-Schulten Z",
+   "Wolynes P G"
+  ],
+  "journal": "Annual review of physical chemistry",
+  "doi": "",
+  "pmid": "9348663",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/9348663/",
+  "pubdate": "1997",
+  "date": "2026-12-15",
+  "tags": [
+   "landmark",
+   "highly-cited",
+   "pubmed"
+  ],
+  "confidence": "medium",
+  "landmark": true,
+  "citations": 1527,
+  "rcr": 34.12,
+  "nihPercentile": 99.7,
+  "abstract": "The energy landscape theory of protein folding is a statistical description of a protein's potential surface. It assumes that folding occurs through organizing an ensemble of structures rather than through only a few uniquely defined structural intermediates. It suggests that the most realistic model of a protein is a minimally frustrated heteropolymer with a rugged funnel-like landscape biased toward the native structure. This statistical description has been developed using tools from the statistical mechanics of disordered systems, polymers, and phase transitions of finite systems. We review here its analytical background and contrast the phenomena in homopolymers, random heteropolymers, and protein-like heteropolymers that are kinetically and thermodynamically capable of folding. The connection between these statistical concepts and the results of minimalist models used in computer simulations is discussed. The review concludes with a brief discussion of how the theory helps in the interpretation of results from fast folding experiments and in the practical task of protein structure prediction.",
+  "studyType": "review",
+  "studyCue": "review",
+  "sampleCue": "",
+  "statCue": "",
+  "whyMustRead": "파트(Structural Biology) 내 고인용 랜드마크로 선정. 피인용 1527회 · RCR 34.12 (분야평균=1.0) · NIH 상위 백분위 99.7.\n(인용지표 출처: NIH iCite. 인용수는 시간에 따라 변하므로 재수집 시 갱신될 수 있음.)",
+  "summary": "",
+  "clinicalImpact": "",
+  "myIdeas": ""
+ },
+ {
   "id": "paper-2026-1065",
   "topic": "Structural Biology",
   "subtopic": "",
