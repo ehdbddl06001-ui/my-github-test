@@ -5,13 +5,13 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5008,
+  "total": 5009,
   "byType": {
    "usmle": 354,
+   "concept": 290,
    "paper": 1073,
    "kmle": 2144,
    "imaging": 1042,
-   "concept": 289,
    "structbio": 11,
    "reasoning": 4,
    "ailab": 66,
@@ -25,7 +25,7 @@ window.MEDKOS_INDEX = {
    "Pediatrics": 265,
    "순환기": 203,
    "Obstetrics & Gynecology": 194,
-   "Neurology": 167,
+   "Neurology": 168,
    "Pathology": 167,
    "Psychiatry": 167,
    "Rheumatology": 158,
@@ -93,7 +93,7 @@ window.MEDKOS_INDEX = {
   },
   "byConfidence": {
    "high": 3518,
-   "medium": 1486,
+   "medium": 1487,
    "low": 4
   },
   "tagCount": 5801
@@ -338,6 +338,20 @@ window.MEDKOS_INDEX = {
    "path": "content/usmle/usmle-2026-0357.md",
    "snippet": "A 67 year old woman comes to the clinic because of bleeding from her gums when brushing her teeth and new bruises on her forearms for 2 days. She has atrial fibrillation treated with warfarin and metoprolol; her warfarin dose has not change",
    "text": "Pharmacology Bleeding Gums and New Bruises Five Days Into a Course of Treatment for Cystitis in a 67-Year-Old Woman Whose Anticoagulant Dose Has Not Changed in a Year warfarin trimethoprim-sulfamethoxazole cyp2c9 drug-interaction inr USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 123장 Antiplatelet, Anticoagulant, and Fibrinolytic Drugs; Harrison's Principles of Internal Medicine, 22e. 71장 Principles of Clinical Pharmacology) A 67 year old woman comes to the clinic because of bleeding from her gums when brushing her teeth and new bruises on her forearms for 2 days. She has atrial fibrillation treated with warfarin and metoprolol; her warfarin dose has not changed in a year, and her INR has been in the target range at every monthly check. Five days ago, she began a course of trimethoprim sulfamethoxazole for acute cystitis. She eats her usual diet, which includes green salads several times a week, and has not missed or doubled any doses. She does not drink alcohol and takes no over the counter medications or supplements. Her vital signs are shown. There are several 2 to 3 cm ecchymoses on both forearms and oozing at the gingival margins. There is no blood in the stool on rectal examination. Laboratory results are shown. Which of the following best explains the change in this patient's INR? A. Displacement of warfarin from albumin B. Loss of vitamin K–producing gut flora C. Inhibition of CYP2C9 D. Increased warfarin absorption E. Reduced renal excretion of warfarin 와파린을 1년 동안 안정적으로 쓰던 환자가 trimethoprim sulfamethoxazole(TMP SMX)을 시작한 뒤 5일 만에 INR 이 2.4 → 6.8 로 올랐다. 더 강한 항응고 효과를 내는 S 와파린은 주로 CYP2C9 로 대사되는데 sulfamethoxazole 이 CYP2C9 를 억제해 S 와파린 농도가 오른다. 알부민 결합 치환은 유리 분율을 잠깐 올릴 뿐 청소율도 함께 올라 지속되는 INR 상승을 설명하지 못하고, 식사는 그대로이며 장내 세균 감소는 부차적이다."
+  },
+  {
+   "id": "cn.neuro.fatigue.focused-evaluation-limited-labs",
+   "type": "concept",
+   "unit": "",
+   "topic": "Neurology",
+   "subtopic": "피로 — 병력·진찰이 먼저, 검사는 좁게",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-12-17",
+   "path": "content/concepts/neurology/cn.neuro.fatigue.focused-evaluation-limited-labs.md",
+   "snippet": "판단 — 왜 병력·진찰이 먼저이고 검사는 좁게 하는가 피로(fatigue)는 여러 전신 · 신경 · 정신 질환의 두드러진 증상이지만, 적지 않은 환자에서 정확한 원인을 찾지 못한다. 진료의 목표는 원인을 찾는 동시에 비싸고 소득 없는 검사를 줄이고 효과 있는 치료로 이끄는 것이다 [[harrison 22: 25장 p.165]]. 수율이 평가마다 크게 다르다. 설명되지 않는 만성 피로에서 일반 신체진찰이 원인을 밝힌 것은 한 전",
+   "text": "Neurology 피로 — 병력·진찰이 먼저, 검사는 좁게 피로(fatigue) — 원인이 분명하지 않은 지속 · 만성 피로 판단 — 왜 병력·진찰이 먼저이고 검사는 좁게 하는가 피로(fatigue)는 여러 전신 · 신경 · 정신 질환의 두드러진 증상이지만, 적지 않은 환자에서 정확한 원인을 찾지 못한다. 진료의 목표는 원인을 찾는 동시에 비싸고 소득 없는 검사를 줄이고 효과 있는 치료로 이끄는 것이다 [[harrison 22: 25장 p.165]]. 수율이 평가마다 크게 다르다. 설명되지 않는 만성 피로에서 일반 신체진찰이 원인을 밝힌 것은 한 전향 분석에서 2 % 였지만, 자세한 신경정신 · 정신상태 평가는 일부 연구에서 75~80 % 까지 설명 가능한 원인을 드러냈다 [[harrison 22: 25장 p.167]]. 설명되지 않는 만성 피로 환자의 3/4 이상이 정신과 증상을 말한다 [[harrison 22: 25장 p.166]]. 수율이 낮아도 빠짐없는 진찰은 호소를 진지하게 다룬다는 것을 보여 주어 신뢰와 치료 동맹을 쌓는다 [[harrison 22: 25장 p.167]]. 급성 피로는 만성 피로보다 내과 · 신경과 · 정신과 원인이 밝혀질 가능성이 높다. 설명되지 않는 만성 피로의 평가는 대개 정신과 진단으로 끝나거나 미상으로 남는다 [[harrison 22: 25장 p.168]]. 가르는 소견 — 피로인가 다른 증상인가 환자는 근력 저하 · 졸림 · 운동 시 호흡곤란 · 운동못견딤을 모두 「피곤하다」고 말할 수 있다. 계통 문진에서 이들을 가르고, 장애가 정신적인지 신체적인지, 급성인지 만성인지를 정한다 [[harrison 22: 25장 p.165]] [[harrison 22: 25장 p.167]]. 병력은 피로의 성질 · 양상 · 경과 · 동반 증상 · 완화 요인, 처방약 · 일반약 · 생약 · 기분전환 약물 · 술, 시작 무렵의 상황과 계기, 생활 스트레스 · 근무 시간 · 가정 문제(친밀한 관계 폭력 선별 포함), 수면 습관을 묻는다. 일상 기능에 미치는 영향은 회복과 치료 성과의 잣대가 된다 [[harrison 22: 25장 p.167]]. 객관적 근력 저하가 있는지 보려면 정식 신경학적 진찰이 필요하다. 근력 검사의 세 양상은 표에 있다 [[harrison 22: 25장 p.167]]. 설명되지 않는 만성 피로가 근육통성 뇌척수염/만성피로증후군의 기준을 채울 만큼 다른 임상 소견을 갖추지 못하면 특발 만성 피로(idiopathic chronic fatigue)라 부른다 [[harrison 22: 25장 p.167]]. 선택 — 기본 선별검사와 넓히는 조건 기본 선별검사 묶음은 체크리스트에 있다. 숨은 감염을 찾는 평가도 병력 · 진찰 · 감염 위험 요인이 이끈다 [[harrison 22: 25장 p.166]] [[harrison 22: 25장 p.167]]. 근육통성 뇌척수염/만성피로증후군 지침은 비슷한 병을 찾는 평가에 적혈구침강속도를 넣지만, 값이 매우 높지 않으면 이런 비특이 검사가 상황을 밝혀 줄 가능성은 낮다 [[harrison 22: 25장 p.167]]. 전신에 통증이 함께 있으면 압통점 평가가 섬유근육통을 드러내는 데 도움이 될 수 있다 [[harrison 22: 25장 p.167]]. 권고와 예외 치료의 첫째는 피로를 설명하는 바탕 질환을 다루는 것이다. 만성 질환에서는 질환 조절 치료에도 피로가 남을 수 있어 다른 기여 요인을 함께 찾는다 [[harrison 22: 25장 p.167]]. 운동은 암 · 다발경화증 · 당뇨병과 관련된 피로에서 얼마간 이득을 보였고, 신체 활동 부족 자체가 피로와 관련된다 [[harrison 22: 25장 p.166]] [[harrison 22: 25장 p.167]]. 정신자극제(암페타민 · 모다피닐 · 아르모다피닐)는 일부 상황에서 각성 · 집중을 높이고 낮 졸림을 줄여 소수 환자의 피로에 도움이 될 수 있으나, 외상성 뇌손상 뒤 · 파킨슨병 · 암 · 다발경화증의 피로에서는 무작위 시험에서 대체로 도움이 되지 않았다 [[harrison 22: 25장 p.167]]. 비타민 D 가 낮은 환자에서는 보충이 피로를 낫게 할 수 있다 [[harrison 22: 25장 p.167]]. 완전한 해소는 적어도 단기간에는 드물지만, 여러 분야가 함께하는 치료로 삶의 질이 크게 나아질 수 있다 [[harrison 22: 25장 p.168]]. 시험 쟁점 — 충돌·맥락·새 근거 Z1 충돌 · 만성피로증후군에서 단계적 운동 — 시험 기준: 이 정리본의 목표(평가 범위)에는 영향이 없다. 원인이 밝혀진 피로(암 · 다발경화증 · 당뇨병)에서 운동이 얼마간 이득이라는 서술까지만 쓴다 [[harrison 22: 25장 p.167]] / 다른 기준: 같은 책의 25장은 영국 만성 피로 환자 시험에서 인지행동치료와 단계적 운동치료(graded exercise therapy)가 보행 시간과 피로 척도를 조금 낫게 했다고 적고 [[harrison 22: 25장 p.167]], 461장은 좋은 날 무리했다가 악화하는 되풀이를 피하도록 활동 조절(pacing)을 하고 견디는 만큼만 아주 천천히 늘리라고 적는다 [[harrison 22: 461장 p.3650]] / 왜 다른가: 25장은 증상으로서의 만성 피로에 대한 시험 결과를, 461장은 활동 뒤 악화가 진단 기준인 병의 관리를 쓴다 — 두 장이 서로를 언급해 풀지는 않는다 / 시험에서는: KMLE · USMLE 모두 활동 뒤 악화가 뚜렷한 증례에서는 「운동량을 빠르게 올린다」를 고르지 않는다(판단은 cn.neuro.me cfs.pem iom diagnosis )."
   },
   {
    "id": "paper-2026-1073",
