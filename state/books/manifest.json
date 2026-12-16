@@ -962,9 +962,9 @@
    ]
   },
   "산부인과": {
-   "hash": "f75886377a1d60266f42",
-   "version": 30,
-   "date": "2026-12-12",
+   "hash": "5d22c65bdf6b70765b55",
+   "version": 31,
+   "date": "2026-12-16",
    "file": "MedKOS_학습서_산부인과.pdf",
    "pages": 55,
    "template_version": 13,
@@ -1002,7 +1002,7 @@
     "cn.obgyn.pcos-infertility.ovulation-induction": {
      "title": "다낭성 난소 증후군 불임 — letrozole(레트로졸)부터 단계로 올린다",
      "page": 11,
-     "concept_hash": "929241710d0d257d",
+     "concept_hash": "4c48d1fa6562a2f2",
      "concept_version": 5
     },
     "cn.obgyn.menopause.hormone-therapy-decision": {
@@ -1134,9 +1134,9 @@
    },
    "drive": {
     "id": "1ZcYVITkpTWEk8WTWSawn_IS-QxbuiTfL",
-    "md5": "55975c2f17a838eb3d9c7791ded49527",
-    "version": 30,
-    "uploaded": "2026-12-12T20:33:40+09:00"
+    "md5": "54bab493eaaacaca0d4d4bfcf15d2adb",
+    "version": 31,
+    "uploaded": "2026-12-16T18:45:58+09:00"
    },
    "archive": [
     "MedKOS_학습서_산부인과_v1_2026-09-23.pdf",
@@ -1168,9 +1168,12 @@
     "MedKOS_학습서_산부인과_v27_2026-12-05.pdf",
     "MedKOS_학습서_산부인과_v28_2026-12-08.pdf",
     "MedKOS_학습서_산부인과_v29_2026-12-11.pdf",
-    "MedKOS_학습서_산부인과_v30_2026-12-12.pdf"
+    "MedKOS_학습서_산부인과_v30_2026-12-12.pdf",
+    "MedKOS_학습서_산부인과_v31_2026-12-16.pdf"
    ],
-   "changes": []
+   "changes": [
+    "내용 수정: 다낭성 난소 증후군 불임 — letrozole(레트로졸)부터 단계로 올린다"
+   ]
   },
   "정신건강의학과": {
    "hash": "b3a30939a2d6c300f8e0",
@@ -2070,11 +2073,11 @@
    ]
   },
   "소화기내과": {
-   "hash": "54755c30fa8c7346e026",
-   "version": 23,
-   "date": "2026-12-13",
+   "hash": "a64cc09184f86f1c6edd",
+   "version": 24,
+   "date": "2026-12-16",
    "file": "MedKOS_학습서_소화기내과.pdf",
-   "pages": 15,
+   "pages": 16,
    "template_version": 13,
    "units": {
     "cn.gi.dysphagia.localize-first-test": {
@@ -2083,54 +2086,60 @@
      "concept_hash": "755e0c5b765c6737",
      "concept_version": 1
     },
+    "cn.gi.nausea-vomiting.antiemetic-by-pathway": {
+     "title": "구역·구토 — 자극 경로에 맞춰 항구토제를 고른다",
+     "page": 3,
+     "concept_hash": "a76e76f3888d0210",
+     "concept_version": 1
+    },
     "cn.gs.cushing-ulcer.vagal-acid-mechanism": {
      "title": "쿠싱 궤양 — 뇌손상이 미주신경으로 위산을 늘린다",
-     "page": 3,
+     "page": 4,
      "concept_hash": "2f20fa71244c93b3",
      "concept_version": 2
     },
     "cn.gi.crohn-disease.distribution-histology-diagnosis": {
      "title": "크론병 — 분포·깊이·육아종으로 궤양성대장염과 가르기",
-     "page": 4,
+     "page": 5,
      "concept_hash": "30745f0fd1c75272",
      "concept_version": 4
     },
     "cn.gs.diverticular-abscess.percutaneous-drainage": {
      "title": "게실 농양 — 큰 농양·안정이면 경피 배농",
-     "page": 6,
+     "page": 7,
      "concept_hash": "fc7c7d29037501a0",
      "concept_version": 3
     },
     "cn.gi.acetaminophen-toxicity.nac-mechanism": {
      "title": "acetaminophen(아세트아미노펜) 중독 — NAC 는 글루타티온을 다시 채운다",
-     "page": 8,
+     "page": 9,
      "concept_hash": "3902073767b85dbb",
      "concept_version": 2
     },
     "cn.gi.secondary-bacterial-peritonitis.ascitic-criteria-ct": {
      "title": "간경변 복막염 — 복수가 이차성을 말하면 바로 CT",
-     "page": 10,
+     "page": 11,
      "concept_hash": "229368dfc8f6c311",
      "concept_version": 2
     },
     "cn.path.hepatic-congestion.zone3-mechanism": {
      "title": "육두구 간 — 중심정맥 주위(zone 3)가 먼저 다치는 이유",
-     "page": 11,
+     "page": 12,
      "concept_hash": "3eadbc82a29ecba9",
      "concept_version": 4
     },
     "cn.gs.acute-pancreatitis.biliary-etiology-ultrasound": {
      "title": "급성 췌장염 — 원인 찾기의 첫 영상은 복부 초음파",
-     "page": 13,
+     "page": 14,
      "concept_hash": "f0bcf4c75a01de86",
      "concept_version": 2
     }
    },
    "drive": {
     "id": "1SqztTnF-UsEVLXq8-YDs1IDw3swDVXIW",
-    "md5": "adfddbb7d95890ee931f30490c076844",
-    "version": 23,
-    "uploaded": "2026-12-13T18:22:04+09:00"
+    "md5": "2de83fd5889ce4d3dbf213f094101545",
+    "version": 24,
+    "uploaded": "2026-12-16T18:45:58+09:00"
    },
    "archive": [
     "MedKOS_학습서_소화기내과_v1_2026-09-25.pdf",
@@ -2155,10 +2164,11 @@
     "MedKOS_학습서_소화기내과_v20_2026-12-04.pdf",
     "MedKOS_학습서_소화기내과_v21_2026-12-04.pdf",
     "MedKOS_학습서_소화기내과_v22_2026-12-11.pdf",
-    "MedKOS_학습서_소화기내과_v23_2026-12-13.pdf"
+    "MedKOS_학습서_소화기내과_v23_2026-12-13.pdf",
+    "MedKOS_학습서_소화기내과_v24_2026-12-16.pdf"
    ],
    "changes": [
-    "새 단원: 연하곤란 — 위치를 먼저 가르고 식도형은 내시경"
+    "새 단원: 구역·구토 — 자극 경로에 맞춰 항구토제를 고른다"
    ]
   },
   "신경과": {
@@ -3219,9 +3229,9 @@
   "date": "2026-12-16",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "506b0ecf88cc988d56c626c995639c91",
+   "md5": "8c1c6711072a09ed157ccb29f279bb57",
    "version": null,
-   "uploaded": "2026-12-16T00:44:55+09:00"
+   "uploaded": "2026-12-16T18:45:58+09:00"
   }
  },
  "updated": "2026-12-16"

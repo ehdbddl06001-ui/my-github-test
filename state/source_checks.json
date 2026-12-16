@@ -881,10 +881,10 @@
   "title": "Herpes zoster",
   "method": "pubmed",
   "fingerprint": "[]",
-  "checked_at": "2026-12-14",
+  "checked_at": "2026-12-16",
   "baseline": "[]",
   "status": "ok",
-  "note": "기준 지문과 같음 · 2026-12-16 확인 못 함(일시 오류, 다음 실행에 다시 본다)",
+  "note": "기준 지문과 같음",
   "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
  },
  "10.1056/NEJMoa1302097": {
@@ -2754,6 +2754,7 @@
    "cn.ent.peripheral-vertigo.timing-trigger-differentiation",
    "cn.gi.crohn-disease.distribution-histology-diagnosis",
    "cn.gi.dysphagia.localize-first-test",
+   "cn.gi.nausea-vomiting.antiemetic-by-pathway",
    "cn.gi.secondary-bacterial-peritonitis.ascitic-criteria-ct",
    "cn.gs.abdominal-aortic-aneurysm.repair-threshold",
    "cn.gs.acute-abdomen.orderly-approach-analgesia-ct",
@@ -2997,7 +2998,7 @@
   "title": "Extracorporeal treatment for lithium poisoning: systematic review and recommendations from the EXTRIP workgroup",
   "status": "ok",
   "checked_at": "2026-12-14",
-  "note": "기준 지문과 같음 · 2026-12-16 확인 못 함(일시 오류, 다음 실행에 다시 본다)",
+  "note": "2026-12-16 확인 못 함(일시 오류, 다음 실행에 다시 본다)",
   "last_error": "HTTPError: HTTP Error 403: Forbidden",
   "method": "reachability",
   "fingerprint": "reachable",
@@ -3048,7 +3049,7 @@
   "title": "Injuries involving the epiphyseal plate",
   "status": "ok",
   "last_error": "HTTPError: HTTP Error 403: Forbidden",
-  "note": "기준 지문과 같음 · 2026-12-16 확인 못 함(일시 오류, 다음 실행에 다시 본다)",
+  "note": "2026-12-16 확인 못 함(일시 오류, 다음 실행에 다시 본다)",
   "method": "reachability",
   "fingerprint": "reachable",
   "checked_at": "2026-12-14",
@@ -3382,7 +3383,8 @@
   "checked_at": "2026-12-16",
   "baseline": "reachable",
   "status": "ok",
-  "note": "기준 지문과 같음"
+  "note": "기준 지문과 같음 · 2026-12-16 확인 못 함(일시 오류, 다음 실행에 다시 본다)",
+  "last_error": "URLError: <urlopen error timed out>"
  },
  "https://www.monash.edu/medicine/mchri/pcos/guideline": {
   "concepts": [
