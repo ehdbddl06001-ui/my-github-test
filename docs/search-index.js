@@ -5,12 +5,12 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4999,
+  "total": 5008,
   "byType": {
    "usmle": 354,
    "paper": 1073,
    "kmle": 2144,
-   "imaging": 1033,
+   "imaging": 1042,
    "concept": 289,
    "structbio": 11,
    "reasoning": 4,
@@ -23,7 +23,7 @@ window.MEDKOS_INDEX = {
    "Nephrology": 297,
    "Infectious Disease": 272,
    "Pediatrics": 265,
-   "순환기": 199,
+   "순환기": 203,
    "Obstetrics & Gynecology": 194,
    "Neurology": 167,
    "Pathology": 167,
@@ -39,10 +39,10 @@ window.MEDKOS_INDEX = {
    "Dermatology": 136,
    "Hematology": 134,
    "Ophthalmology": 134,
-   "산부인과": 118,
+   "산부인과": 119,
    "Laboratory Medicine": 112,
-   "호흡기": 68,
-   "소화기": 61,
+   "호흡기": 69,
+   "소화기": 62,
    "소아과": 52,
    "AI 기초": 48,
    "Physiology": 48,
@@ -52,9 +52,9 @@ window.MEDKOS_INDEX = {
    "신경": 44,
    "내분비": 43,
    "신장·비뇨기": 43,
-   "외과": 40,
+   "외과": 41,
    "피부과": 39,
-   "병리·조직학": 37,
+   "병리·조직학": 38,
    "Pharmacology": 36,
    "Microbiology": 31,
    "Biochemistry": 30,
@@ -92,7 +92,7 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3509,
+   "high": 3518,
    "medium": 1486,
    "low": 4
   },
@@ -729,6 +729,177 @@ window.MEDKOS_INDEX = {
    "path": "content/kmle/2026/kmle-2026-2168.md",
    "snippet": "55세 남자가 혈압 때문에 왔다. 3개월 전 건강검진에서 혈압이 높다는 말을 듣고 한 달 간격으로 세 번 쟀는데 모두 150/95 mmHg 안팎이었다. 첫 방문 때 다른 의원에서 에날라프릴을 처방받았으나 2주 뒤부터 밤마다 마른기침이 나서 스스로 끊었고, 끊은 지 열흘 만에 기침이 사라졌다. 두통, 가슴 통증, 숨참은 없다. 하루 소금 섭취를 줄이고 주 3회 걷기를 시작했으며 담배는 피우지 않는다. 키 172 cm, 몸무게 7",
    "text": "Cardiology High Readings at Three Visits and Protein in the Urine on Two Tests in an Office Worker in His Mid-fifties Who Stopped One Pill for a Dry Cough hypertension albuminuria renin-angiotensin-blockade KMLE 2026 / Claude 55세 남자가 혈압 때문에 왔다. 3개월 전 건강검진에서 혈압이 높다는 말을 듣고 한 달 간격으로 세 번 쟀는데 모두 150/95 mmHg 안팎이었다. 첫 방문 때 다른 의원에서 에날라프릴을 처방받았으나 2주 뒤부터 밤마다 마른기침이 나서 스스로 끊었고, 끊은 지 열흘 만에 기침이 사라졌다. 두통, 가슴 통증, 숨참은 없다. 하루 소금 섭취를 줄이고 주 3회 걷기를 시작했으며 담배는 피우지 않는다. 키 172 cm, 몸무게 76 kg이다. 진찰에서 심잡음과 복부 혈관잡음은 없고 다리 부종도 없다. 심전도와 가슴 X선 사진은 정상이다. 가장 적절한 약물은? A. 암로디핀 B. 히드로클로로티아지드 C. 스피로놀락톤 D. 아테놀롤 E. 발사르탄 알부민뇨를 동반한 고혈압은 사구체 내압을 낮춰 알부민뇨를 줄이는 레닌 안지오텐신계 차단제를 첫 약으로 쓰고, ACE 억제제 기침이 있었으므로 ARB를 쓴다."
+  },
+  {
+   "id": "imaging-2026-1043",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "ECG reading — preoperative ECG in a man with a remote hospitalization",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261216T202025Z_일일심전도_2026-12-17_3units_3q_0c9004dc",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/imaging/2026/imaging-2026-1043.md",
+   "snippet": "A 63 year old man comes to the clinic for preoperative evaluation before elective inguinal hernia repair. Eight years ago, he was hospitalized abroad for 5 days because of chest pain and was told that he had a heart problem; he has no recor",
+   "text": "순환기 ECG reading — preoperative ECG in a man with a remote hospitalization opendata usmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261216T202025Z_일일심전도_2026-12-17_3units_3q_0c9004dc A 63 year old man comes to the clinic for preoperative evaluation before elective inguinal hernia repair. Eight years ago, he was hospitalized abroad for 5 days because of chest pain and was told that he had a heart problem; he has no records. Since then, he has had no chest pain or dyspnea and climbs two flights of stairs without stopping. He has hyperlipidemia and takes atorvastatin and aspirin. Pulse is 68/min and regular, and blood pressure is 128/78 mm Hg. Cardiac examination shows no murmurs. Serum high sensitivity troponin T is within the reference range. An ECG is shown. Which of the following is the most likely diagnosis? A. Prior inferior wall myocardial infarction B. Acute inferior ST elevation myocardial infarction C. Left anterior fascicular block D. Prior anterior wall myocardial infarction E. Left ventricular hypertrophy"
+  },
+  {
+   "id": "imaging-2026-1042",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 처치 — 가끔 쿵 하고 뛰는 가슴을 느끼는 고령 남성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261216T202025Z_일일심전도_2026-12-17_3units_3q_0c9004dc",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/imaging/2026/imaging-2026-1042.md",
+   "snippet": "69세 남자가 석 달 전부터 가끔 가슴이 「쿵」 하고 한 번 뛰었다가 잠깐 멈추는 느낌이 들어서 왔다. 어지러움 · 실신 · 가슴 통증은 없다. 하루에 커피를 다섯 잔 마시고 저녁마다 소주 반 병을 마신다. 혈압 132/80 mmHg, 맥박 102회/분이며 가끔 불규칙하다. 심음에 잡음은 없다. 혈청 칼륨 4.3 mmol/L, 갑상샘자극호르몬은 정상이다. 심장초음파에서 좌심실 박출률은 60 % 이고 판막 · 심방 크기는 정상이",
+   "text": "순환기 심전도 처치 — 가끔 쿵 하고 뛰는 가슴을 느끼는 고령 남성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261216T202025Z_일일심전도_2026-12-17_3units_3q_0c9004dc 69세 남자가 석 달 전부터 가끔 가슴이 「쿵」 하고 한 번 뛰었다가 잠깐 멈추는 느낌이 들어서 왔다. 어지러움 · 실신 · 가슴 통증은 없다. 하루에 커피를 다섯 잔 마시고 저녁마다 소주 반 병을 마신다. 혈압 132/80 mmHg, 맥박 102회/분이며 가끔 불규칙하다. 심음에 잡음은 없다. 혈청 칼륨 4.3 mmol/L, 갑상샘자극호르몬은 정상이다. 심장초음파에서 좌심실 박출률은 60 % 이고 판막 · 심방 크기는 정상이다. 12유도 심전도는 그림과 같다. 가장 적절한 처치는? A. 영구 심박동기 삽입 B. 카페인 · 알코올을 줄이고 경과 관찰 C. 아미오다론 복용 D. 와파린 항응고 E. 전기적 심율동전환"
+  },
+  {
+   "id": "imaging-2026-1041",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 판독 — 두근거림과 체중 감소가 있는 중년 여성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261216T202025Z_일일심전도_2026-12-17_3units_3q_0c9004dc",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/imaging/2026/imaging-2026-1041.md",
+   "snippet": "40세 여자가 두 달 전부터 가슴이 두근거려서 왔다. 같은 기간에 식욕은 늘었는데 체중이 4 kg 줄었고, 더위를 참기 어렵고 손이 떨린다. 두근거림은 갑자기 시작하거나 갑자기 멎지 않고 하루 종일 이어진다. 혈압 138/72 mmHg, 맥박 116회/분, 체온 37.2 ℃ 이다. 갑상샘이 전체적으로 커져 있고 손을 뻗으면 가늘게 떨린다. 혈색소 13.4 g/dL 이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적",
+   "text": "순환기 심전도 판독 — 두근거림과 체중 감소가 있는 중년 여성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261216T202025Z_일일심전도_2026-12-17_3units_3q_0c9004dc 40세 여자가 두 달 전부터 가슴이 두근거려서 왔다. 같은 기간에 식욕은 늘었는데 체중이 4 kg 줄었고, 더위를 참기 어렵고 손이 떨린다. 두근거림은 갑자기 시작하거나 갑자기 멎지 않고 하루 종일 이어진다. 혈압 138/72 mmHg, 맥박 116회/분, 체온 37.2 ℃ 이다. 갑상샘이 전체적으로 커져 있고 손을 뻗으면 가늘게 떨린다. 혈색소 13.4 g/dL 이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 다소성 심방빈맥 B. 심방세동 C. 동빈맥 D. 심방조동(2:1 전도) E. 발작성 상심실빈맥"
+  },
+  {
+   "id": "imaging-2026-1040",
+   "type": "imaging",
+   "unit": "",
+   "topic": "산부인과",
+   "subtopic": "Obstetrics — small-for-dates uterus",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ultrasound",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261216T201810Z_일일영상_2026-12-17_6units_6q_a32c66f8",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/imaging/2026/imaging-2026-1040.md",
+   "snippet": "A 33 year old woman, gravida 1, para 0, at 26 weeks' gestation comes for a prenatal visit. Her pregnancy was dated by a first trimester ultrasound. She has chronic hypertension treated with labetalol and smoked half a pack of cigarettes dai",
+   "text": "산부인과 Obstetrics — small-for-dates uterus opendata usmle_style ultrasound image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261216T201810Z_일일영상_2026-12-17_6units_6q_a32c66f8 A 33 year old woman, gravida 1, para 0, at 26 weeks' gestation comes for a prenatal visit. Her pregnancy was dated by a first trimester ultrasound. She has chronic hypertension treated with labetalol and smoked half a pack of cigarettes daily until she learned she was pregnant. Blood pressure is 142/88 mm Hg. Urinalysis shows no protein. The fundal height is 22 cm. Ultrasonography is performed to evaluate fetal growth; an image of the standard plane being measured is shown. The measurement obtained in this plane is used because it is the most sensitive single biometric parameter for the suspected condition. Which of the following measurements is obtained in this plane? A. Abdominal circumference B. Biparietal diameter C. Head circumference D. Femur length E. Transcerebellar diameter"
+  },
+  {
+   "id": "imaging-2026-1039",
+   "type": "imaging",
+   "unit": "",
+   "topic": "소화기",
+   "subtopic": "Gastroenterology — dyspepsia and an endoscopic pattern",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "endoscopy",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261216T201810Z_일일영상_2026-12-17_6units_6q_a32c66f8",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/imaging/2026/imaging-2026-1039.md",
+   "snippet": "A 57 year old woman comes to the physician because of epigastric fullness after meals for 4 months. She has no weight loss, vomiting, or black stools. Her father died of gastric cancer at age 70 years. She does not take nonsteroidal anti in",
+   "text": "소화기 Gastroenterology — dyspepsia and an endoscopic pattern opendata usmle_style endoscopy image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261216T201810Z_일일영상_2026-12-17_6units_6q_a32c66f8 A 57 year old woman comes to the physician because of epigastric fullness after meals for 4 months. She has no weight loss, vomiting, or black stools. Her father died of gastric cancer at age 70 years. She does not take nonsteroidal anti inflammatory drugs. Vital signs are within normal limits. The abdomen is soft and nontender. Hemoglobin concentration is 13.2 g/dL. Upper endoscopy with narrow band imaging of the prepyloric antrum is performed; an image is shown. Biopsy specimens taken according to the updated Sydney protocol are negative for Helicobacter pylori and show no dysplasia. The mucosal change shown is most strongly associated with an increased risk of which of the following? A. Gastric MALT lymphoma B. Gastrointestinal stromal tumor C. Gastric neuroendocrine tumor D. Intestinal type gastric adenocarcinoma E. Diffuse type gastric adenocarcinoma"
+  },
+  {
+   "id": "imaging-2026-1038",
+   "type": "imaging",
+   "unit": "",
+   "topic": "외과",
+   "subtopic": "Surgery — screening mammogram with a mass",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "mg",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261216T201810Z_일일영상_2026-12-17_6units_6q_a32c66f8",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/imaging/2026/imaging-2026-1038.md",
+   "snippet": "A 61 year old woman comes to the clinic for follow up of a routine screening mammogram. She has no breast symptoms. Menarche was at age 12 years and menopause at age 52 years; she took estrogen progestin therapy for 6 years. Her mother had ",
+   "text": "외과 Surgery — screening mammogram with a mass opendata usmle_style mg image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261216T201810Z_일일영상_2026-12-17_6units_6q_a32c66f8 A 61 year old woman comes to the clinic for follow up of a routine screening mammogram. She has no breast symptoms. Menarche was at age 12 years and menopause at age 52 years; she took estrogen progestin therapy for 6 years. Her mother had breast cancer at age 74 years. Her previous mammogram 3 years ago was normal. Examination of the breasts shows no skin changes or nipple discharge; a vague firmness is felt in the lower outer quadrant of the left breast. There is no axillary lymphadenopathy. A left mammogram (mediolateral oblique view) is shown. Which of the following is the most appropriate next step in management? A. Fine needle aspiration cytology B. Ultrasound guided core needle biopsy C. Repeat mammography in 6 months D. Modified radical mastectomy E. Breast MRI of both breasts"
+  },
+  {
+   "id": "imaging-2026-1037",
+   "type": "imaging",
+   "unit": "",
+   "topic": "병리·조직학",
+   "subtopic": "Pathology — vulvar plaque with block-like staining",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "histology_ihc",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261216T201810Z_일일영상_2026-12-17_6units_6q_a32c66f8",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/imaging/2026/imaging-2026-1037.md",
+   "snippet": "A 46 year old woman comes to the physician because of vulvar itching for 6 months. She smokes 1 pack of cigarettes daily. Five years ago, a cervical biopsy showed a high grade squamous intraepithelial lesion that was treated with excision. ",
+   "text": "병리·조직학 Pathology — vulvar plaque with block-like staining opendata usmle_style histology_ihc image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261216T201810Z_일일영상_2026-12-17_6units_6q_a32c66f8 A 46 year old woman comes to the physician because of vulvar itching for 6 months. She smokes 1 pack of cigarettes daily. Five years ago, a cervical biopsy showed a high grade squamous intraepithelial lesion that was treated with excision. Examination shows a slightly raised, white to pink 1.5 cm plaque on the left labium majus. There are no palpable inguinal lymph nodes. A biopsy specimen of the plaque shows full thickness atypia of the squamous epithelium without stromal invasion. A photomicrograph of the biopsy specimen after immunohistochemical staining for p16 is shown. Which of the following best explains the staining pattern? A. Inactivation of retinoblastoma protein by a viral oncoprotein B. Inactivation of p53 by a somatic TP53 mutation C. Constitutive activation of KRAS signaling D. Loss of mismatch repair protein expression E. Amplification of the HER2 gene"
+  },
+  {
+   "id": "imaging-2026-1036",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "Cardiology — ECG of an old man with remote chest pain",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261216T201810Z_일일영상_2026-12-17_6units_6q_a32c66f8",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/imaging/2026/imaging-2026-1036.md",
+   "snippet": "A 78 year old man comes to the clinic for a follow up visit before cataract surgery. Three years ago, he was treated at another hospital for severe chest pain that lasted several hours, but he does not remember the details. Since then, he h",
+   "text": "순환기 Cardiology — ECG of an old man with remote chest pain opendata usmle_style ecg image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261216T201810Z_일일영상_2026-12-17_6units_6q_a32c66f8 A 78 year old man comes to the clinic for a follow up visit before cataract surgery. Three years ago, he was treated at another hospital for severe chest pain that lasted several hours, but he does not remember the details. Since then, he has had no chest pain, and he walks 1 km daily without dyspnea. He has hypertension and takes aspirin, atorvastatin, and amlodipine. Pulse is 76/min and regular, and blood pressure is 134/78 mm Hg. Heart sounds are normal, and the lungs are clear. Serum high sensitivity troponin I is within the reference range. An ECG is shown. Occlusion of which of the following arteries most likely caused these findings? A. Right coronary artery B. Left circumflex artery C. Left main coronary artery D. Posterior descending artery E. Left anterior descending artery"
+  },
+  {
+   "id": "imaging-2026-1035",
+   "type": "imaging",
+   "unit": "",
+   "topic": "호흡기",
+   "subtopic": "Pulmonology — chest tube that keeps bubbling",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "dx",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261216T201810Z_일일영상_2026-12-17_6units_6q_a32c66f8",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/imaging/2026/imaging-2026-1035.md",
+   "snippet": "A 64 year old man is evaluated in the hospital 6 days after admission for sudden right sided chest pain and shortness of breath. He has severe chronic obstructive pulmonary disease and smoked 1 pack of cigarettes daily for 45 years. On admi",
+   "text": "호흡기 Pulmonology — chest tube that keeps bubbling opendata usmle_style dx image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261216T201810Z_일일영상_2026-12-17_6units_6q_a32c66f8 A 64 year old man is evaluated in the hospital 6 days after admission for sudden right sided chest pain and shortness of breath. He has severe chronic obstructive pulmonary disease and smoked 1 pack of cigarettes daily for 45 years. On admission, a small bore chest catheter was placed in the right pleural space and connected to suction. Since then, bubbling has continued in the water seal chamber with every breath. Today his temperature is 36.8°C (98.2°F), pulse is 92/min, respirations are 20/min, blood pressure is 128/76 mm Hg, and oxygen saturation is 93% on 2 L/min of oxygen by nasal cannula. Breath sounds are decreased over the right upper chest. The catheter is not kinked, and its connections are tight. A chest x ray is shown. Which of the following is the most appropriate next step in management? A. Continue suction for another 7 days B. High flow oxygen and observation C. Video assisted thoracoscopic surgery with pleurodesis D. Remove the chest catheter E. Clamp the chest catheter for 24 hours"
   },
   {
    "id": "imaging-2026-1034",
