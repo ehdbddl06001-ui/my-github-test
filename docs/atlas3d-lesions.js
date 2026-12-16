@@ -1,7 +1,7 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/atlas/lesions.yaml + content/concepts · content/imaging  →  `python pipelines/export_atlas_lesions.py`로 재생성
 window.ATLAS3D_LESIONS = {
- "generated": "2026-12-15",
+ "generated": "2026-12-16",
  "categories": {
   "fracture": "골절",
   "dislocation": "탈구 · 아탈구",
@@ -10327,6 +10327,22 @@ window.ATLAS3D_LESIONS = {
     },
     {
      "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-1039.jpg",
+     "modality": "ENDOSCOPY",
+     "title": "Gastroenterology — dyspepsia and an endoscopic pattern",
+     "findings": "Narrow-band imaging of the prepyloric antrum shows a patchy, bluish-white area whose surface has changed to a tubular/villous (ridged) pattern — the endoscopic signature of gastric intestinal metaplasia (light blue crest and tubular pattern). Intestinal metaplasia is a step in the Correa cascade: chronic gastritis (usually from H. pylori) → atrophy → intestinal metaplasia → dysplasia → intestinal-type adenocarcinoma. Absence of H. pylori now is common, because the organism often disappears as the mucosa becomes atrophic and metaplastic.",
+     "look": [],
+     "answer": "Intestinal-type gastric adenocarcinoma",
+     "caption": "Upper endoscopy still image with narrow-band imaging — no crop, adjustment, or annotation (open gastric endoscopy dataset, CC BY 4.0)",
+     "conceptId": "",
+     "qid": "imaging-2026-1039",
+     "credit": "Forootan et al., GIM-ENDO v2, Zenodo 10.5281/zenodo.20707267 (CC BY 4.0) — 시야 밖 지움 · 자름 · JPEG 재저장",
+     "license": "Creative Commons Attribution 4.0 International",
+     "url": "https://zenodo.org/records/20707267",
+     "auto": true
+    },
+    {
+     "kind": "imaging",
      "src": "assets/imaging/imaging-2026-0193.jpg",
      "modality": "GROSS",
      "title": "병리·조직 — 폐경 후 큰 난소 낭종의 악성 변화",
@@ -13575,6 +13591,14 @@ window.ATLAS3D_LESIONS = {
     "id": "lesion.pulm.thorax-trauma-parenchyma",
     "scene": "thorax-postmed",
     "title": "혈기흉 · 가로막 파열 · ARDS · 폐결절 · 기도이물",
+    "category": "lesion"
+   }
+  ],
+  "imaging-2026-1039": [
+   {
+    "id": "lesion.pulm.lung-cancer-staging",
+    "scene": "zanat-thorax",
+    "title": "폐암 5엽 발생 · TNM 병기(N1–N3 · 종격동/SVC 침범) 3D 시뮬레이션",
     "category": "lesion"
    }
   ],

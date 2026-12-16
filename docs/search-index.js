@@ -1,17 +1,17 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-12-15",
+ "generated": "2026-12-16",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4981,
+  "total": 4996,
   "byType": {
+   "paper": 1073,
    "kmle": 2144,
-   "imaging": 1033,
+   "imaging": 1042,
    "concept": 289,
    "usmle": 342,
-   "paper": 1067,
    "structbio": 11,
    "reasoning": 4,
    "ailab": 66,
@@ -19,15 +19,15 @@ window.MEDKOS_INDEX = {
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 401,
-   "Nephrology": 296,
-   "Infectious Disease": 271,
-   "Pediatrics": 263,
-   "순환기": 199,
+   "Cardiology": 402,
+   "Nephrology": 297,
+   "Infectious Disease": 272,
+   "Pediatrics": 264,
+   "순환기": 203,
    "Obstetrics & Gynecology": 193,
    "Neurology": 166,
+   "Pathology": 166,
    "Psychiatry": 166,
-   "Pathology": 165,
    "Rheumatology": 158,
    "Endocrinology": 145,
    "General Surgery": 144,
@@ -39,10 +39,10 @@ window.MEDKOS_INDEX = {
    "Dermatology": 136,
    "Hematology": 134,
    "Ophthalmology": 134,
-   "산부인과": 118,
+   "산부인과": 119,
    "Laboratory Medicine": 112,
-   "호흡기": 68,
-   "소화기": 61,
+   "호흡기": 69,
+   "소화기": 62,
    "소아과": 52,
    "AI 기초": 48,
    "Physiology": 47,
@@ -52,9 +52,9 @@ window.MEDKOS_INDEX = {
    "신경": 44,
    "내분비": 43,
    "신장·비뇨기": 43,
-   "외과": 40,
+   "외과": 41,
    "피부과": 39,
-   "병리·조직학": 37,
+   "병리·조직학": 38,
    "Pharmacology": 35,
    "Microbiology": 30,
    "Biochemistry": 29,
@@ -67,7 +67,7 @@ window.MEDKOS_INDEX = {
    "약리": 21,
    "이비인후과": 20,
    "정신과": 20,
-   "Structural Biology": 17,
+   "Structural Biology": 18,
    "Medical Law": 14,
    "영상의학": 14,
    "Preventive Medicine": 13,
@@ -92,13 +92,115 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3497,
-   "medium": 1480,
+   "medium": 1486,
+   "high": 3506,
    "low": 4
   },
   "tagCount": 5783
  },
  "docs": [
+  {
+   "id": "paper-2026-1073",
+   "type": "paper",
+   "unit": "",
+   "topic": "Structural Biology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / ACS applied materials & interfaces",
+   "confidence": "medium",
+   "date": "2026-12-16",
+   "path": "content/papers/2026/2026-12-16_paper-2026-1073_bioinspired_pure_regenerated_silk_fibroin_absorbable_sutures.md",
+   "snippet": "Title Bioinspired Pure Regenerated Silk Fibroin Absorbable Sutures Engineered via Anterior Silk Gland Microenvironment Mimicry for Low Inflammatory Visceral Repair Authors Zhang Xin, Chen Jiacheng, Zhan Kejing, Cheng Chunzu, Liu Yuxi, Li Hu",
+   "text": "Structural Biology scraped pubmed PubMed / ACS applied materials & interfaces Title Bioinspired Pure Regenerated Silk Fibroin Absorbable Sutures Engineered via Anterior Silk Gland Microenvironment Mimicry for Low Inflammatory Visceral Repair Authors Zhang Xin, Chen Jiacheng, Zhan Kejing, Cheng Chunzu, Liu Yuxi, Li Hui, Yan Tao, Cheng Bowen, et al. Journal / DOI ACS applied materials & interfaces · DOI: 10.1021/acsami.6c20962 · PMID: 43193321 https://pubmed.ncbi.nlm.nih.gov/43193321/ Abstract Regenerated silk fibroin (RSF) is an ideal candidate for absorbable sutures due to its excellent biocompatibility, avoiding the localized aseptic inflammation caused by synthetic polyesters. However, pure RSF faces a severe mechanical bottleneck under eco friendly processing. Inspired by the natural liquid to solid transition in the silkworm anterior silk gland, we developed an all aqueous biomimetic wet spinning strategy. We systematically mimicked the silk gland microenvironment by combining multi metal ions, a pH gradient, and shear flow fields. This process induced native silk like aggregated structures and enabled the fabrication of high performance pure RSF sutures. Guided by AlphaFold 3 predictions, multivalent metal ions were introduced stepwise into the dope to screen electrostatic repulsion and optimize crosslinking networks, producing an ultra viscous aqueous dope ( 1000 Pa·s). Progressive proton diffusion in an acidified bath induced β sheet nucleation, while pre drawing applied shear flow to align fibroin chains. Consequently, the resulting pure RSF fibers achieved a crystallinity of 55.7% and a Hermans orientation factor of 0.85, exhibiting a breaking stress of 282 MPa, an initial modulus of 6.4 GPa, and an elongation of 25.93%. In vitro assays confirmed negligible cytotoxicity and complete enzymatic biodegradation within 30 days. In a rat full thickness gastric perforation model, the RSF sutures reduced CD68+ macrophage infiltration from ∼19% (commercial PGA) to 4% at postoperative day 7, substantially attenuating foreign body reactions and postoperative tissue adhesions. Overall, this work establishes a green biomimetic spinning paradigm and highlights the strong clinical potential of pure RSF sutures for visceral repair. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1072",
+   "type": "paper",
+   "unit": "",
+   "topic": "Pediatrics",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Nutrients",
+   "confidence": "medium",
+   "date": "2026-12-16",
+   "path": "content/papers/2026/2026-12-16_paper-2026-1072_evaluating_adherence_to_locally_sourced_food_vouchers_and_ca.md",
+   "snippet": "Title Evaluating Adherence to Locally Sourced Food Vouchers and Cash Transfer Modalities for the Management of Moderate Acute Malnutrition Among Children Aged 6 59 Months in Ethiopia: A Sub Study of a Cluster Randomized Non Inferiority Tria",
+   "text": "Pediatrics scraped pubmed PubMed / Nutrients Title Evaluating Adherence to Locally Sourced Food Vouchers and Cash Transfer Modalities for the Management of Moderate Acute Malnutrition Among Children Aged 6 59 Months in Ethiopia: A Sub Study of a Cluster Randomized Non Inferiority Trial Authors Gebreyesus Seifu Hagos, Abebe Arsema, Paulos Genet Kiflemariam, Kassahun Eskeziaw Abebe, Nigatu Yakob Desalegn, Fule Meron Tamirat, Tesfaye Feven Hailu, Awoke Tesfamichael, et al. Journal / DOI Nutrients · DOI: 10.3390/nu18233888 · PMID: 43174855 https://pubmed.ncbi.nlm.nih.gov/43174855/ Abstract BACKGROUND: Food vouchers and cash transfers are promising approaches for managing moderate acute malnutrition (MAM), but their effectiveness may depend on whether intervention foods reach and are consumed by the intended child. METHODS: This cross sectional sub study, nested within a cluster randomized controlled trial conducted in Ethiopia from October to November 2025, assessed food consumption adherence among 1982 children aged 6 59 months enrolled in the voucher (n = 954) and cash (n = 1028) arms. Data were collected using a structured adherence assessment tool and program records. Based on caregiver reported child consumption and household sharing of intervention foods, adherence was categorized as high (75 100% consumed), moderate (50 <75%), or low (<50%). Factors associated with adherence were examined separately by arm using ordinal or partial proportional odds regression, as appropriate, with health post clustered robust standard errors. RESULTS: Adherence data were available for 1980 children. High adherence was observed among 62.6% of children in the voucher arm and 58.2% in the cash arm. The overall adherence distributions did not differ significantly after accounting for clustering at the health post level. Household food security was associated with higher adherence in both arms. Compared with severe food insecurity, food security was associated with greater odds of being in a higher adherence category in the voucher (adjusted odds ratio [AOR] = 2.19, 95% confidence interval [CI]: 1.00 4.79) and cash (AOR = 5.88, 95% CI: 2.78 12.47) arms. In the voucher arm, secondary or higher caregiver education was associated with lower adherence (AOR = 0.58, 95% CI: 0.38 0.88). In the cash arm, adequate social and behavior change communication (SBCC) exposure was associated with higher adherence (AOR = 1.83, 95% CI: 1.03 3.23). Small family size was associated with greater odds of high versus low or moderate adherence (AOR = 2.97, 95% CI: 1.66 5.29), while medium family size was associated with higher adherence across both cumulative thresholds (AOR = 1.42, 95% CI: 1.05 1.93). Household wealth was not independently associated with adherence in either arm. CONCLUSION: The majority of children had high food consumption adherence, with patterns varying by household socioeconomic characteristics and SBCC exposure. Addressing household barriers and strengthening context sensitive behavioral support may further improve adherence to voucher and cash based MAM management approaches. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1071",
+   "type": "paper",
+   "unit": "",
+   "topic": "Pathology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / The British journal of dermatology",
+   "confidence": "medium",
+   "date": "2026-12-16",
+   "path": "content/papers/2026/2026-12-16_paper-2026-1071_geriatric_onset_atopic_dermatitis_refractory_to_dupilumab_a_.md",
+   "snippet": "Title Geriatric onset atopic dermatitis refractory to dupilumab: a diagnostic and therapeutic challenge with microbiome implications Authors Hai Josephine Journal / DOI The British journal of dermatology · DOI: 10.1093/bjd/ljag444.021 · PMI",
+   "text": "Pathology scraped pubmed PubMed / The British journal of dermatology Title Geriatric onset atopic dermatitis refractory to dupilumab: a diagnostic and therapeutic challenge with microbiome implications Authors Hai Josephine Journal / DOI The British journal of dermatology · DOI: 10.1093/bjd/ljag444.021 · PMID: 43193373 https://pubmed.ncbi.nlm.nih.gov/43193373/ Abstract BACKGROUND: Late onset atopic dermatitis (AD) presenting in elderly patients is increasingly recognized but diagnostically challenging. Elderly patients are underrepresented in clinical trials often due to due to strict exclusion criteria such as existing comorbidities, polypharmacy, or higher safety risks. Additionally, the immunologic landscape of aging ('inflammaging') including altered skin barrier function, microbiome dysbiosis, and shifts in innate and adaptive immunity may contribute to atypical disease presentations and variable therapeutic responses.1 3 We present a case of geriatric onset AD refractory to dupilumab, notable for patient reported response to antibiotic therapy and subsequent transition to nemolizumab. Through this case we also discuss the emerging role of cutaneous microbiome dysbiosis in treatment resistant disease. CASE PRESENTATION/MATERIALS AND METHODS: A 77 year old male with no prior history of atopy presented with new onset generalized pruritic rash beginning at age 70. Clinical examination demonstrated diffuse xerosis with eczematous patches involving the trunk, bilateral thighs, buttocks, and neck without lymphadenopathy. Skin biopsy demonstrated spongiotic dermatitis, further supporting eczematous dermatitis as the leading diagnosis. An extensive workup was undertaken to exclude alternative etiologies, including chest CT (negative for malignancy), T cell receptor gene rearrangement studies (negative for mycosis fungoides), CBC, and CMP. Drug eruption was also excluded on histopathology. The patient was initiated on dupilumab 300 mg every 2 weeks in September 2023 with adjunctive topical triamcinolone 0.1% ointment and tacrolimus 0.1% ointment. Despite over 2 years of dupilumab injections, the patient experienced persistent pruritus and intermittent flares of eczema. Notably, the patient experienced meaningful improvement on two separate occasions associated with short courses of amoxicillin clavulanate. First, during a course prescribed for a dental procedure in November 2025, after which pruritus recurred upon discontinuation. We subsequently prescribed a 10 day trial in March 2026, after which the patient reported pruritus and eczema improved significantly, although not as much as with first exposure. Given the patient's recalcitrant disease, nemolizumab was initiated in April 2026, with continuation of topical therapies. RESULTS: The temporal relationship between antibiotic exposure and skin clearance raises clinical suspicion for Staphylococcus aureus dysbiosis as a potential contributor to disease persistence and dupilumab failure.7 It also suggests a pattern of microbiome dependent disease activity. Literature supports the role of S. aureus overcolonization in driving type 2 inflammation and perpetuating barrier dysfunction. Notably, dupilumab has been shown to shift the skin microbiome toward greater diversity and reduced S. aureus burden, yet clinical and microbiome responses may be dissociated in some patients.4,5 Nemolizumab (FDA approved in December 2024) is an anti IL 31 receptor alpha monoclonal antibody that offers a distinct mechanistic approach by targeting the neuroimmune itch inflammation axis particularly relevant in patients' refractory pruritus.6,8. CONCLUSIONS: This case illustrates the diagnostic and therapeutic complexity of geriatric onset AD refractory to biologic therapy. Two separate antibiotic associated clinical responses in the same patient exemplifies how S. aureus dysbiosis may act as an unresolved driver of inflammation independent of IL 4/IL 13 pathway blockade in some patients, especially the elderly.1 5 Clinicians should consider cutaneous microbiome dynamics when evaluating biologic non response. The transition to nemolizumab in this dupilumab refractory patient highlights the growing importance of mechanistically diverse biologic options in difficult to treat geriatric AD.6 8 Outcomes following nemolizumab initiation are pending and will be reported at the time of presentation. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1070",
+   "type": "paper",
+   "unit": "",
+   "topic": "Nephrology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Nutrition reviews",
+   "confidence": "medium",
+   "date": "2026-12-16",
+   "path": "content/papers/2026/2026-12-16_paper-2026-1070_dietary_index_for_gut_microbiota_and_human_health_a_scoping_.md",
+   "snippet": "Title Dietary Index for Gut Microbiota and Human Health: A Scoping Review and Critical Appraisal of Emerging Evidence Authors Li Dong Run, Wang Lei, Qin Xue, Gong Ting Ting, Wu Qi Jun Journal / DOI Nutrition reviews · DOI: 10.1093/nutrit/nu",
+   "text": "Nephrology scraped pubmed PubMed / Nutrition reviews Title Dietary Index for Gut Microbiota and Human Health: A Scoping Review and Critical Appraisal of Emerging Evidence Authors Li Dong Run, Wang Lei, Qin Xue, Gong Ting Ting, Wu Qi Jun Journal / DOI Nutrition reviews · DOI: 10.1093/nutrit/nuag178 · PMID: 43193365 https://pubmed.ncbi.nlm.nih.gov/43193365/ Abstract The gut microbiota is a plausible intermediary between habitual diet and chronic disease risk, yet established diet quality indices were not originally designed to capture the microbiota supportive potential of diet. The dietary index for gut microbiota (DI GM), a literature derived 14 component score, was developed to fill this gap, and its applications have expanded rapidly. The evidence on DI GM development and validation, its application to human health outcomes, and the level of evidence supporting its interpretation as a microbiota oriented dietary exposure are mapped, synthesized, and critically interpreted in this scoping review and critical appraisal. The PubMed and Europe PubMed Central databases were searched from inception through May 24, 2026. Two reviewers independently screened records and charted data using a piloted extraction form. Of 174 unique records screened, 158 were included. Findings were not pooled. A total of 99 records were charted individually into a 4 tier evidence map by study design, direct microbiome or omics measurement, and outcome domain, and 59 additional cross sectional National Health and Nutrition Examination Survey (NHANES) analyses were catalogued separately. Higher DI GM scores were most consistently associated with favorable findings for obesity, metabolic syndrome, type 2 diabetes, metabolic dysfunction associated steatotic liver disease, hypertension, cardiovascular disease, chronic kidney disease, colorectal and other gastrointestinal cancers, irritable bowel syndrome, constipation, cognitive function, frailty, sarcopenia, and death. However, most evidence derives from cross sectional analyses of overlapping NHANES cycles, and direct validation against measured gut microbiome composition remains limited to component level findings. The DI GM is at an early stage of development: validation relies predominantly on reanalysis of a single data set, and its fixed set of 14 dietary variables does not capture the full complexity of diet microbiome interactions. Its use should be restricted, presently, to research purposes and is not recommended for clinical settings or public health policy. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1069",
+   "type": "paper",
+   "unit": "",
+   "topic": "Infectious Disease",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Social science & medicine (1982)",
+   "confidence": "medium",
+   "date": "2026-12-16",
+   "path": "content/papers/2026/2026-12-16_paper-2026-1069_corrigendum_to_migrant_labour_and_antimicrobial_resistance_i.md",
+   "snippet": "Title Corrigendum to \"Migrant labour and antimicrobial resistance in two Nepali factories: A biosocial analysis\" [Soc. Sci. Med. 410 (2026) 119886] Authors Seeberg Jens, Upadhyay Rashmi, Carstensen Leela Sengupta, Valentin Karen, Kotwani An",
+   "text": "Infectious Disease scraped pubmed PubMed / Social science & medicine (1982) Title Corrigendum to \"Migrant labour and antimicrobial resistance in two Nepali factories: A biosocial analysis\" [Soc. Sci. Med. 410 (2026) 119886] Authors Seeberg Jens, Upadhyay Rashmi, Carstensen Leela Sengupta, Valentin Karen, Kotwani Anita Journal / DOI Social science & medicine (1982) · DOI: 10.1016/j.socscimed.2026.120150 · PMID: 43193239 https://pubmed.ncbi.nlm.nih.gov/43193239/ Abstract (PubMed에 초록 없음) Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1068",
+   "type": "paper",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / European journal of preventive cardiology",
+   "confidence": "medium",
+   "date": "2026-12-16",
+   "path": "content/papers/2026/2026-12-16_paper-2026-1068_musculoskeletal_events_and_risk_of_incident_amyloidosis_in_t.md",
+   "snippet": "Title Musculoskeletal events and risk of incident amyloidosis in the general population Authors Rønborg Søren N, Greve Anders M, Christoffersen Mette, Dalila Nawar, Nordestgaard Børge G, Frikke Schmidt Ruth, Tybjærg Hansen Anne Journal / DO",
+   "text": "Cardiology scraped pubmed PubMed / European journal of preventive cardiology Title Musculoskeletal events and risk of incident amyloidosis in the general population Authors Rønborg Søren N, Greve Anders M, Christoffersen Mette, Dalila Nawar, Nordestgaard Børge G, Frikke Schmidt Ruth, Tybjærg Hansen Anne Journal / DOI European journal of preventive cardiology · DOI: 10.1093/eurjpc/zwag612 · PMID: 43193140 https://pubmed.ncbi.nlm.nih.gov/43193140/ Abstract AIMS: In the general population, more information about the potential link between musculoskeletal events and amyloidosis is needed to identify patients earlier. We determined whether musculoskeletal events were associated with an increased risk of incident amyloidosis in the general population. METHODS: We determined risk of incident amyloidosis as a function of seven musculoskeletal events individually and combined in a Danish Nationwide Cohort(DNC), with validation in the UK Biobank(UKBB) and the Copenhagen General Population Study(CGPS), totaling 8,731,287 individuals. RESULTS: During a median follow up of 21.9 and 13.6 years, 1,842 and 522 individuals were diagnosed with amyloidosis in the DNC and UKBB, respectively. Carpal tunnel syndrome, spinal stenosis, trigger digit, and hip osteoarthritis were associated with amyloidosis in both studies, with minimum and maximum hazard ratios(HRs) of 2.43(95% CI, 1.97 3.00) for spinal stenosis and 7.83(6.54 9.36) for carpal tunnel syndrome. Two or more versus no musculoskeletal events were associated with HRs of 9.80(7.72 12.5) in the DNC and 5.89(2.62 13.2) in the UKBB. Median time from event to amyloidosis was 8.6 years. The 10 year absolute risk of amyloidosis was 3.2% in men aged 75 years with 2 or more musculoskeletal events and atrial fibrillation at baseline. CONCLUSION: Carpal tunnel syndrome, spinal stenosis, trigger digit, and hip osteoarthritis were associated with substantially higher risk of incident amyloidosis in the general population with median time to amyloidosis diagnosis of 8.6 years. More events, male sex, increasing age, and atrial fibrillation were associated with higher risk. These findings may guide further efforts to identify patients with amyloidosis earlier. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
   {
    "id": "kmle-2026-2183",
    "type": "kmle",
@@ -387,6 +489,177 @@ window.MEDKOS_INDEX = {
    "path": "content/kmle/2026/kmle-2026-2168.md",
    "snippet": "55세 남자가 혈압 때문에 왔다. 3개월 전 건강검진에서 혈압이 높다는 말을 듣고 한 달 간격으로 세 번 쟀는데 모두 150/95 mmHg 안팎이었다. 첫 방문 때 다른 의원에서 에날라프릴을 처방받았으나 2주 뒤부터 밤마다 마른기침이 나서 스스로 끊었고, 끊은 지 열흘 만에 기침이 사라졌다. 두통, 가슴 통증, 숨참은 없다. 하루 소금 섭취를 줄이고 주 3회 걷기를 시작했으며 담배는 피우지 않는다. 키 172 cm, 몸무게 7",
    "text": "Cardiology High Readings at Three Visits and Protein in the Urine on Two Tests in an Office Worker in His Mid-fifties Who Stopped One Pill for a Dry Cough hypertension albuminuria renin-angiotensin-blockade KMLE 2026 / Claude 55세 남자가 혈압 때문에 왔다. 3개월 전 건강검진에서 혈압이 높다는 말을 듣고 한 달 간격으로 세 번 쟀는데 모두 150/95 mmHg 안팎이었다. 첫 방문 때 다른 의원에서 에날라프릴을 처방받았으나 2주 뒤부터 밤마다 마른기침이 나서 스스로 끊었고, 끊은 지 열흘 만에 기침이 사라졌다. 두통, 가슴 통증, 숨참은 없다. 하루 소금 섭취를 줄이고 주 3회 걷기를 시작했으며 담배는 피우지 않는다. 키 172 cm, 몸무게 76 kg이다. 진찰에서 심잡음과 복부 혈관잡음은 없고 다리 부종도 없다. 심전도와 가슴 X선 사진은 정상이다. 가장 적절한 약물은? A. 암로디핀 B. 히드로클로로티아지드 C. 스피로놀락톤 D. 아테놀롤 E. 발사르탄 알부민뇨를 동반한 고혈압은 사구체 내압을 낮춰 알부민뇨를 줄이는 레닌 안지오텐신계 차단제를 첫 약으로 쓰고, ACE 억제제 기침이 있었으므로 ARB를 쓴다."
+  },
+  {
+   "id": "imaging-2026-1043",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "ECG reading — preoperative ECG in a man with a remote hospitalization",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261216T202025Z_일일심전도_2026-12-17_3units_3q_0c9004dc",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/imaging/2026/imaging-2026-1043.md",
+   "snippet": "A 63 year old man comes to the clinic for preoperative evaluation before elective inguinal hernia repair. Eight years ago, he was hospitalized abroad for 5 days because of chest pain and was told that he had a heart problem; he has no recor",
+   "text": "순환기 ECG reading — preoperative ECG in a man with a remote hospitalization opendata usmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261216T202025Z_일일심전도_2026-12-17_3units_3q_0c9004dc A 63 year old man comes to the clinic for preoperative evaluation before elective inguinal hernia repair. Eight years ago, he was hospitalized abroad for 5 days because of chest pain and was told that he had a heart problem; he has no records. Since then, he has had no chest pain or dyspnea and climbs two flights of stairs without stopping. He has hyperlipidemia and takes atorvastatin and aspirin. Pulse is 68/min and regular, and blood pressure is 128/78 mm Hg. Cardiac examination shows no murmurs. Serum high sensitivity troponin T is within the reference range. An ECG is shown. Which of the following is the most likely diagnosis? A. Prior inferior wall myocardial infarction B. Acute inferior ST elevation myocardial infarction C. Left anterior fascicular block D. Prior anterior wall myocardial infarction E. Left ventricular hypertrophy"
+  },
+  {
+   "id": "imaging-2026-1042",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 처치 — 가끔 쿵 하고 뛰는 가슴을 느끼는 고령 남성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261216T202025Z_일일심전도_2026-12-17_3units_3q_0c9004dc",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/imaging/2026/imaging-2026-1042.md",
+   "snippet": "69세 남자가 석 달 전부터 가끔 가슴이 「쿵」 하고 한 번 뛰었다가 잠깐 멈추는 느낌이 들어서 왔다. 어지러움 · 실신 · 가슴 통증은 없다. 하루에 커피를 다섯 잔 마시고 저녁마다 소주 반 병을 마신다. 혈압 132/80 mmHg, 맥박 102회/분이며 가끔 불규칙하다. 심음에 잡음은 없다. 혈청 칼륨 4.3 mmol/L, 갑상샘자극호르몬은 정상이다. 심장초음파에서 좌심실 박출률은 60 % 이고 판막 · 심방 크기는 정상이",
+   "text": "순환기 심전도 처치 — 가끔 쿵 하고 뛰는 가슴을 느끼는 고령 남성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261216T202025Z_일일심전도_2026-12-17_3units_3q_0c9004dc 69세 남자가 석 달 전부터 가끔 가슴이 「쿵」 하고 한 번 뛰었다가 잠깐 멈추는 느낌이 들어서 왔다. 어지러움 · 실신 · 가슴 통증은 없다. 하루에 커피를 다섯 잔 마시고 저녁마다 소주 반 병을 마신다. 혈압 132/80 mmHg, 맥박 102회/분이며 가끔 불규칙하다. 심음에 잡음은 없다. 혈청 칼륨 4.3 mmol/L, 갑상샘자극호르몬은 정상이다. 심장초음파에서 좌심실 박출률은 60 % 이고 판막 · 심방 크기는 정상이다. 12유도 심전도는 그림과 같다. 가장 적절한 처치는? A. 영구 심박동기 삽입 B. 카페인 · 알코올을 줄이고 경과 관찰 C. 아미오다론 복용 D. 와파린 항응고 E. 전기적 심율동전환"
+  },
+  {
+   "id": "imaging-2026-1041",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "심전도 판독 — 두근거림과 체중 감소가 있는 중년 여성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261216T202025Z_일일심전도_2026-12-17_3units_3q_0c9004dc",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/imaging/2026/imaging-2026-1041.md",
+   "snippet": "40세 여자가 두 달 전부터 가슴이 두근거려서 왔다. 같은 기간에 식욕은 늘었는데 체중이 4 kg 줄었고, 더위를 참기 어렵고 손이 떨린다. 두근거림은 갑자기 시작하거나 갑자기 멎지 않고 하루 종일 이어진다. 혈압 138/72 mmHg, 맥박 116회/분, 체온 37.2 ℃ 이다. 갑상샘이 전체적으로 커져 있고 손을 뻗으면 가늘게 떨린다. 혈색소 13.4 g/dL 이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적",
+   "text": "순환기 심전도 판독 — 두근거림과 체중 감소가 있는 중년 여성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261216T202025Z_일일심전도_2026-12-17_3units_3q_0c9004dc 40세 여자가 두 달 전부터 가슴이 두근거려서 왔다. 같은 기간에 식욕은 늘었는데 체중이 4 kg 줄었고, 더위를 참기 어렵고 손이 떨린다. 두근거림은 갑자기 시작하거나 갑자기 멎지 않고 하루 종일 이어진다. 혈압 138/72 mmHg, 맥박 116회/분, 체온 37.2 ℃ 이다. 갑상샘이 전체적으로 커져 있고 손을 뻗으면 가늘게 떨린다. 혈색소 13.4 g/dL 이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 다소성 심방빈맥 B. 심방세동 C. 동빈맥 D. 심방조동(2:1 전도) E. 발작성 상심실빈맥"
+  },
+  {
+   "id": "imaging-2026-1040",
+   "type": "imaging",
+   "unit": "",
+   "topic": "산부인과",
+   "subtopic": "Obstetrics — small-for-dates uterus",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ultrasound",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261216T201810Z_일일영상_2026-12-17_6units_6q_a32c66f8",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/imaging/2026/imaging-2026-1040.md",
+   "snippet": "A 33 year old woman, gravida 1, para 0, at 26 weeks' gestation comes for a prenatal visit. Her pregnancy was dated by a first trimester ultrasound. She has chronic hypertension treated with labetalol and smoked half a pack of cigarettes dai",
+   "text": "산부인과 Obstetrics — small-for-dates uterus opendata usmle_style ultrasound image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261216T201810Z_일일영상_2026-12-17_6units_6q_a32c66f8 A 33 year old woman, gravida 1, para 0, at 26 weeks' gestation comes for a prenatal visit. Her pregnancy was dated by a first trimester ultrasound. She has chronic hypertension treated with labetalol and smoked half a pack of cigarettes daily until she learned she was pregnant. Blood pressure is 142/88 mm Hg. Urinalysis shows no protein. The fundal height is 22 cm. Ultrasonography is performed to evaluate fetal growth; an image of the standard plane being measured is shown. The measurement obtained in this plane is used because it is the most sensitive single biometric parameter for the suspected condition. Which of the following measurements is obtained in this plane? A. Abdominal circumference B. Biparietal diameter C. Head circumference D. Femur length E. Transcerebellar diameter"
+  },
+  {
+   "id": "imaging-2026-1039",
+   "type": "imaging",
+   "unit": "",
+   "topic": "소화기",
+   "subtopic": "Gastroenterology — dyspepsia and an endoscopic pattern",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "endoscopy",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261216T201810Z_일일영상_2026-12-17_6units_6q_a32c66f8",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/imaging/2026/imaging-2026-1039.md",
+   "snippet": "A 57 year old woman comes to the physician because of epigastric fullness after meals for 4 months. She has no weight loss, vomiting, or black stools. Her father died of gastric cancer at age 70 years. She does not take nonsteroidal anti in",
+   "text": "소화기 Gastroenterology — dyspepsia and an endoscopic pattern opendata usmle_style endoscopy image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261216T201810Z_일일영상_2026-12-17_6units_6q_a32c66f8 A 57 year old woman comes to the physician because of epigastric fullness after meals for 4 months. She has no weight loss, vomiting, or black stools. Her father died of gastric cancer at age 70 years. She does not take nonsteroidal anti inflammatory drugs. Vital signs are within normal limits. The abdomen is soft and nontender. Hemoglobin concentration is 13.2 g/dL. Upper endoscopy with narrow band imaging of the prepyloric antrum is performed; an image is shown. Biopsy specimens taken according to the updated Sydney protocol are negative for Helicobacter pylori and show no dysplasia. The mucosal change shown is most strongly associated with an increased risk of which of the following? A. Gastric MALT lymphoma B. Gastrointestinal stromal tumor C. Gastric neuroendocrine tumor D. Intestinal type gastric adenocarcinoma E. Diffuse type gastric adenocarcinoma"
+  },
+  {
+   "id": "imaging-2026-1038",
+   "type": "imaging",
+   "unit": "",
+   "topic": "외과",
+   "subtopic": "Surgery — screening mammogram with a mass",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "mg",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261216T201810Z_일일영상_2026-12-17_6units_6q_a32c66f8",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/imaging/2026/imaging-2026-1038.md",
+   "snippet": "A 61 year old woman comes to the clinic for follow up of a routine screening mammogram. She has no breast symptoms. Menarche was at age 12 years and menopause at age 52 years; she took estrogen progestin therapy for 6 years. Her mother had ",
+   "text": "외과 Surgery — screening mammogram with a mass opendata usmle_style mg image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261216T201810Z_일일영상_2026-12-17_6units_6q_a32c66f8 A 61 year old woman comes to the clinic for follow up of a routine screening mammogram. She has no breast symptoms. Menarche was at age 12 years and menopause at age 52 years; she took estrogen progestin therapy for 6 years. Her mother had breast cancer at age 74 years. Her previous mammogram 3 years ago was normal. Examination of the breasts shows no skin changes or nipple discharge; a vague firmness is felt in the lower outer quadrant of the left breast. There is no axillary lymphadenopathy. A left mammogram (mediolateral oblique view) is shown. Which of the following is the most appropriate next step in management? A. Fine needle aspiration cytology B. Ultrasound guided core needle biopsy C. Repeat mammography in 6 months D. Modified radical mastectomy E. Breast MRI of both breasts"
+  },
+  {
+   "id": "imaging-2026-1037",
+   "type": "imaging",
+   "unit": "",
+   "topic": "병리·조직학",
+   "subtopic": "Pathology — vulvar plaque with block-like staining",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "histology_ihc",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261216T201810Z_일일영상_2026-12-17_6units_6q_a32c66f8",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/imaging/2026/imaging-2026-1037.md",
+   "snippet": "A 46 year old woman comes to the physician because of vulvar itching for 6 months. She smokes 1 pack of cigarettes daily. Five years ago, a cervical biopsy showed a high grade squamous intraepithelial lesion that was treated with excision. ",
+   "text": "병리·조직학 Pathology — vulvar plaque with block-like staining opendata usmle_style histology_ihc image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261216T201810Z_일일영상_2026-12-17_6units_6q_a32c66f8 A 46 year old woman comes to the physician because of vulvar itching for 6 months. She smokes 1 pack of cigarettes daily. Five years ago, a cervical biopsy showed a high grade squamous intraepithelial lesion that was treated with excision. Examination shows a slightly raised, white to pink 1.5 cm plaque on the left labium majus. There are no palpable inguinal lymph nodes. A biopsy specimen of the plaque shows full thickness atypia of the squamous epithelium without stromal invasion. A photomicrograph of the biopsy specimen after immunohistochemical staining for p16 is shown. Which of the following best explains the staining pattern? A. Inactivation of retinoblastoma protein by a viral oncoprotein B. Inactivation of p53 by a somatic TP53 mutation C. Constitutive activation of KRAS signaling D. Loss of mismatch repair protein expression E. Amplification of the HER2 gene"
+  },
+  {
+   "id": "imaging-2026-1036",
+   "type": "imaging",
+   "unit": "",
+   "topic": "순환기",
+   "subtopic": "Cardiology — ECG of an old man with remote chest pain",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261216T201810Z_일일영상_2026-12-17_6units_6q_a32c66f8",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/imaging/2026/imaging-2026-1036.md",
+   "snippet": "A 78 year old man comes to the clinic for a follow up visit before cataract surgery. Three years ago, he was treated at another hospital for severe chest pain that lasted several hours, but he does not remember the details. Since then, he h",
+   "text": "순환기 Cardiology — ECG of an old man with remote chest pain opendata usmle_style ecg image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261216T201810Z_일일영상_2026-12-17_6units_6q_a32c66f8 A 78 year old man comes to the clinic for a follow up visit before cataract surgery. Three years ago, he was treated at another hospital for severe chest pain that lasted several hours, but he does not remember the details. Since then, he has had no chest pain, and he walks 1 km daily without dyspnea. He has hypertension and takes aspirin, atorvastatin, and amlodipine. Pulse is 76/min and regular, and blood pressure is 134/78 mm Hg. Heart sounds are normal, and the lungs are clear. Serum high sensitivity troponin I is within the reference range. An ECG is shown. Occlusion of which of the following arteries most likely caused these findings? A. Right coronary artery B. Left circumflex artery C. Left main coronary artery D. Posterior descending artery E. Left anterior descending artery"
+  },
+  {
+   "id": "imaging-2026-1035",
+   "type": "imaging",
+   "unit": "",
+   "topic": "호흡기",
+   "subtopic": "Pulmonology — chest tube that keeps bubbling",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "dx",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261216T201810Z_일일영상_2026-12-17_6units_6q_a32c66f8",
+   "confidence": "high",
+   "date": "2026-12-16",
+   "path": "content/imaging/2026/imaging-2026-1035.md",
+   "snippet": "A 64 year old man is evaluated in the hospital 6 days after admission for sudden right sided chest pain and shortness of breath. He has severe chronic obstructive pulmonary disease and smoked 1 pack of cigarettes daily for 45 years. On admi",
+   "text": "호흡기 Pulmonology — chest tube that keeps bubbling opendata usmle_style dx image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261216T201810Z_일일영상_2026-12-17_6units_6q_a32c66f8 A 64 year old man is evaluated in the hospital 6 days after admission for sudden right sided chest pain and shortness of breath. He has severe chronic obstructive pulmonary disease and smoked 1 pack of cigarettes daily for 45 years. On admission, a small bore chest catheter was placed in the right pleural space and connected to suction. Since then, bubbling has continued in the water seal chamber with every breath. Today his temperature is 36.8°C (98.2°F), pulse is 92/min, respirations are 20/min, blood pressure is 128/76 mm Hg, and oxygen saturation is 93% on 2 L/min of oxygen by nasal cannula. Breath sounds are decreased over the right upper chest. The catheter is not kinked, and its connections are tight. A chest x ray is shown. Which of the following is the most appropriate next step in management? A. Continue suction for another 7 days B. High flow oxygen and observation C. Video assisted thoracoscopic surgery with pleurodesis D. Remove the chest catheter E. Clamp the chest catheter for 24 hours"
   },
   {
    "id": "imaging-2026-1034",
