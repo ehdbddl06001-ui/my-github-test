@@ -1,17 +1,17 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-12-15",
+ "generated": "2026-12-16",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4981,
+  "total": 4999,
   "byType": {
+   "usmle": 354,
+   "paper": 1073,
    "kmle": 2144,
    "imaging": 1033,
    "concept": 289,
-   "usmle": 342,
-   "paper": 1067,
    "structbio": 11,
    "reasoning": 4,
    "ailab": 66,
@@ -19,23 +19,23 @@ window.MEDKOS_INDEX = {
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 401,
-   "Nephrology": 296,
-   "Infectious Disease": 271,
-   "Pediatrics": 263,
+   "Cardiology": 402,
+   "Nephrology": 297,
+   "Infectious Disease": 272,
+   "Pediatrics": 265,
    "순환기": 199,
-   "Obstetrics & Gynecology": 193,
-   "Neurology": 166,
-   "Psychiatry": 166,
-   "Pathology": 165,
+   "Obstetrics & Gynecology": 194,
+   "Neurology": 167,
+   "Pathology": 167,
+   "Psychiatry": 167,
    "Rheumatology": 158,
    "Endocrinology": 145,
    "General Surgery": 144,
    "Hematology-Oncology": 144,
    "Orthopedics": 143,
    "Pulmonology": 141,
+   "Surgery": 141,
    "Gastroenterology": 140,
-   "Surgery": 140,
    "Dermatology": 136,
    "Hematology": 134,
    "Ophthalmology": 134,
@@ -45,7 +45,7 @@ window.MEDKOS_INDEX = {
    "소화기": 61,
    "소아과": 52,
    "AI 기초": 48,
-   "Physiology": 47,
+   "Physiology": 48,
    "감염": 47,
    "응급·중환자": 45,
    "혈액·종양": 45,
@@ -55,19 +55,19 @@ window.MEDKOS_INDEX = {
    "외과": 40,
    "피부과": 39,
    "병리·조직학": 37,
-   "Pharmacology": 35,
-   "Microbiology": 30,
-   "Biochemistry": 29,
+   "Pharmacology": 36,
+   "Microbiology": 31,
+   "Biochemistry": 30,
+   "Immunology": 28,
    "근골격·류마티스": 28,
    "예방의학·역학": 28,
-   "Immunology": 27,
-   "Internal Medicine": 24,
+   "Internal Medicine": 25,
    "유전체학": 22,
    "안과": 21,
    "약리": 21,
    "이비인후과": 20,
    "정신과": 20,
-   "Structural Biology": 17,
+   "Structural Biology": 18,
    "Medical Law": 14,
    "영상의학": 14,
    "Preventive Medicine": 13,
@@ -92,13 +92,355 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3497,
-   "medium": 1480,
+   "high": 3509,
+   "medium": 1486,
    "low": 4
   },
-  "tagCount": 5783
+  "tagCount": 5801
  },
  "docs": [
+  {
+   "id": "usmle-2026-0368",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Psychiatry",
+   "subtopic": "Aching Muscles, Stomach Cramps, Yawning and a Runny Nose a Day and a Half After Stopping Pills From a Friend in a 28-Year-Old Warehouse Worker",
+   "tags": [
+    "opioid-withdrawal",
+    "substance-withdrawal",
+    "mydriasis",
+    "piloerection",
+    "differential-diagnosis"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 467장 Opioid-Related Disorders; Harrison's Principles of Internal Medicine, 22e. 464장 Alcohol and Alcohol Use Disorders)",
+   "confidence": "high",
+   "date": "2026-12-17",
+   "path": "content/usmle/usmle-2026-0368.md",
+   "snippet": "A 28 year old man comes to the emergency department because of restlessness, diffuse muscle aches, and abdominal cramps for 12 hours. He has had four episodes of watery diarrhea and feels he cannot stop yawning. He says he hurt his back at ",
+   "text": "Psychiatry Aching Muscles, Stomach Cramps, Yawning and a Runny Nose a Day and a Half After Stopping Pills From a Friend in a 28-Year-Old Warehouse Worker opioid-withdrawal substance-withdrawal mydriasis piloerection differential-diagnosis USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 467장 Opioid-Related Disorders; Harrison's Principles of Internal Medicine, 22e. 464장 Alcohol and Alcohol Use Disorders) A 28 year old man comes to the emergency department because of restlessness, diffuse muscle aches, and abdominal cramps for 12 hours. He has had four episodes of watery diarrhea and feels he cannot stop yawning. He says he hurt his back at work last year and has since been taking pills obtained from a friend; he decided to stop and took his last dose about 36 hours ago. He drinks two beers on weekends and last drank 6 days ago. He has no history of seizures or psychiatric illness. His vital signs are shown. He is alert, fully oriented, and anxious, and he frequently shifts position on the stretcher. Pupils are 7 mm and reactive to light. He has watery eyes and a runny nose, and the skin of his forearms shows gooseflesh. The skin is moist. There is no tremor of the outstretched hands. Reflexes are 2+ throughout, and there is no clonus or muscle rigidity. He does not report seeing or hearing things that are not there. Which of the following is the most likely diagnosis? A. Opioid withdrawal B. Alcohol withdrawal C. Cocaine intoxication D. Sedative hypnotic withdrawal E. Serotonin syndrome 하품 · 눈물 · 콧물 · 소름(piloerection) · 산동 · 근육통 · 복통과 설사, 가벼운 빈맥 · 고혈압, 의식 명료는 아편유사제 금단이다. 친구에게서 받은 허리 통증 약을 끊고 36시간 — 짧은 작용 아편유사제(예: oxycodone)의 금단 시작 시기와 맞다. 진전 · 환각 · 경련 위험이 두드러지는 알코올 · 진정수면제 금단, 클로누스 · 근강직 · 고열이 있는 세로토닌 증후군과 다르다. 생명을 위협하는 경우는 드물다."
+  },
+  {
+   "id": "usmle-2026-0367",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Obstetrics & Gynecology",
+   "subtopic": "The Fetal Head Pulling Back Against the Perineum Right After It Delivers in a 31-Year-Old With Gestational Diabetes and an Estimated Fetal Weight of 4,200 g",
+   "tags": [
+    "shoulder-dystocia",
+    "mcroberts-maneuver",
+    "suprapubic-pressure",
+    "gestational-diabetes",
+    "macrosomia"
+   ],
+   "source": "USMLE-style / MedKOS (Cunningham FG, et al. Williams Obstetrics, 26th ed. McGraw Hill; 2022 — Vaginal Delivery: Shoulder Dystocia)",
+   "confidence": "high",
+   "date": "2026-12-17",
+   "path": "content/usmle/usmle-2026-0367.md",
+   "snippet": "A 31 year old woman, gravida 2, para 1, at 40 weeks' gestation is in the second stage of labor. Her pregnancy has been complicated by gestational diabetes treated with diet and insulin. Ultrasonography last week estimated a fetal weight of ",
+   "text": "Obstetrics & Gynecology The Fetal Head Pulling Back Against the Perineum Right After It Delivers in a 31-Year-Old With Gestational Diabetes and an Estimated Fetal Weight of 4,200 g shoulder-dystocia mcroberts-maneuver suprapubic-pressure gestational-diabetes macrosomia USMLE-style / MedKOS (Cunningham FG, et al. Williams Obstetrics, 26th ed. McGraw Hill; 2022 — Vaginal Delivery: Shoulder Dystocia) A 31 year old woman, gravida 2, para 1, at 40 weeks' gestation is in the second stage of labor. Her pregnancy has been complicated by gestational diabetes treated with diet and insulin. Ultrasonography last week estimated a fetal weight of 4,200 g. Her first child weighed 3,600 g at birth after an uncomplicated vaginal delivery. The second stage has lasted 1 hour 50 minutes with epidural analgesia. Her vital signs are shown. The fetal heart rate tracing has been category I. The fetal head delivers spontaneously, then retracts back against the perineum. External rotation does not occur, and gentle downward traction on the head does not deliver the anterior shoulder. Additional help has been called, and the bladder is empty. Which of the following is the most appropriate next step in management? A. Fundal pressure B. Cephalic replacement and cesarean C. Deliberate clavicle fracture D. Hip hyperflexion and suprapubic pressure E. Stronger traction on the head 머리가 나온 뒤 회음부 쪽으로 다시 끌려 들어가고(turtle sign) 가벼운 견인으로 앞어깨가 나오지 않는 것은 어깨난산이다(당뇨 · 거대아가 위험 요인). 첫 처치는 산모 다리를 배 쪽으로 강하게 굽히고(McRoberts) 치골 위를 누르는 것 — 골반 입구 각도를 넓히고 앞어깨를 치골 아래에서 빼낸다. 자궁저부 압박과 강한 견인은 어깨를 더 끼우고 상완신경총 손상을 늘린다. 머리 되밀기 · 쇄골 골절은 다른 수기가 모두 실패한 뒤의 마지막 수단이다."
+  },
+  {
+   "id": "usmle-2026-0366",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Pediatrics",
+   "subtopic": "Six Hours of High Fever, Drooling and a Muffled Voice in a 3-Year-Old Boy Sitting Forward on His Mother's Lap Whose Parents Declined Vaccinations",
+   "tags": [
+    "epiglottitis",
+    "haemophilus-influenzae-type-b",
+    "airway",
+    "unvaccinated",
+    "stridor"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 37장 Upper Respiratory Symptoms, Including Earache, Sinus Symptoms, and Sore Throat; Harrison's Principles of Internal Medicine, 22e. 162장 Haemophilus and Moraxella Infections)",
+   "confidence": "high",
+   "date": "2026-12-17",
+   "path": "content/usmle/usmle-2026-0366.md",
+   "snippet": "A 3 year old boy is brought to the emergency department because of a high fever and sore throat that began 6 hours ago. Since then, he has refused to swallow and has been drooling. He has not had a cough or runny nose. He was born at term a",
+   "text": "Pediatrics Six Hours of High Fever, Drooling and a Muffled Voice in a 3-Year-Old Boy Sitting Forward on His Mother's Lap Whose Parents Declined Vaccinations epiglottitis haemophilus-influenzae-type-b airway unvaccinated stridor USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 37장 Upper Respiratory Symptoms, Including Earache, Sinus Symptoms, and Sore Throat; Harrison's Principles of Internal Medicine, 22e. 162장 Haemophilus and Moraxella Infections) A 3 year old boy is brought to the emergency department because of a high fever and sore throat that began 6 hours ago. Since then, he has refused to swallow and has been drooling. He has not had a cough or runny nose. He was born at term and has been healthy; his parents declined all vaccinations. There is no history of choking or foreign body ingestion. His vital signs are shown. Pulse oximetry on room air shows an oxygen saturation of 93%. He appears toxic and anxious and is sitting upright on his mother's lap, leaning forward with his neck extended and his mouth open. His voice is muffled. There is soft inspiratory stridor and mild suprasternal retractions. The lungs are clear with equal breath sounds. Supplemental oxygen is held near his face by his mother. Which of the following is the most appropriate next step in management? A. Lateral neck x ray B. Intubation in the operating room C. Tongue depressor examination D. Nebulized racemic epinephrine E. IV line for ceftriaxone 예방접종을 하지 않은 3세 아이의 갑작스러운 고열 · 침 흘림 · 삼킴 거부 · 웅얼거리는 목소리 · 앞으로 기댄 자세(tripod) · 기침 없음은 급성 후두개염(주로 Hib)이다. 기도가 언제든 완전히 막힐 수 있으므로 아이를 자극하는 모든 것(설압자 진찰 · 정맥 주사 · 영상 촬영을 위한 이동 · 눕히기)을 미루고, 부모 품에서 안정시킨 채 마취과 · 이비인후과가 대기한 수술실에서 기관 삽관 으로 기도를 먼저 확보한다. 항생제(ceftriaxone)와 배양은 기도 확보 뒤에 한다."
+  },
+  {
+   "id": "usmle-2026-0365",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Neurology",
+   "subtopic": "Confusion, an Unsteady Walk and Eyes That Will Not Turn Outward in a 52-Year-Old Man Brought From a Shelter Who Drinks a Bottle of Vodka a Day",
+   "tags": [
+    "wernicke-encephalopathy",
+    "thiamine",
+    "alcohol-use-disorder",
+    "ophthalmoplegia",
+    "ataxia"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 464장 Alcohol and Alcohol Use Disorders; Harrison's Principles of Internal Medicine, 22e. 344장 Vitamin and Trace Mineral Deficiency and Excess)",
+   "confidence": "high",
+   "date": "2026-12-17",
+   "path": "content/usmle/usmle-2026-0365.md",
+   "snippet": "A 52 year old man is brought to the emergency department by shelter staff because of confusion and difficulty walking for 2 days. He drinks about one bottle of vodka daily and has eaten little over the past month; his last drink was 3 days ",
+   "text": "Neurology Confusion, an Unsteady Walk and Eyes That Will Not Turn Outward in a 52-Year-Old Man Brought From a Shelter Who Drinks a Bottle of Vodka a Day wernicke-encephalopathy thiamine alcohol-use-disorder ophthalmoplegia ataxia USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 464장 Alcohol and Alcohol Use Disorders; Harrison's Principles of Internal Medicine, 22e. 344장 Vitamin and Trace Mineral Deficiency and Excess) A 52 year old man is brought to the emergency department by shelter staff because of confusion and difficulty walking for 2 days. He drinks about one bottle of vodka daily and has eaten little over the past month; his last drink was 3 days ago, when he ran out of money. He has no history of seizures. His vital signs are shown. He is inattentive and disoriented to date and place but follows simple commands. There is no tremor, sweating, or hallucination. Both eyes fail to abduct fully, and there is horizontal nystagmus on lateral gaze. Pupils are equal and reactive. He cannot stand without support and walks with a wide based gait. Strength is normal. Ankle reflexes are reduced, and there is decreased vibration sense in the toes. There is no asterixis, jaundice, or ascites. Laboratory and CT results are shown. Which of the following is the most appropriate next step in management? A. Intravenous lorazepam B. MRI of the brain C. Intravenous thiamine D. Intravenous 50% dextrose E. Lumbar puncture 오랜 음주 · 영양 결핍 환자의 의식 혼란 + 외안근 마비(양측 외전 장애 · 안진) + 보행 실조는 Wernicke 뇌병증이다. 진단은 임상으로 하고 즉시 고용량 정맥 thiamine 을 준다 — 포도당을 thiamine 없이 먼저 주면 thiamine 소비가 늘어 악화될 수 있으므로 thiamine 을 포도당보다 먼저(또는 함께) 준다. 혈당 64 는 경도라 thiamine 직후 포도당으로 교정한다. MRI 는 진단을 돕지만 치료를 늦출 이유가 아니다."
+  },
+  {
+   "id": "usmle-2026-0364",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Surgery",
+   "subtopic": "Left Upper Abdominal Pain and a Seat Belt Mark After a Highway Collision in a 34-Year-Old Driver Whose Blood Pressure Rose to 124/78 After One Liter of Fluid",
+   "tags": [
+    "blunt-abdominal-trauma",
+    "splenic-injury",
+    "fast",
+    "ct-with-contrast",
+    "nonoperative-management"
+   ],
+   "source": "USMLE-style / MedKOS (American College of Surgeons Committee on Trauma. ATLS Advanced Trauma Life Support Student Course Manual, 10th ed. 2018 — Abdominal and Pelvic Trauma; Brunicardi FC, et al. Schwartz's Principles of Surgery. McGraw Hill — Trauma)",
+   "confidence": "high",
+   "date": "2026-12-17",
+   "path": "content/usmle/usmle-2026-0364.md",
+   "snippet": "A 34 year old man is brought to the emergency department 40 minutes after he was the restrained driver in a highway collision with a guardrail. He reports pain in the left upper abdomen and left lower chest. He did not lose consciousness. H",
+   "text": "Surgery Left Upper Abdominal Pain and a Seat Belt Mark After a Highway Collision in a 34-Year-Old Driver Whose Blood Pressure Rose to 124/78 After One Liter of Fluid blunt-abdominal-trauma splenic-injury fast ct-with-contrast nonoperative-management USMLE-style / MedKOS (American College of Surgeons Committee on Trauma. ATLS Advanced Trauma Life Support Student Course Manual, 10th ed. 2018 — Abdominal and Pelvic Trauma; Brunicardi FC, et al. Schwartz's Principles of Surgery. McGraw Hill — Trauma) A 34 year old man is brought to the emergency department 40 minutes after he was the restrained driver in a highway collision with a guardrail. He reports pain in the left upper abdomen and left lower chest. He did not lose consciousness. He has no medical history and takes no medications. On arrival, his pulse was 104/min and blood pressure 108/70 mm Hg; after 1 L of intravenous crystalloid, his vital signs are as shown and have remained stable for 30 minutes. He is alert and fully oriented, and the Glasgow Coma Scale score is 15. The airway is patent, and breath sounds are equal bilaterally. There is a seat belt mark across the chest and tenderness over the left lower ribs. The abdomen is mildly tender in the left upper quadrant without guarding, rigidity, or distension. The pelvis is stable. Laboratory and imaging results are shown. Which of the following is the most appropriate next step in management? A. Exploratory laparotomy B. Diagnostic peritoneal lavage C. Serial examinations only D. Splenic artery embolization E. CT of the abdomen with IV contrast 둔상 뒤 좌상복부 통증 · 좌하 늑골 골절 · FAST 좌상복부 액체는 비장 손상을 시사한다. 수액 1 L 에 반응해 혈역학이 안정되었고 복막염이 없으므로 즉시 개복할 상황이 아니다. 안정된 환자는 정맥 조영 복부 CT 로 손상 등급 · 조영제 유출(활동성 출혈) · 다른 장기 손상을 확인하고 비수술 치료 · 색전술을 정한다. 불안정하거나 복막염이면 개복한다."
+  },
+  {
+   "id": "usmle-2026-0363",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Internal Medicine",
+   "subtopic": "Two Weeks of Intermittent Fluttering in the Chest in a 74-Year-Old Woman With Hypertension and Type 2 Diabetes, Whose Tracing Is Shown",
+   "tags": [
+    "atrial-fibrillation",
+    "cha2ds2-vasc",
+    "anticoagulation",
+    "doac",
+    "stroke-prevention"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 258장 Atrial Fibrillation; Harrison's Principles of Internal Medicine, 22e. 123장 Antiplatelet, Anticoagulant, and Fibrinolytic Drugs)",
+   "confidence": "high",
+   "date": "2026-12-17",
+   "path": "content/usmle/usmle-2026-0363.md",
+   "snippet": "A 74 year old woman comes to the physician because of intermittent episodes of fluttering in her chest for 2 weeks. The episodes last several hours and are not associated with chest pain, dyspnea, or lightheadedness. She has hypertension tr",
+   "text": "Internal Medicine Two Weeks of Intermittent Fluttering in the Chest in a 74-Year-Old Woman With Hypertension and Type 2 Diabetes, Whose Tracing Is Shown atrial-fibrillation cha2ds2-vasc anticoagulation doac stroke-prevention USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 258장 Atrial Fibrillation; Harrison's Principles of Internal Medicine, 22e. 123장 Antiplatelet, Anticoagulant, and Fibrinolytic Drugs) A 74 year old woman comes to the physician because of intermittent episodes of fluttering in her chest for 2 weeks. The episodes last several hours and are not associated with chest pain, dyspnea, or lightheadedness. She has hypertension treated with lisinopril and type 2 diabetes treated with metformin. She has never had a stroke, transient ischemic attack, or gastrointestinal bleeding, and she has never had a heart valve procedure. She walks 2 miles daily, lives independently, and drinks one glass of wine weekly. Her weight is 68 kg (150 lb). Her vital signs are shown. The lungs are clear. Heart sounds are irregular without murmurs. There is no peripheral edema. An ECG is shown. Laboratory and echocardiography results are shown. Metoprolol is started, and her heart rate is well controlled at follow up. Which of the following is the most appropriate long term pharmacotherapy to prevent stroke in this patient? A. Apixaban B. Aspirin C. Clopidogrel D. Warfarin E. No therapy 심전도는 P 파 없이 불규칙하게 불규칙한 좁은 QRS — 심방세동이다. CHA2DS2 VASc = 고혈압 1 + 당뇨 1 + 나이 65~74세 1 + 여성 1 = 4점이므로 경구 항응고가 권고된다. 중등도 이상 승모판 협착 · 기계판막이 없고 신기능이 정상이므로 와파린보다 직접 경구 항응고제(DOAC, 예: apixaban) 를 먼저 쓴다(뇌출혈이 적고 효과는 같거나 낫다). 항혈소판제(aspirin · clopidogrel)는 뇌졸중 예방 효과가 낮고 출혈은 크게 줄지 않는다."
+  },
+  {
+   "id": "usmle-2026-0362",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Physiology",
+   "subtopic": "Ringing in the Ears, Repeated Vomiting and Deep Rapid Breathing Six Hours After Swallowing Tablets From Her Father's Medicine Cabinet in a 34-Year-Old Woman",
+   "tags": [
+    "acid-base",
+    "anion-gap-metabolic-acidosis",
+    "respiratory-alkalosis",
+    "salicylate-toxicity",
+    "winters-formula"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 58장 Acidosis and Alkalosis; Harrison's Principles of Internal Medicine, 22e. 470장 Poisoning and Drug Overdose)",
+   "confidence": "high",
+   "date": "2026-12-17",
+   "path": "content/usmle/usmle-2026-0362.md",
+   "snippet": "A 34 year old woman is brought to the emergency department 6 hours after she swallowed a handful of tablets from her father's medicine cabinet following an argument with her partner. Since then, she has had ringing in both ears, nausea, and",
+   "text": "Physiology Ringing in the Ears, Repeated Vomiting and Deep Rapid Breathing Six Hours After Swallowing Tablets From Her Father's Medicine Cabinet in a 34-Year-Old Woman acid-base anion-gap-metabolic-acidosis respiratory-alkalosis salicylate-toxicity winters-formula USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 58장 Acidosis and Alkalosis; Harrison's Principles of Internal Medicine, 22e. 470장 Poisoning and Drug Overdose) A 34 year old woman is brought to the emergency department 6 hours after she swallowed a handful of tablets from her father's medicine cabinet following an argument with her partner. Since then, she has had ringing in both ears, nausea, and four episodes of nonbloody vomiting. She has no history of medical illness, does not drink alcohol, and takes no medications. Her vital signs are shown. She is anxious and diaphoretic but oriented. Pupils are 4 mm and reactive. Breathing is deep and rapid, and the lungs are clear. The abdomen is soft with mild epigastric tenderness. Reflexes are normal, and there is no clonus. Laboratory results are shown. Which of the following best describes this patient's acid base status? A. AG metabolic acidosis with appropriate compensation B. Respiratory alkalosis with metabolic compensation C. AG metabolic acidosis and metabolic alkalosis D. AG metabolic acidosis and respiratory alkalosis E. Non AG metabolic acidosis and respiratory alkalosis 음이온차(AG) = 140 − (103 + 15) = 22(알부민 정상) → AG 대사 산증. Winter 식으로 기대 PCO2 = 1.5 × 15 + 8 = 30.5 ± 2 인데 실제 22 로 훨씬 낮다 → 보상을 넘는 호흡 알칼리증이 따로 있다(pH 7.46). ΔAG 10 ≈ ΔHCO3 9 이므로 구토가 있어도 대사 알칼리증이 겹쳤다고 볼 근거는 없다. 이명 · 구토 · 과호흡과 이 조합은 살리실산 중독의 전형이다(호흡 중추 직접 자극 + 유기산 축적)."
+  },
+  {
+   "id": "usmle-2026-0361",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Pathology",
+   "subtopic": "Painful Purple Lacy Skin on Both Feet and a Creatinine That Rose From 1.1 to 2.9 Three Weeks After Coronary Angiography in a 69-Year-Old Man",
+   "tags": [
+    "cholesterol-embolization",
+    "atheroembolic-renal-disease",
+    "livedo-reticularis",
+    "eosinophilia",
+    "renal-biopsy"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 329장 Thrombotic Renovascular Disorders; Harrison's Principles of Internal Medicine, 22e. 292장 Arterial Diseases of the Extremities)",
+   "confidence": "high",
+   "date": "2026-12-17",
+   "path": "content/usmle/usmle-2026-0361.md",
+   "snippet": "A 69 year old man comes to the physician because of fatigue and painful discoloration of both feet for 10 days. Three weeks ago, he underwent coronary angiography through the right femoral artery for exertional chest pain; it showed nonobst",
+   "text": "Pathology Painful Purple Lacy Skin on Both Feet and a Creatinine That Rose From 1.1 to 2.9 Three Weeks After Coronary Angiography in a 69-Year-Old Man cholesterol-embolization atheroembolic-renal-disease livedo-reticularis eosinophilia renal-biopsy USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 329장 Thrombotic Renovascular Disorders; Harrison's Principles of Internal Medicine, 22e. 292장 Arterial Diseases of the Extremities) A 69 year old man comes to the physician because of fatigue and painful discoloration of both feet for 10 days. Three weeks ago, he underwent coronary angiography through the right femoral artery for exertional chest pain; it showed nonobstructive disease, and no stent was placed. He has hypertension, hyperlipidemia, and a 40 pack year smoking history. His medications are amlodipine, atorvastatin, and aspirin, which he has taken unchanged for 3 years. He has had no rash elsewhere, joint pain, or hemoptysis. His vital signs are shown. There is a lacy, violaceous, netlike discoloration over both feet and lower legs, and the tips of the third and fourth toes on the left are blue and tender. Dorsalis pedis and posterior tibial pulses are palpable bilaterally. The femoral puncture site is healed without bruit. Laboratory results are shown. A kidney biopsy is performed. Which of the following is most likely to be found? A. Glomerular crescents B. Needle shaped clefts in arteries C. Eosinophil rich interstitial infiltrate D. Congo red–positive deposits E. Tubular necrosis with granular casts 동맥 카테터 시술 수주 뒤 서서히 오르는 크레아티닌, 그물 모양 자색 피부(livedo reticularis) · 맥박이 만져지는 청색 발가락, 호산구 증가 · 저보체혈증은 콜레스테롤 색전증(atheroembolic disease)이다. 신생검에서 소동맥 · 세동맥 내강에 바늘 모양의 양볼록 빈 틈(cholesterol cleft) 이 보인다 — 고정 과정에서 콜레스테롤 결정이 녹아 빈 자리로 남는다. 조영제 신병증은 24~72시간에 오르고, 약제 간질성 신염은 새 약이 없다."
+  },
+  {
+   "id": "usmle-2026-0360",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Microbiology",
+   "subtopic": "A Day of Fever, Headache and Growing Confusion in a 71-Year-Old Man Taking Prednisone for Rheumatoid Arthritis",
+   "tags": [
+    "listeria-monocytogenes",
+    "bacterial-meningitis",
+    "ampicillin",
+    "cephalosporin-resistance",
+    "immunosuppression"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 143장 Acute Meningitis; Harrison's Principles of Internal Medicine, 22e. 156장 Listeria monocytogenes Infections)",
+   "confidence": "high",
+   "date": "2026-12-17",
+   "path": "content/usmle/usmle-2026-0360.md",
+   "snippet": "A 71 year old man is brought to the emergency department by his wife because of fever, severe headache, and increasing confusion for 1 day. He has rheumatoid arthritis treated with prednisone 15 mg daily for the past 8 months and type 2 dia",
+   "text": "Microbiology A Day of Fever, Headache and Growing Confusion in a 71-Year-Old Man Taking Prednisone for Rheumatoid Arthritis listeria-monocytogenes bacterial-meningitis ampicillin cephalosporin-resistance immunosuppression USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 143장 Acute Meningitis; Harrison's Principles of Internal Medicine, 22e. 156장 Listeria monocytogenes Infections) A 71 year old man is brought to the emergency department by his wife because of fever, severe headache, and increasing confusion for 1 day. He has rheumatoid arthritis treated with prednisone 15 mg daily for the past 8 months and type 2 diabetes treated with metformin. He has no recent travel, sick contacts, or head trauma, and he has no allergies. His vaccinations are up to date. His vital signs are shown. He is oriented to person only. There is nuchal rigidity. Pupils are equal and reactive, and there is no papilledema. He moves all four limbs, and there are no focal neurologic deficits or rash. Blood cultures are obtained, and dexamethasone, vancomycin, and ceftriaxone are administered. Laboratory, CT, and cerebrospinal fluid results are shown. Which of the following drugs should be added to this patient's regimen? A. Azithromycin B. Metronidazole C. Cefepime D. Ampicillin E. Clindamycin 발열 · 두통 · 의식 변화 · 목 경직과 호중구 우세 CSF · 낮은 CSF 포도당은 급성 세균성 수막염이다. 50세 이상이고 스테로이드로 세포 면역이 떨어져 있으므로 폐렴구균 · 수막구균 외에 Listeria monocytogenes 를 덮어야 한다. Listeria 는 세팔로스포린에 본래 내성(PBP 친화력 낮음)이라 vancomycin + ceftriaxone 에 ampicillin 을 더한다. 그람 염색 음성은 Listeria 를 낮추지 못한다(그람 염색 양성률이 낮다)."
+  },
+  {
+   "id": "usmle-2026-0359",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Biochemistry",
+   "subtopic": "Sweating and Trembling Before the Morning Feed, a Protuberant Belly and a Doll-Like Face in a 5-Month-Old Girl Who Recently Began Sleeping Through the Night",
+   "tags": [
+    "glycogen-storage-disease-type-1",
+    "von-gierke",
+    "glucose-6-phosphatase",
+    "hypoglycemia",
+    "lactic-acidosis"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 430장 Glycogen Storage Diseases and Other Inherited Disorders of Carbohydrate Metabolism)",
+   "confidence": "high",
+   "date": "2026-12-17",
+   "path": "content/usmle/usmle-2026-0359.md",
+   "snippet": "A 5 month old girl is brought to the emergency department because she was sweaty, trembling, and difficult to arouse this morning before her first feed. Two weeks ago, she began sleeping 7 hours through the night; since then, her parents ha",
+   "text": "Biochemistry Sweating and Trembling Before the Morning Feed, a Protuberant Belly and a Doll-Like Face in a 5-Month-Old Girl Who Recently Began Sleeping Through the Night glycogen-storage-disease-type-1 von-gierke glucose-6-phosphatase hypoglycemia lactic-acidosis USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 430장 Glycogen Storage Diseases and Other Inherited Disorders of Carbohydrate Metabolism) A 5 month old girl is brought to the emergency department because she was sweaty, trembling, and difficult to arouse this morning before her first feed. Two weeks ago, she began sleeping 7 hours through the night; since then, her parents have noticed that she is irritable and pale on waking until she is fed. She was born at term and is exclusively formula fed every 3 to 4 hours during the day. Her weight is at the 30th percentile and length at the 10th percentile. Her vital signs are shown. She is drowsy but arouses to stimulation. She has full cheeks and a protuberant abdomen. The liver edge is firm and smooth and palpable 6 cm below the right costal margin; the spleen is not palpable. Muscle tone and strength are normal for age, and there is no cardiomegaly on chest x ray. Laboratory results are shown. Urine ketones are trace. Glucagon given during the hypoglycemic episode does not increase the serum glucose, and the lactate rises further. Deficiency of which of the following enzymes is the most likely cause of this patient's condition? A. Glucose 6 phosphatase B. Hepatic glycogen phosphorylase C. Glycogen debranching enzyme D. Lysosomal acid α glucosidase E. Medium chain acyl CoA dehydrogenase 밤 금식이 길어지자 생긴 공복 저혈당, 큰 간, 젖산 산증 · 고요산혈증 · 고중성지방혈증, 그리고 글루카곤에 혈당이 오르지 않고 젖산만 오르는 반응은 1형 당원병(von Gierke, glucose 6 phosphatase 결핍)이다. 글리코겐 분해와 포도당 신생 모두 마지막 단계(G6P → 포도당)를 지나야 하므로 둘 다 막히고, 쌓인 G6P 가 해당 · 오탄당 경로로 흘러 젖산 · 요산 · 중성지방이 는다. Cori(탈분지효소) · Hers(인산화효소)는 젖산이 거의 오르지 않고, Cori 는 근육(CK 상승)을 침범한다."
+  },
+  {
+   "id": "usmle-2026-0358",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Immunology",
+   "subtopic": "Four Ear Infections, Itchy Scaly Skin Folds and Pinpoint Red Spots on the Legs in a 14-Month-Old Boy Whose Maternal Uncle Died of Bleeding in Early Childhood",
+   "tags": [
+    "wiskott-aldrich-syndrome",
+    "primary-immunodeficiency",
+    "thrombocytopenia",
+    "x-linked",
+    "eczema"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 362장 Primary Immune Deficiency Diseases)",
+   "confidence": "high",
+   "date": "2026-12-17",
+   "path": "content/usmle/usmle-2026-0358.md",
+   "snippet": "A 14 month old boy is brought to the physician for a well child examination. He has had four episodes of acute otitis media and one episode of pneumococcal pneumonia requiring hospitalization since the age of 6 months. Since the age of 3 mo",
+   "text": "Immunology Four Ear Infections, Itchy Scaly Skin Folds and Pinpoint Red Spots on the Legs in a 14-Month-Old Boy Whose Maternal Uncle Died of Bleeding in Early Childhood wiskott-aldrich-syndrome primary-immunodeficiency thrombocytopenia x-linked eczema USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 362장 Primary Immune Deficiency Diseases) A 14 month old boy is brought to the physician for a well child examination. He has had four episodes of acute otitis media and one episode of pneumococcal pneumonia requiring hospitalization since the age of 6 months. Since the age of 3 months, he has had itchy, red, scaly patches in the creases of his elbows and knees and behind his ears that improve only partially with emollients and topical corticosteroids. Last month, his mother noticed streaks of blood in his diaper during an episode of diarrhea that resolved after 3 days. He was born at term after an uncomplicated pregnancy and has received all recommended vaccinations. His growth has followed the 25th percentile. His mother's brother died of a brain hemorrhage at the age of 3 years; she and her two sisters are healthy. His vital signs are shown. He is playful and interactive. There are lichenified, excoriated plaques in the antecubital and popliteal fossae. Scattered nonblanching pinpoint red spots are present over the lower legs. There is no lymphadenopathy, and the liver and spleen are not palpable. The tympanic membranes are mildly scarred. Laboratory results are shown. Which of the following is the most likely diagnosis? A. Immune thrombocytopenia B. Hyper IgE syndrome C. X linked agammaglobulinemia D. Chronic granulomatous disease E. Wiskott Aldrich syndrome 남아의 반복 화농성 감염(중이염 · 폐렴구균 폐렴) + 영아기 습진 + 혈소판 감소(점상출혈 · 혈변)는 Wiskott Aldrich 증후군의 세 요소다. 결정적인 것은 작은 혈소판(MPV 5.4 fL) — 면역 혈소판 감소증은 혈소판이 크다. 외삼촌이 어려서 뇌출혈로 사망한 것은 X 연관 유전을 가리킨다. 면역글로불린은 IgM 감소 · IgA · IgE 증가가 전형이다. 원인은 WAS 단백(세포골격 액틴 조절) 결함이다."
+  },
+  {
+   "id": "usmle-2026-0357",
+   "type": "usmle",
+   "unit": "",
+   "topic": "Pharmacology",
+   "subtopic": "Bleeding Gums and New Bruises Five Days Into a Course of Treatment for Cystitis in a 67-Year-Old Woman Whose Anticoagulant Dose Has Not Changed in a Year",
+   "tags": [
+    "warfarin",
+    "trimethoprim-sulfamethoxazole",
+    "cyp2c9",
+    "drug-interaction",
+    "inr"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 123장 Antiplatelet, Anticoagulant, and Fibrinolytic Drugs; Harrison's Principles of Internal Medicine, 22e. 71장 Principles of Clinical Pharmacology)",
+   "confidence": "high",
+   "date": "2026-12-17",
+   "path": "content/usmle/usmle-2026-0357.md",
+   "snippet": "A 67 year old woman comes to the clinic because of bleeding from her gums when brushing her teeth and new bruises on her forearms for 2 days. She has atrial fibrillation treated with warfarin and metoprolol; her warfarin dose has not change",
+   "text": "Pharmacology Bleeding Gums and New Bruises Five Days Into a Course of Treatment for Cystitis in a 67-Year-Old Woman Whose Anticoagulant Dose Has Not Changed in a Year warfarin trimethoprim-sulfamethoxazole cyp2c9 drug-interaction inr USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 123장 Antiplatelet, Anticoagulant, and Fibrinolytic Drugs; Harrison's Principles of Internal Medicine, 22e. 71장 Principles of Clinical Pharmacology) A 67 year old woman comes to the clinic because of bleeding from her gums when brushing her teeth and new bruises on her forearms for 2 days. She has atrial fibrillation treated with warfarin and metoprolol; her warfarin dose has not changed in a year, and her INR has been in the target range at every monthly check. Five days ago, she began a course of trimethoprim sulfamethoxazole for acute cystitis. She eats her usual diet, which includes green salads several times a week, and has not missed or doubled any doses. She does not drink alcohol and takes no over the counter medications or supplements. Her vital signs are shown. There are several 2 to 3 cm ecchymoses on both forearms and oozing at the gingival margins. There is no blood in the stool on rectal examination. Laboratory results are shown. Which of the following best explains the change in this patient's INR? A. Displacement of warfarin from albumin B. Loss of vitamin K–producing gut flora C. Inhibition of CYP2C9 D. Increased warfarin absorption E. Reduced renal excretion of warfarin 와파린을 1년 동안 안정적으로 쓰던 환자가 trimethoprim sulfamethoxazole(TMP SMX)을 시작한 뒤 5일 만에 INR 이 2.4 → 6.8 로 올랐다. 더 강한 항응고 효과를 내는 S 와파린은 주로 CYP2C9 로 대사되는데 sulfamethoxazole 이 CYP2C9 를 억제해 S 와파린 농도가 오른다. 알부민 결합 치환은 유리 분율을 잠깐 올릴 뿐 청소율도 함께 올라 지속되는 INR 상승을 설명하지 못하고, 식사는 그대로이며 장내 세균 감소는 부차적이다."
+  },
+  {
+   "id": "paper-2026-1073",
+   "type": "paper",
+   "unit": "",
+   "topic": "Structural Biology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / ACS applied materials & interfaces",
+   "confidence": "medium",
+   "date": "2026-12-16",
+   "path": "content/papers/2026/2026-12-16_paper-2026-1073_bioinspired_pure_regenerated_silk_fibroin_absorbable_sutures.md",
+   "snippet": "Title Bioinspired Pure Regenerated Silk Fibroin Absorbable Sutures Engineered via Anterior Silk Gland Microenvironment Mimicry for Low Inflammatory Visceral Repair Authors Zhang Xin, Chen Jiacheng, Zhan Kejing, Cheng Chunzu, Liu Yuxi, Li Hu",
+   "text": "Structural Biology scraped pubmed PubMed / ACS applied materials & interfaces Title Bioinspired Pure Regenerated Silk Fibroin Absorbable Sutures Engineered via Anterior Silk Gland Microenvironment Mimicry for Low Inflammatory Visceral Repair Authors Zhang Xin, Chen Jiacheng, Zhan Kejing, Cheng Chunzu, Liu Yuxi, Li Hui, Yan Tao, Cheng Bowen, et al. Journal / DOI ACS applied materials & interfaces · DOI: 10.1021/acsami.6c20962 · PMID: 43193321 https://pubmed.ncbi.nlm.nih.gov/43193321/ Abstract Regenerated silk fibroin (RSF) is an ideal candidate for absorbable sutures due to its excellent biocompatibility, avoiding the localized aseptic inflammation caused by synthetic polyesters. However, pure RSF faces a severe mechanical bottleneck under eco friendly processing. Inspired by the natural liquid to solid transition in the silkworm anterior silk gland, we developed an all aqueous biomimetic wet spinning strategy. We systematically mimicked the silk gland microenvironment by combining multi metal ions, a pH gradient, and shear flow fields. This process induced native silk like aggregated structures and enabled the fabrication of high performance pure RSF sutures. Guided by AlphaFold 3 predictions, multivalent metal ions were introduced stepwise into the dope to screen electrostatic repulsion and optimize crosslinking networks, producing an ultra viscous aqueous dope ( 1000 Pa·s). Progressive proton diffusion in an acidified bath induced β sheet nucleation, while pre drawing applied shear flow to align fibroin chains. Consequently, the resulting pure RSF fibers achieved a crystallinity of 55.7% and a Hermans orientation factor of 0.85, exhibiting a breaking stress of 282 MPa, an initial modulus of 6.4 GPa, and an elongation of 25.93%. In vitro assays confirmed negligible cytotoxicity and complete enzymatic biodegradation within 30 days. In a rat full thickness gastric perforation model, the RSF sutures reduced CD68+ macrophage infiltration from ∼19% (commercial PGA) to 4% at postoperative day 7, substantially attenuating foreign body reactions and postoperative tissue adhesions. Overall, this work establishes a green biomimetic spinning paradigm and highlights the strong clinical potential of pure RSF sutures for visceral repair. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1072",
+   "type": "paper",
+   "unit": "",
+   "topic": "Pediatrics",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Nutrients",
+   "confidence": "medium",
+   "date": "2026-12-16",
+   "path": "content/papers/2026/2026-12-16_paper-2026-1072_evaluating_adherence_to_locally_sourced_food_vouchers_and_ca.md",
+   "snippet": "Title Evaluating Adherence to Locally Sourced Food Vouchers and Cash Transfer Modalities for the Management of Moderate Acute Malnutrition Among Children Aged 6 59 Months in Ethiopia: A Sub Study of a Cluster Randomized Non Inferiority Tria",
+   "text": "Pediatrics scraped pubmed PubMed / Nutrients Title Evaluating Adherence to Locally Sourced Food Vouchers and Cash Transfer Modalities for the Management of Moderate Acute Malnutrition Among Children Aged 6 59 Months in Ethiopia: A Sub Study of a Cluster Randomized Non Inferiority Trial Authors Gebreyesus Seifu Hagos, Abebe Arsema, Paulos Genet Kiflemariam, Kassahun Eskeziaw Abebe, Nigatu Yakob Desalegn, Fule Meron Tamirat, Tesfaye Feven Hailu, Awoke Tesfamichael, et al. Journal / DOI Nutrients · DOI: 10.3390/nu18233888 · PMID: 43174855 https://pubmed.ncbi.nlm.nih.gov/43174855/ Abstract BACKGROUND: Food vouchers and cash transfers are promising approaches for managing moderate acute malnutrition (MAM), but their effectiveness may depend on whether intervention foods reach and are consumed by the intended child. METHODS: This cross sectional sub study, nested within a cluster randomized controlled trial conducted in Ethiopia from October to November 2025, assessed food consumption adherence among 1982 children aged 6 59 months enrolled in the voucher (n = 954) and cash (n = 1028) arms. Data were collected using a structured adherence assessment tool and program records. Based on caregiver reported child consumption and household sharing of intervention foods, adherence was categorized as high (75 100% consumed), moderate (50 <75%), or low (<50%). Factors associated with adherence were examined separately by arm using ordinal or partial proportional odds regression, as appropriate, with health post clustered robust standard errors. RESULTS: Adherence data were available for 1980 children. High adherence was observed among 62.6% of children in the voucher arm and 58.2% in the cash arm. The overall adherence distributions did not differ significantly after accounting for clustering at the health post level. Household food security was associated with higher adherence in both arms. Compared with severe food insecurity, food security was associated with greater odds of being in a higher adherence category in the voucher (adjusted odds ratio [AOR] = 2.19, 95% confidence interval [CI]: 1.00 4.79) and cash (AOR = 5.88, 95% CI: 2.78 12.47) arms. In the voucher arm, secondary or higher caregiver education was associated with lower adherence (AOR = 0.58, 95% CI: 0.38 0.88). In the cash arm, adequate social and behavior change communication (SBCC) exposure was associated with higher adherence (AOR = 1.83, 95% CI: 1.03 3.23). Small family size was associated with greater odds of high versus low or moderate adherence (AOR = 2.97, 95% CI: 1.66 5.29), while medium family size was associated with higher adherence across both cumulative thresholds (AOR = 1.42, 95% CI: 1.05 1.93). Household wealth was not independently associated with adherence in either arm. CONCLUSION: The majority of children had high food consumption adherence, with patterns varying by household socioeconomic characteristics and SBCC exposure. Addressing household barriers and strengthening context sensitive behavioral support may further improve adherence to voucher and cash based MAM management approaches. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1071",
+   "type": "paper",
+   "unit": "",
+   "topic": "Pathology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / The British journal of dermatology",
+   "confidence": "medium",
+   "date": "2026-12-16",
+   "path": "content/papers/2026/2026-12-16_paper-2026-1071_geriatric_onset_atopic_dermatitis_refractory_to_dupilumab_a_.md",
+   "snippet": "Title Geriatric onset atopic dermatitis refractory to dupilumab: a diagnostic and therapeutic challenge with microbiome implications Authors Hai Josephine Journal / DOI The British journal of dermatology · DOI: 10.1093/bjd/ljag444.021 · PMI",
+   "text": "Pathology scraped pubmed PubMed / The British journal of dermatology Title Geriatric onset atopic dermatitis refractory to dupilumab: a diagnostic and therapeutic challenge with microbiome implications Authors Hai Josephine Journal / DOI The British journal of dermatology · DOI: 10.1093/bjd/ljag444.021 · PMID: 43193373 https://pubmed.ncbi.nlm.nih.gov/43193373/ Abstract BACKGROUND: Late onset atopic dermatitis (AD) presenting in elderly patients is increasingly recognized but diagnostically challenging. Elderly patients are underrepresented in clinical trials often due to due to strict exclusion criteria such as existing comorbidities, polypharmacy, or higher safety risks. Additionally, the immunologic landscape of aging ('inflammaging') including altered skin barrier function, microbiome dysbiosis, and shifts in innate and adaptive immunity may contribute to atypical disease presentations and variable therapeutic responses.1 3 We present a case of geriatric onset AD refractory to dupilumab, notable for patient reported response to antibiotic therapy and subsequent transition to nemolizumab. Through this case we also discuss the emerging role of cutaneous microbiome dysbiosis in treatment resistant disease. CASE PRESENTATION/MATERIALS AND METHODS: A 77 year old male with no prior history of atopy presented with new onset generalized pruritic rash beginning at age 70. Clinical examination demonstrated diffuse xerosis with eczematous patches involving the trunk, bilateral thighs, buttocks, and neck without lymphadenopathy. Skin biopsy demonstrated spongiotic dermatitis, further supporting eczematous dermatitis as the leading diagnosis. An extensive workup was undertaken to exclude alternative etiologies, including chest CT (negative for malignancy), T cell receptor gene rearrangement studies (negative for mycosis fungoides), CBC, and CMP. Drug eruption was also excluded on histopathology. The patient was initiated on dupilumab 300 mg every 2 weeks in September 2023 with adjunctive topical triamcinolone 0.1% ointment and tacrolimus 0.1% ointment. Despite over 2 years of dupilumab injections, the patient experienced persistent pruritus and intermittent flares of eczema. Notably, the patient experienced meaningful improvement on two separate occasions associated with short courses of amoxicillin clavulanate. First, during a course prescribed for a dental procedure in November 2025, after which pruritus recurred upon discontinuation. We subsequently prescribed a 10 day trial in March 2026, after which the patient reported pruritus and eczema improved significantly, although not as much as with first exposure. Given the patient's recalcitrant disease, nemolizumab was initiated in April 2026, with continuation of topical therapies. RESULTS: The temporal relationship between antibiotic exposure and skin clearance raises clinical suspicion for Staphylococcus aureus dysbiosis as a potential contributor to disease persistence and dupilumab failure.7 It also suggests a pattern of microbiome dependent disease activity. Literature supports the role of S. aureus overcolonization in driving type 2 inflammation and perpetuating barrier dysfunction. Notably, dupilumab has been shown to shift the skin microbiome toward greater diversity and reduced S. aureus burden, yet clinical and microbiome responses may be dissociated in some patients.4,5 Nemolizumab (FDA approved in December 2024) is an anti IL 31 receptor alpha monoclonal antibody that offers a distinct mechanistic approach by targeting the neuroimmune itch inflammation axis particularly relevant in patients' refractory pruritus.6,8. CONCLUSIONS: This case illustrates the diagnostic and therapeutic complexity of geriatric onset AD refractory to biologic therapy. Two separate antibiotic associated clinical responses in the same patient exemplifies how S. aureus dysbiosis may act as an unresolved driver of inflammation independent of IL 4/IL 13 pathway blockade in some patients, especially the elderly.1 5 Clinicians should consider cutaneous microbiome dynamics when evaluating biologic non response. The transition to nemolizumab in this dupilumab refractory patient highlights the growing importance of mechanistically diverse biologic options in difficult to treat geriatric AD.6 8 Outcomes following nemolizumab initiation are pending and will be reported at the time of presentation. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1070",
+   "type": "paper",
+   "unit": "",
+   "topic": "Nephrology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Nutrition reviews",
+   "confidence": "medium",
+   "date": "2026-12-16",
+   "path": "content/papers/2026/2026-12-16_paper-2026-1070_dietary_index_for_gut_microbiota_and_human_health_a_scoping_.md",
+   "snippet": "Title Dietary Index for Gut Microbiota and Human Health: A Scoping Review and Critical Appraisal of Emerging Evidence Authors Li Dong Run, Wang Lei, Qin Xue, Gong Ting Ting, Wu Qi Jun Journal / DOI Nutrition reviews · DOI: 10.1093/nutrit/nu",
+   "text": "Nephrology scraped pubmed PubMed / Nutrition reviews Title Dietary Index for Gut Microbiota and Human Health: A Scoping Review and Critical Appraisal of Emerging Evidence Authors Li Dong Run, Wang Lei, Qin Xue, Gong Ting Ting, Wu Qi Jun Journal / DOI Nutrition reviews · DOI: 10.1093/nutrit/nuag178 · PMID: 43193365 https://pubmed.ncbi.nlm.nih.gov/43193365/ Abstract The gut microbiota is a plausible intermediary between habitual diet and chronic disease risk, yet established diet quality indices were not originally designed to capture the microbiota supportive potential of diet. The dietary index for gut microbiota (DI GM), a literature derived 14 component score, was developed to fill this gap, and its applications have expanded rapidly. The evidence on DI GM development and validation, its application to human health outcomes, and the level of evidence supporting its interpretation as a microbiota oriented dietary exposure are mapped, synthesized, and critically interpreted in this scoping review and critical appraisal. The PubMed and Europe PubMed Central databases were searched from inception through May 24, 2026. Two reviewers independently screened records and charted data using a piloted extraction form. Of 174 unique records screened, 158 were included. Findings were not pooled. A total of 99 records were charted individually into a 4 tier evidence map by study design, direct microbiome or omics measurement, and outcome domain, and 59 additional cross sectional National Health and Nutrition Examination Survey (NHANES) analyses were catalogued separately. Higher DI GM scores were most consistently associated with favorable findings for obesity, metabolic syndrome, type 2 diabetes, metabolic dysfunction associated steatotic liver disease, hypertension, cardiovascular disease, chronic kidney disease, colorectal and other gastrointestinal cancers, irritable bowel syndrome, constipation, cognitive function, frailty, sarcopenia, and death. However, most evidence derives from cross sectional analyses of overlapping NHANES cycles, and direct validation against measured gut microbiome composition remains limited to component level findings. The DI GM is at an early stage of development: validation relies predominantly on reanalysis of a single data set, and its fixed set of 14 dietary variables does not capture the full complexity of diet microbiome interactions. Its use should be restricted, presently, to research purposes and is not recommended for clinical settings or public health policy. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1069",
+   "type": "paper",
+   "unit": "",
+   "topic": "Infectious Disease",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Social science & medicine (1982)",
+   "confidence": "medium",
+   "date": "2026-12-16",
+   "path": "content/papers/2026/2026-12-16_paper-2026-1069_corrigendum_to_migrant_labour_and_antimicrobial_resistance_i.md",
+   "snippet": "Title Corrigendum to \"Migrant labour and antimicrobial resistance in two Nepali factories: A biosocial analysis\" [Soc. Sci. Med. 410 (2026) 119886] Authors Seeberg Jens, Upadhyay Rashmi, Carstensen Leela Sengupta, Valentin Karen, Kotwani An",
+   "text": "Infectious Disease scraped pubmed PubMed / Social science & medicine (1982) Title Corrigendum to \"Migrant labour and antimicrobial resistance in two Nepali factories: A biosocial analysis\" [Soc. Sci. Med. 410 (2026) 119886] Authors Seeberg Jens, Upadhyay Rashmi, Carstensen Leela Sengupta, Valentin Karen, Kotwani Anita Journal / DOI Social science & medicine (1982) · DOI: 10.1016/j.socscimed.2026.120150 · PMID: 43193239 https://pubmed.ncbi.nlm.nih.gov/43193239/ Abstract (PubMed에 초록 없음) Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1068",
+   "type": "paper",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / European journal of preventive cardiology",
+   "confidence": "medium",
+   "date": "2026-12-16",
+   "path": "content/papers/2026/2026-12-16_paper-2026-1068_musculoskeletal_events_and_risk_of_incident_amyloidosis_in_t.md",
+   "snippet": "Title Musculoskeletal events and risk of incident amyloidosis in the general population Authors Rønborg Søren N, Greve Anders M, Christoffersen Mette, Dalila Nawar, Nordestgaard Børge G, Frikke Schmidt Ruth, Tybjærg Hansen Anne Journal / DO",
+   "text": "Cardiology scraped pubmed PubMed / European journal of preventive cardiology Title Musculoskeletal events and risk of incident amyloidosis in the general population Authors Rønborg Søren N, Greve Anders M, Christoffersen Mette, Dalila Nawar, Nordestgaard Børge G, Frikke Schmidt Ruth, Tybjærg Hansen Anne Journal / DOI European journal of preventive cardiology · DOI: 10.1093/eurjpc/zwag612 · PMID: 43193140 https://pubmed.ncbi.nlm.nih.gov/43193140/ Abstract AIMS: In the general population, more information about the potential link between musculoskeletal events and amyloidosis is needed to identify patients earlier. We determined whether musculoskeletal events were associated with an increased risk of incident amyloidosis in the general population. METHODS: We determined risk of incident amyloidosis as a function of seven musculoskeletal events individually and combined in a Danish Nationwide Cohort(DNC), with validation in the UK Biobank(UKBB) and the Copenhagen General Population Study(CGPS), totaling 8,731,287 individuals. RESULTS: During a median follow up of 21.9 and 13.6 years, 1,842 and 522 individuals were diagnosed with amyloidosis in the DNC and UKBB, respectively. Carpal tunnel syndrome, spinal stenosis, trigger digit, and hip osteoarthritis were associated with amyloidosis in both studies, with minimum and maximum hazard ratios(HRs) of 2.43(95% CI, 1.97 3.00) for spinal stenosis and 7.83(6.54 9.36) for carpal tunnel syndrome. Two or more versus no musculoskeletal events were associated with HRs of 9.80(7.72 12.5) in the DNC and 5.89(2.62 13.2) in the UKBB. Median time from event to amyloidosis was 8.6 years. The 10 year absolute risk of amyloidosis was 3.2% in men aged 75 years with 2 or more musculoskeletal events and atrial fibrillation at baseline. CONCLUSION: Carpal tunnel syndrome, spinal stenosis, trigger digit, and hip osteoarthritis were associated with substantially higher risk of incident amyloidosis in the general population with median time to amyloidosis diagnosis of 8.6 years. More events, male sex, increasing age, and atrial fibrillation were associated with higher risk. These findings may guide further efforts to identify patients with amyloidosis earlier. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
   {
    "id": "kmle-2026-2183",
    "type": "kmle",

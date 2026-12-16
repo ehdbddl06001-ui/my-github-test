@@ -1,7 +1,7 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/ailab/basics/*.md  →  `python pipelines/export_ailab_basics_web.py`로 재생성
 window.AILAB_BASICS = {
- "generated": "2026-12-15",
+ "generated": "2026-12-16",
  "stages": [
   {
    "n": 1,
