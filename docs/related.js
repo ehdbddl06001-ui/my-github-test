@@ -38,6 +38,11 @@ window.MEDKOS_RELATED = {
   ],
   "cn.cardio.aortic-stenosis.valve-replacement-timing": [
    {
+    "id": "paper-2026-1084",
+    "how": "t",
+    "term": "aortic stenosis"
+   },
+   {
     "id": "paper-2026-1034",
     "how": "t",
     "term": "aortic stenosis"
@@ -1838,6 +1843,14 @@ window.MEDKOS_RELATED = {
    "c": [
     "cn.cardio.heart-failure.hfref-gdmt-selection",
     "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"
+   ]
+  },
+  "paper-2026-1084": {
+   "t": "Surgical Aortic Valve Replacement compared to Transcatheter Aortic Valve Replacement in Patients With Low Flow, Low Gradient Aortic Stenosis: A Systematic Review and Meta-Analysis",
+   "j": "Cardiology in review",
+   "d": "2026-12-17",
+   "c": [
+    "cn.cardio.aortic-stenosis.valve-replacement-timing"
    ]
   }
  },

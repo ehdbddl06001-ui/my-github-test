@@ -5,12 +5,12 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5051,
+  "total": 5056,
   "byType": {
    "kmle": 2160,
    "concept": 291,
    "usmle": 354,
-   "paper": 1079,
+   "paper": 1084,
    "imaging": 1061,
    "structbio": 11,
    "reasoning": 4,
@@ -19,9 +19,9 @@ window.MEDKOS_INDEX = {
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 404,
-   "Nephrology": 299,
-   "Infectious Disease": 273,
+   "Cardiology": 405,
+   "Nephrology": 300,
+   "Infectious Disease": 274,
    "Pediatrics": 266,
    "순환기": 208,
    "Obstetrics & Gynecology": 195,
@@ -33,14 +33,14 @@ window.MEDKOS_INDEX = {
    "Endocrinology": 145,
    "Hematology-Oncology": 145,
    "Orthopedics": 143,
+   "Surgery": 143,
    "Pulmonology": 142,
-   "Surgery": 142,
    "Gastroenterology": 140,
    "Dermatology": 136,
    "Hematology": 135,
    "Ophthalmology": 135,
    "산부인과": 120,
-   "Laboratory Medicine": 113,
+   "Laboratory Medicine": 114,
    "호흡기": 70,
    "소화기": 63,
    "소아과": 53,
@@ -93,7 +93,7 @@ window.MEDKOS_INDEX = {
   },
   "byConfidence": {
    "high": 3551,
-   "medium": 1496,
+   "medium": 1501,
    "low": 4
   },
   "tagCount": 5809
@@ -699,6 +699,101 @@ window.MEDKOS_INDEX = {
    "path": "content/usmle/usmle-2026-0357.md",
    "snippet": "A 67 year old woman comes to the clinic because of bleeding from her gums when brushing her teeth and new bruises on her forearms for 2 days. She has atrial fibrillation treated with warfarin and metoprolol; her warfarin dose has not change",
    "text": "Pharmacology Bleeding Gums and New Bruises Five Days Into a Course of Treatment for Cystitis in a 67-Year-Old Woman Whose Anticoagulant Dose Has Not Changed in a Year warfarin trimethoprim-sulfamethoxazole cyp2c9 drug-interaction inr USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 123장 Antiplatelet, Anticoagulant, and Fibrinolytic Drugs; Harrison's Principles of Internal Medicine, 22e. 71장 Principles of Clinical Pharmacology) A 67 year old woman comes to the clinic because of bleeding from her gums when brushing her teeth and new bruises on her forearms for 2 days. She has atrial fibrillation treated with warfarin and metoprolol; her warfarin dose has not changed in a year, and her INR has been in the target range at every monthly check. Five days ago, she began a course of trimethoprim sulfamethoxazole for acute cystitis. She eats her usual diet, which includes green salads several times a week, and has not missed or doubled any doses. She does not drink alcohol and takes no over the counter medications or supplements. Her vital signs are shown. There are several 2 to 3 cm ecchymoses on both forearms and oozing at the gingival margins. There is no blood in the stool on rectal examination. Laboratory results are shown. Which of the following best explains the change in this patient's INR? A. Displacement of warfarin from albumin B. Loss of vitamin K–producing gut flora C. Inhibition of CYP2C9 D. Increased warfarin absorption E. Reduced renal excretion of warfarin 와파린을 1년 동안 안정적으로 쓰던 환자가 trimethoprim sulfamethoxazole(TMP SMX)을 시작한 뒤 5일 만에 INR 이 2.4 → 6.8 로 올랐다. 더 강한 항응고 효과를 내는 S 와파린은 주로 CYP2C9 로 대사되는데 sulfamethoxazole 이 CYP2C9 를 억제해 S 와파린 농도가 오른다. 알부민 결합 치환은 유리 분율을 잠깐 올릴 뿐 청소율도 함께 올라 지속되는 INR 상승을 설명하지 못하고, 식사는 그대로이며 장내 세균 감소는 부차적이다."
+  },
+  {
+   "id": "paper-2026-1084",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-17",
+   "hash": "fe4731e5",
+   "topic": "Surgery",
+   "subtopic": "Surgical Aortic Valve Replacement compared to Transcatheter Aortic Valve Replacement in Patients With Low Flow, Low Gradient Aortic Stenosis: A Systematic Review and Meta-Analysis",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Cardiology in review",
+   "confidence": "medium",
+   "date": "2026-12-17",
+   "path": "content/papers/2026/2026-12-17_paper-2026-1084_surgical_aortic_valve_replacement_compared_to_transcatheter_.md",
+   "snippet": "Title Surgical Aortic Valve Replacement compared to Transcatheter Aortic Valve Replacement in Patients With Low Flow, Low Gradient Aortic Stenosis: A Systematic Review and Meta Analysis Authors Farid Gadelmawla Ahmed, El Farargy Sara Hosny,",
+   "text": "Surgery Surgical Aortic Valve Replacement compared to Transcatheter Aortic Valve Replacement in Patients With Low Flow, Low Gradient Aortic Stenosis: A Systematic Review and Meta-Analysis scraped pubmed PubMed / Cardiology in review Title Surgical Aortic Valve Replacement compared to Transcatheter Aortic Valve Replacement in Patients With Low Flow, Low Gradient Aortic Stenosis: A Systematic Review and Meta Analysis Authors Farid Gadelmawla Ahmed, El Farargy Sara Hosny, Elbataa Ahmed, Mansour Ahmed, Alzmmam Abdulrahman, Alhusayni Mona, Alomair Abdulmalek A, Abdelgadir Mazin, et al. Journal / DOI Cardiology in review · DOI: 10.1097/CRD.0000000000001576 · PMID: 43204761 https://pubmed.ncbi.nlm.nih.gov/43204761/ Abstract Low flow, low gradient aortic stenosis (LFLG AS) has an unfavorable prognosis, but the preferred valve replacement approach remains uncertain. We compared transcatheter (TAVR) and surgical (SAVR) replacement in this population. We searched PubMed, Web of Science, Scopus, and the Cochrane Library through September 2025. Five studies, including one randomized trial and four observational cohorts, met the criteria. We selected the latest complete follow up available for each outcome in each study. Random effects models summarized binary outcomes as risk ratios (RRs) and continuous outcomes as mean differences (MDs). Across five studies (1109 participants; 510 SAVR and 599 TAVR), SAVR was associated with lower all cause mortality than TAVR (RR 0.59, 95% CI, 0.37 0.93; P = 0.023; I2 = 68.6%). This finding remained significant in leave one out analyses except when Sullivan was omitted (RR 0.61, 95% CI, 0.33 1.10; P = 0.103). Omitting Annabi reduced heterogeneity to 0%; Baujat analysis suggested a possible influence of Annabi, which should be interpreted cautiously given the small number of studies. Vascular complications were less frequent after SAVR (RR 0.23, 95% CI, 0.06 0.84; P = 0.026). The pooled estimates did not show statistically significant differences in stroke, permanent pacemaker implantation, mean aortic valve gradient, or LVEF. The pooled evidence links SAVR with lower mortality and fewer vascular complications than TAVR in LFLG AS, but the mortality result was sensitive to study inclusion. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1083",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-17",
+   "hash": "33baf468",
+   "topic": "Laboratory Medicine",
+   "subtopic": "Assessment of Corneal Perforation in Microbial Keratitis Using Anterior Segment Optical Coherence Tomography: Findings From the METRIC Study",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Cornea",
+   "confidence": "medium",
+   "date": "2026-12-17",
+   "path": "content/papers/2026/2026-12-17_paper-2026-1083_assessment_of_corneal_perforation_in_microbial_keratitis_usi.md",
+   "snippet": "Title Assessment of Corneal Perforation in Microbial Keratitis Using Anterior Segment Optical Coherence Tomography: Findings From the METRIC Study Authors Ibukun Folahan, Reddy Kamini, Kuyyadiyil Subeesh, Jain Elesh, Parmar Gautam, Shekhawa",
+   "text": "Laboratory Medicine Assessment of Corneal Perforation in Microbial Keratitis Using Anterior Segment Optical Coherence Tomography: Findings From the METRIC Study scraped pubmed PubMed / Cornea Title Assessment of Corneal Perforation in Microbial Keratitis Using Anterior Segment Optical Coherence Tomography: Findings From the METRIC Study Authors Ibukun Folahan, Reddy Kamini, Kuyyadiyil Subeesh, Jain Elesh, Parmar Gautam, Shekhawat Nakul S Journal / DOI Cornea · DOI: 10.1097/ICO.0000000000004379 · PMID: 43204467 https://pubmed.ncbi.nlm.nih.gov/43204467/ Abstract PURPOSE: The purpose of this study was to compare classification of corneal perforation in microbial keratitis across anterior segment optical coherence tomography (ASOCT) combined with slit lamp photography (SLP), SLP alone, and in person slit lamp examination (SLE), and to assess reproducibility of image based grading. METHODS: This was a prospective diagnostic concordance study of 150 eyes with microbial keratitis. Two masked ophthalmologists independently graded ASOCT scans combined with SLP and, separately, SLP alone for frank perforation, with disagreements resolved by consensus. Intragrader and intergrader reproducibility was assessed using Cohen kappa. Perforation classifications were compared across modalities, with sensitivity and specificity calculated relative to designated analytical comparators. Logistic regression identified factors associated with discordance. RESULTS: Intergrader agreement was near perfect for ASOCT + SLP (κ = 0.98; 95% CI, 0.92 1.00) and substantial for SLP alone (κ = 0.72; 95% CI, 0.52 0.88). Anterior segment optical coherence tomography + SLP identified perforation in 24 eyes (16.0%), compared with 19 (12.7%) by SLP alone and 12 (8.0%) by SLE. Relative to ASOCT + SLP, SLE had 33.3% sensitivity and 96.8% specificity, while SLP alone had 45.8% sensitivity and 93.7% specificity. In adjusted analyses, disagreement on perforation status between ASOCT + SLP and SLE was associated with stromal thinning (OR 8.19; 95% CI, 2.27 29.54), mid stromal involvement (OR 4.44; 95% CI, 1.08 18.30), and infiltrates within 2 mm of the limbus (OR 8.81; 95% CI, 1.77 43.80). CONCLUSIONS: Anterior segment optical coherence tomography combined with SLP identified perforation in more eyes than SLP alone or SLE, with high reproducibility. Findings support remote ASOCT assessment in combination with SLP for telemedicine and clinical trials, although the absence of an objective reference standard for perforation prevents assessment of diagnostic accuracy. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1082",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-17",
+   "hash": "b7328f09",
+   "topic": "Nephrology",
+   "subtopic": "Prevalence of Chronic Kidney Disease and Risk Factor Control Among US Adults, 2017-2023",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / American journal of public health",
+   "confidence": "medium",
+   "date": "2026-12-17",
+   "path": "content/papers/2026/2026-12-17_paper-2026-1082_prevalence_of_chronic_kidney_disease_and_risk_factor_control.md",
+   "snippet": "Title Prevalence of Chronic Kidney Disease and Risk Factor Control Among US Adults, 2017 2023 Authors Weltman Melanie R, Wilson Linnea M, Jhamb Manisha, Anderson Timothy S Journal / DOI American journal of public health · DOI: 10.2105/AJPH.",
+   "text": "Nephrology Prevalence of Chronic Kidney Disease and Risk Factor Control Among US Adults, 2017-2023 scraped pubmed PubMed / American journal of public health Title Prevalence of Chronic Kidney Disease and Risk Factor Control Among US Adults, 2017 2023 Authors Weltman Melanie R, Wilson Linnea M, Jhamb Manisha, Anderson Timothy S Journal / DOI American journal of public health · DOI: 10.2105/AJPH.2026.308779 · PMID: 43204803 https://pubmed.ncbi.nlm.nih.gov/43204803/ Abstract Objectives. To describe chronic kidney disease (CKD) prevalence, awareness, and risk factor control. Methods. We performed a cross sectional study including adult National Health and Nutrition Examination Survey participants in the United States, 2017 2023. We examined prevalence of laboratory evidence of CKD, self reported CKD awareness, and CKD risk factor control (systolic blood pressure < 120 millimeters of mercury, hemoglobin A1c < 8%, and not smoking). We estimated factors associated with risk factor control using weighted multivariable logistic regression including demographics, CKD risk category, and markers of access to care. Results. Among 13 803 US adults, representing a weighted 227.8 million US adults, laboratory evidence of CKD was prevalent in 14.0% (95% confidence interval = 13.0%, 14.9%). Of adults with stage G1 to G4 CKD, 12.2% reported awareness and 33.2% had combined risk factor control of blood pressure, hemoglobin A1c, and not smoking. Older age, male sex, non Hispanic Black race, and not having health insurance were associated with lower odds of risk factor control. Conclusions. One in 7 US adults had CKD, few were aware, and nearly two thirds had uncontrolled risk factors, highlighting the need to improve CKD detection and linkage to care among US adults. (Am J Public Health. Published online ahead of print December 17, 2026:e1 e11. https://doi.org/10.2105/AJPH.2026.308779). Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1081",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-17",
+   "hash": "5bb0a2f3",
+   "topic": "Infectious Disease",
+   "subtopic": "Improving notification, screening, and integrated guidance for hospital timely sepsis recognition in Niagara (INSIGHTS-Niagara): An institutional ethnographic study protocol",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / PloS one",
+   "confidence": "medium",
+   "date": "2026-12-17",
+   "path": "content/papers/2026/2026-12-17_paper-2026-1081_improving_notification_screening_and_integrated_guidance_for.md",
+   "snippet": "Title Improving notification, screening, and integrated guidance for hospital timely sepsis recognition in Niagara (INSIGHTS Niagara): An institutional ethnographic study protocol Authors Comer Leigha, Rana Hasan, Zhu Gregory, Ngo Phuong, H",
+   "text": "Infectious Disease Improving notification, screening, and integrated guidance for hospital timely sepsis recognition in Niagara (INSIGHTS-Niagara): An institutional ethnographic study protocol scraped pubmed PubMed / PloS one Title Improving notification, screening, and integrated guidance for hospital timely sepsis recognition in Niagara (INSIGHTS Niagara): An institutional ethnographic study protocol Authors Comer Leigha, Rana Hasan, Zhu Gregory, Ngo Phuong, Hastings Colin, Burry Lisa, O'Grady Heather, Dafel Andrea, et al. Journal / DOI PloS one · DOI: 10.1371/journal.pone.0364538 · PMID: 43204573 https://pubmed.ncbi.nlm.nih.gov/43204573/ Abstract While sepsis is a leading cause of morbidity and mortality worldwide, timely recognition remains challenging, as presentations are heterogeneous, symptoms may be initially subtle, and care unfolds across complex clinical and organizational environments. Likewise, although sepsis recognition is prioritized in clinical guidelines and quality improvement initiatives, comparatively little is known about the everyday work through which sepsis is recognized, documented, communicated, and treated or how this work is coordinated across patients, caregivers, health care professionals, organizational settings, and technologies. INSIGHTS Niagara is an institutional ethnographical study examining how sepsis recognition and care are socially and institutionally organized at Niagara Health, a large multi site community hospital system in Ontario, Canada. Guided by an integrated knowledge translation approach, the study will begin from the everyday work and experiences of patients, caregivers, clinical and non clinical staff, and hospital leaders and trace how their sepsis related work is coordinated through texts, technologies, policies, clinical care, professional practices, and organizational processes. Data will be generated iteratively through ethnographic observation, semi structured and unstructured interviews, and text analysis. Analysis will map and trace institutional relations across these data sources, with particular attention to disjunctures between institutional accounts of how sepsis care is intended to occur and how it is actually accomplished and experienced in practice, as well as relations that produce or reproduce inequities. Findings will provide an empirically grounded account of the institutional organization of sepsis care and inform context sensitive decisions about how sepsis recognition might be strengthened within community hospital settings. This includes, but is not limited to, critically examining the potential role and implications of digital sepsis recognition technologies within existing care practices and institutional relations. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1080",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-17",
+   "hash": "93942906",
+   "topic": "Cardiology",
+   "subtopic": "Development of a Hospital Readmission Risk Score for High-Risk Veterans Affairs Patients",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Journal for healthcare quality : official publication of the National Association for Healthcare Quality",
+   "confidence": "medium",
+   "date": "2026-12-17",
+   "path": "content/papers/2026/2026-12-17_paper-2026-1080_development_of_a_hospital_readmission_risk_score_for_high_ri.md",
+   "snippet": "Title Development of a Hospital Readmission Risk Score for High Risk Veterans Affairs Patients Authors Harris Aaron M, Muckley Brandon, Tymes Katrinia, Kendrick Kendra, Hobson Benjamin, Baken Eric, Bethea Eric, Saati Ammer Journal / DOI Jou",
+   "text": "Cardiology Development of a Hospital Readmission Risk Score for High-Risk Veterans Affairs Patients scraped pubmed PubMed / Journal for healthcare quality : official publication of the National Association for Healthcare Quality Title Development of a Hospital Readmission Risk Score for High Risk Veterans Affairs Patients Authors Harris Aaron M, Muckley Brandon, Tymes Katrinia, Kendrick Kendra, Hobson Benjamin, Baken Eric, Bethea Eric, Saati Ammer Journal / DOI Journal for healthcare quality : official publication of the National Association for Healthcare Quality · DOI: 10.1097/JHQ.0000000000000544 · PMID: 43204818 https://pubmed.ncbi.nlm.nih.gov/43204818/ Abstract BACKGROUND: Preventable 30 day readmissions remain a critical challenge within the Veterans Health Administration. Early identification of veterans at elevated risk during hospital admission could enable timely deployment of care transition resources. PURPOSE: The aim of this study was to develop and validate an admission based readmission risk score (R score) tailored for veterans hospitalized with chronic obstructive pulmonary disease, myocardial infarction, heart failure, or pneumonia, using only variables available upon arrival to the hospital. METHODS: We evaluated all adult veteran discharges from January 1 to December 31, 2025. Predictor variables included comorbidity burden, Care Assessment Need scores ( 70), most recent hemoglobin (<12 g/dl) and sodium (<135 mEq/L), number of prior year hospitalizations, and longest length of stay from prior year admissions. All variables reflected information available at admission. A prespecified set of relevant predictors was entered into a multivariable logistic regression model. Model discrimination was assessed using receiver operating characteristic curve analysis and C statistics. RESULTS: Among 789 eligible discharges, 96 (12%) resulted in an unplanned 30 day readmission. The R score demonstrated good discrimination (C statistic 0.75; 95% CI 0.70 0.80). An R score ≥4 was associated with 8.3 fold higher odds of readmission (95% CI 3.6 23.4). CONCLUSIONS: The R score demonstrated good discrimination using only admission time stamp data, supporting its potential utility as an early identification tool for high risk veterans. IMPLICATIONS FOR HEALTHCARE QUALITY: Prospective implementation will focus on integrating the R score into clinical workflows to guide timely involvement of interdisciplinary teams including case management, social work, rehabilitation, and primary care to strengthen care transitions and reduce preventable readmissions. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
   },
   {
    "id": "paper-2026-1079",
