@@ -7,7 +7,7 @@ window.MEDKOS_STRUCTBIO = {
   "full": 6,
   "cases": 5,
   "runs": 0,
-  "targets": 5,
+  "targets": 8,
   "assets": 11,
   "residues": 4676
  },
@@ -673,6 +673,44 @@ window.MEDKOS_STRUCTBIO = {
    ]
   },
   {
+   "domains": [
+    "transmembrane",
+    "pore",
+    "cytoplasmic"
+   ],
+   "cache_optional": true,
+   "key": "kcnh2",
+   "name": "KCNH2 · 심장 이온채널",
+   "gene": "KCNH2",
+   "uniprot": "Q12809",
+   "pdb_ids": [],
+   "sites": [],
+   "concepts": [
+    "cn.physio.ventricular-repolarization.long-qt",
+    "cn.cardio.long-qt-syndrome.first-line-drug"
+   ],
+   "structures": []
+  },
+  {
+   "domains": [
+    "transmembrane",
+    "pore",
+    "cytoplasmic"
+   ],
+   "cache_optional": true,
+   "key": "kcnq1",
+   "name": "KCNQ1 · 심장 이온채널",
+   "gene": "KCNQ1",
+   "uniprot": "P51787",
+   "pdb_ids": [],
+   "sites": [],
+   "concepts": [
+    "cn.physio.ventricular-repolarization.long-qt",
+    "cn.cardio.long-qt-syndrome.first-line-drug"
+   ],
+   "structures": []
+  },
+  {
    "key": "kras",
    "name": "KRAS GTPase",
    "gene": "KRAS",
@@ -795,6 +833,25 @@ window.MEDKOS_STRUCTBIO = {
     }
    ],
    "concepts": [],
+   "structures": []
+  },
+  {
+   "domains": [
+    "transmembrane",
+    "pore",
+    "cytoplasmic"
+   ],
+   "cache_optional": true,
+   "key": "scn5a",
+   "name": "SCN5A · 심장 이온채널",
+   "gene": "SCN5A",
+   "uniprot": "Q14524",
+   "pdb_ids": [],
+   "sites": [],
+   "concepts": [
+    "cn.physio.ventricular-repolarization.long-qt",
+    "cn.cardio.long-qt-syndrome.first-line-drug"
+   ],
    "structures": []
   }
  ],

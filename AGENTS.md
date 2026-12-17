@@ -72,23 +72,24 @@ python pipelines/publish.py --selftest
 - Do not commit secrets, tokens, rclone configuration, raw datasets, or checkpoints.
 - `db/*.sqlite` is derived and gitignored — rebuild with `indexer.py`, never commit.
 
-## Codex continuous roadmap (v98–v101)
-> Previous cycle v94–v97 (`prompts/upgrade_05..08_*.md`) is completed and merged on `main`.
+## Codex continuous roadmap (v102–v105 — Digital Twin, Internal-Medicine-First)
+> Previous cycles v94–v97 (PR #323) are merged on `main`, and v98–v101 are implemented in PR #325 (`codex/v101-research-conflicts`).
+> Digital Twin long-term architecture & privacy boundaries are governed by `schemas/digital_twin_rules.md` and `schemas/twin_state.schema.json`.
 
 ### 4-Week Upgrade Map
 | Week | Version | Branch | Spec |
 |---|---|---|---|
-| Week 1 | v98 | `codex/v98-briefing-whatsnew` | `prompts/upgrade_09_v98_briefing_whatsnew.md` |
-| Week 2 | v99 | `codex/v99-change-tracking-inbox` | `prompts/upgrade_10_v99_change_tracking_inbox.md` |
-| Week 3 | v100 | `codex/v100-gap-map-clerkship` | `prompts/upgrade_11_v100_gap_map_clerkship.md` |
-| Week 4 | v101 | `codex/v101-research-conflicts` | `prompts/upgrade_12_v101_research_conflicts.md` |
+| Week 1 | v102 | `codex/v102-variant-lab` | `prompts/upgrade_13_v102_variant_lab.md` |
+| Week 2 | v103 | `codex/v103-pkpd-minitwin` | `prompts/upgrade_14_v103_pkpd_minitwin.md` |
+| Week 3 | v104 | `codex/v104-multimodal-cardio` | `prompts/upgrade_15_v104_multimodal_cardio.md` |
+| Week 4 | v105 | `codex/v105-imaging-twin-bridge` | `prompts/upgrade_16_v105_imaging_twin_bridge.md` |
 
-### Non-negotiable CI Guardrails (from `prompts/upgrade_04_gpt_nextgen.md` & `tests.yml`)
+### Non-negotiable CI & Digital Twin Guardrails
 - **No hardcoded color values**: Never put `#hex`, `rgb()`, `rgba()`, `hsl()`, or `hsla()` outside the top `:root` and `html[data-theme="dark"]` token blocks in `docs/style.css` (`test_constellation.py`, `test_structbio.py`, `test_sync_key.py` enforce this).
-- **Zero external CDN or npm JS libraries**: All UI, graph, 3D, and Bayesian logic must use pure JS + Canvas 2D and Python stdlib so the offline PWA keeps working.
-- **Service Worker & HTML version sync**: Bump `VERSION` in `docs/sw.js` by `+1` per release (`medkos-v98` .. `medkos-v101`), sync `?v=` across all HTML files, and register any new JS/CSS assets in `docs/sw.js` `SHELL` using `./` relative paths (never `/...`).
-- **Strict fact vs hypothesis separation**: Never inject unverified bridges, conflicts, or guesses into `fact` edges; never fabricate medical facts, textbook pages, PMIDs, or DOIs; any generated quiz/content draft must carry `needs_human_review: true`.
-- **Private vs public boundary**: Copyrighted PDFs, lecture notes, and captured items from external intake stay strictly under `.private/` (never committed to public repo); only permitted metadata promotes to `content/`.
+- **Zero external CDN or npm JS libraries**: All UI, graph, 3D, PK/PD, and Bayesian logic must use pure JS + Canvas 2D and Python stdlib so the offline PWA keeps working.
+- **Service Worker & HTML version sync**: Bump `VERSION` in `docs/sw.js` by `+1` per release (`medkos-v102` .. `medkos-v105`), sync `?v=` across all HTML files, and register any new JS/CSS assets in `docs/sw.js` `SHELL` using `./` relative paths (never `/...`).
+- **Digital Twin privacy & VVUQ (`schemas/digital_twin_rules.md`)**: Never commit personal PHI, WGS VCFs, or raw CT/MRI DICOMs (`privacy_tier` is restricted to `public_benchmark` or `synthetic_educational` via `pipelines/test_twin_schema.py`); always propagate uncertainty bounds (`ci_low`/`ci_high`, `pi_95_low`/`pi_95_high`) and never claim `l4_verified_twin` without observed updates.
+- **Strict fact vs hypothesis separation**: Never inject unverified bridges, conflicts, or guesses into `fact` edges; never fabricate medical facts, residue positions, textbook pages, PMIDs, or DOIs; any generated quiz/content draft must carry `needs_human_review: true`.
 - **Fixed-fixture code tests**: Keep `pipelines/test_*.py` deterministic using fixed fixtures and pure Node/Python unit tests (never scan live `content/` inside PR code tests).
 - **Windows encoding**: Always run Python commands with `PYTHONIOENCODING=utf-8` and `PYTHONUTF8=1`.
 
@@ -99,6 +100,6 @@ python pipelines/codex_roadmap.py --dry-run --all
 python pipelines/codex_roadmap.py --week 1
 python pipelines/codex_roadmap.py --all
 python pipelines/codex_roadmap.py --resume
-python pipelines/codex_roadmap.py --print-prompt v98-t1
+python pipelines/codex_roadmap.py --print-prompt v102-t1
 ```
 
