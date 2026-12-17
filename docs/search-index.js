@@ -1,17 +1,17 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-12-15",
+ "generated": "2026-12-17",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 4981,
+  "total": 5003,
   "byType": {
-   "kmle": 2144,
+   "kmle": 2160,
+   "paper": 1073,
    "imaging": 1033,
    "concept": 289,
    "usmle": 342,
-   "paper": 1067,
    "structbio": 11,
    "reasoning": 4,
    "ailab": 66,
@@ -19,26 +19,26 @@ window.MEDKOS_INDEX = {
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 401,
-   "Nephrology": 296,
-   "Infectious Disease": 271,
-   "Pediatrics": 263,
+   "Cardiology": 403,
+   "Nephrology": 298,
+   "Infectious Disease": 273,
+   "Pediatrics": 265,
    "순환기": 199,
-   "Obstetrics & Gynecology": 193,
-   "Neurology": 166,
-   "Psychiatry": 166,
-   "Pathology": 165,
+   "Obstetrics & Gynecology": 194,
+   "Psychiatry": 169,
+   "Neurology": 167,
+   "Pathology": 166,
    "Rheumatology": 158,
    "Endocrinology": 145,
-   "General Surgery": 144,
+   "General Surgery": 145,
    "Hematology-Oncology": 144,
    "Orthopedics": 143,
-   "Pulmonology": 141,
+   "Pulmonology": 142,
    "Gastroenterology": 140,
    "Surgery": 140,
    "Dermatology": 136,
-   "Hematology": 134,
-   "Ophthalmology": 134,
+   "Hematology": 135,
+   "Ophthalmology": 135,
    "산부인과": 118,
    "Laboratory Medicine": 112,
    "호흡기": 68,
@@ -67,10 +67,10 @@ window.MEDKOS_INDEX = {
    "약리": 21,
    "이비인후과": 20,
    "정신과": 20,
-   "Structural Biology": 17,
-   "Medical Law": 14,
+   "Structural Biology": 18,
+   "Medical Law": 16,
+   "Preventive Medicine": 14,
    "영상의학": 14,
-   "Preventive Medicine": 13,
    "Emergency Medicine": 10,
    "Obstetrics and Gynecology": 6,
    "Medical Signal AI": 5,
@@ -92,13 +92,404 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3497,
-   "medium": 1480,
+   "high": 3511,
+   "medium": 1488,
    "low": 4
   },
-  "tagCount": 5783
+  "tagCount": 5791
  },
  "docs": [
+  {
+   "id": "kmle-2026-2200",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Preventive Medicine",
+   "subtopic": "A Study Asking Mothers about Cold Medicine in Early Pregnancy after Babies Born with or without Heart Defects",
+   "tags": [
+    "case-control-study",
+    "bias",
+    "information-bias"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-18",
+   "path": "content/kmle/2026/kmle-2026-2200.md",
+   "snippet": "연구진이 선천성 심장 기형을 가지고 태어난 아기 300명의 어머니와 기형 없이 태어난 아기 600명의 어머니를 같은 기간에 같은 지역 병원들에서 모아 임신 초기 감기약 복용 여부를 면담으로 조사하였다. 면담자는 같은 질문지를 썼고 대상자가 어느 군인지 모르게 면담하였다. 두 군의 어머니 나이, 흡연, 당뇨병 비율은 비슷하였다. 면담에서 임신 초기 감기약을 먹었다고 답한 비율은 기형아 어머니군 24 %, 대조군 12 %였고 교차",
+   "text": "Preventive Medicine A Study Asking Mothers about Cold Medicine in Early Pregnancy after Babies Born with or without Heart Defects case-control-study bias information-bias KMLE 2026 / Claude 연구진이 선천성 심장 기형을 가지고 태어난 아기 300명의 어머니와 기형 없이 태어난 아기 600명의 어머니를 같은 기간에 같은 지역 병원들에서 모아 임신 초기 감기약 복용 여부를 면담으로 조사하였다. 면담자는 같은 질문지를 썼고 대상자가 어느 군인지 모르게 면담하였다. 두 군의 어머니 나이, 흡연, 당뇨병 비율은 비슷하였다. 면담에서 임신 초기 감기약을 먹었다고 답한 비율은 기형아 어머니군 24 %, 대조군 12 %였고 교차비는 2.3이었다. 이후 같은 대상자들의 임신 초기 건강보험 처방 기록을 확인하자 감기약 처방 비율은 두 군 모두 약 11 %로 비슷하였다. 면담 결과와 처방 기록이 다르게 나온 이유로 가장 가능성이 높은 것은? A. 회상 바이어스 B. 선택 바이어스 C. 교란 D. 면담자 바이어스 E. 생태학적 오류 기형아를 낳은 어머니는 원인을 찾으려 임신 중 노출을 더 잘(또는 더 많이) 떠올린다 — 환자군에서만 노출 보고가 늘어 교차비가 부풀려진 회상 바이어스다. 객관적 기록에서는 차이가 없다."
+  },
+  {
+   "id": "kmle-2026-2199",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Medical Law",
+   "subtopic": "A Black Scab in the Armpit, Fever and a Trunk Rash Confirmed by Blood Test in a Farmer in Her Mid-sixties in Late October",
+   "tags": [
+    "infectious-disease-control-act",
+    "notification",
+    "scrub-typhus"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-18",
+   "path": "content/kmle/2026/kmle-2026-2199.md",
+   "snippet": "동네 내과 의원에 66세 여자가 닷새 전부터 열과 두통, 몸살이 있어 왔다. 10월 하순에 밭에서 고구마를 캤다. 몸통에 붉은 반점 발진이 있고 오른쪽 겨드랑이에 검은 딱지가 덮인 5 mm 궤양이 있다. 의사는 혈액을 검사기관에 보냈고 간접면역형광항체 검사에서 항체가가 진단 기준 이상으로 나와 쯔쯔가무시증으로 확진하고 독시사이클린을 처방하였다. 환자는 외래로 치료받기로 하였다. 감염병의 예방 및 관리에 관한 법률에 따라 의사가",
+   "text": "Medical Law A Black Scab in the Armpit, Fever and a Trunk Rash Confirmed by Blood Test in a Farmer in Her Mid-sixties in Late October infectious-disease-control-act notification scrub-typhus KMLE 2026 / Claude 동네 내과 의원에 66세 여자가 닷새 전부터 열과 두통, 몸살이 있어 왔다. 10월 하순에 밭에서 고구마를 캤다. 몸통에 붉은 반점 발진이 있고 오른쪽 겨드랑이에 검은 딱지가 덮인 5 mm 궤양이 있다. 의사는 혈액을 검사기관에 보냈고 간접면역형광항체 검사에서 항체가가 진단 기준 이상으로 나와 쯔쯔가무시증으로 확진하고 독시사이클린을 처방하였다. 환자는 외래로 치료받기로 하였다. 감염병의 예방 및 관리에 관한 법률에 따라 의사가 관할 보건소장에게 신고해야 하는 기한은? A. 즉시 B. 12시간 이내 C. 24시간 이내 D. 3일 이내 E. 7일 이내 쯔쯔가무시증은 제3급 감염병이며, 제3급 감염병은 발생을 알게 된 때부터 24시간 이내에 신고한다(제1급 즉시, 제2급 24시간, 제4급 7일)."
+  },
+  {
+   "id": "kmle-2026-2198",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Medical Law",
+   "subtopic": "A Confirmed Positive Test for the Virus That Causes AIDS in a Conscripted Soldier in His Early Twenties",
+   "tags": [
+    "hiv-prevention-act",
+    "notification",
+    "confidentiality"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "medium",
+   "date": "2026-12-18",
+   "path": "content/kmle/2026/kmle-2026-2198.md",
+   "snippet": "21세 남자 현역 병사가 소속 부대 의무대에서 받은 검진에서 HIV 선별검사 양성이 나와 군 병원으로 보내졌다. 확인검사에서 HIV 감염이 확인되었다. 증상은 없고 미혼이며 부모와 떨어져 생활관에서 다른 병사들과 함께 지낸다. 진단한 군의관은 법에 따라 감염인을 진단한 사실을 이미 관할 보건소장에게 신고하였다. 환자는 부모나 동료가 알게 될까 봐 걱정하며 아무에게도 알리지 말아 달라고 한다. 후천성면역결핍증 예방법에 따라 검진",
+   "text": "Medical Law A Confirmed Positive Test for the Virus That Causes AIDS in a Conscripted Soldier in His Early Twenties hiv-prevention-act notification confidentiality KMLE 2026 / Claude 21세 남자 현역 병사가 소속 부대 의무대에서 받은 검진에서 HIV 선별검사 양성이 나와 군 병원으로 보내졌다. 확인검사에서 HIV 감염이 확인되었다. 증상은 없고 미혼이며 부모와 떨어져 생활관에서 다른 병사들과 함께 지낸다. 진단한 군의관은 법에 따라 감염인을 진단한 사실을 이미 관할 보건소장에게 신고하였다. 환자는 부모나 동료가 알게 될까 봐 걱정하며 아무에게도 알리지 말아 달라고 한다. 후천성면역결핍증 예방법에 따라 검진한 사람이 검진 결과를 환자 본인 외에 통보해야 하는 사람은? A. 관할 시·도지사 B. 부모 C. 국방부장관 D. 소속 부대장 E. 질병관리청장 검진 결과는 본인 외에 통보할 수 없는 것이 원칙이지만, 검진 대상자가 군·교정시설 같은 공동생활자이면 해당 기관의 장(소속 부대장)에게 통보한다. 미성년자·심신미약자·심신상실자이면 법정대리인에게 통보한다."
+  },
+  {
+   "id": "kmle-2026-2197",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Ophthalmology",
+   "subtopic": "Three Days of a Watery, Light-sensitive Right Eye a Week after a Cold with Lip Blisters in a Man in His Mid-thirties",
+   "tags": [
+    "keratitis",
+    "red-eye",
+    "fluorescein"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-18",
+   "path": "content/kmle/2026/kmle-2026-2197.md",
+   "snippet": "35세 남자가 사흘 전부터 오른쪽 눈이 시리고 눈물이 나며 빛을 보면 눈이 부시다고 왔다. 이물감이 있고 시력이 조금 흐리다. 눈곱은 많지 않고 가려움은 없다. 콘택트렌즈는 끼지 않으며 눈을 다치거나 흙이 들어간 적은 없다. 일주일 전 감기를 앓은 뒤 입술에 물집이 났다가 아물었다. 이마나 코끝에 발진은 없다. 가족이나 직장 동료 중 눈병이 있는 사람은 없다. 시력은 오른쪽 0.7, 왼쪽 1.0이다. 오른쪽 결막은 각막 둘레 ",
+   "text": "Ophthalmology Three Days of a Watery, Light-sensitive Right Eye a Week after a Cold with Lip Blisters in a Man in His Mid-thirties keratitis red-eye fluorescein KMLE 2026 / Claude 35세 남자가 사흘 전부터 오른쪽 눈이 시리고 눈물이 나며 빛을 보면 눈이 부시다고 왔다. 이물감이 있고 시력이 조금 흐리다. 눈곱은 많지 않고 가려움은 없다. 콘택트렌즈는 끼지 않으며 눈을 다치거나 흙이 들어간 적은 없다. 일주일 전 감기를 앓은 뒤 입술에 물집이 났다가 아물었다. 이마나 코끝에 발진은 없다. 가족이나 직장 동료 중 눈병이 있는 사람은 없다. 시력은 오른쪽 0.7, 왼쪽 1.0이다. 오른쪽 결막은 각막 둘레 위주로 충혈되어 있다. 플루오레세인 염색에서 각막 중심부에 끝이 둥글게 부푼 나뭇가지 모양의 상피 결손이 보인다. 각막 감각은 오른쪽이 왼쪽보다 둔하다. 앞방은 맑고 동공 반응은 정상이며 안압은 정상이다. 귀앞 림프절은 만져지지 않는다. 가장 가능성이 높은 진단은? A. 세균성 각막염 B. 아데노바이러스 결막염 C. 단순포진 각막염 D. 가시아메바 각막염 E. 대상포진 각막염 끝이 부푼 나뭇가지 모양 각막 상피 결손, 각막 감각 저하, 최근 입술 물집은 단순포진 각막염(상피형)이다."
+  },
+  {
+   "id": "kmle-2026-2196",
+   "type": "kmle",
+   "unit": "",
+   "topic": "General Surgery",
+   "subtopic": "Pathology after Endoscopic Removal of a Sigmoid Colon Lesion Found on a Checkup Colonoscopy in a Man in His Early Sixties",
+   "tags": [
+    "t1-colorectal-cancer",
+    "endoscopic-submucosal-dissection",
+    "colectomy"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-18",
+   "path": "content/kmle/2026/kmle-2026-2196.md",
+   "snippet": "62세 남자가 건강검진 대장내시경에서 구불결장에 2.5 cm의 넓은 기저부 융기 병변이 발견되어 내시경 점막하 박리술로 한 덩어리로 절제하였다. 시술 뒤 출혈이나 천공은 없었고 배는 부드럽다. 배변 습관 변화, 혈변, 체중 감소는 없었다. 고혈압으로 약을 먹고 있으며 그 외 질환은 없고 일상생활에 지장이 없다. 가족 중 대장암 환자는 없다. 절제 조직의 병리 결과는 표와 같다. 흉부·복부·골반 CT에서 림프절 비대나 원격 전이",
+   "text": "General Surgery Pathology after Endoscopic Removal of a Sigmoid Colon Lesion Found on a Checkup Colonoscopy in a Man in His Early Sixties t1-colorectal-cancer endoscopic-submucosal-dissection colectomy KMLE 2026 / Claude 62세 남자가 건강검진 대장내시경에서 구불결장에 2.5 cm의 넓은 기저부 융기 병변이 발견되어 내시경 점막하 박리술로 한 덩어리로 절제하였다. 시술 뒤 출혈이나 천공은 없었고 배는 부드럽다. 배변 습관 변화, 혈변, 체중 감소는 없었다. 고혈압으로 약을 먹고 있으며 그 외 질환은 없고 일상생활에 지장이 없다. 가족 중 대장암 환자는 없다. 절제 조직의 병리 결과는 표와 같다. 흉부·복부·골반 CT에서 림프절 비대나 원격 전이는 없다. 다음으로 가장 적절한 치료는? A. 림프절 곽청 구불결장절제술 B. 6개월 뒤 대장내시경 C. 내시경 재절제 D. 보조 항암화학요법 E. 방사선치료 내시경 절제한 T1 대장암에서 수직 절제연 양성과 점막하 깊은 침윤(1,000 μm 이상)은 남은 암과 림프절 전이 위험이 있어, 림프관·혈관 침범이 없어도 림프절 곽청을 포함한 대장절제술을 추가한다."
+  },
+  {
+   "id": "kmle-2026-2195",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Obstetrics & Gynecology",
+   "subtopic": "Sudden Tearing Belly Pain and Stopped Contractions at Eight Centimeters during a Trial of Labor after a Previous Cesarean in a Woman in Her Early Thirties",
+   "tags": [
+    "trial-of-labor-after-cesarean",
+    "intrapartum-emergency",
+    "fetal-bradycardia"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-18",
+   "path": "content/kmle/2026/kmle-2026-2195.md",
+   "snippet": "33세 여자가 임신 39주에 진통으로 입원하였다. 3년 전 첫째를 둔위 때문에 자궁 아래쪽 가로 절개로 제왕절개하여 낳았고, 이번에는 질식분만을 원하여 시도 중이다. 진통이 약해 옥시토신으로 촉진하였다. 자궁경부가 8 cm 열린 상태에서 갑자기 배 전체가 찢어지는 듯 아프다고 하며, 이후 규칙적이던 자궁 수축이 멎었다. 질 출혈은 소량이다. 직전 내진에서 −1이던 태아 머리가 위로 올라가 만져지지 않는다. 배를 만지면 태아 몸",
+   "text": "Obstetrics & Gynecology Sudden Tearing Belly Pain and Stopped Contractions at Eight Centimeters during a Trial of Labor after a Previous Cesarean in a Woman in Her Early Thirties trial-of-labor-after-cesarean intrapartum-emergency fetal-bradycardia KMLE 2026 / Claude 33세 여자가 임신 39주에 진통으로 입원하였다. 3년 전 첫째를 둔위 때문에 자궁 아래쪽 가로 절개로 제왕절개하여 낳았고, 이번에는 질식분만을 원하여 시도 중이다. 진통이 약해 옥시토신으로 촉진하였다. 자궁경부가 8 cm 열린 상태에서 갑자기 배 전체가 찢어지는 듯 아프다고 하며, 이후 규칙적이던 자궁 수축이 멎었다. 질 출혈은 소량이다. 직전 내진에서 −1이던 태아 머리가 위로 올라가 만져지지 않는다. 배를 만지면 태아 몸의 일부가 피부 바로 밑에서 만져진다. 태아 심박동 감시에서 분당 70회의 서맥이 계속된다. 임신 중 혈압과 혈당은 정상이었다. 임신 중 초음파에서 태반은 자궁 바닥 뒤쪽에 붙어 있었다. 호흡곤란이나 청색증은 없다. 가장 가능성이 높은 진단은? A. 전치태반 B. 태반조기박리 C. 전치혈관 D. 자궁파열 E. 양수색전증 제왕절개 뒤 질식분만 시도 중 옥시토신 촉진, 갑작스러운 찢어지는 통증, 자궁 수축 소실, 태아 선진부 상승, 피부 밑에서 만져지는 태아, 태아 서맥과 모체 쇼크는 자궁파열이다."
+  },
+  {
+   "id": "kmle-2026-2194",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Pediatrics",
+   "subtopic": "Three Days of Fever, Vomiting and Lethargy after Three Doses of an Oral Antibiotic for an Ear Infection in a Three-year-old Boy",
+   "tags": [
+    "bacterial-meningitis",
+    "partially-treated",
+    "empiric-antibiotics"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-18",
+   "path": "content/kmle/2026/kmle-2026-2194.md",
+   "snippet": "3세 남아가 사흘 전부터 열이 나고 어제부터 토하며 오늘은 깨워도 처지고 보채 응급실에 왔다. 이틀 전 동네 의원에서 중이염으로 경구 아목시실린을 받아 세 번 먹었다. 예방접종은 일정대로 모두 맞았고 발달은 정상이었다. 결핵 환자 접촉은 없다. 기면 상태로 자극하면 울고, 목이 뻣뻣하다. 피부 발진과 점상출혈은 없고 입술 물집이나 피부 수포도 없다. 오른쪽 고막이 붉고 불룩하다. 국소 신경학적 결손은 없고 경련은 없었다. 두부",
+   "text": "Pediatrics Three Days of Fever, Vomiting and Lethargy after Three Doses of an Oral Antibiotic for an Ear Infection in a Three-year-old Boy bacterial-meningitis partially-treated empiric-antibiotics KMLE 2026 / Claude 3세 남아가 사흘 전부터 열이 나고 어제부터 토하며 오늘은 깨워도 처지고 보채 응급실에 왔다. 이틀 전 동네 의원에서 중이염으로 경구 아목시실린을 받아 세 번 먹었다. 예방접종은 일정대로 모두 맞았고 발달은 정상이었다. 결핵 환자 접촉은 없다. 기면 상태로 자극하면 울고, 목이 뻣뻣하다. 피부 발진과 점상출혈은 없고 입술 물집이나 피부 수포도 없다. 오른쪽 고막이 붉고 불룩하다. 국소 신경학적 결손은 없고 경련은 없었다. 두부 CT는 정상이다. 가장 적절한 치료는? A. 수액과 해열제 B. 반코마이신+세프트리악손 C. 아시클로버 D. 암피실린+젠타마이신 E. 항결핵제 4제 경구 항생제를 먹은 뒤라 뇌척수액이 림프구 우세이고 그람 염색이 음성이지만, 포도당이 매우 낮고(혈청 비 0.1) 단백·프로칼시토닌·CRP가 높아 부분 치료된 세균성 수막염이다 — 생후 1개월 넘은 소아의 경험적 치료는 반코마이신+세프트리악손이다."
+  },
+  {
+   "id": "kmle-2026-2193",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Psychiatry",
+   "subtopic": "Seeing Insects on the Wall, Sweating and a Tremor on the Third Day after Bowel Surgery in a Man in His Mid-fifties",
+   "tags": [
+    "alcohol-withdrawal",
+    "delirium",
+    "postoperative"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-18",
+   "path": "content/kmle/2026/kmle-2026-2193.md",
+   "snippet": "54세 남자가 대장암으로 복강경 결장절제술을 받고 3일째이다. 어젯밤부터 잠을 자지 않고 벽에 벌레가 기어 다닌다며 소리치고 수액 줄을 뽑으려 한다. 수술 전에는 의식이 명료했다. 가족에 따르면 20년 동안 매일 소주 두 병을 마셨고 입원한 날 아침까지 마셨다. 수술 후 진통제로 아세트아미노펜과 소량의 트라마돌을 쓰고 있다. 땀을 많이 흘리고 손이 떨린다. 날짜와 병원 이름을 말하지 못하고 주의가 금방 흐트러진다. 눈 움직임은",
+   "text": "Psychiatry Seeing Insects on the Wall, Sweating and a Tremor on the Third Day after Bowel Surgery in a Man in His Mid-fifties alcohol-withdrawal delirium postoperative KMLE 2026 / Claude 54세 남자가 대장암으로 복강경 결장절제술을 받고 3일째이다. 어젯밤부터 잠을 자지 않고 벽에 벌레가 기어 다닌다며 소리치고 수액 줄을 뽑으려 한다. 수술 전에는 의식이 명료했다. 가족에 따르면 20년 동안 매일 소주 두 병을 마셨고 입원한 날 아침까지 마셨다. 수술 후 진통제로 아세트아미노펜과 소량의 트라마돌을 쓰고 있다. 땀을 많이 흘리고 손이 떨린다. 날짜와 병원 이름을 말하지 못하고 주의가 금방 흐트러진다. 눈 움직임은 정상이고 안진은 없다. 무릎반사는 정상이고 발목 클로누스는 없다. 황달, 복수, 손바닥 홍반, 퍼덕떨림은 없다. 목 강직은 없고 수술 부위는 깨끗하다. 가장 가능성이 높은 진단은? A. 베르니케 뇌병증 B. 간성뇌병증 C. 세로토닌 증후군 D. 단기 정신병적 장애 E. 알코올 금단섬망 오랜 과음자가 마지막 음주 뒤 2~4일째에 지남력·주의 장애(섬망), 환시, 진전, 빈맥·고혈압·발한·미열의 자율신경 항진을 보이면 알코올 금단섬망이다."
+  },
+  {
+   "id": "kmle-2026-2192",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Psychiatry",
+   "subtopic": "Twenty Minutes of Fast Breathing, Tingling Lips and Cramped Fingers Just before a Class Presentation in a Woman in Her Early Twenties",
+   "tags": [
+    "hyperventilation",
+    "anxiety",
+    "respiratory-alkalosis"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "medium",
+   "date": "2026-12-18",
+   "path": "content/kmle/2026/kmle-2026-2192.md",
+   "snippet": "22세 여자가 학교 발표 직전 갑자기 숨이 가쁘고 가슴이 답답하며 입 주위와 손끝이 저리고 손가락이 오그라든다며 응급실에 왔다. 증상은 20분 전 시작되었다. 이전에도 시험 전 비슷한 일이 두 번 있었고 저절로 좋아졌다. 천식, 심장 질환, 당뇨병은 없고 먹는 약이나 경구피임약은 없다. 최근 장거리 이동이나 다리 부종은 없다. 숨을 빠르고 얕게 쉬며 불안해 보인다. 양쪽 폐 호흡음은 깨끗하고 쌕쌕거림은 없다. 심잡음은 없고 다",
+   "text": "Psychiatry Twenty Minutes of Fast Breathing, Tingling Lips and Cramped Fingers Just before a Class Presentation in a Woman in Her Early Twenties hyperventilation anxiety respiratory-alkalosis KMLE 2026 / Claude 22세 여자가 학교 발표 직전 갑자기 숨이 가쁘고 가슴이 답답하며 입 주위와 손끝이 저리고 손가락이 오그라든다며 응급실에 왔다. 증상은 20분 전 시작되었다. 이전에도 시험 전 비슷한 일이 두 번 있었고 저절로 좋아졌다. 천식, 심장 질환, 당뇨병은 없고 먹는 약이나 경구피임약은 없다. 최근 장거리 이동이나 다리 부종은 없다. 숨을 빠르고 얕게 쉬며 불안해 보인다. 양쪽 폐 호흡음은 깨끗하고 쌕쌕거림은 없다. 심잡음은 없고 다리 부종과 압통은 없다. 심전도는 정상 동리듬이다. 가장 적절한 처치는? A. 종이봉투 재호흡 B. 안심시키고 느린 호흡 유도 C. 정맥 로라제팜 D. 정맥 칼슘 글루콘산 E. 산소 투여 불안으로 유발된 과호흡이 호흡성 알칼리증과 입 주위·손끝 저림, 손가락 경련을 일으켰다. 폐색전·천식 단서가 없으므로 안심시키고 느리게 숨 쉬도록 이끄는 것이 첫 처치이며, 종이봉투 재호흡은 저산소 위험 때문에 권하지 않는다."
+  },
+  {
+   "id": "kmle-2026-2191",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Psychiatry",
+   "subtopic": "Eight Months of Washing His Hands Forty Times a Day after Touching Door Handles in a University Student Who Prefers Talking Therapy",
+   "tags": [
+    "obsessive-compulsive-disorder",
+    "psychotherapy",
+    "contamination"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-18",
+   "path": "content/kmle/2026/kmle-2026-2191.md",
+   "snippet": "19세 남자 대학생이 8개월 전부터 손이 더럽다는 생각이 떠나지 않아 하루 40번 넘게 손을 씻는다고 어머니와 함께 왔다. 공용 문손잡이나 엘리베이터 버튼을 만진 뒤에는 균이 옮아 가족이 병에 걸릴 것 같다는 생각이 들고, 손을 씻으면 잠시 편해지지만 곧 다시 불안해진다. 본인도 지나치다고 생각하며 그만두고 싶어 한다. 손등이 갈라져 피가 나고 수업에 늦는 일이 잦아졌다. 우울감, 자살 생각, 환청은 없다. 틱 증상이나 술·약",
+   "text": "Psychiatry Eight Months of Washing His Hands Forty Times a Day after Touching Door Handles in a University Student Who Prefers Talking Therapy obsessive-compulsive-disorder psychotherapy contamination KMLE 2026 / Claude 19세 남자 대학생이 8개월 전부터 손이 더럽다는 생각이 떠나지 않아 하루 40번 넘게 손을 씻는다고 어머니와 함께 왔다. 공용 문손잡이나 엘리베이터 버튼을 만진 뒤에는 균이 옮아 가족이 병에 걸릴 것 같다는 생각이 들고, 손을 씻으면 잠시 편해지지만 곧 다시 불안해진다. 본인도 지나치다고 생각하며 그만두고 싶어 한다. 손등이 갈라져 피가 나고 수업에 늦는 일이 잦아졌다. 우울감, 자살 생각, 환청은 없다. 틱 증상이나 술·약물 사용은 없고 내과 질환은 없다. 의식은 명료하고 사고 흐름은 정상이며 망상은 없다. 입원 치료는 원하지 않으며 약보다 상담 치료를 먼저 받고 싶어 한다. 이 환자에게 가장 적절한 정신치료 기법은? A. 환경치료 B. 정신분석적 정신치료 C. 이완훈련 D. 지지정신치료 E. 노출반응방지 오염 강박과 씻기 강박행동은 강박장애이며, 정신치료의 1차는 인지행동치료의 노출 및 반응방지 — 불안을 일으키는 상황(문손잡이)에 단계적으로 노출하고 씻기를 하지 않고 견디게 한다."
+  },
+  {
+   "id": "kmle-2026-2190",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Neurology",
+   "subtopic": "Thirty Minutes of Word-finding Trouble and a Weak Right Hand That Fully Resolved in a Woman in Her Early Seventies with High Blood Pressure",
+   "tags": [
+    "transient-ischemic-attack",
+    "atrial-fibrillation",
+    "secondary-prevention",
+    "ecg"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-18",
+   "path": "content/kmle/2026/kmle-2026-2190.md",
+   "snippet": "71세 여자가 2시간 전 30분 동안 말이 잘 나오지 않고 오른손에 힘이 빠졌다가 지금은 완전히 좋아져 응급실에 왔다. 고혈압으로 암로디핀을 먹고 있다. 당뇨병, 출혈 병력, 위궤양은 없다. 이전에 두근거림을 느낀 적은 없다. 지금 신경학적 진찰은 정상이다. 심잡음은 없고 양쪽 목동맥에서 잡음은 들리지 않는다. 뇌 MRI 확산강조영상에 급성 병변은 없고 뇌출혈도 없다. 목동맥 초음파에서 양쪽 목동맥 협착은 30 % 미만이다. ",
+   "text": "Neurology Thirty Minutes of Word-finding Trouble and a Weak Right Hand That Fully Resolved in a Woman in Her Early Seventies with High Blood Pressure transient-ischemic-attack atrial-fibrillation secondary-prevention ecg KMLE 2026 / Claude 71세 여자가 2시간 전 30분 동안 말이 잘 나오지 않고 오른손에 힘이 빠졌다가 지금은 완전히 좋아져 응급실에 왔다. 고혈압으로 암로디핀을 먹고 있다. 당뇨병, 출혈 병력, 위궤양은 없다. 이전에 두근거림을 느낀 적은 없다. 지금 신경학적 진찰은 정상이다. 심잡음은 없고 양쪽 목동맥에서 잡음은 들리지 않는다. 뇌 MRI 확산강조영상에 급성 병변은 없고 뇌출혈도 없다. 목동맥 초음파에서 양쪽 목동맥 협착은 30 % 미만이다. 심초음파에서 판막 질환은 없다. 응급실 감시기 리듬은 그림과 같다. 다음으로 가장 적절한 처치는? A. 아스피린+클로피도그렐 B. 목동맥 내막절제술 C. 정맥 내 혈전용해제 D. 헤파린 지속 정주 E. 아픽사반 증상이 완전히 사라진 일과성 허혈발작이고 감시기에서 심방세동이 확인되었다 — 판막 질환이 없는 심방세동의 심장색전 예방은 경구 항응고제(직접 경구 항응고제)이며, 일과성 허혈발작 뒤에는 바로 시작할 수 있다."
+  },
+  {
+   "id": "kmle-2026-2189",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Infectious Disease",
+   "subtopic": "Two Days of Fever and Severe Headache Turning to Drowsiness after a Week of a Draining Right Ear in a Man in His Late Thirties",
+   "tags": [
+    "bacterial-meningitis",
+    "tuberculous-meningitis",
+    "csf"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-18",
+   "path": "content/kmle/2026/kmle-2026-2189.md",
+   "snippet": "38세 남자가 이틀 전부터 열이 나고 머리가 심하게 아프며 오늘 아침부터 말이 어눌하고 자꾸 졸려 하여 가족이 데려왔다. 일주일 전부터 오른쪽 귀가 아프고 고름이 나왔다. 1년 전 직장 건강검진의 흉부 X선 사진은 정상이었고 결핵 치료를 받거나 결핵 환자와 접촉한 적은 없다. 기저질환과 복용 약은 없다. 부르면 눈을 뜨지만 질문에 엉뚱하게 답한다. 목이 뻣뻣하고 피부 발진은 없다. 오른쪽 고막은 붉고 천공이 있다. 국소 신경학",
+   "text": "Infectious Disease Two Days of Fever and Severe Headache Turning to Drowsiness after a Week of a Draining Right Ear in a Man in His Late Thirties bacterial-meningitis tuberculous-meningitis csf KMLE 2026 / Claude 38세 남자가 이틀 전부터 열이 나고 머리가 심하게 아프며 오늘 아침부터 말이 어눌하고 자꾸 졸려 하여 가족이 데려왔다. 일주일 전부터 오른쪽 귀가 아프고 고름이 나왔다. 1년 전 직장 건강검진의 흉부 X선 사진은 정상이었고 결핵 치료를 받거나 결핵 환자와 접촉한 적은 없다. 기저질환과 복용 약은 없다. 부르면 눈을 뜨지만 질문에 엉뚱하게 답한다. 목이 뻣뻣하고 피부 발진은 없다. 오른쪽 고막은 붉고 천공이 있다. 국소 신경학적 결손과 유두부종은 없다. 두부 CT는 오른쪽 꼭지돌기 벌집의 혼탁 외에는 정상이다. 가장 적절한 치료는? A. 항결핵제 4제 B. 세프트리악손+반코마이신 C. 아시클로버 D. 암포테리신B+플루시토신 E. 해열제와 수액 급성(이틀) 경과, 중이염 뒤 발생, 뇌척수액 호중구 우세·포도당 저하·단백 상승은 세균성 수막염이다. ADA 정상·인터페론감마 분비검사 음성은 결핵성 수막염 가능성을 낮춘다 — 경험적으로 세프트리악손+반코마이신(+덱사메타손)을 즉시 쓴다."
+  },
+  {
+   "id": "kmle-2026-2188",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Hematology",
+   "subtopic": "A Swollen Calf and a Halved Platelet Count Eight Days after Knee Replacement in a Man in His Late Sixties on Injections to Prevent Clots",
+   "tags": [
+    "heparin-induced-thrombocytopenia",
+    "anticoagulation",
+    "postoperative"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-18",
+   "path": "content/kmle/2026/kmle-2026-2188.md",
+   "snippet": "68세 남자가 오른쪽 무릎 인공관절 치환술을 받고 8일째이다. 수술 다음 날부터 깊은정맥혈전증 예방을 위해 비분획 헤파린을 피하주사로 맞고 있다. 오늘 아침부터 왼쪽 종아리가 붓고 아프다. 코피, 잇몸 출혈, 혈변은 없다. 다른 약은 아세트아미노펜뿐이고 최근 수혈은 받지 않았다. 수술 전 혈소판 수는 240,000/μL였다. 왼쪽 종아리 둘레가 오른쪽보다 3 cm 굵고 압통이 있다. 피부 점상출혈이나 주사 부위 괴사는 없다. ",
+   "text": "Hematology A Swollen Calf and a Halved Platelet Count Eight Days after Knee Replacement in a Man in His Late Sixties on Injections to Prevent Clots heparin-induced-thrombocytopenia anticoagulation postoperative KMLE 2026 / Claude 68세 남자가 오른쪽 무릎 인공관절 치환술을 받고 8일째이다. 수술 다음 날부터 깊은정맥혈전증 예방을 위해 비분획 헤파린을 피하주사로 맞고 있다. 오늘 아침부터 왼쪽 종아리가 붓고 아프다. 코피, 잇몸 출혈, 혈변은 없다. 다른 약은 아세트아미노펜뿐이고 최근 수혈은 받지 않았다. 수술 전 혈소판 수는 240,000/μL였다. 왼쪽 종아리 둘레가 오른쪽보다 3 cm 굵고 압통이 있다. 피부 점상출혈이나 주사 부위 괴사는 없다. 수술 부위는 깨끗하고 열은 없다. 하지 정맥 초음파에서 왼쪽 오금정맥에 혈전이 있다. 헤파린을 중단하면서 시작할 치료로 가장 적절한 것은? A. 혈소판 수혈 B. 와파린 C. 아가트로반 D. 에녹사파린 E. 아스피린 헤파린 시작 5~10일째 혈소판이 50 % 넘게 줄고 새 혈전이 생기면 헤파린유도 혈소판감소증 가능성이 높다 — 항체 결과를 기다리지 않고 헤파린을 끊고 비헤파린 항응고제(아가트로반)를 시작한다."
+  },
+  {
+   "id": "kmle-2026-2187",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Nephrology",
+   "subtopic": "Ten Days of Puffy Eyelids, Swollen Legs and Foamy Urine in a Previously Healthy Man in His Mid-twenties",
+   "tags": [
+    "nephrotic-syndrome",
+    "minimal-change-disease",
+    "glucocorticoid"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-18",
+   "path": "content/kmle/2026/kmle-2026-2187.md",
+   "snippet": "24세 남자가 열흘 전부터 아침에 눈꺼풀이 붓고 다리가 부으며 소변에 거품이 많아 왔다. 그동안 체중이 4 kg 늘었다. 최근 감기나 인후통은 없었고 진통제나 한약을 먹지 않았다. 당뇨병, 고혈압, 간질환은 없고 가족 중 콩팥병 환자는 없다. 얼굴과 양쪽 정강이에 눌러서 들어가는 부종이 있다. 피부 발진과 관절 부종은 없다. B형·C형 간염 바이러스 검사와 HIV 검사는 음성이다. 콩팥 생검에서 광학현미경으로 사구체는 정상으로",
+   "text": "Nephrology Ten Days of Puffy Eyelids, Swollen Legs and Foamy Urine in a Previously Healthy Man in His Mid-twenties nephrotic-syndrome minimal-change-disease glucocorticoid KMLE 2026 / Claude 24세 남자가 열흘 전부터 아침에 눈꺼풀이 붓고 다리가 부으며 소변에 거품이 많아 왔다. 그동안 체중이 4 kg 늘었다. 최근 감기나 인후통은 없었고 진통제나 한약을 먹지 않았다. 당뇨병, 고혈압, 간질환은 없고 가족 중 콩팥병 환자는 없다. 얼굴과 양쪽 정강이에 눌러서 들어가는 부종이 있다. 피부 발진과 관절 부종은 없다. B형·C형 간염 바이러스 검사와 HIV 검사는 음성이다. 콩팥 생검에서 광학현미경으로 사구체는 정상으로 보이고 면역형광 염색은 음성이며, 전자현미경에서 발세포 발돌기가 넓게 소실되어 있고 전자 밀집 침착물은 없다. 가장 적절한 치료는? A. 리툭시맙 B. 사이클로포스파마이드 C. 타크롤리무스 D. 프레드니솔론 E. 마이코페놀레이트 성인 미세변화병의 첫 발병은 고용량 경구 글루코코르티코이드(프레드니솔론)가 1차 치료다. 칼시뉴린 억제제·사이클로포스파마이드·리툭시맙은 자주 재발·스테로이드 의존·스테로이드 금기일 때 쓴다."
+  },
+  {
+   "id": "kmle-2026-2186",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Pulmonology",
+   "subtopic": "A Year of Slowly Worsening Dry Cough and Breathlessness with Clubbed Fingers in a Former Smoker in His Late Sixties",
+   "tags": [
+    "interstitial-lung-disease",
+    "idiopathic-pulmonary-fibrosis",
+    "hrct"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-18",
+   "path": "content/kmle/2026/kmle-2026-2186.md",
+   "snippet": "67세 남자가 1년 전부터 서서히 심해지는 마른기침과 숨참으로 왔다. 지금은 한 층 계단을 오르면 숨이 차다. 열, 체중 감소, 관절통, 피부 발진, 손가락이 추위에 하얗게 변하는 증상, 삼킴 곤란은 없다. 40갑년의 흡연력이 있고 10년 전에 끊었다. 새를 기르지 않고 분진을 다루는 일을 한 적이 없으며 복용 중인 약은 없다. 양쪽 폐 아래쪽 뒤에서 들숨 끝에 찍찍이를 떼는 듯한 소리가 들리고 손가락 끝이 곤봉처럼 둥글다. ",
+   "text": "Pulmonology A Year of Slowly Worsening Dry Cough and Breathlessness with Clubbed Fingers in a Former Smoker in His Late Sixties interstitial-lung-disease idiopathic-pulmonary-fibrosis hrct KMLE 2026 / Claude 67세 남자가 1년 전부터 서서히 심해지는 마른기침과 숨참으로 왔다. 지금은 한 층 계단을 오르면 숨이 차다. 열, 체중 감소, 관절통, 피부 발진, 손가락이 추위에 하얗게 변하는 증상, 삼킴 곤란은 없다. 40갑년의 흡연력이 있고 10년 전에 끊었다. 새를 기르지 않고 분진을 다루는 일을 한 적이 없으며 복용 중인 약은 없다. 양쪽 폐 아래쪽 뒤에서 들숨 끝에 찍찍이를 떼는 듯한 소리가 들리고 손가락 끝이 곤봉처럼 둥글다. 쌕쌕거림은 없다. 다리 부종과 경정맥 확장은 없다. 흉부 X선 사진에서 양쪽 아래 폐야에 그물 모양 음영이 있다. 폐기능검사에서 FEV1/FVC 0.84, 노력폐활량은 예측치의 68 %, 폐확산능은 예측치의 52 %이다. 다음으로 시행할 검사로 가장 적절한 것은? A. 고해상도 흉부 CT B. 기관지내시경 폐생검 C. 외과적 폐생검 D. 폐관류 스캔 E. 기관지 유발검사 제한성 장애와 확산능 저하, 양쪽 아래 폐의 들숨 끝 수포음과 곤봉지는 간질성 폐질환을 시사하며, 먼저 고해상도 흉부 CT로 양상을 본다 — 전형적인 통상형 간질성 폐렴 양상이면 생검 없이 특발성 폐섬유증으로 진단한다."
+  },
+  {
+   "id": "kmle-2026-2185",
+   "type": "kmle",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "Two Days of Sharp Central Chest Pain Eased by Leaning Forward Ten Days after a Cold in a Man in His Late Twenties",
+   "tags": [
+    "pericarditis",
+    "chest-pain",
+    "st-elevation"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-18",
+   "path": "content/kmle/2026/kmle-2026-2185.md",
+   "snippet": "28세 남자가 이틀 전부터 생긴 가슴 통증으로 응급실에 왔다. 통증은 가슴 한가운데를 찌르는 듯하고 숨을 깊이 들이쉬거나 똑바로 누우면 심해지며, 앉아서 몸을 앞으로 숙이면 줄어든다. 통증은 왼쪽 승모근 쪽으로 뻗친다. 열흘 전 콧물과 인후통을 앓았다. 흡연은 하지 않고 기저질환과 복용 약은 없다. 최근 장거리 여행이나 수술은 없었다. 숨이 차지는 않는다. 양팔 혈압 차이는 없다. 경정맥 확장은 없고, 왼쪽 복장뼈 가장자리에서",
+   "text": "Cardiology Two Days of Sharp Central Chest Pain Eased by Leaning Forward Ten Days after a Cold in a Man in His Late Twenties pericarditis chest-pain st-elevation KMLE 2026 / Claude 28세 남자가 이틀 전부터 생긴 가슴 통증으로 응급실에 왔다. 통증은 가슴 한가운데를 찌르는 듯하고 숨을 깊이 들이쉬거나 똑바로 누우면 심해지며, 앉아서 몸을 앞으로 숙이면 줄어든다. 통증은 왼쪽 승모근 쪽으로 뻗친다. 열흘 전 콧물과 인후통을 앓았다. 흡연은 하지 않고 기저질환과 복용 약은 없다. 최근 장거리 여행이나 수술은 없었다. 숨이 차지는 않는다. 양팔 혈압 차이는 없다. 경정맥 확장은 없고, 왼쪽 복장뼈 가장자리에서 심장 주기마다 세 번씩 긁는 듯한 소리가 들린다. 양쪽 폐 호흡음은 정상이고 다리 부종과 종아리 압통은 없다. 심전도에서 aVR과 V1을 제외한 거의 모든 유도에 위로 오목한 ST 분절 상승과 PR 분절 하강이 있고 맞은편 유도의 ST 하강은 없다. 흉부 X선 사진은 정상이다. 가장 가능성이 높은 진단은? A. 급성 심낭염 B. 급성 심근경색 C. 대동맥 박리 D. 폐색전증 E. 자연 기흉 자세에 따라 변하는 흉막성 흉통·심낭 마찰음·관상동맥 영역을 따르지 않는 광범위 오목 ST 상승과 PR 하강, 정상 트로포닌은 급성 심낭염을 가리킨다."
+  },
+  {
+   "id": "paper-2026-1073",
+   "type": "paper",
+   "unit": "",
+   "topic": "Structural Biology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / ACS applied materials & interfaces",
+   "confidence": "medium",
+   "date": "2026-12-16",
+   "path": "content/papers/2026/2026-12-16_paper-2026-1073_bioinspired_pure_regenerated_silk_fibroin_absorbable_sutures.md",
+   "snippet": "Title Bioinspired Pure Regenerated Silk Fibroin Absorbable Sutures Engineered via Anterior Silk Gland Microenvironment Mimicry for Low Inflammatory Visceral Repair Authors Zhang Xin, Chen Jiacheng, Zhan Kejing, Cheng Chunzu, Liu Yuxi, Li Hu",
+   "text": "Structural Biology scraped pubmed PubMed / ACS applied materials & interfaces Title Bioinspired Pure Regenerated Silk Fibroin Absorbable Sutures Engineered via Anterior Silk Gland Microenvironment Mimicry for Low Inflammatory Visceral Repair Authors Zhang Xin, Chen Jiacheng, Zhan Kejing, Cheng Chunzu, Liu Yuxi, Li Hui, Yan Tao, Cheng Bowen, et al. Journal / DOI ACS applied materials & interfaces · DOI: 10.1021/acsami.6c20962 · PMID: 43193321 https://pubmed.ncbi.nlm.nih.gov/43193321/ Abstract Regenerated silk fibroin (RSF) is an ideal candidate for absorbable sutures due to its excellent biocompatibility, avoiding the localized aseptic inflammation caused by synthetic polyesters. However, pure RSF faces a severe mechanical bottleneck under eco friendly processing. Inspired by the natural liquid to solid transition in the silkworm anterior silk gland, we developed an all aqueous biomimetic wet spinning strategy. We systematically mimicked the silk gland microenvironment by combining multi metal ions, a pH gradient, and shear flow fields. This process induced native silk like aggregated structures and enabled the fabrication of high performance pure RSF sutures. Guided by AlphaFold 3 predictions, multivalent metal ions were introduced stepwise into the dope to screen electrostatic repulsion and optimize crosslinking networks, producing an ultra viscous aqueous dope ( 1000 Pa·s). Progressive proton diffusion in an acidified bath induced β sheet nucleation, while pre drawing applied shear flow to align fibroin chains. Consequently, the resulting pure RSF fibers achieved a crystallinity of 55.7% and a Hermans orientation factor of 0.85, exhibiting a breaking stress of 282 MPa, an initial modulus of 6.4 GPa, and an elongation of 25.93%. In vitro assays confirmed negligible cytotoxicity and complete enzymatic biodegradation within 30 days. In a rat full thickness gastric perforation model, the RSF sutures reduced CD68+ macrophage infiltration from ∼19% (commercial PGA) to 4% at postoperative day 7, substantially attenuating foreign body reactions and postoperative tissue adhesions. Overall, this work establishes a green biomimetic spinning paradigm and highlights the strong clinical potential of pure RSF sutures for visceral repair. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1072",
+   "type": "paper",
+   "unit": "",
+   "topic": "Pediatrics",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Nutrients",
+   "confidence": "medium",
+   "date": "2026-12-16",
+   "path": "content/papers/2026/2026-12-16_paper-2026-1072_evaluating_adherence_to_locally_sourced_food_vouchers_and_ca.md",
+   "snippet": "Title Evaluating Adherence to Locally Sourced Food Vouchers and Cash Transfer Modalities for the Management of Moderate Acute Malnutrition Among Children Aged 6 59 Months in Ethiopia: A Sub Study of a Cluster Randomized Non Inferiority Tria",
+   "text": "Pediatrics scraped pubmed PubMed / Nutrients Title Evaluating Adherence to Locally Sourced Food Vouchers and Cash Transfer Modalities for the Management of Moderate Acute Malnutrition Among Children Aged 6 59 Months in Ethiopia: A Sub Study of a Cluster Randomized Non Inferiority Trial Authors Gebreyesus Seifu Hagos, Abebe Arsema, Paulos Genet Kiflemariam, Kassahun Eskeziaw Abebe, Nigatu Yakob Desalegn, Fule Meron Tamirat, Tesfaye Feven Hailu, Awoke Tesfamichael, et al. Journal / DOI Nutrients · DOI: 10.3390/nu18233888 · PMID: 43174855 https://pubmed.ncbi.nlm.nih.gov/43174855/ Abstract BACKGROUND: Food vouchers and cash transfers are promising approaches for managing moderate acute malnutrition (MAM), but their effectiveness may depend on whether intervention foods reach and are consumed by the intended child. METHODS: This cross sectional sub study, nested within a cluster randomized controlled trial conducted in Ethiopia from October to November 2025, assessed food consumption adherence among 1982 children aged 6 59 months enrolled in the voucher (n = 954) and cash (n = 1028) arms. Data were collected using a structured adherence assessment tool and program records. Based on caregiver reported child consumption and household sharing of intervention foods, adherence was categorized as high (75 100% consumed), moderate (50 <75%), or low (<50%). Factors associated with adherence were examined separately by arm using ordinal or partial proportional odds regression, as appropriate, with health post clustered robust standard errors. RESULTS: Adherence data were available for 1980 children. High adherence was observed among 62.6% of children in the voucher arm and 58.2% in the cash arm. The overall adherence distributions did not differ significantly after accounting for clustering at the health post level. Household food security was associated with higher adherence in both arms. Compared with severe food insecurity, food security was associated with greater odds of being in a higher adherence category in the voucher (adjusted odds ratio [AOR] = 2.19, 95% confidence interval [CI]: 1.00 4.79) and cash (AOR = 5.88, 95% CI: 2.78 12.47) arms. In the voucher arm, secondary or higher caregiver education was associated with lower adherence (AOR = 0.58, 95% CI: 0.38 0.88). In the cash arm, adequate social and behavior change communication (SBCC) exposure was associated with higher adherence (AOR = 1.83, 95% CI: 1.03 3.23). Small family size was associated with greater odds of high versus low or moderate adherence (AOR = 2.97, 95% CI: 1.66 5.29), while medium family size was associated with higher adherence across both cumulative thresholds (AOR = 1.42, 95% CI: 1.05 1.93). Household wealth was not independently associated with adherence in either arm. CONCLUSION: The majority of children had high food consumption adherence, with patterns varying by household socioeconomic characteristics and SBCC exposure. Addressing household barriers and strengthening context sensitive behavioral support may further improve adherence to voucher and cash based MAM management approaches. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1071",
+   "type": "paper",
+   "unit": "",
+   "topic": "Pathology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / The British journal of dermatology",
+   "confidence": "medium",
+   "date": "2026-12-16",
+   "path": "content/papers/2026/2026-12-16_paper-2026-1071_geriatric_onset_atopic_dermatitis_refractory_to_dupilumab_a_.md",
+   "snippet": "Title Geriatric onset atopic dermatitis refractory to dupilumab: a diagnostic and therapeutic challenge with microbiome implications Authors Hai Josephine Journal / DOI The British journal of dermatology · DOI: 10.1093/bjd/ljag444.021 · PMI",
+   "text": "Pathology scraped pubmed PubMed / The British journal of dermatology Title Geriatric onset atopic dermatitis refractory to dupilumab: a diagnostic and therapeutic challenge with microbiome implications Authors Hai Josephine Journal / DOI The British journal of dermatology · DOI: 10.1093/bjd/ljag444.021 · PMID: 43193373 https://pubmed.ncbi.nlm.nih.gov/43193373/ Abstract BACKGROUND: Late onset atopic dermatitis (AD) presenting in elderly patients is increasingly recognized but diagnostically challenging. Elderly patients are underrepresented in clinical trials often due to due to strict exclusion criteria such as existing comorbidities, polypharmacy, or higher safety risks. Additionally, the immunologic landscape of aging ('inflammaging') including altered skin barrier function, microbiome dysbiosis, and shifts in innate and adaptive immunity may contribute to atypical disease presentations and variable therapeutic responses.1 3 We present a case of geriatric onset AD refractory to dupilumab, notable for patient reported response to antibiotic therapy and subsequent transition to nemolizumab. Through this case we also discuss the emerging role of cutaneous microbiome dysbiosis in treatment resistant disease. CASE PRESENTATION/MATERIALS AND METHODS: A 77 year old male with no prior history of atopy presented with new onset generalized pruritic rash beginning at age 70. Clinical examination demonstrated diffuse xerosis with eczematous patches involving the trunk, bilateral thighs, buttocks, and neck without lymphadenopathy. Skin biopsy demonstrated spongiotic dermatitis, further supporting eczematous dermatitis as the leading diagnosis. An extensive workup was undertaken to exclude alternative etiologies, including chest CT (negative for malignancy), T cell receptor gene rearrangement studies (negative for mycosis fungoides), CBC, and CMP. Drug eruption was also excluded on histopathology. The patient was initiated on dupilumab 300 mg every 2 weeks in September 2023 with adjunctive topical triamcinolone 0.1% ointment and tacrolimus 0.1% ointment. Despite over 2 years of dupilumab injections, the patient experienced persistent pruritus and intermittent flares of eczema. Notably, the patient experienced meaningful improvement on two separate occasions associated with short courses of amoxicillin clavulanate. First, during a course prescribed for a dental procedure in November 2025, after which pruritus recurred upon discontinuation. We subsequently prescribed a 10 day trial in March 2026, after which the patient reported pruritus and eczema improved significantly, although not as much as with first exposure. Given the patient's recalcitrant disease, nemolizumab was initiated in April 2026, with continuation of topical therapies. RESULTS: The temporal relationship between antibiotic exposure and skin clearance raises clinical suspicion for Staphylococcus aureus dysbiosis as a potential contributor to disease persistence and dupilumab failure.7 It also suggests a pattern of microbiome dependent disease activity. Literature supports the role of S. aureus overcolonization in driving type 2 inflammation and perpetuating barrier dysfunction. Notably, dupilumab has been shown to shift the skin microbiome toward greater diversity and reduced S. aureus burden, yet clinical and microbiome responses may be dissociated in some patients.4,5 Nemolizumab (FDA approved in December 2024) is an anti IL 31 receptor alpha monoclonal antibody that offers a distinct mechanistic approach by targeting the neuroimmune itch inflammation axis particularly relevant in patients' refractory pruritus.6,8. CONCLUSIONS: This case illustrates the diagnostic and therapeutic complexity of geriatric onset AD refractory to biologic therapy. Two separate antibiotic associated clinical responses in the same patient exemplifies how S. aureus dysbiosis may act as an unresolved driver of inflammation independent of IL 4/IL 13 pathway blockade in some patients, especially the elderly.1 5 Clinicians should consider cutaneous microbiome dynamics when evaluating biologic non response. The transition to nemolizumab in this dupilumab refractory patient highlights the growing importance of mechanistically diverse biologic options in difficult to treat geriatric AD.6 8 Outcomes following nemolizumab initiation are pending and will be reported at the time of presentation. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1070",
+   "type": "paper",
+   "unit": "",
+   "topic": "Nephrology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Nutrition reviews",
+   "confidence": "medium",
+   "date": "2026-12-16",
+   "path": "content/papers/2026/2026-12-16_paper-2026-1070_dietary_index_for_gut_microbiota_and_human_health_a_scoping_.md",
+   "snippet": "Title Dietary Index for Gut Microbiota and Human Health: A Scoping Review and Critical Appraisal of Emerging Evidence Authors Li Dong Run, Wang Lei, Qin Xue, Gong Ting Ting, Wu Qi Jun Journal / DOI Nutrition reviews · DOI: 10.1093/nutrit/nu",
+   "text": "Nephrology scraped pubmed PubMed / Nutrition reviews Title Dietary Index for Gut Microbiota and Human Health: A Scoping Review and Critical Appraisal of Emerging Evidence Authors Li Dong Run, Wang Lei, Qin Xue, Gong Ting Ting, Wu Qi Jun Journal / DOI Nutrition reviews · DOI: 10.1093/nutrit/nuag178 · PMID: 43193365 https://pubmed.ncbi.nlm.nih.gov/43193365/ Abstract The gut microbiota is a plausible intermediary between habitual diet and chronic disease risk, yet established diet quality indices were not originally designed to capture the microbiota supportive potential of diet. The dietary index for gut microbiota (DI GM), a literature derived 14 component score, was developed to fill this gap, and its applications have expanded rapidly. The evidence on DI GM development and validation, its application to human health outcomes, and the level of evidence supporting its interpretation as a microbiota oriented dietary exposure are mapped, synthesized, and critically interpreted in this scoping review and critical appraisal. The PubMed and Europe PubMed Central databases were searched from inception through May 24, 2026. Two reviewers independently screened records and charted data using a piloted extraction form. Of 174 unique records screened, 158 were included. Findings were not pooled. A total of 99 records were charted individually into a 4 tier evidence map by study design, direct microbiome or omics measurement, and outcome domain, and 59 additional cross sectional National Health and Nutrition Examination Survey (NHANES) analyses were catalogued separately. Higher DI GM scores were most consistently associated with favorable findings for obesity, metabolic syndrome, type 2 diabetes, metabolic dysfunction associated steatotic liver disease, hypertension, cardiovascular disease, chronic kidney disease, colorectal and other gastrointestinal cancers, irritable bowel syndrome, constipation, cognitive function, frailty, sarcopenia, and death. However, most evidence derives from cross sectional analyses of overlapping NHANES cycles, and direct validation against measured gut microbiome composition remains limited to component level findings. The DI GM is at an early stage of development: validation relies predominantly on reanalysis of a single data set, and its fixed set of 14 dietary variables does not capture the full complexity of diet microbiome interactions. Its use should be restricted, presently, to research purposes and is not recommended for clinical settings or public health policy. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1069",
+   "type": "paper",
+   "unit": "",
+   "topic": "Infectious Disease",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Social science & medicine (1982)",
+   "confidence": "medium",
+   "date": "2026-12-16",
+   "path": "content/papers/2026/2026-12-16_paper-2026-1069_corrigendum_to_migrant_labour_and_antimicrobial_resistance_i.md",
+   "snippet": "Title Corrigendum to \"Migrant labour and antimicrobial resistance in two Nepali factories: A biosocial analysis\" [Soc. Sci. Med. 410 (2026) 119886] Authors Seeberg Jens, Upadhyay Rashmi, Carstensen Leela Sengupta, Valentin Karen, Kotwani An",
+   "text": "Infectious Disease scraped pubmed PubMed / Social science & medicine (1982) Title Corrigendum to \"Migrant labour and antimicrobial resistance in two Nepali factories: A biosocial analysis\" [Soc. Sci. Med. 410 (2026) 119886] Authors Seeberg Jens, Upadhyay Rashmi, Carstensen Leela Sengupta, Valentin Karen, Kotwani Anita Journal / DOI Social science & medicine (1982) · DOI: 10.1016/j.socscimed.2026.120150 · PMID: 43193239 https://pubmed.ncbi.nlm.nih.gov/43193239/ Abstract (PubMed에 초록 없음) Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1068",
+   "type": "paper",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / European journal of preventive cardiology",
+   "confidence": "medium",
+   "date": "2026-12-16",
+   "path": "content/papers/2026/2026-12-16_paper-2026-1068_musculoskeletal_events_and_risk_of_incident_amyloidosis_in_t.md",
+   "snippet": "Title Musculoskeletal events and risk of incident amyloidosis in the general population Authors Rønborg Søren N, Greve Anders M, Christoffersen Mette, Dalila Nawar, Nordestgaard Børge G, Frikke Schmidt Ruth, Tybjærg Hansen Anne Journal / DO",
+   "text": "Cardiology scraped pubmed PubMed / European journal of preventive cardiology Title Musculoskeletal events and risk of incident amyloidosis in the general population Authors Rønborg Søren N, Greve Anders M, Christoffersen Mette, Dalila Nawar, Nordestgaard Børge G, Frikke Schmidt Ruth, Tybjærg Hansen Anne Journal / DOI European journal of preventive cardiology · DOI: 10.1093/eurjpc/zwag612 · PMID: 43193140 https://pubmed.ncbi.nlm.nih.gov/43193140/ Abstract AIMS: In the general population, more information about the potential link between musculoskeletal events and amyloidosis is needed to identify patients earlier. We determined whether musculoskeletal events were associated with an increased risk of incident amyloidosis in the general population. METHODS: We determined risk of incident amyloidosis as a function of seven musculoskeletal events individually and combined in a Danish Nationwide Cohort(DNC), with validation in the UK Biobank(UKBB) and the Copenhagen General Population Study(CGPS), totaling 8,731,287 individuals. RESULTS: During a median follow up of 21.9 and 13.6 years, 1,842 and 522 individuals were diagnosed with amyloidosis in the DNC and UKBB, respectively. Carpal tunnel syndrome, spinal stenosis, trigger digit, and hip osteoarthritis were associated with amyloidosis in both studies, with minimum and maximum hazard ratios(HRs) of 2.43(95% CI, 1.97 3.00) for spinal stenosis and 7.83(6.54 9.36) for carpal tunnel syndrome. Two or more versus no musculoskeletal events were associated with HRs of 9.80(7.72 12.5) in the DNC and 5.89(2.62 13.2) in the UKBB. Median time from event to amyloidosis was 8.6 years. The 10 year absolute risk of amyloidosis was 3.2% in men aged 75 years with 2 or more musculoskeletal events and atrial fibrillation at baseline. CONCLUSION: Carpal tunnel syndrome, spinal stenosis, trigger digit, and hip osteoarthritis were associated with substantially higher risk of incident amyloidosis in the general population with median time to amyloidosis diagnosis of 8.6 years. More events, male sex, increasing age, and atrial fibrillation were associated with higher risk. These findings may guide further efforts to identify patients with amyloidosis earlier. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
   {
    "id": "kmle-2026-2183",
    "type": "kmle",
