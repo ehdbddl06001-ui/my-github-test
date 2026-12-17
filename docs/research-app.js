@@ -525,7 +525,21 @@
     var cross = document.getElementById("gapCross"), start = 0, saved = {};
     var warning = "이 기기의 연구 공백 기록을 읽거나 저장하지 못했습니다. 기존 기록은 그대로 둡니다.";
     try { saved = store.read(); } catch (e) { status.textContent = warning; }
-    var rows = store.merge((graph.discoveries.researchGaps || []).map(function (gap) {
+    var d = graph.discoveries || {}, alerts = new Map(), gaps = new Map();
+    var onlyAlerts = document.getElementById("gapOnlyAlerts");
+    (d.researchGaps || []).forEach(function (g) { gaps.set(g.gapId,g); });
+    (d.gapResolutions || []).forEach(function (r) {
+      if (!index.by.has(r.paperId)) return;
+      if (!alerts.has(r.gapId)) alerts.set(r.gapId,[]);
+      alerts.get(r.gapId).push(r);
+      if (!gaps.has(r.gapId)) gaps.set(r.gapId,r.gap);
+    });
+    document.getElementById("gapAlertCount").textContent = alerts.size;
+    var choices = document.getElementById("gapGenomes");
+    graph.nodes.filter(function (n) { return n.kind === "genomics"; }).forEach(function (n) {
+      choices.appendChild(new Option(n.title,n.id));
+    });
+    var rows = store.merge(Array.from(gaps.values()).map(function (gap) {
       return rules.buildGapSourcePack(index,gap);
     }),saved);
     var byId = new Map(rows.map(function (p) { return [p.gapId,p]; }));
@@ -541,6 +555,51 @@
           '<button type="button" data-file="' + fmt + '">' + label + ' 저장</button>';
       }).join("");
     }
+    var fields = {pdbIds:"PDB",uniprotIds:"UniProt",genomicsIds:"유전체학 단원",reactomePathways:"Reactome"};
+    function molecularHtml(p) {
+      return '<details class="rs-molecules"><summary>구조·유전체·경로 자료 연결</summary>' +
+        '<p><a href="structbio.html">구조화학</a> · <a href="genomics.html">유전체학</a> · 직접 확인한 ID를 공백으로 구분해 입력하세요.</p>' +
+        Object.keys(fields).map(function (key) {
+          var ids = (p.molecularLinks || {})[key] || [];
+          return '<label>' + fields[key] + '<input data-mol="' + key + '" value="' + esc(ids.join(" ")) + '"' +
+            (key === "genomicsIds" ? ' list="gapGenomes"' : "") + '></label>';
+        }).join("") + '<div class="rs-backup-row" data-links>' + molecularUrls(p.molecularLinks) + '</div></details>';
+    }
+    function molecularUrls(slots) {
+      return Object.keys(fields).map(function (key) {
+        return ((slots || {})[key] || []).map(function (id) {
+          var url = store.molecularUrl(key,id,index.by);
+          return url ? '<a target="_blank" rel="noopener noreferrer" href="' + esc(url) + '">' + esc(id) + ' ↗</a>' : "";
+        }).join(" ");
+      }).join(" ");
+    }
+    function saveMolecules(card) {
+      var links = {};
+      for (var input of card.querySelectorAll("[data-mol]")) {
+        var key = input.dataset.mol;
+        var ids = Array.from(new Set(input.value.split(/[\s,]+/).filter(Boolean)));
+        var invalid = ids.some(function (id) { return !store.molecularUrl(key,id,index.by); });
+        input.setAttribute("aria-invalid",String(invalid));
+        if (invalid) {
+          card.querySelector('[role="status"]').textContent = fields[key] + " ID를 확인하세요. 이전 연결을 유지합니다.";
+          return false;
+        }
+        links[key] = ids;
+      }
+      if (!update(card,{molecularLinks:links})) return false;
+      card.querySelector("[data-links]").innerHTML = molecularUrls(links);
+      return true;
+    }
+    function candidates(p) {
+      return (alerts.get(p.gapId) || []).map(function (r) {
+        var paper = index.by.get(r.paperId);
+        return '<p class="rs-detection"><strong>신규 논문 연결 후보 · 원문 대조 대기</strong><br>' +
+          '<a href="constellation.html#node=' + encodeURIComponent(paper.id) + '">' + esc(paper.title) + '</a> · ' +
+          esc(r.signals.join(" · ")) + '</p>';
+      }).join("");
+    }
+
+
     function renderCard(p) {
       return '<article data-gap="' + p.gapId + '" class="rs-backup"><div class="rs-backup-row">' +
         '<strong>우선순위 ' + p.gap_priority_score + (p.archived ? " · 저장본" : "") + '</strong>' +
@@ -557,6 +616,7 @@
         '<select aria-label="논문 준비 트랙" data-destination>' + DATA.tracks.map(function (t) {
           return '<option value="' + esc(t.id) + '">' + esc(t.subtopic) + '</option>';
         }).join("") + '</select><button type="button" data-send>두 논문 전달</button></div>' +
+        candidates(p) + molecularHtml(p) +
         '<label>진행 상태 <select data-progress>' + options(p.status) + '</select></label>' +
         '<label> 연구 메모<textarea class="rs-backup-ta" rows="2" data-note>' + esc(p.userNote) + '</textarea></label>' +
         '<div class="rs-backup-row"><button type="button" data-save>이 기기에 저장</button>' + exportsHtml() +
@@ -564,7 +624,8 @@
     }
     function render() {
       var list = rows.filter(function (p) {
-        return (!filter.value || p.status === filter.value) && (!cross.checked || p.crossTopic);
+        return (!filter.value || p.status === filter.value) && (!cross.checked || p.crossTopic) &&
+          (!onlyAlerts.checked || alerts.has(p.gapId));
       });
       if (start >= list.length) start = 0;
       body.innerHTML = '<div class="rs-backup-row"><strong>' + list.length + '개 중 ' +
@@ -575,7 +636,7 @@
     }
     filter.innerHTML += options("");
     document.getElementById("gapExports").innerHTML = "연구 진행 중 전체 " + exportsHtml();
-    filter.onchange = cross.onchange = function () { start = 0; render(); };
+    onlyAlerts.onchange = filter.onchange = cross.onchange = function () { start = 0; render(); };
     function update(article,changes) {
       var ok = store.save(byId.get(article.dataset.gap),changes);
       article.querySelector('[role="status"]').textContent = ok ? "이 기기에 저장했습니다." : warning;
@@ -583,6 +644,7 @@
     }
     body.addEventListener("input",function (e) {
       var article = e.target.closest("article");
+      if (e.target.hasAttribute("data-mol")) saveMolecules(article);
       if (e.target.hasAttribute("data-note")) update(article,{userNote:e.target.value});
       if (e.target.hasAttribute("data-progress")) update(article,{status:e.target.value});
     });
@@ -593,6 +655,7 @@
       var card = t.closest("article"), p = card && byId.get(card.dataset.gap);
       var msg = card ? card.querySelector('[role="status"]') : status;
       if (t.hasAttribute("data-save")) {
+        if (!saveMolecules(card)) return;
         update(card,{userNote:card.querySelector("textarea").value,status:card.querySelector("[data-progress]").value});
         return;
       }

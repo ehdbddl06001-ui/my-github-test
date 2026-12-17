@@ -492,7 +492,58 @@ var MEDKOS_CZ_RESEARCH = (function () {
     result.paths = result.paths.slice(0,5);
     return result;
   }
-function inspectPaperBridge(index, data, a, c) {
+  // 질문을 만들지 않는다. 실제 root 엣지가 공유된 두 과목의 기존 문항과 인출 확인만 교대로 꺼낸다.
+  function buildConstellationBridgeSession(anchorNodeId,index,questionIndex,quizIndex) {
+    var anchor = index.by.get(anchorNodeId);
+    if (!anchor || !["concept","basic"].includes(anchor.kind)) return null;
+    function lookup(map,id) { return map instanceof Map ? map.get(id) : map[id]; }
+    function source(id) {
+      var card = lookup(quizIndex,id) || {};
+      var checks = Array.isArray(card) ? card : card.checks || [];
+      var bank = (lookup(questionIndex,id) || []).filter(function (q) {
+        return q && q.id && (!q.objective || q.objective === id) && ["kmle","usmle"].includes(q.src || q.exam);
+      }).sort(byId);
+      var quizzes = checks.map(function (c,i) {
+        if (!c || !c.q || !c.a || c.needs_human_review) return null;
+        return {type:"check",id:id+"#check-"+i,objective:id,index:i,priority:(c.d || []).length};
+      }).filter(Boolean).sort(function (a,b) { return b.priority-a.priority || a.index-b.index; });
+      var exams = bank.map(function (q) { return {type:"exam",id:q.id,objective:id}; });
+      var items = [];
+      while (exams.length || quizzes.length) {
+        if (exams.length) items.push(exams.shift());
+        if (quizzes.length) items.push(quizzes.shift());
+      }
+      return {items:items,focus:card.objective || (checks[0] || {}).q || index.by.get(id).title};
+    }
+    var startIds = [anchor.id];
+    if (anchor.kind === "basic") {
+      startIds = learningTransferPaths(index,anchor.id).hubByTopic.flatMap(function (g) {
+        return g.items.map(function (r) { return r.id; });
+      });
+    }
+    for (var id of startIds) {
+      for (var path of learningTransferPaths(index,id).paths) {
+        var root = path.viaRoots.find(function (n) { return anchor.kind !== "basic" || anchor.id === n.id; });
+        if (!root) continue;
+        var left = source(id), right = source(path.id);
+        if (!left.items.length || !right.items.length) continue;
+        var seen = new Set(), items = [];
+        for (var i=0; i<Math.max(left.items.length,right.items.length) && items.length<8; i++) {
+          [left.items[i],right.items[i]].forEach(function (q) {
+            if (q && !seen.has(q.id) && items.length < 8) { seen.add(q.id); items.push(q); }
+          });
+        }
+        if (items.length < 5 || !items.some(function (q) { return q.type === "check"; })) continue;
+        return {anchor:anchorNodeId,root:root,mechanism:root.title,items:items,
+          contrasts:[{id:id,title:index.by.get(id).title,focus:left.focus},
+                     {id:path.id,title:path.title,focus:right.focus}]};
+      }
+    }
+    return null;
+  }
+
+
+  function inspectPaperBridge(index, data, a, c) {
     var left = index.by.get(a), right = index.by.get(c), d = data.discoveries || {};
     if (!left || !right || left.kind !== "paper" || right.kind !== "paper" || a === c) return null;
     function matches(row) { return row.a === a && row.c === c || row.a === c && row.c === a; }
@@ -546,12 +597,15 @@ function inspectPaperBridge(index, data, a, c) {
       "## 논문·개념 연결 근거","저장소 내 단절 사유 · " + p.disconnectReasons.join(" · "),
       "## 연결된 자료",p.anchors.concat(p.relatedNotes).map(cite).join("\n"),
       "## 이번 주 15분 미션","- PubMed `" + p.pubmedQuery + "`\n- OpenAlex `" + p.openalexQuery + "`",
+      "## 구조·유전체·경로 자료",Object.entries(p.molecularLinks || {}).filter(function (row) { return row[1].length; })
+        .map(function (row) { return "- " + row[0] + " · " + row[1].join(", "); }).join("\n") || "미지정",
       "## 검증 안 된 추측(가설 가지)",p.userNote || "메모 없음"].join("\n\n") + "\n";
   }
 
 
   /* </cz-research-core> */
-  return { inspectPaperBridge:inspectPaperBridge, buildGapSourcePack:buildGapSourcePack, gapPackToMarkdown:gapPackToMarkdown,
+  return { buildConstellationBridgeSession:buildConstellationBridgeSession,
+           inspectPaperBridge:inspectPaperBridge, buildGapSourcePack:buildGapSourcePack, gapPackToMarkdown:gapPackToMarkdown,
            learningTransferPaths:learningTransferPaths, translationalChain:translationalChain, lensSpecialties:lensSpecialties,
            crossBridge:crossBridge, specialDomains:specialDomains, studyLabels:studyLabels, designOf:designOf, studyCounts:studyCounts,
            comparisonRows:comparisonRows, comparisonTableMd:comparisonTableMd,

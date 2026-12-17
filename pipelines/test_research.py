@@ -94,13 +94,21 @@ let raw = null;
 const localStorage = {getItem:()=>raw, setItem:(key,s)=>{a.equal(key,"medkos_research_gaps");raw=s;}};
 const p = {gapId:"gap-ab",status:"detected",userNote:"",gap_priority_score:10,relatedNotes:[],
            anchors:[{id:"a",title:"paper A"},{id:"b",title:"paper B"}],disconnectReasons:["test"]};
-a(g.save(p,{userNote:"memo",status:"active_research"}));
+const refs = {genomicsIds:["chapter"]}, by = new Map([["chapter",{kind:"genomics"}]]);
+a(g.save(p,{userNote:"memo",status:"active_research",molecularLinks:refs}));
+a.equal(g.molecularUrl("genomicsIds","chapter",by),"genomics.html#chapter");
+a.equal(g.molecularUrl("genomicsIds","unknown",by),"");
+for(const k of ["pdbIds","uniprotIds","reactomePathways"]) a.equal(g.molecularUrl(k,"../unsafe",by),"");
+a.match(g.molecularUrl("pdbIds","1ABC",by),/^https:\/\/www\.rcsb\.org\//);
+a.match(g.molecularUrl("uniprotIds","P12345",by),/^https:\/\/www\.uniprot\.org\//);
+a.match(g.molecularUrl("reactomePathways","R-HSA-123",by),/^https:\/\/reactome\.org\//);
 const fresh = {...p,userNote:"",status:"detected",gap_priority_score:20};
 a(g.save(fresh));
 const saved = g.merge([{...fresh,userNote:""}, {...fresh,gapId:"gap-cd",gap_priority_score:55}],g.read());
 a.equal(saved[1].gap_priority_score,20);
 a.equal(saved[1].userNote,"memo");
 a.equal(saved[1].status,"active_research");
+a.deepEqual(saved[1].molecularLinks,refs);
 a.equal(g.merge([],g.read())[0].archived,true);
 a(!g.save(p,{status:"unknown"}));
 for (const s of ["", "{", "[]", "null", '{"a":{}}']) {

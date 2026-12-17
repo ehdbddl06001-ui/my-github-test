@@ -794,6 +794,7 @@ function trackLists(list, solved, k0) {
 function trackedDeck(solved) { return trackLists(currentList(), solved, 0); }
 // 한 문항을 채점할 때마다 — 가중치가 방금 바뀌었으니 아직 안 푼 뒷부분을 다시 엮는다(이미 답한 문항 · 지금 문항은 그대로)
 function reorderRest() {
+  if (deck.bridge) return;
   if (!TRACK_MODES.includes($("mode").value)) return;
   let from = pos + 1;
   answers.forEach((a, i) => { if (a != null && i + 1 > from) from = i + 1; });
@@ -805,6 +806,7 @@ function reorderRest() {
 // 이 문항이 어느 칸에서 나왔나 — 두 칸 덱은 엮을 때 정한 칸, 최신 세트 · 안 푼 문항(과목 돌림 · 가중 없음)은 기본 칸,
 // 다시 풀기 · 골라 풀기는 칸 없음(첫 풀이 비교에 섞지 않는다)
 function trackOf(q) {
+  if (deck.bridge) return null;
   if (deckTrack[q.id]) return deckTrack[q.id];
   return BALANCED_MODES.includes($("mode").value) ? "base" : null;
 }
@@ -1358,6 +1360,49 @@ function startQuiz() {
   deck = buildDeck();
   beginDeck();
 }
+function bridgeEnabled() {
+  return !!(window.MEDKOS_FEATURES && window.MEDKOS_FEATURES.ENABLE_CONSTELLATION_BRIDGE_QUIZ);
+}
+function startBridgeQuiz(anchor, saved) {
+  if (!bridgeEnabled()) return;
+  const msg = $("bridgeMessage");
+  function unavailable(text) { msg.hidden = false; msg.textContent = text; }
+  function build() {
+    const R = window.MEDKOS_CZ_RESEARCH, data = window.MEDKOS_CONSTELLATION;
+    if (!R || !data) { unavailable("성좌 자료를 불러올 수 없습니다."); return; }
+    const byId = new Map(), groups = new Map();
+    for (const q of [...KMLE,...USMLE]) {
+      if (!q.objective || byId.has(q.id)) continue;
+      byId.set(q.id,q);
+      if (!groups.has(q.objective)) groups.set(q.objective,[]);
+      groups.get(q.objective).push(q);
+    }
+    const session = R.buildConstellationBridgeSession(anchor,R.factIndex(data),groups,window.MEDKOS_CONCEPTS || {});
+    if (!session) { unavailable("공통 기전으로 연결된 두 과목에서 5문항을 구성할 수 없습니다."); return; }
+    const list = session.items.map(item => item.type === "exam" ? byId.get(item.id) :
+      LEARN.quizQuestion(LEARN.concept(item.objective),item.index));
+    if (list.some(q => !q)) { unavailable("감별 퀴즈 보기가 부족합니다."); return; }
+    if (!$("quiz").classList.contains("hidden")) return;
+    list.bridge = session;
+    list.signature = list.map(q => q.id + "@" + (q.qversion || 1) + (q.isCheck ? JSON.stringify(q.options) : ""));
+    if (saved && JSON.stringify(saved.bridgeSignature) !== JSON.stringify(list.signature)) {
+      unavailable("문항 구성이 변경되어 이전 답을 복원할 수 없습니다. 성좌에서 새로 시작하세요.");
+      return;
+    }
+    deckTrack = {};
+    deck = list;
+    if (saved) restoreDeck(saved);
+    else beginDeck();
+  }
+  if (window.MEDKOS_CONSTELLATION) { build(); return; }
+  const script = document.createElement("script");
+  script.src = "constellation.js";
+  script.onload = build;
+  script.onerror = () => unavailable("성좌 자료가 이 기기에 없습니다. 연결 후 다시 시도하세요.");
+  document.head.appendChild(script);
+}
+
+
 function startClusterReview(raw) {
   const chosen = clusterDeck(raw, dueList(), [...KMLE, ...USMLE, ...IMAGING, ...VARIANT]);
   if (!chosen.length) {
@@ -1581,6 +1626,7 @@ function renderConfRow(q, answered) {
    풀기 전에는 숨기고 채점 뒤에만 보인다. */
 function tagText(q, reveal) {
   let tag;
+  if (q.isCheck) return "성좌 · 30초 감별 퀴즈";
   if (q.isVariant) {
     tag = "🔁 변형 문제" + (reveal && q.context ? " · " + q.context : "");
   } else if (q.exam === "imaging") {
@@ -1667,7 +1713,7 @@ function grade(chosenIdx, btn) {
   if (ok) {
     correctCnt++;
   } else {
-    if (!q.isVariant) recordWrong(q, chosenIdx);    // 변형은 오답노트가 아니라 학습 기록에만
+    if (!q.isVariant && !q.isCheck) recordWrong(q, chosenIdx);    // 변형은 오답노트가 아니라 학습 기록에만
     sessionWrong.push(q);
   }
   if (typeof LEARN === "object") {                  // 덧붙이기만 하는 학습 기록
@@ -1712,7 +1758,7 @@ function renderExplanation(q, chosenIdx, ok) {
   const verdict = ok
     ? `<div class="verdict ok">✅ 정답입니다! 정답: ${label(q.answer - 1, q)}</div>`
     : `<div class="verdict bad">❌ 오답입니다. 당신의 선택: ${label(chosenIdx, q)} / 정답: ${label(q.answer - 1, q)}
-       <div class="muted">${q.isVariant ? "↳ 학습 기록에 남았습니다 — 「오답 복습」에서 이 변형을 다시 풀 수 있습니다."
+       <div class="muted">${q.isCheck ? "↳ 정리본 학습 기록에 남았습니다." : q.isVariant ? "↳ 학습 기록에 남았습니다 — 「오답 복습」에서 이 변형을 다시 풀 수 있습니다."
                                           : "↳ 이 오답은 오답노트에 자동 저장되었습니다."}</div></div>`;
 
   let bodyHtml;
@@ -1733,7 +1779,7 @@ function renderExplanation(q, chosenIdx, ok) {
   // 오답이면 해설보다 먼저 「오답 확인 → 선택한 오답과 정답 비교 → 정리본」 흐름을, 정답이면 표시(찍었다 등)만 붙인다.
   let learnHtml = "";
   try {
-    if (q.isVariant) learnHtml = variantFootHtml(q);
+    if (q.isVariant || q.isCheck) learnHtml = variantFootHtml(q);
     else if (typeof LEARN === "object") learnHtml = ok ? LEARN.flagRowHtml(q) : LEARN.wrongPanelHtml(q, chosenIdx);
   } catch (e) { learnHtml = ""; }             // 학습 흐름 오류가 해설 표시를 막지 않게
   // 변형은 해설이 먼저, 원래 문항·정리본은 그 뒤(오답 흐름 패널이 없다)
@@ -1745,7 +1791,7 @@ function renderExplanation(q, chosenIdx, ok) {
                     : verdict + learnHtml + `<div class="expl-head">해설</div>` + bodyHtml + attributionHtml(q) + atlasHtml + reportHtml;
   el.classList.remove("hidden");
   try {
-    if (q.isVariant) bindVariantFoot(el, q);
+    if (q.isVariant || q.isCheck) bindVariantFoot(el, q);
     else if (typeof LEARN === "object") LEARN.bind(el, q, chosenIdx);
   } catch (e) { /* 무시 — 해설은 이미 보인다 */ }
   try { if (typeof LEARN === "object" && LEARN.bindReport) LEARN.bindReport(el, q); } catch (e) { /* 무시 */ }
@@ -2201,6 +2247,7 @@ function closeZoom() {
 function saveProgress() {
   try {
     localStorage.setItem(PROG_KEY, JSON.stringify({
+      bridge: deck.bridge && deck.bridge.anchor, bridgeSignature: deck.signature,
       exam: exam(), decks: SEL.slice(), mode: $("mode").value, subject: $("subject").value,
       step: $("step").value, style: $("style").value, ids: deck.map((q) => q.id), tracks: deck.map((q) => deckTrack[q.id] || ""), answers, pos,
     }));
@@ -2216,10 +2263,10 @@ function refreshResume() {
   const p = loadProgress();
   const btn = $("resumeBtn");
   if (!btn) return;
-  if (p && p.ids && p.ids.length && (p.pos || 0) < p.ids.length) {
+  if (p && (!p.bridge || bridgeEnabled()) && p.ids && p.ids.length && (p.pos || 0) < p.ids.length) {
     btn.classList.remove("hidden");
     const names = Array.isArray(p.decks) && p.decks.length ? p.decks.map((d) => examName(d)).join("+") : examName(p.exam);
-    btn.textContent = `이어서 풀기 (${(p.pos || 0) + 1}/${p.ids.length} · ${names})`;
+    btn.textContent = (p.bridge ? "성좌 통합 · " : "") + `이어서 풀기 (${(p.pos || 0) + 1}/${p.ids.length} · ${names})`;
   } else {
     btn.classList.add("hidden");
   }
@@ -2228,6 +2275,7 @@ function refreshResume() {
 function resumeQuiz() {
   const p = loadProgress();
   if (!p || !p.ids) return;
+  if (p.bridge) { startBridgeQuiz(p.bridge,p); return; }
   if (Array.isArray(p.decks) && p.decks.length) setSel(p.decks);
   else if (p.exam) setSel([p.exam]);
   onExamChange();
@@ -2244,6 +2292,9 @@ function resumeQuiz() {
   (p.ids || []).forEach((id, i) => { const t = (p.tracks || [])[i]; if (t) deckTrack[id] = t; });
   deck = p.ids.map((id) => byId[id]).filter(Boolean);
   if (!deck.length) { clearProgress(); return; }
+  restoreDeck(p);
+}
+function restoreDeck(p) {
   answers = (p.answers || []).slice(0, deck.length);
   pos = Math.min(p.pos || 0, deck.length - 1);
   correctCnt = 0; sessionWrong = [];
@@ -2281,6 +2332,12 @@ function renderSummary() {
   const qLine = (q) => `<div class="sum-q"><span class="muted">[${escapeHtml(subjKo(subjCanon(q)))}] #${escapeHtml(q.id)}</span> ${escapeHtml(String(q.question || "").trim().slice(0, 110))}`
     + `<div class="ans">정답 ${label(q.answer - 1, q)} ${escapeHtml((q.options || [])[q.answer - 1] || "")}</div></div>`;
   let h = `<p class="sum-sched">복습 예정: 내일까지 <b>${S.tomorrow}</b>개 · 이번 주(7일 안) <b>${S.week}</b>개</p>`;
+  if (deck.bridge) {
+    const session = deck.bridge;
+    h += '<h3>공통 기전 · ' + escapeHtml(session.mechanism) + '</h3><ul>' +
+      session.contrasts.map(row => '<li><b>' + escapeHtml(row.title) + '</b> · ' + escapeHtml(row.focus) + '</li>').join("") +
+      '</ul><a href="constellation.html#scope=study&node=' + encodeURIComponent(session.anchor) + '">성좌 약점 지도 확인</a>';
+  }
   if (S.confWrong.length) {
     h += `<p class="sum-conf"><b>확신하고 틀린 문항 ${S.confWrong.length}</b> — `
       + S.confWrong.map((id) => { const q = byId[id]; return `#${escapeHtml(id)}${q ? ` ${escapeHtml(subjKo(subjCanon(q)))}` : ""}`; }).join(" · ") + `</p>`;
@@ -2288,7 +2345,7 @@ function renderSummary() {
   if (!S.wrong) {
     h += `<p class="muted">이번 덱 오답 없음</p>`;
   } else {
-    h += `<h3>틀린 문항 — 학습 목표별 (오답노트에 저장됨)</h3>`;
+    h += deck.bridge ? "<h3>틀린 문항 · 학습 목표별</h3>" : `<h3>틀린 문항 — 학습 목표별 (오답노트에 저장됨)</h3>`;
     h += S.groups.map((g) => {
       const c = g.objective && typeof LEARN === "object" && LEARN.concept ? LEARN.concept(g.objective) : null;
       const title = c ? c.title : g.objective ? `정리본 작성 대기 · ${g.objective}` : "학습 목표(정리본) 없음";
@@ -2714,7 +2771,7 @@ function applyQueryParams() {
   if (e && DECKS[e]) setSel([e]);
   const m = p.get("mode");
   if (m && [...$("mode").options].some((o) => o.value === m)) $("mode").value = m;
-  return { cluster: p.get("cluster_review"), start: p.get("start") === "1", q: p.get("q") || "", concept: p.get("concept") || "", view: p.get("view") || "", subject: p.get("subject") || "" };
+  return { bridge: p.get("bridge_quiz"), cluster: p.get("cluster_review"), start: p.get("start") === "1", q: p.get("q") || "", concept: p.get("concept") || "", view: p.get("view") || "", subject: p.get("subject") || "" };
 }
 
 /* ---------- 초기화 ---------- */
@@ -2850,7 +2907,8 @@ function init() {
   if (typeof LEARN === "object") Promise.resolve(LEARN.syncLearning(true)).then(() => {
     if (!$("setup").classList.contains("hidden")) onModeChange();
   }).catch(() => {});
-  if (qp.cluster) startClusterReview(qp.cluster);
+  if (qp.bridge && bridgeEnabled()) startBridgeQuiz(qp.bridge);
+  else if (qp.cluster) startClusterReview(qp.cluster);
   else if (qp.q) openSingleQuestion(qp.q);
   else if (qp.concept) renderReview(qp.concept);
   else if (qp.view === "wrong") renderWrongbook();      // 홈 화면 바로가기 「오답노트 필기」

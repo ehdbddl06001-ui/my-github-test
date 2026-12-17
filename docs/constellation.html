@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 지식 성좌</title>
-<script src="theme.js?v=96"></script>
-<link rel="stylesheet" href="style.css?v=96" />
-<link rel="stylesheet" href="constellation.css?v=96" />
+<script src="theme.js?v=97"></script>
+<link rel="stylesheet" href="style.css?v=97" />
+<link rel="stylesheet" href="constellation.css?v=97" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -106,6 +106,13 @@
       <button class="cz-x" aria-label="임상 추론 랩 닫기">✕</button>
     </form>
     <p class="bz-warning">교육용 가상 파라미터(실제 환자 자료 아님) · 임상 처방 기준으로 사용할 수 없습니다.</p>
+    <details id="czSimulator" hidden>
+      <summary>6단계 임상 추론 시뮬레이터 · 교육용 가상 증례</summary>
+      <label>증례 <select aria-label="교육용 증례"></select></label>
+      <button type="button" data-restart>처음부터</button>
+      <p>아래 계산기와 독립된 가상 연습입니다. 수치는 임상 기준이 아니며 입력한 추정값은 저장하지 않습니다.</p>
+      <form></form>
+    </details>
     <div id="bzPresets" class="bz-pick" role="group" aria-label="가상 시나리오"></div>
     <div class="bz-intro"><strong id="bzCase"></strong><a id="bzTrack" hidden>ECG 선택적 기권 연구 트랙 ↗</a></div>
     <div class="bz-flow" role="status" aria-live="polite"></div>
@@ -184,16 +191,17 @@
 </main>
 
 <script src="constellation.js"></script>
-<script src="learn-store.js?v=96"></script>
-<script src="synckey.js?v=96"></script>
-<script src="tracks-sync.js?v=96"></script>
-<script src="studio-motion.js?v=96"></script>
-<script src="constellation-3d.js?v=96"></script>
-<script src="constellation-research.js?v=96"></script>
-<script src="constellation-layout.js?v=96"></script>
-<script src="research-basket.js?v=96"></script>
-<script src="constellation-bayes.js?v=96"></script>
-<script src="constellation-app.js?v=96"></script>
-<script src="pwa.js?v=96"></script>
+<script src="learn-store.js?v=97"></script>
+<script src="synckey.js?v=97"></script>
+<script src="tracks-sync.js?v=97"></script>
+<script src="studio-motion.js?v=97"></script>
+<script src="constellation-3d.js?v=97"></script>
+<script src="constellation-research.js?v=97"></script>
+<script src="constellation-layout.js?v=97"></script>
+<script src="research-basket.js?v=97"></script>
+<script src="features.js?v=97"></script>
+<script src="constellation-bayes.js?v=97"></script>
+<script src="constellation-app.js?v=97"></script>
+<script src="pwa.js?v=97"></script>
 </body>
 </html>

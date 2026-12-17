@@ -232,6 +232,26 @@ class MathBridges(unittest.TestCase):
 
 
 class PaperBridges(unittest.TestCase):
+    def test_new_resolution_alerts_are_not_facts(self):
+        gap = dict(gapId="gap-ac", a="a", c="c", conceptsA=["left"], conceptsC=["right"])
+        by_id = {"a": {"x": 1.}, "c": {"y": 1.}, "b": {"x": .6, "y": .8}, "one": {"x": 1.}}
+        papers = [dict(id=k) for k in by_id]
+        findings = C.detect_gap_resolutions([gap], papers + [dict(id="both", cites=["a", "c"]),
+            dict(id="notes", concepts=["left", "right"]), dict(id="one-note", concepts=["left"])], by_id)
+        self.assertEqual({x["paperId"] for x in findings}, {"b", "both", "notes"})
+        self.assertTrue(all(x["needsVerification"] and x["kind"] == "bridged_by_new_paper" for x in findings))
+        prev = dict(nodes=[dict(id=k, kind="paper") for k in "ac"], discoveries={"researchGaps": [gap]})
+        edges = [dict(a="a", b="b", kind="hypothesis")]
+        args = (papers, list(by_id.values()), [], edges)
+        first = C.resolution_alerts(prev, *args)
+        self.assertEqual(len(first), 1)
+        prev["nodes"].append(dict(id="b", kind="paper"))
+        self.assertEqual(C.resolution_alerts(prev, *args), [])
+        prev["discoveries"] = {"gapResolutions": first, "researchGaps": []}
+        self.assertEqual(C.resolution_alerts(prev, *args), first)
+        self.assertEqual(edges, [dict(a="a", b="b", kind="hypothesis")])
+
+
     def test_three_tiers_and_distances_only_follow_facts(self):
         papers = [dict(id=x, kind="paper", topic=x) for x in "abcdef"]
         nodes = papers + [dict(id="hub", kind="basic"), dict(id="maybe", kind="lens")]
@@ -812,6 +832,31 @@ class ResearchAtlas(unittest.TestCase):
             cues = evidence_fields("n = 200 HR 0.8", text)
             self.assertEqual((cues["sampleCue"], cues["statCue"]), (sample, stat))
 
+    def test_bridge_session_uses_only_real_cross_topic_roots(self):
+        self.check_js(r"""
+const g={nodes:[card("a","concept",{topic:"X"}),card("c","concept",{topic:"Y"}),card("b","basic")],
+         edges:[edge("a","b","root"),edge("c","b","root"),edge("a","c","link")]};
+const exam = {a:[{id:"k",src:"kmle"}],c:[{id:"u",exam:"usmle"}]};
+const quizzes = {a:[{q:"Q",a:"A"},{q:"Q2",a:"A2"}],c:[{q:"Z",a:"C"}]};
+function build(id) { return R.buildConstellationBridgeSession(id,R.factIndex(g),exam,quizzes); }
+const s = build("a");
+assert.equal(s.mechanism,"b");
+assert.equal(s.items.length,5);
+assert.deepEqual(s.items.map(q=>q.objective),["a","c","a","c","a"]);
+assert.deepEqual(s,build("a"));
+assert.deepEqual(build("b").items,s.items);
+assert.equal(s.contrasts[1].focus,"Z");
+quizzes.c.push(...Array(9).fill({q:"Z",a:"C"}));
+assert.equal(build("c").items.length,8);
+g.nodes[1].topic="X";
+assert.equal(build("a"),null);
+g.nodes[1].topic="Y";
+g.edges[0].kind="hypothesis";
+assert.equal(build("a"),null);
+assert.equal(build("b"),null);
+""")
+
+
     def test_bridge_inspection_and_source_pack(self):
         self.check_js(r"""
 const fixture = {nodes:[card("A","paper",{year:2010}),card("C","paper"),card("B","concept")],
@@ -1164,6 +1209,30 @@ const near = (a,b) => assert(Math.abs(a-b)<1e-10, a+" != "+b);
         r = subprocess.run([node, "-"], input=script, capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(r.returncode, 0, r.stderr)
 
+    def test_clinical_stages_odds_cost_and_guards(self):
+        self.check_js("""
+for (const prior of [.01,.99]) for (const positive of [true,false]) {
+ const pilot={prior,benefit:8,harm:5,tests:[{sens:.9,spec:.95,positive,cost:.25,invasive:true}]};
+ let s=startClinicalCase(pilot);
+ assert.throws(()=>advanceClinicalCase(s,{step:stages[1],estimate:.5}));
+ assert.throws(()=>advanceClinicalCase(s,{step:stages[0],estimate:1.1}));
+ for(let i=0;i<6;i++){
+   assert.equal(s.step,stages[i]);
+   let prev=s;
+   s=advanceClinicalCase(s,{step:s.step,estimate:prior,rank:0,test:0,repeat:true,decision:"test-or-abstain"});
+   assert.equal(prev.history.length,i);
+   assert.equal(s.done,i===5);
+ }
+ const postOdds=prior/(1-prior)*(positive ? 18 : .1/.95);
+ near(s.probability,postOdds/(1+postOdds));
+ near(s.history[4].error,Math.abs(prior-s.probability));
+ near(s.cost,.5);
+ assert(s.invasive && s.unnecessary && s.duplicate);
+ assert.throws(()=>advanceClinicalCase(s,{step:null,estimate:0}));
+}
+""")
+
+
     def test_likelihood_and_ppv_prevalence(self):
         self.check_js("""
 const {lrPos,lrNeg}=likelihoodRatios(.9,.95);
@@ -1331,6 +1400,7 @@ class Wiring(unittest.TestCase):
             y = (wf / name).read_text(encoding="utf-8")
             i, j, k = (y.index("python pipelines/" + s) for s in ("export_papers_web.py", "export_related_web.py", "export_constellation_web.py"))
             self.assertTrue(i < j < k, name)
+            self.assertIn("python pipelines/export_constellation_web.py --report-gaps", y)
             self.assertIn("docs/related.js docs/constellation.js", y)
         self.assertIn('"Landmark papers (weekly)"', (wf / "pages.yml").read_text(encoding="utf-8"))
         self.assertIn("python pipelines/test_constellation.py", (wf / "tests.yml").read_text(encoding="utf-8"))

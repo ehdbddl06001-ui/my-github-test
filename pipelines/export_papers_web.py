@@ -65,6 +65,7 @@ def build_record(path: Path) -> dict | None:
         # 랜드마크(고인용) 논문 메타 — scrape_landmark_papers.py가 채운다.
         "landmark": bool(m.get("landmark", False)),
         "citations": m.get("citations"),
+        **({"cites": m["cites"]} if isinstance(m.get("cites"), list) else {}),
         "rcr": m.get("rcr"),
         "nihPercentile": m.get("nih_percentile"),
         "abstract": abstract,

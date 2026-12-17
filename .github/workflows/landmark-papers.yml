@@ -91,7 +91,7 @@ jobs:
       - name: Rebuild related + constellation bundles
         run: |
           python pipelines/export_related_web.py
-          python pipelines/export_constellation_web.py
+          python pipelines/export_constellation_web.py --report-gaps
           python pipelines/export_concepts_web.py
           python pipelines/export_search_web.py
           python pipelines/export_search_web.py --check-papers

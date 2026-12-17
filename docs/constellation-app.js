@@ -1363,7 +1363,7 @@
     document.getElementById("czCanvas").scrollIntoView({ block:"nearest" });
   });
 
-var bridgeLab = document.getElementById("czBridgeLab"), bridgeKind = "all", bridgeOffset = 0;
+  var bridgeLab = document.getElementById("czBridgeLab"), bridgeKind = "all", bridgeOffset = 0;
   var bridgeNames = {all:"전체",verified_bridge:"확증 브리지",hypothesis_bridge:"가설 브리지",research_gap:"연구 공백(Gap)"};
   var bridgeA = document.getElementById("czPaperA"), bridgeC = document.getElementById("czPaperC");
   var bridgeRows = [], bridgeList = document.getElementById("czBridgeList");
@@ -1512,7 +1512,11 @@ var bridgeLab = document.getElementById("czBridgeLab"), bridgeKind = "all", brid
     var rows = data.hubByTopic.map(function (g) {
       return '<h4>' + esc(g.topic) + ' · ' + g.items.length + '개</h4>' + g.items.map(button).join("");
     }).join("") + data.paths.slice(0,10).map(button).join("");
-    return '<section class="cz-links cz-learning-paths"><h3>🌉 과목 간 학습 전달 경로 (관련도·거리순)</h3>' +
+    var eligible = data.hubByTopic.length >= 2 || data.paths.some(function (r) { return r.viaRoots.length; });
+    var quiz = eligible && window.MEDKOS_FEATURES && window.MEDKOS_FEATURES.ENABLE_CONSTELLATION_BRIDGE_QUIZ ?
+      '<a class="cz-btn" target="_blank" rel="noopener" href="index.html?bridge_quiz=' + encodeURIComponent(n.id) +
+      '">공통 기전으로 타과목 통합 퀴즈 풀기 · 5~8문항 ↗</a>' : "";
+    return '<section class="cz-links cz-learning-paths"><h3>🌉 과목 간 학습 전달 경로 (관련도·거리순)</h3>' + quiz +
       (rows || '<p class="cz-meta">현재 범위에서 전달할 사실 경로가 없습니다.</p>') +
       (data.paths.length ? '<details><summary>관련도 계산 기준</summary><small>관련 단원 직접 연결 2점, 공통 기초마다 1 / log₂(2 + 받치는 단원 수), 공유 논문당 0.5점, 공유 렌즈당 0.25점입니다. 구조 보기에서는 0.25 / (1 + 거리 / 40)을 더합니다. 논문 연결은 제목·초록의 용어 일치입니다.</small></details>' : "") +
       '</section>';
@@ -1924,6 +1928,9 @@ var bridgeLab = document.getElementById("czBridgeLab"), bridgeKind = "all", brid
   }
 
   var openLab = MEDKOS_CZ_BAYES.mount(document.getElementById("czLab"), catalog.get("paper-prep-01"), catalog);
+  if (window.MEDKOS_FEATURES && window.MEDKOS_FEATURES.ENABLE_CLINICAL_SIMULATOR) {
+    MEDKOS_CZ_BAYES.mountClinicalSimulator(document.getElementById("czSimulator"),catalog);
+  }
   function launchLab() {
     if (ST.scope === "research") { stopTime(); openLab(); }
   }

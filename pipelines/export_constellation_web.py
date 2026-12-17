@@ -554,6 +554,73 @@ def paper_bridge_analysis(nodes, edges, papers, vecs):
             "hypothesisBridges": sorted(hypotheses, key=rank), "researchGaps": sorted(gaps, key=rank)[:60]}
 
 
+def detect_gap_resolutions(gaps, recent_papers, paper_vecs):
+    """기존 공백의 두 논문을 모두 잇는 새 단서. 인용 횟수만으로 동시 인용을 추측하지 않는다."""
+    def cosine(a, b):
+        x, y = paper_vecs.get(a, {}), paper_vecs.get(b, {})
+        return round(min(1., sum(x[t] * y.get(t, 0.) for t in sorted(x))), 6)
+
+    candidates = {}
+    for gap in gaps:
+        a, c = gap["a"], gap["c"]
+        for p in recent_papers:
+            pid = p["id"]
+            if pid in (a, c):
+                continue
+            sa, sc = cosine(a, pid), cosine(c, pid)
+            signals = []
+            if min(sa, sc) >= SIM_MIN:
+                signals.append("양쪽 논문과 높은 텍스트 유사도")
+            concepts = set(p.get("concepts") or [])
+            if all(concepts.intersection(gap.get(key, [])) for key in ("conceptsA", "conceptsC")):
+                signals.append("양쪽 정리본과 연결")
+            if {a, c}.issubset(p.get("cites") or []):
+                signals.append("양쪽 논문을 함께 인용")
+            if signals:
+                candidates[(gap["gapId"], pid)] = dict(
+                    kind="bridged_by_new_paper", gapId=gap["gapId"], a=a, c=c, paperId=pid,
+                    simA=sa, simC=sc, signals=signals, needsVerification=True)
+    return sorted(candidates.values(), key=lambda r: (-len(r["signals"]), -min(r["simA"], r["simC"]),
+                                                       r["gapId"], r["paperId"]))
+
+
+def resolution_alerts(previous, papers, vecs, nodes, edges):
+    """발행 연도가 아니라 이전 번들 대비 새로 들어온 ID로 판별한다. 재생성 때도 후보를 재검증한다."""
+    old = {n["id"] for n in previous.get("nodes", []) if n["kind"] == "paper"}
+    if not old:
+        return []
+    d = previous.get("discoveries", {})
+    gaps = {g["gapId"]: g for g in d.get("researchGaps", [])}
+    kept = {}
+    for row in d.get("gapResolutions", []):
+        gaps.setdefault(row["gapId"], row["gap"])
+        kept.setdefault(row["gapId"], set()).add(row["paperId"])
+    vectors = {p["id"]: v for p, v in zip(papers, vecs)}
+    added = vectors.keys() - old
+    if not added and not kept:
+        return []
+    clinical = {n["id"] for n in nodes if n["kind"] in ("basic", "concept")}
+    concepts = {}
+    for edge in edges:
+        if edge["kind"] != "fact":
+            continue
+        for a, b in [(edge["a"], edge["b"]), (edge["b"], edge["a"])]:
+            if a in vectors and b in clinical:
+                concepts.setdefault(a, set()).add(b)
+    by_id = {p["id"]: dict(p, concepts=concepts.get(p["id"], set())) for p in papers}
+    alerts = []
+    for gid, gap in gaps.items():
+        if gap["a"] not in vectors or gap["c"] not in vectors:
+            continue
+        pair = dict(gap, conceptsA=concepts.get(gap["a"], set()), conceptsC=concepts.get(gap["c"], set()))
+        recent = [by_id[k] for k in sorted(added | kept.get(gid, set())) if k in by_id]
+        for row in detect_gap_resolutions([pair], recent, vectors):
+            # 새 중점이 생겨 기존 공백이 순위 밖으로 나가도 검토할 당시의 두 출처를 보인다.
+            alerts.append(dict(row, gap=gap))
+    return sorted(alerts, key=lambda r: (-len(r["signals"]), -min(r["simA"], r["simC"]),
+                                         r["gapId"], r["paperId"]))[:60]
+
+
 def similar_papers(papers: list[dict], vecs=None) -> list[dict]:
     """논문 ↔ 논문 사실 엣지. 의미를 읽지 않는다 — 글자가 겹친 낱말과 그 통계만 남긴다."""
     ids = [p["id"] for p in papers]
@@ -1394,7 +1461,8 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
                   "hypothesis": sum(e["kind"] == "hypothesis" for e in edges), "kinds": dict(sorted(by_kind.items())), "rels": dict(sorted(by_rel.items()))},
         "lenses": [{"key": l["key"], "ko": l["ko"], "blurb": l["blurb"], "axis": list(LENS_AXIS[l["key"]])} for l in LENSES],
         "layers": LAYER_NAME, "kinds": KIND_NAME,
-        "discoveries": {**discoveries(nodes, edges), **paper_bridge_analysis(nodes, edges, papers, vecs)},
+        "discoveries": {**discoveries(nodes, edges), **paper_bridge_analysis(nodes, edges, papers, vecs),
+                        "gapResolutions": resolution_alerts(src.get("previous", {}), papers, vecs, nodes, edges)},
         "qidObjectives": {qid: obj for qid, obj in sorted(src.get("qidObjectives", {}).items())
                           if isinstance(obj, str) and obj.startswith("cn.")},
         "clusters": clusters, "nodes": nodes, "edges": edges, "maps": maps,
@@ -1418,8 +1486,16 @@ def dump(data: dict) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="검증만(번들을 쓰지 않는다)")
+    ap.add_argument("--report-gaps", action="store_true", help="새 논문 연결 후보 수를 수집 로그에 표시")
     args = ap.parse_args()
-    data, errors = build(load_sources())
+    src = load_sources()
+    if OUT.exists():
+        raw = OUT.read_text(encoding="utf-8").partition("window.MEDKOS_CONSTELLATION = ")[2]
+        if raw:
+            src["previous"] = json.loads(raw.strip().removesuffix(";"))
+    data, errors = build(src)
+    if args.report_gaps:
+        print("신규 논문 연결 후보(원문 대조 대기)", len(data["discoveries"]["gapResolutions"]))
     if errors:
         for e in errors:
             print(f"[FAIL] {e}")

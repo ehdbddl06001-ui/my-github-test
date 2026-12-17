@@ -1265,3 +1265,9 @@ a.ink-open-btn{display:inline-block; text-decoration:none; padding:7px 12px; bor
 .ev-diff{padding:8px;background:var(--surface);border-radius:8px}
 #evCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px;align-items:start;margin:14px 0}
 #evCards .card{min-width:0;width:100%;margin:0}
+#czSimulator{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;line-height:1.6}
+#czSimulator summary{color:var(--accent-ink);padding:6px 0}
+#czSimulator input,#czSimulator select{font:inherit;padding:8px;max-width:100%;border-radius:8px;border:1px solid var(--border-strong);color:var(--ink);background:var(--card)}
+#czSimulator form{display:grid;gap:8px;justify-items:start;overflow-wrap:anywhere}
+#czSimulator form p,#czSimulator ol{margin:0}
+#czSimulator form button{background:var(--accent);color:var(--on-accent)}

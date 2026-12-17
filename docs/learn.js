@@ -812,6 +812,20 @@ const LEARN = (() => {
   const QZ_NUM = ["①", "②", "③", "④"];
   // 절의 이름표(data-bk) — 필기장은 절 제목으로 필기를 붙들어 둔다. 제목을 바꿔도 전에 쓴 필기가 이 절에 남도록 옛 이름을 그대로 준다.
   const CHECKS_KEY = "30초 구술 체크 — 소리 내어 답해 보고 ";
+  function quizQuestion(c,i) {
+    if (!c || !c.checks || !c.checks[i] || c.checks[i].needs_human_review) return null;
+    const opts = quizOptions(c,i);
+    if (opts.length !== 4) return null;
+    return {
+      id:c.id + "#check-" + i, objective:c.id, src:"concept", isCheck:true, qversion:c.version || 1,
+      subject:c.topic, conceptTitle:c.title, question:c.checks[i].q, quality:opts.quality,
+      options:opts.map(o => o.t), answer:opts.findIndex(o => o.ok)+1,
+      explanationItems:[{k:"인출 확인",v:c.checks[i].a}].concat(opts.flatMap((o,j) => o.rationale ?
+        [{k:QZ_NUM[j]+" "+trapLabels[o.trap_type],v:o.rationale}] : []))
+    };
+  }
+
+
   function quizHtml(c) {
     return `<div class="cn-checks" data-bk="${CHECKS_KEY}"><div class="cn-sec">30초 퀴즈 — 맞는 답을 톡 쳐서 고르세요<span class="qz-score" data-qz-score></span></div>`
       + c.checks.map((k, i) => `<div class="qz" data-qz-i="${i}"><div class="qz-q">Q${i + 1}. ${escapeHtml(k.q)}</div><div class="qz-opts">`
@@ -1201,5 +1215,6 @@ const LEARN = (() => {
     onAnswer, onVariantAnswer, wrongPanelHtml, flagRowHtml, bind, renderConcept, renderReviewList, exportJson, importJson,
     syncLearning, learnSyncState, states, schedule, dueKeys, pickRetest, reviewSteps, load, concept, STATUS, flagsOf, setFlag,
     reportHtml, bindReport, suspectOf, REPORT_WHY,
+    quizQuestion,
     readCount, markRead, wrongCases, quizOptions };
 })();

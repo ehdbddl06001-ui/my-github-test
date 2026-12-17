@@ -55,12 +55,26 @@ var MEDKOS_GAPS = (function () {
   var key = "medkos_research_gaps";
   var labels = {detected:"탐지",literature_screened:"문헌 검토",hypothesis_refined:"가설 구체화",
     active_research:"연구 진행 중",bridged_by_new_paper:"신규 논문 연결",rejected:"제외"};
+  function molecularUrl(key,id,by) {
+    if (typeof id !== "string") return "";
+    var part = encodeURIComponent(id);
+    if (key === "pdbIds" && /^(?:[0-9][a-z0-9]{3}|pdb_[a-z0-9]{8})$/i.test(id)) return "https://www.rcsb.org/structure/" + part;
+    if (key === "uniprotIds" && /^(?:[OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9](?:[A-Z][A-Z0-9]{2}[0-9]){1,2})$/i.test(id))
+      return "https://www.uniprot.org/uniprotkb/" + part + "/entry";
+    if (key === "genomicsIds" && by.has(id) && by.get(id).kind === "genomics") return "genomics.html#" + part;
+    if (key === "reactomePathways" && /^R-[A-Z]{3}-[0-9]+(?:\.[0-9]+)?$/.test(id)) return "https://reactome.org/content/detail/" + part;
+    return "";
+  }
   function valid(p) {
     return p && typeof p.gapId === "string" && /^gap-[a-z0-9-]+$/.test(p.gapId) &&
       Object.hasOwn(labels,p.status) && typeof p.userNote === "string" &&
       Array.isArray(p.anchors) && p.anchors.length === 2 && Array.isArray(p.relatedNotes) &&
       p.anchors.concat(p.relatedNotes).every(function (n) { return n && typeof n.id === "string" && typeof n.title === "string"; }) &&
-      Array.isArray(p.disconnectReasons) && Number.isFinite(p.gap_priority_score);
+      Array.isArray(p.disconnectReasons) && Number.isFinite(p.gap_priority_score) &&
+      (p.molecularLinks == null || (typeof p.molecularLinks === "object" && !Array.isArray(p.molecularLinks) &&
+       Object.values(p.molecularLinks).every(function (ids) {
+         return Array.isArray(ids) && ids.every(function (v) { return typeof v === "string"; });
+       })));
   }
   function read() {
     var raw = localStorage.getItem(key), saved = raw === null ? {} : JSON.parse(raw);
@@ -72,7 +86,7 @@ var MEDKOS_GAPS = (function () {
     var rows = new Map(Object.values(saved).map(function (p) { return [p.gapId,Object.assign({},p,{archived:true})]; }));
     fresh.filter(valid).forEach(function (p) {
       var old = saved[p.gapId], row = Object.assign({},p);
-      if (old) { row.status = old.status; row.userNote = old.userNote; }
+      if (old) { row.status = old.status; row.userNote = old.userNote; row.molecularLinks = old.molecularLinks; }
       rows.set(row.gapId,row);
     });
     return Array.from(rows.values()).sort(function (a,b) {
@@ -82,7 +96,7 @@ var MEDKOS_GAPS = (function () {
   function save(pack,changes) {
     try {
       var saved = read(), id = pack.gapId, prior = saved[id] || pack;
-      var next = Object.assign({},pack,{status:prior.status,userNote:prior.userNote},changes);
+      var next = Object.assign({},pack,{status:prior.status,userNote:prior.userNote,molecularLinks:prior.molecularLinks},changes);
       if (!valid(next) || next.gapId !== id) return false;
       saved[id] = next;
       localStorage.setItem(key,JSON.stringify(saved));
@@ -90,5 +104,5 @@ var MEDKOS_GAPS = (function () {
       return true;
     } catch (e) { return false; }
   }
-  return {read:read,save:save,merge:merge,labels:labels};
+  return {read:read,save:save,merge:merge,labels:labels,molecularUrl:molecularUrl};
 })();
