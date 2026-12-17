@@ -1004,6 +1004,7 @@ function loadFocus() {
 }
 function saveFocus(periods) {
   try { localStorage.setItem(FOCUS_KEY, JSON.stringify({ v: 1, periods: focusPeriods(periods) })); } catch (e) { /* 저장 불가 — 이번 화면만 */ }
+  if (window.MEDKOS_BRIEFING) MEDKOS_BRIEFING.refresh();
 }
 function keepOn() { try { return localStorage.getItem(KEEP_KEY) === "1"; } catch (e) { return false; } }
 // 다시 확인할 문항 — 고른 종목에 있는 것만, 오래된 순
@@ -1079,6 +1080,7 @@ function renderToday() {
   const sb = $("todayStartBtn");
   sb.textContent = plan.length ? `▶ ${min}분 학습 시작 (${plan.length}문항)` : "▶ 오늘의 학습";
   sb.disabled = !plan.length;
+  if ($("briefStart")) $("briefStart").disabled = sb.disabled;
   const st = $("todayStreak");
   if (st && typeof LEARN === "object" && LEARN.load) {
     const days = LEARN.load().filter((e) => e && e.kind === "answer").map((e) => e.day || String(e.t || "").slice(0, 10));
@@ -2966,3 +2968,4 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+if (window.MEDKOS_BRIEFING) MEDKOS_BRIEFING.init();

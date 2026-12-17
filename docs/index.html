@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 대화형 퀴즈 (KMLE · USMLE · 영상)</title>
-<script src="theme.js?v=97"></script>
-<link rel="stylesheet" href="style.css?v=97" />
+<script src="theme.js?v=98"></script>
+<link rel="stylesheet" href="style.css?v=98" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#f3f6fa" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -43,6 +43,34 @@
 <!-- 설정 화면 -->
 <section id="setup" class="card">
   <p id="bridgeMessage" role="status" hidden></p>
+  <section class="brief" id="briefing" aria-labelledby="briefTitle">
+    <div class="today-head"><h2 id="briefTitle">오늘의 MedKOS</h2><a href="whatsnew.html">새 자료 전체</a></div>
+    <div id="briefAlert" role="alert" hidden></div>
+    <p id="briefCounts" aria-live="polite">새 자료 확인 중…</p>
+    <div class="today-actions">
+      <button id="briefOpen" type="button" class="primary">5분 브리핑</button>
+      <button id="briefStart" type="button">오늘의 학습 시작</button>
+      <a href="research.html">연구 업데이트</a>
+    </div>
+    <div class="brief-tools">
+      <details><summary>관심 주제 구독</summary>
+        <form id="subForm" class="today-actions">
+          <input aria-label="진료과, 주제, 자유 키워드" id="subText" list="subTopics" maxlength="80" required placeholder="진료과 · 키워드">
+          <datalist id="subTopics"></datalist><button>등록</button>
+        </form>
+        <div id="subList" class="today-actions"></div><small role="status" id="subMessage"></small>
+      </details>
+      <div id="pipelineHealth"></div>
+    </div>
+    <details id="briefPins" hidden><summary></summary><ul class="brief-list"></ul></details>
+    <details id="briefWeekly" hidden><summary></summary><ul class="brief-list"></ul><a href="whatsnew.html">모두 보기</a></details>
+    <dialog class="mk-dialog" id="briefDialog" aria-labelledby="briefHeading">
+      <form method="dialog" class="today-head"><h2 id="briefHeading">먼저 볼 자료 5개</h2><button>닫기</button></form>
+      <p id="briefEmpty">새로 확인할 자료가 없습니다.</p>
+      <ol class="brief-list" id="briefList"></ol>
+      <a href="whatsnew.html">전체 보기 및 읽음 표시</a>
+    </dialog>
+  </section>
   <div id="todayBox" class="today">
     <div class="today-head">
       <h2>오늘의 학습</h2>
@@ -292,7 +320,7 @@
 </footer>
 
 <script src="questions.js"></script>
-<script src="bundles.js?v=97"></script>
+<script src="bundles.js?v=98"></script>
 <script src="q/manifest.js"></script>
 <script>
 /* 문항 · 정리본 번들 — 조각(docs/q/, 문항은 달별 · 정리본은 과별)으로 읽는다(2026-12-09 pipelines/web_chunks.py).
@@ -318,17 +346,21 @@
 <script src="atlas3d-lesions.js"></script>
 <!-- 앱 코드는 ?v=<sw.js VERSION 번호> 로 부른다(2026-11-02) — GitHub Pages 는 파일마다 10분(max-age=600) 따로 캐시해서
      배포 직후 새 index.html 이 옛 app.js 와 만나 첫 화면이 멈췄다. app.js·learn.js·style.css 등을 고치면 sw.js VERSION 과 함께 올린다. -->
-<script src="zoom.js?v=97"></script>
-<script src="analytics.js?v=97"></script>
-<script src="weekly.js?v=97"></script>
-<script src="synckey.js?v=97"></script>
-<script src="tracks-sync.js?v=97"></script>
-<script src="learn-store.js?v=97"></script>
-<script src="learn.js?v=97"></script>
-<script src="features.js?v=97"></script>
-<script src="constellation-research.js?v=97"></script>
-<script src="app.js?v=97"></script>
-<script src="ink.js?v=97"></script>
-<script src="pwa.js?v=97"></script>
+<script src="zoom.js?v=98"></script>
+<script src="analytics.js?v=98"></script>
+<script src="weekly.js?v=98"></script>
+<script src="synckey.js?v=98"></script>
+<script src="tracks-sync.js?v=98"></script>
+<script src="learn-store.js?v=98"></script>
+<script src="learn.js?v=98"></script>
+<script src="features.js?v=98"></script>
+<script src="constellation-research.js?v=98"></script>
+<script src="whatsnew-index.js"></script>
+<script src="whatsnew-app.js?v=98"></script>
+<script src="evidence-audit.js"></script>
+<script src="briefing.js?v=98"></script>
+<script src="app.js?v=98"></script>
+<script src="ink.js?v=98"></script>
+<script src="pwa.js?v=98"></script>
 </body>
 </html>

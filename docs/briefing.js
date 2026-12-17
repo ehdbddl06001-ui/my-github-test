@@ -1,0 +1,183 @@
+/* 개인화에 쓰는 기록은 브라우저 안에서만 결합한다. */
+var MEDKOS_BRIEFING = (() => {
+  "use strict";
+  /* <briefing-core> */
+  function classifyNotificationTier({retraction_status, related, weak}) {
+    if (["retracted","major_correction"].includes(retraction_status)) return "critical_retraction";
+    if (related) return "research_direct";
+    if (weak?.length) return "wrong_linked";
+    return "general";
+  }
+  function computeMorningBriefing({whatsnewDocs = [], seenState, learnEvents = [], learnStats = {},
+      focusPeriods = [], savedPapers = [], researchGaps = {}, subscriptions = [], now,
+      graph = {}, audits = [], canon = s => s, status = whatsnewStatus}) {
+    const today = new Date(Date.parse(now) + 9 * 3600000).toISOString().slice(0, 10);
+    const by = new Map(whatsnewDocs.map(d => [d.id,d]));
+    const flags = new Map(audits.map(r => [r.id,r.retraction_status]));
+    const topicsWanted = subscriptions.filter(s => typeof s === "string" && s.trim()).map(s => s.trim().toLowerCase());
+    const objectives = graph.qidObjectives || {};
+    const studied = new Set(), wrong = new Set(), repeated = new Map(), topics = new Set();
+    const active = new Set(focusPeriods.filter(p => p.from <= today && today <= p.to).map(p => p.subject));
+    const research = new Set(savedPapers), fields = new Set();
+    for (const gap of Object.values(researchGaps)) {
+      if (!gap || gap.status === "rejected") continue;
+      for (const n of [].concat(gap.anchors || [], gap.relatedNotes || [])) if (n) research.add(n.id);
+    }
+    for (const id of research) if (by.get(id)?.topic) fields.add(by.get(id).topic);
+    for (const e of learnEvents) {
+      const id = e.objective || objectives[e.qid] || e.qid;
+      if (!id || !["view","answer","check"].includes(e.kind)) continue;
+      studied.add(id);
+      if (e.qid) studied.add(e.qid);
+      if (e.kind === "answer" && e.ok === false) {
+        repeated.set(id, (repeated.get(id) || 0) + 1);
+        if (Date.parse(today) - Date.parse(e.day || e.t) < 14 * 86400000) wrong.add(id);
+      }
+    }
+    for (const id of studied) if (by.get(id)?.topic) topics.add(by.get(id).topic);
+    for (const [id,s] of Object.entries(learnStats))
+      if (s.needsReview || s.status === "need" || s.status === "doing" || (s.wrongs && !s.applied)) {
+        wrong.add(id);
+        repeated.set(id, Math.max(s.wrongs || 1, repeated.get(id) || 0));
+      }
+    const links = new Map(), heat = new Map();
+    function connect(a,b) {
+      if (!links.has(a)) links.set(a,[]);
+      links.get(a).push(b);
+    }
+    for (const e of graph.edges || []) {
+      if (e.kind !== "fact") continue;
+      connect(e.a,e.b); connect(e.b,e.a);
+      if (e.rel === "root" && wrong.has(e.a)) heat.set(e.b,(heat.get(e.b) || 0) + repeated.get(e.a));
+    }
+    const counts = {notes:0, questions:0, papers:0, wrong:0, research:0, review:0}, items = [];
+    for (const d of whatsnewDocs) {
+      const badge = status(d, seenState, today);
+      const retraction_status = flags.get(d.id) || d.retraction_status;
+      if (!badge && classifyNotificationTier({retraction_status}) !== "critical_retraction") continue;
+      const id = objectives[d.id] || d.objective || d.id;
+      const nearby = [id,...(links.get(id) || [])];
+      const weak = nearby.filter(key => wrong.has(key));
+      const reasons = [];
+      let score = 0;
+      const add = (n,reason) => { score += n; reasons.push(reason); };
+      if (weak.length) { counts.wrong++; add(90,"최근 오답 또는 미해소 약점"); }
+      if (nearby.some(k => heat.get(k) >= 2)) add(40,"반복 오답의 기초 기전");
+      if (active.has(canon(d.topic)) || active.has(d.topic)) add(25,"현재 집중 과목");
+      const text = [d.topic,d.subtopic,...(d.tags || [])].join(" ").toLowerCase();
+      const subscribed = topicsWanted.some(s => text.includes(s));
+      const related = d.type === "paper" && (subscribed || fields.has(d.topic) || nearby.some(k => research.has(k)));
+      const tier = classifyNotificationTier({retraction_status,related,weak});
+      if (tier === "critical_retraction") add(300,"근거 철회·정정 확인 필요");
+      if (subscribed) add(35,"구독 주제");
+      if (related) { counts.research++; add(60,"연구 주제 연관"); }
+      if (!studied.has(id) && d.topic && !topics.has(d.topic)) add(5,"아직 학습하지 않은 분야");
+      if (!badge || badge === "UPDATED") { counts.review++; add(15,"수정 자료 재확인"); }
+      else if (d.type === "paper") counts.papers++;
+      else if (d.type === "concept") counts.notes++;
+      else if (["kmle","usmle","imaging"].includes(d.type)) counts.questions++;
+      if (!reasons.length) reasons.push("새 자료");
+      items.push({doc:d, score, reasons, badge:badge || "확인 필요", weak,tier});
+    }
+    items.sort((a,b) => b.score - a.score || (b.doc.updated || b.doc.date).localeCompare(a.doc.updated || a.doc.date)
+      || a.doc.id.localeCompare(b.doc.id));
+    return {counts, items};
+  }
+  /* </briefing-core> */
+
+  const el = id => document.getElementById(id);
+  function read(key, fallback) {
+    try { return JSON.parse(localStorage.getItem("medkos_" + key)) || fallback; }
+    catch (_) { return fallback; }
+  }
+  function row(item) {
+    const li = document.createElement("li"), a = document.createElement("a"), why = document.createElement("small");
+    a.href = MEDKOS_NEWS.href(item.doc);
+    a.textContent = item.doc.subtopic || item.doc.topic || item.doc.id;
+    why.textContent = item.badge + " · " + item.reasons.join(" · ");
+    li.append(a,why);
+    if (item.weak.length) {
+      const ids = item.weak.filter(id => id.startsWith("cn."));
+      const review = document.createElement("a");
+      review.href = ids.length ? "index.html?cluster_review=" + encodeURIComponent(ids.slice(0,15).join(",")) : a.href;
+      review.textContent = "오답 복습 시작";
+      li.append(review);
+    }
+    return li;
+  }
+  function subscriptions() {
+    const sub = read("subscriptions",[]);
+    return Array.isArray(sub) ? sub.filter(s => typeof s === "string" && s.trim()) : [];
+  }
+  function saveSubs(values) {
+    try {
+      localStorage.setItem("medkos_subscriptions",JSON.stringify(values));
+      el("subMessage").textContent = "이 기기에 저장했습니다.";
+      refresh();
+    } catch (_) { el("subMessage").textContent = "저장 공간을 확인해 주세요."; }
+  }
+  function showGroup(id,title,rows) {
+    const group = el(id);
+    group.hidden = !rows.length;
+    group.querySelector("summary").textContent = title + " · " + rows.length;
+    group.querySelector("ul").replaceChildren(...rows.slice(0,id === "briefPins" ? 20 : 5).map(row));
+  }
+  function refresh() {
+    const docs = window.MEDKOS_WHATSNEW?.docs || [], saved = read("research_basket",[]);
+    const {counts:c,items} = computeMorningBriefing({
+      whatsnewDocs:docs, seenState:MEDKOS_NEWS.load(docs), learnEvents:LEARN.load(), learnStats:LEARN.states(),
+      focusPeriods:loadFocus(), savedPapers:Array.isArray(saved) ? saved : [], researchGaps:read("research_gaps",{}),
+      subscriptions:subscriptions(), audits:window.MEDKOS_EVIDENCE_AUDIT?.rows,
+      now:new Date().toISOString(), graph:window.MEDKOS_CONSTELLATION, canon:s => subjCanonRaw(s),
+      status:MEDKOS_NEWS.status
+    });
+    const alerts = items.filter(i => i.tier === "critical_retraction");
+    el("briefAlert").hidden = !alerts.length;
+    const alertList = document.createElement("ul");
+    alertList.append(...alerts.map(row));
+    el("briefAlert").replaceChildren(alertList);
+    const pins = items.filter(i => i.tier === "research_direct");
+    showGroup("briefPins","연구 · 구독 논문",pins);
+    showGroup("briefWeekly","이번 주 일반 자료",items.filter(i => i.tier === "general" &&
+      Date.now() - Date.parse(i.doc.updated || i.doc.date) < 7 * 86400000));
+    el("subList").replaceChildren(...subscriptions().map(value => {
+      const button = document.createElement("button");
+      button.textContent = value + " ×";
+      button.setAttribute("aria-label",value + " 구독 해제");
+      button.onclick = () => saveSubs(subscriptions().filter(s => s !== value));
+      return button;
+    }));
+    el("briefCounts").textContent = docs.length ?
+      `새 정리본 ${c.notes} · 문제 ${c.questions} · 논문 ${c.papers} | 오답 연결 ${c.wrong} · 연구 연결 ${c.research} · 재검토 ${c.review}` :
+      "새 자료 색인을 받을 수 없습니다.";
+    el("briefList").replaceChildren(...items.slice(0,5).map(row));
+    el("briefEmpty").hidden = !!items.length;
+    el("briefStart").disabled = el("todayStartBtn").disabled;
+  }
+  async function init() {
+    if (!el("briefing")) return;
+    await LEARN.ready;
+    MEDKOS_NEWS.showHealth(window.MEDKOS_WHATSNEW?.pipelineHealth);
+    const topics = new Set([...(window.MEDKOS_WHATSNEW?.docs || []).map(d => d.topic),...loadFocus().map(p => p.subject)]);
+    for (const topic of topics) if (topic) el("subTopics").append(new Option(topic,topic));
+    el("subForm").onsubmit = e => {
+      e.preventDefault();
+      const value = el("subText").value.trim(), before = subscriptions();
+      if (value && !before.some(s => s.toLowerCase() === value.toLowerCase())) saveSubs([...before,value]);
+      el("subForm").reset();
+    };
+    el("briefPins").open = true;
+    el("briefOpen").onclick = () => { refresh(); el("briefDialog").showModal(); };
+    el("briefStart").onclick = () => el("todayStartBtn").click();
+    refresh();
+    window.addEventListener("pageshow",refresh);
+    window.addEventListener("storage",e => { if (["medkos_subscriptions","medkos_whatsnew_seen","medkos_research_gaps","medkos_research_basket","medkos_focus"].includes(e.key)) refresh(); });
+    if (!window.MEDKOS_CONSTELLATION) {
+      const s = document.createElement("script");
+      s.src = "constellation.js";
+      s.onload = refresh;
+      document.head.appendChild(s);
+    }
+  }
+  return {init,refresh,computeMorningBriefing};
+})();

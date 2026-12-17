@@ -1271,3 +1271,17 @@ a.ink-open-btn{display:inline-block; text-decoration:none; padding:7px 12px; bor
 #czSimulator form{display:grid;gap:8px;justify-items:start;overflow-wrap:anywhere}
 #czSimulator form p,#czSimulator ol{margin:0}
 #czSimulator form button{background:var(--accent);color:var(--on-accent)}
+.brief,.mk-dialog{border:1px solid var(--border);border-radius:16px;background:var(--card);color:var(--ink);padding:16px;margin-bottom:14px;overflow-wrap:anywhere}
+.brief h2,.mk-dialog h2{font-size:1.13rem;margin:0}
+.brief p,.brief-list small{font-size:.88rem;line-height:1.65;color:var(--muted)}
+.brief a,.mk-dialog a{color:var(--accent-ink)}
+.mk-dialog{margin:auto;width:min(92vw,580px);max-height:85dvh;overflow:auto;box-sizing:border-box}
+.mk-dialog::backdrop{background:var(--stage-muted);opacity:.6}
+.brief-list{padding-inline-start:1.3rem}
+.brief-list li{border-top:1px solid var(--border-soft);padding:12px 0;line-height:1.55}
+.brief-list small{display:block;margin-top:4px}
+.brief-tools{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:12px}
+.brief summary,#pipelineHealth summary{cursor:pointer;font-size:.9rem;padding-block:5px}
+.brief input{min-width:0;max-width:100%}
+#briefAlert{background:var(--bad-soft);padding:12px;color:var(--bad-ink)}
+#briefAlert small{display:block}
