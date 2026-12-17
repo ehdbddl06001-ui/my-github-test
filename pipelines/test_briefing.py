@@ -11,6 +11,12 @@ def core(file, name):
 
 
 class Briefing(unittest.TestCase):
+    def test_quiz_controls_precede_briefing(self):
+        html = (DOCS / "index.html").read_text(encoding="utf-8")
+        briefing = html.index('id="briefing"')
+        for control in ("todayStartBtn", "dueStartBtn", "startBtn", "qlist", "sessionList"):
+            self.assertLess(html.index(f'id="{control}"'), briefing, control)
+
     def check_js(self, code):
         source = core("whatsnew-app.js", "wn-core") + core("briefing.js", "briefing-core")
         subprocess.run(["node", "-e", source + """
