@@ -1271,3 +1271,44 @@ a.ink-open-btn{display:inline-block; text-decoration:none; padding:7px 12px; bor
 #czSimulator form{display:grid;gap:8px;justify-items:start;overflow-wrap:anywhere}
 #czSimulator form p,#czSimulator ol{margin:0}
 #czSimulator form button{background:var(--accent);color:var(--on-accent)}
+.brief,.mk-dialog{border:1px solid var(--border);border-radius:16px;background:var(--card);color:var(--ink);padding:16px;margin-bottom:14px;overflow-wrap:anywhere}
+.brief h2,.mk-dialog h2{font-size:1.13rem;margin:0}
+.brief p,.brief-list small{font-size:.88rem;line-height:1.65;color:var(--muted)}
+.brief a,.mk-dialog a{color:var(--accent-ink)}
+.mk-dialog{margin:auto;width:min(92vw,580px);max-height:85dvh;overflow:auto;box-sizing:border-box}
+.mk-dialog::backdrop{background:var(--stage-muted);opacity:.6}
+.brief-list{padding-inline-start:1.3rem}
+.brief-list li{border-top:1px solid var(--border-soft);padding:12px 0;line-height:1.55}
+.brief-list small{display:block;margin-top:4px}
+.brief-tools{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:12px}
+.brief summary,#pipelineHealth summary{cursor:pointer;font-size:.9rem;padding-block:5px}
+.brief input{min-width:0;max-width:100%}
+#briefAlert{background:var(--bad-soft);padding:12px;color:var(--bad-ink)}
+#briefAlert small{display:block}
+.knowledge-diff,.knowledge-edited,.knowledge-diff mark{background:var(--warn-soft);color:var(--warn-ink)}
+.knowledge-diff{padding:10px;border-inline-start:3px solid var(--warn);overflow-wrap:anywhere}
+.knowledge-edited{text-decoration:underline}
+.blank-map{margin:12px auto;max-width:1200px;box-sizing:border-box}
+.blank-map summary{cursor:pointer;font-weight:650;padding:6px}
+#blankRows{overflow:auto;max-height:60vh}
+.blank-map table{width:100%;border-collapse:collapse;font-size:.9rem}
+.blank-map caption{text-align:start;color:var(--muted);padding:10px}
+.blank-map td,.blank-map th{padding:8px;border-bottom:1px solid var(--border);text-align:start}
+.blank-map td details{display:inline-block;vertical-align:top}
+.blank-map a{display:block;max-width:24rem;overflow-wrap:anywhere;color:var(--accent-ink);padding:6px}
+.rotation-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:10px;margin-top:12px}
+.rotation-grid>div{display:grid;align-content:start;gap:8px;font-size:.9rem;padding:12px;background:var(--surface);border-radius:12px}
+.rotation-grid textarea{width:100%;min-height:6rem;box-sizing:border-box}
+.evidence-desk{max-width:1200px;margin:12px auto;box-sizing:border-box;overflow-wrap:anywhere}
+.evidence-desk summary{cursor:pointer;padding:6px;font-weight:650}
+.evidence-desk select,.evidence-desk textarea{max-width:100%;box-sizing:border-box}
+.evidence-desk a{display:block;color:var(--accent-ink);padding:6px}
+.evidence-scroll{overflow:auto;max-height:62vh}
+.evidence-scroll table{border-collapse:collapse;width:100%;font-size:.9rem}
+.evidence-scroll th,.evidence-scroll td{padding:8px;border-bottom:1px solid var(--border);text-align:start;min-width:14rem;vertical-align:top}
+.evidence-scroll th{position:sticky;left:0;background:var(--card);min-width:5rem}
+.reading{font-size:.88rem;margin:8px 0;color:var(--ink)}
+.reading summary{cursor:pointer;padding:7px;color:var(--accent-ink);font-weight:650}
+.reading label{display:block;margin-block:8px}
+.reading textarea{display:block;box-sizing:border-box;width:100%;min-height:5rem}
+.reading input,.reading textarea,.reading select{background:var(--card);color:var(--ink);border:1px solid var(--border-strong);padding:7px;border-radius:8px}

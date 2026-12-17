@@ -15,9 +15,11 @@ content/**/*.md 하나다(대칭: export_usmle_web.py / export_papers_web.py).
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import unicodedata
 import re
-from datetime import date
+from datetime import date, timedelta, timezone, datetime
 from pathlib import Path
 
 from frontmatter import Doc, load
@@ -39,6 +41,23 @@ def _strip_md(text: str) -> str:
     return text.strip()
 
 
+def _title(d: Doc) -> str:
+    for key in ("subtopic", "title"):
+        value = str(d.meta.get(key) or "").strip()
+        if value:
+            return value
+    heading = re.search(r"^#[ \t]+(\S[^\n]*)", d.body, re.M)
+    if not heading and d.type == "paper":
+        heading = re.search(r"^##[ \t]+Title[ \t]*\n\s*([^#\s][^\n]*)", d.body, re.M | re.I)
+    return heading[1].strip() if heading else ""
+
+
+def doc_hash(d: Doc) -> str:
+    normalized = "\n".join(line.rstrip() for line in d.body.strip().splitlines())
+    data = json.dumps([d.meta, normalized], default=str, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(unicodedata.normalize("NFC", data).encode()).hexdigest()[:8]
+
+
 def build_record(d: Doc) -> dict:
     m = d.meta
     if d.is_question:
@@ -51,11 +70,13 @@ def build_record(d: Doc) -> dict:
     else:
         body = d.body
     clean = _strip_md(body)
-    subtopic = m.get("subtopic") or m.get("title") or ""
+    subtopic = _title(d)
     return {
         "id": d.id,
         "type": d.type,
         "unit": "",
+        "updated": str(m.get("updated") or m.get("updated_at") or m.get("date") or "")[:10],
+        "hash": doc_hash(d),
         "topic": m.get("topic", "") or "",
         "subtopic": subtopic,
         "tags": [str(t) for t in (m.get("tags", []) or [])],
@@ -74,8 +95,17 @@ def build_record(d: Doc) -> dict:
 
 
 def build_whatsnew_record(rec: dict) -> dict:
-    """새 자료 화면(whatsnew.html) 전용 경량 레코드 — 검색 본문(text · snippet 등)을 뺀 7개 필드만."""
-    return {k: rec[k] for k in ("id", "type", "date", "topic", "subtopic", "tags", "path")}
+    """새 자료 화면(whatsnew.html) 전용 경량 레코드 — 검색 본문(text · snippet 등)을 뺀 메타와 변경 지문."""
+    return {k: rec[k] for k in ("id", "type", "date", "updated", "hash", "topic", "subtopic", "tags", "path")}
+
+
+def pipeline_health(docs, today: date) -> dict:
+    first, last = (today - timedelta(days=6)).isoformat(), today.isoformat()
+    out = {}
+    for kind in ("kmle", "usmle", "imaging", "paper", "concept", "structbio", "reasoning"):
+        dates = [row["date"] for row in docs if row["type"] == kind and row["date"] and row["date"] <= last]
+        out[kind] = {"latest": max(dates, default=""), "last7": sum(t >= first for t in dates)}
+    return out
 
 
 def build_stats(docs: list[dict]) -> dict:
@@ -142,7 +172,7 @@ def main() -> int:
         return 0
     docs = load_records()
     payload = {
-        "generated": date.today().isoformat(),
+        "generated": datetime.now(timezone(timedelta(hours=9))).date().isoformat(),
         "repo": REPO,
         "branch": BRANCH,
         "stats": build_stats(docs),
@@ -156,6 +186,7 @@ def main() -> int:
         encoding="utf-8",
     )
     wn_payload = {
+        "pipelineHealth": pipeline_health(docs, date.fromisoformat(payload["generated"])),
         "generated": payload["generated"],
         "repo": REPO,
         "branch": BRANCH,

@@ -169,5 +169,36 @@ class Wiring(unittest.TestCase):
             self.assertNotIn('"snippet":', text)
 
 
+class WhatsNew(unittest.TestCase):
+    def test_heading_and_hash(self):
+        import export_search_web as ex
+        doc = ex.Doc(ROOT / "fixture.md", dict(id="one", type="paper", date="2026-01-02"), "# One\n# Two")
+        news = lambda: ex.build_whatsnew_record(ex.build_record(doc))
+        row = news()
+        self.assertEqual(row["subtopic"], "One")
+        self.assertEqual(row["updated"], "2026-01-02")
+        self.assertRegex(row["hash"], "^[a-f0-9]{8}$")
+        self.assertFalse({"text", "snippet"} & row.keys())
+        doc.body = "# One  \r\n# Two\n"
+        self.assertEqual(news(), row)
+        doc.meta["topic"] = "topic"
+        self.assertNotEqual(news()["hash"], row["hash"])
+        doc.body = "## Title\nPaper title\n## Abstract\nbody"
+        self.assertEqual(news()["subtopic"], "Paper title")
+
+    def test_seen(self):
+        src = (DOCS / "whatsnew-app.js").read_text(encoding="utf-8")
+        core = src.split("/* <wn-core> */")[1].split("/* </wn-core> */")[0]
+        subprocess.run(["node", "-e", core + """
+const a=require('assert'),today='2026-01-02',d={date:today,id:'a',hash:'v1'};
+for(const s of [migrateSeen(today,[d]),migrateSeen(JSON.stringify(markSeen([d],today)),[])]) {
+ a.equal(whatsnewStatus(d,s,today),'');
+ a.equal(whatsnewStatus({...d,id:'b'},s,today),'NEW');
+ a.equal(whatsnewStatus({...d,hash:'v2'},s,'2026-03-04'),'UPDATED');
+}
+a.equal(whatsnewStatus(d,migrateSeen('{',[]),'2026-01-09'),'');
+"""], check=True)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

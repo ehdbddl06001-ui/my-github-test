@@ -36,7 +36,7 @@ var MEDKOS_TRACKS_SYNC = (function () {
 
   function emptyState() {
     return {
-      v: 1, u: "",
+      v: 1, u: "", portable: {},
       basics: { cards: {}, last: "", meta: null },
       ideas: {}, ideasT: {},
       branches: [], branchAdd: {}, branchDel: {},
@@ -77,10 +77,26 @@ var MEDKOS_TRACKS_SYNC = (function () {
     });
   }
 
+  // 같은 항목끼리만 비교한다. value:null 도 남겨 다른 기기에서 삭제를 되돌리지 않는다.
+  function mergePortable(a,b) {
+    var result = {};
+    [a,b].forEach(function (data) {
+      if (!isObj(data)) return;
+      Object.keys(data).forEach(function (id) {
+        if (!/^(?:sessions\/(?:kmle|usmle|imaging|constellation_bridge|clinical_sim|reading)|subscriptions\/list|(?:paper_reading|research_gaps)\/[a-z0-9][a-z0-9._-]*)$/i.test(id)) return;
+        var row = data[id], old = result[id];
+        if (!isObj(row) || typeof row.at !== "string" || !Number.isFinite(Date.parse(row.at)) || row.value === undefined) return;
+        if (!old || old.at < row.at || (old.at === row.at && old.value !== null &&
+            (row.value === null || JSON.stringify(canon(row)) > JSON.stringify(canon(old))))) result[id] = row;
+      });
+    });
+    return result;
+  }
   function normState(raw) {
     var st = emptyState();
     if (!isObj(raw)) return st;
     st.u = sStr(raw.u);
+    st.portable = mergePortable(raw.portable);
 
     if (isObj(raw.basics)) {
       var bc = isObj(raw.basics.cards) ? raw.basics.cards : {};
@@ -272,6 +288,7 @@ var MEDKOS_TRACKS_SYNC = (function () {
   function mergeTracks(rawA, rawB) {
     var A = normState(rawA), B = normState(rawB), out = emptyState();
     out.u = maxStr(A.u, B.u);
+    out.portable = mergePortable(A.portable,B.portable);
 
     // 1. basics cards + meta + last
     var bIds = {};
@@ -511,7 +528,7 @@ var MEDKOS_TRACKS_SYNC = (function () {
     var rsPapers = Object.keys(st.research.papers).reduce(function (acc, tid) {
       return acc + Object.keys(st.research.papers[tid] || {}).length;
     }, 0);
-    return Object.keys(st.basics.cards).length + Object.keys(st.ideas).length + st.branches.length +
+    return Object.keys(st.portable).length + Object.keys(st.basics.cards).length + Object.keys(st.ideas).length + st.branches.length +
       Object.keys(st.checks).length + Object.keys(st.genomics.ch).length +
       Object.keys(st.papers).length + Object.keys(st.atlas.prog).length +
       Object.keys(st.research.checks).length + Object.keys(st.research.draft).length + rsPapers +
@@ -591,7 +608,7 @@ var MEDKOS_TRACKS_SYNC = (function () {
     var ab = rJson(KEYS.basics, {}), gx = rJson(KEYS.genomics, {}), rs = rJson(KEYS.research, {}), cz = rJson(KEYS.constellation, {});
     var sb = rJson(KEYS.structbio, {});
     return normState({
-      v: 1, u: ts.u,
+      v: 1, u: ts.u, portable: window.MEDKOS_SESSIONS?.portable(),
       basics: { cards: isObj(ab.cards) ? ab.cards : {}, last: sStr(ab.last), meta: isObj(ab.meta) ? ab.meta : null },
       ideas: rJson(KEYS.ideas, {}),
       ideasT: ts.ideasT,
@@ -626,6 +643,7 @@ var MEDKOS_TRACKS_SYNC = (function () {
 
   function writeLocal(st) {
     st = normState(st);
+    if (window.MEDKOS_SESSIONS) MEDKOS_SESSIONS.apply(mergePortable(st.portable, MEDKOS_SESSIONS.portable()));
     var abOut = { cards: st.basics.cards };
     if (st.basics.last) abOut.last = st.basics.last;
     if (st.basics.meta) abOut.meta = st.basics.meta;

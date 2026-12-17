@@ -84,7 +84,33 @@ class ShellAndWiring(unittest.TestCase):
             self.assertIn(needle, skill, needle)
 
 
+class EvidenceComparison(unittest.TestCase):
+    def test_comparison_cues(self):
+        js = (DOCS / "constellation-research.js").read_text(encoding="utf-8")
+        subprocess.run(["node","-e",js+"""
+const a=require("assert").strict,R=MEDKOS_CZ_RESEARCH;
+const rows=[{kind:"paper",id:"p",populationCue:"population",outcomeCue:"result",limitationsCue:"limit",
+  followUpCue:"follow up",endpointCue:"endpoint",statCue:"stat",pmid:"fixture"}];
+const md=R.comparisonTableMd(rows);
+a(md.includes("population | follow up | endpoint | result | limit"));
+a(md.includes("stat | PMID fixture")); a(!md.includes("undefined"));
+"""],check=True)
+
+
 class GapStorage(unittest.TestCase):
+    def test_one_anchor_question(self):
+        js = (DOCS / "research-basket.js").read_text(encoding="utf-8")
+        subprocess.run(["node","-e","const MEDKOS_CZ_RESEARCH={},localStorage={getItem:k=>localStorage[k]||null,setItem:(k,v)=>localStorage[k]=v};"+js+"""
+const a=require("assert").strict;
+const p={id:"p",title:"paper"},gap=MEDKOS_READING.followupGap(p," next? ");
+a.equal(gap.verification_status,"needs_fulltext_review");
+a.equal(MEDKOS_READING.followupGap(p,""),null);
+a(MEDKOS_GAPS.save(gap));
+a(MEDKOS_GAPS.save(MEDKOS_READING.followupGap(p,"next?")));
+a.equal(Object.keys(MEDKOS_GAPS.read()).length,1);
+a(!MEDKOS_GAPS.save({...gap,kind:"research_gap"}));
+"""],check=True)
+
     @unittest.skipUnless(shutil.which("node"), "node 없음")
     def test_merge_archive_and_corruption(self):
         src = (DOCS / "research-basket.js").read_text(encoding="utf-8")
@@ -118,6 +144,19 @@ for (const s of ["", "{", "[]", "null", '{"a":{}}']) {
 
 
 class PureRules(unittest.TestCase):
+    def test_idea_overlap(self):
+        js = (DOCS / "research-app.js").read_text(encoding="utf-8")
+        core = js[js.index("/* <research-rules>"):js.index("/* </research-rules> */")]
+        subprocess.run(["node","-e",core+"""
+const a=require("assert").strict;
+const rows=Array.from({length:8},(_,i)=>({id:String(i),title:"alpha"}));
+rows[7].abstract="BETA"; rows[7].tags=["gamma"];
+const result=checkIdeaOverlap("alpha beta & gamma",rows);
+a.equal(result.top.length,5); a.equal(result.top[0].id,"7"); a.equal(result.risk,"높음");
+for(const url of Object.values(result.links)) a(url.includes("%26"));
+a.equal(checkIdeaOverlap("  ",rows).top.length,0);
+"""],check=True)
+
     def test_calc_next_turn_and_prompt(self):
         node = shutil.which("node")
         if not node:

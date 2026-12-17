@@ -347,8 +347,43 @@ def verification_fields(card: dict) -> dict:
     return fields
 
 
+CHANGE_TYPES = ("guideline_update", "new_evidence", "diagnostic_criteria",
+                "treatment_order", "retraction_correction", "exam_vs_clinical_diff")
+
+
+def parse_change_log(meta: dict) -> list[dict]:
+    """선택형 변경 기록. 날짜가 있는 명시적 기록만 의학적 변경으로 다룬다."""
+    from datetime import date
+    records = meta.get("change_log", [])
+    if not isinstance(records, list):
+        raise ValueError("change_log 목록 필요")
+    result = []
+    for entry in records:
+        if not isinstance(entry, dict) or entry.get("type") not in CHANGE_TYPES:
+            raise ValueError("change_log 변경 유형 오류")
+        try:
+            day = date.fromisoformat(str(entry.get("date"))).isoformat()
+        except ValueError:
+            raise ValueError("change_log 날짜 오류") from None
+        major = entry.get("major", True)
+        if not isinstance(major, bool):
+            raise ValueError("change_log major 참/거짓 필요")
+        row = dict(date=day, type=entry["type"], major=major)
+        for field in ("section", "before", "after", "source", "summary"):
+            if field in entry:
+                if not isinstance(entry[field], str):
+                    raise ValueError(f"change_log {field} 문자열 필요")
+                row[field] = entry[field].strip()
+        result.append(row)
+    return sorted(result, key=lambda row: (row["date"], row["type"]), reverse=True)
+
+
 def validate_concept(meta: dict[str, Any], path: Path | None = None) -> list[str]:
     errs = math_lens_errors(meta)
+    try:
+        parse_change_log(meta)
+    except ValueError as error:
+        errs.append(str(error))
     cid = str(meta.get("id", ""))
     if not ID_RE.match(cid):
         errs.append(f"concept id '{cid}' 형식 오류 — cn.<과>.<주제>.<학습목표> (소문자·숫자·하이픈)")

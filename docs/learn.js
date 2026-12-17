@@ -81,7 +81,76 @@ const LEARN = (() => {
       pickBatch: (p) => ({ events: p, periods: [], more: false }),
     };
   }
-  function load() { return STORE.events(); }
+  /* <error-cause> */
+  const causeLabels = {knowledge_gap:"지식 부족",similar_disease:"유사 질환 혼동",workup_order:"검사 순서 혼동",
+    indication_confusion:"적응증 혼동",missed_clue:"단서 누락",high_conf_wrong:"확신한 오답",time_pressure:"시간 부족"};
+  function suggestErrorCause({conf,ms,trap_type,wrongs=0,ok}) {
+    if (ok) return null;
+    const traps = {wrong_workup_order:"workup_order",wrong_indication:"indication_confusion",
+      patient_condition_shift:"indication_confusion",similar_disease:"similar_disease"};
+    if (Object.hasOwn(traps,trap_type)) return traps[trap_type];
+    if (Object.hasOwn(causeLabels,trap_type)) return trap_type;
+    if (conf === 3) return "high_conf_wrong";
+    if (ms >= 90000) return "time_pressure";
+    if (conf === 1 || wrongs >= 2) return "knowledge_gap";
+    return ms > 0 && ms < 15000 ? "missed_clue" : "knowledge_gap";
+  }
+  function routeNextStudyByCause(code) {
+    const routes = {knowledge_gap:"concept",similar_disease:"differential_quiz",workup_order:"clinical_sim",
+      indication_confusion:"condition_variants",missed_clue:"highlight_clues",high_conf_wrong:"counterexample_first",
+      time_pressure:"timed_drill"};
+    return Object.hasOwn(routes,code) ? routes[code] : null;
+  }
+  // 채점 사건은 불변이다. 같은 답에 붙인 마지막 확인만 투영하므로 재채점이나 중복 동기화가 없다.
+  function withErrorCauses(events) {
+    const picked = new Map();
+    for (const e of events) if (e.kind === "reason" && e.answer_eid && Object.hasOwn(causeLabels,e.error_cause)) {
+      const old = picked.get(e.answer_eid);
+      const order = (e.revision || 0) - (old?.revision || 0);
+      if (!old || e.t > old.t || (e.t === old.t && (order > 0 || (!order && e.eid > old.eid)))) picked.set(e.answer_eid,e);
+    }
+    if (!picked.size) return events;
+    return events.map(e => {
+      const r = picked.get(e.eid);
+      if (!r || !((e.kind === "answer" && !e.ok) || (e.kind === "check" && e.result === "miss"))) return e;
+      return {...e,error_cause:r.error_cause};
+    });
+  }
+  /* </error-cause> */
+
+  function causePanel(host,q,chosen,answer=lastAnswer(q.id)) {
+    if (!answer || answer.ok || host.closest(".ink-sheet")) return;
+    const panel = document.createElement("section"), buttons = document.createElement("div");
+    const title = document.createElement("b"), go = document.createElement("button");
+    const suggested = suggestErrorCause({...answer,trap_type:q.traps?.[chosen] || q.trap_type || q.distractors?.[letterOf(chosen)]?.trap_type,
+      wrongs:states()[keyOf(q)]?.wrongs});
+    const actions = {concept:"핵심 정리본",differential_quiz:"30초 감별 퀴즈",clinical_sim:"단계별 임상 추론",
+      condition_variants:"환자 조건 변경 문제",highlight_clues:"발문 단서 다시 보기",counterexample_first:"반례 먼저 풀기",timed_drill:"60초 집중 드릴"};
+    panel.className = "brief cause-panel";
+    buttons.className = "chips";
+    let revision = load().filter(e => e.answer_eid === answer.eid).length;
+    function select(code,save) {
+      if (save) add({kind:"reason",answer_eid:answer.eid,error_cause:code,revision:++revision,reasons:[]});
+      title.textContent = code ? "오답 원인 · " + causeLabels[code] : "추천 원인 · " + causeLabels[suggested] + " — 눌러서 확정";
+      for (const b of buttons.children) b.setAttribute("aria-pressed",String(b.dataset.cause === code));
+      const route = routeNextStudyByCause(code);
+      go.hidden = !route;
+      go.textContent = actions[route] || "";
+      go.onclick = () => openCauseStudy(route,q);
+    }
+    for (const [code,label] of Object.entries(causeLabels)) {
+      const b = document.createElement("button");
+      b.className = "chip"; b.type = "button"; b.dataset.cause = code;
+      b.textContent = (code === suggested ? "추천 · " : "") + label;
+      b.onclick = () => select(code,true);
+      buttons.append(b);
+    }
+    select(answer.error_cause,false);
+    panel.append(title,buttons,go);
+    host.append(panel);
+  }
+
+  function load() { return memo("causes","",() => withErrorCauses(STORE.events())); }
   /* 계산 캐시(2026-12-11) — 기록은 덧붙이기만 하므로 저장소 판(사건이 늘 때만 +1)이 같으면 states() · schedule() 결과도 같다.
      예전에는 복습 예정 목표마다 기록 전체를 두 번씩 훑어(pickRetest) 사건 12만 건에서 첫 화면이 26초였다(헤드리스 크롬 실측).
      **돌려받은 값은 읽기만 한다**(고치면 다음 호출이 그 값을 본다). 문항 · 정리본 번들이 나중에 더 실리면 invalidate() 를 부른다
@@ -90,7 +159,7 @@ const LEARN = (() => {
   let MEMO_EPOCH = 0;
   function memo(name, extra, fn) {
     if (typeof STORE.version !== "function") return fn();
-    const k = MEMO_EPOCH + ":" + STORE.version() + ":" + load().length + ":" + extra;
+    const k = MEMO_EPOCH + ":" + STORE.version() + ":" + STORE.events().length + ":" + extra;
     const m = MEMO[name];
     if (m && m.k === k) return m.v;
     const v = fn();
@@ -148,6 +217,26 @@ const LEARN = (() => {
   function letterOf(i) { return "ABCDE"[i] || ""; }
 
   /* ---------- 상태 계산(기록에서만) ---------- */
+  /* <knowledge-core> */
+  function knowledgeReview(changes, lastStudiedDay, today) {
+    if (!lastStudiedDay) return null;
+    const change = (changes || []).filter(r => r.major !== false && r.date > lastStudiedDay && r.date <= today)
+      .sort((a,b) => b.date.localeCompare(a.date))[0];
+    return change ? {reReviewReason:"knowledge_changed", change} : null;
+  }
+  /* </knowledge-core> */
+  function changeRecord(cid) { return window.MEDKOS_KNOWLEDGE_CHANGES?.[cid] || {}; }
+  function changeHtml(cid) {
+    const r = changeRecord(cid);
+    if (!r.changes?.length && !r.changed?.length) return "";
+    const labels = {guideline_update:"지침 개정",new_evidence:"근거 추가",diagnostic_criteria:"진단 기준",
+      treatment_order:"치료 순서",retraction_correction:"정정·철회 영향",exam_vs_clinical_diff:"시험·임상 차이"};
+    return '<aside class="knowledge-diff"><b>변경 전후 비교</b>' +
+      (r.changed.length ? " · 수정된 절 " + escapeHtml(r.changed.join(" / ")) : "") +
+      r.changes.map(e => '<p><strong>' + escapeHtml(e.date + " · " + labels[e.type] + " " + (e.section || "")) +
+        '</strong><br>이전 ' + escapeHtml(e.before || "—") + '<br>변경 <mark>' +
+        escapeHtml(e.after || e.summary || "—") + '</mark> ' + escapeHtml(e.source || "") + '</p>').join("") + '</aside>';
+  }
   function states() { return memo("states", "", computeStates); }
   function computeStates() {
     const ev = load();
@@ -165,6 +254,10 @@ const LEARN = (() => {
       const key = reviewKey(e);
       if (!key) return;
       const s = get(key);
+      if (e.kind === "answer" || e.kind === "check" || (e.kind === "view" && ["note","read"].includes(e.what))) {
+        const day = e.day || kstDay(e.t);
+        if (!s.lastStudiedDay || day > s.lastStudiedDay) s.lastStudiedDay = day;
+      }
       s.lastT = e.t > s.lastT ? e.t : s.lastT;
       if (e.qid && e.mode !== "variant") s.qids.add(e.qid);
       if (e.kind === "answer") {
@@ -195,6 +288,8 @@ const LEARN = (() => {
       else if (e.kind === "memo") s.memo = String(e.text || "");
     });
     Object.values(S).forEach((s) => {
+      const review = knowledgeReview(changeRecord(s.objective).changes,s.lastStudiedDay,kstDay());
+      if (review) Object.assign(s,review);
       const flagged = Object.values(s.flags).some(Boolean);
       if (!s.wrongs && !flagged && !s.later) { s.status = null; return; }
       if (s.applied) s.status = "done";
@@ -247,6 +342,10 @@ const LEARN = (() => {
         r.due = r.stage < st.length ? addDays(day, st[r.stage]) : "";
       }
     });
+    for (const s of Object.values(states())) if (s.reReviewReason) {
+      const r = out[s.key] || {stage:0,total:st.length,anchor:s.lastStudiedDay};
+      out[s.key] = {...r, due:r.due && r.due < s.change.date ? r.due : s.change.date, reReviewReason:s.reReviewReason};
+    }
     return out;
   }
   function dueKeys() {
@@ -270,6 +369,10 @@ const LEARN = (() => {
         const q = arr.find((x) => x && x.objective === s.objective && !done.has(x.id) && !s.wrongQids.has(x.id));
         if (q) return { type: "q", id: q.id };
       }
+    }
+    if (s.reReviewReason) {
+      const q = [...KMLE,...USMLE,...IMAGING].find(x => x.objective === key);
+      if (q) return {type:"q",id:q.id};
     }
     const first = Array.from(s.wrongQids).find((id) => id && id.indexOf("#") < 0);
     return first ? { type: "q", id: first } : null;
@@ -469,7 +572,8 @@ const LEARN = (() => {
     if (!over && typeof MEDKOS_LAZY === "object" && !MEDKOS_LAZY.conceptReady(cid)) { MEDKOS_LAZY.waitConcept(box, cid, () => renderConcept(box, cid, q, chosenIdx, over, opts)); return; }
     const c = over || concept(cid);
     if (!c) { box.innerHTML = `<p class="muted">개념 정리본을 찾지 못했습니다(${escapeHtml(cid)}).</p>`; return; }
-    add({ kind: "view", what: "note", objective: cid, qid: q ? q.id : null });
+    if (!over && !q && !box.closest("dialog")) window.MEDKOS_SESSIONS?.watchReading("concept",cid,box);
+    if (!opts?.snapshot) add({ kind: "view", what: "note", objective: cid, qid: q ? q.id : null });
     const L = q && chosenIdx != null && chosenIdx !== q.answer - 1 ? letterOf(chosenIdx) : "";
     const dist = L && q.distractors ? q.distractors[L] : null;
     const splitNode = dist && dist.split ? dist.split : "";
@@ -535,7 +639,15 @@ const LEARN = (() => {
     const transfer = !over && !box.closest(".ink-sheet") && typeof conceptTransferHtml === "function" ? conceptTransferHtml(c) : "";
     h += checksHtml(c, f2) + variantsHtml(c) + transfer + (f2 ? supportsHtml(c) : "") +
       atlasHtml(c) + selfHtml(c) + papersHtml(c) + sourcesHtml(c) + `</article>`;
-    box.innerHTML = h;
+    box.innerHTML = (over ? "" : changeHtml(cid)) + h;
+    if (!opts?.snapshot) {
+      const r = changeRecord(cid);
+      const changed = [...(r.changed || []),...(r.changes || []).map(x => x.section)].filter(Boolean)
+        .map(title => title.replace("(심화)", "").trim());
+      box.querySelectorAll(".cn-part > summary,.cn-deep > summary").forEach(node => {
+        if (changed.includes(node.textContent.replace("(심화)", "").trim())) node.classList.add("knowledge-edited");
+      });
+    }
     drawDiagram(box.querySelector(".dia-box"), c, dq, splitNode, L ? label(chosenIdx, q) : "", box.querySelector(".dia-text"));
     bindConcept(box, c);
     // 필기 단추(ink.js) — 필기장 안에서 다시 그릴 때는 달지 않는다
@@ -819,7 +931,7 @@ const LEARN = (() => {
     return {
       id:c.id + "#check-" + i, objective:c.id, src:"concept", isCheck:true, qversion:c.version || 1,
       subject:c.topic, conceptTitle:c.title, question:c.checks[i].q, quality:opts.quality,
-      options:opts.map(o => o.t), answer:opts.findIndex(o => o.ok)+1,
+      traps:opts.map(o => o.trap_type), options:opts.map(o => o.t), answer:opts.findIndex(o => o.ok)+1,
       explanationItems:[{k:"인출 확인",v:c.checks[i].a}].concat(opts.flatMap((o,j) => o.rationale ?
         [{k:QZ_NUM[j]+" "+trapLabels[o.trap_type],v:o.rationale}] : []))
     };
@@ -920,7 +1032,8 @@ const LEARN = (() => {
         showTraps(wrap,opts);
         el.classList.add(ok ? "ok" : "no", "pick");
         if (!ok) { const right = wrap.querySelectorAll(".qz-opt")[opts.findIndex((o) => o.ok)]; if (right) right.classList.add("ok"); }
-        add({ kind: "check", objective: c.id, idx: ij[0], result: ok ? "ok" : "miss", phase: phaseFor(c.id) });
+        const answer = add({ kind: "check", objective: c.id, idx: ij[0], result: ok ? "ok" : "miss", phase: phaseFor(c.id) });
+        if (!ok) causePanel(wrap,quizQuestion(c,ij[0]) || {objective:c.id,question:c.checks[ij[0]].q},ij[1],answer);
         const sc = box.querySelector("[data-qz-score]"), all = box.querySelectorAll(".qz").length, done = box.querySelectorAll(".qz.done").length;
         if (sc) sc.textContent = `맞힘 ${box.querySelectorAll(".qz-opt.pick.ok").length} / ${done}` + (done === all ? " · 다 풀었습니다" : "");
       };
@@ -991,7 +1104,7 @@ const LEARN = (() => {
           if (k === v.answer - 1) x.classList.add("correct");
           if (k === i && !ok) x.classList.add("wrong");
         });
-        add(Object.assign({ kind: "answer", mode: "variant", qid: v.id, objective: c.id, chosen: letterOf(i), correct: letterOf(v.answer - 1), ok,
+        const answer = add(Object.assign({ kind: "answer", mode: "variant", qid: v.id, objective: c.id, chosen: letterOf(i), correct: letterOf(v.answer - 1), ok,
           chosenText: v.options[i], answerText: v.options[v.answer - 1], phase }, clock ? signalOf(clock.fields(t0)) : {}));
         const res = body.querySelector(".var-res");
         res.innerHTML = `<div class="verdict ${ok ? "ok" : "bad"}">${ok ? "맞았습니다" : "다릅니다"} · 정답 ${ALPHA[v.answer - 1]}</div>`
@@ -999,6 +1112,7 @@ const LEARN = (() => {
           + (v.changed ? `<div class="learn-row"><span class="k">${v.flip ? "바뀐 단서 → 답이 바뀜" : "바뀐 겉모습 → 답은 그대로"}</span>${escapeHtml(v.changed)}</div>` : "")
           + `<div class="muted small">${phase === "delayed" ? "지연된 적용 확인으로 기록했습니다." : "즉시 확인으로 기록했습니다 — 다음 날 이후 다시 확인하면 재확인 완료가 될 수 있습니다."}</div>`;
         res.hidden = false;
+        if (!ok) causePanel(res,{...v,objective:c.id,isVariant:true},i,answer);
       };
     });
   }
@@ -1216,5 +1330,5 @@ const LEARN = (() => {
     syncLearning, learnSyncState, states, schedule, dueKeys, pickRetest, reviewSteps, load, concept, STATUS, flagsOf, setFlag,
     reportHtml, bindReport, suspectOf, REPORT_WHY,
     quizQuestion,
-    readCount, markRead, wrongCases, quizOptions };
+    causePanel, suggestErrorCause, routeNextStudyByCause, changeHtml, readCount, markRead, wrongCases, quizOptions };
 })();

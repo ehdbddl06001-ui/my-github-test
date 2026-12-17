@@ -621,6 +621,62 @@ def resolution_alerts(previous, papers, vecs, nodes, edges):
                                          r["gapId"], r["paperId"]))[:60]
 
 
+# 해석을 덧붙이지 않고 초록에 실제로 있는 짧은 단서만 싣는다.
+CUE_PATTERNS = {
+    "populationCue": r"\b(?:\d[\d,]*\s+)?(?:patients|participants|adults|children|women|men|infants) (?:with|aged|who|undergoing|receiving)\b",
+    "outcomeCue": r"\b(?:results?|findings|conclusions?)\s*:|\b(?:was|were)\s+(?:associated with|significantly|not associated)",
+    "limitationsCue": r"\b(?:limitations?|limited by|small sample size|residual confounding|selection bias)\b",
+    "followUpCue": r"\b(?:median |mean )?follow[- ]?up\b|\b(?:for|after|at|over) \d+(?:\.\d+)? (?:days|weeks|months|years)\b",
+    "endpointCue": r"\b(?:primary|main|secondary) (?:efficacy |clinical |safety )?(?:outcome|end ?point|measure)s?\b",
+}
+OPPOSED = (
+    re.compile(r"\b(?:benefits?|beneficial|reduction|reduced|effective|improved|decreased risk|lower risk)\b", re.I),
+    re.compile(r"\b(?:no (?:significant |clinical )?(?:benefits?|difference|reduction|effect)|not effective|"
+               r"did not (?:improve|reduce)|null|increased risk|higher risk|inferior)\b", re.I),
+)
+
+
+def comparison_cues(abstract):
+    text = " ".join(str(abstract or "").replace("**", "").split())
+    found = {}
+    for key, pattern in CUE_PATTERNS.items():
+        match = re.search(pattern, text, re.I)
+        if not match:
+            continue
+        end = re.search(r"[.!?](?=\s|$)|$", text[match.end():])
+        stop = match.end() + end.start()
+        start = match.start()
+        if key == "outcomeCue" and not match[0].endswith(":"):
+            start = text.rfind(". ", 0, start) + 2 if ". " in text[:start] else 0
+        sample = text[start:stop].strip()
+        if len(sample) > 135:
+            sample = sample[:135].rsplit(" ", 1)[0] + "…"
+        if sample:
+            found[key] = sample
+    return found
+
+
+def detect_conflicting_evidence(papers, similarities=None):
+    """제목·초록의 방향 단서가 서로 다른 쌍. 원문 검토 전 가설이며 엣지를 생성하지 않는다."""
+    directions = {}
+    for paper in papers:
+        text = " ".join(str(paper.get(key) or "") for key in ("title", "abstract"))
+        negative = OPPOSED[1].search(text)
+        positive = OPPOSED[0].search(OPPOSED[1].sub(" ", text))
+        if bool(positive) != bool(negative):
+            directions[paper["id"]] = (bool(positive), (positive or negative)[0])
+    pairs = similar_papers(papers) if similarities is None else similarities
+    rows = []
+    for pair in pairs:
+        a, b = sorted((pair["a"], pair["b"]))
+        if a not in directions or b not in directions or directions[a][0] == directions[b][0]:
+            continue
+        if pair["score"] < SIM_MIN or len(pair["terms"]) < SIM_SHARED_MIN:
+            continue
+        rows.append(dict(a=a, b=b, kind="hypothesis", verification_status="needs_fulltext_review",
+                         cueA=directions[a][1], cueB=directions[b][1], score=pair["score"], terms=pair["terms"]))
+    return sorted(rows, key=lambda r: (-r["score"], r["a"], r["b"]))
+
 def similar_papers(papers: list[dict], vecs=None) -> list[dict]:
     """논문 ↔ 논문 사실 엣지. 의미를 읽지 않는다 — 글자가 겹친 낱말과 그 통계만 남긴다."""
     ids = [p["id"] for p in papers]
@@ -1253,7 +1309,9 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
 
     # 논문
     papers = sorted(src.get("papers") or [], key=lambda p: p["id"])
+    paper_ids = {p["id"] for p in papers}
     for p in papers:
+        cites = sorted({cid for cid in p.get("cites") or [] if isinstance(cid, str) and cid in paper_ids and cid != p["id"]})
         # 스크랩 날짜가 발표 연도를 대신하면 과거 근거가 최신 논문처럼 표시된다.
         yr = str(p.get("pubdate") or "")[:4]
         topic = canon_topic(p.get("topic"))
@@ -1261,7 +1319,8 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
              date=str(p.get("date") or ""), pmid=str(p.get("pmid") or ""), doi=str(p.get("doi") or ""),
              year=int(yr) if re.fullmatch(r"[1-9][0-9]{3}", yr) else None, citations=p.get("citations") if isinstance(p.get("citations"), int) else None,
              landmark=p.get("landmark"), tags=_tags(p), authorsShort=authors_short(p.get("authors")),
-             **evidence_fields(p.get("title"), p.get("abstract")))
+             **({"cites": cites} if cites else {}),
+             **evidence_fields(p.get("title"), p.get("abstract")), **comparison_cues(p.get("abstract")))
 
     # 정리본(임상 · 기초)
     concepts = src.get("concepts") or {}
@@ -1403,7 +1462,9 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
         edge(a, b, "fact", "link", "구조화학 " + " · ".join(why))
     edges += structbio_paper_edges([s for s in sb_docs if s.get("kind") == "case"], papers, sb_cited)
     vecs = tfidf_vectors(papers)
-    edges += similar_papers(papers, vecs)
+    similarities = similar_papers(papers, vecs)
+    edges += similarities
+    conflict_candidates = detect_conflicting_evidence(papers, similarities)
 
     # ── 가설 엣지(추론 마인드맵) ──
     for m in maps:
@@ -1462,6 +1523,7 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
         "lenses": [{"key": l["key"], "ko": l["ko"], "blurb": l["blurb"], "axis": list(LENS_AXIS[l["key"]])} for l in LENSES],
         "layers": LAYER_NAME, "kinds": KIND_NAME,
         "discoveries": {**discoveries(nodes, edges), **paper_bridge_analysis(nodes, edges, papers, vecs),
+                        "conflictCandidates": conflict_candidates,
                         "gapResolutions": resolution_alerts(src.get("previous", {}), papers, vecs, nodes, edges)},
         "qidObjectives": {qid: obj for qid, obj in sorted(src.get("qidObjectives", {}).items())
                           if isinstance(obj, str) and obj.startswith("cn.")},
