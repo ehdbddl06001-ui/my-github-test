@@ -233,7 +233,8 @@ var MEDKOS_CZ_BAYES = (function () {
     });
   }
   function mountClinicalSimulator(container,catalog) {
-    var pilots = clinicalPilots(), state, selected = 0;
+    var pilots = clinicalPilots(), state, selected = 0, steps = [];
+    const sessions = window.MEDKOS_SESSIONS;
     var titles = ["주호소와 병력","신체 진찰","감별 우선순위","검사 선택","검사 후 확률","진단·치료 판단"];
     var decisions = {"no-treat":"치료 보류","test-or-abstain":"추가 확인","treat":"치료 선택"};
     var form = container.querySelector("form"), pick = container.querySelector("select");
@@ -302,6 +303,7 @@ var MEDKOS_CZ_BAYES = (function () {
       add("button",i === 5 ? "피드백 보기" : "다음 단계").type = "submit";
     }
     function reset() {
+      steps = [];
       selected = Number(pick.value);
       state = startClinicalCase(pilots[selected]);
       render();
@@ -310,13 +312,26 @@ var MEDKOS_CZ_BAYES = (function () {
       e.preventDefault();
       if (state.done) return;
       var data = new FormData(form);
-      state = advanceClinicalCase(state,{step:state.step,estimate:Number(data.get("estimate"))/100,
-        rank:Number(data.get("rank")),test:Number(data.get("test")),repeat:data.has("repeat"),decision:data.get("decision")});
+      const answer = {step:state.step,estimate:Number(data.get("estimate"))/100,
+        rank:Number(data.get("rank")),test:Number(data.get("test")),repeat:data.has("repeat"),decision:data.get("decision")};
+      state = advanceClinicalCase(state,answer);
+      steps.push(answer);
+      sessions?.put("clinical_sim",state.done ? null : {selected,steps});
       render();
     };
-    pick.onchange = reset;
-    container.querySelector("[data-restart]").onclick = reset;
+    pick.onchange = container.querySelector("[data-restart]").onclick = () => { reset(); sessions?.put("clinical_sim",null); };
     container.hidden = false;
+    const saved = sessions?.get("clinical_sim");
+    if (saved && pilots[saved.selected]) {
+      try {
+        pick.value = saved.selected;
+        selected = saved.selected;
+        steps = saved.steps;
+        state = steps.reduce(advanceClinicalCase,startClinicalCase(pilots[selected]));
+        render();
+        return;
+      } catch (_) { steps = []; }
+    }
     reset();
   }
 

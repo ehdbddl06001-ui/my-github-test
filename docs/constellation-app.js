@@ -1936,4 +1936,9 @@
   }
   document.getElementById("czLabBtn").addEventListener("click", launchLab);
   openRoute();
+  if (new URLSearchParams(location.search).get("resume") === "clinical" && !document.getElementById("czSimulator").hidden) {
+    launchLab();
+    document.getElementById("czSimulator").open = true;
+    document.getElementById("czSimulator").scrollIntoView();
+  }
 })();

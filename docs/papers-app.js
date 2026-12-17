@@ -424,4 +424,5 @@
   landmarkOnlyEl.addEventListener("change", resetAndRender);
   sortByEl.addEventListener("change", resetAndRender);
   render();
+  if (ONLY && paperById(ONLY)) window.MEDKOS_SESSIONS?.watchReading("paper",ONLY);
 })();

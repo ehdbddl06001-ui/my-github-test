@@ -1285,3 +1285,6 @@ a.ink-open-btn{display:inline-block; text-decoration:none; padding:7px 12px; bor
 .brief input{min-width:0;max-width:100%}
 #briefAlert{background:var(--bad-soft);padding:12px;color:var(--bad-ink)}
 #briefAlert small{display:block}
+.knowledge-diff,.knowledge-edited,.knowledge-diff mark{background:var(--warn-soft);color:var(--warn-ink)}
+.knowledge-diff{padding:10px;border-inline-start:3px solid var(--warn);overflow-wrap:anywhere}
+.knowledge-edited{text-decoration:underline}

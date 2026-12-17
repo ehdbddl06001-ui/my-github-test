@@ -148,6 +148,26 @@ const LEARN = (() => {
   function letterOf(i) { return "ABCDE"[i] || ""; }
 
   /* ---------- 상태 계산(기록에서만) ---------- */
+  /* <knowledge-core> */
+  function knowledgeReview(changes, lastStudiedDay, today) {
+    if (!lastStudiedDay) return null;
+    const change = (changes || []).filter(r => r.major !== false && r.date > lastStudiedDay && r.date <= today)
+      .sort((a,b) => b.date.localeCompare(a.date))[0];
+    return change ? {reReviewReason:"knowledge_changed", change} : null;
+  }
+  /* </knowledge-core> */
+  function changeRecord(cid) { return window.MEDKOS_KNOWLEDGE_CHANGES?.[cid] || {}; }
+  function changeHtml(cid) {
+    const r = changeRecord(cid);
+    if (!r.changes?.length && !r.changed?.length) return "";
+    const labels = {guideline_update:"지침 개정",new_evidence:"근거 추가",diagnostic_criteria:"진단 기준",
+      treatment_order:"치료 순서",retraction_correction:"정정·철회 영향",exam_vs_clinical_diff:"시험·임상 차이"};
+    return '<aside class="knowledge-diff"><b>변경 전후 비교</b>' +
+      (r.changed.length ? " · 수정된 절 " + escapeHtml(r.changed.join(" / ")) : "") +
+      r.changes.map(e => '<p><strong>' + escapeHtml(e.date + " · " + labels[e.type] + " " + (e.section || "")) +
+        '</strong><br>이전 ' + escapeHtml(e.before || "—") + '<br>변경 <mark>' +
+        escapeHtml(e.after || e.summary || "—") + '</mark> ' + escapeHtml(e.source || "") + '</p>').join("") + '</aside>';
+  }
   function states() { return memo("states", "", computeStates); }
   function computeStates() {
     const ev = load();
@@ -165,6 +185,10 @@ const LEARN = (() => {
       const key = reviewKey(e);
       if (!key) return;
       const s = get(key);
+      if (e.kind === "answer" || e.kind === "check" || (e.kind === "view" && ["note","read"].includes(e.what))) {
+        const day = e.day || kstDay(e.t);
+        if (!s.lastStudiedDay || day > s.lastStudiedDay) s.lastStudiedDay = day;
+      }
       s.lastT = e.t > s.lastT ? e.t : s.lastT;
       if (e.qid && e.mode !== "variant") s.qids.add(e.qid);
       if (e.kind === "answer") {
@@ -195,6 +219,8 @@ const LEARN = (() => {
       else if (e.kind === "memo") s.memo = String(e.text || "");
     });
     Object.values(S).forEach((s) => {
+      const review = knowledgeReview(changeRecord(s.objective).changes,s.lastStudiedDay,kstDay());
+      if (review) Object.assign(s,review);
       const flagged = Object.values(s.flags).some(Boolean);
       if (!s.wrongs && !flagged && !s.later) { s.status = null; return; }
       if (s.applied) s.status = "done";
@@ -247,6 +273,10 @@ const LEARN = (() => {
         r.due = r.stage < st.length ? addDays(day, st[r.stage]) : "";
       }
     });
+    for (const s of Object.values(states())) if (s.reReviewReason) {
+      const r = out[s.key] || {stage:0,total:st.length,anchor:s.lastStudiedDay};
+      out[s.key] = {...r, due:r.due && r.due < s.change.date ? r.due : s.change.date, reReviewReason:s.reReviewReason};
+    }
     return out;
   }
   function dueKeys() {
@@ -270,6 +300,10 @@ const LEARN = (() => {
         const q = arr.find((x) => x && x.objective === s.objective && !done.has(x.id) && !s.wrongQids.has(x.id));
         if (q) return { type: "q", id: q.id };
       }
+    }
+    if (s.reReviewReason) {
+      const q = [...KMLE,...USMLE,...IMAGING].find(x => x.objective === key);
+      if (q) return {type:"q",id:q.id};
     }
     const first = Array.from(s.wrongQids).find((id) => id && id.indexOf("#") < 0);
     return first ? { type: "q", id: first } : null;
@@ -469,7 +503,8 @@ const LEARN = (() => {
     if (!over && typeof MEDKOS_LAZY === "object" && !MEDKOS_LAZY.conceptReady(cid)) { MEDKOS_LAZY.waitConcept(box, cid, () => renderConcept(box, cid, q, chosenIdx, over, opts)); return; }
     const c = over || concept(cid);
     if (!c) { box.innerHTML = `<p class="muted">개념 정리본을 찾지 못했습니다(${escapeHtml(cid)}).</p>`; return; }
-    add({ kind: "view", what: "note", objective: cid, qid: q ? q.id : null });
+    if (!over && !q) window.MEDKOS_SESSIONS?.watchReading("concept",cid,box);
+    if (!opts?.snapshot) add({ kind: "view", what: "note", objective: cid, qid: q ? q.id : null });
     const L = q && chosenIdx != null && chosenIdx !== q.answer - 1 ? letterOf(chosenIdx) : "";
     const dist = L && q.distractors ? q.distractors[L] : null;
     const splitNode = dist && dist.split ? dist.split : "";
@@ -535,7 +570,15 @@ const LEARN = (() => {
     const transfer = !over && !box.closest(".ink-sheet") && typeof conceptTransferHtml === "function" ? conceptTransferHtml(c) : "";
     h += checksHtml(c, f2) + variantsHtml(c) + transfer + (f2 ? supportsHtml(c) : "") +
       atlasHtml(c) + selfHtml(c) + papersHtml(c) + sourcesHtml(c) + `</article>`;
-    box.innerHTML = h;
+    box.innerHTML = (over ? "" : changeHtml(cid)) + h;
+    if (!opts?.snapshot) {
+      const r = changeRecord(cid);
+      const changed = [...(r.changed || []),...(r.changes || []).map(x => x.section)].filter(Boolean)
+        .map(title => title.replace("(심화)", "").trim());
+      box.querySelectorAll(".cn-part > summary,.cn-deep > summary").forEach(node => {
+        if (changed.includes(node.textContent.replace("(심화)", "").trim())) node.classList.add("knowledge-edited");
+      });
+    }
     drawDiagram(box.querySelector(".dia-box"), c, dq, splitNode, L ? label(chosenIdx, q) : "", box.querySelector(".dia-text"));
     bindConcept(box, c);
     // 필기 단추(ink.js) — 필기장 안에서 다시 그릴 때는 달지 않는다
@@ -1216,5 +1259,5 @@ const LEARN = (() => {
     syncLearning, learnSyncState, states, schedule, dueKeys, pickRetest, reviewSteps, load, concept, STATUS, flagsOf, setFlag,
     reportHtml, bindReport, suspectOf, REPORT_WHY,
     quizQuestion,
-    readCount, markRead, wrongCases, quizOptions };
+    changeHtml, readCount, markRead, wrongCases, quizOptions };
 })();

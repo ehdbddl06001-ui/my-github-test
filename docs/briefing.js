@@ -52,8 +52,10 @@ var MEDKOS_BRIEFING = (() => {
     }
     const counts = {notes:0, questions:0, papers:0, wrong:0, research:0, review:0}, items = [];
     for (const d of whatsnewDocs) {
-      const badge = status(d, seenState, today);
-      const retraction_status = flags.get(d.id) || d.retraction_status;
+      const review = learnStats[d.id]?.reReviewReason === "knowledge_changed";
+      const badge = review ? "UPDATED" : status(d, seenState, today);
+      const retraction_status = learnStats[d.id]?.change?.type === "retraction_correction" && review ?
+        "major_correction" : flags.get(d.id) || d.retraction_status;
       if (!badge && classifyNotificationTier({retraction_status}) !== "critical_retraction") continue;
       const id = objectives[d.id] || d.objective || d.id;
       const nearby = [id,...(links.get(id) || [])];
@@ -61,6 +63,7 @@ var MEDKOS_BRIEFING = (() => {
       const reasons = [];
       let score = 0;
       const add = (n,reason) => { score += n; reasons.push(reason); };
+      if (review) add(150,"학습 후 근거 변경 · 재복습");
       if (weak.length) { counts.wrong++; add(90,"최근 오답 또는 미해소 약점"); }
       if (nearby.some(k => heat.get(k) >= 2)) add(40,"반복 오답의 기초 기전");
       if (active.has(canon(d.topic)) || active.has(d.topic)) add(25,"현재 집중 과목");
@@ -112,6 +115,7 @@ var MEDKOS_BRIEFING = (() => {
   function saveSubs(values) {
     try {
       localStorage.setItem("medkos_subscriptions",JSON.stringify(values));
+      window.MEDKOS_SESSIONS?.touch("subscriptions","list");
       el("subMessage").textContent = "이 기기에 저장했습니다.";
       refresh();
     } catch (_) { el("subMessage").textContent = "저장 공간을 확인해 주세요."; }

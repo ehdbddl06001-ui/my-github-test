@@ -100,6 +100,7 @@ var MEDKOS_GAPS = (function () {
       if (!valid(next) || next.gapId !== id) return false;
       saved[id] = next;
       localStorage.setItem(key,JSON.stringify(saved));
+      window.MEDKOS_SESSIONS?.touch("research_gaps",id);
       Object.assign(pack,next);
       return true;
     } catch (e) { return false; }

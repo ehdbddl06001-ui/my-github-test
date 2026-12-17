@@ -287,7 +287,7 @@ function dueList() {
   [].concat(KMLE, USMLE, IMAGING, VARIANT).forEach((q) => { if (q && q.id && !byId[q.id]) byId[q.id] = q; });
   const seen = new Set(), out = [];
   const states = LEARN.states(), today = todayStr();
-  const score = new Map(keys.map(k => [k, reviewPriority(sc[k].due, states[k], today)]));
+  const score = new Map(keys.map(k => [k, reviewPriority(sc[k].due, states[k], today) + (states[k]?.reReviewReason ? 100 : 0)]));
   keys.sort((a,b) => score.get(b)-score.get(a) || sc[a].due.localeCompare(sc[b].due) || a.localeCompare(b))
     .forEach((k) => {
       let p = null;
@@ -538,7 +538,7 @@ let correctCnt = 0;
 let sessionWrong = [];
 let answers = [];   // 위치별 선택(idx). null=미답 → 뒤로가기·이어풀기 지원
 
-const PROG_KEY = "medkos_quiz_progress";
+let drawSessions;
 
 function latestCreated(list) {
   return list.reduce((mx, q) => (q.created && q.created > mx ? q.created : mx), "");
@@ -2248,20 +2248,25 @@ function closeZoom() {
 // ── 진행 저장/복원(localStorage) ─────────────────────────────
 function saveProgress() {
   try {
-    localStorage.setItem(PROG_KEY, JSON.stringify({
+    const progress = {
       bridge: deck.bridge && deck.bridge.anchor, bridgeSignature: deck.signature,
       exam: exam(), decks: SEL.slice(), mode: $("mode").value, subject: $("subject").value,
       step: $("step").value, style: $("style").value, ids: deck.map((q) => q.id), tracks: deck.map((q) => deckTrack[q.id] || ""), answers, pos,
-    }));
+    };
+    MEDKOS_SESSIONS.put(MEDKOS_SESSIONS.slot(progress),progress);
   } catch (e) { /* 저장 실패는 무시 */ }
 }
 function loadProgress() {
-  try { return JSON.parse(localStorage.getItem(PROG_KEY) || "null"); }
-  catch (e) { return null; }
+  return Object.values(MEDKOS_SESSIONS.all()).filter(r => r.value?.ids)
+    .sort((a,b) => b.at.localeCompare(a.at))[0]?.value;
 }
-function clearProgress() { localStorage.removeItem(PROG_KEY); refreshResume(); }
+function clearProgress() {
+  MEDKOS_SESSIONS.put(deck.bridge ? "constellation_bridge" : storeExam(),null);
+  refreshResume();
+}
 
 function refreshResume() {
+  if (drawSessions) drawSessions();
   const p = loadProgress();
   const btn = $("resumeBtn");
   if (!btn) return;
@@ -2274,8 +2279,8 @@ function refreshResume() {
   }
 }
 
-function resumeQuiz() {
-  const p = loadProgress();
+function resumeQuiz() { resumeSession(loadProgress()); }
+function resumeSession(p) {
   if (!p || !p.ids) return;
   if (p.bridge) { startBridgeQuiz(p.bridge,p); return; }
   if (Array.isArray(p.decks) && p.decks.length) setSel(p.decks);
@@ -2292,8 +2297,11 @@ function resumeQuiz() {
   DECK_ORDER.forEach((d) => DECKS[d].forEach((q) => { if (!byId[q.id]) byId[q.id] = q; }));
   deckTrack = {};
   (p.ids || []).forEach((id, i) => { const t = (p.tracks || [])[i]; if (t) deckTrack[id] = t; });
-  deck = p.ids.map((id) => byId[id]).filter(Boolean);
+  const resumed = p.ids.map((id,i) => ({q:byId[id],a:p.answers[i],i})).filter(x => x.q);
+  deck = resumed.map(x => x.q);
   if (!deck.length) { clearProgress(); return; }
+  p.answers = resumed.map(x => x.a);
+  p.pos = resumed.filter(x => x.i < p.pos).length;
   restoreDeck(p);
 }
 function restoreDeck(p) {
@@ -2811,6 +2819,7 @@ function init() {
   }
 
   $("startBtn").onclick = startQuiz;
+  drawSessions = MEDKOS_SESSIONS.home(resumeSession);
   $("resumeBtn").onclick = resumeQuiz;
   $("viewWrongBtn").onclick = renderWrongbook;
   $("nextBtn").onclick = nextQuestion;
