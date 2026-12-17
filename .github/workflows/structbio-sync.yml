@@ -20,6 +20,10 @@ name: StructBio sync (weekly)
 # Drive 백업 사전 준비는 scrape-papers.yml 주석과 동일(Secret 'RCLONE_CONF_BASE64'). 없으면 건너뛴다.
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "content/structbio/targets.yaml"
   schedule:
     - cron: "0 21 * * 3"   # 매주 수요일 21:00 UTC (KST 목 06:00)
   workflow_dispatch:
