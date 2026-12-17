@@ -899,7 +899,94 @@
     }
   });
 
+  function mountPkpd(panel) {
+    const api = window.MEDKOS_PKPD;
+    if (!panel || !api || !window.MEDKOS_FEATURES?.ENABLE_PKPD_MINITWIN) return;
+    panel.hidden = false;
+    const get = id => panel.querySelector("#pk"+id);
+    const canvas = get("Chart"), hour = get("Hour"), value = get("Value"), form = get("Observe");
+    let prior, state;
+    function draw() {
+      if (!panel.open || !state || !canvas.clientWidth) return;
+      const width = canvas.clientWidth, height = 248, dpr = Math.min(devicePixelRatio || 1,2);
+      canvas.width = width*dpr; canvas.height = height*dpr;
+      const ctx = canvas.getContext("2d"), css = getComputedStyle(panel);
+      const color = name => css.getPropertyValue("--"+name).trim();
+      ctx.scale(dpr,dpr);
+      const max = Math.ceil(Math.max(...prior.simulations.map(s=>s.pi_95_high),
+        ...state.simulations.map(s=>s.pi_95_high), ...state.observations.map(o=>o.value)));
+      const end = prior.hours.at(-1), x = h => 34 + (width-56)*h/end, y = v => height-30-(height-58)*v/max;
+      ctx.font = "12px sans-serif";
+      ctx.fillStyle = color("muted"); ctx.strokeStyle = color("border");
+      ctx.fillText(prior.simulations[0].unit,3,14);
+      for (let i=0; i<=4; i++) {
+        const v = max*i/4, h = end*i/4;
+        ctx.fillText(String(+v.toFixed(1)),2,y(v)+4);
+        ctx.fillText(h+"h",x(h)-10,height-8);
+        ctx.beginPath(); ctx.moveTo(x(0),y(v)); ctx.lineTo(x(end),y(v)); ctx.stroke();
+      }
+      function plot(series,token,dashed,start) {
+        const points = series.simulations.slice(start);
+        ctx.beginPath();
+        points.forEach((p,i)=>ctx.lineTo(x(prior.hours[start+i]),y(p.pi_95_high)));
+        for (let i=points.length-1;i>=0;i--) ctx.lineTo(x(prior.hours[start+i]),y(points[i].pi_95_low));
+        ctx.fillStyle = ctx.strokeStyle = color(token);
+        ctx.globalAlpha = .14; ctx.fill(); ctx.globalAlpha = 1;
+        ctx.beginPath(); ctx.setLineDash(dashed ? [5,4] : []); ctx.lineWidth = 2;
+        points.forEach((p,i)=>ctx.lineTo(x(prior.hours[start+i]),y(p.predicted_mean)));
+        ctx.stroke();
+      }
+      plot(prior,"muted",true,0);
+      if (state.observations.length) plot(state,"accent",false,prior.hours.indexOf(state.observations[0].hour)+1);
+      ctx.fillStyle = color("ink");
+      state.observations.forEach(o=>{ctx.beginPath();ctx.arc(x(o.hour),y(o.value),4,0,Math.PI*2);ctx.fill();});
+    }
+    const interval = s => s.predicted_mean.toFixed(2)+" ["+s.pi_95_low.toFixed(2)+"–"+s.pi_95_high.toFixed(2)+"]";
+    function paint() {
+      const war = state.inputs.drug === "warfarin", last = state.observations.at(-1)?.hour || 0;
+      const times = (war ? state.hours : state.troughHours).filter(h=>h>last && h<state.hours.at(-1));
+      hour.replaceChildren(...times.map(h=>new Option(war ? "Day "+h/24 : h+" h · trough",h)));
+      if (!last) hour.value = war ? "72" : 3*state.inputs.interval;
+      form.querySelector("[type=submit]").disabled = !times.length;
+      const v = state.vvuq;
+      get("Result").textContent = (v.has_observed_update ? "MAE "+v.mae.toFixed(2)+" · 95% PI 적중률 "+
+        (v.pi95_coverage*100).toFixed(1)+"% · " : "") + state.calibration_note;
+      get("Table").innerHTML = "<table><tr><th>시각</th><th>사전</th><th>갱신 반영</th></tr>"+
+        state.hours.map((h,i)=>"<tr><td>"+h+" h"+(state.troughHours.includes(h)?" · trough":"")+
+          "</td><td>"+interval(prior.simulations[i])+"</td><td>"+
+          (h>state.observations[0]?.hour ? interval(state.simulations[i]) : "—")+"</td></tr>").join("")+"</table>";
+      draw();
+    }
+    function reset() {
+      const values = {};
+      for (const f of get("Inputs").querySelectorAll("[name]")) {
+        if (!f.reportValidity()) { state = null; form.querySelector("[type=submit]").disabled = true; return; }
+        values[f.name] = f.name==="interaction" ? f.value==="yes" :
+          ["weight","age","egfr","interval"].includes(f.name) ? Number(f.value) : f.value;
+      }
+      panel.querySelectorAll("[data-drug]").forEach(l=>{ l.hidden = l.dataset.drug!==values.drug; });
+      prior = state = api.simulate(values);
+      const war = values.drug==="warfarin";
+      get("Unit").textContent = "합성 관측 ("+state.simulations[0].unit+")";
+      value.min = war ? 1 : 0; value.max = war ? 10 : 100; value.value = war ? 3.1 : 18.4;
+      paint();
+    }
+    form.onsubmit = e => {
+      e.preventDefault();
+      if (!state || !hour.value) return;
+      try { state = api.updateWithObservation(state,{hour:Number(hour.value),value:value.valueAsNumber}); paint(); }
+      catch (err) { get("Result").textContent = err.message; }
+    };
+    get("Inputs").onchange = get("Reset").onclick = reset;
+    panel.addEventListener("toggle",draw);
+    new ResizeObserver(draw).observe(canvas);
+    new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+    reset();
+    if (location.hash === "#pkpdDesk") { panel.open = true; panel.scrollIntoView(); }
+  }
+
   if (root) {
+    mountPkpd(document.getElementById("pkpdDesk"));
     document.getElementById("ideaText").oninput = () => { clearTimeout(ideaTimer); ideaTimer = setTimeout(showIdeas,180); };
     document.getElementById("evidenceDesk").addEventListener("toggle",showImport);
     gapDesk.addEventListener("toggle",showImport);

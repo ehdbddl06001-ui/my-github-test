@@ -164,6 +164,13 @@ class Theme(unittest.TestCase):
         self.assertNotRegex(js, r"#[0-9a-fA-F]{3,8}\b|\b(?:rgb|hsl)a?\(")
         self.assertIn("원문 대조 대기", js)
 
+    def test_pkpd_offline_and_feature_flag(self):
+        sw = (DOCS / "sw.js").read_text(encoding="utf-8")
+        self.assertIn('"./twin-pkpd.js"', sw)
+        for script in ("features.js","research-app.js","constellation-bayes.js"):
+            self.assertIn("ENABLE_PKPD_MINITWIN", (DOCS / script).read_text(encoding="utf-8"))
+        self.assertIn('id="pkpdDesk" hidden', (DOCS / "research.html").read_text(encoding="utf-8"))
+
     def test_all_versioned_assets_and_studio_helper(self):
         sw = (DOCS / "sw.js").read_text(encoding="utf-8")
         ver = re.search(r'const VERSION = "medkos-v(\d+)"', sw).group(1)

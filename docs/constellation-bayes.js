@@ -338,6 +338,13 @@ var MEDKOS_CZ_BAYES = (function () {
 
   function mount(dialog, track, catalog) {
     function el(id) { return dialog.querySelector("#bz"+id); }
+    if (window.MEDKOS_FEATURES?.ENABLE_PKPD_MINITWIN && !el("Basics").querySelector("[data-pkpd]")) {
+      const link = document.createElement("a");
+      link.href = "research.html#pkpdDesk";
+      link.dataset.pkpd = "1";
+      link.textContent = "PK/PD · 관측으로 베이즈 갱신 연습";
+      el("Basics").appendChild(link);
+    }
     if (catalog) ["02", "05", "15", "20", "27", "36"].forEach(function (num) {
       var card = catalog.get("ailab-basics-" + num);
       if (!card || !card.url) return;
