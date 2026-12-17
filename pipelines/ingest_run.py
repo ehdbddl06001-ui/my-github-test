@@ -242,7 +242,18 @@ def main() -> int:
     ap.add_argument("--note", help="한 줄 관찰(예: 'inter S-F1 0.18→0.46')")
     ap.add_argument("--force-new", action="store_true",
                     help="같은 (week,split,step) 로그가 있어도 새 카드로 발급")
+    ap.add_argument("--variant-summary", action="store_true", help="공개 Phase 0 실측 집계 전용 (--results)")
     args = ap.parse_args()
+    if args.variant_summary:
+        from variant_summary import ingest_snapshot
+        if not args.results or args.value is not None:
+            ap.error("실행 결과 파일 --results 만 사용하세요.")
+        try:
+            ingest_snapshot(Path(args.results), ROOT / "content/twin/phase0.json")
+        except (ValueError, OSError) as exc:
+            ap.error(str(exc))
+        print("공개 집계 저장 완료 · export_twin_cases_web.py 로 반영하세요.")
+        return 0
 
     meta = build_meta(args)
     path = ingest(meta, force_new=args.force_new)

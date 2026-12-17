@@ -270,6 +270,9 @@ def load_assets(folder: Path = ASSETS) -> tuple[dict[str, Any], list[str]]:
     return out, errs
 
 
+CHANNELS = {"kcnh2": "Q12809", "scn5a": "Q14524", "kcnq1": "P51787"}
+
+
 def load_targets(path: Path = TARGETS) -> tuple[list[dict[str, Any]], list[str]]:
     errs: list[str] = []
     try:
@@ -282,7 +285,11 @@ def load_targets(path: Path = TARGETS) -> tuple[list[dict[str, Any]], list[str]]
     out = []
     for key in sorted(raw):
         t = raw[key] or {}
-        out.append({"key": key, "name": str(t.get("name") or key), "gene": str(t.get("gene") or ""), "uniprot": str(t.get("uniprot") or ""),
+        if key in CHANNELS and (t.get("uniprot") != CHANNELS[key] or t.get("gene") != key.upper()
+                                or t.get("domains") != ["transmembrane", "pore", "cytoplasmic"]):
+            errs.append(f"{key}: 이온채널 표적 등록 오류")
+        out.append({**({"domains": t.get("domains"), "cache_optional": t.get("cache_optional") is True}
+                       if key in CHANNELS else {}), "key": key, "name": str(t.get("name") or key), "gene": str(t.get("gene") or ""), "uniprot": str(t.get("uniprot") or ""),
                     "pdb_ids": [str(p).upper() for p in (t.get("pdb_ids") or [])],
                     "sites": [{"res": s.get("res"), "aa": s.get("aa"), "kind": s.get("kind"), "label": s.get("label")} for s in (t.get("sites") or [])],
                     "concepts": [str(c) for c in (t.get("concepts") or [])],
@@ -332,7 +339,10 @@ def build(assets: dict[str, Any] | None = None, targets: list[dict[str, Any]] | 
         for cid in t["concepts"]:
             if cid not in concepts:
                 errs.append(f"targets.yaml {t['key']}: concepts 의 「{cid}」 가 content/concepts 에 없다")
-        if t["key"] not in assets:
+        channel = t["key"] in CHANNELS and CHANNELS[t["key"]] == t.get("uniprot")
+        if channel and t["key"] in assets and assets[t["key"]].get("uniprot") != t["uniprot"]:
+            errs.append(f"{t['key']}: 캐시 UniProt 불일치")
+        if t["key"] not in assets and not (channel and t.get("cache_optional") is True):
             errs.append(f"targets.yaml {t['key']}: 구조 캐시(docs/assets/structbio/{t['key']}.json)가 없다 — fetch_structbio.py 를 돌린다")
 
     modules: list[dict[str, Any]] = []

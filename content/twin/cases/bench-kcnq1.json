@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "bench-kcnq1",
+  "title": "KCNQ1 · UniProt P51787",
+  "privacy_tier": "public_benchmark",
+  "maturity_stage": "l1_variant_only",
+  "organ_focus": "cardiac_ion_channel",
+  "genomic_prior": {
+    "reference_build": "GRCh38",
+    "variants": []
+  },
+  "phenopacket_timeline": [],
+  "related_concepts": [
+    "cn.physio.ventricular-repolarization.long-qt",
+    "cn.cardio.long-qt-syndrome.first-line-drug"
+  ],
+  "vvuq": {
+    "has_observed_update": false,
+    "brier_score": null,
+    "ece": null,
+    "mae": null,
+    "pi95_coverage": null,
+    "korean_calibration_checked": false,
+    "limitations": [
+      "공개 참조 표적 · 변이별 평가와 서열 대조 대기"
+    ]
+  }
+}

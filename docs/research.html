@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 도전! 논문 준비 (의료 AI 연구 워크스페이스)</title>
-<script src="theme.js?v=101"></script>
-<link rel="stylesheet" href="style.css?v=101" />
-<link rel="stylesheet" href="research.css?v=101" />
+<script src="theme.js?v=105"></script>
+<link rel="stylesheet" href="style.css?v=105" />
+<link rel="stylesheet" href="research.css?v=105" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#f3f6fa" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -34,6 +34,41 @@
 </nav>
 <button type="button" id="inboxOpen" class="wn-btn">＋ 내 수집함</button>
 
+<details class="rs-wrap twin-panel" id="cardioDesk" hidden>
+  <summary>심장 연구 · 유전 정보와 ECG 경과</summary>
+  <div class="twin-actions"><label>사례 <select id="cardioCase"></select></label></div>
+  <div id="cardioTimeline"></div>
+</details>
+<details class="rs-wrap twin-panel" id="pkpdDesk" hidden>
+  <summary>약물유전 PK/PD 미니 트윈 · 관측 전후 비교</summary>
+  <p class="twin-alert"><strong>합성/교육용 시뮬레이션이며 실제 임상 투약 결정에 사용할 수 없음</strong></p>
+  <small>가상의 고정 노출과 1구획 소실 모델입니다. CPIC·PharmCAT의 대사형 개념만 사용합니다. 실제 개인 정보는 입력하지 마세요. 시나리오를 바꾸면 관측 기록이 초기화됩니다.</small>
+  <div class="twin-grid" id="pkInputs">
+    <label>가상 약물<select name="drug"><option value="warfarin">와파린 · INR</option><option value="vancomycin">반코마이신 · 농도</option></select></label>
+    <label>체중 (kg)<input type="number" min="35" max="160" value="70" name="weight" required></label>
+    <label data-drug="warfarin">나이 (세)<input type="number" min="18" max="95" value="50" name="age" required></label>
+    <label data-drug="warfarin">CYP2C9 대사<select name="cyp2c9"><option value="normal">정상</option><option value="reduced">감소</option><option value="poor">저하</option></select></label>
+    <label data-drug="warfarin">VKORC1 감수성<select name="vkorc1"><option value="normal">기본</option><option value="sensitive">증가</option></select></label>
+    <label data-drug="warfarin">대사 억제 병용약<select name="interaction"><option value="no">없음</option><option value="yes">있음</option></select></label>
+    <label data-drug="vancomycin">eGFR (mL/min/1.73 m²)<input type="number" min="10" max="150" value="90" name="egfr" required></label>
+    <label data-drug="vancomycin">노출 간격 (시간)<select name="interval"><option>8</option><option selected>12</option><option>24</option></select></label>
+  </div>
+  <canvas class="twin-chart" id="pkChart" role="img" aria-label="시간별 사전·사후 예측과 95% 예측구간"></canvas>
+  <small>점선은 사전 예측, 실선은 갱신 후 예측, 음영은 95% 예측구간, 점은 합성 관측입니다.</small>
+  <form id="pkObserve" class="twin-actions">
+    <label>관측 시점 <select id="pkHour"></select></label>
+    <label><span id="pkUnit"></span> <input id="pkValue" type="number" step="any" required></label>
+    <button type="submit">관측 반영</button><button type="button" id="pkReset">처음부터</button>
+  </form>
+  <div id="pkResult" role="status"></div>
+  <details><summary>시점별 평균과 95% 예측구간</summary><div id="pkTable" class="twin-scroll"></div></details>
+  <div class="twin-actions">
+    <a href="index.html?concept=cn.pharm.thiopurine-interaction.xanthine-oxidase-inhibition">약리 · 대사 상호작용</a>
+    <a href="index.html?concept=cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation">순환기 · 항응고</a>
+    <a href="index.html?concept=cn.id.acute-cystitis.empiric-antibiotic-choice">감염 · 항생제 선택</a>
+  </div>
+</details>
+
 <details id="evidenceDesk" class="card evidence-desk">
   <summary>논문 비교 · 상충 근거 후보</summary>
   <div>성좌 자료를 불러오는 중…</div>
@@ -59,13 +94,17 @@
 <main id="rsRoot" class="rs-wrap"></main>
 
 <script src="research.js"></script>
-<script src="synckey.js?v=101"></script>
-<script src="sessions.js?v=101"></script>
-<script src="tracks-sync.js?v=101"></script>
-<script src="constellation-research.js?v=101"></script>
-<script src="research-basket.js?v=101"></script>
-<script src="research-app.js?v=101"></script>
-<script src="inbox-drawer.js?v=101"></script>
-<script src="pwa.js?v=101"></script>
+<script src="twin-cases.js"></script>
+<script src="twin-timeline.js?v=105"></script>
+<script src="features.js?v=105"></script>
+<script src="twin-pkpd.js?v=105"></script>
+<script src="synckey.js?v=105"></script>
+<script src="sessions.js?v=105"></script>
+<script src="tracks-sync.js?v=105"></script>
+<script src="constellation-research.js?v=105"></script>
+<script src="research-basket.js?v=105"></script>
+<script src="research-app.js?v=105"></script>
+<script src="inbox-drawer.js?v=105"></script>
+<script src="pwa.js?v=105"></script>
 </body>
 </html>

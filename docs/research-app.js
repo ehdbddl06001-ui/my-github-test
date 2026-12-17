@@ -899,7 +899,216 @@
     }
   });
 
+  function mountTimeline(panel) {
+    const api = window.MEDKOS_TIMELINE;
+    const cases = (window.MEDKOS_TWIN_CASES?.cases || []).filter(c=>c.phenopacket_timeline.length &&
+      (!c.anatomical_geometry || window.MEDKOS_FEATURES?.ENABLE_IMAGING_TWIN_BRIDGE));
+    if (!api || !panel || !cases.length) return;
+    const picker = panel.querySelector("#cardioCase"), body = panel.querySelector("#cardioTimeline");
+    const query = new URLSearchParams(location.search);
+    panel.hidden = false;
+    cases.forEach(c=>picker.add(new Option(c.title || c.case_id,c.case_id)));
+    if (cases.some(c=>c.case_id===query.get("twin"))) {
+      picker.value = query.get("twin");
+      panel.open = true;
+    }
+    function add(parent,tag,text,klass) {
+      const el = document.createElement(tag);
+      el.textContent = text;
+      if (klass) el.className = klass;
+      parent.appendChild(el);
+      return el;
+    }
+    function showRisk(parent,prior,ecg) {
+      const variants = prior.variants;
+      const scores = name => variants.find(v=>v.l1_scores.tool.includes(name))?.l1_scores;
+      const coding = scores("AlphaMissense"), noncoding = scores("AlphaGenome");
+      if (!coding || ecg.ai_risk_score==null) {
+        add(parent,"p","코딩 및 ECG 점수와 신뢰구간 대기");
+        return;
+      }
+      const risk = api.computeLateFusionRisk({coding,noncoding,ecg});
+      const pct = x=>(x*100).toFixed(1)+"%";
+      add(parent,"h3","교육용 결합 위험 확률 "+pct(risk.score)+" · CI "+pct(risk.ci_low)+"–"+pct(risk.ci_high));
+      add(parent,"small","코딩 0.35, 비코딩 0.15(선택), ECG 0.50의 가상 로그오즈 가중치와 QTc 보정값을 사용합니다. 구간은 입력 CI 양 끝을 전파한 범위입니다.");
+      for (const layer of risk.contributions) {
+        const bar = add(parent,"div","","twin-contribution");
+        add(bar,"span",layer.name+" "+(layer.effect<0?"↓":layer.effect>0?"↑":"·")+" "+layer.percent.toFixed(1)+"%");
+        const meter = add(bar,"meter","");
+        meter.min=0; meter.max=100; meter.value=layer.percent;
+        meter.setAttribute("aria-label",layer.name+" 절대 기여도");
+        add(bar,"small","입력 "+layer.score+" · CI "+layer.ci_low+"–"+layer.ci_high);
+      }
+      add(parent,"small","막대는 각 항의 절대 기여 비율입니다. 화살표는 방향을 뜻합니다. " +
+        (noncoding ? "" : "비코딩 입력 없음. ") + "AlphaGenome은 개인 유전체·임상용으로 검증되지 않았습니다.");
+    }
+
+    function showValidation(item) {
+      const box = add(body,"details","");
+      add(box,"summary","한국인 집단 보정 · 시간 분할 VVUQ와 단계별 기준");
+      const data = window.MEDKOS_TWIN_CASES;
+      const audit = data.review || {};
+      const metric = n=>Number.isFinite(n) ? String(n) : "측정 대기";
+      function compare(name,s) {
+        const flag = api.frequencyFlag(s);
+        const line = add(box,"p",name+" · gnomAD v4.1 "+metric(s.gnomad_af)+" / KOVA 2 "+metric(s.kova2_af));
+        if (flag==="review") add(line,"strong"," · 한국인 빈도가 더 높음. VUS 오분류 가능성 검토","twin-alert");
+        if (flag==="pending") add(line,"small"," · 비교 대기");
+      }
+      item.genomic_prior.variants.forEach(v=>compare(v.gene+" "+(v.hgvs_p || v.hgvs_c),v.l1_scores));
+      (data.phase0?.rows || []).forEach(r=>compare("공개 집계 "+r.gene+" "+r.mechanism,r));
+      for (const c of data.cases.filter(c=>c.privacy_tier==="public_benchmark")) {
+        c.genomic_prior.variants.forEach(v=>compare(v.gene+" "+(v.hgvs_p || v.hgvs_c),v.l1_scores));
+      }
+      add(box,"small","유럽계 중심 라벨의 한계가 있습니다. 전 세계 집계와 한국인 빈도 차이만으로 병원성을 판정할 수 없습니다. Korea4K 보정과 향후 BIKO 연계 검토는 별도입니다.");
+      const t = audit.temporal || {};
+      add(box,"h4","시간 분할 평가 · "+(t.cutoff || "분할 기준일 대기"));
+      add(box,"p","Brier (낮을수록 양호) · 유전 "+metric(t.genomic)+" / ECG "+metric(t.ecg)+
+        " / 결합 "+metric(t.combined)+" · 결합 ECE "+metric(t.ece));
+      add(box,"p","한국인 보정 점검 "+(audit.korean_review?"완료":"대기")+" · 사례 Brier "+
+        metric(item.vvuq.brier_score)+" / ECE "+metric(item.vvuq.ece));
+      add(box,"small","시간순으로 분리한 평가 집계만 사용합니다. 합성 시연은 통과 근거에서 제외합니다.");
+      for (const gate of api.stageGates(audit)) {
+        const line = add(box,"p","");
+        add(line,"strong","Phase "+gate.phase+(gate.go?" · Go ":" · No-Go "));
+        add(line,"span",gate.label);
+      }
+    }
+
+    function paintTimeline() {
+      const item = cases.find(c=>c.case_id===picker.value);
+      const {prior,events} = api.timeline(item);
+      body.replaceChildren();
+      add(body,"p",item.privacy_tier==="synthetic_educational" ?
+        "합성 교육 사례 · 유전 점수와 관측값 모두 가상이며 진료에 사용할 수 없습니다." :
+        "공개 벤치마크 · 연구 교육 전용","twin-alert");
+      add(body,"h3","고정 유전 정보 · "+prior.reference_build);
+      prior.variants.forEach(v=>{
+        const s = v.l1_scores;
+        add(body,"p",[v.gene,v.hgvs_p || v.hgvs_c,s.tool,s.score+" (CI "+s.ci_low+"–"+s.ci_high+")"].join(" · "));
+      });
+      add(body,"h3","시변 표현형 · Phenopackets 시간축");
+      const controls = add(body,"div","","twin-actions");
+      const view = add(body,"div","");
+      view.setAttribute("aria-live","polite");
+      function selectTime(row) {
+        Array.from(controls.children).forEach(b=>b.setAttribute("aria-pressed",String(b.value===row.label)));
+        view.replaceChildren();
+        add(view,"b",row.label+" · "+row.timestamp);
+        const grid = add(view,"div","","twin-grid");
+        for (const [name,data] of api.describe(row)) {
+          const cell = add(grid,"div","");
+          add(cell,"small",name);
+          add(cell,"span",data);
+        }
+        showRisk(view,prior,row.ecg);
+        if (item.case_id==="twin-vt") {
+          const m=item.anatomical_geometry.quantitative_metrics;
+          add(view,"p","합성 MRI · 흉터 "+m.scar_burden_pct+"% · "+item.vvuq.limitations.join(" · "));
+          const links=add(view,"div","","twin-actions");
+          api.twinLinks(item,row.label,"research").forEach(l=>{add(links,"a",l.label).href=l.href;});
+        }
+      }
+      events.forEach(row=>{
+        const b = add(controls,"button",row.label + (row.ecg.qtc_ms==null ? "" : " · "+row.ecg.qtc_ms+" ms"));
+        b.type = "button"; b.value = row.label; b.onclick = ()=>selectTime(row);
+      });
+      selectTime(events.find(e=>e.label===query.get('time')) || events[0]);
+      showValidation(item);
+    }
+    picker.onchange = paintTimeline;
+    paintTimeline();
+  }
+
+  function mountPkpd(panel) {
+    const api = window.MEDKOS_PKPD;
+    if (!panel || !api || !window.MEDKOS_FEATURES?.ENABLE_PKPD_MINITWIN) return;
+    panel.hidden = false;
+    const get = id => panel.querySelector("#pk"+id);
+    const canvas = get("Chart"), hour = get("Hour"), value = get("Value"), form = get("Observe");
+    let prior, state;
+    function draw() {
+      if (!panel.open || !state || !canvas.clientWidth) return;
+      const width = canvas.clientWidth, height = 248, dpr = Math.min(devicePixelRatio || 1,2);
+      canvas.width = width*dpr; canvas.height = height*dpr;
+      const ctx = canvas.getContext("2d"), css = getComputedStyle(panel);
+      const color = name => css.getPropertyValue("--"+name).trim();
+      ctx.scale(dpr,dpr);
+      const max = Math.ceil(Math.max(...prior.simulations.map(s=>s.pi_95_high),
+        ...state.simulations.map(s=>s.pi_95_high), ...state.observations.map(o=>o.value)));
+      const end = prior.hours.at(-1), x = h => 34 + (width-56)*h/end, y = v => height-30-(height-58)*v/max;
+      ctx.font = "12px sans-serif";
+      ctx.fillStyle = color("muted"); ctx.strokeStyle = color("border");
+      ctx.fillText(prior.simulations[0].unit,3,14);
+      for (let i=0; i<=4; i++) {
+        const v = max*i/4, h = end*i/4;
+        ctx.fillText(String(+v.toFixed(1)),2,y(v)+4);
+        ctx.fillText(h+"h",x(h)-10,height-8);
+        ctx.beginPath(); ctx.moveTo(x(0),y(v)); ctx.lineTo(x(end),y(v)); ctx.stroke();
+      }
+      function plot(series,token,dashed,start) {
+        const points = series.simulations.slice(start);
+        ctx.beginPath();
+        points.forEach((p,i)=>ctx.lineTo(x(prior.hours[start+i]),y(p.pi_95_high)));
+        for (let i=points.length-1;i>=0;i--) ctx.lineTo(x(prior.hours[start+i]),y(points[i].pi_95_low));
+        ctx.fillStyle = ctx.strokeStyle = color(token);
+        ctx.globalAlpha = .14; ctx.fill(); ctx.globalAlpha = 1;
+        ctx.beginPath(); ctx.setLineDash(dashed ? [5,4] : []); ctx.lineWidth = 2;
+        points.forEach((p,i)=>ctx.lineTo(x(prior.hours[start+i]),y(p.predicted_mean)));
+        ctx.stroke();
+      }
+      plot(prior,"muted",true,0);
+      if (state.observations.length) plot(state,"accent",false,prior.hours.indexOf(state.observations[0].hour)+1);
+      ctx.fillStyle = color("ink");
+      state.observations.forEach(o=>{ctx.beginPath();ctx.arc(x(o.hour),y(o.value),4,0,Math.PI*2);ctx.fill();});
+    }
+    const interval = s => s.predicted_mean.toFixed(2)+" ["+s.pi_95_low.toFixed(2)+"–"+s.pi_95_high.toFixed(2)+"]";
+    function paint() {
+      const war = state.inputs.drug === "warfarin", last = state.observations.at(-1)?.hour || 0;
+      const times = (war ? state.hours : state.troughHours).filter(h=>h>last && h<state.hours.at(-1));
+      hour.replaceChildren(...times.map(h=>new Option(war ? "Day "+h/24 : h+" h · trough",h)));
+      if (!last) hour.value = war ? "72" : 3*state.inputs.interval;
+      form.querySelector("[type=submit]").disabled = !times.length;
+      const v = state.vvuq;
+      get("Result").textContent = (v.has_observed_update ? "MAE "+v.mae.toFixed(2)+" · 95% PI 적중률 "+
+        (v.pi95_coverage*100).toFixed(1)+"% · " : "") + state.calibration_note;
+      get("Table").innerHTML = "<table><tr><th>시각</th><th>사전</th><th>갱신 반영</th></tr>"+
+        state.hours.map((h,i)=>"<tr><td>"+h+" h"+(state.troughHours.includes(h)?" · trough":"")+
+          "</td><td>"+interval(prior.simulations[i])+"</td><td>"+
+          (h>state.observations[0]?.hour ? interval(state.simulations[i]) : "—")+"</td></tr>").join("")+"</table>";
+      draw();
+    }
+    function reset() {
+      const values = {};
+      for (const f of get("Inputs").querySelectorAll("[name]")) {
+        if (!f.reportValidity()) { state = null; form.querySelector("[type=submit]").disabled = true; return; }
+        values[f.name] = f.name==="interaction" ? f.value==="yes" :
+          ["weight","age","egfr","interval"].includes(f.name) ? Number(f.value) : f.value;
+      }
+      panel.querySelectorAll("[data-drug]").forEach(l=>{ l.hidden = l.dataset.drug!==values.drug; });
+      prior = state = api.simulate(values);
+      const war = values.drug==="warfarin";
+      get("Unit").textContent = "합성 관측 ("+state.simulations[0].unit+")";
+      value.min = war ? 1 : 0; value.max = war ? 10 : 100; value.value = war ? 3.1 : 18.4;
+      paint();
+    }
+    form.onsubmit = e => {
+      e.preventDefault();
+      if (!state || !hour.value) return;
+      try { state = api.updateWithObservation(state,{hour:Number(hour.value),value:value.valueAsNumber}); paint(); }
+      catch (err) { get("Result").textContent = err.message; }
+    };
+    get("Inputs").onchange = get("Reset").onclick = reset;
+    panel.addEventListener("toggle",draw);
+    new ResizeObserver(draw).observe(canvas);
+    new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+    reset();
+    if (location.hash === "#pkpdDesk") { panel.open = true; panel.scrollIntoView(); }
+  }
+
   if (root) {
+    mountTimeline(document.getElementById("cardioDesk"));
+    mountPkpd(document.getElementById("pkpdDesk"));
     document.getElementById("ideaText").oninput = () => { clearTimeout(ideaTimer); ideaTimer = setTimeout(showIdeas,180); };
     document.getElementById("evidenceDesk").addEventListener("toggle",showImport);
     gapDesk.addEventListener("toggle",showImport);

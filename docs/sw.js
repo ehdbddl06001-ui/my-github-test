@@ -15,7 +15,7 @@
    경로는 전부 상대경로라 GitHub Pages(/my-github-test/)와 Cloudflare Pages(/) 어디서든 같다. */
 "use strict";
 
-const VERSION = "medkos-v101";   // 올리면 index.html 의 ?v= 도 같은 번호로(test_sync_key 가 본다)
+const VERSION = "medkos-v105";   // 올리면 index.html 의 ?v= 도 같은 번호로(test_sync_key 가 본다)
 const CHUNKS = "medkos-chunks-v1";   // 문항 · 정리본 조각 — VERSION 과 따로 산다
 const DATA_TIMEOUT_MS = 8000;   // 이 시간 안에 네트워크 응답이 없으면 캐시로 먼저 보여 준다
 const SHELL = [
@@ -29,11 +29,11 @@ const SHELL = [
   "./genomics-figs.js", "./genomics-figs-ch01.js", "./genomics-figs-ch04.js", "./genomics-figs-ch07.js", "./genomics-figs-p12.js", "./genomics-figs-p34.js", "./genomics-3d.js",
   "./studio-motion.js", "./constellation.html", "./constellation.css", "./constellation-3d.js", "./constellation-research.js", "./constellation-layout.js", "./constellation-bayes.js", "./constellation-app.js",
   "./structbio.html", "./structbio.css", "./structbio-3d.js", "./structbio-app.js", "./structbio-ink.js",
-  "./features.js", "./evidence.html", "./evidence-app.js",
+  "./twin-pkpd.js", "./twin-timeline.js", "./twin-imaging.js", "./features.js", "./evidence.html", "./evidence-app.js",
   "./search.html", "./search-app.js", "./whatsnew.html", "./whatsnew-app.js", "./briefing.js", "./inbox-drawer.js", "./sessions.js", "./clerkship.js",
   "./icons/icon-192.png", "./icons/icon-512.png",
 ];
-const DATA_RE = /\/(q\/manifest\.js|questions[^/]*\.js|search-index\.js|whatsnew-index\.js|papers\.js|ailab\.js|ailab_basics\.js|research\.js|genomics\.js|atlas3d-data\.js|atlas3d-lesions\.js|concepts\.js|related\.js|evidence-audit\.js|knowledge-changes\.js|constellation\.js|structbio\.js|weights\.js)$/;
+const DATA_RE = /\/(q\/manifest\.js|questions[^/]*\.js|search-index\.js|whatsnew-index\.js|papers\.js|ailab\.js|ailab_basics\.js|research\.js|genomics\.js|atlas3d-data\.js|atlas3d-lesions\.js|concepts\.js|related\.js|evidence-audit\.js|knowledge-changes\.js|twin-cases\.js|constellation\.js|structbio\.js|weights\.js)$/;
 const IMMUTABLE_RE = /\/(assets|icons)\//;
 const CHUNK_RE = /\/q\/[^/]+\.js$/;
 const MANIFEST_RE = /\/q\/manifest\.js$/;

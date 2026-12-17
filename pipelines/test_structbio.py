@@ -736,6 +736,19 @@ class Contract(unittest.TestCase):
         _, errs = write_assets(self.folder / "g", cache("toy", seq="GAI", sites=site, diffs=["T3I"]))
         self.assertEqual(errs, [], errs)
 
+    def test_optional_channel_cache_and_sequence_lock(self):
+        t = dict(TARGET, key="kcnh2", uniprot="Q12809", cache_optional=True)
+        for key, expected in (("kcnh2", False), ("toy", True)):
+            errors = self._errs(docs=[], assets={}, targets=[dict(t, key=key)])
+            self.assertEqual(any("구조 캐시" in e for e in errors), expected)
+        feat = dict(type="Transmembrane", location={k: dict(modifier="EXACT", value=v)
+                                                   for k, v in [("start",1),("end",2)]})
+        ref = dict(primaryAccession="Q12809", genes=[dict(geneName=dict(value="KCNH2"))],
+                   sequence=dict(value="GA"), features=[feat])
+        self.assertEqual(F.channel_annotations(ref,"KCNH2","Q12809","GA")[0][0]["end"], 2)
+        with self.assertRaises(F.FetchError):
+            F.channel_annotations(ref,"KCNH2","Q12809","AA")
+
     def test_target_without_cache_is_reported(self):
         errs = self._errs(assets={})
         self.assertTrue(any("구조 캐시" in e and "toy" in e for e in errs), errs)
@@ -935,6 +948,16 @@ class JsCores(unittest.TestCase):
         r = subprocess.run([node, "-"], input=script, capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(r.returncode, 0, r.stderr)
         return json.loads(r.stdout)
+
+    def test_channel_pins(self):
+        pins = self.run_core("""
+const model={seq:'AG',source:'afdb',plddt:[48,81],domains:[{domain:'pore',start:2,end:2}]};
+const v={gene:'KCNH2',hgvs_p:'p.Gly2Ser',l1_scores:{tool:'AlphaMissense',score:.5,ci_low:.3,ci_high:.7}};
+console.log(JSON.stringify(variantPins(model,v.gene,[v,{...v,hgvs_p:'p.A2G'},
+  {...v,l1_scores:{...v.l1_scores,ci_high:.1}}, {...v,hgvs_p:'p.Gly7Ser'}])));
+""")
+        self.assertEqual(len(pins), 1)
+        self.assertIn("pore · AlphaMissense 0.5 (CI 0.3–0.7) · pLDDT 81", pins[0]["label"])
 
     def run_core(self, script):
         src = (DOCS / "structbio-3d.js").read_text(encoding="utf-8")

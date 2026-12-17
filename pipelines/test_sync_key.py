@@ -164,6 +164,33 @@ class Theme(unittest.TestCase):
         self.assertNotRegex(js, r"#[0-9a-fA-F]{3,8}\b|\b(?:rgb|hsl)a?\(")
         self.assertIn("원문 대조 대기", js)
 
+    def test_twin_scripts_cached_and_versioned(self):
+        sw = (DOCS / "sw.js").read_text(encoding="utf-8")
+        version = re.search(r'const VERSION = "medkos-v(\d+)"',sw).group(1)
+        shell = sw.split("const SHELL = [",1)[1].split("];",1)[0]
+        for name in ("twin-pkpd.js","twin-timeline.js","twin-imaging.js"):
+            self.assertEqual(shell.count('"./'+name+'"'),1)
+        for page in ("atlas3d","research","structbio"):
+            html=(DOCS / (page+".html")).read_text(encoding="utf-8")
+            for name in ("features.js","twin-timeline.js",page+"-app.js"):
+                self.assertIn(name+"?v="+version+'"',html)
+            self.assertIn('src="twin-cases.js"',html)
+            self.assertIn("ENABLE_IMAGING_TWIN_BRIDGE",(DOCS / (page+"-app.js")).read_text(encoding="utf-8"))
+
+    def test_twin_timeline_offline(self):
+        sw = (DOCS / "sw.js").read_text(encoding="utf-8")
+        self.assertIn('"./twin-timeline.js"',sw)
+        self.assertIn(r"twin-cases\.js",sw)
+        page = (DOCS / "research.html").read_text(encoding="utf-8")
+        self.assertLess(page.index("twin-cases.js"),page.index("research-app.js"))
+
+    def test_pkpd_offline_and_feature_flag(self):
+        sw = (DOCS / "sw.js").read_text(encoding="utf-8")
+        self.assertIn('"./twin-pkpd.js"', sw)
+        for script in ("features.js","research-app.js","constellation-bayes.js"):
+            self.assertIn("ENABLE_PKPD_MINITWIN", (DOCS / script).read_text(encoding="utf-8"))
+        self.assertIn('id="pkpdDesk" hidden', (DOCS / "research.html").read_text(encoding="utf-8"))
+
     def test_all_versioned_assets_and_studio_helper(self):
         sw = (DOCS / "sw.js").read_text(encoding="utf-8")
         ver = re.search(r'const VERSION = "medkos-v(\d+)"', sw).group(1)
