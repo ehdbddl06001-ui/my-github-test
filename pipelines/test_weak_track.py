@@ -358,6 +358,11 @@ class WebBundle(unittest.TestCase):
         fresh = [{"q": {"id": f"n{i}"}, "track": "weak" if i % 5 in (0, 3) else "base"} for i in range(20)]
         fresh.insert(1, {"q": {"id": "d0"}, "track": "base"})               # 복습에 든 문항이 새 문항 쪽에도 있으면 한 번만
         script = (block + ";const due=" + json.dumps(due) + ",fresh=" + json.dumps(fresh) + ";"
+                  "const assert=require('node:assert/strict'),day='2026-12-10';"
+                  "assert(reviewPriority('2026-12-09',{confWrong:1},day)>reviewPriority('2026-11-25',{},day));"
+                  "assert.equal(overdueDays('2026-11-10',day),30);"
+                  "const qs=['cn.a','cn.a','cn.b','cn.c'].map((objective,id)=>({id,objective}));"
+                  "assert.deepEqual(clusterDeck('cn.a,cn.b',[qs[1]],qs).map(x=>x.id),[1,2,0]);"
                   "const f=(p)=>p.map(x=>[x.q.id,x.track]);"
                   "console.log(JSON.stringify({a:f(todayPlan(due,fresh,15)),b:f(todayPlan(due.slice(0,2),fresh,15)),"
                   "c:f(todayPlan(due,fresh.slice(0,4),15)),d:f(todayPlan([],[],15)),cnt:todayCounts(todayPlan(due,fresh,15)),"

@@ -98,6 +98,17 @@ def fixture() -> list[dict]:
 
 
 class Rules(unittest.TestCase):
+    def test_legacy_review_goals_are_recovered_without_mutation(self):
+        ev = [dict(kind="answer", eid=str(i), day=f"2026-12-0{i}", t=f"2026-12-0{i}T00:00:00Z",
+                   qid=k, ok=i == 2) for i, k in [(2, "b"), (1, "a")]]
+        opt = dict(today="2026-12-06", steps=[1], qidMap={"a":"shared", "b":"shared"})
+        r = W.week_stats(ev, "2026-12-01", [], opt)["review"]
+        self.assertEqual((r["doneEnd"], r["overdueEnd"]), (1, 0))
+        self.assertEqual(run_node(JS_LIB + f"""
+          const ev=Object.freeze({json.dumps(ev)}.map(e=>Object.freeze(e)));
+          console.log(JSON.stringify(weekStats(ev,'2026-12-01',[],{json.dumps(opt)}).review));
+        """), r)
+
     def test_week_boundaries(self):
         self.assertEqual(W.wk_monday("2026-12-13"), "2026-12-07")      # 일 → 그 주 월
         self.assertEqual(W.wk_monday("2026-12-07"), "2026-12-07")

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>MedKOS 근거 검증</title>
+<script src="theme.js?v=97"></script>
+<link rel="stylesheet" href="style.css?v=97" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#f3f6fa" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="MedKOS" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html">🧠 퀴즈</a>
+  <a href="index.html?view=shelf" id="navShelf">📖 학습서 필기</a>
+  <a href="index.html?view=basic" id="navBasic">🧬 기초의학</a>
+  <a href="papers.html">📄 논문</a>
+  <a href="ailab.html">🤖 AI랩</a>
+  <a href="research.html">🏆 논문 준비</a>
+  <a href="atlas3d.html">🧊 3D 아틀라스</a>
+  <a href="genomics.html">🔬 유전체학</a>
+  <a href="structbio.html">🧬 구조화학</a>
+  <a href="constellation.html">🌌 지식 성좌</a>
+  <a href="evidence.html" class="active">📚 근거 검증</a>
+  <a href="whatsnew.html">🆕 새 자료</a>
+  <a href="search.html">🔍 검색</a>
+</nav>
+<header>
+  <h1>근거 검증</h1>
+  <p class="sub">정리본의 원문 대조와 감별 보기 보강 순서를 확인합니다. 원문 대조 대기는 출처와 본문을 다시 확인할 항목입니다.</p>
+</header>
+<main class="ev-page">
+  <section class="card">
+    <div class="ev-tabs" id="evTabs" role="group" aria-label="검토 대상"></div>
+    <p id="evStatus" role="status">감사 자료를 불러오지 못했습니다. 연결 후 다시 열어 주세요.</p>
+  </section>
+  <section id="evCards" aria-label="검토 목록"></section>
+  <button type="button" id="evMore" hidden>더 보기</button>
+</main>
+<script src="evidence-audit.js"></script>
+<script src="evidence-app.js?v=97"></script>
+<script src="pwa.js?v=97"></script>
+</body>
+</html>

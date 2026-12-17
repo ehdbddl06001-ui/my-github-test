@@ -111,7 +111,35 @@ def load_records() -> list[dict]:
     return records
 
 
+def check_paper_ids(papers, constellation, search, news) -> int:
+    """논문 수와 ID를 함께 검사한다. 누락과 중복이 상쇄되는 경우도 막는다."""
+    ids = sorted(p["id"] for p in papers)
+    if len(set(ids)) != len(ids):
+        raise ValueError("papers.js 논문 ID 중복")
+    for label, rows, key in (("성좌", constellation["nodes"], "kind"),
+                             ("검색", search["docs"], "type"), ("새 자료", news["docs"], "type")):
+        actual = sorted(r["id"] for r in rows if r[key] == "paper")
+        if actual != ids:
+            raise ValueError(f"{label} 논문 불일치 {len(actual)}/{len(ids)} · {sorted(set(actual)^set(ids))[:5]}")
+    return len(ids)
+
+
+def check_paper_bundles(directory=OUT.parent):
+    def read(file, key):
+        js = (directory / file).read_text(encoding="utf-8")
+        return json.loads(js.split("window." + key + " = ", 1)[1].strip().removesuffix(";"))
+
+    return check_paper_ids(read("papers.js", "PAPERS"), read("constellation.js", "MEDKOS_CONSTELLATION"),
+                           read("search-index.js", "MEDKOS_INDEX"), read("whatsnew-index.js", "MEDKOS_WHATSNEW"))
+
+
 def main() -> int:
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check-papers", action="store_true", help="웹 번들 네 곳의 논문 ID만 비교")
+    if parser.parse_args().check_papers:
+        print(f"논문 ID 일치 · {check_paper_bundles()}편")
+        return 0
     docs = load_records()
     payload = {
         "generated": date.today().isoformat(),

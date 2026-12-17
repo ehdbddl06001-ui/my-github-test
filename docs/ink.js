@@ -3543,7 +3543,9 @@ var MEDKOS_INK = (function () {
   gateIfNeeded();
   try {                                                          // 다른 화면의 메뉴 줄에서 넘어왔다(ink = 예전 주소)
     const view = HOST ? "" : new URLSearchParams(location.search).get("view");
-    if (view === "shelf" || view === "ink") showShelf();
+    const note = view === "shelf" && new URLSearchParams(location.search).get("note");
+    if (note && typeof LEARN === "object" && LEARN.concept(note)) open("concept",note);
+    else if (view === "shelf" || view === "ink") showShelf();
     if (view === "basic") showShelf("basic");
     if (view === "ink") showAll();
   } catch (e) { /* 주소를 못 읽으면 그냥 둔다 */ }

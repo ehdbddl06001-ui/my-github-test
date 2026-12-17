@@ -139,7 +139,7 @@ class Wiring(unittest.TestCase):
 class Theme(unittest.TestCase):
     """밝은 화면(기본) / 어두운 화면 — 2026-11-23 vNext Phase 1. 색은 style.css 맨 위 변수 두 묶음에만 있다."""
 
-    PAGES = ("index.html", "papers.html", "search.html", "whatsnew.html", "ailab.html", "research.html", "ailab-basics.html", "atlas3d.html", "genomics.html", "constellation.html", "structbio.html")
+    PAGES = ("index.html", "papers.html", "search.html", "whatsnew.html", "ailab.html", "research.html", "ailab-basics.html", "atlas3d.html", "genomics.html", "constellation.html", "structbio.html", "evidence.html")
 
     def test_pages_load_theme_before_the_stylesheet(self):
         # 스타일보다 먼저 읽어야 첫 그림 전에 html[data-theme] 가 걸린다(어두운 화면을 고른 사람에게 흰 화면이 번쩍이지 않게)
@@ -152,6 +152,17 @@ class Theme(unittest.TestCase):
         ver = re.search(r'const VERSION = "medkos-v(\d+)"', (DOCS / "sw.js").read_text(encoding="utf-8")).group(1)
         self.assertIn(f'theme.js?v={ver}"', index)
         self.assertIn('"./theme.js"', (DOCS / "sw.js").read_text(encoding="utf-8"))          # 오프라인에서도 테마가 걸린다
+
+    def test_evidence_navigation_and_cache(self):
+        sw = (DOCS / "sw.js").read_text(encoding="utf-8")
+        for name in ("evidence.html", "evidence-app.js"):
+            self.assertIn('"./' + name + '"', sw)
+        self.assertIn(r"evidence-audit\.js", sw)
+        for page in self.PAGES:
+            self.assertIn('href="evidence.html"', (DOCS / page).read_text(encoding="utf-8"))
+        js = (DOCS / "evidence-app.js").read_text(encoding="utf-8")
+        self.assertNotRegex(js, r"#[0-9a-fA-F]{3,8}\b|\b(?:rgb|hsl)a?\(")
+        self.assertIn("원문 대조 대기", js)
 
     def test_all_versioned_assets_and_studio_helper(self):
         sw = (DOCS / "sw.js").read_text(encoding="utf-8")

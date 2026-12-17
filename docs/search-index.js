@@ -1,15 +1,15 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-12-16",
+ "generated": "2026-12-17",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5009,
+  "total": 5015,
   "byType": {
    "usmle": 354,
+   "paper": 1079,
    "concept": 290,
-   "paper": 1073,
    "kmle": 2144,
    "imaging": 1042,
    "structbio": 11,
@@ -19,8 +19,8 @@ window.MEDKOS_INDEX = {
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 402,
-   "Nephrology": 297,
+   "Cardiology": 403,
+   "Nephrology": 298,
    "Infectious Disease": 272,
    "Pediatrics": 265,
    "순환기": 203,
@@ -30,17 +30,17 @@ window.MEDKOS_INDEX = {
    "Psychiatry": 167,
    "Rheumatology": 158,
    "Endocrinology": 145,
+   "Hematology-Oncology": 145,
    "General Surgery": 144,
-   "Hematology-Oncology": 144,
    "Orthopedics": 143,
+   "Surgery": 142,
    "Pulmonology": 141,
-   "Surgery": 141,
    "Gastroenterology": 140,
    "Dermatology": 136,
    "Hematology": 134,
    "Ophthalmology": 134,
    "산부인과": 119,
-   "Laboratory Medicine": 112,
+   "Laboratory Medicine": 113,
    "호흡기": 69,
    "소화기": 62,
    "소아과": 52,
@@ -67,7 +67,7 @@ window.MEDKOS_INDEX = {
    "약리": 21,
    "이비인후과": 20,
    "정신과": 20,
-   "Structural Biology": 18,
+   "Structural Biology": 19,
    "Medical Law": 14,
    "영상의학": 14,
    "Preventive Medicine": 13,
@@ -93,7 +93,7 @@ window.MEDKOS_INDEX = {
   },
   "byConfidence": {
    "high": 3518,
-   "medium": 1487,
+   "medium": 1493,
    "low": 4
   },
   "tagCount": 5801
@@ -338,6 +338,108 @@ window.MEDKOS_INDEX = {
    "path": "content/usmle/usmle-2026-0357.md",
    "snippet": "A 67 year old woman comes to the clinic because of bleeding from her gums when brushing her teeth and new bruises on her forearms for 2 days. She has atrial fibrillation treated with warfarin and metoprolol; her warfarin dose has not change",
    "text": "Pharmacology Bleeding Gums and New Bruises Five Days Into a Course of Treatment for Cystitis in a 67-Year-Old Woman Whose Anticoagulant Dose Has Not Changed in a Year warfarin trimethoprim-sulfamethoxazole cyp2c9 drug-interaction inr USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 123장 Antiplatelet, Anticoagulant, and Fibrinolytic Drugs; Harrison's Principles of Internal Medicine, 22e. 71장 Principles of Clinical Pharmacology) A 67 year old woman comes to the clinic because of bleeding from her gums when brushing her teeth and new bruises on her forearms for 2 days. She has atrial fibrillation treated with warfarin and metoprolol; her warfarin dose has not changed in a year, and her INR has been in the target range at every monthly check. Five days ago, she began a course of trimethoprim sulfamethoxazole for acute cystitis. She eats her usual diet, which includes green salads several times a week, and has not missed or doubled any doses. She does not drink alcohol and takes no over the counter medications or supplements. Her vital signs are shown. There are several 2 to 3 cm ecchymoses on both forearms and oozing at the gingival margins. There is no blood in the stool on rectal examination. Laboratory results are shown. Which of the following best explains the change in this patient's INR? A. Displacement of warfarin from albumin B. Loss of vitamin K–producing gut flora C. Inhibition of CYP2C9 D. Increased warfarin absorption E. Reduced renal excretion of warfarin 와파린을 1년 동안 안정적으로 쓰던 환자가 trimethoprim sulfamethoxazole(TMP SMX)을 시작한 뒤 5일 만에 INR 이 2.4 → 6.8 로 올랐다. 더 강한 항응고 효과를 내는 S 와파린은 주로 CYP2C9 로 대사되는데 sulfamethoxazole 이 CYP2C9 를 억제해 S 와파린 농도가 오른다. 알부민 결합 치환은 유리 분율을 잠깐 올릴 뿐 청소율도 함께 올라 지속되는 INR 상승을 설명하지 못하고, 식사는 그대로이며 장내 세균 감소는 부차적이다."
+  },
+  {
+   "id": "paper-2026-1079",
+   "type": "paper",
+   "unit": "",
+   "topic": "Structural Biology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Acta crystallographica. Section D, Structural biology",
+   "confidence": "medium",
+   "date": "2026-12-17",
+   "path": "content/papers/2026/2026-12-17_paper-2026-1079_revisiting_the_threshold_of_sulfur_sad_de_novo_structure_det.md",
+   "snippet": "Title Revisiting the threshold of sulfur SAD: de novo structure determination at 0.4% Bijvoet diffraction ratio Authors Zhou Dayong, Chen Lirong, Rose John P, Wang Bi Cheng Journal / DOI Acta crystallographica. Section D, Structural biology",
+   "text": "Structural Biology scraped pubmed PubMed / Acta crystallographica. Section D, Structural biology Title Revisiting the threshold of sulfur SAD: de novo structure determination at 0.4% Bijvoet diffraction ratio Authors Zhou Dayong, Chen Lirong, Rose John P, Wang Bi Cheng Journal / DOI Acta crystallographica. Section D, Structural biology · DOI: 10.1107/S2059798326012428 · PMID: 43196322 https://pubmed.ncbi.nlm.nih.gov/43196322/ Abstract Sulfur single wavelength anomalous diffraction (S SAD) enables the de novo elucidation of macromolecular structures by exploiting sulfur's intrinsic anomalous scattering, thereby reducing potential model bias towards pre existing structures. Nonetheless, challenges may often arise when the S SAD signal is very weak. This investigation reports the structure determination of a 116 residue reactive intermediate deaminase protein containing only a single detectable cysteine residue. We used our in house X ray source (λ = 1.5418 Å), which results in a Bijvoet diffraction ratio as low as 0.4%. We focus on individual crystals, each exposed to a relatively low dose of 1 1.5 MGy, to understand the challenges and identify potential solutions. We also compared our experimentally phased S SAD structure with the AlphaFold guided molecular replacement model. The S SAD phasing threshold has now been significantly reduced compared with previous estimates. We believe that the S SAD method can now be extended to complement other techniques for structure determination using most accessible X rays, including in house sources. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1078",
+   "type": "paper",
+   "unit": "",
+   "topic": "Surgery",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Global spine journal",
+   "confidence": "medium",
+   "date": "2026-12-17",
+   "path": "content/papers/2026/2026-12-17_paper-2026-1078_predictive_factors_for_persistent_postoperative_coronal_imba.md",
+   "snippet": "Title Predictive Factors for Persistent Postoperative Coronal Imbalance and Distal Adding On in Lenke 5C Adolescent Idiopathic Scoliosis With the Lowest Instrumented Vertebra at L3 Authors Kwan Mun Keong, Lee Sin Ying, Leong Amanda Weng Yee",
+   "text": "Surgery scraped pubmed PubMed / Global spine journal Title Predictive Factors for Persistent Postoperative Coronal Imbalance and Distal Adding On in Lenke 5C Adolescent Idiopathic Scoliosis With the Lowest Instrumented Vertebra at L3 Authors Kwan Mun Keong, Lee Sin Ying, Leong Amanda Weng Yee, Wong Rosalind Huey Yin, Chandirasegaran Saturveithan, Chiu Chee Kidd, Chan Chris Yin Wei Journal / DOI Global spine journal · DOI: 10.1177/21925682261517735 · PMID: 43197814 https://pubmed.ncbi.nlm.nih.gov/43197814/ Abstract Study DesignRetrospective study.ObjectivesTo identify radiographic factors associated with persistent postoperative coronal imbalance (PCI) and distal adding on (AO) in patients with Lenke 5C AIS, with L3 as the lowest instrumented vertebra (LIV).MethodsThe α angle was defined as the LIV tilt angle measured on preoperative supine RIGHT side bending radiograph (x angle), adjusted for pelvic obliquity (PO) (α = x + PO). To obtain the adjusted α angle, negative α angles (leftward inclination) were retained, whereas positive α angles (rightward inclination) were adjusted to 0°. A 2° to 3° negative adjustment was applied to the adjusted α angle to determine the target intraoperative LIV tilt angle. Outcome subgroup analyses compared the persistent PCI and coronally balanced groups, and the distal AO and non AO groups. Logistic regression analyses were performed to identify the predictive factors for persistent PCI and distal AO.ResultsThe overall incidence of PCI at final follow up was 12.0% (n=6/50) whereas distal AO was 10.0% (n=5/50). The adjusted ⍺ angle was an independent predictor of PCI (OR=0.463; 95% CI: 0.263 0.817; p=0.008), whereas lower preoperative thoracic kyphosis (T5 T12) was an independent predictor of distal AO (OR=0.860; 95% CI: 0.767 0.963; p=0.009). Patients with PCI had a more negative adjusted ⍺ angle ( 8.0 [ 10.8 5.0]°) than the coronally balanced group ( 0.5 [ 3.0 0.0]°) (p<0.001).ConclusionLenke 5C AIS patients with a more negative adjusted ⍺ angle (greater leftward inclination) had approximately 2.2 fold higher odds of developing persistent PCI. In addition, lower preoperative thoracic kyphosis was associated with higher odds of distal AO. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1077",
+   "type": "paper",
+   "unit": "",
+   "topic": "Laboratory Medicine",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / EFORT open reviews",
+   "confidence": "medium",
+   "date": "2026-12-17",
+   "path": "content/papers/2026/2026-12-17_paper-2026-1077_elbow_injuries_in_young_throwers_a_critical_analysis_of_eval.md",
+   "snippet": "Title Elbow injuries in young throwers: a critical analysis of evaluation, treatment, and prevention Authors Ellis Henry B, Masquijo J Javier, Arvesen John E, Wilson Philip L Journal / DOI EFORT open reviews · DOI: 10.1530/EOR 2026 0027 · P",
+   "text": "Laboratory Medicine scraped pubmed PubMed / EFORT open reviews Title Elbow injuries in young throwers: a critical analysis of evaluation, treatment, and prevention Authors Ellis Henry B, Masquijo J Javier, Arvesen John E, Wilson Philip L Journal / DOI EFORT open reviews · DOI: 10.1530/EOR 2026 0027 · PMID: 43197641 https://pubmed.ncbi.nlm.nih.gov/43197641/ Abstract Understanding the unique ossification patterns and radiographic appearance of the skeletally immature elbow is key to ensuring diagnostic accuracy and avoiding common pitfalls. Rising injury rates in overhead athletes are directly linked to increased competitive pressure and the modern trend toward early single sport specialization. Differentiating between chronic overuse syndromes, such as medial epicondyle apophysitis, and acute traumatic events is essential for guiding appropriate intervention. A systematic evaluation framework allows surgeons to distinguish between normal developmental variations and true pathology in the adolescent joint. Prioritizing pediatric specific treatment protocols and proactive prevention strategies is vital to minimize long term morbidity and facilitate a safe return to sport. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1076",
+   "type": "paper",
+   "unit": "",
+   "topic": "Hematology-Oncology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Blood advances",
+   "confidence": "medium",
+   "date": "2026-12-17",
+   "path": "content/papers/2026/2026-12-17_paper-2026-1076_identifying_barriers_to_clinical_trial_enrollment_for_pediat.md",
+   "snippet": "Title Identifying barriers to clinical trial enrollment for pediatric relapsed or refractory hematologic malignancies Authors Kurtz Kristen J, Ma Erica, Chi Yueh Yun, Malvar Jemily, Tan Yi Juin, Schafer Eric, Pauly Melinda, Kaplan Joel, et ",
+   "text": "Hematology-Oncology scraped pubmed PubMed / Blood advances Title Identifying barriers to clinical trial enrollment for pediatric relapsed or refractory hematologic malignancies Authors Kurtz Kristen J, Ma Erica, Chi Yueh Yun, Malvar Jemily, Tan Yi Juin, Schafer Eric, Pauly Melinda, Kaplan Joel, et al. Journal / DOI Blood advances · DOI: 10.1182/bloodadvances.2026021573 · PMID: 43197991 https://pubmed.ncbi.nlm.nih.gov/43197991/ Abstract Outcomes for de novo hematologic malignancies in children have improved significantly over the past 50 years. However, survival following relapsed or refractory (r/r) disease remains poor. The Therapeutic Advances in Childhood Leukemia & Lymphoma (TACL) consortium conducts early phase clinical trials for pediatric r/r hematologic malignancies and maintains an electronic Screening Log to identify enrollment gaps. We interrogated the TACL Screening Log to analyze rate of enrollment onto therapeutic trials and identify reasons for non enrollment. A total of 895 unique patients from 33 pediatric academic institutions were screened for enrollment on therapeutic trials from 2021 to 2023 with 1115 total screens. The rate of enrollment on any r/r clinical trial was 15% (132/895 total patients) and 12% of total screens (132/1115). Similar enrollment rates were observed for children (13%) and adolescents aged ≥15 years (11%). Enrollment was lower among patients with r/r Philadelphia chromosome (Ph)+ ALL (6%, 2/35), Hodgkin lymphoma (HL) (0%, 0/33) or non Hodgkin lymphomas (NHL) (0%, 0/52) when compared to B cell acute lymphoblastic leukemia (B ALL; 13%, 79/605), T cell acute lymphoblastic leukemia (T ALL; 11%, 7/65) and acute myeloid leukemia (AML; 15%, 48/315). Enrollment rates were also low for leukemia patients with isolated extramedullary disease (2%, 2/99) and those with Down Syndrome (3%, 1/34). The most common reasons for non enrollment on TACL trials were unavailability of disease appropriate TACL trial (47%), eligibility restrictions (23%) and physician or family preference (25%). Identification of these modifiable reasons will facilitate efforts to improve clinical trial accessibility, leading to new therapeutic developments for this population. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1075",
+   "type": "paper",
+   "unit": "",
+   "topic": "Nephrology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / The Journal of organic chemistry",
+   "confidence": "medium",
+   "date": "2026-12-17",
+   "path": "content/papers/2026/2026-12-17_paper-2026-1075_regioselective_deacetylation_of_diverse_peracetylated_c_glyc.md",
+   "snippet": "Title Regioselective Deacetylation of Diverse Peracetylated C Glycopyranosides by Organoboron Dichlorides (RBCl2, R = Ph, n Hexyl and c Hexyl) Authors Khan Maaz, Lv Jun, Cheng Xinqiang, Chen Shuangyuan, Khan Taimur, Huang Yishu, Khan Momin,",
+   "text": "Nephrology scraped pubmed PubMed / The Journal of organic chemistry Title Regioselective Deacetylation of Diverse Peracetylated C Glycopyranosides by Organoboron Dichlorides (RBCl2, R = Ph, n Hexyl and c Hexyl) Authors Khan Maaz, Lv Jun, Cheng Xinqiang, Chen Shuangyuan, Khan Taimur, Huang Yishu, Khan Momin, Wu Qingqing, et al. Journal / DOI The Journal of organic chemistry · DOI: 10.1021/acs.joc.6c01947 · PMID: 43197587 https://pubmed.ncbi.nlm.nih.gov/43197587/ Abstract Inspired by our earlier work on BCl3 mediated regioselective deacetylation of deoxy C glucosides, three organoboron dichlorides, namely, PhBCl2 (B1), n hexylBCl2 (B2), and c hexylBCl2 (B3), were developed as novel Lewis acids for regioselective deacetylation of diverse C glycopyranosides. Compared with BCl3, the organic substituents attached to the boron atom in B1 B3 lowered their deacetylating activity by exerting steric and electronic influences on the Lewis acidity. In general, B1 B3 offered a wider substrate scope (both deoxy and normal sugars), improved yields, and more regioisomers compared with BCl3, in particular for peracetylated 6 deoxy C glucosides and peracetylated natural C glycosides (without deoxygenation). The synthetic utility of these organoboron dichlorides in regioselective deacetylation was demonstrated by (i) the synthesis of an investigational SGLT2 inhibitor 6 deoxydapagliflozin (tianagliflozin) by an alternative synthetic route involving B1 mediated regioselective deacetylation of 6 OAc in a peracetylated C glucopyranoside moiety and (ii) the synthesis of some rare sugars containing amino, azide, and triazole moieties. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1074",
+   "type": "paper",
+   "unit": "",
+   "topic": "Cardiology",
+   "subtopic": "",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Neurology",
+   "confidence": "medium",
+   "date": "2026-12-17",
+   "path": "content/papers/2026/2026-12-17_paper-2026-1074_stroke_and_survival_outcomes_in_patients_with_lymphoma_a_nat.md",
+   "snippet": "Title Stroke and Survival Outcomes in Patients With Lymphoma: A Nationwide Population Based Cohort Study Authors Kang Danbee, Kang Hyunwoo, Park Juwon, Yoon Sang Eun, Kim Won Seog, Shin Dong Wook, Seo Woo Keun, Kim Seok Jin Journal / DOI Ne",
+   "text": "Cardiology scraped pubmed PubMed / Neurology Title Stroke and Survival Outcomes in Patients With Lymphoma: A Nationwide Population Based Cohort Study Authors Kang Danbee, Kang Hyunwoo, Park Juwon, Yoon Sang Eun, Kim Won Seog, Shin Dong Wook, Seo Woo Keun, Kim Seok Jin Journal / DOI Neurology · DOI: 10.1212/WNL.0000000000218891 · PMID: 43197980 https://pubmed.ncbi.nlm.nih.gov/43197980/ Abstract BACKGROUND AND OBJECTIVES: Stroke is an important cardiovascular complication in patients with cancer, but its burden and prognostic impact in lymphoma remain unclear. We evaluated stroke incidence, factors associated with new onset stroke, and mortality according to stroke timing relative to lymphoma diagnosis. METHODS: We conducted a nationwide population based cohort study using the Korean National Health Insurance Service database linked to cancer registry and mortality data. Patients newly diagnosed with lymphoma from 2015 through 2021 were classified as having no stroke, remote stroke history, peridiagnosis stroke within 6 months before lymphoma diagnosis, or new onset stroke after diagnosis. Stroke was defined as ischemic stroke (ICD 10 I63) or hemorrhagic stroke (I60 to I62) accompanied by brain CT or MRI. New onset stroke was modeled as a time varying exposure. Cox proportional hazards models were used for mortality and incident stroke, with death before stroke additionally accounted for using Fine Gray competing risk models. RESULTS: Among 29,631 patients, the mean age was 56.4 years (SD, 18.4), and 40.5% were women. Overall, 1,441 had remote stroke history, 381 had peridiagnosis stroke, and 929 developed new onset stroke after lymphoma diagnosis. During the first 6 months after lymphoma diagnosis, 326 strokes occurred, corresponding to 2.57 per 100 person years (95% CI 2.29 2.86), compared with 1.08 per 100 person years during months 6 12. During a median follow up of 2.7 years, 10,260 deaths occurred. New onset stroke was associated with higher all cause mortality (adjusted HR, 2.28; 95% CI 2.06 2.52), cancer related mortality (adjusted HR, 2.06; 95% CI 1.84 2.31), and stroke related mortality (adjusted HR, 42.60; 95% CI 23.30 77.60). Older age, hypertension, diabetes, atrial fibrillation, myocardial infarction, peripheral artery disease, and radiation therapy were associated with new onset stroke. DISCUSSION: New onset stroke occurred most frequently early after lymphoma diagnosis and was associated with higher subsequent mortality. These findings suggest that attention to established vascular risk factors may be particularly relevant during early lymphoma care, although causal interpretation is limited by the observational design. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
   },
   {
    "id": "cn.neuro.fatigue.focused-evaluation-limited-labs",

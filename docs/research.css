@@ -113,3 +113,15 @@
   .rs-hero{padding:14px}
   .rs-box{padding:13px}
 }
+#gapDesk{padding-block:10px;overflow-wrap:anywhere}
+#gapDesk summary{cursor:pointer;color:var(--accent);font-weight:700;padding:10px 0}
+#gapDesk select{max-width:100%;min-height:40px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+#gapDesk .rs-focused{border-left:4px solid var(--accent)}
+#gapDesk article{line-height:1.55}
+#gapDesk textarea{margin:10px 0}
+.rs-molecules{padding:10px 0}
+.rs-molecules summary{font-weight:600;cursor:pointer}
+.rs-molecules label{display:block;margin:6px 0}
+.rs-molecules input{display:block;width:100%;padding:8px;background:var(--surface);color:var(--ink);border-radius:8px;border:1px solid var(--line)}
+.rs-molecules input[aria-invalid="true"]{border-color:var(--warn)}
+.rs-detection{padding:10px;border-left:4px solid var(--accent);background:var(--accent-soft)}

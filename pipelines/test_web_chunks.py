@@ -32,6 +32,26 @@ def _recs():
     ]
 
 
+class PaperIndexes(unittest.TestCase):
+    def test_paper_workflows_refresh_both_indexes(self):
+        for name in ("scrape-papers.yml", "landmark-papers.yml"):
+            y = (ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")
+            self.assertRegex(y, r"python pipelines/export_concepts_web\.py\s+python pipelines/export_search_web\.py\s")
+            add = next(line.split() for line in y.splitlines() if line.strip().startswith("git add content/papers"))
+            for path in ("docs/search-index.js", "docs/whatsnew-index.js"):
+                self.assertIn(path, add)
+
+    def test_paper_ids_match_even_at_equal_counts(self):
+        from export_search_web import check_paper_ids
+        papers = [{"id": "A"}, {"id": "B"}]
+        sky = {"nodes": [dict(p, kind="paper") for p in papers] + [{"kind":"lens"}]}
+        idx = {"docs": [dict(p, type="paper") for p in reversed(papers)]}
+        self.assertEqual(check_paper_ids(papers, sky, idx, idx), 2)
+        for docs in ([], [idx["docs"][0]]*2):
+            with self.assertRaises(ValueError):
+                check_paper_ids(papers, sky, idx, {"docs":docs})
+
+
 class Chunks(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())

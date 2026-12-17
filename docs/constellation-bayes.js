@@ -62,6 +62,49 @@ var MEDKOS_CZ_BAYES = (function () {
     var first = updateTest(prior, test1, result1);
     return { post1:first, post2:first === null ? null : updateTest(first, test2, result2) };
   }
+  var stages = ["chief_complaint_history","physical_exam","ddx_ranking","test_selection",
+                "post_test_update","diagnosis_treatment_feedback"];
+  function startClinicalCase(pilot) {
+    return {pilot:pilot,step:stages[0],probability:probability(pilot.prior),history:[],cost:0,
+            invasive:false,unnecessary:false,done:false};
+  }
+  // 문진과 진찰에 별도 우도비가 주어지지 않아 모형의 기준값은 검사를 고를 때까지 유지한다.
+  function advanceClinicalCase(state,answer) {
+    var i = state.history.length, p = state.probability, pilot = state.pilot;
+    if (state.done || state.step !== stages[i] || answer.step !== state.step) throw new RangeError("단계 순서 오류");
+    var estimate = probability(answer.estimate);
+    var next = Object.assign({},state);
+    if (i === 2) {
+      if (![0,1].includes(answer.rank)) throw new RangeError("우선 감별을 고르세요.");
+      next.rank = answer.rank;
+    }
+    if (i === 3) {
+      if (!Number.isInteger(answer.test) || !pilot.tests[answer.test]) throw new RangeError("검사를 고르세요.");
+      var t = pilot.tests[answer.test], ratios = likelihoodRatios(t.sens,t.spec);
+      next.test = answer.test;
+      next.lr = t.positive ? ratios.lrPos : ratios.lrNeg;
+      next.probability = bayesUpdate(p,next.lr);
+      if (next.probability == null) throw new RangeError("관찰할 수 없는 결과입니다.");
+      next.cost = t.cost;
+      next.invasive = t.invasive;
+      // 같은 결과를 한 번 더 요청해도 독립 근거가 아니다. 비용과 부담만 더한다.
+      next.duplicate = answer.repeat === true;
+      if (next.duplicate) next.cost += t.cost;
+      var limits = decisionThresholds(pilot.benefit,pilot.harm,t.cost,p,t.sens,t.spec);
+      next.unnecessary = next.duplicate || limits.zone !== "test-or-abstain";
+    }
+    if (i === 5) {
+      if (!["no-treat","test-or-abstain","treat"].includes(answer.decision)) throw new RangeError("판단을 고르세요.");
+      next.decision = answer.decision;
+      next.zone = decisionThresholds(pilot.benefit,pilot.harm,pilot.tests[0].cost,p).zone;
+      next.done = true;
+    }
+    next.history = state.history.concat({step:state.step,estimate:estimate,reference:p,error:Math.abs(estimate-p)});
+    next.step = stages[i+1] || null;
+    return next;
+  }
+
+
   /* </cz-bayes-core> */
 
   function percent(p) {
@@ -168,6 +211,116 @@ var MEDKOS_CZ_BAYES = (function () {
     { name:"패혈증·내성균", title:"패혈증 · 다제내성균 가능성과 경험적 항생제 선택의 불확실성",
       priors:[["낮은 유병률",6],["높은 유병률",35]], tests:["내성균 위험 선별","신속 분자진단"], values:[75,68,94,94], utility:[12,7,0.48] }
   ];
+  // 기존 교육용 랩의 가상 검사 성능·효용만 재사용한다. 임상 권고와 구별한다.
+  function clinicalPilots() {
+    return [
+      {watch:"심방세동",other:"동부정맥",history:"간헐적으로 두근거려 웨어러블 기록을 확인하러 왔습니다.",
+       exam:"맥박의 간격이 불규칙합니다.",results:[true,false],invasive:[false,false],
+       review:"cn.cardio.palpitations.arrhythmia-evaluation"},
+      {watch:"폐색전증",other:"폐렴",history:"갑자기 숨이 차고 숨을 들이쉴 때 통증이 있습니다.",
+       exam:"호흡이 빠르고 한쪽 종아리에 부종이 보입니다.",results:[false,true],invasive:[true,true],
+       review:"cn.pulm.pulmonary-embolism.intermediate-high-risk-management"},
+      {watch:"급성 심근 손상",other:"흉벽 통증",history:"가슴을 누르는 듯한 통증으로 응급실에 왔습니다.",
+       exam:"흉벽을 눌러도 같은 통증이 재현되지 않습니다.",results:[true,true],invasive:[true,true],
+       review:"cn.cardio.ischemic-ecg-localization.culprit-artery"}
+    ].map(function (pilot,i) {
+      var s = scenarios[i];
+      return Object.assign(pilot,{name:s.name,prior:s.priors[1][1]/100,benefit:s.utility[0],harm:s.utility[1],
+        tests:s.tests.map(function (name,k) {
+          return {name:name,sens:s.values[2*k]/100,spec:s.values[2*k+1]/100,positive:pilot.results[k],
+                  cost:s.utility[2],invasive:pilot.invasive[k]};
+        })});
+    });
+  }
+  function mountClinicalSimulator(container,catalog) {
+    var pilots = clinicalPilots(), state, selected = 0;
+    var titles = ["주호소와 병력","신체 진찰","감별 우선순위","검사 선택","검사 후 확률","진단·치료 판단"];
+    var decisions = {"no-treat":"치료 보류","test-or-abstain":"추가 확인","treat":"치료 선택"};
+    var form = container.querySelector("form"), pick = container.querySelector("select");
+    pilots.forEach(function (p,i) { pick.add(new Option(p.name,i)); });
+    function add(tag,text) {
+      var child = document.createElement(tag);
+      child.textContent = text;
+      form.appendChild(child);
+      return child;
+    }
+    function choice(key,entries) {
+      var select = add("select","");
+      select.name = key;
+      select.setAttribute("aria-label",titles[state.history.length]);
+      Object.entries(entries).forEach(function (entry) { select.add(new Option(entry[1],entry[0])); });
+    }
+    function render() {
+      var p = state.pilot, i = state.history.length;
+      form.replaceChildren();
+      var heading = add("h3",state.done ? "판단 과정 돌아보기" : (i+1) + "/6 · " + titles[i]);
+      heading.tabIndex = -1;
+      if (container.open) heading.focus();
+      add("p",p.history + (i ? " " + p.exam : ""));
+      if (state.done) {
+        var list = add("ol","");
+        state.history.forEach(function (h,k) {
+          var line = document.createElement("li");
+          line.textContent = titles[k] + " · 내 추정 " + percent(h.estimate) + " / 모형 " + percent(h.reference) +
+            " · 차이 " + (h.error*100).toFixed(1) + "%p";
+          list.appendChild(line);
+        });
+        add("p","우선 감별 " + [p.watch,p.other][state.rank] + " · " + p.watch + " 모형 확률 " + percent(state.probability));
+        add("p","내 선택 " + decisions[state.decision] + " · 가상 효용 모형 " + decisions[state.zone] +
+          " (추가 확인은 완전한 검사로 가정)");
+        add("p","상대 비용 " + state.cost.toFixed(2) + " · " + (state.invasive ? "채혈·조영 등 신체 부담 있음" : "비침습") +
+          (state.duplicate ? " · 중복 검사에 비용만 추가하고 우도비를 중복 적용하지 않았습니다." :
+           state.unnecessary ? " · 가상 효용상 추가 검사의 이득이 없습니다." : " · 가상 효용상 검사 이득이 있습니다."));
+        var node = catalog.get(p.review);
+        if (node) add("a","성좌에서 복습 · " + node.title).href = "constellation.html#scope=study&node=" + encodeURIComponent(node.id);
+        return;
+      }
+      add("p","추정 대상 · " + p.watch + " / 가상 사전확률 " + percent(p.prior) +
+        " · 문진·진찰에는 별도 우도비를 두지 않습니다.");
+      if (i === 2) choice("rank",[p.watch + " 우선",p.other + " 우선"]);
+      if (i === 3) {
+        choice("test",p.tests.map(function (t) {
+          return t.name + " · 가상 비용 " + t.cost + (t.invasive ? " · 신체 부담 있음" : " · 비침습");
+        }));
+        var repeat = document.createElement("input");
+        repeat.name = "repeat"; repeat.type = "checkbox";
+        add("label"," 동일 결과 재요청").prepend(repeat);
+      }
+      if (i >= 4) {
+        var t = p.tests[state.test];
+        add("p",t.name + (t.positive ? " 양성 · LR+ " : " 음성 · LR− ") + state.lr.toPrecision(3) +
+          " · 민감도 " + percent(t.sens) + " · 특이도 " + percent(t.spec));
+        add("p","사후 오즈 = 사전확률 / (1 − 사전확률) × 우도비");
+      }
+      if (i === 5) {
+        add("p","모형의 사후확률 " + percent(state.probability) + " · 가상 이득 " + p.benefit + " / 손실 " + p.harm);
+        choice("decision",decisions);
+      }
+      var prob = document.createElement("input");
+      prob.type = "number"; prob.name = "estimate"; prob.min = 0; prob.max = 100; prob.step = "any"; prob.required = true;
+      add("label","현재 추정 확률(%) ").appendChild(prob);
+      add("button",i === 5 ? "피드백 보기" : "다음 단계").type = "submit";
+    }
+    function reset() {
+      selected = Number(pick.value);
+      state = startClinicalCase(pilots[selected]);
+      render();
+    }
+    form.onsubmit = function (e) {
+      e.preventDefault();
+      if (state.done) return;
+      var data = new FormData(form);
+      state = advanceClinicalCase(state,{step:state.step,estimate:Number(data.get("estimate"))/100,
+        rank:Number(data.get("rank")),test:Number(data.get("test")),repeat:data.has("repeat"),decision:data.get("decision")});
+      render();
+    };
+    pick.onchange = reset;
+    container.querySelector("[data-restart]").onclick = reset;
+    container.hidden = false;
+    reset();
+  }
+
+
   function mount(dialog, track, catalog) {
     function el(id) { return dialog.querySelector("#bz"+id); }
     if (catalog) ["02", "05", "15", "20", "27", "36"].forEach(function (num) {
@@ -275,6 +428,7 @@ var MEDKOS_CZ_BAYES = (function () {
       dialog.scrollTop = 0;
     };
   }
-  return { likelihoodRatios:likelihoodRatios, bayesUpdate:bayesUpdate, entropyBits:entropyBits, infoGainBits:infoGainBits,
+  return { startClinicalCase:startClinicalCase, advanceClinicalCase:advanceClinicalCase, mountClinicalSimulator:mountClinicalSimulator,
+    likelihoodRatios:likelihoodRatios, bayesUpdate:bayesUpdate, entropyBits:entropyBits, infoGainBits:infoGainBits,
     sequentialUpdate:sequentialUpdate, decisionThresholds:decisionThresholds, decisionZone:decisionZone, mount:mount };
 })();

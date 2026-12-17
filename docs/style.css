@@ -1252,3 +1252,22 @@ a.ink-open-btn{display:inline-block; text-decoration:none; padding:7px 12px; bor
   .paper-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
   .paper-grid .paper:has(details[open]){grid-column:1 / -1}
 }
+/* 근거 검증 */
+.ev-page{max-width:var(--page-w);margin:auto;padding:0 14px 40px;overflow-wrap:anywhere}
+.ev-tabs{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.ev-tabs [aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.ev-page article h2{font-size:1.12rem;margin:14px 0 10px}
+.ev-page article p{margin:6px 0;line-height:1.6}
+.ev-page details{margin:12px 0;cursor:pointer}
+.ev-page li{border-left:2px solid var(--accent-border);padding:5px 8px}
+.ev-badge{font-size:.84rem;background:var(--surface);border-radius:6px;padding:4px 8px}
+.ev-pending{background:var(--warn-soft);color:var(--warn-ink)}
+.ev-diff{padding:8px;background:var(--surface);border-radius:8px}
+#evCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px;align-items:start;margin:14px 0}
+#evCards .card{min-width:0;width:100%;margin:0}
+#czSimulator{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;line-height:1.6}
+#czSimulator summary{color:var(--accent-ink);padding:6px 0}
+#czSimulator input,#czSimulator select{font:inherit;padding:8px;max-width:100%;border-radius:8px;border:1px solid var(--border-strong);color:var(--ink);background:var(--card)}
+#czSimulator form{display:grid;gap:8px;justify-items:start;overflow-wrap:anywhere}
+#czSimulator form p,#czSimulator ol{margin:0}
+#czSimulator form button{background:var(--accent);color:var(--on-accent)}

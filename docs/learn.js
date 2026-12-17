@@ -142,6 +142,9 @@ const LEARN = (() => {
     return out.slice(0, 4);
   }
   function keyOf(q) { return q && q.objective ? q.objective : "q:" + (q && q.id); }
+  function reviewKey(e) {
+    return e.objective || (e.qid ? ((qById(e.qid) || {}).objective || "q:" + e.qid) : null);
+  }
   function letterOf(i) { return "ABCDE"[i] || ""; }
 
   /* ---------- 상태 계산(기록에서만) ---------- */
@@ -159,7 +162,7 @@ const LEARN = (() => {
       // 문항 오류 신고(flag suspect)는 문항에 대한 기록이지 내 학습의 증거가 아니다 — 상태 계산에서 통째로 뺀다(learning_log.py 와 같다)
       if (e.kind === "flag" && e.flag === SUSPECT) return;
       // 기록의 objective 는 푼 순간의 값이다 — 정리본이 나중에 생긴 문항은 지금의 목표로 모은다(learning_log.py 와 같은 규칙)
-      const key = e.objective || (e.qid ? ((qById(e.qid) || {}).objective || "q:" + e.qid) : null);
+      const key = reviewKey(e);
       if (!key) return;
       const s = get(key);
       s.lastT = e.t > s.lastT ? e.t : s.lastT;
@@ -234,7 +237,7 @@ const LEARN = (() => {
     const out = {};
     load().slice().sort((a, b) => String(a.t).localeCompare(String(b.t)) || String(a.eid).localeCompare(String(b.eid))).forEach((e) => {
       if (e.kind !== "answer") return;
-      const key = e.objective || (e.qid ? ((qById(e.qid) || {}).objective || "q:" + e.qid) : null);
+      const key = reviewKey(e);
       if (!key) return;
       const day = e.day || kstDay(e.t);
       const r = out[key];
@@ -764,11 +767,17 @@ const LEARN = (() => {
     return h >>> 0;
   }
   function quizOptions(c, i) {
-    const ans = String(c.checks[i].a), key = String(c.id) + "#" + i, seen = {};
+    const ans = String(c.checks[i].a), key = String(c.id) + "#" + i, seen = Object.create(null);
     seen[ans] = 1;
     c.checks.forEach((k) => { seen[String(k.a)] = 1; });          // 같은 정리본의 다른 답은 쓰지 않는다(지우기로 풀린다)
     let pool = [];
-    (c.checks[i].d || []).forEach((x) => { const t = String(x); if (t && !seen[t]) { seen[t] = 1; pool.push({ t }); } });
+    (c.checks[i].d || []).forEach((x) => {
+      const t = typeof x === "string" ? x : x && !x.needs_human_review && x.text;
+      if (t && !seen[t]) {
+        seen[t] = 1;
+        pool.push({ t, trap_type: x.trap_type, rationale: x.rationale });
+      }
+    });
     pool = pool.slice(0, 3);
     if (pool.length < 3) {
       const far = (t) => (Math.abs(t.length - ans.length) > Math.max(12, ans.length * 0.6) ? 1 : 0);      // 길이로 답이 드러나지 않게 비슷한 길이 먼저
@@ -782,13 +791,41 @@ const LEARN = (() => {
       ext.sort((a, b) => a.other - b.other || a.far - b.far || a.s - b.s);
       pool = pool.concat(ext.slice(0, 3 - pool.length));
     }
-    const opts = pool.map((x) => ({ t: x.t, ok: false }));
+    const opts = pool.map((x) => ({ t: x.t, ok: false, trap_type:x.trap_type, rationale:x.rationale }));
+    opts.quality = pool.filter(x => x.other === undefined).length === 3 ? "authored" :
+      pool.some(x => x.other === undefined) ? "hybrid" : "borrowed";
     opts.splice(qzHash(key + "@") % (opts.length + 1), 0, { t: ans, ok: true });
     return opts;
+  }
+  const trapLabels = { similar_disease:"유사 질환", wrong_indication:"적응증 혼동",
+    wrong_workup_order:"검사 순서", patient_condition_shift:"환자 조건 변화" };
+  function showTraps(wrap,opts) {
+    opts.forEach((option,j) => {
+      if (!option.rationale || !trapLabels[option.trap_type]) return;
+      const box = document.createElement("p"), badge = document.createElement("span");
+      badge.className = "ev-badge";
+      badge.textContent = QZ_NUM[j] + " " + trapLabels[option.trap_type];
+      box.append(badge," " + option.rationale);
+      wrap.appendChild(box);
+    });
   }
   const QZ_NUM = ["①", "②", "③", "④"];
   // 절의 이름표(data-bk) — 필기장은 절 제목으로 필기를 붙들어 둔다. 제목을 바꿔도 전에 쓴 필기가 이 절에 남도록 옛 이름을 그대로 준다.
   const CHECKS_KEY = "30초 구술 체크 — 소리 내어 답해 보고 ";
+  function quizQuestion(c,i) {
+    if (!c || !c.checks || !c.checks[i] || c.checks[i].needs_human_review) return null;
+    const opts = quizOptions(c,i);
+    if (opts.length !== 4) return null;
+    return {
+      id:c.id + "#check-" + i, objective:c.id, src:"concept", isCheck:true, qversion:c.version || 1,
+      subject:c.topic, conceptTitle:c.title, question:c.checks[i].q, quality:opts.quality,
+      options:opts.map(o => o.t), answer:opts.findIndex(o => o.ok)+1,
+      explanationItems:[{k:"인출 확인",v:c.checks[i].a}].concat(opts.flatMap((o,j) => o.rationale ?
+        [{k:QZ_NUM[j]+" "+trapLabels[o.trap_type],v:o.rationale}] : []))
+    };
+  }
+
+
   function quizHtml(c) {
     return `<div class="cn-checks" data-bk="${CHECKS_KEY}"><div class="cn-sec">30초 퀴즈 — 맞는 답을 톡 쳐서 고르세요<span class="qz-score" data-qz-score></span></div>`
       + c.checks.map((k, i) => `<div class="qz" data-qz-i="${i}"><div class="qz-q">Q${i + 1}. ${escapeHtml(k.q)}</div><div class="qz-opts">`
@@ -880,6 +917,7 @@ const LEARN = (() => {
         const ij = el.getAttribute("data-qz").split(":").map(Number), opts = quizOptions(c, ij[0]);
         const ok = !!(opts[ij[1]] && opts[ij[1]].ok);
         wrap.classList.add("done");
+        showTraps(wrap,opts);
         el.classList.add(ok ? "ok" : "no", "pick");
         if (!ok) { const right = wrap.querySelectorAll(".qz-opt")[opts.findIndex((o) => o.ok)]; if (right) right.classList.add("ok"); }
         add({ kind: "check", objective: c.id, idx: ij[0], result: ok ? "ok" : "miss", phase: phaseFor(c.id) });
@@ -1177,5 +1215,6 @@ const LEARN = (() => {
     onAnswer, onVariantAnswer, wrongPanelHtml, flagRowHtml, bind, renderConcept, renderReviewList, exportJson, importJson,
     syncLearning, learnSyncState, states, schedule, dueKeys, pickRetest, reviewSteps, load, concept, STATUS, flagsOf, setFlag,
     reportHtml, bindReport, suspectOf, REPORT_WHY,
+    quizQuestion,
     readCount, markRead, wrongCases, quizOptions };
 })();

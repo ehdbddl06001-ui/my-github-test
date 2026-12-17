@@ -92,11 +92,12 @@
     const today = o.today || we;
     const current = today >= ws && today <= we;
     const refEnd = today < we ? (today < ws ? pe : today) : we;      // 그 주에서 지금까지 온 마지막 날
-    const Q = {}, objOf = {}, subjByObj = {};
+    const Q = {}, objOf = Object.assign(Object.create(null), o.qidMap), subjByObj = {};
     (questions || []).forEach((q) => {
       if (!q || !q.id || Q[q.id]) return;
       Q[q.id] = q;
-      if (q.obj) { objOf[q.id] = q.obj; if (!(q.obj in subjByObj)) subjByObj[q.obj] = q.subj || "Other"; }
+      const obj = q.obj || q.objective || objOf[q.id];
+      if (obj) { objOf[q.id] = obj; if (!(obj in subjByObj)) subjByObj[obj] = q.subj || "Other"; }
     });
     const cur = wkBucket(ws), prev = wkBucket(ps);
     const seen = new Set(), firstDay = {};

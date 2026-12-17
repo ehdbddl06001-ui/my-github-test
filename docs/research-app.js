@@ -324,17 +324,23 @@
     root.innerHTML = html;
   }
 
-  // 바구니에 논문이 있을 때만 경량 성좌 번들을 읽는다. 오프라인에서 피드만 방문한 경우 논문 캐시도 활용한다.
+  // 공백 화면과 바구니가 같은 성좌 번들을 한 번만 읽는다. 오프라인에서 논문 피드 캐시도 활용한다.
+  var gapDesk = document.getElementById("gapDesk"), gapReady = false;
   var basketLoading = false, basketIndex;
   function basketPapers() {
     return MEDKOS_BASKET.ids().map(function (pid) { return basketIndex && basketIndex.get(pid); }).filter(Boolean);
   }
   function showImport() {
     var button = document.getElementById("rsImport");
-    if (!button) return;
-    button.hidden = true;
-    if (!MEDKOS_BASKET.ids().some(function (pid) { return /^paper-\d/.test(pid); })) return;
-    if (basketIndex) {
+    if (button) button.hidden = true;
+    var needsGaps = gapDesk.open && !gapReady;
+    if (needsGaps && window.MEDKOS_CONSTELLATION) {
+      gapReady = true;
+      setupGaps(window.MEDKOS_CONSTELLATION);
+      needsGaps = false;
+    }
+    if (!needsGaps && (!button || !MEDKOS_BASKET.ids().some(function (pid) { return /^paper-\d/.test(pid); }))) return;
+    if (basketIndex && !needsGaps) {
       var n = basketPapers().length;
       button.hidden = !n;
       button.textContent = "🧺 성좌 바구니 논문 " + n + "편 가져오기";
@@ -348,10 +354,14 @@
             window.PAPERS.map(function (p) { return { id:p.id, title:p.title, date:p.date, kind:"paper" }; });
           basketIndex = new Map(nodes.filter(function (p) { return p.kind === "paper"; }).map(function (p) { return [p.id, p]; }));
           basketLoading = false;
-          showImport();
+          if (file === "constellation.js" || !gapDesk.open) showImport();
         };
         script.onerror = function () {
-          if (file === "constellation.js") { fetchCards("papers.js"); return; }
+          if (file === "constellation.js") {
+            if (gapDesk.open) document.getElementById("gapStatus").textContent = "성좌 자료를 불러오지 못했습니다. 연결 후 다시 열어 주세요.";
+            if (!button || basketIndex) { basketLoading = false; return; }
+            fetchCards("papers.js"); return;
+          }
           basketLoading = false;
           var status = document.getElementById("rsImportStatus");
           if (status) status.textContent = "바구니의 논문 정보를 불러올 수 없습니다. 연결되면 다시 시도합니다.";
@@ -361,21 +371,22 @@
       fetchCards("constellation.js");
     }
   }
-  function importPapers(id) {
+  function importPapers(id,cards,feedback) {
+    var msg = feedback || document.getElementById("rsImportStatus");
     var change;
     try {
       var state = JSON.parse(localStorage.getItem(KEY) || "{}");
-      change = MEDKOS_CZ_RESEARCH.transfer(state, { kind:"prep", id:id }, basketPapers(), new Date().toISOString());
+      change = MEDKOS_CZ_RESEARCH.transfer(state, { kind:"prep", id:id }, cards || basketPapers(), new Date().toISOString());
       if (!change || (change.added.length && !saveLocal(change.state, false))) throw new Error();
     } catch (e) {
-      document.getElementById("rsImportStatus").textContent = "트랙을 읽거나 저장하지 못했습니다.";
+      msg.textContent = "트랙을 읽거나 저장하지 못했습니다.";
       return;
     }
     if (SYNC && SYNC.touch) change.added.forEach(function (pid) {
       SYNC.touch("research", { trackId:id, paperId:pid, deleted:false });
     });
-    if (change.added.length) renderDetail(id);
-    document.getElementById("rsImportStatus").textContent = change.added.length ?
+    if (change.added.length && (!feedback || location.hash === "#" + id)) renderDetail(id);
+    (feedback || document.getElementById("rsImportStatus")).textContent = change.added.length ?
       "논문 " + change.added.length + "편을 추가했습니다." : "새로 가져올 논문이 없습니다. 기존 메모를 유지합니다.";
   }
   function renderDetail(id) {
@@ -506,6 +517,179 @@
     root.innerHTML = topBar + headCard + '<div class="rs-detail"><div class="rs-main">' + boardCard + threadHtml + '</div><aside class="rs-side">' + missionsHtml + msHtml + savedHtml + "</aside></div>";
     showImport();
   }
+
+  function setupGaps(graph) {
+    var store = MEDKOS_GAPS, rules = MEDKOS_CZ_RESEARCH, index = rules.factIndex(graph);
+    var desk = document.getElementById("gapDesk"), body = document.getElementById("gapList");
+    var status = document.getElementById("gapStatus"), filter = document.getElementById("gapFilter");
+    var cross = document.getElementById("gapCross"), start = 0, saved = {};
+    var warning = "이 기기의 연구 공백 기록을 읽거나 저장하지 못했습니다. 기존 기록은 그대로 둡니다.";
+    try { saved = store.read(); } catch (e) { status.textContent = warning; }
+    var d = graph.discoveries || {}, alerts = new Map(), gaps = new Map();
+    var onlyAlerts = document.getElementById("gapOnlyAlerts");
+    (d.researchGaps || []).forEach(function (g) { gaps.set(g.gapId,g); });
+    (d.gapResolutions || []).forEach(function (r) {
+      if (!index.by.has(r.paperId)) return;
+      if (!alerts.has(r.gapId)) alerts.set(r.gapId,[]);
+      alerts.get(r.gapId).push(r);
+      if (!gaps.has(r.gapId)) gaps.set(r.gapId,r.gap);
+    });
+    document.getElementById("gapAlertCount").textContent = alerts.size;
+    var choices = document.getElementById("gapGenomes");
+    graph.nodes.filter(function (n) { return n.kind === "genomics"; }).forEach(function (n) {
+      choices.appendChild(new Option(n.title,n.id));
+    });
+    var rows = store.merge(Array.from(gaps.values()).map(function (gap) {
+      return rules.buildGapSourcePack(index,gap);
+    }),saved);
+    var byId = new Map(rows.map(function (p) { return [p.gapId,p]; }));
+    function options(current) {
+      return Object.keys(store.labels).map(function (s) {
+        return '<option value="' + s + '"' + (s === current ? " selected" : "") + '>' + store.labels[s] + '</option>';
+      }).join("");
+    }
+    function exportsHtml() {
+      return ["md","json"].map(function (fmt) {
+        var label = fmt === "md" ? "Markdown" : "JSON";
+        return '<button type="button" data-copy="' + fmt + '">' + label + ' 복사</button>' +
+          '<button type="button" data-file="' + fmt + '">' + label + ' 저장</button>';
+      }).join("");
+    }
+    var fields = {pdbIds:"PDB",uniprotIds:"UniProt",genomicsIds:"유전체학 단원",reactomePathways:"Reactome"};
+    function molecularHtml(p) {
+      return '<details class="rs-molecules"><summary>구조·유전체·경로 자료 연결</summary>' +
+        '<p><a href="structbio.html">구조화학</a> · <a href="genomics.html">유전체학</a> · 직접 확인한 ID를 공백으로 구분해 입력하세요.</p>' +
+        Object.keys(fields).map(function (key) {
+          var ids = (p.molecularLinks || {})[key] || [];
+          return '<label>' + fields[key] + '<input data-mol="' + key + '" value="' + esc(ids.join(" ")) + '"' +
+            (key === "genomicsIds" ? ' list="gapGenomes"' : "") + '></label>';
+        }).join("") + '<div class="rs-backup-row" data-links>' + molecularUrls(p.molecularLinks) + '</div></details>';
+    }
+    function molecularUrls(slots) {
+      return Object.keys(fields).map(function (key) {
+        return ((slots || {})[key] || []).map(function (id) {
+          var url = store.molecularUrl(key,id,index.by);
+          return url ? '<a target="_blank" rel="noopener noreferrer" href="' + esc(url) + '">' + esc(id) + ' ↗</a>' : "";
+        }).join(" ");
+      }).join(" ");
+    }
+    function saveMolecules(card) {
+      var links = {};
+      for (var input of card.querySelectorAll("[data-mol]")) {
+        var key = input.dataset.mol;
+        var ids = Array.from(new Set(input.value.split(/[\s,]+/).filter(Boolean)));
+        var invalid = ids.some(function (id) { return !store.molecularUrl(key,id,index.by); });
+        input.setAttribute("aria-invalid",String(invalid));
+        if (invalid) {
+          card.querySelector('[role="status"]').textContent = fields[key] + " ID를 확인하세요. 이전 연결을 유지합니다.";
+          return false;
+        }
+        links[key] = ids;
+      }
+      if (!update(card,{molecularLinks:links})) return false;
+      card.querySelector("[data-links]").innerHTML = molecularUrls(links);
+      return true;
+    }
+    function candidates(p) {
+      return (alerts.get(p.gapId) || []).map(function (r) {
+        var paper = index.by.get(r.paperId);
+        return '<p class="rs-detection"><strong>신규 논문 연결 후보 · 원문 대조 대기</strong><br>' +
+          '<a href="constellation.html#node=' + encodeURIComponent(paper.id) + '">' + esc(paper.title) + '</a> · ' +
+          esc(r.signals.join(" · ")) + '</p>';
+      }).join("");
+    }
+
+
+    function renderCard(p) {
+      return '<article data-gap="' + p.gapId + '" class="rs-backup"><div class="rs-backup-row">' +
+        '<strong>우선순위 ' + p.gap_priority_score + (p.archived ? " · 저장본" : "") + '</strong>' +
+        (p.crossTopic ? '<span class="rs-pill main">타과목</span>' : "") + p.disconnectReasons.map(function (r) {
+          return '<span class="rs-pill">' + esc(r) + '</span>';
+        }).join("") + '</div><h3>' + esc(p.question) + '</h3><ol>' + p.anchors.map(function (n) {
+          return '<li><a href="constellation.html#node=' + encodeURIComponent(n.id) + '">' + esc(n.title) + '</a> ' +
+            esc([n.year,n.doi && "DOI " + n.doi,n.pmid && "PMID " + n.pmid].filter(Boolean).join(" · ")) + '</li>';
+        }).join("") + '</ol><p>연관 정리본 · ' + (p.relatedNotes.map(function (n) {
+          return '<a href="constellation.html#node=' + encodeURIComponent(n.id) + '">' + esc(n.title) + '</a>';
+        }).join(" · ") || "직접 연결 없음") + '</p><div class="rs-backup-row">' +
+        '<a target="_blank" rel="noopener noreferrer" href="https://pubmed.ncbi.nlm.nih.gov/?term=' + encodeURIComponent(p.pubmedQuery) + '">PubMed 검색 ↗</a>' +
+        '<a target="_blank" rel="noopener noreferrer" href="https://openalex.org/works?search=' + encodeURIComponent(p.openalexQuery) + '">OpenAlex 검색 ↗</a>' +
+        '<select aria-label="논문 준비 트랙" data-destination>' + DATA.tracks.map(function (t) {
+          return '<option value="' + esc(t.id) + '">' + esc(t.subtopic) + '</option>';
+        }).join("") + '</select><button type="button" data-send>두 논문 전달</button></div>' +
+        candidates(p) + molecularHtml(p) +
+        '<label>진행 상태 <select data-progress>' + options(p.status) + '</select></label>' +
+        '<label> 연구 메모<textarea class="rs-backup-ta" rows="2" data-note>' + esc(p.userNote) + '</textarea></label>' +
+        '<div class="rs-backup-row"><button type="button" data-save>이 기기에 저장</button>' + exportsHtml() +
+        '</div><span role="status"></span></article>';
+    }
+    function render() {
+      var list = rows.filter(function (p) {
+        return (!filter.value || p.status === filter.value) && (!cross.checked || p.crossTopic) &&
+          (!onlyAlerts.checked || alerts.has(p.gapId));
+      });
+      if (start >= list.length) start = 0;
+      body.innerHTML = '<div class="rs-backup-row"><strong>' + list.length + '개 중 ' +
+        (list.length ? start+1 : 0) + '–' + Math.min(list.length,start+4) + '</strong>' +
+        (start ? '<button type="button" data-page="-4">이전</button>' : "") +
+        (list.length > start+4 ? '<button type="button" data-page="4">다음</button>' : "") +
+        '</div>' + list.slice(start,start+4).map(renderCard).join("");
+    }
+    filter.innerHTML += options("");
+    document.getElementById("gapExports").innerHTML = "연구 진행 중 전체 " + exportsHtml();
+    onlyAlerts.onchange = filter.onchange = cross.onchange = function () { start = 0; render(); };
+    function update(article,changes) {
+      var ok = store.save(byId.get(article.dataset.gap),changes);
+      article.querySelector('[role="status"]').textContent = ok ? "이 기기에 저장했습니다." : warning;
+      return ok;
+    }
+    body.addEventListener("input",function (e) {
+      var article = e.target.closest("article");
+      if (e.target.hasAttribute("data-mol")) saveMolecules(article);
+      if (e.target.hasAttribute("data-note")) update(article,{userNote:e.target.value});
+      if (e.target.hasAttribute("data-progress")) update(article,{status:e.target.value});
+    });
+    desk.addEventListener("click",function (e) {
+      var t = e.target.closest("button");
+      if (!t) return;
+      if (t.dataset.page) { start += Number(t.dataset.page); render(); return; }
+      var card = t.closest("article"), p = card && byId.get(card.dataset.gap);
+      var msg = card ? card.querySelector('[role="status"]') : status;
+      if (t.hasAttribute("data-save")) {
+        if (!saveMolecules(card)) return;
+        update(card,{userNote:card.querySelector("textarea").value,status:card.querySelector("[data-progress]").value});
+        return;
+      }
+      if (t.hasAttribute("data-send")) {
+        var papers = p.anchors.map(function (n) { return index.by.get(n.id); });
+        if (!papers.every(function (n) { return n && n.kind === "paper"; })) { msg.textContent = "기존 자료가 목록에 없습니다."; return; }
+        importPapers(card.querySelector("[data-destination]").value,papers,msg);
+        return;
+      }
+      var fmt = t.dataset.copy || t.dataset.file;
+      if (!fmt) return;
+      var selected = p ? [p] : rows.filter(function (x) { return x.status === "active_research"; });
+      if (!selected.length) { msg.textContent = "연구 진행 중인 항목이 없습니다."; return; }
+      var text = fmt === "md" ? selected.map(rules.gapPackToMarkdown).join("\n---\n\n") : JSON.stringify(p || selected,null,2);
+      if (t.dataset.copy) { copyText(text,function () { msg.textContent = "복사했습니다."; }); return; }
+      var a = document.createElement("a");
+      a.download = (p ? p.gapId : "active-research") + "." + fmt;
+      a.href = URL.createObjectURL(new Blob([text],{type:fmt === "md" ? "text/markdown;charset=utf-8" : "application/json"}));
+      a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); },1000);
+    });
+    var focus = byId.get(new URLSearchParams(location.search).get("gap"));
+    if (focus) {
+      start = Math.floor(rows.indexOf(focus)/4)*4;
+      status.textContent = store.save(focus) ? "연구 공백을 이 기기에 저장했습니다." : warning;
+      desk.open = true;
+    }
+    render();
+    if (focus) {
+      var selected = body.querySelector('[data-gap="' + focus.gapId + '"]');
+      selected.classList.add("rs-focused");
+      if (location.hash === "#gapDesk") requestAnimationFrame(function () { selected.scrollIntoView({block:"nearest"}); });
+    }
+  }
+
 
   function route() {
     var h = decodeURIComponent((location.hash || "").replace(/^#/, ""));
@@ -645,6 +829,8 @@
   });
 
   if (root) {
+    gapDesk.addEventListener("toggle",showImport);
+    if (new URLSearchParams(location.search).has("gap")) gapDesk.open = true;
     MEDKOS_BASKET.observe(showImport);
     window.addEventListener("online", showImport);
     window.addEventListener("hashchange", route);

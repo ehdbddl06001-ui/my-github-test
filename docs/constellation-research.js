@@ -492,8 +492,121 @@ var MEDKOS_CZ_RESEARCH = (function () {
     result.paths = result.paths.slice(0,5);
     return result;
   }
+  // 질문을 만들지 않는다. 실제 root 엣지가 공유된 두 과목의 기존 문항과 인출 확인만 교대로 꺼낸다.
+  function buildConstellationBridgeSession(anchorNodeId,index,questionIndex,quizIndex) {
+    var anchor = index.by.get(anchorNodeId);
+    if (!anchor || !["concept","basic"].includes(anchor.kind)) return null;
+    function lookup(map,id) { return map instanceof Map ? map.get(id) : map[id]; }
+    function source(id) {
+      var card = lookup(quizIndex,id) || {};
+      var checks = Array.isArray(card) ? card : card.checks || [];
+      var bank = (lookup(questionIndex,id) || []).filter(function (q) {
+        return q && q.id && (!q.objective || q.objective === id) && ["kmle","usmle"].includes(q.src || q.exam);
+      }).sort(byId);
+      var quizzes = checks.map(function (c,i) {
+        if (!c || !c.q || !c.a || c.needs_human_review) return null;
+        return {type:"check",id:id+"#check-"+i,objective:id,index:i,priority:(c.d || []).length};
+      }).filter(Boolean).sort(function (a,b) { return b.priority-a.priority || a.index-b.index; });
+      var exams = bank.map(function (q) { return {type:"exam",id:q.id,objective:id}; });
+      var items = [];
+      while (exams.length || quizzes.length) {
+        if (exams.length) items.push(exams.shift());
+        if (quizzes.length) items.push(quizzes.shift());
+      }
+      return {items:items,focus:card.objective || (checks[0] || {}).q || index.by.get(id).title};
+    }
+    var startIds = [anchor.id];
+    if (anchor.kind === "basic") {
+      startIds = learningTransferPaths(index,anchor.id).hubByTopic.flatMap(function (g) {
+        return g.items.map(function (r) { return r.id; });
+      });
+    }
+    for (var id of startIds) {
+      for (var path of learningTransferPaths(index,id).paths) {
+        var root = path.viaRoots.find(function (n) { return anchor.kind !== "basic" || anchor.id === n.id; });
+        if (!root) continue;
+        var left = source(id), right = source(path.id);
+        if (!left.items.length || !right.items.length) continue;
+        var seen = new Set(), items = [];
+        for (var i=0; i<Math.max(left.items.length,right.items.length) && items.length<8; i++) {
+          [left.items[i],right.items[i]].forEach(function (q) {
+            if (q && !seen.has(q.id) && items.length < 8) { seen.add(q.id); items.push(q); }
+          });
+        }
+        if (items.length < 5 || !items.some(function (q) { return q.type === "check"; })) continue;
+        return {anchor:anchorNodeId,root:root,mechanism:root.title,items:items,
+          contrasts:[{id:id,title:index.by.get(id).title,focus:left.focus},
+                     {id:path.id,title:path.title,focus:right.focus}]};
+      }
+    }
+    return null;
+  }
+
+
+  function inspectPaperBridge(index, data, a, c) {
+    var left = index.by.get(a), right = index.by.get(c), d = data.discoveries || {};
+    if (!left || !right || left.kind !== "paper" || right.kind !== "paper" || a === c) return null;
+    function matches(row) { return row.a === a && row.c === c || row.a === c && row.c === a; }
+    function via(one, two) {
+      return {ids:[a,one.node.id,c], steps:[one.edge,two.edge]};
+    }
+    var hubs = [], hypotheses = [], direct = null;
+    var last = (index.adj.get(c) || []).concat(index.hypAdj.get(c) || []);
+    (index.adj.get(a) || []).concat(index.hypAdj.get(a) || []).forEach(function (one) {
+      var n = one.node;
+      if (n.id === c && one.edge.kind === "fact") direct = {ids:[a,c], steps:[one.edge]};
+      last.filter(function (two) { return n.id === two.node.id; }).forEach(function (two) {
+        if (one.edge.kind === "fact" && two.edge.kind === "fact") {
+          if (["basic","concept","structbio","genomics"].includes(n.kind) ||
+              n.kind === "paper" && (n.landmark || n.studyType === "review")) hubs.push(via(one,two));
+        } else if (["lens","reasoning"].includes(n.kind) ||
+                   [one.edge,two.edge].some(function (e) {
+                     return e.kind === "hypothesis" && ["principle","reasoning","lens","lens-ref"].includes(e.rel);
+                   })) hypotheses.push(via(one,two));
+      });
+    });
+    var guess = (d.hypothesisBridges || []).find(matches), gap = (d.researchGaps || []).find(matches);
+    var kind = hubs.length ? "verified_bridge" : guess || hypotheses.length ? "hypothesis_bridge" :
+               gap && !direct ? "research_gap" : "unclassified";
+    return {a:a,c:c,kind:kind,hubs:hubs.map(function (p) { return index.by.get(p.ids[1]); }),
+            factPath:hubs[0] || direct, hypothesisPath:hypotheses[0] || null,
+            sharedTerms:(guess || gap || {}).sharedTerms || [], gap:kind === "research_gap" ? gap : null};
+  }
+
+  function buildGapSourcePack(index, gap, userNote) {
+    var anchors = [gap.a,gap.c].map(function (id) { return index.by.get(id); });
+    if (!gap.gapId || gap.a === gap.c || anchors.some(function (p) { return !p || p.kind !== "paper"; })) return null;
+    function ref(n) { return {id:n.id,title:n.title}; }
+    return {
+      gapId:gap.gapId, kind:"research_gap", status:"detected", userNote:userNote || "",
+      gap_priority_score:gap.gapTension, crossTopic:gap.crossTopic, suspectedAxis:gap.suspectedAxis,
+      anchors:anchors.map(function (n) {
+        return Object.assign(ref(n), {year:n.year || null,doi:n.doi || "",pmid:n.pmid || ""});
+      }),
+      disconnectReasons:gap.disconnectReasons || [], pubmedQuery:gap.pubmedQuery, openalexQuery:gap.openalexQuery,
+      relatedNotes:(gap.relatedNotes || []).map(function (id) { return index.by.get(id); }).filter(Boolean).map(ref),
+      question:"두 논문의 " + (gap.suspectedAxis || "연구 주제") + " 관련 대상·방법·결과를 연결하거나 반박하는 근거가 있는가?"
+    };
+  }
+  function gapPackToMarkdown(p) {
+    function cite(n) {
+      return "- " + [n.title,n.year,n.doi && "DOI " + n.doi,n.pmid && "PMID " + n.pmid,n.id].filter(Boolean).join(" · ");
+    }
+    return ["# 연구 공백 " + p.gapId + " · " + p.status,"## 중심 물음",p.question,
+      "## 한 줄 가설","원문 대조 대기 · " + (p.suspectedAxis || "매개 기전 탐색"),
+      "## 논문·개념 연결 근거","저장소 내 단절 사유 · " + p.disconnectReasons.join(" · "),
+      "## 연결된 자료",p.anchors.concat(p.relatedNotes).map(cite).join("\n"),
+      "## 이번 주 15분 미션","- PubMed `" + p.pubmedQuery + "`\n- OpenAlex `" + p.openalexQuery + "`",
+      "## 구조·유전체·경로 자료",Object.entries(p.molecularLinks || {}).filter(function (row) { return row[1].length; })
+        .map(function (row) { return "- " + row[0] + " · " + row[1].join(", "); }).join("\n") || "미지정",
+      "## 검증 안 된 추측(가설 가지)",p.userNote || "메모 없음"].join("\n\n") + "\n";
+  }
+
+
   /* </cz-research-core> */
-  return { learningTransferPaths:learningTransferPaths, translationalChain:translationalChain, lensSpecialties:lensSpecialties,
+  return { buildConstellationBridgeSession:buildConstellationBridgeSession,
+           inspectPaperBridge:inspectPaperBridge, buildGapSourcePack:buildGapSourcePack, gapPackToMarkdown:gapPackToMarkdown,
+           learningTransferPaths:learningTransferPaths, translationalChain:translationalChain, lensSpecialties:lensSpecialties,
            crossBridge:crossBridge, specialDomains:specialDomains, studyLabels:studyLabels, designOf:designOf, studyCounts:studyCounts,
            comparisonRows:comparisonRows, comparisonTableMd:comparisonTableMd,
            citationsVancouver:citationsVancouver, citationsBibtex:citationsBibtex,
