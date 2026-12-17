@@ -9099,6 +9099,22 @@ window.ATLAS3D_LESIONS = {
     },
     {
      "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-1045.jpg",
+     "modality": "OCT",
+     "title": "안과 — 글을 읽을 때 가운데가 흐린 흡연 노인의 황반 OCT",
+     "findings": "OCT 에서 망막색소상피 띠가 여러 군데 작은 둔덕처럼 물결 모양으로 솟아 있다 — 드루젠이다. 그 위 망막 안이나 아래에 액체가 없고 중심와 모양이 유지된다. 변시증 · 출혈도 없으므로 신생혈관이 없는 비삼출성(건성) 연령관련 황반변성이다. 큰 드루젠이 있는 중기 단계에서는 금연과 함께 항산화 비타민 · 아연 보충(AREDS2 조성)으로 진행 위험을 줄이고, 암슬러 격자로 스스로 감시하게 한다. 항VEGF 주사는 액체가 생긴 습성일 때 쓴다.",
+     "look": [],
+     "answer": "항산화 비타민 · 아연 보충",
+     "caption": "황반 빛간섭단층촬영(OCT) 수평 단면 1장, 원본 그대로 (Kermany et al. 2018, Mendeley Data, CC BY 4.0 — 크롭·보정 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
+     "conceptId": "",
+     "qid": "imaging-2026-1045",
+     "credit": "Kermany et al., Mendeley Data v2 (CC BY 4.0) — JPEG 재저장",
+     "license": "Creative Commons Attribution 4.0 International",
+     "url": "https://data.mendeley.com/public-files/datasets/rscbjbr9sj/files/5699a1d8-d1b6-45db-bb92-b61051445347/file_downloaded",
+     "auto": true
+    },
+    {
+     "kind": "imaging",
      "src": "assets/imaging/imaging-2026-1017.jpg",
      "modality": "OCT",
      "title": "안과 — 갑자기 직선이 휘어 보이는 노인의 황반 OCT",
@@ -13429,6 +13445,14 @@ window.ATLAS3D_LESIONS = {
    }
   ],
   "imaging-2026-0727": [
+   {
+    "id": "lesion.ophth.retinal-vascular-disc",
+    "scene": "hra-eye",
+    "title": "망막혈관폐쇄(CRAO · CRVO) · 유두부종 · 당뇨망막병증 · 황반변성",
+    "category": "vascular"
+   }
+  ],
+  "imaging-2026-1045": [
    {
     "id": "lesion.ophth.retinal-vascular-disc",
     "scene": "hra-eye",
