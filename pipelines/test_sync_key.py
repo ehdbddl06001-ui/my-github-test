@@ -139,7 +139,7 @@ class Wiring(unittest.TestCase):
 class Theme(unittest.TestCase):
     """밝은 화면(기본) / 어두운 화면 — 2026-11-23 vNext Phase 1. 색은 style.css 맨 위 변수 두 묶음에만 있다."""
 
-    PAGES = ("index.html", "papers.html", "search.html", "whatsnew.html", "ailab.html", "research.html", "ailab-basics.html", "atlas3d.html", "genomics.html", "constellation.html", "structbio.html")
+    PAGES = ("index.html", "papers.html", "search.html", "whatsnew.html", "ailab.html", "research.html", "ailab-basics.html", "atlas3d.html", "genomics.html", "constellation.html", "structbio.html", "evidence.html")
 
     def test_pages_load_theme_before_the_stylesheet(self):
         # 스타일보다 먼저 읽어야 첫 그림 전에 html[data-theme] 가 걸린다(어두운 화면을 고른 사람에게 흰 화면이 번쩍이지 않게)
@@ -152,6 +152,44 @@ class Theme(unittest.TestCase):
         ver = re.search(r'const VERSION = "medkos-v(\d+)"', (DOCS / "sw.js").read_text(encoding="utf-8")).group(1)
         self.assertIn(f'theme.js?v={ver}"', index)
         self.assertIn('"./theme.js"', (DOCS / "sw.js").read_text(encoding="utf-8"))          # 오프라인에서도 테마가 걸린다
+
+    def test_evidence_navigation_and_cache(self):
+        sw = (DOCS / "sw.js").read_text(encoding="utf-8")
+        for name in ("evidence.html", "evidence-app.js"):
+            self.assertIn('"./' + name + '"', sw)
+        self.assertIn(r"evidence-audit\.js", sw)
+        for page in self.PAGES:
+            self.assertIn('href="evidence.html"', (DOCS / page).read_text(encoding="utf-8"))
+        js = (DOCS / "evidence-app.js").read_text(encoding="utf-8")
+        self.assertNotRegex(js, r"#[0-9a-fA-F]{3,8}\b|\b(?:rgb|hsl)a?\(")
+        self.assertIn("원문 대조 대기", js)
+
+    def test_twin_scripts_cached_and_versioned(self):
+        sw = (DOCS / "sw.js").read_text(encoding="utf-8")
+        version = re.search(r'const VERSION = "medkos-v(\d+)"',sw).group(1)
+        shell = sw.split("const SHELL = [",1)[1].split("];",1)[0]
+        for name in ("twin-pkpd.js","twin-timeline.js","twin-imaging.js"):
+            self.assertEqual(shell.count('"./'+name+'"'),1)
+        for page in ("atlas3d","research","structbio"):
+            html=(DOCS / (page+".html")).read_text(encoding="utf-8")
+            for name in ("features.js","twin-timeline.js",page+"-app.js"):
+                self.assertIn(name+"?v="+version+'"',html)
+            self.assertIn('src="twin-cases.js"',html)
+            self.assertIn("ENABLE_IMAGING_TWIN_BRIDGE",(DOCS / (page+"-app.js")).read_text(encoding="utf-8"))
+
+    def test_twin_timeline_offline(self):
+        sw = (DOCS / "sw.js").read_text(encoding="utf-8")
+        self.assertIn('"./twin-timeline.js"',sw)
+        self.assertIn(r"twin-cases\.js",sw)
+        page = (DOCS / "research.html").read_text(encoding="utf-8")
+        self.assertLess(page.index("twin-cases.js"),page.index("research-app.js"))
+
+    def test_pkpd_offline_and_feature_flag(self):
+        sw = (DOCS / "sw.js").read_text(encoding="utf-8")
+        self.assertIn('"./twin-pkpd.js"', sw)
+        for script in ("features.js","research-app.js","constellation-bayes.js"):
+            self.assertIn("ENABLE_PKPD_MINITWIN", (DOCS / script).read_text(encoding="utf-8"))
+        self.assertIn('id="pkpdDesk" hidden', (DOCS / "research.html").read_text(encoding="utf-8"))
 
     def test_all_versioned_assets_and_studio_helper(self):
         sw = (DOCS / "sw.js").read_text(encoding="utf-8")
@@ -186,6 +224,17 @@ class Theme(unittest.TestCase):
         learn = (DOCS / "learn.js").read_text(encoding="utf-8")
         self.assertIn("zoomCss(box)", learn)                                                # 확대 창 도식도 지금 테마의 변수에서 색을 읽는다
         self.assertNotIn(".ink-sheet .concept .dia-box{background:#0f1620", css)            # 종이 안 검은 도식 바탕 제거
+
+
+class PipelineHealth(unittest.TestCase):
+    def test_delay_thresholds(self):
+        js = (Path(__file__).resolve().parents[1] / "docs/whatsnew-app.js").read_text(encoding="utf-8")
+        core = js.split("/* <wn-core> */")[1].split("/* </wn-core> */")[0]
+        result = run_node(core + """
+const rows=pipelineWarnings({a:{latest:"2026-01-06"},b:{latest:"2026-01-05"},c:{latest:"2026-01-01"}},"2026-01-08");
+console.log(JSON.stringify({levels:rows.map(r=>r.level)}));
+""")
+        self.assertEqual(result["levels"], ["delay","week"])
 
 
 if __name__ == "__main__":

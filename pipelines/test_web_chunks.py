@@ -32,6 +32,26 @@ def _recs():
     ]
 
 
+class PaperIndexes(unittest.TestCase):
+    def test_paper_workflows_refresh_both_indexes(self):
+        for name in ("scrape-papers.yml", "landmark-papers.yml"):
+            y = (ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")
+            self.assertRegex(y, r"python pipelines/export_concepts_web\.py\s+python pipelines/export_search_web\.py\s")
+            add = next(line.split() for line in y.splitlines() if line.strip().startswith("git add content/papers"))
+            for path in ("docs/search-index.js", "docs/whatsnew-index.js"):
+                self.assertIn(path, add)
+
+    def test_paper_ids_match_even_at_equal_counts(self):
+        from export_search_web import check_paper_ids
+        papers = [{"id": "A"}, {"id": "B"}]
+        sky = {"nodes": [dict(p, kind="paper") for p in papers] + [{"kind":"lens"}]}
+        idx = {"docs": [dict(p, type="paper") for p in reversed(papers)]}
+        self.assertEqual(check_paper_ids(papers, sky, idx, idx), 2)
+        for docs in ([], [idx["docs"][0]]*2):
+            with self.assertRaises(ValueError):
+                check_paper_ids(papers, sky, idx, {"docs":docs})
+
+
 class Chunks(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
@@ -147,6 +167,37 @@ class Wiring(unittest.TestCase):
             text = wn_idx.read_text(encoding="utf-8")
             self.assertNotIn('"text":', text)
             self.assertNotIn('"snippet":', text)
+
+
+class WhatsNew(unittest.TestCase):
+    def test_heading_and_hash(self):
+        import export_search_web as ex
+        doc = ex.Doc(ROOT / "fixture.md", dict(id="one", type="paper", date="2026-01-02"), "# One\n# Two")
+        news = lambda: ex.build_whatsnew_record(ex.build_record(doc))
+        row = news()
+        self.assertEqual(row["subtopic"], "One")
+        self.assertEqual(row["updated"], "2026-01-02")
+        self.assertRegex(row["hash"], "^[a-f0-9]{8}$")
+        self.assertFalse({"text", "snippet"} & row.keys())
+        doc.body = "# One  \r\n# Two\n"
+        self.assertEqual(news(), row)
+        doc.meta["topic"] = "topic"
+        self.assertNotEqual(news()["hash"], row["hash"])
+        doc.body = "## Title\nPaper title\n## Abstract\nbody"
+        self.assertEqual(news()["subtopic"], "Paper title")
+
+    def test_seen(self):
+        src = (DOCS / "whatsnew-app.js").read_text(encoding="utf-8")
+        core = src.split("/* <wn-core> */")[1].split("/* </wn-core> */")[0]
+        subprocess.run(["node", "-e", core + """
+const a=require('assert'),today='2026-01-02',d={date:today,id:'a',hash:'v1'};
+for(const s of [migrateSeen(today,[d]),migrateSeen(JSON.stringify(markSeen([d],today)),[])]) {
+ a.equal(whatsnewStatus(d,s,today),'');
+ a.equal(whatsnewStatus({...d,id:'b'},s,today),'NEW');
+ a.equal(whatsnewStatus({...d,hash:'v2'},s,'2026-03-04'),'UPDATED');
+}
+a.equal(whatsnewStatus(d,migrateSeen('{',[]),'2026-01-09'),'');
+"""], check=True)
 
 
 if __name__ == "__main__":

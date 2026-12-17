@@ -144,6 +144,16 @@ def _q(i, s):
 
 
 class TodayPlan(unittest.TestCase):
+    def test_backlog_levels_preserve_focus_and_old_default(self):
+        rows = need(run_js(TODAY + """
+const due=Array.from({length:15},(_,i)=>({id:'d'+i}));
+const fresh=due.map(q=>({q:{id:'n'+q.id}}));
+console.log(JSON.stringify(['auto','balanced','catchup',null].map(backlogMode=>
+  [14,15,49,50].map(overdue30Count=>todayCounts(todayPlan(due,fresh,15,
+    {backlogMode,overdue30Count,focus:[{id:'focus'}]})).due))));
+"""))
+        self.assertEqual(rows, [[6,8,8,10],[6]*4,[10]*4,[6]*4])
+
     def _run(self, cases: dict):
         js = ";const f=(p)=>p.map(x=>[x.q.id,x.track,x.slot]);console.log(JSON.stringify({" + ",".join(
             f"{k}:{{p:f(todayPlan({v[0]},{v[1]},{v[2]},{v[3]})),c:todayCounts(todayPlan({v[0]},{v[1]},{v[2]},{v[3]}))}}"
@@ -290,6 +300,25 @@ class FocusOrderInApp(unittest.TestCase):
         self.assertEqual(Counter(x[0] for x in out["o"][:8]), Counter({"p": 4, "c": 4}))   # 겹치면 번갈아
         self.assertIn("function focusOrder(list, subs, W, day) {", APP)
         self.assertIn("roundRobin(subs.map((s) => spreadFigures(weakOrder(list.filter((q) => subjCanon(q) === s), W, day))))", APP)
+
+
+class Clerkship(unittest.TestCase):
+    def test_rotation(self):
+        src = (ROOT / "docs/clerkship.js").read_text(encoding="utf-8")
+        core = src.split("/* <clerkship-core> */")[1].split("/* </clerkship-core> */")[0]
+        result = run_js(TODAY+core+"""
+const p=focusPeriods([{mode:'clerkship',subject:'A',label:'ward',from:'2026-01-02',to:'2026-01-03'}])[0];
+const a={kind:'answer',qid:'q',objective:'x',t:'2026-01-01T15:00:00Z',ok:false};
+const md=buildClerkshipSummaryMd(p,[a,{...a,day:'2026-01-01'},{...a,qid:'s'},{...a,objective:'y',day:p.to,ok:true}],{q:'A',s:'B'});
+const nodes=[{id:'x',topic:'A',kind:'concept'},{id:'y',topic:'Anatomy',kind:'basic'}];
+const resources=clerkshipResources('A',{nodes,edges:[{a:'x',b:'y',kind:'hypothesis',rel:'link'}]},s=>s);
+console.log(JSON.stringify({p,md,count:resources.basics.length}));
+""")
+        self.assertEqual(result["p"]["department"], "A")
+        self.assertTrue(result["p"]["oralPrepEnabled"])
+        self.assertIn("2문항 · 정답률 50%", result["md"])
+        self.assertIn("- x", result["md"])
+        self.assertEqual(result["count"], 0)
 
 
 if __name__ == "__main__":

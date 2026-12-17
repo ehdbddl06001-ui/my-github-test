@@ -326,5 +326,18 @@ class AnalyticsCards(unittest.TestCase):
         self.assertIn("questions,", APP)                              # 앱이 subjCanon 문항 목록을 넘긴다
 
 
+class Cause(unittest.TestCase):
+    def test_all_routes(self):
+        out = run_node(block(LEARN, "error-cause") + """
+const signals=[{conf:1},{trap_type:'similar_disease'},{trap_type:'wrong_workup_order'},
+ {trap_type:'wrong_indication'},{ms:5000},{conf:3},{ms:100000}];
+const items=signals.map(suggestErrorCause);
+console.log(JSON.stringify({items,routes:items.map(routeNextStudyByCause)}));
+""")
+        self.assertEqual(set(out["items"]), ll.ERROR_CAUSES)
+        self.assertEqual(out["routes"], ["concept","differential_quiz","clinical_sim","condition_variants",
+                                         "highlight_clues","counterexample_first","timed_drill"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

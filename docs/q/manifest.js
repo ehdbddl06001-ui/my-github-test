@@ -153,7 +153,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 ["q/usmle-h-2026-09.js","60c9cbea06",18786],
 ["q/usmle-h-2026-10.js","0f323413a6",22147],
 ["q/usmle-h-2026-11.js","7dd25ba7b9",26876],
-["q/usmle-h-2026-12.js","eceb85e8f3",21829]
+["q/usmle-h-2026-12.js","e1f7cc5964",26599]
 ],"body":{
 "usmle/2026-0000":["q/usmle-b-2026-0000.js","c33db6cd45",26865],
 "usmle/2026-0001":["q/usmle-b-2026-0001.js","db4b0dd6f6",37127],
@@ -177,10 +177,11 @@ window.MEDKOS_LAZY_BUNDLES = {
 "usmle/2026-0019":["q/usmle-b-2026-0019.js","fc1d904815",179813],
 "usmle/2026-0020":["q/usmle-b-2026-0020.js","70b83a0d17",167447],
 "usmle/2026-0021":["q/usmle-b-2026-0021.js","3c917b9af8",178775],
-"usmle/2026-0022":["q/usmle-b-2026-0022.js","a921e4aca1",40067]
+"usmle/2026-0022":["q/usmle-b-2026-0022.js","c643db3f78",143509],
+"usmle/2026-0023":["q/usmle-b-2026-0023.js","b9fdebb046",7065]
 }},
 "imaging":{"head":[
-["q/imaging-h-2026-12.js","746f26da40",93044],
+["q/imaging-h-2026-12.js","a893fb4037",97810],
 ["q/imaging-h-2026-11.js","5a72f581cd",177600],
 ["q/imaging-h-2026-10.js","423569dad9",156503],
 ["q/imaging-h-2026-09.js","8991d3c66b",87117]
@@ -249,13 +250,14 @@ window.MEDKOS_LAZY_BUNDLES = {
 "imaging/2026-0061":["q/imaging-b-2026-0061.js","1ee3e227f0",121277],
 "imaging/2026-0062":["q/imaging-b-2026-0062.js","ec05a9fed3",118027],
 "imaging/2026-0063":["q/imaging-b-2026-0063.js","6b43d2ed84",126310],
-"imaging/2026-0064":["q/imaging-b-2026-0064.js","5b067c9e77",79529]
+"imaging/2026-0064":["q/imaging-b-2026-0064.js","98cb42004f",120935],
+"imaging/2026-0065":["q/imaging-b-2026-0065.js","6e4c98bb28",32205]
 }},
 "concepts":{"head":[
 ["q/concepts-h-allergy.js","4f82dc4bd7",3732],
 ["q/concepts-h-anat.js","89fbf67526",4299],
 ["q/concepts-h-biochem.js","ae645acadf",6477],
-["q/concepts-h-cardio.js","f6f850b88d",75719],
+["q/concepts-h-cardio.js","c14781504e",75737],
 ["q/concepts-h-derm.js","87ea3eed1a",15809],
 ["q/concepts-h-embryo.js","00315af3be",2114],
 ["q/concepts-h-em.js","b60e5603d5",18651],
@@ -269,7 +271,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 ["q/concepts-h-id.js","70e16d052e",17959],
 ["q/concepts-h-micro.js","39cb453df0",5088],
 ["q/concepts-h-neph.js","e4b737f999",28903],
-["q/concepts-h-neuro.js","0dc27a3cde",20325],
+["q/concepts-h-neuro.js","6ee6284aaa",22278],
 ["q/concepts-h-obgyn.js","cc07413560",48528],
 ["q/concepts-h-ophth.js","d3f599ec98",14570],
 ["q/concepts-h-ortho.js","dd30ae3ad7",32920],
@@ -416,6 +418,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 "concepts/neph_uremic-pericarditis":["q/concepts-b-neph_uremic-pericarditis.js","eb29d03188",26660],
 "concepts/neph_uric-acid-stone":["q/concepts-b-neph_uric-acid-stone.js","094afa9ad6",28326],
 "concepts/neuro_acute-vestibular-syndrome":["q/concepts-b-neuro_acute-vestibular-syndrome.js","94832b4701",19599],
+"concepts/neuro_fatigue":["q/concepts-b-neuro_fatigue.js","6bf2ea5081",26232],
 "concepts/neuro_glioblastoma":["q/concepts-b-neuro_glioblastoma.js","41e983835b",30107],
 "concepts/neuro_guillain-barre":["q/concepts-b-neuro_guillain-barre.js","444be2df09",31066],
 "concepts/neuro_idiopathic-intracranial-hypertension":["q/concepts-b-neuro_idiopathic-intracranial-hypertension.js","43fde4c0ce",21448],
@@ -525,7 +528,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 "concepts/psy_ptsd":["q/concepts-b-psy_ptsd.js","e0be84527e",26200],
 "concepts/psy_serotonin-syndrome":["q/concepts-b-psy_serotonin-syndrome.js","375d9c38aa",30334],
 "concepts/psy_smoking-cessation":["q/concepts-b-psy_smoking-cessation.js","0f1cf9ab15",32546],
-"concepts/psy_somatic-symptom-disorder":["q/concepts-b-psy_somatic-symptom-disorder.js","88f8b1dcee",20302],
+"concepts/psy_somatic-symptom-disorder":["q/concepts-b-psy_somatic-symptom-disorder.js","38186a1702",20528],
 "concepts/pulm_chest-ct-anatomy":["q/concepts-b-pulm_chest-ct-anatomy.js","a05f2d4a01",30750],
 "concepts/pulm_community-acquired-pneumonia":["q/concepts-b-pulm_community-acquired-pneumonia.js","0d9614a05b",29049],
 "concepts/pulm_copd-exacerbation":["q/concepts-b-pulm_copd-exacerbation.js","2028152446",29979],
@@ -546,7 +549,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 "concepts/rheum_dermatomyositis":["q/concepts-b-rheum_dermatomyositis.js","c10e09575d",21071],
 "concepts/rheum_drug-induced-lupus":["q/concepts-b-rheum_drug-induced-lupus.js","7e16d9dcc7",20797],
 "concepts/rheum_familial-mediterranean-fever":["q/concepts-b-rheum_familial-mediterranean-fever.js","c1ecca1bba",23326],
-"concepts/rheum_fibromyalgia":["q/concepts-b-rheum_fibromyalgia.js","4f0ed5177b",22850],
+"concepts/rheum_fibromyalgia":["q/concepts-b-rheum_fibromyalgia.js","545cdac63d",23077],
 "concepts/rheum_giant-cell-arteritis":["q/concepts-b-rheum_giant-cell-arteritis.js","e7ab990cf9",27567],
 "concepts/rheum_gout":["q/concepts-b-rheum_gout.js","8894a3fe87",25522],
 "concepts/rheum_hemochromatosis-arthropathy":["q/concepts-b-rheum_hemochromatosis-arthropathy.js","913557904f",20415],

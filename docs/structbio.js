@@ -7,9 +7,9 @@ window.MEDKOS_STRUCTBIO = {
   "full": 6,
   "cases": 5,
   "runs": 0,
-  "targets": 5,
-  "assets": 11,
-  "residues": 4676
+  "targets": 8,
+  "assets": 14,
+  "residues": 8527
  },
  "modules": [
   {
@@ -673,6 +673,44 @@ window.MEDKOS_STRUCTBIO = {
    ]
   },
   {
+   "domains": [
+    "transmembrane",
+    "pore",
+    "cytoplasmic"
+   ],
+   "cache_optional": true,
+   "key": "kcnh2",
+   "name": "KCNH2 · 심장 이온채널",
+   "gene": "KCNH2",
+   "uniprot": "Q12809",
+   "pdb_ids": [],
+   "sites": [],
+   "concepts": [
+    "cn.physio.ventricular-repolarization.long-qt",
+    "cn.cardio.long-qt-syndrome.first-line-drug"
+   ],
+   "structures": []
+  },
+  {
+   "domains": [
+    "transmembrane",
+    "pore",
+    "cytoplasmic"
+   ],
+   "cache_optional": true,
+   "key": "kcnq1",
+   "name": "KCNQ1 · 심장 이온채널",
+   "gene": "KCNQ1",
+   "uniprot": "P51787",
+   "pdb_ids": [],
+   "sites": [],
+   "concepts": [
+    "cn.physio.ventricular-repolarization.long-qt",
+    "cn.cardio.long-qt-syndrome.first-line-drug"
+   ],
+   "structures": []
+  },
+  {
    "key": "kras",
    "name": "KRAS GTPase",
    "gene": "KRAS",
@@ -795,6 +833,25 @@ window.MEDKOS_STRUCTBIO = {
     }
    ],
    "concepts": [],
+   "structures": []
+  },
+  {
+   "domains": [
+    "transmembrane",
+    "pore",
+    "cytoplasmic"
+   ],
+   "cache_optional": true,
+   "key": "scn5a",
+   "name": "SCN5A · 심장 이온채널",
+   "gene": "SCN5A",
+   "uniprot": "Q14524",
+   "pdb_ids": [],
+   "sites": [],
+   "concepts": [
+    "cn.physio.ventricular-repolarization.long-qt",
+    "cn.cardio.long-qt-syndrome.first-line-drug"
+   ],
    "structures": []
   }
  ],
@@ -1548,6 +1605,262 @@ window.MEDKOS_STRUCTBIO = {
    "diffs": [],
    "run": null
   },
+  "kcnh2": {
+   "key": "kcnh2",
+   "n": 1159,
+   "spans": [
+    [
+     1,
+     1159
+    ]
+   ],
+   "source": "afdb",
+   "label": "Voltage-gated inwardly rectifying potassium channel KCNH2",
+   "gene": "KCNH2",
+   "uniprot": "Q12809",
+   "pdbId": "1BYW",
+   "target": null,
+   "tool": null,
+   "chain": null,
+   "meanPlddt": 62.75,
+   "ptm": null,
+   "iptm": null,
+   "resolution": null,
+   "method": null,
+   "fetchedAt": "2026-12-17",
+   "version": 6,
+   "ss": {
+    "H": 396,
+    "E": 95,
+    "C": 668
+   },
+   "pae": {
+    "size": 32,
+    "n": 1159,
+    "max": 31,
+    "mean": 23.58
+   },
+   "ligands": [],
+   "sites": [
+    {
+     "res": 1,
+     "aa": "M",
+     "label": "cytoplasmic 1–403",
+     "kind": "motif"
+    },
+    {
+     "res": 404,
+     "aa": "S",
+     "label": "transmembrane 404–424",
+     "kind": "motif"
+    },
+    {
+     "res": 451,
+     "aa": "P",
+     "label": "transmembrane 451–471",
+     "kind": "motif"
+    },
+    {
+     "res": 472,
+     "aa": "R",
+     "label": "cytoplasmic 472–495",
+     "kind": "motif"
+    },
+    {
+     "res": 496,
+     "aa": "G",
+     "label": "transmembrane 496–516",
+     "kind": "motif"
+    },
+    {
+     "res": 521,
+     "aa": "I",
+     "label": "transmembrane 521–541",
+     "kind": "motif"
+    },
+    {
+     "res": 542,
+     "aa": "Y",
+     "label": "cytoplasmic 542–547",
+     "kind": "motif"
+    },
+    {
+     "res": 548,
+     "aa": "A",
+     "label": "transmembrane 548–568",
+     "kind": "motif"
+    },
+    {
+     "res": 612,
+     "aa": "V",
+     "label": "pore 612–632",
+     "kind": "motif"
+    },
+    {
+     "res": 639,
+     "aa": "I",
+     "label": "transmembrane 639–659",
+     "kind": "motif"
+    },
+    {
+     "res": 660,
+     "aa": "S",
+     "label": "cytoplasmic 660–1159",
+     "kind": "motif"
+    }
+   ],
+   "structures": [],
+   "pdb": [
+    {
+     "id": "1BYW",
+     "title": "STRUCTURE OF THE N-TERMINAL DOMAIN OF THE HUMAN-ERG POTASSIUM CHANNEL",
+     "method": "X-RAY DIFFRACTION",
+     "resolution": 2.6,
+     "released": "1998-12-16",
+     "pmid": "9845367",
+     "doi": "10.1016/S0092-8674(00)81635-9"
+    },
+    {
+     "id": "1UJL",
+     "title": "Solution Structure of the HERG K+ channel S5-P extracellular linker",
+     "method": "SOLUTION NMR",
+     "resolution": null,
+     "released": "2003-11-04",
+     "pmid": "13680209",
+     "doi": "10.1074/jbc.M212824200"
+    }
+   ],
+   "diffs": [],
+   "run": null
+  },
+  "kcnq1": {
+   "key": "kcnq1",
+   "n": 676,
+   "spans": [
+    [
+     1,
+     676
+    ]
+   ],
+   "source": "afdb",
+   "label": "Potassium voltage-gated channel subfamily KQT member 1",
+   "gene": "KCNQ1",
+   "uniprot": "P51787",
+   "pdbId": "12DK",
+   "target": null,
+   "tool": null,
+   "chain": null,
+   "meanPlddt": 67.74,
+   "ptm": null,
+   "iptm": null,
+   "resolution": null,
+   "method": null,
+   "fetchedAt": "2026-12-17",
+   "version": 6,
+   "ss": {
+    "H": 383,
+    "E": 2,
+    "C": 291
+   },
+   "pae": {
+    "size": 32,
+    "n": 676,
+    "max": 31,
+    "mean": 21.56
+   },
+   "ligands": [],
+   "sites": [
+    {
+     "res": 1,
+     "aa": "M",
+     "label": "cytoplasmic 1–120",
+     "kind": "motif"
+    },
+    {
+     "res": 121,
+     "aa": "K",
+     "label": "transmembrane 121–142",
+     "kind": "motif"
+    },
+    {
+     "res": 154,
+     "aa": "G",
+     "label": "transmembrane 154–176",
+     "kind": "motif"
+    },
+    {
+     "res": 177,
+     "aa": "S",
+     "label": "cytoplasmic 177–192",
+     "kind": "motif"
+    },
+    {
+     "res": 193,
+     "aa": "F",
+     "label": "transmembrane 193–218",
+     "kind": "motif"
+    },
+    {
+     "res": 227,
+     "aa": "I",
+     "label": "transmembrane 227–242",
+     "kind": "motif"
+    },
+    {
+     "res": 243,
+     "aa": "R",
+     "label": "cytoplasmic 243–260",
+     "kind": "motif"
+    },
+    {
+     "res": 261,
+     "aa": "E",
+     "label": "transmembrane 261–283",
+     "kind": "motif"
+    },
+    {
+     "res": 300,
+     "aa": "A",
+     "label": "pore 300–320",
+     "kind": "motif"
+    },
+    {
+     "res": 323,
+     "aa": "W",
+     "label": "transmembrane 323–348",
+     "kind": "motif"
+    },
+    {
+     "res": 349,
+     "aa": "S",
+     "label": "cytoplasmic 349–676",
+     "kind": "motif"
+    }
+   ],
+   "structures": [],
+   "pdb": [
+    {
+     "id": "12DK",
+     "title": "structure of human KCNQ1-CaM-PIP2 intermediate state",
+     "method": "ELECTRON MICROSCOPY",
+     "resolution": 3.47,
+     "released": "2026-05-06",
+     "pmid": "41282193",
+     "doi": "10.21203/rs.3.rs-7609003/v1"
+    },
+    {
+     "id": "3BJ4",
+     "title": "The KCNQ1 (Kv7.1) C-terminus, a multi-tiered scaffold for subunit assembly and protein interaction",
+     "method": "X-RAY DIFFRACTION",
+     "resolution": 2.0,
+     "released": "2008-01-15",
+     "pmid": "18165683",
+     "doi": "10.1074/jbc.M707541200"
+    }
+   ],
+   "diffs": [],
+   "run": null
+  },
   "kras": {
    "key": "kras",
    "n": 189,
@@ -2010,6 +2323,314 @@ window.MEDKOS_STRUCTBIO = {
      "released": "2009-03-03",
      "pmid": "19224862",
      "doi": "10.1074/jbc.M808802200"
+    }
+   ],
+   "diffs": [],
+   "run": null
+  },
+  "scn5a": {
+   "key": "scn5a",
+   "n": 2016,
+   "spans": [
+    [
+     1,
+     2016
+    ]
+   ],
+   "source": "afdb",
+   "label": "Sodium channel protein type 5 subunit alpha",
+   "gene": "SCN5A",
+   "uniprot": "Q14524",
+   "pdbId": "2KBI",
+   "target": null,
+   "tool": null,
+   "chain": null,
+   "meanPlddt": 67.22,
+   "ptm": null,
+   "iptm": null,
+   "resolution": null,
+   "method": null,
+   "fetchedAt": "2026-12-17",
+   "version": 6,
+   "ss": {
+    "H": 1113,
+    "E": 70,
+    "C": 833
+   },
+   "pae": {
+    "size": 32,
+    "n": 2016,
+    "max": 31,
+    "mean": 20.14
+   },
+   "ligands": [],
+   "sites": [
+    {
+     "res": 1,
+     "aa": "M",
+     "label": "cytoplasmic 1–129",
+     "kind": "motif"
+    },
+    {
+     "res": 130,
+     "aa": "H",
+     "label": "transmembrane 130–149",
+     "kind": "motif"
+    },
+    {
+     "res": 158,
+     "aa": "K",
+     "label": "transmembrane 158–179",
+     "kind": "motif"
+    },
+    {
+     "res": 180,
+     "aa": "G",
+     "label": "cytoplasmic 180–188",
+     "kind": "motif"
+    },
+    {
+     "res": 189,
+     "aa": "L",
+     "label": "transmembrane 189–209",
+     "kind": "motif"
+    },
+    {
+     "res": 217,
+     "aa": "A",
+     "label": "transmembrane 217–236",
+     "kind": "motif"
+    },
+    {
+     "res": 237,
+     "aa": "K",
+     "label": "cytoplasmic 237–249",
+     "kind": "motif"
+    },
+    {
+     "res": 250,
+     "aa": "L",
+     "label": "transmembrane 250–272",
+     "kind": "motif"
+    },
+    {
+     "res": 358,
+     "aa": "F",
+     "label": "pore 358–378",
+     "kind": "motif"
+    },
+    {
+     "res": 387,
+     "aa": "K",
+     "label": "transmembrane 387–413",
+     "kind": "motif"
+    },
+    {
+     "res": 414,
+     "aa": "M",
+     "label": "cytoplasmic 414–719",
+     "kind": "motif"
+    },
+    {
+     "res": 720,
+     "aa": "D",
+     "label": "transmembrane 720–737",
+     "kind": "motif"
+    },
+    {
+     "res": 747,
+     "aa": "E",
+     "label": "transmembrane 747–769",
+     "kind": "motif"
+    },
+    {
+     "res": 770,
+     "aa": "A",
+     "label": "cytoplasmic 770–775",
+     "kind": "motif"
+    },
+    {
+     "res": 776,
+     "aa": "Y",
+     "label": "transmembrane 776–796",
+     "kind": "motif"
+    },
+    {
+     "res": 807,
+     "aa": "L",
+     "label": "transmembrane 807–821",
+     "kind": "motif"
+    },
+    {
+     "res": 822,
+     "aa": "W",
+     "label": "cytoplasmic 822–838",
+     "kind": "motif"
+    },
+    {
+     "res": 839,
+     "aa": "L",
+     "label": "transmembrane 839–860",
+     "kind": "motif"
+    },
+    {
+     "res": 885,
+     "aa": "F",
+     "label": "pore 885–903",
+     "kind": "motif"
+    },
+    {
+     "res": 913,
+     "aa": "S",
+     "label": "transmembrane 913–941",
+     "kind": "motif"
+    },
+    {
+     "res": 942,
+     "aa": "F",
+     "label": "cytoplasmic 942–1203",
+     "kind": "motif"
+    },
+    {
+     "res": 1204,
+     "aa": "H",
+     "label": "transmembrane 1204–1225",
+     "kind": "motif"
+    },
+    {
+     "res": 1237,
+     "aa": "V",
+     "label": "transmembrane 1237–1259",
+     "kind": "motif"
+    },
+    {
+     "res": 1260,
+     "aa": "A",
+     "label": "cytoplasmic 1260–1268",
+     "kind": "motif"
+    },
+    {
+     "res": 1269,
+     "aa": "N",
+     "label": "transmembrane 1269–1291",
+     "kind": "motif"
+    },
+    {
+     "res": 1298,
+     "aa": "P",
+     "label": "transmembrane 1298–1317",
+     "kind": "motif"
+    },
+    {
+     "res": 1318,
+     "aa": "E",
+     "label": "cytoplasmic 1318–1330",
+     "kind": "motif"
+    },
+    {
+     "res": 1331,
+     "aa": "I",
+     "label": "transmembrane 1331–1355",
+     "kind": "motif"
+    },
+    {
+     "res": 1401,
+     "aa": "N",
+     "label": "pore 1401–1422",
+     "kind": "motif"
+    },
+    {
+     "res": 1446,
+     "aa": "M",
+     "label": "transmembrane 1446–1470",
+     "kind": "motif"
+    },
+    {
+     "res": 1471,
+     "aa": "D",
+     "label": "cytoplasmic 1471–1528",
+     "kind": "motif"
+    },
+    {
+     "res": 1529,
+     "aa": "A",
+     "label": "transmembrane 1529–1547",
+     "kind": "motif"
+    },
+    {
+     "res": 1559,
+     "aa": "I",
+     "label": "transmembrane 1559–1580",
+     "kind": "motif"
+    },
+    {
+     "res": 1581,
+     "aa": "A",
+     "label": "cytoplasmic 1581–1589",
+     "kind": "motif"
+    },
+    {
+     "res": 1590,
+     "aa": "S",
+     "label": "transmembrane 1590–1612",
+     "kind": "motif"
+    },
+    {
+     "res": 1620,
+     "aa": "T",
+     "label": "transmembrane 1620–1640",
+     "kind": "motif"
+    },
+    {
+     "res": 1641,
+     "aa": "K",
+     "label": "cytoplasmic 1641–1650",
+     "kind": "motif"
+    },
+    {
+     "res": 1651,
+     "aa": "M",
+     "label": "transmembrane 1651–1679",
+     "kind": "motif"
+    },
+    {
+     "res": 1698,
+     "aa": "A",
+     "label": "pore 1698–1714",
+     "kind": "motif"
+    },
+    {
+     "res": 1746,
+     "aa": "A",
+     "label": "transmembrane 1746–1771",
+     "kind": "motif"
+    },
+    {
+     "res": 1772,
+     "aa": "L",
+     "label": "cytoplasmic 1772–2016",
+     "kind": "motif"
+    }
+   ],
+   "structures": [],
+   "pdb": [
+    {
+     "id": "2KBI",
+     "title": "Solution NMR structure of the C-terminal EF-hand domain of human cardiac sodium channel NaV1.5",
+     "method": "SOLUTION NMR",
+     "resolution": null,
+     "released": "2008-12-23",
+     "pmid": "19074138",
+     "doi": "10.1074/jbc.M807747200"
+    },
+    {
+     "id": "2L53",
+     "title": "Solution NMR Structure of apo-calmodulin in complex with the IQ motif of Human Cardiac Sodium Channel NaV1.5",
+     "method": "SOLUTION NMR",
+     "resolution": null,
+     "released": "2011-01-05",
+     "pmid": "21167176",
+     "doi": "10.1016/j.jmb.2010.11.046"
     }
    ],
    "diffs": [],

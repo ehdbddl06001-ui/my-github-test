@@ -333,6 +333,18 @@ class Diagram(unittest.TestCase):
 
 
 class ConceptContract(unittest.TestCase):
+    def test_structured_quiz_distractor(self):
+        from test_evidence_audit import fixture
+        card = fixture()
+        d = dict(text="다른 선택", trap_type="wrong_workup_order", rationale="검토한 근거")
+        card["checks"][0]["d"] = ["하나", "둘", d]
+        self.assertFalse([e for e in C.validate_concept(card) if "checks[" in e])
+        self.assertEqual(C.quiz_quality(card["checks"][0]), "authored")
+        for change in ({"rationale": " "}, {"trap_type": "bad"}, {"text": "둘"}, {"needs_human_review": True}):
+            card["checks"][0]["d"][-1] = dict(d, **change)
+            self.assertTrue(any("checks[" in e for e in C.validate_concept(card)))
+
+
     def test_no_you_dont_know_wording(self):
         m = {"answer": "A", "choices": ["A. a", "B. b"], "distractors": {"B": {
             "tempting": "학습자가 기준을 모른다", "answer_first": "x", "discriminator": "y"}}}

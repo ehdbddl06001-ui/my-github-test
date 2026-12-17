@@ -608,9 +608,28 @@ var MEDKOS_SB3D = (function () {
     }
     return { n:n, size:size, max:max, mean:sum/(n*n), values:values };
   }
+  // Only canonical, sequence-matched substitutions can be pinned. Scores never supply coordinates.
+  function variantPins(data, gene, variants) {
+    if (data.source !== "afdb" || !data.seq || !data.plddt) return [];
+    return variants.flatMap(function (v) {
+      var m = /^p\.([A-Z](?:[a-z]{2})?)([1-9]\d*)([A-Z](?:[a-z]{2})?)$/.exec(v.hgvs_p);
+      if (!m || v.gene !== gene) return [];
+      var s = v.l1_scores, aa = m[1].length === 1 ? m[1] : amino[m[1].toUpperCase()];
+      var res = Number(m[2]), i = res - 1, conf = data.plddt[i];
+      if (!aa || data.seq[i] !== aa || (data.res && data.res[i] !== res) ||
+          !Number.isFinite(conf) || conf < 0 || conf > 100 || !s ||
+          ![s.ci_low,s.score,s.ci_high].every(Number.isFinite) ||
+          !(0 <= s.ci_low && s.ci_low <= s.score && s.score <= s.ci_high && s.ci_high <= 1)) return [];
+      var ranges = (data.domains || []).filter(function (r) { return r.start <= res && res <= r.end; });
+      var domain = ranges.map(function (d) { return d.domain; }).join("/") || s.domain || "영역 대조 대기";
+      return [{ res:res, aa:aa, kind:"mutation", domain:domain, label:[v.hgvs_p, domain,
+        s.tool + " " + s.score + " (CI " + s.ci_low + "–" + s.ci_high + ")", "pLDDT " + conf].join(" · ") }];
+    });
+  }
+
   /* </sb3d-core> */
 
-  var CORE = { KD: KD, hydro: hydro, hydroNorm: hydroNorm, hydroWindow: hydroWindow, plddtBand: plddtBand,
+  var CORE = { variantPins: variantPins, KD: KD, hydro: hydro, hydroNorm: hydroNorm, hydroWindow: hydroWindow, plddtBand: plddtBand,
                qAxis: qAxis, qMul: qMul, qNorm: qNorm, qRot: qRot, qMat: qMat, dist: dist, bbox: bbox, project: project,
                spline: spline, smoothPath: smoothPath, nearest: nearest, idxOfRes: idxOfRes, minDistTo: minDistTo,
                parsePdbLite: parsePdbLite, parseCifLite: parseCifLite, paeGrid: paeGrid,

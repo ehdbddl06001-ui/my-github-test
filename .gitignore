@@ -28,3 +28,15 @@ state/.anatomy_listing.json
 # 과별 PDF 학습서 산출물(드라이브가 최신본 보관) · 드라이브 수신함에서 받아 온 학습 기록 원본
 build/
 state/learning_inbox/
+# Twin inputs must stay outside the public workspace. Only reviewed JSON is exported.
+*.[vV][cC][fF]
+*.[vV][cC][fF].gz
+*.bcf
+*.[dD][cC][mM]
+*.[dD][iI][cC][oO][mM]
+*.nii
+*.nii.gz
+*.bam
+*.cram
+*.fastq
+*.fastq.gz

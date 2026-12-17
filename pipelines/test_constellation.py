@@ -34,7 +34,7 @@ COLOR = re.compile(r"#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(")
 UI_FILES = ("constellation.css", "constellation-3d.js", "constellation-layout.js", "constellation-research.js", "research-basket.js",
             "constellation-bayes.js", "constellation-app.js")
 NAV_PAGES = ("index.html", "papers.html", "search.html", "whatsnew.html", "ailab.html", "research.html",
-             "ailab-basics.html", "atlas3d.html", "genomics.html", "constellation.html", "structbio.html")
+             "ailab-basics.html", "atlas3d.html", "genomics.html", "constellation.html", "structbio.html", "evidence.html")
 
 
 def paper(pid, topic, title, abstract, pmid, **kw):
@@ -231,6 +231,64 @@ class MathBridges(unittest.TestCase):
         self.assertEqual(edges[-1]["a"], "p37")
 
 
+class PaperBridges(unittest.TestCase):
+    def test_new_resolution_alerts_are_not_facts(self):
+        gap = dict(gapId="gap-ac", a="a", c="c", conceptsA=["left"], conceptsC=["right"])
+        by_id = {"a": {"x": 1.}, "c": {"y": 1.}, "b": {"x": .6, "y": .8}, "one": {"x": 1.}}
+        papers = [dict(id=k) for k in by_id]
+        findings = C.detect_gap_resolutions([gap], papers + [dict(id="both", cites=["a", "c"]),
+            dict(id="notes", concepts=["left", "right"]), dict(id="one-note", concepts=["left"])], by_id)
+        self.assertEqual({x["paperId"] for x in findings}, {"b", "both", "notes"})
+        self.assertTrue(all(x["needsVerification"] and x["kind"] == "bridged_by_new_paper" for x in findings))
+        prev = dict(nodes=[dict(id=k, kind="paper") for k in "ac"], discoveries={"researchGaps": [gap]})
+        edges = [dict(a="a", b="b", kind="hypothesis")]
+        args = (papers, list(by_id.values()), [], edges)
+        first = C.resolution_alerts(prev, *args)
+        self.assertEqual(len(first), 1)
+        prev["nodes"].append(dict(id="b", kind="paper"))
+        self.assertEqual(C.resolution_alerts(prev, *args), [])
+        prev["discoveries"] = {"gapResolutions": first, "researchGaps": []}
+        self.assertEqual(C.resolution_alerts(prev, *args), first)
+        self.assertEqual(edges, [dict(a="a", b="b", kind="hypothesis")])
+
+
+    def test_three_tiers_and_distances_only_follow_facts(self):
+        papers = [dict(id=x, kind="paper", topic=x) for x in "abcdef"]
+        nodes = papers + [dict(id="hub", kind="basic"), dict(id="maybe", kind="lens")]
+        edges = [dict(a=x, b="hub", kind="fact", rel="related") for x in "ab"]
+        edges += [dict(a=x, b="maybe", kind="hypothesis", rel="principle") for x in "cd"]
+        edges += [dict(a=x, b="maybe", kind="candidate", rel="lens") for x in "ef"]
+        vecs = [{"ab":.5}]*2 + [{"cd":.7}]*2 + [{"ef":.4}]*2
+        original = copy.deepcopy((nodes, edges))
+        out = C.paper_bridge_analysis(nodes, edges, papers, vecs)
+        self.assertEqual(out, C.paper_bridge_analysis(nodes[::-1], edges[::-1], papers[::-1], vecs[::-1]))
+        self.assertEqual(original, (nodes, edges))
+        hub, = out["bridgeHubs"]
+        self.assertEqual((hub["id"], hub["pairCount"], hub["topics"], hub["centrality"]), ("hub", 1, ["a","b"], 1))
+        self.assertEqual(hub["pairs"][0]["graphHops"], 2)
+        hyp, = out["hypothesisBridges"]
+        self.assertEqual(hyp["via"], ["maybe"])
+        self.assertIsNone(hyp["graphHops"])
+        gap, = out["researchGaps"]
+        self.assertEqual((gap["a"],gap["c"],gap["sim"],gap["graphHops"]), ("e","f",.16,None))
+        self.assertTrue(0 < gap["score"] <= 100)
+        self.assertIn("ef", gap["pubmedQuery"])
+        self.assertFalse(any(e["a"] == "e" and e["kind"] == "fact" for e in edges))
+        more = C.paper_bridge_analysis(nodes, [], papers[-2:], [{"first":.4, "second":.2}]*2)
+        self.assertEqual(more["hypothesisBridges"][0]["sharedTerms"], ["first","second"])
+
+    def test_hop_limit_and_gap_cap(self):
+        papers = [dict(id=str(i), kind="paper", topic="same") for i in range(15)]
+        edges = [dict(a=str(i), b=str(i+1), kind="fact", rel="sim") for i in range(5)]
+        out = C.paper_bridge_analysis(papers, edges, papers, [{"term":.6}]*len(papers))
+        self.assertEqual(len(out["researchGaps"]), 60)
+        pair = C.paper_bridge_analysis(papers, edges, papers[:6], [{"term":.6}]*6)
+        lookup = {(r["a"],r["c"]): r for r in pair["researchGaps"]}
+        self.assertEqual(lookup["0","4"]["graphHops"], 4)
+        self.assertIsNone(lookup["0","5"]["graphHops"])
+        self.assertGreater(lookup["0","5"]["score"], lookup["0","4"]["score"])
+
+
 class ConceptTransfer(unittest.TestCase):
     def setUp(self):
         self.cards = {cid: dict(id=cid, title=cid, topic=topic, errors=[], sections=[], hash=cid)
@@ -381,11 +439,14 @@ class Layout(unittest.TestCase):
         self.assertEqual(sorted(n["id"] for n in data["nodes"] if n["kind"] == "lens"), sorted("lens:" + k for k in C.LENS_KEYS))
 
     def test_bundle_shape(self):
-        data, _ = C.build(fixture(), today="2026-12-11")
+        src = fixture()
+        src["qidObjectives"] = {"q":"cn.cardio.reentry.circuit", "empty":""}
+        data, _ = C.build(src, today="2026-12-11")
         text = C.dump(data)
         mark = "window.MEDKOS_CONSTELLATION = "
         back = json.loads(text[text.index(mark) + len(mark):].rstrip().rstrip(";"))
-        self.assertEqual(sorted(back), ["clusters", "discoveries", "edges", "generated", "kinds", "layers", "lenses", "maps", "nodes", "stats"])
+        self.assertEqual(sorted(back), ["clusters", "discoveries", "edges", "generated", "kinds", "layers", "lenses", "maps", "nodes", "qidObjectives", "stats"])
+        self.assertEqual(back["qidObjectives"], {"q":"cn.cardio.reentry.circuit"})
         self.assertEqual(set(back["nodes"][0]), {"id", "kind", "title", "topic", "sub", "year", "citations", "landmark", "tags", "x", "y", "z", "layer", "cluster", "url", "deg", "tier"})
         self.assertNotIn("abstract", text)
         self.assertEqual(back["stats"]["nodes"], len(back["nodes"]))
@@ -743,6 +804,47 @@ class MedicalDepth(unittest.TestCase):
 
 
 class ResearchAtlas(unittest.TestCase):
+    def test_conflicts_are_not_edges(self):
+        papers = [dict(id="a", title="Treatment benefit", abstract="Patients with X. Results: improved."),
+                  dict(id="b", title="No benefit", abstract="Limitations: selection bias.")]
+        pairs = [dict(a="b", b="a", score=.5, terms=["one","two"], kind="fact", rel="sim")]
+        before = json.dumps(pairs)
+        found = C.detect_conflicting_evidence(papers, pairs)
+        self.assertEqual(found, C.detect_conflicting_evidence(list(reversed(papers)), pairs))
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0]["kind"], "hypothesis")
+        self.assertEqual(found[0]["verification_status"], "needs_fulltext_review")
+        self.assertEqual(json.dumps(pairs), before)
+        self.assertEqual(C.detect_conflicting_evidence(papers, []), [])
+        self.assertEqual(C.comparison_cues(papers[0]["abstract"])["populationCue"], "Patients with X")
+        self.assertFalse(C.comparison_cues(""))
+
+    def test_citation_and_path(self):
+        self.check_js("""
+const graph = {nodes:[...data.nodes,card('older','paper',{year:1990}),card('late','paper',{year:2012,cites:['p']})],
+ edges:[...data.edges,edge('s','b','link')]};
+graph.nodes=graph.nodes.map(n=>n.id==='p'?{...n,cites:['older']}:n);
+const lines=R.buildCitationLineage(graph,'p');
+assert.deepEqual(lines.map(n=>n.relation),['cited','focus','similar','citing']);
+assert.deepEqual(lines.map(n=>n.year),[1990,2001,2011,2012]);
+assert.deepEqual(R.molecularClinicalPath(graph,'g').map(n=>n.id),['g','s','b','c','p']);
+graph.edges.at(-1).kind='hypothesis';
+assert.deepEqual(R.molecularClinicalPath(graph,'g').map(n=>n.gap),[false,false,true,true,true]);
+""")
+
+    def test_blank_map(self):
+        self.check_js("""
+const nodes=['a','b','c','d'].map((id,i)=>card(id,i%2?'basic':'concept',{topic:'T'}));
+const m=R.computeKnowledgeBlankMap({nodes,edges:[edge('c','b','root'),edge('c','d','link','', 'hypothesis')],
+ events:[{kind:'answer',qid:'q',ok:true,ms:80000,conf:1},{kind:'answer',objective:'a',ok:true,ms:100000,conf:1},
+ {kind:'answer',objective:'c',ok:false},{kind:'answer',objective:'c',ok:false}],qidObjectives:{q:'a'},
+ audit:[{id:'a',review_status:'reviewed'}]});
+assert.equal(m.rows[0].coveragePct,50); assert.equal(m.unseenCount,2);
+assert.equal(m.fragileMastery[0].id,'a'); assert.equal(m.slowUnits[0].medianMs,90000);
+assert.equal(m.repeatedBasicMechanisms[0].id,'b'); assert.equal(m.unlinkedBasicCount,1);
+assert.equal(m.unlinkedBasic[0].id,'d'); assert.equal(m.unverifiedEvidenceCount,3);
+""")
+
     """실제 콘텐츠·브라우저·학습 기록에 의존하지 않는 작은 그래프."""
 
     def test_paper_excerpts_are_literal_and_shared(self):
@@ -771,6 +873,60 @@ class ResearchAtlas(unittest.TestCase):
             cues = evidence_fields("n = 200 HR 0.8", text)
             self.assertEqual((cues["sampleCue"], cues["statCue"]), (sample, stat))
 
+    def test_bridge_session_uses_only_real_cross_topic_roots(self):
+        self.check_js(r"""
+const g={nodes:[card("a","concept",{topic:"X"}),card("c","concept",{topic:"Y"}),card("b","basic")],
+         edges:[edge("a","b","root"),edge("c","b","root"),edge("a","c","link")]};
+const exam = {a:[{id:"k",src:"kmle"}],c:[{id:"u",exam:"usmle"}]};
+const quizzes = {a:[{q:"Q",a:"A"},{q:"Q2",a:"A2"}],c:[{q:"Z",a:"C"}]};
+function build(id) { return R.buildConstellationBridgeSession(id,R.factIndex(g),exam,quizzes); }
+const s = build("a");
+assert.equal(s.mechanism,"b");
+assert.equal(s.items.length,5);
+assert.deepEqual(s.items.map(q=>q.objective),["a","c","a","c","a"]);
+assert.deepEqual(s,build("a"));
+assert.deepEqual(build("b").items,s.items);
+assert.equal(s.contrasts[1].focus,"Z");
+quizzes.c.push(...Array(9).fill({q:"Z",a:"C"}));
+assert.equal(build("c").items.length,8);
+g.nodes[1].topic="X";
+assert.equal(build("a"),null);
+g.nodes[1].topic="Y";
+g.edges[0].kind="hypothesis";
+assert.equal(build("a"),null);
+assert.equal(build("b"),null);
+""")
+
+
+    def test_bridge_inspection_and_source_pack(self):
+        self.check_js(r"""
+const fixture = {nodes:[card("A","paper",{year:2010}),card("C","paper"),card("B","concept")],
+  edges:[edge("A","B","link","first"),edge("C","B","link","second")]};
+const check = () => R.inspectPaperBridge(R.factIndex(fixture),fixture,"C","A");
+assert.equal(check().kind,"verified_bridge");
+assert.deepEqual(check().factPath.steps.map(e=>e.why),["second","first"]);
+assert.equal(R.inspectPaperBridge(R.factIndex(fixture),fixture,"A","B"),null);
+fixture.edges[1] = edge("C","B","principle","guess","hypothesis");
+assert.equal(check().kind,"hypothesis_bridge");
+assert.equal(check().factPath,null);
+assert.deepEqual(check().hypothesisPath.ids,["C","B","A"]);
+fixture.edges.pop();
+assert.equal(check().kind,"unclassified");
+const gap = {a:"A",c:"C",gapId:"pair",relatedNotes:["B","missing"],disconnectReasons:["no hub"],
+             gapTension:55,openalexQuery:"search",pubmedQuery:"query"};
+fixture.discoveries = {researchGaps:[gap]};
+assert.equal(check().kind,"research_gap");
+const pack = R.buildGapSourcePack(R.factIndex(fixture),check().gap,"검토");
+assert.equal(pack.anchors[0].year,2010);
+assert.equal(pack.anchors[1].doi,"");
+assert.deepEqual(pack.relatedNotes.map(n=>n.id),["B"]);
+assert.equal(pack.gap_priority_score,55);
+const md = R.gapPackToMarkdown(pack);
+for (const s of ["## 중심 물음","## 한 줄 가설","검토","query","no hub","search"]) assert(md.includes(s));
+assert.equal(fixture.edges.length,1);
+""")
+
+
     def test_basket_comparison_and_citations(self):
         self.check_js(r"""
 const p = card("paper-2026-0001","paper",{year:2010,sub:"J & J",title:"A | B\n100% {x}",
@@ -784,7 +940,7 @@ for (const out of [md, van, bib]) {
   assert(!/hidden|undefined|null|2026-12-12/.test(out));
 }
 assert(md.includes("A \\| B 100% {x} | J & J | RCT | n = 1,261 | p < 0.001 | PMID 42 / DOI a_b"));
-assert(md.endsWith("| — | Unknown | — | — | — | — | — |"));
+assert(md.endsWith("| — | Unknown | — | — | — | — | — | — | — | — | — | — |"));
 assert(van.includes("2. Jumper J et al. A | B 100% {x}. J & J. 2010. doi: a_b. PMID: 42."));
 assert(van.endsWith("3. Unknown."));
 assert(bib.includes("@article{paper_2026_0001,") && bib.includes("100\\% \\{x\\}") && bib.includes("J \\& J"));
@@ -1094,6 +1250,30 @@ const near = (a,b) => assert(Math.abs(a-b)<1e-10, a+" != "+b);
         r = subprocess.run([node, "-"], input=script, capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(r.returncode, 0, r.stderr)
 
+    def test_clinical_stages_odds_cost_and_guards(self):
+        self.check_js("""
+for (const prior of [.01,.99]) for (const positive of [true,false]) {
+ const pilot={prior,benefit:8,harm:5,tests:[{sens:.9,spec:.95,positive,cost:.25,invasive:true}]};
+ let s=startClinicalCase(pilot);
+ assert.throws(()=>advanceClinicalCase(s,{step:stages[1],estimate:.5}));
+ assert.throws(()=>advanceClinicalCase(s,{step:stages[0],estimate:1.1}));
+ for(let i=0;i<6;i++){
+   assert.equal(s.step,stages[i]);
+   let prev=s;
+   s=advanceClinicalCase(s,{step:s.step,estimate:prior,rank:0,test:0,repeat:true,decision:"test-or-abstain"});
+   assert.equal(prev.history.length,i);
+   assert.equal(s.done,i===5);
+ }
+ const postOdds=prior/(1-prior)*(positive ? 18 : .1/.95);
+ near(s.probability,postOdds/(1+postOdds));
+ near(s.history[4].error,Math.abs(prior-s.probability));
+ near(s.cost,.5);
+ assert(s.invasive && s.unnecessary && s.duplicate);
+ assert.throws(()=>advanceClinicalCase(s,{step:null,estimate:0}));
+}
+""")
+
+
     def test_likelihood_and_ppv_prevalence(self):
         self.check_js("""
 const {lrPos,lrNeg}=likelihoodRatios(.9,.95);
@@ -1261,6 +1441,7 @@ class Wiring(unittest.TestCase):
             y = (wf / name).read_text(encoding="utf-8")
             i, j, k = (y.index("python pipelines/" + s) for s in ("export_papers_web.py", "export_related_web.py", "export_constellation_web.py"))
             self.assertTrue(i < j < k, name)
+            self.assertIn("python pipelines/export_constellation_web.py --report-gaps", y)
             self.assertIn("docs/related.js docs/constellation.js", y)
         self.assertIn('"Landmark papers (weekly)"', (wf / "pages.yml").read_text(encoding="utf-8"))
         self.assertIn("python pipelines/test_constellation.py", (wf / "tests.yml").read_text(encoding="utf-8"))
@@ -1452,6 +1633,12 @@ var ev = [
   { kind: "answer", objective: "q:q8", qid: "q8", ok: false, t: "2026-12-01T05:00:00Z" }
 ];
 var frozen = JSON.stringify(ev);
+const assert = require("node:assert/strict");
+const recovered = wzStats(ev, { today:"2026-12-12", qidMap:{q7:"cn.a.x.four",q1:"cn.a.x.two"},
+  knownNotes:new Set(["cn.a.x.one","cn.a.x.four"]) });
+assert.equal(recovered["cn.a.x.four"].wrong,2);
+assert.equal(recovered["cn.a.x.one"].wrong,1);
+assert.deepEqual(recovered.orphanObjectives,["cn.a.x.two","q:q8"]);
 var st = wzStats(ev, { today: "2026-12-12", steps: "1,7" });
 var heat = wzRootHeat(st, [["cn.a.x.one", "cn.b.r.alpha"], ["cn.a.x.four", "cn.b.r.alpha"], ["cn.a.x.two", "cn.b.r.beta"],
                            ["cn.a.x.three", "cn.b.r.alpha"], ["cn.a.x.one", "cn.b.r.alpha"], ["cn.a.x.five", "cn.b.r.gamma"], ["cn.none", "cn.b.r.alpha"]]);

@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 새 자료 · 날짜순</title>
-<script src="theme.js?v=93"></script>
-<link rel="stylesheet" href="style.css?v=93" />
+<script src="theme.js?v=106"></script>
+<link rel="stylesheet" href="style.css?v=106" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#f3f6fa" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -27,15 +27,17 @@
   <a href="genomics.html">🔬 유전체학</a>
   <a href="structbio.html">🧬 구조화학</a>
   <a href="constellation.html">🌌 지식 성좌</a>
+  <a href="evidence.html">📚 근거 검증</a>
   <a href="whatsnew.html" class="active">🆕 새 자료</a>
   <a href="search.html">🔍 검색</a>
 </nav>
+<button type="button" id="inboxOpen" class="wn-btn">＋ 내 수집함</button>
 
 <header>
   <div class="head-row">
     <h1>새 자료 <span id="newBadge" class="wn-badge" hidden></span></h1>
     <details class="howto"><summary>사용법</summary>
-      <p class="sub">만든 날짜(<code>frontmatter.date</code>) 최신순. 마지막으로 확인한 시점 이후에 생긴 것은 <b>NEW</b>로 표시됩니다.</p>
+      <p class="sub">마지막 확인 이후 추가는 <b>NEW</b>, 내용 변경은 <b>UPDATED</b>로 표시됩니다. 수정일이 없는 변경은 발견일에 모아 보여 줍니다. 읽음 표시는 전체 자료에 적용됩니다.</p>
     </details>
   </div>
 </header>
@@ -55,6 +57,7 @@
   <p id="count" class="muted"></p>
 </section>
 
+<section class="card" id="pipelineHealth"></section>
 <section id="timeline"></section>
 
 <footer class="muted" style="margin:24px 0 40px">
@@ -65,7 +68,8 @@
 </footer>
 
 <script src="whatsnew-index.js"></script>
-<script src="whatsnew-app.js?v=93"></script>
-<script src="pwa.js?v=93"></script>
+<script src="whatsnew-app.js?v=106"></script>
+<script src="inbox-drawer.js?v=106"></script>
+<script src="pwa.js?v=106"></script>
 </body>
 </html>

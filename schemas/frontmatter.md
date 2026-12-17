@@ -442,6 +442,10 @@ id 는 `cn.<과>.<주제>.<학습목표>`(파일 이름 = id). 같은 질환이�
 `criteria`(각 `id·name·kind·population·statement·exceptions·source(=sources.id)·basis(current|past_exam)·exams`) ·
 `diagram`(`pipelines/decision_diagram.py` 규격 — 세로·판단 노드 갈래 2개 이상·라벨 필수·「추가 정보 필요」 노드 필수) ·
 `note_form`(2 = 판형 2, 2026-09-25 — 있으면 `concepts.py` 가 모양 예산을 WARN 으로 본다: summary 3~5줄·「결론:」「시험 단서:」 머리말·한 줄 ≤110자, title ≤40자, 도식 노드 판단 ≤30·나머지 ≤40자, 라벨 ≤14자; 규칙 `/gen-concept`) ·
+근거 대시보드용 선택 필드로 `guideline_diff`(지침과 교과서 차이 메모), `retraction_status`(`clean`, `corrected`, `concern`, `retracted`), `verification_log`(날짜와 변경 내용 목록)를 쓸 수 있다. 같은 이름의 본문 2단계 제목도 읽으며 frontmatter 값이 우선한다. 출처 접근 성공은 본문 대조를 뜻하지 않는다.
+
+퀴즈 오답 보기 `d`는 기존 문자열과 `{text, trap_type, rationale}` 객체를 함께 허용한다. `trap_type`은 `similar_disease`, `wrong_indication`, `wrong_workup_order`, `patient_condition_shift` 중 하나다. `python pipelines/quiz_workpack.py scaffold --p0-only`로 생성한 비공개 초안에서 문항별로 사용할 슬롯 3개만 남기고 보기와 감별 근거를 적는다. 사람이 원문을 확인한 뒤에만 `needs_human_review`를 false로 바꾼다. `validate`와 `apply --dry-run`은 원본을 수정하지 않는다.
+
 `checks`(인출 확인 `{q, a}` + 선택 `d`: 30초 퀴즈 함정 보기 1~3개 — 이 정리본 다른 질문의 답과 겹치면 ERROR) · `variants`(변형 문제 — 일반 덱에 섞이지 않는다. 오답에서 나온 변형은 `of: <틀린 문항 id>` ·
 `changed: "<바꾼 단서 → 결과>"` · `flip: true|false`(답이 바뀌는가) — 앱 「오늘 다시 풀 것」이 그 문항의 변형을 먼저 낸다) ·
 `see_also`(함께 볼 과 이름 또는 실재하는 다른 정리본 ID 목록. 자기 참조와 없는 ID는 오류다. 과목명은 연결 근거로 쓰지 않는다) ·

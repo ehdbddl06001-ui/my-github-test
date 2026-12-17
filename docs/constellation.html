@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 지식 성좌</title>
-<script src="theme.js?v=93"></script>
-<link rel="stylesheet" href="style.css?v=93" />
-<link rel="stylesheet" href="constellation.css?v=93" />
+<script src="theme.js?v=106"></script>
+<link rel="stylesheet" href="style.css?v=106" />
+<link rel="stylesheet" href="constellation.css?v=106" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -28,6 +28,7 @@
   <a href="genomics.html">🔬 유전체학</a>
   <a href="structbio.html">🧬 구조화학</a>
   <a href="constellation.html" class="active">🌌 지식 성좌</a>
+  <a href="evidence.html">📚 근거 검증</a>
   <a href="whatsnew.html">🆕 새 자료</a>
   <a href="search.html">🔍 검색</a>
 </nav>
@@ -48,6 +49,14 @@
   </div>
 </header>
 
+<details id="evidenceDesk" class="card evidence-desk">
+  <summary>논문 비교 · 상충 근거 후보</summary>
+  <div>성좌 자료를 불러오는 중…</div>
+</details>
+<details class="blank-map card" id="blankMap">
+  <summary>🗺 지식 빈칸 지도</summary>
+  <div id="blankRows" tabindex="0" role="region" aria-label="과목별 단원 분석"></div>
+</details>
 <main class="cz-wrap" id="czRoot">
   <div class="cz-spaces" id="czSpaces">
     <div class="cz-switch" role="group" aria-label="공간">
@@ -77,6 +86,18 @@
     <button id="czPlay" type="button">▶ 시간 흐름 재생</button>
     <button id="czAllYears" type="button">전체 연도</button>
   </section>
+  <details class="cz-bridge" id="czBridgeLab">
+    <summary>논문 중점 브리지 · 연구 공백</summary>
+    <p class="cz-meta">전체 연도에서 두 편을 고르거나 아래 쌍을 선택하세요. 점수는 유사도와 연결 거리를 반영한 탐색 우선순위입니다.</p>
+    <div class="cz-row">
+      <select class="cz-q" id="czPaperA" aria-label="첫 논문"></select>
+      <select class="cz-q" id="czPaperC" aria-label="둘째 논문"></select>
+      <button type="button">연결 살펴보기</button>
+    </div>
+    <p id="czBridgeMsg" role="status"></p>
+    <label><input type="checkbox" id="czBridgeOnly"> 타과목 교차만</label>
+    <div id="czBridgeList"></div>
+  </details>
   <section id="czCross" aria-label="교차 분야 탐색" hidden>
     <div class="cz-cross-pick">
       <strong>🔀 교차 분야 탐색</strong>
@@ -93,6 +114,13 @@
       <button class="cz-x" aria-label="임상 추론 랩 닫기">✕</button>
     </form>
     <p class="bz-warning">교육용 가상 파라미터(실제 환자 자료 아님) · 임상 처방 기준으로 사용할 수 없습니다.</p>
+    <details id="czSimulator" hidden>
+      <summary>6단계 임상 추론 시뮬레이터 · 교육용 가상 증례</summary>
+      <label>증례 <select aria-label="교육용 증례"></select></label>
+      <button type="button" data-restart>처음부터</button>
+      <p>아래 계산기와 독립된 가상 연습입니다. 수치는 임상 기준이 아니며 입력한 추정값은 저장하지 않습니다.</p>
+      <form></form>
+    </details>
     <div id="bzPresets" class="bz-pick" role="group" aria-label="가상 시나리오"></div>
     <div class="bz-intro"><strong id="bzCase"></strong><a id="bzTrack" hidden>ECG 선택적 기권 연구 트랙 ↗</a></div>
     <div class="bz-flow" role="status" aria-live="polite"></div>
@@ -171,16 +199,20 @@
 </main>
 
 <script src="constellation.js"></script>
-<script src="learn-store.js?v=93"></script>
-<script src="synckey.js?v=93"></script>
-<script src="tracks-sync.js?v=93"></script>
-<script src="studio-motion.js?v=93"></script>
-<script src="constellation-3d.js?v=93"></script>
-<script src="constellation-research.js?v=93"></script>
-<script src="constellation-layout.js?v=93"></script>
-<script src="research-basket.js?v=93"></script>
-<script src="constellation-bayes.js?v=93"></script>
-<script src="constellation-app.js?v=93"></script>
-<script src="pwa.js?v=93"></script>
+<script src="analytics.js?v=106"></script>
+<script src="evidence-audit.js"></script>
+<script src="learn-store.js?v=106"></script>
+<script src="synckey.js?v=106"></script>
+<script src="sessions.js?v=106"></script>
+<script src="tracks-sync.js?v=106"></script>
+<script src="studio-motion.js?v=106"></script>
+<script src="constellation-3d.js?v=106"></script>
+<script src="constellation-research.js?v=106"></script>
+<script src="constellation-layout.js?v=106"></script>
+<script src="research-basket.js?v=106"></script>
+<script src="features.js?v=106"></script>
+<script src="constellation-bayes.js?v=106"></script>
+<script src="constellation-app.js?v=106"></script>
+<script src="pwa.js?v=106"></script>
 </body>
 </html>

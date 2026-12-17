@@ -1,0 +1,459 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://medkos.local/schemas/twin_state.schema.json",
+  "title": "MedKOS L2 Digital Twin State Timeline",
+  "description": "Public-benchmark and synthetic-educational schema for MedKOS L0-L4 Digital Twin state representation. Personal PHI/DICOM/WGS is strictly prohibited.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case_id",
+    "privacy_tier",
+    "maturity_stage",
+    "organ_focus",
+    "genomic_prior",
+    "phenopacket_timeline",
+    "vvuq"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,63}$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "privacy_tier": {
+      "type": "string",
+      "enum": [
+        "public_benchmark",
+        "synthetic_educational"
+      ],
+      "description": "Only public benchmark or synthetic educational cases are permitted in MedKOS."
+    },
+    "maturity_stage": {
+      "type": "string",
+      "enum": [
+        "l1_variant_only",
+        "l2_multimodal_state",
+        "l3_mechanism_sim",
+        "l4_verified_twin"
+      ]
+    },
+    "organ_focus": {
+      "type": "string",
+      "minLength": 1
+    },
+    "genomic_prior": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference_build",
+        "variants"
+      ],
+      "properties": {
+        "reference_build": {
+          "type": "string",
+          "enum": [
+            "GRCh38",
+            "GRCh37"
+          ]
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "gene",
+              "consequence",
+              "mechanism_class",
+              "l1_scores"
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "hgvs_p"
+                ]
+              },
+              {
+                "required": [
+                  "hgvs_c"
+                ]
+              }
+            ],
+            "properties": {
+              "gene": {
+                "type": "string",
+                "minLength": 1
+              },
+              "hgvs_c": {
+                "type": "string"
+              },
+              "hgvs_p": {
+                "type": "string"
+              },
+              "consequence": {
+                "type": "string"
+              },
+              "mechanism_class": {
+                "type": "string",
+                "enum": [
+                  "lof",
+                  "gof",
+                  "unknown"
+                ]
+              },
+              "l1_scores": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "tool",
+                  "score",
+                  "ci_low",
+                  "ci_high",
+                  "clinvar_label",
+                  "clingen_evidence"
+                ],
+                "properties": {
+                  "tool": {
+                    "type": "string"
+                  },
+                  "score": {
+                    "type": "number"
+                  },
+                  "ci_low": {
+                    "type": "number"
+                  },
+                  "ci_high": {
+                    "type": "number"
+                  },
+                  "clinvar_label": {
+                    "type": "string"
+                  },
+                  "clingen_evidence": {
+                    "type": "string",
+                    "enum": [
+                      "PP3_strong",
+                      "PP3_moderate",
+                      "PP3_supporting",
+                      "BP4_moderate",
+                      "BP4_supporting",
+                      "indeterminate"
+                    ]
+                  },
+                  "gnomad_af": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "kova2_af": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "plddt": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "domain": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "anatomical_geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "modality"
+      ],
+      "properties": {
+        "modality": {
+          "type": "string",
+          "enum": [
+            "CT",
+            "MRI",
+            "none"
+          ]
+        },
+        "mesh_asset_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quantitative_metrics": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "lesion_volume_ml": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "scar_burden_pct": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "min_margin_mm": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "vessel_variant_notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "phenopacket_timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "timestamp"
+        ],
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}"
+          },
+          "ecg": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "qtc_ms": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "rhythm": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "ai_risk_score": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "ci_low": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "ci_high": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          },
+          "labs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "value",
+                "unit"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                },
+                "unit": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "medications": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "drug",
+                "dose"
+              ],
+              "properties": {
+                "drug": {
+                  "type": "string"
+                },
+                "dose": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "cultures_mic": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "organism",
+                "antibiotic",
+                "mic"
+              ],
+              "properties": {
+                "organism": {
+                  "type": "string"
+                },
+                "antibiotic": {
+                  "type": "string"
+                },
+                "mic": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "fhir_omop_codes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "simulations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sim_id",
+          "model_type",
+          "intervention",
+          "predicted_mean",
+          "pi_95_low",
+          "pi_95_high",
+          "unit"
+        ],
+        "properties": {
+          "sim_id": {
+            "type": "string"
+          },
+          "model_type": {
+            "type": "string",
+            "enum": [
+              "pkpd",
+              "cardiac_ep",
+              "bayes_ddx",
+              "surgical_margin"
+            ]
+          },
+          "intervention": {
+            "type": "string"
+          },
+          "predicted_mean": {
+            "type": "number"
+          },
+          "pi_95_low": {
+            "type": "number"
+          },
+          "pi_95_high": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "vvuq": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "has_observed_update",
+        "brier_score",
+        "ece",
+        "mae",
+        "pi95_coverage",
+        "korean_calibration_checked",
+        "limitations"
+      ],
+      "properties": {
+        "has_observed_update": {
+          "type": "boolean"
+        },
+        "brier_score": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "ece": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mae": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "pi95_coverage": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "korean_calibration_checked": {
+          "type": "boolean"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "related_concepts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

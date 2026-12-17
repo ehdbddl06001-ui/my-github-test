@@ -430,3 +430,9 @@ body:has(#czLab[open]){overflow:hidden}
 .cz-specialties button small{clear:both}
 .cz-learning-paths{border-color:var(--accent-border)}
 .cz-learning-paths button b{display:block; color:var(--accent-ink); font-size:.79rem}
+.cz-bridge{grid-column:1/-1;min-width:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.cz-bridge summary{cursor:pointer;font-weight:600}
+.cz-bridge .cz-row{margin-top:8px}
+.cz-bridge .cz-q{max-width:100%}
+.cz-bridge .cz-pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px;margin-top:10px}
+.cz-bridge .cz-pairs button{text-align:left;white-space:normal;overflow-wrap:anywhere}

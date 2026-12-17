@@ -58,6 +58,28 @@ REPORT_WHY = {"answer": "정답이 틀린 것 같다", "options": "보기가 둘
 CONF = {3: "확신", 2: "반반", 1: "찍음"}
 
 
+ERROR_CAUSES = frozenset(("knowledge_gap", "similar_disease", "workup_order", "indication_confusion",
+                          "missed_clue", "high_conf_wrong", "time_pressure"))
+
+
+def error_cause_of(event: dict) -> str:
+    value = event.get("error_cause")
+    return value if isinstance(value, str) and value in ERROR_CAUSES else ""
+
+
+def with_error_causes(events: list[dict]) -> list[dict]:
+    """원본을 유지하고 답 eid 별 마지막 확정 사건만 답에 반영한다."""
+    picked = {}
+    for e in events:
+        target = e.get("answer_eid")
+        if e.get("kind") == "reason" and isinstance(target, str) and error_cause_of(e):
+            rev = e.get("revision") if isinstance(e.get("revision"), int) else 0
+            picked[target] = max(picked.get(target, ("", 0, "", "")), (e["t"], rev, e["eid"], error_cause_of(e)))
+    return [dict(e, error_cause=picked[e["eid"]][-1]) if e.get("eid") in picked and
+            ((e.get("kind") == "answer" and not e.get("ok")) or
+             (e.get("kind") == "check" and e.get("result") == "miss")) else e for e in events]
+
+
 def conf_of(e: dict) -> int:
     """답 사건의 확신도(1 찍음 · 2 반반 · 3 확신) — 없거나 이상한 값은 0. bool 은 받지 않는다(JS Number.isInteger 와 같게)."""
     v = e.get("conf")
@@ -286,6 +308,7 @@ class State:
     later: bool = False
     flags: dict[str, bool] = field(default_factory=dict)
     reasons: dict[str, int] = field(default_factory=dict)
+    error_causes: dict[str, int] = field(default_factory=dict)
     chosen: list[dict] = field(default_factory=list)       # 오답에서 고른 보기(반복 혼동)
     checks_ok: int = 0
     checks_miss: int = 0
@@ -306,7 +329,7 @@ def states(events: list[dict], objective_of: dict[str, str] | None = None) -> di
     """objective_of: {문항id: 학습 목표} — 기록이 남은 뒤에 목표가 붙은 문항을 그 목표로 모은다.
     기록의 objective 는 푼 순간의 값이라, 정리본을 나중에 쓰면 옛 오답이 문항 단위로 떨어져 남는다(2026-09-21)."""
     S: dict[str, State] = {}
-    for e in sorted(events, key=lambda e: (str(e.get("t", "")), e.get("eid", ""))):
+    for e in sorted(with_error_causes(events), key=lambda e: (str(e.get("t", "")), e.get("eid", ""))):
         if e.get("kind") == "flag" and e.get("flag") == SUSPECT:
             continue                      # 문항 오류 신고는 학습 상태에 들어가지 않는다(question_reports.py 가 따로 본다)
         qid = e.get("qid")
@@ -319,6 +342,8 @@ def states(events: list[dict], objective_of: dict[str, str] | None = None) -> di
         if e.get("qid") and e.get("mode") != "variant" and e["qid"] not in s.qids:
             s.qids.append(e["qid"])
         k = e.get("kind")
+        if k in ("answer", "check") and (cause := error_cause_of(e)):
+            s.error_causes[cause] = s.error_causes.get(cause, 0) + 1
         if k == "answer":
             cf = conf_of(e)
             if e.get("ok") and cf == 1:

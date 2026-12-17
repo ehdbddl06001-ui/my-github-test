@@ -22,6 +22,17 @@ DOCS = ROOT / "docs"
 PIPELINES = ROOT / "pipelines"
 
 
+class CardiacAnchor(unittest.TestCase):
+    def test_optional_anchor_uses_registered_parts(self):
+        vessel = "trunk-of-anterior-interventricular-branch-of-left-coronary-a"
+        scene = {"names": [["", "", "wall-of-ventricle"]]}
+        self.assertIsNone(al.cardiac_overlay(scene))
+        scene["names"].append(["", "", vessel])
+        anchor = al.cardiac_overlay(scene)
+        self.assertEqual(anchor["vessel"], vessel)
+        self.assertEqual(anchor["scene"], "heart")
+
+
 class LesionContract(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

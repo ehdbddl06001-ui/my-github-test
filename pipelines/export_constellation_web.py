@@ -447,10 +447,241 @@ def shared_terms(a: dict[str, float], b: dict[str, float]) -> list[str]:
     return sorted(kept, key=lambda t: (-round(a[t] * b[t], 9), t))
 
 
-def similar_papers(papers: list[dict]) -> list[dict]:
+def paper_bridge_analysis(nodes, edges, papers, vecs):
+    """유사도 후보와 실제 기록된 경로를 따로 본다. 그래프를 수정하지 않는다."""
+    by = {n["id"]: n for n in nodes}
+    vectors = vecs if isinstance(vecs, dict) else {p["id"]: v for p, v in zip(papers, vecs)}
+    fact, possible = ({key: set() for key in by} for _ in range(2))
+    for e in edges:
+        a, b = e["a"], e["b"]
+        if a not in by or b not in by:
+            continue
+        if e["kind"] == "fact":
+            fact[a].add(b)
+            fact[b].add(a)
+        elif e["kind"] == "hypothesis" and (e["rel"] in {"principle", "reasoning", "lens", "lens-ref"}
+                                            or {by[a]["kind"], by[b]["kind"]} & {"reasoning", "lens"}):
+            possible[a].add(b)
+            possible[b].add(a)
+
+    def distances(start):
+        dist = {start: 0}
+        frontier = {start}
+        for depth in range(1, 5):
+            frontier = {x for v in frontier for x in fact[v] if x not in dist}
+            if not frontier:
+                break
+            dist.update(dict.fromkeys(frontier, depth))
+        return dist
+
+    def eligible(i):
+        n = by[i]
+        return n["kind"] in {"basic", "concept", "structbio", "genomics"} or (
+            n["kind"] == "paper" and (n.get("landmark") or n.get("studyType") == "review"))
+
+    ids = sorted(p["id"] for p in papers if p["id"] in by and p["id"] in vectors)
+    terms = {}
+    for i in ids:
+        for term, w in vectors[i].items():
+            terms.setdefault(term, []).append((i, w))
+
+    def topic(i):
+        return by[i].get("topic", "")
+
+    # 양쪽의 상위 20개 목록을 합친 뒤 순서 없는 한 쌍당 한 번만 계산한다.
+    pairs = {}
+    for i in ids:
+        dots = {}
+        for term, weight in sorted(vectors[i].items()):
+            for j, w in terms[term]:
+                if i != j:
+                    dots[j] = dots.get(j, 0.) + weight * w
+        choices = [(topic(i) == topic(j), -round(min(1., sim), 6), j)
+                   for j, sim in dots.items() if sim >= .14]
+        for _, neg, j in sorted(choices)[:20]:
+            pairs[tuple(sorted((i, j)))] = -neg
+
+    hubs, hypotheses, gaps = {}, [], []
+    source = None
+    for (a, c), sim in sorted(pairs.items()):
+        if a != source:
+            source, dist = a, distances(a)
+        hops = dist.get(c)
+        cross = topic(a) != topic(c)
+        # 4걸음까지 경로가 없으면 이격도 1. 직접 연결부터 한 걸음마다 0.25씩 더한다.
+        separation = ((hops or 5) - 1) / 4
+        score = round(min(100., (55 * sim + 45 * separation) * (1.25 if cross else 1)), 2)
+        row = dict(a=a, c=c, sim=sim, graphHops=hops, crossTopic=cross, gapTension=score)
+        centers = sorted(i for i in fact[a] & fact[c] if eligible(i))
+        if centers:
+            for i in centers:
+                hub = hubs.setdefault(i, dict(id=i, kind="verified_bridge", pairs=[], topics=set(), centrality=0.))
+                hub["pairs"].append(row)
+                hub["topics"].update([topic(a), topic(c)])
+                hub["centrality"] += 1 / len(centers)
+            continue
+        common = shared_terms(vectors[a], vectors[c])[:4]
+        via = sorted((possible[a] & (possible[c] | fact[c])) | (fact[a] & possible[c]))
+        if via or len(common) >= 2:
+            hypotheses.append(dict(row, kind="hypothesis_bridge", via=via, sharedTerms=common, needsVerification=True))
+            continue
+        if hops in (1, 2):
+            continue
+        # 공백의 범위는 현재 번들이다. 논문 두 편의 ID가 같으면 재빌드 후에도 키가 같다.
+        gid = "gap-" + hashlib.sha256((a + "\n" + c).encode()).hexdigest()[:16]
+        notes = sorted(i for i in fact[a] | fact[c] if by[i]["kind"] in ("concept", "basic"))
+        axis = " · ".join(common)
+        query = [*common]
+        for key in (a, c):
+            unique = [t for t in vectors[key] if t not in common and " " not in t]
+            if unique:
+                query.append(min(unique, key=lambda t: (-vectors[key][t], t)))
+        gaps.append(dict(row, kind="research_gap", gapId=gid, score=score, sharedTerms=common,
+                         disconnectReasons=["4걸음 안에 사실 경로 없음" if hops is None else f"사실 경로 {hops}걸음",
+                                            "공통 중점 미확인"], suspectedAxis=axis,
+                         pubmedQuery=" AND ".join(f'"{t}"[Title/Abstract]' for t in dict.fromkeys(query)),
+                         openalexQuery=" ".join(dict.fromkeys(query)), relatedNotes=notes[:8]))
+
+    def rank(row):
+        return (-row["gapTension"], -row["sim"], row["a"], row["c"])
+
+    for hub in hubs.values():
+        hub["centrality"] = round(hub["centrality"], 5)
+        hub["pairCount"] = len(hub["pairs"])
+        hub["topics"] = sorted(hub["topics"])
+        hub["pairs"].sort(key=rank)
+    return {"bridgeHubs": sorted(hubs.values(), key=lambda h: (-h["centrality"], h["id"])),
+            "hypothesisBridges": sorted(hypotheses, key=rank), "researchGaps": sorted(gaps, key=rank)[:60]}
+
+
+def detect_gap_resolutions(gaps, recent_papers, paper_vecs):
+    """기존 공백의 두 논문을 모두 잇는 새 단서. 인용 횟수만으로 동시 인용을 추측하지 않는다."""
+    def cosine(a, b):
+        x, y = paper_vecs.get(a, {}), paper_vecs.get(b, {})
+        return round(min(1., sum(x[t] * y.get(t, 0.) for t in sorted(x))), 6)
+
+    candidates = {}
+    for gap in gaps:
+        a, c = gap["a"], gap["c"]
+        for p in recent_papers:
+            pid = p["id"]
+            if pid in (a, c):
+                continue
+            sa, sc = cosine(a, pid), cosine(c, pid)
+            signals = []
+            if min(sa, sc) >= SIM_MIN:
+                signals.append("양쪽 논문과 높은 텍스트 유사도")
+            concepts = set(p.get("concepts") or [])
+            if all(concepts.intersection(gap.get(key, [])) for key in ("conceptsA", "conceptsC")):
+                signals.append("양쪽 정리본과 연결")
+            if {a, c}.issubset(p.get("cites") or []):
+                signals.append("양쪽 논문을 함께 인용")
+            if signals:
+                candidates[(gap["gapId"], pid)] = dict(
+                    kind="bridged_by_new_paper", gapId=gap["gapId"], a=a, c=c, paperId=pid,
+                    simA=sa, simC=sc, signals=signals, needsVerification=True)
+    return sorted(candidates.values(), key=lambda r: (-len(r["signals"]), -min(r["simA"], r["simC"]),
+                                                       r["gapId"], r["paperId"]))
+
+
+def resolution_alerts(previous, papers, vecs, nodes, edges):
+    """발행 연도가 아니라 이전 번들 대비 새로 들어온 ID로 판별한다. 재생성 때도 후보를 재검증한다."""
+    old = {n["id"] for n in previous.get("nodes", []) if n["kind"] == "paper"}
+    if not old:
+        return []
+    d = previous.get("discoveries", {})
+    gaps = {g["gapId"]: g for g in d.get("researchGaps", [])}
+    kept = {}
+    for row in d.get("gapResolutions", []):
+        gaps.setdefault(row["gapId"], row["gap"])
+        kept.setdefault(row["gapId"], set()).add(row["paperId"])
+    vectors = {p["id"]: v for p, v in zip(papers, vecs)}
+    added = vectors.keys() - old
+    if not added and not kept:
+        return []
+    clinical = {n["id"] for n in nodes if n["kind"] in ("basic", "concept")}
+    concepts = {}
+    for edge in edges:
+        if edge["kind"] != "fact":
+            continue
+        for a, b in [(edge["a"], edge["b"]), (edge["b"], edge["a"])]:
+            if a in vectors and b in clinical:
+                concepts.setdefault(a, set()).add(b)
+    by_id = {p["id"]: dict(p, concepts=concepts.get(p["id"], set())) for p in papers}
+    alerts = []
+    for gid, gap in gaps.items():
+        if gap["a"] not in vectors or gap["c"] not in vectors:
+            continue
+        pair = dict(gap, conceptsA=concepts.get(gap["a"], set()), conceptsC=concepts.get(gap["c"], set()))
+        recent = [by_id[k] for k in sorted(added | kept.get(gid, set())) if k in by_id]
+        for row in detect_gap_resolutions([pair], recent, vectors):
+            # 새 중점이 생겨 기존 공백이 순위 밖으로 나가도 검토할 당시의 두 출처를 보인다.
+            alerts.append(dict(row, gap=gap))
+    return sorted(alerts, key=lambda r: (-len(r["signals"]), -min(r["simA"], r["simC"]),
+                                         r["gapId"], r["paperId"]))[:60]
+
+
+# 해석을 덧붙이지 않고 초록에 실제로 있는 짧은 단서만 싣는다.
+CUE_PATTERNS = {
+    "populationCue": r"\b(?:\d[\d,]*\s+)?(?:patients|participants|adults|children|women|men|infants) (?:with|aged|who|undergoing|receiving)\b",
+    "outcomeCue": r"\b(?:results?|findings|conclusions?)\s*:|\b(?:was|were)\s+(?:associated with|significantly|not associated)",
+    "limitationsCue": r"\b(?:limitations?|limited by|small sample size|residual confounding|selection bias)\b",
+    "followUpCue": r"\b(?:median |mean )?follow[- ]?up\b|\b(?:for|after|at|over) \d+(?:\.\d+)? (?:days|weeks|months|years)\b",
+    "endpointCue": r"\b(?:primary|main|secondary) (?:efficacy |clinical |safety )?(?:outcome|end ?point|measure)s?\b",
+}
+OPPOSED = (
+    re.compile(r"\b(?:benefits?|beneficial|reduction|reduced|effective|improved|decreased risk|lower risk)\b", re.I),
+    re.compile(r"\b(?:no (?:significant |clinical )?(?:benefits?|difference|reduction|effect)|not effective|"
+               r"did not (?:improve|reduce)|null|increased risk|higher risk|inferior)\b", re.I),
+)
+
+
+def comparison_cues(abstract):
+    text = " ".join(str(abstract or "").replace("**", "").split())
+    found = {}
+    for key, pattern in CUE_PATTERNS.items():
+        match = re.search(pattern, text, re.I)
+        if not match:
+            continue
+        end = re.search(r"[.!?](?=\s|$)|$", text[match.end():])
+        stop = match.end() + end.start()
+        start = match.start()
+        if key == "outcomeCue" and not match[0].endswith(":"):
+            start = text.rfind(". ", 0, start) + 2 if ". " in text[:start] else 0
+        sample = text[start:stop].strip()
+        if len(sample) > 135:
+            sample = sample[:135].rsplit(" ", 1)[0] + "…"
+        if sample:
+            found[key] = sample
+    return found
+
+
+def detect_conflicting_evidence(papers, similarities=None):
+    """제목·초록의 방향 단서가 서로 다른 쌍. 원문 검토 전 가설이며 엣지를 생성하지 않는다."""
+    directions = {}
+    for paper in papers:
+        text = " ".join(str(paper.get(key) or "") for key in ("title", "abstract"))
+        negative = OPPOSED[1].search(text)
+        positive = OPPOSED[0].search(OPPOSED[1].sub(" ", text))
+        if bool(positive) != bool(negative):
+            directions[paper["id"]] = (bool(positive), (positive or negative)[0])
+    pairs = similar_papers(papers) if similarities is None else similarities
+    rows = []
+    for pair in pairs:
+        a, b = sorted((pair["a"], pair["b"]))
+        if a not in directions or b not in directions or directions[a][0] == directions[b][0]:
+            continue
+        if pair["score"] < SIM_MIN or len(pair["terms"]) < SIM_SHARED_MIN:
+            continue
+        rows.append(dict(a=a, b=b, kind="hypothesis", verification_status="needs_fulltext_review",
+                         cueA=directions[a][1], cueB=directions[b][1], score=pair["score"], terms=pair["terms"]))
+    return sorted(rows, key=lambda r: (-r["score"], r["a"], r["b"]))
+
+def similar_papers(papers: list[dict], vecs=None) -> list[dict]:
     """논문 ↔ 논문 사실 엣지. 의미를 읽지 않는다 — 글자가 겹친 낱말과 그 통계만 남긴다."""
     ids = [p["id"] for p in papers]
-    vecs = tfidf_vectors(papers)
+    if vecs is None:
+        vecs = tfidf_vectors(papers)
     inv: dict[str, list[tuple[int, float]]] = {}
     for i, v in enumerate(vecs):
         for t, w in v.items():
@@ -658,6 +889,7 @@ def load_sources() -> dict:
     """저장소의 원본을 읽는다. 시험은 이 함수를 쓰지 않고 build() 에 고정 픽스처를 준다."""
     from export_papers_web import load_records
     from export_atlas_lesions import load_lesions_yaml
+    from concepts import load_questions
     papers = load_records()
     prep = [dict(m, _body=b) for m, b, _ in _metas(CONTENT / "ailab" / "paper-prep")]
     cited = {ref for t in prep for ref in DOC_ID.findall(t["_body"])}
@@ -667,6 +899,7 @@ def load_sources() -> dict:
     concepts = {str(m["id"]): m for m, _, _ in _metas(CONTENT / "concepts") if m.get("type") == "concept"}
     return {
         "papers": papers,
+        "qidObjectives": {qid: q["objective"] for qid, q in load_questions().items() if q.get("objective")},
         "concepts": concepts,
         "genomics": [dict(m, _body=b) for m, b, _ in _metas(CONTENT / "genomics")],
         "atlas": load_lesions_yaml(),
@@ -1076,7 +1309,9 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
 
     # 논문
     papers = sorted(src.get("papers") or [], key=lambda p: p["id"])
+    paper_ids = {p["id"] for p in papers}
     for p in papers:
+        cites = sorted({cid for cid in p.get("cites") or [] if isinstance(cid, str) and cid in paper_ids and cid != p["id"]})
         # 스크랩 날짜가 발표 연도를 대신하면 과거 근거가 최신 논문처럼 표시된다.
         yr = str(p.get("pubdate") or "")[:4]
         topic = canon_topic(p.get("topic"))
@@ -1084,7 +1319,8 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
              date=str(p.get("date") or ""), pmid=str(p.get("pmid") or ""), doi=str(p.get("doi") or ""),
              year=int(yr) if re.fullmatch(r"[1-9][0-9]{3}", yr) else None, citations=p.get("citations") if isinstance(p.get("citations"), int) else None,
              landmark=p.get("landmark"), tags=_tags(p), authorsShort=authors_short(p.get("authors")),
-             **evidence_fields(p.get("title"), p.get("abstract")))
+             **({"cites": cites} if cites else {}),
+             **evidence_fields(p.get("title"), p.get("abstract")), **comparison_cues(p.get("abstract")))
 
     # 정리본(임상 · 기초)
     concepts = src.get("concepts") or {}
@@ -1225,7 +1461,10 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
                 why.append(w)
         edge(a, b, "fact", "link", "구조화학 " + " · ".join(why))
     edges += structbio_paper_edges([s for s in sb_docs if s.get("kind") == "case"], papers, sb_cited)
-    edges += similar_papers(papers)
+    vecs = tfidf_vectors(papers)
+    similarities = similar_papers(papers, vecs)
+    edges += similarities
+    conflict_candidates = detect_conflicting_evidence(papers, similarities)
 
     # ── 가설 엣지(추론 마인드맵) ──
     for m in maps:
@@ -1283,7 +1522,11 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
                   "hypothesis": sum(e["kind"] == "hypothesis" for e in edges), "kinds": dict(sorted(by_kind.items())), "rels": dict(sorted(by_rel.items()))},
         "lenses": [{"key": l["key"], "ko": l["ko"], "blurb": l["blurb"], "axis": list(LENS_AXIS[l["key"]])} for l in LENSES],
         "layers": LAYER_NAME, "kinds": KIND_NAME,
-        "discoveries": discoveries(nodes, edges),
+        "discoveries": {**discoveries(nodes, edges), **paper_bridge_analysis(nodes, edges, papers, vecs),
+                        "conflictCandidates": conflict_candidates,
+                        "gapResolutions": resolution_alerts(src.get("previous", {}), papers, vecs, nodes, edges)},
+        "qidObjectives": {qid: obj for qid, obj in sorted(src.get("qidObjectives", {}).items())
+                          if isinstance(obj, str) and obj.startswith("cn.")},
         "clusters": clusters, "nodes": nodes, "edges": edges, "maps": maps,
     }
     return data, errors
@@ -1305,8 +1548,16 @@ def dump(data: dict) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="검증만(번들을 쓰지 않는다)")
+    ap.add_argument("--report-gaps", action="store_true", help="새 논문 연결 후보 수를 수집 로그에 표시")
     args = ap.parse_args()
-    data, errors = build(load_sources())
+    src = load_sources()
+    if OUT.exists():
+        raw = OUT.read_text(encoding="utf-8").partition("window.MEDKOS_CONSTELLATION = ")[2]
+        if raw:
+            src["previous"] = json.loads(raw.strip().removesuffix(";"))
+    data, errors = build(src)
+    if args.report_gaps:
+        print("신규 논문 연결 후보(원문 대조 대기)", len(data["discoveries"]["gapResolutions"]))
     if errors:
         for e in errors:
             print(f"[FAIL] {e}")

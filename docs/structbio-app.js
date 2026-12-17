@@ -694,7 +694,91 @@
       }
     }
   }, true);
+  var channels = DATA.targets.filter(function (t) { return t.domains && t.domains.length; });
+  var twinData = window.MEDKOS_TWIN_CASES || { cases:[] };
+  function phase0Html(t) {
+    var benchmark = twinData.cases.find(function (c) {
+      return c.case_id === "bench-" + t.key && c.maturity_stage === "l1_variant_only";
+    });
+    if (!benchmark) return "";
+    var report = twinData.phase0;
+    var rows = (report ? report.rows : []).filter(function (r) { return r.gene === t.gene; });
+    function value(n) { return Number.isFinite(n) ? String(n) : "측정 대기"; }
+    var mechanisms = t.gene === "SCN5A" ? {gof:"GoF · LQT3", lof:"LoF · Brugada"} :
+      {gof:"GoF", lof:"LoF", unknown:"기전 미확정"};
+    return '<h3>Phase 0 · 공개 벤치마크</h3><small>실측 집계 ' +
+      (rows.length ? esc(report.run_date) : "측정 대기") + '</small><div class="twin-grid">' +
+      Object.keys(mechanisms).map(function (key) {
+        var r = rows.find(function (row) { return row.mechanism === key; }) || {};
+        return '<div><b>' + mechanisms[key] + '</b><span>AUROC ' + value(r.auroc) +
+          ' · PR-AUC ' + value(r.pr_auc) + '</span><span>ClinGen 보정 기준</span><small>PP3 하한 ' +
+          value(r.pp3_min) + ' · BP4 상한 ' + value(r.bp4_max) + '</small><span>대립유전자 빈도</span>' +
+          '<small>gnomAD v4.1 ' + value(r.gnomad_af) + ' · KOVA 2 ' + value(r.kova2_af) +
+          '</small><span>VUS 재분류 후보 ' + value(r.vus_candidates) + '</span><small>Brier ' +
+          value(r.brier_score) + ' · ECE ' + value(r.ece) + '</small></div>';
+      }).join("") + '</div><small>훈련 라벨 중복과 위치 누수를 점검하고 시간·잔기·도메인별로 분리합니다. ' +
+      'ClinVar 심사 등급별 민감도와 유럽계 라벨 편향을 확인하세요. PP3/BP4는 보조 근거이며 후보는 전문가 검토가 필요합니다.</small>';
+  }
+
+  function showChannel(t) {
+    var summary = document.getElementById("variantSummary");
+    var cached = asset(t.key);
+    summary.innerHTML = '<p><b>' + esc(t.gene + " · " + t.uniprot) + '</b>　' +
+      esc(t.domains.join(" / ")) + '</p><p>' +
+      (cached ? '서열 대조 후 일치하는 변이만 핀으로 표시합니다.' :
+        '구조 캐시 없음 · 서열과 도메인 대조 대기. 온라인에서 공개 모델을 불러올 수 있습니다.') +
+      '</p><button type="button" class="sb-b" id="channelView">' +
+      (cached ? '3D 구조 열기' : '라이브 Fetch · AlphaFold DB') + '</button>' + phase0Html(t);
+    if (t.gene==="SCN5A" && window.MEDKOS_FEATURES?.ENABLE_IMAGING_TWIN_BRIDGE && window.MEDKOS_TIMELINE) {
+      const c = twinData.cases.find(c=>c.case_id==="twin-vt");
+      if (c) {
+        const time = new URLSearchParams(location.search).get("time");
+        const events = window.MEDKOS_TIMELINE.timeline(c).events;
+        const target = events.find(e=>e.label===time) || events[0];
+        const box = document.createElement("div");
+        box.className = "twin-actions";
+        box.textContent = "TWIN-VT 합성 예제 · "+target.label+" "+target.ecg.rhythm+" · 잔기 미지정";
+        window.MEDKOS_TIMELINE.twinLinks(c,target.label,"structbio").forEach(l=>{
+          const a = document.createElement("a"); a.textContent=l.label; a.href=l.href; box.appendChild(a);
+        });
+        summary.appendChild(box);
+      }
+    }
+    summary.querySelector("#channelView").onclick = function () {
+      ST.id = ""; ST.tab = "bench"; ST.view = ""; endCompare(); render();
+      if (cached) openView(t.key);
+      else {
+        document.getElementById("sbAcc").value = t.uniprot;
+        document.getElementById("sbLookup").requestSubmit();
+      }
+      document.getElementById(cached ? "sbSide" : "sbLookup").scrollIntoView({block:"center"});
+    };
+    document.querySelectorAll("#variantChannels button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.value === t.gene));
+    });
+  }
+  function mountChannels() {
+    var box = document.getElementById("variantChannels");
+    if (!box || !channels.length) return;
+    var gene = new URLSearchParams(location.search).get("gene");
+    channels.forEach(function (t) {
+      var b = document.createElement("button");
+      b.className = "sb-b"; b.type = "button"; b.value = b.textContent = t.gene;
+      b.onclick = function () { showChannel(t); };
+      box.appendChild(b);
+    });
+    if (gene) document.getElementById("variantLab").open = true;
+    showChannel(channels.find(function (t) { return t.gene === gene; }) || channels[0]);
+  }
+
   function setStructure(v, data) {
+    var t = channels.find(function (c) { return c.uniprot === data.uniprot; });
+    if (t) {
+      var variants = twinData.cases.filter(function (c) { return c.privacy_tier === "public_benchmark"; })
+        .flatMap(function (c) { return c.genomic_prior.variants; });
+      var pins = V3D._core.variantPins(data, t.gene, variants);
+      data = Object.assign({}, data, { sites:pins.concat(data.sites || []) });
+    }
     activeData = data;
     v.setData(data);
     measuring = false; firstPoint = null;
@@ -1337,7 +1421,7 @@
       if (!entry || !entry.cifUrl) throw new Error("이 UniProt 번호의 대표 모델이 없습니다.");
       data = C.parseCifLite(await receive(entry.cifUrl, false, signal), chain);
       var seq = entry.sequence || entry.uniprotSequence;
-      if ((seq && data.seq !== seq) || data.res.some(function (num, i) { return num !== i+1; }))
+      if ((!seq || data.seq !== seq) || data.res.some(function (num, i) { return num !== i+1; }))
         throw new Error("서열과 모델의 잔기 번호가 일치하지 않습니다.");
       if (data.b.some(function (v) { return v == null || v < 0 || v > 100; })) throw new Error("pLDDT 자료가 불완전합니다.");
       data.source = "afdb"; data.uniprot = id; data.plddt = data.b;
@@ -1421,7 +1505,7 @@
       '<p><label class="sb-note" for="sbSeq">FASTA 또는 아미노산 한 글자 서열</label>' +
       '<textarea class="sb-ta" id="sbSeq" placeholder=">내 단백질&#10;MVLSPADKTNVKAAW…">' + esc(seq) + "</textarea></p>" +
       '<p class="sb-labrow"><button type="button" class="sb-b pri" id="sbSeqGo">분석</button>' +
-      (DATA.targets || []).map(function (t) { return '<button type="button" class="sb-b" data-seqof="' + esc(t.key) + '">' + esc(t.gene || t.key) + " 서열 넣기</button>"; }).join("") +
+      DATA.targets.filter(function (t) { return asset(t.key); }).map(function (t) { return '<button type="button" class="sb-b" data-seqof="' + esc(t.key) + '">' + esc(t.gene || t.key) + " 서열 넣기</button>"; }).join("") +
       "</p>" +
       (a.n ? '<dl class="sb-kv"><dt>길이</dt><dd>' + a.n + " 잔기" + (a.bad ? " (아미노산이 아닌 글자 " + a.bad + "개는 뺐다)" : "") + "</dd>" +
         "<dt>근사 분자량</dt><dd>" + (a.mw / 1000).toFixed(1) + " kDa</dd>" +
@@ -1832,4 +1916,5 @@
   };
 
   route();
+  mountChannels();
 })();

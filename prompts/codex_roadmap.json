@@ -1,0 +1,219 @@
+{
+  "schema_version": 3,
+  "roadmap": "v102-v105",
+  "base_branch": "main",
+  "tasks": [
+    {
+      "id": "v102-t1",
+      "week": 1,
+      "version": "v102",
+      "branch": "codex/v102-variant-lab",
+      "title": "twin_state 계약 연동 · tests.yml 게이트 등록 · 번들 내보내기",
+      "spec_file": "prompts/upgrade_13_v102_variant_lab.md",
+      "section_heading": "## Task 1-1.",
+      "verify_cmds": [
+        "python pipelines/indexer.py --check",
+        "python pipelines/test_twin_schema.py",
+        "python pipelines/publish.py --selftest"
+      ],
+      "post_verify_cmds_if_exists": [
+        "python pipelines/test_variant_lab.py"
+      ]
+    },
+    {
+      "id": "v102-t2",
+      "week": 1,
+      "version": "v102",
+      "branch": "codex/v102-variant-lab",
+      "title": "심장 이온채널 3종(KCNH2·SCN5A·KCNQ1) structbio 표적 확장 & 도메인 3D 핀",
+      "spec_file": "prompts/upgrade_13_v102_variant_lab.md",
+      "section_heading": "## Task 1-2.",
+      "verify_cmds": [
+        "python pipelines/indexer.py --check",
+        "python pipelines/test_twin_schema.py",
+        "python pipelines/test_structbio.py",
+        "python pipelines/test_sync_key.py"
+      ]
+    },
+    {
+      "id": "v102-t3",
+      "week": 1,
+      "version": "v102",
+      "branch": "codex/v102-variant-lab",
+      "title": "Phase 0 변이 해석 대시보드 & ingest_run.py 결과 적재 브리지",
+      "spec_file": "prompts/upgrade_13_v102_variant_lab.md",
+      "section_heading": "## Task 1-3.",
+      "verify_cmds": [
+        "python pipelines/indexer.py --check",
+        "python pipelines/test_twin_schema.py",
+        "python pipelines/test_structbio.py",
+        "python pipelines/test_sync_key.py",
+        "python pipelines/publish.py --selftest"
+      ],
+      "post_verify_cmds_if_exists": [
+        "python pipelines/test_variant_lab.py"
+      ]
+    },
+    {
+      "id": "v103-t1",
+      "week": 2,
+      "version": "v103",
+      "branch": "codex/v103-pkpd-minitwin",
+      "title": "순수 JS 1-컴파트먼트 PK/PD + 약물유전(CPIC/PharmCAT) 엔진",
+      "spec_file": "prompts/upgrade_14_v103_pkpd_minitwin.md",
+      "section_heading": "## Task 2-1.",
+      "verify_cmds": [
+        "python pipelines/indexer.py --check",
+        "python pipelines/test_twin_schema.py"
+      ],
+      "post_verify_cmds_if_exists": [
+        "python pipelines/test_pkpd_twin.py"
+      ]
+    },
+    {
+      "id": "v103-t2",
+      "week": 2,
+      "version": "v103",
+      "branch": "codex/v103-pkpd-minitwin",
+      "title": "실측값 입력 기반 양방향 베이즈 MAP 갱신 (L4→L2 루프) & VVUQ",
+      "spec_file": "prompts/upgrade_14_v103_pkpd_minitwin.md",
+      "section_heading": "## Task 2-2.",
+      "verify_cmds": [
+        "python pipelines/indexer.py --check",
+        "python pipelines/test_twin_schema.py"
+      ],
+      "post_verify_cmds_if_exists": [
+        "python pipelines/test_pkpd_twin.py"
+      ]
+    },
+    {
+      "id": "v103-t3",
+      "week": 2,
+      "version": "v103",
+      "branch": "codex/v103-pkpd-minitwin",
+      "title": "PK/PD 미니 트윈 UI & 성좌/정리본 연동",
+      "spec_file": "prompts/upgrade_14_v103_pkpd_minitwin.md",
+      "section_heading": "## Task 2-3.",
+      "verify_cmds": [
+        "python pipelines/indexer.py --check",
+        "python pipelines/test_twin_schema.py",
+        "python pipelines/test_constellation.py",
+        "python pipelines/test_sync_key.py",
+        "python pipelines/publish.py --selftest"
+      ],
+      "post_verify_cmds_if_exists": [
+        "python pipelines/test_pkpd_twin.py"
+      ]
+    },
+    {
+      "id": "v104-t1",
+      "week": 3,
+      "version": "v104",
+      "branch": "codex/v104-multimodal-cardio",
+      "title": "GA4GH Phenopackets 호환 시변 타임라인 뷰어 (twin-timeline.js)",
+      "spec_file": "prompts/upgrade_15_v104_multimodal_cardio.md",
+      "section_heading": "## Task 3-1.",
+      "verify_cmds": [
+        "python pipelines/indexer.py --check",
+        "python pipelines/test_twin_schema.py",
+        "python pipelines/test_research.py"
+      ],
+      "post_verify_cmds_if_exists": [
+        "python pipelines/test_multimodal_twin.py"
+      ]
+    },
+    {
+      "id": "v104-t2",
+      "week": 3,
+      "version": "v104",
+      "branch": "codex/v104-multimodal-cardio",
+      "title": "해석 가능한 Late-Fusion 멀티모달 결합기 & 불확실성 전파",
+      "spec_file": "prompts/upgrade_15_v104_multimodal_cardio.md",
+      "section_heading": "## Task 3-2.",
+      "verify_cmds": [
+        "python pipelines/indexer.py --check",
+        "python pipelines/test_twin_schema.py",
+        "python pipelines/test_research.py"
+      ],
+      "post_verify_cmds_if_exists": [
+        "python pipelines/test_multimodal_twin.py"
+      ]
+    },
+    {
+      "id": "v104-t3",
+      "week": 3,
+      "version": "v104",
+      "branch": "codex/v104-multimodal-cardio",
+      "title": "한국인 집단 보정(KOVA 2·Korea4K·BIKO) & 시간 분할 VVUQ 리포트",
+      "spec_file": "prompts/upgrade_15_v104_multimodal_cardio.md",
+      "section_heading": "## Task 3-3.",
+      "verify_cmds": [
+        "python pipelines/indexer.py --check",
+        "python pipelines/test_twin_schema.py",
+        "python pipelines/test_research.py",
+        "python pipelines/test_sync_key.py",
+        "python pipelines/publish.py --selftest"
+      ],
+      "post_verify_cmds_if_exists": [
+        "python pipelines/test_multimodal_twin.py"
+      ]
+    },
+    {
+      "id": "v105-t1",
+      "week": 4,
+      "version": "v105",
+      "branch": "codex/v105-imaging-twin-bridge",
+      "title": "atlas3d 익명 벤치마크 CT/MRI 3D 해부·병변 오버레이 확장",
+      "spec_file": "prompts/upgrade_16_v105_imaging_twin_bridge.md",
+      "section_heading": "## Task 4-1.",
+      "verify_cmds": [
+        "python pipelines/indexer.py --check",
+        "python pipelines/test_twin_schema.py",
+        "python pipelines/test_atlas_lesions.py"
+      ],
+      "post_verify_cmds_if_exists": [
+        "python pipelines/test_imaging_twin.py"
+      ]
+    },
+    {
+      "id": "v105-t2",
+      "week": 4,
+      "version": "v105",
+      "branch": "codex/v105-imaging-twin-bridge",
+      "title": "심장 수직 관통 통합 케이스(TWIN-VT형: MRI 흉터 + ECG + 이온채널 변이)",
+      "spec_file": "prompts/upgrade_16_v105_imaging_twin_bridge.md",
+      "section_heading": "## Task 4-2.",
+      "verify_cmds": [
+        "python pipelines/indexer.py --check",
+        "python pipelines/test_twin_schema.py",
+        "python pipelines/test_atlas_lesions.py",
+        "python pipelines/test_research.py"
+      ],
+      "post_verify_cmds_if_exists": [
+        "python pipelines/test_imaging_twin.py"
+      ]
+    },
+    {
+      "id": "v105-t3",
+      "week": 4,
+      "version": "v105",
+      "branch": "codex/v105-imaging-twin-bridge",
+      "title": "내·외과 확장 준비도 & VVUQ 거버넌스 감사 마감",
+      "spec_file": "prompts/upgrade_16_v105_imaging_twin_bridge.md",
+      "section_heading": "## Task 4-3.",
+      "verify_cmds": [
+        "python pipelines/indexer.py --check",
+        "python pipelines/test_twin_schema.py",
+        "python pipelines/test_atlas_lesions.py",
+        "python pipelines/test_structbio.py",
+        "python pipelines/test_constellation.py",
+        "python pipelines/test_research.py",
+        "python pipelines/test_sync_key.py",
+        "python pipelines/publish.py --selftest"
+      ],
+      "post_verify_cmds_if_exists": [
+        "python pipelines/test_imaging_twin.py"
+      ]
+    }
+  ]
+}

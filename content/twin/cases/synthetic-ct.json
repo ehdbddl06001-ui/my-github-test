@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "case_id": "synthetic-ct",
+  "title": "CT · 심실 벽 모의 병변",
+  "privacy_tier": "synthetic_educational",
+  "maturity_stage": "l3_mechanism_sim",
+  "organ_focus": "heart",
+  "genomic_prior": {
+    "reference_build": "GRCh38",
+    "variants": []
+  },
+  "phenopacket_timeline": [],
+  "related_concepts": [],
+  "vvuq": {
+    "has_observed_update": false,
+    "brier_score": null,
+    "ece": null,
+    "mae": null,
+    "pi95_coverage": null,
+    "korean_calibration_checked": false,
+    "limitations": [
+      "합성 기하 · 표면 표본점 근사, 실제 판독 불가"
+    ]
+  },
+  "anatomical_geometry": {
+    "modality": "CT",
+    "mesh_asset_ref": "atlas:heart",
+    "quantitative_metrics": {
+      "lesion_volume_ml": 0.55,
+      "scar_burden_pct": null,
+      "min_margin_mm": 3,
+      "vessel_variant_notes": "기준 심장 모형의 관상동맥 사용 · 가상 전도로"
+    }
+  }
+}

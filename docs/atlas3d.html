@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 3D 아틀라스 — 해부 · 실제 골절 · 병변 보기</title>
-<script src="theme.js?v=93"></script>
-<link rel="stylesheet" href="atlas3d.css?v=93" />
+<script src="theme.js?v=106"></script>
+<link rel="stylesheet" href="atlas3d.css?v=106" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#f3f6fa" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -27,6 +27,7 @@
   <a href="genomics.html">🔬 유전체학</a>
   <a href="structbio.html">🧬 구조화학</a>
   <a href="constellation.html">🌌 지식 성좌</a>
+  <a href="evidence.html">📚 근거 검증</a>
   <a href="whatsnew.html">🆕 새 자료</a>
   <a href="search.html">🔍 검색</a>
 </nav>
@@ -46,14 +47,41 @@
     </div>
   </div>
 </header>
+<details id="imagingTwin" hidden>
+  <summary>심장 CT / MRI · 3D 마진 실습</summary>
+  <p>합성 교육용 모델입니다. 실제 영상 판독이나 시술 계획에 사용할 수 없습니다.</p>
+  <label>사례 <select id="imagingCase"></select></label>
+  <p id="imagingMetrics"></p>
+  <div class="it-columns">
+    <div>
+      <canvas id="imagingCanvas" role="img" aria-label="심실 벽, 관상동맥, 합성 병변과 가상 전도로의 회전 투영"></canvas>
+      <label>좌우 회전 <input type="range" id="imagingAngle" min="-180" max="180" value="0"></label>
+      <small id="imagingCredit"></small>
+    </div>
+    <div>
+      <label>가상 마진 <output id="imagingMm"></output>
+        <input id="imagingMargin" type="range" min="0" max="20" step="0.5" value="3">
+      </label>
+      <div id="imagingDistance" role="status"></div>
+      <small>구형 병변의 표면부터 관상동맥의 가장 가까운 표본점과 가상 전도로까지의 잔여 거리입니다. 음수는 겹침입니다. 95% 예측구간은 합성 거리 오차의 표준편차를 1 mm로 가정했습니다.</small>
+      <button type="button" id="imagingFocus">아틀라스에 위치 표시</button>
+    </div>
+  </div>
+  <div id="imagingCaseInfo"></div>
+</details>
 <main class="at-main" id="atlas"></main>
 
+<script src="features.js?v=106"></script>
+<script src="twin-cases.js"></script>
+<script src="twin-timeline.js?v=106"></script>
+<script src="twin-imaging.js?v=106"></script>
 <script src="atlas3d-data.js"></script>
 <script src="atlas3d-lesions.js"></script>
-<script src="zoom.js?v=93"></script>
-<script src="synckey.js?v=93"></script>
-<script src="tracks-sync.js?v=93"></script>
-<script src="atlas3d-app.js?v=93"></script>
-<script src="pwa.js?v=93"></script>
+<script src="zoom.js?v=106"></script>
+<script src="synckey.js?v=106"></script>
+<script src="sessions.js?v=106"></script>
+<script src="tracks-sync.js?v=106"></script>
+<script src="atlas3d-app.js?v=106"></script>
+<script src="pwa.js?v=106"></script>
 </body>
 </html>

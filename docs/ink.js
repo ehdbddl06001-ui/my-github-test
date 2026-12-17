@@ -1171,13 +1171,19 @@ var MEDKOS_INK = (function () {
     // 판형(2026-11-23) — 필기가 없거나 판형 12 에서 쓴 필기면 새 모양(2), 그 전에 쓴 필기가 있으면 옛 모양(1)으로 그린다.
     // 새 모양은 요약 · 혼동 · 시험 쟁점의 줄 배치가 달라, 옛 모양 위에 그은 밑줄 · 동그라미가 글자와 어긋나기 때문이다.
     st.form = UI.rec && UI.rec.doc.r !== 2 && countStrokes(UI.rec.doc) ? 1 : 2;
-    UI.content.innerHTML = noteBarHtml(st, n) + `<div class="ink-cn"></div>` + PAPER_HTML + (UI.tool.margin || UI.hasM ? MARGIN_HTML : "");
+    const changes = L && L.changeHtml ? L.changeHtml(st.id) : "";
+    UI.content.innerHTML = changes + noteBarHtml(st, n) + `<div class="ink-cn"></div>` + PAPER_HTML + (UI.tool.margin || UI.hasM ? MARGIN_HTML : "");
     UI.content.classList.toggle("cloze", !!UI.cloze);
     const box = UI.content.querySelector(".ink-cn");
     // 도식에는 내가 이 정리본에서 틀린 문항의 경로를 진하게 그린다(2026-11-23) — 필기장에는 「이 사례」가 없어 아무것도 강조되지 않았다
     let cases = [];
     try { if (L && typeof L.wrongCases === "function") cases = L.wrongCases(st.id); } catch (e) { cases = []; }
-    try { if (use && L && typeof L.renderConcept === "function") L.renderConcept(box, st.id, null, null, use, { form: st.form, cases }); } catch (e) { /* 아래 안내 */ }
+    try {
+      if (use && L && typeof L.renderConcept === "function") {
+        if (st.old || !st.live) L.renderConcept(box, st.id, null, null, use, { form: st.form, cases, snapshot: true });
+        else L.renderConcept(box, st.id, null, null, use, { form: st.form, cases });
+      }
+    } catch (e) { /* 아래 안내 */ }
     const art = box.querySelector("article");
     if (!art) { box.innerHTML = `<div class="ink-q" data-b="c:none">정리본을 찾지 못했습니다(${esc(st.id)}) — 필기만 보입니다.</div>`; return; }
     art.querySelectorAll("details").forEach((d) => { d.open = true; });
@@ -3543,7 +3549,9 @@ var MEDKOS_INK = (function () {
   gateIfNeeded();
   try {                                                          // 다른 화면의 메뉴 줄에서 넘어왔다(ink = 예전 주소)
     const view = HOST ? "" : new URLSearchParams(location.search).get("view");
-    if (view === "shelf" || view === "ink") showShelf();
+    const note = view === "shelf" && new URLSearchParams(location.search).get("note");
+    if (note && typeof LEARN === "object" && LEARN.concept(note)) open("concept",note);
+    else if (view === "shelf" || view === "ink") showShelf();
     if (view === "basic") showShelf("basic");
     if (view === "ink") showAll();
   } catch (e) { /* 주소를 못 읽으면 그냥 둔다 */ }

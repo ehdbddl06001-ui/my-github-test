@@ -286,7 +286,9 @@ function dueList() {
   const byId = {};
   [].concat(KMLE, USMLE, IMAGING, VARIANT).forEach((q) => { if (q && q.id && !byId[q.id]) byId[q.id] = q; });
   const seen = new Set(), out = [];
-  keys.sort((a, b) => String((sc[a] || {}).due).localeCompare(String((sc[b] || {}).due)) || String(a).localeCompare(String(b)))
+  const states = LEARN.states(), today = todayStr();
+  const score = new Map(keys.map(k => [k, reviewPriority(sc[k].due, states[k], today) + (states[k]?.reReviewReason ? 100 : 0)]));
+  keys.sort((a,b) => score.get(b)-score.get(a) || sc[a].due.localeCompare(sc[b].due) || a.localeCompare(b))
     .forEach((k) => {
       let p = null;
       try { p = LEARN.pickRetest(k); } catch (e) { p = null; }
@@ -536,7 +538,7 @@ let correctCnt = 0;
 let sessionWrong = [];
 let answers = [];   // 위치별 선택(idx). null=미답 → 뒤로가기·이어풀기 지원
 
-const PROG_KEY = "medkos_quiz_progress";
+let drawSessions;
 
 function latestCreated(list) {
   return list.reduce((mx, q) => (q.created && q.created > mx ? q.created : mx), "");
@@ -792,6 +794,7 @@ function trackLists(list, solved, k0) {
 function trackedDeck(solved) { return trackLists(currentList(), solved, 0); }
 // 한 문항을 채점할 때마다 — 가중치가 방금 바뀌었으니 아직 안 푼 뒷부분을 다시 엮는다(이미 답한 문항 · 지금 문항은 그대로)
 function reorderRest() {
+  if (deck.bridge) return;
   if (!TRACK_MODES.includes($("mode").value)) return;
   let from = pos + 1;
   answers.forEach((a, i) => { if (a != null && i + 1 > from) from = i + 1; });
@@ -803,6 +806,7 @@ function reorderRest() {
 // 이 문항이 어느 칸에서 나왔나 — 두 칸 덱은 엮을 때 정한 칸, 최신 세트 · 안 푼 문항(과목 돌림 · 가중 없음)은 기본 칸,
 // 다시 풀기 · 골라 풀기는 칸 없음(첫 풀이 비교에 섞지 않는다)
 function trackOf(q) {
+  if (deck.bridge) return null;
   if (deckTrack[q.id]) return deckTrack[q.id];
   return BALANCED_MODES.includes($("mode").value) ? "base" : null;
 }
@@ -840,6 +844,30 @@ const TODAY_KEEP_DAYS = 60;      // 첫 풀이가 이 날수보다 오래된 것
 // due: 복습 문항(오래 밀린 순) · fresh: 두 칸으로 엮은 안 푼 문항 [{q, track}] · n: 덱 크기
 // opt.focus: 집중 과목의 안 푼 문항(쓸 순서) · opt.keep: 다시 확인할 문항(오래된 순)
 // → [{q, track, slot}] — slot due · keep · focus · weak · base. 복습 · 다시 확인은 track "".
+function overdueDays(due, day) {
+  return Math.max(0, (Date.parse(day) - Date.parse(due)) / 86400000) || 0;
+}
+// 확신 오답에는 한 달치 우선순위를 더한다. 먼저 밀린 목표도 계속 앞으로 온다.
+function reviewPriority(due, state, day) {
+  return overdueDays(due,day) + (state && state.confWrong ? 30 : 0);
+}
+function clusterDeck(raw, due, all) {
+  const groups = new Map(raw.split(",").filter(x => x.startsWith("cn.")).slice(0, 30).map(id => [id, []]));
+  const seen = new Set();
+  for (const q of due.concat(all)) {
+    if (groups.has(q.objective) && !seen.has(q.id)) {
+      seen.add(q.id);
+      groups.get(q.objective).push(q);
+    }
+  }
+  const result = [];
+  for (let i=0; i<15 && result.length<15; i++) {
+    const round = [...groups.values()].map(g => g[i]).filter(Boolean);
+    if (!round.length) break;
+    result.push(...round);
+  }
+  return result.slice(0,15);
+}
 function todayPlan(due, fresh, n, opt) {
   const o = opt || {};
   const dueIds = new Set(due.map((q) => q.id));
@@ -848,7 +876,10 @@ function todayPlan(due, fresh, n, opt) {
   const focus = (o.focus || []).filter((q) => !dueIds.has(q.id));
   const restIds = new Set();
   rest.forEach((x) => restIds.add(x.q.id)); keep.forEach((q) => restIds.add(q.id)); focus.forEach((q) => restIds.add(q.id));
-  const wantDue = Math.min(due.length, Math.max(Math.ceil(n * TODAY_DUE_SHARE), n - restIds.size));
+  const auto = o.backlogMode === "auto";
+  const share = o.backlogMode === "catchup" || (auto && o.overdue30Count >= 50) ? 10/15
+    : auto && o.overdue30Count >= 15 ? 8/15 : TODAY_DUE_SHARE;
+  const wantDue = Math.min(due.length, Math.max(Math.ceil(n * share), n - restIds.size));
   const out = due.slice(0, wantDue).map((q) => ({ q, track: "", slot: "due" }));
   const used = new Set(out.map((x) => x.q.id));
   const take = (x) => { used.add(x.q.id); out.push(x); };
@@ -896,7 +927,9 @@ function focusPeriods(raw) {
   return arr.filter((p) => p && typeof p.subject === "string" && p.subject && FOCUS_DAY_RE.test(String(p.from || ""))
       && FOCUS_DAY_RE.test(String(p.to || "")) && p.from <= p.to)
     .map((p) => ({ id: String(p.id || p.subject + "|" + p.from), subject: p.subject, from: p.from, to: p.to,
-      label: String(p.label || "").slice(0, 40) }))
+      label: String(p.label || "").slice(0, 40),
+      ...(p.mode === "clerkship" ? {mode:"clerkship",department:p.subject,
+        rotationLabel:String(p.rotationLabel || p.label || "").slice(0,40),oralPrepEnabled:p.oralPrepEnabled !== false} : {}) }))
     .sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : a.to < b.to ? -1 : a.to > b.to ? 1 : 0));
 }
 // 오늘이 든 기간(시작 · 끝 날 포함) · 앞으로 올 기간
@@ -973,6 +1006,7 @@ function loadFocus() {
 }
 function saveFocus(periods) {
   try { localStorage.setItem(FOCUS_KEY, JSON.stringify({ v: 1, periods: focusPeriods(periods) })); } catch (e) { /* 저장 불가 — 이번 화면만 */ }
+  if (window.MEDKOS_BRIEFING) MEDKOS_BRIEFING.refresh();
 }
 function keepOn() { try { return localStorage.getItem(KEEP_KEY) === "1"; } catch (e) { return false; } }
 // 다시 확인할 문항 — 고른 종목에 있는 것만, 오래된 순
@@ -996,6 +1030,15 @@ function focusOrder(list, subs, W, day) {
   return roundRobin(subs.map((s) => spreadFigures(weakOrder(list.filter((q) => subjCanon(q) === s), W, day))));
 }
 // 오늘의 학습 덱 — list: 안 푼 문항(고른 종목 · 과목). 새 문항 쪽은 「두 칸 섞어 풀기」와 같은 순서다.
+const BACKLOG_KEY = "medkos_backlog_mode";
+let backlogMode = "auto";
+try {
+  const saved = localStorage.getItem(BACKLOG_KEY);
+  if (["balanced","catchup"].includes(saved)) backlogMode = saved;
+} catch (e) { /* 기기 설정을 읽지 못하면 자동 */ }
+function overdue30Count(day) {
+  return Object.values(LEARN.schedule()).filter(r => r.due && overdueDays(r.due,day) >= 30).length;
+}
 function todayDeck(list, solved) {
   const day = todayStr(), s = solved || solvedIds();
   const all = [].concat(KMLE, USMLE, IMAGING, VARIANT);
@@ -1004,6 +1047,7 @@ function todayDeck(list, solved) {
   const fresh = mixTracks(weak, balanceBySubject(list, solvedBySubject(all, s), day), 0);
   const subs = focusSubjects(loadFocus(), day);
   return todayPlan(dueList(), fresh, TODAY_SIZES[todayMinutes()], {
+    backlogMode, overdue30Count:overdue30Count(day),
     focus: subs.length ? focusOrder(list, subs, W, day) : [],
     keep: keepOn() ? keepList() : [],
   });
@@ -1018,11 +1062,12 @@ function renderToday() {
   if (!box) return;
   const min = todayMinutes();
   box.querySelectorAll("button[data-min]").forEach((b) => b.setAttribute("aria-pressed", +b.getAttribute("data-min") === min ? "true" : "false"));
+  box.querySelectorAll("[data-backlog]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.backlog===backlogMode)));
   let plan = [], dueAll = 0;
   try { plan = todayCardDeck(); dueAll = dueList().length; } catch (e) { plan = []; }
   const c = todayCounts(plan);
   const parts = [];
-  if (c.due) parts.push(`복습 ${c.due}` + (dueAll > c.due ? `(밀린 ${dueAll}개 중 오래된 것부터)` : ""));
+  if (c.due) parts.push(`복습 ${c.due}` + (dueAll > c.due ? `(예정 ${dueAll}개 중 30일 이상 ${overdue30Count(todayStr())}개 · 확신 오답 우선)` : ""));
   if (c.keep) parts.push(`다시 확인 ${c.keep}`);
   if (c.focus + c.weak + c.base) {
     const subs = focusSubjects(loadFocus(), todayStr()).map(subjKo).join(" · ");
@@ -1037,6 +1082,7 @@ function renderToday() {
   const sb = $("todayStartBtn");
   sb.textContent = plan.length ? `▶ ${min}분 학습 시작 (${plan.length}문항)` : "▶ 오늘의 학습";
   sb.disabled = !plan.length;
+  if ($("briefStart")) $("briefStart").disabled = sb.disabled;
   const st = $("todayStreak");
   if (st && typeof LEARN === "object" && LEARN.load) {
     const days = LEARN.load().filter((e) => e && e.kind === "answer").map((e) => e.day || String(e.t || "").slice(0, 10));
@@ -1052,6 +1098,7 @@ function addDayStr(d, n) { return new Date(Date.parse(d) + n * 864e5).toISOStrin
 function focusName(p) { return p.label || subjKo(p.subject); }
 // 카드의 집중 과목 줄 — 지금 집중(이름표 · 끝나는 날 · 안 푼 수 · 첫 풀이 정답) 또는 한 줄 권유 + 「일정」
 function renderTodayFocus() {
+  if (window.MEDKOS_CLERKSHIP) MEDKOS_CLERKSHIP.render();
   const host = $("todayFocus");
   if (!host) return;
   const day = todayStr(), periods = loadFocus(), now = focusNow(periods, day), later = focusLater(periods, day);
@@ -1102,6 +1149,7 @@ function renderFocusEdit() {
     + `<label>시작 <input type="date" id="feFrom" value="${day}"></label>`
     + `<label>끝 <input type="date" id="feTo" value="${addDayStr(day, 13)}"></label>`
     + `<label class="fe-label">이름표 <input id="feLabel" maxlength="40" placeholder="예: 호흡기 계절학기"></label>`
+    + `<label><input type="checkbox" id="feClerk"> 실습 집중</label><label><input type="checkbox" id="feOral" checked> 구술 연습</label>`
     + `<button type="button" class="small primary" id="feAdd">추가</button></div>`
     + `<p class="fe-msg muted small" id="feMsg">기간 안에서는 새 문항의 절반을 그 과목에서 냅니다(복습 · 두 칸은 그대로). 기간이 겹치면 두 과목을 번갈아 냅니다.</p>`
     + (cur.length ? `<ul class="fe-list">` + cur.map((p) => `<li><span>${p.from <= day ? "<b>지금</b> · " : ""}${escapeHtml(focusName(p))}`
@@ -1117,7 +1165,9 @@ function renderFocusEdit() {
     const from = $("feFrom").value, to = $("feTo").value;
     if (!FOCUS_DAY_RE.test(from) || !FOCUS_DAY_RE.test(to) || from > to) { $("feMsg").textContent = "시작 · 끝 날을 확인하세요(시작이 끝보다 늦을 수 없습니다)."; return; }
     if (to < day) { $("feMsg").textContent = "이미 지난 기간입니다."; return; }
-    saveFocus(periods.concat([{ id: "f" + Date.now().toString(36), subject: sub.value, from, to, label: $("feLabel").value.trim() }]));
+    const label = $("feLabel").value.trim();
+    const extra = $("feClerk").checked ? {mode:"clerkship",department:sub.value,rotationLabel:label,oralPrepEnabled:$("feOral").checked} : {};
+    saveFocus(periods.concat([{ id:"f"+Date.now().toString(36), subject:sub.value, from,to,label,...extra }]));
     changed();
   };
   box.querySelectorAll("button[data-fe-del]").forEach((b) => {
@@ -1316,6 +1366,62 @@ function buildDeck() {
 
 function startQuiz() {
   deck = buildDeck();
+  beginDeck();
+}
+function bridgeEnabled() {
+  return !!(window.MEDKOS_FEATURES && window.MEDKOS_FEATURES.ENABLE_CONSTELLATION_BRIDGE_QUIZ);
+}
+function startBridgeQuiz(anchor, saved) {
+  if (!bridgeEnabled()) return;
+  const msg = $("bridgeMessage");
+  function unavailable(text) { msg.hidden = false; msg.textContent = text; }
+  function build() {
+    const R = window.MEDKOS_CZ_RESEARCH, data = window.MEDKOS_CONSTELLATION;
+    if (!R || !data) { unavailable("성좌 자료를 불러올 수 없습니다."); return; }
+    const byId = new Map(), groups = new Map();
+    for (const q of [...KMLE,...USMLE]) {
+      if (!q.objective || byId.has(q.id)) continue;
+      byId.set(q.id,q);
+      if (!groups.has(q.objective)) groups.set(q.objective,[]);
+      groups.get(q.objective).push(q);
+    }
+    const session = R.buildConstellationBridgeSession(anchor,R.factIndex(data),groups,window.MEDKOS_CONCEPTS || {});
+    if (!session) { unavailable("공통 기전으로 연결된 두 과목에서 5문항을 구성할 수 없습니다."); return; }
+    const list = session.items.map(item => item.type === "exam" ? byId.get(item.id) :
+      LEARN.quizQuestion(LEARN.concept(item.objective),item.index));
+    if (list.some(q => !q)) { unavailable("감별 퀴즈 보기가 부족합니다."); return; }
+    if (!$("quiz").classList.contains("hidden")) return;
+    list.bridge = session;
+    list.signature = list.map(q => q.id + "@" + (q.qversion || 1) + (q.isCheck ? JSON.stringify(q.options) : ""));
+    if (saved && JSON.stringify(saved.bridgeSignature) !== JSON.stringify(list.signature)) {
+      unavailable("문항 구성이 변경되어 이전 답을 복원할 수 없습니다. 성좌에서 새로 시작하세요.");
+      return;
+    }
+    deckTrack = {};
+    deck = list;
+    if (saved) restoreDeck(saved);
+    else beginDeck();
+  }
+  if (window.MEDKOS_CONSTELLATION) { build(); return; }
+  const script = document.createElement("script");
+  script.src = "constellation.js";
+  script.onload = build;
+  script.onerror = () => unavailable("성좌 자료가 이 기기에 없습니다. 연결 후 다시 시도하세요.");
+  document.head.appendChild(script);
+}
+
+
+function startClusterReview(raw) {
+  const chosen = clusterDeck(raw, dueList(), [...KMLE, ...USMLE, ...IMAGING, ...VARIANT]);
+  if (!chosen.length) {
+    $("todayPlan").textContent = "이 군집에 연결된 문항이 없습니다.";
+    return;
+  }
+  deckTrack = {};
+  deck = chosen;
+  beginDeck();
+}
+function beginDeck() {
   if (deck.length === 0) {
     const mode = $("mode").value;
     const msg = mode === "today"
@@ -1528,6 +1634,7 @@ function renderConfRow(q, answered) {
    풀기 전에는 숨기고 채점 뒤에만 보인다. */
 function tagText(q, reveal) {
   let tag;
+  if (q.isCheck) return "성좌 · 30초 감별 퀴즈";
   if (q.isVariant) {
     tag = "🔁 변형 문제" + (reveal && q.context ? " · " + q.context : "");
   } else if (q.exam === "imaging") {
@@ -1614,7 +1721,7 @@ function grade(chosenIdx, btn) {
   if (ok) {
     correctCnt++;
   } else {
-    if (!q.isVariant) recordWrong(q, chosenIdx);    // 변형은 오답노트가 아니라 학습 기록에만
+    if (!q.isVariant && !q.isCheck) recordWrong(q, chosenIdx);    // 변형은 오답노트가 아니라 학습 기록에만
     sessionWrong.push(q);
   }
   if (typeof LEARN === "object") {                  // 덧붙이기만 하는 학습 기록
@@ -1659,7 +1766,7 @@ function renderExplanation(q, chosenIdx, ok) {
   const verdict = ok
     ? `<div class="verdict ok">✅ 정답입니다! 정답: ${label(q.answer - 1, q)}</div>`
     : `<div class="verdict bad">❌ 오답입니다. 당신의 선택: ${label(chosenIdx, q)} / 정답: ${label(q.answer - 1, q)}
-       <div class="muted">${q.isVariant ? "↳ 학습 기록에 남았습니다 — 「오답 복습」에서 이 변형을 다시 풀 수 있습니다."
+       <div class="muted">${q.isCheck ? "↳ 정리본 학습 기록에 남았습니다." : q.isVariant ? "↳ 학습 기록에 남았습니다 — 「오답 복습」에서 이 변형을 다시 풀 수 있습니다."
                                           : "↳ 이 오답은 오답노트에 자동 저장되었습니다."}</div></div>`;
 
   let bodyHtml;
@@ -1680,7 +1787,7 @@ function renderExplanation(q, chosenIdx, ok) {
   // 오답이면 해설보다 먼저 「오답 확인 → 선택한 오답과 정답 비교 → 정리본」 흐름을, 정답이면 표시(찍었다 등)만 붙인다.
   let learnHtml = "";
   try {
-    if (q.isVariant) learnHtml = variantFootHtml(q);
+    if (q.isVariant || q.isCheck) learnHtml = variantFootHtml(q);
     else if (typeof LEARN === "object") learnHtml = ok ? LEARN.flagRowHtml(q) : LEARN.wrongPanelHtml(q, chosenIdx);
   } catch (e) { learnHtml = ""; }             // 학습 흐름 오류가 해설 표시를 막지 않게
   // 변형은 해설이 먼저, 원래 문항·정리본은 그 뒤(오답 흐름 패널이 없다)
@@ -1691,8 +1798,9 @@ function renderExplanation(q, chosenIdx, ok) {
   el.innerHTML = ok || q.isVariant ? verdict + bodyHtml + attributionHtml(q) + atlasHtml + learnHtml + reportHtml
                     : verdict + learnHtml + `<div class="expl-head">해설</div>` + bodyHtml + attributionHtml(q) + atlasHtml + reportHtml;
   el.classList.remove("hidden");
+  if (!ok && typeof LEARN === "object") LEARN.causePanel(el,q,chosenIdx);
   try {
-    if (q.isVariant) bindVariantFoot(el, q);
+    if (q.isVariant || q.isCheck) bindVariantFoot(el, q);
     else if (typeof LEARN === "object") LEARN.bind(el, q, chosenIdx);
   } catch (e) { /* 무시 — 해설은 이미 보인다 */ }
   try { if (typeof LEARN === "object" && LEARN.bindReport) LEARN.bindReport(el, q); } catch (e) { /* 무시 */ }
@@ -2147,34 +2255,41 @@ function closeZoom() {
 // ── 진행 저장/복원(localStorage) ─────────────────────────────
 function saveProgress() {
   try {
-    localStorage.setItem(PROG_KEY, JSON.stringify({
+    const progress = {
+      bridge: deck.bridge && deck.bridge.anchor, bridgeSignature: deck.signature,
       exam: exam(), decks: SEL.slice(), mode: $("mode").value, subject: $("subject").value,
       step: $("step").value, style: $("style").value, ids: deck.map((q) => q.id), tracks: deck.map((q) => deckTrack[q.id] || ""), answers, pos,
-    }));
+    };
+    MEDKOS_SESSIONS.put(MEDKOS_SESSIONS.slot(progress),progress);
   } catch (e) { /* 저장 실패는 무시 */ }
 }
 function loadProgress() {
-  try { return JSON.parse(localStorage.getItem(PROG_KEY) || "null"); }
-  catch (e) { return null; }
+  return Object.values(MEDKOS_SESSIONS.all()).filter(r => r.value?.ids)
+    .sort((a,b) => b.at.localeCompare(a.at))[0]?.value;
 }
-function clearProgress() { localStorage.removeItem(PROG_KEY); refreshResume(); }
+function clearProgress() {
+  MEDKOS_SESSIONS.put(MEDKOS_SESSIONS.slot({bridge:deck.bridge,exam:exam()}),null);
+  refreshResume();
+}
 
 function refreshResume() {
+  if (drawSessions) drawSessions();
   const p = loadProgress();
   const btn = $("resumeBtn");
   if (!btn) return;
-  if (p && p.ids && p.ids.length && (p.pos || 0) < p.ids.length) {
+  if (p && (!p.bridge || bridgeEnabled()) && p.ids && p.ids.length && (p.pos || 0) < p.ids.length) {
     btn.classList.remove("hidden");
     const names = Array.isArray(p.decks) && p.decks.length ? p.decks.map((d) => examName(d)).join("+") : examName(p.exam);
-    btn.textContent = `이어서 풀기 (${(p.pos || 0) + 1}/${p.ids.length} · ${names})`;
+    btn.textContent = (p.bridge ? "성좌 통합 · " : "") + `이어서 풀기 (${(p.pos || 0) + 1}/${p.ids.length} · ${names})`;
   } else {
     btn.classList.add("hidden");
   }
 }
 
-function resumeQuiz() {
-  const p = loadProgress();
+function resumeQuiz() { resumeSession(loadProgress()); }
+function resumeSession(p) {
   if (!p || !p.ids) return;
+  if (p.bridge) { startBridgeQuiz(p.bridge,p); return; }
   if (Array.isArray(p.decks) && p.decks.length) setSel(p.decks);
   else if (p.exam) setSel([p.exam]);
   onExamChange();
@@ -2189,8 +2304,14 @@ function resumeQuiz() {
   DECK_ORDER.forEach((d) => DECKS[d].forEach((q) => { if (!byId[q.id]) byId[q.id] = q; }));
   deckTrack = {};
   (p.ids || []).forEach((id, i) => { const t = (p.tracks || [])[i]; if (t) deckTrack[id] = t; });
-  deck = p.ids.map((id) => byId[id]).filter(Boolean);
+  const resumed = p.ids.map((id,i) => ({q:byId[id],a:p.answers[i],i})).filter(x => x.q);
+  deck = resumed.map(x => x.q);
   if (!deck.length) { clearProgress(); return; }
+  p.answers = resumed.map(x => x.a);
+  p.pos = resumed.filter(x => x.i < p.pos).length;
+  restoreDeck(p);
+}
+function restoreDeck(p) {
   answers = (p.answers || []).slice(0, deck.length);
   pos = Math.min(p.pos || 0, deck.length - 1);
   correctCnt = 0; sessionWrong = [];
@@ -2228,6 +2349,12 @@ function renderSummary() {
   const qLine = (q) => `<div class="sum-q"><span class="muted">[${escapeHtml(subjKo(subjCanon(q)))}] #${escapeHtml(q.id)}</span> ${escapeHtml(String(q.question || "").trim().slice(0, 110))}`
     + `<div class="ans">정답 ${label(q.answer - 1, q)} ${escapeHtml((q.options || [])[q.answer - 1] || "")}</div></div>`;
   let h = `<p class="sum-sched">복습 예정: 내일까지 <b>${S.tomorrow}</b>개 · 이번 주(7일 안) <b>${S.week}</b>개</p>`;
+  if (deck.bridge) {
+    const session = deck.bridge;
+    h += '<h3>공통 기전 · ' + escapeHtml(session.mechanism) + '</h3><ul>' +
+      session.contrasts.map(row => '<li><b>' + escapeHtml(row.title) + '</b> · ' + escapeHtml(row.focus) + '</li>').join("") +
+      '</ul><a href="constellation.html#scope=study&node=' + encodeURIComponent(session.anchor) + '">성좌 약점 지도 확인</a>';
+  }
   if (S.confWrong.length) {
     h += `<p class="sum-conf"><b>확신하고 틀린 문항 ${S.confWrong.length}</b> — `
       + S.confWrong.map((id) => { const q = byId[id]; return `#${escapeHtml(id)}${q ? ` ${escapeHtml(subjKo(subjCanon(q)))}` : ""}`; }).join(" · ") + `</p>`;
@@ -2235,7 +2362,7 @@ function renderSummary() {
   if (!S.wrong) {
     h += `<p class="muted">이번 덱 오답 없음</p>`;
   } else {
-    h += `<h3>틀린 문항 — 학습 목표별 (오답노트에 저장됨)</h3>`;
+    h += deck.bridge ? "<h3>틀린 문항 · 학습 목표별</h3>" : `<h3>틀린 문항 — 학습 목표별 (오답노트에 저장됨)</h3>`;
     h += S.groups.map((g) => {
       const c = g.objective && typeof LEARN === "object" && LEARN.concept ? LEARN.concept(g.objective) : null;
       const title = c ? c.title : g.objective ? `정리본 작성 대기 · ${g.objective}` : "학습 목표(정리본) 없음";
@@ -2253,6 +2380,105 @@ function renderSummary() {
 }
 
 /* ---------- 단일 문항(학습서 링크 ?q=<id> · 복습 목록) ---------- */
+// 원래 덱과 진행 위치를 유지하는 짧은 후속 학습
+async function openCauseStudy(route,q) {
+  if (route === "clinical_sim" && window.MEDKOS_FEATURES?.ENABLE_CLINICAL_SIMULATOR) {
+    window.open("constellation.html?resume=clinical&from=workup_order#scope=research","_blank","noopener");
+    return;
+  }
+  const dlg = document.createElement("dialog");
+  dlg.className = "mk-dialog";
+  dlg.setAttribute("aria-label","오답 맞춤 복습");
+  dlg.innerHTML = '<form method="dialog"><button>원래 문제로</button></form><div>불러오는 중…</div>';
+  document.body.append(dlg);
+  let clock;
+  dlg.onclose = () => { clearInterval(clock); dlg.remove(); };
+  dlg.showModal();
+  const host = dlg.lastElementChild;
+  const line = (tag,text) => {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    host.append(node);
+    return node;
+  };
+  try {
+    const cid = q.objective;
+    if (cid) await MEDKOS_LAZY.ensureConcept(cid);
+    const c = LEARN.concept(cid);
+    host.replaceChildren();
+    if (route === "concept" || route === "clinical_sim") {
+      if (route === "clinical_sim") line("p","시뮬레이터가 꺼져 있습니다.");
+      if (c) LEARN.renderConcept(line("div",""),cid,null,null);
+      else {
+        line("p","연결된 정리본이 없습니다. 해설에서 근거를 다시 확인하세요.");
+        line("a","관련 자료 검색").href = "search.html?q=" + encodeURIComponent(q.subject || "");
+      }
+      return;
+    }
+    if (route === "highlight_clues") {
+      line("h3","발문의 핵심 소견 다시 보기");
+      const stem = [q.vignette || q.stem,q.question].filter(Boolean).join("\n");
+      const clues = (q.explanationItems || []).map(x => x.v).join(" ");
+      const p = line("p","");
+      for (const token of stem.split(/([\p{L}\p{N}.%/+-]+)/u)) {
+        if (/\d/.test(token) || (token.length >= 3 && clues.includes(token))) {
+          const m = document.createElement("mark"); m.textContent = token; p.append(m);
+        } else p.append(token);
+      }
+      line("small","수치와 해설에 반복된 단어를 표시했습니다. 빠뜨린 조건을 짚어 보세요.");
+      return;
+    }
+    const variants = (c?.variants || []).filter(v => !v.needs_human_review && v.id !== q.id && v.options)
+      .sort((a,b) => Number(!!b.flip)-Number(!!a.flip))
+      .map(v => fillVariant({id:v.id,objective:cid,isVariant:true,answer:v.answer},v));
+    const checks = (c?.checks || []).map((_,i)=>LEARN.quizQuestion(c,i)).filter(v => v && v.id !== q.id);
+    const bank = cid ? [...KMLE,...USMLE,...IMAGING].filter(v=>v.objective === cid && v.id !== q.id) : [];
+    const timed = route === "timed_drill";
+    const pool = timed ? [q,...bank] : route === "differential_quiz" ? [...checks,...variants] : variants;
+    const drill = (pool.length ? pool : [...bank,...checks,q]).filter(v => v.id).slice(0,3);
+    if (!pool.length) line("p","해당 유형의 검토된 문항이 없어 같은 목표를 다시 확인합니다.");
+    if (!drill.length) { line("p","사용 가능한 문항이 없습니다."); return; }
+    let i = 0;
+    async function next() {
+      const item = drill[i++];
+      if (!item) { line("strong","집중 복습 완료"); return; }
+      await MEDKOS_LAZY.ensureQ(item);
+      if (!dlg.open) return;
+      line("h3",i + "/" + drill.length + " · " + (timed ? "제한 시간 60초" : "조건을 비교하세요"));
+      line("p",[item.vignette,item.question || item.stem].filter(Boolean).join("\n"));
+      if (item.figureImg) line("div","").innerHTML = figureHtml(item);
+      const area = line("div",""), counter = line("p","");
+      const start = ANSWER_CLOCK.now();
+      function finish(choice) {
+        clearInterval(clock);
+        for (const b of area.children) b.disabled = true;
+        const ok = choice === item.answer-1;
+        if (choice != null) {
+          const sig = ANSWER_CLOCK.fields(start);
+          if (item.isVariant) LEARN.onVariantAnswer(item,choice,ok,sig);
+          else LEARN.onAnswer(item,choice,ok,"",sig);
+        }
+        counter.textContent = (choice == null ? "시간 종료" : ok ? "정답" : "다시 확인") + " · " + item.options[item.answer-1];
+        for (const x of item.explanationItems || []) line("p",x.v);
+        const button = line("button",i < drill.length ? "다음 문제" : "복습 마치기");
+        button.onclick = () => { button.disabled = true; if (i === drill.length) dlg.close(); else next().catch(unavailable); };
+        button.scrollIntoView({block:"nearest"});
+      }
+      item.options.forEach((value,j) => {
+        const b = document.createElement("button"); b.textContent = value;
+        b.className = "opt"; b.onclick = () => finish(j); area.append(b);
+      });
+      if (timed) clock = setInterval(() => {
+        const left = 60 - Math.floor((ANSWER_CLOCK.now()-start)/1000);
+        counter.textContent = left + "초";
+        if (left <= 0) finish(null);
+      },250);
+    }
+    await next();
+  } catch (_) { unavailable(); }
+  function unavailable() { line("p","문항 본문을 불러올 수 없습니다. 연결을 확인하세요."); }
+}
+
 function openSingleQuestion(id) {
   // 고른 종목에서 먼저 찾는다 — 목록에서 연 문항 때문에 고른 종목이 바뀌지 않게
   const order = SEL.concat(DECK_ORDER.filter((d) => !has(d)));
@@ -2661,7 +2887,7 @@ function applyQueryParams() {
   if (e && DECKS[e]) setSel([e]);
   const m = p.get("mode");
   if (m && [...$("mode").options].some((o) => o.value === m)) $("mode").value = m;
-  return { start: p.get("start") === "1", q: p.get("q") || "", concept: p.get("concept") || "", view: p.get("view") || "", subject: p.get("subject") || "" };
+  return { bridge: p.get("bridge_quiz"), cluster: p.get("cluster_review"), start: p.get("start") === "1", q: p.get("q") || "", concept: p.get("concept") || "", view: p.get("view") || "", subject: p.get("subject") || "" };
 }
 
 /* ---------- 초기화 ---------- */
@@ -2699,6 +2925,7 @@ function init() {
   }
 
   $("startBtn").onclick = startQuiz;
+  drawSessions = MEDKOS_SESSIONS.home(resumeSession);
   $("resumeBtn").onclick = resumeQuiz;
   $("viewWrongBtn").onclick = renderWrongbook;
   $("nextBtn").onclick = nextQuestion;
@@ -2711,6 +2938,11 @@ function init() {
   document.addEventListener("keydown", onQuickKey);
   bindTabbar();
   if ($("dueStartBtn")) $("dueStartBtn").onclick = () => { $("mode").value = "due"; onModeChange(); startQuiz(); };
+  document.querySelectorAll("[data-backlog]").forEach(b => b.onclick = () => {
+    backlogMode = b.dataset.backlog;
+    try { localStorage.setItem(BACKLOG_KEY,backlogMode); } catch (e) { /* 이 세션에만 적용 */ }
+    onModeChange();
+  });
   if ($("todayStartBtn")) $("todayStartBtn").onclick = startToday;
   if ($("todayBox")) $("todayBox").querySelectorAll("button[data-min]").forEach((b) => {
     b.onclick = () => {
@@ -2772,7 +3004,7 @@ function init() {
     const w = ev && ev.detail && ev.detail.what;
     if ((w === "loaded" || w === "merge") && $("setup") && !$("setup").classList.contains("hidden")) {
       clearTimeout(SYNC.redraw);
-      SYNC.redraw = setTimeout(() => { onModeChange(); updateReviewBadge(); }, 200);
+      SYNC.redraw = setTimeout(() => { onModeChange(); updateReviewBadge(); window.MEDKOS_BRIEFING?.refresh(); }, 200);
     }
   });
   renderStoreWarn();
@@ -2792,7 +3024,9 @@ function init() {
   if (typeof LEARN === "object") Promise.resolve(LEARN.syncLearning(true)).then(() => {
     if (!$("setup").classList.contains("hidden")) onModeChange();
   }).catch(() => {});
-  if (qp.q) openSingleQuestion(qp.q);
+  if (qp.bridge && bridgeEnabled()) startBridgeQuiz(qp.bridge);
+  else if (qp.cluster) startClusterReview(qp.cluster);
+  else if (qp.q) openSingleQuestion(qp.q);
   else if (qp.concept) renderReview(qp.concept);
   else if (qp.view === "wrong") renderWrongbook();      // 홈 화면 바로가기 「오답노트 필기」
   else if (qp.view === "analytics") renderAnalytics();
@@ -2849,3 +3083,4 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+if (window.MEDKOS_BRIEFING) MEDKOS_BRIEFING.init();

@@ -93,3 +93,34 @@ targets:
       - {res: 127, aa: S, kind: mutation, label: "S127 — S127R(기능 획득)"}
       - {res: 374, aa: D, kind: mutation, label: "D374 — D374Y(기능 획득)"}
     concepts: []
+  # PDB 교차 참조와 영역은 동기화 때 UniProt·AFDB 서열이 일치한 경우에만 적재한다.
+  kcnh2:
+    name: KCNH2 · 심장 이온채널
+    gene: KCNH2
+    uniprot: Q12809
+    cache_optional: true
+    domains: [transmembrane, pore, cytoplasmic]
+    pdb_ids: []
+    structures: []
+    sites: []
+    concepts: [cn.physio.ventricular-repolarization.long-qt, cn.cardio.long-qt-syndrome.first-line-drug]
+  scn5a:
+    name: SCN5A · 심장 이온채널
+    gene: SCN5A
+    uniprot: Q14524
+    cache_optional: true
+    domains: [transmembrane, pore, cytoplasmic]
+    pdb_ids: []
+    structures: []
+    sites: []
+    concepts: [cn.physio.ventricular-repolarization.long-qt, cn.cardio.long-qt-syndrome.first-line-drug]
+  kcnq1:
+    name: KCNQ1 · 심장 이온채널
+    gene: KCNQ1
+    uniprot: P51787
+    cache_optional: true
+    domains: [transmembrane, pore, cytoplasmic]
+    pdb_ids: []
+    structures: []
+    sites: []
+    concepts: [cn.physio.ventricular-repolarization.long-qt, cn.cardio.long-qt-syndrome.first-line-drug]

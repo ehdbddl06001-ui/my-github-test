@@ -313,8 +313,77 @@ def math_lens_errors(meta: dict[str, Any]) -> list[str]:
     return []
 
 
+TRAP_TYPES = ("similar_disease", "wrong_indication", "wrong_workup_order", "patient_condition_shift")
+
+
+def distractor_text(option) -> str:
+    """이전 문자열과 검수가 끝난 구조화 보기의 비교 키. 빈 값은 허용하지 않는다."""
+    if isinstance(option, dict):
+        if (option.get("trap_type") not in TRAP_TYPES or option.get("needs_human_review", False) is not False
+                or not isinstance(option.get("rationale"), str) or not option["rationale"].strip()):
+            return ""
+        option = option.get("text")
+    return option.strip() if isinstance(option, str) else ""
+
+
+def quiz_quality(check) -> str:
+    size = sum(bool(distractor_text(x)) for x in check.get("d") or [])
+    return "authored" if size >= 3 else "hybrid" if size else "borrowed"
+
+
+RETRACTION_STATES = ("clean", "corrected", "concern", "retracted")
+
+
+def verification_fields(card: dict) -> dict:
+    """선택 필드는 frontmatter 우선, 없으면 동명 본문 절에서 읽는다. 검토 상태를 추론하지 않는다."""
+    body = dict(split_sections(card.get("_body") or ""))
+    fields = {}
+    for key in ("guideline_diff", "retraction_status", "verification_log"):
+        value = card.get(key) or body.get(key, "").strip()
+        if key == "verification_log" and isinstance(value, str):
+            value = [s.strip("- ") for s in value.splitlines() if s.strip("- ")]
+        if value:
+            fields[key] = value
+    return fields
+
+
+CHANGE_TYPES = ("guideline_update", "new_evidence", "diagnostic_criteria",
+                "treatment_order", "retraction_correction", "exam_vs_clinical_diff")
+
+
+def parse_change_log(meta: dict) -> list[dict]:
+    """선택형 변경 기록. 날짜가 있는 명시적 기록만 의학적 변경으로 다룬다."""
+    from datetime import date
+    records = meta.get("change_log", [])
+    if not isinstance(records, list):
+        raise ValueError("change_log 목록 필요")
+    result = []
+    for entry in records:
+        if not isinstance(entry, dict) or entry.get("type") not in CHANGE_TYPES:
+            raise ValueError("change_log 변경 유형 오류")
+        try:
+            day = date.fromisoformat(str(entry.get("date"))).isoformat()
+        except ValueError:
+            raise ValueError("change_log 날짜 오류") from None
+        major = entry.get("major", True)
+        if not isinstance(major, bool):
+            raise ValueError("change_log major 참/거짓 필요")
+        row = dict(date=day, type=entry["type"], major=major)
+        for field in ("section", "before", "after", "source", "summary"):
+            if field in entry:
+                if not isinstance(entry[field], str):
+                    raise ValueError(f"change_log {field} 문자열 필요")
+                row[field] = entry[field].strip()
+        result.append(row)
+    return sorted(result, key=lambda row: (row["date"], row["type"]), reverse=True)
+
+
 def validate_concept(meta: dict[str, Any], path: Path | None = None) -> list[str]:
     errs = math_lens_errors(meta)
+    try:
+        parse_change_log(meta)
+    except ValueError as error:
+        errs.append(str(error))
     cid = str(meta.get("id", ""))
     if not ID_RE.match(cid):
         errs.append(f"concept id '{cid}' 형식 오류 — cn.<과>.<주제>.<학습목표> (소문자·숫자·하이픈)")
@@ -355,6 +424,9 @@ def validate_concept(meta: dict[str, Any], path: Path | None = None) -> list[str
     # 그림(2026-09-27) — 확실한 라벨만·출처·라이선스·파일. 규칙은 concept_figures.py
     from concept_figures import validate_figures
     errs += validate_figures(meta, [s["title"] for s in sections(str(meta.get("_body", "")))] if "_body" in meta else None)
+    extra = verification_fields(meta)
+    if "retraction_status" in extra and extra["retraction_status"] not in RETRACTION_STATES:
+        errs.append("retraction_status 는 " + "/".join(RETRACTION_STATES))
     rs = meta.get("review_status")
     if rs not in ("unreviewed", "reviewed", "needs_revision"):
         errs.append("review_status 는 unreviewed/reviewed/needs_revision")
@@ -447,9 +519,10 @@ def validate_concept(meta: dict[str, Any], path: Path | None = None) -> list[str
         if "d" in ck:
             ds = ck.get("d")
             sib = {str(k.get("a", "")).strip() for k in meta.get("checks") or [] if isinstance(k, dict)}
-            if not isinstance(ds, list) or not 1 <= len(ds) <= 3 or not all(isinstance(x, str) and x.strip() for x in ds):
-                errs.append(f"checks[{i}].d 는 글자 1~3개 목록(함정 보기)")
-            elif len({x.strip() for x in ds}) != len(ds) or sib & {x.strip() for x in ds}:
+            texts = [distractor_text(x) for x in ds] if isinstance(ds, list) else []
+            if not 1 <= len(texts) <= 3 or not all(texts) or ck.get("needs_human_review", False) is not False:
+                errs.append(f"checks[{i}].d 는 글자 1~3개 또는 검토된 text·trap_type·rationale 보기 목록")
+            elif len(set(texts)) != len(ds) or sib & set(texts):
                 errs.append(f"checks[{i}].d 에 겹치는 보기가 있다 — 서로 다르고, 이 정리본 어느 질문의 답(a)과도 달라야 한다")
     vids = set()
     for i, v in enumerate(meta.get("variants") or [], 1):
@@ -623,7 +696,7 @@ def polish_kind(err: str) -> str | None:
 #   `†` — 원고에 손으로 적은 글자. 「원문 미대조(†)」「초록만 읽었다(†)」처럼 표 note · diagram_notes · 시험 쟁점 줄에
 #          대조하지 못한 범위(용량 · 기간 · 세부 수치 · 지침 본문)를 밝힐 때 쓴다.
 # `sources[].verified` 가 text 가 아니라서 **조판 때 붙는** † 는 원고의 표시가 아니므로 세지 않는다.
-_MARK_SKIP = {"errors", "geo", "hash", "path"}
+_MARK_SKIP = {"errors", "geo", "hash", "path", "guideline_diff", "verification_log", "retraction_status"}
 
 
 def _strings(v: Any, skip: set[str]) -> list[str]:
@@ -799,6 +872,7 @@ def load_concepts(root: Path = CONCEPT_DIR, *, keep_body: bool = False) -> tuple
         if cid in out:
             errs.append(f"concept id 중복: {cid}")
         c = dict(m)
+        c.update(verification_fields({**m, "_body": d.body}))
         c["id"] = cid
         c["path"] = str(p.relative_to(ROOT)).replace("\\", "/")
         c["hash"] = content_hash(p)
@@ -886,6 +960,7 @@ def audit_card(c: dict) -> dict:
 
 
 def audit_report(cards: dict, cid: str = "") -> str:
+    from collections import Counter
     ids = [cid] if cid else sorted(cards)
     rows = {key: audit_card(cards[key]) for key in ids}
     hard = sum(len(row["errors"]) for row in rows.values())
@@ -896,7 +971,6 @@ def audit_report(cards: dict, cid: str = "") -> str:
         lines.append(f"{cid} · {cards[cid].get('title', '')} · review_status {row['review']}")
         lines += ["ERROR " + s for s in row["errors"]] + ["WARN " + s.removeprefix("[WARN] ") for s in row["warnings"]]
     else:
-        from collections import Counter
         lines.append("review_status " + " · ".join(f"{k} {v}개" for k, v in sorted(Counter(r["review"] for r in rows.values()).items())))
         lines.extend(f"ERROR {key} {e}" for key, row in rows.items() for e in row["errors"])
     counts = {k: sum(row[k] for row in rows.values()) for k in
@@ -904,6 +978,8 @@ def audit_report(cards: dict, cid: str = "") -> str:
     lines += [f"미대조 [[?…]] {counts['claims']}건 · † {counts['dagger']}건 · verified != text 출처 {counts['unread']}개",
               f"해리슨 본문 대조 {counts['harrison']}/{len(rows)} · 본문↔summary 중복 {counts['duplicates']}건",
               f"variants 보유 {counts['variants']}개 · checks 보유 {counts['checks']}개"]
+    quality = Counter(quiz_quality(q) for key in ids for q in cards[key].get("checks") or [] if isinstance(q, dict))
+    lines.append("30초 퀴즈 · " + " / ".join(f"{k} {quality[k]}" for k in ("authored", "hybrid", "borrowed")))
     for field in ("roots", "see_also", "math_lenses"):
         refs = [v for key in ids for v in link_values(cards[key], field)] if not cid else cards[cid].get(field)
         if cid:

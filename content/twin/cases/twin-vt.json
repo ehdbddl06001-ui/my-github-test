@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "case_id": "twin-vt",
+  "title": "TWIN-VT · 합성 심실빈맥과 MRI 흉터",
+  "privacy_tier": "synthetic_educational",
+  "maturity_stage": "l3_mechanism_sim",
+  "organ_focus": "heart",
+  "genomic_prior": {
+    "reference_build": "GRCh38",
+    "variants": [
+      {
+        "gene": "SCN5A",
+        "consequence": "synthetic coding input",
+        "mechanism_class": "unknown",
+        "l1_scores": {
+          "tool": "AlphaMissense 모의 입력",
+          "score": 0.62,
+          "ci_low": 0.4,
+          "ci_high": 0.78,
+          "clinvar_label": "미대조",
+          "clingen_evidence": "indeterminate",
+          "kova2_af": null,
+          "gnomad_af": null
+        },
+        "hgvs_p": "p.?"
+      },
+      {
+        "gene": "SCN5A",
+        "consequence": "synthetic regulatory input",
+        "mechanism_class": "unknown",
+        "l1_scores": {
+          "tool": "AlphaGenome 모의 입력",
+          "score": 0.45,
+          "ci_low": 0.25,
+          "ci_high": 0.65,
+          "clinvar_label": "미대조",
+          "clingen_evidence": "indeterminate",
+          "kova2_af": null,
+          "gnomad_af": null
+        },
+        "hgvs_c": "c.?"
+      }
+    ]
+  },
+  "phenopacket_timeline": [
+    {
+      "timestamp": "2000-02-01T00:00:00Z",
+      "ecg": {
+        "qtc_ms": 420,
+        "rhythm": "동율동",
+        "ai_risk_score": 0.28,
+        "ci_low": 0.15,
+        "ci_high": 0.41
+      },
+      "fhir_omop_codes": [
+        "FHIR Observation · ECG",
+        "OMOP MEASUREMENT"
+      ]
+    },
+    {
+      "timestamp": "2000-02-02T00:00:00Z",
+      "ecg": {
+        "qtc_ms": null,
+        "rhythm": "심실빈맥",
+        "ai_risk_score": 0.82,
+        "ci_low": 0.69,
+        "ci_high": 0.95
+      },
+      "fhir_omop_codes": [
+        "FHIR Observation · ECG",
+        "OMOP MEASUREMENT"
+      ]
+    },
+    {
+      "timestamp": "2000-02-03T00:00:00Z",
+      "ecg": {
+        "qtc_ms": 438,
+        "rhythm": "동율동",
+        "ai_risk_score": 0.34,
+        "ci_low": 0.21,
+        "ci_high": 0.47
+      },
+      "fhir_omop_codes": [
+        "FHIR Observation · ECG",
+        "OMOP MEASUREMENT"
+      ]
+    }
+  ],
+  "related_concepts": [
+    "cn.cardio.palpitations.arrhythmia-evaluation"
+  ],
+  "vvuq": {
+    "has_observed_update": false,
+    "brier_score": 0.075467,
+    "ece": 0.146667,
+    "mae": null,
+    "pi95_coverage": null,
+    "korean_calibration_checked": false,
+    "limitations": [
+      "가상 입력 · 변이와 흉터의 인과관계 미검증",
+      "합성 리듬 분류 3건의 Brier와 단일 구간 ECE · 임상 검증 전"
+    ]
+  },
+  "anatomical_geometry": {
+    "modality": "MRI",
+    "mesh_asset_ref": "atlas:heart",
+    "quantitative_metrics": {
+      "lesion_volume_ml": 1.25,
+      "scar_burden_pct": 4,
+      "min_margin_mm": 4,
+      "vessel_variant_notes": "기준 심장 모형의 관상동맥 사용 · 가상 전도로"
+    }
+  }
+}

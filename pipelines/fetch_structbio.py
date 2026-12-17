@@ -426,6 +426,35 @@ def make_bundle(key: str, tr: dict[str, Any], *, plddt: list[float] | None, pae:
     return b
 
 
+def channel_annotations(record, gene, accession, seq):
+    """Reviewed UniProt canonical ranges only. Never guess pore positions from a helix."""
+    if (record.get("primaryAccession") != accession or
+            not any(g.get("geneName", {}).get("value") == gene for g in record.get("genes", [])) or
+            record.get("sequence", {}).get("value") != seq):
+        raise FetchError(f"{gene}: UniProt 서열 또는 표적 불일치")
+    domains = []
+    for feat in record.get("features", []):
+        desc = feat.get("description", "").lower()
+        kind = feat.get("type")
+        if "pore" in desc and kind in ("Region", "Intramembrane", "Domain"):
+            label = "pore"
+        elif kind == "Transmembrane":
+            label = "transmembrane"
+        elif kind == "Topological domain" and desc == "cytoplasmic":
+            label = "cytoplasmic"
+        else:
+            continue
+        loc = feat["location"]
+        if any(loc[end].get("modifier") != "EXACT" for end in ("start", "end")):
+            continue
+        a, b = loc["start"]["value"], loc["end"]["value"]
+        if not 1 <= a <= b <= len(seq):
+            raise FetchError(f"{gene}: 도메인 범위 오류")
+        domains.append({"start": a, "end": b, "domain": label})
+    pdbs = sorted({r["id"] for r in record.get("uniProtKBCrossReferences", [])
+                   if r.get("database") == "PDB" and PDB_RE.fullmatch(r.get("id", ""))})
+    return domains, pdbs[:2]
+
 def build_target(key: str, t: dict[str, Any], get: Callable[[str], bytes], today: str) -> dict[str, dict[str, Any]]:
     """표적 하나 → { 파일 이름: 캐시 }. 무엇이든 어긋나면 FetchError — 부르는 쪽이 기존 캐시를 그대로 둔다."""
     uniprot = str(t.get("uniprot") or "")
@@ -449,6 +478,13 @@ def build_target(key: str, t: dict[str, Any], get: Callable[[str], bytes], today
     if len(pae) != len(seq):
         raise FetchError(f"{key}: PAE 크기({len(pae)})가 서열 길이({len(seq)})와 다르다")
     sites = check_sites(t.get("sites") or [], seq, key)
+    domains = []
+    if t.get("domains"):
+        record = _json(get(f"https://rest.uniprot.org/uniprotkb/{uniprot}.json"), "UniProt")
+        domains, refs = channel_annotations(record, t["gene"], uniprot, seq)
+        pdb_ids = list(dict.fromkeys(pdb_ids + refs))
+        sites.extend(check_sites([{"res": d["start"], "aa": seq[d["start"]-1], "kind": "motif",
+                                   "label": f"{d['domain']} {d['start']}–{d['end']}"} for d in domains], seq, key))
     metas = [rcsb_meta(get, p) for p in pdb_ids]
 
     out: dict[str, dict[str, Any]] = {}
@@ -488,13 +524,16 @@ def build_target(key: str, t: dict[str, Any], get: Callable[[str], bytes], today
         "organism": str(entry.get("organismScientificName") or ""), "modelCreated": str(entry.get("modelCreatedDate") or "")[:10],
         "globalMetric": _num(entry.get("globalMetricValue"))})
     main["sites"] = sites
+    if domains:
+        main["domains"] = domains
     main["pdb"] = metas
     main["structures"] = structs
     out = {key + ".json": main, **out}
     for name, b in out.items():
         size = len(dump(b).encode("utf-8"))
-        if size > MAX_BYTES:
-            raise FetchError(f"{name}: {size} 바이트 — 목표 {MAX_BYTES} 를 넘는다")
+        limit = 128_000 if t.get("domains") else MAX_BYTES  # 긴 이온채널, 지연 로딩
+        if size > limit:
+            raise FetchError(f"{name}: {size} 바이트 — 목표 {limit} 를 넘는다")
     return out
 
 
