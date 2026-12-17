@@ -2172,11 +2172,11 @@
    ]
   },
   "신경과": {
-   "hash": "b5d984fa6dd5792e8668",
-   "version": 17,
-   "date": "2026-12-14",
+   "hash": "5ab8ecc7f4562b8f57e0",
+   "version": 18,
+   "date": "2026-12-17",
    "file": "MedKOS_학습서_신경과.pdf",
-   "pages": 16,
+   "pages": 17,
    "template_version": 13,
    "units": {
     "cn.neuro.acute-vestibular-syndrome.central-signs-mri": {
@@ -2185,54 +2185,60 @@
      "concept_hash": "dc8542bc5004b911",
      "concept_version": 1
     },
+    "cn.neuro.fatigue.focused-evaluation-limited-labs": {
+     "title": "피로 — 병력·진찰이 먼저, 검사는 좁게",
+     "page": 3,
+     "concept_hash": "1f9e950778a899f4",
+     "concept_version": 1
+    },
     "cn.neuro.status-epilepticus.second-line-asm": {
      "title": "뇌전증 지속상태 — 벤조디아제핀 두 번 뒤엔 2차 항경련제",
-     "page": 3,
+     "page": 5,
      "concept_hash": "50cbd46340f88b73",
      "concept_version": 1
     },
     "cn.neuro.sah.ct-negative-lumbar-puncture": {
      "title": "거미막밑 출혈 — CT 가 정상이면 요추 천자",
-     "page": 5,
+     "page": 6,
      "concept_hash": "6c06136ba666a32e",
      "concept_version": 1
     },
     "cn.neuro.multiple-sclerosis.dissemination-diagnosis": {
      "title": "다발경화증 — 공간·시간 파종을 모두 보여야 진단",
-     "page": 6,
+     "page": 7,
      "concept_hash": "58a476b5459d76d9",
      "concept_version": 3
     },
     "cn.neuro.guillain-barre.respiratory-monitoring-first": {
      "title": "길랑-바레 — 활력이 안정해도 입원·폐활량 감시가 먼저",
-     "page": 9,
+     "page": 10,
      "concept_hash": "524bb3933416d9b1",
      "concept_version": 3
     },
     "cn.neuro.myasthenia-gravis.achr-antibody-diagnosis": {
      "title": "중증근무력증 — 항체로 확진하고 흉선종을 찾는다",
-     "page": 11,
+     "page": 12,
      "concept_hash": "8a9de6f98d115043",
      "concept_version": 1
     },
     "cn.neuro.myotonic-dystrophy.dm1-recognition-dna-test": {
      "title": "근긴장디스트로피 1형 — 유전자 검사로 확진, 심전도로 전도 장애",
-     "page": 13,
+     "page": 14,
      "concept_hash": "db6d4ea770a2634c",
      "concept_version": 1
     },
     "cn.neuro.me-cfs.pem-iom-diagnosis": {
      "title": "ME/CFS — 활동 뒤 악화가 진단의 중심이다",
-     "page": 14,
+     "page": 15,
      "concept_hash": "9ad5b21c0f4be594",
      "concept_version": 1
     }
    },
    "drive": {
     "id": "13qO71iHo3gubZIEyycClaE5S3p_P4IKM",
-    "md5": "5dd02803efa0a7c3604b81ac1f84ef39",
-    "version": 17,
-    "uploaded": "2026-12-14T18:43:11+09:00"
+    "md5": "e6ef5914ae4330780a898a9ab4c4e28f",
+    "version": 18,
+    "uploaded": "2026-12-17T11:02:20+09:00"
    },
    "archive": [
     "MedKOS_학습서_신경과_v1_2026-09-25.pdf",
@@ -2251,10 +2257,11 @@
     "MedKOS_학습서_신경과_v14_2026-12-01.pdf",
     "MedKOS_학습서_신경과_v15_2026-12-09.pdf",
     "MedKOS_학습서_신경과_v16_2026-12-11.pdf",
-    "MedKOS_학습서_신경과_v17_2026-12-14.pdf"
+    "MedKOS_학습서_신경과_v17_2026-12-14.pdf",
+    "MedKOS_학습서_신경과_v18_2026-12-17.pdf"
    ],
    "changes": [
-    "새 단원: ME/CFS — 활동 뒤 악화가 진단의 중심이다"
+    "새 단원: 피로 — 병력·진찰이 먼저, 검사는 좁게"
    ]
   },
   "비뇨의학과": {
@@ -3226,13 +3233,13 @@
  },
  "index": {
   "file": "MedKOS_학습서_전체목차.pdf",
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "8c1c6711072a09ed157ccb29f279bb57",
+   "md5": "2cce320b500e2f5c6d07124a4599d0da",
    "version": null,
-   "uploaded": "2026-12-16T18:45:58+09:00"
+   "uploaded": "2026-12-17T11:02:20+09:00"
   }
  },
- "updated": "2026-12-16"
+ "updated": "2026-12-17"
 }

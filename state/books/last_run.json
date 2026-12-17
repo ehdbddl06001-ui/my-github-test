@@ -1,8 +1,7 @@
 {
- "started": "2026-12-16T18:43:50+09:00",
+ "started": "2026-12-17T11:01:33+09:00",
  "built": [
-  "산부인과",
-  "소화기내과"
+  "신경과"
  ],
  "skipped": [
   "응급의학과",
@@ -13,15 +12,16 @@
   "내분비내과",
   "안과",
   "외과",
+  "산부인과",
   "소아청소년과",
   "정신건강의학과",
   "혈액종양내과",
   "류마티스내과",
   "호흡기내과",
   "감염내과",
+  "소화기내과",
   "신장내과",
   "생리학",
-  "신경과",
   "예방의학",
   "해부·조직·발생",
   "알레르기내과",
@@ -37,16 +37,11 @@
  "retry": [],
  "previews": [],
  "validation": {
-  "산부인과": [],
-  "소화기내과": []
+  "신경과": []
  },
  "notes": {
-  "산부인과": [
-   "배치 탐색 뒤에도 남은 빈 공간: 13쪽 왼쪽 단 아래가 비어 있다(빈 공간 45%)",
-   "배치 탐색 뒤에도 남은 빈 공간: 13쪽 오른쪽 단 아래가 비어 있다(빈 공간 44%)"
-  ],
-  "소화기내과": [
-   "마지막 쪽 내용이 적다(1%)"
+  "신경과": [
+   "배치 탐색 뒤에도 남은 빈 공간: 8쪽 오른쪽 단 아래가 비어 있다(빈 공간 46%)"
   ]
  },
  "concept_errors": [
@@ -528,146 +523,62 @@
   "content/concepts/urology/cn.uro.testis-histology.leydig-lh-target.md: [WARN] 함정 보기 없음: checks 1, 2, 3, 4, 5번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다"
  ],
  "renders": {
-  "산부인과": 1,
-  "소화기내과": 1
+  "신경과": 3
  },
  "layout_trials": {
-  "산부인과": {
+  "신경과": {
    "mode": "measure",
-   "tried": 537,
-   "renders": 1,
+   "tried": 141,
+   "renders": 3,
    "diagram_after_section": {
-    "u-cn-obgyn-menstrual-cycle-ovulation-confirmation": 10,
-    "u-cn-obgyn-menstrual-cycle-ovulation-confirmation#shrink": 1.0,
-    "u-cn-obgyn-menstrual-cycle-ovulation-confirmation#pad": 0,
-    "u-cn-obgyn-menstrual-cycle-ovulation-confirmation#col": true,
-    "u-cn-obgyn-primary-amenorrhea-absent-uterus-karyotype-differentiation": 9,
-    "u-cn-obgyn-primary-amenorrhea-absent-uterus-karyotype-differentiation#shrink": 0.76,
-    "u-cn-obgyn-primary-amenorrhea-absent-uterus-karyotype-differentiation#pad": 0,
-    "u-cn-obgyn-primary-amenorrhea-absent-uterus-karyotype-differentiation#col": false,
-    "u-cn-obgyn-functional-hypothalamic-amenorrhea-hypoestrogenic-risk": 16,
-    "u-cn-obgyn-functional-hypothalamic-amenorrhea-hypoestrogenic-risk#shrink": 0.76,
-    "u-cn-obgyn-functional-hypothalamic-amenorrhea-hypoestrogenic-risk#pad": 0,
-    "u-cn-obgyn-functional-hypothalamic-amenorrhea-hypoestrogenic-risk#col": false,
-    "u-cn-obgyn-hirsutism-ncah-17ohp-exclusion": 17,
-    "u-cn-obgyn-hirsutism-ncah-17ohp-exclusion#shrink": 1.0,
-    "u-cn-obgyn-hirsutism-ncah-17ohp-exclusion#pad": 0,
-    "u-cn-obgyn-hirsutism-ncah-17ohp-exclusion#col": false,
-    "u-cn-obgyn-pcos-infertility-ovulation-induction": 24,
-    "u-cn-obgyn-pcos-infertility-ovulation-induction#shrink": 1.0,
-    "u-cn-obgyn-pcos-infertility-ovulation-induction#pad": 0,
-    "u-cn-obgyn-pcos-infertility-ovulation-induction#col": false,
-    "u-cn-obgyn-menopause-hormone-therapy-decision": 2,
-    "u-cn-obgyn-menopause-hormone-therapy-decision#shrink": 1.0,
-    "u-cn-obgyn-menopause-hormone-therapy-decision#pad": 0,
-    "u-cn-obgyn-menopause-hormone-therapy-decision#col": false,
-    "u-cn-obgyn-pregnancy-physiology-normal-vs-abnormal": 13,
-    "u-cn-obgyn-pregnancy-physiology-normal-vs-abnormal#shrink": 1.0,
-    "u-cn-obgyn-pregnancy-physiology-normal-vs-abnormal#pad": 0,
-    "u-cn-obgyn-pregnancy-physiology-normal-vs-abnormal#col": false,
-    "u-cn-obgyn-aneuploidy-screening-positive-screen-diagnostic-test": 12,
-    "u-cn-obgyn-aneuploidy-screening-positive-screen-diagnostic-test#shrink": 1.0,
-    "u-cn-obgyn-aneuploidy-screening-positive-screen-diagnostic-test#pad": 0,
-    "u-cn-obgyn-aneuploidy-screening-positive-screen-diagnostic-test#col": true,
-    "u-cn-obgyn-acute-fatty-liver-of-pregnancy-hellp-differentiation": 2,
-    "u-cn-obgyn-acute-fatty-liver-of-pregnancy-hellp-differentiation#shrink": 1.0,
-    "u-cn-obgyn-acute-fatty-liver-of-pregnancy-hellp-differentiation#pad": 0,
-    "u-cn-obgyn-acute-fatty-liver-of-pregnancy-hellp-differentiation#col": false,
-    "u-cn-obgyn-postpartum-preeclampsia-magnesium-antihypertensive": 12,
-    "u-cn-obgyn-postpartum-preeclampsia-magnesium-antihypertensive#shrink": 1.0,
-    "u-cn-obgyn-postpartum-preeclampsia-magnesium-antihypertensive#pad": 14,
-    "u-cn-obgyn-postpartum-preeclampsia-magnesium-antihypertensive#col": false,
-    "u-cn-obgyn-gestational-diabetes-insulin-indication": 20,
-    "u-cn-obgyn-gestational-diabetes-insulin-indication#shrink": 1.0,
-    "u-cn-obgyn-gestational-diabetes-insulin-indication#pad": 0,
-    "u-cn-obgyn-gestational-diabetes-insulin-indication#col": true,
-    "u-cn-obgyn-preeclampsia-severe-late-preterm-delivery": 9,
-    "u-cn-obgyn-preeclampsia-severe-late-preterm-delivery#shrink": 1.0,
-    "u-cn-obgyn-preeclampsia-severe-late-preterm-delivery#pad": 14,
-    "u-cn-obgyn-preeclampsia-severe-late-preterm-delivery#col": false,
-    "u-cn-obgyn-late-pregnancy-bleeding-previa-vs-abruption": 12,
-    "u-cn-obgyn-late-pregnancy-bleeding-previa-vs-abruption#shrink": 1.0,
-    "u-cn-obgyn-late-pregnancy-bleeding-previa-vs-abruption#pad": 28,
-    "u-cn-obgyn-late-pregnancy-bleeding-previa-vs-abruption#col": false,
-    "u-cn-obgyn-shoulder-dystocia-maneuver-sequence": 7,
-    "u-cn-obgyn-shoulder-dystocia-maneuver-sequence#shrink": 0.88,
-    "u-cn-obgyn-shoulder-dystocia-maneuver-sequence#pad": 0,
-    "u-cn-obgyn-shoulder-dystocia-maneuver-sequence#col": false,
-    "u-cn-obgyn-postpartum-hemorrhage-cause-directed-first-step": 27,
-    "u-cn-obgyn-postpartum-hemorrhage-cause-directed-first-step#shrink": 1.0,
-    "u-cn-obgyn-postpartum-hemorrhage-cause-directed-first-step#pad": 0,
-    "u-cn-obgyn-postpartum-hemorrhage-cause-directed-first-step#col": false,
-    "u-cn-obgyn-vaginitis-ph-microscopy-differentiation": 8,
-    "u-cn-obgyn-vaginitis-ph-microscopy-differentiation#shrink": 1.0,
-    "u-cn-obgyn-vaginitis-ph-microscopy-differentiation#pad": 0,
-    "u-cn-obgyn-vaginitis-ph-microscopy-differentiation#col": false,
-    "u-cn-obgyn-endometriosis-pain-vs-fertility-treatment": 13,
-    "u-cn-obgyn-endometriosis-pain-vs-fertility-treatment#shrink": 0.76,
-    "u-cn-obgyn-endometriosis-pain-vs-fertility-treatment#pad": 0,
-    "u-cn-obgyn-endometriosis-pain-vs-fertility-treatment#col": false,
-    "u-cn-obgyn-ovarian-germ-cell-tumor-tumor-markers": 10,
-    "u-cn-obgyn-ovarian-germ-cell-tumor-tumor-markers#shrink": 1.0,
-    "u-cn-obgyn-ovarian-germ-cell-tumor-tumor-markers#pad": 0,
-    "u-cn-obgyn-ovarian-germ-cell-tumor-tumor-markers#col": true,
-    "u-cn-obgyn-cervix-transformation-zone-squamous-metaplasia": 14,
-    "u-cn-obgyn-cervix-transformation-zone-squamous-metaplasia#shrink": 1.0,
-    "u-cn-obgyn-cervix-transformation-zone-squamous-metaplasia#pad": 14,
-    "u-cn-obgyn-cervix-transformation-zone-squamous-metaplasia#col": false
-   }
-  },
-  "소화기내과": {
-   "mode": "measure",
-   "tried": 123,
-   "renders": 1,
-   "diagram_after_section": {
-    "u-cn-gi-dysphagia-localize-first-test": 9,
-    "u-cn-gi-dysphagia-localize-first-test#shrink": 0.88,
-    "u-cn-gi-dysphagia-localize-first-test#pad": 0,
-    "u-cn-gi-dysphagia-localize-first-test#col": false,
-    "u-cn-gi-nausea-vomiting-antiemetic-by-pathway": 12,
-    "u-cn-gi-nausea-vomiting-antiemetic-by-pathway#shrink": 0.88,
-    "u-cn-gi-nausea-vomiting-antiemetic-by-pathway#pad": 0,
-    "u-cn-gi-nausea-vomiting-antiemetic-by-pathway#col": false,
-    "u-cn-gi-crohn-disease-distribution-histology-diagnosis": 12,
-    "u-cn-gi-crohn-disease-distribution-histology-diagnosis#shrink": 1.0,
-    "u-cn-gi-crohn-disease-distribution-histology-diagnosis#pad": 0,
-    "u-cn-gi-crohn-disease-distribution-histology-diagnosis#col": true,
-    "u-cn-gi-secondary-bacterial-peritonitis-ascitic-criteria-ct": 12,
-    "u-cn-gi-secondary-bacterial-peritonitis-ascitic-criteria-ct#shrink": 0.88,
-    "u-cn-gi-secondary-bacterial-peritonitis-ascitic-criteria-ct#pad": 0,
-    "u-cn-gi-secondary-bacterial-peritonitis-ascitic-criteria-ct#col": false
-   }
+    "u-cn-neuro-acute-vestibular-syndrome-central-signs-mri": 9,
+    "u-cn-neuro-acute-vestibular-syndrome-central-signs-mri#shrink": 0.88,
+    "u-cn-neuro-acute-vestibular-syndrome-central-signs-mri#pad": 0,
+    "u-cn-neuro-acute-vestibular-syndrome-central-signs-mri#col": false,
+    "u-cn-neuro-status-epilepticus-second-line-asm": 11,
+    "u-cn-neuro-status-epilepticus-second-line-asm#shrink": 1.0,
+    "u-cn-neuro-status-epilepticus-second-line-asm#pad": 0,
+    "u-cn-neuro-status-epilepticus-second-line-asm#col": true,
+    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis": 9,
+    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis#shrink": 1.0,
+    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis#pad": 0,
+    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis#col": false,
+    "u-cn-neuro-myasthenia-gravis-achr-antibody-diagnosis": 14,
+    "u-cn-neuro-myasthenia-gravis-achr-antibody-diagnosis#shrink": 1.0,
+    "u-cn-neuro-myasthenia-gravis-achr-antibody-diagnosis#pad": 0,
+    "u-cn-neuro-myasthenia-gravis-achr-antibody-diagnosis#col": false,
+    "u-cn-neuro-guillain-barre-respiratory-monitoring-first": 17,
+    "u-cn-neuro-guillain-barre-respiratory-monitoring-first#shrink": 1.0,
+    "u-cn-neuro-guillain-barre-respiratory-monitoring-first#pad": 14,
+    "u-cn-neuro-guillain-barre-respiratory-monitoring-first#col": false
+   },
+   "unpredicted": [
+    "11쪽 두 단 도식 아래 좁은 띠(빈 공간 아님, 4%) — 좌우로 오가며 읽힌다",
+    "11쪽 고립된 제목: '5. '"
+   ]
   }
  },
  "result": "ok",
- "finished": "2026-12-16T18:45:58+09:00",
+ "finished": "2026-12-17T11:02:20+09:00",
  "upload": {
   "result": "ok",
   "items": {
-   "산부인과": {
-    "file": "MedKOS_학습서_산부인과.pdf",
+   "신경과": {
+    "file": "MedKOS_학습서_신경과.pdf",
     "status": "uploaded",
-    "id": "1ZcYVITkpTWEk8WTWSawn_IS-QxbuiTfL",
+    "id": "13qO71iHo3gubZIEyycClaE5S3p_P4IKM",
     "kept_id": true,
-    "md5": "54bab493eaaacaca0d4d4bfcf15d2adb",
-    "archive": "MedKOS_학습서_산부인과_v31_2026-12-16.pdf"
-   },
-   "소화기내과": {
-    "file": "MedKOS_학습서_소화기내과.pdf",
-    "status": "uploaded",
-    "id": "1SqztTnF-UsEVLXq8-YDs1IDw3swDVXIW",
-    "kept_id": true,
-    "md5": "2de83fd5889ce4d3dbf213f094101545",
-    "archive": "MedKOS_학습서_소화기내과_v24_2026-12-16.pdf"
+    "md5": "e6ef5914ae4330780a898a9ab4c4e28f",
+    "archive": "MedKOS_학습서_신경과_v18_2026-12-17.pdf"
    },
    "__index__": {
     "file": "MedKOS_학습서_전체목차.pdf",
     "status": "uploaded",
     "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
     "kept_id": true,
-    "md5": "8c1c6711072a09ed157ccb29f279bb57"
+    "md5": "2cce320b500e2f5c6d07124a4599d0da"
    }
   },
-  "at": "2026-12-16T18:45:58+09:00"
+  "at": "2026-12-17T11:02:20+09:00"
  }
 }
