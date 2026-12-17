@@ -34,7 +34,7 @@ COLOR = re.compile(r"#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(")
 UI_FILES = ("constellation.css", "constellation-3d.js", "constellation-layout.js", "constellation-research.js", "research-basket.js",
             "constellation-bayes.js", "constellation-app.js")
 NAV_PAGES = ("index.html", "papers.html", "search.html", "whatsnew.html", "ailab.html", "research.html",
-             "ailab-basics.html", "atlas3d.html", "genomics.html", "constellation.html", "structbio.html")
+             "ailab-basics.html", "atlas3d.html", "genomics.html", "constellation.html", "structbio.html", "evidence.html")
 
 
 def paper(pid, topic, title, abstract, pmid, **kw):

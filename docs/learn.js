@@ -767,11 +767,17 @@ const LEARN = (() => {
     return h >>> 0;
   }
   function quizOptions(c, i) {
-    const ans = String(c.checks[i].a), key = String(c.id) + "#" + i, seen = {};
+    const ans = String(c.checks[i].a), key = String(c.id) + "#" + i, seen = Object.create(null);
     seen[ans] = 1;
     c.checks.forEach((k) => { seen[String(k.a)] = 1; });          // 같은 정리본의 다른 답은 쓰지 않는다(지우기로 풀린다)
     let pool = [];
-    (c.checks[i].d || []).forEach((x) => { const t = String(x); if (t && !seen[t]) { seen[t] = 1; pool.push({ t }); } });
+    (c.checks[i].d || []).forEach((x) => {
+      const t = typeof x === "string" ? x : x && !x.needs_human_review && x.text;
+      if (t && !seen[t]) {
+        seen[t] = 1;
+        pool.push({ t, trap_type: x.trap_type, rationale: x.rationale });
+      }
+    });
     pool = pool.slice(0, 3);
     if (pool.length < 3) {
       const far = (t) => (Math.abs(t.length - ans.length) > Math.max(12, ans.length * 0.6) ? 1 : 0);      // 길이로 답이 드러나지 않게 비슷한 길이 먼저
@@ -785,9 +791,23 @@ const LEARN = (() => {
       ext.sort((a, b) => a.other - b.other || a.far - b.far || a.s - b.s);
       pool = pool.concat(ext.slice(0, 3 - pool.length));
     }
-    const opts = pool.map((x) => ({ t: x.t, ok: false }));
+    const opts = pool.map((x) => ({ t: x.t, ok: false, trap_type:x.trap_type, rationale:x.rationale }));
+    opts.quality = pool.filter(x => x.other === undefined).length === 3 ? "authored" :
+      pool.some(x => x.other === undefined) ? "hybrid" : "borrowed";
     opts.splice(qzHash(key + "@") % (opts.length + 1), 0, { t: ans, ok: true });
     return opts;
+  }
+  const trapLabels = { similar_disease:"유사 질환", wrong_indication:"적응증 혼동",
+    wrong_workup_order:"검사 순서", patient_condition_shift:"환자 조건 변화" };
+  function showTraps(wrap,opts) {
+    opts.forEach((option,j) => {
+      if (!option.rationale || !trapLabels[option.trap_type]) return;
+      const box = document.createElement("p"), badge = document.createElement("span");
+      badge.className = "ev-badge";
+      badge.textContent = QZ_NUM[j] + " " + trapLabels[option.trap_type];
+      box.append(badge," " + option.rationale);
+      wrap.appendChild(box);
+    });
   }
   const QZ_NUM = ["①", "②", "③", "④"];
   // 절의 이름표(data-bk) — 필기장은 절 제목으로 필기를 붙들어 둔다. 제목을 바꿔도 전에 쓴 필기가 이 절에 남도록 옛 이름을 그대로 준다.
@@ -883,6 +903,7 @@ const LEARN = (() => {
         const ij = el.getAttribute("data-qz").split(":").map(Number), opts = quizOptions(c, ij[0]);
         const ok = !!(opts[ij[1]] && opts[ij[1]].ok);
         wrap.classList.add("done");
+        showTraps(wrap,opts);
         el.classList.add(ok ? "ok" : "no", "pick");
         if (!ok) { const right = wrap.querySelectorAll(".qz-opt")[opts.findIndex((o) => o.ok)]; if (right) right.classList.add("ok"); }
         add({ kind: "check", objective: c.id, idx: ij[0], result: ok ? "ok" : "miss", phase: phaseFor(c.id) });
