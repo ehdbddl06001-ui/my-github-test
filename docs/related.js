@@ -530,6 +530,13 @@ window.MEDKOS_RELATED = {
     "term": "acute pancreatitis"
    }
   ],
+  "cn.gs.gastric-adenocarcinoma.stage-directed-resection": [
+   {
+    "id": "paper-2026-0417",
+    "how": "t",
+    "term": "gastric adenocarcinoma"
+   }
+  ],
   "cn.gs.kidney-transplant.rising-creatinine-biopsy": [
    {
     "id": "paper-2026-0698",
@@ -1220,6 +1227,14 @@ window.MEDKOS_RELATED = {
     "cn.neph.adpkd.aneurysm-screening-mra"
    ]
   },
+  "paper-2026-0417": {
+   "t": "British Society of Gastroenterology guidelines on the diagnosis and management of patients at risk of gastric adenocarcinoma",
+   "j": "Gut",
+   "d": "2019-09",
+   "c": [
+    "cn.gs.gastric-adenocarcinoma.stage-directed-resection"
+   ]
+  },
   "paper-2026-0441": {
    "t": "Non-Invasive Methods for Identifying Electrical Responders to Conduction System Pacing Cardiac Resynchronization Therapy",
    "j": "Pacing and clinical electrophysiology : PACE",
@@ -1858,6 +1873,7 @@ window.MEDKOS_RELATED = {
   "cn.gs.acute-abdomen.orderly-approach-analgesia-ct": "급성 복통 — 대량 출혈만 바로 수술, 나머진 순서대로",
   "cn.gs.acute-cholecystitis.grade2-early-lc": "급성 담석 담낭염 — 등급과 수술 위험이 처치를 정한다",
   "cn.gs.acute-pancreatitis.biliary-etiology-ultrasound": "급성 췌장염 — 원인 찾기의 첫 영상은 복부 초음파",
+  "cn.gs.gastric-adenocarcinoma.stage-directed-resection": "위선암 — 병기가 절제·화학요법·전신요법을 가른다",
   "cn.gs.kidney-transplant.rising-creatinine-biopsy": "신장이식 뒤 크레아티닌 상승 — 초음파 다음 생검",
   "cn.heme.apl.immediate-atra": "급성 전골수구 백혈병 — 의심되면 확진 전 ATRA",
   "cn.id.invasive-aspergillosis.angioinvasion-mechanism": "침습성 폐 아스페르길루스증 — 혈관 침습이 객혈·halo를 만든다",
