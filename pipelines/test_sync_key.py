@@ -164,6 +164,13 @@ class Theme(unittest.TestCase):
         self.assertNotRegex(js, r"#[0-9a-fA-F]{3,8}\b|\b(?:rgb|hsl)a?\(")
         self.assertIn("원문 대조 대기", js)
 
+    def test_twin_timeline_offline(self):
+        sw = (DOCS / "sw.js").read_text(encoding="utf-8")
+        self.assertIn('"./twin-timeline.js"',sw)
+        self.assertIn(r"twin-cases\.js",sw)
+        page = (DOCS / "research.html").read_text(encoding="utf-8")
+        self.assertLess(page.index("twin-cases.js"),page.index("research-app.js"))
+
     def test_pkpd_offline_and_feature_flag(self):
         sw = (DOCS / "sw.js").read_text(encoding="utf-8")
         self.assertIn('"./twin-pkpd.js"', sw)

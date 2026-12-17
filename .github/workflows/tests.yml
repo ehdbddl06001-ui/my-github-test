@@ -51,6 +51,7 @@ jobs:
           python pipelines/test_twin_schema.py
           python pipelines/test_variant_lab.py
           python pipelines/test_pkpd_twin.py
+          python pipelines/test_multimodal_twin.py
           python pipelines/export_twin_cases_web.py --check
 
       - name: Frontmatter contract

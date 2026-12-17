@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 도전! 논문 준비 (의료 AI 연구 워크스페이스)</title>
-<script src="theme.js?v=103"></script>
-<link rel="stylesheet" href="style.css?v=103" />
-<link rel="stylesheet" href="research.css?v=103" />
+<script src="theme.js?v=104"></script>
+<link rel="stylesheet" href="style.css?v=104" />
+<link rel="stylesheet" href="research.css?v=104" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#f3f6fa" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -34,6 +34,11 @@
 </nav>
 <button type="button" id="inboxOpen" class="wn-btn">＋ 내 수집함</button>
 
+<details class="rs-wrap twin-panel" id="cardioDesk" hidden>
+  <summary>심장 연구 · 유전 정보와 ECG 경과</summary>
+  <div class="twin-actions"><label>사례 <select id="cardioCase"></select></label></div>
+  <div id="cardioTimeline"></div>
+</details>
 <details class="rs-wrap twin-panel" id="pkpdDesk" hidden>
   <summary>약물유전 PK/PD 미니 트윈 · 관측 전후 비교</summary>
   <p class="twin-alert"><strong>합성/교육용 시뮬레이션이며 실제 임상 투약 결정에 사용할 수 없음</strong></p>
@@ -89,15 +94,17 @@
 <main id="rsRoot" class="rs-wrap"></main>
 
 <script src="research.js"></script>
-<script src="features.js?v=103"></script>
-<script src="twin-pkpd.js?v=103"></script>
-<script src="synckey.js?v=103"></script>
-<script src="sessions.js?v=103"></script>
-<script src="tracks-sync.js?v=103"></script>
-<script src="constellation-research.js?v=103"></script>
-<script src="research-basket.js?v=103"></script>
-<script src="research-app.js?v=103"></script>
-<script src="inbox-drawer.js?v=103"></script>
-<script src="pwa.js?v=103"></script>
+<script src="twin-cases.js"></script>
+<script src="twin-timeline.js?v=104"></script>
+<script src="features.js?v=104"></script>
+<script src="twin-pkpd.js?v=104"></script>
+<script src="synckey.js?v=104"></script>
+<script src="sessions.js?v=104"></script>
+<script src="tracks-sync.js?v=104"></script>
+<script src="constellation-research.js?v=104"></script>
+<script src="research-basket.js?v=104"></script>
+<script src="research-app.js?v=104"></script>
+<script src="inbox-drawer.js?v=104"></script>
+<script src="pwa.js?v=104"></script>
 </body>
 </html>

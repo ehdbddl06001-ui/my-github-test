@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from variant_summary import load_snapshot
+from variant_summary import load_review, load_snapshot
 from twin_schema import ROOT, validate_twin_case
 
 SOURCE = ROOT / "content/twin/cases"
@@ -36,7 +36,8 @@ def serialize(payload):
 
 
 def build(folder=SOURCE):
-    return {"cases": read_cases(folder), "phase0": load_snapshot(folder.parent / "phase0.json")}
+    return {"cases": read_cases(folder), "phase0": load_snapshot(folder.parent / "phase0.json"),
+            "review": load_review(folder.parent / "review.json")}
 
 
 def main():

@@ -1331,3 +1331,6 @@ a.ink-open-btn{display:inline-block; text-decoration:none; padding:7px 12px; bor
 .twin-scroll td,.twin-scroll th{text-align:start;padding:.4rem;border-bottom:1px solid var(--border)}
 .twin-alert{border-inline-start:.25rem solid var(--accent);padding:.5rem .8rem;background:var(--surface)}
 .twin-actions input{width:6rem}
+.twin-contribution{display:grid;grid-template-columns:8rem 1fr;align-items:center;gap:.25rem .75rem;margin:.7rem 0}
+.twin-contribution meter{width:100%;accent-color:var(--accent);height:1.25rem}
+.twin-contribution small{grid-column:1 / -1}

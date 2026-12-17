@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0",
+  "case_id": "synthetic-ecg",
+  "title": "QTc 변화 관찰 · 모의 경과",
+  "privacy_tier": "synthetic_educational",
+  "maturity_stage": "l2_multimodal_state",
+  "organ_focus": "cardiac_ion_channel",
+  "genomic_prior": {
+    "reference_build": "GRCh38",
+    "variants": [
+      {
+        "gene": "KCNH2",
+        "hgvs_p": "p.?",
+        "mechanism_class": "unknown",
+        "consequence": "synthetic coding input",
+        "l1_scores": {
+          "tool": "AlphaMissense 모의 입력",
+          "score": 0.57,
+          "ci_low": 0.39,
+          "ci_high": 0.74,
+          "clinvar_label": "미대조",
+          "clingen_evidence": "indeterminate",
+          "gnomad_af": null,
+          "kova2_af": null
+        }
+      }
+    ]
+  },
+  "phenopacket_timeline": [
+    {
+      "timestamp": "2000-01-01T00:00:00Z",
+      "ecg": {
+        "qtc_ms": 432,
+        "rhythm": "동율동",
+        "ai_risk_score": 0.24,
+        "ci_low": 0.14,
+        "ci_high": 0.34
+      },
+      "labs": [
+        {
+          "name": "K⁺",
+          "value": 4.1,
+          "unit": "mmol/L"
+        }
+      ],
+      "medications": [],
+      "cultures_mic": [],
+      "fhir_omop_codes": [
+        "FHIR Observation · LOINC 2823-3",
+        "OMOP MEASUREMENT · measurement_source_value 2823-3"
+      ]
+    },
+    {
+      "timestamp": "2000-01-02T00:00:00Z",
+      "ecg": {
+        "qtc_ms": 478,
+        "rhythm": "동율동",
+        "ai_risk_score": 0.53,
+        "ci_low": 0.43,
+        "ci_high": 0.63
+      },
+      "labs": [
+        {
+          "name": "K⁺",
+          "value": 3.3,
+          "unit": "mmol/L"
+        }
+      ],
+      "medications": [
+        {
+          "drug": "모의 약물 A",
+          "dose": "가상 1단위"
+        }
+      ],
+      "cultures_mic": [],
+      "fhir_omop_codes": [
+        "FHIR Observation · LOINC 2823-3",
+        "OMOP MEASUREMENT · measurement_source_value 2823-3"
+      ]
+    },
+    {
+      "timestamp": "2000-01-03T00:00:00Z",
+      "ecg": {
+        "qtc_ms": 452,
+        "rhythm": "동율동",
+        "ai_risk_score": 0.33,
+        "ci_low": 0.23,
+        "ci_high": 0.43
+      },
+      "labs": [
+        {
+          "name": "K⁺",
+          "value": 3.8,
+          "unit": "mmol/L"
+        }
+      ],
+      "medications": [],
+      "cultures_mic": [
+        {
+          "organism": "모의 균주",
+          "antibiotic": "가상 항균제 B",
+          "mic": "2 mg/L"
+        }
+      ],
+      "fhir_omop_codes": [
+        "FHIR Observation · LOINC 2823-3",
+        "OMOP MEASUREMENT · measurement_source_value 2823-3"
+      ]
+    }
+  ],
+  "related_concepts": [
+    "cn.physio.ventricular-repolarization.long-qt",
+    "cn.cardio.long-qt-syndrome.first-line-drug"
+  ],
+  "vvuq": {
+    "has_observed_update": false,
+    "brier_score": null,
+    "ece": null,
+    "mae": null,
+    "pi95_coverage": null,
+    "korean_calibration_checked": false,
+    "limitations": [
+      "성능 검증 전 합성 예제 · 실제 변이 또는 판독값이 아님"
+    ]
+  }
+}

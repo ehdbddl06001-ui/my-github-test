@@ -58,3 +58,24 @@ def load_snapshot(path):
     if not isinstance(data, dict) or data.pop("sha256", None) != digest(data):
         raise ValueError("ingest_run.py 재실행 필요")
     return validate_snapshot(data)
+
+def load_review(path):
+    """Optional reviewed aggregate, never infer approvals from interactive examples."""
+    if path.is_symlink():
+        raise ValueError("검토 기록 링크 불가")
+    if not path.exists():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    fields = {"phase0_review", "extension_review", "korean_review", "pkpd_review", "imaging_review"}
+    if (not isinstance(data, dict) or set(data)-fields-{"temporal", "privacy_tier"}
+            or data.get("privacy_tier") != "public_benchmark"
+            or not all(type(data.get(k, False)) is bool for k in fields)):
+        raise ValueError("비공개 또는 미지원 검토 기록")
+    if "temporal" in data:
+        row = data["temporal"]
+        metrics = {"genomic", "ecg", "combined", "ece"}
+        if (not isinstance(row, dict) or set(row) != metrics | {"cutoff"} or not isinstance(row["cutoff"], str)
+                or not all(type(row[k]) in (int,float) and 0 <= row[k] <= 1 for k in metrics)):
+            raise ValueError("시간 분할 평가 집계 오류")
+        date.fromisoformat(row["cutoff"])
+    return data
