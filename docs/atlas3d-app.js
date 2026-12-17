@@ -8,7 +8,8 @@
   const SCENES = A.scenes || [], LAYERS = A.layers || [];
   const LESIONS = LDATA.lesions || [];
   const CAT_LABELS = LDATA.categories || { fracture: '골절', dislocation: '탈구 · 아탈구', vascular: '혈관', lesion: '장기 · 종괴' };
-  const BASE = 'assets/atlas3d/', VER = '?v=71&b=' + (A.built || '0');
+  const BASE = 'assets/atlas3d/', VER = '?v=' +
+    encodeURIComponent(new URL(document.currentScript?.src || location.href).searchParams.get('v') || '0') + '&b=' + (A.built || '0');
   const PROGRESS_KEY = 'medkos_atlas3d_progress';
   const META_KEY = 'medkos_atlas3d_meta';
   const SYNC = typeof MEDKOS_TRACKS_SYNC === 'object' ? MEDKOS_TRACKS_SYNC : null;
@@ -646,11 +647,11 @@
     btn.setAttribute('aria-pressed', String(showScenePins));
     if (ls.length) btn.textContent = `🦴 병변 핀 (${ls.length})`;
   }
+  let twinPin = null;
   function applySceneMarkers(sid) {
     if (!viewer) return;
-    const ls = sceneLesions(sid);
-    if (!ls.length) { viewer.clearMarkers(); return; }
-    viewer.setMarkers(ls.map(l => ({
+    const ls = showScenePins ? sceneLesions(sid) : [];
+    const markers = ls.map(l => ({
       id: l.id,
       part: (l.marker && l.marker.part) || l.parts[0],
       rel: (l.marker && l.marker.rel) || [0, 0.5, 0],
@@ -658,7 +659,11 @@
       badge: l.title.split(' (')[0].slice(0, 14),
       label: l.title,
       onClick: () => setMode('lesions', { lesionId: l.id }),
-    })));
+    }));
+    if (sid === twinPin?.scene) markers.push({part:twinPin.part,rel:twinPin.rel,
+      id:"twin-synthetic",kind:"lesion",badge:"합성 병변",label:"심실 벽 · 모의 위치"});
+    if (markers.length) viewer.setMarkers(markers);
+    else viewer.clearMarkers();
   }
   function open3D(sceneId, partOrSid) { pendingHL = partOrSid || null; if (sceneId === sceneLoaded) { const h = pendingHL; pendingHL = null; if (h) { const got = viewer.highlight([h], SEARCH_HL); if (got.length) showPart(got[0]); } } else loadScene(sceneId); }
 
@@ -2058,6 +2063,7 @@
 
   /* ── 모드 전환 ── */
   function setMode(next, opt = {}) {
+    if (next !== 'anatomy') twinPin = null;
     mode = next;
     if (mode !== 'lesions') {
       stopPlay();
@@ -2282,7 +2288,7 @@
     store.set('pins', showScenePins);
     syncScenePinsBtn();
     if (!viewer) return;
-    if (showScenePins && sceneLoaded) applySceneMarkers(sceneLoaded);
+    if ((showScenePins || twinPin) && sceneLoaded) applySceneMarkers(sceneLoaded);
     else viewer.clearMarkers();
   });
   syncColorUI();
@@ -2449,7 +2455,63 @@
       loadScene(start);
     }
   }
+  function showIntegratedTwin(c,box) {
+    box.replaceChildren();
+    if (c.case_id !== "twin-vt" || !window.MEDKOS_TIMELINE) return;
+    const api=window.MEDKOS_TIMELINE, t=api.timeline(c);
+    function add(parent,tag,text) {
+      const el=document.createElement(tag);
+      el.textContent=text; parent.appendChild(el); return el;
+    }
+    add(box,"h3","TWIN-VT · 흉터와 심전도 함께 읽기");
+    add(box,"small",c.vvuq.limitations.join(" · "));
+    const row=add(box,"div","");
+    row.className="it-actions";
+    const status=add(box,"p","");
+    status.setAttribute("aria-live","polite");
+    for (const v of t.prior.variants) {
+      const s=v.l1_scores;
+      add(box,"p",[v.gene,v.hgvs_p || v.hgvs_c,s.tool,s.score+" (CI "+s.ci_low+"–"+s.ci_high+")"].join(" · "));
+    }
+    add(box,"small","AlphaGenome은 개인 유전체·임상용으로 검증되지 않았습니다.");
+    add(box,"p","VVUQ · 합성 ECG Brier "+c.vvuq.brier_score+" / ECE "+c.vvuq.ece+" · 실측 갱신 대기");
+    const links=add(box,"div","");
+    links.className="it-actions";
+    function change(event) {
+      Array.from(row.children).forEach(b=>b.setAttribute("aria-pressed",String(b.value===event.label)));
+      const ecg=api.describe(event);
+      status.textContent=[event.timestamp,ecg[0][1],"모의 ECG 점수 "+ecg[1][1]].join(" · ");
+      links.replaceChildren();
+      api.twinLinks(c,event.label,"atlas3d").forEach(l=>{add(links,"a",l.label).href=l.href;});
+    }
+    t.events.forEach(e=>{
+      const btn=add(row,"button",e.label+" · "+e.ecg.rhythm);
+      btn.type="button"; btn.value=e.label; btn.onclick=()=>change(e);
+    });
+    const time=new URLSearchParams(location.search).get("time");
+    change(t.events.find(e=>e.label===time)||t.events[0]);
+  }
+
   applyHash();
+  if (window.MEDKOS_FEATURES?.ENABLE_IMAGING_TWIN_BRIDGE && window.MEDKOS_IMAGING) {
+    window.MEDKOS_IMAGING.mount($('#imagingTwin'), LDATA.twinAnchor, window.MEDKOS_TWIN_CASES?.cases || [],
+      async () => { await loadScript(sceneFile("heart")); return window.BP3D.heart; },
+      async anchor => {
+        if (!anchor) {
+          if (twinPin && mode==="anatomy" && sceneLoaded===twinPin.scene) {
+            twinPin=null; applySceneMarkers(sceneLoaded);
+          }
+          twinPin=null; return;
+        }
+        if (mode!=="anatomy") setMode("anatomy");
+        twinPin=anchor;
+        await loadScene(anchor.scene);
+        if (mode==="anatomy" && sceneLoaded===anchor.scene && twinPin===anchor) {
+          applySceneMarkers(sceneLoaded);
+          $('#three').scrollIntoView({block:"center"});
+        }
+      }, showIntegratedTwin);
+  }
   saveAtlasMeta(null, false);
   document.addEventListener('medkos:tracks-sync', e => {
     if (!e || !e.detail || !e.detail.changed) return;

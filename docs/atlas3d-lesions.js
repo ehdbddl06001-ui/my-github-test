@@ -12501,6 +12501,16 @@ window.ATLAS3D_LESIONS = {
    ]
   }
  ],
+ "twinAnchor": {
+  "scene": "heart",
+  "part": "wall-of-ventricle",
+  "vessel": "trunk-of-anterior-interventricular-branch-of-left-coronary-a",
+  "rel": [
+   0.1,
+   0.4,
+   0.4
+  ]
+ },
  "byScene": {
   "o3d-upper-limb": [
    "lesion.ortho.shoulder-axillary",

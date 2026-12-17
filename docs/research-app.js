@@ -901,7 +901,8 @@
 
   function mountTimeline(panel) {
     const api = window.MEDKOS_TIMELINE;
-    const cases = (window.MEDKOS_TWIN_CASES?.cases || []).filter(c=>c.phenopacket_timeline.length);
+    const cases = (window.MEDKOS_TWIN_CASES?.cases || []).filter(c=>c.phenopacket_timeline.length &&
+      (!c.anatomical_geometry || window.MEDKOS_FEATURES?.ENABLE_IMAGING_TWIN_BRIDGE));
     if (!api || !panel || !cases.length) return;
     const picker = panel.querySelector("#cardioCase"), body = panel.querySelector("#cardioTimeline");
     const query = new URLSearchParams(location.search);
@@ -1001,12 +1002,18 @@
           add(cell,"span",data);
         }
         showRisk(view,prior,row.ecg);
+        if (item.case_id==="twin-vt") {
+          const m=item.anatomical_geometry.quantitative_metrics;
+          add(view,"p","합성 MRI · 흉터 "+m.scar_burden_pct+"% · "+item.vvuq.limitations.join(" · "));
+          const links=add(view,"div","","twin-actions");
+          api.twinLinks(item,row.label,"research").forEach(l=>{add(links,"a",l.label).href=l.href;});
+        }
       }
       events.forEach(row=>{
         const b = add(controls,"button",row.label + (row.ecg.qtc_ms==null ? "" : " · "+row.ecg.qtc_ms+" ms"));
         b.type = "button"; b.value = row.label; b.onclick = ()=>selectTime(row);
       });
-      selectTime(events[0]);
+      selectTime(events.find(e=>e.label===query.get('time')) || events[0]);
       showValidation(item);
     }
     picker.onchange = paintTimeline;

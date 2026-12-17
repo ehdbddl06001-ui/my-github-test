@@ -80,7 +80,17 @@ const MEDKOS_TIMELINE = (() => {
     return gates.map(([label,passed],phase)=>({phase,label,go:passed===true}));
   }
 
-  return Object.freeze({timeline,describe,computeLateFusionRisk,frequencyFlag,stageGates});
+  // Only link known public application pages. Preserve the case and time, never raw observations.
+  function twinLinks(c,time,source) {
+    if (c.case_id !== "twin-vt" || !/^t[0-9]+$/.test(time) ||
+        !c.phenopacket_timeline[Number(time.slice(1))]) return [];
+    const query = "?twin=twin-vt&gene=SCN5A&time="+time;
+    return [["atlas3d","MRI 흉터와 마진","#heart"],["structbio","SCN5A 변이 해석","#variantLab"],
+      ["research","ECG와 기여도","#cardioDesk"]].filter(([page])=>page!==source)
+      .map(([page,label,hash])=>({label,href:page+".html"+query+hash}));
+  }
+
+  return Object.freeze({timeline,twinLinks,describe,computeLateFusionRisk,frequencyFlag,stageGates});
 })();
 /* </twin-timeline-core> */
 if (typeof module !== "undefined") module.exports = MEDKOS_TIMELINE;

@@ -1313,7 +1313,7 @@ a.ink-open-btn{display:inline-block; text-decoration:none; padding:7px 12px; bor
 .reading textarea{display:block;box-sizing:border-box;width:100%;min-height:5rem}
 .reading input,.reading textarea,.reading select{background:var(--card);color:var(--ink);border:1px solid var(--border-strong);padding:7px;border-radius:8px}
 /* Educational twins */
-.twin-panel{margin:1rem auto;padding:1rem;border:1px solid var(--border);border-radius:1rem;background:var(--card);color:var(--ink);line-height:1.6;overflow-wrap:anywhere}
+.twin-panel.sb-wrap,.twin-panel.rs-wrap{margin:1rem auto;scroll-margin-block:4rem;padding:1rem;border:1px solid var(--border);border-radius:1rem;background:var(--card);color:var(--ink);line-height:1.6;overflow-wrap:anywhere}
 .twin-panel summary{cursor:pointer;font-weight:750;color:var(--accent)}
 .twin-actions{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center;margin-block:.8rem}
 .twin-panel button,.twin-panel select,.twin-panel input{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--border-strong);padding:.4rem .65rem;border-radius:.55rem;max-width:100%;box-sizing:border-box}

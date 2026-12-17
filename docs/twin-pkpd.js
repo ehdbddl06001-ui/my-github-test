@@ -29,18 +29,21 @@ const MEDKOS_PKPD = (() => {
     for (let hour=0; hour <= (war ? 240 : 96); hour++) {
       if (!war || hour % 24 === 0) {
         const response = war ? sensitivity * 2.4 * amount/(1.3+amount) : amount;
-        values.push({hour,response,trough:!war && hour>0 && hour%interval===0});
+        // Relative error at low concentrations prevents clipping the prior
+        // band at zero. The pre-exposure concentration at t=0 is fixed.
+        const noise = war ? .15 : Math.min(1.2,.20*response);
+        values.push({hour,response,noise,trough:!war && hour>0 && hour%interval===0});
       }
       if (hour % interval === 0) amount += (war ? 1 : 20) * 70/x.weight;
       amount *= Math.exp(-elimination);
     }
-    return { values, baseline:war ? 1 : 0, noise:war ? .15 : 1.2, unit:war ? "INR" : "mcg/mL" };
+    return { values, baseline:war ? 1 : 0, unit:war ? "INR" : "mcg/mL" };
   }
 
-  // Latent response scale ~ N(1, .24²), independent additive observation noise.
+  // Latent response scale ~ N(1, .24²), independent observation noise conditional on exposure.
   function predict(x, model, point, posterior) {
     const mean = Math.max(0, model.baseline + point.response * posterior.mean);
-    const half = 1.96 * Math.sqrt(model.noise**2 + point.response**2 * posterior.variance);
+    const half = 1.96 * Math.sqrt(point.noise**2 + point.response**2 * posterior.variance);
     return { sim_id:x.drug + "-" + point.hour, model_type:"pkpd",
       intervention:x.drug + " · 합성 " + point.hour + " h" + (point.trough ? " · trough" : ""),
       predicted_mean:mean, pi_95_low:Math.max(0,mean-half), pi_95_high:mean+half, unit:model.unit };
@@ -79,9 +82,9 @@ const MEDKOS_PKPD = (() => {
       if (o && o.hour === point.hour) {
         if (!point.response || !Number.isFinite(o.value) || o.value < model.baseline ||
             o.value > (inputs.drug === "warfarin" ? 10 : 100)) throw RangeError("합성 관측 범위를 확인하세요.");
-        const variance = 1/(1/posterior.variance + point.response**2/model.noise**2);
+        const variance = 1/(1/posterior.variance + point.response**2/point.noise**2);
         posterior.mean = variance * (posterior.mean/posterior.variance +
-          point.response*(o.value-model.baseline)/model.noise**2);
+          point.response*(o.value-model.baseline)/point.noise**2);
         posterior.variance = variance;
         pairs.push({forecast,value:o.value});
         cursor++;

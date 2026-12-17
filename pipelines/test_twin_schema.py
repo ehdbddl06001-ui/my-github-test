@@ -170,7 +170,39 @@ def run_tests() -> int:
     if not any("timestamp" in e for e in errs):
         raise AssertionError(f"Expected timestamp validation error, got: {errs}")
 
-    print("[ OK ] test_twin_schema (rules + JSON schema + 6 fixture assertions)")
+    import export_twin_cases_web as export
+    expected = {"cases": [_valid_phase0_fixture()]}
+    export.audit_bundle(export.serialize(expected),expected)
+    bad_cases = []
+    for key, value in [("pi_95_high",0), ("predicted_mean",float("nan"))]:
+        case = _valid_pkpd_twin_fixture()
+        case["simulations"][0][key] = value
+        bad_cases.append(case)
+    for key, value in [("mae",None), ("pi95_coverage",-1), ("limitations",[])]:
+        case = _valid_pkpd_twin_fixture()
+        case["vvuq"][key] = value
+        bad_cases.append(case)
+    for value in ["private.dcm", "raw.vcf.gz", "patient_id", "MRN 12345", "name@example.org",
+                  "연락처", "https://example.invalid"]:
+        bad_cases.append(dict(_valid_phase0_fixture(),title=value))
+    for geometry in [dict(mesh_asset_ref="../image"),dict(quantitative_metrics={"scar_burden_pct":101}),
+                     dict(quantitative_metrics={"min_margin_mm":-1})]:
+        bad_cases.append(dict(_valid_phase0_fixture(),anatomical_geometry=dict(modality="CT",**geometry)))
+    case = _valid_pkpd_twin_fixture()
+    case["phenopacket_timeline"] = [{"timestamp":"2000-01-01","ecg":{"rhythm":None}}]
+    bad_cases.append(case)
+    for bad in bad_cases:
+        if not validate_twin_case(bad):
+            raise AssertionError("sensitive or invalid case accepted")
+    for text in [export.serialize({"cases":[bad_phi]}), export.serialize({"cases":[bad_ci]}),
+                 export.serialize(expected).replace('"cases":', '"cases":[],"cases":'),
+                 export.serialize(expected)+"window.extra=1;\\n"]:
+        try:
+            export.audit_bundle(text,expected)
+        except ValueError:
+            continue
+        raise AssertionError("invalid generated bundle accepted")
+    print(f"[ OK ] test_twin_schema (rules, contract, {6+len(bad_cases)} case checks and bundle audit)")
     return 0
 
 

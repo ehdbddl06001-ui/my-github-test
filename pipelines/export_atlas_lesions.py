@@ -585,6 +585,16 @@ def _normalize_staging(
     return {"sites": norm_sites, "stages": norm_stages}
 
 
+def cardiac_overlay(scene):
+    """A synthetic focus on the reference atlas. Never derive anatomy from medical files."""
+    parts = _part_label_map(scene)
+    wall = "wall-of-ventricle"
+    artery = "trunk-of-anterior-interventricular-branch-of-left-coronary-a"
+    if not {wall, artery} <= parts.keys():
+        return None
+    return {"scene": "heart", "part": wall, "vessel": artery, "rel": [0.1, 0.4, 0.4]}
+
+
 def build_bundle(
     lesions: list[dict[str, Any]] | None = None,
     atlas_data: dict[str, Any] | None = None,
@@ -713,6 +723,7 @@ def build_bundle(
         "generated": date.today().isoformat(),
         "categories": CATEGORIES,
         "lesions": out_lesions,
+        "twinAnchor": cardiac_overlay(scenes.get("heart", {})),
         "byScene": by_scene,
         "byConcept": by_concept,
         "byQuestion": by_question,

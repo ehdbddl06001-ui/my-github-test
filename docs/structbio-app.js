@@ -729,6 +729,21 @@
         '구조 캐시 없음 · 서열과 도메인 대조 대기. 온라인에서 공개 모델을 불러올 수 있습니다.') +
       '</p><button type="button" class="sb-b" id="channelView">' +
       (cached ? '3D 구조 열기' : '라이브 Fetch · AlphaFold DB') + '</button>' + phase0Html(t);
+    if (t.gene==="SCN5A" && window.MEDKOS_FEATURES?.ENABLE_IMAGING_TWIN_BRIDGE && window.MEDKOS_TIMELINE) {
+      const c = twinData.cases.find(c=>c.case_id==="twin-vt");
+      if (c) {
+        const time = new URLSearchParams(location.search).get("time");
+        const events = window.MEDKOS_TIMELINE.timeline(c).events;
+        const target = events.find(e=>e.label===time) || events[0];
+        const box = document.createElement("div");
+        box.className = "twin-actions";
+        box.textContent = "TWIN-VT 합성 예제 · "+target.label+" "+target.ecg.rhythm+" · 잔기 미지정";
+        window.MEDKOS_TIMELINE.twinLinks(c,target.label,"structbio").forEach(l=>{
+          const a = document.createElement("a"); a.textContent=l.label; a.href=l.href; box.appendChild(a);
+        });
+        summary.appendChild(box);
+      }
+    }
     summary.querySelector("#channelView").onclick = function () {
       ST.id = ""; ST.tab = "bench"; ST.view = ""; endCompare(); render();
       if (cached) openView(t.key);

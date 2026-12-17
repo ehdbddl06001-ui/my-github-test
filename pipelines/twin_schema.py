@@ -13,6 +13,7 @@ SCHEMA = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
 ALLOWED_PRIVACY_TIERS = {"public_benchmark", "synthetic_educational"}
 SENSITIVE = re.compile(
     r"(?i)@|(?:\+?82[- .]?)?01[016789][ .-]?\d{3,4}[ .-]?\d{4}|(?<!\d)\d{6}[- ]?[1-8]\d{6}(?!\d)"
+    r"|https?://|[A-Za-z]:\\|(?:성명|주소|연락처|의무기록|환자번호|환자[ _-]?ID)|\b(?:full[_ -]?name|ssn|phone|address)\b"
     r"|\b(?:mrn|patient[_ -]?id|patient[_ -]?name|birth[_ -]?date|dob|medical[_ -]?record|"
     r"dicom|emr|vcf)\b|(?:환자명|차트번호|등록번호|주민번호|생년월일|전화번호)"
     r"|\.(?:vcf|bcf|dcm|dicom|nii|bam|cram|fastq|edf|nrrd|zip)(?:\W|$)|(?:file|data)[:/]|\.private|[\\/]\.\."
@@ -75,6 +76,13 @@ def validate_twin_case(case):
         scores = var["l1_scores"]
         interval("L1", scores, ("ci_low", "score", "ci_high"), True)
         ranges(scores, {"gnomad_af":1, "kova2_af":1, "plddt":100})
+    geometry = case.get("anatomical_geometry", {})
+    if geometry.get("mesh_asset_ref") not in (None, "atlas:heart"):
+        errors.append("unapproved anatomical asset")
+    metrics = geometry.get("quantitative_metrics", {})
+    ranges(metrics, {"scar_burden_pct":100, "min_margin_mm":1e6, "lesion_volume_ml":1e6})
+    if geometry.get("modality") == "none" and (metrics or geometry.get("mesh_asset_ref")):
+        errors.append("geometry without modality")
     previous = None
     for event in case["phenopacket_timeline"]:
         try:
@@ -86,16 +94,23 @@ def validate_twin_case(case):
         except ValueError:
             errors.append("timestamp invalid")
         ecg = event.get("ecg", {})
+        if ecg.get("qtc_ms") is not None and ecg["qtc_ms"] <= 0:
+            errors.append("QTc invalid")
         if any(ecg.get(k) is not None for k in ("ai_risk_score", "ci_low", "ci_high")):
             interval("L2 ECG", ecg, ("ci_low", "ai_risk_score", "ci_high"), True)
     sims = case.get("simulations", [])
+    if len({s["sim_id"] for s in sims}) != len(sims):
+        errors.append("duplicate simulation id")
     for sim in sims:
         interval("L3 prediction interval", sim, ("pi_95_low", "predicted_mean", "pi_95_high"))
         if sim["model_type"] == "pkpd" and case["privacy_tier"] != "synthetic_educational":
             errors.append("pkpd requires synthetic_educational")
     vv = case["vvuq"]
     ranges(vv, {"brier_score":1, "ece":1, "mae":1e100, "pi95_coverage":1})
-    if vv["has_observed_update"] and not any(t.get("labs") or t.get("ecg") for t in case["phenopacket_timeline"]):
+    if not vv["limitations"] or not all(s.strip() for s in vv["limitations"]):
+        errors.append("VVUQ limitations required")
+    if vv["has_observed_update"] and not any(t.get("labs") or any(v is not None for v in t.get("ecg", {}).values())
+                                              for t in case["phenopacket_timeline"]):
         errors.append("has_observed_update requires observations")
     if case["maturity_stage"] == "l4_verified_twin":
         if not vv["has_observed_update"] or not sims or vv["mae"] is None or vv["pi95_coverage"] is None:

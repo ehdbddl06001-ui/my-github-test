@@ -26,7 +26,11 @@ class PKPD(unittest.TestCase):
             self.assertEqual(len(result["hours"]),len(result["simulations"]))
             for row in result["simulations"]:
                 self.assertLessEqual(0, row["pi_95_low"])
-                self.assertLess(row["predicted_mean"], row["pi_95_high"])
+                if row["sim_id"] == "vancomycin-0":
+                    self.assertEqual(row["predicted_mean"],0)
+                    self.assertEqual(row["pi_95_high"],0)
+                else:
+                    self.assertLess(row["predicted_mean"],row["pi_95_high"])
 
     def test_map_prospective_intervals_and_vvuq(self):
         for drug,h,value in [("warfarin",72,3.1),("vancomycin",36,18.4)]:
@@ -47,6 +51,33 @@ class PKPD(unittest.TestCase):
             self.assertEqual(validate_twin_case(fixture), [])
             fixture["vvuq"]["has_observed_update"] = False
             self.assertTrue(validate_twin_case(fixture))
+
+    def test_low_trough_band_and_parameter_grid(self):
+        # The absolute-error model used to clip the prior at zero (35 kg, eGFR 150,
+        # interval 24 h), masking contraction after a high synthetic observation.
+        result = js("""(()=>{
+          let states=0, points=0;
+          for(const drug of ['vancomycin','warfarin'])
+          for(const weight of [35,70,160]) for(const egfr of [10,90,150])
+          for(const interval of [8,12,24]) for(const age of [18,60,95])
+          for(const cyp2c9 of ['normal','reduced','poor']){
+            const a=P.simulate({weight,egfr,interval,age,cyp2c9,drug,interaction:true,vkorc1:'sensitive'});
+            const hour=drug==='warfarin'?72:interval;
+            const b=P.updateWithObservation(a,{hour,value:drug==='warfarin'?3.1:18.4});
+            for(let i=0;i<a.hours.length;i++){
+              const x=a.simulations[i],y=b.simulations[i];
+              const width=r=>r.pi_95_high-r.pi_95_low;
+              if(!(0<=y.pi_95_low && y.pi_95_low<=y.predicted_mean &&
+                   y.predicted_mean<=y.pi_95_high && Number.isFinite(y.pi_95_high))) throw Error('bounds');
+              if(a.hours[i]<=hour ? JSON.stringify(x)!==JSON.stringify(y) : !(width(y)<width(x)))
+                throw Error('history or predictive width');
+              points++;
+            }
+            states++;
+          }
+          return [states,points];
+        })()""")
+        self.assertEqual(result,[486,26244])
 
     def test_sequential_and_invalid(self):
         self.assertEqual(js("""(()=>{const a=P.updateWithObservation(P.simulate(),{hour:24,value:2});
