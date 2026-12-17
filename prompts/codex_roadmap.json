@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "base_branch": "main",
+  "tasks": [
+    {
+      "id": "w1-t1",
+      "week": 1,
+      "version": "v94",
+      "branch": "codex/v94-review-search",
+      "title": "통합검색 실시간 동기화 수정 (1,073 → 1,079)",
+      "spec_file": "prompts/upgrade_05_v94_review_search.md",
+      "section_heading": "## Task 1-1.",
+      "verify_cmds": [
+        "python pipelines/indexer.py --check",
+        "python pipelines/test_web_chunks.py",
+        "python pipelines/publish.py --selftest"
+      ]
+    },
+    {
+      "id": "w1-t2",
+      "week": 1,
+      "version": "v94",
+      "branch": "codex/v94-review-search",
+      "title": "홈·성좌·주간 리포트 복습 계산 단일화 (84 → 116 + 1 orphan)",
+      "spec_file": "prompts/upgrade_05_v94_review_search.md",
+      "section_heading": "## Task 1-2.",
+      "verify_cmds": [
+        "python pipelines/indexer.py --check",
+        "python pipelines/export_constellation_web.py --check",
+        "python pipelines/test_constellation.py",
+        "python pipelines/test_weekly_report.py"
+      ]
+    },
+    {
+      "id": "w1-t3",
+      "week": 1,
+      "version": "v94",
+      "branch": "codex/v94-review-search",
+      "title": "지연 복습 자동 배분 · 확신 오답 우선 · 성좌 군집 맞춤 출제",
+      "spec_file": "prompts/upgrade_05_v94_review_search.md",
+      "section_heading": "## Task 1-3.",
+      "verify_cmds": [
+        "python pipelines/indexer.py --check",
+        "python pipelines/test_weak_track.py",
+        "python pipelines/test_focus_mode.py",
+        "python pipelines/test_constellation.py",
+        "python pipelines/test_sync_key.py",
+        "python pipelines/publish.py --selftest"
+      ]
+    },
+    {
+      "id": "w2-t1",
+      "week": 2,
+      "version": "v95",
+      "branch": "codex/v95-paper-bridge-gap",
+      "title": "논문 이중 거리 · 3단계 중점 브리지 분류 · Research Gap 파이프라인",
+      "spec_file": "prompts/upgrade_06_v95_paper_bridge_gap.md",
+      "section_heading": "## Task 2-1.",
+      "verify_cmds": [
+        "python pipelines/indexer.py --check",
+        "python pipelines/export_constellation_web.py --check",
+        "python pipelines/test_constellation.py"
+      ]
+    },
+    {
+      "id": "w2-t2",
+      "week": 2,
+      "version": "v95",
+      "branch": "codex/v95-paper-bridge-gap",
+      "title": "성좌 중점 브리지 · 연결 공백 시각화 및 인터랙션",
+      "spec_file": "prompts/upgrade_06_v95_paper_bridge_gap.md",
+      "section_heading": "## Task 2-2.",
+      "verify_cmds": [
+        "python pipelines/indexer.py --check",
+        "python pipelines/test_constellation.py",
+        "python pipelines/test_related.py",
+        "python pipelines/test_sync_key.py"
+      ]
+    },
+    {
+      "id": "w2-t3",
+      "week": 2,
+      "version": "v95",
+      "branch": "codex/v95-paper-bridge-gap",
+      "title": "Research Gap 소스 백로그 & 내보내기 (research.html 통합)",
+      "spec_file": "prompts/upgrade_06_v95_paper_bridge_gap.md",
+      "section_heading": "## Task 2-3.",
+      "verify_cmds": [
+        "python pipelines/indexer.py --check",
+        "python pipelines/test_research.py",
+        "python pipelines/test_constellation.py",
+        "python pipelines/test_sync_key.py",
+        "python pipelines/publish.py --selftest"
+      ]
+    },
+    {
+      "id": "w3-t1",
+      "week": 3,
+      "version": "v96",
+      "branch": "codex/v96-evidence-quiz",
+      "title": "근거 검증 우선순위(P0-54) 추출 파이프라인",
+      "spec_file": "prompts/upgrade_07_v96_evidence_quiz.md",
+      "section_heading": "## Task 3-1.",
+      "verify_cmds": [
+        "python pipelines/indexer.py --check",
+        "python pipelines/concepts.py --audit",
+        "python pipelines/publish.py --selftest"
+      ],
+      "post_verify_cmds_if_exists": [
+        "python pipelines/test_evidence_audit.py"
+      ]
+    },
+    {
+      "id": "w3-t2",
+      "week": 3,
+      "version": "v96",
+      "branch": "codex/v96-evidence-quiz",
+      "title": "근거 검증 대시보드 UI",
+      "spec_file": "prompts/upgrade_07_v96_evidence_quiz.md",
+      "section_heading": "## Task 3-2.",
+      "verify_cmds": [
+        "python pipelines/indexer.py --check",
+        "python pipelines/test_constellation.py",
+        "python pipelines/test_sync_key.py"
+      ],
+      "post_verify_cmds_if_exists": [
+        "python pipelines/test_evidence_audit.py"
+      ]
+    },
+    {
+      "id": "w3-t3",
+      "week": 3,
+      "version": "v96",
+      "branch": "codex/v96-evidence-quiz",
+      "title": "30초 퀴즈 고품질 오답 보기 스키마 & P0-54 워크팩 CLI",
+      "spec_file": "prompts/upgrade_07_v96_evidence_quiz.md",
+      "section_heading": "## Task 3-3.",
+      "verify_cmds": [
+        "python pipelines/indexer.py --check",
+        "python pipelines/concepts.py --audit",
+        "python pipelines/test_learning_books.py",
+        "python pipelines/test_sync_key.py",
+        "python pipelines/publish.py --selftest"
+      ],
+      "post_verify_cmds_if_exists": [
+        "python pipelines/test_quiz_workpack.py"
+      ]
+    },
+    {
+      "id": "w4-t1",
+      "week": 4,
+      "version": "v97",
+      "branch": "codex/v97-reasoning-research",
+      "title": "성좌 기반 타과목 통합 문제 출제기",
+      "spec_file": "prompts/upgrade_08_v97_reasoning_research.md",
+      "section_heading": "## Task 4-1.",
+      "verify_cmds": [
+        "python pipelines/indexer.py --check",
+        "python pipelines/test_constellation.py",
+        "python pipelines/test_weak_track.py"
+      ]
+    },
+    {
+      "id": "w4-t2",
+      "week": 4,
+      "version": "v97",
+      "branch": "codex/v97-reasoning-research",
+      "title": "단계별 베이즈 임상 추론 시뮬레이터 MVP",
+      "spec_file": "prompts/upgrade_08_v97_reasoning_research.md",
+      "section_heading": "## Task 4-2.",
+      "verify_cmds": [
+        "python pipelines/indexer.py --check",
+        "python pipelines/test_constellation.py",
+        "python pipelines/test_sync_key.py"
+      ]
+    },
+    {
+      "id": "w4-t3",
+      "week": 4,
+      "version": "v97",
+      "branch": "codex/v97-reasoning-research",
+      "title": "신규 논문 자동 Gap 해소 스캐너 & 구조생물학/유전체 연구 슬롯 연동",
+      "spec_file": "prompts/upgrade_08_v97_reasoning_research.md",
+      "section_heading": "## Task 4-3.",
+      "verify_cmds": [
+        "python pipelines/indexer.py --check",
+        "python pipelines/export_constellation_web.py --check",
+        "python pipelines/test_constellation.py",
+        "python pipelines/test_research.py",
+        "python pipelines/test_sync_key.py",
+        "python pipelines/publish.py --selftest"
+      ]
+    }
+  ]
+}
