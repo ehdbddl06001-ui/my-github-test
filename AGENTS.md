@@ -72,21 +72,23 @@ python pipelines/publish.py --selftest
 - Do not commit secrets, tokens, rclone configuration, raw datasets, or checkpoints.
 - `db/*.sqlite` is derived and gitignored — rebuild with `indexer.py`, never commit.
 
-## Codex continuous roadmap (v94–v97)
+## Codex continuous roadmap (v98–v101)
+> Previous cycle v94–v97 (`prompts/upgrade_05..08_*.md`) is completed and merged on `main`.
 
 ### 4-Week Upgrade Map
 | Week | Version | Branch | Spec |
 |---|---|---|---|
-| Week 1 | v94 | `codex/v94-review-search` | `prompts/upgrade_05_v94_review_search.md` |
-| Week 2 | v95 | `codex/v95-paper-bridge-gap` | `prompts/upgrade_06_v95_paper_bridge_gap.md` |
-| Week 3 | v96 | `codex/v96-evidence-quiz` | `prompts/upgrade_07_v96_evidence_quiz.md` |
-| Week 4 | v97 | `codex/v97-reasoning-research` | `prompts/upgrade_08_v97_reasoning_research.md` |
+| Week 1 | v98 | `codex/v98-briefing-whatsnew` | `prompts/upgrade_09_v98_briefing_whatsnew.md` |
+| Week 2 | v99 | `codex/v99-change-tracking-inbox` | `prompts/upgrade_10_v99_change_tracking_inbox.md` |
+| Week 3 | v100 | `codex/v100-gap-map-clerkship` | `prompts/upgrade_11_v100_gap_map_clerkship.md` |
+| Week 4 | v101 | `codex/v101-research-conflicts` | `prompts/upgrade_12_v101_research_conflicts.md` |
 
 ### Non-negotiable CI Guardrails (from `prompts/upgrade_04_gpt_nextgen.md` & `tests.yml`)
 - **No hardcoded color values**: Never put `#hex`, `rgb()`, `rgba()`, `hsl()`, or `hsla()` outside the top `:root` and `html[data-theme="dark"]` token blocks in `docs/style.css` (`test_constellation.py`, `test_structbio.py`, `test_sync_key.py` enforce this).
 - **Zero external CDN or npm JS libraries**: All UI, graph, 3D, and Bayesian logic must use pure JS + Canvas 2D and Python stdlib so the offline PWA keeps working.
-- **Service Worker & HTML version sync**: Bump `VERSION` in `docs/sw.js` by `+1` per release (`medkos-v94` .. `medkos-v97`), sync `?v=` across all HTML files, and register any new JS/CSS assets in `docs/sw.js` `SHELL` using `./` relative paths (never `/...`).
-- **Strict fact vs hypothesis separation**: Never inject unverified bridges or guesses into `fact` edges; never fabricate medical facts, textbook pages, PMIDs, or DOIs; any generated quiz/content draft must carry `needs_human_review: true`.
+- **Service Worker & HTML version sync**: Bump `VERSION` in `docs/sw.js` by `+1` per release (`medkos-v98` .. `medkos-v101`), sync `?v=` across all HTML files, and register any new JS/CSS assets in `docs/sw.js` `SHELL` using `./` relative paths (never `/...`).
+- **Strict fact vs hypothesis separation**: Never inject unverified bridges, conflicts, or guesses into `fact` edges; never fabricate medical facts, textbook pages, PMIDs, or DOIs; any generated quiz/content draft must carry `needs_human_review: true`.
+- **Private vs public boundary**: Copyrighted PDFs, lecture notes, and captured items from external intake stay strictly under `.private/` (never committed to public repo); only permitted metadata promotes to `content/`.
 - **Fixed-fixture code tests**: Keep `pipelines/test_*.py` deterministic using fixed fixtures and pure Node/Python unit tests (never scan live `content/` inside PR code tests).
 - **Windows encoding**: Always run Python commands with `PYTHONIOENCODING=utf-8` and `PYTHONUTF8=1`.
 
@@ -97,6 +99,6 @@ python pipelines/codex_roadmap.py --dry-run --all
 python pipelines/codex_roadmap.py --week 1
 python pipelines/codex_roadmap.py --all
 python pipelines/codex_roadmap.py --resume
-python pipelines/codex_roadmap.py --print-prompt w1-t1
+python pipelines/codex_roadmap.py --print-prompt v98-t1
 ```
 
