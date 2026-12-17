@@ -658,6 +658,7 @@ def load_sources() -> dict:
     """저장소의 원본을 읽는다. 시험은 이 함수를 쓰지 않고 build() 에 고정 픽스처를 준다."""
     from export_papers_web import load_records
     from export_atlas_lesions import load_lesions_yaml
+    from concepts import load_questions
     papers = load_records()
     prep = [dict(m, _body=b) for m, b, _ in _metas(CONTENT / "ailab" / "paper-prep")]
     cited = {ref for t in prep for ref in DOC_ID.findall(t["_body"])}
@@ -667,6 +668,7 @@ def load_sources() -> dict:
     concepts = {str(m["id"]): m for m, _, _ in _metas(CONTENT / "concepts") if m.get("type") == "concept"}
     return {
         "papers": papers,
+        "qidObjectives": {qid: q["objective"] for qid, q in load_questions().items() if q.get("objective")},
         "concepts": concepts,
         "genomics": [dict(m, _body=b) for m, b, _ in _metas(CONTENT / "genomics")],
         "atlas": load_lesions_yaml(),
@@ -1284,6 +1286,8 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
         "lenses": [{"key": l["key"], "ko": l["ko"], "blurb": l["blurb"], "axis": list(LENS_AXIS[l["key"]])} for l in LENSES],
         "layers": LAYER_NAME, "kinds": KIND_NAME,
         "discoveries": discoveries(nodes, edges),
+        "qidObjectives": {qid: obj for qid, obj in sorted(src.get("qidObjectives", {}).items())
+                          if isinstance(obj, str) and obj.startswith("cn.")},
         "clusters": clusters, "nodes": nodes, "edges": edges, "maps": maps,
     }
     return data, errors

@@ -144,6 +144,16 @@ def _q(i, s):
 
 
 class TodayPlan(unittest.TestCase):
+    def test_backlog_levels_preserve_focus_and_old_default(self):
+        rows = need(run_js(TODAY + """
+const due=Array.from({length:15},(_,i)=>({id:'d'+i}));
+const fresh=due.map(q=>({q:{id:'n'+q.id}}));
+console.log(JSON.stringify(['auto','balanced','catchup',null].map(backlogMode=>
+  [14,15,49,50].map(overdue30Count=>todayCounts(todayPlan(due,fresh,15,
+    {backlogMode,overdue30Count,focus:[{id:'focus'}]})).due))));
+"""))
+        self.assertEqual(rows, [[6,8,8,10],[6]*4,[10]*4,[6]*4])
+
     def _run(self, cases: dict):
         js = ";const f=(p)=>p.map(x=>[x.q.id,x.track,x.slot]);console.log(JSON.stringify({" + ",".join(
             f"{k}:{{p:f(todayPlan({v[0]},{v[1]},{v[2]},{v[3]})),c:todayCounts(todayPlan({v[0]},{v[1]},{v[2]},{v[3]}))}}"

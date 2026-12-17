@@ -63,7 +63,7 @@
        · 미해소(needsReview) = 마지막 오답 **다음 날 이후**에 다른 문항(또는 변형)으로 맞힌 기록이 아직 없다.
        · 다시 풀 날 = 틀린 날 + 간격[0]. 그날 이후 맞히면 한 단계 올라가 그날 + 간격[단계], 마지막 단계를 넘기면 끝. 다시 틀리면 0 단계.
          간격은 medkos_review_steps(없으면 1 · 7 일).
-     기록 배열은 읽기만 한다 — 거른 **복사본**을 정렬한다(제자리 정렬 · 수정 금지). 목표는 사건에 적힌 objective(cn.*)만 쓴다. */
+     기록 배열은 읽기만 한다. 기록의 목표를 우선하고 없으면 홈과 같이 문항의 현재 목표를 찾는다. */
   function wzSteps(v) {
     var parts = Array.isArray(v) ? v : String(v == null ? "" : v).replace(/\s/g, "").split(","), out = [], i, n;
     for (i = 0; i < parts.length; i++) {
@@ -89,7 +89,7 @@
     opts = opts || {};
     var steps = wzSteps(opts.steps), today = opts.today || "", S = {};
     var list = (events || []).filter(function (e) {
-      return !!e && e.kind === "answer" && typeof e.objective === "string" && e.objective.indexOf("cn.") === 0;
+      return !!e && e.kind === "answer";
     }).sort(function (a, b) {                                // filter 가 새 배열을 냈다 — 원본은 그대로다
       var ta = String(a.t || ""), tb = String(b.t || "");
       if (ta !== tb) return ta < tb ? -1 : 1;
@@ -97,7 +97,9 @@
       return ea < eb ? -1 : ea > eb ? 1 : 0;
     });
     list.forEach(function (e) {
-      var s = S[e.objective] || (S[e.objective] = { wrong: 0, confWrong: 0, answers: 0, lastWrongDay: "", applied: false, wrongQ: {}, stage: 0, dueDay: "" });
+      var id = e.objective || (e.qid && opts.qidMap && (opts.qidMap[e.qid] || "q:" + e.qid));
+      if (typeof id !== "string" || !(id.startsWith("cn.") || (opts.knownNotes && id.startsWith("q:")))) return;
+      var s = S[id] || (S[id] = { wrong: 0, confWrong: 0, answers: 0, lastWrongDay: "", applied: false, wrongQ: {}, stage: 0, dueDay: "" });
       var day = wzDay(e);
       s.answers++;
       if (!e.ok) {
@@ -120,6 +122,12 @@
       out[k] = { wrong: s.wrong, confWrong: s.confWrong, answers: s.answers, lastWrongDay: s.lastWrongDay, stage: s.stage, dueDay: s.dueDay,
                  due: !!(s.dueDay && today && s.dueDay <= today), needsReview: s.wrong > 0 && !s.applied };
     });
+    if (opts.knownNotes) {
+      var known = Array.isArray(opts.knownNotes) ? new Set(opts.knownNotes) : opts.knownNotes;
+      out.orphanObjectives = Object.keys(out).filter(function (id) {
+        return wzWeak(out[id]) && !(known.has ? known.has(id) : Object.hasOwn(known,id));
+      }).sort();
+    }
     return out;
   }
   function wzWeak(s) { return !!s && (s.needsReview || s.due); }
@@ -404,18 +412,21 @@
     var evs = [], steps = null;
     try { evs = STORE ? STORE.events() || [] : []; } catch (e) { evs = []; }
     try { steps = localStorage.getItem("medkos_review_steps"); } catch (e) { steps = null; }
-    WZ.stats = wzStats(evs, { today: kstToday(), steps: steps });
+    var { orphanObjectives, ...stats } = wzStats(evs, { today:kstToday(), steps:steps,
+      qidMap:D.qidObjectives, knownNotes:catalog });
+    WZ.stats = stats;
+    WZ.orphans = orphanObjectives;
     var roots = [];
     D.edges.forEach(function (e) { if (e.rel === "root") roots.push([e.a, e.b]); });
     WZ.heat = wzRootHeat(WZ.stats, roots);
-    WZ.answers = 0; WZ.offMap = 0;
+    WZ.answers = 0; WZ.offMap = WZ.orphans.length;
     var weak = [];
     Object.keys(WZ.stats).forEach(function (id) {
       var s = WZ.stats[id];
       WZ.answers += s.answers;
       if (!wzWeak(s)) return;
       var n = catalog.get(id);
-      if (!n || (n.kind !== "concept" && n.kind !== "basic")) WZ.offMap++; else weak.push(id);
+      if (n && (n.kind === "concept" || n.kind === "basic")) weak.push(id);
     });
     weak.sort(function (a, b) {
       var x = WZ.stats[a], y = WZ.stats[b];
@@ -464,7 +475,9 @@
     var conf = WZ.weak.filter(function (id) { return WZ.stats[id].confWrong > 0; }).length, due = WZ.weak.filter(function (id) { return WZ.stats[id].due; }).length;
     var html = '<h3>오답 · 복습 <span class="cz-n">' + WZ.weak.length + '</span></h3><p class="cz-meta">미해소 · 복습할 단원 ' + WZ.weak.length + " · 복습할 날이 된 것 " + due +
       " · 확신한 오답이 있는 것 " + conf + " · 받치는 기초 기전 " + heatIds.length + (WZ.offMap ? " · 성좌에 없는 목표 " + WZ.offMap : "") + "</p>";
-    if (!WZ.weak.length) return html + '<p class="cz-why">지금 켤 단원이 없다 — 틀린 것을 다음 날 이후 다른 문항으로 다 맞혔다.</p>';
+    if (WZ.offMap) html += '<details><summary>정리본이 없는 목표 ' + WZ.offMap + '개</summary><p class="cz-why">' +
+      WZ.orphans.map(esc).join(" · ") + '</p><a href="index.html?mode=due">복습 문항 열기</a></details>';
+    if (!WZ.weak.length) return html + '<p class="cz-why">현재 표시할 복습 단원이 없습니다.</p>';
     html += '<p class="cz-why"><span class="cz-ring one"></span> 미해소 · 복습 도래 <span class="cz-ring two"></span> 확신한 오답 · 기초 기전 옆의 수 = 받치는 오답 단원 수</p>' + goList(WZ.weak.slice(0, 12));
     if (WZ.weak.length > 12) html += '<p class="cz-why">… 그 밖에 ' + (WZ.weak.length - 12) + "개 — 「🔥 오답·복습 지도」로 모아 본다</p>";
     if (heatIds.length) {
@@ -485,6 +498,15 @@
     else if (s) html += '<p class="cz-meta">오답 ' + s.wrong + "회 · 확신한 오답 " + s.confWrong + "회 · 풀이 " + s.answers + "회" + (s.lastWrongDay ? " · 마지막 오답 " + esc(s.lastWrongDay) : "") + "</p><p>" + esc(stateKo(s)) + "</p>";
     else html += '<p class="cz-why">이 단원을 푼 기록이 없다(목표가 적힌 풀이만 센다).</p>';
     if (roots.length) html += '<p class="cz-why">기초 뿌리 — 이 단원이 딛고 선 기전</p>' + goList(roots);
+    const cluster = new Set(h ? h.from : []);
+    if (wzWeak(s)) {
+      cluster.add(n.id);
+      roots.forEach(root => (WZ.heat[root]?.from || []).forEach(id => cluster.add(id)));
+      WZ.weak.filter(id => nodeOf(id)?.topic === n.topic).forEach(id => cluster.add(id));
+    }
+    if (cluster.size) html += '<div class="cz-actions"><a class="cz-btn" href="index.html?cluster_review=' +
+      encodeURIComponent([...cluster].slice(0,15).join(",")) + '">🧠 이 약점 군집 복습 시작</a></div>' +
+      '<p class="cz-why">같은 기전이나 과목으로 묶인 약점 단원에서 최대 15문항을 풉니다.</p>';
     if (h) html += '<p class="cz-why">이 기전이 받치는 오답 · 복습 단원 ' + h.n + "개</p>" + goList(h.from);
     html += '<div class="cz-actions"><a class="cz-btn" href="index.html?concept=' + encodeURIComponent(n.id) + '">🧠 이 개념 복습/변형 풀기</a>' +
       '<a class="cz-btn" href="index.html?view=shelf">✍ 학습서 필기</a></div>';

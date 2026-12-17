@@ -286,7 +286,9 @@ function dueList() {
   const byId = {};
   [].concat(KMLE, USMLE, IMAGING, VARIANT).forEach((q) => { if (q && q.id && !byId[q.id]) byId[q.id] = q; });
   const seen = new Set(), out = [];
-  keys.sort((a, b) => String((sc[a] || {}).due).localeCompare(String((sc[b] || {}).due)) || String(a).localeCompare(String(b)))
+  const states = LEARN.states(), today = todayStr();
+  const score = new Map(keys.map(k => [k, reviewPriority(sc[k].due, states[k], today)]));
+  keys.sort((a,b) => score.get(b)-score.get(a) || sc[a].due.localeCompare(sc[b].due) || a.localeCompare(b))
     .forEach((k) => {
       let p = null;
       try { p = LEARN.pickRetest(k); } catch (e) { p = null; }
@@ -840,6 +842,30 @@ const TODAY_KEEP_DAYS = 60;      // 첫 풀이가 이 날수보다 오래된 것
 // due: 복습 문항(오래 밀린 순) · fresh: 두 칸으로 엮은 안 푼 문항 [{q, track}] · n: 덱 크기
 // opt.focus: 집중 과목의 안 푼 문항(쓸 순서) · opt.keep: 다시 확인할 문항(오래된 순)
 // → [{q, track, slot}] — slot due · keep · focus · weak · base. 복습 · 다시 확인은 track "".
+function overdueDays(due, day) {
+  return Math.max(0, (Date.parse(day) - Date.parse(due)) / 86400000) || 0;
+}
+// 확신 오답에는 한 달치 우선순위를 더한다. 먼저 밀린 목표도 계속 앞으로 온다.
+function reviewPriority(due, state, day) {
+  return overdueDays(due,day) + (state && state.confWrong ? 30 : 0);
+}
+function clusterDeck(raw, due, all) {
+  const groups = new Map(raw.split(",").filter(x => x.startsWith("cn.")).slice(0, 30).map(id => [id, []]));
+  const seen = new Set();
+  for (const q of due.concat(all)) {
+    if (groups.has(q.objective) && !seen.has(q.id)) {
+      seen.add(q.id);
+      groups.get(q.objective).push(q);
+    }
+  }
+  const result = [];
+  for (let i=0; i<15 && result.length<15; i++) {
+    const round = [...groups.values()].map(g => g[i]).filter(Boolean);
+    if (!round.length) break;
+    result.push(...round);
+  }
+  return result.slice(0,15);
+}
 function todayPlan(due, fresh, n, opt) {
   const o = opt || {};
   const dueIds = new Set(due.map((q) => q.id));
@@ -848,7 +874,10 @@ function todayPlan(due, fresh, n, opt) {
   const focus = (o.focus || []).filter((q) => !dueIds.has(q.id));
   const restIds = new Set();
   rest.forEach((x) => restIds.add(x.q.id)); keep.forEach((q) => restIds.add(q.id)); focus.forEach((q) => restIds.add(q.id));
-  const wantDue = Math.min(due.length, Math.max(Math.ceil(n * TODAY_DUE_SHARE), n - restIds.size));
+  const auto = o.backlogMode === "auto";
+  const share = o.backlogMode === "catchup" || (auto && o.overdue30Count >= 50) ? 10/15
+    : auto && o.overdue30Count >= 15 ? 8/15 : TODAY_DUE_SHARE;
+  const wantDue = Math.min(due.length, Math.max(Math.ceil(n * share), n - restIds.size));
   const out = due.slice(0, wantDue).map((q) => ({ q, track: "", slot: "due" }));
   const used = new Set(out.map((x) => x.q.id));
   const take = (x) => { used.add(x.q.id); out.push(x); };
@@ -996,6 +1025,15 @@ function focusOrder(list, subs, W, day) {
   return roundRobin(subs.map((s) => spreadFigures(weakOrder(list.filter((q) => subjCanon(q) === s), W, day))));
 }
 // 오늘의 학습 덱 — list: 안 푼 문항(고른 종목 · 과목). 새 문항 쪽은 「두 칸 섞어 풀기」와 같은 순서다.
+const BACKLOG_KEY = "medkos_backlog_mode";
+let backlogMode = "auto";
+try {
+  const saved = localStorage.getItem(BACKLOG_KEY);
+  if (["balanced","catchup"].includes(saved)) backlogMode = saved;
+} catch (e) { /* 기기 설정을 읽지 못하면 자동 */ }
+function overdue30Count(day) {
+  return Object.values(LEARN.schedule()).filter(r => r.due && overdueDays(r.due,day) >= 30).length;
+}
 function todayDeck(list, solved) {
   const day = todayStr(), s = solved || solvedIds();
   const all = [].concat(KMLE, USMLE, IMAGING, VARIANT);
@@ -1004,6 +1042,7 @@ function todayDeck(list, solved) {
   const fresh = mixTracks(weak, balanceBySubject(list, solvedBySubject(all, s), day), 0);
   const subs = focusSubjects(loadFocus(), day);
   return todayPlan(dueList(), fresh, TODAY_SIZES[todayMinutes()], {
+    backlogMode, overdue30Count:overdue30Count(day),
     focus: subs.length ? focusOrder(list, subs, W, day) : [],
     keep: keepOn() ? keepList() : [],
   });
@@ -1018,11 +1057,12 @@ function renderToday() {
   if (!box) return;
   const min = todayMinutes();
   box.querySelectorAll("button[data-min]").forEach((b) => b.setAttribute("aria-pressed", +b.getAttribute("data-min") === min ? "true" : "false"));
+  box.querySelectorAll("[data-backlog]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.backlog===backlogMode)));
   let plan = [], dueAll = 0;
   try { plan = todayCardDeck(); dueAll = dueList().length; } catch (e) { plan = []; }
   const c = todayCounts(plan);
   const parts = [];
-  if (c.due) parts.push(`복습 ${c.due}` + (dueAll > c.due ? `(밀린 ${dueAll}개 중 오래된 것부터)` : ""));
+  if (c.due) parts.push(`복습 ${c.due}` + (dueAll > c.due ? `(예정 ${dueAll}개 중 30일 이상 ${overdue30Count(todayStr())}개 · 확신 오답 우선)` : ""));
   if (c.keep) parts.push(`다시 확인 ${c.keep}`);
   if (c.focus + c.weak + c.base) {
     const subs = focusSubjects(loadFocus(), todayStr()).map(subjKo).join(" · ");
@@ -1316,6 +1356,19 @@ function buildDeck() {
 
 function startQuiz() {
   deck = buildDeck();
+  beginDeck();
+}
+function startClusterReview(raw) {
+  const chosen = clusterDeck(raw, dueList(), [...KMLE, ...USMLE, ...IMAGING, ...VARIANT]);
+  if (!chosen.length) {
+    $("todayPlan").textContent = "이 군집에 연결된 문항이 없습니다.";
+    return;
+  }
+  deckTrack = {};
+  deck = chosen;
+  beginDeck();
+}
+function beginDeck() {
   if (deck.length === 0) {
     const mode = $("mode").value;
     const msg = mode === "today"
@@ -2661,7 +2714,7 @@ function applyQueryParams() {
   if (e && DECKS[e]) setSel([e]);
   const m = p.get("mode");
   if (m && [...$("mode").options].some((o) => o.value === m)) $("mode").value = m;
-  return { start: p.get("start") === "1", q: p.get("q") || "", concept: p.get("concept") || "", view: p.get("view") || "", subject: p.get("subject") || "" };
+  return { cluster: p.get("cluster_review"), start: p.get("start") === "1", q: p.get("q") || "", concept: p.get("concept") || "", view: p.get("view") || "", subject: p.get("subject") || "" };
 }
 
 /* ---------- 초기화 ---------- */
@@ -2711,6 +2764,11 @@ function init() {
   document.addEventListener("keydown", onQuickKey);
   bindTabbar();
   if ($("dueStartBtn")) $("dueStartBtn").onclick = () => { $("mode").value = "due"; onModeChange(); startQuiz(); };
+  document.querySelectorAll("[data-backlog]").forEach(b => b.onclick = () => {
+    backlogMode = b.dataset.backlog;
+    try { localStorage.setItem(BACKLOG_KEY,backlogMode); } catch (e) { /* 이 세션에만 적용 */ }
+    onModeChange();
+  });
   if ($("todayStartBtn")) $("todayStartBtn").onclick = startToday;
   if ($("todayBox")) $("todayBox").querySelectorAll("button[data-min]").forEach((b) => {
     b.onclick = () => {
@@ -2792,7 +2850,8 @@ function init() {
   if (typeof LEARN === "object") Promise.resolve(LEARN.syncLearning(true)).then(() => {
     if (!$("setup").classList.contains("hidden")) onModeChange();
   }).catch(() => {});
-  if (qp.q) openSingleQuestion(qp.q);
+  if (qp.cluster) startClusterReview(qp.cluster);
+  else if (qp.q) openSingleQuestion(qp.q);
   else if (qp.concept) renderReview(qp.concept);
   else if (qp.view === "wrong") renderWrongbook();      // 홈 화면 바로가기 「오답노트 필기」
   else if (qp.view === "analytics") renderAnalytics();

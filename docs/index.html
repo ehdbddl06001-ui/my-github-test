@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 대화형 퀴즈 (KMLE · USMLE · 영상)</title>
-<script src="theme.js?v=93"></script>
-<link rel="stylesheet" href="style.css?v=93" />
+<script src="theme.js?v=94"></script>
+<link rel="stylesheet" href="style.css?v=94" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#f3f6fa" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -52,6 +52,11 @@
     </div>
     <div id="todayFocus" class="today-focus"></div>
     <div id="focusEdit" class="focus-edit hidden"></div>
+    <div class="chips today-mins" role="group" aria-label="복습과 새 문항 비율 · 20분 기준">
+      <button type="button" class="chip" data-backlog="auto" aria-pressed="true">자동 추천</button>
+      <button type="button" class="chip" data-backlog="balanced" aria-pressed="false">기본 6:9</button>
+      <button type="button" class="chip" data-backlog="catchup" aria-pressed="false">집중 복습 10:5</button>
+    </div>
     <p id="todayPlan" class="today-plan"></p>
     <div class="today-actions">
       <button id="todayStartBtn" class="primary">▶ 오늘의 학습</button>
@@ -285,7 +290,7 @@
 </footer>
 
 <script src="questions.js"></script>
-<script src="bundles.js?v=93"></script>
+<script src="bundles.js?v=94"></script>
 <script src="q/manifest.js"></script>
 <script>
 /* 문항 · 정리본 번들 — 조각(docs/q/, 문항은 달별 · 정리본은 과별)으로 읽는다(2026-12-09 pipelines/web_chunks.py).
@@ -311,15 +316,15 @@
 <script src="atlas3d-lesions.js"></script>
 <!-- 앱 코드는 ?v=<sw.js VERSION 번호> 로 부른다(2026-11-02) — GitHub Pages 는 파일마다 10분(max-age=600) 따로 캐시해서
      배포 직후 새 index.html 이 옛 app.js 와 만나 첫 화면이 멈췄다. app.js·learn.js·style.css 등을 고치면 sw.js VERSION 과 함께 올린다. -->
-<script src="zoom.js?v=93"></script>
-<script src="analytics.js?v=93"></script>
-<script src="weekly.js?v=93"></script>
-<script src="synckey.js?v=93"></script>
-<script src="tracks-sync.js?v=93"></script>
-<script src="learn-store.js?v=93"></script>
-<script src="learn.js?v=93"></script>
-<script src="app.js?v=93"></script>
-<script src="ink.js?v=93"></script>
-<script src="pwa.js?v=93"></script>
+<script src="zoom.js?v=94"></script>
+<script src="analytics.js?v=94"></script>
+<script src="weekly.js?v=94"></script>
+<script src="synckey.js?v=94"></script>
+<script src="tracks-sync.js?v=94"></script>
+<script src="learn-store.js?v=94"></script>
+<script src="learn.js?v=94"></script>
+<script src="app.js?v=94"></script>
+<script src="ink.js?v=94"></script>
+<script src="pwa.js?v=94"></script>
 </body>
 </html>

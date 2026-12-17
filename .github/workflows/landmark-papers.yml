@@ -93,13 +93,15 @@ jobs:
           python pipelines/export_related_web.py
           python pipelines/export_constellation_web.py
           python pipelines/export_concepts_web.py
+          python pipelines/export_search_web.py
+          python pipelines/export_search_web.py --check-papers
 
       - name: Commit new landmark papers
         run: |
           git config user.name  "medkos-bot"
           git config user.email "medkos-bot@users.noreply.github.com"
           # 상태 파일(seen_papers 등)은 content 파생물로 전환되어 삭제·gitignore 됨 — content와 번들만 커밋
-          git add content/papers docs/papers.js docs/related.js docs/constellation.js docs/q/concepts-*.js docs/q/manifest.js
+          git add content/papers docs/papers.js docs/related.js docs/constellation.js docs/q/concepts-*.js docs/q/manifest.js docs/search-index.js docs/whatsnew-index.js
           if git diff --cached --quiet; then
             echo "새 랜드마크 논문 없음 — 커밋 생략"
           else

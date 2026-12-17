@@ -121,15 +121,16 @@ def week_stats(events: list[dict], week_start: str, questions: list[dict], opt: 
     current = ws <= today <= we
     ref_end = (pe if today < ws else today) if today < we else we
     Q: dict[str, dict] = {}
-    obj_of: dict[str, str] = {}
+    obj_of: dict[str, str] = dict(o.get("qidMap") or {})
     subj_by_obj: dict[str, str] = {}
     for q in questions or []:
         if not q or not q.get("id") or q["id"] in Q:
             continue
         Q[q["id"]] = q
-        if q.get("obj"):
-            obj_of[q["id"]] = q["obj"]
-            subj_by_obj.setdefault(q["obj"], q.get("subj") or "Other")
+        obj = q.get("obj") or q.get("objective") or obj_of.get(q["id"])
+        if obj:
+            obj_of[q["id"]] = obj
+            subj_by_obj.setdefault(obj, q.get("subj") or "Other")
     cur, prev = _bucket(ws), _bucket(ps)
     seen: set[str] = set()
     first_day: dict[str, str] = {}

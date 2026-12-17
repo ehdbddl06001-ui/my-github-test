@@ -381,11 +381,14 @@ class Layout(unittest.TestCase):
         self.assertEqual(sorted(n["id"] for n in data["nodes"] if n["kind"] == "lens"), sorted("lens:" + k for k in C.LENS_KEYS))
 
     def test_bundle_shape(self):
-        data, _ = C.build(fixture(), today="2026-12-11")
+        src = fixture()
+        src["qidObjectives"] = {"q":"cn.cardio.reentry.circuit", "empty":""}
+        data, _ = C.build(src, today="2026-12-11")
         text = C.dump(data)
         mark = "window.MEDKOS_CONSTELLATION = "
         back = json.loads(text[text.index(mark) + len(mark):].rstrip().rstrip(";"))
-        self.assertEqual(sorted(back), ["clusters", "discoveries", "edges", "generated", "kinds", "layers", "lenses", "maps", "nodes", "stats"])
+        self.assertEqual(sorted(back), ["clusters", "discoveries", "edges", "generated", "kinds", "layers", "lenses", "maps", "nodes", "qidObjectives", "stats"])
+        self.assertEqual(back["qidObjectives"], {"q":"cn.cardio.reentry.circuit"})
         self.assertEqual(set(back["nodes"][0]), {"id", "kind", "title", "topic", "sub", "year", "citations", "landmark", "tags", "x", "y", "z", "layer", "cluster", "url", "deg", "tier"})
         self.assertNotIn("abstract", text)
         self.assertEqual(back["stats"]["nodes"], len(back["nodes"]))
@@ -1452,6 +1455,12 @@ var ev = [
   { kind: "answer", objective: "q:q8", qid: "q8", ok: false, t: "2026-12-01T05:00:00Z" }
 ];
 var frozen = JSON.stringify(ev);
+const assert = require("node:assert/strict");
+const recovered = wzStats(ev, { today:"2026-12-12", qidMap:{q7:"cn.a.x.four",q1:"cn.a.x.two"},
+  knownNotes:new Set(["cn.a.x.one","cn.a.x.four"]) });
+assert.equal(recovered["cn.a.x.four"].wrong,2);
+assert.equal(recovered["cn.a.x.one"].wrong,1);
+assert.deepEqual(recovered.orphanObjectives,["cn.a.x.two","q:q8"]);
 var st = wzStats(ev, { today: "2026-12-12", steps: "1,7" });
 var heat = wzRootHeat(st, [["cn.a.x.one", "cn.b.r.alpha"], ["cn.a.x.four", "cn.b.r.alpha"], ["cn.a.x.two", "cn.b.r.beta"],
                            ["cn.a.x.three", "cn.b.r.alpha"], ["cn.a.x.one", "cn.b.r.alpha"], ["cn.a.x.five", "cn.b.r.gamma"], ["cn.none", "cn.b.r.alpha"]]);

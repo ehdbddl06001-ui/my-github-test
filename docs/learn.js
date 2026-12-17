@@ -142,6 +142,9 @@ const LEARN = (() => {
     return out.slice(0, 4);
   }
   function keyOf(q) { return q && q.objective ? q.objective : "q:" + (q && q.id); }
+  function reviewKey(e) {
+    return e.objective || (e.qid ? ((qById(e.qid) || {}).objective || "q:" + e.qid) : null);
+  }
   function letterOf(i) { return "ABCDE"[i] || ""; }
 
   /* ---------- 상태 계산(기록에서만) ---------- */
@@ -159,7 +162,7 @@ const LEARN = (() => {
       // 문항 오류 신고(flag suspect)는 문항에 대한 기록이지 내 학습의 증거가 아니다 — 상태 계산에서 통째로 뺀다(learning_log.py 와 같다)
       if (e.kind === "flag" && e.flag === SUSPECT) return;
       // 기록의 objective 는 푼 순간의 값이다 — 정리본이 나중에 생긴 문항은 지금의 목표로 모은다(learning_log.py 와 같은 규칙)
-      const key = e.objective || (e.qid ? ((qById(e.qid) || {}).objective || "q:" + e.qid) : null);
+      const key = reviewKey(e);
       if (!key) return;
       const s = get(key);
       s.lastT = e.t > s.lastT ? e.t : s.lastT;
@@ -234,7 +237,7 @@ const LEARN = (() => {
     const out = {};
     load().slice().sort((a, b) => String(a.t).localeCompare(String(b.t)) || String(a.eid).localeCompare(String(b.eid))).forEach((e) => {
       if (e.kind !== "answer") return;
-      const key = e.objective || (e.qid ? ((qById(e.qid) || {}).objective || "q:" + e.qid) : null);
+      const key = reviewKey(e);
       if (!key) return;
       const day = e.day || kstDay(e.t);
       const r = out[key];
