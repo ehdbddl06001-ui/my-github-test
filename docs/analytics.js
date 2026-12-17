@@ -476,5 +476,39 @@
     }
   }
 
-  window.MEDKOS_ANALYTICS = { render, compute, TOPIC_KO, calibrationStats, paceStats, digestStats, digestEta };
+  function renderBlankMap(host,map) {
+    const table = document.createElement("table");
+    table.innerHTML = "<caption>단원별 풀이 기록 · 정답률 80% 이상 중 찍음 절반 이상을 저확신, 중앙값 90초 이상을 지연으로 분류합니다.</caption>" +
+      "<thead><tr><th>영역</th><th>학습 범위</th><th>이해도</th><th>추천 행동</th></tr></thead>";
+    const body = table.createTBody();
+    for (const r of [map,...map.rows]) {
+      const row = body.insertRow(), heading = document.createElement("th");
+      heading.scope = "row";
+      heading.textContent = TOPIC_KO[r.topic] || r.topic;
+      row.append(heading);
+      row.insertCell().textContent = r.coveragePct + "% · " + (r.units.length-r.unseenCount) + "/" + r.units.length;
+      row.insertCell().textContent = r.accuracyPct == null ? "미풀이" : "정답률 " + r.accuracyPct + "%";
+      const actions = row.insertCell();
+      for (const [label,group] of [["반복 기전",r.repeatedBasicMechanisms],["저확신",r.fragileMastery],
+          ["시간 지연",r.slowUnits],["미풀이",r.unseen],["임상 미연결",r.unlinkedBasic],["근거 확인",r.unverifiedEvidence]]) {
+        if (!group.length) continue;
+        const detail = document.createElement("details"), summary = document.createElement("summary");
+        summary.textContent = label + " " + group.length;
+        detail.append(summary);
+        detail.ontoggle = () => {
+          if (!detail.open || detail.childElementCount > 1) return;
+          for (const u of group) {
+            const a = document.createElement("a");
+            a.href = "index.html?concept=" + encodeURIComponent(u.id);
+            a.textContent = u.title + (u.slow ? " · " + Math.round(u.medianMs/1000) + "초" : "");
+            detail.append(a);
+          }
+        };
+        actions.append(detail);
+      }
+      if (!actions.children.length) actions.textContent = "유지 복습";
+    }
+    host.replaceChildren(table);
+  }
+  window.MEDKOS_ANALYTICS = { renderBlankMap, render, compute, TOPIC_KO, calibrationStats, paceStats, digestStats, digestEta };
 })();

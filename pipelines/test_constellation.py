@@ -804,6 +804,19 @@ class MedicalDepth(unittest.TestCase):
 
 
 class ResearchAtlas(unittest.TestCase):
+    def test_blank_map(self):
+        self.check_js("""
+const nodes=['a','b','c','d'].map((id,i)=>card(id,i%2?'basic':'concept',{topic:'T'}));
+const m=R.computeKnowledgeBlankMap({nodes,edges:[edge('c','b','root'),edge('c','d','link','', 'hypothesis')],
+ events:[{kind:'answer',qid:'q',ok:true,ms:80000,conf:1},{kind:'answer',objective:'a',ok:true,ms:100000,conf:1},
+ {kind:'answer',objective:'c',ok:false},{kind:'answer',objective:'c',ok:false}],qidObjectives:{q:'a'},
+ audit:[{id:'a',review_status:'reviewed'}]});
+assert.equal(m.rows[0].coveragePct,50); assert.equal(m.unseenCount,2);
+assert.equal(m.fragileMastery[0].id,'a'); assert.equal(m.slowUnits[0].medianMs,90000);
+assert.equal(m.repeatedBasicMechanisms[0].id,'b'); assert.equal(m.unlinkedBasicCount,1);
+assert.equal(m.unlinkedBasic[0].id,'d'); assert.equal(m.unverifiedEvidenceCount,3);
+""")
+
     """실제 콘텐츠·브라우저·학습 기록에 의존하지 않는 작은 그래프."""
 
     def test_paper_excerpts_are_literal_and_shared(self):

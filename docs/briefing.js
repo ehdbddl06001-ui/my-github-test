@@ -179,7 +179,7 @@ var MEDKOS_BRIEFING = (() => {
     if (!window.MEDKOS_CONSTELLATION) {
       const s = document.createElement("script");
       s.src = "constellation.js";
-      s.onload = refresh;
+      s.onload = () => { refresh(); window.MEDKOS_CLERKSHIP?.render(); };
       document.head.appendChild(s);
     }
   }

@@ -603,8 +603,55 @@ var MEDKOS_CZ_RESEARCH = (function () {
   }
 
 
+  function computeKnowledgeBlankMap({nodes,edges,events=[],qidObjectives={},audit=[],rootHeat={},slowMs=90000}) {
+    const units = nodes.filter(n => ["concept","basic"].includes(n.kind)).slice().sort(byId);
+    const by = new Map(units.map(n => [n.id,n]));
+    const answers = new Map(units.map(n => [n.id,[]]));
+    const evidence = new Map(audit.map(r => [r.id,r]));
+    const linked = new Set(), misses = new Map(), topics = new Map();
+    for (const e of events) if (e.kind === "answer" && typeof e.ok === "boolean") {
+      const id = by.has(e.objective) ? e.objective : qidObjectives[e.qid];
+      if (answers.has(id)) answers.get(id).push(e);
+    }
+    for (const e of edges) {
+      if (e.kind !== "fact") continue;
+      const a = by.get(e.a), b = by.get(e.b);
+      if (!a || !b || a.kind === b.kind) continue;
+      const [basic,clinical] = a.kind === "basic" ? [a,b] : [b,a];
+      linked.add(basic.id);
+      if (e.rel === "root") misses.set(basic.id,(misses.get(basic.id)||0) +
+        answers.get(clinical.id).filter(r => !r.ok).length);
+    }
+    for (const n of units) {
+      const rows = answers.get(n.id), total = rows.length, correct = rows.filter(e => e.ok).length;
+      const conf = rows.map(e => e.conf).filter(v => [1,2,3].includes(v));
+      const times = rows.filter(e => !e.msCapped && Number.isFinite(e.ms) && e.ms >= 0).map(e => e.ms).sort((a,b)=>a-b);
+      const i = Math.floor(times.length/2);
+      const medianMs = !times.length ? null : times.length%2 ? times[i] : (times[i-1]+times[i])/2;
+      const r = evidence.get(n.id), basic = n.kind === "basic", topic = n.topic || "기타";
+      if (!topics.has(topic)) topics.set(topic,[]);
+      topics.get(topic).push({id:n.id,title:n.title,total,correct,medianMs,
+        fragile:!!conf.length && correct/total >= .8 && conf.filter(c => c === 1).length/conf.length >= .5,
+        slow:medianMs !== null && medianMs >= slowMs,
+        repeated:basic && (rootHeat[n.id]?.n >= 2 || (misses.get(n.id)||0)+total-correct >= 2),
+        unlinked:basic && !linked.has(n.id),
+        unverified:!r || r.review_status !== "reviewed" || r.unread > 0 || r.source_alerts > 0 ||
+          r.textbook_checked < r.textbook_total || ["retracted","concern"].includes(r.retraction_status)});
+    }
+    function summary(topic,items) {
+      const unseen = items.filter(u => !u.total), total = items.reduce((n,u)=>n+u.total,0);
+      const unlinkedBasic = items.filter(u=>u.unlinked), unverifiedEvidence = items.filter(u=>u.unverified);
+      return {topic,units:items,coveragePct:items.length ? Math.round(100*(1-unseen.length/items.length)) : 0,
+        accuracyPct:total ? Math.round(100*items.reduce((n,u)=>n+u.correct,0)/total) : null,
+        unseenCount:unseen.length,unseen,fragileMastery:items.filter(u=>u.fragile),slowUnits:items.filter(u=>u.slow),
+        repeatedBasicMechanisms:items.filter(u=>u.repeated),unlinkedBasicCount:unlinkedBasic.length,unlinkedBasic,
+        unverifiedEvidenceCount:unverifiedEvidence.length,unverifiedEvidence};
+    }
+    const rows = [...topics.entries()].sort(([a],[b])=>a.localeCompare(b,"ko")).map(([k,v])=>summary(k,v));
+    return {...summary("전체",rows.flatMap(r=>r.units)),rows};
+  }
   /* </cz-research-core> */
-  return { buildConstellationBridgeSession:buildConstellationBridgeSession,
+  return { computeKnowledgeBlankMap, buildConstellationBridgeSession:buildConstellationBridgeSession,
            inspectPaperBridge:inspectPaperBridge, buildGapSourcePack:buildGapSourcePack, gapPackToMarkdown:gapPackToMarkdown,
            learningTransferPaths:learningTransferPaths, translationalChain:translationalChain, lensSpecialties:lensSpecialties,
            crossBridge:crossBridge, specialDomains:specialDomains, studyLabels:studyLabels, designOf:designOf, studyCounts:studyCounts,

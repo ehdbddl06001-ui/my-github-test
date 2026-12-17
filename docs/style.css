@@ -1288,3 +1288,14 @@ a.ink-open-btn{display:inline-block; text-decoration:none; padding:7px 12px; bor
 .knowledge-diff,.knowledge-edited,.knowledge-diff mark{background:var(--warn-soft);color:var(--warn-ink)}
 .knowledge-diff{padding:10px;border-inline-start:3px solid var(--warn);overflow-wrap:anywhere}
 .knowledge-edited{text-decoration:underline}
+.blank-map{margin:12px auto;max-width:1200px;box-sizing:border-box}
+.blank-map summary{cursor:pointer;font-weight:650;padding:6px}
+#blankRows{overflow:auto;max-height:60vh}
+.blank-map table{width:100%;border-collapse:collapse;font-size:.9rem}
+.blank-map caption{text-align:start;color:var(--muted);padding:10px}
+.blank-map td,.blank-map th{padding:8px;border-bottom:1px solid var(--border);text-align:start}
+.blank-map td details{display:inline-block;vertical-align:top}
+.blank-map a{display:block;max-width:24rem;overflow-wrap:anywhere;color:var(--accent-ink);padding:6px}
+.rotation-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:10px;margin-top:12px}
+.rotation-grid>div{display:grid;align-content:start;gap:8px;font-size:.9rem;padding:12px;background:var(--surface);border-radius:12px}
+.rotation-grid textarea{width:100%;min-height:6rem;box-sizing:border-box}

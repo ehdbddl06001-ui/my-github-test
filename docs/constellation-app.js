@@ -417,7 +417,7 @@
     WZ.stats = stats;
     WZ.orphans = orphanObjectives;
     var roots = [];
-    D.edges.forEach(function (e) { if (e.rel === "root") roots.push([e.a, e.b]); });
+    D.edges.forEach(function (e) { if (e.kind === "fact" && e.rel === "root") roots.push([e.a, e.b]); });
     WZ.heat = wzRootHeat(WZ.stats, roots);
     WZ.answers = 0; WZ.offMap = WZ.orphans.length;
     var weak = [];
@@ -1909,6 +1909,19 @@
     if (e.detail && e.detail.changed) { rebuild(); apply(false); }
   });
   window.addEventListener("hashchange", openRoute);
+  const blank = document.getElementById("blankMap");
+  function renderBlankMap() {
+    if (!blank.open) return;
+    const events = STORE?.events() || [];
+    const stats = wzStats(events,{today:kstToday(),qidMap:D.qidObjectives,knownNotes:catalog});
+    const roots = D.edges.filter(e => e.kind === "fact" && e.rel === "root").map(e=>[e.a,e.b]);
+    const result = R.computeKnowledgeBlankMap({...D,events,rootHeat:wzRootHeat(stats,roots),
+      audit:window.MEDKOS_EVIDENCE_AUDIT?.rows});
+    MEDKOS_ANALYTICS.renderBlankMap(document.getElementById("blankRows"),result);
+  }
+  blank.ontoggle = renderBlankMap;
+  Promise.resolve(STORE?.ready).then(renderBlankMap);
+  STORE?.on?.(renderBlankMap);
   var listening = false, pendingReview = "";
   function loadStore() {
     function done() {

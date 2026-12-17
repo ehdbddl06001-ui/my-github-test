@@ -5,7 +5,7 @@ var MEDKOS_SESSIONS = (() => {
   const kinds = ["kmle","usmle","imaging","constellation_bridge","clinical_sim","reading"];
   const record = v => v && typeof v === "object" && !Array.isArray(v);
   const texts = a => Array.isArray(a) && a.every(v => typeof v === "string");
-  const slot = p => p.bridge ? "constellation_bridge" : p.exam === "ecg" ? "imaging" : p.exam;
+  const slot = p => p.bridge ? "constellation_bridge" : p.exam === "ecg" ? "imaging" : p.exam === "variant" ? "kmle" : p.exam;
   function validSession(kind,p) {
     if (!kinds.includes(kind) || !record(p)) return false;
     if (kind === "reading") return ["paper","concept"].includes(p.type) && typeof p.id === "string" &&

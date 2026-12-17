@@ -436,5 +436,18 @@ const S=win.MEDKOS_LEARN_STORE,L=ctx.LEARN;const out={};
         self.assertEqual(out["r501"], [False, 0, 1, ""])                                # 서버 없음 — 조용히 넘어가고 기기에 남는다
 
 
+class ErrorCause(unittest.TestCase):
+    def test_last_confirmed(self):
+        answer = ev("a","2026-01-01T00:00:00Z")
+        edit = dict(kind="reason", eid="b", answer_eid="a", error_cause="time_pressure", t="2026-01-01T00:00:01Z")
+        edit2 = dict(edit, eid="c", error_cause="missed_clue", t="2026-01-01T00:00:02Z")
+        events = [answer,edit2,edit]
+        self.assertEqual(ll.error_cause_of(answer), "")
+        self.assertEqual(ll.with_error_causes(events)[0]["error_cause"], "missed_clue")
+        self.assertEqual(ll.states(events)["q:q-a"].error_causes, {"missed_clue":1})
+        self.assertNotIn("error_cause", answer)
+        self.assertEqual(ll.error_cause_of(dict(error_cause=[])), "")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

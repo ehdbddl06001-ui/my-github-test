@@ -321,7 +321,7 @@ var MEDKOS_CZ_BAYES = (function () {
     };
     pick.onchange = container.querySelector("[data-restart]").onclick = () => { reset(); sessions?.put("clinical_sim",null); };
     container.hidden = false;
-    const saved = sessions?.get("clinical_sim");
+    const saved = new URLSearchParams(location.search).get("from") === "workup_order" ? null : sessions?.get("clinical_sim");
     if (saved && pilots[saved.selected]) {
       try {
         pick.value = saved.selected;

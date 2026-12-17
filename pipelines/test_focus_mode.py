@@ -302,5 +302,24 @@ class FocusOrderInApp(unittest.TestCase):
         self.assertIn("roundRobin(subs.map((s) => spreadFigures(weakOrder(list.filter((q) => subjCanon(q) === s), W, day))))", APP)
 
 
+class Clerkship(unittest.TestCase):
+    def test_rotation(self):
+        src = (ROOT / "docs/clerkship.js").read_text(encoding="utf-8")
+        core = src.split("/* <clerkship-core> */")[1].split("/* </clerkship-core> */")[0]
+        result = run_js(TODAY+core+"""
+const p=focusPeriods([{mode:'clerkship',subject:'A',label:'ward',from:'2026-01-02',to:'2026-01-03'}])[0];
+const a={kind:'answer',qid:'q',objective:'x',t:'2026-01-01T15:00:00Z',ok:false};
+const md=buildClerkshipSummaryMd(p,[a,{...a,day:'2026-01-01'},{...a,qid:'s'},{...a,objective:'y',day:p.to,ok:true}],{q:'A',s:'B'});
+const nodes=[{id:'x',topic:'A',kind:'concept'},{id:'y',topic:'Anatomy',kind:'basic'}];
+const resources=clerkshipResources('A',{nodes,edges:[{a:'x',b:'y',kind:'hypothesis',rel:'link'}]},s=>s);
+console.log(JSON.stringify({p,md,count:resources.basics.length}));
+""")
+        self.assertEqual(result["p"]["department"], "A")
+        self.assertTrue(result["p"]["oralPrepEnabled"])
+        self.assertIn("2문항 · 정답률 50%", result["md"])
+        self.assertIn("- x", result["md"])
+        self.assertEqual(result["count"], 0)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
