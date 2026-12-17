@@ -447,10 +447,118 @@ def shared_terms(a: dict[str, float], b: dict[str, float]) -> list[str]:
     return sorted(kept, key=lambda t: (-round(a[t] * b[t], 9), t))
 
 
-def similar_papers(papers: list[dict]) -> list[dict]:
+def paper_bridge_analysis(nodes, edges, papers, vecs):
+    """유사도 후보와 실제 기록된 경로를 따로 본다. 그래프를 수정하지 않는다."""
+    by = {n["id"]: n for n in nodes}
+    vectors = vecs if isinstance(vecs, dict) else {p["id"]: v for p, v in zip(papers, vecs)}
+    fact, possible = ({key: set() for key in by} for _ in range(2))
+    for e in edges:
+        a, b = e["a"], e["b"]
+        if a not in by or b not in by:
+            continue
+        if e["kind"] == "fact":
+            fact[a].add(b)
+            fact[b].add(a)
+        elif e["kind"] == "hypothesis" and (e["rel"] in {"principle", "reasoning", "lens", "lens-ref"}
+                                            or {by[a]["kind"], by[b]["kind"]} & {"reasoning", "lens"}):
+            possible[a].add(b)
+            possible[b].add(a)
+
+    def distances(start):
+        dist = {start: 0}
+        frontier = {start}
+        for depth in range(1, 5):
+            frontier = {x for v in frontier for x in fact[v] if x not in dist}
+            if not frontier:
+                break
+            dist.update(dict.fromkeys(frontier, depth))
+        return dist
+
+    def eligible(i):
+        n = by[i]
+        return n["kind"] in {"basic", "concept", "structbio", "genomics"} or (
+            n["kind"] == "paper" and (n.get("landmark") or n.get("studyType") == "review"))
+
+    ids = sorted(p["id"] for p in papers if p["id"] in by and p["id"] in vectors)
+    terms = {}
+    for i in ids:
+        for term, w in vectors[i].items():
+            terms.setdefault(term, []).append((i, w))
+
+    def topic(i):
+        return by[i].get("topic", "")
+
+    # 양쪽의 상위 20개 목록을 합친 뒤 순서 없는 한 쌍당 한 번만 계산한다.
+    pairs = {}
+    for i in ids:
+        dots = {}
+        for term, weight in sorted(vectors[i].items()):
+            for j, w in terms[term]:
+                if i != j:
+                    dots[j] = dots.get(j, 0.) + weight * w
+        choices = [(topic(i) == topic(j), -round(min(1., sim), 6), j)
+                   for j, sim in dots.items() if sim >= .14]
+        for _, neg, j in sorted(choices)[:20]:
+            pairs[tuple(sorted((i, j)))] = -neg
+
+    hubs, hypotheses, gaps = {}, [], []
+    source = None
+    for (a, c), sim in sorted(pairs.items()):
+        if a != source:
+            source, dist = a, distances(a)
+        hops = dist.get(c)
+        cross = topic(a) != topic(c)
+        # 4걸음까지 경로가 없으면 이격도 1. 직접 연결부터 한 걸음마다 0.25씩 더한다.
+        separation = ((hops or 5) - 1) / 4
+        score = round(min(100., (55 * sim + 45 * separation) * (1.25 if cross else 1)), 2)
+        row = dict(a=a, c=c, sim=sim, graphHops=hops, crossTopic=cross, gapTension=score)
+        centers = sorted(i for i in fact[a] & fact[c] if eligible(i))
+        if centers:
+            for i in centers:
+                hub = hubs.setdefault(i, dict(id=i, kind="verified_bridge", pairs=[], topics=set(), centrality=0.))
+                hub["pairs"].append(row)
+                hub["topics"].update([topic(a), topic(c)])
+                hub["centrality"] += 1 / len(centers)
+            continue
+        common = shared_terms(vectors[a], vectors[c])[:4]
+        via = sorted((possible[a] & (possible[c] | fact[c])) | (fact[a] & possible[c]))
+        if via or len(common) >= 2:
+            hypotheses.append(dict(row, kind="hypothesis_bridge", via=via, sharedTerms=common, needsVerification=True))
+            continue
+        if hops in (1, 2):
+            continue
+        # 공백의 범위는 현재 번들이다. 논문 두 편의 ID가 같으면 재빌드 후에도 키가 같다.
+        gid = "gap-" + hashlib.sha256((a + "\n" + c).encode()).hexdigest()[:16]
+        notes = sorted(i for i in fact[a] | fact[c] if by[i]["kind"] in ("concept", "basic"))
+        axis = " · ".join(common)
+        query = [*common]
+        for key in (a, c):
+            unique = [t for t in vectors[key] if t not in common and " " not in t]
+            if unique:
+                query.append(min(unique, key=lambda t: (-vectors[key][t], t)))
+        gaps.append(dict(row, kind="research_gap", gapId=gid, score=score, sharedTerms=common,
+                         disconnectReasons=["4걸음 안에 사실 경로 없음" if hops is None else f"사실 경로 {hops}걸음",
+                                            "공통 중점 미확인"], suspectedAxis=axis,
+                         pubmedQuery=" AND ".join(f'"{t}"[Title/Abstract]' for t in dict.fromkeys(query)),
+                         openalexQuery=" ".join(dict.fromkeys(query)), relatedNotes=notes[:8]))
+
+    def rank(row):
+        return (-row["gapTension"], -row["sim"], row["a"], row["c"])
+
+    for hub in hubs.values():
+        hub["centrality"] = round(hub["centrality"], 5)
+        hub["pairCount"] = len(hub["pairs"])
+        hub["topics"] = sorted(hub["topics"])
+        hub["pairs"].sort(key=rank)
+    return {"bridgeHubs": sorted(hubs.values(), key=lambda h: (-h["centrality"], h["id"])),
+            "hypothesisBridges": sorted(hypotheses, key=rank), "researchGaps": sorted(gaps, key=rank)[:60]}
+
+
+def similar_papers(papers: list[dict], vecs=None) -> list[dict]:
     """논문 ↔ 논문 사실 엣지. 의미를 읽지 않는다 — 글자가 겹친 낱말과 그 통계만 남긴다."""
     ids = [p["id"] for p in papers]
-    vecs = tfidf_vectors(papers)
+    if vecs is None:
+        vecs = tfidf_vectors(papers)
     inv: dict[str, list[tuple[int, float]]] = {}
     for i, v in enumerate(vecs):
         for t, w in v.items():
@@ -1227,7 +1335,8 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
                 why.append(w)
         edge(a, b, "fact", "link", "구조화학 " + " · ".join(why))
     edges += structbio_paper_edges([s for s in sb_docs if s.get("kind") == "case"], papers, sb_cited)
-    edges += similar_papers(papers)
+    vecs = tfidf_vectors(papers)
+    edges += similar_papers(papers, vecs)
 
     # ── 가설 엣지(추론 마인드맵) ──
     for m in maps:
@@ -1285,7 +1394,7 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
                   "hypothesis": sum(e["kind"] == "hypothesis" for e in edges), "kinds": dict(sorted(by_kind.items())), "rels": dict(sorted(by_rel.items()))},
         "lenses": [{"key": l["key"], "ko": l["ko"], "blurb": l["blurb"], "axis": list(LENS_AXIS[l["key"]])} for l in LENSES],
         "layers": LAYER_NAME, "kinds": KIND_NAME,
-        "discoveries": discoveries(nodes, edges),
+        "discoveries": {**discoveries(nodes, edges), **paper_bridge_analysis(nodes, edges, papers, vecs)},
         "qidObjectives": {qid: obj for qid, obj in sorted(src.get("qidObjectives", {}).items())
                           if isinstance(obj, str) and obj.startswith("cn.")},
         "clusters": clusters, "nodes": nodes, "edges": edges, "maps": maps,

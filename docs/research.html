@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 도전! 논문 준비 (의료 AI 연구 워크스페이스)</title>
-<script src="theme.js?v=94"></script>
-<link rel="stylesheet" href="style.css?v=94" />
-<link rel="stylesheet" href="research.css?v=94" />
+<script src="theme.js?v=95"></script>
+<link rel="stylesheet" href="style.css?v=95" />
+<link rel="stylesheet" href="research.css?v=95" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#f3f6fa" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -32,14 +32,25 @@
   <a href="search.html">🔍 검색</a>
 </nav>
 
+<details id="gapDesk" class="rs-wrap">
+  <summary>🕳 연구 공백 소스 백로그</summary>
+  <p class="muted">현재 저장소의 두 논문을 잇는 근거를 탐색합니다. 메모와 상태는 이 기기에만 저장됩니다.</p>
+  <div class="rs-backup-row">
+    <label>단계 <select id="gapFilter"><option value="">전체</option></select></label>
+    <label><input type="checkbox" id="gapCross"> 타과목 교차만</label>
+  </div>
+  <div id="gapExports" class="rs-backup-row"></div>
+  <p id="gapStatus" role="status"></p>
+  <div id="gapList"></div>
+</details>
 <main id="rsRoot" class="rs-wrap"></main>
 
 <script src="research.js"></script>
-<script src="synckey.js?v=94"></script>
-<script src="tracks-sync.js?v=94"></script>
-<script src="constellation-research.js?v=94"></script>
-<script src="research-basket.js?v=94"></script>
-<script src="research-app.js?v=94"></script>
-<script src="pwa.js?v=94"></script>
+<script src="synckey.js?v=95"></script>
+<script src="tracks-sync.js?v=95"></script>
+<script src="constellation-research.js?v=95"></script>
+<script src="research-basket.js?v=95"></script>
+<script src="research-app.js?v=95"></script>
+<script src="pwa.js?v=95"></script>
 </body>
 </html>

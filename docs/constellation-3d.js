@@ -280,6 +280,24 @@ var MEDKOS_CZ3D = (function () {
       }
       ctx.setLineDash([]);
 
+      // 분석 강조선은 실제 엣지 목록이나 최단 경로에 넣지 않는다.
+      if (path && path.overlay && path.list.every(function (j) { return scr[j]; })) {
+        ctx.save();
+        ctx.globalAlpha = 1; ctx.strokeStyle = ctx.fillStyle = pal.warn; ctx.lineWidth = 2.8;
+        ctx.setLineDash(path.overlay === "research_gap" ? [2,6] : [7,5]);
+        ctx.beginPath();
+        path.list.forEach(function (j,k) {
+          if (k) ctx.lineTo(scr[j].x,scr[j].y);
+          else ctx.moveTo(scr[j].x,scr[j].y);
+        });
+        ctx.stroke();
+        if (path.list.length === 2) {
+          var pa = scr[path.list[0]], pc = scr[path.list[1]];
+          ctx.font = "bold 18px sans-serif"; ctx.textAlign = "center";
+          ctx.fillText(path.overlay === "research_gap" ? "? 연결점 없음" : "가설 ?",(pa.x+pc.x)/2,(pa.y+pc.y)/2-6);
+        }
+        ctx.restore();
+      }
       // 노드(먼 것부터)
       var order = [];
       for (i = 0; i < N.length; i++) if (scr[i]) order.push(i);
@@ -548,7 +566,7 @@ var MEDKOS_CZ3D = (function () {
       setPath: function (p) {
         path = null;
         if (p && p.nodes && p.nodes.length) {
-          path = { n: {}, e: {}, list: p.nodes.slice() };
+          path = { n: {}, e: {}, list: p.nodes.slice(), overlay:p.overlay };
           p.nodes.forEach(function (i) { path.n[i] = 1; });
           (p.edges || []).forEach(function (k, j) { path.e[k] = Ed[k].a === p.nodes[j] ? 1 : -1; });
         }

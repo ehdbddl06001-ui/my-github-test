@@ -49,3 +49,46 @@ var MEDKOS_BASKET = (function (rules) {
   }
   return { ids:ids, save:save, observe:observe, bind:bind };
 })(MEDKOS_CZ_RESEARCH);
+/* 목록이 바뀌어도 사용자가 저장한 공백은 당시의 두 출처와 함께 보존한다. */
+var MEDKOS_GAPS = (function () {
+  "use strict";
+  var key = "medkos_research_gaps";
+  var labels = {detected:"탐지",literature_screened:"문헌 검토",hypothesis_refined:"가설 구체화",
+    active_research:"연구 진행 중",bridged_by_new_paper:"신규 논문 연결",rejected:"제외"};
+  function valid(p) {
+    return p && typeof p.gapId === "string" && /^gap-[a-z0-9-]+$/.test(p.gapId) &&
+      Object.hasOwn(labels,p.status) && typeof p.userNote === "string" &&
+      Array.isArray(p.anchors) && p.anchors.length === 2 && Array.isArray(p.relatedNotes) &&
+      p.anchors.concat(p.relatedNotes).every(function (n) { return n && typeof n.id === "string" && typeof n.title === "string"; }) &&
+      Array.isArray(p.disconnectReasons) && Number.isFinite(p.gap_priority_score);
+  }
+  function read() {
+    var raw = localStorage.getItem(key), saved = raw === null ? {} : JSON.parse(raw);
+    if (!saved || typeof saved !== "object" || Array.isArray(saved) ||
+        !Object.keys(saved).every(function (id) { return valid(saved[id]) && saved[id].gapId === id; })) throw new Error("invalid gap data");
+    return saved;
+  }
+  function merge(fresh,saved) {
+    var rows = new Map(Object.values(saved).map(function (p) { return [p.gapId,Object.assign({},p,{archived:true})]; }));
+    fresh.filter(valid).forEach(function (p) {
+      var old = saved[p.gapId], row = Object.assign({},p);
+      if (old) { row.status = old.status; row.userNote = old.userNote; }
+      rows.set(row.gapId,row);
+    });
+    return Array.from(rows.values()).sort(function (a,b) {
+      return b.gap_priority_score-a.gap_priority_score || a.gapId.localeCompare(b.gapId);
+    });
+  }
+  function save(pack,changes) {
+    try {
+      var saved = read(), id = pack.gapId, prior = saved[id] || pack;
+      var next = Object.assign({},pack,{status:prior.status,userNote:prior.userNote},changes);
+      if (!valid(next) || next.gapId !== id) return false;
+      saved[id] = next;
+      localStorage.setItem(key,JSON.stringify(saved));
+      Object.assign(pack,next);
+      return true;
+    } catch (e) { return false; }
+  }
+  return {read:read,save:save,merge:merge,labels:labels};
+})();

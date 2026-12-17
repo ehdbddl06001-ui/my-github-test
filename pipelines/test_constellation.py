@@ -231,6 +231,44 @@ class MathBridges(unittest.TestCase):
         self.assertEqual(edges[-1]["a"], "p37")
 
 
+class PaperBridges(unittest.TestCase):
+    def test_three_tiers_and_distances_only_follow_facts(self):
+        papers = [dict(id=x, kind="paper", topic=x) for x in "abcdef"]
+        nodes = papers + [dict(id="hub", kind="basic"), dict(id="maybe", kind="lens")]
+        edges = [dict(a=x, b="hub", kind="fact", rel="related") for x in "ab"]
+        edges += [dict(a=x, b="maybe", kind="hypothesis", rel="principle") for x in "cd"]
+        edges += [dict(a=x, b="maybe", kind="candidate", rel="lens") for x in "ef"]
+        vecs = [{"ab":.5}]*2 + [{"cd":.7}]*2 + [{"ef":.4}]*2
+        original = copy.deepcopy((nodes, edges))
+        out = C.paper_bridge_analysis(nodes, edges, papers, vecs)
+        self.assertEqual(out, C.paper_bridge_analysis(nodes[::-1], edges[::-1], papers[::-1], vecs[::-1]))
+        self.assertEqual(original, (nodes, edges))
+        hub, = out["bridgeHubs"]
+        self.assertEqual((hub["id"], hub["pairCount"], hub["topics"], hub["centrality"]), ("hub", 1, ["a","b"], 1))
+        self.assertEqual(hub["pairs"][0]["graphHops"], 2)
+        hyp, = out["hypothesisBridges"]
+        self.assertEqual(hyp["via"], ["maybe"])
+        self.assertIsNone(hyp["graphHops"])
+        gap, = out["researchGaps"]
+        self.assertEqual((gap["a"],gap["c"],gap["sim"],gap["graphHops"]), ("e","f",.16,None))
+        self.assertTrue(0 < gap["score"] <= 100)
+        self.assertIn("ef", gap["pubmedQuery"])
+        self.assertFalse(any(e["a"] == "e" and e["kind"] == "fact" for e in edges))
+        more = C.paper_bridge_analysis(nodes, [], papers[-2:], [{"first":.4, "second":.2}]*2)
+        self.assertEqual(more["hypothesisBridges"][0]["sharedTerms"], ["first","second"])
+
+    def test_hop_limit_and_gap_cap(self):
+        papers = [dict(id=str(i), kind="paper", topic="same") for i in range(15)]
+        edges = [dict(a=str(i), b=str(i+1), kind="fact", rel="sim") for i in range(5)]
+        out = C.paper_bridge_analysis(papers, edges, papers, [{"term":.6}]*len(papers))
+        self.assertEqual(len(out["researchGaps"]), 60)
+        pair = C.paper_bridge_analysis(papers, edges, papers[:6], [{"term":.6}]*6)
+        lookup = {(r["a"],r["c"]): r for r in pair["researchGaps"]}
+        self.assertEqual(lookup["0","4"]["graphHops"], 4)
+        self.assertIsNone(lookup["0","5"]["graphHops"])
+        self.assertGreater(lookup["0","5"]["score"], lookup["0","4"]["score"])
+
+
 class ConceptTransfer(unittest.TestCase):
     def setUp(self):
         self.cards = {cid: dict(id=cid, title=cid, topic=topic, errors=[], sections=[], hash=cid)
@@ -773,6 +811,35 @@ class ResearchAtlas(unittest.TestCase):
                                    ("n = 1.5; RR 0·67", "", "RR 0·67"), ("", "", "")):
             cues = evidence_fields("n = 200 HR 0.8", text)
             self.assertEqual((cues["sampleCue"], cues["statCue"]), (sample, stat))
+
+    def test_bridge_inspection_and_source_pack(self):
+        self.check_js(r"""
+const fixture = {nodes:[card("A","paper",{year:2010}),card("C","paper"),card("B","concept")],
+  edges:[edge("A","B","link","first"),edge("C","B","link","second")]};
+const check = () => R.inspectPaperBridge(R.factIndex(fixture),fixture,"C","A");
+assert.equal(check().kind,"verified_bridge");
+assert.deepEqual(check().factPath.steps.map(e=>e.why),["second","first"]);
+assert.equal(R.inspectPaperBridge(R.factIndex(fixture),fixture,"A","B"),null);
+fixture.edges[1] = edge("C","B","principle","guess","hypothesis");
+assert.equal(check().kind,"hypothesis_bridge");
+assert.equal(check().factPath,null);
+assert.deepEqual(check().hypothesisPath.ids,["C","B","A"]);
+fixture.edges.pop();
+assert.equal(check().kind,"unclassified");
+const gap = {a:"A",c:"C",gapId:"pair",relatedNotes:["B","missing"],disconnectReasons:["no hub"],
+             gapTension:55,openalexQuery:"search",pubmedQuery:"query"};
+fixture.discoveries = {researchGaps:[gap]};
+assert.equal(check().kind,"research_gap");
+const pack = R.buildGapSourcePack(R.factIndex(fixture),check().gap,"검토");
+assert.equal(pack.anchors[0].year,2010);
+assert.equal(pack.anchors[1].doi,"");
+assert.deepEqual(pack.relatedNotes.map(n=>n.id),["B"]);
+assert.equal(pack.gap_priority_score,55);
+const md = R.gapPackToMarkdown(pack);
+for (const s of ["## 중심 물음","## 한 줄 가설","검토","query","no hub","search"]) assert(md.includes(s));
+assert.equal(fixture.edges.length,1);
+""")
+
 
     def test_basket_comparison_and_citations(self):
         self.check_js(r"""

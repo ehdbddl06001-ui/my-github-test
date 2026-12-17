@@ -638,6 +638,16 @@
     if (!ST.path) return;
     var a = M.idx[ST.path.from], b = M.idx[ST.path.to];
     if (a === undefined || b === undefined) { ST.path = null; return; }
+    if (ST.path.bridge) {
+      var pair = ST.path.bridge;
+      if (pair.kind === "verified_bridge") PATH = indexedPath(pair.factPath);
+      else {
+        var via = pair.hypothesisPath && M.idx[pair.hypothesisPath.ids[1]];
+        PATH = {nodes:via == null ? [a,b] : [a,via,b],edges:[],overlay:pair.kind};
+      }
+      if (!PATH) ST.path = null;
+      return;
+    }
     if (ST.path.guide || ST.path.cross || ST.path.transfer) {
       PATH = ST.path.guide ? guidePath(ST.path.from, ST.path.to) : indexedPath(ST.path.transfer || ST.path.cross);
       if (!PATH) ST.path = null;
@@ -847,6 +857,7 @@
     setCross(false);
     var lab = document.getElementById("czLab");
     if (lab.open) lab.close();
+    bridgeLab.hidden = scope !== "research";
     document.getElementById("czTools").hidden = scope !== "research";
     ST.expand = scope === "research" && expand;
     ST.principle = false;
@@ -1352,6 +1363,91 @@
     document.getElementById("czCanvas").scrollIntoView({ block:"nearest" });
   });
 
+var bridgeLab = document.getElementById("czBridgeLab"), bridgeKind = "all", bridgeOffset = 0;
+  var bridgeNames = {all:"전체",verified_bridge:"확증 브리지",hypothesis_bridge:"가설 브리지",research_gap:"연구 공백(Gap)"};
+  var bridgeA = document.getElementById("czPaperA"), bridgeC = document.getElementById("czPaperC");
+  var bridgeRows = [], bridgeList = document.getElementById("czBridgeList");
+  function listBridges() {
+    var cross = document.getElementById("czBridgeOnly").checked;
+    var rows = bridgeRows.filter(function (r) { return (!cross || r.crossTopic) && (bridgeKind === "all" || bridgeKind === r.kind); });
+    bridgeList.innerHTML = '<div class="cz-row">' + Object.keys(bridgeNames).map(function (kind) {
+      return '<button type="button" class="cz-tog" data-filter="' + kind + '" aria-pressed="' + (kind === bridgeKind) + '">' + bridgeNames[kind] + '</button>';
+    }).join("") + '<span class="cz-meta">' + rows.length + '쌍</span></div><div class="cz-pairs">' +
+      rows.slice(bridgeOffset,bridgeOffset+4).map(function (r) {
+        return '<button type="button" data-bridge="' + r.key + '"><strong>' + bridgeNames[r.kind] + ' · ' + r.gapTension +
+          '</strong><br>' + [r.a,r.c].map(function (id) { return esc(short(catalog.get(id).title,55)); }).join(" ↔ ") + '</button>';
+      }).join("") + '</div><div class="cz-row">' +
+      (bridgeOffset ? '<button type="button" data-step="-4">이전</button>' : "") +
+      (bridgeOffset+4 < rows.length ? '<button type="button" data-step="4">다음</button>' : "") + '</div>';
+  }
+  bridgeLab.addEventListener("toggle",function () {
+    if (!bridgeLab.open || bridgeA.options.length) return;
+    var d = D.discoveries || {}, seen = new Set();
+    function add(r,kind) {
+      var key = JSON.stringify([r.a,r.c]);
+      if (!catalog.has(r.a) || !catalog.has(r.c) || seen.has(key)) return;
+      seen.add(key);
+      bridgeRows.push(Object.assign({},r,{kind:kind,key:bridgeRows.length}));
+    }
+    (d.researchGaps || []).forEach(function (r) { add(r,r.kind); });
+    (d.hypothesisBridges || []).forEach(function (r) { add(r,r.kind); });
+    (d.bridgeHubs || []).forEach(function (h) { h.pairs.forEach(function (r) { add(r,h.kind); }); });
+    bridgeA.innerHTML = bridgeC.innerHTML = D.nodes.filter(function (n) { return n.kind === "paper"; }).map(function (n) {
+      return '<option value="' + esc(n.id) + '">' + esc(n.title) + '</option>';
+    }).join("");
+    bridgeC.selectedIndex = 1;
+    listBridges();
+  });
+  document.getElementById("czBridgeOnly").onchange = function () { bridgeOffset = 0; listBridges(); };
+  bridgeLab.addEventListener("click",function (e) {
+    var t = e.target.closest("button");
+    if (!t) return;
+    if (t.dataset.filter || t.dataset.step) {
+      bridgeKind = t.dataset.filter || bridgeKind;
+      bridgeOffset = t.dataset.step ? bridgeOffset + Number(t.dataset.step) : 0;
+      listBridges();
+      return;
+    }
+    var row = bridgeRows[t.dataset.bridge];
+    if (row) { bridgeA.value = row.a; bridgeC.value = row.c; }
+    var pair = R.inspectPaperBridge(allFacts,D,bridgeA.value,bridgeC.value);
+    var msg = document.getElementById("czBridgeMsg");
+    msg.textContent = !pair ? "서로 다른 논문을 골라 주세요." : pair.kind === "unclassified" ?
+      "분류된 매개 후보가 없습니다. 연구 공백으로 판정할 수 없습니다." : "";
+    if (msg.textContent) return;
+    switchSpace("research",pair.kind === "hypothesis_bridge");
+    ST.year = null; ST.isolated = true;
+    ST.path = {from:pair.a,to:pair.c,bridge:pair};
+    ST.sel = pair.a;
+    rebuild(); apply(true); persistRoute();
+    if (PATH) view.framePath(PATH.nodes);
+    bridgeLab.open = false;
+    side.scrollTop = 0;
+    document.getElementById("czCanvas").scrollIntoView({block:"nearest"});
+  });
+  function bridgePanel(p) {
+    var route = p.kind === "verified_bridge" ? p.factPath : p.hypothesisPath;
+    var middle = route ? catalog.get(route.ids[1]).title : p.gap ? "? 연결점 없음" : p.sharedTerms.join(" · ") + " ?";
+    var sep = p.gap ? " ··· " : route === p.factPath ? " ──▶ " : " - - ▶ ";
+    var html = '<section class="cz-near"><h3>' + bridgeNames[p.kind] + '</h3><p>' +
+      [catalog.get(p.a).title,middle,catalog.get(p.c).title].map(esc).join(sep) + '</p>';
+    if (p.gap) {
+      html += '<p>현재 저장소 기준 · ' + esc(p.gap.disconnectReasons.join(" · ")) + '</p>' +
+        '<a href="research.html?gap=' + encodeURIComponent(p.gap.gapId) + '#gapDesk">📌 연구 공백 소스로 정리/저장</a>';
+    } else if (p.kind === "verified_bridge") {
+      html += '<p>저장소 연결 근거 · ' + route.steps.map(function (s) { return esc(s.why || s.rel); }).join(" → ") + '</p>';
+      if (p.hubs.length > 1) html += '<p>다른 중점 · ' + p.hubs.slice(1).map(function (n) { return esc(n.title); }).join(" · ") + '</p>';
+    } else {
+      html += '<p>원문 대조 대기 · 공통 단서 ' + esc(p.sharedTerms.join(" · ")) + '</p>' +
+        ["두 원문의 대상·방법 대조","중간 기전을 직접 검증했는지 확인","반대 근거 확인"].map(function (s) {
+          return '<label><input type="checkbox"> ' + s + '</label><br>';
+        }).join("");
+    }
+    return html + '<div class="cz-actions"><button type="button" id="czAddPath">🧺 근거 바구니 담기</button>' +
+      '<button type="button" data-act="pathclear">강조 해제</button></div></section>';
+  }
+
+
   function recommendations() {
     // 시간과 공간이 바뀌면 추천도 지금 열린 그래프 안에서 다시 센다.
     var topics = new Map(), bridges = [];
@@ -1602,7 +1698,7 @@
       if (study && WZ.loaded && (n.kind === "concept" || n.kind === "basic")) html += wrongHtml(n);
       if (ST.expand && MAPS[n.id]) html += mapReader(MAPS[n.id]);
       if (ST.expand) html += askHtml(n);
-      if (ST.path && !ST.path.transfer && !study) html += pathHtml(n);
+      if (ST.path && !ST.path.transfer && !ST.path.bridge && !study) html += pathHtml(n);
       if (!study) html += guideHtml(n) + evidenceHtml(n);
       html += '<h3>사실 연결 <span class="cz-n">' + rows.fact.length + "</span></h3>" +
         (study ? edgeList(rows.fact) : groupsHtml(n, rows.fact));
@@ -1625,7 +1721,7 @@
     }
     html += '<p class="cz-sync" id="czSync">' + esc(SYNC ? SYNC.status().text : "이 기기에만 저장") + "</p>";
     var top = side.scrollTop, same = side.dataset.sel === ST.sel;
-    side.innerHTML = html;
+    side.innerHTML = (ST.path && ST.path.bridge ? bridgePanel(ST.path.bridge) : "") + html;
     side.dataset.sel = ST.sel;
     syncBasket();
     side.scrollTop = same ? top : 0;
