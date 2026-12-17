@@ -108,6 +108,26 @@
     );
     return lines.join("\n");
   }
+  function ideaTokens(s) {
+    return new Set((String(s || "").normalize("NFKC").toLowerCase().match(/[\p{L}\p{N}]{2,}/gu) || [])
+      .filter(t => !["the","of","for","and","with","in","to","on","or","an","is","from","연구"].includes(t)));
+  }
+  function checkIdeaOverlap(query,papers) {
+    const terms = ideaTokens(query), q = encodeURIComponent(query.trim());
+    const rows = [];
+    if (terms.size) for (const p of papers) {
+      const tokens = p.tokens || ideaTokens([p.title,p.abstract,...(p.tags || [])].join(" "));
+      const overlap = [...terms].filter(t=>tokens.has(t));
+      if (overlap.length) rows.push({id:p.id,title:p.title,overlap,score:overlap.length/terms.size});
+    }
+    rows.sort((a,b)=>b.score-a.score || a.id.localeCompare(b.id));
+    const best = rows[0];
+    return {top:rows.slice(0,5),risk:!terms.size ? "입력 대기" : terms.size < 2 ? "키워드 추가 필요" :
+        best && best.score >= .75 ? "높음" : best && best.score >= .4 ? "중간" : "낮음",
+      links:{PubMed:"https://pubmed.ncbi.nlm.nih.gov/?term="+q,OpenAlex:"https://openalex.org/works?search="+q,
+        "ClinicalTrials.gov":"https://clinicaltrials.gov/search?term="+q}};
+  }
+
   /* </research-rules> */
 
   function defaultLocal() {
@@ -333,14 +353,17 @@
   function showImport() {
     var button = document.getElementById("rsImport");
     if (button) button.hidden = true;
+    const evidence = document.getElementById("evidenceDesk");
+    if (evidence.open && window.MEDKOS_CONSTELLATION) MEDKOS_EVIDENCE_DESK.mount(window.MEDKOS_CONSTELLATION);
+    const needsEvidence = evidence.open && !evidence.dataset.ready;
     var needsGaps = gapDesk.open && !gapReady;
     if (needsGaps && window.MEDKOS_CONSTELLATION) {
       gapReady = true;
       setupGaps(window.MEDKOS_CONSTELLATION);
       needsGaps = false;
     }
-    if (!needsGaps && (!button || !MEDKOS_BASKET.ids().some(function (pid) { return /^paper-\d/.test(pid); }))) return;
-    if (basketIndex && !needsGaps) {
+    if (!needsEvidence && !needsGaps && (!button || !MEDKOS_BASKET.ids().some(function (pid) { return /^paper-\d/.test(pid); }))) return;
+    if (basketIndex && !needsEvidence && !needsGaps) {
       var n = basketPapers().length;
       button.hidden = !n;
       button.textContent = "🧺 성좌 바구니 논문 " + n + "편 가져오기";
@@ -354,10 +377,11 @@
             window.PAPERS.map(function (p) { return { id:p.id, title:p.title, date:p.date, kind:"paper" }; });
           basketIndex = new Map(nodes.filter(function (p) { return p.kind === "paper"; }).map(function (p) { return [p.id, p]; }));
           basketLoading = false;
-          if (file === "constellation.js" || !gapDesk.open) showImport();
+          if (file === "constellation.js" || (!gapDesk.open && !evidence.open)) showImport();
         };
         script.onerror = function () {
           if (file === "constellation.js") {
+            if (evidence.open) evidence.querySelector("div").textContent = "성좌 자료를 받을 수 없습니다. 연결 후 다시 열어 주세요.";
             if (gapDesk.open) document.getElementById("gapStatus").textContent = "성좌 자료를 불러오지 못했습니다. 연결 후 다시 열어 주세요.";
             if (!button || basketIndex) { basketLoading = false; return; }
             fetchCards("papers.js"); return;
@@ -507,6 +531,7 @@
               '<a href="papers.html?id=' + esc(pid) + '">' + esc(it.title || pid) + "</a>" +
               '<button type="button" data-rs-del-paper="' + esc(pid) + '" data-rs-track="' + esc(id) + '" style="font-size:.75rem; padding:2px 7px">삭제</button>' +
               "</div>" +
+              '<div data-reading="' + esc(pid) + '"></div>' +
               (it.date ? '<span class="muted" style="font-size:.76rem">' + esc(it.date) + "</span>" : "") +
               (it.note ? '<p class="rs-saved-note">' + esc(it.note) + "</p>" : "") +
               "</div>";
@@ -515,7 +540,46 @@
       '<h3 style="margin:14px 0 6px; font-size:.94rem">🔗 연결된 자료</h3><div class="rs-res-links">' + mdBlock(tr.resources) + "</div></section>";
 
     root.innerHTML = topBar + headCard + '<div class="rs-detail"><div class="rs-main">' + boardCard + threadHtml + '</div><aside class="rs-side">' + missionsHtml + msHtml + savedHtml + "</aside></div>";
+    MEDKOS_READING.bind(root,pid => ({id:pid,title:savedMap[pid].title}));
     showImport();
+  }
+
+  let paperIndex, loadingIndex, ideaTimer;
+  function showIdeas() {
+    const output = document.getElementById("ideaResults"), query = document.getElementById("ideaText").value.trim();
+    if (!query) { output.replaceChildren(); return; }
+    if (!window.PAPERS) {
+      if (loadingIndex) return;
+      loadingIndex = true;
+      output.textContent = "기기 내 논문 목록 준비 중…";
+      const script = document.createElement("script");
+      script.src = "papers.js";
+      script.onload = () => { loadingIndex = false; showIdeas(); };
+      script.onerror = () => { loadingIndex = false; output.textContent = "논문 목록을 받지 못했습니다. 연결 후 다시 시도하세요."; };
+      document.head.append(script);
+      return;
+    }
+    if (!paperIndex) paperIndex = window.PAPERS.map(p=>({id:p.id,title:p.title,
+      tokens:ideaTokens([p.title,p.abstract,...(p.tags || [])].join(" "))}));
+    const result = checkIdeaOverlap(query,paperIndex);
+    output.textContent = paperIndex.length + "편 비교 · 중복 가능성 " + result.risk +
+      " · 입력 단어 일치율이며 연구의 신규성을 판정할 수 없습니다.";
+    const list = document.createElement("ol");
+    for (const item of result.top) {
+      const li = document.createElement("li"), link = document.createElement("a");
+      link.href = "papers.html?id=" + encodeURIComponent(item.id);
+      link.textContent = Math.round(item.score*100) + "% · " + item.title;
+      li.append(link,item.overlap.join(" · "));
+      list.append(li);
+    }
+    output.append(list,"외부 검색을 열면 입력한 문구가 해당 사이트에 전달됩니다.");
+    for (const [name,url] of Object.entries(result.links)) {
+      const link = document.createElement("a");
+      link.textContent = name + " 검색 ↗";
+      link.href = url;
+      link.target = "_blank"; link.rel = "noopener noreferrer";
+      output.append(link);
+    }
   }
 
   function setupGaps(graph) {
@@ -605,9 +669,9 @@
         '<strong>우선순위 ' + p.gap_priority_score + (p.archived ? " · 저장본" : "") + '</strong>' +
         (p.crossTopic ? '<span class="rs-pill main">타과목</span>' : "") + p.disconnectReasons.map(function (r) {
           return '<span class="rs-pill">' + esc(r) + '</span>';
-        }).join("") + '</div><h3>' + esc(p.question) + '</h3><ol>' + p.anchors.map(function (n) {
+        }).join("") + '</div><h3>' + esc(p.question) + '</h3><button type="button" data-idea>중복 검사</button><ol>' + p.anchors.map(function (n) {
           return '<li><a href="constellation.html#node=' + encodeURIComponent(n.id) + '">' + esc(n.title) + '</a> ' +
-            esc([n.year,n.doi && "DOI " + n.doi,n.pmid && "PMID " + n.pmid].filter(Boolean).join(" · ")) + '</li>';
+            '<div data-reading="' + esc(n.id) + '"></div>' + esc([n.year,n.doi && "DOI " + n.doi,n.pmid && "PMID " + n.pmid].filter(Boolean).join(" · ")) + '</li>';
         }).join("") + '</ol><p>연관 정리본 · ' + (p.relatedNotes.map(function (n) {
           return '<a href="constellation.html#node=' + encodeURIComponent(n.id) + '">' + esc(n.title) + '</a>';
         }).join(" · ") || "직접 연결 없음") + '</p><div class="rs-backup-row">' +
@@ -615,7 +679,7 @@
         '<a target="_blank" rel="noopener noreferrer" href="https://openalex.org/works?search=' + encodeURIComponent(p.openalexQuery) + '">OpenAlex 검색 ↗</a>' +
         '<select aria-label="논문 준비 트랙" data-destination>' + DATA.tracks.map(function (t) {
           return '<option value="' + esc(t.id) + '">' + esc(t.subtopic) + '</option>';
-        }).join("") + '</select><button type="button" data-send>두 논문 전달</button></div>' +
+        }).join("") + '</select><button type="button" data-send>선택 논문 전달</button></div>' +
         candidates(p) + molecularHtml(p) +
         '<label>진행 상태 <select data-progress>' + options(p.status) + '</select></label>' +
         '<label> 연구 메모<textarea class="rs-backup-ta" rows="2" data-note>' + esc(p.userNote) + '</textarea></label>' +
@@ -633,6 +697,7 @@
         (start ? '<button type="button" data-page="-4">이전</button>' : "") +
         (list.length > start+4 ? '<button type="button" data-page="4">다음</button>' : "") +
         '</div>' + list.slice(start,start+4).map(renderCard).join("");
+      MEDKOS_READING.bind(body,id=>index.by.get(id));
     }
     filter.innerHTML += options("");
     document.getElementById("gapExports").innerHTML = "연구 진행 중 전체 " + exportsHtml();
@@ -654,9 +719,15 @@
       if (t.dataset.page) { start += Number(t.dataset.page); render(); return; }
       var card = t.closest("article"), p = card && byId.get(card.dataset.gap);
       var msg = card ? card.querySelector('[role="status"]') : status;
+      if (t.hasAttribute("data-idea")) {
+        document.getElementById("ideaDesk").open = true;
+        const input = document.getElementById("ideaText");
+        input.value = p.question || p.pubmedQuery || "";
+        input.focus(); showIdeas(); return;
+      }
       if (t.hasAttribute("data-save")) {
         if (!saveMolecules(card)) return;
-        update(card,{userNote:card.querySelector("textarea").value,status:card.querySelector("[data-progress]").value});
+        update(card,{userNote:card.querySelector("[data-note]").value,status:card.querySelector("[data-progress]").value});
         return;
       }
       if (t.hasAttribute("data-send")) {
@@ -829,6 +900,8 @@
   });
 
   if (root) {
+    document.getElementById("ideaText").oninput = () => { clearTimeout(ideaTimer); ideaTimer = setTimeout(showIdeas,180); };
+    document.getElementById("evidenceDesk").addEventListener("toggle",showImport);
     gapDesk.addEventListener("toggle",showImport);
     if (new URLSearchParams(location.search).has("gap")) gapDesk.open = true;
     MEDKOS_BASKET.observe(showImport);

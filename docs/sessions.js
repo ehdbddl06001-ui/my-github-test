@@ -54,7 +54,8 @@ var MEDKOS_SESSIONS = (() => {
   function all() {
     try {
       const current = read(key,{}), legacy = read(old,null), merged = migrateProgress(legacy,current,now());
-      if (current !== merged) { write(key,merged); localStorage.removeItem(old); }
+      if (current !== merged) write(key,merged);
+      if (legacy && validSession(slot(legacy),legacy) && merged[slot(legacy)]) localStorage.removeItem(old);
       return merged;
     } catch (_) { return {}; }
   }
@@ -183,6 +184,7 @@ var MEDKOS_SESSIONS = (() => {
       if (!file) return;
       try {
         const b = validateBackup(JSON.parse(await file.text()));
+        if (el("backupFile").files[0] !== file) return;
         pending = b;
         message.textContent = "교체할 기록 · 세션 " + Object.values(b.sessions).filter(s => s.value).length +
           " · 구독 " + b.subscriptions.length + " · 연구 공백 " + Object.keys(b.research_gaps).length +

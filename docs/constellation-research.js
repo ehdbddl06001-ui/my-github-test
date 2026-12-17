@@ -312,11 +312,13 @@ var MEDKOS_CZ_RESEARCH = (function () {
   }
   function line(s) { return s == null ? "" : String(s).replace(/[\r\n]+/g, " ").trim(); }
   function comparisonRows(cards) {
-    var header = ["연도", "연구(저자·제목)", "저널", "설계", "표본(발췌)", "핵심 수치(발췌)", "PMID/DOI"];
+    var header = ["연도", "연구(저자·제목)", "저널", "설계", "표본(발췌)", "핵심 수치(발췌)", "PMID/DOI",
+      "연구 대상", "관찰기간", "평가지표", "주요 결과", "한계 단서"];
     return [header].concat(papersByYear(cards).map(function (p) {
       var design = designOf(p), ids = [p.pmid && "PMID " + p.pmid, p.doi && "DOI " + p.doi];
       return [p.year, [p.authorsShort, p.title].filter(Boolean).join(" · "), p.sub,
-        design !== "other" ? studyLabels[design] : "", p.sampleCue, p.statCue, ids.filter(Boolean).join(" / ")]
+        design !== "other" ? studyLabels[design] : "", p.sampleCue, p.statCue, ids.filter(Boolean).join(" / "),
+        p.populationCue,p.followUpCue,p.endpointCue,p.outcomeCue,p.limitationsCue]
         .map(function (value) { return line(value) || "—"; });
     }));
   }
@@ -603,6 +605,59 @@ var MEDKOS_CZ_RESEARCH = (function () {
   }
 
 
+  function buildCitationLineage(graph,seed) {
+    const papers = graph.nodes.filter(n=>n.kind === "paper"), center = papers.find(n=>n.id === seed);
+    const relation = new Map();
+    if (center) {
+      for (const e of graph.edges || []) {
+        if (e.kind !== "fact" || ![e.a,e.b].includes(seed)) continue;
+        const other = e.a === seed ? e.b : e.a;
+        if (e.rel === "sim") relation.set(other,"similar");
+        if (e.rel === "cites") relation.set(other,e.a === seed ? "cited" : "citing");
+      }
+      for (const id of center.cites || []) relation.set(id,"cited");
+      for (const p of papers) if (p.cites?.includes(seed)) relation.set(p.id,"citing");
+      relation.set(seed,"focus");
+    } else {
+      for (const p of papers) if (p.topic === seed) relation.set(p.id,"topic");
+    }
+    return papers.filter(n=>relation.has(n.id)).sort(byYear).map(n => {
+      const stage = n.id === seed ? "focus" : !n.year || !center?.year ? "unknown" :
+        n.year < center.year ? "prior" : n.year > center.year ? "later" : "contemporary";
+      return {id:n.id,title:n.title,year:n.year || null,stage,relation:relation.get(n.id),design:designOf(n)};
+    });
+  }
+  function molecularClinicalPath(graph,seed) {
+    const stages = ["genomics","structbio","basic","concept","paper"];
+    const by = new Map(graph.nodes.map(n=>[n.id,n]));
+    const layer = n => n?.kind === "drug" ? 4 : stages.indexOf(n?.kind);
+    const links = new Map(graph.nodes.map(n=>[n.id,[]]));
+    for (const e of graph.edges || []) {
+      if (e.kind !== "fact" || !by.has(e.a) || !by.has(e.b)) continue;
+      const i = layer(by.get(e.a)), j = layer(by.get(e.b));
+      if (i < 0 || j < 0 || Math.abs(i-j) !== 1) continue;
+      links.get(e.a).push({id:e.b,rel:e.rel});
+      links.get(e.b).push({id:e.a,rel:e.rel});
+    }
+    function longest(id,dir) {
+      const next = layer(by.get(id))+dir;
+      let best = [];
+      for (const edge of links.get(id).slice().sort(byId)) {
+        if (layer(by.get(edge.id)) !== next) continue;
+        const path = [edge,...longest(edge.id,dir)];
+        if (path.length > best.length) best = path;
+      }
+      return best;
+    }
+    const path = stages.map(kind=>({kind,gap:true,id:null}));
+    if (layer(by.get(seed)) < 0) return path;
+    for (const step of [...longest(seed,-1),{id:seed},...longest(seed,1)]) {
+      const n = by.get(step.id);
+      path[layer(n)] = {kind:n.kind,id:n.id,title:n.title,gap:false,rel:step.rel};
+    }
+    return path;
+  }
+
   function computeKnowledgeBlankMap({nodes,edges,events=[],qidObjectives={},audit=[],rootHeat={},slowMs=90000}) {
     const units = nodes.filter(n => ["concept","basic"].includes(n.kind)).slice().sort(byId);
     const by = new Map(units.map(n => [n.id,n]));
@@ -651,7 +706,7 @@ var MEDKOS_CZ_RESEARCH = (function () {
     return {...summary("전체",rows.flatMap(r=>r.units)),rows};
   }
   /* </cz-research-core> */
-  return { computeKnowledgeBlankMap, buildConstellationBridgeSession:buildConstellationBridgeSession,
+  return { buildCitationLineage, molecularClinicalPath, computeKnowledgeBlankMap, buildConstellationBridgeSession:buildConstellationBridgeSession,
            inspectPaperBridge:inspectPaperBridge, buildGapSourcePack:buildGapSourcePack, gapPackToMarkdown:gapPackToMarkdown,
            learningTransferPaths:learningTransferPaths, translationalChain:translationalChain, lensSpecialties:lensSpecialties,
            crossBridge:crossBridge, specialDomains:specialDomains, studyLabels:studyLabels, designOf:designOf, studyCounts:studyCounts,

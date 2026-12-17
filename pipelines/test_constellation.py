@@ -804,6 +804,34 @@ class MedicalDepth(unittest.TestCase):
 
 
 class ResearchAtlas(unittest.TestCase):
+    def test_conflicts_are_not_edges(self):
+        papers = [dict(id="a", title="Treatment benefit", abstract="Patients with X. Results: improved."),
+                  dict(id="b", title="No benefit", abstract="Limitations: selection bias.")]
+        pairs = [dict(a="b", b="a", score=.5, terms=["one","two"], kind="fact", rel="sim")]
+        before = json.dumps(pairs)
+        found = C.detect_conflicting_evidence(papers, pairs)
+        self.assertEqual(found, C.detect_conflicting_evidence(list(reversed(papers)), pairs))
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0]["kind"], "hypothesis")
+        self.assertEqual(found[0]["verification_status"], "needs_fulltext_review")
+        self.assertEqual(json.dumps(pairs), before)
+        self.assertEqual(C.detect_conflicting_evidence(papers, []), [])
+        self.assertEqual(C.comparison_cues(papers[0]["abstract"])["populationCue"], "Patients with X")
+        self.assertFalse(C.comparison_cues(""))
+
+    def test_citation_and_path(self):
+        self.check_js("""
+const graph = {nodes:[...data.nodes,card('older','paper',{year:1990}),card('late','paper',{year:2012,cites:['p']})],
+ edges:[...data.edges,edge('s','b','link')]};
+graph.nodes=graph.nodes.map(n=>n.id==='p'?{...n,cites:['older']}:n);
+const lines=R.buildCitationLineage(graph,'p');
+assert.deepEqual(lines.map(n=>n.relation),['cited','focus','similar','citing']);
+assert.deepEqual(lines.map(n=>n.year),[1990,2001,2011,2012]);
+assert.deepEqual(R.molecularClinicalPath(graph,'g').map(n=>n.id),['g','s','b','c','p']);
+graph.edges.at(-1).kind='hypothesis';
+assert.deepEqual(R.molecularClinicalPath(graph,'g').map(n=>n.gap),[false,false,true,true,true]);
+""")
+
     def test_blank_map(self):
         self.check_js("""
 const nodes=['a','b','c','d'].map((id,i)=>card(id,i%2?'basic':'concept',{topic:'T'}));
@@ -912,7 +940,7 @@ for (const out of [md, van, bib]) {
   assert(!/hidden|undefined|null|2026-12-12/.test(out));
 }
 assert(md.includes("A \\| B 100% {x} | J & J | RCT | n = 1,261 | p < 0.001 | PMID 42 / DOI a_b"));
-assert(md.endsWith("| — | Unknown | — | — | — | — | — |"));
+assert(md.endsWith("| — | Unknown | — | — | — | — | — | — | — | — | — | — |"));
 assert(van.includes("2. Jumper J et al. A | B 100% {x}. J & J. 2010. doi: a_b. PMID: 42."));
 assert(van.endsWith("3. Unknown."));
 assert(bib.includes("@article{paper_2026_0001,") && bib.includes("100\\% \\{x\\}") && bib.includes("J \\& J"));

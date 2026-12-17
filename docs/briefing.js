@@ -8,10 +8,17 @@ var MEDKOS_BRIEFING = (() => {
     if (weak?.length) return "wrong_linked";
     return "general";
   }
-  function computeMorningBriefing({whatsnewDocs = [], seenState, learnEvents = [], learnStats = {},
+  function computeMorningBriefing({whatsnewDocs = [], seenState = {seenHashes:{}}, learnEvents = [], learnStats = {},
       focusPeriods = [], savedPapers = [], researchGaps = {}, subscriptions = [], now,
-      graph = {}, audits = [], canon = s => s, status = whatsnewStatus}) {
-    const today = new Date(Date.parse(now) + 9 * 3600000).toISOString().slice(0, 10);
+      graph = {}, audits = [], canon = s => s, label = s => s, status}) {
+    const today = new Date(new Date(now).getTime() + 9 * 3600000).toISOString().slice(0, 10);
+    function badgeFor(d) {
+      if (status) return status(d,seenState,today);
+      const hashes = seenState.seenHashes || {};
+      if (Object.hasOwn(hashes,d.id)) return d.hash && d.hash !== hashes[d.id] ? "UPDATED" : "";
+      if (!seenState.lastSeenAt && Date.parse(today) - Date.parse(d.updated || d.date) >= 7 * 86400000) return "";
+      return d.updated > d.date && (!seenState.lastSeenAt || d.date < seenState.lastSeenAt.slice(0,10)) ? "UPDATED" : "NEW";
+    }
     const by = new Map(whatsnewDocs.map(d => [d.id,d]));
     const flags = new Map(audits.map(r => [r.id,r.retraction_status]));
     const topicsWanted = subscriptions.filter(s => typeof s === "string" && s.trim()).map(s => s.trim().toLowerCase());
@@ -53,7 +60,7 @@ var MEDKOS_BRIEFING = (() => {
     const counts = {notes:0, questions:0, papers:0, wrong:0, research:0, review:0}, items = [];
     for (const d of whatsnewDocs) {
       const review = learnStats[d.id]?.reReviewReason === "knowledge_changed";
-      const badge = review ? "UPDATED" : status(d, seenState, today);
+      const badge = review ? "UPDATED" : badgeFor(d);
       const retraction_status = learnStats[d.id]?.change?.type === "retraction_correction" && review ?
         "major_correction" : flags.get(d.id) || d.retraction_status;
       if (!badge && classifyNotificationTier({retraction_status}) !== "critical_retraction") continue;
@@ -67,7 +74,7 @@ var MEDKOS_BRIEFING = (() => {
       if (weak.length) { counts.wrong++; add(90,"최근 오답 또는 미해소 약점"); }
       if (nearby.some(k => heat.get(k) >= 2)) add(40,"반복 오답의 기초 기전");
       if (active.has(canon(d.topic)) || active.has(d.topic)) add(25,"현재 집중 과목");
-      const text = [d.topic,d.subtopic,...(d.tags || [])].join(" ").toLowerCase();
+      const text = [d.topic,label(canon(d.topic)),d.subtopic,...(d.tags || [])].join(" ").toLowerCase();
       const subscribed = topicsWanted.some(s => text.includes(s));
       const related = d.type === "paper" && (subscribed || fields.has(d.topic) || nearby.some(k => research.has(k)));
       const tier = classifyNotificationTier({retraction_status,related,weak});
@@ -127,12 +134,17 @@ var MEDKOS_BRIEFING = (() => {
     group.querySelector("ul").replaceChildren(...rows.slice(0,id === "briefPins" ? 20 : 5).map(row));
   }
   function refresh() {
-    const docs = window.MEDKOS_WHATSNEW?.docs || [], saved = read("research_basket",[]);
+    const docs = window.MEDKOS_WHATSNEW?.docs || [], basket = read("research_basket",[]);
+    const saved = new Set(Array.isArray(basket) ? basket : []);
+    for (const track of Object.values(read("research",{}).papers || {}))
+      for (const id of Object.keys(track || {})) saved.add(id);
+    for (const [id,r] of Object.entries(read("paper_reading",{}))) if (r?.status && r.status !== "unread") saved.add(id);
+    for (const id of Object.keys(read("paper_notes",{}))) saved.add(id);
     const {counts:c,items} = computeMorningBriefing({
       whatsnewDocs:docs, seenState:MEDKOS_NEWS.load(docs), learnEvents:LEARN.load(), learnStats:LEARN.states(),
-      focusPeriods:loadFocus(), savedPapers:Array.isArray(saved) ? saved : [], researchGaps:read("research_gaps",{}),
+      focusPeriods:loadFocus(), savedPapers:[...saved], researchGaps:read("research_gaps",{}),
       subscriptions:subscriptions(), audits:window.MEDKOS_EVIDENCE_AUDIT?.rows,
-      now:new Date().toISOString(), graph:window.MEDKOS_CONSTELLATION, canon:s => subjCanonRaw(s),
+      now:new Date().toISOString(), graph:window.MEDKOS_CONSTELLATION, canon:s => subjCanonRaw(s), label:subjKo,
       status:MEDKOS_NEWS.status
     });
     const alerts = items.filter(i => i.tier === "critical_retraction");
@@ -161,7 +173,9 @@ var MEDKOS_BRIEFING = (() => {
   async function init() {
     if (!el("briefing")) return;
     await LEARN.ready;
-    MEDKOS_NEWS.showHealth(window.MEDKOS_WHATSNEW?.pipelineHealth);
+    const showHealth = () => MEDKOS_NEWS.showHealth(window.MEDKOS_WHATSNEW?.pipelineHealth);
+    showHealth();
+    window.addEventListener("pageshow",showHealth);
     const topics = new Set([...(window.MEDKOS_WHATSNEW?.docs || []).map(d => d.topic),...loadFocus().map(p => p.subject)]);
     for (const topic of topics) if (topic) el("subTopics").append(new Option(topic,topic));
     el("subForm").onsubmit = e => {
@@ -175,7 +189,7 @@ var MEDKOS_BRIEFING = (() => {
     el("briefStart").onclick = () => el("todayStartBtn").click();
     refresh();
     window.addEventListener("pageshow",refresh);
-    window.addEventListener("storage",e => { if (["medkos_subscriptions","medkos_whatsnew_seen","medkos_research_gaps","medkos_research_basket","medkos_focus"].includes(e.key)) refresh(); });
+    window.addEventListener("storage",e => { if (["medkos_subscriptions","medkos_whatsnew_seen","medkos_research_gaps","medkos_research_basket","medkos_focus","medkos_research","medkos_paper_reading","medkos_paper_notes"].includes(e.key)) refresh(); });
     if (!window.MEDKOS_CONSTELLATION) {
       const s = document.createElement("script");
       s.src = "constellation.js";

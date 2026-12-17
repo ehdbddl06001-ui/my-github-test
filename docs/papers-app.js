@@ -273,6 +273,7 @@
       + (meta.length ? '<div class="pmeta">' + meta.join(" · ") + "</div>" : "")
       + (authors ? '<div class="pauthors">' + esc(authors) + "</div>" : "")
       + related
+      + '<div data-reading="' + esc(p.id) + '"></div>'
       + details
       + '<div class="paper-actions"><button type="button" data-evidence="' + esc(p.id) + '"></button><small role="status"></small>' + link + '</div>'
       + "</article>";
@@ -378,6 +379,7 @@
         + "</div>";
     }
     listEl.innerHTML = bodyHtml;
+    MEDKOS_READING.bind(listEl,paperById);
     refreshBasket();
     var moreB = $("papersMoreBtn"), allB = $("papersAllBtn");
     if (moreB) moreB.addEventListener("click", function () { visibleLimit += PAGE_SIZE; render(); });

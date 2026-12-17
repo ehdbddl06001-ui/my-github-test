@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 도전! 논문 준비 (의료 AI 연구 워크스페이스)</title>
-<script src="theme.js?v=100"></script>
-<link rel="stylesheet" href="style.css?v=100" />
-<link rel="stylesheet" href="research.css?v=100" />
+<script src="theme.js?v=101"></script>
+<link rel="stylesheet" href="style.css?v=101" />
+<link rel="stylesheet" href="research.css?v=101" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#f3f6fa" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -34,9 +34,18 @@
 </nav>
 <button type="button" id="inboxOpen" class="wn-btn">＋ 내 수집함</button>
 
+<details id="evidenceDesk" class="card evidence-desk">
+  <summary>논문 비교 · 상충 근거 후보</summary>
+  <div>성좌 자료를 불러오는 중…</div>
+</details>
+<details id="ideaDesk" class="card evidence-desk">
+  <summary>연구 아이디어 중복 검사</summary>
+  <label>연구 질문 · 핵심어<br><textarea id="ideaText" rows="3" cols="70" maxlength="600" placeholder="영문 논문과 비교하려면 영문 핵심어를 함께 쓰세요"></textarea></label>
+  <div id="ideaResults" role="status"></div>
+</details>
 <details id="gapDesk" class="rs-wrap">
   <summary>🕳 연구 공백 소스 백로그</summary>
-  <p class="muted">현재 저장소의 두 논문을 잇는 근거를 탐색합니다. 메모와 상태는 이 기기에만 저장됩니다.</p>
+  <p class="muted">논문 사이의 근거와 읽기 중 남긴 질문을 검토합니다. 동기화 키를 설정하면 메모와 상태를 암호화해 동기화합니다.</p>
   <div class="rs-backup-row">
     <label>단계 <select id="gapFilter"><option value="">전체</option></select></label>
     <label><input type="checkbox" id="gapCross"> 타과목 교차만</label>
@@ -50,13 +59,13 @@
 <main id="rsRoot" class="rs-wrap"></main>
 
 <script src="research.js"></script>
-<script src="synckey.js?v=100"></script>
-<script src="sessions.js?v=100"></script>
-<script src="tracks-sync.js?v=100"></script>
-<script src="constellation-research.js?v=100"></script>
-<script src="research-basket.js?v=100"></script>
-<script src="research-app.js?v=100"></script>
-<script src="inbox-drawer.js?v=100"></script>
-<script src="pwa.js?v=100"></script>
+<script src="synckey.js?v=101"></script>
+<script src="sessions.js?v=101"></script>
+<script src="tracks-sync.js?v=101"></script>
+<script src="constellation-research.js?v=101"></script>
+<script src="research-basket.js?v=101"></script>
+<script src="research-app.js?v=101"></script>
+<script src="inbox-drawer.js?v=101"></script>
+<script src="pwa.js?v=101"></script>
 </body>
 </html>

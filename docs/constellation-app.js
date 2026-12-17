@@ -1909,6 +1909,7 @@
     if (e.detail && e.detail.changed) { rebuild(); apply(false); }
   });
   window.addEventListener("hashchange", openRoute);
+  MEDKOS_EVIDENCE_DESK.mount(D);
   const blank = document.getElementById("blankMap");
   function renderBlankMap() {
     if (!blank.open) return;

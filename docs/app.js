@@ -2268,7 +2268,7 @@ function loadProgress() {
     .sort((a,b) => b.at.localeCompare(a.at))[0]?.value;
 }
 function clearProgress() {
-  MEDKOS_SESSIONS.put(deck.bridge ? "constellation_bridge" : storeExam(),null);
+  MEDKOS_SESSIONS.put(MEDKOS_SESSIONS.slot({bridge:deck.bridge,exam:exam()}),null);
   refreshResume();
 }
 
@@ -3004,7 +3004,7 @@ function init() {
     const w = ev && ev.detail && ev.detail.what;
     if ((w === "loaded" || w === "merge") && $("setup") && !$("setup").classList.contains("hidden")) {
       clearTimeout(SYNC.redraw);
-      SYNC.redraw = setTimeout(() => { onModeChange(); updateReviewBadge(); }, 200);
+      SYNC.redraw = setTimeout(() => { onModeChange(); updateReviewBadge(); window.MEDKOS_BRIEFING?.refresh(); }, 200);
     }
   });
   renderStoreWarn();

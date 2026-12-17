@@ -199,5 +199,16 @@ class Theme(unittest.TestCase):
         self.assertNotIn(".ink-sheet .concept .dia-box{background:#0f1620", css)            # 종이 안 검은 도식 바탕 제거
 
 
+class PipelineHealth(unittest.TestCase):
+    def test_delay_thresholds(self):
+        js = (Path(__file__).resolve().parents[1] / "docs/whatsnew-app.js").read_text(encoding="utf-8")
+        core = js.split("/* <wn-core> */")[1].split("/* </wn-core> */")[0]
+        result = run_node(core + """
+const rows=pipelineWarnings({a:{latest:"2026-01-06"},b:{latest:"2026-01-05"},c:{latest:"2026-01-01"}},"2026-01-08");
+console.log(JSON.stringify({levels:rows.map(r=>r.level)}));
+""")
+        self.assertEqual(result["levels"], ["delay","week"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

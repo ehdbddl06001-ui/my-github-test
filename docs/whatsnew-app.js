@@ -42,6 +42,12 @@ function whatsnewStatus(d, seen, today) {
     if (d.type === "reasoning") return "constellation.html#node=" + id;
     return "search.html";
   }
+function pipelineWarnings(health, today) {
+  return Object.entries(health || {}).map(([id,info]) => {
+    const days = (Date.parse(today) - Date.parse(info.latest))/86400000;
+    return {id,days,level:!Number.isFinite(days) ? "unknown" : days >= 7 ? "week" : days >= 3 ? "delay" : ""};
+  }).filter(r => r.level);
+}
 /* </wn-core> */
   var key = "medkos_whatsnew_seen";
   function save(state) {
@@ -65,7 +71,21 @@ function whatsnewStatus(d, seen, today) {
       p.textContent = entry[0].toUpperCase() + " · " + entry[1].last7 + "건 · 최근 " + (entry[1].latest || "기록 없음");
       panel.append(p);
     });
+    var today = new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+    var warnings = pipelineWarnings(health,today);
     host.replaceChildren(panel);
+    if (warnings.length) {
+      var banner = document.createElement("div"), link = document.createElement("a");
+      banner.className = "knowledge-diff";
+      banner.setAttribute("role","status");
+      banner.textContent = "수집 지연 확인 · " + warnings.map(w=>w.id.toUpperCase() +
+        (w.level === "unknown" ? " 날짜 미상" : " " + w.days + "일" + (w.level === "week" ? " (일주일 이상)" : ""))).join(" · ") +
+        " — 새 자료 등록일 기준입니다. ";
+      link.href = "https://github.com/ehdbddl06001-ui/my-github-test/actions";
+      link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = "GitHub Actions 확인";
+      banner.append(link);
+      host.prepend(banner);
+    }
   }
   return { showHealth:showHealth, load: load, save: save, markSeen: markSeen, status: whatsnewStatus, href: openHref };
 })();
@@ -77,7 +97,11 @@ function whatsnewStatus(d, seen, today) {
   var DOCS = (DATA.docs || []).filter(function (d) { return d.date; });
   var seen = MEDKOS_NEWS.load(DOCS), today = kstToday();
   function status(d) { return MEDKOS_NEWS.status(d, seen, today); }
-  function day(d) { return status(d) === "UPDATED" ? (d.updated > d.date ? d.updated : today) : d.date; }
+  function day(d) {
+    if (status(d) !== "UPDATED") return d.date;
+    if (d.updated > d.date && (!seen.lastSeenAt || d.updated >= seen.lastSeenAt.slice(0,10))) return d.updated;
+    return today;
+  }
   function badges(items) {
     return ["NEW", "UPDATED"].map(function (label) {
       var count = items.filter(function (d) { return status(d) === label; }).length;
@@ -109,8 +133,8 @@ function whatsnewStatus(d, seen, today) {
     return "https://github.com/" + REPO + "/blob/" + BRANCH + "/" + path;
   }
   function weekday(iso) {
-    var d = new Date(iso + "T00:00:00+09:00");
-    return ["일", "월", "화", "수", "목", "금", "토"][d.getDay()];
+    var d = new Date(iso + "T00:00:00Z");
+    return ["일", "월", "화", "수", "목", "금", "토"][d.getUTCDay()];
   }
 
   function fillTypes() {

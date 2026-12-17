@@ -572,7 +572,7 @@ const LEARN = (() => {
     if (!over && typeof MEDKOS_LAZY === "object" && !MEDKOS_LAZY.conceptReady(cid)) { MEDKOS_LAZY.waitConcept(box, cid, () => renderConcept(box, cid, q, chosenIdx, over, opts)); return; }
     const c = over || concept(cid);
     if (!c) { box.innerHTML = `<p class="muted">개념 정리본을 찾지 못했습니다(${escapeHtml(cid)}).</p>`; return; }
-    if (!over && !q) window.MEDKOS_SESSIONS?.watchReading("concept",cid,box);
+    if (!over && !q && !box.closest("dialog")) window.MEDKOS_SESSIONS?.watchReading("concept",cid,box);
     if (!opts?.snapshot) add({ kind: "view", what: "note", objective: cid, qid: q ? q.id : null });
     const L = q && chosenIdx != null && chosenIdx !== q.answer - 1 ? letterOf(chosenIdx) : "";
     const dist = L && q.distractors ? q.distractors[L] : null;
