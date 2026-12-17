@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 대화형 퀴즈 (KMLE · USMLE · 영상)</title>
-<script src="theme.js?v=105"></script>
-<link rel="stylesheet" href="style.css?v=105" />
+<script src="theme.js?v=106"></script>
+<link rel="stylesheet" href="style.css?v=106" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#f3f6fa" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -43,46 +43,6 @@
 <!-- 설정 화면 -->
 <section id="setup" class="card">
   <p id="bridgeMessage" role="status" hidden></p>
-  <section class="brief" id="briefing" aria-labelledby="briefTitle">
-    <div class="today-head"><h2 id="briefTitle">오늘의 MedKOS</h2><a href="whatsnew.html">새 자료 전체</a></div>
-    <div id="briefAlert" role="alert" hidden></div>
-    <p id="briefCounts" aria-live="polite">새 자료 확인 중…</p>
-    <div class="today-actions">
-      <button id="briefOpen" type="button" class="primary">5분 브리핑</button>
-      <button id="briefStart" type="button">오늘의 학습 시작</button>
-      <a href="research.html">연구 업데이트</a>
-    </div>
-    <div class="brief-tools">
-      <details><summary>관심 주제 구독</summary>
-        <form id="subForm" class="today-actions">
-          <input aria-label="진료과, 주제, 자유 키워드" id="subText" list="subTopics" maxlength="80" required placeholder="진료과 · 키워드">
-          <datalist id="subTopics"></datalist><button>등록</button>
-        </form>
-        <div id="subList" class="today-actions"></div><small role="status" id="subMessage"></small>
-      </details>
-      <div id="pipelineHealth"></div>
-    </div>
-    <details id="briefPins" hidden><summary></summary><ul class="brief-list"></ul></details>
-    <details id="briefWeekly" hidden><summary></summary><ul class="brief-list"></ul><a href="whatsnew.html">모두 보기</a></details>
-    <dialog class="mk-dialog" id="briefDialog" aria-labelledby="briefHeading">
-      <form method="dialog" class="today-head"><h2 id="briefHeading">먼저 볼 자료 5개</h2><button>닫기</button></form>
-      <p id="briefEmpty">새로 확인할 자료가 없습니다.</p>
-      <ol class="brief-list" id="briefList"></ol>
-      <a href="whatsnew.html">전체 보기 및 읽음 표시</a>
-    </dialog>
-  </section>
-  <section class="brief" id="sessions">
-    <h2>▶ 이어서 풀기</h2>
-    <div class="today-actions" id="sessionList"></div>
-    <details><summary>세션 · 연구 기록 전체 백업 및 복구</summary>
-      <p>세션, 구독, 연구 공백, 논문 읽기 기록을 포함합니다. JSON은 암호화되지 않으므로 비공개로 보관하세요. 학습 사건과 필기는 기존 내보내기를 이용하세요.</p>
-      <button id="saveBackup">JSON 내보내기</button>
-      <label>미리보기 <input id="backupFile" type="file" accept=".json"></label>
-      <p id="backupMessage" role="status"></p>
-      <button id="restoreBackup" disabled>네 종류의 기록을 백업으로 교체</button>
-    </details>
-  </section>
-  <section id="clerkship" class="brief" hidden></section>
   <div id="todayBox" class="today">
     <div class="today-head">
       <h2>오늘의 학습</h2>
@@ -109,7 +69,6 @@
       <input type="checkbox" id="todayKeep"> 오래 전(60일↑) 맞힌 문항도 조금씩 다시 확인
     </label>
   </div>
-  <div id="extTracks" class="ext-tracks" aria-label="AI 기초 실험실 · 유전체학 · 구조화학 · 3D 아틀라스 · 논문 준비 바로가기"></div>
   <p class="setup-sub">직접 골라 풀기</p>
   <div class="row deckrow">
     <label id="deckLabel">종목</label>
@@ -197,6 +156,47 @@
     <summary id="qlistSum" class="muted">문항 목록 보기</summary>
     <div id="qlistBody"></div>
   </details>
+  <section class="brief" id="sessions">
+    <h2>▶ 이어서 풀기</h2>
+    <div class="today-actions" id="sessionList"></div>
+    <details><summary>세션 · 연구 기록 전체 백업 및 복구</summary>
+      <p>세션, 구독, 연구 공백, 논문 읽기 기록을 포함합니다. JSON은 암호화되지 않으므로 비공개로 보관하세요. 학습 사건과 필기는 기존 내보내기를 이용하세요.</p>
+      <button id="saveBackup">JSON 내보내기</button>
+      <label>미리보기 <input id="backupFile" type="file" accept=".json"></label>
+      <p id="backupMessage" role="status"></p>
+      <button id="restoreBackup" disabled>네 종류의 기록을 백업으로 교체</button>
+    </details>
+  </section>
+  <section id="clerkship" class="brief" hidden></section>
+  <div id="extTracks" class="ext-tracks" aria-label="AI 기초 실험실 · 유전체학 · 구조화학 · 3D 아틀라스 · 논문 준비 바로가기"></div>
+  <section class="brief" id="briefing" aria-labelledby="briefTitle">
+    <div class="today-head"><h2 id="briefTitle">오늘의 MedKOS</h2><a href="whatsnew.html">새 자료 전체</a></div>
+    <div id="briefAlert" role="alert" hidden></div>
+    <p id="briefCounts" aria-live="polite">새 자료 확인 중…</p>
+    <div class="today-actions">
+      <button id="briefOpen" type="button" class="primary">5분 브리핑</button>
+      <button id="briefStart" type="button">오늘의 학습 시작</button>
+      <a href="research.html">연구 업데이트</a>
+    </div>
+    <div class="brief-tools">
+      <details><summary>관심 주제 구독</summary>
+        <form id="subForm" class="today-actions">
+          <input aria-label="진료과, 주제, 자유 키워드" id="subText" list="subTopics" maxlength="80" required placeholder="진료과 · 키워드">
+          <datalist id="subTopics"></datalist><button>등록</button>
+        </form>
+        <div id="subList" class="today-actions"></div><small role="status" id="subMessage"></small>
+      </details>
+      <div id="pipelineHealth"></div>
+    </div>
+    <details id="briefPins" hidden><summary></summary><ul class="brief-list"></ul></details>
+    <details id="briefWeekly" hidden><summary></summary><ul class="brief-list"></ul><a href="whatsnew.html">모두 보기</a></details>
+    <dialog class="mk-dialog" id="briefDialog" aria-labelledby="briefHeading">
+      <form method="dialog" class="today-head"><h2 id="briefHeading">먼저 볼 자료 5개</h2><button>닫기</button></form>
+      <p id="briefEmpty">새로 확인할 자료가 없습니다.</p>
+      <ol class="brief-list" id="briefList"></ol>
+      <a href="whatsnew.html">전체 보기 및 읽음 표시</a>
+    </dialog>
+  </section>
   <div id="syncNeedKey" class="syncwarn hidden" role="alert">
     <p id="syncNeedKeyText"></p>
     <button id="syncNeedKeyBtn" class="small">동기화 키 넣기</button>
@@ -332,7 +332,7 @@
 </footer>
 
 <script src="questions.js"></script>
-<script src="bundles.js?v=105"></script>
+<script src="bundles.js?v=106"></script>
 <script src="q/manifest.js"></script>
 <script>
 /* 문항 · 정리본 번들 — 조각(docs/q/, 문항은 달별 · 정리본은 과별)으로 읽는다(2026-12-09 pipelines/web_chunks.py).
@@ -358,24 +358,24 @@
 <script src="atlas3d-lesions.js"></script>
 <!-- 앱 코드는 ?v=<sw.js VERSION 번호> 로 부른다(2026-11-02) — GitHub Pages 는 파일마다 10분(max-age=600) 따로 캐시해서
      배포 직후 새 index.html 이 옛 app.js 와 만나 첫 화면이 멈췄다. app.js·learn.js·style.css 등을 고치면 sw.js VERSION 과 함께 올린다. -->
-<script src="zoom.js?v=105"></script>
-<script src="analytics.js?v=105"></script>
-<script src="weekly.js?v=105"></script>
-<script src="synckey.js?v=105"></script>
-<script src="sessions.js?v=105"></script>
-<script src="tracks-sync.js?v=105"></script>
-<script src="learn-store.js?v=105"></script>
+<script src="zoom.js?v=106"></script>
+<script src="analytics.js?v=106"></script>
+<script src="weekly.js?v=106"></script>
+<script src="synckey.js?v=106"></script>
+<script src="sessions.js?v=106"></script>
+<script src="tracks-sync.js?v=106"></script>
+<script src="learn-store.js?v=106"></script>
 <script src="knowledge-changes.js"></script>
-<script src="learn.js?v=105"></script>
-<script src="features.js?v=105"></script>
-<script src="constellation-research.js?v=105"></script>
+<script src="learn.js?v=106"></script>
+<script src="features.js?v=106"></script>
+<script src="constellation-research.js?v=106"></script>
 <script src="whatsnew-index.js"></script>
-<script src="whatsnew-app.js?v=105"></script>
+<script src="whatsnew-app.js?v=106"></script>
 <script src="evidence-audit.js"></script>
-<script src="briefing.js?v=105"></script>
-<script src="clerkship.js?v=105"></script>
-<script src="app.js?v=105"></script>
-<script src="ink.js?v=105"></script>
-<script src="pwa.js?v=105"></script>
+<script src="briefing.js?v=106"></script>
+<script src="clerkship.js?v=106"></script>
+<script src="app.js?v=106"></script>
+<script src="ink.js?v=106"></script>
+<script src="pwa.js?v=106"></script>
 </body>
 </html>
