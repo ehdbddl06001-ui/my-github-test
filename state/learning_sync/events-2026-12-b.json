@@ -22,5 +22,7 @@
 {"kind":"check","objective":"cn.peds.febrile-uti.imaging-workup","idx":0,"result":"ok","phase":"immediate","eid":"pc-6cgqx4-mxsngbot-a0mhx","t":"2026-12-18T07:11:12.941Z","day":"2026-12-18","device":"pc-6cgqx4"},
 {"kind":"check","objective":"cn.peds.febrile-uti.imaging-workup","idx":1,"result":"ok","phase":"immediate","eid":"pc-6cgqx4-mxsngg3i-eki0z","t":"2026-12-18T07:11:18.654Z","day":"2026-12-18","device":"pc-6cgqx4"},
 {"kind":"check","objective":"cn.peds.febrile-uti.imaging-workup","idx":4,"result":"ok","phase":"immediate","eid":"pc-6cgqx4-mxsnhqt0-29qp5","t":"2026-12-18T07:12:19.188Z","day":"2026-12-18","device":"pc-6cgqx4"},
-{"kind":"check","objective":"cn.peds.febrile-uti.imaging-workup","idx":3,"result":"ok","phase":"immediate","eid":"pc-6cgqx4-mxsnnquq-4bsy7","t":"2026-12-18T07:16:59.186Z","day":"2026-12-18","device":"pc-6cgqx4"}
+{"kind":"check","objective":"cn.peds.febrile-uti.imaging-workup","idx":3,"result":"ok","phase":"immediate","eid":"pc-6cgqx4-mxsnnquq-4bsy7","t":"2026-12-18T07:16:59.186Z","day":"2026-12-18","device":"pc-6cgqx4"},
+{"kind":"check","objective":"cn.peds.febrile-uti.imaging-workup","idx":2,"result":"ok","phase":"immediate","eid":"pc-6cgqx4-mxsnqsj4-sf4qr","t":"2026-12-18T07:19:21.328Z","day":"2026-12-18","device":"pc-6cgqx4"},
+{"kind":"answer","mode":"variant","qid":"cn.peds.febrile-uti.imaging-workup#v1","objective":"cn.peds.febrile-uti.imaging-workup","chosen":"B","correct":"B","ok":true,"chosenText":"배뇨방광요도조영술을 계획한다","answerText":"배뇨방광요도조영술을 계획한다","phase":"immediate","ms":16666,"eid":"pc-6cgqx4-mxsnr9za-7ytib","t":"2026-12-18T07:19:43.942Z","day":"2026-12-18","device":"pc-6cgqx4"}
 ]}
