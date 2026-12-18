@@ -559,6 +559,8 @@ var MEDKOS_CZ_RESEARCH = (function () {
       if (n.id === c && one.edge.kind === "fact") direct = {ids:[a,c], steps:[one.edge]};
       last.filter(function (two) { return n.id === two.node.id; }).forEach(function (two) {
         if (one.edge.kind === "fact" && two.edge.kind === "fact") {
+          // 글자 유사도(rel "sim")는 기록된 연결이 아니다 — 중점 판정에서 뺀다(export_constellation_web.paper_bridge_analysis 와 같은 규칙).
+          if (one.edge.rel === "sim" || two.edge.rel === "sim") return;
           if (["basic","concept","structbio","genomics"].includes(n.kind) ||
               n.kind === "paper" && (n.landmark || n.studyType === "review")) hubs.push(via(one,two));
         } else if (["lens","reasoning"].includes(n.kind) ||

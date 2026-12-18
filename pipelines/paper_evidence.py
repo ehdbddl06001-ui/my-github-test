@@ -14,11 +14,51 @@ STUDY_CUES = [(name, re.compile(r"\b(?:" + pattern + r")\b", re.I)) for name, pa
 )]
 
 
+# ── 설계 판정 순서(2026-12-18 고침) ────────────────────────────────────────────────────────────────
+# 전에는 등급 높은 낱말부터 「제목 → 초록」을 한꺼번에 봐서, 초록에 guideline 한 낱말("according to current
+# guidelines")만 있어도 증례 보고 · 코호트 · 무작위 시험이 최상위 「지침」이 됐다(지침 226편 중 65편).
+#   1) 제목이 스스로 밝힌 설계가 먼저다. 증례 보고 · 증례 모음은 근거 단계를 매기지 않는다(other).
+#   2) 지침은 그 문서가 지침일 때만: 제목이 밝히거나, 초록이 "this guideline · these guidelines" 처럼 자기를 가리킬 때.
+#      guideline-directed therapy · adherence to guidelines 같은 수식 · 대상 표현은 지침이 아니다.
+#   3) 나머지 설계는 제목에 없으면 초록의 표지를 본다(전과 같음).
+_SEP = r"[\s‐‑–-]"
+_G_WORD = (r"(?:guidelines?|consensus (?:statements?|reports?|documents?|recommendations?|conference|definitions?)|"
+           r"practice (?:recommendations?|parameters?)|position (?:statements?|papers?)|scientific statements?|"
+           r"expert consensus|(?:treatment|clinical|practice|interim) guidance|guidance (?:documents?|statements?)|"
+           r"controversies conference)")
+_G_TITLE = re.compile(
+    r"(?<!adherence to )(?<!compliance with )(?<!according to )(?<!concordance with )(?<!versus )(?<!beyond )"
+    r"\b" + _G_WORD + r"\b(?!" + _SEP + r"(?:directed|recommended|based|concordant|guided|adherent|defined|indicated|"
+    r"adherence|concordance|compliance|implementation|awareness|discordan\w*)\b)"
+    # 낱말 guideline 없이 기관이 낸 권고문 — "recommendations of the ACIP", "report of the Joint National Committee",
+    # "consensus of the … Subcommittee", NCCN 판("Version 1.2019").
+    r"|\brecommendations (?:of|from|by) the\b|^recommendations for\b"
+    r"|\breport of the (?:\w+ ){0,6}?(?:committee|task force|panel|working group|commission)\b"
+    r"|\bconsensus of the\b|\bversion \d+\.\d{4}\b", re.I)
+_G_SELF = re.compile(
+    r"\b(?:this|these|the present)\s+(?:(?:updated?|revised|new|clinical|practice|evidence" + _SEP + r"based|joint|"
+    r"international|consensus|focused|executive)\s+){0,3}" + _G_WORD + r"\b"
+    r"|\b(?:guidelines?|writing|consensus) (?:panel|committee|development group|task force)\b"
+    r"|\btask force (?:recommends?|suggests?|developed|was convened)\b", re.I)
+_CASE_REPORT = re.compile(r"\bcase" + _SEP + r"+(?:reports?|series)\b|\ba (?:rare |unusual )?case of\b|:\s*a case\b", re.I)
+
+
 def study_design(title: str, abstract: str) -> tuple[str, str]:
+    title, abstract = title or "", abstract or ""
+    if _CASE_REPORT.search(title):
+        return "other", ""
+    hits = {}
     for name, pattern in STUDY_CUES:
-        for text in (title, abstract):
-            if m := pattern.search(text or ""):
-                return name, m.group()
+        if m := (_G_TITLE if name == "guideline" else pattern).search(title):
+            hits[name] = m.group()
+    if "meta" in hits:      # 「지침을 모은 체계적 문헌고찰」은 문헌고찰이다
+        return "meta", hits["meta"]
+    for name, _ in STUDY_CUES:
+        if name in hits:
+            return name, hits[name]
+    for name, pattern in STUDY_CUES:
+        if m := (_G_SELF if name == "guideline" else pattern).search(abstract):
+            return name, m.group()
     return "other", ""
 
 

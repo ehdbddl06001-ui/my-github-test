@@ -3,6 +3,8 @@
 이 문서는 **v103 (`docs/twin-pkpd.js`)** 약물유전 PK/PD 미니 트윈 시뮬레이터의 의학적·수리적 기준을 고정하기 위한 참조 사양이다.
 `schemas/digital_twin_rules.md` 와 `schemas/twin_state.schema.json` 을 따른다.
 
+> **구현 상태(2026-12-18)** — 이 사양은 **아직 `docs/twin-pkpd.js` 에 구현되지 않았다.** 지금 시뮬레이터는 무차원 노출을 쓰는 1구획 교육용 대리 모형이고, 화면 단위도 `INR 눈금` · `mcg/mL 눈금`(합성 눈금)이다. 이 문서에서 반영된 것은 §3.3 의 와파린 효과 지연(일차 지연 τ = 60 h) 하나다. §2 의 Goti 2구획 식 · `AUC24`, §3 의 IWPC 용량식, 검증 케이스 V1~V3 · W1~W3 는 시험으로 고정돼 있지 않다. 구현할 때는 ① 계수를 1차 원문과 사람이 대조하고 ② 검증 케이스를 `pipelines/test_pkpd_twin.py` 에 넣은 뒤 ③ 단위를 실제 단위로 되돌린다. 지시서 `prompts/upgrade_14_v103_pkpd_minitwin.md` 의 정정 블록과 같이 본다.
+
 ---
 
 ## 1. 목적 및 안전 경계

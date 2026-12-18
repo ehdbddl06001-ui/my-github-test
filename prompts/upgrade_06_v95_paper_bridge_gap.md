@@ -35,8 +35,10 @@
    - `gapTension` (0~100): 의미 근접도(`sim`), 그래프 단절/이격도(`graphHops`), 타과목 교차 보너스(`1.25x` when `topicA != topicC`) 를 결합해 결정론적 점수를 산출한다.
 3. **3단계 중점 브리지 분류 및 번들 출력 (`discoveries` 확장)**:
    - **`verified_bridge`**: `fact` 그래프상 A와 C를 2-hop으로 잇는 공통 중점 노드(`basic`, `concept`, `structbio`, `genomics`, 또는 `landmark`/리뷰 `paper`)가 존재 → `discoveries.bridgeHubs[]` 로 집계(매개 쌍 수, 연결 분과 목록, 매개 중심성 proxy 포함).
+     - **정정(2026-12-18)**: 공통 중점은 **기록된 연결**(`related` · `link` · `root` 등)로만 판정한다. 글자 유사도 엣지(`rel: "sim"`)는 `fact` 여도 중점 판정에서 뺀다 — 처음 구현은 이 줄을 글자대로 따라 「A 와 비슷한 B 가 C 와도 비슷하다」를 중점으로 세었고, 1,168쌍 중 1,081쌍이 유사도뿐이었다. 그래프 거리(`graphHops`) BFS 는 전처럼 `sim` 도 따라간다. 화면 이름도 「확증 브리지」가 아니라 **「기록된 브리지」** 다(두 결과가 서로를 뒷받침한다는 뜻이 아니므로).
    - **`hypothesis_bridge`**: `fact` 중점 노드는 없으나 `hypothesis` 이웃(`principle`, `reasoning`, `lens`) 또는 공유 핵심 개념어 2개 이상이 존재 → `discoveries.hypothesisBridges[]` 로 기록(검증 필요 항목 표시, `fact` 엣지 삽입 금지).
    - **`research_gap` (연결점 부재)**: 위 두 단계에서 유효한 연결점이 없는 고긴장 논문 쌍 → 상위 60개까지 결정론적으로 정렬해 `discoveries.researchGaps[]` 에 수록:
+     - **정정(2026-12-18)**: 견줄 글이 있는 논문끼리만 공백 후보로 삼는다. 초록이 없거나 한 줄인 카드(200자 미만)와 철회 · 정정 공지는 뺀다(`thin_papers`) — 제목 낱말 하나로 유사도가 1.00 이 되어, 처음 구현의 공백 60쌍 중 54쌍이 초록 없는 카드였다. 지침 · 종설끼리의 쌍도 연구 공백이 아니다. 상한 60은 그대로지만 조건에 맞는 쌍이 적으면 60개를 채우지 않는다.
      - 필드: `{ gapId, a, c, sim, graphHops, crossTopic, score, sharedTerms, disconnectReasons, suspectedAxis, pubmedQuery, openalexQuery, relatedNotes }`
    - 전체 `docs/constellation.js` 크기가 2.5 MB 이하로 유지되도록 간결하게 직렬화한다.
 4. **고정 픽스처 회귀 테스트 (`pipelines/test_constellation.py`)**:
@@ -53,7 +55,7 @@
    - `buildGapSourcePack(index, gap, userNote)`: Gap 객체와 저장소 인덱스로부터 두 Anchor 논문의 메타데이터(DOI/PMID/연도/제목), 단절 사유, 관련 정리본, 검색 쿼리, 연구 질문 초안을 조립.
    - `gapPackToMarkdown(pack)`: `content/reasoning/rs-YYYY-NNNN.md` 및 `content/ailab/paper-prep/*.md` 양식과 호환되는 구조화된 Markdown 연구 소스로 직렬화.
 2. **성좌 UI 브리지·공백 뷰 (`docs/constellation-app.js`, `docs/constellation-3d.js`, `docs/constellation.css`)**:
-   - 필터 토글 추가: `[전체] [확증 브리지] [가설 브리지] [연구 공백(Gap)] [타과목 교차만]`.
+   - 필터 토글 추가: `[전체] [기록된 브리지] [가설 브리지] [연구 공백(Gap)] [타과목 교차만]`.
    - 두 논문 또는 Gap/Bridge 항목 선택 시 연결 패널과 3D 강조 렌더링:
      - `verified_bridge`: `Paper A ──▶ [중점 허브 B] ──▶ Paper C` (실선 강조 + 매개 근거 `why`)
      - `hypothesis_bridge`: `Paper A - - ▶ [가설 B?] - - ▶ Paper C` (점선 강조 + 원문 검증 체크리스트)

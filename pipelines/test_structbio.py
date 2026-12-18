@@ -749,6 +749,25 @@ class Contract(unittest.TestCase):
         with self.assertRaises(F.FetchError):
             F.channel_annotations(ref,"KCNH2","Q12809","AA")
 
+    def test_channel_structures_prefer_coverage_over_id_order(self):
+        """알파벳순 앞 2개를 고르던 때는 조각 구조가 잡혔다(KCNH2 → 1BYW N말단 도메인 · 1UJL 펩타이드)."""
+        seq = "G" * 100
+        def xref(pid, chains, method="X-ray", res="-"):
+            return dict(database="PDB", id=pid, properties=[dict(key="Method", value=method),
+                        dict(key="Resolution", value=res), dict(key="Chains", value=chains)])
+        ref = dict(primaryAccession="Q12809", genes=[dict(geneName=dict(value="KCNH2"))], sequence=dict(value=seq),
+                   features=[], uniProtKBCrossReferences=[
+                       xref("1AAA", "A=1-20", res="1.50 A"), xref("1BBB", "A=30-40", method="NMR"),
+                       xref("5ZZZ", "A/B/C/D=1-95", method="EM", res="3.80 A"),
+                       xref("6YYY", "A=1-60, B=41-95", method="EM", res="3.10 A"),
+                       xref("7XXX", "A=1-95", method="EM"), dict(database="PDB", id="bad id"),
+                       dict(database="AlphaFoldDB", id="Q12809")])
+        self.assertEqual(F.channel_annotations(ref, "KCNH2", "Q12809", seq)[1], ["6YYY", "5ZZZ"])
+        self.assertEqual(F.pdb_rank(xref("9AAA", "A=90-250"), 100), (-11, 1, 0.0))   # 서열 밖 범위는 세지 않는다
+        self.assertEqual(F.pdb_rank(dict(id="9BBB"), 100), (0, 1, 0.0))              # 범위가 없으면 맨 뒤
+        ref["uniProtKBCrossReferences"] = [xref("2BBB", "A=1-9"), xref("1CCC", "A=1-9")]
+        self.assertEqual(F.channel_annotations(ref, "KCNH2", "Q12809", seq)[1], ["1CCC", "2BBB"])  # 같으면 ID 순
+
     def test_target_without_cache_is_reported(self):
         errs = self._errs(assets={})
         self.assertTrue(any("구조 캐시" in e and "toy" in e for e in errs), errs)

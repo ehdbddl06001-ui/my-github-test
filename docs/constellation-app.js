@@ -1364,7 +1364,7 @@
   });
 
   var bridgeLab = document.getElementById("czBridgeLab"), bridgeKind = "all", bridgeOffset = 0;
-  var bridgeNames = {all:"전체",verified_bridge:"확증 브리지",hypothesis_bridge:"가설 브리지",research_gap:"연구 공백(Gap)"};
+  var bridgeNames = {all:"전체",verified_bridge:"기록된 브리지",hypothesis_bridge:"가설 브리지",research_gap:"연구 공백(Gap)"};
   var bridgeA = document.getElementById("czPaperA"), bridgeC = document.getElementById("czPaperC");
   var bridgeRows = [], bridgeList = document.getElementById("czBridgeList");
   function listBridges() {
@@ -1435,7 +1435,8 @@
       html += '<p>현재 저장소 기준 · ' + esc(p.gap.disconnectReasons.join(" · ")) + '</p>' +
         '<a href="research.html?gap=' + encodeURIComponent(p.gap.gapId) + '#gapDesk">📌 연구 공백 소스로 정리/저장</a>';
     } else if (p.kind === "verified_bridge") {
-      html += '<p>저장소 연결 근거 · ' + route.steps.map(function (s) { return esc(s.why || s.rel); }).join(" → ") + '</p>';
+      html += '<p class="cz-meta">두 논문이 같은 카드에 연결돼 있다는 기록입니다. 두 결과가 서로를 뒷받침한다는 뜻은 아닙니다.</p>' +
+        '<p>저장소 연결 근거 · ' + route.steps.map(function (s) { return esc(s.why || s.rel); }).join(" → ") + '</p>';
       if (p.hubs.length > 1) html += '<p>다른 중점 · ' + p.hubs.slice(1).map(function (n) { return esc(n.title); }).join(" · ") + '</p>';
     } else {
       html += '<p>원문 대조 대기 · 공통 단서 ' + esc(p.sharedTerms.join(" · ")) + '</p>' +
