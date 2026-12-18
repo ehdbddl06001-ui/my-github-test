@@ -17,6 +17,13 @@ const MEDKOS_PKPD = (() => {
 
   // Arbitrary, dimensionless exposures. No clinical doses or CPIC dosing coefficients.
   // A(t+dt) = (A(t) + pulse) exp(-k dt). Sample just BEFORE a scheduled pulse.
+  //
+  // 와파린의 효과는 노출을 바로 따라가지 않는다 — 이미 만들어진 응고인자가 반감기대로 줄어야 INR 이 오른다.
+  // 그래서 효과에 일차 지연(τ = 60 h, schemas/pkpd_reference_models.md §3.3 의 48–72 h 가운데)을 둔다.
+  // 지연이 없던 첫 구현은 첫 노출 24시간 뒤 1.78 을 냈다(2026-12-18 고침: 1일 1.30 · 3일 1.83 · 7일 2.31).
+  // 세로축은 INR · mcg/mL 를 흉내 낸 합성 눈금이다. 실제 수치가 아니므로 단위 문자열에 「눈금」을 붙인다.
+  // 표준 집단약동학 모형(Goti 2018 · IWPC 2009)은 아직 구현하지 않았다 — 같은 기준 문서의 「구현 상태」 참고.
+  const WARFARIN_LAG_H = 60;
   function exposure(x) {
     const war = x.drug === "warfarin";
     const interval = war ? 24 : x.interval;
@@ -24,11 +31,11 @@ const MEDKOS_PKPD = (() => {
       * (x.interaction ? .7 : 1) * Math.exp((50-x.age)/180) :
       Math.log(2)/8 * (x.egfr/90) * Math.pow(70/x.weight,.25);
     const sensitivity = x.vkorc1 === "sensitive" ? 1.4 : 1;
-    const values = [];
-    let amount = 0;
+    const values = [], lag = 1 - Math.exp(-1/WARFARIN_LAG_H);
+    let amount = 0, effect = 0;
     for (let hour=0; hour <= (war ? 240 : 96); hour++) {
       if (!war || hour % 24 === 0) {
-        const response = war ? sensitivity * 2.4 * amount/(1.3+amount) : amount;
+        const response = war ? effect : amount;
         // Relative error at low concentrations prevents clipping the prior
         // band at zero. The pre-exposure concentration at t=0 is fixed.
         const noise = war ? .15 : Math.min(1.2,.20*response);
@@ -36,8 +43,9 @@ const MEDKOS_PKPD = (() => {
       }
       if (hour % interval === 0) amount += (war ? 1 : 20) * 70/x.weight;
       amount *= Math.exp(-elimination);
+      if (war) effect += (sensitivity * 2.4 * amount/(1.3+amount) - effect) * lag;
     }
-    return { values, baseline:war ? 1 : 0, unit:war ? "INR" : "mcg/mL" };
+    return { values, baseline:war ? 1 : 0, unit:war ? "INR 눈금" : "mcg/mL 눈금" };
   }
 
   // Latent response scale ~ N(1, .24²), independent observation noise conditional on exposure.

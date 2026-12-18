@@ -451,9 +451,28 @@ def channel_annotations(record, gene, accession, seq):
         if not 1 <= a <= b <= len(seq):
             raise FetchError(f"{gene}: 도메인 범위 오류")
         domains.append({"start": a, "end": b, "domain": label})
-    pdbs = sorted({r["id"] for r in record.get("uniProtKBCrossReferences", [])
-                   if r.get("database") == "PDB" and PDB_RE.fullmatch(r.get("id", ""))})
-    return domains, pdbs[:2]
+    refs = {r["id"]: r for r in record.get("uniProtKBCrossReferences", [])
+            if r.get("database") == "PDB" and PDB_RE.fullmatch(r.get("id", ""))}
+    return domains, sorted(refs, key=lambda i: pdb_rank(refs[i], len(seq)) + (i,))[:PDB_PICKS]
+
+
+PDB_PICKS = 2
+_CHAIN_SPAN = re.compile(r"=(\d+)-(\d+)")
+_RESOLUTION = re.compile(r"(\d+(?:\.\d+)?)\s*A\b")
+
+
+def pdb_rank(ref: dict[str, Any], length: int) -> tuple[int, int, float]:
+    """UniProt 의 PDB 교차참조 한 줄 → 정렬 열쇠. 단백질을 넓게 덮는 구조가 먼저, 같으면 해상도가 좋은 것.
+
+    전에는 ID 알파벳순 앞 2개를 골라 조각 구조가 잡혔다(2026-12-18 실측: KCNH2 → 1BYW N말단 도메인 · 1UJL 연결 고리
+    펩타이드, SCN5A → 2KBI · 2L53 C말단 조각). UniProt 이 적어 둔 범위("A/B=1-393")만 쓴다 — 구조 파일을 열어 보지 않는다.
+    """
+    props = {p.get("key"): str(p.get("value") or "") for p in ref.get("properties") or []}
+    covered: set[int] = set()
+    for a, b in _CHAIN_SPAN.findall(props.get("Chains", "")):
+        covered.update(range(max(1, int(a)), min(length, int(b)) + 1))
+    res = _RESOLUTION.match(props.get("Resolution", ""))
+    return (-len(covered), 0 if res else 1, float(res.group(1)) if res else 0.0)
 
 def build_target(key: str, t: dict[str, Any], get: Callable[[str], bytes], today: str) -> dict[str, dict[str, Any]]:
     """표적 하나 → { 파일 이름: 캐시 }. 무엇이든 어긋나면 FetchError — 부르는 쪽이 기존 캐시를 그대로 둔다."""

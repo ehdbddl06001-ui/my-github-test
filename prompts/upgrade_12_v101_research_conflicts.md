@@ -31,6 +31,7 @@
    - 기존 비교표 컬럼을 확장해 연구 대상(Population), 연구 설계(Design), 주요 결과(Outcome), 한계 단서(Limitations cue), 통계 수치 발췌(`statCue`), PMID/DOI 를 결정론적으로 정리한다(추측 금지, 미기재 항목은 `"—"`).
 2. **상반된 근거 후보 탐지기 (`detect_conflicting_evidence` in `pipelines/export_constellation_web.py`)**:
    - 유사 주제/핵심어 겹침이 높은 논문 쌍 가운데 제목·초록에 상반된 방향성 단서(예: benefit/reduction/effective vs no benefit/null/increased risk/inferior)가 나타나는 쌍을 결정론적으로 탐지한다.
+   - **정정(2026-12-18)**: 방향 단서는 제목 · 초록 전체가 아니라 **초록의 결론 구간**(`Conclusion(s):` 표지 뒤, 없으면 마지막 두 문장)에서만 찾는다. 지침 · 종설(여러 결과를 모은 문서)은 대상에서 빼고, 판 · 연도만 다른 같은 문서끼리도 뺀다. `reduced ejection fraction` 같은 병명과 `non-inferior` 는 방향 단서가 아니다. 처음 구현은 이 줄을 글자대로 따라 배경 문장의 낱말로 방향을 정했고, 후보 1위가 같은 지침의 2016 · 2021판이었다.
    - 출력은 반드시 `discoveries.conflictCandidates[]` 에 `kind: "hypothesis"`, `verification_status: "needs_fulltext_review"` 로만 기록한다.
    - 성좌·연구 UI에서 두 논문의 연구 대상·설계·관찰기간·평가지표 차이를 나란히 비교하고 "원문 대조 필요" 배지를 표시한다.
 3. **고정 픽스처 테스트 (`pipelines/test_constellation.py`, `pipelines/test_research.py`)**:
