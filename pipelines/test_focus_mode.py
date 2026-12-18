@@ -314,11 +314,37 @@ const nodes=[{id:'x',topic:'A',kind:'concept'},{id:'y',topic:'Anatomy',kind:'bas
 const resources=clerkshipResources('A',{nodes,edges:[{a:'x',b:'y',kind:'hypothesis',rel:'link'}]},s=>s);
 console.log(JSON.stringify({p,md,count:resources.basics.length}));
 """)
+        need(result)
         self.assertEqual(result["p"]["department"], "A")
         self.assertTrue(result["p"]["oralPrepEnabled"])
         self.assertIn("2문항 · 정답률 50%", result["md"])
         self.assertIn("- x", result["md"])
         self.assertEqual(result["count"], 0)
+
+    def test_notes_survive_the_rotation(self):
+        """실습 메모 — 기간이 끝나도 보이고 리포트에 실린다 · 메모가 달린 기간은 묻고 지운다(2026-12-18)."""
+        src = (ROOT / "docs/clerkship.js").read_text(encoding="utf-8")
+        render = src[src.index("  function render() {"):]
+        ended = render[render.index("if (expired) {"):render.index("continue;")]
+        self.assertIn("memo(kept,p,dept", ended, "종료된 기간에도 메모 칸을 그린다")
+        self.assertIn("buildClerkshipSummaryMd(p,LEARN.load(),subjects,titles,noteOf(p.id))", src, "리포트에 메모를 싣는다")
+        self.assertRegex(src, r"return \{render,buildClerkshipSummaryMd,noteOf,notedPeriods,dropNotes\};")
+        app = (ROOT / "docs/app.js").read_text(encoding="utf-8")
+        edit = app[app.index("function renderFocusEdit() {"):app.index("function renderExtTracks() {")]
+        self.assertEqual(edit.count("dropFocusOk("), 2, "하나 지우기 · 지난 기간 지우기 둘 다 묻는다")
+        self.assertNotRegex(edit, r'\$\("fePast"\)\.onclick = \(\) => \{ saveFocus', "묻기 전에 지우지 않는다")
+        ok = app[app.index("function dropFocusOk(gone) {"):app.index("// 일정 편집 칸")]
+        self.assertLess(ok.index("confirm("), ok.index("dropNotes("), "확인한 뒤에만 메모를 지운다")
+        core = src.split("/* <clerkship-core> */")[1].split("/* </clerkship-core> */")[0]
+        out = run_js(core + """
+const p={subject:'A',department:'A',from:'2026-01-02',to:'2026-01-03'};
+console.log(JSON.stringify({plain:buildClerkshipSummaryMd(p,[],{}), blank:buildClerkshipSummaryMd(p,[],{},{},'  \\n'),
+  noted:buildClerkshipSummaryMd(p,[],{},{},' 회진 때 물어본 것\\n둘째 줄 ')}));
+""")
+        need(out)
+        self.assertEqual(out["plain"], out["blank"], "메모가 없으면 리포트는 전과 같다")
+        self.assertNotIn("개인 메모", out["plain"])
+        self.assertTrue(out["noted"].endswith("## 개인 메모\n회진 때 물어본 것\n둘째 줄"))
 
 
 if __name__ == "__main__":

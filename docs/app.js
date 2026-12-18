@@ -1133,6 +1133,16 @@ function startFocusUnsolved(subj) {
   startQuiz();
 }
 let FOCUS_EDIT_OPEN = false;
+// 실습 메모가 달린 기간을 지울 때는 먼저 묻는다(2026-12-18) — 메모는 기간에 붙어 있어, 기간을 지우면 다시 볼 길이 없다.
+// 계속하면 메모도 같이 지운다(안 보이는 글이 기기에 남지 않게).
+function dropFocusOk(gone) {
+  const noted = window.MEDKOS_CLERKSHIP ? MEDKOS_CLERKSHIP.notedPeriods(gone) : [];
+  if (!noted.length) return true;
+  if (!confirm(`실습 메모가 있는 기간 ${noted.length}개(${noted.map(focusName).join(" · ")})를 지웁니다.\n`
+      + "메모도 함께 지워지고 되돌릴 수 없습니다. 남기려면 먼저 「실습 리포트 내보내기 (.md)」로 받아 두세요.\n\n지울까요?")) return false;
+  MEDKOS_CLERKSHIP.dropNotes(noted.map((p) => p.id));
+  return true;
+}
 // 일정 편집 칸 — 과목 · 시작 · 끝 · 이름표 → 추가, 지금 · 앞으로 올 기간 목록(삭제), 지난 기간 지우기
 function renderFocusEdit() {
   const box = $("focusEdit");
@@ -1171,9 +1181,13 @@ function renderFocusEdit() {
     changed();
   };
   box.querySelectorAll("button[data-fe-del]").forEach((b) => {
-    b.onclick = () => { const id = b.getAttribute("data-fe-del"); saveFocus(periods.filter((p) => p.id !== id)); changed(); };
+    b.onclick = () => {
+      const id = b.getAttribute("data-fe-del");
+      if (!dropFocusOk(periods.filter((p) => p.id === id))) return;
+      saveFocus(periods.filter((p) => p.id !== id)); changed();
+    };
   });
-  if ($("fePast")) $("fePast").onclick = () => { saveFocus(cur); changed(); };
+  if ($("fePast")) $("fePast").onclick = () => { if (!dropFocusOk(periods.filter((p) => p.to < day))) return; saveFocus(cur); changed(); };
   $("feClose").onclick = () => { FOCUS_EDIT_OPEN = false; renderFocusEdit(); renderTodayFocus(); };
 }
 function renderExtTracks() {

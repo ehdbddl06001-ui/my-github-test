@@ -19,6 +19,10 @@ var MEDKOS_SESSIONS = (() => {
       Array.isArray(p.answers) && p.answers.length <= p.ids.length &&
       p.answers.every(v => v == null || Number.isInteger(v) && v >= 0 && v < 100);
   }
+  // 저장된 기록(record: {at,value} 또는 없음)과 새 값이 같은가 — 같으면 다시 쓰지 않는다. 없던 자리에 「비움」도 같다.
+  function sameValue(record,value) {
+    return JSON.stringify(record ? record.value ?? null : null) === JSON.stringify(value ?? null);
+  }
   function migrateProgress(legacy,sessions,now) {
     if (!legacy || !validSession(slot(legacy),legacy) || sessions[slot(legacy)]) return sessions;
     return {...sessions,[slot(legacy)]:{at:now,value:legacy}};
@@ -36,15 +40,27 @@ var MEDKOS_SESSIONS = (() => {
       Array.isArray(g.disconnectReasons) && Number.isFinite(g.gap_priority_score) &&
       (g.molecularLinks == null || record(g.molecularLinks) && Object.values(g.molecularLinks).every(texts));
   }
+  // 실습 메모(선택 항목, 2026-12-18) — {기간 id: 글}. 없는 백업(옛 파일)도 그대로 받는다.
+  const validNotes = n => n === undefined || record(n) && Object.values(n).every(text => typeof text === "string");
   function validateBackup(b) {
     if (!record(b) || b.v !== 2 || !record(b.sessions) || !record(b.paper_reading) || !record(b.research_gaps) ||
+        !validNotes(b.clerkship_notes) ||
         !texts(b.subscriptions) || !b.subscriptions.every(t => t.trim() && t.length <= 80) ||
         !Object.entries(b.sessions).every(([k,r]) => kinds.includes(k) && record(r) && Number.isFinite(Date.parse(r.at)) &&
           (r.value === null || validSession(k,r.value))) ||
         !Object.entries(b.paper_reading).every(([id,r]) => /^[a-z0-9][a-z0-9._-]*$/i.test(id) && validReading(r)) ||
         !Object.entries(b.research_gaps).every(([id,g]) => validGap(g,id)))
       throw Error("세션 또는 연구 기록의 백업 형식이 올바르지 않습니다.");
-    return {v:2,sessions:b.sessions,subscriptions:b.subscriptions,research_gaps:b.research_gaps,paper_reading:b.paper_reading};
+    const out = {v:2,sessions:b.sessions,subscriptions:b.subscriptions,research_gaps:b.research_gaps,paper_reading:b.paper_reading};
+    if (b.clerkship_notes && Object.keys(b.clerkship_notes).length) out.clerkship_notes = b.clerkship_notes;
+    return out;
+  }
+  // 백업 한 줄 요약 — 복구 전에 「지금 이 기기」와 「백업 파일」을 나란히 보여 준다.
+  function backupSummary(b) {
+    const notes = Object.keys(b.clerkship_notes || {}).length;
+    return "세션 " + Object.values(b.sessions).filter(s => s && s.value).length + " · 구독 " + b.subscriptions.length +
+      " · 연구 공백 " + Object.keys(b.research_gaps).length + " · 논문 읽기 " + Object.keys(b.paper_reading).length +
+      (notes ? " · 실습 메모 " + notes : "");
   }
   /* </sessions-core> */
   const key = "medkos_sessions_v2", old = "medkos_quiz_progress", stamps = "medkos_portable_ts";
@@ -59,20 +75,23 @@ var MEDKOS_SESSIONS = (() => {
       return merged;
     } catch (_) { return {}; }
   }
-  function touch(domain,id) {
+  function touch(domain,id,lazy) {
     if (domain) {
       const times = read(stamps,{});
       times[domain + "/" + id] = now();
       write(stamps,times);
     }
-    window.MEDKOS_TRACKS_SYNC?.touch("sessions");
+    window.MEDKOS_TRACKS_SYNC?.touch("sessions",lazy ? {lazy:true} : undefined);
   }
+  // 퀴즈 진행 · 읽던 자리는 문항마다 · 스크롤이 멈출 때마다 저장된다. 값이 그대로면 시각을 새로 찍지 않고,
+  // 바뀌었어도 동기화는 느리게 깨운다(tracks-sync.js 「느린 동기화」) — 올릴 때마다 커밋이 하나씩 남기 때문이다.
   function put(kind,value) {
     if (!kinds.includes(kind) || value != null && !validSession(kind,value)) return false;
     try {
       const current = all();
+      if (sameValue(current[kind],value)) return true;
       write(key,{...current,[kind]:{at:now(),value:value || null}});
-      touch();
+      touch(null,null,true);
       return true;
     } catch (_) { return false; }
   }
@@ -81,6 +100,15 @@ var MEDKOS_SESSIONS = (() => {
     return validateBackup({v:2,sessions:all(),subscriptions:read("medkos_subscriptions",[]),
       research_gaps:read("medkos_research_gaps",{}),paper_reading:read("medkos_paper_reading",{})});
   }
+  const noteKey = "medkos_clerkship_notes";
+  function notes() {
+    try {
+      const n = read(noteKey,{});
+      return record(n) ? Object.fromEntries(Object.entries(n).filter(([,text]) => typeof text === "string" && text.trim())) : {};
+    } catch (_) { return {}; }
+  }
+  // 파일로 내려받는 백업 — 동기화에 쓰는 backup() 에 실습 메모를 더한다.
+  function exportBackup() { return validateBackup({...backup(),clerkship_notes:notes()}); }
   function portable() {
     const b = backup(), t = read(stamps,{}), rows = {};
     for (const key of Object.keys(t)) rows[key] = {at:t[key],value:null};
@@ -126,6 +154,8 @@ var MEDKOS_SESSIONS = (() => {
       for (const [id,value] of Object.entries(b[name])) rows[name+"/"+id] = {at:stamp,value};
     }
     apply(rows);
+    // 실습 메모는 백업에 든 기간만 덮어쓴다 — 백업에 없는 기간의 메모는 지우지 않는다.
+    if (b.clerkship_notes) write(noteKey,{...notes(),...b.clerkship_notes});
     touch();
   }
   let stopReading;
@@ -172,7 +202,7 @@ var MEDKOS_SESSIONS = (() => {
       try {
         const link = document.createElement("a");
         link.download = "medkos-backup.json";
-        link.href = URL.createObjectURL(new Blob([JSON.stringify(backup())],{type:"application/json"}));
+        link.href = URL.createObjectURL(new Blob([JSON.stringify(exportBackup())],{type:"application/json"}));
         link.click();
         setTimeout(() => URL.revokeObjectURL(link.href),1000);
       } catch (e) { message.textContent = e.message; }
@@ -186,13 +216,21 @@ var MEDKOS_SESSIONS = (() => {
         const b = validateBackup(JSON.parse(await file.text()));
         if (el("backupFile").files[0] !== file) return;
         pending = b;
-        message.textContent = "교체할 기록 · 세션 " + Object.values(b.sessions).filter(s => s.value).length +
-          " · 구독 " + b.subscriptions.length + " · 연구 공백 " + Object.keys(b.research_gaps).length +
-          " · 논문 읽기 " + Object.keys(b.paper_reading).length;
+        message.textContent = "교체할 기록 · " + backupSummary(b);
         el("restoreBackup").disabled = false;
       } catch (err) { message.textContent = err.message; }
     };
+    // 복구는 되돌릴 수 없다 — 백업에 없는 기록은 지워지고, 그 삭제가 동기화로 다른 기기에도 간다. 누르기 전에 한 번 묻는다(2026-12-18).
     el("restoreBackup").onclick = () => {
+      if (!pending) return;
+      let mine;
+      try { mine = backupSummary(exportBackup()); } catch (_) { mine = "읽을 수 없음"; }
+      if (!confirm("이 기기의 기록을 백업 파일 내용으로 바꿉니다.\n\n지금 이 기기 · " + mine + "\n백업 파일 · " + backupSummary(pending) +
+          "\n\n백업에 없는 세션 · 구독 · 연구 공백 · 논문 읽기 기록은 지워지고, 동기화를 켠 다른 기기에서도 지워집니다. " +
+          "되돌릴 수 없습니다(먼저 「JSON 내보내기」로 지금 상태를 받아 두면 안전합니다).\n\n계속할까요?")) {
+        message.textContent = "복구를 취소했습니다. 이 기기의 기록은 그대로입니다.";
+        return;
+      }
       try { restore(pending); location.reload(); } catch (err) { message.textContent = err.message; }
     };
     document.addEventListener("medkos:tracks-sync",e => {

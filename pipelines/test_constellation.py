@@ -1331,6 +1331,24 @@ assert.throws(()=>decisionThresholds(1,1,-1),RangeError);
 """)
 
 
+class BundleSize(unittest.TestCase):
+    """번들 크기 상한 — 사람이 돌리는 --check 만 실패하고, 쓰는 경로(publish.py · 수집 워크플로)는 알리기만 한다."""
+
+    def test_size_notice(self):
+        self.assertEqual(C.size_notice(C.SIZE_WARN), "", "여유가 있으면 조용하다")
+        self.assertIn("가깝습니다", C.size_notice(C.SIZE_WARN + 1))
+        self.assertIn("넘었습니다", C.size_notice(C.SIZE_LIMIT + 1))
+        self.assertLess(C.SIZE_WARN, C.SIZE_LIMIT)
+
+    def test_write_path_does_not_stop_publishing(self):
+        src = (ROOT / "pipelines" / "export_constellation_web.py").read_text(encoding="utf-8")
+        main = src[src.index("def main() -> int:"):]
+        check, write = main.split("    if args.check:", 1)[1].split("OUT.write_text", 1)
+        self.assertIn("return 1", check.split("return 0", 1)[0], "--check 는 상한 초과를 실패로 본다")
+        self.assertNotIn("return 1", check.split("return 0", 1)[1], "쓰는 경로는 크기 때문에 멈추지 않는다")
+        self.assertIn("except json.JSONDecodeError", main, "깨진 옛 번들 때문에 멈추지 않는다")
+
+
 class Wiring(unittest.TestCase):
     def test_reasoning_type_and_id_prefix(self):
         import frontmatter

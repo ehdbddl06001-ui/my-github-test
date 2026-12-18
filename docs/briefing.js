@@ -165,19 +165,59 @@ var MEDKOS_BRIEFING = (() => {
     }));
     el("briefCounts").textContent = docs.length ?
       `새 정리본 ${c.notes} · 문제 ${c.questions} · 논문 ${c.papers} | 오답 연결 ${c.wrong} · 연구 연결 ${c.research} · 재검토 ${c.review}` :
-      "새 자료 색인을 받을 수 없습니다.";
+      dataState === "failed" ? "새 자료 색인을 받을 수 없습니다." : "새 자료 확인 중…";
     el("briefList").replaceChildren(...items.slice(0,5).map(row));
     el("briefEmpty").hidden = !!items.length;
     el("briefStart").disabled = el("todayStartBtn").disabled;
   }
+  // 브리핑 자료는 첫 화면이 기다리지 않는다(2026-12-18). 새 자료 색인 1.8 MB · 근거 감사 0.2 MB · 성좌 2 MB 를
+  // index.html 이 막고 읽으면 퀴즈가 뜨기 전에 4 MB 를 받는다. 카드가 화면에 들어오거나 「5분 브리핑」을 누를 때 한 번 받는다.
+  const BUNDLES = [["MEDKOS_WHATSNEW","whatsnew-index.js"],["MEDKOS_EVIDENCE_AUDIT","evidence-audit.js"],
+    ["MEDKOS_CONSTELLATION","constellation.js"]];
+  let dataState = "idle", dataLoad = null;
+  function need(name,src) {
+    if (window[name]) return Promise.resolve(true);
+    return new Promise(done => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.onload = () => done(!!window[name]);
+      s.onerror = () => { s.remove(); done(false); };
+      document.head.appendChild(s);
+    });
+  }
+  function showHealth() { MEDKOS_NEWS.showHealth(window.MEDKOS_WHATSNEW?.pipelineHealth); }
+  function fillTopics() {
+    const topics = new Set([...(window.MEDKOS_WHATSNEW?.docs || []).map(d => d.topic),...loadFocus().map(p => p.subject)]);
+    el("subTopics").replaceChildren(...[...topics].filter(Boolean).map(topic => new Option(topic,topic)));
+  }
+  function ensureData() {
+    if (!dataLoad) {
+      dataState = "loading";
+      dataLoad = Promise.all(BUNDLES.map(b => need(b[0],b[1]))).then(ok => {
+        dataState = ok[0] ? "ready" : "failed";
+        if (!ok.every(Boolean)) dataLoad = null;      // 못 받은 것이 있으면 다음에 다시 받는다(오프라인 등)
+        showHealth(); fillTopics(); refresh();
+        window.MEDKOS_CLERKSHIP?.render();
+      });
+    }
+    return dataLoad;
+  }
+  function watchVisible() {
+    const targets = [el("briefing"),el("clerkship")].filter(Boolean);
+    if (!("IntersectionObserver" in window)) { setTimeout(ensureData,1500); return; }
+    const seen = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      seen.disconnect();
+      ensureData();
+    },{rootMargin:"160px 0px"});
+    targets.forEach(t => seen.observe(t));
+  }
   async function init() {
     if (!el("briefing")) return;
     await LEARN.ready;
-    const showHealth = () => MEDKOS_NEWS.showHealth(window.MEDKOS_WHATSNEW?.pipelineHealth);
     showHealth();
     window.addEventListener("pageshow",showHealth);
-    const topics = new Set([...(window.MEDKOS_WHATSNEW?.docs || []).map(d => d.topic),...loadFocus().map(p => p.subject)]);
-    for (const topic of topics) if (topic) el("subTopics").append(new Option(topic,topic));
+    fillTopics();
     el("subForm").onsubmit = e => {
       e.preventDefault();
       const value = el("subText").value.trim(), before = subscriptions();
@@ -185,17 +225,18 @@ var MEDKOS_BRIEFING = (() => {
       el("subForm").reset();
     };
     el("briefPins").open = true;
-    el("briefOpen").onclick = () => { refresh(); el("briefDialog").showModal(); };
+    el("briefOpen").onclick = async () => {
+      const open = el("briefOpen");
+      open.disabled = true;
+      try { await ensureData(); } finally { open.disabled = false; }
+      refresh();
+      el("briefDialog").showModal();
+    };
     el("briefStart").onclick = () => el("todayStartBtn").click();
     refresh();
     window.addEventListener("pageshow",refresh);
     window.addEventListener("storage",e => { if (["medkos_subscriptions","medkos_whatsnew_seen","medkos_research_gaps","medkos_research_basket","medkos_focus","medkos_research","medkos_paper_reading","medkos_paper_notes"].includes(e.key)) refresh(); });
-    if (!window.MEDKOS_CONSTELLATION) {
-      const s = document.createElement("script");
-      s.src = "constellation.js";
-      s.onload = () => { refresh(); window.MEDKOS_CLERKSHIP?.render(); };
-      document.head.appendChild(s);
-    }
+    watchVisible();
   }
-  return {init,refresh,computeMorningBriefing};
+  return {init,refresh,ensureData,computeMorningBriefing};
 })();
