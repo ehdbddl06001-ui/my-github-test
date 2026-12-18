@@ -20,6 +20,7 @@ STUDY_CUES = [(name, re.compile(r"\b(?:" + pattern + r")\b", re.I)) for name, pa
 #   1) 제목이 스스로 밝힌 설계가 먼저다. 증례 보고 · 증례 모음은 근거 단계를 매기지 않는다(other).
 #   2) 지침은 그 문서가 지침일 때만: 제목이 밝히거나, 초록이 "this guideline · these guidelines" 처럼 자기를 가리킬 때.
 #      guideline-directed therapy · adherence to guidelines 같은 수식 · 대상 표현은 지침이 아니다.
+#      제목에 지침 낱말과 1차 연구 설계(코호트 · 무작위)가 같이 있으면 연구 설계를 따른다 — 지침을 다룬 연구다.
 #   3) 나머지 설계는 제목에 없으면 초록의 표지를 본다(전과 같음).
 _SEP = r"[\s‐‑–-]"
 _G_WORD = (r"(?:guidelines?|consensus (?:statements?|reports?|documents?|recommendations?|conference|definitions?)|"
@@ -53,6 +54,10 @@ def study_design(title: str, abstract: str) -> tuple[str, str]:
             hits[name] = m.group()
     if "meta" in hits:      # 「지침을 모은 체계적 문헌고찰」은 문헌고찰이다
         return "meta", hits["meta"]
+    # 제목이 1차 연구라고 밝혔으면 그 설계다 — 「지침의 영향을 본 후향 코호트」는 지침이 아니다(paper-2026-0637).
+    # rct 는 "randomi…" 로 밝힌 것만 친다: "clinical trials" 는 지침 제목(임상시험용 반응 기준 등)에도 나온다.
+    if "guideline" in hits and ("cohort" in hits or hits.get("rct", "").lower().startswith("random")):
+        del hits["guideline"]
     for name, _ in STUDY_CUES:
         if name in hits:
             return name, hits[name]
