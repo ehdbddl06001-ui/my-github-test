@@ -55,6 +55,11 @@ window.MEDKOS_RELATED = {
   ],
   "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation": [
    {
+    "id": "paper-2026-1085",
+    "how": "t",
+    "term": "atrial fibrillation"
+   },
+   {
     "id": "paper-2026-1033",
     "how": "t",
     "term": "atrial fibrillation"
@@ -86,17 +91,17 @@ window.MEDKOS_RELATED = {
    },
    {
     "id": "paper-2026-0868",
-    "how": "t",
-    "term": "atrial fibrillation"
-   },
-   {
-    "id": "paper-2026-0876",
     "how": "t",
     "term": "atrial fibrillation"
    }
   ],
   "cn.cardio.atrial-fibrillation.hfref-rate-control-drug": [
    {
+    "id": "paper-2026-1085",
+    "how": "t",
+    "term": "atrial fibrillation"
+   },
+   {
     "id": "paper-2026-1033",
     "how": "t",
     "term": "atrial fibrillation"
@@ -128,11 +133,6 @@ window.MEDKOS_RELATED = {
    },
    {
     "id": "paper-2026-0868",
-    "how": "t",
-    "term": "atrial fibrillation"
-   },
-   {
-    "id": "paper-2026-0876",
     "how": "t",
     "term": "atrial fibrillation"
    }
@@ -369,6 +369,11 @@ window.MEDKOS_RELATED = {
     "term": "septic shock"
    },
    {
+    "id": "paper-2026-1086",
+    "how": "t",
+    "term": "septic shock"
+   },
+   {
     "id": "paper-2026-0311",
     "how": "t",
     "term": "septic shock"
@@ -385,11 +390,6 @@ window.MEDKOS_RELATED = {
    },
    {
     "id": "paper-2026-0222",
-    "how": "t",
-    "term": "septic shock"
-   },
-   {
-    "id": "paper-2026-0257",
     "how": "t",
     "term": "septic shock"
    }
@@ -1068,14 +1068,6 @@ window.MEDKOS_RELATED = {
     "cn.em.sepsis.initial-resuscitation-bundle"
    ]
   },
-  "paper-2026-0257": {
-   "t": "Developing a New Definition and Assessing New Clinical Criteria for Septic Shock: For the Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3)",
-   "j": "JAMA",
-   "d": "2016-02-23",
-   "c": [
-    "cn.em.sepsis.initial-resuscitation-bundle"
-   ]
-  },
   "paper-2026-0266": {
    "t": "2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism developed in collaboration with the European Respiratory Society (ERS)",
    "j": "European heart journal",
@@ -1604,15 +1596,6 @@ window.MEDKOS_RELATED = {
     "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
    ]
   },
-  "paper-2026-0876": {
-   "t": "Long-Term Clinical Outcomes of Left Atrial Appendage Closure Versus Oral Anticoagulation in Atrial Fibrillation: An Updated Meta-Analysis and Trial Sequential Analysis",
-   "j": "Critical pathways in cardiology",
-   "d": "2026-10-23",
-   "c": [
-    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
-    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
-   ]
-  },
   "paper-2026-0885": {
    "t": "TAVR in Patients with Moderate Aortic Stenosis with At-Risk Features",
    "j": "The New England journal of medicine",
@@ -1851,6 +1834,23 @@ window.MEDKOS_RELATED = {
    "d": "2026-12-17",
    "c": [
     "cn.cardio.aortic-stenosis.valve-replacement-timing"
+   ]
+  },
+  "paper-2026-1085": {
+   "t": "Color-Encoded Electrocardiography for Deep Learning: Clinical-Variable Encoding, Multimodal Comparators, and Atrial Fibrillation Evidence",
+   "j": "The Kaohsiung journal of medical sciences",
+   "d": "2026-12-18",
+   "c": [
+    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
+    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
+   ]
+  },
+  "paper-2026-1086": {
+   "t": "T-cell exhaustion-associated transcriptomic signatures and immune microenvironment remodeling in septic shock: An integrated bioinformatic and retrospective clinical study",
+   "j": "Innate immunity",
+   "d": "2026",
+   "c": [
+    "cn.em.sepsis.initial-resuscitation-bundle"
    ]
   }
  },

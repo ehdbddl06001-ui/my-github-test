@@ -5,13 +5,13 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5063,
+  "total": 5072,
   "byType": {
    "concept": 295,
+   "paper": 1093,
    "kmle": 2160,
    "imaging": 1064,
    "usmle": 354,
-   "paper": 1084,
    "structbio": 11,
    "reasoning": 4,
    "ailab": 66,
@@ -19,28 +19,28 @@ window.MEDKOS_INDEX = {
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 405,
-   "Nephrology": 300,
-   "Infectious Disease": 274,
-   "Pediatrics": 266,
+   "Cardiology": 406,
+   "Nephrology": 301,
+   "Infectious Disease": 275,
+   "Pediatrics": 267,
    "순환기": 211,
    "Obstetrics & Gynecology": 195,
    "Psychiatry": 170,
    "Neurology": 169,
-   "Pathology": 167,
+   "Pathology": 168,
    "Rheumatology": 158,
    "General Surgery": 146,
+   "Hematology-Oncology": 146,
    "Endocrinology": 145,
-   "Hematology-Oncology": 145,
+   "Surgery": 144,
    "Orthopedics": 143,
-   "Surgery": 143,
    "Pulmonology": 142,
    "Gastroenterology": 141,
    "Dermatology": 136,
    "Hematology": 135,
    "Ophthalmology": 135,
    "산부인과": 120,
-   "Laboratory Medicine": 114,
+   "Laboratory Medicine": 115,
    "호흡기": 70,
    "소화기": 63,
    "소아과": 53,
@@ -65,9 +65,9 @@ window.MEDKOS_INDEX = {
    "안과": 23,
    "유전체학": 22,
    "약리": 21,
+   "Structural Biology": 20,
    "이비인후과": 20,
    "정신과": 20,
-   "Structural Biology": 19,
    "Medical Law": 16,
    "Preventive Medicine": 14,
    "영상의학": 14,
@@ -92,7 +92,7 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "medium": 1505,
+   "medium": 1514,
    "high": 3554,
    "low": 4
   },
@@ -146,6 +146,177 @@ window.MEDKOS_INDEX = {
    "path": "content/concepts/anatomy/cn.anat.posterior-eye-blood-supply.retinal-vs-ciliary-territory.md",
    "snippet": "정상 — 눈 뒤쪽은 두 갈래 길로 먹는다 망막과 시신경은 신경 조직이라 대사율이 높다. 혈류가 몇 초 넘게 끊기면 그쪽 눈이 잠깐 안 보인다 [[harrison 22: 34장 p.225]]. 길은 둘이다. 망막중심동맥은 망막 표면에서 세동맥으로 갈라져 안쪽 망막 을 먹이고, 후모양체동맥은 시신경유두 를 먹인다 [[harrison 22: 34장 p.225]] [[harrison 22: 34장 p.226]]. 두 길 모두 눈동맥에",
    "text": "Anatomy 눈 뒤쪽 혈류 — 안쪽 망막과 시신경 머리는 길이 다르다 망막중심동맥 · 후모양체동맥의 공급 영역과 허혈 소견(retinal and ciliary circulation) 정상 — 눈 뒤쪽은 두 갈래 길로 먹는다 망막과 시신경은 신경 조직이라 대사율이 높다. 혈류가 몇 초 넘게 끊기면 그쪽 눈이 잠깐 안 보인다 [[harrison 22: 34장 p.225]]. 길은 둘이다. 망막중심동맥은 망막 표면에서 세동맥으로 갈라져 안쪽 망막 을 먹이고, 후모양체동맥은 시신경유두 를 먹인다 [[harrison 22: 34장 p.225]] [[harrison 22: 34장 p.226]]. 두 길 모두 눈동맥에서 나오고, 바깥 망막(광수용체)과 중심오목은 그 뒤의 맥락막 혈류로 산다(표준 해부 서술). 같은 쪽 목동맥이 좁아지면 망막중심동맥의 관류압이 떨어지는 것이 이 줄기 관계를 보여 준다 [[harrison 22: 34장 p.225]]. 고장 — 어느 길이, 무엇으로 막히나 색전 : 콜레스테롤 · 칼슘 · 혈소판 섬유소 덩어리가 망막 세동맥에 걸린다. 근원은 목동맥 · 대동맥의 죽상판이 가장 흔하고 심장(판막 질환 · 심방세동 · 벽운동 이상)에서도 온다 [[harrison 22: 34장 p.225]]. 관류압 저하 : 드물게 같은 쪽 목동맥이 심하게 좁고 윌리스 고리의 곁순환이 나쁘면, 혈압이 조금 떨어지는 것만으로 허혈이 온다 [[harrison 22: 34장 p.225]]. 동맥염 : 거대세포동맥염은 후모양체동맥 쪽 허혈(동맥염성 전방 허혈시신경병증)을 만들고 [[harrison 22: 34장 p.227]], 드물게 망막 동맥 폐쇄의 원인도 된다 [[harrison 22: 34장 p.226]]. 색전이 부서지거나 지나가면 시력은 손상 없이 돌아오지만, 오래 막히면 안쪽 망막이 경색된다 [[harrison 22: 34장 p.225]]. 소견으로 — 안저가 막힌 영역을 말한다 경색된 안쪽 망막은 하얗게 붓는다. 망막중심동맥이 다 막히면 망막 전체가 우윳빛이고 중심오목만 붉게 남는다 [[harrison 22: 34장 p.225]] — 중심오목은 안쪽층이 얇아 뒤쪽 맥락막의 붉은빛이 비친다(표준 해부 서술). 후모양체동맥 쪽이면 망막 색은 그대로이고 시신경유두가 붓고 가장자리에 선상 출혈이 보인다 [[harrison 22: 34장 p.226]]. 임상 판단으로 — 이 해부가 가르는 선택 우윳빛 망막 · 붉은 중심오목이면 색전의 근원(목동맥 · 심장)을 찾는다 — 뇌졸중 위험 때문에 평가가 급하다 [[harrison 22: 34장 p.225]]. 어느 영역이든 고령에서 동맥염 단서가 있으면 반대쪽 눈을 지키려고 고용량 글루코코르티코이드를 바로 시작한다 [[harrison 22: 34장 p.227]](→ 망막중심동맥폐쇄 · 거대세포동맥염 정리본). 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 22판 34장 p.225~227 — 눈동맥 분지와 맥락막 공급의 해부는 해리슨이 적지 않아 대조하지 못했다)"
+  },
+  {
+   "id": "paper-2026-1093",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-18",
+   "hash": "b07deee8",
+   "topic": "Structural Biology",
+   "subtopic": "Pinoresinol: Synthetic Pathways, Metabolic Landscape, Bioactivity, and AI-Assisted Optimization",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / ACS omega",
+   "confidence": "medium",
+   "date": "2026-12-18",
+   "path": "content/papers/2026/2026-12-18_paper-2026-1093_pinoresinol_synthetic_pathways_metabolic_landscape_bioactivi.md",
+   "snippet": "Title Pinoresinol: Synthetic Pathways, Metabolic Landscape, Bioactivity, and AI Assisted Optimization Authors Huang Qinghan, Wang Xiaomeng, Yang Han, Wang Yuqi, Cheng Yuhang, Xiang Dawei, He Yifan, Luo Zhi Hui, et al. Journal / DOI ACS omeg",
+   "text": "Structural Biology Pinoresinol: Synthetic Pathways, Metabolic Landscape, Bioactivity, and AI-Assisted Optimization scraped pubmed PubMed / ACS omega Title Pinoresinol: Synthetic Pathways, Metabolic Landscape, Bioactivity, and AI Assisted Optimization Authors Huang Qinghan, Wang Xiaomeng, Yang Han, Wang Yuqi, Cheng Yuhang, Xiang Dawei, He Yifan, Luo Zhi Hui, et al. Journal / DOI ACS omega · DOI: 10.1021/acsomega.6c03117 · PMID: 43208264 https://pubmed.ncbi.nlm.nih.gov/43208264/ Abstract Pinoresinol, a lead compound extracted from E. ulmoides, exhibits pharmacological activities. Within a multidisciplinary framework encompassing phytochemistry, immunology, pharmacology, etc., this review comprehensively elucidates the latest progress on pinoresinol and its derivatives. It further discusses cutting edge AI biology interdisciplinary approaches that can be applied to promote their pharmaceutical development and clinical translation. The biosynthesis and metabolic processes of pinoresinol in plants are systematically reviewed with an emphasis on key catalytic enzymes and recent advances in plant extraction, chemical synthesis, and microbial production. The integration of green recycling strategies may further enhance sustainability and reduce the environmental impact. This Review also offers profound mechanistic insights into their multifaceted pharmacological potentials. Pinoresinol and its derivatives ameliorate oxidative stress by regulating core targets (key signaling molecules in the GLP 1 pathway, SREBP family proteins, the FOXO1 transcription factor, etc.) and consequently rectify metabolic disorders of glucose and lipid. Furthermore, they regulate redox balance and immune homeostasis through multiple pathways, demonstrating pharmacological activity against inflammatory diseases, viral infections, neurodegenerative disorders, and tumors. Looking forward, advanced computational tools, such as EVcouplings and AlphaFold 3, may help identify key enzymes with a high catalytic efficiency and substrate specificity. They may also support the engineering of high performance microbial strains for the biosynthesis of pinoresinol. Notably, deep learning can be used to decode the structure activity relationships of pinoresinol and its derivatives, thereby guiding molecular optimization and improving the bioavailability. In parallel with structural optimization, efficient delivery systems can improve pharmacokinetic properties and bioavailability. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1092",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-18",
+   "hash": "7527ea2a",
+   "topic": "Surgery",
+   "subtopic": "Diagnostic value of auras in focal epilepsy",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Epilepsia open",
+   "confidence": "medium",
+   "date": "2026-12-18",
+   "path": "content/papers/2026/2026-12-18_paper-2026-1092_diagnostic_value_of_auras_in_focal_epilepsy.md",
+   "snippet": "Title Diagnostic value of auras in focal epilepsy Authors Nack Anne, Hansel Nedda, Albert I Gracenea Paula, Fearns Nicholas, Wischmann Johannes, Trapp Selina, Rémi Jan, Noachtar Soheyl, et al. Journal / DOI Epilepsia open · DOI: 10.1002/epi",
+   "text": "Surgery Diagnostic value of auras in focal epilepsy scraped pubmed PubMed / Epilepsia open Title Diagnostic value of auras in focal epilepsy Authors Nack Anne, Hansel Nedda, Albert I Gracenea Paula, Fearns Nicholas, Wischmann Johannes, Trapp Selina, Rémi Jan, Noachtar Soheyl, et al. Journal / DOI Epilepsia open · DOI: 10.1002/epi4.70397 · PMID: 43210958 https://pubmed.ncbi.nlm.nih.gov/43210958/ Abstract OBJECTIVE: The objective was to evaluate the prevalence and localizing significance of epileptic auras (i.e., focal aware seizures) in adults with (multi)focal epilepsies and identify clinical factors associated with aura recall. METHODS: The retrospective single center study investigated 663 adults with (multi)focal epilepsy evaluated in the EEG video monitoring unit (EMU) between 2007 and 2021. Aura prevalence was assessed from patient history and EMU recordings. The localizing value of different aura semiologies was assessed using positive predictive value (PPV), sensitivity, specificity, and lift (PPV normalized to subtype prevalence), while lateralizing value was assessed using hemisphere specific PPVs. To validate the robustness of the findings, all localization analyses were repeated in a subgroup of patients with postoperative Engel class I outcome. RESULTS: Auras were reported by 78.1% of patients with a female preponderance (83.6% vs. 72.9%, p < 0.001). Prevalence was highest in occipital (100%) and parietal (87%) epilepsies. Most aura types showed limited lateralizing value, with PPVs near chance level, except for visual and somatosensory auras. Localizing value was moderate: olfactory (PPV 73.3%), gustatory (63.2%), and epigastric auras (63.0%) were associated with temporal lobe epilepsy, whereas visual auras showed high sensitivity (100%) and specificity (93.8%) for occipital lobe epilepsy. After adjustment for pretest probability, visual auras showed the strongest localizing enrichment. The main localization patterns were confirmed in the Engel class I subgroup, supporting the robustness of the findings. SIGNIFICANCE: Epileptic auras are highly prevalent in focal epilepsies, particularly in women and parieto occipital epilepsies. They provide moderate localizing and limited lateralizing information. Thus, aura semiology offers complementary insight into seizure onset localization but should be interpreted in conjunction with electrophysiological and imaging data. PLAIN LANGUAGE SUMMARY: In this study of 663 adults with epilepsy, nearly 80% experienced auras, with women reporting them more frequently than men. Certain aura symptoms provided clues about where seizures started in the brain, but most could not reliably identify the affected brain region or side. Our findings highlight the importance of asking patients about auras while emphasizing that they should be interpreted alongside other diagnostic tests. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1091",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-18",
+   "hash": "11fbb841",
+   "topic": "Pediatrics",
+   "subtopic": "Quality Improvement Collaborative for Pediatric Hypertension Care: A Stepped-Wedge, Cluster-Randomized Clinical Trial",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / JAMA network open",
+   "confidence": "medium",
+   "date": "2026-12-18",
+   "path": "content/papers/2026/2026-12-18_paper-2026-1091_quality_improvement_collaborative_for_pediatric_hypertension.md",
+   "snippet": "Title Quality Improvement Collaborative for Pediatric Hypertension Care: A Stepped Wedge, Cluster Randomized Clinical Trial Authors Brady Tammy M, Bundy David G, Goilav Beatrice, Heo Moonseong, Rea Corinna J, Tarini Beth A, Giuliano Kimberl",
+   "text": "Pediatrics Quality Improvement Collaborative for Pediatric Hypertension Care: A Stepped-Wedge, Cluster-Randomized Clinical Trial scraped pubmed PubMed / JAMA network open Title Quality Improvement Collaborative for Pediatric Hypertension Care: A Stepped Wedge, Cluster Randomized Clinical Trial Authors Brady Tammy M, Bundy David G, Goilav Beatrice, Heo Moonseong, Rea Corinna J, Tarini Beth A, Giuliano Kimberly, Orringer Kelly, et al. Journal / DOI JAMA network open · DOI: 10.1001/jamanetworkopen.2026.49784 · PMID: 43210545 https://pubmed.ncbi.nlm.nih.gov/43210545/ Abstract IMPORTANCE: Pediatric hypertension is undertreated in primary care despite guideline recommendations and growing evidence linking blood pressure (BP) in childhood to adverse cardiovascular outcomes in adulthood. Quality improvement collaboratives (QICs) may improve adherence to evidence based care but have not been rigorously evaluated for pediatric hypertension management. OBJECTIVE: To determine whether participation in a national QIC with subspecialist involvement improves clinician adherence to guideline recommended diagnosis, evaluation, and management of pediatric hypertension. DESIGN, SETTING, AND PARTICIPANTS: In this stepped wedge cluster randomized clinical trial, matched pediatric primary care practice groups in the US were randomized to immediate or delayed intervention. At least 1 physician, nurse, and practice associate participated at each site. Data were collected from November 2018 to March 2020 and analyzed from January 2021 to July 2022. The planned 24 month study was terminated after 12 months because of the COVID 19 pandemic. INTERVENTIONS: Participating sites were randomized to undergo immediate or delayed participation in a QIC, including educational sessions, skill building, networking, sharing best practices, performance feedback, and mini root cause analyses (RCAs). An enhanced phase, which only cohort 1 received, incorporated pediatric hypertension subspecialists to support diagnosis and management. MAIN OUTCOMES AND MEASURES: The primary outcome was 10 prespecified measures of adherence to pediatric hypertension guidelines, including BP measurement processes, counseling, follow up, diagnosis, and laboratory evaluation. Generalized mixed effects models compared adherence across study phases. RESULTS: A total of 59 pediatric practices (29 urban practices, 28 suburban practices, and 2 rural practices) in 16 practice groups contributed baseline data. Analyses included 9090 patients with at least 1 elevated BP measurement identified through consecutive nonprobability sampling of eligible patients. Only 1 of 10 targeted outcomes improved. Adherence to the BP measurement algorithm increased from 141 of 4738 encounters (3.0%) at baseline to 402 of 3475 encounters (11.6%) during the intervention phase and 260 of 1368 encounters (19.0%) during the elevated intervention phase. A total of 171 mini RCAs were collected, and they identified failure to recognize elevated BP (93 RCAs [54.4%]) and failure to repeat BP measurements (91 RCAs 53.2%) as the most common errors. Post hoc analyses showed that when elevated BP was recognized, patients were more likely to receive recommended counseling (risk difference [RD], 15.9% [95% CI, 12.0% 19.9%]; P < .001), follow up (RD, 39.2% [95% CI, 35.0% 43.4%]; P < .001), and appropriate diagnoses (eg, elevated BP or hypertension: RD, 39.8% [95%CI, 22.4% 57.2%]; P = .003). CONCLUSIONS AND RELEVANCE: In this randomized clinical trial, participation in a national QIC did not substantially improve adherence to pediatric hypertension guidelines. Recognition of elevated BP remains a critical barrier to diagnosis and management and should be a priority target for future implementation efforts. TRIAL REGISTRATION: ClinicalTrials.gov Identifier: NCT03783650. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1090",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-18",
+   "hash": "e65080a4",
+   "topic": "Laboratory Medicine",
+   "subtopic": "Abstract Supplement: Dementia Care and Psychosocial Factors",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Alzheimer's & dementia : the journal of the Alzheimer's Association",
+   "confidence": "medium",
+   "date": "2026-12-18",
+   "path": "content/papers/2026/2026-12-18_paper-2026-1090_abstract_supplement_dementia_care_and_psychosocial_factors.md",
+   "snippet": "Title Abstract Supplement: Dementia Care and Psychosocial Factors Authors Weber Isabela Louise, Santiago Caroline Colvara, Dissenha Maria Eduarda, Alves Renata Cristine, Socher Karen Luiza Ramos Journal / DOI Alzheimer's & dementia : the jo",
+   "text": "Laboratory Medicine Abstract Supplement: Dementia Care and Psychosocial Factors scraped pubmed PubMed / Alzheimer's & dementia : the journal of the Alzheimer's Association Title Abstract Supplement: Dementia Care and Psychosocial Factors Authors Weber Isabela Louise, Santiago Caroline Colvara, Dissenha Maria Eduarda, Alves Renata Cristine, Socher Karen Luiza Ramos Journal / DOI Alzheimer's & dementia : the journal of the Alzheimer's Association · DOI: 10.1002/alz71968 005377 · PMID: 43211089 https://pubmed.ncbi.nlm.nih.gov/43211089/ Abstract BACKGROUND: Dementia misdiagnosis remains common and may result in inappropriate treatments. Biomarkers enable earlier and more accurate diagnosis and are increasingly accessible in Brazil. Consequently, training frontline healthcare providers is urgent to minimize errors and streamline referrals to specialized clinics. This study analyzes clinical and sociodemographic factors influencing diagnostic accuracy and identifies frequently misidentified subtypes. METHODS: We conducted a cohort study of patients with misdiagnosis of dementia referred by psychiatrists, geriatrician, and general neurologist, to a specialized outpatient cognitive clinic (May November 2025). Medical record review included clinical data, structural MRI, neurodegeneration biomarkers (FDG PET) and Alzheimer's Disease (AD) biomarkers (PET PiB, LCR and blood based). The final diagnosis, considered the gold standard, was established according to the NIA AA research framework, integrating clinical assessment with ATN biomarkers. Standard diagnostic accuracy metrics were calculated for the initial AD diagnosis. Logistic regression was used to explore predictors of final diagnosis, adjusted for age, sex, and education. RESULTS: The sample comprised 36 patients, of whom seven had a final AD diagnosis and 29 were classified as non AD. Initial AD diagnoses showed 71% sensitivity, 24% positive predictive value and 94% overall accuracy. (Table 1) Among 21 patients initially diagnosed with AD, only 3 retained a pure AD classification. Most (33%) were reclassified as mixed dementia, the prevalence of which rose from 2.8% initially to 39% finally. (Table 2) Confirmed AD cases were younger and had higher educational attainment than non AD patients, with significantly higher prevalence of sedentary lifestyle and visual impairment. (Table 3) Structural neuroimaging alone did not discriminate diagnoses, whereas positive Alzheimer's biomarkers showed a significant association with the final diagnosis (p = 0.037). In the logistic regression model, an initial AD diagnosis was not a significant predictor (adjusted p = 0.108). However, a trend linked younger age with a higher probability to confirmed AD (Age OR = 0.35; p = 0.085 for non AD outcome). CONCLUSION: Initial clinical suspicion often overdiagnoses AD. Although the small sample size limited statistical significance, reflecting restricted access to biomarkers in the private sector, these findings reinforce that integrating biological markers and age related features is essential for diagnostic precision. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1089",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-18",
+   "hash": "74a84b49",
+   "topic": "Pathology",
+   "subtopic": "Porphyromonas gingivalis GroEL Impairs Salivary Gland Organoid Differentiation and Exacerbates Radiation-Induced Gland Dysfunction in Mice",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Molecular oral microbiology",
+   "confidence": "medium",
+   "date": "2026-12-18",
+   "path": "content/papers/2026/2026-12-18_paper-2026-1089_porphyromonas_gingivalis_groel_impairs_salivary_gland_organo.md",
+   "snippet": "Title Porphyromonas gingivalis GroEL Impairs Salivary Gland Organoid Differentiation and Exacerbates Radiation Induced Gland Dysfunction in Mice Authors Lin Yuan Chuan, Tsai Ching Yu, Tsai Yi Ting, Lai Ze Hao, Cheng Ming Jen, Tsai Chien Sun",
+   "text": "Pathology Porphyromonas gingivalis GroEL Impairs Salivary Gland Organoid Differentiation and Exacerbates Radiation-Induced Gland Dysfunction in Mice scraped pubmed PubMed / Molecular oral microbiology Title Porphyromonas gingivalis GroEL Impairs Salivary Gland Organoid Differentiation and Exacerbates Radiation Induced Gland Dysfunction in Mice Authors Lin Yuan Chuan, Tsai Ching Yu, Tsai Yi Ting, Lai Ze Hao, Cheng Ming Jen, Tsai Chien Sung, Wu Ching Yi, Salcedo Elena Chang, et al. Journal / DOI Molecular oral microbiology · DOI: 10.1111/omi.70048 · PMID: 43211109 https://pubmed.ncbi.nlm.nih.gov/43211109/ Abstract Head and neck radiotherapy frequently causes irreversible salivary gland hypofunction and xerostomia, leading to rampant caries, periodontal breakdown, and compromised oral health related quality of life. Periodontitis is highly prevalent in patients with oral and oropharyngeal cancer, and Porphyromonas gingivalis derived virulence factors can disseminate systemically; however, their impact on radiation‑induced salivary gland injury remains unclear. In this study, we investigated the pathogenic role of P. gingivalis GroEL, a heat shock protein 60 homolog detectable in the circulation, using a multimodal approach that combined Par‑C10‑ and primary rat salivary gland epithelial stem cell derived organoids, primary submandibular mesenchymal cells, and a mouse model of radiation‑induced salivary gland hypofunction. Organoid differentiation, calcium‑dependent secretory responses, and transcriptomic changes were assessed by quantitative real time PCR (qRT‑PCR), Western blotting, carbachol‑induced Ca2+ imaging, and RNA sequencing with gene set enrichment analysis. Fibrotic signaling in mesenchymal cells was examined after TGF‑β1 and GroEL stimulation. In vivo, C57BL/6 mice received systemic GroEL or control protein before and after localized head‑and‑neck irradiation, followed by longitudinal assessments of citrate‑ and pilocarpine‑stimulated salivary secretion, amylase activity, gland weight, histopathology, immune‑cell infiltration, and apoptosis. In results, GroEL dose‑dependently disrupted salivary gland organoid formation, downregulated acinar (Aqp5, Amy1) and progenitor (Sox9, K14) markers, and suppressed muscarinic receptors (Chrm1, Chrm3) and carbachol‑evoked calcium release. RNA sequencing revealed activation of inflammatory and apoptotic pathways and broad suppression of calcium signaling, salivary secretion, and neuroactive ligand receptor interaction gene sets. In mesenchymal cells, GroEL potentiated TGF‑β1‑induced collagen I, α‑smooth muscle actin, Snail expression, and Smad2/3 phosphorylation while reducing Fgf10, indicating enhanced fibrotic remodeling and impaired epithelial support. Systemic GroEL administration significantly exacerbated radiation‑induced salivary gland hypofunction in mice, with lower salivary flow and amylase activity, reduced gland weight, severe acinar loss, stromal fibrosis, inflammatory cell infiltration, and increased apoptosis compared with irradiated controls. In conclusion, recombinant P. gingivalis GroEL impaired salivary epithelial differentiation and secretory associated signaling in vitro and was associated with worsened radiation induced salivary gland dysfunction in mice. These findings support the possibility that periodontal pathogen derived factors may modify salivary gland responses to radiation; however, the relevance of this mechanism to periodontitis associated xerostomia in patients requires further investigation. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1088",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-18",
+   "hash": "2c3653d8",
+   "topic": "Hematology-Oncology",
+   "subtopic": "At the forefront of innovation: therapeutic advances in Synovial sarcoma",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Expert opinion on investigational drugs",
+   "confidence": "medium",
+   "date": "2026-12-18",
+   "path": "content/papers/2026/2026-12-18_paper-2026-1088_at_the_forefront_of_innovation_therapeutic_advances_in_synov.md",
+   "snippet": "Title At the forefront of innovation: therapeutic advances in Synovial sarcoma Authors Hurley Rachel M, Crane Jacquelyn N, Laetsch Theodore W Journal / DOI Expert opinion on investigational drugs · DOI: 10.1080/13543784.2026.2781900 · PMID:",
+   "text": "Hematology-Oncology At the forefront of innovation: therapeutic advances in Synovial sarcoma scraped pubmed PubMed / Expert opinion on investigational drugs Title At the forefront of innovation: therapeutic advances in Synovial sarcoma Authors Hurley Rachel M, Crane Jacquelyn N, Laetsch Theodore W Journal / DOI Expert opinion on investigational drugs · DOI: 10.1080/13543784.2026.2781900 · PMID: 43211113 https://pubmed.ncbi.nlm.nih.gov/43211113/ Abstract INTRODUCTION: Synovial sarcoma (SS) is a soft tissue sarcoma characterized by the SS18:SSX fusion oncoprotein. For patients with advanced or metastatic disease, five year overall survival is 10 13%, highlighting the significant need for new therapies. AREAS COVERED: Recent advances in engineered T cell receptor therapy have resulted in the first FDA approved gene therapy for SS. This article highlights this success, providing a narrative review of the current state of investigational approaches in SS with a specific focus on immunotherapy and targeted therapy approaches currently in clinical trials (clinicaltrials.gov, end date 26 August 2026). EXPERT OPINION: Current frontline therapy for patients with SS incorporates a risk adapted, multi modal approach of surgical resection with or without radiotherapy and systemic chemotherapy. The FDA approval of cancer testis antigen targeted T cell receptor therapy provides a novel strategy for disease management for a subset of patients and highlights the opportunity for targeted immunotherapy in SS. However, targeted therapies against SS18:SSX have yet to have clinical impact. Improved understanding of SS18:SSX fusion biology and the SS tumor microenvironment will continue to inform novel therapeutic approaches, allowing SS to drive therapeutic innovation despite its designation as a rare disease. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1087",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-18",
+   "hash": "393966bb",
+   "topic": "Nephrology",
+   "subtopic": "Deletion of the small GTPase Rab7 in the Nephron causes cystic kidney disease in mice",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / American journal of physiology. Cell physiology",
+   "confidence": "medium",
+   "date": "2026-12-18",
+   "path": "content/papers/2026/2026-12-18_paper-2026-1087_deletion_of_the_small_gtpase_rab7_in_the_nephron_causes_cyst.md",
+   "snippet": "Title Deletion of the small GTPase Rab7 in the Nephron causes cystic kidney disease in mice Authors Krausel Vanessa, Vöing Kristin, Rogg Manuel, Meng Liu, Yan Li, Gilhaus Kevin, Wallbrück Hannah, Goretzko Jonas, et al. Journal / DOI America",
+   "text": "Nephrology Deletion of the small GTPase Rab7 in the Nephron causes cystic kidney disease in mice scraped pubmed PubMed / American journal of physiology. Cell physiology Title Deletion of the small GTPase Rab7 in the Nephron causes cystic kidney disease in mice Authors Krausel Vanessa, Vöing Kristin, Rogg Manuel, Meng Liu, Yan Li, Gilhaus Kevin, Wallbrück Hannah, Goretzko Jonas, et al. Journal / DOI American journal of physiology. Cell physiology · DOI: 10.1152/ajpcell.90205.2026 · PMID: 43211149 https://pubmed.ncbi.nlm.nih.gov/43211149/ Abstract Polycystic kidney disease (PKD) is a heterogenous group of inherited disorders characterized by the development of fluid filled cysts that gradually replace normal kidney tissue, causing progressive chronic kidney disease. While most forms of PKD are associated with dysfunction of primary cilia or related proteins, other cellular processes may also be involved. To investigate the role of cellular pathways that control homeostasis, recycling, and degradation of proteins in kidney epithelial cells and in cyst formation, we here studied deficiency of Rab7, a key regulator of late endosomal maturation, autophagy, and lysosomal degradation by combining in vivo and in vitro models. Nephron specific knockout of Rab7 in mice led to congenital kidney cyst formation and kidney fibrosis that was accompanied by an accumulation of lysosomal vesicles and defects in catabolic and recycling pathways as shown by proteomic profiling of isolated tubules using LC MS/MS. Histological analyses revealed that cyst formation was accompanied by progressive dedifferentiation and atrophy of tubular epithelial cells. CRISPR/Cas9 engineered Rab7 MDCK II knockout cells showed lysosomal accumulation, defects in lumen formation, and misorientation of mitotic spindles in 3D culture. The multiluminal phenotype in MDCK II cells could be recapitulated by pharmacological inhibition of lysosomal processing using Bafilomycin A1. In kidney organoids derived from PKD patients, ML 098, a pharmacological Rab7 activator attenuated cyst formation. Using complementary in vivo and in vitro models, our data indicate an important role of the small GTPase Rab7 in tubular epithelial cell function and link endolysosomal pathways to the formation of kidney cysts and defects in mitotic spindle orientation. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1086",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-18",
+   "hash": "aec36ce3",
+   "topic": "Infectious Disease",
+   "subtopic": "T-cell exhaustion-associated transcriptomic signatures and immune microenvironment remodeling in septic shock: An integrated bioinformatic and retrospective clinical study",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Innate immunity",
+   "confidence": "medium",
+   "date": "2026-12-18",
+   "path": "content/papers/2026/2026-12-18_paper-2026-1086_t_cell_exhaustion_associated_transcriptomic_signatures_and_i.md",
+   "snippet": "Title T cell exhaustion associated transcriptomic signatures and immune microenvironment remodeling in septic shock: An integrated bioinformatic and retrospective clinical study Authors Lin Ying, Jiang Chunyan, Fu Qinghui Journal / DOI Inna",
+   "text": "Infectious Disease T-cell exhaustion-associated transcriptomic signatures and immune microenvironment remodeling in septic shock: An integrated bioinformatic and retrospective clinical study scraped pubmed PubMed / Innate immunity Title T cell exhaustion associated transcriptomic signatures and immune microenvironment remodeling in septic shock: An integrated bioinformatic and retrospective clinical study Authors Lin Ying, Jiang Chunyan, Fu Qinghui Journal / DOI Innate immunity · DOI: 10.1177/17534259261519582 · PMID: 43211176 https://pubmed.ncbi.nlm.nih.gov/43211176/ Abstract BackgroundT cell exhaustion is increasingly recognised as a determinant of sepsis induced immunosuppression and late mortality, yet whether exhaustion associated transcriptional programmes are detectable in the whole blood transcriptome of septic shock, and how they relate to measurable immune phenotypes, remains unclear.MethodsIn this exploratory, hypothesis generating study we analysed a public whole blood microarray dataset (GSE131761; 77 postsurgical patients with septic shock and 33 sepsis patients without shock, from a single source study) together with a retrospective single centre cohort of 101 septic shock patients. Bioinformatic analyses comprised single sample gene set enrichment analysis (ssGSEA) of a curated 100 gene exhaustion signature, differential expression analysis (limma), Gene Ontology enrichment, CIBERSORTx deconvolution and least absolute shrinkage and selection operator (Lasso) regression. In the clinical cohort, lymphocyte subsets were quantified by flow cytometry and cytokines by multiplex assay within 24 hours of admission; the endpoint was 28 day mortality.ResultsThe exhaustion score was higher in septic shock than in non shock sepsis (P < 0.001), and differentially expressed genes were enriched in T cell activation and immune response pathways. Deconvolution suggested reduced lymphocyte effector subsets and expanded monocytes in shock. In the clinical cohort, non survivors showed marked lymphopenia (lower CD3+, CD4+, CD8+, CD19+ and NK cell counts) with elevated IL 6, IL 8, IL 1β and IL 10. A Lasso derived score based on T lymphocyte count and IL 6 stratified 28 day mortality and captured the concurrent lymphopenia and hyperinflammation of sepsis.ConclusionsExhaustion associated transcriptomic enrichment in septic shock was directionally consistent with immune alterations in an independent clinical cohort. Because the design is correlative, these findings do not establish a causal biological role for T cell exhaustion; they generate testable hypotheses and a rationale for functional studies, including ex vivo inhibitory receptor phenotyping, lymphocyte functional assays and trials of immune checkpoint modulation. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1085",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-18",
+   "hash": "c725fdb4",
+   "topic": "Cardiology",
+   "subtopic": "Color-Encoded Electrocardiography for Deep Learning: Clinical-Variable Encoding, Multimodal Comparators, and Atrial Fibrillation Evidence",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / The Kaohsiung journal of medical sciences",
+   "confidence": "medium",
+   "date": "2026-12-18",
+   "path": "content/papers/2026/2026-12-18_paper-2026-1085_color_encoded_electrocardiography_for_deep_learning_clinical.md",
+   "snippet": "Title Color Encoded Electrocardiography for Deep Learning: Clinical Variable Encoding, Multimodal Comparators, and Atrial Fibrillation Evidence Authors Chen Wei Wen, Wu Jacky Chung Hao, Lu Henry Horng Shing Journal / DOI The Kaohsiung journ",
+   "text": "Cardiology Color-Encoded Electrocardiography for Deep Learning: Clinical-Variable Encoding, Multimodal Comparators, and Atrial Fibrillation Evidence scraped pubmed PubMed / The Kaohsiung journal of medical sciences Title Color Encoded Electrocardiography for Deep Learning: Clinical Variable Encoding, Multimodal Comparators, and Atrial Fibrillation Evidence Authors Chen Wei Wen, Wu Jacky Chung Hao, Lu Henry Horng Shing Journal / DOI The Kaohsiung journal of medical sciences · DOI: 10.1002/kjm2.70335 · PMID: 43210995 https://pubmed.ncbi.nlm.nih.gov/43210995/ Abstract Electrocardiogram (ECG) colorization introduces patient level clinical information into ECG images before deep learning feature extraction. This critical review examines whether color encoding offers additional predictive value beyond conventional ECG plus clinical fusion. Nine topic specific searches across PubMed, Web of Science, and IEEE Xplore yielded 1208 records; after deduplication, 1147 remained, and focused title screening prioritized 67 candidates. Two studies published in 2024 that encoded clinical variables in ECG trace colors served as the anchor studies. On PTB XL, demographic coloring was associated with reported gains of approximately 1% 6% in the area under the receiver operating characteristic curve (AUROC). A dual input model using age colored sinus rhythm ECGs identified atrial fibrillation (AF) associated status with an AUROC of 0.834 in a temporally separated evaluation, compared with 0.758 for a signal based comparator. Conventional clinical feature fusion and demographic aware models also reported improvements, but population selection, prediction targets, and architectures differed substantially. Relevant AF screening trials did not directly evaluate ECG colorization. Current evidence supports feasibility but does not establish superiority over matched numerical fusion or prospective clinical effectiveness. Future studies should isolate color specific contributions through factorial ablations, matched clinical inputs, external validation, calibration, subgroup analysis, and prospective utility evaluation. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
   },
   {
    "id": "kmle-2026-2200",
