@@ -693,7 +693,7 @@ var MEDKOS_TRACKS_SYNC = (function () {
     });
   }
 
-  var NET = { url: (window.MEDKOS_API_BASE || "") + "api/ink", available: null, state: "idle", error: "", timer: null, running: false };
+  var NET = { url: (window.MEDKOS_API_BASE || "") + "api/ink", available: null, state: "idle", error: "", timer: null, pending: "", running: false };
   function pass() {
     if (typeof MEDKOS_SYNC === "object" && MEDKOS_SYNC.get) return MEDKOS_SYNC.get();
     try { return (localStorage.getItem("medkos_sync_key") || "").trim(); } catch (e) { return ""; }
@@ -767,13 +767,37 @@ var MEDKOS_TRACKS_SYNC = (function () {
       ts.progT[detail.id] = now;
     }
     saveTs(ts);
-    scheduleSync();
+    scheduleSync(!!detail.lazy);
   }
 
-  function scheduleSync() {
+  /* <sync-pace> */
+  // 느린 동기화 — 퀴즈 진행 · 읽던 자리처럼 자주 바뀌고 급하지 않은 값(sessions.js put).
+  // 한 번 올릴 때마다 tracks 암호문 전체가 ink-data 가지에 커밋 하나로 남는다. 문항마다 · 스크롤이 멈출 때마다
+  // 2.2초 뒤에 올리면 하루에 수백 커밋이 쌓인다(2026-12-18). 그래서 느린 변경은 5분에 한 번으로 모으고,
+  // 화면을 떠날 때(다른 기기로 옮길 때) 바로 올린다. 손으로 고친 것(메모 · 체크 · 구독)은 전처럼 2.2초다.
+  var FAST_MS = 2200, LAZY_MS = 300000;
+  function nextSyncPlan(pending, lazy) {
+    // pending: 지금 잡혀 있는 예약("" | "fast" | "lazy"). 돌려주는 값: 새로 잡을 예약(null 이면 그대로 둔다).
+    if (lazy) return pending ? null : { kind: "lazy", ms: LAZY_MS };   // 느린 변경은 잡힌 예약에 얹힌다 — 미루지도 당기지도 않는다
+    return { kind: "fast", ms: FAST_MS };                              // 빠른 변경은 예약을 2.2초 뒤로 다시 잡는다
+  }
+  /* </sync-pace> */
+
+  function scheduleSync(lazy) {
     if (!canSync()) return;
+    var plan = nextSyncPlan(NET.timer ? NET.pending : "", lazy);
+    if (!plan) return;
     if (NET.timer) clearTimeout(NET.timer);
-    NET.timer = setTimeout(function () { NET.timer = null; sync(false); }, 2200);
+    NET.pending = plan.kind;
+    NET.timer = setTimeout(function () { NET.timer = null; NET.pending = ""; sync(false); }, plan.ms);
+  }
+
+  // 화면을 떠날 때 기다리던 느린 변경을 바로 올린다(끝까지 못 가도 기기에는 남아 있어 다음에 열 때 올라간다).
+  function flushPending() {
+    if (!NET.timer || !canSync()) return;
+    clearTimeout(NET.timer);
+    NET.timer = null; NET.pending = "";
+    sync(false);
   }
 
   async function pullRemote() {
@@ -864,7 +888,11 @@ var MEDKOS_TRACKS_SYNC = (function () {
 
   if (typeof document !== "undefined" && typeof window !== "undefined") {
     window.addEventListener("online", function () { if (canSync()) sync(false); });
-    document.addEventListener("visibilitychange", function () { if (!document.hidden && canSync()) sync(false); });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) flushPending();
+      else if (canSync()) sync(false);
+    });
+    window.addEventListener("pagehide", flushPending);
     setTimeout(function () { if (pass() && canSync()) sync(false); }, 120);
   }
 
@@ -874,6 +902,6 @@ var MEDKOS_TRACKS_SYNC = (function () {
     touch: touch,
     status: function () { return { state: NET.state, error: NET.error, text: statusText(), hasKey: !!pass() }; },
     readLocal: readLocal,
-    _core: { emptyState: emptyState, normState: normState, mergeTracks: mergeTracks, sameState: sameState, seal: seal, unseal: unseal, countItems: countItems }
+    _core: { emptyState: emptyState, normState: normState, mergeTracks: mergeTracks, sameState: sameState, seal: seal, unseal: unseal, countItems: countItems, nextSyncPlan: nextSyncPlan }
   };
 })();

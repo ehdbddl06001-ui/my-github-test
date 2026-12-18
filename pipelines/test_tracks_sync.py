@@ -92,6 +92,44 @@ class WiringAndUi(unittest.TestCase):
             self.assertIn(needle, ab_js if needle == "MEDKOS_TRACKS_SYNC" else ab_css, needle)
 
 
+class SyncPace(unittest.TestCase):
+    """느린 동기화 — 퀴즈 진행 · 읽던 자리가 올릴 때마다 커밋을 하나씩 남기지 않게(2026-12-18)."""
+
+    def test_progress_saves_wake_sync_slowly(self):
+        sessions = (DOCS / "sessions.js").read_text(encoding="utf-8")
+        put = sessions[sessions.index("function put(kind,value)"):sessions.index("function get(kind)")]
+        self.assertIn("if (sameValue(current[kind],value)) return true;", put, "같은 값이면 다시 쓰지 않는다")
+        self.assertIn("touch(null,null,true)", put, "진행 저장은 느린 동기화로 깨운다")
+        sync = (DOCS / "tracks-sync.js").read_text(encoding="utf-8")
+        self.assertIn("scheduleSync(!!detail.lazy)", sync)
+        self.assertIn("if (document.hidden) flushPending();", sync, "화면을 떠날 때 기다리던 변경을 올린다")
+
+    def test_pace_rules(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node 없음")
+        sync = (DOCS / "tracks-sync.js").read_text(encoding="utf-8")
+        pace = sync.split("/* <sync-pace> */")[1].split("/* </sync-pace> */")[0]
+        sessions = (DOCS / "sessions.js").read_text(encoding="utf-8")
+        score = sessions.split("/* <sessions-core> */")[1].split("/* </sessions-core> */")[0]
+        script = pace + score + r"""
+const a = require('assert').strict;
+a.ok(LAZY_MS >= 60000 && LAZY_MS > FAST_MS * 20);
+a.deepEqual(nextSyncPlan("", true), { kind: "lazy", ms: LAZY_MS });
+a.equal(nextSyncPlan("lazy", true), null);          // 느린 변경이 이어져도 예약을 미루지 않는다
+a.equal(nextSyncPlan("fast", true), null);          // 곧 올라갈 예약에 얹힌다
+a.deepEqual(nextSyncPlan("lazy", false), { kind: "fast", ms: FAST_MS });   // 손으로 고친 것은 바로
+a.deepEqual(nextSyncPlan("", false), { kind: "fast", ms: FAST_MS });
+const v = { type: "paper", id: "p", scroll: 300 };
+a.ok(sameValue({ at: "x", value: v }, { type: "paper", id: "p", scroll: 300 }));
+a.ok(!sameValue({ at: "x", value: v }, { ...v, scroll: 301 }));
+a.ok(sameValue(undefined, null) && sameValue({ at: "x", value: null }, undefined));
+a.ok(!sameValue(undefined, v) && !sameValue({ at: "x", value: v }, null));
+"""
+        r = subprocess.run([node, "-e", script], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+
 class TracksSyncCore(unittest.TestCase):
     def test_merge_commutativity_tombstones_and_encryption(self):
         node = shutil.which("node")

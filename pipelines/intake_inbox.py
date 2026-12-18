@@ -101,8 +101,12 @@ def add(raw, rows, root=ROOT, allow_file=False):
         path = Path(raw["value"])
         if not path.is_file() or path.is_symlink():
             raise ValueError("파일을 확인하세요")
+        # hashlib.file_digest 는 파이썬 3.11 부터다 — PC(3.10)에서도 돌게 조각으로 읽는다.
+        sha = hashlib.sha256()
         with path.open("rb") as source:
-            digest = hashlib.file_digest(source, "sha256").hexdigest()
+            for block in iter(lambda: source.read(1 << 20), b""):
+                sha.update(block)
+        digest = sha.hexdigest()
         item["value"] = "assets/" + digest
     key = hashlib.sha256(json.dumps(item, sort_keys=True).encode()).hexdigest()[:24]
     target = safe(root, ".private", "inbox", key + ".json")

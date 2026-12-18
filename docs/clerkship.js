@@ -1,7 +1,7 @@
 var MEDKOS_CLERKSHIP = (() => {
   "use strict";
   /* <clerkship-core> */
-  function buildClerkshipSummaryMd(period,events,subjects,titles={}) {
+  function buildClerkshipSummaryMd(period,events,subjects,titles={},note="") {
     const dept = period.department || period.subject, days = new Map(), weak = new Set();
     let total = 0, correct = 0;
     for (const e of events.slice().sort((a,b) => String(a.t).localeCompare(String(b.t)))) {
@@ -20,7 +20,8 @@ var MEDKOS_CLERKSHIP = (() => {
       "학습량 " + total + "문항 · 정답률 " + percent(total,correct),"","## 일별 추이",
       ...[...days].sort(([a],[b])=>a.localeCompare(b)).map(([day,r])=>"- " + day + " · " + r.ok + "/" + r.n + " · " + percent(r.n,r.ok)),
       "","## 남은 약점 · 기간 내 마지막 풀이가 오답인 단원",
-      ...(weak.size ? [...weak].sort().map(id=>"- " + (titles[id] || id)) : ["- 기록 없음"])].join("\n");
+      ...(weak.size ? [...weak].sort().map(id=>"- " + (titles[id] || id)) : ["- 기록 없음"]),
+      ...(String(note || "").trim() ? ["","## 개인 메모",String(note).trim()] : [])].join("\n");
   }
   function clerkshipResources(dept,graph,subjectOf) {
     const nodes = graph.nodes || [], ids = new Set(nodes.filter(n=>subjectOf(n.topic)===dept).map(n=>n.id));
@@ -39,6 +40,35 @@ var MEDKOS_CLERKSHIP = (() => {
   }
   /* </clerkship-core> */
 
+  // 개인 메모 — 이 기기에만 둔다({기간 id: 글}). 기간이 끝나도 지우지 않고, 리포트(.md)와 백업(JSON)에 함께 나간다.
+  // 전에는 종료된 기간의 메모 칸을 그리지 않아, 써 둔 글이 보이지도 내보내지지도 않았다(2026-12-18).
+  const NOTES = "medkos_clerkship_notes";
+  function loadNotes() {
+    const n = JSON.parse(localStorage.getItem(NOTES) || "{}");
+    return n && typeof n === "object" && !Array.isArray(n) ? n : {};
+  }
+  function noteOf(id) {
+    try { const text = loadNotes()[id]; return typeof text === "string" ? text : ""; } catch (_) { return ""; }
+  }
+  function notedPeriods(periods) { return periods.filter(p => p.mode === "clerkship" && noteOf(p.id).trim()); }
+  function dropNotes(ids) {
+    try {
+      const n = loadNotes(), hit = ids.filter(id => id in n);
+      for (const id of hit) delete n[id];
+      if (hit.length) localStorage.setItem(NOTES,JSON.stringify(n));
+    } catch (_) { /* 읽지 못하는 저장값은 건드리지 않는다 */ }
+  }
+  function memo(host,p,dept,hint) {
+    const area = append(host,"textarea","");
+    area.setAttribute("aria-label",subjKo(dept) + " 실습 메모");
+    area.placeholder = "환자 식별 정보는 기록하지 마세요";
+    const msg = append(host,"small",hint || "");
+    try { area.value = loadNotes()[p.id] || ""; } catch (_) { msg.textContent = "메모 읽기 실패"; }
+    area.oninput = () => {
+      try { localStorage.setItem(NOTES,JSON.stringify({...loadNotes(),[p.id]:area.value})); msg.textContent = "저장됨"; }
+      catch (_) { msg.textContent = "저장 실패"; }
+    };
+  }
   function append(parent,tag,text) {
     const n = document.createElement(tag);
     n.textContent = text;
@@ -87,7 +117,7 @@ var MEDKOS_CLERKSHIP = (() => {
       titles[c.id] = c.title;
       subjects[c.id] = subjCanonRaw(c.topic);
     }
-    const md = buildClerkshipSummaryMd(p,LEARN.load(),subjects,titles);
+    const md = buildClerkshipSummaryMd(p,LEARN.load(),subjects,titles,noteOf(p.id));
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([md],{type:"text/markdown;charset=utf-8"}));
     a.download = "medkos-clerkship-" + p.to + ".md";
@@ -104,9 +134,15 @@ var MEDKOS_CLERKSHIP = (() => {
       const section = append(host,"details","");
       section.open = !expired;
       append(section,"summary",(expired ? "종료 리포트 · " : "🏥 실습 집중 대시보드 · ") +
-        (p.rotationLabel || subjKo(dept)) + " · " + p.to);
+        (p.rotationLabel || subjKo(dept)) + " · " + p.to + (expired && noteOf(p.id).trim() ? " · 메모 있음" : ""));
       append(section,"button","실습 리포트 내보내기 (.md)").onclick = () => report(p);
-      if (expired) continue;
+      if (expired) {
+        const kept = append(append(section,"div",""),"div","");
+        kept.parentNode.className = "rotation-grid";
+        append(kept,"strong","개인 메모 · 이 기기");
+        memo(kept,p,dept,"기간이 끝나도 메모는 남습니다 · 리포트(.md)에 함께 내보냅니다");
+        continue;
+      }
       const resources = clerkshipResources(dept,window.MEDKOS_CONSTELLATION || {},subjCanonRaw);
       const grid = append(section,"div","");
       grid.className = "rotation-grid";
@@ -132,18 +168,8 @@ var MEDKOS_CLERKSHIP = (() => {
       const prep = block("교수님 질문 대비");
       if (p.oralPrepEnabled) oral(prep,resources.notes);
       else append(prep,"small","구술 연습 꺼짐");
-      const notes = block("개인 메모 · 이 기기");
-      const area = append(notes,"textarea","");
-      area.setAttribute("aria-label",subjKo(dept) + " 실습 메모");
-      area.placeholder = "환자 식별 정보는 기록하지 마세요";
-      const key = "medkos_clerkship_notes", msg = append(notes,"small","");
-      const load = () => JSON.parse(localStorage.getItem(key) || "{}");
-      try { area.value = load()[p.id] || ""; } catch (_) { msg.textContent = "메모 읽기 실패"; }
-      area.oninput = () => {
-        try { localStorage.setItem(key,JSON.stringify({...load(),[p.id]:area.value})); msg.textContent = "저장됨"; }
-        catch (_) { msg.textContent = "저장 실패"; }
-      };
+      memo(block("개인 메모 · 이 기기"),p,dept);
     }
   }
-  return {render,buildClerkshipSummaryMd};
+  return {render,buildClerkshipSummaryMd,noteOf,notedPeriods,dropNotes};
 })();

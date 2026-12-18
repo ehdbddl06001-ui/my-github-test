@@ -327,6 +327,18 @@ merge=medkos-state`) + `pipelines/merge_state.py`(union/최댓값)가 자동 병
   **한쪽을 고치면 다른 쪽도.** app.js 는 `MEDKOS_WEEKLY.mount()`(renderAnalytics) · `homeLine()`(renderToday) 두 줄만 부른다.
   `search.html` 대시보드에는 두지 않는다(문항 번들이 없어 목표 · 과목 열쇠가 앱과 달라진다). 첫 화면 집중 줄의 「안 푼 n」은 고른 종목 기준,
   리포트는 모든 종목 기준이라 두 수가 다를 수 있다. 회귀: `python pipelines/test_weekly_report.py`.
+- **홈 첫 로딩 · 세션 동기화 · 실습 메모(2026-12-18 손봄, `v107`)** — Gemini · Codex 가 붙인 화면(v87~v106)의 운영 결함을 고친 규칙이다.
+  - **홈은 무거운 자료를 막고 읽지 않는다.** `whatsnew-index.js`(1.8 MB) · `evidence-audit.js` · `constellation.js`(2 MB)는 `index.html` 에 `<script>` 로 두지 않고,
+    `briefing.js` `ensureData()` 가 「오늘의 MedKOS」 칸이 화면에 들어올 때(IntersectionObserver) · 「5분 브리핑」을 누를 때 한 번 받는다(정적 스크립트 5.8 → 1.6 MB).
+    홈에 새 번들을 붙일 때는 크기를 먼저 재고, 0.2 MB 가 넘으면 같은 방식으로 늦게 읽는다.
+  - **`knowledge-changes.js` 는 바뀐 것만.** 절 지문은 `docs/knowledge-sections.json`(화면이 읽지 않음, 다음 실행의 비교 기준)으로 갈랐다 — 둘 다 `export_knowledge_changes.py` 가 쓴다.
+  - **느린 동기화.** tracks 를 한 번 올릴 때마다 `ink-data` 가지에 커밋이 하나 남는다. 퀴즈 진행 · 읽던 자리(`MEDKOS_SESSIONS.put`)는 값이 바뀔 때만 저장하고
+    `touch("sessions", {lazy:true})` 로 5분에 한 번 모아 올리며, 화면을 떠날 때(`visibilitychange` · `pagehide`) 바로 올린다. 손으로 고친 것은 전처럼 2.2초.
+    자주 저장되는 값을 tracks 에 새로 얹을 때는 `lazy` 로 부른다. 규칙 = `tracks-sync.js` `/* <sync-pace> */`.
+  - **실습 메모(`medkos_clerkship_notes`)는 기기에만.** 기간이 끝나도 「종료 리포트」 안에 보이고, `.md` 리포트와 「JSON 내보내기」에 실린다(동기화로는 나가지 않는다).
+    메모가 달린 기간을 지울 때 · 백업으로 복구할 때는 `confirm` 으로 먼저 묻는다 — 둘 다 되돌릴 수 없다.
+  - 내려받은 `medkos-backup*.json` · `medkos-inbox*.json` · `medkos-clerkship-*.md` 는 `.gitignore` 에 있다(공개 저장소 · 브랜치 게시는 `git add -A`).
+  - 회귀: `test_tracks_sync.py`(SyncPace) · `test_sessions.py` · `test_focus_mode.py`(Clerkship) · `test_knowledge_changes.py`.
 
 ## 두 칸 학습 — 🎯 약점 칸 · ⚖️ 기본 칸 (2026-11-29 사용자 결정)
 - 외부 시험(임상의학종합평가) 결과로 약한 과목 · 판단 단계(`design.target`)에 문항을 더 준다. 가중만 하면 한 과로 쏠리므로
@@ -598,7 +610,7 @@ AI 랩 12주 실습 앞에 두는 입문 트랙이다. 의학통계 · 예방의
 ## 🌌 3D 지식 성좌 · 추론 마인드맵 (2026-12-11)
 논문 · 정리본 · 기초 기전 · 유전체학 · 수학 카드를 한 3D 공간에 놓고, 무엇이 무엇과 **왜** 이어지는지를 근거와 함께 본다. 내비에서 유전체학 옆(`docs/constellation.html`).
 - 번들 `python pipelines/export_constellation_web.py [--check]` → `docs/constellation.js`(`window.MEDKOS_CONSTELLATION = { generated, stats, lenses, layers, kinds, clusters, nodes, edges, maps, discoveries }`).
-  본문 · 초록은 싣지 않는다(성좌 번들 상한 2.5 MB). publish.py `BUNDLES` 에서 `export_related_web.py` **바로 뒤**(정리본 ↔ 논문 표는 그 단계가 쓴 `docs/related.js` 를 읽는다 — 같은 규칙을 두 번 돌리면 50초).
+  본문 · 초록은 싣지 않는다(성좌 번들 상한 2.5 MB — 넘으면 `--check` 는 실패하고, 쓰는 경로(publish.py · 수집 워크플로)는 `[WARN]` 만 내고 계속 쓴다. 게시를 막지 않는 대신 경고가 뜨면 엣지 · discoveries 를 줄인다). publish.py `BUNDLES` 에서 `export_related_web.py` **바로 뒤**(정리본 ↔ 논문 표는 그 단계가 쓴 `docs/related.js` 를 읽는다 — 같은 규칙을 두 번 돌리면 50초).
   논문 스크랩 · 랜드마크 워크플로도 논문 번들 뒤에 related → constellation 을 다시 만든다.
 - **층(layer)** 0 수학 · 추론 렌즈 → 1 기초의학 · 유전체 · 구조 → 2 임상 정리본 → 3 논문 → 4 논문 준비 · 추론 마인드맵. 좌표는 고정 씨앗 해시와 묶음 크기의 로그 가중치를 쓰는
   결정론 배치다(방향 = 주제 묶음, 반지름 = 층) — 같은 입력이면 같은 좌표.

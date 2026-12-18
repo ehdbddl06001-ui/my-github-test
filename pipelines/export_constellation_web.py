@@ -40,6 +40,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import re
 import sys
 from datetime import date
@@ -1545,6 +1546,20 @@ def dump(data: dict) -> str:
             + ',\n"edges":' + rows(data["edges"]) + ',\n"maps":' + rows(data["maps"]) + "};\n")
 
 
+SIZE_LIMIT = 2_500_000   # 성좌 번들 상한(CLAUDE.md 「3D 지식 성좌」)
+SIZE_WARN = 2_250_000    # 여기부터 미리 알린다
+
+
+def size_notice(size: int) -> str:
+    """번들 크기에 대한 알림 문장. 여유가 있으면 빈 문자열."""
+    if size > SIZE_LIMIT:
+        return (f"성좌 번들 {size / 1e6:.2f} MB — 상한 {SIZE_LIMIT / 1e6:.1f} MB 를 넘었습니다. "
+                "논문 유사 엣지 · discoveries 를 줄여야 합니다.")
+    if size > SIZE_WARN:
+        return f"성좌 번들 {size / 1e6:.2f} MB — 상한 {SIZE_LIMIT / 1e6:.1f} MB 에 가깝습니다."
+    return ""
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="검증만(번들을 쓰지 않는다)")
@@ -1554,7 +1569,11 @@ def main() -> int:
     if OUT.exists():
         raw = OUT.read_text(encoding="utf-8").partition("window.MEDKOS_CONSTELLATION = ")[2]
         if raw:
-            src["previous"] = json.loads(raw.strip().removesuffix(";"))
+            try:
+                src["previous"] = json.loads(raw.strip().removesuffix(";"))
+            except json.JSONDecodeError as e:
+                # 옛 번들이 깨져 있어도(병합 충돌 표식 등) 멈추지 않는다 — 「새 논문이 메운 공백」 알림만 이번에 건너뛴다.
+                print(f"[WARN] 이전 성좌 번들을 읽지 못해 처음부터 만듭니다({e.msg} · {e.lineno}행)")
     data, errors = build(src)
     if args.report_gaps:
         print("신규 논문 연결 후보(원문 대조 대기)", len(data["discoveries"]["gapResolutions"]))
@@ -1565,14 +1584,26 @@ def main() -> int:
         return 1
     s = data["stats"]
     text = dump(data)
-    if len(text.encode("utf-8")) > 2_500_000:
-        print("[FAIL] 성좌 번들이 2.5 MB를 넘습니다.")
-        return 1
+    size = len(text.encode("utf-8"))
+    over = size_notice(size)
     if args.check:
+        # 사람이 돌리는 검증에서만 상한 초과를 실패로 본다.
+        if size > SIZE_LIMIT:
+            print(f"[FAIL] {over}")
+            return 1
+        if over:
+            print(f"[WARN] {over}")
         print(f"지식 성좌 검증 통과 (노드 {s['nodes']} · 사실 {s['fact']} · 가설 {s['hypothesis']} · 추론 마인드맵 {len(data['maps'])})")
         return 0
+    # 쓰는 경로(publish.py · 논문 수집 워크플로)는 상한을 넘어도 멈추지 않는다. 여기서 exit 1 이면 publish.py 가
+    # 번들 단계에서 끝나 매일 도는 문항 · 정리본 게시가 전부 막힌다(2026-12-18 — 0.76 MB 가 엿새 만에 2.04 MB 가 됐다).
+    if over:
+        print(f"[WARN] {over}")
+        if os.environ.get("GITHUB_ACTIONS"):
+            print(f"::warning title=성좌 번들 크기::{over}")
     OUT.write_text(text, encoding="utf-8", newline="\n")
-    print(f"생성: {OUT.relative_to(ROOT)} (노드 {s['nodes']} · 사실 엣지 {s['fact']} · 가설 엣지 {s['hypothesis']} · {len(text.encode('utf-8')) / 1e6:.2f} MB)")
+    print(f"생성: {OUT.relative_to(ROOT)} (노드 {s['nodes']} · 사실 엣지 {s['fact']} · 가설 엣지 {s['hypothesis']} · {size / 1e6:.2f} MB"
+          + (" · ⚠ 크기 상한 확인" if over else "") + ")")
     return 0
 
 
