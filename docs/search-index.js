@@ -1,17 +1,17 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-12-18",
+ "generated": "2026-12-19",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5057,
+  "total": 5060,
   "byType": {
    "kmle": 2160,
+   "imaging": 1064,
    "concept": 292,
    "usmle": 354,
    "paper": 1084,
-   "imaging": 1061,
    "structbio": 11,
    "reasoning": 4,
    "ailab": 66,
@@ -23,7 +23,7 @@ window.MEDKOS_INDEX = {
    "Nephrology": 300,
    "Infectious Disease": 274,
    "Pediatrics": 266,
-   "순환기": 208,
+   "순환기": 211,
    "Obstetrics & Gynecology": 195,
    "Psychiatry": 170,
    "Neurology": 169,
@@ -92,7 +92,7 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3551,
+   "high": 3554,
    "medium": 1502,
    "low": 4
   },
@@ -419,6 +419,69 @@ window.MEDKOS_INDEX = {
    "path": "content/kmle/2026/kmle-2026-2185.md",
    "snippet": "28세 남자가 이틀 전부터 생긴 가슴 통증으로 응급실에 왔다. 통증은 가슴 한가운데를 찌르는 듯하고 숨을 깊이 들이쉬거나 똑바로 누우면 심해지며, 앉아서 몸을 앞으로 숙이면 줄어든다. 통증은 왼쪽 승모근 쪽으로 뻗친다. 열흘 전 콧물과 인후통을 앓았다. 흡연은 하지 않고 기저질환과 복용 약은 없다. 최근 장거리 여행이나 수술은 없었다. 숨이 차지는 않는다. 양팔 혈압 차이는 없다. 경정맥 확장은 없고, 왼쪽 복장뼈 가장자리에서",
    "text": "Cardiology Two Days of Sharp Central Chest Pain Eased by Leaning Forward Ten Days after a Cold in a Man in His Late Twenties pericarditis chest-pain st-elevation KMLE 2026 / Claude 28세 남자가 이틀 전부터 생긴 가슴 통증으로 응급실에 왔다. 통증은 가슴 한가운데를 찌르는 듯하고 숨을 깊이 들이쉬거나 똑바로 누우면 심해지며, 앉아서 몸을 앞으로 숙이면 줄어든다. 통증은 왼쪽 승모근 쪽으로 뻗친다. 열흘 전 콧물과 인후통을 앓았다. 흡연은 하지 않고 기저질환과 복용 약은 없다. 최근 장거리 여행이나 수술은 없었다. 숨이 차지는 않는다. 양팔 혈압 차이는 없다. 경정맥 확장은 없고, 왼쪽 복장뼈 가장자리에서 심장 주기마다 세 번씩 긁는 듯한 소리가 들린다. 양쪽 폐 호흡음은 정상이고 다리 부종과 종아리 압통은 없다. 심전도에서 aVR과 V1을 제외한 거의 모든 유도에 위로 오목한 ST 분절 상승과 PR 분절 하강이 있고 맞은편 유도의 ST 하강은 없다. 흉부 X선 사진은 정상이다. 가장 가능성이 높은 진단은? A. 급성 심낭염 B. 급성 심근경색 C. 대동맥 박리 D. 폐색전증 E. 자연 기흉 자세에 따라 변하는 흉막성 흉통·심낭 마찰음·관상동맥 영역을 따르지 않는 광범위 오목 ST 상승과 PR 하강, 정상 트로포닌은 급성 심낭염을 가리킨다."
+  },
+  {
+   "id": "imaging-2026-1065",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-18",
+   "hash": "2eae04be",
+   "topic": "순환기",
+   "subtopic": "ECG reading — reproducible chest wall pain in a middle-aged woman",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261218T201629Z_일일심전도_2026-12-19_3units_3q_c195e3ab",
+   "confidence": "high",
+   "date": "2026-12-18",
+   "path": "content/imaging/2026/imaging-2026-1065.md",
+   "snippet": "A 53 year old woman comes to the clinic because of sharp left sided chest pain for 3 days. The pain began the day after she moved heavy furniture, worsens when she twists her trunk or takes a deep breath, and lasts from seconds to hours. Sh",
+   "text": "순환기 ECG reading — reproducible chest wall pain in a middle-aged woman opendata usmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261218T201629Z_일일심전도_2026-12-19_3units_3q_c195e3ab A 53 year old woman comes to the clinic because of sharp left sided chest pain for 3 days. The pain began the day after she moved heavy furniture, worsens when she twists her trunk or takes a deep breath, and lasts from seconds to hours. She has no dyspnea, diaphoresis, or palpitations. She has no history of cardiovascular disease. Pulse is 64/min and regular, and blood pressure is 124/78 mm Hg. Pressing on the left third and fourth costochondral junctions reproduces the pain exactly. The heart and lungs are normal on auscultation. High sensitivity troponin T is within the reference range. An ECG is shown. Which of the following is the most likely interpretation of this ECG? A. Left anterior fascicular block B. Old inferior myocardial infarction C. Normal ECG D. Sinus bradycardia E. First degree atrioventricular block"
+  },
+  {
+   "id": "imaging-2026-1064",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-18",
+   "hash": "479b8770",
+   "topic": "순환기",
+   "subtopic": "심전도 처치 — 검진에서 심잡음을 들은 중년 남성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261218T201629Z_일일심전도_2026-12-19_3units_3q_c195e3ab",
+   "confidence": "high",
+   "date": "2026-12-18",
+   "path": "content/imaging/2026/imaging-2026-1064.md",
+   "snippet": "50세 남자가 건강검진에서 심잡음이 들린다는 말을 듣고 왔다. 1년 전부터 빨리 걸으면 전보다 숨이 조금 차고 가끔 두근거린다. 흉통 · 실신은 없다. 혈압 122/76 mmHg, 맥박 58회/분, 산소포화도 97 % 이다. 왼쪽 흉골연 둘째 늑간에서 2/6 도의 수축기 박출성 잡음이 들리고, 둘째 심음이 호흡과 관계없이 넓게 분열되어 있다. 폐 청진은 정상이고 다리 부종은 없다. 흉부 X선에서 폐혈관 음영이 약간 증가되어 있",
+   "text": "순환기 심전도 처치 — 검진에서 심잡음을 들은 중년 남성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261218T201629Z_일일심전도_2026-12-19_3units_3q_c195e3ab 50세 남자가 건강검진에서 심잡음이 들린다는 말을 듣고 왔다. 1년 전부터 빨리 걸으면 전보다 숨이 조금 차고 가끔 두근거린다. 흉통 · 실신은 없다. 혈압 122/76 mmHg, 맥박 58회/분, 산소포화도 97 % 이다. 왼쪽 흉골연 둘째 늑간에서 2/6 도의 수축기 박출성 잡음이 들리고, 둘째 심음이 호흡과 관계없이 넓게 분열되어 있다. 폐 청진은 정상이고 다리 부종은 없다. 흉부 X선에서 폐혈관 음영이 약간 증가되어 있다. 12유도 심전도는 그림과 같다. 다음 검사로 가장 적절한 것은? A. 추가 검사 없이 경과 관찰 B. 경흉부 심초음파 C. 관상동맥 조영술 D. 전기생리 검사 E. 24시간 홀터 감시"
+  },
+  {
+   "id": "imaging-2026-1063",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-18",
+   "hash": "76b1a08d",
+   "topic": "순환기",
+   "subtopic": "심전도 판독 — 2년째 계단에서 숨이 찬 장기 흡연 남성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261218T201629Z_일일심전도_2026-12-19_3units_3q_c195e3ab",
+   "confidence": "high",
+   "date": "2026-12-18",
+   "path": "content/imaging/2026/imaging-2026-1063.md",
+   "snippet": "62세 남자가 2년 전부터 계단을 오를 때 숨이 차서 정기 진료에 왔다. 최근 숨참이 더 심해지지는 않았고 흉통 · 두근거림은 없다. 40갑년 흡연자이다. 혈압 128/78 mmHg, 맥박 76회/분, 호흡 18회/분, 산소포화도 93 % 이다. 흉곽의 앞뒤 지름이 커져 있고 양쪽 호흡음이 감소하며 호기가 길다. 경정맥 확장은 없고 심음은 작게 들리지만 마찰음은 없다. 다리 부종은 없다. 흉부 X선에서 폐가 과팽창되고 횡격막이",
+   "text": "순환기 심전도 판독 — 2년째 계단에서 숨이 찬 장기 흡연 남성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261218T201629Z_일일심전도_2026-12-19_3units_3q_c195e3ab 62세 남자가 2년 전부터 계단을 오를 때 숨이 차서 정기 진료에 왔다. 최근 숨참이 더 심해지지는 않았고 흉통 · 두근거림은 없다. 40갑년 흡연자이다. 혈압 128/78 mmHg, 맥박 76회/분, 호흡 18회/분, 산소포화도 93 % 이다. 흉곽의 앞뒤 지름이 커져 있고 양쪽 호흡음이 감소하며 호기가 길다. 경정맥 확장은 없고 심음은 작게 들리지만 마찰음은 없다. 다리 부종은 없다. 흉부 X선에서 폐가 과팽창되고 횡격막이 편평하며 심장 크기는 정상이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 사지 유도 저전압 B. 전기적 교대 C. 좌심실 비대 D. 우심실 비대 E. 1도 방실차단"
   },
   {
    "id": "cn.immuno.molecular-mimicry.cross-reactive-tissue-injury",
