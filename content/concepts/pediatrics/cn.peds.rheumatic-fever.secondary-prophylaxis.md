@@ -4,8 +4,9 @@ type: concept
 topic: Pediatrics
 see_also: [Cardiology, Rheumatology, Infectious Disease]
 date: 2026-09-23
-updated: 2026-10-11
+updated: 2026-12-18
 version: 3
+roots: [cn.immuno.molecular-mimicry.cross-reactive-tissue-injury]   # 재발이 「재감작」인 이유 — 교차반응 면역이 다음 사슬알균 감염마다 다시 켜진다(해리슨 22판 367장 p.2826 · 371장 p.2854 대조)
 outline: peds.cardiac            # 기본틀 슬롯(content/outline/subjects.yaml) — 소아과 손 슬롯 「선천 심질환과 가와사키병」(해리슨 대조 대상 아님; 관련 해리슨 장 359장은 류마티스내과 책의 자리)
 confidence: medium
 review_status: unreviewed

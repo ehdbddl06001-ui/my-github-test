@@ -5,10 +5,10 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5056,
+  "total": 5057,
   "byType": {
    "kmle": 2160,
-   "concept": 291,
+   "concept": 292,
    "usmle": 354,
    "paper": 1084,
    "imaging": 1061,
@@ -58,7 +58,7 @@ window.MEDKOS_INDEX = {
    "Pharmacology": 36,
    "Microbiology": 31,
    "Biochemistry": 30,
-   "Immunology": 28,
+   "Immunology": 29,
    "근골격·류마티스": 28,
    "예방의학·역학": 28,
    "Internal Medicine": 25,
@@ -93,7 +93,7 @@ window.MEDKOS_INDEX = {
   },
   "byConfidence": {
    "high": 3551,
-   "medium": 1501,
+   "medium": 1502,
    "low": 4
   },
   "tagCount": 5809
@@ -419,6 +419,22 @@ window.MEDKOS_INDEX = {
    "path": "content/kmle/2026/kmle-2026-2185.md",
    "snippet": "28세 남자가 이틀 전부터 생긴 가슴 통증으로 응급실에 왔다. 통증은 가슴 한가운데를 찌르는 듯하고 숨을 깊이 들이쉬거나 똑바로 누우면 심해지며, 앉아서 몸을 앞으로 숙이면 줄어든다. 통증은 왼쪽 승모근 쪽으로 뻗친다. 열흘 전 콧물과 인후통을 앓았다. 흡연은 하지 않고 기저질환과 복용 약은 없다. 최근 장거리 여행이나 수술은 없었다. 숨이 차지는 않는다. 양팔 혈압 차이는 없다. 경정맥 확장은 없고, 왼쪽 복장뼈 가장자리에서",
    "text": "Cardiology Two Days of Sharp Central Chest Pain Eased by Leaning Forward Ten Days after a Cold in a Man in His Late Twenties pericarditis chest-pain st-elevation KMLE 2026 / Claude 28세 남자가 이틀 전부터 생긴 가슴 통증으로 응급실에 왔다. 통증은 가슴 한가운데를 찌르는 듯하고 숨을 깊이 들이쉬거나 똑바로 누우면 심해지며, 앉아서 몸을 앞으로 숙이면 줄어든다. 통증은 왼쪽 승모근 쪽으로 뻗친다. 열흘 전 콧물과 인후통을 앓았다. 흡연은 하지 않고 기저질환과 복용 약은 없다. 최근 장거리 여행이나 수술은 없었다. 숨이 차지는 않는다. 양팔 혈압 차이는 없다. 경정맥 확장은 없고, 왼쪽 복장뼈 가장자리에서 심장 주기마다 세 번씩 긁는 듯한 소리가 들린다. 양쪽 폐 호흡음은 정상이고 다리 부종과 종아리 압통은 없다. 심전도에서 aVR과 V1을 제외한 거의 모든 유도에 위로 오목한 ST 분절 상승과 PR 분절 하강이 있고 맞은편 유도의 ST 하강은 없다. 흉부 X선 사진은 정상이다. 가장 가능성이 높은 진단은? A. 급성 심낭염 B. 급성 심근경색 C. 대동맥 박리 D. 폐색전증 E. 자연 기흉 자세에 따라 변하는 흉막성 흉통·심낭 마찰음·관상동맥 영역을 따르지 않는 광범위 오목 ST 상승과 PR 하강, 정상 트로포닌은 급성 심낭염을 가리킨다."
+  },
+  {
+   "id": "cn.immuno.molecular-mimicry.cross-reactive-tissue-injury",
+   "type": "concept",
+   "unit": "",
+   "updated": "2026-12-18",
+   "hash": "2d9ab4a8",
+   "topic": "Immunology",
+   "subtopic": "분자 모방 — 미생물을 겨눈 면역이 닮은 자기 조직을 친다",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-12-18",
+   "path": "content/concepts/immunology/cn.immuno.molecular-mimicry.cross-reactive-tissue-injury.md",
+   "snippet": "정상 — 자기와 남을 모양으로 가른다 적응면역은 항원의 모양 (에피토프)을 알아본다. 항원제시세포가 미생물 항원 조각을 MHC 에 얹어 T 세포에 보여 주고, T 세포가 체액·세포 면역을 켠다. 자기 조직을 치지 않는 것은 자기 반응 림프구가 걸러지거나 억제되기 때문이지, 자기와 남의 분자가 서로 닮지 않아서가 아니다. 고장 — 닮은 모양을 알아본 항체가 자기 조직에 붙는다 미생물 에피토프와 구조가 닮은 자기 에피토프가 항원제",
+   "text": "Immunology 분자 모방 — 미생물을 겨눈 면역이 닮은 자기 조직을 친다 분자 모방에 의한 감염 후 자가면역(류마티스열 · 길랭-바레 증후군) 정상 — 자기와 남을 모양으로 가른다 적응면역은 항원의 모양 (에피토프)을 알아본다. 항원제시세포가 미생물 항원 조각을 MHC 에 얹어 T 세포에 보여 주고, T 세포가 체액·세포 면역을 켠다. 자기 조직을 치지 않는 것은 자기 반응 림프구가 걸러지거나 억제되기 때문이지, 자기와 남의 분자가 서로 닮지 않아서가 아니다. 고장 — 닮은 모양을 알아본 항체가 자기 조직에 붙는다 미생물 에피토프와 구조가 닮은 자기 에피토프가 항원제시세포에 제시되면, 그 감염에 대한 면역이 자기 조직까지 알아본다 — 분자 모방 [[harrison 22: 367장 p.2826]]. 류마티스열이 확립된 예다. A군 사슬알균 M 단백에 대한 항체가 심장의 미오신·라미닌과 신경 항원에 교차반응하고, 심장에 침착하면 심염·판막 손상을, 뇌에 침착하면 시드넘 무도증을 낸다 [[harrison 22: 367장 p.2826]]. 371장은 그 고리를 더 자세히 적는다 — 교차반응 항체가 판막 내피에 붙어 VCAM 1 을 켜면 활성 림프구가 모이고 보체와 함께 내피가 녹으며, 그때 풀려난 라미닌·케라틴·트로포미오신이 교차반응 T 세포를 불러 손상을 키운다( 에피토프 확산 ) [[harrison 22: 371장 p.2854]]. 길랭 바레 증후군에서는 표적이 단백이 아니라 강글리오시드 다 — 시알산을 가진 복합 당지질로 세포막, 특히 란비에결절에 드러나 있다. GBS 환자에게서 분리한 C. jejuni 는 신경의 GM1 등과 항원적으로 교차반응하는 표면 당지질을 가진다 [[harrison 22: 458장 p.3618]]. 모방만으로 병이 되지는 않는다. 숙주 감수성이 있어야 하고(류마티스열은 인구의 약 3–6 %, 일란성 쌍둥이 일치율 44 % vs 이란성 12 %) [[harrison 22: 371장 p.2854]], 많은 감염 자가면역 연결은 아직 정황이다 [[harrison 22: 367장 p.2826]]. 소견으로 — 잠복기·배양 음성·정해진 장기 잠복기 : 면역이 만들어지는 시간이 필요해 선행 감염과 증상 사이가 비어 있다 — 류마티스열은 약 3주(1–5주, 무도증·완만한 심염은 최대 6개월) [[harrison 22: 371장 p.2855]], 길랭 바레는 급성 감염 1–3주 뒤가 약 70 % 다 [[harrison 22: 458장 p.3617]]. 배양 음성 : 증상이 날 때 균은 대개 사라져 있다. 류마티스열은 선행 감염이 흔히 무증상이고 인두 배양·신속항원이 대개 음성이라 ASO·anti DNase B 로 증명한다 [[harrison 22: 371장 p.2855]]. 정해진 장기 : 닮은 자기 분자가 있는 자리에서만 손상이 난다 — 심판막(미오신·라미닌), 운동신경 결절(GM1·GD1a), 눈운동신경(GQ1b) [[harrison 22: 458장 p.3618]]. 임상 판단으로 — 모방은 「다시 감작되면 다시 온다」 급성기에 균을 없애는 것과 다음 감염을 막는 것 은 다른 일이다. 류마티스열 환자는 일반 인구보다 재발 위험이 훨씬 커 장기 페니실린 예방을 받는다 [[harrison 22: 371장 p.2858]] — 급성기 10일 요법은 그 감염만 끝낸다. 약·간격·기간은 임상 정리본 cn.peds.rheumatic fever.secondary prophylaxis . 교차반응 항체가 표적에 이미 붙은 뒤에는 항생제가 손상을 되돌리지 못한다 — 급성기 치료가 증상 완화 중심인 이유다(해리슨은 심부전 치료를 빼면 류마티스열 치료가 증상 치료이며, RHD 발생·중증도를 바꾼다고 증명된 치료가 없다고 적는다) [[harrison 22: 371장 p.2857]]. 길랭 바레에서 항강글리오시드 항체는 아형을 가르는 표지이지 치료를 정하는 값이 아니다 — 치료 결정은 호흡·연수 기능이다(임상 정리본 cn.neuro.guillain barre.respiratory monitoring first ). 시험 쟁점 — 충돌·맥락·새 근거 Z1 충돌 · 류마티스열의 시작이 모방인가 침입인가 — 시험 기준: 분자 모방이 가장 널리 받아들여지는 가설이다 [[harrison 22: 371장 p.2854]] / 다른 기준: 사슬알균이 상피를 침범하고 M 단백이 Ⅳ형 콜라겐에 붙어 면역원이 된다는, 모방을 거치지 않는 대안 가설 [[harrison 22: 371장 p.2854]] / 왜 다른가: 해리슨이 두 가설을 나란히 적고 어느 쪽도 확정하지 않는다 / 시험에서는: KMLE·USMLE 모두 분자 모방을 답으로 묻는다."
   },
   {
    "id": "cn.gs.gastric-adenocarcinoma.stage-directed-resection",
@@ -61017,8 +61033,8 @@ window.MEDKOS_INDEX = {
    "id": "cn.peds.rheumatic-fever.secondary-prophylaxis",
    "type": "concept",
    "unit": "",
-   "updated": "2026-10-11",
-   "hash": "f73431d3",
+   "updated": "2026-12-18",
+   "hash": "f6b437be",
    "topic": "Pediatrics",
    "subtopic": "급성 류마티스열 — 급성기 뒤엔 벤자틴 4주마다 재발 예방",
    "tags": [],
@@ -61113,8 +61129,8 @@ window.MEDKOS_INDEX = {
    "id": "cn.path.ihc-lineage-markers.gata3-breast-urothelial-origin",
    "type": "concept",
    "unit": "",
-   "updated": "2026-10-09",
-   "hash": "dc1edaaa",
+   "updated": "2026-12-18",
+   "hash": "b90ab832",
    "topic": "Hematology-Oncology",
    "subtopic": "GATA3 — 기원을 묻는 계통 표지, 치료 예측이 아니다",
    "tags": [],

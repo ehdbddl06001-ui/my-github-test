@@ -4,8 +4,9 @@ type: concept
 topic: Hematology-Oncology
 see_also: [Pathology, Urology]
 date: 2026-09-23
-updated: 2026-10-09
+updated: 2026-12-18
 version: 3
+roots_none: "이 단원 자체가 관강 계통 전사인자라는 기초 기전을 다루는 병리 단원(discipline: pathology)이라 그 아래로 내려갈 별도 기초 기전이 없다 — 판단은 「어느 질문의 표지인가」(계통 vs 치료 예측 vs 증식)로 갈린다"
 outline: h92             # 해리슨 21판 92장 Carcinoma of Unknown Primary — Role of IHC Analysis(혈액종양내과 책)
 discipline: pathology      # 학문 꼬리표 — 학문별 책 목차의 「다른 책에 실린 단원」에 적힌다(2026-11-21)
 confidence: medium
