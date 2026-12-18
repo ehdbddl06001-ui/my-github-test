@@ -740,16 +740,29 @@ class MedicalDepth(unittest.TestCase):
 
     def test_explicit_study_cues_preserve_text_and_priority(self):
         for title, abstract, expected in (
-            ("Review", "Consensus statement on screening", ("guideline", "Consensus statement")),
-            ("Cohort", "Systematic Review of clinical trials", ("meta", "Systematic Review")),
-            ("Meta-analysis", "practice recommendations", ("guideline", "practice recommendations")),
+            # 제목이 밝힌 설계가 먼저다 — 초록의 낱말이 등급을 끌어올리지 못한다(2026-12-18)
+            ("Review", "Consensus statement on screening", ("review", "Review")),
+            ("Cohort", "Systematic Review of clinical trials", ("cohort", "Cohort")),
+            ("Meta-analysis", "practice recommendations", ("meta", "Meta-analysis")),
             ("phase 3 trial", "mice", ("rct", "phase 3 trial")),
             ("Randomised controlled trial", "", ("rct", "Randomised controlled")),
             ("Cross-sectional study", "cell lines", ("cohort", "Cross-sectional")),
-            ("Review", "murine models", ("preclinical", "murine")),
+            ("Review", "murine models", ("review", "Review")),
             ("A review", "", ("review", "review")),
             ("systematic", "review", ("review", "review")),
             ("reviewer; non-randomized", "no design marker", ("other", "")),
+            # 지침은 그 문서가 지침일 때만 — 초록이 지침을 언급만 하면 아니다(226편 중 65편이 그랬다)
+            ("A Case Report of Ventricular Thrombus", "managed according to current guidelines", ("other", "")),
+            ("Three-patient case series and review", "a retrospective cohort", ("other", "")),
+            ("Outcome after surgery", "According to current guidelines, this retrospective cohort", ("cohort", "retrospective")),
+            ("2021 ESC Guidelines for the diagnosis of X", "randomized trials were reviewed", ("guideline", "Guidelines")),
+            ("Guideline-directed therapy after discharge", "A randomized trial", ("rct", "randomized")),
+            ("Adherence to guidelines in sepsis care", "cross-sectional survey", ("cohort", "cross-sectional")),
+            ("Sepsis care", "This clinical practice guideline provides recommendations", ("guideline", "This clinical practice guideline")),
+            ("Guidelines for sepsis: a systematic review", "", ("meta", "systematic review")),
+            ("Prevention of X: recommendations of the Advisory Committee", "", ("guideline", "recommendations of the")),
+            ("Drug toxicities, Version 1.2019", "", ("guideline", "Version 1.2019")),
+            ("Resistant hypertension: a scientific statement from the Association", "randomized", ("guideline", "scientific statement")),
         ):
             with self.subTest(title=title):
                 self.assertEqual(C.study_design(title, abstract), expected)
@@ -805,8 +818,9 @@ class MedicalDepth(unittest.TestCase):
 
 class ResearchAtlas(unittest.TestCase):
     def test_conflicts_are_not_edges(self):
-        papers = [dict(id="a", title="Treatment benefit", abstract="Patients with X. Results: improved."),
-                  dict(id="b", title="No benefit", abstract="Limitations: selection bias.")]
+        papers = [dict(id="a", title="Drug A in sepsis", abstract="Patients with X. Results: improved."),
+                  dict(id="b", title="Drug A in septic shock",
+                       abstract="Background: benefit was expected. Conclusions: no significant difference in survival.")]
         pairs = [dict(a="b", b="a", score=.5, terms=["one","two"], kind="fact", rel="sim")]
         before = json.dumps(pairs)
         found = C.detect_conflicting_evidence(papers, pairs)
@@ -815,9 +829,77 @@ class ResearchAtlas(unittest.TestCase):
         self.assertEqual(found[0]["kind"], "hypothesis")
         self.assertEqual(found[0]["verification_status"], "needs_fulltext_review")
         self.assertEqual(json.dumps(pairs), before)
+        self.assertEqual((found[0]["cueA"], found[0]["cueB"]), ("improved", "no significant difference"))
         self.assertEqual(C.detect_conflicting_evidence(papers, []), [])
         self.assertEqual(C.comparison_cues(papers[0]["abstract"])["populationCue"], "Patients with X")
         self.assertFalse(C.comparison_cues(""))
+
+    def test_conflicts_read_the_verdict_not_the_background(self):
+        """2026-12-18 실측: 상충 후보 1위가 같은 지침의 2016 · 2021판이었고, 배경 문장의 낱말로 방향이 정해졌다."""
+        def found(*papers):
+            pairs = [dict(a=papers[0]["id"], b=papers[1]["id"], score=.5, terms=["one", "two"])]
+            return C.detect_conflicting_evidence(list(papers), pairs)
+        good = dict(id="g", title="Trial of drug A", abstract="Conclusions: drug A improved survival.")
+        bad = dict(id="n", title="Cohort of drug A", abstract="Conclusions: drug A showed no benefit.")
+        self.assertEqual(len(found(good, bad)), 1)
+        # 지침 · 종설은 여러 결과를 모은 문서라 뺀다
+        guide = dict(id="n", title="2021 Society Guidelines for the Management of X",
+                     abstract="Conclusions: no benefit of routine use.")
+        self.assertEqual(found(good, guide), [])
+        self.assertEqual(found(good, dict(bad, title="Drug A: a narrative review")), [])
+        # 판 · 연도만 다른 같은 문서
+        self.assertEqual(C.edition_key("2016 Heart Registry Report"), C.edition_key("Heart Registry Report: 2021 Update"))
+        self.assertEqual(found(dict(good, title="2016 Heart Registry Report"),
+                               dict(bad, title="Heart Registry Report: 2021 Update")), [])
+        # 배경 문장의 낱말은 방향이 아니다 — 결론 구간만 본다
+        background = dict(id="n", title="Cohort of drug A", abstract=(
+            "Background: earlier work reported increased risk. Methods: registry. Results: 40 events. "
+            "Conclusions: drug A improved survival."))
+        self.assertEqual(found(good, background), [])
+        self.assertEqual(C.verdict_text("One. Two. Three."), "Two. Three.")
+        self.assertEqual(C.verdict_text("Conclusion: early. INTERPRETATION: late."), "late.")
+        # 병명 · 비열등성은 방향 단서가 아니다
+        for text in ("heart failure with reduced ejection fraction", "was non-inferior to", "was not inferior to"):
+            with self.subTest(text=text):
+                self.assertFalse(C.OPPOSED[0].search(text) or C.OPPOSED[1].search(text))
+        self.assertTrue(C.OPPOSED[1].search("was inferior to") and C.OPPOSED[0].search("reduced mortality"))
+
+    def test_bridges_need_a_recorded_link_not_similarity(self):
+        """2026-12-18 실측: 「확증」 1,168쌍 중 1,081쌍이 「A 와 비슷한 B 가 C 와도 비슷하다」였다."""
+        papers = [dict(id=x, kind="paper", topic="T") for x in "ac"]
+        review = dict(id="b", kind="paper", topic="T", studyType="review")
+        note = dict(id="note", kind="concept")
+        vecs = {"a": {"one": .6, "two": .6}, "c": {"one": .6, "two": .6}}
+        sim = [dict(a=x, b="b", kind="fact", rel="sim") for x in "ac"]
+        out = C.paper_bridge_analysis(papers + [review, note], sim, papers, vecs)
+        self.assertEqual(out["bridgeHubs"], [])
+        self.assertEqual([r["graphHops"] for r in out["hypothesisBridges"]], [2])
+        linked = [dict(a=x, b="note", kind="fact", rel="related") for x in "ac"]
+        out = C.paper_bridge_analysis(papers + [review, note], sim + linked, papers, vecs)
+        self.assertEqual([h["id"] for h in out["bridgeHubs"]], ["note"])
+        # 한쪽만 기록이고 다른 쪽이 유사도면 중점이 아니다
+        half = [dict(a="a", b="b", kind="fact", rel="related"), dict(a="c", b="b", kind="fact", rel="sim")]
+        self.assertEqual(C.paper_bridge_analysis(papers + [review, note], half, papers, vecs)["bridgeHubs"], [])
+
+    def test_gaps_need_text_on_both_sides(self):
+        """2026-12-18 실측: 연구 공백 60쌍 중 54쌍이 초록 없는 카드였다(제목 낱말 하나로 유사도 1.00)."""
+        long = "word " * 60
+        papers = [dict(id="a", kind="paper", topic="T", title="Trial of A", abstract=long),
+                  dict(id="c", kind="paper", topic="T", title="Cohort of A", abstract=long),
+                  dict(id="t", kind="paper", topic="T", title="A in myeloma", abstract="(초록 없음)"),
+                  dict(id="r", kind="paper", topic="T", title="Retraction: Trial of A", abstract=long)]
+        self.assertEqual(C.thin_papers(papers), {"t", "r"})
+        self.assertEqual(C.thin_papers([dict(id="x", title="Correction to: X", abstract=long),
+                                        dict(id="y", title="Corrective surgery", abstract=long)]), {"x"})
+        vecs = {p["id"]: {"myeloma": 1.} for p in papers}
+        def gaps(nodes=papers, **kw):
+            out = C.paper_bridge_analysis(nodes, [], papers, vecs, **kw)
+            return [(g["a"], g["c"]) for g in out["researchGaps"]]
+        self.assertEqual(len(gaps()), 6)                                 # 거르지 않으면 모든 쌍이 공백
+        self.assertEqual(gaps(thin=C.thin_papers(papers)), [("a", "c")])
+        typed = [dict(p, studyType="guideline" if p["id"] in "ac" else "rct") for p in papers]
+        self.assertNotIn(("a", "c"), gaps(typed))                        # 지침끼리는 연구 공백이 아니다
+        self.assertIn(("a", "r"), gaps(typed))
 
     def test_citation_and_path(self):
         self.check_js("""
@@ -926,6 +1008,20 @@ for (const s of ["## 중심 물음","## 한 줄 가설","검토","query","no hub
 assert.equal(fixture.edges.length,1);
 """)
 
+
+    def test_bridge_inspection_ignores_similarity_hubs(self):
+        """글자 유사도(rel "sim")로만 이어진 중간 논문은 중점이 아니다 — 파이썬 쪽 paper_bridge_analysis 와 같은 규칙."""
+        self.check_js(r"""
+const fixture = {nodes:[card("A","paper"),card("C","paper"),card("B","paper",{studyType:"review"})],
+  edges:[edge("A","B","sim"),edge("C","B","sim")]};
+const check = () => R.inspectPaperBridge(R.factIndex(fixture),fixture,"A","C");
+assert.equal(check().kind,"unclassified");
+assert.deepEqual(check().hubs,[]);
+fixture.edges[1] = edge("C","B","related");
+assert.equal(check().kind,"unclassified");
+fixture.edges[0] = edge("A","B","related");
+assert.equal(check().kind,"verified_bridge");
+""")
 
     def test_basket_comparison_and_citations(self):
         self.check_js(r"""

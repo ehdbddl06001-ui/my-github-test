@@ -1618,7 +1618,7 @@ window.MEDKOS_STRUCTBIO = {
    "label": "Voltage-gated inwardly rectifying potassium channel KCNH2",
    "gene": "KCNH2",
    "uniprot": "Q12809",
-   "pdbId": "1BYW",
+   "pdbId": "9CHQ",
    "target": null,
    "tool": null,
    "chain": null,
@@ -1627,7 +1627,7 @@ window.MEDKOS_STRUCTBIO = {
    "iptm": null,
    "resolution": null,
    "method": null,
-   "fetchedAt": "2026-12-17",
+   "fetchedAt": "2026-12-18",
    "version": 6,
    "ss": {
     "H": 396,
@@ -1712,22 +1712,22 @@ window.MEDKOS_STRUCTBIO = {
    "structures": [],
    "pdb": [
     {
-     "id": "1BYW",
-     "title": "STRUCTURE OF THE N-TERMINAL DOMAIN OF THE HUMAN-ERG POTASSIUM CHANNEL",
-     "method": "X-RAY DIFFRACTION",
-     "resolution": 2.6,
-     "released": "1998-12-16",
-     "pmid": "9845367",
-     "doi": "10.1016/S0092-8674(00)81635-9"
+     "id": "9CHQ",
+     "title": "Cryo-EM structure of the human ether-a-go-go related K+ channel (hERG) in 3 mM K+",
+     "method": "ELECTRON MICROSCOPY",
+     "resolution": 3.0,
+     "released": "2024-08-21",
+     "pmid": "39209832",
+     "doi": "10.1038/s41467-024-51208-w"
     },
     {
-     "id": "1UJL",
-     "title": "Solution Structure of the HERG K+ channel S5-P extracellular linker",
-     "method": "SOLUTION NMR",
-     "resolution": null,
-     "released": "2003-11-04",
-     "pmid": "13680209",
-     "doi": "10.1074/jbc.M212824200"
+     "id": "8ZYQ",
+     "title": "Cryo-EM Structure of pimozide-bound hERG Channel",
+     "method": "ELECTRON MICROSCOPY",
+     "resolution": 3.18,
+     "released": "2024-09-18",
+     "pmid": "39321803",
+     "doi": "10.1016/j.str.2024.08.021"
     }
    ],
    "diffs": [],
@@ -1746,7 +1746,7 @@ window.MEDKOS_STRUCTBIO = {
    "label": "Potassium voltage-gated channel subfamily KQT member 1",
    "gene": "KCNQ1",
    "uniprot": "P51787",
-   "pdbId": "12DK",
+   "pdbId": "7XNN",
    "target": null,
    "tool": null,
    "chain": null,
@@ -1755,7 +1755,7 @@ window.MEDKOS_STRUCTBIO = {
    "iptm": null,
    "resolution": null,
    "method": null,
-   "fetchedAt": "2026-12-17",
+   "fetchedAt": "2026-12-18",
    "version": 6,
    "ss": {
     "H": 383,
@@ -1840,22 +1840,22 @@ window.MEDKOS_STRUCTBIO = {
    "structures": [],
    "pdb": [
     {
-     "id": "12DK",
-     "title": "structure of human KCNQ1-CaM-PIP2 intermediate state",
+     "id": "7XNN",
+     "title": "human KCNQ1-CaM-ML277-PIP2 complex in state B",
      "method": "ELECTRON MICROSCOPY",
-     "resolution": 3.47,
-     "released": "2026-05-06",
-     "pmid": "41282193",
-     "doi": "10.21203/rs.3.rs-7609003/v1"
+     "resolution": 2.5,
+     "released": "2022-12-14",
+     "pmid": "36763058",
+     "doi": "10.1073/pnas.2207067119"
     },
     {
-     "id": "3BJ4",
-     "title": "The KCNQ1 (Kv7.1) C-terminus, a multi-tiered scaffold for subunit assembly and protein interaction",
-     "method": "X-RAY DIFFRACTION",
-     "resolution": 2.0,
-     "released": "2008-01-15",
-     "pmid": "18165683",
-     "doi": "10.1074/jbc.M707541200"
+     "id": "9UJ4",
+     "title": "Structure of human KCNQ1-CaM complex",
+     "method": "ELECTRON MICROSCOPY",
+     "resolution": 2.59,
+     "released": "2026-04-22",
+     "pmid": null,
+     "doi": null
     }
    ],
    "diffs": [],
@@ -2341,7 +2341,7 @@ window.MEDKOS_STRUCTBIO = {
    "label": "Sodium channel protein type 5 subunit alpha",
    "gene": "SCN5A",
    "uniprot": "Q14524",
-   "pdbId": "2KBI",
+   "pdbId": "6LQA",
    "target": null,
    "tool": null,
    "chain": null,
@@ -2350,7 +2350,7 @@ window.MEDKOS_STRUCTBIO = {
    "iptm": null,
    "resolution": null,
    "method": null,
-   "fetchedAt": "2026-12-17",
+   "fetchedAt": "2026-12-18",
    "version": 6,
    "ss": {
     "H": 1113,
@@ -2615,22 +2615,22 @@ window.MEDKOS_STRUCTBIO = {
    "structures": [],
    "pdb": [
     {
-     "id": "2KBI",
-     "title": "Solution NMR structure of the C-terminal EF-hand domain of human cardiac sodium channel NaV1.5",
-     "method": "SOLUTION NMR",
-     "resolution": null,
-     "released": "2008-12-23",
-     "pmid": "19074138",
-     "doi": "10.1074/jbc.M807747200"
+     "id": "6LQA",
+     "title": "voltage-gated sodium channel Nav1.5 with quinidine",
+     "method": "ELECTRON MICROSCOPY",
+     "resolution": 3.3,
+     "released": "2021-03-24",
+     "pmid": "33684260",
+     "doi": "10.1002/anie.202102196"
     },
     {
-     "id": "2L53",
-     "title": "Solution NMR Structure of apo-calmodulin in complex with the IQ motif of Human Cardiac Sodium Channel NaV1.5",
-     "method": "SOLUTION NMR",
-     "resolution": null,
-     "released": "2011-01-05",
-     "pmid": "21167176",
-     "doi": "10.1016/j.jmb.2010.11.046"
+     "id": "7DTC",
+     "title": "voltage-gated sodium channel Nav1.5-E1784K",
+     "method": "ELECTRON MICROSCOPY",
+     "resolution": 3.3,
+     "released": "2021-03-24",
+     "pmid": "33712541",
+     "doi": "10.1073/pnas.2100069118"
     }
    ],
    "diffs": [],

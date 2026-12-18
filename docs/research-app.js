@@ -928,9 +928,10 @@
         return;
       }
       const risk = api.computeLateFusionRisk({coding,noncoding,ecg});
-      const pct = x=>(x*100).toFixed(1)+"%";
-      add(parent,"h3","교육용 결합 위험 확률 "+pct(risk.score)+" · CI "+pct(risk.ci_low)+"–"+pct(risk.ci_high));
-      add(parent,"small","코딩 0.35, 비코딩 0.15(선택), ECG 0.50의 가상 로그오즈 가중치와 QTc 보정값을 사용합니다. 구간은 입력 CI 양 끝을 전파한 범위입니다.");
+      // 가중치가 임의라서 이 수는 발생 확률이 아니고, 범위도 신뢰구간이 아니다 — 퍼센트 · CI 로 적지 않는다.
+      const idx = x=>x.toFixed(2);
+      add(parent,"h3","합성 결합 지수 "+idx(risk.score)+" · 입력 구간 끝값 범위 "+idx(risk.ci_low)+"–"+idx(risk.ci_high));
+      add(parent,"small","발생 확률이 아닙니다. 코딩 0.35, 비코딩 0.15(선택), ECG 0.50 은 계산 흐름을 보이려고 임의로 정한 가중치이고, 자료로 추정하거나 검증한 값이 아닙니다. 범위는 신뢰구간이 아니라 입력 구간의 양 끝을 넣어 본 값입니다(0~1, QTc 보정 포함).");
       for (const layer of risk.contributions) {
         const bar = add(parent,"div","","twin-contribution");
         add(bar,"span",layer.name+" "+(layer.effect<0?"↓":layer.effect>0?"↑":"·")+" "+layer.percent.toFixed(1)+"%");

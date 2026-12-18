@@ -1,6 +1,7 @@
 """Synthetic one-compartment tests, offline Node + Python standard library."""
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import unittest
 
@@ -9,6 +10,8 @@ from twin_schema import validate_twin_case
 
 
 def js(expr):
+    if not shutil.which("node"):
+        raise unittest.SkipTest("node 없음")
     code = "const P=require('./docs/twin-pkpd.js');console.log(JSON.stringify("+expr+"));"
     return json.loads(subprocess.check_output(["node", "-e", code], cwd=Path(__file__).resolve().parents[1],
                                               text=True, encoding="utf-8"))
@@ -90,6 +93,25 @@ class PKPD(unittest.TestCase):
         values = js("""[{}, {weight:55}, {age:70}, {cyp2c9:'poor'}, {vkorc1:'sensitive'},
                      {interaction:true}].map(x=>P.simulate(x).simulations[3].predicted_mean)""")
         self.assertTrue(all(v > values[0] for v in values[1:]))
+
+    def test_warfarin_effect_lags_exposure(self):
+        """지연이 없던 첫 구현은 첫 노출 24시간 뒤 1.78 을 냈다 — 와파린 효과는 2~3일 늦게 따라온다."""
+        sim = js("P.simulate()")
+        mean = dict(zip(sim["hours"], (s["predicted_mean"] for s in sim["simulations"])))
+        self.assertEqual(mean[0], 1)
+        self.assertLess(mean[24], 1.4)
+        self.assertLess(mean[72], 2.0)
+        self.assertTrue(2.2 < mean[168] < mean[240] < 2.6)
+        self.assertEqual(sorted(mean.values()), list(mean.values()))
+        # 3일째 값은 마지막 값(평형)에 아직 못 미친다 — 1일째에 이미 절반을 넘으면 지연이 빠진 것이다
+        self.assertLess((mean[24] - 1) / (mean[240] - 1), .3)
+        self.assertLess((mean[72] - 1) / (mean[240] - 1), .7)
+
+    def test_units_say_synthetic_scale(self):
+        """무차원 모형이라 실제 단위(INR · mcg/mL)로 적지 않는다."""
+        for drug in ("warfarin", "vancomycin"):
+            for row in js("P.simulate({drug:'" + drug + "'})")["simulations"]:
+                self.assertTrue(row["unit"].endswith("눈금"), row["unit"])
 
     def test_trough_precedes_next_pulse(self):
         a,b = js("[90,45].map(egfr=>P.simulate({drug:'vancomycin',egfr,interval:12}))")

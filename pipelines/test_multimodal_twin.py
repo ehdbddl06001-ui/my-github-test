@@ -1,11 +1,14 @@
 """No external data. Exercise the timeline adapter and transparent risk model with Node."""
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import unittest
 
 
 def js(expr):
+    if not shutil.which("node"):
+        raise unittest.SkipTest("node 없음")
     script = "const T=require('./docs/twin-timeline.js');console.log(JSON.stringify("+expr+"));"
     return json.loads(subprocess.check_output(["node","-e",script], cwd=Path(__file__).resolve().parents[1],
                                              text=True,encoding="utf-8"))
@@ -57,6 +60,15 @@ class Timeline(unittest.TestCase):
         self.assertLess(a["score"],c["score"])
         self.assertLess(d["ci_low"],a["ci_low"])
         self.assertEqual(a["score"],d["score"])
+
+    def test_screen_does_not_call_it_a_probability(self):
+        """가중치가 임의인 지수다 — 화면이 「위험 확률 · CI」로 적으면 안 된다(2026-12-18: 34.1 % · CI 로 보였다)."""
+        app = (Path(__file__).resolve().parents[1] / "docs" / "research-app.js").read_text(encoding="utf-8")
+        block = app.split("function showRisk(", 1)[1].split("function showValidation(", 1)[0]
+        self.assertNotIn("확률 \"", block)
+        self.assertNotRegex(block, r'"[^"]*· CI "\+pct')
+        for phrase in ("발생 확률이 아닙니다", "임의로 정한 가중치", "신뢰구간이 아니라"):
+            self.assertIn(phrase, block)
 
     def test_rejects_point_estimates(self):
         self.assertEqual(js("""[{}, {ci_low:.6,ci_high:.7},{ci_low:0,ci_high:1}].map(bounds=>{

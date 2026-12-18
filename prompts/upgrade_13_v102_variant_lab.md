@@ -41,6 +41,7 @@
 
 1. **표적 등록부 확장 (`content/structbio/targets.yaml`)**:
    - 심장 이온채널 3종(`kcnh2` / UniProt `Q12809`, `scn5a` / UniProt `Q14524`, `kcnq1` / UniProt `P51787`)의 검증된 UniProt·PDB 정보와 도메인/주요 잔기(`transmembrane`, `pore`, `cytoplasmic`)를 등록한다(서열 미일치 시 `fetch_structbio.py` 가 자동 차단).
+   - **정정(2026-12-18)**: 실험 구조(PDB)는 UniProt 교차참조 가운데 **단백질을 넓게 덮는 것 → 해상도가 좋은 것** 순으로 2개를 고른다(`fetch_structbio.pdb_rank`). 처음 구현은 ID 알파벳순 앞 2개를 골라 조각 구조가 잡혔다(KCNH2 → `1BYW` N말단 도메인 · `1UJL` 펩타이드, SCN5A → `2KBI` · `2L53`).
 2. **도메인별 변이 3D 핀 & pLDDT × AlphaMissense 중첩 (`docs/structbio-3d.js`, `docs/structbio-app.js`)**:
    - 3D 뷰어에서 변이의 구조 도메인(`pore` · `transmembrane` · `cytoplasmic`)과 `l1_scores` 신뢰구간(`ci_low ~ ci_high`), `pLDDT` 값을 함께 오버레이한다.
    - `docs/style.css` 토큰 블록에만 필요한 색 변수를 추가한다.

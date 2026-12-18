@@ -448,11 +448,19 @@ def shared_terms(a: dict[str, float], b: dict[str, float]) -> list[str]:
     return sorted(kept, key=lambda t: (-round(a[t] * b[t], 9), t))
 
 
-def paper_bridge_analysis(nodes, edges, papers, vecs):
-    """유사도 후보와 실제 기록된 경로를 따로 본다. 그래프를 수정하지 않는다."""
+def paper_bridge_analysis(nodes, edges, papers, vecs, thin=frozenset()):
+    """유사도 후보와 실제 기록된 경로를 따로 본다. 그래프를 수정하지 않는다.
+
+    공통 중점(verified_bridge)은 **기록된 연결**(related · link · root …)만으로 정한다. 글자 유사도 엣지(rel="sim")는
+    kind 가 fact 여도 「재어 보니 낱말이 겹친다」일 뿐이라 중점 판정에서 뺀다 — 전에는 「A 와 비슷한 B 가 C 와도 비슷하다」가
+    중점으로 세어져 1,168쌍 중 1,081쌍이 유사도뿐이었다(2026-12-18 실측). 걸음 수(graphHops)는 전처럼 sim 도 따라간다.
+
+    연구 공백(research_gap)은 견줄 글이 있는 논문끼리만 본다. thin(= thin_papers: 초록 없는 카드 · 철회 · 정정 공지)이
+    끼면 제목 낱말 하나로 유사도가 1.00 이 된다 — 공백 60쌍 중 54쌍이 그랬다. 지침 · 종설끼리의 쌍도 연구 공백이 아니다.
+    """
     by = {n["id"]: n for n in nodes}
     vectors = vecs if isinstance(vecs, dict) else {p["id"]: v for p, v in zip(papers, vecs)}
-    fact, possible = ({key: set() for key in by} for _ in range(2))
+    fact, recorded, possible = ({key: set() for key in by} for _ in range(3))
     for e in edges:
         a, b = e["a"], e["b"]
         if a not in by or b not in by:
@@ -460,6 +468,9 @@ def paper_bridge_analysis(nodes, edges, papers, vecs):
         if e["kind"] == "fact":
             fact[a].add(b)
             fact[b].add(a)
+            if e.get("rel") != "sim":
+                recorded[a].add(b)
+                recorded[b].add(a)
         elif e["kind"] == "hypothesis" and (e["rel"] in {"principle", "reasoning", "lens", "lens-ref"}
                                             or {by[a]["kind"], by[b]["kind"]} & {"reasoning", "lens"}):
             possible[a].add(b)
@@ -513,7 +524,7 @@ def paper_bridge_analysis(nodes, edges, papers, vecs):
         separation = ((hops or 5) - 1) / 4
         score = round(min(100., (55 * sim + 45 * separation) * (1.25 if cross else 1)), 2)
         row = dict(a=a, c=c, sim=sim, graphHops=hops, crossTopic=cross, gapTension=score)
-        centers = sorted(i for i in fact[a] & fact[c] if eligible(i))
+        centers = sorted(i for i in recorded[a] & recorded[c] if eligible(i))
         if centers:
             for i in centers:
                 hub = hubs.setdefault(i, dict(id=i, kind="verified_bridge", pairs=[], topics=set(), centrality=0.))
@@ -527,6 +538,8 @@ def paper_bridge_analysis(nodes, edges, papers, vecs):
             hypotheses.append(dict(row, kind="hypothesis_bridge", via=via, sharedTerms=common, needsVerification=True))
             continue
         if hops in (1, 2):
+            continue
+        if a in thin or c in thin or {by[a].get("studyType"), by[c].get("studyType")} <= NO_SINGLE_RESULT:
             continue
         # 공백의 범위는 현재 번들이다. 논문 두 편의 ID가 같으면 재빌드 후에도 키가 같다.
         gid = "gap-" + hashlib.sha256((a + "\n" + c).encode()).hexdigest()[:16]
@@ -553,6 +566,18 @@ def paper_bridge_analysis(nodes, edges, papers, vecs):
         hub["pairs"].sort(key=rank)
     return {"bridgeHubs": sorted(hubs.values(), key=lambda h: (-h["centrality"], h["id"])),
             "hypothesisBridges": sorted(hypotheses, key=rank), "researchGaps": sorted(gaps, key=rank)[:60]}
+
+
+THIN_ABSTRACT = 200   # 글자. 이보다 짧으면 「초록 없음」 자리표이거나 한 줄 요지다
+NOTICE_TITLE = re.compile(r"^\W*(?:statement of retraction|retraction|retracted|erratum|corrigendum|correction|"
+                          r"expression of concern)\b", re.I)
+
+
+def thin_papers(papers):
+    """낱말 유사도로 견줄 글이 없는 논문 — 초록이 없거나 한 줄이거나, 철회 · 정정 공지."""
+    return {p["id"] for p in papers
+            if len(" ".join(str(p.get("abstract") or "").split())) < THIN_ABSTRACT
+            or NOTICE_TITLE.search(str(p.get("title") or ""))}
 
 
 def detect_gap_resolutions(gaps, recent_papers, paper_vecs):
@@ -630,11 +655,33 @@ CUE_PATTERNS = {
     "followUpCue": r"\b(?:median |mean )?follow[- ]?up\b|\b(?:for|after|at|over) \d+(?:\.\d+)? (?:days|weeks|months|years)\b",
     "endpointCue": r"\b(?:primary|main|secondary) (?:efficacy |clinical |safety )?(?:outcome|end ?point|measure)s?\b",
 }
+# 병명 속 낱말("reduced ejection fraction")과 "non-inferior" 는 방향 단서가 아니다.
 OPPOSED = (
-    re.compile(r"\b(?:benefits?|beneficial|reduction|reduced|effective|improved|decreased risk|lower risk)\b", re.I),
+    re.compile(r"\b(?:benefits?|beneficial|reduction|reduced(?! (?:left ventricular )?ejection fraction)|effective|"
+               r"improved|decreased risk|lower risk)\b", re.I),
     re.compile(r"\b(?:no (?:significant |clinical )?(?:benefits?|difference|reduction|effect)|not effective|"
-               r"did not (?:improve|reduce)|null|increased risk|higher risk|inferior)\b", re.I),
+               r"did not (?:improve|reduce)|null|increased risk|higher risk|(?<!non-)(?<!non )(?<!not )inferior)\b", re.I),
 )
+# 방향 단서를 찾는 구간과 걸러낼 쌍(2026-12-18 고침). 전에는 제목 + 초록 어디서든 낱말을 찾아, 배경 문장의 "increased risk"
+# 한 마디로 방향이 정해졌고 상충 후보 1위가 같은 지침의 2016 · 2021판이었다.
+VERDICT_MARK = re.compile(r"\b(?:conclusions?|interpretation|in conclusion|in summary)\b\s*[:.]?", re.I)
+EDITION_WORDS = re.compile(r"\b(?:19|20)\d{2}\b|\b\d+(?:st|nd|rd|th)\b|\b(?:updated?|updates|revised|revision|focused|version|"
+                           r"edition|executive summary|part [ivx\d]+)\b")
+NO_SINGLE_RESULT = {"guideline", "review"}   # 여러 결과를 모아 적은 문서 — 낱말 하나로 방향을 말할 수 없다
+
+
+def verdict_text(abstract):
+    """결론 구간 — "Conclusion(s):" 같은 표지 뒤, 없으면 초록의 마지막 두 문장. 배경 · 방법 문장은 보지 않는다."""
+    text = " ".join(str(abstract or "").replace("**", "").split())
+    marks = list(VERDICT_MARK.finditer(text))
+    if marks:
+        return text[marks[-1].end():].strip()
+    return " ".join(re.split(r"(?<=[.!?])\s+", text)[-2:])
+
+
+def edition_key(title):
+    """판 · 연도만 다른 같은 문서를 한 열쇠로 — "2016 … Guidelines" 와 "2021 … Guidelines: update"."""
+    return " ".join(re.findall(r"[a-z]+", EDITION_WORDS.sub(" ", str(title or "").lower())))
 
 
 def comparison_cues(abstract):
@@ -658,10 +705,18 @@ def comparison_cues(abstract):
 
 
 def detect_conflicting_evidence(papers, similarities=None):
-    """제목·초록의 방향 단서가 서로 다른 쌍. 원문 검토 전 가설이며 엣지를 생성하지 않는다."""
-    directions = {}
+    """초록 결론 구간의 방향 단서가 서로 다른 쌍. 원문 검토 전 가설이며 엣지를 생성하지 않는다.
+
+    지침 · 종설은 빼고(여러 결과를 모은 문서), 판 · 연도만 다른 같은 문서끼리도 뺀다. 그래도 낱말 비교일 뿐이라
+    대상 · 평가지표가 같은지는 사람이 원문에서 확인해야 한다.
+    """
+    directions, editions = {}, {}
     for paper in papers:
-        text = " ".join(str(paper.get(key) or "") for key in ("title", "abstract"))
+        if (study_design(paper.get("title"), paper.get("abstract"))[0] in NO_SINGLE_RESULT
+                or NOTICE_TITLE.search(str(paper.get("title") or ""))):
+            continue
+        editions[paper["id"]] = edition_key(paper.get("title"))
+        text = verdict_text(paper.get("abstract"))
         negative = OPPOSED[1].search(text)
         positive = OPPOSED[0].search(OPPOSED[1].sub(" ", text))
         if bool(positive) != bool(negative):
@@ -673,6 +728,8 @@ def detect_conflicting_evidence(papers, similarities=None):
         if a not in directions or b not in directions or directions[a][0] == directions[b][0]:
             continue
         if pair["score"] < SIM_MIN or len(pair["terms"]) < SIM_SHARED_MIN:
+            continue
+        if editions[a] and editions[a] == editions[b]:
             continue
         rows.append(dict(a=a, b=b, kind="hypothesis", verification_status="needs_fulltext_review",
                          cueA=directions[a][1], cueB=directions[b][1], score=pair["score"], terms=pair["terms"]))
@@ -1523,7 +1580,7 @@ def build(src: dict, today: str | None = None) -> tuple[dict, list[str]]:
                   "hypothesis": sum(e["kind"] == "hypothesis" for e in edges), "kinds": dict(sorted(by_kind.items())), "rels": dict(sorted(by_rel.items()))},
         "lenses": [{"key": l["key"], "ko": l["ko"], "blurb": l["blurb"], "axis": list(LENS_AXIS[l["key"]])} for l in LENSES],
         "layers": LAYER_NAME, "kinds": KIND_NAME,
-        "discoveries": {**discoveries(nodes, edges), **paper_bridge_analysis(nodes, edges, papers, vecs),
+        "discoveries": {**discoveries(nodes, edges), **paper_bridge_analysis(nodes, edges, papers, vecs, thin_papers(papers)),
                         "conflictCandidates": conflict_candidates,
                         "gapResolutions": resolution_alerts(src.get("previous", {}), papers, vecs, nodes, edges)},
         "qidObjectives": {qid: obj for qid, obj in sorted(src.get("qidObjectives", {}).items())

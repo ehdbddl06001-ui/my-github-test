@@ -151,8 +151,8 @@ var MEDKOS_EVIDENCE_DESK = (() => {
     function draw() {
       const pair = pairs[select.value];
       note.className = pair ? "knowledge-diff" : "";
-      note.textContent = pair ? "가설 · 원문 대조 필요 · 제목·초록의 표현이 다릅니다. 대상과 평가지표가 같은지 확인하세요." :
-        "방향 단서가 다른 논문 쌍 " + pairs.length + "건 · 선택 목록에서 비교하세요.";
+      note.textContent = pair ? "가설 · 원문 대조 필요 · 초록 결론 문장의 낱말만 견준 것입니다. 대상과 평가지표가 같은지 확인하세요." :
+        "결론의 방향 낱말이 다른 논문 쌍 " + pairs.length + "건(지침 · 종설 제외) · 선택 목록에서 비교하세요.";
       const ids = pair ? [pair.a,pair.b] : MEDKOS_BASKET.ids();
       result.replaceChildren();
       compare(result,ids.map(id=>by.get(id)).filter(n=>n?.kind === "paper"));
