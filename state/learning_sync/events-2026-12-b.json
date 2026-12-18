@@ -31,5 +31,6 @@
 {"kind":"view","what":"note","objective":"cn.peds.rheumatic-fever.secondary-prophylaxis","qid":null,"eid":"pc-6cgqx4-mxso93hv-bwt10","t":"2026-12-18T07:33:35.347Z","day":"2026-12-18","device":"pc-6cgqx4"},
 {"kind":"check","objective":"cn.peds.rheumatic-fever.secondary-prophylaxis","idx":0,"result":"ok","phase":"delayed","eid":"pc-6cgqx4-mxsokqmj-pztzo","t":"2026-12-18T07:42:38.539Z","day":"2026-12-18","device":"pc-6cgqx4"},
 {"kind":"check","objective":"cn.peds.rheumatic-fever.secondary-prophylaxis","idx":2,"result":"ok","phase":"delayed","eid":"pc-6cgqx4-mxsomhs0-ichhl","t":"2026-12-18T07:44:00.384Z","day":"2026-12-18","device":"pc-6cgqx4"},
-{"kind":"check","objective":"cn.peds.rheumatic-fever.secondary-prophylaxis","idx":1,"result":"ok","phase":"delayed","eid":"pc-6cgqx4-mxsomr50-0dwc5","t":"2026-12-18T07:44:12.516Z","day":"2026-12-18","device":"pc-6cgqx4"}
+{"kind":"check","objective":"cn.peds.rheumatic-fever.secondary-prophylaxis","idx":1,"result":"ok","phase":"delayed","eid":"pc-6cgqx4-mxsomr50-0dwc5","t":"2026-12-18T07:44:12.516Z","day":"2026-12-18","device":"pc-6cgqx4"},
+{"kind":"check","objective":"cn.peds.rheumatic-fever.secondary-prophylaxis","idx":4,"result":"miss","phase":"delayed","eid":"pc-6cgqx4-mxsopv6x-tbr9q","t":"2026-12-18T07:46:37.737Z","day":"2026-12-18","device":"pc-6cgqx4"}
 ]}
