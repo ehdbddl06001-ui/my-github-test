@@ -763,6 +763,12 @@ class MedicalDepth(unittest.TestCase):
             ("Prevention of X: recommendations of the Advisory Committee", "", ("guideline", "recommendations of the")),
             ("Drug toxicities, Version 1.2019", "", ("guideline", "Version 1.2019")),
             ("Resistant hypertension: a scientific statement from the Association", "randomized", ("guideline", "scientific statement")),
+            # 지침을 다룬 1차 연구는 그 연구 설계다 — 지침이 아니다(paper-2026-0637)
+            ("Clinical Impact of the 2023 European Guidelines - A Single-Center Retrospective Study", "",
+             ("cohort", "Retrospective")),
+            ("Implementing the sepsis guidelines: a cluster randomized trial", "", ("rct", "randomized")),
+            ("Guidelines for response criteria in clinical trials of lymphoma", "", ("guideline", "Guidelines")),
+            ("Practice parameter: diagnosis of dementia (an evidence-based review)", "", ("guideline", "Practice parameter")),
         ):
             with self.subTest(title=title):
                 self.assertEqual(C.study_design(title, abstract), expected)
