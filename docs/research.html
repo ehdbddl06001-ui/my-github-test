@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 도전! 논문 준비 (의료 AI 연구 워크스페이스)</title>
-<script src="theme.js?v=108"></script>
-<link rel="stylesheet" href="style.css?v=108" />
-<link rel="stylesheet" href="research.css?v=108" />
+<script src="theme.js?v=109"></script>
+<link rel="stylesheet" href="style.css?v=109" />
+<link rel="stylesheet" href="research.css?v=109" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#f3f6fa" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -15,6 +15,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+<link rel="stylesheet" href="design.css?v=109" />
+<script src="design.js?v=109" defer></script>
 </head>
 <body>
 <nav class="nav">
@@ -32,7 +34,11 @@
   <a href="whatsnew.html">🆕 새 자료</a>
   <a href="search.html">🔍 검색</a>
 </nav>
-<button type="button" id="inboxOpen" class="wn-btn">＋ 내 수집함</button>
+<section class="research-tools" aria-labelledby="researchToolsTitle">
+<div class="research-tools-head">
+  <h2 id="researchToolsTitle">연구 도구</h2>
+  <button type="button" id="inboxOpen" class="wn-btn">＋ 내 수집함</button>
+</div>
 
 <details class="rs-wrap twin-panel" id="cardioDesk" hidden>
   <summary>심장 연구 · 유전 정보와 ECG 경과</summary>
@@ -79,7 +85,7 @@
   <div id="ideaResults" role="status"></div>
 </details>
 <details id="gapDesk" class="rs-wrap">
-  <summary>🕳 연구 공백 소스 백로그</summary>
+  <summary>연구 공백 소스 백로그</summary>
   <p class="muted">논문 사이의 근거와 읽기 중 남긴 질문을 검토합니다. 동기화 키를 설정하면 메모와 상태를 암호화해 동기화합니다.</p>
   <div class="rs-backup-row">
     <label>단계 <select id="gapFilter"><option value="">전체</option></select></label>
@@ -91,20 +97,21 @@
   <p id="gapStatus" role="status"></p>
   <div id="gapList"></div>
 </details>
+</section>
 <main id="rsRoot" class="rs-wrap"></main>
 
 <script src="research.js"></script>
 <script src="twin-cases.js"></script>
-<script src="twin-timeline.js?v=108"></script>
-<script src="features.js?v=108"></script>
-<script src="twin-pkpd.js?v=108"></script>
-<script src="synckey.js?v=108"></script>
-<script src="sessions.js?v=108"></script>
-<script src="tracks-sync.js?v=108"></script>
-<script src="constellation-research.js?v=108"></script>
-<script src="research-basket.js?v=108"></script>
-<script src="research-app.js?v=108"></script>
-<script src="inbox-drawer.js?v=108"></script>
-<script src="pwa.js?v=108"></script>
+<script src="twin-timeline.js?v=109"></script>
+<script src="features.js?v=109"></script>
+<script src="twin-pkpd.js?v=109"></script>
+<script src="synckey.js?v=109"></script>
+<script src="sessions.js?v=109"></script>
+<script src="tracks-sync.js?v=109"></script>
+<script src="constellation-research.js?v=109"></script>
+<script src="research-basket.js?v=109"></script>
+<script src="research-app.js?v=109"></script>
+<script src="inbox-drawer.js?v=109"></script>
+<script src="pwa.js?v=109"></script>
 </body>
 </html>

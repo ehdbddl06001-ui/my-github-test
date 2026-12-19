@@ -1057,6 +1057,26 @@ function todayCardDeck(solved) {
   const s = solved || solvedIds();
   return todayDeck(unionLists(SEL.map((d) => deckList(d).filter((q) => !s.has(q.id)))), s);
 }
+function renderStudyDays(days, day) {
+  const chart = $("studyDays");
+  if (!chart) return;
+  const totals = new Map();
+  for (const d of days) totals.set(d, (totals.get(d) || 0) + 1);
+  const week = Array.from({length: 7}, (_, i) => addDayStr(day, i - 6));
+  const peak = Math.max(1, ...week.map(d => totals.get(d) || 0));
+  chart.replaceChildren();
+  for (const d of week) {
+    const n = totals.get(d) || 0;
+    const item = document.createElement("li");
+    item.title = dayKo(d) + " · " + n + "문항";
+    item.setAttribute("aria-label", item.title);
+    const bar = document.createElement("span");
+    bar.style.setProperty("--share", (100 * n / peak) + "%");
+    const weekday = "일월화수목금토"[new Date(d).getUTCDay()];
+    item.append(String(n), bar, d === day ? "오늘" : weekday);
+    chart.appendChild(item);
+  }
+}
 function renderToday() {
   const box = $("todayBox");
   if (!box) return;
@@ -1076,18 +1096,39 @@ function renderToday() {
   renderTodayFocus();
   const kp = $("todayKeep");
   if (kp) kp.checked = keepOn();
+  const day = todayStr();
+  const date = $("studyDate");
+  if (date) {
+    date.dateTime = day;
+    date.textContent = dayKo(day) + " " + "일월화수목금토"[new Date(day).getUTCDay()] + "요일";
+  }
+  const setting = $("studySetting");
+  if (setting) {
+    const active = focusSubjects(loadFocus(), day).map(subjKo);
+    const ratio = box.querySelector('[data-backlog][aria-pressed="true"]');
+    setting.textContent = [ratio?.textContent, ...active, keepOn() && "다시 확인"].filter(Boolean).join(" · ");
+  }
+  const counts = [c.due && "복습 " + c.due + "문항", c.keep && "다시 확인 " + c.keep + "문항",
+    (c.focus + c.weak + c.base) && "새 문항 " + (c.focus + c.weak + c.base) + "개"];
   $("todayPlan").textContent = plan.length
+    ? [examName(), ...counts, counts.filter(Boolean).length > 1 && "총 " + plan.length + "문항"].filter(Boolean).join("  ·  ")
+    : "풀 문항이 없습니다. 아래에서 다른 종목을 골라 보세요.";
+  if ($("studyBreakdown")) $("studyBreakdown").textContent = plan.length
     ? `${parts.join(" + ")} = ${plan.length}문항 · 새 문항은 ${examName()}의 안 푼 것에서 고릅니다.`
     : "오늘 풀 문항이 없습니다 — 고른 종목을 다 풀었고 복습 예정도 없습니다.";
   const sb = $("todayStartBtn");
-  sb.textContent = plan.length ? `▶ ${min}분 학습 시작 (${plan.length}문항)` : "▶ 오늘의 학습";
+  sb.textContent = plan.length ? `${min}분 학습 시작` : "오늘의 학습";
   sb.disabled = !plan.length;
   if ($("briefStart")) $("briefStart").disabled = sb.disabled;
   const st = $("todayStreak");
   if (st && typeof LEARN === "object" && LEARN.load) {
     const days = LEARN.load().filter((e) => e && e.kind === "answer").map((e) => e.day || String(e.t || "").slice(0, 10));
     const k = studyStreak(days, todayStr());
-    st.textContent = `오늘 ${k.today}문항 · 최근 7일 ${k.week}문항` + (k.streak > 1 ? ` · ${k.streak}일째 이어 푸는 중` : "");
+    st.textContent = k.week + "문항";
+    const today = document.createElement("span");
+    today.textContent = "오늘 " + k.today + "문항" + (k.streak > 1 ? " · " + k.streak + "일 연속" : "");
+    st.appendChild(today);
+    renderStudyDays(days, day);
   }
   if (window.MEDKOS_WEEKLY) MEDKOS_WEEKLY.homeLine($("todayBox"));   // 이번 주 한 줄 + 주간 리포트 열기(weekly.js)
   renderExtTracks();
@@ -1683,7 +1724,7 @@ function renderQuestion() {
   q.options.forEach((opt, i) => {
     const b = document.createElement("button");
     b.className = "opt";
-    b.innerHTML = `<span class="num">${label(i, q)}</span>${escapeHtml(opt)}`;
+    b.innerHTML = `<span class="num">${labelsFor(q) === CIRCLED ? i + 1 : label(i, q)}</span><span>${escapeHtml(opt)}</span>`;
     b.onclick = () => grade(i, b);
     box.appendChild(b);
   });
@@ -1778,10 +1819,10 @@ function atlasLinksHtml(q) {
 function renderExplanation(q, chosenIdx, ok) {
   const el = $("explanation");
   const verdict = ok
-    ? `<div class="verdict ok">✅ 정답입니다! 정답: ${label(q.answer - 1, q)}</div>`
-    : `<div class="verdict bad">❌ 오답입니다. 당신의 선택: ${label(chosenIdx, q)} / 정답: ${label(q.answer - 1, q)}
-       <div class="muted">${q.isCheck ? "↳ 정리본 학습 기록에 남았습니다." : q.isVariant ? "↳ 학습 기록에 남았습니다 — 「오답 복습」에서 이 변형을 다시 풀 수 있습니다."
-                                          : "↳ 이 오답은 오답노트에 자동 저장되었습니다."}</div></div>`;
+    ? `<div class="verdict ok">정답입니다 · ${label(q.answer - 1, q)}</div>`
+    : `<div class="verdict bad">오답입니다 · 내 선택 ${label(chosenIdx, q)} / 정답 ${label(q.answer - 1, q)}
+       <div class="muted">${q.isCheck ? "정리본 학습 기록에 남았습니다." : q.isVariant ? "학습 기록에 남았습니다 — 「오답 복습」에서 이 변형을 다시 풀 수 있습니다."
+                                          : "오답노트에 자동 저장했습니다."}</div></div>`;
 
   let bodyHtml;
   if (q.explanationItems && q.explanationItems.length) {
@@ -2105,7 +2146,7 @@ function pauseQuiz() {
 
 /* ---------- 문항 화면 키보드(2026-12-11 UI-A) — 판단은 <quick-keys> 덩이, 여기서는 상태를 읽고 기존 단추를 누른다 ---------- */
 // 겹침 창: 그림 확대 · 필기장(펜으로 풀기 · 학습서 필기 · 필기 모음) · 로그인 · 좁은 화면 「더보기」 · 열린 dialog
-const QK_OVERLAYS = ".zoom:not(.hidden), .ink-ov:not(.hidden), .ink-list:not(.hidden), .ink-login:not(.hidden), .more-sheet:not(.hidden), dialog[open]";
+const QK_OVERLAYS = ".zoom:not(.hidden), .ink-ov:not(.hidden), .ink-list:not(.hidden), .ink-login:not(.hidden), .more-sheet:not(.hidden), .mk-pop:not([hidden]), dialog[open]";
 function quickKeyState() {
   const quiz = $("quiz");
   const a = document.activeElement;
@@ -2157,7 +2198,7 @@ function openMore() {
   // 맨 위 메뉴 줄에서 아래 탭에 없는 것을 그대로 옮겨 온다 — 누르면 원래 항목을 누른다(필기장이 건 처리 · 화면 밝기 단추 그대로)
   const inTab = { "index.html": 1, "index.html?view=shelf": 1 };
   list.innerHTML = "";
-  document.querySelectorAll(".nav > a, .nav > button").forEach((o) => {
+  document.querySelectorAll(".nav a:not(.mk-brand), .nav #themeToggle, .nav #pwaInstall").forEach((o) => {
     if (o.tagName === "A" && inTab[o.getAttribute("href")]) return;
     const b = document.createElement("button");
     b.type = "button"; b.className = "more-item"; b.textContent = o.textContent;
@@ -2526,7 +2567,7 @@ function updateReviewBadge() {
   if (d) {
     let m = 0;
     try { m = dueList().length; } catch (e) { m = 0; }
-    d.textContent = `🔔 복습만 풀기 (${m})`;
+    d.textContent = `복습만 풀기 (${m})`;
     d.classList.toggle("hidden", !m);
   }
 }

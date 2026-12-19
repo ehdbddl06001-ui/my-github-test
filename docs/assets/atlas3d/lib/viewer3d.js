@@ -9,7 +9,7 @@
  * v.highlight(ids, {focus:true, ghost:false, dim:false, bestView:false, reveal:false}) — ids = 부품 id 또는 structures.json sid(같은 sid 부품 전부) · ghost = 나머지를 하얗게·투명 · bestView = 덜 가리는 쪽으로 돌림
  * v.clearHighlight() · v.isolate(ids) · v.showAll() · v.resetVisibility() · v.resetView()
  * v.panBy(fx,fy) · v.zoomBy(f) · v.setHeight(0..1) · v.getHeight() · v.setDragMode('rotate'|'pan') · 두 번 누르기 = 그 구조물 숨기기(opts.onHide) · v.undoHide() · v.unhide(ids) · v.focusPart(id) · 방향키 = 이동
- * v.setXray(bool) — 뼈 · 근육 · 장기 뒤나 속으로 들어간 동맥 · 신경 구간을 옅게 비춰 보기(기본 켬)
+ * v.setXray(bool) — 뼈 · 근육 · 장기 뒤나 속으로 들어간 동맥 · 정맥 · 신경 구간을 옅게 비춰 보기(기본 켬)
  * v.setLabelsVisible(bool) · v.setClipping(true|false|{axis,value,keep}) · v.getParts() · v.getScene() · v.dispose()
  * onPick({partId, sid, ko, en, cls, side, fma}) — 빈 곳을 누르면 onPick(null)
  */
@@ -336,6 +336,7 @@
     }
 
     function clearScene() {
+      S.path = null; S.pathStep = null; S.pathPoint = null; S.exterior = false;
       exitBlenderModel();
       clearMarkers();
       clearLesionModel(false);
@@ -349,6 +350,69 @@
       S.classVis = {}; S.classOp = {}; S.hidden = new Set(); S.force = new Set(); S.stageForce = new Set(); S.hideStack = []; S.visSig = '';
       S.labelEls.forEach(function (el) { el.remove(); });
       S.labelEls = new Map();
+    }
+
+    // 장면의 원래 mm 좌표에서 절차적 결을 만든다. UV/추가 이미지나 정점 변형이 필요 없다.
+    // 표면 효과일 뿐 실제 섬유 방향·조직학·병변 정보가 아니다. 병변/퀴즈는 기본 재질을 유지한다.
+    var tissueOn = { value: 1 };
+    function tissueMaterial(mat, cls) {
+      var vessel = cls === 'artery' || cls === 'vein';
+      if (!vessel && !['muscle', 'organ', 'bone', 'cartilage', 'ligament'].includes(cls)) return;
+      var grain = cls === 'muscle' ? 0.22 : cls === 'ligament' ? 0.33 : 1;
+      var strength = vessel ? 0.09 : cls === 'bone' ? 0.29 : 0.20;
+      mat.onBeforeCompile = function (shader) {
+        shader.uniforms.tissueOn = tissueOn;
+        shader.uniforms.grain = { value: grain };
+        shader.uniforms.relief = { value: strength };
+        shader.uniforms.vascular = { value: vessel ? 1 : 0 };
+        shader.vertexShader = shader.vertexShader
+          .replace('#include <common>', '#include <common>\nvarying vec3 tissuePos;')
+          .replace('#include <begin_vertex>', '#include <begin_vertex>\ntissuePos = position;');
+        shader.fragmentShader = shader.fragmentShader
+          .replace('#include <common>', `#include <common>
+            varying vec3 tissuePos;
+            uniform float tissueOn, grain, relief, vascular;
+            float grainHash(vec3 p) {
+              p = fract(p * 0.1031);
+              p += dot(p, p.yzx + 33.33);
+              return fract((p.x + p.y) * p.z);
+            }
+            float tissueNoise(vec3 p) {
+              vec3 i = floor(p), f = fract(p);
+              f = f * f * (3.0 - 2.0*f);
+              vec3 d = vec3(1.0,0.0,0.0);
+              vec2 z0 = mix(vec2(grainHash(i),grainHash(i+d.yxy)),
+                            vec2(grainHash(i+d),grainHash(i+d.xxy)), f.x);
+              vec2 z1 = mix(vec2(grainHash(i+d.yyx),grainHash(i+d.yxx)),
+                            vec2(grainHash(i+d.xyx),grainHash(i+d.xxx)), f.x);
+              vec2 v = mix(z0,z1,f.z);
+              return mix(v.x,v.y,f.y) - 0.5;
+            }`)
+          .replace('#include <color_fragment>', `#include <color_fragment>
+            float surfaceGrain = 0.0;
+            if (tissueOn > 0.5) {
+              vec3 mm = tissuePos * vec3(1.0,grain,1.0);
+              float broad = tissueNoise(mm * 0.24);
+              float fine = tissueNoise(mm * 1.85 + broad * 0.6);
+              #if __VERSION__ >= 300
+                fine *= 1.0 - smoothstep(0.2,1.2,length(fwidth(mm)));
+              #endif
+              surfaceGrain = relief * (broad + 0.55*fine);
+              vec3 c = diffuseColor.rgb;
+              float lum = dot(c, vec3(0.2126,0.7152,0.0722));
+              c = mix(c,vec3(lum),vascular * 0.17);
+              diffuseColor.rgb = c * (0.80 - 0.21 * vascular + surfaceGrain);
+            }`)
+          .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+            #if __VERSION__ >= 300
+              // 화면의 두 접선으로 작은 높이 변화만 법선에 반영한다.
+              vec3 dx = dFdx(-vViewPosition), dy = dFdy(-vViewPosition);
+              vec3 u = cross(dy,normal), v = cross(normal,dx);
+              float det = dot(dx,u);
+              vec3 grad = dFdx(surfaceGrain)*u + dFdy(surfaceGrain)*v;
+              normal = normalize(normal - 0.31*sign(det)*grad/max(abs(det),0.00001));
+            #endif`);
+      };
     }
 
     function build(data) {
@@ -397,12 +461,13 @@
         var mat = new THREE.MeshPhongMaterial({
           color: col, specular: 0x1c1c1c, shininess: p.cls === 'bone' ? 12 : 22, side: THREE.DoubleSide
         });
+        if (S.data.unit === 'mm') tissueMaterial(mat, p.cls);
         if (p.ov) { mat.polygonOffset = true; mat.polygonOffsetFactor = -1; mat.polygonOffsetUnits = -4; }
         var m = new THREE.Mesh(g, mat);
         m.userData = { part: p, baseColor: col.clone(), baseOp: p.op == null ? 1 : p.op, baseVis: p.vis !== 0, nearLesion: false, k: k };
-        // 비춰 보기 — 동맥 · 신경이 뼈 · 근육 · 장기(불투명) 뒤나 속으로 들어간 구간을 옅게 비춰 그림(깊이가 더 먼 곳에만 그려짐).
+        // 비춰 보기 — 동맥 · 정맥 · 신경이 뼈 · 근육 · 장기(불투명) 뒤나 속으로 들어간 구간을 옅게 비춰 그림(깊이가 더 먼 곳에만 그려짐).
         // 가지가 어느 시점에 안 보이게 묻히는 일을 없앰(사용자 2026-10-17). 고르기(raycast)에는 안 걸림.
-        if (p.cls === 'artery' || p.cls === 'nerve') {
+        if (p.cls === 'artery' || p.cls === 'vein' || p.cls === 'nerve') {
           var xmat = new THREE.MeshBasicMaterial({ color: col.clone(), transparent: true, opacity: XRAY_OP, depthWrite: false, depthFunc: THREE.GreaterDepth, side: THREE.FrontSide });
           var xm = new THREE.Mesh(g, xmat);
           xm.renderOrder = 5; xm.raycast = function () {}; xm.visible = S.xray;
@@ -445,6 +510,7 @@
 
     // ── 보이기 · 불투명도 · 강조 ────────────────────────────
     function effVis(m) {
+      if (S.path && S.path.has(m)) return true;
       var p = m.userData.part;
       if (S.hidden.has(m)) return false;
       if (m.userData.replacedByLesion && S.lesionModelOn && S.lesionSpec) return false;
@@ -456,6 +522,10 @@
       return cv == null ? m.userData.baseVis : cv;
     }
     function effOp(m) {
+      if (S.path) {
+        if (S.path.has(m)) return 1;
+        return Math.min(0.075, S.classOp[m.userData.part.cls] ?? m.userData.baseOp);
+      }
       var p = m.userData.part;
       if (m.userData.lesionOpacity != null && S.lesionModelOn && S.lesionSpec) {
         var opL = m.userData.lesionOpacity;
@@ -464,7 +534,8 @@
         return opL;
       }
       if (S.hl.has(m) || S.riskHl.has(m)) return 1;
-      var op = S.classOp[p.cls] != null ? S.classOp[p.cls] : m.userData.baseOp;
+      var base = S.exterior && p.id.startsWith('wall-of-') ? 1 : m.userData.baseOp;
+      var op = S.classOp[p.cls] != null ? S.classOp[p.cls] : base;
       var hasHl = S.hl.size || S.riskHl.size;
       if (S.ghost && hasHl) op = Math.min(op, 0.16);
       else if (S.dim && hasHl) op = Math.min(op, DIM_OP);   // 찾기 — 나머지를 옅게(두꺼운 근육 · 뼈에 묻혀도 찾은 것이 보이게)
@@ -625,6 +696,10 @@
             var dw = S.lesionMode ? ((near && S.periBoost) ? (cls === 'muscle' ? 0.08 : 0.03) : (cls === 'artery' || cls === 'vein' || cls === 'nerve' ? 0.08 : 0.16)) : DIM_WHITE;
             mat.color.lerp(WHITE, dw);
           }
+          if (S.path && S.path.has(m)) {
+            if (m === S.pathStep) mat.color.lerp(WHITE, 0.22);
+            else mat.color.multiplyScalar(0.52);
+          }
           if (m === S.sel) mat.emissive.set(SEL_EMISSIVE);
           else if (m === S.hover) mat.emissive.set(HOVER_EMISSIVE);
           else mat.emissive.setRGB(0, 0, 0);
@@ -632,9 +707,9 @@
         var xm = m.userData.xray;
         if (xm) {
           // 이름 가리기 강조(나머지 하얗게)일 때는 강조한 구조물만 비춤
-          xm.visible = S.xray && (!((S.ghost || S.dim) && hasHl) || S.hl.has(m) || S.riskHl.has(m));
+          xm.visible = S.xray && (!S.path || S.path.has(m)) && (!((S.ghost || S.dim) && hasHl) || S.hl.has(m) || S.riskHl.has(m));
           xm.material.color.copy(mat.color);
-          xm.material.opacity = XRAY_OP * Math.min(1, op);
+          xm.material.opacity = XRAY_OP * Math.min(1, op) * (S.exterior ? 0.18 : 1);
         }
       });
       if (onVisChange) {
@@ -3059,7 +3134,9 @@
       root.updateMatrixWorld(true);
       S.labelEls.forEach(function (el, m) {
         if (S.blenderActive || !S.labels || !m.visible) { el.style.display = 'none'; return; }
-        if (m.geometry.boundingSphere && m.geometry.boundingSphere.center) {
+        if (m === S.pathStep && S.pathPoint) {
+          v3.copy(S.pathPoint).applyMatrix4(m.matrixWorld);
+        } else if (m.geometry.boundingSphere && m.geometry.boundingSphere.center) {
           v3.copy(m.geometry.boundingSphere.center).applyMatrix4(m.matrixWorld);
         }
         v3.project(camera);
@@ -3341,7 +3418,28 @@
         if (THREE.ACESFilmicToneMapping != null) renderer.toneMappingExposure = 0.76 + 0.34 * bright;
         S.dirty = true;
       },
-      /** 가려진 동맥 · 신경 비춰 보기 켜고 끄기 */
+      /** 가려진 동맥 · 정맥 · 신경 비춰 보기 켜고 끄기 */
+      setExterior: function (on) { S.exterior = !!on; refresh(); },
+      setTissueDetail: function (on) { tissueOn.value = on ? 1 : 0; S.dirty = true; },
+      // 선택 경로만 일시적으로 노출한다. 숨긴 부품/투명도/격리 집합은 변경하지 않는다.
+      setVesselPath: function (ids, active) {
+        var path = (ids || []).map(function (id) { return S.byId[id]; });
+        if (path.length && (!ids.includes(active) || !path.every(function (m) {
+          return m && ['artery','vein'].includes(m.userData.part.cls) && m.userData.part.cls === path[0].userData.part.cls;
+        }))) return false;
+        S.path = path.length ? new Set(path) : null;
+        S.pathStep = S.path ? S.byId[active] : null;
+        S.pathPoint = S.pathStep ? surfacePointFor(S.pathStep) : null;
+        addLabel(S.pathStep);
+        var mark = S.labelEls.get(S.pathStep);
+        if (mark) {
+          mark.removeAttribute('style');
+          mark.className = 'path-anchor';
+          mark.textContent = '';
+        }
+        refresh();
+        return true;
+      },
       setXray: function (on) { S.xray = !!on; refresh(); },
       getXray: function () { return S.xray; },
       /** 찾을 때 나머지를 옅게 할지(기본 켬) — 끄면 빛만 */

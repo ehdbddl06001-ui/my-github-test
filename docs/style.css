@@ -5,6 +5,11 @@
    종이 위에서 형광펜 · 펜 색이 돋보이게. 밝은 판에서 --tag · --prin · --cmp · --triage 가 모두 그 톤으로 모인다.
    필기 종이(.ink-sheet)는 앱이 어두워도 늘 밝은 변수를 쓴다. */
 :root, .ink-sheet{
+  --ui-canvas:#f4f7f6; --ui-paper:#ffffff; --ui-wash:#f6f9f8; --ui-line:#dce6e4;
+  --ui-text:#142f33; --ui-sub:#536c70; --ui-main:#006e68; --ui-action:#ffffff;
+  --ui-link:#006963; --ui-tint:#e3f5f0; --ui-edge:#a2d6cc;
+  --study-deep:#082f36; --study-pool:#11575a; --study-glow:#257b74;
+  --study-ink:#f4fffd; --study-faint:#b8dcd7; --study-cta:#9cf3d2;
   --cz-stage-dark:#08132a; --stage-ink:#edf6ff; --stage-muted:#a7bcda; --stage-accent:#72c5ff;
   --stage-ok:#58e2b6; --stage-warn:#ffc35b; --stage-bad:#ff8079; --stage-violet:#c2a7ff;
   --stage-line:#395073; --stage-clear:transparent;
@@ -42,6 +47,10 @@
   --statusbar:#f3f6fa;       /* 설치한 앱의 상태 막대 띠 — 상태 막대 글자색은 앱의 화면 모드가 아니라 **기기**의 밝기 모드를 따르므로 아래 @media 로 맞춘다 */
 }
 html[data-theme="dark"]{
+  --ui-canvas:#0d191e; --ui-paper:#14262b; --ui-wash:#102127; --ui-line:#2a4246;
+  --ui-text:#e7f2f1; --ui-sub:#abc0c2; --ui-main:#77e0c8; --ui-action:#072e30;
+  --ui-link:#88e5d1; --ui-tint:#163c3d; --ui-edge:#32675f;
+  --study-deep:#0b3036; --study-pool:#104d50; --study-glow:#246760;
   --cz-stage-dark:#08132a; --stage-ink:#edf6ff; --stage-muted:#a7bcda; --stage-accent:#72c5ff;
   --stage-ok:#58e2b6; --stage-warn:#ffc35b; --stage-bad:#ff8079; --stage-violet:#c2a7ff;
   --stage-line:#395073; --stage-clear:transparent;

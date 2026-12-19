@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 대화형 퀴즈 (KMLE · USMLE · 영상)</title>
-<script src="theme.js?v=108"></script>
-<link rel="stylesheet" href="style.css?v=108" />
+<script src="theme.js?v=109"></script>
+<link rel="stylesheet" href="style.css?v=109" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#f3f6fa" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -14,6 +14,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+<link rel="stylesheet" href="design.css?v=109" />
+<script src="design.js?v=109" defer></script>
 </head>
 <body>
 <nav class="nav">
@@ -33,9 +35,10 @@
 </nav>
 <header>
   <div class="head-row">
-    <h1>MedKOS 대화형 퀴즈</h1>
+    <h1>대화형 퀴즈</h1>
     <details class="howto"><summary>사용법</summary>
     <p class="sub">KMLE·USMLE·오픈데이터 영상 문항을 풀고 보기를 누르면 즉시 채점됩니다. USMLE는 Step 1(기초의학)·Step 2(임상)로, 영상은 국시형·USMLE형으로 나눠 풀 수 있습니다. 종목은 여러 개를 함께 고를 수 있고(🔁 변형 = 틀린 문항에서 단서 하나를 바꾼 문제), 「안 푼 문항」으로 아직 안 푼 것만 모아 풀 수 있습니다. 오답은 시험별로 저장되고, 동기화 서버가 있으면 기기 간에 합쳐집니다.</p>
+    <p class="sub">심장 그림은 BodyParts3D © The Database Center for Life Science의 모델을 절단·채색해 렌더링했습니다. <a href="assets/atlas3d/ATTRIBUTION.txt">출처 및 라이선스 · CC BY-SA 2.1 JP</a></p>
     </details>
   </div>
 </header>
@@ -44,14 +47,30 @@
 <section id="setup" class="card">
   <p id="bridgeMessage" role="status" hidden></p>
   <div id="todayBox" class="today">
-    <div class="today-head">
-      <h2>오늘의 학습</h2>
-      <div class="chips today-mins" role="group" aria-label="오늘 쓸 시간">
-        <button type="button" class="chip" data-min="10" aria-pressed="false">10분</button>
-        <button type="button" class="chip" data-min="20" aria-pressed="true">20분</button>
-        <button type="button" class="chip" data-min="30" aria-pressed="false">30분</button>
+    <div class="study-cover">
+      <div class="study-copy">
+        <time id="studyDate" class="study-date"></time>
+        <h2>오늘의 학습</h2>
+        <div class="chips today-mins" role="group" aria-label="오늘 쓸 시간">
+          <button type="button" class="chip" data-min="10" aria-pressed="false">10분</button>
+          <button type="button" class="chip" data-min="20" aria-pressed="true">20분</button>
+          <button type="button" class="chip" data-min="30" aria-pressed="false">30분</button>
+        </div>
+        <p id="todayPlan" class="today-plan" aria-live="polite"></p>
+        <div class="today-actions">
+          <button id="todayStartBtn" class="primary">학습 시작</button>
+          <button id="dueStartBtn" class="hidden" title="복습 예정일이 된 학습 목표마다 한 문항씩 모아 풉니다">복습만 풀기</button>
+        </div>
       </div>
+      <a class="study-heart" href="atlas3d.html?surface=1#heart" aria-label="3D 아틀라스에서 심장과 혈관 탐색">
+        <span class="study-orbit" aria-hidden="true"></span>
+        <img src="assets/atlas3d/heart-study.webp" width="800" height="800" alt="" />
+        <span class="study-label"><span data-mk-icon="cube"></span> 심장 3D <span data-mk-icon="jump"></span></span>
+      </a>
     </div>
+    <details class="study-settings">
+      <summary><span data-mk-icon="tune"></span> 학습 설정 <span class="study-setting-value" id="studySetting"></span></summary>
+      <p id="studyBreakdown" class="muted small"></p>
     <div id="todayFocus" class="today-focus"></div>
     <div id="focusEdit" class="focus-edit hidden"></div>
     <div class="chips today-mins" role="group" aria-label="복습과 새 문항 비율 · 20분 기준">
@@ -59,25 +78,22 @@
       <button type="button" class="chip" data-backlog="balanced" aria-pressed="false">기본 6:9</button>
       <button type="button" class="chip" data-backlog="catchup" aria-pressed="false">집중 복습 10:5</button>
     </div>
-    <p id="todayPlan" class="today-plan"></p>
-    <div class="today-actions">
-      <button id="todayStartBtn" class="primary">▶ 오늘의 학습</button>
-      <button id="dueStartBtn" class="hidden" title="복습 예정일이 된 학습 목표마다 한 문항 — 종목 선택과 무관하게 모아 풉니다">🔔 복습만 풀기</button>
-      <span id="todayStreak" class="muted small"></span>
-    </div>
     <label class="today-keep small" title="덱의 10 %(최소 1문항)를 60일 넘게 전에 처음 풀어 맞히고 그 뒤 다시 풀지 않은 문항으로 채웁니다">
       <input type="checkbox" id="todayKeep"> 오래 전(60일↑) 맞힌 문항도 조금씩 다시 확인
     </label>
+    </details>
   </div>
-  <p class="setup-sub">직접 골라 풀기</p>
+  <div class="study-columns">
+  <section class="study-manual" aria-labelledby="manualTitle">
+  <h2 id="manualTitle" class="setup-sub"><span data-mk-icon="stack"></span> 직접 골라 풀기</h2>
   <div class="row deckrow">
     <label id="deckLabel">종목</label>
     <div id="deckChips" class="chips" role="group" aria-labelledby="deckLabel">
       <button type="button" class="chip" data-deck="kmle" aria-pressed="true">KMLE <span class="cnt"></span></button>
       <button type="button" class="chip" data-deck="usmle" aria-pressed="false">USMLE <span class="cnt"></span></button>
-      <button type="button" class="chip" data-deck="imaging" aria-pressed="false">🩻 영상 <span class="cnt"></span></button>
-      <button type="button" class="chip" data-deck="ecg" aria-pressed="false">🫀 심전도 <span class="cnt"></span></button>
-      <button type="button" class="chip" data-deck="variant" aria-pressed="false" title="틀린 문항에서 단서 하나를 바꾼 변형 문제">🔁 변형 <span class="cnt"></span></button>
+      <button type="button" class="chip" data-deck="imaging" aria-pressed="false">영상 <span class="cnt"></span></button>
+      <button type="button" class="chip" data-deck="ecg" aria-pressed="false">심전도 <span class="cnt"></span></button>
+      <button type="button" class="chip" data-deck="variant" aria-pressed="false" title="틀린 문항에서 단서 하나를 바꾼 변형 문제">변형 <span class="cnt"></span></button>
       <button type="button" class="chip all" data-deck-all="1" aria-pressed="false">전체</button>
     </div>
   </div>
@@ -143,7 +159,7 @@
     <div class="setup-actions-tools">
       <button id="viewWrongBtn">오답노트</button>
       <button id="reviewOpenBtn">개념 복습</button>
-      <button id="analyticsOpenBtn">📊 학습·약점 분석</button>
+      <button id="analyticsOpenBtn">학습·약점 분석</button>
     </div>
   </div>
   <div class="setup-status">
@@ -156,8 +172,16 @@
     <summary id="qlistSum" class="muted">문항 목록 보기</summary>
     <div id="qlistBody"></div>
   </details>
+  </section>
+  <aside class="study-log" aria-label="학습 기록">
+    <section class="study-week">
+      <h2><span data-mk-icon="chart"></span> 최근 7일</h2>
+      <div id="todayStreak"></div>
+      <ol id="studyDays" aria-label="날짜별 풀이 문항 수"></ol>
+      <p id="wkLine" class="wk-line small muted"></p>
+    </section>
   <section class="brief" id="sessions">
-    <h2>▶ 이어서 풀기</h2>
+    <h2><span data-mk-icon="history"></span> 이어서 풀기</h2>
     <div class="today-actions" id="sessionList"></div>
     <details><summary>세션 · 연구 기록 전체 백업 및 복구</summary>
       <p>세션, 구독, 연구 공백, 논문 읽기 기록을 포함합니다. JSON은 암호화되지 않으므로 비공개로 보관하세요. 학습 사건과 필기는 기존 내보내기를 이용하세요.</p>
@@ -167,6 +191,8 @@
       <button id="restoreBackup" disabled>네 종류의 기록을 백업으로 교체</button>
     </details>
   </section>
+  </aside>
+  </div>
   <section id="clerkship" class="brief" hidden></section>
   <div id="extTracks" class="ext-tracks" aria-label="AI 기초 실험실 · 유전체학 · 구조화학 · 3D 아틀라스 · 논문 준비 바로가기"></div>
   <section class="brief" id="briefing" aria-labelledby="briefTitle">
@@ -332,7 +358,7 @@
 </footer>
 
 <script src="questions.js"></script>
-<script src="bundles.js?v=108"></script>
+<script src="bundles.js?v=109"></script>
 <script src="q/manifest.js"></script>
 <script>
 /* 문항 · 정리본 번들 — 조각(docs/q/, 문항은 달별 · 정리본은 과별)으로 읽는다(2026-12-09 pipelines/web_chunks.py).
@@ -358,24 +384,24 @@
 <script src="atlas3d-lesions.js"></script>
 <!-- 앱 코드는 ?v=<sw.js VERSION 번호> 로 부른다(2026-11-02) — GitHub Pages 는 파일마다 10분(max-age=600) 따로 캐시해서
      배포 직후 새 index.html 이 옛 app.js 와 만나 첫 화면이 멈췄다. app.js·learn.js·style.css 등을 고치면 sw.js VERSION 과 함께 올린다. -->
-<script src="zoom.js?v=108"></script>
-<script src="analytics.js?v=108"></script>
-<script src="weekly.js?v=108"></script>
-<script src="synckey.js?v=108"></script>
-<script src="sessions.js?v=108"></script>
-<script src="tracks-sync.js?v=108"></script>
-<script src="learn-store.js?v=108"></script>
+<script src="zoom.js?v=109"></script>
+<script src="analytics.js?v=109"></script>
+<script src="weekly.js?v=109"></script>
+<script src="synckey.js?v=109"></script>
+<script src="sessions.js?v=109"></script>
+<script src="tracks-sync.js?v=109"></script>
+<script src="learn-store.js?v=109"></script>
 <script src="knowledge-changes.js"></script>
-<script src="learn.js?v=108"></script>
-<script src="features.js?v=108"></script>
-<script src="constellation-research.js?v=108"></script>
+<script src="learn.js?v=109"></script>
+<script src="features.js?v=109"></script>
+<script src="constellation-research.js?v=109"></script>
 <!-- 새 자료 색인(whatsnew-index.js) · 근거 감사(evidence-audit.js) · 성좌(constellation.js)는 여기서 읽지 않는다 —
      briefing.js 가 「오늘의 MedKOS」 카드가 보일 때 받는다(2026-12-18, 첫 화면 4 MB 절감). -->
-<script src="whatsnew-app.js?v=108"></script>
-<script src="briefing.js?v=108"></script>
-<script src="clerkship.js?v=108"></script>
-<script src="app.js?v=108"></script>
-<script src="ink.js?v=108"></script>
-<script src="pwa.js?v=108"></script>
+<script src="whatsnew-app.js?v=109"></script>
+<script src="briefing.js?v=109"></script>
+<script src="clerkship.js?v=109"></script>
+<script src="app.js?v=109"></script>
+<script src="ink.js?v=109"></script>
+<script src="pwa.js?v=109"></script>
 </body>
 </html>

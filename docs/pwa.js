@@ -62,7 +62,7 @@
     var b = document.createElement("button");
     b.id = "pwaInstall";
     b.className = "pwa-install";
-    b.textContent = "📲 앱으로 설치";
+    b.textContent = "앱으로 설치";
     b.onclick = function () {
       if (deferredPrompt) {                       // Android Chrome — 바로 설치 창
         deferredPrompt.prompt();
@@ -71,7 +71,7 @@
       }
       toast(howToInstall(), "다시 보지 않기", hideForever);   // 그 밖의 브라우저 — 방법을 알려 준다
     };
-    document.body.appendChild(b);
+    (document.getElementById("mkMenu") || document.body).appendChild(b);
   }
 
   var reloading = false;

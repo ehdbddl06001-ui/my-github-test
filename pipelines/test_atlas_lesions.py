@@ -6,6 +6,8 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -151,6 +153,29 @@ class LesionContract(unittest.TestCase):
 
 
 class WiringAndAssets(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("node"), "node 없음")
+    def test_anatomical_paths_require_all_named_same_class_parts(self):
+        program = """
+            global.window = {};
+            require('./docs/atlas-vessels.js');
+            const resolve = window.MEDKOS_VESSELS.resolve;
+            const vein = id => ({id, cls:'vein', ko:id});
+            const parts = [vein('coronary-sinus'), vein('great-cardiac-vein'), vein('anterior-interventricular-vein')];
+            const wrong = parts.map((p,i)=>i===1?{...p,cls:'artery'}:p);
+            const hidden = parts.map((p,i)=>i===1?{...p,vis:0}:p);
+            console.log(JSON.stringify([
+              resolve('heart',parts).map(c=>c.ids), resolve('heart',parts.slice(1)),
+              resolve('heart',wrong), resolve('heart',hidden), resolve('other',parts),
+              resolve('heart',[{id:'pulmonary-trunk',cls:'artery',ko:'허파동맥'},
+                {id:'left-pulmonary-artery',cls:'artery',ko:'왼허파동맥'}]).map(c=>c.ids),
+            ]));
+        """
+        result = subprocess.check_output(["node", "-e", program], cwd=ROOT, encoding="utf-8")
+        self.assertEqual(json.loads(result), [
+            [["anterior-interventricular-vein", "great-cardiac-vein", "coronary-sinus"]],
+            [], [], [], [], [["pulmonary-trunk", "left-pulmonary-artery"]],
+        ])
+
     def test_publish_and_sw_include_atlas_lesions_and_tools(self):
         pub = (PIPELINES / "publish.py").read_text(encoding="utf-8")
         self.assertIn('"export_atlas_lesions.py"', pub)

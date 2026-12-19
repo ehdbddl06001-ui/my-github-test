@@ -153,6 +153,32 @@ class Theme(unittest.TestCase):
         self.assertIn(f'theme.js?v={ver}"', index)
         self.assertIn('"./theme.js"', (DOCS / "sw.js").read_text(encoding="utf-8"))          # 오프라인에서도 테마가 걸린다
 
+    def test_shared_design_assets_and_cache(self):
+        sw = (DOCS / "sw.js").read_text(encoding="utf-8")
+        version = re.search(r'const VERSION = "medkos-v(\d+)"', sw).group(1)
+        for asset in ("design.css", "design.js", "atlas-vessels.js", "assets/atlas3d/heart-study.webp"):
+            self.assertIn('"./' + asset + '"', sw)
+            self.assertLess((DOCS / asset).stat().st_size, 200000)
+        for page in self.PAGES:
+            html = (DOCS / page).read_text(encoding="utf-8")
+            self.assertIn(f'design.css?v={version}"', html, page)
+            self.assertIn(f'design.js?v={version}" defer', html, page)
+        for asset in ("design.css", "design.js", "atlas-vessels.js"):
+            text = (DOCS / asset).read_text(encoding="utf-8")
+            self.assertNotRegex(text, r"(?i)#[0-9a-f]{3,8}\b|(?:rgba?|hsla?)\(")
+
+    @unittest.skipUnless(NODE, "node 없음")
+    def test_reading_settings_whitelist(self):
+        result = run_node("""
+            const values = {};
+            global.document = {documentElement:{style:{setProperty:(k,v)=>values[k]=v}},
+              addEventListener:()=>{}, querySelectorAll:()=>[]};
+            global.localStorage = {getItem:()=>JSON.stringify({size:3,leading:42,measure:"url(x)"})};
+            require('./docs/design.js');
+            console.log(JSON.stringify(values));
+        """)
+        self.assertEqual(result, {"--read-size": "1.375rem", "--read-leading": "1.8", "--read-measure": "47rem"})
+
     def test_evidence_navigation_and_cache(self):
         sw = (DOCS / "sw.js").read_text(encoding="utf-8")
         for name in ("evidence.html", "evidence-app.js"):

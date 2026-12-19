@@ -5,6 +5,7 @@ MedKOS 3D 아틀라스 — 모형 출처 · 라이선스 (학교 제공 자료 �
 Source: BodyParts3D 4.0 (isa tree, OBJ 99), https://dbarchive.biosciencedbc.jp/en/bodyparts3d/; added 2026-10-17: 33 BodyParts3D 4.3 part_of OBJ meshes (neck and thoracic nerves, external carotid branches; same body and coordinates); added 2026-10-18: 73 more (tongue, pharynx and nasal nerves, thyroid and parathyroid glands, laryngeal and thyroid vessels).
 License: Creative Commons Attribution-Share Alike 2.1 Japan (CC BY-SA 2.1 JP).
 Scenes: heart, suboccipital, orbit-forehead, bp3d-neck
+heart-study.webp: Blender rendering of the heart scene, with cut planes, surface smoothing, tissue materials and lighting. Same license, https://creativecommons.org/licenses/by-sa/2.1/jp/ (see pipelines/render_atlas_heart.py).
 
 3D: Open 3D Anatomical Model for Education (Open3DModel, anatomytool.org) CC BY-SA 4.0 — based on Z-Anatomy/BodyParts3D · 학교 제공 자료 아님
 Source: Open 3D Anatomical Model for Education (Open3DModel), anatomytool.org / caskanatomy.info, release 2025-07 (upper-limb, hand, lower-limb GLB); added 2026-10-17: inguinal-canal, muscles-thorax-abdomen, spinal-cord GLB. Geometry only - the model textures (CC BY-NC-SA) are not used.
