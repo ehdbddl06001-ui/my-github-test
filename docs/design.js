@@ -11,9 +11,7 @@
     cube:"M12 2l9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5",
     stack:"M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5",
     tune:"M3 7h3m5 0h10M3 17h10m5 0h3M6 7a2.5 2.5 0 1 1 5 0 2.5 2.5 0 1 1-5 0Zm7 10a2.5 2.5 0 1 1 5 0 2.5 2.5 0 1 1-5 0Z",
-    book:"M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15",
     chart:"M4 20V10m8 10V4m8 16v-7",
-    quiz:"M17 3h2v18H5V3h2m2-1h6v4H9ZM9 13l2 2 4-5",
     history:"M3 5v5h5M3.3 10A9 9 0 1 1 5 18M12 7v5l3 2",
   };
   function node(tag, cls, title) {
@@ -34,9 +32,9 @@
   }
 
   const settings = [
-    ["size", "글자 크기", ["16", "18", "20", "22"], ["1rem", "1.125rem", "1.25rem", "1.375rem"]],
-    ["leading", "줄 간격", ["좁게", "보통", "넓게"], ["1.55", "1.8", "2.05"]],
-    ["measure", "본문 너비", ["좁게", "보통", "넓게"], ["38rem", "47rem", "62rem"]],
+    ["size", "글자 크기", ["16", "17", "20", "22"], ["1rem", "var(--fs-read)", "1.25rem", "1.375rem"]],
+    ["leading", "줄 간격", ["좁게", "보통", "넓게"], ["1.55", "var(--lh-read)", "2.05"]],
+    ["measure", "본문 너비", ["좁게", "보통", "넓게"], ["38rem", "var(--read-w)", "62rem"]],
   ];
   const key = "medkos_reading_v1";
   function read() {
@@ -87,21 +85,17 @@
   function mount() {
     const nav = document.querySelector("nav.nav");
     if (!nav) return;
-    const links = Array.from(nav.querySelectorAll("a"));
-    const search = links.find(a => a.getAttribute("href") === "search.html");
+    const links = Array.from(nav.querySelectorAll('a:not(.brand,.nav-x,.nav-search)'));
+    const search = nav.querySelector(".nav-search");
     const theme = document.getElementById("themeToggle");
     nav.classList.add("mk-nav");
-    nav.setAttribute("aria-label", "주 메뉴");
-    for (const a of links) {
-      a.textContent = a.textContent.replace(/^[^가-힣A-Za-z0-9]+/u, "");
-      if (a.matches(".active")) a.setAttribute("aria-current", "page");
-    }
-    const brand = node("a", "mk-brand", "MedKOS");
-    brand.href = "index.html";
+    nav.querySelector("a.active")?.setAttribute("aria-current", "page");
+    const brand = nav.querySelector(".brand");
+    brand.classList.add("mk-brand");
     brand.prepend(icon("brand"));
     const primary = node("div", "mk-links");
     const tools = node("div", "mk-tools");
-    nav.replaceChildren(brand, primary, tools);
+    nav.append(primary, tools);
 
     let current;
     function close(restore) {
@@ -162,28 +156,23 @@
       tools.append(wrap);
     }
     const menu = disclosure("mkMenu", "전체 메뉴");
+    menu.button.id = "navMore";
     menu.button.append(icon("menu"));
+    const study = node("div", "mk-study-links");
+    menu.panel.append(study);
+    window.MEDKOS_THEME.mountMore(nav, menu.panel);
     menu.panel.addEventListener("click", e => { if (e.target.closest("a,button")) close(false); });
-    const wide = matchMedia("(min-width: 960px)");
+    const wide = matchMedia("(min-width: 800px)");
     function arrange() {
-      const main = ["index.html", "index.html?view=shelf", "index.html?view=basic",
-        "papers.html", "atlas3d.html", "whatsnew.html"];
-      const active = links.find(a => a !== search && a.matches(".active"));
-      if (active && !main.includes(active.getAttribute("href"))) main[main.length-1] = active.getAttribute("href");
       close(false);
-      for (const a of links) {
-        if (a === search) continue;
-        (wide.matches && main.includes(a.getAttribute("href")) ? primary : menu.panel).append(a);
-      }
-      menu.button.title = wide.matches ? "더 많은 메뉴" : "전체 메뉴";
+      (wide.matches ? primary : study).append(...links);
+      (wide.matches ? primary : tools).append(menu.button.parentElement);
+      menu.button.title = wide.matches ? "탐구" : "전체 메뉴";
       menu.button.setAttribute("aria-label", menu.button.title);
     }
     arrange();
     wide.addEventListener("change", arrange);
     document.querySelectorAll("[data-mk-icon]").forEach(el => el.replaceWith(icon(el.dataset.mkIcon)));
-    document.querySelectorAll(".tabbar .tb-i").forEach((el, i) => {
-      el.replaceChildren(icon(["quiz", "stack", "book", "chart", "menu"][i]));
-    });
   }
   document.addEventListener("DOMContentLoaded", mount);
 })();

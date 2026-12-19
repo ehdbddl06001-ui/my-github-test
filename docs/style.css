@@ -5,10 +5,10 @@
    종이 위에서 형광펜 · 펜 색이 돋보이게. 밝은 판에서 --tag · --prin · --cmp · --triage 가 모두 그 톤으로 모인다.
    필기 종이(.ink-sheet)는 앱이 어두워도 늘 밝은 변수를 쓴다. */
 :root, .ink-sheet{
-  --ui-canvas:#f4f7f6; --ui-paper:#ffffff; --ui-wash:#f6f9f8; --ui-line:#dce6e4;
+  --ui-canvas:#fcfcfd; --ui-paper:#ffffff; --ui-wash:#f6f9f8; --ui-line:#dce6e4;
   --ui-text:#142f33; --ui-sub:#536c70; --ui-main:#006e68; --ui-action:#ffffff;
   --ui-link:#006963; --ui-tint:#e3f5f0; --ui-edge:#a2d6cc;
-  --study-deep:#082f36; --study-pool:#11575a; --study-glow:#257b74;
+  --study-deep:#082f36; --study-pool:#11575a;
   --study-ink:#f4fffd; --study-faint:#b8dcd7; --study-cta:#9cf3d2;
   --cz-stage-dark:#08132a; --stage-ink:#edf6ff; --stage-muted:#a7bcda; --stage-accent:#72c5ff;
   --stage-ok:#58e2b6; --stage-warn:#ffc35b; --stage-bad:#ff8079; --stage-violet:#c2a7ff;
@@ -22,17 +22,17 @@
   --sb-shade:#14233b; --sb-light:#ffffff;
   --sb-diff-0:#2f6fb7; --sb-diff-1:#2aa3b8; --sb-diff-2:#e0a51c; --sb-diff-3:#d1362b;
   color-scheme:light;
-  --bg:#f3f6fa; --card:#ffffff; --surface:#f8fafd; --surface-2:#f1f5fa; --surface-3:#eef2f8;
-  --border:#dce4ef; --border-soft:#e8eef6; --border-strong:#c5d1e0; --line:var(--border);
-  --ink:#182334; --muted:#5c6c82;
+  --bg:#fcfcfd; --card:#ffffff; --surface:#f5f6f8; --surface-2:#eff1f4; --surface-3:#e8ebf0;
+  --border:#dde1e8; --border-soft:#eaedf1; --border-strong:#c2c9d4; --line:var(--border);
+  --ink:#17202e; --muted:#566376;
   --accent:#1d57a8; --on-accent:#ffffff; --accent-ink:#1d57a8; --accent-strong:#123c78;
   --accent-soft:#e9f0fa; --accent-soft-2:#d9e6f7; --accent-border:#b9cdea;
-  --btn:#f4f7fb;
-  --ok:#1a8a4c; --ok-ink:#12733f; --ok-soft:#e7f5ec; --ok-border:#b5dfc6;
-  --bad:#d92d20; --bad-ink:#b42318; --bad-soft:#fdecea; --bad-border:#f0b8b3; --bad-line:#d92d20;
+  --btn:#ffffff;
+  --ok:#0b7a5c; --ok-ink:#086148; --ok-soft:#e4f3ee; --ok-border:#a8d8c8;
+  --bad:#c9401a; --bad-ink:#a33412; --bad-soft:#fcece6; --bad-border:#efbfae; --bad-line:#c9401a;
   --warn:#b7791f; --warn-ink:#8a5a00; --warn-soft:#fbf3df; --warn-soft-2:#f5e7c3; --warn-border:#e6cf9a;
   --tag:#1d57a8; --tag-ink:#3a4a78; --tag-soft:#eef1f8; --tag-soft-2:#dbe4f5; --tag-border:#cdd5e6;
-  --zebra:rgba(24,35,52,.025); --shadow:0 6px 20px rgba(24,35,52,.14);
+  --zebra:rgba(24,35,52,.025); --shadow:0 8px 24px rgba(23,32,46,.12);
   /* 해설 · 정리본 상자 — 한 가지 톤 */
   --prin-bg:#f4f7fb; --prin-line:#1d57a8;
   --cmp-bg:#f8fafc; --cmp-line:#94a3b8; --cmp-ink:#1d57a8;
@@ -44,13 +44,13 @@
   --d-decision:#e9f0fa; --d-info:#f8fafc; --d-alert:#f1f4f8; --d-end:#f4f7fb;
   --d-txt:#182334; --d-sub:#5c6c82; --d-split:#d92d20;
   --desk:#e3e8ef;            /* 필기장에서 종이 뒤 책상 */
-  --statusbar:#f3f6fa;       /* 설치한 앱의 상태 막대 띠 — 상태 막대 글자색은 앱의 화면 모드가 아니라 **기기**의 밝기 모드를 따르므로 아래 @media 로 맞춘다 */
+  --statusbar:#fcfcfd;       /* 설치한 앱의 상태 막대 띠 — 상태 막대 글자색은 앱의 화면 모드가 아니라 **기기**의 밝기 모드를 따르므로 아래 @media 로 맞춘다 */
 }
 html[data-theme="dark"]{
   --ui-canvas:#0d191e; --ui-paper:#14262b; --ui-wash:#102127; --ui-line:#2a4246;
   --ui-text:#e7f2f1; --ui-sub:#abc0c2; --ui-main:#77e0c8; --ui-action:#072e30;
   --ui-link:#88e5d1; --ui-tint:#163c3d; --ui-edge:#32675f;
-  --study-deep:#0b3036; --study-pool:#104d50; --study-glow:#246760;
+  --study-deep:#0b3036; --study-pool:#104d50;
   --cz-stage-dark:#08132a; --stage-ink:#edf6ff; --stage-muted:#a7bcda; --stage-accent:#72c5ff;
   --stage-ok:#58e2b6; --stage-warn:#ffc35b; --stage-bad:#ff8079; --stage-violet:#c2a7ff;
   --stage-line:#395073; --stage-clear:transparent;
@@ -68,8 +68,8 @@ html[data-theme="dark"]{
   --accent:#3b82f6; --on-accent:#ffffff; --accent-ink:#9cc3ff; --accent-strong:#cfe0ff;
   --accent-soft:rgba(59,130,246,.14); --accent-soft-2:rgba(59,130,246,.24); --accent-border:#2f4a72;
   --btn:#22344a;
-  --ok:#22c55e; --ok-ink:#9be7b3; --ok-soft:rgba(34,197,94,.12); --ok-border:#2e7a4a;
-  --bad:#ef4444; --bad-ink:#ffb4b4; --bad-soft:rgba(239,68,68,.12); --bad-border:#7a3d3d; --bad-line:#ff8a80;
+  --ok:#35c79a; --ok-ink:#9fe6cd; --ok-soft:rgba(53,199,154,.12); --ok-border:#2a7a63;
+  --bad:#f0764a; --bad-ink:#ffc3ab; --bad-soft:rgba(240,118,74,.13); --bad-border:#7a4630; --bad-line:#ff9a76;
   --warn:#eab308; --warn-ink:#e0b34d; --warn-soft:rgba(234,179,8,.13); --warn-soft-2:rgba(240,181,107,.27); --warn-border:#7a5a2e;
   --tag:#7c5cff; --tag-ink:#c9bcff; --tag-soft:rgba(124,92,255,.14); --tag-soft-2:rgba(124,92,255,.35); --tag-border:#4a3d7a;
   --zebra:rgba(255,255,255,.03); --shadow:0 6px 20px rgba(0,0,0,.4);
@@ -96,15 +96,30 @@ html[data-theme="dark"]{
   --border:var(--stage-line); --border-strong:var(--stage-line);
   background:radial-gradient(ellipse at 48% 42%,color-mix(in srgb,var(--stage-line) 30%,var(--cz-stage-dark)),var(--cz-stage-dark) 74%);
 }
+/* ── 글자 · 모양 체계(2026-12-19 디자인 개편) ───────────────────────────────────────────
+   글꼴은 Pretendard 한 가지(한글 · 영문 · 숫자가 한 벌 — assets/fonts, OFL). 굵기는 400 · 600 · 700 만 쓴다.
+   읽는 글(증례 · 해설 · 정리본)은 --fs-read / --lh-read, 한 줄은 --read-w(한글 약 40자)를 넘기지 않는다.
+   모서리는 --r-s(작은 표지) · --r-m(단추 · 칸) 두 가지. 상자는 누를 수 있는 낱개에만 쓰고, 구역은 여백과 가는 선으로 나눈다.
+   정답 = 청록 + 「정답」 글자, 오답 = 주홍 + 「오답」 글자 — 색만으로 알리지 않는다(적록 색각에서도 갈린다). */
+@font-face{font-family:"Pretendard Variable"; font-weight:45 920; font-style:normal; font-display:swap;
+  src:url("assets/fonts/PretendardVariable.woff2") format("woff2-variations")}
+:root{
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Noto Sans KR",Roboto,sans-serif;
+  --fs-read:1.0625rem; --lh-read:1.8; --read-w:47rem;
+  --r-s:6px; --r-m:8px;
+}
 *{box-sizing:border-box}
 body{
   margin:0; background:var(--bg); color:var(--ink);
   /* 설치한 앱(아이폰·아이패드 홈 화면)은 상태 막대가 화면 위에 겹친다(black-translucent) — 그 아래로 내려 위 탭이 눌리게(2026-11-03).
      2026-11-24 — 상태 막대를 일반형(default)으로 바꿨다. 새로 추가한 앱은 안전 영역이 0 이라 띠가 없고, 옛 설치본만 이 여백 · 띠를 쓴다 */
   padding:var(--safe-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo",
-    "Noto Sans KR",Roboto,sans-serif; line-height:1.6;
+  font-family:var(--font); line-height:1.65; word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
 }
+button, input, select, textarea{font-family:inherit}
+h1, h2, h3{letter-spacing:-.015em; text-wrap:balance}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 /* 설치한 앱은 상태 막대 글자가 흰색이다 — 밝은 바탕에서 보이게 그 높이만큼 어두운 띠를 깐다(브라우저에서는 높이 0) */
 body::before{content:""; position:fixed; left:0; right:0; top:0; height:var(--safe-top); background:var(--statusbar); z-index:1200; pointer-events:none}
 /* 맨 위 불투명 띠(2026-11-24 「블러 없애고 직선으로」) — iPadOS 26 은 홈 화면 앱 맨 위에 흐림(스크롤 가장자리 효과)을 덧씌운다. 끄는 설정은 없고,
@@ -114,8 +129,7 @@ body::before{content:""; position:fixed; left:0; right:0; top:0; height:var(--sa
    되살아났다. 띠는 색만 읽히고 아무것도 칠하지 않는다(background-clip:text) — 메뉴 단추 위를 가리지 않는다. 안전 영역 칠하기는 body::before 가 한다. */
 .edge-band{position:fixed; left:0; right:0; top:0; height:max(12px, var(--safe-top)); background:var(--bg); -webkit-background-clip:text; background-clip:text; z-index:1200; pointer-events:none}
 /* 밝은 화면 / 어두운 화면 단추(theme.js 가 메뉴 줄 끝에 넣는다) */
-.nav .theme-toggle{margin-left:auto; flex:none; padding:6px 8px; font-size:.82rem; border-radius:9px; background:var(--card); color:var(--muted)}
-header{max-width:var(--page-w); margin:0 auto; padding:12px 18px 4px}
+header{max-width:var(--page-w); margin:0 auto; padding:22px 18px 2px}
 /* 머리 소개글은 접어 둔다 — 제목 옆 「사용법」을 누르면 펼쳐진다(2026-11-24 위쪽 면적 줄이기) */
 header .head-row{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
 header details.howto{flex:1 1 auto; min-width:0}
@@ -123,7 +137,7 @@ header details.howto > summary{display:inline-block; cursor:pointer; color:var(-
 header details.howto > summary::-webkit-details-marker{display:none}
 header details.howto[open] > summary{color:var(--ink); border-color:var(--accent)}
 header details.howto .sub{margin:6px 0 4px}
-h1{margin:0; font-size:1.3rem}
+h1{margin:0; font-size:1.5rem; font-weight:700; line-height:1.3}
 .sub{color:var(--muted); margin:0 0 8px; font-size:.92rem}
 
 /* 상단 내비게이션 (퀴즈 ↔ 논문) */
@@ -136,16 +150,23 @@ h1{margin:0; font-size:1.3rem}
 :root{--nav-h:49px; --page-w:1240px}
 body:has(.nav){padding-top:calc(var(--safe-top) + var(--nav-h))}
 .nav{position:fixed; top:var(--safe-top); left:0; right:0; z-index:50; background:var(--bg); border-bottom:1px solid var(--line);
-  box-sizing:border-box; height:var(--nav-h); align-items:center;
-  margin:0; padding:6px max(18px, calc(50% - 602px)) 6px; display:flex; flex-wrap:nowrap; gap:6px; overflow-x:auto; white-space:nowrap; scrollbar-width:none}
+  box-sizing:border-box; height:var(--nav-h); align-items:stretch;
+  margin:0; padding:0 max(18px, calc(50% - 602px)); display:flex; flex-wrap:nowrap; gap:2px; overflow-x:auto; white-space:nowrap; scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
-.nav a{flex:none}
-.nav a{
-  text-decoration:none; color:var(--muted); background:var(--card);
-  border:1px solid var(--line); border-radius:9px; padding:6px 8px; font-size:.86rem;
+/* 글자 메뉴 — 지금 화면은 아래 굵은 줄로 표시한다(알약 단추 · 이모지 없음) */
+.nav a, .nav .theme-toggle{
+  flex:none; display:inline-flex; align-items:center; gap:5px; padding:0 11px; margin:0; border:0; border-radius:0; background:none;
+  color:var(--muted); font-size:.94rem; font-weight:500; text-decoration:none; cursor:pointer; box-shadow:inset 0 -2px 0 transparent;
 }
-.nav a:hover{border-color:var(--accent); color:var(--ink)}
-.nav a.active{background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:600}
+.nav a:hover, .nav .theme-toggle:hover{color:var(--ink)}
+.nav a.active{color:var(--ink); font-weight:600; box-shadow:inset 0 -2px 0 var(--accent)}
+.nav .brand{padding-left:0; margin-right:14px; color:var(--ink); font-size:1.04rem; font-weight:700; letter-spacing:-.02em}
+.nav .brand:hover{color:var(--accent-ink)}
+.nav.has-more a.nav-x{display:none}
+.nav .nav-search{margin-left:auto}
+.nav .theme-toggle{font-size:.84rem; padding-right:0}
+@media (max-width:480px){ .nav .brand{margin-right:4px} .nav a, .nav .theme-toggle{padding:0 9px} }
+
 
 /* 논문 피드 */
 .filters{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
@@ -195,18 +216,20 @@ body:has(.nav){padding-top:calc(var(--safe-top) + var(--nav-h))}
 .notestatus{flex:1; font-size:.82rem; color:var(--ok)}
 .card{
   max-width:var(--page-w); margin:16px auto; padding:20px; background:var(--card);
-  border:1px solid var(--line); border-radius:14px;
+  border:1px solid var(--line); border-radius:var(--r-m);
 }
+/* 화면의 큰 구역은 상자가 아니다 — 종이 위에 바로 놓고 여백으로 나눈다(상자 속 상자를 없앤다) */
+body > .card{margin:10px auto 26px; padding:6px 18px; background:none; border:0; border-radius:0}
 .hidden{display:none !important}
 .row{display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:10px 0}
 label{color:var(--ink)}
 select{
-  background:var(--surface); color:var(--ink); border:1px solid var(--line);
-  border-radius:8px; padding:8px 10px; font-size:1rem; min-width:220px;
+  background:var(--card); color:var(--ink); border:1px solid var(--border-strong);
+  border-radius:var(--r-m); padding:9px 10px; font-size:1rem; min-width:220px;
 }
 button{
-  background:var(--btn); color:var(--ink); border:1px solid var(--line);
-  border-radius:9px; padding:9px 14px; font-size:.95rem; cursor:pointer;
+  background:var(--btn); color:var(--ink); border:1px solid var(--border-strong);
+  border-radius:var(--r-m); padding:9px 14px; font-size:.95rem; font-weight:500; cursor:pointer; touch-action:manipulation;
 }
 button:hover{border-color:var(--accent)}
 button.primary{background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:600}
@@ -215,8 +238,8 @@ button.danger{border-color:var(--bad); color:var(--bad-ink)}
 
 /* 종목 칩(여러 개 선택) · 문항 목록 — 2026-11-02 */
 .chips{display:flex; flex-wrap:wrap; gap:8px; flex:1 1 300px}   /* 좁은 화면에선 이름표 아래 한 줄을 다 쓴다 */
-.chip{display:inline-flex; align-items:center; gap:6px; min-height:38px; border-radius:999px; padding:6px 13px; background:var(--surface)}
-.chip[aria-pressed="true"]{background:var(--accent-soft-2); border-color:var(--accent); color:var(--ink); font-weight:600}
+.chip{display:inline-flex; align-items:center; gap:6px; min-height:38px; border-radius:999px; padding:6px 13px; background:var(--card); border-color:var(--border)}
+.chip[aria-pressed="true"]{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-strong); font-weight:600}
 .chip[aria-pressed="true"]::before{content:"✓"; color:var(--accent); font-weight:700}
 .chip .cnt{font-size:.8rem; font-weight:400; color:var(--muted); font-variant-numeric:tabular-nums}
 .chip .cnt:empty{display:none}
@@ -224,18 +247,17 @@ button.danger{border-color:var(--bad); color:var(--bad-ink)}
 .chip.all[aria-pressed="true"]::before{content:none}
 
 /* 오늘의 학습 카드 — 첫 화면 맨 위(2026-12-09). 시간만 고르면 복습 → 약점 · 기본 순으로 한 덱 */
-.today{margin:0 0 14px; padding:14px 16px; background:var(--accent-soft); border:1px solid var(--accent-border); border-radius:12px}
+.today{margin:0 0 30px; padding:8px 0 28px; background:none; border:0; border-bottom:1px solid var(--line); border-radius:0}
 .today-head{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between}
-.today-head h2{margin:0; font-size:1.12rem}
+.today-head h2{margin:0; font-size:1.75rem; font-weight:700; letter-spacing:-.025em; line-height:1.25}
 .today-mins{flex:0 0 auto}
-.today-mins .chip{min-height:34px; padding:4px 12px; background:var(--card)}
-.today-mins .chip[aria-pressed="true"]{background:var(--accent-soft-2)}
-.today-plan{margin:8px 0 10px; color:var(--ink); font-size:.95rem; line-height:1.55}
+.today-mins .chip{min-height:34px; padding:4px 12px}
+.today-plan{margin:12px 0 16px; max-width:var(--read-w); color:var(--ink); font-size:1.0625rem; line-height:1.6}
 .today-actions{display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center}
-.today-actions .primary{font-size:1.02rem; padding:11px 18px}
+.today-actions .primary{font-size:1.06rem; font-weight:600; padding:13px 24px}
 /* 집중 과목 줄 · 일정 편집 칸 · 다시 확인 스위치(2026-12-11) */
-.today-focus{display:flex; gap:8px 10px; align-items:flex-start; justify-content:space-between; margin:10px 0 0; padding:8px 10px; border-radius:9px; background:var(--card); border:1px solid var(--border-soft); font-size:.9rem; line-height:1.5}
-.today-focus .tf-main{flex:1 1 auto; min-width:0; overflow-wrap:anywhere}
+.today-focus{display:flex; gap:8px 12px; align-items:center; justify-content:flex-start; margin:10px 0 12px; padding:0; color:var(--muted); font-size:.92rem; line-height:1.5}
+.today-focus .tf-main{flex:0 1 auto; min-width:0; overflow-wrap:anywhere}
 .today-focus .tf-row + .tf-row{margin-top:4px}
 .today-focus .tf-k{display:inline-block; padding:0 7px; border-radius:999px; background:var(--accent-soft-2); color:var(--accent-ink); font-size:.8rem; font-weight:600}
 .today-focus .tf-go{white-space:nowrap; color:var(--accent-ink)}
@@ -251,7 +273,7 @@ button.danger{border-color:var(--bad); color:var(--bad-ink)}
 .focus-edit .fe-foot{display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end}
 .today-keep{display:flex; gap:6px; align-items:center; margin:10px 0 0; color:var(--muted); cursor:pointer}
 .ext-tracks{display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:10px; margin:0 0 14px}
-.ext-card{display:flex; flex-direction:column; gap:6px; padding:11px 13px; border-radius:11px; border:1px solid var(--line); background:var(--surface); color:var(--ink)}
+.ext-card{display:flex; flex-direction:column; gap:6px; padding:13px 15px; border-radius:var(--r-m); border:1px solid var(--line); background:var(--card); color:var(--ink)}
 .ext-card:hover{border-color:var(--accent-border)}
 .ext-card-main{display:flex; flex-direction:column; gap:4px; color:inherit; text-decoration:none}
 .ext-card-main:hover .ext-card-top{color:var(--accent-ink)}
@@ -266,7 +288,7 @@ button.danger{border-color:var(--bad); color:var(--bad-ink)}
 .ext-b.on{background:var(--accent-soft); border-color:var(--accent-border); color:var(--accent-ink); font-weight:600}
 .ext-b.warn{background:var(--bad-soft); border-color:var(--bad-border); color:var(--bad-ink); font-weight:600}
 .ext-b.ok{background:var(--ok-soft); border-color:var(--ok-border); color:var(--ok-ink)}
-.setup-sub{margin:0 0 2px; color:var(--muted); font-size:.82rem; font-weight:600; letter-spacing:.02em}
+.setup-sub{margin:0 0 6px; color:var(--ink); font-size:1.12rem; font-weight:700; letter-spacing:-.015em}
 .qlistbox{margin:6px 0 4px}
 .qlistbox summary{cursor:pointer; padding:4px 0}
 .qlist{list-style:none; margin:6px 0 0; padding:0; display:flex; flex-direction:column; gap:6px; max-height:60vh; overflow-y:auto}
@@ -281,26 +303,36 @@ button.danger{border-color:var(--bad); color:var(--bad-ink)}
 .var-orig .vignette{margin-top:8px}
 .ql-q{color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 
-.quiz-top{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:10px}
+.quiz-top{display:flex; gap:6px 14px; align-items:baseline; flex-wrap:wrap; margin:6px 0 20px; padding-bottom:10px; border-bottom:1px solid var(--line); font-size:.875rem}
 .badge{background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:3px 12px; font-size:.82rem; color:var(--muted)}
-.tag{background:var(--tag-soft); color:var(--tag-ink); border:1px solid var(--tag-border); border-radius:6px; padding:2px 8px; font-size:.82rem}
-.subj{color:var(--muted); font-size:.9rem; margin-left:auto}
-.vignette{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px; white-space:pre-wrap}
-.question{font-weight:600; font-size:1.05rem; margin:16px 0 12px}
+.tag{background:var(--tag-soft); color:var(--tag-ink); border:1px solid var(--tag-border); border-radius:var(--r-s); padding:2px 8px; font-size:.82rem}
+/* 문항 머리 줄 — 표지 상자 대신 글자만: 「12 / 34」 는 굵게, 나머지는 옅게 */
+.quiz-top .badge{background:none; border:0; border-radius:0; padding:0; color:var(--ink); font-size:.94rem; font-weight:700; font-variant-numeric:tabular-nums}
+.quiz-top .tag{background:none; border:0; padding:0; color:var(--muted); font-size:.875rem; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:0 1 auto}
+.subj{color:var(--muted); font-size:.875rem; margin-left:auto}
+.vignette{margin:0; white-space:pre-wrap; font-size:var(--fs-read); line-height:var(--lh-read)}
+.question{font-weight:700; font-size:1.15rem; line-height:1.55; margin:24px 0 14px; padding-top:22px; border-top:1px solid var(--line); text-wrap:pretty}
 
-#options{display:flex; flex-direction:column; gap:9px}
+/* 보기 — 상자 다섯 개가 아니라 줄 다섯 개. 채점하면 줄 끝에 「정답」 · 「오답」 글자가 붙는다 */
+#options{display:flex; flex-direction:column; gap:0; border-top:1px solid var(--line)}
 .opt{
-  text-align:left; padding:12px 14px; border-radius:10px; background:var(--surface);
-  border:1px solid var(--line); width:100%; font-size:.98rem; color:var(--ink);
-  transition:border-color .1s;
+  position:relative; text-align:left; padding:13px 12px; min-height:50px; border:0; border-bottom:1px solid var(--line); border-radius:0;
+  background:none; width:100%; font-size:var(--fs-read); font-weight:400; line-height:1.55; color:var(--ink);
+  transition:background-color .12s;
 }
-.opt:hover{border-color:var(--accent)}
-.opt .num{font-weight:700; margin-right:8px}
-.opt.correct{border-color:var(--ok); background:var(--ok-soft)}
-.opt.wrong{border-color:var(--bad); background:var(--bad-soft)}
+.opt:not(:disabled):hover{background:var(--surface)}
+.opt .num{font-weight:600; color:var(--muted); margin-right:10px}
+.opt.correct, .opt.wrong{padding-right:4.6em}
+.opt.correct{background:var(--ok-soft); border-bottom-color:var(--ok-border)}
+.opt.wrong{background:var(--bad-soft); border-bottom-color:var(--bad-border)}
+.opt.correct .num{color:var(--ok-ink)}
+.opt.wrong .num{color:var(--bad-ink)}
+.opt.correct::after, .opt.wrong::after{position:absolute; right:12px; top:14px; font-size:.875rem; font-weight:700; white-space:nowrap}
+.opt.correct::after{content:"✓ 정답"; color:var(--ok-ink)}
+.opt.wrong::after{content:"✕ 오답"; color:var(--bad-ink)}
 .opt:disabled{cursor:default; opacity:1}
 /* 확신도 칩(2026-12-11, 선택) — 보기 바로 위 한 줄. 375px 에서도 접히지 않게 작게 · 장식 없이 글자 라벨만 */
-.conf-row{display:flex; flex-wrap:nowrap; align-items:center; gap:6px; margin:0 0 8px; font-size:.82rem}
+.conf-row{display:flex; flex-wrap:nowrap; align-items:center; gap:6px; margin:0 0 12px; font-size:.82rem}
 .conf-row .conf-k{color:var(--muted); margin-right:2px; white-space:nowrap}
 .conf-row .conf-chip{min-height:30px; padding:3px 11px; margin:0; font-size:.82rem; white-space:nowrap}
 /* 문항 오류 신고(2026-12-11) — 해설 맨 끝, 접힌 채로 */
@@ -311,15 +343,16 @@ button.danger{border-color:var(--bad); color:var(--bad-ink)}
 .qreport.done .qreport-st{color:var(--warn-ink)}
 .learn-row.conf-wrong .k{color:var(--bad-ink)}
 
-.explanation{margin-top:16px; padding:14px; border-radius:10px; background:var(--surface); border:1px solid var(--line)}
-.verdict{font-weight:700; margin-bottom:8px}
-.verdict.ok{color:var(--ok)}
-.verdict.bad{color:var(--bad)}
+/* 해설 — 상자 없이 절마다 가는 선, 절 이름은 작은 강조색 글자 한 줄 */
+.explanation{margin-top:28px; font-size:var(--fs-read)}
+.verdict{font-weight:700; font-size:1.15rem; margin-bottom:10px}
+.verdict.ok{color:var(--ok-ink)}
+.verdict.bad{color:var(--bad-ink)}
 .explanation .item{margin:6px 0}
-.explanation .expl-item{margin:11px 0; line-height:1.65}
+.explanation .expl-item{margin:0; padding:14px 0 12px; border-top:1px solid var(--border-soft); line-height:1.75}
 .explanation .expl-item:first-child{margin-top:2px}
 .explanation .k{color:var(--accent-ink); font-weight:600; margin-right:6px}
-.explanation .expl-item .k{font-weight:700}
+.explanation .expl-item .k{font-size:.84rem; font-weight:700}
 .optlines{display:block; white-space:pre-line; margin-top:3px}
 .explanation .src{color:var(--muted); font-size:.86rem; margin-top:8px}
 .expl-text{
@@ -344,13 +377,14 @@ button.danger{border-color:var(--bad); color:var(--bad-ink)}
 .figbox svg{display:block}
 
 /* 임상 자료 박스(활력징후·검사소견) — 문제 상단 */
-.databox{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin:12px 0}
-.databox .db-h{color:var(--tag); font-weight:700; font-size:.82rem; margin:2px 0 6px}
+/* 활력징후 · 검사소견 — 차트처럼: 이름은 작게 위, 값은 크게 아래, 숫자는 자리 맞춤 */
+.databox{margin:20px 0 0}
+.databox .db-h{color:var(--muted); font-weight:600; font-size:.8rem; margin:2px 0 4px}
 .databox .db-h + .db-h, .databox .db-labs + .db-h, .databox table + .db-h{margin-top:12px}
-.db-vitals{display:flex; flex-wrap:wrap; gap:6px}
-.vchip{background:var(--surface-2); border:1px solid var(--line); border-radius:6px; padding:3px 9px; font-size:.86rem; color:var(--ink)}
-.vchip b{color:var(--accent-ink); font-weight:600; margin-right:4px}
-.db-labs{width:100%; border-collapse:collapse; font-size:.88rem}
+.db-vitals{display:flex; flex-wrap:wrap; gap:0 30px; padding:8px 0 7px; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.vchip{display:flex; flex-direction:column; font-size:1.02rem; font-weight:600; line-height:1.4; color:var(--ink); font-variant-numeric:tabular-nums}
+.vchip b{color:var(--muted); font-size:.76rem; font-weight:500; margin:0}
+.db-labs{width:100%; border-collapse:collapse; font-size:.94rem; font-variant-numeric:tabular-nums}
 .db-labs th{text-align:left; color:var(--muted); font-weight:600; font-size:.8rem; padding:4px 8px; border-bottom:1px solid var(--line)}
 .db-labs td{padding:4px 8px; border-bottom:1px solid var(--border-soft)}
 .db-labs td.ref{color:var(--muted); font-size:.82rem; white-space:nowrap}
@@ -362,8 +396,8 @@ button.danger{border-color:var(--bad); color:var(--bad-ink)}
 :root{--qbar-h:84px; --tabbar-h:60px; --bottom-ui:0px}
 body:has(#quiz:not(.hidden)){--bottom-ui:var(--qbar-h)}   /* 앱 설치 단추 · 안내 토스트를 아래 고정 줄 위로 */
 #quiz{margin-bottom:calc(var(--qbar-h) + 28px + env(safe-area-inset-bottom))}
-.quiz-nav{position:fixed; left:0; right:0; bottom:0; z-index:60; margin:0; background:var(--card); border-top:1px solid var(--line);
-  box-shadow:var(--shadow); padding:7px max(14px, calc(50% - 600px)) calc(8px + env(safe-area-inset-bottom))}
+.quiz-nav{position:fixed; left:0; right:0; bottom:0; z-index:60; margin:0; background:var(--bg); border-top:1px solid var(--line);
+  padding:7px max(14px, calc(50% - 600px)) calc(8px + env(safe-area-inset-bottom))}
 .qb-prog{display:flex; align-items:center; gap:10px; font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums}
 .qb-count{min-width:4.2em}
 .qb-track{flex:1; height:4px; border-radius:2px; background:var(--surface-3); overflow:hidden}
@@ -405,13 +439,13 @@ body:has(.more-sheet:not(.hidden)) :is(.pwa-install, .pwa-toast){display:none}
   .tabbar{display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); position:fixed; left:0; right:0; bottom:0; z-index:80;
     background:var(--card); border-top:1px solid var(--line); padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
   .tabbar a, .tabbar button{position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
-    min-height:50px; padding:4px 2px; border:0; border-radius:10px; background:none; color:var(--muted); font-size:.7rem; line-height:1.2;
+    min-height:50px; padding:4px 2px; border:0; border-radius:0; background:none; color:var(--muted); font-size:.82rem; font-weight:500; line-height:1.2; box-shadow:inset 0 2px 0 transparent;
     text-decoration:none; text-align:center; white-space:nowrap}
   .tabbar .tb-i{font-size:1.15rem; line-height:1.2}
   .tabbar .tb-n{position:absolute; top:2px; left:calc(50% + 6px); min-width:17px; padding:0 4px; border-radius:9px; background:var(--accent);
     color:var(--on-accent); font-size:.64rem; line-height:17px; font-weight:700}
   body:has(#setup:not(.hidden)) #tabQuiz, body:has(#result:not(.hidden)) #tabQuiz, body:has(#review:not(.hidden)) #tabReview,
-  body:has(#analytics:not(.hidden)) #tabAnalytics, #tabMore[aria-expanded="true"]{color:var(--accent-ink); background:var(--accent-soft); font-weight:600}
+  body:has(#analytics:not(.hidden)) #tabAnalytics, #tabMore[aria-expanded="true"]{color:var(--ink); font-weight:700; box-shadow:inset 0 2px 0 var(--accent)}
   body:has(.tabbar){padding-bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom)); --bottom-ui:var(--tabbar-h)}
   body:has(#quiz:not(.hidden)) .tabbar{display:none}
   body:has(#quiz:not(.hidden)){padding-bottom:env(safe-area-inset-bottom); --bottom-ui:var(--qbar-h)}
@@ -422,8 +456,11 @@ body:has(.more-sheet:not(.hidden)) :is(.pwa-install, .pwa-toast){display:none}
 .w .wmeta{color:var(--muted); font-size:.85rem; margin:4px 0}
 .w .mine{color:var(--bad-ink)}
 .w .ans{color:var(--ok-ink)}
+.sr-only{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0}
+header.head-min{padding:10px 18px 0}
 footer{max-width:var(--page-w); margin:8px auto 40px; padding:0 18px}
-.foot-help{border:1px solid var(--border-soft); border-radius:10px; padding:8px 12px; background:var(--surface)}
+.foot-help{border-top:1px solid var(--border-soft); padding:10px 0}
+.foot-help .muted{max-width:var(--read-w)}
 .foot-help > summary{cursor:pointer; color:var(--muted); font-size:.84rem; font-weight:600}
 .foot-help .muted{margin:8px 0 0}
 
@@ -821,10 +858,10 @@ body{word-break:keep-all; overflow-wrap:break-word}
 /* 좁은 화면: 여백을 줄여 한 줄에 들어가는 글자를 늘리고, 줄 간격을 넓혀 읽기 쉽게 */
 @media (max-width: 600px){
   .card{margin:10px 8px; padding:12px}
-  .vignette{padding:12px; line-height:1.62}
+  .vignette{line-height:1.75}
   .question{font-size:1.02rem; line-height:1.52; margin:14px 0 10px}
   .opt{padding:11px 12px}
-  .explanation{padding:12px}
+  .explanation{padding:0}
   .explanation .expl-item{margin:12px 0; line-height:1.62}
   .deep-body .dp{margin-bottom:12px}
 }
@@ -976,9 +1013,30 @@ body.ink-open{overflow:hidden}
 .ink-sheet .ink-note button{font:inherit; font-size:.78rem; padding:5px 10px; border-radius:8px; border:1px solid var(--border-strong); background:var(--card); color:var(--ink); cursor:pointer}
 .ink-ov.old .ink-layer{pointer-events:none}
 .ink-ov.old .ink-tools > :not(.ink-nav){display:none !important}
-.ink-list details{border:1px solid var(--line); border-radius:10px; margin:8px 0; padding:0 12px; background:var(--surface-2)}
-.ink-list summary{cursor:pointer; padding:11px 0; font-weight:700}
+.ink-list details{border:0; border-bottom:1px solid var(--line); margin:0; padding:0}
+.ink-list summary{cursor:pointer; padding:13px 2px; font-weight:600; font-size:1.02rem}
+.ink-list details[open] > summary{color:var(--accent-ink)}
 .ink-list details .w{margin:8px 0}
+/* 학습서 서가 — 정리본 한 줄 = 제목 · 꼬리표 왼쪽, 「열기」 오른쪽(상자 대신 가는 선) */
+.ink-shelf details .w{display:grid; grid-template-columns:minmax(0, 1fr) auto; column-gap:14px; align-items:center; margin:0; padding:11px 2px;
+  border:0; border-top:1px solid var(--border-soft); border-radius:0; background:none}
+.ink-shelf details .w > .wmeta, .ink-shelf details .w > .whead{grid-column:1}
+.ink-shelf details .w > .ink-open-btn{grid-column:2; grid-row:1 / span 2}
+/* 필기 종이는 예전 글꼴 · 줄바꿈 그대로(2026-12-19) — 글줄이 달라지면 이미 써 둔 손글씨가 글과 어긋난다 */
+.ink-sheet{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",Roboto,sans-serif;
+  word-break:normal; overflow-wrap:normal; -webkit-font-smoothing:auto; text-rendering:auto}
+.ink-sheet :is(h1, h2, h3){letter-spacing:normal; text-wrap:wrap}
+/* 같은 까닭으로 종이 안의 해설 · 임상 자료 상자는 개편 전 치수를 그대로 쓴다 */
+.ink-sheet .explanation{font-size:inherit}
+.ink-sheet .explanation .expl-item{margin:11px 0; padding:0; border-top:0; line-height:1.65}
+.ink-sheet .explanation .expl-item .k{font-size:inherit}
+.ink-sheet .verdict{font-size:inherit; margin-bottom:8px}
+.ink-sheet .databox{border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin:12px 0}
+.ink-sheet .databox .db-h{font-weight:700; font-size:.82rem; margin:2px 0 6px}
+.ink-sheet .db-vitals{gap:6px; padding:0; border:0}
+.ink-sheet .vchip{display:inline; border:1px solid var(--line); border-radius:6px; padding:3px 9px; font-size:.86rem; font-weight:400; line-height:inherit}
+.ink-sheet .vchip b{font-size:inherit; margin-right:4px}
+.ink-sheet .db-labs{font-size:.88rem}
 .ink-memo{white-space:pre-wrap; font-size:.86rem; line-height:1.5; margin:6px 0 8px; padding:8px 10px; border-left:3px solid var(--border-strong); background:var(--surface); border-radius:0 8px 8px 0}
 a.ink-open-btn{display:inline-block; text-decoration:none; padding:7px 12px; border:1px solid var(--accent-border); border-radius:10px; color:var(--accent-ink); font-size:.88rem}
 #inkTabs{display:inline-flex; flex-wrap:wrap; gap:2px}
@@ -1237,7 +1295,17 @@ a.ink-open-btn{display:inline-block; text-decoration:none; padding:7px 12px; bor
 @media (max-width:600px){ .slot{grid-template-columns:1fr; gap:2px} .pc{grid-template-columns:1fr} .pc-b{border-left:0; border-top:1px solid var(--border)} .iz-2{grid-template-columns:1fr} .an-row{grid-template-columns:minmax(0, 1fr) 48px auto} .an-rmeter, .an-racc{display:none} .an-days{gap:3px} .sr-toolbar{grid-template-columns:1fr} .sr-item{grid-template-columns:1fr} .sr-iact{justify-content:flex-start} }
 
 /* Wide screen workspace & Paper/Tracks UI (v79) */
-#quiz{max-width:1040px}
+/* 문항 화면(2026-12-19) — 기본은 읽기 폭 한 단. 넓은 화면(아이패드 가로 · PC)은 왼쪽 증례 · 자료 / 오른쪽 문항 · 보기 · 해설 두 칸:
+   해설을 읽는 동안 증례가 왼쪽에 그대로 남는다. 증례가 없는 문항(지식형)은 한 단 그대로. 푸는 동안은 머리말을 감춘다. */
+#quiz{max-width:var(--read-w)}
+body:has(#quiz:not(.hidden)) > header{display:none}
+@media (min-width:1000px){
+  #quiz:has(.q-left > :not(:empty)){max-width:var(--page-w); display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); column-gap:clamp(32px, 4vw, 56px); align-items:start}
+  #quiz:has(.q-left > :not(:empty)) > .quiz-top{grid-column:1 / -1}
+  #quiz:has(.q-left > :not(:empty)) .q-left{position:sticky; top:calc(var(--safe-top) + var(--nav-h) + 14px);
+    max-height:calc(100vh - var(--safe-top) - var(--nav-h) - var(--qbar-h) - 44px); overflow-y:auto; padding-right:6px}
+  #quiz:has(.q-left > :not(:empty)) .q-right > .question:first-child{margin-top:0; padding-top:0; border-top:0}
+}
 .sync-pill{font-size:.82rem; padding:3px 10px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--muted)}
 .paper-grid{display:grid; grid-template-columns:minmax(0, 1fr); gap:12px}
 .paper-grid .paper{margin:0; min-width:0}

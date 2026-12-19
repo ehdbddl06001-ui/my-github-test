@@ -1710,6 +1710,7 @@ function renderQuestion() {
   $("vignette").textContent = (q.vignette || "").trim();
   $("vignette").classList.toggle("hidden", !(q.vignette || "").trim());
   $("clindata").innerHTML = figureHtml(q) + dataBox(q);
+  $("vignette").parentElement.scrollTop = 0;  // 이전 문항의 검사표까지 내려갔어도 새 증례는 처음부터 읽는다.
   $("clindata").querySelectorAll("img[data-zoom]").forEach((img) => {
     img.onclick = () => openZoom(img.getAttribute("src"), img.getAttribute("alt"), {
       modality: q.modality || "",

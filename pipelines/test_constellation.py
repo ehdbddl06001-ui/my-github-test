@@ -1498,8 +1498,8 @@ class Wiring(unittest.TestCase):
         for name in NAV_PAGES:
             html = (DOCS / name).read_text(encoding="utf-8")
             self.assertRegex(html, r'genomics\.html"[^\n]*\n\s*<a href="structbio\.html"[^>]*>[^\n]*\n\s*'
-                                   r'<a href="constellation\.html"[^>]*>🌌 지식 성좌</a>', name)
-        self.assertIn('<a href="constellation.html" class="active">', (DOCS / "constellation.html").read_text(encoding="utf-8"))
+                                   r'<a href="constellation\.html"[^>]*>지식 성좌</a>', name)
+        self.assertIn('<a href="constellation.html" class="nav-x active"', (DOCS / "constellation.html").read_text(encoding="utf-8"))
 
     def test_links_into_the_constellation(self):
         self.assertIn('constellation.html#node=', (DOCS / "papers-app.js").read_text(encoding="utf-8"))
