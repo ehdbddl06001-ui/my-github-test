@@ -2159,6 +2159,7 @@ function openMore() {
   list.innerHTML = "";
   document.querySelectorAll(".nav > a, .nav > button").forEach((o) => {
     if (o.tagName === "A" && inTab[o.getAttribute("href")]) return;
+    if (o.id === "navMore") return;                            // 「탐구」 단추 — 그 안의 항목은 .nav-x 로 이미 줄에 있다
     const b = document.createElement("button");
     b.type = "button"; b.className = "more-item"; b.textContent = o.textContent;
     b.onclick = () => { closeMore(); o.click(); };

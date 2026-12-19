@@ -146,7 +146,23 @@ merge=medkos-state`) + `pipelines/merge_state.py`(union/최댓값)가 자동 병
 - `docs/` 는 GitHub Pages 와 Cloudflare Pages 둘 다에서 뜨도록 **전부 상대경로**다(manifest·sw.js 포함).
   절대경로(`/x`)를 쓰지 않는다. `docs/sw.js` 가 껍데기·번들·영상을 캐시하고, `docs/pwa.js` 가
   설치 버튼·새 자료 토스트를 띄운다. 새 페이지를 추가하면 `sw.js` 의 SHELL 목록에도 넣는다.
-- **화면 색 = 변수(2026-11-23 vNext Phase 1)** — 기본은 밝은 화면(「Daylight Clinical Paper」), 메뉴 줄 끝 단추로 어두운 화면
+- **화면 디자인 규칙(2026-12-19 개편 · v109)** — 「AI 가 만든 그대로」로 보이지 않게, 새 화면 · 새 부품도 아래를 따른다
+  (`test_sync_key.py` `test_design_refresh_contract` 가 일부를 본다). 근거: Anthropic `frontend-design` 스킬 · Impeccable 의 금지 목록 ·
+  Vercel Web Interface Guidelines · NHS 디자인 시스템(글자 크기 · 대비).
+  ① **글꼴 한 가지** — Pretendard(`docs/assets/fonts/`, OFL), 굵기 400 · 600 · 700. 읽는 글(증례 · 해설)은 `--fs-read`(17px) ·
+  `--lh-read`, 한 줄은 `--read-w`(한글 약 40자) 이하. 글자 크기를 새로 지어내지 않는다.
+  ② **상자 속 상자 금지** — 화면의 큰 구역(`body > .card`)은 상자가 아니다. 여백과 가는 선(`--line`)으로 나누고, 테두리 상자는
+  누를 수 있는 낱개(논문 카드 · 바로가기)와 강조 하나(오답 확인)에만. 모서리는 `--r-s` · `--r-m` 두 가지.
+  ③ **메뉴는 글자** — 이모지 · 알약 단추 없음. 자주 쓰는 것(학습 · 학습서 · 기초의학 · 검색)만 줄에 두고 나머지는 `.nav-x` +
+  `data-g="lit|lab"` 로 「탐구」 묶음(`theme.js` `mountMore`). 새 화면을 더하면 모든 쪽의 `<nav>` 에 `.nav-x` 로 넣는다.
+  ④ **색은 뜻이 있을 때만** — 강조색 하나는 누를 수 있는 것에. 정답 = 청록 + 「✓ 정답」, 오답 = 주홍 + 「✕ 오답」 — 색만으로
+  알리지 않는다(적록 색각). 숫자는 `tabular-nums`.
+  ⑤ **문항 화면** — 좁으면 한 단, 1000px 이상은 왼쪽 증례 · 자료(`.q-left`, 붙어 있음) / 오른쪽 문항 · 보기 · 해설(`.q-right`).
+  보기는 줄(상자 아님), 해설은 절마다 가는 선 + 작은 절 이름.
+  ⑥ **필기 종이(`.ink-sheet`)는 건드리지 않는다** — 글꼴 · 줄바꿈 · 치수가 바뀌면 이미 쓴 손글씨가 글과 어긋난다. 문항 화면 부품을
+  고치면 종이 안에서는 옛 치수로 되돌리는 규칙을 같이 둔다(style.css 「필기 종이는 예전 글꼴」 묶음).
+  ⑦ 금지: 그라데이션 · 보라-파랑 배경, 제목 위 이모지 표지, 같은 무게의 칩 나열, 옆줄 강조 테두리 새로 만들기, 화면마다 숫자 타일.
+- **화면 색 = 변수(2026-11-23 vNext Phase 1)** — 기본은 밝은 화면(「Daylight Clinical Paper」 — 2026-12-19 부터 바탕 `#fcfcfd`), 메뉴 줄 끝 단추로 어두운 화면
   (`docs/theme.js` · `localStorage.medkos_theme` · `html[data-theme="dark"]`). 색은 `docs/style.css` 맨 위 변수 두 묶음에만
   적는다 — 그 아래나 쪽 안 `<style>` · 스크립트에 색을 직접 적지 않는다(`test_sync_key.py` `Theme` 가 본다. 예외는 그림 뒤 흰 바탕과
   확대 · 로그인 창의 검은 막뿐). 새 쪽은 `theme.js` 를 `style.css` 보다 먼저 읽는다. 필기 종이(`.ink-sheet`)는 앱이 어두워도 밝다.

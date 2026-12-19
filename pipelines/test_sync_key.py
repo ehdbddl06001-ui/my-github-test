@@ -208,9 +208,37 @@ class Theme(unittest.TestCase):
         css = (DOCS / "style.css").read_text(encoding="utf-8")
         self.assertIn(":root, .ink-sheet{", css)                                            # 필기 종이는 앱이 어두워도 밝은 변수
         self.assertIn('html[data-theme="dark"]{', css)
-        for tok in ("--bg:#f3f6fa", "--card:#ffffff", "--surface:#f8fafd", "--border:#dce4ef", "--ink:#182334",
-                    "--muted:#5c6c82", "--accent:#1d57a8"):
+        for tok in ("--bg:#fcfcfd", "--card:#ffffff", "--surface:#f5f6f8", "--border:#dde1e8", "--ink:#17202e",
+                    "--muted:#566376", "--accent:#1d57a8"):
             self.assertIn(tok, css, tok)
+
+    def test_design_refresh_contract(self):
+        # 2026-12-19 디자인 개편 — 「AI 가 만든 그대로」로 돌아가지 않게 지키는 것들(CLAUDE.md 「화면 디자인 규칙」).
+        import re
+        css = (DOCS / "style.css").read_text(encoding="utf-8")
+        self.assertTrue((DOCS / "assets" / "fonts" / "PretendardVariable.woff2").exists())      # 글꼴은 앱 안에(오프라인)
+        self.assertTrue((DOCS / "assets" / "fonts" / "Pretendard-LICENSE.txt").exists())
+        self.assertIn('url("assets/fonts/PretendardVariable.woff2")', css)
+        self.assertIn("font-family:var(--font)", css)
+        self.assertIn(".nav.has-more a.nav-x{display:none}", css)                                # 묶음은 theme.js 가 돌 때만 숨긴다
+        self.assertIn('.opt.correct::after{content:"✓ 정답"', css)                               # 색만으로 알리지 않는다
+        self.assertIn('.opt.wrong::after{content:"✕ 오답"', css)
+        self.assertIn(".ink-sheet{font-family:-apple-system", css)                               # 필기 종이는 옛 글줄 그대로(손글씨 위치)
+        emoji = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF]")
+        for f in sorted(DOCS.glob("*.html")):
+            html = f.read_text(encoding="utf-8")
+            m = re.search(r'<nav class="nav".*?</nav>', html, re.S)
+            if not m:
+                continue
+            nav = m.group(0)
+            self.assertIsNone(emoji.search(nav), f.name + " 메뉴 줄에 이모지")                    # 글자 메뉴
+            self.assertIn('class="brand"', nav, f.name)
+            self.assertEqual(len(re.findall(r'data-g="(?:lit|lab)"', nav)), 9, f.name)           # 「탐구」 묶음 9개
+            self.assertEqual(nav.count("active"), 1, f.name)
+        idx = (DOCS / "index.html").read_text(encoding="utf-8")
+        self.assertLess(idx.index('class="q-left"'), idx.index('id="vignette"'))                 # 두 칸: 왼쪽 증례 · 오른쪽 문항 · 해설
+        self.assertLess(idx.index('class="q-right"'), idx.index('id="question"'))
+        self.assertIn('document.getElementById("navMore")', (DOCS / "theme.js").read_text(encoding="utf-8"))
 
     def test_colors_live_only_in_the_token_blocks(self):
         # 변수 묶음 밖에 색을 직접 적으면 한쪽 테마에서만 보이는 글자가 생긴다. 예외: 그림 뒤 흰 바탕 · 확대/로그인 창의 검은 막.

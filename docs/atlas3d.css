@@ -1,7 +1,8 @@
+@font-face { font-family: "Pretendard Variable"; font-weight: 45 920; font-style: normal; font-display: swap; src: url("assets/fonts/PretendardVariable.woff2") format("woff2-variations"); }
 /* MedKOS 3D 아틀라스 — vNext 「Daylight Clinical Paper」 밝은/어두운 화면 변수 + 3D 뷰어 · 실제 병변 패널 */
 :root {
   color-scheme: light;
-  --paper: #f3f6fa;
+  --paper: #fcfcfd;
   --panel: #ffffff;
   --surface: #f8fafd;
   --surface-2: #f1f5fa;
@@ -21,11 +22,11 @@
   --risk: #0284c7;
   --risk-soft: #e0f2fe;
   --shadow: 0 6px 20px rgba(24, 35, 52, .14);
-  --statusbar: #f3f6fa;
+  --statusbar: #fcfcfd;
   --c-artery: #c0392b; --c-vein: #2f5fa6; --c-nerve: #b88a00; --c-muscle: #8f4a3d;
   --c-bone: #a39672; --c-lig: #6f8293; --c-organ: #7b5ea7; --c-other: #7d8783;
   --f-display: "Hahmlet", "Noto Serif KR", "Batang", serif;
-  --f-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", Roboto, sans-serif;
+  --f-body: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", "Noto Sans KR", Roboto, sans-serif;
   --f-mono: "IBM Plex Mono", "Consolas", ui-monospace, monospace;
   --r: 8px;
   --safe-top: calc(env(safe-area-inset-top) + min(4px, calc(env(safe-area-inset-top) * 0.6)));
@@ -80,21 +81,33 @@ body.noscroll { overflow: hidden; }
 body:has(.nav) { padding-top: calc(var(--safe-top) + var(--nav-h)); }
 .nav {
   position: fixed; top: var(--safe-top); left: 0; right: 0; z-index: 50;
-  height: var(--nav-h); align-items: center; background: var(--paper); border-bottom: 1px solid var(--line);
-  margin: 0; padding: 6px max(18px, calc(50% - 392px)); display: flex; flex-wrap: nowrap; gap: 6px;
+  height: var(--nav-h); align-items: stretch; background: var(--paper); border-bottom: 1px solid var(--line);
+  margin: 0; padding: 0 max(18px, calc(50% - 602px)); display: flex; flex-wrap: nowrap; gap: 2px;
   overflow-x: auto; white-space: nowrap; scrollbar-width: none;
 }
 .nav::-webkit-scrollbar { display: none; }
-.nav a {
-  flex: none; text-decoration: none; color: var(--muted); background: var(--panel);
-  border: 1px solid var(--line); border-radius: 9px; padding: 6px 8px; font-size: .86rem;
+/* 글자 메뉴 — style.css 와 같은 모양(2026-12-19 디자인 개편). 「탐구」 묶음은 theme.js 가 만든다 */
+.nav a, .nav .nav-more, .nav .theme-toggle {
+  flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 0 11px; margin: 0; border: 0; border-radius: 0; background: none;
+  color: var(--muted); font-size: .94rem; font-weight: 500; text-decoration: none; cursor: pointer; box-shadow: inset 0 -2px 0 transparent;
 }
-.nav a:hover { border-color: var(--drape); color: var(--ink); }
-.nav a.active { background: var(--drape); border-color: var(--drape); color: var(--on-accent); font-weight: 600; }
-.nav .theme-toggle {
-  margin-left: auto; flex: none; padding: 6px 8px; font-size: .82rem;
-  border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: var(--muted);
+.nav a:hover, .nav .nav-more:hover, .nav .theme-toggle:hover { color: var(--ink); }
+.nav a.active, .nav .nav-more.active, .nav .nav-more[aria-expanded="true"] { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--drape); }
+.nav .brand { padding-left: 0; margin-right: 14px; color: var(--ink); font-size: 1.04rem; font-weight: 700; letter-spacing: -.02em; }
+.nav.has-more a.nav-x { display: none; }
+.nav .nav-more::after { content: ""; width: 6px; height: 6px; margin-top: -3px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
+.nav .nav-search { margin-left: auto; }
+.nav .theme-toggle { font-size: .84rem; padding-right: 0; }
+.nav-panel {
+  position: fixed; top: calc(var(--safe-top) + var(--nav-h) + 6px); z-index: 55; display: flex; gap: 28px; padding: 16px 20px 14px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow);
 }
+.nav-panel[hidden] { display: none; }
+.nav-panel .np-group { display: flex; flex-direction: column; min-width: 8.5em; }
+.nav-panel .np-h { margin: 0 0 6px; color: var(--muted); font-size: .78rem; font-weight: 600; }
+.nav-panel a { padding: 7px 0; color: var(--ink); font-size: .96rem; text-decoration: none; }
+.nav-panel a:hover, .nav-panel a.active { color: var(--drape-ink); }
+.nav-panel a.active { font-weight: 600; }
 
 /* ── 머리 · 모드 전환 ── */
 .at-head { padding: 8px 16px 0; max-width: 1520px; margin: 0 auto; }

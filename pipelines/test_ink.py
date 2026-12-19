@@ -393,7 +393,7 @@ class Wiring(unittest.TestCase):
         self.assertIn('<button data-a="all" title="필기가 있는 문항 · 정리본 전부">✍ 필기 모음</button>', ink)
         self.assertIn('if (b.getAttribute("data-a") === "all") return showAll();', ink)
         for page in ("index.html", "papers.html", "search.html", "whatsnew.html", "ailab.html", "atlas3d.html"):
-            self.assertIn('<a href="index.html?view=shelf" id="navShelf">📖 학습서 필기</a>', (DOCS / page).read_text(encoding="utf-8"), page)
+            self.assertIn('<a href="index.html?view=shelf" id="navShelf">학습서</a>', (DOCS / page).read_text(encoding="utf-8"), page)
         try:
             import yaml
         except ImportError:
@@ -670,7 +670,7 @@ class Fixes1123(unittest.TestCase):
         # 2026-11-23 사용자 「위쪽에 기초의학 학습서가 안 보인다」 — 메뉴 줄 「🧬 기초의학」 = 같은 서가를 학문별 책 일곱 권으로
         ink = self.ink
         for page in ("index.html", "papers.html", "ailab.html", "atlas3d.html", "whatsnew.html", "search.html"):
-            self.assertIn('<a href="index.html?view=basic" id="navBasic">🧬 기초의학</a>', (DOCS / page).read_text(encoding="utf-8"), page)
+            self.assertIn('<a href="index.html?view=basic" id="navBasic">기초의학</a>', (DOCS / page).read_text(encoding="utf-8"), page)
         self.assertIn('if (view === "basic") showShelf("basic");', ink)
         self.assertIn('nb.addEventListener("click", (e) => { e.preventDefault(); showShelf("basic"); });', ink)
         self.assertIn("if (basic && !SHELF.q) BASIC_BOOKS.forEach((bk) => { by[bk] = by[bk] || []; });", ink)      # 빈 책도 보인다
