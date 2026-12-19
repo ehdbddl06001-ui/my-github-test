@@ -4,9 +4,10 @@ type: concept
 topic: Pediatrics
 see_also: [Nephrology, Urology]
 date: 2026-09-23
-updated: 2026-10-10
+updated: 2026-12-19
 version: 3
 outline: peds.renal            # 기본틀 슬롯(content/outline/subjects.yaml) — 소아과 손 슬롯 「소아 신장 — 신증후군·사구체신염·요로감염」(해리슨 대조 대상 아님)
+roots_none: "지침이 정한 영상 순서와 조건(초음파 먼저 · VCUG 조건부)을 고르는 목표 — 기초 기전으로 내려가지 않는다"
 confidence: medium
 review_status: unreviewed
 note_form: 2            # 판형 2(2026-09-25) — 2026-10-10 [restyle]

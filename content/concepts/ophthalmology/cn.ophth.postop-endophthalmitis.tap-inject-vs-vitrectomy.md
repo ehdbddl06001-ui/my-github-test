@@ -4,9 +4,10 @@ type: concept
 topic: Ophthalmology
 see_also: [Infectious Disease]
 date: 2026-09-23
-updated: 2026-10-08
+updated: 2026-12-19
 version: 4
 outline: h32            # 기본틀 슬롯(content/outline/subjects.yaml) — 해리슨 21판 32장 Disorders of the Eye
+roots: [cn.pharm.drug-distribution.barrier-site-penetration]
 confidence: medium
 review_status: unreviewed
 note_form: 2            # 판형 2(2026-09-25) — 결론·시험 단서·왜 → 혼동 → 표·도식 → 목표에 맞춘 본문
