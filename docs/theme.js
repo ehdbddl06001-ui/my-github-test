@@ -5,7 +5,6 @@
 (function () {
   "use strict";
   var KEY = "medkos_theme";
-  var BAR = { light: "#f3f6fa", dark: "#0f1620" };      // 브라우저 주소줄 색(style.css --bg 와 같게)
 
   function saved() {
     try { return localStorage.getItem(KEY) === "dark" ? "dark" : "light"; } catch (e) { return "light"; }
@@ -13,7 +12,8 @@
   function apply(t) {
     document.documentElement.setAttribute("data-theme", t);
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute("content", BAR[t]);
+    var bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+    if (m && bg) m.setAttribute("content", bg);
     var b = document.getElementById("themeToggle");
     if (b) {
       b.textContent = t === "dark" ? "밝은 화면" : "어두운 화면";
@@ -25,6 +25,28 @@
     t = t === "dark" ? "dark" : "light";
     try { localStorage.setItem(KEY, t); } catch (e) { /* 저장 못 해도 이번 화면에는 건다 */ }
     apply(t);
+  }
+  /* 「탐구」 묶음(2026-12-19 디자인 개편) — 메뉴 줄에는 자주 쓰는 것만 두고, .nav-x 항목(논문 · 실험실 화면)은 단추 하나 아래 펼침 창으로 모은다.
+     항목은 HTML 에 그대로 있다(이 코드가 못 돌면 줄에 그대로 보인다 — style.css 는 .nav.has-more 일 때만 숨긴다). */
+  var GROUPS = [["lit", "문헌 · 근거"], ["lab", "실험실 · 3D"]];
+  function mountMore(nav, panel) {
+    var btn = document.getElementById("navMore");
+    var xs = nav.querySelectorAll("a.nav-x");
+    if (!btn || !xs.length) return;
+    var cur = nav.querySelector("a.nav-x.active");
+    var label = document.createElement("span");
+    label.textContent = cur ? "탐구 · " + cur.textContent : "탐구";
+    btn.appendChild(label);
+    if (cur) btn.classList.add("active");
+    GROUPS.forEach(function (g) {
+      var box = document.createElement("div"); box.className = "np-group";
+      var h = document.createElement("p"); h.className = "np-h"; h.textContent = g[1]; box.appendChild(h);
+      xs.forEach(function (a) {
+        if (a.getAttribute("data-g") === g[0]) box.appendChild(a);
+      });
+      panel.appendChild(box);
+    });
+    nav.classList.add("has-more");
   }
   function mount() {
     // 맨 위 불투명 띠 — iPadOS 26 홈 화면 앱이 상태 막대를 흐리게 덧씌우지 않고 이 색으로 반듯하게 채우게 한다(style.css .edge-band)
@@ -46,5 +68,5 @@
   apply(saved());
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
   window.addEventListener("storage", function (e) { if (e.key === KEY) apply(saved()); });   // 다른 탭에서 바꾸면 따라간다
-  window.MEDKOS_THEME = { get: saved, set: set };
+  window.MEDKOS_THEME = { get: saved, set: set, mountMore: mountMore };
 })();

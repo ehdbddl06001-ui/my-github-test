@@ -218,7 +218,7 @@
     var authors = (p.authors || []).join(", ");
     var hasNote = !!(NOTES[p.id] && NOTES[p.id].text);
     var noteBadge = hasNote ? '<span class="pill notebadge">📝 내 노트</span>' : "";
-    var dateBadge = p.date ? '<span class="pill datepill">🗓 ' + esc(p.date) + "</span>" : "";
+    var dateBadge = p.date ? '<span class="pill datepill">' + esc(p.date) + "</span>" : "";
     // 랜드마크(고인용) 배지 — 인용수를 함께 보여 '왜 꼭 봐야 하는지'를 한눈에.
     var landmarkBadge = p.landmark
       ? '<span class="pill landmark">⭐ 꼭 봐야 함' + (p.citations != null ? " · 인용 " + esc(p.citations) : "") + "</span>"
@@ -254,7 +254,7 @@
       + '<button class="notecopy" data-id="' + esc(p.id) + '">📋 복사</button>'
       + "</div></div></div>";
 
-    var details = "<details" + (ONLY ? " open" : "") + "><summary>초록·요약·내 생각</summary>" + body + editor + "</details>";
+    var details = "<details" + (ONLY ? " open" : "") + "><summary>초록 · 요약 · 내 생각</summary>" + body + editor + "</details>";
     // 이 논문의 질환을 다룬 개념 정리본(있을 때만)
     var rc = (REL.papers && REL.papers[p.id] && REL.papers[p.id].c) || [];
     var related = rc.length
@@ -289,7 +289,7 @@
       if (d !== last) {
         if (last !== null) html += "</div>";
         html += '<div class="datehead">'
-          + '<span class="dhdate">📅 ' + esc(d || "날짜 미상") + "</span>"
+          + '<span class="dhdate">' + esc(d || "날짜 미상") + "</span>"
           + '<span class="dhcount">' + counts[d] + "편</span>"
           + '<span class="dhline"></span></div><div class="paper-grid">';
         last = d;

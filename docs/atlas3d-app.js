@@ -78,39 +78,52 @@
     </aside>
     <div class="three-wrap">
       <div class="tcol">
+        <div id="anatomy-tools" hidden>
+          <div class="anatomy-options">
+            <button class="btn sm" id="t-tissue" aria-pressed="true" title="교육용 표면 질감 · 실제 조직 영상이 아닙니다">조직 질감</button>
+            <button class="btn sm" id="heart-surface" aria-pressed="false" title="켜면 심장 표면, 끄면 내부 단면" hidden>심장 표면</button>
+            <select id="vessel-route" aria-label="혈관 경로 따라보기" hidden></select>
+          </div>
+          <div id="vessel-steps" hidden></div>
+        </div>
         <div class="at-quizbar" id="at-quizbar" hidden></div>
         <div class="three" id="three"><div class="hud" id="hud">
-          <button class="btn sm" id="t-more" aria-expanded="true" title="조작 단추 펴기 · 접기">⚙ 보기 설정</button>
+          <button class="btn sm" id="t-more" aria-expanded="true" title="조작 단추 펴기 · 접기">보기 설정</button>
           <button class="btn sm" id="t-drag" aria-pressed="false" title="끌었을 때 돌릴지, 옮길지">끌기: 돌리기</button>
           <button class="btn sm" id="t-nolab" title="화면의 이름표를 모두 지움">이름표 지우기</button>
-          <button class="btn sm" id="t-undo" title="마지막으로 숨긴 구조물 하나를 되살림">방금 숨긴 것 되돌리기</button>
-          <button class="btn sm" id="t-xray" aria-pressed="true" title="동맥 · 신경이 뼈 · 근육 · 장기 뒤나 속으로 들어간 구간을 옅게 비춰 보여 줌">가려진 혈관 · 신경 비춰 보기</button>
+          <button class="btn sm" id="t-undo" title="마지막으로 숨긴 구조물 하나를 되살림">숨기기 취소</button>
+          <button class="btn sm" id="t-xray" aria-pressed="true" title="동맥 · 정맥 · 신경이 뼈 · 근육 · 장기 뒤나 속으로 들어간 구간을 옅게 비춰 보여 줌">가려진 혈관 · 신경 비춰 보기</button>
           <button class="btn sm" id="t-dim" aria-pressed="true" title="찾은 구조물만 빛나고 나머지는 옅게 — 빈 곳을 한 번 누르면 원래 색">찾으면 주변 옅게</button>
           <button class="btn sm" id="t-bonesolid" aria-pressed="false" title="뼈를 불투명하게 — 신경 · 혈관이 어느 구멍으로 드나드는지 보임">뼈 불투명 (구멍 보기)</button>
           <span class="skullbase" id="t-skullbase" hidden><button class="btn sm" id="t-sbase" aria-pressed="false" title="머리뼈 벽을 잘라 내고 바닥(구멍)만 — 신경 · 혈관은 자르지 않음">머리뼈바닥만</button>
             <label class="note">자르는 높이 <input type="range" id="t-sbase-h" min="0" max="100" value="40"></label></span>
           <button class="btn sm" id="t-unhide" title="숨긴 구조물을 모두 다시 보이기">숨긴 것 모두 되돌리기</button>
-          <button class="btn sm" id="t-pins" aria-pressed="false" hidden title="이 장면에 연결된 실제 골절 · 병변 위치를 핀으로 표시">🦴 병변 핀</button>
+          <button class="btn sm" id="t-pins" aria-pressed="false" hidden title="이 장면에 연결된 실제 골절 · 병변 위치를 핀으로 표시">병변 핀</button>
           <span class="hint">두 번 누르기 = 그 구조물 숨기기 · 휠 = 확대 · 위아래는 오른쪽 막대 · ▲▼ · 오른쪽 끌기 = 옮기기</span></div>
+        <div class="hbar" title="보는 높이(위 ↔ 아래)"><span>위</span><div class="htrack" id="t-height" role="slider" aria-label="보는 높이" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"><i class="hthumb"></i></div><span>아래</span></div>
+        </div>
+        <div class="pad" role="group" aria-label="화면 이동과 확대">
+          <button data-pan="-1,0" aria-label="왼쪽">←</button>
+          <button data-pan="0,1" aria-label="위로">↑</button>
+          <button data-pan="0,-1" aria-label="아래로">↓</button>
+          <button data-pan="1,0" aria-label="오른쪽">→</button>
+          <button data-zoom="1.25" aria-label="축소">−</button>
+          <button data-reset aria-label="처음 시점">↺</button>
+          <button data-zoom="0.8" aria-label="확대">+</button>
+        </div>
         <div class="vpresets" id="vpresets" aria-label="방사선 시점 · 수술 체위 프리셋">
           <button type="button" data-vpreset="AP" title="전후면 (Anterior-Posterior)">AP</button>
           <button type="button" data-vpreset="Lat" title="측면 (Lateral)">Lat</button>
           <button type="button" data-vpreset="Post" title="후면 (Posterior)">Post</button>
           <button type="button" data-vpreset="Sup" title="위에서 (Superior)">Sup</button>
-          <button type="button" data-vpreset="close" title="병변 부위 밀착 확대">🔎 밀착</button>
-          <button type="button" id="t-dark3d" aria-pressed="false" title="3D 다크 스튜디오 배경 전환">🌃 다크</button>
+          <button type="button" data-vpreset="close" title="병변 부위 밀착 확대">밀착</button>
+          <button type="button" id="t-dark3d" aria-pressed="false" title="3D 다크 스튜디오 배경 전환">다크</button>
           <span class="vp-sep" aria-hidden="true"></span>
-          <button type="button" data-vposture="standing" aria-pressed="true" title="기립 자세 (Standing)">🧍 기립</button>
-          <button type="button" data-vposture="supine" aria-pressed="false" title="앙와위 (Supine · 바로 누운 수술 자세)">🛏 앙와위</button>
-          <button type="button" data-vposture="lateral" aria-pressed="false" title="측와위 (Lateral Decubitus · 옆으로 누운 자세)">🛏 측와위</button>
-          <button type="button" data-vposture="prone" aria-pressed="false" title="복와위 (Prone · 엎드린 자세)">🛏 복와위</button>
+          <button type="button" data-vposture="standing" aria-pressed="true" title="기립 자세 (Standing)">기립</button>
+          <button type="button" data-vposture="supine" aria-pressed="false" title="앙와위 (Supine · 바로 누운 수술 자세)">앙와위</button>
+          <button type="button" data-vposture="lateral" aria-pressed="false" title="측와위 (Lateral Decubitus · 옆으로 누운 자세)">측와위</button>
+          <button type="button" data-vposture="prone" aria-pressed="false" title="복와위 (Prone · 엎드린 자세)">복와위</button>
         </div>
-        <div class="hbar" title="보는 높이(위 ↔ 아래)"><span>위</span><div class="htrack" id="t-height" role="slider" aria-label="보는 높이" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"><i class="hthumb"></i></div><span>아래</span></div>
-        <div class="pad" aria-label="화면 이동">
-          <button data-pan="0,1" aria-label="위로">▲</button><button data-zoom="0.8" aria-label="확대">+</button>
-          <button data-pan="-1,0" aria-label="왼쪽">◀</button><button data-reset aria-label="처음 시점">↺</button><button data-pan="1,0" aria-label="오른쪽">▶</button>
-          <button data-pan="0,-1" aria-label="아래로">▼</button><button data-zoom="1.25" aria-label="축소">−</button>
-        </div></div>
         <div class="lesion-3dbar" id="lesion-3dbar" hidden></div>
         <div class="pick" id="pick">구조물을 눌러 보세요.</div>
       </div>
@@ -284,7 +297,7 @@
     const btn = $('#t-dark3d');
     if (btn) {
       btn.setAttribute('aria-pressed', String(darkStudio));
-      btn.textContent = darkStudio ? '☀️ 라이트' : '🌃 다크';
+      btn.textContent = darkStudio ? '라이트' : '다크';
     }
     store.set('dark3d', darkStudio);
   }
@@ -355,6 +368,7 @@
     if (lOpenBtn) lOpenBtn.setAttribute('aria-pressed', String(sliceOpen || !!sliceState.axis));
   }
   function applySlice(patch) {
+    stopPath();
     Object.assign(sliceState, patch || {});
     if (sliceState.axis === '') sliceState.axis = null;
     if (viewer && viewer.setSlicePlane) {
@@ -562,6 +576,102 @@
     }));
     return scriptP.get(src);
   }
+  // 표면과 내부를 전환한다. 경로를 닫으면 이전 단면과 보이기 설정을 되살린다.
+  const anatomyTools = $('#anatomy-tools'), routes = $('#vessel-route');
+  const steps = $('#vessel-steps'), surface = $('#heart-surface');
+  let choices = [], route = null, savedClip, savedSlice;
+  let exterior = new URLSearchParams(location.search).get('surface') === '1';
+  function stopPath() {
+    if (!route) return;
+    viewer.setVesselPath([]);
+    viewer.setClipping(savedClip);
+    if (savedSlice.axis) {
+      sliceState.axis = savedSlice.axis;
+      viewer.setSlicePlane(savedSlice);
+    }
+    route = null;
+    syncSliceUI();
+    steps.hidden = true;
+    steps.replaceChildren();
+    routes.value = '';
+    surface.disabled = false;
+    if (showScenePins) applySceneMarkers(sceneLoaded);
+  }
+  function renderAnatomyTools() {
+    anatomyTools.hidden = mode !== 'anatomy' || !viewer || !sceneLoaded;
+    if (!viewer) return;
+    viewer.setExterior(mode === 'anatomy' && sceneLoaded === 'heart' && exterior);
+    viewer.setTissueDetail(mode === 'anatomy' && store.get('tissue', true));
+    if (anatomyTools.hidden) {
+      if (sceneLoaded === 'heart') viewer.setClipping(true);
+      return;
+    }
+    choices = window.MEDKOS_VESSELS?.resolve(sceneLoaded, curData().parts || []) || [];
+    routes.replaceChildren(new Option('혈관 경로 따라보기', ''));
+    choices.forEach((c, n) => routes.add(new Option((c.cls === 'artery' ? '동맥 · ' : '정맥 · ') + c.name, n)));
+    routes.hidden = !choices.length;
+    surface.hidden = sceneLoaded !== 'heart';
+    if (!surface.hidden) {
+      viewer.setClipping(!exterior);
+      surface.setAttribute('aria-pressed', String(exterior));
+    }
+  }
+  function toStep(index) {
+    if (!route) return;
+    const part = route.steps[index];
+    if (!part || !viewer.setVesselPath(route.ids, part.id)) { stopPath(); return; }
+    steps.querySelectorAll('[data-step]').forEach((b, n) => b.setAttribute('aria-pressed', String(n === index)));
+    const title = part.ko || part.en;
+    $('#vessel-now').textContent = (index + 1) + '/' + route.steps.length + '  ' + title + (part.ko && part.en ? ' · ' + part.en : '');
+  }
+  routes.addEventListener('change', () => {
+    const selected = routes.value;
+    stopPath();
+    if (!viewer || !choices[selected]) return;
+    routes.value = selected;
+    route = choices[selected];
+    savedClip = viewer.getClipping();
+    savedSlice = viewer.getSlicePlane();
+    if (savedSlice.axis) {
+      viewer.setSlicePlane(null);
+      sliceState.axis = null;
+      syncSliceUI();
+    }
+    viewer.clearHighlight();
+    viewer.clearMarkers();
+    viewer.setClipping(false);
+    surface.disabled = true;
+    steps.hidden = false;
+    steps.innerHTML = '<div class="vessel-chain"></div><strong id="vessel-now" aria-live="polite"></strong>' +
+      '<small>혈류 방향 순서입니다. 색은 동맥과 정맥을 구분합니다. 모형에서 떨어진 부분은 연결을 추정하지 않습니다.</small>';
+    const chain = steps.querySelector('.vessel-chain');
+    route.steps.forEach((p, i) => {
+      const b = document.createElement('button');
+      b.className = 'btn sm';
+      b.dataset.step = i;
+      b.textContent = p.ko || p.en;
+      b.onclick = () => toStep(i);
+      if (i) chain.append(' → ');
+      chain.append(b);
+    });
+    const done = document.createElement('button');
+    done.className = 'btn sm vessel-done';
+    done.textContent = '경로 닫기';
+    done.onclick = () => { stopPath(); routes.focus({preventScroll:true}); };
+    chain.append(done);
+    toStep(0);
+  });
+  surface.addEventListener('click', () => {
+    exterior = !exterior;
+    viewer.setExterior(exterior);
+    viewer.setClipping(!exterior);
+    surface.setAttribute('aria-pressed', String(exterior));
+  });
+  $('#tpanel').addEventListener('change', stopPath, true);
+  $('#t-layers').addEventListener('click', stopPath, true);
+  $('#t-all').addEventListener('click', stopPath, true);
+  $('#t-pins').addEventListener('click', stopPath, true);
+
   let viewerP = null;
   function ensureViewer() {
     if (!viewerP) viewerP = (async () => {
@@ -588,6 +698,8 @@
   }
   async function loadSceneNow(id) {
     const sc = sceneById.get(id); if (!sc) return;
+    stopPath();
+    anatomyTools.hidden = true;
     followPicker(id);
     pick('불러오는 중…');
     try {
@@ -607,6 +719,7 @@
       const data = curData();
       $('#t-attr').textContent = data.attr || sc.attr || '';
       renderPartList(data); syncPartList();
+      renderAnatomyTools();
       const baseOp = c => { const ps = (data.parts || []).filter(p => p.cls === c && p.vis !== 0); return ps.length ? Math.round(ps.reduce((s, p) => s + (p.op == null ? 1 : p.op), 0) / ps.length * 100) : 100; };
       ['muscle', 'bone', 'organ'].forEach(c => { $('#op-' + c).value = baseOp(c); });
       const bs = $('#t-bonesolid'); bs.setAttribute('aria-pressed', 'false'); bs.dataset.base = baseOp('bone');
@@ -645,7 +758,7 @@
     const ls = sceneLesions(sceneLoaded);
     btn.hidden = mode !== 'anatomy' || !ls.length;
     btn.setAttribute('aria-pressed', String(showScenePins));
-    if (ls.length) btn.textContent = `🦴 병변 핀 (${ls.length})`;
+    if (ls.length) btn.textContent = `병변 핀 (${ls.length})`;
   }
   let twinPin = null;
   function applySceneMarkers(sid) {
@@ -665,7 +778,7 @@
     if (markers.length) viewer.setMarkers(markers);
     else viewer.clearMarkers();
   }
-  function open3D(sceneId, partOrSid) { pendingHL = partOrSid || null; if (sceneId === sceneLoaded) { const h = pendingHL; pendingHL = null; if (h) { const got = viewer.highlight([h], SEARCH_HL); if (got.length) showPart(got[0]); } } else loadScene(sceneId); }
+  function open3D(sceneId, partOrSid) { stopPath(); pendingHL = partOrSid || null; if (sceneId === sceneLoaded) { const h = pendingHL; pendingHL = null; if (h) { const got = viewer.highlight([h], SEARCH_HL); if (got.length) showPart(got[0]); } } else loadScene(sceneId); }
 
   /* ── 실제 골절 · 병변 · 병기 시뮬레이션 모드 ── */
   function resolveLesionState(l) {
@@ -2064,7 +2177,9 @@
   /* ── 모드 전환 ── */
   function setMode(next, opt = {}) {
     if (next !== 'anatomy') twinPin = null;
+    stopPath();
     mode = next;
+    renderAnatomyTools();
     if (mode !== 'lesions') {
       stopPlay();
       closeVideoTheater();
@@ -2177,6 +2292,7 @@
     return true;
   }
   function runSearch(q) {
+    stopPath();
     q = (q || '').trim(); const box = $('#t-hits');
     if (!q) { box.hidden = true; return; }
     let hits = findAll(q);
@@ -2281,6 +2397,7 @@
     const b = $(id); b.setAttribute('aria-pressed', String(store.get(key, true)));
     b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); store.set(key, on); if (viewer) fn(on); });
   };
+  toggle('#t-tissue', 'tissue', on => viewer.setTissueDetail(on));
   toggle('#t-xray', 'xray', on => viewer.setXray(on));
   toggle('#t-dim', 'dim', on => viewer.setDimOnSearch(on));
   $('#t-pins').addEventListener('click', e => {
@@ -2396,17 +2513,24 @@
   });
   let rep = null;
   const stopRep = () => { clearInterval(rep); rep = null; };
-  $('#three').addEventListener('pointerdown', e => {
-    const b = e.target.closest('.pad button'); if (!b || !viewer) return;
+  const pad = $('#atlas .pad');
+  function moveView(b) {
+    if (b.dataset.pan) { const [x, y] = b.dataset.pan.split(',').map(Number); viewer.panBy(x * 0.06, y * 0.06); syncHeight(); }
+    else if (b.dataset.zoom) viewer.zoomBy(+b.dataset.zoom);
+    else if ('reset' in b.dataset) { viewer.resetView(); setTimeout(syncHeight, 500); }
+  }
+  pad.addEventListener('pointerdown', e => {
+    const b = e.target.closest('button'); if (!b || !viewer || e.button !== 0) return;
     e.preventDefault();
-    const act = () => {
-      if (b.dataset.pan) { const [x, y] = b.dataset.pan.split(',').map(Number); viewer.panBy(x * 0.06, y * 0.06); syncHeight(); }
-      else if (b.dataset.zoom) viewer.zoomBy(+b.dataset.zoom);
-      else if ('reset' in b.dataset) { viewer.resetView(); setTimeout(syncHeight, 500); }
-    };
-    act(); stopRep(); if (!('reset' in b.dataset)) rep = setInterval(act, 90);
+    moveView(b);
+    stopRep();
+    if (!('reset' in b.dataset)) rep = setInterval(() => moveView(b), 90);
   });
-  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => $('#three').addEventListener(ev, stopRep));
+  pad.addEventListener('click', e => {
+    if (viewer && !e.detail && e.target.matches('button')) moveView(e.target);
+  });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => pad.addEventListener(ev, stopRep));
+  window.addEventListener('blur', stopRep);
   const htr = $('#t-height');
   function setThumb(t) { t = Math.max(0, Math.min(1, t)); htr.style.setProperty('--h', (t * 100).toFixed(1) + '%'); htr.setAttribute('aria-valuenow', String(Math.round(t * 100))); }
   function syncHeight() { if (viewer && viewer.getHeight) setThumb(1 - viewer.getHeight()); }

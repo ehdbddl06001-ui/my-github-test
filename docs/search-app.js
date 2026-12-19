@@ -216,12 +216,14 @@
       b.classList.toggle("on", on);
       b.setAttribute("aria-pressed", String(on));
     });
+    var scopeCount = $("scopeCount");
+    if (scopeCount) scopeCount.textContent = activeScopes.size + " / " + availableScopes.length;
     chipsEl.innerHTML = availableScopes.map(function (t) {
       var meta = SCOPE_META[t] || { label: TYPE_LABEL[t] || t, icon: "•" };
       var on = activeScopes.has(t);
       var cnt = countsByType[t] || 0;
       return '<button type="button" class="chip' + (on ? " on" : "") + '" data-scope="' + esc(t) + '" aria-pressed="' + on + '">'
-        + meta.icon + " " + esc(meta.label) + ' <span class="chip-n">' + cnt + "</span></button>";
+        + esc(meta.label) + ' <span class="chip-n">' + cnt + "</span></button>";
     }).join("");
     viewGroupedEl.classList.toggle("on", viewMode === "grouped");
     viewGroupedEl.setAttribute("aria-pressed", String(viewMode === "grouped"));
