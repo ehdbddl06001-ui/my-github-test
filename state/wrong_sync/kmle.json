@@ -2099,8 +2099,29 @@
    "date": "2026-12-05",
    "device": "pc-6cgqx4",
    "note": ""
+  },
+  "kmle-2026-2199": {
+   "id": "kmle-2026-2199",
+   "exam": "kmle",
+   "subject": "Medical Law",
+   "step": "",
+   "type": "A Black Scab in the Armpit, Fever and a Trunk Rash Confirmed by Blood Test in a Farmer in Her Mid-sixties in Late October",
+   "style": "",
+   "modality": "",
+   "question": "감염병의 예방 및 관리에 관한 법률에 따라 의사가 관할 보건소장에게 신고해야 하는 기한은?",
+   "chosen": 3,
+   "chosenText": "3일 이내",
+   "answer": 2,
+   "answerText": "24시간 이내",
+   "coreNote": "",
+   "differ": "",
+   "decision": "쯔쯔가무시증은 제3급 감염병이므로 의사는 24시간 이내에 관할 보건소장에게 신고한다. 제1급은 즉시, 제4급은 7일 이내다.",
+   "source": "KMLE 2026 / Claude",
+   "date": "2026-12-19",
+   "device": "pc-6cgqx4",
+   "note": ""
   }
  },
  "removed": {},
- "updated": "2026-12-05T01:37:55.182Z"
+ "updated": "2026-12-19T10:10:12.606Z"
 }
