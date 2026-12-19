@@ -679,7 +679,7 @@
     btn.focus({ preventScroll: true });
     if (view) {
       view.resize();
-      if (ST.cmp && ST.cmp.fit) drawCmpTrack(); else if (activeData) drawTrack(activeData);
+      redrawTrack();
     }
   }
   document.addEventListener("keydown", function (e) {
@@ -781,6 +781,7 @@
     }
     activeData = data;
     v.setData(data);
+    setLoadStatus("");
     measuring = false; firstPoint = null;
     var hasLigand = (data.ligands || []).some(function (l) { return l.atoms.length; });
     document.getElementById("sbMeasure").setAttribute("aria-pressed", "false");
@@ -788,7 +789,7 @@
     button.hidden = !hasLigand; button.setAttribute("aria-pressed", "false");
     document.getElementById("sbPocketList").hidden = true;
     document.getElementById("sbReadout").hidden = true;
-    document.getElementById("sbHud").textContent = "잔기 선택 · 끌어서 회전 · 휠 또는 핀치로 확대";
+    document.getElementById("sbHud").textContent = "";
     showRes(null);
     initContact(data, ST.cmp && ST.cmp.fit);
   }
@@ -860,7 +861,7 @@
     fetchAsset(key).then(function (b) {
       if (ST.view !== key || ST.cmp || !side.isConnected) return;
       var v = ensureView();
-      if (!v) return;
+      if (!v) { setLoadStatus("이 환경에서 구조를 표시할 수 없습니다."); return; }
       setStructure(v, b);
       if (ST.mode === "plddt" && !b.plddt) ST.mode = "ss";
       v.setMode(ST.mode);
@@ -869,7 +870,7 @@
       paintSide("");
       drawPae();
       drawTrack(b);
-    }, function () { if (ST.view === key && !ST.cmp && side.isConnected) paintSide("구조 파일을 받지 못했다(오프라인이면 한 번 연 구조만 열린다)."); });
+    }, function () { if (ST.view === key && !ST.cmp && side.isConnected) paintSide("이 구조를 불러올 수 없습니다. 연결 상태를 확인하거나 이전에 열어 둔 구조를 선택하세요."); });
   }
   function hud(r) {
     var el = document.getElementById("sbHud");
@@ -942,9 +943,27 @@
       '<p class="sb-note">Zamyatnin 부피 · Kyte–Doolittle 지수 · pH 7.4 대표 전하. 수소결합은 공여·수용 가능성입니다. ' +
       '이웃(서열 간격 ≥ 4)과 리간드 거리는 치환 전 구조의 Cα 기준입니다.</p>';
   }
+  // 파일 교체 중이거나 오프라인에서 누락된 경우 직전 구조의 측정값을 새 이름으로 보여 주지 않는다.
+  function setLoadStatus(msg) {
+    var side = document.getElementById("sbSide"), load = document.getElementById("sbLoad");
+    load.hidden = !msg;
+    load.textContent = msg;
+    side.classList.toggle("sb-wait", !!msg);
+    side.querySelectorAll(".sb-details, #sbCanvas, .sb-zoom").forEach(function (e) { e.inert = !!msg; });
+    ["sbMode","sbReset","sbMeasure","sbPocket","sbInspect"].forEach(function (id) {
+      document.getElementById(id).disabled = !!msg;
+    });
+  }
   function paintSide(msg) {
     var a = asset(ST.view), box = document.getElementById("sbMeta");
     if (!box) return;
+    var model = document.getElementById("sbModel");
+    if (model && a) {
+      if (ST.view === LIVE_KEY && !Array.from(model.options).some(function (o) { return o.value === LIVE_KEY; }))
+        model.add(new Option("직접 조회한 구조", LIVE_KEY));
+      model.value = ST.view;
+    }
+    if (msg) { setLoadStatus(msg); return; }
     if (!a) { box.innerHTML = '<p class="sb-note">왼쪽 글의 「3D 로 보기」를 누르면 구조가 뜬다.</p>'; return; }
     var bits = [];
     if (a.source === "afdb") bits.push("AlphaFold DB" + (a.version ? " v" + a.version : "") + " 예측");
@@ -963,8 +982,7 @@
       (ST.view === LIVE_KEY ? snippetControl() : "") +
       (activeData && activeData.sites || []).map(function (s) {
         return '<button class="sb-b" data-focus="' + s.res + '">' + esc(s.label || s.aa + s.res) + '</button>';
-      }).join(" ") + pairHtml() +
-      (msg ? '<p class="sb-note">' + esc(msg) + "</p>" : "");
+      }).join(" ") + pairHtml();
     var leg = document.getElementById("sbLegend");
     if (leg) leg.innerHTML = legendHtml() + lowBtn();
     var selM = document.getElementById("sbMode");
@@ -1126,6 +1144,9 @@
         " 3D 에서 두 구간이 굵게 표시됐다.";
     }
   }
+  function redrawTrack() {
+    if (ST.cmp && ST.cmp.fit) drawCmpTrack(); else if (activeData) drawTrack(activeData);
+  }
   function drawTrack(b, bench) {
     var cv = document.getElementById(bench ? "sbBenchTrack" : "sbTrack");
     if (!cv) return;
@@ -1229,7 +1250,7 @@
     if (side) side.setAttribute("data-key", movKey);
     paintSide("두 구조를 받는 중…");
     Promise.all([fetchAsset(refKey), fetchAsset(movKey)]).then(function (two) {
-      if (!ST.cmp || ST.cmp.ref !== refKey || ST.cmp.mov !== movKey) return;       // 그 사이 다른 것을 열었다
+      if (!side.isConnected || !ST.cmp || ST.cmp.ref !== refKey || ST.cmp.mov !== movKey) return;       // 그 사이 다른 것을 열었다
       var f = fitPair(two[0], two[1]), v = ensureView();
       if (!f || !v) {
         endCompare();
@@ -1247,9 +1268,9 @@
       drawPae();
       drawCmpTrack();
     }, function () {
-      if (!ST.cmp || ST.cmp.ref !== refKey || ST.cmp.mov !== movKey) return;
+      if (!side.isConnected || !ST.cmp || ST.cmp.ref !== refKey || ST.cmp.mov !== movKey) return;
       endCompare();
-      paintSide("구조 파일을 받지 못했다(오프라인이면 한 번 연 구조만 열린다).");
+      paintSide("이 구조를 불러올 수 없습니다. 연결 상태를 확인하거나 이전에 열어 둔 구조를 선택하세요.");
     });
   }
   function cmpHtml() {
@@ -1551,7 +1572,7 @@
   }
   function renderLearn() {
     var p = load();
-    var out = '<div class="sb-card"><div class="sb-head"><h2>📚 6단계 학습 모듈</h2><span class="sb-crumb">기하 → 공진화 → 대칭 → 모델 → 판독 → 임상</span></div><ul class="sb-list">';
+    var out = '<div class="sb-card"><div class="sb-head"><h2>6단계 학습 모듈</h2></div><ul class="sb-list">';
     DATA.modules.forEach(function (m) {
       out += "<li><div class=\"sb-item\"><a href=\"#" + esc(m.id) + '">' + m.stage + ". " + esc(m.subtopic) + "</a>" + stageChip(m) +
         (p.read[m.id] ? '<span class="sb-chip ok">읽음</span>' : "") +
@@ -1559,13 +1580,13 @@
         (m.minutes ? '<span class="sb-crumb">' + m.minutes + "분</span>" : "") + "</div></li>";
     });
     out += "</ul></div>";
-    out += '<div class="sb-card"><h2>🧪 임상 케이스</h2><ul class="sb-list">' + DATA.cases.map(function (c) {
+    out += '<div class="sb-card"><h2>임상 케이스</h2><ul class="sb-list">' + DATA.cases.map(function (c) {
       return "<li><div class=\"sb-item\"><a href=\"#" + esc(c.id) + '">' + esc(c.subtopic) + "</a>" +
         (c.gene ? '<span class="sb-chip">' + esc(c.gene) + "</span>" : "") +
         c.mutations.map(function (x) { return '<span class="sb-chip bad">' + esc(x) + "</span>"; }).join("") + "</div></li>";
     }).join("") + "</ul></div>";
     out += targetMatrix();
-    out += '<div class="sb-card"><h2>🧬 표적 등록부</h2><p class="sb-note">매주 목요일 06:00 KST 에 Actions 가 AlphaFold DB · RCSB 에서 구조를 다시 받는다.</p><ul class="sb-list">' +
+    out += '<div class="sb-card"><h2>표적 등록부</h2><ul class="sb-list">' +
       (DATA.targets || []).map(function (t) {
         var a = asset(t.key);
         return "<li><div class=\"sb-item\"><b>" + esc(t.name) + '</b><span class="sb-chip">' + esc(t.uniprot) + "</span>" +
@@ -1696,27 +1717,32 @@
   /* ───────── 그리기 · 길 ───────── */
   function render() {
     var d = ST.id ? doc(ST.id) : null;
-    var tabs = [["learn", "📚 학습 · 케이스"], ["bench", "🛠 실전"], ["runs", "🗂 내 실행"]];
+    var home = !d && ST.tab === "learn";
+    var tabs = [["learn", "학습 · 케이스"], ["bench", "실전"], ["runs", "내 실행"]];
     var bar = '<div class="sb-bar">' + tabs.map(function (t) {
       return '<button type="button" class="sb-tab' + (!d && ST.tab === t[0] ? " on" : "") + '" data-tab="' + t[0] + '">' + t[1] + "</button>";
     }).join("") + '<span class="sb-sp"></span>' +
       '<span id="sbColors"><label class="sb-note" for="sbMode">색</label><select class="sb-sel" id="sbMode">' +
       modeOptions() +
-      '</select><button type="button" class="sb-b sb-reset" id="sbReset" title="처음 각도로" aria-label="구조를 처음 각도로">↺</button></span></div>';
+      '</select><label class="view-speed">조작 속도<select id="sbSpeed"></select></label><button type="button" class="sb-b sb-reset" id="sbReset" title="처음 각도로" aria-label="구조를 처음 각도로">↺</button></span></div>';
     var left = d ? renderDoc(d) : ST.tab === "bench" ? renderBench() : ST.tab === "runs" ? renderRuns() : renderLearn();
     var side = '<aside class="sb-side" id="sbSide" aria-label="3D 구조 스튜디오">' +
+      (home ? '<label class="sb-choose">구조<select id="sbModel"></select></label>' : '') +
       '<div class="sb-tools">' +
       '<button class="sb-b" id="sbStudio" aria-pressed="false" title="스튜디오 크게 보기 (Esc로 닫기)">⛶ 스튜디오</button>' +
-      '<button class="sb-b" id="sbNight" aria-pressed="' + night + '">🌃 다크 무대</button>' +
-      '<button class="sb-b" id="sbMeasure" aria-pressed="false">📏 거리 재기</button>' +
+      '<button class="sb-b" id="sbNight" aria-pressed="' + night + '">다크 무대</button>' +
+      '<button class="sb-b" id="sbMeasure" aria-pressed="false">거리 재기</button>' +
       '<button class="sb-b" id="sbInspect" aria-controls="sbRes" hidden>잔기 정보 ↓</button>' +
-      '<button class="sb-b" id="sbPocket" aria-pressed="false" hidden>🎯 포켓 강조</button></div>' +
+      '<button class="sb-b" id="sbPocket" aria-pressed="false" hidden>포켓 강조</button></div>' +
       '<div class="sb-stage' + (night ? " is-night" : "") + '"><canvas id="sbCanvas" tabindex="0" role="img" aria-label="단백질 3D 구조 — 끌어 돌리고 휠로 확대, 잔기를 누르면 설명"></canvas>' +
-      '<div class="sb-hud" id="sbHud"></div></div>' +
+      '<div class="sb-zoom"><button type="button" data-sb-zoom="-1" aria-label="구조 축소">−</button>' +
+      '<button type="button" data-sb-zoom="1" aria-label="구조 확대">+</button></div>' +
+      '<div class="sb-hud" id="sbHud"></div><span id="sbLoad" role="status" hidden></span></div>' +
       '<div class="sb-details"><div id="sbReadout" class="sb-readout" role="status" hidden></div>' +
       '<div id="sbPocketList" class="sb-pocket" hidden></div>' +
       '<div class="sb-legend" id="sbLegend">' + legendHtml() + "</div>" +
       '<div class="sb-card sb-cmp" id="sbCmp" hidden></div>' +
+      '<button id="sbDetails" aria-expanded="false" class="sb-b">구조 정보 · 접촉 지도 · 잔기별 지표</button>' +
       '<div class="sb-card" id="sbMeta"></div>' +
       '<div class="sb-card" id="sbContactWrap" hidden><h3 id="sbContactTitle"></h3>' +
       '<p class="sb-note" id="sbContactLegend"></p>' +
@@ -1735,7 +1761,22 @@
     activeData = null;
     contact = null;
     document.body.classList.remove("sb-open");
-    root.innerHTML = bar + '<div class="sb-split"><div>' + left + "</div>" + side + "</div>";
+    root.innerHTML = bar + '<div class="sb-split' + (home ? ' sb-home' : '') + '"><div class="sb-lessons">' + left + "</div>" + side + "</div>";
+    MEDKOS_VIEW_CONTROLS.bind(document.getElementById("sbSpeed"));
+    var model = document.getElementById("sbModel");
+    if (model) {
+      Object.keys(DATA.assets || {}).forEach(function (key) {
+        var a = asset(key);
+        if (!a) return;
+        var type = a.source === "afdb" ? "예측" : a.pdbId || "구조";
+        model.add(new Option(type + " · " + (a.label || a.name || key), key));
+      });
+      model.onchange = function () { openView(model.value); };
+    }
+    document.getElementById("sbDetails").onclick = function () {
+      this.setAttribute("aria-expanded", String(this.getAttribute("aria-expanded") !== "true"));
+      if (this.getAttribute("aria-expanded") === "true") redrawTrack();
+    };
     refreshBasket();
     view = null;
     dfStop();
@@ -1782,6 +1823,8 @@
   function go(id) { if ((location.hash || "").replace(/^#/, "") === id) route(); else location.hash = id; }
 
   root.addEventListener("click", function (e) {
+    var step = e.target.closest("[data-sb-zoom]");
+    if (step && view) { view.zoomStep(+step.dataset.sbZoom); return; }
     var t = e.target.closest ? e.target.closest("[data-tab],[data-view],[data-cmp],[data-focus],[data-res-index],[data-read],[data-mark],[data-prompt],[data-goal],[data-seqof],#sbStudio,#sbNight,#sbMeasure,#sbNearest,#sbPocket,#sbSeqGo,#sbNoteSave,#sbCmdCopy,#sbReset,#sbLow,#sbCmpSwap,#sbCmpEnd,#dfPlay,#dfSeed,#dfClear") : null;
     if (!t) return;
     if (t.id === "sbStudio") { studio(t.getAttribute("aria-pressed") !== "true"); return; }
@@ -1872,6 +1915,8 @@
   });
   root.addEventListener("click", function (e) {
     if (e.target.id === "sbInspect") {
+      document.getElementById("sbDetails").setAttribute("aria-expanded", "true");
+      redrawTrack();
       document.getElementById("sbRes").scrollIntoView({block:"nearest"});
       var control = document.getElementById("sbMut");
       if (control) control.focus({preventScroll:true});

@@ -1,7 +1,7 @@
 /* 학습서와 기초의학. 차례에는 머리 정보만 쓰고 선택한 단원의 본문만 받는다. */
 const MEDKOS_BOOKS = (() => {
   "use strict";
-  function catalog(rows, disciplines, basic, events) {
+  function catalog(rows, disciplines, basic, events, due = new Set()) {
     const reads = new Map();
     for (const e of events) {
       if (e?.kind === "view" && e.what === "read") reads.set(e.objective, (reads.get(e.objective) || 0) + 1);
@@ -13,7 +13,7 @@ const MEDKOS_BOOKS = (() => {
       if (!name) continue;
       if (!by.has(name)) by.set(name, []);
       const c = row.c;
-      by.get(name).push({...row, reads: reads.get(row.id) || 0,
+      by.get(name).push({...row, due:due.has(row.id), reads: reads.get(row.id) || 0,
         search: [c.title, c.condition, c.objective, c.objectiveKind, c.topic, row.book, row.disc].join(" ").normalize().toLowerCase()});
     }
     const ord = (r) => (Number.isInteger(r.c.order) ? r.c.order : 1e9);
@@ -25,9 +25,9 @@ const MEDKOS_BOOKS = (() => {
   }
   function matches(groups, book, query, filter) {
     const terms = query.trim().normalize().toLowerCase().split(/\s+/).filter(Boolean);
-    return groups.filter(g => terms.length || g.name === book).map(g => {
+    return groups.filter(g => terms.length || filter === "due" || g.name === book).map(g => {
       const items = g.items.filter(r => terms.every(term => r.search.includes(term)) &&
-        (filter !== "new" || !r.reads) && (filter !== "ink" || r.n || r.cloud));
+        (filter !== "due" || r.due) && (filter !== "new" || !r.reads) && (filter !== "ink" || r.n || r.cloud));
       return {name:g.name, items};
     }).filter(g => g.items.length);
   }
@@ -82,7 +82,7 @@ const MEDKOS_BOOKS = (() => {
           <button id="bkResume" hidden></button>
           <div class="bk-current"><h2></h2><span></span></div>
           <div class="bk-filters" role="group" aria-label="단원 필터">
-            <button data-filter="all">전체</button><button data-filter="new">정독 전</button><button data-filter="ink">필기 있음</button>
+            <button data-filter="all">전체</button><button data-filter="due" hidden>오늘 복습</button><button data-filter="new">정독 전</button><button data-filter="ink">필기 있음</button>
             <span id="bkTotal" role="status"></span>
           </div>
           <div id="inkShelfBody"></div>
@@ -94,6 +94,7 @@ const MEDKOS_BOOKS = (() => {
       <div class="bk-column">
         <div class="bk-article"></div>
         <footer class="bk-end" hidden><div class="bk-mark"><button data-act="mark"></button><span role="status"></span></div>
+          <a class="bk-retest" hidden>이 단원 다시 풀기 →</a>
           <div class="bk-neighbors"></div></footer>
       </div>
     </div>`;
@@ -113,9 +114,12 @@ const MEDKOS_BOOKS = (() => {
     function refresh() {
       if (el.classList.contains("hidden")) return;
       const basic = mode === "basic";
-      groups = catalog(rows(), disciplines, basic, LEARN.load());
+      groups = catalog(rows(), disciplines, basic, LEARN.load(), new Set(LEARN.dueKeys()));
       const all = groups.flatMap(g => g.items);
       const saved = session();
+      const hasDue = all.some(r => r.due);
+      $('[data-filter="due"]').hidden = !hasDue;
+      if (!hasDue && filter === "due") filter = "all";
       const recent = saved?.type === "concept" && find(saved.id);
       book = groups.find(g => g.name === chosen[mode]) || recent || groups.find(g => g.items.length) || groups[0];
       if (book) chosen[mode] = book.name;
@@ -141,15 +145,16 @@ const MEDKOS_BOOKS = (() => {
     }
 
     function renderList() {
-      const search = isSearching();
+      const search = isSearching() || filter === "due";
+      const scope = filter === "due" ? "오늘 복습" : "";
       const selected = groups.indexOf(book);
       el.querySelectorAll("[data-book]").forEach((b,i) => b.setAttribute("aria-pressed",String(!search && i === selected)));
       select.value = search ? "" : String(selected);
-      $(".bk-select span").textContent = search ? "전체 검색" : book ? book.name + "　·　정독 " + book.done + " / " + book.items.length : "과목 선택";
+      $(".bk-select span").textContent = search ? scope || "전체 검색" : book ? book.name + "　·　정독 " + book.done + " / " + book.items.length : "과목 선택";
       $(".bk-select").hidden = !book;
       el.querySelectorAll("[data-filter]").forEach(b => b.setAttribute("aria-pressed",String(b.dataset.filter === filter)));
       $("#bkResume").hidden = search || !$("#bkResume").dataset.resume;
-      $(".bk-current h2").textContent = search ? "검색 결과" : book?.name || "단원 목록";
+      $(".bk-current h2").textContent = search ? scope || "검색 결과" : book?.name || "단원 목록";
       $(".bk-current span").textContent = !search && book?.items.length ? `정독 ${book.done} / ${book.items.length}` : "";
       shown = matches(groups,book?.name,input.value,filter);
       const n = shown.reduce((s,g) => s + g.items.length, 0);
@@ -163,7 +168,7 @@ const MEDKOS_BOOKS = (() => {
             <button class="bk-open" data-read="${esc(r.id)}" title="읽기">
               <span class="bk-num">${r.reads ? icon("check") : size(i + 1)}</span>
               <span class="bk-name">${esc(r.c.title)}</span>
-              <span class="bk-meta">${r.reads ? `<b>정독 ${r.reads}회</b> ` : ""}${esc(meta)}${r.stale ? " <strong>필기 후 고쳐짐</strong>" : ""}</span>
+              <span class="bk-meta">${r.due && !scope ? "<b>오늘 복습</b>" : ""}${r.reads ? `<b>정독 ${r.reads}회</b> ` : ""}${esc(meta)}${r.stale ? " <strong>필기 후 고쳐짐</strong>" : ""}</span>
             </button>
             <button class="bk-pen" data-open="${esc(r.id)}" aria-label="${esc(r.c.title)} 필기" data-ink="${!!hasInk}">
               ${icon("pen")}<span>${r.n ? `${Number(r.n)}획` : r.cloud ? "동기화" : "필기"}</span>
@@ -306,6 +311,12 @@ const MEDKOS_BOOKS = (() => {
       window.MEDKOS_SESSIONS?.watchReading(null);
       LEARN.renderConcept(article,id,null,null,null,{reader:true,cases:LEARN.wrongCases(id)});
       outline();
+      const retry = $(".bk-retest");
+      const pick = LEARN.dueKeys().includes(id) && LEARN.pickRetest(id);
+      const question = pick?.type === "variant" ? pick.v.id : pick?.id;
+      retry.hidden = !question;
+      if (question) retry.href = "?view=review&q=" + encodeURIComponent(question);
+      else retry.removeAttribute("href");
       const mark = $(".bk-mark button");
       mark.textContent = "정독 확인"; mark.disabled = false;
       $(".bk-mark span").textContent = item.reads ? `지금까지 정독 ${item.reads}회` : "끝까지 읽었다면 정독 기록을 남길 수 있어요.";

@@ -374,7 +374,7 @@ const LEARN = (() => {
       const q = [...KMLE,...USMLE,...IMAGING].find(x => x.objective === key);
       if (q) return {type:"q",id:q.id};
     }
-    const first = Array.from(s.wrongQids).find((id) => id && id.indexOf("#") < 0);
+    const first = Array.from(s.wrongQids).find((id) => id && id.indexOf("#") < 0 && qById(id));
     return first ? { type: "q", id: first } : null;
   }
 
@@ -1113,97 +1113,185 @@ const LEARN = (() => {
           + `<div class="muted small">${phase === "delayed" ? "지연된 적용 확인으로 기록했습니다." : "즉시 확인으로 기록했습니다 — 다음 날 이후 다시 확인하면 재확인 완료가 될 수 있습니다."}</div>`;
         res.hidden = false;
         if (!ok) causePanel(res,{...v,objective:c.id,isVariant:true},i,answer);
+        if (typeof updateReviewBadge === "function") updateReviewBadge();
       };
     });
   }
 
   /* ---------- 개념 복습 목록 ---------- */
+  /* <recall-list> — 기록을 읽어 차례만 만든다. 복습 일정이나 정독·재확인 상태를 변경하지 않는다. */
+  function recallRows(states, schedule, day) {
+    return Object.values(states).map(s => {
+      const plan = schedule[s.key], date = plan?.due || "";
+      const due = !!date && date <= day;
+      const days = due ? Math.max(0, Math.floor((Date.parse(day) - Date.parse(date)) / 86400000)) : 0;
+      const marked = s.later || Object.values(s.flags || {}).some(Boolean);
+      const repeat = s.status !== "done" && (s.wrongs >= 2 || s.followFails > 0 || s.confWrong > 0);
+      const reason = s.reReviewReason ? "학습 내용 변경" : s.status === "done" ? "재확인 완료" :
+        s.confWrong ? "확신한 오답" : s.wrongs >= 2 ? "반복 오답 " + s.wrongs + "회" :
+        s.followFails ? "후속 확인 실패" : s.flags?.confused ? "헷갈린 개념" :
+        s.flags?.guessed ? "찍은 문항" : s.flags?.not_understood ? "해설 확인 필요" :
+        s.later ? "나중에 보기" : s.flags?.want_note ? "정리본 요청" : "";
+      const stage = date && plan.stage < plan.total ? (plan.stage + 1) + "/" + plan.total + "단계" : "";
+      return {s, date, due, days, marked, repeat, reason, stage};
+    }).filter(r => r.s.status || r.date).sort((a,b) =>
+      Number(b.due) - Number(a.due) || Number(!!b.s.reReviewReason) - Number(!!a.s.reReviewReason) ||
+      (b.days + (b.s.confWrong ? 30 : 0)) - (a.days + (a.s.confWrong ? 30 : 0)) ||
+      b.s.priority - a.s.priority || String(b.s.lastT).localeCompare(String(a.s.lastT)) || a.s.key.localeCompare(b.s.key));
+  }
+  /* </recall-list> */
+  function recallList() {
+    const today = kstDay();
+    return memo("recall", today + reviewSteps().join(","), () => recallRows(states(), schedule(), today));
+  }
+  function reviewTitle(s) {
+    const c = concept(s.objective);
+    if (c) return c.title;
+    const q = qById(s.qids.values().next().value || s.key.slice(2));
+    if (!q) return s.key;
+    const label = [q.subject, q.question || q.topic || q.id].filter(Boolean).join(" · ");
+    return label || q.id;
+  }
+  function reviewCard(r) {
+    const {s, date, due, days, reason} = r;
+    const c = concept(s.objective), id = escapeHtml(s.key);
+    const title = escapeHtml(reviewTitle(s));
+    const ev = [date && "복습 예정일 " + date, r.stage, s.viewedExpl && "해설 열람", s.viewedNote && "정리본 열람", s.understood && "이해 표시",
+      s.applied && "이후 적용 성공", s.lastWrongDay && "마지막 오답 " + s.lastWrongDay].filter(Boolean);
+    const qids = Array.from(s.qids).filter(qById);
+    const meta = [due ? (days ? days + "일 지남" : "오늘 예정") : date ? date + " 예정" : "",
+      reason, s.status && STATUS[s.status] !== reason ? STATUS[s.status] : ""].filter(Boolean);
+    const atlas = window.ATLAS3D_LESIONS;
+    const lesion = atlas?.byConcept?.[s.objective]?.[0] || qids.map(q => atlas?.byQuestion?.[q]?.[0]).find(Boolean);
+    const links = [];
+    if (c) {
+      const page = c.layer === "basic" && c.discipline ? "basic" : "shelf";
+      links.push(`<a href="index.html?view=${page}&amp;read=${encodeURIComponent(c.id)}">학습서</a>`);
+      links.push(`<a href="constellation.html#scope=study&amp;node=${encodeURIComponent(c.id)}">성좌</a>`);
+    }
+    if (lesion) links.push(`<a href="atlas3d.html#lesion=${encodeURIComponent(lesion.id)}">3D 병변</a>`);
+    const canTry = pickRetest(s.key) || qids.length;
+    return `<article class="rv" data-key="${id}">
+      <div class="rv-info"><div class="rv-meta">${meta.map(t => `<span>${escapeHtml(t)}</span>`).join("")}</div>
+      <h3>${title}</h3></div>
+      ${canTry ? `<button type="button" class="rv-try" data-rt="${id}">다시 풀기</button>` : ""}
+      <div class="rv-links">
+        ${c ? `<button type="button" data-rv-open="${escapeHtml(c.id)}" aria-expanded="false">정리본·변형</button>` : ""}
+        ${links.join("")}
+        <details><summary>풀이 기록</summary>
+          <p>오답 ${s.wrongs}회 · 후속 확인 실패 ${s.followFails}회 · 인출 확인 ${s.checksOk}/${s.checksOk+s.checksMiss}</p>
+          ${ev.length ? `<p>${escapeHtml(ev.join(" · "))}</p>` : ""}
+          ${qids.map(q => `<button type="button" data-rv-q="${escapeHtml(q)}">${escapeHtml(q)}</button>`).join("")}
+        </details>
+      </div>
+      <div class="rt-body" hidden></div><div class="learn-concept" hidden></div></article>`;
+  }
   function renderReviewList(container, filter) {
-    const S = states();
-    const rows = Object.values(S).filter((s) => s.status && (!filter || filter === "all" || s.status === filter))
-      .sort((a, b) => (b.priority - a.priority) || String(b.lastT).localeCompare(String(a.lastT)));
-    const counts = { need: 0, doing: 0, done: 0 };
-    Object.values(S).forEach((s) => { if (s.status) counts[s.status]++; });
-    let h = `<div class="rv-filter">` + [["all", "전체"], ["need", STATUS.need], ["doing", STATUS.doing], ["done", STATUS.done]].map(([k, t]) =>
-      `<button type="button" class="chip${(filter || "all") === k ? " on" : ""}" data-rvf="${k}">${t}${k !== "all" ? " " + counts[k] : ""}</button>`).join("") + `</div>`;
-    h += dueHtml();
-    h += `<p class="muted small">아래 목록 순서는 반복 오답·후속 확인 실패가 많은 것부터입니다. 재확인 완료도 지우지 않고 남깁니다.</p>`;
-    if (!rows.length) h += `<p class="muted">아직 기록이 없습니다. 문항을 풀고 오답이 생기면 여기에 모입니다.</p>`;
-    h += rows.map((s) => {
-      const c = concept(s.objective);
-      const q = !c && s.key.startsWith("q:") ? qById(s.key.slice(2)) : null;
-      const title = c ? c.title : q ? `[${q.subject}] ${q.question}` : s.key;
-      const ev = [s.viewedExpl && "해설 열람", s.viewedNote && "정리본 읽음", s.understood && "이해 표시", s.applied && "이후 적용 성공"].filter(Boolean);
-      return `<div class="rv" data-key="${escapeHtml(s.key)}"><div class="rv-h"><span class="rv-st st-${s.status}">${STATUS[s.status]}</span> ${escapeHtml(title)}</div>`
-        + `<div class="muted small">오답 ${s.wrongs} · 후속 확인 실패 ${s.followFails} · 인출 확인 ${s.checksOk}/${s.checksOk + s.checksMiss}`
-        + (s.lastWrongDay ? ` · 마지막 오답 ${escapeHtml(s.lastWrongDay)}` : "") + (ev.length ? ` · ${ev.join(" · ")}` : "") + `</div>`
-        + (c ? `<button type="button" class="small" data-rv-open="${escapeHtml(c.id)}">정리본·변형 문제</button>` : (s.objective ? `<span class="muted small">정리본 준비 중</span>` : ""))
-        + Array.from(s.qids).slice(0, 6).map((id) => `<button type="button" class="small" data-rv-q="${escapeHtml(id)}">문항 ${escapeHtml(id)}</button>`).join("")
-        + `<div class="learn-concept" hidden></div></div>`;
-    }).join("");
-    container.innerHTML = h;
-    container.querySelectorAll("button[data-rvf]").forEach((b) => { b.onclick = () => renderReviewList(container, b.getAttribute("data-rvf")); });
-    container.querySelectorAll("button[data-rt]").forEach((b) => {
-      b.onclick = () => {
-        const p = pickRetest(b.getAttribute("data-rt"));
-        const body = b.parentNode.querySelector(".rt-body");
-        if (!p) { body.textContent = "다시 풀 문항을 찾지 못했습니다(문항이 덱에서 빠졌을 수 있습니다)."; body.hidden = false; return; }
-        if (p.type === "q") { openSingleQuestion(p.id); return; }
-        renderVariant(body, p.c, p.v);
-        body.hidden = false; b.hidden = true;
-      };
+    const rows = recallList();
+    const groups = {due:rows.filter(r => r.due), repeat:rows.filter(r => r.repeat), marked:rows.filter(r => r.marked), all:rows};
+    filter = filter || (groups.due.length ? "due" : groups.repeat.length ? "repeat" : groups.marked.length ? "marked" : "all");
+    const labels = {due:"오늘",repeat:"다시 확인",marked:"표시·보류",all:"전체"};
+    const group = groups[filter] || rows;
+    const later = rows.filter(r => r.date && !r.due).sort((a,b) => a.date.localeCompare(b.date));
+    container.innerHTML = `<div class="rv-filter" role="group" aria-label="복습 분류">` +
+      Object.entries(groups).map(([k,items]) => `<button type="button" data-rvf="${k}" aria-pressed="${filter === k}">${labels[k]} <span>${items.length}</span></button>`).join("") +
+      `</div><div class="rv-find">
+        <input type="search" aria-label="복습 목록 검색" placeholder="단원명, 과목, 문항 검색">
+        <select aria-label="복습 상태"><option value="">모든 상태</option>` +
+      Object.entries(STATUS).map(([k,t]) => `<option value="${k}">${t}</option>`).join("") +
+      `</select></div><div class="rv-results"></div>` +
+      (later.length ? `<details class="rv-later"><summary>앞으로 예정 · ${later.length}</summary>` +
+        later.map(r => `<p><time>${escapeHtml(r.date)}</time> ${escapeHtml(reviewTitle(r.s))}</p>`).join("") + "</details>" : "") +
+      reviewSettings();
+    const results = container.querySelector(".rv-results");
+    const search = container.querySelector("input[type=search]"), status = container.querySelector("select");
+    function draw() {
+      const query = search.value.trim().toLowerCase().split(/\s+/);
+      const hits = group.filter(({s}) => !status.value || s.status === status.value).filter(({s}) => {
+        const text = [reviewTitle(s), s.objective, concept(s.objective)?.topic, ...s.qids].join(" ").toLowerCase();
+        return query.every(word => text.includes(word));
+      });
+      results.replaceChildren();
+      if (!hits.length) {
+        const msg = !rows.length ? "아직 복습 기록이 없습니다. 문제를 풀거나 헷갈린 문항을 표시해 보세요." :
+          status.value || search.value ? "조건에 맞는 기록이 없습니다." :
+          filter === "due" ? "오늘 예정된 복습을 모두 마쳤습니다." :
+          filter === "repeat" ? "반복 오답이나 재확인이 필요한 문항이 없습니다." : "표시하거나 나중에 보기로 남긴 항목이 없습니다.";
+        results.innerHTML = `<p class="rv-empty" role="status">${msg}</p>`;
+        if (!rows.length) {
+          const start = document.createElement("button");
+          start.className = "rv-more";
+          start.textContent = "오늘의 학습 고르기 →";
+          start.onclick = showHome;
+          results.append(start);
+        }
+      }
+      let offset = 0;
+      function more() {
+        const chunk = hits.slice(offset, offset + 10);
+        offset += chunk.length;
+        results.insertAdjacentHTML("beforeend", chunk.map(reviewCard).join(""));
+        if (offset < hits.length) {
+          const btn = document.createElement("button");
+          btn.className = "rv-more"; btn.textContent = `더 보기 · ${offset} / ${hits.length}`;
+          btn.onclick = () => {
+            const last = btn.previousElementSibling;
+            btn.remove(); more();
+            last.nextElementSibling.querySelector("button,summary")?.focus({preventScroll:true});
+          };
+          results.appendChild(btn);
+        }
+      }
+      more();
+    }
+    search.oninput = status.onchange = draw;
+    draw();
+    container.querySelector(".rv-filter").hidden = !rows.length;
+    container.querySelector(".rv-find").hidden = !group.length;
+    container.querySelectorAll("[data-rvf]").forEach(b => b.onclick = () => {
+      renderReviewList(container,b.dataset.rvf);
+      container.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
     });
-    const sb = container.querySelector("button[data-steps-save]");
-    if (sb) sb.onclick = () => {
-      const s = setReviewSteps(container.querySelector("#rvSteps").value);
-      renderReviewList(container, filter);
-      const note = container.querySelector(".rt-steps-note");
-      if (note) note.textContent = `저장했습니다 — ${s.join("일 · ")}일`;
+    results.onclick = e => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      const card = b.closest(".rv");
+      if (b.dataset.rt) {
+        const p = pickRetest(b.dataset.rt), body = card.querySelector(".rt-body");
+        if (p?.type === "variant") {
+          renderVariant(body,p.c,p.v); body.hidden = false; b.hidden = true;
+        } else {
+          const qid = p?.id || card.querySelector("[data-rv-q]")?.dataset.rvQ;
+          if (qid) openSingleQuestion(qid,true);
+          else { body.textContent = "다시 풀 문항을 찾지 못했습니다."; body.hidden = false; }
+        }
+      }
+      if (b.dataset.rvOpen) {
+        const box = card.querySelector(".learn-concept");
+        box.hidden = !box.hidden;
+        b.setAttribute("aria-expanded",String(!box.hidden));
+        if (!box.hidden && !box.hasChildNodes()) renderConcept(box,b.dataset.rvOpen,null,null);
+      }
+      if (b.dataset.rvQ) openSingleQuestion(b.dataset.rvQ,true);
     };
-    container.querySelectorAll("button[data-steps-preset]").forEach((b) => {
-      b.onclick = () => {
-        const s = setReviewSteps(b.getAttribute("data-steps-preset"));
-        renderReviewList(container, filter);
-        const note = container.querySelector(".rt-steps-note");
-        if (note) note.textContent = `저장했습니다 — ${s.join("일 · ")}일`;
-      };
+    function saved(steps) {
+      renderReviewList(container,filter);
+      const settings = container.querySelector(".rv-settings");
+      settings.open = true;
+      settings.querySelector(".rt-steps-note").textContent = `저장했습니다 — ${steps.join("일 · ")}일`;
+      settings.querySelector("summary").focus();
+    }
+    container.querySelector("[data-steps-save]").onclick = () => saved(setReviewSteps(container.querySelector("#rvSteps").value));
+    container.querySelectorAll("[data-steps-preset]").forEach(b => {
+      b.onclick = () => saved(setReviewSteps(b.getAttribute("data-steps-preset")));
     });
-    container.querySelectorAll("button[data-rv-open]").forEach((b) => {
-      b.onclick = () => {
-        const box = b.parentNode.querySelector(".learn-concept");
-        if (!box.hidden) { box.hidden = true; return; }
-        renderConcept(box, b.getAttribute("data-rv-open"), null, null);
-        box.hidden = false;
-      };
-    });
-    container.querySelectorAll("button[data-rv-q]").forEach((b) => { b.onclick = () => openSingleQuestion(b.getAttribute("data-rv-q")); });
+    if (typeof refreshQuickReview === "function") refreshQuickReview();
   }
 
-  // 복습 간격 묶음 — [값, 이름]. 기본값(DEFAULT_STEPS)은 그대로 1 · 7.
   const STEP_PRESETS = [["1,7", "기본 1 · 7"], ["1,7,21,60,120", "국시까지 1 · 7 · 21 · 60 · 120"]];
-  function dueHtml() {
-    const sc = schedule();
-    const today = kstDay();
-    const S = states();
-    const title = (key) => {
-      const c = concept(S[key] && S[key].objective);
-      const q = !c && key.startsWith("q:") ? qById(key.slice(2)) : null;
-      return c ? c.title : q ? `[${q.subject}] ${q.question}` : key;
-    };
-    const keys = Object.keys(sc).filter((k) => sc[k].due);
-    const due = keys.filter((k) => sc[k].due <= today)
-      .sort((a, b) => sc[a].due.localeCompare(sc[b].due) || ((S[b] || {}).priority || 0) - ((S[a] || {}).priority || 0));
-    const later = keys.filter((k) => sc[k].due > today).sort((a, b) => sc[a].due.localeCompare(sc[b].due));
+  function reviewSettings() {
     const steps = reviewSteps();
-    let h = `<div class="rt"><div class="cn-sec">오늘 다시 풀 것 ${due.length}</div>`;
-    h += due.length ? due.map((k) => `<div class="rv"><div class="rv-h">${escapeHtml(title(k))}</div>`
-        + `<div class="muted small">예정일 ${escapeHtml(sc[k].due)} · ${sc[k].stage + 1}/${sc[k].total}단계</div>`
-        + `<button type="button" class="small primary" data-rt="${escapeHtml(k)}">다시 풀기</button><div class="rt-body" hidden></div></div>`).join("")
-      : `<p class="muted small">오늘 예정된 문항이 없습니다.</p>`;
-    if (later.length) {
-      h += `<details class="learn-others"><summary>앞으로 예정 ${later.length}</summary>`
-        + later.map((k) => `<div class="muted small">${escapeHtml(sc[k].due)} · ${escapeHtml(title(k))}</div>`).join("") + `</details>`;
-    }
+    let h = `<details class="rv-settings"><summary>복습 간격 설정 · ${steps.join("일 · ")}일</summary>`;
     // 간격 묶음(2026-12-11) — 기본(사용자 2026-09-23 채택)과 국시까지 가는 긴 간격. 값은 parseSteps 한도(1~365일 · 6단계) 안.
     const cur = steps.join(",");
     const preset = STEP_PRESETS.find((p) => p[0] === cur);
@@ -1216,7 +1304,7 @@ const LEARN = (() => {
       + `<input id="rvSteps" value="${escapeHtml(steps.join(","))}" size="10" inputmode="numeric" /> `
       + `<button type="button" class="small" data-steps-save="1">저장</button> <span class="rt-steps-note"></span><br>`
       + `틀린 날부터 첫 간격 뒤에 다시 풀고, 맞히면 다음 간격으로 넘어갑니다. 예정일 전에 푼 것은 연습으로 칩니다. `
-      + `기본 1일·7일은 출발점일 뿐 최적이라고 검증된 값이 아닙니다 — 자신에게 맞게 바꾸세요.</div></div>`;
+      + `기본 1일·7일은 출발점일 뿐 최적이라고 검증된 값이 아닙니다 — 자신에게 맞게 바꾸세요.</div></details>`;
     return h;
   }
 
@@ -1326,7 +1414,7 @@ const LEARN = (() => {
   }
 
   return { syncSoon, ready: STORE.ready, store: STORE, invalidate,        // 저장 · 동기화(2026-12-11) — ready = 기기 저장소가 열림(app.js 부팅이 기다린다)
-    onAnswer, onVariantAnswer, wrongPanelHtml, flagRowHtml, bind, renderConcept, renderReviewList, exportJson, importJson,
+    onAnswer, onVariantAnswer, wrongPanelHtml, flagRowHtml, bind, renderConcept, renderReviewList, recallList, exportJson, importJson,
     syncLearning, learnSyncState, states, schedule, dueKeys, pickRetest, reviewSteps, load, concept, STATUS, flagsOf, setFlag,
     reportHtml, bindReport, suspectOf, REPORT_WHY,
     quizQuestion,

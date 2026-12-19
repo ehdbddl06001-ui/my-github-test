@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 구조화학</title>
-<script src="theme.js?v=111"></script>
-<link rel="stylesheet" href="style.css?v=111" />
-<link rel="stylesheet" href="structbio.css?v=111" />
+<script src="theme.js?v=112"></script>
+<link rel="stylesheet" href="style.css?v=112" />
+<link rel="stylesheet" href="structbio.css?v=112" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -15,8 +15,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
-<link rel="stylesheet" href="design.css?v=111" />
-<script src="design.js?v=111" defer></script>
+<link rel="stylesheet" href="design.css?v=112" />
+<script src="design.js?v=112" defer></script>
 </head>
 <body>
 <nav class="nav" aria-label="주 메뉴">
@@ -47,7 +47,8 @@
         🗂 내 실행 — 들인 결과의 지표와 스레드.</p>
       <p class="sub">실전에서 UniProt 또는 PDB 번호로 구조를 연다. 온라인 조회는 저장된 자료를 바꾸지 않는다.
         스튜디오에서 두 잔기의 Cα 사이 거리나 Cα에서 가장 가까운 리간드 원자까지의 거리를 잴 수 있다. Esc로 닫는다.</p>
-      <p class="sub">3D 칸: 끌어서 돌리고, 휠 · 두 손가락으로 확대, 잔기를 누르면 pLDDT · 2차 구조 · 소수성 · 리간드까지의 거리가 나온다.
+      <p class="sub">아틀라스와 조작 속도를 공유합니다. 작은 잔기를 짚을 때는 정밀, 여러 방향에서 볼 때는 빠르게를 선택하세요. 이동 중에는 보간을 줄이고 멈추면 원래 리본을 표시합니다.</p>
+      <p class="sub">끌어서 돌리고, 휠 · 두 손가락으로 확대, 잔기를 누르면 pLDDT · 2차 구조 · 소수성 · 리간드까지의 거리가 나온다.
         자판으로도 된다(화살표 돌리기 · + − 확대 · 0 처음으로). 색은 위의 「색」에서 바꾼다.
         PAE 열 지도의 칸을 누르면 그 두 구간을 3D 에서 굵게 보여 준다.</p>
       <p class="sub"><b>숫자는 손으로 적지 않는다.</b> pLDDT · PAE · pTM 은 <code>pipelines/fetch_structbio.py</code> ·
@@ -56,27 +57,27 @@
   </div>
 </header>
 
+<main class="sb-wrap" id="sbRoot"></main>
 <details class="sb-wrap twin-panel" id="variantLab">
   <summary>심장 이온채널 · 트윈을 위한 변이 해석 층</summary>
   <div id="variantChannels" class="twin-actions"></div>
   <div id="variantSummary" aria-live="polite"></div>
 </details>
-<main class="sb-wrap" id="sbRoot"></main>
 
-<script src="features.js?v=111"></script>
+<script src="features.js?v=112"></script>
 <script src="twin-cases.js"></script>
-<script src="twin-timeline.js?v=111"></script>
+<script src="twin-timeline.js?v=112"></script>
 <script src="structbio.js"></script>
-<script src="synckey.js?v=111"></script>
-<script src="sessions.js?v=111"></script>
-<script src="tracks-sync.js?v=111"></script>
-<script src="studio-motion.js?v=111"></script>
-<script src="structbio-3d.js?v=111"></script>
-<script src="constellation-research.js?v=111"></script>
-<script src="research-basket.js?v=111"></script>
-<script src="structbio-app.js?v=111"></script>
-<script src="ink.js?v=111" data-ink-host="structbio"></script>
-<script src="structbio-ink.js?v=111"></script>
-<script src="pwa.js?v=111"></script>
+<script src="synckey.js?v=112"></script>
+<script src="sessions.js?v=112"></script>
+<script src="tracks-sync.js?v=112"></script>
+<script src="studio-motion.js?v=112"></script>
+<script src="structbio-3d.js?v=112"></script>
+<script src="constellation-research.js?v=112"></script>
+<script src="research-basket.js?v=112"></script>
+<script src="structbio-app.js?v=112"></script>
+<script src="ink.js?v=112" data-ink-host="structbio"></script>
+<script src="structbio-ink.js?v=112"></script>
+<script src="pwa.js?v=112"></script>
 </body>
 </html>

@@ -31,7 +31,7 @@
 .cz-camera button:hover,.cz-camera button[aria-pressed=true]{background:var(--accent-soft); color:var(--accent-ink)}
 .cz-hud{position:absolute; left:12px; right:12px; bottom:9px; color:var(--muted); font-size:.76rem; pointer-events:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 
-.cz-side{position:sticky; top:calc(var(--safe-top, 0px) + var(--nav-h, 49px) + 10px); max-height:calc(100vh - var(--nav-h, 49px) - 30px); overflow:auto; border:1px solid var(--line); border-radius:14px; background:var(--card); padding:14px 16px; overscroll-behavior:contain}
+.cz-side{max-height:clamp(420px,74vh,780px); overflow:auto; border:1px solid var(--line); border-radius:14px; background:var(--card); padding:14px 16px; overscroll-behavior:contain}
 .cz-side h2{font-size:1.08rem; line-height:1.4; margin:6px 0 6px}
 .cz-side h3{font-size:.9rem; margin:16px 0 6px; color:var(--ink); display:flex; align-items:center; gap:6px}
 .cz-side p{margin:0 0 8px; line-height:1.6; font-size:.92rem}
@@ -101,7 +101,7 @@
 @media (max-width: 1080px){
   .cz-wrap{grid-template-columns:1fr; padding:0 12px 32px}
   .cz-stage{height:58vh; min-height:340px}
-  .cz-side{position:static; max-height:none}
+  .cz-side{max-height:none}
   .cz-key{margin-left:0}
 }
 @media (min-width: 1500px){
@@ -436,3 +436,52 @@ body:has(#czLab[open]){overflow:hidden}
 .cz-bridge .cz-q{max-width:100%}
 .cz-bridge .cz-pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px;margin-top:10px}
 .cz-bridge .cz-pairs button{text-align:left;white-space:normal;overflow-wrap:anywhere}
+/* 첫 화면은 탐색과 그래프, 분석 도구는 열었을 때만 공간을 쓴다. */
+body:has(#czRoot)>header{max-width:min(1644px,100%);margin-bottom:14px}
+#czRoot{row-gap:10px}
+#czRoot .cz-spaces{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#czRoot .cz-switch{flex:0 1 auto}
+#czRoot .cz-switch button{white-space:nowrap;font-size:.89rem;padding:6px 13px}
+#czRoot #czLayers{order:0}
+#czToolsToggle{margin-left:auto;min-height:40px;font-weight:600}
+#czToolsToggle::after{content:"⌄";margin-left:7px}
+#czToolsToggle[aria-expanded=true]::after{content:"⌃"}
+#czResearchPanel,.cz-extras{grid-column:1/-1;min-width:0}
+#czTools{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+#czTools .cz-btn{font-size:.86rem;white-space:normal;min-height:40px}
+#czTools #czBasketBtn::before{content:none}
+#czRoot .cz-commands{gap:8px;flex-wrap:wrap;overflow:visible}
+#czRoot .cz-commands button{font-size:.87rem;padding-inline:12px;font-weight:600}
+#czRoot .cz-commands .cz-q{order:0;flex:1 1 160px;min-width:0}
+#czRoot .cz-commands .cz-modes{min-width:0}
+.cz-extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:10px;margin-top:6px;align-items:start}
+#czRoot .cz-extras>details{grid-column:auto;padding:0 15px;margin:0;max-width:none;min-width:0;
+  border:1px solid var(--border);border-radius:12px;background:var(--card)}
+#czRoot .cz-extras>details[open]{grid-column:1/-1;padding-bottom:16px}
+#czRoot .cz-extras>details>summary{font-size:.94rem;line-height:1.5;padding:15px 0;cursor:pointer;color:var(--ink)}
+#czRoot .cz-extras>details>summary::marker{color:var(--accent)}
+@media(max-width:930px){
+  #czRoot .cz-switch button{font-size:.81rem;padding-inline:8px}
+  #czRoot .cz-commands button{font-size:.81rem;padding-inline:7px}
+  #czRoot .cz-commands .cz-q{flex-basis:105px}
+}
+@media(max-width:770px){
+  #czRoot .cz-spaces>.cz-switch:first-child{flex:1 0 auto}
+  #czRoot #czLayers{order:2;flex:1 0 100%}
+  #czRoot .cz-switch button{flex:auto}
+  #czToolsToggle{font-size:.83rem;padding:6px 10px}
+  #czRoot .cz-commands .cz-modes{flex:1 0 100%}
+  #czRoot .cz-commands .cz-modes button{flex:1 1 auto}
+  #czRoot .cz-commands .cz-q{flex:1 1 60px}
+  #czRoot .cz-switch button,#czRoot .cz-commands button{padding:5px 4px;min-height:38px}
+  #czRoot .cz-commands>.cz-tog{padding-inline:10px}
+  #czRoot .cz-commands .cz-n{display:none}
+  #czRoot .cz-spaces,#czRoot .cz-commands,#czRoot{gap:6px}
+  #czTools .cz-btn{flex:1 1 40%}
+  #czRoot .cz-stage{height:clamp(310px,52svh,540px)}
+  body:has(#czRoot)>header{margin-bottom:9px}
+}
+@media(max-width:365px){
+  #czRoot .cz-switch button,#czRoot .cz-commands button{font-size:.76rem}
+  #czToolsToggle{padding-inline:6px;font-size:.76rem}
+}

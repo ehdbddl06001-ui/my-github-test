@@ -78,6 +78,7 @@
     </aside>
     <div class="three-wrap">
       <div class="tcol">
+        <div class="at-view-tools">
         <div id="anatomy-tools" hidden>
           <div class="anatomy-options">
             <button class="btn sm" id="t-tissue" aria-pressed="true" title="교육용 표면 질감 · 실제 조직 영상이 아닙니다">조직 질감</button>
@@ -85,6 +86,8 @@
             <select id="vessel-route" aria-label="혈관 경로 따라보기" hidden></select>
           </div>
           <div id="vessel-steps" hidden></div>
+        </div>
+        <label class="view-speed">조작 속도<select id="atSpeed"></select></label>
         </div>
         <div class="at-quizbar" id="at-quizbar" hidden></div>
         <div class="three" id="three"><div class="hud" id="hud">
@@ -99,7 +102,7 @@
             <label class="note">자르는 높이 <input type="range" id="t-sbase-h" min="0" max="100" value="40"></label></span>
           <button class="btn sm" id="t-unhide" title="숨긴 구조물을 모두 다시 보이기">숨긴 것 모두 되돌리기</button>
           <button class="btn sm" id="t-pins" aria-pressed="false" hidden title="이 장면에 연결된 실제 골절 · 병변 위치를 핀으로 표시">병변 핀</button>
-          <span class="hint">두 번 누르기 = 그 구조물 숨기기 · 휠 = 확대 · 위아래는 오른쪽 막대 · ▲▼ · 오른쪽 끌기 = 옮기기</span></div>
+          </div>
         <div class="hbar" title="보는 높이(위 ↔ 아래)"><span>위</span><div class="htrack" id="t-height" role="slider" aria-label="보는 높이" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"><i class="hthumb"></i></div><span>아래</span></div>
         </div>
         <div class="pad" role="group" aria-label="화면 이동과 확대">
@@ -672,6 +675,7 @@
   $('#t-all').addEventListener('click', stopPath, true);
   $('#t-pins').addEventListener('click', stopPath, true);
 
+  MEDKOS_VIEW_CONTROLS.bind($('#atSpeed'), () => viewer?.setSpeed());
   let viewerP = null;
   function ensureViewer() {
     if (!viewerP) viewerP = (async () => {
@@ -2516,7 +2520,7 @@
   const pad = $('#atlas .pad');
   function moveView(b) {
     if (b.dataset.pan) { const [x, y] = b.dataset.pan.split(',').map(Number); viewer.panBy(x * 0.06, y * 0.06); syncHeight(); }
-    else if (b.dataset.zoom) viewer.zoomBy(+b.dataset.zoom);
+    else if (b.dataset.zoom) viewer.zoomBy(1 / MEDKOS_VIEW_CONTROLS.wheel({deltaY: +b.dataset.zoom > 1 ? 100 : -100}));
     else if ('reset' in b.dataset) { viewer.resetView(); setTimeout(syncHeight, 500); }
   }
   pad.addEventListener('pointerdown', e => {

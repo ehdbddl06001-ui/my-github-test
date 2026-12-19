@@ -436,3 +436,103 @@ body:has(#list) .filters{display:grid;grid-template-columns:2fr 1.3fr 1fr 1fr}
 #quiz .learn-ab .ans{background:var(--ok-soft)}
 #quiz .learn-ab :is(.mine,.ans) .k{color:inherit}
 #quiz .learn-ab :is(.mine,.ans) .k,#quiz .learn-row .k{font-size:.88em}
+/* 해부와 분자 모형이 공유하는 입력 설정 */
+.view-speed{display:inline-flex;gap:7px;align-items:center;flex-shrink:0;font-size:.81rem;color:var(--muted);white-space:nowrap}
+.view-speed select,.sb-choose select{min-width:0;max-width:100%;min-height:38px;padding:5px 8px;border-radius:9px;
+  font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--border);cursor:pointer}
+.view-speed select{width:auto}
+/* 복습. 실제로 풀 것과 그 이유를 먼저 보여 주고, 기록과 설정은 펼칠 때만 보인다. */
+#review.card,#analytics.card{border:0;box-shadow:none;background:transparent;padding:12px 0 34px}
+:is(#review,#analytics,.quick-home,.quick-plan) [hidden],.quick-home[hidden],.quick-plan[hidden],#result [hidden]{display:none!important}
+.rv-top{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 19px}
+.rv-top h2{font-size:clamp(1.28rem,2vw,1.55rem);letter-spacing:-.045em;line-height:1.35;margin:0}
+#rvBackBtn{font-size:1.3rem;line-height:1;width:38px;height:40px;min-width:0;padding:0;color:var(--ink);border:none;background:none}
+.rv-how summary{list-style:none;border:1px solid var(--border);border-radius:20px;padding:6px 12px;cursor:pointer;
+  font-size:.84rem;color:var(--muted);background:var(--card)}
+.rv-how summary::-webkit-details-marker,.rv-links summary::-webkit-details-marker{display:none}
+.rv-how[open]{order:5;flex-basis:100%;padding:12px 15px;background:var(--card);border:1px solid var(--border);border-radius:13px}
+.rv-how[open] summary{width:fit-content;color:var(--accent-ink)}
+.rv-how p{font-size:.93rem;line-height:1.8;max-width:var(--read-measure);margin:.7em 0 0}
+.rv-sky,#anBackBtn{margin-left:auto}
+.rv-sky{font-size:.92rem;font-weight:600;color:var(--accent-ink);text-decoration:none;padding-block:9px}
+.quick-home:not([hidden]),.quick-plan:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px}
+.quick-home{padding:10px 6px;border-bottom:1px solid var(--border-soft)}
+.quick-home button{font-size:.92rem;line-height:1.4;font-weight:650}
+.quick-home #quickList{border:0;background:transparent;color:var(--ink);padding:7px 0}
+#quickList::after{content:"  ›";color:var(--accent-ink)}
+.quick-home [data-short-review],.rv-try{border:1px solid var(--accent-border);background:var(--accent-soft);color:var(--accent-ink);border-radius:10px;padding:9px 14px}
+.quick-plan{background:var(--accent-soft);border-radius:15px;padding:18px 22px;margin:0 0 20px}
+.quick-plan h3,.quick-plan p{margin:0}
+.quick-plan h3{font-size:1.08rem;font-weight:710}
+.quick-plan p{font-size:.9rem;line-height:1.55;color:var(--muted);margin-top:4px}
+.quick-plan .primary{flex-shrink:0;padding:12px 18px;font-size:.98rem}
+#rvList{display:grid;grid-template-columns:auto minmax(15em,1fr);align-items:center;column-gap:12px}
+#rvList>*{grid-column:1/-1;min-width:0}
+#rvList .rv-filter{display:flex;grid-column:1;flex-wrap:wrap;gap:5px;margin:0}
+#rvList .rv-filter button{border:0;background:none;color:var(--muted);font-size:.94rem;min-height:40px;padding:8px 12px;white-space:nowrap}
+#rvList .rv-filter span{font-size:.87em;font-variant-numeric:tabular-nums}
+#rvList .rv-filter [aria-pressed=true]{background:var(--accent);color:var(--on-accent);font-weight:650;border-radius:10px}
+#rvList .rv-find{display:flex;grid-column:2;gap:7px;justify-content:flex-end}
+.rv-find :is(input,select){border-radius:10px;min-height:41px;min-width:0;border:1px solid var(--border);background:var(--card);color:var(--ink);padding:8px 12px;font-size:.9rem}
+.rv-find input{width:100%;max-width:20rem;flex:1;font-size:1rem}
+.rv-find select{width:auto;font-size:.91rem}
+.rv-results{margin:13px 0 0;border-top:1px solid var(--border)}
+.rv-results .rv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center;margin:0;
+  padding:20px 10px 15px 8px;border:0;border-radius:0;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.rv-info h3{margin:5px 0 0;font-size:1.06rem;letter-spacing:-.025em;line-height:1.55;word-break:keep-all}
+.rv-meta{font-size:.84rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px}
+.rv-meta span:first-child{font-weight:640;color:var(--accent-ink)}
+.rv-meta span+span:before{content:"·";margin-right:8px}
+.rv-try{white-space:nowrap;font-size:.94rem;font-weight:670;min-height:43px}
+.rv-links,.rv .rt-body,.rv .learn-concept{grid-column:1/-1;min-width:0}
+.rv-links{display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap}
+.rv-links :is(button,a,summary){font-size:.87rem;padding:8px 0;line-height:1.5;color:var(--accent-ink);
+  background:none;text-decoration:none;min-height:36px;font-weight:560;cursor:pointer;border:0}
+.rv-links :is(button,a,summary):hover,.rv-sky:hover{text-decoration:underline;text-underline-offset:4px}
+.rv-links details{margin:0 0 0 auto}
+.rv-links details[open]{flex-basis:100%;font-size:.9rem;color:var(--muted);line-height:1.65;background:var(--surface-2);padding:5px 14px;border-radius:12px}
+.rv-links details p{margin:2px 0}
+.rv-links details button{margin-right:13px}
+.rv-links summary{list-style:none;color:var(--muted)}
+.rv-links summary::after{content:" ＋"}
+.rv-links [open] summary::after{content:" −"}
+.rv-empty{margin:0;color:var(--muted);line-height:1.8;padding:34px 10px;text-align:center}
+.rv-more{display:block;margin:16px auto}
+.rv-settings,.rv-later,.rv-backup{border-bottom:1px solid var(--border);font-size:.93rem;padding-block:4px 5px;line-height:1.75}
+.rv-settings summary,.rv-later summary,.rv-backup summary{display:block;padding:10px 5px;cursor:pointer;font-weight:620;list-style:none}
+:is(.rv-settings,.rv-later,.rv-backup) summary::after{content:"＋";float:right;color:var(--muted)}
+:is(.rv-settings,.rv-later,.rv-backup)[open] summary::after{content:"−"}
+.rv-later p{margin:5px;overflow-wrap:anywhere}
+.rv-later time{color:var(--accent-ink);margin-right:8px}
+.rv-settings .rt-steps,.rv-backup .row{padding-block:8px}
+#rvConcept:not([hidden]){margin-bottom:24px}
+@media(max-width:890px){
+  #rvList{grid-template-columns:minmax(0,1fr);gap:10px}
+  #rvList .rv-find{grid-column:1/-1;justify-content:flex-start}
+  .rv-find input{max-width:none}
+  .rv-results{margin:0}
+}
+@media(max-width:600px){
+  .rv-top{gap:7px;margin-bottom:14px}
+  #rvBackBtn{width:26px}
+  .rv-sky{font-size:.83rem}
+  .rv-how summary{padding:6px 9px}
+  .quick-plan{padding:15px 14px;margin-bottom:12px}
+  .quick-plan h3{font-size:1rem}
+  .quick-plan p{font-size:.8rem;word-break:keep-all}
+  .quick-plan .primary,.quick-home [data-short-review]{padding:10px;font-size:.88rem}
+  #rvList .rv-filter{gap:2px}
+  #rvList .rv-filter button{flex:auto;min-height:39px;padding-inline:5px;font-size:.84rem}
+  .rv-results .rv{padding:16px 1px 10px;gap:4px 10px}
+  .rv-links{gap:3px 12px}
+  .rv-links :is(button,a,summary){font-size:.82rem}
+  .rv-info h3{font-size:1rem}
+  .rv-meta{font-size:.78rem}
+  .rv-try{font-size:.85rem;padding:9px}
+}
+@media(max-width:370px){
+  .rv-top h2{font-size:1.15rem}
+  #rvList .rv-filter button{font-size:.78rem;padding-inline:4px}
+  .rv-results .rv{grid-template-columns:minmax(0,1fr)}
+  .rv-try{justify-self:start;margin-top:5px}
+}

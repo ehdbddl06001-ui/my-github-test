@@ -90,7 +90,9 @@ class Core(unittest.TestCase):
             {id:'d',disc:'약리',book:'약리',c:{title:'가나다',objective:'목표 Q'},n:3}];
           const log=['note','read','read'].map(what=>({kind:'view',what,objective:'a'}));
           log.push({kind:'view',what:'note',objective:'b'},{kind:'check',what:'read',objective:'b'});
-          const groups=B.catalog(rows,disciplines,true,log);
+          const groups=B.catalog(rows,disciplines,true,log,new Set(['a','c','d']));
+          const due=q=>B.matches(groups,'생리',q,'due').flatMap(g=>g.items.map(x=>x.id));
+          out.due=due('');out.filtered=due('목표 Q');
           out.names=groups.map(g=>g.name);out.counts=groups.map(g=>g.items.length);
           out.done=groups[2].done;out.times=groups[2].items[1].reads;
           const ids=(q,f)=>B.matches(groups,'약리',q,f).flatMap(g=>g.items.map(x=>x.id));
@@ -102,7 +104,7 @@ class Core(unittest.TestCase):
         self.assertEqual(out, dict(names=["생리","병리","약리","유전","미생물","면역","해부"],
                                    counts=[0,0,3,0,0,0,0], done=1, times=2,
                                    order=["b","a","d"], new=["b","d"], ink=["a","d"],
-                                   words=["d"], other="a", books=["내과","약리"]))
+                                   words=["d"], due=["a","d"], filtered=["d"], other="a", books=["내과","약리"]))
 
     def test_first_install_caches_only_catalog_and_opened_units(self):
         out = run_node("""
