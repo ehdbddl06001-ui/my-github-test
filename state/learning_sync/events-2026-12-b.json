@@ -58,5 +58,7 @@
 {"kind":"view","what":"note","objective":"cn.endo.thyroid-hormone-synthesis.thyroglobulin-colloid-localization","qid":null,"eid":"pc-6cgqx4-mxu99cd7-rfkny","t":"2026-12-19T10:09:24.955Z","day":"2026-12-19","device":"pc-6cgqx4"},
 {"kind":"view","what":"note","objective":"cn.allergy.x-linked-agammaglobulinemia.btk-pre-b-arrest","qid":null,"eid":"pc-6cgqx4-mxu9aanl-g5vjo","t":"2026-12-19T10:10:09.393Z","day":"2026-12-19","device":"pc-6cgqx4"},
 {"kind":"view","what":"note","objective":"cn.id.covid19-pneumonia.tocilizumab-add-on","qid":null,"eid":"pc-haprn5-mxuas4w8-ie7wc","t":"2026-12-19T10:52:01.352Z","day":"2026-12-19","device":"pc-haprn5"},
-{"kind":"view","what":"note","objective":"cn.physio.ventricular-preload.frank-starling","qid":null,"eid":"android-9buhos-mxrgcfqs-kwblb","t":"2026-12-17T11:04:28.084Z","day":"2026-12-17","device":"android-9buhos"}
+{"kind":"view","what":"note","objective":"cn.physio.ventricular-preload.frank-starling","qid":null,"eid":"android-9buhos-mxrgcfqs-kwblb","t":"2026-12-17T11:04:28.084Z","day":"2026-12-17","device":"android-9buhos"},
+{"kind":"view","what":"explanation","qid":"imaging-2026-1065","objective":null,"eid":"android-9buhos-mxucpm8r-gfso3","t":"2026-12-19T11:46:03.099Z","day":"2026-12-19","device":"android-9buhos"},
+{"kind":"answer","qid":"imaging-2026-1065","qver":1,"exam":"imaging","objective":null,"chosen":"C","correct":"C","ok":true,"chosenText":"Normal ECG","answerText":"Normal ECG","mode":"deck","track":"base","ms":92482,"eid":"android-9buhos-mxucpm8r-q5ubi","t":"2026-12-19T11:46:03.099Z","day":"2026-12-19","device":"android-9buhos"}
 ]}
