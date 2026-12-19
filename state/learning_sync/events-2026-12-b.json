@@ -56,5 +56,6 @@
 {"kind":"later","qid":"kmle-2026-2199","objective":"cn.law.infectious-disease.notification-timing","eid":"pc-6cgqx4-mxu98ukc-r329b","t":"2026-12-19T10:09:01.884Z","day":"2026-12-19","device":"pc-6cgqx4"},
 {"kind":"reason","answer_eid":"pc-6cgqx4-mxu98qm4-g54hi","error_cause":"knowledge_gap","revision":1,"reasons":[],"eid":"pc-6cgqx4-mxu992vu-8p4cj","t":"2026-12-19T10:09:12.666Z","day":"2026-12-19","device":"pc-6cgqx4"},
 {"kind":"view","what":"note","objective":"cn.endo.thyroid-hormone-synthesis.thyroglobulin-colloid-localization","qid":null,"eid":"pc-6cgqx4-mxu99cd7-rfkny","t":"2026-12-19T10:09:24.955Z","day":"2026-12-19","device":"pc-6cgqx4"},
-{"kind":"view","what":"note","objective":"cn.allergy.x-linked-agammaglobulinemia.btk-pre-b-arrest","qid":null,"eid":"pc-6cgqx4-mxu9aanl-g5vjo","t":"2026-12-19T10:10:09.393Z","day":"2026-12-19","device":"pc-6cgqx4"}
+{"kind":"view","what":"note","objective":"cn.allergy.x-linked-agammaglobulinemia.btk-pre-b-arrest","qid":null,"eid":"pc-6cgqx4-mxu9aanl-g5vjo","t":"2026-12-19T10:10:09.393Z","day":"2026-12-19","device":"pc-6cgqx4"},
+{"kind":"view","what":"note","objective":"cn.id.covid19-pneumonia.tocilizumab-add-on","qid":null,"eid":"pc-haprn5-mxuas4w8-ie7wc","t":"2026-12-19T10:52:01.352Z","day":"2026-12-19","device":"pc-haprn5"}
 ]}
