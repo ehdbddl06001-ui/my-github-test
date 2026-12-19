@@ -172,6 +172,18 @@
     }
     arrange();
     wide.addEventListener("change", arrange);
+    // 학습서에서도 같은 읽기 설정과 테마 단추를 쓴다. 닫을 때 원래 메뉴 순서를 복원한다.
+    const controls = [type.button.parentElement, theme?.parentElement].filter(Boolean);
+    const home = document.createComment("reading");
+    controls[0].before(home);
+    function moveTools(target) {
+      close(false);
+      if (target) target.append(...controls);
+      else home.after(...controls);
+    }
+    window.MEDKOS_DESIGN = {moveTools};
+    const library = document.querySelector("#inkShelf:not(.hidden) .bk-tools");
+    if (library) moveTools(library);
     document.querySelectorAll("[data-mk-icon]").forEach(el => el.replaceWith(icon(el.dataset.mkIcon)));
   }
   document.addEventListener("DOMContentLoaded", mount);

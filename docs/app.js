@@ -2581,7 +2581,7 @@ function conceptTransferHtml(c) {
   if (basic) {
     body = rows.map((g) => `<div class="cn-transfer-item"><b>${escapeHtml(g.topic)} · ${g.items.length}개</b>`
       + g.items.map(note).join("") + "</div>").join("") +
-      `<a class="cn-transfer-map" href="${href}">🌌 성좌에서 허브 보기 →</a>`;
+      `<a class="cn-transfer-map" href="${href}">성좌에서 허브 보기 →</a>`;
   } else {
     body = rows.map((r) => {
       const chips = r.viaRoots.map((root) => "공통 기초 " + root.title);
@@ -2591,10 +2591,10 @@ function conceptTransferHtml(c) {
       chips.push(r.hops + "걸음");
       return `<div class="cn-transfer-item"><b>${escapeHtml(r.topic)} · 관련도 ${r.score.toFixed(2)}</b>` + note(r) +
         `<div>${chips.map((s) => `<span>${escapeHtml(s)}</span>`).join("")}</div>` +
-        `<a class="cn-transfer-map" href="${href}&transfer=${encodeURIComponent(r.id)}">🌌 성좌에서 전달 경로 보기 →</a></div>`;
+        `<a class="cn-transfer-map" href="${href}&transfer=${encodeURIComponent(r.id)}">성좌에서 전달 경로 보기 →</a></div>`;
     }).join("");
   }
-  return `<section class="cn-transfer"><h3>🌉 관련도·기초 기전으로 이어지는 다른 과목</h3>` + body + "</section>";
+  return `<section class="cn-transfer"><h3>관련도·기초 기전으로 이어지는 다른 과목</h3>` + body + "</section>";
 }
 
 function renderReview(openConcept) {

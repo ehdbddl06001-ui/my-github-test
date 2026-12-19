@@ -572,7 +572,7 @@ const LEARN = (() => {
     if (!over && typeof MEDKOS_LAZY === "object" && !MEDKOS_LAZY.conceptReady(cid)) { MEDKOS_LAZY.waitConcept(box, cid, () => renderConcept(box, cid, q, chosenIdx, over, opts)); return; }
     const c = over || concept(cid);
     if (!c) { box.innerHTML = `<p class="muted">개념 정리본을 찾지 못했습니다(${escapeHtml(cid)}).</p>`; return; }
-    if (!over && !q && !box.closest("dialog")) window.MEDKOS_SESSIONS?.watchReading("concept",cid,box);
+    if (!opts?.reader && !over && !q && !box.closest("dialog")) window.MEDKOS_SESSIONS?.watchReading("concept",cid,box);
     if (!opts?.snapshot) add({ kind: "view", what: "note", objective: cid, qid: q ? q.id : null });
     const L = q && chosenIdx != null && chosenIdx !== q.answer - 1 ? letterOf(chosenIdx) : "";
     const dist = L && q.distractors ? q.distractors[L] : null;
@@ -649,9 +649,9 @@ const LEARN = (() => {
       });
     }
     drawDiagram(box.querySelector(".dia-box"), c, dq, splitNode, L ? label(chosenIdx, q) : "", box.querySelector(".dia-text"));
-    bindConcept(box, c);
+    bindConcept(box, c, opts?.reader);
     // 필기 단추(ink.js) — 필기장 안에서 다시 그릴 때는 달지 않는다
-    if (!box.closest(".ink-sheet") && typeof MEDKOS_INK === "object" && MEDKOS_INK.conceptButton) MEDKOS_INK.conceptButton(box, c.id);
+    if (!opts?.reader && !box.closest(".ink-sheet") && typeof MEDKOS_INK === "object" && MEDKOS_INK.conceptButton) MEDKOS_INK.conceptButton(box, c.id);
   }
   /* ---------- 판형 12(2026-11-23 vNext Phase 3) — 한눈에 칸 · 같은 질환 · 기초 뿌리 · 시험 쟁점 카드 ----------
      풀이는 내보낼 때 한다(pipelines/note_parts.py — PDF 학습서와 같은 함수). 여기서는 그리기만 한다. 한 가지 톤 · 글자 라벨만(이모티콘 없음).
@@ -1004,9 +1004,9 @@ const LEARN = (() => {
         + `<div class="muted small">${escapeHtml({ text: "본문 대조", abstract: "초록만 대조 †", citation: "서지만 확인 †" }[s.verified] || "서지만 확인 †")} ${escapeHtml(s.checkedAt)} — ${escapeHtml(s.checked)}</div></li>`;
     }).join("") + `</ul></details>`;
   }
-  function bindConcept(box, c) {
+  function bindConcept(box, c, reader) {
     // 같은 질환 · 기초 뿌리 · 받치는 임상 단원 — 그 정리본을 필기장으로 연다. 종이 안에서는 필기장(ink.js)이 톡을 받아 처리한다.
-    if (!box.closest(".ink-sheet")) {
+    if (!reader && !box.closest(".ink-sheet")) {
       box.querySelectorAll("a[data-goto], a[data-root]").forEach((a) => {
         a.onclick = (e) => {
           e.preventDefault();

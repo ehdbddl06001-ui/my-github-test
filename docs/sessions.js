@@ -185,9 +185,12 @@ var MEDKOS_SESSIONS = (() => {
         if (!p || (k === "constellation_bridge" && !bridgeEnabled()) ||
             (k === "clinical_sim" && !window.MEDKOS_FEATURES?.ENABLE_CLINICAL_SIMULATOR)) continue;
         const btn = document.createElement("button");
-        btn.textContent = labels[i] + " · " + (p.ids ? (p.pos+1)+"/"+p.ids.length : p.steps ? (p.steps.length+1)+"/6" : p.id);
+        const unit = k === "reading" && p.type === "concept" && window.MEDKOS_CONCEPTS?.[p.id];
+        btn.textContent = labels[i] + " · " + (p.ids ? (p.pos+1)+"/"+p.ids.length : p.steps ? (p.steps.length+1)+"/6" : unit?.title || p.id);
         btn.onclick = () => {
-          if (k === "reading") location.href = (p.type === "paper" ? "papers.html?id=" : "index.html?concept=") +
+          if (k === "reading" && p.type === "concept" && ["shelf","basic"].includes(p.shelf))
+            location.href = "index.html?view=" + p.shelf + "&read=" + encodeURIComponent(p.id) + "&resume=1";
+          else if (k === "reading") location.href = (p.type === "paper" ? "papers.html?id=" : "index.html?concept=") +
             encodeURIComponent(p.id) + "&resume=1";
           else if (k === "clinical_sim") location.href = "constellation.html?resume=clinical#scope=research";
           else resume(p);

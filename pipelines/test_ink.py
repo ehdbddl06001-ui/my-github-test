@@ -36,6 +36,106 @@ CORE = ("if(!globalThis.crypto)globalThis.crypto=require('crypto').webcrypto;"
 
 @unittest.skipUnless(NODE, "node 없음")
 class Core(unittest.TestCase):
+    def test_scroll_grid_limits_candidates_and_separates_highlighter(self):
+        out = run_node(CORE % """
+          const make=split=>I.strokeGrid(100,250,540,split,b=>({x:b==='right'?100:0,y:50}));
+          const pen={b:'right',x0:20,x1:90,y0:10,y1:10,w:2,t:0};
+          const hl={...pen,t:1};
+          const distant={...pen,y0:410,y1:410};
+          const grid=make(true);
+          [pen,hl,distant].forEach(grid.add);
+          out.ink=Array.from(grid.get('1,0',false)).map(s=>s.t);
+          out.high=Array.from(grid.get('1,0',true)).map(s=>s.t);
+          out.boundary=grid.get('2,0',false).has(pen);
+          out.far=grid.get('1,4',false).has(distant);
+          grid.remove(pen);
+          out.removed=!grid.get('1,0',false)&&!grid.get('2,0',false);
+          grid.remove(hl);grid.remove(distant);out.blank=grid.empty;
+          const legacy=make(false);[pen,hl].forEach(legacy.add);
+          out.order=Array.from(legacy.get('1,0',false)).map(s=>s.t);
+        """)
+        self.assertEqual(out, dict(ink=[0], high=[1], boundary=True, far=True,
+                                   removed=True, blank=True, order=[0, 1]))
+
+    def test_scroll_grid_agrees_with_full_scan_at_each_scale(self):
+        out = run_node(CORE % """
+          const strokes=Array.from({length:49},(_,i)=>({b:i%2,t:i%3===0,w:2+i%15,
+             x0:i*13-40,x1:i*13+60,y0:i*53-25,y1:i*53+160}));
+          const origin=b=>({x:b*210,y:b*49});
+          out.bad=0;
+          for(const size of [128,256,512,731.25]){
+            const grid=I.strokeGrid(size,820,2800,true,origin);
+            strokes.forEach(grid.add);
+            for(let y=0;y*size<2800;y++) for(let x=0;x*size<820;x++) for(const hl of [true,false]){
+              const expected=strokes.filter(s=>{
+                const o=origin(s.b),m=s.w+12;
+                return hl===s.t&&o.x+s.x1+m>=x*size&&o.x+s.x0-m<=(x+1)*size
+                  &&o.y+s.y1+m>=y*size&&o.y+s.y0-m<=(y+1)*size;
+              });
+              const actual=Array.from(grid.get(x+','+y,hl)||[]);
+              if(expected.length!==actual.length||expected.some((s,i)=>s!==actual[i]))out.bad++;
+            }
+          }
+        """)
+        self.assertEqual(out["bad"], 0)
+
+    def test_reader_catalog_sort_filters_and_explicit_reads(self):
+        out = run_node(CORE % """
+          const B=require('./docs/bookshelf.js');
+          const disciplines=['생리','병리','약리','유전','미생물','면역','해부'];
+          const rows=[
+            {id:'a',disc:'약리',book:'내과',c:{title:'연결 예시',order:2,condition:'예시 A'},cloud:true},
+            {id:'b',disc:'약리',book:'약리',c:{title:'비교 예시',order:1},basic:true},
+            {id:'c',disc:'',book:'내과',c:{title:'임상 예시'}},
+            {id:'d',disc:'약리',book:'약리',c:{title:'가나다',objective:'목표 Q'},n:3}];
+          const log=['note','read','read'].map(what=>({kind:'view',what,objective:'a'}));
+          log.push({kind:'view',what:'note',objective:'b'},{kind:'check',what:'read',objective:'b'});
+          const groups=B.catalog(rows,disciplines,true,log);
+          out.names=groups.map(g=>g.name);out.counts=groups.map(g=>g.items.length);
+          out.done=groups[2].done;out.times=groups[2].items[1].reads;
+          const ids=(q,f)=>B.matches(groups,'약리',q,f).flatMap(g=>g.items.map(x=>x.id));
+          out.order=ids('','all');out.new=ids('','new');out.ink=ids('','ink');
+          out.words=ids('q   약리','all');
+          out.other=B.matches(groups,'생리','내과 예시 a','all')[0].items[0].id;
+          out.books=B.catalog(rows,disciplines,false,log).map(g=>g.name);
+        """)
+        self.assertEqual(out, dict(names=["생리","병리","약리","유전","미생물","면역","해부"],
+                                   counts=[0,0,3,0,0,0,0], done=1, times=2,
+                                   order=["b","a","d"], new=["b","d"], ink=["a","d"],
+                                   words=["d"], other="a", books=["내과","약리"]))
+
+    def test_first_install_caches_only_catalog_and_opened_units(self):
+        out = run_node("""
+          const vm=require('vm'),fs=require('fs'),seen=[];
+          const sw={controller:null,addEventListener:(event,fn)=>{sw[event]=fn}};
+          const c={URL,caches:{},navigator:{serviceWorker:sw},location:new URL("https://study.invalid/app/"),
+            fetch:url=>{seen.push(url);return Promise.resolve({arrayBuffer(){}})},
+            MEDKOS_LAZY_BUNDLES:{concepts:{head:[['q/head.js','a']],body:{
+              'concepts/one':['q/open.js','b'],'concepts/two':['q/unread.js','c']}}}};
+          c.window=c;
+          vm.runInNewContext(fs.readFileSync('./docs/bundles.js','utf8'),c);
+          c.MEDKOS_LAZY.keepShelf();
+          c.MEDKOS_BODY('concepts/one','MEDKOS_CONCEPTS',{});
+          const before=seen.length;
+          sw.controller={};sw.controllerchange();
+          c.MEDKOS_LAZY.keepShelf();
+          console.log(JSON.stringify({before,seen}));
+        """)
+        self.assertEqual(out, {"before": 0, "seen": ["q/manifest.js",
+            "https://study.invalid/app/q/head.js?h=a", "https://study.invalid/app/q/open.js?h=b"]})
+
+    def test_shelf_assets_and_ink_stay_separate(self):
+        html = (DOCS / "index.html").read_text(encoding="utf-8")
+        sw = (DOCS / "sw.js").read_text(encoding="utf-8")
+        ver = re.search(r'const VERSION = "medkos-v(\d+)"', sw).group(1)
+        for f in ["bookshelf.js", "bookshelf.css"]:
+            self.assertIn(f'{f}?v={ver}"', html)
+            self.assertIn(f'"./{f}"', sw)
+            src = (DOCS / f).read_text(encoding="utf-8")
+            self.assertNotRegex(src, r"(?i)#[0-9a-f]{3,8}\b|(?:rgba?|hsla?)\(")
+            self.assertNotIn(".ink-sheet", src)
+        self.assertLess(html.index("bookshelf.js?"), html.index("ink.js?"))
+
     def test_pack_round_trip(self):
         out = run_node(CORE % "out.v=I.unpack(I.pack([10.04,20.5,0.5, 11.2,22.33,0.7, 300,400.1,1])).map(x=>Math.round(x*100)/100);"
                               "out.ints=I.pack([1,2,0.5, 1.5,2.5,0.5]).every(Number.isInteger)")
@@ -390,8 +490,10 @@ class Wiring(unittest.TestCase):
         self.assertIn('document.getElementById("navShelf")', ink)
         self.assertNotIn("inkShelfBtn", ink)
         self.assertNotIn("inkAllBtn", ink)
-        self.assertIn('<button data-a="all" title="필기가 있는 문항 · 정리본 전부">✍ 필기 모음</button>', ink)
-        self.assertIn('if (b.getAttribute("data-a") === "all") return showAll();', ink)
+        shelf = (DOCS / "bookshelf.js").read_text(encoding="utf-8")
+        self.assertIn('data-a="all" title="필기가 있는 문항 · 정리본 전부"', shelf)
+        self.assertIn('if (d.a === "all") return showAll();', shelf)
+        self.assertIn("shelf = MEDKOS_BOOKS.create(", ink)
         for page in ("index.html", "papers.html", "search.html", "whatsnew.html", "ailab.html", "atlas3d.html"):
             self.assertIn('<a href="index.html?view=shelf" id="navShelf">학습서</a>', (DOCS / page).read_text(encoding="utf-8"), page)
         try:
@@ -418,7 +520,7 @@ class Wiring(unittest.TestCase):
         # 필기 캔버스는 transform 을 건 종이의 **밖**(형제)에 둔다 — 안에 두면 Safari 가 종이를 저해상도 그림으로 굳혀 늘린다
         self.assertIn('<div class="ink-sheet"><div class="ink-content"></div></div><div class="ink-layer"></div>', ink)
         self.assertIn(".ink-sheet .deep-body table, .ink-sheet .cn-body table{display:table !important; overflow:visible !important}", css)
-        self.assertIn("c.width = c.height = Math.max(1, Math.round(TPX * UI.q / s));", ink)   # 조각 화소 = 화면 px × 기기 배율(확대와 무관)
+        self.assertIn("c.width = c.height = Math.max(1, Math.round(TPX * UI.q / UI.s));", ink)   # 조각 화소 = 화면 px × 기기 배율(확대와 무관)
         self.assertIn("UI.q = UI.s * (window.devicePixelRatio || 1);", ink)                    # 선명도 상한 없음
         self.assertIn("function zoomTo(z, lx, ly, cx, cy)", ink)
         self.assertIn('sc.addEventListener("touchmove"', ink)                                  # 두 손가락 확대 · 축소
@@ -476,7 +578,9 @@ class Wiring(unittest.TestCase):
         # 형광펜 — 따로 된 층에서 곱하기로 섞는다(덧칠해도 아래 글자가 검다) · 자동 수평 직선 · 형광펜만 지우기
         self.assertIn(".ink-hl{position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none; mix-blend-mode:multiply}", css)
         self.assertIn(".ink-live.mul{mix-blend-mode:multiply}", css)
-        self.assertIn("if (split ? !!st.t !== !!t.hl : t.hl) return;", ink)
+        self.assertIn("strokeGrid(UI.TL, UI.SW, UI.sheetH, eng2(), org)", ink)
+        self.assertIn("UI.grid?.get(t.key, t.hl)", body("paintTile"))
+        self.assertNotIn("Object.keys(UI.rt)", body("paintTile"))
         self.assertIn("if (a.st.t && UI.tool.hlStraight && eng2()) {", ink)
         self.assertIn("(hlOnly && !st.t)) return;", ink)
         # 이전 엔진 스위치 — 기기에서 새 엔진이 이상하면 되돌린다. 저장 형식은 같다(획에 엔진 표시를 남기지 않는다).
@@ -576,7 +680,7 @@ class Wiring(unittest.TestCase):
         css = (DOCS / "style.css").read_text(encoding="utf-8")
         self.assertIn(f".ink-content.cloze .ink-cn :is({sel}):not(.cz-open){{background:var(--cloze) !important;", css)
         self.assertIn("function openDrawer(id)", ink)
-        self.assertIn("const ord = (r) => (Number.isInteger(r.c.order) ? r.c.order : 1e9);", ink)   # 서가는 기본틀 순서
+        self.assertIn("Number.isInteger(r.c.order)", (DOCS / "bookshelf.js").read_text(encoding="utf-8"))
         self.assertIn('add({ kind: "view", what: "read", objective: cid });', learn)                # 정독 확인 = 열람 기록(복습 상태 계산에는 안 들어간다)
         self.assertIn("readCount, markRead, wrongCases, quizOptions };", learn)
 
@@ -671,9 +775,9 @@ class Fixes1123(unittest.TestCase):
         ink = self.ink
         for page in ("index.html", "papers.html", "ailab.html", "atlas3d.html", "whatsnew.html", "search.html"):
             self.assertIn('<a href="index.html?view=basic" id="navBasic">기초의학</a>', (DOCS / page).read_text(encoding="utf-8"), page)
-        self.assertIn('if (view === "basic") showShelf("basic");', ink)
+        self.assertIn('if (view === "basic") showShelf("basic", true);', ink)
         self.assertIn('nb.addEventListener("click", (e) => { e.preventDefault(); showShelf("basic"); });', ink)
-        self.assertIn("if (basic && !SHELF.q) BASIC_BOOKS.forEach((bk) => { by[bk] = by[bk] || []; });", ink)      # 빈 책도 보인다
+        self.assertIn("disciplines:BASIC_BOOKS", ink)
         import yaml
         cfg = yaml.safe_load((ROOT / "pipelines" / "books_config.yaml").read_text(encoding="utf-8"))
         self.assertEqual(json.loads(re.search(r"const DISC = (\{.*?\});", ink).group(1)), cfg["disciplines"])     # 학문 → 책은 PDF 학습서와 같게

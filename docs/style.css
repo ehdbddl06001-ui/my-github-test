@@ -958,7 +958,8 @@ body.ink-open{overflow:hidden}
 .ink-paper{padding:0 !important; background-image:repeating-linear-gradient(to bottom, transparent 0 35px, var(--border-soft) 35px 36px); background-position:0 12px}
 .ink-ph{position:absolute; left:28px; top:10px; font-size:.78rem; color:var(--muted); background:var(--card); padding:0 6px}
 .ink-layer{position:absolute; left:0; top:0; overflow:hidden; touch-action:pan-x pan-y; cursor:crosshair; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none}
-.ink-tile{position:absolute; left:0; pointer-events:none}
+/* 합성 범위는 작은 캔버스뿐이다. 종이를 한 장으로 굳히면 확대할 때 본문이 흐려진다. */
+.ink-tile{position:absolute; left:0; pointer-events:none; contain:strict; will-change:transform}
 @media (max-width:600px){ .ink-bar{gap:5px; padding:calc(5px + var(--safe-top)) 6px 5px} .ink-bar button{padding:5px 7px; font-size:.78rem} .ink-dot{width:26px; height:26px} }
 /* 필기 2판 — 푸는 중의 보기 단추 · 정리본 종이 · 필기 모음 */
 .ink-bar [hidden]{display:none !important}
@@ -1017,11 +1018,6 @@ body.ink-open{overflow:hidden}
 .ink-list summary{cursor:pointer; padding:13px 2px; font-weight:600; font-size:1.02rem}
 .ink-list details[open] > summary{color:var(--accent-ink)}
 .ink-list details .w{margin:8px 0}
-/* 학습서 서가 — 정리본 한 줄 = 제목 · 꼬리표 왼쪽, 「열기」 오른쪽(상자 대신 가는 선) */
-.ink-shelf details .w{display:grid; grid-template-columns:minmax(0, 1fr) auto; column-gap:14px; align-items:center; margin:0; padding:11px 2px;
-  border:0; border-top:1px solid var(--border-soft); border-radius:0; background:none}
-.ink-shelf details .w > .wmeta, .ink-shelf details .w > .whead{grid-column:1}
-.ink-shelf details .w > .ink-open-btn{grid-column:2; grid-row:1 / span 2}
 /* 필기 종이는 예전 글꼴 · 줄바꿈 그대로(2026-12-19) — 글줄이 달라지면 이미 써 둔 손글씨가 글과 어긋난다 */
 .ink-sheet{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",Roboto,sans-serif;
   word-break:normal; overflow-wrap:normal; -webkit-font-smoothing:auto; text-rendering:auto}
@@ -1040,7 +1036,6 @@ body.ink-open{overflow:hidden}
 .ink-memo{white-space:pre-wrap; font-size:.86rem; line-height:1.5; margin:6px 0 8px; padding:8px 10px; border-left:3px solid var(--border-strong); background:var(--surface); border-radius:0 8px 8px 0}
 a.ink-open-btn{display:inline-block; text-decoration:none; padding:7px 12px; border:1px solid var(--accent-border); border-radius:10px; color:var(--accent-ink); font-size:.88rem}
 #inkTabs{display:inline-flex; flex-wrap:wrap; gap:2px}
-.ink-shelf input[type=search]{flex:1 1 160px; min-width:140px; padding:8px 10px; font-size:.9rem; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--ink)}
 .ink-badge{display:inline-block; font-size:.72rem; font-weight:400; padding:1px 8px; border-radius:999px; background:var(--warn-soft); color:var(--warn-ink); margin-left:8px; vertical-align:1px}
 /* 필기 5판 — 글자 선명도 · 두 단 한 쪽 보기
    종이(.ink-sheet) 안에 따로 굳는 층이 있으면 Safari 가 종이를 통째로 저해상도 그림으로 만든 뒤 늘린다 → 글자가 흐리다.
