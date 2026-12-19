@@ -5,12 +5,12 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5074,
+  "total": 5077,
   "byType": {
+   "imaging": 1067,
    "concept": 297,
    "paper": 1093,
    "kmle": 2160,
-   "imaging": 1064,
    "usmle": 354,
    "structbio": 11,
    "reasoning": 4,
@@ -23,7 +23,7 @@ window.MEDKOS_INDEX = {
    "Nephrology": 301,
    "Infectious Disease": 275,
    "Pediatrics": 267,
-   "순환기": 211,
+   "순환기": 214,
    "Obstetrics & Gynecology": 195,
    "Psychiatry": 170,
    "Neurology": 169,
@@ -92,13 +92,76 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
+   "high": 3557,
    "medium": 1516,
-   "high": 3554,
    "low": 4
   },
   "tagCount": 5809
  },
  "docs": [
+  {
+   "id": "imaging-2026-1068",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-19",
+   "hash": "ec5f30bb",
+   "topic": "순환기",
+   "subtopic": "ECG reading — resolved chest pressure in an older woman",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261219T201439Z_일일심전도_2026-12-20_3units_3q_6df5dfe4",
+   "confidence": "high",
+   "date": "2026-12-19",
+   "path": "content/imaging/2026/imaging-2026-1068.md",
+   "snippet": "A 66 year old woman comes to the emergency department because of substernal chest pressure that occurred at rest last night and lasted about 40 minutes before resolving on its own. She is now pain free. She has hypertension and type 2 diabe",
+   "text": "순환기 ECG reading — resolved chest pressure in an older woman opendata usmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261219T201439Z_일일심전도_2026-12-20_3units_3q_6df5dfe4 A 66 year old woman comes to the emergency department because of substernal chest pressure that occurred at rest last night and lasted about 40 minutes before resolving on its own. She is now pain free. She has hypertension and type 2 diabetes mellitus. Pulse is 66/min and regular, blood pressure is 146/88 mm Hg, and oxygen saturation is 97% on room air. Heart sounds are normal without murmurs, and the lungs are clear. High sensitivity troponin T is mildly elevated and rises on repeat measurement 1 hour later. An ECG obtained while she is pain free is shown. Occlusive disease of which of the following arteries is the most likely cause of these ECG findings? A. Left main coronary artery B. Posterior descending artery C. Left anterior descending artery D. Right coronary artery E. Left circumflex artery"
+  },
+  {
+   "id": "imaging-2026-1067",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-19",
+   "hash": "95820061",
+   "topic": "순환기",
+   "subtopic": "심전도 처치 — 가끔 맥이 건너뛰는 느낌의 노년 여성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261219T201439Z_일일심전도_2026-12-20_3units_3q_6df5dfe4",
+   "confidence": "high",
+   "date": "2026-12-19",
+   "path": "content/imaging/2026/imaging-2026-1067.md",
+   "snippet": "70세 여자가 한 달 전부터 하루에 몇 번 맥이 한 번씩 건너뛰는 느낌이 들어 왔다. 어지러움 · 실신 · 흉통 · 숨참은 없고 일상생활에 지장은 없다. 하루 커피를 4잔 마신다. 고혈압으로 약을 먹고 있다. 혈압 132/80 mmHg, 맥박 68회/분으로 가끔 불규칙하다. 심잡음은 없고 폐 청진은 정상이다. 혈청 전해질과 갑상선 기능은 정상이고, 심초음파에서 좌심실 박출률은 62 % 이며 판막 이상과 심방 확장은 없다. 12",
+   "text": "순환기 심전도 처치 — 가끔 맥이 건너뛰는 느낌의 노년 여성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261219T201439Z_일일심전도_2026-12-20_3units_3q_6df5dfe4 70세 여자가 한 달 전부터 하루에 몇 번 맥이 한 번씩 건너뛰는 느낌이 들어 왔다. 어지러움 · 실신 · 흉통 · 숨참은 없고 일상생활에 지장은 없다. 하루 커피를 4잔 마신다. 고혈압으로 약을 먹고 있다. 혈압 132/80 mmHg, 맥박 68회/분으로 가끔 불규칙하다. 심잡음은 없고 폐 청진은 정상이다. 혈청 전해질과 갑상선 기능은 정상이고, 심초음파에서 좌심실 박출률은 62 % 이며 판막 이상과 심방 확장은 없다. 12유도 심전도는 그림과 같다. 처치로 가장 적절한 것은? A. 설명과 카페인 줄이기 B. 아미오다론 투여 C. 와파린 투여 D. 전기적 동율동전환 E. 도관 절제술"
+  },
+  {
+   "id": "imaging-2026-1066",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-19",
+   "hash": "7cee3adf",
+   "topic": "순환기",
+   "subtopic": "심전도 판독 — 반년 전 흉통을 참고 넘긴 중년 남성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261219T201439Z_일일심전도_2026-12-20_3units_3q_6df5dfe4",
+   "confidence": "high",
+   "date": "2026-12-19",
+   "path": "content/imaging/2026/imaging-2026-1066.md",
+   "snippet": "51세 남자가 직장 건강검진에서 심전도 이상을 듣고 왔다. 6개월 전 새벽에 가슴을 쥐어짜는 통증이 1시간 넘게 지속되고 식은땀이 났으나 병원에 가지 않았고, 그 뒤로는 흉통이 없다. 고혈압과 당뇨병이 있고 20갑년 흡연자이다. 혈압 138/84 mmHg, 맥박 56회/분, 호흡 16회/분이다. 심음은 규칙적이고 잡음은 없으며 폐 청진은 정상이다. 고감도 트로포닌 I 는 정상 범위이다. 12유도 심전도는 그림과 같다. 심전도 ",
+   "text": "순환기 심전도 판독 — 반년 전 흉통을 참고 넘긴 중년 남성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261219T201439Z_일일심전도_2026-12-20_3units_3q_6df5dfe4 51세 남자가 직장 건강검진에서 심전도 이상을 듣고 왔다. 6개월 전 새벽에 가슴을 쥐어짜는 통증이 1시간 넘게 지속되고 식은땀이 났으나 병원에 가지 않았고, 그 뒤로는 흉통이 없다. 고혈압과 당뇨병이 있고 20갑년 흡연자이다. 혈압 138/84 mmHg, 맥박 56회/분, 호흡 16회/분이다. 심음은 규칙적이고 잡음은 없으며 폐 청진은 정상이다. 고감도 트로포닌 I 는 정상 범위이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 정상 변이 B. 진구성 하벽 심근경색 C. 급성 하벽 ST분절 상승 심근경색 D. 진구성 전벽중격 심근경색 E. 좌전섬유속차단"
+  },
   {
    "id": "cn.pharm.ssri.reuptake-block-delayed-adaptation",
    "type": "concept",
