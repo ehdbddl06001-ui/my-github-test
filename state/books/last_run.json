@@ -1,7 +1,15 @@
 {
- "started": "2026-12-18T10:01:48+09:00",
+ "started": "2026-12-19T09:53:36+09:00",
  "built": [
-  "외과"
+  "안과",
+  "외과",
+  "산부인과",
+  "소아청소년과",
+  "혈액종양내과",
+  "소화기내과",
+  "해부·조직·발생",
+  "면역학",
+  "약리학"
  ],
  "skipped": [
   "응급의학과",
@@ -10,37 +18,59 @@
   "순환기내과 1권",
   "순환기내과 2권",
   "내분비내과",
-  "안과",
-  "산부인과",
-  "소아청소년과",
   "정신건강의학과",
-  "혈액종양내과",
   "류마티스내과",
   "호흡기내과",
   "감염내과",
-  "소화기내과",
   "신장내과",
   "생리학",
   "신경과",
   "예방의학",
-  "해부·조직·발생",
   "알레르기내과",
   "생화학·유전",
-  "면역학",
   "미생물학",
   "이비인후과",
   "병리학",
-  "약리학",
   "비뇨의학과"
  ],
  "failed": {},
  "retry": [],
  "previews": [],
  "validation": {
-  "외과": []
+  "안과": [],
+  "외과": [],
+  "산부인과": [],
+  "소아청소년과": [],
+  "혈액종양내과": [],
+  "소화기내과": [],
+  "해부·조직·발생": [],
+  "면역학": [],
+  "약리학": []
  },
  "notes": {
-  "외과": []
+  "안과": [
+   "배치 탐색 뒤에도 남은 빈 공간: 11쪽 왼쪽 단 아래가 비어 있다(빈 공간 45%)",
+   "배치 탐색 뒤에도 남은 빈 공간: 11쪽 오른쪽 단 아래가 비어 있다(빈 공간 45%)"
+  ],
+  "외과": [
+   "배치 탐색 뒤에도 남은 빈 공간: 8쪽 두 단 도식 위 좁은 띠(3%) — 좌우로 오가며 읽힌다"
+  ],
+  "산부인과": [
+   "배치 탐색 뒤에도 남은 빈 공간: 13쪽 왼쪽 단 아래가 비어 있다(빈 공간 43%)",
+   "배치 탐색 뒤에도 남은 빈 공간: 13쪽 오른쪽 단 아래가 비어 있다(빈 공간 41%)"
+  ],
+  "소아청소년과": [
+   "배치 탐색 뒤에도 남은 빈 공간: 2쪽 오른쪽 단 아래가 비어 있다(빈 공간 31%)"
+  ],
+  "혈액종양내과": [
+   "배치 탐색 뒤에도 남은 빈 공간: 4쪽 오른쪽 단 아래가 비어 있다(빈 공간 31%)"
+  ],
+  "소화기내과": [
+   "마지막 쪽 내용이 적다(1%)"
+  ],
+  "해부·조직·발생": [],
+  "면역학": [],
+  "약리학": []
  },
  "concept_errors": [
   "content/concepts/allergy/cn.allergy.anaphylaxis.im-epinephrine-first.md: [WARN] 도식 설명: diagram_notes 7줄 > 4 — 도식만으로 전달되지 않는 조건 · 예외만 남기고 기준 목록 · 수치는 표(tables) · criteria 로 옮긴다",
@@ -199,6 +229,7 @@
   "content/concepts/general-surgery/cn.gs.acute-pancreatitis.biliary-etiology-ultrasound.md: [WARN] 함정 보기 없음: checks 1, 2, 3번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
   "content/concepts/general-surgery/cn.gs.cushing-ulcer.vagal-acid-mechanism.md: [WARN] 함정 보기 없음: checks 1, 2, 3번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
   "content/concepts/general-surgery/cn.gs.diverticular-abscess.percutaneous-drainage.md: [WARN] 함정 보기 없음: checks 1, 2, 3번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
+  "content/concepts/general-surgery/cn.gs.gastric-adenocarcinoma.stage-directed-resection.md: [WARN] 분량: 본문 3,733자 > 3,200 — 표 · 도식에 있는 것을 본문에서 다시 늘어놓지 않는다(판형 2 본문은 2,500자 안팎)",
   "content/concepts/general-surgery/cn.gs.papillary-thyroid-carcinoma.surgical-extent-n1a.md: [WARN] 도식 설명: diagram_notes 7줄 > 4 — 도식만으로 전달되지 않는 조건 · 예외만 남기고 기준 목록 · 수치는 표(tables) · criteria 로 옮긴다",
   "content/concepts/general-surgery/cn.gs.papillary-thyroid-carcinoma.surgical-extent-n1a.md: [WARN] 함정 보기 없음: checks 1, 2, 3, 4, 5번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
   "content/concepts/hematology-oncology/cn.heme.apl.immediate-atra.md: [WARN] 함정 보기 없음: checks 1, 2번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
@@ -521,12 +552,52 @@
   "content/concepts/urology/cn.uro.testis-histology.leydig-lh-target.md: [WARN] 함정 보기 없음: checks 1, 2, 3, 4, 5번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다"
  ],
  "renders": {
-  "외과": 1
+  "안과": 1,
+  "외과": 1,
+  "산부인과": 1,
+  "소아청소년과": 1,
+  "혈액종양내과": 7,
+  "소화기내과": 1,
+  "해부·조직·발생": 1,
+  "면역학": 1,
+  "약리학": 1
  },
  "layout_trials": {
+  "안과": {
+   "mode": "measure",
+   "tried": 181,
+   "renders": 1,
+   "diagram_after_section": {
+    "u-cn-ophth-postop-endophthalmitis-tap-inject-vs-vitrectomy#fig:f1": 10,
+    "u-cn-ophth-postop-endophthalmitis-tap-inject-vs-vitrectomy": 23,
+    "u-cn-ophth-postop-endophthalmitis-tap-inject-vs-vitrectomy#shrink": 1.0,
+    "u-cn-ophth-postop-endophthalmitis-tap-inject-vs-vitrectomy#pad": 0,
+    "u-cn-ophth-postop-endophthalmitis-tap-inject-vs-vitrectomy#col": false,
+    "u-cn-ophth-crao-arteritic-workup": 14,
+    "u-cn-ophth-crao-arteritic-workup#shrink": 1.0,
+    "u-cn-ophth-crao-arteritic-workup#pad": 42,
+    "u-cn-ophth-crao-arteritic-workup#col": false,
+    "u-cn-ophth-neovascular-amd-anti-vegf": 17,
+    "u-cn-ophth-neovascular-amd-anti-vegf#shrink": 1.0,
+    "u-cn-ophth-neovascular-amd-anti-vegf#pad": 0,
+    "u-cn-ophth-neovascular-amd-anti-vegf#col": true,
+    "u-cn-ophth-chemical-burn-immediate-irrigation": 18,
+    "u-cn-ophth-chemical-burn-immediate-irrigation#shrink": 1.0,
+    "u-cn-ophth-chemical-burn-immediate-irrigation#pad": 0,
+    "u-cn-ophth-chemical-burn-immediate-irrigation#col": false,
+    "u-cn-ophth-normal-tension-glaucoma-visual-field": 12,
+    "u-cn-ophth-normal-tension-glaucoma-visual-field#shrink": 1.0,
+    "u-cn-ophth-normal-tension-glaucoma-visual-field#pad": 0,
+    "u-cn-ophth-normal-tension-glaucoma-visual-field#col": true,
+    "u-cn-ophth-crvo-neovascular-glaucoma-risk": 11,
+    "u-cn-ophth-crvo-neovascular-glaucoma-risk#shrink": 1.0,
+    "u-cn-ophth-crvo-neovascular-glaucoma-risk#pad": 0,
+    "u-cn-ophth-crvo-neovascular-glaucoma-risk#col": true
+   }
+  },
   "외과": {
    "mode": "measure",
-   "tried": 119,
+   "tried": 145,
    "renders": 1,
    "diagram_after_section": {
     "u-cn-gs-coronary-stent-noncardiac-surgery-dapt-timing": 15,
@@ -537,34 +608,269 @@
     "u-cn-gs-acute-abdomen-orderly-approach-analgesia-ct#shrink": 1.0,
     "u-cn-gs-acute-abdomen-orderly-approach-analgesia-ct#pad": 42,
     "u-cn-gs-acute-abdomen-orderly-approach-analgesia-ct#col": false,
+    "u-cn-gs-gastric-adenocarcinoma-stage-directed-resection": 9,
+    "u-cn-gs-gastric-adenocarcinoma-stage-directed-resection#shrink": 0.88,
+    "u-cn-gs-gastric-adenocarcinoma-stage-directed-resection#pad": 0,
+    "u-cn-gs-gastric-adenocarcinoma-stage-directed-resection#col": false,
     "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a": 26,
     "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a#shrink": 1.0,
     "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a#pad": 0,
     "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a#col": false
    }
+  },
+  "산부인과": {
+   "mode": "measure",
+   "tried": 537,
+   "renders": 1,
+   "diagram_after_section": {
+    "u-cn-obgyn-menstrual-cycle-ovulation-confirmation": 10,
+    "u-cn-obgyn-menstrual-cycle-ovulation-confirmation#shrink": 1.0,
+    "u-cn-obgyn-menstrual-cycle-ovulation-confirmation#pad": 0,
+    "u-cn-obgyn-menstrual-cycle-ovulation-confirmation#col": true,
+    "u-cn-obgyn-primary-amenorrhea-absent-uterus-karyotype-differentiation": 9,
+    "u-cn-obgyn-primary-amenorrhea-absent-uterus-karyotype-differentiation#shrink": 0.76,
+    "u-cn-obgyn-primary-amenorrhea-absent-uterus-karyotype-differentiation#pad": 0,
+    "u-cn-obgyn-primary-amenorrhea-absent-uterus-karyotype-differentiation#col": false,
+    "u-cn-obgyn-functional-hypothalamic-amenorrhea-hypoestrogenic-risk": 16,
+    "u-cn-obgyn-functional-hypothalamic-amenorrhea-hypoestrogenic-risk#shrink": 0.76,
+    "u-cn-obgyn-functional-hypothalamic-amenorrhea-hypoestrogenic-risk#pad": 0,
+    "u-cn-obgyn-functional-hypothalamic-amenorrhea-hypoestrogenic-risk#col": false,
+    "u-cn-obgyn-hirsutism-ncah-17ohp-exclusion": 17,
+    "u-cn-obgyn-hirsutism-ncah-17ohp-exclusion#shrink": 1.0,
+    "u-cn-obgyn-hirsutism-ncah-17ohp-exclusion#pad": 0,
+    "u-cn-obgyn-hirsutism-ncah-17ohp-exclusion#col": false,
+    "u-cn-obgyn-pcos-infertility-ovulation-induction": 16,
+    "u-cn-obgyn-pcos-infertility-ovulation-induction#shrink": 1.0,
+    "u-cn-obgyn-pcos-infertility-ovulation-induction#pad": 0,
+    "u-cn-obgyn-pcos-infertility-ovulation-induction#col": false,
+    "u-cn-obgyn-menopause-hormone-therapy-decision": 2,
+    "u-cn-obgyn-menopause-hormone-therapy-decision#shrink": 1.0,
+    "u-cn-obgyn-menopause-hormone-therapy-decision#pad": 0,
+    "u-cn-obgyn-menopause-hormone-therapy-decision#col": false,
+    "u-cn-obgyn-pregnancy-physiology-normal-vs-abnormal": 13,
+    "u-cn-obgyn-pregnancy-physiology-normal-vs-abnormal#shrink": 1.0,
+    "u-cn-obgyn-pregnancy-physiology-normal-vs-abnormal#pad": 0,
+    "u-cn-obgyn-pregnancy-physiology-normal-vs-abnormal#col": false,
+    "u-cn-obgyn-aneuploidy-screening-positive-screen-diagnostic-test": 12,
+    "u-cn-obgyn-aneuploidy-screening-positive-screen-diagnostic-test#shrink": 1.0,
+    "u-cn-obgyn-aneuploidy-screening-positive-screen-diagnostic-test#pad": 0,
+    "u-cn-obgyn-aneuploidy-screening-positive-screen-diagnostic-test#col": true,
+    "u-cn-obgyn-acute-fatty-liver-of-pregnancy-hellp-differentiation": 2,
+    "u-cn-obgyn-acute-fatty-liver-of-pregnancy-hellp-differentiation#shrink": 1.0,
+    "u-cn-obgyn-acute-fatty-liver-of-pregnancy-hellp-differentiation#pad": 0,
+    "u-cn-obgyn-acute-fatty-liver-of-pregnancy-hellp-differentiation#col": false,
+    "u-cn-obgyn-postpartum-preeclampsia-magnesium-antihypertensive": 12,
+    "u-cn-obgyn-postpartum-preeclampsia-magnesium-antihypertensive#shrink": 1.0,
+    "u-cn-obgyn-postpartum-preeclampsia-magnesium-antihypertensive#pad": 14,
+    "u-cn-obgyn-postpartum-preeclampsia-magnesium-antihypertensive#col": false,
+    "u-cn-obgyn-gestational-diabetes-insulin-indication": 20,
+    "u-cn-obgyn-gestational-diabetes-insulin-indication#shrink": 1.0,
+    "u-cn-obgyn-gestational-diabetes-insulin-indication#pad": 0,
+    "u-cn-obgyn-gestational-diabetes-insulin-indication#col": true,
+    "u-cn-obgyn-preeclampsia-severe-late-preterm-delivery": 9,
+    "u-cn-obgyn-preeclampsia-severe-late-preterm-delivery#shrink": 1.0,
+    "u-cn-obgyn-preeclampsia-severe-late-preterm-delivery#pad": 14,
+    "u-cn-obgyn-preeclampsia-severe-late-preterm-delivery#col": false,
+    "u-cn-obgyn-late-pregnancy-bleeding-previa-vs-abruption": 12,
+    "u-cn-obgyn-late-pregnancy-bleeding-previa-vs-abruption#shrink": 1.0,
+    "u-cn-obgyn-late-pregnancy-bleeding-previa-vs-abruption#pad": 28,
+    "u-cn-obgyn-late-pregnancy-bleeding-previa-vs-abruption#col": false,
+    "u-cn-obgyn-shoulder-dystocia-maneuver-sequence": 7,
+    "u-cn-obgyn-shoulder-dystocia-maneuver-sequence#shrink": 0.88,
+    "u-cn-obgyn-shoulder-dystocia-maneuver-sequence#pad": 0,
+    "u-cn-obgyn-shoulder-dystocia-maneuver-sequence#col": false,
+    "u-cn-obgyn-postpartum-hemorrhage-cause-directed-first-step": 27,
+    "u-cn-obgyn-postpartum-hemorrhage-cause-directed-first-step#shrink": 1.0,
+    "u-cn-obgyn-postpartum-hemorrhage-cause-directed-first-step#pad": 0,
+    "u-cn-obgyn-postpartum-hemorrhage-cause-directed-first-step#col": false,
+    "u-cn-obgyn-vaginitis-ph-microscopy-differentiation": 8,
+    "u-cn-obgyn-vaginitis-ph-microscopy-differentiation#shrink": 1.0,
+    "u-cn-obgyn-vaginitis-ph-microscopy-differentiation#pad": 0,
+    "u-cn-obgyn-vaginitis-ph-microscopy-differentiation#col": false,
+    "u-cn-obgyn-endometriosis-pain-vs-fertility-treatment": 13,
+    "u-cn-obgyn-endometriosis-pain-vs-fertility-treatment#shrink": 0.76,
+    "u-cn-obgyn-endometriosis-pain-vs-fertility-treatment#pad": 0,
+    "u-cn-obgyn-endometriosis-pain-vs-fertility-treatment#col": false,
+    "u-cn-obgyn-ovarian-germ-cell-tumor-tumor-markers": 10,
+    "u-cn-obgyn-ovarian-germ-cell-tumor-tumor-markers#shrink": 1.0,
+    "u-cn-obgyn-ovarian-germ-cell-tumor-tumor-markers#pad": 0,
+    "u-cn-obgyn-ovarian-germ-cell-tumor-tumor-markers#col": true,
+    "u-cn-obgyn-cervix-transformation-zone-squamous-metaplasia": 14,
+    "u-cn-obgyn-cervix-transformation-zone-squamous-metaplasia#shrink": 1.0,
+    "u-cn-obgyn-cervix-transformation-zone-squamous-metaplasia#pad": 14,
+    "u-cn-obgyn-cervix-transformation-zone-squamous-metaplasia#col": false
+   }
+  },
+  "소아청소년과": {
+   "mode": "measure",
+   "tried": 173,
+   "renders": 1,
+   "diagram_after_section": {
+    "u-cn-peds-biliary-atresia-cholestasis-workup": 15,
+    "u-cn-peds-biliary-atresia-cholestasis-workup#shrink": 1.0,
+    "u-cn-peds-biliary-atresia-cholestasis-workup#pad": 0,
+    "u-cn-peds-biliary-atresia-cholestasis-workup#col": true,
+    "u-cn-peds-pertussis-infant-macrolide-choice": 10,
+    "u-cn-peds-pertussis-infant-macrolide-choice#shrink": 1.0,
+    "u-cn-peds-pertussis-infant-macrolide-choice#pad": 0,
+    "u-cn-peds-pertussis-infant-macrolide-choice#col": true,
+    "u-cn-peds-kawasaki-acute-ivig": 14,
+    "u-cn-peds-kawasaki-acute-ivig#shrink": 1.0,
+    "u-cn-peds-kawasaki-acute-ivig#pad": 0,
+    "u-cn-peds-kawasaki-acute-ivig#col": true,
+    "u-cn-peds-rheumatic-fever-acute-eradication": 19,
+    "u-cn-peds-rheumatic-fever-acute-eradication#shrink": 1.0,
+    "u-cn-peds-rheumatic-fever-acute-eradication#pad": 0,
+    "u-cn-peds-rheumatic-fever-acute-eradication#col": false,
+    "u-cn-peds-pyloric-stenosis-preop-resuscitation#fig:f1": 10,
+    "u-cn-peds-pyloric-stenosis-preop-resuscitation": 13,
+    "u-cn-peds-pyloric-stenosis-preop-resuscitation#shrink": 1.0,
+    "u-cn-peds-pyloric-stenosis-preop-resuscitation#pad": 0,
+    "u-cn-peds-pyloric-stenosis-preop-resuscitation#col": true,
+    "u-cn-peds-stec-hus-supportive-no-antibiotics": 14,
+    "u-cn-peds-stec-hus-supportive-no-antibiotics#shrink": 0.76,
+    "u-cn-peds-stec-hus-supportive-no-antibiotics#pad": 0,
+    "u-cn-peds-stec-hus-supportive-no-antibiotics#col": false
+   }
+  },
+  "혈액종양내과": {
+   "mode": "measure",
+   "tried": 182,
+   "renders": 7,
+   "diagram_after_section": {
+    "u-cn-onc-her2-breast-cancer-trastuzumab-baseline-echo": 13,
+    "u-cn-onc-her2-breast-cancer-trastuzumab-baseline-echo#shrink": 1.0,
+    "u-cn-onc-her2-breast-cancer-trastuzumab-baseline-echo#pad": 0,
+    "u-cn-onc-her2-breast-cancer-trastuzumab-baseline-echo#col": true,
+    "u-cn-path-testicular-tumor-ihc-seminoma-septal-lymphocytes": 9,
+    "u-cn-path-testicular-tumor-ihc-seminoma-septal-lymphocytes#shrink": 1.0,
+    "u-cn-path-testicular-tumor-ihc-seminoma-septal-lymphocytes#pad": 0,
+    "u-cn-path-testicular-tumor-ihc-seminoma-septal-lymphocytes#col": false,
+    "u-cn-path-ihc-lineage-markers-gata3-breast-urothelial-origin#fig:f1": 8,
+    "u-cn-heme-apl-immediate-atra": 10,
+    "u-cn-heme-apl-immediate-atra#shrink": 0.88,
+    "u-cn-heme-apl-immediate-atra#pad": 0,
+    "u-cn-heme-apl-immediate-atra#col": false,
+    "u-cn-neuro-glioblastoma-ring-enhancing-diagnosis": 10,
+    "u-cn-neuro-glioblastoma-ring-enhancing-diagnosis#shrink": 1.0,
+    "u-cn-neuro-glioblastoma-ring-enhancing-diagnosis#pad": 14,
+    "u-cn-neuro-glioblastoma-ring-enhancing-diagnosis#col": false
+   },
+   "unpredicted": [
+    "7쪽 두 단 도식 아래 좁은 띠(빈 공간 아님, 11%) — 좌우로 오가며 읽힌다",
+    "9쪽 왼쪽 단 아래가 비어 있다(빈 공간 37%)",
+    "9쪽 오른쪽 단 아래가 비어 있다(빈 공간 36%)"
+   ]
+  },
+  "소화기내과": {
+   "mode": "measure",
+   "tried": 143,
+   "renders": 1,
+   "diagram_after_section": {
+    "u-cn-gi-dysphagia-localize-first-test": 5,
+    "u-cn-gi-dysphagia-localize-first-test#shrink": 1.0,
+    "u-cn-gi-dysphagia-localize-first-test#pad": 0,
+    "u-cn-gi-dysphagia-localize-first-test#col": false,
+    "u-cn-gi-nausea-vomiting-antiemetic-by-pathway": 11,
+    "u-cn-gi-nausea-vomiting-antiemetic-by-pathway#shrink": 1.0,
+    "u-cn-gi-nausea-vomiting-antiemetic-by-pathway#pad": 0,
+    "u-cn-gi-nausea-vomiting-antiemetic-by-pathway#col": false,
+    "u-cn-gi-crohn-disease-distribution-histology-diagnosis": 15,
+    "u-cn-gi-crohn-disease-distribution-histology-diagnosis#shrink": 1.0,
+    "u-cn-gi-crohn-disease-distribution-histology-diagnosis#pad": 0,
+    "u-cn-gi-crohn-disease-distribution-histology-diagnosis#col": false,
+    "u-cn-gi-secondary-bacterial-peritonitis-ascitic-criteria-ct": 12,
+    "u-cn-gi-secondary-bacterial-peritonitis-ascitic-criteria-ct#shrink": 0.88,
+    "u-cn-gi-secondary-bacterial-peritonitis-ascitic-criteria-ct#pad": 0,
+    "u-cn-gi-secondary-bacterial-peritonitis-ascitic-criteria-ct#col": false
+   }
   }
  },
  "result": "ok",
- "finished": "2026-12-18T10:02:32+09:00",
+ "finished": "2026-12-19T09:56:08+09:00",
  "upload": {
   "result": "ok",
   "items": {
+   "안과": {
+    "file": "MedKOS_학습서_안과.pdf",
+    "status": "uploaded",
+    "id": "1HMJrh-xHhGTmpwSB3quvZA7vY-KBH8Fm",
+    "kept_id": true,
+    "md5": "1ad1d66283f3396359bce3156a89c1b3",
+    "archive": "MedKOS_학습서_안과_v24_2026-12-19.pdf"
+   },
    "외과": {
     "file": "MedKOS_학습서_외과.pdf",
     "status": "uploaded",
     "id": "1335KMhzaApEdEoziUFPsZh6DBWmEodmN",
     "kept_id": true,
-    "md5": "908ef938f8b5e3286526a036a088378a",
-    "archive": "MedKOS_학습서_외과_v23_2026-12-18.pdf"
+    "md5": "001ac905ffeabbaf55c04a3bd7aea5a3",
+    "archive": "MedKOS_학습서_외과_v24_2026-12-19.pdf"
+   },
+   "산부인과": {
+    "file": "MedKOS_학습서_산부인과.pdf",
+    "status": "uploaded",
+    "id": "1ZcYVITkpTWEk8WTWSawn_IS-QxbuiTfL",
+    "kept_id": true,
+    "md5": "b4004b68786ba699fbf69d38ac3a639c",
+    "archive": "MedKOS_학습서_산부인과_v32_2026-12-19.pdf"
+   },
+   "소아청소년과": {
+    "file": "MedKOS_학습서_소아청소년과.pdf",
+    "status": "uploaded",
+    "id": "1LS7tpD1YghoS8oXL3bHjGwtp0umENFev",
+    "kept_id": true,
+    "md5": "bfefc7d613a2c0c77b9d1d8fe084cac9",
+    "archive": "MedKOS_학습서_소아청소년과_v22_2026-12-19.pdf"
+   },
+   "혈액종양내과": {
+    "file": "MedKOS_학습서_혈액종양내과.pdf",
+    "status": "uploaded",
+    "id": "1deFd_j5r6G_Z3gOUIDyMxTTPxDRastUS",
+    "kept_id": true,
+    "md5": "3e24fec9d5a293e0aaf67cf130f32cf0",
+    "archive": "MedKOS_학습서_혈액종양내과_v17_2026-12-19.pdf"
+   },
+   "소화기내과": {
+    "file": "MedKOS_학습서_소화기내과.pdf",
+    "status": "uploaded",
+    "id": "1SqztTnF-UsEVLXq8-YDs1IDw3swDVXIW",
+    "kept_id": true,
+    "md5": "e4935da739e995c5ccabb7c944e2b30f",
+    "archive": "MedKOS_학습서_소화기내과_v25_2026-12-19.pdf"
+   },
+   "해부·조직·발생": {
+    "file": "MedKOS_학습서_해부_조직_발생.pdf",
+    "status": "uploaded",
+    "id": "1QxrKKGvngsOWjSXA1F3R6l5xQqRK7RS7",
+    "kept_id": true,
+    "md5": "b44b83fac7cd7f7b25fce80c67c6d845",
+    "archive": "MedKOS_학습서_해부_조직_발생_v6_2026-12-19.pdf"
+   },
+   "면역학": {
+    "file": "MedKOS_학습서_면역학.pdf",
+    "status": "uploaded",
+    "id": "1fFsJayj3QxSPssQrhkiypsxhhkaaDLua",
+    "kept_id": true,
+    "md5": "e3dc6ce1561cba245cbaa89e05629524",
+    "archive": "MedKOS_학습서_면역학_v4_2026-12-19.pdf"
+   },
+   "약리학": {
+    "file": "MedKOS_학습서_약리학.pdf",
+    "status": "uploaded",
+    "id": "1008BrKTmm_gZRRBxNP7FHHlrhUNSmMDL",
+    "kept_id": true,
+    "md5": "2dd1035800381114c37585b327958000",
+    "archive": "MedKOS_학습서_약리학_v6_2026-12-19.pdf"
    },
    "__index__": {
     "file": "MedKOS_학습서_전체목차.pdf",
     "status": "uploaded",
     "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
     "kept_id": true,
-    "md5": "0be92b08c2977352dda7bbbbb09b46d4"
+    "md5": "15f567f254d30aa8a917c204919c311f"
    }
   },
-  "at": "2026-12-18T10:02:32+09:00"
+  "at": "2026-12-19T09:56:08+09:00"
  }
 }

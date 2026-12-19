@@ -533,9 +533,9 @@
    ]
   },
   "소아청소년과": {
-   "hash": "e5fe54451192a95c811f",
-   "version": 21,
-   "date": "2026-12-11",
+   "hash": "ca3eed15c374794421df",
+   "version": 22,
+   "date": "2026-12-19",
    "file": "MedKOS_학습서_소아청소년과.pdf",
    "pages": 20,
    "template_version": 13,
@@ -561,7 +561,7 @@
     "cn.peds.rheumatic-fever.secondary-prophylaxis": {
      "title": "급성 류마티스열 — 급성기 뒤엔 벤자틴 4주마다 재발 예방",
      "page": 6,
-     "concept_hash": "e3c2cca8af9ef72e",
+     "concept_hash": "3c18931c08545170",
      "concept_version": 3
     },
     "cn.peds.rheumatic-fever.acute-eradication": {
@@ -603,9 +603,9 @@
    },
    "drive": {
     "id": "1LS7tpD1YghoS8oXL3bHjGwtp0umENFev",
-    "md5": "3ef829a133f64e99e59209be587c508b",
-    "version": 21,
-    "uploaded": "2026-12-11T20:17:10+09:00"
+    "md5": "bfefc7d613a2c0c77b9d1d8fe084cac9",
+    "version": 22,
+    "uploaded": "2026-12-19T09:56:08+09:00"
    },
    "archive": [
     "MedKOS_학습서_소아청소년과_v1_2026-09-22.pdf",
@@ -628,17 +628,17 @@
     "MedKOS_학습서_소아청소년과_v18_2026-11-24.pdf",
     "MedKOS_학습서_소아청소년과_v19_2026-11-26.pdf",
     "MedKOS_학습서_소아청소년과_v20_2026-11-30.pdf",
-    "MedKOS_학습서_소아청소년과_v21_2026-12-11.pdf"
+    "MedKOS_학습서_소아청소년과_v21_2026-12-11.pdf",
+    "MedKOS_학습서_소아청소년과_v22_2026-12-19.pdf"
    ],
    "changes": [
-    "내용 수정: 영아 백일해 — 약은 macrolide(마크롤라이드), 어린 영아는 azithromycin(아지스로마이신)",
-    "내용 갱신: STEC 용혈요독증후군 — 지지치료, 항생제·혈장교환은 안 한다 (정리본 v3 → v4)"
+    "내용 수정: 급성 류마티스열 — 급성기 뒤엔 벤자틴 4주마다 재발 예방"
    ]
   },
   "안과": {
-   "hash": "e7632ab46271c0027dae",
-   "version": 23,
-   "date": "2026-12-11",
+   "hash": "b630a6639f577ce10d3f",
+   "version": 24,
+   "date": "2026-12-19",
    "file": "MedKOS_학습서_안과.pdf",
    "pages": 17,
    "template_version": 13,
@@ -658,7 +658,7 @@
     "cn.ophth.crao.arteritic-workup": {
      "title": "망막중심동맥폐쇄 — 50세 이상은 동맥염부터 가린다",
      "page": 6,
-     "concept_hash": "d2ab33215ce15daf",
+     "concept_hash": "12a96193b7ed2e61",
      "concept_version": 5
     },
     "cn.ophth.neovascular-amd.anti-vegf": {
@@ -694,9 +694,9 @@
    },
    "drive": {
     "id": "1HMJrh-xHhGTmpwSB3quvZA7vY-KBH8Fm",
-    "md5": "3a6538fe7269043ae9646860e1483997",
-    "version": 23,
-    "uploaded": "2026-12-11T20:17:10+09:00"
+    "md5": "1ad1d66283f3396359bce3156a89c1b3",
+    "version": 24,
+    "uploaded": "2026-12-19T09:56:08+09:00"
    },
    "archive": [
     "MedKOS_학습서_안과_v1_2026-09-23.pdf",
@@ -721,11 +721,11 @@
     "MedKOS_학습서_안과_v20_2026-11-20.pdf",
     "MedKOS_학습서_안과_v21_2026-11-24.pdf",
     "MedKOS_학습서_안과_v22_2026-12-01.pdf",
-    "MedKOS_학습서_안과_v23_2026-12-11.pdf"
+    "MedKOS_학습서_안과_v23_2026-12-11.pdf",
+    "MedKOS_학습서_안과_v24_2026-12-19.pdf"
    ],
    "changes": [
-    "내용 갱신: 망막중심동맥폐쇄 — 50세 이상은 동맥염부터 가린다 (정리본 v4 → v5)",
-    "내용 갱신: 안구 화학화상 — 검사보다 세척이 먼저 (정리본 v2 → v3)"
+    "내용 수정: 망막중심동맥폐쇄 — 50세 이상은 동맥염부터 가린다"
    ]
   },
   "정형외과": {
@@ -871,9 +871,9 @@
    ]
   },
   "외과": {
-   "hash": "4649b3098562cb81a2e7",
-   "version": 23,
-   "date": "2026-12-18",
+   "hash": "94213cfd1d973cb754f3",
+   "version": 24,
+   "date": "2026-12-19",
    "file": "MedKOS_학습서_외과.pdf",
    "pages": 18,
    "template_version": 13,
@@ -905,8 +905,8 @@
     "cn.gs.gastric-adenocarcinoma.stage-directed-resection": {
      "title": "위선암 — 병기가 절제·화학요법·전신요법을 가른다",
      "page": 7,
-     "concept_hash": "5e94e2d781b58b59",
-     "concept_version": 1
+     "concept_hash": "34949f75be1e752a",
+     "concept_version": 2
     },
     "cn.gs.acute-cholecystitis.grade2-early-lc": {
      "title": "급성 담석 담낭염 — 등급과 수술 위험이 처치를 정한다",
@@ -935,9 +935,9 @@
    },
    "drive": {
     "id": "1335KMhzaApEdEoziUFPsZh6DBWmEodmN",
-    "md5": "908ef938f8b5e3286526a036a088378a",
-    "version": 23,
-    "uploaded": "2026-12-18T10:02:32+09:00"
+    "md5": "001ac905ffeabbaf55c04a3bd7aea5a3",
+    "version": 24,
+    "uploaded": "2026-12-19T09:56:08+09:00"
    },
    "archive": [
     "MedKOS_학습서_외과_v1_2026-09-23.pdf",
@@ -962,16 +962,17 @@
     "MedKOS_학습서_외과_v20_2026-12-11.pdf",
     "MedKOS_학습서_외과_v21_2026-12-12.pdf",
     "MedKOS_학습서_외과_v22_2026-12-16.pdf",
-    "MedKOS_학습서_외과_v23_2026-12-18.pdf"
+    "MedKOS_학습서_외과_v23_2026-12-18.pdf",
+    "MedKOS_학습서_외과_v24_2026-12-19.pdf"
    ],
    "changes": [
-    "새 단원: 위선암 — 병기가 절제·화학요법·전신요법을 가른다"
+    "내용 갱신: 위선암 — 병기가 절제·화학요법·전신요법을 가른다 (정리본 v1 → v2)"
    ]
   },
   "산부인과": {
-   "hash": "5d22c65bdf6b70765b55",
-   "version": 31,
-   "date": "2026-12-16",
+   "hash": "50641abe4a26ae5e41ba",
+   "version": 32,
+   "date": "2026-12-19",
    "file": "MedKOS_학습서_산부인과.pdf",
    "pages": 55,
    "template_version": 13,
@@ -1009,7 +1010,7 @@
     "cn.obgyn.pcos-infertility.ovulation-induction": {
      "title": "다낭성 난소 증후군 불임 — letrozole(레트로졸)부터 단계로 올린다",
      "page": 11,
-     "concept_hash": "4c48d1fa6562a2f2",
+     "concept_hash": "fe1e19372473fd82",
      "concept_version": 5
     },
     "cn.obgyn.menopause.hormone-therapy-decision": {
@@ -1141,9 +1142,9 @@
    },
    "drive": {
     "id": "1ZcYVITkpTWEk8WTWSawn_IS-QxbuiTfL",
-    "md5": "54bab493eaaacaca0d4d4bfcf15d2adb",
-    "version": 31,
-    "uploaded": "2026-12-16T18:45:58+09:00"
+    "md5": "b4004b68786ba699fbf69d38ac3a639c",
+    "version": 32,
+    "uploaded": "2026-12-19T09:56:08+09:00"
    },
    "archive": [
     "MedKOS_학습서_산부인과_v1_2026-09-23.pdf",
@@ -1176,7 +1177,8 @@
     "MedKOS_학습서_산부인과_v28_2026-12-08.pdf",
     "MedKOS_학습서_산부인과_v29_2026-12-11.pdf",
     "MedKOS_학습서_산부인과_v30_2026-12-12.pdf",
-    "MedKOS_학습서_산부인과_v31_2026-12-16.pdf"
+    "MedKOS_학습서_산부인과_v31_2026-12-16.pdf",
+    "MedKOS_학습서_산부인과_v32_2026-12-19.pdf"
    ],
    "changes": [
     "내용 수정: 다낭성 난소 증후군 불임 — letrozole(레트로졸)부터 단계로 올린다"
@@ -1790,9 +1792,9 @@
    ]
   },
   "혈액종양내과": {
-   "hash": "3eaa1639c0d4fb78a5eb",
-   "version": 16,
-   "date": "2026-12-11",
+   "hash": "e519eabc38213b2e5888",
+   "version": 17,
+   "date": "2026-12-19",
    "file": "MedKOS_학습서_혈액종양내과.pdf",
    "pages": 18,
    "template_version": 13,
@@ -1818,7 +1820,7 @@
     "cn.path.ihc-lineage-markers.gata3-breast-urothelial-origin": {
      "title": "GATA3 — 기원을 묻는 계통 표지, 치료 예측이 아니다",
      "page": 8,
-     "concept_hash": "fd8196532a65d056",
+     "concept_hash": "ee35ef1d88f3226a",
      "concept_version": 3
     },
     "cn.heme.iron-deficiency-anemia.bidirectional-endoscopy": {
@@ -1860,9 +1862,9 @@
    },
    "drive": {
     "id": "1deFd_j5r6G_Z3gOUIDyMxTTPxDRastUS",
-    "md5": "48954cf8373a717f7ebe545e58ffa4d2",
-    "version": 16,
-    "uploaded": "2026-12-11T20:17:10+09:00"
+    "md5": "3e24fec9d5a293e0aaf67cf130f32cf0",
+    "version": 17,
+    "uploaded": "2026-12-19T09:56:08+09:00"
    },
    "archive": [
     "MedKOS_학습서_혈액종양내과_v1_2026-09-25.pdf",
@@ -1880,12 +1882,11 @@
     "MedKOS_학습서_혈액종양내과_v13_2026-11-27.pdf",
     "MedKOS_학습서_혈액종양내과_v14_2026-12-01.pdf",
     "MedKOS_학습서_혈액종양내과_v15_2026-12-03.pdf",
-    "MedKOS_학습서_혈액종양내과_v16_2026-12-11.pdf"
+    "MedKOS_학습서_혈액종양내과_v16_2026-12-11.pdf",
+    "MedKOS_학습서_혈액종양내과_v17_2026-12-19.pdf"
    ],
    "changes": [
-    "내용 수정: 교모세포종 — 축내 종괴 + 두꺼운 고리 조영",
-    "내용 갱신: 급성 전골수구 백혈병 — 의심되면 확진 전 ATRA (정리본 v2 → v3)",
-    "내용 수정: 혈전성 혈소판감소자색반병 — 결과 전에 혈장교환"
+    "내용 수정: GATA3 — 기원을 묻는 계통 표지, 치료 예측이 아니다"
    ]
   },
   "알레르기내과": {
@@ -2080,11 +2081,11 @@
    ]
   },
   "소화기내과": {
-   "hash": "a64cc09184f86f1c6edd",
-   "version": 24,
-   "date": "2026-12-16",
+   "hash": "a1982f3a29dd68c7b1e4",
+   "version": 25,
+   "date": "2026-12-19",
    "file": "MedKOS_학습서_소화기내과.pdf",
-   "pages": 16,
+   "pages": 18,
    "template_version": 13,
    "units": {
     "cn.gi.dysphagia.localize-first-test": {
@@ -2099,54 +2100,60 @@
      "concept_hash": "a76e76f3888d0210",
      "concept_version": 1
     },
+    "cn.gi.chronic-watery-diarrhea.osmotic-vs-secretory": {
+     "title": "만성 물 설사 — 금식 반응과 삼투압 차이로 가른다",
+     "page": 4,
+     "concept_hash": "7333f9668077df78",
+     "concept_version": 1
+    },
     "cn.gs.cushing-ulcer.vagal-acid-mechanism": {
      "title": "쿠싱 궤양 — 뇌손상이 미주신경으로 위산을 늘린다",
-     "page": 4,
+     "page": 6,
      "concept_hash": "2f20fa71244c93b3",
      "concept_version": 2
     },
     "cn.gi.crohn-disease.distribution-histology-diagnosis": {
      "title": "크론병 — 분포·깊이·육아종으로 궤양성대장염과 가르기",
-     "page": 5,
+     "page": 7,
      "concept_hash": "30745f0fd1c75272",
      "concept_version": 4
     },
     "cn.gs.diverticular-abscess.percutaneous-drainage": {
      "title": "게실 농양 — 큰 농양·안정이면 경피 배농",
-     "page": 7,
+     "page": 9,
      "concept_hash": "fc7c7d29037501a0",
      "concept_version": 3
     },
     "cn.gi.acetaminophen-toxicity.nac-mechanism": {
      "title": "acetaminophen(아세트아미노펜) 중독 — NAC 는 글루타티온을 다시 채운다",
-     "page": 9,
+     "page": 11,
      "concept_hash": "3902073767b85dbb",
      "concept_version": 2
     },
     "cn.gi.secondary-bacterial-peritonitis.ascitic-criteria-ct": {
      "title": "간경변 복막염 — 복수가 이차성을 말하면 바로 CT",
-     "page": 11,
+     "page": 13,
      "concept_hash": "229368dfc8f6c311",
      "concept_version": 2
     },
     "cn.path.hepatic-congestion.zone3-mechanism": {
      "title": "육두구 간 — 중심정맥 주위(zone 3)가 먼저 다치는 이유",
-     "page": 12,
+     "page": 14,
      "concept_hash": "3eadbc82a29ecba9",
      "concept_version": 4
     },
     "cn.gs.acute-pancreatitis.biliary-etiology-ultrasound": {
      "title": "급성 췌장염 — 원인 찾기의 첫 영상은 복부 초음파",
-     "page": 14,
+     "page": 16,
      "concept_hash": "f0bcf4c75a01de86",
      "concept_version": 2
     }
    },
    "drive": {
     "id": "1SqztTnF-UsEVLXq8-YDs1IDw3swDVXIW",
-    "md5": "2de83fd5889ce4d3dbf213f094101545",
-    "version": 24,
-    "uploaded": "2026-12-16T18:45:58+09:00"
+    "md5": "e4935da739e995c5ccabb7c944e2b30f",
+    "version": 25,
+    "uploaded": "2026-12-19T09:56:08+09:00"
    },
    "archive": [
     "MedKOS_학습서_소화기내과_v1_2026-09-25.pdf",
@@ -2172,10 +2179,11 @@
     "MedKOS_학습서_소화기내과_v21_2026-12-04.pdf",
     "MedKOS_학습서_소화기내과_v22_2026-12-11.pdf",
     "MedKOS_학습서_소화기내과_v23_2026-12-13.pdf",
-    "MedKOS_학습서_소화기내과_v24_2026-12-16.pdf"
+    "MedKOS_학습서_소화기내과_v24_2026-12-16.pdf",
+    "MedKOS_학습서_소화기내과_v25_2026-12-19.pdf"
    ],
    "changes": [
-    "새 단원: 구역·구토 — 자극 경로에 맞춰 항구토제를 고른다"
+    "새 단원: 만성 물 설사 — 금식 반응과 삼투압 차이로 가른다"
    ]
   },
   "신경과": {
@@ -3039,11 +3047,11 @@
    ]
   },
   "면역학": {
-   "hash": "602d3a13476cc0666d6d",
-   "version": 3,
-   "date": "2026-11-28",
+   "hash": "5629d21e67358394810b",
+   "version": 4,
+   "date": "2026-12-19",
    "file": "MedKOS_학습서_면역학.pdf",
-   "pages": 4,
+   "pages": 5,
    "template_version": 13,
    "units": {
     "cn.immuno.complement-regulation.gpi-anchored-cd55-cd59": {
@@ -3069,32 +3077,44 @@
      "page": 4,
      "concept_hash": "5ad8c233484697a7",
      "concept_version": 1
+    },
+    "cn.immuno.molecular-mimicry.cross-reactive-tissue-injury": {
+     "title": "분자 모방 — 미생물을 겨눈 면역이 닮은 자기 조직을 친다",
+     "page": 4,
+     "concept_hash": "86e9f5831cb57236",
+     "concept_version": 1
     }
    },
    "drive": {
     "id": "1fFsJayj3QxSPssQrhkiypsxhhkaaDLua",
-    "md5": "61ed3a11b92523a83265937bbaf2fb76",
-    "version": 3,
-    "uploaded": "2026-11-28T12:33:30+09:00"
+    "md5": "e3dc6ce1561cba245cbaa89e05629524",
+    "version": 4,
+    "uploaded": "2026-12-19T09:56:08+09:00"
    },
    "archive": [
     "MedKOS_학습서_면역학_v1_2026-11-24.pdf",
     "MedKOS_학습서_면역학_v2_2026-11-27.pdf",
-    "MedKOS_학습서_면역학_v3_2026-11-28.pdf"
+    "MedKOS_학습서_면역학_v3_2026-11-28.pdf",
+    "MedKOS_학습서_면역학_v4_2026-12-19.pdf"
    ],
    "changes": [
-    "새 단원: IgE 비만세포 반응 — 탈감작은 잠시 신호를 끈다",
-    "새 단원: 흡입 항원 과민반응 — 작은 기도에 림프구 · 느슨한 육아종"
+    "새 단원: 분자 모방 — 미생물을 겨눈 면역이 닮은 자기 조직을 친다"
    ]
   },
   "해부·조직·발생": {
-   "hash": "355d1876691d6737ba46",
-   "version": 5,
-   "date": "2026-12-12",
+   "hash": "2d00cb71f81e48fface2",
+   "version": 6,
+   "date": "2026-12-19",
    "file": "MedKOS_학습서_해부_조직_발생.pdf",
    "pages": 5,
    "template_version": 13,
    "units": {
+    "cn.anat.posterior-eye-blood-supply.retinal-vs-ciliary-territory": {
+     "title": "눈 뒤쪽 혈류 — 안쪽 망막과 시신경 머리는 길이 다르다",
+     "page": 2,
+     "concept_hash": "bd0e8d1136cf2a5a",
+     "concept_version": 1
+    },
     "cn.anat.bone-blood-supply.retrograde-avn": {
      "title": "뼈의 역행성 혈류 — 끊기면 먼 쪽 조각이 죽는다",
      "page": 2,
@@ -3103,42 +3123,45 @@
     },
     "cn.anat.pediatric-bone.periosteum-physis-fracture-pattern": {
      "title": "소아 뼈 — 휘고 접히며 성장판이 먼저 끊긴다",
-     "page": 2,
+     "page": 3,
      "concept_hash": "f67891d3228f88d5",
      "concept_version": 1
     },
     "cn.histo.growth-plate.hypertrophic-zone-fracture-plane": {
      "title": "성장판 — 골절선은 비대층을, 성장은 증식층이",
-     "page": 3,
+     "page": 4,
      "concept_hash": "df5d53439558d039",
      "concept_version": 2
     },
     "cn.embryo.vitelline-duct.meckel-heterotopic-mucosa": {
      "title": "난황관 잔류 — 남은 위점막이 회장을 헐게 한다",
-     "page": 4,
+     "page": 5,
      "concept_hash": "b2755e0aabb83c1f",
      "concept_version": 1
     }
    },
    "drive": {
     "id": "1QxrKKGvngsOWjSXA1F3R6l5xQqRK7RS7",
-    "md5": "f01b803343a0322cc32fcffaa6626f05",
-    "version": 5,
-    "uploaded": "2026-12-12T20:33:40+09:00"
+    "md5": "b44b83fac7cd7f7b25fce80c67c6d845",
+    "version": 6,
+    "uploaded": "2026-12-19T09:56:08+09:00"
    },
    "archive": [
     "MedKOS_학습서_해부_조직_발생_v1_2026-11-25.pdf",
     "MedKOS_학습서_해부_조직_발생_v2_2026-11-30.pdf",
     "MedKOS_학습서_해부_조직_발생_v3_2026-12-06.pdf",
     "MedKOS_학습서_해부_조직_발생_v4_2026-12-07.pdf",
-    "MedKOS_학습서_해부_조직_발생_v5_2026-12-12.pdf"
+    "MedKOS_학습서_해부_조직_발생_v5_2026-12-12.pdf",
+    "MedKOS_학습서_해부_조직_발생_v6_2026-12-19.pdf"
    ],
-   "changes": []
+   "changes": [
+    "새 단원: 눈 뒤쪽 혈류 — 안쪽 망막과 시신경 머리는 길이 다르다"
+   ]
   },
   "약리학": {
-   "hash": "351c515dd4dc086302eb",
-   "version": 5,
-   "date": "2026-12-12",
+   "hash": "33fbc84d0af221081aef",
+   "version": 6,
+   "date": "2026-12-19",
    "file": "MedKOS_학습서_약리학.pdf",
    "pages": 6,
    "template_version": 13,
@@ -3167,33 +3190,42 @@
      "concept_hash": "f967955465501b0c",
      "concept_version": 1
     },
+    "cn.pharm.gonadal-axis-drugs.feedback-release-suppress-bypass": {
+     "title": "생식샘 축 약물 — 되먹임을 풀거나, 걸거나, 건너뛴다",
+     "page": 4,
+     "concept_hash": "a0230c3fb1236f28",
+     "concept_version": 1
+    },
     "cn.pharm.lithium.renal-handling-dialyzability": {
      "title": "lithium(리튬) 약동학 — 콩팥이 내보내고 투석이 잘 뺀다",
-     "page": 4,
+     "page": 5,
      "concept_hash": "7c43935423b89e8e",
      "concept_version": 1
     },
     "cn.pharm.sodium-channel-blockade.qrs-widening": {
      "title": "빠른 나트륨통로 차단 — 0기가 늦어 QRS 가 넓어진다",
-     "page": 5,
+     "page": 6,
      "concept_hash": "b3b56c723c8e57ff",
      "concept_version": 1
     }
    },
    "drive": {
     "id": "1008BrKTmm_gZRRBxNP7FHHlrhUNSmMDL",
-    "md5": "cf1a00063a877c8cf7ac9f9a0ef7169f",
-    "version": 5,
-    "uploaded": "2026-12-12T20:33:40+09:00"
+    "md5": "2dd1035800381114c37585b327958000",
+    "version": 6,
+    "uploaded": "2026-12-19T09:56:08+09:00"
    },
    "archive": [
     "MedKOS_학습서_약리학_v1_2026-11-25.pdf",
     "MedKOS_학습서_약리학_v2_2026-11-26.pdf",
     "MedKOS_학습서_약리학_v3_2026-11-29.pdf",
     "MedKOS_학습서_약리학_v4_2026-12-01.pdf",
-    "MedKOS_학습서_약리학_v5_2026-12-12.pdf"
+    "MedKOS_학습서_약리학_v5_2026-12-12.pdf",
+    "MedKOS_학습서_약리학_v6_2026-12-19.pdf"
    ],
-   "changes": []
+   "changes": [
+    "새 단원: 생식샘 축 약물 — 되먹임을 풀거나, 걸거나, 건너뛴다"
+   ]
   },
   "병리학": {
    "hash": "553792a28ea247794cce",
@@ -3240,13 +3272,13 @@
  },
  "index": {
   "file": "MedKOS_학습서_전체목차.pdf",
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "0be92b08c2977352dda7bbbbb09b46d4",
+   "md5": "15f567f254d30aa8a917c204919c311f",
    "version": null,
-   "uploaded": "2026-12-18T10:02:32+09:00"
+   "uploaded": "2026-12-19T09:56:08+09:00"
   }
  },
- "updated": "2026-12-18"
+ "updated": "2026-12-19"
 }
