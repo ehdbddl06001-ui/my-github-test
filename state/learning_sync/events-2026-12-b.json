@@ -62,5 +62,6 @@
 {"kind":"view","what":"explanation","qid":"imaging-2026-1065","objective":null,"eid":"android-9buhos-mxucpm8r-gfso3","t":"2026-12-19T11:46:03.099Z","day":"2026-12-19","device":"android-9buhos"},
 {"kind":"answer","qid":"imaging-2026-1065","qver":1,"exam":"imaging","objective":null,"chosen":"C","correct":"C","ok":true,"chosenText":"Normal ECG","answerText":"Normal ECG","mode":"deck","track":"base","ms":92482,"eid":"android-9buhos-mxucpm8r-q5ubi","t":"2026-12-19T11:46:03.099Z","day":"2026-12-19","device":"android-9buhos"},
 {"kind":"answer","qid":"imaging-2026-1064","qver":1,"exam":"imaging","objective":null,"chosen":"B","correct":"B","ok":true,"chosenText":"경흉부 심초음파","answerText":"경흉부 심초음파","mode":"deck","track":"base","ms":40988,"eid":"android-9buhos-mxucrm1t-wetdp","t":"2026-12-19T11:47:36.161Z","day":"2026-12-19","device":"android-9buhos"},
-{"kind":"view","what":"explanation","qid":"imaging-2026-1064","objective":null,"eid":"android-9buhos-mxucrm1u-b49hw","t":"2026-12-19T11:47:36.162Z","day":"2026-12-19","device":"android-9buhos"}
+{"kind":"view","what":"explanation","qid":"imaging-2026-1064","objective":null,"eid":"android-9buhos-mxucrm1u-b49hw","t":"2026-12-19T11:47:36.162Z","day":"2026-12-19","device":"android-9buhos"},
+{"kind":"view","what":"note","objective":"cn.ortho.femoral-neck-fracture.arthroplasty-rationale","qid":null,"eid":"pc-haprn5-mxuloov1-fcs76","t":"2026-12-19T15:57:16.381Z","day":"2026-12-20","device":"pc-haprn5"}
 ]}
