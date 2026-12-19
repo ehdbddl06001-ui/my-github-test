@@ -809,7 +809,36 @@ var MEDKOS_INK = (function () {
     return null;
   }
 
-  const core = { W, pack, unpack, mergeDocs, sameDoc, emptyDoc, normDoc, countStrokes, seal, unseal, loginKey, snapOf, snapStale, changedParts, sigOf,
+  // 저장 형식은 그대로 두고 현재 판의 획만 화면 조각별로 찾는다. 확대·재배치 때 다시 만든다.
+  function strokeGrid(size, width, height, split, origin) {
+    const layers = [new Map(), new Map()];
+    const lastX = Math.ceil(width / size) - 1, lastY = Math.ceil(height / size) - 1;
+    function visit(st, fn) {
+      const o = origin(st.b), m = st.w + 12;
+      // 경계에 걸친 획은 양쪽에 넣는다. 종이 밖으로 삐져나간 좌표도 격자 안으로 제한한다.
+      const x0 = Math.max(0, Math.ceil((o.x + st.x0 - m) / size) - 1);
+      const x1 = Math.min(lastX, Math.floor((o.x + st.x1 + m) / size));
+      const y0 = Math.max(0, Math.ceil((o.y + st.y0 - m) / size) - 1);
+      const y1 = Math.min(lastY, Math.floor((o.y + st.y1 + m) / size));
+      const layer = layers[split && st.t ? 1 : 0];
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) fn(layer, x + "," + y);
+    }
+    function add(st) {
+      visit(st, (layer, key) => {
+        if (!layer.has(key)) layer.set(key, new Set());
+        layer.get(key).add(st);
+      });
+    }
+    function remove(st) {
+      visit(st, (layer, key) => {
+        const group = layer.get(key);
+        if (group && group.delete(st) && !group.size) layer.delete(key);
+      });
+    }
+    return { add, remove, get empty() { return !layers[0].size && !layers[1].size; }, get: (key, hl) => layers[hl ? 1 : 0].get(key) };
+  }
+
+  const core = { strokeGrid, W, pack, unpack, mergeDocs, sameDoc, emptyDoc, normDoc, countStrokes, seal, unseal, loginKey, snapOf, snapStale, changedParts, sigOf,
                  euroNew, euroStep, curveSamples, strokeSamples, ribbon, polyTurn, evenStroke, straightenH, hookTrim, loopShape, taperWs, histApply,
                  penPressure, rdp, detectShape, splitStrokeByCircle, splitStrokeByCapsule, segsNear, pickPrediction, pickPredictedChain, shouldSnapEnd,
                  pointInPoly, strokesInLasso, transformPts, isScribble, smoothStroke, COLORS, HLS, EURO, EURO_PEN, PT_GAP, TIP_AHEAD_MS, PRED_MAX, PRED_CHAIN_MAX };
@@ -1374,7 +1403,7 @@ var MEDKOS_INK = (function () {
       else if (tape) tape.classList.toggle("open");               // 30초 구술 체크의 답 — 톡 쳐서 열고 닫는다
       else if (cz) cz.classList.toggle("cz-open");                // 암기 가림막 — 가린 칸을 하나씩 연다
     });
-    UI.scroll.addEventListener("scroll", () => { UI.rc = null; schedule(ensureTiles); if (UI.sel && !UI.act) showSelBar(); }, { passive: true });
+    UI.scroll.addEventListener("scroll", () => { UI.rc = null; scheduleScroll(); }, { passive: true });
     // 도구줄이 줄바꿈되거나 안내 띠가 생겨 필기 창이 밀리면 자리 값을 버린다 — 이어 쓰는 동안에는 획마다 다시 재지 않으므로(RC_KEEP) 여기서 알아챈다
     if (window.ResizeObserver) {
       const dropRc = () => { UI.rc = null; };
@@ -1426,7 +1455,14 @@ var MEDKOS_INK = (function () {
     body.scrollTop = 0;
   }
   function closeDrawer() { if (UI.drawer) { UI.drawer.hidden = true; UI.drawer.querySelector(".ink-drawer-b").innerHTML = ""; } }
-  function schedule(fn) { cancelAnimationFrame(UI.raf); UI.raf = requestAnimationFrame(fn); }
+  function scheduleScroll() {
+    if (UI.raf) return;
+    UI.raf = requestAnimationFrame(() => {
+      UI.raf = 0;
+      ensureTiles(true);
+      if (UI.sel && !UI.act) showSelBar();
+    });
+  }
   function status(text, cls) {                                    // 같은 글이면 건드리지 않는다 — 획마다 불려도 배치를 다시 계산시키지 않게
     const el = document.getElementById("inkStatus"), c = "ink-st " + (cls || "");
     if (el && (UI.stTxt !== text || el.className !== c)) { UI.stTxt = text; el.textContent = text; el.className = c; }
@@ -1792,6 +1828,7 @@ var MEDKOS_INK = (function () {
     clearActive();
     const zb = UI.el.querySelector("[data-a=zreset]");
     if (zb) { const pct = Math.round((UI.zoom || 1) * 100); zb.hidden = Math.abs(pct - 100) < 2; zb.textContent = pct + "%"; }
+    UI.grid = UI.tileView = UI.tileWindow = null;
     if (resetTiles) { dropTiles(); UI.scroll.scrollTop = keepTop * UI.s; } else allTiles((t) => { t.stale = true; });
     sizeLive();
     ensureTiles();
@@ -1809,41 +1846,78 @@ var MEDKOS_INK = (function () {
     if (UI.sel && !UI.act) { drawSelection(); showSelBar(); }
   }
   function killTile(t) { t.c.width = t.c.height = 0; t.c.remove(); }
-  function dropTiles() { allTiles(killTile); UI.tiles.clear(); UI.htiles.clear(); }
-  function allTiles(fn) { UI.tiles.forEach(fn); UI.htiles.forEach(fn); }
-  // 형광펜 층(엔진 2) — 형광펜 획이 하나라도 있을 때만 조각을 만든다(없으면 메모리를 쓰지 않는다)
-  const useHl = () => eng2() && UI.hasHl;
-  function makeTile(map, parent, ix, iy, hl) {
-    const key = ix + "," + iy;
-    let t = map.get(key);
-    if (!t) {
-      const c = document.createElement("canvas");
-      c.className = "ink-tile";
-      c.style.left = ix * TPX + "px"; c.style.top = iy * TPX + "px"; c.style.width = c.style.height = TPX + "px";
-      const s = UI.s;
-      c.width = c.height = Math.max(1, Math.round(TPX * UI.q / s));
-      parent.appendChild(c);
-      t = { c, ix, iy, k: c.width / UI.TL, stale: true, hl: hl };
-      map.set(key, t);
-    }
-    if (t.stale) paintTile(t);
-    return t;
+  function dropTiles() {
+    allTiles(killTile); UI.tiles.clear(); UI.htiles.clear();
+    for (const cache of tileCache) { cache.forEach(killTile); cache.length = 0; }
+    UI.tileWindow = UI.grid = null;
+    if (UI.raf) { cancelAnimationFrame(UI.raf); UI.raf = 0; }
   }
-  // 보이는 곳(위아래로 한 줄 더)에만 조각을 둔다. 조각 = 화면 TPX 정사각, 화소는 TPX × 기기 배율 — 확대 배율과 무관하게 같은 메모리.
-  function ensureTiles() {
-    if (!UI.rec || UI.pinch) return;
-    const TL = UI.TL, s = UI.s, fr = UI.fit.getBoundingClientRect(), sr = UI.scroll.getBoundingClientRect();
-    const vx0 = (sr.left - fr.left) / s, vy0 = (sr.top - fr.top) / s, vx1 = vx0 + sr.width / s, vy1 = vy0 + sr.height / s;
-    const x0 = Math.max(0, Math.floor(vx0 / TL)), x1 = Math.min(Math.ceil(UI.SW / TL) - 1, Math.floor(vx1 / TL));
-    const y0 = Math.max(0, Math.floor(vy0 / TL) - 1), y1 = Math.min(Math.ceil(UI.sheetH / TL) - 1, Math.floor(vy1 / TL) + 1);
-    const hl = useHl();
-    [UI.tiles, UI.htiles].forEach((map) => map.forEach((t, k) => {
-      if (t.ix < x0 || t.ix > x1 || t.iy < y0 || t.iy > y1 || (t.hl && !hl)) { killTile(t); map.delete(k); }
-    }));
-    for (let iy = y0; iy <= y1; iy++) for (let ix = x0; ix <= x1; ix++) {
-      makeTile(UI.tiles, UI.layer, ix, iy, false);
-      if (hl) makeTile(UI.htiles, UI.hlLayer, ix, iy, true);
+  function allTiles(fn) { UI.tiles.forEach(fn); UI.htiles.forEach(fn); }
+  const useHl = () => eng2() && UI.hasHl;
+  // 위·아래 조각이 교체되는 프레임은 서로 다르다. 기존 한 화면 + 앞뒤 여유분의 최대 조각 수 안에서 재사용한다.
+  const tileCache = [[], []];
+  function syncLayer(map, parent, hl, win) {
+    const spare = tileCache[hl ? 1 : 0];
+    map.forEach((t, key) => {
+      if (t.ix < win.x0 || t.ix > win.x1 || t.iy < win.y0 || t.iy > win.y1 ||
+          (eng2() && !UI.grid.get(key, hl))) {
+        spare.push(t); map.delete(key);
+      }
+    });
+    for (let iy = win.y0; iy <= win.y1; iy++) for (let ix = win.x0; ix <= win.x1; ix++) {
+      const key = ix + "," + iy;
+      // 이전 엔진은 입력 중에도 조각에 바로 그린다. 새 엔진은 빈 곳에 그릴 때 활성 층이 있다.
+      if (eng2() && !UI.grid.get(key, hl)) continue;
+      let t = map.get(key);
+      if (!t) {
+        // 보이는 조각은 즉시, 진행 방향 앞뒤의 여유분은 프레임마다 하나씩 준비한다.
+        if ((iy < win.top || iy > win.bottom) && win.budget-- <= 0) {
+          win.pending = true; continue;
+        }
+        t = spare.pop();
+        if (!t) {
+          const c = document.createElement("canvas");
+          c.className = "ink-tile";
+          c.style.width = c.style.height = TPX + "px";
+          c.width = c.height = Math.max(1, Math.round(TPX * UI.q / UI.s));
+          parent.appendChild(c);
+          t = { c, k: c.width / UI.TL, hl };
+        }
+        t.c.hidden = false;
+        t.c.style.left = ix * TPX + "px"; t.c.style.top = iy * TPX + "px";
+        t.ix = ix; t.iy = iy; t.key = key; t.stale = true;
+        map.set(key, t);
+      }
+      if (t.stale) paintTile(t);
     }
+    const cap = Math.max(0, win.x1 - win.x0 + 1) * (Math.ceil(UI.tileView.height / TPX) + 3);
+    while (spare.length > Math.max(0, cap - map.size)) killTile(spare.pop());
+    spare.forEach(t => { if (!t.c.hidden) t.c.hidden = true; });
+  }
+  // 창과 종이 사이의 고정 간격은 배치 때 한 번만 잰다. 스크롤 중에는 이동량만 읽는다.
+  function ensureTiles(scrollOnly = false) {
+    if (!UI.rec || UI.pinch?.zoom) return;
+    if (!UI.grid) {
+      UI.grid = strokeGrid(UI.TL, UI.SW, UI.sheetH, eng2(), org);
+      Object.values(UI.rt).forEach(UI.grid.add);
+    }
+    if (eng2() && !UI.tiles.size && !UI.htiles.size && UI.grid.empty) return;
+    const sc = UI.scroll;
+    if (!UI.tileView) {
+      const fr = UI.fit.getBoundingClientRect(), sr = sc.getBoundingClientRect();
+      UI.tileView = { left: fr.left - sr.left + sc.scrollLeft, top: fr.top - sr.top + sc.scrollTop,
+                      width: sr.width, height: sr.height };
+    }
+    const v = UI.tileView, x = sc.scrollLeft - v.left, y = sc.scrollTop - v.top;
+    const x0 = Math.max(0, Math.floor(x / TPX)), x1 = Math.min(Math.ceil(UI.SW / UI.TL) - 1, Math.floor((x + v.width) / TPX));
+    const y0 = Math.max(0, Math.floor(y / TPX) - 1), y1 = Math.min(Math.ceil(UI.sheetH / UI.TL) - 1, Math.floor((y + v.height) / TPX) + 1);
+    const w = UI.tileWindow;
+    if (scrollOnly && w && !w.pending && x0 === w.x0 && x1 === w.x1 && y0 === w.y0 && y1 === w.y1) return;
+    UI.tileWindow = { x0, x1, y0, y1, top:Math.floor(y / TPX), bottom:Math.floor((y + v.height) / TPX),
+                      budget:scrollOnly ? 1 : Infinity };
+    syncLayer(UI.tiles, UI.layer, false, UI.tileWindow);
+    if (useHl() || UI.htiles.size) syncLayer(UI.htiles, UI.hlLayer, true, UI.tileWindow);
+    if (UI.tileWindow.pending) scheduleScroll();
   }
   const NOWHERE = { x: 0, y: 0, w: W, h: 0 };
   const org = (b) => UI.geo[b] || UI.geo[UI.first] || NOWHERE;                     // 이름이 사라진 덩이의 필기는 맨 위 덩이로
@@ -1864,13 +1938,11 @@ var MEDKOS_INK = (function () {
     const ctx = tileCtx(t), TL = UI.TL, X0 = t.ix * TL, Y0 = t.iy * TL;
     t.stale = false;
     ctx.clearRect(X0 - 1, Y0 - 1, TL + 2, TL + 2);
-    const split = useHl();                                        // 형광펜 층이 있으면 형광펜은 그 층에만, 펜은 펜 층에만
-    Object.keys(UI.rt).forEach((sid) => {
-      const st = UI.rt[sid];
-      if (hiddenBlock(st.b) || veiled(sid) || (UI.selHide && UI.selHide.has(sid))) return;
-      if (split ? !!st.t !== !!t.hl : t.hl) return;
-      const o = org(st.b), m = st.w + 12;
-      if (o.y + st.y1 + m < Y0 || o.y + st.y0 - m > Y0 + TL || o.x + st.x1 + m < X0 || o.x + st.x0 - m > X0 + TL) return;
+    const strokes = UI.grid?.get(t.key, t.hl);
+    if (!strokes) return;
+    strokes.forEach((st) => {
+      if (veiled(st.id) || UI.selHide?.has(st.id) || hiddenBlock(st.b)) return;
+      const o = org(st.b);
       drawStroke(ctx, st, o.x, o.y);
     });
   }
@@ -1968,12 +2040,19 @@ var MEDKOS_INK = (function () {
   }
   // 획 하나를 그릴 준비 — 형광펜 층 · 코넬 여백이 필요한지도 여기서 안다
   function addRt(sid, s) {
+    if (UI.rt[sid]) removeRt(sid);
     const r = UI.rt[sid] = runtime(sid, s);
+    if (UI.grid) UI.grid.add(r);
     if (r.t) UI.hasHl = true;
     if (r.b === "m") UI.hasM = true;
     return r;
   }
+  function removeRt(sid) {
+    if (UI.grid && UI.rt[sid]) UI.grid.remove(UI.rt[sid]);
+    delete UI.rt[sid];
+  }
   function rebuildRuntime() {
+    UI.grid = UI.tileWindow = null;
     UI.rt = {}; UI.hasHl = false; UI.hasM = false;
     Object.keys(UI.rec.doc.s).forEach((sid) => addRt(sid, UI.rec.doc.s[sid]));
   }
@@ -2782,13 +2861,14 @@ var MEDKOS_INK = (function () {
   function stampStroke(st) {
     if (!st || hiddenBlock(st.b) || veiled(st.id)) return;
     const map = st.t && useHl() ? UI.htiles : UI.tiles;
-    if (st.t && useHl() && !UI.htiles.size) { ensureTiles(); return; }
     const o = org(st.b), m = (st.w || 16) + 12, TL = UI.TL;
     const x0 = o.x + st.x0 - m, x1 = o.x + st.x1 + m, y0 = o.y + st.y0 - m, y1 = o.y + st.y1 + m;
     map.forEach((t) => {
       if (t.ix * TL > x1 || (t.ix + 1) * TL < x0 || t.iy * TL > y1 || (t.iy + 1) * TL < y0 || t.stale) return;
       drawStroke(tileCtx(t), st, o.x, o.y);
     });
+    // 새 획이 전까지 비었던 조각에 닿으면 그 조각만 채운다. 이미 찍힌 획을 거듭 칠하지 않는다.
+    ensureTiles();
   }
   function commitStroke(a, repaint) {
     const st = a.st, sid = newId();
@@ -2860,7 +2940,7 @@ var MEDKOS_INK = (function () {
       if (!s) return;
       if (st) staleFor(st);
       ops.push({ put: s, was: sid });
-      delete UI.rec.doc.s[sid]; delete UI.rt[sid];
+      delete UI.rec.doc.s[sid]; removeRt(sid);
       UI.rec.doc.g[sid] = now;
     });
     if (!ops.length) return;
@@ -2922,8 +3002,8 @@ var MEDKOS_INK = (function () {
         const orig = UI.rec.doc.s[sid];
         if (!orig) return;
         staleFor(st);
-        if (UI.eraseAdded.has(sid)) { UI.eraseAdded.delete(sid); delete UI.rec.doc.s[sid]; delete UI.rt[sid]; }
-        else { UI.eraseOrig[sid] = orig; delete UI.rec.doc.s[sid]; delete UI.rt[sid]; UI.rec.doc.g[sid] = new Date().toISOString(); }
+        if (UI.eraseAdded.has(sid)) { UI.eraseAdded.delete(sid); delete UI.rec.doc.s[sid]; removeRt(sid); }
+        else { UI.eraseOrig[sid] = orig; delete UI.rec.doc.s[sid]; removeRt(sid); UI.rec.doc.g[sid] = new Date().toISOString(); }
         pieces.forEach((pts) => {
           const nid = newId();
           UI.rec.doc.s[nid] = { c: orig.c, w: orig.w, t: orig.t, b: orig.b, d: pack(pts) };
@@ -2940,7 +3020,7 @@ var MEDKOS_INK = (function () {
             if (!orig) break;
             staleFor(st);
             UI.eraseOrig[sid] = orig;
-            delete UI.rec.doc.s[sid]; delete UI.rt[sid];
+            delete UI.rec.doc.s[sid]; removeRt(sid);
             UI.rec.doc.g[sid] = new Date().toISOString();
             hit = true; UI.erased = true;
             break;
@@ -3093,7 +3173,7 @@ var MEDKOS_INK = (function () {
       if (!dup) {
         staleFor(st);
         ops.push({ put: orig, was: sid });
-        delete UI.rec.doc.s[sid]; delete UI.rt[sid];
+        delete UI.rec.doc.s[sid]; removeRt(sid);
         UI.rec.doc.g[sid] = now;
       }
       UI.rec.doc.s[nsid] = { c: newColor || orig.c, w: nw, t: orig.t, b: nb, d };
@@ -3135,13 +3215,13 @@ var MEDKOS_INK = (function () {
         if (op.batch.length !== inv.batch.length) { rebuildRuntime(); allTiles((t) => { t.stale = true; }); }
         else for (let i = 0; i < op.batch.length; i++) {
           const sub = op.batch[i], rsub = inv.batch[inv.batch.length - 1 - i];
-          if (sub.add) delete UI.rt[sub.add];
+          if (sub.add) removeRt(sub.add);
           else if (sub.put && rsub && rsub.add) {
             addRt(rsub.add, sub.put); UI.mine[rsub.add] = 1; staleFor(UI.rt[rsub.add]);
             if (sub.was) remap(sub.was, rsub.add);
           }
         }
-      } else if (op.add) delete UI.rt[op.add];
+      } else if (op.add) removeRt(op.add);
       else {                                                      // 묘비가 있으니 새 id 로 되살린다
         addRt(inv.add, op.put); UI.mine[inv.add] = 1; staleFor(UI.rt[inv.add]);
         // 더미에 남은 걸음이 옛 id 를 가리키면 새 id 로 바꾼다 — 「썼다 → 지웠다 → 되돌리기 두 번」에서 되살린 획이 남지 않게
@@ -3224,6 +3304,7 @@ var MEDKOS_INK = (function () {
   // 지금 연 필기를 저장하고 손에서 놓는다(화면은 그대로) — 닫기 · 다음 문항이 함께 쓴다.
   async function leave() {
     if (!UI.rec) return;
+    UI.stopGlide?.();
     if (UI.eraseRaf) { cancelAnimationFrame(UI.eraseRaf); UI.eraseRaf = 0; }
     await flushLocal();
     const rec = UI.rec;
@@ -3240,8 +3321,7 @@ var MEDKOS_INK = (function () {
       b.textContent = conceptLabel(cid);
       b.classList.toggle("has", hasCopy(cid));
     });
-    const sh = document.getElementById("inkShelf");
-    if (sh && !sh.classList.contains("hidden")) renderShelf();
+    shelf?.refresh();
     try { document.dispatchEvent(new CustomEvent("medkos:ink")); } catch (e) { /* 곁 화면의 필기 단추만 늦게 바뀐다 */ }
   }
   async function close() {
@@ -3441,7 +3521,7 @@ var MEDKOS_INK = (function () {
      (기초 정리본은 새로 틀린 문항의 기초 뿌리에서 생기므로 처음에는 거의 비어 있다). 학문 → 책은 books_config.yaml 의 disciplines 와 같아야 한다. */
   const DISC = {"physiology": "생리학", "pathology": "병리학", "pharmacology": "약리학", "biochemistry": "생화학·유전", "genetics": "생화학·유전", "microbiology": "미생물학", "immunology": "면역학", "anatomy": "해부·조직·발생", "histology": "해부·조직·발생", "embryology": "해부·조직·발생"};
   const BASIC_BOOKS = Object.keys(DISC).map((k) => DISC[k]).filter((b, i, l) => l.indexOf(b) === i);
-  const SHELF = { open: {}, q: "", mode: "" };
+  let shelf;
   function shelfRows() {
     const all = window.MEDKOS_CONCEPTS || {}, idx = loadIdx(), sx = loadSnapIdx(), rem = NET.remote.concept || {};
     return Object.keys(all).map((id) => {
@@ -3450,69 +3530,17 @@ var MEDKOS_INK = (function () {
                disc: DISC[c.discipline] || "", basic: c.layer === "basic" };
     });
   }
-  function showShelf(mode) {
-    SHELF.mode = mode === "basic" ? "basic" : "";
-    let el = document.getElementById("inkShelf");
-    if (!el) {
-      el = document.createElement("div");
-      el.id = "inkShelf"; el.className = "ink-list ink-shelf hidden";
-      el.innerHTML = `<section class="card"><h2><span id="inkShelfTitle">학습서 필기</span> <span id="inkShelfCount" class="muted"></span></h2>
-        <p class="muted small" id="inkShelfNote"></p>
-        <div class="row"><button data-a="back">← 돌아가기</button>
-          <button data-a="mode" id="inkShelfMode"></button>
-          <button data-a="all" title="필기가 있는 문항 · 정리본 전부">✍ 필기 모음</button>
-          <input id="inkShelfQ" type="search" placeholder="제목으로 찾기" autocomplete="off" /></div>
-        <div id="inkShelfBody"></div></section>`;
-      document.body.appendChild(el);
-      el.addEventListener("click", (e) => {
-        const b = e.target.closest("button");
-        if (!b) return;
-        if (b.getAttribute("data-a") === "back") return el.classList.add("hidden");
-        if (b.getAttribute("data-a") === "all") return showAll();
-        if (b.getAttribute("data-a") === "mode") { SHELF.mode = SHELF.mode === "basic" ? "" : "basic"; return renderShelf(); }
-        if (b.hasAttribute("data-open")) {
-          const grp = b.closest("details");
-          const list = [].map.call((grp || el).querySelectorAll("button[data-open]"), (x) => x.getAttribute("data-open"));
-          open("concept", b.getAttribute("data-open"), { list });
-        }
-      });
-      el.addEventListener("toggle", (e) => { const d = e.target; if (d && d.hasAttribute && d.hasAttribute("data-book")) SHELF.open[d.getAttribute("data-book")] = d.open; }, true);
-      el.querySelector("#inkShelfQ").addEventListener("input", (e) => { SHELF.q = e.target.value.trim().toLowerCase(); renderShelf(); });
-    }
-    el.classList.remove("hidden");
-    renderShelf();
+  function showShelf(mode, initial = false) {
+    if (HOST) return;
+    if (!shelf) shelf = MEDKOS_BOOKS.create({
+      rows:shelfRows, disciplines:BASIC_BOOKS, esc, showAll,
+      write:(id,list) => open("concept", id, {list}),
+    });
+    shelf.show(mode, initial);
     const before = JSON.stringify(NET.remote.concept || {});
-    refreshRemote("concept").then((files) => { if (JSON.stringify(files) !== before && !el.classList.contains("hidden")) renderShelf(); });
-  }
-  function renderShelf() {
-    const basic = SHELF.mode === "basic";
-    const rows = shelfRows().filter((r) => !basic || r.disc);
-    document.getElementById("inkShelfTitle").textContent = basic ? "기초의학 학습서" : "학습서 필기";
-    document.getElementById("inkShelfMode").textContent = basic ? "📖 전체 학습서" : "🧬 기초의학만";
-    document.getElementById("inkShelfNote").textContent = basic
-      ? "학문별 책 일곱 권입니다. 기초 정리본은 새로 틀린 문항의 「기초 뿌리」에서 생겨 여기에 쌓이고, 임상 책에 실린 기초 성격 단원은 그 책 이름과 함께 보입니다."
-      : "정리본은 늘 최신판으로 열리고, 필기는 그 위에 그대로 남습니다. 필기한 뒤에 고쳐진 정리본에는 「고쳐짐」이 붙고, 열면 무엇이 바뀌었는지 알려 줍니다.";
-    document.getElementById("inkShelfCount").textContent = basic
-      ? `(기초 정리본 ${rows.filter((r) => r.basic).length}개 · 임상 책에 실린 기초 단원 ${rows.filter((r) => !r.basic).length}개)` : `(정리본 ${rows.length}개)`;
-    const show = rows.filter((r) => !SHELF.q || (r.c.title + " " + (r.c.condition || "") + " " + r.book).toLowerCase().indexOf(SHELF.q) >= 0);
-    const by = {};
-    show.forEach((r) => { const k = basic ? r.disc : r.book; (by[k] = by[k] || []).push(r); });
-    if (basic && !SHELF.q) BASIC_BOOKS.forEach((bk) => { by[bk] = by[bk] || []; });      // 빈 책도 보인다
-    const names = basic ? BASIC_BOOKS.filter((bk) => by[bk]) : Object.keys(by).sort((a, b) => a.localeCompare(b, "ko"));
-    document.getElementById("inkShelfBody").innerHTML = names.length ? names.map((bk) => {
-      if (!by[bk].length) return `<details data-book="${esc(bk)}"><summary>${esc(bk)} <span class="muted small">아직 없음</span></summary>`
-        + `<p class="muted small">이 학문의 기초 정리본이 아직 없습니다 — 문항을 풀다 틀리면 그 밑의 기전이 여기에 쌓입니다.</p></details>`;
-      // 책 안에서는 기본틀(해리슨 서술 순서 — 정리본의 order)대로. PDF 학습서의 차례와 같은 순서다. 자리가 없는 것은 뒤에 제목순.
-      const ord = (r) => (Number.isInteger(r.c.order) ? r.c.order : 1e9);
-      const rs = by[bk].sort((a, b) => ord(a) - ord(b) || String(a.c.title).localeCompare(String(b.c.title), "ko"));
-      const s = rs.filter((r) => r.stale).length;
-      return `<details data-book="${esc(bk)}"${SHELF.q || basic || SHELF.open[bk] ? " open" : ""}><summary>${esc(bk)} <span class="muted small">${rs.length}개`
-        + (s ? ` · 고쳐짐 ${s}` : "") + `</span></summary>`
-        + rs.map((r) => `<div class="w"><div class="wmeta"><b>${esc(r.c.title)}</b>${r.stale ? `<span class="ink-badge">고쳐짐</span>` : ""}</div>
-          <div class="whead muted">${basic ? esc(r.basic ? "기초 정리본" : "임상 책: " + r.book) + " · " : ""}${esc(r.c.objectiveKind || "")} · ${esc(verText(r.c.version || 1, r.c.updated))}</div>
-          <button data-open="${esc(r.id)}" class="ink-open-btn${r.n || r.cloud ? " has" : ""}">✍ 열기${r.n ? ` (${r.n}획)` : r.cloud ? " ☁" : ""}</button></div>`).join("")
-        + `</details>`;
-    }).join("") : `<p class="muted">${SHELF.q ? "조건에 맞는 정리본이 없습니다." : "정리본을 불러오지 못했습니다."}</p>`;
+    refreshRemote("concept").then(files => {
+      if (JSON.stringify(files) !== before) shelf.refresh();
+    });
   }
   // 문항 화면의 「✍ 펜으로 풀기」 · 첫 화면의 「✍ 필기 모음」 — 앱 껍데기(index.html)를 건드리지 않고 여기서 끼운다.
   function addButtons() {
@@ -3551,8 +3579,8 @@ var MEDKOS_INK = (function () {
     const view = HOST ? "" : new URLSearchParams(location.search).get("view");
     const note = view === "shelf" && new URLSearchParams(location.search).get("note");
     if (note && typeof LEARN === "object" && LEARN.concept(note)) open("concept",note);
-    else if (view === "shelf" || view === "ink") showShelf();
-    if (view === "basic") showShelf("basic");
+    else if (view === "shelf" || view === "ink") showShelf("shelf", true);
+    if (view === "basic") showShelf("basic", true);
     if (view === "ink") showAll();
   } catch (e) { /* 주소를 못 읽으면 그냥 둔다 */ }
 

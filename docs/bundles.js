@@ -262,6 +262,25 @@ var MEDKOS_LAZY = (function () {
       el.appendChild(b);
     }
   }
+  // 첫 방문에는 차례와 막 연 정리본을 서비스 워커가 설치되기 전에 읽었을 수 있다.
+  // 이때 본 자료만 다시 요청해서 같은 오프라인 캐시에 넣는다. 아직 열지 않은 본문은 받지 않는다.
+  var firstPage = typeof navigator === "object" && navigator.serviceWorker && !navigator.serviceWorker.controller;
+  function keepShelf() {
+    if (!firstPage || !canFill() || !man().concepts) return;
+    firstPage = false;
+    var sw = navigator.serviceWorker;
+    function cacheOpened() {
+      var books = man().concepts;
+      var entries = (books.head || []).concat(Object.keys(books.body || {}).filter(function (k) { return isLoaded(k) || pending[k]; }).map(entry));
+      var urls = ["q/manifest.js"].concat(entries.filter(Boolean).map(absUrl));
+      urls.forEach(function (url) {
+        if (new URL(url, location.href).origin !== location.origin) return;
+        fetch(url).then(function (r) { return r.arrayBuffer(); }).catch(function () {});
+      });
+    }
+    if (sw.controller) cacheOpened();
+    else sw.addEventListener("controllerchange", cacheOpened, {once:true});
+  }
   function idle(fn) { if (typeof requestIdleCallback === "function") requestIdleCallback(fn, { timeout: 10000 }); else setTimeout(fn, 500); }
   if (typeof window === "object" && window.addEventListener) {
     window.addEventListener("load", function () { setTimeout(function () { idle(function () { fill(false); }); }, 4000); });
@@ -273,6 +292,6 @@ var MEDKOS_LAZY = (function () {
     isLoaded: isLoaded, ready: ready, readyQ: readyQ, ensureQ: ensureQ, ensureDoc: ensureDoc, prefetch: prefetch,
     conceptReady: conceptReady, ensureConcept: ensureConcept, waitConcept: waitConcept, waitBox: waitBox,
     onBody: function (fn) { if (typeof fn === "function") hooks.push(fn); },
-    fill: fill, fillState: function () { return FILL; }, missing: missing,
+    keepShelf: keepShelf, fill: fill, fillState: function () { return FILL; }, missing: missing,
   };
 })();
