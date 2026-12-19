@@ -279,7 +279,7 @@ function solvedIds() {
 // 왜: 복습 일정(틀린 다음 날 · 그 뒤 7일)은 계산되고 있었지만 개념 복습 화면에서 하나씩 눌러야만 나와서
 // 예정 74개가 전부 밀리고(중앙값 37일) 끝난 것이 0이었다. 종목 선택과 무관하게 전부 모은다 — 다시 풀 문항이
 // 대부분 변형 문제라 종목에 묶으면 빠진다. 오래 밀린 것부터.
-function dueList() {
+function dueList(questions) {
   if (typeof LEARN !== "object" || !LEARN.dueKeys || !LEARN.pickRetest || !LEARN.schedule) return [];
   let keys, sc;
   try { sc = LEARN.schedule(); keys = LEARN.dueKeys(); } catch (e) { return []; }
@@ -293,7 +293,10 @@ function dueList() {
       let p = null;
       try { p = LEARN.pickRetest(k); } catch (e) { p = null; }
       const q = p ? byId[p.type === "variant" ? p.v.id : p.id] : null;
-      if (q && !seen.has(q.id)) { seen.add(q.id); out.push(q); }
+      if (q && !seen.has(q.id)) {
+        seen.add(q.id); out.push(q);
+        if (questions) questions.set(k,q);
+      }
     });
   return out;
 }
@@ -794,7 +797,7 @@ function trackLists(list, solved, k0) {
 function trackedDeck(solved) { return trackLists(currentList(), solved, 0); }
 // 한 문항을 채점할 때마다 — 가중치가 방금 바뀌었으니 아직 안 푼 뒷부분을 다시 엮는다(이미 답한 문항 · 지금 문항은 그대로)
 function reorderRest() {
-  if (deck.bridge) return;
+  if (deck.bridge || deck.shortReview || deck.retest) return;
   if (!TRACK_MODES.includes($("mode").value)) return;
   let from = pos + 1;
   answers.forEach((a, i) => { if (a != null && i + 1 > from) from = i + 1; });
@@ -806,7 +809,7 @@ function reorderRest() {
 // 이 문항이 어느 칸에서 나왔나 — 두 칸 덱은 엮을 때 정한 칸, 최신 세트 · 안 푼 문항(과목 돌림 · 가중 없음)은 기본 칸,
 // 다시 풀기 · 골라 풀기는 칸 없음(첫 풀이 비교에 섞지 않는다)
 function trackOf(q) {
-  if (deck.bridge) return null;
+  if (deck.bridge || deck.shortReview || deck.retest) return null;
   if (deckTrack[q.id]) return deckTrack[q.id];
   return BALANCED_MODES.includes($("mode").value) ? "base" : null;
 }
@@ -2141,6 +2144,7 @@ function pauseQuiz() {
   saveProgress();
   hide($("quiz"));
   show($("setup"));
+  refreshQuickReview();
   onModeChange();               // 방금 푼 문항이 「안 푼 문항」 수에서 빠지게
   refreshResume();
 }
@@ -2310,7 +2314,13 @@ function closeZoom() {
 
 // ── 진행 저장/복원(localStorage) ─────────────────────────────
 function saveProgress() {
+  if (deck.retest) return; // 복습 카드 한 문항은 진행 중인 시험·짧은 복습과 별개다.
   try {
+    if (deck.shortReview) {
+      sessionStorage.setItem(SHORT_KEY,JSON.stringify({day:todayStr(),ids:deck.map(q => q.id),
+        versions:deck.map(shortVersion),answers,pos}));
+      return;
+    }
     const progress = {
       bridge: deck.bridge && deck.bridge.anchor, bridgeSignature: deck.signature,
       exam: exam(), decks: SEL.slice(), mode: $("mode").value, subject: $("subject").value,
@@ -2324,6 +2334,12 @@ function loadProgress() {
     .sort((a,b) => b.at.localeCompare(a.at))[0]?.value;
 }
 function clearProgress() {
+  if (deck.retest) return;
+  if (deck.shortReview) {
+    try { sessionStorage.removeItem(SHORT_KEY); } catch (_) {}
+    refreshQuickReview();
+    return;
+  }
   MEDKOS_SESSIONS.put(MEDKOS_SESSIONS.slot({bridge:deck.bridge,exam:exam()}),null);
   refreshResume();
 }
@@ -2386,6 +2402,8 @@ function finish() {
   clearProgress();
   hide($("quiz"));
   show($("result"));
+  $("quickAgain").hidden = !(deck.shortReview || deck.retest);
+  $("todayAgainBtn").hidden = !$("quickAgain").hidden;
   renderSummary();
   window.scrollTo(0, 0);
 }
@@ -2535,14 +2553,14 @@ async function openCauseStudy(route,q) {
   function unavailable() { line("p","문항 본문을 불러올 수 없습니다. 연결을 확인하세요."); }
 }
 
-function openSingleQuestion(id) {
+function openSingleQuestion(id, retest = false) {
   // 고른 종목에서 먼저 찾는다 — 목록에서 연 문항 때문에 고른 종목이 바뀌지 않게
   const order = SEL.concat(DECK_ORDER.filter((d) => !has(d)));
   for (const e of order) {
     const q = DECKS[e].find((x) => x.id === id);
     if (!q) continue;
-    if (!has(e)) { setSel([e]); onExamChange(); }
-    deck = [q]; pos = 0; correctCnt = 0; sessionWrong = []; answers = [];
+    if (!retest && !has(e)) { setSel([e]); onExamChange(); }
+    deck = [q]; deck.retest = retest; pos = 0; correctCnt = 0; sessionWrong = []; answers = [];
     ["setup", "result", "wrongbook", "review", "analytics"].forEach((s) => { if ($(s)) hide($(s)); });
     show($("quiz"));
     renderQuestion();
@@ -2564,13 +2582,14 @@ function updateReviewBadge() {
   const tb = $("tabReviewN");                       // 좁은 화면 아래 탭의 배지
   if (tb) { tb.textContent = n > 99 ? "99+" : String(n); tb.classList.toggle("hidden", !n); }
   // 첫 화면 맨 위의 「오늘 다시 풀 것 N개 풀기」 — 예정일이 된 것이 있을 때만 보인다
-  const d = $("dueStartBtn");
+  const d = $("dueStartBtn"), questions = new Map();
   if (d) {
     let m = 0;
-    try { m = dueList().length; } catch (e) { m = 0; }
+    try { if (n) m = dueList(questions).length; } catch (e) { m = 0; }
     d.textContent = `복습만 풀기 (${m})`;
     d.classList.toggle("hidden", !m);
   }
+  refreshQuickReview(d ? questions : null);
 }
 function conceptTransferHtml(c) {
   const basic = c.layer === "basic", rows = (basic ? c.supportsByTopic : c.crossTransfer) || [];
@@ -2597,11 +2616,96 @@ function conceptTransferHtml(c) {
   return `<section class="cn-transfer"><h3>관련도·기초 기전으로 이어지는 다른 과목</h3>` + body + "</section>";
 }
 
+/* <short-review> — 예정일이 된 목표만 쓴다. 서로 다른 이유를 한 번씩 고르고 나머지는 원래 우선순위로 채운다. */
+function shortReview(rows, questions) {
+  const picks = [], seen = new Set();
+  function add(match) {
+    if (picks.length >= 3) return;
+    const row = rows.find(r => r.due && match(r) && questions.has(r.s.key) && !seen.has(questions.get(r.s.key).id));
+    if (!row) return;
+    const q = questions.get(row.s.key);
+    seen.add(q.id);
+    picks.push({row,q});
+  }
+  add(r => r.s.reReviewReason);
+  add(r => r.s.confWrong && r.s.status !== "done");
+  add(r => r.days >= 30);
+  add(r => r.repeat);
+  for (let i=0; i<3; i++) add(() => true);
+  return picks;
+}
+function shortVersion(q) {
+  return q.qversion || (q.isVariant && q.created) || 1;
+}
+function validShortReview(saved, day, byId) {
+  if (!saved || saved.day !== day || !Array.isArray(saved.ids) || !saved.ids.length || saved.ids.length > 3 ||
+      new Set(saved.ids).size !== saved.ids.length || !Number.isInteger(saved.pos) || saved.pos < 0 || saved.pos >= saved.ids.length ||
+      !Array.isArray(saved.versions) || !Array.isArray(saved.answers) || saved.answers.length > saved.ids.length) return false;
+  return saved.ids.every((id,i) => {
+    const q = byId.get(id), a = saved.answers[i];
+    return q && shortVersion(q) === saved.versions[i] &&
+      (a == null || (Number.isInteger(a) && a >= 0 && a < (q.options?.length || 5)));
+  });
+}
+/* </short-review> */
+
+// 짧은 복습은 같은 탭에서만 이어 풀고, 종목별로 동기화하는 긴 세션을 덮어쓰지 않는다.
+const SHORT_KEY = "medkos_short_review";
+function shortPlan(questions) {
+  let saved;
+  try { saved = JSON.parse(sessionStorage.getItem(SHORT_KEY)); } catch (_) {}
+  if (saved) {
+    const byId = new Map([...KMLE,...USMLE,...IMAGING,...VARIANT].map(q => [q.id,q]));
+    if (validShortReview(saved,todayStr(),byId)) return {saved, list:saved.ids.map(id => byId.get(id))};
+    try { sessionStorage.removeItem(SHORT_KEY); } catch (_) {}
+  }
+  const rows = LEARN.recallList();
+  if (!rows.some(r => r.due)) return {list:[]};
+  if (!questions) { questions = new Map(); dueList(questions); }
+  const picks = shortReview(rows,questions);
+  return {list:picks.map(p => p.q), picks};
+}
+function refreshQuickReview(questions) {
+  const home = $("quickHome"), panel = $("quickPlan");
+  if (!home || !panel) return;
+  const plan = shortPlan(questions), count = plan.list.length;
+  const rows = LEARN.recallList(), due = rows.filter(r => r.due).length;
+  const pending = rows.filter(r => r.s.status !== "done" && (r.marked || r.repeat)).length;
+  home.hidden = !count && !pending && !due;
+  panel.hidden = !count;
+  $("quickList").textContent = due ? "오늘 복습 " + due + "개" : pending ? "다시 볼 개념 " + pending + "개" : "개념 복습";
+  const label = plan.saved ? "이어서 풀기 " + (plan.saved.pos+1) + "/" + count : count + "문항 먼저 풀기";
+  for (const b of document.querySelectorAll("[data-short-review]")) {
+    b.textContent = label;
+    b.hidden = !count;
+    b.onclick = beginShortReview;
+  }
+  if (count) {
+    const reasons = (plan.picks || []).map(({row:r}) => r.s.reReviewReason ? "내용 변경" :
+      r.s.confWrong && r.s.status !== "done" ? "확신한 오답" : r.days >= 30 ? "30일 이상 밀림" :
+      r.repeat ? "다시 확인" : "복습일 도래");
+    panel.querySelector("p").textContent = plan.saved ? "이 탭에서 풀던 문항이 있습니다." :
+      "선정 이유 · " + [...new Set(reasons)].join(" · ");
+  }
+}
+function beginShortReview() {
+  const {saved,list} = shortPlan();
+  if (!list.length) { renderReview(); return; }
+  deck = list;
+  deck.shortReview = true;
+  deckTrack = {};
+  hide($("review"));
+  if (saved) { restoreDeck(saved); window.scrollTo(0,0); }
+  else beginDeck();
+}
+
 function renderReview(openConcept) {
   ["setup", "quiz", "result", "wrongbook", "analytics"].forEach((s) => { if ($(s)) hide($(s)); });
   show($("review"));
   if (typeof LEARN !== "object") { $("rvList").textContent = "학습 흐름 스크립트를 불러오지 못했습니다."; return; }
-  LEARN.renderReviewList($("rvList"), "all");
+  $("rvConcept").hidden = !openConcept;
+  if (!openConcept) $("rvConcept").replaceChildren();
+  LEARN.renderReviewList($("rvList"));
   if (openConcept) {
     const box = $("rvConcept");
     LEARN.renderConcept(box, openConcept, null, null);
@@ -3064,8 +3168,9 @@ function init() {
     }
   });
   renderStoreWarn();
+  $("quickList").onclick = $("quickAgain").onclick = () => renderReview();
   if ($("reviewOpenBtn")) $("reviewOpenBtn").onclick = () => renderReview();
-  if ($("rvBackBtn")) $("rvBackBtn").onclick = () => { hide($("review")); show($("setup")); onModeChange(); updateReviewBadge(); };
+  if ($("rvBackBtn")) $("rvBackBtn").onclick = showHome;
   if ($("analyticsOpenBtn")) $("analyticsOpenBtn").onclick = () => renderAnalytics();
   if ($("anBackBtn")) $("anBackBtn").onclick = () => { hide($("analytics")); show($("setup")); onModeChange(); };
   updateReviewBadge();
@@ -3082,10 +3187,11 @@ function init() {
   }).catch(() => {});
   if (qp.bridge && bridgeEnabled()) startBridgeQuiz(qp.bridge);
   else if (qp.cluster) startClusterReview(qp.cluster);
-  else if (qp.q) openSingleQuestion(qp.q);
+  else if (qp.q) openSingleQuestion(qp.q, qp.view === "review");
   else if (qp.concept) renderReview(qp.concept);
   else if (qp.view === "wrong") renderWrongbook();      // 홈 화면 바로가기 「오답노트 필기」
   else if (qp.view === "analytics") renderAnalytics();
+  else if (qp.view === "review") renderReview();
   else if (qp.start) startQuiz();
 }
 

@@ -68,6 +68,55 @@ TODAY = block("today-session")
 ALL = block("subject-balance") + "\n" + block("weak-track") + "\n" + TODAY
 
 
+class ShortReview(unittest.TestCase):
+    def test_due_reasons_with_unique_existing_questions(self):
+        learn = (ROOT / "docs/learn.js").read_text(encoding="utf-8")
+        recall = learn[learn.index("/* <recall-list>"):learn.index("/* </recall-list>")]
+        out = need(run_js(recall + block("short-review") + """
+const states = {};
+for (const [key,data] of Object.entries({
+  changed:{reReviewReason:'updated'}, sure:{confWrong:1}, late:{}, twice:{wrongs:2},
+  flagged:{flags:{confused:true}}, later:{later:true}, finished:{status:'done',confWrong:1},
+  future:{followFails:1}, absent:{reReviewReason:'new'}
+})) states[key]={key,status:'need',priority:0,...data};
+const plans={changed:{due:'2026-04-10'},sure:{due:'2026-04-10'}, late:{due:'2026-03-11'},
+  twice:{due:'2026-04-09'},future:{due:'2026-04-11'},absent:{due:'2026-04-01'}};
+const before=JSON.stringify([states,plans]), rows=recallRows(states,plans,'2026-04-10');
+const qs=new Map(['changed','sure','late','twice','future'].map(k=>[k,{id:k}]));
+const pick=()=>shortReview(rows,qs).map(p=>p.q.id);
+const picks=pick();
+qs.set('late',qs.get('sure'));
+const noDup=pick();
+qs.delete('changed');qs.delete('twice');
+console.log(JSON.stringify({picks,noDup,few:pick(),marked:rows.filter(r=>r.marked).map(r=>r.s.key).sort(),
+  repeat:rows.filter(r=>r.repeat).map(r=>r.s.key).sort(),unchanged:before===JSON.stringify([states,plans])}));
+"""))
+        self.assertEqual(out, dict(picks=["changed", "sure", "late"], noDup=["changed", "sure", "twice"],
+                                   few=["sure"], marked=["flagged", "later"], repeat=["future", "sure", "twice"],
+                                   unchanged=True))
+
+    def test_pause_resume_and_progress_isolation(self):
+        code = (block("short-review") +
+                APP[APP.index("function reorderRest("):APP.index("function trackStatsText(")] +
+                APP[APP.index("function saveProgress("):APP.index("function refreshResume(")])
+        out = need(run_js(code + """
+const day='2026-03-08',todayStr=()=>day, SHORT_KEY='test',refreshQuickReview=()=>{};
+const byId=new Map([['a',{id:'a'}],['b',{id:'b',qversion:2}]]);
+let deck=[...byId.values()],answers=[0],pos=1,sessionStorage=new Map();
+sessionStorage.setItem=sessionStorage.set;sessionStorage.removeItem=sessionStorage.delete;
+deck.shortReview=true;
+reorderRest(); saveProgress();
+const saved=JSON.parse(sessionStorage.get(SHORT_KEY));
+const ok=record=>!!validShortReview({...saved,...record},day,byId);
+clearProgress();
+deck=[byId.get('a')];deck.retest=true;
+saveProgress();clearProgress();
+console.log(JSON.stringify([ok({}),ok({day:'2026-03-07'}),ok({ids:['a','gone']}),ok({pos:2}),
+  ok({versions:[1,1]}),ok({ids:['a','a'],versions:[1,1]}),ok({answers:[-1]}),sessionStorage.size,trackOf(deck[0])]));
+"""))
+        self.assertEqual(out, [True, False, False, False, False, False, False, 0, None])
+
+
 class Wiring(unittest.TestCase):
     """node 없이도 보는 것 — 덩이는 DOM 을 쓰지 않는다 · 고정값 · 카드 연결."""
 

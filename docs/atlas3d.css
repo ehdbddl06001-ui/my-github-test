@@ -701,3 +701,14 @@ body #imagingTwin{max-width:1488px;width:calc(100% - 32px);margin:12px auto 2px;
   background:var(--study-ink);border:3px solid var(--study-deep);border-radius:50%;
   box-shadow:0 0 0 3px color-mix(in srgb,var(--study-ink) 58%,transparent);
 }
+.at-view-tools{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:space-between;align-items:start}
+.at-view-tools #anatomy-tools{flex:1 1 42%}
+.at-view-tools .view-speed{margin-left:auto}
+.at-title-row .howto[open]{order:3;flex-basis:100%}
+.at-title-wrap{max-width:100%}
+.at-title-row details.howto{flex-grow:0}
+#imagingTwin{margin-top:0}
+@media(max-width:720px){
+  .at-view-tools:has(#heart-surface:not([hidden])) #anatomy-tools{flex-basis:100%}
+  .at-view-tools:has(#heart-surface:not([hidden])) .view-speed{order:-1}
+}

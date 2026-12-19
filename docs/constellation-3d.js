@@ -179,10 +179,20 @@ var MEDKOS_CZ3D = (function () {
     function label(text, x, y, size, bold, alpha, color, center, force) {
       ctx.font = (bold ? "600 " : "") + size + "px " + font;
       var w = ctx.measureText(text).width, x0 = center ? x - w / 2 : x, y0 = y - size * 0.62, k, b;
+      if (center) {
+        // 좁은 화면의 양 끝에서 과목명이 잘리지 않게 위치를 맞춘 뒤 겹침을 검사한다.
+        if (x < 0 || x > W || y < 0 || y > H || w > W - 12) return;
+        x0 = Math.max(6, Math.min(W - w - 6, x0));
+        x = x0 + w / 2;
+      }
       if (!center && x >= 0 && x <= W && x0 + w > W - 5) {
         if (x - w > 22) x0 = x = x - w - 22;
         else if (force) { x0 = x = Math.max(5, W - w - 5); y += size + 7; y0 += size + 7; }
         else return;
+      }
+      if (center || force && y >= 0 && y <= H) {
+        y = Math.max(size, Math.min(H - size, y));
+        y0 = y - size * 0.62;
       }
       if (!force) {
         for (k = 0; k < boxes.length; k++) {

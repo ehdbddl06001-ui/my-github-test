@@ -826,7 +826,7 @@
       (ST.path && ST.path.transfer && ST.sel === ST.path.from ? "&transfer=" + encodeURIComponent(ST.path.to) : "");
     try { history.replaceState(null, "", location.pathname + location.search + h); } catch (e) { /* file:// */ }
   }
-  var hud = document.getElementById("czHud"), HUD_HELP = "끌기 회전 · 휠/두 손가락 확대 · Shift+끌기 이동 · 두 번 누르면 그 점으로";
+  var hud = document.getElementById("czHud"), HUD_HELP = "점을 눌러 연결 보기";
   var tip = document.getElementById("czTip");
   function onHover(i, p) {
     if (!hud) return;
@@ -858,7 +858,8 @@
     var lab = document.getElementById("czLab");
     if (lab.open) lab.close();
     bridgeLab.hidden = scope !== "research";
-    document.getElementById("czTools").hidden = scope !== "research";
+    toolsToggle.hidden = scope !== "research";
+    if (toolsToggle.hidden) showTools(false);
     ST.expand = scope === "research" && expand;
     ST.principle = false;
     ST.mode = "sky"; ST.center = ST.sel = ST.topic = ST.ask = ST.q = "";
@@ -889,9 +890,21 @@
     M.nodes.forEach(function (n) { if (n.topic && n.kind !== "lens") c[n.topic] = (c[n.topic] || 0) + 1; });
     return Object.keys(c).sort(function (a, b) { return c[b] - c[a] || (a < b ? -1 : 1); }).map(function (t) { return [t, c[t]]; });
   }
+  var toolsToggle = document.getElementById("czToolsToggle"), researchPanel = document.getElementById("czResearchPanel");
+  function showTools(open) {
+    toolsToggle.setAttribute("aria-expanded", String(open));
+    researchPanel.hidden = !open;
+    if (open) requestAnimationFrame(paintYears);
+    else { stopTime(); setCross(false); }
+  }
+  toolsToggle.onclick = function () { showTools(researchPanel.hidden); };
+  document.getElementById("czToExtras").onclick = function () {
+    var target = document.querySelector(".cz-extras summary");
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:"center"});
+  };
   function commandLabel(label) {
-    var split = label.indexOf(" ");
-    return label.slice(0, split) + '<span class="cz-caption">' + label.slice(split) + '</span>';
+    return esc(label.slice(label.indexOf(" ") + 1));
   }
   var designs = { all:"전체", guideline:"가이드라인", meta:"메타/체계적고찰", rct:"RCT", cohort:"코호트", preclinical:"기초/전임상", review:"종설", other:"미분류" };
   function renderBar() {
@@ -911,14 +924,12 @@
     if (study) {
       html += '<button type="button" class="cz-tog" data-tog="wrong" aria-pressed="' + ST.wrong + '">' +
         commandLabel("🔥 오답·복습 지도") + ' <span class="cz-n">' + WZ.weak.length + "</span></button>";
-    } else {
-      html += '<button type="button" class="cz-tog" data-tog="isolated" title="고립 논문 포함" aria-pressed="' + ST.isolated + '">' +
-        commandLabel("🌐 고립 논문 포함") + '</button>';
     }
-    html += '<button type="button" class="cz-tog" data-tog="night" aria-pressed="' + ST.night + '">' + commandLabel("🌃 다크 스튜디오") + '</button>' +
-      '<button type="button" class="cz-tog" data-tog="drawer" aria-expanded="' + ST.drawer + '" aria-controls="czDrawer">' + commandLabel("🎛 필터") +
-      (ST.topic || ST.star || ST.mine || ST.core || ST.design !== "all" || KIND_ORDER.some(function (k) { return !ST.kinds[k]; }) ? " •" : "") + '</button></div>';
+    html += '<button type="button" class="cz-tog" data-tog="drawer" aria-expanded="' + ST.drawer + '" aria-controls="czDrawer">' + commandLabel("🎛 필터") +
+      (ST.topic || ST.star || ST.mine || ST.core || ST.isolated || ST.design !== "all" || KIND_ORDER.some(function (k) { return !ST.kinds[k]; }) ? " •" : "") + '</button></div>';
     html += '<div id="czDrawer" class="cz-drawer"' + (ST.drawer ? "" : " hidden") + '><div class="cz-row">';
+    html += '<button type="button" class="cz-tog" data-tog="night" aria-pressed="' + ST.night + '">다크 스튜디오</button>';
+    if (!study) html += '<button type="button" class="cz-tog" data-tog="isolated" aria-pressed="' + ST.isolated + '">고립 논문 포함</button>';
     html += '<select id="czTopic" aria-label="주제"><option value="">주제 전체</option>';
     topics().forEach(function (t) { html += '<option value="' + esc(t[0]) + '"' + (ST.topic === t[0] ? " selected" : "") + ">" + esc(t[0]) + " (" + t[1] + ")</option>"; });
     html += '</select><button type="button" class="cz-tog" data-tog="star" aria-pressed="' + ST.star + '">⭐ 랜드마크만</button>';
@@ -1096,6 +1107,7 @@
     var when = all ? "전체" : ST.year + "년까지";
     slider.setAttribute("aria-valuetext", when);
     document.getElementById("czWhen").textContent = when;
+    toolsToggle.textContent = all ? "연구 도구" : "연구 도구 · " + when;
     var shown = M.nodes.filter(function (n,i) { return n.kind === "paper" && view.isOn(i); });
     var cohort = all ? shown : shown.filter(function (n) { return n.year === ST.year; });
     document.getElementById("czNew").textContent = "표시 " + shown.length + "편 · " +

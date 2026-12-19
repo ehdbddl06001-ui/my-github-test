@@ -234,11 +234,15 @@
     scene.add(blenderGroup);
 
     var controls = new THREE.OrbitControls(camera, cv);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.12;
+    // 손의 이동량을 바로 반영한다. 느린 프레임에서 이전 각도가 다음 입력까지 밀리지 않게 한다.
+    var speed = MEDKOS_VIEW_CONTROLS;
+    controls.enableDamping = false;
     controls.screenSpacePanning = true;
-    controls.rotateSpeed = 0.85;
-    controls.zoomSpeed = 1.1;
+    controls.minDistance = 5;
+    function setSpeed() {
+      controls.rotateSpeed = speed.current().rotate * (cv.clientHeight || S.vh) / (2 * Math.PI);
+      controls.zoomSpeed = speed.current().pinch;
+    }
     controls.enableZoom = false;   // 휠은 아래 onWheel 이 맡는다(두 손가락 벌리기 확대는 아래 touches 가 맡음)
     if (THREE.TOUCH) controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
 
@@ -275,6 +279,7 @@
     function resize() {
       var w = container.clientWidth || 300, h = container.clientHeight || 300;
       S.vw = w; S.vh = h;
+      setSpeed();
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
@@ -335,7 +340,10 @@
       S.dirty = true;
     }
 
+    var previews = [];
     function clearScene() {
+      previews.forEach(function (part) { part.preview.dispose(); });
+      previews = [];
       S.path = null; S.pathStep = null; S.pathPoint = null; S.exterior = false;
       exitBlenderModel();
       clearMarkers();
@@ -475,6 +483,8 @@
         }
         root.add(m);
         S.meshes.push(m);
+        // 혈관·신경과 얇은 구조는 작은 가지까지 그대로 둔다.
+        if (S.data.unit === 'mm' && ['bone','muscle','organ'].includes(p.cls) && r[3] >= 1200) cachePreview(m);
         S.byId[p.id] = m;
         if (p.sid) (S.bySid[p.sid] = S.bySid[p.sid] || []).push(m);
         return m;
@@ -1036,10 +1046,28 @@
       var p = m.userData.part;
       return { partId: p.id, sid: p.sid || null, ko: p.ko || null, en: p.en, cls: p.cls, side: p.side || null, fma: p.fma || null };
     }
-    var down = null;
-    function onDown(e) { controls.enableZoom = e.pointerType === 'touch'; down = { x: e.clientX, y: e.clientY, t: performance.now(), type: e.pointerType }; tip.style.display = 'none'; }
+    var down = null, fingers = new Set(), moving = false, settle = 0;
+    function motion() {
+      moving = true;
+      clearTimeout(settle);
+      settle = 0;
+    }
+    function onDown(e) {
+      hoverReq = null;
+      controls.maxDistance = camera.far * 0.85;
+      if (e.pointerType === 'touch') fingers.add(e.pointerId);
+      controls.enableZoom = fingers.size > 0;
+      down = fingers.size > 1 ? null : { x:e.clientX, y:e.clientY, t:performance.now(), id:e.pointerId };
+      tip.style.display = 'none';
+    }
+    function releasePointer(e) {
+      fingers.delete(e.pointerId);
+      controls.enableZoom = fingers.size > 0;
+    }
+    function cancelPointer(e) { releasePointer(e); down = null; }
     function onUp(e) {
-      if (!down) return;
+      releasePointer(e);
+      if (!down || e.pointerId !== down.id) return;
       var moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
       var quick = performance.now() - down.t < 600;
       down = null;
@@ -1093,11 +1121,12 @@
       e.preventDefault();
       var k = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1;
       var dy = e.deltaY * k, dx = e.deltaX * k;
-      if (e.ctrlKey || e.metaKey || S.wheel === 'zoom') { zoomBy(Math.pow(1.0015, dy)); return; }
+      if (e.ctrlKey || e.metaKey || S.wheel === 'zoom') { zoomBy(1 / speed.wheel(e)); return; }
       if (e.shiftKey && !dx) { dx = dy; dy = 0; }
       panBy(dx * 0.0011, -dy * 0.0011);
     }
     function panBy(fx, fy) {
+      motion();
       var dist = camera.position.distanceTo(controls.target);
       var h = 2 * dist * Math.tan(camera.fov * Math.PI / 360);
       var right = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 0);
@@ -1109,7 +1138,9 @@
     }
     function zoomBy(f) {
       var d = camera.position.clone().sub(controls.target).multiplyScalar(f);
-      if (d.length() < 5) return;
+      if (!(f > 0) || !Number.isFinite(f) || f === 1) return;
+      d.clampLength(5, camera.far * 0.85);
+      motion();
       S.tween = null; S.autoFit = false;
       camera.position.copy(controls.target).add(d);
       controls.update(); S.dirty = true;
@@ -1123,13 +1154,14 @@
       var k = e.key, st = e.shiftKey ? 0.25 : 0.08;
       if (k === 'ArrowUp') panBy(0, st); else if (k === 'ArrowDown') panBy(0, -st);
       else if (k === 'ArrowLeft') panBy(-st, 0); else if (k === 'ArrowRight') panBy(st, 0);
-      else if (k === '+' || k === '=') zoomBy(0.8); else if (k === '-' || k === '_') zoomBy(1.25);
+      else if (k === '+' || k === '=') zoomBy(1 / speed.wheel({deltaY:-100})); else if (k === '-' || k === '_') zoomBy(1 / speed.wheel({deltaY:100}));
       else return;
       e.preventDefault();
     }
     var hoverReq = null;
     function onMove(e) {
-      if (e.pointerType !== 'mouse' || down) return;
+      if (down || fingers.size) { motion(); return; }
+      if (e.pointerType !== 'mouse') return;
       hoverReq = { x: e.clientX, y: e.clientY };
     }
     function onLeave() {
@@ -1165,6 +1197,8 @@
     cv.addEventListener('keydown', onKey);
     cv.addEventListener('pointerenter', function () { try { cv.focus({ preventScroll: true }); } catch (e) {} });
     cv.addEventListener('pointerup', onUp);
+    cv.addEventListener('pointercancel', cancelPointer);
+    cv.addEventListener('lostpointercapture', cancelPointer);
     cv.addEventListener('pointermove', onMove);
     cv.addEventListener('pointerleave', onLeave);
     controls.addEventListener('change', function () { S.dirty = true; });
@@ -3302,6 +3336,55 @@
     }
 
     // ── 그리기 ───────────────────────────────────────────────
+    // 넓게 보는 동안만 한 화면 픽셀 정도로 겹치는 꼭짓점을 묶는다.
+    // 원래 정점과 법선을 공유하며 부품마다 별도의 인덱스만 보관한다.
+    function cachePreview(m) {
+      var g = m.geometry, pos = g.attributes.position.array, idx = g.index.array;
+      var cell = Math.min(3.5, g.boundingSphere.radius / 10);
+      if (!(cell > 0)) return;
+      var bins = new Map(), remap = new Uint32Array(pos.length / 3);
+      for (var i = 0; i < remap.length; i++) {
+        var x = Math.floor(pos[3*i] / cell), y = Math.floor(pos[3*i+1] / cell), z = Math.floor(pos[3*i+2] / cell);
+        var k = (x * 2048 + y) * 2048 + z;
+        if (!bins.has(k)) bins.set(k, i);
+        remap[i] = bins.get(k);
+      }
+      var reduced = new idx.constructor(idx.length), n = 0;
+      for (var j = 0; j < idx.length; j += 3) {
+        var a = remap[idx[j]], b = remap[idx[j+1]], c = remap[idx[j+2]];
+        if (a === b || b === c || a === c) continue;
+        reduced[n++] = a; reduced[n++] = b; reduced[n++] = c;
+      }
+      if (n < 120 || n > 0.85 * idx.length) return;
+      var preview = new THREE.BufferGeometry();
+      preview.setAttribute('position', g.attributes.position);
+      preview.setAttribute('normal', g.attributes.normal);
+      preview.setIndex(new THREE.BufferAttribute(reduced.slice(0, n), 1));
+      preview.boundingSphere = g.boundingSphere;
+      previews.push({ mesh:m, full:g, preview:preview, cell:cell });
+    }
+    function drawScene() {
+      var detail = Math.min(window.devicePixelRatio || 1, 2);
+      var ratio = moving ? Math.min(detail, 1) : detail;
+      if (renderer.getPixelRatio() !== ratio) renderer.setPixelRatio(ratio);
+      if (!moving) { renderer.render(scene, camera); return; }
+      if (!settle) settle = setTimeout(function () { moving = false; S.dirty = true; }, 150);
+      var tissue = tissueOn.value;
+      // 가까이 확대했거나 병변·수술·경로를 보는 동안은 원본 모형만 쓴다.
+      var mm = camera.position.distanceTo(controls.target) * 2 * Math.tan(camera.fov * Math.PI / 360) / S.vh;
+      var simplify = !S.blenderActive && !S.lesionMode && !S.path && !S.slice.axis && !S.clip;
+      try {
+        tissueOn.value = 0;
+        if (simplify) previews.forEach(function (p) {
+          if (p.mesh.visible && p.mesh !== S.sel && !S.hl.has(p.mesh) && p.cell <= mm) p.mesh.geometry = p.preview;
+        });
+        renderer.render(scene, camera);
+      } finally {
+        // 선택·거리·병변 위치 계산에는 언제나 원본만 노출한다.
+        if (simplify) previews.forEach(function (p) { p.mesh.geometry = p.full; });
+        tissueOn.value = tissue;
+      }
+    }
     var lastFrameT = performance.now();
     var rotVec = new THREE.Vector3(), _pulsePt = new THREE.Vector3();
     function loop() {
@@ -3360,7 +3443,7 @@
       }
       if (S.dirty) {
         S.dirty = false;
-        renderer.render(scene, camera);
+        drawScene();
         placeLabels();
       }
     }
@@ -3744,6 +3827,7 @@
       unhideAll: function () { S.hidden = new Set(); S.hideStack = []; S.iso = null; refresh(); },
       onVisChange: function (fn) { onVisChange = fn; S.visSig = ''; refresh(); },
       zoomBy: zoomBy,
+      setSpeed: setSpeed,
       /** 0 = 보이는 모형의 맨 아래, 1 = 맨 위 — 회전 중심을 그 높이로 옮긴다 */
       setHeight: function (t) {
         var b = visBox(); if (b.isEmpty()) return;
@@ -3791,6 +3875,9 @@
         if (ro) ro.disconnect(); else window.removeEventListener('resize', resize);
         cv.removeEventListener('pointerdown', onDown);
         cv.removeEventListener('pointerup', onUp);
+        cv.removeEventListener('pointercancel', cancelPointer);
+        cv.removeEventListener('lostpointercapture', cancelPointer);
+        clearTimeout(settle);
         cv.removeEventListener('pointermove', onMove);
         cv.removeEventListener('pointerleave', onLeave);
         cv.removeEventListener('dblclick', onDbl);

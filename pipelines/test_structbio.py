@@ -968,6 +968,54 @@ class JsCores(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         return json.loads(r.stdout)
 
+    def test_shared_view_speed_and_zoom_anchor(self):
+        src = (DOCS / "studio-motion.js").read_text(encoding="utf-8")
+        out = self._node("""
+const storage=new Map(),localStorage={getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)};
+function Option(name,value){this.value=value}
+""" + src + """
+const C=MEDKOS_VIEW_CONTROLS, values=[], select={add:o=>values.push(o.value)};
+C.bind(select);
+const normal=select.value, angles=[],wheel=[];
+for(const mode of values){
+  select.value=mode; select.onchange();
+  angles.push(C.current().rotate*100);
+  wheel.push(C.wheel({deltaY:-100}));
+}
+const cam={zoom:1,pan:[8,7]};
+C.zoomAt(cam,C.wheel({deltaY:-3,deltaMode:1}),20,25);
+const dx=(cam.pan[0]-20)/cam.zoom,dy=(cam.pan[1]-25)/cam.zoom;
+C.zoomAt(cam,C.wheel({deltaY:96}),20,25);
+const restored={zoom:cam.zoom,x:cam.pan[0],y:cam.pan[1]};
+C.zoomAt(cam,500,0,0); const max=cam.zoom;
+C.zoomAt(cam,0.0001,0,0);
+console.log(JSON.stringify({normal,angles,wheel,dx,dy,restored,max,min:cam.zoom,
+ saved:storage.get("medkos_view_speed"),bounded:C.wheel({deltaY:-1,deltaMode:2})===C.wheel({deltaY:-1e5})}));
+""")
+        self.assertEqual((out["normal"], out["saved"]), ("normal", "fast"))
+        self.assertTrue(out["angles"][0] < out["angles"][1] < out["angles"][2])
+        self.assertAlmostEqual(out["angles"][1], 1.4)
+        self.assertTrue(1 < out["wheel"][0] < out["wheel"][1] < out["wheel"][2])
+        self.assertAlmostEqual(out["dx"], -12)
+        self.assertAlmostEqual(out["dy"], -18)
+        for k, v in dict(zoom=1, x=8, y=7).items():
+            self.assertAlmostEqual(out["restored"][k], v)
+        self.assertEqual([out["bounded"], out["max"], out["min"]], [True, 8, 0.4])
+
+    def test_studio_before_optional_tools(self):
+        for page, stage, extras in [
+            ("atlas3d", "atlas", ["imagingTwin"]),
+            ("structbio", "sbRoot", ["variantLab"]),
+            ("constellation", "czCanvas", ["evidenceDesk", "blankMap", "czBridgeLab"])
+        ]:
+            html = (DOCS / (page + ".html")).read_text(encoding="utf-8")
+            for extra in extras:
+                self.assertLess(html.index(f'id="{stage}"'), html.index(f'id="{extra}"'))
+            if page != "constellation":
+                self.assertLess(html.index("studio-motion.js?"), html.index(page + "-app.js?"))
+            else:
+                self.assertIn('id="czResearchPanel" hidden', html)
+
     def test_channel_pins(self):
         pins = self.run_core("""
 const model={seq:'AG',source:'afdb',plddt:[48,81],domains:[{domain:'pore',start:2,end:2}]};

@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>MedKOS 지식 성좌</title>
-<script src="theme.js?v=111"></script>
-<link rel="stylesheet" href="style.css?v=111" />
-<link rel="stylesheet" href="constellation.css?v=111" />
+<script src="theme.js?v=112"></script>
+<link rel="stylesheet" href="style.css?v=112" />
+<link rel="stylesheet" href="constellation.css?v=112" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -15,8 +15,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
-<link rel="stylesheet" href="design.css?v=111" />
-<script src="design.js?v=111" defer></script>
+<link rel="stylesheet" href="design.css?v=112" />
+<script src="design.js?v=112" defer></script>
 </head>
 <body>
 <nav class="nav" aria-label="주 메뉴">
@@ -44,42 +44,37 @@
         수학 추론을 켜면 여섯 렌즈로 마인드맵을 펼치고 점선으로 표시한 가설과 내 추론 가지를 볼 수 있습니다.</p>
       <p class="sub">원리·구조 거리에서는 과목을 넘어 현재 보이는 연결을 따라 노드가 모입니다. 가까운 다른 과목의 카드를 고르면 두 카드 사이의 연결을 확인할 수 있습니다. 정량 원리 다리는 용어가 제안하는 모델링 관점이며 점선으로 표시합니다.</p>
       <p class="sub">다장기 의학 군집에서 렌즈를 고르면 그 축으로 이동합니다. 노드가 겹치면 ‘간격’을 눌러 연결된 자료만 펼쳐 보세요. 정리본에서 ‘과목 간 학습 전달 경로’를 고르면 직접 연결이나 공통 기초·논문을 거치는 길이 빛납니다.</p>
-      <p class="sub">연대기에서 발행 연도 상한을 조절합니다. 자동 재생은 논문이나 연결이 추가되는 해로 이동합니다. 막대 높이는 전체 논문 수의 제곱근에 비례하며, 발행연도 미상 논문은 전체 연도에서만 보입니다. 별은 랜드마크를 뜻합니다.
+      <p class="sub">연구 도구에서 근거 바구니와 연대기를 열 수 있습니다. 그래프 아래에는 논문 비교, 지식 빈칸 지도, 연구 공백 분석이 있습니다. 연대기에서 발행 연도 상한을 조절합니다. 자동 재생은 논문이나 연결이 추가되는 해로 이동합니다. 막대 높이는 전체 논문 수의 제곱근에 비례하며, 발행연도 미상 논문은 전체 연도에서만 보입니다. 별은 랜드마크를 뜻합니다.
         근거 수준 필터는 논문에 명시된 설계 문구로 좁힙니다. 교차 분야 탐색에서 두 과목의 사실 연결을 비교할 수 있습니다.</p>
       <p class="sub">임상 추론 랩은 가상 값으로 두 검사의 결과와 결정 임계치를 비교합니다. 카드를 두 개 이상 담으면 바구니에서 연구 브리핑을 복사할 수 있습니다.</p>
-      <p class="sub">끌어서 회전하고 휠이나 두 손가락으로 확대합니다. Shift와 함께 끌면 이동합니다. / 로 검색하고 필터에서 종류와 주제를 고릅니다.</p>
+      <p class="sub">끌어서 회전하고 휠이나 두 손가락으로 확대합니다. Shift와 함께 끌면 이동합니다. 점을 두 번 누르면 그 점으로 이동합니다. / 로 검색하고 필터에서 종류와 주제를 고릅니다.</p>
     </details>
   </div>
 </header>
 
-<details id="evidenceDesk" class="card evidence-desk">
-  <summary>논문 비교 · 상충 근거 후보</summary>
-  <div>성좌 자료를 불러오는 중…</div>
-</details>
-<details class="blank-map card" id="blankMap">
-  <summary>🗺 지식 빈칸 지도</summary>
-  <div id="blankRows" tabindex="0" role="region" aria-label="과목별 단원 분석"></div>
-</details>
 <main class="cz-wrap" id="czRoot">
   <div class="cz-spaces" id="czSpaces">
     <div class="cz-switch" role="group" aria-label="공간">
-      <button type="button" data-scope="research" aria-pressed="true">🔬 의학 · 연구 지식망</button>
-      <button type="button" data-scope="study" aria-pressed="false">🎯 내 공부 · 시험 복습</button>
+      <button type="button" data-scope="research" aria-pressed="true">의학 · 연구</button>
+      <button type="button" data-scope="study" aria-pressed="false">내 공부 · 복습</button>
     </div>
     <div class="cz-switch" id="czLayers" role="group" aria-label="연구 범위">
-      <button type="button" data-layer="verified" aria-pressed="true">📌 확정 근거만</button>
-      <button type="button" data-layer="principle" aria-pressed="false" title="사실 연결에 정량·생물물리 용어 가설만 추가">📐 정량 원리 다리</button>
-      <button type="button" data-layer="expand" aria-pressed="false">🧭 수학 추론 · 가설 확장</button>
+      <button type="button" data-layer="verified" aria-pressed="true">확정 근거만</button>
+      <button type="button" data-layer="principle" aria-pressed="false" title="사실 연결에 정량·생물물리 용어 가설만 추가">정량 원리 가설</button>
+      <button type="button" data-layer="expand" aria-pressed="false">수학 추론 · 가설</button>
     </div>
-    <div class="cz-tools" id="czTools">
-      <button type="button" class="cz-btn" id="czCrossBtn" aria-controls="czCross" aria-expanded="false">🔀 교차 분야 탐색</button>
-      <button type="button" class="cz-btn" id="czLabBtn" aria-haspopup="dialog">⚖️ 임상 추론 랩</button>
-    </div>
-    <button id="czBasketBtn" class="cz-btn" type="button" aria-haspopup="dialog">🧺 근거 바구니 <span id="czCount">0</span></button>
+    <button id="czToolsToggle" type="button" class="cz-btn" aria-expanded="false" aria-controls="czResearchPanel">연구 도구</button>
   </div>
   <div class="cz-bar" id="czBar"></div>
+  <div id="czResearchPanel" hidden>
+    <div class="cz-tools" id="czTools">
+      <button type="button" class="cz-btn" id="czCrossBtn" aria-controls="czCross" aria-expanded="false">교차 분야 탐색</button>
+      <button type="button" class="cz-btn" id="czLabBtn" aria-haspopup="dialog">임상 추론 랩</button>
+      <button id="czBasketBtn" class="cz-btn" type="button" aria-haspopup="dialog">근거 바구니 <span id="czCount">0</span></button>
+      <button class="cz-btn" type="button" id="czToExtras">추가 분석 ↓</button>
+    </div>
   <section class="cz-time" id="czTime" aria-label="의학 근거 연대기">
-    <label for="czYear">⏳ 근거 연대기 <output id="czWhen" for="czYear">전체</output></label>
+    <label for="czYear">근거 연대기 <output id="czWhen" for="czYear">전체</output></label>
     <div class="cz-scrub">
       <span id="czMin"></span>
       <div><canvas id="czBars" aria-hidden="true"></canvas><input id="czYear" type="range" step="1" aria-label="논문 발행 연도 상한"></div>
@@ -89,18 +84,7 @@
     <button id="czPlay" type="button">▶ 시간 흐름 재생</button>
     <button id="czAllYears" type="button">전체 연도</button>
   </section>
-  <details class="cz-bridge" id="czBridgeLab">
-    <summary>논문 중점 브리지 · 연구 공백</summary>
-    <p class="cz-meta">전체 연도에서 두 편을 고르거나 아래 쌍을 선택하세요. 점수는 유사도와 연결 거리를 반영한 탐색 우선순위입니다.</p>
-    <div class="cz-row">
-      <select class="cz-q" id="czPaperA" aria-label="첫 논문"></select>
-      <select class="cz-q" id="czPaperC" aria-label="둘째 논문"></select>
-      <button type="button">연결 살펴보기</button>
-    </div>
-    <p id="czBridgeMsg" role="status"></p>
-    <label><input type="checkbox" id="czBridgeOnly"> 타과목 교차만</label>
-    <div id="czBridgeList"></div>
-  </details>
+  </div>
   <section id="czCross" aria-label="교차 분야 탐색" hidden>
     <div class="cz-cross-pick">
       <strong>🔀 교차 분야 탐색</strong>
@@ -199,23 +183,45 @@
     <div class="cz-hud" id="czHud" aria-hidden="true"></div>
   </div>
   <aside class="cz-side" id="czSide" aria-live="polite"></aside>
+  <section class="cz-extras" aria-label="추가 분석">
+<details id="evidenceDesk" class="card evidence-desk">
+  <summary>논문 비교 · 상충 근거 후보</summary>
+  <div>성좌 자료를 불러오는 중…</div>
+</details>
+<details class="blank-map card" id="blankMap">
+  <summary>지식 빈칸 지도</summary>
+  <div id="blankRows" tabindex="0" role="region" aria-label="과목별 단원 분석"></div>
+</details>
+  <details class="cz-bridge" id="czBridgeLab">
+    <summary>논문 중점 브리지 · 연구 공백</summary>
+    <p class="cz-meta">전체 연도에서 두 편을 고르거나 아래 쌍을 선택하세요. 점수는 유사도와 연결 거리를 반영한 탐색 우선순위입니다.</p>
+    <div class="cz-row">
+      <select class="cz-q" id="czPaperA" aria-label="첫 논문"></select>
+      <select class="cz-q" id="czPaperC" aria-label="둘째 논문"></select>
+      <button type="button">연결 살펴보기</button>
+    </div>
+    <p id="czBridgeMsg" role="status"></p>
+    <label><input type="checkbox" id="czBridgeOnly"> 타과목 교차만</label>
+    <div id="czBridgeList"></div>
+  </details>
+  </section>
 </main>
 
 <script src="constellation.js"></script>
-<script src="analytics.js?v=111"></script>
+<script src="analytics.js?v=112"></script>
 <script src="evidence-audit.js"></script>
-<script src="learn-store.js?v=111"></script>
-<script src="synckey.js?v=111"></script>
-<script src="sessions.js?v=111"></script>
-<script src="tracks-sync.js?v=111"></script>
-<script src="studio-motion.js?v=111"></script>
-<script src="constellation-3d.js?v=111"></script>
-<script src="constellation-research.js?v=111"></script>
-<script src="constellation-layout.js?v=111"></script>
-<script src="research-basket.js?v=111"></script>
-<script src="features.js?v=111"></script>
-<script src="constellation-bayes.js?v=111"></script>
-<script src="constellation-app.js?v=111"></script>
-<script src="pwa.js?v=111"></script>
+<script src="learn-store.js?v=112"></script>
+<script src="synckey.js?v=112"></script>
+<script src="sessions.js?v=112"></script>
+<script src="tracks-sync.js?v=112"></script>
+<script src="studio-motion.js?v=112"></script>
+<script src="constellation-3d.js?v=112"></script>
+<script src="constellation-research.js?v=112"></script>
+<script src="constellation-layout.js?v=112"></script>
+<script src="research-basket.js?v=112"></script>
+<script src="features.js?v=112"></script>
+<script src="constellation-bayes.js?v=112"></script>
+<script src="constellation-app.js?v=112"></script>
+<script src="pwa.js?v=112"></script>
 </body>
 </html>

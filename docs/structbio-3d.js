@@ -699,9 +699,11 @@ var MEDKOS_SB3D = (function () {
     opts = opts || {};
     var ctx = canvas.getContext("2d");
     var host = canvas.parentElement, COL = readColors(host);
+    var speed = MEDKOS_VIEW_CONTROLS;
     var spin = studioMotion(function (x, y) {
+      moving();
       cam.q = qNorm(qMul(qMul(qAxis([0, 1, 0], x), qAxis([1, 0, 0], y)), cam.q));
-    }, draw);
+    }, draw, 65);
     var tween = null, ruler = null, pocket = new Set();
     var TBL = {};                               // 밑색 키 → 명암 표(처음 쓸 때 만든다 · 테마가 바뀌면 비운다)
     var probe = document.createElement("span");
@@ -729,12 +731,35 @@ var MEDKOS_SB3D = (function () {
       rebuild();
       reset();
     }
+    var full, preview, activeShape;
+    function useShape(shape) {
+      if (shape === activeShape) return;
+      activeShape = shape;
+      ({NV,VP,VSD,VH,VI,VX,VY,VS,VD,VOK,LX,LY,RX,RY,NP,PA,PT,PN,PO,PD,PG,VG,ord} = shape);
+    }
     function rebuild() {                        // 단면 · 조각 · 맞춤 크기를 다시 만든다(자료나 숨김이 바뀔 때만)
-      var n = D.n, i, k;
+      var n = D.n, i;
       thin = new Uint8Array(n); wide = new Uint8Array(n); lowN = 0;
       if (D.plddt) for (i = 0; i < n; i++) if (D.plddt[i] != null && D.plddt[i] < 50) { thin[i] = 1; lowN++; }
       hidden = lowHide && lowN && n - lowN >= 2 ? thin : null;
       var per = n > 900 ? 4 : n > 400 ? 6 : 8;  // 잔기당 토막 — 큰 단백질은 줄인다
+      // 같은 Cα, 가려진 잔기, 끊어진 사슬과 비교 구조를 유지하고 이동 중 보간 횟수만 줄인다.
+      full = buildShape(per);
+      preview = full.NP > 1200 ? buildShape(n > 800 ? 1 : 2) : full;
+      activeShape = null;
+      useShape(full);
+      var all = [];
+      for (i = 0; i < n; i++) if (!hidden || !hidden[i]) all.push(D.ca[i]);
+      D.ligands.forEach(function (l) { all = all.concat(l.atoms || []); });
+      if (D.ghost) {
+        D.ghost.ca.forEach(function (p, gi) { if (!D.ghost.hide || !D.ghost.hide[gi]) all.push(p); });
+        (D.ghost.ligands || []).forEach(function (l) { all = all.concat(l.atoms || []); });
+      }
+      fit = bbox(all.length ? all : D.ca);
+      resKeys();
+    }
+    function buildShape(per) {
+      var k, NV,VP,VSD,VH,VI,VX,VY,VS,VD,VOK,LX,LY,RX,RY,NP,PA,PT,PN,PO,PD,PG,VG,ord;
       var secs = ribbon(D.ca, D.ss, per, hidden), nMain = secs.length;
       if (D.ghost) secs = secs.concat(ribbon(D.ghost.ca, D.ghost.ss || "", per, D.ghost.hide || null));   // 끝 단면마다 cut 이라 서로 이어지지 않는다
       NV = secs.length;
@@ -762,15 +787,7 @@ var MEDKOS_SB3D = (function () {
       PA = Int32Array.from(pa); PT = Uint8Array.from(pt); PN = Float32Array.from(pn); PO = Int8Array.from(po); PD = new Float32Array(NP);
       PG = Uint8Array.from(pg);
       ord = pa.map(function (_, j) { return j; });
-      var all = [];
-      for (i = 0; i < n; i++) if (!hidden || !hidden[i]) all.push(D.ca[i]);
-      D.ligands.forEach(function (l) { all = all.concat(l.atoms || []); });
-      if (D.ghost) {
-        D.ghost.ca.forEach(function (p, gi) { if (!D.ghost.hide || !D.ghost.hide[gi]) all.push(p); });
-        (D.ghost.ligands || []).forEach(function (l) { all = all.concat(l.atoms || []); });
-      }
-      fit = bbox(all.length ? all : D.ca);
-      resKeys();
+      return {NV,VP,VSD,VH,VI,VX,VY,VS,VD,VOK,LX,LY,RX,RY,NP,PA,PT,PN,PO,PD,PG,VG,ord};
     }
     function resKeys() {                        // 잔기마다 밑색 키(색 방식 · 자료가 바뀔 때)
       keys = [];
@@ -916,7 +933,15 @@ var MEDKOS_SB3D = (function () {
 
     var LIGHT = [-0.33, 0.47, -0.82];           // 빛이 오는 쪽(화면 왼쪽 위 앞). 카메라는 −z 쪽에 있다
     var VEILS = 5, EDGE = 0.9;                  // 깊이 안개 층 수 · 띠 가장자리 선 굵기(px)
-    var QUICK_AT = 2600, quick = false;         // 조각이 이보다 많으면 돌리는 동안 면만 칠한다(선은 손을 떼면 다시)
+    var quick = false, restoreTimer = 0;
+    function moving() {
+      clearTimeout(restoreTimer);
+      restoreTimer = setTimeout(function () { restoreTimer = 0; draw(); }, 130);
+    }
+    function zoom(factor, x, y) {
+      speed.zoomAt(cam, factor, x - W / 2, y - H / 2);
+      moving(); draw();
+    }
 
     function paint() {
       if (!W) resize();
@@ -926,7 +951,8 @@ var MEDKOS_SB3D = (function () {
       if (!D.n) return;
       cam.f = Math.min(W, H) * 0.42 * cam.dist / Math.max(5, fit.r);
       var M = qMat(cam.q), cx = cam.c[0], cy = cam.c[1], cz = cam.c[2];
-      quick = NP > QUICK_AT && !!((drag && drag.moved > 0) || pinch != null);
+      quick = full !== preview && !!(restoreTimer || tween);
+      useShape(quick ? preview : full);
       var hw = W / 2, hh = H / 2, fz = cam.f * cam.zoom, px0 = cam.pan[0], py0 = cam.pan[1], k, i;
       for (i = 0; i < D.n; i++) wide[i] = i === sel || pocket.has(i) || marked(i) ? 1 : 0;
 
@@ -1129,8 +1155,9 @@ var MEDKOS_SB3D = (function () {
       if (pointers.has(e.pointerId)) pointers.set(e.pointerId, p);
       if (pinch != null && pointers.size >= 2) {
         var current = span();
-        cam.zoom = Math.max(0.4, Math.min(8, cam.zoom * current / pinch));
-        pinch = current; draw(); return;
+        var pair = Array.from(pointers.values());
+        zoom(Math.pow(current / pinch, speed.current().pinch), (pair[0][0] + pair[1][0]) / 2, (pair[0][1] + pair[1][1]) / 2);
+        pinch = current; return;
       }
       if (!drag) {
         if (e.pointerType === "touch") return;
@@ -1138,11 +1165,13 @@ var MEDKOS_SB3D = (function () {
         if (k !== hover) { hover = k; draw(); if (opts.onHover) opts.onHover(k >= 0 ? info(k) : null); }
         return;
       }
+      if (e.pointerId !== drag.id) return;
       var dx = p[0] - drag.p[0], dy = p[1] - drag.p[1];
       drag.moved += Math.abs(dx) + Math.abs(dy);
-      if (drag.pan) { cam.pan[0] += dx; cam.pan[1] += dy; }
+      if (drag.pan) { cam.pan[0] += dx; cam.pan[1] += dy; moving(); }
       else {
-        spin.drag(dx * 0.009, dy * 0.009);
+        var angle = speed.current().rotate;
+        spin.drag(dx * angle, dy * angle);
       }
       drag.p = p;
       draw();
@@ -1157,7 +1186,7 @@ var MEDKOS_SB3D = (function () {
       if (e.type !== "pointerup" || (e.pointerType === "touch" && performance.now() < cooldown)) {
         drag = null; draw(); return;
       }
-      if (drag && !drag.pan && drag.moved >= 6) spin.release();
+      if (drag && !drag.pan && drag.moved >= 6 && !speed.current().stopOnRelease) spin.release();
       if (drag && drag.moved < 6) {
         var p = at(e), k = nearest(picks, p[0], p[1], 6);
         sel = k;
@@ -1173,18 +1202,18 @@ var MEDKOS_SB3D = (function () {
     canvas.addEventListener("wheel", function (e) {
       e.preventDefault();
       spin.stop(); tween = null;
-      cam.zoom = Math.max(0.4, Math.min(8, cam.zoom * (e.deltaY < 0 ? 1.12 : 0.89)));
-      draw();
+      var p = at(e);
+      zoom(speed.wheel(e), p[0], p[1]);
     }, { passive: false });
     canvas.addEventListener("keydown", function (e) {
       spin.stop(); tween = null;
-      var step = 0.09, k = e.key;
+      var step = speed.current().rotate * 12, k = e.key;
       if (k === "ArrowLeft") cam.q = qNorm(qMul(qAxis([0, 1, 0], -step), cam.q));
       else if (k === "ArrowRight") cam.q = qNorm(qMul(qAxis([0, 1, 0], step), cam.q));
       else if (k === "ArrowUp") cam.q = qNorm(qMul(qAxis([1, 0, 0], -step), cam.q));
       else if (k === "ArrowDown") cam.q = qNorm(qMul(qAxis([1, 0, 0], step), cam.q));
-      else if (k === "+" || k === "=") cam.zoom = Math.min(8, cam.zoom * 1.15);
-      else if (k === "-") cam.zoom = Math.max(0.4, cam.zoom / 1.15);
+      else if (k === "+" || k === "=") zoom(speed.wheel({deltaY:-100}), W/2, H/2);
+      else if (k === "-") zoom(speed.wheel({deltaY:100}), W/2, H/2);
       else if (k === "0") { reset(); return; }
       else if (k === "Escape") { sel = -1; if (opts.onSelect) opts.onSelect(null); }
       else return;
@@ -1211,13 +1240,14 @@ var MEDKOS_SB3D = (function () {
     var mo = new MutationObserver(recolor);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     function destroy() {
-      spin.stop(); cancelAnimationFrame(raf); mo.disconnect(); probe.remove();
+      spin.stop(); clearTimeout(restoreTimer); cancelAnimationFrame(raf); mo.disconnect(); probe.remove();
       if (ro) ro.disconnect();
       window.removeEventListener("resize", resize);
     }
     resize();
 
     return { setData: setData, setMode: setMode, select: select, selectIndex: selectIndex, focusIndex: focusIndex, setMarks: setMarks, reset: reset, redraw: draw,
+             zoomStep: function (dir) { spin.stop(); tween = null; zoom(speed.wheel({deltaY:-100*dir}), W/2, H/2); },
              setMeasure: setMeasure, setPocket: setPocket, recolor: recolor, destroy: destroy, resize: resize,
              info: info, mode: function () { return mode; }, setLow: setLow, low: low, focus: focus };
   }
