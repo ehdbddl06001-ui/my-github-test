@@ -5,11 +5,11 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5079,
+  "total": 5084,
   "byType": {
    "concept": 299,
+   "paper": 1098,
    "imaging": 1067,
-   "paper": 1093,
    "kmle": 2160,
    "usmle": 354,
    "structbio": 11,
@@ -19,8 +19,8 @@ window.MEDKOS_INDEX = {
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 406,
-   "Nephrology": 301,
+   "Cardiology": 407,
+   "Nephrology": 302,
    "Infectious Disease": 275,
    "Pediatrics": 267,
    "순환기": 214,
@@ -29,10 +29,10 @@ window.MEDKOS_INDEX = {
    "Neurology": 169,
    "Pathology": 168,
    "Rheumatology": 158,
+   "Hematology-Oncology": 147,
    "General Surgery": 146,
-   "Hematology-Oncology": 146,
    "Endocrinology": 145,
-   "Surgery": 144,
+   "Surgery": 145,
    "Orthopedics": 143,
    "Pulmonology": 142,
    "Gastroenterology": 141,
@@ -40,7 +40,7 @@ window.MEDKOS_INDEX = {
    "Hematology": 136,
    "Ophthalmology": 135,
    "산부인과": 120,
-   "Laboratory Medicine": 115,
+   "Laboratory Medicine": 116,
    "호흡기": 70,
    "소화기": 63,
    "소아과": 53,
@@ -92,7 +92,7 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "medium": 1518,
+   "medium": 1523,
    "high": 3557,
    "low": 4
   },
@@ -130,6 +130,101 @@ window.MEDKOS_INDEX = {
    "path": "content/concepts/hematology-oncology/cn.heme.coagulation-disorders.mixing-study-interpretation.md",
    "snippet": "판단 — 왜 혼합검사가 먼저인가 PT 와 aPTT 는 인자 결핍을 거르는 첫 선별검사이고, 연장됐을 때 인자 결핍인지 가리는 다음 단계가 혼합검사다 [[harrison 22: 121장 p.928]]. 교정되면 개별 인자 활성도를 재서 어느 인자가 모자란지 찾는다. 교정되지 않으면 억제인자의 특이성과 역가를 재는 검사가 따로 필요하다 [[harrison 22: 121장 p.928]]. 두 길은 치료가 정반대다 — 결핍은 모자란 ",
    "text": "Hematology 응고 시간 연장 — 혼합검사가 결핍과 억제인자를 가른다 응고 장애(coagulation disorders) — 혼합검사(mixing study) · 혈우병(hemophilia A · B) · 획득 인자 억제인자(acquired inhibitor) · 루푸스 항응고인자(lupus anticoagulant) 판단 — 왜 혼합검사가 먼저인가 PT 와 aPTT 는 인자 결핍을 거르는 첫 선별검사이고, 연장됐을 때 인자 결핍인지 가리는 다음 단계가 혼합검사다 [[harrison 22: 121장 p.928]]. 교정되면 개별 인자 활성도를 재서 어느 인자가 모자란지 찾는다. 교정되지 않으면 억제인자의 특이성과 역가를 재는 검사가 따로 필요하다 [[harrison 22: 121장 p.928]]. 두 길은 치료가 정반대다 — 결핍은 모자란 단백을 보충하지만, 억제인자는 보충한 인자가 듣지 않아 우회 제제와 억제인자 제거가 필요하다 [[harrison 22: 121장 p.931]] [[harrison 22: 121장 p.936]]. 기전 — 인자 결핍에서 연장된 응고 시간으로 aPTT 는 내인 경로(접촉 인자 · FXI · FIX · FVIII)와 공통 경로를, PT 는 외인 경로(FVII · 조직인자)와 공통 경로(FX · FV · 프로트롬빈 · 피브리노겐)를 본다. 그래서 어느 검사가 연장됐는지가 모자란 인자의 자리를 알려 준다 [[harrison 22: 121장 p.929]]. 정상 혈장을 섞으면 모자란 인자가 채워져 응고 시간이 돌아온다. 특정 인자에 대한 항체(억제인자)가 있으면 교정되지 않는다 — 베데스다 검사가 같은 원리로 항체가 정상 혈장의 인자를 얼마나 중화하는지를 역가로 잰다 [[harrison 22: 121장 p.928]] [[harrison 22: 121장 p.931]]. 가르는 소견 — 어느 검사가 연장됐나 첫 표는 혼합검사가 교정될 때 연장 양상별로 볼 인자를, 둘째 표는 여러 인자가 함께 낮은 후천 원인 셋을 놓는다. 혈우병 A 와 B 는 임상으로 구별되지 않는다 — 인자 활성도로 가른다 [[harrison 22: 121장 p.929]]. 혈우병 환자가 치료 용량의 인자 보충에 반응하지 않으면 억제인자를 의심한다. 그래서 치료 기관은 매년 aPTT 와 혼합검사로 선별한다 [[harrison 22: 121장 p.930]]. 정상 검사의 한계: FXIII 결핍은 PT · aPTT 가 정상이고, 만성(보상) DIC 는 PT · aPTT · 피브리노겐이 정상 범위이거나 높을 수 있다 [[harrison 22: 121장 p.928]] [[harrison 22: 121장 p.934]]. 권고와 예외 획득 억제인자는 생명을 위협하는 출혈이 갑자기 올 수 있다. 출혈은 우회 제제(활성 프로트롬빈 복합체 농축제 · 재조합 활성 FVII)로 조절하고, 선천 혈우병의 억제인자와 달리 면역억제에 대개 반응하므로 일찍 시작한다(글루코코르티코이드와 시클로포스파미드가 70 % 에서 효과) [[harrison 22: 121장 p.936]]. 획득 억제인자 환자의 거의 절반은 자가면역 · 면역증식 질환, 악성 종양이 바탕에 있거나 분만 전후다 [[harrison 22: 121장 p.935]]. 출혈하지 않고 시술 계획도 없는 환자에서 검사 수치만 고치려고 혈장 제제를 주지 않는다 [[harrison 22: 121장 p.935]]. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 121장 p.928~936)"
+  },
+  {
+   "id": "paper-2026-1098",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-19",
+   "hash": "afa79c1b",
+   "topic": "Surgery",
+   "subtopic": "Awake Interscalene Block Associated With Altered Perioperative Biomarker Responses and Lower Wound-Related Symptom Burden After Open Rotator Cuff Repair",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Medical science monitor : international medical journal of experimental and clinical research",
+   "confidence": "medium",
+   "date": "2026-12-19",
+   "path": "content/papers/2026/2026-12-19_paper-2026-1098_awake_interscalene_block_associated_with_altered_perioperati.md",
+   "snippet": "Title Awake Interscalene Block Associated With Altered Perioperative Biomarker Responses and Lower Wound Related Symptom Burden After Open Rotator Cuff Repair Authors Tekeli Arzu Esen, Adanaş Cihan, Yüzkat Nureddin, Parlak Mehmet, Adhikary ",
+   "text": "Surgery Awake Interscalene Block Associated With Altered Perioperative Biomarker Responses and Lower Wound-Related Symptom Burden After Open Rotator Cuff Repair scraped pubmed PubMed / Medical science monitor : international medical journal of experimental and clinical research Title Awake Interscalene Block Associated With Altered Perioperative Biomarker Responses and Lower Wound Related Symptom Burden After Open Rotator Cuff Repair Authors Tekeli Arzu Esen, Adanaş Cihan, Yüzkat Nureddin, Parlak Mehmet, Adhikary Sanjib Das, Kıyat Harun, Uzlaş Mine Journal / DOI Medical science monitor : international medical journal of experimental and clinical research · DOI: 10.12659/MSM.954318 · PMID: 43212731 https://pubmed.ncbi.nlm.nih.gov/43212731/ Abstract BACKGROUND This exploratory randomized trial evaluated whether awake interscalene brachial plexus block (ISB) is associated with lower wound related symptom burden and altered perioperative biomarker responses compared with general anesthesia (GA) in patients undergoing open rotator cuff repair. MATERIAL AND METHODS Thirty four patients were randomized to ultrasound guided ISB (n=17) or GA (n=17). Two patients in the GA group were excluded from per protocol analysis, leaving 15 GA and 17 ISB patients. The primary outcome was the Toronto Symptom Assessment System for Wounds (TSAS W) score on postoperative days 5 and 14. Secondary outcomes included serum interleukin 1beta, interleukin 2, tumor necrosis factor alpha, epidermal growth factor, platelet derived growth factor, and transforming growth factor beta, platelet counts, postoperative pain scores, opioid consumption, mobilization time, and postoperative nausea and vomiting. TSAS W is not validated for acute shoulder incisions. RESULTS TSAS W scores were lower in the ISB group on postoperative day 5 (median 44 vs 60, P=0.001) and day 14 (median 32 vs 54, P=0.004). ISB was associated with altered postoperative biomarker patterns in unadjusted analyses. In a post hoc sensitivity analysis including randomized participants (GA n=17, ISB n=17), the difference remained significant (day 5: P=0.021; day 14: P=0.034). Pain scores and opioid consumption were lower, mobilization was earlier, and nausea and vomiting were less frequent (all P 0.001). CONCLUSIONS Awake ISB was associated with lower TSAS W scores and altered perioperative biomarker responses after open rotator cuff repair. These findings are hypothesis generating and require confirmation in adequately powered studies using validated postoperative outcome measures. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1097",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-19",
+   "hash": "48d86bfa",
+   "topic": "Laboratory Medicine",
+   "subtopic": "Predicting 2-day mortality in the pre-hospital setting: A retrospective cohort study comparing the New Zealand Early Warning Score (NZEWS) and paramedic triage Status Codes",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Paramedicine",
+   "confidence": "medium",
+   "date": "2026-12-19",
+   "path": "content/papers/2026/2026-12-19_paper-2026-1097_predicting_2_day_mortality_in_the_pre_hospital_setting_a_ret.md",
+   "snippet": "Title Predicting 2 day mortality in the pre hospital setting: A retrospective cohort study comparing the New Zealand Early Warning Score (NZEWS) and paramedic triage Status Codes Authors Naylor David, Dicker Bridget, Howie Graham, Swain And",
+   "text": "Laboratory Medicine Predicting 2-day mortality in the pre-hospital setting: A retrospective cohort study comparing the New Zealand Early Warning Score (NZEWS) and paramedic triage Status Codes scraped pubmed PubMed / Paramedicine Title Predicting 2 day mortality in the pre hospital setting: A retrospective cohort study comparing the New Zealand Early Warning Score (NZEWS) and paramedic triage Status Codes Authors Naylor David, Dicker Bridget, Howie Graham, Swain Andrew, Todd Verity Journal / DOI Paramedicine · DOI: 10.1177/27536386261484073 · PMID: 43213395 https://pubmed.ncbi.nlm.nih.gov/43213395/ Abstract OBJECTIVE: To investigate whether the New Zealand Early Warning Score (NZEWS) has greater diagnostic accuracy than current clinical triage Status Codes for predicting 2 day mortality in the Aotearoa New Zealand pre hospital setting. METHODS: A retrospective cohort study used de identified data from the Aotearoa New Zealand Paramedic Care Collection. Records from patients attended by the Hato Hone St John ambulance service between 1 July 2022 and 31 December 2022 were screened for eligibility. Included patients were adults (≥15 years) transported to hospital with a complete set of initial vital signs and an initial clinical triage Status Code. NZEWS was applied retrospectively and compared with clinical triage Status Codes for predicting 2 day mortality using area under the receiver operating characteristic curve (AUROC), sensitivity, specificity, positive predictive value and negative predictive value. The optimal NZEWS threshold was identified using the best balance of sensitivity and specificity. Secondary analyses used Chi square and Mann Whitney U tests to describe demographic differences, while logistic regression examined associations between demographic and contextual factors and 2 day mortality. RESULTS: The study included 125,278 patients. Both NZEWS and clinical triage Status Codes were strongly associated with 2 day mortality. NZEWS demonstrated superior diagnostic accuracy (AUROC 0.80, 95% CI 0.79 0.81) compared with clinical triage Status Codes (AUROC 0.74, 95% CI 0.73 0.76; DeLong test: Z = 9.66, p < 0.001). The optimal NZEWS threshold for predicting 2 day mortality was lower than previously reported high risk thresholds (score of 6), identifying more at risk patients but increasing over triage. Older age, Māori and Pacific ethnicity and rurality were independently associated with increased 2 day mortality. CONCLUSION: NZEWS outperformed clinical triage Status Codes in predicting 2 day mortality, identifying more at risk patients at the cost of increased over triage. NZEWS may support earlier recognition of high risk patients in the pre hospital setting, although further research is needed to refine thresholds and guide implementation. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1096",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-19",
+   "hash": "addfbe15",
+   "topic": "Hematology-Oncology",
+   "subtopic": "Immunotherapy for Liver Metastasis of Colorectal Cancer: Microenvironment Remodelling, Resistance Mechanisms and Clinical Translation",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Scandinavian journal of immunology",
+   "confidence": "medium",
+   "date": "2026-12-19",
+   "path": "content/papers/2026/2026-12-19_paper-2026-1096_immunotherapy_for_liver_metastasis_of_colorectal_cancer_micr.md",
+   "snippet": "Title Immunotherapy for Liver Metastasis of Colorectal Cancer: Microenvironment Remodelling, Resistance Mechanisms and Clinical Translation Authors Yan Xuesong, Zuo Xuyang, Zhang Jiayi, Xu Zihao, Wang Jingri, Sun Yingxu, Niu Jia, Zhu Yanli ",
+   "text": "Hematology-Oncology Immunotherapy for Liver Metastasis of Colorectal Cancer: Microenvironment Remodelling, Resistance Mechanisms and Clinical Translation scraped pubmed PubMed / Scandinavian journal of immunology Title Immunotherapy for Liver Metastasis of Colorectal Cancer: Microenvironment Remodelling, Resistance Mechanisms and Clinical Translation Authors Yan Xuesong, Zuo Xuyang, Zhang Jiayi, Xu Zihao, Wang Jingri, Sun Yingxu, Niu Jia, Zhu Yanli Journal / DOI Scandinavian journal of immunology · DOI: 10.1111/sji.70186 · PMID: 43213274 https://pubmed.ncbi.nlm.nih.gov/43213274/ Abstract Colorectal cancer liver metastasis (CRLM) is a major cause of cancer related mortality and remains largely refractory to immunotherapy, particularly in microsatellite stable (MSS) disease. The liver's intrinsic tolerance, shaped by its vascular architecture and specialized resident cells, creates an immunosuppressive microenvironment limiting antitumor immunity. Whether hepatic resistance is a property of the organ or of the metastasis; whether synchronous and metachronous CRLM differ biologically or principally in treatment access; why combinations with strong preclinical support have failed in phase III; and whether the immune desert phenotype is stable or reversible. We propose a unified framework in which hepatic tolerance initiates microenvironmental remodelling, promotes immune exclusion and drives therapeutic resistance, and we address elements frequently omitted from immunological accounts of CRLM, clonal evolution and immunoediting, CD4+ and tissue resident memory compartments, and histopathological growth pattern. Two findings organize the therapeutic discussion. Liver metastases exert systemic immunosuppression by siphoning and deleting activated CD8+ T cells through hepatic macrophages, uniquely among reviewed mechanisms, demonstrably reversible by liver directed radiotherapy. Conversely, systemic TGF β blockade may impair the CD103+ resident memory compartment that TGF β generates, a tension no trial design measures. Critical appraisal identifies what distinguishes clinical success from failure: trials in unselected MSS populations have consistently failed, whereas MAYA, selecting on MGMT silencing and using temozolomide priming to generate antigens before checkpoint blockade, met its primary endpoint. Molecular selection, mechanistic specificity and sequential rather than concurrent administration distinguish these outcomes. Overcoming liver specific resistance requires mechanism based strategies tailored to identified barriers rather than empirical intensification. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1095",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-19",
+   "hash": "220167a0",
+   "topic": "Nephrology",
+   "subtopic": "Abstract Supplement: Drug Development",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Alzheimer's & dementia : the journal of the Alzheimer's Association",
+   "confidence": "medium",
+   "date": "2026-12-19",
+   "path": "content/papers/2026/2026-12-19_paper-2026-1095_abstract_supplement_drug_development.md",
+   "snippet": "Title Abstract Supplement: Drug Development Authors Alhassan Nawris, Helal Mohamed M, Lal Jagdish, Worsley Lisa Journal / DOI Alzheimer's & dementia : the journal of the Alzheimer's Association · DOI: 10.1002/alz71969 001639 · PMID: 4321305",
+   "text": "Nephrology Abstract Supplement: Drug Development scraped pubmed PubMed / Alzheimer's & dementia : the journal of the Alzheimer's Association Title Abstract Supplement: Drug Development Authors Alhassan Nawris, Helal Mohamed M, Lal Jagdish, Worsley Lisa Journal / DOI Alzheimer's & dementia : the journal of the Alzheimer's Association · DOI: 10.1002/alz71969 001639 · PMID: 43213050 https://pubmed.ncbi.nlm.nih.gov/43213050/ Abstract BACKGROUND: There is growing interest in repurposing antidiabetic agents for dementia prevention. While Sodium Glucose Cotransporter 2 (SGLT 2) inhibitors and Dipeptidyl Peptidase 4 (DPP 4) inhibitors are established second line drugs in diabetes management, current guidelines lack class specific recommendations regarding their comparative efficacy for dementia prevention. Although advancing age is the strongest non modifiable risk factor for dementia, most pharmacoepidemiologic studies include broad adult age ranges, which may obscure treatment effects in older adults. This meta analysis is the first to directly compare SGLT 2 inhibitors with DPP 4 inhibitors for dementia risk reduction. We restricted our analysis to individuals with type 2 diabetes aged ≥60 years to provide targeted evidence in this high risk population. METHODS: A systematic search of PubMed, Scopus, and Web of Science was conducted on September 19, 2025, to identify comparative observational studies. Risk ratios (RRs) with 95% confidence intervals (CIs) were pooled using a random effects model. Certainty of evidence was assessed using the GRADE approach. RESULTS: Seven observational studies published between 2023 and 2025 were included, comprising 743,641 participants. Pooled analysis demonstrated a significantly lower risk of incident all cause dementia among users of SGLT 2 inhibitors compared with DPP 4 inhibitors (RR 0.72; 95% CI 0.59 0.86; p = 0.0005), with moderate certainty of evidence (Figure 1). Sensitivity analyses excluding one study at a time did not alter the magnitude or direction of the effect. Subgroup analyses by geographic region showed a significant risk reduction in Asia and North America, whereas the reduction was not statistically significant in Europe. Additionally, pooled data from three studies indicated that SGLT 2 inhibitor use was associated with a significantly reduced risk of Alzheimer's disease (RR 0.60; 95% CI 0.56 0.65; p < 0.00001) (Figure 2) and vascular dementia (RR 0.54; 95% CI 0.48 0.60; p < 0.00001) (Figure 3). CONCLUSION: Among older adults with T2DM, SGLT 2 inhibitor therapy is associated with a substantially lower risk of all cause dementia and major dementia subtypes compared with DPP 4 inhibitor therapy. These findings underscore the importance of considering cognitive outcomes when selecting antihyperglycemic therapies for older adults and highlight the need for long term, dementia focused randomized clinical trials. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1094",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-19",
+   "hash": "59b0334a",
+   "topic": "Cardiology",
+   "subtopic": "Predicting adverse outcomes and refining residual risk in patients with atrial fibrillation using routinely available laboratory parameters",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Europace : European pacing, arrhythmias, and cardiac electrophysiology : journal of the working groups on cardiac pacing, arrhythmias, and cardiac cellular electrophysiology of the European Society of Cardiology",
+   "confidence": "medium",
+   "date": "2026-12-19",
+   "path": "content/papers/2026/2026-12-19_paper-2026-1094_predicting_adverse_outcomes_and_refining_residual_risk_in_pa.md",
+   "snippet": "Title Predicting adverse outcomes and refining residual risk in patients with atrial fibrillation using routinely available laboratory parameters Authors Vitolo Marco, Mantovani Marta, Skjelbred Tobias, Rajan Deepthi, Køber Lars, Imberti Ja",
+   "text": "Cardiology Predicting adverse outcomes and refining residual risk in patients with atrial fibrillation using routinely available laboratory parameters scraped pubmed PubMed / Europace : European pacing, arrhythmias, and cardiac electrophysiology : journal of the working groups on cardiac pacing, arrhythmias, and cardiac cellular electrophysiology of the European Society of Cardiology Title Predicting adverse outcomes and refining residual risk in patients with atrial fibrillation using routinely available laboratory parameters Authors Vitolo Marco, Mantovani Marta, Skjelbred Tobias, Rajan Deepthi, Køber Lars, Imberti Jacopo Francesco, Mei Davide Antonio, Bonini Niccolò, et al. Journal / DOI Europace : European pacing, arrhythmias, and cardiac electrophysiology : journal of the working groups on cardiac pacing, arrhythmias, and cardiac cellular electrophysiology of the European Society of Cardiology · DOI: 10.1093/europace/euag366 · PMID: 43213316 https://pubmed.ncbi.nlm.nih.gov/43213316/ Abstract BACKGROUND: Despite contemporary management, atrial fibrillation (AF) patients have a substantial residual risk of all cause mortality and cardiovascular events. Red cell distribution width (RDW) and estimated glomerular filtration rate (eGFR), two universally available laboratory parameters reflecting systemic inflammatory burden and cardiorenal dysfunction, may identify patients at higher risk of outcomes. We aimed to test and externally validate a simple score combining RDW and renal function and evaluate its association with outcomes. METHODS: The RDW CKD score was constructed a priori using literature based thresholds and equal weights: one point for RDW ≥14% and one for eGFR <60 mL/min/1.73 m2 (range 0 2). The score was tested in a prospective AF cohort and externally validated in a Danish nationwide registry. The primary endpoint was all cause death; secondary exploratory endpoints were a composite of all cause death, acute coronary syndromes, thromboembolic events and heart failure hospitalisation, and thromboembolic events alone. Discrimination was assessed separately and after adding RDW CKD to CHA2DS2 VA score. RESULTS: The test cohort included 1,027 patients (median age 75 years); the external validation cohort included 18,652 patients. Higher RDW CKD scores were independently associated with all cause death and the composite outcome in the test cohort (aHR 2.01 95% CI 1.27 3.20; aHR 1.60, 95% CI 1.11 2.31) with consistent findings in the validation cohort. The RDW CKD score showed modest to moderate AUC values, which increased when combined with CHA2DS2 VA for both endpoints. CONCLUSIONS: The RDW CKD score was associated with mortality and adverse cardiovascular outcomes in AF and may provide complementary prognostic information beyond established risk scores. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
   },
   {
    "id": "imaging-2026-1068",

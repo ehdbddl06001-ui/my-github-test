@@ -55,6 +55,11 @@ window.MEDKOS_RELATED = {
   ],
   "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation": [
    {
+    "id": "paper-2026-1094",
+    "how": "t",
+    "term": "atrial fibrillation"
+   },
+   {
     "id": "paper-2026-1085",
     "how": "t",
     "term": "atrial fibrillation"
@@ -86,17 +91,17 @@ window.MEDKOS_RELATED = {
    },
    {
     "id": "paper-2026-1040",
-    "how": "t",
-    "term": "atrial fibrillation"
-   },
-   {
-    "id": "paper-2026-0868",
     "how": "t",
     "term": "atrial fibrillation"
    }
   ],
   "cn.cardio.atrial-fibrillation.hfref-rate-control-drug": [
    {
+    "id": "paper-2026-1094",
+    "how": "t",
+    "term": "atrial fibrillation"
+   },
+   {
     "id": "paper-2026-1085",
     "how": "t",
     "term": "atrial fibrillation"
@@ -128,11 +133,6 @@ window.MEDKOS_RELATED = {
    },
    {
     "id": "paper-2026-1040",
-    "how": "t",
-    "term": "atrial fibrillation"
-   },
-   {
-    "id": "paper-2026-0868",
     "how": "t",
     "term": "atrial fibrillation"
    }
@@ -500,6 +500,13 @@ window.MEDKOS_RELATED = {
     "id": "paper-2026-0029",
     "how": "a",
     "term": "dysphagia"
+   }
+  ],
+  "cn.gi.nausea-vomiting.antiemetic-by-pathway": [
+   {
+    "id": "paper-2026-1098",
+    "how": "a",
+    "term": "nausea and vomiting"
    }
   ],
   "cn.gs.abdominal-aortic-aneurysm.repair-threshold": [
@@ -1621,15 +1628,6 @@ window.MEDKOS_RELATED = {
     "cn.cardio.cardiac-mri-lge.pattern-etiology"
    ]
   },
-  "paper-2026-0868": {
-   "t": "Transient Lung-Volume Reduction Improves First-Shock Cardioversion Success by Reducing Transthoracic Impedance in Patients With Persistent Atrial Fibrillation",
-   "j": "Journal of cardiovascular electrophysiology",
-   "d": "2026-10-29",
-   "c": [
-    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
-    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
-   ]
-  },
   "paper-2026-0885": {
    "t": "TAVR in Patients with Moderate Aortic Stenosis with At-Risk Features",
    "j": "The New England journal of medicine",
@@ -1886,6 +1884,23 @@ window.MEDKOS_RELATED = {
    "c": [
     "cn.em.sepsis.initial-resuscitation-bundle"
    ]
+  },
+  "paper-2026-1094": {
+   "t": "Predicting adverse outcomes and refining residual risk in patients with atrial fibrillation using routinely available laboratory parameters",
+   "j": "Europace : European pacing, arrhythmias, and cardiac electrophysiology : journal of the working groups on cardiac pacing, arrhythmias, and cardiac cellular electrophysiology of the European Society of Cardiology",
+   "d": "2026-12-18",
+   "c": [
+    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
+    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
+   ]
+  },
+  "paper-2026-1098": {
+   "t": "Awake Interscalene Block Associated With Altered Perioperative Biomarker Responses and Lower Wound-Related Symptom Burden After Open Rotator Cuff Repair",
+   "j": "Medical science monitor : international medical journal of experimental and clinical research",
+   "d": "2026-12-19",
+   "c": [
+    "cn.gi.nausea-vomiting.antiemetic-by-pathway"
+   ]
   }
  },
  "titles": {
@@ -1916,6 +1931,7 @@ window.MEDKOS_RELATED = {
   "cn.ent.hearing-loss.conductive-vs-sensorineural": "난청 — 음차·청력검사로 전음성과 감각신경성 가르기",
   "cn.gi.crohn-disease.distribution-histology-diagnosis": "크론병 — 분포·깊이·육아종으로 궤양성대장염과 가르기",
   "cn.gi.dysphagia.localize-first-test": "연하곤란 — 위치를 먼저 가르고 식도형은 내시경",
+  "cn.gi.nausea-vomiting.antiemetic-by-pathway": "구역·구토 — 자극 경로에 맞춰 항구토제를 고른다",
   "cn.gs.abdominal-aortic-aneurysm.repair-threshold": "복부대동맥류 — 무증상은 지름·성별, 증상은 크기 무관",
   "cn.gs.acute-abdomen.orderly-approach-analgesia-ct": "급성 복통 — 대량 출혈만 바로 수술, 나머진 순서대로",
   "cn.gs.acute-cholecystitis.grade2-early-lc": "급성 담석 담낭염 — 등급과 수술 위험이 처치를 정한다",
