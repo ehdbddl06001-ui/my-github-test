@@ -5,10 +5,10 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5077,
+  "total": 5079,
   "byType": {
+   "concept": 299,
    "imaging": 1067,
-   "concept": 297,
    "paper": 1093,
    "kmle": 2160,
    "usmle": 354,
@@ -37,7 +37,7 @@ window.MEDKOS_INDEX = {
    "Pulmonology": 142,
    "Gastroenterology": 141,
    "Dermatology": 136,
-   "Hematology": 135,
+   "Hematology": 136,
    "Ophthalmology": 135,
    "산부인과": 120,
    "Laboratory Medicine": 115,
@@ -69,7 +69,7 @@ window.MEDKOS_INDEX = {
    "이비인후과": 20,
    "정신과": 20,
    "Medical Law": 16,
-   "Preventive Medicine": 14,
+   "Preventive Medicine": 15,
    "영상의학": 14,
    "Emergency Medicine": 10,
    "Obstetrics and Gynecology": 6,
@@ -92,13 +92,45 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
+   "medium": 1518,
    "high": 3557,
-   "medium": 1516,
    "low": 4
   },
   "tagCount": 5809
  },
  "docs": [
+  {
+   "id": "cn.law.infectious-disease.notification-timing",
+   "type": "concept",
+   "unit": "",
+   "updated": "2026-12-20",
+   "hash": "a079b844",
+   "topic": "Preventive Medicine",
+   "subtopic": "법정감염병 신고 — 기한은 급수가 정한다",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-12-20",
+   "path": "content/concepts/preventive-medicine/cn.law.infectious-disease.notification-timing.md",
+   "snippet": "판단 — 왜 급수부터 떠올리나 신고 기한을 묻는 문항의 증례(발진 · 가피 · 여행력)는 병명을 알려 주는 데까지만 쓰인다. 병명이 정해지면 급수가, 급수가 정해지면 기한이 따라온다. 급수의 정의 자체가 기한을 담고 있다 — 제1급은 「발생 또는 유행 즉시 신고」, 제2급 · 제3급은 「24시간 이내에 신고」, 제4급은 표본감시다 [[kr kdca nip notifiable 2026: 법정감염병 진단·신고 기준 p.3]]. 입",
+   "text": "Preventive Medicine 법정감염병 신고 — 기한은 급수가 정한다 법정감염병 신고(notifiable disease reporting) — 제1급~제4급 감염병 · 감염병환자등(환자 · 의사환자 · 병원체보유자) 판단 — 왜 급수부터 떠올리나 신고 기한을 묻는 문항의 증례(발진 · 가피 · 여행력)는 병명을 알려 주는 데까지만 쓰인다. 병명이 정해지면 급수가, 급수가 정해지면 기한이 따라온다. 급수의 정의 자체가 기한을 담고 있다 — 제1급은 「발생 또는 유행 즉시 신고」, 제2급 · 제3급은 「24시간 이내에 신고」, 제4급은 표본감시다 [[kr kdca nip notifiable 2026: 법정감염병 진단·신고 기준 p.3]]. 입원인지 외래인지, 사람 사이에 옮는지, 증상이 얼마나 무거운지는 기한을 바꾸지 않는다. 쯔쯔가무시증은 격리가 필요 없지만 제3급이라 24시간 이내다 [[kr kdca endemic: 관리지침 p.26, p.38]]. 선택 — 급수별 신고 기한 표가 네 급의 정의 · 기한 · 예를 나란히 놓는다. 외울 축은 둘이다 — 기한 셋(즉시 · 24시간 · 7일) 과 제2급 = 제3급 = 24시간 . 제1급은 감염병환자등(환자 · 의사환자 · 병원체보유자)을 진단하면 즉시 신고하고, 신고서를 내기 전에 유선 등으로 먼저 알린다 [[kr kdca nip notifiable 2026: 법정감염병 진단·신고 기준 p.17 18]]. 백신으로 예방하는 감염병 가운데 홍역 · 백일해 · b형헤모필루스인플루엔자 · 수두 · 유행성이하선염 · 풍진 · 폴리오는 제2급, 파상풍 · B형간염 · 일본뇌염은 제3급, 디프테리아는 제1급이다 [[kr kdca nip notifiable 2026: 법정감염병 진단·신고 기준 p.4]]. 권고와 예외 확진 전 신고 : 의사환자가 신고 범위에 드는 감염병은 검사 결과를 기다리지 않는다. 홍역 · 백일해 · b형헤모필루스인플루엔자 · 디프테리아가 그렇다 [[kr kdca nip notifiable 2026: 법정감염병 진단·신고 기준 p.9]]. 쯔쯔가무시증의 신고 범위도 환자 · 의사환자다 [[kr kdca endemic: 관리지침 p.38]]. 신고 의무자 · 신고처 · 벌칙 조문은 이 정리본에서 대조하지 않았다(법령 원문을 열지 못했다). 시험 쟁점 — 충돌·맥락·새 근거 Z1 맥락 · 신고 체계 — 한국의 급수와 기한 — 시험 기준: 제1급 즉시(신고서 전에 유선 등으로 먼저 알림) · 제2급과 제3급 24시간 이내 · 제4급(표본감시) 7일 이내 [[kr kdca nip notifiable 2026: 법정감염병 진단·신고 기준 p.3 4, p.17 18]] / 다른 기준: 해리슨은 nationally notifiable disease 를 case definition 에 따라 지역 · 주 보건당국에 보고하라고만 하고 등급 · 기한 체계는 서술하지 않는다 [[harrison 22: 129장 p.1003]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 — 해리슨은 주 · 시의 보고 요건을 알아 두라고 쓴다 [[harrison 22: 129장 p.1003]] / 시험에서는: KMLE 는 급수별 기한과 병명의 급수를 묻고, USMLE 는 「지역 · 주 보건당국에 보고」 원칙만 적용한다. Z2 맥락 · 퇴치 대상 감염병 1례 — 시험 기준: 디프테리아는 제1급이라 의심 단계에서 즉시 신고하고, 홍역 · 풍진 · 폴리오는 제2급이라 24시간 이내다 [[kr kdca nip notifiable 2026: 법정감염병 진단·신고 기준 p.4, p.17]] / 다른 기준: 해리슨은 미국이 홍역 · 풍진 · 폴리오 · 디프테리아의 토착 전파를 퇴치했다고 쓰고, 퇴치 · 박멸 대상 질환의 의심 사례에는 특별 보고 요건이 따른다고 한다 [[harrison 22: 129장 p.1002]] [[harrison 22: 129장 p.1003]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 는 네 병의 급수를 갈라 묻고(디프테리아만 제1급), USMLE 는 퇴치 대상 질환 의심 사례를 곧바로 보건당국에 알린다."
+  },
+  {
+   "id": "cn.heme.coagulation-disorders.mixing-study-interpretation",
+   "type": "concept",
+   "unit": "",
+   "updated": "2026-12-20",
+   "hash": "ae513c74",
+   "topic": "Hematology",
+   "subtopic": "응고 시간 연장 — 혼합검사가 결핍과 억제인자를 가른다",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-12-20",
+   "path": "content/concepts/hematology-oncology/cn.heme.coagulation-disorders.mixing-study-interpretation.md",
+   "snippet": "판단 — 왜 혼합검사가 먼저인가 PT 와 aPTT 는 인자 결핍을 거르는 첫 선별검사이고, 연장됐을 때 인자 결핍인지 가리는 다음 단계가 혼합검사다 [[harrison 22: 121장 p.928]]. 교정되면 개별 인자 활성도를 재서 어느 인자가 모자란지 찾는다. 교정되지 않으면 억제인자의 특이성과 역가를 재는 검사가 따로 필요하다 [[harrison 22: 121장 p.928]]. 두 길은 치료가 정반대다 — 결핍은 모자란 ",
+   "text": "Hematology 응고 시간 연장 — 혼합검사가 결핍과 억제인자를 가른다 응고 장애(coagulation disorders) — 혼합검사(mixing study) · 혈우병(hemophilia A · B) · 획득 인자 억제인자(acquired inhibitor) · 루푸스 항응고인자(lupus anticoagulant) 판단 — 왜 혼합검사가 먼저인가 PT 와 aPTT 는 인자 결핍을 거르는 첫 선별검사이고, 연장됐을 때 인자 결핍인지 가리는 다음 단계가 혼합검사다 [[harrison 22: 121장 p.928]]. 교정되면 개별 인자 활성도를 재서 어느 인자가 모자란지 찾는다. 교정되지 않으면 억제인자의 특이성과 역가를 재는 검사가 따로 필요하다 [[harrison 22: 121장 p.928]]. 두 길은 치료가 정반대다 — 결핍은 모자란 단백을 보충하지만, 억제인자는 보충한 인자가 듣지 않아 우회 제제와 억제인자 제거가 필요하다 [[harrison 22: 121장 p.931]] [[harrison 22: 121장 p.936]]. 기전 — 인자 결핍에서 연장된 응고 시간으로 aPTT 는 내인 경로(접촉 인자 · FXI · FIX · FVIII)와 공통 경로를, PT 는 외인 경로(FVII · 조직인자)와 공통 경로(FX · FV · 프로트롬빈 · 피브리노겐)를 본다. 그래서 어느 검사가 연장됐는지가 모자란 인자의 자리를 알려 준다 [[harrison 22: 121장 p.929]]. 정상 혈장을 섞으면 모자란 인자가 채워져 응고 시간이 돌아온다. 특정 인자에 대한 항체(억제인자)가 있으면 교정되지 않는다 — 베데스다 검사가 같은 원리로 항체가 정상 혈장의 인자를 얼마나 중화하는지를 역가로 잰다 [[harrison 22: 121장 p.928]] [[harrison 22: 121장 p.931]]. 가르는 소견 — 어느 검사가 연장됐나 첫 표는 혼합검사가 교정될 때 연장 양상별로 볼 인자를, 둘째 표는 여러 인자가 함께 낮은 후천 원인 셋을 놓는다. 혈우병 A 와 B 는 임상으로 구별되지 않는다 — 인자 활성도로 가른다 [[harrison 22: 121장 p.929]]. 혈우병 환자가 치료 용량의 인자 보충에 반응하지 않으면 억제인자를 의심한다. 그래서 치료 기관은 매년 aPTT 와 혼합검사로 선별한다 [[harrison 22: 121장 p.930]]. 정상 검사의 한계: FXIII 결핍은 PT · aPTT 가 정상이고, 만성(보상) DIC 는 PT · aPTT · 피브리노겐이 정상 범위이거나 높을 수 있다 [[harrison 22: 121장 p.928]] [[harrison 22: 121장 p.934]]. 권고와 예외 획득 억제인자는 생명을 위협하는 출혈이 갑자기 올 수 있다. 출혈은 우회 제제(활성 프로트롬빈 복합체 농축제 · 재조합 활성 FVII)로 조절하고, 선천 혈우병의 억제인자와 달리 면역억제에 대개 반응하므로 일찍 시작한다(글루코코르티코이드와 시클로포스파미드가 70 % 에서 효과) [[harrison 22: 121장 p.936]]. 획득 억제인자 환자의 거의 절반은 자가면역 · 면역증식 질환, 악성 종양이 바탕에 있거나 분만 전후다 [[harrison 22: 121장 p.935]]. 출혈하지 않고 시술 계획도 없는 환자에서 검사 수치만 고치려고 혈장 제제를 주지 않는다 [[harrison 22: 121장 p.935]]. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 121장 p.928~936)"
+  },
   {
    "id": "imaging-2026-1068",
    "type": "imaging",
@@ -438,7 +470,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-12-18",
-   "hash": "ca7e4ff0",
+   "hash": "644b634b",
    "topic": "Medical Law",
    "subtopic": "A Black Scab in the Armpit, Fever and a Trunk Rash Confirmed by Blood Test in a Farmer in Her Mid-sixties in Late October",
    "tags": [

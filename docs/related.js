@@ -585,6 +585,23 @@ window.MEDKOS_RELATED = {
     "term": "legionella pneumonia"
    }
   ],
+  "cn.law.infectious-disease.notification-timing": [
+   {
+    "id": "paper-2026-0339",
+    "how": "t",
+    "term": "infectious disease"
+   },
+   {
+    "id": "paper-2026-0313",
+    "how": "t",
+    "term": "infectious disease"
+   },
+   {
+    "id": "paper-2026-0370",
+    "how": "t",
+    "term": "infectious disease"
+   }
+  ],
   "cn.neph.adpkd.aneurysm-screening-mra": [
    {
     "id": "paper-2026-0120",
@@ -1109,6 +1126,14 @@ window.MEDKOS_RELATED = {
     "cn.em.sepsis.initial-resuscitation-bundle"
    ]
   },
+  "paper-2026-0313": {
+   "t": "European Society of Clinical Microbiology and Infectious Diseases: update of the treatment guidance document for Clostridium difficile infection",
+   "j": "Clinical microbiology and infection : the official publication of the European Society of Clinical Microbiology and Infectious Diseases",
+   "d": "2014-03",
+   "c": [
+    "cn.law.infectious-disease.notification-timing"
+   ]
+  },
   "paper-2026-0314": {
    "t": "2014 ESC guidelines on the diagnosis and management of acute pulmonary embolism",
    "j": "European heart journal",
@@ -1124,6 +1149,14 @@ window.MEDKOS_RELATED = {
    "d": "2016-01",
    "c": [
     "cn.rheum.rheumatoid-arthritis.methotrexate-anchor"
+   ]
+  },
+  "paper-2026-0339": {
+   "t": "Clinical Practice Guideline for the Management of Asymptomatic Bacteriuria: 2019 Update by the Infectious Diseases Society of America",
+   "j": "Clinical infectious diseases : an official publication of the Infectious Diseases Society of America",
+   "d": "2019-05-02",
+   "c": [
+    "cn.law.infectious-disease.notification-timing"
    ]
   },
   "paper-2026-0347": {
@@ -1179,6 +1212,7 @@ window.MEDKOS_RELATED = {
    "j": "Clinical infectious diseases : an official publication of the Infectious Diseases Society of America",
    "d": "2000-04",
    "c": [
+    "cn.law.infectious-disease.notification-timing",
     "cn.id.invasive-aspergillosis.angioinvasion-mechanism"
    ]
   },
@@ -1891,6 +1925,7 @@ window.MEDKOS_RELATED = {
   "cn.heme.apl.immediate-atra": "급성 전골수구 백혈병 — 의심되면 확진 전 ATRA",
   "cn.id.invasive-aspergillosis.angioinvasion-mechanism": "침습성 폐 아스페르길루스증 — 혈관 침습이 객혈·halo를 만든다",
   "cn.id.legionella-pneumonia.urinary-antigen-diagnosis": "레지오넬라 폐렴 — 급성 단서가 모이면 소변 항원",
+  "cn.law.infectious-disease.notification-timing": "법정감염병 신고 — 기한은 급수가 정한다",
   "cn.neph.adpkd.aneurysm-screening-mra": "다낭신 — 동맥류 가족력이면 증상 없어도 뇌 MRA",
   "cn.neph.aki.atn-vs-prerenal": "급성 세관괴사 vs 신전성 — 세관이 살아 있는가",
   "cn.neuro.multiple-sclerosis.dissemination-diagnosis": "다발경화증 — 공간·시간 파종을 모두 보여야 진단",
