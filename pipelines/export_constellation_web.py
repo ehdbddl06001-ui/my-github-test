@@ -133,6 +133,10 @@ publication journal copyright rights reserved elsevier wiley springer statement 
 american european heart endorsed developed collaboration guideline guidelines recommendations update focused practice executive
 management diagnosis prevention 2023 2024 2025 2026 age aged adult adults men women male female population cohort follow-up followup
 baseline primary secondary endpoint endpoints multivariate multivariable univariate regression model models adjusted
+tertiary center centers centre centres united states prevalence incidence meta-analysis systematic prospero pooled
+sensitivity specificity economic cost costs cost-effective cost-effectiveness validation validated development chinese
+better content meeting involvement interventions intervention remained view comparing indicators complicated larger
+plus weighting registration number
 """.split())
 LENS_GENERIC = {"network", "model", "dynamic", "information", "graphical"}   # 이 낱말 하나로는 렌즈를 잇지 않는다
 LEXICON_MAX = 24        # 렌즈마다 글자 일치 가설은 24편까지(랜드마크 · 인용 · 최신순)
@@ -439,13 +443,39 @@ def tfidf_vectors(papers: list[dict]) -> list[dict[str, float]]:
 
 
 def shared_terms(a: dict[str, float], b: dict[str, float]) -> list[str]:
-    """두 논문이 함께 가진 핵심어 — 무게의 곱이 큰 순. 두 낱말 구가 있으면 그 안의 낱말 하나짜리는 뺀다."""
+    """두 논문이 함께 가진 핵심어 — 무게의 곱이 큰 순.
+    두 낱말 구가 있으면 그 안의 낱말 하나짜리는 빼고, 낱말을 공유하는 연쇄 바이그램(A B · B C)은 한 묶음에서 가장 무거운 하나만 남긴다."""
     shared = [t for t in a if t in b]
     inside = {w for t in shared if " " in t for w in t.split(" ")}
     kept = [t for t in shared if " " in t or t not in inside]
     # 무게의 곱은 9자리로 끊어 견준다 — log 의 끝자리가 플랫폼마다 달라 사실상 같은 두 낱말의 순서가 PC 와 Actions 에서
     # 뒤집혔다(2026-12-12 실측: 같은 입력인데 넷째 핵심어가 inattention ↔ adhd symptoms). 같으면 이름순.
-    return sorted(kept, key=lambda t: (-round(a[t] * b[t], 9), t))
+    def _rank_key(t: str) -> tuple[float, str]:
+        return (-round(a[t] * b[t], 9), t)
+
+    # 낱말을 공유하는 구끼리 연결 성분으로 묶어 긴 용어 1개가 2~4개로 중복 계산되지 않게 한다.
+    by_word: dict[str, list[str]] = {}
+    for t in kept:
+        for w in t.split(" "):
+            by_word.setdefault(w, []).append(t)
+    visited: set[str] = set()
+    reps: list[str] = []
+    for start in sorted(kept):
+        if start in visited:
+            continue
+        comp: list[str] = []
+        stack = [start]
+        visited.add(start)
+        while stack:
+            cur = stack.pop()
+            comp.append(cur)
+            for w in cur.split(" "):
+                for nxt in by_word[w]:
+                    if nxt not in visited:
+                        visited.add(nxt)
+                        stack.append(nxt)
+        reps.append(min(comp, key=_rank_key))
+    return sorted(reps, key=_rank_key)
 
 
 def paper_bridge_analysis(nodes, edges, papers, vecs, thin=frozenset()):
@@ -569,8 +599,18 @@ def paper_bridge_analysis(nodes, edges, papers, vecs, thin=frozenset()):
 
 
 THIN_ABSTRACT = 200   # 글자. 이보다 짧으면 「초록 없음」 자리표이거나 한 줄 요지다
-NOTICE_TITLE = re.compile(r"^\W*(?:statement of retraction|retraction|retracted|erratum|corrigendum|correction|"
-                          r"expression of concern)\b", re.I)
+NOTICE_TITLE = re.compile(
+    r"^\W*(?:statement of retraction|retraction|retracted|erratum|corrigendum|correction|"
+    r"expression of concern|reply to|response (?:by|to)|letter to the editor|comment on)\b",
+    re.I,
+)
+_PLACEHOLDER_ABSTRACT = re.compile(r"\(?\s*(?:초록 없음|no abstract[^)]*)\s*\)?", re.I)
+
+
+def _is_placeholder_abstract(abstract: str) -> bool:
+    """'(초록 없음)' · '(no abstract available)' 같은 빈 초록 자리표인지 본다."""
+    text = " ".join(str(abstract or "").split())
+    return bool(text) and bool(_PLACEHOLDER_ABSTRACT.fullmatch(text))
 
 
 def thin_papers(papers):
@@ -740,12 +780,21 @@ def similar_papers(papers: list[dict], vecs=None) -> list[dict]:
     ids = [p["id"] for p in papers]
     if vecs is None:
         vecs = tfidf_vectors(papers)
+    skip = {
+        i for i, p in enumerate(papers)
+        if NOTICE_TITLE.search(str(p.get("title") or ""))
+        or _is_placeholder_abstract(str(p.get("abstract") or ""))
+    }
     inv: dict[str, list[tuple[int, float]]] = {}
     for i, v in enumerate(vecs):
+        if i in skip:
+            continue
         for t, w in v.items():
             inv.setdefault(t, []).append((i, w))
     picked: dict[tuple[int, int], float] = {}
     for i, v in enumerate(vecs):
+        if i in skip:
+            continue
         acc: dict[int, float] = {}
         for t, w in v.items():
             for j, wj in inv[t]:
@@ -805,9 +854,9 @@ def tangent_basis(d):
     return e1, _cross(d, e1)
 
 
-def layout_disc(ids: list[str], layer_of: dict[str, int], links: list[tuple[str, str]]) -> dict[str, tuple[float, float]]:
+def layout_disc(ids: list[str], layer_of: dict[str, int], links: list[tuple]) -> dict[str, tuple[float, float]]:
     """클러스터 하나를 단위 원판에 편다. 처음 자리 = 해바라기 나선(해시 순서), 그 뒤 같은 층끼리 밀고 이어진 것끼리 당긴다.
-    + − × ÷ √ 만 쓴다(나선의 cos · sin 은 6자리로 반올림) — 같은 입력이면 같은 자리."""
+    links 원소는 (a, b) 또는 (a, b, w). + − × ÷ √ 만 쓴다(나선의 cos · sin 은 6자리로 반올림) — 같은 입력이면 같은 자리."""
     n = len(ids)
     if n == 1:
         return {ids[0]: (0.0, 0.0)}
@@ -820,7 +869,15 @@ def layout_disc(ids: list[str], layer_of: dict[str, int], links: list[tuple[str,
     groups: dict[int, list[str]] = {}
     for i in sorted(ids):
         groups.setdefault(layer_of[i], []).append(i)
-    pairs = sorted({tuple(sorted(p)) for p in links if p[0] in pos and p[1] in pos and p[0] != p[1]})
+    pair_w: dict[tuple[str, str], float] = {}
+    for link in links:
+        a, b = link[0], link[1]
+        w = float(link[2]) if len(link) >= 3 else 1.0
+        if a in pos and b in pos and a != b:
+            key = (a, b) if a < b else (b, a)
+            if key not in pair_w or w > pair_w[key]:
+                pair_w[key] = w
+    pairs = sorted((a, b, w) for (a, b), w in pair_w.items())
     for it in range(ITERS):
         temp = 0.10 * (1.0 - it / ITERS) + 0.004
         disp = {i: [0.0, 0.0] for i in pos}
@@ -844,10 +901,10 @@ def layout_disc(ids: list[str], layer_of: dict[str, int], links: list[tuple[str,
                     db = disp[g[y]]
                     db[0] -= dx * f
                     db[1] -= dy * f
-        for a, b in pairs:
+        for a, b, w in pairs:
             pa, pb = pos[a], pos[b]
             dx, dy = pa[0] - pb[0], pa[1] - pb[1]
-            f = 0.35
+            f = 0.35 * w
             disp[a][0] -= dx * f
             disp[a][1] -= dy * f
             disp[b][0] += dx * f
@@ -871,10 +928,11 @@ def place(nodes: list[dict], edges: list[dict]) -> list[dict]:
     dirs = cluster_dirs([c for c in by_cluster if c != "lens"])
     cluster_of = {nd["id"]: nd["cluster"] for nd in nodes}
     layer_of = {nd["id"]: nd["layer"] for nd in nodes}
-    links: dict[str, list[tuple[str, str]]] = {}
+    links: dict[str, list[tuple[str, str, float]]] = {}
     for e in edges:
         if e["kind"] == "fact" and cluster_of.get(e["a"]) == cluster_of.get(e["b"]):
-            links.setdefault(cluster_of[e["a"]], []).append((e["a"], e["b"]))
+            w = round(min(1.8, max(0.35, float(e.get("score", 0.3)) * 2.5)), 6) if e.get("rel") == "sim" else 1.0
+            links.setdefault(cluster_of[e["a"]], []).append((e["a"], e["b"], w))
     clusters = []
     for c in sorted(by_cluster):
         members = sorted(by_cluster[c], key=lambda nd: nd["id"])

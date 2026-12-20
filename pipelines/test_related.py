@@ -73,6 +73,13 @@ class Terms(unittest.TestCase):
         self.assertIsNone(rel.match(["kawasaki"], title, ""))
         self.assertEqual(rel.match(["infective endocarditis"], title, "")[0], "t")
 
+    def test_possessive_eponym_matching_and_generic_cardiovascular_disease(self):
+        self.assertEqual(rel.match(["cushing syndrome"], "The diagnosis of Cushing's syndrome: guideline", ""), ("t", "cushing syndrome"))
+        self.assertEqual(rel.match(["cushing syndrome"], "The diagnosis of Cushing’s syndrome: guideline", ""), ("t", "cushing syndrome"))
+        self.assertEqual(rel.match(["graves disease"], "Graves' disease management update", ""), ("t", "graves disease"))
+        self.assertEqual(rel.concept_terms("fixture", {"condition": "(cardiovascular disease)"}), [])
+        self.assertIsNone(rel.match(["cardiovascular disease"], "Uric acid and cardiovascular disease", "cardiovascular disease " * 4))
+
 
 class Bundle(unittest.TestCase):
     def test_bundle_shape_and_limits(self):
@@ -88,6 +95,24 @@ class Bundle(unittest.TestCase):
         self.assertEqual(set(d["papers"]), {r["id"] for r in rows})  # 연결된 논문만 싣는다
         self.assertEqual(d["papers"]["paper-11"]["c"], ["cn.x.gout.a"])
         self.assertEqual(d["titles"], {"cn.x.gout.a": "통풍 — 가"})
+
+    def test_notices_skipped_and_landmark_prioritized_in_title_matches(self):
+        concepts = {"cn.x.gout.a": {"condition": "통풍(gout)", "title": "통풍 — 가"}}
+        papers = [
+            {"id": f"paper-{i:02d}", "title": f"Gout cohort {i}", "abstract": "", "journal": "J", "pubdate": f"2026-01-{i + 1:02d}"}
+            for i in range(rel.MAX_PER_CONCEPT)
+        ]
+        papers.append({"id": "paper-lm", "title": "Gout landmark guideline", "abstract": "", "journal": "J", "pubdate": "2016-05-01", "landmark": True})
+        papers.append({"id": "paper-corr", "title": "Correction: Gout trial", "abstract": "", "journal": "J", "pubdate": "2026-12-01"})
+        papers.append({"id": "paper-resp", "title": "Response to Comment on Gout trial", "abstract": "", "journal": "J", "pubdate": "2026-12-02"})
+        papers.append({"id": "paper-reply", "title": "Reply to: Gout trial", "abstract": "", "journal": "J", "pubdate": "2026-12-03"})
+        d = rel.build(concepts, papers)
+        ids = [r["id"] for r in d["concepts"]["cn.x.gout.a"]]
+        self.assertEqual(len(ids), rel.MAX_PER_CONCEPT)
+        self.assertEqual(ids[0], "paper-lm")
+        self.assertEqual(ids[1:], [f"paper-{i:02d}" for i in range(rel.MAX_PER_CONCEPT - 1, 0, -1)])
+        for bad in ("paper-corr", "paper-resp", "paper-reply"):
+            self.assertNotIn(bad, ids)
 
 
 class Wiring(unittest.TestCase):

@@ -38,7 +38,7 @@ GENERIC = {
     "disease", "syndrome", "infection", "cancer", "tumor", "tumour", "pain", "fever", "shock", "injury", "trauma", "bleeding",
     "screening", "diagnosis", "treatment", "therapy", "management", "evaluation", "anatomy", "physiology", "mechanism",
     "epidemiology", "classification", "ecg", "imaging", "pregnancy", "surgery", "children", "elderly", "drug", "drugs",
-    "edema", "anemia", "sepsis", "stroke", "obesity", "hypertension", "diabetes", "pneumonia",
+    "edema", "anemia", "sepsis", "stroke", "obesity", "hypertension", "diabetes", "pneumonia", "cardiovascular disease",
     # 구 전체가 아래 용어일 때만 제외한다. acute kidney injury, obstructive shock 등은 남긴다.
     "mixed", "obstructive", "restrictive", "cardiogenic", "central", "peripheral", "acute", "chronic",
     "primary", "secondary", "severe", "mild", "moderate", "partial", "complete", "generalized", "localized",
@@ -55,6 +55,11 @@ GENERIC = {
 # 제목에서 이 뒤는 발행 기관 · 문서 종류다 — 주제가 아니다
 TITLE_TAIL = re.compile(r"[:.]?\s*\b(?:an? (?:scientific |policy |clinical )?(?:statement|report|guideline|consensus)\b[^.]*? (?:for|from|of|by) |from the (?:American|European|Committee|Council|Society)\b|developed in collaboration with\b).*$", re.I | re.S)
 STOP_TAIL = {"of", "and", "the", "in", "for", "with", "to", "vs", "versus", "or", "a", "an"}
+NOTICE_TITLE = re.compile(
+    r"^\W*(?:statement of retraction|retraction|retracted|erratum|corrigendum|correction|"
+    r"expression of concern|reply to|response (?:by|to)|letter to the editor|comment on)\b",
+    re.I,
+)
 
 
 def _clean(term: str) -> str:
@@ -106,7 +111,11 @@ def _pattern(term: str) -> re.Pattern:
     if term.isupper():                                             # 약어는 대소문자를 가린다
         return re.compile(r"(?<![A-Za-z0-9])" + re.escape(term) + r"(?![A-Za-z0-9])")
     words = [re.escape(w) for w in term.split()]
-    body = r"[\s‐‑‒–—−-]+".join(words)
+    if len(words) > 1:
+        parts = [w + r"(?:['’]s|['’])?" for w in words[:-1]] + [words[-1]]
+    else:
+        parts = words
+    body = r"[\s‐‑‒–—−-]+".join(parts)
     return re.compile(r"(?<![a-z0-9])" + body + r"(?:s|es)?(?![a-z0-9])", re.I)
 
 
@@ -141,6 +150,8 @@ def build(concepts: dict | None = None, papers: list[dict] | None = None) -> dic
     meta: dict[str, dict] = {}
     for p in papers:
         title, abstract = str(p.get("title", "")), str(p.get("abstract", ""))
+        if NOTICE_TITLE.search(title):
+            continue
         hits = []
         for cid, ts in terms.items():
             if not ts:
@@ -150,12 +161,13 @@ def build(concepts: dict | None = None, papers: list[dict] | None = None) -> dic
                 hits.append((0 if m[0] == "t" else 1, cid, m))
         hits.sort()
         for _, cid, (how, term) in hits[:MAX_PER_PAPER]:
-            by_concept.setdefault(cid, []).append({"id": p["id"], "how": how, "term": term, "_d": str(p.get("pubdate") or p.get("date") or "")})
+            by_concept.setdefault(cid, []).append({"id": p["id"], "how": how, "term": term, "_d": str(p.get("pubdate") or p.get("date") or ""), "_lm": bool(p.get("landmark", False))})
             by_paper.setdefault(p["id"], []).append(cid)
             meta[p["id"]] = {"t": title, "j": str(p.get("journal", "")), "d": str(p.get("pubdate") or p.get("date") or "")}
     out_c: dict[str, list[dict]] = {}
     for cid, rows in by_concept.items():
         rows = sorted(rows, key=lambda r: r["_d"], reverse=True)       # 최신순
+        rows = sorted(rows, key=lambda r: not r["_lm"])                 # 랜드마크 지침 우선(안정 정렬)
         rows = sorted(rows, key=lambda r: r["how"] != "t")              # 제목 일치 먼저(안정 정렬)
         out_c[cid] = [{"id": r["id"], "how": r["how"], "term": r["term"]} for r in rows[:MAX_PER_CONCEPT]]
     kept = {r["id"] for rows in out_c.values() for r in rows}

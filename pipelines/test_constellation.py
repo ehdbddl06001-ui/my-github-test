@@ -154,6 +154,92 @@ class Similarity(unittest.TestCase):
         self.assertNotIn("ablation atrium", counts, "불용어를 사이에 둔 두 낱말은 구로 잇지 않는다")
         self.assertEqual(counts["ablation"], C.TITLE_WEIGHT + 1)
 
+    def test_overlapping_bigram_chain_counts_as_one_term(self):
+        # 긴 용어 1개가 연쇄 바이그램 3개로 쪼개져도 공유 핵심어 1개로만 세어 sim 엣지를 만들지 않는다.
+        vec_a = {
+            "n-terminal pro-b-type": 0.5,
+            "pro-b-type natriuretic": 0.6,
+            "natriuretic peptide": 0.5,
+            "alpha": 0.3,
+        }
+        vec_b = {
+            "n-terminal pro-b-type": 0.5,
+            "pro-b-type natriuretic": 0.6,
+            "natriuretic peptide": 0.5,
+            "beta": 0.3,
+        }
+        self.assertEqual(C.shared_terms(vec_a, vec_b), ["pro-b-type natriuretic"])
+        papers = [
+            paper("paper-2026-0101", "Cardiology", "N-terminal pro-B-type natriuretic peptide assay", "Alpha unique biomarker protocol.", "40000101"),
+            paper("paper-2026-0102", "Cardiology", "N-terminal pro-B-type natriuretic peptide trends", "Beta unrelated oncology framing.", "40000102"),
+        ]
+        self.assertEqual(C.similar_papers(papers), [])
+
+    def test_similar_papers_skips_notices_and_placeholders(self):
+        base = paper(
+            "paper-2026-0200",
+            "Cardiology",
+            "Atrial tachycardia recurrence after pulsed field ablation",
+            "Pulmonary vein isolation using pulsed field ablation for atrial fibrillation. Macro-reentrant atrial tachycardia circuits.",
+            "40000200",
+        )
+        valid_match = paper(
+            "paper-2026-0201",
+            "Cardiology",
+            "Pulsed field ablation versus cryoballoon for atrial fibrillation",
+            "Pulsed field ablation and cryoballoon pulmonary vein isolation were compared for atrial fibrillation recurrence.",
+            "40000201",
+        )
+        notice_titles = [
+            "Correction: Pulsed field ablation for atrial fibrillation",
+            "Statement of Retraction: Pulsed field ablation for atrial fibrillation",
+            "Reply to: Pulsed field ablation for atrial fibrillation",
+            "Response by Smith to: Pulsed field ablation for atrial fibrillation",
+            "Letter to the editor: Pulsed field ablation for atrial fibrillation",
+            "Comment on: Pulsed field ablation for atrial fibrillation",
+        ]
+        papers = [base, valid_match]
+        for idx, title in enumerate(notice_titles, start=202):
+            papers.append(paper(f"paper-2026-0{idx}", "Cardiology", title, valid_match["abstract"], f"40000{idx}"))
+        papers.append(paper("paper-2026-0210", "Cardiology", "Pulsed field ablation atrial fibrillation circuits", "(초록 없음)", "40000210"))
+        papers.append(paper("paper-2026-0211", "Cardiology", "Pulsed field ablation atrial fibrillation circuits", "(no abstract available)", "40000211"))
+        # df_max(전체의 12%)가 현실적인 코퍼스처럼 작동하도록 무관한 배경 논문을 함께 둔다.
+        for idx in range(70):
+            papers.append(paper(f"paper-2026-03{idx:02d}", "Pediatrics", f"Topic alpha{idx} beta{idx}", f"Background gamma{idx} delta{idx}.", f"400003{idx:02d}"))
+        edges = C.similar_papers(papers)
+        pairs = {(e["a"], e["b"]) for e in edges}
+        self.assertEqual(pairs, {("paper-2026-0200", "paper-2026-0201")})
+
+    def test_new_boilerplate_stopwords(self):
+        counts = C.term_counts(
+            "Tertiary prevalence meta-analysis with PROSPERO economic validation",
+            "United States center cohort",
+        )
+        for word in ("tertiary", "prevalence", "meta-analysis", "prospero", "economic", "validation", "united", "states", "center"):
+            self.assertNotIn(word, counts)
+
+    def test_weighted_layout_disc_pulls_higher_sim_closer(self):
+        ids = ["n1", "n2", "n3", "n4"]
+        layer_of = {i: 3 for i in ids}
+        def dist(pos, a, b):
+            return math.hypot(pos[a][0] - pos[b][0], pos[a][1] - pos[b][1])
+        weak = C.layout_disc(ids, layer_of, [("n1", "n2", 0.35), ("n3", "n4", 1.8)])
+        again = C.layout_disc(ids, layer_of, [("n3", "n4", 1.8), ("n1", "n2", 0.35)])
+        self.assertEqual(weak, again)
+        self.assertLess(dist(weak, "n3", "n4"), dist(weak, "n1", "n2"))
+        nodes = [
+            {"id": "p1", "cluster": "t:Cardiology", "layer": 3, "_clabel": "Cardiology"},
+            {"id": "p2", "cluster": "t:Cardiology", "layer": 3, "_clabel": "Cardiology"},
+            {"id": "p3", "cluster": "t:Cardiology", "layer": 3, "_clabel": "Cardiology"},
+        ]
+        edges = [
+            {"a": "p1", "b": "p2", "kind": "fact", "rel": "sim", "score": 0.65},
+            {"a": "p2", "b": "p3", "kind": "fact", "rel": "sim", "score": 0.18},
+        ]
+        C.place(nodes, edges)
+        for nd in nodes:
+            self.assertTrue(all(math.isfinite(nd[k]) for k in ("x", "y", "z")))
+
 
 class MathBridges(unittest.TestCase):
     def test_explicit_method_and_lens_tags(self):
