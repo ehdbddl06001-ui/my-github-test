@@ -5,12 +5,12 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5120,
+  "total": 5127,
   "byType": {
    "kmle": 2176,
    "concept": 300,
+   "paper": 1105,
    "imaging": 1086,
-   "paper": 1098,
    "usmle": 354,
    "structbio": 11,
    "reasoning": 4,
@@ -19,28 +19,28 @@ window.MEDKOS_INDEX = {
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 407,
+   "Cardiology": 408,
    "Nephrology": 302,
-   "Infectious Disease": 275,
+   "Infectious Disease": 276,
    "Pediatrics": 268,
    "순환기": 218,
    "Obstetrics & Gynecology": 197,
    "Neurology": 171,
    "Psychiatry": 170,
-   "Pathology": 168,
+   "Pathology": 169,
    "Rheumatology": 158,
-   "Hematology-Oncology": 147,
+   "Hematology-Oncology": 148,
    "Endocrinology": 146,
    "General Surgery": 146,
+   "Surgery": 146,
    "Pulmonology": 145,
-   "Surgery": 145,
    "Gastroenterology": 143,
    "Orthopedics": 143,
    "Dermatology": 137,
    "Hematology": 137,
    "Ophthalmology": 136,
    "산부인과": 122,
-   "Laboratory Medicine": 116,
+   "Laboratory Medicine": 117,
    "호흡기": 71,
    "소화기": 64,
    "소아과": 54,
@@ -64,9 +64,9 @@ window.MEDKOS_INDEX = {
    "Internal Medicine": 25,
    "안과": 23,
    "유전체학": 22,
+   "Structural Biology": 21,
    "약리": 21,
    "이비인후과": 21,
-   "Structural Biology": 20,
    "정신과": 20,
    "Medical Law": 18,
    "Preventive Medicine": 16,
@@ -93,7 +93,7 @@ window.MEDKOS_INDEX = {
   },
   "byConfidence": {
    "high": 3591,
-   "medium": 1525,
+   "medium": 1532,
    "low": 4
   },
   "tagCount": 5819
@@ -434,6 +434,139 @@ window.MEDKOS_INDEX = {
    "path": "content/concepts/neurology/cn.neuro.weakness.umn-lmn-localization.md",
    "snippet": "판단 — 왜 징후부터 읽는가 위약의 분포와 함께 있는 징후가 병변 자리를 가리키고, 자리가 정해져야 영상과 전기진단검사 가운데 무엇이 먼저인지 정해진다 [[harrison 22: 26장 p.168]] [[harrison 22: 26장 p.171]]. 먼저 진짜 근력 감소인지 본다. 쉽게 지치는 것, 통증 · 관절 강직에 따른 제한, 심한 고유감각 소실, 운동완만, 실행증은 위약이 아니다 [[harrison 22: 26장 p.1",
    "text": "Neurology 위약 — 징후 양상이 병변 자리를 정한다 위약과 마비(weakness and paralysis) — 상위운동신경세포(upper motor neuron) · 하위운동신경세포(lower motor neuron) · 근육병(myopathy) · 신경근접합부(neuromuscular junction) 판단 — 왜 징후부터 읽는가 위약의 분포와 함께 있는 징후가 병변 자리를 가리키고, 자리가 정해져야 영상과 전기진단검사 가운데 무엇이 먼저인지 정해진다 [[harrison 22: 26장 p.168]] [[harrison 22: 26장 p.171]]. 먼저 진짜 근력 감소인지 본다. 쉽게 지치는 것, 통증 · 관절 강직에 따른 제한, 심한 고유감각 소실, 운동완만, 실행증은 위약이 아니다 [[harrison 22: 26장 p.168]]. 신경병성과 근육병성은 진찰로 가르기 어려울 때가 있다. 원위부 위약은 신경병성, 대칭 근위부 위약은 근육병성일 가능성이 높다 [[harrison 22: 26장 p.169]]. 신경근접합부 위약은 정해진 분포가 없다. 계속하거나 되풀이한 수축에서 힘이 떨어지는 피로 위약이 단서다 [[harrison 22: 26장 p.168]] [[harrison 22: 26장 p.169]]. 기전 — 운동단위에서 징후로 운동단위는 하위운동신경세포 하나와 그것이 지배하는 근섬유 전부다 [[harrison 22: 26장 p.168]]. 상위운동신경세포 병변은 하위운동신경세포의 활성화를 줄여 위약을 만든다. 대개 원위 근육군이 근위보다 심하고, 몸통 움직임은 병변이 심하고 양측일 때만 침범된다. 근육량은 유지되다가 나중에 가벼운 불용 위축만 생긴다 [[harrison 22: 26장 p.169]] [[harrison 22: 26장 p.168]]. 하위 병변에서는 α 운동신경세포가 없어지거나 근육과의 연결이 끊겨 활성화할 수 있는 근섬유 수가 준다. γ 운동신경세포 소실은 위약을 만들지 않지만 근방추의 장력을 낮춰 근긴장과 신장반사를 줄인다. 병든 운동단위가 저절로 방전하면 근섬유다발수축이 보이고, 신경을 잃은 근섬유 하나하나의 방전(섬유자발전위, fibrillation potential)은 눈에 보이지 않아 근전도로만 기록된다 [[harrison 22: 26장 p.169]]. 근육병에서는 운동단위 안의 근섬유 수나 수축력이 줄어 근전도의 운동단위 활동전위가 작아지고 운동단위가 정상보다 빨리 동원된다 [[harrison 22: 26장 p.169]]. 가르는 소견 — 위축 · 긴장 · 반사 · 분포 상위운동신경세포 위약은 팔의 폄근 · 벌림근과 다리의 굽힘근에 두드러진다 [[harrison 22: 26장 p.168]]. 피질연수로가 침범되면 아래 얼굴과 혀가 약해지고 외안근 · 위 얼굴 · 인두 · 턱 근육은 대개 보존된다. 양측 병변은 거짓연수마비(pseudobulbar palsy) — 구음장애 · 삼킴곤란 · 감정 불안정과 항진된 턱반사 — 를 만든다 [[harrison 22: 26장 p.169]]. 정상 · 음성 소견의 한계: 반사 항진에는 대개 표재 반사 소실과 바빈스키 징후가 따르지만 늘 그렇지는 않다 [[harrison 22: 26장 p.168]]. 심인성 위약은 변동이 있고 일관되지 않으며, 검사할 때 작용근 대신 대항근이 수축하기도 한다 [[harrison 22: 26장 p.169]]. 선택 — 분포에 따른 첫 검사 뇌신경 징후와 안면 위약이 없는 편마비는 높은 경부 척수 병변을 시사한다. 위약 쪽의 관절위치 · 진동 감각 소실과 반대쪽 통각 · 온도 감각 소실(브라운 세카르 증후군, Brown Séquard syndrome)이 함께 있으면 더 그렇다 [[harrison 22: 26장 p.170]]. 말총증후군(cauda equina syndrome)의 대마비는 조임근 침범이 흔하고 엉덩관절 굽힘과 넓적다리 앞가쪽 감각은 흔히 보존된다 [[harrison 22: 26장 p.170]]. 오래된 대마비에 경직이 없으면 하위운동신경세포나 근육 원인을 시사한다 [[harrison 22: 26장 p.170]]. 간헐적인 전신 위약의 원인은 전해질 이상(저칼륨혈증 등), 주기마비, 신경근접합부 질환, 뇌간의 일과성 허혈, 수의적 노력 부족 등이다(표 26 2) [[harrison 22: 26장 p.171]]. 양측 안면마비에 무반사가 함께 있으면 길랭 바레 증후군을 시사한다 [[harrison 22: 26장 p.172]]. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 22판 26장 p.168~172)"
+  },
+  {
+   "id": "paper-2026-1105",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-20",
+   "hash": "1d25ba8c",
+   "topic": "Structural Biology",
+   "subtopic": "Beyond static prediction: structure- and dynamics-guided design of a multi-epitope vaccine candidate against HHV-8",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Computer methods and programs in biomedicine",
+   "confidence": "medium",
+   "date": "2026-12-20",
+   "path": "content/papers/2026/2026-12-20_paper-2026-1105_beyond_static_prediction_structure_and_dynamics_guided_desig.md",
+   "snippet": "Title Beyond static prediction: structure and dynamics guided design of a multi epitope vaccine candidate against HHV 8 Authors Hajizadeh Faezeh, Baghban Mehrdad, Sheikhi Najmeh, Tabarraei Alijan, Bazi Zahra Journal / DOI Computer methods a",
+   "text": "Structural Biology Beyond static prediction: structure- and dynamics-guided design of a multi-epitope vaccine candidate against HHV-8 scraped pubmed PubMed / Computer methods and programs in biomedicine Title Beyond static prediction: structure and dynamics guided design of a multi epitope vaccine candidate against HHV 8 Authors Hajizadeh Faezeh, Baghban Mehrdad, Sheikhi Najmeh, Tabarraei Alijan, Bazi Zahra Journal / DOI Computer methods and programs in biomedicine · DOI: 10.1016/j.cmpb.2026.109750 · PMID: 43216439 https://pubmed.ncbi.nlm.nih.gov/43216439/ Abstract BACKGROUND: Human herpesvirus 8 (HHV 8) is the etiological agent of Kaposi's sarcoma and several lymphoproliferative disorders, posing a severe threat to immunocompromised populations. Despite its clinical impact, vaccine development has been hindered by the virus's oncogenicity, latent persistence, and genetic diversity. Previous computational vaccine designs have often relied on static binding predictions, which do not capture the conformational dynamics and solvation effects that influence the stability of peptide MHC complexes. METHODS: An integrated structure guided immunoinformatics pipeline was used to design a multi epitope vaccine (MEV) targeting conserved regions of the HHV 8 glycoproteins gB, gH, and gL, assessed by conserved domain analysis and multiple sequence alignment of the available sequences. B cell, helper T cell (HTL), and cytotoxic T cell (CTL) epitopes were identified using IEDB tools and screened for antigenicity, immunogenicity, population coverage, toxicity, and safety. Selected epitopes were structurally evaluated through AlphaFold modeling, molecular docking, short (10 ns, single trajectory) molecular dynamics (MD) simulations in GROMACS, and MM/GBSA binding free energy analysis to evaluate peptide MHC stability. The vaccine constructs incorporated GPGPG, AAY, and KK linkers, a tPA signal peptide, β defensin II adjuvant, and the universal helper epitope P30. Finally, vaccine interactions with TLR2 and TLR4 were assessed using docking and MD simulations to compare the calculated stability of the vaccine TLR2 and vaccine TLR4 complexes. RESULTS: The resulting 343 amino acid construct contains 15 epitopes predicted to be high affinity, non toxic, and non allergenic. Short MD simulations and MM/GBSA estimates for the evaluated epitope HLA complexes were consistent with favorable binding, with favorable estimated van der Waals and electrostatic contributions. Importantly, while static docking suggested binding to both TLR2 and TLR4, MD simulations and MM/GBSA estimates indicated that only the vaccine TLR2 interaction remained energetically favorable within the simulated trajectories. Immune simulations (model outputs) predicted a coordinated response characterized by IgG production, persistence of memory B and T cell populations within the simulated period, and a balanced cytokine profile. CONCLUSION: By transitioning from static prediction to dynamic, structure aware assessment, this study provides a computationally prioritized, dynamics informed design of an HHV 8 vaccine candidate, whose immunogenicity and protective efficacy remain to be established experimentally. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1104",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-20",
+   "hash": "f7fc26cc",
+   "topic": "Surgery",
+   "subtopic": "[Pulmonary endarterectomy in the treatment of chronic thromboembolic pulmonary hypertension]",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Orvosi hetilap",
+   "confidence": "medium",
+   "date": "2026-12-20",
+   "path": "content/papers/2026/2026-12-20_paper-2026-1104_pulmonary_endarterectomy_in_the_treatment_of_chronic_thrombo.md",
+   "snippet": "Title [Pulmonary endarterectomy in the treatment of chronic thromboembolic pulmonary hypertension] Authors Juhász Boglárka, Bálint Olga Hajnalka, Papp Eszter, Csobó Dávid, Sípos Evelin, Józsa Holló Krisztina, Baranyai Tamás, Takács Péter, e",
+   "text": "Surgery [Pulmonary endarterectomy in the treatment of chronic thromboembolic pulmonary hypertension] scraped pubmed PubMed / Orvosi hetilap Title [Pulmonary endarterectomy in the treatment of chronic thromboembolic pulmonary hypertension] Authors Juhász Boglárka, Bálint Olga Hajnalka, Papp Eszter, Csobó Dávid, Sípos Evelin, Józsa Holló Krisztina, Baranyai Tamás, Takács Péter, et al. Journal / DOI Orvosi hetilap · DOI: 10.1556/650.2026.33690 · PMID: 43217748 https://pubmed.ncbi.nlm.nih.gov/43217748/ Abstract INTRODUCTION: Chronic thromboembolic pulmonary hypertension (CTEPH) is a rare but potentially curable form of pulmonary hypertension. In operable cases, pulmonary endarterectomy (PEA) is the treatment of choice and represents a potentially curative intervention. OBJECTIVE: We aimed to present the clinical, hemodynamic, perioperative and follow up outcomes of Hungarian patients who underwent PEA for CTEPH. METHOD: In this retrospective study, we analyzed data from patients treated with PEA at the Gottsegen György National Cardiovascular Institute between 28 October 2024 and 17 April 2026. Demographic characteristics, thromboembolic history, diagnostic delay, functional status, six minute walking distance, NT proBNP level, echocardiographic and right heart catheterization parameters, surgical data, complications and follow up results were assessed. RESULTS: During the study period, 14 patients underwent PEA. The median age was 51.0 years (45.2 60.5); 1 patient (7.14%) was male. Previous pulmonary embolism was documented in 13 patients (92.9%), and deep vein thrombosis in 7 patients (50.0%). The median interval from the index thromboembolic event to CTEPH diagnosis was 78.0 months (12.5 174.0), while the median interval from CTEPH diagnosis to PEA was 8.0 months (6.25 12.75). Before surgery, half of the patients were in WHO/NYHA functional class III IV. Based on the available follow up right heart catheterization data, median PVR decreased from 9.3 (6.9 12.4) to 4.53 (2.89 4.95) Wood units, and median mPAP decreased from 46.5 (41.5 55.0) to 29.0 (25.5 35.5) mmHg. In hospital and 30 day mortality was 28.6%. During follow up, functional status, six minute walking distance and NT proBNP level improved. CONCLUSION: In our cohort, the diagnosis of CTEPH was frequently delayed. PEA resulted in marked hemodynamic and functional improvement among survivors, whereas the outcome of high risk patients remained uncertain. Our findings highlight the importance of early recognition, operability assessment in a CTEPH center and multidisciplinary care. Orv Hetil. 2026; 167(51): 2059 2069. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1103",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-20",
+   "hash": "ff87a4a5",
+   "topic": "Laboratory Medicine",
+   "subtopic": "Editorial for \"Diagnostic Accuracy of Edited Magnetic Resonance Spectroscopy for Identification of Isocitrate Dehydrogenase Mutant Gliomas: A Validation Study With Liquid Chromatography-Mass Spectrometry\"",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Journal of magnetic resonance imaging : JMRI",
+   "confidence": "medium",
+   "date": "2026-12-20",
+   "path": "content/papers/2026/2026-12-20_paper-2026-1103_editorial_for_diagnostic_accuracy_of_edited_magnetic_resonan.md",
+   "snippet": "Title Editorial for \"Diagnostic Accuracy of Edited Magnetic Resonance Spectroscopy for Identification of Isocitrate Dehydrogenase Mutant Gliomas: A Validation Study With Liquid Chromatography Mass Spectrometry\" Authors Zöllner Frank G, Zehe",
+   "text": "Laboratory Medicine Editorial for \"Diagnostic Accuracy of Edited Magnetic Resonance Spectroscopy for Identification of Isocitrate Dehydrogenase Mutant Gliomas: A Validation Study With Liquid Chromatography-Mass Spectrometry\" scraped pubmed PubMed / Journal of magnetic resonance imaging : JMRI Title Editorial for \"Diagnostic Accuracy of Edited Magnetic Resonance Spectroscopy for Identification of Isocitrate Dehydrogenase Mutant Gliomas: A Validation Study With Liquid Chromatography Mass Spectrometry\" Authors Zöllner Frank G, Zehender Dominik Journal / DOI Journal of magnetic resonance imaging : JMRI · DOI: 10.1002/jmri.70660 · PMID: 43217677 https://pubmed.ncbi.nlm.nih.gov/43217677/ Abstract (PubMed에 초록 없음) Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1102",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-20",
+   "hash": "fd48148c",
+   "topic": "Pathology",
+   "subtopic": "Cervical Cytology, HPV Genotyping and Histological CIN2+ in a Hospital-Based Cohort in Jordan: A Retrospective Study",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / International journal of women's health",
+   "confidence": "medium",
+   "date": "2026-12-20",
+   "path": "content/papers/2026/2026-12-20_paper-2026-1102_cervical_cytology_hpv_genotyping_and_histological_cin2_in_a_.md",
+   "snippet": "Title Cervical Cytology, HPV Genotyping and Histological CIN2+ in a Hospital Based Cohort in Jordan: A Retrospective Study Authors Matar Suzan, Al Kaabneh Awatef, Al Malahmeh Tasneem, Al Soud Asma, Al Mhairat Fedaa, Nserat Rima, Rauf Abdur ",
+   "text": "Pathology Cervical Cytology, HPV Genotyping and Histological CIN2+ in a Hospital-Based Cohort in Jordan: A Retrospective Study scraped pubmed PubMed / International journal of women's health Title Cervical Cytology, HPV Genotyping and Histological CIN2+ in a Hospital Based Cohort in Jordan: A Retrospective Study Authors Matar Suzan, Al Kaabneh Awatef, Al Malahmeh Tasneem, Al Soud Asma, Al Mhairat Fedaa, Nserat Rima, Rauf Abdur Journal / DOI International journal of women's health · DOI: 10.2147/IJWH.S643715 · PMID: 43217540 https://pubmed.ncbi.nlm.nih.gov/43217540/ Abstract BACKGROUND: In Jordan, cervical cancer screening is largely opportunistic and relies on cytology (Pap smear). Data on the agreement between cytology and high risk human papillomavirus (HPV) genotyping, and on the performance of cytology for histologically confirmed cervical intraepithelial neoplasia grade 2 or worse (CIN2+) remain limited. METHODS: We retrospectively reviewed 2881 conventional Pap smear records from 2458 women (mean age 47.0 ± 11.1 years) attending Jordanian Royal Medical Services gynaecological clinics between January 2021 and December 2023. HPV genotyping used separately collected vaginal swabs (2,228 tested records; 77.3%), and biopsy was available for 692 records (24.0%); both were clinician directed. Cytology HPV association and agreement were assessed using odds ratios and Cohen's κ. Exploratory cytology performance for CIN2+ was evaluated among 678 records with interpretable histopathology. RESULTS: Cytological abnormalities (ASCUS or worse) were found in 353 records (12.3%), and 409 smears (14.2%) were unsatisfactory. High risk HPV was detected in 44 of 2228 tested records (1.97%) and was associated with HSIL/malignant cytology (OR 59.11; 95% CI 20.12 173.62), LSIL (OR 12.67; 3.47 46.29), and ASCUS (OR 2.99; 1.35 6.60). Cytology HPV agreement was slight (κ = 0.09). Of 692 biopsies, 678 yielded interpretable histology, including 84 CIN2+ diagnoses. Among these 678 records, apparent cytology sensitivity was 58.3% and specificity was 64.8%; 35 CIN2+ records had NILM cytology. CONCLUSION: HPV positivity was associated with increasing cytological severity despite slight cytology HPV agreement. Conventional cytology yielded a substantial proportion of unsatisfactory specimens, and CIN2+ was found in some clinically selected records with NILM cytology. Separate sampling, nonconcurrent investigations and selective histological verification limit interpretation. The findings support attention to specimen adequacy and prospective evaluation of cervical screening approaches in Jordan. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1101",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-20",
+   "hash": "0993f528",
+   "topic": "Hematology-Oncology",
+   "subtopic": "Vitamins and Esophageal Squamous Cell Carcinoma: From Epidemiology to Clinical Application",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Nutrition and cancer",
+   "confidence": "medium",
+   "date": "2026-12-20",
+   "path": "content/papers/2026/2026-12-20_paper-2026-1101_vitamins_and_esophageal_squamous_cell_carcinoma_from_epidemi.md",
+   "snippet": "Title Vitamins and Esophageal Squamous Cell Carcinoma: From Epidemiology to Clinical Application Authors Liu Siying, Zhang Nan, Wang Yongjun Journal / DOI Nutrition and cancer · DOI: 10.1080/01635581.2026.2774497 · PMID: 43217782 https://pu",
+   "text": "Hematology-Oncology Vitamins and Esophageal Squamous Cell Carcinoma: From Epidemiology to Clinical Application scraped pubmed PubMed / Nutrition and cancer Title Vitamins and Esophageal Squamous Cell Carcinoma: From Epidemiology to Clinical Application Authors Liu Siying, Zhang Nan, Wang Yongjun Journal / DOI Nutrition and cancer · DOI: 10.1080/01635581.2026.2774497 · PMID: 43217782 https://pubmed.ncbi.nlm.nih.gov/43217782/ Abstract Esophageal squamous cell carcinoma (ESCC) is a common malignancy of the digestive system. In its advanced stages, it is associated with a high mortality and poor prognosis, with a 5 year survival rate of less than 20%. Despite advances in surgery, radiotherapy, chemotherapy, and immunotherapy, treatment outcomes remain suboptimal. This review summarizes current evidence regarding the role of vitamins in the prevention and treatment of ESCC. Epidemiological associations between vitamin intake or circulating vitamin concentrations and ESCC risk vary across vitamins, populations, and assessment methods and do not establish causality. Emerging mechanistic evidence indicates that vitamins and their derivatives influence ESCC development and progression by regulating one carbon metabolism, oxidative stress, apoptosis, autophagy, and antitumor immune responses. Several vitamins and their derivatives have also shown potential as adjuncts to chemotherapy and immunotherapy by enhancing treatment efficacy and overcoming therapeutic resistance. Recent advances in the development of vitamin based nanodelivery systems have further expanded opportunities for precision targeted therapy. This review also examines the controversies and challenges surrounding the clinical translation of vitamin based approaches. Vitamin related compounds and delivery strategies warrant further investigation, but current evidence does not establish vitamin supplementation as an effective strategy for ESCC prevention or treatment. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1100",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-20",
+   "hash": "533837f4",
+   "topic": "Infectious Disease",
+   "subtopic": "Genome-Informed Protein Search Databases Improve Bacterial Antigen Discovery",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Journal of proteome research",
+   "confidence": "medium",
+   "date": "2026-12-20",
+   "path": "content/papers/2026/2026-12-20_paper-2026-1100_genome_informed_protein_search_databases_improve_bacterial_a.md",
+   "snippet": "Title Genome Informed Protein Search Databases Improve Bacterial Antigen Discovery Authors Hjortswang Elisabeth, Gomez Toledo Alejandro, Malmström Lars, Malmström Johan Journal / DOI Journal of proteome research · DOI: 10.1021/acs.jproteome",
+   "text": "Infectious Disease Genome-Informed Protein Search Databases Improve Bacterial Antigen Discovery scraped pubmed PubMed / Journal of proteome research Title Genome Informed Protein Search Databases Improve Bacterial Antigen Discovery Authors Hjortswang Elisabeth, Gomez Toledo Alejandro, Malmström Lars, Malmström Johan Journal / DOI Journal of proteome research · DOI: 10.1021/acs.jproteome.6c00204 · PMID: 43217715 https://pubmed.ncbi.nlm.nih.gov/43217715/ Abstract The discovery of protective antigenic targets is essential for developing effective vaccines against bacterial pathogens and mitigating antimicrobial resistance. Despite advances in reverse vaccinology and the integration of mass spectrometry (MS) based proteomics into antigen discovery, reliable identification of conserved antigens across genetically diverse bacterial populations remains challenging. This is partly because reference based search databases inadequately represent population level sequence diversity. Here, we established a computational workflow to construct curated, genome informed protein databases that capture population diversity while controlling search space complexity. Application to Streptococcus dysgalactiae enabled definition of the pan genome and pan proteome and supported proteome wide MS searching across protein clustering resolutions. An empirical tuning strategy combining cluster typic peptides and cluster coverage was used to optimize clustering resolution. Integration with a systems antigen omics workflow enabled prioritization of conserved, empirically expressed antigens, identification of host and subspecies associated antigenic signatures, and assessment of potential cross reactivity. Application to a substantially larger S. pyogenes data set demonstrated scalability and revealed that optimal clustering parameters are species and data set dependent. Overall, integrating population level genomics with MS based proteomics reduces reference bias, improves comparability across diverse strains, and strengthens vaccine target discovery and prioritization in genetically heterogeneous bacterial pathogens. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1099",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-20",
+   "hash": "006a97a7",
+   "topic": "Cardiology",
+   "subtopic": "Effects of Eccentric versus Concentric Cycling Training on Peripheral Microvascular Adaptation in Heart Failure with Reduced Ejection Fraction (Hfref)",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Medicine and science in sports and exercise",
+   "confidence": "medium",
+   "date": "2026-12-20",
+   "path": "content/papers/2026/2026-12-20_paper-2026-1099_effects_of_eccentric_versus_concentric_cycling_training_on_p.md",
+   "snippet": "Title Effects of Eccentric versus Concentric Cycling Training on Peripheral Microvascular Adaptation in Heart Failure with Reduced Ejection Fraction (Hfref) Authors Wigati Kristanti W, Stauborg Lucy M, McLaughlin Robert A, Haynes Andrew, No",
+   "text": "Cardiology Effects of Eccentric versus Concentric Cycling Training on Peripheral Microvascular Adaptation in Heart Failure with Reduced Ejection Fraction (Hfref) scraped pubmed PubMed / Medicine and science in sports and exercise Title Effects of Eccentric versus Concentric Cycling Training on Peripheral Microvascular Adaptation in Heart Failure with Reduced Ejection Fraction (Hfref) Authors Wigati Kristanti W, Stauborg Lucy M, McLaughlin Robert A, Haynes Andrew, Nosaka Kazunori, Maiorana Andrew, Hillis Graham S, Lloyd David, et al. Journal / DOI Medicine and science in sports and exercise · DOI: 10.1249/MSS.0000000000004243 · PMID: 43217811 https://pubmed.ncbi.nlm.nih.gov/43217811/ Abstract BACKGROUND: Peripheral microvascular dysfunction is a hallmark of heart failure with reduced ejection fraction (HFrEF) and contributes to impaired thermoregulation and reduced exercise tolerance. Exercise training improves vascular function in HFrEF; however, whether different exercise modalities differentially modulate peripheral microvascular adaptations remains unclear. OBJECTIVES: This study aimed to compare the effects of eccentric and concentric training on peripheral microvascular adaptations in HFrEF patients. METHODS: Patients with HFrEF completed supervised eccentric cycling training (ECT; n=11) or concentric cycling training (CCT; n=10) for a minimum of 28 sessions at matched relative intensities (40 70% heart rate reserve). Cutaneous microvascular responses to local heating (LH) were assessed before and after training using optical coherence tomography (OCT) and laser Doppler flowmetry. RESULTS: Significant time × group interactions were observed for LH induced changes in OCT derived velocity (P=0.034), flow (P=0.019), and density (P=0.031). Following ECT, the magnitude of change in velocity, flow, and density increased from 102±11 to 126±9 µm·s⁻¹, 283±43 to 360±36 pL·s⁻¹, and 17.3±1.2 to 20.5±1.0%, respectively. In contrast, these responses remained unchanged or decreased following CCT (velocity: 106±12 to 100±10 µm·s⁻¹; flow: 351±45 to 318±38 pL·s⁻¹; density: 20.2±1.3 to 18.8±1.0%). CONCLUSIONS: Eccentric training enhanced cutaneous microvascular adaptation in patients with HFrEF, as evidenced by augmented microvascular responses to local heating. These findings support the use of eccentric exercise as a strategy to improve peripheral microvascular function in HFrEF. OCT enabled non invasive assessment of cutaneous microvascular adaptations following exercise training. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
   },
   {
    "id": "imaging-2026-1087",
