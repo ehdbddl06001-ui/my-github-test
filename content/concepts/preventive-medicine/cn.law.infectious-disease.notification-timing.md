@@ -129,6 +129,7 @@ variants:
     explanation: "환자 · 병 · 입원 여부가 달라도 급수가 기한을 정한다. 일본뇌염은 쯔쯔가무시증과 같은 제3급이라 24시간 이내에 신고한다. 증상이 무겁다고 즉시(제1급)가 되지 않고, 사람 사이에 옮지 않는다고 7일 이내(제4급 표본감시)가 되지도 않는다. 3일 · 12시간은 없는 기한이다."
     kind: application
 kr_diffs: [diff.prev.notifiable.classes-deadlines, diff.prev.notifiable.vpd-class-measles-pertussis-hib, diff.prev.notifiable.diphtheria-elimination]
+kr_diffs_skip: [diff.prev.vaccine.bcg-at-birth, diff.prev.vaccine.japanese-encephalitis, diff.prev.vaccine.influenza-trivalent, diff.prev.vaccine.influenza-target-groups, diff.prev.vaccine.influenza-egg-allergy, diff.prev.vaccine.covid19-target, diff.prev.vaccine.adult-pneumococcal, diff.prev.vaccine.zoster, diff.prev.vaccine.hpv-age-doses, diff.prev.vaccine.hpv-pregnancy-category]   # 예방접종 일정 · 대상 항목 — 신고 기한 목표와 무관
 exam_points:
   kmle: "급수별 신고 기한(제1급 즉시 · 제2 · 3급 24시간 이내 · 제4급 7일 이내)과 병명의 급수를 묻는다 [[kr-kdca-nip-notifiable-2026: 법정감염병 진단·신고 기준 p.3-4, p.17]]."
   usmle: "No class or deadline scheme — report nationally notifiable diseases to the local or state health department by case definition [[harrison-22: 129장 p.1003]]."

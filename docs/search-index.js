@@ -104,7 +104,7 @@ window.MEDKOS_INDEX = {
    "type": "concept",
    "unit": "",
    "updated": "2026-12-20",
-   "hash": "a079b844",
+   "hash": "97f9091b",
    "topic": "Preventive Medicine",
    "subtopic": "법정감염병 신고 — 기한은 급수가 정한다",
    "tags": [],
