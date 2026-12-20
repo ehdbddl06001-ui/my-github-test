@@ -181,7 +181,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 "usmle/2026-0023":["q/usmle-b-2026-0023.js","b9fdebb046",7065]
 }},
 "imaging":{"head":[
-["q/imaging-h-2026-12.js","7334538524",109986],
+["q/imaging-h-2026-12.js","c4078cf5bd",111525],
 ["q/imaging-h-2026-11.js","5a72f581cd",177600],
 ["q/imaging-h-2026-10.js","423569dad9",156503],
 ["q/imaging-h-2026-09.js","8991d3c66b",87117]
@@ -252,7 +252,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 "imaging/2026-0063":["q/imaging-b-2026-0063.js","6b43d2ed84",126310],
 "imaging/2026-0064":["q/imaging-b-2026-0064.js","98cb42004f",120935],
 "imaging/2026-0065":["q/imaging-b-2026-0065.js","564106380e",128160],
-"imaging/2026-0066":["q/imaging-b-2026-0066.js","58a9040e36",103020]
+"imaging/2026-0066":["q/imaging-b-2026-0066.js","1a2bd249fe",126858]
 }},
 "concepts":{"head":[
 ["q/concepts-h-allergy.js","4f82dc4bd7",3732],
@@ -312,7 +312,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 "concepts/cardio_edema":["q/concepts-b-cardio_edema.js","d618d0e391",18476],
 "concepts/cardio_electrical-storm":["q/concepts-b-cardio_electrical-storm.js","65919b90ca",24838],
 "concepts/cardio_focal-atrial-tachycardia":["q/concepts-b-cardio_focal-atrial-tachycardia.js","8e75f5d1b9",24687],
-"concepts/cardio_heart-failure":["q/concepts-b-cardio_heart-failure.js","d8ff48bc43",50431],
+"concepts/cardio_heart-failure":["q/concepts-b-cardio_heart-failure.js","79cd439b4f",49951],
 "concepts/cardio_heart-transplant":["q/concepts-b-cardio_heart-transplant.js","019c43d445",23202],
 "concepts/cardio_hypertrophic-cardiomyopathy":["q/concepts-b-cardio_hypertrophic-cardiomyopathy.js","c1add5e1ab",21976],
 "concepts/cardio_incomplete-rbbb":["q/concepts-b-cardio_incomplete-rbbb.js","8750b007d6",25055],
@@ -359,7 +359,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 "concepts/endo_hypoglycemia":["q/concepts-b-endo_hypoglycemia.js","548607b643",19477],
 "concepts/endo_pheochromocytoma":["q/concepts-b-endo_pheochromocytoma.js","651a11c968",38659],
 "concepts/endo_primary-hyperparathyroidism":["q/concepts-b-endo_primary-hyperparathyroidism.js","a9a5a6d946",22748],
-"concepts/endo_sglt2-inhibitor":["q/concepts-b-endo_sglt2-inhibitor.js","2d63dd2fd4",20482],
+"concepts/endo_sglt2-inhibitor":["q/concepts-b-endo_sglt2-inhibitor.js","41ebac39f4",19989],
 "concepts/endo_thyroid-follicular-cell":["q/concepts-b-endo_thyroid-follicular-cell.js","d2362fe6ad",27005],
 "concepts/endo_thyroid-hormone-synthesis":["q/concepts-b-endo_thyroid-hormone-synthesis.js","5f94fe093f",31528],
 "concepts/endo_thyroid-nodule":["q/concepts-b-endo_thyroid-nodule.js","098a7cdfab",21915],

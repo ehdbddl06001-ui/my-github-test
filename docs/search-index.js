@@ -1,15 +1,15 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-12-20",
+ "generated": "2026-12-21",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5084,
+  "total": 5087,
   "byType": {
+   "imaging": 1070,
    "concept": 299,
    "paper": 1098,
-   "imaging": 1067,
    "kmle": 2160,
    "usmle": 354,
    "structbio": 11,
@@ -23,7 +23,7 @@ window.MEDKOS_INDEX = {
    "Nephrology": 302,
    "Infectious Disease": 275,
    "Pediatrics": 267,
-   "순환기": 214,
+   "순환기": 217,
    "Obstetrics & Gynecology": 195,
    "Psychiatry": 170,
    "Neurology": 169,
@@ -92,13 +92,76 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
+   "high": 3560,
    "medium": 1523,
-   "high": 3557,
    "low": 4
   },
   "tagCount": 5809
  },
  "docs": [
+  {
+   "id": "imaging-2026-1071",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-20",
+   "hash": "fdd005e4",
+   "topic": "순환기",
+   "subtopic": "ECG reading — slow pulse in a marathon runner",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261220T201738Z_일일심전도_2026-12-21_3units_3q_413b0a23",
+   "confidence": "high",
+   "date": "2026-12-20",
+   "path": "content/imaging/2026/imaging-2026-1071.md",
+   "snippet": "A 39 year old man comes to the physician for a preparticipation evaluation before his first marathon. He runs about 60 km each week and feels well. He has never had dizziness, syncope, chest pain, or exercise intolerance, and he takes no me",
+   "text": "순환기 ECG reading — slow pulse in a marathon runner opendata usmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261220T201738Z_일일심전도_2026-12-21_3units_3q_413b0a23 A 39 year old man comes to the physician for a preparticipation evaluation before his first marathon. He runs about 60 km each week and feels well. He has never had dizziness, syncope, chest pain, or exercise intolerance, and he takes no medications. His pulse is 51/min and regular, and blood pressure is 118/72 mm Hg. Cardiac examination shows a regular rhythm without murmurs. Serum potassium and thyroid stimulating hormone concentrations are within the reference ranges. An ECG is shown. Which of the following is the most likely cause of this ECG finding? A. Increased vagal tone B. Sinus node dysfunction C. Hypothyroidism D. Beta adrenergic blockade E. Hyperkalemia"
+  },
+  {
+   "id": "imaging-2026-1070",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-20",
+   "hash": "7f44d1e1",
+   "topic": "순환기",
+   "subtopic": "심전도 처치 — 오래 방치한 고혈압과 숨참이 있는 고령 남성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261220T201738Z_일일심전도_2026-12-21_3units_3q_413b0a23",
+   "confidence": "high",
+   "date": "2026-12-20",
+   "path": "content/imaging/2026/imaging-2026-1070.md",
+   "snippet": "85세 남자가 석 달 전부터 계단을 오르면 숨이 차서 왔다. 20년 전 고혈압을 진단받았으나 약을 띄엄띄엄 먹었다. 흉통 · 실신은 없고 밤에 숨이 차서 깬 적도 없다. 혈압 172/96 mmHg, 맥박 88회/분, 호흡 16회/분, 산소포화도 96 % 이다. 심첨박동이 넓게 만져지고 제4심음이 들리며 수축기 잡음은 없다. 폐 청진은 정상이고 다리 부종은 없다. 크레아티닌 1.1 mg/dL 이다. 12유도 심전도는 그림과 같다",
+   "text": "순환기 심전도 처치 — 오래 방치한 고혈압과 숨참이 있는 고령 남성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261220T201738Z_일일심전도_2026-12-21_3units_3q_413b0a23 85세 남자가 석 달 전부터 계단을 오르면 숨이 차서 왔다. 20년 전 고혈압을 진단받았으나 약을 띄엄띄엄 먹었다. 흉통 · 실신은 없고 밤에 숨이 차서 깬 적도 없다. 혈압 172/96 mmHg, 맥박 88회/분, 호흡 16회/분, 산소포화도 96 % 이다. 심첨박동이 넓게 만져지고 제4심음이 들리며 수축기 잡음은 없다. 폐 청진은 정상이고 다리 부종은 없다. 크레아티닌 1.1 mg/dL 이다. 12유도 심전도는 그림과 같다. 다음 검사로 가장 적절한 것은? A. 24시간 활동 심전도 B. 심장 자기공명영상 C. 경흉부 심초음파 D. 운동부하 심전도 E. 관상동맥 조영술"
+  },
+  {
+   "id": "imaging-2026-1069",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-20",
+   "hash": "cdbe25ab",
+   "topic": "순환기",
+   "subtopic": "심전도 판독 — 맥이 둘씩 묶여 뛰는 느낌의 노인",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261220T201738Z_일일심전도_2026-12-21_3units_3q_413b0a23",
+   "confidence": "high",
+   "date": "2026-12-20",
+   "path": "content/imaging/2026/imaging-2026-1069.md",
+   "snippet": "73세 남자가 한 달 전부터 맥이 둘씩 묶여 뛰다가 잠깐 쉬는 느낌이 들어 왔다. 어지럼 · 실신 · 흉통은 없다. 고혈압으로 암로디핀을 복용하며, 하루 커피를 4잔 마신다. 혈압 134/80 mmHg, 맥박 불규칙 약 75회/분, 호흡 14회/분이다. 심음은 불규칙하고 잡음은 없다. 혈청 칼륨 4.2 mEq/L, 갑상선자극호르몬은 정상이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 심방세동 B",
+   "text": "순환기 심전도 판독 — 맥이 둘씩 묶여 뛰는 느낌의 노인 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261220T201738Z_일일심전도_2026-12-21_3units_3q_413b0a23 73세 남자가 한 달 전부터 맥이 둘씩 묶여 뛰다가 잠깐 쉬는 느낌이 들어 왔다. 어지럼 · 실신 · 흉통은 없다. 고혈압으로 암로디핀을 복용하며, 하루 커피를 4잔 마신다. 혈압 134/80 mmHg, 맥박 불규칙 약 75회/분, 호흡 14회/분이다. 심음은 불규칙하고 잡음은 없다. 혈청 칼륨 4.2 mEq/L, 갑상선자극호르몬은 정상이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 심방세동 B. 심방조기수축 이단맥 C. 심실조기수축 이단맥 D. 2도 1형 방실차단 E. 동방차단"
+  },
   {
    "id": "cn.law.infectious-disease.notification-timing",
    "type": "concept",
