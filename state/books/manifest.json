@@ -533,9 +533,9 @@
    ]
   },
   "소아청소년과": {
-   "hash": "ca3eed15c374794421df",
-   "version": 22,
-   "date": "2026-12-19",
+   "hash": "11e77319b60d0b545b8c",
+   "version": 23,
+   "date": "2026-12-20",
    "file": "MedKOS_학습서_소아청소년과.pdf",
    "pages": 20,
    "template_version": 13,
@@ -591,7 +591,7 @@
     "cn.peds.febrile-uti.imaging-workup": {
      "title": "영아 첫 열성 요로감염 — 영상은 초음파부터, VCUG 는 조건부",
      "page": 17,
-     "concept_hash": "e128a950c3d54d9f",
+     "concept_hash": "ddfed28b159cf22e",
      "concept_version": 3
     },
     "cn.peds.febrile-seizure.workup": {
@@ -603,9 +603,9 @@
    },
    "drive": {
     "id": "1LS7tpD1YghoS8oXL3bHjGwtp0umENFev",
-    "md5": "bfefc7d613a2c0c77b9d1d8fe084cac9",
-    "version": 22,
-    "uploaded": "2026-12-19T09:56:08+09:00"
+    "md5": "7d886d9f5d6e6c2819ae439121c383eb",
+    "version": 23,
+    "uploaded": "2026-12-20T09:05:46+09:00"
    },
    "archive": [
     "MedKOS_학습서_소아청소년과_v1_2026-09-22.pdf",
@@ -629,16 +629,17 @@
     "MedKOS_학습서_소아청소년과_v19_2026-11-26.pdf",
     "MedKOS_학습서_소아청소년과_v20_2026-11-30.pdf",
     "MedKOS_학습서_소아청소년과_v21_2026-12-11.pdf",
-    "MedKOS_학습서_소아청소년과_v22_2026-12-19.pdf"
+    "MedKOS_학습서_소아청소년과_v22_2026-12-19.pdf",
+    "MedKOS_학습서_소아청소년과_v23_2026-12-20.pdf"
    ],
    "changes": [
-    "내용 수정: 급성 류마티스열 — 급성기 뒤엔 벤자틴 4주마다 재발 예방"
+    "내용 수정: 영아 첫 열성 요로감염 — 영상은 초음파부터, VCUG 는 조건부"
    ]
   },
   "안과": {
-   "hash": "b630a6639f577ce10d3f",
-   "version": 24,
-   "date": "2026-12-19",
+   "hash": "7f77859845db329131a0",
+   "version": 25,
+   "date": "2026-12-20",
    "file": "MedKOS_학습서_안과.pdf",
    "pages": 17,
    "template_version": 13,
@@ -646,7 +647,7 @@
     "cn.ophth.postop-endophthalmitis.tap-inject-vs-vitrectomy": {
      "title": "급성 수술 후 안내염 — 시력이 즉시 절제술을 가른다",
      "page": 2,
-     "concept_hash": "99950f7c321bc098",
+     "concept_hash": "7f42dcb232d2114e",
      "concept_version": 4
     },
     "cn.ophth.herpes-zoster-ophthalmicus.antiviral-slit-lamp": {
@@ -694,9 +695,9 @@
    },
    "drive": {
     "id": "1HMJrh-xHhGTmpwSB3quvZA7vY-KBH8Fm",
-    "md5": "1ad1d66283f3396359bce3156a89c1b3",
-    "version": 24,
-    "uploaded": "2026-12-19T09:56:08+09:00"
+    "md5": "7b428ed1bee6373139793eb58ed4cda7",
+    "version": 25,
+    "uploaded": "2026-12-20T09:05:46+09:00"
    },
    "archive": [
     "MedKOS_학습서_안과_v1_2026-09-23.pdf",
@@ -722,10 +723,11 @@
     "MedKOS_학습서_안과_v21_2026-11-24.pdf",
     "MedKOS_학습서_안과_v22_2026-12-01.pdf",
     "MedKOS_학습서_안과_v23_2026-12-11.pdf",
-    "MedKOS_학습서_안과_v24_2026-12-19.pdf"
+    "MedKOS_학습서_안과_v24_2026-12-19.pdf",
+    "MedKOS_학습서_안과_v25_2026-12-20.pdf"
    ],
    "changes": [
-    "내용 수정: 망막중심동맥폐쇄 — 50세 이상은 동맥염부터 가린다"
+    "내용 수정: 급성 수술 후 안내염 — 시력이 즉시 절제술을 가른다"
    ]
   },
   "정형외과": {
@@ -1185,9 +1187,9 @@
    ]
   },
   "정신건강의학과": {
-   "hash": "b3a30939a2d6c300f8e0",
-   "version": 14,
-   "date": "2026-12-01",
+   "hash": "5bb3d9839b5477b3bb35",
+   "version": 15,
+   "date": "2026-12-20",
    "file": "MedKOS_학습서_정신건강의학과.pdf",
    "pages": 14,
    "template_version": 13,
@@ -1195,7 +1197,7 @@
     "cn.psy.ocd.ssri-trial-optimization": {
      "title": "강박장애 — SSRI 시작 용량 4주 무반응은 증량·유지가 먼저",
      "page": 2,
-     "concept_hash": "d247752892776d07",
+     "concept_hash": "78c826805a05b340",
      "concept_version": 3
     },
     "cn.psy.serotonin-syndrome.cyproheptadine-refractory": {
@@ -1231,9 +1233,9 @@
    },
    "drive": {
     "id": "1ZQToBsTHL2kPkoAh0qBCglJGTuVQnQ5o",
-    "md5": "d2ea4cf39a19e0d5e5ed34175ed538f8",
-    "version": 14,
-    "uploaded": "2026-12-01T19:10:59+09:00"
+    "md5": "ecc6ed00223d3645b53c1befd5d55b89",
+    "version": 15,
+    "uploaded": "2026-12-20T09:05:46+09:00"
    },
    "archive": [
     "MedKOS_학습서_정신건강의학과_v1_2026-09-23.pdf",
@@ -1249,10 +1251,11 @@
     "MedKOS_학습서_정신건강의학과_v11_2026-11-25.pdf",
     "MedKOS_학습서_정신건강의학과_v12_2026-11-29.pdf",
     "MedKOS_학습서_정신건강의학과_v13_2026-11-30.pdf",
-    "MedKOS_학습서_정신건강의학과_v14_2026-12-01.pdf"
+    "MedKOS_학습서_정신건강의학과_v14_2026-12-01.pdf",
+    "MedKOS_학습서_정신건강의학과_v15_2026-12-20.pdf"
    ],
    "changes": [
-    "내용 갱신: 신체증상장애 — 괴로운 증상이 있으면 질병불안이 아니다 (정리본 vNone → v1)"
+    "내용 수정: 강박장애 — SSRI 시작 용량 4주 무반응은 증량·유지가 먼저"
    ]
   },
   "류마티스내과": {
@@ -1792,11 +1795,11 @@
    ]
   },
   "혈액종양내과": {
-   "hash": "e519eabc38213b2e5888",
-   "version": 17,
-   "date": "2026-12-19",
+   "hash": "baa2fc132886f325a4bb",
+   "version": 18,
+   "date": "2026-12-20",
    "file": "MedKOS_학습서_혈액종양내과.pdf",
-   "pages": 18,
+   "pages": 20,
    "template_version": 13,
    "units": {
     "cn.onc.her2-breast-cancer.trastuzumab-baseline-echo": {
@@ -1849,22 +1852,28 @@
     },
     "cn.heme.ttp.immediate-plasma-exchange": {
      "title": "혈전성 혈소판감소자색반병 — 결과 전에 혈장교환",
-     "page": 16,
+     "page": 17,
      "concept_hash": "0a7fc2cb8a8f7867",
      "concept_version": 2
     },
+    "cn.heme.coagulation-disorders.mixing-study-interpretation": {
+     "title": "응고 시간 연장 — 혼합검사가 결핍과 억제인자를 가른다",
+     "page": 19,
+     "concept_hash": "23ed80016cbde7ca",
+     "concept_version": 1
+    },
     "cn.hem.vitamin-k-deficiency.factor-v-vs-vii": {
      "title": "Oozing at a Central Line Site and Blood in the Urine in the Third Week of Hospital Antibiotics in a Man in His Early Sixties Who Barely Ate after Surgery",
-     "page": 18,
+     "page": 20,
      "concept_hash": null,
      "concept_version": null
     }
    },
    "drive": {
     "id": "1deFd_j5r6G_Z3gOUIDyMxTTPxDRastUS",
-    "md5": "3e24fec9d5a293e0aaf67cf130f32cf0",
-    "version": 17,
-    "uploaded": "2026-12-19T09:56:08+09:00"
+    "md5": "ef25bdf53dfc628ab079315e0084c9f4",
+    "version": 18,
+    "uploaded": "2026-12-20T09:05:46+09:00"
    },
    "archive": [
     "MedKOS_학습서_혈액종양내과_v1_2026-09-25.pdf",
@@ -1883,10 +1892,11 @@
     "MedKOS_학습서_혈액종양내과_v14_2026-12-01.pdf",
     "MedKOS_학습서_혈액종양내과_v15_2026-12-03.pdf",
     "MedKOS_학습서_혈액종양내과_v16_2026-12-11.pdf",
-    "MedKOS_학습서_혈액종양내과_v17_2026-12-19.pdf"
+    "MedKOS_학습서_혈액종양내과_v17_2026-12-19.pdf",
+    "MedKOS_학습서_혈액종양내과_v18_2026-12-20.pdf"
    ],
    "changes": [
-    "내용 수정: GATA3 — 기원을 묻는 계통 표지, 치료 예측이 아니다"
+    "새 단원: 응고 시간 연장 — 혼합검사가 결핍과 억제인자를 가른다"
    ]
   },
   "알레르기내과": {
@@ -2422,11 +2432,11 @@
    ]
   },
   "예방의학": {
-   "hash": "344fc188780d96ab7e3e",
-   "version": 6,
-   "date": "2026-12-04",
+   "hash": "b01906912f24a527123d",
+   "version": 7,
+   "date": "2026-12-20",
    "file": "MedKOS_학습서_예방의학.pdf",
-   "pages": 19,
+   "pages": 20,
    "template_version": 13,
    "units": {
     "cn.prev.association-measures.rr-or-ar-selection": {
@@ -2459,30 +2469,36 @@
      "concept_hash": "9ac7582ed6208e36",
      "concept_version": 3
     },
+    "cn.law.infectious-disease.notification-timing": {
+     "title": "법정감염병 신고 — 기한은 급수가 정한다",
+     "page": 11,
+     "concept_hash": "674f193d124b49a8",
+     "concept_version": 1
+    },
     "cn.prev.outbreak-investigation.epidemic-curve-and-steps": {
      "title": "집단 발병 — 유행 곡선으로 전파 양식을 읽는다",
-     "page": 11,
+     "page": 13,
      "concept_hash": "372f50a10576ee97",
      "concept_version": 2
     },
     "cn.prev.occupational-disease.exposure-to-disease-matching": {
      "title": "직업성 질환 — 노출 물질과 소견을 짝짓는다",
-     "page": 14,
+     "page": 15,
      "concept_hash": "eb58d10db2243f5c",
      "concept_version": 1
     },
     "cn.prev.provider-payment.incentive-comparison": {
      "title": "진료비 지불 제도 — 무엇에 돈을 주면 무엇이 느나",
-     "page": 17,
+     "page": 18,
      "concept_hash": "46b37bca9c660b99",
      "concept_version": 1
     }
    },
    "drive": {
     "id": "1CRSMdEBHbezBMvnFHhLM3hSu-BtqAt58",
-    "md5": "2ef3bab02c3c91d771e471906ad07c4a",
-    "version": 6,
-    "uploaded": "2026-12-04T19:54:07+09:00"
+    "md5": "a076fb670a568489a1dcf0ea272a5936",
+    "version": 7,
+    "uploaded": "2026-12-20T09:05:46+09:00"
    },
    "archive": [
     "MedKOS_학습서_예방의학_v1_2026-11-20.pdf",
@@ -2490,10 +2506,11 @@
     "MedKOS_학습서_예방의학_v3_2026-11-30.pdf",
     "MedKOS_학습서_예방의학_v4_2026-12-01.pdf",
     "MedKOS_학습서_예방의학_v5_2026-12-03.pdf",
-    "MedKOS_학습서_예방의학_v6_2026-12-04.pdf"
+    "MedKOS_학습서_예방의학_v6_2026-12-04.pdf",
+    "MedKOS_학습서_예방의학_v7_2026-12-20.pdf"
    ],
    "changes": [
-    "내용 갱신: 집단 발병 — 유행 곡선으로 전파 양식을 읽는다 (정리본 v1 → v2)"
+    "새 단원: 법정감염병 신고 — 기한은 급수가 정한다"
    ]
   },
   "순환기내과 1권": {
@@ -3159,13 +3176,19 @@
    ]
   },
   "약리학": {
-   "hash": "33fbc84d0af221081aef",
-   "version": 6,
-   "date": "2026-12-19",
+   "hash": "bba48aab946c96986e6e",
+   "version": 7,
+   "date": "2026-12-20",
    "file": "MedKOS_학습서_약리학.pdf",
-   "pages": 6,
+   "pages": 8,
    "template_version": 13,
    "units": {
+    "cn.pharm.drug-distribution.barrier-site-penetration": {
+     "title": "약물 분포 — 장벽 뒤 감염엔 약이 닿는 길을 고른다",
+     "page": 2,
+     "concept_hash": "9ceb48b58dea80d4",
+     "concept_version": 1
+    },
     "cn.pharm.digoxin.na-k-atpase-inhibition": {
      "title": "digoxin(디곡신) — Na⁺/K⁺-ATPase 를 막아 수축·전도·칼륨이 바뀐다",
      "page": 2,
@@ -3174,46 +3197,52 @@
     },
     "cn.pharm.nondihydropyridine-ccb.av-node-negative-inotropy": {
      "title": "verapamil(베라파밀) · diltiazem(딜티아젬) — 방실결절과 수축을 함께 늦춘다",
-     "page": 2,
+     "page": 3,
      "concept_hash": "d3a12dcaa26a7e43",
+     "concept_version": 1
+    },
+    "cn.pharm.ssri.reuptake-block-delayed-adaptation": {
+     "title": "SSRI — 재흡수는 몇 시간, 효과는 몇 주",
+     "page": 4,
+     "concept_hash": "81c68b98bce004c6",
      "concept_version": 1
     },
     "cn.pharm.antiseizure-drugs.excitation-inhibition-targets": {
      "title": "항경련제 기전 — 흥분을 막거나 억제를 키운다",
-     "page": 3,
+     "page": 4,
      "concept_hash": "911609ecce7d415e",
      "concept_version": 1
     },
     "cn.pharm.colchicine.microtubule-neutrophil": {
      "title": "colchicine(콜히친) — 호중구가 염증 자리로 못 가게 한다",
-     "page": 3,
+     "page": 5,
      "concept_hash": "f967955465501b0c",
      "concept_version": 1
     },
     "cn.pharm.gonadal-axis-drugs.feedback-release-suppress-bypass": {
      "title": "생식샘 축 약물 — 되먹임을 풀거나, 걸거나, 건너뛴다",
-     "page": 4,
+     "page": 6,
      "concept_hash": "a0230c3fb1236f28",
      "concept_version": 1
     },
     "cn.pharm.lithium.renal-handling-dialyzability": {
      "title": "lithium(리튬) 약동학 — 콩팥이 내보내고 투석이 잘 뺀다",
-     "page": 5,
+     "page": 7,
      "concept_hash": "7c43935423b89e8e",
      "concept_version": 1
     },
     "cn.pharm.sodium-channel-blockade.qrs-widening": {
      "title": "빠른 나트륨통로 차단 — 0기가 늦어 QRS 가 넓어진다",
-     "page": 6,
+     "page": 7,
      "concept_hash": "b3b56c723c8e57ff",
      "concept_version": 1
     }
    },
    "drive": {
     "id": "1008BrKTmm_gZRRBxNP7FHHlrhUNSmMDL",
-    "md5": "2dd1035800381114c37585b327958000",
-    "version": 6,
-    "uploaded": "2026-12-19T09:56:08+09:00"
+    "md5": "e0fa912e01ce21a43008bb0f83e9f9db",
+    "version": 7,
+    "uploaded": "2026-12-20T09:05:46+09:00"
    },
    "archive": [
     "MedKOS_학습서_약리학_v1_2026-11-25.pdf",
@@ -3221,10 +3250,12 @@
     "MedKOS_학습서_약리학_v3_2026-11-29.pdf",
     "MedKOS_학습서_약리학_v4_2026-12-01.pdf",
     "MedKOS_학습서_약리학_v5_2026-12-12.pdf",
-    "MedKOS_학습서_약리학_v6_2026-12-19.pdf"
+    "MedKOS_학습서_약리학_v6_2026-12-19.pdf",
+    "MedKOS_학습서_약리학_v7_2026-12-20.pdf"
    ],
    "changes": [
-    "새 단원: 생식샘 축 약물 — 되먹임을 풀거나, 걸거나, 건너뛴다"
+    "새 단원: 약물 분포 — 장벽 뒤 감염엔 약이 닿는 길을 고른다",
+    "새 단원: SSRI — 재흡수는 몇 시간, 효과는 몇 주"
    ]
   },
   "병리학": {
@@ -3272,13 +3303,13 @@
  },
  "index": {
   "file": "MedKOS_학습서_전체목차.pdf",
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "15f567f254d30aa8a917c204919c311f",
+   "md5": "57dbbd2f9c324fab9c8fa8acb2101d5d",
    "version": null,
-   "uploaded": "2026-12-19T09:56:08+09:00"
+   "uploaded": "2026-12-20T09:05:46+09:00"
   }
  },
- "updated": "2026-12-19"
+ "updated": "2026-12-20"
 }
