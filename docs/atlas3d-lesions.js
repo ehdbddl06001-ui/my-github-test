@@ -3956,6 +3956,38 @@ window.ATLAS3D_LESIONS = {
     },
     {
      "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-1078.png",
+     "modality": "XR_MSK",
+     "title": "류마티스·근골격 — 석고붕대를 푼 뒤 손목에 만져지는 단단한 혹",
+     "findings": "측면 X선에서 원위 요골 골간단의 골절선이 흐려지며 메워지고, 그 주위 피질을 따라 매끈하고 단단하게 붙은 골막 신생골(가골)이 있다. 넘어진 지 4주에 해당하는 정상 골절 치유이고, 만져지는 혹은 이 가골이다. 통증 · 열 · 염증 수치가 없고, 골막 반응이 골절 부위에 국한된 연속된 모양이라 종양 · 감염의 공격적 양상이 아니다. 소아의 가골은 몇 달에 걸쳐 재형성되어 사라지므로 경과 관찰한다.",
+     "look": [],
+     "answer": "경과 관찰",
+     "caption": "왼쪽 손목 측면 단순 X선, L 표지는 원본의 것 — 크기 조정만 (GRAZPEDWRI-DX, figshare, CC BY 4.0 — 크롭·보정 없음)",
+     "conceptId": "",
+     "qid": "imaging-2026-1078",
+     "credit": "GRAZPEDWRI-DX (figshare, CC BY 4.0)",
+     "license": "Creative Commons Attribution 4.0 International",
+     "url": "https://figshare.com/articles/dataset/GRAZPEDWRI-DX/14825193",
+     "auto": true
+    },
+    {
+     "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-1074.png",
+     "modality": "MG",
+     "title": "외과 — 선별 유방촬영에서 발견된 미세석회",
+     "findings": "확대 영상에서 가늘고 길쭉한 선형 · 분지형 미세석회가 크기와 모양이 제각각(다형성)인 채 유관을 따라 일렬로(구역성) 늘어서 있다. 이것은 유관 안에서 괴사한 종양 찌꺼기가 석회화한 모양으로 BI-RADS 5(악성 강하게 의심)다. 초음파에서 종괴가 보이지 않으므로 유방촬영 유도 하 입체정위(정위적) 진공보조 조직검사로 조직을 얻어 확진한다. 확진 전에 수술 범위를 정하지 않는다.",
+     "look": [],
+     "answer": "입체정위 조직검사",
+     "caption": "유방촬영 내외사위(MLO) 영상에서 병변 둘레만 잘라 확대한 사진 (TCIA, CC BY 3.0 — 크롭과 등비 축소만, 표시 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
+     "conceptId": "",
+     "qid": "imaging-2026-1074",
+     "credit": "CBIS-DDSM, The Cancer Imaging Archive (CC BY 3.0) · P_00445 LEFT MLO",
+     "license": "Creative Commons Attribution 3.0 Unported",
+     "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.9590.100.1.2.276800539010332102615505729721912100322",
+     "auto": true
+    },
+    {
+     "kind": "imaging",
      "src": "assets/imaging/imaging-2026-0966.png",
      "modality": "XR_MSK",
      "title": "류마티스·근골격 — 넘어진 고령 여성의 어깨 골절",
@@ -3968,38 +4000,6 @@ window.ATLAS3D_LESIONS = {
      "credit": "FracAtlas (figshare, CC BY 4.0)",
      "license": "Creative Commons Attribution 4.0 International",
      "url": "https://figshare.com/articles/dataset/The_dataset/22363012",
-     "auto": true
-    },
-    {
-     "kind": "imaging",
-     "src": "assets/imaging/imaging-2026-0941.png",
-     "modality": "XR_MSK",
-     "title": "류마티스·근골격 — 그네에서 떨어진 어린이의 다리 통증",
-     "findings": "X선에서 경골 골간 아래 1/3 에 비스듬한 골절선이 있고 전위·각형성이 거의 없으며 비골은 온전하다. 성장판이 열린 아이의 단독 경골 골간 골절이다. 피부 상처가 없고(폐쇄성) 맥박·감각·운동이 정상이며 구획이 부드러워 신경혈관 손상이나 구획증후군 소견이 없다. 소아는 골막이 두껍고 재형성 능력이 커서 이런 골절은 무릎 위부터 발까지 고정하는 장하지 석고붕대로 보존 치료한다.",
-     "look": [],
-     "answer": "장하지 석고붕대 고정",
-     "caption": "하퇴 측면 단순 X선, 원본 그대로 크기 조정만 (figshare, CC BY 4.0 — 크롭·보정 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
-     "conceptId": "",
-     "qid": "imaging-2026-0941",
-     "credit": "FracAtlas (figshare, CC BY 4.0)",
-     "license": "Creative Commons Attribution 4.0 International",
-     "url": "https://figshare.com/articles/dataset/The_dataset/22363012",
-     "auto": true
-    },
-    {
-     "kind": "imaging",
-     "src": "assets/imaging/imaging-2026-0888.png",
-     "modality": "MG",
-     "title": "외과계 — 검진 유방촬영의 미세석회",
-     "findings": "확대 사진에 가늘고(fine) 가지를 치는 선형 미세석회가 관을 따라 구역성으로 모여 있다 — 관 안의 괴사 찌꺼기에 생긴 석회로, BI-RADS 5(악성 가능성 95% 이상)의 형태다(옆의 둥근 굵은 석회 1개는 양성형). 조직 확인이 반드시 필요하고, 이런 미세석회는 초음파로 보이지 않으므로 유방촬영으로 위치를 잡는 정위(입체정위) 진공보조 생검을 한다.",
-     "look": [],
-     "answer": "정위 진공보조 생검",
-     "caption": "유방촬영 두미 방향 영상에서 병변 둘레만 잘라 확대한 사진 (TCIA, CC BY 3.0 — 크롭과 등비 축소만, 표시 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
-     "conceptId": "",
-     "qid": "imaging-2026-0888",
-     "credit": "CBIS-DDSM, The Cancer Imaging Archive (CC BY 3.0) · P_01425 LEFT CC",
-     "license": "Creative Commons Attribution 3.0 Unported",
-     "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.9590.100.1.2.327202378213120326229296954042180395555",
      "auto": true
     }
    ]
@@ -10734,6 +10734,22 @@ window.ATLAS3D_LESIONS = {
     },
     {
      "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-1074.png",
+     "modality": "MG",
+     "title": "외과 — 선별 유방촬영에서 발견된 미세석회",
+     "findings": "확대 영상에서 가늘고 길쭉한 선형 · 분지형 미세석회가 크기와 모양이 제각각(다형성)인 채 유관을 따라 일렬로(구역성) 늘어서 있다. 이것은 유관 안에서 괴사한 종양 찌꺼기가 석회화한 모양으로 BI-RADS 5(악성 강하게 의심)다. 초음파에서 종괴가 보이지 않으므로 유방촬영 유도 하 입체정위(정위적) 진공보조 조직검사로 조직을 얻어 확진한다. 확진 전에 수술 범위를 정하지 않는다.",
+     "look": [],
+     "answer": "입체정위 조직검사",
+     "caption": "유방촬영 내외사위(MLO) 영상에서 병변 둘레만 잘라 확대한 사진 (TCIA, CC BY 3.0 — 크롭과 등비 축소만, 표시 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
+     "conceptId": "",
+     "qid": "imaging-2026-1074",
+     "credit": "CBIS-DDSM, The Cancer Imaging Archive (CC BY 3.0) · P_00445 LEFT MLO",
+     "license": "Creative Commons Attribution 3.0 Unported",
+     "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.9590.100.1.2.276800539010332102615505729721912100322",
+     "auto": true
+    },
+    {
+     "kind": "imaging",
      "src": "assets/imaging/imaging-2026-0910.png",
      "modality": "MG",
      "title": "외과계 — 검진 유방촬영의 불규칙한 종괴",
@@ -10760,22 +10776,6 @@ window.ATLAS3D_LESIONS = {
      "conceptId": "",
      "qid": "imaging-2026-0455",
      "credit": "BrEaST-Lesions-USG, The Cancer Imaging Archive (CC BY 4.0) · case185",
-     "license": "Creative Commons Attribution 4.0 International",
-     "url": "https://www.cancerimagingarchive.net/collection/breast-lesions-usg/",
-     "auto": true
-    },
-    {
-     "kind": "imaging",
-     "src": "assets/imaging/imaging-2026-0432.png",
-     "modality": "US",
-     "title": "외과계 — 폐경 후 여성의 단단한 유방 종괴와 초음파",
-     "findings": "초음파에서 종괴가 불규칙한 모양, 세로가 긴 비평행 방향, 불명확·각진 외곽을 보인다 — 모두 악성을 시사하는 소견이라 BI-RADS 4~5 이다. 조직 진단이 다음 단계이며, 표준은 영상 유도 중심부 바늘생검이다(조직형·호르몬수용체·HER2 까지 확인).",
-     "look": [],
-     "answer": "초음파 유도 중심부 바늘생검",
-     "caption": "유방 초음파 회색조 영상, 원본 그대로 (TCIA, CC BY 4.0 — 자르기·보정 없음)",
-     "conceptId": "",
-     "qid": "imaging-2026-0432",
-     "credit": "BrEaST-Lesions-USG, The Cancer Imaging Archive (CC BY 4.0) · case013",
      "license": "Creative Commons Attribution 4.0 International",
      "url": "https://www.cancerimagingarchive.net/collection/breast-lesions-usg/",
      "auto": true
@@ -12500,6 +12500,22 @@ window.ATLAS3D_LESIONS = {
     },
     {
      "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-1076.png",
+     "modality": "MR",
+     "title": "부인과 — 월경량이 많아져 빈혈이 생긴 30대 여성",
+     "findings": "T2 시상면에서 자궁 몸통에 경계가 뚜렷한 큰 둥근 종괴가 있고, 신호가 근층보다 낮거나 비슷한 소용돌이 모양이다. 밝은 내막 띠가 종괴에 눌려 활처럼 휘며 내강 쪽으로 밀려 있다 — 내강을 변형시키는 점막하 성분이 있는 자궁근종이다. 내막 표면이 넓어지고 자궁 수축이 방해되어 월경과다가 생기고, 그 결과 철결핍빈혈(작은 적혈구 · 낮은 페리틴)이 왔다.",
+     "look": [],
+     "answer": "자궁근종",
+     "caption": "골반 MRI 시상면 T2 강조영상 1장, 화면 왼쪽 = 환자 앞쪽 (figshare, CC BY 4.0 — 크롭·보정·분할 표시 없음)",
+     "conceptId": "",
+     "qid": "imaging-2026-1076",
+     "credit": "Pan et al., figshare 23541312 (CC BY 4.0) · UMD_221129_280",
+     "license": "Creative Commons Attribution 4.0 International",
+     "url": "https://figshare.com/articles/dataset/UMD_zip/23541312",
+     "auto": true
+    },
+    {
+     "kind": "imaging",
      "src": "assets/imaging/imaging-2026-0190.jpg",
      "modality": "CT",
      "title": "산과 — 포상기태 뒤 폐 결절과 상승하는 β-hCG",
@@ -13080,7 +13096,7 @@ window.ATLAS3D_LESIONS = {
     "category": "lesion"
    }
   ],
-  "imaging-2026-0966": [
+  "imaging-2026-1078": [
    {
     "id": "lesion.rheum.wrist-cppd-ra",
     "scene": "o3d-hand",
@@ -13088,15 +13104,7 @@ window.ATLAS3D_LESIONS = {
     "category": "lesion"
    }
   ],
-  "imaging-2026-0941": [
-   {
-    "id": "lesion.rheum.wrist-cppd-ra",
-    "scene": "o3d-hand",
-    "title": "손목 삼각섬유연골(TFCC) 석회화 · 류마티스 관절염 변형",
-    "category": "lesion"
-   }
-  ],
-  "imaging-2026-0888": [
+  "imaging-2026-1074": [
    {
     "id": "lesion.rheum.wrist-cppd-ra",
     "scene": "o3d-hand",
@@ -13107,6 +13115,14 @@ window.ATLAS3D_LESIONS = {
     "id": "lesion.gs.breast-lesions",
     "scene": "hra-breast",
     "title": "유방암 · 섬유샘종 · 관내유두종 · 미세석회 (US · MG · MRI)",
+    "category": "lesion"
+   }
+  ],
+  "imaging-2026-0966": [
+   {
+    "id": "lesion.rheum.wrist-cppd-ra",
+    "scene": "o3d-hand",
+    "title": "손목 삼각섬유연골(TFCC) 석회화 · 류마티스 관절염 변형",
     "category": "lesion"
    }
   ],
@@ -13706,6 +13722,14 @@ window.ATLAS3D_LESIONS = {
     "category": "lesion"
    }
   ],
+  "imaging-2026-0888": [
+   {
+    "id": "lesion.gs.breast-lesions",
+    "scene": "hra-breast",
+    "title": "유방암 · 섬유샘종 · 관내유두종 · 미세석회 (US · MG · MRI)",
+    "category": "lesion"
+   }
+  ],
   "imaging-2026-0863": [
    {
     "id": "lesion.gs.breast-lesions",
@@ -13745,14 +13769,6 @@ window.ATLAS3D_LESIONS = {
    }
   ],
   "imaging-2026-0455": [
-   {
-    "id": "lesion.gs.breast-lesions",
-    "scene": "hra-breast",
-    "title": "유방암 · 섬유샘종 · 관내유두종 · 미세석회 (US · MG · MRI)",
-    "category": "lesion"
-   }
-  ],
-  "imaging-2026-0432": [
    {
     "id": "lesion.gs.breast-lesions",
     "scene": "hra-breast",
@@ -13905,6 +13921,14 @@ window.ATLAS3D_LESIONS = {
    }
   ],
   "imaging-2026-0262": [
+   {
+    "id": "lesion.obgyn.uterus-ovary",
+    "scene": "hra-female-pelvis",
+    "title": "자궁근종 MRI · 포상기태 · 난소 종양 · 성숙기형종",
+    "category": "lesion"
+   }
+  ],
+  "imaging-2026-1076": [
    {
     "id": "lesion.obgyn.uterus-ovary",
     "scene": "hra-female-pelvis",
