@@ -1,16 +1,16 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-12-20",
+ "generated": "2026-12-21",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5084,
+  "total": 5100,
   "byType": {
+   "kmle": 2176,
    "concept": 299,
    "paper": 1098,
    "imaging": 1067,
-   "kmle": 2160,
    "usmle": 354,
    "structbio": 11,
    "reasoning": 4,
@@ -22,23 +22,23 @@ window.MEDKOS_INDEX = {
    "Cardiology": 407,
    "Nephrology": 302,
    "Infectious Disease": 275,
-   "Pediatrics": 267,
+   "Pediatrics": 268,
    "순환기": 214,
-   "Obstetrics & Gynecology": 195,
+   "Obstetrics & Gynecology": 197,
+   "Neurology": 170,
    "Psychiatry": 170,
-   "Neurology": 169,
    "Pathology": 168,
    "Rheumatology": 158,
    "Hematology-Oncology": 147,
+   "Endocrinology": 146,
    "General Surgery": 146,
-   "Endocrinology": 145,
+   "Pulmonology": 145,
    "Surgery": 145,
+   "Gastroenterology": 143,
    "Orthopedics": 143,
-   "Pulmonology": 142,
-   "Gastroenterology": 141,
-   "Dermatology": 136,
-   "Hematology": 136,
-   "Ophthalmology": 135,
+   "Dermatology": 137,
+   "Hematology": 137,
+   "Ophthalmology": 136,
    "산부인과": 120,
    "Laboratory Medicine": 116,
    "호흡기": 70,
@@ -68,8 +68,8 @@ window.MEDKOS_INDEX = {
    "Structural Biology": 20,
    "이비인후과": 20,
    "정신과": 20,
-   "Medical Law": 16,
-   "Preventive Medicine": 15,
+   "Medical Law": 18,
+   "Preventive Medicine": 16,
    "영상의학": 14,
    "Emergency Medicine": 10,
    "Obstetrics and Gynecology": 6,
@@ -92,13 +92,333 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "medium": 1523,
-   "high": 3557,
+   "high": 3572,
+   "medium": 1524,
    "low": 4
   },
-  "tagCount": 5809
+  "tagCount": 5819
  },
  "docs": [
+  {
+   "id": "kmle-2026-2216",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-21",
+   "hash": "d1bc9d9f",
+   "topic": "Preventive Medicine",
+   "subtopic": "Five-year Survival That Doubled after a Lung Cancer Screening Program Began While the Death Rate Stayed the Same",
+   "tags": [
+    "screening",
+    "bias",
+    "lead-time"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-21",
+   "path": "content/kmle/2026/kmle-2026-2216.md",
+   "snippet": "한 지역에서 폐암 저선량 흉부 CT 선별검사 사업을 시작하였다. 사업으로 발견된 폐암 환자는 증상이 생겨 진단받던 이전 환자보다 평균 2년 일찍 진단되었다. 진단일부터 잰 5년 생존율은 사업 전 18 %에서 사업 후 35 %로 높아졌다. 그러나 사업 전후로 지역의 연령표준화 폐암 사망률은 차이가 없었고, 폐암 환자가 사망한 나이도 평균 71세로 같았다. 사업 전후 폐암 발생률과 조직형 분포, 종양이 자라는 속도의 분포도 비슷하",
+   "text": "Preventive Medicine Five-year Survival That Doubled after a Lung Cancer Screening Program Began While the Death Rate Stayed the Same screening bias lead-time KMLE 2026 / Claude 한 지역에서 폐암 저선량 흉부 CT 선별검사 사업을 시작하였다. 사업으로 발견된 폐암 환자는 증상이 생겨 진단받던 이전 환자보다 평균 2년 일찍 진단되었다. 진단일부터 잰 5년 생존율은 사업 전 18 %에서 사업 후 35 %로 높아졌다. 그러나 사업 전후로 지역의 연령표준화 폐암 사망률은 차이가 없었고, 폐암 환자가 사망한 나이도 평균 71세로 같았다. 사업 전후 폐암 발생률과 조직형 분포, 종양이 자라는 속도의 분포도 비슷하였다. 사업 참여자와 비참여자의 흡연력과 나이는 비슷하였다. 생존율이 높아진 것처럼 보이는 이유로 가장 적절한 것은? A. 선행시간 바이어스 B. 길이 바이어스 C. 과잉진단 바이어스 D. 자발적 참여자 바이어스 E. 회상 바이어스 진단 시점만 평균 2년 앞당겨졌고 사망 나이와 사망률은 그대로다. 진단일부터 잰 생존 기간이 앞당겨진 만큼 늘어 보인 선행시간 바이어스다. 발생률·종양 성장 속도·참여자 특성이 비슷해 과잉진단·길이·자발적 참여자 바이어스 가능성이 낮다."
+  },
+  {
+   "id": "kmle-2026-2215",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-21",
+   "hash": "5f1ff250",
+   "topic": "Medical Law",
+   "subtopic": "A Clinic Owner in His Fifties Planning a Second Clinic in Another City Run by a Hired Doctor",
+   "tags": [
+    "medical-service-act",
+    "clinic-establishment",
+    "one-institution-rule"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-21",
+   "path": "content/kmle/2026/kmle-2026-2215.md",
+   "snippet": "서울에서 내과 의원을 개설해 운영하는 50세 의사가 경기도의 다른 시에 두 번째 내과 의원을 열려고 한다. 그 의원에서는 월급을 주고 고용한 다른 의사가 진료하고, 자신은 일주일에 하루만 가서 진료할 계획이다. 시설·장비·인력 기준은 모두 갖추었고, 처음에는 자신의 명의로 개설하려 했으나 고용한 의사의 명의로 신고하는 방법도 생각하고 있다. 운영 수익은 모두 자신이 가져간다. 의료법상 이 두 번째 의원 개설에 대한 설명으로 가",
+   "text": "Medical Law A Clinic Owner in His Fifties Planning a Second Clinic in Another City Run by a Hired Doctor medical-service-act clinic-establishment one-institution-rule KMLE 2026 / Claude 서울에서 내과 의원을 개설해 운영하는 50세 의사가 경기도의 다른 시에 두 번째 내과 의원을 열려고 한다. 그 의원에서는 월급을 주고 고용한 다른 의사가 진료하고, 자신은 일주일에 하루만 가서 진료할 계획이다. 시설·장비·인력 기준은 모두 갖추었고, 처음에는 자신의 명의로 개설하려 했으나 고용한 의사의 명의로 신고하는 방법도 생각하고 있다. 운영 수익은 모두 자신이 가져간다. 의료법상 이 두 번째 의원 개설에 대한 설명으로 가장 적절한 것은? A. 개설할 수 없다 B. 시장·군수·구청장에게 신고 C. 시·도지사에게 허가 D. 보건복지부장관에게 신고 E. 고용 의사 명의로 신고 의료법은 의료인이 어떤 명목으로도 둘 이상의 의료기관을 개설·운영하지 못하게 한다. 이미 의원을 운영하는 의사는 두 번째 의원을 자기 명의로 열 수 없고, 고용한 의사 명의로 신고해도 실제 운영자가 자신이면 같은 금지에 해당한다."
+  },
+  {
+   "id": "kmle-2026-2214",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-21",
+   "hash": "88117a84",
+   "topic": "Medical Law",
+   "subtopic": "An Internist Who Took Staff and Equipment to a Village Hall to Check Sixty Residents without Telling the Health Center",
+   "tags": [
+    "regional-public-health-act",
+    "health-screening",
+    "administrative-penalty"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "medium",
+   "date": "2026-12-21",
+   "path": "content/kmle/2026/kmle-2026-2214.md",
+   "snippet": "내과 의원을 운영하는 45세 의사가 지역 노인회의 요청으로 의원에서 차로 20분 떨어진 마을회관에 장비와 직원을 데리고 가서 주민 60명에게 혈압·혈당·혈액 검사를 포함한 건강검진을 하였다. 이 출장 검진 전에 관할 보건소장에게 아무런 신고를 하지 않았다. 검진 과정에서 사고나 잘못된 진단은 없었고, 진단서도 발급하지 않았으며, 비용은 받지 않았다. 나중에 보건소가 이 사실을 알게 되었다. 지역보건법에 따라 이 의사가 받는 제",
+   "text": "Medical Law An Internist Who Took Staff and Equipment to a Village Hall to Check Sixty Residents without Telling the Health Center regional-public-health-act health-screening administrative-penalty KMLE 2026 / Claude 내과 의원을 운영하는 45세 의사가 지역 노인회의 요청으로 의원에서 차로 20분 떨어진 마을회관에 장비와 직원을 데리고 가서 주민 60명에게 혈압·혈당·혈액 검사를 포함한 건강검진을 하였다. 이 출장 검진 전에 관할 보건소장에게 아무런 신고를 하지 않았다. 검진 과정에서 사고나 잘못된 진단은 없었고, 진단서도 발급하지 않았으며, 비용은 받지 않았다. 나중에 보건소가 이 사실을 알게 되었다. 지역보건법에 따라 이 의사가 받는 제재로 가장 적절한 것은? A. 벌금 B. 과태료 C. 면허 자격정지 D. 의료업 정지 E. 개설 허가 취소 의료기관 밖에서 지역주민 다수를 대상으로 건강검진을 하려면 지역보건법에 따라 미리 관할 보건소장에게 신고해야 한다. 신고 없이 시행한 것은 행정질서 위반이라 형벌(벌금)이나 면허·업무 처분이 아니라 과태료 대상이다."
+  },
+  {
+   "id": "kmle-2026-2213",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-21",
+   "hash": "f3037bcf",
+   "topic": "Ophthalmology",
+   "subtopic": "A Day of Right Eye Pain, Light Sensitivity and Blurred Vision with Yellow Discharge in a Woman in Her Early Twenties Who Often Sleeps in Soft Contact Lenses",
+   "tags": [
+    "keratitis",
+    "contact-lens",
+    "red-eye"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-21",
+   "path": "content/kmle/2026/kmle-2026-2213.md",
+   "snippet": "23세 여자가 하루 전부터 오른눈이 아프고 눈부시며 뿌옇게 보인다고 내원하였다. 소프트 콘택트렌즈를 끼고 잠드는 일이 잦고, 렌즈를 한 달 넘게 바꾸지 않았다. 최근 감기나 입술 물집은 없었고, 눈을 다치거나 흙이 들어간 적은 없다. 오른눈 교정시력은 0.3, 왼눈은 1.0 이다. 오른눈 결막이 심하게 충혈되어 있고 누런 분비물이 있다. 세극등 검사에서 각막 중심 가까이 3 mm 크기의 둥근 흰 침윤이 있고 그 위 상피가 결손",
+   "text": "Ophthalmology A Day of Right Eye Pain, Light Sensitivity and Blurred Vision with Yellow Discharge in a Woman in Her Early Twenties Who Often Sleeps in Soft Contact Lenses keratitis contact-lens red-eye KMLE 2026 / Claude 23세 여자가 하루 전부터 오른눈이 아프고 눈부시며 뿌옇게 보인다고 내원하였다. 소프트 콘택트렌즈를 끼고 잠드는 일이 잦고, 렌즈를 한 달 넘게 바꾸지 않았다. 최근 감기나 입술 물집은 없었고, 눈을 다치거나 흙이 들어간 적은 없다. 오른눈 교정시력은 0.3, 왼눈은 1.0 이다. 오른눈 결막이 심하게 충혈되어 있고 누런 분비물이 있다. 세극등 검사에서 각막 중심 가까이 3 mm 크기의 둥근 흰 침윤이 있고 그 위 상피가 결손되어 플루오레세인에 염색되며, 앞방 아래에 1 mm 의 고름이 고여 있다. 나뭇가지 모양으로 염색되는 곳은 없다. 각막 감각은 양쪽이 같다. 안압은 정상이다. 각막을 긁어 도말·배양 검체를 얻은 뒤 시행할 치료로 가장 적절한 것은? A. 스테로이드 점안 B. 플루오로퀴놀론 점안 C. 안대 압박 D. 아시클로비르 안연고 E. 인공눈물 점안 콘택트렌즈를 끼고 자는 사람에게 하루 만에 생긴 통증·화농성 분비물과 둥근 기질 침윤·상피 결손·앞방 고름은 세균성 각막염(녹농균이 흔함)이다. 나뭇가지 모양 염색이 없고 각막 감각이 보존되어 단순포진 각막염 가능성이 낮다. 배양 검체를 얻은 뒤 광범위 점안 항생제(플루오로퀴놀론)를 자주 넣는다."
+  },
+  {
+   "id": "kmle-2026-2212",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-21",
+   "hash": "d2063841",
+   "topic": "Dermatology",
+   "subtopic": "Two Days of Fever and Very Tender Red Skin in the Folds with Peeling on Light Rubbing in a Three-year-old Boy",
+   "tags": [
+    "blistering",
+    "staphylococcus",
+    "pediatric-dermatology"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-21",
+   "path": "content/kmle/2026/kmle-2026-2212.md",
+   "snippet": "3세 남아가 이틀 전 열이 나고 보채더니 입 주위와 목, 겨드랑이, 사타구니가 붉어지고 만지면 몹시 아파한다고 왔다. 오늘 아침부터 그 자리에 얇은 물집이 생겨 쉽게 터지고, 터진 자리에는 젖은 분홍빛 바닥이 드러난다. 겉보기에 정상인 등 피부도 손가락으로 가볍게 문지르면 겉층이 밀려 벗겨진다. 입 주위에는 방사상으로 갈라진 노란 딱지가 있다. 1주 전 코 아래에 진물 나는 딱지가 있었다. 최근 새로 먹은 약은 없다. 입안 점",
+   "text": "Dermatology Two Days of Fever and Very Tender Red Skin in the Folds with Peeling on Light Rubbing in a Three-year-old Boy blistering staphylococcus pediatric-dermatology KMLE 2026 / Claude 3세 남아가 이틀 전 열이 나고 보채더니 입 주위와 목, 겨드랑이, 사타구니가 붉어지고 만지면 몹시 아파한다고 왔다. 오늘 아침부터 그 자리에 얇은 물집이 생겨 쉽게 터지고, 터진 자리에는 젖은 분홍빛 바닥이 드러난다. 겉보기에 정상인 등 피부도 손가락으로 가볍게 문지르면 겉층이 밀려 벗겨진다. 입 주위에는 방사상으로 갈라진 노란 딱지가 있다. 1주 전 코 아래에 진물 나는 딱지가 있었다. 최근 새로 먹은 약은 없다. 입안 점막, 눈 결막, 생식기 점막은 깨끗하다. 피부 조직검사에서 표피 과립층 바로 아래에서 갈라지고 염증세포는 거의 없었다. 진단으로 가장 적절한 것은? A. 독성 표피괴사용해 B. 스티븐스 존슨 증후군 C. 포도알균 열상피부 증후군 D. 수포성 농가진 E. 다형홍반 어린아이에서 열과 함께 접히는 곳·입 주위에 압통성 홍반이 생기고, 겉보기에 정상인 피부도 문지르면 벗겨진다. 점막이 깨끗하고 새 약이 없으며 과립층 아래의 얕은 분리라 약물성 표피 전층 괴사(TEN·SJS)가 아니다. 1주 전 코 아래 딱지(국소 포도알균 감염)에서 퍼진 박리 독소에 의한 포도알균 열상피부 증후군이다."
+  },
+  {
+   "id": "kmle-2026-2211",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-21",
+   "hash": "dfa66790",
+   "topic": "Obstetrics & Gynecology",
+   "subtopic": "Sudden Hard Painful Belly and Dark Vaginal Bleeding at Thirty-four Weeks in a Smoker in Her Early Thirties Taking Medicine for High Blood Pressure",
+   "tags": [
+    "third-trimester-bleeding",
+    "placenta",
+    "obstetric-emergency"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-21",
+   "path": "content/kmle/2026/kmle-2026-2211.md",
+   "snippet": "30세 여자(임신 2회, 출산 1회)가 임신 34주에 갑자기 배가 단단해지며 아프고 질출혈이 있어 왔다. 1시간 전 집에서 저녁을 먹다가 시작되었고, 넘어지거나 배를 다친 적은 없다. 이번 임신 중 혈압이 높아 라베탈롤을 먹고 있으며 하루 반 갑씩 담배를 피운다. 첫 아기는 질식분만하였고 자궁 수술을 받은 적은 없다. 20주 초음파에서 태반은 자궁 바닥 뒤쪽에 있었다. 진찰에서 자궁이 판자처럼 단단하고 누르면 아파하며, 짧은 ",
+   "text": "Obstetrics & Gynecology Sudden Hard Painful Belly and Dark Vaginal Bleeding at Thirty-four Weeks in a Smoker in Her Early Thirties Taking Medicine for High Blood Pressure third-trimester-bleeding placenta obstetric-emergency KMLE 2026 / Claude 30세 여자(임신 2회, 출산 1회)가 임신 34주에 갑자기 배가 단단해지며 아프고 질출혈이 있어 왔다. 1시간 전 집에서 저녁을 먹다가 시작되었고, 넘어지거나 배를 다친 적은 없다. 이번 임신 중 혈압이 높아 라베탈롤을 먹고 있으며 하루 반 갑씩 담배를 피운다. 첫 아기는 질식분만하였고 자궁 수술을 받은 적은 없다. 20주 초음파에서 태반은 자궁 바닥 뒤쪽에 있었다. 진찰에서 자궁이 판자처럼 단단하고 누르면 아파하며, 짧은 수축이 1~2분 간격으로 이어진다. 질에서 검붉은 피가 조금 나온다. 태아는 머리가 아래에 있다. 태아 심박동 감시에서 기저 심박수 150회/분이고, 수축이 끝난 뒤 늦게 회복되는 감속이 반복된다. 검사 결과는 자료와 같다. 진단으로 가장 적절한 것은? A. 전치태반 B. 전치혈관 C. 자궁파열 D. 태반조기박리 E. 조기진통 고혈압·흡연이 있는 임신부에서 갑작스러운 복통, 판자처럼 단단하고 압통이 있는 자궁, 잦고 짧은 수축, 검붉은 피, 태아 늦은 감속은 태반조기박리다. 피브리노겐·혈소판 감소는 소모성 응고병증을 시사한다. 태반이 자궁 바닥에 있고 자궁 수술력이 없어 전치태반·자궁파열 가능성이 낮다."
+  },
+  {
+   "id": "kmle-2026-2210",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-21",
+   "hash": "9cdae0bb",
+   "topic": "Obstetrics & Gynecology",
+   "subtopic": "A First Prenatal Visit at Nine Weeks in a Woman in Her Early Thirties Who Has Kept Taking Her Usual Blood Pressure Pill",
+   "tags": [
+    "chronic-hypertension",
+    "pregnancy",
+    "teratogen"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-21",
+   "path": "content/kmle/2026/kmle-2026-2210.md",
+   "snippet": "33세 여자가 임신 9주에 첫 산전 진찰을 왔다. 2년 전 고혈압을 진단받고 로사르탄을 먹어 왔으며, 임신을 확인한 뒤에도 계속 먹고 있다. 두통·시야 이상·명치 통증은 없다. 천식이나 당뇨병은 없다. 오늘 15분 간격으로 두 번 잰 혈압은 152/98, 150/96 mmHg 이다. 질초음파에서 태아 심장박동이 보이는 자궁 안 임신 9주에 맞다. 소변 단백은 음성이고 혈청 크레아티닌·간효소·혈소판은 정상이다. 혈압 약 처치로 ",
+   "text": "Obstetrics & Gynecology A First Prenatal Visit at Nine Weeks in a Woman in Her Early Thirties Who Has Kept Taking Her Usual Blood Pressure Pill chronic-hypertension pregnancy teratogen KMLE 2026 / Claude 33세 여자가 임신 9주에 첫 산전 진찰을 왔다. 2년 전 고혈압을 진단받고 로사르탄을 먹어 왔으며, 임신을 확인한 뒤에도 계속 먹고 있다. 두통·시야 이상·명치 통증은 없다. 천식이나 당뇨병은 없다. 오늘 15분 간격으로 두 번 잰 혈압은 152/98, 150/96 mmHg 이다. 질초음파에서 태아 심장박동이 보이는 자궁 안 임신 9주에 맞다. 소변 단백은 음성이고 혈청 크레아티닌·간효소·혈소판은 정상이다. 혈압 약 처치로 가장 적절한 것은? A. 로사르탄 유지 B. 에날라프릴 C. 독사조신 D. 니페디핀 E. 스피로놀락톤 임신 20주 전부터 있던 고혈압이고 단백뇨·장기 이상이 없어 만성고혈압이다. 안지오텐신 수용체 차단제(로사르탄)·ACE 억제제는 태아 신장 독성이 있어 끊고, 혈압이 150/96 mmHg 로 높으므로 임신 중 1차 약인 니페디핀(또는 라베탈롤)으로 바꾼다."
+  },
+  {
+   "id": "kmle-2026-2209",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-21",
+   "hash": "023d043d",
+   "topic": "Pediatrics",
+   "subtopic": "Three Days of Vomiting with Every Feed, Poor Feeding and Floppiness in a Two-week-old Boy with Dark Scrotal Skin",
+   "tags": [
+    "congenital-adrenal-hyperplasia",
+    "electrolytes",
+    "neonate"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-21",
+   "path": "content/kmle/2026/kmle-2026-2209.md",
+   "snippet": "생후 15일 된 남아가 3일 전부터 수유 때마다 토하고 잘 먹지 않으며 처진다고 내원하였다. 토물은 초록색이 아니고 분출하듯 토하지는 않는다. 만삭 질식분만으로 태어났고 출생 체중은 3.3 kg 이었는데 오늘 체중은 3.0 kg 이다. 신생아 선별검사 결과는 아직 듣지 못했다. 진찰에서 대천문이 함몰되어 있고 피부 탄력이 떨어져 있다. 음경과 음낭은 정상 크기이며 음낭 피부가 짙다. 명치에서 덩이가 만져지지 않는다. 검사 결과",
+   "text": "Pediatrics Three Days of Vomiting with Every Feed, Poor Feeding and Floppiness in a Two-week-old Boy with Dark Scrotal Skin congenital-adrenal-hyperplasia electrolytes neonate KMLE 2026 / Claude 생후 15일 된 남아가 3일 전부터 수유 때마다 토하고 잘 먹지 않으며 처진다고 내원하였다. 토물은 초록색이 아니고 분출하듯 토하지는 않는다. 만삭 질식분만으로 태어났고 출생 체중은 3.3 kg 이었는데 오늘 체중은 3.0 kg 이다. 신생아 선별검사 결과는 아직 듣지 못했다. 진찰에서 대천문이 함몰되어 있고 피부 탄력이 떨어져 있다. 음경과 음낭은 정상 크기이며 음낭 피부가 짙다. 명치에서 덩이가 만져지지 않는다. 검사 결과는 자료와 같다. 이 환아의 전해질 이상을 일으킨 기전으로 가장 적절한 것은? A. 구토에 의한 위산 소실 B. 알도스테론 합성 결핍 C. 항이뇨호르몬 부적절 분비 D. 갑상선호르몬 결핍 E. 근위세뇨관 탄산수소 재흡수 장애 생후 2주의 구토·탈수·체중 감소에 저나트륨·고칼륨·대사산증과 짙은 음낭 피부(ACTH 과다)가 있어 21 수산화효소 결핍 선천부신과형성의 염류소실 위기다. 알도스테론을 못 만들어 원위 신세뇨관에서 나트륨을 잃고 칼륨·수소 이온을 내보내지 못한다."
+  },
+  {
+   "id": "kmle-2026-2208",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-21",
+   "hash": "94a340ba",
+   "topic": "Neurology",
+   "subtopic": "A Convulsion Still Going after Three Doses of Sedative in a Man in His Mid-thirties Who Stopped His Seizure Pills a Month Ago",
+   "tags": [
+    "status-epilepticus",
+    "seizure",
+    "emergency"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-21",
+   "path": "content/kmle/2026/kmle-2026-2208.md",
+   "snippet": "35세 남자가 직장에서 쓰러져 온몸이 뻣뻣해지며 떠는 것을 동료가 보고 119에 신고하였다. 구급대원 도착 때 발작이 이어지고 있어 미다졸람 10 mg 을 근육주사하였다. 응급실 도착 때(발작 시작 20분 뒤)도 양쪽 팔다리가 율동적으로 떨리고 불러도 반응이 없다. 응급실에서 로라제팜 4 mg 을 정맥주사하고 5분 뒤 한 번 더 주었으나 발작이 멈추지 않는다. 가족에 따르면 3년 전부터 뇌전증으로 약을 먹다가 한 달 전 스스로",
+   "text": "Neurology A Convulsion Still Going after Three Doses of Sedative in a Man in His Mid-thirties Who Stopped His Seizure Pills a Month Ago status-epilepticus seizure emergency KMLE 2026 / Claude 35세 남자가 직장에서 쓰러져 온몸이 뻣뻣해지며 떠는 것을 동료가 보고 119에 신고하였다. 구급대원 도착 때 발작이 이어지고 있어 미다졸람 10 mg 을 근육주사하였다. 응급실 도착 때(발작 시작 20분 뒤)도 양쪽 팔다리가 율동적으로 떨리고 불러도 반응이 없다. 응급실에서 로라제팜 4 mg 을 정맥주사하고 5분 뒤 한 번 더 주었으나 발작이 멈추지 않는다. 가족에 따르면 3년 전부터 뇌전증으로 약을 먹다가 한 달 전 스스로 끊었다. 머리를 부딪치는 것을 본 사람은 없고 두피에 상처가 없다. 발작 전 열이나 두통은 없었다. 입안 분비물을 흡인하고 산소를 주고 있다. 손끝 혈당은 128 mg/dL 이다. 다음 처치로 가장 적절한 것은? A. 로라제팜 추가 정주 B. 50 % 포도당 정주 C. 레베티라세탐 정주 D. 뇌 자기공명영상 E. 요추천자 20분 넘게 이어지는 전신 경련으로 의식이 돌아오지 않는 경련뇌전증지속상태다. 근육주사 미다졸람과 정맥 로라제팜 2회(충분한 1차 벤조다이아제핀)에도 멈추지 않아 2차 정맥 항경련제(레베티라세탐·포스페니토인·발프로산) 단계다. 기도·산소가 유지되고 혈당이 정상이다."
+  },
+  {
+   "id": "kmle-2026-2207",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-21",
+   "hash": "05887ed6",
+   "topic": "Hematology",
+   "subtopic": "Four Months of Tiredness, Numb Feet and a Sore Smooth Tongue in a Woman in Her Early Sixties Treated for an Underactive Thyroid",
+   "tags": [
+    "megaloblastic-anemia",
+    "vitamin-b12",
+    "autoimmune"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-21",
+   "path": "content/kmle/2026/kmle-2026-2207.md",
+   "snippet": "62세 여자가 4개월 전부터 쉽게 지치고 두 발이 양말을 신은 듯 저리다고 내원하였다. 혀가 화끈거리고 최근 걸을 때 비틀거린다. 10년 전부터 갑상선기능저하증으로 레보티록신을 먹고 있다. 위 수술, 메트포르민 복용, 채식, 음주는 없다. 진찰에서 결막이 창백하고 혀가 붉고 매끈하다. 양쪽 발에서 진동 감각과 위치 감각이 떨어져 있고, 두 발을 모으고 눈을 감으면 몸이 크게 흔들린다. 간·비장은 만져지지 않는다. 말초혈액 도말",
+   "text": "Hematology Four Months of Tiredness, Numb Feet and a Sore Smooth Tongue in a Woman in Her Early Sixties Treated for an Underactive Thyroid megaloblastic-anemia vitamin-b12 autoimmune KMLE 2026 / Claude 62세 여자가 4개월 전부터 쉽게 지치고 두 발이 양말을 신은 듯 저리다고 내원하였다. 혀가 화끈거리고 최근 걸을 때 비틀거린다. 10년 전부터 갑상선기능저하증으로 레보티록신을 먹고 있다. 위 수술, 메트포르민 복용, 채식, 음주는 없다. 진찰에서 결막이 창백하고 혀가 붉고 매끈하다. 양쪽 발에서 진동 감각과 위치 감각이 떨어져 있고, 두 발을 모으고 눈을 감으면 몸이 크게 흔들린다. 간·비장은 만져지지 않는다. 말초혈액 도말에서 큰 타원형 적혈구와 핵분엽이 6개 이상인 호중구가 보인다. 검사 결과는 자료와 같다. 빈혈의 원인을 확인하기 위해 다음으로 시행할 검사로 가장 적절한 것은? A. 항내인자 항체 B. 골수 흡인·생검 C. 혈청 메틸말론산 D. 혈청 호모시스테인 E. 위 바륨 조영술 큰 타원형 적혈구·과분엽 호중구와 비타민 B12 112 pg/mL(엽산 정상)로 B12 결핍 거대적혈모구빈혈이 확인되었다. 범혈구감소·LDH 상승은 무효조혈로 설명된다. 위 수술·메트포르민·채식이 없고 자가면역 갑상선 질환이 있어 악성빈혈이 의심되며, 원인 확인은 특이도가 높은 항내인자 항체로 한다."
+  },
+  {
+   "id": "kmle-2026-2206",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-21",
+   "hash": "0379beb0",
+   "topic": "Endocrinology",
+   "subtopic": "Two Months of Weight Loss and Palpitations on Stairs with an Old Lumpy Neck Swelling in a Woman in Her Mid-seventies",
+   "tags": [
+    "thyrotoxicosis",
+    "atrial-fibrillation",
+    "goiter"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-21",
+   "path": "content/kmle/2026/kmle-2026-2206.md",
+   "snippet": "74세 여자가 2개월 동안 체중이 5 kg 줄고 기운이 없으며 계단을 오를 때 가슴이 두근거린다고 내원하였다. 딸은 어머니가 예전보다 말수가 줄고 처져 보인다고 한다. 20년 전부터 목에 혹이 만져졌으나 아프지 않았다. 최근 조영제 검사, 아이오딘 보충제, 아미오다론 복용은 없다. 목의 통증이나 감기 증상도 없었다. 진찰에서 갑상선이 커져 있고 여러 개의 단단한 결절이 만져지며 압통은 없다. 눈 돌출이나 정강이 앞 부종은 없다",
+   "text": "Endocrinology Two Months of Weight Loss and Palpitations on Stairs with an Old Lumpy Neck Swelling in a Woman in Her Mid-seventies thyrotoxicosis atrial-fibrillation goiter KMLE 2026 / Claude 74세 여자가 2개월 동안 체중이 5 kg 줄고 기운이 없으며 계단을 오를 때 가슴이 두근거린다고 내원하였다. 딸은 어머니가 예전보다 말수가 줄고 처져 보인다고 한다. 20년 전부터 목에 혹이 만져졌으나 아프지 않았다. 최근 조영제 검사, 아이오딘 보충제, 아미오다론 복용은 없다. 목의 통증이나 감기 증상도 없었다. 진찰에서 갑상선이 커져 있고 여러 개의 단단한 결절이 만져지며 압통은 없다. 눈 돌출이나 정강이 앞 부종은 없다. 심전도는 그림과 같다. 갑상선 검사와 핵의학 스캔 결과는 자료와 같다. 진단으로 가장 적절한 것은? A. 그레이브스병 B. 아급성 갑상선염 C. 무통성 갑상선염 D. 독성 선종 E. 독성 다결절 갑상선종 TSH 억제·유리 T4 상승의 갑상선중독증에 심방세동이 동반되었다. 통증·압통이 없고 스캔 섭취가 증가해 파괴성 갑상선염이 아니며, TSH 수용체 항체 음성·눈병증 없음으로 그레이브스병 가능성이 낮다. 오래된 결절성 갑상선종에서 여러 결절이 섭취를 보이고 사이 조직이 억제되어 독성 다결절 갑상선종이다."
+  },
+  {
+   "id": "kmle-2026-2205",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-21",
+   "hash": "817676c4",
+   "topic": "Gastroenterology",
+   "subtopic": "A Positive Blood Antibody Test Seven Weeks after Finishing Treatment for a Stomach Bug Found with a Duodenal Ulcer in a Man in His Late Forties",
+   "tags": [
+    "helicobacter-pylori",
+    "peptic-ulcer",
+    "testing"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-21",
+   "path": "content/kmle/2026/kmle-2026-2205.md",
+   "snippet": "47세 남자가 2개월 전 명치 통증으로 위내시경을 받았고 십이지장 구부에 1 cm 궤양이 있었으며 신속요소분해효소검사에서 헬리코박터 파일로리 양성이었다. 14일 동안 제균치료를 마쳤고, 이어 4주 동안 위산분비억제제를 먹은 뒤 3주 전에 끊었다. 지금은 통증이 없고 흑색변·삼킴곤란·체중 감소도 없다. 아스피린·진통소염제는 먹지 않는다. 오늘 다른 병원에서 잰 혈청 헬리코박터 항체가 양성이었다며 걱정하여 왔다. 복부 진찰은 정상",
+   "text": "Gastroenterology A Positive Blood Antibody Test Seven Weeks after Finishing Treatment for a Stomach Bug Found with a Duodenal Ulcer in a Man in His Late Forties helicobacter-pylori peptic-ulcer testing KMLE 2026 / Claude 47세 남자가 2개월 전 명치 통증으로 위내시경을 받았고 십이지장 구부에 1 cm 궤양이 있었으며 신속요소분해효소검사에서 헬리코박터 파일로리 양성이었다. 14일 동안 제균치료를 마쳤고, 이어 4주 동안 위산분비억제제를 먹은 뒤 3주 전에 끊었다. 지금은 통증이 없고 흑색변·삼킴곤란·체중 감소도 없다. 아스피린·진통소염제는 먹지 않는다. 오늘 다른 병원에서 잰 혈청 헬리코박터 항체가 양성이었다며 걱정하여 왔다. 복부 진찰은 정상이다. 제균 여부를 확인하는 검사로 가장 적절한 것은? A. 혈청 항체 재검사 B. 내시경 신속요소분해효소검사 C. 혈청 가스트린 D. 혈청 펩시노겐 비 E. 요소호기검사 혈청 항체는 제균 뒤에도 수개월–수년 양성으로 남아 제균 확인에 쓰지 않는다. 십이지장 궤양이고 증상·경고 증상이 없어 추적 내시경이 필요하지 않으며, 제균치료 종료 4주 이상·위산분비억제제 중단 2주 이상이 지났으므로 요소호기검사로 확인한다."
+  },
+  {
+   "id": "kmle-2026-2204",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-21",
+   "hash": "8260163e",
+   "topic": "Gastroenterology",
+   "subtopic": "Four Weeks of Three or Four Bloody Loose Stools a Day with Urgency in a Woman in Her Mid-twenties",
+   "tags": [
+    "ulcerative-colitis",
+    "inflammatory-bowel-disease",
+    "treatment"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-21",
+   "path": "content/kmle/2026/kmle-2026-2204.md",
+   "snippet": "24세 여자가 4주 전부터 하루 3~4번 피 섞인 무른 변을 보고, 변을 봐도 시원하지 않은 느낌이 있다고 내원하였다. 아랫배가 살짝 뒤틀리게 아프다가 변을 보면 나아진다. 밤에 깨서 변을 보지는 않는다. 열은 없고 체중 변화도 없다. 해외여행·항생제 복용력은 없다. 복부 진찰에서 압통이나 팽만은 없다. 대변 배양과 클로스트리디오이데스 디피실레 독소 검사는 음성이다. 대장내시경에서 직장부터 구불결장 중간까지 끊기지 않고 점막이",
+   "text": "Gastroenterology Four Weeks of Three or Four Bloody Loose Stools a Day with Urgency in a Woman in Her Mid-twenties ulcerative-colitis inflammatory-bowel-disease treatment KMLE 2026 / Claude 24세 여자가 4주 전부터 하루 3~4번 피 섞인 무른 변을 보고, 변을 봐도 시원하지 않은 느낌이 있다고 내원하였다. 아랫배가 살짝 뒤틀리게 아프다가 변을 보면 나아진다. 밤에 깨서 변을 보지는 않는다. 열은 없고 체중 변화도 없다. 해외여행·항생제 복용력은 없다. 복부 진찰에서 압통이나 팽만은 없다. 대변 배양과 클로스트리디오이데스 디피실레 독소 검사는 음성이다. 대장내시경에서 직장부터 구불결장 중간까지 끊기지 않고 점막이 붉고 혈관 무늬가 사라졌으며 쉽게 출혈하였고, 깊은 궤양은 없었다. 그 위 대장과 회장 끝은 정상이었다. 조직검사에서 움 농양과 움 구조 변형이 있었다. 검사 결과는 자료와 같다. 치료로 가장 적절한 것은? A. 인플릭시맙 B. 메틸프레드니솔론 정주 C. 아자티오프린 D. 메살라진 E. 메트로니다졸 직장부터 연속된 점막 염증과 움 농양·움 구조 변형, 감염 검사 음성은 궤양대장염이다. 하루 4번 이하 혈변, 열·빈맥 없음, 혈색소 정상, CRP 경미 상승은 경증이고 범위는 직장–구불결장이다. 유도 치료는 5 아미노살리실산(메살라진, 국소 + 경구)이다."
+  },
+  {
+   "id": "kmle-2026-2203",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-21",
+   "hash": "53c44ca7",
+   "topic": "Pulmonology",
+   "subtopic": "Breathlessness and Wheeze That Persist One Hour after Repeated Nebulizers and Intravenous Steroid in a Woman in Her Mid-twenties with Asthma and a Cold",
+   "tags": [
+    "asthma",
+    "exacerbation",
+    "emergency"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-21",
+   "path": "content/kmle/2026/kmle-2026-2203.md",
+   "snippet": "26세 여자가 3시간 전부터 숨이 차고 쌕쌕거려 응급실에 왔다. 천식으로 흡입 스테로이드 포모테롤을 쓰고 있으며, 이틀 전부터 콧물·인후통이 있었다. 문장을 끝까지 말하지 못하고 앉은 자세로 숨을 쉰다. 산소를 주면서 살부타몰·이프라트로퓸 분무를 1시간 동안 3회 하고 메틸프레드니솔론을 정맥주사하였다. 1시간 뒤에도 숨이 차고 양쪽 폐에서 호기 천명이 들리며 목갈비근을 쓴다. 의식은 명료하다. 최대호기유량은 예측치의 35 %(",
+   "text": "Pulmonology Breathlessness and Wheeze That Persist One Hour after Repeated Nebulizers and Intravenous Steroid in a Woman in Her Mid-twenties with Asthma and a Cold asthma exacerbation emergency KMLE 2026 / Claude 26세 여자가 3시간 전부터 숨이 차고 쌕쌕거려 응급실에 왔다. 천식으로 흡입 스테로이드 포모테롤을 쓰고 있으며, 이틀 전부터 콧물·인후통이 있었다. 문장을 끝까지 말하지 못하고 앉은 자세로 숨을 쉰다. 산소를 주면서 살부타몰·이프라트로퓸 분무를 1시간 동안 3회 하고 메틸프레드니솔론을 정맥주사하였다. 1시간 뒤에도 숨이 차고 양쪽 폐에서 호기 천명이 들리며 목갈비근을 쓴다. 의식은 명료하다. 최대호기유량은 예측치의 35 %(치료 전 30 %)이다. 흉부 X선에서 기흉이나 폐렴은 없다. 동맥혈가스 결과는 자료와 같다. 다음 치료로 가장 적절한 것은? A. 아미노필린 정주 B. 몬테루카스트 경구 C. 기관삽관 D. 황산마그네슘 정주 E. 흡입 스테로이드 증량 문장을 끝내지 못하고 목갈비근을 쓰며 최대호기유량이 예측치의 30 % 인 중증 급성 악화다. 반복 속효성 베타작용제·이프라트로퓸·전신 스테로이드 1시간 뒤에도 35 % 에 머물러 초기 치료에 반응하지 않는다. 의식이 명료하고 PaCO2 가 낮아 아직 삽관 시점이 아니므로 정맥 황산마그네슘을 더한다."
+  },
+  {
+   "id": "kmle-2026-2202",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-21",
+   "hash": "76bfb19b",
+   "topic": "Pulmonology",
+   "subtopic": "Three Weeks of Morning Headache and a Swollen Face and Neck Worse on Bending Forward in a Heavy Smoker in His Mid-sixties",
+   "tags": [
+    "lung-cancer",
+    "oncologic-emergency",
+    "mediastinum"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-21",
+   "path": "content/kmle/2026/kmle-2026-2202.md",
+   "snippet": "64세 남자가 3주 전부터 아침에 일어나면 머리가 무겁고 얼굴과 목이 부었다가 오후에는 조금 가라앉는다고 내원하였다. 신발 끈을 묶으려 고개를 숙이면 얼굴이 터질 듯하다고 한다. 2개월 전부터 마른기침이 있고 체중이 4 kg 줄었다. 40갑년 흡연자이다. 어깨나 팔 안쪽의 통증, 손 저림은 없다. 진찰에서 얼굴과 양쪽 위팔이 부어 있고 목정맥이 확장되어 있으며, 앞가슴벽에 구불구불한 정맥이 보인다. 숨을 들이쉴 때 수축기 혈압",
+   "text": "Pulmonology Three Weeks of Morning Headache and a Swollen Face and Neck Worse on Bending Forward in a Heavy Smoker in His Mid-sixties lung-cancer oncologic-emergency mediastinum KMLE 2026 / Claude 64세 남자가 3주 전부터 아침에 일어나면 머리가 무겁고 얼굴과 목이 부었다가 오후에는 조금 가라앉는다고 내원하였다. 신발 끈을 묶으려 고개를 숙이면 얼굴이 터질 듯하다고 한다. 2개월 전부터 마른기침이 있고 체중이 4 kg 줄었다. 40갑년 흡연자이다. 어깨나 팔 안쪽의 통증, 손 저림은 없다. 진찰에서 얼굴과 양쪽 위팔이 부어 있고 목정맥이 확장되어 있으며, 앞가슴벽에 구불구불한 정맥이 보인다. 숨을 들이쉴 때 수축기 혈압의 하강은 6 mmHg 이다. 동공 크기는 양쪽이 같고 눈꺼풀 처짐은 없다. 심음은 또렷하고 마찰음이 없으며, 간은 만져지지 않고 하지 부종은 없다. 흉부 X선에서 오른쪽 위 세로칸이 넓어져 있다. 진단으로 가장 적절한 것은? A. 심낭압전 B. 폐첨부 종양 증후군 C. 상대정맥 증후군 D. 우심부전 E. 혈관부종 흡연·체중 감소·기침과 오른쪽 위 세로칸 확장은 우측 세로칸 종괴(폐암)를 시사한다. 얼굴·목·양팔 부종이 아침과 고개 숙일 때 심하고 목정맥 확장·앞가슴 곁순환이 있으나 하지 부종·간비대·기이맥이 없어 상대정맥 폐쇄다."
+  },
+  {
+   "id": "kmle-2026-2201",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-21",
+   "hash": "65761cbc",
+   "topic": "Pulmonology",
+   "subtopic": "Two Weeks of Ongoing Evening Fever and New Blood in Foul Sputum on Intravenous Antibiotics for a Right Lower Lung Cavity in a Heavy Drinker in His Late Fifties",
+   "tags": [
+    "lung-abscess",
+    "aspiration",
+    "imaging"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-21",
+   "path": "content/kmle/2026/kmle-2026-2201.md",
+   "snippet": "58세 남자가 3주 전부터 열과 냄새나는 가래로 입원하였다. 하루 소주 1병씩 20년 마셨고, 2개월 전 술에 취해 쓰러진 적이 있다. 입원 때 흉부 X선에서 우하엽에 공기 액체층이 있는 4 cm 공동이 보여 암피실린 설박탐 정맥주사를 시작하였다. 입원 때 객담 항산균 도말과 결핵균 핵산증폭검사는 3회 모두 음성이었고 혈액 배양도 음성이었다. 치료 14일째인 오늘도 저녁마다 열이 나고, 이틀 전부터 가래에 피가 한 숟가락 정도",
+   "text": "Pulmonology Two Weeks of Ongoing Evening Fever and New Blood in Foul Sputum on Intravenous Antibiotics for a Right Lower Lung Cavity in a Heavy Drinker in His Late Fifties lung-abscess aspiration imaging KMLE 2026 / Claude 58세 남자가 3주 전부터 열과 냄새나는 가래로 입원하였다. 하루 소주 1병씩 20년 마셨고, 2개월 전 술에 취해 쓰러진 적이 있다. 입원 때 흉부 X선에서 우하엽에 공기 액체층이 있는 4 cm 공동이 보여 암피실린 설박탐 정맥주사를 시작하였다. 입원 때 객담 항산균 도말과 결핵균 핵산증폭검사는 3회 모두 음성이었고 혈액 배양도 음성이었다. 치료 14일째인 오늘도 저녁마다 열이 나고, 이틀 전부터 가래에 피가 한 숟가락 정도씩 섞여 나온다. 30갑년 흡연자이며 체중이 3개월 동안 5 kg 줄었다. 주사 약물을 쓴 적은 없다. 의식은 명료하고 치아 상태가 나쁘다. 심잡음은 없고 오른쪽 아래 폐야에서 수포음이 들린다. 오늘 객담 그람염색에서 그람양성 알균과 그람음성 막대균이 섞여 보인다. 다음으로 시행할 검사로 가장 적절한 것은? A. 객담 배양 재검사 B. 혈청 아스페르길루스 갈락토만난 C. 경흉부 심장초음파 D. 폐 환기 관류 스캔 E. 흉부 CT 흡인 위험(음주·의식 소실·나쁜 치아)이 있는 환자의 우하엽 공동은 흡인성 폐농양이다. 적절한 항생제 14일에도 열이 이어지고 객혈이 새로 생겼으며 흡연·체중 감소가 있어 폐색성 종양·농흉 같은 원인·합병증을 흉부 CT로 먼저 평가한다. 구강 균이 섞인 객담 결과로 항생제를 바꾸는 것이 먼저가 아니다."
+  },
   {
    "id": "cn.law.infectious-disease.notification-timing",
    "type": "concept",

@@ -12,14 +12,14 @@ window.MEDKOS_RELATED = {
   ],
   "cn.biochem.catecholamine-tumor.metanephrine-leak": [
    {
-    "id": "paper-2026-0930",
-    "how": "t",
-    "term": "paraganglioma"
-   },
-   {
     "id": "paper-2026-0400",
     "how": "t",
     "term": "pheochromocytoma"
+   },
+   {
+    "id": "paper-2026-0930",
+    "how": "t",
+    "term": "paraganglioma"
    }
   ],
   "cn.biochem.ketogenesis.insulin-glucagon-ratio": [
@@ -55,84 +55,84 @@ window.MEDKOS_RELATED = {
   ],
   "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation": [
    {
-    "id": "paper-2026-1094",
+    "id": "paper-2026-0301",
     "how": "t",
     "term": "atrial fibrillation"
    },
    {
-    "id": "paper-2026-1085",
+    "id": "paper-2026-0310",
     "how": "t",
     "term": "atrial fibrillation"
    },
    {
-    "id": "paper-2026-1033",
+    "id": "paper-2026-0350",
     "how": "t",
     "term": "atrial fibrillation"
    },
    {
-    "id": "paper-2026-1028",
+    "id": "paper-2026-0368",
     "how": "t",
     "term": "atrial fibrillation"
    },
    {
-    "id": "paper-2026-1003",
+    "id": "paper-2026-0362",
     "how": "t",
     "term": "atrial fibrillation"
    },
    {
-    "id": "paper-2026-0903",
+    "id": "paper-2026-0241",
     "how": "t",
     "term": "atrial fibrillation"
    },
    {
-    "id": "paper-2026-0897",
+    "id": "paper-2026-0351",
     "how": "t",
     "term": "atrial fibrillation"
    },
    {
-    "id": "paper-2026-1040",
+    "id": "paper-2026-0371",
     "how": "t",
     "term": "atrial fibrillation"
    }
   ],
   "cn.cardio.atrial-fibrillation.hfref-rate-control-drug": [
    {
-    "id": "paper-2026-1094",
+    "id": "paper-2026-0301",
     "how": "t",
     "term": "atrial fibrillation"
    },
    {
-    "id": "paper-2026-1085",
+    "id": "paper-2026-0310",
     "how": "t",
     "term": "atrial fibrillation"
    },
    {
-    "id": "paper-2026-1033",
+    "id": "paper-2026-0350",
     "how": "t",
     "term": "atrial fibrillation"
    },
    {
-    "id": "paper-2026-1028",
+    "id": "paper-2026-0368",
     "how": "t",
     "term": "atrial fibrillation"
    },
    {
-    "id": "paper-2026-1003",
+    "id": "paper-2026-0362",
     "how": "t",
     "term": "atrial fibrillation"
    },
    {
-    "id": "paper-2026-0903",
+    "id": "paper-2026-0241",
     "how": "t",
     "term": "atrial fibrillation"
    },
    {
-    "id": "paper-2026-0897",
+    "id": "paper-2026-0351",
     "how": "t",
     "term": "atrial fibrillation"
    },
    {
-    "id": "paper-2026-1040",
+    "id": "paper-2026-0371",
     "how": "t",
     "term": "atrial fibrillation"
    }
@@ -154,128 +154,86 @@ window.MEDKOS_RELATED = {
     "term": "late gadolinium enhancement"
    }
   ],
-  "cn.cardio.cvd-epidemiology.transition-risk-burden": [
-   {
-    "id": "paper-2026-1050",
-    "how": "t",
-    "term": "cardiovascular disease"
-   },
-   {
-    "id": "paper-2026-0852",
-    "how": "t",
-    "term": "cardiovascular disease"
-   },
-   {
-    "id": "paper-2026-0550",
-    "how": "t",
-    "term": "cardiovascular disease"
-   },
-   {
-    "id": "paper-2026-1044",
-    "how": "t",
-    "term": "cardiovascular disease"
-   },
-   {
-    "id": "paper-2026-0354",
-    "how": "t",
-    "term": "cardiovascular disease"
-   },
-   {
-    "id": "paper-2026-0293",
-    "how": "t",
-    "term": "cardiovascular disease"
-   },
-   {
-    "id": "paper-2026-0366",
-    "how": "t",
-    "term": "cardiovascular disease"
-   },
-   {
-    "id": "paper-2026-0889",
-    "how": "a",
-    "term": "cardiovascular disease"
-   }
-  ],
   "cn.cardio.heart-failure.hfref-gdmt-selection": [
    {
-    "id": "paper-2026-1058",
+    "id": "paper-2026-0348",
     "how": "t",
     "term": "heart failure"
    },
    {
-    "id": "paper-2026-1021",
+    "id": "paper-2026-0268",
     "how": "t",
     "term": "heart failure"
    },
    {
-    "id": "paper-2026-1018",
+    "id": "paper-2026-0243",
     "how": "t",
     "term": "heart failure"
    },
    {
-    "id": "paper-2026-0964",
+    "id": "paper-2026-0375",
+    "how": "t",
+    "term": "heart failure with reduced ejection fraction"
+   },
+   {
+    "id": "paper-2026-0353",
     "how": "t",
     "term": "heart failure"
    },
    {
-    "id": "paper-2026-0977",
+    "id": "paper-2026-0326",
     "how": "t",
     "term": "heart failure"
    },
    {
-    "id": "paper-2026-0995",
+    "id": "paper-2026-0226",
     "how": "t",
     "term": "heart failure"
    },
    {
-    "id": "paper-2026-0988",
-    "how": "t",
-    "term": "heart failure"
-   },
-   {
-    "id": "paper-2026-0955",
+    "id": "paper-2026-0221",
     "how": "t",
     "term": "heart failure"
    }
   ],
   "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis": [
    {
-    "id": "paper-2026-1058",
+    "id": "paper-2026-0348",
     "how": "t",
     "term": "heart failure"
    },
    {
-    "id": "paper-2026-1021",
+    "id": "paper-2026-0268",
     "how": "t",
     "term": "heart failure"
    },
    {
-    "id": "paper-2026-1018",
+    "id": "paper-2026-0243",
     "how": "t",
     "term": "heart failure"
    },
    {
-    "id": "paper-2026-0964",
+    "id": "paper-2026-0375",
     "how": "t",
     "term": "heart failure"
    },
    {
-    "id": "paper-2026-0977",
+    "id": "paper-2026-0353",
     "how": "t",
     "term": "heart failure"
    },
    {
-    "id": "paper-2026-0995",
+    "id": "paper-2026-0326",
     "how": "t",
     "term": "heart failure"
    },
    {
-    "id": "paper-2026-0988",
+    "id": "paper-2026-0226",
     "how": "t",
     "term": "heart failure"
    },
    {
-    "id": "paper-2026-0955",
+    "id": "paper-2026-0221",
     "how": "t",
     "term": "heart failure"
    }
@@ -294,17 +252,17 @@ window.MEDKOS_RELATED = {
   ],
   "cn.cardio.hypertrophic-cardiomyopathy.obstruction-management": [
    {
+    "id": "paper-2026-0271",
+    "how": "t",
+    "term": "hypertrophic cardiomyopathy"
+   },
+   {
     "id": "paper-2026-0461",
     "how": "t",
     "term": "hypertrophic cardiomyopathy"
    },
    {
     "id": "paper-2026-0833",
-    "how": "t",
-    "term": "hypertrophic cardiomyopathy"
-   },
-   {
-    "id": "paper-2026-0271",
     "how": "t",
     "term": "hypertrophic cardiomyopathy"
    },
@@ -354,26 +312,6 @@ window.MEDKOS_RELATED = {
   ],
   "cn.em.sepsis.initial-resuscitation-bundle": [
    {
-    "id": "paper-2026-0820",
-    "how": "t",
-    "term": "septic shock"
-   },
-   {
-    "id": "paper-2026-0748",
-    "how": "t",
-    "term": "septic shock"
-   },
-   {
-    "id": "paper-2026-0545",
-    "how": "t",
-    "term": "septic shock"
-   },
-   {
-    "id": "paper-2026-1086",
-    "how": "t",
-    "term": "septic shock"
-   },
-   {
     "id": "paper-2026-0311",
     "how": "t",
     "term": "septic shock"
@@ -392,6 +330,33 @@ window.MEDKOS_RELATED = {
     "id": "paper-2026-0222",
     "how": "t",
     "term": "septic shock"
+   },
+   {
+    "id": "paper-2026-0257",
+    "how": "t",
+    "term": "septic shock"
+   },
+   {
+    "id": "paper-2026-0237",
+    "how": "t",
+    "term": "septic shock"
+   },
+   {
+    "id": "paper-2026-0227",
+    "how": "t",
+    "term": "septic shock"
+   },
+   {
+    "id": "paper-2026-0315",
+    "how": "t",
+    "term": "septic shock"
+   }
+  ],
+  "cn.endo.cushing-syndrome.screening-test": [
+   {
+    "id": "paper-2026-0412",
+    "how": "t",
+    "term": "cushing syndrome"
    }
   ],
   "cn.endo.hypoglycemia.c-peptide-differential": [
@@ -417,12 +382,12 @@ window.MEDKOS_RELATED = {
   ],
   "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism": [
    {
-    "id": "paper-2026-1030",
+    "id": "paper-2026-0372",
     "how": "t",
     "term": "sglt2 inhibitor"
    },
    {
-    "id": "paper-2026-0964",
+    "id": "paper-2026-1030",
     "how": "t",
     "term": "sglt2 inhibitor"
    },
@@ -490,6 +455,16 @@ window.MEDKOS_RELATED = {
   ],
   "cn.gi.crohn-disease.distribution-histology-diagnosis": [
    {
+    "id": "paper-2026-0525",
+    "how": "t",
+    "term": "crohn disease"
+   },
+   {
+    "id": "paper-2026-0458",
+    "how": "t",
+    "term": "crohn disease"
+   },
+   {
     "id": "paper-2026-0045",
     "how": "t",
     "term": "crohn disease"
@@ -532,12 +507,12 @@ window.MEDKOS_RELATED = {
   ],
   "cn.gs.acute-pancreatitis.biliary-etiology-ultrasound": [
    {
-    "id": "paper-2026-0504",
+    "id": "paper-2026-0347",
     "how": "t",
     "term": "acute pancreatitis"
    },
    {
-    "id": "paper-2026-0347",
+    "id": "paper-2026-0504",
     "how": "t",
     "term": "acute pancreatitis"
    }
@@ -561,12 +536,12 @@ window.MEDKOS_RELATED = {
     "term": "kidney transplant"
    },
    {
-    "id": "paper-2026-0134",
+    "id": "paper-2026-0360",
     "how": "a",
     "term": "kidney transplant"
    },
    {
-    "id": "paper-2026-0360",
+    "id": "paper-2026-0134",
     "how": "a",
     "term": "kidney transplant"
    }
@@ -611,17 +586,22 @@ window.MEDKOS_RELATED = {
   ],
   "cn.neph.adpkd.aneurysm-screening-mra": [
    {
-    "id": "paper-2026-0120",
+    "id": "paper-2026-0414",
     "how": "t",
     "term": "intracranial aneurysm"
    },
    {
-    "id": "paper-2026-0414",
+    "id": "paper-2026-0120",
     "how": "t",
     "term": "intracranial aneurysm"
    }
   ],
   "cn.neph.aki.atn-vs-prerenal": [
+   {
+    "id": "paper-2026-0391",
+    "how": "t",
+    "term": "acute kidney injury"
+   },
    {
     "id": "paper-2026-0993",
     "how": "t",
@@ -654,11 +634,6 @@ window.MEDKOS_RELATED = {
    },
    {
     "id": "paper-2026-0025",
-    "how": "t",
-    "term": "acute kidney injury"
-   },
-   {
-    "id": "paper-2026-0391",
     "how": "t",
     "term": "acute kidney injury"
    }
@@ -771,12 +746,12 @@ window.MEDKOS_RELATED = {
   ],
   "cn.psy.ptsd.duration-vs-acute-stress": [
    {
-    "id": "paper-2026-0471",
+    "id": "paper-2026-0413",
     "how": "a",
     "term": "ptsd"
    },
    {
-    "id": "paper-2026-0413",
+    "id": "paper-2026-0471",
     "how": "a",
     "term": "ptsd"
    }
@@ -790,44 +765,44 @@ window.MEDKOS_RELATED = {
   ],
   "cn.pulm.pulmonary-embolism.high-risk-reperfusion": [
    {
-    "id": "paper-2026-0054",
-    "how": "t",
-    "term": "pulmonary embolism"
-   },
-   {
-    "id": "paper-2026-0189",
-    "how": "t",
-    "term": "pulmonary embolism"
-   },
-   {
     "id": "paper-2026-0266",
     "how": "t",
     "term": "pulmonary embolism"
    },
    {
     "id": "paper-2026-0314",
+    "how": "t",
+    "term": "pulmonary embolism"
+   },
+   {
+    "id": "paper-2026-0054",
+    "how": "t",
+    "term": "pulmonary embolism"
+   },
+   {
+    "id": "paper-2026-0189",
     "how": "t",
     "term": "pulmonary embolism"
    }
   ],
   "cn.pulm.pulmonary-embolism.intermediate-high-risk-management": [
    {
-    "id": "paper-2026-0054",
-    "how": "t",
-    "term": "pulmonary embolism"
-   },
-   {
-    "id": "paper-2026-0189",
-    "how": "t",
-    "term": "pulmonary embolism"
-   },
-   {
     "id": "paper-2026-0266",
     "how": "t",
     "term": "pulmonary embolism"
    },
    {
     "id": "paper-2026-0314",
+    "how": "t",
+    "term": "pulmonary embolism"
+   },
+   {
+    "id": "paper-2026-0054",
+    "how": "t",
+    "term": "pulmonary embolism"
+   },
+   {
+    "id": "paper-2026-0189",
     "how": "t",
     "term": "pulmonary embolism"
    }
@@ -858,24 +833,24 @@ window.MEDKOS_RELATED = {
   ],
   "cn.rheum.rheumatoid-arthritis.methotrexate-anchor": [
    {
-    "id": "paper-2026-0544",
+    "id": "paper-2026-0334",
     "how": "t",
     "term": "rheumatoid arthritis"
    },
    {
-    "id": "paper-2026-0334",
+    "id": "paper-2026-0544",
     "how": "t",
     "term": "rheumatoid arthritis"
    }
   ],
   "cn.rheum.sarcoidosis.treat-or-observe": [
    {
-    "id": "paper-2026-0847",
+    "id": "paper-2026-0245",
     "how": "t",
     "term": "sarcoidosis"
    },
    {
-    "id": "paper-2026-0245",
+    "id": "paper-2026-0847",
     "how": "t",
     "term": "sarcoidosis"
    }
@@ -1052,6 +1027,15 @@ window.MEDKOS_RELATED = {
     "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism"
    ]
   },
+  "paper-2026-0221": {
+   "t": "2016 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure: The Task Force for the diagnosis and treatment of acute and chronic heart failure of the European Society of Cardiology (ESC)Developed with the special contribution of the Heart Failure Association (HFA) of the ESC",
+   "j": "European heart journal",
+   "d": "2016-07-14",
+   "c": [
+    "cn.cardio.heart-failure.hfref-gdmt-selection",
+    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"
+   ]
+  },
   "paper-2026-0222": {
    "t": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock: 2016",
    "j": "Intensive care medicine",
@@ -1060,11 +1044,21 @@ window.MEDKOS_RELATED = {
     "cn.em.sepsis.initial-resuscitation-bundle"
    ]
   },
+  "paper-2026-0226": {
+   "t": "2016 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure: The Task Force for the diagnosis and treatment of acute and chronic heart failure of the European Society of Cardiology (ESC). Developed with the special contribution of the Heart Failure Association (HFA) of the ESC",
+   "j": "European journal of heart failure",
+   "d": "2016-08",
+   "c": [
+    "cn.cardio.heart-failure.hfref-gdmt-selection",
+    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"
+   ]
+  },
   "paper-2026-0227": {
    "t": "Surviving sepsis campaign: international guidelines for management of severe sepsis and septic shock: 2012",
    "j": "Critical care medicine",
    "d": "2013-02",
    "c": [
+    "cn.em.sepsis.initial-resuscitation-bundle",
     "cn.em.ards.lung-protective-ventilation"
    ]
   },
@@ -1073,7 +1067,26 @@ window.MEDKOS_RELATED = {
    "j": "Intensive care medicine",
    "d": "2013-02",
    "c": [
+    "cn.em.sepsis.initial-resuscitation-bundle",
     "cn.em.ards.lung-protective-ventilation"
+   ]
+  },
+  "paper-2026-0241": {
+   "t": "2016 ESC Guidelines for the management of atrial fibrillation developed in collaboration with EACTS",
+   "j": "European heart journal",
+   "d": "2016-10-07",
+   "c": [
+    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
+    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
+   ]
+  },
+  "paper-2026-0243": {
+   "t": "2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines",
+   "j": "Circulation",
+   "d": "2022-05-03",
+   "c": [
+    "cn.cardio.heart-failure.hfref-gdmt-selection",
+    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"
    ]
   },
   "paper-2026-0245": {
@@ -1092,6 +1105,14 @@ window.MEDKOS_RELATED = {
     "cn.em.sepsis.initial-resuscitation-bundle"
    ]
   },
+  "paper-2026-0257": {
+   "t": "Developing a New Definition and Assessing New Clinical Criteria for Septic Shock: For the Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3)",
+   "j": "JAMA",
+   "d": "2016-02-23",
+   "c": [
+    "cn.em.sepsis.initial-resuscitation-bundle"
+   ]
+  },
   "paper-2026-0266": {
    "t": "2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism developed in collaboration with the European Respiratory Society (ERS)",
    "j": "European heart journal",
@@ -1099,6 +1120,15 @@ window.MEDKOS_RELATED = {
    "c": [
     "cn.pulm.pulmonary-embolism.high-risk-reperfusion",
     "cn.pulm.pulmonary-embolism.intermediate-high-risk-management"
+   ]
+  },
+  "paper-2026-0268": {
+   "t": "2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines",
+   "j": "Journal of the American College of Cardiology",
+   "d": "2022-05-03",
+   "c": [
+    "cn.cardio.heart-failure.hfref-gdmt-selection",
+    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"
    ]
   },
   "paper-2026-0271": {
@@ -1117,12 +1147,22 @@ window.MEDKOS_RELATED = {
     "cn.em.sepsis.initial-resuscitation-bundle"
    ]
   },
-  "paper-2026-0293": {
-   "t": "2019 ACC/AHA Guideline on the Primary Prevention of Cardiovascular Disease: A Report of the American College of Cardiology/American Heart Association Task Force on Clinical Practice Guidelines",
-   "j": "Journal of the American College of Cardiology",
-   "d": "2019-09-10",
+  "paper-2026-0301": {
+   "t": "2024 ESC Guidelines for the management of atrial fibrillation developed in collaboration with the European Association for Cardio-Thoracic Surgery (EACTS)",
+   "j": "European heart journal",
+   "d": "2024-09-29",
    "c": [
-    "cn.cardio.cvd-epidemiology.transition-risk-burden"
+    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
+    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
+   ]
+  },
+  "paper-2026-0310": {
+   "t": "2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines",
+   "j": "Circulation",
+   "d": "2024-01-02",
+   "c": [
+    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
+    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
    ]
   },
   "paper-2026-0311": {
@@ -1150,6 +1190,23 @@ window.MEDKOS_RELATED = {
     "cn.pulm.pulmonary-embolism.intermediate-high-risk-management"
    ]
   },
+  "paper-2026-0315": {
+   "t": "Clinical practice parameters for hemodynamic support of pediatric and neonatal septic shock: 2007 update from the American College of Critical Care Medicine",
+   "j": "Critical care medicine",
+   "d": "2009-02",
+   "c": [
+    "cn.em.sepsis.initial-resuscitation-bundle"
+   ]
+  },
+  "paper-2026-0326": {
+   "t": "2017 ACC/AHA/HFSA Focused Update of the 2013 ACCF/AHA Guideline for the Management of Heart Failure: A Report of the American College of Cardiology/American Heart Association Task Force on Clinical Practice Guidelines and the Heart Failure Society of America",
+   "j": "Circulation",
+   "d": "2017-08-08",
+   "c": [
+    "cn.cardio.heart-failure.hfref-gdmt-selection",
+    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"
+   ]
+  },
   "paper-2026-0334": {
    "t": "2015 American College of Rheumatology Guideline for the Treatment of Rheumatoid Arthritis",
    "j": "Arthritis & rheumatology (Hoboken, N.J.)",
@@ -1174,6 +1231,15 @@ window.MEDKOS_RELATED = {
     "cn.gs.acute-pancreatitis.biliary-etiology-ultrasound"
    ]
   },
+  "paper-2026-0348": {
+   "t": "2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure: Executive Summary: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines",
+   "j": "Journal of the American College of Cardiology",
+   "d": "2022-05-03",
+   "c": [
+    "cn.cardio.heart-failure.hfref-gdmt-selection",
+    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"
+   ]
+  },
   "paper-2026-0349": {
    "t": "Anaphylaxis: guidelines from the European Academy of Allergy and Clinical Immunology",
    "j": "Allergy",
@@ -1182,12 +1248,31 @@ window.MEDKOS_RELATED = {
     "cn.allergy.anaphylaxis.im-epinephrine-first"
    ]
   },
-  "paper-2026-0354": {
-   "t": "2021 Canadian Cardiovascular Society Guidelines for the Management of Dyslipidemia for the Prevention of Cardiovascular Disease in Adults",
-   "j": "The Canadian journal of cardiology",
-   "d": "2021-08",
+  "paper-2026-0350": {
+   "t": "2019 AHA/ACC/HRS Focused Update of the 2014 AHA/ACC/HRS Guideline for the Management of Patients With Atrial Fibrillation: A Report of the American College of Cardiology/American Heart Association Task Force on Clinical Practice Guidelines and the Heart Rhythm Society",
+   "j": "Journal of the American College of Cardiology",
+   "d": "2019-07-09",
    "c": [
-    "cn.cardio.cvd-epidemiology.transition-risk-burden"
+    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
+    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
+   ]
+  },
+  "paper-2026-0351": {
+   "t": "Updated European Heart Rhythm Association Practical Guide on the use of non-vitamin K antagonist anticoagulants in patients with non-valvular atrial fibrillation",
+   "j": "Europace : European pacing, arrhythmias, and cardiac electrophysiology : journal of the working groups on cardiac pacing, arrhythmias, and cardiac cellular electrophysiology of the European Society of Cardiology",
+   "d": "2015-10",
+   "c": [
+    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
+    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
+   ]
+  },
+  "paper-2026-0353": {
+   "t": "2017 ACC/AHA/HFSA Focused Update of the 2013 ACCF/AHA Guideline for the Management of Heart Failure: A Report of the American College of Cardiology/American Heart Association Task Force on Clinical Practice Guidelines and the Heart Failure Society of America",
+   "j": "Journal of the American College of Cardiology",
+   "d": "2017-08-08",
+   "c": [
+    "cn.cardio.heart-failure.hfref-gdmt-selection",
+    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"
    ]
   },
   "paper-2026-0360": {
@@ -1198,12 +1283,22 @@ window.MEDKOS_RELATED = {
     "cn.gs.kidney-transplant.rising-creatinine-biopsy"
    ]
   },
-  "paper-2026-0366": {
-   "t": "2016 Canadian Cardiovascular Society Guidelines for the Management of Dyslipidemia for the Prevention of Cardiovascular Disease in the Adult",
-   "j": "The Canadian journal of cardiology",
+  "paper-2026-0362": {
+   "t": "2016 ESC Guidelines for the management of atrial fibrillation developed in collaboration with EACTS",
+   "j": "Europace : European pacing, arrhythmias, and cardiac electrophysiology : journal of the working groups on cardiac pacing, arrhythmias, and cardiac cellular electrophysiology of the European Society of Cardiology",
    "d": "2016-11",
    "c": [
-    "cn.cardio.cvd-epidemiology.transition-risk-burden"
+    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
+    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
+   ]
+  },
+  "paper-2026-0368": {
+   "t": "The 2018 European Heart Rhythm Association Practical Guide on the use of non-vitamin K antagonist oral anticoagulants in patients with atrial fibrillation",
+   "j": "European heart journal",
+   "d": "2018-04-21",
+   "c": [
+    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
+    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
    ]
   },
   "paper-2026-0369": {
@@ -1221,6 +1316,32 @@ window.MEDKOS_RELATED = {
    "c": [
     "cn.law.infectious-disease.notification-timing",
     "cn.id.invasive-aspergillosis.angioinvasion-mechanism"
+   ]
+  },
+  "paper-2026-0371": {
+   "t": "2014 AHA/ACC/HRS guideline for the management of patients with atrial fibrillation: a report of the American College of Cardiology/American Heart Association Task Force on practice guidelines and the Heart Rhythm Society",
+   "j": "Circulation",
+   "d": "2014-12-02",
+   "c": [
+    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
+    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
+   ]
+  },
+  "paper-2026-0372": {
+   "t": "SGLT2 inhibitors for the prevention of kidney failure in patients with type 2 diabetes: a systematic review and meta-analysis",
+   "j": "The lancet. Diabetes & endocrinology",
+   "d": "2019-11",
+   "c": [
+    "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism"
+   ]
+  },
+  "paper-2026-0375": {
+   "t": "2021 Update to the 2017 ACC Expert Consensus Decision Pathway for Optimization of Heart Failure Treatment: Answers to 10 Pivotal Issues About Heart Failure With Reduced Ejection Fraction: A Report of the American College of Cardiology Solution Set Oversight Committee",
+   "j": "Journal of the American College of Cardiology",
+   "d": "2021-02-16",
+   "c": [
+    "cn.cardio.heart-failure.hfref-gdmt-selection",
+    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"
    ]
   },
   "paper-2026-0390": {
@@ -1247,6 +1368,14 @@ window.MEDKOS_RELATED = {
     "cn.biochem.catecholamine-tumor.metanephrine-leak",
     "cn.endo.pheochromocytoma.biochemical-diagnosis",
     "cn.endo.pheochromocytoma.preoperative-alpha-blockade"
+   ]
+  },
+  "paper-2026-0412": {
+   "t": "The diagnosis of Cushing's syndrome: an Endocrine Society Clinical Practice Guideline",
+   "j": "The Journal of clinical endocrinology and metabolism",
+   "d": "2008-05",
+   "c": [
+    "cn.endo.cushing-syndrome.screening-test"
    ]
   },
   "paper-2026-0413": {
@@ -1295,6 +1424,14 @@ window.MEDKOS_RELATED = {
    "d": "2026-12",
    "c": [
     "cn.obgyn.vaginitis.ph-microscopy-differentiation"
+   ]
+  },
+  "paper-2026-0458": {
+   "t": "Anti-Integrin αvβ6 Autoantibodies Distinguish Ulcerative Colitis From Crohn's Disease With High Diagnostic Accuracy and Outperform ANCA and ASCA Status: A Prospective Cross-Sectional Study",
+   "j": "Alimentary pharmacology & therapeutics",
+   "d": "2026-08-20",
+   "c": [
+    "cn.gi.crohn-disease.distribution-histology-diagnosis"
    ]
   },
   "paper-2026-0461": {
@@ -1361,6 +1498,14 @@ window.MEDKOS_RELATED = {
     "cn.endo.thyroid-nodule.low-tsh-scan-first"
    ]
   },
+  "paper-2026-0525": {
+   "t": "Complication Profiles Following Right-Sided Segmental Colectomy: A Comparative Retrospective Analysis of Crohn's Disease and Colon Cancer",
+   "j": "Medical principles and practice : international journal of the Kuwait University, Health Science Centre",
+   "d": "2026-09-01",
+   "c": [
+    "cn.gi.crohn-disease.distribution-histology-diagnosis"
+   ]
+  },
   "paper-2026-0536": {
    "t": "Nonalcoholic Steatohepatitis (NASH) and Nonalcoholic Fatty Liver Disease (NALFD) in Pregnancy: A Narrative Review",
    "j": "Obstetrical & gynecological survey",
@@ -1375,22 +1520,6 @@ window.MEDKOS_RELATED = {
    "d": "2026-09-05",
    "c": [
     "cn.rheum.rheumatoid-arthritis.methotrexate-anchor"
-   ]
-  },
-  "paper-2026-0545": {
-   "t": "Left-Sided Pseudomonas Infective Endocarditis Presenting with Septic Shock and Ischemic Stroke in a Non-Injection Drug User Receiving PD-L1 Inhibitor Therapy",
-   "j": "Cureus",
-   "d": "2026-08",
-   "c": [
-    "cn.em.sepsis.initial-resuscitation-bundle"
-   ]
-  },
-  "paper-2026-0550": {
-   "t": "Uric Acid and Cardiovascular Disease",
-   "j": "Cardiology in review",
-   "d": "2026-09-07",
-   "c": [
-    "cn.cardio.cvd-epidemiology.transition-risk-burden"
    ]
   },
   "paper-2026-0586": {
@@ -1523,14 +1652,6 @@ window.MEDKOS_RELATED = {
     "cn.physio.right-ventricle.afterload-interdependence"
    ]
   },
-  "paper-2026-0748": {
-   "t": "Nailfold Capillaroscopy Reveals Peripheral Microcirculatory Trajectories in Septic Shock",
-   "j": "Journal of intensive care medicine",
-   "d": "2026-10-10",
-   "c": [
-    "cn.em.sepsis.initial-resuscitation-bundle"
-   ]
-  },
   "paper-2026-0753": {
    "t": "Trends, outcomes, and disparities in hospitalizations among patients with Sjögren's syndrome: a national inpatient sample analysis (2016-2020)",
    "j": "ARP rheumatology",
@@ -1561,14 +1682,6 @@ window.MEDKOS_RELATED = {
    "d": "2026-10",
    "c": [
     "cn.cardio.heart-transplant.post-transplant-complication"
-   ]
-  },
-  "paper-2026-0820": {
-   "t": "Hemodynamic Patterns Relative to Vasopressin Initiation and Subsequent Septic Shock Progression in Children: A Retrospective Cohort, 2020-2023",
-   "j": "Pediatric critical care medicine : a journal of the Society of Critical Care Medicine and the World Federation of Pediatric Intensive and Critical Care Societies",
-   "d": "2026-10-21",
-   "c": [
-    "cn.em.sepsis.initial-resuscitation-bundle"
    ]
   },
   "paper-2026-0824": {
@@ -1612,14 +1725,6 @@ window.MEDKOS_RELATED = {
     "cn.prev.occupational-disease.exposure-to-disease-matching"
    ]
   },
-  "paper-2026-0852": {
-   "t": "Effectiveness of Wrist-Worn Wearable-Guided Cardiac Rehabilitation Delivered Through Fully Remote or Hybrid Programs in Patients With Cardiovascular Disease: Systematic Review and Meta-Analysis of Randomized Controlled Trials",
-   "j": "JMIR mHealth and uHealth",
-   "d": "2026-10-27",
-   "c": [
-    "cn.cardio.cvd-epidemiology.transition-risk-burden"
-   ]
-  },
   "paper-2026-0860": {
    "t": "Right Atrial Phasic Function Improves CMR-Based Prognostication in Patients with Heart Failure with Mildly Reduced Ejection Fraction: A Multicenter Study",
    "j": "European heart journal. Cardiovascular Imaging",
@@ -1634,32 +1739,6 @@ window.MEDKOS_RELATED = {
    "d": "2026-11-02",
    "c": [
     "cn.cardio.aortic-stenosis.valve-replacement-timing"
-   ]
-  },
-  "paper-2026-0889": {
-   "t": "Toward detection of heart failure: development of a sensitive fluorescent kit for clinical sST2 detection",
-   "j": "The Analyst",
-   "d": "2026-11-03",
-   "c": [
-    "cn.cardio.cvd-epidemiology.transition-risk-burden"
-   ]
-  },
-  "paper-2026-0897": {
-   "t": "Assessing the Quality of AI Explanations of Atrial Fibrillation: Comparative Analysis of ChatGPT and Google Gemini",
-   "j": "JMIR formative research",
-   "d": "2026-11-05",
-   "c": [
-    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
-    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
-   ]
-  },
-  "paper-2026-0903": {
-   "t": "Reduced apelin expression and atrial fibrosis in postoperative atrial fibrillation following coronary artery bypass grafting",
-   "j": "Biomolecules & biomedicine",
-   "d": "2026-11-06",
-   "c": [
-    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
-    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
    ]
   },
   "paper-2026-0928": {
@@ -1686,41 +1765,11 @@ window.MEDKOS_RELATED = {
     "cn.endo.hypoglycemia.c-peptide-differential"
    ]
   },
-  "paper-2026-0955": {
-   "t": "Feasibility and Adherence of a Multicomponent Digital Health Monitoring Platform in Ambulatory Heart Failure: Multicenter Observational Study",
-   "j": "JMIR formative research",
-   "d": "2026-11-19",
-   "c": [
-    "cn.cardio.heart-failure.hfref-gdmt-selection",
-    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"
-   ]
-  },
-  "paper-2026-0964": {
-   "t": "Response to Comment on Young et al. Precision Prescribing of SGLT2 Inhibitors in Individuals With Type 2 Diabetes for Primary Prevention of Heart Failure: Model Development and Validation Study",
-   "j": "Diabetes care",
-   "d": "2026-12-01",
-   "c": [
-    "cn.cardio.heart-failure.hfref-gdmt-selection",
-    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis",
-    "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism"
-   ]
-  },
-  "paper-2026-0977": {
-   "t": "Multi-panel biomarkers for diagnosis of heart failure across the ejection fraction spectrum: A population-based study",
-   "j": "International journal of cardiology. Cardiovascular risk and prevention",
-   "d": "2026-12",
-   "c": [
-    "cn.cardio.heart-failure.hfref-gdmt-selection",
-    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"
-   ]
-  },
   "paper-2026-0988": {
    "t": "TSG-01 in the treatment of chronic heart failure in patients with coronary artery disease: A prospective clinical phase IIa trial",
    "j": "Canadian journal of physiology and pharmacology",
    "d": "2026-11-25",
    "c": [
-    "cn.cardio.heart-failure.hfref-gdmt-selection",
-    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis",
     "cn.pharm.digoxin.na-k-atpase-inhibition"
    ]
   },
@@ -1732,30 +1781,12 @@ window.MEDKOS_RELATED = {
     "cn.neph.aki.atn-vs-prerenal"
    ]
   },
-  "paper-2026-0995": {
-   "t": "Externally Validated Explainable Machine Learning for Identifying High Death Anxiety in Chronic Heart Failure: Multicentre Cross-Sectional Study",
-   "j": "Journal of advanced nursing",
-   "d": "2026-11-27",
-   "c": [
-    "cn.cardio.heart-failure.hfref-gdmt-selection",
-    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"
-   ]
-  },
   "paper-2026-0998": {
    "t": "Anesthetic Management for Elective Cesarean Section in a Pregnant Woman With Hypertrophic Obstructive Cardiomyopathy and a Marked Family History: A Case Report Focusing on Efficient Hemostasis Using Fibrinogen Concentrate",
    "j": "Cureus",
    "d": "2026-10",
    "c": [
     "cn.obgyn.postpartum-hemorrhage.cause-directed-first-step"
-   ]
-  },
-  "paper-2026-1003": {
-   "t": "Shared Decision-making in Atrial Fibrillation Anticoagulation Therapy: A Mixed-methods Analysis of Patient Knowledge, Risk Perception, and Treatment Preferences",
-   "j": "Annals of African medicine",
-   "d": "2026-11-30",
-   "c": [
-    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
-    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
    ]
   },
   "paper-2026-1005": {
@@ -1766,48 +1797,12 @@ window.MEDKOS_RELATED = {
     "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism"
    ]
   },
-  "paper-2026-1018": {
-   "t": "Temporal Trends in Mortality and Causes of Death in Heart Failure Clinical Trials: A Systematic Review and Meta-Regression Analysis",
-   "j": "JACC. Heart failure",
-   "d": "2026-12-01",
-   "c": [
-    "cn.cardio.heart-failure.hfref-gdmt-selection",
-    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"
-   ]
-  },
-  "paper-2026-1021": {
-   "t": "Effects of Exercise Mode and Intensity on Retinal Microvascular Structure and Function in Heart Failure Patients with Preserved Ejection Fraction: A Pilot Exercise Intervention Trial",
-   "j": "Journal of vascular research",
-   "d": "2026-12-03",
-   "c": [
-    "cn.cardio.heart-failure.hfref-gdmt-selection",
-    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"
-   ]
-  },
-  "paper-2026-1028": {
-   "t": "Thromboembolic Risk and Bleeding Outcomes After Discontinuation of Oral Anticoagulation Therapy After Catheter Ablation for Atrial Fibrillation-A Systematic Review, Meta-Analysis, and Meta-Regression",
-   "j": "Journal of cardiovascular electrophysiology",
-   "d": "2026-12-06",
-   "c": [
-    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
-    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
-   ]
-  },
   "paper-2026-1030": {
    "t": "Perioperative discontinuation of SGLT2 inhibitors and cardiac complications after noncardiac surgery. Response to Br J Anaesth 2026; 137: 1551-2",
    "j": "British journal of anaesthesia",
    "d": "2026-12-07",
    "c": [
     "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism"
-   ]
-  },
-  "paper-2026-1033": {
-   "t": "Correction: Feasibility Assessment of Smartphone Camera-Based Atrial Fibrillation Detection Compared With Portable Electrocardiogram: Single-Patient Case Study",
-   "j": "JMIR formative research",
-   "d": "2026-12-08",
-   "c": [
-    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
-    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
    ]
   },
   "paper-2026-1034": {
@@ -1826,72 +1821,12 @@ window.MEDKOS_RELATED = {
     "cn.neuro.multiple-sclerosis.dissemination-diagnosis"
    ]
   },
-  "paper-2026-1040": {
-   "t": "Clinical Characteristics of Patients With Obstructive Sleep Apnea and Atrial Fibrillation: A Retrospective Study Focusing on Sleep Parameters and Comorbidities",
-   "j": "Journal of rhinology : official journal of the Korean Rhinologic Society",
-   "d": "2026-11",
-   "c": [
-    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
-    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
-   ]
-  },
-  "paper-2026-1044": {
-   "t": "Revisiting Stress Granules in Cardiovascular Disease: Mechanistic Insights and Therapeutic Potential",
-   "j": "BioFactors (Oxford, England)",
-   "d": "2026",
-   "c": [
-    "cn.cardio.cvd-epidemiology.transition-risk-burden"
-   ]
-  },
-  "paper-2026-1050": {
-   "t": "Depot-Specific Associations of Ectopic Fat Deposition With Mortality and Cardiovascular Disease",
-   "j": "Diabetes, obesity & metabolism",
-   "d": "2026-12-13",
-   "c": [
-    "cn.cardio.cvd-epidemiology.transition-risk-burden"
-   ]
-  },
-  "paper-2026-1058": {
-   "t": "The Discovery of Ulacamten, a Cardiac Myosin Inhibitor for the Treatment of Heart Failure with Preserved Ejection Fraction",
-   "j": "ACS medicinal chemistry letters",
-   "d": "2026-12-10",
-   "c": [
-    "cn.cardio.heart-failure.hfref-gdmt-selection",
-    "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis"
-   ]
-  },
   "paper-2026-1084": {
    "t": "Surgical Aortic Valve Replacement compared to Transcatheter Aortic Valve Replacement in Patients With Low Flow, Low Gradient Aortic Stenosis: A Systematic Review and Meta-Analysis",
    "j": "Cardiology in review",
    "d": "2026-12-17",
    "c": [
     "cn.cardio.aortic-stenosis.valve-replacement-timing"
-   ]
-  },
-  "paper-2026-1085": {
-   "t": "Color-Encoded Electrocardiography for Deep Learning: Clinical-Variable Encoding, Multimodal Comparators, and Atrial Fibrillation Evidence",
-   "j": "The Kaohsiung journal of medical sciences",
-   "d": "2026-12-18",
-   "c": [
-    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
-    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
-   ]
-  },
-  "paper-2026-1086": {
-   "t": "T-cell exhaustion-associated transcriptomic signatures and immune microenvironment remodeling in septic shock: An integrated bioinformatic and retrospective clinical study",
-   "j": "Innate immunity",
-   "d": "2026",
-   "c": [
-    "cn.em.sepsis.initial-resuscitation-bundle"
-   ]
-  },
-  "paper-2026-1094": {
-   "t": "Predicting adverse outcomes and refining residual risk in patients with atrial fibrillation using routinely available laboratory parameters",
-   "j": "Europace : European pacing, arrhythmias, and cardiac electrophysiology : journal of the working groups on cardiac pacing, arrhythmias, and cardiac cellular electrophysiology of the European Society of Cardiology",
-   "d": "2026-12-18",
-   "c": [
-    "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation",
-    "cn.cardio.atrial-fibrillation.hfref-rate-control-drug"
    ]
   },
   "paper-2026-1098": {
@@ -1912,7 +1847,6 @@ window.MEDKOS_RELATED = {
   "cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation": "심방세동 — 뇌졸중 예방은 점수로 항응고제",
   "cn.cardio.atrial-fibrillation.hfref-rate-control-drug": "심방세동 + 박출률 감소 — 딜티아젬·베라파밀은 금기",
   "cn.cardio.cardiac-mri-lge.pattern-etiology": "심장 MRI 지연조영 — 층과 분포가 원인을 가른다",
-  "cn.cardio.cvd-epidemiology.transition-risk-burden": "심혈관질환 역학 — 역학적 이행이 질환 구성을 바꾼다",
   "cn.cardio.heart-failure.hfref-gdmt-selection": "HFrEF 약물 — 사망을 줄이는 약과 증상만 푸는 약",
   "cn.cardio.heart-failure.natriuretic-peptide-echo-diagnosis": "심부전 진단 — 펩타이드로 거르고 심초음파로 나눈다",
   "cn.cardio.heart-transplant.post-transplant-complication": "심장이식 후 — 시기와 기전이 합병증을 가른다",
@@ -1922,6 +1856,7 @@ window.MEDKOS_RELATED = {
   "cn.em.ards.lung-protective-ventilation": "급성호흡곤란증후군 — 심장 원인 배제 뒤 첫 처치는 폐보호 환기",
   "cn.em.burn.fluid-resuscitation-and-airway": "화상 — 2도 이상만 세어 수액, 소변으로 조절",
   "cn.em.sepsis.initial-resuscitation-bundle": "패혈 쇼크 — 첫 한 시간: 배양·항생제·수액·승압제",
+  "cn.endo.cushing-syndrome.screening-test": "쿠싱증후군 — 특이 소견이면 코르티솔 선별검사부터",
   "cn.endo.hypoglycemia.c-peptide-differential": "고인슐린 저혈당 — C 펩티드가 내인성과 외인성을 가른다",
   "cn.endo.pheochromocytoma.biochemical-diagnosis": "갈색세포종 — 영상보다 메타네프린이 먼저",
   "cn.endo.pheochromocytoma.preoperative-alpha-blockade": "갈색세포종 수술 전 — 알파차단 먼저, 베타는 나중",

@@ -2,7 +2,7 @@
 // 새 앱(docs/bundles.js): 머리(head)만 첫 화면에 싣고 몸(body)은 그 문항 · 정리본을 열 때 받는다.
 window.MEDKOS_LAZY_BUNDLES = {
 "kmle":{"head":[
-["q/kmle-h-2026-12.js","95e84428aa",46827],
+["q/kmle-h-2026-12.js","ae7f152d00",52760],
 ["q/kmle-h-2026-11.js","975b97d8b4",144656],
 ["q/kmle-h-2026-10.js","e82869e58f",148606],
 ["q/kmle-h-2026-09.js","93d8bb9a36",135604],
@@ -145,7 +145,8 @@ window.MEDKOS_LAZY_BUNDLES = {
 "kmle/2026-0134":["q/kmle-b-2026-0134.js","20d3893024",111908],
 "kmle/2026-0135":["q/kmle-b-2026-0135.js","698d15e6ae",115897],
 "kmle/2026-0136":["q/kmle-b-2026-0136.js","b00622ddc7",114939],
-"kmle/2026-0137":["q/kmle-b-2026-0137.js","f6552e7b59",50379]
+"kmle/2026-0137":["q/kmle-b-2026-0137.js","a0b885cbf9",117623],
+"kmle/2026-0138":["q/kmle-b-2026-0138.js","657e3117bf",45782]
 }},
 "usmle":{"head":[
 ["q/usmle-h-2026-07.js","9eaa6af3d0",22507],
@@ -312,7 +313,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 "concepts/cardio_edema":["q/concepts-b-cardio_edema.js","d618d0e391",18476],
 "concepts/cardio_electrical-storm":["q/concepts-b-cardio_electrical-storm.js","65919b90ca",24838],
 "concepts/cardio_focal-atrial-tachycardia":["q/concepts-b-cardio_focal-atrial-tachycardia.js","8e75f5d1b9",24687],
-"concepts/cardio_heart-failure":["q/concepts-b-cardio_heart-failure.js","d8ff48bc43",50431],
+"concepts/cardio_heart-failure":["q/concepts-b-cardio_heart-failure.js","79cd439b4f",49951],
 "concepts/cardio_heart-transplant":["q/concepts-b-cardio_heart-transplant.js","019c43d445",23202],
 "concepts/cardio_hypertrophic-cardiomyopathy":["q/concepts-b-cardio_hypertrophic-cardiomyopathy.js","c1add5e1ab",21976],
 "concepts/cardio_incomplete-rbbb":["q/concepts-b-cardio_incomplete-rbbb.js","8750b007d6",25055],
@@ -359,7 +360,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 "concepts/endo_hypoglycemia":["q/concepts-b-endo_hypoglycemia.js","548607b643",19477],
 "concepts/endo_pheochromocytoma":["q/concepts-b-endo_pheochromocytoma.js","651a11c968",38659],
 "concepts/endo_primary-hyperparathyroidism":["q/concepts-b-endo_primary-hyperparathyroidism.js","a9a5a6d946",22748],
-"concepts/endo_sglt2-inhibitor":["q/concepts-b-endo_sglt2-inhibitor.js","2d63dd2fd4",20482],
+"concepts/endo_sglt2-inhibitor":["q/concepts-b-endo_sglt2-inhibitor.js","41ebac39f4",19989],
 "concepts/endo_thyroid-follicular-cell":["q/concepts-b-endo_thyroid-follicular-cell.js","d2362fe6ad",27005],
 "concepts/endo_thyroid-hormone-synthesis":["q/concepts-b-endo_thyroid-hormone-synthesis.js","5f94fe093f",31528],
 "concepts/endo_thyroid-nodule":["q/concepts-b-endo_thyroid-nodule.js","098a7cdfab",21915],
