@@ -5,9 +5,9 @@ window.MEDKOS_WEIGHTS = {
   "base": 0.6
  },
  "topics": {
-  "Infectious Disease": 1.28,
-  "Medical Law": 1.16,
-  "Cardiology": 1.21,
+  "Infectious Disease": 1.29,
+  "Medical Law": 1.17,
+  "Cardiology": 1.18,
   "Allergy": 1.15,
   "Nephrology": 1.12,
   "Psychiatry": 1.07,
@@ -16,7 +16,7 @@ window.MEDKOS_WEIGHTS = {
   "Emergency Medicine": 1.14,
   "General Surgery": 1.04,
   "Pulmonology": 1.03,
-  "Neurology": 1.07,
+  "Neurology": 1.08,
   "Ophthalmology": 1.05,
   "Orthopedics": 1.2,
   "Other": 1.09,
@@ -43,7 +43,7 @@ window.MEDKOS_WEIGHTS = {
  "live": {
   "asof": "2026-12-21",
   "exam_factor": 0.758,
-  "medkos_first_attempts": 162,
+  "medkos_first_attempts": 163,
   "medkos_wrong": 92
  },
  "exam": {
@@ -1143,6 +1143,12 @@ window.MEDKOS_WEIGHTS = {
    1,
    "2026-12-21",
    "2026-12-21T10:44:58.105Z"
+  ],
+  [
+   "imaging-2026-1069",
+   1,
+   "2026-12-21",
+   "2026-12-21T10:46:36.120Z"
   ]
  ]
 };
