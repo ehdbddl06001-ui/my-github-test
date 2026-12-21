@@ -5,12 +5,12 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5147,
+  "total": 5148,
   "byType": {
    "usmle": 366,
+   "concept": 301,
    "kmle": 2176,
    "imaging": 1094,
-   "concept": 300,
    "paper": 1105,
    "structbio": 11,
    "reasoning": 4,
@@ -30,9 +30,9 @@ window.MEDKOS_INDEX = {
    "Pathology": 170,
    "Rheumatology": 158,
    "Hematology-Oncology": 148,
+   "General Surgery": 147,
    "Surgery": 147,
    "Endocrinology": 146,
-   "General Surgery": 146,
    "Pulmonology": 145,
    "Gastroenterology": 143,
    "Orthopedics": 143,
@@ -93,7 +93,7 @@ window.MEDKOS_INDEX = {
   },
   "byConfidence": {
    "high": 3611,
-   "medium": 1532,
+   "medium": 1533,
    "low": 4
   },
   "tagCount": 5844
@@ -362,6 +362,22 @@ window.MEDKOS_INDEX = {
    "path": "content/usmle/usmle-2026-0369.md",
    "snippet": "A 19 year old man is admitted to the hospital to begin chemotherapy for Burkitt lymphoma diagnosed 3 days ago after a 6 week history of abdominal swelling. CT showed a 12 cm mass in the ileocecal region with bulky mesenteric lymph nodes. He",
    "text": "Pharmacology A Uric Acid of 11.8 Before First Chemotherapy in a 19-Year-Old Man With a Bulky Abdominal Lymphoma Who Turned Yellow After an Antibiotic at Age 12 tumor-lysis-syndrome g6pd-deficiency oxidant-drug-hemolysis uric-acid-lowering drug-safety USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 80장 Oncologic Emergencies; Harrison's Principles of Internal Medicine, 22e. 105장 Hemolytic Anemias) A 19 year old man is admitted to the hospital to begin chemotherapy for Burkitt lymphoma diagnosed 3 days ago after a 6 week history of abdominal swelling. CT showed a 12 cm mass in the ileocecal region with bulky mesenteric lymph nodes. He has no other medical conditions and takes no medications. At age 12, he had dark urine and yellow eyes for a week after starting trimethoprim sulfamethoxazole for a skin infection; the symptoms resolved after the drug was stopped. His maternal uncle had a similar episode after an antimalarial drug. His vital signs are shown. He appears well. Examination shows a firm, nontender mass in the right lower quadrant. There is no jaundice or edema. Urine output has been 1.6 L over the past 24 hours. Laboratory results are shown. Intravenous hydration is started before chemotherapy. Administration of which of the following agents is most likely to cause acute hemolysis in this patient? A. Allopurinol B. Febuxostat C. Isotonic saline D. Rasburicase E. Sevelamer 부피 큰 Burkitt 림프종 · LDH · 요산 상승은 종양 용해 증후군(TLS) 고위험이고, 이미 요산이 높아 요산을 직접 분해하는 rasburicase 를 떠올리게 한다. 그러나 rasburicase 는 요산을 allantoin 으로 바꾸면서 과산화수소(H2O2) 를 만든다. 술파 항생제 뒤 짙은 소변 · 황달, 외삼촌의 항말라리아제 뒤 같은 일화는 X 연관 G6PD 결핍 을 시사하고, G6PD 결핍 적혈구는 NADPH · 환원형 glutathione 을 만들지 못해 산화 손상으로 급성 용혈(· 메트헤모글로빈혈증)을 일으킨다 — rasburicase 금기다. G6PD 활성 검사 결과 전에는 allopurinol · 수액으로 예방한다."
+  },
+  {
+   "id": "cn.gs.small-bowel-obstruction.strangulation-surgery",
+   "type": "concept",
+   "unit": "",
+   "updated": "2026-12-22",
+   "hash": "413b5e1b",
+   "topic": "General Surgery",
+   "subtopic": "소장 폐쇄 — 교액 징후가 수술과 보존 치료를 가른다",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-12-22",
+   "path": "content/concepts/general-surgery/cn.gs.small-bowel-obstruction.strangulation-surgery.md",
+   "snippet": "판단 — 왜 교액 징후가 수술을 정하나 폐쇄는 혈관 부전과 장 허혈이 뚜렷하면 「교액성(strangulated)」, 아니면 「단순」이라 부른다. 급성 장폐색의 약 80 % 가 소장이고, 그 가운데 약 3분의 1 에서 의미 있는 허혈이 보인다 [[harrison 22: 341장 p.2589]]. 시간이 예후를 바꾼다 — 교액 환자가 증상 시작 24~30시간 안에 수술받으면 사망률이 약 8 % 이고 그 뒤에는 곧 3배가 된다 [[",
+   "text": "General Surgery 소장 폐쇄 — 교액 징후가 수술과 보존 치료를 가른다 급성 소장 폐쇄(acute small-bowel obstruction) — 단순 폐쇄 대 교액성 폐쇄 판단 — 왜 교액 징후가 수술을 정하나 폐쇄는 혈관 부전과 장 허혈이 뚜렷하면 「교액성(strangulated)」, 아니면 「단순」이라 부른다. 급성 장폐색의 약 80 % 가 소장이고, 그 가운데 약 3분의 1 에서 의미 있는 허혈이 보인다 [[harrison 22: 341장 p.2589]]. 시간이 예후를 바꾼다 — 교액 환자가 증상 시작 24~30시간 안에 수술받으면 사망률이 약 8 % 이고 그 뒤에는 곧 3배가 된다 [[harrison 22: 341장 p.2589]]. 그래서 고도 · 완전 폐쇄나 장 손상을 강하게 시사하는 징후가 있으면 영상 때문에 수술을 불필요하게 늦추지 않는다 [[harrison 22: 341장 p.2592]]. 징후가 없으면 보존 치료가 먼저다. 비수술 치료를 이어 갈지는 지금으로서는 임상 판단에 달려 있고(영상이 도움이 될 때가 있다), 악화는 중재가 필요하다는 뜻이다 [[harrison 22: 341장 p.2593]]. 기전 — 막힌 장이 허혈로 가는 길 막힌 곳 위쪽 장은 분비액과 삼킨 공기로 늘어나고 내강 압력이 오른다. 압력이 정맥압을 넘으면 정맥 · 림프 배출이 막혀 부종이 생기고 장벽이 저산소 상태가 되며, 폐쇄 12시간 안에 상피 괴사가 보일 수 있다. 끝내 동맥 혈류까지 줄면 전층 허혈 · 괴사 · 천공으로 간다 [[harrison 22: 341장 p.2590]]. 한 분절의 양 끝이 모두 막힌 폐쇄고리(closed loop) 폐쇄는 교액의 가장 흔한 전 단계로, 변화가 빨라 응급 중재가 필요하고 폐쇄를 풀어도 되돌릴 수 없는 허혈이 전층 괴사로 진행할 수 있다 [[harrison 22: 341장 p.2590]]. 구토와 장벽 · 복강 안 체액 저류로 혈관 내 용적이 줄어, 단순 폐쇄 환자도 소변 감소 · 저혈압 · 빈맥으로 중해 보이는 일이 많다 [[harrison 22: 341장 p.2590]] [[harrison 22: 341장 p.2591]]. 가르는 소견 — 단순 폐쇄 · 교액 · 장마비 원위 폐쇄는 팽만이 크고 구토가 늦으며, 근위 폐쇄는 팽만이 적고 구토가 두드러진다 [[harrison 22: 341장 p.2591]]. 구토와 탈수는 저칼륨 · 저염소 · 대사성 알칼리증을 만든다 — 같은 환자에서 대사성 산증 이 보이면 심한 체액 부족이나 허혈 괴사를 걱정한다 [[harrison 22: 341장 p.2592]]. 정상 · 음성 결과의 한계: CT 는 고도 폐쇄를 민감도 약 95 % · 특이도 96 % 로 찾지만 폐쇄고리 폐쇄의 정확도는 60 % 에 그친다 [[harrison 22: 341장 p.2592]]. 대변 잠혈 양성과 철결핍 빈혈은 악성 종양을 강하게 시사한다 [[harrison 22: 341장 p.2592]]. 선택 — 보존 치료와 수술 초기 처치: 빠른 안정화 — 수액 소생과 전해질 보충, 비위관 흡인(위 감압 · 삼킨 공기에 의한 팽만 억제 · 흡인 위험 감소), 도뇨관으로 소변량 확인 [[harrison 22: 341장 p.2593]]. 완전 폐쇄는 중재의 적응이다. 교액이 걱정되면 일찍 외과와 상의한다 [[harrison 22: 341장 p.2593]]. 수술은 유착 박리부터 절제(문합 또는 장루)까지 원인에 따라 다르고, 폐쇄를 푼 뒤 장의 생존이 의심되면 절제한다. 수술 뒤 주요 합병증은 12~47 % 다 [[harrison 22: 341장 p.2593]]. 재평가: 보존 치료 중에는 혈액검사를 되풀이해 보는 것이 도움이 된다 [[harrison 22: 341장 p.2591]] [[harrison 22: 341장 p.2592]]. 권고와 예외 수술 뒤 6주 안에 생긴 조기 기계적 폐쇄는 대부분 부분 폐쇄로 저절로 풀린다. 다만 증상이 풀리는 데 오래 걸릴수록 수술이 필요할 가능성이 크다 [[harrison 22: 341장 p.2593]]. 방사선에 의한 폐쇄는 가능하면 비수술로 다룬다 [[harrison 22: 341장 p.2593]]. 보존 치료로 풀린 환자의 약 20 % 는 10년 안에 재발로 다시 입원한다 [[harrison 22: 341장 p.2589]]. 보존 치료를 몇 시간까지 이어 갈지, 수액 · 항생제의 종류는 이 근거(해리슨 341장)에 없다 — 이 정리본에서는 다루지 않는다. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 341장 p.2589~2593)"
   },
   {
    "id": "kmle-2026-2216",
