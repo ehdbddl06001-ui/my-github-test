@@ -5,11 +5,11 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5145,
+  "total": 5147,
   "byType": {
    "usmle": 366,
    "kmle": 2176,
-   "imaging": 1092,
+   "imaging": 1094,
    "concept": 300,
    "paper": 1105,
    "structbio": 11,
@@ -23,7 +23,7 @@ window.MEDKOS_INDEX = {
    "Nephrology": 302,
    "Infectious Disease": 276,
    "Pediatrics": 269,
-   "순환기": 218,
+   "순환기": 220,
    "Obstetrics & Gynecology": 198,
    "Neurology": 172,
    "Psychiatry": 171,
@@ -92,7 +92,7 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3609,
+   "high": 3611,
    "medium": 1532,
    "low": 4
   },
@@ -682,6 +682,48 @@ window.MEDKOS_INDEX = {
    "path": "content/kmle/2026/kmle-2026-2201.md",
    "snippet": "58세 남자가 3주 전부터 열과 냄새나는 가래로 입원하였다. 하루 소주 1병씩 20년 마셨고, 2개월 전 술에 취해 쓰러진 적이 있다. 입원 때 흉부 X선에서 우하엽에 공기 액체층이 있는 4 cm 공동이 보여 암피실린 설박탐 정맥주사를 시작하였다. 입원 때 객담 항산균 도말과 결핵균 핵산증폭검사는 3회 모두 음성이었고 혈액 배양도 음성이었다. 치료 14일째인 오늘도 저녁마다 열이 나고, 이틀 전부터 가래에 피가 한 숟가락 정도",
    "text": "Pulmonology Two Weeks of Ongoing Evening Fever and New Blood in Foul Sputum on Intravenous Antibiotics for a Right Lower Lung Cavity in a Heavy Drinker in His Late Fifties lung-abscess aspiration imaging KMLE 2026 / Claude 58세 남자가 3주 전부터 열과 냄새나는 가래로 입원하였다. 하루 소주 1병씩 20년 마셨고, 2개월 전 술에 취해 쓰러진 적이 있다. 입원 때 흉부 X선에서 우하엽에 공기 액체층이 있는 4 cm 공동이 보여 암피실린 설박탐 정맥주사를 시작하였다. 입원 때 객담 항산균 도말과 결핵균 핵산증폭검사는 3회 모두 음성이었고 혈액 배양도 음성이었다. 치료 14일째인 오늘도 저녁마다 열이 나고, 이틀 전부터 가래에 피가 한 숟가락 정도씩 섞여 나온다. 30갑년 흡연자이며 체중이 3개월 동안 5 kg 줄었다. 주사 약물을 쓴 적은 없다. 의식은 명료하고 치아 상태가 나쁘다. 심잡음은 없고 오른쪽 아래 폐야에서 수포음이 들린다. 오늘 객담 그람염색에서 그람양성 알균과 그람음성 막대균이 섞여 보인다. 다음으로 시행할 검사로 가장 적절한 것은? A. 객담 배양 재검사 B. 혈청 아스페르길루스 갈락토만난 C. 경흉부 심장초음파 D. 폐 환기 관류 스캔 E. 흉부 CT 흡인 위험(음주·의식 소실·나쁜 치아)이 있는 환자의 우하엽 공동은 흡인성 폐농양이다. 적절한 항생제 14일에도 열이 이어지고 객혈이 새로 생겼으며 흡연·체중 감소가 있어 폐색성 종양·농흉 같은 원인·합병증을 흉부 CT로 먼저 평가한다. 구강 균이 섞인 객담 결과로 항생제를 바꾸는 것이 먼저가 아니다."
+  },
+  {
+   "id": "imaging-2026-1095",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-21",
+   "hash": "008985d3",
+   "topic": "순환기",
+   "subtopic": "ECG reading — a fast pulse in an older man with pneumonia",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261221T202859Z_일일심전도_2026-12-22_2units_2q_40bd4de3",
+   "confidence": "high",
+   "date": "2026-12-21",
+   "path": "content/imaging/2026/imaging-2026-1095.md",
+   "snippet": "A 71 year old man is brought to the emergency department because of fever, productive cough, and shortness of breath for 3 days. He has hypertension treated with amlodipine. He has had no palpitations or syncope. Temperature is 38.9°C (102°",
+   "text": "순환기 ECG reading — a fast pulse in an older man with pneumonia opendata usmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261221T202859Z_일일심전도_2026-12-22_2units_2q_40bd4de3 A 71 year old man is brought to the emergency department because of fever, productive cough, and shortness of breath for 3 days. He has hypertension treated with amlodipine. He has had no palpitations or syncope. Temperature is 38.9°C (102°F), pulse is 124/min, respirations are 24/min, and blood pressure is 118/70 mm Hg. Oxygen saturation is 92% on room air. Crackles are heard over the right lower lung field. Leukocyte count is 15,800/mm3, and serum potassium is 3.9 mEq/L. A chest x ray shows right lower lobe consolidation. A 12 lead ECG is shown. Which of the following is the most likely rhythm? A. Multifocal atrial tachycardia B. Sinus tachycardia C. Atrial flutter with 2:1 conduction D. Atrioventricular nodal reentrant tachycardia E. Atrial fibrillation"
+  },
+  {
+   "id": "imaging-2026-1094",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-21",
+   "hash": "4eec0fc3",
+   "topic": "순환기",
+   "subtopic": "심전도 판독 — 검진에서 우연히 찍은 심전도",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261221T202859Z_일일심전도_2026-12-22_2units_2q_40bd4de3",
+   "confidence": "high",
+   "date": "2026-12-21",
+   "path": "content/imaging/2026/imaging-2026-1094.md",
+   "snippet": "72세 여자가 건강검진에서 심전도 이상이 있다는 말을 듣고 왔다. 가슴 통증 · 숨참 · 두근거림 · 실신은 없고, 하루 40분씩 걷는다. 고혈압으로 로사르탄을 복용한다. 혈압 132/78 mmHg, 맥박 70회/분, 호흡 14회/분이다. 심음은 규칙적이고 잡음은 없으며 폐음은 깨끗하다. 혈청 칼륨 4.1 mEq/L 이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 불완전 우각차단 B. 완전 우각",
+   "text": "순환기 심전도 판독 — 검진에서 우연히 찍은 심전도 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261221T202859Z_일일심전도_2026-12-22_2units_2q_40bd4de3 72세 여자가 건강검진에서 심전도 이상이 있다는 말을 듣고 왔다. 가슴 통증 · 숨참 · 두근거림 · 실신은 없고, 하루 40분씩 걷는다. 고혈압으로 로사르탄을 복용한다. 혈압 132/78 mmHg, 맥박 70회/분, 호흡 14회/분이다. 심음은 규칙적이고 잡음은 없으며 폐음은 깨끗하다. 혈청 칼륨 4.1 mEq/L 이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 불완전 우각차단 B. 완전 우각차단 C. 좌각차단 D. 좌전속차단 E. 심실 조기흥분 증후군"
   },
   {
    "id": "imaging-2026-1093",
