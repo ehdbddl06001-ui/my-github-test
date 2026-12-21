@@ -5,5 +5,7 @@
 {"kind":"view","what":"note","objective":"cn.physio.ventricular-activation.bundle-branch-block","qid":null,"eid":"pc-haprn5-mxx4w7hz-8o9zp","t":"2026-12-21T10:30:32.183Z","day":"2026-12-21","device":"pc-haprn5"},
 {"kind":"view","what":"note","objective":"cn.pharm.colchicine.microtubule-neutrophil","qid":null,"eid":"pc-haprn5-mxx4xcc4-4slsv","t":"2026-12-21T10:31:25.108Z","day":"2026-12-21","device":"pc-haprn5"},
 {"kind":"answer","qid":"imaging-2026-1071","qver":1,"exam":"imaging","objective":null,"chosen":"A","correct":"A","ok":true,"chosenText":"Increased vagal tone","answerText":"Increased vagal tone","mode":"deck","track":"base","ms":71466,"eid":"pc-haprn5-mxx59bnq-wp25y","t":"2026-12-21T10:40:44.102Z","day":"2026-12-21","device":"pc-haprn5"},
-{"kind":"view","what":"explanation","qid":"imaging-2026-1071","objective":null,"eid":"pc-haprn5-mxx59bnr-zuus3","t":"2026-12-21T10:40:44.103Z","day":"2026-12-21","device":"pc-haprn5"}
+{"kind":"view","what":"explanation","qid":"imaging-2026-1071","objective":null,"eid":"pc-haprn5-mxx59bnr-zuus3","t":"2026-12-21T10:40:44.103Z","day":"2026-12-21","device":"pc-haprn5"},
+{"kind":"answer","qid":"imaging-2026-1070","qver":1,"exam":"imaging","objective":null,"chosen":"C","correct":"C","ok":true,"chosenText":"경흉부 심초음파","answerText":"경흉부 심초음파","mode":"deck","track":"base","ms":172576,"eid":"pc-haprn5-mxx5ernd-01ek1","t":"2026-12-21T10:44:58.105Z","day":"2026-12-21","device":"pc-haprn5"},
+{"kind":"view","what":"explanation","qid":"imaging-2026-1070","objective":null,"eid":"pc-haprn5-mxx5ernd-v3j56","t":"2026-12-21T10:44:58.105Z","day":"2026-12-21","device":"pc-haprn5"}
 ]}
