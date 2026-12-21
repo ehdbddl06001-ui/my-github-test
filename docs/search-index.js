@@ -1,16 +1,16 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5127,
+  "total": 5133,
   "byType": {
    "kmle": 2176,
+   "imaging": 1092,
    "concept": 300,
    "paper": 1105,
-   "imaging": 1086,
    "usmle": 354,
    "structbio": 11,
    "reasoning": 4,
@@ -39,11 +39,11 @@ window.MEDKOS_INDEX = {
    "Dermatology": 137,
    "Hematology": 137,
    "Ophthalmology": 136,
-   "산부인과": 122,
+   "산부인과": 123,
    "Laboratory Medicine": 117,
    "호흡기": 71,
-   "소화기": 64,
-   "소아과": 54,
+   "소화기": 65,
+   "소아과": 55,
    "감염": 49,
    "AI 기초": 48,
    "Physiology": 48,
@@ -51,11 +51,11 @@ window.MEDKOS_INDEX = {
    "혈액·종양": 47,
    "신경": 46,
    "신장·비뇨기": 45,
-   "내분비": 43,
+   "내분비": 44,
    "외과": 43,
    "피부과": 42,
+   "병리·조직학": 40,
    "Pharmacology": 39,
-   "병리·조직학": 39,
    "Microbiology": 31,
    "Biochemistry": 30,
    "Immunology": 29,
@@ -63,9 +63,9 @@ window.MEDKOS_INDEX = {
    "예방의학·역학": 28,
    "Internal Medicine": 25,
    "안과": 23,
+   "약리": 22,
    "유전체학": 22,
    "Structural Biology": 21,
-   "약리": 21,
    "이비인후과": 21,
    "정신과": 20,
    "Medical Law": 18,
@@ -92,7 +92,7 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3591,
+   "high": 3597,
    "medium": 1532,
    "low": 4
   },
@@ -418,6 +418,132 @@ window.MEDKOS_INDEX = {
    "path": "content/kmle/2026/kmle-2026-2201.md",
    "snippet": "58세 남자가 3주 전부터 열과 냄새나는 가래로 입원하였다. 하루 소주 1병씩 20년 마셨고, 2개월 전 술에 취해 쓰러진 적이 있다. 입원 때 흉부 X선에서 우하엽에 공기 액체층이 있는 4 cm 공동이 보여 암피실린 설박탐 정맥주사를 시작하였다. 입원 때 객담 항산균 도말과 결핵균 핵산증폭검사는 3회 모두 음성이었고 혈액 배양도 음성이었다. 치료 14일째인 오늘도 저녁마다 열이 나고, 이틀 전부터 가래에 피가 한 숟가락 정도",
    "text": "Pulmonology Two Weeks of Ongoing Evening Fever and New Blood in Foul Sputum on Intravenous Antibiotics for a Right Lower Lung Cavity in a Heavy Drinker in His Late Fifties lung-abscess aspiration imaging KMLE 2026 / Claude 58세 남자가 3주 전부터 열과 냄새나는 가래로 입원하였다. 하루 소주 1병씩 20년 마셨고, 2개월 전 술에 취해 쓰러진 적이 있다. 입원 때 흉부 X선에서 우하엽에 공기 액체층이 있는 4 cm 공동이 보여 암피실린 설박탐 정맥주사를 시작하였다. 입원 때 객담 항산균 도말과 결핵균 핵산증폭검사는 3회 모두 음성이었고 혈액 배양도 음성이었다. 치료 14일째인 오늘도 저녁마다 열이 나고, 이틀 전부터 가래에 피가 한 숟가락 정도씩 섞여 나온다. 30갑년 흡연자이며 체중이 3개월 동안 5 kg 줄었다. 주사 약물을 쓴 적은 없다. 의식은 명료하고 치아 상태가 나쁘다. 심잡음은 없고 오른쪽 아래 폐야에서 수포음이 들린다. 오늘 객담 그람염색에서 그람양성 알균과 그람음성 막대균이 섞여 보인다. 다음으로 시행할 검사로 가장 적절한 것은? A. 객담 배양 재검사 B. 혈청 아스페르길루스 갈락토만난 C. 경흉부 심장초음파 D. 폐 환기 관류 스캔 E. 흉부 CT 흡인 위험(음주·의식 소실·나쁜 치아)이 있는 환자의 우하엽 공동은 흡인성 폐농양이다. 적절한 항생제 14일에도 열이 이어지고 객혈이 새로 생겼으며 흡연·체중 감소가 있어 폐색성 종양·농흉 같은 원인·합병증을 흉부 CT로 먼저 평가한다. 구강 균이 섞인 객담 결과로 항생제를 바꾸는 것이 먼저가 아니다."
+  },
+  {
+   "id": "imaging-2026-1093",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-21",
+   "hash": "9dd9304e",
+   "topic": "약리",
+   "subtopic": "Pharmacology — a slower pulse after a new antihypertensive",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261221T201935Z_일일영상_2026-12-22_6units_6q_089bd5d1",
+   "confidence": "high",
+   "date": "2026-12-21",
+   "path": "content/imaging/2026/imaging-2026-1093.md",
+   "snippet": "A 66 year old man comes to the physician for a follow up visit 3 weeks after a new drug was added to his treatment for hypertension. He also has stable exertional angina and takes aspirin, atorvastatin, and lisinopril. Since starting the ne",
+   "text": "약리 Pharmacology — a slower pulse after a new antihypertensive opendata usmle_style ecg image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261221T201935Z_일일영상_2026-12-22_6units_6q_089bd5d1 A 66 year old man comes to the physician for a follow up visit 3 weeks after a new drug was added to his treatment for hypertension. He also has stable exertional angina and takes aspirin, atorvastatin, and lisinopril. Since starting the new drug, his chest pain on climbing stairs has become less frequent, but he feels slightly tired in the evenings. He has had no syncope or lightheadedness. Blood pressure is 128/78 mm Hg. Heart sounds are normal, and the lungs are clear. There is no peripheral edema. Serum potassium is 4.3 mEq/L, and thyroid stimulating hormone is within the reference range. A 12 lead ECG is shown. The new drug is most likely which of the following? A. Hydrochlorothiazide B. Isosorbide mononitrate C. Metoprolol D. Amlodipine E. Hydralazine"
+  },
+  {
+   "id": "imaging-2026-1092",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-21",
+   "hash": "3810a84e",
+   "topic": "산부인과",
+   "subtopic": "Gynecology — heavy periods in a woman planning pregnancy",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "mr",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261221T201935Z_일일영상_2026-12-22_6units_6q_089bd5d1",
+   "confidence": "high",
+   "date": "2026-12-21",
+   "path": "content/imaging/2026/imaging-2026-1092.md",
+   "snippet": "A 41 year old woman, gravida 0, comes to the physician because of heavy, prolonged menstrual periods for 1 year. Her periods occur every 28 days and last 8 days, and on the heaviest days she soaks a pad every hour. She has fatigue but no bl",
+   "text": "산부인과 Gynecology — heavy periods in a woman planning pregnancy opendata usmle_style mr image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261221T201935Z_일일영상_2026-12-22_6units_6q_089bd5d1 A 41 year old woman, gravida 0, comes to the physician because of heavy, prolonged menstrual periods for 1 year. Her periods occur every 28 days and last 8 days, and on the heaviest days she soaks a pad every hour. She has fatigue but no bleeding between periods. She and her partner plan to try to conceive within the next year. Pulse is 88/min, and blood pressure is 118/72 mm Hg. Pelvic examination shows an enlarged, irregular, nontender uterus. Hemoglobin is 9.6 g/dL, and a urine pregnancy test is negative. Endometrial biopsy shows proliferative endometrium. A sagittal T2 weighted MRI of the pelvis is shown. Which of the following is the most appropriate treatment? A. Myomectomy B. Hysteroscopic resection C. Hysterectomy D. Uterine artery embolization E. Endometrial ablation"
+  },
+  {
+   "id": "imaging-2026-1091",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-21",
+   "hash": "795d5111",
+   "topic": "병리·조직학",
+   "subtopic": "Pathology — where a stained protein lives in the kidney",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "histology_ihc",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261221T201935Z_일일영상_2026-12-22_6units_6q_089bd5d1",
+   "confidence": "high",
+   "date": "2026-12-21",
+   "path": "content/imaging/2026/imaging-2026-1091.md",
+   "snippet": "A 41 year old woman undergoes partial nephrectomy for a small renal mass found incidentally on ultrasound. As part of a research protocol, a section of uninvolved kidney cortex far from the mass, which appears normal on hematoxylin and eosi",
+   "text": "병리·조직학 Pathology — where a stained protein lives in the kidney opendata usmle_style histology_ihc image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261221T201935Z_일일영상_2026-12-22_6units_6q_089bd5d1 A 41 year old woman undergoes partial nephrectomy for a small renal mass found incidentally on ultrasound. As part of a research protocol, a section of uninvolved kidney cortex far from the mass, which appears normal on hematoxylin and eosin staining, is stained by immunohistochemistry with an antibody against a single protein. Her serum creatinine and urinalysis were normal before surgery. The stained section is shown. Biallelic loss of function mutations in the gene encoding the protein stained in this section are most likely to cause which of the following conditions? A. Congenital nephrotic syndrome of the Finnish type B. Gitelman syndrome C. Autosomal dominant polycystic kidney disease D. Nephrogenic diabetes insipidus E. Dent disease"
+  },
+  {
+   "id": "imaging-2026-1090",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-21",
+   "hash": "18a26010",
+   "topic": "소아과",
+   "subtopic": "Pediatrics — a fall onto the outstretched hand",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "xr_msk",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261221T201935Z_일일영상_2026-12-22_6units_6q_089bd5d1",
+   "confidence": "high",
+   "date": "2026-12-21",
+   "path": "content/imaging/2026/imaging-2026-1090.md",
+   "snippet": "A 12 year old boy is brought to the emergency department 1 hour after he fell onto his outstretched right hand while skateboarding. He has pain and swelling at the right wrist and no other injuries. Temperature is 36.8°C (98.2°F), pulse is ",
+   "text": "소아과 Pediatrics — a fall onto the outstretched hand opendata usmle_style xr_msk image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261221T201935Z_일일영상_2026-12-22_6units_6q_089bd5d1 A 12 year old boy is brought to the emergency department 1 hour after he fell onto his outstretched right hand while skateboarding. He has pain and swelling at the right wrist and no other injuries. Temperature is 36.8°C (98.2°F), pulse is 96/min, and blood pressure is 112/68 mm Hg. Examination shows tenderness and mild swelling over the distal right forearm just proximal to the wrist; the skin is intact. Radial pulse and capillary refill are normal, and sensation and finger movement in the right hand are intact. A lateral radiograph of the right wrist is shown. Which of the following best describes this injury? A. Salter Harris type I fracture of the distal radius B. Salter Harris type II fracture of the distal radius C. Salter Harris type III fracture of the distal radius D. Salter Harris type IV fracture of the distal radius E. Torus fracture of the distal radial metaphysis"
+  },
+  {
+   "id": "imaging-2026-1089",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-21",
+   "hash": "153d4eab",
+   "topic": "소화기",
+   "subtopic": "Gastroenterology — painless jaundice and a cholangiogram",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "fluoro",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261221T201935Z_일일영상_2026-12-22_6units_6q_089bd5d1",
+   "confidence": "high",
+   "date": "2026-12-21",
+   "path": "content/imaging/2026/imaging-2026-1089.md",
+   "snippet": "A 76 year old man comes to the emergency department because of yellow discoloration of his eyes and dark urine for 2 weeks. He has also had generalized itching, and he has lost 6 kg (13 lb) over the past 3 months without trying. He has had ",
+   "text": "소화기 Gastroenterology — painless jaundice and a cholangiogram opendata usmle_style fluoro image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261221T201935Z_일일영상_2026-12-22_6units_6q_089bd5d1 A 76 year old man comes to the emergency department because of yellow discoloration of his eyes and dark urine for 2 weeks. He has also had generalized itching, and he has lost 6 kg (13 lb) over the past 3 months without trying. He has had no abdominal pain, fever, or chills. Temperature is 36.9°C (98.4°F), pulse is 80/min, and blood pressure is 132/80 mm Hg. He is jaundiced, and there are excoriations on his forearms. The abdomen is soft and nontender. Serum total bilirubin is 11.2 mg/dL, direct bilirubin is 9.0 mg/dL, alkaline phosphatase is 640 U/L, and alanine aminotransferase is 98 U/L. Endoscopic retrograde cholangiopancreatography is performed; a fluoroscopic image is shown. Which of the following is the most likely diagnosis? A. Choledocholithiasis B. Primary sclerosing cholangitis C. Mirizzi syndrome D. Choledochal cyst E. Malignant biliary stricture"
+  },
+  {
+   "id": "imaging-2026-1088",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-21",
+   "hash": "c7b12bf7",
+   "topic": "내분비",
+   "subtopic": "Endocrinology — a new neck lump",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ultrasound",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261221T201935Z_일일영상_2026-12-22_6units_6q_089bd5d1",
+   "confidence": "high",
+   "date": "2026-12-21",
+   "path": "content/imaging/2026/imaging-2026-1088.md",
+   "snippet": "A 45 year old woman comes to the physician because of a painless lump in the front of her neck that she noticed 3 weeks ago while applying lotion. She has no hoarseness, difficulty swallowing, palpitations, or weight loss. She has no histor",
+   "text": "내분비 Endocrinology — a new neck lump opendata usmle_style ultrasound image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261221T201935Z_일일영상_2026-12-22_6units_6q_089bd5d1 A 45 year old woman comes to the physician because of a painless lump in the front of her neck that she noticed 3 weeks ago while applying lotion. She has no hoarseness, difficulty swallowing, palpitations, or weight loss. She has no history of radiation exposure to the head or neck, and there is no family history of thyroid disease. Pulse is 74/min, and blood pressure is 122/78 mm Hg. Examination shows a firm, 2 cm, nontender nodule in the right lobe of the thyroid gland that moves with swallowing; there is no cervical lymphadenopathy. Serum thyroid stimulating hormone concentration is 1.8 μU/mL (N=0.5–5.0). An ultrasound of the nodule is shown. Which of the following is the most appropriate next step in management? A. Repeat ultrasound in 12 months B. Levothyroxine suppression therapy C. Total thyroidectomy D. Fine needle aspiration biopsy E. Radioactive iodine uptake scan"
   },
   {
    "id": "cn.neuro.weakness.umn-lmn-localization",

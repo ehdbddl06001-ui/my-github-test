@@ -1,7 +1,7 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/atlas/lesions.yaml + content/concepts · content/imaging  →  `python pipelines/export_atlas_lesions.py`로 재생성
 window.ATLAS3D_LESIONS = {
- "generated": "2026-12-20",
+ "generated": "2026-12-21",
  "categories": {
   "fracture": "골절",
   "dislocation": "탈구 · 아탈구",
@@ -3406,6 +3406,22 @@ window.ATLAS3D_LESIONS = {
      "license": "Creative Commons Attribution 4.0 International",
      "url": "https://figshare.com/articles/dataset/GRAZPEDWRI-DX/14825193",
      "auto": false
+    },
+    {
+     "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-1090.png",
+     "modality": "XR_MSK",
+     "title": "Pediatrics — a fall onto the outstretched hand",
+     "findings": "The lateral view shows an open distal radial physis with a fracture running along the growth plate and then exiting through the dorsal metaphysis, leaving a triangular metaphyseal fragment (Thurston-Holland fragment) attached to the epiphysis. A fracture through the physis and metaphysis that spares the epiphysis and joint surface is a Salter-Harris type II injury — the most common physeal fracture, usually treated with closed reduction (if displaced) and casting, with a low risk of growth arrest.",
+     "look": [],
+     "answer": "Salter-Harris type II fracture of the distal radius",
+     "caption": "Lateral radiograph of the right wrist; the R marker is original — resized only (GRAZPEDWRI-DX, figshare, CC BY 4.0)",
+     "conceptId": "",
+     "qid": "imaging-2026-1090",
+     "credit": "GRAZPEDWRI-DX (figshare, CC BY 4.0)",
+     "license": "Creative Commons Attribution 4.0 International",
+     "url": "https://figshare.com/articles/dataset/GRAZPEDWRI-DX/14825193",
+     "auto": true
     }
    ]
   },
@@ -12977,6 +12993,14 @@ window.ATLAS3D_LESIONS = {
    }
   ],
   "imaging-2026-0426": [
+   {
+    "id": "lesion.ortho.distal-radius-physeal",
+    "scene": "o3d-hand",
+    "title": "소아 원위 노뼈 성장판 골절 (Salter-Harris II형 · 치유 가골)",
+    "category": "fracture"
+   }
+  ],
+  "imaging-2026-1090": [
    {
     "id": "lesion.ortho.distal-radius-physeal",
     "scene": "o3d-hand",
