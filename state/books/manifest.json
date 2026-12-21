@@ -2197,11 +2197,11 @@
    ]
   },
   "신경과": {
-   "hash": "5ab8ecc7f4562b8f57e0",
-   "version": 18,
-   "date": "2026-12-17",
+   "hash": "443ad636f56aca3dea1d",
+   "version": 19,
+   "date": "2026-12-21",
    "file": "MedKOS_학습서_신경과.pdf",
-   "pages": 17,
+   "pages": 20,
    "template_version": 13,
    "units": {
     "cn.neuro.acute-vestibular-syndrome.central-signs-mri": {
@@ -2216,54 +2216,60 @@
      "concept_hash": "1f9e950778a899f4",
      "concept_version": 1
     },
+    "cn.neuro.weakness.umn-lmn-localization": {
+     "title": "위약 — 징후 양상이 병변 자리를 정한다",
+     "page": 6,
+     "concept_hash": "0f5d13535180714f",
+     "concept_version": 1
+    },
     "cn.neuro.status-epilepticus.second-line-asm": {
      "title": "뇌전증 지속상태 — 벤조디아제핀 두 번 뒤엔 2차 항경련제",
-     "page": 5,
+     "page": 7,
      "concept_hash": "50cbd46340f88b73",
      "concept_version": 1
     },
     "cn.neuro.sah.ct-negative-lumbar-puncture": {
      "title": "거미막밑 출혈 — CT 가 정상이면 요추 천자",
-     "page": 6,
+     "page": 9,
      "concept_hash": "6c06136ba666a32e",
      "concept_version": 1
     },
     "cn.neuro.multiple-sclerosis.dissemination-diagnosis": {
      "title": "다발경화증 — 공간·시간 파종을 모두 보여야 진단",
-     "page": 7,
+     "page": 10,
      "concept_hash": "58a476b5459d76d9",
      "concept_version": 3
     },
     "cn.neuro.guillain-barre.respiratory-monitoring-first": {
      "title": "길랑-바레 — 활력이 안정해도 입원·폐활량 감시가 먼저",
-     "page": 10,
+     "page": 13,
      "concept_hash": "524bb3933416d9b1",
      "concept_version": 3
     },
     "cn.neuro.myasthenia-gravis.achr-antibody-diagnosis": {
      "title": "중증근무력증 — 항체로 확진하고 흉선종을 찾는다",
-     "page": 12,
+     "page": 15,
      "concept_hash": "8a9de6f98d115043",
      "concept_version": 1
     },
     "cn.neuro.myotonic-dystrophy.dm1-recognition-dna-test": {
      "title": "근긴장디스트로피 1형 — 유전자 검사로 확진, 심전도로 전도 장애",
-     "page": 14,
+     "page": 17,
      "concept_hash": "db6d4ea770a2634c",
      "concept_version": 1
     },
     "cn.neuro.me-cfs.pem-iom-diagnosis": {
      "title": "ME/CFS — 활동 뒤 악화가 진단의 중심이다",
-     "page": 15,
+     "page": 18,
      "concept_hash": "9ad5b21c0f4be594",
      "concept_version": 1
     }
    },
    "drive": {
     "id": "13qO71iHo3gubZIEyycClaE5S3p_P4IKM",
-    "md5": "e6ef5914ae4330780a898a9ab4c4e28f",
-    "version": 18,
-    "uploaded": "2026-12-17T11:02:20+09:00"
+    "md5": "8cf26332b61f43db47eaa7606c4eb5a6",
+    "version": 19,
+    "uploaded": "2026-12-21T09:44:37+09:00"
    },
    "archive": [
     "MedKOS_학습서_신경과_v1_2026-09-25.pdf",
@@ -2283,10 +2289,11 @@
     "MedKOS_학습서_신경과_v15_2026-12-09.pdf",
     "MedKOS_학습서_신경과_v16_2026-12-11.pdf",
     "MedKOS_학습서_신경과_v17_2026-12-14.pdf",
-    "MedKOS_학습서_신경과_v18_2026-12-17.pdf"
+    "MedKOS_학습서_신경과_v18_2026-12-17.pdf",
+    "MedKOS_학습서_신경과_v19_2026-12-21.pdf"
    ],
    "changes": [
-    "새 단원: 피로 — 병력·진찰이 먼저, 검사는 좁게"
+    "새 단원: 위약 — 징후 양상이 병변 자리를 정한다"
    ]
   },
   "비뇨의학과": {
@@ -2432,9 +2439,9 @@
    ]
   },
   "예방의학": {
-   "hash": "b01906912f24a527123d",
-   "version": 7,
-   "date": "2026-12-20",
+   "hash": "da86158357731f9ed28a",
+   "version": 8,
+   "date": "2026-12-21",
    "file": "MedKOS_학습서_예방의학.pdf",
    "pages": 20,
    "template_version": 13,
@@ -2472,7 +2479,7 @@
     "cn.law.infectious-disease.notification-timing": {
      "title": "법정감염병 신고 — 기한은 급수가 정한다",
      "page": 11,
-     "concept_hash": "674f193d124b49a8",
+     "concept_hash": "c3a38261c7d22ec4",
      "concept_version": 1
     },
     "cn.prev.outbreak-investigation.epidemic-curve-and-steps": {
@@ -2496,9 +2503,9 @@
    },
    "drive": {
     "id": "1CRSMdEBHbezBMvnFHhLM3hSu-BtqAt58",
-    "md5": "a076fb670a568489a1dcf0ea272a5936",
-    "version": 7,
-    "uploaded": "2026-12-20T09:05:46+09:00"
+    "md5": "a4c32ba651db6d7f1079eb301d5dc015",
+    "version": 8,
+    "uploaded": "2026-12-21T09:44:37+09:00"
    },
    "archive": [
     "MedKOS_학습서_예방의학_v1_2026-11-20.pdf",
@@ -2507,10 +2514,11 @@
     "MedKOS_학습서_예방의학_v4_2026-12-01.pdf",
     "MedKOS_학습서_예방의학_v5_2026-12-03.pdf",
     "MedKOS_학습서_예방의학_v6_2026-12-04.pdf",
-    "MedKOS_학습서_예방의학_v7_2026-12-20.pdf"
+    "MedKOS_학습서_예방의학_v7_2026-12-20.pdf",
+    "MedKOS_학습서_예방의학_v8_2026-12-21.pdf"
    ],
    "changes": [
-    "새 단원: 법정감염병 신고 — 기한은 급수가 정한다"
+    "내용 수정: 법정감염병 신고 — 기한은 급수가 정한다"
    ]
   },
   "순환기내과 1권": {
@@ -3303,13 +3311,13 @@
  },
  "index": {
   "file": "MedKOS_학습서_전체목차.pdf",
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "57dbbd2f9c324fab9c8fa8acb2101d5d",
+   "md5": "83c5e28c3178f3459433e439be2107e7",
    "version": null,
-   "uploaded": "2026-12-20T09:05:46+09:00"
+   "uploaded": "2026-12-21T09:44:37+09:00"
   }
  },
- "updated": "2026-12-20"
+ "updated": "2026-12-21"
 }
