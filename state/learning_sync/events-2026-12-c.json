@@ -7,5 +7,7 @@
 {"kind":"answer","qid":"imaging-2026-1071","qver":1,"exam":"imaging","objective":null,"chosen":"A","correct":"A","ok":true,"chosenText":"Increased vagal tone","answerText":"Increased vagal tone","mode":"deck","track":"base","ms":71466,"eid":"pc-haprn5-mxx59bnq-wp25y","t":"2026-12-21T10:40:44.102Z","day":"2026-12-21","device":"pc-haprn5"},
 {"kind":"view","what":"explanation","qid":"imaging-2026-1071","objective":null,"eid":"pc-haprn5-mxx59bnr-zuus3","t":"2026-12-21T10:40:44.103Z","day":"2026-12-21","device":"pc-haprn5"},
 {"kind":"answer","qid":"imaging-2026-1070","qver":1,"exam":"imaging","objective":null,"chosen":"C","correct":"C","ok":true,"chosenText":"경흉부 심초음파","answerText":"경흉부 심초음파","mode":"deck","track":"base","ms":172576,"eid":"pc-haprn5-mxx5ernd-01ek1","t":"2026-12-21T10:44:58.105Z","day":"2026-12-21","device":"pc-haprn5"},
-{"kind":"view","what":"explanation","qid":"imaging-2026-1070","objective":null,"eid":"pc-haprn5-mxx5ernd-v3j56","t":"2026-12-21T10:44:58.105Z","day":"2026-12-21","device":"pc-haprn5"}
+{"kind":"view","what":"explanation","qid":"imaging-2026-1070","objective":null,"eid":"pc-haprn5-mxx5ernd-v3j56","t":"2026-12-21T10:44:58.105Z","day":"2026-12-21","device":"pc-haprn5"},
+{"kind":"view","what":"explanation","qid":"imaging-2026-1069","objective":null,"eid":"pc-haprn5-mxx5gva0-aiq3s","t":"2026-12-21T10:46:36.120Z","day":"2026-12-21","device":"pc-haprn5"},
+{"kind":"answer","qid":"imaging-2026-1069","qver":1,"exam":"imaging","objective":null,"chosen":"B","correct":"B","ok":true,"chosenText":"심방조기수축 이단맥","answerText":"심방조기수축 이단맥","mode":"deck","track":"base","ms":65749,"conf":2,"eid":"pc-haprn5-mxx5gva0-v2s9w","t":"2026-12-21T10:46:36.120Z","day":"2026-12-21","device":"pc-haprn5"}
 ]}
