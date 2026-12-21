@@ -1,4 +1,6 @@
 {"format":"medkos-learning-events/1","period":"2026-12-c","events":[
 {"kind":"view","what":"note","objective":"cn.physio.ventricular-repolarization.long-qt","qid":null,"eid":"pc-haprn5-mxw0nbtc-3bg3b","t":"2026-12-20T15:43:53.232Z","day":"2026-12-21","device":"pc-haprn5"},
-{"kind":"view","what":"note","objective":"cn.physio.ventricular-repolarization.long-qt","qid":null,"eid":"pc-haprn5-mxw0nh0v-j2d4s","t":"2026-12-20T15:43:59.983Z","day":"2026-12-21","device":"pc-haprn5"}
+{"kind":"view","what":"note","objective":"cn.physio.ventricular-repolarization.long-qt","qid":null,"eid":"pc-haprn5-mxw0nh0v-j2d4s","t":"2026-12-20T15:43:59.983Z","day":"2026-12-21","device":"pc-haprn5"},
+{"kind":"view","what":"note","objective":"cn.physio.ventricular-activation.bundle-branch-block","qid":null,"eid":"pc-haprn5-mxx4w5yf-tm5l1","t":"2026-12-21T10:30:30.183Z","day":"2026-12-21","device":"pc-haprn5"},
+{"kind":"view","what":"note","objective":"cn.physio.ventricular-activation.bundle-branch-block","qid":null,"eid":"pc-haprn5-mxx4w7hz-8o9zp","t":"2026-12-21T10:30:32.183Z","day":"2026-12-21","device":"pc-haprn5"}
 ]}
