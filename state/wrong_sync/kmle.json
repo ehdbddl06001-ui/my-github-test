@@ -2120,8 +2120,29 @@
    "date": "2026-12-19",
    "device": "pc-6cgqx4",
    "note": ""
+  },
+  "kmle-2026-2215": {
+   "id": "kmle-2026-2215",
+   "exam": "kmle",
+   "subject": "Medical Law",
+   "step": "",
+   "type": "A Clinic Owner in His Fifties Planning a Second Clinic in Another City Run by a Hired Doctor",
+   "style": "",
+   "modality": "",
+   "question": "의료법상 이 두 번째 의원 개설에 대한 설명으로 가장 적절한 것은?",
+   "chosen": 3,
+   "chosenText": "보건복지부장관에게 신고",
+   "answer": 0,
+   "answerText": "개설할 수 없다",
+   "coreNote": "",
+   "differ": "",
+   "decision": "이미 의원을 운영하는 의사는 두 번째 의료기관을 개설·운영할 수 없다. 고용 의사 명의를 빌려도 수익과 운영을 자신이 가지면 같은 금지에 걸린다.",
+   "source": "KMLE 2026 / Claude",
+   "date": "2026-12-23",
+   "device": "pc-6cgqx4",
+   "note": ""
   }
  },
  "removed": {},
- "updated": "2026-12-19T10:10:12.606Z"
+ "updated": "2026-12-22T15:53:52.050Z"
 }
