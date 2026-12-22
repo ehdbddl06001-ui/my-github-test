@@ -4,8 +4,8 @@ type: concept
 topic: Emergency Medicine
 see_also: [Cardiology]
 date: 2026-09-23
-updated: 2026-10-02
-version: 3
+updated: 2026-12-22
+version: 4
 outline: h306            # 기본틀 슬롯(content/outline/subjects.yaml)
 confidence: medium
 review_status: unreviewed
@@ -59,17 +59,30 @@ sources:
     checked_at: 2026-09-23
     checked: "본문 대조(드라이브 문서, 306장 p.2260–2263) — 생존 사슬(인지·가슴압박 중심 CPR·가능한 한 빠른 제세동·전문소생술), 제세동 속도가 결과의 중요한 예측 인자, VF/VT 진단 즉시 이상성 200 J 충격 뒤 곧바로 압박 2분·리듬 확인, 에피네프린 1 mg 3–5분마다, 단형 VT 는 QRS 동기화·다형 VT 와 VF 는 비동기 충격, 반복 시 아미오다론 300 mg 뒤 150 mg·실패 시 리도카인, 재발 원인(허혈·QT 연장→마그네슘·고칼륨→칼슘), PEA/무수축은 CPR·에피네프린·가역 원인, 서맥 리듬에 아트로핀 1 mg·조율(그림 306-3)을 확인했다"
     verified: text
-  - id: aha-acls-2020
-    org: "American Heart Association"
-    title: "Part 3: Adult Basic and Advanced Life Support: 2020 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care"
+  - id: kacpr-2025
+    org: "대한심폐소생협회 · 질병관리청"
+    title: "2025 Korean Guidelines for Cardiopulmonary Resuscitation: Part 4. Adult advanced life support"
     kind: guideline
-    year: 2020
-    citation: "Panchal AR, Bartos JA, Cabañas JG, et al. Circulation 2020;142(16 Suppl 2):S366–S468"
-    doi: "10.1161/CIR.0000000000000916"
-    pmid: "33081529"   # 2026-09-25 PubMed esearch 로 DOI 확인·제목 일치
-    checked_at: 2026-09-23
-    checked: "서지만 — 루틴 컨테이너에서 ahajournals·PubMed 접근이 막혀 본문을 대조하지 못했다(문항 해설의 출처)"
-    verified: citation
+    year: 2026
+    citation: "Clin Exp Emerg Med 2026 (2025년 한국 심폐소생술 가이드라인 4장)"
+    doi: "10.15441/ceem.26.073"
+    pmid: "42297407"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13277415/"
+    checked_at: 2026-12-22
+    checked: "본문 대조(PMC 전문) — 제세동 가능 리듬의 처치 순서: 이상성 120–200 J(모르면 200 J), 충격 직후 가슴압박 2분, 그 사이 정맥로(안 되면 골내)와 에피네프린 1 mg, 두 번 충격해도 남으면 아미오다론·리도카인"
+    verified: text
+  - id: aha-2025
+    org: "American Heart Association"
+    title: "Part 9: Adult Advanced Life Support: 2025 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care"
+    kind: guideline
+    year: 2025
+    citation: "Circulation 2025 (2025 AHA Guidelines for CPR and ECC, Part 9)"
+    doi: "10.1161/CIR.0000000000001376"
+    pmid: "41122884"
+    url: "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support"
+    checked_at: 2026-12-22
+    checked: "본문 대조(학회 공식 누리집) — 권고 표(제세동·혈관로·혈관수축제·항부정맥제·이중 순차 제세동)와 성인 심정지 알고리즘 그림: 에피네프린은 두 번째 충격 뒤, 아미오다론·리도카인은 세 번째 충격 뒤"
+    verified: text
 tables:
   - id: rhythms
     section: "가르는 소견 — 리듬이 처치를 정한다"
@@ -112,7 +125,7 @@ diagram_notes:
   - "재발 원인별 처치: 허혈 → 응급 관동맥조영, QT 연장(토르사드) → 마그네슘, 고칼륨 → 칼슘 [[harrison-21: 306장 p.2263]]."
   - "맥박이 있는 빈맥은 이 도식 밖이다 — 불안정한 단형 빈맥은 동기화 율동전환, 안정하면 약물·전문가 상담."
   - "충전하는 동안에도 압박을 계속하고, 충격 직후 리듬·맥박을 보지 말고 곧바로 압박을 재개한다 [[harrison-21: 306장 p.2262]]."
-  - "약물 용량·간격은 해리슨 서술이다. 2020 AHA 지침 본문은 미대조(†)."
+  - "약물 용량은 해리슨·한국 2025·미국 2025 가 같다. 에피네프린을 넣는 시점만 다르다(시험 쟁점) [[kacpr-2025: 제세동 가능 리듬의 처치]] [[aha-2025: 그림 2]]."
 checks:
   - q: "심실세동에서 동기화 모드로는 충격을 줄 수 없는 이유는?"
     a: "동기화는 제세동기가 R파를 인식해 그 순간에 쏘는 방식인데, 세동파에는 인식할 QRS 가 없다. 그래서 충격이 지연되거나 나가지 않는다 — 비동기로 즉시 쏜다."
@@ -193,7 +206,8 @@ figures:
 - 일시적·가역 원인으로 설명되지 않고 기대여명이 합리적인 심실세동·심실빈맥 심정지 생존자는 2차 예방으로 ICD 를 넣는다. 급성 심근경색 첫 48시간 안의 세동은 대개 여기에 해당하지 않는다 [[harrison-21: 306장 p.2263]].
 
 ## 시험 쟁점 — 충돌·맥락·새 근거
-- 해당 없음(대조: 해리슨 306장 p.2260~2263) — 즉시 비동기 제세동·동기화의 적응·아미오다론의 자리는 문항 해설과 맞는다. 문항이 인용한 2020 AHA 지침 본문은 미대조(†).
+- **Z1 충돌 · 에피네프린은 몇 번째 충격 뒤인가** — 시험 기준: 첫 충격 뒤 가슴압박을 하는 동안 정맥로가 잡히는 대로 준다(국시) [[kacpr-2025: 제세동 가능 리듬의 처치]] / 다른 기준: 미국 지침은 두 번째 충격 뒤 가슴압박 중에 준다(USMLE) [[aha-2025: 그림 2]] / 왜 다른가: 충격이 약보다 먼저라는 원칙은 같고, 첫 충격이 실패했는지 리듬을 확인한 뒤 주느냐가 갈린다 / 확인할 것: 어느 쪽이든 첫 충격보다 먼저 주지 않는다.
+- **Z2 새 근거 · 세 번 넘게 충격해도 남을 때** — 시험 기준: 최대 에너지로 다시 충격하고 아미오다론이나 리도카인을 준다 [[kacpr-2025: 제세동 가능 리듬의 처치]] / 다른 기준: 패드 위치를 바꾸거나 제세동기 두 대로 잇달아 충격하는 방법을 한국 지침은 숙련된 팀이 고려할 수 있다고 한다 [[kacpr-2025: 벡터 전환과 이중 순차 제세동]]. 미국 지침은 쓸모가 확립되지 않았다고 한다 [[aha-2025: 이중 순차 제세동 권고]] / 왜 다른가: 같은 시험을 두고 장비와 훈련이 필요한 점을 다르게 저울질했다 / 확인할 것: 문항의 첫 처치 답으로 고르지 않는다.
 
 ## (심화) 왜 동기화가 세동을 만들 수 있는가
 T파의 정점 부근은 심근 일부는 회복했고 일부는 아직 불응기인 「취약기」다. 조직된 리듬에서 이 순간에 충격이 떨어지면 불균일한 회복 상태에 회귀가 생겨 심실세동이 유발될 수 있다(R-on-T). 그래서 맥박이 있는 리듬은 R파에 맞춰 쏜다. 심실세동에서는 이미 전체가 무질서하므로 이 위험을 따질 이유가 없고, 기다리는 시간만 생존을 깎는다.

@@ -155,6 +155,16 @@ guidelines:
     latest_title: "2025 ESC Guidelines for the management of myocarditis and pericarditis"
     query: 'ESC guidelines[ti] AND (pericardi*[ti] OR myocarditis[ti]) AND "Eur Heart J"[jour]'
     title: '\d{4} ESC Guidelines'
+    changes:
+      - "진단: 심낭염 양상 흉통 + 뒷받침 소견 2가지 이상 = 확정, 1가지 = 가능(2015년은 흉통을 포함한 4가지 중 2가지)"
+      - "운동 복귀: 정해진 기간 대신 회복(증상 · 표지자 · 영상 · 심전도)을 확인하고 개별로 정한다"
+    reviewed:
+      - year: 2025
+        note: "2026-12-22 대조. 지침 본문은 학술지 · 학회 누리집이 막혀 못 읽고 공개 해설(PMC12855212 · 12869867 · 12985851 · 13109608)로 확인 — 첫 치료(소염제 + 콜히친) · 눌림증 배액 · 만성 수축성의 절제술은 그대로라 정답 변화 없음"
+        ids: [kmle-2026-0363, kmle-2026-0587, kmle-2026-0875, kmle-2026-1068, kmle-2026-1132, kmle-2026-1217, kmle-2026-1475, kmle-2026-1539, kmle-2026-1765, kmle-2026-2054, usmle-2026-0166, imaging-2026-0171, imaging-2026-0207, imaging-2026-0271, imaging-2026-0357, imaging-2026-0406, imaging-2026-0773, imaging-2026-1081]
+      - year: 2025
+        note: "2021년 심장 아밀로이드증 입장문을 인용한 문항 — 심낭염 지침과 다른 문서"
+        ids: [kmle-2026-1604]
   - id: esc-valve
     name: "ESC/EACTS 판막질환"
     subject: 순환기내과
@@ -292,6 +302,17 @@ guidelines:
     latest_title: "Part 9: Adult Advanced Life Support: 2025 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care"
     query: 'guidelines cardiopulmonary resuscitation[ti] AND adult advanced[ti] AND Circulation[jour]'
     title: '\d{4} American Heart Association Guidelines'
+    changes:
+      - "이중 순차 제세동 · 벡터 전환: 쓸모가 확립되지 않음(2b)"
+      - "심방세동 · 조동의 동기화 전환 첫 에너지 200 J"
+      - "한국 2025 지침(PMID 42297407)은 에피네프린을 첫 충격 뒤 가슴압박 중에 준다 — 미국 지침은 두 번째 충격 뒤"
+    reviewed:
+      - year: 2025
+        note: "2026-12-22 학회 누리집의 권고 표 · 알고리즘 그림과 대조. 리듬별 첫 처치 · 약 용량이 2020년과 같아 정답 변화 없음"
+        ids: [kmle-2026-0139, kmle-2026-0362, kmle-2026-0554, kmle-2026-0874, kmle-2026-1003, kmle-2026-1067, kmle-2026-1131, kmle-2026-1163, kmle-2026-1216, kmle-2026-1410, kmle-2026-1506, kmle-2026-1538, kmle-2026-1764, kmle-2026-1828, usmle-2026-0143, usmle-2026-0351, imaging-2026-0419, imaging-2026-0833, imaging-2026-0886]
+      - year: 2025
+        note: "선천 심장병 신생아의 프로스타글란딘 문항. 2025년 소아 전문소생술 장에는 이 약의 권고가 없고 정답 근거는 교과서"
+        ids: [kmle-2026-1026]
   - id: ssc-sepsis
     name: "패혈증 국제 지침(SSC)"
     subject: 응급의학과

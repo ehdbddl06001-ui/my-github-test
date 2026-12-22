@@ -3856,7 +3856,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-12-16",
-   "hash": "1cb0a639",
+   "hash": "d88b3ded",
    "topic": "Cardiology",
    "subtopic": "Sudden Collapse on the Ward the Day after a Stent for a Heart Attack in a Man in His Mid-sixties",
    "tags": [
@@ -53883,7 +53883,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-10-05",
-   "hash": "6ab08a51",
+   "hash": "c2c5f5d1",
    "topic": "약리",
    "subtopic": "약리 — 아미오다론 추가 뒤 디곡신 농도 상승의 기전",
    "tags": [
@@ -54036,7 +54036,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-10-05",
-   "hash": "b2dc1aff",
+   "hash": "fed0ed42",
    "topic": "응급·중환자",
    "subtopic": "응급·중환자·외상 — 감시 중 무맥 심정지의 첫 처치",
    "tags": [
@@ -63756,8 +63756,8 @@ window.MEDKOS_INDEX = {
    "id": "cn.em.ventricular-fibrillation.immediate-defibrillation",
    "type": "concept",
    "unit": "",
-   "updated": "2026-10-02",
-   "hash": "3e9bde94",
+   "updated": "2026-12-22",
+   "hash": "fadd0c74",
    "topic": "Emergency Medicine",
    "subtopic": "심실세동 — 무맥 세동파에는 즉시 비동기 제세동",
    "tags": [],
@@ -63766,7 +63766,7 @@ window.MEDKOS_INDEX = {
    "date": "2026-09-23",
    "path": "content/concepts/emergency-medicine/cn.em.ventricular-fibrillation.immediate-defibrillation.md",
    "snippet": "판단 — 왜 즉시 비동기 제세동이 먼저인가 심정지 처치는 리듬 이 가른다. 심실세동·무맥 심실빈맥은 제세동 가능 리듬(shockable rhythm)이라 충격이 치료다 [[harrison 21: 306장 p.2262]]. 제세동이 얼마나 빨리 되느냐가 결과의 중요한 예측 인자다 — 약물이 도는 동안 충격을 미루면 성공 가능성이 떨어진다 [[harrison 21: 306장 p.2262]]. 세동파에는 인식할 R파가 없다. 동기화",
-   "text": "Emergency Medicine 심실세동 — 무맥 세동파에는 즉시 비동기 제세동 심실세동(심정지) 판단 — 왜 즉시 비동기 제세동이 먼저인가 심정지 처치는 리듬 이 가른다. 심실세동·무맥 심실빈맥은 제세동 가능 리듬(shockable rhythm)이라 충격이 치료다 [[harrison 21: 306장 p.2262]]. 제세동이 얼마나 빨리 되느냐가 결과의 중요한 예측 인자다 — 약물이 도는 동안 충격을 미루면 성공 가능성이 떨어진다 [[harrison 21: 306장 p.2262]]. 세동파에는 인식할 R파가 없다. 동기화 율동전환(synchronized cardioversion)은 충격이 나가지 않거나 늦어지므로 비동기 로 쏜다 [[harrison 21: 306장 p.2263]]. 에피네프린·아미오다론은 충격 사이의 보조이고, 아트로핀·조율은 박동이 느린 리듬의 처치라 올릴 박동이 없는 세동에는 쓸 곳이 없다. 기전 — 질서 있는 수축에서 세동으로 정상에서는 동결절의 흥분이 전도계를 따라 심실 전체로 빠르게 퍼져 심근이 거의 동시에 수축하고, 탈분극한 심근은 불응기에 들어가 한 박동 = 한 번의 박출이 된다. 허혈·경색 흉터·심근병증·QT 연장·전해질 이상은 부위마다 불응기를 다르게 만들고, 여기에 조기 박동이 들어오면 여러 회귀 파면이 쪼개지며 떠돌아 심근이 제각각 떨기만 한다. 박출이 0 이 되어 몇 초 안에 의식을 잃는다. 전기충격은 심근 대부분을 한꺼번에 탈분극시켜 모든 파면을 불응기로 만들고, 먼저 회복하는 동결절이 리듬을 되찾을 기회를 얻는다. 시간이 지날수록 심근 에너지가 고갈되어 성공률이 떨어진다. 소견: 무반응·무맥·무호흡 또는 헐떡임(정상 호흡이 아니다), 심전도에는 크기·모양·간격이 제각각인 세동파만 있고 QRS 를 구분할 수 없다. 급성 관동맥 허혈이 가장 흔한 배경이다 [[harrison 21: 306장 p.2263]]. 가르는 소견 — 리듬이 처치를 정한다 무맥 심실빈맥은 넓은 QRS 가 빠르게 이어지지만 맥박이 없다. 무수축은 평탄선, 무맥성 전기활동은 리듬은 있으나 맥박이 없다. 동기화 율동전환 : R파를 인식해 그 위에 쏜다 — T파(취약기) 충격으로 세동을 유발하지 않으려는 것. 조직된 QRS 가 있는 리듬(맥박 있는 단형 심실빈맥·상심실성 빈맥). 비동기 제세동(defibrillation) : 시점을 가리지 않고 즉시 쏜다. 인식할 R파가 없는 심실세동, QRS 모양이 계속 바뀌는 다형 심실빈맥 [[harrison 21: 306장 p.2263]]. 심정지 중의 검사는 리듬 확인이 전부다. 자동제세동기의 첫 리듬은 원인 추정에 쓰이므로 보관하고, 재발하는 세동은 허혈 평가·전해질·QT 를 본다 [[harrison 21: 306장 p.2262–2263]]. 선택 — 소생 순서 1. 인지와 가슴압박 — 무반응·무맥·비정상 호흡이면 도움 요청, 압박 시작 [[harrison 21: 306장 p.2260]]. 2. 심실세동·심실빈맥으로 진단되면 즉시 이상성 200 J 충격. 충전 중에도 압박을 계속한다 [[harrison 21: 306장 p.2262]]. 3. 충격 직후 맥박을 찾지 말고 곧바로 압박 2분 → 리듬 확인. 남아 있으면 최대 에너지로 다시 충격. 4. 충격 사이에 에피네프린, 한 번 이상 충격 뒤에도 반복되면 아미오다론, 실패하면 리도카인(용량은 도식 아래 메모) [[harrison 21: 306장 p.2263]]. 5. 원인 치료 — 허혈·토르사드·고칼륨 [[harrison 21: 306장 p.2263]]. 권고와 예외 무맥 단형 심실빈맥도 제세동(비동기)한다 — 「단형이면 동기화」는 맥박이 있을 때의 규칙이다. 대사성 산증이 제세동과 충분한 환기 뒤에도 남으면 중탄산나트륨 1 mEq/kg 을 줄 수 있다 [[harrison 21: 306장 p.2263]]. 일시적·가역 원인으로 설명되지 않고 기대여명이 합리적인 심실세동·심실빈맥 심정지 생존자는 2차 예방으로 ICD 를 넣는다. 급성 심근경색 첫 48시간 안의 세동은 대개 여기에 해당하지 않는다 [[harrison 21: 306장 p.2263]]. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 306장 p.2260~2263) — 즉시 비동기 제세동·동기화의 적응·아미오다론의 자리는 문항 해설과 맞는다. 문항이 인용한 2020 AHA 지침 본문은 미대조(†). (심화) 왜 동기화가 세동을 만들 수 있는가 T파의 정점 부근은 심근 일부는 회복했고 일부는 아직 불응기인 「취약기」다. 조직된 리듬에서 이 순간에 충격이 떨어지면 불균일한 회복 상태에 회귀가 생겨 심실세동이 유발될 수 있다(R on T). 그래서 맥박이 있는 리듬은 R파에 맞춰 쏜다. 심실세동에서는 이미 전체가 무질서하므로 이 위험을 따질 이유가 없고, 기다리는 시간만 생존을 깎는다."
+   "text": "Emergency Medicine 심실세동 — 무맥 세동파에는 즉시 비동기 제세동 심실세동(심정지) 판단 — 왜 즉시 비동기 제세동이 먼저인가 심정지 처치는 리듬 이 가른다. 심실세동·무맥 심실빈맥은 제세동 가능 리듬(shockable rhythm)이라 충격이 치료다 [[harrison 21: 306장 p.2262]]. 제세동이 얼마나 빨리 되느냐가 결과의 중요한 예측 인자다 — 약물이 도는 동안 충격을 미루면 성공 가능성이 떨어진다 [[harrison 21: 306장 p.2262]]. 세동파에는 인식할 R파가 없다. 동기화 율동전환(synchronized cardioversion)은 충격이 나가지 않거나 늦어지므로 비동기 로 쏜다 [[harrison 21: 306장 p.2263]]. 에피네프린·아미오다론은 충격 사이의 보조이고, 아트로핀·조율은 박동이 느린 리듬의 처치라 올릴 박동이 없는 세동에는 쓸 곳이 없다. 기전 — 질서 있는 수축에서 세동으로 정상에서는 동결절의 흥분이 전도계를 따라 심실 전체로 빠르게 퍼져 심근이 거의 동시에 수축하고, 탈분극한 심근은 불응기에 들어가 한 박동 = 한 번의 박출이 된다. 허혈·경색 흉터·심근병증·QT 연장·전해질 이상은 부위마다 불응기를 다르게 만들고, 여기에 조기 박동이 들어오면 여러 회귀 파면이 쪼개지며 떠돌아 심근이 제각각 떨기만 한다. 박출이 0 이 되어 몇 초 안에 의식을 잃는다. 전기충격은 심근 대부분을 한꺼번에 탈분극시켜 모든 파면을 불응기로 만들고, 먼저 회복하는 동결절이 리듬을 되찾을 기회를 얻는다. 시간이 지날수록 심근 에너지가 고갈되어 성공률이 떨어진다. 소견: 무반응·무맥·무호흡 또는 헐떡임(정상 호흡이 아니다), 심전도에는 크기·모양·간격이 제각각인 세동파만 있고 QRS 를 구분할 수 없다. 급성 관동맥 허혈이 가장 흔한 배경이다 [[harrison 21: 306장 p.2263]]. 가르는 소견 — 리듬이 처치를 정한다 무맥 심실빈맥은 넓은 QRS 가 빠르게 이어지지만 맥박이 없다. 무수축은 평탄선, 무맥성 전기활동은 리듬은 있으나 맥박이 없다. 동기화 율동전환 : R파를 인식해 그 위에 쏜다 — T파(취약기) 충격으로 세동을 유발하지 않으려는 것. 조직된 QRS 가 있는 리듬(맥박 있는 단형 심실빈맥·상심실성 빈맥). 비동기 제세동(defibrillation) : 시점을 가리지 않고 즉시 쏜다. 인식할 R파가 없는 심실세동, QRS 모양이 계속 바뀌는 다형 심실빈맥 [[harrison 21: 306장 p.2263]]. 심정지 중의 검사는 리듬 확인이 전부다. 자동제세동기의 첫 리듬은 원인 추정에 쓰이므로 보관하고, 재발하는 세동은 허혈 평가·전해질·QT 를 본다 [[harrison 21: 306장 p.2262–2263]]. 선택 — 소생 순서 1. 인지와 가슴압박 — 무반응·무맥·비정상 호흡이면 도움 요청, 압박 시작 [[harrison 21: 306장 p.2260]]. 2. 심실세동·심실빈맥으로 진단되면 즉시 이상성 200 J 충격. 충전 중에도 압박을 계속한다 [[harrison 21: 306장 p.2262]]. 3. 충격 직후 맥박을 찾지 말고 곧바로 압박 2분 → 리듬 확인. 남아 있으면 최대 에너지로 다시 충격. 4. 충격 사이에 에피네프린, 한 번 이상 충격 뒤에도 반복되면 아미오다론, 실패하면 리도카인(용량은 도식 아래 메모) [[harrison 21: 306장 p.2263]]. 5. 원인 치료 — 허혈·토르사드·고칼륨 [[harrison 21: 306장 p.2263]]. 권고와 예외 무맥 단형 심실빈맥도 제세동(비동기)한다 — 「단형이면 동기화」는 맥박이 있을 때의 규칙이다. 대사성 산증이 제세동과 충분한 환기 뒤에도 남으면 중탄산나트륨 1 mEq/kg 을 줄 수 있다 [[harrison 21: 306장 p.2263]]. 일시적·가역 원인으로 설명되지 않고 기대여명이 합리적인 심실세동·심실빈맥 심정지 생존자는 2차 예방으로 ICD 를 넣는다. 급성 심근경색 첫 48시간 안의 세동은 대개 여기에 해당하지 않는다 [[harrison 21: 306장 p.2263]]. 시험 쟁점 — 충돌·맥락·새 근거 Z1 충돌 · 에피네프린은 몇 번째 충격 뒤인가 — 시험 기준: 첫 충격 뒤 가슴압박을 하는 동안 정맥로가 잡히는 대로 준다(국시) [[kacpr 2025: 제세동 가능 리듬의 처치]] / 다른 기준: 미국 지침은 두 번째 충격 뒤 가슴압박 중에 준다(USMLE) [[aha 2025: 그림 2]] / 왜 다른가: 충격이 약보다 먼저라는 원칙은 같고, 첫 충격이 실패했는지 리듬을 확인한 뒤 주느냐가 갈린다 / 확인할 것: 어느 쪽이든 첫 충격보다 먼저 주지 않는다. Z2 새 근거 · 세 번 넘게 충격해도 남을 때 — 시험 기준: 최대 에너지로 다시 충격하고 아미오다론이나 리도카인을 준다 [[kacpr 2025: 제세동 가능 리듬의 처치]] / 다른 기준: 패드 위치를 바꾸거나 제세동기 두 대로 잇달아 충격하는 방법을 한국 지침은 숙련된 팀이 고려할 수 있다고 한다 [[kacpr 2025: 벡터 전환과 이중 순차 제세동]]. 미국 지침은 쓸모가 확립되지 않았다고 한다 [[aha 2025: 이중 순차 제세동 권고]] / 왜 다른가: 같은 시험을 두고 장비와 훈련이 필요한 점을 다르게 저울질했다 / 확인할 것: 문항의 첫 처치 답으로 고르지 않는다. (심화) 왜 동기화가 세동을 만들 수 있는가 T파의 정점 부근은 심근 일부는 회복했고 일부는 아직 불응기인 「취약기」다. 조직된 리듬에서 이 순간에 충격이 떨어지면 불균일한 회복 상태에 회귀가 생겨 심실세동이 유발될 수 있다(R on T). 그래서 맥박이 있는 리듬은 R파에 맞춰 쏜다. 심실세동에서는 이미 전체가 무질서하므로 이 위험을 따질 이유가 없고, 기다리는 시간만 생존을 깎는다."
   },
   {
    "id": "cn.em.lithium-toxicity.hemodialysis-indication",
@@ -65263,7 +65263,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-21",
-   "hash": "5d0b1522",
+   "hash": "80b5f4f9",
    "topic": "Cardiology",
    "subtopic": "Low-risk Acute Idiopathic Pericarditis in a Young Adult — First-line Anti-inflammatory Regimen",
    "tags": [
@@ -69762,7 +69762,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-14",
-   "hash": "5007179c",
+   "hash": "10c0d574",
    "topic": "Cardiology",
    "subtopic": "Cardiac Arrest with Asystole — Non-shockable Rhythm Management",
    "tags": [
@@ -72449,7 +72449,7 @@ window.MEDKOS_INDEX = {
    "type": "usmle",
    "unit": "",
    "updated": "2026-09-08",
-   "hash": "b5ec93ae",
+   "hash": "1fbaf7bb",
    "topic": "Internal Medicine",
    "subtopic": "Cardiac Arrest Persisting After the Second Shock — Which Drug Comes First Along the Refractory Ventricular Fibrillation Algorithm",
    "tags": [
@@ -72461,12 +72461,12 @@ window.MEDKOS_INDEX = {
     "defibrillation",
     "ECG"
    ],
-   "source": "USMLE-style / MedKOS (AHA 2020 Guidelines for CPR and ECC — Adult Advanced Cardiovascular Life Support; 2023 AHA Focused Update on Adult ACLS)",
+   "source": "USMLE-style / MedKOS (2025 AHA Guidelines for CPR and ECC — Part 9: Adult Advanced Life Support)",
    "confidence": "high",
    "date": "2026-09-08",
    "path": "content/usmle/usmle-2026-0143.md",
    "snippet": "A 66 year old man is brought to the emergency department 40 minutes after the onset of crushing substernal chest pain and diaphoresis. His vital signs and initial laboratory studies at arrival are shown, and an initial electrocardiogram sho",
-   "text": "Internal Medicine Cardiac Arrest Persisting After the Second Shock — Which Drug Comes First Along the Refractory Ventricular Fibrillation Algorithm cardiac-arrest ventricular-fibrillation ACLS epinephrine amiodarone defibrillation ECG USMLE-style / MedKOS (AHA 2020 Guidelines for CPR and ECC — Adult Advanced Cardiovascular Life Support; 2023 AHA Focused Update on Adult ACLS) A 66 year old man is brought to the emergency department 40 minutes after the onset of crushing substernal chest pain and diaphoresis. His vital signs and initial laboratory studies at arrival are shown, and an initial electrocardiogram shows ST segment elevation in leads V2 through V5. While the catheterization laboratory is being activated, he suddenly becomes unresponsive. The cardiac monitor shows the rhythm below, and no carotid pulse is palpable. Chest compressions are started, a biphasic 200 J shock is delivered, and compressions are resumed. At the rhythm check after 2 minutes the monitor shows the same rhythm; a second 200 J shock is delivered and chest compressions are resumed immediately. Intravenous access is in place. Which of the following is the most appropriate next step in pharmacologic management? A. Intravenous amiodarone 300 mg bolus B. Intravenous epinephrine 1 mg C. Intravenous atropine 1 mg D. Intravenous magnesium sulfate 2 g E. Intravenous sodium bicarbonate 50 mEq STEMI 환자가 갑자기 무반응·무맥이 되고 모니터에 P파·QRS·T파 구분이 없는 불규칙한 무질서 파형 = 심실세동(ventricular fibrillation). 충격 가능 리듬이므로 제세동 → 2분 CPR → 리듬 확인 → 재충격이 뼈대다. AHA ACLS 심정지 알고리즘에서 약물은 2번째 충격 후 CPR 중 epinephrine 1 mg IV(이후 3–5분마다) 가 먼저이고, amiodarone(300 mg → 150 mg) 또는 lidocaine 은 3번째 충격에도 지속되는 '불응성' VF/pVT 에서 고려한다. 이 시점(2번째 충격 직후)의 다음 약제는 epinephrine 이다. 칼륨·마그네슘이 정상이고 QT 연장 근거가 없으므로 magnesium 은 근거 없고, atropine 은 서맥·무수축(2010 이후 무수축·PEA 에서도 제외)용, bicarbonate 는 고칼륨·TCA 중독 등 특수 상황용이다."
+   "text": "Internal Medicine Cardiac Arrest Persisting After the Second Shock — Which Drug Comes First Along the Refractory Ventricular Fibrillation Algorithm cardiac-arrest ventricular-fibrillation ACLS epinephrine amiodarone defibrillation ECG USMLE-style / MedKOS (2025 AHA Guidelines for CPR and ECC — Part 9: Adult Advanced Life Support) A 66 year old man is brought to the emergency department 40 minutes after the onset of crushing substernal chest pain and diaphoresis. His vital signs and initial laboratory studies at arrival are shown, and an initial electrocardiogram shows ST segment elevation in leads V2 through V5. While the catheterization laboratory is being activated, he suddenly becomes unresponsive. The cardiac monitor shows the rhythm below, and no carotid pulse is palpable. Chest compressions are started, a biphasic 200 J shock is delivered, and compressions are resumed. At the rhythm check after 2 minutes the monitor shows the same rhythm; a second 200 J shock is delivered and chest compressions are resumed immediately. Intravenous access is in place. Which of the following is the most appropriate next step in pharmacologic management? A. Intravenous amiodarone 300 mg bolus B. Intravenous epinephrine 1 mg C. Intravenous atropine 1 mg D. Intravenous magnesium sulfate 2 g E. Intravenous sodium bicarbonate 50 mEq STEMI 환자가 갑자기 무반응·무맥이 되고 모니터에 P파·QRS·T파 구분이 없는 불규칙한 무질서 파형 = 심실세동(ventricular fibrillation). 충격 가능 리듬이므로 제세동 → 2분 CPR → 리듬 확인 → 재충격이 뼈대다. AHA ACLS 심정지 알고리즘에서 약물은 2번째 충격 후 CPR 중 epinephrine 1 mg IV(이후 3–5분마다) 가 먼저이고, amiodarone(300 mg → 150 mg) 또는 lidocaine 은 3번째 충격에도 지속되는 '불응성' VF/pVT 에서 고려한다. 이 시점(2번째 충격 직후)의 다음 약제는 epinephrine 이다. 칼륨·마그네슘이 정상이고 QT 연장 근거가 없으므로 magnesium 은 근거 없고, atropine 은 서맥·무수축(2010 이후 무수축·PEA 에서도 제외)용, bicarbonate 는 고칼륨·TCA 중독 등 특수 상황용이다."
   },
   {
    "id": "usmle-2026-0142",
