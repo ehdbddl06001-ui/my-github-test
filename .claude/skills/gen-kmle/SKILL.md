@@ -282,6 +282,7 @@ python pipelines/review_questions.py --date 2026-09-19 --out review.md
 루틴 컨테이너는 PubMed · 지침 원문을 못 열므로 **루틴은 처리하지 않는다.**
 1. 신고 종류(정답 / 보기 모호 / 해설 불일치 / 오탈자 · 표기 / 기타)와 메모를 읽고, 문항 · 해설을 **해리슨 22판**(`harrison_cite.py --find` ·
    `outline.py --harrison` 으로 그 장만) · 해당 지침 원문과 대조한다. 대조한 쪽 · 지침 판을 해설 `출처` 에 적는다.
+   지침의 최신 판은 `content/outline/guideline_watch.yaml` 의 `latest` 로 확인한다(등록되지 않은 지침은 PubMed 에서).
 2. 고친다 → frontmatter `version` 을 1 올린다(그래야 신고가 닫힌다 — 판이 그대로면 고쳐도 열린 채 남는다). 고친 문항도
    `lint_questions.py` ERROR 0 · `review_status` 는 그대로 `unreviewed`(사람만 reviewed).
 3. **근거 없이 정답을 바꾸지 않는다.** 대조해도 원래 정답이 맞으면 정답은 그대로 두고, 해설에 그 근거(왜 신고한 보기가 아닌가 ·

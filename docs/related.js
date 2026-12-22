@@ -429,6 +429,18 @@ window.MEDKOS_RELATED = {
     "term": "thyroid nodule"
    }
   ],
+  "cn.endo.type2-diabetes.first-drug-choice": [
+   {
+    "id": "paper-2026-0093",
+    "how": "t",
+    "term": "type 2 diabetes mellitus"
+   },
+   {
+    "id": "paper-2026-0574",
+    "how": "t",
+    "term": "type 2 diabetes mellitus"
+   }
+  ],
   "cn.ent.adult-neck-mass.malignancy-workup": [
    {
     "id": "paper-2026-0207",
@@ -919,6 +931,14 @@ window.MEDKOS_RELATED = {
    "d": "2026-06",
    "c": [
     "cn.gs.acute-abdomen.orderly-approach-analgesia-ct"
+   ]
+  },
+  "paper-2026-0093": {
+   "t": "Cardiorenal Protective Effects of Finerenone in Patients with Type 2 Diabetes Mellitus",
+   "j": "Archives of internal medicine research",
+   "d": "2026-06",
+   "c": [
+    "cn.endo.type2-diabetes.first-drug-choice"
    ]
   },
   "paper-2026-0100": {
@@ -1522,6 +1542,14 @@ window.MEDKOS_RELATED = {
     "cn.rheum.rheumatoid-arthritis.methotrexate-anchor"
    ]
   },
+  "paper-2026-0574": {
+   "t": "Determinants of biochemical factors and microalbuminuria among type 2 diabetes mellitus patients",
+   "j": "Polski merkuriusz lekarski : organ Polskiego Towarzystwa Lekarskiego",
+   "d": "2026",
+   "c": [
+    "cn.endo.type2-diabetes.first-drug-choice"
+   ]
+  },
   "paper-2026-0586": {
    "t": "Association Between Atrial Fibrillation and Hearing Loss: A Cross-Sectional Study",
    "j": "The journal of international advanced otology",
@@ -1862,6 +1890,7 @@ window.MEDKOS_RELATED = {
   "cn.endo.pheochromocytoma.preoperative-alpha-blockade": "갈색세포종 수술 전 — 알파차단 먼저, 베타는 나중",
   "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism": "SGLT2 억제제 — 혈당이 낮아도 케톤산증이 온다",
   "cn.endo.thyroid-nodule.low-tsh-scan-first": "갑상선 결절 — TSH 가 낮으면 스캔이 먼저",
+  "cn.endo.type2-diabetes.first-drug-choice": "2형 당뇨 첫 약 — 혈당보다 동반질환이 먼저",
   "cn.ent.adult-neck-mass.malignancy-workup": "성인 목덩이 — 악성 위험이면 영상·세침흡인 먼저",
   "cn.ent.hearing-loss.conductive-vs-sensorineural": "난청 — 음차·청력검사로 전음성과 감각신경성 가르기",
   "cn.gi.crohn-disease.distribution-histology-diagnosis": "크론병 — 분포·깊이·육아종으로 궤양성대장염과 가르기",

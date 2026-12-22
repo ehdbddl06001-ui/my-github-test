@@ -253,7 +253,7 @@ items:
   harrison_says: 첫 약제 선택은 고혈당 정도와 개별 목표로 정한다. 경도 고혈당(공복 126–199 mg/dL)은 경구약 하나에 잘 반응하고, 중등도(공복 200–250 mg/dL)는 대개 경구약 둘 이상이나 인슐린이 필요하다. ADA/EASD·IDF·AACE 알고리즘은 효과·알려진 부작용·낮은 비용 때문에 metformin 을 첫 치료로 제시한다. 두 약으로 조절되지 않으면(HbA1c 3개월마다 재평가) 기저 인슐린을 포함한 세 번째 약을 고려한다(p.3215).
   kr_says: 단일 경구 혈당강하제는 대개 HbA1c 를 약 1.0% 낮추므로, 기저 HbA1c 가 목표보다 1.5% 이상 높으면 병용요법을 권한다(p.643). 진단 때 HbA1c 7.5% 이상이거나 최대 용량 단독요법 3개월 안에 목표에 이르지 못하면 즉시 병용요법을 시작한다(p.645). 금기나 이상반응이 없으면 2제 병용은 metformin 부터 시작한다(p.645).
   kmle_rule: KMLE 문항·정리본은 진단 때 HbA1c ≥7.5%(또는 목표보다 ≥1.5% 높음)면 처음부터 병용요법, 병용의 바탕은 metformin 이라는 대한당뇨병학회 기준을 적용한다.
-  usmle_rule: USMLE 문항은 metformin 을 첫 치료로 하고 고혈당 정도(공복혈당 구간)에 따라 약을 더하는 Harrison/ADA 흐름을 적용한다.
+  usmle_rule: 동반질환(심부전·CKD·ASCVD)이나 신기능이 답을 하나로 정하게 낸다. 동반질환 없는 2형의 「첫 약」만 묻는 문항은 만들지 않는다 — Harrison 22판은 metformin 첫 치료, ADA 2027(2026-12, Diabetes Care 2027;50(Suppl 1):S209)은 SGLT2 억제제·GLP-1 계열을 먼저 두고 metformin 은 대체로 3차라 답이 갈린다.
   verified: text
 - id: diff.endo.diabetes.severe-hyperglycemia-insulin
   slot: h404

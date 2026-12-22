@@ -220,6 +220,14 @@
    "en": "acyclovir",
    "rxcui": "281"
   },
+  "플루드로코르티손": {
+   "en": "fludrocortisone",
+   "rxcui": "4452"
+  },
+  "모다피닐": {
+   "en": "modafinil",
+   "rxcui": "30125"
+  },
   "팜시클로버": {
    "en": "famciclovir",
    "rxcui": "68099"
@@ -415,6 +423,10 @@
   "아테놀롤": {
    "en": "atenolol",
    "rxcui": "1202"
+  },
+  "로사르탄": {
+   "en": "losartan",
+   "rxcui": "52175"
   },
   "온단세트론": {
    "en": "ondansetron",
@@ -619,6 +631,18 @@
   "클로피도그렐": {
    "en": "clopidogrel",
    "rxcui": "32968"
+  },
+  "프라수그렐": {
+   "en": "prasugrel",
+   "rxcui": "613391"
+  },
+  "티카그렐러": {
+   "en": "ticagrelor",
+   "rxcui": "1116632"
+  },
+  "칸그렐러": {
+   "en": "cangrelor",
+   "rxcui": "1656052"
   },
   "아토르바스타틴": {
    "en": "atorvastatin",
@@ -880,6 +904,30 @@
    "en": "dapagliflozin",
    "rxcui": "1488564"
   },
+  "엠파글리플로진": {
+   "en": "empagliflozin",
+   "rxcui": "1545653"
+  },
+  "터제파타이드": {
+   "en": "tirzepatide",
+   "rxcui": "2601723"
+  },
+  "세마글루타이드": {
+   "en": "semaglutide",
+   "rxcui": "1991302"
+  },
+  "시타글립틴": {
+   "en": "sitagliptin",
+   "rxcui": "593411"
+  },
+  "피오글리타존": {
+   "en": "pioglitazone",
+   "rxcui": "33738"
+  },
+  "글리메피리드": {
+   "en": "glimepiride",
+   "rxcui": "25789"
+  },
   "스파르센탄": {
    "en": "sparsentan",
    "rxcui": "2630535"
@@ -895,6 +943,26 @@
   "염화칼륨": {
    "en": "potassium chloride",
    "rxcui": "8591"
+  },
+  "포스포마이신": {
+   "en": "fosfomycin",
+   "rxcui": "4550"
+  },
+  "니트로푸란토인": {
+   "en": "nitrofurantoin",
+   "rxcui": "7454"
+  },
+  "피브메실리남": {
+   "en": "pivmecillinam",
+   "rxcui": "627"
+  },
+  "시프로플록사신": {
+   "en": "ciprofloxacin",
+   "rxcui": "2551"
+  },
+  "레보플록사신": {
+   "en": "levofloxacin",
+   "rxcui": "82122"
   }
  },
  "classes": {
@@ -1052,6 +1120,26 @@
    "en": "antihistamine",
    "mesh": "D006633",
    "mesh_label": "Histamine Antagonists"
+  },
+  "GLP-1 수용체 작용제": {
+   "en": "GLP-1 receptor agonist",
+   "mesh": "D000097789",
+   "mesh_label": "Glucagon-Like Peptide-1 Receptor Agonists"
+  },
+  "DPP-4 억제제": {
+   "en": "DPP-4 inhibitor",
+   "mesh": "D054873",
+   "mesh_label": "Dipeptidyl-Peptidase IV Inhibitors"
+  },
+  "티아졸리딘디온": {
+   "en": "thiazolidinedione",
+   "mesh": "D045162",
+   "mesh_label": "Thiazolidinediones"
+  },
+  "설폰요소제": {
+   "en": "sulfonylurea",
+   "mesh": "D013453",
+   "mesh_label": "Sulfonylurea Compounds"
   },
   "SGLT2 억제제": {
    "en": "SGLT2 inhibitor",

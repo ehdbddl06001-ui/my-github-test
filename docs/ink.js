@@ -152,6 +152,13 @@ var MEDKOS_INK = (function () {
     return ka === kb && ga === gb && a.ph === b.ph && ((a.n && a.n.at) || "") === ((b.n && b.n.at) || "") && (a.r || 0) === (b.r || 0);
   }
   function countStrokes(doc) { return Object.keys((doc && doc.s) || {}).length; }
+  // 「기준·권고」 카드의 근거 표시를 [[출처: 위치]] 에서 번호로 줄인 날(v114). 그 전에 이 절에 쓴 필기가 있으면 옛 글자로 그린다 —
+  // 글이 짧아져 줄 수가 달라지면 필기가 글자와 어긋난다. 획 id 의 뒤에서 둘째 토막이 쓴 시각이다(newId).
+  const CITE_FROM = Date.parse("2026-12-23T00:00:00+09:00");
+  function rawCites(doc) {
+    const s = (doc && doc.s) || {};
+    return Object.keys(s).some((id) => String(s[id].b || "").startsWith("c:기준·권고") && parseInt(id.split("-").slice(-2)[0], 36) < CITE_FROM);
+  }
 
   /* ───────── 잠그기(AES-GCM · 키 = 동기화 키에서 PBKDF2) ───────── */
   const subtle = typeof crypto !== "undefined" && crypto.subtle ? crypto.subtle : null;
@@ -838,7 +845,7 @@ var MEDKOS_INK = (function () {
     return { add, remove, get empty() { return !layers[0].size && !layers[1].size; }, get: (key, hl) => layers[hl ? 1 : 0].get(key) };
   }
 
-  const core = { strokeGrid, W, pack, unpack, mergeDocs, sameDoc, emptyDoc, normDoc, countStrokes, seal, unseal, loginKey, snapOf, snapStale, changedParts, sigOf,
+  const core = { strokeGrid, W, pack, unpack, mergeDocs, sameDoc, emptyDoc, normDoc, countStrokes, rawCites, seal, unseal, loginKey, snapOf, snapStale, changedParts, sigOf,
                  euroNew, euroStep, curveSamples, strokeSamples, ribbon, polyTurn, evenStroke, straightenH, hookTrim, loopShape, taperWs, histApply,
                  penPressure, rdp, detectShape, splitStrokeByCircle, splitStrokeByCapsule, segsNear, pickPrediction, pickPredictedChain, shouldSnapEnd,
                  pointInPoly, strokesInLasso, transformPts, isScribble, smoothStroke, COLORS, HLS, EURO, EURO_PEN, PT_GAP, TIP_AHEAD_MS, PRED_MAX, PRED_CHAIN_MAX };
@@ -1209,8 +1216,8 @@ var MEDKOS_INK = (function () {
     try { if (L && typeof L.wrongCases === "function") cases = L.wrongCases(st.id); } catch (e) { cases = []; }
     try {
       if (use && L && typeof L.renderConcept === "function") {
-        if (st.old || !st.live) L.renderConcept(box, st.id, null, null, use, { form: st.form, cases, snapshot: true });
-        else L.renderConcept(box, st.id, null, null, use, { form: st.form, cases });
+        if (st.old || !st.live) L.renderConcept(box, st.id, null, null, use, { form: st.form, cases, rawCites: rawCites(UI.rec && UI.rec.doc), snapshot: true });
+        else L.renderConcept(box, st.id, null, null, use, { form: st.form, cases, rawCites: rawCites(UI.rec && UI.rec.doc) });
       }
     } catch (e) { /* 아래 안내 */ }
     const art = box.querySelector("article");

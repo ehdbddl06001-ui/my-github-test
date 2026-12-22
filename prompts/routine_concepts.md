@@ -1,6 +1,6 @@
 # 루틴 프롬프트 — 오답 정리본 06:00·18:00 KST (매일)
 
-Claude Routine `trig_01DzVed7kjfo6hLqyLQf1vaJ`(cron `0 9,21 * * *` UTC, 모델 claude-fable-5-2 — 2026-12-22 실제 설정 확인, env `env_01XNR87h8ALofRarp8hFnKR4`,
+Claude Routine `trig_01DzVed7kjfo6hLqyLQf1vaJ`(cron `0 9,21 * * *` UTC, 모델 claude-opus-5-6 — 2026-12-22 사용자 지시로 fable-5-2 에서 전환, env `env_01XNR87h8ALofRarp8hFnKR4`,
 커넥터 Google Drive)의 입력 원문이다. **루틴을 고치면 이 파일도 같이 고친다**(이 파일이 원본). 세부 규칙은
 `.claude/skills/gen-concept/SKILL.md` 가 원본이고, 여기에는 순서·예산·보고 형식만 둔다
 (2026-12-13: 과목 간 연결 4-1 · `math_lenses` 4-2 · 게시 전 자기감사 5-2 를 더했다 — 풀이는 SKILL 「과목 간 연결」「`math_lenses`」「게시 전 자기감사」).

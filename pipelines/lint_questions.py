@@ -36,6 +36,7 @@ from frontmatter import load, Doc, QUESTION_TYPES
 from question_design import format_findings, review_flags
 from concepts import OBJECTIVE_REQUIRED_FROM, load_concepts, question_learning_errors
 from traps import question_findings as trap_findings
+import guideline_watch  # noqa: E402
 from weak_track import question_findings as weak_question_findings
 from harrison_cite import HARRISON22_FROM, check_text as harrison_findings
 
@@ -65,6 +66,9 @@ CONJUNCTION = re.compile(r"(하고|와 함께|과 함께|및|,|\band\b|\+)", re.
 QUALITY_RULES_FROM = "2026-09-26"
 QUALIFIER = re.compile(r"(단독|만으로|만 |만$|없이|항상|절대|반드시|\bonly\b|\balone\b|\bnever\b|\balways\b|\bwithout\b)", re.I)
 HANGUL = re.compile(r"[가-힣]")
+
+
+GUIDELINE_RULE_FROM = "2026-12-23"     # 이 날짜 이후 문항부터 — 옛 문항은 guideline_watch.py 목록으로 본다
 
 
 class Finding:
@@ -261,6 +265,12 @@ def lint_doc(d: Doc) -> list[Finding]:
     if str(m.get("date", "") or "") >= HARRISON22_FROM:
         for level, code, msg in harrison_findings(d.body + "\n" + str(m.get("source", "") or "")):
             findings.append(Finding(level, code, msg))
+    # 9-e) 옛 판 지침 인용(WARN) — 등록부(content/outline/guideline_watch.yaml)의 최신 판보다 옛 판만 인용했다(2026-12-22)
+    if str(m.get("date", "") or "") >= GUIDELINE_RULE_FROM:
+        for g, year, seg in guideline_watch.outdated(Path(d.path).read_text(encoding="utf-8"), _guidelines()):
+            findings.append(Finding(
+                "WARN", "guideline-outdated",
+                f"{g['name']} {year}년 판을 인용했다 — 확인된 최신 판은 {g['latest']['year']}년이다. 최신 판으로 대조하고 고친다(「{seg[:60]}」)."))
     # 9-d) 약점 칸 꼬리표(track · weak_point) — 2026-11-29 두 칸 학습(weak_track.py)
     for level, code, msg in weak_question_findings(m):
         findings.append(Finding(level, code, msg))
@@ -281,6 +291,14 @@ def lint_doc(d: Doc) -> list[Finding]:
 
 
 _CONCEPT_CACHE: dict | None = None
+_GUIDELINE_CACHE: list | None = None
+
+
+def _guidelines() -> list:
+    global _GUIDELINE_CACHE
+    if _GUIDELINE_CACHE is None:
+        _GUIDELINE_CACHE = guideline_watch.compiled(guideline_watch.load())
+    return _GUIDELINE_CACHE
 
 
 def _concepts() -> dict:

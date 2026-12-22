@@ -196,6 +196,16 @@ const LEARN = (() => {
     return BY_ID[id] || null;
   }
   function concept(id) { return id && CONCEPTS[id] ? CONCEPTS[id] : null; }
+  // 이 문항의 목표를 다룬 정리본이 아직 없을 때, 같은 주제(cn.과.주제)의 다른 정리본 — 목표가 다르므로 「같은 주제」라고 밝히고 연다(2026-12-22).
+  function nearConcepts(objective) {
+    const t = String(objective || "").split(".");
+    if (concept(objective) || t.length < 4) return [];
+    const head = t.slice(0, 3).join(".") + ".";
+    return Object.keys(CONCEPTS).filter((id) => id.startsWith(head)).sort().slice(0, 2).map((id) => CONCEPTS[id]);
+  }
+  function nearHtml(q) {
+    return nearConcepts(q.objective).map((c) => `<button type="button" class="small" data-open-near="${escapeHtml(c.id)}">같은 주제 정리본 — ${escapeHtml(c.title)}</button>`).join(" ");
+  }
   // 그 정리본에서 내가 틀린 문항(도식 경로가 있는 것만, 최근에 틀린 것부터 넷까지) — 필기장이 도식에 「내가 틀린 사례」로 그린다.
   // 학습 기록의 오답이 먼저이고, 기록이 생기기 전의 오답(오답노트에만 있다)이 뒤에 온다.
   function wrongCases(cid) {
@@ -502,7 +512,7 @@ const LEARN = (() => {
       + `</div>`;
     h += `<div class="learn-actions">`
       + (c ? `<button type="button" class="primary" data-open-concept="${escapeHtml(c.id)}">개념 정리본 · 판단 도식 열기</button>`
-           : (q.objective ? `<span class="muted">이 문항의 개념 정리본은 아직 준비 중입니다(목표 ${escapeHtml(q.objective)}).</span>` : ""))
+           : (q.objective ? `<span class="muted">이 문항의 개념 정리본은 아직 준비 중입니다(목표 ${escapeHtml(q.objective)}).</span> ${nearHtml(q)}` : ""))
       + `<button type="button" data-later="1">나중에 복습 — 저장하고 계속</button></div>`
       + `<div class="learn-concept" hidden></div></section>`;
     return h;
@@ -518,7 +528,7 @@ const LEARN = (() => {
   function flagRowHtml(q) {
     return `<div class="learn-flags" data-flags="1"><span class="learn-sub">표시(선택):</span>`
       + FLAGS.map(([k, t]) => `<button type="button" class="chip" data-flag="${k}" aria-pressed="false">${escapeHtml(t)}</button>`).join("")
-      + (concept(q.objective) ? ` <button type="button" class="small" data-open-concept="${escapeHtml(q.objective)}">개념 정리본</button>` : "")
+      + (concept(q.objective) ? ` <button type="button" class="small" data-open-concept="${escapeHtml(q.objective)}">개념 정리본</button>` : " " + nearHtml(q))
       + `<div class="learn-concept" hidden></div></div>`;
   }
 
@@ -557,6 +567,17 @@ const LEARN = (() => {
         if (!box) return;
         if (!box.hidden) { box.hidden = true; return; }
         renderConcept(box, b.getAttribute("data-open-concept"), q, chosenIdx);
+        box.hidden = false;
+        box.scrollIntoView({ block: "start", behavior: "smooth" });
+      };
+    });
+    root.querySelectorAll("button[data-open-near]").forEach((b) => {
+      b.onclick = () => {
+        const box = b.closest("[data-learn],[data-flags]").querySelector(".learn-concept"), cid = b.getAttribute("data-open-near");
+        if (!box) return;
+        if (!box.hidden && box.dataset.near === cid) { box.hidden = true; return; }
+        box.dataset.near = cid;
+        renderConcept(box, cid, null, null);      // 문항은 넘기지 않는다 — 넘기면 이 문항이 다른 목표의 학습 기록에 섞인다
         box.hidden = false;
         box.scrollIntoView({ block: "start", behavior: "smooth" });
       };
@@ -632,7 +653,7 @@ const LEARN = (() => {
             + (pf.cites ? ` ${sanitizeHtml(pf.cites)}` : "") + `</li>`).join("") + `</ul></details>`;
     }
     if (c.criteria && c.criteria.length) {
-      h += `<details class="cn-part"><summary>기준·권고 (${c.criteria.length})</summary>` + c.criteria.map((cr) => criterionHtml(c, cr)).join("") + `</details>`;
+      h += `<details class="cn-part"><summary>기준·권고 (${c.criteria.length})</summary>` + c.criteria.map((cr) => criterionHtml(c, cr, opts && opts.rawCites)).join("") + `</details>`;
     }
     if (f2) h += issuesHtml(c);
     // 필기 사본과 필기장에서는 기존 블록과 좌표를 유지한다.
@@ -746,13 +767,24 @@ const LEARN = (() => {
     const n = (c.geo && c.geo.nodes || []).find((x) => x.id === id);
     return n ? n.lines.join(" ") : id;
   }
-  function criterionHtml(c, cr) {
+  // [[출처 id: 위치]] → 근거 번호. 표 · 혼동 칸은 내보낼 때(concepts.render_cites) 바꾸지만, 기준 카드와 변형 해설은 원문 그대로 와서
+  // 화면에 「[[harrison-21: 126장]]」이 그대로 보였다(2026-12-22). 번호 · † 규칙은 render_cites 와 같다(sources 순서 · 본문 미대조 = †).
+  function citeHtml(c, text) {
+    const src = c.sources || [];
+    return escapeHtml(text).replace(/\[\[(\?)?([a-z0-9][a-z0-9-]*)(?::\s*([^\]]+?))?\s*\]\]/g, (raw, un, id, loc) => {
+      const i = src.findIndex((s) => s.id === id);
+      return i < 0 ? raw : `<sup>[${i + 1}${un || src[i].verified !== "text" ? "†" : ""}${loc ? " " + loc : ""}]</sup>`;
+    }).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  }
+  // raw — 필기장이 옛 글자 위에 쓴 필기를 지킬 때(ink.js rawCites)
+  function criterionHtml(c, cr, raw) {
+    const cite = raw ? (_, t) => escapeHtml(t) : citeHtml;
     const src = (c.sources || []).find((s) => s.id === cr.source);
     const ex = Array.isArray(cr.exams) ? cr.exams.map((e) => e.toUpperCase()).join("·") : "";
     return `<div class="crit"><div class="crit-h">${escapeHtml(cr.name)} <span class="muted">${escapeHtml(cr.kind)}</span></div>`
-      + `<div class="dc-row"><span class="k">대상</span>${escapeHtml(cr.population)}</div>`
-      + `<div class="dc-row"><span class="k">내용</span>${escapeHtml(cr.statement)}</div>`
-      + (cr.exceptions ? `<div class="dc-row"><span class="k">예외</span>${escapeHtml(cr.exceptions)}</div>` : "")
+      + `<div class="dc-row"><span class="k">대상</span>${cite(c, cr.population)}</div>`
+      + `<div class="dc-row"><span class="k">내용</span>${cite(c, cr.statement)}</div>`
+      + (cr.exceptions ? `<div class="dc-row"><span class="k">예외</span>${cite(c, cr.exceptions)}</div>` : "")
       + `<div class="dc-row muted">${escapeHtml(cr.basis === "past_exam" ? "기출 근거" : "현행 권고")}${ex ? " · " + escapeHtml(ex) : ""}`
       + (src ? ` · ${escapeHtml(src.org)} ${escapeHtml(src.year)} · 확인 ${escapeHtml(src.checkedAt)}` : "") + `</div></div>`;
   }
@@ -1108,7 +1140,7 @@ const LEARN = (() => {
           chosenText: v.options[i], answerText: v.options[v.answer - 1], phase }, clock ? signalOf(clock.fields(t0)) : {}));
         const res = body.querySelector(".var-res");
         res.innerHTML = `<div class="verdict ${ok ? "ok" : "bad"}">${ok ? "맞았습니다" : "다릅니다"} · 정답 ${ALPHA[v.answer - 1]}</div>`
-          + `<div class="expl-item">${escapeHtml(v.explanation)}</div>`
+          + `<div class="expl-item">${citeHtml(c, v.explanation)}</div>`
           + (v.changed ? `<div class="learn-row"><span class="k">${v.flip ? "바뀐 단서 → 답이 바뀜" : "바뀐 겉모습 → 답은 그대로"}</span>${escapeHtml(v.changed)}</div>` : "")
           + `<div class="muted small">${phase === "delayed" ? "지연된 적용 확인으로 기록했습니다." : "즉시 확인으로 기록했습니다 — 다음 날 이후 다시 확인하면 재확인 완료가 될 수 있습니다."}</div>`;
         res.hidden = false;
@@ -1418,5 +1450,5 @@ const LEARN = (() => {
     syncLearning, learnSyncState, states, schedule, dueKeys, pickRetest, reviewSteps, load, concept, STATUS, flagsOf, setFlag,
     reportHtml, bindReport, suspectOf, REPORT_WHY,
     quizQuestion,
-    causePanel, suggestErrorCause, routeNextStudyByCause, changeHtml, readCount, markRead, wrongCases, quizOptions };
+    causePanel, suggestErrorCause, routeNextStudyByCause, changeHtml, nearConcepts, citeHtml, readCount, markRead, wrongCases, quizOptions };
 })();

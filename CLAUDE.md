@@ -31,13 +31,14 @@
 | 매일 하루 KMLE 문항 제작 | 월·수·금 05:00 | **글 16**(`weak_track.py plan --total 16` — 기본 10 · 약점 6) + 정리본 큐 조금. 하루 32의 **영상 16**은 아래 영상 루틴 | `prompts/routine_kmle.md`(얇음 → `/daily-run`) |
 | USMLE 콘텐츠 생성 | 화·목 05:00 | Step 1·2 각 6문항(과목마다 1개, 2026-11-03~) | `prompts/routine_usmle.md` |
 | 오답 정리본 06:00·18:00 | 매일 | 정리본 큐 전부(50분 예산, `[root]` 새 기초 정리본은 실행당 2개) → `[figure]` → `[restyle]` → `[gap]`. 쓴 정리본마다 `--suggest-links` 후보를 대조해 `roots` · 교차 `see_also` 채택, 게시 전 자기감사(`--audit` + 수치 · 미대조 · 일관성) | `prompts/routine_concepts.md` |
-| 3D 추론 마인드맵 주간 확장 | 일 07:00(프롬프트만 준비 — 루틴 등록은 사용자가) | 저장소 자료만으로 추론 마인드맵 1건(`/reasoning-map`) | `prompts/routine_reasoning.md` |
-| 구조화학 주간 확장 | 토 07:00(프롬프트만 준비 — 루틴 등록은 사용자가) | 뼈대 모듈 1개를 깊이 읽기로 또는 케이스 1건(`/structbio`) | `prompts/routine_structbio.md` |
+| 3D 추론 마인드맵 주간 확장 | 일 07:00(2026-12-22 등록) | 저장소 자료만으로 추론 마인드맵 1건(`/reasoning-map`) | `prompts/routine_reasoning.md` |
+| 구조화학 주간 확장 | 토 07:00(2026-12-22 등록) | 뼈대 모듈 1개를 깊이 읽기로 또는 케이스 1건(`/structbio`) | `prompts/routine_structbio.md` |
 | 오픈데이터 영상 반쪽 | 매일 05:00 | 월·수·금 국시형 영상 16 · 화·목 USMLE형 영상 6(따로 된 「영상 세트」 없음, 2026-11-29~) · 매일 심전도 3(🫀, 주말 포함) — exam-builder → MedKOS 내보내기 | exam-builder 저장소 |
 
 GitHub Actions: `books.yml`(학습서, cron 06:30 이지만 **실제 발화는 2시간 넘게 늦다** — 09-23·24 모두 08:50 무렵),
 `wrong-sync.yml`(오답 동기화), `drive-sync.yml`, `scrape-papers.yml`·`landmark-papers.yml`, `pages.yml`.
 `structbio-sync.yml`(구조 캐시 주간 재수집 — 수 21:00 UTC / 목 06:00 KST).
+`guideline-watch.yml`(월 10:30 KST — 등록된 지침 57갈래의 **새 판**을 PubMed 에서 찾고, 옛 판을 인용한 문항 · 정리본 목록을 라벨 `guideline-watch` 이슈 하나에 갱신. 새 후보가 처음 나온 주에만 댓글).
 `tests.yml`(2026-11-10) — **PR 마다 코드 시험**(books.yml 관문 묶음 + `test_question_design.py`·`test_state.py`·`indexer.py --check`). 실제 콘텐츠 전수 검사는 넣지 않는다.
 루틴 컨테이너는 **PubMed·doi.org·NCBI 를 막는다**(출처 원문 대조·PMID 찾기는 PC 세션이나 Actions 가 한다).
 
@@ -479,6 +480,14 @@ merge=medkos-state`) + `pipelines/merge_state.py`(union/최댓값)가 자동 병
   긴 용어가 글에 함께 있을 때만, 제목 끝의 발행 기관 이름은 뺀다. **글자가 겹친다는 사실만** 적는다(의미 판단 ✗ · 화면에도 그렇게 적는다 —
   틀린 연결은 없는 것보다 나쁘다). 정리본 화면 「관련 논문」 → `papers.html?id=` · 논문 카드 「관련 정리본」 → `index.html?concept=`.
   회귀: `python pipelines/test_related.py`.
+- **지침 새 판 추적(2026-12-22)** — `check_sources.py` 는 정리본 `sources` 의 정정 · 철회만 본다. 문항 속 인용과 **새 판의 출현**은
+  `pipelines/guideline_watch.py` + 등록부 `content/outline/guideline_watch.yaml`(기관 · 주제 · 확인된 최신 판 · PMID)이 본다.
+  `python pipelines/guideline_watch.py`(옛 판을 인용한 문항 · 정리본) · `--detect`(PubMed 새 후보) · `--id <갈래>` · `--check`(등록부 검사).
+  **코드는 정답이 바뀌는지 판정하지 않는다** — 새 판 원문과 대조해 고치거나, 바꿀 것이 없으면 그 갈래의 `reviewed` 에 `{ids, year, note}` 로 적는다
+  (더 새 판이 나오면 다시 뜬다). 원문을 안 읽고 `reviewed` · `changes` 를 적지 않는다. 2026-12-23 이후 만든 문항이 옛 판을 인용하면
+  `lint_questions.py` 가 WARN `guideline-outdated` 를 낸다. 루틴 컨테이너는 원문을 못 여니 **대조는 PC 세션 몫**이다.
+- **같은 주제 정리본(2026-12-22)** — 목표에 맞는 정리본이 없는 문항은 채점 화면이 `cn.<과>.<주제>` 가 같은 정리본을 「같은 주제 정리본」으로 연다
+  (`learn.js nearConcepts`, 저장하는 자료 없음). 문항 정보를 넘기지 않아 학습 기록이 섞이지 않는다. 큐에서는 여전히 빈칸으로 센다.
 - `MedKOS/content` 는 drive-sync 의 `rclone sync` 대상이라 거기엔 아무것도 두지 않는다(지워진다).
 - **학습서 판형(2026-09-18, 이전 PDF 요구보다 우선)**: 의학 내용만 싣는다 — 들어온 이유·오답 날짜·문항 번호·열람/복습 상태·
   스스로 묻기·변형 문제 안내·내부 ID·경로·사용법은 PDF 에서 빼고 앱·원본에 둔다(오답 혼동은 `pitfalls` 로 일반화).

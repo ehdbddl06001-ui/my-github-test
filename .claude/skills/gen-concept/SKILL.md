@@ -355,6 +355,7 @@ frontmatter
   논문·지침은 PubMed·기관 쪽에서 **실제로 열어 본 뒤** 서지와 쪽수를 적는다. 없는 출처·안 본 쪽수를 만들지 않는다.
 - 논문·지침에는 **`pmid` 를 붙인다**(DOI 만 두지 않는다 — 개정·철회 추적은 PMID 로 한다). 컨테이너가 PubMed 를 막아
   PMID 를 못 찾으면 DOI 만 두어도 된다(학습서 워크플로가 DOI 로 PMID 를 찾아 본다). 기억으로 적은 DOI 는 `checked` 에 그렇게 쓴다.
+- 지침을 인용하기 전에 `content/outline/guideline_watch.yaml` 의 `latest`(확인된 최신 판)와 `changes`(달라진 점)를 본다 — 옛 판을 새 근거처럼 쓰지 않는다.
 - 다른 나라·기관의 기준은 `criteria` 행을 나눠 쓰고 설명 없이 합치지 않는다(KMLE/USMLE 는 `exams` 로 구분).
 - `review_status: unreviewed` 로 둔다. 사람이 본 뒤에만 `reviewed`+`reviewed_by`+`review_note`.
 
