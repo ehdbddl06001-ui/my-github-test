@@ -5,12 +5,12 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5168,
+  "total": 5184,
   "byType": {
+   "kmle": 2192,
    "usmle": 366,
    "paper": 1110,
    "concept": 316,
-   "kmle": 2176,
    "imaging": 1094,
    "structbio": 11,
    "reasoning": 4,
@@ -19,21 +19,21 @@ window.MEDKOS_INDEX = {
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 410,
-   "Nephrology": 304,
-   "Infectious Disease": 278,
-   "Pediatrics": 272,
+   "Cardiology": 411,
+   "Nephrology": 306,
+   "Infectious Disease": 279,
+   "Pediatrics": 274,
    "순환기": 220,
-   "Obstetrics & Gynecology": 198,
-   "Neurology": 173,
-   "Psychiatry": 172,
+   "Obstetrics & Gynecology": 199,
+   "Neurology": 174,
+   "Psychiatry": 173,
    "Pathology": 171,
    "Rheumatology": 158,
-   "Endocrinology": 148,
+   "Endocrinology": 150,
+   "General Surgery": 148,
    "Hematology-Oncology": 148,
-   "General Surgery": 147,
    "Surgery": 147,
-   "Pulmonology": 145,
+   "Pulmonology": 146,
    "Gastroenterology": 144,
    "Orthopedics": 143,
    "Dermatology": 139,
@@ -67,9 +67,9 @@ window.MEDKOS_INDEX = {
    "약리": 22,
    "유전체학": 22,
    "이비인후과": 21,
+   "Medical Law": 20,
    "정신과": 20,
-   "Medical Law": 18,
-   "Preventive Medicine": 16,
+   "Preventive Medicine": 17,
    "영상의학": 14,
    "Emergency Medicine": 10,
    "Obstetrics and Gynecology": 8,
@@ -92,13 +92,321 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3611,
-   "medium": 1553,
+   "high": 3626,
+   "medium": 1554,
    "low": 4
   },
-  "tagCount": 5844
+  "tagCount": 5859
  },
  "docs": [
+  {
+   "id": "kmle-2026-2232",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-23",
+   "hash": "c84f8bbb",
+   "topic": "Preventive Medicine",
+   "subtopic": "How Many People Must Get a Ninety-percent Effective Vaccine to Stop a Virus One Case Passes to Six Others",
+   "tags": [
+    "herd-immunity",
+    "vaccination"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-23",
+   "path": "content/kmle/2026/kmle-2026-2232.md",
+   "snippet": "인구 50만 명의 도시에 새로운 호흡기 바이러스가 들어왔다. 이전에 이 바이러스에 걸리거나 백신을 맞은 사람은 없어 모든 주민이 감수성자이다. 유행 초기 역학조사에서 환자 한 명이 평균 6명에게 옮기는 것으로 추정되었고, 주민들은 고르게 섞여 접촉한다고 가정한다. 보건당국은 한 번 맞는 백신을 들여왔으며, 이 백신은 접종자의 90 %에서 감염과 전파를 완전히 막고 나머지 10 %에서는 효과가 없다. 백신 효과는 유행 기간에 줄",
+   "text": "Preventive Medicine How Many People Must Get a Ninety-percent Effective Vaccine to Stop a Virus One Case Passes to Six Others herd-immunity vaccination KMLE 2026 / Claude 인구 50만 명의 도시에 새로운 호흡기 바이러스가 들어왔다. 이전에 이 바이러스에 걸리거나 백신을 맞은 사람은 없어 모든 주민이 감수성자이다. 유행 초기 역학조사에서 환자 한 명이 평균 6명에게 옮기는 것으로 추정되었고, 주민들은 고르게 섞여 접촉한다고 가정한다. 보건당국은 한 번 맞는 백신을 들여왔으며, 이 백신은 접종자의 90 %에서 감염과 전파를 완전히 막고 나머지 10 %에서는 효과가 없다. 백신 효과는 유행 기간에 줄지 않는다. 다른 방역 조치 없이 백신으로 유행을 막으려면 전체 주민 중 적어도 몇 %가 접종해야 하는가? A. 17 % B. 60 % C. 75 % D. 83 % E. 93 % 집단면역 문턱은 1 − 1/6 = 83.3 %이다. 백신 효과가 90 %이므로 필요한 접종률은 83.3 ÷ 0.9 = 92.6 %, 즉 적어도 93 %이다."
+  },
+  {
+   "id": "kmle-2026-2231",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-23",
+   "hash": "3321ac3f",
+   "topic": "Medical Law",
+   "subtopic": "The Surgeon Named on a Signed Consent Form Falls Ill on the Morning of a Planned Gallbladder Operation",
+   "tags": [
+    "informed-consent",
+    "surgery"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-23",
+   "path": "content/kmle/2026/kmle-2026-2231.md",
+   "snippet": "47세 여자가 담낭절제술을 받으려고 병원에 입원하였다. 어제 외과 의사 갑이 진단명, 수술의 필요성과 방법, 합병증, 수술 전후 주의사항을 설명하였고, 환자는 주된 수술 의사가 갑으로 적힌 동의서에 서명하였다. 오늘 아침 갑이 급성 장염으로 수술할 수 없게 되어, 같은 과의 전문의 을이 전신마취 아래 수술을 맡기로 하였다. 수술 방법과 예정 시간은 바뀌지 않았다. 환자는 의식이 명료하고 병실에서 기다리고 있으며 응급수술이 필요",
+   "text": "Medical Law The Surgeon Named on a Signed Consent Form Falls Ill on the Morning of a Planned Gallbladder Operation informed-consent surgery KMLE 2026 / Claude 47세 여자가 담낭절제술을 받으려고 병원에 입원하였다. 어제 외과 의사 갑이 진단명, 수술의 필요성과 방법, 합병증, 수술 전후 주의사항을 설명하였고, 환자는 주된 수술 의사가 갑으로 적힌 동의서에 서명하였다. 오늘 아침 갑이 급성 장염으로 수술할 수 없게 되어, 같은 과의 전문의 을이 전신마취 아래 수술을 맡기로 하였다. 수술 방법과 예정 시간은 바뀌지 않았다. 환자는 의식이 명료하고 병실에서 기다리고 있으며 응급수술이 필요한 상태는 아니다. 「의료법」에 따라 이 변경에 대해 해야 할 조치는? A. 진료기록부에 변경 기재 B. 보호자에게 전화 설명 C. 관할 보건소장에게 신고 D. 의료기관장의 서면 승인 E. 환자에게 서면으로 알림 의료법 제24조의2는 동의받은 수술의 방법·내용이나 주된 의사가 바뀌면 변경 사유와 내용을 환자에게 서면으로 알리게 한다."
+  },
+  {
+   "id": "kmle-2026-2230",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-23",
+   "hash": "527541ec",
+   "topic": "Medical Law",
+   "subtopic": "A Private Clinic That Gave a Government-funded Shot to a Two-year-old and Must Send In the Record",
+   "tags": [
+    "immunization",
+    "reporting"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-23",
+   "path": "content/kmle/2026/kmle-2026-2230.md",
+   "snippet": "소아청소년과 의원을 운영하는 의사가 관할 지방자치단체와 예방접종 업무 위탁계약을 맺고 국가예방접종을 하고 있다. 오늘 24개월 남아에게 필수예방접종인 일본뇌염 백신을 접종하였다. 접종 전 예진에서 열이나 급성 질환은 없었고, 접종 뒤 30분 동안 지켜보았으나 이상반응은 없었다. 의사는 보호자에게 접종 뒤 주의사항을 설명하고 접종 내용을 진료기록에 적었다. 「감염병의 예방 및 관리에 관한 법률」에 따라 이 의사가 예방접종 실시 ",
+   "text": "Medical Law A Private Clinic That Gave a Government-funded Shot to a Two-year-old and Must Send In the Record immunization reporting KMLE 2026 / Claude 소아청소년과 의원을 운영하는 의사가 관할 지방자치단체와 예방접종 업무 위탁계약을 맺고 국가예방접종을 하고 있다. 오늘 24개월 남아에게 필수예방접종인 일본뇌염 백신을 접종하였다. 접종 전 예진에서 열이나 급성 질환은 없었고, 접종 뒤 30분 동안 지켜보았으나 이상반응은 없었다. 의사는 보호자에게 접종 뒤 주의사항을 설명하고 접종 내용을 진료기록에 적었다. 「감염병의 예방 및 관리에 관한 법률」에 따라 이 의사가 예방접종 실시 기록을 보고해야 하는 상대는? A. 관할 보건소장 B. 관할 시장·군수·구청장 C. 시·도지사 D. 질병관리청장 E. 국민건강보험공단 이사장 지방자치단체장이 아닌 사람이 법에 따른 예방접종을 하면 관할 특별자치시장·특별자치도지사 또는 시장·군수·구청장에게 보고해야 한다."
+  },
+  {
+   "id": "kmle-2026-2229",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-23",
+   "hash": "235b4104",
+   "topic": "General Surgery",
+   "subtopic": "A Day of Crampy Belly Pain and Green Vomit in a Man in His Mid-fifties Who Had an Open Operation Eight Years Ago",
+   "tags": [
+    "small-bowel-obstruction",
+    "adhesion"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-23",
+   "path": "content/kmle/2026/kmle-2026-2229.md",
+   "snippet": "55세 남자가 하루 전부터 배꼽 둘레가 쥐어짜듯 아프고 초록색 물을 네 번 토해 병원에 왔다. 어제 아침에 마지막으로 대변을 보았고 방귀는 오늘 아침에도 조금 나왔다. 8년 전 천공성 충수염으로 개복수술을 받았고 그 뒤 비슷한 증상은 없었다. 고혈압 약을 먹고 있다. 혀가 말라 있다. 배는 불룩하고 장음이 항진되어 있으며, 전체적으로 가볍게 눌러 아프지만 반발통과 근육 강직은 없다. 사타구니에 만져지는 덩이는 없고 직장수지검사",
+   "text": "General Surgery A Day of Crampy Belly Pain and Green Vomit in a Man in His Mid-fifties Who Had an Open Operation Eight Years Ago small-bowel-obstruction adhesion KMLE 2026 / Claude 55세 남자가 하루 전부터 배꼽 둘레가 쥐어짜듯 아프고 초록색 물을 네 번 토해 병원에 왔다. 어제 아침에 마지막으로 대변을 보았고 방귀는 오늘 아침에도 조금 나왔다. 8년 전 천공성 충수염으로 개복수술을 받았고 그 뒤 비슷한 증상은 없었다. 고혈압 약을 먹고 있다. 혀가 말라 있다. 배는 불룩하고 장음이 항진되어 있으며, 전체적으로 가볍게 눌러 아프지만 반발통과 근육 강직은 없다. 사타구니에 만져지는 덩이는 없고 직장수지검사는 정상이다. 복부 CT에서 소장이 3.8 cm까지 늘어나 있고 우하복부에서 지름이 갑자기 줄며, 그 아래 장에도 공기와 액체가 조금 있다. 장벽은 고르게 조영되고 고리 모양으로 막힌 장이나 장간막 부종, 복수는 없다. 첫 치료로 가장 적절한 것은? A. 개복 유착박리술 B. 복강경 유착박리술 C. 네오스티그민 정맥주사 D. 비위관 감압과 정맥 수액 E. 대장내시경 감압술 유착성 소장폐색이지만 복막염이나 교액의 소견이 없다. 금식하고 비위관으로 감압하며 수액과 전해질을 보충하는 보존치료를 먼저 한다."
+  },
+  {
+   "id": "kmle-2026-2228",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-23",
+   "hash": "50770636",
+   "topic": "Obstetrics & Gynecology",
+   "subtopic": "Rapid Belly Swelling and Little Urine Six Days after an Egg-retrieval Injection in a Woman in Her Late Twenties",
+   "tags": [
+    "ohss",
+    "ivf",
+    "ascites"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-23",
+   "path": "content/kmle/2026/kmle-2026-2228.md",
+   "snippet": "29세 여자가 이틀 전부터 배가 빠르게 불러 오고 숨이 차서 병원에 왔다. 다낭난소증후군으로 체외수정을 준비하며 성선자극호르몬 주사를 맞았고, 6일 전 사람융모성선자극호르몬 주사를 맞은 뒤 난자 24개를 채취하였다. 어제부터 소변이 종이컵 한 컵 정도로 줄었고 체중이 사흘 동안 4 kg 늘었다. 질출혈이나 갑작스러운 한쪽 골반 통증은 없다. 간질환이나 신장질환을 앓은 적이 없다. 배는 팽팽하고 이동 탁음이 있으나 반발통은 없다",
+   "text": "Obstetrics & Gynecology Rapid Belly Swelling and Little Urine Six Days after an Egg-retrieval Injection in a Woman in Her Late Twenties ohss ivf ascites KMLE 2026 / Claude 29세 여자가 이틀 전부터 배가 빠르게 불러 오고 숨이 차서 병원에 왔다. 다낭난소증후군으로 체외수정을 준비하며 성선자극호르몬 주사를 맞았고, 6일 전 사람융모성선자극호르몬 주사를 맞은 뒤 난자 24개를 채취하였다. 어제부터 소변이 종이컵 한 컵 정도로 줄었고 체중이 사흘 동안 4 kg 늘었다. 질출혈이나 갑작스러운 한쪽 골반 통증은 없다. 간질환이나 신장질환을 앓은 적이 없다. 배는 팽팽하고 이동 탁음이 있으나 반발통은 없다. 양쪽 폐 아래에서 호흡음이 줄었고 눈꺼풀 결막은 창백하지 않다. 초음파에서 양쪽 난소가 11 cm로 커져 여러 개의 낭이 보이고 복수가 많다. 소변 단백은 음성이다. 복수가 생긴 주된 기전은? A. 문맥압 상승 B. 간의 알부민 합성 감소 C. 난소 낭 파열에 의한 출혈 D. 모세혈관 투과성 증가 E. 신장의 나트륨 배설 장애 난소과자극증후군이다. hCG 자극으로 난소에서 혈관내피성장인자가 늘어 모세혈관 투과성이 높아지고, 혈장이 복강과 흉강으로 새어 혈액이 농축된다."
+  },
+  {
+   "id": "kmle-2026-2227",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-23",
+   "hash": "e9671260",
+   "topic": "Pediatrics",
+   "subtopic": "Two Days of Refusing to Stand with a Hip Held Bent in a Five-year-old Boy a Week after a Cold",
+   "tags": [
+    "hip-pain",
+    "arthritis"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-23",
+   "path": "content/kmle/2026/kmle-2026-2227.md",
+   "snippet": "5세 남아가 이틀 전부터 오른쪽 다리를 아파하며 오늘은 서지도 못해 병원에 왔다. 일주일 전 콧물과 기침이 있었으나 좋아졌다. 어제부터 열이 났고 이부프로펜을 먹여도 몇 시간 뒤 다시 올랐다. 넘어지거나 다친 적은 없고 진드기에 물린 적도 없다. 예방접종은 일정대로 받았다. 아이는 힘들어 보이며 오른쪽 고관절을 굽히고 벌려 바깥으로 돌린 채 누워 있다. 고관절을 조금만 안으로 돌려도 심하게 운다. 무릎과 발목은 붓지 않았고 피",
+   "text": "Pediatrics Two Days of Refusing to Stand with a Hip Held Bent in a Five-year-old Boy a Week after a Cold hip-pain arthritis KMLE 2026 / Claude 5세 남아가 이틀 전부터 오른쪽 다리를 아파하며 오늘은 서지도 못해 병원에 왔다. 일주일 전 콧물과 기침이 있었으나 좋아졌다. 어제부터 열이 났고 이부프로펜을 먹여도 몇 시간 뒤 다시 올랐다. 넘어지거나 다친 적은 없고 진드기에 물린 적도 없다. 예방접종은 일정대로 받았다. 아이는 힘들어 보이며 오른쪽 고관절을 굽히고 벌려 바깥으로 돌린 채 누워 있다. 고관절을 조금만 안으로 돌려도 심하게 운다. 무릎과 발목은 붓지 않았고 피부 발진은 없다. 심음은 정상이고 배는 부드럽다. 골반 X선에서 뼈 이상은 없으며, 초음파에서 오른쪽 고관절 안에 액체가 고여 있다. 고관절 통증의 원인으로 가장 가능성이 높은 것은? A. 화농관절염 B. 일과성 활막염 C. 레그 칼베 페르테스병 D. 대퇴골두골단분리증 E. 소아특발관절염 고열, 체중 부하 불능, 백혈구와 적혈구침강속도 상승이 모두 있어 화농관절염의 가능성이 가장 높다. 관절천자로 확인하고 배농과 항생제 치료를 서두른다."
+  },
+  {
+   "id": "kmle-2026-2226",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-23",
+   "hash": "ea5d4981",
+   "topic": "Pediatrics",
+   "subtopic": "Constant Drooling and a Feeding Tube That Stops at Ten Centimeters in a Term Newborn Girl a Few Hours Old",
+   "tags": [
+    "esophageal-atresia",
+    "neonatal-surgery"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-23",
+   "path": "content/kmle/2026/kmle-2026-2226.md",
+   "snippet": "재태 38주에 2,900 g으로 태어난 여아가 생후 6시간에 침을 계속 흘리고 첫 수유 때 기침하며 입술이 파래져 신생아중환자실로 왔다. 산전 초음파에서 양수가 많았다. 입으로 넣은 영양관이 10 cm에서 더 들어가지 않았고, 흉부 X선에서 관 끝이 위쪽 식도에 말려 있으며 위와 장에 공기가 차 있다. 위쪽 주머니와 기관분기부 사이는 한 척추체 높이이다. 상체를 세우고 위쪽 주머니를 계속 흡인하자 산소 없이 산소포화도 97 %",
+   "text": "Pediatrics Constant Drooling and a Feeding Tube That Stops at Ten Centimeters in a Term Newborn Girl a Few Hours Old esophageal-atresia neonatal-surgery KMLE 2026 / Claude 재태 38주에 2,900 g으로 태어난 여아가 생후 6시간에 침을 계속 흘리고 첫 수유 때 기침하며 입술이 파래져 신생아중환자실로 왔다. 산전 초음파에서 양수가 많았다. 입으로 넣은 영양관이 10 cm에서 더 들어가지 않았고, 흉부 X선에서 관 끝이 위쪽 식도에 말려 있으며 위와 장에 공기가 차 있다. 위쪽 주머니와 기관분기부 사이는 한 척추체 높이이다. 상체를 세우고 위쪽 주머니를 계속 흡인하자 산소 없이 산소포화도 97 %를 유지한다. 폐렴 음영은 없고 심장초음파에서 심장 기형은 없으며 대동맥궁은 왼쪽에 있다. 항문은 정상 위치이고 신장 초음파도 정상이다. 수액과 예방적 항생제를 시작하였고 상태는 안정적이다. 가장 적절한 수술은? A. 위루관 설치술 B. 기관식도루 결찰과 식도문합술 C. 위저부주름술 D. 식도 풍선확장술 E. 대장을 이용한 식도대치술 원위부 기관식도루를 동반한 식도폐쇄이며 간격이 짧고 상태가 안정적이다. 기관식도루를 결찰하고 식도를 일차 문합한다."
+  },
+  {
+   "id": "kmle-2026-2225",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-23",
+   "hash": "c8e2baae",
+   "topic": "Psychiatry",
+   "subtopic": "Ten Days of Little Sleep, Racing Speech and Heavy Spending in a Man in His Early Fifties with Chronic Kidney and Liver Disease",
+   "tags": [
+    "bipolar",
+    "mania"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-23",
+   "path": "content/kmle/2026/kmle-2026-2225.md",
+   "snippet": "52세 남자가 열흘 전부터 하루 두세 시간만 자고도 피곤해하지 않는다며 가족과 함께 병원에 왔다. 쉬지 않고 말하고 새 사업을 한다며 이틀 만에 3천만 원을 썼으며, 말리는 가족에게 화를 낸다. 스물여덟 살에도 비슷한 일로 입원한 적이 있고 지금은 정신과 약을 먹지 않는다. 술과 불법 약물은 사용하지 않는다. 다낭신으로 추적 중이며, 만성 B형간염에 의한 대상성 간경변증도 있다. 진찰에서 떨림이나 발열은 없고 시간과 장소를 정",
+   "text": "Psychiatry Ten Days of Little Sleep, Racing Speech and Heavy Spending in a Man in His Early Fifties with Chronic Kidney and Liver Disease bipolar mania KMLE 2026 / Claude 52세 남자가 열흘 전부터 하루 두세 시간만 자고도 피곤해하지 않는다며 가족과 함께 병원에 왔다. 쉬지 않고 말하고 새 사업을 한다며 이틀 만에 3천만 원을 썼으며, 말리는 가족에게 화를 낸다. 스물여덟 살에도 비슷한 일로 입원한 적이 있고 지금은 정신과 약을 먹지 않는다. 술과 불법 약물은 사용하지 않는다. 다낭신으로 추적 중이며, 만성 B형간염에 의한 대상성 간경변증도 있다. 진찰에서 떨림이나 발열은 없고 시간과 장소를 정확히 말한다. 생각이 빠르게 이어지고 자신이 특별한 능력을 받았다고 말하나 환청은 없다. 자살 생각은 없다. 갑상선기능과 공복혈당, 심전도의 QTc 간격은 정상이다. 급성기 약물치료로 가장 적절한 것은? A. 리튬 B. 발프로산 C. 라모트리진 D. 에스시탈로프람 E. 올란자핀 급성 조증이다. 신장기능 저하로 리튬을, 간경변증과 혈소판 감소로 발프로산을 피해야 하므로 올란자핀이 적절하며 간기능과 대사 지표를 추적한다."
+  },
+  {
+   "id": "kmle-2026-2224",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-23",
+   "hash": "9845ff39",
+   "topic": "Neurology",
+   "subtopic": "Two Weeks of Unstoppable Hiccups Followed a Month Later by Weak Legs and Trouble Passing Urine in a Woman in Her Mid-thirties",
+   "tags": [
+    "nmosd",
+    "myelitis"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-23",
+   "path": "content/kmle/2026/kmle-2026-2224.md",
+   "snippet": "36세 여자가 4일 전부터 양쪽 다리에 힘이 빠지고 어제부터 소변을 볼 수 없어 병원에 왔다. 6주 전에는 멈추지 않는 딸꾹질과 구토가 2주 동안 이어졌고, 위내시경은 정상이었으며 저절로 좋아졌다. 최근 예방접종이나 감염은 없었다. 갑상선염으로 레보티록신을 먹고 있다. 의식은 명료하고 시력은 양쪽 1.0이며 눈 움직임은 정상이다. 양쪽 다리 근력은 3등급이고 무릎반사가 항진되어 있으며 젖꼭지 높이 아래로 모든 감각이 줄었다. ",
+   "text": "Neurology Two Weeks of Unstoppable Hiccups Followed a Month Later by Weak Legs and Trouble Passing Urine in a Woman in Her Mid-thirties nmosd myelitis KMLE 2026 / Claude 36세 여자가 4일 전부터 양쪽 다리에 힘이 빠지고 어제부터 소변을 볼 수 없어 병원에 왔다. 6주 전에는 멈추지 않는 딸꾹질과 구토가 2주 동안 이어졌고, 위내시경은 정상이었으며 저절로 좋아졌다. 최근 예방접종이나 감염은 없었다. 갑상선염으로 레보티록신을 먹고 있다. 의식은 명료하고 시력은 양쪽 1.0이며 눈 움직임은 정상이다. 양쪽 다리 근력은 3등급이고 무릎반사가 항진되어 있으며 젖꼭지 높이 아래로 모든 감각이 줄었다. 허리 통증이나 척추 압통은 없다. 척추 MRI T2 강조영상에서 제1~6흉추 높이의 척수 중심부가 이어서 밝고 부어 있으며 조영증강된다. 뇌 MRI에서는 연수 뒤쪽에만 작은 병변이 있고 뇌실 주위와 뇌들보는 정상이다. 뇌척수액에서 올리고클론띠는 없다. 가장 가능성이 높은 진단은? A. 다발경화증 B. 시신경척수염범주질환 C. 척수경색 D. 급성파종성뇌척수염 E. 척수 경막동정맥루 맨아래구역 증후군에 이어 종축으로 긴 횡단척수염이 생겼다. 시신경염이 없더라도 시신경척수염범주질환이 가장 가능성이 높으며 아쿠아포린 4 항체로 확인한다."
+  },
+  {
+   "id": "kmle-2026-2223",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-23",
+   "hash": "cfaf8c94",
+   "topic": "Infectious Disease",
+   "subtopic": "A Question from a Resident Who Placed a Breathing Tube without a Mask in a Feverish Student with Purple Skin Spots",
+   "tags": [
+    "meningococcus",
+    "chemoprophylaxis"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-23",
+   "path": "content/kmle/2026/kmle-2026-2223.md",
+   "snippet": "29세 여자 전공의가 감염관리실에 상담하러 왔다. 어제 응급실에서 고열과 의식 저하, 다리의 자색 반점으로 온 20세 대학생을 진료하며 마스크 없이 기관내삽관을 했고, 삽관 중 환자의 기도 분비물이 얼굴에 튀었다. 오늘 그 환자의 뇌척수액 그람염색에서 그람음성 쌍알균이 보였다고 연락받았다. 환자는 삽관이 끝난 뒤 세프트리악손을 처음 맞았다. 전공의는 열, 두통, 목 뻣뻣함, 발진이 없다. 건강하며 먹는 약이 없고 임신 중이 아",
+   "text": "Infectious Disease A Question from a Resident Who Placed a Breathing Tube without a Mask in a Feverish Student with Purple Skin Spots meningococcus chemoprophylaxis KMLE 2026 / Claude 29세 여자 전공의가 감염관리실에 상담하러 왔다. 어제 응급실에서 고열과 의식 저하, 다리의 자색 반점으로 온 20세 대학생을 진료하며 마스크 없이 기관내삽관을 했고, 삽관 중 환자의 기도 분비물이 얼굴에 튀었다. 오늘 그 환자의 뇌척수액 그람염색에서 그람음성 쌍알균이 보였다고 연락받았다. 환자는 삽관이 끝난 뒤 세프트리악손을 처음 맞았다. 전공의는 열, 두통, 목 뻣뻣함, 발진이 없다. 건강하며 먹는 약이 없고 임신 중이 아니며 약물 알레르기도 없다. 대학 입학 때 수막구균 4가 단백결합백신을 한 번 맞았다. 진찰에서 의식은 명료하고 목은 부드럽게 굽혀지며 피부 병변은 없다. 이 전공의에게 지금 할 조치로 가장 적절한 것은? A. 10일간 증상 관찰 B. 수막구균 백신 추가 접종 C. 시프로플록사신 1회 복용 D. 격리와 혈액배양 E. 페니실린 V 10일 복용 침습 수막구균 감염 환자의 기도 분비물에 직접 노출되었다. 백신 병력과 관계없이 빨리 예방적 항생제를 써야 하며, 금기가 없어 시프로플록사신 1회가 적절하다."
+  },
+  {
+   "id": "kmle-2026-2222",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-23",
+   "hash": "c5cabf49",
+   "topic": "Endocrinology",
+   "subtopic": "Two Months of Thigh Weakness, Weight Loss and Darkening Skin in a Man in His Late Fifties with a Tiny Spot on Pituitary MRI",
+   "tags": [
+    "cushing",
+    "acth",
+    "hypokalemia"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-23",
+   "path": "content/kmle/2026/kmle-2026-2222.md",
+   "snippet": "58세 남자가 두 달 전부터 의자에서 일어나기 힘들어 병원에 왔다. 같은 기간 체중이 6 kg 줄었고 얼굴과 손등이 검어졌다. 이전에 없던 고혈압과 당뇨병이 한 달 전 진단되었다. 35갑년 흡연자이다. 스테로이드 약이나 주사, 한약, 연고를 쓴 적은 없다. 두통과 시야장애는 없다. 진찰에서 양쪽 넓적다리 근력이 떨어져 있고 발목이 부어 있으며 배의 자색 선조는 없다. 24시간 소변 유리 코르티솔은 정상 상한의 9배였다. 고용량",
+   "text": "Endocrinology Two Months of Thigh Weakness, Weight Loss and Darkening Skin in a Man in His Late Fifties with a Tiny Spot on Pituitary MRI cushing acth hypokalemia KMLE 2026 / Claude 58세 남자가 두 달 전부터 의자에서 일어나기 힘들어 병원에 왔다. 같은 기간 체중이 6 kg 줄었고 얼굴과 손등이 검어졌다. 이전에 없던 고혈압과 당뇨병이 한 달 전 진단되었다. 35갑년 흡연자이다. 스테로이드 약이나 주사, 한약, 연고를 쓴 적은 없다. 두통과 시야장애는 없다. 진찰에서 양쪽 넓적다리 근력이 떨어져 있고 발목이 부어 있으며 배의 자색 선조는 없다. 24시간 소변 유리 코르티솔은 정상 상한의 9배였다. 고용량(8 mg) 덱사메타손을 준 다음 날에도 혈청 코르티솔은 거의 줄지 않았다. 뇌하수체 MRI에서 3 mm의 조영 결손이 보인다. 양측 하추체정맥동 채혈에서 부신피질자극호르몬의 중심 말초 비는 기저 1.2, 자극 뒤 1.4였다. 가장 가능성이 높은 진단은? A. 쿠싱병 B. 부신피질선종 C. 이소성 ACTH 증후군 D. 외인성 글루코코르티코이드 투여 E. 양측 부신 거대결절증식 ACTH 의존성 쿠싱증후군이면서 하추체정맥동 채혈의 중심 말초 비가 낮으므로 이소성 ACTH 증후군이다. 뇌하수체의 3 mm 병변은 원인이라는 근거가 없다."
+  },
+  {
+   "id": "kmle-2026-2221",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-23",
+   "hash": "fcf6f746",
+   "topic": "Endocrinology",
+   "subtopic": "A First Needle Test Reported as Uncertain for a Two-centimeter Neck Lump in a Woman in Her Early Forties",
+   "tags": [
+    "thyroid-nodule",
+    "cytology"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "medium",
+   "date": "2026-12-23",
+   "path": "content/kmle/2026/kmle-2026-2221.md",
+   "snippet": "42세 여자가 건강검진에서 발견된 왼쪽 갑상선 결절의 검사 결과를 들으러 왔다. 석 달 전 받은 초음파에서 2.1 cm의 고형 저에코 결절이 있었고 가장자리는 매끈하며 미세석회화는 없었다. 이때 처음 시행한 세침흡인세포검사는 세포 수가 충분했으나 「비정형 세포(atypia of undetermined significance), 베데스다 범주 III」으로 보고되었다. 목소리 변화, 삼킴곤란, 목의 압박감은 없다. 갑상선암 가족력",
+   "text": "Endocrinology A First Needle Test Reported as Uncertain for a Two-centimeter Neck Lump in a Woman in Her Early Forties thyroid-nodule cytology KMLE 2026 / Claude 42세 여자가 건강검진에서 발견된 왼쪽 갑상선 결절의 검사 결과를 들으러 왔다. 석 달 전 받은 초음파에서 2.1 cm의 고형 저에코 결절이 있었고 가장자리는 매끈하며 미세석회화는 없었다. 이때 처음 시행한 세침흡인세포검사는 세포 수가 충분했으나 「비정형 세포(atypia of undetermined significance), 베데스다 범주 III」으로 보고되었다. 목소리 변화, 삼킴곤란, 목의 압박감은 없다. 갑상선암 가족력과 어릴 때 목에 방사선을 쬔 적이 없다. 진찰에서 결절은 단단하지 않고 삼킬 때 함께 움직이며 만져지는 목 림프절은 없다. 오늘 다시 본 초음파에서도 크기와 모양이 같고 림프절은 정상이다. 갑상선자극호르몬은 2.1 mIU/L(참고치 0.4~4.0)이다. 분자표지자 검사는 이용할 수 없고, 환자는 수술이 꼭 필요한지 묻는다. 다음 처치로 가장 적절한 것은? A. 왼쪽 갑상선엽절제술 B. 갑상선전절제술 C. 1년 뒤 초음파 D. 세침흡인세포검사 반복 E. 갑상선 스캔 첫 세침흡인에서 베데스다 III가 나왔고 고위험 소견이 없다. 세침흡인세포검사를 반복해 다시 분류한 뒤 수술이나 추적을 정한다."
+  },
+  {
+   "id": "kmle-2026-2220",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-23",
+   "hash": "e0c58fe6",
+   "topic": "Nephrology",
+   "subtopic": "Sudden Constant Left Flank Pain with Slight Blood in the Urine in a Man in His Late Sixties Who Has Noticed an Irregular Pulse",
+   "tags": [
+    "renal-infarction",
+    "ecg",
+    "embolism"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-23",
+   "path": "content/kmle/2026/kmle-2026-2220.md",
+   "snippet": "68세 남자가 5시간 전 갑자기 시작된 왼쪽 옆구리 통증으로 응급실에 왔다. 통증은 파도처럼 오르내리지 않고 계속 심하며 구역질이 두 번 있었다. 몇 달 전부터 가끔 맥이 고르지 않다고 느꼈으나 진료를 받지 않았다. 고혈압으로 암로디핀을 먹고 있고 요로결석을 앓은 적은 없다. 배뇨통이나 빈뇨는 없다. 왼쪽 갈비척추각을 두드리면 아프지만 배는 부드럽고 반발통이 없다. 양쪽 다리 맥박은 대칭으로 만져진다. 침상 초음파에서 양쪽 신",
+   "text": "Nephrology Sudden Constant Left Flank Pain with Slight Blood in the Urine in a Man in His Late Sixties Who Has Noticed an Irregular Pulse renal-infarction ecg embolism KMLE 2026 / Claude 68세 남자가 5시간 전 갑자기 시작된 왼쪽 옆구리 통증으로 응급실에 왔다. 통증은 파도처럼 오르내리지 않고 계속 심하며 구역질이 두 번 있었다. 몇 달 전부터 가끔 맥이 고르지 않다고 느꼈으나 진료를 받지 않았다. 고혈압으로 암로디핀을 먹고 있고 요로결석을 앓은 적은 없다. 배뇨통이나 빈뇨는 없다. 왼쪽 갈비척추각을 두드리면 아프지만 배는 부드럽고 반발통이 없다. 양쪽 다리 맥박은 대칭으로 만져진다. 침상 초음파에서 양쪽 신우가 늘어나 있지 않고 복부 대동맥 지름은 정상이다. 응급실에서 기록한 심전도는 그림과 같다. 진단을 위해 다음으로 시행할 검사는? A. 조영증강 복부 CT B. 비조영 복부 CT C. 신장 도플러 초음파 D. 정맥신우조영술 E. DMSA 신장 스캔 항응고 치료를 받지 않은 심방세동 환자의 색전성 신장경색이 의심된다. LDH가 크게 높고 수신증이 없으므로 조영증강 복부 CT로 쐐기 모양 관류 결손을 확인한다."
+  },
+  {
+   "id": "kmle-2026-2219",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-23",
+   "hash": "5f7ff175",
+   "topic": "Nephrology",
+   "subtopic": "Persistent Protein in the Urine Six Months into Treatment in a Man in His Mid-forties with Severe Obesity and Enlarged Filters on Biopsy",
+   "tags": [
+    "proteinuria",
+    "sglt2",
+    "ckd"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-23",
+   "path": "content/kmle/2026/kmle-2026-2219.md",
+   "snippet": "46세 남자가 단백뇨로 추적 진료를 받으러 왔다. 7개월 전 신장 조직검사에서 사구체가 커져 있고 일부에서 문 주위 분절 경화가 보였으며, 발돌기 소실은 일부에만 있었다. 체질량지수 36 kg/m²의 비만과 관련된 변화로 진단되었다. 라미프릴을 최대 용량인 하루 10 mg까지 올려 6개월째 빠짐없이 먹고 있고, 저염식을 하며 체중을 4 kg 줄였다. 당뇨병은 없고 요로감염을 앓은 적도 없다. 기침이나 어지럼은 없다. 진찰에서 ",
+   "text": "Nephrology Persistent Protein in the Urine Six Months into Treatment in a Man in His Mid-forties with Severe Obesity and Enlarged Filters on Biopsy proteinuria sglt2 ckd KMLE 2026 / Claude 46세 남자가 단백뇨로 추적 진료를 받으러 왔다. 7개월 전 신장 조직검사에서 사구체가 커져 있고 일부에서 문 주위 분절 경화가 보였으며, 발돌기 소실은 일부에만 있었다. 체질량지수 36 kg/m²의 비만과 관련된 변화로 진단되었다. 라미프릴을 최대 용량인 하루 10 mg까지 올려 6개월째 빠짐없이 먹고 있고, 저염식을 하며 체중을 4 kg 줄였다. 당뇨병은 없고 요로감염을 앓은 적도 없다. 기침이나 어지럼은 없다. 진찰에서 다리 부종은 없고 심음과 호흡음은 정상이다. 비스테로이드소염제나 한약은 먹지 않는다. 소변 침사에서 적혈구원주는 없다. 이번에 추가할 약물로 가장 적절한 것은? A. 로사르탄 B. 다파글리플로진 C. 프레드니솔론 D. 알리스키렌 E. 사이클로스포린 최대 용량의 ACE 억제제에도 단백뇨가 지속되는 만성콩팥병이다. eGFR이 20 이상이므로 당뇨병이 없어도 SGLT2 억제제인 다파글리플로진을 추가한다."
+  },
+  {
+   "id": "kmle-2026-2218",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-23",
+   "hash": "e7a3ae08",
+   "topic": "Pulmonology",
+   "subtopic": "Six Weeks of Cough and a Mass Next to the Right Hilum in a Heavy Smoker in His Early Sixties Who Still Works Full Time",
+   "tags": [
+    "lung-cancer",
+    "small-cell"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-23",
+   "path": "content/kmle/2026/kmle-2026-2218.md",
+   "snippet": "62세 남자가 6주 전부터 기침이 심해져 병원에 왔다. 40갑년 흡연자이며 두 달 동안 체중이 3 kg 줄었다. 평소처럼 하루 종일 일하고 계단도 쉬지 않고 오른다. 두통이나 뼈 통증은 없다. 의식은 명료하고 신경학적 진찰은 정상이며 빗장뼈 위에서 만져지는 림프절은 없다. 흉부 CT에서 우측 폐문에 붙은 4.5 cm 종괴와 우측 기관주위 및 기관분기부 아래 림프절 비대가 보인다. 기관지내시경 조직검사에서 세포질이 적고 핵소체가",
+   "text": "Pulmonology Six Weeks of Cough and a Mass Next to the Right Hilum in a Heavy Smoker in His Early Sixties Who Still Works Full Time lung-cancer small-cell KMLE 2026 / Claude 62세 남자가 6주 전부터 기침이 심해져 병원에 왔다. 40갑년 흡연자이며 두 달 동안 체중이 3 kg 줄었다. 평소처럼 하루 종일 일하고 계단도 쉬지 않고 오른다. 두통이나 뼈 통증은 없다. 의식은 명료하고 신경학적 진찰은 정상이며 빗장뼈 위에서 만져지는 림프절은 없다. 흉부 CT에서 우측 폐문에 붙은 4.5 cm 종괴와 우측 기관주위 및 기관분기부 아래 림프절 비대가 보인다. 기관지내시경 조직검사에서 세포질이 적고 핵소체가 뚜렷하지 않은 작은 세포가 빽빽하게 모여 있으며 시냅토피신과 CD56에 양성이다. 뇌 MRI는 정상이고 PET CT에서 우측 폐문과 종격동 밖의 섭취 증가는 없다. 혈액검사에서 나트륨, 간기능, 신장기능은 정상이고 폐기능은 1초간 노력성 호기량이 예측치의 82 %이다. 가장 적절한 치료는? A. 우상엽 절제술 B. 정위체부방사선치료 C. 동시 항암화학방사선치료 D. 면역항암제 병합 항암화학요법 E. 표피성장인자수용체 표적치료 종격동 림프절을 침범한 제한병기 소세포폐암이다. 수행능력과 장기 기능이 좋아 시스플라틴·에토포시드와 흉부 방사선을 동시에 시행한다."
+  },
+  {
+   "id": "kmle-2026-2217",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-23",
+   "hash": "616dc33d",
+   "topic": "Cardiology",
+   "subtopic": "Sudden Night-time Breathlessness with Crackles in Both Lungs in a Woman in Her Mid-sixties with Long-standing High Blood Pressure",
+   "tags": [
+    "heart-failure",
+    "pulmonary-edema"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-23",
+   "path": "content/kmle/2026/kmle-2026-2217.md",
+   "snippet": "66세 여자가 새벽에 갑자기 숨이 차서 앉은 채로 응급실에 왔다. 한 달 전부터 계단을 오르면 숨이 찼고 베개를 두 개 베고 잤다. 가슴 통증이나 식은땀은 없었다. 15년 전부터 고혈압 약을 먹었으나 최근 두 달은 먹지 않았다. 담배는 피우지 않는다. 산소포화도는 대기에서 88 %였다. 목정맥이 확장되어 있고 양쪽 폐 아래쪽 절반에서 거품소리가 들린다. 심잡음은 뚜렷하지 않고, 양쪽 발목이 눌리며 종아리 둘레는 같다. 심전도는",
+   "text": "Cardiology Sudden Night-time Breathlessness with Crackles in Both Lungs in a Woman in Her Mid-sixties with Long-standing High Blood Pressure heart-failure pulmonary-edema KMLE 2026 / Claude 66세 여자가 새벽에 갑자기 숨이 차서 앉은 채로 응급실에 왔다. 한 달 전부터 계단을 오르면 숨이 찼고 베개를 두 개 베고 잤다. 가슴 통증이나 식은땀은 없었다. 15년 전부터 고혈압 약을 먹었으나 최근 두 달은 먹지 않았다. 담배는 피우지 않는다. 산소포화도는 대기에서 88 %였다. 목정맥이 확장되어 있고 양쪽 폐 아래쪽 절반에서 거품소리가 들린다. 심잡음은 뚜렷하지 않고, 양쪽 발목이 눌리며 종아리 둘레는 같다. 심전도는 동빈맥과 좌심실비대 소견이고 이전과 비교해 ST분절 변화가 없다. 흉부 X선에서 심장이 크고 양쪽 폐문 둘레 음영이 증가하였다. 산소, 니트로글리세린, 푸로세미드를 투여한 뒤 호흡이 편해지고 혈압은 142/84 mmHg가 되었다. 원인을 평가하기 위해 다음으로 시행할 검사는? A. 경흉부 심장초음파 B. 관상동맥조영술 C. 폐혈관 CT D. 심장 MRI E. 운동부하 심전도 임상 소견과 BNP로 심부전이 확인되었다. 급성 허혈의 근거가 없으므로 경흉부 심장초음파로 좌심실 박출률, 벽운동, 판막을 평가한다."
+  },
   {
    "id": "usmle-2026-0380",
    "type": "usmle",

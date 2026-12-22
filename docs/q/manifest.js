@@ -2,7 +2,7 @@
 // 새 앱(docs/bundles.js): 머리(head)만 첫 화면에 싣고 몸(body)은 그 문항 · 정리본을 열 때 받는다.
 window.MEDKOS_LAZY_BUNDLES = {
 "kmle":{"head":[
-["q/kmle-h-2026-12.js","9959fddfc9",53007],
+["q/kmle-h-2026-12.js","aac6f590da",59041],
 ["q/kmle-h-2026-11.js","c1cb4af937",144741],
 ["q/kmle-h-2026-10.js","d3773080de",148718],
 ["q/kmle-h-2026-09.js","e8875c19d4",135698],
@@ -146,7 +146,8 @@ window.MEDKOS_LAZY_BUNDLES = {
 "kmle/2026-0135":["q/kmle-b-2026-0135.js","df912305fb",117649],
 "kmle/2026-0136":["q/kmle-b-2026-0136.js","4537291da7",115849],
 "kmle/2026-0137":["q/kmle-b-2026-0137.js","957eac8068",117958],
-"kmle/2026-0138":["q/kmle-b-2026-0138.js","427e793da5",45994]
+"kmle/2026-0138":["q/kmle-b-2026-0138.js","01923b03a6",110809],
+"kmle/2026-0139":["q/kmle-b-2026-0139.js","25d8fb7040",43157]
 }},
 "usmle":{"head":[
 ["q/usmle-h-2026-07.js","9eaa6af3d0",22507],
@@ -261,7 +262,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 ["q/concepts-h-allergy.js","4f82dc4bd7",3732],
 ["q/concepts-h-anat.js","dbd13849e2",6139],
 ["q/concepts-h-biochem.js","ae645acadf",6477],
-["q/concepts-h-cardio.js","2629cc1032",79452],
+["q/concepts-h-cardio.js","9791440889",79468],
 ["q/concepts-h-derm.js","037e888b68",20721],
 ["q/concepts-h-embryo.js","00315af3be",2114],
 ["q/concepts-h-em.js","d6958ef74c",18651],
