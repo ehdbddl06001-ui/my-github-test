@@ -2141,8 +2141,29 @@
    "date": "2026-12-23",
    "device": "pc-6cgqx4",
    "note": ""
+  },
+  "kmle-2026-2206": {
+   "id": "kmle-2026-2206",
+   "exam": "kmle",
+   "subject": "Endocrinology",
+   "step": "",
+   "type": "Two Months of Weight Loss and Palpitations on Stairs with an Old Lumpy Neck Swelling in a Woman in Her Mid-seventies",
+   "style": "",
+   "modality": "",
+   "question": "진단으로 가장 적절한 것은?",
+   "chosen": 2,
+   "chosenText": "무통성 갑상선염",
+   "answer": 4,
+   "answerText": "독성 다결절 갑상선종",
+   "coreNote": "",
+   "differ": "",
+   "decision": "노인의 갑상선중독증이 심방세동과 무감동형 증상으로 나타났다. 섭취 증가로 생산 증가형이고, 항체 음성·눈병증 없음과 여러 결절의 열결절·사이 조직 억제가 독성 다결절 갑상선종을 가리킨다.",
+   "source": "KMLE 2026 / Claude",
+   "date": "2026-12-23",
+   "device": "pc-6cgqx4",
+   "note": ""
   }
  },
  "removed": {},
- "updated": "2026-12-22T15:53:52.050Z"
+ "updated": "2026-12-22T16:17:20.723Z"
 }
