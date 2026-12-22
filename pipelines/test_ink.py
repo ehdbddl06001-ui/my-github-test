@@ -515,6 +515,14 @@ class Wiring(unittest.TestCase):
         self.assertIn('localStorage.getItem("medkos_paper_notes")', ink)               # 논문 칸 = 논문 화면에서 적은 메모
         self.assertIn('s.src = "papers.js";', ink)                                     # 논문 묶음은 그 칸을 열 때만 읽는다
 
+    def test_sheet_layout_is_frozen(self):
+        # 종이의 글줄이 달라지면 이미 써 둔 손글씨가 글과 어긋난다(2026-12-22 — v110 이 줄바꿈과 해설 치수를 바꿨던 결함)
+        css = (DOCS / "style.css").read_text(encoding="utf-8")
+        self.assertRegex(css, r"\.ink-sheet\{font-family:[^}]*word-break:keep-all; overflow-wrap:break-word;")
+        self.assertIn(".ink-sheet .explanation{font-size:.92rem}", css)
+        self.assertIn(".ink-sheet .explanation .expl-item:not(.deep){margin:11px 0; padding:0; line-height:1.65}", css)
+        self.assertNotIn(".ink-sheet .explanation .expl-item{margin", css)      # 원리 · 비교 상자의 안쪽 여백을 지우지 않는다
+
     def test_paper_stays_sharp_and_fits_one_page(self):
         # 5판(2026-11-15) — 「PDF 를 필기 앱으로 연 것만큼 선명하게 · 한 내용이 한 쪽에 · 확대 축소」.
         ink = (DOCS / "ink.js").read_text(encoding="utf-8")

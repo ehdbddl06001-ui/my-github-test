@@ -36,7 +36,7 @@ def run_js(script: str):
     """script 는 console.log(JSON) 한 번으로 결과를 낸다. node → (선택) 헤드리스 크롬 → 없으면 None."""
     node = shutil.which("node")
     if node:
-        r = subprocess.run([node, "-e", script], capture_output=True, text=True, encoding="utf-8")
+        r = subprocess.run([node, "-"], input=script, capture_output=True, text=True, encoding="utf-8")
         if r.returncode:
             raise AssertionError(r.stderr)
         return json.loads(r.stdout)

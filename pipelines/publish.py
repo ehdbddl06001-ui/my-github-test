@@ -26,8 +26,10 @@
 from __future__ import annotations
 
 import argparse
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -59,11 +61,15 @@ def classify(paths: list[str]) -> tuple[list[str], list[str]]:
 
 
 def _run(cmd: list[str], **kw) -> subprocess.CompletedProcess:
-    return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, **kw)
+    return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", **kw)
 
 
 def changed_paths() -> list[str]:
-    r = _run(["git", "status", "--porcelain"])
+    """바뀐 파일 목록. `-uall` 이 없으면 새 폴더가 `content/kmle/2027/` 한 줄로 접혀, 새해 첫 세트의 문항이 린트를 그냥 지나간다.
+    `core.quotepath=false` 가 없으면 한글 파일 이름이 `\\355\\225…` 로 나와 실제 경로와 맞지 않는다(2026-12-22)."""
+    r = _run(["git", "-c", "core.quotepath=false", "status", "--porcelain", "-uall"])
+    if r.returncode:
+        raise SystemExit(f"git status 실패 — 게시를 멈춘다:\n{r.stderr}")
     out = []
     for ln in r.stdout.splitlines():
         p = ln[3:].strip()
@@ -72,6 +78,39 @@ def changed_paths() -> list[str]:
         if p:
             out.append(p.strip('"'))
     return out
+
+
+def commit_all(message: str) -> str:
+    """전부 스테이징해 커밋한다. 성공하면 빈 문자열, 실패하면 이유.
+
+    전에는 결과를 보지 않았다 — `.git/index.lock` 이 남아 있으면 커밋 없이 HEAD(= main)를 밀고 exit 0 으로 끝나
+    「게시됐다」로 보였다(2026-12-18 실측). 자료가 조용히 빠지므로 실패는 반드시 멈춘다.
+    """
+    for cmd in (["git", "add", "-A"], ["git", "commit", "-q", "-m", message]):
+        if cmd[1] == "commit" and _run(["git", "diff", "--cached", "--quiet"]).returncode == 0:
+            print("  커밋할 차이가 없다(줄 끝만 다른 파일 등) — 새 커밋 없이 이어 간다")
+            return ""
+        r = _run(cmd)
+        if r.returncode:
+            why = (r.stderr or r.stdout or "").strip()
+            hint = "\n  → 다른 git 프로세스가 없는지 보고 `.git/index.lock` 을 지운 뒤 다시 게시한다." if "index.lock" in why else ""
+            return f"{' '.join(cmd[:2])} 실패(exit {r.returncode}):\n{why}{hint}"
+    return ""
+
+
+def run_bundles(quiet: bool = False) -> bool:
+    """번들을 순서대로 다시 만든다. 하나라도 실패하면 멈추고 False."""
+    for b in BUNDLES:
+        if not (ROOT / "pipelines" / b).exists():
+            continue
+        r = _run([sys.executable, f"pipelines/{b}"])
+        if r.returncode:
+            print(f"  {b} 실패:\n{r.stdout}{r.stderr}")
+            return False
+        if not quiet:
+            last = (r.stdout or "").strip().splitlines()
+            print("  " + (last[-1] if last else b))
+    return True
 
 
 def push_refspec(branch: str) -> str:
@@ -195,33 +234,32 @@ def publish(message: str, branch: str, dry: bool, allow_code: bool,
             return 1
 
     # 2) 색인 + 번들 재생성
-    for b in BUNDLES:
-        if not (ROOT / "pipelines" / b).exists():
-            continue
-        r = _run([sys.executable, f"pipelines/{b}"])
-        if r.returncode:
-            print(f"  {b} 실패:\n{r.stdout}{r.stderr}")
-            return 1
-        last = (r.stdout or "").strip().splitlines()
-        print("  " + (last[-1] if last else b))
+    if not run_bundles():
+        return 1
 
     # 3) main 동기화(충돌 예방) — 병합으로 남의 content 가 들어오면 2단계를 다시 돈다
-    _run(["git", "fetch", "origin", "main"])
-    before = _run(["git", "rev-parse", "HEAD"]).stdout.strip()
+    f = _run(["git", "fetch", "origin", "main"])
+    if f.returncode:
+        print(f"  [WARN] git fetch 실패 — 마지막으로 받은 origin/main 과 병합한다:\n{(f.stderr or '').strip()}")
     if not dry:
-        _run(["git", "add", "-A"])
-        _run(["git", "commit", "-q", "-m", message])
+        why = commit_all(message)
+        if why:
+            print(f"  커밋하지 못했다 — 푸시하지 않는다.\n  {why}")
+            return 1
+        committed = _run(["git", "rev-parse", "HEAD"]).stdout.strip()   # 커밋 **뒤** 의 HEAD — 앞의 것과 견주면 늘 달라 번들을 두 번 만들었다
         m = _run(["git", "merge", "origin/main", "--no-edit"])
         if m.returncode:
             print(f"  병합 충돌 — 사람이 풀어야 한다:\n{m.stdout}{m.stderr}")
             return 1
-        if _run(["git", "rev-parse", "HEAD"]).stdout.strip() != before:
-            for b in BUNDLES:                      # 병합 직후 번들은 낡아 있다
-                if (ROOT / "pipelines" / b).exists():
-                    _run([sys.executable, f"pipelines/{b}"])
+        if _run(["git", "rev-parse", "HEAD"]).stdout.strip() != committed:   # main 에서 남의 자료가 들어왔을 때만 — 번들이 낡아 있다
+            print("  main 의 새 자료를 병합했다 — 번들을 다시 만든다")
+            if not run_bundles(quiet=True):
+                return 1
             if changed_paths():
-                _run(["git", "add", "-A"])
-                _run(["git", "commit", "-q", "-m", f"{message} (번들 재생성)"])
+                why = commit_all(f"{message} (번들 재생성)")
+                if why:
+                    print(f"  번들 재생성분을 커밋하지 못했다 — 푸시하지 않는다.\n  {why}")
+                    return 1
     else:
         print(f"  [dry] git add -A && git commit -m {message!r} && git merge origin/main")
 
@@ -260,6 +298,31 @@ def selftest() -> int:
     # 루틴 컨테이너는 작업 브랜치를 체크아웃한 채 뜨므로 로컬 main 이 낡아 있다.
     assert push_refspec("main") == "HEAD:main", "낡은 로컬 main 을 밀 위험이 남아 있다"
     assert push_refspec("claude/x") == "HEAD:claude/x", "브랜치 발행 refspec 이 틀렸다"
+
+    # 실제 git 저장소에서: 새 폴더 안 문항이 낱낱이 잡히고, 잠금이 남아 있으면 커밋 실패를 알린다(2026-12-22).
+    global ROOT
+    keep, tmp = ROOT, tempfile.mkdtemp(prefix="medkos-publish-")
+    try:
+        ROOT = Path(tmp)
+        for cmd in (["git", "init", "-q"], ["git", "config", "user.email", "selftest@example.invalid"],
+                    ["git", "config", "user.name", "selftest"]):
+            assert _run(cmd).returncode == 0, cmd
+        new = ROOT / "content" / "kmle" / "2027" / "kmle-2027-0001.md"
+        new.parent.mkdir(parents=True)
+        new.write_text("x", encoding="utf-8")
+        (ROOT / "docs").mkdir()
+        (ROOT / "docs" / "한글 이름.md").write_text("x", encoding="utf-8")
+        got = changed_paths()
+        assert "content/kmle/2027/kmle-2027-0001.md" in got, f"새해 폴더가 접혀 문항 린트를 건너뛴다: {got}"
+        assert "docs/한글 이름.md" in got, f"한글 경로가 깨졌다: {got}"
+        lock = ROOT / ".git" / "index.lock"
+        lock.write_text("", encoding="utf-8")
+        assert "index.lock" in commit_all("잠긴 상태"), "잠금이 남았는데 커밋 실패를 알리지 않았다"
+        lock.unlink()
+        assert commit_all("첫 커밋") == "" and changed_paths() == [], "정상 커밋이 실패했다"
+    finally:
+        ROOT = keep
+        shutil.rmtree(tmp, ignore_errors=True)
 
     print("[ OK ] publish selftest")
     return 0

@@ -170,7 +170,7 @@ window.MEDKOS_INDEX = {
    "type": "usmle",
    "unit": "",
    "updated": "2026-12-22",
-   "hash": "bfdf8fe0",
+   "hash": "a424d3a0",
    "topic": "Neurology",
    "subtopic": "Painless Burns on Both Hands From the Stove and Thin Hand Muscles in a 34-Year-Old Cook With Headaches When She Coughs",
    "tags": [
@@ -185,7 +185,7 @@ window.MEDKOS_INDEX = {
    "date": "2026-12-22",
    "path": "content/usmle/usmle-2026-0377.md",
    "snippet": "A 34 year old woman comes to the physician because of progressive clumsiness of both hands for 1 year. She works as a line cook and has had several burns on her hands and forearms that she did not notice until she saw the blisters. She also",
-   "text": "Neurology Painless Burns on Both Hands From the Stove and Thin Hand Muscles in a 34-Year-Old Cook With Headaches When She Coughs syringomyelia chiari-malformation dissociated-sensory-loss central-cord spinal-cord USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 453장 Diseases of the Spinal Cord) A 34 year old woman comes to the physician because of progressive clumsiness of both hands for 1 year. She works as a line cook and has had several burns on her hands and forearms that she did not notice until she saw the blisters. She also has an occipital headache that occurs when she coughs or laughs and lasts a few minutes. She has no neck injury, bladder symptoms, or visual problems. She takes no medications and does not drink alcohol. Her vital signs are shown. There are healed burn scars on both forearms. There is atrophy of the intrinsic hand muscles bilaterally, and grip strength is 4/5. Biceps and brachioradialis reflexes are absent; knee and ankle reflexes are 3+, and plantar responses are extensor. Pinprick and temperature sensation are decreased over both shoulders, the upper arms, and the forearms; sensation is normal on the trunk below the nipples and in the legs. Vibration and joint position sense are normal in the fingers and toes. There are no fasciculations of the tongue. Laboratory results are shown. Which of the following is the most likely diagnosis? A. Amyotrophic lateral sclerosis B. Syringomyelia C. Cervical spondylotic myelopathy D. Subacute combined degeneration E. Multiple sclerosis 어깨 · 팔의 「망토」 분포 통각 · 온도 감각 소실과 보존된 진동 · 위치 감각( 해리성 감각 소실 ) — 척수 중심관 앞에서 교차하는 척수시상로 섬유(앞 흰질 맞교차)가 망가진 것이다. 공동이 앞뿔로 넓어지면 손 내재근 위축 · 팔 반사 소실(하위 운동 신경원), 바깥 피질척수로를 누르면 다리 과반사 · 바빈스키(상위 운동 신경원)가 생긴다. 기침 · 웃음에 생기는 후두부 두통은 Chiari I 기형을 시사하며 경수 척수공동증 과 흔히 같이 온다. 진단은 경추 MRI."
+   "text": "Neurology Painless Burns on Both Hands From the Stove and Thin Hand Muscles in a 34-Year-Old Cook With Headaches When She Coughs syringomyelia chiari-malformation dissociated-sensory-loss central-cord spinal-cord USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 453장 Diseases of the Spinal Cord) A 34 year old woman comes to the physician because of progressive clumsiness of both hands for 1 year. She works as a line cook and has had several burns on her hands and forearms that she did not notice until she saw the blisters. She also has an occipital headache that occurs when she coughs or laughs and lasts a few minutes. She has no neck injury, bladder symptoms, or visual problems. She takes no medications and does not drink alcohol. Her vital signs are shown. There are healed burn scars on both forearms. There is atrophy of the intrinsic hand muscles bilaterally, and grip strength is 4/5. Biceps and brachioradialis reflexes are absent; knee and ankle reflexes are 3+, and plantar responses are extensor. Pinprick and temperature sensation are decreased over both shoulders, arms, and hands; sensation is normal on the trunk below the nipples and in the legs. Vibration and joint position sense are normal in the fingers and toes. There are no fasciculations of the tongue. Laboratory results are shown. Which of the following is the most likely diagnosis? A. Amyotrophic lateral sclerosis B. Syringomyelia C. Cervical spondylotic myelopathy D. Subacute combined degeneration E. Multiple sclerosis 어깨 · 팔의 「망토」 분포 통각 · 온도 감각 소실과 보존된 진동 · 위치 감각( 해리성 감각 소실 ) — 척수 중심관 앞에서 교차하는 척수시상로 섬유(앞 흰질 맞교차)가 망가진 것이다. 공동이 앞뿔로 넓어지면 손 내재근 위축 · 팔 반사 소실(하위 운동 신경원), 바깥 피질척수로를 누르면 다리 과반사 · 바빈스키(상위 운동 신경원)가 생긴다. 기침 · 웃음에 생기는 후두부 두통은 Chiari I 기형을 시사하며 경수 척수공동증 과 흔히 같이 온다. 진단은 경추 MRI."
   },
   {
    "id": "usmle-2026-0376",
@@ -214,7 +214,7 @@ window.MEDKOS_INDEX = {
    "type": "usmle",
    "unit": "",
    "updated": "2026-12-22",
-   "hash": "5ec28770",
+   "hash": "8ab7ac25",
    "topic": "Internal Medicine",
    "subtopic": "Confusion, Cold Clammy Skin and a Blood Pressure of 74/46 With a Regular Pulse of 150 in a 71-Year-Old Man, Whose Tracing Is Shown",
    "tags": [
@@ -229,7 +229,7 @@ window.MEDKOS_INDEX = {
    "date": "2026-12-22",
    "path": "content/usmle/usmle-2026-0375.md",
    "snippet": "A 71 year old man is brought to the emergency department by his wife because of palpitations and lightheadedness that began 2 hours ago while he was gardening. Over the past 30 minutes he has become confused and asks the same questions repe",
-   "text": "Internal Medicine Confusion, Cold Clammy Skin and a Blood Pressure of 74/46 With a Regular Pulse of 150 in a 71-Year-Old Man, Whose Tracing Is Shown atrial-flutter unstable-tachycardia synchronized-cardioversion acls ecg USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 257장 Common Atrial Flutter and Macroreentrant and Multifocal Atrial Tachycardias; Harrison's Principles of Internal Medicine, 22e. 253장 Approach to Supraventricular Arrhythmias) A 71 year old man is brought to the emergency department by his wife because of palpitations and lightheadedness that began 2 hours ago while he was gardening. Over the past 30 minutes he has become confused and asks the same questions repeatedly. He has hypertension and COPD. His medications are lisinopril and an albuterol inhaler. His vital signs are shown. He is diaphoretic, and his skin is cool and clammy. He is oriented only to person. The jugular venous pressure is not elevated. Scattered expiratory wheezes are heard bilaterally. Heart sounds are rapid and regular without murmurs. Capillary refill is 4 seconds. An ECG is shown. Laboratory results are shown. A large bore intravenous catheter is placed, and supplemental oxygen is started. Which of the following is the most appropriate next step in management? A. Intravenous adenosine B. Intravenous diltiazem C. Intravenous amiodarone D. Unsynchronized defibrillation E. Synchronized cardioversion 심전도는 톱니 모양 F 파 · 2:1 전도로 심실 150/min 의 규칙적 좁은 QRS — 심방조동이다. 저혈압(74/46) · 의식 저하 · 차고 축축한 피부 · 모세혈관 재충전 지연은 빈맥으로 인한 혈역학적 불안정 이다. 불안정한 빈맥(QRS 가 있는 조직화된 리듬)은 약물보다 즉시 동기화 전기 심율동 전환 (심방조동은 낮은 에너지로도 잘 전환된다, 진정 후)이 먼저다. Diltiazem 은 안정 시 심박수 조절 약이지만 저혈압을 악화시키고, adenosine 은 조동을 끝내지 못하며, 비동기 제세동은 심실세동 · 무맥성 심실빈맥에 쓴다."
+   "text": "Internal Medicine Confusion, Cold Clammy Skin and a Blood Pressure of 74/46 With a Regular Pulse of 150 in a 71-Year-Old Man, Whose Tracing Is Shown atrial-flutter unstable-tachycardia synchronized-cardioversion acls ecg USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 257장 Common Atrial Flutter and Macroreentrant and Multifocal Atrial Tachycardias; Harrison's Principles of Internal Medicine, 22e. 253장 Approach to Supraventricular Arrhythmias) A 71 year old man is brought to the emergency department by his wife because of palpitations and lightheadedness that began 2 hours ago while he was gardening. Over the past 30 minutes he has become confused and asks the same questions repeatedly. He has hypertension and COPD. His medications are lisinopril and an albuterol inhaler. His vital signs are shown. He is diaphoretic, and his skin is cool and clammy. He is oriented only to person. The jugular venous pressure is not elevated. Scattered expiratory wheezes are heard bilaterally. Heart sounds are rapid and regular without murmurs. Capillary refill is 4 seconds. An ECG is shown. Laboratory results are shown. A large bore intravenous catheter is placed, and supplemental oxygen is started. Which of the following is the most appropriate next step in management? A. Intravenous adenosine B. Intravenous diltiazem C. Intravenous amiodarone D. Unsynchronized defibrillation E. Synchronized cardioversion 심전도는 톱니 모양 F 파 · 2:1 전도로 심실 150/min 의 규칙적 좁은 QRS — 심방조동이다. 저혈압(74/46) · 의식 저하 · 차고 축축한 피부 · 모세혈관 재충전 지연은 빈맥으로 인한 혈역학적 불안정 이다. 불안정한 빈맥(QRS 가 있는 조직화된 리듬)은 약물보다 즉시 동기화 전기 심율동 전환 (진정 후 동기화 — 2025 AHA 는 심방세동 · 조동의 첫 충격으로 200 J 이상을 권한다)이 먼저다. Diltiazem 은 안정 시 심박수 조절 약이지만 저혈압을 악화시키고, adenosine 은 조동을 끝내지 못하며, 비동기 제세동은 심실세동 · 무맥성 심실빈맥에 쓴다."
   },
   {
    "id": "usmle-2026-0374",
@@ -599,7 +599,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-12-21",
-   "hash": "9cdae0bb",
+   "hash": "f0a42e89",
    "topic": "Obstetrics & Gynecology",
    "subtopic": "A First Prenatal Visit at Nine Weeks in a Woman in Her Early Thirties Who Has Kept Taking Her Usual Blood Pressure Pill",
    "tags": [
@@ -619,7 +619,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-12-21",
-   "hash": "023d043d",
+   "hash": "02f2d38c",
    "topic": "Pediatrics",
    "subtopic": "Three Days of Vomiting with Every Feed, Poor Feeding and Floppiness in a Two-week-old Boy with Dark Scrotal Skin",
    "tags": [
@@ -719,7 +719,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-12-21",
-   "hash": "8260163e",
+   "hash": "2d24c7f7",
    "topic": "Gastroenterology",
    "subtopic": "Four Weeks of Three or Four Bloody Loose Stools a Day with Urgency in a Woman in Her Mid-twenties",
    "tags": [
@@ -1506,8 +1506,8 @@ window.MEDKOS_INDEX = {
    "id": "cn.law.infectious-disease.notification-timing",
    "type": "concept",
    "unit": "",
-   "updated": "2026-12-20",
-   "hash": "97f9091b",
+   "updated": "2026-12-22",
+   "hash": "bd6bb19c",
    "topic": "Preventive Medicine",
    "subtopic": "법정감염병 신고 — 기한은 급수가 정한다",
    "tags": [],
@@ -1516,14 +1516,14 @@ window.MEDKOS_INDEX = {
    "date": "2026-12-20",
    "path": "content/concepts/preventive-medicine/cn.law.infectious-disease.notification-timing.md",
    "snippet": "판단 — 왜 급수부터 떠올리나 신고 기한을 묻는 문항의 증례(발진 · 가피 · 여행력)는 병명을 알려 주는 데까지만 쓰인다. 병명이 정해지면 급수가, 급수가 정해지면 기한이 따라온다. 급수의 정의 자체가 기한을 담고 있다 — 제1급은 「발생 또는 유행 즉시 신고」, 제2급 · 제3급은 「24시간 이내에 신고」, 제4급은 표본감시다 [[kr kdca nip notifiable 2026: 법정감염병 진단·신고 기준 p.3]]. 입",
-   "text": "Preventive Medicine 법정감염병 신고 — 기한은 급수가 정한다 법정감염병 신고(notifiable disease reporting) — 제1급~제4급 감염병 · 감염병환자등(환자 · 의사환자 · 병원체보유자) 판단 — 왜 급수부터 떠올리나 신고 기한을 묻는 문항의 증례(발진 · 가피 · 여행력)는 병명을 알려 주는 데까지만 쓰인다. 병명이 정해지면 급수가, 급수가 정해지면 기한이 따라온다. 급수의 정의 자체가 기한을 담고 있다 — 제1급은 「발생 또는 유행 즉시 신고」, 제2급 · 제3급은 「24시간 이내에 신고」, 제4급은 표본감시다 [[kr kdca nip notifiable 2026: 법정감염병 진단·신고 기준 p.3]]. 입원인지 외래인지, 사람 사이에 옮는지, 증상이 얼마나 무거운지는 기한을 바꾸지 않는다. 쯔쯔가무시증은 격리가 필요 없지만 제3급이라 24시간 이내다 [[kr kdca endemic: 관리지침 p.26, p.38]]. 선택 — 급수별 신고 기한 표가 네 급의 정의 · 기한 · 예를 나란히 놓는다. 외울 축은 둘이다 — 기한 셋(즉시 · 24시간 · 7일) 과 제2급 = 제3급 = 24시간 . 제1급은 감염병환자등(환자 · 의사환자 · 병원체보유자)을 진단하면 즉시 신고하고, 신고서를 내기 전에 유선 등으로 먼저 알린다 [[kr kdca nip notifiable 2026: 법정감염병 진단·신고 기준 p.17 18]]. 백신으로 예방하는 감염병 가운데 홍역 · 백일해 · b형헤모필루스인플루엔자 · 수두 · 유행성이하선염 · 풍진 · 폴리오는 제2급, 파상풍 · B형간염 · 일본뇌염은 제3급, 디프테리아는 제1급이다 [[kr kdca nip notifiable 2026: 법정감염병 진단·신고 기준 p.4]]. 권고와 예외 확진 전 신고 : 의사환자가 신고 범위에 드는 감염병은 검사 결과를 기다리지 않는다. 홍역 · 백일해 · b형헤모필루스인플루엔자 · 디프테리아가 그렇다 [[kr kdca nip notifiable 2026: 법정감염병 진단·신고 기준 p.9]]. 쯔쯔가무시증의 신고 범위도 환자 · 의사환자다 [[kr kdca endemic: 관리지침 p.38]]. 신고 의무자 · 신고처 · 벌칙 조문은 이 정리본에서 대조하지 않았다(법령 원문을 열지 못했다). 시험 쟁점 — 충돌·맥락·새 근거 Z1 맥락 · 신고 체계 — 한국의 급수와 기한 — 시험 기준: 제1급 즉시(신고서 전에 유선 등으로 먼저 알림) · 제2급과 제3급 24시간 이내 · 제4급(표본감시) 7일 이내 [[kr kdca nip notifiable 2026: 법정감염병 진단·신고 기준 p.3 4, p.17 18]] / 다른 기준: 해리슨은 nationally notifiable disease 를 case definition 에 따라 지역 · 주 보건당국에 보고하라고만 하고 등급 · 기한 체계는 서술하지 않는다 [[harrison 22: 129장 p.1003]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 — 해리슨은 주 · 시의 보고 요건을 알아 두라고 쓴다 [[harrison 22: 129장 p.1003]] / 시험에서는: KMLE 는 급수별 기한과 병명의 급수를 묻고, USMLE 는 「지역 · 주 보건당국에 보고」 원칙만 적용한다. Z2 맥락 · 퇴치 대상 감염병 1례 — 시험 기준: 디프테리아는 제1급이라 의심 단계에서 즉시 신고하고, 홍역 · 풍진 · 폴리오는 제2급이라 24시간 이내다 [[kr kdca nip notifiable 2026: 법정감염병 진단·신고 기준 p.4, p.17]] / 다른 기준: 해리슨은 미국이 홍역 · 풍진 · 폴리오 · 디프테리아의 토착 전파를 퇴치했다고 쓰고, 퇴치 · 박멸 대상 질환의 의심 사례에는 특별 보고 요건이 따른다고 한다 [[harrison 22: 129장 p.1002]] [[harrison 22: 129장 p.1003]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 는 네 병의 급수를 갈라 묻고(디프테리아만 제1급), USMLE 는 퇴치 대상 질환 의심 사례를 곧바로 보건당국에 알린다."
+   "text": "Preventive Medicine 법정감염병 신고 — 기한은 급수가 정한다 법정감염병 신고(notifiable disease reporting) — 제1급~제4급 감염병 · 감염병환자등(환자 · 의사환자 · 병원체보유자) 판단 — 왜 급수부터 떠올리나 신고 기한을 묻는 문항의 증례(발진 · 가피 · 여행력)는 병명을 알려 주는 데까지만 쓰인다. 병명이 정해지면 급수가, 급수가 정해지면 기한이 따라온다. 급수의 정의 자체가 기한을 담고 있다 — 제1급은 「발생 또는 유행 즉시 신고」, 제2급 · 제3급은 「24시간 이내에 신고」, 제4급은 표본감시다 [[kr kdca nip notifiable 2026: 법정감염병 진단·신고 기준 p.3]]. 입원인지 외래인지, 사람 사이에 옮는지, 증상이 얼마나 무거운지는 기한을 바꾸지 않는다. 쯔쯔가무시증은 격리가 필요 없지만 제3급이라 24시간 이내다 [[kr kdca endemic: 관리지침 p.26, p.38]]. 선택 — 급수별 신고 기한 표가 네 급의 정의 · 기한 · 예를 나란히 놓는다. 외울 축은 둘이다 — 기한 셋(즉시 · 24시간 · 7일) 과 제2급 = 제3급 = 24시간 . 제1급은 감염병환자등(환자 · 의사환자 · 병원체보유자)을 진단하면 즉시 신고하고, 신고서를 내기 전에 유선 등으로 먼저 알린다 [[kr kdca nip notifiable 2026: 법정감염병 진단·신고 기준 p.17 18]]. 백신으로 예방하는 감염병 가운데 홍역 · 백일해 · b형헤모필루스인플루엔자 · 수두 · 유행성이하선염 · 풍진 · 폴리오는 제2급, 파상풍 · B형간염 · 일본뇌염은 제3급, 디프테리아는 제1급이다 [[kr kdca nip notifiable 2026: 법정감염병 진단·신고 기준 p.4]]. 권고와 예외 확진 전 신고 : 의사환자가 신고 범위에 드는 감염병은 검사 결과를 기다리지 않는다. 홍역 · 백일해 · b형헤모필루스인플루엔자 · 디프테리아가 그렇다 [[kr kdca nip notifiable 2026: 법정감염병 진단·신고 기준 p.9]]. 쯔쯔가무시증의 신고 범위도 환자 · 의사환자다 [[kr kdca endemic: 관리지침 p.38]]. 누가 어디로 : 의사는 소속 의료기관의 장에게 보고하고, 의료기관의 장이 질병관리청장이나 관할 보건소장에게 신고한다. 의료기관에 소속되지 않은 의사는 관할 보건소장에게 직접 신고한다. 표본감시 대상인 제4급은 이 의무에서 빠지고 표본감시기관이 신고한다 [[kr idcpa law 2026: 제11조]]. 벌칙 조문은 대조하지 않았다. 시험 쟁점 — 충돌·맥락·새 근거 Z1 맥락 · 신고 체계 — 한국의 급수와 기한 — 시험 기준: 제1급 즉시(신고서 전에 유선 등으로 먼저 알림) · 제2급과 제3급 24시간 이내 · 제4급(표본감시) 7일 이내 [[kr kdca nip notifiable 2026: 법정감염병 진단·신고 기준 p.3 4, p.17 18]] / 다른 기준: 해리슨은 nationally notifiable disease 를 case definition 에 따라 지역 · 주 보건당국에 보고하라고만 하고 등급 · 기한 체계는 서술하지 않는다 [[harrison 22: 129장 p.1003]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 — 해리슨은 주 · 시의 보고 요건을 알아 두라고 쓴다 [[harrison 22: 129장 p.1003]] / 시험에서는: KMLE 는 급수별 기한과 병명의 급수를 묻고, USMLE 는 「지역 · 주 보건당국에 보고」 원칙만 적용한다. Z2 맥락 · 퇴치 대상 감염병 1례 — 시험 기준: 디프테리아는 제1급이라 의심 단계에서 즉시 신고하고, 홍역 · 풍진 · 폴리오는 제2급이라 24시간 이내다 [[kr kdca nip notifiable 2026: 법정감염병 진단·신고 기준 p.4, p.17]] / 다른 기준: 해리슨은 미국이 홍역 · 풍진 · 폴리오 · 디프테리아의 토착 전파를 퇴치했다고 쓰고, 퇴치 · 박멸 대상 질환의 의심 사례에는 특별 보고 요건이 따른다고 한다 [[harrison 22: 129장 p.1002]] [[harrison 22: 129장 p.1003]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 는 네 병의 급수를 갈라 묻고(디프테리아만 제1급), USMLE 는 퇴치 대상 질환 의심 사례를 곧바로 보건당국에 알린다."
   },
   {
    "id": "cn.heme.coagulation-disorders.mixing-study-interpretation",
    "type": "concept",
    "unit": "",
-   "updated": "2026-12-20",
-   "hash": "ae513c74",
+   "updated": "2026-12-22",
+   "hash": "0f1a35fc",
    "topic": "Hematology",
    "subtopic": "응고 시간 연장 — 혼합검사가 결핍과 억제인자를 가른다",
    "tags": [],
@@ -1532,7 +1532,7 @@ window.MEDKOS_INDEX = {
    "date": "2026-12-20",
    "path": "content/concepts/hematology-oncology/cn.heme.coagulation-disorders.mixing-study-interpretation.md",
    "snippet": "판단 — 왜 혼합검사가 먼저인가 PT 와 aPTT 는 인자 결핍을 거르는 첫 선별검사이고, 연장됐을 때 인자 결핍인지 가리는 다음 단계가 혼합검사다 [[harrison 22: 121장 p.928]]. 교정되면 개별 인자 활성도를 재서 어느 인자가 모자란지 찾는다. 교정되지 않으면 억제인자의 특이성과 역가를 재는 검사가 따로 필요하다 [[harrison 22: 121장 p.928]]. 두 길은 치료가 정반대다 — 결핍은 모자란 ",
-   "text": "Hematology 응고 시간 연장 — 혼합검사가 결핍과 억제인자를 가른다 응고 장애(coagulation disorders) — 혼합검사(mixing study) · 혈우병(hemophilia A · B) · 획득 인자 억제인자(acquired inhibitor) · 루푸스 항응고인자(lupus anticoagulant) 판단 — 왜 혼합검사가 먼저인가 PT 와 aPTT 는 인자 결핍을 거르는 첫 선별검사이고, 연장됐을 때 인자 결핍인지 가리는 다음 단계가 혼합검사다 [[harrison 22: 121장 p.928]]. 교정되면 개별 인자 활성도를 재서 어느 인자가 모자란지 찾는다. 교정되지 않으면 억제인자의 특이성과 역가를 재는 검사가 따로 필요하다 [[harrison 22: 121장 p.928]]. 두 길은 치료가 정반대다 — 결핍은 모자란 단백을 보충하지만, 억제인자는 보충한 인자가 듣지 않아 우회 제제와 억제인자 제거가 필요하다 [[harrison 22: 121장 p.931]] [[harrison 22: 121장 p.936]]. 기전 — 인자 결핍에서 연장된 응고 시간으로 aPTT 는 내인 경로(접촉 인자 · FXI · FIX · FVIII)와 공통 경로를, PT 는 외인 경로(FVII · 조직인자)와 공통 경로(FX · FV · 프로트롬빈 · 피브리노겐)를 본다. 그래서 어느 검사가 연장됐는지가 모자란 인자의 자리를 알려 준다 [[harrison 22: 121장 p.929]]. 정상 혈장을 섞으면 모자란 인자가 채워져 응고 시간이 돌아온다. 특정 인자에 대한 항체(억제인자)가 있으면 교정되지 않는다 — 베데스다 검사가 같은 원리로 항체가 정상 혈장의 인자를 얼마나 중화하는지를 역가로 잰다 [[harrison 22: 121장 p.928]] [[harrison 22: 121장 p.931]]. 가르는 소견 — 어느 검사가 연장됐나 첫 표는 혼합검사가 교정될 때 연장 양상별로 볼 인자를, 둘째 표는 여러 인자가 함께 낮은 후천 원인 셋을 놓는다. 혈우병 A 와 B 는 임상으로 구별되지 않는다 — 인자 활성도로 가른다 [[harrison 22: 121장 p.929]]. 혈우병 환자가 치료 용량의 인자 보충에 반응하지 않으면 억제인자를 의심한다. 그래서 치료 기관은 매년 aPTT 와 혼합검사로 선별한다 [[harrison 22: 121장 p.930]]. 정상 검사의 한계: FXIII 결핍은 PT · aPTT 가 정상이고, 만성(보상) DIC 는 PT · aPTT · 피브리노겐이 정상 범위이거나 높을 수 있다 [[harrison 22: 121장 p.928]] [[harrison 22: 121장 p.934]]. 권고와 예외 획득 억제인자는 생명을 위협하는 출혈이 갑자기 올 수 있다. 출혈은 우회 제제(활성 프로트롬빈 복합체 농축제 · 재조합 활성 FVII)로 조절하고, 선천 혈우병의 억제인자와 달리 면역억제에 대개 반응하므로 일찍 시작한다(글루코코르티코이드와 시클로포스파미드가 70 % 에서 효과) [[harrison 22: 121장 p.936]]. 획득 억제인자 환자의 거의 절반은 자가면역 · 면역증식 질환, 악성 종양이 바탕에 있거나 분만 전후다 [[harrison 22: 121장 p.935]]. 출혈하지 않고 시술 계획도 없는 환자에서 검사 수치만 고치려고 혈장 제제를 주지 않는다 [[harrison 22: 121장 p.935]]. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 121장 p.928~936)"
+   "text": "Hematology 응고 시간 연장 — 혼합검사가 결핍과 억제인자를 가른다 응고 장애(coagulation disorders) — 혼합검사(mixing study) · 혈우병(hemophilia A · B) · 획득 인자 억제인자(acquired inhibitor) · 루푸스 항응고인자(lupus anticoagulant) 판단 — 왜 혼합검사가 먼저인가 PT 와 aPTT 는 인자 결핍을 거르는 첫 선별검사이고, 연장됐을 때 인자 결핍인지 가리는 다음 단계가 혼합검사다 [[harrison 22: 121장 p.928]]. 교정되면 개별 인자 활성도를 재서 어느 인자가 모자란지 찾는다. 교정되지 않으면 억제인자의 특이성과 역가를 재는 검사가 따로 필요하다 [[harrison 22: 121장 p.928]]. 두 길은 치료가 정반대다 — 결핍은 모자란 단백을 보충하지만, 억제인자는 보충한 인자가 듣지 않아 우회 제제와 억제인자 제거가 필요하다 [[harrison 22: 121장 p.931]] [[harrison 22: 121장 p.936]]. 기전 — 인자 결핍에서 연장된 응고 시간으로 aPTT 는 내인 경로(접촉 인자 · FXI · FIX · FVIII)와 공통 경로를, PT 는 외인 경로(FVII · 조직인자)와 공통 경로(FX · FV · 프로트롬빈 · 피브리노겐)를 본다. 그래서 어느 검사가 연장됐는지가 모자란 인자의 자리를 알려 준다 [[harrison 22: 121장 p.929]]. 정상 혈장을 섞으면 모자란 인자가 채워져 응고 시간이 돌아온다. 특정 인자에 대한 항체(억제인자)가 있으면 교정되지 않는다 — 베데스다 검사가 같은 원리로 항체가 정상 혈장의 인자를 얼마나 중화하는지를 역가로 잰다 [[harrison 22: 121장 p.928]] [[harrison 22: 121장 p.931]]. 가르는 소견 — 어느 검사가 연장됐나 첫 표는 혼합검사가 교정될 때 연장 양상별로 볼 인자를, 둘째 표는 여러 인자가 함께 낮은 후천 원인 셋을 놓는다. 혈우병 A 와 B 는 임상으로 구별되지 않는다 — 인자 활성도로 가른다 [[harrison 22: 121장 p.929]]. 혈우병 환자가 치료 용량의 인자 보충에 반응하지 않으면 억제인자를 의심한다. 그래서 치료 기관은 매년 aPTT 와 혼합검사로 선별한다 [[harrison 22: 121장 p.930]]. 정상 검사의 한계: FXIII 결핍은 PT · aPTT 가 정상이고, 만성(보상) DIC 는 PT · aPTT · 피브리노겐이 정상 범위이거나 높을 수 있다 [[harrison 22: 121장 p.928]] [[harrison 22: 121장 p.934]]. 권고와 예외 획득 억제인자는 생명을 위협하는 출혈이 갑자기 올 수 있다. 출혈은 우회 제제(활성 프로트롬빈 복합체 농축제 · 재조합 활성 FVII)로 조절하고, 선천 혈우병의 억제인자와 달리 면역억제에 대개 반응하므로 일찍 시작한다(글루코코르티코이드와 시클로포스파미드가 70 % 에서 효과) [[harrison 22: 121장 p.936]]. 획득 억제인자 환자의 거의 절반은 자가면역 · 면역증식 질환, 악성 종양이 바탕에 있거나 분만 전후다 [[harrison 22: 121장 p.935]]. 출혈하지 않고 시술 계획도 없는 환자에서 검사 수치만 고치려고 혈장 제제를 주지 않는다 [[harrison 22: 121장 p.935]]. 시험 쟁점 — 충돌·맥락·새 근거 Z1 맥락 · 혼합검사는 언제 읽나 — 시험 기준: 교정되면 인자 결핍, 교정되지 않으면 억제인자 · 항응고제 [[harrison 22: 121장 p.928]] / 다른 기준: FVIII 억제인자는 섞은 직후 교정돼 보이다가 2시간 배양 뒤 다시 길어질 수 있어 두 값을 견준다 [[amano 2009]] / 왜 다른가: 해리슨 121장의 혼합검사 설명에는 배양이 없다. 인지질에 대한 항체(루푸스 항응고인자)는 바로, FVIII 억제인자는 천천히 작용한다 [[meili 1986]] / 시험에서는: 「직후 교정 → 배양 뒤 연장 + 고령의 연조직 출혈」이면 획득 혈우병 A 를 고른다."
   },
   {
    "id": "paper-2026-1098",
@@ -1696,8 +1696,8 @@ window.MEDKOS_INDEX = {
    "id": "cn.pharm.ssri.reuptake-block-delayed-adaptation",
    "type": "concept",
    "unit": "",
-   "updated": "2026-12-19",
-   "hash": "c4977c1c",
+   "updated": "2026-12-22",
+   "hash": "7b1afa7f",
    "topic": "Pharmacology",
    "subtopic": "SSRI — 재흡수는 몇 시간, 효과는 몇 주",
    "tags": [],
@@ -1706,7 +1706,7 @@ window.MEDKOS_INDEX = {
    "date": "2026-12-19",
    "path": "content/concepts/pharmacology/cn.pharm.ssri.reuptake-block-delayed-adaptation.md",
    "snippet": "정상 — 재흡수가 신호를 끝낸다 세로토닌 신경은 분비한 세로토닌을 시냅스전 말단의 수송체(serotonin transporter)로 다시 거둬들여 신호를 끝낸다(표준 약리 — 전공 교과서 미대조). 선택적 세로토닌 재흡수 억제제(SSRI — 플루옥세틴 · 설트랄린 · 파록세틴 · 시탈로프람 · 에스시탈로프람)는 이 재흡수를 막는다. 벤라팍신 · 둘록세틴 같은 약은 노르에피네프린과 세로토닌 재흡수를 함께 막고 [[harrison",
-   "text": "Pharmacology SSRI — 재흡수는 몇 시간, 효과는 몇 주 선택적 세로토닌 재흡수 억제제(selective serotonin reuptake inhibitor, SSRI)의 작용 시간 경과 정상 — 재흡수가 신호를 끝낸다 세로토닌 신경은 분비한 세로토닌을 시냅스전 말단의 수송체(serotonin transporter)로 다시 거둬들여 신호를 끝낸다(표준 약리 — 전공 교과서 미대조). 선택적 세로토닌 재흡수 억제제(SSRI — 플루옥세틴 · 설트랄린 · 파록세틴 · 시탈로프람 · 에스시탈로프람)는 이 재흡수를 막는다. 벤라팍신 · 둘록세틴 같은 약은 노르에피네프린과 세로토닌 재흡수를 함께 막고 [[harrison 22: 463장 p.3667]], 부프로피온은 노르아드레날린 기능을 높이는 것으로 추정되어 계열이 다르다 [[harrison 22: 463장 p.3666]]. 고장 — 차단은 즉시, 적응은 천천히 두 개의 시계 : 재흡수 차단은 몇 시간 안에 일어나지만 치료 효과는 대개 몇 주에 걸쳐 나타난다. 이 차이 때문에 효과의 기전으로 이차전령계와 신경영양 · 전사 인자의 적응 변화 가 거론된다 [[harrison 22: 463장 p.3666]] — 약이 닿는 것과 회로가 바뀌는 것은 다른 속도의 과정이다. 약 자체도 천천히 찬다 : 플루옥세틴과 활성 대사물 노르플루옥세틴은 합쳐 반감기가 약 7일이라 항정 상태에 5주가 걸리고, 끊은 뒤 완전히 빠지는 데도 비슷하게 걸린다 [[harrison 22: 463장 p.3667]]. 용량 반응 : 벤라팍신 · 보티옥세틴은 SSRI 와 달리 비교적 선형의 용량 반응을 보인다 [[harrison 22: 463장 p.3667]]. 소견으로 — 부작용이 먼저, 효과는 나중 SSRI 는 위장 증상 · 수면 장애 · 성기능 장애가 삼환계보다 흔할 수 있고, 좌불안석은 특히 첫 주에 흔할 수 있다 [[harrison 22: 463장 p.3666]]. 효과는 2–6주 뒤다 [[harrison 22: 463장 p.3658]] — 일차 진료의 우울증 환자는 한 달 안에 호전을 못 느끼면 추가 지지가 없는 한 약 40 %가 치료를 그만둔다 [[harrison 22: 463장 p.3666]]. 세로토닌 증후군 : 뇌줄기 5 HT1A 수용체의 과자극으로 근간대경련 · 초조 · 복통 · 고열 · 고혈압이 오고 사망할 수 있다 [[harrison 22: 463장 p.3666]]. MAO 억제제와의 병용은 절대 금기다 [[harrison 22: 463장 p.3660]]. 상호작용 : 시탈로프람 · 에스시탈로프람을 뺀 SSRI 는 P450 효소를 억제한다 — 플루옥세틴 · 파록세틴은 2D6, 설트랄린은 3A4 [[harrison 22: 463장 p.3667]]. 임상 판단으로 — 기다린 뒤에 판정한다 충분 기간 시도 : 우울증은 목표 용량에서 6주 뒤에 반응을 평가하고, 모자라면 견디는 만큼 단계적으로 올린 뒤에 교체 · 병용을 따진다 [[harrison 22: 463장 p.3666]]. 강박장애처럼 세로토닌 약만 듣는 질환에서도 같은 논리다 — 클로미프라민의 강박장애 효과는 항우울 작용과 무관하고 [[harrison 22: 463장 p.3663]], 약물 단독으로 충분히 호전되는 환자는 50–60 % 다 [[harrison 22: 463장 p.3664]]. 질환별 기간 · 용량 기준은 임상 정리본에 둔다. 급한 증상의 다리 : 효과가 늦으므로 공황장애 초기에는 벤조디아제핀을 잠시 쓴다 [[harrison 22: 463장 p.3658]]. 약을 바꿀 때 : 플루옥세틴은 끊어도 몇 주 동안 몸에 남는다 [[harrison 22: 463장 p.3667]] — 세로토닌 약 · MAO 억제제로 넘어갈 때의 간격은 이 배설 시간에서 나온다. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 463장 p.3658~3667)"
+   "text": "Pharmacology SSRI — 재흡수는 몇 시간, 효과는 몇 주 선택적 세로토닌 재흡수 억제제(selective serotonin reuptake inhibitor, SSRI)의 작용 시간 경과 정상 — 재흡수가 신호를 끝낸다 세로토닌 신경은 분비한 세로토닌을 시냅스전 말단의 수송체(serotonin transporter)로 다시 거둬들여 신호를 끝낸다(표준 약리 — 전공 교과서 미대조). 선택적 세로토닌 재흡수 억제제(SSRI — 플루옥세틴 · 설트랄린 · 파록세틴 · 시탈로프람 · 에스시탈로프람)는 이 재흡수를 막는다. 벤라팍신 · 둘록세틴 같은 약은 노르에피네프린과 세로토닌 재흡수를 함께 막고 [[harrison 22: 463장 p.3667]], 부프로피온은 노르아드레날린 기능을 높이는 것으로 추정되어 계열이 다르다 [[harrison 22: 463장 p.3666]]. 고장 — 차단은 즉시, 적응은 천천히 두 개의 시계 : 재흡수 차단은 몇 시간 안에 일어나지만 치료 효과는 대개 몇 주에 걸쳐 나타난다. 이 차이 때문에 효과의 기전으로 이차전령계와 신경영양 · 전사 인자의 적응 변화 가 거론된다 [[harrison 22: 463장 p.3666]] — 약이 닿는 것과 회로가 바뀌는 것은 다른 속도의 과정이다. 약 자체도 천천히 찬다 : 플루옥세틴과 활성 대사물 노르플루옥세틴은 합쳐 반감기가 약 7일이라 항정 상태에 5주가 걸리고, 끊은 뒤 완전히 빠지는 데도 비슷하게 걸린다 [[harrison 22: 463장 p.3667]]. 용량 반응 : 벤라팍신 · 보티옥세틴은 SSRI 와 달리 비교적 선형의 용량 반응을 보인다 [[harrison 22: 463장 p.3667]]. 소견으로 — 부작용이 먼저, 효과는 나중 SSRI 는 위장 증상 · 수면 장애 · 성기능 장애가 삼환계보다 흔할 수 있고, 좌불안석은 특히 첫 주에 흔할 수 있다 [[harrison 22: 463장 p.3666]]. 효과는 2–6주 뒤다 [[harrison 22: 463장 p.3658]] — 일차 진료의 우울증 환자는 한 달 안에 호전을 못 느끼면 추가 지지가 없는 한 약 40 %가 치료를 그만둔다 [[harrison 22: 463장 p.3666]]. 세로토닌 증후군 : 뇌줄기 세로토닌 수용체의 과자극으로 근간대경련 · 초조 · 복통 · 고열 · 고혈압이 오고 사망할 수 있다 [[harrison 22: 463장 p.3666]]. 중증 소견(강직 · 고열)은 5 HT2A 가 매개한다고 보므로 해독제로 5 HT2A 길항제 시프로헵타딘을 쓴다 [[isbister 2007]]. MAO 억제제와의 병용은 절대 금기다 [[harrison 22: 463장 p.3660]]. 상호작용 : 시탈로프람 · 에스시탈로프람을 뺀 SSRI 는 P450 효소를 억제한다 — 플루옥세틴 · 파록세틴은 2D6 [[harrison 22: 463장 p.3667]]. 해리슨이 설트랄린에 적은 3A4 억제는 인체 연구에서 확인되지 않았다(아래 시험 쟁점) [[preskorn 1997]]. 임상 판단으로 — 기다린 뒤에 판정한다 충분 기간 시도 : 우울증은 목표 용량에서 6주 뒤에 반응을 평가하고, 모자라면 견디는 만큼 단계적으로 올린 뒤에 교체 · 병용을 따진다 [[harrison 22: 463장 p.3666]]. 강박장애처럼 세로토닌 약만 듣는 질환에서도 같은 논리다 — 클로미프라민의 강박장애 효과는 항우울 작용과 무관하고 [[harrison 22: 463장 p.3663]], 약물 단독으로 충분히 호전되는 환자는 50–60 % 다 [[harrison 22: 463장 p.3664]]. 질환별 기간 · 용량 기준은 임상 정리본에 둔다. 급한 증상의 다리 : 효과가 늦으므로 공황장애 초기에는 벤조디아제핀을 잠시 쓴다 [[harrison 22: 463장 p.3658]]. 약을 바꿀 때 : 플루옥세틴은 끊어도 몇 주 동안 몸에 남는다 [[harrison 22: 463장 p.3667]] — 세로토닌 약 · MAO 억제제로 넘어갈 때의 간격은 이 배설 시간에서 나온다. 시험 쟁점 — 충돌·맥락·새 근거 Z1 충돌 · 설트랄린의 P450 억제 — 시험 기준: 2D6 를 강하게 막는 SSRI 는 플루옥세틴 · 파록세틴이다 [[harrison 22: 463장 p.3667]] / 다른 기준: 해리슨은 설트랄린을 3A4 억제로 적는다 [[harrison 22: 463장 p.3667]] / 왜 다른가: 설트랄린 50–200 mg/일을 10–20일 함께 먹은 인체 연구에서 3A4 기질(알프라졸람 · 카르바마제핀 · 터페나딘)의 약동학이 변하지 않았다 [[preskorn 1997]] / 시험에서는: 상호작용이 적은 SSRI 를 고르라면 시탈로프람 · 에스시탈로프람 · 설트랄린 쪽, 2D6 억제를 물으면 플루옥세틴 · 파록세틴. Z2 충돌 · 세로토닌 증후군의 수용체 — 시험 기준: 치료는 원인 약 중단 + 벤조디아제핀, 심하면 5 HT2A 길항제 시프로헵타딘이다 [[isbister 2007]] / 다른 기준: 해리슨은 뇌줄기 5 HT1A 과자극으로 적는다 [[harrison 22: 463장 p.3666]] / 왜 다른가: 독성학은 강직 · 고열 같은 중증 소견을 5 HT2A 로 설명한다 [[isbister 2007]] / 시험에서는: 해독제의 표적을 물으면 5 HT2A 다."
   },
   {
    "id": "cn.pharm.gonadal-axis-drugs.feedback-release-suppress-bypass",
@@ -1744,8 +1744,8 @@ window.MEDKOS_INDEX = {
    "id": "cn.gi.chronic-watery-diarrhea.osmotic-vs-secretory",
    "type": "concept",
    "unit": "",
-   "updated": "2026-12-19",
-   "hash": "66d841aa",
+   "updated": "2026-12-22",
+   "hash": "0668fd8a",
    "topic": "Gastroenterology",
    "subtopic": "만성 물 설사 — 금식 반응과 삼투압 차이로 가른다",
    "tags": [],
@@ -1754,7 +1754,7 @@ window.MEDKOS_INDEX = {
    "date": "2026-12-19",
    "path": "content/concepts/gastroenterology/cn.gi.chronic-watery-diarrhea.osmotic-vs-secretory.md",
    "snippet": "판단 — 왜 금식 반응과 삼투압 차이를 먼저 보나 만성 설사의 검사는 많고 비싸고 침습적이라, 병력 · 진찰로 방향을 잡고 간단한 선별 검사로 복잡한 검사를 고른다 [[harrison 22: 49장 p.310]]. 물 설사는 기전이 둘로 갈린다. 삼투성은 먹은 것이 원인이라 금식으로 멎고, 분비성은 장이 스스로 물을 내보내 금식에도 이어진다 [[harrison 22: 49장 p.307]] [[harrison 22: 49장 p.",
-   "text": "Gastroenterology 만성 물 설사 — 금식 반응과 삼투압 차이로 가른다 만성 물 설사(chronic watery diarrhea) — 삼투성(osmotic) · 분비성(secretory) 판단 — 왜 금식 반응과 삼투압 차이를 먼저 보나 만성 설사의 검사는 많고 비싸고 침습적이라, 병력 · 진찰로 방향을 잡고 간단한 선별 검사로 복잡한 검사를 고른다 [[harrison 22: 49장 p.310]]. 물 설사는 기전이 둘로 갈린다. 삼투성은 먹은 것이 원인이라 금식으로 멎고, 분비성은 장이 스스로 물을 내보내 금식에도 이어진다 [[harrison 22: 49장 p.307]] [[harrison 22: 49장 p.308]]. 병력만으로 모자라면 대변 나트륨 · 칼륨으로 삼투압 차이를 계산한다 — 숫자 하나가 다음 검사의 방향을 정한다 [[harrison 22: 49장 p.311]]. 초진 뒤에도 약 3분의 2 는 원인이 분명하지 않아 추가 검사가 필요하다 [[harrison 22: 49장 p.311]]. 기전 — 흡수되지 않은 용질에서 삼투압 차이로 대변의 물은 장 안 용질이 붙잡는다. 분비성 설사는 장 점막의 수분 · 전해질 수송이 어긋난 것이라 대변 속 용질이 거의 전해질(나트륨 · 칼륨과 그 짝 음이온)이다 — 그래서 2 × (나트륨 + 칼륨)이 혈청 삼투압에 가깝고 차이가 없다 [[harrison 22: 49장 p.307]]. 삼투성 설사는 먹었으나 흡수되지 않은 용질(마그네슘 · 유당 · 소르비톨)이 대장의 재흡수 능력을 넘도록 물을 끈다. 이 용질은 나트륨 · 칼륨 측정에 잡히지 않아 그만큼 차이가 생기고, 용질 양에 비례해 대변 물이 늘며 먹지 않으면 멎는다 [[harrison 22: 49장 p.308]]. 탄수화물이 원인이면 대장 세균이 이를 발효해 대변 pH 가 낮아진다 [[harrison 22: 49장 p.309]]. 가르는 소견 — 금식 반응 · 삼투압 차이 · 대변 소견 정상 · 음성 결과의 한계: 삼투압 차이가 없어도 자극성 완하제는 배제되지 않고, 금식 반응도 장 절제 뒤 설사에서는 거꾸로 보일 수 있다 [[harrison 22: 49장 p.308]]. 인위 설사는 3차 기관에 의뢰된 원인 불명 설사의 15 % 까지 차지한다. 저혈압 · 저칼륨이 흔히 함께 보인다 [[harrison 22: 49장 p.310]]. 과민대장증후군의 잦은 배변은 대개 밤에 멎고 체중 감소가 드물다 [[harrison 22: 49장 p.310]]. 선택 — 유형이 다음 검사를 정한다 삼투성: 유당 · 과당 불내성과 마그네슘 섭취를 확인한다. 유당은 호기 검사나 유당 제한 뒤 재투여로 확인할 수 있다 [[harrison 22: 49장 p.311]]. 분비성: 약 부작용과 몰래 먹는 완하제를 다시 따지고, 대변 미생물 검사를 한다. 대변 마그네슘 · 완하제 농도가 높으면 부주의하거나 몰래 한 복용을 생각한다 [[harrison 22: 49장 p.311]]. 진단이 강하게 시사되면 치료 시도가 곧 검사다 — 금식으로 멎는 젊은 성인의 물 설사는 유당 제한식을, 말단 회장 절제 뒤 식후 설사는 담즙산 결합 수지를 먼저 써 볼 수 있다 [[harrison 22: 49장 p.311]]. 권고와 예외 만성 설사에 혈변이 있으면 유형 분류보다 대변 미생물 검사와 대장내시경이 먼저다. 중년 이후의 만성 염증형 설사, 특히 혈변은 대장 종양을 배제한다 [[harrison 22: 49장 p.309]] [[harrison 22: 49장 p.311]]. 과민대장증후군이 의심돼도 염증성 장질환과 현미경 대장염을 배제하려고 처음에 구불결장경과 생검으로 평가한다 — 현미경 대장염은 임상적으로 구별되지 않는다 [[harrison 22: 49장 p.311]]. 많은 질환이 둘 이상의 기전으로 설사를 일으킨다 — 유형은 출발점이지 진단이 아니다 [[harrison 22: 49장 p.307]]. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 22판 49장 p.305~311)"
+   "text": "Gastroenterology 만성 물 설사 — 금식 반응과 삼투압 차이로 가른다 만성 물 설사(chronic watery diarrhea) — 삼투성(osmotic) · 분비성(secretory) 판단 — 왜 금식 반응과 삼투압 차이를 먼저 보나 만성 설사의 검사는 많고 비싸고 침습적이라, 병력 · 진찰로 방향을 잡고 간단한 선별 검사로 복잡한 검사를 고른다 [[harrison 22: 49장 p.310]]. 물 설사는 기전이 둘로 갈린다. 삼투성은 먹은 것이 원인이라 금식으로 멎고, 분비성은 장이 스스로 물을 내보내 금식에도 이어진다 [[harrison 22: 49장 p.307]] [[harrison 22: 49장 p.308]]. 병력만으로 모자라면 대변 나트륨 · 칼륨으로 삼투압 차이를 계산한다 — 숫자 하나가 다음 검사의 방향을 정한다 [[harrison 22: 49장 p.311]]. 초진 뒤에도 약 3분의 2 는 원인이 분명하지 않아 추가 검사가 필요하다 [[harrison 22: 49장 p.311]]. 기전 — 흡수되지 않은 용질에서 삼투압 차이로 대변의 물은 장 안 용질이 붙잡는다. 분비성 설사는 장 점막의 수분 · 전해질 수송이 어긋난 것이라 대변 속 용질이 거의 전해질(나트륨 · 칼륨과 그 짝 음이온)이다 — 그래서 2 × (나트륨 + 칼륨)이 혈청 삼투압에 가깝고 차이가 없다 [[harrison 22: 49장 p.307]]. 삼투성 설사는 먹었으나 흡수되지 않은 용질(마그네슘 · 유당 · 소르비톨)이 대장의 재흡수 능력을 넘도록 물을 끈다. 이 용질은 나트륨 · 칼륨 측정에 잡히지 않아 그만큼 차이가 생기고, 용질 양에 비례해 대변 물이 늘며 먹지 않으면 멎는다 [[harrison 22: 49장 p.308]]. 탄수화물이 원인이면 대장 세균이 이를 발효해 대변 pH 가 낮아진다 [[harrison 22: 49장 p.309]]. 가르는 소견 — 금식 반응 · 삼투압 차이 · 대변 소견 정상 · 음성 결과의 한계: 삼투압 차이가 없어도 자극성 완하제는 배제되지 않고, 금식 반응도 장 절제 뒤 설사에서는 거꾸로 보일 수 있다 [[harrison 22: 49장 p.308]]. 인위 설사는 3차 기관에 의뢰된 원인 불명 설사의 15 % 까지 차지한다. 저혈압 · 저칼륨이 흔히 함께 보인다 [[harrison 22: 49장 p.310]]. 과민대장증후군의 잦은 배변은 대개 밤에 멎고 체중 감소가 드물다 [[harrison 22: 49장 p.310]]. 선택 — 유형이 다음 검사를 정한다 삼투성: 유당 · 과당 불내성과 마그네슘 섭취를 확인한다. 유당은 호기 검사나 유당 제한 뒤 재투여로 확인할 수 있다 [[harrison 22: 49장 p.311]]. 분비성: 약 부작용과 몰래 먹는 완하제를 다시 따지고, 대변 미생물 검사를 한다. 대변 마그네슘 · 완하제 농도가 높으면 부주의하거나 몰래 한 복용을 생각한다 [[harrison 22: 49장 p.311]]. 진단이 강하게 시사되면 치료 시도가 곧 검사다 — 금식으로 멎는 젊은 성인의 물 설사는 유당 제한식을, 말단 회장 절제 뒤 식후 설사는 담즙산 결합 수지를 먼저 써 볼 수 있다 [[harrison 22: 49장 p.311]]. 권고와 예외 만성 설사에 혈변이 있으면 유형 분류보다 대변 미생물 검사와 대장내시경이 먼저다. 중년 이후의 만성 염증형 설사, 특히 혈변은 대장 종양을 배제한다 [[harrison 22: 49장 p.309]] [[harrison 22: 49장 p.311]]. 과민대장증후군이 의심돼도 염증성 장질환과 현미경 대장염을 배제하려고 처음에 구불결장경과 생검으로 평가한다 — 현미경 대장염은 임상적으로 구별되지 않는다 [[harrison 22: 49장 p.311]]. 많은 질환이 둘 이상의 기전으로 설사를 일으킨다 — 유형은 출발점이지 진단이 아니다 [[harrison 22: 49장 p.307]]. 시험 쟁점 — 충돌·맥락·새 근거 Z1 맥락 · 나트륨 염 완하제의 삼투압 차이 — 시험 기준: 차이 50 mosmol/L 초과 = 삼투성 [[harrison 22: 49장 p.308]] / 다른 기준: 정상인에게 황산나트륨으로 일으킨 삼투성 설사는 차이가 50 미만이었다 [[eherer 1992]] / 왜 다른가: 흡수되지 않는 음이온이 나트륨을 붙잡아 2 × (나트륨 + 칼륨)에 잡힌다 / 시험에서는: 보기가 마그네슘 · 유당 · 소르비톨이면 50 기준을 그대로 쓰고, 「차이가 작으니 완하제가 아니다」는 틀린 보기다."
   },
   {
    "id": "cn.anat.posterior-eye-blood-supply.retinal-vs-ciliary-territory",
@@ -1968,7 +1968,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-12-18",
-   "hash": "644b634b",
+   "hash": "b68dd4dd",
    "topic": "Medical Law",
    "subtopic": "A Black Scab in the Armpit, Fever and a Trunk Rash Confirmed by Blood Test in a Farmer in Her Mid-sixties in Late October",
    "tags": [
@@ -2008,7 +2008,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-12-18",
-   "hash": "18b1ec7b",
+   "hash": "f22b1a74",
    "topic": "Ophthalmology",
    "subtopic": "Three Days of a Watery, Light-sensitive Right Eye a Week after a Cold with Lip Blisters in a Man in His Mid-thirties",
    "tags": [
@@ -2028,7 +2028,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-12-18",
-   "hash": "6f62ae4e",
+   "hash": "0a760b65",
    "topic": "General Surgery",
    "subtopic": "Pathology after Endoscopic Removal of a Sigmoid Colon Lesion Found on a Checkup Colonoscopy in a Man in His Early Sixties",
    "tags": [
@@ -2108,7 +2108,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-12-18",
-   "hash": "687d501b",
+   "hash": "3ab5edd4",
    "topic": "Psychiatry",
    "subtopic": "Twenty Minutes of Fast Breathing, Tingling Lips and Cramped Fingers Just before a Class Presentation in a Woman in Her Early Twenties",
    "tags": [
@@ -2249,7 +2249,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-12-18",
-   "hash": "1085697f",
+   "hash": "43f832c3",
    "topic": "Cardiology",
    "subtopic": "Two Days of Sharp Central Chest Pain Eased by Leaning Forward Ten Days after a Cold in a Man in His Late Twenties",
    "tags": [
@@ -2347,8 +2347,8 @@ window.MEDKOS_INDEX = {
    "id": "cn.gs.gastric-adenocarcinoma.stage-directed-resection",
    "type": "concept",
    "unit": "",
-   "updated": "2026-12-19",
-   "hash": "f4f3b128",
+   "updated": "2026-12-22",
+   "hash": "7b3ede12",
    "topic": "General Surgery",
    "subtopic": "위선암 — 병기가 절제·화학요법·전신요법을 가른다",
    "tags": [],
@@ -2356,8 +2356,8 @@ window.MEDKOS_INDEX = {
    "confidence": "medium",
    "date": "2026-12-18",
    "path": "content/concepts/general-surgery/cn.gs.gastric-adenocarcinoma.stage-directed-resection.md",
-   "snippet": "판단 — 왜 병기 평가가 치료보다 먼저인가 위선암에서 수술만 했을 때의 5년 생존율은 약 25 %다(아주 이른 암은 더 높다). 그래서 「수술할 수 있는가」와 함께 「수술만으로 되는가」를 병기로 가린다 [[harrison 22: 85장 p.647]]. 새로 진단된 수술 가능 환자의 약 70 %가 국소 진행(임상 병기 IIA · IIB · III)이고, 여기서는 수술에 전신 화학요법을 더한 다학제 치료가 생존을 늘린다 — 수술 ",
-   "text": "General Surgery 위선암 — 병기가 절제·화학요법·전신요법을 가른다 위선암(gastric adenocarcinoma) 판단 — 왜 병기 평가가 치료보다 먼저인가 위선암에서 수술만 했을 때의 5년 생존율은 약 25 %다(아주 이른 암은 더 높다). 그래서 「수술할 수 있는가」와 함께 「수술만으로 되는가」를 병기로 가린다 [[harrison 22: 85장 p.647]]. 새로 진단된 수술 가능 환자의 약 70 %가 국소 진행(임상 병기 IIA · IIB · III)이고, 여기서는 수술에 전신 화학요법을 더한 다학제 치료가 생존을 늘린다 — 수술 단독보다 5년 생존율이 10~15 % 높다 [[harrison 22: 85장 p.647]] [[harrison 22: 85장 p.648]]. 전이가 확인되면 치료 목표가 완치에서 완화로 바뀐다. 그래서 영상에서 전이가 의심되면 전이 부위를 생검해 4기를 확정한다 [[harrison 22: 85장 p.647]]. 가르는 소견 — 전이를 찾는 순서 증상은 모호한 윗배 불편감, 토혈 · 흑색변, 식욕부진과 조기 포만, 설명되지 않는 체중 감소이고 잠혈로 빈혈이 올 수 있다. 진찰은 대개 정상이지만 왼쪽 쇄골위 림프절(Virchow 림프절), 배꼽 주위 덩이, 직장 진찰의 골반 덩이, 복수, 난소 종괴(Krukenberg 종양)는 퍼진 병을 말한다 [[harrison 22: 85장 p.646]]. 순서: 흉부 · 복부 · 골반 CT → 전이가 없으면 PET/CT → 그래도 없으면 내시경초음파(endoscopic ultrasound)로 침범 깊이와 부위 림프절을 보는 것을 고려 → 수술 전 화학요법을 계획하면 복강경과 복막 세척 세포검사를 고려 [[harrison 22: 85장 p.647]]. 암배아항원(CEA) · CA19 9 는 오를 수 있으나 다른 위장관암에서도 올라 비특이적이다 [[harrison 22: 85장 p.647]]. 정상 · 음성 결과의 한계: 미만형은 PET 에서 섭취가 없을 수 있고 첫 생검이 음성일 수 있다 — 음성 하나로 병이나 전이를 배제하지 않는다 [[harrison 22: 85장 p.646]] [[harrison 22: 85장 p.647]]. 선택 — 병기가 치료를 정한다 절제 범위는 종양 위치가 정한다. 원위부 위암은 위아전절제(subtotal gastrectomy)가 선호되고, 근위부는 위전절제 또는 근위 위절제, 위식도경계부를 침범하면 식도위절제를 한다 [[harrison 22: 85장 p.647]]. 원발 종양과 부위 림프절 절제는 적절한 환자에서 복강경으로 할 수 있고, 감시 림프절 생검은 연구 밖에서는 하지 않는다. 경험 많은 외과의의 수술 사망률은 2 % 이하로 기대한다 [[harrison 22: 85장 p.648]]. 수술 뒤에는 전신요법을 받거나 끝까지 마치는 환자가 절반에 못 미친다 — 일부 기관이 치료 전부를 수술 전에 주는 쪽을 선호하는 이유다 [[harrison 22: 85장 p.649]]. 수술 전 화학요법을 받고 R0 · D2(D1+) 절제를 한 환자에서 수술 후 화학방사선은 성적을 높이지 못했다. R1 · R2 절제로 끝났으면 수술 후 화학방사선을 고려할 수 있다 [[harrison 22: 85장 p.649]]. 권고와 예외 위식도경계부 종양은 대개 식도암처럼 수술 전 화학방사선을 쓴다 — 위 몸통 · 원위부 암과 다른 점이다 [[harrison 22: 85장 p.649]]. CDH1 생식세포 변이는 미만형(반지세포) 위암 위험을 크게 높여, 위험을 줄이는 예방적 위절제가 선택지다 [[harrison 22: 85장 p.646]]. 4기에서 출혈은 짧은 일정의 방사선으로, 위출구 폐쇄는 십이지장 스텐트로 완화할 수 있고 선택된 환자에서는 수술을 한다 [[harrison 22: 85장 p.649]]. 일본 · 한국은 위내시경을 포함한 조기 발견 프로그램으로 조기 위암 발견이 늘고 사망률이 줄었다 [[harrison 22: 85장 p.646]]. 국내 위암 진료지침과 갈리는 곳(내시경 절제 기준 · 림프절 절제 범위 · 수술 전후 화학요법 순서)은 아래 시험 쟁점에 모았다. 시험 쟁점 — 충돌·맥락·새 근거 Z1 맥락 · 내시경 절제 절대 적응증 — 시험 기준: 분화형(고 · 중분화 관상 · 유두상) 조기위암으로 내시경상 점막암 · 지름 2 cm 이하 · 궤양 없음이면 내시경 절제를 권한다 [[kr kgca gastric cancer: p.25]] / 다른 기준: 해리슨은 지름 ≤ 2 cm · 고~중등도 분화 · 깊은 점막하층 침범 없음(T1) · 림프혈관 침범과 림프절 전이 없음으로 적고 궤양 유무는 기준에 넣지 않는다 [[harrison 22: 85장 p.647]] / 왜 다른가: 해리슨은 이런 병변이 미국에서 흔하지 않다고 적고 일본 등 고발생 지역의 결과를 든다 [[harrison 22: 85장 p.647]] / 시험에서는: KMLE 는 분화형 · 점막암 · 2 cm 이하 · 궤양 없음 · USMLE 는 ≤ 2 cm · 분화형 · 깊은 점막하층 침범 없음. Z2 맥락 · 내시경 절제 확대 적응증 — 시험 기준: 분화형 점막암은 궤양이 없으면 2 cm 를 넘어도, 궤양이 있으면 3 cm 이하에서 내시경 점막하 박리가 림프절 절제를 포함한 위절제와 함께 선택지다. 미분화형은 2 cm 이하 · 점막암 · 궤양 없음일 때만 충분한 논의 뒤 신중히 고려한다 [[kr kgca gastric cancer: p.26–27]] / 다른 기준: 해리슨은 ≤ 2 cm · 분화형 한 묶음만 제시하고 확대 적응증을 서술하지 않는다 [[harrison 22: 85장 p.647]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 는 확대 적응증(궤양 없으면 크기 무관 · 궤양 있으면 3 cm 이하)을 적용 · USMLE 는 해리슨 기준을 넘는 병변은 수술적 절제가 기본. Z3 맥락 · 림프절 절제 범위 — 시험 기준: 위암의 표준 림프절 절제는 D2 이고, 조기위암(cT1N0)은 D1+ 절제도 할 수 있다 [[kr kgca gastric cancer: p.48, p.57]] / 다른 기준: 해리슨은 미국 기준으로 비장을 보존하고 췌장 절제를 피하는 변형 D2(D1+) 절제와 림프절 15개 이상 검사를 적는다 [[harrison 22: 85장 p.648]] / 왜 다른가: 대조 파일에 적힌 까닭 없음(국내 지침은 D2 의 근거로 Dutch 시험의 장기 생존 자료를 든다) / 시험에서는: KMLE 는 진행위암 D2 표준 · 조기위암 D1+ 가능 · USMLE 는 변형 D2(D1+) · 림프절 15개 이상. Z4 맥락 · 절제 가능 국소 진행 위암의 화학요법 순서 — 시험 기준: 근치적 D2 위절제 뒤 병리 병기 II · III 에 보조 화학요법(S 1 또는 카페시타빈 + 옥살리플라틴)이 표준이고, 수술 전 화학요법은 조건부 선택지다 [[kr kgca gastric cancer: p.57, p.59]] / 다른 기준: 해리슨은 임상 병기 II · III 에서 수술 전 백금 + 플루오로피리미딘(매우 건강하면 FLOT) → 절제 → 가능하면 수술 후 화학요법을 표준 접근으로 적는다 [[harrison 22: 85장 p.648]] [[harrison 22: 85장 p.649]] / 왜 다른가: 국내 지침은 FLOT 가 아시아 인구에서 연구되지 않아 추가 근거 없이 채택하지 않는다고 적는다 [[kr kgca gastric cancer: p.60]] / 시험에서는: KMLE 는 D2 절제 뒤 보조 화학요법(S 1 · CAPOX) · USMLE 는 수술 전 화학요법 뒤 절제."
+   "snippet": "판단 — 왜 병기 평가가 치료보다 먼저인가 해리슨(미국 자료 중심)은 위선암에서 수술만 했을 때의 5년 생존율을 약 25 %로 적는다(아주 이른 암은 더 높다). 그래서 「수술할 수 있는가」와 함께 「수술만으로 되는가」를 병기로 가린다 [[harrison 22: 85장 p.647]]. 새로 진단된 수술 가능 환자의 약 70 %가 국소 진행(임상 병기 IIA · IIB · III)이고, 여기서는 수술에 전신 화학요법을 더한 다학",
+   "text": "General Surgery 위선암 — 병기가 절제·화학요법·전신요법을 가른다 위선암(gastric adenocarcinoma) 판단 — 왜 병기 평가가 치료보다 먼저인가 해리슨(미국 자료 중심)은 위선암에서 수술만 했을 때의 5년 생존율을 약 25 %로 적는다(아주 이른 암은 더 높다). 그래서 「수술할 수 있는가」와 함께 「수술만으로 되는가」를 병기로 가린다 [[harrison 22: 85장 p.647]]. 새로 진단된 수술 가능 환자의 약 70 %가 국소 진행(임상 병기 IIA · IIB · III)이고, 여기서는 수술에 전신 화학요법을 더한 다학제 치료가 생존을 늘린다 — 수술 단독보다 5년 생존율이 10~15 % 높다 [[harrison 22: 85장 p.647]] [[harrison 22: 85장 p.648]]. 전이가 확인되면 치료 목표가 완치에서 완화로 바뀐다. 그래서 영상에서 전이가 의심되면 전이 부위를 생검해 4기를 확정한다 [[harrison 22: 85장 p.647]]. 가르는 소견 — 전이를 찾는 순서 증상은 모호한 윗배 불편감, 토혈 · 흑색변, 식욕부진과 조기 포만, 설명되지 않는 체중 감소이고 잠혈로 빈혈이 올 수 있다. 진찰은 대개 정상이지만 왼쪽 쇄골위 림프절(Virchow 림프절), 배꼽 주위 덩이, 직장 진찰의 골반 덩이, 복수, 난소 종괴(Krukenberg 종양)는 퍼진 병을 말한다 [[harrison 22: 85장 p.646]]. 순서: 흉부 · 복부 · 골반 CT → 전이가 없으면 PET/CT → 그래도 없으면 내시경초음파(endoscopic ultrasound)로 침범 깊이와 부위 림프절을 보는 것을 고려 → 수술 전 화학요법을 계획하면 복강경과 복막 세척 세포검사를 고려 [[harrison 22: 85장 p.647]]. 암배아항원(CEA) · CA19 9 는 오를 수 있으나 다른 위장관암에서도 올라 비특이적이다 [[harrison 22: 85장 p.647]]. 정상 · 음성 결과의 한계: 미만형은 PET 에서 섭취가 없을 수 있고 첫 생검이 음성일 수 있다 — 음성 하나로 병이나 전이를 배제하지 않는다 [[harrison 22: 85장 p.646]] [[harrison 22: 85장 p.647]]. 선택 — 병기가 치료를 정한다 절제 범위는 종양 위치가 정한다. 원위부 위암은 위아전절제(subtotal gastrectomy)가 선호되고, 근위부는 위전절제 또는 근위 위절제, 위식도경계부를 침범하면 식도위절제를 한다 [[harrison 22: 85장 p.647]]. 원발 종양과 부위 림프절 절제는 적절한 환자에서 복강경으로 할 수 있고, 감시 림프절 생검은 연구 밖에서는 하지 않는다. 경험 많은 외과의의 수술 사망률은 2 % 이하로 기대한다 [[harrison 22: 85장 p.648]]. 수술 뒤에는 전신요법을 받거나 끝까지 마치는 환자가 절반에 못 미친다 — 일부 기관이 치료 전부를 수술 전에 주는 쪽을 선호하는 이유다 [[harrison 22: 85장 p.649]]. 수술 전 화학요법을 받고 R0 · D2(D1+) 절제를 한 환자에서 수술 후 화학방사선은 성적을 높이지 못했다. R1 · R2 절제로 끝났으면 수술 후 화학방사선을 고려할 수 있다 [[harrison 22: 85장 p.649]]. 권고와 예외 위식도경계부 선암이 국소 진행이면 수술 전후 FLOT 이 우선이다 — 식도 선암의 ESOPEC 시험에서 수술 전 화학방사선보다 3년 생존율이 높았다(57.4 % 대 50.7 %) [[esopec 2025]] [[harrison 22: 85장 p.644]]. 해리슨 위암 절의 「식도암처럼 수술 전 화학방사선」 [[harrison 22: 85장 p.649]]과 갈리는 곳은 아래 Z5. CDH1 생식세포 변이는 미만형(반지세포) 위암 위험을 크게 높여, 위험을 줄이는 예방적 위절제가 선택지다 [[harrison 22: 85장 p.646]]. 4기에서 출혈은 짧은 일정의 방사선으로, 위출구 폐쇄는 십이지장 스텐트로 완화할 수 있고 선택된 환자에서는 수술을 한다 [[harrison 22: 85장 p.649]]. 일본 · 한국은 위내시경을 포함한 조기 발견 프로그램으로 조기 위암 발견이 늘고 사망률이 줄었다 [[harrison 22: 85장 p.646]]. 국내 위암 진료지침과 갈리는 곳(내시경 절제 기준 · 림프절 절제 범위 · 수술 전후 화학요법 순서)은 아래 시험 쟁점에 모았다. 시험 쟁점 — 충돌·맥락·새 근거 Z1 맥락 · 내시경 절제 절대 적응증 — 시험 기준: 분화형(고 · 중분화 관상 · 유두상) 조기위암으로 내시경상 점막암 · 지름 2 cm 이하 · 궤양 없음이면 내시경 절제를 권한다 [[kr kgca gastric cancer: p.25]] / 다른 기준: 해리슨은 지름 ≤ 2 cm · 고~중등도 분화 · 깊은 점막하층 침범 없음(T1) · 림프혈관 침범과 림프절 전이 없음으로 적고 궤양 유무는 기준에 넣지 않는다 [[harrison 22: 85장 p.647]] / 왜 다른가: 해리슨은 이런 병변이 미국에서 흔하지 않다고 적고 일본 등 고발생 지역의 결과를 든다 [[harrison 22: 85장 p.647]] / 시험에서는: KMLE 는 분화형 · 점막암 · 2 cm 이하 · 궤양 없음 · USMLE 는 ≤ 2 cm · 분화형 · 깊은 점막하층 침범 없음. Z2 맥락 · 내시경 절제 확대 적응증 — 시험 기준: 분화형 점막암은 궤양이 없으면 2 cm 를 넘어도, 궤양이 있으면 3 cm 이하에서 내시경 점막하 박리가 림프절 절제를 포함한 위절제와 함께 선택지다. 미분화형은 2 cm 이하 · 점막암 · 궤양 없음일 때만 충분한 논의 뒤 신중히 고려한다 [[kr kgca gastric cancer: p.26–27]] / 다른 기준: 해리슨은 ≤ 2 cm · 분화형 한 묶음만 제시하고 확대 적응증을 서술하지 않는다 [[harrison 22: 85장 p.647]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 는 확대 적응증(궤양 없으면 크기 무관 · 궤양 있으면 3 cm 이하)을 적용 · USMLE 는 해리슨 기준을 넘는 병변은 수술적 절제가 기본. Z3 맥락 · 림프절 절제 범위 — 시험 기준: 위암의 표준 림프절 절제는 D2 이고, 조기위암(cT1N0)은 D1+ 절제도 할 수 있다 [[kr kgca gastric cancer: p.48, p.57]] / 다른 기준: 해리슨은 미국 기준으로 비장을 보존하고 췌장 절제를 피하는 변형 D2(D1+) 절제와 림프절 15개 이상 검사를 적는다 [[harrison 22: 85장 p.648]] / 왜 다른가: 대조 파일에 적힌 까닭 없음(국내 지침은 D2 의 근거로 Dutch 시험의 장기 생존 자료를 든다) / 시험에서는: KMLE 는 진행위암 D2 표준 · 조기위암 D1+ 가능 · USMLE 는 변형 D2(D1+) · 림프절 15개 이상. Z4 맥락 · 절제 가능 국소 진행 위암의 화학요법 순서 — 시험 기준: 근치적 D2 위절제 뒤 병리 병기 II · III 에 보조 화학요법(S 1 또는 카페시타빈 + 옥살리플라틴)이 표준이고, 수술 전 화학요법은 조건부 선택지다 [[kr kgca gastric cancer: p.57, p.59]] / 다른 기준: 해리슨은 임상 병기 II · III 에서 수술 전 백금 + 플루오로피리미딘(매우 건강하면 FLOT) → 절제 → 가능하면 수술 후 화학요법을 표준 접근으로 적는다 [[harrison 22: 85장 p.648]] [[harrison 22: 85장 p.649]] / 왜 다른가: 국내 지침은 FLOT 가 아시아 인구에서 연구되지 않아 추가 근거 없이 채택하지 않는다고 적는다 [[kr kgca gastric cancer: p.60]] / 시험에서는: KMLE 는 D2 절제 뒤 보조 화학요법(S 1 · CAPOX) · USMLE 는 수술 전 화학요법 뒤 절제. Z5 충돌 · 위식도경계부 선암의 수술 전 치료 — 시험 기준: 국소 진행 선암은 수술 전후 FLOT [[harrison 22: 85장 p.644]] [[esopec 2025]] / 다른 기준: 해리슨 같은 장의 위암 절은 식도암처럼 수술 전 화학방사선을 쓴다고 적는다 [[harrison 22: 85장 p.649]] / 왜 다른가: 위암 절의 서술이 ESOPEC(식도 선암 438명, 사망 위험비 0.70) 이전 관행을 그대로 담고 있다 [[esopec 2025]] / 시험에서는: 선암 = 수술 전후 화학요법, 편평세포암 = 화학방사선으로 가른다. Z6 새 근거 · 수술 전후 FLOT + 더발루맙 — 시험 기준: 절제 가능 위 · 위식도경계부 선암의 수술 전후 화학요법은 FLOT 이다 [[harrison 22: 85장 p.648]] / 다른 기준: MATTERHORN(948명)에서 더발루맙을 더하면 2년 무사건 생존율이 67.4 % 대 58.5 %로 높았다 [[matterhorn 2025]] / 왜 다른가: 해리슨 22판 뒤에 나온 3상 결과다 / 시험에서는: 아직 정답을 바꾸지 않는다 — 국내 허가 · 급여는 대조하지 않았다."
   },
   {
    "id": "usmle-2026-0368",
@@ -2474,7 +2474,7 @@ window.MEDKOS_INDEX = {
    "type": "usmle",
    "unit": "",
    "updated": "2026-12-17",
-   "hash": "3fc73f78",
+   "hash": "62606762",
    "topic": "Internal Medicine",
    "subtopic": "Two Weeks of Intermittent Fluttering in the Chest in a 74-Year-Old Woman With Hypertension and Type 2 Diabetes, Whose Tracing Is Shown",
    "tags": [
@@ -3376,7 +3376,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-12-16",
-   "hash": "e7be1933",
+   "hash": "cb617742",
    "topic": "Medical Law",
    "subtopic": "A Daughter Asking for Her Bedridden Mother's Usual Prescription at a Neighborhood Clinic",
    "tags": [
@@ -3389,7 +3389,7 @@ window.MEDKOS_INDEX = {
    "date": "2026-12-16",
    "path": "content/kmle/2026/kmle-2026-2182.md",
    "snippet": "동네 의원에서 5년째 고혈압과 2형 당뇨병으로 진료를 받던 78세 여자가 1년 전 뇌경색으로 오른쪽 몸을 쓰지 못하게 되어 집에서 누워 지낸다. 그 뒤로도 이 의원에서 같은 상병으로 같은 약을 처방받아 왔고, 지난달까지 석 달마다 보호자와 함께 휠체어로 내원하여 의사가 직접 진찰하였다. 최근 욕창 치료로 외출이 더 어려워졌다. 환자의 딸이 오늘 혼자 의원에 와서 어머니의 상태가 평소와 같다며 같은 약의 처방전을 받아 가겠다고 ",
-   "text": "Medical Law A Daughter Asking for Her Bedridden Mother's Usual Prescription at a Neighborhood Clinic medical-service-act prescription proxy-receipt KMLE 2026 / Claude 동네 의원에서 5년째 고혈압과 2형 당뇨병으로 진료를 받던 78세 여자가 1년 전 뇌경색으로 오른쪽 몸을 쓰지 못하게 되어 집에서 누워 지낸다. 그 뒤로도 이 의원에서 같은 상병으로 같은 약을 처방받아 왔고, 지난달까지 석 달마다 보호자와 함께 휠체어로 내원하여 의사가 직접 진찰하였다. 최근 욕창 치료로 외출이 더 어려워졌다. 환자의 딸이 오늘 혼자 의원에 와서 어머니의 상태가 평소와 같다며 같은 약의 처방전을 받아 가겠다고 한다. 딸은 신분증과 가족관계증명서를 가져왔다. 의사는 진료기록을 확인하고 지금까지의 처방을 그대로 이어도 환자와 약에 대한 안전성에 문제가 없다고 판단하였다. 의사가 할 조치로 가장 적절한 것은? A. 교부 거부 후 환자 내원 요청 B. 보건소장 승인 뒤 딸에게 교부 C. 의사 방문 진료 뒤에만 교부 D. 약국에 처방전 직접 송부 E. 딸에게 처방전 교부 거동이 현저히 곤란하고 같은 상병에 장기간 같은 처방이 이어지며 의사가 안전성을 인정하면 직계비속 등 대리수령자에게 처방전을 교부할 수 있다(의료법 제17조의2)."
+   "text": "Medical Law A Daughter Asking for Her Bedridden Mother's Usual Prescription at a Neighborhood Clinic medical-service-act prescription proxy-receipt KMLE 2026 / Claude 동네 의원에서 5년째 고혈압과 2형 당뇨병으로 진료를 받던 78세 여자가 1년 전 뇌경색으로 오른쪽 몸을 쓰지 못하게 되어 집에서 누워 지낸다. 그 뒤로도 이 의원에서 같은 상병으로 같은 약을 처방받아 왔고, 지난달까지 석 달마다 보호자와 함께 휠체어로 내원하여 의사가 직접 진찰하였다. 최근 욕창 치료로 외출이 더 어려워졌다. 환자의 딸이 오늘 혼자 의원에 와서 어머니의 상태가 평소와 같다며 같은 약의 처방전을 받아 가겠다고 한다. 딸은 자신의 신분증, 어머니의 신분증 사본, 가족관계증명서를 가져와 대리수령 신청서를 작성하였다. 의사는 진료기록을 확인하고 지금까지의 처방을 그대로 이어도 환자와 약에 대한 안전성에 문제가 없다고 판단하였다. 의사가 할 조치로 가장 적절한 것은? A. 교부 거부 후 환자 내원 요청 B. 보건소장 승인 뒤 딸에게 교부 C. 의사 방문 진료 뒤에만 교부 D. 약국에 처방전 직접 송부 E. 딸에게 처방전 교부 거동이 현저히 곤란하고 같은 상병에 장기간 같은 처방이 이어지며 의사가 안전성을 인정하면 직계비속 등 대리수령자에게 처방전을 교부할 수 있다(의료법 제17조의2)."
   },
   {
    "id": "kmle-2026-2181",
@@ -3456,7 +3456,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-12-16",
-   "hash": "33bae0c4",
+   "hash": "01694094",
    "topic": "Obstetrics & Gynecology",
    "subtopic": "A Small Baby on Ultrasound with a Reassuring Heart Tracing at Thirty-nine Weeks in a Woman in Her First Pregnancy",
    "tags": [
@@ -3536,7 +3536,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-12-16",
-   "hash": "cd6b5a75",
+   "hash": "8ce318e1",
    "topic": "Hematology",
    "subtopic": "A Week of Tiny Red Spots on the Shins and Bleeding Gums When Brushing in a Woman in Her Early Thirties",
    "tags": [
@@ -3556,7 +3556,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-12-16",
-   "hash": "76c1d4d3",
+   "hash": "743754a3",
    "topic": "Nephrology",
    "subtopic": "Cola-colored Urine the Day after a Sore Throat for the Second Time This Year in a University Student in His Early Twenties",
    "tags": [
@@ -3637,7 +3637,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-12-16",
-   "hash": "ea5ed74f",
+   "hash": "dfae5043",
    "topic": "Cardiology",
    "subtopic": "Four Months of Chest Pressure on Brisk Walking in a Man in His Late Sixties with Chronic Lung Disease, Weak Kidneys and Leg Pain When Walking Far",
    "tags": [
@@ -3650,14 +3650,14 @@ window.MEDKOS_INDEX = {
    "date": "2026-12-16",
    "path": "content/kmle/2026/kmle-2026-2169.md",
    "snippet": "68세 남자가 4개월 전부터 빨리 걸으면 가슴 한가운데가 눌리는 느낌이 들어 왔다. 증상은 3~5분 쉬면 사라지고 최근에 더 잦아지거나 쉴 때 생긴 적은 없다. 15년 전부터 만성 폐쇄성 폐질환으로 흡입제를 쓰며 지난겨울에도 쌕쌕거림이 심해져 입원했다. 2형 당뇨병과 만성 콩팥병으로 치료 중이다. 2년 전 요추관 협착증을 진단받았고 200 m쯤 걸으면 양쪽 엉덩이와 다리가 저리고 아파 앉아 쉬어야 한다. 진찰에서 호기 끝에 약",
-   "text": "Cardiology Four Months of Chest Pressure on Brisk Walking in a Man in His Late Sixties with Chronic Lung Disease, Weak Kidneys and Leg Pain When Walking Far stable-angina stress-testing dobutamine-echocardiography KMLE 2026 / Claude 68세 남자가 4개월 전부터 빨리 걸으면 가슴 한가운데가 눌리는 느낌이 들어 왔다. 증상은 3~5분 쉬면 사라지고 최근에 더 잦아지거나 쉴 때 생긴 적은 없다. 15년 전부터 만성 폐쇄성 폐질환으로 흡입제를 쓰며 지난겨울에도 쌕쌕거림이 심해져 입원했다. 2형 당뇨병과 만성 콩팥병으로 치료 중이다. 2년 전 요추관 협착증을 진단받았고 200 m쯤 걸으면 양쪽 엉덩이와 다리가 저리고 아파 앉아 쉬어야 한다. 진찰에서 호기 끝에 약한 쌕쌕거림이 들리고 심잡음은 없으며 발등동맥은 양쪽 모두 잘 만져진다. 안정 시 심전도는 동리듬이고 ST 분절·T파 이상과 각차단은 없다. 심초음파에서 좌심실 박출률은 60 %이고 국소 벽운동 이상은 없다. 진단을 위한 검사로 가장 적절한 것은? A. 도부타민 부하 심초음파 B. 운동부하 심전도 C. 관상동맥 CT 혈관조영술 D. 아데노신 부하 심근관류 SPECT E. 24시간 활동 심전도 운동을 못 하는 안정형 협심증 의심 환자에서 아데노신(기관지 질환)과 조영제(신기능 저하)를 피하면 도부타민 부하 심초음파가 적절하다."
+   "text": "Cardiology Four Months of Chest Pressure on Brisk Walking in a Man in His Late Sixties with Chronic Lung Disease, Weak Kidneys and Leg Pain When Walking Far stable-angina stress-testing dobutamine-echocardiography KMLE 2026 / Claude 68세 남자가 4개월 전부터 빨리 걸으면 가슴 한가운데가 눌리는 느낌이 들어 왔다. 증상은 3~5분 쉬면 사라지고 최근에 더 잦아지거나 쉴 때 생긴 적은 없다. 15년 전부터 만성 폐쇄성 폐질환으로 흡입제를 쓰며 지난겨울에도 쌕쌕거림이 심해져 입원했다. 2형 당뇨병과 만성 콩팥병으로 치료 중이다. 2년 전 요추관 협착증을 진단받았고 200 m쯤 걸으면 양쪽 엉덩이와 다리가 저리고 아파 앉아 쉬어야 한다. 진찰에서 호기 끝에 약한 쌕쌕거림이 들리고 심잡음은 없으며 발등동맥은 양쪽 모두 잘 만져진다. 안정 시 심전도는 동리듬이고 ST 분절·T파 이상과 각차단은 없다. 심초음파에서 좌심실 박출률은 60 %이고 국소 벽운동 이상은 없다. 진단을 위한 검사로 가장 적절한 것은? A. 도부타민 부하 심초음파 B. 운동부하 심전도 C. 관상동맥 CT 혈관조영술 D. 아데노신 부하 심근관류 SPECT E. 24시간 활동 심전도 운동을 못 하는 안정형 협심증 의심 환자에서 아데노신(기관지 질환)은 피하고, 신기능이 떨어져 조영제가 필요 없는 검사를 먼저 고르면 도부타민 부하 심초음파가 적절하다."
   },
   {
    "id": "kmle-2026-2168",
    "type": "kmle",
    "unit": "",
    "updated": "2026-12-16",
-   "hash": "1699c9a4",
+   "hash": "a0aa23f2",
    "topic": "Cardiology",
    "subtopic": "High Readings at Three Visits and Protein in the Urine on Two Tests in an Office Worker in His Mid-fifties Who Stopped One Pill for a Dry Cough",
    "tags": [
@@ -4256,8 +4256,8 @@ window.MEDKOS_INDEX = {
    "id": "cn.gi.nausea-vomiting.antiemetic-by-pathway",
    "type": "concept",
    "unit": "",
-   "updated": "2026-12-16",
-   "hash": "be2adcb8",
+   "updated": "2026-12-22",
+   "hash": "fb1bca7f",
    "topic": "Gastroenterology",
    "subtopic": "구역·구토 — 자극 경로에 맞춰 항구토제를 고른다",
    "tags": [],
@@ -4266,7 +4266,7 @@ window.MEDKOS_INDEX = {
    "date": "2026-12-16",
    "path": "content/concepts/gastroenterology/cn.gi.nausea-vomiting.antiemetic-by-pathway.md",
    "snippet": "판단 — 왜 경로부터 가르는가 항구토제는 대부분 중추에 작용하지만 계열마다 듣는 원인이 다르게 검증되어 있다. 그래서 「무엇이 구토를 일으켰나」가 곧 「어느 수용체를 막을까」를 정한다 [[harrison 22: 48장 p.298]]. 치료의 첫걸음은 약이 아니라 고칠 수 있는 이상을 고치는 것이다 — 원인으로 보이는 약은 끊거나 줄이고, 저칼륨혈증 · 대사성 알칼리증이 있으면 전해질을 보충한다 [[harrison 22: 48장",
-   "text": "Gastroenterology 구역·구토 — 자극 경로에 맞춰 항구토제를 고른다 구역 · 구토(nausea and vomiting) 판단 — 왜 경로부터 가르는가 항구토제는 대부분 중추에 작용하지만 계열마다 듣는 원인이 다르게 검증되어 있다. 그래서 「무엇이 구토를 일으켰나」가 곧 「어느 수용체를 막을까」를 정한다 [[harrison 22: 48장 p.298]]. 치료의 첫걸음은 약이 아니라 고칠 수 있는 이상을 고치는 것이다 — 원인으로 보이는 약은 끊거나 줄이고, 저칼륨혈증 · 대사성 알칼리증이 있으면 전해질을 보충한다 [[harrison 22: 48장 p.298]]. 위마비(gastroparesis)는 구토 중추가 아니라 위 배출 지연이 문제라 위 배출을 촉진하는 약을 쓴다 [[harrison 22: 48장 p.299]]. 기전 — 구토 자극이 들어오는 길 구토는 뇌간의 핵들이 조정하고, 자극은 여러 자리에서 들어온다. 멀미 · 속귀 질환은 미로 경로(전정의 M1 · H1), 위 자극 물질과 시스플라틴 같은 세포독성 약은 미주 구심신경(5 HT3)을 탄다 [[harrison 22: 48장 p.297]]. 숨뇌의 맨아래구역(area postrema)은 혈액으로 오는 자극 — 구토 유발 약 · 세균 독소 · 요독 · 케톤산증 — 에 반응해 화학수용체 유발대(chemoreceptor trigger zone)라 불리며, 5 HT3 · M1 · H1 · D2 경로가 지난다 [[harrison 22: 48장 p.297]]. 중추의 NK1 수용체는 구역과 구토 모두를 매개한다 [[harrison 22: 48장 p.297]]. 선택 — 경로에 맞는 약 위마비를 의심할 단서는 식후 한 시간 안의 구토, 며칠 전 음식이 섞인 토물, 진탕음(succussion splash)이다. 위내시경으로 궤양 · 종양을 배제하고(위마비면 음식 잔류), 방사성 표지 식사의 위 신티그래피(gastric scintigraphy)로 배출 지연을 확인한다 [[harrison 22: 48장 p.298]]. 위마비에서는 저잔사 · 작은 입자 식사가 효과가 오래가고, 당뇨병 위마비는 혈당 조절을 최적화한다 [[harrison 22: 48장 p.298]]. 혈액뇌장벽을 넘는 도파민 길항제는 불안 · 기분 변화 · 운동장애 · 고프로락틴혈증(젖분비 · 성기능 장애)을 일으킬 수 있다 [[harrison 22: 48장 p.299]]. QTc 연장 환자에서 부정맥 위험을 높이는 약이 있어, 일부 약은 심전도 추적을 권한다 [[harrison 22: 48장 p.299]]. 권고와 예외 임신 구역: 항구토제의 기형 유발 연구는 결과가 엇갈려 조심해서 쓴다. 메클리진 · 독실아민 · 프로클로르페라진 · 온단세트론의 효과는 제한적이고, 일부 산과 의사는 피리독신 · 지압 · 생강을 권한다 [[harrison 22: 48장 p.300]]. 대마 과다구토 증후군(cannabinoid hyperemesis syndrome)은 1년 넘게 주 4일 이상 많은 양의 대마를 쓴 사람의 주기적 구토로, 6개월 이상 끊으면 사라진다. 급성기에는 통상의 항구토제가 덜 듣고 할로페리돌 · 캡사이신 크림 · 벤조디아제핀이 도움이 될 수 있다 [[harrison 22: 48장 p.298]] [[harrison 22: 48장 p.300]]. 돔페리돈은 미국에서는 구할 수 없다 [[harrison 22: 48장 p.299]]. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 48장 p.297~300)"
+   "text": "Gastroenterology 구역·구토 — 자극 경로에 맞춰 항구토제를 고른다 구역 · 구토(nausea and vomiting) 판단 — 왜 경로부터 가르는가 항구토제는 대부분 중추에 작용하지만 계열마다 듣는 원인이 다르게 검증되어 있다. 그래서 「무엇이 구토를 일으켰나」가 곧 「어느 수용체를 막을까」를 정한다 [[harrison 22: 48장 p.298]]. 치료의 첫걸음은 약이 아니라 고칠 수 있는 이상을 고치는 것이다 — 원인으로 보이는 약은 끊거나 줄이고, 저칼륨혈증 · 대사성 알칼리증이 있으면 전해질을 보충한다 [[harrison 22: 48장 p.298]]. 위마비(gastroparesis)는 구토 중추가 아니라 위 배출 지연이 문제라 위 배출을 촉진하는 약을 쓴다 [[harrison 22: 48장 p.299]]. 기전 — 구토 자극이 들어오는 길 구토는 뇌간의 핵들이 조정하고, 자극은 여러 자리에서 들어온다. 멀미 · 속귀 질환은 미로 경로(전정의 M1 · H1), 위 자극 물질과 시스플라틴 같은 세포독성 약은 미주 구심신경(5 HT3)을 탄다 [[harrison 22: 48장 p.297]]. 숨뇌의 맨아래구역(area postrema)은 혈액으로 오는 자극 — 구토 유발 약 · 세균 독소 · 요독 · 케톤산증 — 에 반응해 화학수용체 유발대(chemoreceptor trigger zone)라 불리며, 5 HT3 · M1 · H1 · D2 경로가 지난다 [[harrison 22: 48장 p.297]]. 중추의 NK1 수용체는 구역과 구토 모두를 매개한다 [[harrison 22: 48장 p.297]]. 선택 — 경로에 맞는 약 위마비를 의심할 단서는 식후 한 시간 안의 구토, 며칠 전 음식이 섞인 토물, 진탕음(succussion splash)이다. 위내시경으로 궤양 · 종양을 배제하고(위마비면 음식 잔류), 방사성 표지 식사의 위 신티그래피(gastric scintigraphy)로 배출 지연을 확인한다 [[harrison 22: 48장 p.298]]. 위마비에서는 저잔사 · 작은 입자 식사가 효과가 오래가고, 당뇨병 위마비는 혈당 조절을 최적화한다 [[harrison 22: 48장 p.298]]. 혈액뇌장벽을 넘는 도파민 길항제는 불안 · 기분 변화 · 운동장애 · 고프로락틴혈증(젖분비 · 성기능 장애)을 일으킬 수 있다 [[harrison 22: 48장 p.299]]. QTc 연장 환자에서 부정맥 위험을 높이는 약이 있어, 일부 약은 심전도 추적을 권한다 [[harrison 22: 48장 p.299]]. 권고와 예외 임신 구역: 항구토제의 기형 유발 연구는 결과가 엇갈려 조심해서 쓴다. 메클리진 · 독실아민 · 프로클로르페라진 · 온단세트론의 효과는 제한적이고, 일부 산과 의사는 피리독신 · 지압 · 생강을 권한다 [[harrison 22: 48장 p.300]]. 대마 과다구토 증후군(cannabinoid hyperemesis syndrome)은 1년 넘게 주 4일 이상 많은 양의 대마를 쓴 사람의 주기적 구토로, 6개월 이상 끊으면 사라진다. 급성기에는 통상의 항구토제가 덜 듣고 할로페리돌 · 캡사이신 크림 · 벤조디아제핀이 도움이 될 수 있다 [[harrison 22: 48장 p.298]] [[harrison 22: 48장 p.300]]. 돔페리돈은 미국에서는 구할 수 없다 [[harrison 22: 48장 p.299]]. 시험 쟁점 — 충돌·맥락·새 근거 Z1 새 근거 · 고도 구토 유발 항암제의 예방 조합 — 시험 기준: 5 HT3 길항제 + NK1 길항제 + 글루코코르티코이드 [[harrison 22: 48장 p.299]] / 다른 기준: ASCO 는 성인에게 올란자핀을 더한 4제를 권한다 [[asco antiemetic 2017]] [[asco antiemetic 2020]] / 왜 다른가: 3제에 올란자핀을 더하면 구역이 줄었다는 3상 시험이 나왔다 [[asco antiemetic 2017]] / 시험에서는: 3제 · 4제 어느 쪽이든 5 HT3 와 NK1 을 함께 막는 보기를 고르고, 「이미 3제인데 구역이 남는다」면 올란자핀을 더한다."
   },
   {
    "id": "usmle-2026-0356",
@@ -4295,7 +4295,7 @@ window.MEDKOS_INDEX = {
    "type": "usmle",
    "unit": "",
    "updated": "2026-12-15",
-   "hash": "af55d900",
+   "hash": "c0db9ac3",
    "topic": "Obstetrics & Gynecology",
    "subtopic": "Painless Bright Red Bleeding That Soaked a Pad at 32 Weeks in a 31-Year-Old With Two Previous Cesarean Deliveries Who Missed Her Mid-Pregnancy Scan",
    "tags": [
@@ -4309,7 +4309,7 @@ window.MEDKOS_INDEX = {
    "date": "2026-12-15",
    "path": "content/usmle/usmle-2026-0355.md",
    "snippet": "A 31 year old woman, gravida 3, para 2, at 32 weeks' gestation comes to the labor and delivery unit 1 hour after she noticed bright red vaginal bleeding that soaked one pad. The bleeding started while she was resting and has since slowed to",
-   "text": "Obstetrics & Gynecology Painless Bright Red Bleeding That Soaked a Pad at 32 Weeks in a 31-Year-Old With Two Previous Cesarean Deliveries Who Missed Her Mid-Pregnancy Scan placenta-previa third-trimester-bleeding digital-exam-contraindicated transabdominal-ultrasound USMLE-style / MedKOS (Cunningham FG, et al. Williams Obstetrics. McGraw Hill — Obstetrical Hemorrhage: Placenta Previa; American College of Obstetricians and Gynecologists. Obstetric Care Consensus No. 7: Placenta Accreta Spectrum. Obstet Gynecol. 2018;132:e259-e275) A 31 year old woman, gravida 3, para 2, at 32 weeks' gestation comes to the labor and delivery unit 1 hour after she noticed bright red vaginal bleeding that soaked one pad. The bleeding started while she was resting and has since slowed to spotting. She has no abdominal pain, contractions, or leakage of fluid, and she reports normal fetal movement. She has not had intercourse or trauma. Both previous deliveries were by cesarean section. She moved to the area at 18 weeks' gestation and has not had an ultrasound examination during this pregnancy. Her blood pressure has been normal at all visits. Her vital signs are shown. The abdomen is soft and nontender; the uterus is nontender between palpations, and no contractions are felt. A small amount of dark red blood is on the perineal pad. Laboratory results and a fetal heart rate tracing are shown. Intravenous access is obtained, and blood is sent for crossmatch. Which of the following is the most appropriate next step in management? A. Digital cervical examination B. Pelvic magnetic resonance imaging C. Oxytocin induction of labor D. Emergency cesarean delivery E. Transabdominal ultrasonography 통증 · 자궁 압통 · 수축 없이 갑자기 생긴 선홍색 출혈이고 제왕절개 두 번의 병력이 있어 전치태반을 먼저 의심한다. 산모 · 태아가 안정적이고 32주이므로 즉시 분만할 이유가 없다. 전치태반을 배제하기 전에는 손가락 내진이 대량 출혈을 일으킬 수 있어 금기이므로, 먼저 초음파(경복부, 필요하면 경질)로 태반 위치를 확인한다."
+   "text": "Obstetrics & Gynecology Painless Bright Red Bleeding That Soaked a Pad at 32 Weeks in a 31-Year-Old With Two Previous Cesarean Deliveries Who Missed Her Mid-Pregnancy Scan placenta-previa third-trimester-bleeding digital-exam-contraindicated transabdominal-ultrasound USMLE-style / MedKOS (Cunningham FG, et al. Williams Obstetrics. McGraw Hill — Obstetrical Hemorrhage: Placenta Previa; American College of Obstetricians and Gynecologists. Obstetric Care Consensus No. 7: Placenta Accreta Spectrum. Obstet Gynecol. 2018;132:e259-e275) A 31 year old woman, gravida 3, para 2, at 32 weeks' gestation comes to the labor and delivery unit 1 hour after she noticed bright red vaginal bleeding that soaked one pad. The bleeding started while she was resting and has since slowed to spotting. She has no abdominal pain, contractions, or leakage of fluid, and she reports normal fetal movement. She has not had intercourse or trauma. Both previous deliveries were by cesarean section. She moved to the area at 18 weeks' gestation and has not had an ultrasound examination during this pregnancy. Her blood pressure has been normal at all visits. Her vital signs are shown. The abdomen and uterus are soft and nontender, and no contractions are felt. A small amount of dark red blood is on the perineal pad. Laboratory results and a fetal heart rate tracing are shown. Intravenous access is obtained, and blood is sent for crossmatch. Which of the following is the most appropriate next step in management? A. Digital cervical examination B. Pelvic magnetic resonance imaging C. Oxytocin induction of labor D. Emergency cesarean delivery E. Transabdominal ultrasonography 통증 · 자궁 압통 · 수축 없이 갑자기 생긴 선홍색 출혈이고 제왕절개 두 번의 병력이 있어 전치태반을 먼저 의심한다. 산모 · 태아가 안정적이고 32주이므로 즉시 분만할 이유가 없다. 전치태반을 배제하기 전에는 손가락 내진이 대량 출혈을 일으킬 수 있어 금기이므로, 먼저 초음파(경복부, 필요하면 경질)로 태반 위치를 확인한다."
   },
   {
    "id": "usmle-2026-0354",
@@ -4471,7 +4471,7 @@ window.MEDKOS_INDEX = {
    "type": "usmle",
    "unit": "",
    "updated": "2026-12-15",
-   "hash": "d7cf702f",
+   "hash": "84d0e2be",
    "topic": "Biochemistry",
    "subtopic": "Lenses That Slipped Downward in Both Eyes and a Calf Clot After a Sprained Ankle in a Tall 14-Year-Old Boy in a Special Education Class",
    "tags": [
@@ -4486,14 +4486,14 @@ window.MEDKOS_INDEX = {
    "date": "2026-12-15",
    "path": "content/usmle/usmle-2026-0347.md",
    "snippet": "A 14 year old boy is referred by an ophthalmologist after examination for worsening vision showed that both lenses are displaced downward and inward. Two weeks ago, he developed pain and swelling of the right calf 5 days after spraining his",
-   "text": "Biochemistry Lenses That Slipped Downward in Both Eyes and a Calf Clot After a Sprained Ankle in a Tall 14-Year-Old Boy in a Special Education Class homocystinuria cystathionine-beta-synthase ectopia-lentis marfan-differential thrombosis USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 431장 Inherited Disorders of Amino Acid Metabolism in Adults; Harrison's Principles of Internal Medicine, 22e. 425장 Heritable Disorders of Connective Tissue; Morris AA, et al. Guidelines for the diagnosis and management of cystathionine beta-synthase deficiency. J Inherit Metab Dis. 2017;40:49-74) A 14 year old boy is referred by an ophthalmologist after examination for worsening vision showed that both lenses are displaced downward and inward. Two weeks ago, he developed pain and swelling of the right calf 5 days after spraining his ankle; anticoagulation was started. He has been in a special education class since the third grade because of learning difficulties. He was born at term after an uncomplicated pregnancy. His parents are first cousins and are healthy. He takes no other medications. His vital signs are shown. He is at the 98th percentile for height and the 40th percentile for weight. His arm span exceeds his height. Examination shows fair hair, pectus excavatum, and mild thoracic scoliosis. The joints are not hypermobile, and the skin is not hyperextensible. Cardiac auscultation shows no murmurs or clicks. Laboratory and imaging results are shown. A defect in which of the following proteins is the most likely cause of this patient's condition? A. Fibrillin 1 B. Methylmalonyl CoA mutase C. Cystathionine β synthase D. Lysyl hydroxylase E. Phenylalanine hydroxylase 큰 키 · 긴 팔다리 · 오목가슴은 마르판증후군과 겹치지만, 수정체가 아래 · 안쪽으로 빠졌고 학습 장애가 있으며 젊은 나이에 정맥 혈전이 생겼고 대동맥 뿌리가 정상이다 — 고호모시스테인뇨증(cystathionine β synthase 결핍)이다. 근친 부모는 상염색체 열성 유전과 맞는다. 마르판증후군의 수정체 탈구는 대개 위 · 바깥쪽이고 지능 · 혈전과 무관하다."
+   "text": "Biochemistry Lenses That Slipped Downward in Both Eyes and a Calf Clot After a Sprained Ankle in a Tall 14-Year-Old Boy in a Special Education Class homocystinuria cystathionine-beta-synthase ectopia-lentis marfan-differential thrombosis USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 431장 Inherited Disorders of Amino Acid Metabolism in Adults; Harrison's Principles of Internal Medicine, 22e. 425장 Heritable Disorders of Connective Tissue; Morris AA, et al. Guidelines for the diagnosis and management of cystathionine beta-synthase deficiency. J Inherit Metab Dis. 2017;40:49-74) A 14 year old boy is referred by an ophthalmologist after examination for worsening vision showed that both lenses are displaced downward and inward. Two weeks ago, he developed pain and swelling of the right calf 5 days after spraining his ankle; anticoagulation was started. He has been in a special education class since the third grade because of learning difficulties. He was born at term after an uncomplicated pregnancy. His parents are first cousins and are healthy. He takes no other medications. His vital signs are shown. He is at the 98th percentile for height and the 40th percentile for weight. His arm span exceeds his height. Examination shows fair hair, pectus excavatum, and mild thoracic scoliosis. The joints are not hypermobile, and the skin is not hyperextensible. Cardiac auscultation shows no murmurs or clicks. Laboratory and imaging results are shown. A defect in which of the following proteins is the most likely cause of this patient's condition? A. Fibrillin 1 B. Methylmalonyl CoA mutase C. Cystathionine β synthase D. Lysyl hydroxylase E. Phenylalanine hydroxylase 큰 키 · 긴 팔다리 · 오목가슴은 마르판증후군과 겹치지만, 수정체가 아래 · 안쪽으로 빠졌고 학습 장애가 있으며 젊은 나이에 정맥 혈전이 생겼고 대동맥 뿌리가 정상이다 — 호모시스틴뇨증(cystathionine β synthase 결핍)이다. 근친 부모는 상염색체 열성 유전과 맞는다. 마르판증후군의 수정체 탈구는 대개 위 · 바깥쪽이고 지능 · 혈전과 무관하다."
   },
   {
    "id": "usmle-2026-0346",
    "type": "usmle",
    "unit": "",
    "updated": "2026-12-15",
-   "hash": "0ba4c8e7",
+   "hash": "6429ce2a",
    "topic": "Immunology",
    "subtopic": "A Second Bout of Meningococcal Meningitis Five Years After the First in a 19-Year-Old College Student Whose Older Brother Had Meningococcal Bacteremia",
    "tags": [
@@ -5086,7 +5086,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-12-14",
-   "hash": "4f10183c",
+   "hash": "0eb109ca",
    "topic": "Preventive Medicine",
    "subtopic": "The Same Rapid Test Used in a Community Screening Program and Then in a Clinic Where One in Ten Patients Has the Disease",
    "tags": [
@@ -5126,7 +5126,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-12-14",
-   "hash": "bd922536",
+   "hash": "fdc2920d",
    "topic": "Medical Law",
    "subtopic": "A Hospital Told It Cannot Yet Open at Its New Building after Moving across the Same City",
    "tags": [
@@ -5366,7 +5366,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-12-14",
-   "hash": "db5fb1b7",
+   "hash": "0e49008e",
    "topic": "Pulmonology",
    "subtopic": "Sudden Right Chest Pain and Breathlessness at Rest with Quiet Breath Sounds on One Side in a Tall Thin Smoker in His Early Twenties",
    "tags": [
@@ -6159,8 +6159,8 @@ window.MEDKOS_INDEX = {
    "id": "cn.gs.surgical-site-infection.prevention-bundle",
    "type": "concept",
    "unit": "",
-   "updated": "2026-12-12",
-   "hash": "9d21de62",
+   "updated": "2026-12-22",
+   "hash": "f0aa8d92",
    "topic": "General Surgery",
    "subtopic": "수술 부위 감염 — 항생제는 절개 1시간 안, 끝나면 끊는다",
    "tags": [],
@@ -6169,7 +6169,7 @@ window.MEDKOS_INDEX = {
    "date": "2026-12-12",
    "path": "content/concepts/general-surgery/cn.gs.surgical-site-infection.prevention-bundle.md",
    "snippet": "판단 — 왜 「1시간 안 · 수술 끝나면 중단」인가 예방 항생제가 막는 것은 수술 중에 상처로 들어오는 균이다 — 절개 시점에 조직에 있어야 하므로 절개 전 1시간 안에 준다 [[harrison 22: 147장 p.1148]]. 상처가 닫히면 예방할 오염이 더 생기지 않는다. 그래서 수술이 끝나면 바로 끊는다 [[harrison 22: 147장 p.1148]]. 다른 곳에 활동성 감염이 있으면 예정 수술 전에 먼저 치료한다 —",
-   "text": "General Surgery 수술 부위 감염 — 항생제는 절개 1시간 안, 끝나면 끊는다 수술 부위 감염 예방(surgical site infection prevention) 판단 — 왜 「1시간 안 · 수술 끝나면 중단」인가 예방 항생제가 막는 것은 수술 중에 상처로 들어오는 균이다 — 절개 시점에 조직에 있어야 하므로 절개 전 1시간 안에 준다 [[harrison 22: 147장 p.1148]]. 상처가 닫히면 예방할 오염이 더 생기지 않는다. 그래서 수술이 끝나면 바로 끊는다 [[harrison 22: 147장 p.1148]]. 다른 곳에 활동성 감염이 있으면 예정 수술 전에 먼저 치료한다 — 조절되지 않은 감염은 수술 후 감염을 늘린다 [[harrison 22: 147장 p.1147]] [[harrison 22: 147장 p.1148]]. 선택 — 근거 묶음의 항목 수술 부위 감염 예방은 수술 전 체크리스트로 한꺼번에 챙기는 근거 기반 묶음(bundle)이다 [[harrison 22: 147장 p.1147]]. 피부: 가능하면 클로르헥시딘 알코올(chlorhexidine alcohol)로 소독하고, 털은 꼭 필요할 때만 클리퍼(clipper)로 깎는다 — 면도는 피부에 미세 상처를 낸다 [[harrison 22: 147장 p.1148]]. 사람 · 공간: 머리 · 입 · 코를 덮는 복장과 소독제 손 위생, 수술실 무균과 출입 최소화 [[harrison 22: 147장 p.1148]]. 권고와 예외 응급 수술, 외상 · 방사선으로 상한 조직, 몸 다른 곳의 조절되지 않은 감염, 영양불량, 항암치료처럼 상처 치유를 해치는 상황에서는 수술 후 감염이 더 잦다 — 예정 수술이면 고칠 수 있는 것부터 고친다 [[harrison 22: 147장 p.1147]]. 예방 항생제의 약 선택과 긴 수술의 재투여 기준은 이 근거(해리슨 147장)에 없다 — 이 정리본에서는 다루지 않는다. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 147장 p.1147~1148)"
+   "text": "General Surgery 수술 부위 감염 — 항생제는 절개 1시간 안, 끝나면 끊는다 수술 부위 감염 예방(surgical site infection prevention) 판단 — 왜 「1시간 안 · 수술 끝나면 중단」인가 예방 항생제가 막는 것은 수술 중에 상처로 들어오는 균이다 — 절개 시점에 조직에 있어야 하므로 절개 전 1시간 안에 준다 [[harrison 22: 147장 p.1148]]. 상처가 닫히면 예방할 오염이 더 생기지 않는다. 그래서 수술이 끝나면 바로 끊는다 [[harrison 22: 147장 p.1148]]. 다른 곳에 활동성 감염이 있으면 예정 수술 전에 먼저 치료한다 — 조절되지 않은 감염은 수술 후 감염을 늘린다 [[harrison 22: 147장 p.1147]] [[harrison 22: 147장 p.1148]]. 선택 — 근거 묶음의 항목 수술 부위 감염 예방은 수술 전 체크리스트로 한꺼번에 챙기는 근거 기반 묶음(bundle)이다 [[harrison 22: 147장 p.1147]]. 피부: 가능하면 클로르헥시딘 알코올(chlorhexidine alcohol)로 소독하고, 털은 꼭 필요할 때만 클리퍼(clipper)로 깎는다 — 면도는 피부에 미세 상처를 낸다 [[harrison 22: 147장 p.1148]]. 사람 · 공간: 머리 · 입 · 코를 덮는 복장과 소독제 손 위생, 수술실 무균과 출입 최소화 [[harrison 22: 147장 p.1148]]. 권고와 예외 응급 수술, 외상 · 방사선으로 상한 조직, 몸 다른 곳의 조절되지 않은 감염, 영양불량, 항암치료처럼 상처 치유를 해치는 상황에서는 수술 후 감염이 더 잦다 — 예정 수술이면 고칠 수 있는 것부터 고친다 [[harrison 22: 147장 p.1147]]. 예방 항생제의 약 선택과 긴 수술의 재투여 기준은 이 근거(해리슨 147장)에 없다 — 이 정리본에서는 다루지 않는다. 시험 쟁점 — 충돌·맥락·새 근거 Z1 맥락 · 투여 시점의 예외와 재투여 — 시험 기준: 절개 전 1시간 안에 주고 수술이 끝나면 끊는다 [[harrison 22: 147장 p.1148]] / 다른 기준: 반코마이신 · 플루오로퀴놀론은 절개 전 2시간 안에 시작하고, 수술이 약 반감기의 2배를 넘거나 출혈이 1,500 mL 를 넘으면 수술 중에 다시 준다 [[shea ssi 2022]] / 왜 다른가: 두 약은 천천히 주입해야 하고, 긴 수술 · 대량 출혈에서는 조직 농도가 떨어진다 / 시험에서는: 세파졸린은 1시간 안, 「봉합할 때까지 추가 투여 없음」은 긴 수술 · 대량 출혈이면 틀린 보기다."
   },
   {
    "id": "sb-mod-06",
@@ -22837,8 +22837,8 @@ window.MEDKOS_INDEX = {
    "id": "cn.em.sepsis.initial-resuscitation-bundle",
    "type": "concept",
    "unit": "",
-   "updated": "2026-11-20",
-   "hash": "d1d2fcd0",
+   "updated": "2026-12-22",
+   "hash": "fca1e2ab",
    "topic": "Emergency Medicine",
    "subtopic": "패혈 쇼크 — 첫 한 시간: 배양·항생제·수액·승압제",
    "tags": [],
@@ -22847,7 +22847,7 @@ window.MEDKOS_INDEX = {
    "date": "2026-11-20",
    "path": "content/concepts/emergency-medicine/cn.em.sepsis.initial-resuscitation-bundle.md",
    "snippet": "판단 — 왜 쇼크에서 항생제 시계가 가장 빠른가 초기 처치 가운데 생존과 가장 분명하게 이어진 것은 적절한 항생제를 일찍 주는 일이다. 세균성 패혈 쇼크에서는 쇼크를 알아본 뒤 한 시간 늦을 때마다 사망이 약 7–8 % 는다고 추정된다 [[harrison 22: 315장 p.2320]]. 쇼크가 없는 패혈증에서는 항생제 시점과 사망의 관련이 확립되지 않았다 — 그래서 진단이 불확실하면 시간을 정해 놓고 평가한 뒤 준다 [[ha",
-   "text": "Emergency Medicine 패혈 쇼크 — 첫 한 시간: 배양·항생제·수액·승압제 패혈증(sepsis) · 패혈 쇼크(septic shock) 판단 — 왜 쇼크에서 항생제 시계가 가장 빠른가 초기 처치 가운데 생존과 가장 분명하게 이어진 것은 적절한 항생제를 일찍 주는 일이다. 세균성 패혈 쇼크에서는 쇼크를 알아본 뒤 한 시간 늦을 때마다 사망이 약 7–8 % 는다고 추정된다 [[harrison 22: 315장 p.2320]]. 쇼크가 없는 패혈증에서는 항생제 시점과 사망의 관련이 확립되지 않았다 — 그래서 진단이 불확실하면 시간을 정해 놓고 평가한 뒤 준다 [[harrison 22: 315장 p.2320]] [[ssc 2021: Rec. 12–15]]. 배양은 원인균과 항생제 범위를 정하는 근거라 항생제 전에 채취하지만, 배양 때문에 항생제가 늦어지는 것이 더 해롭다 [[ssc 2021: 배양 best practice]] [[harrison 22: 314장 p.2315]]. 혈압은 수액으로 먼저 채우고, 적절한 수액 뒤에도 낮으면 승압제로 올린다 — 첫 승압제는 노르에피네프린, 목표는 MAP 65 mm Hg 다 [[harrison 22: 315장 p.2322–2323]] [[ssc 2021: Rec. 9]]. 기전 — 감염에서 장기 기능 이상과 쇼크로 국소 감염에서는 염증·항염증·회복 반응이 균형을 이루지만, 패혈증에서는 병원체 성분(PAMP)과 손상 세포에서 나온 물질(DAMP)이 패턴 인식 수용체를 통해 과한 면역 반응을 일으켜 멀리 떨어진 장기까지 손상한다 [[harrison 22: 315장 p.2317]]. 혈관 내피가 활성화되면 당질층(glycocalyx)이 무너지고 세포 사이 결합이 풀려 혈관 밖으로 체액이 샌다 — 간질 부종으로 산소 확산 거리가 늘고 조직 관류가 준다. 내피의 NO 대사 변화가 전신 혈관확장 을 일으킨다 [[harrison 22: 315장 p.2319]]. 저혈압은 세동맥 확장 + 정맥 확장·체액 이동으로 인한 정맥 환류 감소에서 온다. 초기에는 심박수·심박출량이 올라 보상하고, 진행하면 혈관 평활근이 카테콜아민에 반응하지 않는 불응성 쇼크가 된다. 패혈 쇼크의 절반까지는 심근 기능도 떨어진다 [[harrison 22: 315장 p.2322]]. 그래서 처치가 셋으로 나뉜다 — 원인 제거(항생제·감염원 조절), 줄어든 혈관 내 용적 채우기(결정질액), 넓어진 혈관 조이기(노르에피네프린). 젖산 상승은 저관류·세포 대사 이상을 함께 반영하는 표지라 정의와 소생 지표에 모두 쓰인다 [[sepsis3 2016: Clinical Criteria to Identify Septic Shock]] [[ssc 2021: Rec. 7]]. 선택 — 인지 직후의 다섯 가지 표가 젖산·배양·항생제·수액·승압제를 시점·대상·권고 강도와 함께 놓는다. 초기 검사는 혈구(감별 포함)·기본 화학·간 기능·젖산·응고·소변 검사이고, 의심 부위 영상으로 감염원을 찾는다 [[harrison 22: 315장 p.2320]]. 수액 : 결정질액이 교질액보다 먼저이고, 균형 결정질액(젖산 링거)이 생리식염수보다 낫다 — 생리식염수는 고염소성 대사산증·콩팥 혈관수축과 관련된다. 전분 수액은 중증 콩팥 손상·사망과 관련돼 쓰지 않는다 [[harrison 22: 315장 p.2322]] [[ssc 2021: Rec. 32–35]]. 음성 결과의 한계 : 젖산 단독으로는 패혈증을 넣거나 빼기에 민감도·특이도가 모자라다 — 사전 확률을 바꾸는 보조 검사다 [[ssc 2021: Rec. 3 rationale]]. 혈압이 정상이어도 젖산 상승은 장기 저관류를 알릴 수 있다는 의견이 있었으나 Sepsis 3 는 젖산 단독을 쇼크로 보지 않았다 [[sepsis3 2016: Controversies and Limitations]]. 항생제 — 감염 부위가 불분명할 때 감염 부위·예상 균·지역사회 대 의료 관련 노출·과거 감염과 항생제·지역 내성·면역 상태와 중증도를 고려한다. 부위가 불분명하면 원인 가능성이 있는 모든 균에 시험관 감수성이 높은 광범위 항생제를 고르고, 위험 인자에 따라 표처럼 더한다 [[harrison 22: 315장 p.2320]]. 감염원 조절(복강 내 농양·장 천공·폐쇄성 신우신염·담관염·괴사성 연조직 감염)은 가능한 한 빨리 한다. 감염이 의심되는 카테터는 뺀다 [[harrison 22: 315장 p.2320]] [[ssc 2021: Rec. 27]]. 배양·임상 경과를 보고 매일 범위 축소를 검토한다 — 적절한 감염원 조절이 됐으면 짧은 치료 기간을 택한다 [[harrison 22: 315장 p.2321]] [[ssc 2021: Rec. 29–30]]. 권고와 예외 첫 30 mL/kg 뒤 수액은 고정 목표(CVP 8–12 mm Hg · ScvO2 70 % · 소변 ≥0.5 mL/kg/h)가 아니라 동적 지표(수동 하지 거상·일회박출량 변화·POCUS·모세혈관 재충혈)를 되풀이해 정한다 [[harrison 22: 315장 p.2322]] [[ssc 2021: Rec. 6]] [[ssc 2021: Rec. 8]]. 결정질액을 많이 받은 환자에게는 알부민을 더할 수 있다(약 권고) [[ssc 2021: Rec. 34]]. 바소프레신은 노르에피네프린 용량을 계속 올리는 대신 더한다 — 보통 노르에피네프린 0.25–0.5 μg/kg/분에서 시작한다 [[ssc 2021: Rec. 38]]. 승압제가 계속 필요하면 정맥 하이드로코티손을 쓴다 — 쇼크 회복을 앞당기지만 사망률 효과는 분명하지 않고 근력 약화가 늘었다 [[ssc 2021: Rec. 58]]. 동맥관으로 혈압을 연속 측정하고(가능한 한 빨리), ICU 가 필요하면 6시간 안에 입실시킨다 [[ssc 2021: Rec. 43]] [[ssc 2021: Rec. 10]]. 국내 응급의학 교과서·KMLE 해설의 「묶음」 구성은 대조하지 않았다(검토 항목). 시험 쟁점 — 충돌·맥락·새 근거 Z1 충돌 · 30 mL/kg 의 권고 강도와 투여 방식 — 시험 기준: SSC 2021 은 패혈증 저관류·패혈 쇼크에 결정질액 최소 30 mL/kg 를 3시간 안에 — 약한 권고(근거 낮음) [[ssc 2021: Rec. 5]] / 다른 기준: 해리슨 22판은 「약 30 mL/kg 를 5–10분 볼루스로」 쓰고 말기 신부전·수축기 심부전에는 맞지 않을 수 있다고 덧붙이며 [[harrison 22: 315장 p.2322]], 쇼크 장은 SSC 가 「최소 30 mL/kg 를 권고한다」고만 인용한다 [[harrison 22: 314장 p.2314]] / 왜 다른가: SSC 는 다른 용량을 비교한 전향 연구가 없고 관찰 연구에 근거해 강도를 약하게 매겼다. 해리슨은 강도 없이 실무 서술로 옮겼다. 5–10분 볼루스 속도는 SSC 원문에서 찾지 못했다 [[ssc 2021: Rec. 5 rationale]] / 시험에서는: 숫자(30 mL/kg · 3시간)는 KMLE·USMLE 모두 그대로 쓰되, 「심부전·말기 신부전 환자에게도 반드시 30 mL/kg」 같은 보기는 틀린 쪽으로 본다(이 칸은 정리자 판단). Z2 충돌 · 1시간 항생제의 대상 — 시험 기준: SSC 2021 은 쇼크 가능성이 있거나 패혈증 가능성이 높으면 즉시, 이상적으로 1시간 안(강한 권고) [[ssc 2021: Rec. 12]] / 다른 기준: 해리슨 22판은 1시간 기준을 의심되거나 확인된 패혈 쇼크 에만 걸고, 쇼크 없는 패혈증은 진단이 불확실할 때 평가 뒤 3시간 안이라고 쓴다 [[harrison 22: 315장 p.2320]] / 왜 다른가: 시간 사망 관련이 쇼크에서 강하고 쇼크 없을 때 약하다는 근거는 같지만, SSC 는 「가능성 높은 패혈증」을 쇼크 쪽 시계에 넣었다(쇼크 없는 패혈증 강도는 근거 매우 낮음) [[ssc 2021: Rec. 12–15 rationale]] / 시험에서는: 패혈 쇼크 = 1시간은 두 출처가 같다. 쇼크 없는 「가능성 높은」 패혈증 문항은 SSC 기준(즉시)으로 답하는 것이 안전하다 — KMLE 국내 해설은 대조하지 않았다(검토 항목, 이 칸은 정리자 판단). Z3 새 근거 · qSOFA 의 자리 — 시험 기준: qSOFA ≥2 는 나쁜 경과를 예측하는 신호이지 패혈증의 정의·단독 선별 도구가 아니다 — SSC 2021 은 단독 선별 도구로 쓰지 말라고 강하게 권고 [[ssc 2021: Rec. 2 rationale]] [[sepsis3 2016: Controversies and Limitations]] / 다른 기준: 해리슨 쇼크 장은 「Sepsis 3 는 가장 위중한 패혈증 환자를 찾는 데 qSOFA 사용을 권했다」고 쓴다 [[harrison 22: 314장 p.2313]] / 왜 다른가: Sepsis 3 는 예측 도구로 만들었고 선별 도구로서의 분석은 하지 않았다. 이후 연구에서 SIRS 보다 특이적이나 민감도가 낮았다 [[ssc 2021: Rec. 2 rationale]] / 시험에서는: 「qSOFA 2점 미만이므로 패혈증이 아니다 · 항생제 보류」는 틀린 보기다(KMLE · USMLE 공통). Z4 맥락 · 패혈 쇼크 정의의 판 — 시험 기준: Sepsis 3 — 저혈량이 없는데도 MAP ≥65 유지에 승압제 + 젖산 2 mmol/L [[sepsis3 2016: Clinical Criteria to Identify Septic Shock]] / 다른 기준: 1991 Sepsis 1 — 수액에도 수축기 <90 mm Hg 또는 기저 대비 ≥40 mm Hg 감소, SIRS 2개 이상+감염 = 패혈증, 「중증 패혈증」 단계 [[harrison 22: 315장 p.2316]] / 왜 다른가: SIRS 는 감염 없는 입원 환자에도 흔하고(변별력 낮음) 감염+장기 부전 환자 8명 중 1명을 놓쳤다 [[sepsis3 2016: Sepsis]] / 시험에서는: 현행 정의는 Sepsis 3. 옛 문항·국내 해설에 SIRS·「중증 패혈증」이 남아 있을 수 있다 — 대조하지 않았다(검토 항목)."
+   "text": "Emergency Medicine 패혈 쇼크 — 첫 한 시간: 배양·항생제·수액·승압제 패혈증(sepsis) · 패혈 쇼크(septic shock) 판단 — 왜 쇼크에서 항생제 시계가 가장 빠른가 초기 처치 가운데 생존과 가장 분명하게 이어진 것은 적절한 항생제를 일찍 주는 일이다. 세균성 패혈 쇼크에서는 쇼크를 알아본 뒤 한 시간 늦을 때마다 사망이 약 7–8 % 는다고 추정된다 [[harrison 22: 315장 p.2320]]. 쇼크가 없는 패혈증에서는 항생제 시점과 사망의 관련이 확립되지 않았다 — 그래서 진단이 불확실하면 시간을 정해 놓고 평가한 뒤 준다 [[harrison 22: 315장 p.2320]] [[ssc 2021: Rec. 12–15]]. 배양은 원인균과 항생제 범위를 정하는 근거라 항생제 전에 채취하지만, 배양 때문에 항생제가 늦어지는 것이 더 해롭다 [[ssc 2021: 배양 best practice]] [[harrison 22: 314장 p.2315]]. 혈압은 수액으로 먼저 채우고, 적절한 수액 뒤에도 낮으면 승압제로 올린다 — 첫 승압제는 노르에피네프린, 목표는 MAP 65 mm Hg 다 [[harrison 22: 315장 p.2322–2323]] [[ssc 2021: Rec. 9]]. 기전 — 감염에서 장기 기능 이상과 쇼크로 국소 감염에서는 염증·항염증·회복 반응이 균형을 이루지만, 패혈증에서는 병원체 성분(PAMP)과 손상 세포에서 나온 물질(DAMP)이 패턴 인식 수용체를 통해 과한 면역 반응을 일으켜 멀리 떨어진 장기까지 손상한다 [[harrison 22: 315장 p.2317]]. 혈관 내피가 활성화되면 당질층(glycocalyx)이 무너지고 세포 사이 결합이 풀려 혈관 밖으로 체액이 샌다 — 간질 부종으로 산소 확산 거리가 늘고 조직 관류가 준다. 내피의 NO 대사 변화가 전신 혈관확장 을 일으킨다 [[harrison 22: 315장 p.2319]]. 저혈압은 세동맥 확장 + 정맥 확장·체액 이동으로 인한 정맥 환류 감소에서 온다. 초기에는 심박수·심박출량이 올라 보상하고, 진행하면 혈관 평활근이 카테콜아민에 반응하지 않는 불응성 쇼크가 된다. 패혈 쇼크의 절반까지는 심근 기능도 떨어진다 [[harrison 22: 315장 p.2322]]. 그래서 처치가 셋으로 나뉜다 — 원인 제거(항생제·감염원 조절), 줄어든 혈관 내 용적 채우기(결정질액), 넓어진 혈관 조이기(노르에피네프린). 젖산 상승은 저관류·세포 대사 이상을 함께 반영하는 표지라 정의와 소생 지표에 모두 쓰인다 [[sepsis3 2016: Clinical Criteria to Identify Septic Shock]] [[ssc 2021: Rec. 7]]. 선택 — 인지 직후의 다섯 가지 표가 젖산·배양·항생제·수액·승압제를 시점·대상·권고 강도와 함께 놓는다. 초기 검사는 혈구(감별 포함)·기본 화학·간 기능·젖산·응고·소변 검사이고, 의심 부위 영상으로 감염원을 찾는다 [[harrison 22: 315장 p.2320]]. 수액 : 결정질액이 교질액보다 먼저이고, 균형 결정질액(젖산 링거)이 생리식염수보다 낫다 — 생리식염수는 고염소성 대사산증·콩팥 혈관수축과 관련된다. 전분 수액은 중증 콩팥 손상·사망과 관련돼 쓰지 않는다 [[harrison 22: 315장 p.2322]] [[ssc 2021: Rec. 32–35]]. 음성 결과의 한계 : 젖산 단독으로는 패혈증을 넣거나 빼기에 민감도·특이도가 모자라다 — 사전 확률을 바꾸는 보조 검사다 [[ssc 2021: Rec. 3 rationale]]. 혈압이 정상이어도 젖산 상승은 장기 저관류를 알릴 수 있다는 의견이 있었으나 Sepsis 3 는 젖산 단독을 쇼크로 보지 않았다 [[sepsis3 2016: Controversies and Limitations]]. 항생제 — 감염 부위가 불분명할 때 감염 부위·예상 균·지역사회 대 의료 관련 노출·과거 감염과 항생제·지역 내성·면역 상태와 중증도를 고려한다. 부위가 불분명하면 원인 가능성이 있는 모든 균에 시험관 감수성이 높은 광범위 항생제를 고르고, 위험 인자에 따라 표처럼 더한다 [[harrison 22: 315장 p.2320]]. 감염원 조절(복강 내 농양·장 천공·폐쇄성 신우신염·담관염·괴사성 연조직 감염)은 가능한 한 빨리 한다. 감염이 의심되는 카테터는 뺀다 [[harrison 22: 315장 p.2320]] [[ssc 2021: Rec. 27]]. 배양·임상 경과를 보고 매일 범위 축소를 검토한다 — 적절한 감염원 조절이 됐으면 짧은 치료 기간을 택한다 [[harrison 22: 315장 p.2321]] [[ssc 2021: Rec. 29–30]]. 권고와 예외 첫 30 mL/kg 뒤 수액은 고정 목표(CVP 8–12 mm Hg · ScvO2 70 % · 소변 ≥0.5 mL/kg/h)가 아니라 동적 지표(수동 하지 거상·일회박출량 변화·POCUS·모세혈관 재충혈)를 되풀이해 정한다 [[harrison 22: 315장 p.2322]] [[ssc 2021: Rec. 6]] [[ssc 2021: Rec. 8]]. 결정질액을 많이 받은 환자에게는 알부민을 더할 수 있다(2021 약 권고) [[ssc 2021: Rec. 34]] — 2026 개정은 처음부터 알부민을 더하기보다 결정질액만 쓰는 쪽을 제안한다 [[ssc 2026]]. 바소프레신은 노르에피네프린 용량을 계속 올리는 대신 더한다 — 보통 노르에피네프린 0.25–0.5 μg/kg/분에서 시작한다 [[ssc 2021: Rec. 38]]. 승압제가 계속 필요하면 정맥 하이드로코티손을 쓴다 — 쇼크 회복을 앞당기지만 사망률 효과는 분명하지 않고 근력 약화가 늘었다 [[ssc 2021: Rec. 58]]. 동맥관으로 혈압을 연속 측정하고(가능한 한 빨리), ICU 가 필요하면 6시간 안에 입실시킨다 [[ssc 2021: Rec. 43]] [[ssc 2021: Rec. 10]]. 국내 응급의학 교과서·KMLE 해설의 「묶음」 구성은 대조하지 않았다(검토 항목). 시험 쟁점 — 충돌·맥락·새 근거 Z1 충돌 · 30 mL/kg 의 권고 강도와 투여 방식 — 시험 기준: SSC 2021 은 패혈증 저관류·패혈 쇼크에 결정질액 최소 30 mL/kg 를 3시간 안에 — 약한 권고(근거 낮음) [[ssc 2021: Rec. 5]] / 다른 기준: 해리슨 22판은 「약 30 mL/kg 를 5–10분 볼루스로」 쓰고 말기 신부전·수축기 심부전에는 맞지 않을 수 있다고 덧붙이며 [[harrison 22: 315장 p.2322]], 쇼크 장은 SSC 가 「최소 30 mL/kg 를 권고한다」고만 인용한다 [[harrison 22: 314장 p.2314]] / 왜 다른가: SSC 는 다른 용량을 비교한 전향 연구가 없고 관찰 연구에 근거해 강도를 약하게 매겼다. 해리슨은 강도 없이 실무 서술로 옮겼다. 5–10분 볼루스 속도는 SSC 원문에서 찾지 못했다 [[ssc 2021: Rec. 5 rationale]] / 시험에서는: 숫자(30 mL/kg · 3시간)는 KMLE·USMLE 모두 그대로 쓰되, 「심부전·말기 신부전 환자에게도 반드시 30 mL/kg」 같은 보기는 틀린 쪽으로 본다(이 칸은 정리자 판단). Z2 충돌 · 1시간 항생제의 대상 — 시험 기준: SSC 2021 은 쇼크 가능성이 있거나 패혈증 가능성이 높으면 즉시, 이상적으로 1시간 안(강한 권고) [[ssc 2021: Rec. 12]] / 다른 기준: 해리슨 22판은 1시간 기준을 의심되거나 확인된 패혈 쇼크 에만 걸고, 쇼크 없는 패혈증은 진단이 불확실할 때 평가 뒤 3시간 안이라고 쓴다 [[harrison 22: 315장 p.2320]] / 왜 다른가: 시간 사망 관련이 쇼크에서 강하고 쇼크 없을 때 약하다는 근거는 같지만, SSC 는 「가능성 높은 패혈증」을 쇼크 쪽 시계에 넣었다(쇼크 없는 패혈증 강도는 근거 매우 낮음) [[ssc 2021: Rec. 12–15 rationale]] / 시험에서는: 패혈 쇼크 = 1시간은 두 출처가 같다. 쇼크 없는 「가능성 높은」 패혈증 문항은 SSC 기준(즉시)으로 답하는 것이 안전하다 — KMLE 국내 해설은 대조하지 않았다(검토 항목, 이 칸은 정리자 판단). Z3 새 근거 · qSOFA 의 자리 — 시험 기준: qSOFA ≥2 는 나쁜 경과를 예측하는 신호이지 패혈증의 정의·단독 선별 도구가 아니다 — SSC 2021 은 단독 선별 도구로 쓰지 말라고 강하게 권고 [[ssc 2021: Rec. 2 rationale]] [[sepsis3 2016: Controversies and Limitations]] / 다른 기준: 해리슨 쇼크 장은 「Sepsis 3 는 가장 위중한 패혈증 환자를 찾는 데 qSOFA 사용을 권했다」고 쓴다 [[harrison 22: 314장 p.2313]] / 왜 다른가: Sepsis 3 는 예측 도구로 만들었고 선별 도구로서의 분석은 하지 않았다. 이후 연구에서 SIRS 보다 특이적이나 민감도가 낮았다 [[ssc 2021: Rec. 2 rationale]] / 시험에서는: 「qSOFA 2점 미만이므로 패혈증이 아니다 · 항생제 보류」는 틀린 보기다(KMLE · USMLE 공통). Z4 맥락 · 패혈 쇼크 정의의 판 — 시험 기준: Sepsis 3 — 저혈량이 없는데도 MAP ≥65 유지에 승압제 + 젖산 2 mmol/L [[sepsis3 2016: Clinical Criteria to Identify Septic Shock]] / 다른 기준: 1991 Sepsis 1 — 수액에도 수축기 <90 mm Hg 또는 기저 대비 ≥40 mm Hg 감소, SIRS 2개 이상+감염 = 패혈증, 「중증 패혈증」 단계 [[harrison 22: 315장 p.2316]] / 왜 다른가: SIRS 는 감염 없는 입원 환자에도 흔하고(변별력 낮음) 감염+장기 부전 환자 8명 중 1명을 놓쳤다 [[sepsis3 2016: Sepsis]] / 시험에서는: 현행 정의는 Sepsis 3. 옛 문항·국내 해설에 SIRS·「중증 패혈증」이 남아 있을 수 있다 — 대조하지 않았다(검토 항목). Z5 새 근거 · SSC 2026 개정 — 시험 기준: 쇼크면 1시간 안 항생제 · 결정질액 30 mL/kg · 노르에피네프린 1차 · MAP 65 는 2021 · 2026 이 같다 [[ssc 2021: Rec. 9]] [[ssc 2026]] / 다른 기준: SSC 2026 은 ① 65세 이상은 MAP 60–65 를 제안 ② 선별에 qSOFA 하나만 쓰지 않고 NEWS · NEWS2 · MEWS · SIRS 를 권고 ③ 처음에는 알부민을 더하지 않고 결정질액만 ④ 경험적 항진균제를 일상적으로 쓰지 않기를 제안한다 [[ssc 2026]] / 왜 다른가: 2021 뒤의 시험을 반영한 개정이다 / 시험에서는: 틀이 같아 답은 바뀌지 않는다. 고령 환자에서 「MAP 를 75–85 로 올린다」는 보기는 더 분명히 틀린 쪽이다(이 칸은 정리자 판단)."
   },
   {
    "id": "cn.em.burn.fluid-resuscitation-and-airway",
@@ -50450,7 +50450,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-10-09",
-   "hash": "bcc2f967",
+   "hash": "eeb40a83",
    "topic": "Hematology",
    "subtopic": "Isolated Severe Thrombocytopenia with Gum Bleeding in a Young Woman",
    "tags": [

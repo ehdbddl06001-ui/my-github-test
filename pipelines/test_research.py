@@ -87,14 +87,14 @@ class ShellAndWiring(unittest.TestCase):
 class EvidenceComparison(unittest.TestCase):
     def test_comparison_cues(self):
         js = (DOCS / "constellation-research.js").read_text(encoding="utf-8")
-        subprocess.run(["node","-e",js+"""
+        subprocess.run(["node","-"],input=js+"""
 const a=require("assert").strict,R=MEDKOS_CZ_RESEARCH;
 const rows=[{kind:"paper",id:"p",populationCue:"population",outcomeCue:"result",limitationsCue:"limit",
   followUpCue:"follow up",endpointCue:"endpoint",statCue:"stat",pmid:"fixture"}];
 const md=R.comparisonTableMd(rows);
 a(md.includes("population | follow up | endpoint | result | limit"));
 a(md.includes("stat | PMID fixture")); a(!md.includes("undefined"));
-"""],check=True)
+""",text=True,encoding="utf-8",check=True)
 
 
 class GapStorage(unittest.TestCase):

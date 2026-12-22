@@ -69,7 +69,7 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
           PYTHONUTF8: "1"
-        run: python pipelines/test_evidence_audit.py && python pipelines/test_quiz_workpack.py
+        run: python pipelines/test_evidence_audit.py && python pipelines/test_quiz_workpack.py && python pipelines/publish.py --selftest
 
       - name: Tests (어느 워크플로에도 없던 것 — 출제 설계 · 상태)
         env:

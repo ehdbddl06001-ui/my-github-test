@@ -203,12 +203,23 @@ class Similarity(unittest.TestCase):
             papers.append(paper(f"paper-2026-0{idx}", "Cardiology", title, valid_match["abstract"], f"40000{idx}"))
         papers.append(paper("paper-2026-0210", "Cardiology", "Pulsed field ablation atrial fibrillation circuits", "(초록 없음)", "40000210"))
         papers.append(paper("paper-2026-0211", "Cardiology", "Pulsed field ablation atrial fibrillation circuits", "(no abstract available)", "40000211"))
+        # 수집기가 실제로 쓰는 표기(content/papers) — 위의 두 표기만 시험하면 진짜 자리표를 놓친다.
+        for idx, text in enumerate(("(PubMed에 초록 없음)", "[This corrects the article DOI: 10.1000/example.]"), start=212):
+            papers.append(paper(f"paper-2026-0{idx}", "Cardiology", "Pulsed field ablation atrial fibrillation circuits", text, f"40000{idx}"))
         # df_max(전체의 12%)가 현실적인 코퍼스처럼 작동하도록 무관한 배경 논문을 함께 둔다.
         for idx in range(70):
             papers.append(paper(f"paper-2026-03{idx:02d}", "Pediatrics", f"Topic alpha{idx} beta{idx}", f"Background gamma{idx} delta{idx}.", f"400003{idx:02d}"))
         edges = C.similar_papers(papers)
         pairs = {(e["a"], e["b"]) for e in edges}
         self.assertEqual(pairs, {("paper-2026-0200", "paper-2026-0201")})
+
+    def test_notice_title_keeps_research_titles(self):
+        import export_related_web as RW
+        for mod in (C, RW):
+            for title in ("Correction of hyponatremia and osmotic demyelination", "Response to Cardiac Resynchronization Therapy in LBBB"):
+                self.assertIsNone(mod.NOTICE_TITLE.search(title), title)
+            for title in ("Correction: trial X", "Correction to: trial X", "Response by Smith to: trial X", "Response to Letter regarding trial X"):
+                self.assertIsNotNone(mod.NOTICE_TITLE.search(title), title)
 
     def test_new_boilerplate_stopwords(self):
         counts = C.term_counts(

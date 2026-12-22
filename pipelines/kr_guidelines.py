@@ -3,7 +3,7 @@
 사용:
   python pipelines/kr_guidelines.py --check                   # 레지스트리 + 대조표 YAML 전체 검증
   python pipelines/kr_guidelines.py --summary                 # Tier·과별 현황 요약
-  python pipelines/kr_guidelines.py --batch 내분비내과         # 해당 과의 Drive 체크리스트 + H22 문서 ID + Opus 5.5 프롬프트
+  python pipelines/kr_guidelines.py --batch 내분비내과         # 해당 과의 Drive 체크리스트 + H22 문서 ID + 대조용 배치 프롬프트
   python pipelines/kr_guidelines.py --batch tier1             # Tier 1 전체 Drive 체크리스트
   python pipelines/kr_guidelines.py --scan-existing 내분비내과 # 기존 KMLE 문항·정리본 중 관련 후보 스캔
 """
@@ -230,7 +230,7 @@ def cmd_batch(reg: dict, h22: dict, target: str) -> int:
             info = chs.get(str(ch), {})
             print(f"  - H22_{ch:03d} ({info.get('title', '')}) | p.{info.get('page')}~{info.get('page_end')} | doc_id: {info.get('doc', '')}")
 
-    print("\n[3] Opus 5.5 세션용 배치 프롬프트")
+    print("\n[3] 새 세션용 배치 프롬프트")
     print("-" * 72)
     subjects = sorted({g["subject"] for g in items})
     slugs = sorted({g["subject_slug"] for g in items})
