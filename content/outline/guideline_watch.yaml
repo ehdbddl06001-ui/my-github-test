@@ -335,6 +335,16 @@ guidelines:
     latest_title: "2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: A Guideline From the American Heart Association/American Stroke Association"
     query: 'guideline*[ti] AND acute ischemic stroke[ti] AND Stroke[jour]'
     title: 'Guidelines? for the Early Management'
+    changes:
+      - "4.5시간 안 혈전용해는 알테플라제 또는 테넥테플라제 0.25 mg/kg(최대 25 mg) — 같은 등급"
+      - "6시간 안 혈전제거술의 ASPECTS 기준 6 이상 → 3 이상 · 6–24시간도 ASPECTS 3–5 선택 환자에 권고"
+      - "4.5–9시간 · 기상 뇌졸중은 혈전제거술 대상이 아니고 관류영상으로 살릴 조직이 보이면 혈전용해 고려(2a · 2026-08 정정문 doi 10.1161/STR.0000000000000530)"
+      - "혈전용해 · 혈전제거술 뒤 수축기 140 미만 집중 강압은 권하지 않음 · 투여 전 185/110, 뒤 180/105 는 그대로"
+      - "죽상경화 추정 경한 뇌경색은 NIHSS 5 · 72시간까지 이중 항혈소판 고려(2a)"
+    reviewed:
+      - year: 2026
+        note: "2026-12-23 지침 본문(ahajournals 무료 공개)과 대조. 혈압 · 시간창 · 항혈소판 문항의 정답 변화 없음. 0994 · 1022 는 위치 판독 문항"
+        ids: [kmle-2026-1361, kmle-2026-1586, kmle-2026-1908, imaging-2026-0106, imaging-2026-0401, imaging-2026-0803, imaging-2026-0893, imaging-2026-0940, imaging-2026-0994, imaging-2026-1022]
   - id: ats-cap
     name: "ATS(/IDSA) 지역사회획득 폐렴"
     subject: 호흡기내과
@@ -580,4 +590,10 @@ guidelines:
     query: '"Global Initiative for Chronic Obstructive Lung Disease"[ti] AND report[ti]'
     title: '\d{4} Report'
     changes:
-      - "A군 첫 약이 「기관지확장제」에서 LAMA 로 — 보도로만 확인, 원문 미대조(2026-12-22)"
+      - "2026: E군 기준이 「중등도 악화 2회 또는 입원 1회」에서 「중등도 이상 악화 1회」로 · 치료 상향도 악화 1회부터 고려(학회 변경 요약)"
+      - "2026: 3제 중에도 악화 + 호산구 300 이상이면 두필루맙 · 메폴리주맙 추가(PMID 41806208)"
+      - "2027: A군 첫 약 권고 변경(학회 변경 요약 xii) — LAMA 우선이라는 내용은 의학 매체 요약으로만 확인"
+    reviewed:
+      - year: 2027
+        note: "2026-12-23 학회의 2026 · 2027 변경 요약과 공개 종설(PMID 41806208)로 대조. 비침습 환기 기준(pH < 7.35 · PaCO₂ > 45) · 진단 기준(0.70)은 그대로, 3제 문항은 악화 2회라 정답 변화 없음. 보고서 본문은 못 읽음 — 산소 목표 88–92 % · 알파1항트립신 검사는 변경 요약에 언급 없음까지만 확인"
+        ids: [kmle-2026-0678, kmle-2026-0966, kmle-2026-0998, kmle-2026-1309, kmle-2026-1406, kmle-2026-1503, kmle-2026-1669, kmle-2026-1920, kmle-2026-1992, kmle-2026-2172, imaging-2026-0172, imaging-2026-0208, imaging-2026-0387, imaging-2026-0671, imaging-2026-0871, imaging-2026-0943]

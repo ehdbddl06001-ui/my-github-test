@@ -1,7 +1,7 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-12-22",
+ "generated": "2026-12-23",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
@@ -35073,7 +35073,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-11-02",
-   "hash": "52e88e86",
+   "hash": "13dd35ef",
    "topic": "Neurology",
    "subtopic": "Mild Right Hand Clumsiness and Slurred Speech Found on Waking in an Older Man with Diabetes",
    "tags": [
@@ -48847,7 +48847,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-10-12",
-   "hash": "53dacb3a",
+   "hash": "c848f5c2",
    "topic": "Pulmonology",
    "subtopic": "Repeated Flare-ups in a Former Smoker despite Dual Long-acting Bronchodilators",
    "tags": [
@@ -62260,7 +62260,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-23",
-   "hash": "1acf28a1",
+   "hash": "8b9c937d",
    "topic": "Neurology",
    "subtopic": "Acute Right M1 Occlusion Presenting 5 Hours after Onset with Small Core — Mechanical Thrombectomy beyond the Thrombolysis Window",
    "tags": [
@@ -62276,7 +62276,7 @@ window.MEDKOS_INDEX = {
    "date": "2026-09-23",
    "path": "content/kmle/2026/kmle-2026-1115.md",
    "snippet": "72세 남자가 5시간 전 갑자기 왼팔·왼다리에 힘이 빠지고 말이 어눌해져 응급실에 왔다. 마지막으로 정상이던 시각은 함께 있던 가족이 분명히 기억한다. 고혈압·이상지질혈증으로 약을 먹고 있으며 항응고제나 항혈소판제는 복용하지 않고, 최근 수술이나 출혈 병력도 없다. 발병 전에는 혼자 일상생활을 하던 사람이다. 진찰에서 의식은 명료하나 두 눈이 오른쪽으로 치우쳐 있고, 왼쪽 얼굴·팔·다리의 마비와 왼쪽 공간을 무시하는 소견이 있",
-   "text": "Neurology Acute Right M1 Occlusion Presenting 5 Hours after Onset with Small Core — Mechanical Thrombectomy beyond the Thrombolysis Window acute-ischemic-stroke mechanical-thrombectomy large-vessel-occlusion aspects thrombolysis-window nihss KMLE 2026 / Claude Routine 72세 남자가 5시간 전 갑자기 왼팔·왼다리에 힘이 빠지고 말이 어눌해져 응급실에 왔다. 마지막으로 정상이던 시각은 함께 있던 가족이 분명히 기억한다. 고혈압·이상지질혈증으로 약을 먹고 있으며 항응고제나 항혈소판제는 복용하지 않고, 최근 수술이나 출혈 병력도 없다. 발병 전에는 혼자 일상생활을 하던 사람이다. 진찰에서 의식은 명료하나 두 눈이 오른쪽으로 치우쳐 있고, 왼쪽 얼굴·팔·다리의 마비와 왼쪽 공간을 무시하는 소견이 있으며 NIHSS 16점이다. 활력징후와 검사 소견은 자료와 같다. 가장 적절한 처치는? A. 알테플라제 정맥 투여 B. 아스피린 경구 투여 C. 기계적 혈전제거술 시행 D. 헤파린 정맥 투여 E. 니카르디핀 정맥 투여 발병 5시간이 지난 급성 허혈뇌졸중으로 정맥 혈전용해제(알테플라제)의 4.5시간 시간창은 이미 넘겼다. 그러나 CT 혈관조영에서 오른쪽 중대뇌동맥 M1 분절 폐색이 확인되고, NIHSS 16점·ASPECTS 8점·발병 전 독립 생활이라는 조건은 발병 6시간 이내 기계적 혈전제거술의 적응(근위부 큰혈관 폐색, NIHSS ≥ 6, ASPECTS ≥ 6, 발병 전 mRS 0–1)을 모두 만족한다. 따라서 정맥 혈전용해제 없이 곧바로 기계적 혈전제거술을 시행한다. 혈압 168/94는 시술 전 기준(≤ 185/110)을 넘지 않아 낮출 필요가 없고, 아스피린·헤파린은 재개통 치료를 대신하지 못한다."
+   "text": "Neurology Acute Right M1 Occlusion Presenting 5 Hours after Onset with Small Core — Mechanical Thrombectomy beyond the Thrombolysis Window acute-ischemic-stroke mechanical-thrombectomy large-vessel-occlusion aspects thrombolysis-window nihss KMLE 2026 / Claude Routine 72세 남자가 5시간 전 갑자기 왼팔·왼다리에 힘이 빠지고 말이 어눌해져 응급실에 왔다. 마지막으로 정상이던 시각은 함께 있던 가족이 분명히 기억한다. 고혈압·이상지질혈증으로 약을 먹고 있으며 항응고제나 항혈소판제는 복용하지 않고, 최근 수술이나 출혈 병력도 없다. 발병 전에는 혼자 일상생활을 하던 사람이다. 진찰에서 의식은 명료하나 두 눈이 오른쪽으로 치우쳐 있고, 왼쪽 얼굴·팔·다리의 마비와 왼쪽 공간을 무시하는 소견이 있으며 NIHSS 16점이다. 활력징후와 검사 소견은 자료와 같다. 가장 적절한 처치는? A. 알테플라제 정맥 투여 B. 아스피린 경구 투여 C. 기계적 혈전제거술 시행 D. 헤파린 정맥 투여 E. 니카르디핀 정맥 투여 발병 5시간이 지난 급성 허혈뇌졸중으로 정맥 혈전용해제(알테플라제)의 4.5시간 시간창은 이미 넘겼다. 그러나 CT 혈관조영에서 오른쪽 중대뇌동맥 M1 분절 폐색이 확인되고, NIHSS 16점·ASPECTS 8점·발병 전 독립 생활이라는 조건은 발병 6시간 이내 기계적 혈전제거술의 적응(근위부 큰혈관 폐색, NIHSS ≥ 6, ASPECTS ≥ 3, 발병 전 mRS 0–1)을 모두 만족한다. 따라서 정맥 혈전용해제 없이 곧바로 기계적 혈전제거술을 시행한다. 혈압 168/94는 시술 전 기준(≤ 185/110)을 넘지 않아 낮출 필요가 없고, 아스피린·헤파린은 재개통 치료를 대신하지 못한다."
   },
   {
    "id": "kmle-2026-1114",
@@ -69146,7 +69146,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-14",
-   "hash": "f18954ee",
+   "hash": "f224929b",
    "topic": "Pulmonology",
    "subtopic": "Stable COPD with Frequent Exacerbations and Blood Eosinophilia — Inhaler Regimen",
    "tags": [
@@ -69154,14 +69154,14 @@ window.MEDKOS_INDEX = {
     "exacerbation",
     "eosinophil",
     "triple-therapy",
-    "gold-2024"
+    "gold-2026"
    ],
    "source": "KMLE 2026 / Claude Routine",
    "confidence": "high",
    "date": "2026-09-14",
    "path": "content/kmle/2026/kmle-2026-0998.md",
    "snippet": "68세 남자가 정기 진료를 위해 왔다. 40갑년 흡연 중이며 3년 전 만성폐쇄폐질환으로 진단받고 티오트로피움을 하루 한 번 빠짐없이 흡입하고 있다. 평지에서 또래보다 천천히 걷고 숨이 차 자주 쉰다. 지난 1년 동안 항생제·경구 스테로이드가 필요한 급성 악화가 두 번 있었고 그중 한 번은 입원했다. 어릴 적 천식이나 아토피, 알레르기 비염은 없었고 야간 발작성 호흡곤란도 없다. 흡입기 사용법은 정확하며 폐렴은 없었다. 활력징후",
-   "text": "Pulmonology Stable COPD with Frequent Exacerbations and Blood Eosinophilia — Inhaler Regimen copd exacerbation eosinophil triple-therapy gold-2024 KMLE 2026 / Claude Routine 68세 남자가 정기 진료를 위해 왔다. 40갑년 흡연 중이며 3년 전 만성폐쇄폐질환으로 진단받고 티오트로피움을 하루 한 번 빠짐없이 흡입하고 있다. 평지에서 또래보다 천천히 걷고 숨이 차 자주 쉰다. 지난 1년 동안 항생제·경구 스테로이드가 필요한 급성 악화가 두 번 있었고 그중 한 번은 입원했다. 어릴 적 천식이나 아토피, 알레르기 비염은 없었고 야간 발작성 호흡곤란도 없다. 흡입기 사용법은 정확하며 폐렴은 없었다. 활력징후와 검사 소견은 자료와 같다. 가장 적절한 유지 흡입 요법은? A. 티오트로피움 단독 흡입 유지 B. 포르모테롤·글리코피로늄·부데소니드 3제 흡입 C. 경구 프레드니솔론 저용량 유지 추가 D. 서방형 테오필린 경구 추가 E. 살부타몰 필요 시 흡입으로 전환 지속성 항콜린제 단독으로도 연 2회 중등도 악화와 1회 입원이 있었고 혈중 호산구가 300/µL 이상이면, GOLD 2024 추적 알고리즘에서 악화 경로의 다음 단계는 LABA + LAMA + 흡입스테로이드 3제 요법이다. 호산구 ≥ 300에서는 흡입스테로이드 추가로 악화가 유의하게 감소하고, 천식 병력이 없어도 적용된다."
+   "text": "Pulmonology Stable COPD with Frequent Exacerbations and Blood Eosinophilia — Inhaler Regimen copd exacerbation eosinophil triple-therapy gold-2026 KMLE 2026 / Claude Routine 68세 남자가 정기 진료를 위해 왔다. 40갑년 흡연 중이며 3년 전 만성폐쇄폐질환으로 진단받고 티오트로피움을 하루 한 번 빠짐없이 흡입하고 있다. 평지에서 또래보다 천천히 걷고 숨이 차 자주 쉰다. 지난 1년 동안 항생제·경구 스테로이드가 필요한 급성 악화가 두 번 있었고 그중 한 번은 입원했다. 어릴 적 천식이나 아토피, 알레르기 비염은 없었고 야간 발작성 호흡곤란도 없다. 흡입기 사용법은 정확하며 폐렴은 없었다. 활력징후와 검사 소견은 자료와 같다. 가장 적절한 유지 흡입 요법은? A. 티오트로피움 단독 흡입 유지 B. 포르모테롤·글리코피로늄·부데소니드 3제 흡입 C. 경구 프레드니솔론 저용량 유지 추가 D. 서방형 테오필린 경구 추가 E. 살부타몰 필요 시 흡입으로 전환 지속성 항콜린제 단독으로도 연 2회 중등도 악화와 1회 입원이 있었고 혈중 호산구가 300/µL 이상이면, GOLD 추적 알고리즘에서 악화 경로의 다음 단계는 LABA + LAMA + 흡입스테로이드 3제 요법이다. 호산구 ≥ 300에서는 흡입스테로이드 추가로 악화가 유의하게 감소하고, 천식 병력이 없어도 적용된다."
   },
   {
    "id": "kmle-2026-0997",
@@ -71030,7 +71030,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-11",
-   "hash": "844c4fbd",
+   "hash": "37b3397b",
    "topic": "Neurology",
    "subtopic": "Acute Ischemic Stroke — Blood Pressure Control before Thrombolysis",
    "tags": [
