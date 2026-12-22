@@ -1,7 +1,7 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/concepts · content/papers  →  `python pipelines/export_related_web.py`로 재생성
 window.MEDKOS_RELATED = {
- "generated": "2026-12-23",
+ "generated": "2026-12-22",
  "concepts": {
   "cn.allergy.anaphylaxis.im-epinephrine-first": [
    {
@@ -755,6 +755,18 @@ window.MEDKOS_RELATED = {
     "term": "femoral neck fracture"
    }
   ],
+  "cn.path.dic.thrombin-consumption": [
+   {
+    "id": "paper-2026-0297",
+    "how": "t",
+    "term": "disseminated intravascular coagulation"
+   },
+   {
+    "id": "paper-2026-0620",
+    "how": "t",
+    "term": "disseminated intravascular coagulation"
+   }
+  ],
   "cn.path.virchow-triad.renal-vein-thrombosis": [
    {
     "id": "paper-2026-0616",
@@ -1222,6 +1234,14 @@ window.MEDKOS_RELATED = {
     "cn.em.sepsis.initial-resuscitation-bundle"
    ]
   },
+  "paper-2026-0297": {
+   "t": "Guidelines for the diagnosis and management of disseminated intravascular coagulation. British Committee for Standards in Haematology",
+   "j": "British journal of haematology",
+   "d": "2009-04",
+   "c": [
+    "cn.path.dic.thrombin-consumption"
+   ]
+  },
   "paper-2026-0299": {
    "t": "Current European concepts in the management of Helicobacter pylori infection. The Maastricht Consensus Report. European Helicobacter Pylori Study Group",
    "j": "Gut",
@@ -1669,6 +1689,14 @@ window.MEDKOS_RELATED = {
     "cn.path.virchow-triad.renal-vein-thrombosis"
    ]
   },
+  "paper-2026-0620": {
+   "t": "Disseminated intravascular coagulation as a prognostic factor in heatstroke: a retrospective cohort study based on Japanese insurance claims",
+   "j": "Frontiers in medicine",
+   "d": "2026",
+   "c": [
+    "cn.path.dic.thrombin-consumption"
+   ]
+  },
   "paper-2026-0630": {
    "t": "Binary dermoscopic classification inadequately stratifies urgent and convenience excision decisions in community dermatology practice",
    "j": "European journal of dermatology : EJD",
@@ -2045,6 +2073,7 @@ window.MEDKOS_RELATED = {
   "cn.obgyn.postpartum-hemorrhage.cause-directed-first-step": "산후 출혈 — 자궁 촉진으로 원인을 가르고 단계를 올린다",
   "cn.obgyn.vaginitis.ph-microscopy-differentiation": "질염 — pH·도말로 가르고 파트너 치료는 원충만",
   "cn.ortho.femoral-neck-fracture.arthroplasty-rationale": "넙다리뼈목 골절 — 고령 전위면 치환, 이유는 골두 혈류",
+  "cn.path.dic.thrombin-consumption": "파종혈관내응고 — 트롬빈이 넘쳐 응고 재료가 바닥난다",
   "cn.path.virchow-triad.renal-vein-thrombosis": "정맥 혈전의 세 갈래 — 신증후군은 과응고 쪽이다",
   "cn.pharm.digoxin.na-k-atpase-inhibition": "디곡신 — Na⁺/K⁺-ATPase 를 막아 수축·전도·칼륨이 바뀐다",
   "cn.physio.hypoxemia.shunt-oxygen-unresponsive": "저산소혈증 기전 — 산소에 안 오르면 션트",

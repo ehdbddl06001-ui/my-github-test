@@ -245,6 +245,9 @@ figures_wanted:
       - parallel ridge
     modality: DERMOSCOPY
     at: "판단 — 확진과 두께를 한 번에 얻는다"
+figures_rejected:
+- asset: PMC-PMC13342755_FIGURE2
+  reason: 피부확대경 패널이 189픽셀 높이라 인쇄 기준(250픽셀)에 못 미친다 — 소견은 맞지만 해상도 부족
 ---
 
 ## 판단 — 확진과 두께를 한 번에 얻는다

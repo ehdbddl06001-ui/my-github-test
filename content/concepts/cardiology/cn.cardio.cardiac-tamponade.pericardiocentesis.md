@@ -227,6 +227,9 @@ figures_wanted:
       - pericardial effusion
     modality: ULTRASOUND
     at: "판단 — 막힌 것은 충만이라, 빼는 것이 치료다"
+figures_rejected:
+- asset: PMC-PMC13844193_Figure1
+  reason: 그림 설명이 심낭액이 아니라 흉수라고 말한다(심낭액처럼 보이는 함정 증례) — 요청한 심장눌림증 소견이 아니다
 ---
 
 ## 판단 — 막힌 것은 충만이라, 빼는 것이 치료다

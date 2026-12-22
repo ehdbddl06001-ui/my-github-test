@@ -4,8 +4,8 @@ type: concept
 topic: Dermatology
 see_also: [cn.rheum.autoimmunity.autoantibody-injury-mechanism]
 date: 2026-12-22
-updated: 2026-12-22
-version: 1
+updated: 2026-12-23
+version: 2
 outline: h59             # 기본틀 슬롯 「Immunologically Mediated Skin Diseases」(해리슨 22판 62장)
 roots_none: "표피와 진피를 붙이는 단백에 대한 자가항체가 기전인데, 이를 다루는 기초 정리본이 아직 없다"
 confidence: medium
@@ -219,15 +219,26 @@ variants:
     answer: "D"
     explanation: "외상 부위의 물집, 위축 흉터, 좁쌀종과 진피 쪽 결합은 후천성 표피박리수포증이다. 표적은 고정원섬유를 이루는 제7형 콜라겐이다 [[harrison-22: 62장 p.413]]. BP180 항체라면 같은 선 모양 띠가 나오지만 표피 쪽(지붕)에 붙는다."
     kind: application
-figures_wanted:
-  - source: PMC_OA
-    shows: "수포유사천포창 직접면역형광 — 기저막을 따라 선 모양 IgG · C3"
-    query: '"bullous pemphigoid" AND "direct immunofluorescence" AND (linear AND "basement membrane")'
-    caption_terms:
-      - direct immunofluorescence
-      - linear
-    modality: HISTOLOGY_IF
-    at: "가르는 소견 — 층과 형광이 병을 나눈다"
+figures:
+- id: f1
+  file: docs/assets/figures/pmc-pmc13844166_figure3-817-0-1599-589.jpg
+  kind: photo
+  at: 가르는 소견 — 층과 형광이 병을 나눈다
+  shows: 물집 옆 피부 직접면역형광 — 기저막을 따라 선 모양으로 쌓인 C3
+  look_for:
+  - 표피와 진피 경계를 따라 이어지는 밝은 초록 선
+  - 경계가 벌어진 자리에서도 가장자리를 따라 이어지는 선
+  label: '「Cutaneous histopathology and direct immunofluorescence findings. (A) Skin biopsy revealing a subepidermal split (hematoxylin and eosin, ×200). (B) Direct immunofluorescence of the perilesional skin demonstrating linear C3 deposition along the basement membrane zone (×200).」 — Extensive esophageal involvement of bullous pemphigoid with endoscopic and histopathologic findings: A case report'
+  label_basis: published_figure
+  reference: 동료 심사 논문의 그림 설명(저자가 그 소견이라고 쓴 그림)
+  paper: 'Extensive esophageal involvement of bullous pemphigoid with endoscopic and histopathologic findings: A case report. Medicine'
+  doi: 10.1097/MD.0000000000051825
+  credit: 'Extensive esophageal involvement of bullous pemphigoid with endoscopic and histopathologic findings: A case report. Medicine (Baltimore). 2026 Dec 4;105(49):e51825. doi: 10.1097/MD.0000000000051825 (CC BY) — Figure 3.'
+  license: CC BY
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13844166/
+  asset: PMC-PMC13844166_Figure3
+  privacy_check: 현미경 사진 한 패널(B) — 얼굴·이름·병원 표지 없음
+  crop: 817,0,1599,589
 ---
 
 ## 판단 — 왜 물집 옆 피부를 하나 더 떼나

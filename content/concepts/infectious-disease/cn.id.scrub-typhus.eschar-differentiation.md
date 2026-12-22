@@ -3,8 +3,8 @@ id: cn.id.scrub-typhus.eschar-differentiation
 type: concept
 topic: Infectious Disease
 date: 2026-12-22
-updated: 2026-12-22
-version: 1
+updated: 2026-12-23
+version: 2
 outline: h187
 roots_none: "가피라는 진찰 소견과 노출로 병을 가르는 목표다 — 세포 안에 사는 균과 항생제 표적을 다루는 기초 정리본이 아직 없다"
 confidence: medium
@@ -124,7 +124,7 @@ exam_points:
   kmle: "가을 밭일 + 가피 = 쯔쯔가무시증 → 독시사이클린, 임신부는 아지트로마이신. 제3급 법정감염병이라 24시간 이내 신고하고 격리하지 않는다 [[kr-kdca-endemic: p.26, p.38]]."
   usmle: "동아시아 여행 · 거주 뒤 fever + eschar + regional lymphadenopathy 면 scrub typhus(Orientia tsutsugamushi, chigger). 여행자는 eschar 가 없는 일이 더 많다."
 kr_diffs: [diff.id.endemic.scrub-typhus-first-line, diff.id.endemic.scrub-typhus-eschar, diff.id.endemic.scrub-typhus-incubation, diff.id.endemic.scrub-typhus-lab-diagnosis, diff.id.endemic.scrub-typhus-notification]
-kr_diffs_skip: [diff.id.endemic.murine-typhus-duration]
+kr_diffs_skip: [diff.id.endemic.murine-typhus-duration, diff.id.endemic.primaquine-g6pd, diff.id.endemic.falciparum-uncomplicated]
 sources:
   - id: harrison-22
     org: "McGraw Hill"
@@ -191,14 +191,25 @@ variants:
     answer: "B"
     explanation: "가피 · 발진 · 가을 산행으로 이미 쯔쯔가무시증을 강하게 의심한다. 항체는 병 첫 주에는 아직 낮을 수 있어, 회복기 혈청에서 4배 이상 오르는지를 보는 검사다 [[kr-kdca-endemic: p.39]]. 의심되면 결과를 기다리지 않고 독시사이클린을 준다 [[harrison-22: 192장 p.1454]]. 가피에서 하는 PCR 은 혈액보다 잘 찾는다 [[harrison-22: 192장 p.1460]]. 베타락탐은 듣지 않고, 리바비린은 신증후군출혈열 초기에 쓰는 약이다."
     kind: application
-figures_wanted:
-  - source: PMC_OA
-    shows: "쯔쯔가무시증 가피 — 붉은 테를 두른 검은 딱지"
-    query: '"scrub typhus" AND eschar AND "case report"'
-    caption_terms:
-      - eschar
-    modality: CLINICAL_PHOTO
-    at: "가르는 소견 — 가피, 콩팥, 황달, 백혈구"
+figures:
+- id: f1
+  file: docs/assets/figures/pmc-pmc11441877_figure1-300-60-600-320.jpg
+  kind: photo
+  at: 가르는 소견 — 가피, 콩팥, 황달, 백혈구
+  shows: 쯔쯔가무시증 가피(eschar) — 엉덩이의 검은 딱지
+  look_for:
+  - 가운데의 검은 딱지(화살표)
+  - 딱지를 두른 붉은 테와 벗겨지는 각질
+  label: '「An eschar was seen on the right buttock of the patient in case I.」 — Two complicated cases of severe scrub typhus, eschar- a non-negligible sign: Case reports and literature review'
+  label_basis: published_figure
+  reference: 동료 심사 논문의 그림 설명(저자가 그 소견이라고 쓴 그림)
+  paper: 'Two complicated cases of severe scrub typhus, eschar- a non-negligible sign: Case reports and literature review. Medicine'
+  doi: 10.1097/MD.0000000000039879
+  credit: 'Two complicated cases of severe scrub typhus, eschar- a non-negligible sign: Case reports and literature review. Medicine (Baltimore). 2024 Sep 27;103(39):e39879. doi: 10.1097/MD.0000000000039879 (CC BY) — Figure 1.'
+  license: CC BY
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11441877/
+  asset: PMC-PMC11441877_Figure1
+  crop: 300,60,600,320
 ---
 
 ## 판단 — 옷을 벗겨 가피를 찾는 것이 첫 검사다
