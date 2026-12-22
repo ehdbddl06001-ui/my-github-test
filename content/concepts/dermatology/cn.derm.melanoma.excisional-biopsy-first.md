@@ -4,7 +4,7 @@ type: concept
 topic: Dermatology
 date: 2026-12-22
 updated: 2026-12-22
-version: 1
+version: 2
 outline: h56           # 기본틀 슬롯 「Approach to the Patient with a Skin Disorder」(해리슨 22판 59장 — 흑색종 모양 · 피부 생검). 치료 근거는 81장
 roots_none: "생검 방법 · 절제 폭 · 감시림프절 기준은 병리 두께와 지침 수치로 정하는 판단이다 — 피부층과 종양 침윤 깊이를 다루는 기초 정리본이 아직 없다"
 confidence: medium
@@ -83,8 +83,8 @@ diagram:
     - {id: start, kind: start, text: "커지거나 색이 변한 색소 병변"}
     - {id: look, kind: info, text: "모양과 확대경 소견, 구역 림프절을 본다"}
     - {id: whole, kind: decision, text: "전체를 떼어 바로 꿰맬 수 있나?"}
-    - {id: exc, kind: info, text: "1–3 mm 여유로 전층 절제생검"}
-    - {id: inc, kind: info, text: "가장 솟았거나 어두운 곳을 깊게 부분 생검"}
+    - {id: exc, kind: step, text: "1–3 mm 여유로 전층 절제생검"}
+    - {id: inc, kind: step, text: "가장 솟았거나 어두운 곳을 깊게 부분 생검"}
     - {id: inv, kind: decision, text: "침윤한 흑색종인가?"}
     - {id: benign, kind: end, text: "양성은 끝. 제자리암은 0.5–1 cm 재절제"}
     - {id: thick, kind: decision, text: "두께와 궤양은?"}

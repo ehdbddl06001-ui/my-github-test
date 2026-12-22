@@ -5,7 +5,7 @@ topic: Cardiology
 see_also: [cn.em.trauma-primary-survey.next-priority-intervention, cn.neph.uremic-pericarditis.urgent-dialysis, cn.em.shock.type-differentiation-first-step]
 date: 2026-12-22
 updated: 2026-12-22
-version: 1
+version: 2
 outline: h270
 roots: [cn.physio.right-ventricle.afterload-interdependence]
 confidence: medium
@@ -78,10 +78,10 @@ diagram:
     - {id: look, kind: info, text: "기이맥을 재고 곧바로 침상 심초음파를 본다"}
     - {id: eff, kind: decision, text: "심낭액과 우심실 허탈이 있나?"}
     - {id: other, kind: end, text: "우심실 경색 · 폐색전증 · 긴장기흉을 찾는다"}
-    - {id: hold, kind: info, text: "수액은 가능. 이뇨제 · 혈관확장제는 금지"}
+    - {id: hold, kind: step, text: "수액은 가능. 이뇨제 · 혈관확장제는 금지"}
     - {id: cause, kind: decision, text: "가슴 외상이나 A형 박리인가?"}
     - {id: surg, kind: end, text: "응급 수술 — 천자는 버티는 수단"}
-    - {id: tap, kind: info, text: "바로 심장막천자, 카테터를 남긴다"}
+    - {id: tap, kind: step, text: "바로 심장막천자, 카테터를 남긴다"}
     - {id: recur, kind: decision, text: "다시 차거나 다 안 빠지나?"}
     - {id: window, kind: end, text: "수술 배액 · 심장막 창"}
     - {id: work, kind: end, text: "심낭액 검사로 원인을 찾아 치료"}
