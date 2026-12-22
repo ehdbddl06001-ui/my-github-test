@@ -29,5 +29,6 @@
 {"kind":"view","what":"note","objective":"cn.obgyn.late-pregnancy-bleeding.previa-vs-abruption","qid":null,"eid":"pc-7s3yo5-mxyrce25-lwar0","t":"2026-12-22T13:46:44.909Z","day":"2026-12-22","device":"pc-7s3yo5"},
 {"kind":"view","what":"note","objective":"cn.cardio.cardiac-tamponade.pericardiocentesis","qid":null,"eid":"pc-7s3yo5-mxyrcjpw-dzhxo","t":"2026-12-22T13:46:52.244Z","day":"2026-12-22","device":"pc-7s3yo5"},
 {"kind":"view","what":"note","objective":"cn.cardio.cardiac-tamponade.pericardiocentesis","qid":null,"eid":"pc-7s3yo5-mxyrs1pv-vghpd","t":"2026-12-22T13:58:55.411Z","day":"2026-12-22","device":"pc-7s3yo5"},
-{"kind":"view","what":"note","objective":"cn.derm.melanoma.excisional-biopsy-first","qid":null,"eid":"pc-7s3yo5-mxyrs3vn-s6g91","t":"2026-12-22T13:58:58.211Z","day":"2026-12-22","device":"pc-7s3yo5"}
+{"kind":"view","what":"note","objective":"cn.derm.melanoma.excisional-biopsy-first","qid":null,"eid":"pc-7s3yo5-mxyrs3vn-s6g91","t":"2026-12-22T13:58:58.211Z","day":"2026-12-22","device":"pc-7s3yo5"},
+{"kind":"view","what":"note","objective":"cn.em.ventricular-fibrillation.immediate-defibrillation","qid":null,"eid":"pc-7s3yo5-mxyszeig-s3ebo","t":"2026-12-22T14:32:38.200Z","day":"2026-12-22","device":"pc-7s3yo5"}
 ]}
