@@ -279,6 +279,13 @@ window.MEDKOS_RELATED = {
     "term": "nyha class"
    }
   ],
+  "cn.derm.bullous-pemphigoid.perilesional-dif": [
+   {
+    "id": "paper-2026-0743",
+    "how": "t",
+    "term": "bullous pemphigoid"
+   }
+  ],
   "cn.derm.scabies.treat-with-contacts": [
    {
     "id": "paper-2026-0639",
@@ -662,6 +669,18 @@ window.MEDKOS_RELATED = {
     "id": "paper-2026-0390",
     "how": "t",
     "term": "aneurysmal subarachnoid hemorrhage"
+   }
+  ],
+  "cn.obgyn.ectopic-pregnancy.methotrexate-criteria": [
+   {
+    "id": "paper-2026-0926",
+    "how": "t",
+    "term": "ectopic pregnancy"
+   },
+   {
+    "id": "paper-2026-0881",
+    "how": "t",
+    "term": "ectopic pregnancy"
    }
   ],
   "cn.obgyn.gestational-diabetes.insulin-indication": [
@@ -1672,6 +1691,14 @@ window.MEDKOS_RELATED = {
     "cn.ortho.femoral-neck-fracture.arthroplasty-rationale"
    ]
   },
+  "paper-2026-0743": {
+   "t": "Correlation of Serum and Tissue Eosinophils and Immunoglobulin E with Disease Severity in Bullous Pemphigoid: A Prospective Observational Study",
+   "j": "Indian dermatology online journal",
+   "d": "2026-10-08",
+   "c": [
+    "cn.derm.bullous-pemphigoid.perilesional-dif"
+   ]
+  },
   "paper-2026-0745": {
    "t": "Kartagener syndrome with pulmonary mycetoma and recurrent thromboembolism: A case report",
    "j": "Medicine",
@@ -1761,12 +1788,28 @@ window.MEDKOS_RELATED = {
     "cn.cardio.cardiac-mri-lge.pattern-etiology"
    ]
   },
+  "paper-2026-0881": {
+   "t": "Incremental diagnostic value of serum progesterone combined with transvaginal ultrasound in differentiating early ectopic pregnancy: a single-center real-world study",
+   "j": "Frontiers in medicine",
+   "d": "2026",
+   "c": [
+    "cn.obgyn.ectopic-pregnancy.methotrexate-criteria"
+   ]
+  },
   "paper-2026-0885": {
    "t": "TAVR in Patients with Moderate Aortic Stenosis with At-Risk Features",
    "j": "The New England journal of medicine",
    "d": "2026-11-02",
    "c": [
     "cn.cardio.aortic-stenosis.valve-replacement-timing"
+   ]
+  },
+  "paper-2026-0926": {
+   "t": "Methotrexate use in ectopic pregnancy with baseline transaminase elevation",
+   "j": "Proceedings (Baylor University. Medical Center)",
+   "d": "2026-11-11",
+   "c": [
+    "cn.obgyn.ectopic-pregnancy.methotrexate-criteria"
    ]
   },
   "paper-2026-0928": {
@@ -1880,6 +1923,7 @@ window.MEDKOS_RELATED = {
   "cn.cardio.heart-transplant.post-transplant-complication": "심장이식 후 — 시기와 기전이 합병증을 가른다",
   "cn.cardio.hypertrophic-cardiomyopathy.obstruction-management": "비대심근병증 — 폐쇄는 음성 변력으로 푼다",
   "cn.cardio.nyha-class.functional-assessment": "NYHA 기능 등급 — 증상을 부르는 활동 수준",
+  "cn.derm.bullous-pemphigoid.perilesional-dif": "수포유사천포창 — 물집 옆 피부 직접면역형광으로 확진",
   "cn.derm.scabies.treat-with-contacts": "옴 — 증상 없는 접촉자까지 동시에 살충제로",
   "cn.em.ards.lung-protective-ventilation": "급성호흡곤란증후군 — 심장 원인 배제 뒤 첫 처치는 폐보호 환기",
   "cn.em.burn.fluid-resuscitation-and-airway": "화상 — 2도 이상만 세어 수액, 소변으로 조절",
@@ -1910,6 +1954,7 @@ window.MEDKOS_RELATED = {
   "cn.neph.aki.atn-vs-prerenal": "급성 세관괴사 vs 신전성 — 세관이 살아 있는가",
   "cn.neuro.multiple-sclerosis.dissemination-diagnosis": "다발경화증 — 공간·시간 파종을 모두 보여야 진단",
   "cn.neuro.sah.ct-negative-lumbar-puncture": "거미막밑 출혈 — CT 가 정상이면 요추 천자",
+  "cn.obgyn.ectopic-pregnancy.methotrexate-criteria": "난관 임신 — 메토트렉세이트를 쓸 수 있는가",
   "cn.obgyn.gestational-diabetes.insulin-indication": "임신당뇨병 — 반복 초과면 약물로, 약은 인슐린",
   "cn.obgyn.postpartum-hemorrhage.cause-directed-first-step": "산후 출혈 — 자궁 촉진으로 원인을 가르고 단계를 올린다",
   "cn.obgyn.vaginitis.ph-microscopy-differentiation": "질염 — pH·도말로 가르고 파트너 치료는 원충만",

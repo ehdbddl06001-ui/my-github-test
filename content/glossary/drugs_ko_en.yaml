@@ -2,6 +2,14 @@
 # 약 = RxNorm 정확 일치, 약군 = MeSH 표목(check)으로 확인한 것만 verified.json 에 들어가고, 조판은 verified.json 만 쓴다.
 # 추가·수정 뒤: python pipelines/verify_glossary.py (NLM RxNav·MeSH API 조회 — 네트워크 필요)
 drugs:
+  독시사이클린: doxycycline
+  클로람페니콜: chloramphenicol
+  세푸록심: cefuroxime
+  세프타지딤: ceftazidime
+  클로베타솔: clobetasol
+  두필루맙: dupilumab
+  답손: dapsone
+  칼슘 글루콘산염: calcium gluconate
   바소프레신: vasopressin
   세페핌: cefepime
   이미페넴: imipenem

@@ -1,5 +1,37 @@
 {
  "drugs": {
+  "독시사이클린": {
+   "en": "doxycycline",
+   "rxcui": "3640"
+  },
+  "클로람페니콜": {
+   "en": "chloramphenicol",
+   "rxcui": "2348"
+  },
+  "세푸록심": {
+   "en": "cefuroxime",
+   "rxcui": "2194"
+  },
+  "세프타지딤": {
+   "en": "ceftazidime",
+   "rxcui": "2191"
+  },
+  "클로베타솔": {
+   "en": "clobetasol",
+   "rxcui": "2590"
+  },
+  "두필루맙": {
+   "en": "dupilumab",
+   "rxcui": "1876376"
+  },
+  "답손": {
+   "en": "dapsone",
+   "rxcui": "3108"
+  },
+  "칼슘 글루콘산염": {
+   "en": "calcium gluconate",
+   "rxcui": "1908"
+  },
   "바소프레신": {
    "en": "vasopressin",
    "rxcui": "11149"
