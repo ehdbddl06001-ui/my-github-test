@@ -27,7 +27,7 @@
   --c-bone: #a39672; --c-lig: #6f8293; --c-organ: #7b5ea7; --c-other: #7d8783;
   --f-display: "Hahmlet", "Noto Serif KR", "Batang", serif;
   --f-body: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", "Noto Sans KR", Roboto, sans-serif;
-  --f-mono: "IBM Plex Mono", "Consolas", ui-monospace, monospace;
+  --f-mono: "IBM Plex Mono", "Consolas", "Pretendard Variable", ui-monospace, monospace;
   --r: 8px;
   --safe-top: calc(env(safe-area-inset-top) + min(4px, calc(env(safe-area-inset-top) * 0.6)));
   --nav-h: 49px;

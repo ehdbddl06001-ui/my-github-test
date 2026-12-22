@@ -1050,7 +1050,8 @@
     function motion() {
       moving = true;
       clearTimeout(settle);
-      settle = 0;
+      // 여기서 바로 건다 — 카메라가 안 움직인 포인터 이벤트가 마지막이면 다시 그리지 않아, 그리기에 맡기면 저해상도로 남는다.
+      settle = setTimeout(function () { settle = 0; moving = false; S.dirty = true; }, 150);
     }
     function onDown(e) {
       hoverReq = null;
@@ -3368,7 +3369,6 @@
       var ratio = moving ? Math.min(detail, 1) : detail;
       if (renderer.getPixelRatio() !== ratio) renderer.setPixelRatio(ratio);
       if (!moving) { renderer.render(scene, camera); return; }
-      if (!settle) settle = setTimeout(function () { moving = false; S.dirty = true; }, 150);
       var tissue = tissueOn.value;
       // 가까이 확대했거나 병변·수술·경로를 보는 동안은 원본 모형만 쓴다.
       var mm = camera.position.distanceTo(controls.target) * 2 * Math.tan(camera.fov * Math.PI / 360) / S.vh;

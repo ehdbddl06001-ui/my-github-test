@@ -32,7 +32,7 @@ def run_node(script: str) -> dict:
     node = shutil.which("node")
     if not node:
         raise unittest.SkipTest("node 없음")
-    r = subprocess.run([node, "-e", script], capture_output=True, text=True, encoding="utf-8")
+    r = subprocess.run([node, "-"], input=script, capture_output=True, text=True, encoding="utf-8")
     if r.returncode != 0:
         raise AssertionError(r.stderr)
     return json.loads(r.stdout)

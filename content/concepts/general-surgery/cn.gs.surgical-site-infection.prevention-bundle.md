@@ -4,8 +4,8 @@ type: concept
 topic: General Surgery
 see_also: [Infectious Disease]
 date: 2026-12-12
-updated: 2026-12-12
-version: 1
+updated: 2026-12-22
+version: 2
 outline: surg.wound-infection   # 기본틀 슬롯 — 외과 책 「상처 치유와 수술 부위 감염」(손 슬롯 · 근거는 해리슨 22판 147장 Infections Acquired in Health Care Facilities 본문)
 confidence: medium
 review_status: unreviewed
@@ -36,9 +36,9 @@ tables:
     section: "선택 — 근거 묶음의 항목"
     columns: ["항목", "한다", "하지 않는다"]
     rows:
-      - ["예방 항생제", "절개 전 1시간 안에 투여, 수술 끝나면 바로 중단 [[harrison-22: 147장 p.1148]]", "수술 뒤 며칠씩 지속"]
+      - ["예방 항생제", "절개 전 1시간 안에 투여, 수술 끝나면 바로 중단 [[harrison-22: 147장 p.1148]]. 반코마이신 · 플루오로퀴놀론은 2시간 안 [[shea-ssi-2022]]", "수술 뒤 며칠씩 지속"]
       - ["수술 전 감염", "활동성 감염을 수술 전에 치료 [[harrison-22: 147장 p.1148]]", "감염을 둔 채 예정 수술"]
-      - ["제모", "꼭 필요할 때만 클리퍼로 깎기 [[harrison-22: 147장 p.1148]]", "면도(피부 미세 상처)"]
+      - ["제모", "꼭 필요할 때만 클리퍼로 깎기 [[harrison-22: 147장 p.1148]] — 제모제도 허용, 수술실 밖에서 [[shea-ssi-2022]]", "면도(피부 미세 상처)"]
       - ["피부 소독", "가능하면 클로르헥시딘-알코올 [[harrison-22: 147장 p.1148]]", "—"]
       - ["수술실", "머리 · 입 · 코를 덮는 복장, 손 소독, 출입 최소화, 양압 · 습도 20~60 % · 시간당 20회 이상 환기 [[harrison-22: 147장 p.1148]]", "잦은 출입"]
 diagram:
@@ -51,7 +51,7 @@ diagram:
     - {id: prep, kind: step, text: "깎기 · 클로르헥시딘-알코올 소독"}
     - {id: abx, kind: step, text: "절개 전 1시간 안에 예방 항생제"}
     - {id: end_op, kind: decision, text: "수술이 끝났나?"}
-    - {id: keep, kind: end, text: "수술 중에는 그대로 유지"}
+    - {id: keep, kind: end, text: "길거나 출혈이 많으면 재투여"}
     - {id: stop, kind: end, text: "예방 항생제 바로 중단"}
   edges:
     - {from: start, to: info}
@@ -75,7 +75,7 @@ checks:
     d: ["수술 뒤 3~5일", "배액관을 뺄 때", "실밥을 뽑을 때"]
   - q: "수술 부위 털을 꼭 없애야 할 때 쓰는 방법은?"
     a: "클리퍼로 깎는다."
-    d: ["전날 면도", "수술 직전 면도", "제모 크림"]
+    d: ["전날 면도", "수술 직전 면도", "왁스로 뽑기"]
 sources:
   - id: harrison-22
     org: "McGraw Hill"
@@ -85,6 +85,16 @@ sources:
     citation: "Harrison's Principles of Internal Medicine, 22e. 147장 p.1147–1148"
     checked_at: 2026-12-12
     checked: "드라이브 22판 장별 문서 H22_147 본문 대조 — 수술 후 감염이 잦은 상황(응급 수술, 외상 · 방사선 조직 손상, 다른 곳의 조절되지 않은 감염, 영양불량, 항암치료 등 상처 치유를 해치는 상태), 수술 전 체크리스트(p.1147) · 표 147-1 수술 부위 감염 예방 묶음: 수술 전 활동성 감염 치료, 예방 항생제 수술 전 1시간 안 투여 · 수술 직후 중단, 머리 · 입 · 코를 덮는 복장, 소독제 손 위생, 가능하면 클로르헥시딘/알코올 피부 소독, 제모는 면도 대신 깎기(피부 미세 상처 방지), 수술실 무균 · 출입 최소화, 양압 · 습도 20–60% · 시간당 20회 이상 환기(p.1148). 해리슨이 외과 슬롯의 기준 교과서는 아니다 — 외과 교과서 · 국내 지침과는 대조하지 않았다(예방 항생제 재투여 기준 · 약 선택은 이 장에 없어 싣지 않았다)"
+    verified: text
+  - id: shea-ssi-2022
+    org: "Society for Healthcare Epidemiology of America · IDSA · APIC (Calderwood MS, et al.)"
+    title: "Strategies to prevent surgical site infections in acute-care hospitals: 2022 Update"
+    kind: guideline
+    year: 2023
+    citation: "Infect Control Hosp Epidemiol 2023 (2022 Update)"
+    url: "https://www.cambridge.org/core/product/2F824B9ADD6066B29F89C8A2A127A9DC/core-reader"
+    checked_at: 2026-12-22
+    checked: "무료 전문 대조(2026-12-22) — 제모가 필요하면 수술실 밖에서 클리퍼 또는 제모제, 반코마이신 · 플루오로퀴놀론은 절개 전 2시간 안, 반감기 2배 간격 또는 출혈 > 1,500 mL 이면 재투여"
     verified: text
 figures_none: "수술 전후 조치의 시점 · 방법을 고르는 목표 — 영상 소견이 답을 가르지 않는다"
 variants:
@@ -113,4 +123,4 @@ variants:
 - 예방 항생제의 약 선택과 긴 수술의 재투여 기준은 이 근거(해리슨 147장)에 없다 — 이 정리본에서는 다루지 않는다.
 
 ## 시험 쟁점 — 충돌·맥락·새 근거
-- 해당 없음(대조: 해리슨 147장 p.1147~1148)
+- **Z1 맥락 · 투여 시점의 예외와 재투여** — 시험 기준: 절개 전 1시간 안에 주고 수술이 끝나면 끊는다 [[harrison-22: 147장 p.1148]] / 다른 기준: 반코마이신 · 플루오로퀴놀론은 절개 전 2시간 안에 시작하고, 수술이 약 반감기의 2배를 넘거나 출혈이 1,500 mL 를 넘으면 수술 중에 다시 준다 [[shea-ssi-2022]] / 왜 다른가: 두 약은 천천히 주입해야 하고, 긴 수술 · 대량 출혈에서는 조직 농도가 떨어진다 / 시험에서는: 세파졸린은 1시간 안, 「봉합할 때까지 추가 투여 없음」은 긴 수술 · 대량 출혈이면 틀린 보기다.

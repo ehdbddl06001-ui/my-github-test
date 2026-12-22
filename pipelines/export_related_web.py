@@ -56,8 +56,10 @@ GENERIC = {
 TITLE_TAIL = re.compile(r"[:.]?\s*\b(?:an? (?:scientific |policy |clinical )?(?:statement|report|guideline|consensus)\b[^.]*? (?:for|from|of|by) |from the (?:American|European|Committee|Council|Society)\b|developed in collaboration with\b).*$", re.I | re.S)
 STOP_TAIL = {"of", "and", "the", "in", "for", "with", "to", "vs", "versus", "or", "a", "an"}
 NOTICE_TITLE = re.compile(
-    r"^\W*(?:statement of retraction|retraction|retracted|erratum|corrigendum|correction|"
-    r"expression of concern|reply to|response (?:by|to)|letter to the editor|comment on)\b",
+    r"^\W*(?:(?:statement of retraction|retraction|retracted|erratum|corrigendum|expression of concern|reply to|"
+    r"letter to the editor|comment on|response by\b[^:]{1,80}\bto)\b|"
+    # 「Correction of hyponatremia …」 · 「Response to cardiac resynchronization …」 는 연구 제목이다 — 공지 꼴일 때만 거른다
+    r"corrections?(?=\s*(?::|to\b|for\b|$))|response to(?=\s*(?::|[\"“]|letters?\b|comments?\b)))",
     re.I,
 )
 

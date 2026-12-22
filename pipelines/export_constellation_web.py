@@ -600,15 +600,20 @@ def paper_bridge_analysis(nodes, edges, papers, vecs, thin=frozenset()):
 
 THIN_ABSTRACT = 200   # 글자. 이보다 짧으면 「초록 없음」 자리표이거나 한 줄 요지다
 NOTICE_TITLE = re.compile(
-    r"^\W*(?:statement of retraction|retraction|retracted|erratum|corrigendum|correction|"
-    r"expression of concern|reply to|response (?:by|to)|letter to the editor|comment on)\b",
+    r"^\W*(?:(?:statement of retraction|retraction|retracted|erratum|corrigendum|expression of concern|reply to|"
+    r"letter to the editor|comment on|response by\b[^:]{1,80}\bto)\b|"
+    # 「Correction of hyponatremia …」 · 「Response to cardiac resynchronization …」 는 연구 제목이다 — 공지 꼴일 때만 거른다
+    r"corrections?(?=\s*(?::|to\b|for\b|$))|response to(?=\s*(?::|[\"“]|letters?\b|comments?\b)))",
     re.I,
 )
-_PLACEHOLDER_ABSTRACT = re.compile(r"\(?\s*(?:초록 없음|no abstract[^)]*)\s*\)?", re.I)
+# 수집기 둘(scrape_papers · scrape_landmark_papers)이 쓰는 자리표는 「(PubMed에 초록 없음)」 이고, 정정 공지는 PubMed 초록 자리에
+# 「[This corrects the article DOI: …]」 한 줄만 있다. 앞의 말을 못 알아봐 초록 없는 107편을 하나도 거르지 못했다(2026-12-22 실측).
+_PLACEHOLDER_ABSTRACT = re.compile(
+    r"\(?\s*(?:pubmed\s*에\s*)?(?:초록\s*없음|no abstract[^)]*)\s*\)?|\[\s*this (?:corrects|retracts) the article\b[^\]]*\]\.?", re.I)
 
 
 def _is_placeholder_abstract(abstract: str) -> bool:
-    """'(초록 없음)' · '(no abstract available)' 같은 빈 초록 자리표인지 본다."""
+    """'(PubMed에 초록 없음)' · '(no abstract available)' 같은 빈 초록 자리표인지 본다."""
     text = " ".join(str(abstract or "").split())
     return bool(text) and bool(_PLACEHOLDER_ABSTRACT.fullmatch(text))
 

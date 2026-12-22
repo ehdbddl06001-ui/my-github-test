@@ -27,7 +27,7 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 # frontmatter 파서는 실행 방식(`python pipelines/x.py` vs `python -c "from pipelines..."`)에
@@ -37,6 +37,7 @@ try:  # `python pipelines/*.py` (sys.path[0] == pipelines/)
 except ModuleNotFoundError:  # `python -c "from pipelines.state import ..."` (repo root)
     from pipelines.frontmatter import split_frontmatter
 
+KST = timezone(timedelta(hours=9))   # 루틴 컨테이너는 UTC — 05:00 KST 실행은 전날이라 1월 1일 세트가 지난해 번호를 받는다
 ROOT = Path(__file__).resolve().parent.parent
 STATE_DIR = ROOT / "state"
 CONTENT_DIR = ROOT / "content"
@@ -91,7 +92,7 @@ def _max_content_id(doc_type: str, year: int) -> int:
 
 def next_id(doc_type: str, year: int | None = None) -> str:
     """예: next_id('kmle') -> 'kmle-2026-0170'. content 최댓값+1 을 컨테이너 캐시로 단조 보장."""
-    year = year or date.today().year
+    year = year or datetime.now(KST).year
     key = f"{doc_type}-{year}"
     floor = _max_content_id(doc_type, year)
     cache = _read(ID_CACHE)

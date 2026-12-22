@@ -126,7 +126,7 @@ a.ok(!sameValue({ at: "x", value: v }, { ...v, scroll: 301 }));
 a.ok(sameValue(undefined, null) && sameValue({ at: "x", value: null }, undefined));
 a.ok(!sameValue(undefined, v) && !sameValue({ at: "x", value: v }, null));
 """
-        r = subprocess.run([node, "-e", script], capture_output=True, text=True, encoding="utf-8")
+        r = subprocess.run([node, "-"], input=script, capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(r.returncode, 0, r.stderr)
 
 
@@ -268,7 +268,7 @@ class TracksSyncCore(unittest.TestCase):
 })();
 """
         )
-        r = subprocess.run([node, "-e", script], capture_output=True, text=True, encoding="utf-8")
+        r = subprocess.run([node, "-"], input=script, capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(r.returncode, 0, r.stderr)
         out = json.loads(r.stdout)
         self.assertTrue(out["commute"])

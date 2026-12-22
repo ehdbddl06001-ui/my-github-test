@@ -4,8 +4,8 @@ type: concept
 topic: General Surgery
 see_also: [cn.ent.adult-neck-mass.malignancy-workup, cn.prev.screening.criteria-and-lead-length-bias, cn.obgyn.granulosa-cell-tumor.tumor-marker]
 date: 2026-12-18
-updated: 2026-12-19
-version: 2
+updated: 2026-12-22
+version: 3
 outline: surg.upper-gi   # 기본틀 슬롯 — 외과 책 「식도·위 — 역류·위암·천공」(손 슬롯 · 근거는 해리슨 22판 85장 Upper Gastrointestinal Tract Cancers 본문)
 confidence: medium
 review_status: unreviewed
@@ -20,7 +20,7 @@ exams: [kmle, usmle]
 summary:
   - "결론: 이른 병기(대개 I)는 절제 단독, 국소 진행(II · III)은 절제 + 전신 화학요법, 복막 · 원격 전이는 전신요법이다."
   - "시험 단서: 체중 감소 · 조기 포만 · 빈혈 + 생검 선암, CT 뒤 복강경 세척 세포검사 — gastric adenocarcinoma staging."
-  - "왜: 완치 수단은 절제연 음성(R0) 절제와 부위 림프절 절제뿐이라, R0 가 안 되는 전이를 수술 전에 걸러야 한다."
+  - "왜: 아주 이른 암을 빼면 완치 수단은 절제연 음성(R0) 절제와 부위 림프절 절제뿐이라, R0 가 안 되는 전이를 수술 전에 걸러야 한다."
   - "절제 범위는 위치가 정한다 — 원위부는 위아전절제, 근위부는 위전절제 또는 근위 위절제, 위식도경계부는 식도위절제."
   - "고식적 원발 종양 절제는 다른 방법으로 풀리지 않는 출혈 · 폐쇄가 있을 때만 한다."
 pitfalls:
@@ -112,6 +112,28 @@ sources:
     checked_at: 2026-12-19
     checked: "kr_vs_harrison(gastroenterology.yaml) 항목 diff.gi.gastric-cancer.esd-absolute-indication(p.25) · esd-expanded-indication(p.26–27) · lymphadenectomy-extent(p.48, p.57) · resectable-perioperative-vs-adjuvant(p.57, p.59–60)의 원문 대조에서 옮김 — 이 정리본을 쓰면서 지침 PDF 를 직접 읽지는 않았다"
     verified: citation
+  - id: esopec-2025
+    org: "Hoeppner J, et al."
+    title: "Perioperative Chemotherapy or Preoperative Chemoradiotherapy in Esophageal Cancer (ESOPEC)"
+    kind: trial
+    year: 2025
+    citation: "N Engl J Med 2025;392(4):323-335"
+    doi: "10.1056/NEJMoa2409408"
+    pmid: "39842010"
+    checked_at: 2026-12-22
+    checked: "PubMed 초록 대조(2026-12-22) — 절제 가능 식도 선암, FLOT 221명 대 수술 전 화학방사선 217명, 3년 생존율 57.4 % 대 50.7 %, 위험비 0.70"
+    verified: abstract
+  - id: matterhorn-2025
+    org: "Janjigian YY, et al."
+    title: "Perioperative Durvalumab in Gastric and Gastroesophageal Junction Cancer (MATTERHORN)"
+    kind: trial
+    year: 2025
+    citation: "N Engl J Med 2025;393(3):217-230"
+    doi: "10.1056/NEJMoa2503701"
+    pmid: "40454643"
+    checked_at: 2026-12-22
+    checked: "PubMed 초록 대조(2026-12-22) — 각 군 474명, 2년 무사건 생존율 67.4 % 대 58.5 %, 위험비 0.71"
+    verified: abstract
 figures_none: "병기 평가 결과로 치료 수준을 고르는 목표 — 특정 내시경 · 영상 소견의 판독이 답을 가르지 않는다"
 variants:
   - id: v1
@@ -125,7 +147,7 @@ variants:
 ---
 
 ## 판단 — 왜 병기 평가가 치료보다 먼저인가
-- 위선암에서 수술만 했을 때의 5년 생존율은 약 25 %다(아주 이른 암은 더 높다). 그래서 「수술할 수 있는가」와 함께 「수술만으로 되는가」를 병기로 가린다 [[harrison-22: 85장 p.647]].
+- 해리슨(미국 자료 중심)은 위선암에서 수술만 했을 때의 5년 생존율을 약 25 %로 적는다(아주 이른 암은 더 높다). 그래서 「수술할 수 있는가」와 함께 「수술만으로 되는가」를 병기로 가린다 [[harrison-22: 85장 p.647]].
 - 새로 진단된 수술 가능 환자의 약 70 %가 국소 진행(임상 병기 IIA · IIB · III)이고, 여기서는 수술에 전신 화학요법을 더한 다학제 치료가 생존을 늘린다 — 수술 단독보다 5년 생존율이 10~15 % 높다 [[harrison-22: 85장 p.647]] [[harrison-22: 85장 p.648]].
 - 전이가 확인되면 치료 목표가 완치에서 완화로 바뀐다. 그래서 영상에서 전이가 의심되면 전이 부위를 생검해 4기를 확정한다 [[harrison-22: 85장 p.647]].
 
@@ -142,7 +164,7 @@ variants:
 - 수술 전 화학요법을 받고 R0 · D2(D1+) 절제를 한 환자에서 수술 후 화학방사선은 성적을 높이지 못했다. R1 · R2 절제로 끝났으면 수술 후 화학방사선을 고려할 수 있다 [[harrison-22: 85장 p.649]].
 
 ## 권고와 예외
-- 위식도경계부 종양은 대개 식도암처럼 수술 전 화학방사선을 쓴다 — 위 몸통 · 원위부 암과 다른 점이다 [[harrison-22: 85장 p.649]].
+- 위식도경계부 선암이 국소 진행이면 수술 전후 FLOT 이 우선이다 — 식도 선암의 ESOPEC 시험에서 수술 전 화학방사선보다 3년 생존율이 높았다(57.4 % 대 50.7 %) [[esopec-2025]] [[harrison-22: 85장 p.644]]. 해리슨 위암 절의 「식도암처럼 수술 전 화학방사선」 [[harrison-22: 85장 p.649]]과 갈리는 곳은 아래 Z5.
 - CDH1 생식세포 변이는 미만형(반지세포) 위암 위험을 크게 높여, 위험을 줄이는 예방적 위절제가 선택지다 [[harrison-22: 85장 p.646]].
 - 4기에서 출혈은 짧은 일정의 방사선으로, 위출구 폐쇄는 십이지장 스텐트로 완화할 수 있고 선택된 환자에서는 수술을 한다 [[harrison-22: 85장 p.649]].
 - 일본 · 한국은 위내시경을 포함한 조기 발견 프로그램으로 조기 위암 발견이 늘고 사망률이 줄었다 [[harrison-22: 85장 p.646]]. 국내 위암 진료지침과 갈리는 곳(내시경 절제 기준 · 림프절 절제 범위 · 수술 전후 화학요법 순서)은 아래 시험 쟁점에 모았다.
@@ -152,3 +174,5 @@ variants:
 - **Z2 맥락 · 내시경 절제 확대 적응증** — 시험 기준: 분화형 점막암은 궤양이 없으면 2 cm 를 넘어도, 궤양이 있으면 3 cm 이하에서 내시경 점막하 박리가 림프절 절제를 포함한 위절제와 함께 선택지다. 미분화형은 2 cm 이하 · 점막암 · 궤양 없음일 때만 충분한 논의 뒤 신중히 고려한다 [[kr-kgca-gastric-cancer: p.26–27]] / 다른 기준: 해리슨은 ≤ 2 cm · 분화형 한 묶음만 제시하고 확대 적응증을 서술하지 않는다 [[harrison-22: 85장 p.647]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 는 확대 적응증(궤양 없으면 크기 무관 · 궤양 있으면 3 cm 이하)을 적용 · USMLE 는 해리슨 기준을 넘는 병변은 수술적 절제가 기본.
 - **Z3 맥락 · 림프절 절제 범위** — 시험 기준: 위암의 표준 림프절 절제는 D2 이고, 조기위암(cT1N0)은 D1+ 절제도 할 수 있다 [[kr-kgca-gastric-cancer: p.48, p.57]] / 다른 기준: 해리슨은 미국 기준으로 비장을 보존하고 췌장 절제를 피하는 변형 D2(D1+) 절제와 림프절 15개 이상 검사를 적는다 [[harrison-22: 85장 p.648]] / 왜 다른가: 대조 파일에 적힌 까닭 없음(국내 지침은 D2 의 근거로 Dutch 시험의 장기 생존 자료를 든다) / 시험에서는: KMLE 는 진행위암 D2 표준 · 조기위암 D1+ 가능 · USMLE 는 변형 D2(D1+) · 림프절 15개 이상.
 - **Z4 맥락 · 절제 가능 국소 진행 위암의 화학요법 순서** — 시험 기준: 근치적 D2 위절제 뒤 병리 병기 II · III 에 보조 화학요법(S-1 또는 카페시타빈 + 옥살리플라틴)이 표준이고, 수술 전 화학요법은 조건부 선택지다 [[kr-kgca-gastric-cancer: p.57, p.59]] / 다른 기준: 해리슨은 임상 병기 II · III 에서 수술 전 백금 + 플루오로피리미딘(매우 건강하면 FLOT) → 절제 → 가능하면 수술 후 화학요법을 표준 접근으로 적는다 [[harrison-22: 85장 p.648]] [[harrison-22: 85장 p.649]] / 왜 다른가: 국내 지침은 FLOT 가 아시아 인구에서 연구되지 않아 추가 근거 없이 채택하지 않는다고 적는다 [[kr-kgca-gastric-cancer: p.60]] / 시험에서는: KMLE 는 D2 절제 뒤 보조 화학요법(S-1 · CAPOX) · USMLE 는 수술 전 화학요법 뒤 절제.
+- **Z5 충돌 · 위식도경계부 선암의 수술 전 치료** — 시험 기준: 국소 진행 선암은 수술 전후 FLOT [[harrison-22: 85장 p.644]] [[esopec-2025]] / 다른 기준: 해리슨 같은 장의 위암 절은 식도암처럼 수술 전 화학방사선을 쓴다고 적는다 [[harrison-22: 85장 p.649]] / 왜 다른가: 위암 절의 서술이 ESOPEC(식도 선암 438명, 사망 위험비 0.70) 이전 관행을 그대로 담고 있다 [[esopec-2025]] / 시험에서는: 선암 = 수술 전후 화학요법, 편평세포암 = 화학방사선으로 가른다.
+- **Z6 새 근거 · 수술 전후 FLOT + 더발루맙** — 시험 기준: 절제 가능 위 · 위식도경계부 선암의 수술 전후 화학요법은 FLOT 이다 [[harrison-22: 85장 p.648]] / 다른 기준: MATTERHORN(948명)에서 더발루맙을 더하면 2년 무사건 생존율이 67.4 % 대 58.5 %로 높았다 [[matterhorn-2025]] / 왜 다른가: 해리슨 22판 뒤에 나온 3상 결과다 / 시험에서는: 아직 정답을 바꾸지 않는다 — 국내 허가 · 급여는 대조하지 않았다.

@@ -1020,11 +1020,13 @@ body.ink-open{overflow:hidden}
 .ink-list details .w{margin:8px 0}
 /* 필기 종이는 예전 글꼴 · 줄바꿈 그대로(2026-12-19) — 글줄이 달라지면 이미 써 둔 손글씨가 글과 어긋난다 */
 .ink-sheet{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",Roboto,sans-serif;
-  word-break:normal; overflow-wrap:normal; -webkit-font-smoothing:auto; text-rendering:auto}
+  word-break:keep-all; overflow-wrap:break-word; -webkit-font-smoothing:auto; text-rendering:auto}
 .ink-sheet :is(h1, h2, h3){letter-spacing:normal; text-wrap:wrap}
 /* 같은 까닭으로 종이 안의 해설 · 임상 자료 상자는 개편 전 치수를 그대로 쓴다 */
-.ink-sheet .explanation{font-size:inherit}
-.ink-sheet .explanation .expl-item{margin:11px 0; padding:0; border-top:0; line-height:1.65}
+.ink-sheet .explanation{font-size:.92rem}
+.ink-sheet .explanation .expl-item:not(.deep){margin:11px 0; padding:0; line-height:1.65}
+.ink-sheet .explanation .expl-item:first-child:not(.deep){margin-top:2px}
+.ink-sheet .explanation .expl-item{border-top:0}
 .ink-sheet .explanation .expl-item .k{font-size:inherit}
 .ink-sheet .verdict{font-size:inherit; margin-bottom:8px}
 .ink-sheet .databox{border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin:12px 0}
@@ -1033,6 +1035,7 @@ body.ink-open{overflow:hidden}
 .ink-sheet .vchip{display:inline; border:1px solid var(--line); border-radius:6px; padding:3px 9px; font-size:.86rem; font-weight:400; line-height:inherit}
 .ink-sheet .vchip b{font-size:inherit; margin-right:4px}
 .ink-sheet .db-labs{font-size:.88rem}
+.ink-sheet .db-labs :is(th, td){font-variant-numeric:normal}
 .ink-memo{white-space:pre-wrap; font-size:.86rem; line-height:1.5; margin:6px 0 8px; padding:8px 10px; border-left:3px solid var(--border-strong); background:var(--surface); border-radius:0 8px 8px 0}
 a.ink-open-btn{display:inline-block; text-decoration:none; padding:7px 12px; border:1px solid var(--accent-border); border-radius:10px; color:var(--accent-ink); font-size:.88rem}
 #inkTabs{display:inline-flex; flex-wrap:wrap; gap:2px}

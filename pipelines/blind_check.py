@@ -24,7 +24,7 @@
 사용(PC: PYTHONIOENCODING=utf-8 PYTHONUTF8=1)
   python pipelines/blind_check.py select --seed 20261211 --sample 100 --out <dir>/selection.json
   python pipelines/blind_check.py dump --selection <dir>/selection.json --out <dir> --batch 27
-  python pipelines/blind_check.py record --results <dir>/answers_01.json --solver claude-opus-5-5 [--selection …]
+  python pipelines/blind_check.py record --results <dir>/answers_01.json --solver claude-opus-5-6 [--selection …]
   python pipelines/blind_check.py judge <qid> --cls key --note "…" --source "Harrison 22e …" [--fixed]
   python pipelines/blind_check.py report [--json]
 """
