@@ -267,7 +267,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 ["q/concepts-h-em.js","b60e5603d5",18651],
 ["q/concepts-h-endo.js","b2d3c7ace9",22232],
 ["q/concepts-h-gi.js","e7bf72ca31",10904],
-["q/concepts-h-gs.js","ee73d4e4c1",28172],
+["q/concepts-h-gs.js","e8588ed61d",28172],
 ["q/concepts-h-heme.js","59f931a489",12138],
 ["q/concepts-h-onc.js","34a3045364",1929],
 ["q/concepts-h-histo.js","0b57ae263f",2325],

@@ -96,6 +96,7 @@ sources:
     verified: text
 figures_none: "임상 징후와 경과로 수술 여부를 고르는 다음 처치 목표 — 영상은 보조이고, 풀에 기준을 통과한 장폐색 영상도 없다"
 roots_none: "수술 대 보존 치료를 임상 징후로 고르는 처치 판단 — 받칠 공용 기초 정리본이 아직 없고 [gap] 에서는 기초 정리본을 새로 쓰지 않는다"
+kr_diffs_skip: [diff.gi.colon-polyp.adenoma-size-10mm, diff.gi.colon-polyp.adenoma-number, diff.gi.colon-polyp.low-risk-interval, diff.gi.colon-polyp.piecemeal-20mm, diff.gi.colon-polyp.screening-age-fit]   # 대장 용종 추적 · 검진 항목 — 소장 폐쇄 처치 목표와 무관
 variants:
   - id: v1
     flip: false
