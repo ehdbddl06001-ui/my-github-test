@@ -463,7 +463,7 @@ window.MEDKOS_INDEX = {
    "type": "concept",
    "unit": "",
    "updated": "2026-12-22",
-   "hash": "413b5e1b",
+   "hash": "5b0896f4",
    "topic": "General Surgery",
    "subtopic": "소장 폐쇄 — 교액 징후가 수술과 보존 치료를 가른다",
    "tags": [],
