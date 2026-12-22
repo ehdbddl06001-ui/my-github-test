@@ -63,5 +63,10 @@
 {"kind":"view","what":"note","objective":"cn.neuro.status-epilepticus.second-line-asm","qid":null,"eid":"pc-6cgqx4-mxywb5yg-8w3qm","t":"2026-12-22T16:05:45.832Z","day":"2026-12-23","device":"pc-6cgqx4"},
 {"kind":"view","what":"note","objective":"cn.pharm.antiseizure-drugs.excitation-inhibition-targets","qid":null,"eid":"pc-6cgqx4-mxywbdoz-mg2qc","t":"2026-12-22T16:05:55.859Z","day":"2026-12-23","device":"pc-6cgqx4"},
 {"kind":"view","what":"note","objective":"cn.pharm.antiseizure-drugs.excitation-inhibition-targets","qid":null,"eid":"pc-6cgqx4-mxywbjqe-shyfn","t":"2026-12-22T16:06:03.686Z","day":"2026-12-23","device":"pc-6cgqx4"},
-{"kind":"view","what":"note","objective":"cn.pharm.antiseizure-drugs.excitation-inhibition-targets","qid":null,"eid":"pc-6cgqx4-mxywbket-j1ezs","t":"2026-12-22T16:06:04.565Z","day":"2026-12-23","device":"pc-6cgqx4"}
+{"kind":"view","what":"note","objective":"cn.pharm.antiseizure-drugs.excitation-inhibition-targets","qid":null,"eid":"pc-6cgqx4-mxywbket-j1ezs","t":"2026-12-22T16:06:04.565Z","day":"2026-12-23","device":"pc-6cgqx4"},
+{"kind":"check","objective":"cn.pharm.antiseizure-drugs.excitation-inhibition-targets","idx":0,"result":"ok","phase":"immediate","eid":"pc-6cgqx4-mxywh81c-mb990","t":"2026-12-22T16:10:28.464Z","day":"2026-12-23","device":"pc-6cgqx4"},
+{"kind":"check","objective":"cn.pharm.antiseizure-drugs.excitation-inhibition-targets","idx":1,"result":"miss","phase":"immediate","eid":"pc-6cgqx4-mxywi1yv-2ehtt","t":"2026-12-22T16:11:07.255Z","day":"2026-12-23","device":"pc-6cgqx4"},
+{"kind":"view","what":"note","objective":"cn.pharm.antiseizure-drugs.excitation-inhibition-targets","qid":null,"eid":"pc-6cgqx4-mxywi8l7-9s2iu","t":"2026-12-22T16:11:15.835Z","day":"2026-12-23","device":"pc-6cgqx4"},
+{"kind":"check","objective":"cn.pharm.antiseizure-drugs.excitation-inhibition-targets","idx":0,"result":"ok","phase":"immediate","eid":"pc-6cgqx4-mxywicxz-cvp5c","t":"2026-12-22T16:11:21.479Z","day":"2026-12-23","device":"pc-6cgqx4"},
+{"kind":"view","what":"note","objective":"cn.neuro.status-epilepticus.second-line-asm","qid":null,"eid":"pc-6cgqx4-mxywiddn-z6qer","t":"2026-12-22T16:11:22.043Z","day":"2026-12-23","device":"pc-6cgqx4"}
 ]}
