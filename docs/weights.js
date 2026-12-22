@@ -11,7 +11,7 @@ window.MEDKOS_WEIGHTS = {
   "Allergy": 1.15,
   "Nephrology": 1.13,
   "Psychiatry": 1.08,
-  "Gastroenterology": 0.99,
+  "Gastroenterology": 1.0,
   "Urology": 1.09,
   "Emergency Medicine": 1.15,
   "General Surgery": 1.05,
@@ -20,10 +20,10 @@ window.MEDKOS_WEIGHTS = {
   "Ophthalmology": 0.99,
   "Orthopedics": 1.21,
   "Other": 1.09,
-  "Rheumatology": 1.05,
+  "Rheumatology": 1.06,
   "Endocrinology": 1.08,
-  "Pediatrics": 0.89,
-  "Dermatology": 0.81,
+  "Pediatrics": 0.9,
+  "Dermatology": 0.76,
   "Otorhinolaryngology": 0.85,
   "Hematology": 0.86,
   "Obstetrics & Gynecology": 0.63,
@@ -43,7 +43,7 @@ window.MEDKOS_WEIGHTS = {
  "live": {
   "asof": "2026-12-23",
   "exam_factor": 0.741,
-  "medkos_first_attempts": 171,
+  "medkos_first_attempts": 172,
   "medkos_wrong": 94
  },
  "exam": {
@@ -1197,6 +1197,12 @@ window.MEDKOS_WEIGHTS = {
    1,
    "2026-12-23",
    "2026-12-22T16:19:02.194Z"
+  ],
+  [
+   "kmle-2026-2212",
+   1,
+   "2026-12-23",
+   "2026-12-22T16:20:48.626Z"
   ]
  ]
 };
