@@ -68,5 +68,9 @@
 {"kind":"check","objective":"cn.pharm.antiseizure-drugs.excitation-inhibition-targets","idx":1,"result":"miss","phase":"immediate","eid":"pc-6cgqx4-mxywi1yv-2ehtt","t":"2026-12-22T16:11:07.255Z","day":"2026-12-23","device":"pc-6cgqx4"},
 {"kind":"view","what":"note","objective":"cn.pharm.antiseizure-drugs.excitation-inhibition-targets","qid":null,"eid":"pc-6cgqx4-mxywi8l7-9s2iu","t":"2026-12-22T16:11:15.835Z","day":"2026-12-23","device":"pc-6cgqx4"},
 {"kind":"check","objective":"cn.pharm.antiseizure-drugs.excitation-inhibition-targets","idx":0,"result":"ok","phase":"immediate","eid":"pc-6cgqx4-mxywicxz-cvp5c","t":"2026-12-22T16:11:21.479Z","day":"2026-12-23","device":"pc-6cgqx4"},
-{"kind":"view","what":"note","objective":"cn.neuro.status-epilepticus.second-line-asm","qid":null,"eid":"pc-6cgqx4-mxywiddn-z6qer","t":"2026-12-22T16:11:22.043Z","day":"2026-12-23","device":"pc-6cgqx4"}
+{"kind":"view","what":"note","objective":"cn.neuro.status-epilepticus.second-line-asm","qid":null,"eid":"pc-6cgqx4-mxywiddn-z6qer","t":"2026-12-22T16:11:22.043Z","day":"2026-12-23","device":"pc-6cgqx4"},
+{"kind":"answer","qid":"kmle-2026-2206","qver":1,"exam":"kmle","objective":"cn.endo.thyrotoxicosis.toxic-multinodular-goiter","chosen":"C","correct":"E","ok":false,"chosenText":"무통성 갑상선염","answerText":"독성 다결절 갑상선종","mode":"deck","track":"base","ms":56787,"eid":"pc-6cgqx4-mxywog15-2gzif","t":"2026-12-22T16:16:05.417Z","day":"2026-12-23","device":"pc-6cgqx4"},
+{"kind":"view","what":"explanation","qid":"kmle-2026-2206","objective":"cn.endo.thyrotoxicosis.toxic-multinodular-goiter","eid":"pc-6cgqx4-mxywog16-bkfr5","t":"2026-12-22T16:16:05.418Z","day":"2026-12-23","device":"pc-6cgqx4"},
+{"kind":"reason","qid":"kmle-2026-2206","objective":"cn.endo.thyrotoxicosis.toxic-multinodular-goiter","reasons":["unsure"],"eid":"pc-6cgqx4-mxywp0eu-25nfm","t":"2026-12-22T16:16:31.830Z","day":"2026-12-23","device":"pc-6cgqx4"},
+{"kind":"later","qid":"kmle-2026-2206","objective":"cn.endo.thyrotoxicosis.toxic-multinodular-goiter","eid":"pc-6cgqx4-mxywp1q4-o9js8","t":"2026-12-22T16:16:33.532Z","day":"2026-12-23","device":"pc-6cgqx4"}
 ]}
