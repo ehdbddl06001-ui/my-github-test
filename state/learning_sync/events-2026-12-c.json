@@ -31,5 +31,8 @@
 {"kind":"view","what":"note","objective":"cn.cardio.cardiac-tamponade.pericardiocentesis","qid":null,"eid":"pc-7s3yo5-mxyrs1pv-vghpd","t":"2026-12-22T13:58:55.411Z","day":"2026-12-22","device":"pc-7s3yo5"},
 {"kind":"view","what":"note","objective":"cn.derm.melanoma.excisional-biopsy-first","qid":null,"eid":"pc-7s3yo5-mxyrs3vn-s6g91","t":"2026-12-22T13:58:58.211Z","day":"2026-12-22","device":"pc-7s3yo5"},
 {"kind":"view","what":"note","objective":"cn.em.ventricular-fibrillation.immediate-defibrillation","qid":null,"eid":"pc-7s3yo5-mxyszeig-s3ebo","t":"2026-12-22T14:32:38.200Z","day":"2026-12-22","device":"pc-7s3yo5"},
-{"kind":"view","what":"note","objective":"cn.em.ventricular-fibrillation.immediate-defibrillation","qid":null,"eid":"pc-7s3yo5-mxyti8gv-dstkw","t":"2026-12-22T14:47:16.831Z","day":"2026-12-22","device":"pc-7s3yo5"}
+{"kind":"view","what":"note","objective":"cn.em.ventricular-fibrillation.immediate-defibrillation","qid":null,"eid":"pc-7s3yo5-mxyti8gv-dstkw","t":"2026-12-22T14:47:16.831Z","day":"2026-12-22","device":"pc-7s3yo5"},
+{"kind":"answer","qid":"imaging-2026-1094","qver":1,"exam":"imaging","objective":null,"chosen":"A","correct":"A","ok":true,"chosenText":"불완전 우각차단","answerText":"불완전 우각차단","mode":"deck","track":"base","ms":75771,"eid":"pc-6cgqx4-mxyvqq9l-4p07c","t":"2026-12-22T15:49:52.377Z","day":"2026-12-23","device":"pc-6cgqx4"},
+{"kind":"view","what":"explanation","qid":"imaging-2026-1094","objective":null,"eid":"pc-6cgqx4-mxyvqq9n-2z2dm","t":"2026-12-22T15:49:52.379Z","day":"2026-12-23","device":"pc-6cgqx4"},
+{"kind":"flag","flag":"guessed","on":true,"qid":"imaging-2026-1094","objective":null,"eid":"pc-6cgqx4-mxyvrujv-is4g1","t":"2026-12-22T15:50:44.587Z","day":"2026-12-23","device":"pc-6cgqx4"}
 ]}
