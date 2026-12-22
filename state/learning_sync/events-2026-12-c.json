@@ -16,5 +16,16 @@
 {"kind":"view","what":"note","objective":"cn.neuro.normal-pressure-hydrocephalus.tap-test","qid":null,"eid":"pc-7s3yo5-mxynco47-o9pxv","t":"2026-12-22T11:54:59.479Z","day":"2026-12-22","device":"pc-7s3yo5"},
 {"kind":"view","what":"note","objective":"cn.obgyn.ectopic-pregnancy.methotrexate-criteria","qid":null,"eid":"pc-7s3yo5-mxyncpua-obun0","t":"2026-12-22T11:55:01.714Z","day":"2026-12-22","device":"pc-7s3yo5"},
 {"kind":"view","what":"note","objective":"cn.obgyn.preeclampsia.magnesium-toxicity-recognition","qid":null,"eid":"pc-7s3yo5-mxyncs4f-oiikv","t":"2026-12-22T11:55:04.671Z","day":"2026-12-22","device":"pc-7s3yo5"},
-{"kind":"view","what":"note","objective":"cn.id.scrub-typhus.eschar-differentiation","qid":null,"eid":"pc-7s3yo5-mxyncz6w-1htie","t":"2026-12-22T11:55:13.832Z","day":"2026-12-22","device":"pc-7s3yo5"}
+{"kind":"view","what":"note","objective":"cn.id.scrub-typhus.eschar-differentiation","qid":null,"eid":"pc-7s3yo5-mxyncz6w-1htie","t":"2026-12-22T11:55:13.832Z","day":"2026-12-22","device":"pc-7s3yo5"},
+{"kind":"view","what":"note","objective":"cn.endo.primary-aldosteronism.screening-arr","qid":null,"eid":"pc-7s3yo5-mxyrcacp-v7s5i","t":"2026-12-22T13:46:40.105Z","day":"2026-12-22","device":"pc-7s3yo5"},
+{"kind":"view","what":"note","objective":"cn.neph.hyponatremia.severe-symptomatic-hypertonic-bolus","qid":null,"eid":"pc-7s3yo5-mxyrcaqz-25stg","t":"2026-12-22T13:46:40.619Z","day":"2026-12-22","device":"pc-7s3yo5"},
+{"kind":"view","what":"note","objective":"cn.peds.croup.severity-based-treatment","qid":null,"eid":"pc-7s3yo5-mxyrcb46-ebrpn","t":"2026-12-22T13:46:41.094Z","day":"2026-12-22","device":"pc-7s3yo5"},
+{"kind":"view","what":"note","objective":"cn.peds.bronchiolitis.supportive-care","qid":null,"eid":"pc-7s3yo5-mxyrcbh4-lfyjj","t":"2026-12-22T13:46:41.560Z","day":"2026-12-22","device":"pc-7s3yo5"},
+{"kind":"view","what":"note","objective":"cn.cardio.cardiac-tamponade.pericardiocentesis","qid":null,"eid":"pc-7s3yo5-mxyrcbua-fahks","t":"2026-12-22T13:46:42.034Z","day":"2026-12-22","device":"pc-7s3yo5"},
+{"kind":"view","what":"note","objective":"cn.derm.melanoma.excisional-biopsy-first","qid":null,"eid":"pc-7s3yo5-mxyrcc8q-kaf5a","t":"2026-12-22T13:46:42.554Z","day":"2026-12-22","device":"pc-7s3yo5"},
+{"kind":"view","what":"note","objective":"cn.psy.delirium.diagnosis","qid":null,"eid":"pc-7s3yo5-mxyrcct1-gzk2m","t":"2026-12-22T13:46:43.285Z","day":"2026-12-22","device":"pc-7s3yo5"},
+{"kind":"view","what":"note","objective":"cn.gi.h-pylori.eradication-test-of-cure","qid":null,"eid":"pc-7s3yo5-mxyrcd9v-xkpc9","t":"2026-12-22T13:46:43.891Z","day":"2026-12-22","device":"pc-7s3yo5"},
+{"kind":"view","what":"note","objective":"cn.cardio.sustained-vt.wide-complex-tachycardia-management","qid":null,"eid":"pc-7s3yo5-mxyrcdoc-xog6x","t":"2026-12-22T13:46:44.412Z","day":"2026-12-22","device":"pc-7s3yo5"},
+{"kind":"view","what":"note","objective":"cn.obgyn.late-pregnancy-bleeding.previa-vs-abruption","qid":null,"eid":"pc-7s3yo5-mxyrce25-lwar0","t":"2026-12-22T13:46:44.909Z","day":"2026-12-22","device":"pc-7s3yo5"},
+{"kind":"view","what":"note","objective":"cn.cardio.cardiac-tamponade.pericardiocentesis","qid":null,"eid":"pc-7s3yo5-mxyrcjpw-dzhxo","t":"2026-12-22T13:46:52.244Z","day":"2026-12-22","device":"pc-7s3yo5"}
 ]}
