@@ -232,6 +232,12 @@ drugs:
   # 2026-11-21 신장내과 정리본 2차 4개
   부데소니드: budesonide
   다파글리플로진: dapagliflozin
+  엠파글리플로진: empagliflozin
+  터제파타이드: tirzepatide
+  세마글루타이드: semaglutide
+  시타글립틴: sitagliptin
+  피오글리타존: pioglitazone
+  글리메피리드: glimepiride
   스파르센탄: sparsentan
   아밀로라이드: amiloride
   트리암테렌: triamterene
@@ -275,5 +281,9 @@ classes:
   설폰아마이드: {en: sulfonamide, check: Sulfonamides}
   퀴놀론: {en: quinolone, check: Quinolones}
   항히스타민제: {en: antihistamine, check: Histamine Antagonists}
+  GLP-1 수용체 작용제: {en: GLP-1 receptor agonist, check: Glucagon-Like Peptide-1 Receptor Agonists}
+  DPP-4 억제제: {en: DPP-4 inhibitor, check: Dipeptidyl-Peptidase IV Inhibitors}
+  티아졸리딘디온: {en: thiazolidinedione, check: Thiazolidinediones}
+  설폰요소제: {en: sulfonylurea, check: Sulfonylurea Compounds}
   SGLT2 억제제: {en: SGLT2 inhibitor, check: Sodium-Glucose Transporter 2 Inhibitors}
   루프 이뇨제: {en: loop diuretic, check: Sodium Potassium Chloride Symporter Inhibitors}

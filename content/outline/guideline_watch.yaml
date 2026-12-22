@@ -1,0 +1,562 @@
+# 지침 새 판 등록부 — `pipelines/guideline_watch.py` 가 읽는다(2026-12-22 신설).
+#
+# 갈래마다 org(기관 · 저자) + topic(주제)이 **한 인용 글 안에** 함께 있고, 그 글의 가장 새 연도가 latest.year 보다 옛것이면
+# 「옛 판 인용」으로 낸다. 코드는 정답이 바뀌는지 판정하지 않는다 — 원문 대조는 사람(PC 세션) 몫이다.
+#
+# 새 판을 올릴 때: PubMed(또는 학회 누리집)에서 **실제로 확인한 판만** latest 에 적고 checked_at 을 고친다. 초안 · 공개 검토는 적지 않는다.
+#   changes   옛 판과 달라져 시험 답에 영향을 주는 것. 원문을 읽고 확인한 것만 — 읽지 않았으면 비워 둔다.
+#   reviewed  {ids, year, note} — 그 판(year)으로 대조했더니 바꿀 것이 없던 문항. 더 새 판이 나오면 다시 목록에 오른다.
+#   ignore_pmids  검색에는 걸리지만 새 판이 아닌 글.
+version: 1
+updated: 2026-12-22
+guidelines:
+  - id: ada-standards
+    name: "ADA 당뇨병 진료 표준"
+    subject: 내분비내과
+    org: '\bADA\b|American Diabetes Association|Diabetes Care'
+    topic: 'Standards of (?:Medical )?Care|당뇨|diabet'
+    not: 'hyperglycemic crises|고혈당 위기|Kitabchi|케토산|ketoacid'
+    latest: {year: 2027, pmid: "43183012", doi: "10.2337/dc27-S009", checked_at: 2026-12-22}
+    latest_title: "9. Pharmacologic Approaches to Glycemic Treatment: Standards of Care in Diabetes-2027"
+    query: '"Diabetes Care"[jour] AND pharmacologic approaches glycemic treatment standards[ti]'
+    title: 'Standards of Care in Diabetes'
+    changes:
+      - "동반질환이 없는 성인 2형도 SGLT2 억제제 · GLP-1 계열을 먼저 고르고, metformin 은 대체로 3차(못 쓰거나 맞지 않으면 앞당김) — S9 본문 대조 2026-12-22"
+  - id: kda-diabetes
+    name: "대한당뇨병학회 당뇨병 진료지침"
+    subject: 내분비내과
+    org: '\bKDA\b|대한당뇨병학회|Korean Diabetes Association'
+    topic: '지침|guideline|권고'
+    latest: {year: 2025, pmid: "40631460", doi: "10.4093/dmj.2025.0469", checked_at: 2026-12-22}
+    latest_title: "2025 Clinical Practice Guidelines for Diabetes Management in Korea: Recommendation of the Korean Diabetes Association"
+    query: '"Diabetes Metab J"[jour] AND clinical practice guidelines diabetes korea*[ti]'
+    title: 'Clinical Practice Guidelines for Diabetes'
+  - id: gina-asthma
+    name: "GINA 천식 보고서"
+    subject: 호흡기내과
+    org: '\bGINA\b|Global Initiative for Asthma'
+    topic: 'GINA|asthma|천식'
+    latest: {year: 2026, pmid: "42988388", doi: "10.1183/13993003.02304-2026", checked_at: 2026-12-22}
+    latest_title: "2026 Global Initiative for Asthma (GINA) Strategy Report: executive summary and key changes. From population evidence to personalised asthma care"
+    query: 'global initiative for asthma[ti] AND (strategy[ti] OR report[ti])'
+    title: '\d{4} (?:Global Initiative for Asthma|GINA)'
+    side_ok: true            # 해마다 나오는 요약본이 곧 새 판의 신호다
+  - id: kdigo-lupus
+    name: "KDIGO 루푸스신염"
+    subject: 신장내과
+    org: 'KDIGO'
+    topic: 'lupus|루푸스'
+    latest: {year: 2024, pmid: "38182286", doi: "10.1016/j.kint.2023.09.002", checked_at: 2026-12-22}
+    latest_title: "KDIGO 2024 Clinical Practice Guideline for the management of LUPUS NEPHRITIS"
+    query: 'KDIGO[ti] AND lupus nephritis[ti] AND guideline[ti]'
+    title: 'KDIGO \d{4} Clinical Practice Guideline'
+  - id: kdigo-anca
+    name: "KDIGO ANCA 연관 혈관염"
+    subject: 신장내과
+    org: 'KDIGO'
+    topic: 'ANCA|crescentic|초승달|반월상'
+    latest: {year: 2024, pmid: "38388102", doi: "10.1016/j.kint.2023.10.008", checked_at: 2026-12-22}
+    latest_title: "KDIGO 2024 Clinical Practice Guideline for the Management of Antineutrophil Cytoplasmic Antibody (ANCA)-Associated Vasculitis"
+    query: 'KDIGO[ti] AND ANCA*[ti] AND guideline[ti]'
+    title: 'KDIGO \d{4} Clinical Practice Guideline'
+  - id: kdigo-igan
+    name: "KDIGO IgA 신병증 · 혈관염"
+    subject: 신장내과
+    org: 'KDIGO'
+    topic: '\bIgA|IgAN|HSP|Henoch'
+    latest: {year: 2025, pmid: "40975564", doi: "10.1016/j.kint.2025.04.004", checked_at: 2026-12-22}
+    latest_title: "KDIGO 2025 Clinical Practice Guideline for the Management of Immunoglobulin A Nephropathy (IgAN) and Immunoglobulin A Vasculitis (IgAV)"
+    query: 'KDIGO[ti] AND "IgA"[ti] AND guideline[ti] AND nephropathy[ti]'
+    title: 'KDIGO \d{4} Clinical Practice Guideline'
+  - id: kdigo-ns-child
+    name: "KDIGO 소아 신증후군"
+    subject: 소아청소년과
+    org: 'KDIGO'
+    topic: '(?:child|소아).{0,60}(?:nephrotic|신증후군)|(?:nephrotic|신증후군).{0,60}(?:child|소아)'
+    latest: {year: 2025, pmid: "40254391", doi: "10.1016/j.kint.2024.11.007", checked_at: 2026-12-22}
+    latest_title: "KDIGO 2025 Clinical Practice Guideline for the Management of Nephrotic Syndrome in Children"
+    query: 'KDIGO[ti] AND nephrotic syndrome[ti] AND child*[ti] AND guideline[ti]'
+    title: 'KDIGO \d{4} Clinical Practice Guideline'
+  - id: kdigo-glomerular
+    name: "KDIGO 사구체질환(공통 · 막성 · 미세변화 · FSGS)"
+    subject: 신장내과
+    org: 'KDIGO'
+    topic: 'glomerul|사구체|membranous|막성|minimal change|FSGS'
+    not: 'lupus|루푸스|ANCA|IgA|child|소아'
+    latest: {year: 2021, pmid: "34556256", doi: "10.1016/j.kint.2021.05.021", checked_at: 2026-12-22}
+    latest_title: "KDIGO 2021 Clinical Practice Guideline for the Management of Glomerular Diseases"
+    query: 'KDIGO[ti] AND glomerular diseases[ti] AND guideline[ti]'
+    title: 'KDIGO \d{4} Clinical Practice Guideline'
+  - id: kdigo-ckd
+    name: "KDIGO 만성콩팥병 평가 · 관리"
+    subject: 신장내과
+    org: 'KDIGO'
+    topic: '\bCKD\b|chronic kidney|만성콩팥|만성 콩팥'
+    not: 'anemia|빈혈|MBD|mineral|blood pressure|diabetes|당뇨|lipid|transplant'
+    latest: {year: 2024, pmid: "38490803", doi: "10.1016/j.kint.2023.10.018", checked_at: 2026-12-22}
+    latest_title: "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease"
+    query: 'KDIGO[ti] AND "chronic kidney disease"[ti] AND evaluation[ti] AND guideline[ti]'
+    title: 'KDIGO \d{4} Clinical Practice Guideline'
+  - id: kdigo-anemia
+    name: "KDIGO 만성콩팥병 빈혈"
+    subject: 신장내과
+    org: 'KDIGO'
+    topic: 'anemia|빈혈'
+    latest: {year: 2026, pmid: "41485812", doi: "10.1016/j.kint.2025.06.006", checked_at: 2026-12-22}
+    latest_title: "KDIGO 2026 Clinical Practice Guideline for the Management of Anemia in Chronic Kidney Disease (CKD)"
+    query: 'KDIGO[ti] AND anemia[ti] AND guideline[ti]'
+    title: 'KDIGO \d{4} Clinical Practice Guideline'
+  - id: esc-acs
+    name: "ESC 급성 관상동맥증후군"
+    subject: 순환기내과
+    org: '\bESC\b|European Society of Cardiology|유럽심장학회'
+    topic: 'acute coronary|\bACS\b|STEMI|ST-segment|급성 관상동맥|심근경색'
+    not: 'definition|cardiogenic|ACC/AHA|AHA/ACC'
+    latest: {year: 2023, pmid: "37622654", doi: "10.1093/eurheartj/ehad191", checked_at: 2026-12-22}
+    latest_title: "2023 ESC Guidelines for the management of acute coronary syndromes"
+    query: 'ESC guidelines[ti] AND acute coronary syndromes[ti] AND "Eur Heart J"[jour]'
+    title: '\d{4} ESC Guidelines'
+  - id: acc-acs
+    name: "ACC/AHA 급성 관상동맥증후군"
+    subject: 순환기내과
+    org: '\bACC\b|\bAHA\b|American Heart|American College of Cardiology'
+    topic: 'acute coronary|\bACS\b|STEMI|ST-elevation|급성 관상동맥|심근경색'
+    not: 'definition|\bESC\b|mechanical complication|cardiogenic|right ventric|statement|chest pain'
+    latest: {year: 2025, pmid: "40014670", doi: "10.1161/CIR.0000000000001309", checked_at: 2026-12-22}
+    latest_title: "2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guideli"
+    query: 'guideline[ti] AND acute coronary syndromes[ti] AND Circulation[jour]'
+    title: '\d{4} .*Guideline for the Management of Patients With Acute Coronary'
+  - id: esc-af
+    name: "ESC 심방세동"
+    subject: 순환기내과
+    org: '\bESC\b|European Society of Cardiology|유럽심장학회'
+    topic: 'atrial fibrillation|심방세동'
+    not: 'ACC/AHA|AHA/ACC'
+    latest: {year: 2024, pmid: "39210723", doi: "10.1093/eurheartj/ehae176", checked_at: 2026-12-22}
+    latest_title: "2024 ESC Guidelines for the management of atrial fibrillation developed in collaboration with the European Association for Cardio-Thoracic Surgery (EACTS)"
+    query: 'ESC guidelines[ti] AND atrial fibrillation[ti] AND "Eur Heart J"[jour]'
+    title: '\d{4} ESC Guidelines'
+  - id: acc-af
+    name: "ACC/AHA 심방세동"
+    subject: 순환기내과
+    org: '\bACC\b|\bAHA\b|American Heart|American College of Cardiology'
+    topic: 'atrial fibrillation|심방세동'
+    not: '\bESC\b|bleeding|statement'
+    latest: {year: 2023, pmid: "38033089", doi: "10.1161/CIR.0000000000001193", checked_at: 2026-12-22}
+    latest_title: "2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines"
+    query: 'guideline[ti] AND atrial fibrillation[ti] AND Circulation[jour]'
+    title: '\d{4} .*Guideline .*Atrial Fibrillation'
+  - id: esc-pericarditis
+    name: "ESC 심낭염 · 심근염"
+    subject: 순환기내과
+    org: '\bESC\b|European Society of Cardiology|유럽심장학회'
+    topic: 'pericard|myocarditis|심낭|심근염'
+    latest: {year: 2025, pmid: "40878297", doi: "10.1093/eurheartj/ehaf192", checked_at: 2026-12-22}
+    latest_title: "2025 ESC Guidelines for the management of myocarditis and pericarditis"
+    query: 'ESC guidelines[ti] AND (pericardi*[ti] OR myocarditis[ti]) AND "Eur Heart J"[jour]'
+    title: '\d{4} ESC Guidelines'
+  - id: esc-valve
+    name: "ESC/EACTS 판막질환"
+    subject: 순환기내과
+    org: '\bESC\b|European Society of Cardiology|유럽심장학회'
+    topic: 'valv|판막|stenosis|협착|regurgitation|역류'
+    not: 'ACC/AHA|AHA/ACC|pulmonary'
+    latest: {year: 2025, pmid: "40878295", doi: "10.1093/eurheartj/ehaf194", checked_at: 2026-12-22}
+    latest_title: "2025 ESC/EACTS Guidelines for the management of valvular heart disease"
+    query: 'guidelines[ti] AND valvular heart disease[ti] AND "Eur Heart J"[jour]'
+    title: '\d{4} ESC/EACTS Guidelines'
+  - id: acc-valve
+    name: "ACC/AHA 판막질환"
+    subject: 순환기내과
+    org: '\bACC\b|\bAHA\b|American Heart|American College of Cardiology'
+    topic: 'valvular|판막'
+    not: '\bESC\b|endocarditis|심내막염'
+    latest: {year: 2020, pmid: "33332150", doi: "10.1161/CIR.0000000000000923", checked_at: 2026-12-22}
+    latest_title: "2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines"
+    query: 'guideline[ti] AND valvular heart disease[ti] AND Circulation[jour]'
+    title: '\d{4} .*Guideline .*Valvular'
+  - id: esc-pe
+    name: "ESC 급성 폐색전증"
+    subject: 호흡기내과
+    org: '\bESC\b|European Society of Cardiology|유럽심장학회'
+    topic: 'pulmonary embolism|폐색전'
+    latest: {year: 2019, pmid: "31504429", doi: "10.1093/eurheartj/ehz405", checked_at: 2026-12-22}
+    latest_title: "2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism developed in collaboration with the European Respiratory Society (ERS)"
+    query: 'ESC guidelines[ti] AND pulmonary embolism[ti] AND "Eur Heart J"[jour]'
+    title: '\d{4} ESC Guidelines'
+  - id: acc-pe
+    name: "AHA/ACC 급성 폐색전증(첫 판)"
+    subject: 호흡기내과
+    org: '\bACC\b|\bAHA\b|American Heart|American College of Cardiology'
+    topic: 'pulmonary embolism|폐색전'
+    not: '\bESC\b'
+    latest: {year: 2026, pmid: "41712677", doi: "10.1161/CIR.0000000000001415", checked_at: 2026-12-22}
+    latest_title: "2026 AHA/ACC/ACCP/ACEP/CHEST/SCAI/SHM/SIR/SVM/SVN Guideline for the Evaluation and Management of Acute Pulmonary Embolism in Adults: A Report of the American College of Cardiology/American Heart Association Joint Committ"
+    query: 'guideline[ti] AND pulmonary embolism[ti] AND Circulation[jour]'
+    title: '\d{4} .*Guideline .*Pulmonary Embolism'
+  - id: esc-hf
+    name: "ESC 심부전"
+    subject: 순환기내과
+    org: '\bESC\b|European Society of Cardiology|유럽심장학회'
+    topic: 'heart failure|심부전'
+    not: 'ACC/AHA|AHA/ACC|임신|pregnan'
+    latest: {year: 2026, pmid: "42661420", doi: "10.1093/eurheartj/ehag100", checked_at: 2026-12-22}
+    latest_title: "2026 ESC Guidelines for the management of heart failure"
+    query: 'ESC guidelines[ti] AND heart failure[ti] AND "Eur Heart J"[jour]'
+    title: '\d{4} (?:Focused Update of the \d{4} )?ESC Guidelines'
+  - id: acc-hf
+    name: "AHA/ACC 심부전"
+    subject: 순환기내과
+    org: '\bACC\b|\bAHA\b|American Heart|American College of Cardiology'
+    topic: 'heart failure|심부전'
+    not: '\bESC\b|statement|right heart'
+    latest: {year: 2022, pmid: "35363499", doi: "10.1161/CIR.0000000000001063", checked_at: 2026-12-22}
+    latest_title: "2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines"
+    query: 'guideline[ti] AND heart failure[ti] AND Circulation[jour]'
+    title: '\d{4} .*Guideline .*Heart Failure'
+  - id: acc-htn
+    name: "AHA/ACC 고혈압"
+    subject: 순환기내과
+    org: '\bACC\b|\bAHA\b|American Heart|American College of Cardiology'
+    topic: 'high blood pressure|hypertension|고혈압'
+    not: '\bESC\b|pulmonary|폐|portal|gestational|hypertensive emerg|statement|resistant'
+    latest: {year: 2025, pmid: "40811497", doi: "10.1161/CIR.0000000000001356", checked_at: 2026-12-22}
+    latest_title: "2025 AHA/ACC/AANP/AAPA/ABC/ACCP/ACPM/AGS/AMA/ASPC/NMA/PCNA/SGIM Guideline for the Prevention, Detection, Evaluation and Management of High Blood Pressure in Adults: A Report of the American College of Cardiology/American"
+    query: 'high blood pressure[ti] AND guideline[ti] AND (Circulation[jour] OR Hypertension[jour])'
+    title: '\d{4} .*Guideline .*High Blood Pressure'
+  - id: esc-htn
+    name: "ESC 고혈압"
+    subject: 순환기내과
+    org: '\bESC\b|European Society of Cardiology|유럽심장학회'
+    topic: 'elevated blood pressure|hypertension|고혈압'
+    not: 'pulmonary|폐|AHA'
+    latest: {year: 2024, pmid: "39210715", doi: "10.1093/eurheartj/ehae178", checked_at: 2026-12-22}
+    latest_title: "2024 ESC Guidelines for the management of elevated blood pressure and hypertension"
+    query: 'ESC guidelines[ti] AND blood pressure[ti] AND "Eur Heart J"[jour]'
+    title: '\d{4} ESC Guidelines'
+  - id: esc-endocarditis
+    name: "ESC 감염성 심내막염"
+    subject: 감염내과
+    org: '\bESC\b|European Society of Cardiology|유럽심장학회'
+    topic: 'endocarditis|심내막염'
+    latest: {year: 2023, pmid: "37622656", doi: "10.1093/eurheartj/ehad193", checked_at: 2026-12-22}
+    latest_title: "2023 ESC Guidelines for the management of endocarditis"
+    query: 'ESC guidelines[ti] AND endocarditis[ti] AND "Eur Heart J"[jour]'
+    title: '\d{4} ESC Guidelines'
+  - id: esc-va
+    name: "ESC 심실부정맥 · 돌연심장사"
+    subject: 순환기내과
+    org: '\bESC\b|European Society of Cardiology|유럽심장학회'
+    topic: 'ventricular arrhythmia|sudden cardiac|심실부정맥|심실빈맥'
+    not: 'AHA/ACC|ACC/AHA'
+    latest: {year: 2022, pmid: "36017572", doi: "10.1093/eurheartj/ehac262", checked_at: 2026-12-22}
+    latest_title: "2022 ESC Guidelines for the management of patients with ventricular arrhythmias and the prevention of sudden cardiac death"
+    query: 'ESC guidelines[ti] AND ventricular arrhythmias[ti] AND "Eur Heart J"[jour]'
+    title: '\d{4} ESC Guidelines'
+  - id: esc-ph
+    name: "ESC/ERS 폐고혈압"
+    subject: 호흡기내과
+    org: '\bESC\b|European Society of Cardiology|유럽심장학회'
+    topic: 'pulmonary hypertension|폐고혈압|폐동맥고혈압'
+    latest: {year: 2022, pmid: "36017548", doi: "10.1093/eurheartj/ehac237", checked_at: 2026-12-22}
+    latest_title: "2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension"
+    query: 'guidelines[ti] AND pulmonary hypertension[ti] AND "Eur Heart J"[jour]'
+    title: '\d{4} ESC/ERS Guidelines'
+  - id: acc-hcm
+    name: "AHA/ACC 비후성 심근병증"
+    subject: 순환기내과
+    org: '\bACC\b|\bAHA\b|American Heart|American College of Cardiology'
+    topic: 'hypertrophic|비후성|비대성|\bHCM\b'
+    not: '\bESC\b'
+    latest: {year: 2026, pmid: "43186068", doi: "10.1161/CIR.0000000000001499", checked_at: 2026-12-22}
+    latest_title: "2026 AHA/ACC/AMSSM/HRS/PACES/SCMR Guideline for the Management of Hypertrophic Cardiomyopathy: A Report of the American Heart Association/American College of Cardiology Joint Committee on Clinical Practice Guidelines"
+    query: 'guideline[ti] AND hypertrophic cardiomyopathy[ti] AND Circulation[jour]'
+    title: '\d{4} .*Guideline .*Hypertrophic'
+  - id: acc-lipid
+    name: "ACC/AHA 이상지질혈증"
+    subject: 내분비내과
+    org: '\bACC\b|\bAHA\b|American Heart|American College of Cardiology'
+    topic: 'cholesterol|dyslipid|이상지질|콜레스테롤'
+    not: '\bESC\b'
+    latest: {year: 2026, pmid: "41824552", doi: "10.1161/CIR.0000000000001423", checked_at: 2026-12-22}
+    latest_title: "2026 ACC/AHA/AACVPR/ABC/ACPM/ADA/AGS/APhA/ASPC/NLA/PCNA Guideline on the Management of Dyslipidemia: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelin"
+    query: 'guideline[ti] AND (cholesterol[ti] OR dyslipidemia[ti]) AND Circulation[jour]'
+    title: '\d{4} .*Guideline .*(?:Dyslipidemia|Cholesterol)'
+  - id: aha-cpr
+    name: "AHA 심폐소생술 · 전문소생술"
+    subject: 응급의학과
+    org: '\bAHA\b|American Heart'
+    topic: 'resuscitation|cardiopulmonary|\bCPR\b|\bACLS\b|\bBLS\b|심폐소생|advanced life support|심정지'
+    not: '중독|poison|toxic'
+    latest: {year: 2025, pmid: "41122884", doi: "10.1161/CIR.0000000000001376", checked_at: 2026-12-22}
+    latest_title: "Part 9: Adult Advanced Life Support: 2025 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care"
+    query: 'guidelines cardiopulmonary resuscitation[ti] AND adult advanced[ti] AND Circulation[jour]'
+    title: '\d{4} American Heart Association Guidelines'
+  - id: ssc-sepsis
+    name: "패혈증 국제 지침(SSC)"
+    subject: 응급의학과
+    org: 'Surviving Sepsis|(?<!ISTH )\bSSC\b'
+    topic: 'sepsis|패혈|SSC'
+    not: 'child|소아|COVID|ISTH'
+    latest: {year: 2026, pmid: "41869847", doi: "10.1097/CCM.0000000000007075", checked_at: 2026-12-22}
+    latest_title: "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026"
+    query: 'surviving sepsis campaign[ti] AND adult*[ti] AND guidelines[ti]'
+    title: 'Surviving Sepsis Campaign.*\d{4}'
+    changes:
+      - "65세 이상 목표 평균동맥압 60–65 mm Hg(조건부), qSOFA 단독 대신 NEWS · SIRS 로 선별. 1시간 항생제 · 30 mL/kg · 노르에피네프린은 그대로 — 공식 누리집 권고문 대조 2026-12-22"
+  - id: aha-stroke
+    name: "AHA/ASA 급성 허혈뇌졸중"
+    subject: 신경과
+    org: '\bAHA|\bASA\b|American Stroke|Powers WJ'
+    topic: 'ischemic stroke|허혈|뇌졸중|뇌경색'
+    not: 'PDE5|망막|retinal|prevention|예방|hemorrhag|출혈|cerebral venous|\bTIA\b|large-artery|statement'
+    latest: {year: 2026, pmid: "41582814", doi: "10.1161/STR.0000000000000513", checked_at: 2026-12-22}
+    latest_title: "2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: A Guideline From the American Heart Association/American Stroke Association"
+    query: 'guideline*[ti] AND acute ischemic stroke[ti] AND Stroke[jour]'
+    title: 'Guidelines? for the Early Management'
+  - id: ats-cap
+    name: "ATS(/IDSA) 지역사회획득 폐렴"
+    subject: 호흡기내과
+    org: '\bATS\b|\bIDSA\b|American Thoracic|Metlay'
+    topic: 'community-acquired|지역사회|\bCAP\b'
+    not: 'child|pediatric|소아|bradley|수막염|mening'
+    latest: {year: 2025, pmid: "40679934", doi: "10.1164/rccm.202507-1692ST", checked_at: 2026-12-22}
+    latest_title: "Diagnosis and Management of Community-acquired Pneumonia: An Official American Thoracic Society Clinical Practice Guideline"
+    query: 'community-acquired pneumonia[ti] AND American Thoracic Society[ti] AND guideline[ti]'
+    title: 'Clinical Practice Guideline'
+  - id: idsa-cdiff
+    name: "IDSA/SHEA C. difficile"
+    subject: 감염내과
+    org: '\bIDSA\b|\bSHEA\b|Infectious Diseases Society|McDonald LC|Johnson S'
+    topic: 'difficile'
+    latest: {year: 2021, pmid: "34164674", doi: "10.1093/cid/ciab549", checked_at: 2026-12-22}
+    latest_title: "Clinical Practice Guideline by the Infectious Diseases Society of America (IDSA) and Society for Healthcare Epidemiology of America (SHEA): 2021 Focused Update Guidelines on Management of Clostridioides difficile Infecti"
+    query: 'difficile[ti] AND guideline*[ti] AND "Clin Infect Dis"[jour]'
+    title: 'Clinical Practice Guideline'
+  - id: idsa-ssti
+    name: "IDSA 피부연조직감염"
+    subject: 감염내과
+    org: '\bIDSA\b|Infectious Diseases Society|Stevens DL'
+    topic: 'skin and soft|soft tissue|피부연조직|연조직'
+    latest: {year: 2014, pmid: "24973422", doi: "10.1093/cid/ciu444", checked_at: 2026-12-22}
+    latest_title: "Practice guidelines for the diagnosis and management of skin and soft tissue infections: 2014 update by the Infectious Diseases Society of America"
+    query: 'skin and soft tissue infections[ti] AND guideline*[ti] AND "Clin Infect Dis"[jour]'
+    title: 'guidelines? .*skin and soft tissue'
+  - id: cdc-sti
+    name: "CDC 성매개감염"
+    subject: 감염내과
+    org: '\bCDC\b|Workowski'
+    topic: 'sexually transmitted|\bSTI\b|\bSTD\b|성매개|매독|syphilis|gonor|chlamyd|임질|클라미디아'
+    latest: {year: 2021, pmid: "34292926", doi: "10.15585/mmwr.rr7004a1", checked_at: 2026-12-22}
+    latest_title: "Sexually Transmitted Infections Treatment Guidelines, 2021"
+    query: 'sexually transmitted infections treatment guidelines[ti] AND "MMWR Recomm Rep"[jour]'
+    title: 'Sexually Transmitted Infections Treatment Guidelines'
+  - id: acg-hpylori
+    name: "ACG 헬리코박터"
+    subject: 소화기내과
+    org: '\bACG\b|American College of Gastro|Chey WD'
+    topic: 'pylori|헬리코박터'
+    latest: {year: 2024, pmid: "39626064", doi: "10.14309/ajg.0000000000002968", checked_at: 2026-12-22}
+    latest_title: "ACG Clinical Guideline: Treatment of Helicobacter pylori Infection"
+    query: 'Helicobacter pylori[ti] AND guideline[ti] AND "Am J Gastroenterol"[jour]'
+    title: 'ACG Clinical Guideline'
+  - id: acg-pancreatitis
+    name: "ACG 급성 췌장염"
+    subject: 소화기내과
+    org: '\bACG\b|American College of Gastro|Tenner S'
+    topic: 'acute pancreatitis|급성 ?(?:중증 ?)?췌장염'
+    latest: {year: 2024, pmid: "38857482", doi: "10.14309/ajg.0000000000002645", checked_at: 2026-12-22}
+    latest_title: "American College of Gastroenterology Guidelines: Management of Acute Pancreatitis"
+    query: 'acute pancreatitis[ti] AND guideline*[ti] AND "Am J Gastroenterol"[jour]'
+    title: 'Guidelines?: ?Management of Acute Pancreatitis|Management of Acute Pancreatitis'
+  - id: aasld-hbv
+    name: "AASLD 만성 B형간염"
+    subject: 소화기내과
+    org: '\bAASLD\b|Terrault'
+    topic: 'hepatitis B|\bHBV\b|B형'
+    latest: {year: 2025, pmid: "41186418", doi: "10.1097/HEP.0000000000001549", checked_at: 2026-12-22}
+    latest_title: "AASLD ISDA Practice Guideline on treatment of chronic hepatitis B"
+    query: 'hepatitis B[ti] AND (guideline*[ti] OR guidance[ti]) AND Hepatology[jour]'
+    title: 'AASLD.*(?:Guideline|Guidance)'
+    ignore_pmids: ["41351238"]   # 2025 지침 소개 글
+  - id: aasld-hcc
+    name: "AASLD 간세포암"
+    subject: 소화기내과
+    org: '\bAASLD\b|Marrero|Singal AG'
+    topic: 'hepatocellular|\bHCC\b|간세포암|간암'
+    latest: {year: 2023, pmid: "37199193", doi: "10.1097/HEP.0000000000000466", checked_at: 2026-12-22}
+    latest_title: "AASLD Practice Guidance on prevention, diagnosis, and treatment of hepatocellular carcinoma"
+    query: 'hepatocellular carcinoma[ti] AND (guidance[ti] OR guideline*[ti]) AND Hepatology[jour]'
+    title: 'AASLD.*(?:Guideline|Guidance)'
+    ignore_pmids: ["39992051"]   # 2025 부분 개정(절제 뒤 보조요법) — 판 전체가 바뀐 것은 아니다
+  - id: aasld-ascites
+    name: "AASLD 복수 · SBP · 간신증후군"
+    subject: 소화기내과
+    org: '\bAASLD\b|Biggins|Runyon'
+    topic: 'ascites|peritonitis|hepatorenal|복수|간신'
+    latest: {year: 2021, pmid: "33942342", doi: "10.1002/hep.31884", checked_at: 2026-12-22}
+    latest_title: "Diagnosis, Evaluation, and Management of Ascites, Spontaneous Bacterial Peritonitis and Hepatorenal Syndrome: 2021 Practice Guidance by the American Association for the Study of Liver Diseases"
+    query: 'ascites[ti] AND (guidance[ti] OR guideline*[ti]) AND Hepatology[jour]'
+    title: 'Practice Guid'
+  - id: baveno
+    name: "Baveno 문맥고혈압 합의"
+    subject: 소화기내과
+    org: 'Baveno'
+    topic: 'Baveno'
+    latest: {year: 2026, pmid: "42624290", doi: "10.1016/j.jhep.2026.07.030", checked_at: 2026-12-22}
+    latest_title: "Baveno VIII - Advancing consensus in portal hypertension"
+    query: 'Baveno[ti] AND portal hypertension[ti] AND consensus[ti] AND "J Hepatol"[jour]'
+    title: '^Baveno [IVX]+'
+  - id: ata-thyroid-cancer
+    name: "ATA 갑상선 결절 · 분화암"
+    subject: 내분비내과
+    org: '\bATA\b|American Thyroid|Haugen'
+    topic: 'nodule|differentiated|결절|분화|유두암|thyroid cancer|갑상선암'
+    not: 'medullary|수질|anaplastic|hyperthyroid|대한'
+    latest: {year: 2025, pmid: "40844370", doi: "10.1177/10507256251363120", checked_at: 2026-12-22}
+    latest_title: "2025 American Thyroid Association Management Guidelines for Adult Patients with Differentiated Thyroid Cancer"
+    query: 'American Thyroid Association management guidelines[ti] AND thyroid cancer[ti] AND Thyroid[jour]'
+    title: 'American Thyroid Association Management Guidelines'
+  - id: ata-hyperthyroid
+    name: "ATA 갑상선기능항진증"
+    subject: 내분비내과
+    org: '\bATA\b|American Thyroid|Ross DS'
+    topic: 'hyperthyroid|thyrotoxic|항진증|그레이브스'
+    latest: {year: 2016, pmid: "27521067", doi: "10.1089/thy.2016.0229", checked_at: 2026-12-22}
+    latest_title: "2016 American Thyroid Association Guidelines for Diagnosis and Management of Hyperthyroidism and Other Causes of Thyrotoxicosis"
+    query: 'American Thyroid Association[ti] AND hyperthyroidism[ti] AND Thyroid[jour]'
+    title: 'American Thyroid Association Guidelines'
+  - id: es-aldosteronism
+    name: "내분비학회 일차 알도스테론증"
+    subject: 내분비내과
+    org: 'Endocrine Society|Funder|내분비학회'
+    topic: 'aldosteron|알도스테론'
+    not: '대한|Korean'
+    latest: {year: 2025, pmid: "40658480", doi: "10.1210/clinem/dgaf284", checked_at: 2026-12-22}
+    latest_title: "Primary Aldosteronism: An Endocrine Society Clinical Practice Guideline"
+    query: 'primary aldosteronism[ti] AND guideline[ti] AND "J Clin Endocrinol Metab"[jour]'
+    title: 'Endocrine Society Clinical Practice Guideline'
+  - id: es-pheo
+    name: "내분비학회 갈색세포종"
+    subject: 내분비내과
+    org: 'Endocrine Society|Lenders|내분비학회'
+    topic: 'pheochromocyt|갈색세포종|paragangl'
+    latest: {year: 2014, pmid: "24893135", doi: "10.1210/jc.2014-1498", checked_at: 2026-12-22}
+    latest_title: "Pheochromocytoma and paraganglioma: an endocrine society clinical practice guideline"
+    query: 'pheochromocytoma[ti] AND guideline[ti] AND "J Clin Endocrinol Metab"[jour]'
+    title: 'clinical practice guideline'
+  - id: acr-ra
+    name: "ACR 류마티스관절염 치료"
+    subject: 류마티스내과
+    org: '\bACR\b|American College of Rheum|Fraenkel|Singh JA'
+    topic: 'rheumatoid|류마티스관절염|류마티스 관절염'
+    not: 'EULAR|classification|분류|criteria|reproduct|임신'
+    latest: {year: 2021, pmid: "34101376", doi: "10.1002/art.41752", checked_at: 2026-12-22}
+    latest_title: "2021 American College of Rheumatology Guideline for the Treatment of Rheumatoid Arthritis"
+    query: 'American College of Rheumatology guideline[ti] AND rheumatoid arthritis[ti] AND treatment[ti]'
+    title: '\d{4} American College of Rheumatology Guideline'
+  - id: acr-gout
+    name: "ACR 통풍"
+    subject: 류마티스내과
+    org: '\bACR\b|American College of Rheum|FitzGerald'
+    topic: 'gout|통풍'
+    not: 'classification|분류|osteoarth|골관절염'
+    latest: {year: 2020, pmid: "32390306", doi: "10.1002/art.41247", checked_at: 2026-12-22}
+    latest_title: "2020 American College of Rheumatology Guideline for the Management of Gout"
+    query: 'American College of Rheumatology guideline[ti] AND gout[ti] AND management[ti]'
+    title: '\d{4} American College of Rheumatology Guideline'
+  - id: eular-anca
+    name: "EULAR ANCA 연관 혈관염"
+    subject: 류마티스내과
+    org: 'EULAR'
+    topic: 'ANCA'
+    latest: {year: 2022, pmid: "36927642", doi: "10.1136/ard-2022-223764", checked_at: 2026-12-22}
+    latest_title: "EULAR recommendations for the management of ANCA-associated vasculitis: 2022 update"
+    query: 'EULAR recommendations[ti] AND ANCA*[ti] AND management[ti]'
+    title: '^EULAR recommendations'
+  - id: isth-ttp
+    name: "ISTH 혈전혈소판감소자색반병"
+    subject: 혈액종양내과
+    org: '\bISTH\b|Zheng XL'
+    topic: 'thrombotic thrombocyt|\bTTP\b|혈전성? ?혈소판'
+    latest: {year: 2025, pmid: "40533296", doi: "10.1016/j.jtha.2025.06.002", checked_at: 2026-12-22}
+    latest_title: "2025 focused update of the 2020 ISTH guidelines for management of thrombotic thrombocytopenic purpura"
+    query: 'thrombotic thrombocytopenic purpura[ti] AND guidelines[ti] AND ISTH[ti]'
+    title: 'ISTH guidelines'
+  - id: ash-itp
+    name: "ASH 면역혈소판감소증"
+    subject: 혈액종양내과
+    org: '\bASH\b|American Society of Hematology|Neunert'
+    topic: 'immune thrombocytop|\bITP\b|면역 ?혈소판'
+    not: 'heparin|헤파린'
+    latest: {year: 2026, pmid: "42617047", doi: "10.1182/bloodadvances.2026021269", checked_at: 2026-12-22}
+    latest_title: "American Society of Hematology 2026 guidelines for immune thrombocytopenia: initial and second-line therapy for adults with primary ITP"
+    query: 'immune thrombocytopenia[ti] AND guidelines[ti] AND American Society of Hematology[ti]'
+    title: 'American Society of Hematology \d{4} guidelines'
+  - id: aha-kawasaki
+    name: "AHA 가와사키병"
+    subject: 소아청소년과
+    org: '\bAHA\b|American Heart|McCrindle'
+    topic: 'Kawasaki|가와사키'
+    latest: {year: 2024, pmid: "39534969", doi: "10.1161/CIR.0000000000001295", checked_at: 2026-12-22}
+    latest_title: "Update on Diagnosis and Management of Kawasaki Disease: A Scientific Statement From the American Heart Association"
+    query: 'Kawasaki disease[ti] AND statement[ti] AND Circulation[jour]'
+    title: 'Scientific Statement'
+  - id: aap-bilirubin
+    name: "AAP 신생아 고빌리루빈혈증"
+    subject: 소아청소년과
+    org: '\bAAP\b|American Academy of Pediatrics'
+    topic: 'bilirubin|황달|jaundice'
+    latest: {year: 2022, pmid: "35927462", doi: "10.1542/peds.2022-058859", checked_at: 2026-12-22}
+    latest_title: "Clinical Practice Guideline Revision: Management of Hyperbilirubinemia in the Newborn Infant 35 or More Weeks of Gestation"
+    query: 'hyperbilirubinemia[ti] AND guideline[ti] AND Pediatrics[jour]'
+    title: 'Clinical Practice Guideline'
+  - id: acog-preeclampsia
+    name: "ACOG 임신고혈압 · 전자간증"
+    subject: 산부인과
+    org: '\bACOG\b|Practice Bulletin'
+    topic: 'preeclampsia|gestational hypertension|전자간|임신 ?고혈압'
+    not: 'aspirin|chronic hypertension'
+    latest: {year: 2020, pmid: "32443079", doi: "10.1097/AOG.0000000000003891", checked_at: 2026-12-22}
+    latest_title: "Gestational Hypertension and Preeclampsia: ACOG Practice Bulletin, Number 222"
+    query: 'gestational hypertension and preeclampsia[ti] AND "Obstet Gynecol"[jour]'
+    title: 'Gestational Hypertension and Preeclampsia'
+  - id: aua-renal-mass
+    name: "AUA 신종물 · 국소 신암"
+    subject: 비뇨의학과
+    org: '\bAUA\b|American Urological|Campbell SC'
+    topic: 'renal mass|renal cancer|신종물|신장암|신세포암'
+    latest: {year: 2021, pmid: "34115547", doi: "10.1097/JU.0000000000001911", checked_at: 2026-12-22}
+    latest_title: "Renal Mass and Localized Renal Cancer: Evaluation, Management, and Follow-Up: AUA Guideline: Part I"
+    query: 'renal mass[ti] AND localized renal cancer[ti] AND guideline[ti]'
+    title: 'AUA Guideline'
+  - id: ltbi
+    name: "CDC/NTCA 잠복결핵"
+    subject: 감염내과
+    org: '\bCDC\b|\bNTCA\b|Sterling TR|National Tuberculosis Con'
+    topic: 'latent|잠복'
+    latest: {year: 2020, pmid: "32053584", doi: "10.15585/mmwr.rr6901a1", checked_at: 2026-12-22}
+    latest_title: "Guidelines for the Treatment of Latent Tuberculosis Infection: Recommendations from the National Tuberculosis Controllers Association and CDC, 2020"
+    query: 'latent tuberculosis[ti] AND guidelines[ti] AND "MMWR Recomm Rep"[jour]'
+    title: 'Guidelines for the Treatment of Latent'
+  - id: acg-gerd
+    name: "ACG 위식도역류병"
+    subject: 소화기내과
+    org: '\bACG\b|American College of Gastro|Katz PO'
+    topic: 'reflux|GERD|역류'
+    latest: {year: 2022, pmid: "34807007", doi: "10.14309/ajg.0000000000001538", checked_at: 2026-12-22}
+    latest_title: "ACG Clinical Guideline for the Diagnosis and Management of Gastroesophageal Reflux Disease"
+    query: 'gastroesophageal reflux disease[ti] AND guideline[ti] AND "Am J Gastroenterol"[jour]'
+    title: 'ACG Clinical Guideline'
+  - id: gold-copd
+    name: "GOLD COPD 보고서"
+    subject: 호흡기내과
+    org: '\bGOLD\b|Global Initiative for Chronic Obstructive'
+    topic: 'COPD|Chronic Obstructive|GOLD|만성폐쇄|만성 폐쇄'
+    not: 'gold standard'
+    latest: {year: 2027, url: "https://goldcopd.org/", checked_at: 2026-12-22}
+    latest_title: "Global Strategy for Prevention, Diagnosis and Management of COPD: 2027 Report"
+    query: '"Global Initiative for Chronic Obstructive Lung Disease"[ti] AND report[ti]'
+    title: '\d{4} Report'
+    changes:
+      - "A군 첫 약이 「기관지확장제」에서 LAMA 로 — 보도로만 확인, 원문 미대조(2026-12-22)"

@@ -3,6 +3,7 @@
 매주 토요일 07:00 KST(`cron: "0 22 * * 5"` UTC)에 Claude Routine에서 실행할 입력 원문이다.
 GitHub Actions `structbio-sync.yml`(매주 목요일 06:00 KST)이 PDB·AlphaFold DB 캐시를 갱신한 뒤 실행되도록 배치한다.
 세부 규칙은 `CLAUDE.md`와 `.claude/skills/structbio/SKILL.md`에 있으므로 프롬프트에 복사하지 않는다.
+루틴 `trig_01VxmnxpR92rrJJV1uUWzt8u`(모델 claude-opus-5-6, 2026-12-22 등록 · 첫 실행 2026-12-26). 남은 표적이 떨어지면 `content/structbio/targets.yaml` 에 더해야 이어진다.
 **루틴을 고치면 이 파일도 같이 고친다**(이 파일이 원본).
 
 --------------------------------------------------------------------

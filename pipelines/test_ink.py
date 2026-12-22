@@ -274,6 +274,17 @@ class Core(unittest.TestCase):
         self.assertEqual(out["norm"], [None, None])
         self.assertEqual(out["sealed"], "cn.x")                    # 사본도 잠긴 봉투 안에 들어간다
 
+    def test_old_writing_on_criteria_keeps_the_old_text(self):
+        # v114 가 「기준·권고」의 근거 표시를 짧게 줄였다 — 그 전에 이 절에 쓴 필기가 있는 정리본만 옛 글자로 그린다(줄이 밀리지 않게)
+        out = run_node(CORE % (
+            "const id=(t,d='ab-cd1234')=>d+'-'+Date.parse(t).toString(36)+'-x1';"
+            "const doc=(b,t)=>({v:1,s:{[id(t)]:{b,d:[1,2,3]}},g:{}});"
+            "out.r=[doc('c:기준·권고','2026-12-20T00:00:00Z'),doc('c:기준·권고','2026-12-25T00:00:00Z'),"
+            "doc('c:근거','2026-12-20T00:00:00Z'),{v:1,s:{},g:{}},null].map(I.rawCites)"))
+        self.assertEqual(out["r"], [True, False, False, False, False])
+        ink = (DOCS / "ink.js").read_text(encoding="utf-8")
+        self.assertEqual(ink.count("rawCites: rawCites(UI.rec && UI.rec.doc)"), 2)
+
     def test_sealed_note_opens_only_with_the_same_key(self):
         out = run_node(CORE % (
             "const d={v:1,ph:900,s:{a:{c:'#1b2430',w:2.6,t:0,b:'p',d:[10,10,15,5,5,15]}},g:{},u:'2026-11-15T00:00:00Z'};"
@@ -481,7 +492,7 @@ class Wiring(unittest.TestCase):
         css = (DOCS / "style.css").read_text(encoding="utf-8")
         self.assertIn("const c = over || concept(cid);", learn)
         self.assertIn("const use = st.old ? n.c : (st.live || (n && n.c));", ink)      # 기본은 최신판 · 목록에서 빠지면 떠 둔 판
-        self.assertIn("L.renderConcept(box, st.id, null, null, use, { form: st.form, cases })", ink)   # 판형은 필기장이 고른다(아래 시험)
+        self.assertIn("L.renderConcept(box, st.id, null, null, use, { form: st.form, cases, rawCites: rawCites(UI.rec && UI.rec.doc) })", ink)   # 판형은 필기장이 고른다(아래 시험)
         self.assertEqual(ink.count("rec.doc.n = snapOf(st.live)"), 2)                # 판을 뜨는 곳은 둘뿐 — 첫 필기 · 「확인」
         self.assertIn('data-note-act="ack"', ink)
         self.assertIn('data-note-act="old"', ink)

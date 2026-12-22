@@ -460,6 +460,32 @@ class LearningStates(unittest.TestCase):
         self.assertEqual(js["states"], py)
         self.assertEqual(js["schedule"], ll.schedule(events, steps=(1, 7)))
 
+    def test_near_notes_and_cite_marks(self):
+        """정리본이 없는 목표 → 같은 주제 정리본 단추 · 기준 카드의 [[출처: 위치]] 가 번호로 바뀐다(2026-12-22)."""
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node 없음")
+        concepts = {i: {"id": i, "title": "제목 " + i, "sources": []} for i in ("cn.a.x.one", "cn.a.x.two", "cn.a.x.zed", "cn.a.xy.far", "cn.b.x.other")}
+        src = {"sources": [{"id": "harrison-22", "verified": "text"}, {"id": "ada-2027", "verified": "citation"}]}
+        js = (
+            "const fs=require('fs');const vm=require('vm');"
+            f"const ctx={{window:{{MEDKOS_CONCEPTS:{json.dumps(concepts)}}},location:{{hostname:'localhost',protocol:'https:'}},"
+            "localStorage:{getItem:()=>null,setItem(){}},KMLE:[],USMLE:[],IMAGING:[],console,"
+            "escapeHtml:s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};vm.createContext(ctx);"      # app.js 의 전역
+            f"vm.runInContext(fs.readFileSync({json.dumps(str(ROOT / 'docs' / 'learn.js'))},'utf8')+';this.L=LEARN;',ctx);"
+            f"const L=ctx.L,c={json.dumps(src)};"
+            "console.log(JSON.stringify({near:['cn.a.x.none','cn.a.x.one','cn.q.x.y','',null].map(o=>L.nearConcepts(o).map(n=>n.id)),"
+            "row:L.flagRowHtml({id:'q1',objective:'cn.a.x.none',options:[],answer:1}),"
+            "own:L.flagRowHtml({id:'q1',objective:'cn.a.x.one',options:[],answer:1}),"
+            "cite:['**굵게** <b> [[harrison-22: 416장 p.3214]]','[[?ada-2027]]','[[ada-2027: S9]]','[[nope: 1]]'].map(t=>L.citeHtml(c,t))}));")
+        r = subprocess.run([node, "-e", js], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        got = json.loads(r.stdout)
+        self.assertEqual(got["near"], [["cn.a.x.one", "cn.a.x.two"], [], [], [], []])
+        self.assertIn('data-open-near="cn.a.x.one"', got["row"])
+        self.assertNotIn("data-open-near", got["own"])
+        self.assertEqual(got["cite"], ["<b>굵게</b> &lt;b&gt; <sup>[1 416장 p.3214]</sup>", "<sup>[2†]</sup>", "<sup>[2† S9]</sup>", "[[nope: 1]]"])
+
 
 class RetestSchedule(unittest.TestCase):
     """다시 풀 날(2026-09-23) — 틀린 날 +1일 · 맞히면 +7일 · 끝. 예정일 전 정답은 연습."""
