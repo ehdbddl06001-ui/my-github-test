@@ -255,6 +255,24 @@ drugs:
   피브메실리남: pivmecillinam
   시프로플록사신: ciprofloxacin
   레보플록사신: levofloxacin
+  암로디핀: amlodipine
+  독사조신: doxazosin
+  데스모프레신: desmopressin
+  비스무트: bismuth
+  테트라사이클린: tetracycline
+  리파부틴: rifabutin
+  보노프라잔: vonoprazan
+  오메프라졸: omeprazole
+  에소메프라졸: esomeprazole
+  할로페리돌: haloperidol
+  로라제팜: lorazepam
+  디펜히드라민: diphenhydramine
+  옥시부티닌: oxybutynin
+  에스시탈로프람: escitalopram
+  멜라토닌: melatonin
+  라멜테온: ramelteon
+  살부타몰: salbutamol
+  니르세비맙: nirsevimab
 
 classes:
   베타차단제: {en: beta-blocker, check: Adrenergic beta-Antagonists}

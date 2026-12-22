@@ -286,6 +286,23 @@ window.MEDKOS_RELATED = {
     "term": "bullous pemphigoid"
    }
   ],
+  "cn.derm.melanoma.excisional-biopsy-first": [
+   {
+    "id": "paper-2026-0513",
+    "how": "t",
+    "term": "melanoma"
+   },
+   {
+    "id": "paper-2026-0836",
+    "how": "t",
+    "term": "melanoma"
+   },
+   {
+    "id": "paper-2026-0630",
+    "how": "a",
+    "term": "melanoma"
+   }
+  ],
   "cn.derm.scabies.treat-with-contacts": [
    {
     "id": "paper-2026-0639",
@@ -494,6 +511,18 @@ window.MEDKOS_RELATED = {
     "id": "paper-2026-0029",
     "how": "a",
     "term": "dysphagia"
+   }
+  ],
+  "cn.gi.h-pylori.eradication-test-of-cure": [
+   {
+    "id": "paper-2026-0410",
+    "how": "t",
+    "term": "helicobacter pylori infection"
+   },
+   {
+    "id": "paper-2026-0299",
+    "how": "t",
+    "term": "helicobacter pylori infection"
    }
   ],
   "cn.gi.nausea-vomiting.antiemetic-by-pathway": [
@@ -773,6 +802,13 @@ window.MEDKOS_RELATED = {
     "id": "paper-2026-0847",
     "how": "a",
     "term": "pneumoconiosis"
+   }
+  ],
+  "cn.psy.delirium.diagnosis": [
+   {
+    "id": "paper-2026-0883",
+    "how": "t",
+    "term": "delirium"
    }
   ],
   "cn.psy.ptsd.duration-vs-acute-stress": [
@@ -1186,6 +1222,14 @@ window.MEDKOS_RELATED = {
     "cn.em.sepsis.initial-resuscitation-bundle"
    ]
   },
+  "paper-2026-0299": {
+   "t": "Current European concepts in the management of Helicobacter pylori infection. The Maastricht Consensus Report. European Helicobacter Pylori Study Group",
+   "j": "Gut",
+   "d": "1997-07",
+   "c": [
+    "cn.gi.h-pylori.eradication-test-of-cure"
+   ]
+  },
   "paper-2026-0301": {
    "t": "2024 ESC Guidelines for the management of atrial fibrillation developed in collaboration with the European Association for Cardio-Thoracic Surgery (EACTS)",
    "j": "European heart journal",
@@ -1409,6 +1453,14 @@ window.MEDKOS_RELATED = {
     "cn.endo.pheochromocytoma.preoperative-alpha-blockade"
    ]
   },
+  "paper-2026-0410": {
+   "t": "Second Asia-Pacific Consensus Guidelines for Helicobacter pylori infection",
+   "j": "Journal of gastroenterology and hepatology",
+   "d": "2009-10",
+   "c": [
+    "cn.gi.h-pylori.eradication-test-of-cure"
+   ]
+  },
   "paper-2026-0412": {
    "t": "The diagnosis of Cushing's syndrome: an Endocrine Society Clinical Practice Guideline",
    "j": "The Journal of clinical endocrinology and metabolism",
@@ -1529,6 +1581,14 @@ window.MEDKOS_RELATED = {
     "cn.ent.hearing-loss.conductive-vs-sensorineural"
    ]
   },
+  "paper-2026-0513": {
+   "t": "The FOXQ1/SSBP2 Regulatory Axis Drives Malignant Progression of Melanoma",
+   "j": "Molecular carcinogenesis",
+   "d": "2026-08-30",
+   "c": [
+    "cn.derm.melanoma.excisional-biopsy-first"
+   ]
+  },
   "paper-2026-0521": {
    "t": "AI-Assisted Sonography for the Diagnosis of Thyroid Nodules",
    "j": "Radiologic technology",
@@ -1607,6 +1667,14 @@ window.MEDKOS_RELATED = {
    "d": "2026-10-13",
    "c": [
     "cn.path.virchow-triad.renal-vein-thrombosis"
+   ]
+  },
+  "paper-2026-0630": {
+   "t": "Binary dermoscopic classification inadequately stratifies urgent and convenience excision decisions in community dermatology practice",
+   "j": "European journal of dermatology : EJD",
+   "d": "2026-09-20",
+   "c": [
+    "cn.derm.melanoma.excisional-biopsy-first"
    ]
   },
   "paper-2026-0639": {
@@ -1755,6 +1823,14 @@ window.MEDKOS_RELATED = {
     "cn.cardio.hypertrophic-cardiomyopathy.obstruction-management"
    ]
   },
+  "paper-2026-0836": {
+   "t": "Amelanotic subungual melanoma becoming clinically apparent within 24 h after minor blunt trauma: a case report",
+   "j": "Frontiers in medicine",
+   "d": "2026",
+   "c": [
+    "cn.derm.melanoma.excisional-biopsy-first"
+   ]
+  },
   "paper-2026-0843": {
    "t": "The Effect of Mindfulness-Based Cognitive Therapy on Kinesiophobia in Older Adults with Chronic Knee Osteoarthritis: A Randomized Controlled Trial",
    "j": "Clinical interventions in aging",
@@ -1794,6 +1870,14 @@ window.MEDKOS_RELATED = {
    "d": "2026",
    "c": [
     "cn.obgyn.ectopic-pregnancy.methotrexate-criteria"
+   ]
+  },
+  "paper-2026-0883": {
+   "t": "Remimazolam versus propofol for elderly patients undergoing laparoscopic gastrointestinal surgery: a randomized trial concentrating on delirium and hemodynamic stability",
+   "j": "Frontiers in medicine",
+   "d": "2026",
+   "c": [
+    "cn.psy.delirium.diagnosis"
    ]
   },
   "paper-2026-0885": {
@@ -1924,6 +2008,7 @@ window.MEDKOS_RELATED = {
   "cn.cardio.hypertrophic-cardiomyopathy.obstruction-management": "비대심근병증 — 폐쇄는 음성 변력으로 푼다",
   "cn.cardio.nyha-class.functional-assessment": "NYHA 기능 등급 — 증상을 부르는 활동 수준",
   "cn.derm.bullous-pemphigoid.perilesional-dif": "수포유사천포창 — 물집 옆 피부 직접면역형광으로 확진",
+  "cn.derm.melanoma.excisional-biopsy-first": "흑색종 의심 — 좁게 통째로 떼어 두께부터 잰다",
   "cn.derm.scabies.treat-with-contacts": "옴 — 증상 없는 접촉자까지 동시에 살충제로",
   "cn.em.ards.lung-protective-ventilation": "급성호흡곤란증후군 — 심장 원인 배제 뒤 첫 처치는 폐보호 환기",
   "cn.em.burn.fluid-resuscitation-and-airway": "화상 — 2도 이상만 세어 수액, 소변으로 조절",
@@ -1939,6 +2024,7 @@ window.MEDKOS_RELATED = {
   "cn.ent.hearing-loss.conductive-vs-sensorineural": "난청 — 음차·청력검사로 전음성과 감각신경성 가르기",
   "cn.gi.crohn-disease.distribution-histology-diagnosis": "크론병 — 분포·깊이·육아종으로 궤양성대장염과 가르기",
   "cn.gi.dysphagia.localize-first-test": "연하곤란 — 위치를 먼저 가르고 식도형은 내시경",
+  "cn.gi.h-pylori.eradication-test-of-cure": "헬리코박터 — 제균 확인은 언제, 무엇으로",
   "cn.gi.nausea-vomiting.antiemetic-by-pathway": "구역·구토 — 자극 경로에 맞춰 항구토제를 고른다",
   "cn.gs.abdominal-aortic-aneurysm.repair-threshold": "복부대동맥류 — 무증상은 지름·성별, 증상은 크기 무관",
   "cn.gs.acute-abdomen.orderly-approach-analgesia-ct": "급성 복통 — 대량 출혈만 바로 수술, 나머진 순서대로",
@@ -1966,6 +2052,7 @@ window.MEDKOS_RELATED = {
   "cn.physio.right-ventricle.afterload-interdependence": "우심실 후부하 — 늘어난 우심실이 좌심실을 누른다",
   "cn.physio.ventricular-activation.bundle-branch-block": "심실 탈분극 순서 — 늦게 깨는 쪽으로 QRS 끝이 향한다",
   "cn.prev.occupational-disease.exposure-to-disease-matching": "직업성 질환 — 노출 물질과 소견을 짝짓는다",
+  "cn.psy.delirium.diagnosis": "섬망 — 갑자기 · 오르내리고 · 주의를 못 붙든다",
   "cn.psy.ptsd.duration-vs-acute-stress": "외상후스트레스장애 — 같은 증상군을 「한 달」로 가른다",
   "cn.pulm.hypoxemia.hypoventilation-normal-aa-gradient": "저산소혈증 — 폐포-동맥 차가 정상이면 저환기다",
   "cn.pulm.pulmonary-embolism.high-risk-reperfusion": "고위험 폐색전증 — 쇼크면 금기 확인 뒤 전신 혈전용해",

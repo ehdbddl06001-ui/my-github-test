@@ -995,6 +995,78 @@
   "레보플록사신": {
    "en": "levofloxacin",
    "rxcui": "82122"
+  },
+  "암로디핀": {
+   "en": "amlodipine",
+   "rxcui": "17767"
+  },
+  "독사조신": {
+   "en": "doxazosin",
+   "rxcui": "49276"
+  },
+  "데스모프레신": {
+   "en": "desmopressin",
+   "rxcui": "3251"
+  },
+  "비스무트": {
+   "en": "bismuth",
+   "rxcui": "1599"
+  },
+  "테트라사이클린": {
+   "en": "tetracycline",
+   "rxcui": "10395"
+  },
+  "리파부틴": {
+   "en": "rifabutin",
+   "rxcui": "55672"
+  },
+  "보노프라잔": {
+   "en": "vonoprazan",
+   "rxcui": "2604577"
+  },
+  "오메프라졸": {
+   "en": "omeprazole",
+   "rxcui": "7646"
+  },
+  "에소메프라졸": {
+   "en": "esomeprazole",
+   "rxcui": "283742"
+  },
+  "할로페리돌": {
+   "en": "haloperidol",
+   "rxcui": "5093"
+  },
+  "로라제팜": {
+   "en": "lorazepam",
+   "rxcui": "6470"
+  },
+  "디펜히드라민": {
+   "en": "diphenhydramine",
+   "rxcui": "3498"
+  },
+  "옥시부티닌": {
+   "en": "oxybutynin",
+   "rxcui": "32675"
+  },
+  "에스시탈로프람": {
+   "en": "escitalopram",
+   "rxcui": "321988"
+  },
+  "멜라토닌": {
+   "en": "melatonin",
+   "rxcui": "6711"
+  },
+  "라멜테온": {
+   "en": "ramelteon",
+   "rxcui": "596205"
+  },
+  "살부타몰": {
+   "en": "salbutamol",
+   "rxcui": "435"
+  },
+  "니르세비맙": {
+   "en": "nirsevimab",
+   "rxcui": "2642401"
   }
  },
  "classes": {
