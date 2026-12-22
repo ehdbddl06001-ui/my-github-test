@@ -1,8 +1,7 @@
 {
- "started": "2026-12-21T09:43:35+09:00",
+ "started": "2026-12-22T11:56:56+09:00",
  "built": [
-  "신경과",
-  "예방의학"
+  "외과"
  ],
  "skipped": [
   "응급의학과",
@@ -12,7 +11,6 @@
   "순환기내과 2권",
   "내분비내과",
   "안과",
-  "외과",
   "산부인과",
   "소아청소년과",
   "정신건강의학과",
@@ -23,6 +21,8 @@
   "소화기내과",
   "신장내과",
   "생리학",
+  "신경과",
+  "예방의학",
   "해부·조직·발생",
   "알레르기내과",
   "생화학·유전",
@@ -37,19 +37,12 @@
  "retry": [],
  "previews": [],
  "validation": {
-  "신경과": [],
-  "예방의학": []
+  "외과": []
  },
  "notes": {
-  "신경과": [
-   "배치 탐색 뒤에도 남은 빈 공간: 2쪽 왼쪽 단 아래가 비어 있다(빈 공간 39%)",
-   "배치 탐색 뒤에도 남은 빈 공간: 2쪽 오른쪽 단 아래가 비어 있다(빈 공간 40%)",
-   "배치 탐색 뒤에도 남은 빈 공간: 4쪽 왼쪽 단 아래가 비어 있다(빈 공간 39%)",
-   "배치 탐색 뒤에도 남은 빈 공간: 4쪽 오른쪽 단 아래가 비어 있다(빈 공간 38%)",
-   "배치 탐색 뒤에도 남은 빈 공간: 11쪽 왼쪽 단 아래가 비어 있다(빈 공간 30%)",
-   "배치 탐색 뒤에도 남은 빈 공간: 11쪽 오른쪽 단 아래가 비어 있다(빈 공간 46%)"
-  ],
-  "예방의학": []
+  "외과": [
+   "배치 탐색 뒤에도 남은 빈 공간: 8쪽 두 단 도식 위 좁은 띠(3%) — 좌우로 오가며 읽힌다"
+  ]
  },
  "concept_errors": [
   "content/concepts/allergy/cn.allergy.anaphylaxis.im-epinephrine-first.md: [WARN] 도식 설명: diagram_notes 7줄 > 4 — 도식만으로 전달되지 않는 조건 · 예외만 남기고 기준 목록 · 수치는 표(tables) · criteria 로 옮긴다",
@@ -531,94 +524,66 @@
   "content/concepts/urology/cn.uro.testis-histology.leydig-lh-target.md: [WARN] 함정 보기 없음: checks 1, 2, 3, 4, 5번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다"
  ],
  "renders": {
-  "신경과": 3,
-  "예방의학": 1
+  "외과": 1
  },
  "layout_trials": {
-  "신경과": {
+  "외과": {
    "mode": "measure",
-   "tried": 160,
-   "renders": 3,
-   "diagram_after_section": {
-    "u-cn-neuro-fatigue-focused-evaluation-limited-labs": 10,
-    "u-cn-neuro-fatigue-focused-evaluation-limited-labs#shrink": 1.0,
-    "u-cn-neuro-fatigue-focused-evaluation-limited-labs#pad": 0,
-    "u-cn-neuro-fatigue-focused-evaluation-limited-labs#col": false,
-    "u-cn-neuro-sah-ct-negative-lumbar-puncture": 11,
-    "u-cn-neuro-sah-ct-negative-lumbar-puncture#shrink": 1.0,
-    "u-cn-neuro-sah-ct-negative-lumbar-puncture#pad": 0,
-    "u-cn-neuro-sah-ct-negative-lumbar-puncture#col": false,
-    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis": 9,
-    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis#shrink": 1.0,
-    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis#pad": 0,
-    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis#col": false,
-    "u-cn-neuro-myasthenia-gravis-achr-antibody-diagnosis": 14,
-    "u-cn-neuro-myasthenia-gravis-achr-antibody-diagnosis#shrink": 1.0,
-    "u-cn-neuro-myasthenia-gravis-achr-antibody-diagnosis#pad": 0,
-    "u-cn-neuro-myasthenia-gravis-achr-antibody-diagnosis#col": false,
-    "u-cn-neuro-guillain-barre-respiratory-monitoring-first": 17,
-    "u-cn-neuro-guillain-barre-respiratory-monitoring-first#shrink": 1.0,
-    "u-cn-neuro-guillain-barre-respiratory-monitoring-first#pad": 14,
-    "u-cn-neuro-guillain-barre-respiratory-monitoring-first#col": false
-   },
-   "unpredicted": [
-    "14쪽 두 단 도식 아래 좁은 띠(빈 공간 아님, 4%) — 좌우로 오가며 읽힌다",
-    "14쪽 고립된 제목: '5. '"
-   ]
-  },
-  "예방의학": {
-   "mode": "measure",
-   "tried": 142,
+   "tried": 185,
    "renders": 1,
    "diagram_after_section": {
-    "u-cn-prev-association-measures-rr-or-ar-selection": 11,
-    "u-cn-prev-association-measures-rr-or-ar-selection#shrink": 1.0,
-    "u-cn-prev-association-measures-rr-or-ar-selection#pad": 0,
-    "u-cn-prev-association-measures-rr-or-ar-selection#col": false,
-    "u-cn-prev-study-design-design-and-bias-identification": 10,
-    "u-cn-prev-study-design-design-and-bias-identification#shrink": 1.0,
-    "u-cn-prev-study-design-design-and-bias-identification#pad": 0,
-    "u-cn-prev-study-design-design-and-bias-identification#col": true,
-    "u-cn-prev-screening-criteria-and-lead-length-bias": 11,
-    "u-cn-prev-screening-criteria-and-lead-length-bias#shrink": 1.0,
-    "u-cn-prev-screening-criteria-and-lead-length-bias#pad": 0,
-    "u-cn-prev-screening-criteria-and-lead-length-bias#col": true,
-    "u-cn-prev-occupational-disease-exposure-to-disease-matching": 15,
-    "u-cn-prev-occupational-disease-exposure-to-disease-matching#shrink": 1.0,
-    "u-cn-prev-occupational-disease-exposure-to-disease-matching#pad": 42,
-    "u-cn-prev-occupational-disease-exposure-to-disease-matching#col": false
+    "u-cn-gs-coronary-stent-noncardiac-surgery-dapt-timing": 15,
+    "u-cn-gs-coronary-stent-noncardiac-surgery-dapt-timing#shrink": 1.0,
+    "u-cn-gs-coronary-stent-noncardiac-surgery-dapt-timing#pad": 0,
+    "u-cn-gs-coronary-stent-noncardiac-surgery-dapt-timing#col": false,
+    "u-cn-gs-acute-abdomen-orderly-approach-analgesia-ct": 7,
+    "u-cn-gs-acute-abdomen-orderly-approach-analgesia-ct#shrink": 1.0,
+    "u-cn-gs-acute-abdomen-orderly-approach-analgesia-ct#pad": 42,
+    "u-cn-gs-acute-abdomen-orderly-approach-analgesia-ct#col": false,
+    "u-cn-gs-gastric-adenocarcinoma-stage-directed-resection": 9,
+    "u-cn-gs-gastric-adenocarcinoma-stage-directed-resection#shrink": 0.88,
+    "u-cn-gs-gastric-adenocarcinoma-stage-directed-resection#pad": 0,
+    "u-cn-gs-gastric-adenocarcinoma-stage-directed-resection#col": false,
+    "u-cn-gs-acute-cholecystitis-grade2-early-lc": 17,
+    "u-cn-gs-acute-cholecystitis-grade2-early-lc#shrink": 0.88,
+    "u-cn-gs-acute-cholecystitis-grade2-early-lc#pad": 0,
+    "u-cn-gs-acute-cholecystitis-grade2-early-lc#col": false,
+    "u-cn-gs-small-bowel-obstruction-strangulation-surgery": 9,
+    "u-cn-gs-small-bowel-obstruction-strangulation-surgery#shrink": 1.0,
+    "u-cn-gs-small-bowel-obstruction-strangulation-surgery#pad": 0,
+    "u-cn-gs-small-bowel-obstruction-strangulation-surgery#col": true,
+    "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a": 19,
+    "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a#shrink": 1.0,
+    "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a#pad": 14,
+    "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a#col": false,
+    "u-cn-gs-abdominal-aortic-aneurysm-repair-threshold": 11,
+    "u-cn-gs-abdominal-aortic-aneurysm-repair-threshold#shrink": 1.0,
+    "u-cn-gs-abdominal-aortic-aneurysm-repair-threshold#pad": 28,
+    "u-cn-gs-abdominal-aortic-aneurysm-repair-threshold#col": false
    }
   }
  },
  "result": "ok",
- "finished": "2026-12-21T09:44:37+09:00",
+ "finished": "2026-12-22T11:57:45+09:00",
  "upload": {
   "result": "ok",
   "items": {
-   "신경과": {
-    "file": "MedKOS_학습서_신경과.pdf",
+   "외과": {
+    "file": "MedKOS_학습서_외과.pdf",
     "status": "uploaded",
-    "id": "13qO71iHo3gubZIEyycClaE5S3p_P4IKM",
+    "id": "1335KMhzaApEdEoziUFPsZh6DBWmEodmN",
     "kept_id": true,
-    "md5": "8cf26332b61f43db47eaa7606c4eb5a6",
-    "archive": "MedKOS_학습서_신경과_v19_2026-12-21.pdf"
-   },
-   "예방의학": {
-    "file": "MedKOS_학습서_예방의학.pdf",
-    "status": "uploaded",
-    "id": "1CRSMdEBHbezBMvnFHhLM3hSu-BtqAt58",
-    "kept_id": true,
-    "md5": "a4c32ba651db6d7f1079eb301d5dc015",
-    "archive": "MedKOS_학습서_예방의학_v8_2026-12-21.pdf"
+    "md5": "301361e6f5be8409ed5dfd3869f307d5",
+    "archive": "MedKOS_학습서_외과_v25_2026-12-22.pdf"
    },
    "__index__": {
     "file": "MedKOS_학습서_전체목차.pdf",
     "status": "uploaded",
     "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
     "kept_id": true,
-    "md5": "83c5e28c3178f3459433e439be2107e7"
+    "md5": "4ab8ee5bdd9b7c1e054fdf478beea2ce"
    }
   },
-  "at": "2026-12-21T09:44:37+09:00"
+  "at": "2026-12-22T11:57:45+09:00"
  }
 }
