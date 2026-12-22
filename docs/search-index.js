@@ -5,13 +5,13 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5148,
+  "total": 5153,
   "byType": {
    "usmle": 366,
+   "paper": 1110,
    "concept": 301,
    "kmle": 2176,
    "imaging": 1094,
-   "paper": 1105,
    "structbio": 11,
    "reasoning": 4,
    "ailab": 66,
@@ -19,15 +19,15 @@ window.MEDKOS_INDEX = {
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 408,
-   "Nephrology": 302,
+   "Cardiology": 409,
+   "Nephrology": 303,
    "Infectious Disease": 276,
-   "Pediatrics": 269,
+   "Pediatrics": 270,
    "순환기": 220,
    "Obstetrics & Gynecology": 198,
    "Neurology": 172,
+   "Pathology": 171,
    "Psychiatry": 171,
-   "Pathology": 170,
    "Rheumatology": 158,
    "Hematology-Oncology": 148,
    "General Surgery": 147,
@@ -63,9 +63,9 @@ window.MEDKOS_INDEX = {
    "예방의학·역학": 28,
    "Internal Medicine": 26,
    "안과": 23,
+   "Structural Biology": 22,
    "약리": 22,
    "유전체학": 22,
-   "Structural Biology": 21,
    "이비인후과": 21,
    "정신과": 20,
    "Medical Law": 18,
@@ -93,7 +93,7 @@ window.MEDKOS_INDEX = {
   },
   "byConfidence": {
    "high": 3611,
-   "medium": 1533,
+   "medium": 1538,
    "low": 4
   },
   "tagCount": 5844
@@ -362,6 +362,101 @@ window.MEDKOS_INDEX = {
    "path": "content/usmle/usmle-2026-0369.md",
    "snippet": "A 19 year old man is admitted to the hospital to begin chemotherapy for Burkitt lymphoma diagnosed 3 days ago after a 6 week history of abdominal swelling. CT showed a 12 cm mass in the ileocecal region with bulky mesenteric lymph nodes. He",
    "text": "Pharmacology A Uric Acid of 11.8 Before First Chemotherapy in a 19-Year-Old Man With a Bulky Abdominal Lymphoma Who Turned Yellow After an Antibiotic at Age 12 tumor-lysis-syndrome g6pd-deficiency oxidant-drug-hemolysis uric-acid-lowering drug-safety USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 80장 Oncologic Emergencies; Harrison's Principles of Internal Medicine, 22e. 105장 Hemolytic Anemias) A 19 year old man is admitted to the hospital to begin chemotherapy for Burkitt lymphoma diagnosed 3 days ago after a 6 week history of abdominal swelling. CT showed a 12 cm mass in the ileocecal region with bulky mesenteric lymph nodes. He has no other medical conditions and takes no medications. At age 12, he had dark urine and yellow eyes for a week after starting trimethoprim sulfamethoxazole for a skin infection; the symptoms resolved after the drug was stopped. His maternal uncle had a similar episode after an antimalarial drug. His vital signs are shown. He appears well. Examination shows a firm, nontender mass in the right lower quadrant. There is no jaundice or edema. Urine output has been 1.6 L over the past 24 hours. Laboratory results are shown. Intravenous hydration is started before chemotherapy. Administration of which of the following agents is most likely to cause acute hemolysis in this patient? A. Allopurinol B. Febuxostat C. Isotonic saline D. Rasburicase E. Sevelamer 부피 큰 Burkitt 림프종 · LDH · 요산 상승은 종양 용해 증후군(TLS) 고위험이고, 이미 요산이 높아 요산을 직접 분해하는 rasburicase 를 떠올리게 한다. 그러나 rasburicase 는 요산을 allantoin 으로 바꾸면서 과산화수소(H2O2) 를 만든다. 술파 항생제 뒤 짙은 소변 · 황달, 외삼촌의 항말라리아제 뒤 같은 일화는 X 연관 G6PD 결핍 을 시사하고, G6PD 결핍 적혈구는 NADPH · 환원형 glutathione 을 만들지 못해 산화 손상으로 급성 용혈(· 메트헤모글로빈혈증)을 일으킨다 — rasburicase 금기다. G6PD 활성 검사 결과 전에는 allopurinol · 수액으로 예방한다."
+  },
+  {
+   "id": "paper-2026-1110",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-22",
+   "hash": "e15672e7",
+   "topic": "Structural Biology",
+   "subtopic": "Ligand-Mimetic De Novo Protein Binders Recapitulate Native Immune Receptor Recognition and Signaling",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Nano letters",
+   "confidence": "medium",
+   "date": "2026-12-22",
+   "path": "content/papers/2026/2026-12-22_paper-2026-1110_ligand_mimetic_de_novo_protein_binders_recapitulate_native_i.md",
+   "snippet": "Title Ligand Mimetic De Novo Protein Binders Recapitulate Native Immune Receptor Recognition and Signaling Authors Hutchings Sarah, Stepien Piotr, Bradford Thomas S, Liston Jonathon D, Pal Robert, Bromley Elizabeth H C, Heddle Jonathan G Jo",
+   "text": "Structural Biology Ligand-Mimetic De Novo Protein Binders Recapitulate Native Immune Receptor Recognition and Signaling scraped pubmed PubMed / Nano letters Title Ligand Mimetic De Novo Protein Binders Recapitulate Native Immune Receptor Recognition and Signaling Authors Hutchings Sarah, Stepien Piotr, Bradford Thomas S, Liston Jonathon D, Pal Robert, Bromley Elizabeth H C, Heddle Jonathan G Journal / DOI Nano letters · DOI: 10.1021/acs.nanolett.6c04434 · PMID: 43222422 https://pubmed.ncbi.nlm.nih.gov/43222422/ Abstract Protein protein interactions within the immunological synapse govern T cell activation, providing targets for therapeutic modulation. De novo protein design offers smaller, stable, readily produced alternatives to traditional antibodies in terms of receptor binding. However, whether these rigid, compact proteins can also substitute for recognition typically mediated by flexible protein loops remains unclear. Here, we combine deep learning with rational interface design to generate protein binders with tunable affinities targeting CD28 and LFA 1, key immunological synapse components. The resulting binders engage their cognate receptors and for the CD28 binder, activate them. A CD28 binder exhibited affinity comparable to natural CD28 ligands and induced activation in a reporter cell assay, while LFA 1 binders engaged the native ICAM 1 binding interface without the Mg2+ required in the natural LFA 1 ICAM 1 interaction. Together, these results show that de novo helical binders can recapitulate functional immune receptor recognition and provide a rapid, cost effective alternative to conventional antibody development. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1109",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-22",
+   "hash": "b2215f76",
+   "topic": "Pediatrics",
+   "subtopic": "Evaluation of the effect of computer-controlled Starpen automatic injection device versus traditional syringe on pain perception during nerve block anesthesia and extraction of mandibular primary molars: a randomized controlled trial",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / BMC oral health",
+   "confidence": "medium",
+   "date": "2026-12-22",
+   "path": "content/papers/2026/2026-12-22_paper-2026-1109_evaluation_of_the_effect_of_computer_controlled_starpen_auto.md",
+   "snippet": "Title Evaluation of the effect of computer controlled Starpen automatic injection device versus traditional syringe on pain perception during nerve block anesthesia and extraction of mandibular primary molars: a randomized controlled trial ",
+   "text": "Pediatrics Evaluation of the effect of computer-controlled Starpen automatic injection device versus traditional syringe on pain perception during nerve block anesthesia and extraction of mandibular primary molars: a randomized controlled trial scraped pubmed PubMed / BMC oral health Title Evaluation of the effect of computer controlled Starpen automatic injection device versus traditional syringe on pain perception during nerve block anesthesia and extraction of mandibular primary molars: a randomized controlled trial Authors Masoud Sara Mostafa Abohashim, Elchaghaby Marwa, Kabel Nihal, ElBanna Yasmine Journal / DOI BMC oral health · DOI: 10.1186/s12903 026 10307 4 · PMID: 43212517 https://pubmed.ncbi.nlm.nih.gov/43212517/ Abstract BACKGROUND: Local anesthesia facilitates comfortable dental treatment; however, injection pain is a major contributor to anxiety and fear in pediatric patients. Accordingly, this study aims to evaluate the effect of the computer controlled StarPen device versus the traditional syringe on pain perception during inferior alveolar nerve block anesthesia and mandibular primary molar extraction. METHODS: The study included 66 healthy children aged 6 8 years who required the extraction of mandibular primary molars. They were randomly allocated into two equal groups. The intervention group delivered local anesthesia using the StarPen computer controlled local anesthetic delivery system, while in the control group, anesthesia was administered using the conventional syringe. Pain perception during injection and extraction was evaluated using both subjective and objective pain assessment tools, including the Wong Baker Scale and the Face, Legs, Activity, Cry, and Consolability (FLACC) scale. heart rate was also monitored with a pulse oximeter. The collected data were statistically analyzed. RESULTS: Pain scores measured by the Wong Baker scale were significantly lower in the StarPen group during both injection (1.33 ± 1.71 vs. 5.15 ± 3.57; p < 0.0001) and extraction (1.82 ± 1.76 vs. 4.55 ± 3.33; p = 0.0004). Similarly, FLACC scores were significantly reduced in the StarPen group during injection (1.64 ± 1.93 vs. 5.33 ± 2.84; p < 0.0001) and extraction (2.42 ± 2.11 vs. 4.82 ± 2.63; p = 0.0003). Heart rate values were comparable between groups at baseline and increased during injection and extraction in both groups. At baseline (p = 0.8423), during injection (p = 0.1174), and during extraction (p = 0.1004), both groups showed a significant increase in heart rate over time (p < 0.00001). CONCLUSIONS: The StarPen device was associated with lower pain perception than the conventional syringe during inferior alveolar nerve block injections and mandibular primary molar extractions. Therefore, computer controlled anesthetic delivery systems may improve pain control and cooperation during pediatric dental procedures. TRIAL REGISTRATION: The protocol of the current study was registered in (www. CLINICALTRIALS: gov/) database on 25/1/2025, with unique identification number NCT06827223. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1108",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-22",
+   "hash": "d885e646",
+   "topic": "Pathology",
+   "subtopic": "When the Yolk Sac Appears in the Thigh: A Rare Case and Its Therapeutic Journey",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Journal of pediatric hematology/oncology",
+   "confidence": "medium",
+   "date": "2026-12-22",
+   "path": "content/papers/2026/2026-12-22_paper-2026-1108_when_the_yolk_sac_appears_in_the_thigh_a_rare_case_and_its_t.md",
+   "snippet": "Title When the Yolk Sac Appears in the Thigh: A Rare Case and Its Therapeutic Journey Authors Varsha, Mandal Piali, Dhankar Mukesh Journal / DOI Journal of pediatric hematology/oncology · DOI: 10.1097/MPH.0000000000003339 · PMID: 43222033 h",
+   "text": "Pathology When the Yolk Sac Appears in the Thigh: A Rare Case and Its Therapeutic Journey scraped pubmed PubMed / Journal of pediatric hematology/oncology Title When the Yolk Sac Appears in the Thigh: A Rare Case and Its Therapeutic Journey Authors Varsha, Mandal Piali, Dhankar Mukesh Journal / DOI Journal of pediatric hematology/oncology · DOI: 10.1097/MPH.0000000000003339 · PMID: 43222033 https://pubmed.ncbi.nlm.nih.gov/43222033/ Abstract BACKGROUND: Germ cell tumors (GCTs) typically arise in gonadal/midline locations. A pure extragonadal GCT of the thigh in an infant is rare. OBSERVATIONS: An 11 month old girl presented with thigh and inguinal masses. Imaging revealed a large soft tissue mass with lymphadenopathy and pulmonary metastases. Elevated serum alpha fetoprotein and histopathology with immunohistochemistry confirmed yolk sac tumor. She received 2 cycles of neoadjuvant chemotherapy, had surgical excision, and 2 cycles of adjuvant therapy. Imaging demonstrated radiological response, with declining AFP levels. She was subsequently lost to follow up. CONCLUSIONS: This case highlights atypical presentation of yolk sac tumor requiring multimodal treatment. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1107",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-22",
+   "hash": "e7533cf8",
+   "topic": "Nephrology",
+   "subtopic": "Dialysis modality and occurrence of at least one hospitalization within 12 months: a retrospective cohort study in a Peruvian hospital",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Medwave",
+   "confidence": "medium",
+   "date": "2026-12-22",
+   "path": "content/papers/2026/2026-12-22_paper-2026-1107_dialysis_modality_and_occurrence_of_at_least_one_hospitaliza.md",
+   "snippet": "Title Dialysis modality and occurrence of at least one hospitalization within 12 months: a retrospective cohort study in a Peruvian hospital Authors Arellan Bravo Luis, Nacion Garcia Marshory Gabriella, Acosta Barriga Joshi Journal / DOI Me",
+   "text": "Nephrology Dialysis modality and occurrence of at least one hospitalization within 12 months: a retrospective cohort study in a Peruvian hospital scraped pubmed PubMed / Medwave Title Dialysis modality and occurrence of at least one hospitalization within 12 months: a retrospective cohort study in a Peruvian hospital Authors Arellan Bravo Luis, Nacion Garcia Marshory Gabriella, Acosta Barriga Joshi Journal / DOI Medwave · DOI: 10.5867/medwave.2026.11.3241 · PMID: 43222568 https://pubmed.ncbi.nlm.nih.gov/43222568/ Abstract INTRODUCTION: Hospitalization is a clinically relevant outcome in patients with stage 5 chronic kidney disease receiving kidney replacement therapy, because it reflects clinical complications and healthcare resource use. OBJECTIVES: To evaluate the association between dialysis modality and the occurrence of at least one hospitalization within 12 months after cohort entry, as well as the time to first hospitalization. As a secondary objective, we describe the total number, cumulative duration, and main cause of the first hospitalization during the same period, by dialysis modality. METHODS: We conducted a retrospective cohort study of 260 adults with stage 5 chronic kidney disease treated with hemodialysis or peritoneal dialysis at the Hospital Nacional Ramiro Prialé Prialé in Huancayo, Peru, between 2022 and 2024. We used routinely collected health data from the institutional electronic system Servicio de Salud Inteligente of the Seguro Social de Salud. Patients with at least three continuous months on the same modality were included. The primary outcome was one or more hospitalizations within a 12 month period. Relative risks were estimated using Poisson regression with robust variance, and time to first hospitalization was assessed using Kaplan Meier curves and Cox regression. RESULTS: We included 140 patients on hemodialysis and 120 on peritoneal dialysis. The mean age was 57.5 ± 13.8 years. At 12 months, 64 patients (24.6%) had at least one hospitalization: 35% on hemodialysis and 12.5% on peritoneal dialysis. Peritoneal dialysis was associated with a lower risk of hospitalization in the crude analysis (relative risk 0.36, 95% confidence interval 0.21 to 0.60; p < 0.001) and in the adjusted analysis (adjusted relative risk 0.40, 0.21 to 0.76; p = 0.005). It was also associated with a lower instantaneous risk of first hospitalization (adjusted hazard ratio, 0.37; 95% CI, 0.17 to 0.82; p = 0.014). CONCLUSIONS: Peritoneal dialysis was associated with a lower risk of hospitalization at 12 months and a lower instantaneous risk of hospitalization compared with hemodialysis. These findings provide local evidence supporting the clinical and organizational assessment of dialysis modalities. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1106",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-22",
+   "hash": "c8e5acca",
+   "topic": "Cardiology",
+   "subtopic": "Redefining Success With LVADs",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Circulation. Heart failure",
+   "confidence": "medium",
+   "date": "2026-12-22",
+   "path": "content/papers/2026/2026-12-22_paper-2026-1106_redefining_success_with_lvads.md",
+   "snippet": "Title Redefining Success With LVADs Authors Guo Felicia B, Schlagman Shalom, Choi Joy Journal / DOI Circulation. Heart failure · DOI: 10.1161/CIRCHEARTFAILURE.126.014718 · PMID: 43222605 https://pubmed.ncbi.nlm.nih.gov/43222605/ Abstract (P",
+   "text": "Cardiology Redefining Success With LVADs scraped pubmed PubMed / Circulation. Heart failure Title Redefining Success With LVADs Authors Guo Felicia B, Schlagman Shalom, Choi Joy Journal / DOI Circulation. Heart failure · DOI: 10.1161/CIRCHEARTFAILURE.126.014718 · PMID: 43222605 https://pubmed.ncbi.nlm.nih.gov/43222605/ Abstract (PubMed에 초록 없음) Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
   },
   {
    "id": "cn.gs.small-bowel-obstruction.strangulation-surgery",
