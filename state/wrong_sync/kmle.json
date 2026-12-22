@@ -2162,8 +2162,29 @@
    "date": "2026-12-23",
    "device": "pc-6cgqx4",
    "note": ""
+  },
+  "kmle-2026-2211": {
+   "id": "kmle-2026-2211",
+   "exam": "kmle",
+   "subject": "Obstetrics & Gynecology",
+   "step": "",
+   "type": "Sudden Hard Painful Belly and Dark Vaginal Bleeding at Thirty-four Weeks in a Smoker in Her Early Thirties Taking Medicine for High Blood Pressure",
+   "style": "",
+   "modality": "",
+   "question": "진단으로 가장 적절한 것은?",
+   "chosen": 1,
+   "chosenText": "전치혈관",
+   "answer": 3,
+   "answerText": "태반조기박리",
+   "coreNote": "",
+   "differ": "",
+   "decision": "고혈압·흡연 임신부의 갑작스러운 통증성 출혈과 판자 같은 자궁, 잦은 수축, 태아 곤란이 태반조기박리를 가리킨다. 자궁 바닥의 태반과 수술력 없음이 전치태반·자궁파열을 낮춘다.",
+   "source": "KMLE 2026 / Claude",
+   "date": "2026-12-23",
+   "device": "pc-6cgqx4",
+   "note": ""
   }
  },
  "removed": {},
- "updated": "2026-12-22T16:17:20.723Z"
+ "updated": "2026-12-22T16:27:25.167Z"
 }
