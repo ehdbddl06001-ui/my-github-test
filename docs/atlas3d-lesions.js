@@ -1,7 +1,7 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/atlas/lesions.yaml + content/concepts · content/imaging  →  `python pipelines/export_atlas_lesions.py`로 재생성
 window.ATLAS3D_LESIONS = {
- "generated": "2026-12-22",
+ "generated": "2026-12-23",
  "categories": {
   "fracture": "골절",
   "dislocation": "탈구 · 아탈구",
@@ -3972,6 +3972,22 @@ window.ATLAS3D_LESIONS = {
     },
     {
      "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-1103.jpg",
+     "modality": "XR_MSK",
+     "title": "류마티스·근골격 — 갑자기 손목이 부은 노인",
+     "findings": "X선에서 월상골과 요골 사이 관절연골을 따라 가는 흰 선이 보인다(화살표) — 연골석회화증이다. 관절액의 약한 양성 복굴절 마름모 결정은 칼슘피로인산이다. 고령, 급성 질환 뒤에 온 손목 · 무릎의 급성 단관절염이라는 경과도 맞는다. 그람 염색이 음성이어도 배양 결과는 끝까지 확인한다.",
+     "look": [],
+     "answer": "칼슘피로인산 결정 관절염",
+     "caption": "왼쪽 손목 전후면 단순 X선, 노란 화살표는 원 그림의 것 — 출판된 증례 그림 (PMC Open Access Subset, CC BY — 크롭·보정 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
+     "conceptId": "",
+     "qid": "imaging-2026-1103",
+     "credit": "Pseudogout Masquerading as Septic Arthritis in a Patient With Rheumatoid Arthritis. Cureus. 2025 Sep 17;17(9):e92545. doi: 10.7759/cureus.92545 (CC BY) — Figure 1",
+     "license": "CC BY",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12535428/",
+     "auto": true
+    },
+    {
+     "kind": "imaging",
      "src": "assets/imaging/imaging-2026-1078.png",
      "modality": "XR_MSK",
      "title": "류마티스·근골격 — 석고붕대를 푼 뒤 손목에 만져지는 단단한 혹",
@@ -4000,22 +4016,6 @@ window.ATLAS3D_LESIONS = {
      "credit": "CBIS-DDSM, The Cancer Imaging Archive (CC BY 3.0) · P_00445 LEFT MLO",
      "license": "Creative Commons Attribution 3.0 Unported",
      "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.9590.100.1.2.276800539010332102615505729721912100322",
-     "auto": true
-    },
-    {
-     "kind": "imaging",
-     "src": "assets/imaging/imaging-2026-0966.png",
-     "modality": "XR_MSK",
-     "title": "류마티스·근골격 — 넘어진 고령 여성의 어깨 골절",
-     "findings": "X선에서 상완골 근위부 외과목 높이의 골절과 바깥아래로 떨어진 대결절 골편이 있고 상완골두는 관절와 안에 있다. 외과목 바로 뒤를 겨드랑신경이 뒤위팔휘돌이동맥과 함께 감싸고 돈다 — 그래서 가장 먼저 어깨 바깥쪽(삼각근 위, 「연대장 배지」 자리) 감각을 확인한다. 통증으로 삼각근 근력은 평가하기 어려워 감각이 먼저다.",
-     "look": [],
-     "answer": "어깨 바깥쪽 피부의 감각 저하",
-     "caption": "어깨 전후면 단순 X선, 원본 그대로 크기 조정만 (figshare, CC BY 4.0 — 크롭·보정 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
-     "conceptId": "",
-     "qid": "imaging-2026-0966",
-     "credit": "FracAtlas (figshare, CC BY 4.0)",
-     "license": "Creative Commons Attribution 4.0 International",
-     "url": "https://figshare.com/articles/dataset/The_dataset/22363012",
      "auto": true
     }
    ]
@@ -12136,6 +12136,22 @@ window.ATLAS3D_LESIONS = {
     },
     {
      "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-1110.png",
+     "modality": "CLINICAL_PHOTO",
+     "title": "신장·비뇨 — 다리 발진 한 달 뒤의 소변 이상",
+     "findings": "사진은 두 다리의 아래쪽으로 갈수록 빽빽한 자주색 솟은 반점(촉지 자반)이다. 혈소판이 정상이었고 복통과 관절염이 함께 있었으니 IgA 혈관염이다. 지금은 혈뇨에 콩팥증후군 범위의 단백뇨, 저알부민혈증, 고혈압, 크레아티닌 상승이 겹쳤다. 심한 콩팥염이므로 기다리지 않고 콩팥 생검으로 반월체 비율을 확인해 스테로이드 · 면역억제 치료를 정한다.",
+     "look": [],
+     "answer": "콩팥 생검",
+     "caption": "두 다리의 임상 사진 — 출판된 증례 그림 (PMC Open Access Subset, CC BY — 가장자리만 크롭, 보정 없음)",
+     "conceptId": "",
+     "qid": "imaging-2026-1110",
+     "credit": "Dexmethylphenidate-associated hemorrhagic bullous IgA vasculitis. JAAD Case Rep. 2026 Mar 13;71:239–40. doi: 10.1016/j.jdcr.2026.03.011 (CC BY) — Fig 1",
+     "license": "CC BY",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13136633/",
+     "auto": true
+    },
+    {
+     "kind": "imaging",
      "src": "assets/imaging/imaging-2026-0988.png",
      "modality": "CT",
      "title": "신장·비뇨 — 옆구리 통증과 혈뇨가 있는 고령 남성의 복부 CT",
@@ -12164,22 +12180,6 @@ window.ATLAS3D_LESIONS = {
      "credit": "The Cancer Imaging Archive (CC BY 3.0) · KiTS-00181",
      "license": "Creative Commons Attribution 3.0 Unported",
      "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.14519.5.2.1.6919.4624.334085256695258417181273489436",
-     "auto": true
-    },
-    {
-     "kind": "imaging",
-     "src": "assets/imaging/imaging-2026-0817.png",
-     "modality": "CT",
-     "title": "신장·비뇨 — 검진에서 발견된 큰 콩팥 종괴의 병기 검사",
-     "findings": "CT 에서 왼쪽 콩팥에서 바깥으로 자란 약 10 cm 의 불균질하게 조영 증강되는 고형 종괴가 있고 육안적 지방이 없다 — 혈관근지방종이 아닌 신세포암을 먼저 생각하며, 수술할 환자에게 생검은 필요 없다. 신세포암이 가장 흔히 전이하는 곳은 폐이므로 수술 전 병기 결정에 흉부 CT를 한다. 뼈 통증·ALP·칼슘이 정상이고 신경 증상이 없어 뼈스캔·뇌 MRI 는 필요 없다.",
-     "look": [],
-     "answer": "흉부 CT",
-     "caption": "조영증강 복부 CT, 동맥기 축상 단면 1장, 연부조직 창, 표준 표시 방향 (TCIA, CC BY 3.0 — 크롭·보정·분할 표시 없음)",
-     "conceptId": "",
-     "qid": "imaging-2026-0817",
-     "credit": "The Cancer Imaging Archive (CC BY 3.0) · KiTS-00025",
-     "license": "Creative Commons Attribution 3.0 Unported",
-     "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.14519.5.2.1.6919.4624.861198396301824930873153074749",
      "auto": true
     }
    ]
@@ -13120,6 +13120,14 @@ window.ATLAS3D_LESIONS = {
     "category": "lesion"
    }
   ],
+  "imaging-2026-1103": [
+   {
+    "id": "lesion.rheum.wrist-cppd-ra",
+    "scene": "o3d-hand",
+    "title": "손목 삼각섬유연골(TFCC) 석회화 · 류마티스 관절염 변형",
+    "category": "lesion"
+   }
+  ],
   "imaging-2026-1078": [
    {
     "id": "lesion.rheum.wrist-cppd-ra",
@@ -13139,14 +13147,6 @@ window.ATLAS3D_LESIONS = {
     "id": "lesion.gs.breast-lesions",
     "scene": "hra-breast",
     "title": "유방암 · 섬유샘종 · 관내유두종 · 미세석회 (US · MG · MRI)",
-    "category": "lesion"
-   }
-  ],
-  "imaging-2026-0966": [
-   {
-    "id": "lesion.rheum.wrist-cppd-ra",
-    "scene": "o3d-hand",
-    "title": "손목 삼각섬유연골(TFCC) 석회화 · 류마티스 관절염 변형",
     "category": "lesion"
    }
   ],
@@ -13880,6 +13880,14 @@ window.ATLAS3D_LESIONS = {
     "category": "lesion"
    }
   ],
+  "imaging-2026-1110": [
+   {
+    "id": "lesion.uro.kidney-rcc-trauma",
+    "scene": "zanat-abdomen",
+    "title": "신세포암(RCC) 극별 · 신정맥/IVC 혈전 TNM 3D & 복부대동맥류",
+    "category": "lesion"
+   }
+  ],
   "imaging-2026-0988": [
    {
     "id": "lesion.uro.kidney-rcc-trauma",
@@ -13889,14 +13897,6 @@ window.ATLAS3D_LESIONS = {
    }
   ],
   "imaging-2026-0918": [
-   {
-    "id": "lesion.uro.kidney-rcc-trauma",
-    "scene": "zanat-abdomen",
-    "title": "신세포암(RCC) 극별 · 신정맥/IVC 혈전 TNM 3D & 복부대동맥류",
-    "category": "lesion"
-   }
-  ],
-  "imaging-2026-0817": [
    {
     "id": "lesion.uro.kidney-rcc-trauma",
     "scene": "zanat-abdomen",
