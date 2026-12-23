@@ -2288,8 +2288,29 @@
    "date": "2026-12-23",
    "device": "pc-6cgqx4",
    "note": ""
+  },
+  "kmle-2026-2201": {
+   "id": "kmle-2026-2201",
+   "exam": "kmle",
+   "subject": "Pulmonology",
+   "step": "",
+   "type": "Two Weeks of Ongoing Evening Fever and New Blood in Foul Sputum on Intravenous Antibiotics for a Right Lower Lung Cavity in a Heavy Drinker in His Late Fifties",
+   "style": "",
+   "modality": "",
+   "question": "다음으로 시행할 검사로 가장 적절한 것은?",
+   "chosen": 1,
+   "chosenText": "혈청 아스페르길루스 갈락토만난",
+   "answer": 4,
+   "answerText": "흉부 CT",
+   "coreNote": "",
+   "differ": "",
+   "decision": "흡인성 폐농양이 적절한 항생제 2주에도 호전되지 않고 객혈이 새로 생겼다. 흡연·체중 감소가 있어 폐색성 종양·농흉 같은 원인과 합병증을 흉부 CT로 먼저 본다. 구강 균이 섞인 객담은 원인균을 알려 주지 못한다.",
+   "source": "KMLE 2026 / Claude",
+   "date": "2026-12-23",
+   "device": "pc-6cgqx4",
+   "note": ""
   }
  },
  "removed": {},
- "updated": "2026-12-23T01:25:45.311Z"
+ "updated": "2026-12-23T01:40:09.865Z"
 }
