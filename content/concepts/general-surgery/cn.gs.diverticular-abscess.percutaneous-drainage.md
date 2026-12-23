@@ -3,8 +3,9 @@ id: cn.gs.diverticular-abscess.percutaneous-drainage
 type: concept
 topic: Gastroenterology
 see_also: [General Surgery]
+roots: [cn.pharm.drug-distribution.barrier-site-penetration]   # 농양은 약이 잘 닿지 않는 자리 — 배농이 필요한 까닭(해리슨 149장 p.1168)
 date: 2026-09-25
-updated: 2026-12-11
+updated: 2026-12-23
 version: 3
 outline: h328            # 기본틀 슬롯(content/outline/subjects.yaml) — 해리슨 328장 Diverticular Disease
 confidence: medium

@@ -532,6 +532,13 @@ window.MEDKOS_RELATED = {
     "term": "nausea and vomiting"
    }
   ],
+  "cn.gi.ulcerative-colitis.mild-5asa": [
+   {
+    "id": "paper-2026-0458",
+    "how": "t",
+    "term": "ulcerative colitis"
+   }
+  ],
   "cn.gs.abdominal-aortic-aneurysm.repair-threshold": [
    {
     "id": "paper-2026-0676",
@@ -781,6 +788,13 @@ window.MEDKOS_RELATED = {
     "term": "digoxin"
    }
   ],
+  "cn.physio.aldosterone.enac-romk-distal-nephron": [
+   {
+    "id": "paper-2026-0147",
+    "how": "t",
+    "term": "aldosterone"
+   }
+  ],
   "cn.physio.hypoxemia.shunt-oxygen-unresponsive": [
    {
     "id": "paper-2026-0716",
@@ -833,6 +847,13 @@ window.MEDKOS_RELATED = {
     "id": "paper-2026-0471",
     "how": "a",
     "term": "ptsd"
+   }
+  ],
+  "cn.pulm.asthma-exacerbation.iv-magnesium": [
+   {
+    "id": "paper-2026-0497",
+    "how": "t",
+    "term": "asthma exacerbation"
    }
   ],
   "cn.pulm.hypoxemia.hypoventilation-normal-aa-gradient": [
@@ -1054,6 +1075,14 @@ window.MEDKOS_RELATED = {
    "d": "2026-08-03",
    "c": [
     "cn.cardio.cardiac-mri-lge.pattern-etiology"
+   ]
+  },
+  "paper-2026-0147": {
+   "t": "Renin-Angiotensin-Aldosterone System Inhibition in Pediatric Chronic Kidney Disease",
+   "j": "JAMA pediatrics",
+   "d": "2026-08-03",
+   "c": [
+    "cn.physio.aldosterone.enac-romk-distal-nephron"
    ]
   },
   "paper-2026-0174": {
@@ -1542,7 +1571,8 @@ window.MEDKOS_RELATED = {
    "j": "Alimentary pharmacology & therapeutics",
    "d": "2026-08-20",
    "c": [
-    "cn.gi.crohn-disease.distribution-histology-diagnosis"
+    "cn.gi.crohn-disease.distribution-histology-diagnosis",
+    "cn.gi.ulcerative-colitis.mild-5asa"
    ]
   },
   "paper-2026-0461": {
@@ -1583,6 +1613,14 @@ window.MEDKOS_RELATED = {
    "d": "2026-08-26",
    "c": [
     "cn.cardio.nyha-class.functional-assessment"
+   ]
+  },
+  "paper-2026-0497": {
+   "t": "Bilevel Positive Airway Pressure and Continuous Albuterol for Pediatric Asthma Exacerbations: A Randomized Clinical Trial",
+   "j": "JAMA network open",
+   "d": "2026-08-03",
+   "c": [
+    "cn.pulm.asthma-exacerbation.iv-magnesium"
    ]
   },
   "paper-2026-0504": {
@@ -2054,6 +2092,7 @@ window.MEDKOS_RELATED = {
   "cn.gi.dysphagia.localize-first-test": "연하곤란 — 위치를 먼저 가르고 식도형은 내시경",
   "cn.gi.h-pylori.eradication-test-of-cure": "헬리코박터 — 제균 확인은 언제, 무엇으로",
   "cn.gi.nausea-vomiting.antiemetic-by-pathway": "구역·구토 — 자극 경로에 맞춰 항구토제를 고른다",
+  "cn.gi.ulcerative-colitis.mild-5asa": "궤양대장염 — 경증이면 메살라진부터",
   "cn.gs.abdominal-aortic-aneurysm.repair-threshold": "복부대동맥류 — 무증상은 지름·성별, 증상은 크기 무관",
   "cn.gs.acute-abdomen.orderly-approach-analgesia-ct": "급성 복통 — 대량 출혈만 바로 수술, 나머진 순서대로",
   "cn.gs.acute-cholecystitis.grade2-early-lc": "급성 담석 담낭염 — 등급과 수술 위험이 처치를 정한다",
@@ -2076,6 +2115,7 @@ window.MEDKOS_RELATED = {
   "cn.path.dic.thrombin-consumption": "파종혈관내응고 — 트롬빈이 넘쳐 응고 재료가 바닥난다",
   "cn.path.virchow-triad.renal-vein-thrombosis": "정맥 혈전의 세 갈래 — 신증후군은 과응고 쪽이다",
   "cn.pharm.digoxin.na-k-atpase-inhibition": "디곡신 — Na⁺/K⁺-ATPase 를 막아 수축·전도·칼륨이 바뀐다",
+  "cn.physio.aldosterone.enac-romk-distal-nephron": "알도스테론 — 나트륨을 들이고 칼륨과 산을 내보낸다",
   "cn.physio.hypoxemia.shunt-oxygen-unresponsive": "저산소혈증 기전 — 산소에 안 오르면 션트",
   "cn.physio.insulin-secretion.c-peptide-cosecretion": "인슐린 분비 — 프로인슐린이 잘려 C 펩티드와 함께 나온다",
   "cn.physio.right-ventricle.afterload-interdependence": "우심실 후부하 — 늘어난 우심실이 좌심실을 누른다",
@@ -2083,6 +2123,7 @@ window.MEDKOS_RELATED = {
   "cn.prev.occupational-disease.exposure-to-disease-matching": "직업성 질환 — 노출 물질과 소견을 짝짓는다",
   "cn.psy.delirium.diagnosis": "섬망 — 갑자기 · 오르내리고 · 주의를 못 붙든다",
   "cn.psy.ptsd.duration-vs-acute-stress": "외상후스트레스장애 — 같은 증상군을 「한 달」로 가른다",
+  "cn.pulm.asthma-exacerbation.iv-magnesium": "천식 악화 — 첫 1시간에 안 들으면 마그네슘",
   "cn.pulm.hypoxemia.hypoventilation-normal-aa-gradient": "저산소혈증 — 폐포-동맥 차가 정상이면 저환기다",
   "cn.pulm.pulmonary-embolism.high-risk-reperfusion": "고위험 폐색전증 — 쇼크면 금기 확인 뒤 전신 혈전용해",
   "cn.pulm.pulmonary-embolism.intermediate-high-risk-management": "중간-고위험 폐색전증 — 항응고·감시가 먼저, 혈전용해는 붕괴 때",
