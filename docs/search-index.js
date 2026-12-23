@@ -5,12 +5,12 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5227,
+  "total": 5236,
   "byType": {
    "usmle": 372,
+   "imaging": 1122,
    "paper": 1115,
    "kmle": 2192,
-   "imaging": 1113,
    "concept": 329,
    "structbio": 11,
    "reasoning": 4,
@@ -23,7 +23,7 @@ window.MEDKOS_INDEX = {
    "Nephrology": 307,
    "Infectious Disease": 280,
    "Pediatrics": 277,
-   "순환기": 224,
+   "순환기": 227,
    "Obstetrics & Gynecology": 201,
    "Neurology": 175,
    "Pathology": 174,
@@ -39,19 +39,19 @@ window.MEDKOS_INDEX = {
    "Dermatology": 139,
    "Hematology": 138,
    "Ophthalmology": 136,
-   "산부인과": 124,
+   "산부인과": 125,
    "Laboratory Medicine": 117,
    "호흡기": 73,
    "소화기": 66,
    "소아과": 57,
    "Physiology": 51,
-   "감염": 50,
+   "감염": 51,
    "AI 기초": 48,
    "응급·중환자": 48,
    "혈액·종양": 48,
-   "신경": 46,
-   "신장·비뇨기": 46,
-   "내분비": 45,
+   "신경": 47,
+   "신장·비뇨기": 47,
+   "내분비": 46,
    "외과": 44,
    "피부과": 43,
    "Pharmacology": 40,
@@ -64,7 +64,7 @@ window.MEDKOS_INDEX = {
    "Internal Medicine": 27,
    "Structural Biology": 23,
    "안과": 23,
-   "약리": 22,
+   "약리": 23,
    "유전체학": 22,
    "이비인후과": 22,
    "Medical Law": 20,
@@ -92,11 +92,11 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3651,
+   "high": 3660,
    "medium": 1572,
    "low": 4
   },
-  "tagCount": 5874
+  "tagCount": 5875
  },
  "docs": [
   {
@@ -230,6 +230,195 @@ window.MEDKOS_INDEX = {
    "path": "content/usmle/usmle-2026-0381.md",
    "snippet": "An 8 month old girl is brought to the physician because of a 4 month history of loss of head control and episodes in which her eyes deviate upward for several minutes while she remains awake. A newborn screening test showed an increased blo",
    "text": "Biochemistry A Floppy Trunk, Stiff Limbs and Spells of Upward Eye Deviation in an 8-Month-Old Girl Who Has Followed a Special Diet Since Her Newborn Screen tetrahydrobiopterin hyperphenylalaninemia tyrosine-hydroxylase neurotransmitter newborn-screening USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 431장 Inherited Disorders of Amino Acid Metabolism in Adults) An 8 month old girl is brought to the physician because of a 4 month history of loss of head control and episodes in which her eyes deviate upward for several minutes while she remains awake. A newborn screening test showed an increased blood phenylalanine concentration, and a phenylalanine restricted formula was started when she was 9 days old. Her parents keep careful feeding records, and monthly phenylalanine concentrations have been within the treatment goal since then. She was born at term after an uncomplicated pregnancy; her parents are first cousins. Her vital signs are shown. Her hair and skin color are similar to those of her parents. She drools continuously. There is marked hypotonia of the trunk and increased tone in all four limbs, and she makes few spontaneous movements. The liver and spleen are not enlarged, and the lenses are clear. Laboratory studies are shown. The defect responsible for this patient's condition most likely also directly impairs the activity of which of the following enzymes? A. Dopamine β hydroxylase B. Cystathionine β synthase C. Tyrosine hydroxylase D. Aromatic L amino acid decarboxylase E. Homogentisate 1,2 dioxygenase 식이로 phenylalanine 이 목표 안에 잘 유지되는데도 몸통 근긴장저하 · 사지 긴장 증가 · 안구 상전 발작 · 침흘림이 진행하고, CSF 의 HVA(도파민 대사물)와 5 HIAA(세로토닌 대사물)가 모두 낮다. Phenylalanine hydroxylase 자체의 결함(고전적 PKU)이 아니라 그 보조인자 tetrahydrobiopterin(BH4) 의 합성 · 재생 결함이다. BH4 는 phenylalanine · tyrosine · tryptophan hydroxylase 가 함께 쓰므로 L DOPA 와 5 hydroxytryptophan 합성이 막힌다. 도파민이 줄어 prolactin 억제가 풀린다. 치료에는 식이 제한만으로 부족해 L DOPA/carbidopa 와 5 hydroxytryptophan 보충이 필요하다."
+  },
+  {
+   "id": "imaging-2026-1123",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-24",
+   "hash": "4e2e0035",
+   "topic": "순환기",
+   "subtopic": "ECG reading — an extra deflection in the right chest leads",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261223T202157Z_일일심전도_2026-12-24_3units_3q_59d54424",
+   "confidence": "high",
+   "date": "2026-12-24",
+   "path": "content/imaging/2026/imaging-2026-1123.md",
+   "snippet": "A 54 year old woman comes to the physician for evaluation before joining a hiking club. She feels well and has had no syncope, palpitations, chest pain, or shortness of breath. She is worried because a coworker was recently told that a hear",
+   "text": "순환기 ECG reading — an extra deflection in the right chest leads opendata usmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261223T202157Z_일일심전도_2026-12-24_3units_3q_59d54424 A 54 year old woman comes to the physician for evaluation before joining a hiking club. She feels well and has had no syncope, palpitations, chest pain, or shortness of breath. She is worried because a coworker was recently told that a heart tracing showed a risk of sudden death. She takes no medications, and there is no family history of sudden death. Pulse is 75/min and regular, respirations are 14/min, and blood pressure is 124/76 mm Hg. The second heart sound splits during inspiration and becomes single during expiration. There are no murmurs. Serum electrolyte concentrations are within the reference ranges. A 12 lead ECG is shown. Which of the following is the most likely interpretation of the ECG? A. Incomplete right bundle branch block B. Complete right bundle branch block C. Type 1 Brugada pattern D. Ventricular preexcitation E. Posterior myocardial infarction"
+  },
+  {
+   "id": "imaging-2026-1122",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-24",
+   "hash": "8d6acc1d",
+   "topic": "순환기",
+   "subtopic": "심전도와 처치 — 채혈하다 쓰러진 남성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261223T202157Z_일일심전도_2026-12-24_3units_3q_59d54424",
+   "confidence": "high",
+   "date": "2026-12-24",
+   "path": "content/imaging/2026/imaging-2026-1122.md",
+   "snippet": "32세 남자가 건강검진에서 채혈을 하다 쓰러져 응급실에 왔다. 앉아서 피를 뽑는 동안 속이 메스껍고 식은땀이 나며 눈앞이 흐려진 뒤 약 20초 동안 의식을 잃었다. 깨어난 뒤 곧바로 대화할 수 있었다. 두 해 전에도 주사를 맞다가 같은 일이 있었다. 운동 중 실신이나 두근거림은 없고, 가족 중 젊어서 갑자기 죽은 사람도 없다. 먹는 약은 없다. 혈압은 누워서 122/74 mmHg, 서서 3분 뒤 118/76 mmHg 이고 맥박",
+   "text": "순환기 심전도와 처치 — 채혈하다 쓰러진 남성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261223T202157Z_일일심전도_2026-12-24_3units_3q_59d54424 32세 남자가 건강검진에서 채혈을 하다 쓰러져 응급실에 왔다. 앉아서 피를 뽑는 동안 속이 메스껍고 식은땀이 나며 눈앞이 흐려진 뒤 약 20초 동안 의식을 잃었다. 깨어난 뒤 곧바로 대화할 수 있었다. 두 해 전에도 주사를 맞다가 같은 일이 있었다. 운동 중 실신이나 두근거림은 없고, 가족 중 젊어서 갑자기 죽은 사람도 없다. 먹는 약은 없다. 혈압은 누워서 122/74 mmHg, 서서 3분 뒤 118/76 mmHg 이고 맥박은 58회/분이다. 심잡음과 신경학적 이상은 없다. 혈당은 정상이다. 12유도 심전도는 그림과 같다. 가장 적절한 처치는? A. 베타차단제 투여 B. 신체 대항 동작 교육 C. 24시간 심전도 감시 D. 심장 전기생리검사 E. 뇌 자기공명영상"
+  },
+  {
+   "id": "imaging-2026-1121",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-24",
+   "hash": "92702d2a",
+   "topic": "순환기",
+   "subtopic": "심전도 판독 — 고혈압이 오래된 여성의 정기 진료",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261223T202157Z_일일심전도_2026-12-24_3units_3q_59d54424",
+   "confidence": "high",
+   "date": "2026-12-24",
+   "path": "content/imaging/2026/imaging-2026-1121.md",
+   "snippet": "54세 여자가 고혈압 정기 진료를 받으러 왔다. 10년 전부터 약을 먹었으나 자주 걸렀다. 최근 두 달 동안 계단을 두 층 오르면 숨이 찼고 쉬면 나아졌다. 가슴 통증이나 실신은 없다. 담배는 피우지 않는다. 혈압 152/94 mmHg, 맥박 98회/분, 호흡 16회/분, 산소포화도 98 % 이다. 맥박은 규칙적이다. 폐음은 깨끗하고 심잡음은 없으며 다리 부종도 없다. 혈색소와 갑상선 기능은 정상이다. 12유도 심전도는 그림과",
+   "text": "순환기 심전도 판독 — 고혈압이 오래된 여성의 정기 진료 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261223T202157Z_일일심전도_2026-12-24_3units_3q_59d54424 54세 여자가 고혈압 정기 진료를 받으러 왔다. 10년 전부터 약을 먹었으나 자주 걸렀다. 최근 두 달 동안 계단을 두 층 오르면 숨이 찼고 쉬면 나아졌다. 가슴 통증이나 실신은 없다. 담배는 피우지 않는다. 혈압 152/94 mmHg, 맥박 98회/분, 호흡 16회/분, 산소포화도 98 % 이다. 맥박은 규칙적이다. 폐음은 깨끗하고 심잡음은 없으며 다리 부종도 없다. 혈색소와 갑상선 기능은 정상이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 우심실 비대 B. 심방세동 C. 좌심방 확장 D. 우심방 확장 E. 좌심실 비대"
+  },
+  {
+   "id": "imaging-2026-1120",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-24",
+   "hash": "8ba7af89",
+   "topic": "산부인과",
+   "subtopic": "Gynecology — a stained section of the fallopian tube",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "histology_ihc",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261223T202225Z_일일영상_2026-12-24_6units_6q_dc53b63c",
+   "confidence": "high",
+   "date": "2026-12-24",
+   "path": "content/imaging/2026/imaging-2026-1120.md",
+   "snippet": "A 26 year old woman undergoes right salpingectomy for a ruptured ectopic pregnancy. She had one previous episode of pelvic inflammatory disease. Her menses began at the age of 13 years and have been regular. At operation, the uterus, both o",
+   "text": "산부인과 Gynecology — a stained section of the fallopian tube opendata usmle_style histology_ihc image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261223T202225Z_일일영상_2026-12-24_6units_6q_dc53b63c A 26 year old woman undergoes right salpingectomy for a ruptured ectopic pregnancy. She had one previous episode of pelvic inflammatory disease. Her menses began at the age of 13 years and have been regular. At operation, the uterus, both ovaries, and the left fallopian tube appear normal. She recovers without complications. As part of a research protocol, a section from an uninvolved part of the fallopian tube is stained by immunohistochemistry for a transcription factor that is expressed during development of the urogenital tract. A photomicrograph is shown; positive nuclei are brown. Which of the following embryologic structures is the most likely origin of the stained cells? A. Paramesonephric duct B. Mesonephric duct C. Urogenital sinus D. Primordial germ cells E. Genital tubercle"
+  },
+  {
+   "id": "imaging-2026-1119",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-24",
+   "hash": "b8befcfc",
+   "topic": "감염",
+   "subtopic": "Infectious disease — fever after a visit to relatives",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "blood_smear",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261223T202225Z_일일영상_2026-12-24_6units_6q_dc53b63c",
+   "confidence": "high",
+   "date": "2026-12-24",
+   "path": "content/imaging/2026/imaging-2026-1119.md",
+   "snippet": "A 34 year old man is brought to the emergency department because of a 4 day history of fever, chills, and headache. Eight days ago, he returned from a 3 week trip to visit relatives in a region where several species of malaria are transmitt",
+   "text": "감염 Infectious disease — fever after a visit to relatives opendata usmle_style blood_smear image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261223T202225Z_일일영상_2026-12-24_6units_6q_dc53b63c A 34 year old man is brought to the emergency department because of a 4 day history of fever, chills, and headache. Eight days ago, he returned from a 3 week trip to visit relatives in a region where several species of malaria are transmitted. He took no preventive medication. He is drowsy but follows commands. Temperature is 39.8°C (103.6°F), pulse is 122/min, respirations are 24/min, and blood pressure is 102/60 mm Hg. Examination shows scleral icterus and a palpable spleen tip. Hemoglobin concentration is 9.1 g/dL, and platelet count is 48,000/mm³. A photomicrograph of a thin peripheral blood smear is shown. Which of the following properties of the infecting organism is the most likely explanation for the proportion of red cells that are infected? A. Reactivation of dormant liver forms B. Sexual reproduction in human blood C. Invasion of red cells of all ages D. Invasion of reticulocytes only E. Invasion of senescent red cells only"
+  },
+  {
+   "id": "imaging-2026-1118",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-24",
+   "hash": "4d940fc6",
+   "topic": "신경",
+   "subtopic": "Neurology — sudden trouble at the breakfast table",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "mr",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261223T202225Z_일일영상_2026-12-24_6units_6q_dc53b63c",
+   "confidence": "high",
+   "date": "2026-12-24",
+   "path": "content/imaging/2026/imaging-2026-1118.md",
+   "snippet": "A 68 year old right handed man is brought to the emergency department 3 hours after the sudden onset of a neurologic problem while he was eating breakfast with his wife. He has atrial fibrillation and stopped taking his anticoagulant 1 mont",
+   "text": "신경 Neurology — sudden trouble at the breakfast table opendata usmle_style mr image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261223T202225Z_일일영상_2026-12-24_6units_6q_dc53b63c A 68 year old right handed man is brought to the emergency department 3 hours after the sudden onset of a neurologic problem while he was eating breakfast with his wife. He has atrial fibrillation and stopped taking his anticoagulant 1 month ago. He is awake and appears frustrated. Pulse is 88/min and irregular, and blood pressure is 158/86 mm Hg. Serum glucose is 112 mg/dL. Visual fields are full. There is mild drooping of the right lower face; strength in the arms and legs is normal. Diffusion weighted MRI of the brain with the corresponding ADC map is shown. Which of the following findings is most likely on examination of this patient's language? A. Isolated impairment of repetition B. Impaired reading with preserved writing C. Flat intonation with normal grammar D. Effortful speech with good comprehension E. Fluent speech with poor comprehension"
+  },
+  {
+   "id": "imaging-2026-1117",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-24",
+   "hash": "a21f5efc",
+   "topic": "내분비",
+   "subtopic": "Endocrinology — a lump at the back of the tongue",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "nm",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261223T202225Z_일일영상_2026-12-24_6units_6q_dc53b63c",
+   "confidence": "high",
+   "date": "2026-12-24",
+   "path": "content/imaging/2026/imaging-2026-1117.md",
+   "snippet": "A 59 year old man comes to the physician because of a 6 month history of a feeling of a lump in his throat when he swallows. He has also had fatigue and constipation. He has had no difficulty breathing, bleeding, voice change, or weight los",
+   "text": "내분비 Endocrinology — a lump at the back of the tongue opendata usmle_style nm image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261223T202225Z_일일영상_2026-12-24_6units_6q_dc53b63c A 59 year old man comes to the physician because of a 6 month history of a feeling of a lump in his throat when he swallows. He has also had fatigue and constipation. He has had no difficulty breathing, bleeding, voice change, or weight loss. He has never had neck surgery or radiation. Pulse is 58/min, and respirations are 14/min. No thyroid gland is palpable in the neck. Flexible laryngoscopy shows a smooth, pink, 2 cm midline mass at the base of the tongue with intact mucosa; the airway is widely open. Serum thyroid stimulating hormone concentration is 14 μU/mL (N=0.5–5.0), and free thyroxine concentration is 0.7 ng/dL (N=0.9–1.7). A thyroid scan is shown. Which of the following is the most appropriate next step in management? A. Sistrunk procedure B. Levothyroxine therapy C. Surgical excision D. Radioactive iodine ablation E. Methimazole therapy"
+  },
+  {
+   "id": "imaging-2026-1116",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-24",
+   "hash": "fded8490",
+   "topic": "신장·비뇨기",
+   "subtopic": "Urology — an incidental finding on abdominal CT",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ct",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261223T202225Z_일일영상_2026-12-24_6units_6q_dc53b63c",
+   "confidence": "high",
+   "date": "2026-12-24",
+   "path": "content/imaging/2026/imaging-2026-1116.md",
+   "snippet": "A 60 year old man comes to the physician to discuss a finding on an abdominal CT scan done 1 week ago after a minor car collision. He has no pain, hematuria, or weight loss. He has hypertension treated with amlodipine and chronic kidney dis",
+   "text": "신장·비뇨기 Urology — an incidental finding on abdominal CT opendata usmle_style ct image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261223T202225Z_일일영상_2026-12-24_6units_6q_dc53b63c A 60 year old man comes to the physician to discuss a finding on an abdominal CT scan done 1 week ago after a minor car collision. He has no pain, hematuria, or weight loss. He has hypertension treated with amlodipine and chronic kidney disease. BMI is 33 kg/m², and blood pressure is 134/80 mm Hg. Abdominal examination shows no masses. Serum creatinine is 1.6 mg/dL, unchanged for 2 years, and estimated GFR is 48 mL/min/1.73 m². Urinalysis shows no blood. The contrast enhanced CT scan of the abdomen is shown; the lesion measures about 4 cm, contains no macroscopic fat, and does not extend into the renal vein. There are no enlarged lymph nodes, and CT of the chest is normal. He is otherwise fit for surgery. Which of the following is the most appropriate next step in management? A. Partial nephrectomy B. Radical nephrectomy C. Pembrolizumab therapy D. Percutaneous drainage E. Bosniak follow up imaging"
+  },
+  {
+   "id": "imaging-2026-1115",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-24",
+   "hash": "6301c0b7",
+   "topic": "약리",
+   "subtopic": "Pharmacology — a blistering rash after a second mood stabilizer",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "histology_he",
+    "image_half"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261223T202225Z_일일영상_2026-12-24_6units_6q_dc53b63c",
+   "confidence": "high",
+   "date": "2026-12-24",
+   "path": "content/imaging/2026/imaging-2026-1115.md",
+   "snippet": "A 30 year old man is brought to the emergency department because of a 2 day history of fever, painful skin, and blisters. He has bipolar disorder and has taken valproate for 3 years. Three weeks ago, lamotrigine was added at the full starti",
+   "text": "약리 Pharmacology — a blistering rash after a second mood stabilizer opendata usmle_style histology_he image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261223T202225Z_일일영상_2026-12-24_6units_6q_dc53b63c A 30 year old man is brought to the emergency department because of a 2 day history of fever, painful skin, and blisters. He has bipolar disorder and has taken valproate for 3 years. Three weeks ago, lamotrigine was added at the full starting dose used for patients who take no other medications. Temperature is 38.9°C (102°F), pulse is 118/min, and blood pressure is 106/64 mm Hg. Examination shows dusky macules and flaccid blisters over 40% of the body surface; light lateral pressure on the skin causes it to peel. There are erosions of the lips and conjunctivae. A photomicrograph of a skin biopsy specimen is shown. Which of the following drug interactions most likely contributed to this patient's condition? A. Displacement from albumin B. Induction of cytochrome P450 3A4 C. Inhibition of cytochrome P450 2D6 D. Inhibition of renal tubular secretion E. Inhibition of glucuronidation"
   },
   {
    "id": "paper-2026-1115",
