@@ -5,13 +5,13 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5208,
+  "total": 5213,
   "byType": {
+   "paper": 1115,
    "kmle": 2192,
    "imaging": 1113,
    "concept": 321,
    "usmle": 366,
-   "paper": 1110,
    "structbio": 11,
    "reasoning": 4,
    "ailab": 66,
@@ -19,15 +19,15 @@ window.MEDKOS_INDEX = {
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 411,
-   "Nephrology": 306,
+   "Cardiology": 412,
+   "Nephrology": 307,
    "Infectious Disease": 279,
-   "Pediatrics": 274,
+   "Pediatrics": 275,
    "순환기": 224,
    "Obstetrics & Gynecology": 200,
    "Neurology": 174,
+   "Pathology": 173,
    "Psychiatry": 173,
-   "Pathology": 172,
    "Rheumatology": 158,
    "Endocrinology": 151,
    "General Surgery": 148,
@@ -62,8 +62,8 @@ window.MEDKOS_INDEX = {
    "근골격·류마티스": 30,
    "예방의학·역학": 28,
    "Internal Medicine": 26,
+   "Structural Biology": 23,
    "안과": 23,
-   "Structural Biology": 22,
    "약리": 22,
    "유전체학": 22,
    "이비인후과": 22,
@@ -92,13 +92,108 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
+   "medium": 1564,
    "high": 3645,
-   "medium": 1559,
    "low": 4
   },
   "tagCount": 5859
  },
  "docs": [
+  {
+   "id": "paper-2026-1115",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-23",
+   "hash": "3b81cf86",
+   "topic": "Structural Biology",
+   "subtopic": "Borrelia burgdorferi bb0164 encodes a Na+/Ca2+ antiporter homolog with a novel role in Mn2+ homeostasis and infectivity",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / PLoS pathogens",
+   "confidence": "medium",
+   "date": "2026-12-23",
+   "path": "content/papers/2026/2026-12-23_paper-2026-1115_borrelia_burgdorferi_bb0164_encodes_a_na_ca2_antiporter_homo.md",
+   "snippet": "Title Borrelia burgdorferi bb0164 encodes a Na+/Ca2+ antiporter homolog with a novel role in Mn2+ homeostasis and infectivity Authors Gafford Gaby David, Stone Brandee L, Ante Vanessa M, Green Savana M, Coleman Kennedy L, Reeves Madeline D,",
+   "text": "Structural Biology Borrelia burgdorferi bb0164 encodes a Na+/Ca2+ antiporter homolog with a novel role in Mn2+ homeostasis and infectivity scraped pubmed PubMed / PLoS pathogens Title Borrelia burgdorferi bb0164 encodes a Na+/Ca2+ antiporter homolog with a novel role in Mn2+ homeostasis and infectivity Authors Gafford Gaby David, Stone Brandee L, Ante Vanessa M, Green Savana M, Coleman Kennedy L, Reeves Madeline D, Rosche Kristin L, Shaw Dana K, et al. Journal / DOI PLoS pathogens · DOI: 10.1371/journal.ppat.1014385 · PMID: 43227235 https://pubmed.ncbi.nlm.nih.gov/43227235/ Abstract Borrelia burgdorferi, the Lyme disease causative agent, relies on trace metals for motility, growth, and virulence in the absence of metal transport homologues encoded in the genome. Previous studies characterized borrelial metal transporter (bmtA) as a manganese (Mn) transporter and speculated that it is the sole Mn transporter. An oxidative stress transposon library screen identified bb0164, annotated as a calcium/sodium antiporter, as having a putative metal binding domain. The transposon mutant lost the ability to internalize Mn suggesting B. burgdorferi is using a non canonical protein for metal transport. In this study, a bb0164 deletion and complement were generated in B. burgdorferi 5A4 NP1 to evaluate for trace metal transport, virulence regulation, resistance to oxidative stress, and infectivity. Our data demonstrated that the loss of bb0164 resulted in a significant reduction in internalized Mn, increased sensitivity to oxidative stress, dysregulation of the BosR RpoS virulence pathway, and a loss of infectivity in mice. The loss of bb0164 resulted in elevated rpoS, ospC, and dbpA expression and production, while bosR was not altered transcriptionally or post transcriptionally. B. burgdorferi grown in chelated complete BSK II media showed a similar sensitivity to oxidative stress and virulence dysregulation as the bb0164 mutant. These phenotypes were rescued by exogenous Mn and Zn without influencing the expression levels of bb0164 or bmtA. AlphaFold models of BB0164 were structurally divergent from the canonical bacterial Mn transporter, Bacillus subtilis MntH and B. burgdorferi BmtA, but shared high similarity with a calcium/cation antiporter superfamily member. Together, this study evaluated the contribution of BB0164 to intracellular Mn levels in B. burgdorferi and mammalian infectivity. BB0164 likely supports metal homeostasis along with bmtA. More broadly, B. burgdorferi uses unique and uncharacterized mechanisms for metal homeostasis that supports physiology and pathogenesis of the spirochete during mammalian infection. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1114",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-23",
+   "hash": "d7aabb56",
+   "topic": "Pediatrics",
+   "subtopic": "A family-school-community-hospital closed-loop intervention for childhood caries management: a cluster-randomized controlled trial",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / BMC oral health",
+   "confidence": "medium",
+   "date": "2026-12-23",
+   "path": "content/papers/2026/2026-12-23_paper-2026-1114_a_family_school_community_hospital_closed_loop_intervention_.md",
+   "snippet": "Title A family school community hospital closed loop intervention for childhood caries management: a cluster randomized controlled trial Authors Zhang Limin, Hong Wenwei, Liu Liuhui, Su Duyao, Wang Xun, Jiang Hong, Song Liang Journal / DOI ",
+   "text": "Pediatrics A family-school-community-hospital closed-loop intervention for childhood caries management: a cluster-randomized controlled trial scraped pubmed PubMed / BMC oral health Title A family school community hospital closed loop intervention for childhood caries management: a cluster randomized controlled trial Authors Zhang Limin, Hong Wenwei, Liu Liuhui, Su Duyao, Wang Xun, Jiang Hong, Song Liang Journal / DOI BMC oral health · DOI: 10.1186/s12903 026 09991 z · PMID: 43224322 https://pubmed.ncbi.nlm.nih.gov/43224322/ Abstract BACKGROUND: Childhood dental caries remains common, and children identified through school screening may not subsequently receive dental care. This study evaluated a digitally enabled family school community hospital (FSCH) intervention designed to link school based screening with referral, follow up, and family support. METHODS: This cluster randomized controlled trial was conducted in four primary schools in Shanghai, China. Schools were randomized before participant recruitment. Of 610 children assessed for eligibility, 576 were enrolled and 528 were included in the complete case analysis at 12 months. Children in the intervention group received routine school screening together with structured referral, community follow up, appointment support, verification of dental attendance and treatment, feedback to schools and families, oral health education, and WeChat supported home care supervision. The control group received routine school based screening. The primary outcome was dental service utilization during the 12 month follow up. Secondary outcomes included oral health behaviors, dietary habits, clinical indicators, and parental oral health knowledge and attitudes. Outcomes were analyzed using generalized linear or linear mixed effects models with school included as a random intercept. RESULTS: Dental service utilization increased from 61.7% to 90.2% in the intervention group, compared with a decrease from 63.3% to 59.8% in the control group. The group × time interaction was significant (OR = 6.39; 95% CI: 3.55 11.52; P < 0.001). Effects on secondary outcomes were less consistent. Significant group × time interactions were observed for five of eight oral health behaviors and two of five dietary indicators. The intervention group also showed a greater reduction in decayed teeth count (β = 1.40; 95% CI: 1.72 to 1.08; P < 0.001) and a greater increase in filled teeth count (β = 1.14; 95% CI: 0.76 1.53; P < 0.001), whereas the group × time interaction was not significant for the combined caries experience count. Parental oral health knowledge and attitudes improved, with a significant interaction for the total score (β = 3.56; 95% CI: 3.17 3.95; P < 0.001). CONCLUSION: The FSCH intervention was associated with substantially greater dental service utilization over 12 months, together with improvements in selected behavioral, parental, and clinical outcomes. The reduction in decayed teeth accompanied by an increase in filled teeth, without a significant change in the combined caries experience count, suggests improved management of existing caries rather than prevention of new disease. TRIAL REGISTRATION: Chinese Clinical Trial Registry, ChiCTR2600116048 registered January 5, 2026. Retrospectively registered. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1113",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-23",
+   "hash": "5c9f809e",
+   "topic": "Pathology",
+   "subtopic": "A Comprehensive Benchmark of Foundation Models Fine-Tuning for Cytological Image Classification",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / IEEE transactions on bio-medical engineering",
+   "confidence": "medium",
+   "date": "2026-12-23",
+   "path": "content/papers/2026/2026-12-23_paper-2026-1113_a_comprehensive_benchmark_of_foundation_models_fine_tuning_f.md",
+   "snippet": "Title A Comprehensive Benchmark of Foundation Models Fine Tuning for Cytological Image Classification Authors Dausort Manon, Zanella Maxime, Khoury Karim El, Macq Benoit Journal / DOI IEEE transactions on bio medical engineering · DOI: 10.1",
+   "text": "Pathology A Comprehensive Benchmark of Foundation Models Fine-Tuning for Cytological Image Classification scraped pubmed PubMed / IEEE transactions on bio-medical engineering Title A Comprehensive Benchmark of Foundation Models Fine Tuning for Cytological Image Classification Authors Dausort Manon, Zanella Maxime, Khoury Karim El, Macq Benoit Journal / DOI IEEE transactions on bio medical engineering · DOI: 10.1109/TBME.2026.3766486 · PMID: 43227412 https://pubmed.ncbi.nlm.nih.gov/43227412/ Abstract OBJECTIVE: Cytological image classification remains challenging for deep learning because annotated datasets are scarce and expert labeling is costly. Foundation models offer strong transfer capabilities in low data regimes, but their adaptation to cytological image classification has not been systematically studied. This work benchmarks foundation model adaptation for few shot cytological image classification. METHODS: We evaluate ten foundation models, including vision transformers and vision language models pre trained on natural, biomedical, histopathological, hematological, and cervical cytology data, on ten public cytological datasets across different organs. We compare linear probing, Low Rank Adaptation (LoRA), prompt learning, and adapter based methods, with full fine tuning and a ResNet 50 as baselines, and study backbone scaling, pre training strategies, cross domain transfer, and textual information. All evaluations are performed in a few shot setting with 1 to 16 samples per class, on ten seeds. RESULTS: LoRA gives the strongest average performance among parameter efficient methods, though not uniformly, and is not significantly different from full fine tuning with about 190 times fewer trainable parameters. Larger backbones help mainly with very few samples, with diminishing gains at the largest scales. Histopathology pretrained models tend to perform better in low shot settings, whereas general purpose models become competitive with more labeled data; cytology oriented pre training brings no clear advantage. Ensembling models with different pre training domains improves average performance. CONCLUSION: Parameter efficient fine tuning, particularly LoRA, is effective for adapting foundation models to cytological image classification under limited annotations. SIGNIFICANCE: These results guide the choice of foundation model and adaptation strategy when few annotated cytology images are available. Source code is available on GitHub https://github.com/mdausort/Cytology Benchmark. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1112",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-23",
+   "hash": "b3f3dcde",
+   "topic": "Nephrology",
+   "subtopic": "Real-world trajectories of eGFR and albuminuria with finerenone: A single-center cohort study",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / PloS one",
+   "confidence": "medium",
+   "date": "2026-12-23",
+   "path": "content/papers/2026/2026-12-23_paper-2026-1112_real_world_trajectories_of_egfr_and_albuminuria_with_fineren.md",
+   "snippet": "Title Real world trajectories of eGFR and albuminuria with finerenone: A single center cohort study Authors Wipattanakitcharoen Aschariya, Lertussavavivat Tanat, Susantitaphong Paweena, Katavetin Pisut, Avihingsanon Yingyos, Praditpornsilpa",
+   "text": "Nephrology Real-world trajectories of eGFR and albuminuria with finerenone: A single-center cohort study scraped pubmed PubMed / PloS one Title Real world trajectories of eGFR and albuminuria with finerenone: A single center cohort study Authors Wipattanakitcharoen Aschariya, Lertussavavivat Tanat, Susantitaphong Paweena, Katavetin Pisut, Avihingsanon Yingyos, Praditpornsilpa Kearkiat, Takkavatakarn Kullaya Journal / DOI PloS one · DOI: 10.1371/journal.pone.0364645 · PMID: 43227214 https://pubmed.ncbi.nlm.nih.gov/43227214/ Abstract BACKGROUND: Finerenone demonstrates cardiorenal benefits in randomized controlled trials for diabetic kidney disease (DKD), but real world data alongside contemporary kidney protective therapies remain limited. METHODS: This single center retrospective cohort study in Thailand included adults with type 2 diabetes mellitus and DKD who initiated finerenone between January and December 2024. Primary outcomes included 12 month changes in eGFR, longitudinal eGFR slopes, and geometric mean changes in the urine albumin to creatinine ratio (UACR). Secondary outcomes included the acute eGFR dip at Month 3, UACR responder rates, and serum potassium safety. RESULTS: Among 279 patients (mean baseline eGFR 55.9 ± 25.2 mL/min/1.73 m²; median UACR 546.8 mg/g), concurrent use of SGLT2 inhibitors, RAASi, and GLP 1 receptor agonists was observed in 80%, 79%, and 24%, respectively. At Month 12, mean eGFR declined by 3.54 mL/min/1.73 m² (p < 0.001), characterized by an acute dip of 2.61 mL/min/1.73 m² at Month 3 that was most pronounced in CKD 2 3a. Piecewise analysis confirmed a biphasic eGFR trajectory: an acute eGFR dip followed by stabilization of the chronic slope from Month 3 12 ( 3.07 mL/min/1.73 m²/year), comparable to the pre treatment slope (p = 0.31). UACR progressively decreased by 25.1% at Month 3, 30.6% at Month 6, and 36.4% at Month 12 (all p < 0.01). Mean serum potassium increased modestly from 4.10 to 4.30 mmol/L, while hyperkalemia 5.5 mmol/L occurred in <1% of patients. CONCLUSIONS: In this real world DKD cohort receiving contemporary combination therapy, finerenone was associated with sustained albuminuria reduction and stabilization of chronic eGFR decline following an initial stage dependent hemodynamic dip. The potassium safety profile was favorable, with severe hyperkalemia rarely observed. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1111",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-23",
+   "hash": "ab4c8443",
+   "topic": "Cardiology",
+   "subtopic": "Comparative Clinical Outcomes of Nebivolol versus Bisoprolol in Patients with ST-Segment Elevation Myocardial Infarction Undergoing Primary Percutaneous Coronary Intervention",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Journal of cardiovascular pharmacology and therapeutics",
+   "confidence": "medium",
+   "date": "2026-12-23",
+   "path": "content/papers/2026/2026-12-23_paper-2026-1111_comparative_clinical_outcomes_of_nebivolol_versus_bisoprolol.md",
+   "snippet": "Title Comparative Clinical Outcomes of Nebivolol versus Bisoprolol in Patients with ST Segment Elevation Myocardial Infarction Undergoing Primary Percutaneous Coronary Intervention Authors Lee Jieun, Choi Byoung Geol, Susanti Melly, Chesari",
+   "text": "Cardiology Comparative Clinical Outcomes of Nebivolol versus Bisoprolol in Patients with ST-Segment Elevation Myocardial Infarction Undergoing Primary Percutaneous Coronary Intervention scraped pubmed PubMed / Journal of cardiovascular pharmacology and therapeutics Title Comparative Clinical Outcomes of Nebivolol versus Bisoprolol in Patients with ST Segment Elevation Myocardial Infarction Undergoing Primary Percutaneous Coronary Intervention Authors Lee Jieun, Choi Byoung Geol, Susanti Melly, Chesario Manda Satria, Park Soohyung, Chu Won Sang, Kang Dong Oh, Park Eun Jin, et al. Journal / DOI Journal of cardiovascular pharmacology and therapeutics · DOI: 10.1177/10742484261518310 · PMID: 43227326 https://pubmed.ncbi.nlm.nih.gov/43227326/ Abstract BackgroundDespite advances in primary percutaneous coronary intervention (PCI), uncertainty remains regarding the routine use of beta blockers and potential heterogeneity among individual agents in patients with ST segment elevation myocardial infarction (STEMI).ObjectiveTo compare clinical outcomes associated with nebivolol versus bisoprolol in patients with STEMI undergoing primary PCI.MethodsFrom the Korea Acute Myocardial Infarction Registry between 2011 and 2020, 5,076 patients with STEMI undergoing successful primary PCI with second generation drug eluting stents were eligible for the final analysis. The primary endpoint was all cause death. Secondary endpoints included cardiac death, stroke, stent thrombosis, hospitalization for heart failure, and major adverse cardiac events (MACE), defined as a composite of all cause death, recurrent myocardial infarction (MI), and repeat revascularization.ResultsAmong the study population, 2,027 patients were prescribed nebivolol and 3,049 were prescribed bisoprolol at discharge. After 1:1 propensity score matching, 1,605 patients per group were included in the matched analysis. At 1 year, no significant differences were observed in all cause death (1.7% vs. 2.1%; P = 0.605), MI (0.7% vs. 0.8%; P = 0.838), or MACE (OR 0.877; 95% CI 0.639 1.204; P = 0.468). At 3 years, no statistically significant differences were observed in all cause death (OR 0.864; 95% CI 0.607 1.230; P = 0.472) or MACE (OR 0.905; 95% CI 0.723 1.134; P = 0.421). Exploratory subgroup analyses revealed no statistically significant treatment by subgroup interactions.ConclusionAmong patients with STEMI who survived hospitalization after successful primary PCI, the choice of nebivolol versus bisoprolol at discharge was not significantly associated with differences in clinical outcomes over 3 years after propensity score matching. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
   {
    "id": "kmle-2026-2232",
    "type": "kmle",
