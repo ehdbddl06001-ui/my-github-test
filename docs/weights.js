@@ -5,13 +5,13 @@ window.MEDKOS_WEIGHTS = {
   "base": 0.6
  },
  "topics": {
-  "Infectious Disease": 1.29,
-  "Medical Law": 1.22,
-  "Cardiology": 1.16,
+  "Infectious Disease": 1.28,
+  "Medical Law": 1.21,
+  "Cardiology": 1.15,
   "Allergy": 1.15,
   "Nephrology": 1.12,
   "Psychiatry": 1.07,
-  "Gastroenterology": 0.99,
+  "Gastroenterology": 1.01,
   "Urology": 1.09,
   "Emergency Medicine": 1.14,
   "General Surgery": 1.04,
@@ -30,21 +30,21 @@ window.MEDKOS_WEIGHTS = {
   "Preventive Medicine": 0.56
  },
  "targets": {
-  "치료": 1.15,
+  "치료": 1.16,
   "다음 처치": 0.98,
   "검사 선택": 0.94,
   "기전": 0.96,
   "진단": 0.83,
   "예후": 0.88,
-  "감별": 1.26,
+  "감별": 1.25,
   "금기": 1.09
  },
  "source": "2026 2차 임상의학종합평가 (2026-11-27)",
  "live": {
   "asof": "2026-12-23",
   "exam_factor": 0.741,
-  "medkos_first_attempts": 176,
-  "medkos_wrong": 98
+  "medkos_first_attempts": 177,
+  "medkos_wrong": 99
  },
  "exam": {
   "date": "2026-11-27",
@@ -1227,6 +1227,12 @@ window.MEDKOS_WEIGHTS = {
    0,
    "2026-12-23",
    "2026-12-23T01:19:11.128Z"
+  ],
+  [
+   "kmle-2026-2204",
+   0,
+   "2026-12-23",
+   "2026-12-23T01:22:00.844Z"
   ]
  ]
 };
