@@ -2225,8 +2225,29 @@
    "date": "2026-12-23",
    "device": "pc-6cgqx4",
    "note": ""
+  },
+  "kmle-2026-2214": {
+   "id": "kmle-2026-2214",
+   "exam": "kmle",
+   "subject": "Medical Law",
+   "step": "",
+   "type": "An Internist Who Took Staff and Equipment to a Village Hall to Check Sixty Residents without Telling the Health Center",
+   "style": "",
+   "modality": "",
+   "question": "지역보건법에 따라 이 의사가 받는 제재로 가장 적절한 것은?",
+   "chosen": 0,
+   "chosenText": "벌금",
+   "answer": 1,
+   "answerText": "과태료",
+   "coreNote": "",
+   "differ": "",
+   "decision": "의료기관 밖에서 주민 다수를 검진하면서 보건소장에게 신고하지 않았다. 진료상 과오나 거짓 진단서는 없으므로 면허·업무 처분이 아니라 신고 의무 위반에 대한 과태료가 부과된다.",
+   "source": "KMLE 2026 / Claude",
+   "date": "2026-12-23",
+   "device": "pc-6cgqx4",
+   "note": ""
   }
  },
  "removed": {},
- "updated": "2026-12-23T01:18:23.169Z"
+ "updated": "2026-12-23T01:20:26.587Z"
 }
