@@ -1,17 +1,17 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-12-23",
+ "generated": "2026-12-24",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5221,
+  "total": 5227,
   "byType": {
+   "usmle": 372,
    "paper": 1115,
    "kmle": 2192,
    "imaging": 1113,
    "concept": 329,
-   "usmle": 366,
    "structbio": 11,
    "reasoning": 4,
    "ailab": 66,
@@ -22,11 +22,11 @@ window.MEDKOS_INDEX = {
    "Cardiology": 412,
    "Nephrology": 307,
    "Infectious Disease": 280,
-   "Pediatrics": 276,
+   "Pediatrics": 277,
    "순환기": 224,
    "Obstetrics & Gynecology": 201,
-   "Neurology": 174,
-   "Pathology": 173,
+   "Neurology": 175,
+   "Pathology": 174,
    "Psychiatry": 173,
    "Rheumatology": 158,
    "Endocrinology": 151,
@@ -44,7 +44,7 @@ window.MEDKOS_INDEX = {
    "호흡기": 73,
    "소화기": 66,
    "소아과": 57,
-   "Physiology": 50,
+   "Physiology": 51,
    "감염": 50,
    "AI 기초": 48,
    "응급·중환자": 48,
@@ -56,12 +56,12 @@ window.MEDKOS_INDEX = {
    "피부과": 43,
    "Pharmacology": 40,
    "병리·조직학": 40,
-   "Biochemistry": 32,
+   "Biochemistry": 33,
    "Microbiology": 32,
    "Immunology": 30,
    "근골격·류마티스": 30,
    "예방의학·역학": 28,
-   "Internal Medicine": 26,
+   "Internal Medicine": 27,
    "Structural Biology": 23,
    "안과": 23,
    "약리": 22,
@@ -92,13 +92,145 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
+   "high": 3651,
    "medium": 1572,
-   "high": 3645,
    "low": 4
   },
-  "tagCount": 5859
+  "tagCount": 5874
  },
  "docs": [
+  {
+   "id": "usmle-2026-0386",
+   "type": "usmle",
+   "unit": "",
+   "updated": "2026-12-24",
+   "hash": "21fc0195",
+   "topic": "Pediatrics",
+   "subtopic": "Jerking Limbs, Darting Eyes and a Refusal to Walk for Three Weeks in a Fussy 19-Month-Old Girl Who Had a Cold Last Month",
+   "tags": [
+    "opsoclonus-myoclonus",
+    "neuroblastoma",
+    "paraneoplastic",
+    "acute-ataxia",
+    "catecholamine-metabolites"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 99장 Paraneoplastic Neurologic Syndromes and Autoimmune Encephalitis)",
+   "confidence": "high",
+   "date": "2026-12-24",
+   "path": "content/usmle/usmle-2026-0386.md",
+   "snippet": "A 19 month old girl is brought to the emergency department because of a 3 week history of worsening unsteadiness. She walked independently at 12 months, but she now falls when sitting and refuses to walk. Her parents say she has become extr",
+   "text": "Pediatrics Jerking Limbs, Darting Eyes and a Refusal to Walk for Three Weeks in a Fussy 19-Month-Old Girl Who Had a Cold Last Month opsoclonus-myoclonus neuroblastoma paraneoplastic acute-ataxia catecholamine-metabolites USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 99장 Paraneoplastic Neurologic Syndromes and Autoimmune Encephalitis) A 19 month old girl is brought to the emergency department because of a 3 week history of worsening unsteadiness. She walked independently at 12 months, but she now falls when sitting and refuses to walk. Her parents say she has become extremely irritable and sleeps poorly. She had a runny nose that resolved 5 weeks ago. There has been no fever, vomiting, or known ingestion, and her grandparents, with whom she stays during the day, take no medications. Immunizations are up to date. Growth is at the 50th percentile. Her vital signs are shown. She is awake and tracks her mother's face, but her eyes repeatedly dart in rapid, irregular bursts in all directions, and the bursts continue when her eyes are closed. There are brief shock like jerks of the trunk and limbs that increase when she reaches for a toy. Muscle strength and deep tendon reflexes are normal. There are no vesicles or bruises, and no abdominal mass is felt. Laboratory studies are shown. MRI of the brain shows no abnormalities. Measurement of which of the following is most likely to help identify the underlying cause? A. Urine sedative and anticonvulsant drug levels B. Urine catecholamine metabolites C. CSF varicella zoster virus DNA D. Serum antibodies to GQ1b ganglioside E. CSF oligoclonal bands 모든 방향으로 불규칙하게 몰아치는 빠른 안구 운동(눈을 감아도 계속됨 = opsoclonus)과 근간대경련 · 실조 · 심한 보챔 — 안구간대경련 근간대경련 실조 증후군(opsoclonus myoclonus syndrome) 이다. 영유아에서는 신경모세포종의 부종양 증후군 인 경우가 많아(약 절반) 배에 덩이가 없어도 종양을 찾는다. 소변 catecholamine 대사물(HVA · VMA) 과 목~골반 단면 영상 · MIBG 섬광조영술로 찾는다. 이 증후군의 종양은 작고 분화가 좋아 소변 검사가 음성일 수 있으므로, 음성이어도 영상으로 이어 간다."
+  },
+  {
+   "id": "usmle-2026-0385",
+   "type": "usmle",
+   "unit": "",
+   "updated": "2026-12-24",
+   "hash": "6d0fd2e6",
+   "topic": "Neurology",
+   "subtopic": "Fourteen Attacks a Day of Stabbing Pain Around the Right Eye, Each Over Within Twelve Minutes, in a 37-Year-Old Woman",
+   "tags": [
+    "paroxysmal-hemicrania",
+    "trigeminal-autonomic-cephalalgia",
+    "indomethacin",
+    "cluster-headache",
+    "headache"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 441장 Migraine and Other Primary Headache Disorders)",
+   "confidence": "high",
+   "date": "2026-12-24",
+   "path": "content/usmle/usmle-2026-0385.md",
+   "snippet": "A 37 year old woman comes to the physician because of a 5 month history of severe headaches. The pain is stabbing, always around the right eye and temple, and reaches full intensity within a minute. Each attack lasts 6 to 12 minutes, and he",
+   "text": "Neurology Fourteen Attacks a Day of Stabbing Pain Around the Right Eye, Each Over Within Twelve Minutes, in a 37-Year-Old Woman paroxysmal-hemicrania trigeminal-autonomic-cephalalgia indomethacin cluster-headache headache USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 441장 Migraine and Other Primary Headache Disorders) A 37 year old woman comes to the physician because of a 5 month history of severe headaches. The pain is stabbing, always around the right eye and temple, and reaches full intensity within a minute. Each attack lasts 6 to 12 minutes, and her headache diary shows 10 to 16 attacks every day, during both day and night, with no pain free week since the onset. During attacks the right eye reddens and tears and the right nostril runs; she paces the room until the pain stops. Bending the neck sometimes brings on an attack, but touching the face, chewing, and brushing the teeth do not. Subcutaneous sumatriptan and high flow oxygen given in an emergency department did not help. She has no history of peptic ulcer disease, asthma, or kidney disease, takes no medications, and has had a tubal ligation. Her vital signs are shown. Between attacks, neurologic and funduscopic examinations show no abnormalities. Laboratory studies are shown. MRI of the brain with contrast, including the pituitary region, shows no abnormalities. Which of the following is the most appropriate pharmacotherapy? A. Indomethacin B. Verapamil C. Carbamazepine D. Lamotrigine E. Propranolol 한쪽 눈 주위의 심한 통증에 같은 쪽 결막충혈 · 눈물 · 콧물이 따르므로 삼차신경 자율신경 두통이다. 이 무리는 발작의 길이와 횟수 로 가른다 — 6~12분, 하루 10~16회는 군발두통(15~180분, 하루 최대 8회)도 SUNCT(수 초~10분 이내, 하루 수십~수백 회의 아주 짧은 발작)도 아닌 발작성 반두통(paroxysmal hemicrania , 2~30분, 하루 5회 초과)이다. Indomethacin 에 완전히 듣는 것이 진단 기준의 하나다. 소화성 궤양 · 천식 · 콩팥 질환이 없어 쓸 수 있고, 위장 보호제를 함께 준다. 삼차신경 자율신경 두통은 뇌하수체 부위 병변을 MRI 로 확인하는데 이 환자는 정상이다."
+  },
+  {
+   "id": "usmle-2026-0384",
+   "type": "usmle",
+   "unit": "",
+   "updated": "2026-12-24",
+   "hash": "d54504b2",
+   "topic": "Internal Medicine",
+   "subtopic": "Found Hard to Wake in an Unheated Apartment With a Puffy Face and a Temperature of 32.6 °C in a 73-Year-Old Woman, Whose Tracing Is Shown",
+   "tags": [
+    "myxedema-coma",
+    "hypothyroidism",
+    "hypothermia",
+    "adrenal-insufficiency",
+    "sinus-bradycardia"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 395장 Hypothyroidism)",
+   "confidence": "high",
+   "date": "2026-12-24",
+   "path": "content/usmle/usmle-2026-0384.md",
+   "snippet": "A 73 year old woman is brought to the emergency department after her neighbor found her difficult to wake in a cold apartment. The neighbor says that during the past 2 months the patient has become slow in speech, constipated, and unwilling",
+   "text": "Internal Medicine Found Hard to Wake in an Unheated Apartment With a Puffy Face and a Temperature of 32.6 °C in a 73-Year-Old Woman, Whose Tracing Is Shown myxedema-coma hypothyroidism hypothermia adrenal-insufficiency sinus-bradycardia USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 395장 Hypothyroidism) A 73 year old woman is brought to the emergency department after her neighbor found her difficult to wake in a cold apartment. The neighbor says that during the past 2 months the patient has become slow in speech, constipated, and unwilling to leave the house. Three days ago she was given a cough suppressant containing codeine for a chest cold. A pill organizer labeled for last spring is still full; the patient cannot say which medications it contains. Her vital signs are shown. She opens her eyes only to painful stimuli. The face and eyelids are puffy, the tongue is enlarged, and there is a well healed transverse scar at the base of the neck. The skin is dry and cool, with swelling over the shins that does not pit. The pupils are 3 mm and reactive. The relaxation phase of the ankle reflexes is prolonged. Crackles are heard at the right lung base. An ECG and laboratory results are shown. She is intubated and ventilated, blood cultures are obtained, and intravenous dextrose, broad spectrum antibiotics, and passive warming are started. Serum thyroid studies and cortisol concentration are pending. Which of the following is the most appropriate immediate intravenous pharmacotherapy? A. Atropine and dopamine B. Naloxone and flumazenil C. Levothyroxine and liothyronine D. Hydrocortisone and levothyroxine E. Hypertonic saline and furosemide 목의 갑상선 수술 흉터와 봄부터 먹지 않은 약, 2개월에 걸친 둔함 · 변비, 부은 얼굴 · 큰 혀 · 눌러도 들어가지 않는 부종 · 반사 이완 지연에 저체온 · 동성 서맥 · 저환기(PCO2 68) · 저나트륨 · 저혈당 · 의식 저하가 겹쳤다 — 점액수종 혼수(myxedema coma) 이고 폐렴과 codeine 이 유발했다. 검사 결과를 기다리지 않고 정맥 levothyroxine 을 준다. 저혈압 · 저혈당 · 저나트륨은 부신 부전이 함께 있어도 나타나므로, 부신 부전을 배제하기 전까지 스트레스 용량 hydrocortisone 을 levothyroxine 과 함께(먼저) 준다. 갑상선호르몬만 먼저 주면 cortisol 대사가 빨라져 부신 위기를 부를 수 있다. 서맥 · 저혈압 · 저나트륨은 호르몬 보충과 지지 치료로 돌아온다."
+  },
+  {
+   "id": "usmle-2026-0383",
+   "type": "usmle",
+   "unit": "",
+   "updated": "2026-12-24",
+   "hash": "f0b0c984",
+   "topic": "Pathology",
+   "subtopic": "Three Years of Trouble Opening Jars and Knees That Buckle on Level Ground in a 69-Year-Old Retired Carpenter Taking a Statin",
+   "tags": [
+    "inclusion-body-myositis",
+    "inflammatory-myopathy",
+    "muscle-biopsy",
+    "statin",
+    "rimmed-vacuoles"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 377장 Inflammatory Myopathies)",
+   "confidence": "high",
+   "date": "2026-12-24",
+   "path": "content/usmle/usmle-2026-0383.md",
+   "snippet": "A 69 year old man comes to the physician because of slowly progressive weakness for 3 years. He first noticed difficulty opening jars and gripping his tools, and during the past year his knees have buckled on level ground, causing four fall",
+   "text": "Pathology Three Years of Trouble Opening Jars and Knees That Buckle on Level Ground in a 69-Year-Old Retired Carpenter Taking a Statin inclusion-body-myositis inflammatory-myopathy muscle-biopsy statin rimmed-vacuoles USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 377장 Inflammatory Myopathies) A 69 year old man comes to the physician because of slowly progressive weakness for 3 years. He first noticed difficulty opening jars and gripping his tools, and during the past year his knees have buckled on level ground, causing four falls. Meat now sometimes sticks in his throat. He has no muscle pain, rash, or numbness. He has hyperlipidemia treated with atorvastatin for 9 years. Eight months ago, another physician stopped the atorvastatin and prescribed prednisone for 4 months, but his weakness continued to progress; atorvastatin was then resumed. His vital signs are shown. There is thinning of the volar forearms and the anterior thighs, more prominent on the left. Strength is 3/5 in the long finger flexors and 3/5 in knee extension; shoulder abduction is 5 /5. Knee reflexes are decreased, and other reflexes are normal. There are no fasciculations, and sensation is normal. Laboratory studies are shown. A biopsy specimen of the left vastus lateralis is most likely to show which of the following? A. Perifascicular atrophy with perimysial CD4+ T lymphocytes B. Rimmed vacuoles with endomysial CD8+ T lymphocytes C. Scattered necrotic myofibers with sparse lymphocytes D. Grouped angular fibers with fiber type grouping E. Selective atrophy of type 2 fibers without inflammation 50세 이후에 수년에 걸쳐 서서히 진행하는 손가락 굽힘근(긴 굽힘근)과 넙다리네갈래근 의 비대칭 쇠약 · 위축, 삼킴곤란, 조금만 오른 CK, 스테로이드에 반응 없음 — 봉입체근염(inclusion body myositis) 이다. 생검에서 근내막의 CD8+ T 세포가 괴사하지 않은 근섬유를 둘러싸고 침범하며, 테두리 공포(rimmed vacuoles) 와 단백 응집체(p62 · TDP 43 등)가 보인다. 스타틴은 여기서 원인이 아니다 — 끊어도 계속 나빠졌고, 스타틴 관련 면역매개 괴사성 근병증은 몸쪽 대칭 쇠약과 훨씬 높은 CK 를 보인다."
+  },
+  {
+   "id": "usmle-2026-0382",
+   "type": "usmle",
+   "unit": "",
+   "updated": "2026-12-24",
+   "hash": "19e0b7a7",
+   "topic": "Physiology",
+   "subtopic": "A Blood Pressure of 156/98 and a Potassium of 6.1 on Two Separate Samples in a 22-Year-Old Man Who Feels Well and Whose Father Has Had High Blood Pressure Since His Twenties",
+   "tags": [
+    "pseudohypoaldosteronism-type-2",
+    "sodium-chloride-cotransporter",
+    "hyperkalemia",
+    "hypertension",
+    "distal-convoluted-tubule"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 58장 Acidosis and Alkalosis)",
+   "confidence": "high",
+   "date": "2026-12-24",
+   "path": "content/usmle/usmle-2026-0382.md",
+   "snippet": "A 22 year old man comes to the physician for follow up of high blood pressure found at a preemployment examination 1 month ago. He feels well. A serum potassium concentration at that visit was increased, and a repeat sample drawn without a ",
+   "text": "Physiology A Blood Pressure of 156/98 and a Potassium of 6.1 on Two Separate Samples in a 22-Year-Old Man Who Feels Well and Whose Father Has Had High Blood Pressure Since His Twenties pseudohypoaldosteronism-type-2 sodium-chloride-cotransporter hyperkalemia hypertension distal-convoluted-tubule USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 58장 Acidosis and Alkalosis) A 22 year old man comes to the physician for follow up of high blood pressure found at a preemployment examination 1 month ago. He feels well. A serum potassium concentration at that visit was increased, and a repeat sample drawn without a tourniquet today is also increased. He takes no medications or supplements and does not use salt substitutes or eat licorice. His father has had hypertension since his twenties and was told that his potassium is \"always high\"; his father's kidney function is normal. The patient is 178 cm (5 ft 10 in) tall and weighs 74 kg (163 lb). His vital signs are shown. Cardiopulmonary examination shows no abnormalities, and there is no peripheral edema or abdominal bruit. Muscle strength is normal. Laboratory studies are shown. Urinalysis shows no protein or blood. Which of the following is the most likely underlying mechanism of this patient's findings? A. Deficient conversion of cortisol to cortisone in principal cells B. Impaired hydrogen ion secretion by α intercalated cells C. Increased sodium reabsorption through epithelial sodium channels D. Decreased renin release caused by juxtaglomerular cell injury E. Increased sodium chloride reabsorption in the distal convoluted tubule 젊은 남자의 고혈압 + 고칼륨혈증 + 음이온차 정상 대사 산증(140 − 113 − 18 = 9)이고 콩팥 기능은 정상, 레닌은 억제되어 있으며 아버지도 같은 양상이다. Gordon 증후군(제2형 가성저알도스테론증, 가족성 고칼륨성 고혈압) — WNK 신호 경로(WNK1 · WNK4 · KLHL3 · CUL3) 변이로 원위곡세관의 NaCl 공동수송체(NCC) 가 지나치게 일한다. 염분이 여기서 다 흡수되어 체액이 늘고(고혈압 · 레닌 억제), 집합관으로 가는 Na⁺ 가 줄어 관강의 음전위가 약해지므로 K⁺ 와 H⁺ 배설이 떨어진다. Gitelman 증후군의 거울상이고 thiazide 에 잘 듣는다."
+  },
+  {
+   "id": "usmle-2026-0381",
+   "type": "usmle",
+   "unit": "",
+   "updated": "2026-12-24",
+   "hash": "03a736a3",
+   "topic": "Biochemistry",
+   "subtopic": "A Floppy Trunk, Stiff Limbs and Spells of Upward Eye Deviation in an 8-Month-Old Girl Who Has Followed a Special Diet Since Her Newborn Screen",
+   "tags": [
+    "tetrahydrobiopterin",
+    "hyperphenylalaninemia",
+    "tyrosine-hydroxylase",
+    "neurotransmitter",
+    "newborn-screening"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 431장 Inherited Disorders of Amino Acid Metabolism in Adults)",
+   "confidence": "high",
+   "date": "2026-12-24",
+   "path": "content/usmle/usmle-2026-0381.md",
+   "snippet": "An 8 month old girl is brought to the physician because of a 4 month history of loss of head control and episodes in which her eyes deviate upward for several minutes while she remains awake. A newborn screening test showed an increased blo",
+   "text": "Biochemistry A Floppy Trunk, Stiff Limbs and Spells of Upward Eye Deviation in an 8-Month-Old Girl Who Has Followed a Special Diet Since Her Newborn Screen tetrahydrobiopterin hyperphenylalaninemia tyrosine-hydroxylase neurotransmitter newborn-screening USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 431장 Inherited Disorders of Amino Acid Metabolism in Adults) An 8 month old girl is brought to the physician because of a 4 month history of loss of head control and episodes in which her eyes deviate upward for several minutes while she remains awake. A newborn screening test showed an increased blood phenylalanine concentration, and a phenylalanine restricted formula was started when she was 9 days old. Her parents keep careful feeding records, and monthly phenylalanine concentrations have been within the treatment goal since then. She was born at term after an uncomplicated pregnancy; her parents are first cousins. Her vital signs are shown. Her hair and skin color are similar to those of her parents. She drools continuously. There is marked hypotonia of the trunk and increased tone in all four limbs, and she makes few spontaneous movements. The liver and spleen are not enlarged, and the lenses are clear. Laboratory studies are shown. The defect responsible for this patient's condition most likely also directly impairs the activity of which of the following enzymes? A. Dopamine β hydroxylase B. Cystathionine β synthase C. Tyrosine hydroxylase D. Aromatic L amino acid decarboxylase E. Homogentisate 1,2 dioxygenase 식이로 phenylalanine 이 목표 안에 잘 유지되는데도 몸통 근긴장저하 · 사지 긴장 증가 · 안구 상전 발작 · 침흘림이 진행하고, CSF 의 HVA(도파민 대사물)와 5 HIAA(세로토닌 대사물)가 모두 낮다. Phenylalanine hydroxylase 자체의 결함(고전적 PKU)이 아니라 그 보조인자 tetrahydrobiopterin(BH4) 의 합성 · 재생 결함이다. BH4 는 phenylalanine · tyrosine · tryptophan hydroxylase 가 함께 쓰므로 L DOPA 와 5 hydroxytryptophan 합성이 막힌다. 도파민이 줄어 prolactin 억제가 풀린다. 치료에는 식이 제한만으로 부족해 L DOPA/carbidopa 와 5 hydroxytryptophan 보충이 필요하다."
+  },
   {
    "id": "paper-2026-1115",
    "type": "paper",
