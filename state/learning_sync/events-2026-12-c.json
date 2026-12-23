@@ -129,5 +129,6 @@
 {"kind":"view","what":"note","objective":"cn.gs.diverticular-abscess.percutaneous-drainage","qid":null,"eid":"pc-6cgqx4-mxzgyvbo-2ldla","t":"2026-12-23T01:44:04.116Z","day":"2026-12-23","device":"pc-6cgqx4"},
 {"kind":"check","objective":"cn.gs.diverticular-abscess.percutaneous-drainage","idx":0,"result":"ok","phase":"immediate","eid":"pc-6cgqx4-mxzhd5jj-oy04p","t":"2026-12-23T01:55:10.543Z","day":"2026-12-23","device":"pc-6cgqx4"},
 {"kind":"check","objective":"cn.gs.diverticular-abscess.percutaneous-drainage","idx":1,"result":"miss","phase":"immediate","eid":"pc-6cgqx4-mxzhdggc-8et9q","t":"2026-12-23T01:55:24.684Z","day":"2026-12-23","device":"pc-6cgqx4"},
-{"kind":"reason","answer_eid":"pc-6cgqx4-mxzhdggc-8et9q","error_cause":"knowledge_gap","revision":1,"reasons":[],"eid":"pc-6cgqx4-mxzhdjfu-nyw19","t":"2026-12-23T01:55:28.554Z","day":"2026-12-23","device":"pc-6cgqx4"}
+{"kind":"reason","answer_eid":"pc-6cgqx4-mxzhdggc-8et9q","error_cause":"knowledge_gap","revision":1,"reasons":[],"eid":"pc-6cgqx4-mxzhdjfu-nyw19","t":"2026-12-23T01:55:28.554Z","day":"2026-12-23","device":"pc-6cgqx4"},
+{"kind":"check","objective":"cn.gs.diverticular-abscess.percutaneous-drainage","idx":2,"result":"miss","phase":"immediate","eid":"pc-6cgqx4-mxzhfc0j-0gl6f","t":"2026-12-23T01:56:52.243Z","day":"2026-12-23","device":"pc-6cgqx4"}
 ]}
