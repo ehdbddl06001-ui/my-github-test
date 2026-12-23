@@ -2246,8 +2246,29 @@
    "date": "2026-12-23",
    "device": "pc-6cgqx4",
    "note": ""
+  },
+  "kmle-2026-2204": {
+   "id": "kmle-2026-2204",
+   "exam": "kmle",
+   "subject": "Gastroenterology",
+   "step": "",
+   "type": "Four Weeks of Three or Four Bloody Loose Stools a Day with Urgency in a Woman in Her Mid-twenties",
+   "style": "",
+   "modality": "",
+   "question": "치료로 가장 적절한 것은?",
+   "chosen": 0,
+   "chosenText": "인플릭시맙",
+   "answer": 3,
+   "answerText": "메살라진",
+   "coreNote": "",
+   "differ": "",
+   "decision": "직장부터 이어지는 연속 염증과 만성 조직 소견으로 궤양대장염이다. 배변 횟수·활력징후·혈색소·염증 지표가 모두 경증 범위라 생물학제제나 정맥 스테로이드가 아니라 메살라진으로 유도한다.",
+   "source": "KMLE 2026 / Claude",
+   "date": "2026-12-23",
+   "device": "pc-6cgqx4",
+   "note": ""
   }
  },
  "removed": {},
- "updated": "2026-12-23T01:20:26.587Z"
+ "updated": "2026-12-23T01:23:16.649Z"
 }
