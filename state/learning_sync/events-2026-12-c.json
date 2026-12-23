@@ -118,5 +118,10 @@
 {"kind":"view","what":"explanation","qid":"kmle-2026-2201","objective":"cn.pulm.lung-abscess.nonresolving-ct","eid":"pc-6cgqx4-mxzgtb9o-h0ox5","t":"2026-12-23T01:39:44.844Z","day":"2026-12-23","device":"pc-6cgqx4"},
 {"kind":"answer","qid":"kmle-2026-2201","qver":1,"exam":"kmle","objective":"cn.pulm.lung-abscess.nonresolving-ct","chosen":"B","correct":"E","ok":false,"chosenText":"혈청 아스페르길루스 갈락토만난","answerText":"흉부 CT","mode":"deck","track":"base","ms":37470,"eid":"pc-6cgqx4-mxzgtb9o-t2ray","t":"2026-12-23T01:39:44.844Z","day":"2026-12-23","device":"pc-6cgqx4"},
 {"kind":"reason","qid":"kmle-2026-2201","objective":"cn.pulm.lung-abscess.nonresolving-ct","reasons":["misread_clue"],"eid":"pc-6cgqx4-mxzgtog7-2cc00","t":"2026-12-23T01:40:01.927Z","day":"2026-12-23","device":"pc-6cgqx4"},
-{"kind":"later","qid":"kmle-2026-2201","objective":"cn.pulm.lung-abscess.nonresolving-ct","eid":"pc-6cgqx4-mxzgtpzb-fquic","t":"2026-12-23T01:40:03.911Z","day":"2026-12-23","device":"pc-6cgqx4"}
+{"kind":"later","qid":"kmle-2026-2201","objective":"cn.pulm.lung-abscess.nonresolving-ct","eid":"pc-6cgqx4-mxzgtpzb-fquic","t":"2026-12-23T01:40:03.911Z","day":"2026-12-23","device":"pc-6cgqx4"},
+{"kind":"view","what":"note","objective":"cn.law.medical-service-act.one-institution","qid":null,"eid":"pc-6cgqx4-mxzgu36w-jnxmi","t":"2026-12-23T01:40:21.032Z","day":"2026-12-23","device":"pc-6cgqx4"},
+{"kind":"view","what":"note","objective":"cn.law.medical-service-act.one-institution","qid":null,"eid":"pc-6cgqx4-mxzgug9c-w212g","t":"2026-12-23T01:40:37.968Z","day":"2026-12-23","device":"pc-6cgqx4"},
+{"kind":"check","objective":"cn.law.medical-service-act.one-institution","idx":0,"result":"ok","phase":"immediate","eid":"pc-6cgqx4-mxzgvfjq-jtoha","t":"2026-12-23T01:41:23.702Z","day":"2026-12-23","device":"pc-6cgqx4"},
+{"kind":"check","objective":"cn.law.medical-service-act.one-institution","idx":1,"result":"ok","phase":"immediate","eid":"pc-6cgqx4-mxzgvkhe-bn20w","t":"2026-12-23T01:41:30.098Z","day":"2026-12-23","device":"pc-6cgqx4"},
+{"kind":"check","objective":"cn.law.medical-service-act.one-institution","idx":2,"result":"ok","phase":"immediate","eid":"pc-6cgqx4-mxzgvq0t-jtnoh","t":"2026-12-23T01:41:37.277Z","day":"2026-12-23","device":"pc-6cgqx4"}
 ]}
