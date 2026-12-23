@@ -2267,8 +2267,29 @@
    "date": "2026-12-23",
    "device": "pc-6cgqx4",
    "note": ""
+  },
+  "kmle-2026-2210": {
+   "id": "kmle-2026-2210",
+   "exam": "kmle",
+   "subject": "Obstetrics & Gynecology",
+   "step": "",
+   "type": "A First Prenatal Visit at Nine Weeks in a Woman in Her Early Thirties Who Has Kept Taking Her Usual Blood Pressure Pill",
+   "style": "",
+   "modality": "",
+   "question": "혈압 약 처치로 가장 적절한 것은?",
+   "chosen": 0,
+   "chosenText": "로사르탄 유지",
+   "answer": 3,
+   "answerText": "니페디핀",
+   "coreNote": "",
+   "differ": "",
+   "decision": "임신 9주의 만성고혈압 환자가 로사르탄을 계속 먹고 있다. 레닌-안지오텐신계 차단제는 임신 중 쓰지 않으므로 끊고, 혈압이 높으니 임신 중 1차 약인 니페디핀으로 바꾼다.",
+   "source": "KMLE 2026 / Claude",
+   "date": "2026-12-23",
+   "device": "pc-6cgqx4",
+   "note": ""
   }
  },
  "removed": {},
- "updated": "2026-12-23T01:23:16.649Z"
+ "updated": "2026-12-23T01:25:45.311Z"
 }
