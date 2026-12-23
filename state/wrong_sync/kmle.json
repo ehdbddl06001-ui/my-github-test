@@ -2204,8 +2204,29 @@
    "date": "2026-12-23",
    "device": "pc-6cgqx4",
    "note": ""
+  },
+  "kmle-2026-2209": {
+   "id": "kmle-2026-2209",
+   "exam": "kmle",
+   "subject": "Pediatrics",
+   "step": "",
+   "type": "Three Days of Vomiting with Every Feed, Poor Feeding and Floppiness in a Two-week-old Boy with Dark Scrotal Skin",
+   "style": "",
+   "modality": "",
+   "question": "이 환아의 전해질 이상을 일으킨 기전으로 가장 적절한 것은?",
+   "chosen": 4,
+   "chosenText": "근위세뇨관 탄산수소 재흡수 장애",
+   "answer": 1,
+   "answerText": "알도스테론 합성 결핍",
+   "coreNote": "",
+   "differ": "",
+   "decision": "구토하는 생후 2주 남아인데 전해질이 날문협착과 정반대(고칼륨·산증)이고 짙은 음낭 피부가 있다. 염류소실형 선천부신과형성으로 알도스테론이 없어 나트륨을 잃고 칼륨·산을 내보내지 못한다.",
+   "source": "KMLE 2026 / Claude",
+   "date": "2026-12-23",
+   "device": "pc-6cgqx4",
+   "note": ""
   }
  },
  "removed": {},
- "updated": "2026-12-23T01:16:37.669Z"
+ "updated": "2026-12-23T01:18:23.169Z"
 }
