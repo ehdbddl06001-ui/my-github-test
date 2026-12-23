@@ -2183,8 +2183,29 @@
    "date": "2026-12-23",
    "device": "pc-6cgqx4",
    "note": ""
+  },
+  "kmle-2026-2203": {
+   "id": "kmle-2026-2203",
+   "exam": "kmle",
+   "subject": "Pulmonology",
+   "step": "",
+   "type": "Breathlessness and Wheeze That Persist One Hour after Repeated Nebulizers and Intravenous Steroid in a Woman in Her Mid-twenties with Asthma and a Cold",
+   "style": "",
+   "modality": "",
+   "question": "다음 치료로 가장 적절한 것은?",
+   "chosen": 1,
+   "chosenText": "몬테루카스트 경구",
+   "answer": 3,
+   "answerText": "황산마그네슘 정주",
+   "coreNote": "",
+   "differ": "",
+   "decision": "반복 기관지확장제와 전신 스테로이드 1시간 뒤에도 최대호기유량이 35 % 인 중증 악화다. 의식이 명료하고 고탄산혈증이 없어 삽관보다 정맥 황산마그네슘을 더하는 단계다.",
+   "source": "KMLE 2026 / Claude",
+   "date": "2026-12-23",
+   "device": "pc-6cgqx4",
+   "note": ""
   }
  },
  "removed": {},
- "updated": "2026-12-22T16:27:25.167Z"
+ "updated": "2026-12-23T01:16:37.669Z"
 }
