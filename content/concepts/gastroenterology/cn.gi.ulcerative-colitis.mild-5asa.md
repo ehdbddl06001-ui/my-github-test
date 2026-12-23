@@ -4,9 +4,10 @@ type: concept
 topic: Gastroenterology
 see_also: [General Surgery]
 date: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 version: 1
 outline: h326
+roots: [cn.immuno.cytokine-cascade.nf-kb-tnf-blockade]
 confidence: medium
 review_status: unreviewed
 note_form: 2
@@ -153,6 +154,9 @@ figures_wanted:
   - ulcerative colitis
   - vascular
   modality: ENDOSCOPY
+figures_rejected:
+- asset: PMC-PMC13787591_Figure7
+  reason: 내시경 사진이 아니라 카로테그라스트·스테로이드 작용 기전 모식도 — 요청한 점막 소견이 없다
 ---
 
 ## 판단 — 왜 약한 약이 먼저인가

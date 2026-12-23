@@ -4,9 +4,10 @@ type: concept
 topic: Obstetrics & Gynecology
 see_also: [Cardiology]
 date: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 version: 1
 outline: ob.medical-complications   # 산부인과 손 슬롯 「임신 중 내과 질환」 — 해리슨 22판 491장 · 288장으로 대조
+roots_none: "태아 안전 기록과 지침의 목표 혈압으로 약을 고르는 판단이다. 해리슨 22판 491 · 288장은 사산 · 기형 위험만 적고 태아 쪽 기전을 서술하지 않아 뿌리로 대조할 근거가 없다"
 confidence: medium
 review_status: unreviewed
 note_form: 2

@@ -221,6 +221,9 @@ figures_wanted:
       - ectopic
     modality: ULTRASOUND
     at: "가르는 소견 — 난관 임신이 확실한가"
+figures_rejected:
+- asset: PMC-PMC13811963_Figure1
+  reason: 질초음파가 아니라 난관 절제 수술의 복강경 사진 — 빈 자궁·부속기 고리 소견이 없다
 ---
 
 ## 판단 — 왜 검사 수치가 hCG 보다 먼저인가

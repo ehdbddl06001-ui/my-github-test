@@ -4,8 +4,8 @@ type: concept
 topic: Hematology
 see_also: [cn.cardio.atrial-fibrillation.doac-nonvalvular-anticoagulation]   # 고리 — 직접경구항응고제를 쓸 수 없는 예외(임신 · 기계판막)
 date: 2026-12-23
-updated: 2026-12-23
-version: 1
+updated: 2026-12-24
+version: 2
 outline: h117            # 해리슨 21판 117장 → 22판 122장(약은 123장, 심부정맥 혈전은 290장)
 roots: [cn.path.virchow-triad.renal-vein-thrombosis]
 confidence: medium
@@ -97,7 +97,8 @@ variants:
     answer: "B"
     explanation: "저분자량헤파린은 헤파린유발혈소판감소증 항체와 교차 반응하므로 쓰지 않는다 [[harrison-22: 123장 p.949]]. 폰다파리눅스는 교차 반응이 없고 [[harrison-22: 123장 p.950]] 임신 중에 쓸 수 있는 약이다 [[harrison-22: 123장 p.952]]. 와파린과 리바록사반은 태반을 넘는다."
     kind: application
-kr_diffs_skip: [diff.cardio.vte.korean-lower-incidence-major-ortho]   # 정형외과 수술 뒤 예방 위험 단계 — 임신 중 치료 목표와 무관
+kr_diffs: [diff.cardio.vte.pregnancy-pe-diagnosis]
+kr_diffs_skip: [diff.cardio.vte.korean-lower-incidence-major-ortho, diff.cardio.vte.postop-prophylaxis-risk-tiers, diff.cardio.vte.major-ortho-prophylaxis-options, diff.cardio.vte.medical-inpatient-prophylaxis, diff.cardio.vte.provoked-terminology, diff.cardio.vte.duration-minor-transient, diff.cardio.vte.cancer-associated-agent, diff.cardio.vte.isolated-distal-dvt, diff.cardio.vte.ivc-filter]   # 수술 · 입원 예방, 비임신 성인의 기간 · 암 · 원위부 · 필터 항목 — 임신 중 약 선택 목표와 무관
 figures_none: "약을 고르는 목표 — 압박초음파 결과는 발문에 글로 주어진다"
 sources:
   - id: harrison-22
@@ -119,6 +120,17 @@ sources:
     checked_at: 2026-12-23
     checked: "원문을 열지 못했다(컨테이너가 PubMed · 학술지를 막는다) — 문항 kmle-2026-1517 의 해설과 출처 표기에서 옮김. 저분자량헤파린 우선, 분만 뒤 최소 6주 · 전체 최소 3개월 치료 기간, 수유 중 헤파린 사용은 PC 세션에서 대조가 필요하다"
     verified: citation
+  - id: kr-ksth-vte
+    org: "대한혈액학회"
+    title: "정맥혈전색전증 치료 권고 개정(2021)"
+    kind: guideline
+    year: 2021
+    citation: "Blood Res 2021;56(1) · 대한혈액학회 VTE 치료 권고 개정, p.7 · p.11"
+    doi: "10.5045/br.2021.2020083"
+    pmid: "33627521"
+    checked_at: 2026-12-24
+    checked: "kr_vs_harrison diff.cardio.vte.pregnancy-pe-diagnosis 의 원문 대조(p.7 · p.11)에서 옮김 — 진단은 권고 범위 밖, 임신부 폐색전증 의심에서 임신용 YEARS 로 CTPA 를 32–65 % 피함"
+    verified: citation
 ---
 
 ## 판단 — 왜 약의 효과보다 태반이 먼저인가
@@ -139,4 +151,4 @@ sources:
 - 항인지질항체증후군에서는 직접경구항응고제가 아니라 와파린이 표준이다 [[harrison-22: 290장 p.2163]]. 임신 중이면 와파린도 쓸 수 없으므로 헤파린 계열로 돌아온다.
 
 ## 시험 쟁점 — 충돌·맥락·새 근거
-- 해당 없음(대조: 해리슨 22판 122장 p.940~941 · 123장 p.947~954 · 290장 p.2156~2163)
+- **Z1 맥락 · 임신부 폐색전증 의심의 진단 순서** — 시험 기준: 국내 권고는 임신용 YEARS 알고리즘으로 폐색전증을 안전하게 배제해 CT 폐혈관조영을 줄일 수 있다고 적는다. 진단 자체는 권고 범위 밖이라고 밝힌다 [[kr-ksth-vte: p.7 · p.11]] / 다른 기준: 해리슨은 Wells 가능성 → D-이합체 → 영상 순서를 쓰고, 임신 중기 · 말기의 D-이합체 상승은 비특이적이라고 적는다. 임신용 규칙은 언급하지 않는다 [[harrison-22: 290장 p.2159]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 는 임신용 YEARS 로 CT 를 줄일 수 있다 · USMLE 는 임신 중기 · 말기의 높은 D-이합체를 혈전의 증거로 삼지 않는다.

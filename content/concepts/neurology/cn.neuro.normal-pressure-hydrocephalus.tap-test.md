@@ -4,8 +4,8 @@ type: concept
 topic: Neurology
 see_also: []
 date: 2026-12-22
-updated: 2026-12-22
-version: 1
+updated: 2026-12-24
+version: 2
 outline: h29             # 기본틀 슬롯 「Dementia」(해리슨 22판 31장) — 정상압수두증 절은 442장 p.3483 에 있다
 roots: [cn.physio.csf-dynamics.production-and-intracranial-pressure]
 confidence: medium
@@ -191,15 +191,26 @@ variants:
     answer: "D"
     explanation: "제3뇌실까지만 크고 수도관이 좁으면 중뇌수도관 협착에 의한 폐쇄성 수두증이다. 정상압수두증은 수도관이 열린 교통성 수두증이다 [[harrison-22: 442장 p.3483]]. 길이 막힌 상태에서 요추천자를 하면 뇌탈출 위험이 있어, 뇌실 쪽에서 직접 배액하는 치료를 신경외과와 정한다 [[harrison-22: 144장 p.1133]]."
     kind: application
-figures_wanted:
-  - source: PMC_OA
-    shows: "정상압수두증 MRI — 고랑보다 큰 뇌실, 넓은 실비우스틈, 좁은 정수리 고랑"
-    query: '"normal pressure hydrocephalus" AND (DESH OR "disproportionately enlarged subarachnoid") AND MRI'
-    caption_terms:
-      - normal pressure hydrocephalus
-      - Sylvian
-    modality: MR
-    at: "가르는 소견 — 걸음 · 인지 · 뇌실"
+figures:
+- id: f1
+  file: docs/assets/figures/pmc-pmc12548762_figure1.jpg
+  kind: mri
+  at: 가르는 소견 — 걸음 · 인지 · 뇌실
+  shows: 특발성 정상압수두증의 FLAIR MRI — 넓어진 뇌실과 넓은 실비우스틈(DESH 양상)
+  look_for:
+  - 'A: 양쪽 가쪽뇌실이 크게 넓고, 뇌실 둘레 백질이 양쪽 모두 하얗다'
+  - 'C: 실비우스틈(짧은 화살표)이 넓게 벌어져 있다'
+  label: '「Brain MRI FLAIR sequences showing findings consistent with iNPHA: Axial FLAIR image demonstrating ventriculomegaly with increased transverse diameter of the lateral ventricles (double-headed arrows). Note the presence of symmetric periventricular hyperintensities adjacent to the ventricular margins (single arrow), consistent with transependymal CSF seepage. B: Axial FLAIR image at the level of the temporal lobes shows prominent temporal horns (arrows), a hallmark of ventricular dilation in iNPH. C: Axial FLAIR image highlighting DESH pattern, characterized by narrowed high-convexity sulci (long arrow) and enlarged Sylvian fissures (short arrow), supporting the diagnosis of iNPH.MRI: magnetic resonance imaging, FLAIR: fluid-attenuated inversion recovery, iNPH: idiopathic normal pressure hydrocephalus, CSF: cerebrospinal fluid, DESH: disproportionately enlarged subarachnoid space hydrocephalus」 — Incidental Diagnosis of Normal Pressure Hydrocephalus in Elderly Patients Presenting
+    With Acute Neurological Illnesses: A Report of Two Cases'
+  label_basis: published_figure
+  reference: 동료 심사 논문의 그림 설명(저자가 그 소견이라고 쓴 그림)
+  paper: 'Incidental Diagnosis of Normal Pressure Hydrocephalus in Elderly Patients Presenting With Acute Neurological Illnesses: A Report of Two Cases. Cureus'
+  doi: 10.7759/cureus.93025
+  credit: 'Incidental Diagnosis of Normal Pressure Hydrocephalus in Elderly Patients Presenting With Acute Neurological Illnesses: A Report of Two Cases. Cureus. 2025 Sep 23;17(9):e93025. doi: 10.7759/cureus.93025 (CC BY) — Figure 1'
+  license: CC BY
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12548762/
+  asset: PMC-PMC12548762_Figure1
+  privacy_check: 축면 FLAIR 세 장 — 이름·날짜·병원 표지 없음, 길이 계측 숫자와 화살표만 있음, B 는 안와 높이 축면 한 장이지만 얼굴 표면 모습은 보이지 않음
 ---
 
 ## 판단 — 왜 수술 전에 먼저 빼 보나

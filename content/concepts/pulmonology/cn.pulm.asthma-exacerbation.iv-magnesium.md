@@ -4,9 +4,10 @@ type: concept
 topic: Pulmonology
 see_also: [Emergency Medicine]
 date: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 version: 1
 outline: h287
+roots: [cn.physio.alveolar-ventilation.load-strength-paco2]
 confidence: medium
 review_status: unreviewed
 note_form: 2
