@@ -4,8 +4,8 @@ type: concept
 topic: Pulmonology
 see_also: [Emergency Medicine]
 date: 2026-09-23
-updated: 2026-12-03
-version: 3
+updated: 2026-12-24
+version: 4
 outline: h292            # 해리슨 21판 292장 Chronic Obstructive Pulmonary Disease(호흡기내과 책)
 confidence: medium
 review_status: unreviewed
@@ -20,14 +20,14 @@ summary:
   - "시험 단서: COPD 악화 + pH < 7.35·PaCO₂ > 45·HCO₃⁻ 상승, 부르면 깨고 가래를 뱉음 = NIPPV(noninvasive ventilation)."
   - "왜: 문제는 산소화가 아니라 환기 — 흡기 압력이 지친 호흡근을 도와 사망·삽관·재원이 준다."
   - "NIPPV 금기: 심혈관 불안정·의식 저하·협조 불가·분비물 배출 불가·안면 기형·외상·극도 비만·심한 화상."
-  - "산소는 저산소혈증을 교정할 만큼 — 목표 포화도 88–92 %(GOLD)·≥ 90 %(해리슨)는 시험 쟁점 Z1."
+  - "산소는 저산소혈증을 교정할 만큼 — 목표 포화도 88–92 %(지침)·≥ 90 %(해리슨)는 시험 쟁점 Z1."
 criteria:
   - id: niv-harrison
     name: COPD 악화의 NIPPV·삽관(해리슨)
     kind: 치료 기준
     population: "COPD 급성 악화"
     statement: "PaCO₂ > 45 mmHg 의 호흡부전 → NIPPV(사망·삽관·합병증·재원 감소). 금기: 심혈관 불안정·의식 저하·협조 불가·다량 분비물/배출 불가·안면 기형·외상·극도 비만·심한 화상. 삽관: 초기 치료에도 심한 호흡곤란, 생명 위협 저산소혈증, 심한 고탄산혈증/산혈증, 뚜렷한 의식 저하, 호흡정지, 혈역학 불안정 [[harrison-21: 292장 p.2189]]"
-    exceptions: "해리슨은 NIPPV 적응을 PaCO₂ 로만 적는다 — pH 기준(≤ 7.35)은 지침(GOLD·ERS/ATS) 기준이다"
+    exceptions: "해리슨은 NIPPV 적응을 PaCO₂ 로만 적는다 — pH 기준(≤ 7.35)은 지침(GOLD 2026·ERS/ATS) 기준이다"
     source: harrison-21
     locator: "292장 p.2189 Mechanical Ventilatory Support"
     basis: current
@@ -71,15 +71,28 @@ sources:
     checked_at: 2026-09-23
     checked: "본문 대조(드라이브 문서, 292장) — p.2186 PaCO₂ 10 mmHg 당 pH 변화 급성 0.08·만성 0.03, 환기부전 정의 PaCO₂ > 45 mmHg 와 급성은 산혈증 동반; p.2188 만성 안정기 산소요법의 사망 감소; p.2189 악화 시 흉부 X선·동맥혈 가스 적응(진행된 COPD·고탄산 병력·의식 변화·심한 고통), 입원 적응(호흡성 산증·고탄산혈증 등), 폐색전 고려, 전신 스테로이드, 악화 중 산소는 포화도 ≥ 90 % 유지·급성·만성 고탄산혈증 모두 분당 환기를 줄이지 않고 V/Q 변화로 PaCO₂ 가 약간 오를 수 있으나 산소를 주저하지 말 것, NIPPV 의 효과(PaCO₂ > 45 mmHg)·금기, 삽관 적응"
     verified: text
-  - id: gold-2024
+  - id: gold-2026
     org: "Global Initiative for Chronic Obstructive Lung Disease"
-    title: "Global Strategy for the Diagnosis, Management, and Prevention of COPD — 2024 Report"
+    title: "GOLD 2026: Transforming COPD Management with Early Intervention, Multi-dimensional Assessment, and Personalized Care"
+    kind: review
+    year: 2026
+    citation: "Cazzola M, Bajpai J, Calzetta L, et al. Drugs 2026;86(5):581-597"
+    doi: "10.1007/s40265-026-02303-3"
+    pmid: "41806208"
+    checked_at: 2026-12-24
+    checked: "본문 대조(PMC13109179) — GOLD 2026 의 악화 치료: 조절 산소, 동맥혈 가스로 확인한 급성·만성 위의 급성 고탄산 호흡부전에 이른 NIV, 전신 스테로이드 5일, 항생제는 화농성 가래·세균 감염·환기 보조일 때. 중증 기준은 PaO₂ ≤ 60 또는 PaCO₂ > 45 + pH < 7.35. 보고서 본문은 보지 못했고, 학회의 2026·2027 변경 요약에서 이 기준의 변경은 없었다"
+    verified: text
+  - id: bts-oxygen-2017
+    org: "British Thoracic Society"
+    title: "British Thoracic Society Guideline for oxygen use in adults in healthcare and emergency settings"
     kind: guideline
-    year: 2024
-    url: "https://goldcopd.org/2024-gold-report/"
-    checked_at: 2026-09-23
-    checked: "서지만 — 컨테이너에서 원문 접근을 확인하지 못했다. 악화 시 목표 포화도 88–92 %·NIV 적응은 원 문항 부록과 기억에 근거"
-    verified: citation
+    year: 2017
+    citation: "O'Driscoll BR, et al. BMJ Open Respir Res 2017"
+    doi: "10.1136/bmjresp-2016-000170"
+    pmid: "28883921"
+    checked_at: 2026-12-24
+    checked: "본문 대조(PMC5531304) — 고탄산 호흡부전 위험이 있으면 목표 포화도 88–92 %, 그 밖의 급성 환자는 94–98 %. PCO₂ 가 높고 pH ≥ 7.35 면 만성 고탄산혈증으로 보고 88–92 % 를 유지"
+    verified: text
   - id: ers-ats-niv-2017
     org: "European Respiratory Society / American Thoracic Society"
     title: "Official ERS/ATS clinical practice guidelines: noninvasive ventilation for acute respiratory failure"
@@ -103,7 +116,7 @@ tables:
       - ["기관삽관·침습적 환기", "기도 확보와 완전한 환기 대행", "NIPPV 금기이거나 시도 후 악화 때", "의식 저하·호흡정지·혈역학 불안정·다량 분비물, NIV 실패", "[[harrison-21: 292장 p.2189]]"]
       - ["고유량 비강 산소", "산소화, 비인두 사강 세척", "환기 보조 근거가 NIV 에 못 미친다", "고탄산혈증 없는 저산소성 호흡부전", "[[?ers-ats-niv-2017]]"]
       - ["조절 산소(벤투리·저유량)", "저산소혈증 교정", "필요한 만큼 — 과량은 V/Q 변화로 PaCO₂ 를 올릴 수 있다", "모든 저산소혈증 악화의 기본", "[[harrison-21: 292장 p.2189]]"]
-      - ["헬리옥스", "기도 난류 저항 감소", "보조 수단 — 사망·삽관 감소 근거 없음", "일상적 적응 없음", "[[?gold-2024]]"]
+      - ["헬리옥스", "기도 난류 저항 감소", "보조 수단 — 표준 치료에 듣지 않는 심한 악화에서만 고려", "일상적 적응 없음", "[[bts-oxygen-2017]]"]
     note: "산소·기관지확장제·전신 스테로이드·(적응 시) 항생제는 모든 악화의 바탕이고, 환기 보조는 그 위에 얹는다 [[harrison-21: 292장 p.2189]]."
 pitfalls:
   - contrast: "고유량 비강 산소로 먼저 버텨 본다?"
@@ -204,15 +217,15 @@ NIPPV 는 흡기 압력으로 호흡근 일을 덜어 주고 호기 압력으로
 ## 선택 — 환기를 돕는 도구 고르기
 1. **바탕 치료**: 흡입 베타 작용제·항무스카린제, 전신 스테로이드(프레드니솔론 30–40 mg 5–10일 수준), 적응 시 항생제 [[harrison-21: 292장 p.2189]] — 항생제 적응 · 기간의 국내 기준은 시험 쟁점 Z3.
 2. **산소**: 저산소혈증을 교정할 만큼. 해리슨은 포화도 ≥ 90 % 를 적고, 산소가 분당 환기를 줄이지는 않지만 V/Q 변화로 PaCO₂ 를 약간 올릴 수 있으며 그래도 필요한 산소를 주저하지 말라고 한다 [[harrison-21: 292장 p.2189]].
-3. **NIPPV**: 지침은 pH ≤ 7.35 를 함께 요구한다 [[?ers-ats-niv-2017]]. 도구별 비교는 표.
+3. **NIPPV**: 지침은 pH ≤ 7.35 를 함께 요구한다 [[?ers-ats-niv-2017]] [[gold-2026]]. 도구별 비교는 표.
 4. **삽관**: NIPPV 금기, 또는 초기 치료에도 심한 호흡곤란·생명 위협 저산소혈증·심한 고탄산혈증/산혈증·뚜렷한 의식 저하·호흡정지·혈역학 불안정 [[harrison-21: 292장 p.2189]].
 
 ## 권고와 예외
-- 헬리옥스·고유량 비강 산소는 NIPPV 를 대신하지 않는다 [[?gold-2024]].
+- 헬리옥스·고유량 비강 산소는 NIPPV 를 대신하지 않는다 [[bts-oxygen-2017]] [[?ers-ats-niv-2017]].
 - 한국 급여 기준·기기 설정 세부는 대조하지 않았다.
 
 ## 시험 쟁점 — 충돌·맥락·새 근거
-- **Z1 충돌 · 악화 중 목표 산소포화도** — 시험 기준: 88–92 %(조절 산소) [[?gold-2024]] / 다른 기준: 해리슨은 악화 중 포화도 ≥ 90 % 유지를 적고, 급·만성 고탄산혈증 모두에서 산소가 분당 환기를 줄이지 않으며 PaCO₂ 상승은 주로 V/Q 변화 때문이라고 쓴다 [[harrison-21: 292장 p.2189]] / 왜 다른가: 지침은 과량 산소의 고탄산 위험을 줄이려 상한을 두고, 교과서는 저산소 교정을 우선한다 — 두 값은 90 % 근처에서 겹친다 / 시험에서는: KMLE 는 88–92 % 를 고른다. 「산소가 호흡 구동을 없애 CO₂ 가 오른다」는 설명은 해리슨과 어긋나니 V/Q 변화(저산소성 폐혈관수축 해제)·홀데인 효과를 기전으로 쓴다. USMLE 도 88–92 % 가 흔한 답이다.
+- **Z1 충돌 · 악화 중 목표 산소포화도** — 시험 기준: 88–92 %(조절 산소) [[bts-oxygen-2017]] / 다른 기준: 해리슨은 악화 중 포화도 ≥ 90 % 유지를 적고, 급·만성 고탄산혈증 모두에서 산소가 분당 환기를 줄이지 않으며 PaCO₂ 상승은 주로 V/Q 변화 때문이라고 쓴다 [[harrison-21: 292장 p.2189]] / 왜 다른가: 지침은 과량 산소의 고탄산 위험을 줄이려 상한을 두고, 교과서는 저산소 교정을 우선한다 — 두 값은 90 % 근처에서 겹친다 / 시험에서는: KMLE 는 88–92 % 를 고른다. 「산소가 호흡 구동을 없애 CO₂ 가 오른다」는 설명은 해리슨과 어긋나니 V/Q 변화(저산소성 폐혈관수축 해제)·홀데인 효과를 기전으로 쓴다. USMLE 도 88–92 % 가 흔한 답이다.
 - **Z2 맥락 · NIV 적응의 pH 기준** — 시험 기준: pH ≤ 7.35 + PaCO₂ > 45 [[?ers-ats-niv-2017]] / 다른 기준: 해리슨은 「PaCO₂ > 45 mmHg 의 호흡부전」으로만 적는다 [[harrison-21: 292장 p.2189]] / 왜 다른가: 해리슨의 「호흡부전」 정의에 급성은 산혈증 동반이 들어 있다 [[harrison-21: 292장 p.2186]] / 시험에서는: 산혈증 + 고탄산혈증을 함께 확인한다.
 - **Z3 맥락 · 급성 악화의 항생제 적응과 기간** — 시험 기준: 주요 증상 셋(호흡곤란 악화 · 가래양 증가 · 화농성 객담 증가)을 모두 만족하거나, 화농성 객담을 포함한 둘을 만족하거나, 기계호흡이 필요하면 항생제를 준다. 기간은 5–7일, 외래 치료는 5일 이내 [[kr-katrd-copd-2024: p.137]] / 다른 기준: 중등도 · 중증 악화는 특정 병원체 근거가 없어도 대개 항생제 5–7일, 약 선택은 지역 감수성과 환자 상태에 따른다 [[harrison-22: 303장 p.2259]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 는 증상 수(화농성 객담 포함 2가지 이상) 또는 기계호흡으로 항생제 여부를 가르고 5–7일(외래 5일 이내) · USMLE 는 moderate · severe 악화에 항생제 5–7일.
 

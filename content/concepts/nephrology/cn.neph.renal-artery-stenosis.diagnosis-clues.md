@@ -4,8 +4,8 @@ type: concept
 topic: Nephrology
 see_also: [Cardiology]
 date: 2026-11-21
-updated: 2026-11-21
-version: 1
+updated: 2026-12-24
+version: 2
 outline: h317           # 기본틀 슬롯(content/outline/subjects.yaml) — 22판은 289장 Renovascular Disease 에서 다룬다
 confidence: medium
 roots: [cn.physio.glomerular-hemodynamics.ace-inhibitor-bilateral-ras]
@@ -51,8 +51,8 @@ tables:
     rows:
       - ["노인의 저항성·갑자기 악화된 고혈압", "관류압 저하 → 레닌–앤지오텐신 활성 · 나트륨 배설 감소 · 교감신경 활성", "[[harrison-22: 288장 p.2138]] · [[harrison-22: 289장 p.2150]]"]
       - ["복부(신동맥) 잡음 · 경동맥·대퇴동맥 잡음", "협착부 난류, 다른 혈관의 죽상경화", "[[harrison-22: 288장 p.2139]]"]
-      - ["RAS 차단 뒤 크레아티닌 상승(GFR 감소)", "여과압이 원심성 세동맥 수축에 의존", "[[harrison-22: 289장 p.2151–2152]]"]
-      - ["설명 안 되는 반복 심부전 · 갑작스런 폐부종", "양쪽 협착 → 나트륨·물 저류(박출률으로 설명 안 됨)", "[[harrison-22: 289장 p.2152]] · [[?hirsch-2006]]"]
+      - ["RAS 차단 뒤 크레아티닌 상승(GFR 감소)", "여과압이 원심성 세동맥 수축에 의존", "[[harrison-22: 289장 p.2151–2152]] · [[jones-2025: 5.2.9절]]"]
+      - ["설명 안 되는 반복 심부전 · 갑작스런 폐부종", "양쪽 협착 → 나트륨·물 저류(박출률으로 설명 안 됨)", "[[harrison-22: 289장 p.2152]] · [[jones-2025: Table 10]]"]
       - ["한쪽 콩팥 위축 · 크기 차이", "협착 쪽 만성 허혈", "[[?hirsch-2006]]"]
       - ["관상동맥·말초동맥 질환 동반", "ARAS 유병률 — 관상동맥질환 18~23 %, 대동맥·하지 질환 30 % 넘음", "[[harrison-22: 289장 p.2150]]"]
   - id: types
@@ -114,17 +114,18 @@ sources:
     checked_at: 2026-11-21
     checked: "서지만 — PubMed 메타데이터로 PMID·DOI·쪽 확인(초록 없음). 신동맥 협착 선별 임상 단서(설명 안 되는 폐부종·콩팥 위축·크기 차이 등) 서술은 기억에 기댄 것이라 본문 대조가 필요하다"
     verified: citation
-  - id: whelton-2017
-    org: "ACC/AHA 외 9개 학회"
-    title: "2017 ACC/AHA/AAPA/ABC/ACPM/AGS/APhA/ASH/ASPC/NMA/PCNA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults"
+  - id: jones-2025
+    org: "AHA/ACC 외 11개 학회"
+    title: "2025 AHA/ACC/AANP/AAPA/ABC/ACCP/ACPM/AGS/AMA/ASPC/NMA/PCNA/SGIM Guideline for the Prevention, Detection, Evaluation and Management of High Blood Pressure in Adults"
     kind: guideline
-    year: 2018
-    citation: "Whelton PK, Carey RM, Aronow WS, et al. Hypertension 2018;71(6):e13–e115"
-    doi: "10.1161/HYP.0000000000000065"
-    pmid: "29133356"
-    checked_at: 2026-11-21
-    checked: "서지만 — PubMed 메타데이터로 확인(초록 없음). 문항 해설이 근거로 든 지침이다. 이차성 고혈압 단서표·크레아티닌 상승 문턱은 본문 대조하지 못했다"
-    verified: citation
+    year: 2025
+    citation: "Jones DW, Ferdinand KC, Taler SJ, et al. Circulation 2025;152(11):e114–e218"
+    doi: "10.1161/CIR.0000000000001356"
+    pmid: "40811497"
+    url: "https://doi.org/10.1161/CIR.0000000000001356"
+    checked_at: 2026-12-24
+    checked: "본문 대조(ahajournals.org) — Table 10 신혈관성 고혈압(저항성·갑작스런 발생이나 악화·갑작스런 폐부종·젊은 여성의 이른 발병, 복부 잡음, 도플러·MRA·CTA 선별, 선택적 신동맥 조영 확진); 3.2.3.2절 권고 표(약물 치료 1, 약물 실패 때 재관류 의뢰 2a, 비죽상경화성 협착의 혈관성형술 2b); 5.2.9절 RAS 차단 뒤 eGFR 30 % 이내 감소는 예상된 변화, 30 % 넘게 지속되면 신장내과 의뢰와 신동맥 협착 평가. 정정문 3건(2025-11·2026-04·2026-05)은 이 내용과 무관. 콩팥 크기 차이는 이 지침에 없다"
+    verified: text
   - id: bhalla-2022
     org: "American Heart Association (scientific statement)"
     title: "Revascularization for Renovascular Disease: A Scientific Statement From the American Heart Association"
@@ -206,7 +207,7 @@ figures_none: 이 목표는 병력·검사 수치 조합으로 진단하는 문�
 - 스텐트로 혈류를 되살려도 신기능 회복은 약 25 % 뿐이고, 색전이 생기면 막으려던 고혈압·신부전을 오히려 앞당긴다 [[harrison-22: 289장 p.2151]].
 
 ## 시험 쟁점 — 충돌·맥락·새 근거
-- **Z1 새 근거 · 죽상경화성 협착에 스텐트를 먼저 하나** — 시험 기준: 중등도 협착 RCT 들이 혈압·신기능에서 재관류의 추가 이익을 보이지 못해 약물 치료가 기본 [[harrison-22: 289장 p.2151]] / 다른 기준: AHA 2022 성명은 평균 이익이 작다는 결과가 이익을 보는 집단을 가린다며 선택 집단의 의뢰·재관류를 정리한다 [[bhalla-2022]] / 왜 다른가: RCT 는 중등도·안정 환자 위주였고 급격한 악화·반복 폐부종 환자는 적었다 / 시험에서는: KMLE · USMLE 모두 안정된 ARAS 는 약물 치료, 반복 폐부종·RAS 차단 뒤 급격한 악화·약물 실패면 재관류, FMD 는 혈관성형술.
-- **Z2 맥락 · 크레아티닌 「30 % 넘는 상승」 문턱** — 시험 기준: 해리슨 22판은 숫자 없이 「ACE 억제제·ARB 중 GFR 감소」를 든다 [[harrison-22: 289장 p.2152]] / 다른 기준: 문항 해설과 여러 교재는 30 % 넘는 상승을 문턱으로 쓰지만 근거 지침 원문을 대조하지 못했다 [[?whelton-2017]] / 왜 다른가: 문턱은 RAS 차단을 끊고 협착을 평가할 실무 기준이고, 해리슨은 재관류 고려 인자로만 서술한다 / 시험에서는: 발문에 30 % 넘는 상승이 나오면 협착 단서로 읽는다. 숫자 자체를 묻는 보기는 원문 확인 전까지 단정하지 않는다.
+- **Z1 새 근거 · 죽상경화성 협착에 스텐트를 먼저 하나** — 시험 기준: 중등도 협착 RCT 들이 혈압·신기능에서 재관류의 추가 이익을 보이지 못해 약물 치료가 기본 [[harrison-22: 289장 p.2151]] / 다른 기준: AHA 2022 성명은 평균 이익이 작다는 결과가 이익을 보는 집단을 가린다며 선택 집단의 의뢰·재관류를 정리한다 [[bhalla-2022]]. 2025 AHA/ACC 지침은 약물 치료가 기본(권고 1), 약물 실패(저항성 고혈압·신기능 악화·급성 심부전)면 재관류 의뢰 2a, FMD 같은 비죽상경화성 협착의 혈관성형술 2b 다 [[jones-2025: 3.2.3.2절]] / 왜 다른가: RCT 는 중등도·안정 환자 위주였고 급격한 악화·반복 폐부종 환자는 적었다 / 시험에서는: KMLE · USMLE 모두 안정된 ARAS 는 약물 치료, 반복 폐부종·RAS 차단 뒤 급격한 악화·약물 실패면 재관류, FMD 는 혈관성형술.
+- **Z2 맥락 · 크레아티닌 「30 % 넘는 상승」 문턱** — 시험 기준: 해리슨 22판은 숫자 없이 「ACE 억제제·ARB 중 GFR 감소」를 든다 [[harrison-22: 289장 p.2152]] / 다른 기준: 2025 AHA/ACC 지침은 RAS 차단 뒤 eGFR 이 30 % 까지 떨어지는 것은 예상된 변화라 약을 유지하고, 30 % 넘는 감소가 지속되면 신장내과에 의뢰해 신동맥 협착 등을 평가하라고 한다 [[jones-2025: 5.2.9절]] / 왜 다른가: 문턱은 RAS 차단을 끊고 협착을 평가할 실무 기준이고, 해리슨은 재관류 고려 인자로만 서술한다 / 시험에서는: 발문에 30 % 넘는 상승이 나오면 협착 단서로 읽는다. 30 % 이내 변화만으로 약을 끊는 보기는 틀린다.
 - **Z3 충돌 · 혈장 레닌은 선별 검사인가** — 시험 기준: 레닌은 일시적이고 약물·나트륨에 흔들려 혈관 치료 반응을 예측하지 못한다 [[harrison-22: 289장 p.2150]] / 다른 기준: 같은 판 고혈압 장은 표준화한 혈장 레닌 활성을 선별 검사 목록에 넣는다 [[harrison-22: 288장 p.2139]] / 왜 다른가: 고혈압 장은 다른 이차성 원인을 거르는 넓은 선별, 신혈관 장은 협착 진단·치료 결정의 관점이다 / 시험에서는: 「가장 적절한 선별 검사」는 도플러 초음파·CT 혈관조영, 확진은 혈관조영. 신정맥 레닌 채취는 거의 쓰지 않는다.
-- **Z4 맥락 · 「flash pulmonary edema」와 콩팥 크기 차이** — 시험 기준: 해리슨 22판은 「좌심실 기능으로 설명되지 않는 반복 심부전」을 재관류 고려 인자로 든다 [[harrison-22: 289장 p.2152]] / 다른 기준: 갑작스런 폐부종·콩팥 크기 차이(흔히 1.5 cm 넘게)를 선별 단서로 드는 미국 말초동맥 지침이 있으나 원문을 대조하지 못했다 [[?hirsch-2006]] / 왜 다른가: 해리슨 22판의 이 장들은 단서를 표로 모으지 않는다 / 시험에서는: KMLE · USMLE 모두 박출률 보존 갑작스런 폐부종 + 비대칭 신장은 양쪽 신동맥 협착 단서.
+- **Z4 맥락 · 「flash pulmonary edema」와 콩팥 크기 차이** — 시험 기준: 해리슨 22판은 「좌심실 기능으로 설명되지 않는 반복 심부전」을 재관류 고려 인자로 든다 [[harrison-22: 289장 p.2152]] / 다른 기준: 2025 AHA/ACC 지침은 갑작스런 폐부종을 죽상경화성 신혈관성 고혈압 검사를 시작할 단서로 든다 [[jones-2025: Table 10]]. 콩팥 크기 차이(흔히 1.5 cm 넘게)는 미국 말초동맥 지침의 단서다 [[?hirsch-2006]] / 왜 다른가: 해리슨 22판의 이 장들은 단서를 표로 모으지 않는다 / 시험에서는: KMLE · USMLE 모두 박출률 보존 갑작스런 폐부종 + 비대칭 신장은 양쪽 신동맥 협착 단서.
