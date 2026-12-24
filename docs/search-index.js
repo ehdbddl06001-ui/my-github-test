@@ -1231,7 +1231,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-12-23",
-   "hash": "eee9bd27",
+   "hash": "4ae564f0",
    "topic": "순환기",
    "subtopic": "순환기 — 두근거림과 식은땀으로 실려 온 남성",
    "tags": [
@@ -2377,7 +2377,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-12-21",
-   "hash": "3b8ae1d0",
+   "hash": "e6e69c7d",
    "topic": "Pulmonology",
    "subtopic": "Breathlessness and Wheeze That Persist One Hour after Repeated Nebulizers and Intravenous Steroid in a Woman in Her Mid-twenties with Asthma and a Cold",
    "tags": [
@@ -2854,7 +2854,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-12-20",
-   "hash": "d23c3d0c",
+   "hash": "7b4aaaee",
    "topic": "소화기",
    "subtopic": "소화기 — 간경변 환자의 많은 토혈",
    "tags": [
@@ -5954,7 +5954,7 @@ window.MEDKOS_INDEX = {
    "type": "usmle",
    "unit": "",
    "updated": "2026-12-15",
-   "hash": "76b7fdcd",
+   "hash": "b368a50d",
    "topic": "Pediatrics",
    "subtopic": "Six Days of High Fever, Red Eyes Without Discharge, Cracked Lips and Puffy Hands in a 3-Year-Old Boy Whose Rapid Strep Test Is Negative",
    "tags": [
@@ -5964,12 +5964,12 @@ window.MEDKOS_INDEX = {
     "coronary-aneurysm",
     "fever"
    ],
-   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 375장 The Vasculitis Syndromes; McCrindle BW, et al. Diagnosis, treatment, and long-term management of Kawasaki disease: a scientific statement for health professionals from the American Heart Association. Circulation. 2017;135:e927-e999)",
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 375장 The Vasculitis Syndromes; Jone PN, et al. Update on diagnosis and management of Kawasaki disease: a scientific statement from the American Heart Association. Circulation. 2024;150:e481-e500 (PMID 39534969))",
    "confidence": "high",
    "date": "2026-12-15",
    "path": "content/usmle/usmle-2026-0354.md",
    "snippet": "A 3 year old boy is brought to the physician because of fever up to 40.0 °C (104 °F) for 6 days that has not responded to acetaminophen or ibuprofen. His parents report that he has been very irritable, and both of his eyes became red 4 days",
-   "text": "Pediatrics Six Days of High Fever, Red Eyes Without Discharge, Cracked Lips and Puffy Hands in a 3-Year-Old Boy Whose Rapid Strep Test Is Negative kawasaki-disease ivig aspirin coronary-aneurysm fever USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 375장 The Vasculitis Syndromes; McCrindle BW, et al. Diagnosis, treatment, and long-term management of Kawasaki disease: a scientific statement for health professionals from the American Heart Association. Circulation. 2017;135:e927-e999) A 3 year old boy is brought to the physician because of fever up to 40.0 °C (104 °F) for 6 days that has not responded to acetaminophen or ibuprofen. His parents report that he has been very irritable, and both of his eyes became red 4 days ago. Over the past 2 days, he has developed a rash on his trunk and his hands have become swollen. He attends day care, where several children have had colds. He has received all recommended vaccinations and has no known drug allergies. His vital signs are shown. He is fussy but consolable. There is bilateral conjunctival injection without exudate that spares the area around the iris. The lips are red, dry, and cracked, and the tongue is red with prominent papillae. There is no tonsillar exudate. A single, nontender, 2 cm lymph node is palpable in the right anterior cervical chain. A blanching, maculopapular rash is present over the trunk and groin. The hands and feet are diffusely swollen and red. There is no meningismus or hepatosplenomegaly. Laboratory and imaging results are shown. A throat culture is pending. Which of the following is the most appropriate pharmacotherapy? A. Oral amoxicillin and ibuprofen B. Intravenous immune globulin and aspirin C. Oral prednisolone and aspirin D. Intravenous ceftriaxone and vancomycin E. Oral ibuprofen and observation 5일 이상의 열에 주요 소견 다섯 가지 — 삼출물 없이 홍채 둘레를 비켜 가는 결막 충혈, 입술 · 혀 변화, 다형 발진, 손발 부종 · 홍반, 한쪽 1.5 cm 이상 경부 림프절 — 가 있어 가와사키병이다. 관상동맥이 아직 정상이어도 발열 10일 이내에 정맥 면역글로불린과 아스피린으로 치료해야 관상동맥류를 줄일 수 있다."
+   "text": "Pediatrics Six Days of High Fever, Red Eyes Without Discharge, Cracked Lips and Puffy Hands in a 3-Year-Old Boy Whose Rapid Strep Test Is Negative kawasaki-disease ivig aspirin coronary-aneurysm fever USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 375장 The Vasculitis Syndromes; Jone PN, et al. Update on diagnosis and management of Kawasaki disease: a scientific statement from the American Heart Association. Circulation. 2024;150:e481-e500 (PMID 39534969)) A 3 year old boy is brought to the physician because of fever up to 40.0 °C (104 °F) for 6 days that has not responded to acetaminophen or ibuprofen. His parents report that he has been very irritable, and both of his eyes became red 4 days ago. Over the past 2 days, he has developed a rash on his trunk and his hands have become swollen. He attends day care, where several children have had colds. He has received all recommended vaccinations and has no known drug allergies. His vital signs are shown. He is fussy but consolable. There is bilateral conjunctival injection without exudate that spares the area around the iris. The lips are red, dry, and cracked, and the tongue is red with prominent papillae. There is no tonsillar exudate. A single, nontender, 2 cm lymph node is palpable in the right anterior cervical chain. A blanching, maculopapular rash is present over the trunk and groin. The hands and feet are diffusely swollen and red. There is no meningismus or hepatosplenomegaly. Laboratory and imaging results are shown. A throat culture is pending. Which of the following is the most appropriate pharmacotherapy? A. Oral amoxicillin and ibuprofen B. Intravenous immune globulin and aspirin C. Oral prednisolone and aspirin D. Intravenous ceftriaxone and vancomycin E. Oral ibuprofen and observation 5일 이상의 열에 주요 소견 다섯 가지 — 삼출물 없이 홍채 둘레를 비켜 가는 결막 충혈, 입술 · 혀 변화, 다형 발진, 손발 부종 · 홍반, 한쪽 1.5 cm 이상 경부 림프절 — 가 있어 가와사키병이다. 관상동맥이 아직 정상이어도 발열 10일 이내에 정맥 면역글로불린과 아스피린으로 치료해야 관상동맥류를 줄일 수 있다."
   },
   {
    "id": "usmle-2026-0353",
@@ -7237,7 +7237,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-12-13",
-   "hash": "74de39a2",
+   "hash": "f398aa63",
    "topic": "혈액·종양",
    "subtopic": "혈액·종양 — 혈소판감소 · 용혈 · 혼동이 함께 온 젊은 여성",
    "tags": [
@@ -7317,7 +7317,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-12-13",
-   "hash": "5b585252",
+   "hash": "fe8c38bc",
    "topic": "소아과",
    "subtopic": "소아청소년 — 6일째 열과 결막 충혈, 입술 갈라짐",
    "tags": [
@@ -8157,7 +8157,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-12-11",
-   "hash": "7f19c8fd",
+   "hash": "9f9b2e08",
    "topic": "Pediatrics",
    "subtopic": "Six Days of High Fever with Red Eyes, Cracked Lips and Swollen Red Hands in a Three-year-old Boy",
    "tags": [
@@ -8851,7 +8851,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-12-10",
-   "hash": "42eea6fa",
+   "hash": "03b7fc43",
    "topic": "호흡기",
    "subtopic": "호흡기 — 속효성 기관지확장제만 쓰는 경증 천식",
    "tags": [
@@ -9467,7 +9467,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-12-09",
-   "hash": "3a800c86",
+   "hash": "561c9d95",
    "topic": "Gastroenterology",
    "subtopic": "The Fourth Hospital Day after Banding for Vomited Blood with No Further Bleeding in a Man in His Mid-fifties with Alcohol-related Liver Disease",
    "tags": [
@@ -9527,7 +9527,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-12-09",
-   "hash": "9c3fe5a8",
+   "hash": "6d53fdd4",
    "topic": "Pulmonology",
    "subtopic": "Six Months of Night-time Cough and Wheeze a Few Times a Month with Colds and Cold Air in an Office Worker in Her Mid-twenties",
    "tags": [
@@ -11906,7 +11906,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-12-08",
-   "hash": "c482084b",
+   "hash": "ff25549b",
    "topic": "소화기",
    "subtopic": "소화기 — 간경변 환자의 토혈",
    "tags": [
@@ -12111,7 +12111,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-12-08",
-   "hash": "eee45314",
+   "hash": "fddac00a",
    "topic": "안과",
    "subtopic": "안과 — 임신 초기 제1형 당뇨병 여성의 안저 검사",
    "tags": [
@@ -12507,7 +12507,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-12-07",
-   "hash": "351a1252",
+   "hash": "4b17946b",
    "topic": "Pulmonology",
    "subtopic": "Fainting and Breathlessness with a Low Blood Pressure That Does Not Rise after Fluids Three Weeks into a Leg Cast in a Woman in Her Mid-fifties",
    "tags": [
@@ -12892,7 +12892,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-12-06",
-   "hash": "0a0609e3",
+   "hash": "7658165a",
    "topic": "호흡기",
    "subtopic": "호흡기 — 열과 기침, 혼동을 보이는 고령 폐렴 환자의 치료 장소와 항생제",
    "tags": [
@@ -15364,7 +15364,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-12-01",
-   "hash": "460e57d8",
+   "hash": "c55b1c3a",
    "topic": "내분비",
    "subtopic": "내분비 — 세 가지 약에도 조절되지 않는 고혈압과 저칼륨혈증",
    "tags": [
@@ -16197,7 +16197,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-11-30",
-   "hash": "4b840acf",
+   "hash": "72f67bc6",
    "topic": "Cardiology",
    "subtopic": "Three Nights of Sleeping on Three Pillows with Crackles and Warm Hands in a Man Who Stopped One Heart Pill after a Heart Attack",
    "tags": [
@@ -16453,8 +16453,8 @@ window.MEDKOS_INDEX = {
    "id": "cn.heme.ttp.immediate-plasma-exchange",
    "type": "concept",
    "unit": "",
-   "updated": "2026-12-01",
-   "hash": "7f42d628",
+   "updated": "2026-12-24",
+   "hash": "1d7a344a",
    "topic": "Hematology",
    "subtopic": "혈전성 혈소판감소자색반병 — 결과 전에 혈장교환",
    "tags": [],
@@ -16463,7 +16463,7 @@ window.MEDKOS_INDEX = {
    "date": "2026-11-30",
    "path": "content/concepts/hematology-oncology/cn.heme.ttp.immediate-plasma-exchange.md",
    "snippet": "판단 — 왜 혈장교환이 먼저인가 분열적혈구 + 혈소판감소 + 정상 PT · aPTT 는 혈전성 미세혈관병증이고, 신경 증상 · 발열이 있으면 TTP 다 [[harrison 22: 120장 p.924]]. TTP 는 빨리 치료하지 않으면 치명적이다 — 혈장교환이 사망률을 85~100 % 에서 10~30 % 로 낮췄다 [[harrison 22: 120장 p.925]]. 그래서 ADAMTS13 결과를 기다리지 않는다. 혈소판이 낮은",
-   "text": "Hematology 혈전성 혈소판감소자색반병 — 결과 전에 혈장교환 혈전성 혈소판감소자색반병(thrombotic thrombocytopenic purpura, TTP) 판단 — 왜 혈장교환이 먼저인가 분열적혈구 + 혈소판감소 + 정상 PT · aPTT 는 혈전성 미세혈관병증이고, 신경 증상 · 발열이 있으면 TTP 다 [[harrison 22: 120장 p.924]]. TTP 는 빨리 치료하지 않으면 치명적이다 — 혈장교환이 사망률을 85~100 % 에서 10~30 % 로 낮췄다 [[harrison 22: 120장 p.925]]. 그래서 ADAMTS13 결과를 기다리지 않는다. 혈소판이 낮은 이유는 소모라서 수혈은 답이 아니다. 기전 — 잘리지 않은 폰빌레브란트인자가 혈소판을 붙잡는다 내피세포는 폰빌레브란트인자를 초거대 다량체로 내보내고, 혈장 금속단백분해효소 ADAMTS13 이 이를 작게 자른다. 자가항체(또는 선천 결핍)로 ADAMTS13 이 일하지 못하면 초거대 다량체가 남아 미세혈관에서 혈소판을 붙잡아 응집시킨다 [[harrison 22: 120장 p.925]]. 혈소판은 혈전에 쓰여 줄고, 좁아진 혈관을 지나던 적혈구가 찢겨 분열적혈구가 되며, 뇌 · 신장 · 심장의 미세혈관이 막혀 신경 증상 · 신기능 저하가 온다. 응고인자는 소모되지 않아 PT · aPTT 는 정상이다 [[harrison 22: 120장 p.924]]. 가르는 소견 — 응고 검사와 신장 용혈의 증거: LDH · 비포합 빌리루빈 상승, 합토글로빈 감소 [[harrison 22: 120장 p.924]]. 직접 항글로불린 음성은 자가면역 용혈이 아님을 보여 준다. PT · aPTT 가 늘었으면 파종혈관내응고 쪽이다(표). 소아의 혈성 설사 뒤 급성 신부전이 주인공이면 용혈요독증후군이다 [[harrison 22: 120장 p.925]]. 처음 낼 검사: PT · aPTT, 혈소판을 포함한 혈구 · 도말, ADAMTS13 활성도, LDH, 빌리루빈, 합토글로빈, 직접 항글로불린 [[harrison 22: 120장 p.925]]. 선택 — 혈장교환과 보조 1. 혈장교환을 바로 시작하고 혈소판이 정상이 되고 용혈이 멎은 뒤 적어도 2일 더 한다 [[harrison 22: 120장 p.925]]. 2. 글루코코르티코이드는 혈장교환의 보조로 쓴다. 리툭시맙을 처음부터 더하면 재발이 준다 [[harrison 22: 120장 p.925]]. 3. 카플라시주맙(폰빌레브란트인자 나노바디)은 ADAMTS13 < 10 % 이거나 임상 확률이 높을 때 사망과 치료 부담을 줄인다 [[harrison 22: 120장 p.925]]. 4. 재평가: 혈소판 · LDH 추이. 30일 안 재발이 25~45 % 라 끝나도 추적한다 [[harrison 22: 120장 p.925]]. 권고와 예외 혈소판 수혈은 생명을 위협하는 출혈이나 필수 시술이 없으면 하지 않는다 [[?isth ttp 2020]]. 약물(티클로피딘 · 사이클로스포린 · 젬시타빈 등) 관련 미세혈관병증은 약을 끊거나 줄이면 대개 나아진다 [[harrison 22: 120장 p.925]]. 시험 쟁점 — 충돌·맥락·새 근거 Z1 맥락 · 리툭시맙 · 카플라시주맙을 언제 더하나 — 시험 기준: 첫 처치는 혈장교환 + 글루코코르티코이드 [[harrison 22: 120장 p.925]] / 다른 기준: 해리슨이 옮긴 ISTH 지침은 카플라시주맙 · 리툭시맙을 ADAMTS13 진단값(대개 < 10 %)이 확인된 사람에게만 시작하라고 권한다 [[harrison 22: 120장 p.925]] / 왜 다른가: 부작용 · 비용 때문에 확진 뒤로 미룬다 / 시험에서는: KMLE · USMLE 모두 「결과 전 혈장교환」이 답이고, 추가 약은 확진 뒤다."
+   "text": "Hematology 혈전성 혈소판감소자색반병 — 결과 전에 혈장교환 혈전성 혈소판감소자색반병(thrombotic thrombocytopenic purpura, TTP) 판단 — 왜 혈장교환이 먼저인가 분열적혈구 + 혈소판감소 + 정상 PT · aPTT 는 혈전성 미세혈관병증이고, 신경 증상 · 발열이 있으면 TTP 다 [[harrison 22: 120장 p.924]]. TTP 는 빨리 치료하지 않으면 치명적이다 — 혈장교환이 사망률을 85~100 % 에서 10~30 % 로 낮췄다 [[harrison 22: 120장 p.925]]. 그래서 ADAMTS13 결과를 기다리지 않는다. 혈소판이 낮은 이유는 소모라서 수혈은 답이 아니다. 기전 — 잘리지 않은 폰빌레브란트인자가 혈소판을 붙잡는다 내피세포는 폰빌레브란트인자를 초거대 다량체로 내보내고, 혈장 금속단백분해효소 ADAMTS13 이 이를 작게 자른다. 자가항체(또는 선천 결핍)로 ADAMTS13 이 일하지 못하면 초거대 다량체가 남아 미세혈관에서 혈소판을 붙잡아 응집시킨다 [[harrison 22: 120장 p.925]]. 혈소판은 혈전에 쓰여 줄고, 좁아진 혈관을 지나던 적혈구가 찢겨 분열적혈구가 되며, 뇌 · 신장 · 심장의 미세혈관이 막혀 신경 증상 · 신기능 저하가 온다. 응고인자는 소모되지 않아 PT · aPTT 는 정상이다 [[harrison 22: 120장 p.924]]. 가르는 소견 — 응고 검사와 신장 용혈의 증거: LDH · 비포합 빌리루빈 상승, 합토글로빈 감소 [[harrison 22: 120장 p.924]]. 직접 항글로불린 음성은 자가면역 용혈이 아님을 보여 준다. PT · aPTT 가 늘었으면 파종혈관내응고 쪽이다(표). 소아의 혈성 설사 뒤 급성 신부전이 주인공이면 용혈요독증후군이다 [[harrison 22: 120장 p.925]]. 처음 낼 검사: PT · aPTT, 혈소판을 포함한 혈구 · 도말, ADAMTS13 활성도, LDH, 빌리루빈, 합토글로빈, 직접 항글로불린 [[harrison 22: 120장 p.925]]. 선택 — 혈장교환과 보조 1. 혈장교환을 바로 시작해 매일 혈장량의 1.0~1.5배를 바꾼다 [[isth ttp 2025: 진료 선언 3]]. 혈소판이 정상이 되고 용혈이 멎은 뒤 적어도 2일 더 한다 [[harrison 22: 120장 p.925]]. 2. 글루코코르티코이드를 혈장교환과 함께 쓴다(강한 권고) [[isth ttp 2025: 권고 1]]. 리툭시맙을 처음부터 더하면 재발이 준다 [[harrison 22: 120장 p.925]] — 추가는 조건부 권고다 [[isth ttp 2025: 권고 2]]. 3. 카플라시주맙(폰빌레브란트인자 나노바디)은 ADAMTS13 < 10 % 이거나 임상 확률이 높을 때 사망과 치료 부담을 줄인다 [[harrison 22: 120장 p.925]]. 이것도 조건부 권고이고 [[isth ttp 2025: 권고 5]], 국내에는 아직 들어오지 않았다 [[kr ttp 2026: 카플라시주맙 절]]. 4. 재평가: 혈소판 · LDH 추이. 30일 안 재발이 25~45 % 라 끝나도 추적한다 [[harrison 22: 120장 p.925]]. 5. 관해기: ADAMTS13 활성을 처음 3개월은 매달, 첫해는 3개월마다, 그 뒤 6~12개월마다 잰다 [[isth ttp 2025: 진료 선언 13]]. 증상이 없어도 낮게 이어지면 리툭시맙 예방을 제안한다(조건부) [[isth ttp 2025: 권고 6]]. 권고와 예외 출혈이 없으면 혈소판을 예방 목적으로 수혈하지 않는다. 심한 출혈이나 출혈 위험이 큰 시술에는 쓸 수 있다 [[isth ttp 2025: 진료 선언 8]]. 선천성 TTP 의 관해기 예방은 재조합 ADAMTS13 을 혈장 주입보다 강하게 권고한다 [[isth ttp 2025: 권고 8b]]. 구할 수 없으면 지켜보기보다 혈장 주입을 제안한다(조건부) [[isth ttp 2025: 권고 7]]. 약물(티클로피딘 · 사이클로스포린 · 젬시타빈 등) 관련 미세혈관병증은 약을 끊거나 줄이면 대개 나아진다 [[harrison 22: 120장 p.925]]. 시험 쟁점 — 충돌·맥락·새 근거 Z1 맥락 · 리툭시맙 · 카플라시주맙을 언제 더하나 — 시험 기준: 의심이 크면 ADAMTS13 결과 전에 혈장교환 + 글루코코르티코이드 [[isth ttp 2025: 진료 선언 3]] / 다른 기준: 해리슨이 옮긴 ISTH 지침은 카플라시주맙 · 리툭시맙을 ADAMTS13 진단값(대개 < 10 %)이 확인된 사람에게만 시작하라고 권한다 [[harrison 22: 120장 p.925]]. 2025 갱신판 고찰은 카플라시주맙을 되도록 일찍, 3일 안에 시작하라고 적는다 [[isth ttp 2025: 고찰]] / 왜 다른가: 확진을 기다리는 쪽은 부작용 · 비용을, 서두르는 쪽은 늦게 쓰면 미세혈전 손상이 이미 생긴 뒤라는 점을 본다 / 시험에서는: KMLE · USMLE 모두 「결과 전 혈장교환」이 답이다. 추가 약은 그다음 결정이고, 확진을 서둘러 정한다."
   },
   {
    "id": "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism",
@@ -16856,7 +16856,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-11-29",
-   "hash": "7f9981ec",
+   "hash": "e0614558",
    "topic": "혈액·종양",
    "subtopic": "혈액·종양 — 발열·의식 혼란과 혈소판감소",
    "tags": [
@@ -22112,7 +22112,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-11-22",
-   "hash": "a386498a",
+   "hash": "69f624fb",
    "topic": "내분비",
    "subtopic": "내분비 — 저칼륨혈증 동반 고혈압과 부신 결절",
    "tags": [
@@ -22150,7 +22150,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-11-22",
-   "hash": "808ba06a",
+   "hash": "cfde923d",
    "topic": "혈액·종양",
    "subtopic": "혈액 — 혼동과 자반을 보이는 젊은 여성의 혈구감소",
    "tags": [
@@ -22687,8 +22687,8 @@ window.MEDKOS_INDEX = {
    "id": "cn.neph.uremic-pericarditis.urgent-dialysis",
    "type": "concept",
    "unit": "",
-   "updated": "2026-11-21",
-   "hash": "968c7f8d",
+   "updated": "2026-12-24",
+   "hash": "587782a1",
    "topic": "Nephrology",
    "subtopic": "요독성 심낭염 — 투석 시작이 치료, 천자는 압전일 때",
    "tags": [],
@@ -22697,14 +22697,14 @@ window.MEDKOS_INDEX = {
    "date": "2026-11-21",
    "path": "content/concepts/nephrology/cn.neph.uremic-pericarditis.urgent-dialysis.md",
    "snippet": "판단 — 왜 긴급 투석이 먼저인가 진행된 요독(투석 전 5단계 만성콩팥병) 환자의 심낭염은 요독성 심낭염 이다. 이것은 투석을 긴급히 시작할(이미 투석 중이면 강화할) 절대 적응 이다 [[harrison 22: 322장 p.2392]]. 원인이 쌓인 요독 물질이라 그것을 치우는 투석이 원인 치료다. 소염제·스테로이드·항생제는 원인을 건드리지 못한다. 처치를 바꾸는 것은 삼출의 양이 아니라 압전 이다. 압전이면 먼저 심낭천자를 ",
-   "text": "Nephrology 요독성 심낭염 — 투석 시작이 치료, 천자는 압전일 때 요독성 심낭염(uremic pericarditis) 판단 — 왜 긴급 투석이 먼저인가 진행된 요독(투석 전 5단계 만성콩팥병) 환자의 심낭염은 요독성 심낭염 이다. 이것은 투석을 긴급히 시작할(이미 투석 중이면 강화할) 절대 적응 이다 [[harrison 22: 322장 p.2392]]. 원인이 쌓인 요독 물질이라 그것을 치우는 투석이 원인 치료다. 소염제·스테로이드·항생제는 원인을 건드리지 못한다. 처치를 바꾸는 것은 삼출의 양이 아니라 압전 이다. 압전이면 먼저 심낭천자를 하고, 아니면 투석으로 삼출을 줄이며 압전 징후를 계속 본다 [[harrison 22: 281장 p.2082–2083]]. 심낭액이 출혈하기 쉬워 혈액투석은 헤파린 없이 한다 [[harrison 22: 322장 p.2392]]. 기전 — 요독 물질에서 심낭염으로 사구체여과율이 떨어지면 콩팥이 버리던 여러 질소 대사물·단백결합 물질이 쌓여 요독 증후군이 된다. 요소·크레아티닌은 쉽게 재는 불완전한 대리 표지 일 뿐 증상을 직접 일으키는 물질이 아니다 [[harrison 22: 322장 p.2389]] — 그래서 투석 시작은 수치보다 증상으로 정한다. 장막이 요독에 반응해 섬유소성 심낭염과 장액혈성 삼출이 생긴다. 요독의 혈소판 기능 이상이 겹쳐 투석 전에는 출혈성 삼출도 보인다 [[harrison 22: 281장 p.2083]] [[harrison 22: 322장 p.2393]]. 마찰음은 흔하지만 통증은 없거나 가벼운 경우가 많다 [[harrison 22: 281장 p.2083]]. 심전도의 미만성 ST 상승·PR 하강은 심외막 아래 염증의 표지로 [[harrison 22: 281장 p.2079]], 진단은 흉막성 흉통 + 마찰음으로 한다 [[harrison 22: 322장 p.2392]]. 조기 투석으로 드물어졌고, 지금은 투석 시작 환자보다 투석이 부족하거나 지키지 않는 환자에서 더 본다 [[harrison 22: 322장 p.2392]]. 가르는 소견 — 압전인가, 원인이 요독인가 압전 : 저혈압·심음 약화·목정맥 확장(Beck 세 징후), 흡기 때 수축기혈압이 10 mmHg 넘게 떨어지는 기이맥(pulsus paradoxus), 심초음파에서 우심실 자유벽·우심방의 확장기 허탈 [[harrison 22: 281장 p.2081–2082]]. 하나도 없으면 천자를 서두를 이유가 없다. 원인 : 신기능이 정상이면 바이러스·특발성, 감염 병소와 발열이 있으면 화농성, 트로포닌 상승은 심근 손상 쪽을 본다(표). 선택 — 투석 긴급 적응(AEIOU) 투석은 산증·고칼륨·체액 과부하가 내과 치료에 불응하거나, 일부 중독, 요독의 심한 합병증이 있을 때 시작한다 [[harrison 22: 321장 p.2384]] [[harrison 22: 323장 p.2398]]. 요독성 심낭염은 이 중 「U」에 속하고, 나타나면 다른 적응을 기다리지 않는다. 권고와 예외 투석 중에도 삼출이 재발하거나 압전이 임박하면 배액을 고려하고, 재발·지속하면 심낭창·심낭절제를 한다 [[harrison 22: 322장 p.2392]] [[harrison 22: 281장 p.2083]]. 비스테로이드소염제·콜히친은 고려할 수는 있으나 비스테로이드소염제는 신기능을 떨어뜨릴 수 있고 [[harrison 22: 322장 p.2392]], 콜히친은 신기능 장애에서 금기다 [[harrison 22: 281장 p.2080]]. 집중 투석의 구체 일정(매일·주 5–7회, 1–2주)과 반응률은 해리슨에 없고, 심낭질환 지침 원문은 대조하지 못했다 [[?adler 2015]]. 시험 쟁점 — 충돌·맥락·새 근거 Z1 충돌 · 비스테로이드소염제를 함께 쓰는가 — 시험 기준: 치료는 긴급 투석이고, 비스테로이드소염제는 신기능을 떨어뜨릴 수 있어 고려 대상일 뿐이다 [[harrison 22: 322장 p.2392]] / 다른 기준: 해리슨 심낭질환 장은 「비스테로이드소염제 + 투석 강화」가 대개 충분하다고 쓴다 [[harrison 22: 281장 p.2083]] / 왜 다른가: 심장 장은 투석 중 환자를 포함한 신부전 심낭염 전체를, 콩팥 장은 투석 전 환자의 남은 신기능을 기준으로 쓴다 / 시험에서는: KMLE · USMLE 모두 보기에 투석 시작(또는 강화)이 있으면 그것이 답이고, 비스테로이드소염제 단독은 답이 아니다. Z2 맥락 · 「드문 적응」인데 「절대 적응」 — 시험 기준: 요독성 심낭염은 긴급 투석의 절대 적응이다 [[harrison 22: 322장 p.2392]] / 다른 기준: 같은 장은 뇌병증·심낭염이 매우 늦은 합병증이라 요즘은 투석 시작 이유가 되는 일이 드물다고 쓴다 [[harrison 22: 322장 p.2397]] / 왜 다른가: 하나는 빈도(조기 시작으로 줄었다), 하나는 생겼을 때의 무게다 / 시험에서는: KMLE · USMLE 모두 나타나면 사구체여과율과 무관하게 투석이다. Z3 맥락 · 사구체여과율 <10 기준 — 시험 기준: 불응 소견과 요독 증상이 적응이고, 수치 하나는 절대 기준이 아니다 [[harrison 22: 323장 p.2398]] / 다른 기준: 같은 쪽의 흔히 받아들여지는 기준 목록에는 사구체여과율 <10 mL/min/1.73 m² 가 들어 있다 [[harrison 22: 323장 p.2398]] / 왜 다른가: 관행 목록과, 증상 없는 선제 시작(10–14)이 이득 없다는 근거가 함께 실려 있다 / 시험에서는: KMLE · USMLE 모두 결정 단서는 수치가 아니라 심낭염·불응 소견이다."
+   "text": "Nephrology 요독성 심낭염 — 투석 시작이 치료, 천자는 압전일 때 요독성 심낭염(uremic pericarditis) 판단 — 왜 긴급 투석이 먼저인가 진행된 요독(투석 전 5단계 만성콩팥병) 환자의 심낭염은 요독성 심낭염 이다. 이것은 투석을 긴급히 시작할(이미 투석 중이면 강화할) 절대 적응 이다 [[harrison 22: 322장 p.2392]]. 원인이 쌓인 요독 물질이라 그것을 치우는 투석이 원인 치료다. 소염제·스테로이드·항생제는 원인을 건드리지 못한다. 처치를 바꾸는 것은 삼출의 양이 아니라 압전 이다. 압전이면 먼저 심낭천자를 하고, 아니면 투석으로 삼출을 줄이며 압전 징후를 계속 본다 [[harrison 22: 281장 p.2082–2083]]. 심낭액이 출혈하기 쉬워 혈액투석은 헤파린 없이 한다 [[harrison 22: 322장 p.2392]]. 기전 — 요독 물질에서 심낭염으로 사구체여과율이 떨어지면 콩팥이 버리던 여러 질소 대사물·단백결합 물질이 쌓여 요독 증후군이 된다. 요소·크레아티닌은 쉽게 재는 불완전한 대리 표지 일 뿐 증상을 직접 일으키는 물질이 아니다 [[harrison 22: 322장 p.2389]] — 그래서 투석 시작은 수치보다 증상으로 정한다. 장막이 요독에 반응해 섬유소성 심낭염과 장액혈성 삼출이 생긴다. 요독의 혈소판 기능 이상이 겹쳐 투석 전에는 출혈성 삼출도 보인다 [[harrison 22: 281장 p.2083]] [[harrison 22: 322장 p.2393]]. 마찰음은 흔하지만 통증은 없거나 가벼운 경우가 많다 [[harrison 22: 281장 p.2083]]. 심전도의 미만성 ST 상승·PR 하강은 심외막 아래 염증의 표지로 [[harrison 22: 281장 p.2079]], 진단은 흉막성 흉통 + 마찰음으로 한다 [[harrison 22: 322장 p.2392]]. 조기 투석으로 드물어졌고, 지금은 투석 시작 환자보다 투석이 부족하거나 지키지 않는 환자에서 더 본다 [[harrison 22: 322장 p.2392]]. 가르는 소견 — 압전인가, 원인이 요독인가 압전 : 저혈압·심음 약화·목정맥 확장(Beck 세 징후), 흡기 때 수축기혈압이 10 mmHg 넘게 떨어지는 기이맥(pulsus paradoxus), 심초음파에서 우심실 자유벽·우심방의 확장기 허탈 [[harrison 22: 281장 p.2081–2082]]. 하나도 없으면 천자를 서두를 이유가 없다. 원인 : 신기능이 정상이면 바이러스·특발성, 감염 병소와 발열이 있으면 화농성, 트로포닌 상승은 심근 손상 쪽을 본다(표). 선택 — 투석 긴급 적응(AEIOU) 투석은 산증·고칼륨·체액 과부하가 내과 치료에 불응하거나, 일부 중독, 요독의 심한 합병증이 있을 때 시작한다 [[harrison 22: 321장 p.2384]] [[harrison 22: 323장 p.2398]]. 요독성 심낭염은 이 중 「U」에 속하고, 나타나면 다른 적응을 기다리지 않는다. 권고와 예외 투석 중에도 삼출이 재발하거나 압전이 임박하면 배액을 고려하고, 재발·지속하면 심낭창·심낭절제를 한다 [[harrison 22: 322장 p.2392]] [[harrison 22: 281장 p.2083]]. 비스테로이드소염제·콜히친은 고려할 수는 있으나 비스테로이드소염제는 신기능을 떨어뜨릴 수 있고 [[harrison 22: 322장 p.2392]], 콜히친은 신기능 장애에서 금기다 [[harrison 22: 281장 p.2080]]. 유럽 지침(2015)의 순서: 투석(시작 또는 강화, IIa) → 반응이 없으면 심낭천자·배액(IIb), 비스테로이드소염제·스테로이드(IIb). 콜히친은 중증 신장애에서 금기(III) [[adler 2015: 5.3절 신부전 심낭염 · 권고 표]]. 집중 투석은 보통 매일 10–14일이고, 대개 약 85 % 가 호전되며 최대 15 % 가 재발한다 [[hd pericarditis 2025: 2.6 Treatment]]. 시험 쟁점 — 충돌·맥락·새 근거 Z1 충돌 · 비스테로이드소염제를 함께 쓰는가 — 시험 기준: 치료는 긴급 투석이고, 비스테로이드소염제는 신기능을 떨어뜨릴 수 있어 고려 대상일 뿐이다 [[harrison 22: 322장 p.2392]] / 다른 기준: 해리슨 심낭질환 장은 「비스테로이드소염제 + 투석 강화」가 대개 충분하다고 쓴다 [[harrison 22: 281장 p.2083]]. 유럽 지침(2015)은 집중 투석이 듣지 않을 때만 고려하게 한다 [[adler 2015: 5.3절 신부전 심낭염 · 권고 표]] / 왜 다른가: 심장 장은 투석 중 환자를 포함한 신부전 심낭염 전체를, 콩팥 장은 투석 전 환자의 남은 신기능을 기준으로 쓴다 / 시험에서는: KMLE · USMLE 모두 보기에 투석 시작(또는 강화)이 있으면 그것이 답이고, 비스테로이드소염제 단독은 답이 아니다. Z2 맥락 · 「드문 적응」인데 「절대 적응」 — 시험 기준: 요독성 심낭염은 긴급 투석의 절대 적응이다 [[harrison 22: 322장 p.2392]] / 다른 기준: 같은 장은 뇌병증·심낭염이 매우 늦은 합병증이라 요즘은 투석 시작 이유가 되는 일이 드물다고 쓴다 [[harrison 22: 322장 p.2397]] / 왜 다른가: 하나는 빈도(조기 시작으로 줄었다), 하나는 생겼을 때의 무게다 / 시험에서는: KMLE · USMLE 모두 나타나면 사구체여과율과 무관하게 투석이다. Z3 맥락 · 사구체여과율 <10 기준 — 시험 기준: 불응 소견과 요독 증상이 적응이고, 수치 하나는 절대 기준이 아니다 [[harrison 22: 323장 p.2398]] / 다른 기준: 같은 쪽의 흔히 받아들여지는 기준 목록에는 사구체여과율 <10 mL/min/1.73 m² 가 들어 있다 [[harrison 22: 323장 p.2398]] / 왜 다른가: 관행 목록과, 증상 없는 선제 시작(10–14)이 이득 없다는 근거가 함께 실려 있다 / 시험에서는: KMLE · USMLE 모두 결정 단서는 수치가 아니라 심낭염·불응 소견이다."
   },
   {
    "id": "cn.neph.renal-artery-stenosis.diagnosis-clues",
    "type": "concept",
    "unit": "",
-   "updated": "2026-11-21",
-   "hash": "f193b73c",
+   "updated": "2026-12-24",
+   "hash": "9f59974c",
    "topic": "Nephrology",
    "subtopic": "신동맥 협착 — ACE 억제제 뒤 크레아티닌 상승이 단서",
    "tags": [],
@@ -22713,7 +22713,7 @@ window.MEDKOS_INDEX = {
    "date": "2026-11-21",
    "path": "content/concepts/nephrology/cn.neph.renal-artery-stenosis.diagnosis-clues.md",
    "snippet": "판단 — 어떤 단서가 신동맥 협착을 가리키나 신동맥 협착(renal artery stenosis) 은 흔하고 대개 천천히 진행하며 혈역학 영향이 작은 경우가 많다 — 그래서 임상 단서가 모일 때 의심한다 [[harrison 22: 289장 p.2150]]. 가장 흔한 그림은 흡연·관상동맥질환이 있는 노인의 저항성 또는 갑자기 악화된 고혈압 + 복부 잡음이다 [[harrison 22: 288장 p.2138–2139]]. 안지오텐",
-   "text": "Nephrology 신동맥 협착 — ACE 억제제 뒤 크레아티닌 상승이 단서 신동맥 협착(renal artery stenosis) · 신혈관성 고혈압(renovascular hypertension) 판단 — 어떤 단서가 신동맥 협착을 가리키나 신동맥 협착(renal artery stenosis) 은 흔하고 대개 천천히 진행하며 혈역학 영향이 작은 경우가 많다 — 그래서 임상 단서가 모일 때 의심한다 [[harrison 22: 289장 p.2150]]. 가장 흔한 그림은 흡연·관상동맥질환이 있는 노인의 저항성 또는 갑자기 악화된 고혈압 + 복부 잡음이다 [[harrison 22: 288장 p.2138–2139]]. 안지오텐신전환효소억제제(ACE 억제제)·ARB 뒤 크레아티닌 상승 과 한쪽 콩팥 위축은 협착 쪽으로 기울게 하는 강한 단서다 [[harrison 22: 289장 p.2152]]. 박출률로 설명되지 않는 반복 심부전·갑작스런 폐부종은 양쪽(또는 단일 기능 콩팥) 협착을 가리킨다 [[harrison 22: 289장 p.2152]]. 소변 침사가 깨끗하고 시술 같은 계기가 없다는 음성 소견 이 사구체신염·간질신염·콜레스테롤 색전을 밀어낸다. 기전 — 관류압 저하에서 고혈압·신기능 악화로 내경을 70~80 % 넘게 막는 협착은 콩팥 관류압을 낮춰 레닌–앤지오텐신계를 켜고, 나트륨 배설을 줄이며, 교감신경을 활성화한다. 그 결과 초기에는 앤지오텐신에 의존하는 고혈압, 크게 흔들리는 혈압, 일주기 리듬 소실, 좌심실 비대·신섬유화 같은 표적 장기 손상이 빨라진다 [[harrison 22: 289장 p.2150]]. 낮아진 관류압에서도 여과가 유지되는 것은 앤지오텐신 II 가 원심성 세동맥 을 조여 사구체 압력을 받쳐 주기 때문이다. RAS 를 막으면 이 받침이 빠져 GFR 이 떨어진다 — 캡토프릴 신장스캔이 좌우 차이를 키워 보여 주는 것도 같은 원리다 [[harrison 22: 289장 p.2151]]. 한쪽 협착이면 반대쪽 콩팥이 압력 나트륨 배설로 용적을 덜어 준다. 양쪽이면 덜어 줄 콩팥이 없어 나트륨·물이 쌓이고 폐부종으로 드러난다. 오래된 협착은 협착 쪽 콩팥을 위축시키고(허혈성 신병증), 고혈압이 반대쪽까지 다치게 해 전체 GFR 이 떨어진다 [[harrison 22: 289장 p.2150]]. 가르는 소견 — 죽상경화 vs 섬유근이형성 원인의 약 90 % 는 죽상경화(ARAS), 약 10 % 는 섬유근이형성(fibromuscular dysplasia, FMD)이다 [[harrison 22: 288장 p.2138]]. 나이와 병변 위치가 둘을 가르고, 이 구분이 치료를 가른다 — FMD 는 혈관성형술로 완치될 수 있어 신혈관성 고혈압 평가의 가장 중요한 목표가 FMD 를 찾아내는 것이라고 해리슨은 적는다 [[harrison 22: 288장 p.2139]]. 정상 레닌이 신혈관성 고혈압을 배제하지 않는다 — 레닌 활성은 일시적이고 시점·약물·나트륨에 흔들린다 [[harrison 22: 289장 p.2150]]. 검사 선택 — 비침습 영상에서 혈관조영까지 선별은 혈관 영상이다. 도플러 초음파는 싸고 추적에 알맞지만 검사자에 따라 다르고, CT 혈관조영은 부신동맥·원위부까지 잘 보이지만 조영제 부담이 있다. 확진의 표준은 동맥 혈관조영이며 보통 중재와 함께 한다 [[harrison 22: 289장 p.2150–2151]]. 캡토프릴 신장스캔이 완전히 정상 이면 음성 예측도가 높다. 비정상이라고 협착이 확정되지는 않는다. 권고와 예외 죽상경화성 협착은 혈압이 조절되고 신기능이 안정되면 약물 치료와 추적 — RAS 차단, 목표 혈압, 금연, 스타틴, 아스피린 [[harrison 22: 289장 p.2151]]. 재관류를 고려하는 상황은 기준 표 — 약물 실패, 진행하는 GFR 감소, RAS 차단 중 GFR 감소, 설명 안 되는 반복 심부전 [[harrison 22: 289장 p.2152]]. 스텐트로 혈류를 되살려도 신기능 회복은 약 25 % 뿐이고, 색전이 생기면 막으려던 고혈압·신부전을 오히려 앞당긴다 [[harrison 22: 289장 p.2151]]. 시험 쟁점 — 충돌·맥락·새 근거 Z1 새 근거 · 죽상경화성 협착에 스텐트를 먼저 하나 — 시험 기준: 중등도 협착 RCT 들이 혈압·신기능에서 재관류의 추가 이익을 보이지 못해 약물 치료가 기본 [[harrison 22: 289장 p.2151]] / 다른 기준: AHA 2022 성명은 평균 이익이 작다는 결과가 이익을 보는 집단을 가린다며 선택 집단의 의뢰·재관류를 정리한다 [[bhalla 2022]] / 왜 다른가: RCT 는 중등도·안정 환자 위주였고 급격한 악화·반복 폐부종 환자는 적었다 / 시험에서는: KMLE · USMLE 모두 안정된 ARAS 는 약물 치료, 반복 폐부종·RAS 차단 뒤 급격한 악화·약물 실패면 재관류, FMD 는 혈관성형술. Z2 맥락 · 크레아티닌 「30 % 넘는 상승」 문턱 — 시험 기준: 해리슨 22판은 숫자 없이 「ACE 억제제·ARB 중 GFR 감소」를 든다 [[harrison 22: 289장 p.2152]] / 다른 기준: 문항 해설과 여러 교재는 30 % 넘는 상승을 문턱으로 쓰지만 근거 지침 원문을 대조하지 못했다 [[?whelton 2017]] / 왜 다른가: 문턱은 RAS 차단을 끊고 협착을 평가할 실무 기준이고, 해리슨은 재관류 고려 인자로만 서술한다 / 시험에서는: 발문에 30 % 넘는 상승이 나오면 협착 단서로 읽는다. 숫자 자체를 묻는 보기는 원문 확인 전까지 단정하지 않는다. Z3 충돌 · 혈장 레닌은 선별 검사인가 — 시험 기준: 레닌은 일시적이고 약물·나트륨에 흔들려 혈관 치료 반응을 예측하지 못한다 [[harrison 22: 289장 p.2150]] / 다른 기준: 같은 판 고혈압 장은 표준화한 혈장 레닌 활성을 선별 검사 목록에 넣는다 [[harrison 22: 288장 p.2139]] / 왜 다른가: 고혈압 장은 다른 이차성 원인을 거르는 넓은 선별, 신혈관 장은 협착 진단·치료 결정의 관점이다 / 시험에서는: 「가장 적절한 선별 검사」는 도플러 초음파·CT 혈관조영, 확진은 혈관조영. 신정맥 레닌 채취는 거의 쓰지 않는다. Z4 맥락 · 「flash pulmonary edema」와 콩팥 크기 차이 — 시험 기준: 해리슨 22판은 「좌심실 기능으로 설명되지 않는 반복 심부전」을 재관류 고려 인자로 든다 [[harrison 22: 289장 p.2152]] / 다른 기준: 갑작스런 폐부종·콩팥 크기 차이(흔히 1.5 cm 넘게)를 선별 단서로 드는 미국 말초동맥 지침이 있으나 원문을 대조하지 못했다 [[?hirsch 2006]] / 왜 다른가: 해리슨 22판의 이 장들은 단서를 표로 모으지 않는다 / 시험에서는: KMLE · USMLE 모두 박출률 보존 갑작스런 폐부종 + 비대칭 신장은 양쪽 신동맥 협착 단서."
+   "text": "Nephrology 신동맥 협착 — ACE 억제제 뒤 크레아티닌 상승이 단서 신동맥 협착(renal artery stenosis) · 신혈관성 고혈압(renovascular hypertension) 판단 — 어떤 단서가 신동맥 협착을 가리키나 신동맥 협착(renal artery stenosis) 은 흔하고 대개 천천히 진행하며 혈역학 영향이 작은 경우가 많다 — 그래서 임상 단서가 모일 때 의심한다 [[harrison 22: 289장 p.2150]]. 가장 흔한 그림은 흡연·관상동맥질환이 있는 노인의 저항성 또는 갑자기 악화된 고혈압 + 복부 잡음이다 [[harrison 22: 288장 p.2138–2139]]. 안지오텐신전환효소억제제(ACE 억제제)·ARB 뒤 크레아티닌 상승 과 한쪽 콩팥 위축은 협착 쪽으로 기울게 하는 강한 단서다 [[harrison 22: 289장 p.2152]]. 박출률로 설명되지 않는 반복 심부전·갑작스런 폐부종은 양쪽(또는 단일 기능 콩팥) 협착을 가리킨다 [[harrison 22: 289장 p.2152]]. 소변 침사가 깨끗하고 시술 같은 계기가 없다는 음성 소견 이 사구체신염·간질신염·콜레스테롤 색전을 밀어낸다. 기전 — 관류압 저하에서 고혈압·신기능 악화로 내경을 70~80 % 넘게 막는 협착은 콩팥 관류압을 낮춰 레닌–앤지오텐신계를 켜고, 나트륨 배설을 줄이며, 교감신경을 활성화한다. 그 결과 초기에는 앤지오텐신에 의존하는 고혈압, 크게 흔들리는 혈압, 일주기 리듬 소실, 좌심실 비대·신섬유화 같은 표적 장기 손상이 빨라진다 [[harrison 22: 289장 p.2150]]. 낮아진 관류압에서도 여과가 유지되는 것은 앤지오텐신 II 가 원심성 세동맥 을 조여 사구체 압력을 받쳐 주기 때문이다. RAS 를 막으면 이 받침이 빠져 GFR 이 떨어진다 — 캡토프릴 신장스캔이 좌우 차이를 키워 보여 주는 것도 같은 원리다 [[harrison 22: 289장 p.2151]]. 한쪽 협착이면 반대쪽 콩팥이 압력 나트륨 배설로 용적을 덜어 준다. 양쪽이면 덜어 줄 콩팥이 없어 나트륨·물이 쌓이고 폐부종으로 드러난다. 오래된 협착은 협착 쪽 콩팥을 위축시키고(허혈성 신병증), 고혈압이 반대쪽까지 다치게 해 전체 GFR 이 떨어진다 [[harrison 22: 289장 p.2150]]. 가르는 소견 — 죽상경화 vs 섬유근이형성 원인의 약 90 % 는 죽상경화(ARAS), 약 10 % 는 섬유근이형성(fibromuscular dysplasia, FMD)이다 [[harrison 22: 288장 p.2138]]. 나이와 병변 위치가 둘을 가르고, 이 구분이 치료를 가른다 — FMD 는 혈관성형술로 완치될 수 있어 신혈관성 고혈압 평가의 가장 중요한 목표가 FMD 를 찾아내는 것이라고 해리슨은 적는다 [[harrison 22: 288장 p.2139]]. 정상 레닌이 신혈관성 고혈압을 배제하지 않는다 — 레닌 활성은 일시적이고 시점·약물·나트륨에 흔들린다 [[harrison 22: 289장 p.2150]]. 검사 선택 — 비침습 영상에서 혈관조영까지 선별은 혈관 영상이다. 도플러 초음파는 싸고 추적에 알맞지만 검사자에 따라 다르고, CT 혈관조영은 부신동맥·원위부까지 잘 보이지만 조영제 부담이 있다. 확진의 표준은 동맥 혈관조영이며 보통 중재와 함께 한다 [[harrison 22: 289장 p.2150–2151]]. 캡토프릴 신장스캔이 완전히 정상 이면 음성 예측도가 높다. 비정상이라고 협착이 확정되지는 않는다. 권고와 예외 죽상경화성 협착은 혈압이 조절되고 신기능이 안정되면 약물 치료와 추적 — RAS 차단, 목표 혈압, 금연, 스타틴, 아스피린 [[harrison 22: 289장 p.2151]]. 재관류를 고려하는 상황은 기준 표 — 약물 실패, 진행하는 GFR 감소, RAS 차단 중 GFR 감소, 설명 안 되는 반복 심부전 [[harrison 22: 289장 p.2152]]. 스텐트로 혈류를 되살려도 신기능 회복은 약 25 % 뿐이고, 색전이 생기면 막으려던 고혈압·신부전을 오히려 앞당긴다 [[harrison 22: 289장 p.2151]]. 시험 쟁점 — 충돌·맥락·새 근거 Z1 새 근거 · 죽상경화성 협착에 스텐트를 먼저 하나 — 시험 기준: 중등도 협착 RCT 들이 혈압·신기능에서 재관류의 추가 이익을 보이지 못해 약물 치료가 기본 [[harrison 22: 289장 p.2151]] / 다른 기준: AHA 2022 성명은 평균 이익이 작다는 결과가 이익을 보는 집단을 가린다며 선택 집단의 의뢰·재관류를 정리한다 [[bhalla 2022]]. 2025 AHA/ACC 지침은 약물 치료가 기본(권고 1), 약물 실패(저항성 고혈압·신기능 악화·급성 심부전)면 재관류 의뢰 2a, FMD 같은 비죽상경화성 협착의 혈관성형술 2b 다 [[jones 2025: 3.2.3.2절]] / 왜 다른가: RCT 는 중등도·안정 환자 위주였고 급격한 악화·반복 폐부종 환자는 적었다 / 시험에서는: KMLE · USMLE 모두 안정된 ARAS 는 약물 치료, 반복 폐부종·RAS 차단 뒤 급격한 악화·약물 실패면 재관류, FMD 는 혈관성형술. Z2 맥락 · 크레아티닌 「30 % 넘는 상승」 문턱 — 시험 기준: 해리슨 22판은 숫자 없이 「ACE 억제제·ARB 중 GFR 감소」를 든다 [[harrison 22: 289장 p.2152]] / 다른 기준: 2025 AHA/ACC 지침은 RAS 차단 뒤 eGFR 이 30 % 까지 떨어지는 것은 예상된 변화라 약을 유지하고, 30 % 넘는 감소가 지속되면 신장내과에 의뢰해 신동맥 협착 등을 평가하라고 한다 [[jones 2025: 5.2.9절]] / 왜 다른가: 문턱은 RAS 차단을 끊고 협착을 평가할 실무 기준이고, 해리슨은 재관류 고려 인자로만 서술한다 / 시험에서는: 발문에 30 % 넘는 상승이 나오면 협착 단서로 읽는다. 30 % 이내 변화만으로 약을 끊는 보기는 틀린다. Z3 충돌 · 혈장 레닌은 선별 검사인가 — 시험 기준: 레닌은 일시적이고 약물·나트륨에 흔들려 혈관 치료 반응을 예측하지 못한다 [[harrison 22: 289장 p.2150]] / 다른 기준: 같은 판 고혈압 장은 표준화한 혈장 레닌 활성을 선별 검사 목록에 넣는다 [[harrison 22: 288장 p.2139]] / 왜 다른가: 고혈압 장은 다른 이차성 원인을 거르는 넓은 선별, 신혈관 장은 협착 진단·치료 결정의 관점이다 / 시험에서는: 「가장 적절한 선별 검사」는 도플러 초음파·CT 혈관조영, 확진은 혈관조영. 신정맥 레닌 채취는 거의 쓰지 않는다. Z4 맥락 · 「flash pulmonary edema」와 콩팥 크기 차이 — 시험 기준: 해리슨 22판은 「좌심실 기능으로 설명되지 않는 반복 심부전」을 재관류 고려 인자로 든다 [[harrison 22: 289장 p.2152]] / 다른 기준: 2025 AHA/ACC 지침은 갑작스런 폐부종을 죽상경화성 신혈관성 고혈압 검사를 시작할 단서로 든다 [[jones 2025: Table 10]]. 콩팥 크기 차이(흔히 1.5 cm 넘게)는 미국 말초동맥 지침의 단서다 [[?hirsch 2006]] / 왜 다른가: 해리슨 22판의 이 장들은 단서를 표로 모으지 않는다 / 시험에서는: KMLE · USMLE 모두 박출률 보존 갑작스런 폐부종 + 비대칭 신장은 양쪽 신동맥 협착 단서."
   },
   {
    "id": "cn.neph.postrenal-aki.bladder-outlet-catheter",
@@ -22799,8 +22799,8 @@ window.MEDKOS_INDEX = {
    "id": "cn.neph.ckd-anemia.iron-before-esa",
    "type": "concept",
    "unit": "",
-   "updated": "2026-11-21",
-   "hash": "0d39d615",
+   "updated": "2026-12-24",
+   "hash": "a787dff3",
    "topic": "Nephrology",
    "subtopic": "만성콩팥병 빈혈 — 철을 채운 뒤 조혈자극제",
    "tags": [],
@@ -22808,8 +22808,8 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-11-21",
    "path": "content/concepts/nephrology/cn.neph.ckd-anemia.iron-before-esa.md",
-   "snippet": "판단 — 왜 정맥 철분제가 먼저인가 CKD 빈혈의 기둥은 에리스로포이에틴(erythropoietin, EPO) 결핍이지만, 조혈자극제(erythropoiesis stimulating agent, ESA) 전에 골수 철이 충분해야 한다 [[harrison 22: 322장 p.2393]]. KDIGO 도 철 결핍·염증 같은 교정 가능한 원인을 조혈자극제 전에 다루라고 한다 [[kdigo 2012: 권고 3.1(p.284)]]. 트",
-   "text": "Nephrology 만성콩팥병 빈혈 — 철을 채운 뒤 조혈자극제 만성콩팥병 빈혈(anemia of chronic kidney disease)과 철 결핍 판단 — 왜 정맥 철분제가 먼저인가 CKD 빈혈의 기둥은 에리스로포이에틴(erythropoietin, EPO) 결핍이지만, 조혈자극제(erythropoiesis stimulating agent, ESA) 전에 골수 철이 충분해야 한다 [[harrison 22: 322장 p.2393]]. KDIGO 도 철 결핍·염증 같은 교정 가능한 원인을 조혈자극제 전에 다루라고 한다 [[kdigo 2012: 권고 3.1(p.284)]]. 트랜스페린 포화도(transferrin saturation, TSAT)·페리틴(ferritin)이 낮으면 철 보충 대상이다 — 성인 기준 TSAT ≤ 30 % 이고 페리틴 ≤ 500 ng/mL [[kdigo 2012: 권고 2.1.2(p.283)]]. 비투석이면 경구 철을 먼저 시도할 수 있으나, 위장 불내성·흡수 불량이면 정맥 철분제 로 간다 [[harrison 22: 322장 p.2393]]. 철을 채운 뒤 다시 재서 Hb 가 여전히 낮을 때 조혈자극제를 판단한다. 안정된 만성 빈혈의 수혈은 피한다 [[kdigo 2012: 권고 4.1.1(p.287)]]. 기전 — 에리스로포이에틴 결핍에 철 결핍이 겹친다 정상에서는 콩팥 세뇨관 주위 세포가 산소 부족을 감지해 EPO 를 내고, EPO 가 골수 적혈구 전구세포를 늘린다. 콩팥이 망가지면 EPO 생산이 모자라고 적혈구 수명도 짧아져 정구성·정색소 빈혈 이 3기부터 나타나 4기에는 거의 모두에게 생긴다 [[harrison 22: 322장 p.2392]]. 철은 흡수 저하와 위장관 실혈로 쉽게 모자란다 [[harrison 22: 322장 p.2393]]. 조혈자극제로 생산을 밀면 골수의 철 수요가 바로 쓸 수 있는 철(TSAT)과 저장 철(페리틴)을 넘는다 — 철 없이는 반응이 없다 [[harrison 22: 322장 p.2393]]. 그래서 CKD 빈혈인데 소구성 (평균적혈구용적 낮음)이면 EPO 결핍만으로는 설명되지 않는다 — 철 결핍이 겹친 신호다. 빈혈은 조직 산소 전달을 줄이고 심박출량을 늘려 심실 비대·확장을 부르고, 피로·운동 능력 저하·협심증·심부전으로 나타난다 [[harrison 22: 322장 p.2393]]. 가르는 소견 — 철 지표와 다른 원인 첫 평가는 혈구 지수·망상적혈구·페리틴·TSAT·B12·엽산이다 [[kdigo 2012: 권고 1.3(p.283)]]. 표의 원인을 거른 뒤에야 EPO 결핍 단독으로 본다. 페리틴은 염증이 있으면 저장 철보다 높게 나올 수 있다 — CRP 가 정상이어야 낮은 페리틴을 그대로 철 결핍으로 읽는다. 반대로 페리틴이 「정상 범위」라도 CKD 의 철 보충 기준(≤ 500)에는 들 수 있다. 잠혈 음성·내시경 정상은 위장관 실혈 가능성을 낮출 뿐, 철 결핍 자체를 부정하지 않는다. 선택 — 철 경로와 조혈자극제 시작 시점 경로는 결핍 정도·정맥 접근·이전 경구 반응과 부작용·순응·비용으로 고른다 [[kdigo 2012: 권고 2.1.4(p.284)]]. 이후 철 투여는 Hb 반응·실혈·TSAT·페리틴 추이로 조절한다 [[kdigo 2012: 권고 2.1.5(p.284)]]. 조혈자극제 중 목표는 Hb 10–11.5 g/dL 이다 — 정상화는 이득이 증명되지 않았고 2형 당뇨 환자의 뇌졸중·혈전색전증 위험 신호가 있다 [[harrison 22: 322장 p.2393]]. 권고와 예외 활동성 전신 감염 중에는 정맥 철을 주지 않는다 [[kdigo 2012: 권고 2.4(p.284)]]. 첫 정맥 철 뒤 60분 관찰하고 소생 준비를 갖춘다 [[kdigo 2012: 권고 2.3(p.284)]]. 활동성 악성종양·뇌졸중 병력에는 조혈자극제를 매우 신중히 쓴다 [[kdigo 2012: 권고 3.3(p.285)]]. 수혈은 급성 출혈·불안정 관상동맥질환·빠른 수술 전 교정, 조혈자극제가 듣지 않거나 위험이 클 때에 둔다. 이식 후보는 동종감작 때문에 특히 피한다 [[kdigo 2012: 권고 4.1.2–4.2(p.287)]]. 안드로겐은 조혈자극제의 보조로 쓰지 않는다 [[kdigo 2012: 권고 3.16.1(p.286)]]. 철이 충분한데도 조혈자극제에 반응하지 않으면 염증·투석 부족·심한 부갑상샘항진·만성 실혈·용혈·감염·악성종양을 찾는다 [[harrison 22: 322장 p.2393]]. 시험 쟁점 — 충돌·맥락·새 근거 Z1 충돌 · 비투석 CKD 의 첫 철 경로 — 시험 기준: 비투석·복막투석은 경구 철을 먼저 시도하고, 불내성·흡수 불량이면 정맥 철 [[harrison 22: 322장 p.2393]] / 다른 기준: KDIGO 는 정맥 철 시도를 기본으로 두고 비투석에서는 경구 1–3개월을 대안으로 둔다 [[kdigo 2012: 권고 2.1.2(p.283)]] / 왜 다른가: 경구의 편의·비용과 정맥의 빠른 효과를 저울질하는 무게가 다르다 / 시험에서는: KMLE · USMLE 모두 경구 불내성·실패·혈액투석이면 정맥 철. 경구를 시도한 적 없는 비투석 환자면 경구 철이 무난한 답이다. Z2 맥락 · 철 보충 기준 수치 — 시험 기준: 성인 TSAT ≤ 30 % 이고 페리틴 ≤ 500 ng/mL [[kdigo 2012: 권고 2.1.2(p.283)]] / 다른 기준: 같은 지침의 소아 기준은 TSAT ≤ 20 %·페리틴 ≤ 100 ng/mL [[kdigo 2012: 권고 2.1.6(p.283)]] / 왜 다른가: 대상(성인·소아)이 다르다. 해리슨 22판은 수치를 주지 않는다 / 시험에서는: 「≤ 20 %·≤ 100」으로 쓴 해설도 있다 — 이 문항처럼 두 기준 모두에 드는 값이면 답은 같다. Z3 새 근거 · HIF PH 억제제 — 시험 기준: 철 교정 → 조혈자극제 [[harrison 22: 322장 p.2393]] / 다른 기준: 해리슨 22판은 HIF 프롤릴수산화효소 억제제(HIF PH inhibitor)를 내인성 EPO 와 위장관 철 흡수를 함께 늘리는 새 약군으로 소개하고, 조혈자극제와 효과는 비슷하나 심혈관·망막혈관·종양 혈관 안전성이 미정이라고 적는다 [[harrison 22: 322장 p.2393]] / 왜 다른가: 2012 지침 이후 나온 약이다 / 시험에서는: KMLE · USMLE 모두 철 결핍이 보이면 철 보충이 먼저라는 답은 바뀌지 않는다. 해리슨은 이 약이 철 보충을 대신하는지 말하지 않는다."
+   "snippet": "판단 — 왜 정맥 철분제가 먼저인가 CKD 빈혈의 기둥은 에리스로포이에틴(erythropoietin, EPO) 결핍이지만, 조혈자극제(erythropoiesis stimulating agent, ESA) 전에 골수 철이 충분해야 한다 [[harrison 22: 322장 p.2393]]. KDIGO 도 철 결핍·염증 같은 교정 가능한 원인을 조혈자극제 전에 다루라고 한다 [[erbp 2026: PP 3.1.2 해설]]. 트랜스페",
+   "text": "Nephrology 만성콩팥병 빈혈 — 철을 채운 뒤 조혈자극제 만성콩팥병 빈혈(anemia of chronic kidney disease)과 철 결핍 판단 — 왜 정맥 철분제가 먼저인가 CKD 빈혈의 기둥은 에리스로포이에틴(erythropoietin, EPO) 결핍이지만, 조혈자극제(erythropoiesis stimulating agent, ESA) 전에 골수 철이 충분해야 한다 [[harrison 22: 322장 p.2393]]. KDIGO 도 철 결핍·염증 같은 교정 가능한 원인을 조혈자극제 전에 다루라고 한다 [[erbp 2026: PP 3.1.2 해설]]. 트랜스페린 포화도(transferrin saturation, TSAT)·페리틴(ferritin)이 낮으면 철 보충 대상이다(수치는 「철 보충 시작 기준」) [[erbp 2026: 표 1 · 권고 2.3 해설]]. 비투석이면 경구 철을 먼저 시도할 수 있으나, 위장 불내성·흡수 불량이면 정맥 철분제 로 간다 [[harrison 22: 322장 p.2393]]. 철을 채운 뒤 다시 재서 Hb 가 여전히 낮을 때 조혈자극제를 판단한다. 안정된 만성 빈혈의 수혈은 피한다 [[kdigo 2012: 권고 4.1.1(p.287)]]. 기전 — 에리스로포이에틴 결핍에 철 결핍이 겹친다 정상에서는 콩팥 세뇨관 주위 세포가 산소 부족을 감지해 EPO 를 내고, EPO 가 골수 적혈구 전구세포를 늘린다. 콩팥이 망가지면 EPO 생산이 모자라고 적혈구 수명도 짧아져 정구성·정색소 빈혈 이 3기부터 나타나 4기에는 거의 모두에게 생긴다 [[harrison 22: 322장 p.2392]]. 철은 흡수 저하와 위장관 실혈로 쉽게 모자란다 [[harrison 22: 322장 p.2393]]. 조혈자극제로 생산을 밀면 골수의 철 수요가 바로 쓸 수 있는 철(TSAT)과 저장 철(페리틴)을 넘는다 — 철 없이는 반응이 없다 [[harrison 22: 322장 p.2393]]. 그래서 CKD 빈혈인데 소구성 (평균적혈구용적 낮음)이면 EPO 결핍만으로는 설명되지 않는다 — 철 결핍이 겹친 신호다. 빈혈은 조직 산소 전달을 줄이고 심박출량을 늘려 심실 비대·확장을 부르고, 피로·운동 능력 저하·협심증·심부전으로 나타난다 [[harrison 22: 322장 p.2393]]. 가르는 소견 — 철 지표와 다른 원인 첫 검사는 혈구 지수·망상적혈구·페리틴·TSAT 이고, 설명이 안 되면 B12·엽산을 잰다 [[erbp 2026: 빈혈 첫 평가 해설]]. 표의 원인을 거른 뒤에야 EPO 결핍 단독으로 본다. 페리틴은 염증이 있으면 저장 철보다 높게 나올 수 있다 — CRP 가 정상이어야 낮은 페리틴을 그대로 철 결핍으로 읽는다. 반대로 페리틴이 「정상 범위」라도 CKD 의 철 보충 기준에는 들 수 있다. 잠혈 음성·내시경 정상은 위장관 실혈 가능성을 낮출 뿐, 철 결핍 자체를 부정하지 않는다. 선택 — 철 경로와 조혈자극제 시작 시점 경로는 결핍 정도·정맥 접근·이전 경구 반응과 부작용·순응·비용으로 고른다 [[kdigo 2012: 권고 2.1.4(p.284)]]. 이후 철 투여는 Hb 반응·실혈·TSAT·페리틴 추이로 조절하고 [[kdigo 2012: 권고 2.1.5(p.284)]], 페리틴 ≥ 700 ng/mL 또는 TSAT ≥ 40 % 면 보류한다 [[erbp 2026: PP 2.2 해설]]. 조혈자극제 중 목표는 Hb 10–11.5 g/dL 이다 — 정상화는 이득이 증명되지 않았고 2형 당뇨 환자의 뇌졸중·혈전색전증 위험 신호가 있다 [[harrison 22: 322장 p.2393]]. 권고와 예외 전신 감염 중에는 철 치료를 잠시 멈춘다 [[erbp 2026: PP 2.8 해설]]. 첫 정맥 철 뒤 60분 관찰하고 소생 준비를 갖춘다 [[kdigo 2012: 권고 2.3(p.284)]]. 활동성 악성종양·뇌졸중 병력에는 조혈자극제를 매우 신중히 쓴다 [[kdigo 2012: 권고 3.3(p.285)]]. 수혈은 급성 출혈·불안정 관상동맥질환·빠른 수술 전 교정, 조혈자극제가 듣지 않거나 위험이 클 때에 둔다. 이식 후보는 동종감작 때문에 특히 피한다 [[kdigo 2012: 권고 4.1.2–4.2(p.287)]]. 안드로겐은 조혈자극제의 보조로 쓰지 않는다 [[kdigo 2012: 권고 3.16.1(p.286)]]. 철이 충분한데도 조혈자극제에 반응하지 않으면 염증·투석 부족·심한 부갑상샘항진·만성 실혈·용혈·감염·악성종양을 찾는다 [[harrison 22: 322장 p.2393]]. 시험 쟁점 — 충돌·맥락·새 근거 Z1 충돌 · 비투석 CKD 의 첫 철 경로 — 시험 기준: 비투석·복막투석은 경구 철을 먼저 시도하고, 불내성·흡수 불량이면 정맥 철 [[harrison 22: 322장 p.2393]] / 다른 기준: KDIGO 2026 은 비투석에서 경구와 정맥을 나란히 두고 이전 반응·부작용·선호로 고르게 하며, 혈액투석만 정맥을 먼저 둔다 [[erbp 2026: 권고 2.2 · 2.3 해설]] / 왜 다른가: 경구의 편의·비용과 정맥의 빠른 효과를 저울질하는 무게가 다르다 / 시험에서는: KMLE · USMLE 모두 경구 불내성·실패·혈액투석이면 정맥 철. 경구를 시도한 적 없는 비투석 환자면 경구 철이 무난한 답이다. Z2 맥락 · 철 보충 기준 수치 — 시험 기준: 2026 판은 투석 전과 혈액투석의 기준이 다르다(「철 보충 시작 기준」) [[erbp 2026: 표 1]] / 다른 기준: 2012 판은 모든 성인에 TSAT ≤ 30 %·페리틴 ≤ 500 [[kdigo 2012: 권고 2.1.2(p.283)]], 소아는 TSAT ≤ 20 %·페리틴 ≤ 100 [[kdigo 2012: 권고 2.1.6(p.283)]] / 왜 다른가: 새 연구를 반영해 투석 여부로 나누었다. 해리슨 22판은 수치가 없다 / 시험에서는: 옛 해설은 2012 수치나 「≤ 20 %·≤ 100」을 쓴다 — 이 문항처럼 모든 기준에 드는 값이면 답은 같다. Z3 새 근거 · HIF PH 억제제 — 시험 기준: 철 교정 → 조혈자극제 [[harrison 22: 322장 p.2393]] / 다른 기준: 해리슨 22판은 HIF 프롤릴수산화효소 억제제(HIF PH inhibitor)를 내인성 EPO 와 위장관 철 흡수를 함께 늘리는 새 약군으로 소개하고, 조혈자극제와 효과는 비슷하나 심혈관·망막혈관·종양 혈관 안전성이 미정이라고 적는다 [[harrison 22: 322장 p.2393]]. KDIGO 2026 은 조혈자극제를 이 약보다 먼저 두고, 철 등 교정할 원인을 다룬 뒤 쓰게 한다 [[erbp 2026: 권고 3.1.1 · PP 3.1.2 해설]] / 왜 다른가: 2012 지침 이후 나온 약이다 / 시험에서는: KMLE · USMLE 모두 철 결핍이 보이면 철 보충이 먼저라는 답은 바뀌지 않는다."
   },
   {
    "id": "cn.neph.aki.atn-vs-prerenal",
@@ -23580,7 +23580,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-11-20",
-   "hash": "aad7a30d",
+   "hash": "6c35f147",
    "topic": "Endocrinology",
    "subtopic": "Hypertension on Two Medicines and a Low Potassium Found without Diuretic Use in a Man in His Mid-forties",
    "tags": [
@@ -24024,7 +24024,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-11-20",
-   "hash": "eec88855",
+   "hash": "19b1b324",
    "topic": "혈액·종양",
    "subtopic": "혈액·종양 — 갑자기 말이 어눌해진 젊은 여성",
    "tags": [
@@ -25558,7 +25558,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-11-18",
-   "hash": "7515d39d",
+   "hash": "bf7fea71",
    "topic": "소아과",
    "subtopic": "소아 — 치료 뒤에도 열이 지속되는 7일 발열 아동",
    "tags": [
@@ -27720,7 +27720,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-11-14",
-   "hash": "80651e5f",
+   "hash": "ee291d83",
    "topic": "혈액·종양",
    "subtopic": "혈액·종양 — 혈소판 감소·용혈·신경 증상과 응급 치료",
    "tags": [
@@ -27739,7 +27739,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-11-14",
-   "hash": "2fef673d",
+   "hash": "9272bd42",
    "topic": "소화기",
    "subtopic": "소화기 — 간경변 환자의 토혈과 첫 처치",
    "tags": [
@@ -28723,7 +28723,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-11-13",
-   "hash": "6db9afd3",
+   "hash": "31d26c50",
    "topic": "소아과",
    "subtopic": "소아청소년 — 5일 넘는 발열과 결막 충혈·입술 갈라짐의 영아",
    "tags": [
@@ -28859,7 +28859,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-11-13",
-   "hash": "32da75dd",
+   "hash": "35fefaec",
    "topic": "안과",
    "subtopic": "안과 — 당뇨병 환자의 첫 안저 선별검사와 다음 검사 간격",
    "tags": [
@@ -29345,7 +29345,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-11-12",
-   "hash": "7dbe5054",
+   "hash": "6aa7553e",
    "topic": "혈액·종양",
    "subtopic": "혈액·종양 — 혼돈·점상출혈·혈소판감소의 젊은 여성",
    "tags": [
@@ -30422,7 +30422,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-11-11",
-   "hash": "517ad7bb",
+   "hash": "87688c39",
    "topic": "소화기",
    "subtopic": "소화기 — 간경변 환자의 토혈",
    "tags": [
@@ -31006,7 +31006,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-11-10",
-   "hash": "8e3bccbb",
+   "hash": "b06dff85",
    "topic": "소아과",
    "subtopic": "소아 — 5일 넘는 발열과 결막 충혈·입술 갈라짐",
    "tags": [
@@ -31592,7 +31592,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-11-09",
-   "hash": "2c2ddb49",
+   "hash": "06309077",
    "topic": "Pediatrics",
    "subtopic": "Six Days of Fever with Red Eyes, Cracked Lips and Swollen Hands in a Toddler",
    "tags": [
@@ -31886,7 +31886,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-11-09",
-   "hash": "e7de4188",
+   "hash": "6206e6b3",
    "topic": "Hematology",
    "subtopic": "Thrombocytopenia, Hemolysis, and a Transient Speech Disturbance in a Young Woman",
    "tags": [
@@ -31970,7 +31970,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-11-09",
-   "hash": "85b1663c",
+   "hash": "ad5fd5a9",
    "topic": "Gastroenterology",
    "subtopic": "Vomiting Blood in a Man with Alcohol-related Liver Disease while Awaiting Endoscopy",
    "tags": [
@@ -31984,7 +31984,7 @@ window.MEDKOS_INDEX = {
    "date": "2026-11-09",
    "path": "content/kmle/2026/kmle-2026-1770.md",
    "snippet": "57세 남자가 2시간 전부터 검붉은 피를 두 번 토해 응급실에 왔다. 20년 넘게 매일 소주 1병 이상을 마셨고 2년 전 간경변으로 진단받았으나 그 뒤 진료를 받지 않았다. 도착 당시 혈압 84/52 mmHg, 맥박 124회/분이었다. 양쪽 정맥로로 결정질 수액을 주고 적혈구 1단위를 수혈했으며, 테를리프레신 정맥 주사와 정맥 양성자펌프억제제를 시작했다. 거미혈관종과 손바닥 홍반이 있고 복부에 소량의 이동탁음이 있으며 의식은 ",
-   "text": "Gastroenterology Vomiting Blood in a Man with Alcohol-related Liver Disease while Awaiting Endoscopy upper-gi-bleeding cirrhosis portal-hypertension pre-endoscopy-care KMLE 2026 / Claude 57세 남자가 2시간 전부터 검붉은 피를 두 번 토해 응급실에 왔다. 20년 넘게 매일 소주 1병 이상을 마셨고 2년 전 간경변으로 진단받았으나 그 뒤 진료를 받지 않았다. 도착 당시 혈압 84/52 mmHg, 맥박 124회/분이었다. 양쪽 정맥로로 결정질 수액을 주고 적혈구 1단위를 수혈했으며, 테를리프레신 정맥 주사와 정맥 양성자펌프억제제를 시작했다. 거미혈관종과 손바닥 홍반이 있고 복부에 소량의 이동탁음이 있으며 의식은 명료하고 퍼덕떨림은 없다. 열이나 복통은 없다. 응급 내시경은 3시간 뒤로 잡혀 있다. 처치 후 활력징후와 검사 결과는 자료와 같다. 내시경 전에 지금 추가할 처치로 가장 적절한 것은? A. 세프트리악손 1 g 정맥 투여 B. 프로프라놀롤 경구 투여 시작 C. 신선동결혈장 4단위 수혈 D. 혈소판 농축액 6단위 수혈 E. 경경정맥 간내 문맥전신단락술 간경변 환자의 위장관 출혈은 감염 증상이 없어도 세균 감염(자발세균복막염·균혈증)이 흔하고, 감염은 재출혈과 사망을 늘린다. 그래서 출혈 첫날부터 예방적 항생제를 주며, 진행된 간경변(알부민 2.8·빌리루빈 2.6·복수)에서는 정맥 세프트리악손(하루 1 g, 최대 7일)을 쓴다. 혈역학은 수액·수혈·혈관작용제로 안정됐고 혈색소 7.8 은 제한적 수혈 목표(7~8) 안이며, INR 1.7·혈소판 74,000 은 교정 대상이 아니다."
+   "text": "Gastroenterology Vomiting Blood in a Man with Alcohol-related Liver Disease while Awaiting Endoscopy upper-gi-bleeding cirrhosis portal-hypertension pre-endoscopy-care KMLE 2026 / Claude 57세 남자가 2시간 전부터 검붉은 피를 두 번 토해 응급실에 왔다. 20년 넘게 매일 소주 1병 이상을 마셨고 2년 전 간경변으로 진단받았으나 그 뒤 진료를 받지 않았다. 도착 당시 혈압 84/52 mmHg, 맥박 124회/분이었다. 양쪽 정맥로로 결정질 수액을 주고 적혈구 1단위를 수혈했으며, 테를리프레신 정맥 주사와 정맥 양성자펌프억제제를 시작했다. 거미혈관종과 손바닥 홍반이 있고 복부에 소량의 이동탁음이 있으며 의식은 명료하고 퍼덕떨림은 없다. 열이나 복통은 없다. 응급 내시경은 3시간 뒤로 잡혀 있다. 처치 후 활력징후와 검사 결과는 자료와 같다. 내시경 전에 지금 추가할 처치로 가장 적절한 것은? A. 세프트리악손 1 g 정맥 투여 B. 프로프라놀롤 경구 투여 시작 C. 신선동결혈장 4단위 수혈 D. 혈소판 농축액 6단위 수혈 E. 경경정맥 간내 문맥전신단락술 간경변 환자의 위장관 출혈은 감염 증상이 없어도 세균 감염(자발세균복막염·균혈증)이 흔하고, 감염은 재출혈과 사망을 늘린다. 그래서 출혈 첫날부터 예방적 항생제를 주며, 진행된 간경변(알부민 2.8·빌리루빈 2.6·복수)에서는 정맥 세프트리악손(하루 1 g, 최대 7일)을 쓴다. 감염 위험이 낮은 Child Pugh A 에서는 기간을 줄일 수 있다. 혈역학은 수액·수혈·혈관작용제로 안정됐고 혈색소 7.8 은 제한적 수혈 목표(7~8) 안이며, INR 1.7·혈소판 74,000 은 교정 대상이 아니다."
   },
   {
    "id": "kmle-2026-1769",
@@ -32301,7 +32301,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-11-08",
-   "hash": "f0aeee58",
+   "hash": "26c5a996",
    "topic": "내분비",
    "subtopic": "내분비 — 저칼륨 고혈압의 선별검사",
    "tags": [
@@ -35392,7 +35392,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-11-04",
-   "hash": "cdc429fa",
+   "hash": "37721515",
    "topic": "Cardiology",
    "subtopic": "Worsening Breathlessness, a Soft Systolic Murmur and a Weak Heart in a Woman with Normal Coronary Arteries",
    "tags": [
@@ -35405,7 +35405,7 @@ window.MEDKOS_INDEX = {
    "date": "2026-11-04",
    "path": "content/kmle/2026/kmle-2026-1700.md",
    "snippet": "72세 여자가 4개월 전부터 점점 심해지는 운동 시 호흡곤란으로 왔다. 지금은 오르막을 오르면 숨이 차서 쉬어야 한다. 실신이나 가슴 통증은 없다. 2년 전 심부전으로 진단받을 때 시행한 관상동맥조영술에서 협착은 없었고, 그 뒤 비소프롤롤·사쿠비트릴 발사르탄·스피로놀락톤·다파글리플로진을 복용하고 있다. 우측 제2늑간에서 2/6 등급 수축기 박출성 잡음이 들리고 제2심음이 약하다. 양측 폐 기저부에 약한 수포음이 있고 발목 부종",
-   "text": "Cardiology Worsening Breathlessness, a Soft Systolic Murmur and a Weak Heart in a Woman with Normal Coronary Arteries aortic-stenosis low-flow-low-gradient echocardiography KMLE 2026 / Claude 72세 여자가 4개월 전부터 점점 심해지는 운동 시 호흡곤란으로 왔다. 지금은 오르막을 오르면 숨이 차서 쉬어야 한다. 실신이나 가슴 통증은 없다. 2년 전 심부전으로 진단받을 때 시행한 관상동맥조영술에서 협착은 없었고, 그 뒤 비소프롤롤·사쿠비트릴 발사르탄·스피로놀락톤·다파글리플로진을 복용하고 있다. 우측 제2늑간에서 2/6 등급 수축기 박출성 잡음이 들리고 제2심음이 약하다. 양측 폐 기저부에 약한 수포음이 있고 발목 부종이 조금 있다. 경흉부 심초음파 결과는 자료와 같고, 활력징후도 자료와 같다. 대동맥판 협착의 중증도를 판정하기 위해 다음으로 시행할 검사는? A. 저용량 도부타민 부하 심초음파 B. 비조영 CT 대동맥판 칼슘 점수 C. 트레드밀 운동 부하 검사 D. 경식도 심초음파 판막 면적 측정 E. 심장 자기공명영상 판막 면적은 0.8 cm²로 중증 범위인데 평균 압력차 23 mmHg·최고 유속 3.1 m/s 로 낮아 지표가 어긋나고, 박출률 30 %·1회 박출량 지수 27 mL/m² 로 박출률 저하 저유량 저압력차 대동맥판 협착이다. 판막이 진짜 좁은지(진성 중증), 약한 좌심실이 판막을 덜 열어 좁아 보이는지(가성 중증)를 가리고 수축 예비능을 보려면 저용량 도부타민 부하 심초음파를 한다."
+   "text": "Cardiology Worsening Breathlessness, a Soft Systolic Murmur and a Weak Heart in a Woman with Normal Coronary Arteries aortic-stenosis low-flow-low-gradient echocardiography KMLE 2026 / Claude 72세 여자가 4개월 전부터 점점 심해지는 운동 시 호흡곤란으로 왔다. 지금은 오르막을 오르면 숨이 차서 쉬어야 한다. 실신이나 가슴 통증은 없다. 2년 전 심부전으로 진단받을 때 시행한 관상동맥조영술에서 협착은 없었고, 그 뒤 비소프롤롤·사쿠비트릴 발사르탄·스피로놀락톤·다파글리플로진을 복용하고 있다. 우측 제2늑간에서 2/6 등급 수축기 박출성 잡음이 들리고 제2심음이 약하다. 양측 폐 기저부에 약한 수포음이 있고 발목 부종이 조금 있다. 경흉부 심초음파 결과는 자료와 같고, 활력징후도 자료와 같다. 대동맥판 협착이 진성 중증인지 가리고 좌심실의 수축 예비능도 함께 평가하기 위해 다음으로 시행할 검사는? A. 저용량 도부타민 부하 심초음파 B. 비조영 CT 대동맥판 칼슘 점수 C. 트레드밀 운동 부하 검사 D. 경식도 심초음파 판막 면적 측정 E. 심장 자기공명영상 판막 면적은 0.8 cm²로 중증 범위인데 평균 압력차 23 mmHg·최고 유속 3.1 m/s 로 낮아 지표가 어긋나고, 박출률 30 %·1회 박출량 지수 27 mL/m² 로 박출률 저하 저유량 저압력차 대동맥판 협착이다. 판막이 진짜 좁은지(진성 중증), 약한 좌심실이 판막을 덜 열어 좁아 보이는지(가성 중증)를 가리고 수축 예비능을 보려면 저용량 도부타민 부하 심초음파를 한다."
   },
   {
    "id": "kmle-2026-1699",
@@ -35514,7 +35514,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-11-04",
-   "hash": "efd9d7c0",
+   "hash": "beb5fe65",
    "topic": "소아과",
    "subtopic": "소아청소년 — 닷새째 열이 나는 유아의 결막충혈·입술 갈라짐",
    "tags": [
@@ -36571,7 +36571,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-11-02",
-   "hash": "1dc3b068",
+   "hash": "fcfa8be0",
    "topic": "Infectious Disease",
    "subtopic": "Three Days of Fever and Productive Cough with New Breathlessness in an Older Man Living at Home",
    "tags": [
@@ -36671,7 +36671,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-11-02",
-   "hash": "49ae668a",
+   "hash": "ef7808bf",
    "topic": "Endocrinology",
    "subtopic": "Blood Sugar Climbing despite Two Tablets a Year after Diagnosis in a Slim Man in His Thirties",
    "tags": [
@@ -36751,7 +36751,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-11-02",
-   "hash": "d09a94ad",
+   "hash": "62c64cb6",
    "topic": "Pulmonology",
    "subtopic": "Still Unable to Speak in Full Sentences an Hour into Emergency Treatment for Wheezing in a Young Woman",
    "tags": [
@@ -37866,7 +37866,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-10-31",
-   "hash": "82d964e3",
+   "hash": "00dda5a9",
    "topic": "순환기",
    "subtopic": "심전도 처치 — 흉통과 서맥이 있는 고령 여성",
    "tags": [
@@ -38203,7 +38203,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-10-30",
-   "hash": "690fae2f",
+   "hash": "3173275c",
    "topic": "Obstetrics & Gynecology",
    "subtopic": "High Fasting Glucose Readings after Two Weeks of Diet in a Pregnant Woman at 30 Weeks",
    "tags": [
@@ -38808,7 +38808,7 @@ window.MEDKOS_INDEX = {
    "type": "usmle",
    "unit": "",
    "updated": "2026-10-29",
-   "hash": "b0e0ed31",
+   "hash": "94fd327f",
    "topic": "Internal Medicine",
    "subtopic": "Palpitations for Four Days and Wheezes That Persist After Three Nebulizer Treatments in a 58-Year-Old Woman With Lifelong Asthma",
    "tags": [
@@ -38821,12 +38821,12 @@ window.MEDKOS_INDEX = {
     "ecg",
     "treatment"
    ],
-   "source": "USMLE-style / MedKOS (Joglar JA, Chung MK, Armbruster AL, et al. 2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation. Circulation. 2024;149(1):e1-e156; Global Initiative for Asthma (GINA) 2024 report — management of exacerbations)",
+   "source": "USMLE-style / MedKOS (Joglar JA, Chung MK, Armbruster AL, et al. 2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation. Circulation. 2024;149(1):e1-e156; Reddel HK, et al. 2026 Global Initiative for Asthma (GINA) Strategy Report: executive summary and key changes. Eur Respir J 2026;68(6). PMID 42988388 — management of exacerbations)",
    "confidence": "medium",
    "date": "2026-10-29",
    "path": "content/usmle/usmle-2026-0233.md",
    "snippet": "A 58 year old woman comes to the emergency department because of shortness of breath and wheezing for 3 days and palpitations for 4 days. She has had asthma since childhood, with 2 hospitalizations in the past 5 years. She uses inhaled bude",
-   "text": "Internal Medicine Palpitations for Four Days and Wheezes That Persist After Three Nebulizer Treatments in a 58-Year-Old Woman With Lifelong Asthma atrial-fibrillation rate-control diltiazem asthma-exacerbation beta-blocker-caution cardioversion-timing ecg treatment USMLE-style / MedKOS (Joglar JA, Chung MK, Armbruster AL, et al. 2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation. Circulation. 2024;149(1):e1-e156; Global Initiative for Asthma (GINA) 2024 report — management of exacerbations) A 58 year old woman comes to the emergency department because of shortness of breath and wheezing for 3 days and palpitations for 4 days. She has had asthma since childhood, with 2 hospitalizations in the past 5 years. She uses inhaled budesonide formoterol and has needed albuterol every 2 hours since yesterday. She has hypertension treated with lisinopril. Transthoracic echocardiography 1 year ago showed normal left ventricular size and function. She takes no anticoagulant. In the emergency department, she receives 3 nebulized treatments of albuterol and ipratropium and intravenous methylprednisolone. One hour later, she is speaking in full sentences but diffuse expiratory wheezes persist. Her vital signs at this time are shown. She has no chest pain. Jugular venous pressure is not elevated, there are no crackles and there is no peripheral edema. Bedside echocardiography shows a left ventricular ejection fraction of 60%. An ECG is shown. Laboratory results are shown. Which of the following is the most appropriate next step in management? A. Intravenous metoprolol B. Intravenous diltiazem C. Intravenous amiodarone D. Synchronized electrical cardioversion E. Intravenous digoxin 심전도는 P파 없이 불규칙하게 불규칙한 좁은 QRS 빈맥(약 146회) — 빠른 심실 반응의 심방세동이다. 혈압 134/82, 흉통·심부전 징후 없음·트로포닌 정상으로 혈역학적으로 안정이라 즉시 전기 동율동 전환의 적응이 아니다. 두근거림이 4일째(48시간 이상)이고 항응고를 하지 않았으므로, 지금 동율동으로 되돌리면(전기 전환·amiodarone) 좌심방 혈전에 의한 뇌졸중 위험이 있다 — 3주 항응고나 경식도 심초음파 뒤에 한다. 그러므로 지금은 심박수 조절이다. 1차 약은 β 차단제와 비디하이드로피리딘 칼슘통로차단제인데, 이 환자는 치료 뒤에도 쌕쌕거림이 남은 천식 악화 중이라 β 차단제는 기관지 연축을 악화시킬 수 있다. 박출률 60% 로 diltiazem 의 음성 수축력 금기(HFrEF)가 없으므로 정맥 diltiazem 이 적절하다. 이어서 CHA₂DS₂ VASc(고혈압·여성 = 2)에 따라 항응고를 시작한다."
+   "text": "Internal Medicine Palpitations for Four Days and Wheezes That Persist After Three Nebulizer Treatments in a 58-Year-Old Woman With Lifelong Asthma atrial-fibrillation rate-control diltiazem asthma-exacerbation beta-blocker-caution cardioversion-timing ecg treatment USMLE-style / MedKOS (Joglar JA, Chung MK, Armbruster AL, et al. 2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation. Circulation. 2024;149(1):e1-e156; Reddel HK, et al. 2026 Global Initiative for Asthma (GINA) Strategy Report: executive summary and key changes. Eur Respir J 2026;68(6). PMID 42988388 — management of exacerbations) A 58 year old woman comes to the emergency department because of shortness of breath and wheezing for 3 days and palpitations for 4 days. She has had asthma since childhood, with 2 hospitalizations in the past 5 years. She uses inhaled budesonide formoterol and has needed albuterol every 2 hours since yesterday. She has hypertension treated with lisinopril. Transthoracic echocardiography 1 year ago showed normal left ventricular size and function. She takes no anticoagulant. In the emergency department, she receives 3 nebulized treatments of albuterol and ipratropium and intravenous methylprednisolone. One hour later, she is speaking in full sentences but diffuse expiratory wheezes persist. Her vital signs at this time are shown. She has no chest pain. Jugular venous pressure is not elevated, there are no crackles and there is no peripheral edema. Bedside echocardiography shows a left ventricular ejection fraction of 60%. An ECG is shown. Laboratory results are shown. Which of the following is the most appropriate next step in management? A. Intravenous metoprolol B. Intravenous diltiazem C. Intravenous amiodarone D. Synchronized electrical cardioversion E. Intravenous digoxin 심전도는 P파 없이 불규칙하게 불규칙한 좁은 QRS 빈맥(약 146회) — 빠른 심실 반응의 심방세동이다. 혈압 134/82, 흉통·심부전 징후 없음·트로포닌 정상으로 혈역학적으로 안정이라 즉시 전기 동율동 전환의 적응이 아니다. 두근거림이 4일째(48시간 이상)이고 항응고를 하지 않았으므로, 지금 동율동으로 되돌리면(전기 전환·amiodarone) 좌심방 혈전에 의한 뇌졸중 위험이 있다 — 3주 항응고나 경식도 심초음파 뒤에 한다. 그러므로 지금은 심박수 조절이다. 1차 약은 β 차단제와 비디하이드로피리딘 칼슘통로차단제인데, 이 환자는 치료 뒤에도 쌕쌕거림이 남은 천식 악화 중이라 β 차단제는 기관지 연축을 악화시킬 수 있다. 박출률 60% 로 diltiazem 의 음성 수축력 금기(HFrEF)가 없으므로 정맥 diltiazem 이 적절하다. 이어서 CHA₂DS₂ VASc(고혈압·여성 = 2)에 따라 항응고를 시작한다."
   },
   {
    "id": "usmle-2026-0232",
@@ -39057,7 +39057,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-10-29",
-   "hash": "dd1a48fc",
+   "hash": "d736df93",
    "topic": "내분비",
    "subtopic": "내분비·대사 — 조절되지 않는 고혈압과 저칼륨혈증",
    "tags": [
@@ -40060,7 +40060,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-10-28",
-   "hash": "dbac5189",
+   "hash": "b2f5a8bd",
    "topic": "Cardiology",
    "subtopic": "Breathless after a Short Walk despite Six Months of Full Heart Failure Medication",
    "tags": [
@@ -40177,7 +40177,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-10-28",
-   "hash": "01a5efbd",
+   "hash": "d46e52e7",
    "topic": "순환기",
    "subtopic": "순환기 — 가슴 통증과 저혈압, 팽대된 목정맥",
    "tags": [
@@ -40620,7 +40620,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-10-27",
-   "hash": "a485a04f",
+   "hash": "f15f3a53",
    "topic": "소화기",
    "subtopic": "소화기·간담췌 — 간경변 환자의 정맥류 출혈에서 옥트레오타이드와 함께 줄 것",
    "tags": [
@@ -40677,7 +40677,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-10-27",
-   "hash": "94f3a92e",
+   "hash": "a4d95541",
    "topic": "순환기",
    "subtopic": "순환기 — 심근경색 나흘째 갑자기 생긴 폐부종과 새 수축기 잡음",
    "tags": [
@@ -41631,7 +41631,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-10-26",
-   "hash": "33e18636",
+   "hash": "24b8584a",
    "topic": "내분비",
    "subtopic": "내분비·대사 — 알도스테론/레닌 비가 높은 고혈압 환자의 다음 검사",
    "tags": [
@@ -42880,7 +42880,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-10-23",
-   "hash": "02fb6ae7",
+   "hash": "67dc4cd8",
    "topic": "Pediatrics",
    "subtopic": "Six Days of Fever with Red Eyes and Cracked Lips in a Two-year-old Boy",
    "tags": [
@@ -43257,7 +43257,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-10-23",
-   "hash": "ed33105e",
+   "hash": "1f76cbdc",
    "topic": "Gastroenterology",
    "subtopic": "Vomiting Bright Red Blood in a Man with Alcohol-related Cirrhosis",
    "tags": [
@@ -43299,7 +43299,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-10-23",
-   "hash": "ec352dc5",
+   "hash": "3a6e50eb",
    "topic": "Endocrinology",
    "subtopic": "Hypertension with Low Potassium in a Young Woman Not Taking Diuretics",
    "tags": [
@@ -43482,7 +43482,7 @@ window.MEDKOS_INDEX = {
    "type": "usmle",
    "unit": "",
    "updated": "2026-10-22",
-   "hash": "7a6ededf",
+   "hash": "1ebfaa04",
    "topic": "Internal Medicine",
    "subtopic": "A Blood Pressure of 158/98 on Three Full-Dose Drugs and a Potassium of 3.1 Despite Supplements in a 49-Year-Old With Leg Cramps",
    "tags": [
@@ -43493,12 +43493,12 @@ window.MEDKOS_INDEX = {
     "secondary-hypertension",
     "test-selection"
    ],
-   "source": "USMLE-style / MedKOS (Funder JW, et al. The management of primary aldosteronism: case detection, diagnosis, and treatment: an Endocrine Society clinical practice guideline. J Clin Endocrinol Metab. 2016;101(5):1889-1916; Carey RM, et al. Resistant hypertension: detection, evaluation, and management: a scientific statement from the American Heart Association. Hypertension. 2018;72(5):e53-e90)",
+   "source": "USMLE-style / MedKOS (Adler GK, et al. Primary aldosteronism: an Endocrine Society clinical practice guideline. J Clin Endocrinol Metab. 2025;110(9):2453-2495; Carey RM, et al. Resistant hypertension: detection, evaluation, and management: a scientific statement from the American Heart Association. Hypertension. 2018;72(5):e53-e90)",
    "confidence": "high",
    "date": "2026-10-22",
    "path": "content/usmle/usmle-2026-0221.md",
    "snippet": "A 49 year old man comes to the physician for follow up of hypertension. His blood pressure has remained elevated for 8 months despite amlodipine 10 mg, lisinopril 40 mg and chlorthalidone 25 mg daily; pharmacy refill records and pill counts",
-   "text": "Internal Medicine A Blood Pressure of 158/98 on Three Full-Dose Drugs and a Potassium of 3.1 Despite Supplements in a 49-Year-Old With Leg Cramps primary-aldosteronism resistant-hypertension hypokalemia aldosterone-renin-ratio secondary-hypertension test-selection USMLE-style / MedKOS (Funder JW, et al. The management of primary aldosteronism: case detection, diagnosis, and treatment: an Endocrine Society clinical practice guideline. J Clin Endocrinol Metab. 2016;101(5):1889-1916; Carey RM, et al. Resistant hypertension: detection, evaluation, and management: a scientific statement from the American Heart Association. Hypertension. 2018;72(5):e53-e90) A 49 year old man comes to the physician for follow up of hypertension. His blood pressure has remained elevated for 8 months despite amlodipine 10 mg, lisinopril 40 mg and chlorthalidone 25 mg daily; pharmacy refill records and pill counts confirm that he takes all three. Home blood pressure readings average 154/96 mm Hg. Over the past 3 months he has had fatigue, nocturia twice nightly and cramps in his calves at night. Potassium chloride 20 mEq daily was added 6 weeks ago for a low potassium level. He has no headaches, sweating spells or palpitations. He does not snore, and his wife has not noticed pauses in his breathing. He does not use NSAIDs, decongestants or licorice, drinks 2 beers per week and does not smoke. His father had a stroke at the age of 52 years. His vital signs are shown. BMI is 27 kg/m2. There are no purple striae, supraclavicular fat pads or proximal muscle weakness. Funduscopic examination shows arteriolar narrowing. No abdominal or flank bruits are heard. Laboratory results are shown. An ECG shows sinus rhythm with prominent U waves and no other abnormalities. Which of the following is the most appropriate next step in diagnosis? A. Plasma aldosterone to renin activity ratio B. CT scan of the adrenal glands C. Plasma free metanephrines D. Duplex ultrasonography of the renal arteries E. 24 hour urine free cortisol 충분 용량의 이뇨제를 포함한 세 가지 약을 확실히 복용하는데도 혈압이 조절되지 않는다(가정 혈압도 높아 백의 고혈압 아님) — 저항성 고혈압이고 이차 원인을 찾아야 한다. 칼륨 보충에도 지속되는 저칼륨혈증·대사성 알칼리증·U파·야간뇨·근육 경련은 무기질코르티코이드 과잉을 가리킨다. 클로르탈리돈이 저칼륨을 일으킬 수 있지만, 저항성 고혈압과 이뇨제 유발 저칼륨혈증은 둘 다 그 자체로 원발성 알도스테론증 선별 적응증이다. 갈색세포종(발작 증상 없음)·쿠싱(체형 없음)·신혈관성(잡음 없음·크레아티닌 정상)을 가리키는 단서는 없다. 원발성 알도스테론증은 저항성 고혈압의 가장 흔한 내분비 원인이고, 첫 검사는 혈장 알도스테론 농도와 레닌 활성(알도스테론/레닌 비)이다. 대부분의 항고혈압제를 유지한 채 선별할 수 있으며(ACE 억제제는 레닌을 올려 위음성 쪽이므로 그래도 레닌이 억제돼 있으면 더 강한 근거), 저칼륨은 검사 전에 교정한다. 생화학적으로 확진한 뒤에야 부신 CT 로 국소화한다."
+   "text": "Internal Medicine A Blood Pressure of 158/98 on Three Full-Dose Drugs and a Potassium of 3.1 Despite Supplements in a 49-Year-Old With Leg Cramps primary-aldosteronism resistant-hypertension hypokalemia aldosterone-renin-ratio secondary-hypertension test-selection USMLE-style / MedKOS (Adler GK, et al. Primary aldosteronism: an Endocrine Society clinical practice guideline. J Clin Endocrinol Metab. 2025;110(9):2453-2495; Carey RM, et al. Resistant hypertension: detection, evaluation, and management: a scientific statement from the American Heart Association. Hypertension. 2018;72(5):e53-e90) A 49 year old man comes to the physician for follow up of hypertension. His blood pressure has remained elevated for 8 months despite amlodipine 10 mg, lisinopril 40 mg and chlorthalidone 25 mg daily; pharmacy refill records and pill counts confirm that he takes all three. Home blood pressure readings average 154/96 mm Hg. Over the past 3 months he has had fatigue, nocturia twice nightly and cramps in his calves at night. Potassium chloride 20 mEq daily was added 6 weeks ago for a low potassium level. He has no headaches, sweating spells or palpitations. He does not snore, and his wife has not noticed pauses in his breathing. He does not use NSAIDs, decongestants or licorice, drinks 2 beers per week and does not smoke. His father had a stroke at the age of 52 years. His vital signs are shown. BMI is 27 kg/m2. There are no purple striae, supraclavicular fat pads or proximal muscle weakness. Funduscopic examination shows arteriolar narrowing. No abdominal or flank bruits are heard. Laboratory results are shown. An ECG shows sinus rhythm with prominent U waves and no other abnormalities. Which of the following is the most appropriate next step in diagnosis? A. Plasma aldosterone to renin activity ratio B. CT scan of the adrenal glands C. Plasma free metanephrines D. Duplex ultrasonography of the renal arteries E. 24 hour urine free cortisol 충분 용량의 이뇨제를 포함한 세 가지 약을 확실히 복용하는데도 혈압이 조절되지 않는다(가정 혈압도 높아 백의 고혈압 아님) — 저항성 고혈압이고 이차 원인을 찾아야 한다. 칼륨 보충에도 지속되는 저칼륨혈증·대사성 알칼리증·U파·야간뇨·근육 경련은 무기질코르티코이드 과잉을 가리킨다. 클로르탈리돈이 저칼륨을 일으킬 수 있지만, 저항성 고혈압과 이뇨제 유발 저칼륨혈증은 둘 다 그 자체로 원발성 알도스테론증 선별 적응증이다. 갈색세포종(발작 증상 없음)·쿠싱(체형 없음)·신혈관성(잡음 없음·크레아티닌 정상)을 가리키는 단서는 없다. 원발성 알도스테론증은 저항성 고혈압의 가장 흔한 내분비 원인이고, 첫 검사는 혈장 알도스테론 농도와 레닌 활성(알도스테론/레닌 비)이다. 대부분의 항고혈압제를 유지한 채 선별할 수 있으며(ACE 억제제는 레닌을 올려 위음성 쪽이므로 그래도 레닌이 억제돼 있으면 더 강한 근거), 저칼륨은 검사 전에 교정한다. 생화학적으로 확진한 뒤에야 부신 CT 로 국소화한다."
   },
   {
    "id": "usmle-2026-0220",
@@ -44675,7 +44675,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-10-21",
-   "hash": "30d2b8d3",
+   "hash": "95b99a4f",
    "topic": "Pulmonology",
    "subtopic": "Episodic Night Cough and Chest Tightness with a Normal Office Spirometry in a Young Woman",
    "tags": [
@@ -44796,7 +44796,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-10-21",
-   "hash": "190a7c24",
+   "hash": "6e7eed40",
    "topic": "혈액·종양",
    "subtopic": "혈액·종양 — 분열적혈구·혈소판 감소·신경 증상",
    "tags": [
@@ -44872,7 +44872,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-10-21",
-   "hash": "42f43f16",
+   "hash": "a7ae6f53",
    "topic": "산부인과",
    "subtopic": "산과 — 식사 조절로 혈당 목표에 못 미치는 임신당뇨병",
    "tags": [
@@ -46715,7 +46715,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-10-18",
-   "hash": "7d9bfbb2",
+   "hash": "4509038b",
    "topic": "소화기",
    "subtopic": "소화기·간담췌 — 리툭시맙 항암 전 HBsAg 음성·anti-HBc 양성",
    "tags": [
@@ -46753,7 +46753,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-10-18",
-   "hash": "b8b43c41",
+   "hash": "2ea0a0b7",
    "topic": "순환기",
    "subtopic": "순환기 — 운동 중 숨참과 발살바 수기에 커지는 수축기 잡음",
    "tags": [
@@ -47644,7 +47644,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-10-16",
-   "hash": "4e8c83b1",
+   "hash": "ea957c3a",
    "topic": "Nephrology",
    "subtopic": "Resistant Hypertension, Sudden Nocturnal Pulmonary Edema and a Rising Creatinine in an Older Smoker",
    "tags": [
@@ -47752,7 +47752,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-10-16",
-   "hash": "384787d7",
+   "hash": "0cfcd1f8",
    "topic": "Hematology",
    "subtopic": "Bruising, Fatigue and a Transient Hand Weakness in a Young Woman",
    "tags": [
@@ -48605,7 +48605,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-10-14",
-   "hash": "4264e142",
+   "hash": "d87d5067",
    "topic": "Ophthalmology",
    "subtopic": "Bilateral Blurred Vision and Headache with Swollen Optic Discs in a Man with Untreated Hypertension",
    "tags": [
@@ -49109,7 +49109,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-10-14",
-   "hash": "d28b23bb",
+   "hash": "5dc19367",
    "topic": "Endocrinology",
    "subtopic": "A Solitary Thyroid Nodule with a Suppressed TSH in a Middle-aged Woman",
    "tags": [
@@ -49562,7 +49562,7 @@ window.MEDKOS_INDEX = {
    "type": "usmle",
    "unit": "",
    "updated": "2026-10-13",
-   "hash": "dc8973af",
+   "hash": "4dcd6a49",
    "topic": "Pathology",
    "subtopic": "Fainting While Sprinting at Basketball Practice in a 16-Year-Old Whose Uncle Died Suddenly at 28",
    "tags": [
@@ -49574,12 +49574,12 @@ window.MEDKOS_INDEX = {
     "arrhythmogenic-cardiomyopathy",
     "myocarditis"
    ],
-   "source": "USMLE-style / MedKOS (Robbins & Cotran Pathologic Basis of Disease 10e — Cardiomyopathies: hypertrophic cardiomyopathy; 2020 AHA/ACC Guideline for the Diagnosis and Treatment of Hypertrophic Cardiomyopathy)",
+   "source": "USMLE-style / MedKOS (Robbins & Cotran Pathologic Basis of Disease 10e — Cardiomyopathies: hypertrophic cardiomyopathy; 2024 AHA/ACC Guideline for the Management of Hypertrophic Cardiomyopathy)",
    "confidence": "high",
    "date": "2026-10-13",
    "path": "content/usmle/usmle-2026-0201.md",
    "snippet": "A 16 year old boy is brought to the emergency department after he fainted while sprinting at basketball practice. He regained consciousness within 1 minute without confusion. Over the past 6 months he has twice felt lightheaded and short of",
-   "text": "Pathology Fainting While Sprinting at Basketball Practice in a 16-Year-Old Whose Uncle Died Suddenly at 28 hypertrophic-cardiomyopathy myocyte-disarray sarcomere-mutation exertional-syncope sudden-cardiac-death arrhythmogenic-cardiomyopathy myocarditis USMLE-style / MedKOS (Robbins & Cotran Pathologic Basis of Disease 10e — Cardiomyopathies: hypertrophic cardiomyopathy; 2020 AHA/ACC Guideline for the Diagnosis and Treatment of Hypertrophic Cardiomyopathy) A 16 year old boy is brought to the emergency department after he fainted while sprinting at basketball practice. He regained consciousness within 1 minute without confusion. Over the past 6 months he has twice felt lightheaded and short of breath during hard exercise. He has had no fever, cough or flu like illness in the past 2 months. He takes no medications or supplements and does not use drugs. His paternal uncle died suddenly at age 28 while jogging. His vital signs are shown. There is a harsh grade 3/6 crescendo decrescendo systolic murmur heard best at the left lower sternal border that does not radiate to the carotid arteries. The murmur becomes louder when he stands from a squat and softer with sustained handgrip. The carotid upstroke is brisk. An ECG shows sinus rhythm with high voltage QRS complexes, deep narrow Q waves in leads I, aVL, V5 and V6, and upright T waves in V1 through V3. Echocardiography shows an interventricular septum 25 mm thick and a posterior left ventricular wall 11 mm thick, with forward motion of the anterior mitral leaflet during systole; right ventricular size and function are normal. Laboratory results are shown. If a sample of the thickened septum were examined microscopically, which of the following would most likely be seen? A. Enlarged, haphazardly branching myocytes with interstitial fibrosis B. Right ventricular myocytes replaced by fat and fibrous tissue C. A lymphocytic infiltrate surrounding foci of myocyte necrosis D. Amorphous extracellular deposits separating normal sized myocytes E. Myocytes distended by cytoplasmic vacuoles filled with glycogen 운동 중 실신·운동 시 어지럼, 젊은 나이 돌연사 가족력, 서 있을 때 커지고 손을 꽉 쥐면 작아지는 수축기 잡음(좌심실 유출로 폐쇄가 전부하에 좌우됨), 비대칭 중격 비대(25 mm vs 후벽 11 mm)와 승모판 전엽의 수축기 전방 운동 — 비후성 심근병증(hypertrophic cardiomyopathy)이다. 대개 근절 단백(β myosin heavy chain·myosin binding protein C) 유전자의 상염색체 우성 돌연변이로 생기고, 현미경에서는 비대한 심근세포가 나란하지 않고 제멋대로 갈라지며 얽힌 배열(myocyte disarray)과 사이질 섬유화를 보인다. 이 무질서한 심근과 섬유화가 재진입 부정맥의 기질이 되어 운동 중 돌연사를 일으킨다."
+   "text": "Pathology Fainting While Sprinting at Basketball Practice in a 16-Year-Old Whose Uncle Died Suddenly at 28 hypertrophic-cardiomyopathy myocyte-disarray sarcomere-mutation exertional-syncope sudden-cardiac-death arrhythmogenic-cardiomyopathy myocarditis USMLE-style / MedKOS (Robbins & Cotran Pathologic Basis of Disease 10e — Cardiomyopathies: hypertrophic cardiomyopathy; 2024 AHA/ACC Guideline for the Management of Hypertrophic Cardiomyopathy) A 16 year old boy is brought to the emergency department after he fainted while sprinting at basketball practice. He regained consciousness within 1 minute without confusion. Over the past 6 months he has twice felt lightheaded and short of breath during hard exercise. He has had no fever, cough or flu like illness in the past 2 months. He takes no medications or supplements and does not use drugs. His paternal uncle died suddenly at age 28 while jogging. His vital signs are shown. There is a harsh grade 3/6 crescendo decrescendo systolic murmur heard best at the left lower sternal border that does not radiate to the carotid arteries. The murmur becomes louder when he stands from a squat and softer with sustained handgrip. The carotid upstroke is brisk. An ECG shows sinus rhythm with high voltage QRS complexes, deep narrow Q waves in leads I, aVL, V5 and V6, and upright T waves in V1 through V3. Echocardiography shows an interventricular septum 25 mm thick and a posterior left ventricular wall 11 mm thick, with forward motion of the anterior mitral leaflet during systole; right ventricular size and function are normal. Laboratory results are shown. If a sample of the thickened septum were examined microscopically, which of the following would most likely be seen? A. Enlarged, haphazardly branching myocytes with interstitial fibrosis B. Right ventricular myocytes replaced by fat and fibrous tissue C. A lymphocytic infiltrate surrounding foci of myocyte necrosis D. Amorphous extracellular deposits separating normal sized myocytes E. Myocytes distended by cytoplasmic vacuoles filled with glycogen 운동 중 실신·운동 시 어지럼, 젊은 나이 돌연사 가족력, 서 있을 때 커지고 손을 꽉 쥐면 작아지는 수축기 잡음(좌심실 유출로 폐쇄가 전부하에 좌우됨), 비대칭 중격 비대(25 mm vs 후벽 11 mm)와 승모판 전엽의 수축기 전방 운동 — 비후성 심근병증(hypertrophic cardiomyopathy)이다. 대개 근절 단백(β myosin heavy chain·myosin binding protein C) 유전자의 상염색체 우성 돌연변이로 생기고, 현미경에서는 비대한 심근세포가 나란하지 않고 제멋대로 갈라지며 얽힌 배열(myocyte disarray)과 사이질 섬유화를 보인다. 이 무질서한 심근과 섬유화가 재진입 부정맥의 기질이 되어 운동 중 돌연사를 일으킨다."
   },
   {
    "id": "usmle-2026-0200",
@@ -50832,7 +50832,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-10-12",
-   "hash": "e4349a24",
+   "hash": "da40e88a",
    "topic": "Cardiology",
    "subtopic": "Exertional Dyspnea with a Systolic Murmur after a Prior Anterior Infarction",
    "tags": [
@@ -51081,7 +51081,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-10-11",
-   "hash": "81987755",
+   "hash": "2481ae33",
    "topic": "순환기",
    "subtopic": "순환기 — 젊은 남성의 고콜레스테롤혈증",
    "tags": [
@@ -51698,7 +51698,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-10-09",
-   "hash": "6f30a2f1",
+   "hash": "2a9e90a7",
    "topic": "Pulmonology",
    "subtopic": "Infrequent Exercise-induced Wheezing with a Past Exacerbation in a Young Woman",
    "tags": [
@@ -52189,7 +52189,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-10-09",
-   "hash": "9e7a524d",
+   "hash": "0dc8f20f",
    "topic": "Endocrinology",
    "subtopic": "Type 2 Diabetes with Albuminuria and Reduced eGFR",
    "tags": [
@@ -52874,7 +52874,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-10-08",
-   "hash": "1b6158ec",
+   "hash": "736f09da",
    "topic": "소아과",
    "subtopic": "소아청소년 — 5일 이상 지속되는 발열과 결막 충혈",
    "tags": [
@@ -53576,7 +53576,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-10-07",
-   "hash": "0c50b241",
+   "hash": "1370a545",
    "topic": "Gastroenterology",
    "subtopic": "Persistently Elevated Liver Enzymes in a Long-Term HBsAg Carrier",
    "tags": [
@@ -53591,7 +53591,7 @@ window.MEDKOS_INDEX = {
    "date": "2026-10-07",
    "path": "content/kmle/2026/kmle-2026-1319.md",
    "snippet": "48세 남자가 B형간염 바이러스 보유자로 정기 검진을 받으러 왔다. 20년 전 헌혈 때 처음 알았고, 어머니가 B형간염 관련 간암으로 사망했다. 항바이러스제를 먹은 적은 없다. 술은 한 달에 한두 번 맥주 한 캔 정도이고, 한약·건강기능식품은 먹지 않는다. 체질량지수는 23 kg/m² 이다. 피로감 외에 증상은 없고 진찰에서 황달·복수·거미혈관종은 없다. 활력징후와 검사 소견은 자료와 같다. 다음 처치로 가장 적절한 것은? A",
-   "text": "Gastroenterology Persistently Elevated Liver Enzymes in a Long-Term HBsAg Carrier hepatitis-b hbeag-negative antiviral-indication tenofovir kasl KMLE 2026 / Claude 48세 남자가 B형간염 바이러스 보유자로 정기 검진을 받으러 왔다. 20년 전 헌혈 때 처음 알았고, 어머니가 B형간염 관련 간암으로 사망했다. 항바이러스제를 먹은 적은 없다. 술은 한 달에 한두 번 맥주 한 캔 정도이고, 한약·건강기능식품은 먹지 않는다. 체질량지수는 23 kg/m² 이다. 피로감 외에 증상은 없고 진찰에서 황달·복수·거미혈관종은 없다. 활력징후와 검사 소견은 자료와 같다. 다음 처치로 가장 적절한 것은? A. 6개월마다 ALT·HBV DNA 추적 관찰 B. 경구 라미부딘 투여 시작 C. 경구 테노포비르 투여 시작 D. 경구 아데포비르 투여 시작 E. 간생검으로 섬유화 평가 후 결정 HBsAg 양성이 20년 넘게 지속되고 HBeAg 음성·anti HBe 양성인데 HBV DNA 가 2,000 IU/mL 를 넘고 ALT 가 6개월 넘게 정상 상한의 2배 이상으로 지속되므로 비활동성 보유자가 아니라 HBeAg 음성 만성 B형간염의 면역 활동기다. 술·지방간·약물·C형간염 같은 다른 ALT 상승 원인이 없고, HBV DNA ≥ 2,000 IU/mL 와 ALT ≥ 정상 상한 2배를 함께 만족해 간생검 없이 항바이러스 치료 적응이다. 약은 내성 장벽이 높은 테노포비르(또는 엔테카비르)로 시작한다 — 크레아티닌이 정상이라 걸림이 없다."
+   "text": "Gastroenterology Persistently Elevated Liver Enzymes in a Long-Term HBsAg Carrier hepatitis-b hbeag-negative antiviral-indication tenofovir kasl KMLE 2026 / Claude 48세 남자가 B형간염 바이러스 보유자로 정기 검진을 받으러 왔다. 20년 전 헌혈 때 처음 알았고, 어머니가 B형간염 관련 간암으로 사망했다. 항바이러스제를 먹은 적은 없다. 술은 한 달에 한두 번 맥주 한 캔 정도이고, 한약·건강기능식품은 먹지 않는다. 체질량지수는 23 kg/m² 이다. 피로감 외에 증상은 없고 진찰에서 황달·복수·거미혈관종은 없다. 활력징후와 검사 소견은 자료와 같다. 다음 처치로 가장 적절한 것은? A. 6개월마다 ALT·HBV DNA 추적 관찰 B. 경구 라미부딘 투여 시작 C. 경구 테노포비르 투여 시작 D. 경구 아데포비르 투여 시작 E. 간생검으로 섬유화 평가 후 결정 HBsAg 양성이 20년 넘게 지속되고 HBeAg 음성·anti HBe 양성인데 HBV DNA 가 2,000 IU/mL 를 넘고 ALT 가 6개월 넘게 정상 상한의 2배 이상으로 지속되므로 비활동성 보유자가 아니라 HBeAg 음성 만성 B형간염의 면역 활동기다. 술·지방간·약물·C형간염 같은 다른 ALT 상승 원인이 없고, HBV DNA ≥ 2,000 IU/mL 와 ALT ≥ 정상 상한 2배를 함께 만족해 간생검 없이 항바이러스 치료 적응이다. 국내 2026 지침은 HBV DNA 2,000 IU/mL 이상(10⁸ IU/mL 이하)이면 ALT 와 무관하게 치료를 권하고, 미국 2025 지침은 두 조건을 함께 본다 — 이 환자는 둘 다 만족한다. 약은 내성 장벽이 높은 테노포비르(또는 엔테카비르)로 시작한다 — 크레아티닌이 정상이라 걸림이 없다."
   },
   {
    "id": "kmle-2026-1318",
@@ -53750,7 +53750,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-10-07",
-   "hash": "0facbda2",
+   "hash": "ad838851",
    "topic": "소화기",
    "subtopic": "소화기·간담췌 — 간경변 환자의 토혈",
    "tags": [
@@ -54387,7 +54387,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-10-06",
-   "hash": "a24aa46b",
+   "hash": "af6e2619",
    "topic": "혈액·종양",
    "subtopic": "혈액·종양 — 두통·혼동과 빈혈·혈소판감소",
    "tags": [
@@ -54725,7 +54725,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-10-05",
-   "hash": "67ef4074",
+   "hash": "2a95df14",
    "topic": "Pediatrics",
    "subtopic": "Prolonged Fever with Mucocutaneous Changes in a Toddler",
    "tags": [
@@ -55111,7 +55111,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-10-05",
-   "hash": "711595c2",
+   "hash": "becc752c",
    "topic": "Gastroenterology",
    "subtopic": "Acute Upper GI Bleeding in Alcoholic Cirrhosis",
    "tags": [
@@ -55240,7 +55240,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-10-05",
-   "hash": "7650bdfd",
+   "hash": "48d5f3f7",
    "topic": "Cardiology",
    "subtopic": "Hypotension in Acute Inferior Myocardial Infarction",
    "tags": [
@@ -55300,7 +55300,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-10-05",
-   "hash": "394692bb",
+   "hash": "cbad4721",
    "topic": "내분비",
    "subtopic": "내분비·대사 — 일차 알도스테론증 확진 뒤 한쪽 부신 결절",
    "tags": [
@@ -55551,7 +55551,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-10-04",
-   "hash": "3750bede",
+   "hash": "56f081e4",
    "topic": "혈액·종양",
    "subtopic": "혈액·종양 — 성인 면역혈소판감소증의 첫 치료",
    "tags": [
@@ -55973,7 +55973,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-10-03",
-   "hash": "2cb3905b",
+   "hash": "915b67c1",
    "topic": "호흡기",
    "subtopic": "호흡기 — 치료 중 졸린 천식 발작 환자의 혈액가스",
    "tags": [
@@ -55992,7 +55992,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-10-03",
-   "hash": "abef0f28",
+   "hash": "21f51153",
    "topic": "순환기",
    "subtopic": "순환기 — 하벽 심근경색 뒤 갑자기 생긴 폐부종",
    "tags": [
@@ -56011,7 +56011,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-10-03",
-   "hash": "c3282038",
+   "hash": "6d5efa9b",
    "topic": "순환기",
    "subtopic": "순환기 — 운동 중 실신한 청소년의 수축기 잡음",
    "tags": [
@@ -56927,7 +56927,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-10-02",
-   "hash": "3ce008aa",
+   "hash": "0af3e2c0",
    "topic": "Cardiology",
    "subtopic": "Rapid Atrial Fibrillation in Decompensated Dilated Cardiomyopathy",
    "tags": [
@@ -57515,7 +57515,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-10-01",
-   "hash": "5860b833",
+   "hash": "cc6e554d",
    "topic": "순환기",
    "subtopic": "순환기 — 하벽 심근경색에서 질산염 뒤 생긴 저혈압",
    "tags": [
@@ -59131,7 +59131,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-09-29",
-   "hash": "6a568e8d",
+   "hash": "88aebb3b",
    "topic": "내분비",
    "subtopic": "내분비·대사 — 일차알도스테론증의 편측 병변 확인",
    "tags": [
@@ -60306,7 +60306,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-28",
-   "hash": "3c77f081",
+   "hash": "c6e38e13",
    "topic": "Hematology",
    "subtopic": "Thrombocytopenia with Fragmented Red Cells and Confusion",
    "tags": [
@@ -60504,7 +60504,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-28",
-   "hash": "52b0647a",
+   "hash": "dff006e1",
    "topic": "Cardiology",
    "subtopic": "Exertional Syncope with a Dynamic Systolic Murmur",
    "tags": [
@@ -62270,7 +62270,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-25",
-   "hash": "f503fc63",
+   "hash": "ae5af307",
    "topic": "Endocrinology",
    "subtopic": "Positive Aldosterone-Renin Ratio Screen with Mild Hypokalemia — Confirmatory Saline Infusion Test Before Imaging or Adrenal Vein Sampling",
    "tags": [
@@ -63681,7 +63681,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-23",
-   "hash": "b19f4d2a",
+   "hash": "f4b95bda",
    "topic": "Nephrology",
    "subtopic": "Stage 4 CKD Anemia (Hb 8.4) with Ferritin 45 and TSAT 14 % after Oral Iron Intolerance — Next Step before ESA",
    "tags": [
@@ -63697,14 +63697,14 @@ window.MEDKOS_INDEX = {
    "date": "2026-09-23",
    "path": "content/kmle/2026/kmle-2026-1114.md",
    "snippet": "67세 여자가 3개월 전부터 심해진 피로와 계단을 오를 때의 숨찬 증상으로 왔다. 고혈압·당뇨병에 의한 만성콩팥병으로 추적 중이다. 3개월 전 빈혈로 경구 철분제를 시작했으나 속쓰림과 변비로 3주 만에 중단했다. 흑색변·혈변은 없고 폐경 뒤라 월경도 없으며, 최근 수술이나 감염은 없다. 6개월 전 대장내시경은 정상이었다. 진찰에서 결막이 창백하고 비장은 만져지지 않는다. 활력징후와 검사 소견은 자료와 같다. 다음 처치는? A.",
-   "text": "Nephrology Stage 4 CKD Anemia (Hb 8.4) with Ferritin 45 and TSAT 14 % after Oral Iron Intolerance — Next Step before ESA ckd-anemia iron-deficiency intravenous-iron erythropoiesis-stimulating-agent transferrin-saturation ferritin KMLE 2026 / Claude Routine 67세 여자가 3개월 전부터 심해진 피로와 계단을 오를 때의 숨찬 증상으로 왔다. 고혈압·당뇨병에 의한 만성콩팥병으로 추적 중이다. 3개월 전 빈혈로 경구 철분제를 시작했으나 속쓰림과 변비로 3주 만에 중단했다. 흑색변·혈변은 없고 폐경 뒤라 월경도 없으며, 최근 수술이나 감염은 없다. 6개월 전 대장내시경은 정상이었다. 진찰에서 결막이 창백하고 비장은 만져지지 않는다. 활력징후와 검사 소견은 자료와 같다. 다음 처치는? A. 정맥 철분제 투여 B. 조혈자극제 투여 C. 농축적혈구 수혈 D. 비타민B12 근육주사 E. 안드로겐 투여 4단계 만성콩팥병 환자의 빈혈이지만 페리틴 45 ng/mL·트랜스페린 포화도 14 % 로 철 결핍이 함께 있다(CKD 에서는 페리틴 ≤ 100–500·포화도 ≤ 20–30 % 면 철 보충 대상). 조혈자극제는 철이 충분해야 효과가 나므로 철 보충이 먼저이며, 경구 철분제를 위장 부작용으로 못 먹었으므로 정맥 철분제가 적절하다. 철을 채운 뒤에도 혈색소가 10 g/dL 미만이면 그때 조혈자극제를 시작한다. 혈역학이 안정된 만성 빈혈에 수혈은 필요하지 않고(이식 후보에서는 감작 위험), 비타민B12·엽산은 정상이며, 안드로겐은 권고되지 않는다."
+   "text": "Nephrology Stage 4 CKD Anemia (Hb 8.4) with Ferritin 45 and TSAT 14 % after Oral Iron Intolerance — Next Step before ESA ckd-anemia iron-deficiency intravenous-iron erythropoiesis-stimulating-agent transferrin-saturation ferritin KMLE 2026 / Claude Routine 67세 여자가 3개월 전부터 심해진 피로와 계단을 오를 때의 숨찬 증상으로 왔다. 고혈압·당뇨병에 의한 만성콩팥병으로 추적 중이다. 3개월 전 빈혈로 경구 철분제를 시작했으나 속쓰림과 변비로 3주 만에 중단했다. 흑색변·혈변은 없고 폐경 뒤라 월경도 없으며, 최근 수술이나 감염은 없다. 6개월 전 대장내시경은 정상이었다. 진찰에서 결막이 창백하고 비장은 만져지지 않는다. 활력징후와 검사 소견은 자료와 같다. 다음 처치는? A. 정맥 철분제 투여 B. 조혈자극제 투여 C. 농축적혈구 수혈 D. 비타민B12 근육주사 E. 안드로겐 투여 4단계 만성콩팥병 환자의 빈혈이지만 페리틴 45 ng/mL·트랜스페린 포화도 14 % 로 철 결핍이 함께 있다(투석 전 CKD 에서는 페리틴 < 100·포화도 < 40 %, 또는 페리틴 100–299·포화도 < 25 % 면 철 보충 대상). 조혈자극제는 철이 충분해야 효과가 나므로 철 보충이 먼저이며, 경구 철분제를 위장 부작용으로 못 먹었으므로 정맥 철분제가 적절하다. 철을 채운 뒤에도 혈색소가 10 g/dL 미만이면 그때 증상·수혈 위험을 보고 조혈자극제를 정한다. 혈역학이 안정된 만성 빈혈에 수혈은 필요하지 않고(이식 후보에서는 감작 위험), 비타민B12·엽산은 정상이며, 안드로겐은 권고되지 않는다."
   },
   {
    "id": "kmle-2026-1113",
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-23",
-   "hash": "57276444",
+   "hash": "dfcd6d2a",
    "topic": "Nephrology",
    "subtopic": "Pre-dialysis Stage 5 CKD with Pleuritic Chest Pain, Friction Rub and Moderate Pericardial Effusion without Tamponade — Next Step in Management",
    "tags": [
@@ -63934,7 +63934,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-23",
-   "hash": "0f475b03",
+   "hash": "3d366217",
    "topic": "Endocrinology",
    "subtopic": "Severe Hypertriglyceridemia with Recurrent Acute Pancreatitis Despite Glycemic and Alcohol Control — Choice of Lipid-lowering Drug",
    "tags": [
@@ -63950,7 +63950,7 @@ window.MEDKOS_INDEX = {
    "date": "2026-09-23",
    "path": "content/kmle/2026/kmle-2026-1103.md",
    "snippet": "44세 남자가 지질 검사 결과를 상의하려고 외래에 왔다. 지난 2년 동안 급성 췌장염으로 두 차례 입원했고, 두 번 모두 담석은 없었다. 첫 입원 뒤 술을 완전히 끊었고, 제2형 당뇨병으로 메트포르민을 복용하며 저지방 식사를 6개월째 지키고 있다. 현재 복통은 없다. 아버지가 젊어서 심근경색을 앓았다. 키 172 cm, 몸무게 80 kg이며, 팔꿈치 뒤쪽과 엉덩이에 붉은 테두리를 두른 지름 2–3 mm의 노란 구진이 여러 개 ",
-   "text": "Endocrinology Severe Hypertriglyceridemia with Recurrent Acute Pancreatitis Despite Glycemic and Alcohol Control — Choice of Lipid-lowering Drug hypertriglyceridemia fenofibrate recurrent-pancreatitis lipemic-serum eruptive-xanthoma statin-vs-fibrate KMLE 2026 / Claude Routine 44세 남자가 지질 검사 결과를 상의하려고 외래에 왔다. 지난 2년 동안 급성 췌장염으로 두 차례 입원했고, 두 번 모두 담석은 없었다. 첫 입원 뒤 술을 완전히 끊었고, 제2형 당뇨병으로 메트포르민을 복용하며 저지방 식사를 6개월째 지키고 있다. 현재 복통은 없다. 아버지가 젊어서 심근경색을 앓았다. 키 172 cm, 몸무게 80 kg이며, 팔꿈치 뒤쪽과 엉덩이에 붉은 테두리를 두른 지름 2–3 mm의 노란 구진이 여러 개 있다. 활력징후와 검사 소견은 자료와 같다. 가장 적절한 약물은? A. 아토르바스타틴 경구 투여 B. 페노피브레이트 경구 투여 C. 에제티미브 경구 투여 D. 오메가 3 지방산 경구 투여 E. 니아신 경구 투여 담석 없이 반복된 급성 췌장염, 우윳빛 혈청, 발진 황색종과 함께 술을 끊고 혈당을 조절하며 저지방 식사를 해도 중성지방이 1,820 mg/dL로 남아 있다면 치료의 1차 목표는 췌장염 재발을 막기 위한 중성지방 감소다. 중성지방 500 mg/dL 이상, 특히 1,000 mg/dL을 넘는 고중성지방혈증의 1차 약물은 페노피브레이트(중성지방 30–50 % 감소)이며, LDL 콜레스테롤이 98 mg/dL로 정상이라 스타틴·에제티미브를 먼저 쓸 이유가 없다. 오메가 3 지방산은 단독 효과가 피브레이트보다 작아 병용 보조제이고, 니아신은 당뇨병에서 혈당을 올리고 부작용이 많아 2차 이하다."
+   "text": "Endocrinology Severe Hypertriglyceridemia with Recurrent Acute Pancreatitis Despite Glycemic and Alcohol Control — Choice of Lipid-lowering Drug hypertriglyceridemia fenofibrate recurrent-pancreatitis lipemic-serum eruptive-xanthoma statin-vs-fibrate KMLE 2026 / Claude Routine 44세 남자가 지질 검사 결과를 상의하려고 외래에 왔다. 지난 2년 동안 급성 췌장염으로 두 차례 입원했고, 두 번 모두 담석은 없었다. 첫 입원 뒤 술을 완전히 끊었고, 제2형 당뇨병으로 메트포르민을 복용하며 저지방 식사를 6개월째 지키고 있다. 현재 복통은 없다. 아버지가 젊어서 심근경색을 앓았다. 키 172 cm, 몸무게 80 kg이며, 팔꿈치 뒤쪽과 엉덩이에 붉은 테두리를 두른 지름 2–3 mm의 노란 구진이 여러 개 있다. 활력징후와 검사 소견은 자료와 같다. 가장 적절한 약물은? A. 아토르바스타틴 경구 투여 B. 페노피브레이트 경구 투여 C. 에제티미브 경구 투여 D. 콜레스티라민 경구 투여 E. 니아신 경구 투여 담석 없이 반복된 급성 췌장염, 우윳빛 혈청, 발진 황색종과 함께 술을 끊고 혈당을 조절하며 저지방 식사를 해도 중성지방이 1,820 mg/dL로 남아 있다면 치료의 1차 목표는 췌장염 재발을 막기 위한 중성지방 감소다. 중성지방 500 mg/dL 이상, 특히 1,000 mg/dL을 넘는 고중성지방혈증의 1차 약물은 페노피브레이트(중성지방 30–50 % 감소)이며, LDL 콜레스테롤이 98 mg/dL로 정상이라 스타틴·에제티미브를 먼저 쓸 이유가 없다. 담즙산 결합 수지인 콜레스티라민은 중성지방을 더 올릴 수 있어 이 환자에게는 금기이고, 니아신은 당뇨병에서 혈당을 올리고 부작용이 많아 2차 이하다."
   },
   {
    "id": "kmle-2026-1102",
@@ -64386,8 +64386,8 @@ window.MEDKOS_INDEX = {
    "id": "cn.pulm.pulmonary-embolism.intermediate-high-risk-management",
    "type": "concept",
    "unit": "",
-   "updated": "2026-12-02",
-   "hash": "d18ab34a",
+   "updated": "2026-12-24",
+   "hash": "d7580a70",
    "topic": "Cardiology",
    "subtopic": "중간-고위험 폐색전증 — 항응고·감시가 먼저, 혈전용해는 붕괴 때",
    "tags": [],
@@ -64396,14 +64396,14 @@ window.MEDKOS_INDEX = {
    "date": "2026-09-23",
    "path": "content/concepts/pulmonology/cn.pulm.pulmonary-embolism.intermediate-high-risk-management.md",
    "snippet": "판단 — 왜 항응고 + 감시가 먼저인가 이 목표는 진단이 아니라 확진 뒤 위험 분류와 첫 처치 다. 위험군은 혈역학을 먼저, 우심실과 심근 표지자를 다음으로 본다. 해리슨은 대량(고위험)·아대량(중간 위험)·저위험으로 나누고 [[harrison 21: 279장 p.2094]], ESC 는 중간 위험을 우심실 기능장애와 트로포닌 상승이 둘 다 있는 중간 고위험(intermediate high risk)과 중간 저위험으로 다시 나",
-   "text": "Cardiology 중간-고위험 폐색전증 — 항응고·감시가 먼저, 혈전용해는 붕괴 때 급성 폐색전증(중간-고위험, 혈역학 안정) 판단 — 왜 항응고 + 감시가 먼저인가 이 목표는 진단이 아니라 확진 뒤 위험 분류와 첫 처치 다. 위험군은 혈역학을 먼저, 우심실과 심근 표지자를 다음으로 본다. 해리슨은 대량(고위험)·아대량(중간 위험)·저위험으로 나누고 [[harrison 21: 279장 p.2094]], ESC 는 중간 위험을 우심실 기능장애와 트로포닌 상승이 둘 다 있는 중간 고위험(intermediate high risk)과 중간 저위험으로 다시 나눈다 [[?esc pe 2019]]. 모든 위험군의 바탕은 효과적인 항응고다 [[harrison 21: 279장 p.2098]]. 혈전을 직접 녹이지 않지만 새 혈전이 쌓이는 것을 막아 몸의 섬유소용해가 혈전을 치울 시간을 번다. 전신 혈전용해는 우심부전을 빠르게 되돌리지만 주요 출혈이 약 10 %, 두개내출혈이 2–3 % 다 [[harrison 21: 279장 p.2100]]. 혈압이 유지되는 중간 위험군에서 일차 혈전용해는 혈역학 붕괴를 줄였으나 사망을 줄이지 못하고 두개내출혈을 늘렸다 [[?peitho 2014]]. 해리슨도 이 군의 혈전용해를 「여전히 논란」이라고 적는다 [[harrison 21: 279장 p.2100]]. 그래서 붕괴하지 않을 다수에게 출혈 위험을 지우지 않고, 붕괴하는 소수를 감시 로 잡아 그때 혈전용해를 쓴다. 첫 처치 결정의 축은 혈압·관류이고, 우심실·트로포닌은 감시 강도와 붕괴 대비(주사제 선택, 혈전용해 금기 미리 확인)를 정한다 [[?esc pe 2019]]. 기전 — 우심실 부담에서 순환 붕괴로 정상 폐순환은 저압·저저항 회로이고, 얇은 우심실은 갑작스러운 후부하 증가를 견디도록 만들어지지 않았다. 혈전의 기계적 폐쇄에 세로토닌 같은 혈관수축 매개물이 겹쳐 폐혈관 저항이 오르고, 사강 증가와 환기–관류 불균형으로 저산소혈증이 생긴다. 우심실이 늘어나면 BNP 가 나오고, 커진 벽 긴장이 우관상동맥을 눌러 미세경색이 생기면 트로포닌이 나온다. 중격이 좌심실 쪽으로 밀려 좌심실 충만이 줄면 심박출과 체혈압이 떨어져 순환 붕괴로 간다 [[harrison 21: 279장 p.2094]]. 이 사슬에서 혈압 저하는 마지막 단계 다 — 우심실 확장·트로포닌 상승은 사슬의 중간에 있다는 신호, 곧 「악화 위험이 높다」는 뜻이지 이미 무너졌다는 뜻이 아니다. 기전에서 소견으로 갑작스러운 호흡곤란·빈호흡·저산소혈증 : 사강 증가와 환기–관류 불균형, 반사성 과호흡. 흉막성 흉통 : 말초 폐동맥 색전으로 폐경색이 생기면 흉막이 자극된다. 한쪽 종아리 부종·압통 : 색전의 원천인 심부정맥혈전. 다리 심부정맥혈전은 대개 종아리에서 시작해 오금·넙다리·엉덩정맥으로 올라간다 [[harrison 21: 279장 p.2094]]. 장거리 비행·입원 침상 안정이 흔한 계기다. 빈맥 : 심박출 저하를 보상한다. 빈맥이 있는데 혈압이 유지된다는 것은 보상이 아직 버티고 있다는 뜻이다. 심전도 : 동빈맥 외에 S1Q3T3 는 비교적 특이하나 민감하지 않고, 가장 흔한 이상은 우심실 부담·허혈에 따른 V1–V4 T파 역전이다 [[harrison 21: 279장 p.2096]]. 트로포닌·BNP(NT proBNP) 상승 : 각각 우심실 미세경색, 심근 늘어남의 결과다 [[harrison 21: 279장 p.2096]]. CT 의 우심실/좌심실 비 증가·심초음파의 우심실 확장·운동 저하 : 후부하 증가의 직접 소견. 정상 젖산·유지되는 혈압 : 조직 관류가 아직 유지된다는 근거다. 다만 정상 젖산은 「지금」 저관류가 없다는 뜻이지 앞으로 붕괴하지 않는다는 보장이 아니다 — 그래서 감시가 처치의 일부다. 가르는 소견 — 같은 폐색전증, 다른 위험군 위험군 표가 기준이다. 문항에서는 다음 순서로 읽는다. 1. 혈압·관류 : 수축기 < 90 mmHg 15분 이상·승압제 필요·쇼크 징후가 있으면 고위험. 그 밖의 소견은 볼 필요 없이 재관류로 간다. 2. 우심실 : CT 의 우심실/좌심실 비 0.9 또는 심초음파의 우심실 확장·운동 저하. 3. 심근 표지자 : 트로포닌 상승(BNP 는 보조). 정상이면 위험을 낮추지만 진단을 지우지는 않는다. 4. 2와 3이 둘 다 있으면 중간 고위험, 하나 이하면 중간 저위험, 둘 다 없고 임상 점수가 낮으면 저위험 [[?esc pe 2019]]. 혈압이 유지되는 환자에서 우심실 기능장애와 트로포닌 상승이 겹치면 항응고를 해도 불량한 경과의 위험이 높고, 우심실 기능이 정상이면 항응고만으로 좋은 경과가 매우 유력하다 [[harrison 21: 279장 p.2098]]. 함께 보는 검사: 젖산(숨은 저관류), 혈색소·혈소판·크레아티닌·PT/aPTT(출혈 위험과 항응고제 선택 — 콩팥 기능 저하면 저분자량 헤파린 용량 조정 또는 미분획 헤파린, 헤파린 유발 혈소판감소증 감시의 기준값) [[harrison 21: 279장 p.2098]], 출혈 금기 문진(두개내 질환·최근 수술·외상은 혈전용해 금기 [[harrison 21: 279장 p.2100]], 활동성 출혈은 항응고 자체의 금기이자 필터의 적응). 선택 — 무엇을 언제 쓰나 중간 고위험의 첫 처치: 치료 용량 항응고 + 집중 감시. 콩팥 기능이 정상이면 저분자량 헤파린(예: 에녹사파린 1 mg/kg 1일 2회) [[harrison 21: 279장 p.2099]]. 재관류로 넘어갈 가능성이 크면 시간 단위로 조절·중단할 수 있는 미분획 헤파린(80 U/kg 볼루스 → 18 U/kg/h, aPTT 60–80초)을 쓸 수 있다 [[harrison 21: 279장 p.2098]]. 감시실에서 혈압·심박·산소·관류를 본다 [[?esc pe 2019]]. 구제 혈전용해. 감시 중 혈역학이 무너지면(수축기 < 90 mmHg 15분 이상·승압제 필요) 알테플라제 100 mg 을 2시간 정맥 주입한다. 빠를수록 효과적이지만 발생 뒤 14일까지 쓸 수 있다 [[harrison 21: 279장 p.2100]] [[?esc pe 2019]]. 고위험(처음부터 쇼크). 항응고 + 일차 혈전용해. 저혈압에는 생리식염수 500 mL 까지만 주고, 노르에피네프린을 1차 승압제, 도부타민을 강심제로 쓴다. ECMO 는 혈전용해·색전제거로 가는 가교로만 쓴다 [[harrison 21: 279장 p.2099]] [[harrison 21: 279장 p.2100]] (→ cn.pulm.pulmonary embolism.high risk reperfusion ). 혈전용해 금기·실패. 카테터 치료(국소 저용량 알테플라제 20–25 mg ± 기계적 파쇄·흡인) 또는 수술적 색전제거. 수술은 다장기부전이 오기 전에 의뢰할 때 생존율이 높다 [[harrison 21: 279장 p.2100]]. 하대정맥 필터(IVC filter). 항응고를 못 할 활동성 출혈이 주 적응이다 [[ksh vte 2021: p.8]]. 해리슨은 충분한 항응고 중 재발도 적응으로 두지만, 국내 권고는 저분자량 헤파린 전환 또는 용량 25–33 % 증량을 먼저 한다 [[ksh vte 2021: p.12]]. 필터는 폐색전은 막아도 심부정맥혈전을 늘리므로 회수형을 쓰고, 필요 없어지면 회수한다 [[harrison 21: 279장 p.2098]] [[harrison 21: 279장 p.2099]]. 경구 전환·기간. 안정되면 경구 항응고제로 바꾼다(항응고 전략 표) [[harrison 21: 279장 p.2099]]. 기간은 재발 위험으로 정한다(시험 쟁점 Z2). 권고와 예외 혈압이 유지되더라도 항응고 중 호전이 없거나 악화·심한 고통, 이동 중 혈전, 심하거나 지속되는 우심실 부담, 저심박출 징후가 있고 출혈 위험이 낮으며 기대 여명이 좋으면 혈전용해·색전제거 같은 진행 치료를 고려한다(AHA 2019 성명) [[harrison 21: 279장 p.2100]]. 혈전용해 금기(두개내 질환·최근 수술·외상)가 있는 중간 고위험 환자가 붕괴하면 카테터 치료·수술적 색전제거로 간다 [[harrison 21: 279장 p.2100]]. 콩팥 기능이 크게 떨어졌거나 고도 비만이면 저분자량 헤파린 용량 조정이 필요하고, 미분획 헤파린이 편하다 [[harrison 21: 279장 p.2098]]. 재평가: 감시 중 혈압·심박·산소 요구량·젖산을 반복하고, 초기에 폐고혈압이 있었으면 약 6주(필요하면 6개월) 뒤 심초음파로 폐동맥압을 확인한다 — 급성 폐색전증의 2–4 % 에서 만성 혈전색전성 폐고혈압이 생긴다 [[harrison 21: 279장 p.2100]]. 한국 약제 급여 기준은 대조하지 않았다. 시험 쟁점 — 충돌·맥락·새 근거 Z1 맥락 · 혈압 유지 + 우심실 기능장애의 첫 처치 — 시험 기준: 치료 용량 항응고 + 감시, 붕괴 시 구제 혈전용해 [[?esc pe 2019]] [[?peitho 2014]] / 다른 기준: 해리슨은 정상 혈압 + 우심실 운동 저하를 「개별화」로 두고 이 군의 혈전용해를 「여전히 논란」으로 적으며, 진행 치료를 고려할 조건(AHA 2019 성명)을 든다 [[harrison 21: 279장 p.2098]] [[harrison 21: 279장 p.2100]] / 왜 다른가: 교과서는 개별 판단의 여지를 열어 두고, 지침은 중간 고위험을 따로 정의해 「일차 혈전용해는 일상적으로 하지 않는다」로 정리했다 / 시험에서는: KMLE · USMLE 모두 혈압이 유지되고 붕괴 징후가 없으면 항응고(± 감시실 입원)를 고른다. 혈전용해는 저혈압·쇼크가 문항에 있을 때만. Z2 맥락 · 폐색전증 치료 기간과 「유발 · 비유발」 — 시험 기준: 국내 권고는 유발 · 비유발 구분을 그대로 쓴다 — 수술 뒤 정맥혈전색전증은 재발 위험이 낮아 3개월, 비유발은 6개월로 늘리고 [[ksh vte 2021: p.7]], 폐색전증은 보통 6개월이되 일시적 위험 요인이면 3개월, 지속하는 큰 위험 요인(암 · 재발한 비유발 폐색전증)이면 무기한이다 [[ksh vte 2021: p.9]] / 다른 기준: 해리슨 22판(ESC 2019)은 많은 유발 정맥혈전색전증의 재발률이 비유발과 비슷해 이 구분을 더는 쓰지 말자고 하고, 재발 위험을 저(연 < 3 % — 큰 수술 · 외상) · 중(3–8 % — 작은 수술 · 내과 입원 · 장거리 비행 · 위험 요인 없음) · 고( 8 % — 활동성 암 · 항인지질항체증후군)로 나눈다. 첫 폐색전증이라도 위험 요인이 없거나, 지속하거나, 경미한 일시적 요인이면 종료일 없는 연장 항응고를 고려한다 [[harrison 22: 290장 p.2163]] / 왜 다른가: 경미한 유발 요인 뒤 폐색전증의 재발 위험이 비유발과 비슷하다는 자료가 쌓여 ESC 2019 가 분류를 바꿨고 [[harrison 21: 279장 p.2099]], 국내 2021 권고는 옛 구분을 유지했다 / 시험에서는: KMLE 수술 · 외상 같은 일시적 요인 3개월 · 폐색전증 보통 6개월 · 암 등 지속 요인 무기한(장거리 비행 같은 경미한 요인은 출제 판을 확인) · USMLE 재발 위험 범주로 판단하고 경미한 일시적 요인 · 위험 요인 없음이면 연장 항응고 고려. Z3 새 근거 · 카테터 치료 — 시험 기준: 붕괴 시 전신 혈전용해, 금기·실패면 카테터·수술 [[harrison 21: 279장 p.2100]] / 다른 기준: 초음파 보조 카테터 혈전용해(알테플라제 총 24 mg, 12시간)는 우심실 확장·폐고혈압·혈전 부담을 줄이고 두개내출혈을 최소화했으며, 더 낮은 용량·짧은 시간이 연구 중이다 [[harrison 21: 279장 p.2100]] / 왜 다른가: 우심실 지표 개선은 입증됐지만 사망·장기 결과를 줄인다는 근거는 아직 없다 / 시험에서는: 「다음 처치」의 정답으로 나오는 일은 드물다 — 혈전용해 금기인 고위험 환자의 대안으로만 고른다. Z4 맥락 · 하대정맥 필터 적응 — 시험 기준: 항응고 금기(출혈 등)일 때 고려하고, 일반적 사용 · 영구 삽입물은 피한다 [[ksh vte 2021: p.8]]. 항응고 중 재발은 필터가 아니라 저분자량 헤파린 전환 또는 용량 25–33 % 증량으로 처리한다 [[ksh vte 2021: p.12]] / 다른 기준: 주 적응은 ① 항응고를 막는 활동성 출혈 ② 강화 항응고에도 재발한 정맥혈전 두 가지이고, 항응고 후보가 아닌 환자의 폐색전 예방은 「더 약한」 적응이며 대개 회수형을 쓴다 [[harrison 22: 290장 p.2163]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 필터는 항응고 금기에만 · 항응고 중 재발은 저분자량 헤파린 전환 · 증량 · USMLE 활동성 출혈과 강화 항응고 중 재발 두 가지, 회수형 필터. (심화) 우심실–좌심실 상호작용과 「수액을 아끼는」 이유 우심실과 좌심실은 중격과 심막을 함께 쓴다. 우심실이 갑자기 늘어나면 중격이 좌심실 쪽으로 밀리고(심초음파의 D자 모양 좌심실), 심막 안 공간이 한정돼 좌심실 이완기 용적이 줄어든다. 그래서 폐색전증 쇼크는 「좌심실 충만 부족」의 쇼크다 [[harrison 21: 279장 p.2094]]. 이때 수액을 많이 주면 우심실만 더 늘어나 벽 긴장·허혈이 커지고 중격이 더 밀려 좌심실 충만이 오히려 줄어든다. 노르에피네프린은 체혈압을 올려 우관상동맥 관류압을 되살리고 우심실 수축력을 높인다 [[harrison 21: 279장 p.2099]] [[harrison 21: 279장 p.2100]]. 혈전용해가 효과를 내는 길은 세 가지다 — 폐동맥을 막는 혈전을 녹이고, 폐고혈압을 악화시키는 세로토닌 등 매개물 분비를 끊고, 골반·다리의 원천 혈전을 녹여 재발을 줄인다 [[harrison 21: 279장 p.2100]]. 이득이 출혈 위험을 넘는 것은 우심실 사슬이 이미 끝(저혈압)에 닿았을 때다."
+   "text": "Cardiology 중간-고위험 폐색전증 — 항응고·감시가 먼저, 혈전용해는 붕괴 때 급성 폐색전증(중간-고위험, 혈역학 안정) 판단 — 왜 항응고 + 감시가 먼저인가 이 목표는 진단이 아니라 확진 뒤 위험 분류와 첫 처치 다. 위험군은 혈역학을 먼저, 우심실과 심근 표지자를 다음으로 본다. 해리슨은 대량(고위험)·아대량(중간 위험)·저위험으로 나누고 [[harrison 21: 279장 p.2094]], ESC 는 중간 위험을 우심실 기능장애와 트로포닌 상승이 둘 다 있는 중간 고위험(intermediate high risk)과 중간 저위험으로 다시 나눈다 [[?esc pe 2019]]. 모든 위험군의 바탕은 효과적인 항응고다 [[harrison 21: 279장 p.2098]]. 혈전을 직접 녹이지 않지만 새 혈전이 쌓이는 것을 막아 몸의 섬유소용해가 혈전을 치울 시간을 번다. 전신 혈전용해는 우심부전을 빠르게 되돌리지만 주요 출혈이 약 10 %, 두개내출혈이 2–3 % 다 [[harrison 21: 279장 p.2100]]. 혈압이 유지되는 중간 위험군에서 일차 혈전용해는 혈역학 붕괴를 줄였으나 사망을 줄이지 못하고 두개내출혈을 늘렸다 [[peitho 2014]]. 해리슨도 이 군의 혈전용해를 「여전히 논란」이라고 적는다 [[harrison 21: 279장 p.2100]]. 그래서 붕괴하지 않을 다수에게 출혈 위험을 지우지 않고, 붕괴하는 소수를 감시 로 잡아 그때 혈전용해를 쓴다. 첫 처치 결정의 축은 혈압·관류이고, 우심실·트로포닌은 감시 강도와 붕괴 대비(주사제 선택, 혈전용해 금기 미리 확인)를 정한다 [[?esc pe 2019]]. 기전 — 우심실 부담에서 순환 붕괴로 정상 폐순환은 저압·저저항 회로이고, 얇은 우심실은 갑작스러운 후부하 증가를 견디도록 만들어지지 않았다. 혈전의 기계적 폐쇄에 세로토닌 같은 혈관수축 매개물이 겹쳐 폐혈관 저항이 오르고, 사강 증가와 환기–관류 불균형으로 저산소혈증이 생긴다. 우심실이 늘어나면 BNP 가 나오고, 커진 벽 긴장이 우관상동맥을 눌러 미세경색이 생기면 트로포닌이 나온다. 중격이 좌심실 쪽으로 밀려 좌심실 충만이 줄면 심박출과 체혈압이 떨어져 순환 붕괴로 간다 [[harrison 21: 279장 p.2094]]. 이 사슬에서 혈압 저하는 마지막 단계 다 — 우심실 확장·트로포닌 상승은 사슬의 중간에 있다는 신호, 곧 「악화 위험이 높다」는 뜻이지 이미 무너졌다는 뜻이 아니다. 기전에서 소견으로 갑작스러운 호흡곤란·빈호흡·저산소혈증 : 사강 증가와 환기–관류 불균형, 반사성 과호흡. 흉막성 흉통 : 말초 폐동맥 색전으로 폐경색이 생기면 흉막이 자극된다. 한쪽 종아리 부종·압통 : 색전의 원천인 심부정맥혈전. 다리 심부정맥혈전은 대개 종아리에서 시작해 오금·넙다리·엉덩정맥으로 올라간다 [[harrison 21: 279장 p.2094]]. 장거리 비행·입원 침상 안정이 흔한 계기다. 빈맥 : 심박출 저하를 보상한다. 빈맥이 있는데 혈압이 유지된다는 것은 보상이 아직 버티고 있다는 뜻이다. 심전도 : 동빈맥 외에 S1Q3T3 는 비교적 특이하나 민감하지 않고, 가장 흔한 이상은 우심실 부담·허혈에 따른 V1–V4 T파 역전이다 [[harrison 21: 279장 p.2096]]. 트로포닌·BNP(NT proBNP) 상승 : 각각 우심실 미세경색, 심근 늘어남의 결과다 [[harrison 21: 279장 p.2096]]. CT 의 우심실/좌심실 비 증가·심초음파의 우심실 확장·운동 저하 : 후부하 증가의 직접 소견. 정상 젖산·유지되는 혈압 : 조직 관류가 아직 유지된다는 근거다. 다만 정상 젖산은 「지금」 저관류가 없다는 뜻이지 앞으로 붕괴하지 않는다는 보장이 아니다 — 그래서 감시가 처치의 일부다. 가르는 소견 — 같은 폐색전증, 다른 위험군 위험군 표가 기준이다. 문항에서는 다음 순서로 읽는다. 1. 혈압·관류 : 수축기 < 90 mmHg 15분 이상·승압제 필요·쇼크 징후가 있으면 고위험. 그 밖의 소견은 볼 필요 없이 재관류로 간다. 혈압이 정상이어도 저관류가 있으면 안정된 환자가 아니다(표의 D2). 2. 우심실 : CT 의 우심실/좌심실 비 0.9 또는 심초음파의 우심실 확장·운동 저하. 3. 심근 표지자 : 트로포닌 상승(BNP 는 보조). 정상이면 위험을 낮추지만 진단을 지우지는 않는다. 4. 2와 3이 둘 다 있으면 중간 고위험, 하나 이하면 중간 저위험, 둘 다 없고 임상 점수가 낮으면 저위험 [[?esc pe 2019]]. 혈압이 유지되는 환자에서 우심실 기능장애와 트로포닌 상승이 겹치면 항응고를 해도 불량한 경과의 위험이 높고, 우심실 기능이 정상이면 항응고만으로 좋은 경과가 매우 유력하다 [[harrison 21: 279장 p.2098]]. 함께 보는 검사: 젖산(숨은 저관류), 혈색소·혈소판·크레아티닌·PT/aPTT(출혈 위험과 항응고제 선택 — 콩팥 기능 저하면 저분자량 헤파린 용량 조정 또는 미분획 헤파린, 헤파린 유발 혈소판감소증 감시의 기준값) [[harrison 21: 279장 p.2098]], 출혈 금기 문진(두개내 질환·최근 수술·외상은 혈전용해 금기 [[harrison 21: 279장 p.2100]], 활동성 출혈은 항응고 자체의 금기이자 필터의 적응). 선택 — 무엇을 언제 쓰나 중간 고위험의 첫 처치: 치료 용량 항응고 + 집중 감시. 콩팥 기능이 정상이면 저분자량 헤파린(예: 에녹사파린 1 mg/kg 1일 2회) [[harrison 21: 279장 p.2099]]. 재관류로 넘어갈 가능성이 클 때의 헤파린 선택은 시험 쟁점 Z5. 감시실에서 혈압·심박·산소·관류를 보고, 첫 24–72시간은 더 촘촘히 본다 [[aha pe 2026: 3.2.2절]]. 구제 혈전용해. 감시 중 혈역학이 무너지면(수축기 < 90 mmHg 15분 이상·승압제 필요) 알테플라제 100 mg 을 2시간 정맥 주입한다. 빠를수록 효과적이지만 발생 뒤 14일까지 쓸 수 있다 [[harrison 21: 279장 p.2100]] [[?esc pe 2019]]. 고위험(처음부터 쇼크). 항응고 + 일차 혈전용해. 저혈압에는 생리식염수 500 mL 까지만 주고, 노르에피네프린을 1차 승압제, 도부타민을 강심제로 쓴다. ECMO 는 혈전용해·색전제거로 가는 가교로만 쓴다 [[harrison 21: 279장 p.2099]] [[harrison 21: 279장 p.2100]] (→ cn.pulm.pulmonary embolism.high risk reperfusion ). 혈전용해 금기·실패. 카테터 치료(국소 저용량 알테플라제 20–25 mg ± 기계적 파쇄·흡인) 또는 수술적 색전제거. 수술은 다장기부전이 오기 전에 의뢰할 때 생존율이 높다 [[harrison 21: 279장 p.2100]]. 하대정맥 필터(IVC filter). 항응고를 못 할 활동성 출혈이 주 적응이다 [[ksh vte 2021: p.8]]. 해리슨은 충분한 항응고 중 재발도 적응으로 두지만, 국내 권고는 저분자량 헤파린 전환 또는 용량 25–33 % 증량을 먼저 한다 [[ksh vte 2021: p.12]]. 필터는 폐색전은 막아도 심부정맥혈전을 늘리므로 회수형을 쓰고, 필요 없어지면 회수한다 [[harrison 21: 279장 p.2098]] [[harrison 21: 279장 p.2099]]. 경구 전환·기간. 안정되면 경구 항응고제로 바꾼다(항응고 전략 표) [[harrison 21: 279장 p.2099]]. 기간은 재발 위험으로 정한다(시험 쟁점 Z2). 권고와 예외 혈압이 유지되더라도 항응고 중 호전이 없거나 악화·심한 고통, 이동 중 혈전, 심하거나 지속되는 우심실 부담, 저심박출 징후가 있고 출혈 위험이 낮으며 기대 여명이 좋으면 혈전용해·색전제거 같은 진행 치료를 고려한다(AHA 2019 성명) [[harrison 21: 279장 p.2100]]. 혈전용해 금기(두개내 질환·최근 수술·외상)가 있는 중간 고위험 환자가 붕괴하면 카테터 치료·수술적 색전제거로 간다 [[harrison 21: 279장 p.2100]]. 콩팥 기능이 크게 떨어졌거나 고도 비만이면 저분자량 헤파린 용량 조정이 필요하고, 미분획 헤파린이 편하다 [[harrison 21: 279장 p.2098]]. 재평가: 감시 중 혈압·심박·산소 요구량·젖산을 반복하고, 초기에 폐고혈압이 있었으면 약 6주(필요하면 6개월) 뒤 심초음파로 폐동맥압을 확인한다 — 급성 폐색전증의 2–4 % 에서 만성 혈전색전성 폐고혈압이 생긴다 [[harrison 21: 279장 p.2100]]. 한국 약제 급여 기준은 대조하지 않았다. 시험 쟁점 — 충돌·맥락·새 근거 Z1 맥락 · 혈압 유지 + 우심실 기능장애의 첫 처치 — 시험 기준: 치료 용량 항응고 + 감시, 붕괴 시 구제 혈전용해 [[aha pe 2026: 4.4.1절]] [[?esc pe 2019]] [[peitho 2014]] / 다른 기준: 해리슨은 정상 혈압 + 우심실 운동 저하를 「개별화」로 두고 이 군의 혈전용해를 「여전히 논란」으로 적으며, 진행 치료를 고려할 조건(AHA 2019 성명)을 든다 [[harrison 21: 279장 p.2098]] [[harrison 21: 279장 p.2100]] / 왜 다른가: 교과서는 개별 판단의 여지를 열어 두고, 지침은 중간 고위험을 따로 정의해 「일차 혈전용해는 일상적으로 하지 않는다」로 정리했다 / 시험에서는: KMLE · USMLE 모두 혈압이 유지되고 붕괴 징후가 없으면 항응고(± 감시실 입원)를 고른다. 혈전용해는 저혈압·쇼크가 문항에 있을 때만. Z2 맥락 · 폐색전증 치료 기간과 「유발 · 비유발」 — 시험 기준: 국내 권고는 유발 · 비유발 구분을 그대로 쓴다 — 수술 뒤 정맥혈전색전증은 재발 위험이 낮아 3개월, 비유발은 6개월로 늘리고 [[ksh vte 2021: p.7]], 폐색전증은 보통 6개월이되 일시적 위험 요인이면 3개월, 지속하는 큰 위험 요인(암 · 재발한 비유발 폐색전증)이면 무기한이다 [[ksh vte 2021: p.9]] / 다른 기준: 해리슨 22판(ESC 2019)은 많은 유발 정맥혈전색전증의 재발률이 비유발과 비슷해 이 구분을 더는 쓰지 말자고 하고, 재발 위험을 저(연 < 3 % — 큰 수술 · 외상) · 중(3–8 % — 작은 수술 · 내과 입원 · 장거리 비행 · 위험 요인 없음) · 고( 8 % — 활동성 암 · 항인지질항체증후군)로 나눈다. 첫 폐색전증이라도 위험 요인이 없거나, 지속하거나, 경미한 일시적 요인이면 종료일 없는 연장 항응고를 고려한다 [[harrison 22: 290장 p.2163]]. AHA/ACC 2026 은 3–6개월 뒤 큰 가역 요인이면 끊고, 작은 가역 요인이면 상의해 정하며, 그 밖에는 연장한다 [[aha pe 2026: 5.2절]] / 왜 다른가: 경미한 유발 요인 뒤 폐색전증의 재발 위험이 비유발과 비슷하다는 자료가 쌓여 ESC 2019 가 분류를 바꿨고 [[harrison 21: 279장 p.2099]], 국내 2021 권고는 옛 구분을 유지했다 / 시험에서는: KMLE 수술 · 외상 같은 일시적 요인 3개월 · 폐색전증 보통 6개월 · 암 등 지속 요인 무기한(장거리 비행 같은 경미한 요인은 출제 판을 확인) · USMLE 재발 위험 범주로 판단하고 경미한 일시적 요인 · 위험 요인 없음이면 연장 항응고 고려. Z3 새 근거 · 카테터 치료 — 시험 기준: 붕괴 시 전신 혈전용해, 금기·실패면 카테터·수술 [[harrison 21: 279장 p.2100]] / 다른 기준: 초음파 보조 카테터 혈전용해(알테플라제 총 24 mg, 12시간)는 우심실 확장·폐고혈압·혈전 부담을 줄이고 두개내출혈을 최소화했으며, 더 낮은 용량·짧은 시간이 연구 중이다 [[harrison 21: 279장 p.2100]] / 왜 다른가: 우심실 지표 개선은 입증됐지만 사망·장기 결과를 줄인다는 근거는 아직 없다 / 시험에서는: 「다음 처치」의 정답으로 나오는 일은 드물다 — 혈전용해 금기인 고위험 환자의 대안으로만 고른다. Z4 맥락 · 하대정맥 필터 적응 — 시험 기준: 항응고 금기(출혈 등)일 때 고려하고, 일반적 사용 · 영구 삽입물은 피한다 [[ksh vte 2021: p.8]]. 항응고 중 재발은 필터가 아니라 저분자량 헤파린 전환 또는 용량 25–33 % 증량으로 처리한다 [[ksh vte 2021: p.12]] / 다른 기준: 주 적응은 ① 항응고를 막는 활동성 출혈 ② 강화 항응고에도 재발한 정맥혈전 두 가지이며 대개 회수형을 쓴다 [[harrison 22: 290장 p.2163]]. AHA/ACC 2026 은 약을 다른 계열로 바꾸고, 그래도 재발할 때만 고려한다 [[aha pe 2026: 4.3절 · 5.2.1절]] / 왜 다른가: 필터는 폐색전 재발을 줄이지만 심부정맥혈전을 늘리고 사망은 줄이지 못한다 [[aha pe 2026: 4.3절]] / 시험에서는: KMLE 필터는 항응고 금기에만 · 항응고 중 재발은 저분자량 헤파린 전환 · 증량 · USMLE 활동성 출혈과 강화 항응고 중 재발 두 가지, 회수형 필터. Z5 충돌 · 재관류가 예상될 때 첫 헤파린 — 시험 기준: 안정된 환자는 저분자량 헤파린 [[harrison 21: 279장 p.2098]] [[aha pe 2026: 4.2.1절]] / 다른 기준: 해리슨 · ESC 는 쇼크이거나 곧 혈전용해 · 시술을 할 것 같으면 반감기가 짧은 미분획 헤파린을 쓴다 [[harrison 21: 279장 p.2098]] [[?esc pe 2019]]. AHA/ACC 2026 은 E1 까지, 시술이 예상될 때도 저분자량 헤파린을 앞세운다 [[aha pe 2026: 4.2.1절]] / 왜 다른가: 미분획 헤파린은 끄기 쉽지만, 저분자량 헤파린이 치료 범위에 빨리 들고 재발 · 주요 출혈이 적었다 / 시험에서는: 안정된 환자면 저분자량 헤파린, 심한 콩팥 기능 저하면 미분획 헤파린. (심화) 우심실–좌심실 상호작용과 「수액을 아끼는」 이유 우심실과 좌심실은 중격과 심막을 함께 쓴다. 우심실이 갑자기 늘어나면 중격이 좌심실 쪽으로 밀리고(심초음파의 D자 모양 좌심실), 심막 안 공간이 한정돼 좌심실 이완기 용적이 줄어든다. 그래서 폐색전증 쇼크는 「좌심실 충만 부족」의 쇼크다 [[harrison 21: 279장 p.2094]]. 이때 수액을 많이 주면 우심실만 더 늘어나 벽 긴장·허혈이 커지고 중격이 더 밀려 좌심실 충만이 오히려 줄어든다. 노르에피네프린은 체혈압을 올려 우관상동맥 관류압을 되살리고 우심실 수축력을 높인다 [[harrison 21: 279장 p.2099]] [[harrison 21: 279장 p.2100]]. 혈전용해가 효과를 내는 길은 세 가지다 — 폐동맥을 막는 혈전을 녹이고, 폐고혈압을 악화시키는 세로토닌 등 매개물 분비를 끊고, 골반·다리의 원천 혈전을 녹여 재발을 줄인다 [[harrison 21: 279장 p.2100]]. 이득이 출혈 위험을 넘는 것은 우심실 사슬이 이미 끝(저혈압)에 닿았을 때다."
   },
   {
    "id": "cn.pulm.pulmonary-embolism.high-risk-reperfusion",
    "type": "concept",
    "unit": "",
-   "updated": "2026-12-02",
-   "hash": "4bc85fd7",
+   "updated": "2026-12-24",
+   "hash": "ede25734",
    "topic": "Cardiology",
    "subtopic": "고위험 폐색전증 — 쇼크면 금기 확인 뒤 전신 혈전용해",
    "tags": [],
@@ -64411,8 +64411,8 @@ window.MEDKOS_INDEX = {
    "confidence": "medium",
    "date": "2026-09-23",
    "path": "content/concepts/pulmonology/cn.pulm.pulmonary-embolism.high-risk-reperfusion.md",
-   "snippet": "판단 — 왜 혈전용해가 먼저인가 고위험(대량) 폐색전증(high risk/massive PE) 은 급성 폐색전증 가운데 전신 저혈압·쇼크를 동반한 5–10 % 다 [[harrison 21: 279장 p.2094]]. 시험의 「저혈압」은 수축기 < 90 mmHg 가 15분 넘게 이어지거나 승압제가 필요한 경우, 또는 심정지·폐쇄성 쇼크(obstructive shock)다 [[?esc pe 2019]]. 항응고는 새 혈전을 막지만",
-   "text": "Cardiology 고위험 폐색전증 — 쇼크면 금기 확인 뒤 전신 혈전용해 고위험(대량) 급성 폐색전증 — 폐쇄성 쇼크 판단 — 왜 혈전용해가 먼저인가 고위험(대량) 폐색전증(high risk/massive PE) 은 급성 폐색전증 가운데 전신 저혈압·쇼크를 동반한 5–10 % 다 [[harrison 21: 279장 p.2094]]. 시험의 「저혈압」은 수축기 < 90 mmHg 가 15분 넘게 이어지거나 승압제가 필요한 경우, 또는 심정지·폐쇄성 쇼크(obstructive shock)다 [[?esc pe 2019]]. 항응고는 새 혈전을 막지만 이미 박힌 혈전을 녹이지 못한다. 쇼크의 원인인 우심실 후부하를 낮추려면 항응고에 재관류 를 더한다 [[harrison 21: 279장 p.2098]]. 혈전용해의 적응을 정하는 것은 쇼크·지속 저혈압 이다. 우심실 확장·트로포닌만으로 일차 혈전용해를 하지 않는다 [[harrison 21: 279장 p.2100]]. 금기(두개내 질환·최근 수술·외상)가 있거나 실패하면 카테터 치료·수술적 색전제거(surgical embolectomy)로 재관류한다 [[harrison 21: 279장 p.2100]]. 기전 — 막힌 폐동맥에서 폐쇄성 쇼크로 정상 폐순환은 저압·저저항 회로이고, 얇은 우심실은 갑작스러운 후부하 증가를 견디지 못한다. 혈전의 기계적 폐쇄에 혈소판이 내놓는 세로토닌 같은 혈관수축 매개물이 겹쳐 폐혈관 저항이 오른다. 우심실이 늘어나며 기능이 떨어지고, 벽 긴장이 우관상동맥 관류를 눌러 우심실 허혈이 생긴다(트로포닌·BNP 상승). 중격이 좌심실 쪽으로 밀려 좌심실 충만이 줄고 심박출과 혈압이 떨어진다. 혈압이 떨어지면 우관상동맥 관류압이 더 떨어져 우심실 허혈이 깊어지는 악순환이 된다 [[harrison 21: 279장 p.2094]]. 그래서 근본 치료는 막힌 혈전을 치워 후부하를 낮추는 것(재관류) 이다. 기전에서 소견으로 목정맥 팽대 + 깨끗한 폐음 + 저혈압 : 우심실이 넘치고 좌심실이 비는 폐쇄성 쇼크(좌심부전의 폐부종과 다르다). 실신·어지러움 : 갑작스러운 심박출 감소. 심초음파 우심실 확장·중격 편평화, CT 우심실/좌심실 비 증가 : 후부하 증가의 직접 소견. 트로포닌·BNP 상승 : 우심실 허혈·늘어남. 젖산 상승·창백·식은땀 : 조직 저관류 — 이미 사슬의 끝에 닿았다는 표지. 수액에 반응하지 않는 저혈압 : 문제는 혈관 내 용적이 아니라 우심실 후부하다. 가르는 소견 — 혈압·관류 중간 고위험과의 경계 : 우심실 기능장애·트로포닌 상승은 두 군에 모두 있을 수 있다. 가르는 것은 혈압·관류 다. 혈압이 유지되면 항응고 + 감시, 쇼크면 재관류(→ cn.pulm.pulmonary embolism.intermediate high risk management ). 다른 쇼크 : 긴장성 기흉(한쪽 호흡음 소실), 심장눌림증(심낭 삼출), 우심실 경색(하벽 ST 상승)도 목정맥 팽대 + 저혈압을 만든다. CT·심초음파의 폐동맥 혈전과 우심실 확장이 폐색전증으로 묶는다. 검사의 자리 : CT 폐혈관조영은 확진과 우심실/좌심실 비를 준다. 너무 불안정해 CT 로 옮길 수 없으면 침상 심초음파의 우심실 확장이 재관류 결정의 근거가 된다 [[?esc pe 2019]]. 젖산은 저관류의 정도와 치료 반응을 본다. 혈전용해 전 필수 : 혈색소·혈소판·크레아티닌·응고 검사와 금기 문진(두개내 질환·최근 수술·외상·활동성 출혈) [[harrison 21: 279장 p.2100]]. 선택 — 재관류 수단과 금기 1. 항응고 즉시 : 미분획 헤파린(80 U/kg 볼루스 → 18 U/kg/h). 반감기가 짧아 혈전용해·시술 전후로 조절·중단하기 쉽다 [[harrison 21: 279장 p.2098]]. 2. 혈역학 지지 : 생리식염수 500 mL 까지만, 노르에피네프린을 1차 승압제, 도부타민을 강심제로 쓴다. 과다 수액은 우심실 벽 긴장·허혈과 중격 이동을 악화시킨다 [[harrison 21: 279장 p.2099]]. 3. 전신 혈전용해(systemic thrombolysis) : 알테플라제 100 mg 2시간 말초 정맥 주입. 혈전을 녹이고, 매개물 분비를 끊고, 원천 혈전을 녹여 우심부전을 빠르게 되돌리고 사망·재발을 줄일 수 있다 [[harrison 21: 279장 p.2100]]. 빠를수록 효과적이지만 14일까지 쓸 수 있다. 4. 금기·실패 시 : 카테터 치료(국소 알테플라제 20–25 mg ± 기계적 파쇄·흡인) 또는 수술적 색전제거. 수술은 다장기부전 전에 의뢰해야 생존율이 높다. ECMO 는 이 둘로 가는 가교로만 쓴다 [[harrison 21: 279장 p.2100]]. 재평가: 혈압·승압제 요구량·젖산·산소 요구량이 좋아지는지 본다. 초기에 폐고혈압이 있던 환자는 약 6주 뒤 심초음파로 만성 혈전색전성 폐고혈압(2–4 %)을 추적한다 [[harrison 21: 279장 p.2100]]. 권고와 예외 금기: 두개내 질환·최근 수술·외상(해리슨), 주요 출혈 약 10 %·두개내출혈 2–3 % [[harrison 21: 279장 p.2100]]. 금기 목록의 세부 기간(예: 3주 내 수술)은 지침마다 다르다 [[?esc pe 2019]]. 하대정맥 필터(IVC filter)는 항응고 금기(활동성 출혈 등)일 때 쓴다 [[ksh vte 2021: p.8]]. 해리슨은 충분한 항응고 중 재발도 적응으로 둔다 [[harrison 21: 279장 p.2099]] — 국내 기준과의 차이는 시험 쟁점 Z3. 시험 쟁점 — 충돌·맥락·새 근거 Z1 맥락 · 알테플라제 용량 — 시험 기준: 100 mg 2시간 정주(허가 용법) [[harrison 21: 279장 p.2100]] / 다른 기준: 해리슨은 허가 외 50 mg 2시간(출혈이 적을 수 있음)을 함께 적고, 원 문항 부록은 심정지 임박 시 50 mg 볼루스를 적었다(가속 투여 — 원문 미대조) [[?esc pe 2019]] / 왜 다른가: 허가 용법·저용량 연구·소생 상황의 가속 투여가 섞여 있다 / 시험에서는: KMLE · USMLE 모두 「100 mg 2시간」을 표준으로 고른다. Z2 새 근거 · 카테터 치료 — 시험 기준: 전신 혈전용해가 1차, 금기·실패면 카테터·수술 [[harrison 21: 279장 p.2100]] / 다른 기준: 초음파 보조 카테터 혈전용해(총 24 mg 12시간)는 우심실 확장·혈전 부담을 줄이고 두개내출혈을 최소화했다 [[harrison 21: 279장 p.2100]] / 왜 다른가: 사망 감소 근거가 아직 부족하다 / 시험에서는: 금기가 없는 쇼크 폐색전증의 정답은 전신 혈전용해다. Z3 맥락 · 하대정맥 필터 적응 — 시험 기준: 항응고 금기(출혈 등)일 때 고려하고, 일반적 사용 · 영구 삽입물은 피한다 [[ksh vte 2021: p.8]]. 항응고 중 재발은 필터가 아니라 저분자량 헤파린 전환 또는 용량 25–33 % 증량으로 처리한다 [[ksh vte 2021: p.12]] / 다른 기준: 주 적응은 ① 항응고를 막는 활동성 출혈 ② 강화 항응고에도 재발한 정맥혈전 두 가지이고, 항응고 후보가 아닌 환자의 폐색전 예방은 「더 약한」 적응이며 대개 회수형을 쓴다 [[harrison 22: 290장 p.2163]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 필터는 항응고 금기에만 · 항응고 중 재발은 저분자량 헤파린 전환 · 증량 · USMLE 활동성 출혈과 강화 항응고 중 재발 두 가지, 회수형 필터. (심화) 혈전용해 금기와 기관 역량 금기가 있는 쇼크 환자는 기관이 가진 수단(흉부외과 수술, 중재 시술, ECMO)에 따라 길이 달라진다. 해리슨은 전신 혈전용해의 출혈 위험 때문에 수술적 색전제거가 다시 관심을 받고 있으며, 다장기부전이 오기 전에 빨리 의뢰할수록 생존율이 높다고 적는다 [[harrison 21: 279장 p.2100]]."
+   "snippet": "판단 — 왜 혈전용해가 먼저인가 고위험(대량) 폐색전증(high risk/massive PE) 은 급성 폐색전증 가운데 전신 저혈압·쇼크를 동반한 5–10 % 다 [[harrison 21: 279장 p.2094]]. 시험의 「저혈압」은 수축기 < 90 mmHg 가 15분 넘게 이어지거나 승압제가 필요한 경우, 또는 심정지·폐쇄성 쇼크(obstructive shock)다 [[?esc pe 2019]]. 쇼크의 원인인 우심실 후부",
+   "text": "Cardiology 고위험 폐색전증 — 쇼크면 금기 확인 뒤 전신 혈전용해 고위험(대량) 급성 폐색전증 — 폐쇄성 쇼크 판단 — 왜 혈전용해가 먼저인가 고위험(대량) 폐색전증(high risk/massive PE) 은 급성 폐색전증 가운데 전신 저혈압·쇼크를 동반한 5–10 % 다 [[harrison 21: 279장 p.2094]]. 시험의 「저혈압」은 수축기 < 90 mmHg 가 15분 넘게 이어지거나 승압제가 필요한 경우, 또는 심정지·폐쇄성 쇼크(obstructive shock)다 [[?esc pe 2019]]. 쇼크의 원인인 우심실 후부하를 낮추려면 항응고에 재관류 를 더한다 [[harrison 21: 279장 p.2098]]. 혈전용해의 적응을 정하는 것은 쇼크·지속 저혈압 이다. 우심실 확장·트로포닌만으로 일차 혈전용해를 하지 않는다 [[harrison 21: 279장 p.2100]]. 기전 — 막힌 폐동맥에서 폐쇄성 쇼크로 정상 폐순환은 저압·저저항 회로이고, 얇은 우심실은 갑작스러운 후부하 증가를 견디지 못한다. 혈전의 기계적 폐쇄에 혈소판이 내놓는 세로토닌 같은 혈관수축 매개물이 겹쳐 폐혈관 저항이 오른다. 우심실이 늘어나며 기능이 떨어지고, 벽 긴장이 우관상동맥 관류를 눌러 우심실 허혈이 생긴다(트로포닌·BNP 상승). 중격이 좌심실 쪽으로 밀려 좌심실 충만이 줄고 심박출과 혈압이 떨어진다. 혈압이 떨어지면 우관상동맥 관류압이 더 떨어져 우심실 허혈이 깊어지는 악순환이 된다 [[harrison 21: 279장 p.2094]]. 그래서 근본 치료는 막힌 혈전을 치워 후부하를 낮추는 것(재관류) 이다. 기전에서 소견으로 목정맥 팽대 + 깨끗한 폐음 + 저혈압 : 우심실이 넘치고 좌심실이 비는 폐쇄성 쇼크(좌심부전의 폐부종과 다르다). 실신·어지러움 : 갑작스러운 심박출 감소. 심초음파 우심실 확장·중격 편평화, CT 우심실/좌심실 비 증가 : 후부하 증가의 직접 소견. 트로포닌·BNP 상승 : 우심실 허혈·늘어남. 젖산 상승·창백·식은땀 : 조직 저관류 — 이미 사슬의 끝에 닿았다는 표지. 수액에 반응하지 않는 저혈압 : 문제는 혈관 내 용적이 아니라 우심실 후부하다. 가르는 소견 — 혈압·관류 중간 고위험과의 경계 : 우심실 기능장애·트로포닌 상승은 두 군에 모두 있을 수 있다. 가르는 것은 혈압·관류 다. 혈압이 유지되면 항응고 + 감시, 쇼크면 재관류(→ cn.pulm.pulmonary embolism.intermediate high risk management ). 다른 쇼크 : 긴장성 기흉(한쪽 호흡음 소실), 심장눌림증(심낭 삼출), 우심실 경색(하벽 ST 상승)도 목정맥 팽대 + 저혈압을 만든다. CT·심초음파의 폐동맥 혈전과 우심실 확장이 폐색전증으로 묶는다. 검사의 자리 : CT 폐혈관조영은 확진과 우심실/좌심실 비를 준다. 젖산은 저관류의 정도와 치료 반응을 본다. 혈전용해 전 필수 : 혈색소·혈소판·크레아티닌·응고 검사와 금기 문진(두개내 질환·최근 수술·외상·활동성 출혈) [[harrison 21: 279장 p.2100]]. 선택 — 재관류 수단과 금기 1. 항응고 즉시 : 헤파린(미분획이면 80 U/kg 볼루스 → 18 U/kg/h) [[harrison 21: 279장 p.2098]]. 종류는 시험 쟁점 Z4. 2. 혈역학 지지 : 생리식염수 500 mL 까지만, 노르에피네프린을 1차 승압제, 도부타민을 강심제로 쓴다 [[harrison 21: 279장 p.2099]]. 3. 전신 혈전용해(systemic thrombolysis) : 알테플라제 100 mg 2시간 말초 정맥 주입. 우심부전을 빠르게 되돌리고 사망·재발을 줄일 수 있다 [[harrison 21: 279장 p.2100]]. 빠를수록 좋다(14일까지). 4. 금기·실패 시 : 카테터 치료(국소 알테플라제 20–25 mg ± 기계적 파쇄·흡인) 또는 수술적 색전제거(surgical embolectomy) [[harrison 21: 279장 p.2100]]. 재평가: 혈압·승압제 요구량·젖산·산소 요구량이 좋아지는지 본다. 초기에 폐고혈압이 있던 환자는 약 6주 뒤 심초음파로 만성 혈전색전성 폐고혈압(2–4 %)을 추적한다 [[harrison 21: 279장 p.2100]]. 권고와 예외 금기: 두개내 질환·최근 수술·외상(해리슨), 주요 출혈 약 10 %·두개내출혈 2–3 % [[harrison 21: 279장 p.2100]]. 금기 목록의 세부 기간(예: 3주 내 수술)은 지침마다 다르다 [[?esc pe 2019]]. 시험 쟁점 — 충돌·맥락·새 근거 Z1 맥락 · 알테플라제 용량 — 시험 기준: 100 mg 2시간 정주(허가 용법) [[harrison 21: 279장 p.2100]] / 다른 기준: 해리슨은 허가 외 50 mg 2시간을 함께 적고, AHA/ACC 2026 은 출혈을 줄이려 저용량을 고려한다(2b) [[aha pe 2026: 4.4.1절]]. 심정지 임박 때는 50 mg 볼루스도 쓴다 [[?esc pe 2019]] / 왜 다른가: 저용량 연구는 규모가 작다 / 시험에서는: KMLE · USMLE 모두 「100 mg 2시간」을 표준으로 고른다. Z2 충돌 · 혈전용해와 시술의 순서 — 시험 기준: 전신 혈전용해가 1차, 금기·실패면 카테터·수술 [[harrison 21: 279장 p.2100]] / 다른 기준: AHA/ACC 2026 은 E1 에서 전신 혈전용해 · 카테터 혈전용해 · 기계적 혈전제거 · 수술을 같은 등급(2a)으로 두고, 출혈이 걱정되면 시술 · 수술을 먼저 고려할 수 있다(2b) [[aha pe 2026: 4.4절]] / 왜 다른가: 시술이 생존을 더 늘린다는 근거는 아직 없다 / 시험에서는: 금기가 없는 쇼크 폐색전증의 정답은 전신 혈전용해다. Z3 맥락 · 하대정맥 필터(IVC filter) 적응 — 시험 기준: 항응고 금기(출혈 등)일 때 고려하고, 일반적 사용 · 영구 삽입물은 피한다 [[ksh vte 2021: p.8]]. 항응고 중 재발은 저분자량 헤파린 전환 또는 25–33 % 증량으로 처리한다 [[ksh vte 2021: p.12]] / 다른 기준: 주 적응은 ① 항응고를 막는 활동성 출혈 ② 강화 항응고에도 재발한 정맥혈전 두 가지이며 대개 회수형을 쓴다 [[harrison 22: 290장 p.2163]]. AHA/ACC 2026 은 약을 다른 계열로 바꾸고, 그래도 재발할 때만 고려한다 [[aha pe 2026: 4.3절 · 5.2.1절]] / 왜 다른가: 필터는 폐색전 재발을 줄이지만 심부정맥혈전을 늘리고 사망은 줄이지 못한다 [[aha pe 2026: 4.3절]] / 시험에서는: KMLE 필터는 항응고 금기에만 · 항응고 중 재발은 저분자량 헤파린 전환 · 증량 · USMLE 활동성 출혈과 강화 항응고 중 재발 두 가지, 회수형 필터. Z4 충돌 · 고위험의 첫 헤파린 — 시험 기준: 반감기가 짧아 혈전용해 · 시술 앞뒤로 끄기 쉬운 미분획 헤파린 [[harrison 21: 279장 p.2098]] [[?esc pe 2019]] / 다른 기준: AHA/ACC 2026 은 E1 까지, 혈전용해 · 시술 뒤에도 저분자량 헤파린을 앞세운다 [[aha pe 2026: 4.2.1절]] / 왜 다른가: 저분자량 헤파린이 치료 범위에 빨리 들고 재발 · 주요 출혈이 적었으나, 혈전용해제 주입 중의 우열은 근거가 부족하다 / 시험에서는: 답을 가르는 것은 헤파린 종류가 아니라 재관류다 — 헤파린만 있는 보기는 고르지 않는다. (심화) 혈전용해 금기와 기관 역량 금기가 있는 쇼크 환자는 기관이 가진 수단(흉부외과 수술, 중재 시술, ECMO)에 따라 길이 달라진다. 해리슨은 전신 혈전용해의 출혈 위험 때문에 수술적 색전제거가 다시 관심을 받고 있으며, 다장기부전이 오기 전에 빨리 의뢰할수록 생존율이 높다고 적는다 [[harrison 21: 279장 p.2100]]."
   },
   {
    "id": "cn.pulm.pulmonary-arterial-hypertension.rhc-confirmation",
@@ -64434,8 +64434,8 @@ window.MEDKOS_INDEX = {
    "id": "cn.pulm.copd-exacerbation.hypercapnic-failure-niv",
    "type": "concept",
    "unit": "",
-   "updated": "2026-12-03",
-   "hash": "392edfd3",
+   "updated": "2026-12-24",
+   "hash": "933e4bbe",
    "topic": "Pulmonology",
    "subtopic": "COPD 악화 고탄산 호흡부전 — 금기 없으면 NIPPV 먼저",
    "tags": [],
@@ -64444,7 +64444,7 @@ window.MEDKOS_INDEX = {
    "date": "2026-09-23",
    "path": "content/concepts/pulmonology/cn.pulm.copd-exacerbation.hypercapnic-failure-niv.md",
    "snippet": "판단 — 왜 NIPPV 가 먼저인가 산혈증을 동반한 고탄산 호흡부전(PaCO₂ 45 mmHg + pH 저하)은 환기 의 문제다 — 산소화 도구(고유량 비강 산소·고농도 산소)로는 풀리지 않는다 [[harrison 21: 292장 p.2186]]. NIPPV 는 PaCO₂ 45 mmHg 의 호흡부전에서 사망률·삽관 필요·치료 합병증·재원 기간을 모두 줄인다 [[harrison 21: 292장 p.2189]]. NIPPV 는 협조",
-   "text": "Pulmonology COPD 악화 고탄산 호흡부전 — 금기 없으면 NIPPV 먼저 COPD 급성 악화 — 급성 고탄산 호흡부전 판단 — 왜 NIPPV 가 먼저인가 산혈증을 동반한 고탄산 호흡부전(PaCO₂ 45 mmHg + pH 저하)은 환기 의 문제다 — 산소화 도구(고유량 비강 산소·고농도 산소)로는 풀리지 않는다 [[harrison 21: 292장 p.2186]]. NIPPV 는 PaCO₂ 45 mmHg 의 호흡부전에서 사망률·삽관 필요·치료 합병증·재원 기간을 모두 줄인다 [[harrison 21: 292장 p.2189]]. NIPPV 는 협조와 기도 보호를 전제로 한다. 졸림 자체는 금기가 아니지만 뚜렷한 의식 저하·협조 불가·분비물 배출 불가·혈역학 불안정은 금기라 삽관한다 [[harrison 21: 292장 p.2189]]. 1–2시간 뒤 pH·PaCO₂·호흡수·의식이 좋아지지 않으면 삽관을 미루지 않는다 [[?ers ats niv 2017]]. 기전 — 호흡근 부담에서 고탄산 산증으로 COPD 급성 악화 는 호흡곤란·기침·가래가 평소 변동을 넘어 악화되어 치료를 바꿔야 하는 상태다. 정상 호흡에서는 호흡근이 적은 일로 충분한 폐포 환기를 만들어 PaCO₂ 를 40 mmHg 근처로 유지한다. 1. 기도 저항·과팽창 증가 : 감염 등으로 기도 염증·분비물이 늘면 호기 시간 안에 숨을 다 내쉬지 못해 공기가 갇힌다(동적 과팽창, 내인성 PEEP). 2. 호흡근 부담 증가 : 흡기를 시작하려면 내인성 PEEP 를 먼저 이겨야 하고, 편평해진 횡격막은 효율이 떨어진다 — 보조 호흡근 사용·입술 오므리기·말을 잇지 못함. 3. 환기 부족 → PaCO₂ 상승 : 호흡근이 지치면 얕고 빠른 호흡이 되어 사강 비율이 커지고 폐포 환기가 줄어 PaCO₂ 가 오른다. 졸림·혼돈은 고탄산혈증의 CO₂ 마취 효과다. 4. 산혈증 : 만성 고탄산혈증 환자는 신장이 HCO₃⁻ 를 올려 pH 를 지켜 왔는데(PaCO₂ 10 mmHg 당 pH 0.03), 급성으로 더 오르면 보상이 따라가지 못해 pH 가 떨어진다(0.08) [[harrison 21: 292장 p.2186]]. NIPPV 는 흡기 압력으로 호흡근 일을 덜어 주고 호기 압력으로 내인성 PEEP 를 상쇄해, 폐포 환기를 늘려 PaCO₂ 를 낮춘다. 가르는 소견 — 동맥혈 가스·의식·기도 보호 고탄산성 vs 저산소성 호흡부전 : PaCO₂ 가 오르고 pH 가 떨어졌으면 환기 문제 → 환기 보조(NIPPV). PaCO₂ 가 정상·낮고 산소화만 나쁘면(폐렴 등) 산소화 도구(고유량 비강 산소 등)가 먼저다. pH ↓ · PaCO₂ ↑ · HCO₃⁻ ↑ : 만성 위의 급성 호흡성 산증. 고탄산혈증이지만 산혈증이 없으면 만성 보상 상태 — NIV 적응이 아니다 [[?ers ats niv 2017]]. NIPPV 가능 vs 삽관 필요 : 금기 목록(요약·기준)이 가른다 [[harrison 21: 292장 p.2189]]. 동맥혈 가스 : 진행된 COPD, 고탄산 병력, 의식 변화(혼돈·졸림), 심한 고통이 있으면 필수 [[harrison 21: 292장 p.2189]]. NIPPV 1–2시간 뒤 다시 잰다. 흉부 X선 : 중등도 이상 고통이나 국소 소견이 있으면 — 약 25 % 에서 이상(폐렴·심부전이 흔함). 과팽창만 있고 새 침윤이 없으면 다른 원인·동반 질환을 배제하는 근거다. 폐색전증도 악화 중 늘어나므로 고려한다 [[harrison 21: 292장 p.2189]]. 폐기능 검사 는 악화의 진단·치료에 도움이 안 된다. 입원 적응 : 호흡성 산증·고탄산혈증, 새롭거나 악화된 저산소혈증, 중증 기저 질환, 집에서 관찰이 어려운 경우 [[harrison 21: 292장 p.2189]]. 선택 — 환기를 돕는 도구 고르기 1. 바탕 치료 : 흡입 베타 작용제·항무스카린제, 전신 스테로이드(프레드니솔론 30–40 mg 5–10일 수준), 적응 시 항생제 [[harrison 21: 292장 p.2189]] — 항생제 적응 · 기간의 국내 기준은 시험 쟁점 Z3. 2. 산소 : 저산소혈증을 교정할 만큼. 해리슨은 포화도 ≥ 90 % 를 적고, 산소가 분당 환기를 줄이지는 않지만 V/Q 변화로 PaCO₂ 를 약간 올릴 수 있으며 그래도 필요한 산소를 주저하지 말라고 한다 [[harrison 21: 292장 p.2189]]. 3. NIPPV : 지침은 pH ≤ 7.35 를 함께 요구한다 [[?ers ats niv 2017]]. 도구별 비교는 표. 4. 삽관 : NIPPV 금기, 또는 초기 치료에도 심한 호흡곤란·생명 위협 저산소혈증·심한 고탄산혈증/산혈증·뚜렷한 의식 저하·호흡정지·혈역학 불안정 [[harrison 21: 292장 p.2189]]. 권고와 예외 헬리옥스·고유량 비강 산소는 NIPPV 를 대신하지 않는다 [[?gold 2024]]. 한국 급여 기준·기기 설정 세부는 대조하지 않았다. 시험 쟁점 — 충돌·맥락·새 근거 Z1 충돌 · 악화 중 목표 산소포화도 — 시험 기준: 88–92 %(조절 산소) [[?gold 2024]] / 다른 기준: 해리슨은 악화 중 포화도 ≥ 90 % 유지를 적고, 급·만성 고탄산혈증 모두에서 산소가 분당 환기를 줄이지 않으며 PaCO₂ 상승은 주로 V/Q 변화 때문이라고 쓴다 [[harrison 21: 292장 p.2189]] / 왜 다른가: 지침은 과량 산소의 고탄산 위험을 줄이려 상한을 두고, 교과서는 저산소 교정을 우선한다 — 두 값은 90 % 근처에서 겹친다 / 시험에서는: KMLE 는 88–92 % 를 고른다. 「산소가 호흡 구동을 없애 CO₂ 가 오른다」는 설명은 해리슨과 어긋나니 V/Q 변화(저산소성 폐혈관수축 해제)·홀데인 효과를 기전으로 쓴다. USMLE 도 88–92 % 가 흔한 답이다. Z2 맥락 · NIV 적응의 pH 기준 — 시험 기준: pH ≤ 7.35 + PaCO₂ 45 [[?ers ats niv 2017]] / 다른 기준: 해리슨은 「PaCO₂ 45 mmHg 의 호흡부전」으로만 적는다 [[harrison 21: 292장 p.2189]] / 왜 다른가: 해리슨의 「호흡부전」 정의에 급성은 산혈증 동반이 들어 있다 [[harrison 21: 292장 p.2186]] / 시험에서는: 산혈증 + 고탄산혈증을 함께 확인한다. Z3 맥락 · 급성 악화의 항생제 적응과 기간 — 시험 기준: 주요 증상 셋(호흡곤란 악화 · 가래양 증가 · 화농성 객담 증가)을 모두 만족하거나, 화농성 객담을 포함한 둘을 만족하거나, 기계호흡이 필요하면 항생제를 준다. 기간은 5–7일, 외래 치료는 5일 이내 [[kr katrd copd 2024: p.137]] / 다른 기준: 중등도 · 중증 악화는 특정 병원체 근거가 없어도 대개 항생제 5–7일, 약 선택은 지역 감수성과 환자 상태에 따른다 [[harrison 22: 303장 p.2259]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 는 증상 수(화농성 객담 포함 2가지 이상) 또는 기계호흡으로 항생제 여부를 가르고 5–7일(외래 5일 이내) · USMLE 는 moderate · severe 악화에 항생제 5–7일. (심화) 왜 NIPPV 가 사망을 줄이나 삽관을 피하면 인공호흡기 관련 폐렴·진정·이탈 실패 같은 침습적 환기의 합병증이 줄어든다. 해리슨이 NIPPV 의 이득으로 사망률·삽관 필요와 함께 「치료 합병증」·「재원 기간」 감소를 드는 이유다 [[harrison 21: 292장 p.2189]]. 그 대신 실패를 늦게 알아차리면 이득이 사라지므로, 짧은 간격의 재평가가 치료의 일부다."
+   "text": "Pulmonology COPD 악화 고탄산 호흡부전 — 금기 없으면 NIPPV 먼저 COPD 급성 악화 — 급성 고탄산 호흡부전 판단 — 왜 NIPPV 가 먼저인가 산혈증을 동반한 고탄산 호흡부전(PaCO₂ 45 mmHg + pH 저하)은 환기 의 문제다 — 산소화 도구(고유량 비강 산소·고농도 산소)로는 풀리지 않는다 [[harrison 21: 292장 p.2186]]. NIPPV 는 PaCO₂ 45 mmHg 의 호흡부전에서 사망률·삽관 필요·치료 합병증·재원 기간을 모두 줄인다 [[harrison 21: 292장 p.2189]]. NIPPV 는 협조와 기도 보호를 전제로 한다. 졸림 자체는 금기가 아니지만 뚜렷한 의식 저하·협조 불가·분비물 배출 불가·혈역학 불안정은 금기라 삽관한다 [[harrison 21: 292장 p.2189]]. 1–2시간 뒤 pH·PaCO₂·호흡수·의식이 좋아지지 않으면 삽관을 미루지 않는다 [[?ers ats niv 2017]]. 기전 — 호흡근 부담에서 고탄산 산증으로 COPD 급성 악화 는 호흡곤란·기침·가래가 평소 변동을 넘어 악화되어 치료를 바꿔야 하는 상태다. 정상 호흡에서는 호흡근이 적은 일로 충분한 폐포 환기를 만들어 PaCO₂ 를 40 mmHg 근처로 유지한다. 1. 기도 저항·과팽창 증가 : 감염 등으로 기도 염증·분비물이 늘면 호기 시간 안에 숨을 다 내쉬지 못해 공기가 갇힌다(동적 과팽창, 내인성 PEEP). 2. 호흡근 부담 증가 : 흡기를 시작하려면 내인성 PEEP 를 먼저 이겨야 하고, 편평해진 횡격막은 효율이 떨어진다 — 보조 호흡근 사용·입술 오므리기·말을 잇지 못함. 3. 환기 부족 → PaCO₂ 상승 : 호흡근이 지치면 얕고 빠른 호흡이 되어 사강 비율이 커지고 폐포 환기가 줄어 PaCO₂ 가 오른다. 졸림·혼돈은 고탄산혈증의 CO₂ 마취 효과다. 4. 산혈증 : 만성 고탄산혈증 환자는 신장이 HCO₃⁻ 를 올려 pH 를 지켜 왔는데(PaCO₂ 10 mmHg 당 pH 0.03), 급성으로 더 오르면 보상이 따라가지 못해 pH 가 떨어진다(0.08) [[harrison 21: 292장 p.2186]]. NIPPV 는 흡기 압력으로 호흡근 일을 덜어 주고 호기 압력으로 내인성 PEEP 를 상쇄해, 폐포 환기를 늘려 PaCO₂ 를 낮춘다. 가르는 소견 — 동맥혈 가스·의식·기도 보호 고탄산성 vs 저산소성 호흡부전 : PaCO₂ 가 오르고 pH 가 떨어졌으면 환기 문제 → 환기 보조(NIPPV). PaCO₂ 가 정상·낮고 산소화만 나쁘면(폐렴 등) 산소화 도구(고유량 비강 산소 등)가 먼저다. pH ↓ · PaCO₂ ↑ · HCO₃⁻ ↑ : 만성 위의 급성 호흡성 산증. 고탄산혈증이지만 산혈증이 없으면 만성 보상 상태 — NIV 적응이 아니다 [[?ers ats niv 2017]]. NIPPV 가능 vs 삽관 필요 : 금기 목록(요약·기준)이 가른다 [[harrison 21: 292장 p.2189]]. 동맥혈 가스 : 진행된 COPD, 고탄산 병력, 의식 변화(혼돈·졸림), 심한 고통이 있으면 필수 [[harrison 21: 292장 p.2189]]. NIPPV 1–2시간 뒤 다시 잰다. 흉부 X선 : 중등도 이상 고통이나 국소 소견이 있으면 — 약 25 % 에서 이상(폐렴·심부전이 흔함). 과팽창만 있고 새 침윤이 없으면 다른 원인·동반 질환을 배제하는 근거다. 폐색전증도 악화 중 늘어나므로 고려한다 [[harrison 21: 292장 p.2189]]. 폐기능 검사 는 악화의 진단·치료에 도움이 안 된다. 입원 적응 : 호흡성 산증·고탄산혈증, 새롭거나 악화된 저산소혈증, 중증 기저 질환, 집에서 관찰이 어려운 경우 [[harrison 21: 292장 p.2189]]. 선택 — 환기를 돕는 도구 고르기 1. 바탕 치료 : 흡입 베타 작용제·항무스카린제, 전신 스테로이드(프레드니솔론 30–40 mg 5–10일 수준), 적응 시 항생제 [[harrison 21: 292장 p.2189]] — 항생제 적응 · 기간의 국내 기준은 시험 쟁점 Z3. 2. 산소 : 저산소혈증을 교정할 만큼. 해리슨은 포화도 ≥ 90 % 를 적고, 산소가 분당 환기를 줄이지는 않지만 V/Q 변화로 PaCO₂ 를 약간 올릴 수 있으며 그래도 필요한 산소를 주저하지 말라고 한다 [[harrison 21: 292장 p.2189]]. 3. NIPPV : 지침은 pH ≤ 7.35 를 함께 요구한다 [[?ers ats niv 2017]] [[gold 2026]]. 도구별 비교는 표. 4. 삽관 : NIPPV 금기, 또는 초기 치료에도 심한 호흡곤란·생명 위협 저산소혈증·심한 고탄산혈증/산혈증·뚜렷한 의식 저하·호흡정지·혈역학 불안정 [[harrison 21: 292장 p.2189]]. 권고와 예외 헬리옥스·고유량 비강 산소는 NIPPV 를 대신하지 않는다 [[bts oxygen 2017]] [[?ers ats niv 2017]]. 한국 급여 기준·기기 설정 세부는 대조하지 않았다. 시험 쟁점 — 충돌·맥락·새 근거 Z1 충돌 · 악화 중 목표 산소포화도 — 시험 기준: 88–92 %(조절 산소) [[bts oxygen 2017]] / 다른 기준: 해리슨은 악화 중 포화도 ≥ 90 % 유지를 적고, 급·만성 고탄산혈증 모두에서 산소가 분당 환기를 줄이지 않으며 PaCO₂ 상승은 주로 V/Q 변화 때문이라고 쓴다 [[harrison 21: 292장 p.2189]] / 왜 다른가: 지침은 과량 산소의 고탄산 위험을 줄이려 상한을 두고, 교과서는 저산소 교정을 우선한다 — 두 값은 90 % 근처에서 겹친다 / 시험에서는: KMLE 는 88–92 % 를 고른다. 「산소가 호흡 구동을 없애 CO₂ 가 오른다」는 설명은 해리슨과 어긋나니 V/Q 변화(저산소성 폐혈관수축 해제)·홀데인 효과를 기전으로 쓴다. USMLE 도 88–92 % 가 흔한 답이다. Z2 맥락 · NIV 적응의 pH 기준 — 시험 기준: pH ≤ 7.35 + PaCO₂ 45 [[?ers ats niv 2017]] / 다른 기준: 해리슨은 「PaCO₂ 45 mmHg 의 호흡부전」으로만 적는다 [[harrison 21: 292장 p.2189]] / 왜 다른가: 해리슨의 「호흡부전」 정의에 급성은 산혈증 동반이 들어 있다 [[harrison 21: 292장 p.2186]] / 시험에서는: 산혈증 + 고탄산혈증을 함께 확인한다. Z3 맥락 · 급성 악화의 항생제 적응과 기간 — 시험 기준: 주요 증상 셋(호흡곤란 악화 · 가래양 증가 · 화농성 객담 증가)을 모두 만족하거나, 화농성 객담을 포함한 둘을 만족하거나, 기계호흡이 필요하면 항생제를 준다. 기간은 5–7일, 외래 치료는 5일 이내 [[kr katrd copd 2024: p.137]] / 다른 기준: 중등도 · 중증 악화는 특정 병원체 근거가 없어도 대개 항생제 5–7일, 약 선택은 지역 감수성과 환자 상태에 따른다 [[harrison 22: 303장 p.2259]] / 왜 다른가: 대조 파일에 적힌 까닭 없음 / 시험에서는: KMLE 는 증상 수(화농성 객담 포함 2가지 이상) 또는 기계호흡으로 항생제 여부를 가르고 5–7일(외래 5일 이내) · USMLE 는 moderate · severe 악화에 항생제 5–7일. (심화) 왜 NIPPV 가 사망을 줄이나 삽관을 피하면 인공호흡기 관련 폐렴·진정·이탈 실패 같은 침습적 환기의 합병증이 줄어든다. 해리슨이 NIPPV 의 이득으로 사망률·삽관 필요와 함께 「치료 합병증」·「재원 기간」 감소를 드는 이유다 [[harrison 21: 292장 p.2189]]. 그 대신 실패를 늦게 알아차리면 이득이 사라지므로, 짧은 간격의 재평가가 치료의 일부다."
   },
   {
    "id": "cn.pulm.community-acquired-pneumonia.curb65-site-of-care",
@@ -64562,8 +64562,8 @@ window.MEDKOS_INDEX = {
    "id": "cn.peds.stec-hus.supportive-no-antibiotics",
    "type": "concept",
    "unit": "",
-   "updated": "2026-12-11",
-   "hash": "1f94cd6e",
+   "updated": "2026-12-24",
+   "hash": "2e4eaa88",
    "topic": "Pediatrics",
    "subtopic": "STEC 용혈요독증후군 — 지지치료, 항생제·혈장교환은 안 한다",
    "tags": [],
@@ -64626,8 +64626,8 @@ window.MEDKOS_INDEX = {
    "id": "cn.peds.kawasaki.acute-ivig",
    "type": "concept",
    "unit": "",
-   "updated": "2026-10-10",
-   "hash": "d06fb352",
+   "updated": "2026-12-24",
+   "hash": "e7f46fc4",
    "topic": "Pediatrics",
    "subtopic": "가와사키병 급성기 — 면역글로불린이 중심, 아스피린은 보조",
    "tags": [],
@@ -64635,8 +64635,8 @@ window.MEDKOS_INDEX = {
    "confidence": "medium",
    "date": "2026-09-23",
    "path": "content/concepts/pediatrics/cn.peds.kawasaki.acute-ivig.md",
-   "snippet": "판단 — 왜 면역글로불린이 먼저인가 관상동맥류를 막는 치료는 면역글로불린 2 g/kg 단회 정주 다 — 발열 10일 이내(가능하면 7일 이내)에 주면 관상동맥류가 약 25 %에서 4 % 안팎으로 준다 [[?aha kawasaki 2017]]. 면역글로불린은 동맥류가 「생기면」이 아니라 진단되면 준다 — 관상동맥이 아직 정상이어도 같다. 아스피린은 늘 함께 쓰지만 급성기 항염·이후 항혈소판 보조제라 단독으로 급성기 치료를 대신하",
-   "text": "Pediatrics 가와사키병 급성기 — 면역글로불린이 중심, 아스피린은 보조 가와사키병(급성기) 판단 — 왜 면역글로불린이 먼저인가 관상동맥류를 막는 치료는 면역글로불린 2 g/kg 단회 정주 다 — 발열 10일 이내(가능하면 7일 이내)에 주면 관상동맥류가 약 25 %에서 4 % 안팎으로 준다 [[?aha kawasaki 2017]]. 면역글로불린은 동맥류가 「생기면」이 아니라 진단되면 준다 — 관상동맥이 아직 정상이어도 같다. 아스피린은 늘 함께 쓰지만 급성기 항염·이후 항혈소판 보조제라 단독으로 급성기 치료를 대신하지 못한다 [[?aha kawasaki 2017]]. 다른 보기는 시기·대상이 다르다(아래 표) — 같은 약이라도 시기 가 답을 가른다. 기전 — 혈관벽 염증에서 관상동맥류로 가와사키병은 주로 5세 미만에 오는 원인 미상의 급성 자기제한성 전신 혈관염으로, 중간 크기 근육형 동맥 — 특히 관상동맥 — 을 침범한다 [[?aha kawasaki 2017]]. 정상 관상동맥 벽은 내막·중막(평활근·탄력섬유)·외막으로 혈압을 버틴다. 감염 같은 계기에 대한 과도한 면역 반응이 혈관벽으로 번져 호중구 침윤으로 시작하는 괴사성 동맥염이 중막의 탄력층을 무너뜨리고, 지지를 잃은 벽이 늘어나 동맥류가 되며, 이어지는 염증과 내막 증식이 협착을 만든다 [[?aha kawasaki 2017]]. 벽 손상은 염증이 지속되는 동안 쌓이므로 발열이 이어지는 초기에 염증을 빨리 끄는 것이 동맥류를 막는 길이다. 아스피린은 손상된 내피 위 혈전을 막지만 벽 손상 자체는 막지 못한다. 가르는 소견 — 진단·불완전형·심장 발열 : 전신 염증의 표지 — 치료하지 않으면 1–3주. 발열 일수가 치료 창(10일)을 재는 시계다. 주요 소견 5개 (혈관염이 작은 혈관까지 번져 생김): 비화농성 결막충혈(눈곱 없음), 입술 홍조·균열·딸기혀, 손발 홍반·부종(회복기 손발가락 끝 막 모양 탈피), 다형 발진, 편측 경부 림프절(≥ 1.5 cm) — 5일 이상 발열 + 4개 이상이면 완전형 [[?aha kawasaki 2017]]. 불완전형 : 소견이 모자라면 CRP ≥ 3.0 mg/dL 또는 ESR ≥ 40 mm/h 에 보조 검사(알부민 ≤ 3.0 g/dL, 나이에 비한 빈혈, ALT 상승, 7일 뒤 혈소판 ≥ 450,000/µL, 백혈구 ≥ 15,000/µL, 소변 백혈구 ≥ 10/HPF) 3개 이상 또는 심초음파 이상으로 판단한다 [[?aha kawasaki 2017]]. 검사의 시기 : 급성기 CRP·ESR↑, 백혈구 증가, 정구성 빈혈, 저알부민·저나트륨, 간효소 상승, 무균 농뇨. 혈소판은 2주째 전후로 크게 는다 — 아급성기 소견이라 치료를 바꾸지 않는다. 심장 : 진단 시 심초음파 필수 — 관상동맥 z score, 심실 기능·심낭액, 판막 역류. 1–2주, 4–6주에 다시 본다 [[?aha kawasaki 2017]]. 감별 : 성홍열(인두 배양·ASO, 항생제 반응)·세균성 경부 림프절염, 아데노바이러스(화농성 결막염·삼출성 인두염), 독성 쇼크 증후군, 스티븐스 존슨, 소아 특발성 관절염 전신형, 홍역 — 항생제에 반응 없는 5일 이상 발열과 점막 변화는 가와사키병을 먼저 떠올린다 [[?nelson 22]]. 선택 — 약마다 자리와 재평가 아스피린 용량 : 급성기 중등도(30–50) 또는 고용량(80–100 mg/kg/일) → 해열 48–72시간 뒤 3–5 mg/kg/일 → 발병 4–6주 심초음파가 정상이면 끊는다 [[?aha kawasaki 2017]]. 불응 고위험의 1차 병용 : 이미 관상동맥 확장, 영아 등 — 면역글로불린에 스테로이드를 더하는 것을 고려한다 [[?aha kawasaki 2017]]. 재평가 : 투여 종료 36시간 뒤에도 열이 나거나 다시 나면 불응(약 10–20 %) — 2차 면역글로불린 2 g/kg, 메틸프레드니솔론 펄스·장기 스테로이드, 인플릭시맙 가운데 고른다 [[?aha kawasaki 2017]]. 해열 뒤에는 CRP 하락과 1–2주·4–6주 심초음파로 본다. 권고와 예외 10일이 지났어도 열·염증 지표 상승·관상동맥 이상이 있으면 면역글로불린을 준다. 해열·지표 정상·관상동맥 정상이면 주지 않는다. 스테로이드·인플릭시맙은 면역글로불린을 대신하지 않는다 — 고위험 병용 또는 불응 구제. 면역글로불린 뒤 생백신은 11개월 미룬다. 아스피린 복용 중 인플루엔자·수두는 라이증후군 위험 [[?aha kawasaki 2017]]. 이 슬롯은 해리슨이 다루지 않는 자리라 해리슨 대조 대상이 아니다. AHA 성명·넬슨은 원문을 열지 못해 서지만 남겼다(검토 항목). (심화) 왜 「10일」인가 관상동맥류는 대개 발병 둘째 주부터 심초음파에 나타나 3–4주에 가장 커진다. 벽 손상은 염증이 지속되는 동안 누적되므로, 면역글로불린은 동맥류가 보이기 전 에 염증을 끄는 치료로 설계되었고 초기 시험도 발열 10일 이내 환자에서 이득을 보였다 [[?aha kawasaki 2017]]. 그래서 「관상동맥이 아직 정상이니 기다린다」는 틀린 논리이고, 반대로 10일이 지났어도 염증이 살아 있으면 손상이 계속 쌓이는 중이므로 준다. 「10일」은 달력이 아니라 진행 중인 염증 의 대리 지표로 읽는다."
+   "snippet": "판단 — 왜 면역글로불린이 먼저인가 관상동맥류를 막는 치료는 면역글로불린 2 g/kg 단회 정주 다 — 발열 10일 이내에 주면 관상동맥류 위험이 뚜렷이 낮다 [[aha kawasaki 2024: Diagnosis]]. 치료하지 않으면 약 25 %, 치료하면 4 % 안팎이다 [[?aha kawasaki 2017]]. 면역글로불린은 동맥류가 「생기면」이 아니라 진단되면 준다 — 관상동맥이 아직 정상이어도 같다. 아스피린은 늘 함",
+   "text": "Pediatrics 가와사키병 급성기 — 면역글로불린이 중심, 아스피린은 보조 가와사키병(급성기) 판단 — 왜 면역글로불린이 먼저인가 관상동맥류를 막는 치료는 면역글로불린 2 g/kg 단회 정주 다 — 발열 10일 이내에 주면 관상동맥류 위험이 뚜렷이 낮다 [[aha kawasaki 2024: Diagnosis]]. 치료하지 않으면 약 25 %, 치료하면 4 % 안팎이다 [[?aha kawasaki 2017]]. 면역글로불린은 동맥류가 「생기면」이 아니라 진단되면 준다 — 관상동맥이 아직 정상이어도 같다. 아스피린은 늘 함께 쓰지만 급성기 항염·이후 항혈소판 보조제다. 급성기 용량을 높여도 관상동맥 결과는 나아지지 않는 듯하다 [[aha kawasaki 2024: Initial Therapy]]. 다른 보기는 시기·대상이 다르다(아래 표) — 같은 약이라도 시기 가 답을 가른다. 기전 — 혈관벽 염증에서 관상동맥류로 가와사키병은 주로 5세 미만에 오는 원인 미상의 급성 자기제한성 전신 혈관염으로, 중간 크기 근육형 동맥 — 특히 관상동맥 — 을 침범한다 [[?aha kawasaki 2017]]. 정상 관상동맥 벽은 내막·중막(평활근·탄력섬유)·외막으로 혈압을 버틴다. 감염 같은 계기에 대한 과도한 면역 반응이 혈관벽으로 번져 호중구 침윤으로 시작하는 괴사성 동맥염이 중막의 탄력층을 무너뜨리고, 지지를 잃은 벽이 늘어나 동맥류가 되며, 이어지는 염증과 내막 증식이 협착을 만든다 [[?aha kawasaki 2017]]. 벽 손상은 염증이 지속되는 동안 쌓이므로 발열이 이어지는 초기에 염증을 빨리 끄는 것이 동맥류를 막는 길이다. 아스피린은 손상된 내피 위 혈전을 막지만 벽 손상 자체는 막지 못한다. 가르는 소견 — 진단·불완전형·심장 발열 : 전신 염증의 표지 — 치료하지 않으면 1–3주. 발열 일수가 치료 창(10일)을 재는 시계다. 주요 소견 5개 (혈관염이 작은 혈관까지 번져 생김): 비화농성 결막충혈(눈곱 없음), 입술 홍조·균열·딸기혀, 손발 홍반·부종(회복기 손발가락 끝 막 모양 탈피), 다형 발진, 편측 경부 림프절(≥ 1.5 cm) [[?aha kawasaki 2017]]. 5일 이상 발열 + 4개 이상이면 완전형이다(4일째 진단은 「시험 쟁점」 Z2). 불완전형 : 소견이 2–3개이거나 영아가 까닭 없이 7일 이상 열이 나면, CRP ≥ 3.0 mg/dL 또는 ESR ≥ 40 mm/h 에 보조 검사(알부민 ≤ 3.0 g/dL, 나이에 비한 빈혈, ALT 상승, 혈소판 ≥ 450,000/µL, 백혈구 ≥ 15,000/µL, 소변 백혈구 ≥ 10/HPF) 3개 이상 또는 심초음파 양성이면 치료한다 [[aha kawasaki 2024: Fig 1]]. 검사의 시기 : 급성기 CRP·ESR↑, 백혈구 증가, 정구성 빈혈, 저알부민·저나트륨, 간효소 상승, 무균 농뇨. 혈소판은 2주째 전후로 크게 는다 — 아급성기 소견이라 치료를 바꾸지 않는다. 심장 : 진단 시 심초음파 필수 — 관상동맥 z score, 심실 기능·심낭액, 판막 역류. 정상이면 퇴원 1–2주 뒤 다시 보고, z ≥ 2.5 면 입원 중 주 2회 이상 본다 [[aha kawasaki 2024: Echocardiography]]. 감별 : 성홍열(인두 배양·ASO, 항생제 반응)·세균성 경부 림프절염, 아데노바이러스(화농성 결막염·삼출성 인두염), 독성 쇼크 증후군, 스티븐스 존슨, 소아 특발성 관절염 전신형, 홍역, 코로나19 뒤 소아 다기관 염증 증후군(MIS C) [[aha kawasaki 2024: Diagnosis]] — 항생제에 반응 없는 5일 이상 발열과 점막 변화는 가와사키병을 먼저 떠올린다 [[?nelson 22]]. 선택 — 약마다 자리와 재평가 아스피린 용량 : 해열 48–72시간 뒤 3–5 mg/kg/일로 낮추고, 관상동맥이 정상이면 발병 6–8주까지 준다 [[aha kawasaki 2024: Initial Therapy]]. 고위험의 1차 강화 : 진단 시 관상동맥 z ≥ 2.5 또는 6개월 미만 — 면역글로불린에 스테로이드나 인플릭시맙을 더하는 것을 고려한다 [[aha kawasaki 2024: High Risk Patients]]. 재평가 : 투여 종료 36시간 뒤에도 열이 나거나 다시 나면 불응(약 10–20 % [[aha kawasaki 2017: 초록]])이다 — 인플릭시맙, 스테로이드, 2차 면역글로불린 2 g/kg 가운데 고른다 [[aha kawasaki 2024: Table 3]]. 순서는 「시험 쟁점」 Z1. 해열 뒤에는 CRP 하락과 심초음파로 본다. 권고와 예외 10일이 지났어도 열·염증 지표 상승·관상동맥 이상이 있으면 면역글로불린을 준다. 해열·지표 정상·관상동맥 정상이면 주지 않는다. 면역글로불린 뒤 생백신은 11개월 미룬다 [[aha kawasaki 2024: Initial Therapy]]. 아스피린 복용 중 인플루엔자·수두는 라이증후군 위험 [[?aha kawasaki 2017]]. 시험 쟁점 — 충돌·맥락·새 근거 Z1 맥락 · 불응이면 무엇을 먼저 더하나 — 시험 기준: 국내에서 가장 흔한 2차 치료는 면역글로불린 2 g/kg 재투여다. 그래도 열이 나면 메틸프레드니솔론 펄스나 인플릭시맙을 쓴다 [[kr kd survey 2025: Methods]] / 다른 기준: AHA 2024 는 스테로이드·인플릭시맙·에타너셉트를 불응의 강화 치료로 앞에 두고, 2차 면역글로불린은 난치의 추가 치료로 나눈다 [[aha kawasaki 2024: Table 3]] / 왜 다른가: 미국 시험에서 인플릭시맙이 재투여보다 24시간 안 해열이 많고(77 % 대 51 %) 빈혈이 적었다. 관상동맥 결과는 차이를 보이지 않았다 [[kidcare 2021: 초록]] / 시험에서는: KMLE 는 2차 면역글로불린을 먼저 떠올린다 · USMLE 는 인플릭시맙이나 스테로이드 추가도 맞는 답이 된다. Z2 새 근거 · 발열 며칠째에 진단하나 — 시험 기준: 5일 이상 발열 + 주요 소견 4개 이상 [[?aha kawasaki 2017]] / 다른 기준: AHA 2024 는 4개 이상이면 발열 4일째에도 완전형으로 진단한다 [[aha kawasaki 2024: Diagnosis]] / 왜 다른가: 관상동맥이 늘어나기 전에 치료하려는 것이다 / 시험에서는: KMLE · USMLE 모두 4일째라도 4개 이상이면 「더 지켜본다」는 답이 아니다. (심화) 왜 「10일」인가 관상동맥은 급성기 초기부터 늘어나기 시작해 대개 발병 2–3주째 가장 커지고, 일부는 6주까지 커진다 [[aha kawasaki 2024: Long Term Management]]. 벽 손상은 염증이 지속되는 동안 누적되므로, 면역글로불린은 동맥류가 보이기 전 에 염증을 끄는 치료이고, 초기 시험도 발열 10일 이내 환자에서 이득을 보였다 [[?aha kawasaki 2017]]. 그래서 「관상동맥이 아직 정상이니 기다린다」는 틀린 논리이고, 반대로 10일이 지났어도 염증이 살아 있으면 손상이 계속 쌓이는 중이므로 준다. 「10일」은 달력이 아니라 진행 중인 염증 의 대리 지표로 읽는다."
   },
   {
    "id": "cn.peds.febrile-uti.imaging-workup",
@@ -64882,8 +64882,8 @@ window.MEDKOS_INDEX = {
    "id": "cn.obgyn.gestational-diabetes.insulin-indication",
    "type": "concept",
    "unit": "",
-   "updated": "2026-10-06",
-   "hash": "5b00dcf1",
+   "updated": "2026-12-24",
+   "hash": "0113588b",
    "topic": "Obstetrics & Gynecology",
    "subtopic": "임신당뇨병 — 반복 초과면 약물로, 약은 인슐린",
    "tags": [],
@@ -64892,7 +64892,7 @@ window.MEDKOS_INDEX = {
    "date": "2026-09-23",
    "path": "content/concepts/obstetrics-gynecology/cn.obgyn.gestational-diabetes.insulin-indication.md",
    "snippet": "판단 — 왜 식이 연장이 아니라 인슐린인가 생활습관 요법의 관찰 기간은 1–2주다. 그 뒤의 질문은 「더 기다릴까」가 아니라 「목표를 반복해 넘는가」다 [[?acog pb190]]. 순응이 좋은데(식단 일지 충실·체중 증가 적정·케톤 음성) 공복 이 넘으면 식이를 더 유지해도 내려갈 여지가 없다 — 식이 연장은 재평가가 아니라 지연이다. 약을 고르는 조건은 편의가 아니라 태반 통과와 장기 안전성 이다. 인슐린은 태반을 유의하게",
-   "text": "Obstetrics & Gynecology 임신당뇨병 — 반복 초과면 약물로, 약은 인슐린 임신당뇨병 판단 — 왜 식이 연장이 아니라 인슐린인가 생활습관 요법의 관찰 기간은 1–2주다. 그 뒤의 질문은 「더 기다릴까」가 아니라 「목표를 반복해 넘는가」다 [[?acog pb190]]. 순응이 좋은데(식단 일지 충실·체중 증가 적정·케톤 음성) 공복 이 넘으면 식이를 더 유지해도 내려갈 여지가 없다 — 식이 연장은 재평가가 아니라 지연이다. 약을 고르는 조건은 편의가 아니라 태반 통과와 장기 안전성 이다. 인슐린은 태반을 유의하게 통과하지 않아 1차이고, 경구제는 대안이다(표) [[?acog pb190]] [[?ada 2024 s15]]. 태아가 아직 정상 크기라는 것은 약물을 늦출 근거가 아니라 「아직 합병증이 없다」는 뜻일 뿐이다. 기전 — 태반 인슐린 저항에서 태아 과성장으로 정상 임신 후반에는 태반의 사람태반락토젠·프로게스테론·코르티솔·프로락틴이 인슐린 저항을 키운다. 모체 포도당을 태아에게 넘기기 위한 적응이고, 건강한 임신부는 β세포가 분비를 늘려 상쇄한다 [[?williams 26e]]. β세포 예비능이 부족하면 24–28주 무렵부터 혈당이 오른다 — 그래서 선별검사가 이 시기에 있다. 모체 포도당은 태반을 자유롭게 건너 태아 고혈당 → 태아 인슐린 과분비를 만든다. 태아 인슐린은 성장 호르몬처럼 작용해 거대아·어깨난산을, 출생 뒤에는 신생아 저혈당을, 태아 다뇨는 양수과다를 만든다. 약물 선택의 원리 : 모체 포도당은 태반을 건너지만 모체 인슐린은 유의하게 건너지 않는다 — 인슐린으로 모체 혈당을 내리면 태아 고인슐린혈증을 막으면서 약은 태아에 닿지 않는다. 가르는 소견 — 공복 vs 식후, 순응 vs 반복 초과 공복 고혈당(fasting hyperglycemia) — 밤사이 간 포도당 생성(당신생·글리코겐 분해)을 기저 인슐린이 누르지 못하는 것. 저녁 식사와 무관해 탄수화물 분배·간식으로 잘 내려가지 않으며, 처방은 취침 전 NPH·지속형 기저 인슐린이다 [[?acog pb190]]. 식후 고혈당(postprandial hyperglycemia) — 한 끼의 탄수화물 부하를 식후 분비가 감당하지 못하는 것. 양·분배를 고치면 내려갈 여지가 있고, 그래도 넘으면 식전 속효·초속효 인슐린. 순응·섭취 문제 — 식단 일지 미작성·과식·체중 급증·식후에만 높은 양상이면 식단 재조정이 먼저다. 소변 케톤 음성은 「굶어서 낮은 혈당」이 아니라는 뜻이라, 식단을 더 조이는 방향이 답이 아니라는 근거가 된다. 하루 한 번의 초과 는 기준이 아니다 — 「반복」이 기준이며, 그 문턱의 정확한 정의는 지침마다 달라 대조하지 않았다(검토 항목). 당화혈색소 는 임신 중 적혈구 회전이 빨라 낮게 나온다. 정상 당화혈색소는 「현성 당뇨병일 가능성이 낮다」는 뜻이지 「조절이 된다」는 뜻이 아니다. 현성(임신 전) 당뇨병 — 첫 방문 공복 ≥ 126 · 무작위 ≥ 200 mg/dL · 당화혈색소 ≥ 6.5 % 면 처음부터 인슐린, 망막·신장 평가, 기형 위험 상담으로 간다 [[?ada 2024 s15]]. 선택 — 언제 올리고 무엇을 쓰나 영양요법 + 운동 + 자가혈당 이 1차다 — 탄수화물을 세 끼와 간식으로 나누고 중등도 운동을 주 150분 안팎. 대부분이 이 단계에서 목표에 든다 [[?acog pb190]]. 약물은 인슐린이 1차 — 공복·식후 중 어디가 넘는지가 어느 인슐린인지를 정한다(표). 시작 용량·조절 폭은 대조하지 않았다(검토 항목) [[?acog pb190]] [[?ada 2024 s15]] [[?kda 2023]]. 경구제는 대안 — 메트포르민은 주산기 결과가 인슐린과 비슷하다는 무작위 연구가 있지만 태반을 통과하고 노출 자녀의 장기 자료가 부족하며 상당수가 결국 인슐린 추가가 필요하다. 글리부리드는 거대아·신생아 저혈당이 더 많아 권하지 않는다 [[?acog pb190]] [[?ada 2024 s15]]. 국내에서는 두 약 모두 임신 중 허가 적응증이 아니다 [[?kda 2023]]. 재평가는 계속된다 — 약물 뒤에도 자가혈당·태아 성장(복부둘레)·양수를 보며 용량을 맞추고, 분만 시기는 식이군 vs 약물군으로 정한다. 분만 직후 인슐린은 대개 중단하고 산후 4–12주 75 g OGTT(비임신 기준), 정상이어도 1–3년마다 재선별한다 [[?ada 2024 s15]]. 권고와 예외 식후만 간헐적으로 높고 섭취 문제가 보이면 식단 재조정이 먼저지만, 공복 고혈당은 이 예외에 들지 않는다. 태아 과성장 신호(복부둘레 ≥ 75백분위)는 혈당이 목표 근처여도 더 일찍·더 엄격하게 올리는 조건이다 [[?acog pb190]]. 메트포르민은 「금기」가 아니라 「대안」이다 — 인슐린 거부·투여 불가·비용 문제에서 상담 후 쓸 수 있다. 글리부리드는 그때도 뒤다. 운동을 거의 하지 않았거나 식단이 지켜지지 않았으면 그것을 먼저 채우고 1–2주 재평가한다. 권고량을 채운 뒤 운동을 더 늘리는 것은 약물을 대신하지 못한다 [[?ada 2024 s15]]. 이 정리본의 수치(선별 기준·목표·산후 검사 시점·분만 시기)는 ACOG PB 190 · ADA 2024 · 대한당뇨병학회 2023 · Williams 26e 의 서지만 확인하고 원문을 대조하지 못했다(†) — 사람이 본문을 대조한 뒤 verified 를 올린다. 기본틀 슬롯 ob.medical complications 은 산부인과 손 슬롯으로 해리슨 대조 대상이 아니다(해리슨 대조 전 — 검토 항목. 슬롯에 적힌 해리슨 398장은 기본틀 목차상 「Women's Health」라 임신당뇨병 치료 서술이 있는지 확인이 필요하다). (심화) 메트포르민 논쟁 — 왜 결과가 비슷한데도 1차가 아닌가 메트포르민 대 인슐린 무작위 연구(MiG)는 복합 주산기 결과에 차이가 없었고 환자 만족도는 메트포르민이 높았지만, 약 1/3 이 인슐린을 추가해야 했다. 추적 연구에서는 노출 자녀의 체지방·체중 증가 신호가 보고돼 「태반을 통과하는 약이 자녀에게 장기적으로 무엇을 하는가」가 아직 답이 없다 [[?acog pb190]] [[?ada 2024 s15]]. 지침이 인슐린을 1차로 두는 이유는 효과 차이가 아니라 불확실성의 방향 이다 — 인슐린은 태아에 닿지 않아 불확실성이 없고, 메트포르민은 닿아서 불확실성이 태아 쪽에 남는다. 그래서 대안으로 쓸 때는 반드시 이 점을 상담하고, 국내 허가 상태(임신 중 허가 외)도 함께 설명한다 [[?kda 2023]]. 원 연구의 서지·수치는 이 정리본에서 대조하지 않았다(검토 항목)."
+   "text": "Obstetrics & Gynecology 임신당뇨병 — 반복 초과면 약물로, 약은 인슐린 임신당뇨병 판단 — 왜 식이 연장이 아니라 인슐린인가 생활습관 요법의 관찰 기간은 1–2주다. 그 뒤의 질문은 「더 기다릴까」가 아니라 「목표를 반복해 넘는가」다 [[?acog pb190]]. 순응이 좋은데(식단 일지 충실·체중 증가 적정·케톤 음성) 공복 이 넘으면 식이를 더 유지해도 내려갈 여지가 없다 — 식이 연장은 재평가가 아니라 지연이다. 약을 고르는 조건은 편의가 아니라 태반 통과와 장기 안전성 이다. 인슐린은 태반을 유의하게 통과하지 않아 1차이고, 경구제는 대안이다(표) [[ada 2027 s15: 권고 15.14·15.16]]. 태아가 아직 정상 크기라는 것은 약물을 늦출 근거가 아니라 「아직 합병증이 없다」는 뜻일 뿐이다. 기전 — 태반 인슐린 저항에서 태아 과성장으로 정상 임신 후반에는 태반의 사람태반락토젠·프로게스테론·코르티솔·프로락틴이 인슐린 저항을 키운다. 모체 포도당을 태아에게 넘기기 위한 적응이고, 건강한 임신부는 β세포가 분비를 늘려 상쇄한다 [[?williams 26e]]. β세포 예비능이 부족하면 24–28주 무렵부터 혈당이 오른다 — 그래서 선별검사가 이 시기에 있다. 모체 포도당은 태반을 자유롭게 건너 태아 고혈당 → 태아 인슐린 과분비를 만든다. 태아 인슐린은 성장 호르몬처럼 작용해 거대아·어깨난산을, 출생 뒤에는 신생아 저혈당을, 태아 다뇨는 양수과다를 만든다. 약물 선택의 원리 : 모체 포도당은 태반을 건너지만 모체 인슐린은 유의하게 건너지 않는다 — 인슐린으로 모체 혈당을 내리면 태아 고인슐린혈증을 막으면서 약은 태아에 닿지 않는다. 가르는 소견 — 공복 vs 식후, 순응 vs 반복 초과 공복 고혈당(fasting hyperglycemia) — 밤사이 간 포도당 생성(당신생·글리코겐 분해)을 기저 인슐린이 누르지 못하는 것. 저녁 식사와 무관해 탄수화물 분배·간식으로 잘 내려가지 않으며, 처방은 취침 전 NPH·지속형 기저 인슐린이다 [[?acog pb190]]. 식후 고혈당(postprandial hyperglycemia) — 한 끼의 탄수화물 부하를 식후 분비가 감당하지 못하는 것. 양·분배를 고치면 내려갈 여지가 있고, 그래도 넘으면 식전 속효·초속효 인슐린. 순응·섭취 문제 — 식단 일지 미작성·과식·체중 급증·식후에만 높은 양상이면 식단 재조정이 먼저다. 소변 케톤 음성은 「굶어서 낮은 혈당」이 아니라는 뜻이라, 식단을 더 조이는 방향이 답이 아니라는 근거가 된다. 하루 한 번의 초과 는 기준이 아니다 — 「반복」이 기준이며, 그 문턱의 정확한 정의는 지침마다 달라 대조하지 않았다(검토 항목). 당화혈색소 는 임신 중 적혈구 회전이 빨라 낮게 나온다. 정상 당화혈색소는 「현성 당뇨병일 가능성이 낮다」는 뜻이지 「조절이 된다」는 뜻이 아니다. 현성(임신 전) 당뇨병 — 첫 방문 공복 ≥ 126 · 무작위 ≥ 200 mg/dL · 당화혈색소 ≥ 6.5 % 면 처음부터 인슐린, 망막·신장 평가, 기형 위험 상담으로 간다 [[?ada 2027 s2]]. 선택 — 언제 올리고 무엇을 쓰나 영양요법 + 운동 + 자가혈당 이 1차다 — 탄수화물을 세 끼와 간식으로 나누고 중등도 운동을 주 150분 안팎. 대부분이 이 단계에서 목표에 든다 [[?acog pb190]]. 약물은 인슐린이 1차 — 공복·식후 중 어디가 넘는지가 어느 인슐린인지를 정한다(표). 시작 용량·조절 폭은 대조하지 않았다(검토 항목) [[ada 2027 s15: 권고 15.14·15.16]] [[kda 2025: 임신과 당뇨병 권고 5]]. 경구제는 대안 — 메트포르민은 주산기 결과가 인슐린과 비슷하다는 무작위 연구가 있지만 태반을 통과하고 노출 자녀의 장기 자료가 부족하며 상당수가 결국 인슐린 추가가 필요하다. 글리부리드는 거대아·신생아 저혈당이 더 많아 권하지 않는다 [[ada 2027 s15: 권고 15.19]] [[kda 2025: 임신과 당뇨병 권고 5]]. 재평가는 계속된다 — 약물 뒤에도 자가혈당·태아 성장(복부둘레)·양수를 보며 용량을 맞추고, 분만 시기는 식이군 vs 약물군으로 정한다. 분만 직후 인슐린은 대개 중단하고 산후 4–12주 75 g OGTT(비임신 기준), 정상이어도 재선별한다(미국 1–3년마다, 국내 매년) [[ada 2027 s15: 권고 15.28·15.29]] [[kda 2025: 임신과 당뇨병 권고 8]]. 권고와 예외 식후만 간헐적으로 높고 섭취 문제가 보이면 식단 재조정이 먼저지만, 공복 고혈당은 이 예외에 들지 않는다. 태아 과성장 신호(복부둘레 ≥ 75백분위)는 혈당이 목표 근처여도 더 일찍·더 엄격하게 올리는 조건이다 [[?acog pb190]]. 메트포르민은 대체로 「대안」이다 — 인슐린 거부·투여 불가·비용 문제에서 상담 후 쓸 수 있다. 다만 고혈압·전자간증·태아성장제한 위험 이 있으면 쓰지 않는다 [[ada 2027 s15: 임신당뇨병 약물 절]] [[kda 2025: 임신과 당뇨병 권고 5]]. 글리부리드는 그때도 뒤다. 운동을 거의 하지 않았거나 식단이 지켜지지 않았으면 그것을 먼저 채우고 1–2주 재평가한다. 권고량을 채운 뒤 운동을 더 늘리는 것은 약물을 대신하지 못한다 [[ada 2027 s15: 권고 15.14]]. 진단 기준·혈당 목표·1차 약물·산후 검사는 ADA 2027 과 대한당뇨병학회 2025 를 따른다. 약물 시작까지의 기간(1–2주)·분만 시기는 ACOG PB 190, 기전은 Williams 26e 를 따랐다(†). 기본틀 슬롯 ob.medical complications 은 산부인과 손 슬롯으로 해리슨 대조 대상이 아니다(해리슨 대조 전 — 검토 항목. 슬롯에 적힌 해리슨 398장은 기본틀 목차상 「Women's Health」라 임신당뇨병 치료 서술이 있는지 확인이 필요하다). (심화) 메트포르민 논쟁 — 왜 결과가 비슷한데도 1차가 아닌가 메트포르민 대 인슐린 무작위 연구(MiG)는 복합 주산기 결과에 차이가 없었고 환자 만족도는 메트포르민이 높았지만, 절반 가까이(46 %)가 인슐린을 추가해야 했다 [[kda 2025: 임신과 당뇨병 권고 5]]. 추적 연구에서는 노출 자녀의 체지방·체중 증가 신호가 보고돼 「태반을 통과하는 약이 자녀에게 장기적으로 무엇을 하는가」가 아직 답이 없다 [[ada 2027 s15: 임신당뇨병 약물 절]]. 지침이 인슐린을 1차로 두는 이유는 효과 차이가 아니라 불확실성의 방향 이다 — 인슐린은 태아에 닿지 않아 불확실성이 없고, 메트포르민은 닿아서 불확실성이 태아 쪽에 남는다. 그래서 대안으로 쓸 때는 반드시 이 점을 상담한다."
   },
   {
    "id": "cn.obgyn.functional-hypothalamic-amenorrhea.hypoestrogenic-risk",
@@ -65026,8 +65026,8 @@ window.MEDKOS_INDEX = {
    "id": "cn.gs.papillary-thyroid-carcinoma.surgical-extent-n1a",
    "type": "concept",
    "unit": "",
-   "updated": "2026-11-25",
-   "hash": "ef5e7261",
+   "updated": "2026-12-24",
+   "hash": "ba0c7c46",
    "topic": "General Surgery",
    "subtopic": "유두갑상선암 — 림프절 전이 구역이 수술 범위를 정한다",
    "tags": [],
@@ -65035,8 +65035,8 @@ window.MEDKOS_INDEX = {
    "confidence": "medium",
    "date": "2026-09-23",
    "path": "content/concepts/general-surgery/cn.gs.papillary-thyroid-carcinoma.surgical-extent-n1a.md",
-   "snippet": "판단 — 왜 전절제 + 치료적 중심구역 절제인가 수술 범위는 네 인자 (종양 크기 · 갑상선외 침범 · 임상적 림프절 전이 · 원격전이)로 정하고, 읽는 순서는 「림프절 → 크기」다 — cN1 이면 크기가 몇 cm 든 전절제이고, 크기 갈래(1–4 cm 엽절제 허용)는 cN0 에서만 열린다 [[?ata 2015]]. 림프절 전이는 어느 구역 인지로 쪼개 읽는다. 중심구역(6구역) 전이 확인(cN1a)은 치료적 중심구역 절제의 ",
-   "text": "General Surgery 유두갑상선암 — 림프절 전이 구역이 수술 범위를 정한다 유두갑상선암(분화갑상선암, papillary thyroid carcinoma) 판단 — 왜 전절제 + 치료적 중심구역 절제인가 수술 범위는 네 인자 (종양 크기 · 갑상선외 침범 · 임상적 림프절 전이 · 원격전이)로 정하고, 읽는 순서는 「림프절 → 크기」다 — cN1 이면 크기가 몇 cm 든 전절제이고, 크기 갈래(1–4 cm 엽절제 허용)는 cN0 에서만 열린다 [[?ata 2015]]. 림프절 전이는 어느 구역 인지로 쪼개 읽는다. 중심구역(6구역) 전이 확인(cN1a)은 치료적 중심구역 절제의 근거이고, 측경부(2–5구역) 절제는 측경부 전이가 확인될 때(cN1b)만 더한다. 엽절제로는 확인된 중심구역 전이를 다루지 못하고, 남은 엽 때문에 수술 후 RAI·티로글로불린 추적도 어려워진다. 기전 — 요오드 흡수와 림프 흐름에서 수술 원칙으로 정상 갑상선 여포세포는 TSH 자극을 받아 요오드를 흡수하고 티로글로불린을 만든다. 유두암(BRAF·RET/PTC 등 MAPK 경로 활성)은 이 성질을 상당 부분 유지한다 — 그래서 수술 후 남은 세포를 방사성요오드로 없앨 수 있고, 티로글로불린으로 재발을 추적하며, TSH 를 억제해 성장을 늦춘다. 같은 이유로 갑상선이 남아 있으면 요오드가 정상 조직에 먼저 흡수 돼 종양·전이에 충분한 선량이 가지 않는다 — RAI 가 「전절제 뒤 보조요법」인 이유다 [[?ata 2015]]. 림프 흐름은 갑상선 → 중심구역(6구역: 기관 앞·기관 옆·후두 앞) → 측경부(2–5구역) 순으로 이어지는 경우가 많다. 그래서 중심구역 전이는 흔하고(미세 전이는 절반 안팎으로 보고된다 — 이 수치는 원문 미대조), 측경부 전이는 그다음 단계다. 이 순서가 「확인된 구역만 절제한다」는 원칙의 해부학적 바탕이다. 가르는 소견 — 초음파·세침이 범위를 정한다 결절 : 저에코·불규칙 경계·미세석회화·세로로 긴 모양이 유두암의 전형이다. 초음파 유도 세침에서 Bethesda VI(악성)이면 확진, V(악성 의심)도 대개 수술로 간다. 크기와 피막 밖 침범을 여기서 읽는다. 림프절 : 둥근 모양·지방문(fatty hilum) 소실·미세석회화·낭성 변화·과혈관이면 전이를 의심한다. 수술 전 경부 초음파(반대엽·중심·측경부)는 악성 세침 뒤 모든 환자에게 권고되고, 관리가 바뀌는 림프절만 세침한다 [[?ata 2015]]. 세침 양성이면 임상적 림프절 전이(cN1) . 음성 결과의 한계 : 중심구역은 갑상선이 가려 초음파 민감도가 낮다 — 「이상 없음」은 미세 전이를 배제하지 못한다. 이것이 예방적 중심구역 절제 논란의 출발점이다. 그 밖에 TSH(낮으면 스캔으로 열결절부터 — 열결절은 악성이 드물다), 칼시토닌(수질암 배제 — 시행 여부는 기관마다 다르다), 후두 내시경(성대 기준선), 칼슘·부갑상선호르몬 기준치를 남긴다. CT 는 흉골 뒤 확장·광범위 림프절·주변 구조 침범이 의심될 때 보조로 쓴다(조영제 요오드는 RAI 를 수주 미룬다 — 기간은 대조 전, 검토 항목). 다른 갑상선암: 수질암 은 칼시토닌 상승·C 세포 기원이라 RAI 무효, 예방적 중심구역 절제가 기본이고 수술 전 갈색세포종(MEN2)을 배제한다. 여포암 은 세침으로 피막·혈관 침범을 볼 수 없어 「여포종양」이면 진단적 엽절제 뒤 병리로 확정한다. 선택 — 갑상선 절제 범위와 림프절 절제 범위는 두 표대로다. 1–4 cm cN0 에서 엽절제를 고른 뒤 병리에서 고위험 소견(림프절 전이·혈관 침범·공격적 조직형)이 나오면 완성 전절제를 더한다. 측경부는 구역 단위로 절제한다 — 보이는 림프절만 떼는 버리 뽑기(berry picking)는 하지 않는다. 수술 후 : 병리로 위험군(저·중간·고)을 나눈다 → RAI 보조요법은 저위험 비권고·중간 고려·고위험 권고. 엽절제만 했으면 RAI 를 줄 수 없다. TSH 억제 정도는 위험군에 맞추고, 티로글로불린(항체 포함)·경부 초음파로 추적한다 [[?ata 2015]]. 재평가: 6–12개월 뒤 티로글로불린·초음파로 반응(excellent / indeterminate / biochemical incomplete / structural incomplete)을 나눠 이후 강도를 조절한다 — 판정 기준치는 대조 전(검토 항목). 권고와 예외 예방적 중심구역 절제는 기관·술자에 따라 갈리는 논란 영역이다. 시험에서는 「치료적 절제는 하고, 예방적 측경부 절제는 하지 않는다」까지만 확실히 하고, cN0 예방적 중심구역 절제는 문항이 조건(T3–T4·cN1b)을 준 때만 고른다. 능동감시는 추적 가능·되돌이후두신경 인접 없음·환자 동의가 전제이고, 추적 중 크기 증가·림프절 출현이면 수술로 전환한다. 갑상선외 침범: 띠근육에만 국한(cT3b)이면 국내는 전절제가 선택, 주요 기관 침범(cT4)이면 전절제다 [[kta 2024: p.36]]. 미국 기준은 둘을 나누지 않는다. 국내 권고의 예방적 중심구역 절제·능동감시 문구는 아직 대조 전이다 [[?kta 2024]]. 해리슨 21판 385장(Thyroid Nodular Disease and Thyroid Cancer)은 관련 장이지만 대조 전이다(검토 항목) — 외과 손 슬롯이라 자동 대조 대상은 아니다. 의심 림프절 세침 크기 기준(8–10 mm)·RAI 용량·CT 조영제 뒤 RAI 연기 기간·반응 판정 기준치는 원문을 보지 못해 [[?출처]] 로 남겼다 — 사람이 본문을 대조한 뒤 verified 를 올린다. (심화) 왜 예방적 측경부 절제는 하지 않고, 중심구역은 논란인가 측경부는 초음파로 잘 보이고 세침이 쉬워 「확인한 뒤 절제」가 가능하므로, 확인되지 않은 측경부를 미리 떼는 것은 합병증(부신경·흉관 손상)만 늘리고 이득이 없다. 반면 중심구역은 초음파가 잘 보지 못해 미세 전이가 자주 남는데, 그것을 예방적으로 떼면 병기 정보(N1a 로 바뀌면 RAI 결정에 영향)와 국소 재발 감소를 기대할 수 있지만, 그 대가로 부갑상선기능저하·되돌이후두신경 손상이 늘고 생존 이득은 입증되지 않았다. 그래서 ATA 는 T3–T4·cN1b 에서 「고려」, T1–T2 cN0 에서 「생략 가능」으로 열어 두었고 [[?ata 2015]], 국내 실무는 기관마다 다르다 [[?kta 2024]]. 분자표지(BRAF·TERT)는 위험도 보정에 쓰이지만 아직 수술 범위 결정의 기본 요소는 아니다."
+   "snippet": "판단 — 왜 전절제 + 치료적 중심구역 절제인가 수술 범위는 네 인자 (종양 크기 · 갑상선외 침범 · 임상적 림프절 전이 · 원격전이)로 정하고, 읽는 순서는 「림프절 → 크기」다 — cN1 이면 크기가 몇 cm 든 전절제이고, 크기 갈래(4 cm 이하 엽절제)는 cN0 에서만 열린다 [[ata 2025: 권고 15]]. 림프절 전이는 어느 구역 인지로 쪼개 읽는다. 중심구역(6구역) 전이 확인(cN1a)은 치료적 중심구역 ",
+   "text": "General Surgery 유두갑상선암 — 림프절 전이 구역이 수술 범위를 정한다 유두갑상선암(분화갑상선암, papillary thyroid carcinoma) 판단 — 왜 전절제 + 치료적 중심구역 절제인가 수술 범위는 네 인자 (종양 크기 · 갑상선외 침범 · 임상적 림프절 전이 · 원격전이)로 정하고, 읽는 순서는 「림프절 → 크기」다 — cN1 이면 크기가 몇 cm 든 전절제이고, 크기 갈래(4 cm 이하 엽절제)는 cN0 에서만 열린다 [[ata 2025: 권고 15]]. 림프절 전이는 어느 구역 인지로 쪼개 읽는다. 중심구역(6구역) 전이 확인(cN1a)은 치료적 중심구역 절제의 근거이고, 측경부(2–5구역) 절제는 측경부 전이가 확인될 때(cN1b)만 더한다. 엽절제로는 확인된 중심구역 전이를 다루지 못하고, 남은 엽 때문에 수술 후 RAI·티로글로불린 추적도 어려워진다. 기전 — 요오드 흡수와 림프 흐름에서 수술 원칙으로 정상 갑상선 여포세포는 TSH 자극을 받아 요오드를 흡수하고 티로글로불린을 만든다. 유두암(BRAF·RET/PTC 등 MAPK 경로 활성)은 이 성질을 상당 부분 유지한다 — 그래서 수술 후 남은 세포를 방사성요오드로 없앨 수 있고, 티로글로불린으로 재발을 추적하며, TSH 를 억제해 성장을 늦춘다. 같은 이유로 갑상선이 남아 있으면 요오드가 정상 조직에 먼저 흡수 돼 종양·전이에 충분한 선량이 가지 않는다 — RAI 가 「전절제 뒤 보조요법」인 이유다 [[kta 2024: p.100]]. 림프 흐름은 갑상선 → 중심구역(6구역: 기관 앞·기관 옆·후두 앞) → 측경부(2–5구역) 순으로 이어지는 경우가 많다. 그래서 중심구역 전이는 흔하고(전이가 뚜렷하지 않던 미세유두암에서도 예방적으로 떼면 61 % 에서 나왔다 [[kta 2024: p.24]]), 측경부 전이는 그다음 단계다. 이 순서가 「확인된 구역만 절제한다」는 원칙의 해부학적 바탕이다. 가르는 소견 — 초음파·세침이 범위를 정한다 결절 : 저에코·불규칙 경계·미세석회화·세로로 긴 모양이 유두암의 전형이다. 초음파 유도 세침에서 Bethesda VI(악성)이면 확진, V(악성 의심)도 대개 수술로 간다. 크기와 피막 밖 침범을 여기서 읽는다. 림프절 : 둥근 모양·지방문(fatty hilum) 소실·미세석회화·낭성 변화·과혈관이면 전이를 의심한다. 수술 전 경부 초음파(반대엽·중심·측경부)는 악성 세침 뒤 모든 환자에게 권고되고, 관리가 바뀌는 림프절만 세침한다 [[ata 2025: 권고 7]]. 세침 양성이면 임상적 림프절 전이(cN1) . 음성 결과의 한계 : 중심구역은 갑상선이 가려 초음파 민감도가 낮다 — 「이상 없음」은 미세 전이를 배제하지 못한다. 이것이 예방적 중심구역 절제 논란의 출발점이다. 그 밖에 TSH(낮으면 스캔으로 열결절부터 — 열결절은 악성이 드물다), 칼시토닌(수질암 배제 — 시행 여부는 기관마다 다르다), 후두 내시경(성대 기준선), 칼슘·부갑상선호르몬 기준치를 남긴다. CT 는 흉골 뒤 확장·광범위 림프절·주변 구조 침범이 의심될 때 조영증강으로 찍는다. 조영제 요오드는 대개 4–6주면 빠지므로 RAI 때문에 조영 CT 를 피할 필요는 거의 없다 [[ata 2025: 권고 8]]. 다른 갑상선암: 수질암 은 칼시토닌 상승·C 세포 기원이라 RAI 무효, 예방적 중심구역 절제가 기본이고 수술 전 갈색세포종(MEN2)을 배제한다. 여포암 은 세침으로 피막·혈관 침범을 볼 수 없어 「여포종양」이면 진단적 엽절제 뒤 병리로 확정한다. 선택 — 갑상선 절제 범위와 림프절 절제 4 cm 이하 cN0 에서 엽절제를 고른 뒤 병리에서 고위험 소견(림프절 전이·혈관 침범·공격적 조직형)이 나오면 완성 전절제를 고려한다 [[ata 2025: 권고 16]]. 수술 후 : 병리로 위험군을 나눈다. 국내는 저·중간·고 셋 [[kta 2024: p.72]], 미국 2025 는 저·저 중간·중간 고·고 넷이다 [[ata 2025: 권고 28]]. RAI 보조요법은 저위험 비권고·중간 고려·고위험 권고. 엽절제만 했으면 RAI 를 줄 수 없다. 티로글로불린(항체 포함)·경부 초음파로 추적한다. TSH 목표 : 모두에게 억제하지 않는다. 미국 2025 는 저·중간위험이고 재발 증거가 없으면 정상 범위에 둔다 [[ata 2025: 권고 46, 표 9]]. 국내 첫 목표는 저위험 0.5–2 mIU/L, 중간위험 0.1–2.0 mIU/L, 고위험 0.1 mIU/L 미만이다 [[kta 2024: p.10]]. 재평가: 6–12개월 뒤 티로글로불린·초음파로 반응을 나눠 이후 강도를 조절한다. 전절제 + RAI 뒤에는 영상이 음성이고 TSH 자극 없이 잰 티로글로불린이 <0.2 ng/mL 이면 excellent, 0.2–1 이면 indeterminate, 1 이면 biochemical incomplete 다. RAI 없이 전절제만 했으면 선이 2.5 와 5 ng/mL 로 올라간다. 영상에 병소가 보이면 structural incomplete 다 [[ata 2025: 표 9]]. 권고와 예외 예방적 중심구역 절제는 지침마다 문구가 다르다. 미국 2025 는 T1–T2 cN0 대부분에서 하지 말라고 하고, T3–T4 이거나 다음 치료를 정할 때만 고려한다 [[ata 2025: 권고 19]]. 국내 2024 는 일률적으로는 권하지 않되 T3–T4·N1b 에서는 권고한다 [[kta 2024: p.40]]. 시험에서는 「치료적 절제는 하고, 예방적 측경부 절제는 하지 않는다」까지만 확실히 하고, cN0 예방적 중심구역 절제는 문항이 조건(T3–T4·cN1b)을 준 때만 고른다. 띠근육에만 국한된 침범(cT3b): 국내는 전절제가 선택 [[kta 2024: p.36]], 미국 2025 는 전절제다 [[ata 2025: 권고 15]]. (심화) 왜 예방적 측경부 절제는 하지 않고, 중심구역은 논란인가 측경부는 초음파로 잘 보이고 세침이 쉬워 「확인한 뒤 절제」가 가능하므로, 확인되지 않은 측경부를 미리 떼는 것은 합병증(부신경·흉관 손상)만 늘리고 이득이 없다. 반면 중심구역은 초음파가 잘 보지 못해 미세 전이가 자주 남는데, 그것을 예방적으로 떼면 병기 정보(N1a 로 바뀌면 RAI 결정에 영향)와 국소 재발 감소를 기대할 수 있지만, 그 대가로 부갑상선기능저하·되돌이후두신경 손상이 늘고 생존 이득은 입증되지 않았다. 분자표지(BRAF·TERT)는 위험도 보정에 쓰이지만 아직 수술 범위 결정의 기본 요소는 아니다 [[ata 2025: 권고 10]]."
   },
   {
    "id": "cn.gs.acute-cholecystitis.grade2-early-lc",
@@ -65379,7 +65379,7 @@ window.MEDKOS_INDEX = {
    "type": "usmle",
    "unit": "",
    "updated": "2026-09-22",
-   "hash": "660d5a5c",
+   "hash": "9e582751",
    "topic": "Pediatrics",
    "subtopic": "Bruises and Petechiae in a Playful 4-Year-Old Three Weeks After a Cold — When a Platelet Count of 14,000 Calls for Watching, Not Treating",
    "tags": [
@@ -66110,7 +66110,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-21",
-   "hash": "7bbf9708",
+   "hash": "f9caed03",
    "topic": "General Surgery",
    "subtopic": "Papillary Thyroid Carcinoma 3 cm with Cytology-proven Central Node Metastasis — Extent of Surgery",
    "tags": [
@@ -66177,7 +66177,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-21",
-   "hash": "c2e339cd",
+   "hash": "21682a6c",
    "topic": "Obstetrics & Gynecology",
    "subtopic": "Gestational Diabetes with Fasting Hyperglycemia Persisting after 2 Weeks of Medical Nutrition Therapy — Start Insulin",
    "tags": [
@@ -66193,7 +66193,7 @@ window.MEDKOS_INDEX = {
    "date": "2026-09-21",
    "path": "content/kmle/2026/kmle-2026-1089.md",
    "snippet": "32세 여자(임신 2회 출산 1회)가 임신 28주에 정기 산전 진찰을 위해 왔다. 임신 24주 50 g 포도당 선별검사에서 1시간 혈당이 172 mg/dL 로 높아 26주에 100 g 경구 포도당부하검사를 했고, 그 결과에 따라 2주 전부터 영양 상담을 받아 탄수화물을 나눠 먹고 매일 30분씩 걷고 있으며 식단 일지도 잘 지키고 있다. 자가 혈당을 하루 4회 재고 있다. 첫 아이는 3.2 kg 으로 정상 분만했고 임신 전 당뇨",
-   "text": "Obstetrics & Gynecology Gestational Diabetes with Fasting Hyperglycemia Persisting after 2 Weeks of Medical Nutrition Therapy — Start Insulin gestational-diabetes insulin medical-nutrition-therapy metformin glyburide 100g-OGTT KMLE 2026 / Claude Routine 32세 여자(임신 2회 출산 1회)가 임신 28주에 정기 산전 진찰을 위해 왔다. 임신 24주 50 g 포도당 선별검사에서 1시간 혈당이 172 mg/dL 로 높아 26주에 100 g 경구 포도당부하검사를 했고, 그 결과에 따라 2주 전부터 영양 상담을 받아 탄수화물을 나눠 먹고 매일 30분씩 걷고 있으며 식단 일지도 잘 지키고 있다. 자가 혈당을 하루 4회 재고 있다. 첫 아이는 3.2 kg 으로 정상 분만했고 임신 전 당뇨병 진단을 받은 적은 없다. 활력징후와 검사 소견은 자료와 같다. 가장 적절한 처치는? A. 식이요법을 2주 더 유지한다 B. 메트포르민을 시작한다 C. 인슐린을 시작한다 D. 글리부리드를 시작한다 E. 운동 시간을 하루 1시간으로 늘린다 100 g 부하검사에서 기준치 이상이 3개(공복·1시간·2시간)라 임신당뇨병이며, 2주간 식단·운동을 충실히 지켰는데도 공복 혈당이 목표(≤ 95 mg/dL)를 넘어 유지된다. 식후 혈당은 목표 안이지만 공복 고혈당은 식이로 교정되지 않는 간 포도당 생성의 문제라 약물이 필요하고, 임신 중 1차 약물은 태반을 통과하지 않는 인슐린이다. 메트포르민·글리부리드는 태반을 통과해 장기 안전성 자료가 부족하며 국내 임신 중 허가 약제가 아니라 인슐린을 쓰지 못할 때의 대안이다."
+   "text": "Obstetrics & Gynecology Gestational Diabetes with Fasting Hyperglycemia Persisting after 2 Weeks of Medical Nutrition Therapy — Start Insulin gestational-diabetes insulin medical-nutrition-therapy metformin glyburide 100g-OGTT KMLE 2026 / Claude Routine 32세 여자(임신 2회 출산 1회)가 임신 28주에 정기 산전 진찰을 위해 왔다. 임신 24주 50 g 포도당 선별검사에서 1시간 혈당이 172 mg/dL 로 높아 26주에 100 g 경구 포도당부하검사를 했고, 그 결과에 따라 2주 전부터 영양 상담을 받아 탄수화물을 나눠 먹고 매일 30분씩 걷고 있으며 식단 일지도 잘 지키고 있다. 자가 혈당을 하루 4회 재고 있다. 첫 아이는 3.2 kg 으로 정상 분만했고 임신 전 당뇨병 진단을 받은 적은 없다. 활력징후와 검사 소견은 자료와 같다. 가장 적절한 처치는? A. 식이요법을 2주 더 유지한다 B. 메트포르민을 시작한다 C. 인슐린을 시작한다 D. 글리부리드를 시작한다 E. 운동 시간을 하루 1시간으로 늘린다 100 g 부하검사에서 기준치 이상이 3개(공복·1시간·2시간)라 임신당뇨병이며, 2주간 식단·운동을 충실히 지켰는데도 공복 혈당이 목표(≤ 95 mg/dL)를 넘어 유지된다. 식후 혈당은 목표 안이지만 공복 고혈당은 식이로 교정되지 않는 간 포도당 생성의 문제라 약물이 필요하고, 임신 중 1차 약물은 태반을 통과하지 않는 인슐린이다. 메트포르민·글리부리드는 태반을 통과해 장기 안전성 자료가 부족하며 인슐린을 쓰지 못할 때의 대안이다."
   },
   {
    "id": "kmle-2026-1088",
@@ -66726,7 +66726,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-09-21",
-   "hash": "419f7a93",
+   "hash": "77eef492",
    "topic": "소아과",
    "subtopic": "소아청소년 — 가와사키병의 불완전형 진단",
    "tags": [
@@ -66880,7 +66880,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-09-21",
-   "hash": "376cd567",
+   "hash": "d146ee7b",
    "topic": "호흡기",
    "subtopic": "호흡기 — 젊은 성인의 양측 미만성 폐렴",
    "tags": [
@@ -67146,7 +67146,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-09-20",
-   "hash": "1fdfe526",
+   "hash": "f3926eed",
    "topic": "소화기",
    "subtopic": "소화기·간담췌 — 간경변 정맥류 출혈의 초기 처치",
    "tags": [
@@ -67395,7 +67395,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-09-19",
-   "hash": "751cc6fc",
+   "hash": "c5e003b2",
    "topic": "혈액·종양",
    "subtopic": "혈액·종양 — 혈전성 혈소판감소 자반증",
    "tags": [
@@ -67512,7 +67512,7 @@ window.MEDKOS_INDEX = {
    "type": "imaging",
    "unit": "",
    "updated": "2026-09-19",
-   "hash": "fa50ede9",
+   "hash": "9f46117e",
    "topic": "응급·중환자",
    "subtopic": "응급·중환자 — 패혈성 쇼크 초기 소생",
    "tags": [
@@ -68102,7 +68102,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-18",
-   "hash": "72e7945c",
+   "hash": "391fed05",
    "topic": "Gastroenterology",
    "subtopic": "Chronic Hepatitis B with High Viral Load in Pregnancy — Antiviral to Prevent Mother-to-child Transmission",
    "tags": [
@@ -68117,7 +68117,7 @@ window.MEDKOS_INDEX = {
    "date": "2026-09-18",
    "path": "content/kmle/2026/kmle-2026-1046.md",
    "snippet": "29세 여자(초임부)가 임신 26주 산전 검사에서 B형간염 표면항원 양성이 확인돼 병원에 왔다. 평소 건강했고 피로·황달·복수는 없으며 간질환 가족력으로 어머니가 B형간염 보유자다. 술은 마시지 않는다. 활력징후와 검사 소견은 자료와 같다. 주산기 감염을 막기 위해 임산부에게 시행할 가장 적절한 조치는? A. 페그인터페론 피하 주사 B. 엔테카비르 경구 C. 라미부딘 경구 D. 분만 시 제왕절개 시행 E. 테노포비르 디소프록실",
-   "text": "Gastroenterology Chronic Hepatitis B with High Viral Load in Pregnancy — Antiviral to Prevent Mother-to-child Transmission hepatitis-B pregnancy tenofovir mother-to-child-transmission immunoprophylaxis KMLE 2026 / Claude Routine 29세 여자(초임부)가 임신 26주 산전 검사에서 B형간염 표면항원 양성이 확인돼 병원에 왔다. 평소 건강했고 피로·황달·복수는 없으며 간질환 가족력으로 어머니가 B형간염 보유자다. 술은 마시지 않는다. 활력징후와 검사 소견은 자료와 같다. 주산기 감염을 막기 위해 임산부에게 시행할 가장 적절한 조치는? A. 페그인터페론 피하 주사 B. 엔테카비르 경구 C. 라미부딘 경구 D. 분만 시 제왕절개 시행 E. 테노포비르 디소프록실 경구 면역관용기(HBeAg 양성, ALT 정상, 매우 높은 바이러스량)의 임산부는 신생아 B형간염 면역글로불린과 백신을 다 해도 5–10 %가 감염되므로, HBV DNA가 200,000 IU/mL를 넘으면 임신 24–28주부터 테노포비르 디소프록실을 투여해 분만 시 바이러스량을 낮춘다. 테노포비르는 임신 안전 자료가 가장 많고 내성이 거의 없다. 엔테카비르는 임신 중 권고되지 않고, 인터페론은 금기이며, 제왕절개는 전파를 줄인다는 근거가 없다."
+   "text": "Gastroenterology Chronic Hepatitis B with High Viral Load in Pregnancy — Antiviral to Prevent Mother-to-child Transmission hepatitis-B pregnancy tenofovir mother-to-child-transmission immunoprophylaxis KMLE 2026 / Claude Routine 29세 여자(초임부)가 임신 26주 산전 검사에서 B형간염 표면항원 양성이 확인돼 병원에 왔다. 평소 건강했고 피로·황달·복수는 없으며 간질환 가족력으로 어머니가 B형간염 보유자다. 술은 마시지 않는다. 활력징후와 검사 소견은 자료와 같다. 주산기 감염을 막기 위해 임산부에게 시행할 가장 적절한 조치는? A. 페그인터페론 피하 주사 B. 엔테카비르 경구 C. 라미부딘 경구 D. 분만 시 제왕절개 시행 E. 테노포비르 디소프록실 경구 면역관용기(HBeAg 양성, ALT 정상, 매우 높은 바이러스량)의 임산부는 신생아 B형간염 면역글로불린과 백신을 다 해도 5–10 %가 감염되므로, HBV DNA가 200,000 IU/mL를 넘으면 임신 24–32주(되도록 28주 전)에 테노포비르 디소프록실을 시작해 분만 시 바이러스량을 낮춘다. 테노포비르는 임신 안전 자료가 가장 많고 내성이 거의 없다. 엔테카비르는 임신 중 권고되지 않고, 인터페론은 금기이며, 제왕절개는 전파를 줄인다는 근거가 없다."
   },
   {
    "id": "kmle-2026-1045",
@@ -68300,7 +68300,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-18",
-   "hash": "fb65607a",
+   "hash": "19571663",
    "topic": "Pulmonology",
    "subtopic": "Aspirin-exacerbated Respiratory Disease Uncontrolled on ICS-LABA — Add-on Therapy",
    "tags": [
@@ -71138,7 +71138,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-14",
-   "hash": "cef8de8b",
+   "hash": "be1efe88",
    "topic": "Cardiology",
    "subtopic": "Chronic Severe Aortic Regurgitation — Indication for Valve Surgery",
    "tags": [
@@ -72153,7 +72153,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-11",
-   "hash": "a78b5a0c",
+   "hash": "aae9545c",
    "topic": "Pulmonology",
    "subtopic": "High-risk (Massive) Pulmonary Embolism — Reperfusion Therapy",
    "tags": [
@@ -72259,7 +72259,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-11",
-   "hash": "821efed4",
+   "hash": "093ad63a",
    "topic": "Pediatrics",
    "subtopic": "Kawasaki Disease — Acute-phase Treatment",
    "tags": [
@@ -72534,7 +72534,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-11",
-   "hash": "14cdb586",
+   "hash": "a68a0bf4",
    "topic": "Hematology",
    "subtopic": "Thrombotic Thrombocytopenic Purpura — Contraindicated Intervention",
    "tags": [
@@ -72548,14 +72548,14 @@ window.MEDKOS_INDEX = {
    "date": "2026-09-11",
    "path": "content/kmle/2026/kmle-2026-0949.md",
    "snippet": "41세 여자가 3일 전부터 두통과 함께 말이 어눌해졌다 좋아졌다 하고 오늘은 이름을 묻는 말에 엉뚱하게 답한다며 가족이 데려왔다. 팔다리에 잔 점상출혈이 있고 결막이 창백하며 피부가 약간 노랗다. 최근 설사·약물 복용·임신은 없다. 활력징후와 검사 소견은 자료와 같다. 이 환자에게 시행하면 안 되는 처치는? A. 혈장교환술 B. 메틸프레드니솔론 정주 C. 신선동결혈장 투여 D. 혈소판 수혈 E. 리툭시맙 정주 쿰스 음성 미세혈",
-   "text": "Hematology Thrombotic Thrombocytopenic Purpura — Contraindicated Intervention ttp thrombotic-microangiopathy plasma-exchange platelet-transfusion-contraindication KMLE 2026 / Claude Routine 41세 여자가 3일 전부터 두통과 함께 말이 어눌해졌다 좋아졌다 하고 오늘은 이름을 묻는 말에 엉뚱하게 답한다며 가족이 데려왔다. 팔다리에 잔 점상출혈이 있고 결막이 창백하며 피부가 약간 노랗다. 최근 설사·약물 복용·임신은 없다. 활력징후와 검사 소견은 자료와 같다. 이 환자에게 시행하면 안 되는 처치는? A. 혈장교환술 B. 메틸프레드니솔론 정주 C. 신선동결혈장 투여 D. 혈소판 수혈 E. 리툭시맙 정주 쿰스 음성 미세혈관병성 용혈빈혈(분열적혈구·LDH 상승·합토글로빈 소실)과 심한 혈소판감소에 변동하는 신경 증상이 더해지고 응고검사가 정상이면 혈전성 혈소판감소자반증이다. 혈소판은 초대형 vWF 다합체에 붙어 미세혈전을 만드는 재료이므로 수혈하면 뇌·심장 혈전이 급격히 악화되어 원칙적으로 금기다."
+   "text": "Hematology Thrombotic Thrombocytopenic Purpura — Contraindicated Intervention ttp thrombotic-microangiopathy plasma-exchange platelet-transfusion-contraindication KMLE 2026 / Claude Routine 41세 여자가 3일 전부터 두통과 함께 말이 어눌해졌다 좋아졌다 하고 오늘은 이름을 묻는 말에 엉뚱하게 답한다며 가족이 데려왔다. 팔다리에 잔 점상출혈이 있고 결막이 창백하며 피부가 약간 노랗다. 최근 설사·약물 복용·임신은 없다. 활력징후와 검사 소견은 자료와 같다. 이 환자에게 시행하면 안 되는 처치는? A. 혈장교환술 B. 메틸프레드니솔론 정주 C. 신선동결혈장 투여 D. 혈소판 수혈 E. 리툭시맙 정주 쿰스 음성 미세혈관병성 용혈빈혈(분열적혈구·LDH 상승·합토글로빈 소실)과 심한 혈소판감소에 변동하는 신경 증상이 더해지고 응고검사가 정상이면 혈전성 혈소판감소자반증이다. 혈소판은 초대형 vWF 다합체에 붙어 미세혈전을 만드는 재료다. 수혈 뒤 동맥 혈전과 악화가 보고되어, 심한 출혈이나 출혈 위험이 큰 시술이 아니면 수혈하지 않는다."
   },
   {
    "id": "kmle-2026-0948",
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-11",
-   "hash": "431f5eff",
+   "hash": "3352d3df",
    "topic": "Hematology",
    "subtopic": "Newly Diagnosed Adult Immune Thrombocytopenia — First-line Therapy",
    "tags": [
@@ -72569,7 +72569,7 @@ window.MEDKOS_INDEX = {
    "date": "2026-09-11",
    "path": "content/kmle/2026/kmle-2026-0948.md",
    "snippet": "32세 여자가 1주 전부터 양쪽 정강이에 붉은 점이 돋고 이를 닦으면 잇몸에서 피가 나며 이번 달 생리량이 유난히 많다며 왔다. 최근 감염·새 약물 복용·음주는 없고 관절통·발진·체중 감소도 없다. 정강이와 구강 점막에 점상출혈이 있고 림프절·간·비장은 만져지지 않는다. 신경학적 이상은 없다. 활력징후와 검사 소견은 자료와 같다. 가장 적절한 초기 치료는? A. 프레드니솔론 경구 B. 혈소판 수혈 C. 비장절제술 D. 리툭시맙",
-   "text": "Hematology Newly Diagnosed Adult Immune Thrombocytopenia — First-line Therapy immune-thrombocytopenia isolated-thrombocytopenia corticosteroid bleeding KMLE 2026 / Claude Routine 32세 여자가 1주 전부터 양쪽 정강이에 붉은 점이 돋고 이를 닦으면 잇몸에서 피가 나며 이번 달 생리량이 유난히 많다며 왔다. 최근 감염·새 약물 복용·음주는 없고 관절통·발진·체중 감소도 없다. 정강이와 구강 점막에 점상출혈이 있고 림프절·간·비장은 만져지지 않는다. 신경학적 이상은 없다. 활력징후와 검사 소견은 자료와 같다. 가장 적절한 초기 치료는? A. 프레드니솔론 경구 B. 혈소판 수혈 C. 비장절제술 D. 리툭시맙 정주 E. 엘트롬보파그 경구 다른 혈구가 정상인 고립성 혈소판감소증에 도말에서 분열적혈구 없이 큰 혈소판이 보이고 2차 원인(약물·HIV·HCV·루푸스·비장비대)이 배제되면 면역혈소판감소증이다. 혈소판 30,000 미만이거나 점막 출혈이 있으면 치료하며, 1차는 글루코코르티코이드(프레드니솔론 1 mg/kg 또는 덱사메타손 40 mg 4일)다."
+   "text": "Hematology Newly Diagnosed Adult Immune Thrombocytopenia — First-line Therapy immune-thrombocytopenia isolated-thrombocytopenia corticosteroid bleeding KMLE 2026 / Claude Routine 32세 여자가 1주 전부터 양쪽 정강이에 붉은 점이 돋고 이를 닦으면 잇몸에서 피가 나며 이번 달 생리량이 유난히 많다며 왔다. 최근 감염·새 약물 복용·음주는 없고 관절통·발진·체중 감소도 없다. 정강이와 구강 점막에 점상출혈이 있고 림프절·간·비장은 만져지지 않는다. 신경학적 이상은 없다. 활력징후와 검사 소견은 자료와 같다. 가장 적절한 초기 치료는? A. 프레드니솔론 경구 B. 혈소판 수혈 C. 비장절제술 D. 리툭시맙 정주 E. 엘트롬보파그 경구 다른 혈구가 정상인 고립성 혈소판감소증에 도말에서 분열적혈구 없이 큰 혈소판이 보이고 2차 원인(약물·HIV·HCV·루푸스·비장비대)이 배제되면 면역혈소판감소증이다. 혈소판 30,000 미만(ASH 기준, 국내 권고는 20,000 미만)이거나 점막 출혈이 있으면 치료하며, 첫 치료의 바탕은 글루코코르티코이드(프레드니솔론 1 mg/kg 또는 덱사메타손 40 mg 4일)다."
   },
   {
    "id": "kmle-2026-0947",
@@ -72639,7 +72639,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-11",
-   "hash": "db805867",
+   "hash": "854cd7a6",
    "topic": "Gastroenterology",
    "subtopic": "Acute Variceal Hemorrhage — Pre-endoscopic Vasoactive Therapy",
    "tags": [
@@ -72660,7 +72660,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-11",
-   "hash": "a571e385",
+   "hash": "093394ab",
    "topic": "Endocrinology",
    "subtopic": "Diabetic Ketoacidosis with Hypokalemia — Potassium before Insulin",
    "tags": [
@@ -72674,7 +72674,7 @@ window.MEDKOS_INDEX = {
    "date": "2026-09-11",
    "path": "content/kmle/2026/kmle-2026-0943.md",
    "snippet": "27세 여자가 하루 종일 토하고 배가 아프다며 응급실에 왔다. 1형 당뇨병으로 인슐린을 맞고 있으나 이틀 전부터 위장염 증상으로 식사를 못해 인슐린을 거의 맞지 않았다. 입안이 마르고 호흡에서 과일 냄새가 난다. 생리식염수 1 L를 첫 1시간에 주고 있으며 소변은 나온다. 활력징후와 검사 소견은 자료와 같다. 다음 단계로 가장 적절한 것은? A. 속효성 인슐린 정주 시작 B. 중탄산나트륨 정주 C. 인산칼륨 정주 D. 염화칼륨",
-   "text": "Endocrinology Diabetic Ketoacidosis with Hypokalemia — Potassium before Insulin dka hypokalemia insulin-timing fluid-resuscitation KMLE 2026 / Claude Routine 27세 여자가 하루 종일 토하고 배가 아프다며 응급실에 왔다. 1형 당뇨병으로 인슐린을 맞고 있으나 이틀 전부터 위장염 증상으로 식사를 못해 인슐린을 거의 맞지 않았다. 입안이 마르고 호흡에서 과일 냄새가 난다. 생리식염수 1 L를 첫 1시간에 주고 있으며 소변은 나온다. 활력징후와 검사 소견은 자료와 같다. 다음 단계로 가장 적절한 것은? A. 속효성 인슐린 정주 시작 B. 중탄산나트륨 정주 C. 인산칼륨 정주 D. 염화칼륨 정주 E. 0.45 % 식염수로 교체 고혈당·케톤혈증·음이온차 대사산증은 당뇨병케토산증이다. 총 체내 칼륨은 이미 크게 고갈되어 있는데 혈청 칼륨이 3.3 mmol/L 미만이면 인슐린을 주는 순간 칼륨이 세포 안으로 급격히 들어가 치명적 부정맥·호흡근 마비가 올 수 있으므로, 인슐린은 미루고 칼륨을 먼저 보충해 3.3 이상으로 올린다."
+   "text": "Endocrinology Diabetic Ketoacidosis with Hypokalemia — Potassium before Insulin dka hypokalemia insulin-timing fluid-resuscitation KMLE 2026 / Claude Routine 27세 여자가 하루 종일 토하고 배가 아프다며 응급실에 왔다. 1형 당뇨병으로 인슐린을 맞고 있으나 이틀 전부터 위장염 증상으로 식사를 못해 인슐린을 거의 맞지 않았다. 입안이 마르고 호흡에서 과일 냄새가 난다. 생리식염수 1 L를 첫 1시간에 주고 있으며 소변은 나온다. 활력징후와 검사 소견은 자료와 같다. 다음 단계로 가장 적절한 것은? A. 속효성 인슐린 정주 시작 B. 중탄산나트륨 정주 C. 인산칼륨 정주 D. 염화칼륨 정주 E. 0.45 % 식염수로 교체 고혈당·케톤혈증·음이온차 대사산증은 당뇨병케토산증이다. 총 체내 칼륨은 이미 크게 고갈되어 있는데 혈청 칼륨이 3.3 mmol/L 미만(미국 2024 합의문은 3.5 미만)이면 인슐린을 주는 순간 칼륨이 세포 안으로 급격히 들어가 치명적 부정맥·호흡근 마비가 올 수 있으므로, 인슐린은 미루고 칼륨을 먼저 보충해 그 기준 위로 올린다."
   },
   {
    "id": "kmle-2026-0942",
@@ -72744,7 +72744,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-11",
-   "hash": "4580b3d2",
+   "hash": "66726cc7",
    "topic": "Cardiology",
    "subtopic": "Hypertrophic Obstructive Cardiomyopathy — Contraindicated Vasodilator",
    "tags": [
@@ -73651,7 +73651,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-09",
-   "hash": "03947d4f",
+   "hash": "2867c3e1",
    "topic": "Gastroenterology",
    "subtopic": "HBV Reactivation Prophylaxis before Rituximab-based Chemotherapy",
    "tags": [
@@ -73666,7 +73666,7 @@ window.MEDKOS_INDEX = {
    "date": "2026-09-09",
    "path": "content/kmle/2026/kmle-2026-0912.md",
    "snippet": "61세 남자가 목 림프절 조직검사에서 미만성 큰B세포림프종으로 진단되어 리툭시맙을 포함한 R CHOP 항암화학요법을 시작하려 한다. 간질환 병력은 없고 술은 마시지 않는다. 진찰에서 간비대·황달은 없다. 항암치료 전 시행한 활력징후와 검사 소견은 자료와 같다. 가장 적절한 조치는? A. B형간염 백신 접종 B. HBV DNA 정기 추적 관찰 C. 엔테카비르 예방 투여 D. 리툭시맙 제외 투여 E. 페그인터페론 병용 투여 HBs",
-   "text": "Gastroenterology HBV Reactivation Prophylaxis before Rituximab-based Chemotherapy hbv-reactivation anti-hbc rituximab entecavir prophylaxis KMLE 2026 / Claude Routine 61세 남자가 목 림프절 조직검사에서 미만성 큰B세포림프종으로 진단되어 리툭시맙을 포함한 R CHOP 항암화학요법을 시작하려 한다. 간질환 병력은 없고 술은 마시지 않는다. 진찰에서 간비대·황달은 없다. 항암치료 전 시행한 활력징후와 검사 소견은 자료와 같다. 가장 적절한 조치는? A. B형간염 백신 접종 B. HBV DNA 정기 추적 관찰 C. 엔테카비르 예방 투여 D. 리툭시맙 제외 투여 E. 페그인터페론 병용 투여 HBsAg 음성·anti HBc 양성(과거 감염, 잠재 감염)이라도 B세포 고갈제(리툭시맙)를 쓰면 재활성화 위험이 10%를 넘는 고위험군이다. 치료 시작 전부터 엔테카비르(또는 테노포비르)를 예방 투여하고 항암 종료 후 12~18개월까지 유지한다."
+   "text": "Gastroenterology HBV Reactivation Prophylaxis before Rituximab-based Chemotherapy hbv-reactivation anti-hbc rituximab entecavir prophylaxis KMLE 2026 / Claude Routine 61세 남자가 목 림프절 조직검사에서 미만성 큰B세포림프종으로 진단되어 리툭시맙을 포함한 R CHOP 항암화학요법을 시작하려 한다. 간질환 병력은 없고 술은 마시지 않는다. 진찰에서 간비대·황달은 없다. 항암치료 전 시행한 활력징후와 검사 소견은 자료와 같다. 가장 적절한 조치는? A. B형간염 백신 접종 B. HBV DNA 정기 추적 관찰 C. 엔테카비르 예방 투여 D. 리툭시맙 제외 투여 E. 페그인터페론 병용 투여 HBsAg 음성·anti HBc 양성(과거 감염, 잠재 감염)이라도 B세포 고갈제(리툭시맙)를 쓰면 재활성화 위험이 10%를 넘는 고위험군이다. 치료 시작 전부터 엔테카비르(또는 테노포비르)를 예방 투여하고, 항암 종료 후 적어도 12개월(유럽 지침은 18개월) 유지한다."
   },
   {
    "id": "kmle-2026-0911",
@@ -73758,7 +73758,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-09",
-   "hash": "3b48f5f6",
+   "hash": "4a1159c9",
    "topic": "Cardiology",
    "subtopic": "Post-infarction Ventricular Septal Rupture",
    "tags": [
@@ -74754,7 +74754,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-07",
-   "hash": "cb53b242",
+   "hash": "605b9c24",
    "topic": "Endocrinology",
    "subtopic": "Autonomously Functioning Thyroid Nodule",
    "tags": [
@@ -79687,7 +79687,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-08-26",
-   "hash": "b45cf606",
+   "hash": "b9dc186d",
    "topic": "Cardiology",
    "subtopic": "Hypertrophic Cardiomyopathy with LVOT Obstruction",
    "tags": [
@@ -81272,7 +81272,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-08-21",
-   "hash": "de07c68a",
+   "hash": "286618e7",
    "topic": "Pediatrics",
    "subtopic": "Kawasaki Disease",
    "tags": [
@@ -81514,7 +81514,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-08-21",
-   "hash": "962dfdaa",
+   "hash": "165ba31a",
    "topic": "Infectious Disease",
    "subtopic": "Community-acquired pneumonia",
    "tags": [
@@ -81526,8 +81526,8 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-08-21",
    "path": "content/kmle/2026/kmle-2026-0662.md",
-   "snippet": "65세 남자가 4일 전부터 고열, 마른기침, 호흡곤란으로 왔다. 하루 전부터는 물설사가 동반되었고 시간·장소에 대한 지남력이 떨어졌다. 3일 전 단체 온천 여행을 다녀왔다. 흡연력은 하루 한 갑씩 40년이다. 흉부 X선에서 좌하엽에 폐경화가 보인다. 입원이 결정되었다. 활력징후와 검사 결과는 자료와 같다. 가장 적절한 경험적 항생제는? A. 정맥 세프트리악손 B. 정맥 반코마이신 C. 정맥 아지스로마이신 D. 정맥 메로페넴 E",
-   "text": "Infectious Disease Community-acquired pneumonia pneumonia legionella antibiotics KMLE 2026 / Claude Routine 65세 남자가 4일 전부터 고열, 마른기침, 호흡곤란으로 왔다. 하루 전부터는 물설사가 동반되었고 시간·장소에 대한 지남력이 떨어졌다. 3일 전 단체 온천 여행을 다녀왔다. 흡연력은 하루 한 갑씩 40년이다. 흉부 X선에서 좌하엽에 폐경화가 보인다. 입원이 결정되었다. 활력징후와 검사 결과는 자료와 같다. 가장 적절한 경험적 항생제는? A. 정맥 세프트리악손 B. 정맥 반코마이신 C. 정맥 아지스로마이신 D. 정맥 메로페넴 E. 정맥 레보플록사신 온천 노출·설사·의식저하·저나트륨혈증을 동반한 입원 폐렴은 레지오넬라를 의심하며, 전형·비전형균을 함께 덮는 호흡기 플루오로퀴놀론 단독요법이 적절하다."
+   "snippet": "65세 남자가 4일 전부터 고열, 마른기침, 호흡곤란으로 왔다. 하루 전부터는 물설사가 동반되었고 시간·장소에 대한 지남력이 떨어졌다. 열흘 전 단체 온천 여행을 다녀왔다. 흡연력은 하루 한 갑씩 40년이다. 흉부 X선에서 좌하엽에 폐경화가 보인다. 입원이 결정되었다. 활력징후와 검사 결과는 자료와 같다. 가장 적절한 경험적 항생제는? A. 정맥 세프트리악손 B. 정맥 반코마이신 C. 정맥 아지스로마이신 D. 정맥 메로페넴 E",
+   "text": "Infectious Disease Community-acquired pneumonia pneumonia legionella antibiotics KMLE 2026 / Claude Routine 65세 남자가 4일 전부터 고열, 마른기침, 호흡곤란으로 왔다. 하루 전부터는 물설사가 동반되었고 시간·장소에 대한 지남력이 떨어졌다. 열흘 전 단체 온천 여행을 다녀왔다. 흡연력은 하루 한 갑씩 40년이다. 흉부 X선에서 좌하엽에 폐경화가 보인다. 입원이 결정되었다. 활력징후와 검사 결과는 자료와 같다. 가장 적절한 경험적 항생제는? A. 정맥 세프트리악손 B. 정맥 반코마이신 C. 정맥 아지스로마이신 D. 정맥 메로페넴 E. 정맥 레보플록사신 온천 노출·설사·의식저하·저나트륨혈증을 동반한 입원 폐렴은 레지오넬라를 의심하며, 전형·비전형균을 함께 덮는 호흡기 플루오로퀴놀론 단독요법이 적절하다."
   },
   {
    "id": "kmle-2026-0661",
@@ -94021,7 +94021,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-08-03",
-   "hash": "b2a2bdf9",
+   "hash": "12243036",
    "topic": "Hematology",
    "subtopic": "Immune Thrombocytopenic Purpura",
    "tags": [
@@ -100369,7 +100369,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-17",
-   "hash": "c64377aa",
+   "hash": "85fad732",
    "topic": "Hematology",
    "subtopic": "Immune Thrombocytopenia",
    "tags": [
@@ -100655,7 +100655,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-17",
-   "hash": "7178fdec",
+   "hash": "d421dfb2",
    "topic": "Cardiology",
    "subtopic": "Hypertrophic Cardiomyopathy",
    "tags": [
@@ -102604,7 +102604,7 @@ window.MEDKOS_INDEX = {
    "type": "usmle",
    "unit": "",
    "updated": "2026-07-09",
-   "hash": "352d51ac",
+   "hash": "b971b7dd",
    "topic": "Cardiology",
    "subtopic": "Inferior Wall MI with Suspected Right Ventricular Involvement (12-lead, real ECG)",
    "tags": [

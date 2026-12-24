@@ -4,8 +4,8 @@ type: concept
 topic: Pediatrics
 see_also: [Nephrology, Infectious Disease]
 date: 2026-09-23
-updated: 2026-12-11
-version: 4
+updated: 2026-12-24
+version: 5
 outline: peds.renal      # 기본틀 슬롯(content/outline/subjects.yaml) — 해리슨 대조 대상 아님(손 슬롯)
 confidence: medium
 review_status: unreviewed
@@ -47,7 +47,7 @@ criteria:
     kind: 치료 기준
     population: "STEC-HUS"
     statement: "혈장교환은 이득이 없다. 에쿨리주맙의 가치는 정해지지 않았다 [[harrison-21: 161장 p.1270]]"
-    exceptions: "TTP(ADAMTS13 결핍)는 혈장교환이 치료의 축이다(첫 급성 삽화에는 스테로이드 병용) [[isth-ttp-2020: 권고 1]]"
+    exceptions: "TTP(ADAMTS13 결핍)는 혈장교환이 치료의 축이다(첫 급성 삽화에는 스테로이드 병용) [[isth-ttp-2025: 권고 1 · 진료 선언 3]]"
     source: harrison-21
     basis: current
     exams: [usmle, kmle]
@@ -115,17 +115,18 @@ sources:
     checked: "PubMed 초록 대조(PC, PMID 26917812 · PMC4845788 — 2026-12-11): 17개 보고 1,896명, 전체 합산 OR 1.33(95 % CI 0.89–1.99, 유의하지 않음), 편향 위험 낮고 HUS 정의가 적절한 연구만 OR 2.24(1.45–3.46)"
     pmid: "26917812"
     verified: abstract
-  - id: isth-ttp-2020
+  - id: isth-ttp-2025
     org: "International Society on Thrombosis and Haemostasis"
-    title: "ISTH guideline for treatment of thrombotic thrombocytopenic purpura"
+    title: "2025 focused update of the 2020 ISTH guidelines for management of thrombotic thrombocytopenic purpura"
     kind: guideline
-    year: 2020
-    citation: "Zheng XL, et al. J Thromb Haemost 2020;18(10):2496-2502"
-    doi: "10.1111/jth.15010"
-    url: "https://doi.org/10.1111/jth.15010"
-    checked_at: 2026-12-11
-    pmid: "32914526"
-    checked: "본문 대조(PC, PMC8091490 — 2026-12-11 미대조 표시 보강). 서지(18권 10호 2496–2502, doi 10.1111/jth.15010) PubMed 로 확인. 권고 1: 면역성 TTP 첫 급성 삽화에 치료적 혈장교환(TPE)에 스테로이드 병용(강한 권고); 리툭시맙·카플라시주맙 병용은 조건부. 비전형 HUS 는 이 지침의 범위가 아니다"
+    year: 2025
+    citation: "Zheng XL, Al-Housni Z, Cataland SR, et al. J Thromb Haemost 2025;23(11):3711-3732"
+    url: "https://doi.org/10.1016/j.jtha.2025.06.002"
+    doi: "10.1016/j.jtha.2025.06.002"
+    pmid: "40533296"
+    pmcid: "PMC13470878"
+    checked_at: 2026-12-24
+    checked: "PMC 전문 확인 — 권고 1(면역성 TTP 첫 급성 삽화에 혈장교환 + 스테로이드, 강함 — 2020 과 같음) · 리툭시맙 · 카플라시주맙 추가는 조건부 · 표 3 의 진료 선언 3(TTP 의심이 크면 응급 혈장교환 + 스테로이드). 비전형 HUS 는 이 지침의 범위가 아니다"
     verified: text
 diagram:
   title: "혈성 설사 뒤 창백·핍뇨 — 전형적 STEC-HUS 인가, 치료는 무엇인가"
@@ -170,7 +171,7 @@ variants:
     stem: "A 38-year-old woman is brought to the emergency department with 2 days of fatigue, headache, and episodes of confusion and slurred speech that resolve within minutes. She has had no diarrhea, vomiting, or recent travel, and takes no medications. Temperature is 37.9 C. There are scattered petechiae on the legs. Hemoglobin is 7.8 g/dL with many schistocytes on the peripheral smear, platelet count is 12,000/microL, LDH is markedly elevated, and creatinine is 1.3 mg/dL. Stool studies are negative for Shiga toxin. ADAMTS13 activity is below 10%. Which of the following is the most appropriate management?"
     choices: ["A. Empiric antibiotics directed at enteric pathogens", "B. Loperamide with oral rehydration", "C. Platelet transfusion to a target above 50,000/microL", "D. Urgent plasma exchange", "E. Supportive care with fluids and electrolytes alone"]
     answer: "D"
-    explanation: "The changed clues are the absence of preceding diarrhea or Shiga toxin, an adult patient, fluctuating neurologic deficits with only mild renal injury, and severely reduced ADAMTS13 activity — thrombotic thrombocytopenic purpura. Plasma exchange replaces the deficient enzyme and removes the inhibiting autoantibody and is the urgent first step [[isth-ttp-2020: 권고 1]]. In typical pediatric STEC-HUS, by contrast, plasma exchange offers no benefit and care is supportive [[harrison-21: 161장 p.1270]]. Supportive care alone would miss a rapidly fatal disorder, antibiotics and loperamide have no role, and platelet transfusion is avoided unless there is life-threatening bleeding."
+    explanation: "The changed clues are the absence of preceding diarrhea or Shiga toxin, an adult patient, fluctuating neurologic deficits with only mild renal injury, and severely reduced ADAMTS13 activity — thrombotic thrombocytopenic purpura. Plasma exchange replaces the deficient enzyme and removes the inhibiting autoantibody and is the urgent first step [[isth-ttp-2025: 진료 선언 3]]. In typical pediatric STEC-HUS, by contrast, plasma exchange offers no benefit and care is supportive [[harrison-21: 161장 p.1270]]. Supportive care alone would miss a rapidly fatal disorder, antibiotics and loperamide have no role, and platelet transfusion is avoided unless there is life-threatening bleeding."
     kind: application
   - id: v2
     of: usmle-2026-0030
@@ -210,7 +211,7 @@ tables:
     columns: ["질환", "가르는 소견", "치료 쪽"]
     rows:
       - ["전형적 STEC-HUS", "소아, 열 없는 혈성 설사 선행, 시가독소 확인, 신손상 우세 [[harrison-21: 161장 p.1268]]", "지지치료(혈장교환 이득 없음) [[harrison-21: 161장 p.1270]]"]
-      - ["TTP", "ADAMTS13 결핍, 대개 성인, 신경 증상 우세, 신손상은 상대적으로 가벼움", "혈장교환 [[isth-ttp-2020: 권고 1]]"]
+      - ["TTP", "ADAMTS13 결핍, 대개 성인, 신경 증상 우세, 신손상은 상대적으로 가벼움", "혈장교환 [[isth-ttp-2025: 진료 선언 3]]"]
       - ["비전형(보체 매개) HUS", "설사 선행 없음, 가족력·재발", "보체 억제제"]
       - ["파종혈관내응고", "PT·aPTT 연장, 피브리노겐 감소(패혈증) — HUS 는 응고 검사가 대개 정상에 가깝다(원문 미대조)", "원인 치료"]
   - id: stec-avoid
@@ -223,7 +224,7 @@ tables:
       - ["항생제", "시가독소 생산·방출을 늘려 HUS 위험을 높일 수 있다 [[harrison-21: 161장 p.1270]]", "—"]
       - ["지사제(로페라마이드)", "피한다 [[tarr-2005: 초록]] [[harrison-22: 329장 p.2445]]", "—"]
       - ["예방적 혈소판 수혈", "소모로 낮은 것이라 얻는 것이 적고 미세혈전을 더할 우려(원문 미대조) [[?tarr-2005]]", "활동성 출혈·시술"]
-      - ["혈장교환", "이득이 없다 [[harrison-21: 161장 p.1270]]", "TTP 면 1차 [[isth-ttp-2020: 권고 1]]"]
+      - ["혈장교환", "이득이 없다 [[harrison-21: 161장 p.1270]]", "TTP 면 1차 [[isth-ttp-2025: 진료 선언 3]]"]
 ---
 
 ## 판단 — 왜 지지치료가 먼저인가

@@ -22,6 +22,13 @@ guidelines:
     title: 'Standards of Care in Diabetes'
     changes:
       - "동반질환이 없는 성인 2형도 SGLT2 억제제 · GLP-1 계열을 먼저 고르고, metformin 은 대체로 3차(못 쓰거나 맞지 않으면 앞당김) — S9 본문 대조 2026-12-22"
+      - "임신당뇨병 1차는 인슐린. 고혈압 · 전자간증 · 태아성장제한 위험이면 메트포르민은 대안으로도 쓰지 않는다(S15)"
+      - "당뇨병콩팥병: UACR 100 이상 · eGFR 30–90 이면 SGLT2 억제제와 피네레논 동시 시작을 고려(S11). 안저검사는 정상이고 혈당이 목표 안이면 2년마다도 가능(S12)"
+      - "케톤산증(2024 합의문 PMID 39052901): 칼륨 3.5 미만이면 인슐린 보류, 중탄산염은 pH 7.0 미만만"
+    reviewed:
+      - year: 2027
+        note: "2026-12-24: 잡힌 2025 는 대한당뇨병학회 지침의 연도다. 당화혈색소 목표 7 % 미만은 2027 도 같다"
+        ids: [kmle-2026-1120]
   - id: kda-diabetes
     name: "대한당뇨병학회 당뇨병 진료지침"
     subject: 내분비내과
@@ -31,6 +38,9 @@ guidelines:
     latest_title: "2025 Clinical Practice Guidelines for Diabetes Management in Korea: Recommendation of the Korean Diabetes Association"
     query: '"Diabetes Metab J"[jour] AND clinical practice guidelines diabetes korea*[ti]'
     title: 'Clinical Practice Guidelines for Diabetes'
+    changes:
+      - "임신: 생활요법으로 목표에 못 미치면 인슐린. 메트포르민은 인슐린을 못 쓸 때만, 태반기능부전 · 전자간증 · 태아성장제한 위험이면 금기. 산후 재선별은 매년"
+      - "케톤산증: 칼륨 3.3 미만이면 인슐린 보류, 중탄산염은 pH 6.9 미만에서만 고려"
   - id: gina-asthma
     name: "GINA 천식 보고서"
     subject: 호흡기내과
@@ -41,6 +51,14 @@ guidelines:
     query: 'global initiative for asthma[ti] AND (strategy[ti] OR report[ti])'
     title: '\d{4} (?:Global Initiative for Asthma|GINA)'
     side_ok: true            # 해마다 나오는 요약본이 곧 새 판의 신호다
+    changes:
+      - "급성 악화 흐름도 신설. 산소 목표 92–95 %, 생명 위협이면 비재호흡 마스크로 시작"
+      - "경증 악화에 ICS-포르모테롤을 SABA 대신 쓸 수 있다. 전신 스테로이드는 경증을 뺀 악화에 1시간 안"
+      - "그대로: SABA 단독 금지 · 필요시 저용량 ICS-포르모테롤 우선 — 공식 요약 논문 PMC13852692 대조, 본책은 못 읽음"
+    reviewed:
+      - year: 2026
+        note: "2026-12-24: 묻는 것은 COX-1 기전이라 지침과 무관. 관리 한 줄은 2026 요약 논문에 없어 대조하지 못했다"
+        ids: [kmle-2026-1342]
   - id: kdigo-lupus
     name: "KDIGO 루푸스신염"
     subject: 신장내과
@@ -97,6 +115,12 @@ guidelines:
     latest_title: "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease"
     query: 'KDIGO[ti] AND "chronic kidney disease"[ti] AND evaluation[ti] AND guideline[ti]'
     title: 'KDIGO \d{4} Clinical Practice Guideline'
+    changes:
+      - "투석 시작은 eGFR 하나가 아니라 요독 증상 · 삶의 질 · 검사 이상을 함께 보고 정한다(대개 5–10) — 원문은 못 읽고 공개 해설 3편으로 확인"
+    reviewed:
+      - year: 2024
+        note: "2026-12-24: 실제 인용은 KDIGO 혈압 2021(usmle-0154) · KDIGO 빈혈(정리본)이다. 크레아티닌 30 % 기준은 2024 와도 맞다"
+        ids: [usmle-2026-0154, cn.neph.ckd-anemia.iron-before-esa]
   - id: kdigo-anemia
     name: "KDIGO 만성콩팥병 빈혈"
     subject: 신장내과
@@ -106,6 +130,13 @@ guidelines:
     latest_title: "KDIGO 2026 Clinical Practice Guideline for the Management of Anemia in Chronic Kidney Disease (CKD)"
     query: 'KDIGO[ti] AND anemia[ti] AND guideline[ti]'
     title: 'KDIGO \d{4} Clinical Practice Guideline'
+    changes:
+      - "철 시작 기준을 나눔 — 투석 전 · 복막투석: 페리틴 100 미만 · TSAT 40 % 미만, 또는 페리틴 100–299 · TSAT 25 % 미만 / 혈액투석: TSAT 30 % 이하 · 페리틴 500 이하"
+      - "철 보류 문턱은 페리틴 700 이상 또는 TSAT 40 % 이상. 조혈자극제를 HIF-PH 억제제보다 먼저, 유지 혈색소 11.5 미만 — 원문은 못 읽고 ERBP 해설(PMID 41604211)로 확인"
+    reviewed:
+      - year: 2026
+        note: "2026-12-24: 2026 기준으로 고쳤다. 남은 2012 · 2019 는 새 판에 없는 문구의 출처와 PIVOTAL 연구 연도다"
+        ids: [kmle-2026-1114, cn.neph.ckd-anemia.iron-before-esa]
   - id: esc-acs
     name: "ESC 급성 관상동맥증후군"
     subject: 순환기내과
@@ -121,11 +152,15 @@ guidelines:
     subject: 순환기내과
     org: '\bACC\b|\bAHA\b|American Heart|American College of Cardiology'
     topic: 'acute coronary|\bACS\b|STEMI|ST-elevation|급성 관상동맥|심근경색'
-    not: 'definition|\bESC\b|mechanical complication|cardiogenic|right ventric|statement|chest pain'
-    latest: {year: 2025, pmid: "40014670", doi: "10.1161/CIR.0000000000001309", checked_at: 2026-12-22}
+    not: 'definition|\bESC\b|mechanical complication|cardiogenic|right ventric|statement|chest pain|perioperative|noncardiac surg|비심장 ?수술'
+    latest: {year: 2025, pmid: "40014670", doi: "10.1161/CIR.0000000000001309", checked_at: 2026-12-24, notices_seen: ["40163565", "40549849", "41212941"]}
     latest_title: "2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guideli"
     query: 'guideline[ti] AND acute coronary syndromes[ti] AND Circulation[jour]'
     title: '\d{4} .*Guideline for the Management of Patients With Acute Coronary'
+    changes:
+      - "일차 PCI 는 첫 의료 접촉부터 90분, 전원이면 120분 안. 120분 넘게 걸리고 증상 12시간 안이면 혈전용해 뒤 바로 전원해 2–24시간에 조영"
+      - "산소는 포화도 90 % 미만일 때만. 새 좌각차단만으로는 STEMI 동등 소견이 아니다"
+      - "질산염 금지: 우심실 경색 의심 · 수축기 90 미만 · PDE5 억제제 복용. 우심실 경색의 수액 권고는 2025 판에 없다(AHA 2018 성명 PMID 29650544 로 받침)"
   - id: esc-af
     name: "ESC 심방세동"
     subject: 순환기내과
@@ -136,6 +171,8 @@ guidelines:
     latest_title: "2024 ESC Guidelines for the management of atrial fibrillation developed in collaboration with the European Association for Cardio-Thoracic Surgery (EACTS)"
     query: 'ESC guidelines[ti] AND atrial fibrillation[ti] AND "Eur Heart J"[jour]'
     title: '\d{4} ESC Guidelines'
+    changes:
+      - "심박수 조절: 딜티아젬 · 베라파밀은 LVEF 40 % 초과에서만. 점수는 성별을 뺀 CHA₂DS₂-VA — 공개 해설로 확인, 정정문(PMID 40622753)은 못 읽음"
   - id: acc-af
     name: "ACC/AHA 심방세동"
     subject: 순환기내과
@@ -175,6 +212,9 @@ guidelines:
     latest_title: "2025 ESC/EACTS Guidelines for the management of valvular heart disease"
     query: 'guidelines[ti] AND valvular heart disease[ti] AND "Eur Heart J"[jour]'
     title: '\d{4} ESC/EACTS Guidelines'
+    changes:
+      - "박출률 저하 저유량 저압력차 협착: 칼슘 점수 CT 또는 부하 심초음파로 중증을 확인하고, 하나로 결론이 안 나면 다른 검사로 보완"
+      - "무증상 중증 대동맥판 역류: 수술 위험이 낮으면 LVEF 55 % 이하 · LVESDi 22 초과에서도 조기 수술 고려(IIb). Class I 기준은 그대로 — 정정문(PMID 42557008)은 못 읽음"
   - id: acc-valve
     name: "ACC/AHA 판막질환"
     subject: 순환기내과
@@ -200,10 +240,13 @@ guidelines:
     org: '\bACC\b|\bAHA\b|American Heart|American College of Cardiology'
     topic: 'pulmonary embolism|폐색전'
     not: '\bESC\b'
-    latest: {year: 2026, pmid: "41712677", doi: "10.1161/CIR.0000000000001415", checked_at: 2026-12-22}
+    latest: {year: 2026, pmid: "41712677", doi: "10.1161/CIR.0000000000001415", checked_at: 2026-12-24, notices_seen: ["42441758"]}
     latest_title: "2026 AHA/ACC/ACCP/ACEP/CHEST/SCAI/SHM/SIR/SVM/SVN Guideline for the Evaluation and Management of Acute Pulmonary Embolism in Adults: A Report of the American College of Cardiology/American Heart Association Joint Committ"
     query: 'guideline[ti] AND pulmonary embolism[ti] AND Circulation[jour]'
     title: '\d{4} .*Guideline .*Pulmonary Embolism'
+    changes:
+      - "임상 범주 A–E 신설. 첫 주사 항응고는 저분자량 헤파린이 미분획 헤파린보다 우선(시술이 예상돼도 2a)"
+      - "전신 혈전용해: E 2a · D 2b · C3 2b(이득 불확실) · A–C2 해로움"
   - id: esc-hf
     name: "ESC 심부전"
     subject: 순환기내과
@@ -214,6 +257,13 @@ guidelines:
     latest_title: "2026 ESC Guidelines for the management of heart failure"
     query: 'ESC guidelines[ti] AND heart failure[ti] AND "Eur Heart J"[jour]'
     title: '\d{4} (?:Focused Update of the \d{4} )?ESC Guidelines'
+    changes:
+      - "HFmrEF 를 없애고 HFrEF 를 LVEF 50 % 미만으로 넓힘. 재동기화 · 제세동기 문턱은 35 % 이하 그대로"
+      - "심장배당체는 LVEF 40 % 이하에서 증상이 남으면 고려(IIa) — 원문과 정정문(PMID 43222010)은 못 읽고 공개 해설로 확인"
+    reviewed:
+      - year: 2026
+        note: "2026-12-24: 잡힌 2024 는 ESC 심방세동 지침의 연도다"
+        ids: [kmle-2026-1249]
   - id: acc-hf
     name: "AHA/ACC 심부전"
     subject: 순환기내과
@@ -230,10 +280,14 @@ guidelines:
     org: '\bACC\b|\bAHA\b|American Heart|American College of Cardiology'
     topic: 'high blood pressure|hypertension|고혈압'
     not: '\bESC\b|pulmonary|폐|portal|gestational|hypertensive emerg|statement|resistant'
-    latest: {year: 2025, pmid: "40811497", doi: "10.1161/CIR.0000000000001356", checked_at: 2026-12-22}
+    latest: {year: 2025, pmid: "40811497", doi: "10.1161/CIR.0000000000001356", checked_at: 2026-12-24, notices_seen: ["41212942", "41973840", "42189957"]}
     latest_title: "2025 AHA/ACC/AANP/AAPA/ABC/ACCP/ACPM/AGS/AMA/ASPC/NMA/PCNA/SGIM Guideline for the Prevention, Detection, Evaluation and Management of High Blood Pressure in Adults: A Report of the American College of Cardiology/American"
     query: 'high blood pressure[ti] AND guideline[ti] AND (Circulation[jour] OR Hypertension[jour])'
     title: '\d{4} .*Guideline .*High Blood Pressure'
+    changes:
+      - "「고혈압 긴급증」이라는 말을 없앴다(중증 고혈압). 급성 표적장기 손상이 없으면 정맥 약으로 급히 낮추지 않는다 — 국내 2026 지침도 같다"
+      - "고혈압 응급: 첫 1시간 수축기 25 % 이내 → 2–6시간 160/100 미만 → 24–48시간 130–140. 대동맥 박리는 1시간 안 120 미만"
+      - "저항성 고혈압이면 칼륨이 정상이어도 일차성 알도스테론증을 선별한다(1)"
   - id: esc-htn
     name: "ESC 고혈압"
     subject: 순환기내과
@@ -258,7 +312,7 @@ guidelines:
     subject: 순환기내과
     org: '\bESC\b|European Society of Cardiology|유럽심장학회'
     topic: 'ventricular arrhythmia|sudden cardiac|심실부정맥|심실빈맥'
-    not: 'AHA/ACC|ACC/AHA'
+    not: 'AHA/ACC|ACC/AHA|상심실|supraventricular'
     latest: {year: 2022, pmid: "36017572", doi: "10.1093/eurheartj/ehac262", checked_at: 2026-12-22}
     latest_title: "2022 ESC Guidelines for the management of patients with ventricular arrhythmias and the prevention of sudden cardiac death"
     query: 'ESC guidelines[ti] AND ventricular arrhythmias[ti] AND "Eur Heart J"[jour]'
@@ -278,20 +332,31 @@ guidelines:
     org: '\bACC\b|\bAHA\b|American Heart|American College of Cardiology'
     topic: 'hypertrophic|비후성|비대성|\bHCM\b'
     not: '\bESC\b'
-    latest: {year: 2026, pmid: "43186068", doi: "10.1161/CIR.0000000000001499", checked_at: 2026-12-22}
-    latest_title: "2026 AHA/ACC/AMSSM/HRS/PACES/SCMR Guideline for the Management of Hypertrophic Cardiomyopathy: A Report of the American Heart Association/American College of Cardiology Joint Committee on Clinical Practice Guidelines"
+    latest: {year: 2024, pmid: "38718139", doi: "10.1161/CIR.0000000000001250", checked_at: 2026-12-24, notices_seen: ["43233291"]}
+    latest_title: "2024 AHA/ACC/AMSSM/HRS/PACES/SCMR Guideline for the Management of Hypertrophic Cardiomyopathy: A Report of the American Heart Association/American College of Cardiology Joint Committee on Clinical Practice Guidelines"
     query: 'guideline[ti] AND hypertrophic cardiomyopathy[ti] AND Circulation[jour]'
     title: '\d{4} .*Guideline .*Hypertrophic'
+    # 2026 문서(43186068)는 2024 권고의 「재확인」판인데 행정 착오로 게재돼 학회가 검토 중이다(우려 표명 43233291, 2026-12-23).
+    # 결론이 날 때까지 2024 판을 기준으로 쓴다. watch_pmids 에 두어 철회 · 정정이 붙으면 알림이 온다.
+    ignore_pmids: ["43186068"]
+    watch_pmids: ["43186068"]
+    changes:
+      - "운동을 일률적으로 금지하지 않는다 — 전문가 평가와 공동 의사결정 뒤 경쟁 운동도 고려(2b)"
+      - "폐쇄성: 베타차단제 → 베라파밀 · 딜티아젬으로 교체 → 그래도 증상이 남으면 마바캄텐(성인) · 디소피라미드 · 중격 감축 중 선택(1)"
+      - "구혈률이 50 % 미만이면 심근 미오신 억제제를 멈춘다. 임신부에게 마바캄텐은 금기"
   - id: acc-lipid
     name: "ACC/AHA 이상지질혈증"
     subject: 내분비내과
     org: '\bACC\b|\bAHA\b|American Heart|American College of Cardiology'
     topic: 'cholesterol|dyslipid|이상지질|콜레스테롤'
     not: '\bESC\b'
-    latest: {year: 2026, pmid: "41824552", doi: "10.1161/CIR.0000000000001423", checked_at: 2026-12-22}
+    latest: {year: 2026, pmid: "41824552", doi: "10.1161/CIR.0000000000001423", checked_at: 2026-12-24, notices_seen: ["42330109", "42709919"]}
     latest_title: "2026 ACC/AHA/AACVPR/ABC/ACPM/ADA/AGS/APhA/ASPC/NLA/PCNA Guideline on the Management of Dyslipidemia: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelin"
     query: 'guideline[ti] AND (cholesterol[ti] OR dyslipidemia[ti]) AND Circulation[jour]'
     title: '\d{4} .*Guideline .*(?:Dyslipidemia|Cholesterol)'
+    changes:
+      - "가족성 고콜레스테롤혈증의 LDL 목표 70 미만(심혈관질환이 있으면 55 미만), 추가 약의 순서를 못 박지 않는다"
+      - "중성지방 500 이상: 이차 원인 교정 뒤 피브레이트와 처방용 오메가-3 를 같은 등급(2a)으로 — 두 약을 한 문항의 보기에 함께 두지 않는다"
   - id: aha-cpr
     name: "AHA 심폐소생술 · 전문소생술"
     subject: 응급의학과
@@ -355,6 +420,15 @@ guidelines:
     latest_title: "Diagnosis and Management of Community-acquired Pneumonia: An Official American Thoracic Society Clinical Practice Guideline"
     query: 'community-acquired pneumonia[ti] AND American Thoracic Society[ti] AND guideline[ti]'
     title: 'Clinical Practice Guideline'
+    changes:
+      - "중증 폐렴에 전신 스테로이드를 제안(인플루엔자 제외), 비중증에는 쓰지 않는다"
+      - "안정된 비중증은 항생제 5일 미만(최소 3일), 중증은 5일 이상"
+      - "바이러스 양성이어도 입원 폐렴에는 항생제를 제안 — IDSA 는 비중증 부분에 동의하지 않아 승인하지 않음(PMID 41340493)"
+      - "네 질문만 갱신 — 경험적 항생제 · 중증 기준은 2019 판 그대로. 본문은 못 읽고 초록 · 해설 논문으로 확인"
+    reviewed:
+      - year: 2025
+        note: "2026-12-24: 2025 판은 네 질문(폐초음파 · 바이러스 양성 · 기간 · 스테로이드)만 갱신했다. 경험적 항생제 · 소변 항원 · 중증 기준 인용은 2019 판 그대로 유효하다. 정답 변화 없음"
+        ids: [kmle-2026-0662, kmle-2026-0935, kmle-2026-1394, kmle-2026-1616, kmle-2026-1679, kmle-2026-2158, usmle-2026-0317, imaging-2026-0074, imaging-2026-0098]
   - id: idsa-cdiff
     name: "IDSA/SHEA C. difficile"
     subject: 감염내과
@@ -400,6 +474,24 @@ guidelines:
     latest_title: "American College of Gastroenterology Guidelines: Management of Acute Pancreatitis"
     query: 'acute pancreatitis[ti] AND guideline*[ti] AND "Am J Gastroenterol"[jour]'
     title: 'Guidelines?: ?Management of Acute Pancreatitis|Management of Acute Pancreatitis'
+  - id: kasl-hbv
+    name: "대한간학회 만성 B형간염"
+    subject: 소화기내과
+    org: '대한간학회|\bKASL\b'
+    topic: 'B형|\bHBV\b|hepatitis B'
+    not: 'C형|간경변|정맥류|복수|간세포암|알코올'
+    latest: {year: 2026, pmid: "42281419", doi: "10.3350/cmh.2026.0579", checked_at: 2026-12-24, notices_seen: ["43004594"]}
+    latest_title: "KASL clinical practice guidelines for management of chronic hepatitis B"
+    query: 'KASL[ti] AND hepatitis B[ti] AND guideline*[ti]'
+    title: 'KASL .*guidelines? .*hepatitis B'
+    changes:
+      - "HBV DNA 2,000 IU/mL 이상 10⁸ 이하이면 ALT · HBeAg 와 무관하게 치료(B1). 2022 판은 ALT 상승이나 섬유화를 함께 보았다"
+      - "임신부 200,000 IU/mL 이상이면 24–32주에 TDF · TAF 시작, 분만 뒤 2–12주까지. 리툭시맙 등 B세포 고갈제 뒤 예방은 12개월 이상"
+    reviewed:
+      - year: 2026
+        note: "2026-12-24 전문(PMC13430407) 대조 — 혈청 표지자 해석 · 재활성화 예방 · 라미부딘 내성에 테노포비르 모두 새 판과 같다"
+        ids: [kmle-2026-1545, kmle-2026-1867, kmle-2026-2061]
+
   - id: aasld-hbv
     name: "AASLD 만성 B형간염"
     subject: 소화기내과
@@ -410,6 +502,13 @@ guidelines:
     query: 'hepatitis B[ti] AND (guideline*[ti] OR guidance[ti]) AND Hepatology[jour]'
     title: 'AASLD.*(?:Guideline|Guidance)'
     ignore_pmids: ["41351238"]   # 2025 지침 소개 글
+    changes:
+      - "치료 시작은 그대로 HBV DNA(HBeAg 양성 20,000 · 음성 2,000) + ALT 정상 상한 2배. 40세를 넘은 면역관용기는 치료를 권한다(조건부)"
+      - "임신부 HBV DNA 200,000 초과면 28주부터 TDF · TAF, 예방 목적이면 분만 때 중단"
+    reviewed:
+      - year: 2025
+        note: "2026-12-24: 2025 판은 여섯 질문만 다룬다 — 재활성화 예방 · 혈청 표지자는 새 권고가 없어 2018 판 인용이 유효하다"
+        ids: [kmle-2026-0912, kmle-2026-1771, usmle-2026-0348, imaging-2026-0368, imaging-2026-0752]
   - id: aasld-hcc
     name: "AASLD 간세포암"
     subject: 소화기내과
@@ -438,16 +537,28 @@ guidelines:
     latest_title: "Baveno VIII - Advancing consensus in portal hypertension"
     query: 'Baveno[ti] AND portal hypertension[ti] AND consensus[ti] AND "J Hepatol"[jour]'
     title: '^Baveno [IVX]+'
+    changes:
+      - "정맥류 출혈로 입원한 간경변 환자 모두에게 항생제를 시작하되 기간은 감염 위험과 간경변 정도에 맞춘다(일괄 7일이 아님)"
+      - "그대로: 혈관수축제 조기 시작 2–5일 · 12시간 안 내시경 · 수혈 목표 7–8 g/dL · 선제 TIPS 72시간 — 저널 전문은 못 읽고 초록 · 공개 종설 · 해설로 확인"
   - id: ata-thyroid-cancer
     name: "ATA 갑상선 결절 · 분화암"
     subject: 내분비내과
     org: '\bATA\b|American Thyroid|Haugen'
     topic: 'nodule|differentiated|결절|분화|유두암|thyroid cancer|갑상선암'
     not: 'medullary|수질|anaplastic|hyperthyroid|대한'
-    latest: {year: 2025, pmid: "40844370", doi: "10.1177/10507256251363120", checked_at: 2026-12-22}
+    latest: {year: 2025, pmid: "40844370", doi: "10.1177/10507256251363120", checked_at: 2026-12-24, notices_seen: ["41182278"]}
     latest_title: "2025 American Thyroid Association Management Guidelines for Adult Patients with Differentiated Thyroid Cancer"
     query: 'American Thyroid Association management guidelines[ti] AND thyroid cancer[ti] AND Thyroid[jour]'
     title: 'American Thyroid Association Management Guidelines'
+    changes:
+      - "2 cm 이하 · 림프절 전이 없음 · 갑상선 밖 침범 없음이면 첫 수술은 엽절제(강한 권고). 4 cm 초과 · 육안적 침범 · 림프절 전이 · 원격전이는 전절제"
+      - "T1–T2 이고 림프절 전이가 없으면 대부분 예방적 중심 림프절 절제를 하지 않는다. 재발 위험군이 셋에서 넷으로"
+      - "저 · 중간위험이고 재발 증거가 없으면 TSH 를 정상 범위에 둔다"
+      - "결절은 2025 판의 범위 밖이다 — 결절 평가는 ATA 2015 가 아직 최신"
+    reviewed:
+      - year: 2025
+        note: "2026-12-24: 결절 평가 문항 — 2025 분화암 지침은 결절을 다루지 않아 ATA 2015 인용이 유효하다"
+        ids: [kmle-2026-0879, kmle-2026-1385, kmle-2026-1415, kmle-2026-1724, imaging-2026-0937, imaging-2026-0968, imaging-2026-1023, imaging-2026-1088]
   - id: ata-hyperthyroid
     name: "ATA 갑상선기능항진증"
     subject: 내분비내과
@@ -467,6 +578,10 @@ guidelines:
     latest_title: "Primary Aldosteronism: An Endocrine Society Clinical Practice Guideline"
     query: 'primary aldosteronism[ti] AND guideline[ti] AND "J Clin Endocrinol Metab"[jour]'
     title: 'Endocrine Society Clinical Practice Guideline'
+    changes:
+      - "고혈압 환자 모두에게 알도스테론 · 레닌 선별을 제안(조건부)"
+      - "확진 검사는 편측 가능성이 중간이고 수술을 원하는 환자에게만. 자발 저칼륨혈증 + 레닌 억제 + 알도스테론 20 초과면 건너뛴다"
+      - "약은 MRA 가 먼저, 스피로노락톤 우선 — 지침 전문과 정정문(PMID 40880123)은 못 읽음"
   - id: es-pheo
     name: "내분비학회 갈색세포종"
     subject: 내분비내과
@@ -514,6 +629,9 @@ guidelines:
     latest_title: "2025 focused update of the 2020 ISTH guidelines for management of thrombotic thrombocytopenic purpura"
     query: 'thrombotic thrombocytopenic purpura[ti] AND guidelines[ti] AND ISTH[ti]'
     title: 'ISTH guidelines'
+    changes:
+      - "면역성 TTP 급성기 권고는 2020 과 같다 — 혈장교환 + 스테로이드(강함), 리툭시맙 · 카플라시주맙 추가(조건부)"
+      - "선천성 TTP 관해기 예방은 재조합 ADAMTS13 을 강하게 권고(신설). 카플라시주맙은 국내 미도입(국내 합의 2026, PMID 42438901)"
   - id: ash-itp
     name: "ASH 면역혈소판감소증"
     subject: 혈액종양내과
@@ -524,15 +642,25 @@ guidelines:
     latest_title: "American Society of Hematology 2026 guidelines for immune thrombocytopenia: initial and second-line therapy for adults with primary ITP"
     query: 'immune thrombocytopenia[ti] AND guidelines[ti] AND American Society of Hematology[ti]'
     title: 'American Society of Hematology \d{4} guidelines'
+    changes:
+      - "성인 첫 치료: 스테로이드 단독보다 리툭시맙 또는 TPO 작용제와의 병용을 제안(조건부). 국내 2022 권고는 스테로이드 단독 — 병용을 보기에 넣으면 답이 갈린다"
+      - "스테로이드 실패 뒤: TPO 작용제(강함) 또는 리툭시맙(조건부). 비장절제는 진단 1년 뒤로"
+      - "그대로: 시작 문턱 30,000 미만(국내 20,000) · 스테로이드 6주 이내 · 소아는 관찰"
   - id: aha-kawasaki
     name: "AHA 가와사키병"
     subject: 소아청소년과
     org: '\bAHA\b|American Heart|McCrindle'
     topic: 'Kawasaki|가와사키'
-    latest: {year: 2024, pmid: "39534969", doi: "10.1161/CIR.0000000000001295", checked_at: 2026-12-22}
+    latest: {year: 2024, pmid: "39534969", doi: "10.1161/CIR.0000000000001295", checked_at: 2026-12-24, notices_seen: ["39993041", "40163561"]}
     latest_title: "Update on Diagnosis and Management of Kawasaki Disease: A Scientific Statement From the American Heart Association"
     query: 'Kawasaki disease[ti] AND statement[ti] AND Circulation[jour]'
     title: 'Scientific Statement'
+    changes:
+      - "주요 소견 4개 이상이면 발열 4일째에도 진단할 수 있다"
+      - "첫 심초음파 Z 2.5 이상 또는 6개월 미만은 고위험 — 면역글로불린에 스테로이드 · 인플릭시맙 추가를 고려"
+      - "불응(면역글로불린이 끝나고 36시간 넘은 발열) 뒤 인플릭시맙 · 스테로이드가 먼저, 2차 면역글로불린은 난치 때. 국내 관행은 2차 면역글로불린이 흔하다(PMID 39762543)"
+      - "아스피린은 30–50 mg/kg/일이 표준 표기. 심초음파가 정상이면 퇴원 1–2주 뒤 한 번"
+      - "그대로: 면역글로불린 2 g/kg · 발열 10일 이내 · 생백신 11개월 연기"
   - id: aap-bilirubin
     name: "AAP 신생아 고빌리루빈혈증"
     subject: 소아청소년과
@@ -547,7 +675,7 @@ guidelines:
     subject: 산부인과
     org: '\bACOG\b|Practice Bulletin'
     topic: 'preeclampsia|gestational hypertension|전자간|임신 ?고혈압'
-    not: 'aspirin|chronic hypertension'
+    not: 'aspirin|chronic hypertension|postpartum h(?:a)?emorrhage|산후 ?출혈|이완성 출혈'
     latest: {year: 2020, pmid: "32443079", doi: "10.1097/AOG.0000000000003891", checked_at: 2026-12-22}
     latest_title: "Gestational Hypertension and Preeclampsia: ACOG Practice Bulletin, Number 222"
     query: 'gestational hypertension and preeclampsia[ti] AND "Obstet Gynecol"[jour]'
