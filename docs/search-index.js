@@ -92,11 +92,11 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3660,
-   "medium": 1576,
+   "high": 3652,
+   "medium": 1584,
    "low": 4
   },
-  "tagCount": 5875
+  "tagCount": 5863
  },
  "docs": [
   {
@@ -66043,7 +66043,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-09-21",
-   "hash": "903fce62",
+   "hash": "b5250c22",
    "topic": "Ophthalmology",
    "subtopic": "Central Retinal Artery Occlusion with Systemic Symptoms in an Older Woman — Test to Protect the Fellow Eye",
    "tags": [
@@ -81334,20 +81334,21 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-08-21",
-   "hash": "1a89d6e9",
+   "hash": "86d6575c",
    "topic": "Ophthalmology",
-   "subtopic": "Central retinal artery occlusion",
+   "subtopic": "Vision Loss after Two Brief Warnings in a Smoker with a Narrowed Neck Artery",
    "tags": [
-    "retina",
-    "vascular-occlusion",
-    "ophthalmic-emergency"
+    "crao",
+    "symptomatic-carotid-stenosis",
+    "carotid-endarterectomy",
+    "amaurosis-fugax"
    ],
    "source": "KMLE 2026 / Claude Routine",
-   "confidence": "high",
+   "confidence": "medium",
    "date": "2026-08-21",
    "path": "content/kmle/2026/kmle-2026-0671.md",
-   "snippet": "68세 남자가 30분 전 갑자기 생긴 오른쪽 눈의 무통성 시력 소실로 응급실에 왔다. 통증이나 충혈은 없었고 순식간에 앞이 캄캄해졌다고 한다. 고혈압과 심방세동으로 약을 먹고 있다. 안저검사에서 오른쪽 망막이 전반적으로 창백하고 황반 중심에 붉은 반점이 보이며 망막 동맥이 가늘어져 있다. 활력징후와 검사 결과는 자료와 같다. 가장 적절한 즉각 처치는? A. 정맥 스테로이드 투여 B. 유리체강내 항혈관내피성장인자 주사 C. 안구",
-   "text": "Ophthalmology Central retinal artery occlusion retina vascular-occlusion ophthalmic-emergency KMLE 2026 / Claude Routine 68세 남자가 30분 전 갑자기 생긴 오른쪽 눈의 무통성 시력 소실로 응급실에 왔다. 통증이나 충혈은 없었고 순식간에 앞이 캄캄해졌다고 한다. 고혈압과 심방세동으로 약을 먹고 있다. 안저검사에서 오른쪽 망막이 전반적으로 창백하고 황반 중심에 붉은 반점이 보이며 망막 동맥이 가늘어져 있다. 활력징후와 검사 결과는 자료와 같다. 가장 적절한 즉각 처치는? A. 정맥 스테로이드 투여 B. 유리체강내 항혈관내피성장인자 주사 C. 안구 마사지 D. 망막 광응고술 E. 경과관찰 후 재검 무통성 급성 시력소실·창백한 망막·황반 붉은 반점은 중심망막동맥폐쇄로, 색전을 밀어내기 위한 안구 마사지 등 즉각적 안압하강이 우선이다."
+   "snippet": "68세 남자가 사흘 전 왼쪽 눈이 갑자기 캄캄해진 뒤 돌아오지 않아 입원해 있다. 그 전 한 달 사이에도 같은 눈에 커튼이 내려오듯 안 보이다가 5분 만에 돌아온 일이 두 번 있었다. 고혈압과 고지혈증이 있고 담배를 피운다. 안저에서 왼쪽 망막이 우윳빛으로 흐리고 중심오목만 붉다. CT 혈관조영에서 왼쪽 속목동맥이 80 %, 오른쪽이 30 % 좁다. 뇌 MRI에 새 경색은 없고, 심장초음파와 사흘간의 심전도 감시는 정상이다. ",
+   "text": "Ophthalmology Vision Loss after Two Brief Warnings in a Smoker with a Narrowed Neck Artery crao symptomatic-carotid-stenosis carotid-endarterectomy amaurosis-fugax KMLE 2026 / Claude Routine 68세 남자가 사흘 전 왼쪽 눈이 갑자기 캄캄해진 뒤 돌아오지 않아 입원해 있다. 그 전 한 달 사이에도 같은 눈에 커튼이 내려오듯 안 보이다가 5분 만에 돌아온 일이 두 번 있었다. 고혈압과 고지혈증이 있고 담배를 피운다. 안저에서 왼쪽 망막이 우윳빛으로 흐리고 중심오목만 붉다. CT 혈관조영에서 왼쪽 속목동맥이 80 %, 오른쪽이 30 % 좁다. 뇌 MRI에 새 경색은 없고, 심장초음파와 사흘간의 심전도 감시는 정상이다. 말하기와 팔다리 힘은 정상이며 수술 위험은 낮다. 아스피린과 스타틴을 시작하였다. 활력징후와 검사 결과는 자료와 같다. 다음 치료로 가장 적절한 것은? A. 약을 이어 가며 6개월 뒤 재검사 B. 아스피린을 아픽사반으로 교체 C. 2주 안에 왼쪽 목동맥내막절제술 D. 석 달 뒤 왼쪽 목동맥내막절제술 E. 왼쪽 눈 마사지와 전방천자 망막동맥은 속목동맥에서 갈라진 눈동맥이 먹인다. 같은 쪽 속목동맥이 80 % 좁고 일시적 한눈 실명이 두 번 있었으므로 증상이 있는 목동맥 협착이다. 목동맥내막절제술은 증상 뒤 2주 안에 할 때 이득이 가장 크다."
   },
   {
    "id": "kmle-2026-0670",
@@ -92857,21 +92858,21 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-08-05",
-   "hash": "7becf5d7",
+   "hash": "63c0403a",
    "topic": "Ophthalmology",
-   "subtopic": "Central Retinal Artery Occlusion",
+   "subtopic": "Finding the Source after Sudden Loss of Vision in One Eye in a Man with Occasional Palpitations",
    "tags": [
-    "CRAO",
-    "painless-vision-loss",
-    "ocular-emergency",
-    "cherry-red-spot"
+    "crao",
+    "cardioembolic-source",
+    "atrial-fibrillation",
+    "secondary-prevention"
    ],
    "source": "KMLE 2026 / Claude Routine",
-   "confidence": "high",
+   "confidence": "medium",
    "date": "2026-08-05",
    "path": "content/kmle/2026/kmle-2026-0447.md",
-   "snippet": "70세 남자가 30분 전 갑자기 오른쪽 눈이 통증 없이 거의 보이지 않게 되어 왔다. 고혈압이 있고 맥박이 불규칙하다. 오른쪽 눈의 상대구심동공결손이 있고 안저에서 망막이 창백하며 중심오목이 붉게 도드라져 보인다. 활력징후·검사는 자료와 같다. 도착 즉시 시도할 수 있는 응급 처치로 가장 적절한 것은? A. 고용량 스테로이드 정맥주사 B. 산동제 점안 후 경과 관찰 C. 항생제 안약 점안 D. 안구 마사지 등 안압하강 응급조치",
-   "text": "Ophthalmology Central Retinal Artery Occlusion CRAO painless-vision-loss ocular-emergency cherry-red-spot KMLE 2026 / Claude Routine 70세 남자가 30분 전 갑자기 오른쪽 눈이 통증 없이 거의 보이지 않게 되어 왔다. 고혈압이 있고 맥박이 불규칙하다. 오른쪽 눈의 상대구심동공결손이 있고 안저에서 망막이 창백하며 중심오목이 붉게 도드라져 보인다. 활력징후·검사는 자료와 같다. 도착 즉시 시도할 수 있는 응급 처치로 가장 적절한 것은? A. 고용량 스테로이드 정맥주사 B. 산동제 점안 후 경과 관찰 C. 항생제 안약 점안 D. 안구 마사지 등 안압하강 응급조치 E. 온찜질과 진통제 통증 없는 급격한 편측 실명·상대구심동공결손·창백한 망막과 붉은 중심오목은 망막중심동맥폐쇄이며, 발병 초기에는 안구 마사지·안압하강으로 색전을 밀어내려 시도한다."
+   "snippet": "70세 남자가 어제 오른쪽 눈이 갑자기 보이지 않아 입원하였다. 아프지 않았고, 안저에서 오른쪽 망막이 우윳빛으로 흐리고 중심오목만 붉었다. 고혈압으로 약을 먹는다. 한 달에 두세 번 가슴이 두근거리다가 한 시간쯤 지나 저절로 가라앉는다고 한다. 두통이나 턱 통증은 없다. 뇌 MRI에 새 경색은 없고, CT 혈관조영에서 양쪽 목동맥과 머릿속 동맥의 협착은 20 %가 되지 않는다. 입원할 때 찍은 심전도는 동율동이다. 활력징후와",
+   "text": "Ophthalmology Finding the Source after Sudden Loss of Vision in One Eye in a Man with Occasional Palpitations crao cardioembolic-source atrial-fibrillation secondary-prevention KMLE 2026 / Claude Routine 70세 남자가 어제 오른쪽 눈이 갑자기 보이지 않아 입원하였다. 아프지 않았고, 안저에서 오른쪽 망막이 우윳빛으로 흐리고 중심오목만 붉었다. 고혈압으로 약을 먹는다. 한 달에 두세 번 가슴이 두근거리다가 한 시간쯤 지나 저절로 가라앉는다고 한다. 두통이나 턱 통증은 없다. 뇌 MRI에 새 경색은 없고, CT 혈관조영에서 양쪽 목동맥과 머릿속 동맥의 협착은 20 %가 되지 않는다. 입원할 때 찍은 심전도는 동율동이다. 활력징후와 검사 결과는 자료와 같다. 재발을 막을 약을 정하기 위해 다음으로 할 검사로 가장 적절한 것은? A. 측두동맥 초음파와 조직검사 B. 형광안저혈관조영과 시야검사 C. 유전성 혈전성향 유전자 검사 D. 심장초음파와 연속 심전도 감시 E. 뇌혈관 카테터 조영술 중심망막동맥폐쇄는 뇌졸중처럼 색전이 온 곳을 찾는다. 목동맥과 머릿속 동맥이 깨끗하고 염증수치도 정상이므로 남은 것은 심장이다. 되풀이되는 두근거림은 숨은 심방세동을 가리키며, 한 번의 정상 심전도로는 배제하지 못한다. 심방세동이 나오면 항혈소판제가 아니라 항응고제를 쓴다."
   },
   {
    "id": "kmle-2026-0446",
@@ -95593,7 +95594,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-29",
-   "hash": "7166ac94",
+   "hash": "d3b00f72",
    "topic": "Ophthalmology",
    "subtopic": "Central Retinal Vein Occlusion",
    "tags": [
@@ -98653,22 +98654,21 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-22",
-   "hash": "d0c4c52d",
+   "hash": "08f0914a",
    "topic": "Hematology",
-   "subtopic": "Disseminated Intravascular Coagulation",
+   "subtopic": "Bleeding That Would Not Stop after an Emergency Cesarean Delivery in a Woman with a Rigid Painful Abdomen at 35 Weeks",
    "tags": [
-    "DIC",
-    "sepsis",
-    "low-fibrinogen",
-    "prolonged-PT-aPTT",
-    "D-dimer"
+    "obstetric-hemorrhage",
+    "coagulopathy",
+    "fibrinogen",
+    "transfusion"
    ],
    "source": "KMLE 2026 / Claude Routine",
    "confidence": "high",
    "date": "2026-07-22",
    "path": "content/kmle/2026/kmle-2026-0257.md",
-   "snippet": "68세 남자가 폐렴으로 입원 치료 중 여러 부위에서 스미듯 출혈이 생기고 정맥주사 자리에서 피가 멎지 않는다. 활력징후·검사는 자료와 같다. 가장 가능성이 높은 진단은? A. 혈우병 A B. 비타민K 결핍 C. 면역혈소판감소증 D. 파종혈관내응고 E. 간경변에 의한 응고병증 패혈증(폐렴) 경과에서 여러 부위 출혈 + 혈소판감소 + 피브리노겐 저하 + D 이량체 상승 + PT·aPTT 동시 연장은 소모성 응고병, 즉 파종혈관내응",
-   "text": "Hematology Disseminated Intravascular Coagulation DIC sepsis low-fibrinogen prolonged-PT-aPTT D-dimer KMLE 2026 / Claude Routine 68세 남자가 폐렴으로 입원 치료 중 여러 부위에서 스미듯 출혈이 생기고 정맥주사 자리에서 피가 멎지 않는다. 활력징후·검사는 자료와 같다. 가장 가능성이 높은 진단은? A. 혈우병 A B. 비타민K 결핍 C. 면역혈소판감소증 D. 파종혈관내응고 E. 간경변에 의한 응고병증 패혈증(폐렴) 경과에서 여러 부위 출혈 + 혈소판감소 + 피브리노겐 저하 + D 이량체 상승 + PT·aPTT 동시 연장은 소모성 응고병, 즉 파종혈관내응고다."
+   "snippet": "33세 여자가 임신 35주에 갑자기 배가 돌처럼 단단해지고 아프면서 질출혈이 생겨 응급 제왕절개로 분만하였다. 태반 뒤쪽에 큰 핏덩이가 붙어 있었다. 분만 뒤 옥시토신과 트라넥삼산을 맞았고 지금까지 실혈량은 2,300 mL이다. 적혈구 4단위와 신선동결혈장 4단위를 수혈하였다. 자궁은 단단하게 수축해 있고 산도 열상이나 남은 태반 조직은 없으나, 수술 부위와 정맥주사 자리에서 피가 계속 배어 나온다. 양쪽 폐 아래쪽에서 수포음",
+   "text": "Hematology Bleeding That Would Not Stop after an Emergency Cesarean Delivery in a Woman with a Rigid Painful Abdomen at 35 Weeks obstetric-hemorrhage coagulopathy fibrinogen transfusion KMLE 2026 / Claude Routine 33세 여자가 임신 35주에 갑자기 배가 돌처럼 단단해지고 아프면서 질출혈이 생겨 응급 제왕절개로 분만하였다. 태반 뒤쪽에 큰 핏덩이가 붙어 있었다. 분만 뒤 옥시토신과 트라넥삼산을 맞았고 지금까지 실혈량은 2,300 mL이다. 적혈구 4단위와 신선동결혈장 4단위를 수혈하였다. 자궁은 단단하게 수축해 있고 산도 열상이나 남은 태반 조직은 없으나, 수술 부위와 정맥주사 자리에서 피가 계속 배어 나온다. 양쪽 폐 아래쪽에서 수포음이 들리기 시작했다. 활력징후와 검사 결과는 자료와 같다. 지금 추가로 투여할 제제로 가장 적절한 것은? A. 신선동결혈장 B. 농축혈소판 C. 프로트롬빈복합체농축제 D. 동결침전제제 E. 재조합 활성화 제7인자 자궁이 잘 수축했고 열상이나 잔류 태반이 없는데 주사 자리까지 피가 나면 응고장애다. 피브리노겐 86 mg/dL는 임신 말기 정상의 4분의 1이 안 되고, 혈장 4단위를 받은 뒤에도 낮다. 적은 부피로 피브리노겐을 올리는 동결침전제제를 준다."
   },
   {
    "id": "kmle-2026-0256",
@@ -98851,44 +98851,41 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-22",
-   "hash": "6bdf141a",
+   "hash": "c1b8d0e0",
    "topic": "General Surgery",
-   "subtopic": "Perforated Peptic Ulcer",
+   "subtopic": "Sudden Upper Abdominal Pain Spreading over Fourteen Hours with Cold Extremities in a Woman on Long-Term Rheumatoid Arthritis Medication",
    "tags": [
     "perforated-ulcer",
-    "free-air",
-    "upright-chest-xray",
-    "NSAID",
-    "peritonitis"
+    "septic-shock",
+    "source-control"
    ],
    "source": "KMLE 2026 / Claude Routine",
    "confidence": "high",
    "date": "2026-07-22",
    "path": "content/kmle/2026/kmle-2026-0248.md",
-   "snippet": "55세 남자가 1시간 전 갑자기 명치에 칼로 찌르는 듯한 통증이 생겨 왔다. 진통제(비스테로이드소염제)를 오래 복용했다. 배가 널빤지처럼 단단하고 만지면 몹시 아파한다. 활력징후·검사는 자료와 같다. 진단을 확인하기 위해 가장 먼저 할 검사는? A. 상부위장관 내시경 B. 복부 초음파 C. 대장내시경 D. 혈청 리파아제만 재검 E. 선 자세 가슴 X선 만성 비스테로이드소염제 복용 + 갑작스러운 명치 통증 + 판자처럼 단단한 배",
-   "text": "General Surgery Perforated Peptic Ulcer perforated-ulcer free-air upright-chest-xray NSAID peritonitis KMLE 2026 / Claude Routine 55세 남자가 1시간 전 갑자기 명치에 칼로 찌르는 듯한 통증이 생겨 왔다. 진통제(비스테로이드소염제)를 오래 복용했다. 배가 널빤지처럼 단단하고 만지면 몹시 아파한다. 활력징후·검사는 자료와 같다. 진단을 확인하기 위해 가장 먼저 할 검사는? A. 상부위장관 내시경 B. 복부 초음파 C. 대장내시경 D. 혈청 리파아제만 재검 E. 선 자세 가슴 X선 만성 비스테로이드소염제 복용 + 갑작스러운 명치 통증 + 판자처럼 단단한 배(널빤지 배)는 소화성궤양 천공에 의한 복막염을 시사한다. 가장 먼저 선 자세 가슴 X선으로 가로막 아래 유리공기를 확인한다."
+   "snippet": "73세 여자가 14시간 전 갑자기 윗배가 찢어지듯 아프더니 배 전체로 번져 응급실에 왔다. 류마티스관절염으로 프레드니솔론과 나프록센을 몇 년째 먹고 있고, 이틀 전부터 변이 검었다. 토혈은 없었다. 묻는 말에 천천히 대답하고 손발이 차다. 배는 불러 있고 전체에 압통이 있으나 근육은 심하게 굳어 있지 않다. 선 자세 가슴 X선에서 양쪽 횡격막 아래에 공기가 보인다. 산소를 주고 정맥로를 확보했다. 활력징후와 검사 결과는 자료와",
+   "text": "General Surgery Sudden Upper Abdominal Pain Spreading over Fourteen Hours with Cold Extremities in a Woman on Long-Term Rheumatoid Arthritis Medication perforated-ulcer septic-shock source-control KMLE 2026 / Claude Routine 73세 여자가 14시간 전 갑자기 윗배가 찢어지듯 아프더니 배 전체로 번져 응급실에 왔다. 류마티스관절염으로 프레드니솔론과 나프록센을 몇 년째 먹고 있고, 이틀 전부터 변이 검었다. 토혈은 없었다. 묻는 말에 천천히 대답하고 손발이 차다. 배는 불러 있고 전체에 압통이 있으나 근육은 심하게 굳어 있지 않다. 선 자세 가슴 X선에서 양쪽 횡격막 아래에 공기가 보인다. 산소를 주고 정맥로를 확보했다. 활력징후와 검사 결과는 자료와 같다. 다음 처치로 가장 적절한 것은? A. 위내시경 지혈과 클립 봉합 B. 비위관 감압·항생제로 경과 관찰 C. 수액·항생제를 주며 응급 개복술 D. 수액·항생제로 하루 안정 뒤 수술 E. 경피 배액관 삽입과 항생제 투여 스테로이드와 비스테로이드소염제를 오래 먹은 환자의 갑작스러운 윗배 통증과 횡격막 아래 공기는 궤양 천공이다. 평균동맥압 약 61 mmHg와 젖산 4.8은 패혈성 쇼크를 뜻한다. 수액과 항생제를 바로 시작하되 혈압이 다 오를 때까지 기다리지 않고 응급 수술로 구멍을 막는다."
   },
   {
    "id": "kmle-2026-0247",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-22",
-   "hash": "32eca206",
+   "hash": "ce42abd4",
    "topic": "Neurology",
-   "subtopic": "Myasthenia Gravis",
+   "subtopic": "Severe Headache and Flashing Lights at 33 Weeks in a First Pregnancy, with Eyelids That Droop Every Evening",
    "tags": [
-    "myasthenia-gravis",
-    "AChR-antibody",
-    "fatigable-weakness",
-    "ptosis",
-    "NMJ"
+    "neuromuscular-junction",
+    "pregnancy",
+    "drug-contraindication",
+    "severe-hypertension"
    ],
    "source": "KMLE 2026 / Claude Routine",
    "confidence": "high",
    "date": "2026-07-22",
    "path": "content/kmle/2026/kmle-2026-0247.md",
-   "snippet": "28세 여자가 몇 주간 오후로 갈수록 심해지는 눈꺼풀 처짐과 겹보임이 있고, 씹을 때 턱이 쉽게 지친다. 아침엔 괜찮다가 활동하면 나빠진다. 활력징후·검사는 자료와 같다. 진단에 가장 도움이 되는 검사는? A. 근육 조직생검을 시행 B. 뇌 자기공명영상 촬영 C. 갑상샘기능검사만 시행 D. 혈청 아세틸콜린수용체 항체 검사 E. 일반 신경전도속도검사 활동으로 악화되고 쉬면 좋아지는 피로성 눈꺼풀 처짐·복시·씹기 약화는 신경근접합",
-   "text": "Neurology Myasthenia Gravis myasthenia-gravis AChR-antibody fatigable-weakness ptosis NMJ KMLE 2026 / Claude Routine 28세 여자가 몇 주간 오후로 갈수록 심해지는 눈꺼풀 처짐과 겹보임이 있고, 씹을 때 턱이 쉽게 지친다. 아침엔 괜찮다가 활동하면 나빠진다. 활력징후·검사는 자료와 같다. 진단에 가장 도움이 되는 검사는? A. 근육 조직생검을 시행 B. 뇌 자기공명영상 촬영 C. 갑상샘기능검사만 시행 D. 혈청 아세틸콜린수용체 항체 검사 E. 일반 신경전도속도검사 활동으로 악화되고 쉬면 좋아지는 피로성 눈꺼풀 처짐·복시·씹기 약화는 신경근접합부 질환(중증근무력증)의 전형이다. 진단에 가장 특이적인 검사는 혈청 아세틸콜린수용체 항체다."
+   "snippet": "32세 초산부가 임신 33주에 이틀 전부터 머리가 심하게 아프고 눈앞이 번쩍거린다며 왔다. 아세트아미노펜을 먹어도 낫지 않았다. 석 달 전부터 저녁이면 눈꺼풀이 처지고 물체가 둘로 보이며, 고기를 오래 씹으면 턱에 힘이 빠지지만 쉬고 나면 나아졌다고 한다. 숨은 차지 않고 말은 또렷하다. 위를 1분 동안 쳐다보게 하자 양쪽 눈꺼풀이 점점 내려온다. 동공 반응과 무릎반사는 정상이고 감각 이상은 없다. 입원하여 혈압을 낮추며 분만",
+   "text": "Neurology Severe Headache and Flashing Lights at 33 Weeks in a First Pregnancy, with Eyelids That Droop Every Evening neuromuscular-junction pregnancy drug-contraindication severe-hypertension KMLE 2026 / Claude Routine 32세 초산부가 임신 33주에 이틀 전부터 머리가 심하게 아프고 눈앞이 번쩍거린다며 왔다. 아세트아미노펜을 먹어도 낫지 않았다. 석 달 전부터 저녁이면 눈꺼풀이 처지고 물체가 둘로 보이며, 고기를 오래 씹으면 턱에 힘이 빠지지만 쉬고 나면 나아졌다고 한다. 숨은 차지 않고 말은 또렷하다. 위를 1분 동안 쳐다보게 하자 양쪽 눈꺼풀이 점점 내려온다. 동공 반응과 무릎반사는 정상이고 감각 이상은 없다. 입원하여 혈압을 낮추며 분만을 준비하기로 하였다. 이 환자에게 가장 피해야 할 약은? A. 하이드랄라진 B. 베타메타손 C. 황산마그네슘 D. 레비티라세탐 E. 옥시토신 중증 소견이 있는 전자간증이라 보통은 황산마그네슘으로 경련을 막는다. 그러나 저녁마다 심해지고 쉬면 나아지는 근력 저하는 중증근무력증을 가리키고, 마그네슘은 신경 말단의 아세틸콜린 방출을 줄여 호흡근 마비를 부를 수 있어 피한다."
   },
   {
    "id": "kmle-2026-0246",
@@ -99005,22 +99002,21 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-22",
-   "hash": "d0102097",
+   "hash": "ce5e6198",
    "topic": "Nephrology",
-   "subtopic": "Distal (Type 1) Renal Tubular Acidosis",
+   "subtopic": "Third Kidney Stone in Eight Years with Mild Weakness in a Man in His Early Thirties",
    "tags": [
-    "distal-RTA",
-    "non-anion-gap-acidosis",
-    "hypokalemia",
     "nephrolithiasis",
-    "urine-pH"
+    "metabolic-acidosis",
+    "urine-anion-gap",
+    "citrate"
    ],
    "source": "KMLE 2026 / Claude Routine",
    "confidence": "high",
    "date": "2026-07-22",
    "path": "content/kmle/2026/kmle-2026-0241.md",
-   "snippet": "30세 여자가 반복되는 콩팥돌로 왔다. 전신 무력감이 있다. 혈액에서 음이온차가 정상인 대사산증과 저칼륨혈증이 있고, 산증에도 소변이 산성화되지 않는다. 활력징후·검사는 자료와 같다. 가장 가능성이 높은 진단은? A. 근위세관산증(2형) B. 4형 세관산증 C. 원위세관산증(1형) D. 설사에 의한 산증 E. 당뇨병케토산증 정상 음이온차 대사산증 + 저칼륨혈증 + 반복 콩팥돌 + 산증에도 소변 pH가 5.5 이하로 떨어지지 않",
-   "text": "Nephrology Distal (Type 1) Renal Tubular Acidosis distal-RTA non-anion-gap-acidosis hypokalemia nephrolithiasis urine-pH KMLE 2026 / Claude Routine 30세 여자가 반복되는 콩팥돌로 왔다. 전신 무력감이 있다. 혈액에서 음이온차가 정상인 대사산증과 저칼륨혈증이 있고, 산증에도 소변이 산성화되지 않는다. 활력징후·검사는 자료와 같다. 가장 가능성이 높은 진단은? A. 근위세관산증(2형) B. 4형 세관산증 C. 원위세관산증(1형) D. 설사에 의한 산증 E. 당뇨병케토산증 정상 음이온차 대사산증 + 저칼륨혈증 + 반복 콩팥돌 + 산증에도 소변 pH가 5.5 이하로 떨어지지 않고 소변 음이온차가 양성(암모늄 배설 저하)이면 원위(1형) 세관산증이다."
+   "snippet": "32세 남자가 왼쪽 옆구리가 아파 왔다. 8년 사이 세 번째 콩팥돌이며, 지난번에 빠져나온 돌의 성분은 인산칼슘이었다. 아버지도 젊어서부터 콩팥돌을 앓았다. 몇 달 전부터 계단을 오르면 다리에 힘이 빠진다. 설사를 한 적이 없고 장 수술을 받은 적도 없으며, 이뇨제나 토피라메이트는 먹지 않는다. 복부 CT에서 왼쪽 요관에 4 mm 돌이 있고 양쪽 콩팥 수질에 석회가 퍼져 있다. 이 환자에서 돌이 되풀이해 생기는 기전으로 가장 ",
+   "text": "Nephrology Third Kidney Stone in Eight Years with Mild Weakness in a Man in His Early Thirties nephrolithiasis metabolic-acidosis urine-anion-gap citrate KMLE 2026 / Claude Routine 32세 남자가 왼쪽 옆구리가 아파 왔다. 8년 사이 세 번째 콩팥돌이며, 지난번에 빠져나온 돌의 성분은 인산칼슘이었다. 아버지도 젊어서부터 콩팥돌을 앓았다. 몇 달 전부터 계단을 오르면 다리에 힘이 빠진다. 설사를 한 적이 없고 장 수술을 받은 적도 없으며, 이뇨제나 토피라메이트는 먹지 않는다. 복부 CT에서 왼쪽 요관에 4 mm 돌이 있고 양쪽 콩팥 수질에 석회가 퍼져 있다. 이 환자에서 돌이 되풀이해 생기는 기전으로 가장 적절한 것은? A. 장에서 옥살산 흡수 증가 B. 근위세관에서 구연산 재흡수 증가 C. 근위세관에서 중탄산 재흡수 감소 D. 산성 소변에서 요산 침전 증가 E. 요소분해균에 의한 요소 분해 증가 음이온차가 정상인 대사산증인데 소변 음이온차가 양수이고 소변 pH가 6.9다. 원위세관이 산을 내보내지 못하는 원위 세뇨관산증이다. 몸이 산성이면 근위세관이 구연산을 더 많이 거둬들여 소변 구연산이 준다. 칼슘을 붙잡아 줄 구연산이 없고 소변은 알칼리성이라 인산칼슘돌이 되풀이된다."
   },
   {
    "id": "kmle-2026-0240",
@@ -99379,22 +99375,21 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-20",
-   "hash": "b71e8dbf",
+   "hash": "0921b54a",
    "topic": "Ophthalmology",
-   "subtopic": "Central Retinal Artery Occlusion",
+   "subtopic": "Sudden Painless Darkness in One Eye Forty Minutes Ago in a Man in His Late Sixties",
    "tags": [
-    "central-retinal-artery-occlusion",
-    "painless-vision-loss",
-    "cherry-red-spot",
-    "ocular-emergency",
-    "ocular-massage"
+    "crao",
+    "acute-stroke-pathway",
+    "thrombolysis-window",
+    "eye-stroke"
    ],
    "source": "KMLE 2026 / Claude Routine",
-   "confidence": "high",
+   "confidence": "medium",
    "date": "2026-07-20",
    "path": "content/kmle/2026/kmle-2026-0229.md",
-   "snippet": "68세 남자가 몇 분 사이 갑자기 한쪽 눈이 통증 없이 거의 안 보인다고 왔다. 빛만 겨우 느끼며 방금 전까지는 잘 보였다고 한다. 활력징후·검사는 자료와 같다. 가장 적절한 즉각 처치는? A. 항생제 안약을 점안한다 B. 산동제를 점안하고 경과를 관찰한다 C. 안구마사지로 즉시 관류 회복을 시도한다 D. 스테로이드 안약만 점안한다 E. 다음 날 외래 경과관찰을 예약한다 수 분 내 통증 없는 한쪽 시력상실에 망막 창백·황반부 ",
-   "text": "Ophthalmology Central Retinal Artery Occlusion central-retinal-artery-occlusion painless-vision-loss cherry-red-spot ocular-emergency ocular-massage KMLE 2026 / Claude Routine 68세 남자가 몇 분 사이 갑자기 한쪽 눈이 통증 없이 거의 안 보인다고 왔다. 빛만 겨우 느끼며 방금 전까지는 잘 보였다고 한다. 활력징후·검사는 자료와 같다. 가장 적절한 즉각 처치는? A. 항생제 안약을 점안한다 B. 산동제를 점안하고 경과를 관찰한다 C. 안구마사지로 즉시 관류 회복을 시도한다 D. 스테로이드 안약만 점안한다 E. 다음 날 외래 경과관찰을 예약한다 수 분 내 통증 없는 한쪽 시력상실에 망막 창백·황반부 붉은 점은 망막중심동맥폐쇄다. 망막 허혈 시간이 예후를 좌우하므로 안구마사지·안압하강 등으로 즉시 관류 회복을 시도하는 응급질환이다. 적혈구침강속도가 정상이라 거대세포동맥염 가능성은 낮다."
+   "snippet": "68세 남자가 아침을 먹다가 40분 전 갑자기 왼쪽 눈이 캄캄해져 응급실에 왔다. 아프지 않고, 눈앞에서 흔드는 손만 알아본다. 고혈압으로 약을 먹지만 항응고제는 먹지 않으며 최근 수술이나 출혈은 없다. 새로 생긴 두통이나 씹을 때 턱이 아픈 증상은 없다. 왼쪽 눈에 빛을 비추면 두 눈의 동공이 모두 덜 줄어든다. 왼쪽 안저는 망막이 우윳빛으로 흐려지기 시작했고 중심오목만 붉다. 오른쪽 눈은 정상이며 말하기와 팔다리 힘도 정상",
+   "text": "Ophthalmology Sudden Painless Darkness in One Eye Forty Minutes Ago in a Man in His Late Sixties crao acute-stroke-pathway thrombolysis-window eye-stroke KMLE 2026 / Claude Routine 68세 남자가 아침을 먹다가 40분 전 갑자기 왼쪽 눈이 캄캄해져 응급실에 왔다. 아프지 않고, 눈앞에서 흔드는 손만 알아본다. 고혈압으로 약을 먹지만 항응고제는 먹지 않으며 최근 수술이나 출혈은 없다. 새로 생긴 두통이나 씹을 때 턱이 아픈 증상은 없다. 왼쪽 눈에 빛을 비추면 두 눈의 동공이 모두 덜 줄어든다. 왼쪽 안저는 망막이 우윳빛으로 흐려지기 시작했고 중심오목만 붉다. 오른쪽 눈은 정상이며 말하기와 팔다리 힘도 정상이다. 활력징후와 검사 결과는 자료와 같다. 지금 가장 먼저 할 일은? A. 눈을 마사지하고 전방을 천자한다 B. 메틸프레드니솔론을 정맥으로 준다 C. 뇌졸중팀을 부르고 뇌 영상을 찍는다 D. 산동한 뒤 형광안저혈관조영을 한다 E. 아스피린을 주고 안과 외래로 보낸다 통증 없는 갑작스러운 한눈 실명에 우윳빛 망막과 붉은 중심오목은 중심망막동맥폐쇄다. 동맥염 단서가 없다. 발생 40분이므로 급성 뇌졸중과 같은 길로 보내 뇌 영상으로 출혈을 배제하고 뇌졸중팀이 치료를 정한다. 눈 마사지는 이득이 입증되지 않았고 해로울 수 있다."
   },
   {
    "id": "kmle-2026-0228",
@@ -101738,44 +101733,42 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-13",
-   "hash": "7b446918",
+   "hash": "5ca844c1",
    "topic": "Nephrology",
-   "subtopic": "Membranous Nephropathy",
+   "subtopic": "Worsening Edema and Falling Urine Output Five Weeks after an Antibody Test in a Man in His Mid-Fifties",
    "tags": [
-    "membranous-nephropathy",
     "nephrotic-syndrome",
     "PLA2R",
-    "proteinuria",
-    "edema"
+    "kidney-biopsy",
+    "acute-kidney-injury"
    ],
    "source": "KMLE 2026 / Claude Routine",
    "confidence": "high",
    "date": "2026-07-13",
    "path": "content/kmle/2026/kmle-2026-0144.md",
-   "snippet": "52세 남자가 2주간 서서히 심해진 양쪽 다리와 눈 주위 부종으로 왔다. 소변에 거품이 많다고 한다. 혈뇨나 관절통, 발진은 없다. 활력징후와 검사 소견은 자료와 같다. 가장 가능성이 높은 진단은? A. 미세변화병 B. 막성신병증 C. IgA신병증 D. 급성세뇨관괴사 E. 신후성 요로폐색 성인의 신증후군(고도 단백뇨·저알부민·부종)에 정상 보체와 항PLA2R항체 양성은 일차성 막성신병증을 강하게 시사한다. 성인 일차성 신증후군",
-   "text": "Nephrology Membranous Nephropathy membranous-nephropathy nephrotic-syndrome PLA2R proteinuria edema KMLE 2026 / Claude Routine 52세 남자가 2주간 서서히 심해진 양쪽 다리와 눈 주위 부종으로 왔다. 소변에 거품이 많다고 한다. 혈뇨나 관절통, 발진은 없다. 활력징후와 검사 소견은 자료와 같다. 가장 가능성이 높은 진단은? A. 미세변화병 B. 막성신병증 C. IgA신병증 D. 급성세뇨관괴사 E. 신후성 요로폐색 성인의 신증후군(고도 단백뇨·저알부민·부종)에 정상 보체와 항PLA2R항체 양성은 일차성 막성신병증을 강하게 시사한다. 성인 일차성 신증후군의 흔한 원인이며, 정맥혈전 합병 위험이 높다."
+   "snippet": "56세 남자가 몸이 더 붓고 소변량이 줄어 왔다. 석 달 전부터 다리가 붓고 소변에 거품이 많았다. 5주 전 다른 병원에서 혈청 크레아티닌 0.9 mg/dL, 항PLA2R 항체 양성이라는 말을 듣고 저염식을 하며 지켜보기로 했다. 진통소염제나 한약은 먹지 않았고 설사나 구토는 없었다. 작년에 받은 위·대장 내시경과 흉부 CT는 정상이었다. 열, 발진, 관절통, 옆구리 통증은 없다. 콩팥 초음파에서 크기는 정상이고 양쪽 신정맥 ",
+   "text": "Nephrology Worsening Edema and Falling Urine Output Five Weeks after an Antibody Test in a Man in His Mid-Fifties nephrotic-syndrome PLA2R kidney-biopsy acute-kidney-injury KMLE 2026 / Claude Routine 56세 남자가 몸이 더 붓고 소변량이 줄어 왔다. 석 달 전부터 다리가 붓고 소변에 거품이 많았다. 5주 전 다른 병원에서 혈청 크레아티닌 0.9 mg/dL, 항PLA2R 항체 양성이라는 말을 듣고 저염식을 하며 지켜보기로 했다. 진통소염제나 한약은 먹지 않았고 설사나 구토는 없었다. 작년에 받은 위·대장 내시경과 흉부 CT는 정상이었다. 열, 발진, 관절통, 옆구리 통증은 없다. 콩팥 초음파에서 크기는 정상이고 양쪽 신정맥 혈류가 잘 보인다. 가장 적절한 다음 검사는? A. 항PLA2R 역가 추적 검사 B. 콩팥 조직검사 C. 신정맥 CT 혈관조영 D. 복부 CT 암 선별검사 E. 24시간 소변 단백 측정 신증후군에 항PLA2R 항체가 양성이면 막성신병증으로 보고 조직검사를 생략할 수 있지만, 크레아티닌이 정상일 때의 이야기다. 5주 만에 0.9에서 2.4 mg/dL로 오르고 적혈구 원주가 나왔으므로 겹친 병변을 찾기 위해 콩팥 조직검사를 한다."
   },
   {
    "id": "kmle-2026-0143",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-13",
-   "hash": "b2f298ca",
+   "hash": "38f6dd6d",
    "topic": "Endocrinology",
-   "subtopic": "Central Diabetes Insipidus",
+   "subtopic": "Sudden Thirst and Five Liters of Urine a Day for Two Months in a Woman in Her Early Forties",
    "tags": [
-    "diabetes-insipidus",
-    "desmopressin",
     "polyuria",
-    "hypernatremia",
-    "water-deprivation"
+    "water-deprivation",
+    "desmopressin",
+    "sarcoidosis"
    ],
    "source": "KMLE 2026 / Claude Routine",
    "confidence": "high",
    "date": "2026-07-13",
    "path": "content/kmle/2026/kmle-2026-0143.md",
-   "snippet": "34세 남자가 2주 전 뇌수술을 받은 뒤부터 하루 6~7 L의 맑은 소변을 보고 심한 갈증을 호소하며 왔다. 물을 제한해도 소변이 계속 묽고 많다. 활력징후와 검사 소견은 자료와 같다. 진단을 확인하기 위해 가장 적절한 검사는? A. 수분 부하 검사를 시행한다 B. 24시간 소변 단백을 측정한다 C. 데스모프레신 투여 후 소변 삼투질농도 반응을 본다 D. 경구 포도당 부하 검사를 시행한다 E. 덱사메타손 억제 검사를 시행한다 ",
-   "text": "Endocrinology Central Diabetes Insipidus diabetes-insipidus desmopressin polyuria hypernatremia water-deprivation KMLE 2026 / Claude Routine 34세 남자가 2주 전 뇌수술을 받은 뒤부터 하루 6~7 L의 맑은 소변을 보고 심한 갈증을 호소하며 왔다. 물을 제한해도 소변이 계속 묽고 많다. 활력징후와 검사 소견은 자료와 같다. 진단을 확인하기 위해 가장 적절한 검사는? A. 수분 부하 검사를 시행한다 B. 24시간 소변 단백을 측정한다 C. 데스모프레신 투여 후 소변 삼투질농도 반응을 본다 D. 경구 포도당 부하 검사를 시행한다 E. 덱사메타손 억제 검사를 시행한다 고나트륨혈증·고혈장삼투질에도 소변이 희석(120 mOsm/kg)되어 있어 요붕증이다. 데스모프레신 투여 후 소변 삼투질농도가 크게 상승하면 중추성(ADH 결핍), 반응이 없으면 신성으로 구분한다. 뇌수술 병력은 중추성을 시사한다."
+   "snippet": "41세 여자가 두 달 전 어느 날부터 갑자기 목이 마르고 소변이 잦아져 왔다. 하루 소변량은 5.2 L(체중 58 kg)이고, 밤에도 서너 번 깨어 소변을 보고 찬물을 마신다. 몸에 좋다고 하여 몇 년 전부터 물을 일부러 많이 마셔 왔다. 2년 전 폐 사르코이드증을 진단받아 약 없이 지켜보고 있으며, 리튬이나 이뇨제는 먹지 않는다. 시야 검사와 신경학적 진찰은 정상이다. 입원하여 소변 농도가 더 오르지 않을 때까지 물을 제한한",
+   "text": "Endocrinology Sudden Thirst and Five Liters of Urine a Day for Two Months in a Woman in Her Early Forties polyuria water-deprivation desmopressin sarcoidosis KMLE 2026 / Claude Routine 41세 여자가 두 달 전 어느 날부터 갑자기 목이 마르고 소변이 잦아져 왔다. 하루 소변량은 5.2 L(체중 58 kg)이고, 밤에도 서너 번 깨어 소변을 보고 찬물을 마신다. 몸에 좋다고 하여 몇 년 전부터 물을 일부러 많이 마셔 왔다. 2년 전 폐 사르코이드증을 진단받아 약 없이 지켜보고 있으며, 리튬이나 이뇨제는 먹지 않는다. 시야 검사와 신경학적 진찰은 정상이다. 입원하여 소변 농도가 더 오르지 않을 때까지 물을 제한한 뒤 데스모프레신을 피하 주사하였다. 다뇨의 원인으로 가장 적절한 것은? A. 일차 다음증 B. 완전 신장성 요붕증 C. 완전 중추성 요붕증 D. 부분 중추성 요붕증 E. 부분 신장성 요붕증 물을 제한해 혈장이 304 mOsm/kg까지 진해졌는데 소변은 356 mOsm/kg에서 멈췄다. 농축이 조금은 되지만 모자란 상태다. 데스모프레신 뒤 590 mOsm/kg으로 약 66 % 올랐으므로 콩팥은 정상으로 반응하고 바소프레신이 모자란 것이다 — 부분 중추성 요붕증이다."
   },
   {
    "id": "kmle-2026-0142",
@@ -102997,21 +102990,21 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-08",
-   "hash": "5892df8e",
+   "hash": "e3e5bf33",
    "topic": "Allergy",
-   "subtopic": "DRESS Syndrome",
+   "subtopic": "Fever, Swollen Face and Spreading Rash Five Weeks into a New Seizure Medicine in a Man in His Mid-Thirties",
    "tags": [
-    "DRESS",
-    "drug reaction",
-    "eosinophilia",
-    "carbamazepine"
+    "dress",
+    "antiseizure-medication",
+    "cross-reactivity",
+    "systemic-corticosteroid"
    ],
    "source": "KMLE 2026 / Claude Routine",
-   "confidence": "high",
+   "confidence": "medium",
    "date": "2026-07-08",
    "path": "content/kmle/2026/kmle-2026-0097.md",
-   "snippet": "40세 남성이 카르바마제핀을 시작한 지 4주 뒤 광범위 발진과 안면부종, 고열, 림프절종대가 생겼다. 호산구 증가와 간효소 상승이 동반됐다. 다음 중 가장 가능성이 높은 진단은? A. 단순 약물발진 B. 스티븐스 존슨증후군 C. 호산구증가·전신증상 동반 약물반응(DRESS) D. 접촉피부염 E. 성홍열 원인약 노출 2~8주 후 발진+안면부종+발열+림프절종대에 호산구 증가와 장기침범(간)이 동반되면 DRESS다.",
-   "text": "Allergy DRESS Syndrome DRESS drug reaction eosinophilia carbamazepine KMLE 2026 / Claude Routine 40세 남성이 카르바마제핀을 시작한 지 4주 뒤 광범위 발진과 안면부종, 고열, 림프절종대가 생겼다. 호산구 증가와 간효소 상승이 동반됐다. 다음 중 가장 가능성이 높은 진단은? A. 단순 약물발진 B. 스티븐스 존슨증후군 C. 호산구증가·전신증상 동반 약물반응(DRESS) D. 접촉피부염 E. 성홍열 원인약 노출 2~8주 후 발진+안면부종+발열+림프절종대에 호산구 증가와 장기침범(간)이 동반되면 DRESS다."
+   "snippet": "36세 남자가 온몸의 발진과 열로 왔다. 초점발작으로 카르바마제핀을 먹은 지 5주째에 열이 나고 얼굴이 부으며 발진이 돋았다. 사흘 전 스스로 약을 끊었는데도 발진이 팔다리로 번지고 열이 이어졌으며, 어제는 발작을 한 번 했다. 술은 마시지 않고 다른 약이나 건강식품도 먹지 않는다. 얼굴과 귓불이 붓고, 몸통과 팔다리의 붉은 반점이 넓게 합쳐져 있다. 목과 겨드랑이에서 1.5 cm 림프절이 여러 개 만져진다. 입안, 눈, 생식",
+   "text": "Allergy Fever, Swollen Face and Spreading Rash Five Weeks into a New Seizure Medicine in a Man in His Mid-Thirties dress antiseizure-medication cross-reactivity systemic-corticosteroid KMLE 2026 / Claude Routine 36세 남자가 온몸의 발진과 열로 왔다. 초점발작으로 카르바마제핀을 먹은 지 5주째에 열이 나고 얼굴이 부으며 발진이 돋았다. 사흘 전 스스로 약을 끊었는데도 발진이 팔다리로 번지고 열이 이어졌으며, 어제는 발작을 한 번 했다. 술은 마시지 않고 다른 약이나 건강식품도 먹지 않는다. 얼굴과 귓불이 붓고, 몸통과 팔다리의 붉은 반점이 넓게 합쳐져 있다. 목과 겨드랑이에서 1.5 cm 림프절이 여러 개 만져진다. 입안, 눈, 생식기는 깨끗하고 물집이나 벗겨진 피부는 없다. 카르바마제핀을 대신할 약과 발진의 치료로 가장 적절한 것은? A. 페니토인과 국소 스테로이드 B. 레비티라세탐과 전신 스테로이드 C. 레비티라세탐과 국소 스테로이드 D. 페니토인과 전신 스테로이드 E. 발프로산과 정맥 면역글로불린 카르바마제핀 5주째에 열, 얼굴 부종, 넓은 발진, 림프절 종대, 호산구 증가, 간 침범이 함께 와서 호산구 증가와 전신 증상을 동반한 약물반응(DRESS)이다. 페니토인은 카르바마제핀과 교차반응이 흔하고 발프로산은 간독성이 있어 레비티라세탐으로 바꾼다. ALT가 정상 상한의 약 15배로 간 침범이 뚜렷하므로 전신 스테로이드를 쓴다."
   },
   {
    "id": "kmle-2026-0096",
@@ -103038,21 +103031,20 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-08",
-   "hash": "ecc67276",
+   "hash": "f2c74220",
    "topic": "Orthopedics",
-   "subtopic": "Acute Hematogenous Osteomyelitis",
+   "subtopic": "Five Days of Left Leg Pain, Fever and Refusal to Bear Weight in a Seven-Year-Old Boy Whose Knee and Hip Move Freely",
    "tags": [
-    "osteomyelitis",
-    "metaphysis",
-    "Staphylococcus aureus",
-    "children"
+    "pediatric-osteomyelitis",
+    "limping-child",
+    "mri"
    ],
    "source": "KMLE 2026 / Claude Routine",
    "confidence": "high",
    "date": "2026-07-08",
    "path": "content/kmle/2026/kmle-2026-0095.md",
-   "snippet": "8세 남아가 발열과 함께 하지 장골 골간단 부위의 국소 통증·압통과 보행거부로 왔다. 염증수치(CRP·ESR)가 상승했고 혈액배양을 시행했다. 다음 중 가장 가능성이 높은 진단과 흔한 원인균으로 옳은 것은? A. 급성 혈행성 골수염 — 황색포도알균 B. 연소기특발관절염 — 무균 C. 성장통 — 원인균 없음 D. 봉와직염 — A군연쇄구균만 E. 골육종 — 종양 소아의 혈류가 풍부한 골간단에 발생한 국소 통증·발열·염증수치 상승은",
-   "text": "Orthopedics Acute Hematogenous Osteomyelitis osteomyelitis metaphysis Staphylococcus aureus children KMLE 2026 / Claude Routine 8세 남아가 발열과 함께 하지 장골 골간단 부위의 국소 통증·압통과 보행거부로 왔다. 염증수치(CRP·ESR)가 상승했고 혈액배양을 시행했다. 다음 중 가장 가능성이 높은 진단과 흔한 원인균으로 옳은 것은? A. 급성 혈행성 골수염 — 황색포도알균 B. 연소기특발관절염 — 무균 C. 성장통 — 원인균 없음 D. 봉와직염 — A군연쇄구균만 E. 골육종 — 종양 소아의 혈류가 풍부한 골간단에 발생한 국소 통증·발열·염증수치 상승은 급성 혈행성 골수염이며, 가장 흔한 원인균은 황색포도알균이다."
+   "snippet": "7세 남자아이가 닷새 전부터 왼쪽 다리가 아프다며 절다가 어제부터는 발을 딛지 않으려 한다. 사흘 전부터 열이 난다. 2주 전 놀이터에서 넘어졌지만 그 뒤로 잘 뛰어놀았다. 왼쪽 무릎 바로 위 넓적다리뼈를 누르면 한 곳을 몹시 아파하고 그 자리가 약간 부어 있다. 피부는 붉지 않다. 무릎과 엉덩관절은 끝까지 부드럽게 움직이고 무릎은 붓지 않았다. 왼쪽 넓적다리와 무릎의 X선 사진은 정상이다. 혈액배양 검사를 보냈다. 다음으로 ",
+   "text": "Orthopedics Five Days of Left Leg Pain, Fever and Refusal to Bear Weight in a Seven-Year-Old Boy Whose Knee and Hip Move Freely pediatric-osteomyelitis limping-child mri KMLE 2026 / Claude Routine 7세 남자아이가 닷새 전부터 왼쪽 다리가 아프다며 절다가 어제부터는 발을 딛지 않으려 한다. 사흘 전부터 열이 난다. 2주 전 놀이터에서 넘어졌지만 그 뒤로 잘 뛰어놀았다. 왼쪽 무릎 바로 위 넓적다리뼈를 누르면 한 곳을 몹시 아파하고 그 자리가 약간 부어 있다. 피부는 붉지 않다. 무릎과 엉덩관절은 끝까지 부드럽게 움직이고 무릎은 붓지 않았다. 왼쪽 넓적다리와 무릎의 X선 사진은 정상이다. 혈액배양 검사를 보냈다. 다음으로 시행할 검사로 가장 적절한 것은? A. 넓적다리 자기공명영상 B. 전신 뼈 스캔 C. 넓적다리 컴퓨터단층촬영 D. 무릎관절 천자 E. 넓적다리 초음파검사 열이 나고 뼈 한 곳에 뚜렷한 압통이 있는데 이웃 관절은 잘 움직이면 급성 골수염을 의심한다. 증상 닷새째의 X선 사진은 정상일 수 있으므로 자기공명영상으로 뼈와 둘레 연조직을 확인한다."
   },
   {
    "id": "kmle-2026-0094",
@@ -103101,62 +103093,61 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-08",
-   "hash": "eecb4a34",
+   "hash": "d771897c",
    "topic": "Ophthalmology",
-   "subtopic": "Orbital Cellulitis",
+   "subtopic": "New Headache, Vomiting and Trouble in the Other Eye on the Third Day of Intravenous Antibiotics for a Swollen Left Eye in a Teenage Boy",
    "tags": [
-    "orbital cellulitis",
-    "proptosis",
-    "painful ophthalmoplegia",
-    "IV antibiotics"
+    "orbital-infection",
+    "cavernous-sinus",
+    "multiple-cranial-neuropathy",
+    "mri"
    ],
    "source": "KMLE 2026 / Claude Routine",
    "confidence": "high",
    "date": "2026-07-08",
    "path": "content/kmle/2026/kmle-2026-0092.md",
-   "snippet": "9세 남아가 부비동염을 앓은 뒤 한쪽 눈꺼풀 발적·부종과 함께 안구돌출, 안구운동 시 통증과 복시, 발열로 왔다. 다음 중 가장 가능성이 높은 진단과 필요한 처치로 옳은 것은? A. 알레르기결막염 — 항히스타민 B. 다래끼 — 온찜질 C. 안와연조직염 — 입원 정맥 항생제와 안와 CT D. 안와앞(전격막)연조직염 — 경구 항생제 후 귀가 E. 바이러스결막염 — 경과관찰 안구돌출·안구운동통·복시·발열은 격막후(안와)연조직염으로 ",
-   "text": "Ophthalmology Orbital Cellulitis orbital cellulitis proptosis painful ophthalmoplegia IV antibiotics KMLE 2026 / Claude Routine 9세 남아가 부비동염을 앓은 뒤 한쪽 눈꺼풀 발적·부종과 함께 안구돌출, 안구운동 시 통증과 복시, 발열로 왔다. 다음 중 가장 가능성이 높은 진단과 필요한 처치로 옳은 것은? A. 알레르기결막염 — 항히스타민 B. 다래끼 — 온찜질 C. 안와연조직염 — 입원 정맥 항생제와 안와 CT D. 안와앞(전격막)연조직염 — 경구 항생제 후 귀가 E. 바이러스결막염 — 경과관찰 안구돌출·안구운동통·복시·발열은 격막후(안와)연조직염으로 안과응급이다. 입원 정맥 항생제와 함께 안와 CT로 농양을 평가한다."
+   "snippet": "16세 남자가 왼쪽 눈 주위가 붓고 열이 나 사흘 전 입원하였다. 입원 때 왼쪽 눈이 앞으로 나오고 눈을 움직이면 아팠으며, 조영증강 안와 CT에서 사골동과 접형동이 뿌옇게 차 있고 농양은 없어 정맥 항생제를 써 왔다. 오늘 머리가 몹시 아프고 두 번 토했으며 자꾸 졸려 한다. 왼쪽 눈은 어느 쪽으로도 거의 움직이지 않고 왼쪽 이마와 뺨의 감각이 둔하다. 어제까지 괜찮던 오른쪽 눈도 붓고 바깥쪽을 보지 못한다. 목은 뻣뻣하지 ",
+   "text": "Ophthalmology New Headache, Vomiting and Trouble in the Other Eye on the Third Day of Intravenous Antibiotics for a Swollen Left Eye in a Teenage Boy orbital-infection cavernous-sinus multiple-cranial-neuropathy mri KMLE 2026 / Claude Routine 16세 남자가 왼쪽 눈 주위가 붓고 열이 나 사흘 전 입원하였다. 입원 때 왼쪽 눈이 앞으로 나오고 눈을 움직이면 아팠으며, 조영증강 안와 CT에서 사골동과 접형동이 뿌옇게 차 있고 농양은 없어 정맥 항생제를 써 왔다. 오늘 머리가 몹시 아프고 두 번 토했으며 자꾸 졸려 한다. 왼쪽 눈은 어느 쪽으로도 거의 움직이지 않고 왼쪽 이마와 뺨의 감각이 둔하다. 어제까지 괜찮던 오른쪽 눈도 붓고 바깥쪽을 보지 못한다. 목은 뻣뻣하지 않다. 양쪽 시력과 색각은 입원 때와 같이 정상이다. 다음으로 시행할 검사로 가장 적절한 것은? A. 안구 뒤쪽 초음파검사 B. 요추천자 뇌척수액검사 C. 안와 CT 재촬영 D. 뇌 MRI와 정맥조영술 E. 부비동 내시경 배양검사 안와 연조직염을 치료하던 중 반대쪽 눈까지 마비되고 이마와 뺨의 감각이 둔해지며 두통과 졸림이 생기면 해면정맥동 혈전증을 의심한다. 뇌 MRI와 MR 정맥조영술로 정맥동의 흐름을 확인한다."
   },
   {
    "id": "kmle-2026-0091",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-08",
-   "hash": "60a56488",
+   "hash": "93966e00",
    "topic": "General Surgery",
-   "subtopic": "Breast Cancer (Palpable Mass Workup)",
+   "subtopic": "A Firm Painless Breast Lump with a Reassuring Needle Biopsy Report in a Woman in Her Early Fifties",
    "tags": [
-    "breast cancer",
-    "triple assessment",
-    "core needle biopsy"
+    "breast-mass",
+    "core-needle-biopsy",
+    "radiologic-pathologic-correlation"
    ],
    "source": "KMLE 2026 / Claude Routine",
    "confidence": "high",
    "date": "2026-07-08",
    "path": "content/kmle/2026/kmle-2026-0091.md",
-   "snippet": "58세 여성이 오른쪽 유방에 딱딱하고 고정된 무통성 종괴가 만져진다고 왔다. 종괴는 불규칙하고 피부 함몰이 동반되며 동측 겨드랑이에 림프절이 만져진다. 다음 중 가장 적절한 다음 단계는? A. 3개월 후 재촉진 B. 유방촬영/초음파와 핵심바늘생검(삼중평가) C. 항생제 투여 후 관찰 D. 세침흡인만으로 종결 E. 조직 확진 없이 즉시 유방전절제 고령·단단·고정·피부함몰·액와림프절은 악성을 강하게 의심하는 종괴다. 표준은 삼중평",
-   "text": "General Surgery Breast Cancer (Palpable Mass Workup) breast cancer triple assessment core needle biopsy KMLE 2026 / Claude Routine 58세 여성이 오른쪽 유방에 딱딱하고 고정된 무통성 종괴가 만져진다고 왔다. 종괴는 불규칙하고 피부 함몰이 동반되며 동측 겨드랑이에 림프절이 만져진다. 다음 중 가장 적절한 다음 단계는? A. 3개월 후 재촉진 B. 유방촬영/초음파와 핵심바늘생검(삼중평가) C. 항생제 투여 후 관찰 D. 세침흡인만으로 종결 E. 조직 확진 없이 즉시 유방전절제 고령·단단·고정·피부함몰·액와림프절은 악성을 강하게 의심하는 종괴다. 표준은 삼중평가(임상+영상+조직생검)이며, 핵심바늘생검으로 조직형과 수용체를 확인한다."
+   "snippet": "52세 여자가 3주 전부터 왼쪽 유방에 멍울이 만져져 왔다. 유방을 다치거나 수술받은 적은 없고 가족 중 유방암 환자도 없다. 왼쪽 위바깥에 2 cm 크기의 단단하고 아프지 않은 종괴가 만져지며, 피부 함몰과 유두 분비물은 없다. 유방촬영에서 가장자리가 바늘처럼 뻗은 고밀도 종괴가 보이고, 초음파에서 같은 자리에 앞뒤로 긴 불규칙한 저에코 종괴가 있다. 겨드랑이 림프절은 커져 있지 않다. 초음파 유도 핵심바늘생검으로 조직 네 ",
+   "text": "General Surgery A Firm Painless Breast Lump with a Reassuring Needle Biopsy Report in a Woman in Her Early Fifties breast-mass core-needle-biopsy radiologic-pathologic-correlation KMLE 2026 / Claude Routine 52세 여자가 3주 전부터 왼쪽 유방에 멍울이 만져져 왔다. 유방을 다치거나 수술받은 적은 없고 가족 중 유방암 환자도 없다. 왼쪽 위바깥에 2 cm 크기의 단단하고 아프지 않은 종괴가 만져지며, 피부 함몰과 유두 분비물은 없다. 유방촬영에서 가장자리가 바늘처럼 뻗은 고밀도 종괴가 보이고, 초음파에서 같은 자리에 앞뒤로 긴 불규칙한 저에코 종괴가 있다. 겨드랑이 림프절은 커져 있지 않다. 초음파 유도 핵심바늘생검으로 조직 네 조각을 얻었고, 병리 결과는 섬유낭성 변화로 암세포는 없었다. 활력징후는 자료와 같다. 다음 처치로 가장 적절한 것은? A. 6개월 뒤 유방 초음파 추적 B. 종괴의 세침흡인 세포검사 C. 유방 자기공명영상 촬영 D. 유방부분절제와 감시림프절 생검 E. 종괴의 진공보조 재생검 바늘처럼 뻗은 가장자리와 앞뒤로 긴 불규칙한 종괴는 유방암을 강하게 의심하게 하는 영상이다. 섬유낭성 변화는 이런 모양을 설명하지 못하므로 영상과 병리가 맞지 않는다. 바늘이 종괴를 빗나갔을 가능성이 있어 추적하지 않고 조직을 더 크게 다시 얻는다."
   },
   {
    "id": "kmle-2026-0090",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-08",
-   "hash": "41a85835",
+   "hash": "4c036b8c",
    "topic": "General Surgery",
-   "subtopic": "Acute Mesenteric Ischemia",
+   "subtopic": "Sudden Severe Periumbilical Pain after Months of Discomfort following Meals and Weight Loss in a Woman with Reduced Kidney Function",
    "tags": [
-    "acute mesenteric ischemia",
-    "atrial fibrillation",
-    "pain out of proportion",
-    "lactate"
+    "acute-mesenteric-ischemia",
+    "ct-angiography",
+    "chronic-kidney-disease"
    ],
    "source": "KMLE 2026 / Claude Routine",
    "confidence": "high",
    "date": "2026-07-08",
    "path": "content/kmle/2026/kmle-2026-0090.md",
-   "snippet": "72세 심방세동 환자가 갑작스런 심한 복통으로 왔다. 통증은 극심하나 진찰상 복부 압통은 그에 비해 경미하다. 혈청 젖산(lactate)이 상승하고 대사성 산증이 있다. 다음 중 가장 가능성이 높은 진단은? A. 급성장간막허혈(색전) B. 급성췌장염 C. 소화성궤양천공 D. 게실염 E. 급성담낭염 고령·심방세동(색전원)에 통증과 진찰 소견의 불일치(pain out of proportion)와 젖산 산증이 겹치면 상장간막동맥 색",
-   "text": "General Surgery Acute Mesenteric Ischemia acute mesenteric ischemia atrial fibrillation pain out of proportion lactate KMLE 2026 / Claude Routine 72세 심방세동 환자가 갑작스런 심한 복통으로 왔다. 통증은 극심하나 진찰상 복부 압통은 그에 비해 경미하다. 혈청 젖산(lactate)이 상승하고 대사성 산증이 있다. 다음 중 가장 가능성이 높은 진단은? A. 급성장간막허혈(색전) B. 급성췌장염 C. 소화성궤양천공 D. 게실염 E. 급성담낭염 고령·심방세동(색전원)에 통증과 진찰 소견의 불일치(pain out of proportion)와 젖산 산증이 겹치면 상장간막동맥 색전에 의한 급성장간막허혈이다."
+   "snippet": "70세 여자가 5시간 전 저녁을 먹은 뒤 배꼽 주위가 갑자기 몹시 아파 응급실에 왔다. 넉 달 전부터 식사 후 30분쯤 지나면 배가 뻐근해 먹는 양을 줄였고 체중이 7 kg 빠졌다. 40년간 담배를 피웠고 협심증으로 스텐트를 넣었으며, 당뇨병콩팥병으로 신장내과에 다닌다. 통증으로 몸을 뒤척이지만 배는 부드럽고 가벼운 압통만 있으며 반발통은 없다. 심전도는 동율동이다. 복부 X선에는 소장 가스가 많고 횡격막 아래 공기는 없다. ",
+   "text": "General Surgery Sudden Severe Periumbilical Pain after Months of Discomfort following Meals and Weight Loss in a Woman with Reduced Kidney Function acute-mesenteric-ischemia ct-angiography chronic-kidney-disease KMLE 2026 / Claude Routine 70세 여자가 5시간 전 저녁을 먹은 뒤 배꼽 주위가 갑자기 몹시 아파 응급실에 왔다. 넉 달 전부터 식사 후 30분쯤 지나면 배가 뻐근해 먹는 양을 줄였고 체중이 7 kg 빠졌다. 40년간 담배를 피웠고 협심증으로 스텐트를 넣었으며, 당뇨병콩팥병으로 신장내과에 다닌다. 통증으로 몸을 뒤척이지만 배는 부드럽고 가벼운 압통만 있으며 반발통은 없다. 심전도는 동율동이다. 복부 X선에는 소장 가스가 많고 횡격막 아래 공기는 없다. 활력징후와 검사 결과는 자료와 같다. 진단을 위해 시행할 검사로 가장 적절한 것은? A. 비조영 복부 CT B. 복부 CT 혈관조영술 C. 장간막 도플러 초음파 D. 상부위장관 내시경 E. 장간막 자기공명혈관조영술 식후 복통과 체중 감소가 있던 죽상경화 환자에게 진찰보다 훨씬 심한 복통이 갑자기 생겼다. 좁아져 있던 장간막동맥이 혈전으로 막힌 급성 장간막허혈을 의심한다. 젖산이 정상이고 동율동이어도 가능성은 남으며, 사구체여과율이 37이어도 진단 지연의 해가 조영제의 해보다 크므로 CT 혈관조영술을 바로 한다."
   },
   {
    "id": "kmle-2026-0089",
@@ -103226,21 +103217,20 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-08",
-   "hash": "63419e8f",
+   "hash": "f1635742",
    "topic": "Pediatrics",
-   "subtopic": "Croup (Laryngotracheobronchitis)",
+   "subtopic": "Barking Cough That Eased Overnight and Then Worsened with High Fever and Noisy Breathing in a Four-Year-Old Girl",
    "tags": [
-    "croup",
-    "barking cough",
-    "stridor",
-    "dexamethasone"
+    "pediatric-stridor",
+    "upper-airway-obstruction",
+    "croup"
    ],
    "source": "KMLE 2026 / Claude Routine",
    "confidence": "high",
    "date": "2026-07-08",
    "path": "content/kmle/2026/kmle-2026-0086.md",
-   "snippet": "2세 남아가 밤에 갑자기 개 짖는 듯한 기침과 흡기 시 협착음, 쉰 목소리로 왔다. 미열이 있으나 침흘림이나 중독 증상은 없다. 다음 중 가장 가능성이 높은 진단은? A. 급성후두개염 B. 크루프(후두기관기관지염) C. 세기관지염 D. 이물흡인 E. 세균기관염 개 짖는 기침(barking)·흡기협착음·쉰 목소리·미열은 크루프(주로 파라인플루엔자)다.",
-   "text": "Pediatrics Croup (Laryngotracheobronchitis) croup barking cough stridor dexamethasone KMLE 2026 / Claude Routine 2세 남아가 밤에 갑자기 개 짖는 듯한 기침과 흡기 시 협착음, 쉰 목소리로 왔다. 미열이 있으나 침흘림이나 중독 증상은 없다. 다음 중 가장 가능성이 높은 진단은? A. 급성후두개염 B. 크루프(후두기관기관지염) C. 세기관지염 D. 이물흡인 E. 세균기관염 개 짖는 기침(barking)·흡기협착음·쉰 목소리·미열은 크루프(주로 파라인플루엔자)다."
+   "snippet": "4세 여자아이가 사흘 전부터 콧물과 컹컹거리는 기침이 나고 목이 쉬었다. 어제 의원에서 덱사메타손을 먹고 조금 나아졌으나 오늘 새벽부터 열이 오르고 숨쉬기 힘들어하여 왔다. 축 처져 있고 안색이 나쁘다. 가만히 누워 있어도 숨을 들이쉴 때 그렁거리는 협착음이 들리고, 기침할 때 누렇고 끈끈한 가래가 나온다. 에피네프린을 두 차례 분무했으나 나아지지 않았다. 침은 삼키고 고개는 좌우로 잘 돌린다. 사레든 적은 없다. 목 옆면 X",
+   "text": "Pediatrics Barking Cough That Eased Overnight and Then Worsened with High Fever and Noisy Breathing in a Four-Year-Old Girl pediatric-stridor upper-airway-obstruction croup KMLE 2026 / Claude Routine 4세 여자아이가 사흘 전부터 콧물과 컹컹거리는 기침이 나고 목이 쉬었다. 어제 의원에서 덱사메타손을 먹고 조금 나아졌으나 오늘 새벽부터 열이 오르고 숨쉬기 힘들어하여 왔다. 축 처져 있고 안색이 나쁘다. 가만히 누워 있어도 숨을 들이쉴 때 그렁거리는 협착음이 들리고, 기침할 때 누렇고 끈끈한 가래가 나온다. 에피네프린을 두 차례 분무했으나 나아지지 않았다. 침은 삼키고 고개는 좌우로 잘 돌린다. 사레든 적은 없다. 목 옆면 X선 사진에서 후두덮개와 척추앞 연부조직의 두께는 정상이다. 가장 가능성이 높은 진단은? A. 바이러스 크룹 B. 급성 후두개염 C. 세균성 기관염 D. 인두뒤 농양 E. 기도 이물 흡인 크룹처럼 시작해 나아지던 아이가 다시 고열이 나고 축 처지며, 누런 가래가 나오고 분무 에피네프린에 듣지 않으면 기관에 세균 감염이 겹친 세균성 기관염이다."
   },
   {
    "id": "kmle-2026-0085",
@@ -103308,20 +103298,20 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-08",
-   "hash": "5af89ded",
+   "hash": "670840d1",
    "topic": "Neurology",
-   "subtopic": "Status Epilepticus",
+   "subtopic": "Generalized Shaking That Continues after Two Injections in a Man Awaiting a Pacemaker and Followed for Liver Disease",
    "tags": [
-    "status epilepticus",
-    "benzodiazepine",
-    "lorazepam"
+    "status-epilepticus",
+    "antiseizure-medication",
+    "contraindication"
    ],
    "source": "KMLE 2026 / Claude Routine",
    "confidence": "high",
    "date": "2026-07-08",
    "path": "content/kmle/2026/kmle-2026-0082.md",
-   "snippet": "26세 남성이 전신강직간대발작이 7분간 멈추지 않는 상태로 응급실에 도착했다. 기도는 유지되고 정맥로가 확보되어 있다. 다음 중 가장 먼저 투여할 약물은? A. 페니토인 정주 B. 발프로산 경구 C. 로라제팜 정주 D. 레베티라세탐 경구 E. 프로포폴로 마취 유도 5분 이상 지속되는 발작은 경련지속상태다. 1차 치료는 벤조디아제핀(로라제팜 정주 또는 미다졸람 근주)이다.",
-   "text": "Neurology Status Epilepticus status epilepticus benzodiazepine lorazepam KMLE 2026 / Claude Routine 26세 남성이 전신강직간대발작이 7분간 멈추지 않는 상태로 응급실에 도착했다. 기도는 유지되고 정맥로가 확보되어 있다. 다음 중 가장 먼저 투여할 약물은? A. 페니토인 정주 B. 발프로산 경구 C. 로라제팜 정주 D. 레베티라세탐 경구 E. 프로포폴로 마취 유도 5분 이상 지속되는 발작은 경련지속상태다. 1차 치료는 벤조디아제핀(로라제팜 정주 또는 미다졸람 근주)이다."
+   "snippet": "61세 남자가 집에서 온몸이 뻣뻣해지고 팔다리를 떠는 발작을 시작해 구급차로 왔다. 3년 전 뇌경색을 앓은 뒤 발작이 두 번 있었으나 약은 먹지 않았다. B형간염 간경변으로 치료받고 있고 술은 마시지 않는다. 지난달 심전도에서 P파 뒤 QRS가 빠지는 박동이 되풀이되어 박동기 시술을 예약해 두었다. 로라제팜 4 mg을 5분 간격으로 두 번 정맥 주사했으나, 시작한 지 25분이 지난 지금도 양쪽 팔다리가 떨리고 불러도 반응이 없",
+   "text": "Neurology Generalized Shaking That Continues after Two Injections in a Man Awaiting a Pacemaker and Followed for Liver Disease status-epilepticus antiseizure-medication contraindication KMLE 2026 / Claude Routine 61세 남자가 집에서 온몸이 뻣뻣해지고 팔다리를 떠는 발작을 시작해 구급차로 왔다. 3년 전 뇌경색을 앓은 뒤 발작이 두 번 있었으나 약은 먹지 않았다. B형간염 간경변으로 치료받고 있고 술은 마시지 않는다. 지난달 심전도에서 P파 뒤 QRS가 빠지는 박동이 되풀이되어 박동기 시술을 예약해 두었다. 로라제팜 4 mg을 5분 간격으로 두 번 정맥 주사했으나, 시작한 지 25분이 지난 지금도 양쪽 팔다리가 떨리고 불러도 반응이 없다. 산소를 주고 있으며 호흡은 유지된다. 활력징후와 검사 결과는 자료와 같다. 다음에 정맥으로 투여할 약으로 가장 적절한 것은? A. 포스페니토인 B. 발프로산 C. 라코사미드 D. 페노바르비탈 E. 레비티라세탐 벤조디아제핀을 충분히 두 번 주고도 25분째 계속되는 전신 발작이므로 2차 정맥 항경련제가 필요하다. 2도 방실차단이 있어 포스페니토인은 금기이고 라코사미드도 피한다. 황달과 INR 상승을 동반한 간경변에서는 발프로산과 페노바르비탈이 금기다. 심장 전도와 간에 부담이 적은 레비티라세탐이 맞다."
   },
   {
    "id": "kmle-2026-0081",
@@ -103369,21 +103359,20 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-08",
-   "hash": "fac91305",
+   "hash": "5a36928b",
    "topic": "Infectious Disease",
-   "subtopic": "Clostridioides difficile Colitis",
+   "subtopic": "Profuse Watery Stools That Suddenly Stopped with Increasing Abdominal Distension after Antibiotics in a Woman Recovering from Hip Surgery",
    "tags": [
-    "C. difficile",
-    "oral vancomycin",
-    "fidaxomicin",
-    "antibiotic-associated diarrhea"
+    "clostridioides-difficile",
+    "fulminant-colitis",
+    "route-of-administration"
    ],
    "source": "KMLE 2026 / Claude Routine",
    "confidence": "high",
    "date": "2026-07-08",
    "path": "content/kmle/2026/kmle-2026-0079.md",
-   "snippet": "68세 여성이 광범위 항생제 치료 후 하루 8회 이상의 물설사와 복통, 발열로 왔다. 대변검사에서 독소를 생성하는 세균이 양성이고 백혈구가 증가해 있다. 다음 중 가장 적절한 치료는? A. 로페라마이드로 지사 B. 원인과 무관하게 기존 항생제 지속 C. 반코마이신을 정맥으로 투여 D. 프로바이오틱스 단독 E. 유발 항생제를 중단하고 경구 반코마이신(또는 피닥소마이신) 항생제 사용 후 독소 양성 설사는 Clostridioides",
-   "text": "Infectious Disease Clostridioides difficile Colitis C. difficile oral vancomycin fidaxomicin antibiotic-associated diarrhea KMLE 2026 / Claude Routine 68세 여성이 광범위 항생제 치료 후 하루 8회 이상의 물설사와 복통, 발열로 왔다. 대변검사에서 독소를 생성하는 세균이 양성이고 백혈구가 증가해 있다. 다음 중 가장 적절한 치료는? A. 로페라마이드로 지사 B. 원인과 무관하게 기존 항생제 지속 C. 반코마이신을 정맥으로 투여 D. 프로바이오틱스 단독 E. 유발 항생제를 중단하고 경구 반코마이신(또는 피닥소마이신) 항생제 사용 후 독소 양성 설사는 Clostridioides difficile 감염이다. 유발 항생제를 중단하고 경구 반코마이신 또는 피닥소마이신을 투여하는 것이 1차 치료다."
+   "snippet": "71세 여자가 고관절 골절 수술 뒤 요양병원에서 지내다 열이 나고 배가 불러 왔다. 수술 부위 감염으로 클린다마이신을 열흘 먹었다. 나흘 전부터 하루 10번 넘게 물설사를 했는데, 어제부터 변이 나오지 않고 배가 점점 불러온다. 전에 이런 설사를 앓은 적은 없다. 배는 팽팽하고 전체에 압통이 있으나 반발통은 없으며 장음이 들리지 않는다. 복부 CT에서 결장 벽이 두껍고 소장과 결장이 가스로 늘어나 있으나 복강 내 유리공기는 없",
+   "text": "Infectious Disease Profuse Watery Stools That Suddenly Stopped with Increasing Abdominal Distension after Antibiotics in a Woman Recovering from Hip Surgery clostridioides-difficile fulminant-colitis route-of-administration KMLE 2026 / Claude Routine 71세 여자가 고관절 골절 수술 뒤 요양병원에서 지내다 열이 나고 배가 불러 왔다. 수술 부위 감염으로 클린다마이신을 열흘 먹었다. 나흘 전부터 하루 10번 넘게 물설사를 했는데, 어제부터 변이 나오지 않고 배가 점점 불러온다. 전에 이런 설사를 앓은 적은 없다. 배는 팽팽하고 전체에 압통이 있으나 반발통은 없으며 장음이 들리지 않는다. 복부 CT에서 결장 벽이 두껍고 소장과 결장이 가스로 늘어나 있으나 복강 내 유리공기는 없다. 클린다마이신을 끊고 수액을 주며 코위관을 넣었다. 활력징후와 검사 결과는 자료와 같다. 약물 치료로 가장 적절한 것은? A. 피닥소마이신 경구 B. 반코마이신 정주+메트로니다졸 정주 C. 반코마이신 경구 D. 반코마이신 경구+메트로니다졸 정주 E. 메트로니다졸 정주+티게사이클린 정주 항생제 뒤 물설사와 독소 양성은 클로스트리디오이데스 디피실 감염이다. 저혈압과 장마비가 있으면 중증을 넘어 전격형이다. 고용량 반코마이신을 코위관으로 장 안에 넣고, 장마비로 약이 결장까지 가지 못할 수 있어 정맥 메트로니다졸을 함께 쓴다. 장마비가 있으면 반코마이신 관장을 더하는 것도 고려한다."
   },
   {
    "id": "kmle-2026-0078",
@@ -103410,63 +103399,61 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-08",
-   "hash": "e6ece42a",
+   "hash": "1e47d154",
    "topic": "Hematology-Oncology",
-   "subtopic": "Acute Promyelocytic Leukemia (APL)",
+   "subtopic": "Breathlessness, Persistent Fever and Weight Gain on the Tenth Day of Leukemia Treatment in a Young Woman",
    "tags": [
-    "APL",
-    "ATRA",
-    "DIC",
-    "Auer rods"
+    "acute-leukemia",
+    "dyspnea",
+    "treatment-complication"
    ],
    "source": "KMLE 2026 / Claude Routine",
    "confidence": "high",
    "date": "2026-07-08",
    "path": "content/kmle/2026/kmle-2026-0077.md",
-   "snippet": "35세 여성이 잇몸출혈과 멍, 발열로 왔다. 범혈구감소가 있고 말초혈액에 Auer소체가 많은 비정상 전골수구가 보이며 PT/aPTT가 연장되고 피브리노겐 감소, D dimer 상승이 동반됐다. 다음 중 가장 시급히 시작해야 할 치료는? A. 광범위 항생제만 투여 B. 혈소판만 수혈하며 경과관찰 C. 전트랜스레티노산(ATRA) 즉시 시작 D. 동종조혈모세포이식 우선 E. 헤파린 단독 항응고 Auer소체가 많은 전골수구와 소모성 ",
-   "text": "Hematology-Oncology Acute Promyelocytic Leukemia (APL) APL ATRA DIC Auer rods KMLE 2026 / Claude Routine 35세 여성이 잇몸출혈과 멍, 발열로 왔다. 범혈구감소가 있고 말초혈액에 Auer소체가 많은 비정상 전골수구가 보이며 PT/aPTT가 연장되고 피브리노겐 감소, D dimer 상승이 동반됐다. 다음 중 가장 시급히 시작해야 할 치료는? A. 광범위 항생제만 투여 B. 혈소판만 수혈하며 경과관찰 C. 전트랜스레티노산(ATRA) 즉시 시작 D. 동종조혈모세포이식 우선 E. 헤파린 단독 항응고 Auer소체가 많은 전골수구와 소모성 응고병증(DIC)은 급성전골수구백혈병(APL, t(15;17))을 시사한다. 조기 사망의 주원인이 출혈성 DIC이므로 확진 전이라도 ATRA를 즉시 시작한다."
+   "snippet": "31세 여자가 급성 백혈병으로 전트랜스레티노산과 삼산화비소를 쓰기 시작한 지 10일째 숨이 차다고 한다. 사흘 전부터 열이 나서 피페라실린/타조박탐을 맞고 있으나 열이 계속된다. 치료를 시작할 때보다 체중이 6 kg 늘었다. 실내 공기에서 산소포화도는 88 %이다. 양쪽 폐에서 수포음이 들리고 목정맥은 차 있지 않다. 양쪽 다리가 똑같이 부었고 누르면 들어간다. 가슴 X선사진에서 양쪽 폐의 침윤과 가슴막삼출이 보인다. 활력징후",
+   "text": "Hematology-Oncology Breathlessness, Persistent Fever and Weight Gain on the Tenth Day of Leukemia Treatment in a Young Woman acute-leukemia dyspnea treatment-complication KMLE 2026 / Claude Routine 31세 여자가 급성 백혈병으로 전트랜스레티노산과 삼산화비소를 쓰기 시작한 지 10일째 숨이 차다고 한다. 사흘 전부터 열이 나서 피페라실린/타조박탐을 맞고 있으나 열이 계속된다. 치료를 시작할 때보다 체중이 6 kg 늘었다. 실내 공기에서 산소포화도는 88 %이다. 양쪽 폐에서 수포음이 들리고 목정맥은 차 있지 않다. 양쪽 다리가 똑같이 부었고 누르면 들어간다. 가슴 X선사진에서 양쪽 폐의 침윤과 가슴막삼출이 보인다. 활력징후와 검사 결과는 자료와 같다. 산소를 주면서 가장 먼저 투여할 약은? A. 푸로세미드 정맥 투여 B. 보리코나졸 정맥 투여 C. 덱사메타손 정맥 투여 D. 하이드록시유레아 경구 투여 E. 에녹사파린 피하 투여 전트랜스레티노산과 삼산화비소를 쓴 지 10일째에 열이 나고 숨이 차며 체중이 6 kg 늘었다. 폐 침윤과 가슴막삼출에 신기능 저하까지 겹쳤으므로 분화증후군이다. 항생제에 반응이 없고 배양이 음성이며 심기능이 정상이다. 확진 검사가 없으므로 의심되면 바로 덱사메타손을 정맥으로 준다."
   },
   {
    "id": "kmle-2026-0076",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-08",
-   "hash": "49766096",
+   "hash": "27205fad",
    "topic": "Hematology-Oncology",
-   "subtopic": "Tumor Lysis Syndrome",
+   "subtopic": "Falling Urine Output Two Days after the First Chemotherapy for a Large Abdominal Lymphoma",
    "tags": [
-    "tumor lysis syndrome",
-    "rasburicase",
-    "hydration",
-    "hyperkalemia"
+    "oncologic-emergency",
+    "electrolytes",
+    "acute-kidney-injury"
    ],
    "source": "KMLE 2026 / Claude Routine",
    "confidence": "high",
    "date": "2026-07-08",
    "path": "content/kmle/2026/kmle-2026-0076.md",
-   "snippet": "30세 남성이 거대 종괴를 동반한 버킷림프종으로 항암치료를 시작한 뒤 소변량 감소와 근육경련이 생겼다. 혈청 칼륨·인·요산이 상승하고 칼슘은 감소했으며 크레아티닌도 올라 있다. 다음 중 이 합병증을 예방·치료하는 데 가장 핵심적인 조치는? A. 칼슘 대량 보충 B. 적극적 수액과 라스부리케이스(요산분해효소) C. 티아지드 이뇨제 D. 칼륨 정맥 보충 E. 저용량 스테로이드 단독 고칼륨·고인·고요산·저칼슘에 급성신손상이 화학요법",
-   "text": "Hematology-Oncology Tumor Lysis Syndrome tumor lysis syndrome rasburicase hydration hyperkalemia KMLE 2026 / Claude Routine 30세 남성이 거대 종괴를 동반한 버킷림프종으로 항암치료를 시작한 뒤 소변량 감소와 근육경련이 생겼다. 혈청 칼륨·인·요산이 상승하고 칼슘은 감소했으며 크레아티닌도 올라 있다. 다음 중 이 합병증을 예방·치료하는 데 가장 핵심적인 조치는? A. 칼슘 대량 보충 B. 적극적 수액과 라스부리케이스(요산분해효소) C. 티아지드 이뇨제 D. 칼륨 정맥 보충 E. 저용량 스테로이드 단독 고칼륨·고인·고요산·저칼슘에 급성신손상이 화학요법 직후 나타나면 종양용해증후군이다. 적극적 수액과 라스부리케이스(또는 알로퓨리놀)로 요산·신손상을 관리하는 것이 핵심이다."
+   "snippet": "28세 남자가 배 안의 큰 림프종으로 첫 항암화학요법을 받은 지 이틀째 소변량이 줄었다. 손발이나 입 주위가 저린 적은 없고 근육이 뒤틀리거나 경련을 한 적도 없다. 혈압 측정띠를 부풀려 3분 동안 두어도 손이 오그라들지 않는다. 폐음은 깨끗하고 부종은 없다. 심전도는 동율동이며 T파 모양과 QT 간격이 정상이다. 활력징후와 검사 결과는 자료와 같다. 지금 이 환자에게 피해야 할 처치는? A. 등장성 수액 정맥 투여 B. 라스",
+   "text": "Hematology-Oncology Falling Urine Output Two Days after the First Chemotherapy for a Large Abdominal Lymphoma oncologic-emergency electrolytes acute-kidney-injury KMLE 2026 / Claude Routine 28세 남자가 배 안의 큰 림프종으로 첫 항암화학요법을 받은 지 이틀째 소변량이 줄었다. 손발이나 입 주위가 저린 적은 없고 근육이 뒤틀리거나 경련을 한 적도 없다. 혈압 측정띠를 부풀려 3분 동안 두어도 손이 오그라들지 않는다. 폐음은 깨끗하고 부종은 없다. 심전도는 동율동이며 T파 모양과 QT 간격이 정상이다. 활력징후와 검사 결과는 자료와 같다. 지금 이 환자에게 피해야 할 처치는? A. 등장성 수액 정맥 투여 B. 라스부리카제 정맥 투여 C. 세벨라머 경구 투여 D. 인슐린과 포도당 정맥 투여 E. 글루콘산칼슘 정맥 투여 항암치료 직후 칼륨 · 인 · 요산이 오르고 칼슘이 떨어지며 신기능이 나빠진 종양용해증후군이다. 칼슘이 낮은 것은 높은 인이 끌어내린 결과다. 증상도 심전도 변화도 없는데 칼슘을 주면 인산칼슘이 콩팥에 가라앉아 신손상이 심해진다."
   },
   {
    "id": "kmle-2026-0075",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-08",
-   "hash": "b5a21693",
+   "hash": "5f4df433",
    "topic": "Endocrinology",
-   "subtopic": "Adrenal Crisis (Primary Adrenal Insufficiency)",
+   "subtopic": "Vomiting and Low Blood Pressure Three Weeks after Starting a New Medicine in a Woman in Her Mid-Forties",
    "tags": [
-    "Addison",
-    "adrenal crisis",
-    "hydrocortisone",
+    "adrenal-crisis",
+    "hypotension",
+    "levothyroxine",
     "hyperkalemia"
    ],
    "source": "KMLE 2026 / Claude Routine",
    "confidence": "high",
    "date": "2026-07-08",
    "path": "content/kmle/2026/kmle-2026-0075.md",
-   "snippet": "42세 여성이 수개월간 피로·식욕부진·체중감소와 피부색소침착이 있었고, 위장염을 앓은 뒤 저혈압과 기면으로 왔다. 혈압 80/50 mmHg, 혈당 60 mg/dL이고 혈청 나트륨은 낮고 칼륨은 높다. 다음 중 가장 먼저 투여할 것은? A. 정맥 하이드로코르티손 B. 경구 플루드로코르티손 C. 고용량 티록신 D. 인슐린 E. 광범위 항생제 단독 색소침착·저나트륨·고칼륨·저혈당·저혈압에 유발사건(위장염)이 겹치면 원발부신부전 위기",
-   "text": "Endocrinology Adrenal Crisis (Primary Adrenal Insufficiency) Addison adrenal crisis hydrocortisone hyperkalemia KMLE 2026 / Claude Routine 42세 여성이 수개월간 피로·식욕부진·체중감소와 피부색소침착이 있었고, 위장염을 앓은 뒤 저혈압과 기면으로 왔다. 혈압 80/50 mmHg, 혈당 60 mg/dL이고 혈청 나트륨은 낮고 칼륨은 높다. 다음 중 가장 먼저 투여할 것은? A. 정맥 하이드로코르티손 B. 경구 플루드로코르티손 C. 고용량 티록신 D. 인슐린 E. 광범위 항생제 단독 색소침착·저나트륨·고칼륨·저혈당·저혈압에 유발사건(위장염)이 겹치면 원발부신부전 위기다. 즉시 정맥 하이드로코르티손과 수액이 최우선이다."
+   "snippet": "46세 여자가 사흘 전부터 토하다가 오늘 일어나지 못해 응급실에 왔다. 반년 동안 피로했고 몸무게가 7 kg 줄었다. 3주 전 의원에서 갑상선 수치가 조금 나쁘다며 레보티록신을 처방받았는데, 먹은 뒤로 기운이 더 없고 일어설 때마다 어지러웠다. 얼굴과 손등은 여름에 탄 것이 겨울인 지금도 그대로라고 한다. 의식은 또렷하고 목은 뻣뻣하지 않으며, 배는 부드럽고 눌러도 아프지 않다. 생리식염수 1 L를 빠르게 주었으나 혈압은 82",
+   "text": "Endocrinology Vomiting and Low Blood Pressure Three Weeks after Starting a New Medicine in a Woman in Her Mid-Forties adrenal-crisis hypotension levothyroxine hyperkalemia KMLE 2026 / Claude Routine 46세 여자가 사흘 전부터 토하다가 오늘 일어나지 못해 응급실에 왔다. 반년 동안 피로했고 몸무게가 7 kg 줄었다. 3주 전 의원에서 갑상선 수치가 조금 나쁘다며 레보티록신을 처방받았는데, 먹은 뒤로 기운이 더 없고 일어설 때마다 어지러웠다. 얼굴과 손등은 여름에 탄 것이 겨울인 지금도 그대로라고 한다. 의식은 또렷하고 목은 뻣뻣하지 않으며, 배는 부드럽고 눌러도 아프지 않다. 생리식염수 1 L를 빠르게 주었으나 혈압은 82/48 mmHg이다. 호르몬 검사용 피는 뽑았고 결과는 세 시간 뒤에 나온다. 지금 가장 적절한 처치는? A. 레보티록신 정맥 주사 B. 하이드로코르티손 정맥 주사 C. 노르에피네프린 정맥 주입 D. 코신트로핀 정맥 주사 E. 고장성 식염수 정맥 주입 수액에 잘 반응하지 않는 저혈압에 저나트륨, 고칼륨, 저혈당이 함께 있고 피부가 검어졌다. 일차 부신부전이 있던 환자가 레보티록신을 먹고 부신위기에 빠졌다. 코르티솔 검사용 피를 뽑았으면 결과를 기다리지 않고 하이드로코르티손 100 mg을 정맥으로 준다."
   },
   {
    "id": "kmle-2026-0074",
@@ -103557,21 +103544,21 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-08",
-   "hash": "56746400",
+   "hash": "370fb06d",
    "topic": "Gastroenterology",
-   "subtopic": "Spontaneous Bacterial Peritonitis",
+   "subtopic": "A Larger Belly and Day-Night Reversal on the Tenth Hospital Day in a Man Taking Diuretics for Ascites",
    "tags": [
     "cirrhosis",
     "ascites",
-    "SBP",
-    "paracentesis"
+    "empiric-antibiotics",
+    "albumin"
    ],
    "source": "KMLE 2026 / Claude Routine",
-   "confidence": "high",
+   "confidence": "medium",
    "date": "2026-07-08",
    "path": "content/kmle/2026/kmle-2026-0070.md",
-   "snippet": "58세 간경변 남성이 복부팽만과 발열, 미만성 복통으로 왔다. 이뇨제로 조절되던 복수가 있었다. 체온 38.4 ℃이고 복부에 경한 미만성 압통이 있다. 다음 중 진단을 위해 가장 먼저 시행할 것은? A. 진단적 복수천자와 복수 다형핵중구 수 측정 B. 복부 CT 후 경과관찰 C. 천자 없이 경험적 항생제만 투여하고 관찰 D. 이뇨제 증량 E. 대장내시경 간경변 복수 환자의 발열·복통은 자발세균복막염(SBP)을 의심한다. 진단적",
-   "text": "Gastroenterology Spontaneous Bacterial Peritonitis cirrhosis ascites SBP paracentesis KMLE 2026 / Claude Routine 58세 간경변 남성이 복부팽만과 발열, 미만성 복통으로 왔다. 이뇨제로 조절되던 복수가 있었다. 체온 38.4 ℃이고 복부에 경한 미만성 압통이 있다. 다음 중 진단을 위해 가장 먼저 시행할 것은? A. 진단적 복수천자와 복수 다형핵중구 수 측정 B. 복부 CT 후 경과관찰 C. 천자 없이 경험적 항생제만 투여하고 관찰 D. 이뇨제 증량 E. 대장내시경 간경변 복수 환자의 발열·복통은 자발세균복막염(SBP)을 의심한다. 진단적 복수천자로 다형핵중구 ≥250/mm³를 확인하는 것이 우선이며, 확인 즉시 3세대 세팔로스포린을 시작한다."
+   "snippet": "59세 남자가 폐렴으로 입원한 지 열흘째 배가 더 불러오고 낮밤이 바뀌었다. C형간염 간경변으로 복수가 있어 이뇨제를 먹어 왔다. 폐렴은 피페라실린/타조박탐을 7일 맞고 좋아져 이틀 전에 끝냈다. 두 달 전 요로감염 때 소변에서 세프트리악손에 내성인 대장균이 자랐다. 날짜를 틀리게 말하고, 배 전체에 가벼운 압통이 있으나 반발통은 없다. 대변 색은 평소와 같다. 이뇨제를 끊고 복수를 뽑아 배양을 보냈으며 결과는 아직 나오지 않",
+   "text": "Gastroenterology A Larger Belly and Day-Night Reversal on the Tenth Hospital Day in a Man Taking Diuretics for Ascites cirrhosis ascites empiric-antibiotics albumin KMLE 2026 / Claude Routine 59세 남자가 폐렴으로 입원한 지 열흘째 배가 더 불러오고 낮밤이 바뀌었다. C형간염 간경변으로 복수가 있어 이뇨제를 먹어 왔다. 폐렴은 피페라실린/타조박탐을 7일 맞고 좋아져 이틀 전에 끝냈다. 두 달 전 요로감염 때 소변에서 세프트리악손에 내성인 대장균이 자랐다. 날짜를 틀리게 말하고, 배 전체에 가벼운 압통이 있으나 반발통은 없다. 대변 색은 평소와 같다. 이뇨제를 끊고 복수를 뽑아 배양을 보냈으며 결과는 아직 나오지 않았다. 활력징후와 검사 결과는 자료와 같다. 정맥으로 투여할 치료로 가장 적절한 것은? A. 세포탁심+알부민 B. 피페라실린/타조박탐+알부민 C. 메로페넴+알부민 D. 메로페넴+생리식염수 E. 테를리프레신+알부민 복수 호중구가 약 560/μL(780 × 72 %)로 250/μL 이상이므로 배양 결과 전에 자발세균복막염으로 치료한다. 입원 중 발생, 직전의 피페라실린/타조박탐, 세프트리악손 내성 대장균 병력은 다제내성균 위험을 뜻해 메로페넴을 고르고, 크레아티닌 1.9 · 빌리루빈 4.8은 신손상 고위험이므로 알부민을 함께 준다."
   },
   {
    "id": "kmle-2026-0069",
@@ -103619,21 +103606,21 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-08",
-   "hash": "90e1c019",
+   "hash": "7fa73912",
    "topic": "Cardiology",
-   "subtopic": "Heart Failure GDMT (HFrEF)",
+   "subtopic": "Breathlessness on Brisk Walking and Recent Lightheadedness after a Dose Increase in a Man in His Late Sixties",
    "tags": [
+    "heart-failure",
     "HFrEF",
-    "GDMT",
-    "ARNI",
-    "mortality"
+    "SGLT2-inhibitor",
+    "hyperkalemia"
    ],
    "source": "KMLE 2026 / Claude Routine",
    "confidence": "high",
    "date": "2026-07-08",
    "path": "content/kmle/2026/kmle-2026-0067.md",
-   "snippet": "62세 남성이 수개월간 악화된 운동 시 호흡곤란과 하지부종으로 왔다. 심초음파에서 좌심실 구혈률 28%로 측정되었다. 현재 증상 조절을 위해 루프이뇨제만 복용 중이다. 다음 중 이 환자의 장기 사망률을 낮추는 것으로 입증된 약물은? A. 디곡신 B. 안지오텐신수용체 네프릴리신억제제(ARNI) C. 암로디핀 D. 루프이뇨제 증량 E. 아스피린 구혈률 감소 심부전(HFrEF)의 사망률 감소 4대 축은 ARNI/ACEi, 베타차단제",
-   "text": "Cardiology Heart Failure GDMT (HFrEF) HFrEF GDMT ARNI mortality KMLE 2026 / Claude Routine 62세 남성이 수개월간 악화된 운동 시 호흡곤란과 하지부종으로 왔다. 심초음파에서 좌심실 구혈률 28%로 측정되었다. 현재 증상 조절을 위해 루프이뇨제만 복용 중이다. 다음 중 이 환자의 장기 사망률을 낮추는 것으로 입증된 약물은? A. 디곡신 B. 안지오텐신수용체 네프릴리신억제제(ARNI) C. 암로디핀 D. 루프이뇨제 증량 E. 아스피린 구혈률 감소 심부전(HFrEF)의 사망률 감소 4대 축은 ARNI/ACEi, 베타차단제, MRA, SGLT2i이다. 보기 중 사망률 개선이 입증된 것은 ARNI이다."
+   "snippet": "67세 남자가 외래에 왔다. 1년 전 심근경색 뒤로 심부전 약을 먹고 있으며, 집안일은 괜찮지만 빨리 걸으면 숨이 찬다. 라미프릴 5 mg, 비소프롤롤 5 mg, 푸로세미드 20 mg을 매일 먹는다. 두 달 전 라미프릴을 10 mg으로 늘렸다가 일어설 때 어지러워 2주 만에 되돌렸고, 지금은 어지럽지 않다. 당뇨병은 없다. 목정맥은 늘어나 있지 않고 폐 소리는 깨끗하며 다리도 붓지 않았다. 심초음파에서 좌심실 박출률은 28 %",
+   "text": "Cardiology Breathlessness on Brisk Walking and Recent Lightheadedness after a Dose Increase in a Man in His Late Sixties heart-failure HFrEF SGLT2-inhibitor hyperkalemia KMLE 2026 / Claude Routine 67세 남자가 외래에 왔다. 1년 전 심근경색 뒤로 심부전 약을 먹고 있으며, 집안일은 괜찮지만 빨리 걸으면 숨이 찬다. 라미프릴 5 mg, 비소프롤롤 5 mg, 푸로세미드 20 mg을 매일 먹는다. 두 달 전 라미프릴을 10 mg으로 늘렸다가 일어설 때 어지러워 2주 만에 되돌렸고, 지금은 어지럽지 않다. 당뇨병은 없다. 목정맥은 늘어나 있지 않고 폐 소리는 깨끗하며 다리도 붓지 않았다. 심초음파에서 좌심실 박출률은 28 %이다. 심부전 입원과 사망을 줄이기 위해 지금 할 약물 조정으로 가장 적절한 것은? A. 스피로놀락톤 추가 B. 사쿠비트릴·발사르탄으로 교체 C. 다파글리플로진 추가 D. 비소프롤롤 증량 E. 하이드랄라진·질산염 추가 박출률이 28 %인 심부전에서 네 기둥 약 가운데 스피로놀락톤 계열과 SGLT2 억제제가 빠져 있다. 칼륨이 5.4라 스피로놀락톤은 지금 어렵고, 혈압 98/62와 맥박 54는 교체와 증량을 막는다. SGLT2 억제제는 혈압을 조금만 낮추고 칼륨을 올리지 않으며 당뇨병이 없어도 효과가 있다."
   },
   {
    "id": "kmle-2026-0066",
@@ -104267,7 +104254,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "fb01d661",
+   "hash": "b1f81f59",
    "topic": "Rheumatology",
    "subtopic": "Giant Cell Arteritis",
    "tags": [
@@ -104279,15 +104266,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0065.md",
-   "snippet": "70세 여성이 새로 발생한 편측 측두부 두통과 두피 압통, 턱 파행(jaw claudication), 일시적 시야흐림을 호소한다. 적혈구침강속도(ESR)가 현저히 상승했다. 다음 중 실명을 막기 위해 가장 먼저 해야 할 것은? A. 즉시 고용량 글루코코르티코이드를 시작하고 이후 측두동맥 생검 B. 생검 결과를 기다린 뒤 치료 시작 C. 편두통약 처방 D. 항응고제 투여 E. 경과관찰 고령에서 측두부 두통·두피 압통·턱 파행·시",
-   "text": "Rheumatology Giant Cell Arteritis giant cell arteritis jaw claudication high-dose steroid KMLE 2026 / Claude Routine 70세 여성이 새로 발생한 편측 측두부 두통과 두피 압통, 턱 파행(jaw claudication), 일시적 시야흐림을 호소한다. 적혈구침강속도(ESR)가 현저히 상승했다. 다음 중 실명을 막기 위해 가장 먼저 해야 할 것은? A. 즉시 고용량 글루코코르티코이드를 시작하고 이후 측두동맥 생검 B. 생검 결과를 기다린 뒤 치료 시작 C. 편두통약 처방 D. 항응고제 투여 E. 경과관찰 고령에서 측두부 두통·두피 압통·턱 파행·시각증상과 ESR 상승은 거대세포동맥염을 시사한다. 허혈성 시신경병증에 의한 실명 위험이 크므로 생검 전이라도 즉시 고용량 스테로이드를 시작하고, 이후 측두동맥 생검으로 확인한다."
+   "snippet": "70세 여성이 새로 발생한 편측 측두부 두통과 두피 압통, 턱 파행(jaw claudication), 일시적 시야흐림을 호소한다. 적혈구침강속도(ESR)가 현저히 상승했다. 다음 중 실명을 막기 위해 가장 먼저 해야 할 것은? A. 항응고제 투여 B. 즉시 고용량 글루코코르티코이드를 시작하고 이후 측두동맥 생검 C. 편두통약 처방 D. 경과관찰 E. 생검 결과를 기다린 뒤 치료 시작 고령에서 측두부 두통·두피 압통·턱 파행·시",
+   "text": "Rheumatology Giant Cell Arteritis giant cell arteritis jaw claudication high-dose steroid KMLE 2026 / Claude Routine 70세 여성이 새로 발생한 편측 측두부 두통과 두피 압통, 턱 파행(jaw claudication), 일시적 시야흐림을 호소한다. 적혈구침강속도(ESR)가 현저히 상승했다. 다음 중 실명을 막기 위해 가장 먼저 해야 할 것은? A. 항응고제 투여 B. 즉시 고용량 글루코코르티코이드를 시작하고 이후 측두동맥 생검 C. 편두통약 처방 D. 경과관찰 E. 생검 결과를 기다린 뒤 치료 시작 고령에서 측두부 두통·두피 압통·턱 파행·시각증상과 ESR 상승은 거대세포동맥염을 시사한다. 허혈성 시신경병증에 의한 실명 위험이 크므로 생검 전이라도 즉시 고용량 스테로이드를 시작하고, 이후 측두동맥 생검으로 확인한다."
   },
   {
    "id": "kmle-2026-0064",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "d9f4ea79",
+   "hash": "3c14b525",
    "topic": "Rheumatology",
    "subtopic": "Rheumatoid Arthritis",
    "tags": [
@@ -104299,15 +104286,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0064.md",
-   "snippet": "45세 여성이 6주 이상 지속되는 대칭성 다발성 소관절(손목·MCP·PIP) 통증과 1시간 이상의 아침경직을 호소한다. 류마티스인자와 항CCP 항체가 양성이다. 다음 중 가장 가능성이 높은 진단은? A. 류마티스관절염 B. 골관절염 C. 통풍 D. 전신홍반루푸스 E. 반응성관절염 대칭성 소관절(MCP·PIP·손목) 침범, 1시간 이상의 아침경직, 항CCP·RF 양성은 류마티스관절염의 특징이다. DIP 침범과 이형성결절이 특징인",
-   "text": "Rheumatology Rheumatoid Arthritis rheumatoid arthritis anti-CCP morning stiffness KMLE 2026 / Claude Routine 45세 여성이 6주 이상 지속되는 대칭성 다발성 소관절(손목·MCP·PIP) 통증과 1시간 이상의 아침경직을 호소한다. 류마티스인자와 항CCP 항체가 양성이다. 다음 중 가장 가능성이 높은 진단은? A. 류마티스관절염 B. 골관절염 C. 통풍 D. 전신홍반루푸스 E. 반응성관절염 대칭성 소관절(MCP·PIP·손목) 침범, 1시간 이상의 아침경직, 항CCP·RF 양성은 류마티스관절염의 특징이다. DIP 침범과 이형성결절이 특징인 골관절염과 감별된다. 조기에 DMARD(메토트렉세이트)를 시작해 관절파괴를 막는다."
+   "snippet": "45세 여성이 6주 이상 지속되는 대칭성 다발성 소관절(손목·MCP·PIP) 통증과 1시간 이상의 아침경직을 호소한다. 류마티스인자와 항CCP 항체가 양성이다. 다음 중 가장 가능성이 높은 진단은? A. 반응성관절염 B. 전신홍반루푸스 C. 통풍 D. 류마티스관절염 E. 골관절염 대칭성 소관절(MCP·PIP·손목) 침범, 1시간 이상의 아침경직, 항CCP·RF 양성은 류마티스관절염의 특징이다. DIP 침범과 이형성결절이 특징인",
+   "text": "Rheumatology Rheumatoid Arthritis rheumatoid arthritis anti-CCP morning stiffness KMLE 2026 / Claude Routine 45세 여성이 6주 이상 지속되는 대칭성 다발성 소관절(손목·MCP·PIP) 통증과 1시간 이상의 아침경직을 호소한다. 류마티스인자와 항CCP 항체가 양성이다. 다음 중 가장 가능성이 높은 진단은? A. 반응성관절염 B. 전신홍반루푸스 C. 통풍 D. 류마티스관절염 E. 골관절염 대칭성 소관절(MCP·PIP·손목) 침범, 1시간 이상의 아침경직, 항CCP·RF 양성은 류마티스관절염의 특징이다. DIP 침범과 이형성결절이 특징인 골관절염과 감별된다. 조기에 DMARD(메토트렉세이트)를 시작해 관절파괴를 막는다."
   },
   {
    "id": "kmle-2026-0063",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "31173598",
+   "hash": "2ca96f2b",
    "topic": "Pulmonology",
    "subtopic": "Asthma",
    "tags": [
@@ -104319,15 +104306,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0063.md",
-   "snippet": "20세 여성이 밤에 악화되는 발작성 호흡곤란·천명·기침을 호소하며 알레르기 병력이 있다. 폐기능검사에서 기관지확장제 투여 후 FEV1이 15% 이상 가역적으로 호전된다. 다음 중 진단과 장기 조절의 핵심 약제로 옳은 것은? A. 천식 흡입 코르티코스테로이드 B. 만성폐쇄성폐질환 금연 C. 심부전 이뇨제 D. 폐렴 항생제 E. 성대기능장애 언어치료 야간에 악화되는 발작성 천명·기침, 알레르기 소인, 기관지확장제에 대한 가역적 기",
-   "text": "Pulmonology Asthma asthma reversible obstruction inhaled corticosteroid KMLE 2026 / Claude Routine 20세 여성이 밤에 악화되는 발작성 호흡곤란·천명·기침을 호소하며 알레르기 병력이 있다. 폐기능검사에서 기관지확장제 투여 후 FEV1이 15% 이상 가역적으로 호전된다. 다음 중 진단과 장기 조절의 핵심 약제로 옳은 것은? A. 천식 흡입 코르티코스테로이드 B. 만성폐쇄성폐질환 금연 C. 심부전 이뇨제 D. 폐렴 항생제 E. 성대기능장애 언어치료 야간에 악화되는 발작성 천명·기침, 알레르기 소인, 기관지확장제에 대한 가역적 기류폐쇄(FEV1 12% 이상이면서 200mL 이상 호전)는 천식을 시사한다. 장기 조절의 근간은 흡입 코르티코스테로이드이며, 급성 악화는 속효성 베타작용제·전신 스테로이드·산소로 치료한다."
+   "snippet": "20세 여성이 밤에 악화되는 발작성 호흡곤란·천명·기침을 호소하며 알레르기 병력이 있다. 폐기능검사에서 기관지확장제 투여 후 FEV1이 15% 이상 가역적으로 호전된다. 다음 중 진단과 장기 조절의 핵심 약제로 옳은 것은? A. 천식 흡입 코르티코스테로이드 B. 폐렴 항생제 C. 만성폐쇄성폐질환 금연 D. 심부전 이뇨제 E. 성대기능장애 언어치료 야간에 악화되는 발작성 천명·기침, 알레르기 소인, 기관지확장제에 대한 가역적 기",
+   "text": "Pulmonology Asthma asthma reversible obstruction inhaled corticosteroid KMLE 2026 / Claude Routine 20세 여성이 밤에 악화되는 발작성 호흡곤란·천명·기침을 호소하며 알레르기 병력이 있다. 폐기능검사에서 기관지확장제 투여 후 FEV1이 15% 이상 가역적으로 호전된다. 다음 중 진단과 장기 조절의 핵심 약제로 옳은 것은? A. 천식 흡입 코르티코스테로이드 B. 폐렴 항생제 C. 만성폐쇄성폐질환 금연 D. 심부전 이뇨제 E. 성대기능장애 언어치료 야간에 악화되는 발작성 천명·기침, 알레르기 소인, 기관지확장제에 대한 가역적 기류폐쇄(FEV1 12% 이상이면서 200mL 이상 호전)는 천식을 시사한다. 장기 조절의 근간은 흡입 코르티코스테로이드이며, 급성 악화는 속효성 베타작용제·전신 스테로이드·산소로 치료한다."
   },
   {
    "id": "kmle-2026-0062",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "fb0e492a",
+   "hash": "511ad595",
    "topic": "Pulmonology",
    "subtopic": "Pulmonary Embolism",
    "tags": [
@@ -104339,15 +104326,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0062.md",
-   "snippet": "60세 여성이 무릎수술을 받은 뒤 갑작스러운 호흡곤란과 흉막성 흉통, 빈호흡·빈맥, 산소포화도 저하를 보인다. 심전도는 동성빈맥이고 한쪽 다리 부종이 있다. 혈역학이 안정적일 때 확진을 위한 검사로 가장 적절한 것은? A. CT 폐동맥조영술 B. 흉부 단순촬영만 C. D dimer만으로 확진 D. 관상동맥조영술 E. 폐기능검사 수술·부동이라는 위험인자에 갑작스러운 호흡곤란·흉막성 흉통·저산소증이 동반되면 폐색전증을 의심한다. ",
-   "text": "Pulmonology Pulmonary Embolism pulmonary embolism CT pulmonary angiography anticoagulation KMLE 2026 / Claude Routine 60세 여성이 무릎수술을 받은 뒤 갑작스러운 호흡곤란과 흉막성 흉통, 빈호흡·빈맥, 산소포화도 저하를 보인다. 심전도는 동성빈맥이고 한쪽 다리 부종이 있다. 혈역학이 안정적일 때 확진을 위한 검사로 가장 적절한 것은? A. CT 폐동맥조영술 B. 흉부 단순촬영만 C. D dimer만으로 확진 D. 관상동맥조영술 E. 폐기능검사 수술·부동이라는 위험인자에 갑작스러운 호흡곤란·흉막성 흉통·저산소증이 동반되면 폐색전증을 의심한다. 혈역학이 안정적이면 CT 폐동맥조영술이 확진의 표준이다. D dimer는 저위험군 배제에 쓰이며, 신부전 등에서는 환기관류스캔을 고려한다. 항응고가 치료의 근간이다."
+   "snippet": "60세 여성이 무릎수술을 받은 뒤 갑작스러운 호흡곤란과 흉막성 흉통, 빈호흡·빈맥, 산소포화도 저하를 보인다. 심전도는 동성빈맥이고 한쪽 다리 부종이 있다. 혈역학이 안정적일 때 확진을 위한 검사로 가장 적절한 것은? A. 흉부 단순촬영만 B. CT 폐동맥조영술 C. D dimer만으로 확진 D. 관상동맥조영술 E. 폐기능검사 수술·부동이라는 위험인자에 갑작스러운 호흡곤란·흉막성 흉통·저산소증이 동반되면 폐색전증을 의심한다. ",
+   "text": "Pulmonology Pulmonary Embolism pulmonary embolism CT pulmonary angiography anticoagulation KMLE 2026 / Claude Routine 60세 여성이 무릎수술을 받은 뒤 갑작스러운 호흡곤란과 흉막성 흉통, 빈호흡·빈맥, 산소포화도 저하를 보인다. 심전도는 동성빈맥이고 한쪽 다리 부종이 있다. 혈역학이 안정적일 때 확진을 위한 검사로 가장 적절한 것은? A. 흉부 단순촬영만 B. CT 폐동맥조영술 C. D dimer만으로 확진 D. 관상동맥조영술 E. 폐기능검사 수술·부동이라는 위험인자에 갑작스러운 호흡곤란·흉막성 흉통·저산소증이 동반되면 폐색전증을 의심한다. 혈역학이 안정적이면 CT 폐동맥조영술이 확진의 표준이다. D dimer는 저위험군 배제에 쓰이며, 신부전 등에서는 환기관류스캔을 고려한다. 항응고가 치료의 근간이다."
   },
   {
    "id": "kmle-2026-0061",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "482356f8",
+   "hash": "a0633457",
    "topic": "Psychiatry",
    "subtopic": "Bipolar I Mania",
    "tags": [
@@ -104359,35 +104346,36 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0061.md",
-   "snippet": "24세 남성이 1주간 수면욕구 감소, 과대사고, 다변, 무분별한 소비와 성적 문란, 과민한 기분을 보이며 일상 기능에 장애가 생겼다. 정신병적 증상이나 물질사용은 없다. 다음 중 가장 가능성이 높은 진단은? A. 제1형 양극성장애 조증삽화 B. 주요우울장애 C. 조현병 D. 순환성장애 E. 범불안장애 1주 이상 지속되는 고양되거나 과민한 기분에 수면감소·과대성·다변·목표지향활동 증가·위험한 쾌락추구가 동반되어 기능장애가 있으면",
-   "text": "Psychiatry Bipolar I Mania bipolar disorder manic episode mood stabilizer KMLE 2026 / Claude Routine 24세 남성이 1주간 수면욕구 감소, 과대사고, 다변, 무분별한 소비와 성적 문란, 과민한 기분을 보이며 일상 기능에 장애가 생겼다. 정신병적 증상이나 물질사용은 없다. 다음 중 가장 가능성이 높은 진단은? A. 제1형 양극성장애 조증삽화 B. 주요우울장애 C. 조현병 D. 순환성장애 E. 범불안장애 1주 이상 지속되는 고양되거나 과민한 기분에 수면감소·과대성·다변·목표지향활동 증가·위험한 쾌락추구가 동반되어 기능장애가 있으면 조증삽화이며, 이는 제1형 양극성장애를 진단하게 한다. 기분안정제(리튬·발프로에이트)나 비정형 항정신병약으로 치료한다."
+   "snippet": "24세 남성이 1주간 수면욕구 감소, 과대사고, 다변, 무분별한 소비와 성적 문란, 과민한 기분을 보이며 일상 기능에 장애가 생겼다. 정신병적 증상이나 물질사용은 없다. 다음 중 가장 가능성이 높은 진단은? A. 조현병 B. 순환성장애 C. 주요우울장애 D. 범불안장애 E. 제1형 양극성장애 조증삽화 1주 이상 지속되는 고양되거나 과민한 기분에 수면감소·과대성·다변·목표지향활동 증가·위험한 쾌락추구가 동반되어 기능장애가 있으면",
+   "text": "Psychiatry Bipolar I Mania bipolar disorder manic episode mood stabilizer KMLE 2026 / Claude Routine 24세 남성이 1주간 수면욕구 감소, 과대사고, 다변, 무분별한 소비와 성적 문란, 과민한 기분을 보이며 일상 기능에 장애가 생겼다. 정신병적 증상이나 물질사용은 없다. 다음 중 가장 가능성이 높은 진단은? A. 조현병 B. 순환성장애 C. 주요우울장애 D. 범불안장애 E. 제1형 양극성장애 조증삽화 1주 이상 지속되는 고양되거나 과민한 기분에 수면감소·과대성·다변·목표지향활동 증가·위험한 쾌락추구가 동반되어 기능장애가 있으면 조증삽화이며, 이는 제1형 양극성장애를 진단하게 한다. 기분안정제(리튬·발프로에이트)나 비정형 항정신병약으로 치료한다."
   },
   {
    "id": "kmle-2026-0060",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "74c8cf00",
+   "hash": "a3d040e6",
    "topic": "Psychiatry",
-   "subtopic": "Serotonin Syndrome",
+   "subtopic": "Jerking Feet, Drenching Sweat and Rising Temperature after Cough Medicine in a Woman Taking an Antidepressant",
    "tags": [
-    "serotonin syndrome",
-    "clonus",
-    "hyperreflexia"
+    "serotonin-syndrome",
+    "hyperthermia",
+    "neuromuscular-paralysis",
+    "clonus"
    ],
    "source": "KMLE 2026 / Claude Routine",
-   "confidence": "high",
+   "confidence": "medium",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0060.md",
-   "snippet": "25세 여성이 SSRI를 복용하던 중 트라마돌을 추가한 뒤 수 시간 만에 초조, 발한, 고열, 빈맥과 함께 하지에 우세한 간대성근경련(clonus)과 반사항진을 보인다. 다음 중 가장 가능성이 높은 진단은? A. 세로토닌증후군 B. 신경이완제 악성증후군 C. 악성 고열 D. 항콜린성 섬망 E. 갑상선폭풍 세로토닌 작용제(SSRI와 트라마돌)를 병용한 뒤 수 시간 내에 신경근 항진(clonus·반사항진, 하지 우세), 자율신경 ",
-   "text": "Psychiatry Serotonin Syndrome serotonin syndrome clonus hyperreflexia KMLE 2026 / Claude Routine 25세 여성이 SSRI를 복용하던 중 트라마돌을 추가한 뒤 수 시간 만에 초조, 발한, 고열, 빈맥과 함께 하지에 우세한 간대성근경련(clonus)과 반사항진을 보인다. 다음 중 가장 가능성이 높은 진단은? A. 세로토닌증후군 B. 신경이완제 악성증후군 C. 악성 고열 D. 항콜린성 섬망 E. 갑상선폭풍 세로토닌 작용제(SSRI와 트라마돌)를 병용한 뒤 수 시간 내에 신경근 항진(clonus·반사항진, 하지 우세), 자율신경 항진, 정신상태 변화가 나타나면 세로토닌증후군이다. 서서히 진행하며 강직·서반사를 보이는 NMS와 감별된다. 원인약 중단과 지지치료가 기본이고 중증은 시프로헵타딘을 쓴다."
+   "snippet": "28세 여자가 응급실에서 두 시간째 치료받고 있다. 에스시탈로프람을 먹던 중 어제저녁 덱스트로메토르판이 든 기침약을 한꺼번에 여러 봉지 먹었고, 몇 시간 뒤부터 안절부절못하고 설사를 했다. 항정신병약이나 흡입마취제를 쓴 적은 없다. 약을 모두 끊고 수액과 로라제팜을 거듭 주고 얼음팩과 분무로 식혔으나, 39.8 ℃였던 체온이 계속 오른다. 부르면 신음만 한다. 온몸이 땀에 젖고 눈동자가 크며 장음이 매우 활발하다. 발목을 위로",
+   "text": "Psychiatry Jerking Feet, Drenching Sweat and Rising Temperature after Cough Medicine in a Woman Taking an Antidepressant serotonin-syndrome hyperthermia neuromuscular-paralysis clonus KMLE 2026 / Claude Routine 28세 여자가 응급실에서 두 시간째 치료받고 있다. 에스시탈로프람을 먹던 중 어제저녁 덱스트로메토르판이 든 기침약을 한꺼번에 여러 봉지 먹었고, 몇 시간 뒤부터 안절부절못하고 설사를 했다. 항정신병약이나 흡입마취제를 쓴 적은 없다. 약을 모두 끊고 수액과 로라제팜을 거듭 주고 얼음팩과 분무로 식혔으나, 39.8 ℃였던 체온이 계속 오른다. 부르면 신음만 한다. 온몸이 땀에 젖고 눈동자가 크며 장음이 매우 활발하다. 발목을 위로 젖히면 발이 계속 까딱거리고, 다리에서 몸통까지 뻣뻣해져 숨이 얕다. 다음 치료로 가장 적절한 것은? A. 사이프로헵타딘 위관 투여 B. 단트롤렌 정맥 투여 C. 브로모크립틴 위관 투여 D. 기관삽관 후 로쿠로늄 투여 E. 아세트아미노펜 정맥 투여 세로토닌 재흡수 억제제에 덱스트로메토르판을 더한 뒤 몇 시간 만에 생긴 발목 간대경련, 산동, 발한, 장음 항진은 세로토닌증후군이다. 벤조디아제핀과 외부 냉각에도 체온이 41.6 ℃까지 오르고 크레아틴키나아제와 젖산이 높으므로, 열을 만드는 근육을 멈춰야 한다. 기관삽관 뒤 비탈분극 근이완제인 로쿠로늄을 쓴다."
   },
   {
    "id": "kmle-2026-0059",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "4979e278",
+   "hash": "984e089a",
    "topic": "Pediatrics",
    "subtopic": "Pyloric Stenosis",
    "tags": [
@@ -104399,15 +104387,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0059.md",
-   "snippet": "생후 4주 된 남아가 수유 직후 점점 심해지는 비담즙성 분출성 구토를 보인다. 우상복부에서 올리브 모양의 종괴가 만져지고, 혈액검사에서 저염소성 저칼륨성 대사성 알칼리증이 확인된다. 다음 중 가장 가능성이 높은 진단은? A. 비대성 유문협착 B. 장중첩증 C. 선천성 거대결장 D. 위식도역류 E. 십이지장폐쇄 생후 3~6주 남아의 비담즙성 분출성 구토, 촉지되는 올리브 모양 종괴, 저염소성 저칼륨성 대사성 알칼리증은 비대성 유",
-   "text": "Pediatrics Pyloric Stenosis pyloric stenosis projectile vomiting metabolic alkalosis KMLE 2026 / Claude Routine 생후 4주 된 남아가 수유 직후 점점 심해지는 비담즙성 분출성 구토를 보인다. 우상복부에서 올리브 모양의 종괴가 만져지고, 혈액검사에서 저염소성 저칼륨성 대사성 알칼리증이 확인된다. 다음 중 가장 가능성이 높은 진단은? A. 비대성 유문협착 B. 장중첩증 C. 선천성 거대결장 D. 위식도역류 E. 십이지장폐쇄 생후 3~6주 남아의 비담즙성 분출성 구토, 촉지되는 올리브 모양 종괴, 저염소성 저칼륨성 대사성 알칼리증은 비대성 유문협착의 특징이다. 초음파로 확진하며, 먼저 수액·전해질을 교정한 뒤 유문근절개술(Ramstedt)을 시행한다."
+   "snippet": "생후 4주 된 남아가 수유 직후 점점 심해지는 비담즙성 분출성 구토를 보인다. 우상복부에서 올리브 모양의 종괴가 만져지고, 혈액검사에서 저염소성 저칼륨성 대사성 알칼리증이 확인된다. 다음 중 가장 가능성이 높은 진단은? A. 선천성 거대결장 B. 장중첩증 C. 비대성 유문협착 D. 위식도역류 E. 십이지장폐쇄 생후 3~6주 남아의 비담즙성 분출성 구토, 촉지되는 올리브 모양 종괴, 저염소성 저칼륨성 대사성 알칼리증은 비대성 유",
+   "text": "Pediatrics Pyloric Stenosis pyloric stenosis projectile vomiting metabolic alkalosis KMLE 2026 / Claude Routine 생후 4주 된 남아가 수유 직후 점점 심해지는 비담즙성 분출성 구토를 보인다. 우상복부에서 올리브 모양의 종괴가 만져지고, 혈액검사에서 저염소성 저칼륨성 대사성 알칼리증이 확인된다. 다음 중 가장 가능성이 높은 진단은? A. 선천성 거대결장 B. 장중첩증 C. 비대성 유문협착 D. 위식도역류 E. 십이지장폐쇄 생후 3~6주 남아의 비담즙성 분출성 구토, 촉지되는 올리브 모양 종괴, 저염소성 저칼륨성 대사성 알칼리증은 비대성 유문협착의 특징이다. 초음파로 확진하며, 먼저 수액·전해질을 교정한 뒤 유문근절개술(Ramstedt)을 시행한다."
   },
   {
    "id": "kmle-2026-0058",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "f361d516",
+   "hash": "d114dd43",
    "topic": "Pediatrics",
    "subtopic": "Epiglottitis",
    "tags": [
@@ -104419,15 +104407,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0058.md",
-   "snippet": "4세 소아가 갑자기 고열과 함께 삼킴곤란, 침흘림을 보이며 앞으로 숙여 앉는 자세(tripod)를 취하고 흡기 협착음과 먹먹한 목소리가 있다. 기침은 거의 없다. 다음 중 가장 우선되어야 할 처치는? A. 조절된 환경(수술실)에서의 기도 확보와 자극 최소화 B. 즉시 설압자로 인두 검진 C. 경구 항생제 처방 후 귀가 D. 기관지확장제 흡입 E. 요추천자 급성 발열·연하통·침흘림·tripod 자세·먹먹한 목소리는 급성 후두덮개",
-   "text": "Pediatrics Epiglottitis epiglottitis tripod position airway KMLE 2026 / Claude Routine 4세 소아가 갑자기 고열과 함께 삼킴곤란, 침흘림을 보이며 앞으로 숙여 앉는 자세(tripod)를 취하고 흡기 협착음과 먹먹한 목소리가 있다. 기침은 거의 없다. 다음 중 가장 우선되어야 할 처치는? A. 조절된 환경(수술실)에서의 기도 확보와 자극 최소화 B. 즉시 설압자로 인두 검진 C. 경구 항생제 처방 후 귀가 D. 기관지확장제 흡입 E. 요추천자 급성 발열·연하통·침흘림·tripod 자세·먹먹한 목소리는 급성 후두덮개염(Hib 등)을 시사한다. 완전 기도폐쇄 위험이 있으므로 아이를 자극하지 말고 조절된 환경(수술실)에서 기도를 확보하는 것이 최우선이다. 인두를 설압자로 검진하거나 눕히면 폐쇄를 유발할 수 있다."
+   "snippet": "4세 소아가 갑자기 고열과 함께 삼킴곤란, 침흘림을 보이며 앞으로 숙여 앉는 자세(tripod)를 취하고 흡기 협착음과 먹먹한 목소리가 있다. 기침은 거의 없다. 다음 중 가장 우선되어야 할 처치는? A. 즉시 설압자로 인두 검진 B. 요추천자 C. 조절된 환경(수술실)에서의 기도 확보와 자극 최소화 D. 기관지확장제 흡입 E. 경구 항생제 처방 후 귀가 급성 발열·연하통·침흘림·tripod 자세·먹먹한 목소리는 급성 후두덮개",
+   "text": "Pediatrics Epiglottitis epiglottitis tripod position airway KMLE 2026 / Claude Routine 4세 소아가 갑자기 고열과 함께 삼킴곤란, 침흘림을 보이며 앞으로 숙여 앉는 자세(tripod)를 취하고 흡기 협착음과 먹먹한 목소리가 있다. 기침은 거의 없다. 다음 중 가장 우선되어야 할 처치는? A. 즉시 설압자로 인두 검진 B. 요추천자 C. 조절된 환경(수술실)에서의 기도 확보와 자극 최소화 D. 기관지확장제 흡입 E. 경구 항생제 처방 후 귀가 급성 발열·연하통·침흘림·tripod 자세·먹먹한 목소리는 급성 후두덮개염(Hib 등)을 시사한다. 완전 기도폐쇄 위험이 있으므로 아이를 자극하지 말고 조절된 환경(수술실)에서 기도를 확보하는 것이 최우선이다. 인두를 설압자로 검진하거나 눕히면 폐쇄를 유발할 수 있다."
   },
   {
    "id": "kmle-2026-0057",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "8c564ae3",
+   "hash": "2dca9f69",
    "topic": "Orthopedics",
    "subtopic": "Cauda Equina Syndrome",
    "tags": [
@@ -104439,15 +104427,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0057.md",
-   "snippet": "45세 남성이 심한 요통과 양측 하지 방사통에 더해 새로 발생한 요저류와 안장부위 감각저하, 항문괄약근 긴장도 저하를 보인다. 다음 중 가장 적절한 처치는? A. 응급 MRI 후 감압수술 B. 물리치료 후 외래 추적 C. 경구 진통제만 처방 D. 침상안정 6주 E. 스테로이드 관절강 내 주사 요통에 안장마취, 배뇨장애(요저류·실금), 괄약근 약화, 양측 좌골신경통이 동반되면 마미증후군이다. 응급 MRI로 거대 추간판탈출 등 압",
-   "text": "Orthopedics Cauda Equina Syndrome cauda equina urinary retention saddle anesthesia KMLE 2026 / Claude Routine 45세 남성이 심한 요통과 양측 하지 방사통에 더해 새로 발생한 요저류와 안장부위 감각저하, 항문괄약근 긴장도 저하를 보인다. 다음 중 가장 적절한 처치는? A. 응급 MRI 후 감압수술 B. 물리치료 후 외래 추적 C. 경구 진통제만 처방 D. 침상안정 6주 E. 스테로이드 관절강 내 주사 요통에 안장마취, 배뇨장애(요저류·실금), 괄약근 약화, 양측 좌골신경통이 동반되면 마미증후군이다. 응급 MRI로 거대 추간판탈출 등 압박을 확인한 뒤 조기 감압수술을 시행해야 영구 신경손상을 막을 수 있다."
+   "snippet": "45세 남성이 심한 요통과 양측 하지 방사통에 더해 새로 발생한 요저류와 안장부위 감각저하, 항문괄약근 긴장도 저하를 보인다. 다음 중 가장 적절한 처치는? A. 스테로이드 관절강 내 주사 B. 경구 진통제만 처방 C. 물리치료 후 외래 추적 D. 침상안정 6주 E. 응급 MRI 후 감압수술 요통에 안장마취, 배뇨장애(요저류·실금), 괄약근 약화, 양측 좌골신경통이 동반되면 마미증후군이다. 응급 MRI로 거대 추간판탈출 등 압",
+   "text": "Orthopedics Cauda Equina Syndrome cauda equina urinary retention saddle anesthesia KMLE 2026 / Claude Routine 45세 남성이 심한 요통과 양측 하지 방사통에 더해 새로 발생한 요저류와 안장부위 감각저하, 항문괄약근 긴장도 저하를 보인다. 다음 중 가장 적절한 처치는? A. 스테로이드 관절강 내 주사 B. 경구 진통제만 처방 C. 물리치료 후 외래 추적 D. 침상안정 6주 E. 응급 MRI 후 감압수술 요통에 안장마취, 배뇨장애(요저류·실금), 괄약근 약화, 양측 좌골신경통이 동반되면 마미증후군이다. 응급 MRI로 거대 추간판탈출 등 압박을 확인한 뒤 조기 감압수술을 시행해야 영구 신경손상을 막을 수 있다."
   },
   {
    "id": "kmle-2026-0056",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "c12f0766",
+   "hash": "530a773b",
    "topic": "Orthopedics",
    "subtopic": "Scaphoid Fracture",
    "tags": [
@@ -104459,15 +104447,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0056.md",
-   "snippet": "22세 남성이 손을 짚고 넘어진 뒤 손목 요측의 통증을 호소한다. 해부학적 코담배갑(anatomical snuffbox)에 압통이 있으나 초기 손목 X선은 정상이다. 다음 중 가장 적절한 조치는? A. 무지수상 부목으로 고정한 뒤 재촬영 또는 MRI B. 즉시 퇴원시키고 경과관찰 C. 관절경 세척 D. 즉시 금속판 내고정 E. 온찜질만 시행 손을 짚고 넘어진 손상 후 snuffbox 압통은 초기 X선이 음성이어도 주상골 골절을",
-   "text": "Orthopedics Scaphoid Fracture scaphoid fracture snuffbox tenderness avascular necrosis KMLE 2026 / Claude Routine 22세 남성이 손을 짚고 넘어진 뒤 손목 요측의 통증을 호소한다. 해부학적 코담배갑(anatomical snuffbox)에 압통이 있으나 초기 손목 X선은 정상이다. 다음 중 가장 적절한 조치는? A. 무지수상 부목으로 고정한 뒤 재촬영 또는 MRI B. 즉시 퇴원시키고 경과관찰 C. 관절경 세척 D. 즉시 금속판 내고정 E. 온찜질만 시행 손을 짚고 넘어진 손상 후 snuffbox 압통은 초기 X선이 음성이어도 주상골 골절을 의심해야 한다. 근위 주상골은 역행성 혈류 특성상 무혈성괴사와 불유합 위험이 크므로, 부목으로 고정한 뒤 재촬영이나 MRI로 확인한다."
+   "snippet": "22세 남성이 손을 짚고 넘어진 뒤 손목 요측의 통증을 호소한다. 해부학적 코담배갑(anatomical snuffbox)에 압통이 있으나 초기 손목 X선은 정상이다. 다음 중 가장 적절한 조치는? A. 즉시 퇴원시키고 경과관찰 B. 무지수상 부목으로 고정한 뒤 재촬영 또는 MRI C. 온찜질만 시행 D. 관절경 세척 E. 즉시 금속판 내고정 손을 짚고 넘어진 손상 후 snuffbox 압통은 초기 X선이 음성이어도 주상골 골절을",
+   "text": "Orthopedics Scaphoid Fracture scaphoid fracture snuffbox tenderness avascular necrosis KMLE 2026 / Claude Routine 22세 남성이 손을 짚고 넘어진 뒤 손목 요측의 통증을 호소한다. 해부학적 코담배갑(anatomical snuffbox)에 압통이 있으나 초기 손목 X선은 정상이다. 다음 중 가장 적절한 조치는? A. 즉시 퇴원시키고 경과관찰 B. 무지수상 부목으로 고정한 뒤 재촬영 또는 MRI C. 온찜질만 시행 D. 관절경 세척 E. 즉시 금속판 내고정 손을 짚고 넘어진 손상 후 snuffbox 압통은 초기 X선이 음성이어도 주상골 골절을 의심해야 한다. 근위 주상골은 역행성 혈류 특성상 무혈성괴사와 불유합 위험이 크므로, 부목으로 고정한 뒤 재촬영이나 MRI로 확인한다."
   },
   {
    "id": "kmle-2026-0055",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "89ab4d3a",
+   "hash": "12314104",
    "topic": "Ophthalmology",
    "subtopic": "Diabetic Retinopathy",
    "tags": [
@@ -104479,35 +104467,36 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0055.md",
-   "snippet": "55세의 당뇨 15년 환자가 정기 안저검사에서 신생혈관, 유리체 출혈, 면화반을 보인다. 다음 중 실명을 막기 위한 표준 치료로 옳은 것은? A. 범망막 광응고술(필요 시 항VEGF 병용) B. 국소 스테로이드 점안 C. 백내장 수술 D. 경과관찰만 E. 각막이식 신생혈관을 동반한 증식성 당뇨망막병증은 유리체출혈과 견인망막박리로 실명 위험이 크다. 범망막 레이저 광응고술이 표준 치료이며, 황반부종이나 신생혈관에는 항VEGF를 ",
-   "text": "Ophthalmology Diabetic Retinopathy diabetic retinopathy neovascularization panretinal photocoagulation KMLE 2026 / Claude Routine 55세의 당뇨 15년 환자가 정기 안저검사에서 신생혈관, 유리체 출혈, 면화반을 보인다. 다음 중 실명을 막기 위한 표준 치료로 옳은 것은? A. 범망막 광응고술(필요 시 항VEGF 병용) B. 국소 스테로이드 점안 C. 백내장 수술 D. 경과관찰만 E. 각막이식 신생혈관을 동반한 증식성 당뇨망막병증은 유리체출혈과 견인망막박리로 실명 위험이 크다. 범망막 레이저 광응고술이 표준 치료이며, 황반부종이나 신생혈관에는 항VEGF를 병용한다. 혈당·혈압 조절과 정기 선별검사가 기본이다."
+   "snippet": "55세의 당뇨 15년 환자가 정기 안저검사에서 신생혈관, 유리체 출혈, 면화반을 보인다. 다음 중 실명을 막기 위한 표준 치료로 옳은 것은? A. 국소 스테로이드 점안 B. 각막이식 C. 경과관찰만 D. 범망막 광응고술(필요 시 항VEGF 병용) E. 백내장 수술 신생혈관을 동반한 증식성 당뇨망막병증은 유리체출혈과 견인망막박리로 실명 위험이 크다. 범망막 레이저 광응고술이 표준 치료이며, 황반부종이나 신생혈관에는 항VEGF를 ",
+   "text": "Ophthalmology Diabetic Retinopathy diabetic retinopathy neovascularization panretinal photocoagulation KMLE 2026 / Claude Routine 55세의 당뇨 15년 환자가 정기 안저검사에서 신생혈관, 유리체 출혈, 면화반을 보인다. 다음 중 실명을 막기 위한 표준 치료로 옳은 것은? A. 국소 스테로이드 점안 B. 각막이식 C. 경과관찰만 D. 범망막 광응고술(필요 시 항VEGF 병용) E. 백내장 수술 신생혈관을 동반한 증식성 당뇨망막병증은 유리체출혈과 견인망막박리로 실명 위험이 크다. 범망막 레이저 광응고술이 표준 치료이며, 황반부종이나 신생혈관에는 항VEGF를 병용한다. 혈당·혈압 조절과 정기 선별검사가 기본이다."
   },
   {
    "id": "kmle-2026-0054",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "4e2bc270",
+   "hash": "abc9606a",
    "topic": "Ophthalmology",
-   "subtopic": "Retinal Detachment",
+   "subtopic": "Flashes and Floaters for Five Days and a Dark Curtain Since This Morning in a Nearsighted Taxi Driver",
    "tags": [
-    "retinal detachment",
-    "floaters",
-    "flashes"
+    "retinal-detachment",
+    "macula-on",
+    "surgical-timing",
+    "myopia"
    ],
    "source": "KMLE 2026 / Claude Routine",
-   "confidence": "high",
+   "confidence": "medium",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0054.md",
-   "snippet": "60세의 고도근시 남성이 갑자기 날파리증(floaters)과 광시증(flashes)을 느낀 뒤 커튼이 내려오듯 시야가 가려진다고 호소한다. 안저검사에서 들려 올라온 회색의 망막이 보인다. 다음 중 가장 가능성이 높은 진단은? A. 열공성 망막박리 B. 유리체출혈 C. 중심망막정맥폐쇄 D. 시신경염 E. 나이관련황반변성 광시증·날파리증에 이은 커튼 모양 시야결손과 들뜬 회색 망막은 열공성 망막박리를 시사하며 고도근시와 노화가 위",
-   "text": "Ophthalmology Retinal Detachment retinal detachment floaters flashes KMLE 2026 / Claude Routine 60세의 고도근시 남성이 갑자기 날파리증(floaters)과 광시증(flashes)을 느낀 뒤 커튼이 내려오듯 시야가 가려진다고 호소한다. 안저검사에서 들려 올라온 회색의 망막이 보인다. 다음 중 가장 가능성이 높은 진단은? A. 열공성 망막박리 B. 유리체출혈 C. 중심망막정맥폐쇄 D. 시신경염 E. 나이관련황반변성 광시증·날파리증에 이은 커튼 모양 시야결손과 들뜬 회색 망막은 열공성 망막박리를 시사하며 고도근시와 노화가 위험인자이다. 황반 침범 전에 응급 수술(공막두르기·유리체절제·기체망막유착술)을 하는 것이 시력 예후를 좌우한다."
+   "snippet": "57세 남자 택시 기사가 오른쪽 눈의 코 쪽 아래가 커튼을 친 듯 보이지 않아 왔다. 닷새 전부터 같은 눈에 번쩍이는 빛과 떠다니는 검은 점이 생겼고, 가려 보이는 증상은 오늘 아침 시작되었다. 두 눈 모두 −8 디옵터 근시다. 교정시력은 양쪽 1.0이고 안압은 정상이다. 산동 안저검사에서 오른쪽 망막의 위 귀쪽에 말굽 모양으로 찢어진 구멍이 있고, 둘레 망막이 크게 부풀어 출렁이며 황반 가까이까지 들떠 있다. 유리체 출혈은 ",
+   "text": "Ophthalmology Flashes and Floaters for Five Days and a Dark Curtain Since This Morning in a Nearsighted Taxi Driver retinal-detachment macula-on surgical-timing myopia KMLE 2026 / Claude Routine 57세 남자 택시 기사가 오른쪽 눈의 코 쪽 아래가 커튼을 친 듯 보이지 않아 왔다. 닷새 전부터 같은 눈에 번쩍이는 빛과 떠다니는 검은 점이 생겼고, 가려 보이는 증상은 오늘 아침 시작되었다. 두 눈 모두 −8 디옵터 근시다. 교정시력은 양쪽 1.0이고 안압은 정상이다. 산동 안저검사에서 오른쪽 망막의 위 귀쪽에 말굽 모양으로 찢어진 구멍이 있고, 둘레 망막이 크게 부풀어 출렁이며 황반 가까이까지 들떠 있다. 유리체 출혈은 없다. 빛간섭단층촬영에서 중심오목은 제자리에 붙어 있다. 다음 처치로 가장 적절한 것은? A. 입원해 내일까지 망막 재유착 수술 B. 퇴원 후 일주일 뒤 망막 재유착 수술 C. 외래에서 구멍 둘레 레이저 광응고 D. 유리체내 항혈관내피성장인자 주사 E. 2주 뒤 산동 안저검사 재시행 번쩍임과 떠다니는 점 뒤에 시야가 가리고 찢어진 구멍 둘레로 망막이 들뜬 열공 망막박리다. 교정시력 1.0에 중심오목이 붙어 있어 아직 지킬 중심시력이 남아 있다. 위쪽에서 크게 부푼 박리가 황반 가까이 와 있어 빨리 번질 수 있으므로, 황반이 떨어지기 전에 입원해 하루 안팎으로 수술한다."
   },
   {
    "id": "kmle-2026-0053",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "cf728398",
+   "hash": "d72a51c7",
    "topic": "Obstetrics & Gynecology",
    "subtopic": "Placental Abruption",
    "tags": [
@@ -104519,35 +104508,35 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0053.md",
-   "snippet": "32세 임신 34주 임산부가 고혈압 병력이 있으며 갑작스러운 복통과 어두운 색의 질출혈로 왔다. 자궁은 단단하고 압통이 있으며(강직성 수축) 태아곤란 소견이 있다. 다음 중 가장 가능성이 높은 진단은? A. 태반조기박리 B. 전치태반 C. 자궁파열 D. 양수색전증 E. 자궁근종의 변성 고혈압을 위험인자로 하는 통증성 질출혈, 판자처럼 단단하고 압통 있는 자궁, 태아곤란은 태반조기박리를 시사한다. 무통성 출혈이 전형적인 전치태반",
-   "text": "Obstetrics & Gynecology Placental Abruption abruptio placentae painful bleeding rigid uterus KMLE 2026 / Claude Routine 32세 임신 34주 임산부가 고혈압 병력이 있으며 갑작스러운 복통과 어두운 색의 질출혈로 왔다. 자궁은 단단하고 압통이 있으며(강직성 수축) 태아곤란 소견이 있다. 다음 중 가장 가능성이 높은 진단은? A. 태반조기박리 B. 전치태반 C. 자궁파열 D. 양수색전증 E. 자궁근종의 변성 고혈압을 위험인자로 하는 통증성 질출혈, 판자처럼 단단하고 압통 있는 자궁, 태아곤란은 태반조기박리를 시사한다. 무통성 출혈이 전형적인 전치태반과 감별된다. 산모·태아 상태에 따라 응급 분만/제왕절개를 하고 DIC를 감시한다."
+   "snippet": "32세 임신 34주 임산부가 고혈압 병력이 있으며 갑작스러운 복통과 어두운 색의 질출혈로 왔다. 자궁은 단단하고 압통이 있으며(강직성 수축) 태아곤란 소견이 있다. 다음 중 가장 가능성이 높은 진단은? A. 자궁파열 B. 양수색전증 C. 전치태반 D. 태반조기박리 E. 자궁근종의 변성 고혈압을 위험인자로 하는 통증성 질출혈, 판자처럼 단단하고 압통 있는 자궁, 태아곤란은 태반조기박리를 시사한다. 무통성 출혈이 전형적인 전치태반",
+   "text": "Obstetrics & Gynecology Placental Abruption abruptio placentae painful bleeding rigid uterus KMLE 2026 / Claude Routine 32세 임신 34주 임산부가 고혈압 병력이 있으며 갑작스러운 복통과 어두운 색의 질출혈로 왔다. 자궁은 단단하고 압통이 있으며(강직성 수축) 태아곤란 소견이 있다. 다음 중 가장 가능성이 높은 진단은? A. 자궁파열 B. 양수색전증 C. 전치태반 D. 태반조기박리 E. 자궁근종의 변성 고혈압을 위험인자로 하는 통증성 질출혈, 판자처럼 단단하고 압통 있는 자궁, 태아곤란은 태반조기박리를 시사한다. 무통성 출혈이 전형적인 전치태반과 감별된다. 산모·태아 상태에 따라 응급 분만/제왕절개를 하고 DIC를 감시한다."
   },
   {
    "id": "kmle-2026-0052",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "7efe70c7",
+   "hash": "f5cad749",
    "topic": "Obstetrics & Gynecology",
-   "subtopic": "Ectopic Pregnancy",
+   "subtopic": "Spotting and Dull Right Lower Abdominal Pain Six Weeks after the Last Period in a Woman Once Hospitalized for a Pelvic Infection",
    "tags": [
-    "ectopic pregnancy",
-    "beta-hCG",
-    "transvaginal ultrasound"
+    "early-pregnancy-bleeding",
+    "beta-hcg-trend",
+    "transvaginal-ultrasound"
    ],
    "source": "KMLE 2026 / Claude Routine",
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0052.md",
-   "snippet": "28세 여성이 6주간의 무월경 후 하복부 통증과 소량의 질출혈로 왔다. 임신반응이 양성이고 경질초음파에서 자궁강 내 임신낭이 보이지 않으며, β hCG는 2500 mIU/mL이나 자궁내막만 관찰된다. 다음 중 가장 가능성이 높은 진단은? A. 자궁외임신 B. 정상 초기임신 C. 계류유산 D. 포상기태 E. 절박유산 무월경·복통·질출혈의 삼징에 β hCG가 판별역치(약 1500~2000 mIU/mL)를 넘는데도 자궁강 내 임신낭",
-   "text": "Obstetrics & Gynecology Ectopic Pregnancy ectopic pregnancy beta-hCG transvaginal ultrasound KMLE 2026 / Claude Routine 28세 여성이 6주간의 무월경 후 하복부 통증과 소량의 질출혈로 왔다. 임신반응이 양성이고 경질초음파에서 자궁강 내 임신낭이 보이지 않으며, β hCG는 2500 mIU/mL이나 자궁내막만 관찰된다. 다음 중 가장 가능성이 높은 진단은? A. 자궁외임신 B. 정상 초기임신 C. 계류유산 D. 포상기태 E. 절박유산 무월경·복통·질출혈의 삼징에 β hCG가 판별역치(약 1500~2000 mIU/mL)를 넘는데도 자궁강 내 임신낭이 보이지 않으면 자궁외임신(대개 난관)을 강하게 의심한다. 파열 시 응급이며, 혈역학적으로 안정하면 메토트렉세이트, 불안정·파열 시 수술한다."
+   "snippet": "31세 여자가 사흘 전부터 속옷에 피가 조금씩 묻고 오른쪽 아랫배가 은근히 아프다며 왔다. 마지막 월경은 6주 전이었고 소변 임신검사는 양성이다. 4년 전 골반염으로 입원한 적이 있다. 덩어리나 조직이 나온 적은 없다. 배는 부드럽고 자궁경부는 닫혀 있다. 질초음파에서 자궁강 모양을 따라 액체가 길쭉하게 조금 고여 있으나, 난황주머니나 액체를 둘러싼 밝은 테두리는 없다. 오른쪽 난소 옆에 2 cm 덩이가 있고 탐촉자로 밀면 난",
+   "text": "Obstetrics & Gynecology Spotting and Dull Right Lower Abdominal Pain Six Weeks after the Last Period in a Woman Once Hospitalized for a Pelvic Infection early-pregnancy-bleeding beta-hcg-trend transvaginal-ultrasound KMLE 2026 / Claude Routine 31세 여자가 사흘 전부터 속옷에 피가 조금씩 묻고 오른쪽 아랫배가 은근히 아프다며 왔다. 마지막 월경은 6주 전이었고 소변 임신검사는 양성이다. 4년 전 골반염으로 입원한 적이 있다. 덩어리나 조직이 나온 적은 없다. 배는 부드럽고 자궁경부는 닫혀 있다. 질초음파에서 자궁강 모양을 따라 액체가 길쭉하게 조금 고여 있으나, 난황주머니나 액체를 둘러싼 밝은 테두리는 없다. 오른쪽 난소 옆에 2 cm 덩이가 있고 탐촉자로 밀면 난소와 따로 움직인다. 골반 안에 고인 피는 없다. 가장 가능성이 높은 진단은? A. 정상 초기임신 B. 완전유산 C. 계류유산 D. 황체낭 파열 E. 난관임신 β hCG가 이틀 동안 약 23 %만 올라 정상 임신의 속도에 못 미치고, 떨어지지도 않았다. 자궁 안에는 임신낭이 없고 난소와 따로 움직이는 덩이가 있어 난관임신이다."
   },
   {
    "id": "kmle-2026-0051",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "04d56aba",
+   "hash": "23a32e63",
    "topic": "Neurology",
    "subtopic": "Myasthenia Gravis",
    "tags": [
@@ -104559,15 +104548,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0051.md",
-   "snippet": "30세 여성이 하루가 지날수록 악화되는(피로 시 심해지는) 안검하수와 복시, 씹기·삼키기 약화를 호소한다. 반복 신경자극에 근력이 점차 감소한다. 다음 중 이 질환의 자가항체와 흔히 동반되는 흉부 이상으로 옳은 것은? A. 항아세틸콜린수용체 항체 흉선종 B. 항Hu 항체 폐암 C. 항GM1 항체 이상 없음 D. 항전압의존칼슘통로 항체 소세포폐암 E. 항TSH수용체 항체 갑상선종 하루 경과에 따라 악화되는 피로성 안검하수·복시·",
-   "text": "Neurology Myasthenia Gravis myasthenia gravis acetylcholine receptor antibody thymoma KMLE 2026 / Claude Routine 30세 여성이 하루가 지날수록 악화되는(피로 시 심해지는) 안검하수와 복시, 씹기·삼키기 약화를 호소한다. 반복 신경자극에 근력이 점차 감소한다. 다음 중 이 질환의 자가항체와 흔히 동반되는 흉부 이상으로 옳은 것은? A. 항아세틸콜린수용체 항체 흉선종 B. 항Hu 항체 폐암 C. 항GM1 항체 이상 없음 D. 항전압의존칼슘통로 항체 소세포폐암 E. 항TSH수용체 항체 갑상선종 하루 경과에 따라 악화되는 피로성 안검하수·복시·구근증상은 중증근무력증이다. 신경근접합부 후막의 아세틸콜린수용체에 대한 자가항체가 원인이며 흉선종·흉선증식이 동반될 수 있다. 항콜린에스터라제제, 흉선절제술, 면역치료로 관리한다. 항VGCC 항체와 소세포폐암은 램버트 이튼 근무력증후군의 소견이다."
+   "snippet": "30세 여성이 하루가 지날수록 악화되는(피로 시 심해지는) 안검하수와 복시, 씹기·삼키기 약화를 호소한다. 반복 신경자극에 근력이 점차 감소한다. 다음 중 이 질환의 자가항체와 흔히 동반되는 흉부 이상으로 옳은 것은? A. 항Hu 항체 폐암 B. 항TSH수용체 항체 갑상선종 C. 항아세틸콜린수용체 항체 흉선종 D. 항전압의존칼슘통로 항체 소세포폐암 E. 항GM1 항체 이상 없음 하루 경과에 따라 악화되는 피로성 안검하수·복시·",
+   "text": "Neurology Myasthenia Gravis myasthenia gravis acetylcholine receptor antibody thymoma KMLE 2026 / Claude Routine 30세 여성이 하루가 지날수록 악화되는(피로 시 심해지는) 안검하수와 복시, 씹기·삼키기 약화를 호소한다. 반복 신경자극에 근력이 점차 감소한다. 다음 중 이 질환의 자가항체와 흔히 동반되는 흉부 이상으로 옳은 것은? A. 항Hu 항체 폐암 B. 항TSH수용체 항체 갑상선종 C. 항아세틸콜린수용체 항체 흉선종 D. 항전압의존칼슘통로 항체 소세포폐암 E. 항GM1 항체 이상 없음 하루 경과에 따라 악화되는 피로성 안검하수·복시·구근증상은 중증근무력증이다. 신경근접합부 후막의 아세틸콜린수용체에 대한 자가항체가 원인이며 흉선종·흉선증식이 동반될 수 있다. 항콜린에스터라제제, 흉선절제술, 면역치료로 관리한다. 항VGCC 항체와 소세포폐암은 램버트 이튼 근무력증후군의 소견이다."
   },
   {
    "id": "kmle-2026-0050",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "d5b44107",
+   "hash": "b4602789",
    "topic": "Neurology",
    "subtopic": "Subarachnoid Hemorrhage",
    "tags": [
@@ -104579,15 +104568,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0050.md",
-   "snippet": "50세 여성이 갑자기 발생한 생애 최악의 벼락두통(thunderclap headache)과 구토, 목경직으로 왔다. 의식은 명료하다. 뇌 CT가 정상으로 나왔다면 다음 단계로 가장 적절한 것은? A. 요추천자로 황색변성(xanthochromia) 확인 B. 편두통으로 진단하고 귀가 C. 즉시 정맥내 tPA 투여 D. 뇌파검사 E. 경과관찰 후 귀가 벼락두통과 수막자극징후는 지주막하출혈(주로 동맥류 파열)을 의심하게 한다. CT",
-   "text": "Neurology Subarachnoid Hemorrhage subarachnoid hemorrhage thunderclap headache lumbar puncture KMLE 2026 / Claude Routine 50세 여성이 갑자기 발생한 생애 최악의 벼락두통(thunderclap headache)과 구토, 목경직으로 왔다. 의식은 명료하다. 뇌 CT가 정상으로 나왔다면 다음 단계로 가장 적절한 것은? A. 요추천자로 황색변성(xanthochromia) 확인 B. 편두통으로 진단하고 귀가 C. 즉시 정맥내 tPA 투여 D. 뇌파검사 E. 경과관찰 후 귀가 벼락두통과 수막자극징후는 지주막하출혈(주로 동맥류 파열)을 의심하게 한다. CT가 정상이어도 배제할 수 없으므로 요추천자로 황색변성·적혈구를 확인하거나 CT혈관조영을 시행한다. tPA는 출혈성 병변에서 금기이다."
+   "snippet": "50세 여성이 갑자기 발생한 생애 최악의 벼락두통(thunderclap headache)과 구토, 목경직으로 왔다. 의식은 명료하다. 뇌 CT가 정상으로 나왔다면 다음 단계로 가장 적절한 것은? A. 요추천자로 황색변성(xanthochromia) 확인 B. 즉시 정맥내 tPA 투여 C. 뇌파검사 D. 편두통으로 진단하고 귀가 E. 경과관찰 후 귀가 벼락두통과 수막자극징후는 지주막하출혈(주로 동맥류 파열)을 의심하게 한다. CT",
+   "text": "Neurology Subarachnoid Hemorrhage subarachnoid hemorrhage thunderclap headache lumbar puncture KMLE 2026 / Claude Routine 50세 여성이 갑자기 발생한 생애 최악의 벼락두통(thunderclap headache)과 구토, 목경직으로 왔다. 의식은 명료하다. 뇌 CT가 정상으로 나왔다면 다음 단계로 가장 적절한 것은? A. 요추천자로 황색변성(xanthochromia) 확인 B. 즉시 정맥내 tPA 투여 C. 뇌파검사 D. 편두통으로 진단하고 귀가 E. 경과관찰 후 귀가 벼락두통과 수막자극징후는 지주막하출혈(주로 동맥류 파열)을 의심하게 한다. CT가 정상이어도 배제할 수 없으므로 요추천자로 황색변성·적혈구를 확인하거나 CT혈관조영을 시행한다. tPA는 출혈성 병변에서 금기이다."
   },
   {
    "id": "kmle-2026-0049",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "f53a8a21",
+   "hash": "52519e95",
    "topic": "Nephrology",
    "subtopic": "Rhabdomyolysis AKI",
    "tags": [
@@ -104599,15 +104588,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0049.md",
-   "snippet": "25세 남성이 장시간 압박된 상태로 있다가 구조되었다. 갈색뇨를 보이고 소변 잠혈검사는 양성이나 현미경검사에서 적혈구는 보이지 않는다. 혈청 CK가 매우 상승했고 고칼륨혈증과 급성신손상이 동반된다. 다음 중 진단과 초기 치료로 옳은 것은? A. 횡문근융해 다량의 등장성 생리식염수 수액 B. 급성사구체신염 스테로이드 C. 요로결석 진통제 D. 용혈성 빈혈 수혈 E. 방광암 방광경검사 압좌 손상 후 갈색뇨, 잠혈 양성이나 적혈구 ",
-   "text": "Nephrology Rhabdomyolysis AKI rhabdomyolysis myoglobinuria acute kidney injury KMLE 2026 / Claude Routine 25세 남성이 장시간 압박된 상태로 있다가 구조되었다. 갈색뇨를 보이고 소변 잠혈검사는 양성이나 현미경검사에서 적혈구는 보이지 않는다. 혈청 CK가 매우 상승했고 고칼륨혈증과 급성신손상이 동반된다. 다음 중 진단과 초기 치료로 옳은 것은? A. 횡문근융해 다량의 등장성 생리식염수 수액 B. 급성사구체신염 스테로이드 C. 요로결석 진통제 D. 용혈성 빈혈 수혈 E. 방광암 방광경검사 압좌 손상 후 갈색뇨, 잠혈 양성이나 적혈구 없음(미오글로빈뇨), CK 급상승, 고칼륨혈증, 급성신손상은 횡문근융해를 시사한다. 미오글로빈의 세뇨관 독성과 색소원주가 원인이며, 조기 대량 등장성 수액으로 소변량을 확보하는 것이 핵심이고 고칼륨혈증을 면밀히 감시한다."
+   "snippet": "25세 남성이 장시간 압박된 상태로 있다가 구조되었다. 갈색뇨를 보이고 소변 잠혈검사는 양성이나 현미경검사에서 적혈구는 보이지 않는다. 혈청 CK가 매우 상승했고 고칼륨혈증과 급성신손상이 동반된다. 다음 중 진단과 초기 치료로 옳은 것은? A. 횡문근융해 다량의 등장성 생리식염수 수액 B. 급성사구체신염 스테로이드 C. 요로결석 진통제 D. 방광암 방광경검사 E. 용혈성 빈혈 수혈 압좌 손상 후 갈색뇨, 잠혈 양성이나 적혈구 ",
+   "text": "Nephrology Rhabdomyolysis AKI rhabdomyolysis myoglobinuria acute kidney injury KMLE 2026 / Claude Routine 25세 남성이 장시간 압박된 상태로 있다가 구조되었다. 갈색뇨를 보이고 소변 잠혈검사는 양성이나 현미경검사에서 적혈구는 보이지 않는다. 혈청 CK가 매우 상승했고 고칼륨혈증과 급성신손상이 동반된다. 다음 중 진단과 초기 치료로 옳은 것은? A. 횡문근융해 다량의 등장성 생리식염수 수액 B. 급성사구체신염 스테로이드 C. 요로결석 진통제 D. 방광암 방광경검사 E. 용혈성 빈혈 수혈 압좌 손상 후 갈색뇨, 잠혈 양성이나 적혈구 없음(미오글로빈뇨), CK 급상승, 고칼륨혈증, 급성신손상은 횡문근융해를 시사한다. 미오글로빈의 세뇨관 독성과 색소원주가 원인이며, 조기 대량 등장성 수액으로 소변량을 확보하는 것이 핵심이고 고칼륨혈증을 면밀히 감시한다."
   },
   {
    "id": "kmle-2026-0048",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "b891285e",
+   "hash": "230c716a",
    "topic": "Nephrology",
    "subtopic": "Minimal Change Nephrotic Syndrome",
    "tags": [
@@ -104619,15 +104608,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0048.md",
-   "snippet": "6세 남아가 전신부종과 눈꺼풀 부종으로 왔다. 소변 단백 3+, 저알부민혈증, 고지질혈증이 있고 하루 소변단백이 4g이다. 혈뇨와 고혈압은 없다. 다음 중 이 연령에서 가장 흔한 원인과 일차 치료로 옳은 것은? A. 미세변화신증후군 경구 스테로이드 B. 국소분절사구체경화증 즉시 투석 C. 막성신병증 항응고제 D. IgA신병증 편도절제술 E. 급성사구체신염 항생제 소아 신증후군(대량 단백뇨·저알부민혈증·부종·고지질혈증)의 가장 ",
-   "text": "Nephrology Minimal Change Nephrotic Syndrome nephrotic syndrome minimal change steroid KMLE 2026 / Claude Routine 6세 남아가 전신부종과 눈꺼풀 부종으로 왔다. 소변 단백 3+, 저알부민혈증, 고지질혈증이 있고 하루 소변단백이 4g이다. 혈뇨와 고혈압은 없다. 다음 중 이 연령에서 가장 흔한 원인과 일차 치료로 옳은 것은? A. 미세변화신증후군 경구 스테로이드 B. 국소분절사구체경화증 즉시 투석 C. 막성신병증 항응고제 D. IgA신병증 편도절제술 E. 급성사구체신염 항생제 소아 신증후군(대량 단백뇨·저알부민혈증·부종·고지질혈증)의 가장 흔한 원인은 미세변화신증후군이다. 대개 스테로이드 반응이 좋아 신생검 없이 경험적 경구 프레드니솔론으로 치료를 시작한다."
+   "snippet": "6세 남아가 전신부종과 눈꺼풀 부종으로 왔다. 소변 단백 3+, 저알부민혈증, 고지질혈증이 있고 하루 소변단백이 4g이다. 혈뇨와 고혈압은 없다. 다음 중 이 연령에서 가장 흔한 원인과 일차 치료로 옳은 것은? A. 막성신병증 항응고제 B. 국소분절사구체경화증 즉시 투석 C. 급성사구체신염 항생제 D. IgA신병증 편도절제술 E. 미세변화신증후군 경구 스테로이드 소아 신증후군(대량 단백뇨·저알부민혈증·부종·고지질혈증)의 가장 ",
+   "text": "Nephrology Minimal Change Nephrotic Syndrome nephrotic syndrome minimal change steroid KMLE 2026 / Claude Routine 6세 남아가 전신부종과 눈꺼풀 부종으로 왔다. 소변 단백 3+, 저알부민혈증, 고지질혈증이 있고 하루 소변단백이 4g이다. 혈뇨와 고혈압은 없다. 다음 중 이 연령에서 가장 흔한 원인과 일차 치료로 옳은 것은? A. 막성신병증 항응고제 B. 국소분절사구체경화증 즉시 투석 C. 급성사구체신염 항생제 D. IgA신병증 편도절제술 E. 미세변화신증후군 경구 스테로이드 소아 신증후군(대량 단백뇨·저알부민혈증·부종·고지질혈증)의 가장 흔한 원인은 미세변화신증후군이다. 대개 스테로이드 반응이 좋아 신생검 없이 경험적 경구 프레드니솔론으로 치료를 시작한다."
   },
   {
    "id": "kmle-2026-0047",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "11ca247c",
+   "hash": "0e55662a",
    "topic": "Infectious Disease",
    "subtopic": "Necrotizing Fasciitis",
    "tags": [
@@ -104639,15 +104628,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0047.md",
-   "snippet": "58세 당뇨 남성이 하지 통증이 진찰 소견에 비해 지나치게 심하고(pain out of proportion), 빠르게 번지는 홍반, 수포, 피부 감각저하, 염발음(crepitus)과 함께 패혈증 소견을 보인다. 다음 중 가장 적절한 처치는? A. 응급 외과적 변연절제와 광범위 항생제 B. 경구 항생제 후 외래 추적 C. 국소 스테로이드 도포 D. 압박붕대 적용 E. 온찜질 진찰 소견 대비 극심한 통증, 급속히 진행하는 홍반·수",
-   "text": "Infectious Disease Necrotizing Fasciitis necrotizing fasciitis surgical debridement crepitus KMLE 2026 / Claude Routine 58세 당뇨 남성이 하지 통증이 진찰 소견에 비해 지나치게 심하고(pain out of proportion), 빠르게 번지는 홍반, 수포, 피부 감각저하, 염발음(crepitus)과 함께 패혈증 소견을 보인다. 다음 중 가장 적절한 처치는? A. 응급 외과적 변연절제와 광범위 항생제 B. 경구 항생제 후 외래 추적 C. 국소 스테로이드 도포 D. 압박붕대 적용 E. 온찜질 진찰 소견 대비 극심한 통증, 급속히 진행하는 홍반·수포·감각저하·염발음은 괴사성 근막염을 시사한다. 외과적 응급으로 즉각적인 광범위 변연절제와 그람양성·음성·혐기균을 포괄하는 광범위 항생제(±클린다마이신), 소생술이 생존을 좌우한다."
+   "snippet": "58세 당뇨 남성이 하지 통증이 진찰 소견에 비해 지나치게 심하고(pain out of proportion), 빠르게 번지는 홍반, 수포, 피부 감각저하, 염발음(crepitus)과 함께 패혈증 소견을 보인다. 다음 중 가장 적절한 처치는? A. 국소 스테로이드 도포 B. 온찜질 C. 압박붕대 적용 D. 응급 외과적 변연절제와 광범위 항생제 E. 경구 항생제 후 외래 추적 진찰 소견 대비 극심한 통증, 급속히 진행하는 홍반·수",
+   "text": "Infectious Disease Necrotizing Fasciitis necrotizing fasciitis surgical debridement crepitus KMLE 2026 / Claude Routine 58세 당뇨 남성이 하지 통증이 진찰 소견에 비해 지나치게 심하고(pain out of proportion), 빠르게 번지는 홍반, 수포, 피부 감각저하, 염발음(crepitus)과 함께 패혈증 소견을 보인다. 다음 중 가장 적절한 처치는? A. 국소 스테로이드 도포 B. 온찜질 C. 압박붕대 적용 D. 응급 외과적 변연절제와 광범위 항생제 E. 경구 항생제 후 외래 추적 진찰 소견 대비 극심한 통증, 급속히 진행하는 홍반·수포·감각저하·염발음은 괴사성 근막염을 시사한다. 외과적 응급으로 즉각적인 광범위 변연절제와 그람양성·음성·혐기균을 포괄하는 광범위 항생제(±클린다마이신), 소생술이 생존을 좌우한다."
   },
   {
    "id": "kmle-2026-0046",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "c770c146",
+   "hash": "b1025f5c",
    "topic": "Infectious Disease",
    "subtopic": "Infective Endocarditis",
    "tags": [
@@ -104659,55 +104648,56 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0046.md",
-   "snippet": "28세의 정맥주사 약물사용자가 지속되는 발열과 새로 발생한 삼첨판 역류 잡음, 흉부 CT의 다발성 폐 결절을 보인다. 손발톱밑 splinter 출혈도 관찰된다. 다음 중 진단에 가장 중요한 검사는? A. 서로 다른 시점의 혈액배양 3세트와 심초음파 B. 흉부 CT 단독 C. 소변배양 D. 류마티스인자 E. 골수검사 정맥주사 약물사용자의 지속 발열·삼첨판 역류·패혈성 폐색전은 우측 감염심내막염(주로 S. aureus)을 시사한다",
-   "text": "Infectious Disease Infective Endocarditis endocarditis blood culture IV drug use KMLE 2026 / Claude Routine 28세의 정맥주사 약물사용자가 지속되는 발열과 새로 발생한 삼첨판 역류 잡음, 흉부 CT의 다발성 폐 결절을 보인다. 손발톱밑 splinter 출혈도 관찰된다. 다음 중 진단에 가장 중요한 검사는? A. 서로 다른 시점의 혈액배양 3세트와 심초음파 B. 흉부 CT 단독 C. 소변배양 D. 류마티스인자 E. 골수검사 정맥주사 약물사용자의 지속 발열·삼첨판 역류·패혈성 폐색전은 우측 감염심내막염(주로 S. aureus)을 시사한다. Duke 진단기준의 핵심은 서로 다른 시점의 혈액배양과 심초음파(증식물 확인)이다. 경험적 항생제는 배양 채취 후 시작한다."
+   "snippet": "28세의 정맥주사 약물사용자가 지속되는 발열과 새로 발생한 삼첨판 역류 잡음, 흉부 CT의 다발성 폐 결절을 보인다. 손발톱밑 splinter 출혈도 관찰된다. 다음 중 진단에 가장 중요한 검사는? A. 서로 다른 시점의 혈액배양 3세트와 심초음파 B. 흉부 CT 단독 C. 골수검사 D. 류마티스인자 E. 소변배양 정맥주사 약물사용자의 지속 발열·삼첨판 역류·패혈성 폐색전은 우측 감염심내막염(주로 S. aureus)을 시사한다",
+   "text": "Infectious Disease Infective Endocarditis endocarditis blood culture IV drug use KMLE 2026 / Claude Routine 28세의 정맥주사 약물사용자가 지속되는 발열과 새로 발생한 삼첨판 역류 잡음, 흉부 CT의 다발성 폐 결절을 보인다. 손발톱밑 splinter 출혈도 관찰된다. 다음 중 진단에 가장 중요한 검사는? A. 서로 다른 시점의 혈액배양 3세트와 심초음파 B. 흉부 CT 단독 C. 골수검사 D. 류마티스인자 E. 소변배양 정맥주사 약물사용자의 지속 발열·삼첨판 역류·패혈성 폐색전은 우측 감염심내막염(주로 S. aureus)을 시사한다. Duke 진단기준의 핵심은 서로 다른 시점의 혈액배양과 심초음파(증식물 확인)이다. 경험적 항생제는 배양 채취 후 시작한다."
   },
   {
    "id": "kmle-2026-0045",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "119e7234",
+   "hash": "be25c3a5",
    "topic": "Hematology",
-   "subtopic": "Disseminated Intravascular Coagulation",
+   "subtopic": "Nosebleed and Oozing from Puncture Sites on the Third Day of Intensive Care in a Man with Long-standing Liver Disease",
    "tags": [
-    "DIC",
+    "thrombocytopenia",
+    "coagulopathy",
     "sepsis",
-    "D-dimer"
+    "cirrhosis"
    ],
    "source": "KMLE 2026 / Claude Routine",
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0045.md",
-   "snippet": "60세 남성이 그람음성균 패혈증 치료 중 전신 출혈경향과 함께 혈전 소견을 보인다. 검사에서 혈소판감소, PT·aPTT 연장, 피브리노겐 감소, D dimer 현저 상승, 분열적혈구가 관찰된다. 다음 중 가장 가능성이 높은 진단은? A. 파종혈관내응고(DIC) B. 비타민K 결핍 C. 혈우병 A D. 면역혈소판감소증 E. 폰빌레브란트병 패혈증을 유발인자로 혈소판감소, PT/aPTT 연장, 피브리노겐 감소, D dimer 상승이",
-   "text": "Hematology Disseminated Intravascular Coagulation DIC sepsis D-dimer KMLE 2026 / Claude Routine 60세 남성이 그람음성균 패혈증 치료 중 전신 출혈경향과 함께 혈전 소견을 보인다. 검사에서 혈소판감소, PT·aPTT 연장, 피브리노겐 감소, D dimer 현저 상승, 분열적혈구가 관찰된다. 다음 중 가장 가능성이 높은 진단은? A. 파종혈관내응고(DIC) B. 비타민K 결핍 C. 혈우병 A D. 면역혈소판감소증 E. 폰빌레브란트병 패혈증을 유발인자로 혈소판감소, PT/aPTT 연장, 피브리노겐 감소, D dimer 상승이 동반되면 DIC이다. 응고인자·혈소판 소모와 이차 섬유소용해가 특징이다. 기저질환(패혈증) 치료가 최우선이며 출혈 시 혈소판·신선동결혈장·크리오침전물을 보충한다."
+   "snippet": "66세 남자가 요로감염에 의한 패혈증으로 중환자실에서 치료받은 지 사흘째 코피가 나고 주사를 뺀 자리마다 피가 배어 나온다. 8년 전부터 B형간염에 의한 간경변이 있으나 복수나 의식 변화로 치료받은 적은 없고, 석 달 전 외래 검사에서 혈소판은 109,000/μL였다. 입원 첫날부터 헤파린을 예방 용량으로 피하에 맞고 있으며 그 전에 헤파린을 맞은 적은 없다. 팔과 배에 점상출혈이 있고 다리는 붓거나 아프지 않다. 의식은 또렷",
+   "text": "Hematology Nosebleed and Oozing from Puncture Sites on the Third Day of Intensive Care in a Man with Long-standing Liver Disease thrombocytopenia coagulopathy sepsis cirrhosis KMLE 2026 / Claude Routine 66세 남자가 요로감염에 의한 패혈증으로 중환자실에서 치료받은 지 사흘째 코피가 나고 주사를 뺀 자리마다 피가 배어 나온다. 8년 전부터 B형간염에 의한 간경변이 있으나 복수나 의식 변화로 치료받은 적은 없고, 석 달 전 외래 검사에서 혈소판은 109,000/μL였다. 입원 첫날부터 헤파린을 예방 용량으로 피하에 맞고 있으며 그 전에 헤파린을 맞은 적은 없다. 팔과 배에 점상출혈이 있고 다리는 붓거나 아프지 않다. 의식은 또렷하다. 활력징후와 검사 결과는 자료와 같다. 혈소판감소와 출혈의 원인으로 가장 가능성이 높은 것은? A. 파종혈관내응고 B. 헤파린유발혈소판감소증 C. 혈전혈소판감소자색반병 D. 간경변에 따른 응고장애 E. 비타민 K 결핍 패혈증 환자에서 사흘 사이 혈소판과 피브리노겐이 함께 급락하고 프로트롬빈시간이 길어지며 D 이합체가 치솟았다. 응고 재료가 빠르게 소모되는 파종혈관내응고다. 간경변의 수치는 이렇게 빨리 변하지 않고, 헤파린은 처음 맞은 지 사흘째라 시점이 이르며, 응고시간이 길어 혈전혈소판감소자색반병과도 다르다."
   },
   {
    "id": "kmle-2026-0044",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "438fd426",
+   "hash": "03a12892",
    "topic": "Hematology",
-   "subtopic": "Thrombotic Thrombocytopenic Purpura",
+   "subtopic": "Bruising, Dark Urine and a Half-hour Loss of Speech in a Woman in Her Late Thirties",
    "tags": [
-    "TTP",
-    "ADAMTS13",
-    "schistocyte"
+    "thrombocytopenia",
+    "hemolysis",
+    "microangiopathy"
    ],
    "source": "KMLE 2026 / Claude Routine",
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0044.md",
-   "snippet": "35세 여성이 발열과 함께 미세혈관병용혈빈혈(말초혈액에 분열적혈구), 혈소판감소, 변동하는 신경학적 증상, 신기능장애를 보인다. PT와 aPTT는 정상이다. 다음 중 가장 가능성이 높은 진단은? A. 혈전성 혈소판감소자색반병(TTP) B. 파종혈관내응고 C. 면역혈소판감소증 D. 헤파린유발혈소판감소증 E. 거대적혈모구빈혈 분열적혈구를 동반한 미세혈관병용혈빈혈, 혈소판감소, 신경증상, 발열, 신기능장애의 다섯 징후와 정상 PT/",
-   "text": "Hematology Thrombotic Thrombocytopenic Purpura TTP ADAMTS13 schistocyte KMLE 2026 / Claude Routine 35세 여성이 발열과 함께 미세혈관병용혈빈혈(말초혈액에 분열적혈구), 혈소판감소, 변동하는 신경학적 증상, 신기능장애를 보인다. PT와 aPTT는 정상이다. 다음 중 가장 가능성이 높은 진단은? A. 혈전성 혈소판감소자색반병(TTP) B. 파종혈관내응고 C. 면역혈소판감소증 D. 헤파린유발혈소판감소증 E. 거대적혈모구빈혈 분열적혈구를 동반한 미세혈관병용혈빈혈, 혈소판감소, 신경증상, 발열, 신기능장애의 다섯 징후와 정상 PT/aPTT는 TTP를 시사한다. ADAMTS13 결핍으로 초거대 vWF 다량체가 미세혈전을 형성한다. 즉시 혈장교환술이 핵심이며 혈소판 수혈은 원칙적으로 금기이다."
+   "snippet": "39세 여자가 닷새 전부터 기운이 없고 다리에 멍이 들며, 오늘 아침 30분 동안 말이 나오지 않다가 저절로 돌아와 왔다. 사흘 전부터 소변이 짙어졌다. 설사는 없었고 최근 입원하거나 새로 먹은 약은 없다. 다리에 점상출혈이 있고 지금 신경학적 진찰은 정상이다. 말초혈액도말에서 조각난 적혈구가 시야마다 보인다. 의료진은 신선동결혈장을 이용한 혈장교환을 한 시간 안에 시작하려 한다. 활력징후와 검사 결과는 자료와 같다. 혈장이 ",
+   "text": "Hematology Bruising, Dark Urine and a Half-hour Loss of Speech in a Woman in Her Late Thirties thrombocytopenia hemolysis microangiopathy KMLE 2026 / Claude Routine 39세 여자가 닷새 전부터 기운이 없고 다리에 멍이 들며, 오늘 아침 30분 동안 말이 나오지 않다가 저절로 돌아와 왔다. 사흘 전부터 소변이 짙어졌다. 설사는 없었고 최근 입원하거나 새로 먹은 약은 없다. 다리에 점상출혈이 있고 지금 신경학적 진찰은 정상이다. 말초혈액도말에서 조각난 적혈구가 시야마다 보인다. 의료진은 신선동결혈장을 이용한 혈장교환을 한 시간 안에 시작하려 한다. 활력징후와 검사 결과는 자료와 같다. 혈장이 들어가기 전에 채혈해 두어야 할 검사로 가장 적절한 것은? A. 보체 C3와 C4 B. ADAMTS13 활성도 C. 항혈소판인자4 항체 D. 항인지질항체 E. 적혈구 CD59 발현 검사 응고검사가 정상인 미세혈관병 용혈빈혈에 심한 혈소판감소와 일시적 신경 증상이 있고 신기능은 거의 정상이다. 혈전혈소판감소자색반병을 가장 의심한다. 공여 혈장에는 ADAMTS13이 들어 있어 혈장교환 뒤에는 환자 본래의 활성도를 알 수 없으므로 먼저 채혈한다. 결과는 기다리지 않는다."
   },
   {
    "id": "kmle-2026-0043",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "e4cb9a91",
+   "hash": "4b3470d4",
    "topic": "General Surgery",
    "subtopic": "Perforated Peptic Ulcer",
    "tags": [
@@ -104719,15 +104709,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0043.md",
-   "snippet": "55세 남성이 관절통으로 NSAID를 복용하던 중 갑자기 극심한 상복부 통증이 발생해 전 복부로 퍼졌다. 복벽이 판자처럼 단단하고(board like rigidity) 반발압통이 있으며, 기립 흉부 X선에서 횡격막 아래 자유공기가 보인다. 다음 중 가장 가능성이 높은 진단은? A. 위·십이지장 궤양 천공 B. 급성 췌장염 C. 급성 담낭염 D. 급성 심근경색 E. 급성 충수염 NSAID 관련 소화성 궤양의 천공은 갑작스러운 복",
-   "text": "General Surgery Perforated Peptic Ulcer perforation free air peritonitis KMLE 2026 / Claude Routine 55세 남성이 관절통으로 NSAID를 복용하던 중 갑자기 극심한 상복부 통증이 발생해 전 복부로 퍼졌다. 복벽이 판자처럼 단단하고(board like rigidity) 반발압통이 있으며, 기립 흉부 X선에서 횡격막 아래 자유공기가 보인다. 다음 중 가장 가능성이 높은 진단은? A. 위·십이지장 궤양 천공 B. 급성 췌장염 C. 급성 담낭염 D. 급성 심근경색 E. 급성 충수염 NSAID 관련 소화성 궤양의 천공은 갑작스러운 복통, 범발성 복막염(board like rigidity), 횡격막하 자유공기가 특징이다. 응급 수술(단순봉합과 대망성형)과 소생술이 필요하다. 급성 췌장염에서는 자유공기가 보이지 않아 감별된다."
+   "snippet": "55세 남성이 관절통으로 NSAID를 복용하던 중 갑자기 극심한 상복부 통증이 발생해 전 복부로 퍼졌다. 복벽이 판자처럼 단단하고(board like rigidity) 반발압통이 있으며, 기립 흉부 X선에서 횡격막 아래 자유공기가 보인다. 다음 중 가장 가능성이 높은 진단은? A. 급성 췌장염 B. 급성 담낭염 C. 급성 충수염 D. 급성 심근경색 E. 위·십이지장 궤양 천공 NSAID 관련 소화성 궤양의 천공은 갑작스러운 복",
+   "text": "General Surgery Perforated Peptic Ulcer perforation free air peritonitis KMLE 2026 / Claude Routine 55세 남성이 관절통으로 NSAID를 복용하던 중 갑자기 극심한 상복부 통증이 발생해 전 복부로 퍼졌다. 복벽이 판자처럼 단단하고(board like rigidity) 반발압통이 있으며, 기립 흉부 X선에서 횡격막 아래 자유공기가 보인다. 다음 중 가장 가능성이 높은 진단은? A. 급성 췌장염 B. 급성 담낭염 C. 급성 충수염 D. 급성 심근경색 E. 위·십이지장 궤양 천공 NSAID 관련 소화성 궤양의 천공은 갑작스러운 복통, 범발성 복막염(board like rigidity), 횡격막하 자유공기가 특징이다. 응급 수술(단순봉합과 대망성형)과 소생술이 필요하다. 급성 췌장염에서는 자유공기가 보이지 않아 감별된다."
   },
   {
    "id": "kmle-2026-0042",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "ed34c247",
+   "hash": "b916cd24",
    "topic": "General Surgery",
    "subtopic": "Small Bowel Obstruction",
    "tags": [
@@ -104739,15 +104729,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0042.md",
-   "snippet": "60세 여성이 과거 개복수술 병력이 있으며 경련성 복통, 담즙성 구토, 복부팽만, 배변·배가스 중단으로 왔다. 복부 X선에서 확장된 소장 고리와 계단식 공기 액체층이 보인다. 다음 중 이 폐색의 가장 흔한 원인은? A. 수술 후 유착 B. 대장암 C. 담석성 장폐색 D. 서혜부 탈장 E. 장중첩증 개복수술 병력이 있는 소장폐색에서 가장 흔한 원인은 수술 후 유착이다. 경련성 복통·담즙성 구토·복부팽만·변비와 계단식 공기 액체층",
-   "text": "General Surgery Small Bowel Obstruction bowel obstruction adhesion air-fluid level KMLE 2026 / Claude Routine 60세 여성이 과거 개복수술 병력이 있으며 경련성 복통, 담즙성 구토, 복부팽만, 배변·배가스 중단으로 왔다. 복부 X선에서 확장된 소장 고리와 계단식 공기 액체층이 보인다. 다음 중 이 폐색의 가장 흔한 원인은? A. 수술 후 유착 B. 대장암 C. 담석성 장폐색 D. 서혜부 탈장 E. 장중첩증 개복수술 병력이 있는 소장폐색에서 가장 흔한 원인은 수술 후 유착이다. 경련성 복통·담즙성 구토·복부팽만·변비와 계단식 공기 액체층이 특징이다. 초기에는 금식·비위관 감압·수액으로 치료하고 교액이나 불응 시 수술한다."
+   "snippet": "60세 여성이 과거 개복수술 병력이 있으며 경련성 복통, 담즙성 구토, 복부팽만, 배변·배가스 중단으로 왔다. 복부 X선에서 확장된 소장 고리와 계단식 공기 액체층이 보인다. 다음 중 이 폐색의 가장 흔한 원인은? A. 대장암 B. 장중첩증 C. 수술 후 유착 D. 담석성 장폐색 E. 서혜부 탈장 개복수술 병력이 있는 소장폐색에서 가장 흔한 원인은 수술 후 유착이다. 경련성 복통·담즙성 구토·복부팽만·변비와 계단식 공기 액체층",
+   "text": "General Surgery Small Bowel Obstruction bowel obstruction adhesion air-fluid level KMLE 2026 / Claude Routine 60세 여성이 과거 개복수술 병력이 있으며 경련성 복통, 담즙성 구토, 복부팽만, 배변·배가스 중단으로 왔다. 복부 X선에서 확장된 소장 고리와 계단식 공기 액체층이 보인다. 다음 중 이 폐색의 가장 흔한 원인은? A. 대장암 B. 장중첩증 C. 수술 후 유착 D. 담석성 장폐색 E. 서혜부 탈장 개복수술 병력이 있는 소장폐색에서 가장 흔한 원인은 수술 후 유착이다. 경련성 복통·담즙성 구토·복부팽만·변비와 계단식 공기 액체층이 특징이다. 초기에는 금식·비위관 감압·수액으로 치료하고 교액이나 불응 시 수술한다."
   },
   {
    "id": "kmle-2026-0041",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "a3ccef85",
+   "hash": "e481107e",
    "topic": "Gastroenterology",
    "subtopic": "Ulcerative Colitis",
    "tags": [
@@ -104759,15 +104749,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0041.md",
-   "snippet": "24세 남성이 수주간 혈성 설사와 점액변, 뒤무직(tenesmus)으로 왔다. 대장내시경에서 직장부터 근위부로 연속적으로 이어지는 미만성 점막 발적과 얕은 궤양이 보이고 회장은 정상이다. 다음 중 가장 가능성이 높은 진단은? A. 궤양성 대장염 B. 크론병 C. 감염성 대장염 D. 과민성 장증후군 E. 허혈성 대장염 직장에서 시작해 연속적으로 근위부로 진행하는 미만성 점막 염증, 혈성 점액변, 회장 비침범은 궤양성 대장염의 특",
-   "text": "Gastroenterology Ulcerative Colitis ulcerative colitis bloody diarrhea continuous inflammation KMLE 2026 / Claude Routine 24세 남성이 수주간 혈성 설사와 점액변, 뒤무직(tenesmus)으로 왔다. 대장내시경에서 직장부터 근위부로 연속적으로 이어지는 미만성 점막 발적과 얕은 궤양이 보이고 회장은 정상이다. 다음 중 가장 가능성이 높은 진단은? A. 궤양성 대장염 B. 크론병 C. 감염성 대장염 D. 과민성 장증후군 E. 허혈성 대장염 직장에서 시작해 연속적으로 근위부로 진행하는 미만성 점막 염증, 혈성 점액변, 회장 비침범은 궤양성 대장염의 특징이다. 도약병변·전층 침범·회말단 침범이 흔한 크론병과 감별된다. 치료는 5 ASA, 스테로이드, 면역조절제 등이다."
+   "snippet": "24세 남성이 수주간 혈성 설사와 점액변, 뒤무직(tenesmus)으로 왔다. 대장내시경에서 직장부터 근위부로 연속적으로 이어지는 미만성 점막 발적과 얕은 궤양이 보이고 회장은 정상이다. 다음 중 가장 가능성이 높은 진단은? A. 크론병 B. 감염성 대장염 C. 과민성 장증후군 D. 궤양성 대장염 E. 허혈성 대장염 직장에서 시작해 연속적으로 근위부로 진행하는 미만성 점막 염증, 혈성 점액변, 회장 비침범은 궤양성 대장염의 특",
+   "text": "Gastroenterology Ulcerative Colitis ulcerative colitis bloody diarrhea continuous inflammation KMLE 2026 / Claude Routine 24세 남성이 수주간 혈성 설사와 점액변, 뒤무직(tenesmus)으로 왔다. 대장내시경에서 직장부터 근위부로 연속적으로 이어지는 미만성 점막 발적과 얕은 궤양이 보이고 회장은 정상이다. 다음 중 가장 가능성이 높은 진단은? A. 크론병 B. 감염성 대장염 C. 과민성 장증후군 D. 궤양성 대장염 E. 허혈성 대장염 직장에서 시작해 연속적으로 근위부로 진행하는 미만성 점막 염증, 혈성 점액변, 회장 비침범은 궤양성 대장염의 특징이다. 도약병변·전층 침범·회말단 침범이 흔한 크론병과 감별된다. 치료는 5 ASA, 스테로이드, 면역조절제 등이다."
   },
   {
    "id": "kmle-2026-0040",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "2da2b5d3",
+   "hash": "a450e941",
    "topic": "Gastroenterology",
    "subtopic": "Achalasia",
    "tags": [
@@ -104779,8 +104769,8 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0040.md",
-   "snippet": "40세 남성이 수년간 서서히 진행하는 연하곤란으로 왔는데 고형식과 액상식 모두에서 삼키기 어렵고 역류가 동반된다. 식도조영에서 새부리 모양(bird beak)의 원위부 협착과 확장된 근위부 식도가 보인다. 다음 중 가장 가능성이 높은 진단은? A. 식도이완불능증(아칼라지아) B. 식도암 C. 미만성 식도경련 D. 위식도역류질환 E. 전신경화증 고형식과 액상식 모두에 대한 연하곤란(진행성 협착과의 감별점), bird beak 협",
-   "text": "Gastroenterology Achalasia achalasia bird-beak dysphagia KMLE 2026 / Claude Routine 40세 남성이 수년간 서서히 진행하는 연하곤란으로 왔는데 고형식과 액상식 모두에서 삼키기 어렵고 역류가 동반된다. 식도조영에서 새부리 모양(bird beak)의 원위부 협착과 확장된 근위부 식도가 보인다. 다음 중 가장 가능성이 높은 진단은? A. 식도이완불능증(아칼라지아) B. 식도암 C. 미만성 식도경련 D. 위식도역류질환 E. 전신경화증 고형식과 액상식 모두에 대한 연하곤란(진행성 협착과의 감별점), bird beak 협착, 식도체부 연동 소실은 아칼라지아의 특징이다. 하부식도괄약근 이완장애와 근신경총(Auerbach) 신경절 소실이 원인이며 식도내압검사로 확진하고 근절개술·공기확장술·POEM으로 치료한다."
+   "snippet": "40세 남성이 수년간 서서히 진행하는 연하곤란으로 왔는데 고형식과 액상식 모두에서 삼키기 어렵고 역류가 동반된다. 식도조영에서 새부리 모양(bird beak)의 원위부 협착과 확장된 근위부 식도가 보인다. 다음 중 가장 가능성이 높은 진단은? A. 전신경화증 B. 미만성 식도경련 C. 식도이완불능증(아칼라지아) D. 식도암 E. 위식도역류질환 고형식과 액상식 모두에 대한 연하곤란(진행성 협착과의 감별점), bird beak 협",
+   "text": "Gastroenterology Achalasia achalasia bird-beak dysphagia KMLE 2026 / Claude Routine 40세 남성이 수년간 서서히 진행하는 연하곤란으로 왔는데 고형식과 액상식 모두에서 삼키기 어렵고 역류가 동반된다. 식도조영에서 새부리 모양(bird beak)의 원위부 협착과 확장된 근위부 식도가 보인다. 다음 중 가장 가능성이 높은 진단은? A. 전신경화증 B. 미만성 식도경련 C. 식도이완불능증(아칼라지아) D. 식도암 E. 위식도역류질환 고형식과 액상식 모두에 대한 연하곤란(진행성 협착과의 감별점), bird beak 협착, 식도체부 연동 소실은 아칼라지아의 특징이다. 하부식도괄약근 이완장애와 근신경총(Auerbach) 신경절 소실이 원인이며 식도내압검사로 확진하고 근절개술·공기확장술·POEM으로 치료한다."
   },
   {
    "id": "kmle-2026-0039",
@@ -104807,7 +104797,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "1670a7f1",
+   "hash": "21675838",
    "topic": "Endocrinology",
    "subtopic": "Thyroid Storm",
    "tags": [
@@ -104819,35 +104809,36 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0038.md",
-   "snippet": "35세 여성이 그레이브스병 병력이 있으며 폐렴을 앓은 뒤 40도의 고열, 심박수 150회/분, 심한 초조와 지남력 저하로 왔다. 다음 중 가장 적절한 초기 약물 조합은? A. 프로프라놀롤 + 프로필티오우라실 + (PTU 투여 후)요오드 + 하이드로코르티손 B. 레보티록신 단독 C. 아스피린 + 수액만 D. 즉시 방사성요오드 치료 E. 즉시 갑상선전절제술 갑상선폭풍은 감염 등 유발인자 후 발열·빈맥·의식변화로 나타나는 응급이다.",
-   "text": "Endocrinology Thyroid Storm thyroid storm Graves beta-blocker KMLE 2026 / Claude Routine 35세 여성이 그레이브스병 병력이 있으며 폐렴을 앓은 뒤 40도의 고열, 심박수 150회/분, 심한 초조와 지남력 저하로 왔다. 다음 중 가장 적절한 초기 약물 조합은? A. 프로프라놀롤 + 프로필티오우라실 + (PTU 투여 후)요오드 + 하이드로코르티손 B. 레보티록신 단독 C. 아스피린 + 수액만 D. 즉시 방사성요오드 치료 E. 즉시 갑상선전절제술 갑상선폭풍은 감염 등 유발인자 후 발열·빈맥·의식변화로 나타나는 응급이다. 프로프라놀롤로 증상을 조절하고, PTU로 호르몬 합성을 억제하며, PTU 투여 후 요오드로 분비를 억제하고, 스테로이드로 T4→T3 전환 억제와 상대적 부신부전에 대비한다. 요오드는 반드시 항갑상선제 투여 후에 준다."
+   "snippet": "35세 여성이 그레이브스병 병력이 있으며 폐렴을 앓은 뒤 40도의 고열, 심박수 150회/분, 심한 초조와 지남력 저하로 왔다. 다음 중 가장 적절한 초기 약물 조합은? A. 프로프라놀롤 + 프로필티오우라실 + (PTU 투여 후)요오드 + 하이드로코르티손 B. 레보티록신 단독 C. 아스피린 + 수액만 D. 즉시 갑상선전절제술 E. 즉시 방사성요오드 치료 갑상선폭풍은 감염 등 유발인자 후 발열·빈맥·의식변화로 나타나는 응급이다.",
+   "text": "Endocrinology Thyroid Storm thyroid storm Graves beta-blocker KMLE 2026 / Claude Routine 35세 여성이 그레이브스병 병력이 있으며 폐렴을 앓은 뒤 40도의 고열, 심박수 150회/분, 심한 초조와 지남력 저하로 왔다. 다음 중 가장 적절한 초기 약물 조합은? A. 프로프라놀롤 + 프로필티오우라실 + (PTU 투여 후)요오드 + 하이드로코르티손 B. 레보티록신 단독 C. 아스피린 + 수액만 D. 즉시 갑상선전절제술 E. 즉시 방사성요오드 치료 갑상선폭풍은 감염 등 유발인자 후 발열·빈맥·의식변화로 나타나는 응급이다. 프로프라놀롤로 증상을 조절하고, PTU로 호르몬 합성을 억제하며, PTU 투여 후 요오드로 분비를 억제하고, 스테로이드로 T4→T3 전환 억제와 상대적 부신부전에 대비한다. 요오드는 반드시 항갑상선제 투여 후에 준다."
   },
   {
    "id": "kmle-2026-0037",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "511b035d",
+   "hash": "6de76fde",
    "topic": "Dermatology",
-   "subtopic": "Pemphigus Vulgaris",
+   "subtopic": "Three Months of Raw Painful Patches in the Mouth That Keep Reappearing in a Man in His Late Forties",
    "tags": [
-    "pemphigus",
-    "Nikolsky sign",
-    "intraepidermal IgG"
+    "pemphigus-vulgaris",
+    "oral-erosion",
+    "direct-immunofluorescence",
+    "biopsy-site"
    ],
    "source": "KMLE 2026 / Claude Routine",
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0037.md",
-   "snippet": "55세 여성이 구강 점막의 통증성 미란과 몸통의 이완성 물집으로 왔다. 정상으로 보이는 피부를 손가락으로 문지르면 표피가 밀려 벗겨진다. 직접면역형광검사에서 표피세포 사이에 그물모양의 IgG 침착이 관찰된다. 다음 중 가장 가능성이 높은 진단은? A. 심상성 천포창 B. 수포성 유천포창 C. 포진상피부염 D. 다형홍반 E. 농가진 점막 침범이 흔하고 이완성 수포, Nikolsky 양성, 표피세포간 데스모글레인에 대한 IgG 침",
-   "text": "Dermatology Pemphigus Vulgaris pemphigus Nikolsky sign intraepidermal IgG KMLE 2026 / Claude Routine 55세 여성이 구강 점막의 통증성 미란과 몸통의 이완성 물집으로 왔다. 정상으로 보이는 피부를 손가락으로 문지르면 표피가 밀려 벗겨진다. 직접면역형광검사에서 표피세포 사이에 그물모양의 IgG 침착이 관찰된다. 다음 중 가장 가능성이 높은 진단은? A. 심상성 천포창 B. 수포성 유천포창 C. 포진상피부염 D. 다형홍반 E. 농가진 점막 침범이 흔하고 이완성 수포, Nikolsky 양성, 표피세포간 데스모글레인에 대한 IgG 침착은 심상성 천포창의 특징이다. 수포성 유천포창(노인, 긴장성 수포, 기저막대 선상 침착)과 감별된다. 치료는 전신 스테로이드·리툭시맙이다."
+   "snippet": "49세 남자 요리사가 석 달째 입안이 헐어 음식 간을 보지 못한다며 왔다. 헌 곳이 아물기 전에 옆에 새로 생기고, 양치할 때 잇몸 껍질이 벗겨진다. 잇몸 염증 치료와 항바이러스제를 차례로 받았으나 그대로였다. 새로 먹기 시작한 약은 없고 눈이나 입이 마르지 않는다. 볼 안쪽과 잇몸에 가장자리가 고르지 않은 얕은 미란이 여러 개 있고 온전한 물집은 없다. 미란 옆의 멀쩡해 보이는 점막을 거즈로 문지르자 겉층이 밀려 벗겨진다. ",
+   "text": "Dermatology Three Months of Raw Painful Patches in the Mouth That Keep Reappearing in a Man in His Late Forties pemphigus-vulgaris oral-erosion direct-immunofluorescence biopsy-site KMLE 2026 / Claude Routine 49세 남자 요리사가 석 달째 입안이 헐어 음식 간을 보지 못한다며 왔다. 헌 곳이 아물기 전에 옆에 새로 생기고, 양치할 때 잇몸 껍질이 벗겨진다. 잇몸 염증 치료와 항바이러스제를 차례로 받았으나 그대로였다. 새로 먹기 시작한 약은 없고 눈이나 입이 마르지 않는다. 볼 안쪽과 잇몸에 가장자리가 고르지 않은 얕은 미란이 여러 개 있고 온전한 물집은 없다. 미란 옆의 멀쩡해 보이는 점막을 거즈로 문지르자 겉층이 밀려 벗겨진다. 흰 그물 무늬는 없고 눈, 생식기, 피부는 깨끗하다. 진단을 위한 검사로 가장 적절한 것은? A. 미란 옆 점막의 직접면역형광검사 B. 미란 바닥 조직의 직접면역형광검사 C. 미란 바닥의 단순포진 PCR 검사 D. 아랫입술 작은침샘 조직검사 E. 팔 안쪽 피부의 바늘 반응 검사 2주를 훌쩍 넘겨 석 달째 새로 생기는 통증성 구강 미란에, 멀쩡해 보이는 점막까지 문지르면 벗겨진다. 심상성 천포창 같은 자가면역 물집병을 의심한다. 확진은 조직에 붙은 항체를 보는 직접면역형광검사이고, 상피가 남아 있는 미란 바로 옆 점막에서 떼어야 항체를 볼 수 있다."
   },
   {
    "id": "kmle-2026-0036",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "1d3aff9f",
+   "hash": "e55ee628",
    "topic": "Dermatology",
    "subtopic": "Psoriasis",
    "tags": [
@@ -104859,15 +104850,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0036.md",
-   "snippet": "30세 남성이 수개월간 지속된 피부병변으로 왔다. 팔꿈치·무릎의 신전면과 두피에 경계가 뚜렷한 홍반성 판이 은백색 인설로 덮여 있고, 인설을 벗기면 점상 출혈이 나타난다(Auspitz 징후). 다음 중 가장 가능성이 높은 진단은? A. 건선 B. 아토피피부염 C. 지루피부염 D. 편평태선 E. 백선 신전면·두피의 경계가 뚜렷한 홍반성 판과 은백색 인설, Auspitz 징후는 판상 건선의 특징이다. 표피 각질세포 과증식이 병태생",
-   "text": "Dermatology Psoriasis psoriasis Auspitz sign silvery scale KMLE 2026 / Claude Routine 30세 남성이 수개월간 지속된 피부병변으로 왔다. 팔꿈치·무릎의 신전면과 두피에 경계가 뚜렷한 홍반성 판이 은백색 인설로 덮여 있고, 인설을 벗기면 점상 출혈이 나타난다(Auspitz 징후). 다음 중 가장 가능성이 높은 진단은? A. 건선 B. 아토피피부염 C. 지루피부염 D. 편평태선 E. 백선 신전면·두피의 경계가 뚜렷한 홍반성 판과 은백색 인설, Auspitz 징후는 판상 건선의 특징이다. 표피 각질세포 과증식이 병태생리이며 국소 스테로이드·비타민D 유사체를 사용하고, 중증은 광선치료나 생물학제제를 고려한다."
+   "snippet": "30세 남성이 수개월간 지속된 피부병변으로 왔다. 팔꿈치·무릎의 신전면과 두피에 경계가 뚜렷한 홍반성 판이 은백색 인설로 덮여 있고, 인설을 벗기면 점상 출혈이 나타난다(Auspitz 징후). 다음 중 가장 가능성이 높은 진단은? A. 아토피피부염 B. 건선 C. 백선 D. 편평태선 E. 지루피부염 신전면·두피의 경계가 뚜렷한 홍반성 판과 은백색 인설, Auspitz 징후는 판상 건선의 특징이다. 표피 각질세포 과증식이 병태생",
+   "text": "Dermatology Psoriasis psoriasis Auspitz sign silvery scale KMLE 2026 / Claude Routine 30세 남성이 수개월간 지속된 피부병변으로 왔다. 팔꿈치·무릎의 신전면과 두피에 경계가 뚜렷한 홍반성 판이 은백색 인설로 덮여 있고, 인설을 벗기면 점상 출혈이 나타난다(Auspitz 징후). 다음 중 가장 가능성이 높은 진단은? A. 아토피피부염 B. 건선 C. 백선 D. 편평태선 E. 지루피부염 신전면·두피의 경계가 뚜렷한 홍반성 판과 은백색 인설, Auspitz 징후는 판상 건선의 특징이다. 표피 각질세포 과증식이 병태생리이며 국소 스테로이드·비타민D 유사체를 사용하고, 중증은 광선치료나 생물학제제를 고려한다."
   },
   {
    "id": "kmle-2026-0035",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "9cfb8e99",
+   "hash": "fb1f15f6",
    "topic": "Cardiology",
    "subtopic": "Acute Pericarditis",
    "tags": [
@@ -104879,15 +104870,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0035.md",
-   "snippet": "32세 남성이 수일 전 상기도감염을 앓은 뒤 발생한 흉통으로 왔다. 앉아서 앞으로 숙이면 완화되고 누우면 악화되며, 청진에서 마찰음이 들린다. 심전도에서 광범위한 유도의 ST분절 상승과 PR분절 하강이 관찰된다. 다음 중 가장 가능성이 높은 진단은? A. 급성 심낭염 B. 급성 심근경색 C. 대동맥박리 D. 폐색전증 E. 위식도역류질환 자세에 따라 변하는 흉통(앞으로 숙이면 완화), 심낭마찰음, 관상동맥 분포를 따르지 않는 광",
-   "text": "Cardiology Acute Pericarditis pericarditis ST elevation PR depression KMLE 2026 / Claude Routine 32세 남성이 수일 전 상기도감염을 앓은 뒤 발생한 흉통으로 왔다. 앉아서 앞으로 숙이면 완화되고 누우면 악화되며, 청진에서 마찰음이 들린다. 심전도에서 광범위한 유도의 ST분절 상승과 PR분절 하강이 관찰된다. 다음 중 가장 가능성이 높은 진단은? A. 급성 심낭염 B. 급성 심근경색 C. 대동맥박리 D. 폐색전증 E. 위식도역류질환 자세에 따라 변하는 흉통(앞으로 숙이면 완화), 심낭마찰음, 관상동맥 분포를 따르지 않는 광범위 ST상승과 PR하강은 급성 심낭염의 전형적 소견이다. 대개 바이러스성이며 NSAIDs와 콜히친으로 치료한다. STEMI와 달리 상호(reciprocal) ST하강이 없다는 점이 감별점이다."
+   "snippet": "32세 남성이 수일 전 상기도감염을 앓은 뒤 발생한 흉통으로 왔다. 앉아서 앞으로 숙이면 완화되고 누우면 악화되며, 청진에서 마찰음이 들린다. 심전도에서 광범위한 유도의 ST분절 상승과 PR분절 하강이 관찰된다. 다음 중 가장 가능성이 높은 진단은? A. 급성 심근경색 B. 대동맥박리 C. 폐색전증 D. 급성 심낭염 E. 위식도역류질환 자세에 따라 변하는 흉통(앞으로 숙이면 완화), 심낭마찰음, 관상동맥 분포를 따르지 않는 광",
+   "text": "Cardiology Acute Pericarditis pericarditis ST elevation PR depression KMLE 2026 / Claude Routine 32세 남성이 수일 전 상기도감염을 앓은 뒤 발생한 흉통으로 왔다. 앉아서 앞으로 숙이면 완화되고 누우면 악화되며, 청진에서 마찰음이 들린다. 심전도에서 광범위한 유도의 ST분절 상승과 PR분절 하강이 관찰된다. 다음 중 가장 가능성이 높은 진단은? A. 급성 심근경색 B. 대동맥박리 C. 폐색전증 D. 급성 심낭염 E. 위식도역류질환 자세에 따라 변하는 흉통(앞으로 숙이면 완화), 심낭마찰음, 관상동맥 분포를 따르지 않는 광범위 ST상승과 PR하강은 급성 심낭염의 전형적 소견이다. 대개 바이러스성이며 NSAIDs와 콜히친으로 치료한다. STEMI와 달리 상호(reciprocal) ST하강이 없다는 점이 감별점이다."
   },
   {
    "id": "kmle-2026-0034",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-06",
-   "hash": "3b88f627",
+   "hash": "c125c993",
    "topic": "Cardiology",
    "subtopic": "Aortic Stenosis",
    "tags": [
@@ -104899,8 +104890,8 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-06",
    "path": "content/kmle/2026/kmle-2026-0034.md",
-   "snippet": "78세 남성이 운동 시 실신과 흉통, 호흡곤란으로 내원하였다. 우측 제2늑간에서 경동맥으로 방사되는 거친 수축기 구출성 잡음이 들리고, 경동맥 맥박이 지연되고 약하게 촉지된다(pulsus parvus et tardus). 다음 중 가장 가능성이 높은 진단은? A. 대동맥판막협착증 B. 승모판막폐쇄부전 C. 비후성심근병증 D. 대동맥판막폐쇄부전 E. 승모판막협착증 노인의 운동성 실신·협심증·심부전 삼주징과 우상흉골연에서 경동맥으",
-   "text": "Cardiology Aortic Stenosis aortic stenosis syncope systolic murmur KMLE 2026 / Claude Routine 78세 남성이 운동 시 실신과 흉통, 호흡곤란으로 내원하였다. 우측 제2늑간에서 경동맥으로 방사되는 거친 수축기 구출성 잡음이 들리고, 경동맥 맥박이 지연되고 약하게 촉지된다(pulsus parvus et tardus). 다음 중 가장 가능성이 높은 진단은? A. 대동맥판막협착증 B. 승모판막폐쇄부전 C. 비후성심근병증 D. 대동맥판막폐쇄부전 E. 승모판막협착증 노인의 운동성 실신·협심증·심부전 삼주징과 우상흉골연에서 경동맥으로 방사되는 수축기 구출성 잡음, pulsus parvus et tardus는 중증 대동맥판막협착(주로 노인성 석회화)의 특징이다. 증상 발현 시 예후가 급격히 나빠지므로 대동맥판막치환술(SAVR/TAVR)이 필요하다."
+   "snippet": "78세 남성이 운동 시 실신과 흉통, 호흡곤란으로 내원하였다. 우측 제2늑간에서 경동맥으로 방사되는 거친 수축기 구출성 잡음이 들리고, 경동맥 맥박이 지연되고 약하게 촉지된다(pulsus parvus et tardus). 다음 중 가장 가능성이 높은 진단은? A. 승모판막폐쇄부전 B. 대동맥판막협착증 C. 비후성심근병증 D. 대동맥판막폐쇄부전 E. 승모판막협착증 노인의 운동성 실신·협심증·심부전 삼주징과 우상흉골연에서 경동맥으",
+   "text": "Cardiology Aortic Stenosis aortic stenosis syncope systolic murmur KMLE 2026 / Claude Routine 78세 남성이 운동 시 실신과 흉통, 호흡곤란으로 내원하였다. 우측 제2늑간에서 경동맥으로 방사되는 거친 수축기 구출성 잡음이 들리고, 경동맥 맥박이 지연되고 약하게 촉지된다(pulsus parvus et tardus). 다음 중 가장 가능성이 높은 진단은? A. 승모판막폐쇄부전 B. 대동맥판막협착증 C. 비후성심근병증 D. 대동맥판막폐쇄부전 E. 승모판막협착증 노인의 운동성 실신·협심증·심부전 삼주징과 우상흉골연에서 경동맥으로 방사되는 수축기 구출성 잡음, pulsus parvus et tardus는 중증 대동맥판막협착(주로 노인성 석회화)의 특징이다. 증상 발현 시 예후가 급격히 나빠지므로 대동맥판막치환술(SAVR/TAVR)이 필요하다."
   },
   {
    "id": "paper-2026-0029",
@@ -105458,27 +105449,28 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "bb91a1b5",
+   "hash": "6bbcea41",
    "topic": "Ophthalmology",
-   "subtopic": "Central Retinal Artery Occlusion",
+   "subtopic": "Painless Blackout of One Eye Since Last Night in a Woman in Her Early Seventies",
    "tags": [
-    "CRAO",
-    "cherry-red spot",
-    "painless vision loss"
+    "crao",
+    "stroke-equivalent",
+    "embolic-source",
+    "giant-cell-arteritis"
    ],
    "source": "KMLE 2026 / Claude Routine",
-   "confidence": "high",
+   "confidence": "medium",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0033.md",
-   "snippet": "70세 남성이 갑자기 발생한 한쪽 눈의 무통성 심한 시력상실로 왔다. 고혈압과 경동맥 죽상경화 병력이 있다. 안저검사에서 창백한 망막과 황반부의 체리색 반점(cherry red spot)이 관찰된다. 다음 중 가장 가능성이 높은 진단은? A. 중심망막동맥폐쇄(CRAO) B. 급성 폐쇄각 녹내장 C. 시신경염 D. 망막색소변성 E. 백내장 갑작스러운 무통성 편측 시력상실에 창백한 망막과 황반 체리색 반점(주변 허혈 망막은 창백하",
-   "text": "Ophthalmology Central Retinal Artery Occlusion CRAO cherry-red spot painless vision loss KMLE 2026 / Claude Routine 70세 남성이 갑자기 발생한 한쪽 눈의 무통성 심한 시력상실로 왔다. 고혈압과 경동맥 죽상경화 병력이 있다. 안저검사에서 창백한 망막과 황반부의 체리색 반점(cherry red spot)이 관찰된다. 다음 중 가장 가능성이 높은 진단은? A. 중심망막동맥폐쇄(CRAO) B. 급성 폐쇄각 녹내장 C. 시신경염 D. 망막색소변성 E. 백내장 갑작스러운 무통성 편측 시력상실에 창백한 망막과 황반 체리색 반점(주변 허혈 망막은 창백하고 얇은 중심와만 아래 맥락막이 비쳐 붉게 보임)은 중심망막동맥폐쇄(CRAO)의 특징이다. 색전(경동맥·심장 기원)이 흔한 원인으로 뇌졸중과 같은 응급 접근이 필요하며, 발생 초기 안구마사지 등 시도와 함께 전신 색전원 평가를 한다."
+   "snippet": "71세 여자가 왼쪽 눈이 보이지 않아 오전 11시에 안과에 왔다. 어젯밤 9시 텔레비전을 보다가 갑자기 캄캄해졌고 아프지는 않다. 2주 전에도 같은 눈이 5분쯤 흐려졌다가 돌아왔다. 고혈압과 고지혈증으로 약을 먹는다. 머리나 두피의 통증, 씹을 때 턱이 아픈 증상은 없다. 왼쪽 눈은 눈앞에서 손을 흔드는 것만 알아보고, 빛을 비추어도 동공이 잘 줄지 않는다. 왼쪽 안저는 망막이 전체적으로 우윳빛으로 흐리고 중심오목만 붉다. 오",
+   "text": "Ophthalmology Painless Blackout of One Eye Since Last Night in a Woman in Her Early Seventies crao stroke-equivalent embolic-source giant-cell-arteritis KMLE 2026 / Claude Routine 71세 여자가 왼쪽 눈이 보이지 않아 오전 11시에 안과에 왔다. 어젯밤 9시 텔레비전을 보다가 갑자기 캄캄해졌고 아프지는 않다. 2주 전에도 같은 눈이 5분쯤 흐려졌다가 돌아왔다. 고혈압과 고지혈증으로 약을 먹는다. 머리나 두피의 통증, 씹을 때 턱이 아픈 증상은 없다. 왼쪽 눈은 눈앞에서 손을 흔드는 것만 알아보고, 빛을 비추어도 동공이 잘 줄지 않는다. 왼쪽 안저는 망막이 전체적으로 우윳빛으로 흐리고 중심오목만 붉다. 오른쪽 눈은 정상이며 말하기와 팔다리 힘도 정상이다. 지금 가장 먼저 할 일은? A. 안구 마사지와 전방천자 B. 메틸프레드니솔론 정맥 투여 C. 알테플라제 정맥 투여 D. 뇌와 목동맥의 응급 영상검사 E. 일주일 뒤 안과 외래 재검 통증 없는 갑작스러운 한눈 실명에 우윳빛 망막과 붉은 중심오목은 중심망막동맥폐쇄다. 두통 · 턱 통증이 없고 적혈구침강속도와 C반응단백이 정상이라 거대세포동맥염보다 색전을 먼저 생각한다. 14시간이 지나 혈전용해 시간은 넘었고, 첫 주에 뇌졸중 위험이 가장 높으므로 급성 뇌졸중처럼 응급으로 뇌와 목동맥을 평가한다."
   },
   {
    "id": "kmle-2026-0032",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "b789fe2d",
+   "hash": "7cf97ce4",
    "topic": "Ophthalmology",
    "subtopic": "Acute Angle-Closure Glaucoma",
    "tags": [
@@ -105490,35 +105482,36 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0032.md",
-   "snippet": "62세 여성이 저녁 무렵 갑자기 발생한 한쪽 눈의 심한 통증, 시력저하, 무지개 달무리와 함께 구역·구토로 왔다. 해당 눈은 충혈되어 있고 각막이 뿌옇고 동공은 중등도로 확대되어 대광반사가 소실되어 있으며, 안구가 돌처럼 단단하다. 다음 중 가장 적절한 초기 대응은? A. 즉시 안압을 낮추는 응급치료를 시작하고 안과에 급히 의뢰 B. 항생제 안약만 처방 C. 산동제를 점안 D. 온찜질 후 다음 날 외래 E. 진통제만 투여하고 ",
-   "text": "Ophthalmology Acute Angle-Closure Glaucoma angle-closure glaucoma mid-dilated pupil IOP KMLE 2026 / Claude Routine 62세 여성이 저녁 무렵 갑자기 발생한 한쪽 눈의 심한 통증, 시력저하, 무지개 달무리와 함께 구역·구토로 왔다. 해당 눈은 충혈되어 있고 각막이 뿌옇고 동공은 중등도로 확대되어 대광반사가 소실되어 있으며, 안구가 돌처럼 단단하다. 다음 중 가장 적절한 초기 대응은? A. 즉시 안압을 낮추는 응급치료를 시작하고 안과에 급히 의뢰 B. 항생제 안약만 처방 C. 산동제를 점안 D. 온찜질 후 다음 날 외래 E. 진통제만 투여하고 관찰 편측 심한 안통·시력저하·무지개 달무리·구토, 충혈, 각막부종, 중등도 고정 동공, 단단한 안구는 급성 폐쇄각 녹내장이다. 실명을 막기 위한 응급으로, 즉시 안압을 낮추는 약물(아세타졸아미드, 국소 베타차단제·필로카핀 등)을 시작하고 안과에 급히 의뢰해 레이저 홍채절개술 등을 시행한다. 산동제는 각을 더 막아 금기다."
+   "snippet": "62세 여성이 저녁 무렵 갑자기 발생한 한쪽 눈의 심한 통증, 시력저하, 무지개 달무리와 함께 구역·구토로 왔다. 해당 눈은 충혈되어 있고 각막이 뿌옇고 동공은 중등도로 확대되어 대광반사가 소실되어 있으며, 안구가 돌처럼 단단하다. 다음 중 가장 적절한 초기 대응은? A. 온찜질 후 다음 날 외래 B. 항생제 안약만 처방 C. 즉시 안압을 낮추는 응급치료를 시작하고 안과에 급히 의뢰 D. 산동제를 점안 E. 진통제만 투여하고 ",
+   "text": "Ophthalmology Acute Angle-Closure Glaucoma angle-closure glaucoma mid-dilated pupil IOP KMLE 2026 / Claude Routine 62세 여성이 저녁 무렵 갑자기 발생한 한쪽 눈의 심한 통증, 시력저하, 무지개 달무리와 함께 구역·구토로 왔다. 해당 눈은 충혈되어 있고 각막이 뿌옇고 동공은 중등도로 확대되어 대광반사가 소실되어 있으며, 안구가 돌처럼 단단하다. 다음 중 가장 적절한 초기 대응은? A. 온찜질 후 다음 날 외래 B. 항생제 안약만 처방 C. 즉시 안압을 낮추는 응급치료를 시작하고 안과에 급히 의뢰 D. 산동제를 점안 E. 진통제만 투여하고 관찰 편측 심한 안통·시력저하·무지개 달무리·구토, 충혈, 각막부종, 중등도 고정 동공, 단단한 안구는 급성 폐쇄각 녹내장이다. 실명을 막기 위한 응급으로, 즉시 안압을 낮추는 약물(아세타졸아미드, 국소 베타차단제·필로카핀 등)을 시작하고 안과에 급히 의뢰해 레이저 홍채절개술 등을 시행한다. 산동제는 각을 더 막아 금기다."
   },
   {
    "id": "kmle-2026-0031",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "50659584",
+   "hash": "26570e4c",
    "topic": "Dermatology",
-   "subtopic": "Malignant Melanoma",
+   "subtopic": "Pathology Result after Complete Removal of an Enlarging Dark Spot on the Back of the Thigh in a Woman in Her Forties",
    "tags": [
     "melanoma",
-    "ABCDE",
-    "excisional biopsy"
+    "breslow-thickness",
+    "wide-excision",
+    "sentinel-lymph-node-biopsy"
    ],
    "source": "KMLE 2026 / Claude Routine",
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0031.md",
-   "snippet": "50세 남성이 등에 있던 색소성 병변이 최근 커지고 색이 얼룩덜룩해졌다고 왔다. 병변은 비대칭이고 경계가 불규칙하며 여러 색조가 섞여 있고 직경이 8 mm다. 다음 중 진단을 위해 가장 적절한 조치는? A. 절제생검(가능하면 완전 절제생검) B. 냉동치료로 제거 C. 부분 소작술 D. 경과관찰 후 6개월 뒤 재평가 E. 국소 스테로이드 도포 비대칭(A)·불규칙 경계(B)·다양한 색조(C)·직경 6 mm 초과(D)·변화(E)는 ",
-   "text": "Dermatology Malignant Melanoma melanoma ABCDE excisional biopsy KMLE 2026 / Claude Routine 50세 남성이 등에 있던 색소성 병변이 최근 커지고 색이 얼룩덜룩해졌다고 왔다. 병변은 비대칭이고 경계가 불규칙하며 여러 색조가 섞여 있고 직경이 8 mm다. 다음 중 진단을 위해 가장 적절한 조치는? A. 절제생검(가능하면 완전 절제생검) B. 냉동치료로 제거 C. 부분 소작술 D. 경과관찰 후 6개월 뒤 재평가 E. 국소 스테로이드 도포 비대칭(A)·불규칙 경계(B)·다양한 색조(C)·직경 6 mm 초과(D)·변화(E)는 흑색종을 시사하는 ABCDE 특징이다. 진단은 병변 전체를 포함하는 절제생검으로 조직학적 확인과 침습 깊이(Breslow)를 평가하는 것이 원칙이다. 냉동·소작은 조직을 파괴해 진단과 병기 평가를 방해하므로 부적절하다."
+   "snippet": "47세 여자가 조직검사 결과를 들으러 왔다. 반년 새 커지고 색이 고르지 않게 변한 왼쪽 허벅지 뒤의 검은 반점을 2주 전 정상 피부 2 mm를 붙여 통째로 떼어 냈다. 결과지에는 비정형 멜라닌세포가 진피로 자라 들어갔고 가장 두꺼운 곳이 2.6 mm이며, 표면에 궤양은 없고 잘라 낸 가장자리와 바닥에 종양세포가 없다고 적혀 있다. 환자는 다 떼어 냈으니 끝난 것인지 묻는다. 상처는 잘 아물었다. 양쪽 사타구니와 오금에 만져지",
+   "text": "Dermatology Pathology Result after Complete Removal of an Enlarging Dark Spot on the Back of the Thigh in a Woman in Her Forties melanoma breslow-thickness wide-excision sentinel-lymph-node-biopsy KMLE 2026 / Claude Routine 47세 여자가 조직검사 결과를 들으러 왔다. 반년 새 커지고 색이 고르지 않게 변한 왼쪽 허벅지 뒤의 검은 반점을 2주 전 정상 피부 2 mm를 붙여 통째로 떼어 냈다. 결과지에는 비정형 멜라닌세포가 진피로 자라 들어갔고 가장 두꺼운 곳이 2.6 mm이며, 표면에 궤양은 없고 잘라 낸 가장자리와 바닥에 종양세포가 없다고 적혀 있다. 환자는 다 떼어 냈으니 끝난 것인지 묻는다. 상처는 잘 아물었다. 양쪽 사타구니와 오금에 만져지는 림프절이 없고 다른 곳의 피부도 깨끗하다. 기침, 두통, 체중 감소는 없다. 다음 처치로 가장 적절한 것은? A. 2 cm 재절제와 감시림프절 생검 B. 1 cm 재절제와 감시림프절 생검 C. 2 cm 재절제와 정기 추적 D. 1 cm 재절제와 정기 추적 E. 3개월마다 피부와 림프절 진찰 여유 2 mm의 절제생검은 진단과 두께 측정을 위한 수술이라, 가장자리가 깨끗해도 치료가 끝난 것이 아니다. 브레슬로 두께 2.6 mm는 2 mm를 넘으므로 여유 2 cm로 다시 넓게 절제한다. 두께가 1 mm를 넘고 만져지는 림프절이 없으므로 같은 수술에서 감시림프절 생검으로 숨은 전이를 확인한다."
   },
   {
    "id": "kmle-2026-0030",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "193217b2",
+   "hash": "ec5fe034",
    "topic": "Dermatology",
    "subtopic": "Stevens-Johnson Syndrome",
    "tags": [
@@ -105530,15 +105523,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0030.md",
-   "snippet": "30세 여성이 새 항경련제(라모트리진)를 시작한 지 2주 뒤 발열과 함께 통증성 홍반, 물집, 표피 박리가 생기고 입술·구강·결막 점막에 미란이 나타났다. Nikolsky 징후가 양성이다. 다음 중 가장 중요한 초기 처치는? A. 원인 약물 즉시 중단과 화상에 준하는 지지치료(체액·상처 관리) B. 원인 약물 유지하며 항히스타민만 투여 C. 국소 스테로이드 연고만 도포 D. 광범위 항생제 예방 없이 외래 경과관찰 E. 즉시 원",
-   "text": "Dermatology Stevens-Johnson Syndrome SJS/TEN Nikolsky sign drug reaction KMLE 2026 / Claude Routine 30세 여성이 새 항경련제(라모트리진)를 시작한 지 2주 뒤 발열과 함께 통증성 홍반, 물집, 표피 박리가 생기고 입술·구강·결막 점막에 미란이 나타났다. Nikolsky 징후가 양성이다. 다음 중 가장 중요한 초기 처치는? A. 원인 약물 즉시 중단과 화상에 준하는 지지치료(체액·상처 관리) B. 원인 약물 유지하며 항히스타민만 투여 C. 국소 스테로이드 연고만 도포 D. 광범위 항생제 예방 없이 외래 경과관찰 E. 즉시 원인 약물 재투여로 탈감작 약물 시작 후 발열, 점막 침범, 표피 박리와 Nikolsky 징후 양성은 스티븐스 존슨 증후군/독성표피괴사용해(SJS/TEN)다. 가장 중요한 것은 원인 약물의 즉각 중단이며, 화상센터에 준하는 체액·전해질·상처·안과 관리 등 집중 지지치료가 예후를 좌우한다. 원인 약물 재투여는 절대 금기다."
+   "snippet": "30세 여성이 새 항경련제(라모트리진)를 시작한 지 2주 뒤 발열과 함께 통증성 홍반, 물집, 표피 박리가 생기고 입술·구강·결막 점막에 미란이 나타났다. Nikolsky 징후가 양성이다. 다음 중 가장 중요한 초기 처치는? A. 국소 스테로이드 연고만 도포 B. 즉시 원인 약물 재투여로 탈감작 C. 원인 약물 유지하며 항히스타민만 투여 D. 광범위 항생제 예방 없이 외래 경과관찰 E. 원인 약물 즉시 중단과 화상에 준하는 지",
+   "text": "Dermatology Stevens-Johnson Syndrome SJS/TEN Nikolsky sign drug reaction KMLE 2026 / Claude Routine 30세 여성이 새 항경련제(라모트리진)를 시작한 지 2주 뒤 발열과 함께 통증성 홍반, 물집, 표피 박리가 생기고 입술·구강·결막 점막에 미란이 나타났다. Nikolsky 징후가 양성이다. 다음 중 가장 중요한 초기 처치는? A. 국소 스테로이드 연고만 도포 B. 즉시 원인 약물 재투여로 탈감작 C. 원인 약물 유지하며 항히스타민만 투여 D. 광범위 항생제 예방 없이 외래 경과관찰 E. 원인 약물 즉시 중단과 화상에 준하는 지지치료(체액·상처 관리) 약물 시작 후 발열, 점막 침범, 표피 박리와 Nikolsky 징후 양성은 스티븐스 존슨 증후군/독성표피괴사용해(SJS/TEN)다. 가장 중요한 것은 원인 약물의 즉각 중단이며, 화상센터에 준하는 체액·전해질·상처·안과 관리 등 집중 지지치료가 예후를 좌우한다. 원인 약물 재투여는 절대 금기다."
   },
   {
    "id": "kmle-2026-0029",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "edd56baf",
+   "hash": "2cb12529",
    "topic": "Obstetrics & Gynecology",
    "subtopic": "Postpartum Hemorrhage",
    "tags": [
@@ -105550,15 +105543,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0029.md",
-   "snippet": "35세 경산부가 질식 분만 직후 다량의 질출혈을 보인다. 자궁저부를 촉진하니 물렁하고 잘 수축되지 않으며, 산도 열상이나 잔류 태반의 증거는 없다. 다음 중 가장 먼저 시행할 처치로 적절한 것은? A. 자궁저부 마사지와 자궁수축제(옥시토신) 투여 B. 즉각적인 자궁적출술 C. 관찰만 하며 대기 D. 광범위 항생제 단독 E. 항응고제 투여 분만 직후 대량 출혈에 물렁한 자궁은 자궁이완(uterine atony)에 의한 산후출혈로",
-   "text": "Obstetrics & Gynecology Postpartum Hemorrhage postpartum hemorrhage uterine atony oxytocin KMLE 2026 / Claude Routine 35세 경산부가 질식 분만 직후 다량의 질출혈을 보인다. 자궁저부를 촉진하니 물렁하고 잘 수축되지 않으며, 산도 열상이나 잔류 태반의 증거는 없다. 다음 중 가장 먼저 시행할 처치로 적절한 것은? A. 자궁저부 마사지와 자궁수축제(옥시토신) 투여 B. 즉각적인 자궁적출술 C. 관찰만 하며 대기 D. 광범위 항생제 단독 E. 항응고제 투여 분만 직후 대량 출혈에 물렁한 자궁은 자궁이완(uterine atony)에 의한 산후출혈로, 산후출혈의 가장 흔한 원인이다. 먼저 양손 자궁마사지와 자궁수축제(옥시토신, 이어 메틸에르고노빈·카보프로스트 등)를 투여한다. 동시에 수액·수혈로 소생한다. 열상·잔류태반·응고장애도 함께 평가하며, 자궁적출술은 최후의 수단이다."
+   "snippet": "35세 경산부가 질식 분만 직후 다량의 질출혈을 보인다. 자궁저부를 촉진하니 물렁하고 잘 수축되지 않으며, 산도 열상이나 잔류 태반의 증거는 없다. 다음 중 가장 먼저 시행할 처치로 적절한 것은? A. 관찰만 하며 대기 B. 즉각적인 자궁적출술 C. 광범위 항생제 단독 D. 항응고제 투여 E. 자궁저부 마사지와 자궁수축제(옥시토신) 투여 분만 직후 대량 출혈에 물렁한 자궁은 자궁이완(uterine atony)에 의한 산후출혈로",
+   "text": "Obstetrics & Gynecology Postpartum Hemorrhage postpartum hemorrhage uterine atony oxytocin KMLE 2026 / Claude Routine 35세 경산부가 질식 분만 직후 다량의 질출혈을 보인다. 자궁저부를 촉진하니 물렁하고 잘 수축되지 않으며, 산도 열상이나 잔류 태반의 증거는 없다. 다음 중 가장 먼저 시행할 처치로 적절한 것은? A. 관찰만 하며 대기 B. 즉각적인 자궁적출술 C. 광범위 항생제 단독 D. 항응고제 투여 E. 자궁저부 마사지와 자궁수축제(옥시토신) 투여 분만 직후 대량 출혈에 물렁한 자궁은 자궁이완(uterine atony)에 의한 산후출혈로, 산후출혈의 가장 흔한 원인이다. 먼저 양손 자궁마사지와 자궁수축제(옥시토신, 이어 메틸에르고노빈·카보프로스트 등)를 투여한다. 동시에 수액·수혈로 소생한다. 열상·잔류태반·응고장애도 함께 평가하며, 자궁적출술은 최후의 수단이다."
   },
   {
    "id": "kmle-2026-0028",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "095423c4",
+   "hash": "410fe429",
    "topic": "Obstetrics & Gynecology",
    "subtopic": "Preeclampsia with Severe Features",
    "tags": [
@@ -105570,15 +105563,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0028.md",
-   "snippet": "임신 34주 초산모가 두통과 시야 흐림으로 왔다. 혈압 165/110 mmHg, 소변 단백뇨가 심하고 상복부 통증과 반사항진이 있다. 다음 중 자간증(경련) 예방을 위해 가장 적절한 약물은? A. 황산마그네슘(MgSO4) B. 페니토인 C. 디아제팜 정주 후 관찰 D. 만니톨 E. furosemide 중증 특징을 동반한 전자간증이다. 자간증(경련) 예방·치료의 1차 약물은 황산마그네슘으로, 페니토인·디아제팜보다 우수하다. 동시",
-   "text": "Obstetrics & Gynecology Preeclampsia with Severe Features preeclampsia magnesium sulfate eclampsia prevention KMLE 2026 / Claude Routine 임신 34주 초산모가 두통과 시야 흐림으로 왔다. 혈압 165/110 mmHg, 소변 단백뇨가 심하고 상복부 통증과 반사항진이 있다. 다음 중 자간증(경련) 예방을 위해 가장 적절한 약물은? A. 황산마그네슘(MgSO4) B. 페니토인 C. 디아제팜 정주 후 관찰 D. 만니톨 E. furosemide 중증 특징을 동반한 전자간증이다. 자간증(경련) 예방·치료의 1차 약물은 황산마그네슘으로, 페니토인·디아제팜보다 우수하다. 동시에 라베탈롤·하이드랄라진·니페디핀으로 심한 고혈압을 조절하고, 임신주수와 산모/태아 상태에 따라 분만(근치적 치료)을 계획한다. 마그네슘 투여 중 반사·호흡·소변량을 감시한다."
+   "snippet": "임신 34주 초산모가 두통과 시야 흐림으로 왔다. 혈압 165/110 mmHg, 소변 단백뇨가 심하고 상복부 통증과 반사항진이 있다. 다음 중 자간증(경련) 예방을 위해 가장 적절한 약물은? A. 황산마그네슘(MgSO4) B. 만니톨 C. furosemide D. 디아제팜 정주 후 관찰 E. 페니토인 중증 특징을 동반한 전자간증이다. 자간증(경련) 예방·치료의 1차 약물은 황산마그네슘으로, 페니토인·디아제팜보다 우수하다. 동시",
+   "text": "Obstetrics & Gynecology Preeclampsia with Severe Features preeclampsia magnesium sulfate eclampsia prevention KMLE 2026 / Claude Routine 임신 34주 초산모가 두통과 시야 흐림으로 왔다. 혈압 165/110 mmHg, 소변 단백뇨가 심하고 상복부 통증과 반사항진이 있다. 다음 중 자간증(경련) 예방을 위해 가장 적절한 약물은? A. 황산마그네슘(MgSO4) B. 만니톨 C. furosemide D. 디아제팜 정주 후 관찰 E. 페니토인 중증 특징을 동반한 전자간증이다. 자간증(경련) 예방·치료의 1차 약물은 황산마그네슘으로, 페니토인·디아제팜보다 우수하다. 동시에 라베탈롤·하이드랄라진·니페디핀으로 심한 고혈압을 조절하고, 임신주수와 산모/태아 상태에 따라 분만(근치적 치료)을 계획한다. 마그네슘 투여 중 반사·호흡·소변량을 감시한다."
   },
   {
    "id": "kmle-2026-0027",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "5e7a815d",
+   "hash": "c11840b4",
    "topic": "Pediatrics",
    "subtopic": "Intussusception",
    "tags": [
@@ -105590,15 +105583,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0027.md",
-   "snippet": "9개월 남아가 갑작스러운 발작적 복통으로 다리를 배로 끌어당기며 심하게 울다가 잠잠해지기를 반복한다. 이후 점액혈변(딸기잼 모양 대변)을 보였고, 우상복부에서 소시지 모양의 종괴가 만져진다. 다음 중 안정된 환아에서 가장 적절한 초기 처치는? A. 공기(또는 조영제) 관장을 통한 정복 B. 즉각적인 광범위 개복 장절제 C. 지사제 투여 후 귀가 D. 경구 수분 보충만 E. 상부위장관 내시경 간헐적 복통, 딸기잼 모양 혈변, 소",
-   "text": "Pediatrics Intussusception intussusception air enema currant jelly stool KMLE 2026 / Claude Routine 9개월 남아가 갑작스러운 발작적 복통으로 다리를 배로 끌어당기며 심하게 울다가 잠잠해지기를 반복한다. 이후 점액혈변(딸기잼 모양 대변)을 보였고, 우상복부에서 소시지 모양의 종괴가 만져진다. 다음 중 안정된 환아에서 가장 적절한 초기 처치는? A. 공기(또는 조영제) 관장을 통한 정복 B. 즉각적인 광범위 개복 장절제 C. 지사제 투여 후 귀가 D. 경구 수분 보충만 E. 상부위장관 내시경 간헐적 복통, 딸기잼 모양 혈변, 소시지 모양 복부 종괴는 영아 장중첩증의 전형이다. 복막염·천공·쇼크가 없는 안정된 환아에서는 공기(또는 조영제) 관장을 통한 비수술적 정복이 진단이자 치료다. 정복 실패, 천공, 복막염, 불안정 시 수술로 진행한다. 지사제는 적응이 아니다."
+   "snippet": "9개월 남아가 갑작스러운 발작적 복통으로 다리를 배로 끌어당기며 심하게 울다가 잠잠해지기를 반복한다. 이후 점액혈변(딸기잼 모양 대변)을 보였고, 우상복부에서 소시지 모양의 종괴가 만져진다. 다음 중 안정된 환아에서 가장 적절한 초기 처치는? A. 상부위장관 내시경 B. 즉각적인 광범위 개복 장절제 C. 경구 수분 보충만 D. 공기(또는 조영제) 관장을 통한 정복 E. 지사제 투여 후 귀가 간헐적 복통, 딸기잼 모양 혈변, 소",
+   "text": "Pediatrics Intussusception intussusception air enema currant jelly stool KMLE 2026 / Claude Routine 9개월 남아가 갑작스러운 발작적 복통으로 다리를 배로 끌어당기며 심하게 울다가 잠잠해지기를 반복한다. 이후 점액혈변(딸기잼 모양 대변)을 보였고, 우상복부에서 소시지 모양의 종괴가 만져진다. 다음 중 안정된 환아에서 가장 적절한 초기 처치는? A. 상부위장관 내시경 B. 즉각적인 광범위 개복 장절제 C. 경구 수분 보충만 D. 공기(또는 조영제) 관장을 통한 정복 E. 지사제 투여 후 귀가 간헐적 복통, 딸기잼 모양 혈변, 소시지 모양 복부 종괴는 영아 장중첩증의 전형이다. 복막염·천공·쇼크가 없는 안정된 환아에서는 공기(또는 조영제) 관장을 통한 비수술적 정복이 진단이자 치료다. 정복 실패, 천공, 복막염, 불안정 시 수술로 진행한다. 지사제는 적응이 아니다."
   },
   {
    "id": "kmle-2026-0026",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "ffb3a00f",
+   "hash": "b307ad30",
    "topic": "Pediatrics",
    "subtopic": "Kawasaki Disease",
    "tags": [
@@ -105610,35 +105603,36 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0026.md",
-   "snippet": "3세 남아가 5일간 지속되는 고열과 함께 양측 비화농성 결막충혈, 딸기혀, 입술 균열, 목의 림프절 종대, 손발의 부종과 몸통의 발진을 보인다. 다음 중 심각한 합병증 예방을 위해 가장 적절한 치료는? A. 정맥 면역글로불린(IVIG)과 아스피린 B. 경구 항생제 C. 항바이러스제 D. 전신 스테로이드 단독 E. 해열제만 투여하고 경과관찰 5일 이상 발열에 결막충혈, 구강점막 변화(딸기혀·입술균열), 경부림프절종대, 사지 변화",
-   "text": "Pediatrics Kawasaki Disease Kawasaki IVIG coronary aneurysm KMLE 2026 / Claude Routine 3세 남아가 5일간 지속되는 고열과 함께 양측 비화농성 결막충혈, 딸기혀, 입술 균열, 목의 림프절 종대, 손발의 부종과 몸통의 발진을 보인다. 다음 중 심각한 합병증 예방을 위해 가장 적절한 치료는? A. 정맥 면역글로불린(IVIG)과 아스피린 B. 경구 항생제 C. 항바이러스제 D. 전신 스테로이드 단독 E. 해열제만 투여하고 경과관찰 5일 이상 발열에 결막충혈, 구강점막 변화(딸기혀·입술균열), 경부림프절종대, 사지 변화, 발진이 동반되면 가와사키병을 진단한다. 가장 중요한 합병증은 관상동맥류이며, 발병 10일 이내 정맥 면역글로불린(IVIG)과 아스피린 투여로 관상동맥류 위험을 크게 낮춘다. 심초음파로 관상동맥을 추적한다."
+   "snippet": "3세 남아가 5일간 지속되는 고열과 함께 양측 비화농성 결막충혈, 딸기혀, 입술 균열, 목의 림프절 종대, 손발의 부종과 몸통의 발진을 보인다. 다음 중 심각한 합병증 예방을 위해 가장 적절한 치료는? A. 정맥 면역글로불린(IVIG)과 아스피린 B. 경구 항생제 C. 항바이러스제 D. 해열제만 투여하고 경과관찰 E. 전신 스테로이드 단독 5일 이상 발열에 결막충혈, 구강점막 변화(딸기혀·입술균열), 경부림프절종대, 사지 변화",
+   "text": "Pediatrics Kawasaki Disease Kawasaki IVIG coronary aneurysm KMLE 2026 / Claude Routine 3세 남아가 5일간 지속되는 고열과 함께 양측 비화농성 결막충혈, 딸기혀, 입술 균열, 목의 림프절 종대, 손발의 부종과 몸통의 발진을 보인다. 다음 중 심각한 합병증 예방을 위해 가장 적절한 치료는? A. 정맥 면역글로불린(IVIG)과 아스피린 B. 경구 항생제 C. 항바이러스제 D. 해열제만 투여하고 경과관찰 E. 전신 스테로이드 단독 5일 이상 발열에 결막충혈, 구강점막 변화(딸기혀·입술균열), 경부림프절종대, 사지 변화, 발진이 동반되면 가와사키병을 진단한다. 가장 중요한 합병증은 관상동맥류이며, 발병 10일 이내 정맥 면역글로불린(IVIG)과 아스피린 투여로 관상동맥류 위험을 크게 낮춘다. 심초음파로 관상동맥을 추적한다."
   },
   {
    "id": "kmle-2026-0025",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "14a5863b",
+   "hash": "561bcc9a",
    "topic": "Orthopedics",
-   "subtopic": "Septic Arthritis",
+   "subtopic": "Two Days of a Swollen, Exquisitely Painful Right Knee with Chills in a Man with Recurrent Knee Attacks Who Had a Knee Injection Ten Days Ago",
    "tags": [
-    "septic arthritis",
-    "joint aspiration",
-    "S. aureus"
+    "septic-arthritis",
+    "gout",
+    "synovial-fluid",
+    "joint-drainage"
    ],
    "source": "KMLE 2026 / Claude Routine",
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0025.md",
-   "snippet": "60세 당뇨 남성이 하루 사이 급격히 발생한 우측 무릎의 발열, 발적, 부종과 심한 통증으로 왔다. 관절을 움직이면 통증이 극심하고 체온이 38.5℃다. 다음 중 진단을 확정하고 치료를 시작하기 위해 가장 먼저 시행해야 할 것은? A. 관절천자(활액 검사·배양) B. 경구 진통제 처방 후 외래 추적 C. 관절내 스테로이드 주사 D. MRI만 시행 E. 물리치료 의뢰 급성 단관절 발열·발적·통증은 화농성(세균성) 관절염을 우선 ",
-   "text": "Orthopedics Septic Arthritis septic arthritis joint aspiration S. aureus KMLE 2026 / Claude Routine 60세 당뇨 남성이 하루 사이 급격히 발생한 우측 무릎의 발열, 발적, 부종과 심한 통증으로 왔다. 관절을 움직이면 통증이 극심하고 체온이 38.5℃다. 다음 중 진단을 확정하고 치료를 시작하기 위해 가장 먼저 시행해야 할 것은? A. 관절천자(활액 검사·배양) B. 경구 진통제 처방 후 외래 추적 C. 관절내 스테로이드 주사 D. MRI만 시행 E. 물리치료 의뢰 급성 단관절 발열·발적·통증은 화농성(세균성) 관절염을 우선 배제해야 하는 정형외과적 응급이다. 관절천자로 활액의 백혈구수(대개 50,000, 다형핵 우세)·그람염색·배양을 확인하는 것이 필수 첫 단계다. 이후 경험적 항생제(포도상구균 포함)와 관절 배액/세척을 시행한다. 확진 전 관절내 스테로이드는 금기다."
+   "snippet": "67세 남자가 이틀 전부터 오른쪽 무릎이 붓고 아파 걷지 못한다며 왔다. 어제부터 오한이 난다. 통풍으로 해마다 두세 번 같은 무릎이 아팠고, 열흘 전에도 의원에서 무릎에 주사를 맞고 가라앉았다고 한다. 오른쪽 무릎이 뜨겁고 부어 있으며 조금만 굽혀도 몹시 아파한다. 둘레 피부에 상처는 없고 다른 관절은 아프지 않다. 무릎 X선 사진에서 뼈가 파인 곳은 없다. 관절액을 뽑아 혈액과 함께 배양 검사를 보냈으며 결과는 이틀 뒤에 ",
+   "text": "Orthopedics Two Days of a Swollen, Exquisitely Painful Right Knee with Chills in a Man with Recurrent Knee Attacks Who Had a Knee Injection Ten Days Ago septic-arthritis gout synovial-fluid joint-drainage KMLE 2026 / Claude Routine 67세 남자가 이틀 전부터 오른쪽 무릎이 붓고 아파 걷지 못한다며 왔다. 어제부터 오한이 난다. 통풍으로 해마다 두세 번 같은 무릎이 아팠고, 열흘 전에도 의원에서 무릎에 주사를 맞고 가라앉았다고 한다. 오른쪽 무릎이 뜨겁고 부어 있으며 조금만 굽혀도 몹시 아파한다. 둘레 피부에 상처는 없고 다른 관절은 아프지 않다. 무릎 X선 사진에서 뼈가 파인 곳은 없다. 관절액을 뽑아 혈액과 함께 배양 검사를 보냈으며 결과는 이틀 뒤에 나온다. 다음 처치로 가장 적절한 것은? A. 경구 콜히친 후 배양 결과 확인 B. 관절안 스테로이드 주사와 안정 C. 경구 항생제와 소염제 투여 D. 정맥 항생제와 부목 고정 E. 정맥 항생제와 관절 배액 통풍 결정이 보여도 감염은 지워지지 않는다. 열과 오한이 있고 관절액 백혈구가 124,000/μL이면 세균 관절염이 함께 있다고 보고, 배양 검체를 보낸 뒤 정맥 항생제와 관절 배액을 함께 시작한다."
   },
   {
    "id": "kmle-2026-0024",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "c812f019",
+   "hash": "00e02956",
    "topic": "Orthopedics",
    "subtopic": "Compartment Syndrome",
    "tags": [
@@ -105650,15 +105644,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0024.md",
-   "snippet": "23세 남성이 경골 골절로 부목 고정 후 수 시간이 지나 점점 심해지는 종아리 통증을 호소한다. 진통제로도 조절되지 않고, 발가락의 수동 신전 시 통증이 극심하며 종아리가 팽팽하고 긴장되어 있다. 다음 중 가장 적절한 처치는? A. 응급 근막절개술(fasciotomy) B. 부목을 더 단단히 조임 C. 다리를 심장보다 높이 거상만 유지 D. 온찜질 후 재평가 E. 경구 진통제 증량 후 관찰 경골 골절 후 진통제에 반응하지 않는",
-   "text": "Orthopedics Compartment Syndrome compartment syndrome fasciotomy pain out of proportion KMLE 2026 / Claude Routine 23세 남성이 경골 골절로 부목 고정 후 수 시간이 지나 점점 심해지는 종아리 통증을 호소한다. 진통제로도 조절되지 않고, 발가락의 수동 신전 시 통증이 극심하며 종아리가 팽팽하고 긴장되어 있다. 다음 중 가장 적절한 처치는? A. 응급 근막절개술(fasciotomy) B. 부목을 더 단단히 조임 C. 다리를 심장보다 높이 거상만 유지 D. 온찜질 후 재평가 E. 경구 진통제 증량 후 관찰 경골 골절 후 진통제에 반응하지 않는 '비례 이상의 통증', 수동 신전 시 통증, 긴장된 구획은 구획증후군의 조기 징후다. 맥박 소실은 늦은 소견이므로 기다리면 안 된다. 확진 시 지체 없이 응급 근막절개술로 감압한다. 지연되면 근육·신경 괴사와 Volkmann 구축이 초래된다. 압박 부목을 조이는 것은 금기다."
+   "snippet": "23세 남성이 경골 골절로 부목 고정 후 수 시간이 지나 점점 심해지는 종아리 통증을 호소한다. 진통제로도 조절되지 않고, 발가락의 수동 신전 시 통증이 극심하며 종아리가 팽팽하고 긴장되어 있다. 다음 중 가장 적절한 처치는? A. 온찜질 후 재평가 B. 응급 근막절개술(fasciotomy) C. 부목을 더 단단히 조임 D. 다리를 심장보다 높이 거상만 유지 E. 경구 진통제 증량 후 관찰 경골 골절 후 진통제에 반응하지 않는",
+   "text": "Orthopedics Compartment Syndrome compartment syndrome fasciotomy pain out of proportion KMLE 2026 / Claude Routine 23세 남성이 경골 골절로 부목 고정 후 수 시간이 지나 점점 심해지는 종아리 통증을 호소한다. 진통제로도 조절되지 않고, 발가락의 수동 신전 시 통증이 극심하며 종아리가 팽팽하고 긴장되어 있다. 다음 중 가장 적절한 처치는? A. 온찜질 후 재평가 B. 응급 근막절개술(fasciotomy) C. 부목을 더 단단히 조임 D. 다리를 심장보다 높이 거상만 유지 E. 경구 진통제 증량 후 관찰 경골 골절 후 진통제에 반응하지 않는 '비례 이상의 통증', 수동 신전 시 통증, 긴장된 구획은 구획증후군의 조기 징후다. 맥박 소실은 늦은 소견이므로 기다리면 안 된다. 확진 시 지체 없이 응급 근막절개술로 감압한다. 지연되면 근육·신경 괴사와 Volkmann 구축이 초래된다. 압박 부목을 조이는 것은 금기다."
   },
   {
    "id": "kmle-2026-0023",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "f4fb19ba",
+   "hash": "21446f5d",
    "topic": "General Surgery",
    "subtopic": "Acute Cholecystitis",
    "tags": [
@@ -105670,15 +105664,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0023.md",
-   "snippet": "55세 비만 여성이 기름진 식사 후 발생한 우상복부 통증, 발열과 구토로 왔다. 우상복부 촉진 시 흡기 중단(Murphy 징후)이 양성이고, 복부초음파에서 담낭벽 비후와 담낭 주위 액체, 담석이 보인다. 다음 중 가장 적절한 치료 방침은? A. 금식·수액·항생제 후 담낭절제술(가급적 조기) B. 즉시 ERCP만 시행하고 담낭은 두기 C. 경구 담즙산 용해요법으로 외래 관찰 D. 진통제만 투여 후 귀가 E. 응급 간절제술 Mur",
-   "text": "General Surgery Acute Cholecystitis cholecystitis Murphy sign cholecystectomy KMLE 2026 / Claude Routine 55세 비만 여성이 기름진 식사 후 발생한 우상복부 통증, 발열과 구토로 왔다. 우상복부 촉진 시 흡기 중단(Murphy 징후)이 양성이고, 복부초음파에서 담낭벽 비후와 담낭 주위 액체, 담석이 보인다. 다음 중 가장 적절한 치료 방침은? A. 금식·수액·항생제 후 담낭절제술(가급적 조기) B. 즉시 ERCP만 시행하고 담낭은 두기 C. 경구 담즙산 용해요법으로 외래 관찰 D. 진통제만 투여 후 귀가 E. 응급 간절제술 Murphy 징후 양성과 초음파상 담낭벽 비후·담낭주위 액체·담석은 급성 담낭염이다. 초기에는 금식·정맥수액·진통·항생제로 안정화하고, 담낭절제술(가급적 조기 복강경)이 근치적 치료다. ERCP는 총담관결석/담관염이 동반될 때 적응이며, 급성 담낭염 자체의 치료는 아니다."
+   "snippet": "55세 비만 여성이 기름진 식사 후 발생한 우상복부 통증, 발열과 구토로 왔다. 우상복부 촉진 시 흡기 중단(Murphy 징후)이 양성이고, 복부초음파에서 담낭벽 비후와 담낭 주위 액체, 담석이 보인다. 다음 중 가장 적절한 치료 방침은? A. 진통제만 투여 후 귀가 B. 즉시 ERCP만 시행하고 담낭은 두기 C. 응급 간절제술 D. 금식·수액·항생제 후 담낭절제술(가급적 조기) E. 경구 담즙산 용해요법으로 외래 관찰 Mur",
+   "text": "General Surgery Acute Cholecystitis cholecystitis Murphy sign cholecystectomy KMLE 2026 / Claude Routine 55세 비만 여성이 기름진 식사 후 발생한 우상복부 통증, 발열과 구토로 왔다. 우상복부 촉진 시 흡기 중단(Murphy 징후)이 양성이고, 복부초음파에서 담낭벽 비후와 담낭 주위 액체, 담석이 보인다. 다음 중 가장 적절한 치료 방침은? A. 진통제만 투여 후 귀가 B. 즉시 ERCP만 시행하고 담낭은 두기 C. 응급 간절제술 D. 금식·수액·항생제 후 담낭절제술(가급적 조기) E. 경구 담즙산 용해요법으로 외래 관찰 Murphy 징후 양성과 초음파상 담낭벽 비후·담낭주위 액체·담석은 급성 담낭염이다. 초기에는 금식·정맥수액·진통·항생제로 안정화하고, 담낭절제술(가급적 조기 복강경)이 근치적 치료다. ERCP는 총담관결석/담관염이 동반될 때 적응이며, 급성 담낭염 자체의 치료는 아니다."
   },
   {
    "id": "kmle-2026-0022",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "42898ad8",
+   "hash": "69931a8b",
    "topic": "General Surgery",
    "subtopic": "Acute Appendicitis",
    "tags": [
@@ -105690,15 +105684,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0022.md",
-   "snippet": "19세 남성이 처음 배꼽 주위에서 시작해 우하복부로 이동한 통증, 식욕부진, 미열, 구역으로 왔다. 우하복부 McBurney 점에 압통과 반발통이 있고 백혈구가 증가되어 있다. 다음 중 가장 적절한 치료는? A. 충수절제술 B. 경구 항생제 처방 후 귀가 C. 관장 후 경과관찰 D. 진통제만 투여하고 24시간 관찰 E. 상부위장관 내시경 통증의 배꼽주위→우하복부 이동, McBurney 점 압통·반발통, 발열·백혈구증가는 급성 ",
-   "text": "General Surgery Acute Appendicitis appendicitis McBurney appendectomy KMLE 2026 / Claude Routine 19세 남성이 처음 배꼽 주위에서 시작해 우하복부로 이동한 통증, 식욕부진, 미열, 구역으로 왔다. 우하복부 McBurney 점에 압통과 반발통이 있고 백혈구가 증가되어 있다. 다음 중 가장 적절한 치료는? A. 충수절제술 B. 경구 항생제 처방 후 귀가 C. 관장 후 경과관찰 D. 진통제만 투여하고 24시간 관찰 E. 상부위장관 내시경 통증의 배꼽주위→우하복부 이동, McBurney 점 압통·반발통, 발열·백혈구증가는 급성 충수염의 전형이다. 표준 치료는 충수절제술(복강경)이며, 천공·복막염을 예방하기 위해 지체 없이 시행한다. 진단이 모호하면 복부 CT/초음파로 확인한다."
+   "snippet": "19세 남성이 처음 배꼽 주위에서 시작해 우하복부로 이동한 통증, 식욕부진, 미열, 구역으로 왔다. 우하복부 McBurney 점에 압통과 반발통이 있고 백혈구가 증가되어 있다. 다음 중 가장 적절한 치료는? A. 경구 항생제 처방 후 귀가 B. 충수절제술 C. 관장 후 경과관찰 D. 상부위장관 내시경 E. 진통제만 투여하고 24시간 관찰 통증의 배꼽주위→우하복부 이동, McBurney 점 압통·반발통, 발열·백혈구증가는 급성 ",
+   "text": "General Surgery Acute Appendicitis appendicitis McBurney appendectomy KMLE 2026 / Claude Routine 19세 남성이 처음 배꼽 주위에서 시작해 우하복부로 이동한 통증, 식욕부진, 미열, 구역으로 왔다. 우하복부 McBurney 점에 압통과 반발통이 있고 백혈구가 증가되어 있다. 다음 중 가장 적절한 치료는? A. 경구 항생제 처방 후 귀가 B. 충수절제술 C. 관장 후 경과관찰 D. 상부위장관 내시경 E. 진통제만 투여하고 24시간 관찰 통증의 배꼽주위→우하복부 이동, McBurney 점 압통·반발통, 발열·백혈구증가는 급성 충수염의 전형이다. 표준 치료는 충수절제술(복강경)이며, 천공·복막염을 예방하기 위해 지체 없이 시행한다. 진단이 모호하면 복부 CT/초음파로 확인한다."
   },
   {
    "id": "kmle-2026-0021",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "54567a6d",
+   "hash": "4e558520",
    "topic": "Psychiatry",
    "subtopic": "Alcohol Withdrawal",
    "tags": [
@@ -105710,15 +105704,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0021.md",
-   "snippet": "50세 남성이 만성 음주자로, 입원 후 48시간째 심한 손떨림, 발한, 빈맥, 혈압 상승과 함께 시각적 환각과 지남력 저하를 보인다. 다음 중 가장 적절한 1차 치료는? A. 벤조디아제핀(예: 로라제팜) B. 할로페리돌 단독 C. 베타차단제 단독 D. SSRI E. 즉시 알코올 재투여 만성 음주자에서 금주 후 자율신경 항진과 진전, 환각, 지남력 저하는 알코올 금단(진전섬망으로 진행 가능)이다. 1차 치료는 벤조디아제핀으로 발",
-   "text": "Psychiatry Alcohol Withdrawal alcohol withdrawal benzodiazepine delirium tremens KMLE 2026 / Claude Routine 50세 남성이 만성 음주자로, 입원 후 48시간째 심한 손떨림, 발한, 빈맥, 혈압 상승과 함께 시각적 환각과 지남력 저하를 보인다. 다음 중 가장 적절한 1차 치료는? A. 벤조디아제핀(예: 로라제팜) B. 할로페리돌 단독 C. 베타차단제 단독 D. SSRI E. 즉시 알코올 재투여 만성 음주자에서 금주 후 자율신경 항진과 진전, 환각, 지남력 저하는 알코올 금단(진전섬망으로 진행 가능)이다. 1차 치료는 벤조디아제핀으로 발작·진전섬망을 예방·조절한다. 티아민을 포도당 투여 전에 보충해 베르니케뇌병증을 예방한다. 항정신병약은 발작 역치를 낮추므로 단독 사용하지 않는다."
+   "snippet": "50세 남성이 만성 음주자로, 입원 후 48시간째 심한 손떨림, 발한, 빈맥, 혈압 상승과 함께 시각적 환각과 지남력 저하를 보인다. 다음 중 가장 적절한 1차 치료는? A. 할로페리돌 단독 B. 벤조디아제핀(예: 로라제팜) C. 즉시 알코올 재투여 D. 베타차단제 단독 E. SSRI 만성 음주자에서 금주 후 자율신경 항진과 진전, 환각, 지남력 저하는 알코올 금단(진전섬망으로 진행 가능)이다. 1차 치료는 벤조디아제핀으로 발",
+   "text": "Psychiatry Alcohol Withdrawal alcohol withdrawal benzodiazepine delirium tremens KMLE 2026 / Claude Routine 50세 남성이 만성 음주자로, 입원 후 48시간째 심한 손떨림, 발한, 빈맥, 혈압 상승과 함께 시각적 환각과 지남력 저하를 보인다. 다음 중 가장 적절한 1차 치료는? A. 할로페리돌 단독 B. 벤조디아제핀(예: 로라제팜) C. 즉시 알코올 재투여 D. 베타차단제 단독 E. SSRI 만성 음주자에서 금주 후 자율신경 항진과 진전, 환각, 지남력 저하는 알코올 금단(진전섬망으로 진행 가능)이다. 1차 치료는 벤조디아제핀으로 발작·진전섬망을 예방·조절한다. 티아민을 포도당 투여 전에 보충해 베르니케뇌병증을 예방한다. 항정신병약은 발작 역치를 낮추므로 단독 사용하지 않는다."
   },
   {
    "id": "kmle-2026-0020",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "6c23ab90",
+   "hash": "3a49e82b",
    "topic": "Psychiatry",
    "subtopic": "Major Depressive Disorder",
    "tags": [
@@ -105730,15 +105724,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0020.md",
-   "snippet": "28세 여성이 2개월 이상 지속된 우울한 기분, 흥미 상실, 불면, 식욕 저하, 집중력 저하와 무가치감을 호소한다. 자살 사고는 없고 조증 삽화 병력도 없다. 갑상선기능은 정상이다. 다음 중 1차 약물치료로 가장 적절한 것은? A. 선택적 세로토닌 재흡수 억제제(SSRI) B. 리튬 C. 벤조디아제핀 장기 단독요법 D. 항정신병약 E. 자극제(메틸페니데이트) 2주 이상 지속되는 우울감·흥미상실과 동반 증상(불면, 식욕·집중력 ",
-   "text": "Psychiatry Major Depressive Disorder MDD SSRI depression KMLE 2026 / Claude Routine 28세 여성이 2개월 이상 지속된 우울한 기분, 흥미 상실, 불면, 식욕 저하, 집중력 저하와 무가치감을 호소한다. 자살 사고는 없고 조증 삽화 병력도 없다. 갑상선기능은 정상이다. 다음 중 1차 약물치료로 가장 적절한 것은? A. 선택적 세로토닌 재흡수 억제제(SSRI) B. 리튬 C. 벤조디아제핀 장기 단독요법 D. 항정신병약 E. 자극제(메틸페니데이트) 2주 이상 지속되는 우울감·흥미상실과 동반 증상(불면, 식욕·집중력 저하, 무가치감)은 주요우울장애에 부합한다. 1차 약물은 SSRI로 효과·안전성이 우수하다. 리튬·항정신병약은 양극성·정신병적 특징이 있을 때 고려하고, 벤조디아제핀 장기 단독은 의존 위험으로 권장되지 않는다. 정신치료 병행이 도움이 된다."
+   "snippet": "28세 여성이 2개월 이상 지속된 우울한 기분, 흥미 상실, 불면, 식욕 저하, 집중력 저하와 무가치감을 호소한다. 자살 사고는 없고 조증 삽화 병력도 없다. 갑상선기능은 정상이다. 다음 중 1차 약물치료로 가장 적절한 것은? A. 항정신병약 B. 벤조디아제핀 장기 단독요법 C. 리튬 D. 자극제(메틸페니데이트) E. 선택적 세로토닌 재흡수 억제제(SSRI) 2주 이상 지속되는 우울감·흥미상실과 동반 증상(불면, 식욕·집중력 ",
+   "text": "Psychiatry Major Depressive Disorder MDD SSRI depression KMLE 2026 / Claude Routine 28세 여성이 2개월 이상 지속된 우울한 기분, 흥미 상실, 불면, 식욕 저하, 집중력 저하와 무가치감을 호소한다. 자살 사고는 없고 조증 삽화 병력도 없다. 갑상선기능은 정상이다. 다음 중 1차 약물치료로 가장 적절한 것은? A. 항정신병약 B. 벤조디아제핀 장기 단독요법 C. 리튬 D. 자극제(메틸페니데이트) E. 선택적 세로토닌 재흡수 억제제(SSRI) 2주 이상 지속되는 우울감·흥미상실과 동반 증상(불면, 식욕·집중력 저하, 무가치감)은 주요우울장애에 부합한다. 1차 약물은 SSRI로 효과·안전성이 우수하다. 리튬·항정신병약은 양극성·정신병적 특징이 있을 때 고려하고, 벤조디아제핀 장기 단독은 의존 위험으로 권장되지 않는다. 정신치료 병행이 도움이 된다."
   },
   {
    "id": "kmle-2026-0019",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "a21e619b",
+   "hash": "7f511805",
    "topic": "Neurology",
    "subtopic": "Guillain-Barre Syndrome",
    "tags": [
@@ -105750,15 +105744,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0019.md",
-   "snippet": "40세 남성이 1주 전 설사 후 발생하여 상행성으로 진행하는 양측 하지 위약과 심부건반사 소실로 왔다. 감각은 비교적 보존되어 있다. 뇌척수액 검사에서 세포수는 정상이나 단백질이 상승해 있다. 다음 중 가장 적절한 치료는? A. 정맥 면역글로불린(IVIG) 또는 혈장교환술 B. 고용량 경구 스테로이드 단독 C. 광범위 항생제 D. 항바이러스제 E. 대증치료만 하고 특이치료 없음 선행 감염(캄필로박터 등) 후 상행성 이완성 마비",
-   "text": "Neurology Guillain-Barre Syndrome GBS albuminocytologic dissociation IVIG KMLE 2026 / Claude Routine 40세 남성이 1주 전 설사 후 발생하여 상행성으로 진행하는 양측 하지 위약과 심부건반사 소실로 왔다. 감각은 비교적 보존되어 있다. 뇌척수액 검사에서 세포수는 정상이나 단백질이 상승해 있다. 다음 중 가장 적절한 치료는? A. 정맥 면역글로불린(IVIG) 또는 혈장교환술 B. 고용량 경구 스테로이드 단독 C. 광범위 항생제 D. 항바이러스제 E. 대증치료만 하고 특이치료 없음 선행 감염(캄필로박터 등) 후 상행성 이완성 마비와 반사소실, 뇌척수액의 단백세포해리(albuminocytologic dissociation)는 길랑 바레 증후군의 전형이다. 치료는 정맥 면역글로불린(IVIG) 또는 혈장교환술이며, 두 방법의 효과는 동등하다. 스테로이드는 단독으로 효과가 입증되지 않았다. 호흡근 마비 진행을 폐활량으로 감시한다."
+   "snippet": "40세 남성이 1주 전 설사 후 발생하여 상행성으로 진행하는 양측 하지 위약과 심부건반사 소실로 왔다. 감각은 비교적 보존되어 있다. 뇌척수액 검사에서 세포수는 정상이나 단백질이 상승해 있다. 다음 중 가장 적절한 치료는? A. 대증치료만 하고 특이치료 없음 B. 항바이러스제 C. 고용량 경구 스테로이드 단독 D. 광범위 항생제 E. 정맥 면역글로불린(IVIG) 또는 혈장교환술 선행 감염(캄필로박터 등) 후 상행성 이완성 마비",
+   "text": "Neurology Guillain-Barre Syndrome GBS albuminocytologic dissociation IVIG KMLE 2026 / Claude Routine 40세 남성이 1주 전 설사 후 발생하여 상행성으로 진행하는 양측 하지 위약과 심부건반사 소실로 왔다. 감각은 비교적 보존되어 있다. 뇌척수액 검사에서 세포수는 정상이나 단백질이 상승해 있다. 다음 중 가장 적절한 치료는? A. 대증치료만 하고 특이치료 없음 B. 항바이러스제 C. 고용량 경구 스테로이드 단독 D. 광범위 항생제 E. 정맥 면역글로불린(IVIG) 또는 혈장교환술 선행 감염(캄필로박터 등) 후 상행성 이완성 마비와 반사소실, 뇌척수액의 단백세포해리(albuminocytologic dissociation)는 길랑 바레 증후군의 전형이다. 치료는 정맥 면역글로불린(IVIG) 또는 혈장교환술이며, 두 방법의 효과는 동등하다. 스테로이드는 단독으로 효과가 입증되지 않았다. 호흡근 마비 진행을 폐활량으로 감시한다."
   },
   {
    "id": "kmle-2026-0018",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "2dce1d8f",
+   "hash": "7a8f6d94",
    "topic": "Neurology",
    "subtopic": "Acute Ischemic Stroke",
    "tags": [
@@ -105770,15 +105764,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0018.md",
-   "snippet": "67세 남성이 1시간 30분 전 갑자기 발생한 우측 편마비와 언어장애로 왔다. 혈압 160/90 mmHg, 혈당 130 mg/dL이다. 비조영 뇌 CT에서 출혈이나 조기 광범위 경색 소견은 없다. 최근 출혈·수술·항응고 병력은 없다. 다음 중 가장 적절한 치료는? A. 정맥 조직플라스미노겐활성제(tPA) 투여 B. 즉시 아스피린만 투여하고 귀가 C. 예방적 항경련제 D. 만니톨 정맥주사 E. 혈압을 즉시 정상으로 급격히 낮춤 ",
-   "text": "Neurology Acute Ischemic Stroke ischemic stroke tPA thrombolysis KMLE 2026 / Claude Routine 67세 남성이 1시간 30분 전 갑자기 발생한 우측 편마비와 언어장애로 왔다. 혈압 160/90 mmHg, 혈당 130 mg/dL이다. 비조영 뇌 CT에서 출혈이나 조기 광범위 경색 소견은 없다. 최근 출혈·수술·항응고 병력은 없다. 다음 중 가장 적절한 치료는? A. 정맥 조직플라스미노겐활성제(tPA) 투여 B. 즉시 아스피린만 투여하고 귀가 C. 예방적 항경련제 D. 만니톨 정맥주사 E. 혈압을 즉시 정상으로 급격히 낮춤 발병 4.5시간 이내의 급성 허혈성 뇌졸중에서 출혈이 배제되고 금기가 없으면 정맥 tPA(알테플라제)가 표준 치료다. 대혈관 폐색이면 기계적 혈전제거술을 추가 고려한다. 혈전용해 전 혈압은 185/110 미만으로 조절하되 지나친 급강하는 피한다. tPA 전 아스피린 단독은 재관류 기회를 놓치는 선택이다."
+   "snippet": "67세 남성이 1시간 30분 전 갑자기 발생한 우측 편마비와 언어장애로 왔다. 혈압 160/90 mmHg, 혈당 130 mg/dL이다. 비조영 뇌 CT에서 출혈이나 조기 광범위 경색 소견은 없다. 최근 출혈·수술·항응고 병력은 없다. 다음 중 가장 적절한 치료는? A. 만니톨 정맥주사 B. 즉시 아스피린만 투여하고 귀가 C. 정맥 조직플라스미노겐활성제(tPA) 투여 D. 예방적 항경련제 E. 혈압을 즉시 정상으로 급격히 낮춤 ",
+   "text": "Neurology Acute Ischemic Stroke ischemic stroke tPA thrombolysis KMLE 2026 / Claude Routine 67세 남성이 1시간 30분 전 갑자기 발생한 우측 편마비와 언어장애로 왔다. 혈압 160/90 mmHg, 혈당 130 mg/dL이다. 비조영 뇌 CT에서 출혈이나 조기 광범위 경색 소견은 없다. 최근 출혈·수술·항응고 병력은 없다. 다음 중 가장 적절한 치료는? A. 만니톨 정맥주사 B. 즉시 아스피린만 투여하고 귀가 C. 정맥 조직플라스미노겐활성제(tPA) 투여 D. 예방적 항경련제 E. 혈압을 즉시 정상으로 급격히 낮춤 발병 4.5시간 이내의 급성 허혈성 뇌졸중에서 출혈이 배제되고 금기가 없으면 정맥 tPA(알테플라제)가 표준 치료다. 대혈관 폐색이면 기계적 혈전제거술을 추가 고려한다. 혈전용해 전 혈압은 185/110 미만으로 조절하되 지나친 급강하는 피한다. tPA 전 아스피린 단독은 재관류 기회를 놓치는 선택이다."
   },
   {
    "id": "kmle-2026-0017",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "4c5afd92",
+   "hash": "0428df8e",
    "topic": "Rheumatology",
    "subtopic": "Acute Gout",
    "tags": [
@@ -105790,15 +105784,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0017.md",
-   "snippet": "52세 남성이 밤사이 갑자기 발생한 우측 첫째 발허리발가락관절의 극심한 통증, 발적, 부종으로 왔다. 음주 후 발생했고 이전에도 유사한 발작이 있었다. 관절액 검사에서 편광현미경상 음성 복굴절을 보이는 바늘모양 결정이 관찰된다. 다음 중 급성기 치료로 적절하지 않은 것은? A. NSAID(예: 나프록센) B. 콜히친 C. 전신 또는 관절내 스테로이드 D. 급성 발작 중 알로퓨리놀 새로 시작 E. 안정과 냉찜질 음성 복굴절 바늘",
-   "text": "Rheumatology Acute Gout gout monosodium urate colchicine KMLE 2026 / Claude Routine 52세 남성이 밤사이 갑자기 발생한 우측 첫째 발허리발가락관절의 극심한 통증, 발적, 부종으로 왔다. 음주 후 발생했고 이전에도 유사한 발작이 있었다. 관절액 검사에서 편광현미경상 음성 복굴절을 보이는 바늘모양 결정이 관찰된다. 다음 중 급성기 치료로 적절하지 않은 것은? A. NSAID(예: 나프록센) B. 콜히친 C. 전신 또는 관절내 스테로이드 D. 급성 발작 중 알로퓨리놀 새로 시작 E. 안정과 냉찜질 음성 복굴절 바늘모양 결정은 요산일나트륨(monosodium urate)으로 통풍의 확진 소견이다. 급성기 치료는 NSAID·콜히친·스테로이드다. 알로퓨리놀 같은 요산저하제를 급성 발작 중 새로 시작하면 혈청 요산의 급변으로 발작을 악화·연장시킬 수 있어 피한다(이미 복용 중이면 중단하지 않음). 발작이 가라앉은 뒤 예방적으로 시작한다."
+   "snippet": "52세 남성이 밤사이 갑자기 발생한 우측 첫째 발허리발가락관절의 극심한 통증, 발적, 부종으로 왔다. 음주 후 발생했고 이전에도 유사한 발작이 있었다. 관절액 검사에서 편광현미경상 음성 복굴절을 보이는 바늘모양 결정이 관찰된다. 다음 중 급성기 치료로 적절하지 않은 것은? A. 급성 발작 중 알로퓨리놀 새로 시작 B. 전신 또는 관절내 스테로이드 C. NSAID(예: 나프록센) D. 콜히친 E. 안정과 냉찜질 음성 복굴절 바늘",
+   "text": "Rheumatology Acute Gout gout monosodium urate colchicine KMLE 2026 / Claude Routine 52세 남성이 밤사이 갑자기 발생한 우측 첫째 발허리발가락관절의 극심한 통증, 발적, 부종으로 왔다. 음주 후 발생했고 이전에도 유사한 발작이 있었다. 관절액 검사에서 편광현미경상 음성 복굴절을 보이는 바늘모양 결정이 관찰된다. 다음 중 급성기 치료로 적절하지 않은 것은? A. 급성 발작 중 알로퓨리놀 새로 시작 B. 전신 또는 관절내 스테로이드 C. NSAID(예: 나프록센) D. 콜히친 E. 안정과 냉찜질 음성 복굴절 바늘모양 결정은 요산일나트륨(monosodium urate)으로 통풍의 확진 소견이다. 급성기 치료는 NSAID·콜히친·스테로이드다. 알로퓨리놀 같은 요산저하제를 급성 발작 중 새로 시작하면 혈청 요산의 급변으로 발작을 악화·연장시킬 수 있어 피한다(이미 복용 중이면 중단하지 않음). 발작이 가라앉은 뒤 예방적으로 시작한다."
   },
   {
    "id": "kmle-2026-0016",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "9754a67d",
+   "hash": "26a7ff87",
    "topic": "Rheumatology",
    "subtopic": "Systemic Lupus Erythematosus",
    "tags": [
@@ -105810,55 +105804,57 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0016.md",
-   "snippet": "26세 여성이 수개월간의 관절통, 뺨의 나비모양 발진, 광과민성과 구강궤양으로 왔다. 소변에서 단백뇨가 있고 혈액검사에서 백혈구감소와 혈소판감소가 관찰된다. 다음 중 이 질환에 가장 특이적인 자가항체는? A. 류마티스인자(RF) B. 항 이중가닥 DNA 항체(anti dsDNA) C. 항 CCP 항체 D. 항 Scl 70 항체 E. 항 미토콘드리아 항체 나비모양 발진·광과민·구강궤양·관절염·혈구감소·신장 침범은 전신홍반루푸스(",
-   "text": "Rheumatology Systemic Lupus Erythematosus SLE anti-dsDNA ANA KMLE 2026 / Claude Routine 26세 여성이 수개월간의 관절통, 뺨의 나비모양 발진, 광과민성과 구강궤양으로 왔다. 소변에서 단백뇨가 있고 혈액검사에서 백혈구감소와 혈소판감소가 관찰된다. 다음 중 이 질환에 가장 특이적인 자가항체는? A. 류마티스인자(RF) B. 항 이중가닥 DNA 항체(anti dsDNA) C. 항 CCP 항체 D. 항 Scl 70 항체 E. 항 미토콘드리아 항체 나비모양 발진·광과민·구강궤양·관절염·혈구감소·신장 침범은 전신홍반루푸스(SLE)를 시사한다. 항핵항체(ANA)는 민감하나 비특이적이며, 항 dsDNA와 항 Smith 항체가 SLE에 특이적이고 항 dsDNA는 루푸스신염 활성도와 상관한다. 항 CCP는 류마티스관절염, 항 Scl 70은 전신경화증에 특이적이다."
+   "snippet": "26세 여성이 수개월간의 관절통, 뺨의 나비모양 발진, 광과민성과 구강궤양으로 왔다. 소변에서 단백뇨가 있고 혈액검사에서 백혈구감소와 혈소판감소가 관찰된다. 다음 중 이 질환에 가장 특이적인 자가항체는? A. 항 CCP 항체 B. 류마티스인자(RF) C. 항 이중가닥 DNA 항체(anti dsDNA) D. 항 미토콘드리아 항체 E. 항 Scl 70 항체 나비모양 발진·광과민·구강궤양·관절염·혈구감소·신장 침범은 전신홍반루푸스(",
+   "text": "Rheumatology Systemic Lupus Erythematosus SLE anti-dsDNA ANA KMLE 2026 / Claude Routine 26세 여성이 수개월간의 관절통, 뺨의 나비모양 발진, 광과민성과 구강궤양으로 왔다. 소변에서 단백뇨가 있고 혈액검사에서 백혈구감소와 혈소판감소가 관찰된다. 다음 중 이 질환에 가장 특이적인 자가항체는? A. 항 CCP 항체 B. 류마티스인자(RF) C. 항 이중가닥 DNA 항체(anti dsDNA) D. 항 미토콘드리아 항체 E. 항 Scl 70 항체 나비모양 발진·광과민·구강궤양·관절염·혈구감소·신장 침범은 전신홍반루푸스(SLE)를 시사한다. 항핵항체(ANA)는 민감하나 비특이적이며, 항 dsDNA와 항 Smith 항체가 SLE에 특이적이고 항 dsDNA는 루푸스신염 활성도와 상관한다. 항 CCP는 류마티스관절염, 항 Scl 70은 전신경화증에 특이적이다."
   },
   {
    "id": "kmle-2026-0015",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "e86b03f4",
+   "hash": "12660350",
    "topic": "Hematology",
-   "subtopic": "Vitamin B12 Deficiency",
+   "subtopic": "Three Months of Fatigue and Numb Toes with Large Red Cells in a Man Who Drinks Daily and Skips Meals",
    "tags": [
-    "B12 deficiency",
+    "anemia",
     "macrocytic",
-    "subacute combined degeneration"
+    "neuropathy",
+    "alcohol"
    ],
    "source": "KMLE 2026 / Claude Routine",
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0015.md",
-   "snippet": "65세 여성이 수개월간 진행한 손발 저림과 보행 불안정, 피로로 왔다. 혈색소 9.0 g/dL, MCV 112 fL로 크고, 말초혈액도말에서 과분엽 호중구가 보인다. 진동감각과 위치감각이 저하되어 있다. 다음 중 가장 가능성이 높은 진단은? A. 철결핍성 빈혈 B. 비타민 B12 결핍(아급성 연합변성 동반) C. 유전성 구상적혈구증 D. 급성 골수성 백혈병 E. 지중해빈혈 거대적혈구성(MCV↑) 빈혈에 과분엽 호중구, 그리고 ",
-   "text": "Hematology Vitamin B12 Deficiency B12 deficiency macrocytic subacute combined degeneration KMLE 2026 / Claude Routine 65세 여성이 수개월간 진행한 손발 저림과 보행 불안정, 피로로 왔다. 혈색소 9.0 g/dL, MCV 112 fL로 크고, 말초혈액도말에서 과분엽 호중구가 보인다. 진동감각과 위치감각이 저하되어 있다. 다음 중 가장 가능성이 높은 진단은? A. 철결핍성 빈혈 B. 비타민 B12 결핍(아급성 연합변성 동반) C. 유전성 구상적혈구증 D. 급성 골수성 백혈병 E. 지중해빈혈 거대적혈구성(MCV↑) 빈혈에 과분엽 호중구, 그리고 후주·측삭 침범에 의한 진동/위치감각 저하(아급성 연합변성)는 비타민 B12 결핍의 전형이다. 메틸말론산·호모시스테인이 상승한다. 엽산 결핍은 유사한 거대적혈구성 빈혈을 유발하나 신경학적 결손은 없다. B12 보충으로 혈액학적 이상은 회복되나 신경 손상은 늦으면 비가역적이다."
+   "snippet": "55세 남자가 석 달 전부터 쉽게 지치고 발끝이 저리다며 왔다. 10년 넘게 소주를 하루 두 병씩 마셨고 밥을 자주 거른다. 위나 소장을 수술한 적이 없고 먹는 약은 없다. 결막이 창백하고 혀가 붉고 매끈하다. 양쪽 엄지발가락의 진동감각이 줄었으나 걸음은 정상이다. 말초혈액도말에서 큰 타원형 적혈구와 핵이 여섯 엽 이상으로 나뉜 호중구가 보인다. 활력징후와 검사 결과는 자료와 같다. 엽산을 투여하기 전에 추가할 검사로 가장 적",
+   "text": "Hematology Three Months of Fatigue and Numb Toes with Large Red Cells in a Man Who Drinks Daily and Skips Meals anemia macrocytic neuropathy alcohol KMLE 2026 / Claude Routine 55세 남자가 석 달 전부터 쉽게 지치고 발끝이 저리다며 왔다. 10년 넘게 소주를 하루 두 병씩 마셨고 밥을 자주 거른다. 위나 소장을 수술한 적이 없고 먹는 약은 없다. 결막이 창백하고 혀가 붉고 매끈하다. 양쪽 엄지발가락의 진동감각이 줄었으나 걸음은 정상이다. 말초혈액도말에서 큰 타원형 적혈구와 핵이 여섯 엽 이상으로 나뉜 호중구가 보인다. 활력징후와 검사 결과는 자료와 같다. 엽산을 투여하기 전에 추가할 검사로 가장 적절한 것은? A. 혈청 호모시스테인 B. 적혈구 엽산 C. 혈청 항내인자항체 D. 골수 흡인 검사 E. 혈청 메틸말론산 엽산이 낮은 거대적혈모구빈혈인데 비타민 B12가 경계값이고 발끝이 저리다. B12 결핍이 겹쳤는데 엽산만 주면 빈혈은 좋아져도 신경 손상이 진행한다. 호모시스테인은 두 결핍에서 모두 오르고, 메틸말론산은 B12 결핍에서만 오르므로 메틸말론산을 잰다."
   },
   {
    "id": "kmle-2026-0014",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "7c17915b",
+   "hash": "8ecb20f3",
    "topic": "Hematology",
-   "subtopic": "Iron Deficiency Anemia",
+   "subtopic": "Two Months of Tiring Easily with Small Red Cells in a Woman Whose Joint Disease Has Flared",
    "tags": [
-    "iron deficiency",
+    "anemia",
     "microcytic",
+    "inflammation",
     "ferritin"
    ],
    "source": "KMLE 2026 / Claude Routine",
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0014.md",
-   "snippet": "42세 여성이 피로와 어지럼으로 왔다. 월경과다 병력이 있다. 혈색소 8.5 g/dL, 평균적혈구용적(MCV) 68 fL로 낮고, 말초혈액도말에서 소구성 저색소성 적혈구가 보인다. 다음 중 진단에 가장 부합하는 검사 소견은? A. 혈청 페리틴 감소, 총철결합능 증가 B. 혈청 페리틴 증가, 총철결합능 감소 C. 혈청 비타민 B12 감소 D. 망상적혈구 증가와 직접쿰스 양성 E. 혈청 엽산 감소와 거대적혈모구 만성 월경과다에 의",
-   "text": "Hematology Iron Deficiency Anemia iron deficiency microcytic ferritin KMLE 2026 / Claude Routine 42세 여성이 피로와 어지럼으로 왔다. 월경과다 병력이 있다. 혈색소 8.5 g/dL, 평균적혈구용적(MCV) 68 fL로 낮고, 말초혈액도말에서 소구성 저색소성 적혈구가 보인다. 다음 중 진단에 가장 부합하는 검사 소견은? A. 혈청 페리틴 감소, 총철결합능 증가 B. 혈청 페리틴 증가, 총철결합능 감소 C. 혈청 비타민 B12 감소 D. 망상적혈구 증가와 직접쿰스 양성 E. 혈청 엽산 감소와 거대적혈모구 만성 월경과다에 의한 소구성 저색소성 빈혈은 철결핍성 빈혈의 전형이다. 저장철 고갈로 혈청 페리틴이 감소하고, 보상적으로 트랜스페린(총철결합능, TIBC)이 증가하며 트랜스페린 포화도는 낮다. 페리틴 증가·TIBC 감소는 만성질환 빈혈에 부합한다. 원인(출혈원) 규명과 철분 보충이 치료다."
+   "snippet": "47세 여자가 두 달 전부터 계단을 오르면 숨이 차고 쉽게 지친다며 왔다. 6년 전부터 류마티스관절염으로 메토트렉세이트와 엽산을 먹고 있고, 석 달 전부터 손목과 손가락이 더 붓고 아파 나프록센을 매일 먹는다. 검은 변이나 혈변을 본 적은 없고 월경은 규칙적이며 양이 늘지 않았다. 3년 전 건강검진에서 혈색소와 적혈구 크기는 정상이었다. 결막이 창백하고 양쪽 손목이 부어 있다. 활력징후와 검사 결과는 자료와 같다. 몸속 철이 ",
+   "text": "Hematology Two Months of Tiring Easily with Small Red Cells in a Woman Whose Joint Disease Has Flared anemia microcytic inflammation ferritin KMLE 2026 / Claude Routine 47세 여자가 두 달 전부터 계단을 오르면 숨이 차고 쉽게 지친다며 왔다. 6년 전부터 류마티스관절염으로 메토트렉세이트와 엽산을 먹고 있고, 석 달 전부터 손목과 손가락이 더 붓고 아파 나프록센을 매일 먹는다. 검은 변이나 혈변을 본 적은 없고 월경은 규칙적이며 양이 늘지 않았다. 3년 전 건강검진에서 혈색소와 적혈구 크기는 정상이었다. 결막이 창백하고 양쪽 손목이 부어 있다. 활력징후와 검사 결과는 자료와 같다. 몸속 철이 실제로 모자란지 가리기 위해 추가할 검사로 가장 적절한 것은? A. 수용성 트랜스페린 수용체 B. 적혈구 아연프로토포르피린 C. 혈청 에리트로포이에틴 D. 혈색소 전기영동 E. 말초혈액 망상적혈구 수 염증이 심하면 페리틴이 급성기 반응물질로 올라 저장철을 믿고 읽을 수 없다. 혈청 철과 트랜스페린 포화도는 철결핍과 염증성 빈혈에서 모두 낮다. 수용성 트랜스페린 수용체는 철결핍이 있을 때 오르고 염증만 있을 때는 오르지 않아 둘을 가른다."
   },
   {
    "id": "kmle-2026-0013",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "7bc03d4e",
+   "hash": "34c399e6",
    "topic": "Infectious Disease",
    "subtopic": "Pulmonary Tuberculosis",
    "tags": [
@@ -105870,15 +105866,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0013.md",
-   "snippet": "34세 남성이 3주 이상의 기침, 미열, 야간 발한과 체중감소로 왔다. 흉부 X선에서 우상엽 침윤과 공동이 보이고 객담 항산균 도말이 양성이다. 다음 중 초기 집중치료기(2개월)의 표준 약제 조합으로 가장 적절한 것은? A. 이소니아지드+리팜핀+피라진아마이드+에탐부톨 B. 아목시실린+클라불란산 C. 이소니아지드 단독 D. 리팜핀+아지스로마이신 E. 레보플록사신 단독 약제 감수성 폐결핵의 표준 초기치료는 이소니아지드(H)·리팜핀",
-   "text": "Infectious Disease Pulmonary Tuberculosis tuberculosis HRZE isoniazid KMLE 2026 / Claude Routine 34세 남성이 3주 이상의 기침, 미열, 야간 발한과 체중감소로 왔다. 흉부 X선에서 우상엽 침윤과 공동이 보이고 객담 항산균 도말이 양성이다. 다음 중 초기 집중치료기(2개월)의 표준 약제 조합으로 가장 적절한 것은? A. 이소니아지드+리팜핀+피라진아마이드+에탐부톨 B. 아목시실린+클라불란산 C. 이소니아지드 단독 D. 리팜핀+아지스로마이신 E. 레보플록사신 단독 약제 감수성 폐결핵의 표준 초기치료는 이소니아지드(H)·리팜핀(R)·피라진아마이드(Z)·에탐부톨(E) 4제를 2개월간 투여하는 집중치료기이며, 이후 H·R 2제로 4개월 유지한다. 단일제제 사용은 내성을 유발하므로 금기다. 결핵은 전염성 질환으로 신고와 접촉자 조사가 필요하다."
+   "snippet": "34세 남성이 3주 이상의 기침, 미열, 야간 발한과 체중감소로 왔다. 흉부 X선에서 우상엽 침윤과 공동이 보이고 객담 항산균 도말이 양성이다. 다음 중 초기 집중치료기(2개월)의 표준 약제 조합으로 가장 적절한 것은? A. 레보플록사신 단독 B. 아목시실린+클라불란산 C. 이소니아지드 단독 D. 이소니아지드+리팜핀+피라진아마이드+에탐부톨 E. 리팜핀+아지스로마이신 약제 감수성 폐결핵의 표준 초기치료는 이소니아지드(H)·리팜핀",
+   "text": "Infectious Disease Pulmonary Tuberculosis tuberculosis HRZE isoniazid KMLE 2026 / Claude Routine 34세 남성이 3주 이상의 기침, 미열, 야간 발한과 체중감소로 왔다. 흉부 X선에서 우상엽 침윤과 공동이 보이고 객담 항산균 도말이 양성이다. 다음 중 초기 집중치료기(2개월)의 표준 약제 조합으로 가장 적절한 것은? A. 레보플록사신 단독 B. 아목시실린+클라불란산 C. 이소니아지드 단독 D. 이소니아지드+리팜핀+피라진아마이드+에탐부톨 E. 리팜핀+아지스로마이신 약제 감수성 폐결핵의 표준 초기치료는 이소니아지드(H)·리팜핀(R)·피라진아마이드(Z)·에탐부톨(E) 4제를 2개월간 투여하는 집중치료기이며, 이후 H·R 2제로 4개월 유지한다. 단일제제 사용은 내성을 유발하므로 금기다. 결핵은 전염성 질환으로 신고와 접촉자 조사가 필요하다."
   },
   {
    "id": "kmle-2026-0012",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "17a7c32d",
+   "hash": "7d8f5921",
    "topic": "Infectious Disease",
    "subtopic": "Bacterial Meningitis",
    "tags": [
@@ -105890,15 +105886,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0012.md",
-   "snippet": "30세 남성이 고열, 심한 두통, 목경직으로 왔다. 의식은 명료하고 국소 신경학적 결손이나 유두부종은 없다. 세균성 뇌수막염이 의심된다. 다음 중 가장 적절한 초기 대응은? A. CT를 먼저 찍고 결과를 기다린 뒤 모든 처치 보류 B. 즉시 혈액배양 후 경험적 항생제(세프트리악손+반코마이신)와 덱사메타손 투여, 지체 없이 요추천자 C. 경구 항생제 처방 후 귀가 D. 항바이러스제 아시클로버 단독 E. 스테로이드만 투여하고 항생",
-   "text": "Infectious Disease Bacterial Meningitis meningitis ceftriaxone vancomycin dexamethasone KMLE 2026 / Claude Routine 30세 남성이 고열, 심한 두통, 목경직으로 왔다. 의식은 명료하고 국소 신경학적 결손이나 유두부종은 없다. 세균성 뇌수막염이 의심된다. 다음 중 가장 적절한 초기 대응은? A. CT를 먼저 찍고 결과를 기다린 뒤 모든 처치 보류 B. 즉시 혈액배양 후 경험적 항생제(세프트리악손+반코마이신)와 덱사메타손 투여, 지체 없이 요추천자 C. 경구 항생제 처방 후 귀가 D. 항바이러스제 아시클로버 단독 E. 스테로이드만 투여하고 항생제는 배양 결과까지 대기 세균성 뇌수막염은 응급으로, 유두부종·국소결손·의식저하 등 CT 선행 적응이 없으면 즉시 요추천자를 시행한다. 항생제는 지체하지 않는다: 혈액배양 채취 후 경험적 세프트리악손+반코마이신을 시작하고, 폐렴구균 뇌수막염의 신경학적 후유증을 줄이기 위해 덱사메타손을 항생제 직전/동시에 투여한다. 진단 지연이 예후를 악화시킨다."
+   "snippet": "30세 남성이 고열, 심한 두통, 목경직으로 왔다. 의식은 명료하고 국소 신경학적 결손이나 유두부종은 없다. 세균성 뇌수막염이 의심된다. 다음 중 가장 적절한 초기 대응은? A. 즉시 혈액배양 후 경험적 항생제(세프트리악손+반코마이신)와 덱사메타손 투여, 지체 없이 요추천자 B. 경구 항생제 처방 후 귀가 C. CT를 먼저 찍고 결과를 기다린 뒤 모든 처치 보류 D. 항바이러스제 아시클로버 단독 E. 스테로이드만 투여하고 항생",
+   "text": "Infectious Disease Bacterial Meningitis meningitis ceftriaxone vancomycin dexamethasone KMLE 2026 / Claude Routine 30세 남성이 고열, 심한 두통, 목경직으로 왔다. 의식은 명료하고 국소 신경학적 결손이나 유두부종은 없다. 세균성 뇌수막염이 의심된다. 다음 중 가장 적절한 초기 대응은? A. 즉시 혈액배양 후 경험적 항생제(세프트리악손+반코마이신)와 덱사메타손 투여, 지체 없이 요추천자 B. 경구 항생제 처방 후 귀가 C. CT를 먼저 찍고 결과를 기다린 뒤 모든 처치 보류 D. 항바이러스제 아시클로버 단독 E. 스테로이드만 투여하고 항생제는 배양 결과까지 대기 세균성 뇌수막염은 응급으로, 유두부종·국소결손·의식저하 등 CT 선행 적응이 없으면 즉시 요추천자를 시행한다. 항생제는 지체하지 않는다: 혈액배양 채취 후 경험적 세프트리악손+반코마이신을 시작하고, 폐렴구균 뇌수막염의 신경학적 후유증을 줄이기 위해 덱사메타손을 항생제 직전/동시에 투여한다. 진단 지연이 예후를 악화시킨다."
   },
   {
    "id": "kmle-2026-0011",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "933a5b4f",
+   "hash": "9c9c1de5",
    "topic": "Endocrinology",
    "subtopic": "Primary Aldosteronism",
    "tags": [
@@ -105910,15 +105906,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0011.md",
-   "snippet": "45세 남성이 3제 이상의 약제에도 조절되지 않는 고혈압으로 의뢰되었다. 혈청 칼륨 2.9 mmol/L로 낮고 대사성 알칼리증이 있으며, 이뇨제 사용력은 없다. 다음 중 진단을 위해 가장 먼저 시행할 검사는? A. 24시간 소변 메타네프린 B. 혈장 알도스테론/레닌 활성도 비(ARR) C. 새벽 코티솔 D. 갑상선기능검사 E. 신동맥 조영술 저항성 고혈압과 자발적 저칼륨혈증·대사성 알칼리증의 조합은 원발성 알도스테론증(Conn",
-   "text": "Endocrinology Primary Aldosteronism Conn syndrome aldosterone renin ratio hypokalemia KMLE 2026 / Claude Routine 45세 남성이 3제 이상의 약제에도 조절되지 않는 고혈압으로 의뢰되었다. 혈청 칼륨 2.9 mmol/L로 낮고 대사성 알칼리증이 있으며, 이뇨제 사용력은 없다. 다음 중 진단을 위해 가장 먼저 시행할 검사는? A. 24시간 소변 메타네프린 B. 혈장 알도스테론/레닌 활성도 비(ARR) C. 새벽 코티솔 D. 갑상선기능검사 E. 신동맥 조영술 저항성 고혈압과 자발적 저칼륨혈증·대사성 알칼리증의 조합은 원발성 알도스테론증(Conn 증후군)을 강하게 시사한다. 선별검사는 혈장 알도스테론/레닌 활성도 비(ARR)로, 알도스테론은 높고 레닌은 억제되어 비가 상승한다. 이후 확진검사와 부신 CT·부신정맥 채혈로 편측/양측을 구분한다. 메타네프린은 갈색세포종용이다."
+   "snippet": "45세 남성이 3제 이상의 약제에도 조절되지 않는 고혈압으로 의뢰되었다. 혈청 칼륨 2.9 mmol/L로 낮고 대사성 알칼리증이 있으며, 이뇨제 사용력은 없다. 다음 중 진단을 위해 가장 먼저 시행할 검사는? A. 24시간 소변 메타네프린 B. 갑상선기능검사 C. 새벽 코티솔 D. 신동맥 조영술 E. 혈장 알도스테론/레닌 활성도 비(ARR) 저항성 고혈압과 자발적 저칼륨혈증·대사성 알칼리증의 조합은 원발성 알도스테론증(Conn",
+   "text": "Endocrinology Primary Aldosteronism Conn syndrome aldosterone renin ratio hypokalemia KMLE 2026 / Claude Routine 45세 남성이 3제 이상의 약제에도 조절되지 않는 고혈압으로 의뢰되었다. 혈청 칼륨 2.9 mmol/L로 낮고 대사성 알칼리증이 있으며, 이뇨제 사용력은 없다. 다음 중 진단을 위해 가장 먼저 시행할 검사는? A. 24시간 소변 메타네프린 B. 갑상선기능검사 C. 새벽 코티솔 D. 신동맥 조영술 E. 혈장 알도스테론/레닌 활성도 비(ARR) 저항성 고혈압과 자발적 저칼륨혈증·대사성 알칼리증의 조합은 원발성 알도스테론증(Conn 증후군)을 강하게 시사한다. 선별검사는 혈장 알도스테론/레닌 활성도 비(ARR)로, 알도스테론은 높고 레닌은 억제되어 비가 상승한다. 이후 확진검사와 부신 CT·부신정맥 채혈로 편측/양측을 구분한다. 메타네프린은 갈색세포종용이다."
   },
   {
    "id": "kmle-2026-0010",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "9ed4173a",
+   "hash": "dd804efe",
    "topic": "Endocrinology",
    "subtopic": "Diabetic Ketoacidosis",
    "tags": [
@@ -105930,15 +105926,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0010.md",
-   "snippet": "22세 여성이 다음·다뇨와 복통, 구토로 왔다. 혈당 480 mg/dL, 동맥혈 pH 7.15, 혈청 중탄산 10 mmol/L, 소변 케톤 강양성이다. 혈청 칼륨은 5.4 mmol/L다. 정맥 수액을 시작하였다. 인슐린 정맥주입을 시작하기 전에 반드시 확인·감시해야 할 전해질은? A. 혈청 칼슘 B. 혈청 칼륨 C. 혈청 마그네슘 D. 혈청 인산 E. 혈청 아연 당뇨병성 케톤산증에서 총 체내 칼륨은 고갈되어 있으나 산증으로 혈",
-   "text": "Endocrinology Diabetic Ketoacidosis DKA insulin potassium KMLE 2026 / Claude Routine 22세 여성이 다음·다뇨와 복통, 구토로 왔다. 혈당 480 mg/dL, 동맥혈 pH 7.15, 혈청 중탄산 10 mmol/L, 소변 케톤 강양성이다. 혈청 칼륨은 5.4 mmol/L다. 정맥 수액을 시작하였다. 인슐린 정맥주입을 시작하기 전에 반드시 확인·감시해야 할 전해질은? A. 혈청 칼슘 B. 혈청 칼륨 C. 혈청 마그네슘 D. 혈청 인산 E. 혈청 아연 당뇨병성 케톤산증에서 총 체내 칼륨은 고갈되어 있으나 산증으로 혈청 칼륨이 정상~상승으로 보일 수 있다. 인슐린은 칼륨을 세포내로 이동시켜 급격한 저칼륨혈증과 치명적 부정맥을 유발할 수 있다. 따라서 칼륨이 3.3 mmol/L 미만이면 인슐린을 미루고 먼저 칼륨을 보충하며, 투여 중 지속 감시한다. 치료 축은 수액·인슐린·칼륨이다."
+   "snippet": "22세 여성이 다음·다뇨와 복통, 구토로 왔다. 혈당 480 mg/dL, 동맥혈 pH 7.15, 혈청 중탄산 10 mmol/L, 소변 케톤 강양성이다. 혈청 칼륨은 5.4 mmol/L다. 정맥 수액을 시작하였다. 인슐린 정맥주입을 시작하기 전에 반드시 확인·감시해야 할 전해질은? A. 혈청 인산 B. 혈청 아연 C. 혈청 칼륨 D. 혈청 칼슘 E. 혈청 마그네슘 당뇨병성 케톤산증에서 총 체내 칼륨은 고갈되어 있으나 산증으로 혈",
+   "text": "Endocrinology Diabetic Ketoacidosis DKA insulin potassium KMLE 2026 / Claude Routine 22세 여성이 다음·다뇨와 복통, 구토로 왔다. 혈당 480 mg/dL, 동맥혈 pH 7.15, 혈청 중탄산 10 mmol/L, 소변 케톤 강양성이다. 혈청 칼륨은 5.4 mmol/L다. 정맥 수액을 시작하였다. 인슐린 정맥주입을 시작하기 전에 반드시 확인·감시해야 할 전해질은? A. 혈청 인산 B. 혈청 아연 C. 혈청 칼륨 D. 혈청 칼슘 E. 혈청 마그네슘 당뇨병성 케톤산증에서 총 체내 칼륨은 고갈되어 있으나 산증으로 혈청 칼륨이 정상~상승으로 보일 수 있다. 인슐린은 칼륨을 세포내로 이동시켜 급격한 저칼륨혈증과 치명적 부정맥을 유발할 수 있다. 따라서 칼륨이 3.3 mmol/L 미만이면 인슐린을 미루고 먼저 칼륨을 보충하며, 투여 중 지속 감시한다. 치료 축은 수액·인슐린·칼륨이다."
   },
   {
    "id": "kmle-2026-0009",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "025976cc",
+   "hash": "740dbb17",
    "topic": "Nephrology",
    "subtopic": "Prerenal AKI",
    "tags": [
@@ -105950,8 +105946,8 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0009.md",
-   "snippet": "70세 남성이 3일간 심한 설사와 경구 섭취 저하 후 소변량 감소로 왔다. 혈압 90/55 mmHg, 점막이 건조하다. 혈청 크레아티닌이 상승했고 소변 검사에서 나트륨분획배설률(FENa) 0.5%, 소변 나트륨 15 mmol/L, 뚜렷한 원주(cast)는 없다. 다음 중 급성 콩팥손상의 원인으로 가장 적절한 것은? A. 급성 세뇨관괴사(ATN) B. 신전성(prerenal) 급성 콩팥손상 C. 급성 사구체신염 D. 요로폐쇄(신",
-   "text": "Nephrology Prerenal AKI AKI FENa prerenal KMLE 2026 / Claude Routine 70세 남성이 3일간 심한 설사와 경구 섭취 저하 후 소변량 감소로 왔다. 혈압 90/55 mmHg, 점막이 건조하다. 혈청 크레아티닌이 상승했고 소변 검사에서 나트륨분획배설률(FENa) 0.5%, 소변 나트륨 15 mmol/L, 뚜렷한 원주(cast)는 없다. 다음 중 급성 콩팥손상의 원인으로 가장 적절한 것은? A. 급성 세뇨관괴사(ATN) B. 신전성(prerenal) 급성 콩팥손상 C. 급성 사구체신염 D. 요로폐쇄(신후성) E. 급성 간질성 신염 설사·탈수로 인한 유효순환혈액량 감소, 낮은 FENa(<1%)와 낮은 소변 나트륨(<20), 정상 요침사는 신전성 급성 콩팥손상의 전형이다. 세뇨관은 아직 온전해 나트륨을 강하게 재흡수한다. ATN에서는 FENa 2%, 진흙색 과립원주가 보인다. 치료는 원인 교정과 수액 소생이다."
+   "snippet": "70세 남성이 3일간 심한 설사와 경구 섭취 저하 후 소변량 감소로 왔다. 혈압 90/55 mmHg, 점막이 건조하다. 혈청 크레아티닌이 상승했고 소변 검사에서 나트륨분획배설률(FENa) 0.5%, 소변 나트륨 15 mmol/L, 뚜렷한 원주(cast)는 없다. 다음 중 급성 콩팥손상의 원인으로 가장 적절한 것은? A. 급성 사구체신염 B. 신전성(prerenal) 급성 콩팥손상 C. 급성 세뇨관괴사(ATN) D. 요로폐쇄(신",
+   "text": "Nephrology Prerenal AKI AKI FENa prerenal KMLE 2026 / Claude Routine 70세 남성이 3일간 심한 설사와 경구 섭취 저하 후 소변량 감소로 왔다. 혈압 90/55 mmHg, 점막이 건조하다. 혈청 크레아티닌이 상승했고 소변 검사에서 나트륨분획배설률(FENa) 0.5%, 소변 나트륨 15 mmol/L, 뚜렷한 원주(cast)는 없다. 다음 중 급성 콩팥손상의 원인으로 가장 적절한 것은? A. 급성 사구체신염 B. 신전성(prerenal) 급성 콩팥손상 C. 급성 세뇨관괴사(ATN) D. 요로폐쇄(신후성) E. 급성 간질성 신염 설사·탈수로 인한 유효순환혈액량 감소, 낮은 FENa(<1%)와 낮은 소변 나트륨(<20), 정상 요침사는 신전성 급성 콩팥손상의 전형이다. 세뇨관은 아직 온전해 나트륨을 강하게 재흡수한다. ATN에서는 FENa 2%, 진흙색 과립원주가 보인다. 치료는 원인 교정과 수액 소생이다."
   },
   {
    "id": "kmle-2026-0008",
@@ -105978,7 +105974,7 @@ window.MEDKOS_INDEX = {
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "65bef96a",
+   "hash": "2d13180b",
    "topic": "Gastroenterology",
    "subtopic": "Acute Pancreatitis",
    "tags": [
@@ -105990,15 +105986,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0007.md",
-   "snippet": "48세 여성이 명치에서 등으로 뻗치는 심한 상복부 통증과 구토로 왔다. 혈청 리파아제가 정상 상한의 5배로 상승했고 복부초음파에서 담석과 담관 확장이 보인다. 다음 중 초기 치료로 가장 중요한 것은? A. 즉각적인 개복 췌장절제술 B. 정맥 수액 소생과 통증 조절 C. 고지방 경장영양 즉시 시작 D. 광범위 항생제 예방 투여 E. 경구 담즙산 용해요법 급성 췌장염 초기 치료의 핵심은 목표지향 정맥 수액 소생(젖산링거 — 24시",
-   "text": "Gastroenterology Acute Pancreatitis acute pancreatitis gallstone fluid resuscitation KMLE 2026 / Claude Routine 48세 여성이 명치에서 등으로 뻗치는 심한 상복부 통증과 구토로 왔다. 혈청 리파아제가 정상 상한의 5배로 상승했고 복부초음파에서 담석과 담관 확장이 보인다. 다음 중 초기 치료로 가장 중요한 것은? A. 즉각적인 개복 췌장절제술 B. 정맥 수액 소생과 통증 조절 C. 고지방 경장영양 즉시 시작 D. 광범위 항생제 예방 투여 E. 경구 담즙산 용해요법 급성 췌장염 초기 치료의 핵심은 목표지향 정맥 수액 소생(젖산링거 — 24시간 4 L 넘는 과다 수액은 피한다)과 통증 조절이며, 국내 지침은 가능하면 조기 경구 식이를 권한다(대한췌장담도학회 급성췌장염 진료지침, Gut Liver 2023;17:39–40). 예방적 항생제는 감염성 괴사가 없는 한 권장되지 않는다. 담석성 췌장염에서 담관염·폐쇄가 동반되면 ERCP를 고려하고, 담낭절제술은 회복 후 시행한다. 초기에 즉각적 췌장절제는 적응이 아니다."
+   "snippet": "48세 여성이 명치에서 등으로 뻗치는 심한 상복부 통증과 구토로 왔다. 혈청 리파아제가 정상 상한의 5배로 상승했고 복부초음파에서 담석과 담관 확장이 보인다. 다음 중 초기 치료로 가장 중요한 것은? A. 정맥 수액 소생과 통증 조절 B. 고지방 경장영양 즉시 시작 C. 광범위 항생제 예방 투여 D. 즉각적인 개복 췌장절제술 E. 경구 담즙산 용해요법 급성 췌장염 초기 치료의 핵심은 목표지향 정맥 수액 소생(젖산링거 — 24시",
+   "text": "Gastroenterology Acute Pancreatitis acute pancreatitis gallstone fluid resuscitation KMLE 2026 / Claude Routine 48세 여성이 명치에서 등으로 뻗치는 심한 상복부 통증과 구토로 왔다. 혈청 리파아제가 정상 상한의 5배로 상승했고 복부초음파에서 담석과 담관 확장이 보인다. 다음 중 초기 치료로 가장 중요한 것은? A. 정맥 수액 소생과 통증 조절 B. 고지방 경장영양 즉시 시작 C. 광범위 항생제 예방 투여 D. 즉각적인 개복 췌장절제술 E. 경구 담즙산 용해요법 급성 췌장염 초기 치료의 핵심은 목표지향 정맥 수액 소생(젖산링거 — 24시간 4 L 넘는 과다 수액은 피한다)과 통증 조절이며, 국내 지침은 가능하면 조기 경구 식이를 권한다(대한췌장담도학회 급성췌장염 진료지침, Gut Liver 2023;17:39–40). 예방적 항생제는 감염성 괴사가 없는 한 권장되지 않는다. 담석성 췌장염에서 담관염·폐쇄가 동반되면 ERCP를 고려하고, 담낭절제술은 회복 후 시행한다. 초기에 즉각적 췌장절제는 적응이 아니다."
   },
   {
    "id": "kmle-2026-0006",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "5ef96b6e",
+   "hash": "ee410950",
    "topic": "Gastroenterology",
    "subtopic": "Variceal Bleeding",
    "tags": [
@@ -106010,15 +106006,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0006.md",
-   "snippet": "55세 남성이 다량의 토혈로 응급실에 왔다. 만성 B형간염과 간경변 병력이 있고, 복수와 거미상혈관종이 관찰된다. 혈압 90/60 mmHg, 맥박 118회/분이다. 수액 소생을 시작하였다. 다음 중 내시경 시행 전·후로 함께 투여해야 할 약물로 가장 적절한 것은? A. 오메프라졸 단독 B. 옥트레오타이드(내장혈관 수축제)와 예방적 항생제 C. 경구 철분제 D. 와파린 E. 프로프라놀롤 정맥주사 후 즉시 퇴원 간경변 환자의 상부",
-   "text": "Gastroenterology Variceal Bleeding variceal bleeding cirrhosis octreotide KMLE 2026 / Claude Routine 55세 남성이 다량의 토혈로 응급실에 왔다. 만성 B형간염과 간경변 병력이 있고, 복수와 거미상혈관종이 관찰된다. 혈압 90/60 mmHg, 맥박 118회/분이다. 수액 소생을 시작하였다. 다음 중 내시경 시행 전·후로 함께 투여해야 할 약물로 가장 적절한 것은? A. 오메프라졸 단독 B. 옥트레오타이드(내장혈관 수축제)와 예방적 항생제 C. 경구 철분제 D. 와파린 E. 프로프라놀롤 정맥주사 후 즉시 퇴원 간경변 환자의 상부위장관 출혈은 식도정맥류 출혈을 우선 의심한다. 내시경적 결찰(EVL) 전후로 내장혈관 수축제(옥트레오타이드/터리프레신)로 문맥압을 낮추고, 세균감염·재출혈·사망을 줄이기 위해 예방적 항생제(세프트리악손 등)를 반드시 투여한다. 비선택적 베타차단제는 급성 출혈기가 아닌 이차예방 약물이다."
+   "snippet": "55세 남성이 다량의 토혈로 응급실에 왔다. 만성 B형간염과 간경변 병력이 있고, 복수와 거미상혈관종이 관찰된다. 혈압 90/60 mmHg, 맥박 118회/분이다. 수액 소생을 시작하였다. 다음 중 내시경 시행 전·후로 함께 투여해야 할 약물로 가장 적절한 것은? A. 와파린 B. 옥트레오타이드(내장혈관 수축제)와 예방적 항생제 C. 프로프라놀롤 정맥주사 후 즉시 퇴원 D. 경구 철분제 E. 오메프라졸 단독 간경변 환자의 상부",
+   "text": "Gastroenterology Variceal Bleeding variceal bleeding cirrhosis octreotide KMLE 2026 / Claude Routine 55세 남성이 다량의 토혈로 응급실에 왔다. 만성 B형간염과 간경변 병력이 있고, 복수와 거미상혈관종이 관찰된다. 혈압 90/60 mmHg, 맥박 118회/분이다. 수액 소생을 시작하였다. 다음 중 내시경 시행 전·후로 함께 투여해야 할 약물로 가장 적절한 것은? A. 와파린 B. 옥트레오타이드(내장혈관 수축제)와 예방적 항생제 C. 프로프라놀롤 정맥주사 후 즉시 퇴원 D. 경구 철분제 E. 오메프라졸 단독 간경변 환자의 상부위장관 출혈은 식도정맥류 출혈을 우선 의심한다. 내시경적 결찰(EVL) 전후로 내장혈관 수축제(옥트레오타이드/터리프레신)로 문맥압을 낮추고, 세균감염·재출혈·사망을 줄이기 위해 예방적 항생제(세프트리악손 등)를 반드시 투여한다. 비선택적 베타차단제는 급성 출혈기가 아닌 이차예방 약물이다."
   },
   {
    "id": "kmle-2026-0005",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "af892a3f",
+   "hash": "6c93553d",
    "topic": "Pulmonology",
    "subtopic": "COPD Exacerbation",
    "tags": [
@@ -106030,15 +106026,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0005.md",
-   "snippet": "68세 남성이 40갑년의 흡연력이 있고 3일 전부터 기침, 화농성 가래 증가와 호흡곤란 악화로 왔다. 청진에서 양측 천명음이 들리고 호기 연장이 관찰된다. SpO2는 실내공기에서 88%다. 다음 중 급성 악화에 대한 치료로 가장 적절한 조합은? A. 흡입 기관지확장제 + 전신 스테로이드 + 항생제 B. 이뇨제 + 디곡신 C. 고용량 흡입 스테로이드 단독 D. 즉시 기관내삽관 E. 항응고제 + 혈전용해제 COPD 급성 악화의 표",
-   "text": "Pulmonology COPD Exacerbation COPD exacerbation systemic steroid KMLE 2026 / Claude Routine 68세 남성이 40갑년의 흡연력이 있고 3일 전부터 기침, 화농성 가래 증가와 호흡곤란 악화로 왔다. 청진에서 양측 천명음이 들리고 호기 연장이 관찰된다. SpO2는 실내공기에서 88%다. 다음 중 급성 악화에 대한 치료로 가장 적절한 조합은? A. 흡입 기관지확장제 + 전신 스테로이드 + 항생제 B. 이뇨제 + 디곡신 C. 고용량 흡입 스테로이드 단독 D. 즉시 기관내삽관 E. 항응고제 + 혈전용해제 COPD 급성 악화의 표준 치료는 단시간 작용 흡입 기관지확장제(SABA±SAMA), 전신 스테로이드(입원기간·재발 감소), 그리고 화농성 가래 증가 등 세균감염 시사 시 항생제다. 산소는 SpO2 88~92% 목표로 조절 투여한다. 대부분 기관내삽관 없이 관리되며, 이뇨제·디곡신은 심부전 치료다."
+   "snippet": "68세 남성이 40갑년의 흡연력이 있고 3일 전부터 기침, 화농성 가래 증가와 호흡곤란 악화로 왔다. 청진에서 양측 천명음이 들리고 호기 연장이 관찰된다. SpO2는 실내공기에서 88%다. 다음 중 급성 악화에 대한 치료로 가장 적절한 조합은? A. 항응고제 + 혈전용해제 B. 고용량 흡입 스테로이드 단독 C. 흡입 기관지확장제 + 전신 스테로이드 + 항생제 D. 즉시 기관내삽관 E. 이뇨제 + 디곡신 COPD 급성 악화의 표",
+   "text": "Pulmonology COPD Exacerbation COPD exacerbation systemic steroid KMLE 2026 / Claude Routine 68세 남성이 40갑년의 흡연력이 있고 3일 전부터 기침, 화농성 가래 증가와 호흡곤란 악화로 왔다. 청진에서 양측 천명음이 들리고 호기 연장이 관찰된다. SpO2는 실내공기에서 88%다. 다음 중 급성 악화에 대한 치료로 가장 적절한 조합은? A. 항응고제 + 혈전용해제 B. 고용량 흡입 스테로이드 단독 C. 흡입 기관지확장제 + 전신 스테로이드 + 항생제 D. 즉시 기관내삽관 E. 이뇨제 + 디곡신 COPD 급성 악화의 표준 치료는 단시간 작용 흡입 기관지확장제(SABA±SAMA), 전신 스테로이드(입원기간·재발 감소), 그리고 화농성 가래 증가 등 세균감염 시사 시 항생제다. 산소는 SpO2 88~92% 목표로 조절 투여한다. 대부분 기관내삽관 없이 관리되며, 이뇨제·디곡신은 심부전 치료다."
   },
   {
    "id": "kmle-2026-0004",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "27277906",
+   "hash": "ffbb4d4d",
    "topic": "Pulmonology",
    "subtopic": "Tension Pneumothorax",
    "tags": [
@@ -106050,15 +106046,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0004.md",
-   "snippet": "25세 남성이 교통사고 후 좌측 흉부 외상으로 이송되었다. 호흡곤란이 심하고 혈압 80/50 mmHg, 맥박 130회/분이다. 좌측 호흡음이 들리지 않고 타진 시 과공명음이 들리며, 기관이 우측으로 편위되어 있고 경정맥이 확장되어 있다. 다음 중 가장 먼저 시행해야 할 처치는? A. 흉부 CT 촬영 B. 좌측 흉강에 즉시 바늘감압 C. 기관지내시경 D. 정맥 수액만 투여 후 관찰 E. 심장초음파 편측 호흡음 소실·과공명·기관 ",
-   "text": "Pulmonology Tension Pneumothorax tension pneumothorax needle decompression trauma KMLE 2026 / Claude Routine 25세 남성이 교통사고 후 좌측 흉부 외상으로 이송되었다. 호흡곤란이 심하고 혈압 80/50 mmHg, 맥박 130회/분이다. 좌측 호흡음이 들리지 않고 타진 시 과공명음이 들리며, 기관이 우측으로 편위되어 있고 경정맥이 확장되어 있다. 다음 중 가장 먼저 시행해야 할 처치는? A. 흉부 CT 촬영 B. 좌측 흉강에 즉시 바늘감압 C. 기관지내시경 D. 정맥 수액만 투여 후 관찰 E. 심장초음파 편측 호흡음 소실·과공명·기관 편위·저혈압·경정맥 확장은 긴장성 기흉(tension pneumothorax)의 전형적 소견이다. 이는 임상적 진단이며, 영상 확인을 기다리지 않고 즉시 바늘감압(2번째 늑간 쇄골중앙선 또는 4~5번째 늑간 전액와선)으로 감압한 뒤 흉관을 삽입한다. CT를 먼저 찍는 것은 치명적 지연이다."
+   "snippet": "25세 남성이 교통사고 후 좌측 흉부 외상으로 이송되었다. 호흡곤란이 심하고 혈압 80/50 mmHg, 맥박 130회/분이다. 좌측 호흡음이 들리지 않고 타진 시 과공명음이 들리며, 기관이 우측으로 편위되어 있고 경정맥이 확장되어 있다. 다음 중 가장 먼저 시행해야 할 처치는? A. 좌측 흉강에 즉시 바늘감압 B. 정맥 수액만 투여 후 관찰 C. 흉부 CT 촬영 D. 기관지내시경 E. 심장초음파 편측 호흡음 소실·과공명·기관 ",
+   "text": "Pulmonology Tension Pneumothorax tension pneumothorax needle decompression trauma KMLE 2026 / Claude Routine 25세 남성이 교통사고 후 좌측 흉부 외상으로 이송되었다. 호흡곤란이 심하고 혈압 80/50 mmHg, 맥박 130회/분이다. 좌측 호흡음이 들리지 않고 타진 시 과공명음이 들리며, 기관이 우측으로 편위되어 있고 경정맥이 확장되어 있다. 다음 중 가장 먼저 시행해야 할 처치는? A. 좌측 흉강에 즉시 바늘감압 B. 정맥 수액만 투여 후 관찰 C. 흉부 CT 촬영 D. 기관지내시경 E. 심장초음파 편측 호흡음 소실·과공명·기관 편위·저혈압·경정맥 확장은 긴장성 기흉(tension pneumothorax)의 전형적 소견이다. 이는 임상적 진단이며, 영상 확인을 기다리지 않고 즉시 바늘감압(2번째 늑간 쇄골중앙선 또는 4~5번째 늑간 전액와선)으로 감압한 뒤 흉관을 삽입한다. CT를 먼저 찍는 것은 치명적 지연이다."
   },
   {
    "id": "kmle-2026-0003",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "a12f2ac1",
+   "hash": "bb6ceb9f",
    "topic": "Cardiology",
    "subtopic": "Atrial Fibrillation",
    "tags": [
@@ -106070,15 +106066,15 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0003.md",
-   "snippet": "74세 여성이 두근거림으로 내원하였다. 심전도에서 불규칙한 R R 간격과 P파 소실을 보이는 심방세동이 확인되었다. 과거력에 고혈압과 당뇨병이 있고 뇌졸중 병력은 없다. 판막질환은 없다. 다음 중 뇌졸중 예방을 위해 가장 적절한 치료는? A. 아스피린 단독 B. 경구 항응고제(DOAC) C. 항응고 불필요, 경과관찰 D. 클로피도그렐 단독 E. 저용량 스타틴 CHA2DS2 VASc 점수는 나이 74세(1) + 여성(1) + 고",
-   "text": "Cardiology Atrial Fibrillation atrial fibrillation CHA2DS2-VASc DOAC KMLE 2026 / Claude Routine 74세 여성이 두근거림으로 내원하였다. 심전도에서 불규칙한 R R 간격과 P파 소실을 보이는 심방세동이 확인되었다. 과거력에 고혈압과 당뇨병이 있고 뇌졸중 병력은 없다. 판막질환은 없다. 다음 중 뇌졸중 예방을 위해 가장 적절한 치료는? A. 아스피린 단독 B. 경구 항응고제(DOAC) C. 항응고 불필요, 경과관찰 D. 클로피도그렐 단독 E. 저용량 스타틴 CHA2DS2 VASc 점수는 나이 74세(1) + 여성(1) + 고혈압(1) + 당뇨(1) = 4점으로 높은 뇌졸중 위험군이다. 비판막성 심방세동에서 이 정도 점수면 경구 항응고요법(DOAC 우선)이 표준이다. 아스피린·클로피도그렐 등 항혈소판제 단독은 뇌졸중 예방 효과가 항응고제에 비해 열등하다."
+   "snippet": "74세 여성이 두근거림으로 내원하였다. 심전도에서 불규칙한 R R 간격과 P파 소실을 보이는 심방세동이 확인되었다. 과거력에 고혈압과 당뇨병이 있고 뇌졸중 병력은 없다. 판막질환은 없다. 다음 중 뇌졸중 예방을 위해 가장 적절한 치료는? A. 저용량 스타틴 B. 클로피도그렐 단독 C. 항응고 불필요, 경과관찰 D. 경구 항응고제(DOAC) E. 아스피린 단독 CHA2DS2 VASc 점수는 나이 74세(1) + 여성(1) + 고",
+   "text": "Cardiology Atrial Fibrillation atrial fibrillation CHA2DS2-VASc DOAC KMLE 2026 / Claude Routine 74세 여성이 두근거림으로 내원하였다. 심전도에서 불규칙한 R R 간격과 P파 소실을 보이는 심방세동이 확인되었다. 과거력에 고혈압과 당뇨병이 있고 뇌졸중 병력은 없다. 판막질환은 없다. 다음 중 뇌졸중 예방을 위해 가장 적절한 치료는? A. 저용량 스타틴 B. 클로피도그렐 단독 C. 항응고 불필요, 경과관찰 D. 경구 항응고제(DOAC) E. 아스피린 단독 CHA2DS2 VASc 점수는 나이 74세(1) + 여성(1) + 고혈압(1) + 당뇨(1) = 4점으로 높은 뇌졸중 위험군이다. 비판막성 심방세동에서 이 정도 점수면 경구 항응고요법(DOAC 우선)이 표준이다. 아스피린·클로피도그렐 등 항혈소판제 단독은 뇌졸중 예방 효과가 항응고제에 비해 열등하다."
   },
   {
    "id": "kmle-2026-0002",
    "type": "kmle",
    "unit": "",
    "updated": "2026-07-03",
-   "hash": "f6522a95",
+   "hash": "070e97e3",
    "topic": "Cardiology",
    "subtopic": "STEMI",
    "tags": [
@@ -106090,8 +106086,8 @@ window.MEDKOS_INDEX = {
    "confidence": "high",
    "date": "2026-07-03",
    "path": "content/kmle/2026/kmle-2026-0002.md",
-   "snippet": "58세 남성이 1시간 전 시작된 쥐어짜는 흉통으로 응급실에 왔다. 통증은 왼팔로 방사되며 식은땀을 동반한다. 심전도에서 II, III, aVF 유도에 2 mm 이상의 ST분절 상승이 관찰된다. 증상 발생 90분 이내에 시술이 가능한 병원이다. 다음 중 가장 우선적으로 시행해야 할 치료는? A. 관상동맥우회술(CABG) B. 일차적 경피적 관상동맥중재술(primary PCI) C. 심장막천자 D. 베타차단제 정맥주사 E. 이뇨제",
-   "text": "Cardiology STEMI STEMI primary PCI ACS KMLE 2026 / Claude Routine 58세 남성이 1시간 전 시작된 쥐어짜는 흉통으로 응급실에 왔다. 통증은 왼팔로 방사되며 식은땀을 동반한다. 심전도에서 II, III, aVF 유도에 2 mm 이상의 ST분절 상승이 관찰된다. 증상 발생 90분 이내에 시술이 가능한 병원이다. 다음 중 가장 우선적으로 시행해야 할 치료는? A. 관상동맥우회술(CABG) B. 일차적 경피적 관상동맥중재술(primary PCI) C. 심장막천자 D. 베타차단제 정맥주사 E. 이뇨제 정맥주사 하벽 ST분절 상승 심근경색(STEMI)이다. 시술 가능 시간(door to balloon 90분 이내)이 확보되면 재관류의 표준은 일차적 PCI다. 섬유소용해제보다 개통률·재경색 예방에서 우수하다. CABG는 급성기 일차 재관류 수단이 아니며, 정맥 베타차단제는 저혈압·서맥·쇼크 위험이 있어 급성기에 일률적으로 우선하지 않는다."
+   "snippet": "58세 남성이 1시간 전 시작된 쥐어짜는 흉통으로 응급실에 왔다. 통증은 왼팔로 방사되며 식은땀을 동반한다. 심전도에서 II, III, aVF 유도에 2 mm 이상의 ST분절 상승이 관찰된다. 증상 발생 90분 이내에 시술이 가능한 병원이다. 다음 중 가장 우선적으로 시행해야 할 치료는? A. 심장막천자 B. 관상동맥우회술(CABG) C. 이뇨제 정맥주사 D. 베타차단제 정맥주사 E. 일차적 경피적 관상동맥중재술(primary",
+   "text": "Cardiology STEMI STEMI primary PCI ACS KMLE 2026 / Claude Routine 58세 남성이 1시간 전 시작된 쥐어짜는 흉통으로 응급실에 왔다. 통증은 왼팔로 방사되며 식은땀을 동반한다. 심전도에서 II, III, aVF 유도에 2 mm 이상의 ST분절 상승이 관찰된다. 증상 발생 90분 이내에 시술이 가능한 병원이다. 다음 중 가장 우선적으로 시행해야 할 치료는? A. 심장막천자 B. 관상동맥우회술(CABG) C. 이뇨제 정맥주사 D. 베타차단제 정맥주사 E. 일차적 경피적 관상동맥중재술(primary PCI) 하벽 ST분절 상승 심근경색(STEMI)이다. 시술 가능 시간(door to balloon 90분 이내)이 확보되면 재관류의 표준은 일차적 PCI다. 섬유소용해제보다 개통률·재경색 예방에서 우수하다. CABG는 급성기 일차 재관류 수단이 아니며, 정맥 베타차단제는 저혈압·서맥·쇼크 위험이 있어 급성기에 일률적으로 우선하지 않는다."
   },
   {
    "id": "basic-2026-0003",
