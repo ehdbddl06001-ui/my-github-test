@@ -92,11 +92,11 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3622,
-   "medium": 1614,
+   "high": 3620,
+   "medium": 1616,
    "low": 4
   },
-  "tagCount": 5859
+  "tagCount": 5870
  },
  "docs": [
   {
@@ -106150,481 +106150,483 @@ window.MEDKOS_INDEX = {
    "type": "usmle",
    "unit": "",
    "updated": "2026-07-02",
-   "hash": "e565caf0",
+   "hash": "e20ea0c8",
    "topic": "Psychiatry",
-   "subtopic": "Lithium Toxicity",
+   "subtopic": "High Drug Concentration Found at a Routine Morning Visit in a Woman Who Feels Well",
    "tags": [
     "lithium",
-    "therapeutic-index",
-    "NSAID",
-    "thiazide",
-    "nephrogenic-DI"
+    "therapeutic-drug-monitoring",
+    "sampling-time",
+    "bipolar-disorder"
    ],
-   "source": "USMLE-style / MedKOS (mood stabilizer safety)",
+   "source": "USMLE-style / MedKOS (FDA label, lithium carbonate capsules; F1000Research 2022 Optimal timing for lithium levels; EXTRIP 2015; Harrison's Principles of Internal Medicine, 22e. 463장)",
    "confidence": "high",
    "date": "2026-07-02",
    "path": "content/usmle/usmle-2026-0024.md",
-   "snippet": "A 52 year old woman with bipolar I disorder maintained on lithium develops a coarse tremor, ataxia, confusion, and vomiting one week after starting a thiazide diuretic and ibuprofen for a new diagnosis of hypertension and joint pain. Which ",
-   "text": "Psychiatry Lithium Toxicity lithium therapeutic-index NSAID thiazide nephrogenic-DI USMLE-style / MedKOS (mood stabilizer safety) A 52 year old woman with bipolar I disorder maintained on lithium develops a coarse tremor, ataxia, confusion, and vomiting one week after starting a thiazide diuretic and ibuprofen for a new diagnosis of hypertension and joint pain. Which mechanism best explains her acute deterioration? A. Reduced renal lithium clearance from thiazide induced volume depletion and NSAID effects, raising lithium to toxic levels B. Displacement of lithium from plasma protein binding by ibuprofen C. Induction of hepatic metabolism of lithium by the thiazide D. Thiazide induced hyperkalemia potentiating lithium E. Formation of a toxic lithium metabolite by CYP3A4 리튬은 치료지수가 좁고 신장으로만 배설된다. thiazide로 인한 용적 감소는 근위세뇨관 Na(과 Li) 재흡수를 늘리고 NSAID는 신혈류를 줄여 리튬 청소율을 낮춰 독성 농도로 올린다. 리튬은 대사·단백결합이 아니라 신배설이 핵심이다."
+   "snippet": "A 36 year old woman with bipolar I disorder comes to the clinic for a routine visit. She has taken immediate release lithium carbonate, 600 mg at 8 AM and 600 mg at 8 PM, for 4 years without a mood episode. She feels well and has had no nau",
+   "text": "Psychiatry High Drug Concentration Found at a Routine Morning Visit in a Woman Who Feels Well lithium therapeutic-drug-monitoring sampling-time bipolar-disorder USMLE-style / MedKOS (FDA label, lithium carbonate capsules; F1000Research 2022 Optimal timing for lithium levels; EXTRIP 2015; Harrison's Principles of Internal Medicine, 22e. 463장) A 36 year old woman with bipolar I disorder comes to the clinic for a routine visit. She has taken immediate release lithium carbonate, 600 mg at 8 AM and 600 mg at 8 PM, for 4 years without a mood episode. She feels well and has had no nausea, vomiting, diarrhea, unsteadiness, or slurred speech. She took this morning's dose on time, before leaving home for the clinic, where her blood was drawn. She has started no new medications, including over the counter pain relievers, and her diet, fluid intake, and exercise have not changed. Her weekly pill organizer contains the expected number of capsules, and she has no thoughts of harming herself. Her vital signs are shown. She is alert, and her speech and gait are normal. There is no tremor, and deep tendon reflexes are 2+. Laboratory studies are shown. Which of the following is the most appropriate plan? A. No evening dose; predose level tomorrow morning B. Half the daily dose; predose level in 1 week C. No further doses; serum level every 6 hours D. Hemodialysis today; serum level 6 hours later E. Usual evening dose; predose level tomorrow morning 오늘 피는 아침 8시 약을 먹고 2시간 반 뒤에 뽑았다. 속방형 리튬이 막 흡수된 꼭대기 무렵이라, 12시간째 값으로 정한 참고 범위 0.6–1.2와 견줄 수 없다. 손떨림이나 실조가 없고 신기능도 그대로이며 리튬을 쌓이게 할 약이나 탈수도 없다. 약을 끊거나 줄이거나 투석할 근거가 없으므로, 저녁 약을 평소대로 먹고 내일 아침 약을 먹기 전에 다시 잰다."
   },
   {
    "id": "usmle-2026-0023",
    "type": "usmle",
    "unit": "",
    "updated": "2026-07-02",
-   "hash": "81cc3af5",
+   "hash": "f44fdf76",
    "topic": "Psychiatry",
-   "subtopic": "Serotonin Syndrome",
+   "subtopic": "Planning the Next Antidepressant Three Weeks After the Last Dose of the Previous One",
    "tags": [
-    "serotonin-syndrome",
-    "clonus",
-    "hyperreflexia",
-    "cyproheptadine",
-    "NMS"
+    "fluoxetine",
+    "phenelzine",
+    "monoamine-oxidase-inhibitor",
+    "washout-period",
+    "serotonin-syndrome"
    ],
-   "source": "USMLE-style / MedKOS (psychopharmacology emergencies)",
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 463장 Psychiatric Disorders · FDA labels: phenelzine 2026, fluoxetine 2024)",
    "confidence": "high",
    "date": "2026-07-02",
    "path": "content/usmle/usmle-2026-0023.md",
-   "snippet": "A 24 year old man on fluoxetine is given tramadol for back pain. Within hours he becomes agitated and diaphoretic with a temperature of 39.4 C, tachycardia, dilated pupils, and prominent lower extremity clonus with hyperreflexia. Which diag",
-   "text": "Psychiatry Serotonin Syndrome serotonin-syndrome clonus hyperreflexia cyproheptadine NMS USMLE-style / MedKOS (psychopharmacology emergencies) A 24 year old man on fluoxetine is given tramadol for back pain. Within hours he becomes agitated and diaphoretic with a temperature of 39.4 C, tachycardia, dilated pupils, and prominent lower extremity clonus with hyperreflexia. Which diagnosis best fits, and what neuromuscular finding most distinguishes it from its main mimic? A. Serotonin syndrome, distinguished by hyperreflexia and clonus (rapid onset after a serotonergic drug) B. Neuroleptic malignant syndrome, distinguished by hyperreflexia and clonus C. Malignant hyperthermia from an inhaled anesthetic D. Anticholinergic toxicity, distinguished by clonus E. Thyroid storm, distinguished by lead pipe rigidity 세로토닌성 약물(fluoxetine)에 tramadol이 더해진 뒤 수시간 내 발열·자율신경 항진·정신상태 변화와 함께 간대성 경련(clonus)·반사항진이 나타나면 세로토닌 증후군이다. 반사항진·clonus가 NMS(반사저하·경직)와의 결정적 감별점이다."
+   "snippet": "A 41 year old woman comes to the physician to discuss the next step in treatment of depression. For 2 years she has had low mood that lifts briefly when something pleasant happens, sleeps 11 hours a night, eats more than usual, and feels th",
+   "text": "Psychiatry Planning the Next Antidepressant Three Weeks After the Last Dose of the Previous One fluoxetine phenelzine monoamine-oxidase-inhibitor washout-period serotonin-syndrome USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 463장 Psychiatric Disorders · FDA labels: phenelzine 2026, fluoxetine 2024) A 41 year old woman comes to the physician to discuss the next step in treatment of depression. For 2 years she has had low mood that lifts briefly when something pleasant happens, sleeps 11 hours a night, eats more than usual, and feels that her arms and legs are heavy. Full trials of sertraline and venlafaxine did not help; she switched from one to the other without a medication free interval. She then took fluoxetine, 20 mg daily, for 9 weeks without benefit and took the last dose 3 weeks ago. Since then she has had no dizziness, irritability, or electric shock like sensations. She takes no other medications or supplements. She and her physician have decided on phenelzine, and she has reviewed the dietary restrictions. Her vital signs are shown. There is no tremor, deep tendon reflexes are 2+, and there is no ankle clonus. Laboratory studies are shown. Which of the following is the earliest appropriate time to begin phenelzine? A. At today's visit B. 2 weeks from today C. 3 weeks from today D. 4 weeks from today E. 5 weeks from today 페넬진은 세로토닌을 분해하는 효소(MAO)를 막는 약이라, 세로토닌을 올리는 약이 몸에 남아 있을 때 시작하면 세로토닌증후군이 생길 수 있어 금기다. 대부분의 SSRI는 끊고 14일이면 되지만 fluoxetine은 다르다. 대사물 norfluoxetine까지 합친 반감기가 거의 7일이라 다 빠지는 데 5주가 걸린다. 마지막으로 먹은 지 3주가 지났으므로 앞으로 2주를 더 기다려야 5주가 된다. 지금 증상과 진찰 소견이 정상인 것은 약이 다 빠졌다는 증거가 아니다."
   },
   {
    "id": "usmle-2026-0022",
    "type": "usmle",
    "unit": "",
    "updated": "2026-07-02",
-   "hash": "5387cd24",
+   "hash": "16e79995",
    "topic": "Obstetrics & Gynecology",
-   "subtopic": "Ectopic Pregnancy",
+   "subtopic": "A Scheduled Visit One Week After an Injection for a Pregnancy Outside the Uterus",
    "tags": [
     "ectopic-pregnancy",
     "methotrexate",
     "beta-hCG",
-    "transvaginal-ultrasound"
+    "treatment-monitoring",
+    "second-dose"
    ],
-   "source": "USMLE-style / MedKOS (early pregnancy complications)",
+   "source": "USMLE-style / MedKOS (Am Fam Physician 2020;101:599 · Clin Obstet Gynecol 2012;55:440 · Hum Reprod Update 2026;32:2)",
    "confidence": "high",
    "date": "2026-07-02",
    "path": "content/usmle/usmle-2026-0022.md",
-   "snippet": "A 26 year old woman with a prior chlamydial pelvic infection presents at 6 weeks by dates with mild left lower quadrant pain and minimal vaginal spotting. She is hemodynamically stable. Serum beta hCG is 1,800 mIU/mL; transvaginal ultrasoun",
-   "text": "Obstetrics & Gynecology Ectopic Pregnancy ectopic-pregnancy methotrexate beta-hCG transvaginal-ultrasound USMLE-style / MedKOS (early pregnancy complications) A 26 year old woman with a prior chlamydial pelvic infection presents at 6 weeks by dates with mild left lower quadrant pain and minimal vaginal spotting. She is hemodynamically stable. Serum beta hCG is 1,800 mIU/mL; transvaginal ultrasound shows no intrauterine gestational sac but a small 2 cm adnexal mass without free fluid. Which of the following is the most appropriate management? A. Medical therapy with intramuscular methotrexate, since she is stable with a small unruptured ectopic and no contraindications B. Immediate exploratory laparotomy C. Reassurance and repeat testing in 4 weeks with no intervention D. Dilation and curettage to remove the pregnancy E. High dose oxytocin infusion 혈역학적으로 안정, 파열 없음, 작은 부속기 종괴, 금기 없음인 자궁외임신은 근주 methotrexate로 내과적 치료가 적절하다. β hCG 1,800에서 자궁내 임신낭이 안 보이는 것도 자궁외임신을 시사한다. 불안정·파열이면 수술."
+   "snippet": "A 31 year old woman, gravida 2, para 1, comes to the clinic for a scheduled visit after treatment of a pregnancy in the left fallopian tube. At diagnosis, transvaginal ultrasonography showed an empty uterus and a 2.3 cm left adnexal mass th",
+   "text": "Obstetrics & Gynecology A Scheduled Visit One Week After an Injection for a Pregnancy Outside the Uterus ectopic-pregnancy methotrexate beta-hCG treatment-monitoring second-dose USMLE-style / MedKOS (Am Fam Physician 2020;101:599 · Clin Obstet Gynecol 2012;55:440 · Hum Reprod Update 2026;32:2) A 31 year old woman, gravida 2, para 1, comes to the clinic for a scheduled visit after treatment of a pregnancy in the left fallopian tube. At diagnosis, transvaginal ultrasonography showed an empty uterus and a 2.3 cm left adnexal mass that contained a yolk sac but no cardiac activity. She received one intramuscular dose of methotrexate (50 mg/m²), and today is day 7, counting the day of the injection as day 1. Mild cramping on day 3 went away without treatment. She has light vaginal spotting but no abdominal pain, shoulder pain, or dizziness. She has no chronic medical conditions and takes no medications. She lives 10 minutes from the hospital, has kept every appointment, and hopes to avoid an operation. Her vital signs are shown. The abdomen is soft and nontender, and there is no cervical motion tenderness. Laboratory studies are shown. Which of the following is the most appropriate next step in management? A. Weekly β hCG measurements until undetectable B. Laparoscopic salpingectomy C. Uterine aspiration for chorionic villi D. Multidose methotrexate with leucovorin E. Repeat single dose of methotrexate 메토트렉세이트가 들었는지는 4일째와 7일째 hCG를 비교해 판정한다. 3,150에서 2,900으로 줄었으니 감소율은 (3,150 − 2,900) ÷ 3,150 = 약 8 %로 기준 15 %에 못 미친다. 첫날 값과 비교하면 약 17 %라 충분해 보이지만 그 비교는 기준이 아니다. 통증이 없고 혈압과 혈색소가 그대로라 파열을 시사하지 않고, 간과 콩팥, 혈구가 정상이라 약을 다시 쓸 수 있다. 수술을 피하고 싶어 하므로 같은 용량을 한 번 더 준다."
   },
   {
    "id": "usmle-2026-0021",
    "type": "usmle",
    "unit": "",
    "updated": "2026-07-02",
-   "hash": "8270d0f7",
+   "hash": "d0af9a34",
    "topic": "Obstetrics & Gynecology",
-   "subtopic": "Preeclampsia with Severe Features",
+   "subtopic": "A Second Convulsion During Treatment on the Labor Unit at 37 Weeks' Gestation",
    "tags": [
-    "preeclampsia",
     "eclampsia",
     "magnesium-sulfate",
-    "seizure-prophylaxis"
+    "recurrent-seizure",
+    "magnesium-toxicity",
+    "preeclampsia"
    ],
-   "source": "USMLE-style / MedKOS (ACOG hypertension in pregnancy)",
+   "source": "USMLE-style / MedKOS (Am Fam Physician 2016;93:121 · Collaborative Eclampsia Trial, Lancet 1995;345:1455 · Cochrane CD000127 · CD000128)",
    "confidence": "high",
    "date": "2026-07-02",
    "path": "content/usmle/usmle-2026-0021.md",
-   "snippet": "A 29 year old woman at 34 weeks gestation presents with blood pressure 168/112 mmHg on two readings, a severe headache with visual scotomata, and 3+ proteinuria. Deep tendon reflexes are brisk. Which of the following is the most appropriate",
-   "text": "Obstetrics & Gynecology Preeclampsia with Severe Features preeclampsia eclampsia magnesium-sulfate seizure-prophylaxis USMLE-style / MedKOS (ACOG hypertension in pregnancy) A 29 year old woman at 34 weeks gestation presents with blood pressure 168/112 mmHg on two readings, a severe headache with visual scotomata, and 3+ proteinuria. Deep tendon reflexes are brisk. Which of the following is the most appropriate immediate pharmacologic management to prevent the major acute neurologic complication? A. Intravenous magnesium sulfate for seizure prophylaxis, plus antihypertensive therapy, with planning for delivery B. Phenytoin loading as first line seizure prophylaxis C. Immediate diuresis with furosemide to lower blood pressure D. Expectant outpatient management with bed rest until term E. Low dose aspirin to treat the acute episode 중증 특징을 동반한 자간전증에서 자간증(경련) 예방의 1차 약물은 정맥 황산마그네슘이며, 함께 항고혈압제로 혈압을 조절하고 분만을 계획한다. Phenytoin은 MgSO4보다 열등하고, 이뇨제·기대요법·아스피린은 급성기 처치가 아니다."
+   "snippet": "A 22 year old primigravid woman at 37 weeks' gestation is being treated on the labor unit after a generalized convulsion at home 4 hours ago. She had had a severe headache for 2 days, and her blood pressure on arrival was 174/112 mm Hg. She",
+   "text": "Obstetrics & Gynecology A Second Convulsion During Treatment on the Labor Unit at 37 Weeks' Gestation eclampsia magnesium-sulfate recurrent-seizure magnesium-toxicity preeclampsia USMLE-style / MedKOS (Am Fam Physician 2016;93:121 · Collaborative Eclampsia Trial, Lancet 1995;345:1455 · Cochrane CD000127 · CD000128) A 22 year old primigravid woman at 37 weeks' gestation is being treated on the labor unit after a generalized convulsion at home 4 hours ago. She had had a severe headache for 2 days, and her blood pressure on arrival was 174/112 mm Hg. She was given labetalol and 4 g of magnesium sulfate intravenously, followed by a continuous magnesium infusion at 2 g/h. Labor was induced, and her cervix is now 5 cm dilated. Five minutes ago she had another generalized convulsion, which stopped after 60 seconds. She has no history of epilepsy, kidney disease, or myasthenia gravis. Her vital signs are shown. She is drowsy but follows commands and moves all extremities equally. Patellar reflexes are 3+ bilaterally. Urine output has been 60 mL/h. The fetal heart rate fell to 90/min during the convulsion and is now 145/min with moderate variability. Laboratory studies are shown. Regarding the magnesium infusion and additional treatment, which of the following is the most appropriate next step? A. Continuation of the infusion plus a magnesium bolus B. Continuation of the infusion plus lorazepam C. Discontinuation of the infusion plus calcium gluconate D. Discontinuation of the infusion plus phenytoin E. Continuation of the infusion plus cesarean delivery 임신 37주에 심한 고혈압과 두통 뒤 전신 경련이 왔으므로 자간증(eclampsia)이고, 마그네슘을 맞는 중에 다시 경련했다. 무릎반사가 3+로 살아 있고 호흡 18회/분, 소변 60 mL/시간, 크레아티닌 0.7 mg/dL이므로 마그네슘이 넘친 상태가 아니다. 이미 부하량을 받고 유지 주입 중인 환자가 다시 경련하면 주입을 이어 가면서 황산마그네슘 2 g을 정맥으로 더 준다. 처음 4 g과 합쳐 6 g으로 상한 8 g 안이다."
   },
   {
    "id": "usmle-2026-0020",
    "type": "usmle",
    "unit": "",
    "updated": "2026-07-02",
-   "hash": "f2d14aa4",
+   "hash": "53843bb3",
    "topic": "Physiology",
-   "subtopic": "Polyuria (SIADH vs Diabetes Insipidus)",
+   "subtopic": "Headache and Nausea on the Eighth Day After Pituitary Surgery in a 44-Year-Old Woman Whose Urine Volume Has Fallen",
    "tags": [
-    "diabetes-insipidus",
-    "ADH",
-    "water-deprivation",
-    "desmopressin",
-    "osmolality"
+    "vasopressin",
+    "triphasic-response",
+    "hyponatremia",
+    "pituitary-surgery",
+    "water-balance"
    ],
-   "source": "USMLE-style / MedKOS (renal/endocrine physiology)",
-   "confidence": "high",
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 393장 Disorders of the Neurohypophysis p.3014–3020, 56장 Fluid and Electrolyte Disturbances p.348–350; NDT Plus 2010 증례 보고; World Neurosurg 2017 수학 모형 연구)",
+   "confidence": "medium",
    "date": "2026-07-02",
    "path": "content/usmle/usmle-2026-0020.md",
-   "snippet": "A 35 year old man has polyuria and polydipsia. A water deprivation test fails to concentrate his urine (urine osmolality remains low despite rising serum osmolality). After administration of desmopressin (a vasopressin analog), his urine os",
-   "text": "Physiology Polyuria (SIADH vs Diabetes Insipidus) diabetes-insipidus ADH water-deprivation desmopressin osmolality USMLE-style / MedKOS (renal/endocrine physiology) A 35 year old man has polyuria and polydipsia. A water deprivation test fails to concentrate his urine (urine osmolality remains low despite rising serum osmolality). After administration of desmopressin (a vasopressin analog), his urine osmolality rises by more than 50%. Which mechanism best explains his condition? A. Deficient ADH secretion from the posterior pituitary (central diabetes insipidus) B. Renal collecting duct resistance to ADH (nephrogenic diabetes insipidus) C. Excess ADH secretion (SIADH) D. Primary polydipsia with normal ADH axis E. Osmotic diuresis from glucosuria 수분제한에도 소변이 농축되지 않지만 desmopressin 투여 후 소변 삼투압이 50% 이상 증가하면 중추성 요붕증이다. ADH 분비가 부족하나 신장 반응은 정상이라 외인성 ADH에 반응한다. 신성 요붕증은 desmopressin에도 반응하지 않는다."
+   "snippet": "A 44 year old woman is seen on the eighth day after transsphenoidal resection of a nonfunctioning pituitary macroadenoma, during which the pituitary stalk was injured. For the first 5 days after the operation she was very thirsty and passed",
+   "text": "Physiology Headache and Nausea on the Eighth Day After Pituitary Surgery in a 44-Year-Old Woman Whose Urine Volume Has Fallen vasopressin triphasic-response hyponatremia pituitary-surgery water-balance USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 393장 Disorders of the Neurohypophysis p.3014–3020, 56장 Fluid and Electrolyte Disturbances p.348–350; NDT Plus 2010 증례 보고; World Neurosurg 2017 수학 모형 연구) A 44 year old woman is seen on the eighth day after transsphenoidal resection of a nonfunctioning pituitary macroadenoma, during which the pituitary stalk was injured. For the first 5 days after the operation she was very thirsty and passed 5 to 6 L of pale urine daily; her serum sodium concentration rose to 148 mEq/L and she was given water to drink and 5% dextrose in water intravenously. Since the sixth day her urine volume has fallen to about 1 L daily and she no longer feels thirsty, although she has continued to drink 2 to 3 L of water daily. She has gained 2.3 kg since the fifth day. Today she has a headache and feels nauseated. Intravenous fluids were stopped on the fifth day. She has received no desmopressin or glucocorticoid, and she takes no other medications. Her vital signs are shown. She is alert and fully oriented; the mucous membranes are moist, there is no edema, and there is no postural fall in blood pressure. The visual fields are full. Laboratory studies are shown. Which of the following best explains her current serum sodium concentration? A. Unopposed vasopressin release from cortisol deficiency B. Renal salt loss driven by natriuretic peptide release C. Water retention from continued desmopressin treatment D. Impaired water excretion from thyroid hormone deficiency E. Vasopressin release from degenerating pituitary neurons 수술 뒤 5일은 묽은 소변이 쏟아지고 나트륨이 148 로 올랐다. 바소프레신이 모자란 시기다. 6일째부터는 소변이 줄고 체중이 늘며 나트륨이 126 으로 떨어졌다. 혈청 삼투질농도가 263 이면 바소프레신이 꺼져 소변이 묽어야 한다. 그런데 소변 삼투질농도가 520 이다. 다친 신경이 변성하면서 저장해 둔 바소프레신 을 흘려보내기 때문이다. 이것이 삼상 반응(triphasic response)의 둘째 단계다. 물을 제한하고 나트륨을 자주 잰다. 그 뒤에 바소프레신 결핍이 다시 올 수 있다."
   },
   {
    "id": "usmle-2026-0019",
    "type": "usmle",
    "unit": "",
    "updated": "2026-07-02",
-   "hash": "b63a43d7",
+   "hash": "f0adb5fe",
    "topic": "Physiology",
-   "subtopic": "Hypoxemia (A-a Gradient)",
+   "subtopic": "Eighteen Months of Dry Cough and Breathlessness Walking Uphill in a 68-Year-Old Man Who Has Never Smoked",
    "tags": [
     "hypoxemia",
+    "diffusion-limitation",
     "A-a-gradient",
-    "shunt",
-    "V/Q-mismatch",
-    "oxygen-response"
+    "interstitial-lung-disease",
+    "exercise"
    ],
-   "source": "USMLE-style / MedKOS (respiratory physiology)",
-   "confidence": "high",
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 296장 Disturbances of Respiratory Function p.2204–2207 · 42장 Hypoxia and Cyanosis p.277 · 304장 Interstitial Lung Disease p.2260–2262; Eur Respir Rev 2018)",
+   "confidence": "medium",
    "date": "2026-07-02",
    "path": "content/usmle/usmle-2026-0019.md",
-   "snippet": "A 40 year old man with lobar pneumonia is hypoxemic. On 100% inspired oxygen his PaO2 rises only minimally, and the calculated alveolar arterial (A a) oxygen gradient is markedly elevated. Which mechanism of hypoxemia does this pattern most",
-   "text": "Physiology Hypoxemia (A-a Gradient) hypoxemia A-a-gradient shunt V/Q-mismatch oxygen-response USMLE-style / MedKOS (respiratory physiology) A 40 year old man with lobar pneumonia is hypoxemic. On 100% inspired oxygen his PaO2 rises only minimally, and the calculated alveolar arterial (A a) oxygen gradient is markedly elevated. Which mechanism of hypoxemia does this pattern most specifically indicate? A. Right to left shunt (perfusion of non ventilated alveoli), which does not correct with 100% oxygen B. Hypoventilation, which has a normal A a gradient C. Low inspired oxygen (high altitude), with a normal A a gradient D. Ventilation perfusion mismatch that fully corrects with 100% oxygen and has a normal A a gradient E. Impaired diffusion with a normal A a gradient A a 차이가 크면서 100% 산소로도 PaO2가 거의 오르지 않으면 우 좌 션트다. 환기되지 않는 폐포를 지나는 혈류는 산소에 노출되지 않아 보충 산소로 교정되지 않는다. 저환기·고지대는 A a가 정상이고, V/Q 부조화는 100% 산소에 대체로 교정된다."
+   "snippet": "A 68 year old man comes to the physician because of 18 months of a dry cough and increasing breathlessness when he walks uphill. He taught high school and has never smoked. He takes no medications and has had no fever, chest pain, orthopnea",
+   "text": "Physiology Eighteen Months of Dry Cough and Breathlessness Walking Uphill in a 68-Year-Old Man Who Has Never Smoked hypoxemia diffusion-limitation A-a-gradient interstitial-lung-disease exercise USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 296장 Disturbances of Respiratory Function p.2204–2207 · 42장 Hypoxia and Cyanosis p.277 · 304장 Interstitial Lung Disease p.2260–2262; Eur Respir Rev 2018) A 68 year old man comes to the physician because of 18 months of a dry cough and increasing breathlessness when he walks uphill. He taught high school and has never smoked. He takes no medications and has had no fever, chest pain, orthopnea, or leg swelling. He lives at sea level. His vital signs are shown. Fine crackles are heard at both lung bases at the end of inspiration, and the fingernails are curved with widened nail beds. There is no jugular venous distention and no murmur. During a 6 minute walk test his oxygen saturation falls from 95% to 84% and returns to 95% after 3 minutes of rest; when the walk is repeated while he breathes oxygen at 4 L/min by nasal cannula, the saturation stays at 95%. Arterial blood was sampled at rest and at the end of the first walk. Laboratory studies, including pulmonary function tests, are shown. Which of the following best explains the fall in his arterial oxygen tension during exercise? A. Limited oxygen diffusion across thickened alveolar walls B. Perfusion of alveoli that receive no ventilation at all C. Right to left flow through an intracardiac communication D. Reduced alveolar oxygen tension from hypoventilation E. Wasted ventilation of lung units with obstructed perfusion 폐포기체식으로 폐포와 동맥의 산소분압 차(A–a 차)를 구하면 쉴 때 29 mm Hg, 운동 끝에 60 mm Hg 다. 운동할 때 PCO2 는 내려갔으므로 저환기가 아니다. 산소를 주면 포화도가 지켜지므로 단락도 아니다. 폐활량 검사는 제한성이고 확산능(DLCO)은 34 % 로 크게 낮다. 두꺼워진 폐포벽 때문에 산소가 늦게 건너간다. 운동으로 혈액이 모세혈관을 빨리 지나가면 산소를 다 채우지 못해 확산 제한 이 드러난다."
   },
   {
    "id": "usmle-2026-0018",
    "type": "usmle",
    "unit": "",
    "updated": "2026-07-02",
-   "hash": "4a22833b",
+   "hash": "4dfcc4cb",
    "topic": "Pathology",
-   "subtopic": "Amyloidosis",
+   "subtopic": "Ten Months of Exertional Dyspnea and Ankle Swelling in a 76-Year-Old Man Whose Blood Pressure Medicines Were Stopped One by One",
    "tags": [
     "amyloidosis",
-    "AL",
-    "Congo-red",
-    "apple-green",
-    "restrictive-cardiomyopathy"
+    "transthyretin",
+    "MGUS",
+    "restrictive-cardiomyopathy",
+    "mass-spectrometry"
    ],
-   "source": "USMLE-style / MedKOS (deposition diseases)",
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 270장 Amyloidosis and Other Restrictive Cardiomyopathies p.2020–2026 · 117장 Amyloidosis p.897–900)",
    "confidence": "high",
    "date": "2026-07-02",
    "path": "content/usmle/usmle-2026-0018.md",
-   "snippet": "A 63 year old man has nephrotic range proteinuria, hepatomegaly, macroglossia, and echocardiographic findings of a restrictive cardiomyopathy with low voltage QRS. A fat pad biopsy stained with Congo red shows deposits that display apple gr",
-   "text": "Pathology Amyloidosis amyloidosis AL Congo-red apple-green restrictive-cardiomyopathy USMLE-style / MedKOS (deposition diseases) A 63 year old man has nephrotic range proteinuria, hepatomegaly, macroglossia, and echocardiographic findings of a restrictive cardiomyopathy with low voltage QRS. A fat pad biopsy stained with Congo red shows deposits that display apple green birefringence under polarized light. Serum and urine studies reveal a monoclonal lambda light chain. Which protein most likely composes the deposits? A. Immunoglobulin light chains (AL amyloid) B. Serum amyloid A protein (AA amyloid) C. Transthyretin (ATTR) D. Beta 2 microglobulin E. Beta amyloid (A beta) Congo red에서 편광하 사과녹색 복굴절 + 단클론 경쇄(lambda)는 AL 아밀로이드증으로, 형질세포 이상(다발골수종/MGUS)에서 유래한 면역글로불린 경쇄가 침착한다. 거대혀·제한성 심근병증·신증후군이 특징."
+   "snippet": "A 76 year old man comes to the physician because of 10 months of shortness of breath on exertion and swelling of both ankles. He had hypertension for 20 years, but his three blood pressure medicines were stopped one by one over the past 2 y",
+   "text": "Pathology Ten Months of Exertional Dyspnea and Ankle Swelling in a 76-Year-Old Man Whose Blood Pressure Medicines Were Stopped One by One amyloidosis transthyretin MGUS restrictive-cardiomyopathy mass-spectrometry USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 270장 Amyloidosis and Other Restrictive Cardiomyopathies p.2020–2026 · 117장 Amyloidosis p.897–900) A 76 year old man comes to the physician because of 10 months of shortness of breath on exertion and swelling of both ankles. He had hypertension for 20 years, but his three blood pressure medicines were stopped one by one over the past 2 years as his readings fell. Eight years ago he had surgery on both wrists for nighttime numbness of his fingers, 5 years ago he had back surgery for a narrowed lumbar canal, and 3 years ago a tendon at the front of his right arm tore as he lifted a box. He has never had kidney disease or dialysis. He has had no fever or bone pain; his tongue and the skin around his eyes look unchanged. His vital signs are shown. The jugular venous pressure is elevated and there is pitting edema to both knees; there is no postural fall in blood pressure. An ECG shows QRS amplitudes less than 5 mm in all limb leads. Echocardiography shows a left ventricular wall thickness of 16 mm, an ejection fraction of 47%, and biatrial enlargement. Laboratory studies are shown. Deposition of which of the following proteins is most likely responsible for his cardiac findings? A. Serum amyloid A protein B. Immunoglobulin light chain C. Transthyretin D. Beta 2 microglobulin E. Apolipoprotein A I 혈압이 저절로 떨어졌고, 좌심실 벽은 16 mm 로 두꺼운데 심전도 전압은 낮다. 심근 사이에 무엇이 쌓였다는 뜻이고, 지방 흡인에서 아밀로이드가 확인됐다. 양쪽 손목 수술, 요추 수술, 힘줄 파열이 심부전보다 여러 해 앞섰다. 피로인산 섭취도 3등급이라 transthyretin (TTR)이 가장 맞는다. IgG kappa 띠는 작고 유리경쇄 비가 정상이다. 고령에서 흔한 MGUS 가 함께 있는 것으로 본다. 다만 치료 전에는 조직 질량분석으로 단백을 확인한다."
   },
   {
    "id": "usmle-2026-0017",
    "type": "usmle",
    "unit": "",
    "updated": "2026-07-02",
-   "hash": "40e209b4",
+   "hash": "0b3626a0",
    "topic": "Pathology",
-   "subtopic": "Retinoblastoma (Two-Hit Hypothesis)",
+   "subtopic": "Genetic Counseling After Removal of an Eye Tumor in a 26-Month-Old Girl",
    "tags": [
     "retinoblastoma",
-    "RB1",
+    "rb1",
     "two-hit",
-    "tumor-suppressor",
-    "osteosarcoma"
+    "somatic-mutation",
+    "genetic-counseling"
    ],
-   "source": "USMLE-style / MedKOS (neoplasia, tumor suppressors)",
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 76장 Cancer Genetics; Harrison's Principles of Internal Medicine, 22e. 479장 Principles of Human Genetics)",
    "confidence": "high",
    "date": "2026-07-02",
    "path": "content/usmle/usmle-2026-0017.md",
-   "snippet": "A 14 month old girl is found to have bilateral retinoblastomas, and her father was treated for a similar eye tumor in childhood. Genetic testing shows a germline loss of function mutation in one RB1 allele. Which additional event is require",
-   "text": "Pathology Retinoblastoma (Two-Hit Hypothesis) retinoblastoma RB1 two-hit tumor-suppressor osteosarcoma USMLE-style / MedKOS (neoplasia, tumor suppressors) A 14 month old girl is found to have bilateral retinoblastomas, and her father was treated for a similar eye tumor in childhood. Genetic testing shows a germline loss of function mutation in one RB1 allele. Which additional event is required within a retinal cell for a tumor to develop, and what is the mechanism? A. Somatic inactivation of the second RB1 allele, because RB1 is a tumor suppressor requiring loss of both copies (Knudson two hit) B. A single activating point mutation in RB1, because RB1 is a proto oncogene C. Amplification of RB1 leading to overexpression D. A gain of function mutation that constitutively activates RB1 E. Methylation that increases RB1 transcription RB1은 종양억제유전자로 Knudson의 two hit 가설을 따른다. 유전성 망막모세포종은 생식세포에 한쪽 대립유전자 결손(first hit)을 이미 갖고, 망막세포에서 두 번째 대립유전자가 체세포 변이로 불활성화(second hit)되면 종양이 생긴다. 그래서 양측성·조기 발병하고 골육종 위험이 높다."
+   "snippet": "A 26 month old girl is brought to the physician by her parents to discuss test results 5 weeks after surgical removal of her left eye. Her mother had noticed that the left pupil looked white in photographs. Examination under anesthesia show",
+   "text": "Pathology Genetic Counseling After Removal of an Eye Tumor in a 26-Month-Old Girl retinoblastoma rb1 two-hit somatic-mutation genetic-counseling USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 76장 Cancer Genetics; Harrison's Principles of Internal Medicine, 22e. 479장 Principles of Human Genetics) A 26 month old girl is brought to the physician by her parents to discuss test results 5 weeks after surgical removal of her left eye. Her mother had noticed that the left pupil looked white in photographs. Examination under anesthesia showed a single calcified mass filling most of the left eye and a normal right eye; MRI of the brain showed no other mass. Microscopic examination of the removed eye showed a tumor of small blue cells confined to the retina and vitreous. She received no radiation or chemotherapy. Growth and development are normal. No relative has had an eye tumor or cancer before the age of 50 years, and both parents have normal retinal examinations. Her vital signs are shown. Results of genetic studies are shown. Her parents plan to have another child. Compared with the general population, which of the following best describes the risk for a second primary cancer in this girl and the risk for the same eye tumor in a future sibling? A. Increased in the girl; 50% in a sibling B. Near baseline in the girl; near baseline in a sibling C. Increased in the girl; near baseline in a sibling D. Increased in the girl; 25% in a sibling E. Near baseline in the girl; 50% in a sibling 사진에서 하얗게 보인 눈동자와 석회화된 눈 속 덩이는 망막모세포종 이다. RB1 은 두 벌이 모두 망가져야 종양이 생긴다. 그 두 번이 어디에서 일어났는지가 앞날을 가른다. 이 아이는 종양에만 두 변이가 있고 혈액에는 둘 다 없다. 두 번 모두 망막 세포 하나에서 태어난 뒤 일어난 일로 보는 것이 가장 알맞다. 몸의 다른 세포는 RB1 두 벌이 온전하다고 보므로 골육종 같은 이차암 위험은 일반 인구에 가깝다. 부모에게서 온 변이가 아니니 동생의 위험도 일반 인구에 가깝다. 혈액 검사로 안 잡히는 모자이크가 1% 미만 남아 있어 0이라고 말하지는 않는다."
   },
   {
    "id": "usmle-2026-0016",
    "type": "usmle",
    "unit": "",
    "updated": "2026-07-02",
-   "hash": "09e8fb19",
+   "hash": "53a5c98e",
    "topic": "Pediatrics",
-   "subtopic": "Hypertrophic Pyloric Stenosis",
+   "subtopic": "Small Amounts of Formula Brought Up the Day After an Infant's Stomach Operation",
    "tags": [
     "pyloric-stenosis",
-    "metabolic-alkalosis",
-    "paradoxical-aciduria",
-    "pyloromyotomy"
+    "pyloromyotomy",
+    "postoperative-emesis",
+    "ad-libitum-feeding",
+    "incomplete-myotomy"
    ],
-   "source": "USMLE-style / MedKOS (pediatric surgery)",
+   "source": "USMLE-style / MedKOS (Pediatrics 2016;137(1) meta-analysis · Pediatr Surg Int 2022;38:555 · J Pediatr Surg 2001;36:582 · Clin Pract Cases Emerg Med 2022;6:284)",
    "confidence": "high",
    "date": "2026-07-02",
    "path": "content/usmle/usmle-2026-0016.md",
-   "snippet": "A 4 week old firstborn boy has 1 week of progressive nonbilious projectile vomiting and remains hungry after emesis. Examination reveals visible gastric peristalsis and a firm 'olive like' mass in the epigastrium. Laboratory studies show a ",
-   "text": "Pediatrics Hypertrophic Pyloric Stenosis pyloric-stenosis metabolic-alkalosis paradoxical-aciduria pyloromyotomy USMLE-style / MedKOS (pediatric surgery) A 4 week old firstborn boy has 1 week of progressive nonbilious projectile vomiting and remains hungry after emesis. Examination reveals visible gastric peristalsis and a firm 'olive like' mass in the epigastrium. Laboratory studies show a hypochloremic, hypokalemic metabolic alkalosis with paradoxically acidic urine; ultrasound confirms a thickened, elongated pylorus. Which of the following is the most appropriate next step? A. Correct the fluid and electrolyte abnormalities with IV normal saline plus potassium, then perform pyloromyotomy B. Proceed to emergent pyloromyotomy before fluid resuscitation C. Start a prokinetic agent and discharge home D. Obtain a barium enema E. Begin broad spectrum intravenous antibiotics 비담즙성 사출성 구토 + 올리브 종괴 + 저염소·저칼륨 대사성 알칼리증·역설적 산성뇨는 비후성 유문협착이다. 응급 수술이 아니라 먼저 수액·전해질(생리식염수+KCl)을 교정한 뒤 유문근절개술(pyloromyotomy)을 한다."
+   "snippet": "A 5 week old boy is being observed in the hospital 22 hours after laparoscopic pyloromyotomy. Before the operation he had vomited forcefully after every feeding for 8 days, and his dehydration was corrected. At the end of the procedure, the",
+   "text": "Pediatrics Small Amounts of Formula Brought Up the Day After an Infant's Stomach Operation pyloric-stenosis pyloromyotomy postoperative-emesis ad-libitum-feeding incomplete-myotomy USMLE-style / MedKOS (Pediatrics 2016;137(1) meta-analysis · Pediatr Surg Int 2022;38:555 · J Pediatr Surg 2001;36:582 · Clin Pract Cases Emerg Med 2022;6:284) A 5 week old boy is being observed in the hospital 22 hours after laparoscopic pyloromyotomy. Before the operation he had vomited forcefully after every feeding for 8 days, and his dehydration was corrected. At the end of the procedure, the stomach was inflated with air and no leak was seen. Formula was offered 4 hours after the operation. Since then he has taken seven feedings of 45 to 60 mL each, and after three of them he brought up a small amount of formula without bile or blood. He is eager to feed again soon after each episode. He has had five wet diapers since the operation. His mother is worried that the operation did not work. His vital signs are shown. He is alert, the anterior fontanelle is flat, and the mucous membranes are moist. The abdomen is soft, nontender, and not distended, and the incisions are clean and dry. Laboratory studies are shown. Which of the following is the most appropriate next step in management? A. Ultrasonography of the pylorus B. Nasogastric decompression for 24 hours C. Continuation of formula feedings by mouth D. Change to an extensively hydrolyzed formula E. Upper gastrointestinal contrast study 날문근절개술 다음 날 젖을 조금 게우는 일은 흔하다. 붓기와 날문 경련, 역류 때문이며 대개 며칠 안에 저절로 줄어든다. 이 아기는 일곱 번 가운데 네 번은 게우지 않았고, 곧 다시 먹으려 하며, 소변과 전해질이 정상이다. 열, 빈맥, 배 팽만이 없어 점막 천공을 시사하는 소견도 없다. 먹이던 분유를 그대로 이어 먹인다. 원하는 만큼 먹이면 게우는 횟수는 조금 늘 수 있지만 퇴원이 빨라지고 재입원은 뚜렷이 늘지 않았다."
   },
   {
    "id": "usmle-2026-0015",
    "type": "usmle",
    "unit": "",
    "updated": "2026-07-02",
-   "hash": "0079499c",
+   "hash": "3ef69edd",
    "topic": "Pediatrics",
-   "subtopic": "Ductal-Dependent Cyanotic CHD",
+   "subtopic": "A Newborn Whose Blue Color Persists Five Hours After Birth Despite Oxygen and an Infusion",
    "tags": [
-    "cyanotic-CHD",
-    "transposition",
-    "PGE1",
-    "ductus-arteriosus",
-    "hyperoxia-test"
+    "transposition-of-the-great-arteries",
+    "balloon-atrial-septostomy",
+    "intercirculatory-mixing",
+    "prostaglandin-e1",
+    "neonatal-cyanosis"
    ],
-   "source": "USMLE-style / MedKOS (neonatal cardiology)",
+   "source": "USMLE-style / MedKOS (Orphanet J Rare Dis 2008;3:27 · Curr Treat Options Cardiovasc Med 2011;13:456 · Harrison 22e 280장)",
    "confidence": "high",
    "date": "2026-07-02",
    "path": "content/usmle/usmle-2026-0015.md",
-   "snippet": "A term neonate becomes profoundly cyanotic on the second day of life. The cyanosis does not improve with 100% oxygen (a failed hyperoxia test), the second heart sound is single, and a chest radiograph shows an 'egg on a string' cardiac silh",
-   "text": "Pediatrics Ductal-Dependent Cyanotic CHD cyanotic-CHD transposition PGE1 ductus-arteriosus hyperoxia-test USMLE-style / MedKOS (neonatal cardiology) A term neonate becomes profoundly cyanotic on the second day of life. The cyanosis does not improve with 100% oxygen (a failed hyperoxia test), the second heart sound is single, and a chest radiograph shows an 'egg on a string' cardiac silhouette. The infant deteriorates as the ductus arteriosus begins to close. Which of the following is the most appropriate immediate intervention? A. Start a prostaglandin E1 infusion to maintain ductal patency B. Give indomethacin to close the ductus arteriosus C. Provide high flow oxygen alone, which is sufficient D. Begin aggressive diuresis E. Start a beta blocker 산소에 반응하지 않는 신생아 청색증 + 단일 S2 + egg on a string(대혈관전위)은 관상동맥관 의존성 청색성 심질환이다. 동맥관이 닫히면 악화하므로 prostaglandin E1으로 동맥관을 열어 두는 것이 즉각적 처치다."
+   "snippet": "A 5 hour old boy is being treated in the neonatal intensive care unit for cyanosis that appeared within minutes of birth. He was born at term and weighs 3400 g (7 lb 8 oz). Breathing 100% oxygen did not change his color. An infusion of pros",
+   "text": "Pediatrics A Newborn Whose Blue Color Persists Five Hours After Birth Despite Oxygen and an Infusion transposition-of-the-great-arteries balloon-atrial-septostomy intercirculatory-mixing prostaglandin-e1 neonatal-cyanosis USMLE-style / MedKOS (Orphanet J Rare Dis 2008;3:27 · Curr Treat Options Cardiovasc Med 2011;13:456 · Harrison 22e 280장) A 5 hour old boy is being treated in the neonatal intensive care unit for cyanosis that appeared within minutes of birth. He was born at term and weighs 3400 g (7 lb 8 oz). Breathing 100% oxygen did not change his color. An infusion of prostaglandin E1 was begun 4 hours ago, the rate was doubled 2 hours ago, and he has since been intubated. His vital signs are shown. He is cyanotic and pale. The lungs are clear, no murmur is heard, and the femoral pulses are palpable. Laboratory studies are shown. Echocardiography shows that the aorta arises from the right ventricle and the pulmonary artery from the left ventricle. The ventricular septum is intact. The ductus arteriosus is wide open, with flow from the aorta to the pulmonary artery throughout the cardiac cycle. The only opening between the atria is a 1 mm foramen ovale, and the atrial septum bows toward the right atrium. Which of the following is the most appropriate next step in management? A. Stent placement in the ductus arteriosus B. Surgical repair on cardiopulmonary bypass C. Increase in the prostaglandin E1 infusion rate D. Balloon atrial septostomy E. Inhaled nitric oxide 대동맥이 우심실에서, 폐동맥이 좌심실에서 나온다. 온몸을 도는 피와 폐를 도는 피가 따로 도는 대혈관전위(transposition of the great arteries)다. 두 피가 섞여야 산소가 몸으로 간다. 동맥관은 이미 활짝 열려 있는데도 PaO2 26 mm Hg, 젖산 8.4 mmol/L이므로 모자란 것은 동맥관이 아니다. 심방 사이 구멍이 1 mm뿐이고 중격이 우심방 쪽으로 불룩해, 산소를 실은 피가 좌심방에 갇혀 있다. 풍선 심방중격절개로 이 구멍을 넓히는 것이 다음 처치다."
   },
   {
    "id": "usmle-2026-0014",
    "type": "usmle",
    "unit": "",
    "updated": "2026-07-02",
-   "hash": "5e61d474",
+   "hash": "60996ac6",
    "topic": "Neurology",
-   "subtopic": "Acute Ischemic Stroke (Thrombolysis)",
+   "subtopic": "Right-Sided Weakness Noticed on Awakening in a 71-Year-Old Woman",
    "tags": [
-    "stroke",
-    "alteplase",
-    "tPA",
-    "4.5-hour-window",
+    "acute-ischemic-stroke",
+    "wake-up-stroke",
+    "thrombolysis",
+    "dwi-flair",
     "blood-pressure"
    ],
-   "source": "USMLE-style / MedKOS (AHA/ASA acute stroke guideline)",
+   "source": "USMLE-style / MedKOS (2026 AHA/ASA Guideline for the Early Management of Patients With Acute Ischemic Stroke; Harrison's Principles of Internal Medicine, 22e. 438장 Ischemic Stroke)",
    "confidence": "high",
    "date": "2026-07-02",
    "path": "content/usmle/usmle-2026-0014.md",
-   "snippet": "A 68 year old man has sudden left hemiparesis, facial droop, and aphasia that began 2 hours ago. Blood pressure is 170/95 mmHg, fingerstick glucose is normal, and he takes no anticoagulants and has had no recent surgery or bleeding. Noncont",
-   "text": "Neurology Acute Ischemic Stroke (Thrombolysis) stroke alteplase tPA 4.5-hour-window blood-pressure USMLE-style / MedKOS (AHA/ASA acute stroke guideline) A 68 year old man has sudden left hemiparesis, facial droop, and aphasia that began 2 hours ago. Blood pressure is 170/95 mmHg, fingerstick glucose is normal, and he takes no anticoagulants and has had no recent surgery or bleeding. Noncontrast head CT shows no hemorrhage and no large established infarct. Which of the following is the most appropriate next step? A. Administer intravenous alteplase now, as he is within the 4.5 hour window with no hemorrhage and no contraindication B. Give aspirin 325 mg and admit, without thrombolysis C. Rapidly lower blood pressure to below 120/80 before any therapy D. Start full dose intravenous heparin E. Withhold all treatment until MRI is obtained 발병 2시간(<4.5시간), CT에서 출혈 없음, 금기 없음, 혈압 <185/110이므로 정맥 alteplase(tPA)가 적응증이다. 급성기 과도한 혈압 강하나 즉시 헤파린은 금물이며, tPA 지연 목적의 MRI 대기도 부적절하다."
+   "snippet": "A 71 year old woman is brought to the emergency department at 7:40 AM because of right sided weakness. She felt well when she went to bed at 11:00 PM and noticed the weakness when she woke at 6:30 AM. She has hypertension treated with amlod",
+   "text": "Neurology Right-Sided Weakness Noticed on Awakening in a 71-Year-Old Woman acute-ischemic-stroke wake-up-stroke thrombolysis dwi-flair blood-pressure USMLE-style / MedKOS (2026 AHA/ASA Guideline for the Early Management of Patients With Acute Ischemic Stroke; Harrison's Principles of Internal Medicine, 22e. 438장 Ischemic Stroke) A 71 year old woman is brought to the emergency department at 7:40 AM because of right sided weakness. She felt well when she went to bed at 11:00 PM and noticed the weakness when she woke at 6:30 AM. She has hypertension treated with amlodipine and lives independently. She takes no anticoagulant and has had no bleeding, head injury, or surgery in the past year. Her vital signs are shown; a second blood pressure measurement is similar. She is alert and speaks slowly but uses words correctly. The right side of the lower face droops. She can lift the right arm and leg only briefly, and she cannot walk. The National Institutes of Health Stroke Scale score is 9. Laboratory studies are shown. An ECG shows sinus rhythm. MRI at 8:15 AM shows a 2 cm area of restricted diffusion in the left internal capsule; the same area appears normal on fluid attenuated inversion recovery (FLAIR) images, and there is no hemorrhage. MR angiography shows no occlusion of the internal carotid, middle cerebral, or basilar arteries. Which of the following is the most appropriate next step in treatment? A. Intravenous labetalol, then oral aspirin B. Oral aspirin therapy C. Intravenous labetalol, then alteplase D. Endovascular thrombectomy E. Intravenous alteplase 자고 일어나 알게 된 오른쪽 마비라 언제 시작됐는지 모른다. 이때는 시계 대신 MRI 로 나이를 잰다. 확산강조영상에는 병변이 보이는데 FLAIR 에는 아직 안 보이면 생긴 지 얼마 안 된 뇌경색이다. 알아차린 지 1시간 45분이고 병변이 작으며 출혈이 없다. 혼자 걷지 못하는 장애도 뚜렷하다. 그래서 정맥 혈전용해제 를 준다. 혈압 172/96은 투여 기준(185/110 미만) 안이라 먼저 낮출 필요가 없다. 큰 혈관이 막히지 않아 혈전제거술 대상이 아니다. 아스피린은 혈전용해제를 대신하지 못한다."
   },
   {
    "id": "usmle-2026-0013",
    "type": "usmle",
    "unit": "",
    "updated": "2026-07-02",
-   "hash": "e3d126c9",
+   "hash": "a2733a33",
    "topic": "Surgery",
-   "subtopic": "Acute Mesenteric Ischemia",
+   "subtopic": "Dusky Loops of Bowel at the End of an Emergency Laparotomy",
    "tags": [
-    "mesenteric-ischemia",
-    "SMA-embolism",
-    "atrial-fibrillation",
-    "lactate"
+    "acute-mesenteric-ischemia",
+    "sma-embolism",
+    "bowel-viability",
+    "second-look",
+    "damage-control-surgery"
    ],
-   "source": "USMLE-style / MedKOS (acute abdomen)",
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 340장 Mesenteric Vascular Insufficiency; WSES 2022 acute mesenteric ischemia guideline)",
    "confidence": "high",
    "date": "2026-07-02",
    "path": "content/usmle/usmle-2026-0013.md",
-   "snippet": "A 74 year old man with atrial fibrillation who is not on anticoagulation develops sudden severe periumbilical pain. On examination the abdomen is soft with pain that is strikingly out of proportion to the benign findings. Two hours later he",
-   "text": "Surgery Acute Mesenteric Ischemia mesenteric-ischemia SMA-embolism atrial-fibrillation lactate USMLE-style / MedKOS (acute abdomen) A 74 year old man with atrial fibrillation who is not on anticoagulation develops sudden severe periumbilical pain. On examination the abdomen is soft with pain that is strikingly out of proportion to the benign findings. Two hours later he passes bloody stool; lactate is elevated with a metabolic acidosis. CT angiography shows an abrupt cutoff of the superior mesenteric artery. Which of the following is the most appropriate management? A. Emergent revascularization (embolectomy or endovascular therapy) with systemic anticoagulation and resection of any nonviable bowel B. Intravenous antibiotics and bowel rest for presumed diverticulitis C. Outpatient workup for chronic mesenteric ischemia D. Reassurance and antispasmodics for irritable bowel syndrome E. Supportive care alone for ischemic colitis 심방세동 환자의 갑작스런 '진찰 소견에 비해 심한 복통' + 젖산 상승 + CTA에서 SMA 폐색은 SMA 색전에 의한 급성 장간막 허혈이다. 시간이 생명이므로 즉시 혈관재개통(색전제거/중재술) + 항응고 + 괴사 장 절제."
+   "snippet": "A 72 year old woman undergoes emergency laparotomy 10 hours after the sudden onset of severe periumbilical pain. She has atrial fibrillation and stopped taking apixaban 2 months ago. An embolus is removed through an arteriotomy in the super",
+   "text": "Surgery Dusky Loops of Bowel at the End of an Emergency Laparotomy acute-mesenteric-ischemia sma-embolism bowel-viability second-look damage-control-surgery USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 340장 Mesenteric Vascular Insufficiency; WSES 2022 acute mesenteric ischemia guideline) A 72 year old woman undergoes emergency laparotomy 10 hours after the sudden onset of severe periumbilical pain. She has atrial fibrillation and stopped taking apixaban 2 months ago. An embolus is removed through an arteriotomy in the superior mesenteric artery, and pulsation returns in the mesentery. A 25 cm segment of black, perforated ileum is resected, and both bowel ends are stapled closed. Thirty minutes after blood flow is restored, the proximal 70 cm of jejunum and the entire colon are pink. The remaining 150 cm of small bowel is dusky but not black, with weak peristalsis and faint Doppler signals throughout. She remains intubated and needs a continuous infusion of norepinephrine. Vital signs and laboratory studies obtained in the operating room are shown. Heparin and broad spectrum antibiotics are being given intravenously. Which of the following is the most appropriate way to complete this operation? A. Temporary closure and planned reexploration B. Resection to pink margins and end jejunostomy C. Resection to pink margins and primary anastomosis D. Definitive closure and reexploration if lactate rises E. Resection to pink margins and temporary closure 막힌 동맥은 뚫렸고 분명히 죽은 장은 잘랐다. 남은 150 cm는 검붉지만 연동과 도플러 신호가 약하게 남아 있어 지금은 살았는지 죽었는지 가를 수 없다. 체온이 낮고 승압제를 쓰는 동안에는 더욱 그렇다. 모두 자르면 소장이 70 cm만 남는다. 장을 잇지 않고 배를 임시로 닫아 중환자실에서 회복시킨 뒤 24–48시간 안에 계획대로 다시 연다."
   },
   {
    "id": "usmle-2026-0012",
    "type": "usmle",
    "unit": "",
    "updated": "2026-07-02",
-   "hash": "83683998",
+   "hash": "a19e5f4e",
    "topic": "Microbiology",
-   "subtopic": "Exotoxin Mechanism (EF-2 ADP-ribosylation)",
+   "subtopic": "Lightheadedness and a Slow Pulse in a 9-Year-Old Boy Recovering From a Severe Sore Throat",
    "tags": [
-    "exotoxin",
     "diphtheria",
-    "Pseudomonas",
-    "EF-2",
-    "ADP-ribosylation"
+    "exotoxin",
+    "antitoxin",
+    "myocarditis",
+    "elongation-factor-2"
    ],
-   "source": "USMLE-style / MedKOS (bacterial toxins)",
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 155장 Diphtheria and Other Corynebacterial Infections)",
    "confidence": "high",
    "date": "2026-07-02",
    "path": "content/usmle/usmle-2026-0012.md",
-   "snippet": "A 6 year old unvaccinated child develops a gray pseudomembrane over the tonsils, a bull neck, and, one week later, myocarditis with heart block. The responsible toxin halts host protein synthesis. This toxin shares its precise molecular mec",
-   "text": "Microbiology Exotoxin Mechanism (EF-2 ADP-ribosylation) exotoxin diphtheria Pseudomonas EF-2 ADP-ribosylation USMLE-style / MedKOS (bacterial toxins) A 6 year old unvaccinated child develops a gray pseudomembrane over the tonsils, a bull neck, and, one week later, myocarditis with heart block. The responsible toxin halts host protein synthesis. This toxin shares its precise molecular mechanism with the exotoxin A of Pseudomonas aeruginosa. Which mechanism is it? A. ADP ribosylation of elongation factor 2 (EF 2), inactivating it and arresting translation B. ADP ribosylation of the Gs alpha subunit, persistently raising cAMP C. Removal of an adenine from 28S rRNA of the 60S ribosomal subunit D. Cleavage of SNARE proteins, blocking neurotransmitter release E. Cross linking of MHC class II and the T cell receptor as a superantigen 디프테리아 독소와 Pseudomonas exotoxin A는 모두 EF 2를 ADP ribosylation하여 단백합성을 정지시킨다. 이로써 위막·심근염·신경병이 생긴다. Gs ADP ribosylation(콜레라), 28S rRNA 절단(Shiga), SNARE 절단(보툴리눔), superantigen(TSST 1)과 구별된다."
+   "snippet": "A 9 year old boy in the hospital has new fatigue and lightheadedness. His family declined all childhood immunizations. He was admitted 6 days ago, on the sixth day of a sore throat with low grade fever. At that time a gray layer adhered tig",
+   "text": "Microbiology Lightheadedness and a Slow Pulse in a 9-Year-Old Boy Recovering From a Severe Sore Throat diphtheria exotoxin antitoxin myocarditis elongation-factor-2 USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 155장 Diphtheria and Other Corynebacterial Infections) A 9 year old boy in the hospital has new fatigue and lightheadedness. His family declined all childhood immunizations. He was admitted 6 days ago, on the sixth day of a sore throat with low grade fever. At that time a gray layer adhered tightly to the tonsils and soft palate and bled when scraped, and his neck was markedly swollen. Throat culture grew club shaped gram positive rods and no beta hemolytic streptococci. On admission, an ECG was normal, and he received a single dose of equine antiserum. Intravenous erythromycin was started the same day and has been continued. The gray layer has since disappeared. His vital signs are shown. The first heart sound is soft. There is no rash, joint swelling, or facial edema. Laboratory studies are shown. Two repeat throat cultures and two sets of blood cultures are negative. An ECG now shows second degree atrioventricular block, and echocardiography shows diffuse left ventricular hypokinesis without vegetations. Which of the following best explains why cardiac injury developed despite the antiserum? A. Toxin released by bacteria persisting in the pharynx B. Antibodies cross reacting with cardiac myosin C. Toxin fragments within the cytosol of cardiac myocytes D. Immune complexes deposited in small coronary vessels E. Bacteria invading the myocardium from the bloodstream 예방접종을 안 한 아이의 목에 긁으면 피가 나는 회색 막이 붙고 목이 부었으며 곤봉 모양 그람양성 막대균이 자랐다. 디프테리아 다. 이 균은 목에 머물고 독소 가 피를 타고 심장으로 간다. 독소는 심근세포 표면에 붙어 안으로 들어가고, A 조각이 세포질로 나와 단백질 합성을 멈춘다. 말 항독소는 피에 떠다니는 독소만 잡는다. 증상 엿새째에 맞았으니 그 전에 세포에 붙거나 들어간 독소는 막지 못했다. 목 배양이 음성이라 새 독소가 나오는 것도 아니고, 발진과 관절통이 없고 C3 가 정상이라 혈청병으로 보기도 어렵다."
   },
   {
    "id": "usmle-2026-0011",
    "type": "usmle",
    "unit": "",
    "updated": "2026-07-02",
-   "hash": "a92264b9",
+   "hash": "495f6e89",
    "topic": "Microbiology",
-   "subtopic": "Vancomycin Resistance (VRE)",
+   "subtopic": "Nonhealing Heel Wound With a Change in Culture Results in a 61-Year-Old Man Receiving Hemodialysis",
    "tags": [
-    "VRE",
-    "vanA",
-    "D-Ala-D-Lac",
-    "resistance",
+    "vancomycin-resistance",
+    "vana",
+    "staphylococcus-aureus",
+    "enterococcus",
     "peptidoglycan"
    ],
-   "source": "USMLE-style / MedKOS (antimicrobial resistance)",
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 150장 Bacterial Resistance to Antimicrobial Agents; Harrison's Principles of Internal Medicine, 22e. 152장 Staphylococcal Infections)",
    "confidence": "high",
    "date": "2026-07-02",
    "path": "content/usmle/usmle-2026-0011.md",
-   "snippet": "A hospitalized patient develops bacteremia with Enterococcus faecium that is resistant to vancomycin. The resistance is mediated by an acquired operon carried on a transposon. Which molecular change most directly accounts for the vancomycin",
-   "text": "Microbiology Vancomycin Resistance (VRE) VRE vanA D-Ala-D-Lac resistance peptidoglycan USMLE-style / MedKOS (antimicrobial resistance) A hospitalized patient develops bacteremia with Enterococcus faecium that is resistant to vancomycin. The resistance is mediated by an acquired operon carried on a transposon. Which molecular change most directly accounts for the vancomycin resistance? A. Substitution of the peptidoglycan precursor terminus from D Ala D Ala to D Ala D Lactate B. Production of an extended spectrum beta lactamase C. Acquisition of mecA encoding an altered penicillin binding protein 2a D. Upregulation of a multidrug efflux pump E. Methylation of the 23S ribosomal RNA target VanA형 VRE는 van 오페론이 펩티도글리칸 말단을 D Ala D Ala에서 D Ala D Lac으로 바꿔 vancomycin의 수소결합 친화도를 ~1000배 낮춘다. mecA/PBP2a는 MRSA의 베타락탐 내성이고, erm 메틸화는 macrolide 내성으로 기전이 다르다."
+   "snippet": "A 61 year old man with type 2 diabetes mellitus and end stage kidney disease treated with hemodialysis comes to the physician because of a wound on his right heel that has not healed for 4 months. During this period he has received two long",
+   "text": "Microbiology Nonhealing Heel Wound With a Change in Culture Results in a 61-Year-Old Man Receiving Hemodialysis vancomycin-resistance vana staphylococcus-aureus enterococcus peptidoglycan USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 150장 Bacterial Resistance to Antimicrobial Agents; Harrison's Principles of Internal Medicine, 22e. 152장 Staphylococcal Infections) A 61 year old man with type 2 diabetes mellitus and end stage kidney disease treated with hemodialysis comes to the physician because of a wound on his right heel that has not healed for 4 months. During this period he has received two long courses of vancomycin. Three months ago the wound grew Staphylococcus aureus that was resistant to oxacillin and had a vancomycin minimum inhibitory concentration (MIC) of 1 μg/mL. Three weeks ago the wound grew the same organism together with Enterococcus faecalis that was highly resistant to vancomycin. He now has increasing drainage. His vital signs are shown. The wound is 3 cm wide with purulent drainage and 1 cm of surrounding erythema; bone is not palpable with a probe. Heart sounds are normal, and the hemodialysis access site is not tender. A new wound culture grows S. aureus. Susceptibility results for this isolate are shown and are confirmed on repeat testing. Which of the following best explains the change in this isolate since the first culture? A. Acquired enzymes that alter cell wall precursor ends B. Chromosomal mutations that thicken the cell wall C. Acquired penicillin binding protein of low affinity D. Chromosomal mutations that alter membrane charge E. Acquired enzyme that methylates 23S ribosomal RNA 처음 균은 oxacillin 에 이미 내성이었고 vancomycin MIC 는 1이었다. 새로 달라진 것은 vancomycin MIC 256, 곧 고도 내성 하나다. 두꺼운 세포벽으로 생기는 중간 내성(VISA)은 보통 4~8에 머문다. 3주 전 같은 상처에 고도 내성 장알균이 함께 있었으므로, 그 균에서 온 vanA 유전자 묶음 이 가장 잘 설명한다. 이 효소들은 세포벽 전구체 끝을 D Ala D Ala 에서 D Ala D Lac 으로 바꾸고, vancomycin 은 약 1,000배 약하게 붙는다. Daptomycin 과 linezolid 에는 아직 듣는다."
   },
   {
    "id": "usmle-2026-0010",
    "type": "usmle",
    "unit": "",
    "updated": "2026-07-02",
-   "hash": "b019a1d7",
+   "hash": "526439c0",
    "topic": "Biochemistry",
-   "subtopic": "Acute Intermittent Porphyria",
+   "subtopic": "Three Days of Severe Abdominal Pain With a Soft Abdomen and Proximal Weakness in a 29-Year-Old Woman on a Crash Diet",
    "tags": [
     "porphyria",
-    "AIP",
-    "PBG-deaminase",
-    "ALA",
-    "heme-synthesis"
+    "ALAS1",
+    "heme-synthesis",
+    "PBG",
+    "fasting"
    ],
-   "source": "USMLE-style / MedKOS (heme synthesis, porphyrias)",
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 428장 The Porphyrias p.3342–3348; Int J Mol Sci 2022 종설)",
    "confidence": "high",
    "date": "2026-07-02",
    "path": "content/usmle/usmle-2026-0010.md",
-   "snippet": "A 28 year old woman has recurrent attacks of severe, poorly localized abdominal pain with no peritoneal signs, accompanied by tachycardia, hyponatremia, anxiety, and a symmetric motor neuropathy. Attacks are triggered by fasting and by star",
-   "text": "Biochemistry Acute Intermittent Porphyria porphyria AIP PBG-deaminase ALA heme-synthesis USMLE-style / MedKOS (heme synthesis, porphyrias) A 28 year old woman has recurrent attacks of severe, poorly localized abdominal pain with no peritoneal signs, accompanied by tachycardia, hyponatremia, anxiety, and a symmetric motor neuropathy. Attacks are triggered by fasting and by starting phenobarbital; her urine darkens on standing. There is no photosensitivity. Urinary delta aminolevulinic acid (ALA) and porphobilinogen (PBG) are markedly elevated. Which enzyme is deficient? A. Porphobilinogen deaminase (hydroxymethylbilane synthase) B. Ferrochelatase C. Uroporphyrinogen decarboxylase D. ALA dehydratase E. Glucose 6 phosphate dehydrogenase 발작성 복통·신경정신 증상·운동신경병 + 소변 ALA/PBG 상승 + 광과민성 없음 + CYP 유도제(phenobarbital)/금식 유발은 급성 간헐성 포르피린증(porphobilinogen deaminase 결핍)이다. 치료는 heme(hemin) + 포도당으로 ALA synthase를 억제하는 것."
+   "snippet": "A 29 year old woman comes to the emergency department because of 3 days of severe, poorly localized abdominal pain, nausea, and constipation. She has also been restless and has slept poorly. Ten days ago she began a 600 kcal/day liquid diet",
+   "text": "Biochemistry Three Days of Severe Abdominal Pain With a Soft Abdomen and Proximal Weakness in a 29-Year-Old Woman on a Crash Diet porphyria ALAS1 heme-synthesis PBG fasting USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 428장 The Porphyrias p.3342–3348; Int J Mol Sci 2022 종설) A 29 year old woman comes to the emergency department because of 3 days of severe, poorly localized abdominal pain, nausea, and constipation. She has also been restless and has slept poorly. Ten days ago she began a 600 kcal/day liquid diet, and 6 weeks ago she started an oral contraceptive. Her last menstrual period was 3 weeks ago. Two cousins have had similar episodes. Her vital signs are shown. The abdomen is soft, with no tenderness, guarding, or rebound, and bowel sounds are decreased. Shoulder abduction and hip flexion are 4/5 bilaterally; sensation is intact and deep tendon reflexes are present. The skin of the backs of the hands shows no blisters or scars, and no rash is present. A voided urine specimen darkens after standing in the light. CT of the abdomen with contrast shows no abnormalities. Laboratory studies are shown, and intravenous dextrose and analgesia are started. Increased activity of which of the following enzymes most directly accounts for her laboratory findings? A. Hydroxymethylbilane synthase B. Ferrochelatase C. Uroporphyrinogen decarboxylase D. delta Aminolevulinic acid synthase 1 E. delta Aminolevulinic acid dehydratase 배는 몹시 아픈데 진찰은 부드럽고, 근력이 떨어지고 나트륨이 낮으며 소변 porphobilinogen(PBG)이 크게 올랐다. 급성 간헐 포르피린증(acute intermittent porphyria)의 발작이다. 이 병에서 모자란 효소는 hydroxymethylbilane synthase 다. 그러나 발작 때 ALA 와 PBG 가 쌓이는 까닭은 첫 단계 효소인 간의 ALAS1 이 늘기 때문이다. 굶거나 성호르몬을 쓰면 ALAS1 이 늘고, 절반뿐인 다음 효소가 이를 따라가지 못한다. 포도당과 hemin 은 ALAS1 을 다시 줄인다."
   },
   {
    "id": "usmle-2026-0009",
    "type": "usmle",
    "unit": "",
    "updated": "2026-07-02",
-   "hash": "d21779d4",
+   "hash": "effba119",
    "topic": "Immunology",
-   "subtopic": "Terminal Complement Deficiency",
+   "subtopic": "Fever and a Rapidly Spreading Purpuric Rash in a Vaccinated 34-Year-Old Woman Receiving a Monoclonal Antibody",
    "tags": [
     "complement",
-    "MAC",
-    "C5-C9",
-    "Neisseria",
-    "CH50"
+    "eculizumab",
+    "c3b-opsonization",
+    "membrane-attack-complex",
+    "neisseria-meningitidis"
    ],
-   "source": "USMLE-style / MedKOS (complement immunodeficiency)",
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 105장 Hemolytic Anemias; Harrison's Principles of Internal Medicine, 22e. 160장 Meningococcal Infections)",
    "confidence": "high",
    "date": "2026-07-02",
    "path": "content/usmle/usmle-2026-0009.md",
-   "snippet": "An 18 year old college student is admitted with his second lifetime episode of Neisseria meningitidis meningitis; he had a documented meningococcal bacteremia at age 12. Immunoglobulin levels and T and B cell counts are normal. Total hemoly",
-   "text": "Immunology Terminal Complement Deficiency complement MAC C5-C9 Neisseria CH50 USMLE-style / MedKOS (complement immunodeficiency) An 18 year old college student is admitted with his second lifetime episode of Neisseria meningitidis meningitis; he had a documented meningococcal bacteremia at age 12. Immunoglobulin levels and T and B cell counts are normal. Total hemolytic complement activity (CH50) is undetectable, while C3 is normal. Which of the following best explains his susceptibility? A. Deficiency of a terminal complement component (C5 C9), impairing formation of the membrane attack complex B. C3 deficiency C. C1 esterase inhibitor deficiency D. Bruton tyrosine kinase deficiency (X linked agammaglobulinemia) E. Selective IgA deficiency 재발성 Neisseria 감염 + CH50 소실 + 정상 C3는 말단 보체(C5 C9, MAC) 결핍이다. MAC이 Neisseria 같은 얇은 세포벽 그람음성균을 직접 용해하므로, 결핍 시 수막알균/임균 재발 감염에 취약하다."
+   "snippet": "A 34 year old woman is brought to the emergency department because of a 10 hour history of fever, chills, and severe leg pain, followed by a rapidly spreading rash. Two years ago she had dark morning urine and thrombosis of a hepatic vein; ",
+   "text": "Immunology Fever and a Rapidly Spreading Purpuric Rash in a Vaccinated 34-Year-Old Woman Receiving a Monoclonal Antibody complement eculizumab c3b-opsonization membrane-attack-complex neisseria-meningitidis USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 105장 Hemolytic Anemias; Harrison's Principles of Internal Medicine, 22e. 160장 Meningococcal Infections) A 34 year old woman is brought to the emergency department because of a 10 hour history of fever, chills, and severe leg pain, followed by a rapidly spreading rash. Two years ago she had dark morning urine and thrombosis of a hepatic vein; flow cytometry showed blood cells lacking CD55 and CD59. She has received regular infusions of eculizumab since then, and her urine has remained clear. Before treatment she was vaccinated against meningococcal serogroups A, B, C, W, and Y. She had no unusual infections during childhood. Her vital signs are shown. She is lethargic. There are purpuric lesions on the trunk and legs that do not blanch with pressure. The neck is supple. Laboratory studies are shown. Blood cultures grow gram negative diplococci. Which of the following best describes the effect of her medication on her defenses against this organism? A. C4b deposition preserved; C3b deposition lost B. Antibody binding preserved; C4b deposition lost C. C5a release preserved; C5b 9 formation lost D. C3b deposition preserved; C5a release lost E. Phagocytosis preserved; oxidative burst lost 아침 소변이 검고 간정맥이 막혔으며 CD55 와 CD59 가 없는 혈구가 보였다. 발작성 야간 혈색소뇨증(PNH)이고, eculizumab 은 C5 에 붙어 C5a 와 C5b 로 쪼개지지 못하게 한다. 그래서 C5 다음 단계인 C5a 와 막공격복합체(C5b 9)가 함께 사라진다. C5 앞 단계는 그대로다. C3 가 정상이고 적혈구에 C3 가 붙어 있는 것(직접 항글로불린 검사 C3 양성)이 그 증거다. 수막알균은 혈청 속 보체가 직접 녹이는 힘이 가장 중요한 방어라, 백신을 맞았어도 위험이 남는다."
   },
   {
    "id": "usmle-2026-0007",
    "type": "usmle",
    "unit": "",
    "updated": "2026-07-02",
-   "hash": "f07bfbab",
+   "hash": "3835bdbb",
    "topic": "Neurology",
-   "subtopic": "Lambert-Eaton Myasthenic Syndrome",
+   "subtopic": "Trouble Climbing Stairs, Dry Mouth, and Weight Loss in a 58-Year-Old Man Whose Scans Show No Mass",
    "tags": [
-    "LEMS",
-    "VGCC",
+    "lambert-eaton",
     "paraneoplastic",
     "small-cell-lung-cancer",
-    "RNS"
+    "tumor-screening",
+    "fdg-pet"
    ],
-   "source": "USMLE-style / MedKOS (paraneoplastic neurology)",
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 99장 Paraneoplastic Neurologic Syndromes and Autoimmune Encephalitis; EFNS Task Force screening for tumours in paraneoplastic syndromes 2011)",
    "confidence": "high",
    "date": "2026-07-02",
    "path": "content/usmle/usmle-2026-0007.md",
-   "snippet": "A 62 year old man with a 40 pack year smoking history reports several months of proximal lower limb weakness and difficulty rising from a chair. He notes that grip strength briefly improves after sustained effort. He also has dry mouth and ",
-   "text": "Neurology Lambert-Eaton Myasthenic Syndrome LEMS VGCC paraneoplastic small-cell-lung-cancer RNS USMLE-style / MedKOS (paraneoplastic neurology) A 62 year old man with a 40 pack year smoking history reports several months of proximal lower limb weakness and difficulty rising from a chair. He notes that grip strength briefly improves after sustained effort. He also has dry mouth and reduced knee reflexes that become detectable after brief exercise. Repetitive nerve stimulation shows a low baseline compound muscle action potential that increases by 100% at high frequency (or after exercise). Which of the following is the most likely pathophysiologic mechanism? A. Autoantibodies against postsynaptic nicotinic acetylcholine receptors B. Autoantibodies against presynaptic P/Q type voltage gated calcium channels C. Autoantibodies against muscle specific kinase (MuSK) D. Autoantibodies against voltage gated potassium channels E. Autoantibodies against the ganglioside GM1 노력으로 호전되는 근위부 근력저하 + 자율신경 증상(구강건조) + 고빈도 반복자극에서 진폭 증가(incremental) + 흡연력은 Lambert Eaton 근무력증후군이다. presynaptic P/Q형 전압의존성 칼슘통로에 대한 항체가 ACh 방출을 줄이며, 흔히 소세포폐암의 부종양 증후군이다."
+   "snippet": "A 58 year old man comes to the physician because of a 3 month history of difficulty climbing stairs and rising from low chairs. During the same period he has had a dry mouth and erectile dysfunction, and his weight has decreased from 82 kg ",
+   "text": "Neurology Trouble Climbing Stairs, Dry Mouth, and Weight Loss in a 58-Year-Old Man Whose Scans Show No Mass lambert-eaton paraneoplastic small-cell-lung-cancer tumor-screening fdg-pet USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 99장 Paraneoplastic Neurologic Syndromes and Autoimmune Encephalitis; EFNS Task Force screening for tumours in paraneoplastic syndromes 2011) A 58 year old man comes to the physician because of a 3 month history of difficulty climbing stairs and rising from low chairs. During the same period he has had a dry mouth and erectile dysfunction, and his weight has decreased from 82 kg (181 lb) to 77 kg (170 lb). He has no cough, chest pain, double vision, or difficulty swallowing. He has smoked one pack of cigarettes daily for 35 years. His vital signs are shown. There is no ptosis. Hip flexion strength is 4/5 bilaterally. The knee reflexes are absent at rest but appear after he extends his knees against resistance for 10 seconds. The lungs are clear, and no lymph nodes are palpable. The compound muscle action potential of a hand muscle is small at rest and becomes 2.5 times larger after brief exercise. Contrast enhanced CT of the chest and abdomen shows no mass or enlarged lymph nodes, and whole body FDG PET/CT shows no abnormal uptake. Symptomatic treatment is started. Which of the following is the most appropriate next step in the search for an underlying tumor? A. Bronchoscopy with ultrasound guided biopsy B. Chest CT 4 months from now C. Chest CT at the onset of respiratory symptoms D. Low dose chest CT 12 months from now E. MRI of the anterior mediastinum 몸쪽 다리 힘이 빠지고 입이 마르며, 쉬면 없던 무릎 반사가 힘을 준 뒤 나타난다. 작던 근육 활동전위도 운동 뒤 2.5배로 커졌다. 신경 끝에서 아세틸콜린이 덜 나오는 램버트 이튼 근무력증후군(LEMS) 이다. 50세가 넘은 현재 흡연자가 체중이 6% 줄고 발기부전까지 있으면 소세포폐암이 숨어 있을 가능성이 크다. 신경 증상은 종양이 영상에 보이기 전에 먼저 올 수 있다. 그래서 흉부 CT 와 FDG PET 가 모두 음성이어도 찾기를 끝내지 않고 3~6개월 뒤 다시 영상 검사 를 한다. 1년 뒤 저선량 CT 는 증상 없는 흡연자의 폐암 검진 간격이라 이 환자에게는 너무 늦다."
   },
   {
    "id": "usmle-2026-0005",
    "type": "usmle",
    "unit": "",
    "updated": "2026-07-02",
-   "hash": "79c84483",
+   "hash": "f47d96c2",
    "topic": "Hematology",
-   "subtopic": "Heparin-Induced Thrombocytopenia",
+   "subtopic": "Falling Platelet Count Forty Hours Into an Anticoagulant Infusion",
    "tags": [
-    "HIT",
-    "PF4",
-    "thrombosis",
-    "argatroban",
-    "warfarin-necrosis"
+    "heparin-induced-thrombocytopenia",
+    "4ts-score",
+    "sepsis",
+    "mechanical-valve",
+    "thrombocytopenia"
    ],
-   "source": "USMLE-style / MedKOS (ASH 2018 VTE/HIT guideline)",
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 120장 Disorders of Platelets and Vessel Wall; ASH 2018 HIT guideline; Blood 2012;120:4160)",
    "confidence": "high",
    "date": "2026-07-02",
    "path": "content/usmle/usmle-2026-0005.md",
-   "snippet": "A 64 year old man is on prophylactic unfractionated heparin after coronary artery bypass grafting. On postoperative day 6 his platelet count falls from 245,000 to 90,000/uL and he develops a new right lower extremity deep vein thrombosis. A",
-   "text": "Hematology Heparin-Induced Thrombocytopenia HIT PF4 thrombosis argatroban warfarin-necrosis USMLE-style / MedKOS (ASH 2018 VTE/HIT guideline) A 64 year old man is on prophylactic unfractionated heparin after coronary artery bypass grafting. On postoperative day 6 his platelet count falls from 245,000 to 90,000/uL and he develops a new right lower extremity deep vein thrombosis. A heparin PF4 antibody ELISA is positive and a serotonin release assay confirms the diagnosis. Which of the following is the most appropriate next step? A. Continue unfractionated heparin at a reduced dose B. Stop heparin and start warfarin immediately C. Stop all heparin and start argatroban; avoid platelet transfusion and defer warfarin until platelet recovery D. Transfuse platelets to correct the thrombocytopenia E. Switch from unfractionated heparin to low molecular weight heparin HIT는 heparin PF4 복합체에 대한 IgG가 혈소판을 Fc 매개로 활성화해 혈전을 유발하는 친혈전성 질환이다. 모든 heparin(LMWH 포함)을 중단하고 비 heparin 항응고제(argatroban 등)를 시작하며, warfarin은 혈소판 회복 전까지 미루고(피부·사지 괴사 위험) 혈소판 수혈은 하지 않는다."
+   "snippet": "A 69 year old man with a mechanical mitral valve was admitted 3 days ago with fever, chills, and left flank pain caused by an obstructing ureteral stone. A ureteral stent was placed, cefepime was begun, and blood cultures grew Escherichia c",
+   "text": "Hematology Falling Platelet Count Forty Hours Into an Anticoagulant Infusion heparin-induced-thrombocytopenia 4ts-score sepsis mechanical-valve thrombocytopenia USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 120장 Disorders of Platelets and Vessel Wall; ASH 2018 HIT guideline; Blood 2012;120:4160) A 69 year old man with a mechanical mitral valve was admitted 3 days ago with fever, chills, and left flank pain caused by an obstructing ureteral stone. A ureteral stent was placed, cefepime was begun, and blood cultures grew Escherichia coli. Warfarin was stopped, and a continuous intravenous infusion of unfractionated heparin was begun 40 hours ago because stone removal is planned later this week. The initial bolus caused no fever, chills, or dyspnea. His only other exposure to heparin was during valve replacement 8 years ago. He feels better today. His vital signs are shown. The prosthetic valve sounds are crisp. There is no bleeding, limb swelling, or skin lesion. Laboratory studies are shown. A peripheral blood smear shows no schistocytes or platelet clumps. The activated partial thromboplastin time is in the therapeutic range. In addition to cefepime, which of the following is the most appropriate management? A. Argatroban and anti PF4 antibody assay B. Continued heparin and serial platelet counts C. Continued heparin and anti PF4 antibody assay D. Argatroban and serial platelet counts E. Fondaparinux and anti PF4 antibody assay 헤파린을 쓴 지 40시간밖에 되지 않았고 최근 헤파린을 맞은 적이 없다. 혈소판은 헤파린을 시작하기 전부터 떨어지고 있었고 대장균 균혈증이 그 까닭을 설명한다. 새 혈전도 없어 4Ts 점수는 많아야 2점, 낮은 확률이다. 이때는 항체 검사도 다른 항응고제도 필요하지 않다. 기계 승모판이 있고 곧 시술을 하며 신기능이 나쁘므로 비분획 헤파린을 이어 가면서 혈소판을 다시 잰다."
   },
   {
    "id": "usmle-2026-0004",
    "type": "usmle",
    "unit": "",
    "updated": "2026-07-02",
-   "hash": "337178a6",
+   "hash": "45737403",
    "topic": "Endocrinology",
-   "subtopic": "Pheochromocytoma",
+   "subtopic": "Racing Heart at Rest Five Days Before a Scheduled Adrenal Operation",
    "tags": [
     "pheochromocytoma",
-    "catecholamine",
+    "preoperative-preparation",
     "alpha-blockade",
-    "unopposed-alpha",
-    "MEN2"
+    "beta-blocker",
+    "tachycardia"
    ],
-   "source": "USMLE-style / MedKOS (Endocrine Society pheochromocytoma guideline)",
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 399장 Pheochromocytoma; Front Endocrinol 2020;11:586795)",
    "confidence": "high",
    "date": "2026-07-02",
    "path": "content/usmle/usmle-2026-0004.md",
-   "snippet": "A 45 year old woman has 6 months of episodic pounding headaches, palpitations, and diaphoresis. BP is 190/112 mmHg. Plasma free metanephrines are markedly elevated and abdominal CT shows a 4 cm right adrenal mass. Adrenalectomy is planned. ",
-   "text": "Endocrinology Pheochromocytoma pheochromocytoma catecholamine alpha-blockade unopposed-alpha MEN2 USMLE-style / MedKOS (Endocrine Society pheochromocytoma guideline) A 45 year old woman has 6 months of episodic pounding headaches, palpitations, and diaphoresis. BP is 190/112 mmHg. Plasma free metanephrines are markedly elevated and abdominal CT shows a 4 cm right adrenal mass. Adrenalectomy is planned. Which of the following is the most appropriate preoperative pharmacologic preparation? A. Start propranolol first, then add phenoxybenzamine once heart rate is controlled B. Start phenoxybenzamine (alpha blockade) with volume expansion, then add a beta blocker after adequate alpha blockade C. Start metoprolol alone D. Proceed directly to surgery without medical preparation E. Start lisinopril alone 갈색세포종은 수술 전 반드시 alpha 차단(phenoxybenzamine)을 먼저 하고 용적을 보충한 뒤, 반사·잔여 빈맥에 대해 beta 차단을 나중에 추가한다. beta를 먼저 쓰면 unopposed alpha 혈관수축으로 고혈압 위기가 유발된다."
+   "snippet": "A 47 year old woman is evaluated 5 days before a scheduled laparoscopic right adrenalectomy. During the past year, she has had spells of pounding headache, sweating, and pallor. Imaging showed a 3.8 cm right adrenal mass, and her plasma fre",
+   "text": "Endocrinology Racing Heart at Rest Five Days Before a Scheduled Adrenal Operation pheochromocytoma preoperative-preparation alpha-blockade beta-blocker tachycardia USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 399장 Pheochromocytoma; Front Endocrinol 2020;11:586795) A 47 year old woman is evaluated 5 days before a scheduled laparoscopic right adrenalectomy. During the past year, she has had spells of pounding headache, sweating, and pallor. Imaging showed a 3.8 cm right adrenal mass, and her plasma free metanephrine concentration was six times the upper limit of normal. For the past 14 days, she has taken phenoxybenzamine in increasing doses and has followed a high sodium diet with liberal fluids. She has had no spells for 8 days, and her seated blood pressure at home has stayed below 130/80 mm Hg. She now has a stuffy nose and feels her heart racing even at rest. She has no chest pain, dyspnea, fever, or history of asthma. Her vital signs are shown. She has gained 2.3 kg (5 lb) since treatment began. The lungs are clear, and there is no edema. An ECG shows sinus tachycardia, and echocardiography shows normal ventricular function. Laboratory studies are shown. Which of the following is the most appropriate next step in management? A. Adrenalectomy on the current regimen B. Higher dose of phenoxybenzamine C. Addition of metoprolol D. Addition of amlodipine E. Intravenous isotonic saline loading 14일 동안 phenoxybenzamine을 먹어 혈압이 목표에 들어왔고 발작도 멎었다. 체중이 늘고 헤마토크릿이 47에서 40 %로 내려와 혈장량도 채워졌다. 알파차단과 수액 보충이 모두 충분하므로, 남은 빈맥은 약을 더 올리거나 수액을 더 줄 일이 아니다. 알파수용체가 이미 막혀 있어 이제 베타차단제를 안전하게 더할 수 있고, 맥박을 낮춘 뒤 수술한다."
   },
   {
    "id": "usmle-2026-0003",
    "type": "usmle",
    "unit": "",
    "updated": "2026-07-02",
-   "hash": "a4b69bad",
+   "hash": "74d627f2",
    "topic": "Nephrology",
-   "subtopic": "Acid-Base (Mixed Disorder)",
+   "subtopic": "Ringing Ears and Deep Breathing 6 Hours After Swallowing a Bottle of Aspirin in a 19-Year-Old Woman Whose Urine Will Not Turn Alkaline",
    "tags": [
-    "acid-base",
     "salicylate",
-    "anion-gap",
-    "respiratory-alkalosis",
-    "Winters"
+    "urine-alkalinization",
+    "hypokalemia",
+    "ion-trapping",
+    "acid-base"
    ],
-   "source": "USMLE-style / MedKOS (Winter's formula; salicylate toxicology)",
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 58장 Acidosis and Alkalosis p.366–374, 56장 Fluid and Electrolyte Disturbances p.354–356; 소변 알칼리화 입장문 2004 초록; Cureus 2025 종설)",
    "confidence": "high",
    "date": "2026-07-02",
    "path": "content/usmle/usmle-2026-0003.md",
-   "snippet": "A 19 year old woman is brought in 4 hours after ingesting an unknown quantity of aspirin. She is tachypneic and reports tinnitus. Arterial blood gas on room air: pH 7.44, PaCO2 18 mmHg, HCO3 12 mEq/L. Serum electrolytes: Na+ 140, Cl 101, HC",
-   "text": "Nephrology Acid-Base (Mixed Disorder) acid-base salicylate anion-gap respiratory-alkalosis Winters USMLE-style / MedKOS (Winter's formula; salicylate toxicology) A 19 year old woman is brought in 4 hours after ingesting an unknown quantity of aspirin. She is tachypneic and reports tinnitus. Arterial blood gas on room air: pH 7.44, PaCO2 18 mmHg, HCO3 12 mEq/L. Serum electrolytes: Na+ 140, Cl 101, HCO3 12 (anion gap 27). Which of the following best characterizes her acid base disorder? A. Acute respiratory alkalosis alone B. High anion gap metabolic acidosis with appropriate respiratory compensation C. Mixed high anion gap metabolic acidosis and primary respiratory alkalosis D. High anion gap metabolic acidosis with a superimposed metabolic alkalosis E. Primary respiratory acidosis AG 27의 고음이온차 대사성 산증이 있으나, Winter 공식으로 예측한 보상 PaCO2(1.5×12+8=26±2)보다 실제 PaCO2(18)가 더 낮다. 즉 보상 범위를 넘는 별도의 원발성 호흡성 알칼리증이 공존한다 — salicylate 중독의 전형적 혼합장애."
+   "snippet": "A 19 year old woman is being treated in the emergency department 6 hours after she swallowed about 60 aspirin tablets. She vomited twice at home. She has no other medical problems and takes no other medications. Her vital signs are shown. S",
+   "text": "Nephrology Ringing Ears and Deep Breathing 6 Hours After Swallowing a Bottle of Aspirin in a 19-Year-Old Woman Whose Urine Will Not Turn Alkaline salicylate urine-alkalinization hypokalemia ion-trapping acid-base USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 58장 Acidosis and Alkalosis p.366–374, 56장 Fluid and Electrolyte Disturbances p.354–356; 소변 알칼리화 입장문 2004 초록; Cureus 2025 종설) A 19 year old woman is being treated in the emergency department 6 hours after she swallowed about 60 aspirin tablets. She vomited twice at home. She has no other medical problems and takes no other medications. Her vital signs are shown. She is awake and fully oriented but says that her ears are ringing, and she breathes deeply while at rest. The mucous membranes are moist, capillary refill time is 2 seconds, and there is no postural fall in blood pressure. Over the past 4 hours she has received activated charcoal, 0.9% saline, a sodium bicarbonate bolus, and an isotonic sodium bicarbonate infusion; her urine output has been 2 mL/kg per hour. Laboratory studies, including repeat urine testing, are shown. Her serum bicarbonate concentration is higher than it was on arrival, but the urine remains acidic. Which of the following best explains the failure of the urine to become alkaline? A. Proximal bicarbonate reabsorption raised by volume depletion B. Distal hydrogen secretion raised by potassium depletion C. Filtered bicarbonate load reduced by a low filtration rate D. Bicarbonate reabsorption raised by chronic hypercapnia E. Ammonium excretion reduced by a high potassium concentration 혈액은 pH 7.54 로 알칼리이고 중탄산염도 25로 채워졌다. 그런데 소변은 pH 5.5 로 산성이다. 이것이 역설적 산성뇨 (paradoxical aciduria)다. 용적과 여과율은 정상이다. 그래서 근위세뇨관이 중탄산염을 더 되찾거나 걸러지는 중탄산염이 모자란 것이 아니다. 남은 단서는 혈청 칼륨 2.7 이다. 칼륨이 모자라면 집합관의 H+/K+ ATPase 가 칼륨을 되찾으면서 수소이온을 소변으로 내보낸다. 살리실산을 소변으로 내보내려면 소변 pH 가 7.5를 넘어야 하므로 칼륨부터 채운다."
   },
   {
    "id": "usmle-2026-0002",
    "type": "usmle",
    "unit": "",
    "updated": "2026-07-02",
-   "hash": "41c8d793",
+   "hash": "976397df",
    "topic": "Infectious Disease",
-   "subtopic": "Infective Endocarditis",
+   "subtopic": "Fever Persisting on the Ninth Day of Active Antibiotics After Recent Valve Surgery",
    "tags": [
-    "endocarditis",
-    "Enterococcus",
-    "HLGR",
-    "double-beta-lactam",
-    "PBP"
+    "infective-endocarditis",
+    "prosthetic-valve",
+    "perivalvular-extension",
+    "cardiac-ct",
+    "pr-interval"
    ],
-   "source": "USMLE-style / MedKOS (AHA/IDSA infective endocarditis guideline)",
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 133장 Infective Endocarditis; Eur Radiol 2019;29:4368; Life 2023;14:54)",
    "confidence": "high",
    "date": "2026-07-02",
    "path": "content/usmle/usmle-2026-0002.md",
-   "snippet": "A 72 year old man has 3 weeks of low grade fever, fatigue, and weight loss. He underwent screening colonoscopy 6 weeks ago that revealed an invasive colonic adenocarcinoma. Examination reveals a new murmur of aortic regurgitation; TEE shows",
-   "text": "Infectious Disease Infective Endocarditis endocarditis Enterococcus HLGR double-beta-lactam PBP USMLE-style / MedKOS (AHA/IDSA infective endocarditis guideline) A 72 year old man has 3 weeks of low grade fever, fatigue, and weight loss. He underwent screening colonoscopy 6 weeks ago that revealed an invasive colonic adenocarcinoma. Examination reveals a new murmur of aortic regurgitation; TEE shows a 9 mm aortic valve vegetation. Three sets of blood cultures grow Enterococcus faecalis that is susceptible to ampicillin and vancomycin but demonstrates high level gentamicin resistance (HLGR). Renal function is normal. Which antibiotic regimen is most appropriate? A. Ampicillin plus gentamicin B. Ampicillin plus ceftriaxone C. Vancomycin monotherapy D. Ceftriaxone monotherapy E. Daptomycin plus rifampin High level aminoglycoside 내성으로 gentamicin 상승효과를 얻을 수 없는 Enterococcus faecalis 심내막염에서는 ampicillin + ceftriaxone 이중 베타락탐이 서로 다른 PBP를 포화시켜 상승효과를 낸다. Enterococcus는 저친화도 PBP5로 cephalosporin 단독에는 내성이므로 ceftriaxone 단독은 무효."
+   "snippet": "A 64 year old man in the hospital still has fever after 9 days of treatment. Seven weeks ago, his aortic valve was replaced with a bioprosthesis. On admission, transesophageal echocardiography showed a 7 mm mobile mass on a prosthetic leafl",
+   "text": "Infectious Disease Fever Persisting on the Ninth Day of Active Antibiotics After Recent Valve Surgery infective-endocarditis prosthetic-valve perivalvular-extension cardiac-ct pr-interval USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 133장 Infective Endocarditis; Eur Radiol 2019;29:4368; Life 2023;14:54) A 64 year old man in the hospital still has fever after 9 days of treatment. Seven weeks ago, his aortic valve was replaced with a bioprosthesis. On admission, transesophageal echocardiography showed a 7 mm mobile mass on a prosthetic leaflet and a normal aortic root, and blood cultures grew Staphylococcus epidermidis. He has received intravenous antibiotics active against the isolate since then, and cultures have been sterile since day 4. He takes no drugs that slow atrioventricular conduction. He has no chest pain or dyspnea. His vital signs are shown. The jugular venous pressure is normal, the lungs are clear, and there is a soft early diastolic murmur. An ECG shows sinus rhythm without ST segment changes. Laboratory studies are shown. Transthoracic and transesophageal echocardiograms obtained today show a smaller mass; the anterior aortic root cannot be seen because of acoustic shadowing from the prosthesis. Which of the following is the most appropriate next imaging study? A. Repeat transesophageal echocardiography B. FDG PET/CT of the heart C. Gadolinium enhanced cardiac MRI D. ECG gated cardiac CT angiography E. Invasive coronary angiography 균에 맞는 항생제를 9일 쓰고 혈액 배양도 음전됐는데 열이 이어지고 PR 간격이 168에서 244 ms로 늘었다. 감염이 판막 둘레로 번졌는지 찾아야 한다. 오늘 심초음파는 인공판막 그림자 때문에 대동맥 뿌리 앞쪽을 보지 못했으므로 음성으로 칠 수 없고, 다시 해도 그림자는 남는다. 수술한 지 7주라 FDG PET/CT는 수술 뒤 염증과 구별하기 어렵다. 신기능이 정상이므로 심전도 동기 심장 CT 혈관조영으로 고름집과 거짓동맥류를 찾는다."
   },
   {
    "id": "usmle-2026-0001",
    "type": "usmle",
    "unit": "",
    "updated": "2026-07-02",
-   "hash": "f2b8cda0",
+   "hash": "6540edd6",
    "topic": "Cardiology",
-   "subtopic": "Heart Failure Pharmacology",
+   "subtopic": "Swelling of the Lower Lip and Tongue a Day After One Heart Failure Tablet Was Replaced With Another in a 63-Year-Old Man",
    "tags": [
-    "HFrEF",
     "ARNI",
     "sacubitril",
     "neprilysin",
-    "BNP",
-    "NT-proBNP"
+    "bradykinin",
+    "angioedema"
    ],
-   "source": "USMLE-style / MedKOS (PARADIGM-HF, 2022 AHA/ACC/HFSA HF guideline)",
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 265장 Heart Failure: Management p.1995 · 264장 p.1980 · 363장 p.2807–2809; J Clin Med 2025 리뷰)",
    "confidence": "high",
    "date": "2026-07-02",
    "path": "content/usmle/usmle-2026-0001.md",
-   "snippet": "A 58 year old man with HFrEF (LVEF 30%) on lisinopril, carvedilol, and spironolactone is transitioned to sacubitril/valsartan after a 36 hour washout of lisinopril. Two weeks later his exertional dyspnea has improved and he has lost 2 kg, b",
-   "text": "Cardiology Heart Failure Pharmacology HFrEF ARNI sacubitril neprilysin BNP NT-proBNP USMLE-style / MedKOS (PARADIGM-HF, 2022 AHA/ACC/HFSA HF guideline) A 58 year old man with HFrEF (LVEF 30%) on lisinopril, carvedilol, and spironolactone is transitioned to sacubitril/valsartan after a 36 hour washout of lisinopril. Two weeks later his exertional dyspnea has improved and he has lost 2 kg, but a repeat serum B type natriuretic peptide (BNP) is higher than his pretreatment value. His NT proBNP is lower than baseline. Which statement best explains this biomarker discordance? A. The rise in BNP indicates worsening congestion and the drug should be stopped B. Neprilysin inhibition reduces degradation of BNP, so BNP rises while NT proBNP (not a neprilysin substrate) better reflects clinical response C. The valsartan component causes aldosterone escape, secondarily raising BNP D. Sacubitril cross reacts with the BNP immunoassay, producing a falsely high value E. Anti drug antibodies to sacubitril have formed, elevating BNP Sacubitril은 neprilysin을 억제해 BNP(neprilysin 기질)의 분해를 줄여 BNP를 올리지만, NT proBNP는 neprilysin 기질이 아니어서 임상 호전과 함께 감소한다. 따라서 ARNI 치료 중 모니터링은 NT proBNP로 한다."
+   "snippet": "A 63 year old man is brought to the emergency department because of swelling of his lower lip and tongue that began 5 hours ago. He has had heart failure with a reduced ejection fraction for 3 years and has been taking lisinopril, carvedilo",
+   "text": "Cardiology Swelling of the Lower Lip and Tongue a Day After One Heart Failure Tablet Was Replaced With Another in a 63-Year-Old Man ARNI sacubitril neprilysin bradykinin angioedema USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 265장 Heart Failure: Management p.1995 · 264장 p.1980 · 363장 p.2807–2809; J Clin Med 2025 리뷰) A 63 year old man is brought to the emergency department because of swelling of his lower lip and tongue that began 5 hours ago. He has had heart failure with a reduced ejection fraction for 3 years and has been taking lisinopril, carvedilol, spironolactone, and empagliflozin. At a clinic visit 2 days ago, lisinopril was stopped and sacubitril valsartan was prescribed to replace it; he took his last lisinopril dose that evening and his first dose of sacubitril valsartan the next morning. He has never had swelling like this before, and no one in his family has. He has eaten nothing unusual and has had no insect stings. His vital signs are shown. The lower lip and the left side of the tongue are firm and not red, and there is no itching or rash. He speaks in full sentences without hoarseness or stridor, and the lungs are clear. Intramuscular epinephrine, intravenous diphenhydramine, and methylprednisolone were given 3 hours ago at an urgent care center without improvement. Laboratory studies are shown. Which of the following best explains this patient's swelling? A. Histamine release from IgE cross linking on mast cells B. Bradykinin generation from unopposed plasma kallikrein C. Substance P accumulation from blocked dipeptidyl peptidase 4 D. Mediator release from direct, non IgE mast cell activation E. Bradykinin accumulation from impaired enzymatic breakdown 입술과 혀가 부었는데 가렵지 않고 두드러기도 없다. Epinephrine 과 항히스타민제에도 그대로다. 그래서 히스타민이 아니라 bradykinin 이 만든 부종으로 본다. C4 가 정상이고 가족력이 없어 C1 억제제 결핍은 가능성이 낮다. Bradykinin 을 분해하는 주된 효소는 ACE 와 neprilysin 이다. ACE 억제제를 먹은 다음 날 아침 neprilysin 억제제를 시작해 두 효소가 함께 막혔다. 그래서 약을 바꿀 때는 36시간을 비운다."
   },
   {
    "id": "kmle-2026-0001",
