@@ -2,6 +2,42 @@
 // 원본: content/papers/**/*.md  →  `python pipelines/export_papers_web.py`로 재생성
 window.PAPERS = [
  {
+  "id": "paper-2026-1116",
+  "topic": "Cardiology",
+  "subtopic": "",
+  "title": "Catheter ablation versus pace-and-ablate for atrial fibrillation: what does the comparative evidence tell us?",
+  "authors": [
+   "Abdin Amr",
+   "Joza Jacqueline",
+   "Kozhuharov Nikola",
+   "Burri Haran"
+  ],
+  "journal": "Europace : European pacing, arrhythmias, and cardiac electrophysiology : journal of the working groups on cardiac pacing, arrhythmias, and cardiac cellular electrophysiology of the European Society of Cardiology",
+  "doi": "10.1093/europace/euag337",
+  "pmid": "43233469",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43233469/",
+  "pubdate": "2026-12-02",
+  "date": "2026-12-24",
+  "tags": [
+   "scraped",
+   "pubmed"
+  ],
+  "confidence": "medium",
+  "landmark": false,
+  "citations": null,
+  "rcr": null,
+  "nihPercentile": null,
+  "abstract": "(PubMed에 초록 없음)",
+  "studyType": "other",
+  "studyCue": "",
+  "sampleCue": "",
+  "statCue": "",
+  "whyMustRead": "",
+  "summary": "",
+  "clinicalImpact": "",
+  "myIdeas": ""
+ },
+ {
   "id": "paper-2026-1115",
   "topic": "Structural Biology",
   "subtopic": "",

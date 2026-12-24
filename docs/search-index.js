@@ -5,12 +5,12 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5239,
+  "total": 5240,
   "byType": {
    "usmle": 372,
+   "paper": 1116,
    "imaging": 1122,
    "concept": 332,
-   "paper": 1115,
    "kmle": 2192,
    "structbio": 11,
    "reasoning": 4,
@@ -19,7 +19,7 @@ window.MEDKOS_INDEX = {
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 412,
+   "Cardiology": 413,
    "Nephrology": 307,
    "Infectious Disease": 280,
    "Pediatrics": 277,
@@ -93,7 +93,7 @@ window.MEDKOS_INDEX = {
   },
   "byConfidence": {
    "high": 3660,
-   "medium": 1575,
+   "medium": 1576,
    "low": 4
   },
   "tagCount": 5875
@@ -230,6 +230,25 @@ window.MEDKOS_INDEX = {
    "path": "content/usmle/usmle-2026-0381.md",
    "snippet": "An 8 month old girl is brought to the physician because of a 4 month history of loss of head control and episodes in which her eyes deviate upward for several minutes while she remains awake. A newborn screening test showed an increased blo",
    "text": "Biochemistry A Floppy Trunk, Stiff Limbs and Spells of Upward Eye Deviation in an 8-Month-Old Girl Who Has Followed a Special Diet Since Her Newborn Screen tetrahydrobiopterin hyperphenylalaninemia tyrosine-hydroxylase neurotransmitter newborn-screening USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 431장 Inherited Disorders of Amino Acid Metabolism in Adults) An 8 month old girl is brought to the physician because of a 4 month history of loss of head control and episodes in which her eyes deviate upward for several minutes while she remains awake. A newborn screening test showed an increased blood phenylalanine concentration, and a phenylalanine restricted formula was started when she was 9 days old. Her parents keep careful feeding records, and monthly phenylalanine concentrations have been within the treatment goal since then. She was born at term after an uncomplicated pregnancy; her parents are first cousins. Her vital signs are shown. Her hair and skin color are similar to those of her parents. She drools continuously. There is marked hypotonia of the trunk and increased tone in all four limbs, and she makes few spontaneous movements. The liver and spleen are not enlarged, and the lenses are clear. Laboratory studies are shown. The defect responsible for this patient's condition most likely also directly impairs the activity of which of the following enzymes? A. Dopamine β hydroxylase B. Cystathionine β synthase C. Tyrosine hydroxylase D. Aromatic L amino acid decarboxylase E. Homogentisate 1,2 dioxygenase 식이로 phenylalanine 이 목표 안에 잘 유지되는데도 몸통 근긴장저하 · 사지 긴장 증가 · 안구 상전 발작 · 침흘림이 진행하고, CSF 의 HVA(도파민 대사물)와 5 HIAA(세로토닌 대사물)가 모두 낮다. Phenylalanine hydroxylase 자체의 결함(고전적 PKU)이 아니라 그 보조인자 tetrahydrobiopterin(BH4) 의 합성 · 재생 결함이다. BH4 는 phenylalanine · tyrosine · tryptophan hydroxylase 가 함께 쓰므로 L DOPA 와 5 hydroxytryptophan 합성이 막힌다. 도파민이 줄어 prolactin 억제가 풀린다. 치료에는 식이 제한만으로 부족해 L DOPA/carbidopa 와 5 hydroxytryptophan 보충이 필요하다."
+  },
+  {
+   "id": "paper-2026-1116",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-24",
+   "hash": "3f52abd8",
+   "topic": "Cardiology",
+   "subtopic": "Catheter ablation versus pace-and-ablate for atrial fibrillation: what does the comparative evidence tell us?",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Europace : European pacing, arrhythmias, and cardiac electrophysiology : journal of the working groups on cardiac pacing, arrhythmias, and cardiac cellular electrophysiology of the European Society of Cardiology",
+   "confidence": "medium",
+   "date": "2026-12-24",
+   "path": "content/papers/2026/2026-12-24_paper-2026-1116_catheter_ablation_versus_pace_and_ablate_for_atrial_fibrilla.md",
+   "snippet": "Title Catheter ablation versus pace and ablate for atrial fibrillation: what does the comparative evidence tell us? Authors Abdin Amr, Joza Jacqueline, Kozhuharov Nikola, Burri Haran Journal / DOI Europace : European pacing, arrhythmias, an",
+   "text": "Cardiology Catheter ablation versus pace-and-ablate for atrial fibrillation: what does the comparative evidence tell us? scraped pubmed PubMed / Europace : European pacing, arrhythmias, and cardiac electrophysiology : journal of the working groups on cardiac pacing, arrhythmias, and cardiac cellular electrophysiology of the European Society of Cardiology Title Catheter ablation versus pace and ablate for atrial fibrillation: what does the comparative evidence tell us? Authors Abdin Amr, Joza Jacqueline, Kozhuharov Nikola, Burri Haran Journal / DOI Europace : European pacing, arrhythmias, and cardiac electrophysiology : journal of the working groups on cardiac pacing, arrhythmias, and cardiac cellular electrophysiology of the European Society of Cardiology · DOI: 10.1093/europace/euag337 · PMID: 43233469 https://pubmed.ncbi.nlm.nih.gov/43233469/ Abstract (PubMed에 초록 없음) Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
   },
   {
    "id": "imaging-2026-1123",
