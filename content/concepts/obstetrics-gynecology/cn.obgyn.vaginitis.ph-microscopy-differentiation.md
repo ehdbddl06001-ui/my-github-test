@@ -4,8 +4,8 @@ type: concept
 topic: Obstetrics & Gynecology
 see_also: [Infectious Disease]
 date: 2026-11-20
-updated: 2026-12-05
-version: 3
+updated: 2026-12-24
+version: 4
 outline: gyn.infection   # 기본틀 슬롯(content/outline/subjects.yaml) — 산부인과 손 슬롯 「생식기 감염과 성매개감염」
 confidence: medium
 review_status: unreviewed
@@ -79,7 +79,7 @@ sources:
     pmid: "34292926"
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8344968/"
     checked_at: 2026-11-20
-    checked: "PMC8344968 전문(PubMed MCP)에서 질염 머리말 · 세균질증 · 트리코모나스증 · 외음질 칸디다증 절을 처음부터 끝까지 읽음 — pH >4.5 는 세균질증·트리코모나스(트리코모나스는 정상 pH 가능), KOH 아민 냄새 = 세균질증·트리코모나스, 단서세포 정의, 도말 민감도 약 50 %(NAAT·배양 대비), WBC 만 있으면 자궁경부염 가능; Amsel 4개 중 3개 · Nugent 0–3/4–6/7–10 · Amsel 민감도 37–70 %·특이도 94–99 %; 세균질증 파트너 치료 권하지 않음·임신 중 증상 있으면 치료·무증상 선별 안 함·티니다졸 피함·메트로니다졸과 음주 금지 불필요; 트리코모나스 여성 7일 요법 근거(2 g 단회 대비 재양성 절반)·질 젤 비권고·파트너 추정 치료·3개월 내 재검·임신 중 티니다졸 피함; 칸디다 정상 pH(<4.5)·KOH 로 효모·가성균사·증상 없는 배양 양성은 치료 안 함(10–20 % 보유)·파트너 치료 자료 없음·임신 중 국소 아졸 7일만·플루코나졸 150 mg 단회 쓰지 않음·재발(1년 3회 이상) 정의. PMC 텍스트에서 권고 요법 상자의 기울임 약 이름이 빠져 있어, 상자의 약 이름·제형은 같은 지침의 CDC 웹판(cdc.gov/std/treatment-guidelines/bv.htm · trichomoniasis.htm · candidiasis.htm, 2026-11-20 열람)에서 대조했다"
+    checked: "PMC8344968 전문(PubMed MCP)에서 질염 머리말 · 세균질증 · 트리코모나스증 · 외음질 칸디다증 절을 처음부터 끝까지 읽음 — pH >4.5 는 세균질증·트리코모나스(트리코모나스는 정상 pH 가능), KOH 아민 냄새 = 세균질증·트리코모나스, 단서세포 정의, 도말 민감도 약 50 %(NAAT·배양 대비), WBC 만 있으면 자궁경부염 가능; Amsel 4개 중 3개 · Nugent 0–3/4–6/7–10 · Amsel 민감도 37–70 %·특이도 94–99 %; 세균질증 파트너 치료 권하지 않음·임신 중 증상 있으면 치료·무증상 선별 안 함·티니다졸 피함·메트로니다졸과 음주 금지 불필요; 트리코모나스 여성 7일 요법 근거(2 g 단회 대비 재양성 절반)·질 젤 비권고·파트너 추정 치료·약 3개월 뒤 재검(본문의 「3개월 안」을 2023-01-27 정정문 PMID 36701253 이 「약 3개월 뒤」로 고침)·임신 중 티니다졸 피함; 칸디다 정상 pH(<4.5)·KOH 로 효모·가성균사·증상 없는 배양 양성은 치료 안 함(10–20 % 보유)·파트너 치료 자료 없음·임신 중 국소 아졸 7일만·플루코나졸 150 mg 단회 쓰지 않음·재발(1년 3회 이상) 정의. PMC 텍스트에서 권고 요법 상자의 기울임 약 이름이 빠져 있어, 상자의 약 이름·제형은 같은 지침의 CDC 웹판(cdc.gov/std/treatment-guidelines/bv.htm · trichomoniasis.htm · candidiasis.htm, 2026-11-20 열람)에서 대조했다"
     verified: text
 diagram:
   title: "질 분비물 — pH 에서 도말, 치료와 파트너까지"
@@ -181,7 +181,7 @@ figures:
 
 ## 선택 — 치료와 성 파트너
 - 세균질증은 **증상이 있을 때** 치료한다. 경구와 국소 치료의 효과를 직접 비교한 자료는 없다 [[cdc-sti-2021: BV — Treatment]].
-- 트리코모나스는 니트로이미다졸만 효과가 입증되었다. 여성은 7일 요법이 단회보다 낫다. 치료 뒤 성생활하는 여성은 3개월 안에 다시 검사한다(재감염이 많다) [[cdc-sti-2021: Trichomoniasis — Follow-Up]]. HIV·매독·임질·클라미디아 검사도 함께 한다 [[cdc-sti-2021: Trichomoniasis — Other Management Considerations]].
+- 트리코모나스는 니트로이미다졸만 효과가 입증되었다. 여성은 7일 요법이 단회보다 낫다. 치료 뒤 성생활하는 여성은 약 3개월 뒤 다시 검사한다(재감염이 많다) [[cdc-sti-2021: Trichomoniasis — Follow-Up]]. HIV·매독·임질·클라미디아 검사도 함께 한다 [[cdc-sti-2021: Trichomoniasis — Other Management Considerations]].
 - 칸디다는 단기 국소 아졸로 증상 완화·배양 음성이 80–90 % [[cdc-sti-2021: Uncomplicated VVC — Treatment]].
 
 ## 권고와 예외
