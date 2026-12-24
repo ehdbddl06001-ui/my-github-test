@@ -150,7 +150,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 "kmle/2026-0139":["q/kmle-b-2026-0139.js","25d8fb7040",43157]
 }},
 "usmle":{"head":[
-["q/usmle-h-2026-07.js","48710ce4a9",25466],
+["q/usmle-h-2026-07.js","95b513578f",25421],
 ["q/usmle-h-2026-08.js","eb5b11700d",15731],
 ["q/usmle-h-2026-09.js","6b7fabbd63",18799],
 ["q/usmle-h-2026-10.js","e1ba8581d3",22186],
@@ -158,7 +158,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 ["q/usmle-h-2026-12.js","9c8edbd65b",33890]
 ],"body":{
 "usmle/2026-0000":["q/usmle-b-2026-0000.js","74d7392576",122788],
-"usmle/2026-0001":["q/usmle-b-2026-0001.js","e8af3a56c9",105105],
+"usmle/2026-0001":["q/usmle-b-2026-0001.js","e4ad000911",105103],
 "usmle/2026-0002":["q/usmle-b-2026-0002.js","adc3fe51c0",420121],
 "usmle/2026-0003":["q/usmle-b-2026-0003.js","2637cdf3c1",111092],
 "usmle/2026-0004":["q/usmle-b-2026-0004.js","a97aba200c",144103],
