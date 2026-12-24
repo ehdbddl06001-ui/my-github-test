@@ -1,7 +1,7 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/atlas/lesions.yaml + content/concepts · content/imaging  →  `python pipelines/export_atlas_lesions.py`로 재생성
 window.ATLAS3D_LESIONS = {
- "generated": "2026-12-24",
+ "generated": "2026-12-25",
  "categories": {
   "fracture": "골절",
   "dislocation": "탈구 · 아탈구",
@@ -3972,6 +3972,22 @@ window.ATLAS3D_LESIONS = {
     },
     {
      "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-1131.png",
+     "modality": "XR_MSK",
+     "title": "류마티스·근골격 — 손목을 다친 날 밤의 손저림",
+     "findings": "X선에서 요골 원위부가 여러 조각으로 부서지고 관절면까지 금이 갔다. 부서진 뼈와 출혈로 손목굴이 좁아지기 쉬운 골절이다. 저림이 엄지 · 검지 · 중지에만 있고 엄지맞섬이 약해 정중신경 문제다. 다친 직후 정상이었다가 몇 시간에 걸쳐 심해지고 부목을 풀어도 낫지 않으므로 압력이 오르고 있는 급성 손목굴증후군이다. 응급으로 손목굴을 열고 골절을 고정한다.",
+     "look": [],
+     "answer": "급성 손목굴증후군",
+     "caption": "오른쪽 손목 후전면 단순 X선, 원본 그대로 크기 조정만 (figshare, CC BY 4.0 — 크롭·보정 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
+     "conceptId": "",
+     "qid": "imaging-2026-1131",
+     "credit": "FracAtlas (figshare, CC BY 4.0)",
+     "license": "Creative Commons Attribution 4.0 International",
+     "url": "https://figshare.com/articles/dataset/The_dataset/22363012",
+     "auto": true
+    },
+    {
+     "kind": "imaging",
      "src": "assets/imaging/imaging-2026-1103.jpg",
      "modality": "XR_MSK",
      "title": "류마티스·근골격 — 갑자기 손목이 부은 노인",
@@ -4000,22 +4016,6 @@ window.ATLAS3D_LESIONS = {
      "credit": "GRAZPEDWRI-DX (figshare, CC BY 4.0)",
      "license": "Creative Commons Attribution 4.0 International",
      "url": "https://figshare.com/articles/dataset/GRAZPEDWRI-DX/14825193",
-     "auto": true
-    },
-    {
-     "kind": "imaging",
-     "src": "assets/imaging/imaging-2026-1074.png",
-     "modality": "MG",
-     "title": "외과 — 선별 유방촬영에서 발견된 미세석회",
-     "findings": "확대 영상에서 가늘고 길쭉한 선형 · 분지형 미세석회가 크기와 모양이 제각각(다형성)인 채 유관을 따라 일렬로(구역성) 늘어서 있다. 이것은 유관 안에서 괴사한 종양 찌꺼기가 석회화한 모양으로 BI-RADS 5(악성 강하게 의심)다. 초음파에서 종괴가 보이지 않으므로 유방촬영 유도 하 입체정위(정위적) 진공보조 조직검사로 조직을 얻어 확진한다. 확진 전에 수술 범위를 정하지 않는다.",
-     "look": [],
-     "answer": "입체정위 조직검사",
-     "caption": "유방촬영 내외사위(MLO) 영상에서 병변 둘레만 잘라 확대한 사진 (TCIA, CC BY 3.0 — 크롭과 등비 축소만, 표시 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
-     "conceptId": "",
-     "qid": "imaging-2026-1074",
-     "credit": "CBIS-DDSM, The Cancer Imaging Archive (CC BY 3.0) · P_00445 LEFT MLO",
-     "license": "Creative Commons Attribution 3.0 Unported",
-     "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.9590.100.1.2.276800539010332102615505729721912100322",
      "auto": true
     }
    ]
@@ -8893,6 +8893,22 @@ window.ATLAS3D_LESIONS = {
      "license": "Creative Commons Attribution 4.0 International",
      "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.14519.5.2.1.149661151351296133163682154226898465845",
      "auto": false
+    },
+    {
+     "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-1137.png",
+     "modality": "MR",
+     "title": "신경 — 얼굴 마비와 균형 장애가 온 젊은 남성",
+     "findings": "FLAIR 에서 양쪽 대뇌 백질에 작은 타원형 고신호가 여러 개 있고 뇌실 둘레를 따라 놓여 있다. 뇌와 척수의 여러 곳을 침범했고(공간 파종), 열여덟 달을 사이에 둔 두 번의 증상이 있으며 조영되는 병변과 안 되는 병변이 함께 있다(시간 파종). 올리고클론띠도 있다. 다발경화증이다.",
+     "look": [],
+     "answer": "다발경화증",
+     "caption": "뇌 자기공명영상 FLAIR 축상면, 화면 왼쪽 = 환자 오른쪽 — 출판된 증례 그림 (PMC Open Access Subset, CC BY — 한 패널만 크롭, 보정 없음)",
+     "conceptId": "",
+     "qid": "imaging-2026-1137",
+     "credit": "Multiple Sclerosis in a Person With Hirschprung's Disease: A Case Report. Clin Case Rep. 2026 Jul 10;14(7):e72984. doi: 10.1002/ccr3.72984 (CC BY) — FIGURE 1",
+     "license": "CC BY",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354747/",
+     "auto": true
     }
    ]
   },
@@ -10750,6 +10766,22 @@ window.ATLAS3D_LESIONS = {
     },
     {
      "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-1128.png",
+     "modality": "MG",
+     "title": "외과 — 검진 유방촬영에서 재검사를 권유받은 여성",
+     "findings": "확대 사진에 타원형이고 외곽이 매끈한 종괴가 하나 있다. 가시 모양 경계나 미세석회는 없다. 이전 영상이 없어 안정된 병변인지 알 수 없고, 유방촬영만으로는 물이 찬 낭인지 고형인지 구별할 수 없다. 검진 판정으로는 추가 검사가 필요한 BI-RADS 0 에 해당하며, 다음은 유방초음파다.",
+     "look": [],
+     "answer": "유방초음파",
+     "caption": "왼쪽 유방촬영 두미 방향 영상에서 병변 둘레만 잘라 확대한 사진 (TCIA, CC BY 3.0 — 크롭과 등비 축소만, 표시 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
+     "conceptId": "",
+     "qid": "imaging-2026-1128",
+     "credit": "CBIS-DDSM, The Cancer Imaging Archive (CC BY 3.0) · P_00131 LEFT CC",
+     "license": "Creative Commons Attribution 3.0 Unported",
+     "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.9590.100.1.2.260826680211463150629506377090181207701",
+     "auto": true
+    },
+    {
+     "kind": "imaging",
      "src": "assets/imaging/imaging-2026-1074.png",
      "modality": "MG",
      "title": "외과 — 선별 유방촬영에서 발견된 미세석회",
@@ -10778,22 +10810,6 @@ window.ATLAS3D_LESIONS = {
      "credit": "CBIS-DDSM, The Cancer Imaging Archive (CC BY 3.0) · P_00296 LEFT MLO",
      "license": "Creative Commons Attribution 3.0 Unported",
      "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.9590.100.1.2.205940907212865861439105350533077325098",
-     "auto": true
-    },
-    {
-     "kind": "imaging",
-     "src": "assets/imaging/imaging-2026-0455.png",
-     "modality": "US",
-     "title": "외과계 — 20대 여성의 전형적 양성 소견 유방 종괴와 추적",
-     "findings": "초음파에서 종괴는 타원형이고 외곽이 매끈하며 피부와 평행(가로가 세로보다 김)하고 얇은 피막이 있으며 후방 음향 그림자나 석회가 없다 — 섬유샘종의 전형적 소견으로 BI-RADS 3(악성 가능성 2 % 이하)이다. 젊고 위험인자가 없으며 진찰도 양성 소견과 일치하므로 6개월 뒤 초음파로 안정성을 확인하는 단기 추적이 원칙이다.",
-     "look": [],
-     "answer": "6개월 뒤 유방 초음파 추적",
-     "caption": "유방 초음파 회색조 영상, 원본 그대로 (TCIA, CC BY 4.0 — 자르기·보정 없음)",
-     "conceptId": "",
-     "qid": "imaging-2026-0455",
-     "credit": "BrEaST-Lesions-USG, The Cancer Imaging Archive (CC BY 4.0) · case185",
-     "license": "Creative Commons Attribution 4.0 International",
-     "url": "https://www.cancerimagingarchive.net/collection/breast-lesions-usg/",
      "auto": true
     }
    ]
@@ -12136,6 +12152,22 @@ window.ATLAS3D_LESIONS = {
     },
     {
      "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-1139.png",
+     "modality": "CT",
+     "title": "신장·비뇨 — 옆구리 덩이로 온 남성",
+     "findings": "CT 에서 환자 왼쪽 신장 바깥쪽에서 신장 밖으로 튀어나온 큰 고형 종괴가 있다. 둘레의 정상 신장보다 훨씬 약하게 조영되고 지방 음영은 보이지 않는다. 오른쪽 신장은 정상이다. 신세포암의 모습이며 어차피 떼어 낼 종괴다. 신세포암은 폐로 가장 잘 퍼지므로 증상이 없어도 흉부 CT 로 병기를 정한 뒤 수술한다.",
+     "look": [],
+     "answer": "흉부 CT",
+     "caption": "조영증강 복부 CT 동맥기 축상면 1장, 연부조직 창, 화면 왼쪽 = 환자 오른쪽 (TCIA, CC BY 3.0 — 크롭·보정·분할 표시 없음)",
+     "conceptId": "",
+     "qid": "imaging-2026-1139",
+     "credit": "The Cancer Imaging Archive (CC BY 3.0) · KiTS-00044",
+     "license": "Creative Commons Attribution 3.0 Unported",
+     "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.14519.5.2.1.6919.4624.235716114809430900841746555570",
+     "auto": true
+    },
+    {
+     "kind": "imaging",
      "src": "assets/imaging/imaging-2026-1110.png",
      "modality": "CLINICAL_PHOTO",
      "title": "신장·비뇨 — 다리 발진 한 달 뒤의 소변 이상",
@@ -12164,22 +12196,6 @@ window.ATLAS3D_LESIONS = {
      "credit": "The Cancer Imaging Archive (CC BY 3.0) · KiTS-00113",
      "license": "Creative Commons Attribution 3.0 Unported",
      "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.14519.5.2.1.6919.4624.111142386261645667677799925469",
-     "auto": true
-    },
-    {
-     "kind": "imaging",
-     "src": "assets/imaging/imaging-2026-0918.png",
-     "modality": "CT",
-     "title": "신장·비뇨 — 우연히 발견된 신장 종괴",
-     "findings": "CT 에서 한쪽 신장을 거의 대신할 만큼 큰(10 cm 이상) 불균일하게 조영되는 고형 종괴가 있다. 반대쪽 신장은 정상이다. 조영되는 고형 신장 종괴는 대부분 신세포암이고, 전이가 없는 국한성 종양이며 크기가 커서(7 cm 초과, T2) 부분절제가 어렵다 — 근치적 신장절제술이 진단과 치료를 함께 한다. 반대쪽 신장 기능이 정상이라 한쪽을 떼어도 된다.",
-     "look": [],
-     "answer": "근치적 신장절제술",
-     "caption": "조영증강 복부 CT, 축상 단면 1장, 연부조직 창 (TCIA, CC BY 3.0 — 크롭·보정·분할 표시 없음)",
-     "conceptId": "",
-     "qid": "imaging-2026-0918",
-     "credit": "The Cancer Imaging Archive (CC BY 3.0) · KiTS-00181",
-     "license": "Creative Commons Attribution 3.0 Unported",
-     "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.14519.5.2.1.6919.4624.334085256695258417181273489436",
      "auto": true
     }
    ]
@@ -13120,6 +13136,14 @@ window.ATLAS3D_LESIONS = {
     "category": "lesion"
    }
   ],
+  "imaging-2026-1131": [
+   {
+    "id": "lesion.rheum.wrist-cppd-ra",
+    "scene": "o3d-hand",
+    "title": "손목 삼각섬유연골(TFCC) 석회화 · 류마티스 관절염 변형",
+    "category": "lesion"
+   }
+  ],
   "imaging-2026-1103": [
    {
     "id": "lesion.rheum.wrist-cppd-ra",
@@ -13133,20 +13157,6 @@ window.ATLAS3D_LESIONS = {
     "id": "lesion.rheum.wrist-cppd-ra",
     "scene": "o3d-hand",
     "title": "손목 삼각섬유연골(TFCC) 석회화 · 류마티스 관절염 변형",
-    "category": "lesion"
-   }
-  ],
-  "imaging-2026-1074": [
-   {
-    "id": "lesion.rheum.wrist-cppd-ra",
-    "scene": "o3d-hand",
-    "title": "손목 삼각섬유연골(TFCC) 석회화 · 류마티스 관절염 변형",
-    "category": "lesion"
-   },
-   {
-    "id": "lesion.gs.breast-lesions",
-    "scene": "hra-breast",
-    "title": "유방암 · 섬유샘종 · 관내유두종 · 미세석회 (US · MG · MRI)",
     "category": "lesion"
    }
   ],
@@ -13437,6 +13447,14 @@ window.ATLAS3D_LESIONS = {
    }
   ],
   "imaging-2026-0088": [
+   {
+    "id": "lesion.neuro.glioblastoma-ms",
+    "scene": "brain",
+    "title": "교모세포종(GBM) 부위·진행 3D & 다발경화증 MRI",
+    "category": "lesion"
+   }
+  ],
+  "imaging-2026-1137": [
    {
     "id": "lesion.neuro.glioblastoma-ms",
     "scene": "brain",
@@ -13784,7 +13802,7 @@ window.ATLAS3D_LESIONS = {
     "category": "lesion"
    }
   ],
-  "imaging-2026-0910": [
+  "imaging-2026-1128": [
    {
     "id": "lesion.gs.breast-lesions",
     "scene": "hra-breast",
@@ -13792,7 +13810,15 @@ window.ATLAS3D_LESIONS = {
     "category": "lesion"
    }
   ],
-  "imaging-2026-0455": [
+  "imaging-2026-1074": [
+   {
+    "id": "lesion.gs.breast-lesions",
+    "scene": "hra-breast",
+    "title": "유방암 · 섬유샘종 · 관내유두종 · 미세석회 (US · MG · MRI)",
+    "category": "lesion"
+   }
+  ],
+  "imaging-2026-0910": [
    {
     "id": "lesion.gs.breast-lesions",
     "scene": "hra-breast",
@@ -13880,6 +13906,14 @@ window.ATLAS3D_LESIONS = {
     "category": "lesion"
    }
   ],
+  "imaging-2026-1139": [
+   {
+    "id": "lesion.uro.kidney-rcc-trauma",
+    "scene": "zanat-abdomen",
+    "title": "신세포암(RCC) 극별 · 신정맥/IVC 혈전 TNM 3D & 복부대동맥류",
+    "category": "lesion"
+   }
+  ],
   "imaging-2026-1110": [
    {
     "id": "lesion.uro.kidney-rcc-trauma",
@@ -13889,14 +13923,6 @@ window.ATLAS3D_LESIONS = {
    }
   ],
   "imaging-2026-0988": [
-   {
-    "id": "lesion.uro.kidney-rcc-trauma",
-    "scene": "zanat-abdomen",
-    "title": "신세포암(RCC) 극별 · 신정맥/IVC 혈전 TNM 3D & 복부대동맥류",
-    "category": "lesion"
-   }
-  ],
-  "imaging-2026-0918": [
    {
     "id": "lesion.uro.kidney-rcc-trauma",
     "scene": "zanat-abdomen",
