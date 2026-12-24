@@ -2,7 +2,7 @@
 // 새 앱(docs/bundles.js): 머리(head)만 첫 화면에 싣고 몸(body)은 그 문항 · 정리본을 열 때 받는다.
 window.MEDKOS_LAZY_BUNDLES = {
 "kmle":{"head":[
-["q/kmle-h-2026-12.js","c4df276af9",59158],
+["q/kmle-h-2026-12.js","c95f943aad",65144],
 ["q/kmle-h-2026-11.js","c1e6b6cbab",144902],
 ["q/kmle-h-2026-10.js","b58ad4672c",148939],
 ["q/kmle-h-2026-09.js","4265bfcf37",137724],
@@ -147,7 +147,8 @@ window.MEDKOS_LAZY_BUNDLES = {
 "kmle/2026-0136":["q/kmle-b-2026-0136.js","4537291da7",115849],
 "kmle/2026-0137":["q/kmle-b-2026-0137.js","2737a568f0",119725],
 "kmle/2026-0138":["q/kmle-b-2026-0138.js","df290e845f",112549],
-"kmle/2026-0139":["q/kmle-b-2026-0139.js","25d8fb7040",43157]
+"kmle/2026-0139":["q/kmle-b-2026-0139.js","96089f42db",107760],
+"kmle/2026-0140":["q/kmle-b-2026-0140.js","3b23054a04",43925]
 }},
 "usmle":{"head":[
 ["q/usmle-h-2026-07.js","95b513578f",25421],
