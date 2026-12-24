@@ -12,7 +12,7 @@
   python pipelines/guideline_watch.py                    # 옛 판을 인용한 문항·정리본 목록(네트워크 없음)
   python pipelines/guideline_watch.py --id esc-pericarditis   # 갈래 하나만
   python pipelines/guideline_watch.py --check            # 등록부 형식 검사
-  python pipelines/guideline_watch.py --detect           # PubMed 에서 등록부보다 새 판 후보 찾기(PC · Actions)
+  python pipelines/guideline_watch.py --detect           # PubMed 에서 등록부보다 새 판 후보 찾기 + 등록된 판의 철회 · 우려 표명 · 정정문(PC · Actions)
   python pipelines/guideline_watch.py --detect --markdown report.md   # 위 둘을 한 문서로(Actions 가 이슈 본문으로 쓴다)
 """
 from __future__ import annotations
@@ -24,6 +24,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import yaml
@@ -118,6 +119,23 @@ def outdated(text: str, regs) -> list[tuple[dict, int, str]]:
     return out
 
 
+def source_lines(text: str) -> str:
+    """정리본 머리말 `sources` 를 출처마다 한 줄로 편다. 기관 · 제목 · 연도가 다른 줄에 있어 줄 단위로는 옛 판을 놓친다(가와사키병 2017 이 그랬다)."""
+    parts = re.split(r"^---\s*$", text, maxsplit=2, flags=re.M)
+    if len(parts) < 3 or "\nsources:" not in parts[1]:
+        return ""
+    try:
+        srcs = (yaml.load(parts[1], Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}).get("sources") or []
+    except yaml.YAMLError:
+        return ""                                          # 머리말이 깨진 것은 concepts.py 가 잡는다
+    out = []
+    for s in srcs:
+        if isinstance(s, dict) and s.get("year"):
+            line = " ".join(str(s.get(k) or "") for k in ("year", "org", "title"))
+            out.append(re.sub(r"[;|/\"]|\s·\s", " ", line))    # 한 출처가 쪼개지지 않게 구분 기호를 지운다
+    return "\n".join(out)
+
+
 def reviewed(g: dict, doc_id: str) -> bool:
     """이 최신 판에 대해 이미 대조하고 바꿀 것이 없다고 적은 문항인가(더 새 판이 나오면 다시 False)."""
     return any(r["year"] >= g["latest"]["year"] and doc_id in r["ids"] for r in g.get("reviewed") or [])
@@ -127,7 +145,10 @@ def scan(regs: list[dict], root: Path = ROOT) -> dict[str, list[tuple[str, int, 
     comp, res = compiled(regs), {g["id"]: [] for g in regs}
     for folder in FOLDERS:
         for f in sorted((root / "content" / folder).rglob("*.md")):
-            for g, y, seg in outdated(f.read_text(encoding="utf-8"), comp):
+            text = f.read_text(encoding="utf-8")
+            if folder == "concepts":
+                text += "\n" + source_lines(text)
+            for g, y, seg in outdated(text, comp):
                 if not reviewed(g, f.stem):
                     res[g["id"]].append((f.stem, y, seg))
     return res
@@ -143,6 +164,42 @@ def fetch(url: str) -> dict:
     _LAST[0] = time.monotonic()
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
         return json.loads(r.read().decode("utf-8", "replace"))
+
+
+NOTICE = {"RetractionIn": "철회", "ExpressionOfConcernIn": "우려 표명", "ErratumIn": "정정문"}
+
+
+def fetch_text(url: str) -> str:
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def notices(regs: list[dict], getter=fetch_text) -> tuple[list[dict], list[str]]:
+    """등록된 최신 판에 붙은 철회 · 우려 표명 · 정정문. 읽고 처리한 것은 등록부 `latest.notices_seen` 에 PMID 로 적으면 나오지 않는다."""
+    by: dict[str, list[dict]] = {}
+    for g in regs:
+        for p in [g["latest"].get("pmid"), *(g.get("watch_pmids") or [])]:      # watch_pmids: 기준으로 쓰지는 않지만 지켜볼 문서
+            if p:
+                by.setdefault(str(p), []).append(g)
+    if not by:
+        return [], []
+    try:
+        root = ET.fromstring(getter(f"{EUTILS}efetch.fcgi?db=pubmed&retmode=xml&id={','.join(by)}"))
+    except Exception as ex:
+        return [], [f"철회 · 정정 확인: {type(ex).__name__}"]
+    out, got = [], set()
+    for art in root.iter("PubmedArticle"):
+        pmid = art.findtext("./MedlineCitation/PMID")
+        got.add(pmid)
+        for c in art.iter("CommentsCorrections"):
+            kind = NOTICE.get(c.get("RefType", ""))
+            for g in by.get(pmid, []) if kind else []:
+                npm = c.findtext("PMID") or ""
+                if npm not in {str(p) for p in g["latest"].get("notices_seen") or []}:
+                    out.append(dict(id=g["id"], kind=kind, pmid=npm, ref=(c.findtext("RefSource") or "")[:120]))
+    order = list(NOTICE.values())
+    out.sort(key=lambda n: (order.index(n["kind"]), n["id"]))
+    return out, [f"{g['id']}: PubMed 기록 없음" for p, gs in by.items() if p not in got for g in gs]
 
 
 def search_ids(g: dict, getter=fetch) -> list[str]:
@@ -191,9 +248,9 @@ def link(pmid: str) -> str:
     return f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/"
 
 
-def markdown(regs, stale, found, failed) -> str:
+def markdown(regs, stale, found, failed, notes=()) -> str:
     by = {g["id"]: g for g in regs}
-    new = sorted({c["pmid"] for cs in found.values() for c in cs})
+    new = sorted({c["pmid"] for cs in found.values() for c in cs} | {n["pmid"] for n in notes if n["pmid"]})
     out = [f"<!-- guideline-watch:{','.join(new)} -->",
            "지침이 새 판으로 바뀌었는지 매주 PubMed 에서 확인합니다. 자동으로 고치지 않습니다 — 원문 대조가 먼저입니다.", ""]
     out.append("## 새 판 후보")
@@ -203,6 +260,11 @@ def markdown(regs, stale, found, failed) -> str:
             out += [f"  - {c['date']} · [{c['title'][:160]}]({link(c['pmid'])})" for c in cs[:4]]
     else:
         out.append("- 없음")
+    if notes:
+        out += ["", "## 등록된 판에 붙은 알림"]
+        for n in notes:
+            out += [f"- **{by[n['id']]['name']}** {by[n['id']]['latest']['year']}년 판 — {n['kind']}",
+                    f"  - [{n['ref'] or n['pmid']}]({link(n['pmid'])})"]
     out += ["", "## 옛 판을 인용한 문항 · 정리본"]
     rows = sorted(((g, stale[g["id"]]) for g in regs if stale.get(g["id"])), key=lambda x: -len(x[1]))
     for g, hits in rows:
@@ -234,7 +296,7 @@ def news(old: str, new: str) -> str:
                 lines.append(head)
                 head = None
             lines.append(line)
-    return "새 판으로 보이는 지침이 나왔습니다.\n\n" + "\n".join(lines) + "\n" if lines else ""
+    return "새 판으로 보이는 지침이나, 등록된 판에 붙은 알림이 나왔습니다.\n\n" + "\n".join(lines) + "\n" if lines else ""
 
 
 def main(argv: list[str]) -> int:
@@ -260,8 +322,10 @@ def main(argv: list[str]) -> int:
             return 1
     stale = scan(regs)
     found, failed = detect(regs) if a.detect else ({}, [])
+    notes, nfail = notices(regs) if a.detect else ([], [])
+    failed = failed + nfail
     if a.markdown:
-        Path(a.markdown).write_text(markdown(regs, stale, found, failed), encoding="utf-8", newline="\n")
+        Path(a.markdown).write_text(markdown(regs, stale, found, failed, notes), encoding="utf-8", newline="\n")
     for g in sorted(regs, key=lambda g: -len(stale[g["id"]])):
         for c in found.get(g["id"], []):
             print(f"[새 판 후보] {g['name']} {g['latest']['year']} → {c['date']} {c['title'][:110]} (PMID {c['pmid']})")
@@ -269,6 +333,8 @@ def main(argv: list[str]) -> int:
             print(f"[옛 판 인용] {g['name']} → 최신 {g['latest']['year']} · {len(stale[g['id']])}개")
             for did, y, seg in stale[g["id"]]:
                 print(f"    {did} ({y})  {seg[:120]}")
+    for n in notes:
+        print(f"[{n['kind']}] {n['id']} — {n['ref']} (PMID {n['pmid']})")
     for f in failed:
         print(f"[확인 못 함] {f}")
     print(f"갈래 {len(regs)}개 · 옛 판 인용 {sum(map(len, stale.values()))}건" + (f" · 새 판 후보 {sum(map(len, found.values()))}건" if a.detect else ""))

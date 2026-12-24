@@ -50,6 +50,52 @@ class Outdated(unittest.TestCase):
                 (p / f"{folder[:2]}.md").write_text("- 2015 ESC Guidelines for pericardial diseases\n", encoding="utf-8")
             self.assertEqual([h[0] for h in w.scan([G], Path(d))["esc-peri"]], ["km", "co"])
 
+    def test_note_sources_are_read_as_one_citation(self):
+        src = "  - id: esc\n    org: \"ESC\"\n    title: \"{t}\"\n    year: {y}\n"
+        book = "  - id: harrison-22\n    org: \"McGraw Hill\"\n    title: \"Harrison 22e — pericardial disease\"\n    year: 2025\n"
+        note = lambda *s: "---\nid: cn.x\nsources:\n" + "".join(s) + "---\n본문\n"
+        old, new = (src.format(t="Guidelines; acute / chronic pericarditis", y=y) for y in (2015, 2025))
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "content" / "concepts"
+            p.mkdir(parents=True)
+            for name, text in (("old", note(old, book)), ("both", note(old, new)), ("broken", "---\nsources: [\n---\n"), ("none", "본문만")):
+                (p / f"{name}.md").write_text(text, encoding="utf-8")
+            self.assertEqual([h[:2] for h in w.scan([G], Path(d))["esc-peri"]], [("old", 2015)])      # 교과서의 2025 에 가려지지 않는다
+
+
+class Notices(unittest.TestCase):
+    XML = ("<PubmedArticleSet><PubmedArticle><MedlineCitation><PMID>1</PMID><CommentsCorrectionsList>"
+           "<CommentsCorrections RefType='ErratumIn'><RefSource>Eur Heart J 2026</RefSource><PMID>7</PMID></CommentsCorrections>"
+           "<CommentsCorrections RefType='ExpressionOfConcernIn'><RefSource>Circulation 2026</RefSource><PMID>8</PMID></CommentsCorrections>"
+           "<CommentsCorrections RefType='CommentIn'><RefSource>x</RefSource><PMID>9</PMID></CommentsCorrections>"
+           "</CommentsCorrectionsList></MedlineCitation></PubmedArticle></PubmedArticleSet>")
+
+    def test_concern_comes_first_and_comments_are_ignored(self):
+        got, failed = w.notices([G], lambda url: self.XML)
+        self.assertEqual([(n["kind"], n["pmid"]) for n in got], [("우려 표명", "8"), ("정정문", "7")])
+        self.assertEqual(failed, [])
+        md = w.markdown([G], {"esc-peri": []}, {}, [], got)
+        self.assertIn("우려 표명", w.news(w.markdown([G], {"esc-peri": []}, {}, []), md))
+        self.assertEqual(w.news(md, md), "")
+
+    def test_seen_notices_are_silent(self):
+        g = copy.deepcopy(G)
+        g["latest"]["notices_seen"] = ["7", 8]
+        self.assertEqual(w.notices([g], lambda url: self.XML), ([], []))
+
+    def test_watched_document_is_checked_too(self):
+        g = copy.deepcopy(G) | {"watch_pmids": ["1"]}
+        g["latest"]["pmid"] = "5"
+        got, failed = w.notices([g], lambda url: self.XML)
+        self.assertEqual([n["pmid"] for n in got], ["8", "7"])
+        self.assertEqual(failed, ["esc-peri: PubMed 기록 없음"])          # 최신 판(5)의 기록이 답에 없다
+
+    def test_failure_and_missing_records_are_reported(self):
+        def boom(url):
+            raise TimeoutError
+        self.assertEqual(w.notices([G], boom), ([], ["철회 · 정정 확인: TimeoutError"]))
+        self.assertEqual(w.notices([G], lambda url: "<PubmedArticleSet/>"), ([], ["esc-peri: PubMed 기록 없음"]))
+
 
 class Detect(unittest.TestCase):
     def getter(self, recs, fail=False):
