@@ -295,9 +295,9 @@
    "retired": "2026-11-24"
   },
   "피부과": {
-   "hash": "102c9564cf923d017dc1",
-   "version": 21,
-   "date": "2026-12-24",
+   "hash": "44f8a1576cc5ccc338be",
+   "version": 22,
+   "date": "2026-12-25",
    "file": "MedKOS_학습서_피부과.pdf",
    "pages": 22,
    "template_version": 13,
@@ -311,7 +311,7 @@
     "cn.derm.melanoma.excisional-biopsy-first": {
      "title": "흑색종 의심 — 좁게 통째로 떼어 두께부터 잰다",
      "page": 4,
-     "concept_hash": "a993a8da79fa97e3",
+     "concept_hash": "26fe7be8043526b9",
      "concept_version": 2
     },
     "cn.derm.pityriasis-versicolor.treatment": {
@@ -359,9 +359,9 @@
    },
    "drive": {
     "id": "1br_DBTd3bQT2i9WEQ_5bhd2TZq5HPPgQ",
-    "md5": "a1e724d7d8622bb0b3cc96ee06c46c5e",
-    "version": 21,
-    "uploaded": "2026-12-24T10:48:38+09:00"
+    "md5": "d0a1eb963d1869a880e83f2e03092243",
+    "version": 22,
+    "uploaded": "2026-12-25T10:42:27+09:00"
    },
    "archive": [
     "MedKOS_학습서_피부과_v1_2026-09-22.pdf",
@@ -384,18 +384,19 @@
     "MedKOS_학습서_피부과_v18_2026-11-24.pdf",
     "MedKOS_학습서_피부과_v19_2026-12-11.pdf",
     "MedKOS_학습서_피부과_v20_2026-12-23.pdf",
-    "MedKOS_학습서_피부과_v21_2026-12-24.pdf"
+    "MedKOS_학습서_피부과_v21_2026-12-24.pdf",
+    "MedKOS_학습서_피부과_v22_2026-12-25.pdf"
    ],
    "changes": [
     "내용 수정: 흑색종 의심 — 좁게 통째로 떼어 두께부터 잰다"
    ]
   },
   "신장내과": {
-   "hash": "83e8640fcc3eaa21503b",
-   "version": 20,
-   "date": "2026-12-23",
+   "hash": "9a516f229d77b685f575",
+   "version": 21,
+   "date": "2026-12-25",
    "file": "MedKOS_학습서_신장내과.pdf",
-   "pages": 41,
+   "pages": 42,
    "template_version": 13,
    "units": {
     "cn.neph.siadh.chronic-mild-fluid-restriction": {
@@ -443,14 +444,14 @@
     "cn.neph.ckd-anemia.iron-before-esa": {
      "title": "만성콩팥병 빈혈 — 철을 채운 뒤 조혈자극제",
      "page": 18,
-     "concept_hash": "b610065d90cdc0c7",
-     "concept_version": 1
+     "concept_hash": "791c2ae071e12c5c",
+     "concept_version": 2
     },
     "cn.neph.uremic-pericarditis.urgent-dialysis": {
      "title": "요독성 심낭염 — 투석 시작이 치료, 천자는 압전일 때",
      "page": 20,
-     "concept_hash": "f5acde54a8136546",
-     "concept_version": 1
+     "concept_hash": "2d1e74ca619135e7",
+     "concept_version": 2
     },
     "cn.immuno.kidney-transplant-rejection.antibody-mediated-c4d": {
      "title": "신장 이식 거부 — C4d·공여자 특이 항체는 항체 매개",
@@ -460,7 +461,7 @@
     },
     "cn.neph.iga-nephropathy.synpharyngitic-hematuria": {
      "title": "IgA 신병증 — 감염과 동시 혈뇨 · 보체 정상",
-     "page": 23,
+     "page": 24,
      "concept_hash": "d9eaa15ca335f314",
      "concept_version": 1
     },
@@ -497,33 +498,33 @@
     "cn.neph.renal-artery-stenosis.diagnosis-clues": {
      "title": "신동맥 협착 — ACE 억제제 뒤 크레아티닌 상승이 단서",
      "page": 35,
-     "concept_hash": "a806ef25baa22865",
-     "concept_version": 1
+     "concept_hash": "64e2af0f51ec06c4",
+     "concept_version": 2
     },
     "cn.neph.uric-acid-stone.urinary-alkalinization": {
      "title": "요산결석 — 녹이는 치료는 소변 알칼리화",
-     "page": 37,
+     "page": 38,
      "concept_hash": "9e1fd492a023979c",
      "concept_version": 1
     },
     "cn.neph.postrenal-aki.bladder-outlet-catheter": {
      "title": "방광 출구 폐쇄 AKI — 차 있는 방광엔 요도 도뇨관 먼저",
-     "page": 39,
+     "page": 40,
      "concept_hash": "e53e301cb61ba131",
      "concept_version": 1
     },
     "cn.neph.distal-rta.urine-anion-gap-differential": {
      "title": "Two Weeks of Muscle Weakness with a Low Potassium and Calcified Kidneys in a Woman with Dry Eyes and Mouth",
-     "page": 41,
+     "page": 42,
      "concept_hash": null,
      "concept_version": null
     }
    },
    "drive": {
     "id": "1a1VPX8qpDc8QPrQzO853yoZlPwJrfaaf",
-    "md5": "fa2ceecc3dc243b957ec6d397091b6cd",
-    "version": 20,
-    "uploaded": "2026-12-23T10:47:35+09:00"
+    "md5": "83f72d5e671c336237eb85a5f1a2a2a5",
+    "version": 21,
+    "uploaded": "2026-12-25T10:42:27+09:00"
    },
    "archive": [
     "MedKOS_학습서_신장내과_v1_2026-09-22.pdf",
@@ -545,18 +546,21 @@
     "MedKOS_학습서_신장내과_v17_2026-11-27.pdf",
     "MedKOS_학습서_신장내과_v18_2026-11-28.pdf",
     "MedKOS_학습서_신장내과_v19_2026-12-12.pdf",
-    "MedKOS_학습서_신장내과_v20_2026-12-23.pdf"
+    "MedKOS_학습서_신장내과_v20_2026-12-23.pdf",
+    "MedKOS_학습서_신장내과_v21_2026-12-25.pdf"
    ],
    "changes": [
-    "새 단원: 저나트륨혈증 경련 — 원인보다 3 % 식염수 볼루스 먼저"
+    "내용 갱신: 만성콩팥병 빈혈 — 철을 채운 뒤 조혈자극제 (정리본 v1 → v2)",
+    "내용 갱신: 요독성 심낭염 — 투석 시작이 치료, 천자는 압전일 때 (정리본 v1 → v2)",
+    "내용 갱신: 신동맥 협착 — ACE 억제제 뒤 크레아티닌 상승이 단서 (정리본 v1 → v2)"
    ]
   },
   "소아청소년과": {
-   "hash": "35f048db58bf5bc7bfa6",
-   "version": 25,
-   "date": "2026-12-24",
+   "hash": "d64448855d3380d87f72",
+   "version": 26,
+   "date": "2026-12-25",
    "file": "MedKOS_학습서_소아청소년과.pdf",
-   "pages": 26,
+   "pages": 27,
    "template_version": 13,
    "units": {
     "cn.peds.biliary-atresia.cholestasis-workup": {
@@ -585,64 +589,64 @@
     },
     "cn.peds.kawasaki.acute-ivig": {
      "title": "가와사키병 급성기 — 면역글로불린이 중심, aspirin(아스피린)은 보조",
-     "page": 9,
-     "concept_hash": "48e5771f5bda5924",
-     "concept_version": 3
+     "page": 10,
+     "concept_hash": "115151cad386c47f",
+     "concept_version": 4
     },
     "cn.peds.rheumatic-fever.secondary-prophylaxis": {
      "title": "급성 류마티스열 — 급성기 뒤엔 벤자틴 4주마다 재발 예방",
-     "page": 11,
+     "page": 12,
      "concept_hash": "3c18931c08545170",
      "concept_version": 3
     },
     "cn.peds.rheumatic-fever.acute-eradication": {
      "title": "급성 류마티스열 — 확진되면 모두 페니실린 제균",
-     "page": 14,
+     "page": 15,
      "concept_hash": "83a7936adf3c2783",
      "concept_version": 2
     },
     "cn.peds.meckel-diverticulum.pertechnetate-scan": {
      "title": "메켈 게실 — 통증 없는 다량 혈변이면 과테크네튬산염 스캔",
-     "page": 16,
+     "page": 17,
      "concept_hash": "e87dc46d8330a0b4",
      "concept_version": 1
     },
     "cn.peds.pyloric-stenosis.preop-resuscitation": {
      "title": "비대유문협착증 — 수술보다 수액·전해질 교정이 먼저",
-     "page": 17,
+     "page": 18,
      "concept_hash": "a0799e91e4f8b1bf",
      "concept_version": 3
     },
     "cn.peds.stec-hus.supportive-no-antibiotics": {
      "title": "STEC 용혈요독증후군 — 지지치료, 항생제·혈장교환은 안 한다",
-     "page": 19,
-     "concept_hash": "c1435376552851cf",
-     "concept_version": 4
+     "page": 20,
+     "concept_hash": "9c2b194dd0579ed2",
+     "concept_version": 5
     },
     "cn.peds.febrile-uti.imaging-workup": {
      "title": "영아 첫 열성 요로감염 — 영상은 초음파부터, VCUG 는 조건부",
-     "page": 22,
+     "page": 23,
      "concept_hash": "ddfed28b159cf22e",
      "concept_version": 3
     },
     "cn.peds.febrile-seizure.workup": {
      "title": "열성경련 — 단순형이면 추가 검사 없이 귀가",
-     "page": 24,
+     "page": 25,
      "concept_hash": "695da3294d55bcd1",
      "concept_version": 2
     },
     "cn.peds.cah.salt-wasting-mechanism": {
      "title": "염류소실 부신과형성 — 구토 아기의 고칼륨 · 산증",
-     "page": 25,
+     "page": 26,
      "concept_hash": "619c8a46a290ecac",
      "concept_version": 1
     }
    },
    "drive": {
     "id": "1LS7tpD1YghoS8oXL3bHjGwtp0umENFev",
-    "md5": "1254dd1d1ab77460b2f580b326a1eea4",
-    "version": 25,
-    "uploaded": "2026-12-24T10:48:38+09:00"
+    "md5": "e890fc37ef257594d2ab36276dfe2888",
+    "version": 26,
+    "uploaded": "2026-12-25T10:42:27+09:00"
    },
    "archive": [
     "MedKOS_학습서_소아청소년과_v1_2026-09-22.pdf",
@@ -669,10 +673,12 @@
     "MedKOS_학습서_소아청소년과_v22_2026-12-19.pdf",
     "MedKOS_학습서_소아청소년과_v23_2026-12-20.pdf",
     "MedKOS_학습서_소아청소년과_v24_2026-12-23.pdf",
-    "MedKOS_학습서_소아청소년과_v25_2026-12-24.pdf"
+    "MedKOS_학습서_소아청소년과_v25_2026-12-24.pdf",
+    "MedKOS_학습서_소아청소년과_v26_2026-12-25.pdf"
    ],
    "changes": [
-    "내용 갱신: 염류소실 부신과형성 — 구토 아기의 고칼륨 · 산증 (정리본 vNone → v1)"
+    "내용 갱신: 가와사키병 급성기 — 면역글로불린이 중심, aspirin(아스피린)은 보조 (정리본 v3 → v4)",
+    "내용 갱신: STEC 용혈요독증후군 — 지지치료, 항생제·혈장교환은 안 한다 (정리본 v4 → v5)"
    ]
   },
   "안과": {
@@ -909,9 +915,9 @@
    "changes": []
   },
   "외과": {
-   "hash": "37deee4d234bcf0c8417",
-   "version": 27,
-   "date": "2026-12-24",
+   "hash": "d46ff7d38b9d149b31e8",
+   "version": 28,
+   "date": "2026-12-25",
    "file": "MedKOS_학습서_외과.pdf",
    "pages": 22,
    "template_version": 13,
@@ -967,8 +973,8 @@
     "cn.gs.papillary-thyroid-carcinoma.surgical-extent-n1a": {
      "title": "유두갑상선암 — 림프절 전이 구역이 수술 범위를 정한다",
      "page": 16,
-     "concept_hash": "6501f1b61c5a5b45",
-     "concept_version": 3
+     "concept_hash": "51b4302579d14501",
+     "concept_version": 4
     },
     "cn.gs.abdominal-aortic-aneurysm.repair-threshold": {
      "title": "복부대동맥류 — 무증상은 지름·성별, 증상은 크기 무관",
@@ -978,16 +984,16 @@
     },
     "cn.gs.kidney-transplant.rising-creatinine-biopsy": {
      "title": "신장이식 뒤 크레아티닌 상승 — 초음파 다음 생검",
-     "page": 21,
+     "page": 20,
      "concept_hash": "9ca9033ece883d2b",
      "concept_version": 1
     }
    },
    "drive": {
     "id": "1335KMhzaApEdEoziUFPsZh6DBWmEodmN",
-    "md5": "193fc1ec9fa409439c9f53063dbc3a03",
-    "version": 27,
-    "uploaded": "2026-12-24T10:48:38+09:00"
+    "md5": "c77b5d3b4c24a377737f5f51317ed27f",
+    "version": 28,
+    "uploaded": "2026-12-25T10:42:27+09:00"
    },
    "archive": [
     "MedKOS_학습서_외과_v1_2026-09-23.pdf",
@@ -1016,16 +1022,17 @@
     "MedKOS_학습서_외과_v24_2026-12-19.pdf",
     "MedKOS_학습서_외과_v25_2026-12-22.pdf",
     "MedKOS_학습서_외과_v26_2026-12-23.pdf",
-    "MedKOS_학습서_외과_v27_2026-12-24.pdf"
+    "MedKOS_학습서_외과_v27_2026-12-24.pdf",
+    "MedKOS_학습서_외과_v28_2026-12-25.pdf"
    ],
    "changes": [
-    "새 단원: 교액 탈장 — 손으로 밀어 넣지 말고 응급 수술"
+    "내용 갱신: 유두갑상선암 — 림프절 전이 구역이 수술 범위를 정한다 (정리본 v3 → v4)"
    ]
   },
   "산부인과": {
-   "hash": "b45ffbe84a7fd387c1c6",
-   "version": 34,
-   "date": "2026-12-24",
+   "hash": "090db40d92387a81c2cc",
+   "version": 35,
+   "date": "2026-12-25",
    "file": "MedKOS_학습서_산부인과.pdf",
    "pages": 62,
    "template_version": 13,
@@ -1111,8 +1118,8 @@
     "cn.obgyn.gestational-diabetes.insulin-indication": {
      "title": "임신당뇨병 — 반복 초과면 약물로, 약은 인슐린",
      "page": 25,
-     "concept_hash": "54c314318cffecef",
-     "concept_version": 3
+     "concept_hash": "b9ab374fd56556a2",
+     "concept_version": 4
     },
     "cn.obgyn.preeclampsia-severe.late-preterm-delivery": {
      "title": "중증 전자간증 — 34주 이후면 마그네슘 주고 분만",
@@ -1165,8 +1172,8 @@
     "cn.obgyn.vaginitis.ph-microscopy-differentiation": {
      "title": "질염 — pH·도말로 가르고 파트너 치료는 원충만",
      "page": 44,
-     "concept_hash": "6f87f85b78541faa",
-     "concept_version": 3
+     "concept_hash": "fb411502d9675f29",
+     "concept_version": 4
     },
     "cn.obgyn.endometriosis.pain-vs-fertility-treatment": {
      "title": "자궁내막증 — 통증엔 억제, 임신엔 억제 금지",
@@ -1219,9 +1226,9 @@
    },
    "drive": {
     "id": "1ZcYVITkpTWEk8WTWSawn_IS-QxbuiTfL",
-    "md5": "2def19f297c0abd209fe68694a5c530a",
-    "version": 34,
-    "uploaded": "2026-12-24T10:48:38+09:00"
+    "md5": "3872323393e9fefe65e296b0796c5ced",
+    "version": 35,
+    "uploaded": "2026-12-25T10:42:27+09:00"
    },
    "archive": [
     "MedKOS_학습서_산부인과_v1_2026-09-23.pdf",
@@ -1257,11 +1264,12 @@
     "MedKOS_학습서_산부인과_v31_2026-12-16.pdf",
     "MedKOS_학습서_산부인과_v32_2026-12-19.pdf",
     "MedKOS_학습서_산부인과_v33_2026-12-23.pdf",
-    "MedKOS_학습서_산부인과_v34_2026-12-24.pdf"
+    "MedKOS_학습서_산부인과_v34_2026-12-24.pdf",
+    "MedKOS_학습서_산부인과_v35_2026-12-25.pdf"
    ],
    "changes": [
-    "내용 갱신: 만성고혈압 임신 — ARB 를 끊고 nifedipine(니페디핀) · labetalol(라베탈롤) (정리본 vNone → v1)",
-    "내용 수정: 난관 임신 — methotrexate(메토트렉세이트)를 쓸 수 있는가"
+    "내용 갱신: 임신당뇨병 — 반복 초과면 약물로, 약은 인슐린 (정리본 v3 → v4)",
+    "내용 갱신: 질염 — pH·도말로 가르고 파트너 치료는 원충만 (정리본 v3 → v4)"
    ]
   },
   "정신건강의학과": {
@@ -1592,9 +1600,9 @@
    "changes": []
   },
   "호흡기내과": {
-   "hash": "4647cfd77bfaddb13334",
-   "version": 24,
-   "date": "2026-12-24",
+   "hash": "951fdf0c149290754a6a",
+   "version": 25,
+   "date": "2026-12-25",
    "file": "MedKOS_학습서_호흡기내과.pdf",
    "pages": 14,
    "template_version": 13,
@@ -1631,9 +1639,9 @@
     },
     "cn.pulm.copd-exacerbation.hypercapnic-failure-niv": {
      "title": "COPD 악화 고탄산 호흡부전 — 금기 없으면 NIPPV 먼저",
-     "page": 10,
-     "concept_hash": "cb744f5abe886af4",
-     "concept_version": 3
+     "page": 9,
+     "concept_hash": "5e81ead4233947aa",
+     "concept_version": 4
     },
     "cn.pulm.tuberculous-pleurisy.ada-diagnosis": {
      "title": "결핵성 흉막염 — 림프구 삼출액에 ADA가 높으면",
@@ -1656,9 +1664,9 @@
    },
    "drive": {
     "id": "1kfbGXSybqpdUuWUkM5tpLZdukpx0hXzV",
-    "md5": "c260793944a5528c4c442b70641d4e37",
-    "version": 24,
-    "uploaded": "2026-12-24T10:48:38+09:00"
+    "md5": "d50ae1adbf0acd76c0c4db8327a47117",
+    "version": 25,
+    "uploaded": "2026-12-25T10:42:27+09:00"
    },
    "archive": [
     "MedKOS_학습서_호흡기내과_v1_2026-09-23.pdf",
@@ -1684,11 +1692,11 @@
     "MedKOS_학습서_호흡기내과_v21_2026-12-04.pdf",
     "MedKOS_학습서_호흡기내과_v22_2026-12-12.pdf",
     "MedKOS_학습서_호흡기내과_v23_2026-12-23.pdf",
-    "MedKOS_학습서_호흡기내과_v24_2026-12-24.pdf"
+    "MedKOS_학습서_호흡기내과_v24_2026-12-24.pdf",
+    "MedKOS_학습서_호흡기내과_v25_2026-12-25.pdf"
    ],
    "changes": [
-    "내용 갱신: 천식 악화 — 첫 1시간에 안 들으면 마그네슘 (정리본 vNone → v1)",
-    "새 단원: Three Weeks of Morning Headache and a Swollen Face and Neck Worse on Bending Forward in a Heavy Smoker in His Mid-sixties"
+    "내용 갱신: COPD 악화 고탄산 호흡부전 — 금기 없으면 NIPPV 먼저 (정리본 v3 → v4)"
    ]
   },
   "응급의학과": {
@@ -1915,11 +1923,11 @@
    ]
   },
   "혈액종양내과": {
-   "hash": "8eb2c8fb846c28de1c61",
-   "version": 20,
-   "date": "2026-12-24",
+   "hash": "1d6a64e65ab4b7da0abc",
+   "version": 21,
+   "date": "2026-12-25",
    "file": "MedKOS_학습서_혈액종양내과.pdf",
-   "pages": 22,
+   "pages": 23,
    "template_version": 13,
    "units": {
     "cn.onc.her2-breast-cancer.trastuzumab-baseline-echo": {
@@ -1972,13 +1980,13 @@
     },
     "cn.heme.ttp.immediate-plasma-exchange": {
      "title": "혈전성 혈소판감소자색반병 — 결과 전에 혈장교환",
-     "page": 17,
-     "concept_hash": "0a7fc2cb8a8f7867",
-     "concept_version": 2
+     "page": 16,
+     "concept_hash": "7459601be0406086",
+     "concept_version": 3
     },
     "cn.heme.coagulation-disorders.mixing-study-interpretation": {
      "title": "응고 시간 연장 — 혼합검사가 결핍과 억제인자를 가른다",
-     "page": 19,
+     "page": 18,
      "concept_hash": "9de79c21afbbacc9",
      "concept_version": 2
     },
@@ -1988,6 +1996,12 @@
      "concept_hash": "9d97022f9811eaf5",
      "concept_version": 2
     },
+    "cn.hem.warfarin-major-bleeding.pcc-plus-iv-vitamin-k": {
+     "title": "warfarin(와파린) 대출혈 — 정맥 비타민 K 와 4인자 복합체",
+     "page": 21,
+     "concept_hash": "53e9252d7bfaf443",
+     "concept_version": 1
+    },
     "cn.heme.pernicious-anemia.intrinsic-factor-antibody": {
      "title": "Four Months of Tiredness, Numb Feet and a Sore Smooth Tongue in a Woman in Her Early Sixties Treated for an Underactive Thyroid",
      "page": 22,
@@ -1996,16 +2010,16 @@
     },
     "cn.hem.vitamin-k-deficiency.factor-v-vs-vii": {
      "title": "Oozing at a Central Line Site and Blood in the Urine in the Third Week of Hospital Antibiotics in a Man in His Early Sixties Who Barely Ate after Surgery",
-     "page": 22,
+     "page": 23,
      "concept_hash": null,
      "concept_version": null
     }
    },
    "drive": {
     "id": "1deFd_j5r6G_Z3gOUIDyMxTTPxDRastUS",
-    "md5": "2e97b6bd855b4086c8912194f5d448ae",
-    "version": 20,
-    "uploaded": "2026-12-24T10:48:38+09:00"
+    "md5": "0169f510151c9e2e873345eaa363ac11",
+    "version": 21,
+    "uploaded": "2026-12-25T10:42:27+09:00"
    },
    "archive": [
     "MedKOS_학습서_혈액종양내과_v1_2026-09-25.pdf",
@@ -2027,10 +2041,12 @@
     "MedKOS_학습서_혈액종양내과_v17_2026-12-19.pdf",
     "MedKOS_학습서_혈액종양내과_v18_2026-12-20.pdf",
     "MedKOS_학습서_혈액종양내과_v19_2026-12-23.pdf",
-    "MedKOS_학습서_혈액종양내과_v20_2026-12-24.pdf"
+    "MedKOS_학습서_혈액종양내과_v20_2026-12-24.pdf",
+    "MedKOS_학습서_혈액종양내과_v21_2026-12-25.pdf"
    ],
    "changes": [
-    "내용 갱신: 임신 중 정맥혈전 — 태반을 넘지 않는 heparin(헤파린) (정리본 v1 → v2)"
+    "내용 갱신: 혈전성 혈소판감소자색반병 — 결과 전에 혈장교환 (정리본 v2 → v3)",
+    "새 단원: warfarin(와파린) 대출혈 — 정맥 비타민 K 와 4인자 복합체"
    ]
   },
   "알레르기내과": {
@@ -2984,9 +3000,9 @@
    ]
   },
   "순환기내과 2권": {
-   "hash": "2af7c7fb1c1e1680a305",
-   "version": 12,
-   "date": "2026-12-24",
+   "hash": "9b09b007b10bdab6b8fc",
+   "version": 13,
+   "date": "2026-12-25",
    "file": "MedKOS_학습서_순환기내과_2권.pdf",
    "pages": 17,
    "template_version": 13,
@@ -2994,7 +3010,7 @@
     "cn.cardio.cardiac-tamponade.pericardiocentesis": {
      "title": "심장눌림증 — 전부하를 지키고 바로 배액한다",
      "page": 2,
-     "concept_hash": "2e39634a0ecca7e3",
+     "concept_hash": "d285302515cf9df1",
      "concept_version": 2
     },
     "cn.cardio.rv-infarction.avoid-preload-reduction": {
@@ -3006,14 +3022,14 @@
     "cn.pulm.pulmonary-embolism.high-risk-reperfusion": {
      "title": "고위험 폐색전증 — 쇼크면 금기 확인 뒤 전신 혈전용해",
      "page": 5,
-     "concept_hash": "3fd720c9c8b4f682",
-     "concept_version": 4
+     "concept_hash": "22029105c45347b7",
+     "concept_version": 5
     },
     "cn.pulm.pulmonary-embolism.intermediate-high-risk-management": {
      "title": "중간-고위험 폐색전증 — 항응고·감시가 먼저, 혈전용해는 붕괴 때",
      "page": 8,
-     "concept_hash": "029cff9940c32bf9",
-     "concept_version": 6
+     "concept_hash": "3430df3a1ad265e9",
+     "concept_version": 7
     },
     "cn.cardio.aortic-dissection.impulse-control-first": {
      "title": "급성 대동맥박리 — 혈압보다 심박수·수축력을 먼저",
@@ -3030,9 +3046,9 @@
    },
    "drive": {
     "id": "1aDYsZNEVp6f-PXTJzQK4tjPPpgeHk2zJ",
-    "md5": "3952e54c10eb0d621652725aef78fdd3",
-    "version": 12,
-    "uploaded": "2026-12-24T10:48:38+09:00"
+    "md5": "da97483a07b59d68be7cc16067d668ff",
+    "version": 13,
+    "uploaded": "2026-12-25T10:42:27+09:00"
    },
    "archive": [
     "MedKOS_학습서_순환기내과_2권_v1_2026-11-24.pdf",
@@ -3046,10 +3062,13 @@
     "MedKOS_학습서_순환기내과_2권_v9_2026-12-11.pdf",
     "MedKOS_학습서_순환기내과_2권_v10_2026-12-12.pdf",
     "MedKOS_학습서_순환기내과_2권_v11_2026-12-23.pdf",
-    "MedKOS_학습서_순환기내과_2권_v12_2026-12-24.pdf"
+    "MedKOS_학습서_순환기내과_2권_v12_2026-12-24.pdf",
+    "MedKOS_학습서_순환기내과_2권_v13_2026-12-25.pdf"
    ],
    "changes": [
-    "내용 수정: 심장눌림증 — 전부하를 지키고 바로 배액한다"
+    "내용 수정: 심장눌림증 — 전부하를 지키고 바로 배액한다",
+    "내용 갱신: 고위험 폐색전증 — 쇼크면 금기 확인 뒤 전신 혈전용해 (정리본 v4 → v5)",
+    "내용 갱신: 중간-고위험 폐색전증 — 항응고·감시가 먼저, 혈전용해는 붕괴 때 (정리본 v6 → v7)"
    ]
   },
   "내과 총론": {
@@ -3574,13 +3593,13 @@
  },
  "index": {
   "file": "MedKOS_학습서_전체목차.pdf",
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "d7b61c1614449982930e1b3aff35254c",
+   "md5": "2c8d7808a6c6c8b533e9f94846055cd2",
    "version": null,
-   "uploaded": "2026-12-24T10:48:38+09:00"
+   "uploaded": "2026-12-25T10:42:27+09:00"
   }
  },
- "updated": "2026-12-24"
+ "updated": "2026-12-25"
 }

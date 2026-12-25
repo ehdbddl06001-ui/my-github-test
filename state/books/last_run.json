@@ -1,5 +1,5 @@
 {
- "started": "2026-12-24T10:45:30+09:00",
+ "started": "2026-12-25T10:37:44+09:00",
  "built": [
   "피부과",
   "순환기내과 2권",
@@ -8,14 +8,7 @@
   "소아청소년과",
   "혈액종양내과",
   "호흡기내과",
-  "감염내과",
-  "소화기내과",
-  "생리학",
-  "신경과",
-  "예방의학",
-  "생화학·유전",
-  "면역학",
-  "약리학"
+  "신장내과"
  ],
  "skipped": [
   "응급의학과",
@@ -25,12 +18,19 @@
   "안과",
   "정신건강의학과",
   "류마티스내과",
-  "신장내과",
+  "감염내과",
+  "소화기내과",
+  "생리학",
+  "신경과",
+  "예방의학",
   "해부·조직·발생",
   "알레르기내과",
+  "생화학·유전",
+  "면역학",
   "미생물학",
   "이비인후과",
   "병리학",
+  "약리학",
   "비뇨의학과"
  ],
  "failed": {},
@@ -44,28 +44,15 @@
   "소아청소년과": [],
   "혈액종양내과": [],
   "호흡기내과": [],
-  "감염내과": [],
-  "소화기내과": [],
-  "생리학": [],
-  "신경과": [],
-  "예방의학": [],
-  "생화학·유전": [],
-  "면역학": [],
-  "약리학": []
+  "신장내과": []
  },
  "notes": {
   "피부과": [
    "마지막 쪽 내용이 적다(8%)",
    "배치 탐색 뒤에도 남은 빈 공간: 8쪽 오른쪽 단 아래가 비어 있다(빈 공간 36%)"
   ],
-  "순환기내과 2권": [
-   "배치 탐색 뒤에도 남은 빈 공간: 7쪽 두 단 도식 위 좁은 띠(4%) — 좌우로 오가며 읽힌다"
-  ],
-  "외과": [
-   "배치 탐색 뒤에도 남은 빈 공간: 20쪽 두 단 도식 위 좁은 띠(19%) — 좌우로 오가며 읽힌다",
-   "배치 탐색 뒤에도 남은 빈 공간: 21쪽 왼쪽 단 아래가 비어 있다(빈 공간 37%)",
-   "배치 탐색 뒤에도 남은 빈 공간: 21쪽 오른쪽 단 아래가 비어 있다(빈 공간 37%)"
-  ],
+  "순환기내과 2권": [],
+  "외과": [],
   "산부인과": [
    "배치 탐색 뒤에도 남은 빈 공간: 13쪽 왼쪽 단 아래가 비어 있다(빈 공간 43%)",
    "배치 탐색 뒤에도 남은 빈 공간: 13쪽 오른쪽 단 아래가 비어 있다(빈 공간 41%)",
@@ -74,28 +61,14 @@
   ],
   "소아청소년과": [],
   "혈액종양내과": [
-   "배치 탐색 뒤에도 남은 빈 공간: 4쪽 오른쪽 단 아래가 비어 있다(빈 공간 31%)",
-   "배치 탐색 뒤에도 남은 빈 공간: 14쪽 왼쪽 단 아래가 비어 있다(빈 공간 37%)",
-   "배치 탐색 뒤에도 남은 빈 공간: 14쪽 오른쪽 단 아래가 비어 있다(빈 공간 39%)"
+   "마지막 쪽 내용이 적다(12%)",
+   "배치 탐색 뒤에도 남은 빈 공간: 4쪽 오른쪽 단 아래가 비어 있다(빈 공간 31%)"
   ],
   "호흡기내과": [],
-  "감염내과": [
-   "마지막 쪽 내용이 적다(3%)"
-  ],
-  "소화기내과": [
-   "마지막 쪽 내용이 적다(1%)",
-   "배치 탐색 뒤에도 남은 빈 공간: 8쪽 왼쪽 단 아래가 비어 있다(빈 공간 45%)",
-   "배치 탐색 뒤에도 남은 빈 공간: 8쪽 오른쪽 단 아래가 비어 있다(빈 공간 44%)"
-  ],
-  "생리학": [],
-  "신경과": [
-   "배치 탐색 뒤에도 남은 빈 공간: 13쪽 왼쪽 단 아래가 비어 있다(빈 공간 30%)",
-   "배치 탐색 뒤에도 남은 빈 공간: 13쪽 오른쪽 단 아래가 비어 있다(빈 공간 46%)"
-  ],
-  "예방의학": [],
-  "생화학·유전": [],
-  "면역학": [],
-  "약리학": []
+  "신장내과": [
+   "배치 탐색 뒤에도 남은 빈 공간: 29쪽 오른쪽 단 아래가 비어 있다(빈 공간 45%)",
+   "배치 탐색 뒤에도 남은 빈 공간: 36쪽 왼쪽 단 아래가 비어 있다(빈 공간 40%)"
+  ]
  },
  "concept_errors": [
   "content/concepts/allergy/cn.allergy.anaphylaxis.im-epinephrine-first.md: [WARN] 도식 설명: diagram_notes 7줄 > 4 — 도식만으로 전달되지 않는 조건 · 예외만 남기고 기준 목록 · 수치는 표(tables) · criteria 로 옮긴다",
@@ -286,6 +259,7 @@
   "content/concepts/nephrology/cn.neph.aki.atn-vs-prerenal.md: [WARN] 도식 설명: diagram_notes 5줄 > 4 — 도식만으로 전달되지 않는 조건 · 예외만 남기고 기준 목록 · 수치는 표(tables) · criteria 로 옮긴다",
   "content/concepts/nephrology/cn.neph.aki.atn-vs-prerenal.md: [WARN] 변형 없음: variants 가 하나도 없다 — 다시 풀어 볼 핵심 변형 문항을 1개 이상 둔다(오답에서 나온 정리본은 틀린 문항마다 2개)",
   "content/concepts/nephrology/cn.neph.aki.atn-vs-prerenal.md: [WARN] 함정 보기 없음: checks 1, 2, 3, 4번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
+  "content/concepts/nephrology/cn.neph.ckd-anemia.iron-before-esa.md: [WARN] 분량: 본문 3,359자 > 3,200 — 표 · 도식에 있는 것을 본문에서 다시 늘어놓지 않는다(판형 2 본문은 2,500자 안팎)",
   "content/concepts/nephrology/cn.neph.ckd-anemia.iron-before-esa.md: [WARN] 도식 설명: diagram_notes 6줄 > 4 — 도식만으로 전달되지 않는 조건 · 예외만 남기고 기준 목록 · 수치는 표(tables) · criteria 로 옮긴다",
   "content/concepts/nephrology/cn.neph.ckd-anemia.iron-before-esa.md: [WARN] 변형 없음: variants 가 하나도 없다 — 다시 풀어 볼 핵심 변형 문항을 1개 이상 둔다(오답에서 나온 정리본은 틀린 문항마다 2개)",
   "content/concepts/nephrology/cn.neph.ckd-anemia.iron-before-esa.md: [WARN] 함정 보기 없음: checks 1, 2, 3, 4번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
@@ -308,7 +282,7 @@
   "content/concepts/nephrology/cn.neph.postrenal-aki.bladder-outlet-catheter.md: [WARN] 함정 보기 없음: checks 1, 2, 3, 4번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
   "content/concepts/nephrology/cn.neph.poststreptococcal-gn.latency-complement-diagnosis.md: [WARN] 중복: summary 4번째 줄 「IgA신병증은 감염 도중·직후 육안적 혈뇨가 반복되고 C3 가 정」이 본문 「## 판단」 절의 문장을 되풀이한다(글자 겹침 71%) — summary 는 결론 한 줄, 판단 절은 그 이유를 쓴다",
   "content/concepts/nephrology/cn.neph.poststreptococcal-gn.latency-complement-diagnosis.md: [WARN] 함정 보기 없음: checks 1, 2번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
-  "content/concepts/nephrology/cn.neph.renal-artery-stenosis.diagnosis-clues.md: [WARN] 분량: 본문 3,363자 > 3,200 — 표 · 도식에 있는 것을 본문에서 다시 늘어놓지 않는다(판형 2 본문은 2,500자 안팎)",
+  "content/concepts/nephrology/cn.neph.renal-artery-stenosis.diagnosis-clues.md: [WARN] 분량: 본문 3,602자 > 3,200 — 표 · 도식에 있는 것을 본문에서 다시 늘어놓지 않는다(판형 2 본문은 2,500자 안팎)",
   "content/concepts/nephrology/cn.neph.renal-artery-stenosis.diagnosis-clues.md: [WARN] 도식 설명: diagram_notes 5줄 > 4 — 도식만으로 전달되지 않는 조건 · 예외만 남기고 기준 목록 · 수치는 표(tables) · criteria 로 옮긴다",
   "content/concepts/nephrology/cn.neph.renal-artery-stenosis.diagnosis-clues.md: [WARN] 변형 없음: variants 가 하나도 없다 — 다시 풀어 볼 핵심 변형 문항을 1개 이상 둔다(오답에서 나온 정리본은 틀린 문항마다 2개)",
   "content/concepts/nephrology/cn.neph.renal-artery-stenosis.diagnosis-clues.md: [WARN] 함정 보기 없음: checks 1, 2, 3번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
@@ -343,7 +317,7 @@
   "content/concepts/obstetrics-gynecology/cn.obgyn.functional-hypothalamic-amenorrhea.hypoestrogenic-risk.md: [WARN] 도식 설명: diagram_notes 7줄 > 4 — 도식만으로 전달되지 않는 조건 · 예외만 남기고 기준 목록 · 수치는 표(tables) · criteria 로 옮긴다",
   "content/concepts/obstetrics-gynecology/cn.obgyn.functional-hypothalamic-amenorrhea.hypoestrogenic-risk.md: [WARN] 함정 보기 없음: checks 1, 2, 3, 4, 5번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
   "content/concepts/obstetrics-gynecology/cn.obgyn.gestational-diabetes.insulin-indication.md: [WARN] 해리슨 대조 없음 — 슬롯 ob.medical-complications = 해리슨 22판 410장. `outline.py --harrison ob.medical-complications` 로 그 장을 읽고 harrison-22 출처(verified: text)와 [[harrison-22: 장 p.N]] 을 단다",
-  "content/concepts/obstetrics-gynecology/cn.obgyn.gestational-diabetes.insulin-indication.md: [WARN] 분량: 본문 3,275자 > 3,200 — 표 · 도식에 있는 것을 본문에서 다시 늘어놓지 않는다(판형 2 본문은 2,500자 안팎)",
+  "content/concepts/obstetrics-gynecology/cn.obgyn.gestational-diabetes.insulin-indication.md: [WARN] 분량: 본문 3,328자 > 3,200 — 표 · 도식에 있는 것을 본문에서 다시 늘어놓지 않는다(판형 2 본문은 2,500자 안팎)",
   "content/concepts/obstetrics-gynecology/cn.obgyn.gestational-diabetes.insulin-indication.md: [WARN] 도식 설명: diagram_notes 9줄 > 4 — 도식만으로 전달되지 않는 조건 · 예외만 남기고 기준 목록 · 수치는 표(tables) · criteria 로 옮긴다",
   "content/concepts/obstetrics-gynecology/cn.obgyn.gestational-diabetes.insulin-indication.md: [WARN] 함정 보기 없음: checks 1, 2, 3, 4번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
   "content/concepts/obstetrics-gynecology/cn.obgyn.granulosa-cell-tumor.tumor-marker.md: [WARN] 함정 보기 없음: checks 1, 2, 3번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
@@ -377,7 +351,7 @@
   "content/concepts/obstetrics-gynecology/cn.obgyn.urinary-incontinence.type-first-treatment.md: [WARN] 분량: 본문 3,831자 > 3,200 — 표 · 도식에 있는 것을 본문에서 다시 늘어놓지 않는다(판형 2 본문은 2,500자 안팎)",
   "content/concepts/obstetrics-gynecology/cn.obgyn.urinary-incontinence.type-first-treatment.md: [WARN] 변형 없음: variants 가 하나도 없다 — 다시 풀어 볼 핵심 변형 문항을 1개 이상 둔다(오답에서 나온 정리본은 틀린 문항마다 2개)",
   "content/concepts/obstetrics-gynecology/cn.obgyn.urinary-incontinence.type-first-treatment.md: [WARN] 함정 보기 없음: checks 1, 2, 3번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
-  "content/concepts/obstetrics-gynecology/cn.obgyn.vaginitis.ph-microscopy-differentiation.md: [WARN] 분량: 본문 3,386자 > 3,200 — 표 · 도식에 있는 것을 본문에서 다시 늘어놓지 않는다(판형 2 본문은 2,500자 안팎)",
+  "content/concepts/obstetrics-gynecology/cn.obgyn.vaginitis.ph-microscopy-differentiation.md: [WARN] 분량: 본문 3,387자 > 3,200 — 표 · 도식에 있는 것을 본문에서 다시 늘어놓지 않는다(판형 2 본문은 2,500자 안팎)",
   "content/concepts/obstetrics-gynecology/cn.obgyn.vaginitis.ph-microscopy-differentiation.md: [WARN] 변형 없음: variants 가 하나도 없다 — 다시 풀어 볼 핵심 변형 문항을 1개 이상 둔다(오답에서 나온 정리본은 틀린 문항마다 2개)",
   "content/concepts/obstetrics-gynecology/cn.obgyn.vaginitis.ph-microscopy-differentiation.md: [WARN] 함정 보기 없음: checks 1, 2, 3번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
   "content/concepts/ophthalmology/cn.ophth.chemical-burn.immediate-irrigation.md: [WARN] 함정 보기 없음: checks 1, 2, 3번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
@@ -440,6 +414,7 @@
   "content/concepts/pediatrics/cn.peds.febrile-uti.imaging-workup.md: [WARN] 중복: summary 4번째 줄 「VCUG 는 초음파 이상·두 번째 열성 감염·비전형 경과에서.」이 본문 「## 판단」 절의 문장을 되풀이한다(글자 겹침 83%) — summary 는 결론 한 줄, 판단 절은 그 이유를 쓴다",
   "content/concepts/pediatrics/cn.peds.febrile-uti.imaging-workup.md: [WARN] 도식 설명: diagram_notes 7줄 > 4 — 도식만으로 전달되지 않는 조건 · 예외만 남기고 기준 목록 · 수치는 표(tables) · criteria 로 옮긴다",
   "content/concepts/pediatrics/cn.peds.febrile-uti.imaging-workup.md: [WARN] 함정 보기 없음: checks 1, 2, 3, 4, 5번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
+  "content/concepts/pediatrics/cn.peds.kawasaki.acute-ivig.md: [WARN] 분량: 본문 3,557자 > 3,200 — 표 · 도식에 있는 것을 본문에서 다시 늘어놓지 않는다(판형 2 본문은 2,500자 안팎)",
   "content/concepts/pediatrics/cn.peds.kawasaki.acute-ivig.md: [WARN] 도식 설명: diagram_notes 8줄 > 4 — 도식만으로 전달되지 않는 조건 · 예외만 남기고 기준 목록 · 수치는 표(tables) · criteria 로 옮긴다",
   "content/concepts/pediatrics/cn.peds.kawasaki.acute-ivig.md: [WARN] 함정 보기 없음: checks 1, 2, 3, 4번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
   "content/concepts/pediatrics/cn.peds.meckel-diverticulum.pertechnetate-scan.md: [WARN] 함정 보기 없음: checks 1, 2번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
@@ -496,7 +471,7 @@
   "content/concepts/psychiatry/cn.psy.smoking-cessation.varenicline-seizure.md: [WARN] 함정 보기 없음: checks 1, 2, 3, 4, 5번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
   "content/concepts/pulmonology/cn.pulm.chest-ct-anatomy.diaphragm-level-structures.md: [WARN] 도식 설명: diagram_notes 6줄 > 4 — 도식만으로 전달되지 않는 조건 · 예외만 남기고 기준 목록 · 수치는 표(tables) · criteria 로 옮긴다",
   "content/concepts/pulmonology/cn.pulm.chest-ct-anatomy.diaphragm-level-structures.md: [WARN] 함정 보기 없음: checks 1, 2, 3, 4, 5번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
-  "content/concepts/pulmonology/cn.pulm.copd-exacerbation.hypercapnic-failure-niv.md: [WARN] 분량: 본문 3,780자 > 3,200 — 표 · 도식에 있는 것을 본문에서 다시 늘어놓지 않는다(판형 2 본문은 2,500자 안팎)",
+  "content/concepts/pulmonology/cn.pulm.copd-exacerbation.hypercapnic-failure-niv.md: [WARN] 분량: 본문 3,826자 > 3,200 — 표 · 도식에 있는 것을 본문에서 다시 늘어놓지 않는다(판형 2 본문은 2,500자 안팎)",
   "content/concepts/pulmonology/cn.pulm.copd-exacerbation.hypercapnic-failure-niv.md: [WARN] 도식 설명: diagram_notes 5줄 > 4 — 도식만으로 전달되지 않는 조건 · 예외만 남기고 기준 목록 · 수치는 표(tables) · criteria 로 옮긴다",
   "content/concepts/pulmonology/cn.pulm.copd-exacerbation.hypercapnic-failure-niv.md: [WARN] 함정 보기 없음: checks 1, 2, 3번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
   "content/concepts/pulmonology/cn.pulm.hypersensitivity-pneumonitis.exposure-bal-diagnosis.md: [WARN] 함정 보기 없음: checks 1, 2번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
@@ -504,11 +479,9 @@
   "content/concepts/pulmonology/cn.pulm.methemoglobinemia.mechanism.md: [WARN] 함정 보기 없음: checks 1, 2번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
   "content/concepts/pulmonology/cn.pulm.pulmonary-arterial-hypertension.rhc-confirmation.md: [WARN] 도식 설명: diagram_notes 5줄 > 4 — 도식만으로 전달되지 않는 조건 · 예외만 남기고 기준 목록 · 수치는 표(tables) · criteria 로 옮긴다",
   "content/concepts/pulmonology/cn.pulm.pulmonary-arterial-hypertension.rhc-confirmation.md: [WARN] 함정 보기 없음: checks 1, 2, 3번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
-  "content/concepts/pulmonology/cn.pulm.pulmonary-embolism.high-risk-reperfusion.md: [WARN] 분량: 본문 3,955자 > 3,200 — 표 · 도식에 있는 것을 본문에서 다시 늘어놓지 않는다(판형 2 본문은 2,500자 안팎)",
-  "content/concepts/pulmonology/cn.pulm.pulmonary-embolism.high-risk-reperfusion.md: [WARN] 중복: summary 4번째 줄 「금기(두개내 질환·최근 수술·외상)·실패면 카테터 치료·수술적 색」이 본문 「## 판단」 절의 문장을 되풀이한다(글자 겹침 92%) — summary 는 결론 한 줄, 판단 절은 그 이유를 쓴다",
-  "content/concepts/pulmonology/cn.pulm.pulmonary-embolism.high-risk-reperfusion.md: [WARN] 도식 설명: diagram_notes 5줄 > 4 — 도식만으로 전달되지 않는 조건 · 예외만 남기고 기준 목록 · 수치는 표(tables) · criteria 로 옮긴다",
+  "content/concepts/pulmonology/cn.pulm.pulmonary-embolism.high-risk-reperfusion.md: [WARN] 분량: 본문 3,952자 > 3,200 — 표 · 도식에 있는 것을 본문에서 다시 늘어놓지 않는다(판형 2 본문은 2,500자 안팎)",
   "content/concepts/pulmonology/cn.pulm.pulmonary-embolism.high-risk-reperfusion.md: [WARN] 함정 보기 없음: checks 1, 2, 3번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
-  "content/concepts/pulmonology/cn.pulm.pulmonary-embolism.intermediate-high-risk-management.md: [WARN] 분량: 본문 6,893자 > 3,200 — 표 · 도식에 있는 것을 본문에서 다시 늘어놓지 않는다(판형 2 본문은 2,500자 안팎)",
+  "content/concepts/pulmonology/cn.pulm.pulmonary-embolism.intermediate-high-risk-management.md: [WARN] 분량: 본문 7,491자 > 3,200 — 표 · 도식에 있는 것을 본문에서 다시 늘어놓지 않는다(판형 2 본문은 2,500자 안팎)",
   "content/concepts/pulmonology/cn.pulm.pulmonary-embolism.intermediate-high-risk-management.md: [WARN] 도식 설명: diagram_notes 6줄 > 4 — 도식만으로 전달되지 않는 조건 · 예외만 남기고 기준 목록 · 수치는 표(tables) · criteria 로 옮긴다",
   "content/concepts/pulmonology/cn.pulm.pulmonary-embolism.intermediate-high-risk-management.md: [WARN] 함정 보기 없음: checks 1, 2, 3, 4번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
   "content/concepts/pulmonology/cn.pulm.tuberculous-pleurisy.ada-diagnosis.md: [WARN] 함정 보기 없음: checks 1, 2, 3번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다",
@@ -572,25 +545,15 @@
   "content/concepts/urology/cn.uro.testis-histology.leydig-lh-target.md: [WARN] 도식 설명: diagram_notes 5줄 > 4 — 도식만으로 전달되지 않는 조건 · 예외만 남기고 기준 목록 · 수치는 표(tables) · criteria 로 옮긴다",
   "content/concepts/urology/cn.uro.testis-histology.leydig-lh-target.md: [WARN] 함정 보기 없음: checks 1, 2, 3, 4, 5번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다"
  ],
- "retired": [
-  "Medical Law"
- ],
  "renders": {
   "피부과": 1,
   "순환기내과 2권": 1,
-  "외과": 10,
+  "외과": 1,
   "산부인과": 1,
   "소아청소년과": 1,
   "혈액종양내과": 7,
-  "호흡기내과": 1,
-  "감염내과": 1,
-  "소화기내과": 1,
-  "생리학": 1,
-  "신경과": 3,
-  "예방의학": 1,
-  "생화학·유전": 1,
-  "면역학": 1,
-  "약리학": 1
+  "호흡기내과": 3,
+  "신장내과": 8
  },
  "layout_trials": {
   "피부과": {
@@ -619,23 +582,31 @@
   },
   "순환기내과 2권": {
    "mode": "measure",
-   "tried": 91,
+   "tried": 73,
    "renders": 1,
    "diagram_after_section": {
     "u-cn-cardio-cardiac-tamponade-pericardiocentesis": 17,
     "u-cn-cardio-cardiac-tamponade-pericardiocentesis#shrink": 1.0,
     "u-cn-cardio-cardiac-tamponade-pericardiocentesis#pad": 0,
     "u-cn-cardio-cardiac-tamponade-pericardiocentesis#col": true,
-    "u-cn-pulm-pulmonary-embolism-intermediate-high-risk-management": 24,
+    "u-cn-cardio-rv-infarction-avoid-preload-reduction": 9,
+    "u-cn-cardio-rv-infarction-avoid-preload-reduction#shrink": 0.88,
+    "u-cn-cardio-rv-infarction-avoid-preload-reduction#pad": 0,
+    "u-cn-cardio-rv-infarction-avoid-preload-reduction#col": false,
+    "u-cn-pulm-pulmonary-embolism-high-risk-reperfusion": 15,
+    "u-cn-pulm-pulmonary-embolism-high-risk-reperfusion#shrink": 1.0,
+    "u-cn-pulm-pulmonary-embolism-high-risk-reperfusion#pad": 14,
+    "u-cn-pulm-pulmonary-embolism-high-risk-reperfusion#col": false,
+    "u-cn-pulm-pulmonary-embolism-intermediate-high-risk-management": 26,
     "u-cn-pulm-pulmonary-embolism-intermediate-high-risk-management#shrink": 1.0,
     "u-cn-pulm-pulmonary-embolism-intermediate-high-risk-management#pad": 0,
-    "u-cn-pulm-pulmonary-embolism-intermediate-high-risk-management#col": false
+    "u-cn-pulm-pulmonary-embolism-intermediate-high-risk-management#col": true
    }
   },
   "외과": {
    "mode": "measure",
-   "tried": 191,
-   "renders": 10,
+   "tried": 169,
+   "renders": 1,
    "diagram_after_section": {
     "u-cn-gs-coronary-stent-noncardiac-surgery-dapt-timing": 15,
     "u-cn-gs-coronary-stent-noncardiac-surgery-dapt-timing#shrink": 1.0,
@@ -653,36 +624,19 @@
     "u-cn-gs-gastric-adenocarcinoma-stage-directed-resection#shrink": 1.0,
     "u-cn-gs-gastric-adenocarcinoma-stage-directed-resection#pad": 42,
     "u-cn-gs-gastric-adenocarcinoma-stage-directed-resection#col": false,
-    "u-cn-gs-small-bowel-obstruction-strangulation-surgery": 11,
+    "u-cn-gs-acute-cholecystitis-grade2-early-lc": 17,
+    "u-cn-gs-acute-cholecystitis-grade2-early-lc#shrink": 0.88,
+    "u-cn-gs-acute-cholecystitis-grade2-early-lc#pad": 0,
+    "u-cn-gs-acute-cholecystitis-grade2-early-lc#col": false,
+    "u-cn-gs-small-bowel-obstruction-strangulation-surgery": 9,
     "u-cn-gs-small-bowel-obstruction-strangulation-surgery#shrink": 1.0,
-    "u-cn-gs-small-bowel-obstruction-strangulation-surgery#pad": 0,
+    "u-cn-gs-small-bowel-obstruction-strangulation-surgery#pad": 14,
     "u-cn-gs-small-bowel-obstruction-strangulation-surgery#col": false,
-    "u-cn-gs-strangulated-inguinal-hernia-no-manual-reduction": 14,
-    "u-cn-gs-strangulated-inguinal-hernia-no-manual-reduction#shrink": 1.0,
-    "u-cn-gs-strangulated-inguinal-hernia-no-manual-reduction#pad": 0,
-    "u-cn-gs-strangulated-inguinal-hernia-no-manual-reduction#col": false,
-    "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a": 19,
+    "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a": 23,
     "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a#shrink": 1.0,
-    "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a#pad": 14,
-    "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a#col": false,
-    "u-cn-gs-abdominal-aortic-aneurysm-repair-threshold": 11,
-    "u-cn-gs-abdominal-aortic-aneurysm-repair-threshold#shrink": 1.0,
-    "u-cn-gs-abdominal-aortic-aneurysm-repair-threshold#pad": 28,
-    "u-cn-gs-abdominal-aortic-aneurysm-repair-threshold#col": false,
-    "u-cn-gs-surgical-site-infection-prevention-bundle": 5,
-    "u-cn-gs-surgical-site-infection-prevention-bundle#shrink": 1.0,
-    "u-cn-gs-surgical-site-infection-prevention-bundle#pad": 14,
-    "u-cn-gs-surgical-site-infection-prevention-bundle#col": false
-   },
-   "unpredicted": [
-    "5쪽 두 단 도식 아래 좁은 띠(빈 공간 아님, 20%) — 좌우로 오가며 읽힌다",
-    "11쪽에 빈 공간이 크다(내용 40%)",
-    "11쪽 왼쪽 단 아래가 비어 있다(빈 공간 61%)",
-    "11쪽 오른쪽 단 아래가 비어 있다(빈 공간 58%)",
-    "20쪽 두 단 도식 위 좁은 띠(19%) — 좌우로 오가며 읽힌다",
-    "21쪽 왼쪽 단 아래가 비어 있다(빈 공간 37%)",
-    "21쪽 오른쪽 단 아래가 비어 있다(빈 공간 37%)"
-   ]
+    "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a#pad": 0,
+    "u-cn-gs-papillary-thyroid-carcinoma-surgical-extent-n1a#col": false
+   }
   },
   "산부인과": {
    "mode": "measure",
@@ -729,6 +683,10 @@
     "u-cn-obgyn-chronic-hypertension-pregnancy-drug-choice#shrink": 1.0,
     "u-cn-obgyn-chronic-hypertension-pregnancy-drug-choice#pad": 0,
     "u-cn-obgyn-chronic-hypertension-pregnancy-drug-choice#col": true,
+    "u-cn-obgyn-gestational-diabetes-insulin-indication": 18,
+    "u-cn-obgyn-gestational-diabetes-insulin-indication#shrink": 0.88,
+    "u-cn-obgyn-gestational-diabetes-insulin-indication#pad": 0,
+    "u-cn-obgyn-gestational-diabetes-insulin-indication#col": false,
     "u-cn-obgyn-ectopic-pregnancy-methotrexate-criteria": 12,
     "u-cn-obgyn-ectopic-pregnancy-methotrexate-criteria#shrink": 0.76,
     "u-cn-obgyn-ectopic-pregnancy-methotrexate-criteria#pad": 0,
@@ -765,29 +723,21 @@
   },
   "소아청소년과": {
    "mode": "measure",
-   "tried": 216,
+   "tried": 198,
    "renders": 1,
    "diagram_after_section": {
-    "u-cn-peds-biliary-atresia-cholestasis-workup": 17,
-    "u-cn-peds-biliary-atresia-cholestasis-workup#shrink": 1.0,
-    "u-cn-peds-biliary-atresia-cholestasis-workup#pad": 0,
-    "u-cn-peds-biliary-atresia-cholestasis-workup#col": true,
-    "u-cn-peds-pertussis-infant-macrolide-choice": 10,
-    "u-cn-peds-pertussis-infant-macrolide-choice#shrink": 0.88,
+    "u-cn-peds-pertussis-infant-macrolide-choice": 12,
+    "u-cn-peds-pertussis-infant-macrolide-choice#shrink": 1.0,
     "u-cn-peds-pertussis-infant-macrolide-choice#pad": 0,
     "u-cn-peds-pertussis-infant-macrolide-choice#col": false,
-    "u-cn-peds-bronchiolitis-supportive-care": 18,
-    "u-cn-peds-bronchiolitis-supportive-care#shrink": 1.0,
-    "u-cn-peds-bronchiolitis-supportive-care#pad": 0,
-    "u-cn-peds-bronchiolitis-supportive-care#col": false,
-    "u-cn-peds-croup-severity-based-treatment": 22,
+    "u-cn-peds-croup-severity-based-treatment": 18,
     "u-cn-peds-croup-severity-based-treatment#shrink": 1.0,
     "u-cn-peds-croup-severity-based-treatment#pad": 0,
     "u-cn-peds-croup-severity-based-treatment#col": false,
-    "u-cn-peds-kawasaki-acute-ivig": 14,
-    "u-cn-peds-kawasaki-acute-ivig#shrink": 1.0,
-    "u-cn-peds-kawasaki-acute-ivig#pad": 0,
-    "u-cn-peds-kawasaki-acute-ivig#col": true,
+    "u-cn-peds-rheumatic-fever-secondary-prophylaxis": 16,
+    "u-cn-peds-rheumatic-fever-secondary-prophylaxis#shrink": 1.0,
+    "u-cn-peds-rheumatic-fever-secondary-prophylaxis#pad": 0,
+    "u-cn-peds-rheumatic-fever-secondary-prophylaxis#col": false,
     "u-cn-peds-rheumatic-fever-acute-eradication": 19,
     "u-cn-peds-rheumatic-fever-acute-eradication#shrink": 1.0,
     "u-cn-peds-rheumatic-fever-acute-eradication#pad": 0,
@@ -805,7 +755,7 @@
   },
   "혈액종양내과": {
    "mode": "measure",
-   "tried": 160,
+   "tried": 224,
    "renders": 7,
    "diagram_after_section": {
     "u-cn-onc-her2-breast-cancer-trastuzumab-baseline-echo": 13,
@@ -817,10 +767,14 @@
     "u-cn-path-testicular-tumor-ihc-seminoma-septal-lymphocytes#pad": 0,
     "u-cn-path-testicular-tumor-ihc-seminoma-septal-lymphocytes#col": false,
     "u-cn-path-ihc-lineage-markers-gata3-breast-urothelial-origin#fig:f1": 8,
-    "u-cn-heme-pnh-flow-cytometry-diagnosis": 12,
-    "u-cn-heme-pnh-flow-cytometry-diagnosis#shrink": 1.0,
-    "u-cn-heme-pnh-flow-cytometry-diagnosis#pad": 0,
-    "u-cn-heme-pnh-flow-cytometry-diagnosis#col": false,
+    "u-cn-heme-ttp-immediate-plasma-exchange": 10,
+    "u-cn-heme-ttp-immediate-plasma-exchange#shrink": 1.0,
+    "u-cn-heme-ttp-immediate-plasma-exchange#pad": 0,
+    "u-cn-heme-ttp-immediate-plasma-exchange#col": true,
+    "u-cn-heme-coagulation-disorders-mixing-study-interpretation": 14,
+    "u-cn-heme-coagulation-disorders-mixing-study-interpretation#shrink": 1.0,
+    "u-cn-heme-coagulation-disorders-mixing-study-interpretation#pad": 0,
+    "u-cn-heme-coagulation-disorders-mixing-study-interpretation#col": false,
     "u-cn-neuro-glioblastoma-ring-enhancing-diagnosis": 10,
     "u-cn-neuro-glioblastoma-ring-enhancing-diagnosis#shrink": 1.0,
     "u-cn-neuro-glioblastoma-ring-enhancing-diagnosis#pad": 14,
@@ -834,8 +788,8 @@
   },
   "호흡기내과": {
    "mode": "measure",
-   "tried": 81,
-   "renders": 1,
+   "tried": 23,
+   "renders": 3,
    "diagram_after_section": {
     "u-cn-pulm-methemoglobinemia-mechanism": 10,
     "u-cn-pulm-methemoglobinemia-mechanism#shrink": 1.0,
@@ -845,146 +799,71 @@
     "u-cn-pulm-hypoxemia-hypoventilation-normal-aa-gradient#shrink": 1.0,
     "u-cn-pulm-hypoxemia-hypoventilation-normal-aa-gradient#pad": 28,
     "u-cn-pulm-hypoxemia-hypoventilation-normal-aa-gradient#col": false,
-    "u-cn-pulm-hypersensitivity-pneumonitis-exposure-bal-diagnosis": 9,
-    "u-cn-pulm-hypersensitivity-pneumonitis-exposure-bal-diagnosis#shrink": 1.0,
-    "u-cn-pulm-hypersensitivity-pneumonitis-exposure-bal-diagnosis#pad": 28,
-    "u-cn-pulm-hypersensitivity-pneumonitis-exposure-bal-diagnosis#col": false
-   }
-  },
-  "감염내과": {
-   "mode": "measure",
-   "tried": 147,
-   "renders": 1,
-   "diagram_after_section": {
-    "u-cn-pulm-community-acquired-pneumonia-curb65-site-of-care": 13,
-    "u-cn-pulm-community-acquired-pneumonia-curb65-site-of-care#shrink": 1.0,
-    "u-cn-pulm-community-acquired-pneumonia-curb65-site-of-care#pad": 0,
-    "u-cn-pulm-community-acquired-pneumonia-curb65-site-of-care#col": true,
-    "u-cn-derm-ssss-antistaphylococcal-therapy": 4,
-    "u-cn-derm-ssss-antistaphylococcal-therapy#shrink": 1.0,
-    "u-cn-derm-ssss-antistaphylococcal-therapy#pad": 0,
-    "u-cn-derm-ssss-antistaphylococcal-therapy#col": false,
-    "u-cn-id-legionella-pneumonia-urinary-antigen-diagnosis": 10,
-    "u-cn-id-legionella-pneumonia-urinary-antigen-diagnosis#shrink": 1.0,
-    "u-cn-id-legionella-pneumonia-urinary-antigen-diagnosis#pad": 0,
-    "u-cn-id-legionella-pneumonia-urinary-antigen-diagnosis#col": false,
-    "u-cn-id-bacillary-angiomatosis-kaposi-differentiation": 11,
-    "u-cn-id-bacillary-angiomatosis-kaposi-differentiation#shrink": 1.0,
-    "u-cn-id-bacillary-angiomatosis-kaposi-differentiation#pad": 42,
-    "u-cn-id-bacillary-angiomatosis-kaposi-differentiation#col": false,
-    "u-cn-id-disseminated-nocardiosis-partial-acid-fast-identification": 10,
-    "u-cn-id-disseminated-nocardiosis-partial-acid-fast-identification#shrink": 1.0,
-    "u-cn-id-disseminated-nocardiosis-partial-acid-fast-identification#pad": 14,
-    "u-cn-id-disseminated-nocardiosis-partial-acid-fast-identification#col": false
-   }
-  },
-  "소화기내과": {
-   "mode": "measure",
-   "tried": 184,
-   "renders": 1,
-   "diagram_after_section": {
-    "u-cn-gi-dysphagia-localize-first-test": 11,
-    "u-cn-gi-dysphagia-localize-first-test#shrink": 1.0,
-    "u-cn-gi-dysphagia-localize-first-test#pad": 0,
-    "u-cn-gi-dysphagia-localize-first-test#col": false,
-    "u-cn-gi-chronic-watery-diarrhea-osmotic-vs-secretory": 10,
-    "u-cn-gi-chronic-watery-diarrhea-osmotic-vs-secretory#shrink": 1.0,
-    "u-cn-gi-chronic-watery-diarrhea-osmotic-vs-secretory#pad": 0,
-    "u-cn-gi-chronic-watery-diarrhea-osmotic-vs-secretory#col": true,
-    "u-cn-gi-h-pylori-eradication-test-of-cure": 16,
-    "u-cn-gi-h-pylori-eradication-test-of-cure#shrink": 1.0,
-    "u-cn-gi-h-pylori-eradication-test-of-cure#pad": 0,
-    "u-cn-gi-h-pylori-eradication-test-of-cure#col": false,
-    "u-cn-gi-secondary-bacterial-peritonitis-ascitic-criteria-ct": 12,
-    "u-cn-gi-secondary-bacterial-peritonitis-ascitic-criteria-ct#shrink": 0.88,
-    "u-cn-gi-secondary-bacterial-peritonitis-ascitic-criteria-ct#pad": 0,
-    "u-cn-gi-secondary-bacterial-peritonitis-ascitic-criteria-ct#col": false
-   }
-  },
-  "신경과": {
-   "mode": "measure",
-   "tried": 186,
-   "renders": 3,
-   "diagram_after_section": {
-    "u-cn-neuro-acute-vestibular-syndrome-central-signs-mri": 13,
-    "u-cn-neuro-acute-vestibular-syndrome-central-signs-mri#shrink": 1.0,
-    "u-cn-neuro-acute-vestibular-syndrome-central-signs-mri#pad": 0,
-    "u-cn-neuro-acute-vestibular-syndrome-central-signs-mri#col": false,
-    "u-cn-neuro-fatigue-focused-evaluation-limited-labs": 8,
-    "u-cn-neuro-fatigue-focused-evaluation-limited-labs#shrink": 1.0,
-    "u-cn-neuro-fatigue-focused-evaluation-limited-labs#pad": 42,
-    "u-cn-neuro-fatigue-focused-evaluation-limited-labs#col": false,
-    "u-cn-neuro-weakness-umn-lmn-localization": 2,
-    "u-cn-neuro-weakness-umn-lmn-localization#shrink": 1.0,
-    "u-cn-neuro-weakness-umn-lmn-localization#pad": 0,
-    "u-cn-neuro-weakness-umn-lmn-localization#col": false,
-    "u-cn-neuro-normal-pressure-hydrocephalus-tap-test": 20,
-    "u-cn-neuro-normal-pressure-hydrocephalus-tap-test#shrink": 1.0,
-    "u-cn-neuro-normal-pressure-hydrocephalus-tap-test#pad": 0,
-    "u-cn-neuro-normal-pressure-hydrocephalus-tap-test#col": false,
-    "u-cn-neuro-sah-ct-negative-lumbar-puncture": 11,
-    "u-cn-neuro-sah-ct-negative-lumbar-puncture#shrink": 1.0,
-    "u-cn-neuro-sah-ct-negative-lumbar-puncture#pad": 0,
-    "u-cn-neuro-sah-ct-negative-lumbar-puncture#col": false,
-    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis": 9,
-    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis#shrink": 1.0,
-    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis#pad": 0,
-    "u-cn-neuro-multiple-sclerosis-dissemination-diagnosis#col": false,
-    "u-cn-neuro-myasthenia-gravis-achr-antibody-diagnosis": 14,
-    "u-cn-neuro-myasthenia-gravis-achr-antibody-diagnosis#shrink": 1.0,
-    "u-cn-neuro-myasthenia-gravis-achr-antibody-diagnosis#pad": 0,
-    "u-cn-neuro-myasthenia-gravis-achr-antibody-diagnosis#col": false,
-    "u-cn-neuro-guillain-barre-respiratory-monitoring-first": 17,
-    "u-cn-neuro-guillain-barre-respiratory-monitoring-first#shrink": 1.0,
-    "u-cn-neuro-guillain-barre-respiratory-monitoring-first#pad": 14,
-    "u-cn-neuro-guillain-barre-respiratory-monitoring-first#col": false
+    "u-cn-pulm-copd-exacerbation-hypercapnic-failure-niv": 13,
+    "u-cn-pulm-copd-exacerbation-hypercapnic-failure-niv#shrink": 1.0,
+    "u-cn-pulm-copd-exacerbation-hypercapnic-failure-niv#pad": 14,
+    "u-cn-pulm-copd-exacerbation-hypercapnic-failure-niv#col": false
    },
    "unpredicted": [
-    "16쪽 두 단 도식 아래 좁은 띠(빈 공간 아님, 4%) — 좌우로 오가며 읽힌다",
-    "16쪽 고립된 제목: '5. '"
+    "12쪽 왼쪽 단 아래가 비어 있다(빈 공간 32%)",
+    "12쪽 오른쪽 단 아래가 비어 있다(빈 공간 33%)"
    ]
   },
-  "예방의학": {
+  "신장내과": {
    "mode": "measure",
-   "tried": 172,
-   "renders": 1,
+   "tried": 373,
+   "renders": 8,
    "diagram_after_section": {
-    "u-cn-prev-association-measures-rr-or-ar-selection": 11,
-    "u-cn-prev-association-measures-rr-or-ar-selection#shrink": 1.0,
-    "u-cn-prev-association-measures-rr-or-ar-selection#pad": 0,
-    "u-cn-prev-association-measures-rr-or-ar-selection#col": false,
-    "u-cn-prev-study-design-design-and-bias-identification": 17,
-    "u-cn-prev-study-design-design-and-bias-identification#shrink": 1.0,
-    "u-cn-prev-study-design-design-and-bias-identification#pad": 0,
-    "u-cn-prev-study-design-design-and-bias-identification#col": false,
-    "u-cn-prev-diagnostic-test-predictive-value-prevalence-cutoff": 17,
-    "u-cn-prev-diagnostic-test-predictive-value-prevalence-cutoff#shrink": 1.0,
-    "u-cn-prev-diagnostic-test-predictive-value-prevalence-cutoff#pad": 0,
-    "u-cn-prev-diagnostic-test-predictive-value-prevalence-cutoff#col": false,
-    "u-cn-prev-screening-criteria-and-lead-length-bias": 11,
-    "u-cn-prev-screening-criteria-and-lead-length-bias#shrink": 1.0,
-    "u-cn-prev-screening-criteria-and-lead-length-bias#pad": 28,
-    "u-cn-prev-screening-criteria-and-lead-length-bias#col": false,
-    "u-cn-law-medical-service-act-one-institution": 13,
-    "u-cn-law-medical-service-act-one-institution#shrink": 1.0,
-    "u-cn-law-medical-service-act-one-institution#pad": 0,
-    "u-cn-law-medical-service-act-one-institution#col": false
-   }
-  },
-  "생화학·유전": {
-   "mode": "measure",
-   "tried": 9,
-   "renders": 1,
-   "diagram_after_section": {
-    "u-cn-biochem-mcad-deficiency-hypoketotic-hypoglycemia": 18,
-    "u-cn-biochem-mcad-deficiency-hypoketotic-hypoglycemia#shrink": 1.0,
-    "u-cn-biochem-mcad-deficiency-hypoketotic-hypoglycemia#pad": 0,
-    "u-cn-biochem-mcad-deficiency-hypoketotic-hypoglycemia#col": false
-   }
+    "u-cn-neph-hyperkalemia-first-step": 25,
+    "u-cn-neph-hyperkalemia-first-step#shrink": 0.88,
+    "u-cn-neph-hyperkalemia-first-step#pad": 0,
+    "u-cn-neph-hyperkalemia-first-step#col": false,
+    "u-cn-neph-metabolic-alkalosis-urine-chloride": 14,
+    "u-cn-neph-metabolic-alkalosis-urine-chloride#shrink": 1.0,
+    "u-cn-neph-metabolic-alkalosis-urine-chloride#pad": 0,
+    "u-cn-neph-metabolic-alkalosis-urine-chloride#col": false,
+    "u-cn-physio-distal-rta-alpha-intercalated-h-secretion": 10,
+    "u-cn-physio-distal-rta-alpha-intercalated-h-secretion#shrink": 0.88,
+    "u-cn-physio-distal-rta-alpha-intercalated-h-secretion#pad": 0,
+    "u-cn-physio-distal-rta-alpha-intercalated-h-secretion#col": false,
+    "u-cn-neph-aki-atn-vs-prerenal": 15,
+    "u-cn-neph-aki-atn-vs-prerenal#shrink": 0.88,
+    "u-cn-neph-aki-atn-vs-prerenal#pad": 0,
+    "u-cn-neph-aki-atn-vs-prerenal#col": false,
+    "u-cn-neph-uremic-pericarditis-urgent-dialysis": 14,
+    "u-cn-neph-uremic-pericarditis-urgent-dialysis#shrink": 1.0,
+    "u-cn-neph-uremic-pericarditis-urgent-dialysis#pad": 14,
+    "u-cn-neph-uremic-pericarditis-urgent-dialysis#col": false,
+    "u-cn-neph-iga-nephropathy-synpharyngitic-hematuria": 15,
+    "u-cn-neph-iga-nephropathy-synpharyngitic-hematuria#shrink": 1.0,
+    "u-cn-neph-iga-nephropathy-synpharyngitic-hematuria#pad": 0,
+    "u-cn-neph-iga-nephropathy-synpharyngitic-hematuria#col": true,
+    "u-cn-neph-poststreptococcal-gn-latency-complement-diagnosis#fig:f1": 5,
+    "u-cn-neph-poststreptococcal-gn-latency-complement-diagnosis": 8,
+    "u-cn-neph-poststreptococcal-gn-latency-complement-diagnosis#shrink": 1.0,
+    "u-cn-neph-poststreptococcal-gn-latency-complement-diagnosis#pad": 0,
+    "u-cn-neph-poststreptococcal-gn-latency-complement-diagnosis#col": false,
+    "u-cn-neph-adpkd-aneurysm-screening-mra": 13,
+    "u-cn-neph-adpkd-aneurysm-screening-mra#shrink": 1.0,
+    "u-cn-neph-adpkd-aneurysm-screening-mra#pad": 0,
+    "u-cn-neph-adpkd-aneurysm-screening-mra#col": true,
+    "u-cn-neph-renal-artery-stenosis-diagnosis-clues": 22,
+    "u-cn-neph-renal-artery-stenosis-diagnosis-clues#shrink": 1.0,
+    "u-cn-neph-renal-artery-stenosis-diagnosis-clues#pad": 0,
+    "u-cn-neph-renal-artery-stenosis-diagnosis-clues#col": false,
+    "u-cn-neph-uric-acid-stone-urinary-alkalinization": 13,
+    "u-cn-neph-uric-acid-stone-urinary-alkalinization#shrink": 0.88,
+    "u-cn-neph-uric-acid-stone-urinary-alkalinization#pad": 0,
+    "u-cn-neph-uric-acid-stone-urinary-alkalinization#col": false
+   },
+   "unpredicted": [
+    "13쪽 두 단 도식 아래 좁은 띠(빈 공간 아님, 19%) — 좌우로 오가며 읽힌다",
+    "13쪽 고립된 제목: '5. '"
+   ]
   }
  },
  "result": "ok",
- "finished": "2026-12-24T10:48:38+09:00",
+ "finished": "2026-12-25T10:42:27+09:00",
  "upload": {
   "result": "ok",
   "items": {
@@ -993,129 +872,73 @@
     "status": "uploaded",
     "id": "1br_DBTd3bQT2i9WEQ_5bhd2TZq5HPPgQ",
     "kept_id": true,
-    "md5": "a1e724d7d8622bb0b3cc96ee06c46c5e",
-    "archive": "MedKOS_학습서_피부과_v21_2026-12-24.pdf"
+    "md5": "d0a1eb963d1869a880e83f2e03092243",
+    "archive": "MedKOS_학습서_피부과_v22_2026-12-25.pdf"
    },
    "순환기내과 2권": {
     "file": "MedKOS_학습서_순환기내과_2권.pdf",
     "status": "uploaded",
     "id": "1aDYsZNEVp6f-PXTJzQK4tjPPpgeHk2zJ",
     "kept_id": true,
-    "md5": "3952e54c10eb0d621652725aef78fdd3",
-    "archive": "MedKOS_학습서_순환기내과_2권_v12_2026-12-24.pdf"
+    "md5": "da97483a07b59d68be7cc16067d668ff",
+    "archive": "MedKOS_학습서_순환기내과_2권_v13_2026-12-25.pdf"
    },
    "외과": {
     "file": "MedKOS_학습서_외과.pdf",
     "status": "uploaded",
     "id": "1335KMhzaApEdEoziUFPsZh6DBWmEodmN",
     "kept_id": true,
-    "md5": "193fc1ec9fa409439c9f53063dbc3a03",
-    "archive": "MedKOS_학습서_외과_v27_2026-12-24.pdf"
+    "md5": "c77b5d3b4c24a377737f5f51317ed27f",
+    "archive": "MedKOS_학습서_외과_v28_2026-12-25.pdf"
    },
    "산부인과": {
     "file": "MedKOS_학습서_산부인과.pdf",
     "status": "uploaded",
     "id": "1ZcYVITkpTWEk8WTWSawn_IS-QxbuiTfL",
     "kept_id": true,
-    "md5": "2def19f297c0abd209fe68694a5c530a",
-    "archive": "MedKOS_학습서_산부인과_v34_2026-12-24.pdf"
+    "md5": "3872323393e9fefe65e296b0796c5ced",
+    "archive": "MedKOS_학습서_산부인과_v35_2026-12-25.pdf"
    },
    "소아청소년과": {
     "file": "MedKOS_학습서_소아청소년과.pdf",
     "status": "uploaded",
     "id": "1LS7tpD1YghoS8oXL3bHjGwtp0umENFev",
     "kept_id": true,
-    "md5": "1254dd1d1ab77460b2f580b326a1eea4",
-    "archive": "MedKOS_학습서_소아청소년과_v25_2026-12-24.pdf"
+    "md5": "e890fc37ef257594d2ab36276dfe2888",
+    "archive": "MedKOS_학습서_소아청소년과_v26_2026-12-25.pdf"
    },
    "혈액종양내과": {
     "file": "MedKOS_학습서_혈액종양내과.pdf",
     "status": "uploaded",
     "id": "1deFd_j5r6G_Z3gOUIDyMxTTPxDRastUS",
     "kept_id": true,
-    "md5": "2e97b6bd855b4086c8912194f5d448ae",
-    "archive": "MedKOS_학습서_혈액종양내과_v20_2026-12-24.pdf"
+    "md5": "0169f510151c9e2e873345eaa363ac11",
+    "archive": "MedKOS_학습서_혈액종양내과_v21_2026-12-25.pdf"
    },
    "호흡기내과": {
     "file": "MedKOS_학습서_호흡기내과.pdf",
     "status": "uploaded",
     "id": "1kfbGXSybqpdUuWUkM5tpLZdukpx0hXzV",
     "kept_id": true,
-    "md5": "c260793944a5528c4c442b70641d4e37",
-    "archive": "MedKOS_학습서_호흡기내과_v24_2026-12-24.pdf"
+    "md5": "d50ae1adbf0acd76c0c4db8327a47117",
+    "archive": "MedKOS_학습서_호흡기내과_v25_2026-12-25.pdf"
    },
-   "감염내과": {
-    "file": "MedKOS_학습서_감염내과.pdf",
+   "신장내과": {
+    "file": "MedKOS_학습서_신장내과.pdf",
     "status": "uploaded",
-    "id": "17y_t3MJ8FEmptH1TKsbhSbqOS8o6o0II",
+    "id": "1a1VPX8qpDc8QPrQzO853yoZlPwJrfaaf",
     "kept_id": true,
-    "md5": "90de7227d2c756c4c44c6c125cb0d012",
-    "archive": "MedKOS_학습서_감염내과_v27_2026-12-24.pdf"
-   },
-   "소화기내과": {
-    "file": "MedKOS_학습서_소화기내과.pdf",
-    "status": "uploaded",
-    "id": "1SqztTnF-UsEVLXq8-YDs1IDw3swDVXIW",
-    "kept_id": true,
-    "md5": "ea5b615475f0d1d2b95609f55e06016e",
-    "archive": "MedKOS_학습서_소화기내과_v27_2026-12-24.pdf"
-   },
-   "생리학": {
-    "file": "MedKOS_학습서_생리학.pdf",
-    "status": "uploaded",
-    "id": "1Wcq74rVUr__S67NRSD1KABELuwUPWJ_S",
-    "kept_id": true,
-    "md5": "a3cdb936dc523afa3700c05cae6fba16",
-    "archive": "MedKOS_학습서_생리학_v11_2026-12-24.pdf"
-   },
-   "신경과": {
-    "file": "MedKOS_학습서_신경과.pdf",
-    "status": "uploaded",
-    "id": "13qO71iHo3gubZIEyycClaE5S3p_P4IKM",
-    "kept_id": true,
-    "md5": "bde2adcf5e6dac33b55d6422734454a4",
-    "archive": "MedKOS_학습서_신경과_v21_2026-12-24.pdf"
-   },
-   "예방의학": {
-    "file": "MedKOS_학습서_예방의학.pdf",
-    "status": "uploaded",
-    "id": "1CRSMdEBHbezBMvnFHhLM3hSu-BtqAt58",
-    "kept_id": true,
-    "md5": "4c8a37745501aded26e8c6b762a5413b",
-    "archive": "MedKOS_학습서_예방의학_v10_2026-12-24.pdf"
-   },
-   "생화학·유전": {
-    "file": "MedKOS_학습서_생화학_유전.pdf",
-    "status": "uploaded",
-    "id": "1dxGLHQJXX0EUgh3WMrFmEVBdvcpN8MaM",
-    "kept_id": true,
-    "md5": "bfc171dcfc8b9a62f39672eb2de9f3d0",
-    "archive": "MedKOS_학습서_생화학_유전_v5_2026-12-24.pdf"
-   },
-   "면역학": {
-    "file": "MedKOS_학습서_면역학.pdf",
-    "status": "uploaded",
-    "id": "1fFsJayj3QxSPssQrhkiypsxhhkaaDLua",
-    "kept_id": true,
-    "md5": "a0bbca3f691e15575b9cc4564b4f0411",
-    "archive": "MedKOS_학습서_면역학_v6_2026-12-24.pdf"
-   },
-   "약리학": {
-    "file": "MedKOS_학습서_약리학.pdf",
-    "status": "uploaded",
-    "id": "1008BrKTmm_gZRRBxNP7FHHlrhUNSmMDL",
-    "kept_id": true,
-    "md5": "51a102d38919670252afa4119ecc7b6b",
-    "archive": "MedKOS_학습서_약리학_v9_2026-12-24.pdf"
+    "md5": "83f72d5e671c336237eb85a5f1a2a2a5",
+    "archive": "MedKOS_학습서_신장내과_v21_2026-12-25.pdf"
    },
    "__index__": {
     "file": "MedKOS_학습서_전체목차.pdf",
     "status": "uploaded",
     "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
     "kept_id": true,
-    "md5": "d7b61c1614449982930e1b3aff35254c"
+    "md5": "2c8d7808a6c6c8b533e9f94846055cd2"
    }
   },
-  "at": "2026-12-24T10:48:38+09:00"
+  "at": "2026-12-25T10:42:27+09:00"
  }
 }
