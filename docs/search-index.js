@@ -5,13 +5,13 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5276,
+  "total": 5285,
   "byType": {
+   "paper": 1125,
    "kmle": 2208,
    "imaging": 1141,
    "concept": 333,
    "usmle": 372,
-   "paper": 1116,
    "structbio": 11,
    "reasoning": 4,
    "ailab": 66,
@@ -19,28 +19,28 @@ window.MEDKOS_INDEX = {
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 414,
-   "Nephrology": 308,
-   "Infectious Disease": 281,
-   "Pediatrics": 278,
+   "Cardiology": 415,
+   "Nephrology": 309,
+   "Infectious Disease": 282,
+   "Pediatrics": 279,
    "순환기": 231,
    "Obstetrics & Gynecology": 202,
    "Neurology": 176,
-   "Pathology": 174,
+   "Pathology": 175,
    "Psychiatry": 174,
    "Rheumatology": 158,
    "Endocrinology": 153,
    "General Surgery": 149,
-   "Hematology-Oncology": 148,
+   "Hematology-Oncology": 149,
    "Pulmonology": 148,
+   "Surgery": 148,
    "Gastroenterology": 147,
-   "Surgery": 147,
    "Orthopedics": 144,
    "Dermatology": 139,
    "Hematology": 139,
    "Ophthalmology": 136,
    "산부인과": 127,
-   "Laboratory Medicine": 117,
+   "Laboratory Medicine": 118,
    "호흡기": 74,
    "소화기": 67,
    "소아과": 58,
@@ -62,8 +62,8 @@ window.MEDKOS_INDEX = {
    "근골격·류마티스": 31,
    "예방의학·역학": 28,
    "Internal Medicine": 27,
+   "Structural Biology": 24,
    "안과": 24,
-   "Structural Biology": 23,
    "약리": 23,
    "이비인후과": 23,
    "유전체학": 22,
@@ -92,13 +92,184 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
+   "medium": 1627,
    "high": 3654,
-   "medium": 1618,
    "low": 4
   },
   "tagCount": 5880
  },
  "docs": [
+  {
+   "id": "paper-2026-1125",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-25",
+   "hash": "45069bc1",
+   "topic": "Structural Biology",
+   "subtopic": "Structure-Guided Virtual Screening for Candidate Ligands of the Plasmopara viticola Effector Pvit47",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Journal of fungi (Basel, Switzerland)",
+   "confidence": "medium",
+   "date": "2026-12-25",
+   "path": "content/papers/2026/2026-12-25_paper-2026-1125_structure_guided_virtual_screening_for_candidate_ligands_of_.md",
+   "snippet": "Title Structure Guided Virtual Screening for Candidate Ligands of the Plasmopara viticola Effector Pvit47 Authors Succi Mariantonietta, Tremonte Patrizio, Simões Julio Cesar de Melo, Cruz Carlos Henrique Bezerra da, De Curtis Filippo, Ioriz",
+   "text": "Structural Biology Structure-Guided Virtual Screening for Candidate Ligands of the Plasmopara viticola Effector Pvit47 scraped pubmed PubMed / Journal of fungi (Basel, Switzerland) Title Structure Guided Virtual Screening for Candidate Ligands of the Plasmopara viticola Effector Pvit47 Authors Succi Mariantonietta, Tremonte Patrizio, Simões Julio Cesar de Melo, Cruz Carlos Henrique Bezerra da, De Curtis Filippo, Iorizzo Massimo, Coppola Raffaele, Fraternali Franca Journal / DOI Journal of fungi (Basel, Switzerland) · DOI: 10.3390/jof12120967 · PMID: 43238535 https://pubmed.ncbi.nlm.nih.gov/43238535/ Abstract Grapevine downy mildew is caused by the obligate biotrophic oomycete Plasmopara viticola. Pvit47 is a candidate effector with tandem WY/LWY domains and no experimentally resolved structure. We combined AlphaFold 3 modelling, comparative sequence and structure analysis, pocket prediction and high throughput virtual screening to prioritise small molecules for experimental binding studies. Two pocket predictors identified a cavity (P1) within the WY1 domain, selected for screening based on its overlap with a predicted protein interaction surface. Rigid docking of 1,000,000 ZINC22 molecules yielded 106 candidates for redocking with limited side chain flexibility; contact based screening retained 20 compounds and the final reported set comprised nine. Mean rank aggregation (MRA) prioritised ZINCpA00000anX6G within this set. Ranking sensitivity to descriptor weighting, tie handling and alternative treatments of logP was assessed. Comparison with homologous oomycete domains indicated conservation of the WY fold alongside variation at several pocket positions. These results identify a candidate pocket and a set of compounds for experimental evaluation. Binding to Pvit47, inhibition of effector activity and suppression of grapevine downy mildew remain to be established. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1124",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-25",
+   "hash": "dfbfc5b2",
+   "topic": "Surgery",
+   "subtopic": "A 3D-Printed Endoscopic Ear Simulator Incorporating Contact-Sensing Circuitry for Objective Performance Metrics and Learning-Curve Analysis",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Otology & neurotology : official publication of the American Otological Society, American Neurotology Society [and] European Academy of Otology and Neurotology",
+   "confidence": "medium",
+   "date": "2026-12-25",
+   "path": "content/papers/2026/2026-12-25_paper-2026-1124_a_3d_printed_endoscopic_ear_simulator_incorporating_contact_.md",
+   "snippet": "Title A 3D Printed Endoscopic Ear Simulator Incorporating Contact Sensing Circuitry for Objective Performance Metrics and Learning Curve Analysis Authors Halliday Georgia R, Sudworth Peter, Allison Martin R, Counter Paul R, Tustin Harry Jou",
+   "text": "Surgery A 3D-Printed Endoscopic Ear Simulator Incorporating Contact-Sensing Circuitry for Objective Performance Metrics and Learning-Curve Analysis scraped pubmed PubMed / Otology & neurotology : official publication of the American Otological Society, American Neurotology Society [and] European Academy of Otology and Neurotology Title A 3D Printed Endoscopic Ear Simulator Incorporating Contact Sensing Circuitry for Objective Performance Metrics and Learning Curve Analysis Authors Halliday Georgia R, Sudworth Peter, Allison Martin R, Counter Paul R, Tustin Harry Journal / DOI Otology & neurotology : official publication of the American Otological Society, American Neurotology Society [and] European Academy of Otology and Neurotology · DOI: 10.1097/MAO.0000000000005107 · PMID: 43240064 https://pubmed.ncbi.nlm.nih.gov/43240064/ Abstract BACKGROUND: Existing simulators for endoscopic ear surgery (EES) facilitate repeated practice and skill acquisition but offer limited objective assessment of technical performance, particularly learning curves and error related metrics. This study evaluated objective performance metrics across repeated simulated endoscopic myringotomy and tympanostomy tube insertion (MT) using a low cost 3 dimensional printed EES simulator with integrated contact sensing circuitry. METHODS: Otolaryngology residents performed 3 simulated MT procedures on the simulator. Objective outcome measures were total procedure time, number of external auditory canal (EAC) contact events, and cumulative duration of EAC contact. Face validity and content validity were assessed using 5 point Likert scales. Perceived educational utility was assessed using pre simulation and post simulation 10 point Likert scales. Participants also compared the simulator with cadaveric temporal bone models. RESULTS: Fourteen residents completed the simulation protocol. Across 3 procedures, median procedure time decreased from 125.5 to 40.5 seconds (P=0.010), median cumulative duration of EAC contact decreased from 5.30 to 2.00 seconds (P=0.005), and median number of EAC contact events decreased from 14.0 to 8.0 events (P=0.149). Exploratory correlation analysis demonstrated positive associations between procedure time and EAC contact metrics. Face and content validity scores were high, and perceived educational utility improved across assessed domains after simulation. CONCLUSIONS: Integrated contact sensing data offer a novel means of assessing performance beyond time based measures alone and may be sensitive to early learning effects. Incorporating objective performance metrics into EES simulators may enhance early training by supporting objective assessment, learning curve analysis, and progression toward threshold technical competence outside the operating theatre. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1123",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-25",
+   "hash": "a31d79db",
+   "topic": "Pediatrics",
+   "subtopic": "Immunogenicity and safety of a 13-valent pneumococcal polysaccharide conjugate vaccine (CRM197/TT) in infants aged 7-11 months: a double-blind, randomized, non-inferiority phase III trial",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Frontiers in immunology",
+   "confidence": "medium",
+   "date": "2026-12-25",
+   "path": "content/papers/2026/2026-12-25_paper-2026-1123_immunogenicity_and_safety_of_a_13_valent_pneumococcal_polysa.md",
+   "snippet": "Title Immunogenicity and safety of a 13 valent pneumococcal polysaccharide conjugate vaccine (CRM197/TT) in infants aged 7 11 months: a double blind, randomized, non inferiority phase III trial Authors Feng Guangwei, Li Jiangjiao, Ma Xiaomi",
+   "text": "Pediatrics Immunogenicity and safety of a 13-valent pneumococcal polysaccharide conjugate vaccine (CRM197/TT) in infants aged 7-11 months: a double-blind, randomized, non-inferiority phase III trial scraped pubmed PubMed / Frontiers in immunology Title Immunogenicity and safety of a 13 valent pneumococcal polysaccharide conjugate vaccine (CRM197/TT) in infants aged 7 11 months: a double blind, randomized, non inferiority phase III trial Authors Feng Guangwei, Li Jiangjiao, Ma Xiaomin, Xie Zhiqiang, Liu Jia, Tan Jiebing, Huang Haitao, Wang Feiyu, et al. Journal / DOI Frontiers in immunology · DOI: 10.3389/fimmu.2026.1942611 · PMID: 43236138 https://pubmed.ncbi.nlm.nih.gov/43236138/ Abstract BACKGROUND: Given that children under 2 years of age are particularly vulnerable to pneumococcal disease (PD), we conducted a phase III clinical trial in infants aged 7 11 months to assess the immunogenicity and safety of a dual carrier 13 valent pneumococcal conjugate vaccine (PCV13i) in comparison with Prevnar 13®. METHODS: This study adopted a randomized, blinded, active controlled, and non inferiority design. A total of 564 healthy infants aged 7 11 months were enrolled and randomly assigned (1:1) to receive either the investigational dual carrier PCV13i or the control vaccine (Prevnar 13®), with 282 participants in each group. All participants received a three dose immunization schedule: two primary doses administered 2 months apart, followed by a booster dose at 12 to 15 months of age, with at least a 2 month interval from the second dose. Safety was evaluated by monitoring adverse events (AEs) for 30 days following each dose. Blood samples were collected at baseline, 30 days after completion of the primary series, immediately prior to the booster dose, and 30 days after the booster dose for immunogenicity assessment. RESULTS: Between 17 April 2021 and 2 September 2022, a total of 564 infants aged 7 to 11 months were enrolled in this phase III study. At 30 days after the second dose, geometric mean concentrations (GMCs) of serotypes 1, 3, 4, 6A, 6B, 7F, 9V, 14, 18C, 19A, 19F, and 23F in the experimental group met non inferiority criteria compared to the control group. The lower bound of the 95% confidence interval for serotype 5 GMC ratio was 0.48, slightly below the predefined non inferiority margin of 0.5. Seropositivity rates for all serotypes also demonstrated non inferiority. At 30 days following completion of the full immunization schedule, GMCs and seropositivity rates across all serotypes remained non inferior. The overall incidence of adverse reactions (ARs) after two doses was 30.55% in the experimental group versus 26.78% in controls. Systemic ARs occurred in 19.64% and 20.58% of participants, respectively, while local reactions were reported in 12.91% and 8.74% participants (p = 0.026), with fever and injection site erythema being the most frequently observed symptoms. Notably, AEs following the booster dose declined markedly compared to the primary series. No vaccine related serious adverse events (SAEs) were observed. CONCLUSION: This study provides evidence that, in infants aged 7 to 11 months, the investigational dual carrier PCV13i met both coprimary non inferiority criteria for 12 of 13 serotypes after the primary series (serotype 5 not established due to GMC), and for all 13 serotypes after the booster dose, with an acceptable safety profile comparable to Prevnar 13®. CLINICAL TRIAL REGISTRATION: https://clinicaltrials.gov, identifier NCT04100772. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1122",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-25",
+   "hash": "0001124a",
+   "topic": "Laboratory Medicine",
+   "subtopic": "Size-dependent diagnostic performance of portable chest radiography and lung ultrasound for pulmonary consolidation in critically ill patients: A computed tomography-referenced study",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Lung India : official organ of Indian Chest Society",
+   "confidence": "medium",
+   "date": "2026-12-25",
+   "path": "content/papers/2026/2026-12-25_paper-2026-1122_size_dependent_diagnostic_performance_of_portable_chest_radi.md",
+   "snippet": "Title Size dependent diagnostic performance of portable chest radiography and lung ultrasound for pulmonary consolidation in critically ill patients: A computed tomography referenced study Authors Gandham Anil K, Priyanka K J Shiny, Palakod",
+   "text": "Laboratory Medicine Size-dependent diagnostic performance of portable chest radiography and lung ultrasound for pulmonary consolidation in critically ill patients: A computed tomography-referenced study scraped pubmed PubMed / Lung India : official organ of Indian Chest Society Title Size dependent diagnostic performance of portable chest radiography and lung ultrasound for pulmonary consolidation in critically ill patients: A computed tomography referenced study Authors Gandham Anil K, Priyanka K J Shiny, Palakodety Varoon, Ramakrishnan Gayathri D A Journal / DOI Lung India : official organ of Indian Chest Society · DOI: 10.4103/lungindia.lungindia 272 26 · PMID: 43239944 https://pubmed.ncbi.nlm.nih.gov/43239944/ Abstract BACKGROUND: Pulmonary consolidation occurs commonly across the spectrum of critical illness, where its accurate identification directly shapes management decisions. Portable chest radiography (CXR) is the established bedside imaging tool, but supine positioning and anteroposterior projection limit its diagnostic yield. Lung ultrasound (LUS) offers a practical, radiation free alternative, though computed tomography (CT) referenced data on how consolidation size affects detection for either modality are still limited in critically ill patients. METHODS: A retrospective observational study of 218 consecutive ICU patients (436 hemithoraces) was conducted. Portable CXR, bedside LUS, and CT thorax were performed within 24 hours; CT served as the reference standard. Consolidations were size stratified (<1 cm, 1 2 cm, 2 cm). Diagnostic metrics were calculated at the hemithorax level with 95% CIs. McNemar's test was used for paired comparisons, and logistic regression evaluated the effect of consolidation size on detection probability for each modality. RESULTS: Mean age was 54.6 years; 69.3% were male. CXR sensitivity rose with lesion size from 51.2% for consolidations <1 cm to 88.5% for those 2 cm, while LUS maintained consistently high detection across all categories (83.7%, 94.1%, and 96.6% respectively). Overall, LUS achieved significantly higher sensitivity (92.9% vs. 75.8%) and specificity (95.0% vs. 89.1%), with fewer false negatives ( P < 0.001) and false positives ( P = 0.003). CONCLUSION: These findings demonstrate that portable CXR functions primarily as a detector of established consolidation, whereas LUS remains sensitive to smaller subpleural disease. The results support integration of LUS into bedside diagnostic pathways in critically ill patients, particularly when early consolidation is suspected. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1121",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-25",
+   "hash": "11c716de",
+   "topic": "Pathology",
+   "subtopic": "Revolutionising lung cytology: The emerging role of artificial intelligence",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Lung India : official organ of Indian Chest Society",
+   "confidence": "medium",
+   "date": "2026-12-25",
+   "path": "content/papers/2026/2026-12-25_paper-2026-1121_revolutionising_lung_cytology_the_emerging_role_of_artificia.md",
+   "snippet": "Title Revolutionising lung cytology: The emerging role of artificial intelligence Authors Rathod Gunvanti, Parmar Pragnesh Journal / DOI Lung India : official organ of Indian Chest Society · DOI: 10.4103/lungindia.lungindia 15 26 · PMID: 43",
+   "text": "Pathology Revolutionising lung cytology: The emerging role of artificial intelligence scraped pubmed PubMed / Lung India : official organ of Indian Chest Society Title Revolutionising lung cytology: The emerging role of artificial intelligence Authors Rathod Gunvanti, Parmar Pragnesh Journal / DOI Lung India : official organ of Indian Chest Society · DOI: 10.4103/lungindia.lungindia 15 26 · PMID: 43239952 https://pubmed.ncbi.nlm.nih.gov/43239952/ Abstract Lung cytology is an important minimally invasive diagnostic technique for lung cancer. However, it is marred by subjectivity and inter observer variability. Artificial intelligence (AI) and deep learning (DL) have been found to perform well for automated cell detection, classification of cell malignancy, and whole slide image analysis, which is almost at the expert level. The challenges for lung cancer diagnosis using AI are the availability of annotated cytology images, stain variations, overfitting and the difference between the controlled environment of a study and the real world clinical environment. Some of the emerging trends to address the challenges are explainable AI (XAI), federated learning, and edge computing. The role of AI is to assist the performance of cytopathologists. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1120",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-25",
+   "hash": "584ebde2",
+   "topic": "Hematology-Oncology",
+   "subtopic": "Membrane-Anchored Aza-BODIPY Photosensitizers via Bioorthogonal Chemistry for Pyroptosis-Inducing Anticancer Photodynamic Therapy",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Journal of medicinal chemistry",
+   "confidence": "medium",
+   "date": "2026-12-25",
+   "path": "content/papers/2026/2026-12-25_paper-2026-1120_membrane_anchored_aza_bodipy_photosensitizers_via_bioorthogo.md",
+   "snippet": "Title Membrane Anchored Aza BODIPY Photosensitizers via Bioorthogonal Chemistry for Pyroptosis Inducing Anticancer Photodynamic Therapy Authors Hu Mei, Li Wanyue, Liu Yanqin, Wang Shasha, Chen Lijuan, Jia Rufeng, Wang Meiyun Journal / DOI J",
+   "text": "Hematology-Oncology Membrane-Anchored Aza-BODIPY Photosensitizers via Bioorthogonal Chemistry for Pyroptosis-Inducing Anticancer Photodynamic Therapy scraped pubmed PubMed / Journal of medicinal chemistry Title Membrane Anchored Aza BODIPY Photosensitizers via Bioorthogonal Chemistry for Pyroptosis Inducing Anticancer Photodynamic Therapy Authors Hu Mei, Li Wanyue, Liu Yanqin, Wang Shasha, Chen Lijuan, Jia Rufeng, Wang Meiyun Journal / DOI Journal of medicinal chemistry · DOI: 10.1021/acs.jmedchem.6c02952 · PMID: 43239989 https://pubmed.ncbi.nlm.nih.gov/43239989/ Abstract To overcome the off target toxicity and poor tumor specificity of conventional photosensitizers (PSs), we designed two aza BODIPY PSs bearing azide or DBCO groups (AZB N3 and AZB DBCO) to explore membrane anchoring via metabolic glycoengineering. Among them, AZB N3 displayed superior photophysical properties, precise membrane targeting capability, and potent phototoxicity across multiple cancer cell lines (IC50 < 6.6 nM) upon light irradiation. Mechanistically, membrane anchored AZB N3 efficiently triggered pyroptosis, as evidenced by gasdermin D (GSDMD) cleavage, caspase 1 activation, and substantial release of inflammatory cytokines. In vivo, AZB N3 demonstrated prolonged tumor retention and significant tumor suppression at an intravenous dose of 2 mg/kg upon low dose light irradiation (27 J/cm2, λ = 660 nm), outperforming the clinically used Ce6 and our previously developed BDP 4. Moreover, AZB N3 elicited a strong antitumor immune response characterized by increased intratumoral infiltration of CD4+ and CD8+ T cells. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1119",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-25",
+   "hash": "0effb89c",
+   "topic": "Nephrology",
+   "subtopic": "Water transport by cotransporters in a mathematical model of the rat proximal convoluted tubule",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / American journal of physiology. Renal physiology",
+   "confidence": "medium",
+   "date": "2026-12-25",
+   "path": "content/papers/2026/2026-12-25_paper-2026-1119_water_transport_by_cotransporters_in_a_mathematical_model_of.md",
+   "snippet": "Title Water transport by cotransporters in a mathematical model of the rat proximal convoluted tubule Authors Holstein Rathlou Niels Henrik Journal / DOI American journal of physiology. Renal physiology · DOI: 10.1152/ajprenal.90049.2026 · ",
+   "text": "Nephrology Water transport by cotransporters in a mathematical model of the rat proximal convoluted tubule scraped pubmed PubMed / American journal of physiology. Renal physiology Title Water transport by cotransporters in a mathematical model of the rat proximal convoluted tubule Authors Holstein Rathlou Niels Henrik Journal / DOI American journal of physiology. Renal physiology · DOI: 10.1152/ajprenal.90049.2026 · PMID: 43240069 https://pubmed.ncbi.nlm.nih.gov/43240069/ Abstract The aim is to examine, in a mathematical model, whether transport of water by cotransporters (SGLT2, GLUT2, and KCC) could provide an alternative mechanism for water transport in the rat proximal convoluted tubule. In contrast to conventional models of the proximal tubule, the model does not include hyperosmotic lateral intercellular spaces. With identical solutions on both sides of the epithelium, the reabsorbate is hypertonic; however, with a luminal hypotonicity of approximately 6 mosm l⁻¹, the reabsorbate becomes isotonic. In the tubular configuration, the proximal fractional reabsorption, TF/P ratios for Na⁺, K⁺, Cl⁻, HCO₃⁻, pH, and transepithelial electrical potential agree with experimental data. Of the reabsorbed water, 74% pass via the transcellular route and 26% via the paracellular route. Most of the transcellular water reabsorption occurs across the luminal membrane through AQP1 (89%), with a smaller contribution from SGLT2 (11%). At the basolateral membrane water exits via the KCl cotransporter (91%), with smaller contributions from AQP1 (6%) and GLUT2 (3%). Most reabsorbed Na⁺ (91%) pass through the transcellular pathway, with a minor fraction (9%) traversing tight junctions. Of the reabsorbed Na⁺ (transcellular plus paracellular), 80% is transported via the Na⁺/K⁺ ATPase. Following double knockout of AQP1 and claudin 2, the model predicts decreases in fractional proximal reabsorption and in luminal osmolarity like that observed experimentally. The model reproduces key features of proximal tubular reabsorption and it suggests that coupling of solute and water transport may occur not only within lateral intercellular spaces but also through cotransporters, most notably the basolateral KCl cotransporter. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1118",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-25",
+   "hash": "909e4e09",
+   "topic": "Infectious Disease",
+   "subtopic": "Perceived Opportunities, Concerns, and Implementation Barriers of AI-Based Clinical Decision Support Systems in Intensive Care: Cross-Sectional Survey Study",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Online journal of public health informatics",
+   "confidence": "medium",
+   "date": "2026-12-25",
+   "path": "content/papers/2026/2026-12-25_paper-2026-1118_perceived_opportunities_concerns_and_implementation_barriers.md",
+   "snippet": "Title Perceived Opportunities, Concerns, and Implementation Barriers of AI Based Clinical Decision Support Systems in Intensive Care: Cross Sectional Survey Study Authors Raszke Pascal, Giebel Godwin Denk, Tokic Marianne, Timmesfeld Nina, P",
+   "text": "Infectious Disease Perceived Opportunities, Concerns, and Implementation Barriers of AI-Based Clinical Decision Support Systems in Intensive Care: Cross-Sectional Survey Study scraped pubmed PubMed / Online journal of public health informatics Title Perceived Opportunities, Concerns, and Implementation Barriers of AI Based Clinical Decision Support Systems in Intensive Care: Cross Sectional Survey Study Authors Raszke Pascal, Giebel Godwin Denk, Tokic Marianne, Timmesfeld Nina, Palmowski Lars, Adamzik Michael, Nowak Hartmuth, Heinz Philipp, et al. Journal / DOI Online journal of public health informatics · DOI: 10.2196/110125 · PMID: 43239803 https://pubmed.ncbi.nlm.nih.gov/43239803/ Abstract BACKGROUND: AI based clinical decision support systems (CDSS) have considerable potential to support clinical decision making in intensive care medicine, particularly in complex and data intensive conditions such as sepsis. However, successful implementation depends not only on technical performance but also on physician acceptance, perceived concerns and barriers, and organizational readiness. OBJECTIVE: This survey aimed to assess physicians' perceived opportunities and concerns regarding the integration of AI based CDSS into intensive care medicine, as well as the perceived barriers and prerequisites for their implementation. METHODS: A cross sectional, mixed mode survey was conducted among hospital based physicians with experience in intensive care medicine in Germany. The questionnaire was developed based on a scoping review, focus groups, and expert interviews. Data collection was conducted from August 2024 to December 2024. A total of 7475 invitations were successfully delivered. Recruitment was performed via email and postal mail. Descriptive analyses and subgroup analyses according to sex, age, previous occupational AI experience, and perceived hospital digitalization were conducted. RESULTS: A total of 620 physicians responded, of whom 466 met the inclusion criteria and were included in the analysis. Participants were predominantly male individuals (n=379, 81.3%), older than 50 (n=367, 78.8%) years, and held leadership positions (n=425, 91.2%). Only 29 (6.2%) had previously used an AI based CDSS. Most respondents indicated a willingness to use such systems (373/447, 83.4%), would welcome algorithmic support in daily clinical practice (278/438, 63.5%), and expected measurable patient benefits (301/443, 67.9%). However, a large majority considered the current level of digitalization in German hospitals inadequate for AI implementation (360/431, 83.5%), and 329 of 438 (75.1%) reported feeling insufficiently informed about AI based CDSS. Concerns were also expressed regarding the adequacy of the evidence base (180/390, 46.2%) and legal liability (209/431, 48.5%). Subgroup analyses revealed only limited and fragmented differences, characterized by negligible or small effect sizes. CONCLUSIONS: Intensive care physicians demonstrated high receptivity toward AI based CDSS. However, successful integration remains contingent on addressing structural and systemic challenges, including insufficient digital infrastructure, limited physician knowledge, unresolved liability concerns, and a perceived lack of robust clinical evidence. Implementation efforts should prioritize digital maturity, targeted information and physician education, transparent communication of liability frameworks, and the generation of high quality prospective evidence. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1117",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-25",
+   "hash": "6e82582a",
+   "topic": "Cardiology",
+   "subtopic": "Heart Failure - A Binary Classification For Clinical Clarity",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / ESC heart failure",
+   "confidence": "medium",
+   "date": "2026-12-25",
+   "path": "content/papers/2026/2026-12-25_paper-2026-1117_heart_failure_a_binary_classification_for_clinical_clarity.md",
+   "snippet": "Title Heart Failure A Binary Classification For Clinical Clarity Authors Savage Henry Oluwasefunmi, Ganapathy Archana, Langley Samantha, Watters Peter, Madu Andrew Chisom, Dungu Jason N, Dimarco Anthony D Journal / DOI ESC heart failure · D",
+   "text": "Cardiology Heart Failure - A Binary Classification For Clinical Clarity scraped pubmed PubMed / ESC heart failure Title Heart Failure A Binary Classification For Clinical Clarity Authors Savage Henry Oluwasefunmi, Ganapathy Archana, Langley Samantha, Watters Peter, Madu Andrew Chisom, Dungu Jason N, Dimarco Anthony D Journal / DOI ESC heart failure · DOI: 10.1093/eschf/xvag317 · PMID: 43239684 https://pubmed.ncbi.nlm.nih.gov/43239684/ Abstract The 2026 European Society of Cardiology guidelines simplify heart failure classification into two phenotypes: heart failure with reduced ejection fraction (HFrEF; left ventricular ejection fraction [LVEF] <50%) and heart failure with preserved ejection fraction (HFpEF; LVEF ≥50%). This Viewpoint examines the evolution, evidential basis and clinical implications of this change. While the revised classification offers a welcome practical framework for care, drug specific evidence, clinical heterogeneity and longitudinal assessment remain central. Its value should be evaluated through treatment uptake, optimisation, persistence and patient outcomes in clinical practice. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
   {
    "id": "kmle-2026-2248",
    "type": "kmle",
