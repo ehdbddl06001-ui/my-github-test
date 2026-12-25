@@ -5,11 +5,11 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5289,
+  "total": 5294,
   "byType": {
    "imaging": 1144,
    "concept": 334,
-   "paper": 1125,
+   "paper": 1130,
    "kmle": 2208,
    "usmle": 372,
    "structbio": 11,
@@ -19,14 +19,14 @@ window.MEDKOS_INDEX = {
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 415,
-   "Nephrology": 309,
-   "Infectious Disease": 282,
+   "Cardiology": 416,
+   "Nephrology": 310,
+   "Infectious Disease": 283,
    "Pediatrics": 279,
    "순환기": 234,
    "Obstetrics & Gynecology": 202,
    "Neurology": 177,
-   "Pathology": 175,
+   "Pathology": 176,
    "Psychiatry": 174,
    "Rheumatology": 158,
    "Endocrinology": 153,
@@ -62,7 +62,7 @@ window.MEDKOS_INDEX = {
    "근골격·류마티스": 31,
    "예방의학·역학": 28,
    "Internal Medicine": 27,
-   "Structural Biology": 24,
+   "Structural Biology": 25,
    "안과": 24,
    "약리": 23,
    "이비인후과": 23,
@@ -93,7 +93,7 @@ window.MEDKOS_INDEX = {
   },
   "byConfidence": {
    "high": 3657,
-   "medium": 1628,
+   "medium": 1633,
    "low": 4
   },
   "tagCount": 5880
@@ -177,6 +177,101 @@ window.MEDKOS_INDEX = {
    "path": "content/concepts/neurology/cn.neuro.sensory-loss.distribution-localization.md",
    "snippet": "판단 — 왜 분포부터 그리나 감각 증상은 피질부터 피부까지 어디서나 생긴다. 자리를 찾는 데 가장 중요한 것은 분포와 성질이다 [[harrison 22: 27장 p.175]]. 먼저 경계를 찾는다. 이상한 곳의 한가운데에서 시작해 정상으로 느껴질 때까지 바깥으로 나가며 검사한다 [[harrison 22: 27장 p.173]]. 그다음 통각 · 온도와 위치 · 진동을 따로 본다. 한쪽 짝만 떨어졌다면 두 길이 떨어져 달리는 곳이",
    "text": "Neurology 감각 소실 — 분포와 해리가 병변 자리를 정한다 저림과 감각 소실(numbness, tingling, and sensory loss) 판단 — 왜 분포부터 그리나 감각 증상은 피질부터 피부까지 어디서나 생긴다. 자리를 찾는 데 가장 중요한 것은 분포와 성질이다 [[harrison 22: 27장 p.175]]. 먼저 경계를 찾는다. 이상한 곳의 한가운데에서 시작해 정상으로 느껴질 때까지 바깥으로 나가며 검사한다 [[harrison 22: 27장 p.173]]. 그다음 통각 · 온도와 위치 · 진동을 따로 본다. 한쪽 짝만 떨어졌다면 두 길이 떨어져 달리는 곳이나, 한 종류의 섬유만 고르는 신경병증을 생각한다. 기전 — 두 길은 건너는 자리가 다르다 통각과 온도를 나르는 작은 섬유는 척수에 들어와 시냅스를 거친 뒤 반대쪽 앞가쪽으로 건너 시상까지 오른다. 위치와 진동을 나르는 큰 섬유는 같은 쪽 뒤기둥으로 올라가 아래 연수에서 처음 시냅스하고, 거기서 건너 안쪽섬유띠가 된다 [[harrison 22: 27장 p.172]] [[harrison 22: 27장 p.173]]. 그래서 척수 반쪽이 다치면 두 감각이 좌우로 갈라진다. 척수 한가운데가 다치면 양쪽 척수시상로 쪽 감각만 떨어진다. 다리뇌와 중간뇌의 덮개에 이르면 두 길이 만나므로, 여기서는 반대쪽의 모든 감각이 함께 떨어진다 [[harrison 22: 27장 p.176]]. 가르는 소견 — 모양을 그리면 자리가 나온다 표는 말초에서 피질로 올라가는 순서다. 얼굴이 들어가면 척수보다 위를 본다. 눈을 감으면 비틀거리는 롬베르크 징후와 감각 실조는 위치감각 쪽 문제다 [[harrison 22: 27장 p.172]]. 목을 굽힐 때 등과 다리로 전기가 흐르는 느낌(레르미트 징후, Lhermitte's sign)은 경부 뒤기둥 병변을 가리킨다. 다발경화증, 경추증, 목 방사선치료 뒤에 본다 [[harrison 22: 27장 p.176]]. 피질 감각은 기본 감각이 정상일 때만 해석한다. 기본 감각이 떨어져 있으면 두 점 식별도 대개 함께 떨어진다 [[harrison 22: 27장 p.173–174]]. 권고와 예외 신경전도검사가 정상이어도 작은 섬유 병변은 남는다. 이 검사는 말이집이 없거나 얇은 섬유를 평가하지 못하며, 피부 생검으로 볼 수 있다 [[harrison 22: 27장 p.175]]. 뒤기둥이 완전히 다쳐도 진찰의 감각 결손은 적을 수 있다. 촉각과 위치감각의 일부가 앞가쪽으로도 퍼져 오르기 때문이다 [[harrison 22: 27장 p.173]]. 손발 끝의 저림에 진찰 이상이 없으면 과호흡이나 아세타졸아마이드 같은 약도 묻는다 [[harrison 22: 27장 p.175]]. 심인성은 배제 진단이 아니다. 진동감각이 몸 한가운데서 딱 갈리거나, 검사할 때마다 결과가 달라지는 것 같은 시사 소견으로 판단한다 [[harrison 22: 27장 p.176]]. 치료는 원인이 먼저다. 심하고 오래가는 이상감각에는 가바펜틴 300–3,600 mg/일, 프레가발린 50–300 mg/일, 아미트립틸린 25–150 mg/일 등이 들을 수 있다 [[harrison 22: 27장 p.176]]. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 22판 27장 p.172~176)"
+  },
+  {
+   "id": "paper-2026-1130",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-25",
+   "hash": "1cf90aae",
+   "topic": "Structural Biology",
+   "subtopic": "[CRISPR/Cas9-mediated saturation mutagenesis at site 591 of Vps34 improves high-temperature fermentation of Saccharomyces cerevisiae]",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Sheng wu gong cheng xue bao = Chinese journal of biotechnology",
+   "confidence": "medium",
+   "date": "2026-12-25",
+   "path": "content/papers/2026/2026-12-25_paper-2026-1130_crispr_cas9_mediated_saturation_mutagenesis_at_site_591_of_v.md",
+   "snippet": "Title [CRISPR/Cas9 mediated saturation mutagenesis at site 591 of Vps34 improves high temperature fermentation of Saccharomyces cerevisiae] Authors Zhang Ziteng, Zhao Bowen, Meng Yanan, Qi Xianni, Sun Shuxin, Wang Zhen, Zeng Fanli Journal /",
+   "text": "Structural Biology [CRISPR/Cas9-mediated saturation mutagenesis at site 591 of Vps34 improves high-temperature fermentation of Saccharomyces cerevisiae] scraped pubmed PubMed / Sheng wu gong cheng xue bao = Chinese journal of biotechnology Title [CRISPR/Cas9 mediated saturation mutagenesis at site 591 of Vps34 improves high temperature fermentation of Saccharomyces cerevisiae] Authors Zhang Ziteng, Zhao Bowen, Meng Yanan, Qi Xianni, Sun Shuxin, Wang Zhen, Zeng Fanli Journal / DOI Sheng wu gong cheng xue bao = Chinese journal of biotechnology · DOI: 10.13345/j.cjb.260587 · PMID: 43241309 https://pubmed.ncbi.nlm.nih.gov/43241309/ Abstract High temperature stress is one of the main environmental factors that inhibit the cell growth and ethanol conversion efficiency of Saccharomyces cerevisiae. As a key kinase regulating autophagy and cell homeostasis, Vps34 plays an important role in the response to high temperature stress. Exploring new sites related to its thermotolerance can provide candidate targets and a research basis for the thermotolerance modification of S. cerevisiae. Twenty point mutants targeting this site were constructed through CRISPR/Cas9 assisted homologous recombination, including 19 point mutants of amino acid substitutions and one nonsense point mutant. The biomass and ethanol fermentation performance of each mutant were evaluated under high temperature conditions (42 ℃), and the molecular mechanisms underlying the thermotolerance of Vps34 mutants were preliminarily analyzed by combining quantitative determination of intracellular PI3P and protein structural simulation by AlphaFold3. The strong promoter ptdh3 was selected to integrate the optimal mutantation allele into the yeast ho site for overexpression verification. Two excellent point mutants, vps34 D591V and vps34 D591W, were obtained. At 42 ℃, the biomass of vps34 D591V and vps34 D591W increased by 36.18% and 27.76%, respectively, compared with that of the starting strain CEN.PK2 1C. Meanwhile, the ethanol yields of vps34 D591V and vps34 D591W increased by 26.62% and 18.36%, respectively. AlphaFold simulation suggested that the spatial conformation of Vps34 might be altered, while the actual conformations of Vps34 and its ternary complex remain to be further validated. The intracellular PI3P content of vps34 D591V and vps34 D591W increased by 29.33% and 15.76%, respectively. The ethanol yield of the vps34 D591V overexpressing strain increased by 31.25% compared with that of the starting strain. This study identified two key mutations in the laboratory background strain CEN.PK2 1C that improved the high temperature fermentation performance of S. cerevisiae. Using protein structure simulation and PI3P quantitative analysis, we preliminarily analyzed how D591V and D591W affected thermotolerance and identified candidate targets and referenced genome editing strategies for engineering thermotolerant yeast strains. However, the application effects of these mutations in industrial yeast strains with more complex genetic backgrounds still need further verification. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1129",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-25",
+   "hash": "053537c3",
+   "topic": "Pathology",
+   "subtopic": "Not Just a Pretty Face: Rhabdochona spp. Infections in Labeobarbus spp",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Journal of fish diseases",
+   "confidence": "medium",
+   "date": "2026-12-25",
+   "path": "content/papers/2026/2026-12-25_paper-2026-1129_not_just_a_pretty_face_rhabdochona_spp_infections_in_labeoba.md",
+   "snippet": "Title Not Just a Pretty Face: Rhabdochona spp. Infections in Labeobarbus spp Authors Masango Nonkcubeko, Dos Santos Quinton Marco, Avenant Oldewage Annemariè Journal / DOI Journal of fish diseases · DOI: 10.1111/jfd.70349 · PMID: 43241526 h",
+   "text": "Pathology Not Just a Pretty Face: Rhabdochona spp. Infections in Labeobarbus spp scraped pubmed PubMed / Journal of fish diseases Title Not Just a Pretty Face: Rhabdochona spp. Infections in Labeobarbus spp Authors Masango Nonkcubeko, Dos Santos Quinton Marco, Avenant Oldewage Annemariè Journal / DOI Journal of fish diseases · DOI: 10.1111/jfd.70349 · PMID: 43241526 https://pubmed.ncbi.nlm.nih.gov/43241526/ Abstract Labeobarbus aeneus (Burchell, 1822) and Labeobarbus kimberleyensis (Gilchrist and Thompson, 1913) are freshwater cyprinids endemic to the Orange Vaal River system in South Africa. Despite their ecological and socio economic importance and their declining numbers, little is known about their parasites. Two intestinal nematodes of the genus Rhabdochona Railliet, 1916, have recently been reported from these hosts, but their impacts are unknown. We report lesions associated with the attachment sites of the nematodes within the intestinal mucosa of the smallmouth yellowfish and provide numerical parameters of the infections in the two fish species examined. Unattached parasites and resin embedded infected host tissue sections were studied with light (LM) and scanning electron microscopy (SEM). The parasites have an aggregated distribution. Although some nematodes tunnelled into the mucosa, the majority occurred unattached between the intestinal villi. Examination of sections showed epithelial damage, inflammatory cell infiltration, mucous cell hyperplasia, and early granuloma formation in infected hosts. Cellular content occurring within intestine supported the hypotheses that the teeth cause tissue damage and that the parasites consume host tissue. This study provides the first description of uninfected intestinal tissue and histopathology associated with Rhabdochona spp. infection linking it to the morphology of the parasites. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1128",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-25",
+   "hash": "85168a7f",
+   "topic": "Nephrology",
+   "subtopic": "Perioperative discontinuation of SGLT2 inhibitors and cardiac complications after noncardiac surgery: addressing causal uncertainty. Br J Anaesth 2026; 137: 440-9",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / British journal of anaesthesia",
+   "confidence": "medium",
+   "date": "2026-12-25",
+   "path": "content/papers/2026/2026-12-25_paper-2026-1128_perioperative_discontinuation_of_sglt2_inhibitors_and_cardia.md",
+   "snippet": "Title Perioperative discontinuation of SGLT2 inhibitors and cardiac complications after noncardiac surgery: addressing causal uncertainty. Br J Anaesth 2026; 137: 440 9 Authors Lin Yun, Xu Fanglin, Liu Jinming, Wen Qingping Journal / DOI Br",
+   "text": "Nephrology Perioperative discontinuation of SGLT2 inhibitors and cardiac complications after noncardiac surgery: addressing causal uncertainty. Br J Anaesth 2026; 137: 440-9 scraped pubmed PubMed / British journal of anaesthesia Title Perioperative discontinuation of SGLT2 inhibitors and cardiac complications after noncardiac surgery: addressing causal uncertainty. Br J Anaesth 2026; 137: 440 9 Authors Lin Yun, Xu Fanglin, Liu Jinming, Wen Qingping Journal / DOI British journal of anaesthesia · DOI: 10.1016/j.bja.2026.10.035 · PMID: 43241177 https://pubmed.ncbi.nlm.nih.gov/43241177/ Abstract (PubMed에 초록 없음) Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1127",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-25",
+   "hash": "0c376d04",
+   "topic": "Infectious Disease",
+   "subtopic": "Emerging paradigms in syphilis management: from current treatment recommendations to alternative therapies for adults",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Current opinion in infectious diseases",
+   "confidence": "medium",
+   "date": "2026-12-25",
+   "path": "content/papers/2026/2026-12-25_paper-2026-1127_emerging_paradigms_in_syphilis_management_from_current_treat.md",
+   "snippet": "Title Emerging paradigms in syphilis management: from current treatment recommendations to alternative therapies for adults Authors Clement Meredith E, Duncan Joseph A, Seña Arlene C Journal / DOI Current opinion in infectious diseases · DO",
+   "text": "Infectious Disease Emerging paradigms in syphilis management: from current treatment recommendations to alternative therapies for adults scraped pubmed PubMed / Current opinion in infectious diseases Title Emerging paradigms in syphilis management: from current treatment recommendations to alternative therapies for adults Authors Clement Meredith E, Duncan Joseph A, Seña Arlene C Journal / DOI Current opinion in infectious diseases · DOI: 10.1097/QCO.0000000000001257 · PMID: 43241485 https://pubmed.ncbi.nlm.nih.gov/43241485/ Abstract PURPOSE OF REVIEW: Penicillin has been the mainstay of syphilis treatment for decades, but further data to support alternative therapies are critically needed, particularly given periodic shortages of penicillin experienced globally in recent years. This review summarizes recent advances in adult syphilis management, including current treatment recommendations, emerging antimicrobial susceptibility data, and clinical evidence for alternative therapies. RECENT FINDINGS: Continuous in vitro culture of Treponema pallidum has enabled antimicrobial susceptibility testing and identified several agents including doxycycline, ceftriaxone, amoxicillin, and linezolid with potential activity against syphilis. Recent clinical studies support doxycycline as an alternative for selected nonpregnant adults and suggest that ceftriaxone may be an option for neurosyphilis when intravenous penicillin cannot be used. Early data also support further evaluation of cefixime and amoxicillin, whereas azithromycin is unsuitable because of widespread resistance. A randomized trial found that one dose of benzathine penicillin G was noninferior to three doses for early syphilis in nonpregnant adults. SUMMARY: While penicillin remains the preferred treatment for syphilis, particularly during pregnancy and for neurosyphilis, accumulating evidence supports further investigation of alternative agents and simplified regimens. Priorities include adequately powered randomized trials, pharmacokinetic studies in pregnancy, adherence focused research, and development of improved treatment response measures. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1126",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-25",
+   "hash": "ad8898fe",
+   "topic": "Cardiology",
+   "subtopic": "Cardiovascular Outcomes Among Patients With B-Cell Malignancies in Primary Care in England: A Descriptive Cohort Study",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Hematological oncology",
+   "confidence": "medium",
+   "date": "2026-12-25",
+   "path": "content/papers/2026/2026-12-25_paper-2026-1126_cardiovascular_outcomes_among_patients_with_b_cell_malignanc.md",
+   "snippet": "Title Cardiovascular Outcomes Among Patients With B Cell Malignancies in Primary Care in England: A Descriptive Cohort Study Authors Persson Rebecca, Vasilakis Scaramozza Catherine, Hagberg Katrina Wilcox, Jick Susan Journal / DOI Hematolog",
+   "text": "Cardiology Cardiovascular Outcomes Among Patients With B-Cell Malignancies in Primary Care in England: A Descriptive Cohort Study scraped pubmed PubMed / Hematological oncology Title Cardiovascular Outcomes Among Patients With B Cell Malignancies in Primary Care in England: A Descriptive Cohort Study Authors Persson Rebecca, Vasilakis Scaramozza Catherine, Hagberg Katrina Wilcox, Jick Susan Journal / DOI Hematological oncology · DOI: 10.1002/hon.70321 · PMID: 43241611 https://pubmed.ncbi.nlm.nih.gov/43241611/ Abstract Patients with B cell malignancies may be at high risk of cardiovascular conditions due to age and risks associated with treatments including Bruton tyrosine kinase (BTK) inhibitors. Increased risks of hypertension (HTN) and atrial fibrillation (AFib) have been observed in clinical trial data. However, rates of HTN, AFib, and other cardiovascular conditions among patients with B cell malignancies in a large routine clinical practice population are unknown. The objective of this study was to use real world data from the Clinical Practice Research Datalink (CPRD) Aurum, a large general practice database in England, and linked Hospital Episode Statistics (HES) and Office of National Statistics (ONS) death registration data to estimate prevalence and incidence of cardiovascular outcomes in a primary care population of patients with B cell malignancies. The study cohort included 20,198 patients with chronic lymphocytic leukemia, follicular malignancies, diffuse large B cell malignancies, Waldenström macroglobulinemia, mantle cell malignancies, or marginal zone malignancies. Approximately 41% of patients had HTN at the time of their malignancy diagnosis; the cumulative incidence of new HTN in the first 5 years after diagnosis was 7.5%. AFib was also common: 10.4% of patients had a prevalent AFib at their malignancy diagnosis and an additional 10.3% had a new AFib in the first 5 years after diagnosis. Myocardial infarction, stroke, any cerebrovascular disease, and heart failure were each present in 5% 9% of patients at malignancy diagnosis. Incidences of new diagnoses of these outcomes were recorded in 2.5% 9% of patients within 5 years after B cell diagnosis. Ventricular arrhythmias were rare (< 1% of patients diagnosed at any time). HTN and cardiovascular outcomes are common among patients with B cell malignancies. These estimates are useful for clinicians caring for patients living with B cell malignancies. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
   },
   {
    "id": "paper-2026-1125",

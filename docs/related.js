@@ -411,6 +411,11 @@ window.MEDKOS_RELATED = {
     "term": "sglt2 inhibitor"
    },
    {
+    "id": "paper-2026-1128",
+    "how": "t",
+    "term": "sglt2 inhibitor"
+   },
+   {
     "id": "paper-2026-1030",
     "how": "t",
     "term": "sglt2 inhibitor"
@@ -437,11 +442,6 @@ window.MEDKOS_RELATED = {
    },
    {
     "id": "paper-2026-0595",
-    "how": "t",
-    "term": "sglt2 inhibitor"
-   },
-   {
-    "id": "paper-2026-0214",
     "how": "t",
     "term": "sglt2 inhibitor"
    }
@@ -1133,14 +1133,6 @@ window.MEDKOS_RELATED = {
    "d": "2026-08-14",
    "c": [
     "cn.ent.adult-neck-mass.malignancy-workup"
-   ]
-  },
-  "paper-2026-0214": {
-   "t": "Discordance between symptomatic, echocardiographic and renal trajectories after SGLT2 inhibitor initiation in heart failure: a landmark analysis of the prospective CaRD registry",
-   "j": "Acta clinica Belgica",
-   "d": "2026-08-15",
-   "c": [
-    "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism"
    ]
   },
   "paper-2026-0221": {
@@ -2056,6 +2048,14 @@ window.MEDKOS_RELATED = {
    "d": "2026-12-19",
    "c": [
     "cn.gi.nausea-vomiting.antiemetic-by-pathway"
+   ]
+  },
+  "paper-2026-1128": {
+   "t": "Perioperative discontinuation of SGLT2 inhibitors and cardiac complications after noncardiac surgery: addressing causal uncertainty. Br J Anaesth 2026; 137: 440-9",
+   "j": "British journal of anaesthesia",
+   "d": "2026-12-24",
+   "c": [
+    "cn.endo.sglt2-inhibitor.euglycemic-dka-mechanism"
    ]
   }
  },
