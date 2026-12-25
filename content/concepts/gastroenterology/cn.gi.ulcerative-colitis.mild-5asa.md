@@ -4,8 +4,8 @@ type: concept
 topic: Gastroenterology
 see_also: [General Surgery]
 date: 2026-12-23
-updated: 2026-12-24
-version: 1
+updated: 2026-12-26
+version: 2
 outline: h326
 roots: [cn.immuno.cytokine-cascade.nf-kb-tnf-blockade]
 confidence: medium
@@ -145,18 +145,29 @@ sources:
     verified: citation
 kr_diffs: [diff.gi.ibd.uc-5asa-induction-dose, diff.gi.ibd.asuc-definition, diff.gi.ibd.asuc-iv-steroid-dose, diff.gi.ibd.asuc-rescue]
 kr_diffs_skip: [diff.gi.ibd.itb-vs-cd-empiric-antitb, diff.gi.ibd.tb-screening-before-advanced-therapy, diff.gi.ibd.hbv-hcv-hiv-screening, diff.gi.ibd.asuc-intensified-infliximab, diff.gi.ibd.cd-early-advanced-therapy, diff.gi.ibd.cd-biologic-immunomodulator-combination, diff.gi.ibd.crc-surveillance-start, diff.gi.ibd.crc-surveillance-interval, diff.gi.ibd.psc-annual-surveillance, diff.gi.ibd.dysplasia-detection-technique]
-figures_wanted:
-- source: PMC_OA
-  shows: 활동성 궤양대장염의 대장내시경 — 끊김 없는 점막 발적과 혈관 무늬 소실
-  at: 가르는 소견 — 중증도를 세는 네 가지
-  query: '"ulcerative colitis" AND colonoscopy AND "case report" AND (erythema OR "vascular pattern")'
-  caption_terms:
-  - ulcerative colitis
-  - vascular
-  modality: ENDOSCOPY
 figures_rejected:
 - asset: PMC-PMC13787591_Figure7
   reason: 내시경 사진이 아니라 카로테그라스트·스테로이드 작용 기전 모식도 — 요청한 점막 소견이 없다
+figures:
+- id: f1
+  file: docs/assets/figures/pmc-pmc13563182_figure1-35-0-815-614.jpg
+  kind: photo
+  at: 가르는 소견 — 중증도를 세는 네 가지
+  shows: 활동기 궤양대장염의 대장내시경 — 전반적인 점막 발적 · 부종과 혈관 무늬 소실, 노란 삼출물
+  look_for:
+  - 점막 전체가 붉고, 정상이면 비쳐 보일 가는 혈관이 보이지 않는다
+  - 주름과 벽에 노란 삼출물이 붙어 있다
+  label: '「Colonoscopic findings. Endoscopic evaluation of the colon during the acute flare of ulcerative colitis. (A) Diffuse mucosal erythema, edema, and loss of vascular pattern with adherent yellow exudates. (B) Continuous inflammation with friability and superficial ulcerations consistent with active colitis.」 — A disappearing diabetes: extreme and reversible hyperglycemia during an ulcerative colitis flare'
+  label_basis: published_figure
+  reference: 동료 심사 논문의 그림 설명(저자가 그 소견이라고 쓴 그림)
+  paper: 'A disappearing diabetes: extreme and reversible hyperglycemia during an ulcerative colitis flare. JCEM Case Reports'
+  doi: 10.1210/jcemcr/luag235
+  credit: 'A disappearing diabetes: extreme and reversible hyperglycemia during an ulcerative colitis flare. JCEM Case Rep. 2026 Sep 11;4(10):luag235. doi: 10.1210/jcemcr/luag235 (CC BY) — Figure 1'
+  license: CC BY
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13563182/
+  asset: PMC-PMC13563182_Figure1
+  privacy_check: 대장 안쪽 점막만 보임 — 얼굴·문신·이름·병원 표지 없음(패널 A)
+  crop: 35,0,815,614
 ---
 
 ## 판단 — 왜 약한 약이 먼저인가

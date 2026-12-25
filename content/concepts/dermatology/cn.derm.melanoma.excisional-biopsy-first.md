@@ -3,8 +3,8 @@ id: cn.derm.melanoma.excisional-biopsy-first
 type: concept
 topic: Dermatology
 date: 2026-12-22
-updated: 2026-12-22
-version: 2
+updated: 2026-12-26
+version: 3
 outline: h56           # 기본틀 슬롯 「Approach to the Patient with a Skin Disorder」(해리슨 22판 59장 — 흑색종 모양 · 피부 생검). 치료 근거는 81장
 roots_none: "생검 방법 · 절제 폭 · 감시림프절 기준은 병리 두께와 지침 수치로 정하는 판단이다 — 피부층과 종양 침윤 깊이를 다루는 기초 정리본이 아직 없다"
 confidence: medium
@@ -237,14 +237,6 @@ variants:
     answer: "D"
     explanation: "원칙은 전체 절제생검이지만, 크거나 얼굴처럼 전체를 떼기 어려운 곳은 가장 솟았거나 가장 어두운 부분을 포함한 부분 생검이 허용된다 [[harrison-22: 81장 p.600]]. 솟은 곳이 가장 깊이 파고들었을 가능성이 크다. 옅은 가장자리를 얕게 뜨면 침윤을 놓친다. 확진 전에 광범위 절제와 재건을 하면 두께에 맞는 폭을 정할 수 없고, 감시림프절 생검은 두께를 안 다음의 일이다."
     kind: application
-figures_wanted:
-  - source: PMC_OA
-    shows: "발바닥 말단 흑색종 피부확대경 — 피부 능선을 따르는 평행 색소"
-    query: '"acral melanoma" AND dermoscopy AND "parallel ridge pattern"'
-    caption_terms:
-      - parallel ridge
-    modality: DERMOSCOPY
-    at: "판단 — 확진과 두께를 한 번에 얻는다"
 figures_rejected:
 - asset: PMC-PMC13342755_FIGURE2
   reason: 피부확대경 패널이 189픽셀 높이라 인쇄 기준(250픽셀)에 못 미친다 — 소견은 맞지만 해상도 부족
@@ -252,6 +244,26 @@ figures_rejected:
   reason: 소견은 맞지만 피부확대경 패널(B)이 약 345×235픽셀이라 인쇄 기준(짧은 변 250픽셀)에 못 미친다
 - asset: PMC-PMC7818404_FIGURE1
   reason: 소견은 맞지만 평행 능선 확대 패널(b′)이 약 253×172픽셀이라 인쇄 기준(짧은 변 250픽셀)에 못 미친다
+figures:
+- id: f1
+  file: docs/assets/figures/pmc-pmc7866093_figure3-431-12-755-349.jpg
+  kind: dermoscopy
+  at: 판단 — 확진과 두께를 한 번에 얻는다
+  shows: 발바닥 흑색종의 피부확대경 — 평행 능선 무늬와 구조 없는 짙은 갈색 · 검은 부분
+  look_for:
+  - 아래와 오른쪽 가장자리에서 갈색 줄이 나란히 뻗는다
+  - 가운데는 무늬 없이 짙은 갈색과 검은색으로 덮였다
+  label: '「Plantar melanoma. Clinical presentation (a) reveals a black irregular macule. Dermoscopy (b) shows a parallel ridge pattern and structureless dark brown and black areas.」 — Cutaneous and Mucosal Melanomas of Uncommon Sites: Where Do We Stand Now?'
+  label_basis: published_figure
+  reference: 동료 심사 논문의 그림 설명(저자가 그 소견이라고 쓴 그림)
+  paper: 'Cutaneous and Mucosal Melanomas of Uncommon Sites: Where Do We Stand Now?. Journal of Clinical Medicine'
+  doi: 10.3390/jcm10030478
+  credit: 'Cutaneous and Mucosal Melanomas of Uncommon Sites: Where Do We Stand Now?. J Clin Med. 2021 Jan 28;10(3):478. doi: 10.3390/jcm10030478 (CC BY) — Figure 3'
+  license: CC BY
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7866093/
+  asset: PMC-PMC7866093_Figure3
+  privacy_check: 발바닥 병변 확대 패널만 — 얼굴·문신·이름·병원 표지 없음
+  crop: 431,12,755,349
 ---
 
 ## 판단 — 확진과 두께를 한 번에 얻는다

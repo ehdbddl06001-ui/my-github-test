@@ -4,8 +4,8 @@ type: concept
 topic: Cardiology
 see_also: [cn.em.trauma-primary-survey.next-priority-intervention, cn.neph.uremic-pericarditis.urgent-dialysis, cn.em.shock.type-differentiation-first-step]
 date: 2026-12-22
-updated: 2026-12-22
-version: 2
+updated: 2026-12-26
+version: 3
 outline: h270
 roots: [cn.physio.right-ventricle.afterload-interdependence]
 confidence: medium
@@ -219,14 +219,6 @@ variants:
     answer: "B"
     explanation: "천자로도 3주 만에 다시 눌린 악성 삼출이다. 심낭액이 흉막강이나 복강으로 빠지게 심장막 창을 만들면 재발을 막을 수 있다 [[harrison-22: 283장 p.2087]]. 전신 상태가 좋아 수술을 견딜 만하다. 말기라면 며칠 배액하면서 경화제를 넣는 방법을 고려한다. 소염제와 스테로이드는 염증이 아닌 암의 삼출을 막지 못하고, 이뇨제는 전부하를 줄여 위험하다. 증상을 기다리는 것은 쇼크를 기다리는 것과 같다."
     kind: application
-figures_wanted:
-  - source: PMC_OA
-    shows: "심장눌림증 심초음파 — 심장 둘레의 많은 심낭액과 눌린 우심실"
-    query: '"cardiac tamponade" AND echocardiography AND "pericardial effusion" AND "case report"'
-    caption_terms:
-      - pericardial effusion
-    modality: ULTRASOUND
-    at: "판단 — 막힌 것은 충만이라, 빼는 것이 치료다"
 figures_rejected:
 - asset: PMC-PMC13844193_Figure1
   reason: 그림 설명이 심낭액이 아니라 흉수라고 말한다(심낭액처럼 보이는 함정 증례) — 요청한 심장눌림증 소견이 아니다
@@ -234,6 +226,24 @@ figures_rejected:
   reason: 심초음파가 아니라 12유도 심전도(전기 교대맥) — 요청한 심낭액·눌린 우심실이 보이지 않는다
 - asset: PMC-PMC13740473_FIGURE1
   reason: 심초음파가 아니라 흉부 CT다 — 심낭액은 보이지만 요청한 눌린 우심실 소견이 그림 설명에 없다
+figures:
+- id: f1
+  file: docs/assets/figures/pmc-pmc13752415_figure2.jpg
+  kind: ultrasound
+  at: 판단 — 막힌 것은 충만이라, 빼는 것이 치료다
+  shows: 경흉부 심초음파 — 심장 둘레를 빙 두른 많은 심낭액
+  look_for:
+  - 노란 화살표가 가리키는 검은(무에코) 띠가 심장 앞쪽과 뒤쪽을 모두 두른다
+  label: '「Transthoracic echocardiography showing a large circumferential pericardial effusion.」 — T-lymphoblastic Leukemia/lymphoma presenting as pericardial tamponade: a case report and literature review'
+  label_basis: published_figure
+  reference: 동료 심사 논문의 그림 설명(저자가 그 소견이라고 쓴 그림)
+  paper: 'T-lymphoblastic Leukemia/lymphoma presenting as pericardial tamponade: a case report and literature review. Oxford Medical Case Reports'
+  doi: 10.1093/omcr/omag065
+  credit: 'T-lymphoblastic Leukemia/lymphoma presenting as pericardial tamponade: a case report and literature review. Oxf Med Case Reports. 2026 Nov 2;2026(11):omag065. doi: 10.1093/omcr/omag065 (CC BY) — Figure 2'
+  license: CC BY
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13752415/
+  asset: PMC-PMC13752415_Figure2
+  privacy_check: 초음파 화면에 이름·등록번호·병원 표지 없음(깊이 눈금과 심전도 선만)
 ---
 
 ## 판단 — 막힌 것은 충만이라, 빼는 것이 치료다
