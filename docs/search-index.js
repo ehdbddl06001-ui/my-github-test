@@ -1,15 +1,15 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-12-25",
+ "generated": "2026-12-26",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5285,
+  "total": 5288,
   "byType": {
+   "imaging": 1144,
    "paper": 1125,
    "kmle": 2208,
-   "imaging": 1141,
    "concept": 333,
    "usmle": 372,
    "structbio": 11,
@@ -23,7 +23,7 @@ window.MEDKOS_INDEX = {
    "Nephrology": 309,
    "Infectious Disease": 282,
    "Pediatrics": 279,
-   "순환기": 231,
+   "순환기": 234,
    "Obstetrics & Gynecology": 202,
    "Neurology": 176,
    "Pathology": 175,
@@ -92,13 +92,76 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
+   "high": 3657,
    "medium": 1627,
-   "high": 3654,
    "low": 4
   },
   "tagCount": 5880
  },
  "docs": [
+  {
+   "id": "imaging-2026-1145",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-26",
+   "hash": "2928f93e",
+   "topic": "순환기",
+   "subtopic": "ECG reading — a woman with spells of unresponsiveness",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261225T201507Z_일일심전도_2026-12-26_3units_3q_0df41961",
+   "confidence": "high",
+   "date": "2026-12-26",
+   "path": "content/imaging/2026/imaging-2026-1145.md",
+   "snippet": "A 53 year old woman is brought to the emergency department because of repeated fainting. During the past 6 weeks she has had 14 episodes, several of them on the same day, each lasting 5 to 20 minutes. She has not been injured, bitten her to",
+   "text": "순환기 ECG reading — a woman with spells of unresponsiveness opendata usmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261225T201507Z_일일심전도_2026-12-26_3units_3q_0df41961 A 53 year old woman is brought to the emergency department because of repeated fainting. During the past 6 weeks she has had 14 episodes, several of them on the same day, each lasting 5 to 20 minutes. She has not been injured, bitten her tongue, or lost urine. She takes no medications, and there is no family history of sudden death. In the examination room she slumps back on the stretcher and stops responding. Her eyes are closed, and she resists attempts to open them. Her skin is warm and dry, and there are no abnormal movements. While she is unresponsive, blood pressure is 126/78 mm Hg, oxygen saturation is 99% on room air, and fingerstick glucose concentration is 94 mg/dL. A 12 lead ECG recorded during the same episode is shown. She becomes alert after 7 minutes and is not confused. Which of the following is the most likely diagnosis? A. Psychogenic pseudosyncope B. Vasovagal syncope C. Paroxysmal complete heart block D. Paroxysmal ventricular tachycardia E. Orthostatic hypotension"
+  },
+  {
+   "id": "imaging-2026-1144",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-26",
+   "hash": "47a13521",
+   "topic": "순환기",
+   "subtopic": "심전도와 처치 — 가슴 통증이 멎은 뒤 온 고령 남성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261225T201507Z_일일심전도_2026-12-26_3units_3q_0df41961",
+   "confidence": "high",
+   "date": "2026-12-26",
+   "path": "content/imaging/2026/imaging-2026-1144.md",
+   "snippet": "88세 남자가 가슴이 답답해 응급실에 왔다. 2시간 전 텔레비전을 보다가 앞가슴이 눌리는 느낌이 15분쯤 이어지다 저절로 멎었고 지금은 불편이 없다. 고혈압이 있고 심장 검사를 받은 적은 없어 비교할 심전도가 없다. 구급차에서 아스피린을 씹어 먹었다. 체온 36.5 ℃, 혈압 138/76 mmHg, 호흡 16회/분, 산소포화도 96 % 이다. 의식은 또렷하고 손발은 따뜻하다. 목정맥은 늘어나지 않았고 폐음은 깨끗하며 심잡음은 ",
+   "text": "순환기 심전도와 처치 — 가슴 통증이 멎은 뒤 온 고령 남성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261225T201507Z_일일심전도_2026-12-26_3units_3q_0df41961 88세 남자가 가슴이 답답해 응급실에 왔다. 2시간 전 텔레비전을 보다가 앞가슴이 눌리는 느낌이 15분쯤 이어지다 저절로 멎었고 지금은 불편이 없다. 고혈압이 있고 심장 검사를 받은 적은 없어 비교할 심전도가 없다. 구급차에서 아스피린을 씹어 먹었다. 체온 36.5 ℃, 혈압 138/76 mmHg, 호흡 16회/분, 산소포화도 96 % 이다. 의식은 또렷하고 손발은 따뜻하다. 목정맥은 늘어나지 않았고 폐음은 깨끗하며 심잡음은 없다. 도착 직후 잰 고감도 트로포닌은 참고범위 안이고 크레아티닌은 1.1 mg/dL 이다. 12유도 심전도는 그림과 같다. 가장 적절한 처치는? A. 임시 심박동기 삽입 B. 운동부하 심전도 C. 고감도 트로포닌 반복 측정 D. 응급 관상동맥조영술 E. 정맥 혈전용해제"
+  },
+  {
+   "id": "imaging-2026-1143",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-26",
+   "hash": "711f2254",
+   "topic": "순환기",
+   "subtopic": "심전도 판독 — 맥이 건너뛴다는 고령 남성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261225T201507Z_일일심전도_2026-12-26_3units_3q_0df41961",
+   "confidence": "high",
+   "date": "2026-12-26",
+   "path": "content/imaging/2026/imaging-2026-1143.md",
+   "snippet": "74세 남자가 한 달 전부터 가슴이 한 번씩 덜컥하고 맥이 건너뛴다며 왔다. 가만히 누워 있을 때 더 잘 느끼고, 집 앞 언덕을 오르는 데는 지장이 없다. 가슴 통증, 숨찬 증상, 실신은 없다. 고혈압으로 로사르탄을 먹고 있다. 체온 36.4 ℃, 혈압 132/78 mmHg, 호흡 16회/분, 산소포화도 97 % 이다. 맥은 불규칙하고 목정맥은 늘어나지 않았으며 심잡음은 없다. 칼륨 4.2 mEq/L, 마그네슘 2.0 mg/d",
+   "text": "순환기 심전도 판독 — 맥이 건너뛴다는 고령 남성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261225T201507Z_일일심전도_2026-12-26_3units_3q_0df41961 74세 남자가 한 달 전부터 가슴이 한 번씩 덜컥하고 맥이 건너뛴다며 왔다. 가만히 누워 있을 때 더 잘 느끼고, 집 앞 언덕을 오르는 데는 지장이 없다. 가슴 통증, 숨찬 증상, 실신은 없다. 고혈압으로 로사르탄을 먹고 있다. 체온 36.4 ℃, 혈압 132/78 mmHg, 호흡 16회/분, 산소포화도 97 % 이다. 맥은 불규칙하고 목정맥은 늘어나지 않았으며 심잡음은 없다. 칼륨 4.2 mEq/L, 마그네슘 2.0 mg/dL 이고 갑상선 기능은 정상이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 방실접합부 조기수축 B. 심실조기수축 C. 심방조기수축 D. 심방세동 E. 2도 방실차단 모비츠 1형"
+  },
   {
    "id": "paper-2026-1125",
    "type": "paper",
