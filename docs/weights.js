@@ -27,7 +27,7 @@ window.MEDKOS_WEIGHTS = {
   "Otorhinolaryngology": 0.86,
   "Hematology": 0.86,
   "Obstetrics & Gynecology": 0.68,
-  "Preventive Medicine": 0.56
+  "Preventive Medicine": 0.57
  },
  "targets": {
   "치료": 1.16,
@@ -41,8 +41,8 @@ window.MEDKOS_WEIGHTS = {
  },
  "source": "2026 2차 임상의학종합평가 (2026-11-27)",
  "live": {
-  "asof": "2026-12-26",
-  "exam_factor": 0.715,
+  "asof": "2026-12-27",
+  "exam_factor": 0.707,
   "medkos_first_attempts": 180,
   "medkos_wrong": 101
  },

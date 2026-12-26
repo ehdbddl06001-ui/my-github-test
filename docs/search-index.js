@@ -1,13 +1,13 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-12-26",
+ "generated": "2026-12-27",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5294,
+  "total": 5297,
   "byType": {
-   "imaging": 1144,
+   "imaging": 1147,
    "concept": 334,
    "paper": 1130,
    "kmle": 2208,
@@ -23,7 +23,7 @@ window.MEDKOS_INDEX = {
    "Nephrology": 310,
    "Infectious Disease": 283,
    "Pediatrics": 279,
-   "순환기": 234,
+   "순환기": 237,
    "Obstetrics & Gynecology": 202,
    "Neurology": 177,
    "Pathology": 176,
@@ -92,13 +92,76 @@ window.MEDKOS_INDEX = {
    "Urology": 1
   },
   "byConfidence": {
-   "high": 3657,
+   "high": 3660,
    "medium": 1633,
    "low": 4
   },
   "tagCount": 5880
  },
  "docs": [
+  {
+   "id": "imaging-2026-1148",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-27",
+   "hash": "91450120",
+   "topic": "순환기",
+   "subtopic": "ECG reading — a man with progressive exertional dyspnea",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261226T201552Z_일일심전도_2026-12-27_3units_3q_dc2bd22a",
+   "confidence": "high",
+   "date": "2026-12-27",
+   "path": "content/imaging/2026/imaging-2026-1148.md",
+   "snippet": "A 69 year old man comes to the physician because of a 5 month history of progressive shortness of breath with exertion. He has also noticed skipped beats for more than 1 year. He has had no chest pain or syncope. He does not drink alcohol a",
+   "text": "순환기 ECG reading — a man with progressive exertional dyspnea opendata usmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261226T201552Z_일일심전도_2026-12-27_3units_3q_dc2bd22a A 69 year old man comes to the physician because of a 5 month history of progressive shortness of breath with exertion. He has also noticed skipped beats for more than 1 year. He has had no chest pain or syncope. He does not drink alcohol and takes no medications, and there is no family history of heart disease. Blood pressure is 124/76 mm Hg, and respirations are 16/min. Beats occur in pairs on auscultation, and there are no murmurs. Thyroid stimulating hormone, ferritin, and electrolyte concentrations are normal. Echocardiography shows a mildly dilated left ventricle with global hypokinesis and an ejection fraction of 38%; it was 60% 3 years ago. Coronary angiography shows no obstructive disease, and cardiac MRI shows normal wall thickness and no late gadolinium enhancement. A 12 lead ECG is shown; the same rhythm was present during most of a 24 hour recording. Which of the following is the most likely cause of the left ventricular dysfunction? A. Left bundle branch block B. Cardiac sarcoidosis C. Frequent premature ventricular complexes D. Persistent atrial fibrillation E. Transthyretin cardiac amyloidosis"
+  },
+  {
+   "id": "imaging-2026-1147",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-27",
+   "hash": "36f24357",
+   "topic": "순환기",
+   "subtopic": "심전도와 처치 — 검진에서 혈압이 높았던 여성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261226T201552Z_일일심전도_2026-12-27_3units_3q_dc2bd22a",
+   "confidence": "high",
+   "date": "2026-12-27",
+   "path": "content/imaging/2026/imaging-2026-1147.md",
+   "snippet": "44세 여자가 건강검진에서 혈압이 높다고 들어 왔다. 불편한 증상은 없다. 3주 간격으로 두 번 잰 진료실 혈압은 148/92, 146/94 mmHg 이고, 일주일 동안 아침저녁으로 잰 가정혈압 평균은 141/89 mmHg 이다. 담배와 술은 하지 않고 먹는 약은 없으며, 난관결찰술을 받았다. 체질량지수는 22.4 kg/m² 이다. 맥박 74회/분이고 두 팔의 혈압 차이는 없다. 심잡음과 복부 잡음은 없고 안저는 정상이다. 공",
+   "text": "순환기 심전도와 처치 — 검진에서 혈압이 높았던 여성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261226T201552Z_일일심전도_2026-12-27_3units_3q_dc2bd22a 44세 여자가 건강검진에서 혈압이 높다고 들어 왔다. 불편한 증상은 없다. 3주 간격으로 두 번 잰 진료실 혈압은 148/92, 146/94 mmHg 이고, 일주일 동안 아침저녁으로 잰 가정혈압 평균은 141/89 mmHg 이다. 담배와 술은 하지 않고 먹는 약은 없으며, 난관결찰술을 받았다. 체질량지수는 22.4 kg/m² 이다. 맥박 74회/분이고 두 팔의 혈압 차이는 없다. 심잡음과 복부 잡음은 없고 안저는 정상이다. 공복 혈당 92 mg/dL, 저밀도지단백 콜레스테롤 104 mg/dL, 크레아티닌 0.7 mg/dL, 칼륨 4.2 mEq/L 이고 소변 알부민은 정상이다. 12유도 심전도는 그림과 같다. 가장 적절한 처치는? A. 항고혈압제와 생활요법 B. 생활요법만 3개월 C. 24시간 활동혈압 측정 D. 혈장 메타네프린 측정 E. 1년 뒤 혈압 재검"
+  },
+  {
+   "id": "imaging-2026-1146",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2026-12-27",
+   "hash": "e568fc03",
+   "topic": "순환기",
+   "subtopic": "심전도 판독 — 쉴 때 가슴이 조이는 고령 남성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20261226T201552Z_일일심전도_2026-12-27_3units_3q_dc2bd22a",
+   "confidence": "high",
+   "date": "2026-12-27",
+   "path": "content/imaging/2026/imaging-2026-1146.md",
+   "snippet": "83세 남자가 1시간 전부터 쉬는 중에 앞가슴이 조여 응급실에 왔다. 통증은 왼쪽 턱으로 퍼지고 식은땀이 난다. 자세나 숨쉬기에 따라 달라지지 않는다. 지난 2주 동안 집 앞 계단을 오를 때도 비슷한 통증이 있었고, 쉬면 5분 안에 멎었다. 당뇨병으로 메트포르민을 먹고 있으며 다른 약은 먹지 않는다. 체온 36.6 ℃, 혈압 146/82 mmHg, 호흡 18회/분, 산소포화도 96 % 이다. 심잡음과 마찰음은 없고 폐음은 깨끗",
+   "text": "순환기 심전도 판독 — 쉴 때 가슴이 조이는 고령 남성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261226T201552Z_일일심전도_2026-12-27_3units_3q_dc2bd22a 83세 남자가 1시간 전부터 쉬는 중에 앞가슴이 조여 응급실에 왔다. 통증은 왼쪽 턱으로 퍼지고 식은땀이 난다. 자세나 숨쉬기에 따라 달라지지 않는다. 지난 2주 동안 집 앞 계단을 오를 때도 비슷한 통증이 있었고, 쉬면 5분 안에 멎었다. 당뇨병으로 메트포르민을 먹고 있으며 다른 약은 먹지 않는다. 체온 36.6 ℃, 혈압 146/82 mmHg, 호흡 18회/분, 산소포화도 96 % 이다. 심잡음과 마찰음은 없고 폐음은 깨끗하다. 칼륨 4.3 mEq/L, 혈색소 13.4 g/dL 이다. 통증이 있을 때 찍은 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 저칼륨혈증 B. 심내막하 허혈 C. 급성 후벽 심근경색 D. 급성 심낭염 E. 조기재분극"
+  },
   {
    "id": "imaging-2026-1145",
    "type": "imaging",
