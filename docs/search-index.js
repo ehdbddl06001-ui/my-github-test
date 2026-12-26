@@ -5,12 +5,12 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5299,
+  "total": 5300,
   "byType": {
    "reasoning": 5,
    "imaging": 1147,
    "concept": 335,
-   "paper": 1130,
+   "paper": 1131,
    "kmle": 2208,
    "usmle": 372,
    "structbio": 11,
@@ -19,7 +19,7 @@ window.MEDKOS_INDEX = {
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 416,
+   "Cardiology": 417,
    "Nephrology": 310,
    "Infectious Disease": 283,
    "Pediatrics": 279,
@@ -92,7 +92,7 @@ window.MEDKOS_INDEX = {
    "Medical Imaging Uncertainty": 1
   },
   "byConfidence": {
-   "medium": 1635,
+   "medium": 1636,
    "high": 3660,
    "low": 4
   },
@@ -202,6 +202,25 @@ window.MEDKOS_INDEX = {
    "path": "content/concepts/urology/cn.uro.late-onset-hypogonadism.testosterone-replacement-decision.md",
    "snippet": "판단 — 왜 약보다 재검이 먼저인가 성욕 감소와 피로는 정상 노화와 구별하기 어렵다. 그래서 증상만으로도, 수치만으로도 결핍이라 하지 않는다 [[harrison 22: 403장 p.3118]]. 수치는 박동성 · 하루 주기 · 계절에 따라 흔들린다. 급성 질환이 지난 뒤, 이른 아침 공복에 잰다 [[harrison 22: 403장 p.3108]]. 보충의 이득은 수치가 정상 하한보다 낮고 증상이 하나 이상 있는 남성에서만 입증",
    "text": "Urology 남성 저테스토스테론 — 증상과 반복 검사가 먼저다 남성 성선저하증(male hypogonadism)과 나이에 따른 테스토스테론 감소 판단 — 왜 약보다 재검이 먼저인가 성욕 감소와 피로는 정상 노화와 구별하기 어렵다. 그래서 증상만으로도, 수치만으로도 결핍이라 하지 않는다 [[harrison 22: 403장 p.3118]]. 수치는 박동성 · 하루 주기 · 계절에 따라 흔들린다. 급성 질환이 지난 뒤, 이른 아침 공복에 잰다 [[harrison 22: 403장 p.3108]]. 보충의 이득은 수치가 정상 하한보다 낮고 증상이 하나 이상 있는 남성에서만 입증되었다 [[harrison 22: 403장 p.3119]]. 65세가 넘으면 수치가 낮다고 모두 치료하지 않는다. 증상의 부담과 위험을 견주어 환자와 함께 정한다 [[harrison 22: 411장 p.3171]]. 기전 — 나이가 들면 축의 모든 층이 약해진다 테스토스테론은 20대부터 천천히 줄고, 비만과 만성 질환이 있으면 더 빨리 준다 [[harrison 22: 403장 p.3117]]. GnRH 박동이 약해지고 고환의 LH 반응도 떨어진다. 나이가 들며 LH 가 서서히 오르는 것은 고환 기능 저하가 주된 원인임을 시사한다. SHBG 는 나이가 들수록 높아져 유리 테스토스테론이 총량보다 더 많이 준다 [[harrison 22: 411장 p.3169]]. 밖에서 넣은 안드로겐은 LH 와 FSH 를 눌러 고환의 테스토스테론 생산과 정자 형성을 함께 억제한다. 단백동화 스테로이드를 오래 쓴 남성이 약을 끊은 뒤 성선저하증을 겪는 이유다 [[harrison 22: 411장 p.3173]]. 가르는 소견 — LH 가 병변의 층을 정한다 결핍을 확인한 다음에 LH 를 해석한다. 원인과 다음 검사는 표에서 갈린다. FSH 만 오르면 세정관 손상을 시사한다 [[harrison 22: 403장 p.3107]]. 진찰에서는 고환 부피, 여성형 유방, 털 분포를 본다. 정상 고환 부피는 12–25 mL 이고 클라인펠터 증후군은 1–2 mL 로 매우 작다 [[harrison 22: 403장 p.3107]]. 선택 — 보충을 시작해도 되는가 목표는 증상 호전과 정상 중간 범위의 수치다 [[harrison 22: 403장 p.3121]]. 성욕, 기분과 활력, 원인 모를 빈혈, 골밀도가 좋아진다. 인지 저하가 없는 고령 남성의 인지 기능은 좋아지지 않는다 [[harrison 22: 411장 p.3170]]. 가장 흔한 이상 반응은 적혈구증가증이다. 정맥혈전색전증과 심방세동도 늘었다 [[harrison 22: 411장 p.3171]]. TRAVERSE 시험에서 주요 심혈관 사건은 위약과 비슷했다. 하부요로증상도 나빠지지 않았다 [[harrison 22: 411장 p.3171]]. 시작 3~6개월 뒤, 그 뒤로는 해마다 증상 · 테스토스테론 · 적혈구용적률을 본다. 55세 이상은 시작 전과 3~6개월에 직장수지검사와 PSA 도 확인한다 [[harrison 22: 403장 p.3122]]. 권고와 예외 당뇨병이나 당뇨병 전단계의 혈당을 낮출 목적만으로 쓰지 않는다 [[harrison 22: 411장 p.3170]]. 간독성 때문에 17α 알킬화 경구 안드로겐은 보충에 쓰지 않는다 [[harrison 22: 403장 p.3119]]. 젤은 배우자나 아이에게 묻어 옮겨질 수 있다. 손을 씻고 바른 곳을 옷으로 덮는다 [[harrison 22: 403장 p.3121]]. 시험 쟁점 — 충돌·맥락·새 근거 Z1 충돌 · 다시 재는 경계 구간 — 시험 기준: 200–400 ng/dL 이면 총 테스토스테론을 다시 재고 유리 테스토스테론을 함께 잰다 [[harrison 22: 403장 p.3118]] / 다른 기준: 같은 쪽의 그림 403 8 은 경계를 200–350 ng/dL 로 둔다 [[harrison 22: 403장 p.3118]] / 왜 다른가: 해리슨이 본문과 그림의 차이를 설명하지 않는다 / 시험에서는: KMLE · USMLE 모두 한 번 낮은 값이면 아침 공복 재검이 답이라 경계값 차이로 답이 갈리지 않는다. Z2 맥락 · 전립선암을 앓은 남성 — 시험 기준: 전립선암은 테스토스테론의 금기다 [[harrison 22: 403장 p.3121]] / 다른 기준: 장기에 국한된 암(pT2, 글리슨 6 또는 3+4, 수술 전 PSA < 10 ng/mL)으로 근치 전립선절제를 받고 2년 넘게 PSA 가 검출되지 않으면 개별로 고려할 수 있다 [[harrison 22: 411장 p.3175]] / 왜 다른가: 전이암은 테스토스테론에 자라지만, 이 조건의 남성은 재발 위험이 매우 낮다 / 시험에서는: KMLE · USMLE 모두 치료하지 않았거나 전이된 전립선암이면 금기를 고른다."
+  },
+  {
+   "id": "paper-2026-1131",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-26",
+   "hash": "206412f7",
+   "topic": "Cardiology",
+   "subtopic": "24-hour holter-derived heart rate parameters and their associations with ischemic stroke and mortality in atrial fibrillation",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Current medical research and opinion",
+   "confidence": "medium",
+   "date": "2026-12-26",
+   "path": "content/papers/2026/2026-12-26_paper-2026-1131_24_hour_holter_derived_heart_rate_parameters_and_their_assoc.md",
+   "snippet": "Title 24 hour holter derived heart rate parameters and their associations with ischemic stroke and mortality in atrial fibrillation Authors Polat Fuat, Özoğuz Elif, Gökalp Özge Çebi, Özer Miray, Onuk Tolga Journal / DOI Current medical rese",
+   "text": "Cardiology 24-hour holter-derived heart rate parameters and their associations with ischemic stroke and mortality in atrial fibrillation scraped pubmed PubMed / Current medical research and opinion Title 24 hour holter derived heart rate parameters and their associations with ischemic stroke and mortality in atrial fibrillation Authors Polat Fuat, Özoğuz Elif, Gökalp Özge Çebi, Özer Miray, Onuk Tolga Journal / DOI Current medical research and opinion · DOI: 10.1080/03007995.2026.2783913 · PMID: 43242706 https://pubmed.ncbi.nlm.nih.gov/43242706/ Abstract BACKGROUND: The prognostic value of 24 hour Holter derived ventricular rate parameters in patients with atrial fibrillation (AF) remains unclear. METHODS: We retrospectively analyzed 945 patients with AF undergoing 24 hour Holter monitoring. Patients were categorized by mean heart rate (HR): <80, 80 110, and 110 bpm. Co primary outcomes were ischemic stroke/transient ischemic attack (TIA) and all cause mortality. Restricted cubic splines assessed nonlinear associations. Stroke was evaluated using multivariable logistic regression and mortality using Cox regression. Sensitivity analyses included extreme case bounds and E values. RESULTS: Stroke/TIA occurred in 70 patients (7.4%), with a U shaped distribution and the lowest incidence in the 80 110 bpm group (3.6% vs. 11.4% for HR <80 bpm; p<0.001). Restricted cubic splines demonstrated a nonlinear association (p=0.012), with minimum estimated risk at approximately 93 bpm. HR <80 bpm independently predicted stroke/TIA (adjusted OR 3.1, 95% CI 1.6 6.0; p=0.001), along with prior stroke/TIA, prolonged longest RR interval, and lower left ventricular ejection fraction. HR 110 bpm was not independently associated with stroke. The E value was 5.7. Among 847 patients with known vital status, 84 (9.9%) died. Although crude mortality showed a U shaped pattern (p=0.002), HR categories were not independently associated with mortality. The mortality contrast persisted under extreme case assumptions despite unavailable vital status in 98 patients. CONCLUSIONS: Mean HR <80 bpm was independently associated with stroke/TIA in AF, whereas mortality was primarily associated with comorbidity burden. These findings require cautious interpretation and prospective time to event validation. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
   },
   {
    "id": "imaging-2026-1145",

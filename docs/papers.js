@@ -2,6 +2,43 @@
 // 원본: content/papers/**/*.md  →  `python pipelines/export_papers_web.py`로 재생성
 window.PAPERS = [
  {
+  "id": "paper-2026-1131",
+  "topic": "Cardiology",
+  "subtopic": "",
+  "title": "24-hour holter-derived heart rate parameters and their associations with ischemic stroke and mortality in atrial fibrillation",
+  "authors": [
+   "Polat Fuat",
+   "Özoğuz Elif",
+   "Gökalp Özge Çebi",
+   "Özer Miray",
+   "Onuk Tolga"
+  ],
+  "journal": "Current medical research and opinion",
+  "doi": "10.1080/03007995.2026.2783913",
+  "pmid": "43242706",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43242706/",
+  "pubdate": "2026-12-26",
+  "date": "2026-12-26",
+  "tags": [
+   "scraped",
+   "pubmed"
+  ],
+  "confidence": "medium",
+  "landmark": false,
+  "citations": null,
+  "rcr": null,
+  "nihPercentile": null,
+  "abstract": "**BACKGROUND:** The prognostic value of 24-hour Holter-derived ventricular rate parameters in patients with atrial fibrillation (AF) remains unclear.\n\n**METHODS:** We retrospectively analyzed 945 patients with AF undergoing 24-hour Holter monitoring. Patients were categorized by mean heart rate (HR): <80, 80-110, and >110 bpm. Co-primary outcomes were ischemic stroke/transient ischemic attack (TIA) and all-cause mortality. Restricted cubic splines assessed nonlinear associations. Stroke was evaluated using multivariable logistic regression and mortality using Cox regression. Sensitivity analyses included extreme-case bounds and E-values.\n\n**RESULTS:** Stroke/TIA occurred in 70 patients (7.4%), with a U-shaped distribution and the lowest incidence in the 80-110 bpm group (3.6% vs. 11.4% for HR <80 bpm; p<0.001). Restricted cubic splines demonstrated a nonlinear association (p=0.012), with minimum estimated risk at approximately 93 bpm. HR <80 bpm independently predicted stroke/TIA (adjusted OR 3.1, 95% CI 1.6-6.0; p=0.001), along with prior stroke/TIA, prolonged longest RR interval, and lower left ventricular ejection fraction. HR >110 bpm was not independently associated with stroke. The E-value was 5.7. Among 847 patients with known vital status, 84 (9.9%) died. Although crude mortality showed a U-shaped pattern (p=0.002), HR categories were not independently associated with mortality. The mortality contrast persisted under extreme-case assumptions despite unavailable vital status in 98 patients.\n\n**CONCLUSIONS:** Mean HR <80 bpm was independently associated with stroke/TIA in AF, whereas mortality was primarily associated with comorbidity burden. These findings require cautious interpretation and prospective time-to-event validation.",
+  "studyType": "cohort",
+  "studyCue": "prospective",
+  "sampleCue": "945 patients",
+  "statCue": "HR <80",
+  "whyMustRead": "",
+  "summary": "",
+  "clinicalImpact": "",
+  "myIdeas": ""
+ },
+ {
   "id": "paper-2026-1130",
   "topic": "Structural Biology",
   "subtopic": "",
