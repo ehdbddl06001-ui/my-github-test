@@ -288,15 +288,15 @@ window.MEDKOS_LAZY_BUNDLES = {
 ["q/concepts-h-ortho.js","dd30ae3ad7",32920],
 ["q/concepts-h-ent.js","96729ace6b",7761],
 ["q/concepts-h-path.js","6dd479a4f6",19798],
-["q/concepts-h-peds.js","36ee197d83",28520],
-["q/concepts-h-pharm.js","2f7607390b",20487],
+["q/concepts-h-peds.js","55069158d8",28520],
+["q/concepts-h-pharm.js","0522099f8a",20554],
 ["q/concepts-h-physio.js","7dbe27a591",27872],
 ["q/concepts-h-law.js","10c122aee1",6559],
 ["q/concepts-h-prev.js","0f984be1aa",15544],
 ["q/concepts-h-psy.js","b99c2352f4",15672],
-["q/concepts-h-pulm.js","a0142efbbb",26564],
+["q/concepts-h-pulm.js","41bf15f7b6",26564],
 ["q/concepts-h-rheum.js","35bf18d422",48491],
-["q/concepts-h-uro.js","2273f01a2a",2412]
+["q/concepts-h-uro.js","e5e2d12e5f",4314]
 ],"body":{
 "concepts/allergy_anaphylaxis":["q/concepts-b-allergy_anaphylaxis.js","b207545099",24255],
 "concepts/allergy_x-linked-agammaglobulinemia":["q/concepts-b-allergy_x-linked-agammaglobulinemia.js","137cd4153f",22998],
@@ -475,7 +475,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 "concepts/obgyn_ectopic-pregnancy":["q/concepts-b-obgyn_ectopic-pregnancy.js","c0988e2824",27330],
 "concepts/obgyn_endometriosis":["q/concepts-b-obgyn_endometriosis.js","0244739052",25359],
 "concepts/obgyn_female-sexual-dysfunction":["q/concepts-b-obgyn_female-sexual-dysfunction.js","c61002ecd9",20010],
-"concepts/obgyn_functional-hypothalamic-amenorrhea":["q/concepts-b-obgyn_functional-hypothalamic-amenorrhea.js","0535e573f9",36516],
+"concepts/obgyn_functional-hypothalamic-amenorrhea":["q/concepts-b-obgyn_functional-hypothalamic-amenorrhea.js","ad2d58173d",36772],
 "concepts/obgyn_gestational-diabetes":["q/concepts-b-obgyn_gestational-diabetes.js","ee4fb9d154",40847],
 "concepts/obgyn_granulosa-cell-tumor":["q/concepts-b-obgyn_granulosa-cell-tumor.js","af0c840429",23423],
 "concepts/obgyn_hirsutism":["q/concepts-b-obgyn_hirsutism.js","43bb4fd487",48388],
@@ -485,7 +485,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 "concepts/obgyn_menopause":["q/concepts-b-obgyn_menopause.js","4bd6254677",20940],
 "concepts/obgyn_menstrual-cycle":["q/concepts-b-obgyn_menstrual-cycle.js","41b60529f2",18525],
 "concepts/obgyn_ovarian-germ-cell-tumor":["q/concepts-b-obgyn_ovarian-germ-cell-tumor.js","9751eb4fe8",22124],
-"concepts/obgyn_pcos-infertility":["q/concepts-b-obgyn_pcos-infertility.js","6471b1c261",35584],
+"concepts/obgyn_pcos-infertility":["q/concepts-b-obgyn_pcos-infertility.js","e577cb52f1",36016],
 "concepts/obgyn_postpartum-hemorrhage":["q/concepts-b-obgyn_postpartum-hemorrhage.js","8bf7dcb4d0",28421],
 "concepts/obgyn_postpartum-preeclampsia":["q/concepts-b-obgyn_postpartum-preeclampsia.js","643422dd3f",26881],
 "concepts/obgyn_preeclampsia":["q/concepts-b-obgyn_preeclampsia.js","84d5438b66",28120],
@@ -545,7 +545,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 "concepts/pharm_colchicine":["q/concepts-b-pharm_colchicine.js","1dbb83a63a",10358],
 "concepts/pharm_digoxin":["q/concepts-b-pharm_digoxin.js","9b36cd7e51",10250],
 "concepts/pharm_drug-distribution":["q/concepts-b-pharm_drug-distribution.js","5b6bf1f059",13981],
-"concepts/pharm_gonadal-axis-drugs":["q/concepts-b-pharm_gonadal-axis-drugs.js","b8b764eb56",14691],
+"concepts/pharm_gonadal-axis-drugs":["q/concepts-b-pharm_gonadal-axis-drugs.js","7f95309f4e",14875],
 "concepts/pharm_lithium":["q/concepts-b-pharm_lithium.js","72a5fc21ef",11555],
 "concepts/pharm_methanol-poisoning":["q/concepts-b-pharm_methanol-poisoning.js","d73a2ec911",27991],
 "concepts/pharm_nondihydropyridine-ccb":["q/concepts-b-pharm_nondihydropyridine-ccb.js","e522b04ba0",10215],
@@ -622,6 +622,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 "concepts/rheum_scleroderma-renal-crisis":["q/concepts-b-rheum_scleroderma-renal-crisis.js","64c2487957",21979],
 "concepts/rheum_sjogren":["q/concepts-b-rheum_sjogren.js","edf506ec6d",20293],
 "concepts/rheum_sle":["q/concepts-b-rheum_sle.js","68ece7b2b6",36741],
+"concepts/uro_late-onset-hypogonadism":["q/concepts-b-uro_late-onset-hypogonadism.js","6924c43985",24630],
 "concepts/uro_testis-histology":["q/concepts-b-uro_testis-histology.js","7a6f5cb351",28257]
 }}
 };

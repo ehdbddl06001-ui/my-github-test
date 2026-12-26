@@ -5,7 +5,7 @@ topic: Infectious Disease
 see_also: [Pulmonology, cn.gs.diverticular-abscess.percutaneous-drainage]   # 큰 농양은 약만으로 낫기 어려워 배농을 더한다(해리슨 132장 p.1036 · 339장 p.2581)
 roots: [cn.pharm.drug-distribution.barrier-site-penetration]
 date: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-27
 version: 1
 outline: h127   # 감염내과 책 「Lung Abscess」
 confidence: medium
@@ -140,6 +140,9 @@ figures_wanted:
   - abscess
   - air-fluid
   modality: CT
+figures_rejected:
+- asset: PMC-PMC13099133_Figure1
+  reason: 요청은 CT 인데 이 그림은 흉부 X선(PA)이다 — 절이 CT 소견으로 다음 처치를 정하는 자리라 맞지 않는다
 ---
 
 ## 판단 — 왜 약을 바꾸기 전에 사진인가

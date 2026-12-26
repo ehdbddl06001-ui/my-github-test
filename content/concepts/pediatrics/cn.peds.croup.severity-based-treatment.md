@@ -3,7 +3,7 @@ id: cn.peds.croup.severity-based-treatment
 type: concept
 topic: Pediatrics
 date: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-27
 version: 1
 outline: peds.respiratory       # 소아 호흡기 — 해리슨이 자세히 다루지 않는 자리(37 · 162 · 204장의 해당 문단만 대조)
 roots_none: "조용할 때의 천명과 함몰로 치료 세기를 고르는 목표다 — 상기도 저항이나 교감신경 작용제를 다루는 기초 정리본이 아직 없다"
@@ -266,6 +266,9 @@ figures_wanted:
       - steeple
     modality: XR
     at: "가르는 소견 — 후두개염, 세균성 기관염, 이물"
+figures_rejected:
+- asset: PMC-PMC13035185_Figure1
+  reason: 그림 설명이 크룹이 아니라 아나필락시스의 알레르기성 성문 아래 부종이라고 말한다 — 크룹의 라벨로 쓸 수 없다
 ---
 
 ## 판단 — 왜 「조용할 때」를 보는가

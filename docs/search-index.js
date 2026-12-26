@@ -5,10 +5,10 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5297,
+  "total": 5298,
   "byType": {
    "imaging": 1147,
-   "concept": 334,
+   "concept": 335,
    "paper": 1130,
    "kmle": 2208,
    "usmle": 372,
@@ -80,6 +80,7 @@ window.MEDKOS_INDEX = {
    "Anatomy": 3,
    "Oncology": 3,
    "Medical Imaging AI": 2,
+   "Urology": 2,
    "AI Mentorship": 1,
    "Clinical Calibration & Domain Shift": 1,
    "Computational Genomics & Evolution": 1,
@@ -88,12 +89,11 @@ window.MEDKOS_INDEX = {
    "ML Debugging": 1,
    "ML Engineering": 1,
    "Medical AI Curriculum": 1,
-   "Medical Imaging Uncertainty": 1,
-   "Urology": 1
+   "Medical Imaging Uncertainty": 1
   },
   "byConfidence": {
    "high": 3660,
-   "medium": 1633,
+   "medium": 1634,
    "low": 4
   },
   "tagCount": 5880
@@ -161,6 +161,22 @@ window.MEDKOS_INDEX = {
    "path": "content/imaging/2026/imaging-2026-1146.md",
    "snippet": "83세 남자가 1시간 전부터 쉬는 중에 앞가슴이 조여 응급실에 왔다. 통증은 왼쪽 턱으로 퍼지고 식은땀이 난다. 자세나 숨쉬기에 따라 달라지지 않는다. 지난 2주 동안 집 앞 계단을 오를 때도 비슷한 통증이 있었고, 쉬면 5분 안에 멎었다. 당뇨병으로 메트포르민을 먹고 있으며 다른 약은 먹지 않는다. 체온 36.6 ℃, 혈압 146/82 mmHg, 호흡 18회/분, 산소포화도 96 % 이다. 심잡음과 마찰음은 없고 폐음은 깨끗",
    "text": "순환기 심전도 판독 — 쉴 때 가슴이 조이는 고령 남성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20261226T201552Z_일일심전도_2026-12-27_3units_3q_dc2bd22a 83세 남자가 1시간 전부터 쉬는 중에 앞가슴이 조여 응급실에 왔다. 통증은 왼쪽 턱으로 퍼지고 식은땀이 난다. 자세나 숨쉬기에 따라 달라지지 않는다. 지난 2주 동안 집 앞 계단을 오를 때도 비슷한 통증이 있었고, 쉬면 5분 안에 멎었다. 당뇨병으로 메트포르민을 먹고 있으며 다른 약은 먹지 않는다. 체온 36.6 ℃, 혈압 146/82 mmHg, 호흡 18회/분, 산소포화도 96 % 이다. 심잡음과 마찰음은 없고 폐음은 깨끗하다. 칼륨 4.3 mEq/L, 혈색소 13.4 g/dL 이다. 통증이 있을 때 찍은 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 저칼륨혈증 B. 심내막하 허혈 C. 급성 후벽 심근경색 D. 급성 심낭염 E. 조기재분극"
+  },
+  {
+   "id": "cn.uro.late-onset-hypogonadism.testosterone-replacement-decision",
+   "type": "concept",
+   "unit": "",
+   "updated": "2026-12-27",
+   "hash": "6c974241",
+   "topic": "Urology",
+   "subtopic": "남성 저테스토스테론 — 증상과 반복 검사가 먼저다",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-12-27",
+   "path": "content/concepts/urology/cn.uro.late-onset-hypogonadism.testosterone-replacement-decision.md",
+   "snippet": "판단 — 왜 약보다 재검이 먼저인가 성욕 감소와 피로는 정상 노화와 구별하기 어렵다. 그래서 증상만으로도, 수치만으로도 결핍이라 하지 않는다 [[harrison 22: 403장 p.3118]]. 수치는 박동성 · 하루 주기 · 계절에 따라 흔들린다. 급성 질환이 지난 뒤, 이른 아침 공복에 잰다 [[harrison 22: 403장 p.3108]]. 보충의 이득은 수치가 정상 하한보다 낮고 증상이 하나 이상 있는 남성에서만 입증",
+   "text": "Urology 남성 저테스토스테론 — 증상과 반복 검사가 먼저다 남성 성선저하증(male hypogonadism)과 나이에 따른 테스토스테론 감소 판단 — 왜 약보다 재검이 먼저인가 성욕 감소와 피로는 정상 노화와 구별하기 어렵다. 그래서 증상만으로도, 수치만으로도 결핍이라 하지 않는다 [[harrison 22: 403장 p.3118]]. 수치는 박동성 · 하루 주기 · 계절에 따라 흔들린다. 급성 질환이 지난 뒤, 이른 아침 공복에 잰다 [[harrison 22: 403장 p.3108]]. 보충의 이득은 수치가 정상 하한보다 낮고 증상이 하나 이상 있는 남성에서만 입증되었다 [[harrison 22: 403장 p.3119]]. 65세가 넘으면 수치가 낮다고 모두 치료하지 않는다. 증상의 부담과 위험을 견주어 환자와 함께 정한다 [[harrison 22: 411장 p.3171]]. 기전 — 나이가 들면 축의 모든 층이 약해진다 테스토스테론은 20대부터 천천히 줄고, 비만과 만성 질환이 있으면 더 빨리 준다 [[harrison 22: 403장 p.3117]]. GnRH 박동이 약해지고 고환의 LH 반응도 떨어진다. 나이가 들며 LH 가 서서히 오르는 것은 고환 기능 저하가 주된 원인임을 시사한다. SHBG 는 나이가 들수록 높아져 유리 테스토스테론이 총량보다 더 많이 준다 [[harrison 22: 411장 p.3169]]. 밖에서 넣은 안드로겐은 LH 와 FSH 를 눌러 고환의 테스토스테론 생산과 정자 형성을 함께 억제한다. 단백동화 스테로이드를 오래 쓴 남성이 약을 끊은 뒤 성선저하증을 겪는 이유다 [[harrison 22: 411장 p.3173]]. 가르는 소견 — LH 가 병변의 층을 정한다 결핍을 확인한 다음에 LH 를 해석한다. 원인과 다음 검사는 표에서 갈린다. FSH 만 오르면 세정관 손상을 시사한다 [[harrison 22: 403장 p.3107]]. 진찰에서는 고환 부피, 여성형 유방, 털 분포를 본다. 정상 고환 부피는 12–25 mL 이고 클라인펠터 증후군은 1–2 mL 로 매우 작다 [[harrison 22: 403장 p.3107]]. 선택 — 보충을 시작해도 되는가 목표는 증상 호전과 정상 중간 범위의 수치다 [[harrison 22: 403장 p.3121]]. 성욕, 기분과 활력, 원인 모를 빈혈, 골밀도가 좋아진다. 인지 저하가 없는 고령 남성의 인지 기능은 좋아지지 않는다 [[harrison 22: 411장 p.3170]]. 가장 흔한 이상 반응은 적혈구증가증이다. 정맥혈전색전증과 심방세동도 늘었다 [[harrison 22: 411장 p.3171]]. TRAVERSE 시험에서 주요 심혈관 사건은 위약과 비슷했다. 하부요로증상도 나빠지지 않았다 [[harrison 22: 411장 p.3171]]. 시작 3~6개월 뒤, 그 뒤로는 해마다 증상 · 테스토스테론 · 적혈구용적률을 본다. 55세 이상은 시작 전과 3~6개월에 직장수지검사와 PSA 도 확인한다 [[harrison 22: 403장 p.3122]]. 권고와 예외 당뇨병이나 당뇨병 전단계의 혈당을 낮출 목적만으로 쓰지 않는다 [[harrison 22: 411장 p.3170]]. 간독성 때문에 17α 알킬화 경구 안드로겐은 보충에 쓰지 않는다 [[harrison 22: 403장 p.3119]]. 젤은 배우자나 아이에게 묻어 옮겨질 수 있다. 손을 씻고 바른 곳을 옷으로 덮는다 [[harrison 22: 403장 p.3121]]. 시험 쟁점 — 충돌·맥락·새 근거 Z1 충돌 · 다시 재는 경계 구간 — 시험 기준: 200–400 ng/dL 이면 총 테스토스테론을 다시 재고 유리 테스토스테론을 함께 잰다 [[harrison 22: 403장 p.3118]] / 다른 기준: 같은 쪽의 그림 403 8 은 경계를 200–350 ng/dL 로 둔다 [[harrison 22: 403장 p.3118]] / 왜 다른가: 해리슨이 본문과 그림의 차이를 설명하지 않는다 / 시험에서는: KMLE · USMLE 모두 한 번 낮은 값이면 아침 공복 재검이 답이라 경계값 차이로 답이 갈리지 않는다. Z2 맥락 · 전립선암을 앓은 남성 — 시험 기준: 전립선암은 테스토스테론의 금기다 [[harrison 22: 403장 p.3121]] / 다른 기준: 장기에 국한된 암(pT2, 글리슨 6 또는 3+4, 수술 전 PSA < 10 ng/mL)으로 근치 전립선절제를 받고 2년 넘게 PSA 가 검출되지 않으면 개별로 고려할 수 있다 [[harrison 22: 411장 p.3175]] / 왜 다른가: 전이암은 테스토스테론에 자라지만, 이 조건의 남성은 재발 위험이 매우 낮다 / 시험에서는: KMLE · USMLE 모두 치료하지 않았거나 전이된 전립선암이면 금기를 고른다."
   },
   {
    "id": "imaging-2026-1145",
@@ -2422,8 +2438,8 @@ window.MEDKOS_INDEX = {
    "id": "cn.pulm.lung-abscess.nonresolving-ct",
    "type": "concept",
    "unit": "",
-   "updated": "2026-12-23",
-   "hash": "7ca487c9",
+   "updated": "2026-12-27",
+   "hash": "8afea938",
    "topic": "Infectious Disease",
    "subtopic": "폐농양이 낫지 않으면 — 약보다 흉부 CT 먼저",
    "tags": [],
@@ -3005,8 +3021,8 @@ window.MEDKOS_INDEX = {
    "id": "cn.peds.croup.severity-based-treatment",
    "type": "concept",
    "unit": "",
-   "updated": "2026-12-22",
-   "hash": "ab8da7ba",
+   "updated": "2026-12-27",
+   "hash": "824c6975",
    "topic": "Pediatrics",
    "subtopic": "크룹 — 조용할 때의 천명이 치료를 정한다",
    "tags": [],
