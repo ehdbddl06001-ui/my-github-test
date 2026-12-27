@@ -5,8 +5,8 @@ topic: Infectious Disease
 see_also: [Pulmonology, cn.gs.diverticular-abscess.percutaneous-drainage]   # 큰 농양은 약만으로 낫기 어려워 배농을 더한다(해리슨 132장 p.1036 · 339장 p.2581)
 roots: [cn.pharm.drug-distribution.barrier-site-penetration]
 date: 2026-12-23
-updated: 2026-12-27
-version: 1
+updated: 2026-12-28
+version: 2
 outline: h127   # 감염내과 책 「Lung Abscess」
 confidence: medium
 review_status: unreviewed
@@ -131,18 +131,29 @@ sources:
     checked_at: 2026-12-23
     checked: "드라이브 22판 문서 H22_132 본문 전체 대조 — p.1034 일차(약 80 %, 흡인 · 혐기균) · 이차(폐색 · 면역저하) 구분, 흡인 위험, 7–14일에 걸친 괴사와 공동, 표 132-1 의 원인균. p.1035 호발 부위, 패혈 색전, CT 가 공동을 더 잘 보여 주고 악성 종양 같은 원인과 흉막 감염을 가려 줌, 객담의 한계, 비호전 때 객담 · 혈액 배양과 기회감염 혈청 검사, 기관지내시경 · 경피 흡인의 위험, 치료 약. p.1036 비호전이면 이차 원인을 찾는 추가 검사, 해열까지 길면 7일, 10–20 % 무반응, >6–8 cm, 배농 · 절제, 합병증(농흉 · 대량 객혈), 암 위험이면 이른 검사, 폐색 의심이면 이른 기관지내시경. 해리슨은 비호전 때 CT 를 「다음 검사」로 못 박지 않고 원인을 찾는 추가 검사라고 적는다(시험 쟁점 Z1)"
     verified: text
-figures_wanted:
-- source: PMC_OA
-  shows: 폐농양 흉부 CT — 두꺼운 벽 공동과 공기-액체층
-  at: 선택 — CT 에서 본 것이 다음 처치를 정한다
-  query: '"lung abscess" AND "computed tomography" AND "air-fluid level" AND "case report"'
-  caption_terms:
-  - abscess
-  - air-fluid
-  modality: CT
 figures_rejected:
 - asset: PMC-PMC13099133_Figure1
   reason: 요청은 CT 인데 이 그림은 흉부 X선(PA)이다 — 절이 CT 소견으로 다음 처치를 정하는 자리라 맞지 않는다
+figures:
+- id: f1
+  file: docs/assets/figures/pmc-pmc11218490_figure2-0-282-372-555.jpg
+  kind: ct
+  at: 선택 — CT 에서 본 것이 다음 처치를 정한다
+  shows: 조영 증강되는 두꺼운 벽의 큰 폐농양과 공기-액체층(조영 CT 축상면)
+  look_for:
+  - 오른쪽 폐의 큰 공동 — 앞쪽 벽이 띠처럼 두껍다(위 화살표)
+  - 공동 안의 수평 경계 — 위는 공기, 아래는 액체(아래 화살표)
+  label: '「Evolution of recurrent right lung abscess. Pre-decortication surgery stage, plain CT scan axial images(a) *: thick-walled big lung cavity; **: air-fluid level in big cavity, (b) ^: small lung cavities with fluid contrast CT scan axial images, (c) ***: enhancing thick-walled big lung abscess; ****: air-fluid level in abscess, (d) ^^: small lung abscesses with enhancing walls, (e & f) contrast CT scan coronal reconstructions, (g & h) contrast CT scan right para-sagittal reconstructions, (i & j) plain CT scan axial images at carinal levels thick walled big lung cavity with air-fluid level in lung window settingImage Credits: Dr. Deepakkumar V. Mehta」 — The Enigma of Recurrent Lung Abscess: Management and Outcomes in a School-Aged Child With a Review of Literature'
+  label_basis: published_figure
+  reference: 동료 심사 논문의 그림 설명(저자가 그 소견이라고 쓴 그림)
+  paper: 'The Enigma of Recurrent Lung Abscess: Management and Outcomes in a School-Aged Child With a Review of Literature. Cureus'
+  doi: 10.7759/cureus.63579
+  credit: 'The Enigma of Recurrent Lung Abscess: Management and Outcomes in a School-Aged Child With a Review of Literature. Cureus. 2024 Jul 1;16(7):e63579. doi: 10.7759/cureus.63579 (CC BY) — Figure 2'
+  license: CC BY
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11218490/
+  asset: PMC-PMC11218490_Figure2
+  privacy_check: 그림을 열어 확인 — CT 단면만 있고 얼굴 · 문신 · 이름 · 병원 표지 없음(방향 표지 R 과 패널 문자 · 화살표만)
+  crop: 0,282,372,555
 ---
 
 ## 판단 — 왜 약을 바꾸기 전에 사진인가

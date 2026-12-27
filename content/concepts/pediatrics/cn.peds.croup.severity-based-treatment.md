@@ -269,6 +269,8 @@ figures_wanted:
 figures_rejected:
 - asset: PMC-PMC13035185_Figure1
   reason: 그림 설명이 크룹이 아니라 아나필락시스의 알레르기성 성문 아래 부종이라고 말한다 — 크룹의 라벨로 쓸 수 없다
+- asset: PMC-PMC11293875_Figure1
+  reason: 그림의 병은 크룹이 아니라 세균성 기관염이고(논문 제목) 흉부 X선이다 — 첨탑 모양이 크룹의 소견이라고 말하는 라벨이 아니다
 ---
 
 ## 판단 — 왜 「조용할 때」를 보는가
