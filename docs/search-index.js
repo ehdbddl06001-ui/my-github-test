@@ -5,13 +5,13 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5336,
+  "total": 5338,
   "byType": {
    "kmle": 2224,
    "imaging": 1166,
    "concept": 336,
    "reasoning": 5,
-   "paper": 1131,
+   "paper": 1133,
    "usmle": 372,
    "structbio": 11,
    "ailab": 66,
@@ -19,7 +19,7 @@ window.MEDKOS_INDEX = {
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 418,
+   "Cardiology": 419,
    "Nephrology": 311,
    "Infectious Disease": 283,
    "Pediatrics": 280,
@@ -33,7 +33,7 @@ window.MEDKOS_INDEX = {
    "General Surgery": 151,
    "Hematology-Oncology": 149,
    "Pulmonology": 149,
-   "Surgery": 148,
+   "Surgery": 149,
    "Gastroenterology": 147,
    "Orthopedics": 144,
    "Dermatology": 139,
@@ -93,7 +93,7 @@ window.MEDKOS_INDEX = {
   },
   "byConfidence": {
    "high": 3691,
-   "medium": 1641,
+   "medium": 1643,
    "low": 4
   },
   "tagCount": 5902
@@ -842,6 +842,44 @@ window.MEDKOS_INDEX = {
    "path": "content/reasoning/rs-2026-0005.md",
    "snippet": "중심 물음 이번 주 저장소에 들어온 네 편은 과(科)가 다 다르다. 병원 전 단계의 조기경고점수, 중환자실의 침상 흉부영상, 심전도 색 인코딩, 세포학 기초모델 미세조정. 그런데 넷 모두 자기 성적을 AUROC 또는 C 통계량 한 숫자로 말한다. 그 한 숫자는 무엇을 접어 넣고 무엇을 버리는가. 그리고 같은 0.80이라도 「무엇을 재는 자인가」가 넷에서 같은가. 6대 렌즈 확장 기하학 ROC 곡선은 기준점을 0부터 1까지 훑으",
    "text": "Laboratory Medicine AUROC 한 숫자에 무엇이 접혀 있나 — 조기경고점수 · 침상영상 · 기초모델을 기하 · 대수 · 정보로 읽기 auroc triage-score lung-ultrasound foundation-model spectrum-bias geometry algebra information MedKOS 논문 카드 초록(2026-12-17~25 스크랩) · 검사 타당도 정리본 · AI 기초 실험실 카드에서 「논문·개념 연결 근거」에 적은 것만. 수학 쪽 해석은 검증 전 가설 중심 물음 이번 주 저장소에 들어온 네 편은 과(科)가 다 다르다. 병원 전 단계의 조기경고점수, 중환자실의 침상 흉부영상, 심전도 색 인코딩, 세포학 기초모델 미세조정. 그런데 넷 모두 자기 성적을 AUROC 또는 C 통계량 한 숫자로 말한다. 그 한 숫자는 무엇을 접어 넣고 무엇을 버리는가. 그리고 같은 0.80이라도 「무엇을 재는 자인가」가 넷에서 같은가. 6대 렌즈 확장 기하학 ROC 곡선은 기준점을 0부터 1까지 훑으면서 (1−특이도, 민감도) 점을 그린 곡선이고, AUROC 는 그 곡선 아래 넓이다 — 3분 카드 ailab basics 03 이 다루는 그림이다. 넓이는 곡선 전체의 성질이지, 내가 실제로 쓸 한 점 의 성질이 아니다. paper 2026 1097 은 그 점을 고르는 일을 따로 적었다. NZEWS 의 AUROC 는 0.80(95% 신뢰구간 0.79–0.81)으로 기존 분류 코드의 0.74(0.73–0.76)보다 높았지만(DeLong Z = 9.66), 2일 사망을 예측하는 최적 기준점은 기존에 보고된 고위험 기준보다 낮은 6이었고 과대분류(over triage)가 늘었다. 넓이가 커도 쓰는 점은 곡선 위에서 왼쪽·위 어느 쪽으로든 밀 수 있다. paper 2026 1122 는 아예 곡선을 하나로 두지 않았다. 폐경화를 크기로 갈라(<1 cm · 1–2 cm · 2 cm) 민감도를 따로 냈더니 침상 흉부영상은 51.2 % → 88.5 % 로 올라갔고 폐초음파는 83.7 · 94.1 · 96.6 % 로 고르게 높았다. 같은 검사라도 병변 크기라는 축을 따라 작동점이 움직인다. 넓혀 본 생각(가설): 크기 층화는 곡선을 「여러 겹」으로 본 것이다. 층마다 민감도가 다르면 전체 민감도(92.9 % 대 75.8 %)는 그 층들의 혼합이고, 혼합비는 그 중환자실이 어떤 환자를 받는가에 달려 있다. 정리본 cn.prev.diagnostic test.predictive value prevalence cutoff 의 「예외」 줄(중증 환자가 많은 집단에서는 민감도도 달라진다)이 가리키는 자리이고, 3분 카드 ailab basics 17 의 스펙트럼 바이어스와 같은 모양이다. 대수학 성능을 올리는 두 방법이 이번 주에 나란히 있다. 하나는 입력에 정보를 더 싣는 것 , 다른 하나는 모델을 적은 수의 방향으로만 움직이는 것 이다. 둘 다 「어떤 공간에서 무엇을 더하는가」로 적을 수 있다. paper 2026 1085 는 심전도 그림의 선 색에 환자 임상 변수를 실었다. PTB XL 에서 인구학 변수 색칠은 AUROC 약 1–6 % 증가와 연관됐고, 나이로 색칠한 동율동 심전도의 이중입력 모델은 시간적으로 분리한 평가에서 AUROC 0.834(신호 기반 비교모델 0.758)였다. 종설 자신의 결론은 「타당성은 뒷받침하지만 같은 임상 정보를 숫자로 합친 모델보다 낫다고는 못 한다」였다. 색 채널은 선형 부분공간이다. 나이를 색으로 넣는 것과 나이를 숫자 입력으로 넣는 것은 같은 정보를 다른 기저로 표현한 것에 가깝다. 종설이 요구하는 요인 설계 절제(factorial ablation)는 「두 표현이 정말 다른 것을 더하는가」를 묻는 실험이다. paper 2026 1113 은 반대쪽이다. 기초모델 열 개를 세포학 자료 열 벌에서 클래스당 1–16장, 씨앗 열 개로 미세조정했고, LoRA 는 학습 가능한 매개변수가 약 190배 적으면서 전체 미세조정과 유의한 차이가 없었다. 저랭크 적응은 가중치 변화량 ΔW 를 랭크가 낮은 곱으로 묶는 제약이다. 넓혀 본 생각(가설): 라벨이 열 몇 장뿐일 때 움직일 수 있는 방향을 줄이는 것이 왜 손해가 아닌가 — 자료가 결정해 줄 수 있는 방향의 수 자체가 적기 때문일 수 있다. 3분 카드 ailab basics 09 (정규화 · 조기 종료)와 ailab basics 34 (사전학습)가 각각 다루는 고삐와 빌려 온 좌표를, 랭크라는 한 수로 묶어 본 것이다. 검증 전 생각이다. 확률·정보이론 AUROC 는 무작위로 고른 환자 한 명과 비환자 한 명을 세웠을 때 환자의 점수가 더 높을 확률이다. 순위만 쓰므로 유병률도, 점수의 눈금도, 오분류의 값어치도 들어가지 않는다. 임상 결정에 필요한 세 가지가 모두 빠져 있다. paper 2026 1080 의 재입원 점수는 789건 중 96건(12 %)의 계획되지 않은 30일 재입원에서 C 통계량 0.75(0.70–0.80)였고, R 점수 4 이상은 재입원 교차비 8.3배(3.6–23.4)와 연관됐다. 교차비가 큰 것과 양성예측도가 높은 것은 다른 말이다 — 12 % 라는 사건률이 뒤의 수를 정한다( cn.prev.diagnostic test.predictive value prevalence cutoff , ailab basics 02 ). 과대분류는 정보가 아니라 값어치 의 문제다. paper 2026 1097 이 기준점 6을 「더 많은 고위험 환자를 찾되 과대분류가 는다」로 적은 것은, 위음성 한 건과 위양성 한 건의 값이 다르다는 전제를 이미 깔고 있다. 3분 카드 ailab basics 20 (맞히는 것과 도움이 되는 것)이 묻는 지점이다. paper 2026 1121 은 폐세포학 AI 의 남은 문제로 주석 영상의 부족, 염색 변이, 과적합, 연구 환경과 실제 진료 환경의 차이를 들고 AI 의 역할을 세포병리의사의 보조로 적는다. 넷 가운데 성능 숫자를 내지 않는 유일한 글인데, 다른 셋이 숫자 뒤에 두고 온 것을 목록으로 적고 있다. 넓혀 본 생각(가설): 네 편을 「무엇을 보고했는가」로 줄 세우면 — 판별(넷 다) · 기준점(1097) · 층화(1122) · 눈금 맞춤(아무도 보고하지 않음) · 외부검증(1085 가 다음 연구의 과제로 요구) 순으로 비는 칸이 늘어난다. ailab basics 15 (캘리브레이션) · ailab basics 16 (외부검증) · ailab basics 21 (보고 지침으로 구멍 찾기)이 그 빈칸의 이름이다. 논문·개념 연결 근거 paper 2026 1097 (PMID 43213395) — 뉴질랜드 병원 전 자료 125,278명의 후향 코호트. 2일 사망 예측에서 NZEWS 의 AUROC 0.80(0.79–0.81), 임상 분류 코드 0.74(0.73–0.76), DeLong 검정 Z = 9.66(p < 0.001). 최적 기준점은 6으로 기존 고위험 기준보다 낮았고 과대분류가 늘었다. 고령 · 마오리와 태평양계 민족 · 농촌 거주가 2일 사망 증가와 독립적으로 연관됐다. paper 2026 1122 (PMID 43239944) — 중환자 218명(반흉 436개)에서 CT 를 기준표준으로 침상 흉부영상과 폐초음파를 비교한 후향 관찰연구. 경화 크기별 흉부영상 민감도 51.2 · (1–2 cm) · 88.5 %, 폐초음파 83.7 · 94.1 · 96.6 %. 전체 민감도 92.9 % 대 75.8 %, 특이도 95.0 % 대 89.1 %(위음성 p < 0.001, 위양성 p = 0.003). paper 2026 1085 (PMID 43210995) — 심전도 색 인코딩 비판적 종설. 검색 1,208건 중 중복 제거 뒤 1,147건, 제목 선별로 67건. PTB XL 에서 인구학 색칠은 AUROC 약 1–6 % 증가와 연관됐고, 나이 색칠 동율동 심전도의 이중입력 모델은 시간 분리 평가에서 AUROC 0.834(신호 기반 0.758). 현재 근거는 타당성은 지지하나 같은 임상 정보를 숫자로 합친 모델에 대한 우월성이나 전향적 임상 유용성은 확립하지 못했다고 적는다. paper 2026 1113 (PMID 43227412) — 세포학 영상 분류의 기초모델 적응 벤치마크. 기초모델 10개 · 공개 자료 10벌 · 클래스당 1–16장 · 씨앗 10개. LoRA 가 매개변수 효율 기법 중 평균 성능이 가장 좋았고(균일하지는 않음) 학습 가능한 매개변수가 약 190배 적으면서 전체 미세조정과 유의한 차이가 없었다. 큰 백본은 표본이 아주 적을 때 주로 도움이 됐고, 조직병리 사전학습 모델이 저샷에서 유리한 경향, 세포학 특화 사전학습은 뚜렷한 이점이 없었다. paper 2026 1080 (PMID 43204818) — 재향군인 789건 중 96건(12 %)이 계획되지 않은 30일 재입원. 입원 시점 변수만으로 만든 R 점수의 C 통계량 0.75(0.70–0.80), R ≥ 4 는 재입원 교차비 8.3배(3.6–23.4). paper 2026 1121 (PMID 43239952) — 폐세포학 AI 종설. 과제로 주석 영상 부족, 염색 변이, 과적합, 연구 환경과 실제 진료 환경의 차이를 들고, 설명가능 AI · 연합학습 · 에지 컴퓨팅을 대응 흐름으로, AI 의 역할을 세포병리의사 보조로 적는다. cn.prev.diagnostic test.predictive value prevalence cutoff — 유병률이 바뀌면 예측도만 움직이고 기준점이 바뀌면 민감도 · 특이도가 반대로 움직인다. 「중증 환자가 많은 집단에서는 민감도도 달라진다」를 예외로 적는다. ailab basics 03 · ailab basics 17 · ailab basics 20 — 각각 ROC 곡선과 AUC, 검증 · 스펙트럼 바이어스, 맞히는 것과 도움이 되는 것(임상적 유용성)을 다룬다. 검증 안 된 추측(가설 가지) [기하학] 침상 흉부영상과 폐초음파의 전체 민감도 차이는 크기별 민감도와 그 기관의 경화 크기 분포로 거의 재구성될 것이다 — 세 층의 민감도를 크기 분포로 가중평균한 값이 보고된 전체 민감도에서 크게 벗어나면, 층 안에서도 다른 요인(위치 · 체형 · 판독자)이 섞여 있다는 뜻이다. [대수학] 나이를 색으로 넣은 모델과 나이를 숫자 입력으로 넣은 모델의 예측을 같은 환자에서 비교하면 두 예측의 상관이 매우 높을 것이다. 상관이 낮다면 색 표현이 실제로 다른 것을 더한 것이고, 높다면 표현만 바뀐 것이다 — 종설이 요구한 요인 절제가 이것을 가른다. [확률·정보이론] AUROC 가 높은 쪽이 눈금 맞춤까지 좋다는 보장은 없다. 같은 자료에서 판별(AUROC)과 눈금(Brier 점수 · 보정 기울기)을 함께 내면 순위가 뒤집히는 모델 쌍이 나올 것이다. 뒤집히지 않으면 이 추측은 틀렸다. [확률·정보이론] 기준점 6에서 늘어난 과대분류는 「위음성 한 건 = 위양성 몇 건」이라는 비를 정해야만 손익을 말할 수 있다. 그 비를 밝히지 않은 채 「더 많은 고위험 환자를 찾았다」고만 읽으면, 같은 자료에서 어떤 기준점도 정당화할 수 있다. 스레드 Claude · 2026 12 27 세 렌즈는 같은 AUROC 를 서로 다른 데서 갈랐습니다. 기하는 「곡선 전체와 내가 쓰는 한 점이 다르다」에서(1097 의 기준점 6, 1122 의 크기 층화), 대수는 「정보를 더 싣는 것과 움직일 방향을 줄이는 것」에서(1085 의 색 채널, 1113 의 저랭크 적응), 정보 쪽은 「순위 확률에는 유병률도 값어치도 들어가지 않는다」에서 갈렸습니다. 넷 모두 판별은 보고했고 눈금 맞춤은 아무도 보고하지 않았다는 것이 이번 주 가장 눈에 띈 빈칸입니다. 1. paper 2026 1122 의 크기별 민감도 세 줄만 가지고 전체 민감도 92.9 % 를 되짚으려면, 초록에 없는 어떤 수가 더 필요할까요? 2. paper 2026 1097 의 기준점을 6에서 8로 올리면 민감도 · 특이도 · 양성예측도 가운데 어느 것이 어느 쪽으로 움직이는지, 그리고 그 셋 중 2일 사망의 유병률에 따라 달라지는 것은 어느 것인지 적어 보시겠어요?"
+  },
+  {
+   "id": "paper-2026-1133",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-27",
+   "hash": "39bfe803",
+   "topic": "Surgery",
+   "subtopic": "Preoperative Patient-Reported Outcomes Exert a Nonlinear Influence on Trajectories of Clinically Significant Outcome Achievement After Hip Arthroscopy for Femoroacetabular Impingement Syndrome: A Machine Learning Survival Analysis",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Arthroscopy : the journal of arthroscopic & related surgery : official publication of the Arthroscopy Association of North America and the International Arthroscopy Association",
+   "confidence": "medium",
+   "date": "2026-12-27",
+   "path": "content/papers/2026/2026-12-27_paper-2026-1133_preoperative_patient_reported_outcomes_exert_a_nonlinear_inf.md",
+   "snippet": "Title Preoperative Patient Reported Outcomes Exert a Nonlinear Influence on Trajectories of Clinically Significant Outcome Achievement After Hip Arthroscopy for Femoroacetabular Impingement Syndrome: A Machine Learning Survival Analysis Aut",
+   "text": "Surgery Preoperative Patient-Reported Outcomes Exert a Nonlinear Influence on Trajectories of Clinically Significant Outcome Achievement After Hip Arthroscopy for Femoroacetabular Impingement Syndrome: A Machine Learning Survival Analysis scraped pubmed PubMed / Arthroscopy : the journal of arthroscopic & related surgery : official publication of the Arthroscopy Association of North America and the International Arthroscopy Association Title Preoperative Patient Reported Outcomes Exert a Nonlinear Influence on Trajectories of Clinically Significant Outcome Achievement After Hip Arthroscopy for Femoroacetabular Impingement Syndrome: A Machine Learning Survival Analysis Authors Lu Yining, Kunze Kyle N, Sparks Chandler A, Monty Ty L, Nho Shane J Journal / DOI Arthroscopy : the journal of arthroscopic & related surgery : official publication of the Arthroscopy Association of North America and the International Arthroscopy Association · DOI: 10.1002/arj.70893 · PMID: 43243596 https://pubmed.ncbi.nlm.nih.gov/43243596/ Abstract PURPOSE: To generate individualized time to event predictions for clinically significant outcome (CSO) achievement after hip arthroscopy for femoroacetabular impingement syndrome and identify clinical factors associated with delayed or suboptimal CSO achievement. METHODS: Patients undergoing hip arthroscopy for femoroacetabular impingement syndrome with ≥2 year follow up were evaluated, excluding revision, labral reconstruction, bilateral cases, lateral center edge angle <18°, Tönnis grade 1, or congenital disorders. Postoperative 12 item International Hip Outcome Tool was collected, and minimal clinically important difference (MCID), substantial clinical benefit (SCB), and patient acceptable symptom state (PASS) were evaluated. Random survival forest algorithms modeled rates and time to achievement, with performance assessed via c statistics and Brier scores. Global variable importance and partial dependence plots were used to identify the predictors of delayed CSO achievement. RESULTS: A total of 1231 patients (mean age = 32.6 years; 70.3% women; mean follow up = 5.7 years) were included. Of note, 18.3% had borderline hip dysplasia and 6.9% had Tönnis grade 1 osteoarthritis. Achievement occurred in 87.0% (MCID), 56.3% (SCB), and 61.1% (PASS). The mean time to achievement was 105 ± 88 days (MCID), 137 ± 91 days (SCB), and 129 ± 88 days (PASS). Random survival forest models showed excellent discrimination for MCID (0.82) and acceptable discrimination for SCB (0.72) and PASS (0.69). Preoperative patient reported outcomes, range of motion, body mass index, and age showed nonlinear associations with CSO achievement. Negative predictors varied by CSO and included increased alpha angle, decreased joint space width, acetabular under or overcoverage, larger labral tear size, coxa profunda, receipt of a preoperative hip injection, back pain, and narcotic use. CONCLUSIONS: Distinct postoperative recovery trajectories were associated with nonlinear effects of preoperative patient reported outcomes, age, body mass index, hip range of motion, and osseous morphology. Clinical phenotype should therefore be considered when estimating the probability and timing of CSO achievement after hip arthroscopy for femoroacetabular impingement syndrome. Internally validated random survival forest time to event models may support individualized prognostic estimates but require external validation before routine clinical use. LEVEL OF EVIDENCE: Level IV, retrospective case series. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1132",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-27",
+   "hash": "1d198228",
+   "topic": "Cardiology",
+   "subtopic": "Transcatheter aortic valve implantation in adults with complex and geriatric congenital heart disease",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Archives of cardiovascular diseases",
+   "confidence": "medium",
+   "date": "2026-12-27",
+   "path": "content/papers/2026/2026-12-27_paper-2026-1132_transcatheter_aortic_valve_implantation_in_adults_with_compl.md",
+   "snippet": "Title Transcatheter aortic valve implantation in adults with complex and geriatric congenital heart disease Authors Albertini Mathieu, Lescure Thomas, Guérin Patrice, Sideris Georgios, Pechmajou Louis, Akiki Tanios, Waldmann Victor, Puymira",
+   "text": "Cardiology Transcatheter aortic valve implantation in adults with complex and geriatric congenital heart disease scraped pubmed PubMed / Archives of cardiovascular diseases Title Transcatheter aortic valve implantation in adults with complex and geriatric congenital heart disease Authors Albertini Mathieu, Lescure Thomas, Guérin Patrice, Sideris Georgios, Pechmajou Louis, Akiki Tanios, Waldmann Victor, Puymirat Etienne, et al. Journal / DOI Archives of cardiovascular diseases · DOI: 10.1016/j.acvd.2026.08.006 · PMID: 43243464 https://pubmed.ncbi.nlm.nih.gov/43243464/ Abstract BACKGROUND: The adult congenital heart disease (ACHD) population is steadily growing and ageing, exposing patients to age related cardiovascular conditions, particularly degenerative aortic valve disease. While transcatheter aortic valve implantation (TAVI) is a standard treatment in the general population, experience in ACHD remains limited. AIM: To describe the procedural characteristics and short term outcomes of the first TAVI procedures performed in adults with moderate to complex congenital heart disease (CHD). METHODS: This retrospective study included all ACHD patients who underwent TAVI at Georges Pompidou Hospital, Paris, France, between January 2024 and January 2026. Procedural characteristics, periprocedural outcomes, complications and events during 3 month follow up were analysed. The primary outcome was periprocedural mortality; secondary endpoints included complications, N terminal pro B type natriuretic peptide (NT proBNP) changes and aortic bioprosthesis function. RESULTS: Eight patients (median age 67.5 years, IQR 56.8 76.3) with moderate or complex CHD were included. Two had genetic syndromes (Williams Beuren, trisomy 21) and 7 (88%) had a previous hospitalization for heart failure. Median NT proBNP was 2387 pg/mL and median systolic pulmonary artery pressure was 56 (IQR 40 67) mmHg. Seven patients underwent transfemoral TAVI; 1 required a carotid approach due to severe diffuse arterial hypoplasia. One patient experienced ventricular fibrillation, which was successfully cardioverted during valve implantation and another patient developed paroxysmal complete atrioventricular block requiring leadless pacemaker implantation. No periprocedural deaths occurred. At 3 month follow up, all valves showed excellent haemodynamic performance, with no significant regurgitation or heart failure rehospitalization, and NT proBNP decreased significantly (P=0.03). CONCLUSIONS: In this series of carefully selected patients with ACHD treated at a specialized centre, TAVI was successfully performed without periprocedural mortality and was associated with favourable short term haemodynamic outcomes. These findings support the feasibility of TAVI in selected ACHD patients within an experienced multidisciplinary Heart Team and warrant further evaluation in larger multicentre studies. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
   },
   {
    "id": "imaging-2026-1148",
