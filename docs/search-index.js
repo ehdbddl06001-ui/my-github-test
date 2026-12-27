@@ -1,17 +1,17 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-12-27",
+ "generated": "2026-12-28",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5300,
+  "total": 5316,
   "byType": {
+   "kmle": 2224,
    "reasoning": 5,
    "imaging": 1147,
    "concept": 335,
    "paper": 1131,
-   "kmle": 2208,
    "usmle": 372,
    "structbio": 11,
    "ailab": 66,
@@ -19,26 +19,26 @@ window.MEDKOS_INDEX = {
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 417,
-   "Nephrology": 310,
+   "Cardiology": 418,
+   "Nephrology": 311,
    "Infectious Disease": 283,
-   "Pediatrics": 279,
+   "Pediatrics": 280,
    "순환기": 237,
-   "Obstetrics & Gynecology": 202,
-   "Neurology": 177,
+   "Obstetrics & Gynecology": 204,
+   "Neurology": 178,
    "Pathology": 176,
-   "Psychiatry": 174,
-   "Rheumatology": 158,
+   "Psychiatry": 175,
+   "Rheumatology": 159,
    "Endocrinology": 153,
-   "General Surgery": 149,
+   "General Surgery": 151,
    "Hematology-Oncology": 149,
-   "Pulmonology": 148,
+   "Pulmonology": 149,
    "Surgery": 148,
    "Gastroenterology": 147,
    "Orthopedics": 144,
    "Dermatology": 139,
    "Hematology": 139,
-   "Ophthalmology": 136,
+   "Ophthalmology": 137,
    "산부인과": 127,
    "Laboratory Medicine": 119,
    "호흡기": 74,
@@ -64,11 +64,11 @@ window.MEDKOS_INDEX = {
    "Internal Medicine": 27,
    "Structural Biology": 25,
    "안과": 24,
+   "Medical Law": 23,
+   "Preventive Medicine": 23,
    "약리": 23,
    "이비인후과": 23,
    "유전체학": 22,
-   "Medical Law": 21,
-   "Preventive Medicine": 21,
    "정신과": 20,
    "영상의학": 14,
    "Emergency Medicine": 10,
@@ -92,13 +92,317 @@ window.MEDKOS_INDEX = {
    "Medical Imaging Uncertainty": 1
   },
   "byConfidence": {
-   "medium": 1636,
-   "high": 3660,
+   "high": 3672,
+   "medium": 1640,
    "low": 4
   },
-  "tagCount": 5884
+  "tagCount": 5901
  },
  "docs": [
+  {
+   "id": "kmle-2026-2264",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-28",
+   "hash": "ae0634ee",
+   "topic": "Preventive Medicine",
+   "subtopic": "A Shoulder Surgery Trial in Which Some People in Each Group Ended Up with the Other Treatment",
+   "tags": [
+    "randomized-trial",
+    "analysis-principle"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-28",
+   "path": "content/kmle/2026/kmle-2026-2264.md",
+   "snippet": "어깨 힘줄이 찢어진 환자 400명을 수술군과 운동치료군에 200명씩 무작위로 배정한 임상시험이 끝났다. 배정 직후 두 군의 나이, 통증 점수, 찢어진 크기는 비슷했다. 수술군 가운데 40명은 수술을 미루다 받지 않고 운동만 했는데, 대부분 통증이 줄어든 사람이었다. 운동치료군 가운데 20명은 통증이 심해져 중간에 수술을 받았다. 치료가 바뀐 사람을 포함해 400명 모두 1년 뒤 통증과 팔 기능을 같은 방법으로 평가하였고 빠진 ",
+   "text": "Preventive Medicine A Shoulder Surgery Trial in Which Some People in Each Group Ended Up with the Other Treatment randomized-trial analysis-principle KMLE 2026 / Claude 어깨 힘줄이 찢어진 환자 400명을 수술군과 운동치료군에 200명씩 무작위로 배정한 임상시험이 끝났다. 배정 직후 두 군의 나이, 통증 점수, 찢어진 크기는 비슷했다. 수술군 가운데 40명은 수술을 미루다 받지 않고 운동만 했는데, 대부분 통증이 줄어든 사람이었다. 운동치료군 가운데 20명은 통증이 심해져 중간에 수술을 받았다. 치료가 바뀐 사람을 포함해 400명 모두 1년 뒤 통증과 팔 기능을 같은 방법으로 평가하였고 빠진 자료는 없다. 연구팀은 진료 현장에서 수술을 먼저 권하는 방침과 운동을 먼저 권하는 방침을 비교하고자 한다. 무작위배정의 이점을 지키는 주 분석 방법은? A. 배정대로 치료를 마친 사람끼리 비교 B. 실제로 받은 치료에 따라 나누어 비교 C. 치료를 바꾸기 전까지의 자료로 비교 D. 성향점수로 짝지은 사람끼리 비교 E. 처음 배정된 군을 그대로 두고 비교 치료를 바꾼 이유가 통증의 변화와 관련된다. 바꾼 사람을 빼거나 옮기면 두 군이 더는 비슷하지 않다. 처음 배정된 군대로 비교하는 배정된 대로 분석이 비교가능성을 지킨다."
+  },
+  {
+   "id": "kmle-2026-2263",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-28",
+   "hash": "a12afa4f",
+   "topic": "Preventive Medicine",
+   "subtopic": "Turning a Two-year Rat Study of a New Farm Chemical into a Safe Daily Amount for People",
+   "tags": [
+    "risk-assessment",
+    "environmental-health"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-28",
+   "path": "content/kmle/2026/kmle-2026-2263.md",
+   "snippet": "한 연구팀이 새로 허가를 신청한 농약의 건강 영향을 평가하고 있다. 지난달에는 동물실험과 작업자 보고를 모아 이 물질이 간을 손상시킬 수 있다고 결론지었다. 이번 달에는 쥐에게 2년 동안 여러 농도로 먹인 연구를 검토했다. 하루 체중 1 kg당 5 mg까지는 간의 변화가 없었고 15 mg부터 간세포 손상이 늘었다. 팀은 5 mg을 동물과 사람의 차이 10과 사람 사이의 차이 10으로 나누어, 사람이 평생 날마다 먹어도 해가 없",
+   "text": "Preventive Medicine Turning a Two-year Rat Study of a New Farm Chemical into a Safe Daily Amount for People risk-assessment environmental-health KMLE 2026 / Claude 한 연구팀이 새로 허가를 신청한 농약의 건강 영향을 평가하고 있다. 지난달에는 동물실험과 작업자 보고를 모아 이 물질이 간을 손상시킬 수 있다고 결론지었다. 이번 달에는 쥐에게 2년 동안 여러 농도로 먹인 연구를 검토했다. 하루 체중 1 kg당 5 mg까지는 간의 변화가 없었고 15 mg부터 간세포 손상이 늘었다. 팀은 5 mg을 동물과 사람의 차이 10과 사람 사이의 차이 10으로 나누어, 사람이 평생 날마다 먹어도 해가 없을 것으로 보는 양을 하루 체중 1 kg당 0.05 mg으로 정했다. 다음 달에는 농촌 주민이 먹는 지하수와 채소에서 이 물질의 양을 잴 계획이다. 이번 달에 한 일은 위해성 평가의 어느 단계인가? A. 용량 반응 평가 B. 유해성 확인 C. 노출 평가 D. 위해도 결정 E. 위해 정보 전달 독성이 나타나지 않은 최고 용량을 불확실성 계수로 나누어 참고용량을 구했다. 용량과 반응의 관계에서 안전한 기준을 끌어내는 용량 반응 평가 단계이다."
+  },
+  {
+   "id": "kmle-2026-2262",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-28",
+   "hash": "4c1e0c26",
+   "topic": "Medical Law",
+   "subtopic": "Five Complaints Filed against One Hospital in a Year Whose Director Refuses to Take Part in Any Settlement Process",
+   "tags": [
+    "medical-dispute-mediation",
+    "patient-safety"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "medium",
+   "date": "2026-12-28",
+   "path": "content/kmle/2026/kmle-2026-2262.md",
+   "snippet": "한 종합병원의 원장이 올해 이 병원에서 치료받은 환자 다섯 명의 일로 한국의료분쟁조정중재원에서 조정신청서를 차례로 받았다. 신청은 모두 환자 본인이나 법정대리인이 기한 안에 냈고 서류에 빠진 것이 없다. 같은 일로 법원에 소송을 낸 사람은 없으며, 이미 합의한 사람도 없다. 원장은 다섯 건 모두 병원의 잘못이 없다고 보아 조정에 응하지 않겠다는 뜻을 밝혔다. 조정은 원칙적으로 신청을 받은 쪽이 응해야 시작된다. 다섯 환자의 상",
+   "text": "Medical Law Five Complaints Filed against One Hospital in a Year Whose Director Refuses to Take Part in Any Settlement Process medical-dispute-mediation patient-safety KMLE 2026 / Claude 한 종합병원의 원장이 올해 이 병원에서 치료받은 환자 다섯 명의 일로 한국의료분쟁조정중재원에서 조정신청서를 차례로 받았다. 신청은 모두 환자 본인이나 법정대리인이 기한 안에 냈고 서류에 빠진 것이 없다. 같은 일로 법원에 소송을 낸 사람은 없으며, 이미 합의한 사람도 없다. 원장은 다섯 건 모두 병원의 잘못이 없다고 보아 조정에 응하지 않겠다는 뜻을 밝혔다. 조정은 원칙적으로 신청을 받은 쪽이 응해야 시작된다. 다섯 환자의 상태는 보기와 같고, 다른 후유 장애로 등록된 사람은 없다. 원장이 응하지 않아도 조정절차가 시작되는 환자는? A. 수술 부위 감염으로 3주 더 입원 B. 재수술 뒤 6주 동안 통원 치료 C. 2주 동안 의식이 없다가 회복 D. 6주째 의식이 돌아오지 않음 E. 얼굴에 5 cm 흉터가 남음 의료분쟁조정법 제27조 제9항은 사망, 1개월 이상의 의식불명, 대통령령으로 정한 심한 장애가 생긴 사건은 상대방이 응하지 않아도 조정절차를 바로 시작하도록 정한다."
+  },
+  {
+   "id": "kmle-2026-2261",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-28",
+   "hash": "41d95c77",
+   "topic": "Medical Law",
+   "subtopic": "A Donor Later Found Infected Whose Earlier Donation Had Already Been Given to a Man in His Early Fifties during Surgery",
+   "tags": [
+    "blood-management-act",
+    "transfusion-safety"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "medium",
+   "date": "2026-12-28",
+   "path": "content/kmle/2026/kmle-2026-2261.md",
+   "snippet": "52세 남자가 두 달 전 종합병원에서 고관절 수술을 받으며 적혈구제제 2단위를 수혈받았다. 병원은 혈액제제를 대한적십자사 산하 기관에서 공급받았다. 이 기관은 최근 다시 헌혈하러 온 사람에게서 B형간염바이러스 핵산을 검출하였고, 보관해 둔 지난번 헌혈 검체를 다시 검사하여 그때도 바이러스가 있었음을 확인하였다. 지난번 혈액은 이미 이 환자에게 수혈되었다. 기관은 병원에 수혈받은 사람의 정보를 요청해 받았다. 병원의 수혈 전 검",
+   "text": "Medical Law A Donor Later Found Infected Whose Earlier Donation Had Already Been Given to a Man in His Early Fifties during Surgery blood-management-act transfusion-safety KMLE 2026 / Claude 52세 남자가 두 달 전 종합병원에서 고관절 수술을 받으며 적혈구제제 2단위를 수혈받았다. 병원은 혈액제제를 대한적십자사 산하 기관에서 공급받았다. 이 기관은 최근 다시 헌혈하러 온 사람에게서 B형간염바이러스 핵산을 검출하였고, 보관해 둔 지난번 헌혈 검체를 다시 검사하여 그때도 바이러스가 있었음을 확인하였다. 지난번 혈액은 이미 이 환자에게 수혈되었다. 기관은 병원에 수혈받은 사람의 정보를 요청해 받았다. 병원의 수혈 전 검사와 투여 과정에는 잘못이 없었고, 환자는 지금 증상이 없으며 이 사실을 모른다. 혈액관리법에 따라 환자에게 이 사실을 알려야 하는 주체는? A. 수혈을 처방한 의사 B. 수혈한 의료기관의 장 C. 혈액을 공급한 혈액원 D. 관할 보건소장 E. 보건복지부장관 혈액관리법 제8조는 부적격혈액의 수혈로 사고가 생길 위험이 있거나 사고가 났을 때 혈액원이 그 혈액을 수혈받은 사람에게 알리도록 정한다."
+  },
+  {
+   "id": "kmle-2026-2260",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-28",
+   "hash": "b7160cc9",
+   "topic": "Ophthalmology",
+   "subtopic": "Ten Days of a Dim Spot and Bent Lines in the Right Eye during a Stressful Project in a Man in His Early Forties",
+   "tags": [
+    "macula",
+    "metamorphopsia"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-28",
+   "path": "content/kmle/2026/kmle-2026-2260.md",
+   "snippet": "41세 남자가 열흘 전부터 오른쪽 눈 가운데가 어둡게 보여 왔다. 글줄이 휘어 보이고 물건이 왼쪽 눈으로 볼 때보다 작아 보인다. 큰 과제를 맡아 두 달째 잠을 네 시간쯤 잤다. 눈이 아프거나 충혈된 적은 없고 눈을 움직여도 아프지 않다. 당뇨병은 없으며 다친 적도 없다. 오른쪽 눈 시력은 0.6인데 약한 볼록렌즈를 대면 0.9로 나아진다. 왼쪽 눈은 1.0이다. 양쪽 동공의 빛반사는 같고 색각도 정상이다. 눈바닥에서 오른쪽 ",
+   "text": "Ophthalmology Ten Days of a Dim Spot and Bent Lines in the Right Eye during a Stressful Project in a Man in His Early Forties macula metamorphopsia KMLE 2026 / Claude 41세 남자가 열흘 전부터 오른쪽 눈 가운데가 어둡게 보여 왔다. 글줄이 휘어 보이고 물건이 왼쪽 눈으로 볼 때보다 작아 보인다. 큰 과제를 맡아 두 달째 잠을 네 시간쯤 잤다. 눈이 아프거나 충혈된 적은 없고 눈을 움직여도 아프지 않다. 당뇨병은 없으며 다친 적도 없다. 오른쪽 눈 시력은 0.6인데 약한 볼록렌즈를 대면 0.9로 나아진다. 왼쪽 눈은 1.0이다. 양쪽 동공의 빛반사는 같고 색각도 정상이다. 눈바닥에서 오른쪽 황반이 둥글게 살짝 솟아 있으나 출혈, 삼출물, 드루젠은 보이지 않고 시신경유두는 정상이다. 빛간섭단층촬영에서 황반의 감각신경망막 아래에 맑은 액체가 고여 있고 망막 두께의 결손은 없다. 가장 가능성이 높은 진단은? A. 신생혈관 나이관련황반변성 B. 중심장액맥락망막병증 C. 급성 시신경염 D. 전층 황반원공 E. 당뇨황반부종 젊은 남자에서 출혈과 드루젠 없이 감각신경망막 아래에 맑은 액체만 고였다. 망막이 앞으로 밀려 원시 쪽으로 변하므로 볼록렌즈로 시력이 나아진다. 중심장액맥락망막병증이다."
+  },
+  {
+   "id": "kmle-2026-2259",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-28",
+   "hash": "ac44acf4",
+   "topic": "General Surgery",
+   "subtopic": "Sudden Right Lower Belly Pain and a Firm Lump after a Week of Coughing in a Woman in Her Early Seventies on a Blood Thinner",
+   "tags": [
+    "acute-abdomen",
+    "abdominal-wall"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-28",
+   "path": "content/kmle/2026/kmle-2026-2259.md",
+   "snippet": "72세 여자가 오늘 새벽 기침을 심하게 한 직후 오른쪽 아랫배가 갑자기 아파 왔다. 일주일 전부터 감기로 기침이 잦았다. 심방세동으로 와파린을 먹고 있으며 사흘 전 다른 병원에서 항생제를 받아 함께 먹었다. 메스꺼움이나 구토는 없고 어제 저녁까지 식사와 대변이 평소와 같았다. 배 수술을 받은 적은 없다. 오른쪽 아랫배에 7 cm 크기의 단단하고 아픈 덩이가 만져지며 가운데선을 넘지 않는다. 누운 채 고개를 들어 배에 힘을 주게",
+   "text": "General Surgery Sudden Right Lower Belly Pain and a Firm Lump after a Week of Coughing in a Woman in Her Early Seventies on a Blood Thinner acute-abdomen abdominal-wall KMLE 2026 / Claude 72세 여자가 오늘 새벽 기침을 심하게 한 직후 오른쪽 아랫배가 갑자기 아파 왔다. 일주일 전부터 감기로 기침이 잦았다. 심방세동으로 와파린을 먹고 있으며 사흘 전 다른 병원에서 항생제를 받아 함께 먹었다. 메스꺼움이나 구토는 없고 어제 저녁까지 식사와 대변이 평소와 같았다. 배 수술을 받은 적은 없다. 오른쪽 아랫배에 7 cm 크기의 단단하고 아픈 덩이가 만져지며 가운데선을 넘지 않는다. 누운 채 고개를 들어 배에 힘을 주게 하면 덩이가 그대로 만져지고 통증이 더 심해진다. 배의 다른 곳은 부드럽고 장음은 정상이다. 가장 가능성이 높은 진단은? A. 급성 충수염 B. 오른쪽 게실염 C. 급성 장간막 허혈 D. 감돈된 스피겔 탈장 E. 배곧은근집 혈종 기침 직후 생겼고 배에 힘을 주어도 덩이가 그대로 만져지므로 배벽에서 생긴 덩이다. INR 상승과 혈색소 감소가 함께 있어 배곧은근집 안의 출혈이다."
+  },
+  {
+   "id": "kmle-2026-2258",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-28",
+   "hash": "a06717d4",
+   "topic": "General Surgery",
+   "subtopic": "Fever and a Drain Turning Yellow-brown on the Sixth Day after Major Surgery for a Bile Duct Tumor in a Man in His Mid-sixties",
+   "tags": [
+    "postoperative-complication",
+    "hepatobiliary-surgery"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "medium",
+   "date": "2026-12-28",
+   "path": "content/kmle/2026/kmle-2026-2258.md",
+   "snippet": "66세 남자가 아래쪽 담관암으로 췌십이지장절제술을 받고 입원해 있다. 수술 뒤 닷새까지는 열이 없었고 걸어 다니며 미음을 먹었다. 엿새째인 오늘 아침부터 열이 나고 오른쪽 윗배가 묵직하다고 한다. 간 밑에 둔 배액관의 액체가 어제부터 맑은 분홍색에서 누런 갈색으로 바뀌었고, 하루 양은 180 mL에서 60 mL로 줄었다. 의식은 맑고 손발은 따뜻하다. 오른쪽 윗배에 가벼운 압통이 있으나 배 전체는 부드럽고 반발통이나 근육 경직",
+   "text": "General Surgery Fever and a Drain Turning Yellow-brown on the Sixth Day after Major Surgery for a Bile Duct Tumor in a Man in His Mid-sixties postoperative-complication hepatobiliary-surgery KMLE 2026 / Claude 66세 남자가 아래쪽 담관암으로 췌십이지장절제술을 받고 입원해 있다. 수술 뒤 닷새까지는 열이 없었고 걸어 다니며 미음을 먹었다. 엿새째인 오늘 아침부터 열이 나고 오른쪽 윗배가 묵직하다고 한다. 간 밑에 둔 배액관의 액체가 어제부터 맑은 분홍색에서 누런 갈색으로 바뀌었고, 하루 양은 180 mL에서 60 mL로 줄었다. 의식은 맑고 손발은 따뜻하다. 오른쪽 윗배에 가벼운 압통이 있으나 배 전체는 부드럽고 반발통이나 근육 경직이 없다. 수술 상처는 깨끗하고 폐음도 맑다. 혈액과 배액액 배양을 보내고 정맥 항생제를 시작하였다. 다음 처치로 가장 적절한 것은? A. 복부 조영증강 CT B. 경피 배액관 추가 삽입 C. 응급 개복술 D. 배액관 제거 E. 내시경 역행 담관배액 배액액 빌리루빈이 혈청의 세 배를 넘어 담즙이 새고 있다. 열이 나고 배액량이 줄어 고인 곳이 따로 있을 수 있으므로 CT로 위치와 크기를 확인한 뒤 배액 방법을 정한다."
+  },
+  {
+   "id": "kmle-2026-2257",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-28",
+   "hash": "5d07dd5c",
+   "topic": "Obstetrics & Gynecology",
+   "subtopic": "A Routine Scan at Twenty-one Weeks Measuring a Sixteen-millimeter Cervix in a Symptom-free Woman in Her First Pregnancy",
+   "tags": [
+    "preterm-birth-prevention",
+    "cervical-length"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-28",
+   "path": "content/kmle/2026/kmle-2026-2257.md",
+   "snippet": "29세 임신부가 임신 21주에 정밀초음파를 받으러 왔다. 첫 임신이고 태아는 한 명이다. 지금까지 산전검사는 모두 정상이었으며 자궁목 원뿔절제술을 포함해 수술받은 적이 없다. 태아 크기는 주수에 맞고 구조 이상은 보이지 않는다. 태반은 자궁바닥 쪽에 있고 양수량도 정상이다. 질초음파로 잰 자궁목 길이는 16 mm였고 며칠 뒤 다시 재어도 같았다. 배가 뭉치거나 아프지 않고 출혈이나 물 같은 분비물도 없다. 질경 검사에서 바깥 ",
+   "text": "Obstetrics & Gynecology A Routine Scan at Twenty-one Weeks Measuring a Sixteen-millimeter Cervix in a Symptom-free Woman in Her First Pregnancy preterm-birth-prevention cervical-length KMLE 2026 / Claude 29세 임신부가 임신 21주에 정밀초음파를 받으러 왔다. 첫 임신이고 태아는 한 명이다. 지금까지 산전검사는 모두 정상이었으며 자궁목 원뿔절제술을 포함해 수술받은 적이 없다. 태아 크기는 주수에 맞고 구조 이상은 보이지 않는다. 태반은 자궁바닥 쪽에 있고 양수량도 정상이다. 질초음파로 잰 자궁목 길이는 16 mm였고 며칠 뒤 다시 재어도 같았다. 배가 뭉치거나 아프지 않고 출혈이나 물 같은 분비물도 없다. 질경 검사에서 바깥 자궁목구멍은 닫혀 있고 양막은 보이지 않으며, 자궁수축 감시에서 수축이 없다. 다음 처치로 가장 적절한 것은? A. 자궁목 봉축술 B. 프로게스테론 질 투여 C. 니페디핀 경구 투여 D. 베타메타손 근육 주사 E. 입원하여 침상 안정 조산한 적 없는 단태임신에서 중기 자궁목 길이가 25 mm 이하이면 질 프로게스테론이 조산 위험을 줄인다. 자궁목이 닫혀 있고 조산 병력이 없어 봉축술의 대상이 아니다."
+  },
+  {
+   "id": "kmle-2026-2256",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-28",
+   "hash": "eca1a2f9",
+   "topic": "Obstetrics & Gynecology",
+   "subtopic": "Long Heavy Periods Returning Five Months after Delivery in a Nursing Mother in Her Early Thirties Who Wants Another Child Later",
+   "tags": [
+    "contraception",
+    "postpartum"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-28",
+   "path": "content/kmle/2026/kmle-2026-2256.md",
+   "snippet": "33세 여자가 피임 상담을 받으러 왔다. 5개월 전 둘째를 질식분만했고 지금도 하루 여섯 번 모유를 먹인다. 두 달 전부터 월경이 다시 시작되었는데 8일 동안 이어지고 처음 사흘은 한두 시간마다 생리대를 갈며 덩어리도 나온다. 임신 전에도 월경량이 많았다. 3년 뒤쯤 셋째를 가질 생각이라 그때까지 임신을 피하고 싶어 한다. 혈전이나 편두통, 유방 질환을 앓은 적은 없고 담배도 피우지 않는다. 골반 진찰에서 자궁은 정상 크기이고",
+   "text": "Obstetrics & Gynecology Long Heavy Periods Returning Five Months after Delivery in a Nursing Mother in Her Early Thirties Who Wants Another Child Later contraception postpartum KMLE 2026 / Claude 33세 여자가 피임 상담을 받으러 왔다. 5개월 전 둘째를 질식분만했고 지금도 하루 여섯 번 모유를 먹인다. 두 달 전부터 월경이 다시 시작되었는데 8일 동안 이어지고 처음 사흘은 한두 시간마다 생리대를 갈며 덩어리도 나온다. 임신 전에도 월경량이 많았다. 3년 뒤쯤 셋째를 가질 생각이라 그때까지 임신을 피하고 싶어 한다. 혈전이나 편두통, 유방 질환을 앓은 적은 없고 담배도 피우지 않는다. 골반 진찰에서 자궁은 정상 크기이고 분비물이나 압통이 없다. 초음파에서 자궁안 모양은 정상이며 근종이나 용종은 없다. 철분제를 처방하였다. 이 여성에게 가장 적절한 피임 방법은? A. 복합경구피임제 B. 구리 자궁내장치 C. 양쪽 난관결찰술 D. 메드록시프로게스테론 주사 E. 레보노르게스트렐 자궁내장치 모유수유 중이므로 에스트로겐이 없는 방법이 낫고, 월경과다와 철결핍빈혈이 있어 출혈을 줄이는 방법이 필요하다. 레보노르게스트렐 자궁내장치는 둘 다 만족하고 빼면 임신 능력이 곧 돌아온다."
+  },
+  {
+   "id": "kmle-2026-2255",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-28",
+   "hash": "76f9b287",
+   "topic": "Pediatrics",
+   "subtopic": "A Fever Found at Home in a Sixteen-day-old Boy with White Cells in the Urine Who Still Looks Well",
+   "tags": [
+    "febrile-infant",
+    "neonate"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-28",
+   "path": "content/kmle/2026/kmle-2026-2255.md",
+   "snippet": "생후 16일 남아가 세 시간 전부터 몸이 뜨거워 응급실에 왔다. 임신 39주에 질식분만으로 태어났고 출생체중은 3.3 kg이었으며 신생아실에서 별일 없이 퇴원했다. 산모의 산전 선별검사는 정상이었다. 젖을 평소보다 조금 덜 먹지만 토하거나 설사하지 않았고 집에 아픈 사람도 없다. 진찰할 때 깨어 있고 힘차게 울며 달래면 그친다. 앞숫구멍은 편평하고 피부에 발진이나 물집이 없다. 폐음은 깨끗하고 배는 부드럽다. 혈액배양과 도뇨 ",
+   "text": "Pediatrics A Fever Found at Home in a Sixteen-day-old Boy with White Cells in the Urine Who Still Looks Well febrile-infant neonate KMLE 2026 / Claude 생후 16일 남아가 세 시간 전부터 몸이 뜨거워 응급실에 왔다. 임신 39주에 질식분만으로 태어났고 출생체중은 3.3 kg이었으며 신생아실에서 별일 없이 퇴원했다. 산모의 산전 선별검사는 정상이었다. 젖을 평소보다 조금 덜 먹지만 토하거나 설사하지 않았고 집에 아픈 사람도 없다. 진찰할 때 깨어 있고 힘차게 울며 달래면 그친다. 앞숫구멍은 편평하고 피부에 발진이나 물집이 없다. 폐음은 깨끗하고 배는 부드럽다. 혈액배양과 도뇨 소변배양 검체를 받았다. 상태가 안정적이어서 바로 항생제를 시작하려고 한다. 그 전에 추가로 할 검사는? A. 뇌척수액 검사 B. 흉부 X선 촬영 C. 콩팥·방광 초음파 D. 배뇨방광요도조영술 E. 대변 배양검사 생후 21일까지의 발열 영아는 건강해 보이고 소변에서 감염원이 의심되어도 세균수막염 위험이 있어 뇌척수액 검사를 한다. 염증 수치가 정상이라고 생략하지 않는다."
+  },
+  {
+   "id": "kmle-2026-2254",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-28",
+   "hash": "6aa396bd",
+   "topic": "Psychiatry",
+   "subtopic": "Low Mood, Early Waking and Weight Loss in a Man in His Mid-seventies Whose First Pill Had to Be Stopped after Two Weeks",
+   "tags": [
+    "late-life-depression",
+    "antidepressant-choice"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "medium",
+   "date": "2026-12-28",
+   "path": "content/kmle/2026/kmle-2026-2254.md",
+   "snippet": "74세 남자가 석 달 전부터 기운이 없고 즐거운 일이 없다며 아들과 함께 왔다. 새벽 세 시면 깨어 다시 잠들지 못하고 입맛이 없어 체중이 7 kg 줄었다. 살아서 뭐 하나 싶을 때가 있으나 죽으려는 계획은 없다고 한다. 한 달 전 에스시탈로프람을 시작했는데 2주째 어지럽고 멍해져 검사를 받고 끊었다. 그 뒤 어지럼은 사라졌지만 우울한 기분은 그대로이다. 50대에 머리를 다친 뒤 두 차례 발작이 있어 레비티라세탐을 먹고 있다.",
+   "text": "Psychiatry Low Mood, Early Waking and Weight Loss in a Man in His Mid-seventies Whose First Pill Had to Be Stopped after Two Weeks late-life-depression antidepressant-choice KMLE 2026 / Claude 74세 남자가 석 달 전부터 기운이 없고 즐거운 일이 없다며 아들과 함께 왔다. 새벽 세 시면 깨어 다시 잠들지 못하고 입맛이 없어 체중이 7 kg 줄었다. 살아서 뭐 하나 싶을 때가 있으나 죽으려는 계획은 없다고 한다. 한 달 전 에스시탈로프람을 시작했는데 2주째 어지럽고 멍해져 검사를 받고 끊었다. 그 뒤 어지럼은 사라졌지만 우울한 기분은 그대로이다. 50대에 머리를 다친 뒤 두 차례 발작이 있어 레비티라세탐을 먹고 있다. 전립샘비대증으로 소변 줄기가 약하고 심전도에는 예전부터 완전왼갈래차단이 있다. 기억력 검사는 정상이고 이뇨제는 먹지 않는다. 새로 시작할 약물로 가장 적절한 것은? A. 벤라팍신 B. 설트랄린 C. 노르트립틸린 D. 미르타자핀 E. 부프로피온 에스시탈로프람을 쓰는 동안 나트륨이 125로 떨어졌다가 끊은 뒤 회복했다. 저나트륨혈증 위험이 상대적으로 낮고 잠과 식욕에도 도움이 되며 발작 병력과 전도장애에도 쓸 만한 미르타자핀을 고른다."
+  },
+  {
+   "id": "kmle-2026-2253",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-28",
+   "hash": "76fe87cc",
+   "topic": "Neurology",
+   "subtopic": "A Sudden Collapse in Front of the Television with Ten Seconds of Arm Jerking in a Man in His Early Seventies",
+   "tags": [
+    "transient-loss-of-consciousness",
+    "ecg"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-28",
+   "path": "content/kmle/2026/kmle-2026-2253.md",
+   "snippet": "72세 남자가 한 시간 전 의식을 잃었다가 깨어나 아내와 함께 왔다. 소파에 앉아 텔레비전을 보던 중 아무 예고 없이 고개를 떨구었다. 아내는 얼굴이 하얘지고 몇 초 뒤 양팔이 불규칙하게 10초쯤 움찔거렸다고 한다. 전체 시간은 30초쯤이었고 깨어나자마자 아내를 알아보고 하던 이야기를 이어 갔다. 혀를 깨물지 않았으나 소변을 조금 지렸다. 2주 전에도 식탁에 앉아 있다가 비슷하게 잠깐 정신을 잃었다. 뇌전증이나 머리를 다친 적",
+   "text": "Neurology A Sudden Collapse in Front of the Television with Ten Seconds of Arm Jerking in a Man in His Early Seventies transient-loss-of-consciousness ecg KMLE 2026 / Claude 72세 남자가 한 시간 전 의식을 잃었다가 깨어나 아내와 함께 왔다. 소파에 앉아 텔레비전을 보던 중 아무 예고 없이 고개를 떨구었다. 아내는 얼굴이 하얘지고 몇 초 뒤 양팔이 불규칙하게 10초쯤 움찔거렸다고 한다. 전체 시간은 30초쯤이었고 깨어나자마자 아내를 알아보고 하던 이야기를 이어 갔다. 혀를 깨물지 않았으나 소변을 조금 지렸다. 2주 전에도 식탁에 앉아 있다가 비슷하게 잠깐 정신을 잃었다. 뇌전증이나 머리를 다친 적은 없고 고혈압으로 암로디핀만 먹는다. 신경학적 진찰은 정상이다. 누웠다가 일어선 뒤 3분 동안 혈압은 떨어지지 않았다. 심전도는 그림과 같다. 의식을 잃은 원인은? A. 뇌전증 발작 B. 혈관미주신경실신 C. 기립저혈압 D. 심장성 실신 E. 심인성 비뇌전증발작 창백해진 뒤 짧게 움찔거리고 바로 맑게 깨어난 것은 뇌로 가는 혈류가 잠깐 끊긴 실신이다. 앉은 채 예고 없이 쓰러졌고 심전도에서 P파와 QRS가 따로 움직이므로 심장성 실신이다."
+  },
+  {
+   "id": "kmle-2026-2252",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-28",
+   "hash": "c75fdfd5",
+   "topic": "Rheumatology",
+   "subtopic": "Ten Weeks of Swollen Knuckles and Wrists in a Woman in Her Mid-forties Whose Father Has a Scaly Skin Disease",
+   "tags": [
+    "polyarthritis",
+    "morning-stiffness"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-28",
+   "path": "content/kmle/2026/kmle-2026-2252.md",
+   "snippet": "44세 여자가 10주 전부터 양손이 붓고 아파서 왔다. 아침에 손이 뻣뻣해 주먹을 쥐기까지 한 시간 반쯤 걸리고 움직이면 조금씩 풀린다. 아버지가 팔꿈치와 두피의 건선으로 치료받고 있어 같은 병이 아닌지 걱정한다. 최근 감기나 설사를 앓은 적이 없고 어린아이와 지내지도 않는다. 양쪽 손목과 둘째·셋째 손허리손가락관절, 몸쪽 손가락뼈사이관절이 붓고 누르면 아프다. 손가락 끝마디는 붓지 않았다. 두피와 배꼽 둘레, 팔꿈치의 피부는",
+   "text": "Rheumatology Ten Weeks of Swollen Knuckles and Wrists in a Woman in Her Mid-forties Whose Father Has a Scaly Skin Disease polyarthritis morning-stiffness KMLE 2026 / Claude 44세 여자가 10주 전부터 양손이 붓고 아파서 왔다. 아침에 손이 뻣뻣해 주먹을 쥐기까지 한 시간 반쯤 걸리고 움직이면 조금씩 풀린다. 아버지가 팔꿈치와 두피의 건선으로 치료받고 있어 같은 병이 아닌지 걱정한다. 최근 감기나 설사를 앓은 적이 없고 어린아이와 지내지도 않는다. 양쪽 손목과 둘째·셋째 손허리손가락관절, 몸쪽 손가락뼈사이관절이 붓고 누르면 아프다. 손가락 끝마디는 붓지 않았다. 두피와 배꼽 둘레, 팔꿈치의 피부는 깨끗하고 손톱에 파인 자국이 없으며 발꿈치도 아프지 않다. 입안 궤양이나 얼굴 발진은 없다. 손 X선에서 연부조직 부기만 보였다. 가장 가능성이 높은 진단은? A. 건선관절염 B. 전신홍반루푸스 C. 류마티스관절염 D. 파보바이러스 B19 관절염 E. 손의 골관절염 손목과 손허리손가락관절을 대칭으로 침범한 염증성 관절염이 6주 넘게 이어지고 항CCP항체가 높다. 류마티스인자가 음성이어도 류마티스관절염으로 진단할 수 있다."
+  },
+  {
+   "id": "kmle-2026-2251",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-28",
+   "hash": "af86fbdf",
+   "topic": "Nephrology",
+   "subtopic": "A Steady Two-year Fall in Kidney Function in a Man in His Late Thirties Whose Father Started Dialysis at Fifty-two",
+   "tags": [
+    "cystic-kidney-disease",
+    "ckd-progression"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-28",
+   "path": "content/kmle/2026/kmle-2026-2251.md",
+   "snippet": "38세 남자가 정기 진료를 받으러 왔다. 5년 전 가족 검진에서 양쪽 콩팥이 크고 낭종이 셀 수 없이 많다는 말을 들었다. 아버지는 같은 병으로 52세에 투석을 시작했다. 3년째 텔미사르탄을 먹고 있으며 집에서 잰 혈압은 120/75 mmHg 안팎이다. 소금을 줄이고 담배도 끊었다. 옆구리가 아프거나 열이 난 적은 없고 소변에 피가 비친 적도 없다. 당뇨병과 간질환은 없으며 사무직이라 물을 마시고 화장실에 가는 데 불편이 없다",
+   "text": "Nephrology A Steady Two-year Fall in Kidney Function in a Man in His Late Thirties Whose Father Started Dialysis at Fifty-two cystic-kidney-disease ckd-progression KMLE 2026 / Claude 38세 남자가 정기 진료를 받으러 왔다. 5년 전 가족 검진에서 양쪽 콩팥이 크고 낭종이 셀 수 없이 많다는 말을 들었다. 아버지는 같은 병으로 52세에 투석을 시작했다. 3년째 텔미사르탄을 먹고 있으며 집에서 잰 혈압은 120/75 mmHg 안팎이다. 소금을 줄이고 담배도 끊었다. 옆구리가 아프거나 열이 난 적은 없고 소변에 피가 비친 적도 없다. 당뇨병과 간질환은 없으며 사무직이라 물을 마시고 화장실에 가는 데 불편이 없다. 자기공명영상으로 잰 콩팥 부피는 나이와 키에 견주어 빠른 진행군에 해당했다. 신기능이 떨어지는 속도를 늦추기 위해 추가할 약물은? A. 에베로리무스 B. 스피로노락톤 C. 톨밥탄 D. 푸로세미드 E. 다파글리플로진 보통염색체우성 다낭콩팥병에서 사구체여과율이 해마다 8 mL/분쯤 줄고 콩팥 부피도 빠른 진행군이다. 간기능이 정상이고 물을 충분히 마실 수 있어 바소프레신 V2 수용체 길항제를 쓸 조건을 갖췄다."
+  },
+  {
+   "id": "kmle-2026-2250",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-28",
+   "hash": "22fb4dd3",
+   "topic": "Pulmonology",
+   "subtopic": "Breathlessness on Sitting Up That Eases on Lying Flat in a Man in His Mid-fifties with Long-standing Liver Disease",
+   "tags": [
+    "hypoxemia-mechanism",
+    "cirrhosis"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-28",
+   "path": "content/kmle/2026/kmle-2026-2250.md",
+   "snippet": "55세 남자가 여섯 달 전부터 숨이 차다며 왔다. 일어나 앉거나 서면 심해지고 누우면 편해진다. 8년 전 B형간염에 의한 간경변증을 진단받아 항바이러스제를 먹고 있다. 담배는 피운 적이 없고 기침이나 가래는 없다. 앞가슴에 거미혈관종이 여러 개 있고 손가락 끝이 곤봉 모양이다. 폐음은 깨끗하고 양쪽 폐 아래쪽 타진음도 정상이며 배와 다리는 붓지 않았다. 흉부 X선과 폐활량은 정상이었다. 심장초음파에서 우심실 크기와 추정 폐동맥",
+   "text": "Pulmonology Breathlessness on Sitting Up That Eases on Lying Flat in a Man in His Mid-fifties with Long-standing Liver Disease hypoxemia-mechanism cirrhosis KMLE 2026 / Claude 55세 남자가 여섯 달 전부터 숨이 차다며 왔다. 일어나 앉거나 서면 심해지고 누우면 편해진다. 8년 전 B형간염에 의한 간경변증을 진단받아 항바이러스제를 먹고 있다. 담배는 피운 적이 없고 기침이나 가래는 없다. 앞가슴에 거미혈관종이 여러 개 있고 손가락 끝이 곤봉 모양이다. 폐음은 깨끗하고 양쪽 폐 아래쪽 타진음도 정상이며 배와 다리는 붓지 않았다. 흉부 X선과 폐활량은 정상이었다. 심장초음파에서 우심실 크기와 추정 폐동맥압은 정상이었다. 흔든 식염수를 팔 정맥에 주사하자 오른심방에 기포가 보인 뒤 다섯 번째 박동에 왼심방에 기포가 나타났다. 산소분압이 낮아진 주된 기전은? A. 폐동맥 수축과 재형성 B. 폐 모세혈관의 확장 C. 난원공을 지나는 혈류 D. 복수의 가슴막안 이동 E. 폐포 환기의 감소 간경변증에서 폐 모세혈관이 넓어지면 혈액이 충분히 산소화되지 못한 채 지나간다. 기포가 세 박동을 넘겨 왼심방에 나타난 것은 피가 건너가는 통로가 심장이 아니라 폐 안에 있음을 뜻한다."
+  },
+  {
+   "id": "kmle-2026-2249",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-28",
+   "hash": "166a9bd3",
+   "topic": "Cardiology",
+   "subtopic": "High Readings in Both Arms at a Job Checkup with Calves That Tire on Stairs in a Man in His Mid-twenties",
+   "tags": [
+    "secondary-hypertension",
+    "young-adult"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-28",
+   "path": "content/kmle/2026/kmle-2026-2249.md",
+   "snippet": "26세 남자가 입사 검진에서 혈압이 높다는 말을 듣고 왔다. 고등학생 때부터 계단을 여러 층 오르거나 오래 달리면 양쪽 종아리가 쉽게 지쳐 쉬어야 했고 가끔 코피가 났다. 최근 열이 나거나 체중이 줄지 않았고 관절도 아프지 않았다. 먹는 약은 없으며 부모의 혈압은 정상이다. 양쪽 손목 맥박은 세기가 같고 힘차다. 넙다리동맥 맥박은 양쪽 모두 약하고 손목 맥박보다 늦게 만져진다. 목과 배에서는 혈관 잡음이 들리지 않는다. 왼쪽 ",
+   "text": "Cardiology High Readings in Both Arms at a Job Checkup with Calves That Tire on Stairs in a Man in His Mid-twenties secondary-hypertension young-adult KMLE 2026 / Claude 26세 남자가 입사 검진에서 혈압이 높다는 말을 듣고 왔다. 고등학생 때부터 계단을 여러 층 오르거나 오래 달리면 양쪽 종아리가 쉽게 지쳐 쉬어야 했고 가끔 코피가 났다. 최근 열이 나거나 체중이 줄지 않았고 관절도 아프지 않았다. 먹는 약은 없으며 부모의 혈압은 정상이다. 양쪽 손목 맥박은 세기가 같고 힘차다. 넙다리동맥 맥박은 양쪽 모두 약하고 손목 맥박보다 늦게 만져진다. 목과 배에서는 혈관 잡음이 들리지 않는다. 왼쪽 복장뼈 가장자리에서 수축기 잡음이 들리고 등 쪽 어깨뼈 사이에서도 이어 들린다. 가장 가능성이 높은 진단은? A. 타카야수 동맥염 B. 콩팥동맥 섬유근육형성이상 C. 왼쪽 빗장밑동맥 협착 D. 대동맥 축착 E. 일차 알도스테론증 두 팔의 혈압은 같이 높고 두 다리는 같이 낮다. 좁아진 곳은 왼쪽 빗장밑동맥이 갈라진 뒤의 대동맥이며, 젊은 나이와 늦은 넙다리동맥 맥박이 대동맥 축착을 가리킨다."
+  },
   {
    "id": "rs-2026-0005",
    "type": "reasoning",
