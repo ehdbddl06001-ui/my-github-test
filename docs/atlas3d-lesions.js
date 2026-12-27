@@ -1,7 +1,7 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/atlas/lesions.yaml + content/concepts · content/imaging  →  `python pipelines/export_atlas_lesions.py`로 재생성
 window.ATLAS3D_LESIONS = {
- "generated": "2026-12-27",
+ "generated": "2026-12-28",
  "categories": {
   "fracture": "골절",
   "dislocation": "탈구 · 아탈구",
@@ -3972,6 +3972,38 @@ window.ATLAS3D_LESIONS = {
     },
     {
      "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-1155.jpg",
+     "modality": "CLINICAL_PHOTO",
+     "title": "류마티스·근골격 — 계단을 오르기 힘든 여성",
+     "findings": "사진에서 손가락 관절의 등쪽마다 보라색의 납작한 구진이 있고 관절 사이는 덜하다. 고트론 구진이다. 눈꺼풀의 보랏빛 부종, 대칭 근위약, 높은 크레아틴키나아제와 함께 피부근염이 분명하다. 성인 피부근염은 암과 함께 오는 일이 잦고, 특히 항TIF1γ 항체가 있으면 위험이 가장 높다. 체중도 줄었으므로 흉부 · 복부 · 골반 CT 로 숨은 암을 찾는다.",
+     "look": [],
+     "answer": "흉부 · 복부 · 골반 CT",
+     "caption": "손등 임상 사진 — 출판된 증례 그림 (PMC Open Access Subset, CC BY — 크롭·보정 없음)",
+     "conceptId": "",
+     "qid": "imaging-2026-1155",
+     "credit": "Dermatomyositis with positive anti‐TIF1 gamma antibodies in an adult female: A case report. Clin Case Rep. 2023 Nov 20;11(11):e8215. doi: 10.1002/ccr3.8215 (CC BY) — FIGURE 1",
+     "license": "CC BY",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10660285/",
+     "auto": true
+    },
+    {
+     "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-1153.png",
+     "modality": "MG",
+     "title": "외과 — 선별 유방촬영에서 석회가 보인 여성",
+     "findings": "영상의 석회는 굵고 매끈하며 테두리가 희고 가운데가 비어 보인다. 중심이 투명한 석회는 지방괴사나 기름낭의 벽에 생기는 전형적인 양성 석회다. 가는 점이나 선 모양이 아니고 무리를 짓지도 않는다. 예전의 외상과도 맞는다. BI-RADS 2 이므로 추가 검사 없이 정기 선별검사로 돌아간다.",
+     "look": [],
+     "answer": "정기 선별검사",
+     "caption": "유방촬영 두미 방향 영상에서 한 부분만 잘라 확대한 사진 (TCIA, CC BY 3.0 — 크롭과 등비 축소만, 표시 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
+     "conceptId": "",
+     "qid": "imaging-2026-1153",
+     "credit": "CBIS-DDSM, The Cancer Imaging Archive (CC BY 3.0) · P_00041 LEFT CC",
+     "license": "Creative Commons Attribution 3.0 Unported",
+     "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.9590.100.1.2.272917492411709393015036949944104292812",
+     "auto": true
+    },
+    {
+     "kind": "imaging",
      "src": "assets/imaging/imaging-2026-1131.png",
      "modality": "XR_MSK",
      "title": "류마티스·근골격 — 손목을 다친 날 밤의 손저림",
@@ -3984,38 +4016,6 @@ window.ATLAS3D_LESIONS = {
      "credit": "FracAtlas (figshare, CC BY 4.0)",
      "license": "Creative Commons Attribution 4.0 International",
      "url": "https://figshare.com/articles/dataset/The_dataset/22363012",
-     "auto": true
-    },
-    {
-     "kind": "imaging",
-     "src": "assets/imaging/imaging-2026-1103.jpg",
-     "modality": "XR_MSK",
-     "title": "류마티스·근골격 — 갑자기 손목이 부은 노인",
-     "findings": "X선에서 월상골과 요골 사이 관절연골을 따라 가는 흰 선이 보인다(화살표) — 연골석회화증이다. 관절액의 약한 양성 복굴절 마름모 결정은 칼슘피로인산이다. 고령, 급성 질환 뒤에 온 손목 · 무릎의 급성 단관절염이라는 경과도 맞는다. 그람 염색이 음성이어도 배양 결과는 끝까지 확인한다.",
-     "look": [],
-     "answer": "칼슘피로인산 결정 관절염",
-     "caption": "왼쪽 손목 전후면 단순 X선, 노란 화살표는 원 그림의 것 — 출판된 증례 그림 (PMC Open Access Subset, CC BY — 크롭·보정 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
-     "conceptId": "",
-     "qid": "imaging-2026-1103",
-     "credit": "Pseudogout Masquerading as Septic Arthritis in a Patient With Rheumatoid Arthritis. Cureus. 2025 Sep 17;17(9):e92545. doi: 10.7759/cureus.92545 (CC BY) — Figure 1",
-     "license": "CC BY",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12535428/",
-     "auto": true
-    },
-    {
-     "kind": "imaging",
-     "src": "assets/imaging/imaging-2026-1078.png",
-     "modality": "XR_MSK",
-     "title": "류마티스·근골격 — 석고붕대를 푼 뒤 손목에 만져지는 단단한 혹",
-     "findings": "측면 X선에서 원위 요골 골간단의 골절선이 흐려지며 메워지고, 그 주위 피질을 따라 매끈하고 단단하게 붙은 골막 신생골(가골)이 있다. 넘어진 지 4주에 해당하는 정상 골절 치유이고, 만져지는 혹은 이 가골이다. 통증 · 열 · 염증 수치가 없고, 골막 반응이 골절 부위에 국한된 연속된 모양이라 종양 · 감염의 공격적 양상이 아니다. 소아의 가골은 몇 달에 걸쳐 재형성되어 사라지므로 경과 관찰한다.",
-     "look": [],
-     "answer": "경과 관찰",
-     "caption": "왼쪽 손목 측면 단순 X선, L 표지는 원본의 것 — 크기 조정만 (GRAZPEDWRI-DX, figshare, CC BY 4.0 — 크롭·보정 없음)",
-     "conceptId": "",
-     "qid": "imaging-2026-1078",
-     "credit": "GRAZPEDWRI-DX (figshare, CC BY 4.0)",
-     "license": "Creative Commons Attribution 4.0 International",
-     "url": "https://figshare.com/articles/dataset/GRAZPEDWRI-DX/14825193",
      "auto": true
     }
    ]
@@ -8560,6 +8560,22 @@ window.ATLAS3D_LESIONS = {
     },
     {
      "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-1162.png",
+     "modality": "MR",
+     "title": "신경 — 입원 이틀째 졸려 하는 뇌경색 환자",
+     "findings": "확산강조영상에서 환자 오른쪽 중간대뇌동맥 영역 거의 전부가 하얗고 ADC 지도에서 같은 곳이 어둡다. 아주 넓은 급성 경색이다. 30시간째 의식이 나빠지고 정중선이 8 mm 밀렸으며 오른쪽 동공이 커지기 시작했다. 부은 뇌가 뇌줄기를 누르는 악성 뇌부종이다. 약으로 잡히지 않으므로 머리뼈 반쪽을 떼고 경막을 열어 뇌가 밖으로 부풀 자리를 만드는 감압 편측두개절제술을 한다.",
+     "look": [],
+     "answer": "감압 편측두개절제술",
+     "caption": "뇌 MRI 축상면 — 왼쪽: 확산강조영상(b1000), 오른쪽: 같은 단면의 ADC 지도, 화면 왼쪽 = 환자 오른쪽 (Zenodo 공개 데이터, CC BY 4.0 — 창 조절·확대만, 표시 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
+     "conceptId": "",
+     "qid": "imaging-2026-1162",
+     "credit": "ISLES 2022 (Zenodo, CC BY 4.0) · strokecase0240",
+     "license": "Creative Commons Attribution 4.0 International",
+     "url": "https://zenodo.org/records/7153326",
+     "auto": true
+    },
+    {
+     "kind": "imaging",
      "src": "assets/imaging/imaging-2026-0959.png",
      "modality": "MR",
      "title": "Neuroradiology — sudden visual complaint in an older man",
@@ -9769,6 +9785,22 @@ window.ATLAS3D_LESIONS = {
      "license": "CC BY",
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12045655/",
      "auto": false
+    },
+    {
+     "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-1150.jpg",
+     "modality": "ULTRASOUND",
+     "title": "순환기 — 숨이 차고 혈압이 떨어진 남성",
+     "findings": "초음파에서 심장 앞쪽과 뒤쪽을 빙 둘러 검은(무에코) 띠가 있다. 심낭에 물이 찬 것이다. 여기에 저혈압, 목정맥 확장, 먼 심음, 22 mmHg 의 기이맥이 있으므로 심낭압전이다. 심장 밖의 압력을 낮추어야 심실이 다시 채워진다. 응고 검사도 정상이므로 바로 심낭천자를 한다. 뽑은 액은 세포검사와 유세포검사를 보내 원인을 찾는다.",
+     "look": [],
+     "answer": "심낭천자",
+     "caption": "경흉부 심장초음파 흉골연 장축 단면, 노란 화살표는 원 그림의 것 — 출판된 증례 그림 (PMC Open Access Subset, CC BY — 크롭·보정 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
+     "conceptId": "",
+     "qid": "imaging-2026-1150",
+     "credit": "T-lymphoblastic Leukemia/lymphoma presenting as pericardial tamponade: a case report and literature review. Oxf Med Case Reports. 2026 Nov 2;2026(11):omag065. doi: 10.1093/omcr/omag065 (CC BY) — Figure 2",
+     "license": "CC BY",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752415/",
+     "auto": true
     }
    ]
   },
@@ -10766,6 +10798,22 @@ window.ATLAS3D_LESIONS = {
     },
     {
      "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-1153.png",
+     "modality": "MG",
+     "title": "외과 — 선별 유방촬영에서 석회가 보인 여성",
+     "findings": "영상의 석회는 굵고 매끈하며 테두리가 희고 가운데가 비어 보인다. 중심이 투명한 석회는 지방괴사나 기름낭의 벽에 생기는 전형적인 양성 석회다. 가는 점이나 선 모양이 아니고 무리를 짓지도 않는다. 예전의 외상과도 맞는다. BI-RADS 2 이므로 추가 검사 없이 정기 선별검사로 돌아간다.",
+     "look": [],
+     "answer": "정기 선별검사",
+     "caption": "유방촬영 두미 방향 영상에서 한 부분만 잘라 확대한 사진 (TCIA, CC BY 3.0 — 크롭과 등비 축소만, 표시 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
+     "conceptId": "",
+     "qid": "imaging-2026-1153",
+     "credit": "CBIS-DDSM, The Cancer Imaging Archive (CC BY 3.0) · P_00041 LEFT CC",
+     "license": "Creative Commons Attribution 3.0 Unported",
+     "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.9590.100.1.2.272917492411709393015036949944104292812",
+     "auto": true
+    },
+    {
+     "kind": "imaging",
      "src": "assets/imaging/imaging-2026-1128.png",
      "modality": "MG",
      "title": "외과 — 검진 유방촬영에서 재검사를 권유받은 여성",
@@ -10794,22 +10842,6 @@ window.ATLAS3D_LESIONS = {
      "credit": "CBIS-DDSM, The Cancer Imaging Archive (CC BY 3.0) · P_00445 LEFT MLO",
      "license": "Creative Commons Attribution 3.0 Unported",
      "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.9590.100.1.2.276800539010332102615505729721912100322",
-     "auto": true
-    },
-    {
-     "kind": "imaging",
-     "src": "assets/imaging/imaging-2026-0910.png",
-     "modality": "MG",
-     "title": "외과계 — 검진 유방촬영의 불규칙한 종괴",
-     "findings": "유방촬영에서 경계가 불규칙하고 주변으로 가는 선(침상)이 뻗는 고밀도 종괴가 있다 — 2년 전에는 없던 병변이며 BI-RADS 5(악성 가능성 95% 이상)에 해당한다. BI-RADS 4·5 는 조직 진단이 다음 단계이고, 표준은 영상 유도(초음파 또는 정위) 중심부 바늘생검이다. 수술 범위·항암 순서는 조직형과 수용체(ER·PR·HER2) 결과를 본 뒤 정한다.",
-     "look": [],
-     "answer": "중심부 바늘생검",
-     "caption": "유방촬영 내외사위(MLO) 영상에서 병변 둘레만 잘라 확대한 사진 (TCIA, CC BY 3.0 — 크롭과 등비 축소만, 표시 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
-     "conceptId": "",
-     "qid": "imaging-2026-0910",
-     "credit": "CBIS-DDSM, The Cancer Imaging Archive (CC BY 3.0) · P_00296 LEFT MLO",
-     "license": "Creative Commons Attribution 3.0 Unported",
-     "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.9590.100.1.2.205940907212865861439105350533077325098",
      "auto": true
     }
    ]
@@ -13136,23 +13168,29 @@ window.ATLAS3D_LESIONS = {
     "category": "lesion"
    }
   ],
+  "imaging-2026-1155": [
+   {
+    "id": "lesion.rheum.wrist-cppd-ra",
+    "scene": "o3d-hand",
+    "title": "손목 삼각섬유연골(TFCC) 석회화 · 류마티스 관절염 변형",
+    "category": "lesion"
+   }
+  ],
+  "imaging-2026-1153": [
+   {
+    "id": "lesion.rheum.wrist-cppd-ra",
+    "scene": "o3d-hand",
+    "title": "손목 삼각섬유연골(TFCC) 석회화 · 류마티스 관절염 변형",
+    "category": "lesion"
+   },
+   {
+    "id": "lesion.gs.breast-lesions",
+    "scene": "hra-breast",
+    "title": "유방암 · 섬유샘종 · 관내유두종 · 미세석회 (US · MG · MRI)",
+    "category": "lesion"
+   }
+  ],
   "imaging-2026-1131": [
-   {
-    "id": "lesion.rheum.wrist-cppd-ra",
-    "scene": "o3d-hand",
-    "title": "손목 삼각섬유연골(TFCC) 석회화 · 류마티스 관절염 변형",
-    "category": "lesion"
-   }
-  ],
-  "imaging-2026-1103": [
-   {
-    "id": "lesion.rheum.wrist-cppd-ra",
-    "scene": "o3d-hand",
-    "title": "손목 삼각섬유연골(TFCC) 석회화 · 류마티스 관절염 변형",
-    "category": "lesion"
-   }
-  ],
-  "imaging-2026-1078": [
    {
     "id": "lesion.rheum.wrist-cppd-ra",
     "scene": "o3d-hand",
@@ -13414,6 +13452,14 @@ window.ATLAS3D_LESIONS = {
     "category": "vascular"
    }
   ],
+  "imaging-2026-1162": [
+   {
+    "id": "lesion.neuro.stroke-mca-pca",
+    "scene": "brain",
+    "title": "급성 허혈성 뇌졸중 (MCA · 열공 · PCA 뇌경색 MRI)",
+    "category": "vascular"
+   }
+  ],
   "imaging-2026-0959": [
    {
     "id": "lesion.neuro.stroke-mca-pca",
@@ -13583,6 +13629,14 @@ window.ATLAS3D_LESIONS = {
    }
   ],
   "imaging-2026-0271": [
+   {
+    "id": "lesion.cardio.myocarditis-tamponade-coronary",
+    "scene": "heart",
+    "title": "심근염 LGE · 심장압전 · 가와사키 관상동맥류",
+    "category": "vascular"
+   }
+  ],
+  "imaging-2026-1150": [
    {
     "id": "lesion.cardio.myocarditis-tamponade-coronary",
     "scene": "heart",
@@ -13811,14 +13865,6 @@ window.ATLAS3D_LESIONS = {
    }
   ],
   "imaging-2026-1074": [
-   {
-    "id": "lesion.gs.breast-lesions",
-    "scene": "hra-breast",
-    "title": "유방암 · 섬유샘종 · 관내유두종 · 미세석회 (US · MG · MRI)",
-    "category": "lesion"
-   }
-  ],
-  "imaging-2026-0910": [
    {
     "id": "lesion.gs.breast-lesions",
     "scene": "hra-breast",
