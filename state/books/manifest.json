@@ -557,9 +557,9 @@
    ]
   },
   "소아청소년과": {
-   "hash": "d64448855d3380d87f72",
-   "version": 26,
-   "date": "2026-12-25",
+   "hash": "38881ef6c7f17247bbfa",
+   "version": 27,
+   "date": "2026-12-27",
    "file": "MedKOS_학습서_소아청소년과.pdf",
    "pages": 27,
    "template_version": 13,
@@ -585,7 +585,7 @@
     "cn.peds.croup.severity-based-treatment": {
      "title": "크룹 — 조용할 때의 천명이 치료를 정한다",
      "page": 7,
-     "concept_hash": "46bcdc0d344a845c",
+     "concept_hash": "ec327c5e4d275d37",
      "concept_version": 1
     },
     "cn.peds.kawasaki.acute-ivig": {
@@ -645,9 +645,9 @@
    },
    "drive": {
     "id": "1LS7tpD1YghoS8oXL3bHjGwtp0umENFev",
-    "md5": "e890fc37ef257594d2ab36276dfe2888",
-    "version": 26,
-    "uploaded": "2026-12-25T10:42:27+09:00"
+    "md5": "8fe9d0ffc1dc2e521aebb2c6a6742d24",
+    "version": 27,
+    "uploaded": "2026-12-27T10:05:18+09:00"
    },
    "archive": [
     "MedKOS_학습서_소아청소년과_v1_2026-09-22.pdf",
@@ -675,11 +675,11 @@
     "MedKOS_학습서_소아청소년과_v23_2026-12-20.pdf",
     "MedKOS_학습서_소아청소년과_v24_2026-12-23.pdf",
     "MedKOS_학습서_소아청소년과_v25_2026-12-24.pdf",
-    "MedKOS_학습서_소아청소년과_v26_2026-12-25.pdf"
+    "MedKOS_학습서_소아청소년과_v26_2026-12-25.pdf",
+    "MedKOS_학습서_소아청소년과_v27_2026-12-27.pdf"
    ],
    "changes": [
-    "내용 갱신: 가와사키병 급성기 — 면역글로불린이 중심, aspirin(아스피린)은 보조 (정리본 v3 → v4)",
-    "내용 갱신: STEC 용혈요독증후군 — 지지치료, 항생제·혈장교환은 안 한다 (정리본 v4 → v5)"
+    "내용 수정: 크룹 — 조용할 때의 천명이 치료를 정한다"
    ]
   },
   "안과": {
@@ -2131,9 +2131,9 @@
    "retired": "2026-11-24"
   },
   "감염내과": {
-   "hash": "68eee0970dedebfd1560",
-   "version": 27,
-   "date": "2026-12-24",
+   "hash": "df6d4e4164551f8d443a",
+   "version": 28,
+   "date": "2026-12-27",
    "file": "MedKOS_학습서_감염내과.pdf",
    "pages": 27,
    "template_version": 13,
@@ -2147,7 +2147,7 @@
     "cn.pulm.lung-abscess.nonresolving-ct": {
      "title": "폐농양이 낫지 않으면 — 약보다 흉부 CT 먼저",
      "page": 3,
-     "concept_hash": "bf1eb2b74cee858d",
+     "concept_hash": "31e9396ca8685ce9",
      "concept_version": 1
     },
     "cn.id.acute-cystitis.empiric-antibiotic-choice": {
@@ -2225,9 +2225,9 @@
    },
    "drive": {
     "id": "17y_t3MJ8FEmptH1TKsbhSbqOS8o6o0II",
-    "md5": "90de7227d2c756c4c44c6c125cb0d012",
-    "version": 27,
-    "uploaded": "2026-12-24T10:48:38+09:00"
+    "md5": "2dddd40d6e7a8b7b8a4b039b5c688797",
+    "version": 28,
+    "uploaded": "2026-12-27T10:05:18+09:00"
    },
    "archive": [
     "MedKOS_학습서_감염내과_v1_2026-09-25.pdf",
@@ -2256,10 +2256,11 @@
     "MedKOS_학습서_감염내과_v24_2026-12-07.pdf",
     "MedKOS_학습서_감염내과_v25_2026-12-11.pdf",
     "MedKOS_학습서_감염내과_v26_2026-12-23.pdf",
-    "MedKOS_학습서_감염내과_v27_2026-12-24.pdf"
+    "MedKOS_학습서_감염내과_v27_2026-12-24.pdf",
+    "MedKOS_학습서_감염내과_v28_2026-12-27.pdf"
    ],
    "changes": [
-    "새 단원: 폐농양이 낫지 않으면 — 약보다 흉부 CT 먼저"
+    "내용 수정: 폐농양이 낫지 않으면 — 약보다 흉부 CT 먼저"
    ]
   },
   "소화기내과": {
@@ -2499,11 +2500,11 @@
    ]
   },
   "비뇨의학과": {
-   "hash": "a2746e808f7ff34ecc00",
-   "version": 9,
-   "date": "2026-12-23",
+   "hash": "32b2e3347ecdb763b285",
+   "version": 10,
+   "date": "2026-12-27",
    "file": "MedKOS_학습서_비뇨의학과.pdf",
-   "pages": 4,
+   "pages": 5,
    "template_version": 13,
    "units": {
     "cn.uro.testis-histology.leydig-lh-target": {
@@ -2511,13 +2512,19 @@
      "page": 2,
      "concept_hash": "3034046935f1911b",
      "concept_version": 3
+    },
+    "cn.uro.late-onset-hypogonadism.testosterone-replacement-decision": {
+     "title": "남성 저테스토스테론 — 증상과 반복 검사가 먼저다",
+     "page": 4,
+     "concept_hash": "b0c3086738d10e6d",
+     "concept_version": 1
     }
    },
    "drive": {
     "id": "1RV2zyMBw8OO3rtrSfsIgW0Fm1Whmiu6T",
-    "md5": "6849a8f932a4176b3515382f087c2cb7",
-    "version": 9,
-    "uploaded": "2026-12-23T10:47:35+09:00"
+    "md5": "de687d324c26fe2ea8379d3bf79a638c",
+    "version": 10,
+    "uploaded": "2026-12-27T10:05:18+09:00"
    },
    "archive": [
     "MedKOS_학습서_비뇨의학과_v1_2026-09-25.pdf",
@@ -2528,9 +2535,12 @@
     "MedKOS_학습서_비뇨의학과_v6_2026-11-20.pdf",
     "MedKOS_학습서_비뇨의학과_v7_2026-11-24.pdf",
     "MedKOS_학습서_비뇨의학과_v8_2026-12-11.pdf",
-    "MedKOS_학습서_비뇨의학과_v9_2026-12-23.pdf"
+    "MedKOS_학습서_비뇨의학과_v9_2026-12-23.pdf",
+    "MedKOS_학습서_비뇨의학과_v10_2026-12-27.pdf"
    ],
-   "changes": []
+   "changes": [
+    "새 단원: 남성 저테스토스테론 — 증상과 반복 검사가 먼저다"
+   ]
   },
   "Obstetrics and Gynecology": {
    "hash": "ec2904169d3b2f5989b6",
@@ -3440,9 +3450,9 @@
    "changes": []
   },
   "약리학": {
-   "hash": "e658c54d65e53eebfc3f",
-   "version": 9,
-   "date": "2026-12-24",
+   "hash": "78967d8127c5ef07404d",
+   "version": 10,
+   "date": "2026-12-27",
    "file": "MedKOS_학습서_약리학.pdf",
    "pages": 8,
    "template_version": 13,
@@ -3504,9 +3514,9 @@
    },
    "drive": {
     "id": "1008BrKTmm_gZRRBxNP7FHHlrhUNSmMDL",
-    "md5": "51a102d38919670252afa4119ecc7b6b",
-    "version": 9,
-    "uploaded": "2026-12-24T10:48:38+09:00"
+    "md5": "2bfc3516b9ee1f515f46946a581d2def",
+    "version": 10,
+    "uploaded": "2026-12-27T10:05:18+09:00"
    },
    "archive": [
     "MedKOS_학습서_약리학_v1_2026-11-25.pdf",
@@ -3517,7 +3527,8 @@
     "MedKOS_학습서_약리학_v6_2026-12-19.pdf",
     "MedKOS_학습서_약리학_v7_2026-12-20.pdf",
     "MedKOS_학습서_약리학_v8_2026-12-23.pdf",
-    "MedKOS_학습서_약리학_v9_2026-12-24.pdf"
+    "MedKOS_학습서_약리학_v9_2026-12-24.pdf",
+    "MedKOS_학습서_약리학_v10_2026-12-27.pdf"
    ],
    "changes": []
   },
@@ -3600,13 +3611,13 @@
  },
  "index": {
   "file": "MedKOS_학습서_전체목차.pdf",
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "b61e670ba613029ce1f997247774e18d",
+   "md5": "dc23417544cca2cc7566523e9d862e6f",
    "version": null,
-   "uploaded": "2026-12-26T10:35:08+09:00"
+   "uploaded": "2026-12-27T10:05:18+09:00"
   }
  },
- "updated": "2026-12-26"
+ "updated": "2026-12-27"
 }
