@@ -5,12 +5,12 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5353,
+  "total": 5354,
   "byType": {
    "usmle": 378,
    "imaging": 1175,
+   "concept": 337,
    "kmle": 2224,
-   "concept": 336,
    "reasoning": 5,
    "paper": 1133,
    "structbio": 11,
@@ -79,8 +79,8 @@ window.MEDKOS_INDEX = {
    "Otorhinolaryngology": 4,
    "Anatomy": 3,
    "Oncology": 3,
+   "Urology": 3,
    "Medical Imaging AI": 2,
-   "Urology": 2,
    "AI Mentorship": 1,
    "Clinical Calibration & Domain Shift": 1,
    "Computational Genomics & Evolution": 1,
@@ -93,7 +93,7 @@ window.MEDKOS_INDEX = {
   },
   "byConfidence": {
    "high": 3706,
-   "medium": 1643,
+   "medium": 1644,
    "low": 4
   },
   "tagCount": 5918
@@ -419,6 +419,22 @@ window.MEDKOS_INDEX = {
    "path": "content/imaging/2026/imaging-2026-1168.md",
    "snippet": "A 55 year old man comes to the physician because of a 5 month history of fatigue, poor appetite, cold intolerance, and decreased libido. He has had no headache, visual symptoms, polyuria, or change in ring or shoe size. He takes no medicati",
    "text": "내분비 Endocrinology — fatigue and a sellar finding opendata usmle_style mr image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261228T201842Z_일일영상_2026-12-29_6units_6q_364a67c5 A 55 year old man comes to the physician because of a 5 month history of fatigue, poor appetite, cold intolerance, and decreased libido. He has had no headache, visual symptoms, polyuria, or change in ring or shoe size. He takes no medications. Temperature is 36.2°C (97.2°F), pulse is 58/min, and blood pressure is 104/66 mm Hg without orthostatic change. Examination shows pale, dry skin and sparse axillary hair. Visual fields are full. Laboratory studies show serum sodium 131 mEq/L, potassium 4.2 mEq/L, thyroid stimulating hormone 1.1 μU/mL (N=0.5–5.0), free thyroxine 0.5 ng/dL (N=0.9–1.7), morning cortisol 2 μg/dL (N=5–25), adrenocorticotropic hormone 6 pg/mL (N=10–60), and prolactin 34 ng/mL (N<15). An MRI of the brain is shown. Which of the following should be administered first? A. Fludrocortisone B. Testosterone C. Hydrocortisone D. Levothyroxine E. Cabergoline"
+  },
+  {
+   "id": "cn.uro.bph-luts.drug-choice",
+   "type": "concept",
+   "unit": "",
+   "updated": "2026-12-29",
+   "hash": "2f46c197",
+   "topic": "Urology",
+   "subtopic": "전립선비대증 — 증상은 α 차단제, 진행은 5ARI",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-12-29",
+   "path": "content/concepts/urology/cn.uro.bph-luts.drug-choice.md",
+   "snippet": "판단 — 왜 증상과 진행을 따로 보는가 치료의 목적은 대개 증상을 줄이는 것이다. 그래서 불편을 느끼는 정도가 시작 여부를 정한다 [[harrison 22: 92장 p.704]]. 가볍거나 중등도인 증상은 여러 해에 걸쳐 천천히 나빠지고, 그대로이거나 좋아지는 사람도 있다 [[harrison 22: 411장 p.3175]]. 전립선이 큰 남성에게는 목적이 하나 더 생긴다. 앞으로 올 급성 요폐와 수술을 줄이는 일이다. 두 약을",
+   "text": "Urology 전립선비대증 — 증상은 α 차단제, 진행은 5ARI 전립선비대증(benign prostatic hyperplasia, BPH)에 따른 하부요로증상(lower urinary tract symptoms, LUTS) 판단 — 왜 증상과 진행을 따로 보는가 치료의 목적은 대개 증상을 줄이는 것이다. 그래서 불편을 느끼는 정도가 시작 여부를 정한다 [[harrison 22: 92장 p.704]]. 가볍거나 중등도인 증상은 여러 해에 걸쳐 천천히 나빠지고, 그대로이거나 좋아지는 사람도 있다 [[harrison 22: 411장 p.3175]]. 전립선이 큰 남성에게는 목적이 하나 더 생긴다. 앞으로 올 급성 요폐와 수술을 줄이는 일이다. 두 약을 함께 쓰면 증상을 빨리 줄이면서 이 위험도 낮춘다 [[harrison 22: 411장 p.3175]]. 기전 — 조이는 힘과 커진 부피 요도를 둘러싼 이행대(transition zone)의 세포가 늘어 전립선이 커진다. 전립선의 5α 환원효소는 테스토스테론을 더 강한 디하이드로테스토스테론으로 바꾸고, 샘은 안드로겐에 기대어 자란다 [[harrison 22: 92장 p.695]]. 동적 요소 : 교감신경이 방광 출구를 조인다. α 차단제가 이 긴장을 낮춘다 [[harrison 22: 92장 p.704]]. 정적 요소 : 커진 샘이 자리를 차지한다. 5α 환원효소 억제제가 부피를 줄인다 [[harrison 22: 92장 p.704]]. 방광 요소 : 나이에 따른 배뇨근 기능 이상이 겹친다. 하부요로증상은 눌림만으로 생기지 않는다 [[harrison 22: 92장 p.703]]. 가르는 소견 — 배뇨 증상과 저장 증상 배뇨 증상은 약한 줄기 · 끊김 · 머뭇거림 · 힘주기이고, 저장 증상은 절박뇨 · 빈뇨 · 야간뇨 · 절박성 요실금이다 [[harrison 22: 411장 p.3174]]. 증상의 정도는 국제전립선증상점수(International Prostate Symptom Score, IPSS)로 잰다. 문진 · 약물 확인 · 직장수지검사 · 회음부와 다리의 신경 진찰 · 소변검사 · 혈당 · 크레아티닌 · 전립선특이항원(PSA)이 기본 평가다 [[harrison 22: 411장 p.3174]]. 이뇨제 · 항히스타민제 · 항우울제처럼 증상을 키우는 약을 먼저 찾는다 [[harrison 22: 411장 p.3174]]. 전립선의 크기와 모양만으로는 요도 폐쇄를 진단하지 못한다 [[harrison 22: 489장 p.3892]]. 요속이 정상이면 치료로 얻을 것이 적다 [[harrison 22: 92장 p.704]]. 선택 — 전립선 크기와 남은 증상이 약을 정한다 저녁의 카페인과 술 줄이기, 자기 전 수분 줄이기, 이중 배뇨, 방광 훈련을 함께 한다 [[harrison 22: 411장 p.3175]]. 약의 효과는 증상 점수를 되풀이해 재어 확인한다 [[harrison 22: 92장 p.703–704]]. 권고와 예외 약물 치료가 실패하거나 치료 중에도 증상이 나빠지면 수술을 한다. 급성 요폐 · 수신증 · 신기능 저하 · 반복 요로감염도 적응이다 [[harrison 22: 411장 p.3175]]. 수술 방법에는 경요도 전립선절제술(TURP) 등이 있다 [[harrison 22: 92장 p.704]]. 요역동학 검사는 대부분 필요하지 않고, 침습적 수술을 고려할 때 권한다 [[harrison 22: 411장 p.3174]]. 시험 쟁점 — 충돌·맥락·새 근거 Z1 맥락 · α 차단제와 PDE5 억제제의 병용 — 시험 기준: PDE5 억제제는 단독으로도 α 차단제와 함께로도 증상과 발기부전을 줄인다 [[harrison 22: 411장 p.3175]] / 다른 기준: 실데나필처럼 짧게 듣는 약은 탐스로신과 시간을 떼어 먹어야 해서 논란이 있다 [[harrison 22: 92장 p.704]] / 왜 다른가: 한쪽은 효과를, 다른 쪽은 혈압이 떨어질 위험을 앞세웠다 / 시험에서는: KMLE · USMLE 모두 질산염을 쓰는 환자면 PDE5 억제제를 제외하고, α 차단제를 쓰는 환자면 저혈압을 주의점으로 고른다."
   },
   {
    "id": "kmle-2026-2264",

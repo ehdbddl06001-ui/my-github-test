@@ -299,7 +299,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 ["q/concepts-h-psy.js","b99c2352f4",15672],
 ["q/concepts-h-pulm.js","f2a6365f77",26564],
 ["q/concepts-h-rheum.js","35bf18d422",48491],
-["q/concepts-h-uro.js","e5e2d12e5f",4314]
+["q/concepts-h-uro.js","d9a485b409",6148]
 ],"body":{
 "concepts/allergy_anaphylaxis":["q/concepts-b-allergy_anaphylaxis.js","b207545099",24255],
 "concepts/allergy_systemic-mastocytosis":["q/concepts-b-allergy_systemic-mastocytosis.js","df9fd2e3e3",22580],
@@ -452,7 +452,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 "concepts/neph_iga-nephropathy":["q/concepts-b-neph_iga-nephropathy.js","59c1919c0c",26184],
 "concepts/neph_membranous-nephropathy":["q/concepts-b-neph_membranous-nephropathy.js","fb593df432",45662],
 "concepts/neph_metabolic-alkalosis":["q/concepts-b-neph_metabolic-alkalosis.js","9e2bed189c",28653],
-"concepts/neph_postrenal-aki":["q/concepts-b-neph_postrenal-aki.js","0faa69e474",27904],
+"concepts/neph_postrenal-aki":["q/concepts-b-neph_postrenal-aki.js","54939031a4",28115],
 "concepts/neph_poststreptococcal-gn":["q/concepts-b-neph_poststreptococcal-gn.js","f7395d42ee",20774],
 "concepts/neph_renal-artery-stenosis":["q/concepts-b-neph_renal-artery-stenosis.js","2e731affc9",31706],
 "concepts/neph_siadh":["q/concepts-b-neph_siadh.js","1a3bcded9f",24568],
@@ -498,7 +498,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 "concepts/obgyn_primary-amenorrhea-absent-uterus":["q/concepts-b-obgyn_primary-amenorrhea-absent-uterus.js","32efce2596",18988],
 "concepts/obgyn_shoulder-dystocia":["q/concepts-b-obgyn_shoulder-dystocia.js","3e76dc7eaa",29046],
 "concepts/obgyn_third-trimester-bleeding":["q/concepts-b-obgyn_third-trimester-bleeding.js","f1c8a7bd56",22115],
-"concepts/obgyn_urinary-incontinence":["q/concepts-b-obgyn_urinary-incontinence.js","940f0151c3",31633],
+"concepts/obgyn_urinary-incontinence":["q/concepts-b-obgyn_urinary-incontinence.js","8c32506adc",31844],
 "concepts/obgyn_vaginitis":["q/concepts-b-obgyn_vaginitis.js","296d33ff23",28581],
 "concepts/onc_her2-breast-cancer":["q/concepts-b-onc_her2-breast-cancer.js","b47b9b306e",20654],
 "concepts/ophth_chemical-burn":["q/concepts-b-ophth_chemical-burn.js","670cb3a604",19526],
@@ -626,6 +626,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 "concepts/rheum_scleroderma-renal-crisis":["q/concepts-b-rheum_scleroderma-renal-crisis.js","64c2487957",21979],
 "concepts/rheum_sjogren":["q/concepts-b-rheum_sjogren.js","edf506ec6d",20293],
 "concepts/rheum_sle":["q/concepts-b-rheum_sle.js","68ece7b2b6",36741],
+"concepts/uro_bph-luts":["q/concepts-b-uro_bph-luts.js","05e230a494",22965],
 "concepts/uro_late-onset-hypogonadism":["q/concepts-b-uro_late-onset-hypogonadism.js","6924c43985",24630],
 "concepts/uro_testis-histology":["q/concepts-b-uro_testis-histology.js","7a6f5cb351",28257]
 }}
