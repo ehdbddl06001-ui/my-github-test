@@ -557,9 +557,9 @@
    ]
   },
   "소아청소년과": {
-   "hash": "38881ef6c7f17247bbfa",
-   "version": 27,
-   "date": "2026-12-27",
+   "hash": "1bc87c26d95a184abddb",
+   "version": 28,
+   "date": "2026-12-28",
    "file": "MedKOS_학습서_소아청소년과.pdf",
    "pages": 27,
    "template_version": 13,
@@ -585,7 +585,7 @@
     "cn.peds.croup.severity-based-treatment": {
      "title": "크룹 — 조용할 때의 천명이 치료를 정한다",
      "page": 7,
-     "concept_hash": "ec327c5e4d275d37",
+     "concept_hash": "c0b73c9b8f44f9b0",
      "concept_version": 1
     },
     "cn.peds.kawasaki.acute-ivig": {
@@ -645,9 +645,9 @@
    },
    "drive": {
     "id": "1LS7tpD1YghoS8oXL3bHjGwtp0umENFev",
-    "md5": "8fe9d0ffc1dc2e521aebb2c6a6742d24",
-    "version": 27,
-    "uploaded": "2026-12-27T10:05:18+09:00"
+    "md5": "a2f1d50d22ec690d2d17b6144895a069",
+    "version": 28,
+    "uploaded": "2026-12-28T10:32:28+09:00"
    },
    "archive": [
     "MedKOS_학습서_소아청소년과_v1_2026-09-22.pdf",
@@ -676,7 +676,8 @@
     "MedKOS_학습서_소아청소년과_v24_2026-12-23.pdf",
     "MedKOS_학습서_소아청소년과_v25_2026-12-24.pdf",
     "MedKOS_학습서_소아청소년과_v26_2026-12-25.pdf",
-    "MedKOS_학습서_소아청소년과_v27_2026-12-27.pdf"
+    "MedKOS_학습서_소아청소년과_v27_2026-12-27.pdf",
+    "MedKOS_학습서_소아청소년과_v28_2026-12-28.pdf"
    ],
    "changes": [
     "내용 수정: 크룹 — 조용할 때의 천명이 치료를 정한다"
@@ -2051,11 +2052,11 @@
    ]
   },
   "알레르기내과": {
-   "hash": "aedb9c58d4f1ae5b5a21",
-   "version": 8,
-   "date": "2026-12-23",
+   "hash": "300d021e6d5df15f70a8",
+   "version": 9,
+   "date": "2026-12-28",
    "file": "MedKOS_학습서_알레르기내과.pdf",
-   "pages": 5,
+   "pages": 6,
    "template_version": 13,
    "units": {
     "cn.allergy.x-linked-agammaglobulinemia.btk-pre-b-arrest": {
@@ -2069,13 +2070,19 @@
      "page": 3,
      "concept_hash": "f3581044366a9453",
      "concept_version": 2
+    },
+    "cn.allergy.systemic-mastocytosis.baseline-tryptase-bone-marrow": {
+     "title": "전신 비만세포증 — 기저 트립타제 다음은 골수",
+     "page": 5,
+     "concept_hash": "74f44d7ff61c7d2c",
+     "concept_version": 1
     }
    },
    "drive": {
     "id": "1iNT7oXGCPWBnpCWxRfhtXCdmfnRd9AoS",
-    "md5": "98a4ba3dae3595badc457359505d610c",
-    "version": 8,
-    "uploaded": "2026-12-23T10:47:35+09:00"
+    "md5": "128aa7dedb5d577cf22b746b78b963ee",
+    "version": 9,
+    "uploaded": "2026-12-28T10:32:28+09:00"
    },
    "archive": [
     "MedKOS_학습서_알레르기내과_v1_2026-09-25.pdf",
@@ -2085,9 +2092,12 @@
     "MedKOS_학습서_알레르기내과_v5_2026-09-28.pdf",
     "MedKOS_학습서_알레르기내과_v6_2026-11-20.pdf",
     "MedKOS_학습서_알레르기내과_v7_2026-11-24.pdf",
-    "MedKOS_학습서_알레르기내과_v8_2026-12-23.pdf"
+    "MedKOS_학습서_알레르기내과_v8_2026-12-23.pdf",
+    "MedKOS_학습서_알레르기내과_v9_2026-12-28.pdf"
    ],
-   "changes": []
+   "changes": [
+    "새 단원: 전신 비만세포증 — 기저 트립타제 다음은 골수"
+   ]
   },
   "기초의학": {
    "hash": "faf8b8dca75911722d64",
@@ -2131,11 +2141,11 @@
    "retired": "2026-11-24"
   },
   "감염내과": {
-   "hash": "df6d4e4164551f8d443a",
-   "version": 28,
-   "date": "2026-12-27",
+   "hash": "7583405dd5901fff8408",
+   "version": 29,
+   "date": "2026-12-28",
    "file": "MedKOS_학습서_감염내과.pdf",
-   "pages": 27,
+   "pages": 28,
    "template_version": 13,
    "units": {
     "cn.pulm.community-acquired-pneumonia.curb65-site-of-care": {
@@ -2146,88 +2156,88 @@
     },
     "cn.pulm.lung-abscess.nonresolving-ct": {
      "title": "폐농양이 낫지 않으면 — 약보다 흉부 CT 먼저",
-     "page": 3,
-     "concept_hash": "31e9396ca8685ce9",
-     "concept_version": 1
+     "page": 4,
+     "concept_hash": "49675114beb49258",
+     "concept_version": 2
     },
     "cn.id.acute-cystitis.empiric-antibiotic-choice": {
      "title": "단순 방광염 — 최근 쓴 약·알레르기를 빼고 고른다",
-     "page": 5,
+     "page": 6,
      "concept_hash": "6619643a085488d3",
      "concept_version": 1
     },
     "cn.id.bacterial-meningitis.antibiotics-before-ct": {
      "title": "세균성 수막염 — CT 를 기다리지 말고 항생제부터",
-     "page": 7,
+     "page": 8,
      "concept_hash": "dc0a23f48af8f3f9",
      "concept_version": 1
     },
     "cn.derm.ssss.antistaphylococcal-therapy": {
      "title": "포도알균 열상피부증후군 — 스테로이드 말고 균을 친다",
-     "page": 9,
+     "page": 10,
      "concept_hash": "3a5c12b7afd066d4",
      "concept_version": 3
     },
     "cn.id.legionella-pneumonia.urinary-antigen-diagnosis": {
      "title": "레지오넬라 폐렴 — 급성 단서가 모이면 소변 항원",
-     "page": 11,
+     "page": 12,
      "concept_hash": "eb9d3f84037f6d39",
      "concept_version": 2
     },
     "cn.id.bacillary-angiomatosis.kaposi-differentiation": {
      "title": "세균성 혈관종증 — 카포시육종과 조직으로 가른다",
-     "page": 13,
+     "page": 14,
      "concept_hash": "83e52451270220ab",
      "concept_version": 1
     },
     "cn.id.disseminated-nocardiosis.partial-acid-fast-identification": {
      "title": "파종 노카르디아증 — 가지 친 그람 양성 균은 부분 항산성",
-     "page": 15,
+     "page": 16,
      "concept_hash": "4ef28b787f2b626e",
      "concept_version": 2
     },
     "cn.id.syphilis-pregnancy.penicillin-desensitization": {
      "title": "임신 중 매독 — 페니실린 알레르기면 탈감작",
-     "page": 16,
+     "page": 17,
      "concept_hash": "d26fdc25b027b4c5",
      "concept_version": 1
     },
     "cn.id.scrub-typhus.eschar-differentiation": {
      "title": "쯔쯔가무시증 — 가을 발열에서 가피를 찾는다",
-     "page": 18,
+     "page": 19,
      "concept_hash": "a704325ef4a1f99e",
      "concept_version": 2
     },
     "cn.id.covid19-pneumonia.tocilizumab-add-on": {
      "title": "COVID-19 폐렴 악화 — 스테로이드 증량 아닌 IL-6 차단",
-     "page": 20,
+     "page": 21,
      "concept_hash": "9731fa4463b5dd0a",
      "concept_version": 1
     },
     "cn.id.cryptococcal-meningitis.csf-antigen": {
      "title": "크립토코쿠스 수막염 — 뇌척수액 항원으로 잡는다",
-     "page": 22,
+     "page": 23,
      "concept_hash": "6e8a2d34713f2d5c",
      "concept_version": 1
     },
     "cn.id.invasive-aspergillosis.angioinvasion-mechanism": {
      "title": "침습성 폐 아스페르길루스증 — 혈관 침습이 객혈·halo를 만든다",
-     "page": 23,
+     "page": 24,
      "concept_hash": "8d2774be6329d172",
      "concept_version": 2
     },
     "cn.id.vivax-malaria.diagnosis": {
      "title": "삼일열 말라리아 — 접경 여름 노출 + 48시간 주기 열",
-     "page": 24,
+     "page": 25,
      "concept_hash": "d6d892d625240a33",
      "concept_version": 2
     }
    },
    "drive": {
     "id": "17y_t3MJ8FEmptH1TKsbhSbqOS8o6o0II",
-    "md5": "2dddd40d6e7a8b7b8a4b039b5c688797",
-    "version": 28,
-    "uploaded": "2026-12-27T10:05:18+09:00"
+    "md5": "3a1c0e18b4bc32aa05a55d5c3ae128a9",
+    "version": 29,
+    "uploaded": "2026-12-28T10:32:28+09:00"
    },
    "archive": [
     "MedKOS_학습서_감염내과_v1_2026-09-25.pdf",
@@ -2257,10 +2267,11 @@
     "MedKOS_학습서_감염내과_v25_2026-12-11.pdf",
     "MedKOS_학습서_감염내과_v26_2026-12-23.pdf",
     "MedKOS_학습서_감염내과_v27_2026-12-24.pdf",
-    "MedKOS_학습서_감염내과_v28_2026-12-27.pdf"
+    "MedKOS_학습서_감염내과_v28_2026-12-27.pdf",
+    "MedKOS_학습서_감염내과_v29_2026-12-28.pdf"
    ],
    "changes": [
-    "내용 수정: 폐농양이 낫지 않으면 — 약보다 흉부 CT 먼저"
+    "내용 갱신: 폐농양이 낫지 않으면 — 약보다 흉부 CT 먼저 (정리본 v1 → v2)"
    ]
   },
   "소화기내과": {
@@ -3331,9 +3342,9 @@
    ]
   },
   "면역학": {
-   "hash": "ff412d0c43808cd20df3",
-   "version": 6,
-   "date": "2026-12-24",
+   "hash": "e985891c4c48f687433f",
+   "version": 7,
+   "date": "2026-12-28",
    "file": "MedKOS_학습서_면역학.pdf",
    "pages": 6,
    "template_version": 13,
@@ -3377,9 +3388,9 @@
    },
    "drive": {
     "id": "1fFsJayj3QxSPssQrhkiypsxhhkaaDLua",
-    "md5": "a0bbca3f691e15575b9cc4564b4f0411",
-    "version": 6,
-    "uploaded": "2026-12-24T10:48:38+09:00"
+    "md5": "80f43c897b799e2794ba7bebdb549db1",
+    "version": 7,
+    "uploaded": "2026-12-28T10:32:28+09:00"
    },
    "archive": [
     "MedKOS_학습서_면역학_v1_2026-11-24.pdf",
@@ -3387,11 +3398,10 @@
     "MedKOS_학습서_면역학_v3_2026-11-28.pdf",
     "MedKOS_학습서_면역학_v4_2026-12-19.pdf",
     "MedKOS_학습서_면역학_v5_2026-12-23.pdf",
-    "MedKOS_학습서_면역학_v6_2026-12-24.pdf"
+    "MedKOS_학습서_면역학_v6_2026-12-24.pdf",
+    "MedKOS_학습서_면역학_v7_2026-12-28.pdf"
    ],
-   "changes": [
-    "새 단원: 염증 연쇄 — NF-κB 를 누르나, TNF 하나를 막나"
-   ]
+   "changes": []
   },
   "해부·조직·발생": {
    "hash": "ddbec15bce9457efebc1",
@@ -3611,13 +3621,13 @@
  },
  "index": {
   "file": "MedKOS_학습서_전체목차.pdf",
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "dc23417544cca2cc7566523e9d862e6f",
+   "md5": "e2bfe5e966e882f8083a30357d918276",
    "version": null,
-   "uploaded": "2026-12-27T10:05:18+09:00"
+   "uploaded": "2026-12-28T10:32:28+09:00"
   }
  },
- "updated": "2026-12-27"
+ "updated": "2026-12-28"
 }

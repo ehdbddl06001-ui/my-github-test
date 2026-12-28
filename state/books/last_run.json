@@ -1,10 +1,10 @@
 {
- "started": "2026-12-27T10:04:36+09:00",
+ "started": "2026-12-28T10:31:46+09:00",
  "built": [
   "소아청소년과",
   "감염내과",
-  "약리학",
-  "비뇨의학과"
+  "알레르기내과",
+  "면역학"
  ],
  "skipped": [
   "응급의학과",
@@ -26,12 +26,12 @@
   "신경과",
   "예방의학",
   "해부·조직·발생",
-  "알레르기내과",
   "생화학·유전",
-  "면역학",
   "미생물학",
   "이비인후과",
-  "병리학"
+  "병리학",
+  "약리학",
+  "비뇨의학과"
  ],
  "failed": {},
  "retry": [],
@@ -39,16 +39,17 @@
  "validation": {
   "소아청소년과": [],
   "감염내과": [],
-  "약리학": [],
-  "비뇨의학과": []
+  "알레르기내과": [],
+  "면역학": []
  },
  "notes": {
   "소아청소년과": [],
   "감염내과": [
-   "마지막 쪽 내용이 적다(3%)"
+   "마지막 쪽 내용이 적다(3%)",
+   "배치 탐색 뒤에도 남은 빈 공간: 3쪽 두 단 도식 위 좁은 띠(10%) — 좌우로 오가며 읽힌다"
   ],
-  "약리학": [],
-  "비뇨의학과": []
+  "알레르기내과": [],
+  "면역학": []
  },
  "concept_errors": [
   "content/concepts/allergy/cn.allergy.anaphylaxis.im-epinephrine-first.md: [WARN] 도식 설명: diagram_notes 7줄 > 4 — 도식만으로 전달되지 않는 조건 · 예외만 남기고 기준 목록 · 수치는 표(tables) · criteria 로 옮긴다",
@@ -528,8 +529,8 @@
  "renders": {
   "소아청소년과": 1,
   "감염내과": 1,
-  "약리학": 1,
-  "비뇨의학과": 1
+  "알레르기내과": 1,
+  "면역학": 1
  },
  "layout_trials": {
   "소아청소년과": {
@@ -566,13 +567,13 @@
   },
   "감염내과": {
    "mode": "measure",
-   "tried": 147,
+   "tried": 172,
    "renders": 1,
    "diagram_after_section": {
     "u-cn-pulm-community-acquired-pneumonia-curb65-site-of-care": 13,
     "u-cn-pulm-community-acquired-pneumonia-curb65-site-of-care#shrink": 1.0,
-    "u-cn-pulm-community-acquired-pneumonia-curb65-site-of-care#pad": 0,
-    "u-cn-pulm-community-acquired-pneumonia-curb65-site-of-care#col": true,
+    "u-cn-pulm-community-acquired-pneumonia-curb65-site-of-care#pad": 42,
+    "u-cn-pulm-community-acquired-pneumonia-curb65-site-of-care#col": false,
     "u-cn-derm-ssss-antistaphylococcal-therapy": 4,
     "u-cn-derm-ssss-antistaphylococcal-therapy#shrink": 1.0,
     "u-cn-derm-ssss-antistaphylococcal-therapy#pad": 0,
@@ -591,20 +592,20 @@
     "u-cn-id-disseminated-nocardiosis-partial-acid-fast-identification#col": false
    }
   },
-  "비뇨의학과": {
+  "알레르기내과": {
    "mode": "measure",
-   "tried": 10,
+   "tried": 6,
    "renders": 1,
    "diagram_after_section": {
-    "u-cn-uro-testis-histology-leydig-lh-target": 14,
-    "u-cn-uro-testis-histology-leydig-lh-target#shrink": 1.0,
-    "u-cn-uro-testis-histology-leydig-lh-target#pad": 0,
-    "u-cn-uro-testis-histology-leydig-lh-target#col": false
+    "u-cn-allergy-x-linked-agammaglobulinemia-btk-pre-b-arrest": 11,
+    "u-cn-allergy-x-linked-agammaglobulinemia-btk-pre-b-arrest#shrink": 1.0,
+    "u-cn-allergy-x-linked-agammaglobulinemia-btk-pre-b-arrest#pad": 0,
+    "u-cn-allergy-x-linked-agammaglobulinemia-btk-pre-b-arrest#col": true
    }
   }
  },
  "result": "ok",
- "finished": "2026-12-27T10:05:17+09:00",
+ "finished": "2026-12-28T10:32:28+09:00",
  "upload": {
   "result": "ok",
   "items": {
@@ -613,41 +614,41 @@
     "status": "uploaded",
     "id": "1LS7tpD1YghoS8oXL3bHjGwtp0umENFev",
     "kept_id": true,
-    "md5": "8fe9d0ffc1dc2e521aebb2c6a6742d24",
-    "archive": "MedKOS_학습서_소아청소년과_v27_2026-12-27.pdf"
+    "md5": "a2f1d50d22ec690d2d17b6144895a069",
+    "archive": "MedKOS_학습서_소아청소년과_v28_2026-12-28.pdf"
    },
    "감염내과": {
     "file": "MedKOS_학습서_감염내과.pdf",
     "status": "uploaded",
     "id": "17y_t3MJ8FEmptH1TKsbhSbqOS8o6o0II",
     "kept_id": true,
-    "md5": "2dddd40d6e7a8b7b8a4b039b5c688797",
-    "archive": "MedKOS_학습서_감염내과_v28_2026-12-27.pdf"
+    "md5": "3a1c0e18b4bc32aa05a55d5c3ae128a9",
+    "archive": "MedKOS_학습서_감염내과_v29_2026-12-28.pdf"
    },
-   "약리학": {
-    "file": "MedKOS_학습서_약리학.pdf",
+   "알레르기내과": {
+    "file": "MedKOS_학습서_알레르기내과.pdf",
     "status": "uploaded",
-    "id": "1008BrKTmm_gZRRBxNP7FHHlrhUNSmMDL",
+    "id": "1iNT7oXGCPWBnpCWxRfhtXCdmfnRd9AoS",
     "kept_id": true,
-    "md5": "2bfc3516b9ee1f515f46946a581d2def",
-    "archive": "MedKOS_학습서_약리학_v10_2026-12-27.pdf"
+    "md5": "128aa7dedb5d577cf22b746b78b963ee",
+    "archive": "MedKOS_학습서_알레르기내과_v9_2026-12-28.pdf"
    },
-   "비뇨의학과": {
-    "file": "MedKOS_학습서_비뇨의학과.pdf",
+   "면역학": {
+    "file": "MedKOS_학습서_면역학.pdf",
     "status": "uploaded",
-    "id": "1RV2zyMBw8OO3rtrSfsIgW0Fm1Whmiu6T",
+    "id": "1fFsJayj3QxSPssQrhkiypsxhhkaaDLua",
     "kept_id": true,
-    "md5": "de687d324c26fe2ea8379d3bf79a638c",
-    "archive": "MedKOS_학습서_비뇨의학과_v10_2026-12-27.pdf"
+    "md5": "80f43c897b799e2794ba7bebdb549db1",
+    "archive": "MedKOS_학습서_면역학_v7_2026-12-28.pdf"
    },
    "__index__": {
     "file": "MedKOS_학습서_전체목차.pdf",
     "status": "uploaded",
     "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
     "kept_id": true,
-    "md5": "dc23417544cca2cc7566523e9d862e6f"
+    "md5": "e2bfe5e966e882f8083a30357d918276"
    }
   },
-  "at": "2026-12-27T10:05:18+09:00"
+  "at": "2026-12-28T10:32:28+09:00"
  }
 }
