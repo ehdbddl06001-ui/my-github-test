@@ -13,7 +13,7 @@ window.MEDKOS_WEIGHTS = {
   "Psychiatry": 1.07,
   "Gastroenterology": 1.01,
   "Urology": 1.08,
-  "Emergency Medicine": 1.14,
+  "Emergency Medicine": 1.13,
   "General Surgery": 1.04,
   "Pulmonology": 1.05,
   "Neurology": 1.02,
@@ -41,8 +41,8 @@ window.MEDKOS_WEIGHTS = {
  },
  "source": "2026 2차 임상의학종합평가 (2026-11-27)",
  "live": {
-  "asof": "2026-12-29",
-  "exam_factor": 0.691,
+  "asof": "2026-12-30",
+  "exam_factor": 0.683,
   "medkos_first_attempts": 180,
   "medkos_wrong": 101
  },

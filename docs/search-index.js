@@ -1,17 +1,17 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-12-29",
+ "generated": "2026-12-30",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5360,
+  "total": 5376,
   "byType": {
+   "kmle": 2240,
    "usmle": 378,
    "paper": 1139,
    "imaging": 1175,
    "concept": 337,
-   "kmle": 2224,
    "reasoning": 5,
    "structbio": 11,
    "ailab": 66,
@@ -22,23 +22,23 @@ window.MEDKOS_INDEX = {
    "Cardiology": 420,
    "Nephrology": 312,
    "Infectious Disease": 283,
-   "Pediatrics": 281,
+   "Pediatrics": 282,
    "순환기": 245,
-   "Obstetrics & Gynecology": 205,
-   "Neurology": 178,
+   "Obstetrics & Gynecology": 206,
+   "Neurology": 180,
+   "Psychiatry": 179,
    "Pathology": 176,
-   "Psychiatry": 176,
-   "Rheumatology": 159,
-   "Endocrinology": 153,
-   "General Surgery": 151,
+   "Rheumatology": 160,
+   "Endocrinology": 154,
+   "General Surgery": 152,
+   "Pulmonology": 151,
    "Surgery": 151,
    "Hematology-Oncology": 149,
-   "Pulmonology": 149,
-   "Gastroenterology": 147,
-   "Orthopedics": 144,
+   "Gastroenterology": 148,
+   "Orthopedics": 145,
    "Dermatology": 139,
    "Hematology": 139,
-   "Ophthalmology": 137,
+   "Ophthalmology": 138,
    "산부인과": 129,
    "Laboratory Medicine": 120,
    "호흡기": 75,
@@ -64,9 +64,9 @@ window.MEDKOS_INDEX = {
    "Internal Medicine": 27,
    "Structural Biology": 26,
    "안과": 25,
+   "Medical Law": 24,
    "약리": 24,
    "이비인후과": 24,
-   "Medical Law": 23,
    "Preventive Medicine": 23,
    "유전체학": 22,
    "정신과": 20,
@@ -92,13 +92,317 @@ window.MEDKOS_INDEX = {
    "Medical Imaging Uncertainty": 1
   },
   "byConfidence": {
-   "high": 3706,
-   "medium": 1650,
+   "medium": 1652,
+   "high": 3720,
    "low": 4
   },
-  "tagCount": 5918
+  "tagCount": 5926
  },
  "docs": [
+  {
+   "id": "kmle-2026-2280",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-30",
+   "hash": "446b579b",
+   "topic": "Medical Law",
+   "subtopic": "A Man in His Late Seventies with Advanced Lung Cancer Who Died at Home the Day after His Last Clinic Visit",
+   "tags": [
+    "medical-service-act",
+    "death-documents"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "medium",
+   "date": "2026-12-30",
+   "path": "content/kmle/2026/kmle-2026-2280.md",
+   "snippet": "77세 남자가 말기 폐암으로 집 근처 의원에서 1년째 진료를 받아 왔다. 수술과 항암치료는 더 하지 않기로 하고 통증약을 조절하며 지냈다. 금요일 오전 10시 의원에서 의사의 진찰을 받았는데, 의사는 병이 많이 진행되어 며칠을 넘기기 어렵다고 가족에게 설명했다. 환자는 토요일 오후 2시 집에서 가족이 지켜보는 가운데 숨졌다. 넘어지거나 다친 일이 없었고 약도 처방대로 먹었다. 아내가 장례를 치르려고 그날 오후 의원에 와서 의사",
+   "text": "Medical Law A Man in His Late Seventies with Advanced Lung Cancer Who Died at Home the Day after His Last Clinic Visit medical-service-act death-documents KMLE 2026 / Claude 77세 남자가 말기 폐암으로 집 근처 의원에서 1년째 진료를 받아 왔다. 수술과 항암치료는 더 하지 않기로 하고 통증약을 조절하며 지냈다. 금요일 오전 10시 의원에서 의사의 진찰을 받았는데, 의사는 병이 많이 진행되어 며칠을 넘기기 어렵다고 가족에게 설명했다. 환자는 토요일 오후 2시 집에서 가족이 지켜보는 가운데 숨졌다. 넘어지거나 다친 일이 없었고 약도 처방대로 먹었다. 아내가 장례를 치르려고 그날 오후 의원에 와서 의사에게 서류를 요청했다. 의사는 사망 원인을 폐암으로 판단하였으나, 다른 환자를 진료하느라 집에 가서 시신을 볼 수 없었다. 의료법에 따라 이 의사가 다시 진찰하지 않고 아내에게 내줄 수 있는 서류는? A. 시체검안서 B. 사망진단서 C. 진단서 D. 소견서 E. 진료확인서 의료법 제17조는 진료 중이던 환자가 최종 진료 때부터 48시간 이내에 사망하면 다시 진료하지 않아도 진단서나 증명서를 내줄 수 있게 한다."
+  },
+  {
+   "id": "kmle-2026-2279",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-30",
+   "hash": "9a164d09",
+   "topic": "Ophthalmology",
+   "subtopic": "Cupped Optic Discs Found at a Checkup in a Man in His Early Sixties with Asthma and a Past Rash from a Sulfa Drug",
+   "tags": [
+    "intraocular-pressure",
+    "drug-selection"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-30",
+   "path": "content/kmle/2026/kmle-2026-2279.md",
+   "snippet": "61세 남자가 건강검진에서 양쪽 시신경 이상을 들어 왔다. 눈이 아프거나 빛 둘레에 무지개가 보인 적은 없고 잘 보인다고 느낀다. 어릴 때부터 천식이 있어 흡입 스테로이드를 쓰고 있으며 지난겨울에도 발작으로 응급실에 갔다. 10년 전 설폰아마이드 항생제를 먹고 온몸에 발진과 물집이 생겨 입원한 적이 있다. 어머니가 녹내장으로 한쪽 시력을 잃었다. 교정시력은 양쪽 모두 1.0이다. 각막은 투명하고 전방은 깊으며 전방각경검사에서 ",
+   "text": "Ophthalmology Cupped Optic Discs Found at a Checkup in a Man in His Early Sixties with Asthma and a Past Rash from a Sulfa Drug intraocular-pressure drug-selection KMLE 2026 / Claude 61세 남자가 건강검진에서 양쪽 시신경 이상을 들어 왔다. 눈이 아프거나 빛 둘레에 무지개가 보인 적은 없고 잘 보인다고 느낀다. 어릴 때부터 천식이 있어 흡입 스테로이드를 쓰고 있으며 지난겨울에도 발작으로 응급실에 갔다. 10년 전 설폰아마이드 항생제를 먹고 온몸에 발진과 물집이 생겨 입원한 적이 있다. 어머니가 녹내장으로 한쪽 시력을 잃었다. 교정시력은 양쪽 모두 1.0이다. 각막은 투명하고 전방은 깊으며 전방각경검사에서 각이 넓게 열려 있다. 안압은 오른쪽 27 mmHg, 왼쪽 26 mmHg이다. 양쪽 시신경유두의 함몰이 커져 있고 시야검사에서 코쪽 시야가 계단 모양으로 줄어 있다. 염증 세포나 색소 침착은 보이지 않는다. 먼저 쓸 약은? A. 라타노프로스트 점안 B. 티몰롤 점안 C. 도르졸라미드 점안 D. 필로카르핀 점안 E. 아세타졸아마이드 경구 원발개방각녹내장의 첫 약은 프로스타글란딘 유사체다. 천식과 설폰아마이드 과민반응이 있어 티몰롤과 도르졸라미드를 피한다."
+  },
+  {
+   "id": "kmle-2026-2278",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-30",
+   "hash": "431159a8",
+   "topic": "Orthopedics",
+   "subtopic": "A Three-year-old Girl Who Stopped Using Her Left Arm after Being Pulled Up by the Hand at a Crosswalk",
+   "tags": [
+    "pediatric-elbow",
+    "injury"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-30",
+   "path": "content/kmle/2026/kmle-2026-2278.md",
+   "snippet": "3세 여자아이가 한 시간 전부터 왼팔을 쓰지 않아 아버지와 함께 왔다. 건널목에서 넘어지려는 아이의 왼손을 아버지가 위로 잡아당긴 직후 울기 시작했다. 땅에 떨어지거나 팔을 부딪치지는 않았다. 아이는 팔꿈치를 조금 굽히고 손바닥이 아래로 향한 채 팔을 몸에 붙이고 있다. 가만히 두면 울지 않고 오른손으로 장난감을 만지며 논다. 팔꿈치는 붓거나 멍들지 않았고 위팔뼈 아래쪽, 팔꿈치머리, 손목, 빗장뼈를 눌러도 아파하지 않는다. ",
+   "text": "Orthopedics A Three-year-old Girl Who Stopped Using Her Left Arm after Being Pulled Up by the Hand at a Crosswalk pediatric-elbow injury KMLE 2026 / Claude 3세 여자아이가 한 시간 전부터 왼팔을 쓰지 않아 아버지와 함께 왔다. 건널목에서 넘어지려는 아이의 왼손을 아버지가 위로 잡아당긴 직후 울기 시작했다. 땅에 떨어지거나 팔을 부딪치지는 않았다. 아이는 팔꿈치를 조금 굽히고 손바닥이 아래로 향한 채 팔을 몸에 붙이고 있다. 가만히 두면 울지 않고 오른손으로 장난감을 만지며 논다. 팔꿈치는 붓거나 멍들지 않았고 위팔뼈 아래쪽, 팔꿈치머리, 손목, 빗장뼈를 눌러도 아파하지 않는다. 손바닥을 위로 돌리려 하면 울면서 팔을 뺀다. 노동맥은 잘 만져지고 손가락을 모두 움직인다. 열이 없고 최근에 감기를 앓지 않았다. 몸의 다른 곳에 멍은 없으며 다친 과정에 대한 설명도 일관된다. 가장 적절한 치료는? A. 도수 정복 B. 긴팔 석고 고정 C. 경피적 핀 고정 D. 관절 천자 E. 관혈적 정복 손을 잡아당긴 뒤 생긴 요골머리 아탈구다. 붓기와 뼈 압통이 없으므로 도수 정복을 한다."
+  },
+  {
+   "id": "kmle-2026-2277",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-30",
+   "hash": "f6a20ab7",
+   "topic": "General Surgery",
+   "subtopic": "A Tight Swollen Neck and Noisy Breathing Six Hours after Thyroid Surgery in a Woman in Her Mid-forties",
+   "tags": [
+    "postoperative-complication",
+    "airway"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-30",
+   "path": "content/kmle/2026/kmle-2026-2277.md",
+   "snippet": "46세 여자가 갑상선유두암으로 갑상선 전절제술을 받고 여섯 시간 뒤 병실에서 숨쉬기 힘들다고 한다. 한 시간 전부터 목이 조이는 느낌이 있었고 기침을 심하게 한 뒤 빠르게 나빠졌다. 수술은 순조로웠고 양쪽 되돌이후두신경의 신호도 끝까지 유지되었다. 수술 직후 목소리는 평소와 같았다. 환자는 앉아서 숨을 몰아쉬며 숨을 들이쉴 때 거친 소리가 난다. 목 앞쪽이 단단하게 부풀었고 절개창 둘레에 멍이 번지고 있다. 배액관에는 피가 3",
+   "text": "General Surgery A Tight Swollen Neck and Noisy Breathing Six Hours after Thyroid Surgery in a Woman in Her Mid-forties postoperative-complication airway KMLE 2026 / Claude 46세 여자가 갑상선유두암으로 갑상선 전절제술을 받고 여섯 시간 뒤 병실에서 숨쉬기 힘들다고 한다. 한 시간 전부터 목이 조이는 느낌이 있었고 기침을 심하게 한 뒤 빠르게 나빠졌다. 수술은 순조로웠고 양쪽 되돌이후두신경의 신호도 끝까지 유지되었다. 수술 직후 목소리는 평소와 같았다. 환자는 앉아서 숨을 몰아쉬며 숨을 들이쉴 때 거친 소리가 난다. 목 앞쪽이 단단하게 부풀었고 절개창 둘레에 멍이 번지고 있다. 배액관에는 피가 30 mL 고여 있다. 손발 저림이나 근육 경련은 없다. 양쪽 폐로 공기가 들어가는 소리는 같다. 산소를 투여하면서 수술팀과 마취과에 도움을 요청했다. 바로 이어서 할 처치는? A. 목 초음파 B. 목 조영증강 CT C. 에피네프린 분무 D. 기관내삽관 E. 절개창 개방과 혈종 배출 수술 부위 혈종이 기도를 누르고 있다. 병상에서 절개창을 열고 혈종을 빼내 압박을 먼저 푼다."
+  },
+  {
+   "id": "kmle-2026-2276",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-30",
+   "hash": "8299d70c",
+   "topic": "Obstetrics & Gynecology",
+   "subtopic": "A Glucose Diary with Normal Mornings at Thirty Weeks in a Woman in Her Early Thirties Already on Injections",
+   "tags": [
+    "pregnancy",
+    "glucose-control"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-30",
+   "path": "content/kmle/2026/kmle-2026-2276.md",
+   "snippet": "33세 초산부가 임신 30주에 혈당 기록지를 가지고 왔다. 임신 26주에 임신당뇨병으로 진단받고 식사요법과 걷기를 시작했으나 혈당이 높아, 2주 전부터 취침 전 중간형 인슐린과 하루 세 번 식전 속효성 인슐린을 맞고 있다. 최근 일주일 동안 아침 공복 혈당은 82~90 mg/dL였고, 식사 2시간 뒤 혈당은 세 끼 모두 150~162 mg/dL였다. 저혈당 증상은 없었다. 영양사가 확인한 식단과 식사량은 알맞고 주사 방법도 정",
+   "text": "Obstetrics & Gynecology A Glucose Diary with Normal Mornings at Thirty Weeks in a Woman in Her Early Thirties Already on Injections pregnancy glucose-control KMLE 2026 / Claude 33세 초산부가 임신 30주에 혈당 기록지를 가지고 왔다. 임신 26주에 임신당뇨병으로 진단받고 식사요법과 걷기를 시작했으나 혈당이 높아, 2주 전부터 취침 전 중간형 인슐린과 하루 세 번 식전 속효성 인슐린을 맞고 있다. 최근 일주일 동안 아침 공복 혈당은 82~90 mg/dL였고, 식사 2시간 뒤 혈당은 세 끼 모두 150~162 mg/dL였다. 저혈당 증상은 없었다. 영양사가 확인한 식단과 식사량은 알맞고 주사 방법도 정확하다. 임신 전 체질량지수는 24 kg/m²였고 임신 뒤 몸무게는 권장 범위 안에서 늘었다. 소변 단백은 음성이고 다리는 붓지 않았다. 초음파에서 태아 몸무게는 55백분위수이고 양수량은 정상이다. 비수축검사는 반응성이며 태동도 잘 느낀다. 가장 적절한 처치는? A. 현재 용량 유지 B. 취침 전 인슐린 증량 C. 식전 인슐린 증량 D. 경구약으로 교체 E. 유도분만 식후 2시간 혈당이 목표 120 mg/dL를 넘고 공복 혈당은 정상이다. 식후 혈당을 조절하는 식전 속효성 인슐린을 늘린다."
+  },
+  {
+   "id": "kmle-2026-2275",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-30",
+   "hash": "1641ff67",
+   "topic": "Pediatrics",
+   "subtopic": "A Ten-year-old Girl Who Sits Out of Gym Class and Whose Pulse Has Always Been Slow",
+   "tags": [
+    "ecg",
+    "arrhythmia"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-30",
+   "path": "content/kmle/2026/kmle-2026-2275.md",
+   "snippet": "10세 여자아이가 체육 시간에 쉽게 지쳐 자주 앉아 쉰다며 어머니와 함께 왔다. 1년 전부터 친구들과 달리면 먼저 멈추고 가끔 어지럽다고 한다. 의식을 잃은 적은 없다. 어머니는 아이가 갓난아기 때부터 맥박이 느리다는 말을 들었지만 잘 자라서 검사를 받지 않았다고 한다. 아이는 심장 수술을 받거나 진드기에 물린 적이 없고 먹는 약도 없다. 최근에 열이나 발진, 관절통도 없었다. 어머니는 몇 년째 눈과 입이 말라 인공눈물을 쓴다",
+   "text": "Pediatrics A Ten-year-old Girl Who Sits Out of Gym Class and Whose Pulse Has Always Been Slow ecg arrhythmia KMLE 2026 / Claude 10세 여자아이가 체육 시간에 쉽게 지쳐 자주 앉아 쉰다며 어머니와 함께 왔다. 1년 전부터 친구들과 달리면 먼저 멈추고 가끔 어지럽다고 한다. 의식을 잃은 적은 없다. 어머니는 아이가 갓난아기 때부터 맥박이 느리다는 말을 들었지만 잘 자라서 검사를 받지 않았다고 한다. 아이는 심장 수술을 받거나 진드기에 물린 적이 없고 먹는 약도 없다. 최근에 열이나 발진, 관절통도 없었다. 어머니는 몇 년째 눈과 입이 말라 인공눈물을 쓴다. 아이의 키와 몸무게는 또래의 50백분위수다. 입술은 분홍빛이고 손발이 따뜻하다. 목정맥에서 이따금 큰 박동이 보이고 심장음의 첫소리 크기가 박동마다 다르다. 폐음은 맑고 간은 만져지지 않는다. 심초음파에서 심장의 구조와 수축 기능은 정상이다. 심전도는 그림과 같다. 진단은? A. 동기능부전 B. 모비츠 2형 2도 방실차단 C. 1도 방실차단 D. 완전방실차단 E. QT연장증후군 P파와 QRS가 서로 관계없이 규칙적으로 나온다. 심방과 심실이 따로 뛰는 완전방실차단이다."
+  },
+  {
+   "id": "kmle-2026-2274",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-30",
+   "hash": "970a5b9d",
+   "topic": "Psychiatry",
+   "subtopic": "Five Weeks of Low Mood in a Designer in Her Early Thirties Who Was Once Taken to a Locked Ward after Five Sleepless Days",
+   "tags": [
+    "mood-disorder",
+    "diagnostic-criteria"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-30",
+   "path": "content/kmle/2026/kmle-2026-2274.md",
+   "snippet": "31세 여자 디자이너가 5주 전부터 거의 날마다 우울하고 아무 일에도 흥미가 없어 왔다. 하루 12시간을 자도 피곤하고 식사량이 늘었으며 자신이 쓸모없다고 느낀다. 집중하지 못해 2주 전부터 일을 쉬고 있다. 자살 생각은 없다. 3년 전에는 닷새 동안 하루 두 시간만 자고도 기운이 넘쳤다고 한다. 그때 말이 빨라지고 세계적인 회사를 세우겠다며 큰돈을 빌렸고, 도로 한가운데서 연설하다가 경찰에 이끌려 보호병동에 입원했다. 당시 ",
+   "text": "Psychiatry Five Weeks of Low Mood in a Designer in Her Early Thirties Who Was Once Taken to a Locked Ward after Five Sleepless Days mood-disorder diagnostic-criteria KMLE 2026 / Claude 31세 여자 디자이너가 5주 전부터 거의 날마다 우울하고 아무 일에도 흥미가 없어 왔다. 하루 12시간을 자도 피곤하고 식사량이 늘었으며 자신이 쓸모없다고 느낀다. 집중하지 못해 2주 전부터 일을 쉬고 있다. 자살 생각은 없다. 3년 전에는 닷새 동안 하루 두 시간만 자고도 기운이 넘쳤다고 한다. 그때 말이 빨라지고 세계적인 회사를 세우겠다며 큰돈을 빌렸고, 도로 한가운데서 연설하다가 경찰에 이끌려 보호병동에 입원했다. 당시 소변 약물검사는 음성이었고 항우울제를 먹고 있지 않았다. 퇴원한 뒤에는 약을 끊고 지냈으며 최근까지 기분은 평온했다. 기분이 안정된 때에 환청이나 망상이 있었던 적은 없다. 신경학적 진찰과 갑상선 기능은 정상이다. 진단은? A. 주요우울장애 B. 제II형 양극성장애 C. 순환성장애 D. 조현정동장애 E. 제I형 양극성장애 입원이 필요했던 과거 삽화는 닷새였어도 조증삽화다. 지금은 우울삽화이지만 진단은 제I형 양극성장애다."
+  },
+  {
+   "id": "kmle-2026-2273",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-30",
+   "hash": "b86b61ed",
+   "topic": "Psychiatry",
+   "subtopic": "Three Years of Dodging Seminars for Fear of a Shaking Voice in a Graduate Student Who Chats Easily with Friends",
+   "tags": [
+    "anxiety",
+    "cognitive-behavioral-therapy"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-30",
+   "path": "content/kmle/2026/kmle-2026-2273.md",
+   "snippet": "27세 남자 대학원생이 3년 전부터 여러 사람 앞에서 말하기가 두려워 왔다. 발표가 잡히면 며칠 전부터 잠을 설치고, 발표 때는 얼굴이 붉어지고 목소리가 떨린다. 그는 「목소리가 한 번이라도 떨리면 모두가 나를 무능하다고 여길 것」이라고 굳게 믿는다. 지난 학기에는 필수 세미나를 두 번 빠져 학점을 받지 못했다. 혼자 있을 때나 친한 친구와 있을 때는 불안하지 않다. 친구들과는 눈을 맞추며 농담을 주고받고 면담에서도 말의 흐름",
+   "text": "Psychiatry Three Years of Dodging Seminars for Fear of a Shaking Voice in a Graduate Student Who Chats Easily with Friends anxiety cognitive-behavioral-therapy KMLE 2026 / Claude 27세 남자 대학원생이 3년 전부터 여러 사람 앞에서 말하기가 두려워 왔다. 발표가 잡히면 며칠 전부터 잠을 설치고, 발표 때는 얼굴이 붉어지고 목소리가 떨린다. 그는 「목소리가 한 번이라도 떨리면 모두가 나를 무능하다고 여길 것」이라고 굳게 믿는다. 지난 학기에는 필수 세미나를 두 번 빠져 학점을 받지 못했다. 혼자 있을 때나 친한 친구와 있을 때는 불안하지 않다. 친구들과는 눈을 맞추며 농담을 주고받고 면담에서도 말의 흐름과 표정이 자연스럽다. 예고 없이 찾아오는 공황발작은 없었다. 환청이나 망상, 우울감은 없고 카페인 음료나 술도 거의 마시지 않는다. 약보다 상담 치료를 원한다. 이 환자의 믿음을 직접 다루는 치료 기법은? A. 사회기술훈련 B. 토큰경제 C. 바이오피드백 D. 인지적 재구성 E. 습관역전훈련 대인 기술은 온전하고 부정적 평가에 대한 왜곡된 믿음이 불안을 유지한다. 인지적 재구성이 그 믿음을 직접 다룬다."
+  },
+  {
+   "id": "kmle-2026-2272",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-30",
+   "hash": "052aa4f4",
+   "topic": "Psychiatry",
+   "subtopic": "Two Years of Constant Worry in an Office Worker in Her Mid-thirties Who Wants to Know Why Criticism Shakes Her",
+   "tags": [
+    "anxiety",
+    "psychotherapy"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "medium",
+   "date": "2026-12-30",
+   "path": "content/kmle/2026/kmle-2026-2272.md",
+   "snippet": "34세 여자가 2년 전부터 일과 건강, 돈 문제를 날마다 걱정하고 어깨가 뭉쳐서 왔다. 여섯 달 전 다른 병원에서 범불안장애로 진단받고 에스시탈로프람을 먹은 뒤 잠과 집중력이 좋아져 일을 잘 해내고 있다. 그러나 상사나 남편이 조금만 싫은 내색을 해도 어릴 때 엄했던 아버지 앞에 선 듯 얼어붙는다고 한다. 환자는 자신도 모르게 되풀이하는 이 마음의 뿌리를 알고 싶고, 시간이 걸려도 괜찮다고 말한다. 10년째 같은 직장에 다니며",
+   "text": "Psychiatry Two Years of Constant Worry in an Office Worker in Her Mid-thirties Who Wants to Know Why Criticism Shakes Her anxiety psychotherapy KMLE 2026 / Claude 34세 여자가 2년 전부터 일과 건강, 돈 문제를 날마다 걱정하고 어깨가 뭉쳐서 왔다. 여섯 달 전 다른 병원에서 범불안장애로 진단받고 에스시탈로프람을 먹은 뒤 잠과 집중력이 좋아져 일을 잘 해내고 있다. 그러나 상사나 남편이 조금만 싫은 내색을 해도 어릴 때 엄했던 아버지 앞에 선 듯 얼어붙는다고 한다. 환자는 자신도 모르게 되풀이하는 이 마음의 뿌리를 알고 싶고, 시간이 걸려도 괜찮다고 말한다. 10년째 같은 직장에 다니며 오래된 친구가 여럿 있다. 불편한 감정도 말로 잘 표현하고 자기 행동을 돌아볼 줄 안다. 자살 생각이나 환청, 망상은 없고 술도 마시지 않는다. 갑상선 기능은 정상이다. 환자의 치료 목표에 가장 알맞은 정신치료는? A. 지지정신치료 B. 통찰지향정신치료 C. 변증법적행동치료 D. 습관역전훈련 E. 점진적 근육이완훈련 증상이 이미 줄었고 환자는 되풀이되는 갈등의 뿌리를 알고 싶어 한다. 자아 기능과 성찰 능력이 좋아 통찰지향정신치료가 알맞다."
+  },
+  {
+   "id": "kmle-2026-2271",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-30",
+   "hash": "70ba3316",
+   "topic": "Neurology",
+   "subtopic": "Four Months of Trouble Climbing Stairs and Holding Chopsticks in a Man in His Late Fifties",
+   "tags": [
+    "neuropathy",
+    "nerve-conduction"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-30",
+   "path": "content/kmle/2026/kmle-2026-2271.md",
+   "snippet": "58세 남자가 넉 달 전부터 서서히 심해진 팔다리 근력 약화로 왔다. 처음에는 계단을 오르기 힘들었고 두 달 전부터는 머리를 감으려고 팔을 들거나 젓가락을 쥐기도 어렵다. 발바닥과 손끝이 둔하고 어두운 곳에서 비틀거린다. 증상 전에 설사나 감기를 앓지 않았고 술은 거의 마시지 않는다. 숨이 차거나 삼키기 어렵지는 않다. 양쪽 팔다리의 몸쪽과 먼쪽 근력이 모두 대칭으로 떨어져 있다. 발목과 무릎 반사는 나오지 않고 발가락의 진동",
+   "text": "Neurology Four Months of Trouble Climbing Stairs and Holding Chopsticks in a Man in His Late Fifties neuropathy nerve-conduction KMLE 2026 / Claude 58세 남자가 넉 달 전부터 서서히 심해진 팔다리 근력 약화로 왔다. 처음에는 계단을 오르기 힘들었고 두 달 전부터는 머리를 감으려고 팔을 들거나 젓가락을 쥐기도 어렵다. 발바닥과 손끝이 둔하고 어두운 곳에서 비틀거린다. 증상 전에 설사나 감기를 앓지 않았고 술은 거의 마시지 않는다. 숨이 차거나 삼키기 어렵지는 않다. 양쪽 팔다리의 몸쪽과 먼쪽 근력이 모두 대칭으로 떨어져 있다. 발목과 무릎 반사는 나오지 않고 발가락의 진동감각이 뚜렷이 줄었다. 근육다발수축은 없으며 바뱅스키 징후도 없다. 신경전도검사에서 여러 운동신경의 전도속도가 크게 느리고 일부 구간에 전도차단이 있다. 혈청 단백 전기영동에서 단클론 단백은 보이지 않는다. 진단은? A. 길랭 바레 증후군 B. 다초점운동신경병증 C. 만성염증탈수초다발신경병증 D. 근위축측삭경화증 E. 당뇨병다발신경병증 탈수초성 운동감각신경병증이 여덟 주를 넘겨 진행했다. 뇌척수액에서는 세포 증가 없이 단백질만 높아 만성염증탈수초다발신경병증에 맞는다."
+  },
+  {
+   "id": "kmle-2026-2270",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-30",
+   "hash": "069fc4ae",
+   "topic": "Neurology",
+   "subtopic": "Ten Missing Minutes after Two Players Bumped Heads in a Soccer Match in a Man in His Early Twenties",
+   "tags": [
+    "head-trauma",
+    "brain-ct"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-30",
+   "path": "content/kmle/2026/kmle-2026-2270.md",
+   "snippet": "21세 남자가 두 시간 전 축구 경기에서 다른 선수와 머리를 부딪친 뒤 왔다. 넘어진 뒤 바로 눈을 떴지만 몇 분 동안 멍했고 같은 질문을 되풀이했다. 부딪치기 직전부터 벤치로 나온 때까지 10분쯤의 일을 기억하지 못한다. 지금은 머리가 아프고 어지러우며 속이 메스껍다. 토하지 않았고 경련도 없었다. 지혈에 영향을 주는 약은 먹지 않는다. 눈을 스스로 뜨고 지시를 정확히 따르며 날짜와 장소를 바르게 말한다. 양쪽 동공의 크기와",
+   "text": "Neurology Ten Missing Minutes after Two Players Bumped Heads in a Soccer Match in a Man in His Early Twenties head-trauma brain-ct KMLE 2026 / Claude 21세 남자가 두 시간 전 축구 경기에서 다른 선수와 머리를 부딪친 뒤 왔다. 넘어진 뒤 바로 눈을 떴지만 몇 분 동안 멍했고 같은 질문을 되풀이했다. 부딪치기 직전부터 벤치로 나온 때까지 10분쯤의 일을 기억하지 못한다. 지금은 머리가 아프고 어지러우며 속이 메스껍다. 토하지 않았고 경련도 없었다. 지혈에 영향을 주는 약은 먹지 않는다. 눈을 스스로 뜨고 지시를 정확히 따르며 날짜와 장소를 바르게 말한다. 양쪽 동공의 크기와 빛반사는 같고 팔다리 힘과 감각, 걸음은 정상이다. 왼쪽 이마에 작은 혹이 있으나 귀 뒤의 멍이나 콧물은 없다. 뇌 CT에서 출혈이나 골절, 뇌부종은 보이지 않았다. 진단은? A. 급성 경막하혈종 B. 뇌진탕 C. 미만축삭손상 D. 급성 경막외혈종 E. 일과성 완전기억상실 머리 충격 뒤 짧은 혼란과 기억상실이 있었고 신경학적 진찰과 CT가 정상이다. 뇌진탕에 맞는다."
+  },
+  {
+   "id": "kmle-2026-2269",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-30",
+   "hash": "a340d287",
+   "topic": "Rheumatology",
+   "subtopic": "Three Years of Falls and Trouble with Buttons in a Man in His Late Sixties Who Did Not Improve on Steroids",
+   "tags": [
+    "myopathy",
+    "muscle-weakness"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-30",
+   "path": "content/kmle/2026/kmle-2026-2269.md",
+   "snippet": "67세 남자가 3년 전부터 서서히 심해진 근력 약화로 왔다. 처음에는 계단을 내려올 때 무릎이 꺾여 자주 넘어졌고, 1년 전부터는 단추를 채우거나 병뚜껑을 돌리기 어려워졌다. 최근에는 마른 음식을 삼킬 때 목에 걸린다. 다른 병원에서 다발근염으로 듣고 프레드니솔론을 하루 60 mg으로 시작해 여섯 달 동안 먹었지만 힘은 계속 떨어졌다. 스타틴은 먹은 적이 없고 근육병을 앓은 가족도 없다. 양쪽 넙다리 앞쪽과 아래팔 안쪽 근육이",
+   "text": "Rheumatology Three Years of Falls and Trouble with Buttons in a Man in His Late Sixties Who Did Not Improve on Steroids myopathy muscle-weakness KMLE 2026 / Claude 67세 남자가 3년 전부터 서서히 심해진 근력 약화로 왔다. 처음에는 계단을 내려올 때 무릎이 꺾여 자주 넘어졌고, 1년 전부터는 단추를 채우거나 병뚜껑을 돌리기 어려워졌다. 최근에는 마른 음식을 삼킬 때 목에 걸린다. 다른 병원에서 다발근염으로 듣고 프레드니솔론을 하루 60 mg으로 시작해 여섯 달 동안 먹었지만 힘은 계속 떨어졌다. 스타틴은 먹은 적이 없고 근육병을 앓은 가족도 없다. 양쪽 넙다리 앞쪽과 아래팔 안쪽 근육이 말라 있고 왼쪽이 더 심하다. 무릎을 펴는 힘과 손가락을 굽히는 힘이 뚜렷이 약하지만 어깨를 벌리는 힘은 비교적 유지된다. 근육다발수축은 없고 감각과 심부건반사는 정상이다. 얼굴과 손등에 발진이 없다. 근전도에서 근육병 양상과 자발 전위가 함께 보였다. 가장 의심되는 질환은? A. 다발근염 B. 면역매개괴사근육병증 C. 근위축측삭경화증 D. 류마티스다발근통 E. 봉입체근염 손가락 굽힘근과 넙다리네갈래근의 비대칭 약화, 느린 진행, 스테로이드 무반응이 모두 봉입체근염에 맞는다."
+  },
+  {
+   "id": "kmle-2026-2268",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-30",
+   "hash": "cc1eab88",
+   "topic": "Endocrinology",
+   "subtopic": "Drinking Six Liters a Day Two Months after a Motorcycle Crash in a Man in His Late Thirties Who Once Took Lithium",
+   "tags": [
+    "polyuria",
+    "water-balance"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-30",
+   "path": "content/kmle/2026/kmle-2026-2268.md",
+   "snippet": "38세 남자가 두 달 전부터 소변을 자주 보고 물을 하루 6 L 넘게 마셔서 왔다. 밤에도 네댓 번 깨어 소변을 보고 찬물을 찾는다. 증상은 오토바이 사고로 머리뼈바닥 골절을 치료받고 퇴원한 직후 시작되었다. 양극성장애로 리튬을 2년 먹다가 5년 전에 발프로산으로 바꾸었고, 지금 기분은 안정되어 있다. 이뇨제는 먹지 않는다. 의식은 또렷하고 입안이 조금 말라 있으며 시야는 정상이다. 아침 코르티솔과 갑상선 기능은 정상이고 혈당",
+   "text": "Endocrinology Drinking Six Liters a Day Two Months after a Motorcycle Crash in a Man in His Late Thirties Who Once Took Lithium polyuria water-balance KMLE 2026 / Claude 38세 남자가 두 달 전부터 소변을 자주 보고 물을 하루 6 L 넘게 마셔서 왔다. 밤에도 네댓 번 깨어 소변을 보고 찬물을 찾는다. 증상은 오토바이 사고로 머리뼈바닥 골절을 치료받고 퇴원한 직후 시작되었다. 양극성장애로 리튬을 2년 먹다가 5년 전에 발프로산으로 바꾸었고, 지금 기분은 안정되어 있다. 이뇨제는 먹지 않는다. 의식은 또렷하고 입안이 조금 말라 있으며 시야는 정상이다. 아침 코르티솔과 갑상선 기능은 정상이고 혈당과 칼슘, 칼륨도 정상이다. 하루 소변량은 7 L였다. 수분제한검사를 하고 이어서 데스모프레신을 투여한 결과는 아래와 같다. 가장 적절한 치료는? A. 데스모프레신 B. 하이드로클로로티아지드 C. 아밀로라이드 D. 수분 섭취 제한 E. 톨밥탄 수분제한 뒤에도 소변이 묽고 데스모프레신에 소변 삼투압이 세 배로 올랐다. 외상 뒤 생긴 중추성 요붕증이므로 데스모프레신으로 치료한다."
+  },
+  {
+   "id": "kmle-2026-2267",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-30",
+   "hash": "fb09667c",
+   "topic": "Gastroenterology",
+   "subtopic": "Greasy Floating Stools and Weight Loss in a Heavy Drinker in His Early Fifties with Years of Upper Belly Pain",
+   "tags": [
+    "malabsorption",
+    "pancreas"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-30",
+   "path": "content/kmle/2026/kmle-2026-2267.md",
+   "snippet": "52세 남자가 넉 달 전부터 하루 서너 번 기름지고 냄새가 심한 변을 보아 왔다. 변이 물에 뜨고 변기에 잘 달라붙는다. 식사량은 그대로인데 몸무게가 7 kg 줄었다. 20년 동안 거의 날마다 소주 한 병을 마셨고, 3년 전부터 식사 뒤 등으로 뻗치는 윗배 통증이 되풀이되었다. 지난달 건강검진에서 당뇨병을 처음 진단받았다. 배 수술을 받은 적은 없고 최근 여행이나 항생제 복용도 없다. 배는 부드럽고 만져지는 덩이가 없다. 황달",
+   "text": "Gastroenterology Greasy Floating Stools and Weight Loss in a Heavy Drinker in His Early Fifties with Years of Upper Belly Pain malabsorption pancreas KMLE 2026 / Claude 52세 남자가 넉 달 전부터 하루 서너 번 기름지고 냄새가 심한 변을 보아 왔다. 변이 물에 뜨고 변기에 잘 달라붙는다. 식사량은 그대로인데 몸무게가 7 kg 줄었다. 20년 동안 거의 날마다 소주 한 병을 마셨고, 3년 전부터 식사 뒤 등으로 뻗치는 윗배 통증이 되풀이되었다. 지난달 건강검진에서 당뇨병을 처음 진단받았다. 배 수술을 받은 적은 없고 최근 여행이나 항생제 복용도 없다. 배는 부드럽고 만져지는 덩이가 없다. 황달은 없으며 다리도 붓지 않았다. 2주 전 복부 조영증강 CT에서 췌장 전체에 석회화가 흩어져 있고 주췌관이 불규칙하게 늘어나 있었으나 종괴는 없었다. 소장과 대장은 정상으로 보였다. 변 이상의 원인을 확인하기 위한 다음 검사는? A. 혈청 리파아제 B. 분변 엘라스타제 C. 조직전이효소 항체 D. 젖당 수소호기검사 E. 대장내시경 췌장 석회화와 췌관 확장이 있는 환자에게 지방변이 생겼다. 췌장 외분비 기능 부족을 확인하는 데는 분변 엘라스타제가 알맞다."
+  },
+  {
+   "id": "kmle-2026-2266",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-30",
+   "hash": "ceeb62d9",
+   "topic": "Pulmonology",
+   "subtopic": "Six Months of Breathlessness and a Patchwork CT after Two Failed Courses of Antibiotics in a Smoker in His Mid-forties",
+   "tags": [
+    "diffuse-lung-disease",
+    "bronchoalveolar-lavage"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-30",
+   "path": "content/kmle/2026/kmle-2026-2266.md",
+   "snippet": "44세 남자가 6개월 전부터 서서히 심해진 숨참으로 왔다. 처음에는 계단에서만 숨이 찼으나 지금은 평지를 걸어도 숨이 차다. 흰 가래가 조금 나오고 피가 섞인 적은 없다. 열이나 오한, 밤에 흘리는 땀은 없었다. 두 달 동안 폐렴으로 항생제를 두 차례 먹었지만 달라지지 않았다. 하루 한 갑씩 20년 동안 담배를 피웠고 사무직이며 동물을 기르지 않는다. 먹는 약은 없고 사람면역결핍바이러스 검사는 음성이다. 양쪽 폐에서 거품소리가",
+   "text": "Pulmonology Six Months of Breathlessness and a Patchwork CT after Two Failed Courses of Antibiotics in a Smoker in His Mid-forties diffuse-lung-disease bronchoalveolar-lavage KMLE 2026 / Claude 44세 남자가 6개월 전부터 서서히 심해진 숨참으로 왔다. 처음에는 계단에서만 숨이 찼으나 지금은 평지를 걸어도 숨이 차다. 흰 가래가 조금 나오고 피가 섞인 적은 없다. 열이나 오한, 밤에 흘리는 땀은 없었다. 두 달 동안 폐렴으로 항생제를 두 차례 먹었지만 달라지지 않았다. 하루 한 갑씩 20년 동안 담배를 피웠고 사무직이며 동물을 기르지 않는다. 먹는 약은 없고 사람면역결핍바이러스 검사는 음성이다. 양쪽 폐에서 거품소리가 약하게 들리고 목정맥 확장과 다리 부종은 없다. 심초음파는 정상이다. 고해상도 흉부 CT에서 양쪽 폐에 간유리 음영과 두꺼워진 소엽사이막이 겹쳐 있고, 정상 폐와의 경계가 지도처럼 뚜렷하다. 기관지폐포세척액은 우유처럼 뿌옇고 놓아두면 앙금이 가라앉았다. 세척액의 세균·진균·결핵균 검사는 모두 음성이다. 진단은? A. 주폐포자충폐렴 B. 과민성 폐렴 C. 심인성 폐부종 D. 폐포단백질증 E. 미만성 폐포출혈 표면활성물질이 폐포에 쌓이면 지도 모양의 간유리 음영이 생기고 세척액이 우유처럼 뿌옇다. 감염과 심부전의 증거가 없어 폐포단백질증이 가장 맞다."
+  },
+  {
+   "id": "kmle-2026-2265",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2026-12-30",
+   "hash": "cbc03307",
+   "topic": "Pulmonology",
+   "subtopic": "A Dry Cough and Crackles at Both Lung Bases in a Man in His Late Sixties on a Blood Thinner Who Bled from a Stomach Ulcer",
+   "tags": [
+    "interstitial-lung-disease",
+    "drug-selection"
+   ],
+   "source": "KMLE 2026 / Claude",
+   "confidence": "high",
+   "date": "2026-12-30",
+   "path": "content/kmle/2026/kmle-2026-2265.md",
+   "snippet": "68세 남자가 1년 전부터 서서히 심해진 마른기침과 움직일 때 숨참으로 왔다. 40갑년을 피우고 10년 전에 끊었다. 심방세동으로 와파린을 먹고 있으며, 석 달 전 위궤양 출혈로 입원해 수혈을 받았다. 새를 기르거나 곰팡이에 노출된 적은 없고 분진을 다루는 일도 하지 않았다. 관절통이나 피부 발진은 없다. 양쪽 폐 아래쪽에서 숨을 들이쉴 때 끝부분에 거품소리가 들리고 손가락 끝이 곤봉 모양이다. 다리는 붓지 않았다. 고해상도 ",
+   "text": "Pulmonology A Dry Cough and Crackles at Both Lung Bases in a Man in His Late Sixties on a Blood Thinner Who Bled from a Stomach Ulcer interstitial-lung-disease drug-selection KMLE 2026 / Claude 68세 남자가 1년 전부터 서서히 심해진 마른기침과 움직일 때 숨참으로 왔다. 40갑년을 피우고 10년 전에 끊었다. 심방세동으로 와파린을 먹고 있으며, 석 달 전 위궤양 출혈로 입원해 수혈을 받았다. 새를 기르거나 곰팡이에 노출된 적은 없고 분진을 다루는 일도 하지 않았다. 관절통이나 피부 발진은 없다. 양쪽 폐 아래쪽에서 숨을 들이쉴 때 끝부분에 거품소리가 들리고 손가락 끝이 곤봉 모양이다. 다리는 붓지 않았다. 고해상도 흉부 CT에서 양쪽 아래엽 흉막 밑에 벌집 모양 음영과 견인 기관지확장이 있고 간유리 음영은 거의 없다. 항핵항체와 류마티스인자는 음성이고 간기능과 신장기능은 정상이다. 와파린은 계속 필요하다고 판단되었다. 폐질환의 진행을 늦추기 위한 약으로 가장 적절한 것은? A. 프레드니솔론 B. 닌테다닙 C. 피르페니돈 D. 미코페놀레이트 E. 아지트로마이신 벌집 모양 음영이 흉막 밑과 아래엽에 있고 다른 원인이 없어 특발폐섬유증이다. 항섬유화제 가운데 출혈 위험을 높일 수 있는 닌테다닙을 피해 피르페니돈을 쓴다."
+  },
   {
    "id": "usmle-2026-0392",
    "type": "usmle",
