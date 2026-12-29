@@ -3972,6 +3972,22 @@ window.ATLAS3D_LESIONS = {
     },
     {
      "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-1183.jpg",
+     "modality": "CT",
+     "title": "류마티스·근골격 — 아침에 허리가 뻣뻣한 건선 환자",
+     "findings": "CT 에서 화살표가 가리키는 양쪽 엉덩뼈쪽 관절면이 하얗게 굳고 가장자리가 고르지 않다. 양쪽 엉치엉덩관절염이다. 새벽에 깨고 움직이면 낫는 허리 통증, 건선과 합쳐 축성 척추관절염이며 항염제 두 가지가 듣지 않았으므로 생물학적 제제를 쓴다. 되풀이하는 포도막염과 크론병을 함께 막는 것은 단클론 항체인 아달리무맙이다.",
+     "look": [],
+     "answer": "아달리무맙",
+     "caption": "엉치엉덩관절 CT 관상면(뼈 창), 화살표는 원 그림의 것 — 출판된 증례 그림 (PMC Open Access Subset, CC BY — 크롭·보정 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
+     "conceptId": "",
+     "qid": "imaging-2026-1183",
+     "credit": "Combination Treatment of IL‐17 Inhibitor and JAK Inhibitor in Psoriatic Arthritis: A Case Report and Scoping Review. Immun Inflamm Dis. 2026 Sep 11;14(9):e70515. doi: 10.1002/iid3.70515 (CC BY) — Figure 2",
+     "license": "CC BY",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13564248/",
+     "auto": true
+    },
+    {
+     "kind": "imaging",
      "src": "assets/imaging/imaging-2026-1155.jpg",
      "modality": "CLINICAL_PHOTO",
      "title": "류마티스·근골격 — 계단을 오르기 힘든 여성",
@@ -4000,22 +4016,6 @@ window.ATLAS3D_LESIONS = {
      "credit": "CBIS-DDSM, The Cancer Imaging Archive (CC BY 3.0) · P_00041 LEFT CC",
      "license": "Creative Commons Attribution 3.0 Unported",
      "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.9590.100.1.2.272917492411709393015036949944104292812",
-     "auto": true
-    },
-    {
-     "kind": "imaging",
-     "src": "assets/imaging/imaging-2026-1131.png",
-     "modality": "XR_MSK",
-     "title": "류마티스·근골격 — 손목을 다친 날 밤의 손저림",
-     "findings": "X선에서 요골 원위부가 여러 조각으로 부서지고 관절면까지 금이 갔다. 부서진 뼈와 출혈로 손목굴이 좁아지기 쉬운 골절이다. 저림이 엄지 · 검지 · 중지에만 있고 엄지맞섬이 약해 정중신경 문제다. 다친 직후 정상이었다가 몇 시간에 걸쳐 심해지고 부목을 풀어도 낫지 않으므로 압력이 오르고 있는 급성 손목굴증후군이다. 응급으로 손목굴을 열고 골절을 고정한다.",
-     "look": [],
-     "answer": "급성 손목굴증후군",
-     "caption": "오른쪽 손목 후전면 단순 X선, 원본 그대로 크기 조정만 (figshare, CC BY 4.0 — 크롭·보정 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
-     "conceptId": "",
-     "qid": "imaging-2026-1131",
-     "credit": "FracAtlas (figshare, CC BY 4.0)",
-     "license": "Creative Commons Attribution 4.0 International",
-     "url": "https://figshare.com/articles/dataset/The_dataset/22363012",
      "auto": true
     }
    ]
@@ -12184,6 +12184,22 @@ window.ATLAS3D_LESIONS = {
     },
     {
      "kind": "imaging",
+     "src": "assets/imaging/imaging-2026-1192.png",
+     "modality": "CT",
+     "title": "신장·비뇨 — 얼굴에 잔 돌기가 많은 여성의 콩팥 덩이",
+     "findings": "CT 에서 왼쪽 콩팥 자리에 둥글고 고르게 조영되는 큰 고형 덩이가 있다. 지방이나 여러 낭은 보이지 않는다. 여기에 얼굴의 섬유모낭종, 폐 아래쪽의 낭과 되풀이하는 기흉, 같은 병력의 아버지가 있으므로 버트-호그-두베증후군이다. FLCN 유전자를 검사한다. 이 병의 콩팥 종양은 혐색소세포암이나 호산성세포와 섞인 형이 많고, 실제로 이 영상의 종양도 수술 병리에서 혐색소 신세포암이었다(피부 · 폐 병력은 문항을 위해 구성한 것이다).",
+     "look": [],
+     "answer": "버트-호그-두베증후군",
+     "caption": "복부 조영증강 CT 축상면 (The Cancer Imaging Archive, CC BY 3.0 — 크롭·보정 없음)",
+     "conceptId": "",
+     "qid": "imaging-2026-1192",
+     "credit": "The Cancer Imaging Archive (CC BY 3.0) · KiTS-00187",
+     "license": "Creative Commons Attribution 3.0 Unported",
+     "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.14519.5.2.1.6919.4624.249379045980698513001307758850",
+     "auto": true
+    },
+    {
+     "kind": "imaging",
      "src": "assets/imaging/imaging-2026-1139.png",
      "modality": "CT",
      "title": "신장·비뇨 — 옆구리 덩이로 온 남성",
@@ -12212,22 +12228,6 @@ window.ATLAS3D_LESIONS = {
      "credit": "Dexmethylphenidate-associated hemorrhagic bullous IgA vasculitis. JAAD Case Rep. 2026 Mar 13;71:239–40. doi: 10.1016/j.jdcr.2026.03.011 (CC BY) — Fig 1",
      "license": "CC BY",
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13136633/",
-     "auto": true
-    },
-    {
-     "kind": "imaging",
-     "src": "assets/imaging/imaging-2026-0988.png",
-     "modality": "CT",
-     "title": "신장·비뇨 — 옆구리 통증과 혈뇨가 있는 고령 남성의 복부 CT",
-     "findings": "CT 에서 환자 왼쪽 신장 피질에서 바깥으로 튀어나온 약 6 cm 고형 종괴가 있다. 조영제로 불균질하게 강하게 증강되고 가운데에 괴사로 보이는 저음영이 있으며 지방 음영이 없다. 신동(콩팥굴) 중심이 아니라 실질에서 생긴 종괴다. 흡연 남성의 육안적 혈뇨 · 옆구리 통증 · 체중 감소와 함께 신세포암(가장 흔한 조직형은 투명세포암)에 맞는다.",
-     "look": [],
-     "answer": "신세포암",
-     "caption": "조영증강 복부 CT, 동맥기 축상 단면 1장, 연부조직 창, 화면 왼쪽 = 환자 오른쪽 (TCIA, CC BY 3.0 — 크롭·보정·분할 표시 없음)",
-     "conceptId": "",
-     "qid": "imaging-2026-0988",
-     "credit": "The Cancer Imaging Archive (CC BY 3.0) · KiTS-00113",
-     "license": "Creative Commons Attribution 3.0 Unported",
-     "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.14519.5.2.1.6919.4624.111142386261645667677799925469",
      "auto": true
     }
    ]
@@ -13168,6 +13168,14 @@ window.ATLAS3D_LESIONS = {
     "category": "lesion"
    }
   ],
+  "imaging-2026-1183": [
+   {
+    "id": "lesion.rheum.wrist-cppd-ra",
+    "scene": "o3d-hand",
+    "title": "손목 삼각섬유연골(TFCC) 석회화 · 류마티스 관절염 변형",
+    "category": "lesion"
+   }
+  ],
   "imaging-2026-1155": [
    {
     "id": "lesion.rheum.wrist-cppd-ra",
@@ -13187,14 +13195,6 @@ window.ATLAS3D_LESIONS = {
     "id": "lesion.gs.breast-lesions",
     "scene": "hra-breast",
     "title": "유방암 · 섬유샘종 · 관내유두종 · 미세석회 (US · MG · MRI)",
-    "category": "lesion"
-   }
-  ],
-  "imaging-2026-1131": [
-   {
-    "id": "lesion.rheum.wrist-cppd-ra",
-    "scene": "o3d-hand",
-    "title": "손목 삼각섬유연골(TFCC) 석회화 · 류마티스 관절염 변형",
     "category": "lesion"
    }
   ],
@@ -13952,6 +13952,14 @@ window.ATLAS3D_LESIONS = {
     "category": "lesion"
    }
   ],
+  "imaging-2026-1192": [
+   {
+    "id": "lesion.uro.kidney-rcc-trauma",
+    "scene": "zanat-abdomen",
+    "title": "신세포암(RCC) 극별 · 신정맥/IVC 혈전 TNM 3D & 복부대동맥류",
+    "category": "lesion"
+   }
+  ],
   "imaging-2026-1139": [
    {
     "id": "lesion.uro.kidney-rcc-trauma",
@@ -13961,14 +13969,6 @@ window.ATLAS3D_LESIONS = {
    }
   ],
   "imaging-2026-1110": [
-   {
-    "id": "lesion.uro.kidney-rcc-trauma",
-    "scene": "zanat-abdomen",
-    "title": "신세포암(RCC) 극별 · 신정맥/IVC 혈전 TNM 3D & 복부대동맥류",
-    "category": "lesion"
-   }
-  ],
-  "imaging-2026-0988": [
    {
     "id": "lesion.uro.kidney-rcc-trauma",
     "scene": "zanat-abdomen",
