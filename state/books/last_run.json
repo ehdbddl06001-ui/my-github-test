@@ -1,10 +1,7 @@
 {
- "started": "2026-12-28T10:31:46+09:00",
+ "started": "2026-12-29T12:55:30+09:00",
  "built": [
-  "소아청소년과",
-  "감염내과",
-  "알레르기내과",
-  "면역학"
+  "비뇨의학과"
  ],
  "skipped": [
   "응급의학과",
@@ -16,40 +13,34 @@
   "안과",
   "외과",
   "산부인과",
+  "소아청소년과",
   "정신건강의학과",
   "혈액종양내과",
   "류마티스내과",
   "호흡기내과",
+  "감염내과",
   "소화기내과",
   "신장내과",
   "생리학",
   "신경과",
   "예방의학",
   "해부·조직·발생",
+  "알레르기내과",
   "생화학·유전",
+  "면역학",
   "미생물학",
   "이비인후과",
   "병리학",
-  "약리학",
-  "비뇨의학과"
+  "약리학"
  ],
  "failed": {},
  "retry": [],
  "previews": [],
  "validation": {
-  "소아청소년과": [],
-  "감염내과": [],
-  "알레르기내과": [],
-  "면역학": []
+  "비뇨의학과": []
  },
  "notes": {
-  "소아청소년과": [],
-  "감염내과": [
-   "마지막 쪽 내용이 적다(3%)",
-   "배치 탐색 뒤에도 남은 빈 공간: 3쪽 두 단 도식 위 좁은 띠(10%) — 좌우로 오가며 읽힌다"
-  ],
-  "알레르기내과": [],
-  "면역학": []
+  "비뇨의학과": []
  },
  "concept_errors": [
   "content/concepts/allergy/cn.allergy.anaphylaxis.im-epinephrine-first.md: [WARN] 도식 설명: diagram_notes 7줄 > 4 — 도식만으로 전달되지 않는 조건 · 예외만 남기고 기준 목록 · 수치는 표(tables) · criteria 로 옮긴다",
@@ -527,128 +518,46 @@
   "content/concepts/urology/cn.uro.testis-histology.leydig-lh-target.md: [WARN] 함정 보기 없음: checks 1, 2, 3, 4, 5번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다"
  ],
  "renders": {
-  "소아청소년과": 1,
-  "감염내과": 1,
-  "알레르기내과": 1,
-  "면역학": 1
+  "비뇨의학과": 1
  },
  "layout_trials": {
-  "소아청소년과": {
+  "비뇨의학과": {
    "mode": "measure",
-   "tried": 198,
+   "tried": 26,
    "renders": 1,
    "diagram_after_section": {
-    "u-cn-peds-pertussis-infant-macrolide-choice": 12,
-    "u-cn-peds-pertussis-infant-macrolide-choice#shrink": 1.0,
-    "u-cn-peds-pertussis-infant-macrolide-choice#pad": 0,
-    "u-cn-peds-pertussis-infant-macrolide-choice#col": false,
-    "u-cn-peds-croup-severity-based-treatment": 18,
-    "u-cn-peds-croup-severity-based-treatment#shrink": 1.0,
-    "u-cn-peds-croup-severity-based-treatment#pad": 0,
-    "u-cn-peds-croup-severity-based-treatment#col": false,
-    "u-cn-peds-rheumatic-fever-secondary-prophylaxis": 16,
-    "u-cn-peds-rheumatic-fever-secondary-prophylaxis#shrink": 1.0,
-    "u-cn-peds-rheumatic-fever-secondary-prophylaxis#pad": 0,
-    "u-cn-peds-rheumatic-fever-secondary-prophylaxis#col": false,
-    "u-cn-peds-rheumatic-fever-acute-eradication": 19,
-    "u-cn-peds-rheumatic-fever-acute-eradication#shrink": 1.0,
-    "u-cn-peds-rheumatic-fever-acute-eradication#pad": 0,
-    "u-cn-peds-rheumatic-fever-acute-eradication#col": false,
-    "u-cn-peds-pyloric-stenosis-preop-resuscitation#fig:f1": 10,
-    "u-cn-peds-pyloric-stenosis-preop-resuscitation": 13,
-    "u-cn-peds-pyloric-stenosis-preop-resuscitation#shrink": 1.0,
-    "u-cn-peds-pyloric-stenosis-preop-resuscitation#pad": 0,
-    "u-cn-peds-pyloric-stenosis-preop-resuscitation#col": true,
-    "u-cn-peds-stec-hus-supportive-no-antibiotics": 14,
-    "u-cn-peds-stec-hus-supportive-no-antibiotics#shrink": 0.76,
-    "u-cn-peds-stec-hus-supportive-no-antibiotics#pad": 0,
-    "u-cn-peds-stec-hus-supportive-no-antibiotics#col": false
-   }
-  },
-  "감염내과": {
-   "mode": "measure",
-   "tried": 172,
-   "renders": 1,
-   "diagram_after_section": {
-    "u-cn-pulm-community-acquired-pneumonia-curb65-site-of-care": 13,
-    "u-cn-pulm-community-acquired-pneumonia-curb65-site-of-care#shrink": 1.0,
-    "u-cn-pulm-community-acquired-pneumonia-curb65-site-of-care#pad": 42,
-    "u-cn-pulm-community-acquired-pneumonia-curb65-site-of-care#col": false,
-    "u-cn-derm-ssss-antistaphylococcal-therapy": 4,
-    "u-cn-derm-ssss-antistaphylococcal-therapy#shrink": 1.0,
-    "u-cn-derm-ssss-antistaphylococcal-therapy#pad": 0,
-    "u-cn-derm-ssss-antistaphylococcal-therapy#col": false,
-    "u-cn-id-legionella-pneumonia-urinary-antigen-diagnosis": 10,
-    "u-cn-id-legionella-pneumonia-urinary-antigen-diagnosis#shrink": 1.0,
-    "u-cn-id-legionella-pneumonia-urinary-antigen-diagnosis#pad": 0,
-    "u-cn-id-legionella-pneumonia-urinary-antigen-diagnosis#col": false,
-    "u-cn-id-bacillary-angiomatosis-kaposi-differentiation": 11,
-    "u-cn-id-bacillary-angiomatosis-kaposi-differentiation#shrink": 1.0,
-    "u-cn-id-bacillary-angiomatosis-kaposi-differentiation#pad": 42,
-    "u-cn-id-bacillary-angiomatosis-kaposi-differentiation#col": false,
-    "u-cn-id-disseminated-nocardiosis-partial-acid-fast-identification": 10,
-    "u-cn-id-disseminated-nocardiosis-partial-acid-fast-identification#shrink": 1.0,
-    "u-cn-id-disseminated-nocardiosis-partial-acid-fast-identification#pad": 14,
-    "u-cn-id-disseminated-nocardiosis-partial-acid-fast-identification#col": false
-   }
-  },
-  "알레르기내과": {
-   "mode": "measure",
-   "tried": 6,
-   "renders": 1,
-   "diagram_after_section": {
-    "u-cn-allergy-x-linked-agammaglobulinemia-btk-pre-b-arrest": 11,
-    "u-cn-allergy-x-linked-agammaglobulinemia-btk-pre-b-arrest#shrink": 1.0,
-    "u-cn-allergy-x-linked-agammaglobulinemia-btk-pre-b-arrest#pad": 0,
-    "u-cn-allergy-x-linked-agammaglobulinemia-btk-pre-b-arrest#col": true
+    "u-cn-uro-testis-histology-leydig-lh-target": 14,
+    "u-cn-uro-testis-histology-leydig-lh-target#shrink": 1.0,
+    "u-cn-uro-testis-histology-leydig-lh-target#pad": 0,
+    "u-cn-uro-testis-histology-leydig-lh-target#col": false,
+    "u-cn-uro-late-onset-hypogonadism-testosterone-replacement-decision": 13,
+    "u-cn-uro-late-onset-hypogonadism-testosterone-replacement-decision#shrink": 1.0,
+    "u-cn-uro-late-onset-hypogonadism-testosterone-replacement-decision#pad": 28,
+    "u-cn-uro-late-onset-hypogonadism-testosterone-replacement-decision#col": false
    }
   }
  },
  "result": "ok",
- "finished": "2026-12-28T10:32:28+09:00",
+ "finished": "2026-12-29T12:55:40+09:00",
  "upload": {
   "result": "ok",
   "items": {
-   "소아청소년과": {
-    "file": "MedKOS_학습서_소아청소년과.pdf",
+   "비뇨의학과": {
+    "file": "MedKOS_학습서_비뇨의학과.pdf",
     "status": "uploaded",
-    "id": "1LS7tpD1YghoS8oXL3bHjGwtp0umENFev",
+    "id": "1RV2zyMBw8OO3rtrSfsIgW0Fm1Whmiu6T",
     "kept_id": true,
-    "md5": "a2f1d50d22ec690d2d17b6144895a069",
-    "archive": "MedKOS_학습서_소아청소년과_v28_2026-12-28.pdf"
-   },
-   "감염내과": {
-    "file": "MedKOS_학습서_감염내과.pdf",
-    "status": "uploaded",
-    "id": "17y_t3MJ8FEmptH1TKsbhSbqOS8o6o0II",
-    "kept_id": true,
-    "md5": "3a1c0e18b4bc32aa05a55d5c3ae128a9",
-    "archive": "MedKOS_학습서_감염내과_v29_2026-12-28.pdf"
-   },
-   "알레르기내과": {
-    "file": "MedKOS_학습서_알레르기내과.pdf",
-    "status": "uploaded",
-    "id": "1iNT7oXGCPWBnpCWxRfhtXCdmfnRd9AoS",
-    "kept_id": true,
-    "md5": "128aa7dedb5d577cf22b746b78b963ee",
-    "archive": "MedKOS_학습서_알레르기내과_v9_2026-12-28.pdf"
-   },
-   "면역학": {
-    "file": "MedKOS_학습서_면역학.pdf",
-    "status": "uploaded",
-    "id": "1fFsJayj3QxSPssQrhkiypsxhhkaaDLua",
-    "kept_id": true,
-    "md5": "80f43c897b799e2794ba7bebdb549db1",
-    "archive": "MedKOS_학습서_면역학_v7_2026-12-28.pdf"
+    "md5": "068f4a6e692d7aa096fa612f1518a1f6",
+    "archive": "MedKOS_학습서_비뇨의학과_v11_2026-12-29.pdf"
    },
    "__index__": {
     "file": "MedKOS_학습서_전체목차.pdf",
     "status": "uploaded",
     "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
     "kept_id": true,
-    "md5": "e2bfe5e966e882f8083a30357d918276"
+    "md5": "5f7c3304e0295390383463da8b68346f"
    }
   },
-  "at": "2026-12-28T10:32:28+09:00"
+  "at": "2026-12-29T12:55:40+09:00"
  }
 }

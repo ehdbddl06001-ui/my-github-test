@@ -2511,11 +2511,11 @@
    ]
   },
   "비뇨의학과": {
-   "hash": "32b2e3347ecdb763b285",
-   "version": 10,
-   "date": "2026-12-27",
+   "hash": "8ec73dd8e48d8c27d705",
+   "version": 11,
+   "date": "2026-12-29",
    "file": "MedKOS_학습서_비뇨의학과.pdf",
-   "pages": 5,
+   "pages": 7,
    "template_version": 13,
    "units": {
     "cn.uro.testis-histology.leydig-lh-target": {
@@ -2529,13 +2529,19 @@
      "page": 4,
      "concept_hash": "b0c3086738d10e6d",
      "concept_version": 1
+    },
+    "cn.uro.bph-luts.drug-choice": {
+     "title": "전립선비대증 — 증상은 α 차단제, 진행은 5ARI",
+     "page": 6,
+     "concept_hash": "04aabd4dc264bc3b",
+     "concept_version": 1
     }
    },
    "drive": {
     "id": "1RV2zyMBw8OO3rtrSfsIgW0Fm1Whmiu6T",
-    "md5": "de687d324c26fe2ea8379d3bf79a638c",
-    "version": 10,
-    "uploaded": "2026-12-27T10:05:18+09:00"
+    "md5": "068f4a6e692d7aa096fa612f1518a1f6",
+    "version": 11,
+    "uploaded": "2026-12-29T12:55:40+09:00"
    },
    "archive": [
     "MedKOS_학습서_비뇨의학과_v1_2026-09-25.pdf",
@@ -2547,10 +2553,11 @@
     "MedKOS_학습서_비뇨의학과_v7_2026-11-24.pdf",
     "MedKOS_학습서_비뇨의학과_v8_2026-12-11.pdf",
     "MedKOS_학습서_비뇨의학과_v9_2026-12-23.pdf",
-    "MedKOS_학습서_비뇨의학과_v10_2026-12-27.pdf"
+    "MedKOS_학습서_비뇨의학과_v10_2026-12-27.pdf",
+    "MedKOS_학습서_비뇨의학과_v11_2026-12-29.pdf"
    ],
    "changes": [
-    "새 단원: 남성 저테스토스테론 — 증상과 반복 검사가 먼저다"
+    "새 단원: 전립선비대증 — 증상은 α 차단제, 진행은 5ARI"
    ]
   },
   "Obstetrics and Gynecology": {
@@ -3621,13 +3628,13 @@
  },
  "index": {
   "file": "MedKOS_학습서_전체목차.pdf",
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "e2bfe5e966e882f8083a30357d918276",
+   "md5": "5f7c3304e0295390383463da8b68346f",
    "version": null,
-   "uploaded": "2026-12-28T10:32:28+09:00"
+   "uploaded": "2026-12-29T12:55:40+09:00"
   }
  },
- "updated": "2026-12-28"
+ "updated": "2026-12-29"
 }
