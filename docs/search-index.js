@@ -5,24 +5,24 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5354,
+  "total": 5360,
   "byType": {
    "usmle": 378,
+   "paper": 1139,
    "imaging": 1175,
    "concept": 337,
    "kmle": 2224,
    "reasoning": 5,
-   "paper": 1133,
    "structbio": 11,
    "ailab": 66,
    "genomics": 22,
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 419,
-   "Nephrology": 311,
+   "Cardiology": 420,
+   "Nephrology": 312,
    "Infectious Disease": 283,
-   "Pediatrics": 280,
+   "Pediatrics": 281,
    "순환기": 245,
    "Obstetrics & Gynecology": 205,
    "Neurology": 178,
@@ -31,7 +31,7 @@ window.MEDKOS_INDEX = {
    "Rheumatology": 159,
    "Endocrinology": 153,
    "General Surgery": 151,
-   "Surgery": 150,
+   "Surgery": 151,
    "Hematology-Oncology": 149,
    "Pulmonology": 149,
    "Gastroenterology": 147,
@@ -40,7 +40,7 @@ window.MEDKOS_INDEX = {
    "Hematology": 139,
    "Ophthalmology": 137,
    "산부인과": 129,
-   "Laboratory Medicine": 119,
+   "Laboratory Medicine": 120,
    "호흡기": 75,
    "소화기": 68,
    "소아과": 59,
@@ -62,7 +62,7 @@ window.MEDKOS_INDEX = {
    "근골격·류마티스": 32,
    "예방의학·역학": 28,
    "Internal Medicine": 27,
-   "Structural Biology": 25,
+   "Structural Biology": 26,
    "안과": 25,
    "약리": 24,
    "이비인후과": 24,
@@ -93,7 +93,7 @@ window.MEDKOS_INDEX = {
   },
   "byConfidence": {
    "high": 3706,
-   "medium": 1644,
+   "medium": 1650,
    "low": 4
   },
   "tagCount": 5918
@@ -230,6 +230,120 @@ window.MEDKOS_INDEX = {
    "path": "content/usmle/usmle-2026-0387.md",
    "snippet": "A 64 year old woman comes to the clinic because of a 3 day history of fatigue and episodes in which she nearly faints when she stands. She has hypertension, hypercholesterolemia, and a history of palpitations. Her daily medications have bee",
    "text": "Pharmacology Three Days of Near-Fainting in a 64-Year-Old Woman Who Began Treatment for Depression Three Weeks Ago, Whose Tracing Is Shown drug-interaction cyp2d6 beta-blocker ssri sinus-bradycardia USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 71장 Principles of Clinical Pharmacology; Bahar MA, et al. Pharmacokinetics and clinical relevance of the interaction between metoprolol and the CYP2D6 inhibitors paroxetine or fluoxetine: systematic review. Br J Clin Pharmacol. 2018;84 (PMID 30248178)) A 64 year old woman comes to the clinic because of a 3 day history of fatigue and episodes in which she nearly faints when she stands. She has hypertension, hypercholesterolemia, and a history of palpitations. Her daily medications have been metoprolol, amlodipine, and atorvastatin, and the doses have not changed in 2 years; a pill count shows that she has taken them as prescribed. Three weeks ago, she began taking paroxetine for major depressive disorder. She has had no chest pain, vomiting, or diarrhea, and she does not drink grapefruit juice. Her vital signs are shown. Her extremities are cool. The lungs are clear, and there are no murmurs. Capillary refill time is 3 seconds. There is no tremor, sweating, or clonus. A rhythm strip and laboratory studies are shown. The plasma concentration of one of her long term medications is found to be four times the expected value. Which of the following is the most likely mechanism of this finding? A. Inhibition of hepatic CYP3A4 B. Inhibition of hepatic CYP2D6 C. Inhibition of intestinal P glycoprotein D. Inhibition of renal tubular secretion E. Displacement from plasma albumin 동성 서맥(심전도) · 저혈압 · 차가운 사지는 β 차단 효과가 지나친 모습이다. 용량을 바꾸지 않은 metoprolol 의 농도가 오른 것이고, 바뀐 것은 3주 전에 시작한 paroxetine 뿐이다. Metoprolol 은 간의 CYP2D6 로 대사되고 paroxetine 은 CYP2D6 를 강하게 억제한다 — metoprolol 의 노출(AUC)이 몇 배로 늘어 서맥 · 저혈압이 생길 수 있다. 신기능이 정상이고 metoprolol 은 콩팥으로 거의 배설되지 않아 신장 기전은 맞지 않는다."
+  },
+  {
+   "id": "paper-2026-1139",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-29",
+   "hash": "699c453c",
+   "topic": "Structural Biology",
+   "subtopic": "Comparison of transport tunnels in experimental and AlphaFill protein structures",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Frontiers in chemistry",
+   "confidence": "medium",
+   "date": "2026-12-29",
+   "path": "content/papers/2026/2026-12-29_paper-2026-1139_comparison_of_transport_tunnels_in_experimental_and_alphafil.md",
+   "snippet": "Title Comparison of transport tunnels in experimental and AlphaFill protein structures Authors Špačková Anna, Bazgier Václav, Berka Karel Journal / DOI Frontiers in chemistry · DOI: 10.3389/fchem.2026.1935740 · PMID: 43247860 https://pubmed",
+   "text": "Structural Biology Comparison of transport tunnels in experimental and AlphaFill protein structures scraped pubmed PubMed / Frontiers in chemistry Title Comparison of transport tunnels in experimental and AlphaFill protein structures Authors Špačková Anna, Bazgier Václav, Berka Karel Journal / DOI Frontiers in chemistry · DOI: 10.3389/fchem.2026.1935740 · PMID: 43247860 https://pubmed.ncbi.nlm.nih.gov/43247860/ Abstract INTRODUCTION: Transport tunnels control substrate access, product release, and solvent exchange in enzymes with buried active sites. Although AI derived protein structures now provide near complete structural coverage of many proteomes, it remains unclear to what extent these models reproduce experimentally observed transport pathways and their conformational variability. METHODS: Here, we compared transport tunnels identified in experimentally determined Protein Data Bank structures and ligand completed AlphaFill models within UniProt defined protein groups, using a cytochrome P450 (CYP) dataset of 105 UniProt entries and 1,079 structures and a literaturecurated, reviewed tunnels dataset from ChannelsDB. RESULT: Experimental structures showed high internal conservation of transport pathways (median Dice similarity of 0.90; more than 99% of tunnels had a counterpart). AlphaFill models reproduced most experimentally observed P450 tunnels (85%) but showed lower residue level agreement than among experimental structures (median Dice similarity: 0.44). The comparisons revealed a consistent directional asymmetry: AlphaFill tunnels were better supported by experimental structures than vice versa (median Dice similarity 0.73 vs. 0.48 across 97 UniProt groups, p < 10 14), and this asymmetry persisted when the search space was equalized. DISCUSSION: These findings indicate that AlphaFill captures the dominant transport pathways of cytochromes P450, whereas experimental structural ensembles contain additional, conformation dependent tunnel diversity that static AI derived models do not fully represent. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1138",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-29",
+   "hash": "138d0770",
+   "topic": "Surgery",
+   "subtopic": "Variation in Pharmacologic Venous Thromboembolism Prophylaxis Following Elective Spine Surgery",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Global spine journal",
+   "confidence": "medium",
+   "date": "2026-12-29",
+   "path": "content/papers/2026/2026-12-29_paper-2026-1138_variation_in_pharmacologic_venous_thromboembolism_prophylaxi.md",
+   "snippet": "Title Variation in Pharmacologic Venous Thromboembolism Prophylaxis Following Elective Spine Surgery Authors Romoff Melissa, Kim Michael S, Beyer Ryan S, Yazdanpanah Shahabeddin, Park Don Young, Lee Yu Po, Bhatia Nitin, Hashmi Sohaib, et al",
+   "text": "Surgery Variation in Pharmacologic Venous Thromboembolism Prophylaxis Following Elective Spine Surgery scraped pubmed PubMed / Global spine journal Title Variation in Pharmacologic Venous Thromboembolism Prophylaxis Following Elective Spine Surgery Authors Romoff Melissa, Kim Michael S, Beyer Ryan S, Yazdanpanah Shahabeddin, Park Don Young, Lee Yu Po, Bhatia Nitin, Hashmi Sohaib, et al. Journal / DOI Global spine journal · DOI: 10.1177/21925682261522378 · PMID: 43250221 https://pubmed.ncbi.nlm.nih.gov/43250221/ Abstract Study DesignRetrospective cohort study using a national electronic health record database (TriNetX).ObjectivesVenous thromboembolism (VTE) is a recognized postoperative complication following elective spine surgery. However, pharmacologic prophylaxis remains poorly standardized. This study aimed to characterize contemporary pharmacologic VTE prophylaxis utilization across various elective spine procedures.MethodsPatients undergoing nine elective spine procedures between 2010 and 2024 were identified. Trauma, tumor, infection related procedures, and patients with prior VTE or anticoagulant use within three months were excluded. Documented early postoperative anticoagulant use, defined as any order or administration record for heparin, apixaban, enoxaparin, and warfarin from the day of surgery through postoperative day 2, was used as a proxy for pharmacologic prophylaxis. Primary outcomes included pharmacologic VTE prophylaxis utilization, choice of prophylactic agent, and regional variation in prescribing patterns. Regional utilization was calculated as the proportion of eligible patients within each U.S. Census region who received pharmacologic prophylaxis.ResultsPharmacologic prophylaxis utilization varied by procedure type and surgical complexity, ranging from 10% following microdiscectomy and 21% following anterior cervical discectomy and fusion to 47 48% among posterior cervical fusion and transforaminal or posterior lumbar interbody fusion procedures. Unfractionated heparin was the most recorded agent across all procedures, followed by enoxaparin, while direct oral anticoagulants were rarely recorded. Regional variation in prophylaxis was observed across procedure types, with the region of highest utilization varying by procedure. Among patients who developed postoperative VTE, prophylaxis use remained variable by procedure type.ConclusionDocumented early postoperative anticoagulant use following elective spine surgery varied substantially across procedure types and geographic regions. These findings highlight the absence of standardized spine specific guidance and underscore the need for more consistent risk stratified prophylaxis. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1137",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-29",
+   "hash": "d0040721",
+   "topic": "Pediatrics",
+   "subtopic": "Effects of adding pain science education to a school health program on pain conceptualization and fear-avoidance beliefs in primary school children: an exploratory cluster randomized controlled trial",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Frontiers in public health",
+   "confidence": "medium",
+   "date": "2026-12-29",
+   "path": "content/papers/2026/2026-12-29_paper-2026-1137_effects_of_adding_pain_science_education_to_a_school_health_.md",
+   "snippet": "Title Effects of adding pain science education to a school health program on pain conceptualization and fear avoidance beliefs in primary school children: an exploratory cluster randomized controlled trial Authors Bergé Ortínez Clara, Beltr",
+   "text": "Pediatrics Effects of adding pain science education to a school health program on pain conceptualization and fear-avoidance beliefs in primary school children: an exploratory cluster randomized controlled trial scraped pubmed PubMed / Frontiers in public health Title Effects of adding pain science education to a school health program on pain conceptualization and fear avoidance beliefs in primary school children: an exploratory cluster randomized controlled trial Authors Bergé Ortínez Clara, Beltran Garrido Jose Vicente, Tersa Miralles Carlos, Aiguadé Aiguadé Ramon, Montero Cuadrado Federico Journal / DOI Frontiers in public health · DOI: 10.3389/fpubh.2026.2019956 · PMID: 43247730 https://pubmed.ncbi.nlm.nih.gov/43247730/ Abstract INTRODUCTION: This study examined whether adding age adapted pain science education (PSE) to sedentary behavior prevention improved pain conceptualization and fear avoidance beliefs toward physical activity compared with sedentary behavior prevention alone in children aged 8 10 years. MATERIALS AND METHODS: In this exploratory cluster randomized controlled trial, four classrooms comprising 82 students were randomized within schools to the combined program (n = 42) or sedentary behavior prevention alone (n = 40). Outcomes were assessed at baseline, immediately after the intervention, and at six months using the Conceptualization of Pain Questionnaire (COPAQ) and an adapted Fear Avoidance Beliefs Questionnaire Physical Activity subscale (FABQ PA). The adapted FABQ PA outcome was exploratory because its validity in this population has not been established. Linear mixed effects models accounted for repeated measures and classroom clustering. RESULTS: The combined program showed greater immediate improvement in COPAQ scores than the active control (between group difference in change = 1.40 points, 95% CI 0.69 to 2.06, p < 0.001). At six months, no statistically significant between group difference in change was detected (0.25 points, 95% CI 0.50 to 0.89, p = 0.510). Adapted FABQ PA scores decreased over time across groups (F = 16.78, p < 0.001), but the group × time interaction was not statistically significant (F = 0.53, p = 0.592). Sensitivity analyses including school as a fixed effect yielded similar estimates. DISCUSSION: Adding PSE was associated with greater immediate gains in COPAQ scores. No statistically significant differential change was detected at six months or on the adapted FABQ PA; these findings do not establish equivalence between interventions. The four randomized classrooms and measurement limitations warrant cautious interpretation. Larger trials should evaluate longer term comparative effects and the potential value of reinforcement strategies. CLINICAL TRIAL REGISTRATION: ClinicalTrials.gov, identifier NCT07160478. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1136",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-29",
+   "hash": "1a38bcf5",
+   "topic": "Laboratory Medicine",
+   "subtopic": "Diagnostic Performance of Confocal Laser Endomicroscopy for Ex Vivo Assessment of Freshly Resected Colorectal Cancer Specimens: A Prospective Pilot Study",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Surgical innovation",
+   "confidence": "medium",
+   "date": "2026-12-29",
+   "path": "content/papers/2026/2026-12-29_paper-2026-1136_diagnostic_performance_of_confocal_laser_endomicroscopy_for_.md",
+   "snippet": "Title Diagnostic Performance of Confocal Laser Endomicroscopy for Ex Vivo Assessment of Freshly Resected Colorectal Cancer Specimens: A Prospective Pilot Study Authors Kim Ji Seon, Baek Se Jin, Kwak Jung Myun, Lee Jeong Hyeon, Cho Yongwon, ",
+   "text": "Laboratory Medicine Diagnostic Performance of Confocal Laser Endomicroscopy for Ex Vivo Assessment of Freshly Resected Colorectal Cancer Specimens: A Prospective Pilot Study scraped pubmed PubMed / Surgical innovation Title Diagnostic Performance of Confocal Laser Endomicroscopy for Ex Vivo Assessment of Freshly Resected Colorectal Cancer Specimens: A Prospective Pilot Study Authors Kim Ji Seon, Baek Se Jin, Kwak Jung Myun, Lee Jeong Hyeon, Cho Yongwon, Kim Jin, Kang Shin Hyuk Journal / DOI Surgical innovation · DOI: 10.1177/15533506261521895 · PMID: 43250225 https://pubmed.ncbi.nlm.nih.gov/43250225/ Abstract BackgroundFrozen section analysis adds time to intraoperative tissue assessment in colorectal cancer surgery. Confocal laser endomicroscopy (CLE) enables microscopic imaging of fresh tissue. We evaluated a miniaturized CLE system for distinguishing cancer from non cancerous tissue in fresh colorectal cancer resection specimens.MethodsIn this prospective single center pilot study (March 2023 March 2024), specimens from the tumor center, a grossly negative margin within 1 cm of the tumor, and distant normal mucosa from curative colorectal cancer resections were stained ex vivo with indocyanine green and imaged with CLE. A blinded gastrointestinal pathologist interpreted the images offline, with hematoxylin and eosin histology as reference. Accuracy was estimated for evaluable specimens and on an intention to diagnose basis, overall and by sampling site.ResultsOf 304 specimens from 111 patients, 44 (14.5%) were non evaluable. In evaluable specimens, sensitivity was 96.0% (95% CI 88.9 98.6) and specificity 98.9% (96.1 99.7). On an intention to diagnose basis, sensitivity was 79.1% (69.7 86.2), specificity 85.9% (80.6 90.0), and accuracy 83.9% (79.3 87.6). Non evaluable rates were 22.9% at the tumor center, 17.6% at the margin, and 3.6% in distant normal mucosa. In exploratory clustered analyses, discordance was associated with tumor center sampling and stage 0 I disease.ConclusionsIn ex vivo specimens, CLE distinguished colorectal adenocarcinoma from non cancerous tissue with high accuracy when images were diagnostic, but one in seven specimens was non evaluable and margin assessment was not tested. In vivo studies measuring workflow are needed before intraoperative use. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1135",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-29",
+   "hash": "fc342dfb",
+   "topic": "Nephrology",
+   "subtopic": "Topological Data Analysis of Post-Discharge Care Needs and Medication Initiation in Nonagenarian Sepsis Survivors",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Journal of evaluation in clinical practice",
+   "confidence": "medium",
+   "date": "2026-12-29",
+   "path": "content/papers/2026/2026-12-29_paper-2026-1135_topological_data_analysis_of_post_discharge_care_needs_and_m.md",
+   "snippet": "Title Topological Data Analysis of Post Discharge Care Needs and Medication Initiation in Nonagenarian Sepsis Survivors Authors Shimoyama Yuichiro, Kadono Noriko Journal / DOI Journal of evaluation in clinical practice · DOI: 10.1111/jep.70",
+   "text": "Nephrology Topological Data Analysis of Post-Discharge Care Needs and Medication Initiation in Nonagenarian Sepsis Survivors scraped pubmed PubMed / Journal of evaluation in clinical practice Title Topological Data Analysis of Post Discharge Care Needs and Medication Initiation in Nonagenarian Sepsis Survivors Authors Shimoyama Yuichiro, Kadono Noriko Journal / DOI Journal of evaluation in clinical practice · DOI: 10.1111/jep.70836 · PMID: 43250078 https://pubmed.ncbi.nlm.nih.gov/43250078/ Abstract RATIONALE: Nonagenarian patients surviving sepsis in intensive care units (ICUs) frequently require new post discharge medical support and psychotropic or neurological pharmacotherapy. In administrative claims databases, these post discharge service and prescribing patterns serve as indirect proxies of changing care needs. Evaluating how multiple baseline comorbidities and acute ICU interventions jointly relate to subsequent claims requires exploratory approaches beyond conventional linear models. AIMS AND OBJECTIVES: To explore and visualize multidimensional patterns of baseline comorbidities, ICU intervention exposures, and subsequent post discharge claims specifically the co occurrence of newly initiated home medical care and central nervous system (CNS) active medication prescriptions within 6 months after hospital discharge in nonagenarian sepsis survivors using Topological Data Analysis (TDA). METHOD: A retrospective cohort study was conducted using the National Database of Health Insurance Claims and Specific Health Checkups of Japan (NDB) between October 2015 and March 2020. We analyzed 269 nonagenarian sepsis survivors discharged alive who had no claims for home medical care, physical rehabilitation, or CNS active medications during the 6 months prior to ICU admission. Cumulative ICU procedure exposure was summarized using the Cumulative Intervention Burden (CIB) score, an unweighted sum of five binary indicators (general anesthesia, mechanical ventilation, continuous hemodiafiltration, central venous catheterization, and physical rehabilitation). Baseline comorbidities and ICU exposures were mapped using the TDA Mapper algorithm with Uniform Manifold Approximation and Projection (UMAP) and DBSCAN clustering. RESULTS: Within 6 months post discharge, new initiation of both home medical care and CNS active medications occurred in 12.6% (34/269) of survivors. Topological mapping generated a 66 node network with four main branches. Visually, nodes in the upper and left branches showed higher proportions of the primary outcome (up to 0.375) and were enriched for higher CIB scores and baseline chronic kidney disease, whereas both the lower branch (enriched for lower CIB scores and baseline liver dysfunction) and the right branch (characterized by lower CIB scores without renal dysfunction) consisted entirely of zero outcome nodes (0 events; proportion, 0.00). CONCLUSION: This study illustrates how TDA may be used as an exploratory tool to visualize multidimensional subgroup patterns within administrative healthcare data. Prospective studies incorporating direct clinical assessments of physical function, cognition, psychological health, and acute illness severity are warranted to determine the clinical significance of these visual patterns. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1134",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-29",
+   "hash": "fffc0ebc",
+   "topic": "Cardiology",
+   "subtopic": "VAD Wean: Trading Courage for Fear",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Circulation",
+   "confidence": "medium",
+   "date": "2026-12-29",
+   "path": "content/papers/2026/2026-12-29_paper-2026-1134_vad_wean_trading_courage_for_fear.md",
+   "snippet": "Title VAD Wean: Trading Courage for Fear Authors Houston Brian A Journal / DOI Circulation · DOI: 10.1161/CIRCULATIONAHA.126.083667 · PMID: 43250136 https://pubmed.ncbi.nlm.nih.gov/43250136/ Abstract (PubMed에 초록 없음) Summary <! TODO: /gen pa",
+   "text": "Cardiology VAD Wean: Trading Courage for Fear scraped pubmed PubMed / Circulation Title VAD Wean: Trading Courage for Fear Authors Houston Brian A Journal / DOI Circulation · DOI: 10.1161/CIRCULATIONAHA.126.083667 · PMID: 43250136 https://pubmed.ncbi.nlm.nih.gov/43250136/ Abstract (PubMed에 초록 없음) Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
   },
   {
    "id": "imaging-2026-1176",
