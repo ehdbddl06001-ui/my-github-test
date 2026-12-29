@@ -3,8 +3,8 @@ id: cn.allergy.systemic-mastocytosis.baseline-tryptase-bone-marrow
 type: concept
 topic: Allergy
 date: 2026-12-28
-updated: 2026-12-28
-version: 1
+updated: 2026-12-29
+version: 2
 outline: h354   # 기본틀 슬롯 — 해리슨 22판 366장 Mastocytosis
 confidence: medium
 review_status: unreviewed
@@ -138,15 +138,26 @@ sources:
     checked_at: 2026-12-28
     checked: "본문 대조(드라이브 22판 장별 문서 H22_366 · H22_364) — 366장: p.2819 정의 · KIT D816V > 90 %, p.2820 분류 · 표 366-2 B/C 소견 · 예후 · 소아 경과 · 다리에 징후 · 임상상 · 아나필락시스 유발 요인, p.2821 진단(조직 확인, 표 366-3) · 감별(5-HIAA · 메타네프린 · 유전성 알파트립타제혈증) · 단클론 비만세포 활성 증후군 · 치료. 364장: p.2812 매개물 · 벌독 아나필락시스와 기저 트립타제, p.2813 표 364-1 감별 · 트립타제 정점과 측정 시간 · 알파트립타제혈증 약 6 % · 20 % + 2 규칙, p.2814 벌독 면역치료 기간. 해리슨은 골수 검사로 넘어가는 트립타제 문턱값을 따로 정하지 않는다. 변형 문항의 참고치 < 11.4 ng/mL 는 해리슨에 없는 검사실 참고치다"
     verified: text
-figures_wanted:
-- source: PMC_OA
-  shows: 비만세포증의 적갈색 반점 · 구진 — 몸통이나 다리
+figures:
+- id: f1
+  file: docs/assets/figures/pmc-pmc13797665_figure1-125-115-1275-1185.jpg
+  kind: photo
   at: 가르는 소견 — 홍조와 허탈의 다른 원인
-  query: '"cutaneous mastocytosis" AND "adult" AND "case report"'
-  caption_terms:
-  - mastocytosis
-  - macules
-  modality: CLINICAL_PHOTO
+  shows: 피부 비만세포증(반점구진형)의 색소성 반점 · 구진 — 7세 아이의 등과 팔
+  look_for:
+  - 등 전체에 흩어진 적갈색 반점 — 크기가 작고 서로 떨어져 있다
+  - 위팔에도 같은 병변이 있다
+  label: '「Cutaneous manifestations of maculopapular cutaneous mastocytosis (MPCM) in Case 1. The photograph was obtained during a follow-up visit when the patient was 7 years old, four years after the initial clinical evaluation at the age of 3 years. Numerous pigmented macules and papules are distributed over the back and upper extremities.」 — Diagnostic Challenges in Pediatric Cutaneous Mastocytosis: Lessons from Four Clinically Heterogeneous Cases'
+  label_basis: published_figure
+  reference: 동료 심사 논문의 그림 설명(저자가 그 소견이라고 쓴 그림)
+  paper: 'Diagnostic Challenges in Pediatric Cutaneous Mastocytosis: Lessons from Four Clinically Heterogeneous Cases. Pediatric Reports'
+  doi: 10.3390/pediatric18060145
+  credit: 'Diagnostic Challenges in Pediatric Cutaneous Mastocytosis: Lessons from Four Clinically Heterogeneous Cases. Pediatr Rep. 2026 Oct 29;18(6):145. doi: 10.3390/pediatric18060145 (CC BY) — Figure 1'
+  license: CC BY
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13797665/
+  asset: PMC-PMC13797665_Figure1
+  privacy_check: 그림을 열어 봄 — 뒤에서 찍은 등 · 팔만 보이고 얼굴 · 문신 · 이름 · 병원 표지가 없다(배경 벽은 잘라 냄)
+  crop: 125,115,1275,1185
 ---
 
 ## 판단 — 왜 골수까지 보는가

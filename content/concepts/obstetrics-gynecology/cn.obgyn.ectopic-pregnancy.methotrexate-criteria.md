@@ -4,7 +4,7 @@ type: concept
 topic: Obstetrics and Gynecology
 see_also: [cn.rheum.methotrexate-toxicity.leucovorin-rescue]
 date: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-29
 version: 1
 outline: ob.bleeding            # 임신 중 출혈 — 대조는 해리슨 22판 405장(골반통 — 자궁외임신)
 roots_none: "약을 쓸지 수술할지는 안정성 · 금기 · hCG 추세로 정하는 지침 판단이다 — 엽산 길항 기전을 다루는 기초 정리본이 아직 없다"
@@ -219,6 +219,7 @@ figures_wanted:
     query: '"tubal ectopic pregnancy" AND "transvaginal ultrasound" AND "case report"'
     caption_terms:
       - ectopic
+      - adnexal
     modality: ULTRASOUND
     at: "가르는 소견 — 난관 임신이 확실한가"
 figures_rejected:
@@ -226,6 +227,8 @@ figures_rejected:
   reason: 질초음파가 아니라 난관 절제 수술의 복강경 사진 — 빈 자궁·부속기 고리 소견이 없다
 - asset: PMC-PMC12602028_Figure1
   reason: 질초음파가 아니라 난관 임신의 복강경 수술 사진 — 빈 자궁·부속기 고리 소견이 없다
+- asset: PMC-PMC9948420_Fig1
+  reason: 요청한 빈 자궁과 부속기 고리 모양이 그림에도 그림 설명에도 없다(난소 옆 비균질 관 모양 덩이 · 양쪽 난관 임신) — 논문의 동의 문장도 게재 동의가 아니라 수술 동의다
 ---
 
 ## 판단 — 왜 검사 수치가 hCG 보다 먼저인가
