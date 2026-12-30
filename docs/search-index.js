@@ -5,13 +5,13 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5396,
+  "total": 5397,
   "byType": {
+   "paper": 1140,
    "kmle": 2240,
    "imaging": 1194,
    "concept": 338,
    "usmle": 378,
-   "paper": 1139,
    "reasoning": 5,
    "structbio": 11,
    "ailab": 66,
@@ -19,7 +19,7 @@ window.MEDKOS_INDEX = {
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 420,
+   "Cardiology": 421,
    "Nephrology": 312,
    "Infectious Disease": 283,
    "Pediatrics": 282,
@@ -92,13 +92,32 @@ window.MEDKOS_INDEX = {
    "Medical Imaging Uncertainty": 1
   },
   "byConfidence": {
-   "medium": 1653,
+   "medium": 1654,
    "high": 3739,
    "low": 4
   },
   "tagCount": 5926
  },
  "docs": [
+  {
+   "id": "paper-2026-1140",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-30",
+   "hash": "7c03e192",
+   "topic": "Cardiology",
+   "subtopic": "Integrative transcriptomic and single-cell analysis of mitochondrial dynamics-related genes in heart failure: Molecular signatures and potential diagnostic biomarkers",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / PloS one",
+   "confidence": "medium",
+   "date": "2026-12-30",
+   "path": "content/papers/2026/2026-12-30_paper-2026-1140_integrative_transcriptomic_and_single_cell_analysis_of_mitoc.md",
+   "snippet": "Title Integrative transcriptomic and single cell analysis of mitochondrial dynamics related genes in heart failure: Molecular signatures and potential diagnostic biomarkers Authors Ur Rehman Shafee Journal / DOI PloS one · DOI: 10.1371/jour",
+   "text": "Cardiology Integrative transcriptomic and single-cell analysis of mitochondrial dynamics-related genes in heart failure: Molecular signatures and potential diagnostic biomarkers scraped pubmed PubMed / PloS one Title Integrative transcriptomic and single cell analysis of mitochondrial dynamics related genes in heart failure: Molecular signatures and potential diagnostic biomarkers Authors Ur Rehman Shafee Journal / DOI PloS one · DOI: 10.1371/journal.pone.0349739 · PMID: 43253404 https://pubmed.ncbi.nlm.nih.gov/43253404/ Abstract Mitochondrial dynamics are implicated in cardiac remodeling. We examined whether the myocardial expression of five candidate genes (DNM1L, MFN2, OPA1, PINK1, and TFAM) differed between failing and non failing hearts and assessed how well the five gene panel distinguished these samples. We analyzed left ventricular microarray data from GSE57338 (313 samples) and GSE5406 (210 samples) separately. Differential expression models were adjusted for age and sex in GSE57338 and unadjusted in GSE5406. We evaluated the fixed five gene model using nested cross validation on the jointly preprocessed GSE57338 expression matrix. We used single cell RNA sequencing data from GSE109816 to describe baseline expression across cardiac cell types in normal hearts. In GSE57338, OPA1 expression was higher in failing myocardium (log2 difference 0.143, 95% CI 0.089 0.198, false discovery rate [FDR] 2.07 × 10 6). The effect estimate was similar in GSE5406, with greater uncertainty (log2 difference 0.143, 95% CI 0.058 to 0.344). None of the five genes met the genome wide FDR threshold of 0.05 in both cohorts. The five gene model achieved an internal area under the receiver operating characteristic curve of 0.758 (conditional 95% CI 0.703 0.808), with 75.1% sensitivity and 68.4% specificity. Baseline transcript detection varied across cardiac cell types among 6,731 annotated cells from 12 normal heart donors. OPA1 showed a modest association with heart failure in the discovery cohort, and the five gene panel showed moderate internal discrimination between failing and non failing myocardial samples. Independent validation is needed to establish generalizability and assess clinical utility. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
   {
    "id": "kmle-2026-2280",
    "type": "kmle",

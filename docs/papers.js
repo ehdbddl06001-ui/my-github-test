@@ -2,6 +2,39 @@
 // 원본: content/papers/**/*.md  →  `python pipelines/export_papers_web.py`로 재생성
 window.PAPERS = [
  {
+  "id": "paper-2026-1140",
+  "topic": "Cardiology",
+  "subtopic": "",
+  "title": "Integrative transcriptomic and single-cell analysis of mitochondrial dynamics-related genes in heart failure: Molecular signatures and potential diagnostic biomarkers",
+  "authors": [
+   "Ur Rehman Shafee"
+  ],
+  "journal": "PloS one",
+  "doi": "10.1371/journal.pone.0349739",
+  "pmid": "43253404",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43253404/",
+  "pubdate": "2026",
+  "date": "2026-12-30",
+  "tags": [
+   "scraped",
+   "pubmed"
+  ],
+  "confidence": "medium",
+  "landmark": false,
+  "citations": null,
+  "rcr": null,
+  "nihPercentile": null,
+  "abstract": "Mitochondrial dynamics are implicated in cardiac remodeling. We examined whether the myocardial expression of five candidate genes (DNM1L, MFN2, OPA1, PINK1, and TFAM) differed between failing and non-failing hearts and assessed how well the five-gene panel distinguished these samples. We analyzed left ventricular microarray data from GSE57338 (313 samples) and GSE5406 (210 samples) separately. Differential expression models were adjusted for age and sex in GSE57338 and unadjusted in GSE5406. We evaluated the fixed five-gene model using nested cross-validation on the jointly preprocessed GSE57338 expression matrix. We used single-cell RNA sequencing data from GSE109816 to describe baseline expression across cardiac cell types in normal hearts. In GSE57338, OPA1 expression was higher in failing myocardium (log2 difference 0.143, 95% CI 0.089-0.198, false discovery rate [FDR] 2.07 × 10-6). The effect estimate was similar in GSE5406, with greater uncertainty (log2 difference 0.143, 95% CI -0.058 to 0.344). None of the five genes met the genome-wide FDR threshold of 0.05 in both cohorts. The five-gene model achieved an internal area under the receiver operating characteristic curve of 0.758 (conditional 95% CI 0.703-0.808), with 75.1% sensitivity and 68.4% specificity. Baseline transcript detection varied across cardiac cell types among 6,731 annotated cells from 12 normal-heart donors. OPA1 showed a modest association with heart failure in the discovery cohort, and the five-gene panel showed moderate internal discrimination between failing and non-failing myocardial samples. Independent validation is needed to establish generalizability and assess clinical utility.",
+  "studyType": "cohort",
+  "studyCue": "cohorts",
+  "sampleCue": "",
+  "statCue": "",
+  "whyMustRead": "",
+  "summary": "",
+  "clinicalImpact": "",
+  "myIdeas": ""
+ },
+ {
   "id": "paper-2026-1139",
   "topic": "Structural Biology",
   "subtopic": "",
