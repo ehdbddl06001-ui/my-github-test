@@ -41,8 +41,8 @@ window.MEDKOS_WEIGHTS = {
  },
  "source": "2026 2차 임상의학종합평가 (2026-11-27)",
  "live": {
-  "asof": "2026-12-30",
-  "exam_factor": 0.683,
+  "asof": "2026-12-31",
+  "exam_factor": 0.675,
   "medkos_first_attempts": 180,
   "medkos_wrong": 101
  },

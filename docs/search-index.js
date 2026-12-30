@@ -1,17 +1,17 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-12-30",
+ "generated": "2026-12-31",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5397,
+  "total": 5403,
   "byType": {
+   "usmle": 384,
    "paper": 1140,
    "kmle": 2240,
    "imaging": 1194,
    "concept": 338,
-   "usmle": 378,
    "reasoning": 5,
    "structbio": 11,
    "ailab": 66,
@@ -22,12 +22,12 @@ window.MEDKOS_INDEX = {
    "Cardiology": 421,
    "Nephrology": 312,
    "Infectious Disease": 283,
-   "Pediatrics": 282,
+   "Pediatrics": 283,
    "순환기": 249,
    "Obstetrics & Gynecology": 206,
-   "Neurology": 180,
+   "Neurology": 181,
    "Psychiatry": 179,
-   "Pathology": 176,
+   "Pathology": 177,
    "Rheumatology": 160,
    "Endocrinology": 154,
    "General Surgery": 152,
@@ -45,7 +45,7 @@ window.MEDKOS_INDEX = {
    "소화기": 69,
    "소아과": 60,
    "감염": 54,
-   "Physiology": 52,
+   "Physiology": 53,
    "혈액·종양": 52,
    "응급·중환자": 51,
    "신경": 50,
@@ -56,12 +56,12 @@ window.MEDKOS_INDEX = {
    "피부과": 46,
    "Pharmacology": 41,
    "병리·조직학": 41,
-   "Biochemistry": 33,
+   "Biochemistry": 34,
    "Microbiology": 33,
    "근골격·류마티스": 33,
    "Immunology": 32,
+   "Internal Medicine": 28,
    "예방의학·역학": 28,
-   "Internal Medicine": 27,
    "Structural Biology": 26,
    "안과": 26,
    "이비인후과": 25,
@@ -92,13 +92,145 @@ window.MEDKOS_INDEX = {
    "Medical Imaging Uncertainty": 1
   },
   "byConfidence": {
+   "high": 3745,
    "medium": 1654,
-   "high": 3739,
    "low": 4
   },
-  "tagCount": 5926
+  "tagCount": 5942
  },
  "docs": [
+  {
+   "id": "usmle-2026-0398",
+   "type": "usmle",
+   "unit": "",
+   "updated": "2026-12-31",
+   "hash": "546f341d",
+   "topic": "Pediatrics",
+   "subtopic": "Three Weeks of Growing Pallor With a Hemoglobin of 7.2 in a Playful 22-Month-Old Boy Who Had a Cold Two Months Ago",
+   "tags": [
+    "normocytic-anemia",
+    "reticulocytopenia",
+    "transient-erythroblastopenia",
+    "diamond-blackfan-anemia",
+    "pediatric-anemia"
+   ],
+   "source": "USMLE-style / MedKOS (Nelson Textbook of Pediatrics, 22e. Transient Erythroblastopenia of Childhood)",
+   "confidence": "high",
+   "date": "2026-12-31",
+   "path": "content/usmle/usmle-2026-0398.md",
+   "snippet": "A 22 month old boy is brought to the physician because his grandparents noticed that he has become pale during the past 3 weeks. He has been playing and eating as usual. He had a cold 2 months ago. He was born at term, takes no medications,",
+   "text": "Pediatrics Three Weeks of Growing Pallor With a Hemoglobin of 7.2 in a Playful 22-Month-Old Boy Who Had a Cold Two Months Ago normocytic-anemia reticulocytopenia transient-erythroblastopenia diamond-blackfan-anemia pediatric-anemia USMLE-style / MedKOS (Nelson Textbook of Pediatrics, 22e. Transient Erythroblastopenia of Childhood) A 22 month old boy is brought to the physician because his grandparents noticed that he has become pale during the past 3 weeks. He has been playing and eating as usual. He had a cold 2 months ago. He was born at term, takes no medications, and drinks 14 oz of whole milk daily. His hemoglobin concentration was 12.3 g/dL at a routine visit at 12 months of age. There is no family history of anemia. He is at the 60th percentile for length and 55th percentile for weight. His vital signs are shown. He is active and climbs onto the examination table. The conjunctivae are pale. The thumbs, palate, and facial features are normal. There is a soft grade 2/6 systolic murmur at the left sternal border. There is no jaundice, bruising, lymphadenopathy, or enlargement of the liver or spleen. Capillary refill time is 2 seconds. Laboratory studies are shown. A peripheral blood smear shows normal red blood cell morphology and no blasts. Which of the following is the most appropriate next step in management? A. Repeat blood count in 1 week B. Bone marrow aspiration C. Oral prednisolone therapy D. Oral ferrous sulfate therapy E. Packed red blood cell transfusion 건강하던 22개월 아이에게 몇 주에 걸쳐 정상 크기 적혈구 · 망상적혈구 감소 빈혈이 왔고 백혈구 · 혈소판은 정상이다 — 적혈구만 만들지 못한다. 돌 때 Hb 가 정상이었고 MCV · 태아 혈색소가 높지 않으며 기형 · 성장 지연이 없어 Diamond Blackfan 빈혈보다 일과성 적혈모구감소증(transient erythroblastopenia of childhood) 이다. 대개 1~2개월 안에 저절로 낫는다. 활동적이고 혈역학적으로 안정되어 있으므로 수혈 없이 혈액검사를 되풀이하며 지켜본다 . 망상적혈구가 오르면 회복의 시작이다."
+  },
+  {
+   "id": "usmle-2026-0397",
+   "type": "usmle",
+   "unit": "",
+   "updated": "2026-12-31",
+   "hash": "59157b86",
+   "topic": "Neurology",
+   "subtopic": "Writhing Movements of the Face and Arms and New Paranoia Seven Weeks After a Brain Infection in a 24-Year-Old Woman",
+   "tags": [
+    "autoimmune-encephalitis",
+    "herpes-simplex-encephalitis",
+    "choreoathetosis",
+    "orofacial-dyskinesia",
+    "csf-pcr"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 99장 Paraneoplastic Neurologic Syndromes and Autoimmune Encephalitis; Harrison's Principles of Internal Medicine, 22e. 142장 Encephalitis)",
+   "confidence": "high",
+   "date": "2026-12-31",
+   "path": "content/usmle/usmle-2026-0397.md",
+   "snippet": "A 24 year old woman is brought to the emergency department by her sister because of abnormal movements and changes in behavior for 8 days. Seven weeks ago, she was hospitalized with fever, headache, and a seizure; CSF polymerase chain react",
+   "text": "Neurology Writhing Movements of the Face and Arms and New Paranoia Seven Weeks After a Brain Infection in a 24-Year-Old Woman autoimmune-encephalitis herpes-simplex-encephalitis choreoathetosis orofacial-dyskinesia csf-pcr USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 99장 Paraneoplastic Neurologic Syndromes and Autoimmune Encephalitis; Harrison's Principles of Internal Medicine, 22e. 142장 Encephalitis) A 24 year old woman is brought to the emergency department by her sister because of abnormal movements and changes in behavior for 8 days. Seven weeks ago, she was hospitalized with fever, headache, and a seizure; CSF polymerase chain reaction (PCR) testing was positive for herpes simplex virus type 1, and she completed 21 days of intravenous acyclovir. She was discharged with mild word finding difficulty and had returned to reading and cooking. She now sleeps 2 hours a night, accuses her sister of poisoning her food, and speaks very little. Her only medication is levetiracetam, at the same dose since the first admission. Her vital signs are shown. She has repetitive chewing and grimacing movements and continuous writhing of both arms. She follows one step commands. There is no neck stiffness. Laboratory studies are shown. MRI of the brain shows volume loss in the left anterior temporal lobe at the site of the previous lesion, without restricted diffusion or contrast enhancement. An EEG recorded during the movements shows diffuse slowing without epileptiform discharges. Which of the following is the most likely cause of her current condition? A. Renewed viral replication in the temporal lobe B. Retention of a toxic metabolite of acyclovir C. Autoantibodies to a neuronal surface receptor D. Adverse behavioral effect of levetiracetam E. Ongoing seizures arising from the temporal scar 단순포진 뇌염이 좋아진 뒤 몇 주 만에 정신 증상 · 불면 · 말수 감소와 얼굴 · 팔의 이상운동이 새로 나왔다. CSF 세포 증가는 남아 있지만 HSV PCR 음성 이고 MRI 에 새 괴사 병변이 없다 — 바이러스 재발이 아니라 감염이 촉발한 자가면역 뇌염 (대개 NMDA 수용체 항체)이다. EEG 는 이상운동 중에도 뇌전증파가 없어 발작이 아니다. CSF · 혈청 항체를 보내고 면역치료(스테로이드 · IVIG 또는 혈장교환)를 시작하며, acyclovir 를 되풀이하는 것으로는 낫지 않는다."
+  },
+  {
+   "id": "usmle-2026-0396",
+   "type": "usmle",
+   "unit": "",
+   "updated": "2026-12-31",
+   "hash": "c8b87af4",
+   "topic": "Internal Medicine",
+   "subtopic": "Three Hours of Severe Breathlessness and Cool Hands on Hospital Day 3 of Treatment for a Bloodstream Infection in a 52-Year-Old Man, Whose Tracing Is Shown",
+   "tags": [
+    "acute-aortic-regurgitation",
+    "infective-endocarditis",
+    "beta-blocker",
+    "sinus-tachycardia",
+    "cardiogenic-shock"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 273장 Aortic Regurgitation; Otto CM, et al. 2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease. Circulation. 2021;143:e72-e227 (PMID 33332150))",
+   "confidence": "high",
+   "date": "2026-12-31",
+   "path": "content/usmle/usmle-2026-0396.md",
+   "snippet": "A 52 year old man hospitalized for 3 days with methicillin susceptible Staphylococcus aureus bacteremia has had severe shortness of breath for 3 hours. He has a bicuspid aortic valve and no history of heart failure or allergies. His vital s",
+   "text": "Internal Medicine Three Hours of Severe Breathlessness and Cool Hands on Hospital Day 3 of Treatment for a Bloodstream Infection in a 52-Year-Old Man, Whose Tracing Is Shown acute-aortic-regurgitation infective-endocarditis beta-blocker sinus-tachycardia cardiogenic-shock USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 273장 Aortic Regurgitation; Otto CM, et al. 2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease. Circulation. 2021;143:e72-e227 (PMID 33332150)) A 52 year old man hospitalized for 3 days with methicillin susceptible Staphylococcus aureus bacteremia has had severe shortness of breath for 3 hours. He has a bicuspid aortic valve and no history of heart failure or allergies. His vital signs are shown. Oxygen saturation is 91% on high flow oxygen. The hands are cool, and the pulses are equal in all extremities. Crackles are heard to the middle of both lungs. The first heart sound is soft, and there is a short, low pitched early diastolic murmur along the left sternal border. Laboratory studies and an ECG are shown. Bedside echocardiography shows a flail aortic valve leaflet, closure of the mitral valve before the end of diastole, a left ventricle of normal size with an ejection fraction of 65%, and no pericardial effusion or dissection flap. The cardiac surgical team is being assembled for emergency valve replacement. Until then, intravenous administration of which of the following is most likely to worsen this patient's circulatory status? A. Esmolol B. Cefazolin C. Dobutamine D. Furosemide E. Nitroprusside 황색포도알균 균혈증 중에 판막엽이 찢어져 급성 중증 대동맥판 역류 와 심인성 쇼크 · 폐부종이 왔다. 좌심실이 늘어날 시간이 없어 크기는 정상이고 확장기압이 급히 올라 승모판이 일찍 닫힌다(약한 S1 · 짧은 잡음). 일회 박출량을 늘리지 못하므로 심박출량은 동성 빈맥 에 기댄다. Esmolol 은 이 보상 빈맥을 없애고 확장기를 늘려 역류량을 키우며 수축력도 낮춘다. 수술 전까지는 혈관 확장제(nitroprusside)와 강심제(dobutamine)로 앞으로 가는 혈류를 돕는다."
+  },
+  {
+   "id": "usmle-2026-0395",
+   "type": "usmle",
+   "unit": "",
+   "updated": "2026-12-31",
+   "hash": "da761fc5",
+   "topic": "Pathology",
+   "subtopic": "Six Weeks of Shin Pain That Wakes Him at Night and Low Fevers Unchanged by Antibiotics in a 13-Year-Old Boy",
+   "tags": [
+    "small-round-cell-tumor",
+    "ewing-sarcoma",
+    "chromosomal-translocation",
+    "bone-tumor",
+    "immunohistochemistry"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 96장 Soft Tissue and Bone Sarcomas and Bone Metastases)",
+   "confidence": "high",
+   "date": "2026-12-31",
+   "path": "content/usmle/usmle-2026-0395.md",
+   "snippet": "A 13 year old boy is brought to the physician because of a 6 week history of left leg pain that now wakes him at night. He has had intermittent low grade fevers for 3 weeks. A 10 day course of cephalexin did not change his symptoms. He reca",
+   "text": "Pathology Six Weeks of Shin Pain That Wakes Him at Night and Low Fevers Unchanged by Antibiotics in a 13-Year-Old Boy small-round-cell-tumor ewing-sarcoma chromosomal-translocation bone-tumor immunohistochemistry USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 96장 Soft Tissue and Bone Sarcomas and Bone Metastases) A 13 year old boy is brought to the physician because of a 6 week history of left leg pain that now wakes him at night. He has had intermittent low grade fevers for 3 weeks. A 10 day course of cephalexin did not change his symptoms. He recalls being kicked in the leg during a soccer match shortly before the pain began. His vital signs are shown. There is a firm, tender swelling over the middle of the left leg; there is no overlying drainage, and no lymph nodes are enlarged. Laboratory studies are shown. An x ray shows a poorly defined, permeative lytic lesion in the shaft of the fibula with several parallel layers of new periosteal bone and an adjacent soft tissue mass. Examination of a core biopsy specimen shows sheets of uniform small round cells with scant, clear, glycogen containing cytoplasm. No osteoid or neutrophilic infiltrate is seen. The cells show diffuse membranous staining for CD99 and are negative for desmin, myogenin, CD45, and terminal deoxynucleotidyl transferase. Further study of the tumor cells is most likely to show which of the following? A. Amplification of the MYCN gene B. Fusion of the PAX3 and FOXO1 genes C. Juxtaposition of MYC and IGH genes D. Loss of both copies of the RB1 gene E. Fusion of the EWSR1 and FLI1 genes 청소년의 긴뼈 몸통(골간) 에 침투성 골용해, 여러 겹 골막 반응, 연부조직 덩이가 있고 발열 · ESR 상승으로 골수염처럼 보인다. 생검은 글리코겐이 든 작고 둥근 세포의 판상 증식이고 유골도 중성구도 없다. 작은 둥근 세포 종양은 면역염색으로 가른다 — desmin · myogenin 음성(횡문근육종 아님 쪽), CD45 · TdT 음성(림프종 · 백혈병 아님 쪽), CD99 막 양성 → Ewing 육종 . 특징적 유전자 이상은 t(11;22) 에 의한 EWSR1 FLI1 융합 이다(약 85 %)."
+  },
+  {
+   "id": "usmle-2026-0394",
+   "type": "usmle",
+   "unit": "",
+   "updated": "2026-12-31",
+   "hash": "71f02011",
+   "topic": "Physiology",
+   "subtopic": "Throat Tightness and Noisy Breathing at the End of Hard Rowing Pieces in a 19-Year-Old College Athlete Whose Inhaler Does Not Help",
+   "tags": [
+    "flow-volume-loop",
+    "upper-airway-obstruction",
+    "transmural-pressure",
+    "spirometry",
+    "exertional-dyspnea"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 296장 Disturbances of Respiratory Function)",
+   "confidence": "high",
+   "date": "2026-12-31",
+   "path": "content/usmle/usmle-2026-0394.md",
+   "snippet": "A 19 year old woman on a college rowing team comes to the physician because of episodes of shortness of breath for 5 months. The episodes begin during the final minutes of maximal effort, are accompanied by tightness in the throat and a har",
+   "text": "Physiology Throat Tightness and Noisy Breathing at the End of Hard Rowing Pieces in a 19-Year-Old College Athlete Whose Inhaler Does Not Help flow-volume-loop upper-airway-obstruction transmural-pressure spirometry exertional-dyspnea USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 296장 Disturbances of Respiratory Function) A 19 year old woman on a college rowing team comes to the physician because of episodes of shortness of breath for 5 months. The episodes begin during the final minutes of maximal effort, are accompanied by tightness in the throat and a harsh noise when she breathes in, and resolve within 5 minutes after she stops. Inhaled albuterol before practice and 8 weeks of daily inhaled budesonide have not helped. She had eczema as a young child. Her vital signs at rest are shown. The lungs are clear and spirometry at rest is normal. She then exercises to exhaustion on a rowing machine, and her symptoms are reproduced. Oxygen saturation is 98%. Pulmonary function results obtained while she is symptomatic are shown. The expiratory limb of the flow volume loop has a normal contour, and the inspiratory limb is flattened. Which of the following best explains why airflow is limited during this phase of her breathing? A. Pleural pressure exceeds airway pressure in the small bronchi B. Atmospheric pressure exceeds airway pressure at the narrowed site C. Pleural pressure exceeds airway pressure in the lower trachea D. Turbulent flow crosses a rigid narrowing of constant diameter E. Radial traction on the airways falls as elastic recoil is lost 최대 운동 끝에 목이 조이고 들이쉴 때 소리가 나며 멈추면 곧 풀린다. 날숨 곡선 · FEV1/FVC 는 정상이고 들숨 곡선만 납작하다(FEF50 5.2 FIF50 1.9) — 가변성 흉곽외 상기도 폐쇄 (운동 유발 후두 폐쇄)의 모양이다. 흉곽 밖 기도를 둘러싼 압력은 대기압이다. 세게 들이쉬면 기도 안 압력이 대기압보다 낮아져 좁아진 후두가 안쪽으로 빨려 들며 더 좁아지고, 내쉴 때는 기도 안 압력이 대기압보다 높아 벌어진다."
+  },
+  {
+   "id": "usmle-2026-0393",
+   "type": "usmle",
+   "unit": "",
+   "updated": "2026-12-31",
+   "hash": "9648cb32",
+   "topic": "Biochemistry",
+   "subtopic": "A Third Bout of Severe Upper Abdominal Pain and a Blood Sample That Looks Like Milk in a 9-Year-Old Boy Whose Parents Are First Cousins",
+   "tags": [
+    "familial-chylomicronemia",
+    "apolipoprotein-c-ii",
+    "lipoprotein-lipase",
+    "hypertriglyceridemia",
+    "pancreatitis"
+   ],
+   "source": "USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 419장 Disorders of Lipoprotein Metabolism)",
+   "confidence": "high",
+   "date": "2026-12-31",
+   "path": "content/usmle/usmle-2026-0393.md",
+   "snippet": "A 9 year old boy is brought to the emergency department because of severe epigastric pain and vomiting for 10 hours. He has had two similar episodes during the past 3 years. He takes no medications. His parents are first cousins and are hea",
+   "text": "Biochemistry A Third Bout of Severe Upper Abdominal Pain and a Blood Sample That Looks Like Milk in a 9-Year-Old Boy Whose Parents Are First Cousins familial-chylomicronemia apolipoprotein-c-ii lipoprotein-lipase hypertriglyceridemia pancreatitis USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 419장 Disorders of Lipoprotein Metabolism) A 9 year old boy is brought to the emergency department because of severe epigastric pain and vomiting for 10 hours. He has had two similar episodes during the past 3 years. He takes no medications. His parents are first cousins and are healthy. His vital signs are shown. Examination shows epigastric tenderness and small yellow papules with red bases over the buttocks and elbows. The liver edge is palpated 3 cm and the spleen tip 2 cm below the costal margins. Laboratory studies are shown. A tube of his plasma refrigerated overnight has a thick creamy layer on top and a clear layer below. After recovery, he is given intravenous heparin and a plasma sample is obtained. The concentration of lipoprotein lipase protein in this sample is normal, but the enzyme does not release fatty acids from a triglyceride emulsion. When a small amount of plasma from a healthy donor who has not received heparin is added, fatty acid release becomes normal. The protein that is deficient in this patient normally has which of the following functions? A. Anchoring of lipoprotein lipase to capillary endothelium B. Hydrolysis of triglycerides within the capillary lumen C. Assembly of chylomicrons within intestinal enterocytes D. Activation of lipoprotein lipase on circulating particles E. Binding of remnant particles to receptors on hepatocytes 반복 췌장염 · 발진성 황색종 · 간비장 비대에 중성지방 4,860 이고, 하룻밤 둔 혈장의 위에 크림층 · 아래는 맑다 — VLDL 이 아니라 chylomicron 만 쌓인 가족성 킬로미크론혈증이다. Heparin 뒤 혈장에 lipoprotein lipase(LPL) 단백은 정상으로 나오므로 효소의 합성과 내피 부착은 유지된다. 그런데 활성이 없다가 건강한 사람의 혈장을 더하면 돌아온다 — 효소가 아니라 혈장에 있는 보조인자 apolipoprotein C II 가 없는 것이다. Apo C II 는 chylomicron · VLDL 표면에서 LPL 을 활성화한다."
+  },
   {
    "id": "paper-2026-1140",
    "type": "paper",
