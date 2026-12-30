@@ -1,7 +1,10 @@
 {
- "started": "2026-12-29T12:55:30+09:00",
+ "started": "2026-12-30T11:06:34+09:00",
  "built": [
-  "비뇨의학과"
+  "산부인과",
+  "소아청소년과",
+  "알레르기내과",
+  "면역학"
  ],
  "skipped": [
   "응급의학과",
@@ -12,8 +15,6 @@
   "내분비내과",
   "안과",
   "외과",
-  "산부인과",
-  "소아청소년과",
   "정신건강의학과",
   "혈액종양내과",
   "류마티스내과",
@@ -25,22 +26,32 @@
   "신경과",
   "예방의학",
   "해부·조직·발생",
-  "알레르기내과",
   "생화학·유전",
-  "면역학",
   "미생물학",
   "이비인후과",
   "병리학",
-  "약리학"
+  "약리학",
+  "비뇨의학과"
  ],
  "failed": {},
  "retry": [],
  "previews": [],
  "validation": {
-  "비뇨의학과": []
+  "산부인과": [],
+  "소아청소년과": [],
+  "알레르기내과": [],
+  "면역학": []
  },
  "notes": {
-  "비뇨의학과": []
+  "산부인과": [
+   "배치 탐색 뒤에도 남은 빈 공간: 13쪽 왼쪽 단 아래가 비어 있다(빈 공간 43%)",
+   "배치 탐색 뒤에도 남은 빈 공간: 13쪽 오른쪽 단 아래가 비어 있다(빈 공간 41%)",
+   "배치 탐색 뒤에도 남은 빈 공간: 21쪽 왼쪽 단 아래가 비어 있다(빈 공간 37%)",
+   "배치 탐색 뒤에도 남은 빈 공간: 21쪽 오른쪽 단 아래가 비어 있다(빈 공간 34%)"
+  ],
+  "소아청소년과": [],
+  "알레르기내과": [],
+  "면역학": []
  },
  "concept_errors": [
   "content/concepts/allergy/cn.allergy.anaphylaxis.im-epinephrine-first.md: [WARN] 도식 설명: diagram_notes 7줄 > 4 — 도식만으로 전달되지 않는 조건 · 예외만 남기고 기준 목록 · 수치는 표(tables) · criteria 로 옮긴다",
@@ -518,46 +529,188 @@
   "content/concepts/urology/cn.uro.testis-histology.leydig-lh-target.md: [WARN] 함정 보기 없음: checks 1, 2, 3, 4, 5번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다"
  ],
  "renders": {
-  "비뇨의학과": 1
+  "산부인과": 1,
+  "소아청소년과": 1,
+  "알레르기내과": 1,
+  "면역학": 1
  },
  "layout_trials": {
-  "비뇨의학과": {
+  "산부인과": {
    "mode": "measure",
-   "tried": 26,
+   "tried": 613,
    "renders": 1,
    "diagram_after_section": {
-    "u-cn-uro-testis-histology-leydig-lh-target": 14,
-    "u-cn-uro-testis-histology-leydig-lh-target#shrink": 1.0,
-    "u-cn-uro-testis-histology-leydig-lh-target#pad": 0,
-    "u-cn-uro-testis-histology-leydig-lh-target#col": false,
-    "u-cn-uro-late-onset-hypogonadism-testosterone-replacement-decision": 13,
-    "u-cn-uro-late-onset-hypogonadism-testosterone-replacement-decision#shrink": 1.0,
-    "u-cn-uro-late-onset-hypogonadism-testosterone-replacement-decision#pad": 28,
-    "u-cn-uro-late-onset-hypogonadism-testosterone-replacement-decision#col": false
+    "u-cn-obgyn-menstrual-cycle-ovulation-confirmation": 10,
+    "u-cn-obgyn-menstrual-cycle-ovulation-confirmation#shrink": 1.0,
+    "u-cn-obgyn-menstrual-cycle-ovulation-confirmation#pad": 0,
+    "u-cn-obgyn-menstrual-cycle-ovulation-confirmation#col": true,
+    "u-cn-obgyn-primary-amenorrhea-absent-uterus-karyotype-differentiation": 9,
+    "u-cn-obgyn-primary-amenorrhea-absent-uterus-karyotype-differentiation#shrink": 0.76,
+    "u-cn-obgyn-primary-amenorrhea-absent-uterus-karyotype-differentiation#pad": 0,
+    "u-cn-obgyn-primary-amenorrhea-absent-uterus-karyotype-differentiation#col": false,
+    "u-cn-obgyn-functional-hypothalamic-amenorrhea-hypoestrogenic-risk": 16,
+    "u-cn-obgyn-functional-hypothalamic-amenorrhea-hypoestrogenic-risk#shrink": 0.76,
+    "u-cn-obgyn-functional-hypothalamic-amenorrhea-hypoestrogenic-risk#pad": 0,
+    "u-cn-obgyn-functional-hypothalamic-amenorrhea-hypoestrogenic-risk#col": false,
+    "u-cn-obgyn-hirsutism-ncah-17ohp-exclusion": 17,
+    "u-cn-obgyn-hirsutism-ncah-17ohp-exclusion#shrink": 1.0,
+    "u-cn-obgyn-hirsutism-ncah-17ohp-exclusion#pad": 0,
+    "u-cn-obgyn-hirsutism-ncah-17ohp-exclusion#col": false,
+    "u-cn-obgyn-pcos-infertility-ovulation-induction": 16,
+    "u-cn-obgyn-pcos-infertility-ovulation-induction#shrink": 1.0,
+    "u-cn-obgyn-pcos-infertility-ovulation-induction#pad": 0,
+    "u-cn-obgyn-pcos-infertility-ovulation-induction#col": false,
+    "u-cn-obgyn-menopause-hormone-therapy-decision": 2,
+    "u-cn-obgyn-menopause-hormone-therapy-decision#shrink": 1.0,
+    "u-cn-obgyn-menopause-hormone-therapy-decision#pad": 0,
+    "u-cn-obgyn-menopause-hormone-therapy-decision#col": false,
+    "u-cn-obgyn-pregnancy-physiology-normal-vs-abnormal": 13,
+    "u-cn-obgyn-pregnancy-physiology-normal-vs-abnormal#shrink": 1.0,
+    "u-cn-obgyn-pregnancy-physiology-normal-vs-abnormal#pad": 0,
+    "u-cn-obgyn-pregnancy-physiology-normal-vs-abnormal#col": false,
+    "u-cn-obgyn-aneuploidy-screening-positive-screen-diagnostic-test": 12,
+    "u-cn-obgyn-aneuploidy-screening-positive-screen-diagnostic-test#shrink": 1.0,
+    "u-cn-obgyn-aneuploidy-screening-positive-screen-diagnostic-test#pad": 0,
+    "u-cn-obgyn-aneuploidy-screening-positive-screen-diagnostic-test#col": true,
+    "u-cn-obgyn-acute-fatty-liver-of-pregnancy-hellp-differentiation": 19,
+    "u-cn-obgyn-acute-fatty-liver-of-pregnancy-hellp-differentiation#shrink": 1.0,
+    "u-cn-obgyn-acute-fatty-liver-of-pregnancy-hellp-differentiation#pad": 0,
+    "u-cn-obgyn-acute-fatty-liver-of-pregnancy-hellp-differentiation#col": false,
+    "u-cn-obgyn-chronic-hypertension-pregnancy-drug-choice": 9,
+    "u-cn-obgyn-chronic-hypertension-pregnancy-drug-choice#shrink": 1.0,
+    "u-cn-obgyn-chronic-hypertension-pregnancy-drug-choice#pad": 0,
+    "u-cn-obgyn-chronic-hypertension-pregnancy-drug-choice#col": true,
+    "u-cn-obgyn-gestational-diabetes-insulin-indication": 18,
+    "u-cn-obgyn-gestational-diabetes-insulin-indication#shrink": 0.88,
+    "u-cn-obgyn-gestational-diabetes-insulin-indication#pad": 0,
+    "u-cn-obgyn-gestational-diabetes-insulin-indication#col": false,
+    "u-cn-obgyn-ectopic-pregnancy-methotrexate-criteria": 12,
+    "u-cn-obgyn-ectopic-pregnancy-methotrexate-criteria#shrink": 0.76,
+    "u-cn-obgyn-ectopic-pregnancy-methotrexate-criteria#pad": 0,
+    "u-cn-obgyn-ectopic-pregnancy-methotrexate-criteria#col": false,
+    "u-cn-obgyn-late-pregnancy-bleeding-previa-vs-abruption": 16,
+    "u-cn-obgyn-late-pregnancy-bleeding-previa-vs-abruption#shrink": 1.0,
+    "u-cn-obgyn-late-pregnancy-bleeding-previa-vs-abruption#pad": 0,
+    "u-cn-obgyn-late-pregnancy-bleeding-previa-vs-abruption#col": false,
+    "u-cn-obgyn-shoulder-dystocia-maneuver-sequence": 7,
+    "u-cn-obgyn-shoulder-dystocia-maneuver-sequence#shrink": 0.88,
+    "u-cn-obgyn-shoulder-dystocia-maneuver-sequence#pad": 0,
+    "u-cn-obgyn-shoulder-dystocia-maneuver-sequence#col": false,
+    "u-cn-obgyn-postpartum-hemorrhage-cause-directed-first-step": 27,
+    "u-cn-obgyn-postpartum-hemorrhage-cause-directed-first-step#shrink": 1.0,
+    "u-cn-obgyn-postpartum-hemorrhage-cause-directed-first-step#pad": 0,
+    "u-cn-obgyn-postpartum-hemorrhage-cause-directed-first-step#col": false,
+    "u-cn-obgyn-vaginitis-ph-microscopy-differentiation": 8,
+    "u-cn-obgyn-vaginitis-ph-microscopy-differentiation#shrink": 1.0,
+    "u-cn-obgyn-vaginitis-ph-microscopy-differentiation#pad": 0,
+    "u-cn-obgyn-vaginitis-ph-microscopy-differentiation#col": false,
+    "u-cn-obgyn-endometriosis-pain-vs-fertility-treatment": 13,
+    "u-cn-obgyn-endometriosis-pain-vs-fertility-treatment#shrink": 0.76,
+    "u-cn-obgyn-endometriosis-pain-vs-fertility-treatment#pad": 0,
+    "u-cn-obgyn-endometriosis-pain-vs-fertility-treatment#col": false,
+    "u-cn-obgyn-ovarian-germ-cell-tumor-tumor-markers": 10,
+    "u-cn-obgyn-ovarian-germ-cell-tumor-tumor-markers#shrink": 1.0,
+    "u-cn-obgyn-ovarian-germ-cell-tumor-tumor-markers#pad": 0,
+    "u-cn-obgyn-ovarian-germ-cell-tumor-tumor-markers#col": true,
+    "u-cn-obgyn-cervix-transformation-zone-squamous-metaplasia": 14,
+    "u-cn-obgyn-cervix-transformation-zone-squamous-metaplasia#shrink": 1.0,
+    "u-cn-obgyn-cervix-transformation-zone-squamous-metaplasia#pad": 14,
+    "u-cn-obgyn-cervix-transformation-zone-squamous-metaplasia#col": false
+   }
+  },
+  "소아청소년과": {
+   "mode": "measure",
+   "tried": 198,
+   "renders": 1,
+   "diagram_after_section": {
+    "u-cn-peds-pertussis-infant-macrolide-choice": 12,
+    "u-cn-peds-pertussis-infant-macrolide-choice#shrink": 1.0,
+    "u-cn-peds-pertussis-infant-macrolide-choice#pad": 0,
+    "u-cn-peds-pertussis-infant-macrolide-choice#col": false,
+    "u-cn-peds-croup-severity-based-treatment": 18,
+    "u-cn-peds-croup-severity-based-treatment#shrink": 1.0,
+    "u-cn-peds-croup-severity-based-treatment#pad": 0,
+    "u-cn-peds-croup-severity-based-treatment#col": false,
+    "u-cn-peds-rheumatic-fever-secondary-prophylaxis": 16,
+    "u-cn-peds-rheumatic-fever-secondary-prophylaxis#shrink": 1.0,
+    "u-cn-peds-rheumatic-fever-secondary-prophylaxis#pad": 0,
+    "u-cn-peds-rheumatic-fever-secondary-prophylaxis#col": false,
+    "u-cn-peds-rheumatic-fever-acute-eradication": 19,
+    "u-cn-peds-rheumatic-fever-acute-eradication#shrink": 1.0,
+    "u-cn-peds-rheumatic-fever-acute-eradication#pad": 0,
+    "u-cn-peds-rheumatic-fever-acute-eradication#col": false,
+    "u-cn-peds-pyloric-stenosis-preop-resuscitation#fig:f1": 10,
+    "u-cn-peds-pyloric-stenosis-preop-resuscitation": 13,
+    "u-cn-peds-pyloric-stenosis-preop-resuscitation#shrink": 1.0,
+    "u-cn-peds-pyloric-stenosis-preop-resuscitation#pad": 0,
+    "u-cn-peds-pyloric-stenosis-preop-resuscitation#col": true,
+    "u-cn-peds-stec-hus-supportive-no-antibiotics": 14,
+    "u-cn-peds-stec-hus-supportive-no-antibiotics#shrink": 0.76,
+    "u-cn-peds-stec-hus-supportive-no-antibiotics#pad": 0,
+    "u-cn-peds-stec-hus-supportive-no-antibiotics#col": false
+   }
+  },
+  "알레르기내과": {
+   "mode": "measure",
+   "tried": 59,
+   "renders": 1,
+   "diagram_after_section": {
+    "u-cn-immuno-terminal-complement-deficiency-recurrent-neisseria-ch50-ah50": 18,
+    "u-cn-immuno-terminal-complement-deficiency-recurrent-neisseria-ch50-ah50#shrink": 1.0,
+    "u-cn-immuno-terminal-complement-deficiency-recurrent-neisseria-ch50-ah50#pad": 0,
+    "u-cn-immuno-terminal-complement-deficiency-recurrent-neisseria-ch50-ah50#col": false,
+    "u-cn-allergy-anaphylaxis-im-epinephrine-first": 7,
+    "u-cn-allergy-anaphylaxis-im-epinephrine-first#shrink": 1.0,
+    "u-cn-allergy-anaphylaxis-im-epinephrine-first#pad": 0,
+    "u-cn-allergy-anaphylaxis-im-epinephrine-first#col": false
    }
   }
  },
  "result": "ok",
- "finished": "2026-12-29T12:55:40+09:00",
+ "finished": "2026-12-30T11:08:08+09:00",
  "upload": {
   "result": "ok",
   "items": {
-   "비뇨의학과": {
-    "file": "MedKOS_학습서_비뇨의학과.pdf",
+   "산부인과": {
+    "file": "MedKOS_학습서_산부인과.pdf",
     "status": "uploaded",
-    "id": "1RV2zyMBw8OO3rtrSfsIgW0Fm1Whmiu6T",
+    "id": "1ZcYVITkpTWEk8WTWSawn_IS-QxbuiTfL",
     "kept_id": true,
-    "md5": "068f4a6e692d7aa096fa612f1518a1f6",
-    "archive": "MedKOS_학습서_비뇨의학과_v11_2026-12-29.pdf"
+    "md5": "fcc9224597701c3f3161b426af7dc201",
+    "archive": "MedKOS_학습서_산부인과_v37_2026-12-30.pdf"
+   },
+   "소아청소년과": {
+    "file": "MedKOS_학습서_소아청소년과.pdf",
+    "status": "uploaded",
+    "id": "1LS7tpD1YghoS8oXL3bHjGwtp0umENFev",
+    "kept_id": true,
+    "md5": "062d8df80cdf68a35716d59977a53129",
+    "archive": "MedKOS_학습서_소아청소년과_v29_2026-12-30.pdf"
+   },
+   "알레르기내과": {
+    "file": "MedKOS_학습서_알레르기내과.pdf",
+    "status": "uploaded",
+    "id": "1iNT7oXGCPWBnpCWxRfhtXCdmfnRd9AoS",
+    "kept_id": true,
+    "md5": "d47b8efc66beef18e9f102e02052092e",
+    "archive": "MedKOS_학습서_알레르기내과_v10_2026-12-30.pdf"
+   },
+   "면역학": {
+    "file": "MedKOS_학습서_면역학.pdf",
+    "status": "uploaded",
+    "id": "1fFsJayj3QxSPssQrhkiypsxhhkaaDLua",
+    "kept_id": true,
+    "md5": "7c7125da441b10f991965bf426f98b4c",
+    "archive": "MedKOS_학습서_면역학_v8_2026-12-30.pdf"
    },
    "__index__": {
     "file": "MedKOS_학습서_전체목차.pdf",
     "status": "uploaded",
     "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
     "kept_id": true,
-    "md5": "5f7c3304e0295390383463da8b68346f"
+    "md5": "98da3b45439b4fc0107c4a09183d8ba1"
    }
   },
-  "at": "2026-12-29T12:55:40+09:00"
+  "at": "2026-12-30T11:08:08+09:00"
  }
 }

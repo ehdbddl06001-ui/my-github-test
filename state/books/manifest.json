@@ -557,9 +557,9 @@
    ]
   },
   "소아청소년과": {
-   "hash": "1bc87c26d95a184abddb",
-   "version": 28,
-   "date": "2026-12-28",
+   "hash": "ea1c2ff77a95fb8215ba",
+   "version": 29,
+   "date": "2026-12-30",
    "file": "MedKOS_학습서_소아청소년과.pdf",
    "pages": 27,
    "template_version": 13,
@@ -585,7 +585,7 @@
     "cn.peds.croup.severity-based-treatment": {
      "title": "크룹 — 조용할 때의 천명이 치료를 정한다",
      "page": 7,
-     "concept_hash": "c0b73c9b8f44f9b0",
+     "concept_hash": "cefdb29c7572c36f",
      "concept_version": 1
     },
     "cn.peds.kawasaki.acute-ivig": {
@@ -645,9 +645,9 @@
    },
    "drive": {
     "id": "1LS7tpD1YghoS8oXL3bHjGwtp0umENFev",
-    "md5": "a2f1d50d22ec690d2d17b6144895a069",
-    "version": 28,
-    "uploaded": "2026-12-28T10:32:28+09:00"
+    "md5": "062d8df80cdf68a35716d59977a53129",
+    "version": 29,
+    "uploaded": "2026-12-30T11:08:08+09:00"
    },
    "archive": [
     "MedKOS_학습서_소아청소년과_v1_2026-09-22.pdf",
@@ -677,7 +677,8 @@
     "MedKOS_학습서_소아청소년과_v25_2026-12-24.pdf",
     "MedKOS_학습서_소아청소년과_v26_2026-12-25.pdf",
     "MedKOS_학습서_소아청소년과_v27_2026-12-27.pdf",
-    "MedKOS_학습서_소아청소년과_v28_2026-12-28.pdf"
+    "MedKOS_학습서_소아청소년과_v28_2026-12-28.pdf",
+    "MedKOS_학습서_소아청소년과_v29_2026-12-30.pdf"
    ],
    "changes": [
     "내용 수정: 크룹 — 조용할 때의 천명이 치료를 정한다"
@@ -1032,9 +1033,9 @@
    ]
   },
   "산부인과": {
-   "hash": "443e3e6f46661e96609b",
-   "version": 36,
-   "date": "2026-12-26",
+   "hash": "496164ce423a03220940",
+   "version": 37,
+   "date": "2026-12-30",
    "file": "MedKOS_학습서_산부인과.pdf",
    "pages": 62,
    "template_version": 13,
@@ -1138,7 +1139,7 @@
     "cn.obgyn.ectopic-pregnancy.methotrexate-criteria": {
      "title": "난관 임신 — methotrexate(메토트렉세이트)를 쓸 수 있는가",
      "page": 32,
-     "concept_hash": "5203de2dccace3c3",
+     "concept_hash": "3ecb1bf2aaddac98",
      "concept_version": 1
     },
     "cn.obgyn.late-pregnancy-bleeding.previa-vs-abruption": {
@@ -1228,9 +1229,9 @@
    },
    "drive": {
     "id": "1ZcYVITkpTWEk8WTWSawn_IS-QxbuiTfL",
-    "md5": "1ebfaab1bb6cfd1350d0624c319afd03",
-    "version": 36,
-    "uploaded": "2026-12-26T10:35:08+09:00"
+    "md5": "fcc9224597701c3f3161b426af7dc201",
+    "version": 37,
+    "uploaded": "2026-12-30T11:08:08+09:00"
    },
    "archive": [
     "MedKOS_학습서_산부인과_v1_2026-09-23.pdf",
@@ -1268,7 +1269,8 @@
     "MedKOS_학습서_산부인과_v33_2026-12-23.pdf",
     "MedKOS_학습서_산부인과_v34_2026-12-24.pdf",
     "MedKOS_학습서_산부인과_v35_2026-12-25.pdf",
-    "MedKOS_학습서_산부인과_v36_2026-12-26.pdf"
+    "MedKOS_학습서_산부인과_v36_2026-12-26.pdf",
+    "MedKOS_학습서_산부인과_v37_2026-12-30.pdf"
    ],
    "changes": [
     "내용 수정: 난관 임신 — methotrexate(메토트렉세이트)를 쓸 수 있는가"
@@ -2052,37 +2054,43 @@
    ]
   },
   "알레르기내과": {
-   "hash": "300d021e6d5df15f70a8",
-   "version": 9,
-   "date": "2026-12-28",
+   "hash": "b5f116caf36ad7a0722a",
+   "version": 10,
+   "date": "2026-12-30",
    "file": "MedKOS_학습서_알레르기내과.pdf",
-   "pages": 6,
+   "pages": 9,
    "template_version": 13,
    "units": {
+    "cn.immuno.terminal-complement-deficiency.recurrent-neisseria-ch50-ah50": {
+     "title": "말단 보체 결핍 — 되풀이되는 수막구균은 CH50 부터",
+     "page": 2,
+     "concept_hash": "74c7914066e73bc8",
+     "concept_version": 1
+    },
     "cn.allergy.x-linked-agammaglobulinemia.btk-pre-b-arrest": {
      "title": "X연관 무감마글로불린혈증 — B세포만 없는 결함",
-     "page": 2,
+     "page": 3,
      "concept_hash": "a125ce06dc65beee",
      "concept_version": 2
     },
     "cn.allergy.anaphylaxis.im-epinephrine-first": {
      "title": "아나필락시스 — 첫 약은 근육주사 epinephrine(에피네프린)",
-     "page": 3,
+     "page": 5,
      "concept_hash": "f3581044366a9453",
      "concept_version": 2
     },
     "cn.allergy.systemic-mastocytosis.baseline-tryptase-bone-marrow": {
      "title": "전신 비만세포증 — 기저 트립타제 다음은 골수",
-     "page": 5,
-     "concept_hash": "74f44d7ff61c7d2c",
-     "concept_version": 1
+     "page": 7,
+     "concept_hash": "92517a779d002049",
+     "concept_version": 2
     }
    },
    "drive": {
     "id": "1iNT7oXGCPWBnpCWxRfhtXCdmfnRd9AoS",
-    "md5": "128aa7dedb5d577cf22b746b78b963ee",
-    "version": 9,
-    "uploaded": "2026-12-28T10:32:28+09:00"
+    "md5": "d47b8efc66beef18e9f102e02052092e",
+    "version": 10,
+    "uploaded": "2026-12-30T11:08:08+09:00"
    },
    "archive": [
     "MedKOS_학습서_알레르기내과_v1_2026-09-25.pdf",
@@ -2093,10 +2101,12 @@
     "MedKOS_학습서_알레르기내과_v6_2026-11-20.pdf",
     "MedKOS_학습서_알레르기내과_v7_2026-11-24.pdf",
     "MedKOS_학습서_알레르기내과_v8_2026-12-23.pdf",
-    "MedKOS_학습서_알레르기내과_v9_2026-12-28.pdf"
+    "MedKOS_학습서_알레르기내과_v9_2026-12-28.pdf",
+    "MedKOS_학습서_알레르기내과_v10_2026-12-30.pdf"
    ],
    "changes": [
-    "새 단원: 전신 비만세포증 — 기저 트립타제 다음은 골수"
+    "새 단원: 말단 보체 결핍 — 되풀이되는 수막구균은 CH50 부터",
+    "내용 갱신: 전신 비만세포증 — 기저 트립타제 다음은 골수 (정리본 v1 → v2)"
    ]
   },
   "기초의학": {
@@ -3349,9 +3359,9 @@
    ]
   },
   "면역학": {
-   "hash": "e985891c4c48f687433f",
-   "version": 7,
-   "date": "2026-12-28",
+   "hash": "2ea60ad20876926305d1",
+   "version": 8,
+   "date": "2026-12-30",
    "file": "MedKOS_학습서_면역학.pdf",
    "pages": 6,
    "template_version": 13,
@@ -3395,9 +3405,9 @@
    },
    "drive": {
     "id": "1fFsJayj3QxSPssQrhkiypsxhhkaaDLua",
-    "md5": "80f43c897b799e2794ba7bebdb549db1",
-    "version": 7,
-    "uploaded": "2026-12-28T10:32:28+09:00"
+    "md5": "7c7125da441b10f991965bf426f98b4c",
+    "version": 8,
+    "uploaded": "2026-12-30T11:08:08+09:00"
    },
    "archive": [
     "MedKOS_학습서_면역학_v1_2026-11-24.pdf",
@@ -3406,7 +3416,8 @@
     "MedKOS_학습서_면역학_v4_2026-12-19.pdf",
     "MedKOS_학습서_면역학_v5_2026-12-23.pdf",
     "MedKOS_학습서_면역학_v6_2026-12-24.pdf",
-    "MedKOS_학습서_면역학_v7_2026-12-28.pdf"
+    "MedKOS_학습서_면역학_v7_2026-12-28.pdf",
+    "MedKOS_학습서_면역학_v8_2026-12-30.pdf"
    ],
    "changes": []
   },
@@ -3628,13 +3639,13 @@
  },
  "index": {
   "file": "MedKOS_학습서_전체목차.pdf",
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "5f7c3304e0295390383463da8b68346f",
+   "md5": "98da3b45439b4fc0107c4a09183d8ba1",
    "version": null,
-   "uploaded": "2026-12-29T12:55:40+09:00"
+   "uploaded": "2026-12-30T11:08:08+09:00"
   }
  },
- "updated": "2026-12-29"
+ "updated": "2026-12-30"
 }
