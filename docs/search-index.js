@@ -5060,7 +5060,7 @@ window.MEDKOS_INDEX = {
    "type": "concept",
    "unit": "",
    "updated": "2026-12-29",
-   "hash": "a57e08f7",
+   "hash": "6a86571e",
    "topic": "Obstetrics and Gynecology",
    "subtopic": "난관 임신 — 메토트렉세이트를 쓸 수 있는가",
    "tags": [],

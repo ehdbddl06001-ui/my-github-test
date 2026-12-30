@@ -288,7 +288,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 ["q/concepts-h-micro.js","39cb453df0",5088],
 ["q/concepts-h-neph.js","9f66bec5e2",31387],
 ["q/concepts-h-neuro.js","70ebf17e07",28614],
-["q/concepts-h-obgyn.js","d4cb7ff146",59511],
+["q/concepts-h-obgyn.js","53434563a3",59511],
 ["q/concepts-h-ophth.js","6acf10e395",14743],
 ["q/concepts-h-ortho.js","dd30ae3ad7",32920],
 ["q/concepts-h-ent.js","96729ace6b",7761],
