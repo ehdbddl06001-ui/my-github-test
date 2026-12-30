@@ -5,13 +5,13 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5412,
+  "total": 5413,
   "byType": {
    "usmle": 384,
    "imaging": 1203,
+   "concept": 339,
    "paper": 1140,
    "kmle": 2240,
-   "concept": 338,
    "reasoning": 5,
    "structbio": 11,
    "ailab": 66,
@@ -77,9 +77,9 @@ window.MEDKOS_INDEX = {
    "Medical Signal AI": 5,
    "Medical AI Lab": 4,
    "Otorhinolaryngology": 4,
+   "Urology": 4,
    "Anatomy": 3,
    "Oncology": 3,
-   "Urology": 3,
    "Medical Imaging AI": 2,
    "AI Mentorship": 1,
    "Clinical Calibration & Domain Shift": 1,
@@ -93,7 +93,7 @@ window.MEDKOS_INDEX = {
   },
   "byConfidence": {
    "high": 3754,
-   "medium": 1654,
+   "medium": 1655,
    "low": 4
   },
   "tagCount": 5942
@@ -419,6 +419,22 @@ window.MEDKOS_INDEX = {
    "path": "content/imaging/2026/imaging-2026-1196.md",
    "snippet": "A 64 year old man comes to the physician because of a 2 month history of deep, aching pain in both wrists and ankles that is worse when his legs hang down. Ibuprofen gives partial relief. He has had no morning stiffness, rash, or eye sympto",
    "text": "호흡기 Pulmonology — a smoker with painful wrists and ankles opendata usmle_style dx image_half 의대_시험지_제작 오픈데이터 영상 세트 / 20261230T201813Z_일일영상_2026-12-31_6units_6q_d7c97e6e A 64 year old man comes to the physician because of a 2 month history of deep, aching pain in both wrists and ankles that is worse when his legs hang down. Ibuprofen gives partial relief. He has had no morning stiffness, rash, or eye symptoms. He has smoked one pack of cigarettes daily for 40 years. Vital signs are normal. Examination shows bulbous enlargement of the fingertips with loss of the angle at the nail beds. The distal forearms and shins are tender and warm. The small joints of the hands are not swollen. Serum uric acid concentration is 5.8 mg/dL, and tests for rheumatoid factor and anti cyclic citrullinated peptide antibodies are negative. A chest x ray is shown. Which of the following is the most likely cause of this patient's limb pain? A. Degeneration of articular cartilage B. Osteolytic bone metastases C. Periosteal new bone formation D. Autoimmune synovial proliferation E. Monosodium urate crystal deposition"
+  },
+  {
+   "id": "cn.uro.acute-bacterial-prostatitis.culture-penetrating-drug-duration",
+   "type": "concept",
+   "unit": "",
+   "updated": "2026-12-31",
+   "hash": "3285ce18",
+   "topic": "Urology",
+   "subtopic": "급성 세균성 전립선염 — 배양 뒤 전립선에 닿는 약",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2026-12-31",
+   "path": "content/concepts/urology/cn.uro.acute-bacterial-prostatitis.culture-penetrating-drug-duration.md",
+   "snippet": "판단 — 왜 배양과 조직에 닿는 약인가 남성의 발열성 요로감염은 대부분 전립선을 침범한다. 신우신염처럼 뚜렷한 다른 자리가 없으면 급성 세균성 전립선염을 의심한다 [[harrison 22: 140장 p.1094]]. 의심되면 소변과 혈액을 배양하고, 결과를 기다리지 않고 약을 시작한다 [[harrison 22: 140장 p.1094]]. 치료가 길어지므로 균과 감수성을 알아야 약을 제대로 바꾼다. 전립선 침범이 걱정되는 남자에",
+   "text": "Urology 급성 세균성 전립선염 — 배양 뒤 전립선에 닿는 약 급성 세균성 전립선염(acute bacterial prostatitis) 판단 — 왜 배양과 조직에 닿는 약인가 남성의 발열성 요로감염은 대부분 전립선을 침범한다. 신우신염처럼 뚜렷한 다른 자리가 없으면 급성 세균성 전립선염을 의심한다 [[harrison 22: 140장 p.1094]]. 의심되면 소변과 혈액을 배양하고, 결과를 기다리지 않고 약을 시작한다 [[harrison 22: 140장 p.1094]]. 치료가 길어지므로 균과 감수성을 알아야 약을 제대로 바꾼다. 전립선 침범이 걱정되는 남자에게는 플루오로퀴놀론이나 트리메토프림 설파메톡사졸을 β 락탐보다 먼저 고른다. 플루오로퀴놀론은 전립선 침투가 더 낫다 [[harrison 22: 140장 p.1093]]. 기전 — 요도에서 전립선으로 요로감염은 대부분 요도에서 위로 올라간다 [[harrison 22: 140장 p.1088]]. 전립선염은 방광염에 겹치거나, 황색포도알균 균혈증처럼 피를 타고 온 균으로도 생긴다 [[harrison 22: 140장 p.1087]]. 염증으로 부은 전립선은 방광 출구를 막을 수 있다. 소변이 고이면 균이 자라기 쉽다 [[harrison 22: 331장 p.2455]]. 가르는 소견 — 열 · 통증의 자리 · 배양 열과 오한은 단순 방광염에 맞지 않는다. 콩팥 · 전립선 · 혈류의 감염을 찾는다 [[harrison 22: 140장 p.1089]]. 남성 요로감염은 모두 소변 배양을 한다. 세균뇨가 있어야 세균성 전립선염과 만성 골반통증 증후군이 갈린다 [[harrison 22: 140장 p.1089]]. 요도 통증 · 가려움 · 분비물이 있으면 성매개감염을 평가한다 [[harrison 22: 140장 p.1087]]. 배뇨통이 있는데 요도염의 증거가 없으면 전립선을 만져 보고 소변검사와 배양을 한다 [[harrison 22: 141장 p.1098]]. 선택 — 처음 약과 이어 갈 약 처음 : 국내 지침에서 발열이 있는 요로감염은 전신 요로감염이다. 패혈증 여부와 내성 위험으로 약을 정하고, 정주약에는 3 · 4세대 세팔로스포린과 피페라실린/타조박탐이 있다 [[kr kdca uti: p.8]]. 플루오로퀴놀론을 피할 때 : 지난 12개월 안에 쓴 적이 있으면 피한다 [[kr kdca uti: p.8]]. 최근에 쓸수록 내성 위험이 크다 [[harrison 22: 140장 p.1092]]. 이어 갈 약 : 좋아지고 먹을 수 있으며 막힌 곳이 없으면 감수성이 맞는 경구약으로 바꾼다 [[kr kdca uti: p.9]]. 반응이 없을 때 : 48~72시간이 지나도 낫지 않으면 감수성을 다시 보고 영상으로 폐쇄와 농양을 찾는다 [[kr kdca uti: p.9]]. 전립선 농양은 비뇨의학과에 의뢰한다 [[harrison 22: 140장 p.1094]]. 권고와 예외 감염이 겹친 폐쇄는 바로 푼다. 하부 폐쇄의 배액에는 요도 도뇨나 치골상부 도뇨를 쓴다 [[harrison 22: 331장 p.2456]]. 발열성 요로감염이 처음이어도, 전에 찍은 영상이 없으면 CT 나 초음파로 구조 이상과 폐쇄를 본다 [[harrison 22: 140장 p.1089]]. 방광염이 되풀이되는 남자는 전립선에 남은 균과 요폐를 함께 찾는다 [[harrison 22: 140장 p.1089]]. 시험 쟁점 — 충돌·맥락·새 근거 Z1 맥락 · 급성 세균성 전립선염의 치료 기간 — 시험 기준: 의심되는 남성의 발열성 요로감염에 10~14일 [[kr kdca uti: p.9]] / 다른 기준: 플루오로퀴놀론이나 트리메토프림 설파메톡사졸로 적어도 2주, 길면 4주 [[harrison 22: 140장 p.1094]] / 왜 다른가: 두 자료 모두 최적 기간의 근거가 모자란다고 적는다. 해리슨의 기간은 오래된 관찰 연구와 관행에서 왔다 / 시험에서는: KMLE 10~14일 · USMLE 2주 이상(최대 4주). 14일은 두 기준에 모두 맞는다."
   },
   {
    "id": "paper-2026-1140",
@@ -5381,7 +5397,7 @@ window.MEDKOS_INDEX = {
    "type": "concept",
    "unit": "",
    "updated": "2026-12-29",
-   "hash": "6a86571e",
+   "hash": "fa98d596",
    "topic": "Obstetrics and Gynecology",
    "subtopic": "난관 임신 — 메토트렉세이트를 쓸 수 있는가",
    "tags": [],
