@@ -5,12 +5,12 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5413,
+  "total": 5418,
   "byType": {
    "usmle": 384,
+   "paper": 1145,
    "imaging": 1203,
    "concept": 339,
-   "paper": 1140,
    "kmle": 2240,
    "reasoning": 5,
    "structbio": 11,
@@ -19,9 +19,9 @@ window.MEDKOS_INDEX = {
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 421,
+   "Cardiology": 422,
    "Nephrology": 312,
-   "Infectious Disease": 283,
+   "Infectious Disease": 284,
    "Pediatrics": 283,
    "순환기": 253,
    "Obstetrics & Gynecology": 206,
@@ -31,16 +31,16 @@ window.MEDKOS_INDEX = {
    "Rheumatology": 160,
    "Endocrinology": 154,
    "General Surgery": 152,
+   "Surgery": 152,
    "Pulmonology": 151,
-   "Surgery": 151,
-   "Hematology-Oncology": 149,
+   "Hematology-Oncology": 150,
    "Gastroenterology": 148,
    "Orthopedics": 145,
    "Dermatology": 139,
    "Hematology": 139,
    "Ophthalmology": 138,
    "산부인과": 132,
-   "Laboratory Medicine": 120,
+   "Laboratory Medicine": 121,
    "호흡기": 77,
    "소화기": 70,
    "소아과": 60,
@@ -93,7 +93,7 @@ window.MEDKOS_INDEX = {
   },
   "byConfidence": {
    "high": 3754,
-   "medium": 1655,
+   "medium": 1660,
    "low": 4
   },
   "tagCount": 5942
@@ -230,6 +230,101 @@ window.MEDKOS_INDEX = {
    "path": "content/usmle/usmle-2026-0393.md",
    "snippet": "A 9 year old boy is brought to the emergency department because of severe epigastric pain and vomiting for 10 hours. He has had two similar episodes during the past 3 years. He takes no medications. His parents are first cousins and are hea",
    "text": "Biochemistry A Third Bout of Severe Upper Abdominal Pain and a Blood Sample That Looks Like Milk in a 9-Year-Old Boy Whose Parents Are First Cousins familial-chylomicronemia apolipoprotein-c-ii lipoprotein-lipase hypertriglyceridemia pancreatitis USMLE-style / MedKOS (Harrison's Principles of Internal Medicine, 22e. 419장 Disorders of Lipoprotein Metabolism) A 9 year old boy is brought to the emergency department because of severe epigastric pain and vomiting for 10 hours. He has had two similar episodes during the past 3 years. He takes no medications. His parents are first cousins and are healthy. His vital signs are shown. Examination shows epigastric tenderness and small yellow papules with red bases over the buttocks and elbows. The liver edge is palpated 3 cm and the spleen tip 2 cm below the costal margins. Laboratory studies are shown. A tube of his plasma refrigerated overnight has a thick creamy layer on top and a clear layer below. After recovery, he is given intravenous heparin and a plasma sample is obtained. The concentration of lipoprotein lipase protein in this sample is normal, but the enzyme does not release fatty acids from a triglyceride emulsion. When a small amount of plasma from a healthy donor who has not received heparin is added, fatty acid release becomes normal. The protein that is deficient in this patient normally has which of the following functions? A. Anchoring of lipoprotein lipase to capillary endothelium B. Hydrolysis of triglycerides within the capillary lumen C. Assembly of chylomicrons within intestinal enterocytes D. Activation of lipoprotein lipase on circulating particles E. Binding of remnant particles to receptors on hepatocytes 반복 췌장염 · 발진성 황색종 · 간비장 비대에 중성지방 4,860 이고, 하룻밤 둔 혈장의 위에 크림층 · 아래는 맑다 — VLDL 이 아니라 chylomicron 만 쌓인 가족성 킬로미크론혈증이다. Heparin 뒤 혈장에 lipoprotein lipase(LPL) 단백은 정상으로 나오므로 효소의 합성과 내피 부착은 유지된다. 그런데 활성이 없다가 건강한 사람의 혈장을 더하면 돌아온다 — 효소가 아니라 혈장에 있는 보조인자 apolipoprotein C II 가 없는 것이다. Apo C II 는 chylomicron · VLDL 표면에서 LPL 을 활성화한다."
+  },
+  {
+   "id": "paper-2026-1145",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-31",
+   "hash": "efeecdbf",
+   "topic": "Surgery",
+   "subtopic": "Nurse-Led Self-Disclosure Facilitation and Virtual Reality Preoperative Visitation to Improve Sleep, Anxiety, and Cognition in Cardiac Surgery Intensive Care Unit Patients: Randomized Controlled Trial",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Journal of medical Internet research",
+   "confidence": "medium",
+   "date": "2026-12-31",
+   "path": "content/papers/2026/2026-12-31_paper-2026-1145_nurse_led_self_disclosure_facilitation_and_virtual_reality_p.md",
+   "snippet": "Title Nurse Led Self Disclosure Facilitation and Virtual Reality Preoperative Visitation to Improve Sleep, Anxiety, and Cognition in Cardiac Surgery Intensive Care Unit Patients: Randomized Controlled Trial Authors Yan Yani, Li Wenyu, Cai R",
+   "text": "Surgery Nurse-Led Self-Disclosure Facilitation and Virtual Reality Preoperative Visitation to Improve Sleep, Anxiety, and Cognition in Cardiac Surgery Intensive Care Unit Patients: Randomized Controlled Trial scraped pubmed PubMed / Journal of medical Internet research Title Nurse Led Self Disclosure Facilitation and Virtual Reality Preoperative Visitation to Improve Sleep, Anxiety, and Cognition in Cardiac Surgery Intensive Care Unit Patients: Randomized Controlled Trial Authors Yan Yani, Li Wenyu, Cai Ruhui, Chen Mengmeng, Wu Mengyao, Tu Yingying, Tu Wenyi Journal / DOI Journal of medical Internet research · DOI: 10.2196/104655 · PMID: 43258126 https://pubmed.ncbi.nlm.nih.gov/43258126/ Abstract BACKGROUND: Sleep disturbance, anxiety, and cognitive decline are common among patients recovering in the intensive care unit (ICU) after cardiac surgery. Technology assisted, nonpharmacological nursing interventions may reduce uncertainty and support recovery, but evidence for combining nurse facilitated patient self disclosure (ie, articulation by patients of their illness experiences, emotional concerns, and expectations before surgery) with virtual reality (VR) preoperative visitation remains limited. OBJECTIVE: This study aimed to evaluate the effects of nurse facilitated patient self disclosure combined with VR preoperative visitation on sleep quality, anxiety, and early postoperative cognitive function among cardiac surgery patients requiring postoperative ICU care. METHODS: This single center randomized controlled trial enrolled 194 adults scheduled for elective cardiac surgery at the First Affiliated Hospital of Wenzhou Medical University, China, between January and February 2026. Participants were randomized 1:1 to routine preoperative visitation or the combined intervention in addition to routine care. The intervention comprised nurse facilitated patient self disclosure and VR based ICU orientation within 24 hours before ICU admission, with a reinforcement visit within 48 hours after transfer to the cardiac surgery ward. Outcomes were assessed before preoperative visitation and within 48 hours after ICU to ward transfer. The primary outcome was sleep quality, measured using the Richards Campbell Sleep Questionnaire (RCSQ) composite score. Secondary outcomes were the Self Rating Anxiety Scale (SAS) raw score and Chinese Mini Mental State (CMMS) score. Between group comparisons were adjusted for baseline outcome scores. RESULTS: Two intervention group participants required postoperative extracorporeal membrane oxygenation and could not complete follow up; 192 participants were included in the analysis (intervention: n=95; control: n=97). At follow up, the intervention group had higher RCSQ composite scores (adjusted difference 7.56 points, 95% CI 2.93 12.20; P=.002), lower SAS raw scores (adjusted difference 2.02 points, 95% CI 3.66 to 0.38; P=.02), and higher CMMS scores (adjusted difference 1.56 points, 95% CI 0.36 2.76; P=.01). Findings were consistent across analysis of covariance, linear mixed effects models, and generalized estimating equations. CONCLUSIONS: In this single center randomized trial, nurse facilitated patient self disclosure combined with VR preoperative visitation was associated with better self reported sleep quality during early ward recovery after cardiac surgery than routine preoperative visitation. Lower anxiety scores and higher cognitive screening scores were also observed at follow up. These findings support further evaluation of this combined nursing approach, with multicenter trials and longer follow up needed to establish the clinical importance and persistence of the observed differences. TRIAL REGISTRATION: Chinese Clinical Trial Registry (ChiCTR2500115638); https://tinyurl.com/5n8n6nbm. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1144",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-31",
+   "hash": "69ae416d",
+   "topic": "Laboratory Medicine",
+   "subtopic": "A Mobile User Interface to Support Physiotherapists' Interpretation of Clinical Movement Analysis in Musicians With Playing-Related Musculoskeletal Disorders: Mixed Methods Usability Evaluation",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / JMIR rehabilitation and assistive technologies",
+   "confidence": "medium",
+   "date": "2026-12-31",
+   "path": "content/papers/2026/2026-12-31_paper-2026-1144_a_mobile_user_interface_to_support_physiotherapists_interpre.md",
+   "snippet": "Title A Mobile User Interface to Support Physiotherapists' Interpretation of Clinical Movement Analysis in Musicians With Playing Related Musculoskeletal Disorders: Mixed Methods Usability Evaluation Authors Wolf Eduard, Morisse Karsten, Me",
+   "text": "Laboratory Medicine A Mobile User Interface to Support Physiotherapists' Interpretation of Clinical Movement Analysis in Musicians With Playing-Related Musculoskeletal Disorders: Mixed Methods Usability Evaluation scraped pubmed PubMed / JMIR rehabilitation and assistive technologies Title A Mobile User Interface to Support Physiotherapists' Interpretation of Clinical Movement Analysis in Musicians With Playing Related Musculoskeletal Disorders: Mixed Methods Usability Evaluation Authors Wolf Eduard, Morisse Karsten, Meister Sven Journal / DOI JMIR rehabilitation and assistive technologies · DOI: 10.2196/96855 · PMID: 43258129 https://pubmed.ncbi.nlm.nih.gov/43258129/ Abstract BACKGROUND: Clinical movement analysis (CMA) can provide biomechanical insights for physiotherapy assessment of playing related musculoskeletal disorders in musicians. However, its complex, time dependent, multiparameter outputs are difficult to translate into clinical reasoning within routine workflows. We developed the CMA report viewer (CMARV), which combines patient context, reference based biomechanical findings, and task specific visualizations through progressive disclosure from overview to detail views. OBJECTIVE: This study aimed to characterize how participants interact with CMARV to interpret instrument specific CMA outputs, assess perceived usability and information quality, and examine how they incorporate the presented findings into case based clinical reasoning. METHODS: We conducted a qualitatively prioritized convergent mixed methods evaluation with 5 participants with heterogeneous physiotherapy and movement analysis experience. Participants analyzed 3 standardized violinist and violist cases in fixed order after guided onboarding. Qualitative data comprised directed think aloud recordings, observation logs, and postcase and poststudy interviews. Quantitative measures comprised completion times and the 16 item Post Study System Usability Questionnaire (PSSUQ, 1 7), reverse coded as 8 minus the original rating (higher scores indicated more positive ratings). The English items were administered with German instructions. No comprehension difficulties were reported in an informal check. Cross language measurement equivalence was not assessed. Structured qualitative content analysis and descriptive statistics were merged in a construct aligned joint display, considering participant level comparisons and qualifying cases. RESULTS: Participants moved between overview and detailed views. In interviews, they described comparing the displayed findings with symptoms, examination findings, and instrument specific demands when considering working hypotheses. Mean completion time was 38.22 (SD 16.41) minutes for case 1, 12.66 (SD 4.73) minutes for case 2, and 16.75 (SD 10.68) minutes for case 3. The reverse coded PSSUQ total mean was 5.17 (SD 0.75; original direction 2.83, lower scores indicated more positive ratings), with System Usefulness at 5.37 (SD 0.88), Interface Quality at 5.53 (SD 1.04), and Information Quality at 4.75 (SD 0.94). Barriers included information density, comparison effort, and unclear meanings of parameters and indices. Integration yielded 5 meta inferences: 1 domain level convergence and 4 expansions. Lower Information Quality aligned with requests for explanations, but subscale rankings differed between participants. Favorable interface ratings coexisted with comparison friction for some participants; aggregate differences did not establish uniform discordance. Other expansions concerned perceived usefulness despite initial effort, familiarization accounts, and heterogeneous support needs. Fixed order and case differences precluded attributing time changes to learning. CONCLUSIONS: In this formative evaluation, participants used CMARV to explore standardized cases after guided onboarding and described its usefulness for considering working hypotheses. Information density, comparison effort, and unclear parameter meanings suggest candidate refinements to onboarding, configurable views, comparison functions, and point of use explanations. Effects on reasoning quality, diagnostic accuracy, treatment decisions, workflow, adoption, and patient outcomes require prospective evaluation. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1143",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-31",
+   "hash": "0edfb923",
+   "topic": "Hematology-Oncology",
+   "subtopic": "Subcutaneous Herpes Simplex Virus Infection-Report of a Case and Review of a Rare Presentation of a Common Entity",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / The American Journal of dermatopathology",
+   "confidence": "medium",
+   "date": "2026-12-31",
+   "path": "content/papers/2026/2026-12-31_paper-2026-1143_subcutaneous_herpes_simplex_virus_infection_report_of_a_case.md",
+   "snippet": "Title Subcutaneous Herpes Simplex Virus Infection Report of a Case and Review of a Rare Presentation of a Common Entity Authors Masatkar Vaishali, Srivastava Pooja, Moses Maggie, King Rebecca L, Pritt Bobbi S, Enninga Elizabeth Ann L, Norga",
+   "text": "Hematology-Oncology Subcutaneous Herpes Simplex Virus Infection-Report of a Case and Review of a Rare Presentation of a Common Entity scraped pubmed PubMed / The American Journal of dermatopathology Title Subcutaneous Herpes Simplex Virus Infection Report of a Case and Review of a Rare Presentation of a Common Entity Authors Masatkar Vaishali, Srivastava Pooja, Moses Maggie, King Rebecca L, Pritt Bobbi S, Enninga Elizabeth Ann L, Norgan Andrew P, Tekin Burak Journal / DOI The American Journal of dermatopathology · DOI: 10.1097/DAD.0000000000003514 · PMID: 43258077 https://pubmed.ncbi.nlm.nih.gov/43258077/ Abstract Viral cytopathic effect of herpes simplex virus (HSV) is commonly present in keratinocytes in skin samples (Tzanck preparations and skin biopsies). Although infrequent, HSV infection of stromal cells is uncommon but has been documented in immunosuppressed patients. We report a 75 year old immunosuppressed male patient receiving azathioprine who presented with ulcerated groin nodules. Histopathologic examination showed dermal and subcutaneous lymphohistiocytic inflammation, extensive fat necrosis, and atypical stromal cells, raising concern for a lymphoproliferative disorder such as diffuse large B cell lymphoma. Closer review identified viral cytopathic changes within rare subcutaneous cells. Immunohistochemistry demonstrated strong HSV 1/2 positivity confined to the subcutis with sparing of the epidermis and dermis. HSV PCR was positive, and panviral sequencing confirmed HSV 2. The lesions resolved after antiviral therapy. This case highlights an unusual presentation of deep cutaneous HSV infection, underscores the diagnostic value of viral immunohistochemistry and molecular testing in atypical inflammatory lesions, and further expands the clinicopathological spectrum of stromal herpes simplex virus infection. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1142",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-31",
+   "hash": "a3c54802",
+   "topic": "Infectious Disease",
+   "subtopic": "Isolation Characteristics and Antimicrobial Resistance of Streptococcus pneumoniae in Patients From the Maternal and Child Health Hospital of Hubei Province From 2016 to 2024: Cross-Sectional Study",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / JMIR public health and surveillance",
+   "confidence": "medium",
+   "date": "2026-12-31",
+   "path": "content/papers/2026/2026-12-31_paper-2026-1142_isolation_characteristics_and_antimicrobial_resistance_of_st.md",
+   "snippet": "Title Isolation Characteristics and Antimicrobial Resistance of Streptococcus pneumoniae in Patients From the Maternal and Child Health Hospital of Hubei Province From 2016 to 2024: Cross Sectional Study Authors Wang Yu Ting, Zhang Tian Zhu",
+   "text": "Infectious Disease Isolation Characteristics and Antimicrobial Resistance of Streptococcus pneumoniae in Patients From the Maternal and Child Health Hospital of Hubei Province From 2016 to 2024: Cross-Sectional Study scraped pubmed PubMed / JMIR public health and surveillance Title Isolation Characteristics and Antimicrobial Resistance of Streptococcus pneumoniae in Patients From the Maternal and Child Health Hospital of Hubei Province From 2016 to 2024: Cross Sectional Study Authors Wang Yu Ting, Zhang Tian Zhu, Zhang Wan Xue, Zhao Yao Yao, Zhang Shan Shan, Li Pei Yao, Du Juan, Ao Le, et al. Journal / DOI JMIR public health and surveillance · DOI: 10.2196/94367 · PMID: 43258066 https://pubmed.ncbi.nlm.nih.gov/43258066/ Abstract BACKGROUND: Streptococcus pneumoniae is a major pathogen responsible for morbidity and mortality in children and older adults. OBJECTIVE: The study aimed to investigate the isolation characteristics and antimicrobial resistance of S pneumoniae from respiratory specimens and blood among patients at the Maternal and Child Health Hospital of Hubei Province, China. METHODS: This observational, retrospective study was conducted using clinical and laboratory data collected from patients at the Maternal and Child Health Hospital of Hubei Province from 2016 to 2024. Patients were tested for S pneumoniae through the isolation and culture of respiratory specimens or blood. A logistic regression model was used to explore factors influencing S pneumoniae detection. RESULTS: A total of 233,120 patients who received S pneumoniae testing were included in this study, accounting for 234,560 patient visits. The positivity rate of S pneumoniae was 1.58% (95% CI 1.53% 1.63%) in the overall population, with rates of 2.76% (95% CI 2.67% 2.85%) and 0.58‰ (95% CI 0.49‰ 0.70‰) among those tested using respiratory specimens and blood, respectively. Younger patients, outpatients, patients with acute upper respiratory infection, bronchitis, pneumonia, otitis media, or central nervous system infection, and patients presenting before the COVID 19 pandemic had higher positivity rates (all P<.05). S pneumoniae exhibited the highest resistance rate to erythromycin (99.37%, 95% CI 99.07% 99.57%). CONCLUSIONS: The positivity rate of S pneumoniae was low among patients in Hubei Province from 2016 to 2024 and was influenced by multiple factors. S pneumoniae exhibited a high resistance rate to erythromycin. Future investigations into S pneumoniae serotypes and vaccine coverage are needed to guide immunization strategies and reduce the disease burden. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2026-1141",
+   "type": "paper",
+   "unit": "",
+   "updated": "2026-12-31",
+   "hash": "31445189",
+   "topic": "Cardiology",
+   "subtopic": "Anticoagulation for Atrial Fibrillation with Intermediate Stroke Risk. Reply",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / The New England journal of medicine",
+   "confidence": "medium",
+   "date": "2026-12-31",
+   "path": "content/papers/2026/2026-12-31_paper-2026-1141_anticoagulation_for_atrial_fibrillation_with_intermediate_st.md",
+   "snippet": "Title Anticoagulation for Atrial Fibrillation with Intermediate Stroke Risk. Reply Authors Kim Daehoon, Yu Hee Tae, Joung Boyoung Journal / DOI The New England journal of medicine · DOI: 10.1056/NEJMc2613881 · PMID: 43258113 https://pubmed.",
+   "text": "Cardiology Anticoagulation for Atrial Fibrillation with Intermediate Stroke Risk. Reply scraped pubmed PubMed / The New England journal of medicine Title Anticoagulation for Atrial Fibrillation with Intermediate Stroke Risk. Reply Authors Kim Daehoon, Yu Hee Tae, Joung Boyoung Journal / DOI The New England journal of medicine · DOI: 10.1056/NEJMc2613881 · PMID: 43258113 https://pubmed.ncbi.nlm.nih.gov/43258113/ Abstract (PubMed에 초록 없음) Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
   },
   {
    "id": "imaging-2026-1204",
