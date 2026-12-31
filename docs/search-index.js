@@ -1,17 +1,17 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2026-12-31",
+ "generated": "2027-01-01",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5418,
+  "total": 5434,
   "byType": {
+   "kmle": 2256,
    "usmle": 384,
    "paper": 1145,
    "imaging": 1203,
    "concept": 339,
-   "kmle": 2240,
    "reasoning": 5,
    "structbio": 11,
    "ailab": 66,
@@ -19,25 +19,25 @@ window.MEDKOS_INDEX = {
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 422,
-   "Nephrology": 312,
-   "Infectious Disease": 284,
+   "Cardiology": 423,
+   "Nephrology": 313,
+   "Infectious Disease": 285,
    "Pediatrics": 283,
    "순환기": 253,
-   "Obstetrics & Gynecology": 206,
-   "Neurology": 181,
-   "Psychiatry": 179,
+   "Obstetrics & Gynecology": 207,
+   "Neurology": 182,
+   "Psychiatry": 180,
    "Pathology": 177,
-   "Rheumatology": 160,
+   "Rheumatology": 161,
    "Endocrinology": 154,
-   "General Surgery": 152,
+   "General Surgery": 153,
+   "Pulmonology": 152,
    "Surgery": 152,
-   "Pulmonology": 151,
+   "Gastroenterology": 151,
    "Hematology-Oncology": 150,
-   "Gastroenterology": 148,
    "Orthopedics": 145,
+   "Hematology": 140,
    "Dermatology": 139,
-   "Hematology": 139,
    "Ophthalmology": 138,
    "산부인과": 132,
    "Laboratory Medicine": 121,
@@ -64,10 +64,10 @@ window.MEDKOS_INDEX = {
    "예방의학·역학": 28,
    "Structural Biology": 26,
    "안과": 26,
+   "Medical Law": 25,
+   "Preventive Medicine": 25,
    "이비인후과": 25,
-   "Medical Law": 24,
    "약리": 24,
-   "Preventive Medicine": 23,
    "유전체학": 22,
    "정신과": 20,
    "영상의학": 15,
@@ -92,13 +92,317 @@ window.MEDKOS_INDEX = {
    "Medical Imaging Uncertainty": 1
   },
   "byConfidence": {
-   "high": 3754,
+   "high": 3770,
    "medium": 1660,
    "low": 4
   },
-  "tagCount": 5942
+  "tagCount": 5961
  },
  "docs": [
+  {
+   "id": "kmle-2027-0016",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2027-01-01",
+   "hash": "2c18bfb3",
+   "topic": "Preventive Medicine",
+   "subtopic": "A Farming County with More Than Twice the Death Rate of a Nearby New Town",
+   "tags": [
+    "vital-statistics",
+    "comparison"
+   ],
+   "source": "KMLE 2027 / Claude",
+   "confidence": "high",
+   "date": "2027-01-01",
+   "path": "content/kmle/2027/kmle-2027-0016.md",
+   "snippet": "한 도의 보건 담당자가 두 지역의 사망 자료를 비교했다. 농촌인 가 지역은 한 해 인구 1,000명당 17.2명이 숨졌고, 신도시인 나 지역은 7.5명이 숨졌다. 두 지역의 인구는 각각 5만 명이고 사망신고는 빠짐없이 이루어졌다. 가 지역은 65세 이상이 인구의 40%였고 나 지역은 12%였다. 65세 미만의 사망률은 가 지역이 1,000명당 2.0명, 나 지역이 2.5명이었다. 65세 이상의 사망률은 가 지역이 1,000명당",
+   "text": "Preventive Medicine A Farming County with More Than Twice the Death Rate of a Nearby New Town vital-statistics comparison KMLE 2027 / Claude 한 도의 보건 담당자가 두 지역의 사망 자료를 비교했다. 농촌인 가 지역은 한 해 인구 1,000명당 17.2명이 숨졌고, 신도시인 나 지역은 7.5명이 숨졌다. 두 지역의 인구는 각각 5만 명이고 사망신고는 빠짐없이 이루어졌다. 가 지역은 65세 이상이 인구의 40%였고 나 지역은 12%였다. 65세 미만의 사망률은 가 지역이 1,000명당 2.0명, 나 지역이 2.5명이었다. 65세 이상의 사망률은 가 지역이 1,000명당 40명, 나 지역이 44명이었다. 성별 구성은 두 지역이 비슷했다. 지역 신문은 가 지역 주민이 나 지역 주민보다 건강하지 않다고 보도했다. 담당자는 두 지역의 사망 수준을 하나의 숫자로 견주어 보도를 바로잡으려 한다. 어떤 지표를 써야 하는가? A. 조사망률 B. 비례사망률 C. 치명률 D. 영아사망률 E. 연령표준화사망률 나이대별 사망률은 가 지역이 모두 낮은데 노인이 많아 전체 사망률이 높게 나왔다. 같은 표준인구를 적용한 연령표준화사망률로 비교해야 한다."
+  },
+  {
+   "id": "kmle-2027-0015",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2027-01-01",
+   "hash": "9e961a9f",
+   "topic": "Preventive Medicine",
+   "subtopic": "Why Two Appendix Operations with Three and Six Hospital Days Brought the Same Payment",
+   "tags": [
+    "payment-system",
+    "health-insurance"
+   ],
+   "source": "KMLE 2027 / Claude",
+   "confidence": "high",
+   "date": "2027-01-01",
+   "path": "content/kmle/2027/kmle-2027-0015.md",
+   "snippet": "한 종합병원 원장이 충수절제술로 입원한 환자들의 진료비를 살펴보았다. 나이와 중증도가 비슷하고 합병증이 없는 두 환자가 있었다. 첫 환자는 3일, 둘째 환자는 6일 입원했다. 둘째 환자는 혈액검사와 수액 처치도 더 많이 받았다. 그러나 병원이 건강보험에서 받은 입원 진료비는 거의 같았다. 같은 달 폐렴으로 입원한 환자들의 진료비는 검사와 처치를 더 할수록 늘었다. 원장은 충수절제술 환자에게 꼭 필요하지 않은 검사를 줄이고 표준",
+   "text": "Preventive Medicine Why Two Appendix Operations with Three and Six Hospital Days Brought the Same Payment payment-system health-insurance KMLE 2027 / Claude 한 종합병원 원장이 충수절제술로 입원한 환자들의 진료비를 살펴보았다. 나이와 중증도가 비슷하고 합병증이 없는 두 환자가 있었다. 첫 환자는 3일, 둘째 환자는 6일 입원했다. 둘째 환자는 혈액검사와 수액 처치도 더 많이 받았다. 그러나 병원이 건강보험에서 받은 입원 진료비는 거의 같았다. 같은 달 폐렴으로 입원한 환자들의 진료비는 검사와 처치를 더 할수록 늘었다. 원장은 충수절제술 환자에게 꼭 필요하지 않은 검사를 줄이고 표준 진료 지침을 만들었다. 그 뒤 평균 입원일수가 짧아졌고 병원의 수익은 나아졌다. 담당자는 환자를 너무 일찍 퇴원시키지 않는지, 합병증이 심한 환자를 꺼리지 않는지도 살피기로 했다. 충수절제술 환자에게 적용된 진료비 지불제도는? A. 행위별수가제 B. 일당지불제 C. 인두제 D. 총액계약제 E. 포괄수가제 입원일수와 검사량이 달라도 같은 수술로 입원한 환자에게 미리 정한 금액을 준다. 질병군마다 한 건의 입원을 묶어 지불하는 포괄수가제다."
+  },
+  {
+   "id": "kmle-2027-0014",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2027-01-01",
+   "hash": "5d35ef10",
+   "topic": "Medical Law",
+   "subtopic": "An Unconscious Factory Worker in His Forties Brought to the Emergency Room by a Coworker",
+   "tags": [
+    "emergency-care",
+    "consent"
+   ],
+   "source": "KMLE 2027 / Claude",
+   "confidence": "high",
+   "date": "2027-01-01",
+   "path": "content/kmle/2027/kmle-2027-0014.md",
+   "snippet": "43세 남자가 공장에서 3 m 아래로 떨어져 의식을 잃고 권역응급의료센터에 왔다. 구급차에는 함께 일하던 직장 동료 한 사람만 타고 왔다. 환자는 아파도 눈을 뜨지 않고 오른쪽 동공이 커져 있다. 혈압은 176/94 mmHg, 맥박은 54회/분, 호흡은 12회/분, 체온은 36.4 ℃이다. 뇌 CT에서 오른쪽에 큰 경막외혈종이 있어 신경외과 의사는 바로 수술하지 않으면 숨질 수 있다고 판단했다. 환자에게 성년후견인은 없고, 아",
+   "text": "Medical Law An Unconscious Factory Worker in His Forties Brought to the Emergency Room by a Coworker emergency-care consent KMLE 2027 / Claude 43세 남자가 공장에서 3 m 아래로 떨어져 의식을 잃고 권역응급의료센터에 왔다. 구급차에는 함께 일하던 직장 동료 한 사람만 타고 왔다. 환자는 아파도 눈을 뜨지 않고 오른쪽 동공이 커져 있다. 혈압은 176/94 mmHg, 맥박은 54회/분, 호흡은 12회/분, 체온은 36.4 ℃이다. 뇌 CT에서 오른쪽에 큰 경막외혈종이 있어 신경외과 의사는 바로 수술하지 않으면 숨질 수 있다고 판단했다. 환자에게 성년후견인은 없고, 아내는 해외로 가는 비행기 안에 있어 여섯 시간 뒤에야 연락이 된다. 동료는 환자의 가족 관계를 잘 모르며 서명은 부담스럽다고 말한다. 수술실과 수술팀은 준비되어 있다. 「응급의료에 관한 법률」에 따라 의사가 수술에 앞서 할 일은? A. 동료에게 수술 설명 B. 동료의 서면 동의 확보 C. 아내의 서면 동의 확보 D. 경찰관의 입회 요청 E. 응급의료센터장의 승인 응급의료에 관한 법률 제9조에 따라 의사결정능력이 없는 응급환자에게 법정대리인이 동행하지 않았으면, 동행한 사람에게 설명한 뒤 응급처치를 하고 의사의 의학적 판단에 따라 응급진료를 할 수 있다."
+  },
+  {
+   "id": "kmle-2027-0013",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2027-01-01",
+   "hash": "aeaebbc5",
+   "topic": "General Surgery",
+   "subtopic": "Blood on the Stool and a Low-lying Ulcer in a Florist in Her Early Sixties Hoping to Avoid a Stoma",
+   "tags": [
+    "rectal-tumor",
+    "staging"
+   ],
+   "source": "KMLE 2027 / Claude",
+   "confidence": "high",
+   "date": "2027-01-01",
+   "path": "content/kmle/2027/kmle-2027-0013.md",
+   "snippet": "62세 꽃집 주인이 두 달 전부터 변에 피가 묻고 변을 보아도 남은 느낌이 들어 왔다. 체중은 2 kg 줄었다. 고혈압 외에 병이 없고 매일 가게에서 일한다. 변을 참는 데 어려움은 없다. 직장수지검사에서 항문연 4 cm 위 앞벽에 단단한 궤양이 만져지고 손가락으로 밀면 조금 움직인다. 항문 조임은 정상이다. 대장내시경 조직검사는 중분화 샘암종이고 불일치복구 단백질은 모두 발현되어 있다. 나머지 대장에는 병변이 없다. 직장 M",
+   "text": "General Surgery Blood on the Stool and a Low-lying Ulcer in a Florist in Her Early Sixties Hoping to Avoid a Stoma rectal-tumor staging KMLE 2027 / Claude 62세 꽃집 주인이 두 달 전부터 변에 피가 묻고 변을 보아도 남은 느낌이 들어 왔다. 체중은 2 kg 줄었다. 고혈압 외에 병이 없고 매일 가게에서 일한다. 변을 참는 데 어려움은 없다. 직장수지검사에서 항문연 4 cm 위 앞벽에 단단한 궤양이 만져지고 손가락으로 밀면 조금 움직인다. 항문 조임은 정상이다. 대장내시경 조직검사는 중분화 샘암종이고 불일치복구 단백질은 모두 발현되어 있다. 나머지 대장에는 병변이 없다. 직장 MRI에서 종양이 근육층을 지나 주위 지방으로 6 mm 퍼졌고 직장간막에 둥글고 경계가 거친 림프절이 세 개 있다. 종양과 직장간막근막 사이는 1 mm이며 항문조임근은 침범하지 않았다. 흉부와 복부 CT에서 전이는 없다. 환자는 영구 장루를 피하고 싶어 한다. 먼저 할 치료는? A. 저위전방절제술 B. 복회음절제술 C. 수술 전 항암방사선치료 D. 경항문 국소절제술 E. 고식적 항암화학요법 MRI에서 T3, 림프절 양성이고 직장간막근막이 1 mm로 가까운 하부 직장암이다. 바로 수술하지 않고 수술 전 항암방사선치료를 먼저 한다."
+  },
+  {
+   "id": "kmle-2027-0012",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2027-01-01",
+   "hash": "23e7470e",
+   "topic": "Obstetrics & Gynecology",
+   "subtopic": "Monthly Belly Cramps and a Full Bladder in a Fourteen-year-old Who Has Yet to Have a Period",
+   "tags": [
+    "adolescent",
+    "pelvic-pain"
+   ],
+   "source": "KMLE 2027 / Claude",
+   "confidence": "high",
+   "date": "2027-01-01",
+   "path": "content/kmle/2027/kmle-2027-0012.md",
+   "snippet": "14세 여학생이 어제 저녁부터 소변을 보지 못하고 아랫배가 아파서 어머니와 함께 왔다. 다섯 달 전부터 달마다 사나흘씩 아랫배와 허리가 아팠다가 저절로 나아졌다. 아직 월경을 한 적이 없고 성경험도 없다. 언니는 12세에 첫 월경을 했다. 유방과 음모는 또래만큼 발달해 있고 키도 중간쯤이다. 아랫배 가운데에 단단한 덩이가 만져진다. 도뇨관을 넣자 맑은 소변 700 mL가 나왔고 통증이 조금 줄었다. 바깥생식기를 살펴보니 질 입",
+   "text": "Obstetrics & Gynecology Monthly Belly Cramps and a Full Bladder in a Fourteen-year-old Who Has Yet to Have a Period adolescent pelvic-pain KMLE 2027 / Claude 14세 여학생이 어제 저녁부터 소변을 보지 못하고 아랫배가 아파서 어머니와 함께 왔다. 다섯 달 전부터 달마다 사나흘씩 아랫배와 허리가 아팠다가 저절로 나아졌다. 아직 월경을 한 적이 없고 성경험도 없다. 언니는 12세에 첫 월경을 했다. 유방과 음모는 또래만큼 발달해 있고 키도 중간쯤이다. 아랫배 가운데에 단단한 덩이가 만져진다. 도뇨관을 넣자 맑은 소변 700 mL가 나왔고 통증이 조금 줄었다. 바깥생식기를 살펴보니 질 입구를 푸르스름한 얇은 막이 덮고 있으며, 배에 힘을 주면 막이 더 불룩해진다. 초음파에서 질이 액체로 크게 늘어나 있고 자궁과 양쪽 난소, 두 신장은 정상 위치에 있다. 진단은? A. 처녀막막힘증 B. 가로질사이막 C. 뮬러관무형성 D. 안드로겐무감응증후군 E. 자궁경부무형성 이차성징이 정상인데 월경이 없고 달마다 배가 아프며, 질 입구의 푸르스름한 막이 힘을 줄 때 불룩해진다. 월경혈이 질에 고인 처녀막막힘증이다."
+  },
+  {
+   "id": "kmle-2027-0011",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2027-01-01",
+   "hash": "31bbce20",
+   "topic": "Psychiatry",
+   "subtopic": "Nine Nights of Two-hour Sleep in a Delivery Rider in His Mid-thirties Whose Skin Flared on an Earlier Pill",
+   "tags": [
+    "mood-episode",
+    "drug-selection"
+   ],
+   "source": "KMLE 2027 / Claude",
+   "confidence": "high",
+   "date": "2027-01-01",
+   "path": "content/kmle/2027/kmle-2027-0011.md",
+   "snippet": "35세 배달 기사가 아흐레 전부터 하루 두 시간만 자고도 기운이 넘친다며 형과 함께 왔다. 쉬지 않고 말하고, 자신이 배달 회사를 곧 사들일 사람이라며 대출을 받아 오토바이 여섯 대를 계약했다. 말리는 형에게 고함을 질렀다. 5년 전에도 같은 일로 입원해 리튬을 먹었는데, 가라앉아 있던 건선이 온몸으로 퍼져 석 달 만에 끊었다. 건선은 지금도 팔꿈치와 두피에 남아 있다. 그 뒤로 한 차례 우울한 시기가 있었으나 지금 먹는 약은",
+   "text": "Psychiatry Nine Nights of Two-hour Sleep in a Delivery Rider in His Mid-thirties Whose Skin Flared on an Earlier Pill mood-episode drug-selection KMLE 2027 / Claude 35세 배달 기사가 아흐레 전부터 하루 두 시간만 자고도 기운이 넘친다며 형과 함께 왔다. 쉬지 않고 말하고, 자신이 배달 회사를 곧 사들일 사람이라며 대출을 받아 오토바이 여섯 대를 계약했다. 말리는 형에게 고함을 질렀다. 5년 전에도 같은 일로 입원해 리튬을 먹었는데, 가라앉아 있던 건선이 온몸으로 퍼져 석 달 만에 끊었다. 건선은 지금도 팔꿈치와 두피에 남아 있다. 그 뒤로 한 차례 우울한 시기가 있었으나 지금 먹는 약은 없다. 술과 불법 약물은 쓰지 않는다. 형은 인터넷에서 재발 예방에 좋다는 라모트리진을 보았다며 물었다. 날짜와 장소는 바르게 말하고 환청은 없다. 간질환과 췌장염을 앓은 적은 없다. 지금 상태를 가라앉히는 데 가장 적절한 약은? A. 라모트리진 B. 발프로산 C. 리튬 D. 토피라메이트 E. 가바펜틴 급성 조증이며 리튬은 과거에 건선을 크게 악화시켰다. 남자이고 간기능과 혈소판이 정상이므로 보기 가운데 발프로산이 가장 알맞다."
+  },
+  {
+   "id": "kmle-2027-0010",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2027-01-01",
+   "hash": "bb47f1d0",
+   "topic": "Neurology",
+   "subtopic": "A New Headache Forty Minutes into a Clot-dissolving Drip in a Retired Postman in His Early Seventies",
+   "tags": [
+    "acute-stroke",
+    "complication"
+   ],
+   "source": "KMLE 2027 / Claude",
+   "confidence": "high",
+   "date": "2027-01-01",
+   "path": "content/kmle/2027/kmle-2027-0010.md",
+   "snippet": "72세 남자가 1시간 30분 전 갑자기 오른쪽 팔다리에 힘이 빠지고 말을 못 해 응급실에 왔다. 고혈압이 있고 항응고제는 먹지 않는다. 도착했을 때 혈압은 168/92 mmHg, 미국국립보건원 뇌졸중척도는 9점이었다. 뇌 CT에서 출혈은 없었고 CT 혈관조영에서 큰 혈관은 막혀 있지 않았다. 알테플라제를 일부는 한 번에, 나머지는 한 시간에 걸쳐 정맥으로 주기 시작했다. 40분째 환자가 머리를 감싸 쥐며 찡그리고 두 번 토했다",
+   "text": "Neurology A New Headache Forty Minutes into a Clot-dissolving Drip in a Retired Postman in His Early Seventies acute-stroke complication KMLE 2027 / Claude 72세 남자가 1시간 30분 전 갑자기 오른쪽 팔다리에 힘이 빠지고 말을 못 해 응급실에 왔다. 고혈압이 있고 항응고제는 먹지 않는다. 도착했을 때 혈압은 168/92 mmHg, 미국국립보건원 뇌졸중척도는 9점이었다. 뇌 CT에서 출혈은 없었고 CT 혈관조영에서 큰 혈관은 막혀 있지 않았다. 알테플라제를 일부는 한 번에, 나머지는 한 시간에 걸쳐 정맥으로 주기 시작했다. 40분째 환자가 머리를 감싸 쥐며 찡그리고 두 번 토했다. 불러야 눈을 뜨고 오른쪽 팔다리는 전혀 움직이지 못한다. 뇌졸중척도는 15점이다. 혀와 입술은 붓지 않았고 두드러기도 없다. 양쪽 동공은 크기가 같고 빛에 반응한다. 약은 아직 들어가고 있다. 다음 처치는? A. 알테플라제 지속과 니카르디핀 투여 B. 알테플라제 중단과 뇌 CT C. 알테플라제 중단과 동결침전제제 투여 D. 알테플라제 지속과 만니톨 투여 E. 알테플라제 중단과 혈전제거술 알테플라제 투여 중 두통, 구토, 혈압 상승, 신경학적 악화가 생기면 뇌출혈을 의심한다. 약을 바로 멈추고 뇌 CT로 확인한다."
+  },
+  {
+   "id": "kmle-2027-0009",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2027-01-01",
+   "hash": "abcb9a3d",
+   "topic": "Rheumatology",
+   "subtopic": "A Red Swollen Ear That Came Back Twice in a Librarian in Her Late Forties",
+   "tags": [
+    "ear-pain",
+    "systemic-inflammation"
+   ],
+   "source": "KMLE 2027 / Claude",
+   "confidence": "high",
+   "date": "2027-01-01",
+   "path": "content/kmle/2027/kmle-2027-0009.md",
+   "snippet": "48세 사서가 사흘 전부터 왼쪽 귀가 붓고 아파서 왔다. 넉 달 전에는 오른쪽 귀, 두 달 전에는 양쪽 귀가 같은 모습으로 부었다가 2주쯤 지나 가라앉았다. 두 번 모두 항생제를 먹었으나 바로 좋아지지 않았고 고름 배양도 음성이었다. 귀를 다치거나 뚫은 적은 없다. 한 달 전부터 콧등이 아프고 목소리가 쉬었으며 손목과 무릎이 번갈아 아프다. 코피나 코딱지, 피 섞인 가래는 없다. 왼쪽 귓바퀴는 붉고 부어 있으나 귓불은 정상이다",
+   "text": "Rheumatology A Red Swollen Ear That Came Back Twice in a Librarian in Her Late Forties ear-pain systemic-inflammation KMLE 2027 / Claude 48세 사서가 사흘 전부터 왼쪽 귀가 붓고 아파서 왔다. 넉 달 전에는 오른쪽 귀, 두 달 전에는 양쪽 귀가 같은 모습으로 부었다가 2주쯤 지나 가라앉았다. 두 번 모두 항생제를 먹었으나 바로 좋아지지 않았고 고름 배양도 음성이었다. 귀를 다치거나 뚫은 적은 없다. 한 달 전부터 콧등이 아프고 목소리가 쉬었으며 손목과 무릎이 번갈아 아프다. 코피나 코딱지, 피 섞인 가래는 없다. 왼쪽 귓바퀴는 붉고 부어 있으나 귓불은 정상이다. 콧등은 가운데가 조금 꺼져 있고 오른쪽 눈의 흰자위가 깊게 붉으며 누르면 아프다. 입과 음부에 궤양은 없다. 손목에 가벼운 압통이 있으나 변형은 없다. 소변검사와 흉부 CT의 폐 실질은 정상이다. 진단은? A. 육아종증 다발혈관염 B. 세균성 연골막염 C. 베체트병 D. 류마티스관절염 E. 재발성 다발연골염 귓불을 빼고 귓바퀴만 되풀이해 붓고, 코와 후두 연골, 공막, 관절에 염증이 함께 있다. 재발성 다발연골염의 임상 모습이다."
+  },
+  {
+   "id": "kmle-2027-0008",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2027-01-01",
+   "hash": "8e6e6cbc",
+   "topic": "Infectious Disease",
+   "subtopic": "Two Test Results That Disagree in a Barista in His Early Thirties with Fever and a Rash after a Trip",
+   "tags": [
+    "sexual-exposure",
+    "serology"
+   ],
+   "source": "KMLE 2027 / Claude",
+   "confidence": "high",
+   "date": "2027-01-01",
+   "path": "content/kmle/2027/kmle-2027-0008.md",
+   "snippet": "32세 남자가 엿새 전부터 열이 나고 목이 아프며 온몸이 쑤셔서 왔다. 이틀 전부터는 가슴과 등에 가렵지 않은 붉은 반점이 퍼졌다. 19일 전 여행지에서 처음 만난 남자와 콘돔 없이 성관계를 했고, 노출 전후 예방약은 먹지 않았다. 작년 검진에서 받은 HIV 검사는 음성이었다. 최근 새로 먹은 약은 없고 함께 여행한 친구들은 아프지 않다. 입안에 얕은 궤양이 두 개 있고 편도에 삼출물은 없다. 목과 겨드랑이에서 1 cm 크기의",
+   "text": "Infectious Disease Two Test Results That Disagree in a Barista in His Early Thirties with Fever and a Rash after a Trip sexual-exposure serology KMLE 2027 / Claude 32세 남자가 엿새 전부터 열이 나고 목이 아프며 온몸이 쑤셔서 왔다. 이틀 전부터는 가슴과 등에 가렵지 않은 붉은 반점이 퍼졌다. 19일 전 여행지에서 처음 만난 남자와 콘돔 없이 성관계를 했고, 노출 전후 예방약은 먹지 않았다. 작년 검진에서 받은 HIV 검사는 음성이었다. 최근 새로 먹은 약은 없고 함께 여행한 친구들은 아프지 않다. 입안에 얕은 궤양이 두 개 있고 편도에 삼출물은 없다. 목과 겨드랑이에서 1 cm 크기의 림프절이 여러 개 만져진다. 음부와 항문에 궤양은 없고 목은 부드럽다. 자료와 같은 검사 결과가 나왔다. 진단을 확정하기 위해 바로 할 검사는? A. HIV 웨스턴블롯 B. 매독 RPR 재검 C. EB바이러스 IgM D. HIV RNA 검사 E. CD4 T세포 수 선별검사는 p24 항원까지 찾아 양성이지만 항체 감별검사는 아직 음성이다. 항체가 생기기 전의 급성 HIV 감염이 의심되므로 HIV RNA를 검사한다."
+  },
+  {
+   "id": "kmle-2027-0007",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2027-01-01",
+   "hash": "10c6b0b7",
+   "topic": "Hematology",
+   "subtopic": "A Hernia Repair Put on Hold over One Blood Count in a Teacher in Her Mid-forties Who Never Bruises",
+   "tags": [
+    "platelet-count",
+    "preoperative"
+   ],
+   "source": "KMLE 2027 / Claude",
+   "confidence": "high",
+   "date": "2027-01-01",
+   "path": "content/kmle/2027/kmle-2027-0007.md",
+   "snippet": "45세 교사가 사타구니 탈장 수술을 앞두고 한 혈액검사에서 이상이 나와 수술이 미뤄졌다. 멍이 잘 들거나 코피가 난 적이 없고 월경량도 평소와 같다. 두 번의 분만과 사랑니 발치 때 피가 많이 나지 않았다. 1년 전 다른 병원 검진에서는 혈소판이 정상이라고 들었다. 최근 열이나 설사는 없었고 헤파린을 맞은 적도 없으며 먹는 약은 없다. 피부와 입안에 점상출혈이 없고 간과 비장은 만져지지 않는다. 의식과 신경 진찰은 정상이다. ",
+   "text": "Hematology A Hernia Repair Put on Hold over One Blood Count in a Teacher in Her Mid-forties Who Never Bruises platelet-count preoperative KMLE 2027 / Claude 45세 교사가 사타구니 탈장 수술을 앞두고 한 혈액검사에서 이상이 나와 수술이 미뤄졌다. 멍이 잘 들거나 코피가 난 적이 없고 월경량도 평소와 같다. 두 번의 분만과 사랑니 발치 때 피가 많이 나지 않았다. 1년 전 다른 병원 검진에서는 혈소판이 정상이라고 들었다. 최근 열이나 설사는 없었고 헤파린을 맞은 적도 없으며 먹는 약은 없다. 피부와 입안에 점상출혈이 없고 간과 비장은 만져지지 않는다. 의식과 신경 진찰은 정상이다. 혈액은 EDTA 채혈관에 담아 세 시간쯤 두었다가 자동분석기로 측정했다. 말초혈액 도말에서 적혈구 모양은 고르고 조각난 적혈구는 없으며, 도말 가장자리에 혈소판이 여러 개씩 뭉쳐 있다. 다음으로 할 검사는? A. 골수 흡인생검 B. 항혈소판항체검사 C. ADAMTS13 활성도 D. 항PF4항체검사 E. 구연산 채혈관 재검 출혈이 없고 도말에서 혈소판이 뭉쳐 있어 EDTA 때문에 낮게 측정된 가성혈소판감소증이 의심된다. 구연산 채혈관에 다시 뽑아 바로 센다."
+  },
+  {
+   "id": "kmle-2027-0006",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2027-01-01",
+   "hash": "7cc82ed1",
+   "topic": "Nephrology",
+   "subtopic": "Aching Ribs and Tired Legs in a Man in His Early Fifties on the Same Liver Pill for Eight Years",
+   "tags": [
+    "electrolyte",
+    "drug-toxicity"
+   ],
+   "source": "KMLE 2027 / Claude",
+   "confidence": "high",
+   "date": "2027-01-01",
+   "path": "content/kmle/2027/kmle-2027-0006.md",
+   "snippet": "53세 남자가 석 달 전부터 갈비뼈와 발등이 쑤시고 다리에 힘이 없어서 왔다. 만성 B형간염으로 8년째 테노포비르 디소프록실을 먹고 있고 바이러스는 검출되지 않는다. 당뇨병은 없으며 이뇨제나 진통제, 한약은 먹지 않는다. 설사나 구토도 없었다. 신장병이 있는 가족은 없다. 3년 전 크레아티닌은 0.9 mg/dL였다. 피부 긴장도는 정상이고 부종은 없으며 갈비뼈를 누르면 아프다. 두 다리의 몸쪽 근력이 조금 떨어져 있고 감각은 ",
+   "text": "Nephrology Aching Ribs and Tired Legs in a Man in His Early Fifties on the Same Liver Pill for Eight Years electrolyte drug-toxicity KMLE 2027 / Claude 53세 남자가 석 달 전부터 갈비뼈와 발등이 쑤시고 다리에 힘이 없어서 왔다. 만성 B형간염으로 8년째 테노포비르 디소프록실을 먹고 있고 바이러스는 검출되지 않는다. 당뇨병은 없으며 이뇨제나 진통제, 한약은 먹지 않는다. 설사나 구토도 없었다. 신장병이 있는 가족은 없다. 3년 전 크레아티닌은 0.9 mg/dL였다. 피부 긴장도는 정상이고 부종은 없으며 갈비뼈를 누르면 아프다. 두 다리의 몸쪽 근력이 조금 떨어져 있고 감각은 정상이다. 신장 초음파에서 크기는 정상이고 석회화나 돌은 없다. 검사 결과는 자료와 같다. 이 환자의 신장 이상으로 가장 가능성이 큰 것은? A. 원위세뇨관산증 B. 가족성 신성 당뇨 C. 제4형 세뇨관산증 D. 판코니증후군 E. 바터증후군 혈당이 정상인데 소변으로 포도당이 나오고 인, 칼륨, 중탄산이 함께 낮다. 테노포비르가 근위세뇨관을 손상시켜 생긴 판코니증후군이다."
+  },
+  {
+   "id": "kmle-2027-0005",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2027-01-01",
+   "hash": "067ccc31",
+   "topic": "Gastroenterology",
+   "subtopic": "Water around the Right Lung in a Man in His Late Fifties with a Scarred Liver and Slightly Tight Trousers",
+   "tags": [
+    "cirrhosis",
+    "pleural-fluid"
+   ],
+   "source": "KMLE 2027 / Claude",
+   "confidence": "high",
+   "date": "2027-01-01",
+   "path": "content/kmle/2027/kmle-2027-0005.md",
+   "snippet": "58세 남자가 3주 전부터 계단을 오를 때 숨이 차서 왔다. 알코올 간경변증으로 진단받고 2년째 술을 끊었으며 지금 먹는 약은 없다. 열과 기침, 가슴 통증은 없다. 바지 허리가 조금 끼지만 배가 아프지는 않다. 의식은 맑고 손떨림은 없다. 오른쪽 폐 아래에서 호흡음이 줄어 있고 배에는 이동탁음이 약하게 있다. 목정맥은 늘어나 있지 않다. 흉부 X선에서 오른쪽에 흉수가 중간 정도 차 있고 폐 실질은 깨끗하다. 심초음파에서 수축",
+   "text": "Gastroenterology Water around the Right Lung in a Man in His Late Fifties with a Scarred Liver and Slightly Tight Trousers cirrhosis pleural-fluid KMLE 2027 / Claude 58세 남자가 3주 전부터 계단을 오를 때 숨이 차서 왔다. 알코올 간경변증으로 진단받고 2년째 술을 끊었으며 지금 먹는 약은 없다. 열과 기침, 가슴 통증은 없다. 바지 허리가 조금 끼지만 배가 아프지는 않다. 의식은 맑고 손떨림은 없다. 오른쪽 폐 아래에서 호흡음이 줄어 있고 배에는 이동탁음이 약하게 있다. 목정맥은 늘어나 있지 않다. 흉부 X선에서 오른쪽에 흉수가 중간 정도 차 있고 폐 실질은 깨끗하다. 심초음파에서 수축과 이완 기능은 정상이다. 흉수 1 L를 뽑자 숨이 편해졌고, 뽑은 물은 맑은 노란색으로 배양에서 세균이 자라지 않았다. 다시 차는 것을 줄이기 위해 먼저 할 치료는? A. 흉관 삽입 배액 B. 흉막유착술 C. 염분 제한과 이뇨제 D. 세프트리악손 투여 E. 간내문맥전신단락술 간경변증 환자의 오른쪽 누출액 흉수로 심장 원인이 없어 간성 흉수다. 복수와 같은 원리로 생기므로 염분 제한과 이뇨제로 시작한다."
+  },
+  {
+   "id": "kmle-2027-0004",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2027-01-01",
+   "hash": "53e24760",
+   "topic": "Gastroenterology",
+   "subtopic": "A Virus Carried since Childhood Rechecked at Twenty-six Weeks in a First Pregnancy",
+   "tags": [
+    "hepatitis-b",
+    "pregnancy"
+   ],
+   "source": "KMLE 2027 / Claude",
+   "confidence": "high",
+   "date": "2027-01-01",
+   "path": "content/kmle/2027/kmle-2027-0004.md",
+   "snippet": "31세 여자가 첫 임신 26주에 산전 진찰을 받다가 간 상태를 상의하러 왔다. 초등학생 때부터 B형간염 바이러스를 가지고 있다고 들었으나 치료받은 적은 없다. 피로나 식욕부진은 없고 태동을 잘 느낀다. 가족 가운데 간경변증이나 간암 환자는 없다. 술을 마시지 않으며 엽산과 철분제 외에 먹는 약은 없다. 황달과 거미혈관종, 복수는 없고 비장은 만져지지 않는다. 임신 전 1년 동안 두 번 잰 ALT도 정상이었다. 복부 초음파에서 ",
+   "text": "Gastroenterology A Virus Carried since Childhood Rechecked at Twenty-six Weeks in a First Pregnancy hepatitis-b pregnancy KMLE 2027 / Claude 31세 여자가 첫 임신 26주에 산전 진찰을 받다가 간 상태를 상의하러 왔다. 초등학생 때부터 B형간염 바이러스를 가지고 있다고 들었으나 치료받은 적은 없다. 피로나 식욕부진은 없고 태동을 잘 느낀다. 가족 가운데 간경변증이나 간암 환자는 없다. 술을 마시지 않으며 엽산과 철분제 외에 먹는 약은 없다. 황달과 거미혈관종, 복수는 없고 비장은 만져지지 않는다. 임신 전 1년 동안 두 번 잰 ALT도 정상이었다. 복부 초음파에서 간 표면은 매끈하고 결절은 없다. 태아는 주수에 맞게 자라고 있다. 분만하면 곧바로 아기에게 줄 면역글로불린과 백신은 이미 준비하기로 했다. 이번 검사 결과는 자료와 같다. 임신부에게 다음으로 할 처치는? A. 테노포비르 투여 B. 엔테카비르 투여 C. 간기능과 HBV DNA 추적 D. 간조직검사 E. B형간염 면역글로불린 투여 HBeAg 음성이고 ALT가 계속 정상이며 HBV DNA가 2,000 IU/mL보다 낮다. 임신부 자신의 치료 기준과 수직감염 예방 투약 기준에 모두 미치지 않아 추적한다."
+  },
+  {
+   "id": "kmle-2027-0003",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2027-01-01",
+   "hash": "999ed89f",
+   "topic": "Gastroenterology",
+   "subtopic": "Two Days of Right Upper Belly Pain in a Man in His Early Eighties Who Breathes Oxygen at Home",
+   "tags": [
+    "gallbladder",
+    "surgical-risk"
+   ],
+   "source": "KMLE 2027 / Claude",
+   "confidence": "high",
+   "date": "2027-01-01",
+   "path": "content/kmle/2027/kmle-2027-0003.md",
+   "snippet": "82세 남자가 이틀 전부터 오른쪽 윗배가 계속 아프고 열이 나서 왔다. 만성폐쇄성폐질환으로 집에서 하루 종일 산소를 쓰며, 방 안에서 옷을 입을 때도 숨이 차다. 최근 폐기능검사에서 1초간 강제호기량은 예측치의 24%였다. 의식은 또렷하고 소변은 잘 나온다. 공막은 희고 오른쪽 윗배를 누르면 숨을 들이쉬다 멈춘다. 배 전체가 단단하거나 반발통이 있지는 않다. 초음파에서 담낭이 팽팽하게 커져 있고 벽은 8 mm이며 담낭목에 돌이",
+   "text": "Gastroenterology Two Days of Right Upper Belly Pain in a Man in His Early Eighties Who Breathes Oxygen at Home gallbladder surgical-risk KMLE 2027 / Claude 82세 남자가 이틀 전부터 오른쪽 윗배가 계속 아프고 열이 나서 왔다. 만성폐쇄성폐질환으로 집에서 하루 종일 산소를 쓰며, 방 안에서 옷을 입을 때도 숨이 차다. 최근 폐기능검사에서 1초간 강제호기량은 예측치의 24%였다. 의식은 또렷하고 소변은 잘 나온다. 공막은 희고 오른쪽 윗배를 누르면 숨을 들이쉬다 멈춘다. 배 전체가 단단하거나 반발통이 있지는 않다. 초음파에서 담낭이 팽팽하게 커져 있고 벽은 8 mm이며 담낭목에 돌이 박혀 있다. 온쓸개관 지름은 5 mm이고 돌은 보이지 않는다. 금식과 수액, 항생제 치료를 48시간 했으나 통증과 열이 그대로이다. 마취통증의학과는 전신마취를 견디기 어렵다고 판단했다. 다음으로 가장 적절한 치료는? A. 경피경간 담낭배액술 B. 복강경 담낭절제술 C. 내시경 역행담췌관조영술 D. 개복 담낭절제술 E. 경피경간 담관배액술 항생제에 반응하지 않는 급성 담낭염이지만 폐기능이 나빠 전신마취를 견디기 어렵다. 담관은 막히지 않았으므로 담낭을 배액한다."
+  },
+  {
+   "id": "kmle-2027-0002",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2027-01-01",
+   "hash": "51508ac2",
+   "topic": "Pulmonology",
+   "subtopic": "Pink Frothy Sputum an Hour after a Chest Tube in a Cook in His Late Twenties Who Waited Six Days",
+   "tags": [
+    "pleural-drainage",
+    "lung-edema"
+   ],
+   "source": "KMLE 2027 / Claude",
+   "confidence": "high",
+   "date": "2027-01-01",
+   "path": "content/kmle/2027/kmle-2027-0002.md",
+   "snippet": "28세 요리사가 엿새 전 갑자기 오른쪽 가슴이 아프고 숨이 찼으나 바빠서 참다가 응급실에 왔다. 흉부 X선에서 오른쪽 폐가 완전히 허탈되어 있어 가슴관을 넣고 음압을 걸었다. 공기가 빠르게 빠져나왔고 처음에는 숨쉬기가 편해졌다. 한 시간 뒤 심한 기침이 시작되면서 분홍색 거품 가래가 나오고 다시 숨이 찼다. 평소 건강했고 심장병이나 간질환은 없다. 목정맥은 늘어나 있지 않고 다리 부종도 없다. 오른쪽 폐 전체에서 거품소리가 들",
+   "text": "Pulmonology Pink Frothy Sputum an Hour after a Chest Tube in a Cook in His Late Twenties Who Waited Six Days pleural-drainage lung-edema KMLE 2027 / Claude 28세 요리사가 엿새 전 갑자기 오른쪽 가슴이 아프고 숨이 찼으나 바빠서 참다가 응급실에 왔다. 흉부 X선에서 오른쪽 폐가 완전히 허탈되어 있어 가슴관을 넣고 음압을 걸었다. 공기가 빠르게 빠져나왔고 처음에는 숨쉬기가 편해졌다. 한 시간 뒤 심한 기침이 시작되면서 분홍색 거품 가래가 나오고 다시 숨이 찼다. 평소 건강했고 심장병이나 간질환은 없다. 목정맥은 늘어나 있지 않고 다리 부종도 없다. 오른쪽 폐 전체에서 거품소리가 들리고 왼쪽 폐는 깨끗하다. 가슴관의 물기둥은 숨에 따라 잘 움직인다. 다시 찍은 X선에서 오른쪽 폐는 모두 펴졌고 오른쪽에만 폐포 음영이 새로 생겼다. 심초음파에서 좌심실 수축과 승모판은 정상이다. 폐에 물이 찬 주된 기전은? A. 좌심방압 상승 B. 혈장 교질삼투압 저하 C. 폐 림프관 배액 장애 D. 폐모세혈관 투과성 증가 E. 폐포 표면활성물질 축적 여러 날 허탈되었던 폐가 빠르게 펴지면 폐모세혈관이 손상되어 투과성이 높아진다. 펴진 쪽 폐에만 부종이 생겼고 심장 기능은 정상이다."
+  },
+  {
+   "id": "kmle-2027-0001",
+   "type": "kmle",
+   "unit": "",
+   "updated": "2027-01-01",
+   "hash": "9f4f6be6",
+   "topic": "Cardiology",
+   "subtopic": "Three Shocks and Still No Pulse in a Bus Driver in His Mid-fifties Who Fell at the Terminal",
+   "tags": [
+    "cardiac-arrest",
+    "antiarrhythmic"
+   ],
+   "source": "KMLE 2027 / Claude",
+   "confidence": "high",
+   "date": "2027-01-01",
+   "path": "content/kmle/2027/kmle-2027-0001.md",
+   "snippet": "55세 버스 기사가 터미널에서 가슴을 움켜쥐고 쓰러져 구급대가 가슴압박을 하며 응급실로 데려왔다. 목격한 동료가 바로 가슴압박을 시작했고 자동제세동기로 한 번, 구급차에서 한 번 제세동을 했다. 고혈압으로 암로디핀을 먹고 있으며 신장병이나 투석 경력은 없다. 한 달 전 건강검진 심전도에서 QT 간격은 정상이었다. 정맥로가 확보되어 에피네프린 1 mg을 2분 전에 주었다. 백밸브마스크로 양쪽 가슴이 고르게 올라온다. 감시기 리듬",
+   "text": "Cardiology Three Shocks and Still No Pulse in a Bus Driver in His Mid-fifties Who Fell at the Terminal cardiac-arrest antiarrhythmic KMLE 2027 / Claude 55세 버스 기사가 터미널에서 가슴을 움켜쥐고 쓰러져 구급대가 가슴압박을 하며 응급실로 데려왔다. 목격한 동료가 바로 가슴압박을 시작했고 자동제세동기로 한 번, 구급차에서 한 번 제세동을 했다. 고혈압으로 암로디핀을 먹고 있으며 신장병이나 투석 경력은 없다. 한 달 전 건강검진 심전도에서 QT 간격은 정상이었다. 정맥로가 확보되어 에피네프린 1 mg을 2분 전에 주었다. 백밸브마스크로 양쪽 가슴이 고르게 올라온다. 감시기 리듬이 그림과 같아 방금 세 번째 제세동을 하고 곧바로 가슴압박을 다시 시작했다. 맥박은 돌아오지 않았다. 혈액가스와 함께 잰 칼륨 결과가 나왔다. 가슴압박을 이어 가면서 지금 정맥으로 줄 약은? A. 아트로핀 B. 아미오다론 C. 황산마그네슘 D. 탄산수소나트륨 E. 칼슘글루콘산염 세 번 제세동하고 에피네프린을 주어도 심실세동이 이어지면 아미오다론 300 mg을 정맥으로 준다. QT 연장이나 고칼륨혈증의 단서가 없어 마그네슘과 칼슘은 맞지 않는다."
+  },
   {
    "id": "usmle-2026-0398",
    "type": "usmle",
