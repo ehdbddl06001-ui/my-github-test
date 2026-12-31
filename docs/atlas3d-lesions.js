@@ -1,7 +1,7 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/atlas/lesions.yaml + content/concepts · content/imaging  →  `python pipelines/export_atlas_lesions.py`로 재생성
 window.ATLAS3D_LESIONS = {
- "generated": "2026-12-31",
+ "generated": "2027-01-01",
  "categories": {
   "fracture": "골절",
   "dislocation": "탈구 · 아탈구",
@@ -3972,6 +3972,22 @@ window.ATLAS3D_LESIONS = {
     },
     {
      "kind": "imaging",
+     "src": "assets/imaging/imaging-2027-0007.png",
+     "modality": "XR_MSK",
+     "title": "류마티스·근골격 — 넘어져 어깨가 부러진 노인",
+     "findings": "위팔뼈 머리의 가쪽에서 큰결절 조각이 떨어진 골절선이 보이고 어깨 관절은 맞물려 있다. 거실에서 넘어지는 정도의 약한 힘에 부러졌으므로 취약 골절이다. T 값이 -2.5 보다 높아도 골감소증 환자에게 위팔뼈 몸쪽 취약 골절이 있으면 골다공증으로 진단하고 치료한다. 칼슘과 비타민 D, 콩팥 기능이 정상이고 삼키는 데 문제가 없으므로 알렌드론산을 시작한다.",
+     "look": [],
+     "answer": "알렌드론산",
+     "caption": "왼쪽 어깨 전후 방향 단순 X선, 크기 조정만 (figshare, CC BY 4.0 — 크롭·보정·표시 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
+     "conceptId": "",
+     "qid": "imaging-2027-0007",
+     "credit": "FracAtlas (figshare, CC BY 4.0)",
+     "license": "Creative Commons Attribution 4.0 International",
+     "url": "https://figshare.com/articles/dataset/The_dataset/22363012",
+     "auto": true
+    },
+    {
+     "kind": "imaging",
      "src": "assets/imaging/imaging-2026-1183.jpg",
      "modality": "CT",
      "title": "류마티스·근골격 — 아침에 허리가 뻣뻣한 건선 환자",
@@ -4000,22 +4016,6 @@ window.ATLAS3D_LESIONS = {
      "credit": "Dermatomyositis with positive anti‐TIF1 gamma antibodies in an adult female: A case report. Clin Case Rep. 2023 Nov 20;11(11):e8215. doi: 10.1002/ccr3.8215 (CC BY) — FIGURE 1",
      "license": "CC BY",
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10660285/",
-     "auto": true
-    },
-    {
-     "kind": "imaging",
-     "src": "assets/imaging/imaging-2026-1153.png",
-     "modality": "MG",
-     "title": "외과 — 선별 유방촬영에서 석회가 보인 여성",
-     "findings": "영상의 석회는 굵고 매끈하며 테두리가 희고 가운데가 비어 보인다. 중심이 투명한 석회는 지방괴사나 기름낭의 벽에 생기는 전형적인 양성 석회다. 가는 점이나 선 모양이 아니고 무리를 짓지도 않는다. 예전의 외상과도 맞는다. BI-RADS 2 이므로 추가 검사 없이 정기 선별검사로 돌아간다.",
-     "look": [],
-     "answer": "정기 선별검사",
-     "caption": "유방촬영 두미 방향 영상에서 한 부분만 잘라 확대한 사진 (TCIA, CC BY 3.0 — 크롭과 등비 축소만, 표시 없음) ※ 원 자료에 나이·성별·병력이 공개되어 있지 않아 발문의 나이·성별·임상 상황은 문항 구성을 위해 임의로 정했다 — 영상 소견은 원 자료 그대로",
-     "conceptId": "",
-     "qid": "imaging-2026-1153",
-     "credit": "CBIS-DDSM, The Cancer Imaging Archive (CC BY 3.0) · P_00041 LEFT CC",
-     "license": "Creative Commons Attribution 3.0 Unported",
-     "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.9590.100.1.2.272917492411709393015036949944104292812",
      "auto": true
     }
    ]
@@ -12184,6 +12184,22 @@ window.ATLAS3D_LESIONS = {
     },
     {
      "kind": "imaging",
+     "src": "assets/imaging/imaging-2027-0016.png",
+     "modality": "CT",
+     "title": "신장·비뇨 — 검진에서 발견된 콩팥 덩이",
+     "findings": "화면 왼쪽, 곧 환자의 오른쪽 콩팥 뒤쪽에 경계가 뚜렷한 둥근 덩이가 있다. 동맥기에 옆의 콩팥겉질은 밝은데 덩이는 고르게 어둡다. 언뜻 낭처럼 보이지만 조영 전 36 HU 에서 74 HU 로 올랐으므로 피가 도는 고형 종양이다. 약하고 고르게, 서서히 조영되는 고형 덩이는 유두 신세포암에 가장 맞는다. 이 영상의 종양은 수술 병리에서 유두 신세포암으로 확인되었다.",
+     "look": [],
+     "answer": "유두 신세포암",
+     "caption": "복부 조영증강 CT 동맥기 축상면 (The Cancer Imaging Archive, CC BY 3.0 — 크롭·보정 없음)",
+     "conceptId": "",
+     "qid": "imaging-2027-0016",
+     "credit": "The Cancer Imaging Archive (CC BY 3.0) · KiTS-00099",
+     "license": "Creative Commons Attribution 3.0 Unported",
+     "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.14519.5.2.1.6919.4624.163932162877173848807897575345",
+     "auto": true
+    },
+    {
+     "kind": "imaging",
      "src": "assets/imaging/imaging-2026-1192.png",
      "modality": "CT",
      "title": "신장·비뇨 — 얼굴에 잔 돌기가 많은 여성의 콩팥 덩이",
@@ -12212,22 +12228,6 @@ window.ATLAS3D_LESIONS = {
      "credit": "The Cancer Imaging Archive (CC BY 3.0) · KiTS-00044",
      "license": "Creative Commons Attribution 3.0 Unported",
      "url": "https://nbia.cancerimagingarchive.net/viewer/?series=1.3.6.1.4.1.14519.5.2.1.6919.4624.235716114809430900841746555570",
-     "auto": true
-    },
-    {
-     "kind": "imaging",
-     "src": "assets/imaging/imaging-2026-1110.png",
-     "modality": "CLINICAL_PHOTO",
-     "title": "신장·비뇨 — 다리 발진 한 달 뒤의 소변 이상",
-     "findings": "사진은 두 다리의 아래쪽으로 갈수록 빽빽한 자주색 솟은 반점(촉지 자반)이다. 혈소판이 정상이었고 복통과 관절염이 함께 있었으니 IgA 혈관염이다. 지금은 혈뇨에 콩팥증후군 범위의 단백뇨, 저알부민혈증, 고혈압, 크레아티닌 상승이 겹쳤다. 심한 콩팥염이므로 기다리지 않고 콩팥 생검으로 반월체 비율을 확인해 스테로이드 · 면역억제 치료를 정한다.",
-     "look": [],
-     "answer": "콩팥 생검",
-     "caption": "두 다리의 임상 사진 — 출판된 증례 그림 (PMC Open Access Subset, CC BY — 가장자리만 크롭, 보정 없음)",
-     "conceptId": "",
-     "qid": "imaging-2026-1110",
-     "credit": "Dexmethylphenidate-associated hemorrhagic bullous IgA vasculitis. JAAD Case Rep. 2026 Mar 13;71:239–40. doi: 10.1016/j.jdcr.2026.03.011 (CC BY) — Fig 1",
-     "license": "CC BY",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13136633/",
      "auto": true
     }
    ]
@@ -13168,6 +13168,14 @@ window.ATLAS3D_LESIONS = {
     "category": "lesion"
    }
   ],
+  "imaging-2027-0007": [
+   {
+    "id": "lesion.rheum.wrist-cppd-ra",
+    "scene": "o3d-hand",
+    "title": "손목 삼각섬유연골(TFCC) 석회화 · 류마티스 관절염 변형",
+    "category": "lesion"
+   }
+  ],
   "imaging-2026-1183": [
    {
     "id": "lesion.rheum.wrist-cppd-ra",
@@ -13181,20 +13189,6 @@ window.ATLAS3D_LESIONS = {
     "id": "lesion.rheum.wrist-cppd-ra",
     "scene": "o3d-hand",
     "title": "손목 삼각섬유연골(TFCC) 석회화 · 류마티스 관절염 변형",
-    "category": "lesion"
-   }
-  ],
-  "imaging-2026-1153": [
-   {
-    "id": "lesion.rheum.wrist-cppd-ra",
-    "scene": "o3d-hand",
-    "title": "손목 삼각섬유연골(TFCC) 석회화 · 류마티스 관절염 변형",
-    "category": "lesion"
-   },
-   {
-    "id": "lesion.gs.breast-lesions",
-    "scene": "hra-breast",
-    "title": "유방암 · 섬유샘종 · 관내유두종 · 미세석회 (US · MG · MRI)",
     "category": "lesion"
    }
   ],
@@ -13856,6 +13850,14 @@ window.ATLAS3D_LESIONS = {
     "category": "lesion"
    }
   ],
+  "imaging-2026-1153": [
+   {
+    "id": "lesion.gs.breast-lesions",
+    "scene": "hra-breast",
+    "title": "유방암 · 섬유샘종 · 관내유두종 · 미세석회 (US · MG · MRI)",
+    "category": "lesion"
+   }
+  ],
   "imaging-2026-1128": [
    {
     "id": "lesion.gs.breast-lesions",
@@ -13952,6 +13954,14 @@ window.ATLAS3D_LESIONS = {
     "category": "lesion"
    }
   ],
+  "imaging-2027-0016": [
+   {
+    "id": "lesion.uro.kidney-rcc-trauma",
+    "scene": "zanat-abdomen",
+    "title": "신세포암(RCC) 극별 · 신정맥/IVC 혈전 TNM 3D & 복부대동맥류",
+    "category": "lesion"
+   }
+  ],
   "imaging-2026-1192": [
    {
     "id": "lesion.uro.kidney-rcc-trauma",
@@ -13961,14 +13971,6 @@ window.ATLAS3D_LESIONS = {
    }
   ],
   "imaging-2026-1139": [
-   {
-    "id": "lesion.uro.kidney-rcc-trauma",
-    "scene": "zanat-abdomen",
-    "title": "신세포암(RCC) 극별 · 신정맥/IVC 혈전 TNM 3D & 복부대동맥류",
-    "category": "lesion"
-   }
-  ],
-  "imaging-2026-1110": [
    {
     "id": "lesion.uro.kidney-rcc-trauma",
     "scene": "zanat-abdomen",
