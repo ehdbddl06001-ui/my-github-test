@@ -302,7 +302,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 ["q/concepts-h-psy.js","b99c2352f4",15672],
 ["q/concepts-h-pulm.js","f2a6365f77",26564],
 ["q/concepts-h-rheum.js","35bf18d422",48491],
-["q/concepts-h-uro.js","cbd4eb25d7",8195]
+["q/concepts-h-uro.js","0958adcbcf",8195]
 ],"body":{
 "concepts/allergy_anaphylaxis":["q/concepts-b-allergy_anaphylaxis.js","b207545099",24255],
 "concepts/allergy_systemic-mastocytosis":["q/concepts-b-allergy_systemic-mastocytosis.js","fac02c1f0a",24068],
@@ -630,7 +630,7 @@ window.MEDKOS_LAZY_BUNDLES = {
 "concepts/rheum_scleroderma-renal-crisis":["q/concepts-b-rheum_scleroderma-renal-crisis.js","64c2487957",21979],
 "concepts/rheum_sjogren":["q/concepts-b-rheum_sjogren.js","edf506ec6d",20293],
 "concepts/rheum_sle":["q/concepts-b-rheum_sle.js","68ece7b2b6",36741],
-"concepts/uro_acute-bacterial-prostatitis":["q/concepts-b-uro_acute-bacterial-prostatitis.js","f897cc846c",25981],
+"concepts/uro_acute-bacterial-prostatitis":["q/concepts-b-uro_acute-bacterial-prostatitis.js","142123eea4",27907],
 "concepts/uro_bph-luts":["q/concepts-b-uro_bph-luts.js","05e230a494",22965],
 "concepts/uro_late-onset-hypogonadism":["q/concepts-b-uro_late-onset-hypogonadism.js","6924c43985",24630],
 "concepts/uro_testis-histology":["q/concepts-b-uro_testis-histology.js","7a6f5cb351",28257]
