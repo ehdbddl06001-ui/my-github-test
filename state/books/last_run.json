@@ -1,10 +1,9 @@
 {
- "started": "2026-12-30T11:06:34+09:00",
+ "started": "2026-12-31T10:54:43+09:00",
  "built": [
   "산부인과",
-  "소아청소년과",
-  "알레르기내과",
-  "면역학"
+  "약리학",
+  "비뇨의학과"
  ],
  "skipped": [
   "응급의학과",
@@ -15,6 +14,7 @@
   "내분비내과",
   "안과",
   "외과",
+  "소아청소년과",
   "정신건강의학과",
   "혈액종양내과",
   "류마티스내과",
@@ -26,21 +26,20 @@
   "신경과",
   "예방의학",
   "해부·조직·발생",
+  "알레르기내과",
   "생화학·유전",
+  "면역학",
   "미생물학",
   "이비인후과",
-  "병리학",
-  "약리학",
-  "비뇨의학과"
+  "병리학"
  ],
  "failed": {},
  "retry": [],
  "previews": [],
  "validation": {
   "산부인과": [],
-  "소아청소년과": [],
-  "알레르기내과": [],
-  "면역학": []
+  "약리학": [],
+  "비뇨의학과": []
  },
  "notes": {
   "산부인과": [
@@ -49,9 +48,8 @@
    "배치 탐색 뒤에도 남은 빈 공간: 21쪽 왼쪽 단 아래가 비어 있다(빈 공간 37%)",
    "배치 탐색 뒤에도 남은 빈 공간: 21쪽 오른쪽 단 아래가 비어 있다(빈 공간 34%)"
   ],
-  "소아청소년과": [],
-  "알레르기내과": [],
-  "면역학": []
+  "약리학": [],
+  "비뇨의학과": []
  },
  "concept_errors": [
   "content/concepts/allergy/cn.allergy.anaphylaxis.im-epinephrine-first.md: [WARN] 도식 설명: diagram_notes 7줄 > 4 — 도식만으로 전달되지 않는 조건 · 예외만 남기고 기준 목록 · 수치는 표(tables) · criteria 로 옮긴다",
@@ -530,9 +528,8 @@
  ],
  "renders": {
   "산부인과": 1,
-  "소아청소년과": 1,
-  "알레르기내과": 1,
-  "면역학": 1
+  "약리학": 1,
+  "비뇨의학과": 1
  },
  "layout_trials": {
   "산부인과": {
@@ -618,56 +615,28 @@
     "u-cn-obgyn-cervix-transformation-zone-squamous-metaplasia#col": false
    }
   },
-  "소아청소년과": {
+  "비뇨의학과": {
    "mode": "measure",
-   "tried": 198,
+   "tried": 45,
    "renders": 1,
    "diagram_after_section": {
-    "u-cn-peds-pertussis-infant-macrolide-choice": 12,
-    "u-cn-peds-pertussis-infant-macrolide-choice#shrink": 1.0,
-    "u-cn-peds-pertussis-infant-macrolide-choice#pad": 0,
-    "u-cn-peds-pertussis-infant-macrolide-choice#col": false,
-    "u-cn-peds-croup-severity-based-treatment": 18,
-    "u-cn-peds-croup-severity-based-treatment#shrink": 1.0,
-    "u-cn-peds-croup-severity-based-treatment#pad": 0,
-    "u-cn-peds-croup-severity-based-treatment#col": false,
-    "u-cn-peds-rheumatic-fever-secondary-prophylaxis": 16,
-    "u-cn-peds-rheumatic-fever-secondary-prophylaxis#shrink": 1.0,
-    "u-cn-peds-rheumatic-fever-secondary-prophylaxis#pad": 0,
-    "u-cn-peds-rheumatic-fever-secondary-prophylaxis#col": false,
-    "u-cn-peds-rheumatic-fever-acute-eradication": 19,
-    "u-cn-peds-rheumatic-fever-acute-eradication#shrink": 1.0,
-    "u-cn-peds-rheumatic-fever-acute-eradication#pad": 0,
-    "u-cn-peds-rheumatic-fever-acute-eradication#col": false,
-    "u-cn-peds-pyloric-stenosis-preop-resuscitation#fig:f1": 10,
-    "u-cn-peds-pyloric-stenosis-preop-resuscitation": 13,
-    "u-cn-peds-pyloric-stenosis-preop-resuscitation#shrink": 1.0,
-    "u-cn-peds-pyloric-stenosis-preop-resuscitation#pad": 0,
-    "u-cn-peds-pyloric-stenosis-preop-resuscitation#col": true,
-    "u-cn-peds-stec-hus-supportive-no-antibiotics": 14,
-    "u-cn-peds-stec-hus-supportive-no-antibiotics#shrink": 0.76,
-    "u-cn-peds-stec-hus-supportive-no-antibiotics#pad": 0,
-    "u-cn-peds-stec-hus-supportive-no-antibiotics#col": false
-   }
-  },
-  "알레르기내과": {
-   "mode": "measure",
-   "tried": 59,
-   "renders": 1,
-   "diagram_after_section": {
-    "u-cn-immuno-terminal-complement-deficiency-recurrent-neisseria-ch50-ah50": 18,
-    "u-cn-immuno-terminal-complement-deficiency-recurrent-neisseria-ch50-ah50#shrink": 1.0,
-    "u-cn-immuno-terminal-complement-deficiency-recurrent-neisseria-ch50-ah50#pad": 0,
-    "u-cn-immuno-terminal-complement-deficiency-recurrent-neisseria-ch50-ah50#col": false,
-    "u-cn-allergy-anaphylaxis-im-epinephrine-first": 7,
-    "u-cn-allergy-anaphylaxis-im-epinephrine-first#shrink": 1.0,
-    "u-cn-allergy-anaphylaxis-im-epinephrine-first#pad": 0,
-    "u-cn-allergy-anaphylaxis-im-epinephrine-first#col": false
+    "u-cn-uro-testis-histology-leydig-lh-target": 14,
+    "u-cn-uro-testis-histology-leydig-lh-target#shrink": 1.0,
+    "u-cn-uro-testis-histology-leydig-lh-target#pad": 0,
+    "u-cn-uro-testis-histology-leydig-lh-target#col": false,
+    "u-cn-uro-late-onset-hypogonadism-testosterone-replacement-decision": 13,
+    "u-cn-uro-late-onset-hypogonadism-testosterone-replacement-decision#shrink": 1.0,
+    "u-cn-uro-late-onset-hypogonadism-testosterone-replacement-decision#pad": 0,
+    "u-cn-uro-late-onset-hypogonadism-testosterone-replacement-decision#col": true,
+    "u-cn-uro-bph-luts-drug-choice": 11,
+    "u-cn-uro-bph-luts-drug-choice#shrink": 1.0,
+    "u-cn-uro-bph-luts-drug-choice#pad": 14,
+    "u-cn-uro-bph-luts-drug-choice#col": false
    }
   }
  },
  "result": "ok",
- "finished": "2026-12-30T11:08:08+09:00",
+ "finished": "2026-12-31T10:56:41+09:00",
  "upload": {
   "result": "ok",
   "items": {
@@ -676,41 +645,33 @@
     "status": "uploaded",
     "id": "1ZcYVITkpTWEk8WTWSawn_IS-QxbuiTfL",
     "kept_id": true,
-    "md5": "fcc9224597701c3f3161b426af7dc201",
-    "archive": "MedKOS_학습서_산부인과_v37_2026-12-30.pdf"
+    "md5": "619abfdc9d4bbdc7cff07c5de1c74e0c",
+    "archive": "MedKOS_학습서_산부인과_v38_2026-12-31.pdf"
    },
-   "소아청소년과": {
-    "file": "MedKOS_학습서_소아청소년과.pdf",
+   "약리학": {
+    "file": "MedKOS_학습서_약리학.pdf",
     "status": "uploaded",
-    "id": "1LS7tpD1YghoS8oXL3bHjGwtp0umENFev",
+    "id": "1008BrKTmm_gZRRBxNP7FHHlrhUNSmMDL",
     "kept_id": true,
-    "md5": "062d8df80cdf68a35716d59977a53129",
-    "archive": "MedKOS_학습서_소아청소년과_v29_2026-12-30.pdf"
+    "md5": "7c13e359e261e0f9ca9077c0fb2a6ac6",
+    "archive": "MedKOS_학습서_약리학_v11_2026-12-31.pdf"
    },
-   "알레르기내과": {
-    "file": "MedKOS_학습서_알레르기내과.pdf",
+   "비뇨의학과": {
+    "file": "MedKOS_학습서_비뇨의학과.pdf",
     "status": "uploaded",
-    "id": "1iNT7oXGCPWBnpCWxRfhtXCdmfnRd9AoS",
+    "id": "1RV2zyMBw8OO3rtrSfsIgW0Fm1Whmiu6T",
     "kept_id": true,
-    "md5": "d47b8efc66beef18e9f102e02052092e",
-    "archive": "MedKOS_학습서_알레르기내과_v10_2026-12-30.pdf"
-   },
-   "면역학": {
-    "file": "MedKOS_학습서_면역학.pdf",
-    "status": "uploaded",
-    "id": "1fFsJayj3QxSPssQrhkiypsxhhkaaDLua",
-    "kept_id": true,
-    "md5": "7c7125da441b10f991965bf426f98b4c",
-    "archive": "MedKOS_학습서_면역학_v8_2026-12-30.pdf"
+    "md5": "5b8694a8adb4d29a2badbe60e03ecceb",
+    "archive": "MedKOS_학습서_비뇨의학과_v12_2026-12-31.pdf"
    },
    "__index__": {
     "file": "MedKOS_학습서_전체목차.pdf",
     "status": "uploaded",
     "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
     "kept_id": true,
-    "md5": "98da3b45439b4fc0107c4a09183d8ba1"
+    "md5": "35ced8c55f3a9edcfb6e128a3a13f3a3"
    }
   },
-  "at": "2026-12-30T11:08:08+09:00"
+  "at": "2026-12-31T10:56:41+09:00"
  }
 }
