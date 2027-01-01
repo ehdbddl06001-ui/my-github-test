@@ -5,12 +5,12 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5460,
+  "total": 5461,
   "byType": {
+   "concept": 341,
    "paper": 1148,
    "kmle": 2256,
    "imaging": 1225,
-   "concept": 340,
    "usmle": 384,
    "reasoning": 5,
    "structbio": 11,
@@ -75,8 +75,8 @@ window.MEDKOS_INDEX = {
    "Obstetrics and Gynecology": 8,
    "Allergy": 7,
    "Medical Signal AI": 5,
+   "Otorhinolaryngology": 5,
    "Medical AI Lab": 4,
-   "Otorhinolaryngology": 4,
    "Urology": 4,
    "Anatomy": 3,
    "Oncology": 3,
@@ -92,13 +92,29 @@ window.MEDKOS_INDEX = {
    "Medical Imaging Uncertainty": 1
   },
   "byConfidence": {
-   "medium": 1664,
+   "medium": 1665,
    "high": 3792,
    "low": 4
   },
   "tagCount": 5961
  },
  "docs": [
+  {
+   "id": "cn.ent.smell-taste-loss.cause-by-onset-nasal-exam",
+   "type": "concept",
+   "unit": "",
+   "updated": "2027-01-02",
+   "hash": "14a2531e",
+   "topic": "Otorhinolaryngology",
+   "subtopic": "냄새·맛 소실 — 발병 양상과 콧속으로 원인 찾기",
+   "tags": [],
+   "source": "",
+   "confidence": "medium",
+   "date": "2027-01-02",
+   "path": "content/concepts/otorhinolaryngology/cn.ent.smell-taste-loss.cause-by-onset-nasal-exam.md",
+   "snippet": "기전 — 풍미는 코가, 기본 맛은 혀가 냄새 분자는 코 천장의 후각상피에 닿고, 수용체 세포의 축삭이 체판을 지나 후각망울에서 연접한다 [[harrison 22: 35장 p.237]]. 그래서 고장 나는 자리는 셋이다. 닿지 못함(전달 장애) : 폴립 · 종괴 · 유착이 공기 흐름을 막는다. 막힘이 없을 때도 들이쉰 공기의 5분의 1 미만만 후각 틈새를 지난다 [[harrison 22: 35장 p.242–243]]. 받지 못함",
+   "text": "Otorhinolaryngology 냄새·맛 소실 — 발병 양상과 콧속으로 원인 찾기 후각소실·후각저하(anosmia·hyposmia)와 미각이상(dysgeusia) 기전 — 풍미는 코가, 기본 맛은 혀가 냄새 분자는 코 천장의 후각상피에 닿고, 수용체 세포의 축삭이 체판을 지나 후각망울에서 연접한다 [[harrison 22: 35장 p.237]]. 그래서 고장 나는 자리는 셋이다. 닿지 못함(전달 장애) : 폴립 · 종괴 · 유착이 공기 흐름을 막는다. 막힘이 없을 때도 들이쉰 공기의 5분의 1 미만만 후각 틈새를 지난다 [[harrison 22: 35장 p.242–243]]. 받지 못함 : 바이러스가 후각상피를 손상해 호흡상피로 바뀐다 [[harrison 22: 35장 p.240]]. 전하지 못함 : 외상이 체판을 지나는 신경섬유를 끊거나 [[harrison 22: 35장 p.240]], 파킨슨병처럼 후각망울이 일찍 손상된다 [[harrison 22: 35장 p.241]]. 미각은 7 · 9 · 10번 뇌신경이 고립로핵으로 나른다 [[harrison 22: 35장 p.239]]. 길이 여럿이고 미뢰가 재생하므로 말초 손상 하나로 입 전체의 맛이 사라지는 일은 드물다 [[harrison 22: 35장 p.242]]. 가르는 소견 — 언제부터, 콧속은, 다른 신경은 오래가는 후각소실의 흔한 원인은 노화를 빼면 심한 상기도 감염, 머리 외상, 만성 비부비동염 순이다 [[harrison 22: 35장 p.240]]. 갑자기 면 외상 · 감염 · 허혈 · 정신과적 원인, 서서히 면 진행하는 폐쇄성 병변, 오르내리면 염증을 시사한다 [[harrison 22: 35장 p.242]]. 시력 · 시야 · 시신경유두를 꼭 본다. 두개내압 상승에 압박성 시신경병증이 겹친 것이 포스터케네디 증후군(Foster Kennedy syndrome)이고, 후각고랑 수막종이 대표 원인이다 [[harrison 22: 35장 p.242]]. 후각 저하는 파킨슨병 진단보다 여러 해 앞설 수 있다. 진행성 핵상마비에서는 거의 없거나 가볍다 [[harrison 22: 35장 p.241]]. 스스로 말하는 증상은 믿을 만하지 않아 정량 검사를 권한다. 40문항 냄새 식별검사(UPSIT)가 가장 널리 쓰이고, 강제선택 검사는 꾀병도 가려낸다 [[harrison 22: 35장 p.242–243]]. 선택 — 원인을 고칠 수 있는가 전달 장애 는 약물이나 수술로 좋아지는 일이 많다. 전신 글루코코르티코이드는 대개 단기 호전을 주지만 평균적으로 정상까지 돌려놓지는 못한다 [[harrison 22: 35장 p.241]] [[harrison 22: 35장 p.243]]. 부비동 내시경 수술은 수술 전 후각 장애가 심했던 환자에서 호전이 더 크고 오래갔다 [[harrison 22: 35장 p.243]]. 신경 손상 에는 치료가 제한적이다. 냄새를 몇 주~몇 달 되풀이해 맡는 후각 훈련이 도움이 될 수 있으나, 자연 회복을 넘는 효과인지는 확실하지 않다 [[harrison 22: 35장 p.243]]. 약물성 미각이상 이면 의심 약을 바꾼다. 다만 짧게 끊어서는 돌아오지 않는 경우가 많다 [[harrison 22: 35장 p.243]]. 항암제 · 항류마티스약 · 항생제 · 혈압약이 흔하고, 테르비나핀은 최대 3년까지 간 보고가 있다 [[harrison 22: 35장 p.242]]. 권고와 예외 냄새를 못 맡으면 가스 누출을 알아차리지 못한다. 가스 중독 사고로 숨지는 노인이 유독 많은 까닭의 하나다 [[harrison 22: 35장 p.240]]. 맛을 보충하려고 소금 · 설탕을 지나치게 넣지 않게 하고, 금연을 되풀이해 권한다 [[harrison 22: 35장 p.244]]. 시험 쟁점 — 충돌·맥락·새 근거 해당 없음(대조: 해리슨 35장 p.237~244)"
+  },
   {
    "id": "paper-2027-0003",
    "type": "paper",
