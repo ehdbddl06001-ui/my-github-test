@@ -1,15 +1,15 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2027-01-01",
+ "generated": "2027-01-02",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5457,
+  "total": 5460,
   "byType": {
    "paper": 1148,
    "kmle": 2256,
-   "imaging": 1222,
+   "imaging": 1225,
    "concept": 340,
    "usmle": 384,
    "reasoning": 5,
@@ -23,7 +23,7 @@ window.MEDKOS_INDEX = {
    "Nephrology": 313,
    "Infectious Disease": 285,
    "Pediatrics": 283,
-   "순환기": 257,
+   "순환기": 260,
    "Obstetrics & Gynecology": 207,
    "Neurology": 182,
    "Psychiatry": 180,
@@ -93,7 +93,7 @@ window.MEDKOS_INDEX = {
   },
   "byConfidence": {
    "medium": 1664,
-   "high": 3789,
+   "high": 3792,
    "low": 4
   },
   "tagCount": 5961
@@ -459,6 +459,69 @@ window.MEDKOS_INDEX = {
    "path": "content/kmle/2027/kmle-2027-0001.md",
    "snippet": "55세 버스 기사가 터미널에서 가슴을 움켜쥐고 쓰러져 구급대가 가슴압박을 하며 응급실로 데려왔다. 목격한 동료가 바로 가슴압박을 시작했고 자동제세동기로 한 번, 구급차에서 한 번 제세동을 했다. 고혈압으로 암로디핀을 먹고 있으며 신장병이나 투석 경력은 없다. 한 달 전 건강검진 심전도에서 QT 간격은 정상이었다. 정맥로가 확보되어 에피네프린 1 mg을 2분 전에 주었다. 백밸브마스크로 양쪽 가슴이 고르게 올라온다. 감시기 리듬",
    "text": "Cardiology Three Shocks and Still No Pulse in a Bus Driver in His Mid-fifties Who Fell at the Terminal cardiac-arrest antiarrhythmic KMLE 2027 / Claude 55세 버스 기사가 터미널에서 가슴을 움켜쥐고 쓰러져 구급대가 가슴압박을 하며 응급실로 데려왔다. 목격한 동료가 바로 가슴압박을 시작했고 자동제세동기로 한 번, 구급차에서 한 번 제세동을 했다. 고혈압으로 암로디핀을 먹고 있으며 신장병이나 투석 경력은 없다. 한 달 전 건강검진 심전도에서 QT 간격은 정상이었다. 정맥로가 확보되어 에피네프린 1 mg을 2분 전에 주었다. 백밸브마스크로 양쪽 가슴이 고르게 올라온다. 감시기 리듬이 그림과 같아 방금 세 번째 제세동을 하고 곧바로 가슴압박을 다시 시작했다. 맥박은 돌아오지 않았다. 혈액가스와 함께 잰 칼륨 결과가 나왔다. 가슴압박을 이어 가면서 지금 정맥으로 줄 약은? A. 아트로핀 B. 아미오다론 C. 황산마그네슘 D. 탄산수소나트륨 E. 칼슘글루콘산염 세 번 제세동하고 에피네프린을 주어도 심실세동이 이어지면 아미오다론 300 mg을 정맥으로 준다. QT 연장이나 고칼륨혈증의 단서가 없어 마그네슘과 칼슘은 맞지 않는다."
+  },
+  {
+   "id": "imaging-2027-0022",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2027-01-01",
+   "hash": "406cd226",
+   "topic": "순환기",
+   "subtopic": "ECG reading — irregular pulse in an older man",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20270101T201516Z_일일심전도_2027-01-02_3units_3q_bb49167d",
+   "confidence": "high",
+   "date": "2027-01-01",
+   "path": "content/imaging/2027/imaging-2027-0022.md",
+   "snippet": "An 86 year old man comes to the physician because his home blood pressure monitor has displayed an irregular heartbeat symbol for 2 weeks. He feels well and has had no palpitations, chest pain, dyspnea, or syncope. He has hypertension treat",
+   "text": "순환기 ECG reading — irregular pulse in an older man opendata usmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20270101T201516Z_일일심전도_2027-01-02_3units_3q_bb49167d An 86 year old man comes to the physician because his home blood pressure monitor has displayed an irregular heartbeat symbol for 2 weeks. He feels well and has had no palpitations, chest pain, dyspnea, or syncope. He has hypertension treated with amlodipine. He has never had a myocardial infarction or stroke. He drinks one cup of coffee daily and no alcohol. Temperature is 36.6°C (97.9°F), blood pressure is 138/76 mm Hg, pulse is 88/min and irregular, and respirations are 14/min. The lungs are clear, and no murmur is heard. Serum potassium is 4.2 mEq/L, and thyroid stimulating hormone is 1.8 mIU/L. An echocardiogram shows normal wall motion. A 12 lead ECG is shown. Which of the following is the most likely interpretation? A. Left bundle branch block with premature ventricular complexes B. Prior inferior infarction with Mobitz type I block C. Left anterior fascicular block with premature atrial complexes D. Left anterior fascicular block with atrial fibrillation E. Left posterior fascicular block with premature atrial complexes"
+  },
+  {
+   "id": "imaging-2027-0021",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2027-01-01",
+   "hash": "36f19da9",
+   "topic": "순환기",
+   "subtopic": "심전도와 처치 — 몇 주 전부터 어지러운 여성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20270101T201516Z_일일심전도_2027-01-02_3units_3q_bb49167d",
+   "confidence": "high",
+   "date": "2027-01-01",
+   "path": "content/imaging/2027/imaging-2027-0021.md",
+   "snippet": "64세 여자가 3주 전부터 쉽게 지치고 일어설 때 어지러워 왔다. 계단을 오르면 전보다 숨이 차다. 실신과 가슴 통증은 없다. 고혈압으로 2년째 로사르탄을 먹고 있고 용량은 그대로다. 5주 전 녹내장 진단을 받고 티몰롤 점안액을 두 눈에 하루 두 번 넣는다. 작년 검진에서 맥박은 74회/분이었다. 체온 36.5 ℃, 혈압 116/70 mmHg, 맥박 50회/분, 호흡 14회/분, 산소포화도 98 % 이다. 의식은 또렷하고 손발",
+   "text": "순환기 심전도와 처치 — 몇 주 전부터 어지러운 여성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20270101T201516Z_일일심전도_2027-01-02_3units_3q_bb49167d 64세 여자가 3주 전부터 쉽게 지치고 일어설 때 어지러워 왔다. 계단을 오르면 전보다 숨이 차다. 실신과 가슴 통증은 없다. 고혈압으로 2년째 로사르탄을 먹고 있고 용량은 그대로다. 5주 전 녹내장 진단을 받고 티몰롤 점안액을 두 눈에 하루 두 번 넣는다. 작년 검진에서 맥박은 74회/분이었다. 체온 36.5 ℃, 혈압 116/70 mmHg, 맥박 50회/분, 호흡 14회/분, 산소포화도 98 % 이다. 의식은 또렷하고 손발은 따뜻하다. 폐음은 깨끗하고 심잡음과 다리 부종은 없다. 칼륨 4.3 mEq/L, 크레아티닌 0.8 mg/dL, 갑상선자극호르몬 2.1 mIU/L 이다. 12유도 심전도는 그림과 같다. 가장 적절한 처치는? A. 경과 관찰 B. 점안제 변경 C. 영구 심박동기 삽입 D. 아트로핀 정맥 주사 E. 24시간 홀터 감시"
+  },
+  {
+   "id": "imaging-2027-0020",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2027-01-01",
+   "hash": "6183e31d",
+   "topic": "순환기",
+   "subtopic": "심전도 판독 — 흡입 치료 뒤 두근거리는 남성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20270101T201516Z_일일심전도_2027-01-02_3units_3q_bb49167d",
+   "confidence": "high",
+   "date": "2027-01-01",
+   "path": "content/imaging/2027/imaging-2027-0020.md",
+   "snippet": "64세 남자가 두 시간 전부터 가슴이 빨리 뛰고 한 번씩 덜컥한다며 응급실에 왔다. 천식이 있어 어제부터 숨이 차고 쌕쌕거려 살부타몰 흡입제를 한 시간 간격으로 썼다. 가슴 통증과 실신은 없다. 심장병을 앓은 적이 없고 담배를 피우지 않는다. 체온 36.8 ℃, 혈압 134/80 mmHg, 맥박 138회/분, 호흡 24회/분, 산소포화도 95 % 이다. 양쪽 폐에서 날숨 때 쌕쌕거림이 들리고 심잡음은 없다. 목정맥은 늘어나지 ",
+   "text": "순환기 심전도 판독 — 흡입 치료 뒤 두근거리는 남성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20270101T201516Z_일일심전도_2027-01-02_3units_3q_bb49167d 64세 남자가 두 시간 전부터 가슴이 빨리 뛰고 한 번씩 덜컥한다며 응급실에 왔다. 천식이 있어 어제부터 숨이 차고 쌕쌕거려 살부타몰 흡입제를 한 시간 간격으로 썼다. 가슴 통증과 실신은 없다. 심장병을 앓은 적이 없고 담배를 피우지 않는다. 체온 36.8 ℃, 혈압 134/80 mmHg, 맥박 138회/분, 호흡 24회/분, 산소포화도 95 % 이다. 양쪽 폐에서 날숨 때 쌕쌕거림이 들리고 심잡음은 없다. 목정맥은 늘어나지 않았다. 칼륨 3.6 mEq/L, 고감도 트로포닌 I 는 정상이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 동빈맥과 심실조기수축 B. 심방조동과 심실조기수축 C. 동빈맥과 심방조기수축 D. 심방세동과 변행전도 E. 동빈맥과 비지속 심실빈맥"
   },
   {
    "id": "imaging-2027-0019",
