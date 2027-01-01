@@ -5,13 +5,13 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5454,
+  "total": 5457,
   "byType": {
+   "paper": 1148,
    "kmle": 2256,
    "imaging": 1222,
    "concept": 340,
    "usmle": 384,
-   "paper": 1145,
    "reasoning": 5,
    "structbio": 11,
    "ailab": 66,
@@ -19,7 +19,7 @@ window.MEDKOS_INDEX = {
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 423,
+   "Cardiology": 424,
    "Nephrology": 313,
    "Infectious Disease": 285,
    "Pediatrics": 283,
@@ -31,8 +31,8 @@ window.MEDKOS_INDEX = {
    "Rheumatology": 161,
    "Endocrinology": 154,
    "General Surgery": 153,
+   "Surgery": 153,
    "Pulmonology": 152,
-   "Surgery": 152,
    "Gastroenterology": 151,
    "Hematology-Oncology": 150,
    "Orthopedics": 145,
@@ -62,8 +62,8 @@ window.MEDKOS_INDEX = {
    "Immunology": 32,
    "Internal Medicine": 28,
    "예방의학·역학": 28,
+   "Structural Biology": 27,
    "안과": 27,
-   "Structural Biology": 26,
    "이비인후과": 26,
    "Medical Law": 25,
    "Preventive Medicine": 25,
@@ -92,13 +92,70 @@ window.MEDKOS_INDEX = {
    "Medical Imaging Uncertainty": 1
   },
   "byConfidence": {
+   "medium": 1664,
    "high": 3789,
-   "medium": 1661,
    "low": 4
   },
   "tagCount": 5961
  },
  "docs": [
+  {
+   "id": "paper-2027-0003",
+   "type": "paper",
+   "unit": "",
+   "updated": "2027-01-01",
+   "hash": "55c794ca",
+   "topic": "Structural Biology",
+   "subtopic": "The autonomous EV foundry: integrating generative AI, physics-informed neural networks, and microphysiological systems for de novo extracellular vesicle design",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Frontiers in pharmacology",
+   "confidence": "medium",
+   "date": "2027-01-01",
+   "path": "content/papers/2027/2027-01-01_paper-2027-0003_the_autonomous_ev_foundry_integrating_generative_ai_physics_.md",
+   "snippet": "Title The autonomous EV foundry: integrating generative AI, physics informed neural networks, and microphysiological systems for de novo extracellular vesicle design Authors Lin Zebin, Li Tingting, Ding Meihui, Zhu Jingyi, Zhao Nan Journal ",
+   "text": "Structural Biology The autonomous EV foundry: integrating generative AI, physics-informed neural networks, and microphysiological systems for de novo extracellular vesicle design scraped pubmed PubMed / Frontiers in pharmacology Title The autonomous EV foundry: integrating generative AI, physics informed neural networks, and microphysiological systems for de novo extracellular vesicle design Authors Lin Zebin, Li Tingting, Ding Meihui, Zhu Jingyi, Zhao Nan Journal / DOI Frontiers in pharmacology · DOI: 10.3389/fphar.2026.1989414 · PMID: 43260083 https://pubmed.ncbi.nlm.nih.gov/43260083/ Abstract Extracellular vesicles (EVs) hold transformative potential as next generation, cell free nanotherapeutics; however, their clinical translation is bottlenecked by fragmented, trial and error paradigms of surface engineering and cargo loading. Although generative artificial intelligence (AI) has introduced in silico prescriptive design to nanomedicine, static computational models fail to capture the dynamic biophysics, anisotropic lipid environments, and polyanionic milieus of the highly curved EV lipid bilayer. We critically examine the reliance on isolated predictive algorithms and propose the \"Autonomous EV Foundry\" a closed loop, data driven framework coupling generative AI with high throughput validation via microphysiological systems (MPS). We distinguish structure predictors (e.g., AlphaFold 3, RoseTTAFold All Atom), which we position as in silico evaluators of candidate designs, from generative engines (e.g., RFdiffusion, Chroma), and specify how physics informed neural networks (PINNs) and coarse grained molecular dynamics would have to be coupled through a composite training objective before they can inform EV membrane and cargo loading design. Because MPS readouts are sparse, noisy, and non differentiable, the proposed feedback loop operates through differentiable surrogate models, Bayesian optimization, and uncertainty quantification rather than direct gradient backpropagation. To make this architecture falsifiable rather than promissory, we pre register, for each module, a testable hypothesis, a benchmark data source, and quantitative success and failure criteria, including explicit kill criteria. We further delineate the assumptions and evidence gaps most notably the absence of any validation that MPS data predict systemic human pharmacokinetics of EVs that must be resolved before deployment at scale. The framework thus constitutes a pre registered evaluation protocol for closed loop EV engineering, not a claim of demonstrated capability. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2027-0002",
+   "type": "paper",
+   "unit": "",
+   "updated": "2027-01-01",
+   "hash": "7dcee2d4",
+   "topic": "Surgery",
+   "subtopic": "Real-time ultrasound-guided dynamic pressure-controlled lung recruitment in gynecological laparoscopic surgery: A randomized controlled trial protocol",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / PloS one",
+   "confidence": "medium",
+   "date": "2027-01-01",
+   "path": "content/papers/2027/2027-01-01_paper-2027-0002_real_time_ultrasound_guided_dynamic_pressure_controlled_lung.md",
+   "snippet": "Title Real time ultrasound guided dynamic pressure controlled lung recruitment in gynecological laparoscopic surgery: A randomized controlled trial protocol Authors Yu Qiande, Ma Jiangyu Journal / DOI PloS one · DOI: 10.1371/journal.pone.03",
+   "text": "Surgery Real-time ultrasound-guided dynamic pressure-controlled lung recruitment in gynecological laparoscopic surgery: A randomized controlled trial protocol scraped pubmed PubMed / PloS one Title Real time ultrasound guided dynamic pressure controlled lung recruitment in gynecological laparoscopic surgery: A randomized controlled trial protocol Authors Yu Qiande, Ma Jiangyu Journal / DOI PloS one · DOI: 10.1371/journal.pone.0365067 · PMID: 43262543 https://pubmed.ncbi.nlm.nih.gov/43262543/ Abstract BACKGROUND: Postoperative atelectasis is common after gynecological laparoscopic surgery under general anesthesia; however, the efficacy of individualized ultrasound guided lung recruitment strategies against objective imaging endpoints remains to be established. OBJECTIVE: This assessor blinded, two center, randomized controlled trial aims to assess the efficacy of a real time, ultrasound guided, dynamic pressure controlled lung recruitment strategy in preventing postoperative atelectasis in patients undergoing gynecological laparoscopic surgery. METHODS: A total of 176 participants were randomized (1:1) using stratified block randomization (by study center and ASA physical status) into an intervention group (n = 88) and a control group (n = 88); enrollment was completed within the approved extended recruitment period. The intervention group will receive ultrasound guided stepwise pressure controlled recruitment, starting at 10 cmH2O and increasing in 5 cmH2O steps to 30 cmH2O (each level sustained for 30 s), performed at 5 min post intubation (T1) and at surgery completion (T2), individualized according to 12 zone lung ultrasound (LUS) monitoring. The control group will undergo conventional sustained inflation (30 cmH2O for 30 s) without ultrasound guidance. PRIMARY OUTCOME: The incidence of computed tomography (CT) confirmed atelectasis 48 h postoperatively, evaluated by blinded radiologists. SECONDARY OUTCOMES: Perioperative LUS scores at T0 T3 (pre anesthesia to 30 min after post anesthesia care unit [PACU] admission), ultrasound detected atelectasis, PACU and hospital length of stay, incidence of pneumothorax, a composite of postoperative pulmonary complications within 7 days, and recruitment related safety outcomes. Sample size and analysis: The sample size was calculated from an anticipated reduction in CT confirmed atelectasis from 33% to 12% (α = 0.05, two sided; power 90%), yielding 88 participants per group after allowing for 10% dropout. The primary endpoint will be compared using the χ² test, and repeated LUS scores will be analyzed using linear mixed effects modeling. REGISTRATION: The protocol was registered with the Chinese Clinical Trial Registry (ChiCTR2500099360). Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
+  {
+   "id": "paper-2027-0001",
+   "type": "paper",
+   "unit": "",
+   "updated": "2027-01-01",
+   "hash": "664840ff",
+   "topic": "Cardiology",
+   "subtopic": "MRF-AF: A Morphology-Rhythm Fusion Processor for Atrial Fibrillation Detection with Load-Aware Dual-Branch Execution and Branch-Differentiated Pruning",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / IEEE transactions on biomedical circuits and systems",
+   "confidence": "medium",
+   "date": "2027-01-01",
+   "path": "content/papers/2027/2027-01-01_paper-2027-0001_mrf_af_a_morphology_rhythm_fusion_processor_for_atrial_fibri.md",
+   "snippet": "Title MRF AF: A Morphology Rhythm Fusion Processor for Atrial Fibrillation Detection with Load Aware Dual Branch Execution and Branch Differentiated Pruning Authors Li Qikang, Su Yitian, Wang Lixun, Wen Liang, Xu Mengfan, Wang Pengjun, Zhan",
+   "text": "Cardiology MRF-AF: A Morphology-Rhythm Fusion Processor for Atrial Fibrillation Detection with Load-Aware Dual-Branch Execution and Branch-Differentiated Pruning scraped pubmed PubMed / IEEE transactions on biomedical circuits and systems Title MRF AF: A Morphology Rhythm Fusion Processor for Atrial Fibrillation Detection with Load Aware Dual Branch Execution and Branch Differentiated Pruning Authors Li Qikang, Su Yitian, Wang Lixun, Wen Liang, Xu Mengfan, Wang Pengjun, Zhang Huihong, Zhang Yuejun Journal / DOI IEEE transactions on biomedical circuits and systems · DOI: 10.1109/TBCAS.2026.3769265 · PMID: 43262626 https://pubmed.ncbi.nlm.nih.gov/43262626/ Abstract Atrial fibrillation (AF) is the most common sustained cardiac arrhythmia and is closely associated with increased risks of stroke, heart failure, and sudden cardiac death. Accurate and energy efficient edge side AF detection processors are therefore essential for long term health monitoring. However, most existing methods focus on a single feature domain, limiting their detection performance under complex rhythm conditions. To address these challenges, this work presents a low power arrhythmia processor. First, a morphology rhythm fusion (MRF) network combines ECG morphological representations with three rhythm features through a dual branch structure, improving inter patient AF detection accuracy while maintaining low computational complexity. Second, a branch differentiated channel pruning (BDCP) algorithm selectively removes redundant channels according to branch specific channel importance, reducing computational complexity while preserving hardware friendly mapping. Finally, load aware dual branch execution (LDBE) dynamically allocates and reuses PE resources according to the workloads of the two branches, thereby improving PE array utilization. Measurement results demonstrate that the proposed MRF AF processor, fabricated in a 55 nm CMOS process, achieves a 98.1% cross patient accuracy on the MIT BIH AFDB dataset. The synergistic combination of BDCP and LDBE yields a 2.55× energy reduction per inference compared with the unpruned baseline. At a 50% sparsity level, the test chip consumes only 0.3118 μJ per inference, achieving a dense equivalent energy efficiency of 922GOPS/W. Compared with state of the art arrhythmia detection processors, the proposed architecture reduces energy consumption per classification by 2.22× to 8.26×, demonstrating exceptional algorithm hardware co design efficiency. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
+  },
   {
    "id": "kmle-2027-0016",
    "type": "kmle",
