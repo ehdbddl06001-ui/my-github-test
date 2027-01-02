@@ -5,11 +5,11 @@ window.MEDKOS_INDEX = {
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5462,
+  "total": 5463,
   "byType": {
    "structbio": 12,
+   "paper": 1149,
    "concept": 341,
-   "paper": 1148,
    "kmle": 2256,
    "imaging": 1225,
    "usmle": 384,
@@ -19,7 +19,7 @@ window.MEDKOS_INDEX = {
    "basic": 3
   },
   "byTopic": {
-   "Cardiology": 424,
+   "Cardiology": 425,
    "Nephrology": 313,
    "Infectious Disease": 285,
    "Pediatrics": 283,
@@ -92,7 +92,7 @@ window.MEDKOS_INDEX = {
    "Medical Imaging Uncertainty": 1
   },
   "byConfidence": {
-   "medium": 1666,
+   "medium": 1667,
    "high": 3792,
    "low": 4
   },
@@ -122,6 +122,25 @@ window.MEDKOS_INDEX = {
    "path": "content/structbio/cases/sb-case-06.md",
    "snippet": "임상·약리 맥락 심실 활동전위의 3기 재분극은 지연 정류 칼륨 전류 두 가지, IKr과 IKs가 끝낸다. IKr을 내는 통로의 유전자가 KCNH2(옛 이름 HERG)다. 이 전류가 줄면 활동전위가 길어지고 심전도에서는 QT 간격이 늘어난다. 기전은 cn.physio.ventricular repolarization.long qt 에 정리되어 있다. IKr이 줄어드는 길은 두 가지다. 길 무엇이 통로를 약하게 하나 정리본에서 확인",
    "text": "Structural Biology KCNH2(hERG)와 IKr — 예측 모델에서 믿을 수 있는 곳은 막 안쪽 구멍 둘레뿐이다 structbio kcnh2 herg ikr long-qt ion-channel drug-induced-qt 2026-12-18 kcnh2.json의 AF-Q12809-F1 v6 예측 좌표·pLDDT·PAE 격자·영역 주석·PDB 대표 문헌, 정리본 cn.physio.ventricular-repolarization.long-qt의 해리슨 22판 대조 내용. 실험 좌표는 캐시에 없다. 임상·약리 맥락 심실 활동전위의 3기 재분극은 지연 정류 칼륨 전류 두 가지, IKr과 IKs가 끝낸다. IKr을 내는 통로의 유전자가 KCNH2(옛 이름 HERG)다. 이 전류가 줄면 활동전위가 길어지고 심전도에서는 QT 간격이 늘어난다. 기전은 cn.physio.ventricular repolarization.long qt 에 정리되어 있다. IKr이 줄어드는 길은 두 가지다. 길 무엇이 통로를 약하게 하나 정리본에서 확인할 것 선천 KCNH2 변이 — long QT syndrome(QT연장증후군) 2형(LQT2) 갑작스러운 소리·감정이 방아쇠 후천 통로를 막는 약 — sotalol(소탈롤)·dofetilide(도페틸라이드) 같은 Ⅲ군 항부정맥제, 일부 마크롤라이드·항정신병약 QT를 늘리는 약 대부분이 IKr을 막는다 약 선택과 위험도 판단은 cn.cardio.long qt syndrome.first line drug 의 몫이다. 이 카드는 그 통로가 예측 모델에서 어떻게 보이고, 그 그림을 어디까지 믿을 수 있는지만 다룬다. 구조적 기전 ::view kcnh2 AF Q12809 F1은 1,159개 잔기의 사슬 하나 다. 캐시의 영역 주석(UniProt 기준)으로 나누면 막을 지나는 구간이 여섯 개, 그 다섯째와 여섯째 사이에 구멍(pore) 구간이 하나 있고, 앞뒤로 긴 세포질 구간이 붙는다. 영역(잔기 번호) 평균 pLDDT 가장 낮은 값 나선으로 표시된 잔기 세포질 1–403 51.7 26 57 / 403 막 관통 첫째 404–424 90.5 87 20 / 21 막 관통 둘째 451–471 89.5 79 20 / 21 막 관통 셋째 496–516 77.7 57 11 / 21 막 관통 넷째 521–541 80.0 67 19 / 21 막 관통 다섯째 548–568 90.3 81 21 / 21 구멍 612–632 93.7 89 11 / 21 막 관통 여섯째 639–659 92.4 88 21 / 21 세포질 660–1159 61.2 26 154 / 500 구멍 구간과 그 양옆의 다섯째·여섯째 막 관통 나선이 가장 높다. 모델 전체의 평균 pLDDT 62.75는 이 부분의 품질을 말해 주지 않는다. 전체 1,159개 잔기 중 522개(45.0 %)가 50 미만이고, 그 대부분이 세포질 쪽 긴 구간에 몰려 있기 때문이다. 풀린 구간이 어디인가 pLDDT가 50 미만으로 15개 넘게 이어지는 구간은 네 곳이다: 135–370, 372–392, 869–1032, 1071–1159. 세포질 쪽에서 높은 곳은 따로 있다. 구간 평균 pLDDT 읽는 법 1–134 85.2 접힌 덩이로 예측됨(26–134만 보면 89.2) 135–370 32.4 모양을 읽지 않는다 669–868 90.5 접힌 덩이로 예측됨 869–1032 33.6 모양을 읽지 않는다 1071–1159 35.9 모양을 읽지 않는다 화면에서 「풀린 구간 숨기기」를 누르면 남는 것이 이 통로에서 모델이 자신 있게 그린 부분이다. 낮은 pLDDT는 「무질서하다」의 증명이 아니라 「이 모델이 자리를 정하지 못했다」는 뜻이다( sb mod 05 ). 구멍 둘레의 상대 배치 캐시의 PAE는 32 × 32 구간 평균이다. 구멍 구간이 든 칸(616–651)을 기준으로 읽는다. 전체 평균 PAE는 23.58 Å다. 행 구간 열 구간 PAE 행과 열을 바꾼 PAE 616–651 616–651 2.2 Å 2.2 Å 544–579 · 다섯째 막 관통 포함 616–651 4.5 Å 3.5 Å 399–434 · 첫째 막 관통 포함 616–651 5.4 Å 5.1 Å 652–688 · 여섯째 막 관통의 끝 포함 616–651 6.0 Å 5.6 Å 761–796 · 세포질 C쪽 접힌 덩이 616–651 14.3 Å 10.6 Å 1–36 · 세포질 N쪽 접힌 덩이 616–651 20.6 Å 11.7 Å 218–253 · 풀린 구간 616–651 28.8 Å 25.6 Å 942–977 · 풀린 구간 616–651 30.3 Å 28.2 Å 막 안의 나선들과 구멍 구간 사이는 오차가 작다. 세포질의 두 접힌 덩이는 덩이 안 은 자신 있지만 막 부분에 대해 어디에 놓이는지는 10 Å 넘게 흔들린다. 그러니 화면에 보이는 「N쪽 덩이가 구멍에서 얼마나 떨어져 있나」는 읽을 값이 아니다. 변이·결합 포켓 해석 등록부( targets.yaml )에는 KCNH2의 변이 자리가 아직 없다. 그래서 이 카드는 특정 변이를 다루지 않고, 서열과 좌표에서 직접 찾을 수 있는 것만 짚는다. 구멍 구간 안에서 서열 SVGFG 가 624–628번에 있다(G626–F627–G628). 칼륨 통로의 선택성 필터 자리로 알려진 모양의 서열이다. 이 구간의 2차 구조 표시는 나선이 아니라 고리다. 여섯째 막 관통 나선에는 방향족 잔기 Y652와 F656이 있다. hERG 약물 결합을 설명할 때 흔히 거론되는 자리지만, 이번 실행에서 그 문헌을 대조하지 못했다 — 여기서는 서열 글자와 좌표만 확인했다. 잔기 pLDDT 2차 구조 표시 S624 Cα까지 S624 94 고리 — G626 91 고리 — G628 89 고리 — Y652 90 나선 8.9 Å F656 89 나선 13.6 Å Y652와 F656의 Cα 사이는 6.2 Å로, 나선에서 네 잔기 떨어진 두 자리가 같은 면을 보는 간격이다. 모두 한 사슬 안의 Cα 거리 다. 곁사슬이 어디를 향하는지, 약이 닿는지는 이 값으로 말할 수 없다. 내 추측: 약이 통로를 막는 자리가 구멍 안쪽이라면, 이 모델에서 가장 자신 있는 부분(구멍 구간과 여섯째 나선, 서로 PAE 6 Å 안쪽)이 곧 약리에서 가장 중요한 부분이다. 다만 그 자리는 사슬 네 개가 모여야 생기므로 아래 한계가 그대로 걸린다. AlphaFold·실험 구조 한계 사슬 하나로는 구멍이 없다. 칼륨 통로는 같은 사슬 넷이 둘러서서 가운데 구멍을 만든다. 이 모델에는 이웃 사슬이 없으므로 구멍의 지름, 선택성 필터에 놓인 K⁺, 네 사슬의 Y652·F656이 만드는 공간은 보이지 않는다. 리간드·이온·막이 없다. 약이 붙은 모습, 지질 막, 칼륨 이온은 예측 모델에 들어 있지 않다. 상태가 하나다. 통로는 열림·닫힘·불활성화 사이를 오가지만 모델은 좌표 한 벌이다. 어느 상태에 가까운지는 이 파일만으로 정할 수 없다. 실험 좌표는 캐시에 없다. 캐시의 실험 구조 목록에는 극저온 전자현미경 구조 두 건의 식별자와 서지 정보만 있다 — 9CHQ(3 mM K⁺ 조건의 hERG, 3.0 Å)와 8ZYQ(pimozide(피모자이드)가 결합한 hERG, 3.18 Å) [1, 2]. 좌표를 받지 않았으므로 예측 모델과 겹쳐 보기, 약까지의 거리, 실험 구조에서 빠진 잔기는 제시하지 않는다. 변이 하나가 IKr을 줄이는 길은 여럿이다(통로가 막까지 가지 못함, 여닫이 변화, 이온 통과 변화). 구조 그림은 그중 어느 것인지 가려 주지 않는다. 그것은 전기생리 실험과 임상 자료의 일이다. 문헌 1. hERG 극저온 전자현미경 구조(PDB 9CHQ — Cryo EM structure of the human ether a go go related K+ channel (hERG) in 3 mM K+)의 대표 문헌. PMID 39209832 · doi:10.1038/s41467 024 51208 w 2. pimozide 결합 hERG 구조(PDB 8ZYQ — Cryo EM Structure of pimozide bound hERG Channel)의 대표 문헌. PMID 39321803 · doi:10.1016/j.str.2024.08.021"
+  },
+  {
+   "id": "paper-2027-0004",
+   "type": "paper",
+   "unit": "",
+   "updated": "2027-01-02",
+   "hash": "5c1783e2",
+   "topic": "Cardiology",
+   "subtopic": "Trends in antidiabetic medication dispensing for type 2 diabetes in a Wisconsin health system, 2005-2021",
+   "tags": [
+    "scraped",
+    "pubmed"
+   ],
+   "source": "PubMed / Biomolecules & biomedicine",
+   "confidence": "medium",
+   "date": "2027-01-02",
+   "path": "content/papers/2027/2027-01-02_paper-2027-0004_trends_in_antidiabetic_medication_dispensing_for_type_2_diab.md",
+   "snippet": "Title Trends in antidiabetic medication dispensing for type 2 diabetes in a Wisconsin health system, 2005 2021 Authors Mohamed Youssef, Khalil Basma, Alzaareer Zeinah, Al Naemi Hamyan, Al Qahtani Jumanah, Al Tamimi Maryam, Al Hashemi Abdull",
+   "text": "Cardiology Trends in antidiabetic medication dispensing for type 2 diabetes in a Wisconsin health system, 2005-2021 scraped pubmed PubMed / Biomolecules & biomedicine Title Trends in antidiabetic medication dispensing for type 2 diabetes in a Wisconsin health system, 2005 2021 Authors Mohamed Youssef, Khalil Basma, Alzaareer Zeinah, Al Naemi Hamyan, Al Qahtani Jumanah, Al Tamimi Maryam, Al Hashemi Abdulla, Syed Asma, et al. Journal / DOI Biomolecules & biomedicine · DOI: 10.17305/bb.2026.15006 · PMID: 43265431 https://pubmed.ncbi.nlm.nih.gov/43265431/ Abstract The introduction of newer glucose lowering therapies has changed antidiabetic medication dispensing patterns. We examined dispensing trends by patient, prescriber, and payer characteristics among adults with type 2 diabetes. This serial cross sectional study included 666,016 patient year observations from the Marshfield Clinic Health System in rural Wisconsin, USA (2005 2021). For each of six drug classes, dispensing meant at least one prescription fill annually. Separate logistic regression models included calendar year as a categorical variable and one factor of interest. Biguanide dispensing increased, whereas sulfonylurea and thiazolidinedione dispensing declined. In 2021, approximately 19% of patients received glucagon like peptide 1 (GLP 1) receptor agonists and 16% received sodium glucose cotransporter 2 (SGLT 2) inhibitors. Compared with patients with none of the five comorbidities studied, those with coronary artery disease had higher odds of receiving each of these two classes and those with congestive heart failure had lower odds. Chronic kidney disease was associated with higher odds of GLP 1 receptor agonist use and lower odds of biguanide use. Compared with primary care, endocrinology was associated with higher odds of dispensing GLP 1 receptor agonists (odds ratio [OR] 6.15, 95% uncertainty interval [UI] 6.01 6.29) and SGLT 2 inhibitors (OR 5.43, 95% UI 5.26 5.60). Compared with commercial insurance, Medicare was associated with lower odds of GLP 1 receptor agonist and SGLT 2 inhibitor dispensing, and Medicaid with higher odds of SGLT 2 inhibitor dispensing. Omitting patient and prescriber clustering may have yielded overly narrow intervals. Without data on clinical eligibility, costs, or formulary restrictions, these differences cannot establish inappropriate use or barriers to access. Summary <! TODO: /gen paper 로 핵심을 자기 언어로 요약 Clinical Impact <! TODO: 이 연구가 왜 practice changing인가 Guideline 변화 <! TODO: 이전 가이드라인과 무엇이 달라졌나 My Ideas <! TODO: 후속 아이디어/연구 메모"
   },
   {
    "id": "cn.ent.smell-taste-loss.cause-by-onset-nasal-exam",

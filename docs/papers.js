@@ -2,6 +2,47 @@
 // 원본: content/papers/**/*.md  →  `python pipelines/export_papers_web.py`로 재생성
 window.PAPERS = [
  {
+  "id": "paper-2027-0004",
+  "topic": "Cardiology",
+  "subtopic": "",
+  "title": "Trends in antidiabetic medication dispensing for type 2 diabetes in a Wisconsin health system, 2005-2021",
+  "authors": [
+   "Mohamed Youssef",
+   "Khalil Basma",
+   "Alzaareer Zeinah",
+   "Al-Naemi Hamyan",
+   "Al-Qahtani Jumanah",
+   "Al-Tamimi Maryam",
+   "Al-Hashemi Abdulla",
+   "Syed Asma",
+   "et al."
+  ],
+  "journal": "Biomolecules & biomedicine",
+  "doi": "10.17305/bb.2026.15006",
+  "pmid": "43265431",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43265431/",
+  "pubdate": "2027-01-01",
+  "date": "2027-01-02",
+  "tags": [
+   "scraped",
+   "pubmed"
+  ],
+  "confidence": "medium",
+  "landmark": false,
+  "citations": null,
+  "rcr": null,
+  "nihPercentile": null,
+  "abstract": "The introduction of newer glucose-lowering therapies has changed antidiabetic medication dispensing patterns. We examined dispensing trends by patient, prescriber, and payer characteristics among adults with type 2 diabetes. This serial cross-sectional study included 666,016 patient-year observations from the Marshfield Clinic Health System in rural Wisconsin, USA (2005-2021). For each of six drug classes, dispensing meant at least one prescription fill annually. Separate logistic regression models included calendar year as a categorical variable and one factor of interest. Biguanide dispensing increased, whereas sulfonylurea and thiazolidinedione dispensing declined. In 2021, approximately 19% of patients received glucagon-like peptide-1 (GLP-1) receptor agonists and 16% received sodium-glucose cotransporter 2 (SGLT-2) inhibitors. Compared with patients with none of the five comorbidities studied, those with coronary artery disease had higher odds of receiving each of these two classes and those with congestive heart failure had lower odds. Chronic kidney disease was associated with higher odds of GLP-1 receptor agonist use and lower odds of biguanide use. Compared with primary care, endocrinology was associated with higher odds of dispensing GLP-1 receptor agonists (odds ratio [OR] 6.15, 95% uncertainty interval [UI] 6.01-6.29) and SGLT-2 inhibitors (OR 5.43, 95% UI 5.26-5.60). Compared with commercial insurance, Medicare was associated with lower odds of GLP-1 receptor agonist and SGLT-2 inhibitor dispensing, and Medicaid with higher odds of SGLT-2 inhibitor dispensing. Omitting patient and prescriber clustering may have yielded overly narrow intervals. Without data on clinical eligibility, costs, or formulary restrictions, these differences cannot establish inappropriate use or barriers to access.",
+  "studyType": "cohort",
+  "studyCue": "cross-sectional",
+  "sampleCue": "",
+  "statCue": "OR 5.43",
+  "whyMustRead": "",
+  "summary": "",
+  "clinicalImpact": "",
+  "myIdeas": ""
+ },
+ {
   "id": "paper-2027-0003",
   "topic": "Structural Biology",
   "subtopic": "",
