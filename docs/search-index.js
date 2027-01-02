@@ -1,18 +1,18 @@
 // 자동 생성 파일 — 수정하지 마세요.
 // 원본: content/**/*.md  →  `python pipelines/export_search_web.py`로 재생성
 window.MEDKOS_INDEX = {
- "generated": "2027-01-02",
+ "generated": "2027-01-03",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "stats": {
-  "total": 5464,
+  "total": 5467,
   "byType": {
+   "imaging": 1228,
    "structbio": 12,
    "reasoning": 6,
    "paper": 1149,
    "concept": 341,
    "kmle": 2256,
-   "imaging": 1225,
    "usmle": 384,
    "ailab": 66,
    "genomics": 22,
@@ -23,7 +23,7 @@ window.MEDKOS_INDEX = {
    "Nephrology": 314,
    "Infectious Disease": 285,
    "Pediatrics": 283,
-   "순환기": 260,
+   "순환기": 263,
    "Obstetrics & Gynecology": 207,
    "Neurology": 182,
    "Psychiatry": 180,
@@ -92,13 +92,76 @@ window.MEDKOS_INDEX = {
    "Medical Imaging Uncertainty": 1
   },
   "byConfidence": {
+   "high": 3795,
    "medium": 1668,
-   "high": 3792,
    "low": 4
   },
   "tagCount": 5973
  },
  "docs": [
+  {
+   "id": "imaging-2027-0025",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2027-01-03",
+   "hash": "76d8a12f",
+   "topic": "순환기",
+   "subtopic": "ECG reading — recurrent syncope in an older woman",
+   "tags": [
+    "opendata",
+    "usmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20270102T201540Z_일일심전도_2027-01-03_3units_3q_e036ac74",
+   "confidence": "high",
+   "date": "2027-01-03",
+   "path": "content/imaging/2027/imaging-2027-0025.md",
+   "snippet": "A 76 year old woman is brought to the emergency department after she lost consciousness for about 10 seconds while buttoning a tight collar. She recovered fully within a minute. She had a similar episode 1 month ago while turning her head t",
+   "text": "순환기 ECG reading — recurrent syncope in an older woman opendata usmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20270102T201540Z_일일심전도_2027-01-03_3units_3q_e036ac74 A 76 year old woman is brought to the emergency department after she lost consciousness for about 10 seconds while buttoning a tight collar. She recovered fully within a minute. She had a similar episode 1 month ago while turning her head to back her car out of a driveway. She had no chest pain, palpitations, or nausea before either episode, and no limb jerking, double vision, or slurred speech. She has osteoarthritis and takes only acetaminophen. Temperature is 36.6°C (97.9°F), pulse is 56/min, and respirations are 14/min. Blood pressure is 134/76 mm Hg while supine and 130/76 mm Hg after standing for 3 minutes. No carotid bruit or cardiac murmur is heard, and neurologic examination shows no abnormalities. Serum potassium is 4.3 mEq/L. An echocardiogram is normal. A 12 lead ECG is shown. Which of the following is the most likely cause of the episodes? A. Orthostatic hypotension B. Vertebrobasilar ischemia C. Carotid sinus hypersensitivity D. Intermittent third degree AV block E. Torsades de pointes"
+  },
+  {
+   "id": "imaging-2027-0024",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2027-01-03",
+   "hash": "162cdd5b",
+   "topic": "순환기",
+   "subtopic": "심전도와 처치 — 약을 먹어도 숨이 찬 남성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20270102T201540Z_일일심전도_2027-01-03_3units_3q_e036ac74",
+   "confidence": "high",
+   "date": "2027-01-03",
+   "path": "content/imaging/2027/imaging-2027-0024.md",
+   "snippet": "60세 남자가 언덕을 오를 때 숨이 차서 다시 왔다. 여섯 달 전 같은 증상으로 처음 왔을 때 좌심실 박출률이 40 % 였다. 3년 전 심초음파는 정상이었다. 그때부터 비소프롤롤을 먹기 시작해 석 달째 하루 10 mg 을 먹고 있으며 사쿠비트릴·발사르탄, 스피로노락톤, 다파글리플로진도 함께 먹는다. 실신은 없고 가족 중 급사한 사람도 없다. 혈압 112/70 mmHg, 호흡 16회/분, 산소포화도 97 % 이다. 손목 맥박은 ",
+   "text": "순환기 심전도와 처치 — 약을 먹어도 숨이 찬 남성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20270102T201540Z_일일심전도_2027-01-03_3units_3q_e036ac74 60세 남자가 언덕을 오를 때 숨이 차서 다시 왔다. 여섯 달 전 같은 증상으로 처음 왔을 때 좌심실 박출률이 40 % 였다. 3년 전 심초음파는 정상이었다. 그때부터 비소프롤롤을 먹기 시작해 석 달째 하루 10 mg 을 먹고 있으며 사쿠비트릴·발사르탄, 스피로노락톤, 다파글리플로진도 함께 먹는다. 실신은 없고 가족 중 급사한 사람도 없다. 혈압 112/70 mmHg, 호흡 16회/분, 산소포화도 97 % 이다. 손목 맥박은 34회/분으로 만져지고 심장 소리는 68회/분으로 들린다. 폐음은 깨끗하다. 칼륨 4.5 mEq/L, 마그네슘 2.1 mg/dL 이다. 관상동맥조영술은 정상이고 심장 자기공명영상에 지연 조영증강이 없다. 24시간 홀터에서 전체 박동의 31 % 가 심전도와 같은 모양의 이른 박동이고 지난번과 비슷하다. 박출률은 여전히 40 % 이다. 12유도 심전도는 그림과 같다. 가장 적절한 처치는? A. 전극도자절제 B. 플레카이니드 투여 C. 이식형 제세동기 삽입 D. 심장재동기화치료 E. 영구 심박동기 삽입"
+  },
+  {
+   "id": "imaging-2027-0023",
+   "type": "imaging",
+   "unit": "",
+   "updated": "2027-01-03",
+   "hash": "909e4930",
+   "topic": "순환기",
+   "subtopic": "심전도 판독 — 자동 판독 결과를 들고 온 남성",
+   "tags": [
+    "opendata",
+    "kmle_style",
+    "ecg",
+    "ecg_daily"
+   ],
+   "source": "의대_시험지_제작 오픈데이터 영상 세트 / 20270102T201540Z_일일심전도_2027-01-03_3units_3q_e036ac74",
+   "confidence": "high",
+   "date": "2027-01-03",
+   "path": "content/imaging/2027/imaging-2027-0023.md",
+   "snippet": "59세 남자가 건강검진 심전도에 이상이 있다는 자동 판독 결과를 들고 외래에 왔다. 가슴 통증, 숨참, 어지럼, 실신은 없었고 매주 두 번 산에 오른다. 5년 전 고혈압을 진단받아 암로디핀을 먹는다. 당뇨병은 없고 담배는 10년 전에 끊었다. 체온 36.4 ℃, 혈압 128/78 mmHg, 맥박 68회/분, 호흡 14회/분, 산소포화도 98 % 이다. 목정맥은 늘어나지 않았고 심잡음은 들리지 않는다. 양쪽 폐음은 깨끗하다. 심",
+   "text": "순환기 심전도 판독 — 자동 판독 결과를 들고 온 남성 opendata kmle_style ecg ecg_daily 의대_시험지_제작 오픈데이터 영상 세트 / 20270102T201540Z_일일심전도_2027-01-03_3units_3q_e036ac74 59세 남자가 건강검진 심전도에 이상이 있다는 자동 판독 결과를 들고 외래에 왔다. 가슴 통증, 숨참, 어지럼, 실신은 없었고 매주 두 번 산에 오른다. 5년 전 고혈압을 진단받아 암로디핀을 먹는다. 당뇨병은 없고 담배는 10년 전에 끊었다. 체온 36.4 ℃, 혈압 128/78 mmHg, 맥박 68회/분, 호흡 14회/분, 산소포화도 98 % 이다. 목정맥은 늘어나지 않았고 심잡음은 들리지 않는다. 양쪽 폐음은 깨끗하다. 심초음파에서 좌심실 벽운동과 벽 두께는 정상이다. 12유도 심전도는 그림과 같다. 심전도 판독으로 가장 적절한 것은? A. 우심실비대 B. 왼앞섬유속차단 C. 왼뒤섬유속차단 D. 완전왼다리차단 E. 오래된 하벽 심근경색"
+  },
   {
    "id": "sb-case-06",
    "type": "structbio",

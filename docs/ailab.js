@@ -2,7 +2,7 @@
 // 원본: content/ailab/**/*.md + pipelines/datasets.py
 //   →  `python pipelines/export_ailab_web.py`로 재생성
 window.AILAB = {
- "generated": "2027-01-02",
+ "generated": "2027-01-03",
  "repo": "ehdbddl06001-ui/my-github-test",
  "branch": "main",
  "weekly": {
