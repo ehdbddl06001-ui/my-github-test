@@ -4,9 +4,10 @@ type: concept
 topic: Nephrology
 see_also: [Physiology, Rheumatology]
 date: 2026-11-03
-updated: 2026-11-26
+updated: 2027-01-02
 version: 3
 outline: h55
+roots: [cn.physio.aldosterone.enac-romk-distal-nephron]   # 1형 vs 4형 — 칼륨과 산 배설이 함께 막히는 까닭
 discipline: physiology      # 학문 꼬리표 — 학문별 책 목차의 「다른 책에 실린 단원」에 적힌다(2026-11-21)
 confidence: medium
 review_status: unreviewed
