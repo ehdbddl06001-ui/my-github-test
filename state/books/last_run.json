@@ -1,9 +1,7 @@
 {
- "started": "2027-01-01T11:03:55+09:00",
+ "started": "2027-01-02T11:12:40+09:00",
  "built": [
-  "알레르기내과",
-  "면역학",
-  "비뇨의학과"
+  "이비인후과"
  ],
  "skipped": [
   "응급의학과",
@@ -27,24 +25,24 @@
   "신경과",
   "예방의학",
   "해부·조직·발생",
+  "알레르기내과",
   "생화학·유전",
+  "면역학",
   "미생물학",
-  "이비인후과",
   "병리학",
-  "약리학"
+  "약리학",
+  "비뇨의학과"
  ],
  "failed": {},
  "retry": [],
  "previews": [],
  "validation": {
-  "알레르기내과": [],
-  "면역학": [],
-  "비뇨의학과": []
+  "이비인후과": []
  },
  "notes": {
-  "알레르기내과": [],
-  "면역학": [],
-  "비뇨의학과": []
+  "이비인후과": [
+   "마지막 쪽 내용이 적다(8%)"
+  ]
  },
  "concept_errors": [
   "content/concepts/allergy/cn.allergy.anaphylaxis.im-epinephrine-first.md: [WARN] 도식 설명: diagram_notes 7줄 > 4 — 도식만으로 전달되지 않는 조건 · 예외만 남기고 기준 목록 · 수치는 표(tables) · criteria 로 옮긴다",
@@ -522,87 +520,50 @@
   "content/concepts/urology/cn.uro.testis-histology.leydig-lh-target.md: [WARN] 함정 보기 없음: checks 1, 2, 3, 4, 5번에 d 가 없다 — 30초 퀴즈가 다른 정리본의 답으로 보기를 채운다. 질문마다 그럴듯하지만 틀린 답 3개(d)를 둔다"
  ],
  "renders": {
-  "알레르기내과": 1,
-  "면역학": 1,
-  "비뇨의학과": 1
+  "이비인후과": 1
  },
  "layout_trials": {
-  "알레르기내과": {
+  "이비인후과": {
    "mode": "measure",
-   "tried": 91,
+   "tried": 65,
    "renders": 1,
    "diagram_after_section": {
-    "u-cn-immuno-terminal-complement-deficiency-recurrent-neisseria-ch50-ah50": 14,
-    "u-cn-immuno-terminal-complement-deficiency-recurrent-neisseria-ch50-ah50#shrink": 0.88,
-    "u-cn-immuno-terminal-complement-deficiency-recurrent-neisseria-ch50-ah50#pad": 0,
-    "u-cn-immuno-terminal-complement-deficiency-recurrent-neisseria-ch50-ah50#col": false,
-    "u-cn-allergy-anaphylaxis-im-epinephrine-first": 13,
-    "u-cn-allergy-anaphylaxis-im-epinephrine-first#shrink": 0.76,
-    "u-cn-allergy-anaphylaxis-im-epinephrine-first#pad": 0,
-    "u-cn-allergy-anaphylaxis-im-epinephrine-first#col": false,
-    "u-cn-allergy-systemic-mastocytosis-baseline-tryptase-bone-marrow": 12,
-    "u-cn-allergy-systemic-mastocytosis-baseline-tryptase-bone-marrow#shrink": 1.0,
-    "u-cn-allergy-systemic-mastocytosis-baseline-tryptase-bone-marrow#pad": 0,
-    "u-cn-allergy-systemic-mastocytosis-baseline-tryptase-bone-marrow#col": true
-   }
-  },
-  "비뇨의학과": {
-   "mode": "measure",
-   "tried": 45,
-   "renders": 1,
-   "diagram_after_section": {
-    "u-cn-uro-testis-histology-leydig-lh-target": 14,
-    "u-cn-uro-testis-histology-leydig-lh-target#shrink": 1.0,
-    "u-cn-uro-testis-histology-leydig-lh-target#pad": 0,
-    "u-cn-uro-testis-histology-leydig-lh-target#col": false,
-    "u-cn-uro-late-onset-hypogonadism-testosterone-replacement-decision": 13,
-    "u-cn-uro-late-onset-hypogonadism-testosterone-replacement-decision#shrink": 1.0,
-    "u-cn-uro-late-onset-hypogonadism-testosterone-replacement-decision#pad": 0,
-    "u-cn-uro-late-onset-hypogonadism-testosterone-replacement-decision#col": true,
-    "u-cn-uro-bph-luts-drug-choice": 11,
-    "u-cn-uro-bph-luts-drug-choice#shrink": 1.0,
-    "u-cn-uro-bph-luts-drug-choice#pad": 14,
-    "u-cn-uro-bph-luts-drug-choice#col": false
+    "u-cn-ent-smell-taste-loss-cause-by-onset-nasal-exam": 11,
+    "u-cn-ent-smell-taste-loss-cause-by-onset-nasal-exam#shrink": 1.0,
+    "u-cn-ent-smell-taste-loss-cause-by-onset-nasal-exam#pad": 28,
+    "u-cn-ent-smell-taste-loss-cause-by-onset-nasal-exam#col": false,
+    "u-cn-ent-hearing-loss-conductive-vs-sensorineural": 11,
+    "u-cn-ent-hearing-loss-conductive-vs-sensorineural#shrink": 1.0,
+    "u-cn-ent-hearing-loss-conductive-vs-sensorineural#pad": 14,
+    "u-cn-ent-hearing-loss-conductive-vs-sensorineural#col": false,
+    "u-cn-ent-epistaxis-stepwise-control": 8,
+    "u-cn-ent-epistaxis-stepwise-control#shrink": 1.0,
+    "u-cn-ent-epistaxis-stepwise-control#pad": 0,
+    "u-cn-ent-epistaxis-stepwise-control#col": true
    }
   }
  },
  "result": "ok",
- "finished": "2027-01-01T11:04:05+09:00",
+ "finished": "2027-01-02T11:12:53+09:00",
  "upload": {
   "result": "ok",
   "items": {
-   "알레르기내과": {
-    "file": "MedKOS_학습서_알레르기내과.pdf",
+   "이비인후과": {
+    "file": "MedKOS_학습서_이비인후과.pdf",
     "status": "uploaded",
-    "id": "1iNT7oXGCPWBnpCWxRfhtXCdmfnRd9AoS",
+    "id": "1r8u6zkqH-vYJLmkN59WA6d6uVJwfm3FZ",
     "kept_id": true,
-    "md5": "e7bdf40ee126810a53f2e6a9b7e87bb5",
-    "archive": "MedKOS_학습서_알레르기내과_v11_2027-01-01.pdf"
-   },
-   "면역학": {
-    "file": "MedKOS_학습서_면역학.pdf",
-    "status": "uploaded",
-    "id": "1fFsJayj3QxSPssQrhkiypsxhhkaaDLua",
-    "kept_id": true,
-    "md5": "8ce08b5b463f8cfc961ac5d5d87573a1",
-    "archive": "MedKOS_학습서_면역학_v9_2027-01-01.pdf"
-   },
-   "비뇨의학과": {
-    "file": "MedKOS_학습서_비뇨의학과.pdf",
-    "status": "uploaded",
-    "id": "1RV2zyMBw8OO3rtrSfsIgW0Fm1Whmiu6T",
-    "kept_id": true,
-    "md5": "3cd16a0e51386b0db981e7ffa9b0b198",
-    "archive": "MedKOS_학습서_비뇨의학과_v13_2027-01-01.pdf"
+    "md5": "d12c8e55576546e0422fe90fdad2d2c1",
+    "archive": "MedKOS_학습서_이비인후과_v7_2027-01-02.pdf"
    },
    "__index__": {
     "file": "MedKOS_학습서_전체목차.pdf",
     "status": "uploaded",
     "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
     "kept_id": true,
-    "md5": "a2eb862ab09116dd7ddf10333e7ab2cb"
+    "md5": "da81b40112ef4e532a86e00cb8a268a8"
    }
   },
-  "at": "2027-01-01T11:04:05+09:00"
+  "at": "2027-01-02T11:12:53+09:00"
  }
 }

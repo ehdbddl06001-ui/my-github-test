@@ -2643,43 +2643,49 @@
    "retired": "2026-11-16"
   },
   "이비인후과": {
-   "hash": "6ad5ac5b7a0e38ab6a3c",
-   "version": 6,
-   "date": "2026-12-23",
+   "hash": "d79688426163169b3f4c",
+   "version": 7,
+   "date": "2027-01-02",
    "file": "MedKOS_학습서_이비인후과.pdf",
-   "pages": 10,
+   "pages": 12,
    "template_version": 13,
    "units": {
+    "cn.ent.smell-taste-loss.cause-by-onset-nasal-exam": {
+     "title": "냄새·맛 소실 — 발병 양상과 콧속으로 원인 찾기",
+     "page": 2,
+     "concept_hash": "86c16dfaa0b97238",
+     "concept_version": 1
+    },
     "cn.ent.hearing-loss.conductive-vs-sensorineural": {
      "title": "난청 — 음차·청력검사로 전음성과 감각신경성 가르기",
-     "page": 2,
+     "page": 4,
      "concept_hash": "6112df15876100c5",
      "concept_version": 1
     },
     "cn.ent.peripheral-vertigo.timing-trigger-differentiation": {
      "title": "말초성 어지럼 — 시간·유발·청각 증상과 HINTS",
-     "page": 4,
+     "page": 6,
      "concept_hash": "772932f9841ac3f0",
      "concept_version": 1
     },
     "cn.ent.epistaxis.stepwise-control": {
      "title": "비출혈 — 압박에서 시작해 한 단계씩 올린다",
-     "page": 6,
+     "page": 8,
      "concept_hash": "65cf93ea26e550c2",
      "concept_version": 1
     },
     "cn.ent.adult-neck-mass.malignancy-workup": {
      "title": "성인 목덩이 — 악성 위험이면 영상·세침흡인 먼저",
-     "page": 8,
+     "page": 10,
      "concept_hash": "ce91ae427b7a8268",
      "concept_version": 1
     }
    },
    "drive": {
     "id": "1r8u6zkqH-vYJLmkN59WA6d6uVJwfm3FZ",
-    "md5": "913f501450ea40140ac3a28795e27953",
-    "version": 6,
-    "uploaded": "2026-12-23T10:47:35+09:00"
+    "md5": "d12c8e55576546e0422fe90fdad2d2c1",
+    "version": 7,
+    "uploaded": "2027-01-02T11:12:53+09:00"
    },
    "archive": [
     "MedKOS_학습서_이비인후과_v1_2026-11-20.pdf",
@@ -2687,9 +2693,12 @@
     "MedKOS_학습서_이비인후과_v3_2026-12-07.pdf",
     "MedKOS_학습서_이비인후과_v4_2026-12-08.pdf",
     "MedKOS_학습서_이비인후과_v5_2026-12-12.pdf",
-    "MedKOS_학습서_이비인후과_v6_2026-12-23.pdf"
+    "MedKOS_학습서_이비인후과_v6_2026-12-23.pdf",
+    "MedKOS_학습서_이비인후과_v7_2027-01-02.pdf"
    ],
-   "changes": []
+   "changes": [
+    "새 단원: 냄새·맛 소실 — 발병 양상과 콧속으로 원인 찾기"
+   ]
   },
   "예방의학": {
    "hash": "5e11741ec6c078164bfb",
@@ -3656,13 +3665,13 @@
  },
  "index": {
   "file": "MedKOS_학습서_전체목차.pdf",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "drive": {
    "id": "1l73cRbmaF3IDNt41pV2RcMVhrly372En",
-   "md5": "a2eb862ab09116dd7ddf10333e7ab2cb",
+   "md5": "da81b40112ef4e532a86e00cb8a268a8",
    "version": null,
-   "uploaded": "2027-01-01T11:04:05+09:00"
+   "uploaded": "2027-01-02T11:12:53+09:00"
   }
  },
- "updated": "2027-01-01"
+ "updated": "2027-01-02"
 }
